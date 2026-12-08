@@ -12,23 +12,23 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-void __fastcall ATL::CSimpleStringT<unsigned short,0>::Empty(__int64 *a1)
+void __fastcall ATL::CSimpleStringT<unsigned short,0>::Empty(_LIST_ENTRY *a1)
 {
-  ATL::CStringData *v2; // rcx
+  ATL::CStringData *p_Blink; // rcx
   __int64 v3; // rdi
 
-  v2 = (ATL::CStringData *)(*a1 - 24);
-  v3 = *(_QWORD *)v2;
-  if ( *((_DWORD *)v2 + 2) )
+  p_Blink = (ATL::CStringData *)&a1->Flink[-2].Blink;
+  v3 = *(_QWORD *)p_Blink;
+  if ( *((_DWORD *)p_Blink + 2) )
   {
-    if ( *((int *)v2 + 4) >= 0 )
+    if ( *((int *)p_Blink + 4) >= 0 )
     {
-      ATL::CStringData::Release(v2);
-      *a1 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 24LL))(v3) + 24;
+      ATL::CStringData::Release(p_Blink);
+      a1->Flink = (_LIST_ENTRY *)((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 24LL))(v3) + 24);
     }
     else
     {
-      ATL::CSimpleStringT<unsigned short,0>::SetLength(a1, 0);
+      ATL::CSimpleStringT<unsigned short,0>::SetLength((__int64 *)a1, 0);
     }
   }
 }

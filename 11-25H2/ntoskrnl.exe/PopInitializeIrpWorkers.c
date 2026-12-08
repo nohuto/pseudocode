@@ -40,7 +40,7 @@ NTSTATUS PopInitializeIrpWorkers()
   LOWORD(PopIrpWorkerMutex.Event.Header.Lock) = 1;
   PopIrpWorkerMutex.Event.Header.Size = 6;
   PopIrpWorkerMutex.Event.Header.SignalState = 0;
-  ExInitializeNPagedLookasideListInternal((__int64)&PopDynamicIrpWorkerLookaside, 0LL, 0LL, 512, 8, 1917415248, 0, 0);
+  ExInitializeNPagedLookasideListInternal(&PopDynamicIrpWorkerLookaside, 0LL, 0LL, 512, 8, 1917415248, 0, 0);
   result = PopCreatePowerThread((KSTART_ROUTINE *)PopIrpWorkerControl, 0LL);
   if ( result >= 0 )
   {

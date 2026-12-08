@@ -26,7 +26,7 @@ void __fastcall MiDeleteSegmentPages(__int64 a1)
   KIRQL v9; // si
   LONG *v10; // rcx
   __int64 v11; // rbx
-  unsigned int v12; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_DWORD *)(a1 + 60) & 0x3FF;
   v3 = *(_DWORD *)(a1 + 56);
@@ -46,7 +46,7 @@ void __fastcall MiDeleteSegmentPages(__int64 a1)
       MiDeleteSubsectionExtents(i);
     }
   }
-  v12 = 0;
+  v12.Value = 0;
   v9 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72));
   while ( 1 )
   {

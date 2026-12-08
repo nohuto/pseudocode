@@ -38,7 +38,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
   struct IPropertyStore *v16; // [rsp+40h] [rbp-11h] BYREF
   RTL_SRWLOCK *v17; // [rsp+48h] [rbp-9h] BYREF
   BSTR bstrString; // [rsp+50h] [rbp-1h] BYREF
-  unsigned __int16 *v19[3]; // [rsp+58h] [rbp+7h] BYREF
+  HSTRING_HEADER v19; // [rsp+58h] [rbp+7h] BYREF
   _EVENT_DATA_DESCRIPTOR v20; // [rsp+70h] [rbp+1Fh] BYREF
   _EVENT_DATA_DESCRIPTOR string; // [rsp+80h] [rbp+2Fh] BYREF
 
@@ -53,7 +53,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
   }
   *a1 = 0LL;
   bstrString = 0LL;
-  memset(v19, 0, sizeof(v19));
+  memset(&v19, 0, sizeof(v19));
   WindowsDeleteString(0LL);
   string.Ptr = 0LL;
   ContactsProviderAppDataLocalFileUri = GetContactsProviderAppDataLocalFileUri(&bstrString, (HSTRING *)&string);
@@ -66,7 +66,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
     goto LABEL_26;
   }
   ContactsProviderAppDataLocalFileUri = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                                          v19,
+                                          &v19,
                                           L"SELECT System.Contact.ConnectedServiceName, System.ImageParsingName, System.Co"
                                            "ntact.ConnectedServiceDisplayName, System.Contact.ConnectedServiceSupportedAc"
                                            "tions       FROM SystemIndex       WHERE SCOPE = '%s'      AND System.Contact"
@@ -118,7 +118,10 @@ LABEL_13:
   {
     v20.Ptr = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v20);
-    RowPropertyStoreFromRowsetLocate = ExecuteQuery(v19[0], v10, (void **)&v20);
+    RowPropertyStoreFromRowsetLocate = ExecuteQuery(
+                                         (const unsigned __int16 *)v19.Reserved.Reserved1,
+                                         v10,
+                                         (void **)&v20);
     if ( RowPropertyStoreFromRowsetLocate >= 0 )
     {
       v12 = 1;
@@ -136,7 +139,7 @@ LABEL_13:
         v12 = v15;
         if ( RowPropertyStoreFromRowsetLocate >= 0 && v15 )
         {
-          RowPropertyStoreFromRowsetLocate = AddContactServiceInformationToMap((__int64 *)v16, (__int64)v17);
+          RowPropertyStoreFromRowsetLocate = AddContactServiceInformationToMap(v16, (__int64)v17);
         }
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
         ++v13;
@@ -169,7 +172,7 @@ LABEL_26:
       &v20);
   }
   WindowsDeleteString((HSTRING)string.Ptr);
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
   SysFreeString(bstrString);
   return (unsigned int)ContactsProviderAppDataLocalFileUri;
 }

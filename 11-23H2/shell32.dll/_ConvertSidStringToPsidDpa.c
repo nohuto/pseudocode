@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall _ConvertSidStringToPsidDpa(unsigned __int16 *a1, HLOCAL *a2, struct _DPA **a3)
 {
-  const WCHAR *v5; // r14
+  unsigned __int16 *v5; // r14
   struct _DPA *v7; // rbx
   int v8; // edi
   PWSTR v9; // r13

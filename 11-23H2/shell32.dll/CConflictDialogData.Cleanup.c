@@ -13,9 +13,9 @@ __int64 __fastcall CConflictDialogData::Cleanup(CConflictDialogData *this)
   unsigned int v2; // ebx
   char v3; // al
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x66u, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x66u, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
   }
   v2 = 0;
   *((_BYTE *)this + 37) = 0;
@@ -25,10 +25,10 @@ __int64 __fastcall CConflictDialogData::Cleanup(CConflictDialogData *this)
   if ( !v3 )
   {
     v2 = -2147483634;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x67u,
         (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
         -2147483634);

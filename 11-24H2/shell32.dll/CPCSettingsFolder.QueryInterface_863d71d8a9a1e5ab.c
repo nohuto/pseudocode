@@ -16,19 +16,19 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CPCSettingsFolder::QueryInterface(CPCSettingsFolder *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CPCSettingsFolder::QueryInterface(CPCSettingsFolder *this, const struct _GUID *a2, void **a3)
 {
   __int64 *v3; // r8
   __int64 v4; // r9
   _DWORD *v5; // r10
   int CanCastTo; // ebx
   _QWORD *v7; // r8
-  _DWORD *v8; // r10
+  GUID *v8; // r10
   __int64 v9; // r9
   _DWORD *v10; // r10
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);

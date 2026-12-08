@@ -191,12 +191,12 @@ char __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __i
   int v36; // edx
   unsigned __int8 v37; // cl
   unsigned int v38; // edi
+  _QWORD *p_Flink; // rax
   struct _LIST_ENTRY *Blink; // rax
-  struct _LIST_ENTRY *v40; // rax
   unsigned __int64 v41; // rax
   int v42; // edx
   unsigned __int8 v43; // cl
-  unsigned int v46; // [rsp+88h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v46; // [rsp+88h] [rbp+20h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   v4 = a3;
@@ -285,11 +285,11 @@ LABEL_13:
     }
     else
     {
-      Blink = CurrentThread->ApcState.ApcListHead[0].Blink;
+      p_Flink = &CurrentThread->ApcState.ApcListHead[0].Blink->Flink;
       *(_QWORD *)v4 = Flink;
-      *(_QWORD *)(v4 + 8) = Blink;
+      *(_QWORD *)(v4 + 8) = p_Flink;
       Flink->Blink = (struct _LIST_ENTRY *)v4;
-      Blink->Flink = (struct _LIST_ENTRY *)v4;
+      *p_Flink = v4;
     }
     v30 = (struct _KTHREAD *)CurrentThread->ApcState.ApcListHead[1].Flink;
     v31 = (struct _KTHREAD **)(v4 + 16);
@@ -301,11 +301,11 @@ LABEL_13:
     }
     else
     {
-      v40 = CurrentThread->ApcState.ApcListHead[1].Blink;
+      Blink = CurrentThread->ApcState.ApcListHead[1].Blink;
       *v31 = v30;
-      *(_QWORD *)(v4 + 24) = v40;
+      *(_QWORD *)(v4 + 24) = Blink;
       v30->Header.WaitListHead.Flink = (struct _LIST_ENTRY *)v31;
-      v40->Flink = (struct _LIST_ENTRY *)v31;
+      Blink->Flink = (struct _LIST_ENTRY *)v31;
     }
     CurrentThread->ApcState.ApcListHead[0].Blink = (struct _LIST_ENTRY *)v11;
     v11->ApcState.ApcListHead[0].Flink = (struct _LIST_ENTRY *)v11;
@@ -320,7 +320,7 @@ LABEL_13:
     if ( (a2 & 1) == 0 && (_InterlockedExchangeAdd(&BugCheckParameter1->StackCount.Value, 8u) & 7) != 0 )
     {
       CurrentThread->ThreadLock = 0LL;
-      KiInSwapSingleProcess((__int64)CurrentThread, (__int64)BugCheckParameter1, CurrentIrql);
+      KiInSwapSingleProcess(CurrentThread, BugCheckParameter1, CurrentIrql);
       v43 = KeGetCurrentIrql();
       if ( v43 != 2 )
       {
@@ -331,7 +331,7 @@ LABEL_13:
         LOBYTE(v42) = 2;
         KiRaiseIrqlProcessIrqlFlags(v43, v42);
       }
-      v46 = 0;
+      v46.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
       {
         do
@@ -355,7 +355,7 @@ LABEL_13:
     _interlockedbittestandset64(
       (volatile signed __int32 *)&BugCheckParameter1->ActiveProcessors->Bitmap[Group],
       GroupIndex);
-    KiLoadDirectoryTableBase((__int64)BugCheckParameter1, BugCheckParameter1->DirectoryTableBase);
+    KiLoadDirectoryTableBase(BugCheckParameter1, BugCheckParameter1->DirectoryTableBase);
     v7 = *(_QWORD *)(v33 + 128);
     _interlockedbittestandreset64((volatile signed __int32 *)(v7 + 8 * Group + 8), GroupIndex);
     CurrentThread->MiscFlags &= ~0x800u;
@@ -417,7 +417,7 @@ LABEL_13:
     if ( (a2 & 1) == 0 && (_InterlockedExchangeAdd(&BugCheckParameter1->StackCount.Value, 8u) & 7) != 0 )
     {
       CurrentThread->ThreadLock = 0LL;
-      KiInSwapSingleProcess((__int64)CurrentThread, (__int64)BugCheckParameter1, CurrentIrql);
+      KiInSwapSingleProcess(CurrentThread, BugCheckParameter1, CurrentIrql);
       v37 = KeGetCurrentIrql();
       if ( v37 != 2 )
       {

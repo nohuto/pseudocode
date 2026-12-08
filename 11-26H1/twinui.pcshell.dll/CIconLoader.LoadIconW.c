@@ -47,13 +47,13 @@ __int64 __fastcall CIconLoader::LoadIconW(
   v26 = a3;
   v23[0] = 0LL;
   v7 = **a2;
-  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v23);
+  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v23);
   v9 = v7((struct IApplicationView *)a2, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v8);
   v25 = 0LL;
   if ( v9 < 0 )
   {
     v18 = **a2;
-    v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v25);
+    v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v25);
     v20 = v18((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v19);
     v12 = v20;
     if ( v20 >= 0 )

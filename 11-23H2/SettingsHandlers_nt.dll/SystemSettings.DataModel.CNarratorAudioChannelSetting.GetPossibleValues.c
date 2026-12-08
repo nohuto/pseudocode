@@ -32,7 +32,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorAudioChannelSetting::GetP
   int v6; // eax
   unsigned int v7; // ebx
   HSTRING v8; // rax
-  __int64 v9; // rbx
+  void *v9; // rbx
   HSTRING *v10; // r8
   int v11; // eax
   __int64 v12; // rdx
@@ -44,28 +44,28 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorAudioChannelSetting::GetP
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
   struct IInspectable *v20; // [rsp+78h] [rbp+28h] BYREF
   HSTRING v21; // [rsp+80h] [rbp+30h] BYREF
-  __int64 v22; // [rsp+88h] [rbp+38h] BYREF
+  RTL_SRWLOCK v22; // [rsp+88h] [rbp+38h] BYREF
 
   *a2 = 0LL;
   v6 = SystemSettings::DataModel::CNarratorAudioChannelSetting::DoInitialization(this, (__int64)a2, a3, a4);
   v7 = v6;
   if ( v6 >= 0 )
   {
-    v22 = 0LL;
+    v22.Ptr = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-    v22 = 0LL;
+    v22.Ptr = 0LL;
     v8 = (HSTRING)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v21 = v8;
     v9 = 0LL;
     if ( v8 )
     {
-      v9 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v8);
+      v9 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v8);
       v21 = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
     if ( v9 )
     {
-      v22 = v9;
+      v22.Ptr = v9;
       v7 = 0;
     }
     else
@@ -98,7 +98,7 @@ LABEL_19:
     if ( v11 >= 0 )
     {
       v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              v22,
+              (__int64)v22.Ptr,
               0,
               (__int64)v20,
               1);
@@ -115,9 +115,9 @@ LABEL_19:
           v18[1],
           *v13);
         v14 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                v22,
+                (__int64)v22.Ptr,
                 &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                a2);
+                (struct IInspectable *)a2);
         v7 = v14;
         if ( v14 >= 0 )
         {

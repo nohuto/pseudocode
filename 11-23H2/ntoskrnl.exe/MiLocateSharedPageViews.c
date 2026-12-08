@@ -94,7 +94,7 @@ __int64 __fastcall MiLocateSharedPageViews(unsigned __int64 a1, __int64 a2)
   v7 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v7->AbEntrySummary;
-  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, (__int64)v7)) != 0 )
+  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, v7)) != 0 )
   {
     _BitScanForward(&v9, AbEntrySummary);
     v60 = v9;
@@ -236,7 +236,7 @@ LABEL_113:
     return 3221226548LL;
   }
   v24 = v17 | 0x8000000000000000uLL;
-  if ( v24 == qword_140C65AE8 )
+  if ( v24 == qword_140C65AE8[0] )
   {
     v25 = 2147352576LL;
 LABEL_37:

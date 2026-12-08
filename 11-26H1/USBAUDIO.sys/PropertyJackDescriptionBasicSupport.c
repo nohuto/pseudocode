@@ -11,7 +11,7 @@ __int64 __fastcall PropertyJackDescriptionBasicSupport(_IRP *a1, __int64 a2, __i
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int Options; // ebx
   unsigned int Length; // ebp
-  PKSFILTER FilterFromIrp; // rcx
+  struct _KSFILTER *FilterFromIrp; // rcx
   __int64 result; // rax
   __int64 v11; // r10
   bool v12; // [rsp+40h] [rbp+8h] BYREF
@@ -29,7 +29,7 @@ __int64 __fastcall PropertyJackDescriptionBasicSupport(_IRP *a1, __int64 a2, __i
   {
     return 3221225659LL;
   }
-  result = CheckBridgePin((__int64)FilterFromIrp, *(_DWORD *)(a2 + 24), &v12);
+  result = CheckBridgePin(FilterFromIrp, *(_DWORD *)(a2 + 24), &v12);
   if ( (int)result >= 0 )
   {
     if ( v12 == (_BYTE)v11 )

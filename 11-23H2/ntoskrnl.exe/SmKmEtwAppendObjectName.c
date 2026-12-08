@@ -30,7 +30,7 @@ __int64 __fastcall SmKmEtwAppendObjectName(__int64 a1, unsigned __int64 a2)
   unsigned __int16 **v17; // rax
   __int64 v18; // rdx
   __int64 result; // rax
-  _QWORD *v20; // rdx
+  __int64 *v20; // rdx
   ULONG ReturnLength; // [rsp+20h] [rbp-68h] BYREF
   _OWORD Src[2]; // [rsp+28h] [rbp-60h] BYREF
 
@@ -87,7 +87,7 @@ LABEL_10:
   v18 = (unsigned int)++*(_DWORD *)(a1 + 16);
   *(_DWORD *)(a1 + 24) += 2;
   result = *(_QWORD *)(a1 + 8) + *(unsigned int *)(a1 + 24);
-  v20 = (_QWORD *)(*(_QWORD *)a1 + 16 * v18);
+  v20 = (__int64 *)(*(_QWORD *)a1 + 16 * v18);
   *v20 = result;
   v20[1] = v16;
   ++*(_DWORD *)(a1 + 16);

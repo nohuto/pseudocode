@@ -71,7 +71,15 @@ char __fastcall PpmEventParkNodeCapChangeEx(__int16 a1, unsigned __int16 *a2, __
           *(_QWORD *)&v5->Size = 2LL;
           v5->Ptr = (ULONGLONG)&v27;
           v14 = 1;
-          PpmEventAddAffinityMaskAsSubset(0LL, a2, (__int64)v15, (__int64)v25, (__int64)v5, v17, &v16, &v14);
+          PpmEventAddAffinityMaskAsSubset(
+            0LL,
+            (struct _KAFFINITY_EX *)a2,
+            (__int64)v15,
+            (__int64)v25,
+            (__int64)v5,
+            (GUID *)v17,
+            &v16,
+            &v14);
           v7 = v14;
           v8 = v14;
           v5[v8].Ptr = (ULONGLONG)&v28;

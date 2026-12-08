@@ -129,7 +129,7 @@ __int64 __fastcall NvmeAdapterSetTemperatureThresholdIoctl(__int64 a1, __int64 a
           return 259LL;
         }
         _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&v16->Type + 4256LL), 3u);
-        NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 1136), (__int64)v16);
+        NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 1136), v16);
       }
       else
       {

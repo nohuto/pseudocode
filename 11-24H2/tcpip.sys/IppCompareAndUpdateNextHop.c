@@ -56,7 +56,7 @@ void __fastcall IppCompareAndUpdateNextHop(
   char v29; // al
   __int64 v30; // rbx
   __int64 v31; // rbx
-  __int64 (__fastcall *v32)(int, int, int, int, __int64, __int64); // rax
+  __int64 (__fastcall *v32)(__int64, unsigned __int16, char **, char *, char **, char *); // rax
   _DWORD *v33; // r9
   char v34; // dl
   char v35; // r8
@@ -378,8 +378,8 @@ LABEL_11:
           v31 = v26[2];
         }
         PtGetKey(a5, (__int64)&v80, (__int64)v70);
-        v32 = *(__int64 (__fastcall **)(int, int, int, int, __int64, __int64))(v86 + 192);
-        if ( v32 == Ipv4pParseRouteKey )
+        v32 = *(__int64 (__fastcall **)(__int64, unsigned __int16, char **, char *, char **, char *))(v86 + 192);
+        if ( (char *)v32 == (char *)Ipv4pParseRouteKey )
         {
           v33 = v80;
           v34 = v70[0];
@@ -406,7 +406,7 @@ LABEL_11:
           }
           else
           {
-            v32((int)v80, v70[0], (int)&v82, (int)v68, (__int64)&v83, (__int64)&v67);
+            v32((__int64)v80, v70[0], &v82, v68, &v83, &v67);
           }
           v36 = v83;
           v33 = v82;

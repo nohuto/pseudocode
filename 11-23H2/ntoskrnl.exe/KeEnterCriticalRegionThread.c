@@ -6,7 +6,7 @@
  *     <none>
  */
 
-void __fastcall KeEnterCriticalRegionThread(__int64 a1)
+void __fastcall KeEnterCriticalRegionThread(struct _KTHREAD *a1)
 {
-  --*(_WORD *)(a1 + 484);
+  --a1->KernelApcDisable;
 }

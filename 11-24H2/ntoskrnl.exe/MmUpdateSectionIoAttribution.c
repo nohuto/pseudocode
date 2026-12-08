@@ -17,7 +17,7 @@ void __fastcall MmUpdateSectionIoAttribution(_QWORD *a1, __int64 a2)
 
   v6 = 0;
   v3 = 0LL;
-  v4 = MiLockSectionControlArea(a1, 1, &v6);
+  v4 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a1, 1, &v6);
   if ( v4 )
   {
     if ( a2 != (*(_QWORD *)(v4 + 120) & 0xFFFFFFFFFFFFFFF8uLL) )

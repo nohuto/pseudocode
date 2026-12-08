@@ -14,7 +14,7 @@
 NTSTATUS __fastcall CmpRecoverEnlistment(_QWORD *a1, __int64 a2, GUID *a3)
 {
   NTSTATUS result; // eax
-  int v6; // edi
+  NTSTATUS v6; // edi
   void *v7; // r8
   UNICODE_STRING GuidString; // [rsp+30h] [rbp-50h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+40h] [rbp-40h] BYREF

@@ -7,25 +7,27 @@
  *     <none>
  */
 
-_DWORD *__fastcall winrt::Udwm::Transitions::Private::Utils::WFRectToDpiScaledMarginRect(_DWORD *a1, __int64 a2)
+_DWORD *__fastcall winrt::Udwm::Transitions::Private::Utils::WFRectToDpiScaledMarginRect(
+        _DWORD *a1,
+        struct tagRECT *a2)
 {
   int v2; // eax
   float v3; // xmm0_4
-  float v4; // xmm2_4
+  LONG v4; // xmm2_4
   float v5; // xmm1_4
   float v6; // xmm2_4
   __m128 v7; // xmm3
   float v8; // xmm1_4
 
   v2 = (int)(*((double *)CDesktopManager::s_pDesktopManagerInstance + 53) * 8.0);
-  v3 = *(float *)(a2 + 8);
-  v4 = (float)v2 + *(float *)(a2 + 4);
-  *(float *)a2 = (float)v2 + *(float *)a2;
-  v5 = *(float *)(a2 + 12);
-  *(float *)(a2 + 4) = v4;
+  v3 = *(float *)&a2->right;
+  *(float *)&v4 = (float)v2 + *(float *)&a2->top;
+  *(float *)&a2->left = (float)v2 + *(float *)&a2->left;
+  v5 = *(float *)&a2->bottom;
+  a2->top = v4;
   v6 = (float)(2 * v2);
-  *(float *)(a2 + 8) = v3 - v6;
-  *(float *)(a2 + 12) = v5 - v6;
+  *(float *)&a2->right = v3 - v6;
+  *(float *)&a2->bottom = v5 - v6;
   v7 = (__m128)_mm_loadu_si128((const __m128i *)a2);
   *a1 = (int)v7.m128_f32[0];
   v8 = _mm_shuffle_ps(v7, v7, 85).m128_f32[0];

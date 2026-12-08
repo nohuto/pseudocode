@@ -75,38 +75,37 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
   __int64 v40; // rdi
   __int64 v41; // rbx
   __int64 v42; // r14
-  int v43; // r12d
+  unsigned int AllFlags; // r12d
   __int64 v44; // rbx
   __int64 v45; // rsi
   __int64 v46; // r14
   __int64 v47; // rdx
   unsigned __int8 v48[4]; // [rsp+30h] [rbp-D0h] BYREF
-  unsigned int v49; // [rsp+34h] [rbp-CCh] BYREF
-  int v50; // [rsp+38h] [rbp-C8h]
-  __int64 v51; // [rsp+40h] [rbp-C0h]
-  unsigned __int64 v52; // [rsp+48h] [rbp-B8h]
-  unsigned __int64 v53; // [rsp+50h] [rbp-B0h]
-  unsigned __int64 v54; // [rsp+58h] [rbp-A8h]
+  _KSCHEDULING_GROUP_POLICY v49; // [rsp+34h] [rbp-CCh] BYREF
+  __int64 v50; // [rsp+40h] [rbp-C0h]
+  unsigned __int64 v51; // [rsp+48h] [rbp-B8h]
+  unsigned __int64 v52; // [rsp+50h] [rbp-B0h]
+  unsigned __int64 v53; // [rsp+58h] [rbp-A8h]
   __int64 *ProcessorFlushList; // [rsp+60h] [rbp-A0h]
-  __int64 *v56; // [rsp+68h] [rbp-98h]
-  __int64 v57; // [rsp+70h] [rbp-90h]
-  __int128 v58; // [rsp+78h] [rbp-88h] BYREF
-  __int64 v59; // [rsp+88h] [rbp-78h]
-  _BYTE v60[96]; // [rsp+90h] [rbp-70h] BYREF
-  ULONG_PTR *v61; // [rsp+F0h] [rbp-10h]
-  int v62; // [rsp+108h] [rbp+8h]
-  _BYTE v63[40]; // [rsp+128h] [rbp+28h] BYREF
+  __int64 *v55; // [rsp+68h] [rbp-98h]
+  __int64 v56; // [rsp+70h] [rbp-90h]
+  __int128 v57; // [rsp+78h] [rbp-88h] BYREF
+  __int64 v58; // [rsp+88h] [rbp-78h]
+  _BYTE v59[96]; // [rsp+90h] [rbp-70h] BYREF
+  ULONG_PTR *v60; // [rsp+F0h] [rbp-10h]
+  int v61; // [rsp+108h] [rbp+8h]
+  _BYTE v62[40]; // [rsp+128h] [rbp+28h] BYREF
 
   v1 = a1;
-  v52 = a1;
+  v51 = a1;
   v48[0] = 0;
-  v59 = 0LL;
   v58 = 0LL;
-  memset_0(v60, 0, 0xB8uLL);
+  v57 = 0LL;
+  memset_0(v59, 0, 0xB8uLL);
   v2 = MI_IS_PHYSICAL_ADDRESS(v1);
   v3 = ((v1 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL;
   v4 = 0x200000LL;
-  v53 = 0x200000LL;
+  v52 = 0x200000LL;
   v5 = 1LL;
   v6 = 1;
   if ( v2 != 1 )
@@ -119,8 +118,8 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
       ++v6;
     }
     while ( v6 != v2 );
-    v1 = v52;
-    v53 = v4;
+    v1 = v51;
+    v52 = v4;
   }
   v7 = *(_QWORD *)v3;
   if ( v3 >= 0xFFFFF6FB7DBED000uLL
@@ -148,24 +147,24 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
     }
   }
   v12 = (v7 >> 12) & 0xFFFFFFFFFFLL;
-  v54 = v12;
-  MiInitializeLargePfnList((__int64)v60);
-  v61 = &MiSystemPartition;
-  v50 = 3;
-  v62 = 3;
+  v53 = v12;
+  MiInitializeLargePfnList((__int64)v59);
+  v60 = &MiSystemPartition;
+  v49.AllFlags = 3;
+  v61 = 3;
   v13 = MiPageToNode(v12);
-  MiInitializeColorBase(v1, v13 + 1, (__int64)v63);
-  if ( (int)MiGetPageTablePages((__int64)v60, 1uLL, 2, (__int64 *)&v58) < 0 )
+  MiInitializeColorBase(v1, v13 + 1, (__int64)v62);
+  if ( (int)MiGetPageTablePages((__int64)v59, 1uLL, 2, (__int64 *)&v57) < 0 )
   {
     return 0LL;
   }
   ProcessorFlushList = 0LL;
-  v15 = MiUnlinkPageChainHead((__int64)&v58);
-  v56 = v15;
+  v15 = MiUnlinkPageChainHead((__int64)&v57);
+  v55 = v15;
   *v15 = 0LL;
   v16 = 0xFFFFF68000000000uLL;
   v17 = (__int64)((unsigned __int128)((__int64)(v15 + 0x44000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3;
-  v51 = (v17 >> 63) + v17;
+  v50 = (v17 >> 63) + v17;
   v18 = (unsigned __int64 *)(((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v19 = *v18;
   if ( (unsigned __int64)v18 >= 0xFFFFF6FB7DBED000uLL
@@ -203,14 +202,14 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
   {
     v26 = -1610612732;
   }
-  v57 = (v3 << 25) - (v16 << 25);
-  ValidPte = MiMakeValidPte(v57 >> 16, v12, v26);
+  v56 = (v3 << 25) - (v16 << 25);
+  ValidPte = MiMakeValidPte(v56 >> 16, v12, v26);
   v29 = ValidPte;
   if ( ((unsigned __int8)(1 << (v2 - 1)) & (unsigned __int8)byte_140E2DA49) != 0 )
   {
     v29 = ValidPte & 0xFFFFFFFFFFFFFFDFuLL;
   }
-  v30 = MiMapPageInHyperSpaceWorker(v51, v48, 0x80000000);
+  v30 = MiMapPageInHyperSpaceWorker(v50, v48, 0x80000000);
   v31 = (unsigned __int64 *)v30;
   do
   {
@@ -221,11 +220,11 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
   MiUnmapPageInHyperSpaceWorker(v30, v48[0], 0x80000000);
   v32 = MiMakeValidPte(v3, v12, v27 != 0LL ? -1476395004 : -2013265916);
   v33 = v25;
-  v34 = v51;
+  v34 = v50;
   v35 = v32;
-  MiInitializePfnForOtherProcess(v51, v3, v33, 2560);
-  v36 = (__int64)v56;
-  v49 = 0;
+  MiInitializePfnForOtherProcess(v50, v3, v33, 2560);
+  v36 = (__int64)v55;
+  v49.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v36 + 24), 0x3FuLL) )
   {
     do
@@ -246,26 +245,26 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
     v2);
   if ( v2 == 3 )
   {
-    v38 = MiVaToFlushVm(v52);
+    v38 = MiVaToFlushVm(v51);
     ProcessorFlushList = MiGetProcessorFlushList();
     MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)v38, *((_DWORD *)ProcessorFlushList + 3), 8, 1);
     MiInsertLargeTbFlushEntry(v39, 3, v3);
   }
-  v40 = 48 * v54 - 0x220000000000LL;
+  v40 = 48 * v53 - 0x220000000000LL;
   if ( (*(_QWORD *)(v40 + 40) & 0x10000000000LL) != 0 )
   {
-    v50 = MiGetPfnPageSizeIndex(48 * v54 - 0x220000000000LL) + 1;
+    v49.AllFlags = MiGetPfnPageSizeIndex(48 * v53 - 0x220000000000LL) + 1;
   }
   v41 = 24576 * v5;
   v42 = 3 * v5;
-  v43 = v50;
+  AllFlags = v49.AllFlags;
   v44 = v40 + v41;
-  v45 = (v57 + 0x10000000) >> 16;
+  v45 = (v56 + 0x10000000) >> 16;
   v46 = 16 * v42;
   do
   {
     v44 -= v46;
-    v49 = 0;
+    v49.Value = 0;
     v45 -= 8LL;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v44 + 24), 0x3FuLL) )
     {
@@ -285,10 +284,10 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
         }
         else
         {
-          MiUpdateDemotedSubPage(v40, v44, v43);
+          MiUpdateDemotedSubPage(v40, v44, AllFlags);
         }
       }
-      v47 = v51;
+      v47 = v50;
       *(_QWORD *)(v44 + 8) = v45;
       MiSetPfnContainingFrame(v44, v47);
     }
@@ -298,7 +297,7 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
   while ( v37 );
   if ( v2 == 1 )
   {
-    MiUpdateLargePageBitMap((__int64)&MiSystemPartition, v54, v53 >> 12, 6);
+    MiUpdateLargePageBitMap((__int64)&MiSystemPartition, v53, v52 >> 12, 6);
   }
   if ( ProcessorFlushList )
   {

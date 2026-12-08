@@ -56,7 +56,7 @@ void __fastcall vSpUpdatePerPixelAlphaFromColorKey(
     v24 = cy;
     if ( a3 )
     {
-      ERECTL::operator*=((int *)&v22, &a3->left);
+      ERECTL::operator*=((int *)&v22, (XLATEOBJ *)a3);
       cy = v24;
       cx = v23;
       v9 = HIDWORD(v22);

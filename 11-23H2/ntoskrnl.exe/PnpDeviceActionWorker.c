@@ -191,7 +191,7 @@ LABEL_6:
         SchedulerAssist[5] &= v49;
         if ( v31 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -230,7 +230,7 @@ LABEL_6:
           v52[5] &= v53;
           if ( v31 )
           {
-            KiRemoveSystemWorkPriorityKick(v51);
+            KiRemoveSystemWorkPriorityKick((__int64)v51);
           }
         }
       }
@@ -254,7 +254,7 @@ LABEL_6:
           v56[5] &= v57;
           if ( v31 )
           {
-            KiRemoveSystemWorkPriorityKick(v55);
+            KiRemoveSystemWorkPriorityKick((__int64)v55);
           }
         }
       }
@@ -512,7 +512,7 @@ LABEL_42:
           v68[5] &= v69;
           if ( v31 )
           {
-            KiRemoveSystemWorkPriorityKick(v67);
+            KiRemoveSystemWorkPriorityKick((__int64)v67);
           }
         }
       }
@@ -539,7 +539,7 @@ LABEL_42:
           v72[5] &= v73;
           if ( v31 )
           {
-            KiRemoveSystemWorkPriorityKick(v71);
+            KiRemoveSystemWorkPriorityKick((__int64)v71);
           }
         }
       }
@@ -576,7 +576,7 @@ LABEL_42:
             v76[5] &= v77;
             if ( v31 )
             {
-              KiRemoveSystemWorkPriorityKick(v75);
+              KiRemoveSystemWorkPriorityKick((__int64)v75);
             }
           }
         }
@@ -601,7 +601,7 @@ LABEL_42:
             v80[5] &= v81;
             if ( v31 )
             {
-              KiRemoveSystemWorkPriorityKick(v79);
+              KiRemoveSystemWorkPriorityKick((__int64)v79);
             }
           }
         }
@@ -666,7 +666,7 @@ LABEL_42:
       v85[5] &= v84;
       if ( v31 )
       {
-        KiRemoveSystemWorkPriorityKick(v83);
+        KiRemoveSystemWorkPriorityKick((__int64)v83);
       }
     }
   }

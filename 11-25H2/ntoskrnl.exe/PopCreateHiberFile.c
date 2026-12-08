@@ -175,7 +175,15 @@ __int64 __fastcall PopCreateHiberFile(__int64 a1)
     Status = ZwSetInformationFile(FileHandle, &IoStatusBlock, v30, 0x28u, FileBasicInformation);
     if ( Status >= 0 )
     {
-      Status = ObpReferenceObjectByHandleWithTag((ULONG_PTR)FileHandle, 'bHoP', (__int64)&FileObject, 0LL, 0LL);
+      Status = ObpReferenceObjectByHandleWithTag(
+                 (ULONG_PTR)FileHandle,
+                 3,
+                 (__int64)IoFileObjectType,
+                 0,
+                 'bHoP',
+                 &FileObject,
+                 0LL,
+                 0LL);
       if ( Status < 0 )
       {
         goto LABEL_33;
@@ -228,7 +236,7 @@ LABEL_33:
               {
                 KeWaitForSingleObject(&v1->Event, Executive, 0, 0, 0LL);
               }
-              Status = PopSanityCheckHiberFile(FileHandle, (__int64)v1, &v14, &P, &NumberOfBytes);
+              Status = PopSanityCheckHiberFile(FileHandle, v1, &v14, &P, &NumberOfBytes);
               if ( Status >= 0 )
               {
                 Status = PopSetHiberFileMcb(P, (unsigned int)NumberOfBytes);

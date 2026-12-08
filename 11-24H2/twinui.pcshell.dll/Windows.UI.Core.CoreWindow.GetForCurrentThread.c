@@ -14,12 +14,12 @@
 __int64 __fastcall Windows::UI::Core::CoreWindow::GetForCurrentThread(__int64 a1, __int64 a2, __int64 a3, void **a4)
 {
   int ActivationFactoryByPCWSTR; // eax
-  CWin32ApplicationView *v5; // rbx
-  CWin32ApplicationView *v6; // rdi
+  struct IUnknown *v5; // rbx
+  struct IUnknown *v6; // rdi
   __int64 v7; // rbx
   _DWORD v9[4]; // [rsp+20h] [rbp-10h] BYREF
   CWin32ApplicationView *v10; // [rsp+40h] [rbp+10h] BYREF
-  CWin32ApplicationView *v11; // [rsp+48h] [rbp+18h]
+  struct IUnknown *v11; // [rsp+48h] [rbp+18h]
 
   v9[0] = 1294176261;
   v9[1] = 1102134314;
@@ -32,13 +32,13 @@ __int64 __fastcall Windows::UI::Core::CoreWindow::GetForCurrentThread(__int64 a1
                                 (void **)&v10,
                                 a4);
   __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
-  v5 = (CWin32ApplicationView *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v10);
+  v5 = (struct IUnknown *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v10);
   v11 = v5;
-  v6 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v5);
+  v6 = (struct IUnknown *)__abi_winrt_ptr_ctor(v5);
   v11 = v6;
-  __abi_winrt_ptr_dtor(v5);
-  v7 = __abi_winrt_ptr_ctor((__int64)v6);
-  __abi_winrt_ptr_dtor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v5);
+  v7 = __abi_winrt_ptr_ctor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
   __abi_winrt_ptr_dtor(v10);
   return v7;
 }

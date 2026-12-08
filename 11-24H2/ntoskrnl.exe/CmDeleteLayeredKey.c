@@ -120,7 +120,7 @@ __int64 __fastcall CmDeleteLayeredKey(__int64 a1, __int128 *a2, _QWORD *a3)
     CmpLockHashEntryExclusiveByKcb(v7);
     CmpLockKcbStackTopExclusiveRestShared((__int64)v36);
     CmpLockKcbStackExclusive((__int64)v37);
-    if ( CmpIsKeyDeletedForKeyBody(a1, 0LL) )
+    if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) )
     {
       started = 0;
       goto LABEL_22;

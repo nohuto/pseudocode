@@ -87,7 +87,7 @@ LABEL_16:
         if ( *((_QWORD *)&xmmword_1808269C0 + 1)
           || (wil::last_error_context::last_error_context((wil::last_error_context *)&Source),
               ThreadpoolTimer = CreateThreadpoolTimer(
-                                  _lambda_5035b992506f4af81a770c5842624510_::_lambda_invoker_cdecl_,
+                                  (PTP_TIMER_CALLBACK)_lambda_5035b992506f4af81a770c5842624510_::_lambda_invoker_cdecl_,
                                   &wil::details::g_featureStateManager,
                                   0LL),
               wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
@@ -149,7 +149,7 @@ LABEL_40:
         {
           wil::last_error_context::last_error_context((wil::last_error_context *)&Source);
           v16 = CreateThreadpoolTimer(
-                  _lambda_d51448ba32f8ef42e59400edd4566183_::_lambda_invoker_cdecl_,
+                  (PTP_TIMER_CALLBACK)_lambda_d51448ba32f8ef42e59400edd4566183_::_lambda_invoker_cdecl_,
                   &wil::details::g_featureStateManager,
                   0LL);
           wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(

@@ -74,7 +74,7 @@ __int64 __fastcall CDragDropHelper::DragEnterWithScroll(
         CDragDropHelper::InvalidateDragWithInfoCache((CDragDropHelper *)((char *)this - 8));
       }
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
     v12 = (void **)((char *)this + 24);
     if ( a3 )
     {

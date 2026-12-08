@@ -40,7 +40,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, char 
 {
   struct _KTHREAD *CurrentThread; // r14
   int *v5; // r12
-  int v7; // r13d
+  unsigned int v7; // r13d
   unsigned __int8 CurrentIrql; // di
   struct _KPRCB *CurrentPrcb; // rsi
   unsigned int v11; // r15d
@@ -58,7 +58,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, char 
   __int64 v23; // rdx
   __int64 *v24; // rcx
   char v25; // cl
-  volatile signed __int32 *v26; // r12
+  __int64 v26; // r12
   char v27; // al
   char v28; // r10
   int v29; // eax
@@ -72,12 +72,12 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, char 
   int v37; // [rsp+34h] [rbp-94h]
   unsigned __int16 v38; // [rsp+34h] [rbp-94h]
   __int64 v39; // [rsp+38h] [rbp-90h]
-  unsigned int v40; // [rsp+40h] [rbp-88h] BYREF
-  AutoBoost *v41; // [rsp+48h] [rbp-80h]
+  _KSCHEDULING_GROUP_POLICY v40; // [rsp+40h] [rbp-88h] BYREF
+  struct _KTHREAD *v41; // [rsp+48h] [rbp-80h]
   struct _KTHREAD *v42; // [rsp+50h] [rbp-78h]
   AutoBoost *v43; // [rsp+58h] [rbp-70h]
   __int64 v44; // [rsp+60h] [rbp-68h]
-  volatile signed __int32 v45; // [rsp+68h] [rbp-60h]
+  int v45; // [rsp+68h] [rbp-60h]
   char v46; // [rsp+D0h] [rbp+8h]
   int v47; // [rsp+D8h] [rbp+10h]
   bool v48; // [rsp+E0h] [rbp+18h]
@@ -223,29 +223,29 @@ LABEL_50:
     switch ( v25 )
     {
       case 1:
-        v26 = *(volatile signed __int32 **)(v22 + 24);
+        v26 = *(_QWORD *)(v22 + 24);
         v38 = *(_WORD *)(v22 + 18);
-        v41 = (AutoBoost *)v26;
-        v40 = 0;
-        while ( _interlockedbittestandset64(v26 + 16, 0LL) )
+        v41 = (struct _KTHREAD *)v26;
+        v40.Value = 0;
+        while ( _interlockedbittestandset64((volatile signed __int32 *)(v26 + 64), 0LL) )
         {
           do
           {
             KeYieldProcessorEx(&v40);
           }
-          while ( *((_QWORD *)v26 + 8) );
+          while ( *(_QWORD *)(v26 + 64) );
         }
-        v27 = *((_BYTE *)v26 + 388);
+        v27 = *(_BYTE *)(v26 + 388);
         v5 = a4;
         if ( v27 == 5 )
         {
           v28 = KiSignalThread((__int64)CurrentPrcb, (__int64)v41, v38, v39);
           if ( v28 )
           {
-            v43 = v41;
+            v43 = (AutoBoost *)v41;
             if ( (**(_BYTE **)(v39 + 32) & 0x7F) == 2 )
             {
-              KiWaitSatisfyMutant(*(int **)(v39 + 32), (__int64)v41, (__int64)CurrentPrcb);
+              KiWaitSatisfyMutant(*(int **)(v39 + 32), v41, CurrentPrcb);
             }
           }
         }
@@ -253,7 +253,7 @@ LABEL_50:
         {
           v28 = 0;
         }
-        *((_QWORD *)v41 + 8) = 0LL;
+        v41->ThreadLock = 0LL;
         ++*(_BYTE *)(v39 + 17);
         if ( v28 )
         {
@@ -270,7 +270,7 @@ LABEL_38:
         break;
       case 2:
         *(_BYTE *)(v22 + 17) = 5;
-        KiInsertQueueInternal(*(_QWORD *)(v22 + 24), (_QWORD *)v22);
+        KiInsertQueueInternal(*(_QWORD *)(v22 + 24), (LIST_ENTRY *)v22);
         v32 = *(_DWORD *)(BugCheckParameter2 + 4) - 1;
         *(_DWORD *)(BugCheckParameter2 + 4) = v32;
         if ( !v32 )
@@ -314,7 +314,7 @@ LABEL_40:
     v48 = v31;
   }
 LABEL_44:
-  KiExitDispatcher((_DWORD)CurrentPrcb, (a3 & 2) != 0 ? 3 : 0, 1, v7, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, (a3 & 2) != 0 ? (struct _KTHREAD *)3 : 0, 1, v7, CurrentIrql);
   if ( v48 )
   {
     if ( v42 != CurrentThread )
@@ -326,7 +326,7 @@ LABEL_44:
   }
   if ( v37 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   if ( v5 )
   {

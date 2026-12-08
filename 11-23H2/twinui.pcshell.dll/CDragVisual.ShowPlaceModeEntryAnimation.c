@@ -17,13 +17,13 @@ void __fastcall CDragVisual::ShowPlaceModeEntryAnimation(CDragVisual *this)
 {
   int v2; // eax
   int v3; // eax
-  __int64 v4[2]; // [rsp+30h] [rbp-38h] BYREF
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp-38h] BYREF
   tagRECT rc; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
   *(_QWORD *)&rc.left = *((_QWORD *)this + 6);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&rc.left);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v4, (__int64 *)&rc.left, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v4, (__int64 *)&rc.left, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&rc.left);
   if ( *((_DWORD *)this + 31) == 6 && *((_QWORD *)this + 11) )
   {
@@ -51,5 +51,5 @@ void __fastcall CDragVisual::ShowPlaceModeEntryAnimation(CDragVisual *this)
         (const char *)(unsigned int)v3);
     }
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v4);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v4);
 }

@@ -33,11 +33,12 @@ _BOOL8 __fastcall CPenSession::SystemInitialize(CPenSession *this)
   PSECURITY_DESCRIPTOR SecurityDescriptor; // [rsp+60h] [rbp+30h] BYREF
 
   v2 = 0;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     LODWORD(v20) = *((_DWORD *)this + 3);
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xDu,
       (__int64)&WPP_766d9c485f0b376a701ba301a5edcd47_Traceguids,
       "PENSERVICE_CPenSession::SystemInitialize");
@@ -236,11 +237,12 @@ LABEL_46:
       LocalFree(SecurityDescriptor);
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     LODWORD(v20) = v2;
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xEu,
       (__int64)&WPP_766d9c485f0b376a701ba301a5edcd47_Traceguids,
       "PENSERVICE_CPenSession::SystemInitialize",

@@ -28,18 +28,16 @@ __int64 __fastcall KeAdjustPriorityFloor(ULONG_PTR BugCheckParameter1, int a2, i
   int v14; // edx
   char v15; // al
   signed int v16; // eax
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  bool v19; // zf
+  bool v17; // zf
   __int64 result; // rax
-  unsigned int v21; // r8d
-  int v22; // edx
-  struct _SINGLE_LIST_ENTRY v23; // [rsp+50h] [rbp+8h] BYREF
-  unsigned int v24; // [rsp+60h] [rbp+18h] BYREF
+  unsigned int v19; // r8d
+  int v20; // edx
+  struct _SINGLE_LIST_ENTRY v21; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+60h] [rbp+18h] BYREF
 
   v3 = a3;
   v5 = a2;
-  v23.Next = 0LL;
+  v21.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -50,12 +48,12 @@ __int64 __fastcall KeAdjustPriorityFloor(ULONG_PTR BugCheckParameter1, int a2, i
     LOBYTE(a2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
   }
-  v24 = 0;
+  v22.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
   {
     do
     {
-      KeYieldProcessorEx(&v24);
+      KeYieldProcessorEx(&v22);
     }
     while ( *(_QWORD *)(BugCheckParameter1 + 64) );
   }
@@ -114,20 +112,20 @@ __int64 __fastcall KeAdjustPriorityFloor(ULONG_PTR BugCheckParameter1, int a2, i
   }
   else if ( (char)v11 < 16 )
   {
-    v22 = v11 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
-    if ( __OFSUB__(v22, v11) || v22 == v11 )
+    v20 = v11 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
+    if ( __OFSUB__(v20, v11) || v20 == v11 )
     {
-      v22 = *(char *)(BugCheckParameter1 + 563);
+      v20 = *(char *)(BugCheckParameter1 + 563);
     }
     v12 = v11 + *(char *)(BugCheckParameter1 + 870);
-    if ( v12 <= v22 )
+    if ( v12 <= v20 )
     {
-      v12 = v22;
+      v12 = v20;
     }
-    v21 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
-    if ( (unsigned __int8)(v21 >> 4) > v12 )
+    v19 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
+    if ( (unsigned __int8)(v19 >> 4) > v12 )
     {
-      v12 = (unsigned __int8)(v21 >> 4);
+      v12 = (unsigned __int8)(v19 >> 4);
     }
     if ( v12 >= 16 && (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) == 0 )
     {
@@ -138,29 +136,27 @@ __int64 __fastcall KeAdjustPriorityFloor(ULONG_PTR BugCheckParameter1, int a2, i
   if ( v16 )
   {
     _BitScanReverse((unsigned int *)&v16, v16);
-    v24 = 0;
+    v22.Value = 0;
     if ( v12 < v16 )
     {
       v12 = v16;
     }
   }
-  KiSetPriorityThread(BugCheckParameter1, &v23, v12);
-  v19 = v23.Next == 0LL;
+  KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, &v21, v12);
+  v17 = v21.Next == 0LL;
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-  if ( v19 )
+  if ( v17 )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v17) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);
   }
   else
   {
-    LOBYTE(v18) = CurrentIrql;
-    return KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v23, v18);
+    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v21, CurrentIrql);
   }
   return result;
 }

@@ -26,7 +26,7 @@ __int64 __fastcall lambda_f3af541e54fed362ec31214e5f0f3de2_::operator()(__int64 
 
   details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
     (__int64)&v4,
-    *(_QWORD *)(a1 + 24));
+    *(struct IObjectArray **)(a1 + 24));
   details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::Iterator::Iterator(
     (__int64)&v6,
     (__int64)&v4,

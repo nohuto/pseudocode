@@ -20,12 +20,12 @@ char __fastcall UmfdHostLifeTimeManager::AddInitialFonts(__int64 a1, __int64 a2)
   struct Gre::Base::SESSION_GLOBALS *v7; // rax
   __int64 v8; // rdx
   _KEVENT *v9; // rcx
-  bool v10; // bl
+  char v10; // bl
   __int64 v12; // rax
   __int64 v13; // [rsp+28h] [rbp-10h]
   __int64 v14; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96);
+  v2 = *(_QWORD *)(W32GetSessionState(a1) + 96);
   if ( KeReadStateEvent(*(PRKEVENT *)(v2 + 24232)) )
   {
     return 1;

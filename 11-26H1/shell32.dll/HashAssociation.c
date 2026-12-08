@@ -24,14 +24,10 @@ __int64 __fastcall HashAssociation(
   unsigned int v9; // ebx
   int v10; // eax
   __int64 v11; // rdx
-  LPVOID pv; // [rsp+20h] [rbp-28h] BYREF
-  DWORD cchLength[2]; // [rsp+28h] [rbp-20h]
-  __int64 v15; // [rsp+30h] [rbp-18h]
+  PROPVARIANT pv; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+30h]
 
-  pv = 0LL;
-  *(_QWORD *)cchLength = 0LL;
-  v15 = 0LL;
+  memset(&pv, 0, sizeof(pv));
   *a5 = 0LL;
   v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (__int64)&pv,
@@ -59,13 +55,13 @@ __int64 __fastcall HashAssociation(
           if ( v10 >= 0 )
           {
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&pv);
-            CharLowerBuffW((LPWSTR)pv, cchLength[0]);
+            CharLowerBuffW(*(LPWSTR *)&pv.vt, pv.ulVal);
             v10 = ComputeHashFromString((__int64)&pv, a5);
             v9 = v10;
             if ( v10 >= 0 )
             {
 LABEL_15:
-              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&pv);
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&pv);
               return v9;
             }
             v11 = 216LL;
@@ -101,9 +97,9 @@ LABEL_15:
     209LL,
     (__int64)"onecore\\shell\\lib\\userchoicehelpers\\userchoicecore.cpp",
     (const char *)(unsigned int)v8);
-  if ( pv )
+  if ( *(_QWORD *)&pv.vt )
   {
-    CoTaskMemFree(pv);
+    CoTaskMemFree(*(LPVOID *)&pv.vt);
   }
   return v9;
 }

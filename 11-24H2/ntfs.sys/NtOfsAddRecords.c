@@ -35,7 +35,7 @@ void __fastcall NtOfsAddRecords(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64
   memset(v10, 0, sizeof(v10));
   v10[12] = &v10[14];
   LOWORD(v10[41]) = 3;
-  NtfsAcquireExclusiveScbEx(a1, a2, 0LL);
+  NtfsAcquireExclusiveScbEx(a1, a2, 0);
   for ( i = 0; !i; i = 1 )
   {
     FindFirstIndexEntry((__int64)a1, a2, a4, (__int64)v10);
@@ -45,8 +45,7 @@ void __fastcall NtOfsAddRecords(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC00000BD, 0x2D0475u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741635, 0, 0, 2950261LL);
-      break;
+      NtfsRaiseStatusInternal(a1, 0xC00000BD, 0LL, 0LL, 2950261LL);
     }
     WORD5(v8) = *(_WORD *)a4;
     LOWORD(v8) = ((*(_WORD *)a4 + 3) & 0xFFFC) + 16;

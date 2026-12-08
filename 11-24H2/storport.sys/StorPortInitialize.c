@@ -21,7 +21,7 @@
 __int64 __fastcall StorPortInitialize(PDRIVER_OBJECT DriverObject, const UNICODE_STRING *a2, __int64 a3, __int64 a4)
 {
   char v8; // r12
-  unsigned int v9; // ecx
+  int v9; // ecx
   int v10; // ebx
   _DWORD *v11; // rdx
   void (__fastcall *v12)(PDRIVER_OBJECT, const UNICODE_STRING *); // rax
@@ -211,7 +211,7 @@ LABEL_21:
       goto LABEL_69;
     }
     RaCreateDriver((KSPIN_LOCK *)DriverObjectExtension);
-    v10 = RaInitializeDriver((__int64)DriverObjectExtension, (__int64)DriverObject, (__int64)PortData, a2);
+    v10 = RaInitializeDriver((__int64)DriverObjectExtension, DriverObject, (__int64)PortData, a2);
     if ( v10 < 0 )
     {
       goto LABEL_69;

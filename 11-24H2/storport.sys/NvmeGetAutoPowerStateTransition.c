@@ -44,7 +44,7 @@ __int64 __fastcall NvmeGetAutoPowerStateTransition(_SLIST_HEADER *SystemArgument
     *(_BYTE *)(v6 + 4136) = 12;
     DmaBuffer = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, ExtendedCommand, 1);
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x100u, v7, v8, *((__int64 *)&v8 + 1));
   return (unsigned int)DmaBuffer;
 }

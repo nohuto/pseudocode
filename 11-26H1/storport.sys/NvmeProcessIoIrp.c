@@ -275,7 +275,7 @@ LABEL_21:
             v53 = v36[5].Next;
             v55 = *(_QWORD *)(a1 + 16);
             v43 = KfRaiseIrql(2u);
-            v5 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _SLIST_ENTRY *, _DWORD, __int64 (__fastcall *)(), PVOID, bool, _SLIST_ENTRY *, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v55 + 128) + 1160LL) + 8LL) + 112LL))(
+            v5 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _SLIST_ENTRY *, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), PVOID, bool, _SLIST_ENTRY *, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v55 + 128) + 1160LL) + 8LL) + 112LL))(
                    *(_QWORD *)(*(_QWORD *)(v55 + 128) + 1160LL),
                    *(_QWORD *)(*(_QWORD *)(v55 + 128) + 8LL),
                    MdlAddress,
@@ -289,7 +289,7 @@ LABEL_21:
             if ( v5 == -1073741789 )
             {
               LOBYTE(v50) = !v51;
-              v5 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _SLIST_ENTRY *, _DWORD, __int64 (__fastcall *)(), PVOID, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v55 + 128) + 1160LL) + 8LL) + 88LL))(
+              v5 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _SLIST_ENTRY *, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), PVOID, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v55 + 128) + 1160LL) + 8LL) + 88LL))(
                      *(_QWORD *)(*(_QWORD *)(v55 + 128) + 1160LL),
                      *(_QWORD *)(*(_QWORD *)(v55 + 128) + 8LL),
                      MdlAddress,
@@ -307,7 +307,7 @@ LABEL_21:
             {
               return 259;
             }
-            FreeNVMeSGLBufferContext(*(_QWORD *)(a1 + 16), (__int64)IoAttributionHandle, 1);
+            FreeNVMeSGLBufferContext(*(_QWORD *)(a1 + 16), (_IRP *)IoAttributionHandle, 1);
             goto LABEL_21;
           }
           v5 = -1073741670;
@@ -351,7 +351,7 @@ LABEL_70:
     AttributionInformation.CurrentTime = KeQueryUnbiasedInterruptTimePrecise(&AttributionInformation.CurrentTime);
     IoRecordIoAttribution(v48, &AttributionInformation);
   }
-  StorPushRequestToDeviceQueue((__int64)v8, CurrentProcessorNumber, (signed __int64)a2);
+  StorPushRequestToDeviceQueue((__int64)v8, CurrentProcessorNumber, a2);
   if ( !_InterlockedCompareExchange(*(volatile signed __int32 **)&v8[2 * CurrentProcessorNumber + 6], 1, 0) )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v10 + 952));

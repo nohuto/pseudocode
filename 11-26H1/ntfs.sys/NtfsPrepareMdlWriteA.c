@@ -275,7 +275,7 @@ LABEL_97:
     v9 = 1;
     v35 = 1;
     IoSetTopLevelIrp(0LL);
-    NtfsUpdateFileTimestampsForModification((__int64)FileObject, FsContext[23].QuadPart, (__int64)FsContext2);
+    NtfsUpdateFileTimestampsForModification(FileObject, FsContext[23].QuadPart, (__int64)FsContext2);
     v39->Information = (unsigned int)v6;
     if ( !v34 )
     {

@@ -22,13 +22,13 @@ __int64 __fastcall STAThreadPool::QueueEventInvocation_Windows::Storage::Provide
   __int64 v8; // [rsp+38h] [rbp-18h] BYREF
   __int64 v9[2]; // [rsp+40h] [rbp-10h] BYREF
   IUnknown *v10; // [rsp+70h] [rbp+20h] BYREF
-  int v11; // [rsp+80h] [rbp+30h] BYREF
+  _FILETIME v11; // [rsp+80h] [rbp+30h] BYREF
   __int64 v12; // [rsp+88h] [rbp+38h] BYREF
 
-  v11 = a3;
+  v11.dwLowDateTime = a3;
   v12 = 0LL;
   if ( !a2
-    || (v11 = 2,
+    || (v11.dwLowDateTime = 2,
         v10 = a2,
         Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v12),
         v4 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall wil::ShellBindContextHelper::SetFindData(
         wil::ShellBindContextHelper *this,
-        struct _WIN32_FIND_DATAW *a2)
+        const struct _WIN32_FIND_DATAW *a2)
 {
   int v4; // ebx
   struct IFileSystemBindData2 *v6; // [rsp+20h] [rbp-18h] BYREF

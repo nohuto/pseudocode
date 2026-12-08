@@ -138,7 +138,7 @@ char __fastcall RtlpCreateSplitBlock(
   unsigned __int16 v119; // [rsp+B8h] [rbp+20h]
   __int16 v120; // [rsp+B8h] [rbp+20h]
   unsigned __int16 v121; // [rsp+B8h] [rbp+20h]
-  int v122; // [rsp+C8h] [rbp+30h]
+  unsigned int v122; // [rsp+C8h] [rbp+30h]
 
   *(_BYTE *)(a3 + 15) = 0;
   *(_BYTE *)(a3 + 10) = a4;

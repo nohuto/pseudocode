@@ -61,7 +61,7 @@ LABEL_8:
   {
     (*(void (__fastcall **)(CManipulation *))(*(_QWORD *)this + 8LL))(this);
     v2 = v12;
-    v10 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall *)(void *), CManipulation *, __int64))(**(_QWORD **)(*((_QWORD *)v12 + 2) + 5728LL) + 152LL))(
+    v10 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall *)(char *), CManipulation *, __int64))(**(_QWORD **)(*((_QWORD *)v12 + 2) + 5728LL) + 152LL))(
             *(_QWORD *)(*((_QWORD *)v12 + 2) + 5728LL),
             CManipulation::s_ResetDeltaProperties,
             this,

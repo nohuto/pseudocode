@@ -131,7 +131,7 @@ void __fastcall NtfsDeleteUsnSpecial(__int64 a1, __int64 a2)
     *(_DWORD *)(a2 + 8) |= 1u;
     v25 = (int *)(a2 + 8);
   }
-  NtfsAcquireExclusiveVcb(a1, v5, 1);
+  NtfsAcquireExclusiveVcb((GUID *)a1, v5, 1);
   if ( (*(_DWORD *)(v5 + 4) & 0x8000823) != 1 )
   {
     if ( NtfsStatusDebugFlags )

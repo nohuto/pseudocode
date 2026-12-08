@@ -49,10 +49,10 @@ __int64 PopThermalStateTransitionWorker()
       byte_140F0BE53 = 0;
       v1 = 3;
     }
-    PopReleaseRwLock(&PopThermalStateTransitionContext);
+    PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemThermalInfo);
     PopThermalStandbyEndTracking(v1);
-    PopReleaseRwLock(&PopSystemThermalInfo);
+    PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
     v3[2] = 0;
     memset((char *)v4 + 8, 0, 24);
     v3[0] = v0;
@@ -67,5 +67,5 @@ __int64 PopThermalStateTransitionWorker()
     PopReleasePolicyLock();
   }
   PopOkayToQueueNextWorkItem((__int64)&PopThermalStateTransitionWorkItem);
-  return PopReleaseRwLock(&PopThermalStateTransitionContext);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
 }

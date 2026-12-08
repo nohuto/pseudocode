@@ -27,7 +27,7 @@ void __fastcall FsRtlReleasePushLock(signed __int64 *BugCheckParameter2)
   }
   if ( (v2 & 2) != 0 || v2 != _InterlockedCompareExchange64(BugCheckParameter2, v4, v2) )
   {
-    ExfReleasePushLock(BugCheckParameter2);
+    ExfReleasePushLock((struct _LIST_ENTRY *)BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
   KeLeaveCriticalRegion();

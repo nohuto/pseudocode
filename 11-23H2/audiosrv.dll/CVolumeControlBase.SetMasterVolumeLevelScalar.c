@@ -74,23 +74,23 @@ __int64 __fastcall CVolumeControlBase::SetMasterVolumeLevelScalar(
   v11 = 1;
   if ( a2 != Wiper )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qg_guid_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, v9, this, a2, a3);
+      WPP_SF_qg_guid_(WPP_GLOBAL_Control->Logger, 0x17u, v9, this, a2, a3);
     }
     v12 = (CVolumeUnit *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                            (_QWORD *)this + 10,
                            *((unsigned int *)this + 28));
     DB = CVolumeUnit::GetDB(v12);
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v37[0] = *((_DWORD *)this + 28);
       WPP_SF_qdg(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x18u,
         (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
         this,
@@ -125,15 +125,15 @@ __int64 __fastcall CVolumeControlBase::SetMasterVolumeLevelScalar(
                            (_QWORD *)this + 10,
                            *((unsigned int *)this + 28));
     v24 = CVolumeUnit::GetDB(v23) - DB;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v25 = (CVolumeUnit *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                              (_QWORD *)this + 10,
                              *((unsigned int *)this + 28));
       v26 = CVolumeUnit::GetDB(v25);
-      WPP_SF_qggg(*((_QWORD *)WPP_GLOBAL_Control + 2), v27, v28, this, v24, v26, DB);
+      WPP_SF_qggg(WPP_GLOBAL_Control->Logger, v27, v28, this, v24, v26, DB);
     }
     v29 = 0;
     if ( *((_DWORD *)this + 29) )
@@ -146,9 +146,9 @@ __int64 __fastcall CVolumeControlBase::SetMasterVolumeLevelScalar(
                                  (_QWORD *)this + 10,
                                  v29);
           v31 = CVolumeUnit::GetDB(v30) + v24;
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             v32 = (CVolumeUnit *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                                    (_QWORD *)this + 10,
@@ -156,7 +156,7 @@ __int64 __fastcall CVolumeControlBase::SetMasterVolumeLevelScalar(
             v33 = CVolumeUnit::GetDB(v32);
             v37[0] = v29;
             WPP_SF_qdgg(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x1Au,
               (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
               this,

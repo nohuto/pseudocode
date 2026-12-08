@@ -17,7 +17,7 @@ void __fastcall DpiFdoDpcForIsr(_KDPC *Dpc, _QWORD *DeferredContext, __int64 Sys
 {
   __int64 v4; // rbx
   __int64 v5; // rdi
-  __int64 (__fastcall *v6)(); // rax
+  void (__fastcall *v6)(__int64); // rax
   _QWORD *v7; // rdi
   DXGADAPTER *DxgAdapter; // rax
   DXGADAPTER *v9; // rsi
@@ -34,7 +34,7 @@ void __fastcall DpiFdoDpcForIsr(_KDPC *Dpc, _QWORD *DeferredContext, __int64 Sys
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel(*(PKSPIN_LOCK *)(v4 + 1488), &LockHandle);
   *(LARGE_INTEGER *)(v4 + 16 * (*(unsigned int *)(v4 + 1496) + 94LL)) = KeQueryPerformanceCounter(0LL);
-  v6 = *(__int64 (__fastcall **)())(v5 + 192);
+  v6 = *(void (__fastcall **)(__int64))(v5 + 192);
   v7 = *(_QWORD **)(v4 + 48);
   if ( v6 == DxgNotifyDpcCB )
   {
@@ -73,7 +73,7 @@ void __fastcall DpiFdoDpcForIsr(_KDPC *Dpc, _QWORD *DeferredContext, __int64 Sys
   }
   else
   {
-    ((void (__fastcall *)(_QWORD))v6)(*(_QWORD *)(v4 + 48));
+    v6(*(_QWORD *)(v4 + 48));
   }
   *(LARGE_INTEGER *)(v4 + 16LL * *(unsigned int *)(v4 + 1496) + 1512) = KeQueryPerformanceCounter(0LL);
   *(_DWORD *)(v4 + 1496) = ((unsigned __int8)*(_DWORD *)(v4 + 1496) + 1) & 0x3F;

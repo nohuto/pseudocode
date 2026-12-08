@@ -34,11 +34,11 @@ __int64 __fastcall PspLookupProcessQuotaBlock(void *a1, unsigned __int64 a2, int
   v9 = (struct _KTHREAD *)(PspQuotaBlockTable + 24LL * (unsigned int)PspHashKeyValue((__int64)a1, a2));
   if ( a4 )
   {
-    PspLockQuotaListExclusive((__int64)CurrentThread, v9);
+    PspLockQuotaListExclusive(CurrentThread, v9);
   }
   else
   {
-    PspLockQuotaListShared((__int64)CurrentThread, (volatile signed __int64 *)&v9->Header.Lock, v10, v11);
+    PspLockQuotaListShared(CurrentThread, (volatile signed __int64 *)&v9->Header.Lock, v10, v11);
   }
   if ( a1 )
   {

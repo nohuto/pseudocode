@@ -25,7 +25,7 @@ __int64 __fastcall CheckFeatureDependencies(__int64 a1, int a2, __int64 a3, char
   {
     v12 = *(int *)(*(_QWORD *)a3 + 4 * i);
     v16 = 0;
-    IsFeatureEnabled = DxgkIsFeatureEnabled(a1, (unsigned int)v12, 0LL, &v16);
+    IsFeatureEnabled = DxgkIsFeatureEnabled(a1, v12, 0, &v16);
     if ( IsFeatureEnabled < 0 )
     {
       WdLogSingleEntry3(2LL, v12, v6, a1);

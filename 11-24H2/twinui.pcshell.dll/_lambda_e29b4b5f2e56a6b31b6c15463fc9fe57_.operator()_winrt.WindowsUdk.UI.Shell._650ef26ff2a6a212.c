@@ -25,43 +25,42 @@ __int64 __fastcall lambda_e29b4b5f2e56a6b31b6c15463fc9fe57_::operator()_winrt::W
   char v6; // bl
   __int64 v7; // rbx
   int v8; // eax
-  __int64 v10; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-10h]
-  __int64 v12; // [rsp+60h] [rbp+28h] BYREF
-  __int64 v13; // [rsp+68h] [rbp+30h] BYREF
-  __int64 *v14; // [rsp+70h] [rbp+38h]
-  volatile signed __int32 *v15; // [rsp+78h] [rbp+40h] BYREF
+  __int64 v10[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v11; // [rsp+60h] [rbp+28h] BYREF
+  __int64 v12; // [rsp+68h] [rbp+30h] BYREF
+  __int64 *v13; // [rsp+70h] [rbp+38h]
+  volatile signed __int32 *v14; // [rsp+78h] [rbp+40h] BYREF
 
-  v14 = a3;
-  v13 = a2;
+  v13 = a3;
+  v12 = a2;
   wil::com_ptr_t<IWeakReference,wil::err_exception_policy>::try_query<Windows::Internal::Shell::Experience::INetworkFlyoutExperienceManager>(
     a1 + 1,
-    &v12);
-  if ( v12 )
+    &v11);
+  if ( v11 )
   {
     winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-      a3,
-      &v13);
-    v11 = 0LL;
-    v10 = *winrt::impl::consume_Windows_UI_WindowManagement_IDisplayRegion<winrt::Windows::UI::WindowManagement::IDisplayRegion>::WorkAreaOffset(
-             &v13,
-             &v15);
+      (RTL_SRWLOCK *)a3,
+      &v12);
+    v10[1] = 0LL;
+    v10[0] = *winrt::impl::consume_Windows_UI_WindowManagement_IDisplayRegion<winrt::Windows::UI::WindowManagement::IDisplayRegion>::WorkAreaOffset(
+                &v12,
+                &v14);
     v5 = winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabView<winrt::Windows::Internal::UI::Shell::IWindowTabView>::IconFontFamily(
-           &v13,
-           &v15);
+           &v12,
+           &v14);
     v6 = winrt::operator==(v5, (char *)L"LogonWebHost");
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
     if ( v6 )
     {
       *(_BYTE *)(*a1 + 104) = 1;
-      v11 = 0x42C8000042C80000LL;
+      v10[1] = 0x42C8000042C80000LL;
     }
     v7 = *a1;
-    v8 = winrt::impl::consume_Windows_Storage_Streams_IRandomAccessStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::Size(&v13);
-    CNetworkExperienceManager::ShowFlyout(v7, (const struct Windows::Foundation::Rect *)&v10, v8);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
+    v8 = winrt::impl::consume_Windows_Storage_Streams_IRandomAccessStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::Size(&v12);
+    CNetworkExperienceManager::ShowFlyout(v7, (const struct Windows::Foundation::Rect *)v10, v8);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v12);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)a3);
   return 0LL;
 }

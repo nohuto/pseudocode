@@ -254,7 +254,9 @@ LABEL_20:
     v23 = v46;
     v18[16] = 2;
     *(_OWORD *)(v18 + 17) = v15;
-    v24 = ConvertMonitorCapablitiesOrigin(*((unsigned __int8 *)v9 + v23 + 57), v18 + 21);
+    v24 = ConvertMonitorCapablitiesOrigin(
+            *((unsigned __int8 *)v9 + v23 + 57),
+            (struct _D3DKMDT_MONITOR_FREQUENCY_RANGE *)(v18 + 21));
     v45 = v24;
     if ( v24 < 0 )
     {

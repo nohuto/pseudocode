@@ -97,7 +97,7 @@ __int64 __fastcall CDecodeStream::Resume(CDecodeStream *this, int a2)
                         0LL);
     if ( StreamOnHGlobal < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)ppstm);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)ppstm);
       return (unsigned int)StreamOnHGlobal;
     }
 LABEL_11:

@@ -27,7 +27,7 @@ __int64 KiCompleteBootProcessorContextInitialization()
   {
     KiResetBootProcessorApicMask();
   }
-  started = KiInitializePrcbContext((__int64)CurrentPrcb, 0);
+  started = KiInitializePrcbContext(CurrentPrcb, 0);
   if ( started >= 0 )
   {
     if ( MmAllocateIsrStack(&CurrentPrcb->IsrStack, 0)

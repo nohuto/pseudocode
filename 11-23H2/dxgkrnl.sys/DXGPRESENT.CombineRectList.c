@@ -23,21 +23,21 @@ __int64 __fastcall DXGPRESENT::CombineRectList(
         LONG a6)
 {
   const struct _D3DKMT_PRESENT *v7; // rsi
-  unsigned int i; // edx
-  unsigned int top; // ecx
+  unsigned __int32 i; // edx
+  unsigned __int32 top; // ecx
   __int64 v11; // rax
   unsigned __int64 v12; // rax
   __int64 result; // rax
-  const struct tagRECT *v14; // r13
+  struct tagRECT *v14; // r13
   LONG v15; // r14d
   LONG v16; // r10d
   LONG v17; // r15d
   LONG v18; // r11d
   LONG v19; // r9d
   LONG v20; // r8d
-  const struct tagRECT *v21; // r12
-  int v22; // edx
-  int v23; // ecx
+  struct tagRECT *v21; // r12
+  LONG v22; // edx
+  LONG v23; // ecx
   char v24; // al
   LONG left; // ecx
   LONG v26; // edx
@@ -67,7 +67,7 @@ __int64 __fastcall DXGPRESENT::CombineRectList(
   struct tagRECT *v50; // rdx
   __m128i v51; // xmm0
   struct _D3DKMT_PRESENTFLAGS::$BA08BA2D655121A02C65791D10AFAA35::$9C41924AA1A34A6454565F13D6F625B0 Value; // edx
-  unsigned int v53; // edi
+  unsigned __int32 v53; // edi
   const struct _D3DKMT_PRESENT *v54; // r13
   const struct DXGDEVICE *v55; // r12
   __int64 v56; // rax
@@ -87,7 +87,7 @@ __int64 __fastcall DXGPRESENT::CombineRectList(
   struct tagRECT v70; // [rsp+88h] [rbp-51h] BYREF
   const struct DXGDEVICE *v71; // [rsp+98h] [rbp-41h]
   const struct _D3DKMT_PRESENT *v72; // [rsp+A0h] [rbp-39h]
-  const struct tagRECT *v73; // [rsp+A8h] [rbp-31h]
+  struct tagRECT *v73; // [rsp+A8h] [rbp-31h]
   struct tagRECT v74; // [rsp+B0h] [rbp-29h] BYREF
   __int64 v75; // [rsp+C0h] [rbp-19h]
   struct tagRECT v76; // [rsp+C8h] [rbp-11h] BYREF

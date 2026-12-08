@@ -88,7 +88,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
             v9 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v1 + 128);
             winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
               v8,
-              (_QWORD *)(v1 + 128));
+              (struct IUnknown *)(v1 + 128));
           }
           else
           {

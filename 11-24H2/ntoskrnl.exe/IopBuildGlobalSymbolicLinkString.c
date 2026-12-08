@@ -124,7 +124,7 @@ LABEL_14:
   }
   else
   {
-    DeviceInterfaceSymbolicLinkName = IopAllocateUnicodeString((__int64)a2, v13);
+    DeviceInterfaceSymbolicLinkName = IopAllocateUnicodeString(a2, v13);
     if ( DeviceInterfaceSymbolicLinkName < 0 )
     {
       goto LABEL_23;
@@ -143,7 +143,7 @@ LABEL_14:
     RtlFreeAnsiString(v14);
   }
 LABEL_23:
-  PnpUnicodeStringToWstrFree(v5, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v5, (UNICODE_STRING *)a1);
   if ( v4 )
   {
     ExFreePoolWithTag(v4, 0);

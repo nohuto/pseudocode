@@ -39,7 +39,7 @@ __int64 CallInstallNewAppxThemes()
   struct Windows::Internal::StateRepository::IAppExtension *v18; // [rsp+30h] [rbp-98h] BYREF
   __int64 *v19; // [rsp+38h] [rbp-90h] BYREF
   LPVOID v20; // [rsp+40h] [rbp-88h] BYREF
-  LPVOID v21; // [rsp+48h] [rbp-80h] BYREF
+  RTL_SRWLOCK v21; // [rsp+48h] [rbp-80h] BYREF
   __int128 v22; // [rsp+50h] [rbp-78h] BYREF
   __int64 v23; // [rsp+60h] [rbp-68h]
   __int64 v24; // [rsp+68h] [rbp-60h]
@@ -158,8 +158,8 @@ __int64 CallInstallNewAppxThemes()
         if ( !(_BYTE)v33 )
         {
           v10 = v18;
-          v21 = v20;
-          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v21);
+          v21.Ptr = v20;
+          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v21);
           v11 = ThemeAppModelWrapper::InstallThemePackFromExtension((__int64 *)&v21, v10);
           if ( v11 < 0 )
           {

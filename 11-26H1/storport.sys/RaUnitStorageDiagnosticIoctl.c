@@ -22,7 +22,7 @@ NTSTATUS __fastcall RaUnitStorageDiagnosticIoctl(__int64 a1, __int64 a2)
   char *v6; // r15
   size_t v7; // r13
   _DWORD *v8; // r14
-  int v9; // esi
+  NTSTATUS v9; // esi
   int v10; // ecx
   int v12; // eax
   int v13; // ecx
@@ -78,13 +78,13 @@ NTSTATUS __fastcall RaUnitStorageDiagnosticIoctl(__int64 a1, __int64 a2)
     }
     if ( *(_DWORD *)(v2 + 16) < 0x14u || (unsigned int)v7 < 0x24 )
     {
-      v9 = -1073741820;
+      v9 = STATUS_INFO_LENGTH_MISMATCH;
       goto LABEL_35;
     }
     if ( *v8 != 20 || v8[1] != 20 || (v10 = v8[3]) == 0 || v10 >= 4 || (int)v8[4] >= 1 )
     {
 LABEL_4:
-      v9 = -1073741811;
+      v9 = STATUS_INVALID_PARAMETER;
 LABEL_35:
       *(_QWORD *)(a2 + 56) = 0LL;
       goto LABEL_36;
@@ -122,7 +122,7 @@ LABEL_35:
         if ( v13 == 6 )
         {
           *v8 = 36;
-          v9 = -2147483643;
+          v9 = STATUS_BUFFER_OVERFLOW;
           v8[6] = *((_DWORD *)v6 + 15);
           v14 = *(_OWORD *)(v6 + 44);
           v8[1] = 36;
@@ -153,14 +153,14 @@ LABEL_35:
   }
   else
   {
-    v9 = -1073741790;
+    v9 = STATUS_ACCESS_DENIED;
   }
 LABEL_31:
   if ( v6 )
   {
     ExFreePoolWithTag(v6, 'rSaR');
   }
-  if ( (int)(v9 + 0x80000000) >= 0 && v9 != -2147483643 )
+  if ( (int)(v9 + 0x80000000) >= 0 && v9 != STATUS_BUFFER_OVERFLOW )
   {
     goto LABEL_35;
   }

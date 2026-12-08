@@ -57,7 +57,7 @@ __int64 __fastcall CmpCreateRegistryRoot(__int64 a1, __int64 a2)
     v14 = 576;
     v16 = v3;
     v17 = 0LL;
-    inserted = ObCreateObject(0, CmKeyObjectType, (__int64)v11, 0, 0, 112, 0, 0, &Object);
+    inserted = ObCreateObject(0, (POBJECT_TYPE)CmKeyObjectType, (__int64)v11, 0, 0, 112, 0, 0, &Object);
     ExFreePoolWithTag(v3, 0);
     if ( inserted >= 0 )
     {

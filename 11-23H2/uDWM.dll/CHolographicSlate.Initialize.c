@@ -37,7 +37,7 @@ __int64 __fastcall CHolographicSlate::Initialize(
   v5 = (_QWORD *)((char *)this + 24);
   v10 = *(_QWORD *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6) + 32LL);
   v11 = *(__int64 (__fastcall **)(__int64, GUID *, _QWORD *))(*(_QWORD *)v10 + 216LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 3);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 3);
   v12 = v11(v10, &GUID_adbab0af_769d_40da_a180_540472cbcc34, v5);
   v13 = v12;
   if ( v12 >= 0 )

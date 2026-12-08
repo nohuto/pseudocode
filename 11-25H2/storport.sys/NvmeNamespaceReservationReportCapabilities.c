@@ -35,7 +35,7 @@ __int64 __fastcall NvmeNamespaceReservationReportCapabilities(__int64 a1, __int6
       *(_QWORD *)(*(_QWORD *)&v6->Type + 4200LL) = v6;
       *(_QWORD *)(*(_QWORD *)&v6->Type + 4216LL) = a1;
       v4 = NvmeControllerProcessCommandSync(*(volatile signed __int32 **)(a1 + 16), v6, 0);
-      NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)v6);
+      NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), v6);
     }
     else
     {

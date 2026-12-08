@@ -15,20 +15,20 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterable
         __int64 **a1,
         _QWORD *a2)
 {
-  _QWORD *v3; // rbx
-  _QWORD *v4; // rax
-  _QWORD *v6; // [rsp+48h] [rbp+10h] BYREF
+  IUnknownVtbl *v3; // rbx
+  IUnknownVtbl *lpVtbl; // rax
+  struct IUnknown v6; // [rsp+48h] [rbp+10h] BYREF
 
-  v6 = a2;
+  v6.lpVtbl = (IUnknownVtbl *)a2;
   v3 = 0LL;
   winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
     a1,
     &v6);
   if ( _lambda_4e5520e07e2a58037a4a6cdfef71092b_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 *)&v6) )
   {
-    v4 = v6;
-    v6 = 0LL;
-    v3 = v4;
+    lpVtbl = v6.lpVtbl;
+    v6.lpVtbl = 0LL;
+    v3 = lpVtbl;
   }
   *a2 = v3;
   _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v6);

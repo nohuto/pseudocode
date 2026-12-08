@@ -22,8 +22,8 @@ void __fastcall CFSDropTarget::~CFSDropTarget(CFSDropTarget *this)
   *(_QWORD *)this = &CFSDropTarget::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CFSDropTarget::`vftable'{for `IDropTarget'};
   *((_QWORD *)this + 3) = &CFSDropTarget::`vftable'{for `IEnterpriseDropTarget'};
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
-  SafeRelease<IViewSettings>((__int64 *)this + 15);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 15);
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 16LL))(*((_QWORD *)this + 5));
   v2 = (volatile signed __int32 **)((char *)this + 176);
   v3 = *((_QWORD *)this + 22);
@@ -38,5 +38,5 @@ void __fastcall CFSDropTarget::~CFSDropTarget(CFSDropTarget *this)
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)this + 19);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

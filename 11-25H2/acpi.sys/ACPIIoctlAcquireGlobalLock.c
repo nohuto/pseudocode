@@ -6,17 +6,17 @@
  *     ACPIAsyncAcquireGlobalLock
  */
 
-__int64 __fastcall ACPIIoctlAcquireGlobalLock(__int64 a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlAcquireGlobalLock(__int64 a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v3; // eax
+  unsigned int Length; // eax
   unsigned int v5; // ebx
   __int64 result; // rax
   _IRP *MasterIrp; // rbx
   _MDL *Pool2; // rax
 
-  v3 = *(_DWORD *)(a3 + 8);
+  Length = a3->Parameters.Read.Length;
   a2->IoStatus.Information = 0LL;
-  if ( v3 < 0x10 )
+  if ( Length < 0x10 )
   {
     v5 = -1073741820;
 LABEL_3:

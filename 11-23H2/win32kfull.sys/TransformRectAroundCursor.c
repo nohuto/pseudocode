@@ -9,7 +9,7 @@
 
 void __fastcall TransformRectAroundCursor(
         struct MOVESIZEDATA *a1,
-        struct tagRECT *a2,
+        const struct tagRECT *a2,
         unsigned __int16 a3,
         struct tagRECT *a4,
         struct tagRECT *a5,
@@ -22,7 +22,7 @@ void __fastcall TransformRectAroundCursor(
   LONG right; // eax
 
   v9 = a3;
-  TransformRectAroundPoint(a2, a3, a4, a5, a6, *(_QWORD *)((char *)a1 + 268));
+  TransformRectAroundPoint((RECT *)a2, a3, a4, a5, a6, *(_QWORD *)((char *)a1 + 268));
   if ( (W32GetCurrentThreadDpiAwarenessContext() & 0xF) == 2 )
   {
     if ( a4 )

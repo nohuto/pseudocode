@@ -20,7 +20,7 @@
 
 void __fastcall UndockedSearchAppExperienceManager::UnboostPriority(_TP_TIMER **this)
 {
-  __int64 (__fastcall ****v2)(_QWORD, GUID *, __int64 *); // rcx
+  _TP_TIMER **v2; // rcx
   int v3; // edi
   int v4; // eax
   _DWORD *v5; // rcx
@@ -43,14 +43,14 @@ void __fastcall UndockedSearchAppExperienceManager::UnboostPriority(_TP_TIMER **
   }
   *((_BYTE *)this + 776) = 0;
   UndockedSearchAppExperienceManager::UnboostDiskIoImportance((UndockedSearchAppExperienceManager *)this);
-  v2 = (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(this + 8);
+  v2 = this + 8;
   if ( !this[8] )
   {
     goto LABEL_6;
   }
   v10 = 0LL;
   v4 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IViewResourcePolicies>(
-         v2,
+         (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v2,
          &v10);
   if ( v4 < 0 )
   {

@@ -17,7 +17,7 @@ CLegacyRemotingSwapChain *__fastcall CLegacyRemotingSwapChain::CLegacyRemotingSw
         HINSTANCE a6)
 {
   __int64 v9; // rdx
-  __int64 v10; // rax
+  struct _UNSIGNED_RATIO v10; // rax
 
   CDeviceResourceT<CMILCOMBaseT<ISwapChain,IDeviceResource,CMilObjectDeleter>>::CDeviceResourceT<CMILCOMBaseT<ISwapChain,IDeviceResource,CMilObjectDeleter>>((__int64)this);
   *((_QWORD *)this + 1) = &CLegacyRemotingSwapChain::`vftable'{for `IPixelFormat'};
@@ -28,13 +28,13 @@ CLegacyRemotingSwapChain *__fastcall CLegacyRemotingSwapChain::CLegacyRemotingSw
     v9);
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)this + 8,
-    (__int64)a4);
+    (struct ID3D11Texture2D *)a4);
   *((_QWORD *)this + 9) = 0LL;
   *((_QWORD *)this + 10) = a6;
-  v10 = (__int64)*a3;
+  v10 = *a3;
   *((_QWORD *)this + 11) = 0LL;
   *((_QWORD *)this + 12) = 0LL;
-  *((_QWORD *)this + 13) = v10;
+  *((struct _UNSIGNED_RATIO *)this + 13) = v10;
   *((_QWORD *)this + 14) = (char *)this + 120;
   *((_DWORD *)this + 30) = 0;
   *((_QWORD *)this + 23) = a5;

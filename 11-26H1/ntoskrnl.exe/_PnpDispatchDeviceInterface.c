@@ -32,7 +32,7 @@ __int64 __fastcall PnpDispatchDeviceInterface(_QWORD *a1, const WCHAR *a2, __int
   unsigned int v18; // ebp
   __int64 v19; // r12
   _DWORD *v20; // r13
-  __int64 v21; // r14
+  DEVPROPKEY *v21; // r14
   int DeviceInterfaceMappedPropertyFromRegValue; // ecx
   unsigned int i; // r9d
   __int64 v24; // r8
@@ -163,7 +163,7 @@ LABEL_28:
   v18 = *(_DWORD *)(a5 + 40);
   v19 = *(_QWORD *)(a5 + 32);
   v20 = *(_DWORD **)(a5 + 24);
-  v21 = *(_QWORD *)(a5 + 16);
+  v21 = *(DEVPROPKEY **)(a5 + 16);
   DeviceInterfaceMappedPropertyFromRegValue = -1073741802;
   *v17 = 0;
   v33 = v16;
@@ -172,12 +172,12 @@ LABEL_28:
     for ( i = 0; i < 3; ++i )
     {
       v24 = (__int64)*(&off_140BE5380 + 2 * i);
-      if ( v24 && *(_DWORD *)(v21 + 16) == *(_DWORD *)(v24 + 16) )
+      if ( v24 && v21->pid == *(_DWORD *)(v24 + 16) )
       {
-        v25 = *(_QWORD *)v21 - *(_QWORD *)v24;
-        if ( *(_QWORD *)v21 == *(_QWORD *)v24 )
+        v25 = *(_QWORD *)&v21->fmtid.Data1 - *(_QWORD *)v24;
+        if ( *(_QWORD *)&v21->fmtid.Data1 == *(_QWORD *)v24 )
         {
-          v25 = *(_QWORD *)(v21 + 8) - *(_QWORD *)(v24 + 8);
+          v25 = *(_QWORD *)v21->fmtid.Data4 - *(_QWORD *)(v24 + 8);
         }
         if ( !v25 )
         {
@@ -202,12 +202,12 @@ LABEL_28:
     for ( j = 0; j < 4; ++j )
     {
       v27 = (__int64)*(&off_140BE5BE0 + 2 * j);
-      if ( *(_DWORD *)(v21 + 16) == *(_DWORD *)(v27 + 16) )
+      if ( v21->pid == *(_DWORD *)(v27 + 16) )
       {
-        v28 = *(_QWORD *)v21 - *(_QWORD *)v27;
-        if ( *(_QWORD *)v21 == *(_QWORD *)v27 )
+        v28 = *(_QWORD *)&v21->fmtid.Data1 - *(_QWORD *)v27;
+        if ( *(_QWORD *)&v21->fmtid.Data1 == *(_QWORD *)v27 )
         {
-          v28 = *(_QWORD *)(v21 + 8) - *(_QWORD *)(v27 + 8);
+          v28 = *(_QWORD *)v21->fmtid.Data4 - *(_QWORD *)(v27 + 8);
         }
         if ( !v28 )
         {

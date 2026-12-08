@@ -13,7 +13,7 @@ char __fastcall TcpPortPoolReferenceFunction(volatile signed __int32 *a1, char a
   __int64 v8; // rcx
   _KSPIN_LOCK_QUEUE *v9; // rax
   __int64 v10; // rax
-  __int64 (__fastcall *v11)(__int64 *); // rax
+  __int64 (__fastcall *v11)(_KLOCK_QUEUE_HANDLE *); // rax
   __int64 v13; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
@@ -47,10 +47,10 @@ char __fastcall TcpPortPoolReferenceFunction(volatile signed __int32 *a1, char a
       LockHandle.LockQueue.Lock = (PKSPIN_LOCK)*((_QWORD *)a1 - 3);
       v10 = *(_QWORD *)(v8 + 48);
       *(_QWORD *)&LockHandle.OldIrql = a4;
-      v11 = *(__int64 (__fastcall **)(__int64 *))(v10 + 56);
+      v11 = *(__int64 (__fastcall **)(_KLOCK_QUEUE_HANDLE *))(v10 + 56);
       if ( !(v11 == IpNlpFilterIndicationBySessionInformation
-           ? IpNlpFilterIndicationBySessionInformation((__int64 *)&LockHandle)
-           : (unsigned int)v11((__int64 *)&LockHandle)) )
+           ? IpNlpFilterIndicationBySessionInformation(&LockHandle)
+           : (unsigned int)v11(&LockHandle)) )
       {
 LABEL_14:
         _InterlockedDecrement(a1 - 28);

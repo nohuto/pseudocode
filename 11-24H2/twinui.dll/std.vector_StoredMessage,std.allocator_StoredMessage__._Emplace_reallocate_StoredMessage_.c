@@ -20,7 +20,7 @@ HSTRING *__fastcall std::vector<StoredMessage>::_Emplace_reallocate<StoredMessag
   unsigned __int64 v11; // rdx
   unsigned __int64 size_of; // rax
   HSTRING *v13; // rax
-  HSTRING *v14; // rsi
+  __int64 v14; // rsi
   HSTRING *v15; // r15
   __int64 v16; // rdx
   HSTRING *v17; // r8
@@ -49,7 +49,7 @@ HSTRING *__fastcall std::vector<StoredMessage>::_Emplace_reallocate<StoredMessag
   }
   size_of = std::_Get_size_of_n<40>(v8);
   v13 = (HSTRING *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  v14 = v13;
+  v14 = (__int64)v13;
   v20 = v13;
   v15 = &v13[5 * v6];
   try
@@ -70,7 +70,7 @@ HSTRING *__fastcall std::vector<StoredMessage>::_Emplace_reallocate<StoredMessag
     if ( a2 != v16 )
     {
       std::_Uninitialized_move<StoredMessage *>(v18, a2, v13);
-      v21 = v14;
+      v21 = (HSTRING *)v14;
       v17 = v15 + 5;
       v16 = a1[1];
       v18 = a2;
@@ -81,9 +81,9 @@ HSTRING *__fastcall std::vector<StoredMessage>::_Emplace_reallocate<StoredMessag
       std::_Destroy_range<std::allocator<StoredMessage>>((HSTRING *)*a1, (StoredMessage *)a1[1]);
       std::_Deallocate<16,0>((void *)*a1, (struct std::nothrow_t *)(8 * ((a1[2] - *a1) >> 3)));
     }
-    *a1 = (__int64)v14;
-    a1[1] = (__int64)&v14[5 * v9];
-    a1[2] = (__int64)&v14[5 * v8];
+    *a1 = v14;
+    a1[1] = v14 + 40 * v9;
+    a1[2] = v14 + 40 * v8;
     result = v15;
   }
   catch ( ... )

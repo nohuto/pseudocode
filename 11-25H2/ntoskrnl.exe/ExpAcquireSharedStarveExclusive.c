@@ -21,14 +21,14 @@
  *     RtlInsertHeadCircularList
  */
 
-char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
+char __fastcall ExpAcquireSharedStarveExclusive(PERESOURCE a1, char a2)
 {
-  volatile __int64 *v2; // rdi
+  KSPIN_LOCK *p_SpinLock; // rdi
   struct _KTHREAD *CurrentThread; // r14
   int v6; // r15d
   unsigned __int8 CurrentIrql; // si
   _QWORD *v8; // rdx
-  int v9; // eax
+  ULONG v9; // eax
   struct _KPRCB *CurrentPrcb; // r15
   unsigned __int64 v11; // r14
   struct _KTHREAD *v12; // rsi
@@ -41,22 +41,22 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
   unsigned int i; // edx
   int v20; // ecx
   int v21; // eax
-  unsigned int ThreadResourceHint; // eax
+  ULONG ThreadResourceHint; // eax
   int v24; // r9d
-  struct _KTHREAD *v25; // rcx
-  _QWORD *EmptyEntry; // rdx
+  ERESOURCE_THREAD OwnerThread; // rcx
+  OWNER_ENTRY *EmptyEntry; // rdx
   unsigned __int64 v27; // r8
-  _QWORD *v28; // r10
+  OWNER_ENTRY *p_OwnerEntry; // r10
   unsigned __int64 v29; // rcx
-  _QWORD *v30; // r9
-  __int64 v31; // rcx
+  OWNER_ENTRY *v30; // r9
+  POWNER_ENTRY OwnerTable; // rcx
   unsigned int v32; // edi
   unsigned int v33; // edi
   int v34; // eax
   unsigned int v35; // eax
-  unsigned int v36; // edi
+  ULONG v36; // edi
   unsigned int v37; // edi
-  int v38; // eax
+  struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710 TableSize; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-50h] BYREF
   __int128 v40; // [rsp+38h] [rbp-38h] BYREF
   __int128 v41; // [rsp+48h] [rbp-28h]
@@ -64,9 +64,9 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
   __int64 v43; // [rsp+68h] [rbp-8h]
   unsigned __int8 GroupIndex; // [rsp+B0h] [rbp+40h]
   int v45; // [rsp+C0h] [rbp+50h]
-  int v46; // [rsp+C8h] [rbp+58h]
+  ULONG ContentionCount; // [rsp+C8h] [rbp+58h]
 
-  v2 = (volatile __int64 *)(a1 + 96);
+  p_SpinLock = &a1->SpinLock;
   *(_QWORD *)&LockHandle.OldIrql = 0LL;
   v40 = 0LL;
   v43 = 0LL;
@@ -75,7 +75,7 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
   CurrentThread = KeGetCurrentThread();
   v6 = DWORD1(PerfGlobalGroupMask[0]) & 0x20000;
   __incgsdword(0x90A4u);
-  LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(a1 + 96);
+  LockHandle.LockQueue.Lock = &a1->SpinLock;
   LockHandle.LockQueue.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -86,7 +86,7 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v8 = (_QWORD *)_InterlockedExchange64(v2, (__int64)&LockHandle);
+    v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_SpinLock, (__int64)&LockHandle);
     if ( v8 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v8);
@@ -94,7 +94,7 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
   }
   else
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, v2);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, (volatile __int64 *)p_SpinLock);
   }
   while ( 1 )
   {
@@ -102,19 +102,19 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
     {
       while ( 1 )
       {
-        if ( !*(_DWORD *)(a1 + 64) )
+        if ( !a1->ActiveEntries )
         {
-          *(_WORD *)(a1 + 24) = 1;
-          *(_DWORD *)(a1 + 64) = 1;
-          v9 = *(_DWORD *)(a1 + 56) & 7;
-          *(_QWORD *)(a1 + 48) = CurrentThread;
-          *(_DWORD *)(a1 + 56) = v9 | 8;
+          a1->ActiveCount = 1;
+          a1->ActiveEntries = 1;
+          v9 = a1->OwnerEntry.TableSize & 7;
+          a1->OwnerEntry.OwnerThread = (ERESOURCE_THREAD)CurrentThread;
+          a1->OwnerEntry.TableSize = v9 | 8;
           KeReleaseInStackQueuedSpinLock(&LockHandle);
           __incgsdword(0x90ACu);
           __incgsdword(0x9064u);
           if ( v6 )
           {
-            v46 = *(_DWORD *)(a1 + 68);
+            ContentionCount = a1->ContentionCount;
             CurrentPrcb = KeGetCurrentPrcb();
             v11 = __rdtsc();
             ++CurrentPrcb->SynchCounters.ExEtwSynchTrackingNotificationsCount;
@@ -164,7 +164,7 @@ LABEL_25:
                     *v17 = 0LL;
                   }
                   *((_DWORD *)v17 + 6) = v45;
-                  *((_DWORD *)v17 + 11) = v46;
+                  *((_DWORD *)v17 + 11) = ContentionCount;
                   *((_DWORD *)v17 + 8) = 1;
                   *((_DWORD *)v17 + 9) = 1;
                   return 1;
@@ -175,7 +175,7 @@ LABEL_13:
                 for ( i = 0; i < 8; ++i )
                 {
                   v20 = *(_DWORD *)(Object + 28);
-                  if ( v20 == 0x10000 && *(_QWORD *)(Object + 16) == a1 && *(_DWORD *)(Object + 40) == v15 )
+                  if ( v20 == 0x10000 && *(PERESOURCE *)(Object + 16) == a1 && *(_DWORD *)(Object + 40) == v15 )
                   {
                     goto LABEL_24;
                   }
@@ -220,64 +220,64 @@ LABEL_24:
           }
           return 1;
         }
-        if ( *(char *)(a1 + 26) >= 0 )
+        if ( (a1->ReservedLowFlags & 0x80u) == 0 )
         {
           break;
         }
-        if ( *(struct _KTHREAD **)(a1 + 48) == CurrentThread )
+        if ( (struct _KTHREAD *)a1->OwnerEntry.OwnerThread == CurrentThread )
         {
-          v36 = (*(_DWORD *)(a1 + 56) + 8) ^ ((unsigned __int8)*(_DWORD *)(a1 + 56) ^ (unsigned __int8)(*(_DWORD *)(a1 + 56) + 8)) & 7;
-          *(_DWORD *)(a1 + 56) = v36;
+          v36 = (a1->OwnerEntry.TableSize + 8) ^ ((unsigned __int8)*(_DWORD *)&a1->OwnerEntry.0 ^ (unsigned __int8)(a1->OwnerEntry.TableSize + 8)) & 7;
+          a1->OwnerEntry.TableSize = v36;
           v37 = v36 >> 3;
           KeReleaseInStackQueuedSpinLock(&LockHandle);
           __incgsdword(0x90A8u);
           __incgsdword(0x9064u);
           if ( v6 )
           {
-            PerfLogExecutiveResourceAcquire(65585, a1, v37, *(_DWORD *)(a1 + 68));
+            PerfLogExecutiveResourceAcquire(65585, (__int64)a1, v37, a1->ContentionCount);
           }
           return 1;
         }
-        EmptyEntry = ExpFindEmptyEntry(a1, &LockHandle);
+        EmptyEntry = (OWNER_ENTRY *)ExpFindEmptyEntry(a1, &LockHandle);
         if ( EmptyEntry )
         {
           goto LABEL_54;
         }
       }
-      ThreadResourceHint = ExpGetThreadResourceHint((__int64)CurrentThread);
-      v25 = *(struct _KTHREAD **)(a1 + 48);
-      EmptyEntry = (_QWORD *)(a1 + 48);
-      if ( v25 != CurrentThread )
+      ThreadResourceHint = ExpGetThreadResourceHint(CurrentThread);
+      OwnerThread = a1->OwnerEntry.OwnerThread;
+      EmptyEntry = &a1->OwnerEntry;
+      if ( (struct _KTHREAD *)OwnerThread != CurrentThread )
       {
         v27 = 0LL;
-        v28 = 0LL;
-        if ( v25 )
+        p_OwnerEntry = 0LL;
+        if ( OwnerThread )
         {
           v27 = 1LL;
         }
         else
         {
-          v28 = (_QWORD *)(a1 + 48);
+          p_OwnerEntry = &a1->OwnerEntry;
           if ( v24 )
           {
-            v28 = 0LL;
+            p_OwnerEntry = 0LL;
           }
         }
         if ( !ThreadResourceHint )
         {
           break;
         }
-        v31 = *(_QWORD *)(a1 + 16);
-        if ( !v31 )
+        OwnerTable = a1->OwnerTable;
+        if ( !OwnerTable )
         {
           break;
         }
-        if ( ThreadResourceHint >= *(_DWORD *)(v31 + 8) )
+        if ( ThreadResourceHint >= OwnerTable->TableSize )
         {
           break;
         }
-        EmptyEntry = (_QWORD *)(v31 + 16LL * ThreadResourceHint);
-        if ( (struct _KTHREAD *)*EmptyEntry != CurrentThread )
+        EmptyEntry = &OwnerTable[ThreadResourceHint];
+        if ( (struct _KTHREAD *)EmptyEntry->OwnerThread != CurrentThread )
         {
           break;
         }
@@ -288,34 +288,34 @@ LABEL_53:
         goto LABEL_54;
       }
     }
-    EmptyEntry = *(_QWORD **)(a1 + 16);
-    v29 = *(unsigned int *)(a1 + 64) + (unsigned __int64)*(unsigned int *)(a1 + 72);
+    EmptyEntry = a1->OwnerTable;
+    v29 = a1->ActiveEntries + (unsigned __int64)a1->NumberOfSharedWaiters;
     if ( EmptyEntry )
     {
-      v30 = &EmptyEntry[2 * *((unsigned int *)EmptyEntry + 2)];
-      EmptyEntry += 2;
+      v30 = &EmptyEntry[EmptyEntry->TableSize];
+      ++EmptyEntry;
       if ( v27 < v29 )
       {
         do
         {
-          if ( (struct _KTHREAD *)*EmptyEntry == CurrentThread )
+          if ( (struct _KTHREAD *)EmptyEntry->OwnerThread == CurrentThread )
           {
-            KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)EmptyEntry - *(_DWORD *)(a1 + 16)) >> 4;
+            KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)EmptyEntry - LODWORD(a1->OwnerTable)) >> 4;
             goto LABEL_53;
           }
-          if ( *EmptyEntry )
+          if ( EmptyEntry->OwnerThread )
           {
             if ( ++v27 == v29 )
             {
-              EmptyEntry += 2;
+              ++EmptyEntry;
               break;
             }
           }
-          else if ( !v28 )
+          else if ( !p_OwnerEntry )
           {
-            v28 = EmptyEntry;
+            p_OwnerEntry = EmptyEntry;
           }
-          EmptyEntry += 2;
+          ++EmptyEntry;
         }
         while ( EmptyEntry != v30 );
       }
@@ -324,76 +324,76 @@ LABEL_53:
     {
       v30 = 0LL;
     }
-    if ( v28 )
+    if ( p_OwnerEntry )
     {
       break;
     }
     if ( EmptyEntry < v30 )
     {
-      v28 = EmptyEntry;
+      p_OwnerEntry = EmptyEntry;
       if ( EmptyEntry )
       {
         break;
       }
     }
-    ExpExpandResourceOwnerTable(a1, &LockHandle);
+    ExpExpandResourceOwnerTable((__int64)a1, &LockHandle);
   }
-  EmptyEntry = v28;
-  KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)v28 - *(_DWORD *)(a1 + 16)) >> 4;
+  EmptyEntry = p_OwnerEntry;
+  KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)p_OwnerEntry - LODWORD(a1->OwnerTable)) >> 4;
 LABEL_54:
-  if ( (struct _KTHREAD *)*EmptyEntry == CurrentThread )
+  if ( (struct _KTHREAD *)EmptyEntry->OwnerThread == CurrentThread )
   {
-    v32 = (*((_DWORD *)EmptyEntry + 2) + 8) ^ ((unsigned __int8)*((_DWORD *)EmptyEntry + 2) ^ (unsigned __int8)(*((_DWORD *)EmptyEntry + 2) + 8)) & 7;
-    *((_DWORD *)EmptyEntry + 2) = v32;
+    v32 = (EmptyEntry->TableSize + 8) ^ ((unsigned __int8)*(_DWORD *)&EmptyEntry->0 ^ (unsigned __int8)(EmptyEntry->TableSize + 8)) & 7;
+    EmptyEntry->TableSize = v32;
     v33 = v32 >> 3;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     __incgsdword(0x90B0u);
     __incgsdword(0x9064u);
     if ( v6 )
     {
-      PerfLogExecutiveResourceAcquire(65617, a1, v33, *(_DWORD *)(a1 + 68));
+      PerfLogExecutiveResourceAcquire(65617, (__int64)a1, v33, a1->ContentionCount);
     }
     return 1;
   }
-  if ( *(char *)(a1 + 26) >= 0 )
+  if ( (a1->ReservedLowFlags & 0x80u) == 0 )
   {
-    ++*(_DWORD *)(a1 + 64);
-    *(_WORD *)(a1 + 24) = 1;
-    v34 = EmptyEntry[1] & 7;
-    *EmptyEntry = CurrentThread;
-    *((_DWORD *)EmptyEntry + 2) = v34 | 8;
+    ++a1->ActiveEntries;
+    a1->ActiveCount = 1;
+    v34 = EmptyEntry->TableSize & 7;
+    EmptyEntry->OwnerThread = (ERESOURCE_THREAD)CurrentThread;
+    EmptyEntry->TableSize = v34 | 8;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     goto LABEL_71;
   }
   if ( a2 )
   {
-    v38 = *((_DWORD *)EmptyEntry + 2);
-    *EmptyEntry = CurrentThread;
-    *((_DWORD *)EmptyEntry + 2) = v38 & 7 | 8;
-    ++*(_DWORD *)(a1 + 72);
+    TableSize = (struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710)EmptyEntry->TableSize;
+    EmptyEntry->OwnerThread = (ERESOURCE_THREAD)CurrentThread;
+    EmptyEntry->TableSize = *(_BYTE *)&TableSize & 7 | 8;
+    ++a1->NumberOfSharedWaiters;
     *((_QWORD *)&v42 + 1) = &v42;
     *(_QWORD *)&v42 = &v42;
     *((_QWORD *)&v40 + 1) = 0LL;
     *((_QWORD *)&v41 + 1) = 393217LL;
     *(_QWORD *)&v41 = CurrentThread;
     v43 = 0LL;
-    RtlInsertHeadCircularList((__int64 *)(a1 + 32), &v40);
+    RtlInsertHeadCircularList((__int64 *)&a1->SharedWaiters, &v40);
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     __incgsdword(0x90B4u);
     if ( v6 )
     {
-      PerfLogExecutiveResourceWait(65604, a1, 0);
+      PerfLogExecutiveResourceWait(65604, (__int64)a1, 0);
     }
     ExpApplyPrewaitBoost(a1);
-    ExpWaitForResource((_DWORD *)a1, (__int64)&v40, 66116);
+    ExpWaitForResource(a1, (__int64)&v40, 66116);
 LABEL_71:
-    v35 = ExpGetThreadResourceHint((__int64)CurrentThread);
+    v35 = ExpGetThreadResourceHint(CurrentThread);
     ExpBoostIoAfterAcquire(a1, (__int64)CurrentThread, v35);
     __incgsdword(0x90ACu);
     __incgsdword(0x9064u);
     if ( v6 )
     {
-      PerfLogExecutiveResourceAcquire(65601, a1, 1u, *(_DWORD *)(a1 + 68));
+      PerfLogExecutiveResourceAcquire(65601, (__int64)a1, 1u, a1->ContentionCount);
     }
     return 1;
   }

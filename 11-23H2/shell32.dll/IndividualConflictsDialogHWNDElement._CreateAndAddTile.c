@@ -18,7 +18,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_CreateAndAddTile(
 {
   __int64 v5; // rbx
   int IsExclusiveSelection; // edi
-  _UNKNOWN **v9; // r11
+  WPP_TRACE_CONTROL_BLOCK *v9; // r11
   int v10; // edi
   struct DirectUI::Element *v11; // rbx
   struct DirectUI::DUIXmlParser *ParserForThread; // rax
@@ -29,9 +29,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_CreateAndAddTile(
   bool v18; // [rsp+80h] [rbp+18h] BYREF
 
   v5 = a3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Eu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, a2);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x2Eu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, a2);
   }
   if ( a4 )
   {
@@ -76,11 +76,11 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_CreateAndAddTile(
   if ( IsExclusiveSelection < 0 )
   {
 LABEL_15:
-    v9 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v9 = WPP_GLOBAL_Control;
 LABEL_16:
-    if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 28) & 2) != 0 )
+    if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9->Flags[0] & 2) != 0 )
     {
-      WPP_SF_D((__int64)v9[2], 0x2Fu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, a2);
+      WPP_SF_D(v9->Logger, 0x2Fu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, a2);
     }
   }
   return (unsigned int)IsExclusiveSelection;

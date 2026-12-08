@@ -28,20 +28,17 @@ __int64 __fastcall CAudioSessionManager::DeleteAudioSessionClientNotification(
   __int64 v13; // [rsp+80h] [rbp+30h] BYREF
   _RTL_CRITICAL_SECTION *v14; // [rsp+88h] [rbp+38h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v8 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 40LL))(a2);
-    WPP_SF_qD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x12u,
-      (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids,
-      this,
-      v8);
+    WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, this, v8);
   }
   v4 = (char *)this + 176;
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v13, (__int64)a2);
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+    &v13,
+    (struct IAudioEndpointVolumeCallback *)a2);
   EnterCriticalSection((LPCRITICAL_SECTION)v4);
   v14 = (_RTL_CRITICAL_SECTION *)v4;
   v12 = 0;

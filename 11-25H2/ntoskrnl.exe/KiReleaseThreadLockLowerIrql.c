@@ -25,16 +25,16 @@
  *     KiLowerIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KiReleaseThreadLockLowerIrql(__int64 a1, unsigned __int8 a2)
+__int64 __fastcall KiReleaseThreadLockLowerIrql(struct _KTHREAD *a1, unsigned __int8 a2)
 {
   unsigned __int64 v2; // rbx
   __int64 result; // rax
 
-  *(_QWORD *)(a1 + 64) = 0LL;
+  a1->ThreadLock = 0LL;
   v2 = a2;
   if ( KiIrqlFlags )
   {
-    result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
   }
   __writecr8(v2);
   return result;

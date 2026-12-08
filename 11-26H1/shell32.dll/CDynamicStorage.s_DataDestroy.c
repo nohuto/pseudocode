@@ -9,7 +9,7 @@
 __int64 __fastcall CDynamicStorage::s_DataDestroy(void *p, void *pData)
 {
   CoTaskMemFree(*(LPVOID *)p);
-  SafeRelease<IUpdatableItemSet>((__int64 *)p + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 1);
   LocalFree(p);
   return 1LL;
 }

@@ -77,7 +77,7 @@ __int64 __fastcall CJumpViewExperienceManager::RuntimeClassInitialize(
   unsigned int v45; // [rsp+30h] [rbp-F8h] BYREF
   __int64 v46; // [rsp+38h] [rbp-F0h] BYREF
   ExperienceManagerUtils *v47; // [rsp+40h] [rbp-E8h] BYREF
-  __int64 v48; // [rsp+48h] [rbp-E0h] BYREF
+  struct IUnknown v48; // [rsp+48h] [rbp-E0h] BYREF
   __int128 v49; // [rsp+50h] [rbp-D8h] BYREF
   const wchar_t *v50; // [rsp+60h] [rbp-C8h] BYREF
   Microsoft::WRL::Details *v51; // [rsp+68h] [rbp-C0h] BYREF
@@ -349,10 +349,10 @@ LABEL_41:
         &v48,
         &v52);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 112, &v48);
-    if ( v48 )
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 112, &v48);
+    if ( v48.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v48);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v48);
     }
     v51 = 0LL;
     v53[0] = (__int64 *)&v51;
@@ -396,7 +396,7 @@ LABEL_41:
       v39);
     if ( hstringHeader.Reserved.Reserved1 )
     {
-      v40 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get((__int64 *)&hstringHeader, &v54);
+      v40 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(&hstringHeader, &v54);
       _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
         (__int64)&hstringHeader,
         v40);
@@ -416,7 +416,7 @@ LABEL_41:
     v45 = wil::details::in1diag3::Return_CaughtException(
             retaddr,
             (void *)0x116,
-            (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\jumpviewexperiencemanager.cpp",
+            (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\jumpviewexperiencemanager.cpp",
             v41);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v47);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);

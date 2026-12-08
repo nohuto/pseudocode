@@ -45,11 +45,11 @@ __int64 __fastcall CVisual::GetContentBounds(_QWORD *a1, __int64 a2)
     {
       if ( (char *)v7 == (char *)CShapeTree::GetBounds )
       {
-        Bounds = CShapeTree::GetBounds(v5, (float *)v6, (float *)a2);
+        Bounds = CShapeTree::GetBounds(v5, v6, (float *)a2);
       }
-      else if ( v7 == CNineGridBrush::GetBounds )
+      else if ( (char *)v7 == (char *)CNineGridBrush::GetBounds )
       {
-        Bounds = CNineGridBrush::GetBounds(v5, v6, a2);
+        Bounds = CNineGridBrush::GetBounds(v5, v6, (struct D2D_RECT_F *)a2);
       }
       else
       {

@@ -14,7 +14,7 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
         __int64 a1,
         const WCHAR *a2,
         HANDLE a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         _DWORD *a5,
         unsigned __int64 a6,
         int a7,
@@ -25,7 +25,7 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   _DWORD *v10; // rax
   void *v13; // r14
   int v14; // esi
-  __int64 v15; // r8
+  __int64 pid; // r8
   int v16; // r10d
   DEVPROPKEY **v17; // rdx
   DEVPROPKEY *v18; // rdi
@@ -57,8 +57,8 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     v14 = 0;
   }
-  v15 = *(unsigned int *)(a4 + 16);
-  if ( (unsigned int)v15 < 2 )
+  pid = a4->pid;
+  if ( (unsigned int)pid < 2 )
   {
     return (unsigned int)-1073741264;
   }
@@ -68,12 +68,12 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     v18 = *v17;
     v19 = v17;
-    if ( (_DWORD)v15 == (*v17)->pid )
+    if ( (_DWORD)pid == (*v17)->pid )
     {
-      v20 = *(_QWORD *)a4 - *(_QWORD *)&v18->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v18->fmtid.Data1 )
+      v20 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v18->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v18->fmtid.Data1 )
       {
-        v20 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v18->fmtid.Data4;
+        v20 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v18->fmtid.Data4;
       }
       if ( !v20 )
       {
@@ -89,18 +89,18 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     return (unsigned int)-1073741264;
   }
-  if ( (_DWORD)v15 == 2 )
+  if ( (_DWORD)pid == 2 )
   {
-    v21 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
-    if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
+    v21 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
     {
-      v21 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
+      v21 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
     }
     if ( !v21 )
     {
       if ( !a3 )
       {
-        v9 = CmOpenInterfaceClassRegKey(a1, a2, v15, a4, 1, 0, (__int64)&Handle, 0LL);
+        v9 = CmOpenInterfaceClassRegKey(a1, a2, pid, (__int64)a4, 1, 0, (__int64)&Handle, 0LL);
         if ( v9 < 0 )
         {
           goto LABEL_17;

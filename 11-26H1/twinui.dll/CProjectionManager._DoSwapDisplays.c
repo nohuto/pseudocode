@@ -116,7 +116,7 @@ LABEL_46:
     }
     else
     {
-      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v33, (__int64)a4);
+      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v33, (IUnknown *)a4);
     }
     v18 = SHIsSameObject(v33, v34);
     if ( (a5 & 2) != 0 )

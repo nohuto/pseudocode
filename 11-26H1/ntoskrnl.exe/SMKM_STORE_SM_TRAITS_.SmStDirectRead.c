@@ -39,7 +39,12 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStDirectRead(__int64 a1, __int128 *a
       *(_QWORD *)&Parameter = a1;
       *((_QWORD *)&Parameter + 1) = a2;
       *(_QWORD *)&v11 = Context;
-      if ( KeExpandKernelStackAndCalloutEx(SMKM_STORE<SM_TRAITS>::SmStDirectReadCallout, &Parameter, 0x2000uLL, 0, 0LL) < 0 )
+      if ( KeExpandKernelStackAndCalloutEx(
+             (PEXPAND_STACK_CALLOUT)SMKM_STORE<SM_TRAITS>::SmStDirectReadCallout,
+             &Parameter,
+             0x2000uLL,
+             0,
+             0LL) < 0 )
       {
         ST_STORE<SM_TRAITS>::StReleaseReadContext(a1, v6);
         v4 = 3;

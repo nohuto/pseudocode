@@ -129,7 +129,7 @@ LABEL_9:
       v13 = 0;
       for ( *v11 = *v12; v13 < *v12; ++v13 )
       {
-        v6 = DupObjData(v5, &v11[10 * v13 + 2], &v12[10 * v13 + 2]);
+        v6 = DupObjData(v5, (__int64)&v11[10 * v13 + 2], (__int64)&v12[10 * v13 + 2]);
         if ( v6 )
         {
           break;

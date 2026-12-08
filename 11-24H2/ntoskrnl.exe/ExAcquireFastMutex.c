@@ -213,7 +213,7 @@ void __stdcall ExAcquireFastMutex(PKGUARDED_MUTEX Mutex)
   __int64 *v3; // rsi
   unsigned __int8 CurrentIrql; // r14
   int v5; // ebp
-  __int64 *v6; // rdi
+  _KLOCK_ENTRY *v6; // rdi
   int i; // r15d
   signed __int32 Count; // eax
   signed __int32 v9; // ett
@@ -230,7 +230,7 @@ void __stdcall ExAcquireFastMutex(PKGUARDED_MUTEX Mutex)
   if ( !_interlockedbittestandreset(&Mutex->Count, 0) )
   {
     ++Mutex->Contention;
-    v6 = v3;
+    v6 = (_KLOCK_ENTRY *)v3;
     for ( i = 4; ; i = 2 )
     {
       Count = Mutex->Count;
@@ -258,7 +258,7 @@ void __stdcall ExAcquireFastMutex(PKGUARDED_MUTEX Mutex)
       v5 = 3;
       if ( v6 )
       {
-        v6 = KeAbPreAcquire((__int64)Mutex, (__int64)v6);
+        v6 = (_KLOCK_ENTRY *)KeAbPreAcquire((__int64)Mutex, v6);
       }
     }
   }

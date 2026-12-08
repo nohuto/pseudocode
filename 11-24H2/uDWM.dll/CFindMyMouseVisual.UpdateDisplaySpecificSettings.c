@@ -55,7 +55,7 @@ __int64 __fastcall CFindMyMouseVisual::UpdateDisplaySpecificSettings(CFindMyMous
         return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                                retaddr,
                                (void *)0x12C,
-                               (unsigned int)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
+                               (__int64)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
                                v7);
       }
     }

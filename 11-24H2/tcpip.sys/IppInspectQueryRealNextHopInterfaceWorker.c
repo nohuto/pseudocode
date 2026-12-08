@@ -15,9 +15,9 @@ void __fastcall IppInspectQueryRealNextHopInterfaceWorker(PDEVICE_OBJECT DeviceO
 {
   char *v2; // rcx
   int v4; // eax
-  __int64 v5; // rcx
+  char *v5; // rcx
   volatile signed __int64 *v6; // rcx
-  __int64 v7; // rcx
+  char *v7; // rcx
   PVOID Contexta; // [rsp+48h] [rbp+10h] BYREF
   __int64 v9; // [rsp+50h] [rbp+18h] BYREF
 
@@ -26,10 +26,10 @@ void __fastcall IppInspectQueryRealNextHopInterfaceWorker(PDEVICE_OBJECT DeviceO
   v9 = 0LL;
   IoFreeWorkItem((PIO_WORKITEM)v2);
   v4 = IppInspectQueryRealNextHopInterfaceInternal(Context[2], Context[3], &Contexta, &v9, 1);
-  v5 = (__int64)Context[4];
+  v5 = Context[4];
   if ( v5 )
   {
-    IppInspectQueryRealNextHopInterfaceComplete(v5, Contexta, v4);
+    IppInspectQueryRealNextHopInterfaceComplete((__int64)v5, Contexta, v4);
   }
   if ( Contexta )
   {
@@ -47,10 +47,10 @@ void __fastcall IppInspectQueryRealNextHopInterfaceWorker(PDEVICE_OBJECT DeviceO
       IppDereferenceNeighbor(v6);
     }
   }
-  v7 = (__int64)Context[3];
+  v7 = Context[3];
   if ( v7 )
   {
-    IppDereferencePath(v7);
+    IppDereferencePath((__int64)v7);
   }
   ExFreePoolWithTag(Context, 0);
 }

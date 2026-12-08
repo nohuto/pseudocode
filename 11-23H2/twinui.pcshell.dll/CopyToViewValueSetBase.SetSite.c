@@ -15,7 +15,7 @@ __int64 __fastcall CopyToViewValueSetBase::SetSite(CopyToViewValueSetBase *this,
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = (IAgileReference **)((char *)this + 64);
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 8);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 8);
   if ( a2 )
   {
     AgileReference = RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_00000000_0000_0000_c000_000000000046, a2, v2);

@@ -93,7 +93,7 @@ void __fastcall InstallWebSearchPackage(
   int v29; // eax
   void (__fastcall ***v30)(_QWORD, __int64 *, __int64 *); // rcx
   __int64 (__fastcall ***v31)(_QWORD, void *, _QWORD *); // rdi
-  __int64 v32; // rbx
+  PVOID Ptr; // rbx
   signed int v33; // eax
   int v34; // eax
   __int64 v35; // r8
@@ -127,18 +127,18 @@ void __fastcall InstallWebSearchPackage(
   __int64 v63; // [rsp+60h] [rbp-288h] BYREF
   __int64 v64; // [rsp+68h] [rbp-280h] BYREF
   int v65[2]; // [rsp+70h] [rbp-278h] BYREF
-  __int64 (__fastcall ***v66)(_QWORD, GUID *, __int64 *); // [rsp+78h] [rbp-270h] BYREF
-  __int64 (__fastcall ***v67)(_QWORD, void *, __int64 *); // [rsp+80h] [rbp-268h] BYREF
-  __int64 v68; // [rsp+88h] [rbp-260h] BYREF
+  RTL_SRWLOCK v66; // [rsp+78h] [rbp-270h] BYREF
+  __int64 (__fastcall ***v67)(_QWORD, void *, void **); // [rsp+80h] [rbp-268h] BYREF
+  RTL_SRWLOCK v68; // [rsp+88h] [rbp-260h] BYREF
   __int64 v69; // [rsp+90h] [rbp-258h] BYREF
   __int64 v70; // [rsp+98h] [rbp-250h] BYREF
   int v71; // [rsp+A0h] [rbp-248h] BYREF
   __int64 v72; // [rsp+A8h] [rbp-240h] BYREF
-  __int64 v73; // [rsp+B0h] [rbp-238h] BYREF
+  RTL_SRWLOCK v73; // [rsp+B0h] [rbp-238h] BYREF
   __int64 v74; // [rsp+B8h] [rbp-230h] BYREF
   unsigned __int16 v75[4]; // [rsp+C0h] [rbp-228h] BYREF
   _QWORD *v76; // [rsp+C8h] [rbp-220h] BYREF
-  __int64 v77; // [rsp+D0h] [rbp-218h] BYREF
+  void *v77; // [rsp+D0h] [rbp-218h] BYREF
   __int64 *v78; // [rsp+D8h] [rbp-210h] BYREF
   int v79; // [rsp+E0h] [rbp-208h]
   __int64 v80; // [rsp+E8h] [rbp-200h] BYREF
@@ -330,7 +330,7 @@ LABEL_16:
   if ( v12 )
   {
 LABEL_17:
-    v68 = 0LL;
+    v68.Ptr = 0LL;
     v106 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
@@ -369,7 +369,7 @@ LABEL_17:
         &v67,
         &v76);
     }
-    v31 = v67;
+    v31 = (__int64 (__fastcall ***)(_QWORD, void *, _QWORD *))v67;
     if ( v67 )
     {
       v77 = 0LL;
@@ -378,15 +378,15 @@ LABEL_17:
       {
         winrt::throw_hresult(v33);
       }
-      v32 = v77;
+      Ptr = v77;
     }
     else
     {
-      v32 = 0LL;
+      Ptr = 0LL;
     }
-    v73 = v32;
-    v66 = 0LL;
-    v34 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD))(*(_QWORD *)v68 + 184LL))(v68, v32, 0LL, 0LL);
+    v73.Ptr = Ptr;
+    v66.Ptr = 0LL;
+    v34 = (*(__int64 (__fastcall **)(PVOID, PVOID, _QWORD, _QWORD))(*(_QWORD *)v68.Ptr + 184LL))(v68.Ptr, Ptr, 0LL, 0LL);
     if ( v34 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -397,7 +397,10 @@ LABEL_17:
         4);
     }
     *(_QWORD *)v65 = 0LL;
-    v36 = Windows::Management::Deployment::WaitForDeploymentOperation((__int64)retaddr, v66, v35);
+    v36 = Windows::Management::Deployment::WaitForDeploymentOperation(
+            (__int64)retaddr,
+            (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v66.Ptr,
+            v35);
     if ( v36 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -433,8 +436,8 @@ LABEL_17:
     if ( v40 )
     {
       _InterlockedIncrement(v40 + 106);
-      v31 = v67;
-      v32 = v73;
+      v31 = (__int64 (__fastcall ***)(_QWORD, void *, _QWORD *))v67;
+      Ptr = v73.Ptr;
       v38 = v72;
     }
     tip2::details::shared_data<0,0,1>::begin_update((__int64)(v40 + 2));
@@ -459,13 +462,13 @@ LABEL_17:
     }
     if ( *(_QWORD *)v65 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v65);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v65);
     }
-    if ( v66 )
+    if ( v66.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v66);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v66);
     }
-    if ( v32 )
+    if ( Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v73);
     }
@@ -473,7 +476,7 @@ LABEL_17:
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v67);
     }
-    if ( v68 )
+    if ( v68.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v68);
     }

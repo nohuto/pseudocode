@@ -67,7 +67,7 @@ __int64 __fastcall Windows::Internal::FamilySafety::AppLimits::FamilyAppUsageMan
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x80,
-                           (unsigned int)"pcshell\\twinui\\familyappusagemanager\\lib\\familyappusagemanager.cpp",
+                           (__int64)"pcshell\\twinui\\familyappusagemanager\\lib\\familyappusagemanager.cpp",
                            v7);
   }
   return result;

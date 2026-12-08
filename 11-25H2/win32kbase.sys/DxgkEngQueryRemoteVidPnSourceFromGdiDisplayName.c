@@ -14,7 +14,7 @@
 __int64 __fastcall DxgkEngQueryRemoteVidPnSourceFromGdiDisplayName(
         struct _D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME *a1)
 {
-  struct _D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME *v2; // rdx
+  const volatile void *v2; // rdx
   unsigned int v3; // ebx
   __int64 v4; // r8
   __int64 v5; // rdx
@@ -33,7 +33,7 @@ __int64 __fastcall DxgkEngQueryRemoteVidPnSourceFromGdiDisplayName(
   v2 = a1;
   if ( (unsigned __int64)a1 >= MmUserProbeAddress )
   {
-    v2 = (struct _D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME *)MmUserProbeAddress;
+    v2 = (const volatile void *)MmUserProbeAddress;
   }
   RtlCopyVolatileMemory(Destination, v2, 0x44uLL);
   v3 = 0;

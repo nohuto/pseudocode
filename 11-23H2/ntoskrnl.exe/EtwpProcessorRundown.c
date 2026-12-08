@@ -21,31 +21,30 @@ __int64 __fastcall EtwpProcessorRundown(int *a1)
   _PROCESSOR_NUMBER *Pool2; // rdi
   ULONG ActiveProcessorCount; // eax
   __int64 v4; // rbx
-  int v5; // r8d
+  unsigned int v5; // r8d
   __int64 v6; // rdx
   USHORT ActiveGroupCount; // ax
   unsigned int v8; // edi
   unsigned int v9; // ebx
   KAFFINITY *v10; // rsi
   KAFFINITY GroupAffinity; // rax
-  int v12; // r8d
+  unsigned int v12; // r8d
   __int64 v13; // rdx
   USHORT HighestNodeNumber; // ax
   unsigned int v15; // ebx
   bool v16; // zf
   int v17; // eax
-  int v18; // r8d
+  unsigned int v18; // r8d
   __int64 v19; // rdx
+  __int64 result; // rax
   unsigned int v21; // [rsp+30h] [rbp-D0h] BYREF
   unsigned int v22; // [rsp+34h] [rbp-CCh] BYREF
   int v23; // [rsp+38h] [rbp-C8h] BYREF
   _OWORD P[64]; // [rsp+40h] [rbp-C0h] BYREF
-  unsigned int *v25; // [rsp+440h] [rbp+340h] BYREF
-  int v26; // [rsp+448h] [rbp+348h]
-  int v27; // [rsp+44Ch] [rbp+34Ch]
-  _PROCESSOR_NUMBER *v28; // [rsp+450h] [rbp+350h]
-  int v29; // [rsp+458h] [rbp+358h]
-  int v30; // [rsp+45Ch] [rbp+35Ch]
+  struct _EVENT_DATA_DESCRIPTOR v25; // [rsp+440h] [rbp+340h] BYREF
+  _PROCESSOR_NUMBER *v26; // [rsp+450h] [rbp+350h]
+  int v27; // [rsp+458h] [rbp+358h]
+  int v28; // [rsp+45Ch] [rbp+35Ch]
 
   memset(P, 0, sizeof(P));
   Pool2 = (_PROCESSOR_NUMBER *)P;
@@ -73,13 +72,13 @@ __int64 __fastcall EtwpProcessorRundown(int *a1)
   }
   v5 = *a1;
   v6 = *((_QWORD *)a1 + 137);
-  v27 = 0;
-  v30 = 0;
-  v29 = 4 * ActiveProcessorCount;
-  v25 = &v21;
-  v26 = 4;
-  v28 = Pool2;
-  EtwpLogKernelEvent((unsigned int)&v25, v6, v5, 2, 2843, 4200450);
+  v25.Reserved = 0;
+  v28 = 0;
+  v27 = 4 * ActiveProcessorCount;
+  v25.Ptr = (ULONGLONG)&v21;
+  v25.Size = 4;
+  v26 = Pool2;
+  EtwpLogKernelEvent(&v25, v6, v5, 2u, 2843, 4200450);
   if ( Pool2 != (_PROCESSOR_NUMBER *)P )
   {
     ExFreePoolWithTag(Pool2, 0);
@@ -101,13 +100,13 @@ LABEL_8:
   }
   v12 = *a1;
   v13 = *((_QWORD *)a1 + 137);
-  v27 = 0;
-  v30 = 0;
-  v25 = (unsigned int *)&v23;
-  v28 = (_PROCESSOR_NUMBER *)P;
-  v29 = 8 * v8;
-  v26 = 4;
-  EtwpLogKernelEvent((unsigned int)&v25, v13, v12, 2, 2842, 4200450);
+  v25.Reserved = 0;
+  v28 = 0;
+  v25.Ptr = (ULONGLONG)&v23;
+  v26 = (_PROCESSOR_NUMBER *)P;
+  v27 = 8 * v8;
+  v25.Size = 4;
+  EtwpLogKernelEvent(&v25, v13, v12, 2u, 2842, 4200450);
   HighestNodeNumber = KeQueryHighestNodeNumber();
   v15 = 0;
   v16 = HighestNodeNumber == -1;
@@ -123,13 +122,14 @@ LABEL_8:
     }
     while ( v15 < v22 );
   }
-  v27 = 0;
-  v30 = 0;
+  v25.Reserved = 0;
+  v28 = 0;
   v18 = *a1;
   v19 = *((_QWORD *)a1 + 137);
-  v25 = &v22;
-  v29 = 16 * v17;
-  v28 = (_PROCESSOR_NUMBER *)P;
-  v26 = 4;
-  return EtwpLogKernelEvent((unsigned int)&v25, v19, v18, 2, 2840, 4200450);
+  v25.Ptr = (ULONGLONG)&v22;
+  v27 = 16 * v17;
+  v26 = (_PROCESSOR_NUMBER *)P;
+  v25.Size = 4;
+  EtwpLogKernelEvent(&v25, v19, v18, 2u, 2840, 4200450);
+  return result;
 }

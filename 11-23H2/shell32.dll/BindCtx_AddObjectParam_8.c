@@ -8,7 +8,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_8(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall BindCtx_AddObjectParam_8(LPBC a1, __int64 a2, __int64 a3)
 {
   char *v4; // rax
   unsigned int v5; // ebx
@@ -32,7 +32,7 @@ __int64 __fastcall BindCtx_AddObjectParam_8(__int64 a1, __int64 a2, __int64 a3)
     v7 = (CDummyUnknown *)v4;
     *(GUID *)(v4 + 40) = GUID_NULL;
 LABEL_5:
-    v5 = (*(__int64 (__fastcall **)(__int64, const wchar_t *))(*(_QWORD *)a1 + 72LL))(a1, L"DelegateStream");
+    v5 = ((__int64 (__fastcall *)(LPBC, const wchar_t *))a1->lpVtbl->RegisterObjectParam)(a1, L"DelegateStream");
     SafeRelease<CDummyUnknown>(&v7);
     return v5;
   }

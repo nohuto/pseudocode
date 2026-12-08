@@ -14,20 +14,20 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KiQueryEffectivePriorityThread(__int64 a1, struct _KPRCB *a2)
+__int64 __fastcall KiQueryEffectivePriorityThread(_KTHREAD *a1, struct _KPRCB *a2)
 {
   struct _KPRCB *v2; // rsi
   int v4; // ebp
   unsigned __int8 CurrentIrql; // di
   struct _KPRCB *CurrentPrcb; // rax
-  __int64 v7; // rcx
-  __int64 v8; // rcx
-  __int64 v9; // rax
+  _KSCHEDULING_GROUP *volatile SchedulingGroup; // rcx
+  char *v8; // rcx
+  char *v9; // rax
 
   v2 = a2;
-  if ( *(char *)(a1 + 195) >= 16 || !*(_QWORD *)(a1 + 104) )
+  if ( a1->Priority >= 16 || !a1->SchedulingGroup )
   {
-    return (unsigned int)*(char *)(a1 + 195);
+    return (unsigned int)a1->Priority;
   }
   v4 = 0;
   if ( a2 )
@@ -49,35 +49,35 @@ __int64 __fastcall KiQueryEffectivePriorityThread(__int64 a1, struct _KPRCB *a2)
     }
     CurrentPrcb = KeGetCurrentPrcb();
   }
-  v7 = *(_QWORD *)(a1 + 104);
-  if ( v7 )
+  SchedulingGroup = a1->SchedulingGroup;
+  if ( SchedulingGroup )
   {
-    v8 = CurrentPrcb->ScbOffset + v7;
+    v8 = (char *)SchedulingGroup + CurrentPrcb->ScbOffset;
     if ( v8 )
     {
       if ( v2 )
       {
-        if ( *(char *)(a1 + 195) < 16 && (*(_DWORD *)(a1 + 120) & 0x200) == 0 )
+        if ( a1->Priority < 16 && (*((_DWORD *)&a1->0 + 1) & 0x200) == 0 )
         {
           v9 = v8;
           do
           {
-            if ( (*(_BYTE *)(v9 + 128) & 2) != 0 )
+            if ( (v9[128] & 2) != 0 )
             {
               v4 = -1;
               goto LABEL_15;
             }
-            v9 = *(_QWORD *)(v9 + 440);
+            v9 = (char *)*((_QWORD *)v9 + 55);
           }
           while ( v9 );
           do
           {
-            v4 = *(_DWORD *)(v8 + 140);
+            v4 = *((_DWORD *)v8 + 35);
             if ( v4 )
             {
               break;
             }
-            v8 = *(_QWORD *)(v8 + 440);
+            v8 = (char *)*((_QWORD *)v8 + 55);
           }
           while ( v8 );
         }
@@ -86,12 +86,12 @@ __int64 __fastcall KiQueryEffectivePriorityThread(__int64 a1, struct _KPRCB *a2)
       {
         do
         {
-          v4 = (*(unsigned __int16 *)(v8 + 128) >> 3) & 1;
-          if ( (*(_WORD *)(v8 + 128) & 8) != 0 )
+          v4 = (*((unsigned __int16 *)v8 + 64) >> 3) & 1;
+          if ( (*((_WORD *)v8 + 64) & 8) != 0 )
           {
             break;
           }
-          v8 = *(_QWORD *)(v8 + 440);
+          v8 = (char *)*((_QWORD *)v8 + 55);
         }
         while ( v8 );
       }
@@ -112,6 +112,6 @@ LABEL_15:
   }
   else
   {
-    return (unsigned int)*(char *)(a1 + 195);
+    return (unsigned int)a1->Priority;
   }
 }

@@ -31,7 +31,7 @@ __int64 __fastcall CEndpointInstance::CreateStreamEndpointInstance(
         struct CEndpointInstance **a7)
 {
   __int64 v9; // r13
-  BOOL v10; // edi
+  _BOOL8 v10; // rdi
   __int64 v11; // rsi
   int v12; // eax
   __int64 v13; // r10

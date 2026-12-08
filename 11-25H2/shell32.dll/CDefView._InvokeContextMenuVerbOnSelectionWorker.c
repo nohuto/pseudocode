@@ -65,7 +65,7 @@ __int64 __fastcall CDefView::_InvokeContextMenuVerbOnSelectionWorker(IStream **t
   int ExplorerFlag; // r12d
   int v10; // ebx
   char IsEnabled; // al
-  struct IShellItemArray **v12; // r8
+  IStream **v12; // r8
   IStream *v13; // rcx
   int v15; // eax
   int Error; // r15d
@@ -163,7 +163,7 @@ __int64 __fastcall CDefView::_InvokeContextMenuVerbOnSelectionWorker(IStream **t
       TelemetryCorrelationVectorServiceProvider::ChainSite((__int64 *)&v45, v8, v6);
       FileExplorerTelemetry::DefViewInvokeActionDetails::DefViewInvokeActionDetails((__int64)&v65, 2, (char *)&pszStart);
       IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_61113361>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61113361>::GetImpl'::`2'::impl);
-      v12 = (struct IShellItemArray **)(this + 144);
+      v12 = this + 144;
       v13 = this[144];
       if ( IsEnabled )
       {
@@ -179,14 +179,14 @@ __int64 __fastcall CDefView::_InvokeContextMenuVerbOnSelectionWorker(IStream **t
       {
         if ( !v13 )
         {
-          v12 = (struct IShellItemArray **)(this + 145);
+          v12 = this + 145;
         }
         v51 = v45;
         v47 = 35;
         FileExplorerTelemetry::ActionSourceWithShellItemArrayAndDetails<enum FileExplorerTelemetryBase::NavigationSource,IUnknown *,IShellItemArray * &,FileExplorerTelemetry::DefViewInvokeActionDetails &>(
           &v47,
           (IUnknown **)&v51,
-          v12,
+          (struct IShellItemArray **)v12,
           (FileExplorerTelemetryDesktop *)&v65);
       }
       wil::ActivityBase<FileExplorerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(

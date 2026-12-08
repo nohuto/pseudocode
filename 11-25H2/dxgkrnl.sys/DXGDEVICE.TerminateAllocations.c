@@ -58,23 +58,23 @@ void __fastcall DXGDEVICE::TerminateAllocations(
   char v24; // r12
   unsigned __int64 v25; // r15
   void *v26; // rcx
-  PERESOURCE *v27; // rcx
-  struct DXGALLOCATION *v28; // r9
-  __int64 v29; // rdi
+  struct DXGALLOCATION *v27; // r9
+  __int64 v28; // rdi
   struct DXGPROCESS *Current; // rbp
-  unsigned int v31; // r8d
-  unsigned int v32; // ecx
-  __int64 v33; // r9
-  int v34; // edx
-  __int64 v35; // rbp
+  unsigned int v30; // r8d
+  unsigned int v31; // ecx
+  __int64 v32; // r9
+  int v33; // edx
+  __int64 v34; // rbp
+  unsigned int v35; // edx
   unsigned int v36; // edx
-  __int64 v37; // rdx
   __int64 CurrentProcess; // rax
   __int64 ProcessDxgProcess; // rax
-  struct DXGPROCESS *v40; // r15
-  struct DXGPROCESS *v41; // r12
-  __int64 v42; // rdx
-  __int64 v43; // r8
+  struct DXGPROCESS *v39; // r15
+  struct DXGPROCESS *v40; // r12
+  __int64 v41; // rdx
+  __int64 v42; // r8
+  PERESOURCE *v43; // rcx
   PERESOURCE *v44; // rcx
   __int64 v45; // rcx
   __int64 v46; // r8
@@ -283,7 +283,7 @@ LABEL_84:
   *((struct _D3DDDICB_DESTROYALLOCATION2FLAGS *)v23 + 12) = a6;
   *((_DWORD *)v23 + 8) = v57;
   ObfReferenceObject(v26);
-  v29 = *(_QWORD *)v23;
+  v28 = *(_QWORD *)v23;
   v59 = 0;
   if ( *(_QWORD *)v23 )
   {
@@ -291,63 +291,63 @@ LABEL_84:
     DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE(
       (DXGHANDLETABLELOCKEXCLUSIVE *)v56,
       (struct _KTHREAD **)Current);
-    v31 = *(_DWORD *)(v29 + 16);
-    v32 = (v31 >> 6) & 0xFFFFFF;
-    if ( v32 < *((_DWORD *)Current + 74) )
+    v30 = *(_DWORD *)(v28 + 16);
+    v31 = (v30 >> 6) & 0xFFFFFF;
+    if ( v31 < *((_DWORD *)Current + 74) )
     {
-      v33 = *((_QWORD *)Current + 35);
-      v34 = *(_DWORD *)(v33 + 16LL * v32 + 8);
-      if ( ((v31 >> 25) & 0x60) == (v34 & 0x60) && (v34 & 0x2000) == 0 && (v34 & 0x1F) != 0 )
+      v32 = *((_QWORD *)Current + 35);
+      v33 = *(_DWORD *)(v32 + 16LL * v31 + 8);
+      if ( ((v30 >> 25) & 0x60) == (v33 & 0x60) && (v33 & 0x2000) == 0 && (v33 & 0x1F) != 0 )
       {
-        *(_DWORD *)(v33 + 16LL * ((v31 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+        *(_DWORD *)(v32 + 16LL * ((v30 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
       }
     }
-    ExReleaseRundownProtection((PEX_RUNDOWN_REF)(v29 + 72));
+    ExReleaseRundownProtection((PEX_RUNDOWN_REF)(v28 + 72));
     DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v56);
     if ( a5 && !DXGADAPTER::IsCoreResourceExclusiveOwner(a5[3]) )
     {
       COREDEVICEACCESS::Release((COREDEVICEACCESS *)a5);
-      ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v29 + 72));
+      ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v28 + 72));
       COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)a5, v54);
     }
     else
     {
-      ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v29 + 72));
+      ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v28 + 72));
     }
-    DXGPROCESS::FreeResourceHandleNoRefSafe(Current, *(_DWORD *)(v29 + 16));
+    DXGPROCESS::FreeResourceHandleNoRefSafe(Current, *(_DWORD *)(v28 + 16));
   }
-  v35 = *((_QWORD *)v23 + 1);
-  if ( v35 )
+  v34 = *((_QWORD *)v23 + 1);
+  if ( v34 )
   {
     do
     {
-      v36 = *(_DWORD *)(*(_QWORD *)(v35 + 48) + 4LL);
-      if ( (v36 & 0x2000) != 0 && *(_QWORD *)(v35 + 24) )
+      v35 = *(_DWORD *)(*(_QWORD *)(v34 + 48) + 4LL);
+      if ( (v35 & 0x2000) != 0 && *(_QWORD *)(v34 + 24) )
       {
         DXGDEVICE::RemoveDirectFlipAllocationFromRequestedPinnedList(
           (struct _KTHREAD **)this,
-          (v36 >> 6) & 0xF,
-          (struct DXGALLOCATION *)v35);
+          (v35 >> 6) & 0xF,
+          (struct DXGALLOCATION *)v34);
       }
-      v37 = *(unsigned int *)(*(_QWORD *)(v35 + 48) + 4LL);
-      if ( (v37 & 0x200B) != 0 )
+      v36 = *(_DWORD *)(*(_QWORD *)(v34 + 48) + 4LL);
+      if ( (v36 & 0x200B) != 0 )
       {
         DXGDEVICE::TestAndSetDisplayedPrimary(
           (struct _KTHREAD **)this,
-          ((unsigned int)v37 >> 6) & 0xF,
-          (const struct DXGALLOCATION *)v35,
-          v28);
+          (v36 >> 6) & 0xF,
+          (const struct DXGALLOCATION *)v34,
+          v27);
       }
-      CurrentProcess = PsGetCurrentProcess(v27, v37);
+      CurrentProcess = PsGetCurrentProcess();
       ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
-      v40 = (struct DXGPROCESS *)ProcessDxgProcess;
+      v39 = (struct DXGPROCESS *)ProcessDxgProcess;
       if ( !ProcessDxgProcess || (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0 )
       {
         v51 = DXGTHREAD::GetCurrent();
         if ( v51 )
         {
-          v41 = (struct DXGPROCESS *)*((_QWORD *)v51 + 3);
-          if ( v41 )
+          v40 = (struct DXGPROCESS *)*((_QWORD *)v51 + 3);
+          if ( v40 )
           {
             goto LABEL_54;
           }
@@ -356,8 +356,8 @@ LABEL_84:
         {
           CurrentThread = KeGetCurrentThread();
           Global = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
-          v41 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
-          if ( v41 )
+          v40 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
+          if ( v40 )
           {
             goto LABEL_54;
           }
@@ -375,30 +375,30 @@ LABEL_84:
             0LL);
         }
       }
-      v41 = v40;
+      v40 = v39;
 LABEL_54:
       KeEnterCriticalRegion();
-      if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v41 + 31, 0) )
+      if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v40 + 31, 0) )
       {
-        DXGPUSHLOCK::LogEvent((struct DXGPROCESS *)((char *)v41 + 248), v42, v43);
-        ExAcquirePushLockExclusiveEx((PULONG_PTR)v41 + 31, 0);
+        DXGPUSHLOCK::LogEvent((struct DXGPROCESS *)((char *)v40 + 248), v41, v42);
+        ExAcquirePushLockExclusiveEx((PULONG_PTR)v40 + 31, 0);
       }
-      *((_QWORD *)v41 + 32) = KeGetCurrentThread();
-      HMGRTABLE::FreeHandle((struct DXGPROCESS *)((char *)v41 + 280), *(_DWORD *)(v35 + 16));
-      DxgkUnreferenceDxgAllocation((_EX_RUNDOWN_REF *)v35);
-      *((_QWORD *)v41 + 32) = 0LL;
-      ExReleasePushLockExclusiveEx((PULONG_PTR)v41 + 31, 0);
+      *((_QWORD *)v40 + 32) = KeGetCurrentThread();
+      HMGRTABLE::FreeHandle((struct DXGPROCESS *)((char *)v40 + 280), *(_DWORD *)(v34 + 16));
+      DxgkUnreferenceDxgAllocation((_EX_RUNDOWN_REF *)v34);
+      *((_QWORD *)v40 + 32) = 0LL;
+      ExReleasePushLockExclusiveEx((PULONG_PTR)v40 + 31, 0);
       KeLeaveCriticalRegion();
       if ( !a5
-        || (v44 = a5[3], KeGetCurrentThread() == (struct _KTHREAD *)v44[23])
-        || ExIsResourceAcquiredExclusiveLite(v44[21]) )
+        || (v43 = a5[3], KeGetCurrentThread() == (struct _KTHREAD *)v43[23])
+        || ExIsResourceAcquiredExclusiveLite(v43[21]) )
       {
-        ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v35 + 88));
+        ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v34 + 88));
       }
       else
       {
         COREDEVICEACCESS::Release((COREDEVICEACCESS *)a5);
-        ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v35 + 88));
+        ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v34 + 88));
         if ( *((_BYTE *)a5 + 144) )
         {
           COREACCESS::AcquireShared((COREACCESS *)(a5 + 9), 0LL);
@@ -408,10 +408,10 @@ LABEL_54:
           WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)(a5 + 1), 0LL, 0LL);
           WdLogGlobalForLineNumber = 7699;
         }
-        v27 = a5[3];
-        if ( KeGetCurrentThread() != (struct _KTHREAD *)v27[23] )
+        v44 = a5[3];
+        if ( KeGetCurrentThread() != (struct _KTHREAD *)v44[23] )
         {
-          if ( !KeReadStateEvent((PRKEVENT)v27 + 2) )
+          if ( !KeReadStateEvent((PRKEVENT)v44 + 2) )
           {
             if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
             {
@@ -424,8 +424,8 @@ LABEL_54:
         a5[5] = 0LL;
         *((_BYTE *)a5 + 32) = 1;
       }
-      v47 = *(_QWORD *)(v35 + 64);
-      if ( *(_QWORD *)(v35 + 24) )
+      v47 = *(_QWORD *)(v34 + 64);
+      if ( *(_QWORD *)(v34 + 24) )
       {
         if ( !v59 )
         {
@@ -463,12 +463,12 @@ LABEL_54:
         (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, struct DXGTERMINATIONTRACKER *))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 760LL) + 8LL)
                                                                                                + 128LL))(
           *(_QWORD *)(*((_QWORD *)this + 2) + 768LL),
-          *(_QWORD *)(v35 + 24),
-          (*(_DWORD *)(*(_QWORD *)(v35 + 48) + 4LL) >> 6) & 0xF,
+          *(_QWORD *)(v34 + 24),
+          (*(_DWORD *)(*(_QWORD *)(v34 + 48) + 4LL) >> 6) & 0xF,
           a6.Value,
           v23);
       }
-      v35 = v47;
+      v34 = v47;
     }
     while ( v47 );
   }

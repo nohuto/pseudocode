@@ -70,7 +70,7 @@ __int64 __fastcall EffectPack::DecideVssEffectUsage(
     v9 = v4;
     while ( 1 )
     {
-      v28 = *(_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)a3, v8);
+      v28 = *(_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((struct _GUID *)a3, v8);
       v11 = VirtualSurroundEffectMode != 0;
       if ( VirtualSurroundEffectMode == 2 )
       {

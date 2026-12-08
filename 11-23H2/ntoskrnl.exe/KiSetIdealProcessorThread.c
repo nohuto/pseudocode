@@ -16,7 +16,7 @@ __int64 __fastcall KiSetIdealProcessorThread(__int64 a1, int a2, char a3, _DWORD
   unsigned int v4; // edi
   int v8; // eax
   _WORD *v9; // rcx
-  __int64 v10; // r15
+  struct _KPRCB *v10; // r15
   __int64 v11; // r9
   __int64 v12; // r10
   __int64 *v13; // r11
@@ -47,7 +47,7 @@ __int64 __fastcall KiSetIdealProcessorThread(__int64 a1, int a2, char a3, _DWORD
   {
     *a4 = v8;
   }
-  v10 = KiProcessorBlock[a2];
+  v10 = (struct _KPRCB *)KiProcessorBlock[a2];
   if ( !KiCheckPrcbAffinityEx(v9, v10) )
   {
     return (unsigned int)-1073741823;
@@ -55,7 +55,7 @@ __int64 __fastcall KiSetIdealProcessorThread(__int64 a1, int a2, char a3, _DWORD
   if ( (*(_DWORD *)(v12 + v11) & 8) != 0 && !a3 )
   {
     *(_DWORD *)(a1 + 196) = a2;
-    *(_WORD *)(a1 + 560) = *(unsigned __int8 *)(v10 + 208);
+    *(_WORD *)(a1 + 560) = v10->Group;
     return v4;
   }
   while ( 1 )
@@ -149,13 +149,13 @@ LABEL_45:
   }
 LABEL_13:
   *(_DWORD *)(a1 + 588) = a2;
-  *(_WORD *)(a1 + 584) = *(unsigned __int8 *)(v10 + 208);
+  *(_WORD *)(a1 + 584) = v10->Group;
   if ( !a3 )
   {
     *(_DWORD *)(a1 + 196) = a2;
-    *(_WORD *)(a1 + 560) = *(unsigned __int8 *)(v10 + 208);
+    *(_WORD *)(a1 + 560) = v10->Group;
   }
-  KiUpdateSharedReadyQueueAffinityThread(v10, a1);
+  KiUpdateSharedReadyQueueAffinityThread((__int64)v10, a1);
   if ( v14 )
   {
     KiReleasePrcbLocksForIsolationUnit(&v24);

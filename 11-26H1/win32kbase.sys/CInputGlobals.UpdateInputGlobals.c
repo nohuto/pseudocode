@@ -33,41 +33,33 @@ char __fastcall CInputGlobals::UpdateInputGlobals(
   int v12; // ecx
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // rdx
-  signed __int32 *v17; // rcx
+  __int64 v15; // rdx
+  signed __int32 *v16; // rcx
+  __int64 v17; // rdx
   __int64 v18; // r8
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // r8
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  __int64 v21; // rcx
   LONGLONG TimeQuadPart; // rbx
-  __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // r8
+  __int64 v23; // rcx
+  __int64 v24; // rdx
   __int64 UserSessionState; // rax
-  __int64 v30; // r8
-  ULONG64 v31; // rdx
-  __int64 v32; // rcx
+  __int64 v26; // r8
+  ULONG64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // rcx
+  int (*v30)(void); // rax
+  __int64 v32; // rdx
   __int64 v33; // rcx
   __int64 v34; // rcx
-  int (*v35)(void); // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // rcx
-  __int64 v41; // rdx
-  __int64 v42; // r8
-  __int64 v43; // rdx
-  __int64 v44; // r8
-  __int64 v45; // rax
+  __int64 v35; // rdx
+  __int64 v36; // rdx
+  __int64 v37; // rax
   int CurrentWin32kSessionId; // eax
-  __int64 v47; // rdx
-  __int64 v48; // rcx
-  __int64 v49; // r8
-  __int64 v50; // rax
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v41; // r8
+  __int64 v42; // rax
   SID ExplicitScope; // [rsp+70h] [rbp+8h] BYREF
 
   v6 = a6;
@@ -128,8 +120,8 @@ char __fastcall CInputGlobals::UpdateInputGlobals(
   InputTraceLogging::Power::UpdateInputGlobals(a3, a4, v6);
   KeEnterCriticalRegion();
   ExAcquirePushLockExclusiveEx((PULONG_PTR)a1, 0);
-  v17 = *(signed __int32 **)(W32GetUserSessionState(v14, v13, v15) + 21040);
-  if ( _bittest(v17, 0xDu) )
+  v16 = *(signed __int32 **)(W32GetUserSessionState(v14, v13) + 21040);
+  if ( _bittest(v16, 0xDu) )
   {
     W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)a1);
     return 1;
@@ -138,8 +130,8 @@ char __fastcall CInputGlobals::UpdateInputGlobals(
   *(_BYTE *)(a1 + 140) = (v6 & 8) != 0;
   if ( a3 != 1 )
   {
-    v17 = *(signed __int32 **)(W32GetUserSessionState(v17, v16, v18) + 21040);
-    _InterlockedAnd(v17, 0xFFFFFFBF);
+    v16 = *(signed __int32 **)(W32GetUserSessionState(v16, v15) + 21040);
+    _InterlockedAnd(v16, 0xFFFFFFBF);
   }
   if ( (v6 & 0x10) == 0 )
   {
@@ -152,13 +144,13 @@ char __fastcall CInputGlobals::UpdateInputGlobals(
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 255);
       }
       *(_QWORD *)(a1 + 64) = a2;
-      v50 = *(_QWORD *)(a1 + 72);
-      *(_QWORD *)(a1 + 128) = v50;
-      *(_QWORD *)(a1 + 72) = v50 + 1;
+      v42 = *(_QWORD *)(a1 + 72);
+      *(_QWORD *)(a1 + 128) = v42;
+      *(_QWORD *)(a1 + 72) = v42 + 1;
     }
-    if ( !*(_DWORD *)(W32GetUserSessionState(v17, v16, v18) + 20240) || (v6 & 8) == 0 )
+    if ( !*(_DWORD *)(W32GetUserSessionState(v16, v15) + 20240) || (v6 & 8) == 0 )
     {
-      EtwTraceDisplayTimeoutReset(*(_QWORD *)(a1 + 8), v19, v20);
+      EtwTraceDisplayTimeoutReset(*(_QWORD *)(a1 + 8), v17, v18);
       *(_QWORD *)(a1 + 8) = a2;
       if ( a3 <= 11 )
       {
@@ -171,9 +163,9 @@ char __fastcall CInputGlobals::UpdateInputGlobals(
       {
         goto LABEL_23;
       }
-      v21 = *(_QWORD *)(a1 + 72);
-      *(_QWORD *)(a1 + 80) = v21;
-      *(_QWORD *)(a1 + 72) = v21 + 1;
+      v19 = *(_QWORD *)(a1 + 72);
+      *(_QWORD *)(a1 + 80) = v19;
+      *(_QWORD *)(a1 + 72) = v19 + 1;
       *(_QWORD *)(a1 + 16) = a2;
     }
   }
@@ -181,21 +173,21 @@ LABEL_23:
   ExReleasePushLockExclusiveEx((PULONG_PTR)a1, 0);
   KeLeaveCriticalRegion();
   TimeQuadPart = 0LL;
-  v26 = *(_QWORD *)(W32GetUserSessionState(v23, v22, v24) + 21040);
-  *(_DWORD *)(v26 + 4968) = a2;
-  UserSessionState = W32GetUserSessionState(v26, v27, v28);
-  v31 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
-  v32 = (unsigned int)(v31 - *(_DWORD *)(UserSessionState + 70536));
-  if ( (unsigned int)v32 >= 0xEA60 )
+  v23 = *(_QWORD *)(W32GetUserSessionState(v21, v20) + 21040);
+  *(_DWORD *)(v23 + 4968) = a2;
+  UserSessionState = W32GetUserSessionState(v23, v24);
+  v27 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
+  v28 = (unsigned int)(v27 - *(_DWORD *)(UserSessionState + 70536));
+  if ( (unsigned int)v28 >= 0xEA60 )
   {
-    *(_DWORD *)(UserSessionState + 70536) = v31;
-    if ( *(_QWORD *)(W32GetUserSessionState(v32, v31, v30) + 20072)
-      && (v40 = *(_QWORD *)(W32GetUserSessionState(v38, v37, v39) + 20072),
-          v8 = *(_DWORD *)(*(_QWORD *)(v40 + 456) + 56LL),
-          **(_QWORD **)(*(_QWORD *)(W32GetUserSessionState(v40, v41, v42) + 20072) + 456LL)) )
+    *(_DWORD *)(UserSessionState + 70536) = v27;
+    if ( *(_QWORD *)(W32GetUserSessionState(v28, v27) + 20072)
+      && (v34 = *(_QWORD *)(W32GetUserSessionState(v33, v32) + 20072),
+          v8 = *(_DWORD *)(*(_QWORD *)(v34 + 456) + 56LL),
+          **(_QWORD **)(*(_QWORD *)(W32GetUserSessionState(v34, v35) + 20072) + 456LL)) )
     {
-      v45 = W32GetUserSessionState(0LL, v43, v44);
-      TimeQuadPart = PsGetProcessCreateTimeQuadPart(**(PEPROCESS **)(*(_QWORD *)(v45 + 20072) + 456LL));
+      v37 = W32GetUserSessionState(0LL, v36);
+      TimeQuadPart = PsGetProcessCreateTimeQuadPart(**(PEPROCESS **)(*(_QWORD *)(v37 + 20072) + 456LL));
       *(_QWORD *)&ExplicitScope.Revision = TimeQuadPart;
     }
     else
@@ -209,7 +201,7 @@ LABEL_23:
       && (Microsoft_Windows_Win32kEnableBits & 0x20) != 0 )
     {
       CurrentWin32kSessionId = W32GetCurrentWin32kSessionId();
-      McTemplateK0qqm_EtwWriteTransfer(v48, v47, v49, CurrentWin32kSessionId, v8, (__int64)&ExplicitScope);
+      McTemplateK0qqm_EtwWriteTransfer(v40, v39, v41, CurrentWin32kSessionId, v8, (__int64)&ExplicitScope);
     }
     ApiSetTraceLoggingUserIsActive(v8, TimeQuadPart);
   }
@@ -220,76 +212,76 @@ LABEL_23:
       case 1:
         if ( (v6 & 0x40) != 0 )
         {
-          v33 = 512LL;
+          v29 = 512LL;
         }
         else if ( (v6 & 8) != 0 )
         {
-          v33 = 1024LL;
+          v29 = 1024LL;
         }
         else
         {
-          v33 = 1LL;
+          v29 = 1LL;
         }
         break;
       case 3:
         if ( (v6 & 8) != 0 )
         {
-          v33 = 2048LL;
+          v29 = 2048LL;
         }
         else
         {
-          v33 = 2LL;
+          v29 = 2LL;
         }
         break;
       case 4:
-        v33 = 16LL;
+        v29 = 16LL;
         break;
       case 5:
-        v33 = 32LL;
+        v29 = 32LL;
         break;
       case 11:
         if ( (v6 & 8) != 0 )
         {
-          v33 = 4096LL;
+          v29 = 4096LL;
         }
         else
         {
-          v33 = 4LL;
+          v29 = 4LL;
         }
         break;
       case 13:
         if ( (v6 & 8) != 0 )
         {
-          v33 = 0x2000LL;
+          v29 = 0x2000LL;
         }
         else if ( (v6 & 0x80u) == 0 )
         {
-          v33 = 8LL;
+          v29 = 8LL;
         }
         else
         {
-          v33 = 0x8000LL;
+          v29 = 0x8000LL;
         }
         break;
       case 17:
         if ( (v6 & 8) != 0 )
         {
-          v33 = 0x4000LL;
+          v29 = 0x4000LL;
         }
         else
         {
-          v33 = 256LL;
+          v29 = 256LL;
         }
         break;
       default:
-        v33 = 0LL;
+        v29 = 0LL;
         break;
     }
-    CitpLastInputUpdate(v33, (unsigned int)a2, v30);
-    v35 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v34) + 48) + 3928LL);
-    if ( v35 )
+    CitpLastInputUpdate(v29, (unsigned int)a2, v26);
+    v30 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 3928LL);
+    if ( v30 )
     {
-      if ( v35() >= 0 )
+      if ( v30() >= 0 )
       {
         EditionKeepMachineUp((unsigned int)a2, a3, a5, v6);
       }

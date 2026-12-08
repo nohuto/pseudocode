@@ -51,7 +51,7 @@ void __fastcall CAutoPlayHandlerChooser::ShowSearching(CAutoPlayHandlerChooser *
       if ( v9 && v13 && v16 )
       {
         pv = 0LL;
-        if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0x26F9u, (WCHAR *)&pv) >= 0 )
+        if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26F9u, (WCHAR *)&pv) >= 0 )
         {
           DirectUI::Element::SetContentString(v16, (__int64)pv);
           CoTaskMemFree(pv);

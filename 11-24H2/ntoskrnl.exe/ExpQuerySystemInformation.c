@@ -174,7 +174,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   bool v22; // zf
   __int64 v23; // rcx
   unsigned int v24; // ebx
-  int SystemProcessorInformation; // eax
+  NTSTATUS SystemProcessorInformation; // eax
   int SystemPlatformBinary; // eax
   unsigned int v27; // edx
   int v28; // ebx
@@ -183,7 +183,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   int v31; // ebx
   unsigned int v32; // r14d
   _DWORD *v33; // rdx
-  int PageFileInformation; // eax
+  NTSTATUS PageFileInformation; // eax
   int v35; // ebx
   int v36; // ebx
   int v37; // ebx
@@ -210,10 +210,10 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   int v58; // ebx
   int v59; // ebx
   int v60; // ebx
-  int SystemBasicInformation; // eax
+  NTSTATUS SystemBasicInformation; // eax
   unsigned int v62; // r12d
   __int64 v63; // rdx
-  __int64 v64; // r8
+  unsigned int *v64; // r8
   NTSTATUS result; // eax
   int v66; // ebx
   int v67; // ebx
@@ -229,7 +229,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   BOOLEAN v77; // al
   int v78; // edx
   struct _KTHREAD *CurrentThread; // rbx
-  NTSTATUS v80; // r14d
+  int v80; // r14d
   unsigned int v81; // r9d
   unsigned int v82; // r12d
   unsigned int v83; // r14d
@@ -282,14 +282,14 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   unsigned int v130; // r12d
   unsigned int v131; // eax
   __int64 v132; // rcx
-  _DWORD *v133; // rdx
+  unsigned int *v133; // rdx
   unsigned int v134; // r12d
   int v135; // ebx
   int v136; // ebx
   int v137; // ebx
   int v138; // ebx
   void *v139; // rcx
-  int SystemProcessorFeaturesInformation; // eax
+  NTSTATUS SystemProcessorFeaturesInformation; // eax
   char v141; // cl
   int NestedPageProtectionFlags; // ebx
   char v143; // cl
@@ -304,7 +304,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   void *v152; // rbx
   PVOID v153; // r12
   _SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX *v154; // rax
-  int CpuSetInformation; // eax
+  NTSTATUS CpuSetInformation; // eax
   unsigned __int16 v156; // bx
   unsigned __int16 v157; // cx
   unsigned __int16 v158; // cx
@@ -349,7 +349,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   __int64 v197; // r9
   unsigned int v198; // ecx
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-3C0h]
-  int ProcessorTopologyCount; // [rsp+30h] [rbp-3B8h]
+  NTSTATUS ProcessorTopologyCount; // [rsp+30h] [rbp-3B8h]
   unsigned int Size; // [rsp+34h] [rbp-3B4h] BYREF
   char Size_4; // [rsp+38h] [rbp-3B0h]
   _PROCESSOR_NUMBER ProcNumber; // [rsp+3Ch] [rbp-3ACh] BYREF
@@ -359,9 +359,9 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   unsigned __int16 NumberOfBytes_4; // [rsp+54h] [rbp-394h]
   size_t v208; // [rsp+58h] [rbp-390h] BYREF
   char v209[4]; // [rsp+60h] [rbp-388h] BYREF
-  ULONG v210; // [rsp+64h] [rbp-384h]
+  unsigned int v210; // [rsp+64h] [rbp-384h]
   int Relationship_low; // [rsp+68h] [rbp-380h]
-  __int64 v212; // [rsp+70h] [rbp-378h]
+  unsigned int *v212; // [rsp+70h] [rbp-378h]
   unsigned __int16 v213; // [rsp+78h] [rbp-370h]
   unsigned __int64 v214; // [rsp+80h] [rbp-368h]
   char Data[42]; // [rsp+E6h] [rbp-302h] BYREF
@@ -405,7 +405,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
 
   v208 = a3;
   Information = a2;
-  v212 = (__int64)a6;
+  v212 = a6;
   NumberOfBytes = 0;
   v230 = 0LL;
   v220 = 0;
@@ -874,7 +874,7 @@ LABEL_443:
             case 140:
               if ( !a6 && Length < 8 )
               {
-                ProcessorTopologyCount = -1073741811;
+                ProcessorTopologyCount = STATUS_INVALID_PARAMETER;
                 goto LABEL_951;
               }
               ProcessorTopologyCount = BgkQueryBootGraphicsInformation(2, (__int64)&Size);
@@ -931,7 +931,7 @@ LABEL_567:
                 ProcNumber.Group = v13;
                 ProcNumber.Number = v131;
                 ProcNumber.Reserved = 0;
-                v212 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
+                v212 = (unsigned int *)KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
                 v93 = v214;
                 if ( Length < v130 + (unsigned int)v214 )
                 {
@@ -940,16 +940,16 @@ LABEL_567:
                 LODWORD(v214) = v130 + v214;
                 PoGetIdleTimes(&ProcNumber, 0LL, (__int64)&Src);
                 v132 = KeMaximumIncrement;
-                v133 = (_DWORD *)v212;
-                *(_QWORD *)(a4 + 16) = KeMaximumIncrement * (unsigned __int64)*(unsigned int *)(v212 + 34376);
+                v133 = v212;
+                *(_QWORD *)(a4 + 16) = KeMaximumIncrement * (unsigned __int64)v212[8594];
                 *(_QWORD *)(a4 + 8) = v132 * DWORD1(Src);
-                *(_QWORD *)(a4 + 24) = v132 * (unsigned int)v133[8595];
-                *(_QWORD *)(a4 + 32) = v132 * (unsigned int)v133[8596];
+                *(_QWORD *)(a4 + 24) = v132 * v133[8595];
+                *(_QWORD *)(a4 + 32) = v132 * v133[8596];
                 *(_QWORD *)a4 = v132 * (unsigned int)Src;
                 *(_DWORD *)(a4 + 40) = v133[8592];
                 if ( a1 == 141 )
                 {
-                  *(_QWORD *)(a4 + 48) = v132 * (unsigned int)v133[8603];
+                  *(_QWORD *)(a4 + 48) = v132 * v133[8603];
                   *(_DWORD *)(a4 + 44) = 0;
                   *(_QWORD *)(a4 + 56) = 0LL;
                   *(_QWORD *)(a4 + 64) = 0LL;
@@ -1042,7 +1042,7 @@ LABEL_941:
             {
               if ( Length < 0xC )
               {
-                ProcessorTopologyCount = -1073741820;
+                ProcessorTopologyCount = STATUS_INFO_LENGTH_MISMATCH;
               }
               else
               {
@@ -1500,7 +1500,7 @@ LABEL_637:
       v151 = a1 - 180;
       if ( a1 == 180 )
       {
-        PageFileInformation = ExpQueryInterruptSteeringInformation((int *)Information, v16, (_DWORD *)a4, Length, &Size);
+        PageFileInformation = ExpQueryInterruptSteeringInformation(Information, v16, (_DWORD *)a4, Length, &Size);
         goto LABEL_947;
       }
 LABEL_716:
@@ -1606,13 +1606,13 @@ LABEL_459:
                 ProcessorTopologyCount = 0;
                 goto LABEL_466;
               }
-              if ( ProcessorTopologyCount != -1073741820 )
+              if ( ProcessorTopologyCount != STATUS_INFO_LENGTH_MISMATCH )
               {
                 goto LABEL_466;
               }
               if ( Size > Length )
               {
-                ProcessorTopologyCount = -1073741820;
+                ProcessorTopologyCount = STATUS_INFO_LENGTH_MISMATCH;
                 goto LABEL_466;
               }
               if ( v107 && v107 != (struct _KAFFINITY_EX *)&Src )
@@ -1628,7 +1628,7 @@ LABEL_459:
               NumberOfBytes = Size;
               p_ProcNumber = (_PROCESSOR_NUMBER *)v214;
             }
-            ProcessorTopologyCount = -1073741670;
+            ProcessorTopologyCount = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_466:
             if ( !v107 || v107 == (struct _KAFFINITY_EX *)&Src )
             {
@@ -1710,12 +1710,7 @@ LABEL_468:
       {
         if ( a1 == 239 )
         {
-          PageFileInformation = ExpQuerySystemMemoryNumaInformation(
-                                  (__int64)Information,
-                                  v16,
-                                  (_OWORD *)a4,
-                                  Length,
-                                  &Size);
+          PageFileInformation = ExpQuerySystemMemoryNumaInformation(Information, v16, (_OWORD *)a4, Length, &Size);
           goto LABEL_947;
         }
         if ( a1 == 240 )
@@ -1757,14 +1752,14 @@ LABEL_468:
       if ( Size_4 )
       {
 LABEL_848:
-        ProcessorTopologyCount = -1073741727;
+        ProcessorTopologyCount = STATUS_PRIVILEGE_NOT_HELD;
         goto LABEL_951;
       }
       v187 = (const void *)ExpOslRamdiskInfo;
       if ( !ExpOslRamdiskInfo )
       {
 LABEL_850:
-        ProcessorTopologyCount = -1073741810;
+        ProcessorTopologyCount = STATUS_NO_SUCH_DEVICE;
         goto LABEL_951;
       }
       v198 = 24 * *(_DWORD *)(ExpOslRamdiskInfo + 4) + 8;
@@ -1781,7 +1776,7 @@ LABEL_850:
       {
         LOBYTE(HandleInformation) = KeGetCurrentThread()->PreviousMode;
         PageFileInformation = CmQueryBuildVersionInformation(
-                                (int *)Information,
+                                Information,
                                 v16,
                                 (char *)a4,
                                 Length,
@@ -1823,7 +1818,7 @@ LABEL_850:
           if ( a1 == 198 )
           {
             ProcessorTopologyCount = guard_dispatch_icall_no_overrides(34LL);
-            if ( ProcessorTopologyCount != -1073741820 )
+            if ( ProcessorTopologyCount != STATUS_INFO_LENGTH_MISMATCH )
             {
               return STATUS_NOT_SUPPORTED;
             }
@@ -2324,7 +2319,7 @@ LABEL_320:
             if ( Length != 24 )
             {
 LABEL_290:
-              ProcessorTopologyCount = -1073741820;
+              ProcessorTopologyCount = STATUS_INFO_LENGTH_MISMATCH;
               goto LABEL_951;
             }
             *(_OWORD *)ProcessId = *(_OWORD *)a4;
@@ -2347,7 +2342,7 @@ LABEL_290:
               ProcessorTopologyCount = PsQueryFullProcessImageName((__int64)Process, (_OWORD *)(a4 + 8), v229, &v219);
               ObfDereferenceObjectWithTag(Process, 'tlfD');
               KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
-              if ( ProcessorTopologyCount == -1073741820 )
+              if ( ProcessorTopologyCount == STATUS_INFO_LENGTH_MISMATCH )
               {
                 *(_WORD *)(a4 + 10) = v219;
               }
@@ -2462,7 +2457,7 @@ LABEL_469:
       {
         if ( a1 == 106 )
         {
-          ProcessorTopologyCount = -1073741821;
+          ProcessorTopologyCount = STATUS_INVALID_INFO_CLASS;
           goto LABEL_951;
         }
         v94 = a1 - 100;
@@ -2542,7 +2537,7 @@ LABEL_469:
             return STATUS_INVALID_INFO_CLASS;
           }
           ProcessorTopologyCount = guard_dispatch_icall_no_overrides(23LL);
-          if ( ProcessorTopologyCount == -1073741820 )
+          if ( ProcessorTopologyCount == STATUS_INFO_LENGTH_MISMATCH )
           {
             if ( Length >= NumberOfBytes && a4 )
             {
@@ -2583,21 +2578,21 @@ LABEL_422:
             goto LABEL_423;
           }
 LABEL_321:
-          ProcessorTopologyCount = -1073741637;
+          ProcessorTopologyCount = STATUS_NOT_SUPPORTED;
           goto LABEL_951;
         }
         WORD4(v235) = v13;
         *(_QWORD *)&v235 = KeQueryGroupAffinity(v13);
         v214 = __popcnt(v235);
         ProcessorTopologyCount = PpmCapturePerformanceDistribution(0LL, 0, v214, (__int64)&v235, &NumberOfBytes);
-        if ( ProcessorTopologyCount != -1073741820 )
+        if ( ProcessorTopologyCount != STATUS_INFO_LENGTH_MISMATCH )
         {
           goto LABEL_951;
         }
         v93 = NumberOfBytes;
         if ( NumberOfBytes > Length )
         {
-          ProcessorTopologyCount = -1073741820;
+          ProcessorTopologyCount = STATUS_INFO_LENGTH_MISMATCH;
           goto LABEL_578;
         }
         v107 = (struct _KAFFINITY_EX *)ExAllocatePool2(POOL_FLAG_NON_PAGED, NumberOfBytes, 'tMPP');
@@ -2605,7 +2600,7 @@ LABEL_321:
         if ( !v107 )
         {
 LABEL_438:
-          ProcessorTopologyCount = -1073741670;
+          ProcessorTopologyCount = STATUS_INSUFFICIENT_RESOURCES;
           goto LABEL_951;
         }
         ProcessorTopologyCount = PpmCapturePerformanceDistribution(
@@ -2678,7 +2673,7 @@ LABEL_442:
           goto LABEL_382;
         }
 LABEL_383:
-        ProcessorTopologyCount = -1073741789;
+        ProcessorTopologyCount = STATUS_BUFFER_TOO_SMALL;
         goto LABEL_951;
       }
       goto LABEL_459;
@@ -3075,7 +3070,7 @@ LABEL_761:
           }
         }
 LABEL_167:
-        ProcessorTopologyCount = -1073741822;
+        ProcessorTopologyCount = STATUS_NOT_IMPLEMENTED;
         goto LABEL_951;
       }
       goto LABEL_592;
@@ -3579,14 +3574,13 @@ LABEL_474:
         ProcNumber.Group = v13;
         ProcNumber.Number = v62;
         ProcNumber.Reserved = 0;
-        v212 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
+        v212 = (unsigned int *)KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
         PoGetPerfStateAndParkingInfo(&ProcNumber, (__int64)&Src, 0LL, &v230);
         memset_0((void *)a4, 0, 0x50uLL);
         v63 = KeMaximumIncrement;
         v64 = v212;
-        *(_QWORD *)(a4 + 40) = KeMaximumIncrement
-                             * (unsigned __int64)(unsigned int)(*(_DWORD *)(v212 + 34372) + *(_DWORD *)(v212 + 34376));
-        *(_QWORD *)(a4 + 48) = v63 * *(unsigned int *)(*(_QWORD *)(v64 + 24) + 652LL);
+        *(_QWORD *)(a4 + 40) = KeMaximumIncrement * (unsigned __int64)(v212[8593] + v212[8594]);
+        *(_QWORD *)(a4 + 48) = v63 * *(unsigned int *)(*((_QWORD *)v64 + 3) + 652LL);
         if ( BYTE12(v240) )
         {
           *(_BYTE *)a4 = BYTE8(Src);

@@ -38,7 +38,7 @@ __int64 __fastcall ImmersiveMultimonHelpers::IsLauncherVisibleOnMonitor(
   *(_BYTE *)a3 = 0;
   if ( a2 )
   {
-    Microsoft::WRL::ComPtr<IImmersiveLauncher>::operator=(&v17, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveLauncher>::operator=(&v17, a2);
   }
   else
   {

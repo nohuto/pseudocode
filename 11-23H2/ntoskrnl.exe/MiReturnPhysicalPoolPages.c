@@ -117,7 +117,7 @@ void __fastcall MiReturnPhysicalPoolPages(__int64 a1, char a2)
         SchedulerAssist[5] &= v15;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -133,7 +133,7 @@ void __fastcall MiReturnPhysicalPoolPages(__int64 a1, char a2)
     *v22 = v10[11];
     v10[9] += v8;
     v10[11] = v24;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -147,7 +147,7 @@ void __fastcall MiReturnPhysicalPoolPages(__int64 a1, char a2)
         v19[5] &= v20;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(v18);
+          KiRemoveSystemWorkPriorityKick((__int64)v18);
         }
       }
     }

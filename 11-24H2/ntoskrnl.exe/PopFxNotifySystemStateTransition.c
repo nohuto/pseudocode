@@ -6,20 +6,20 @@
  *     _guard_dispatch_icall_no_overrides
  */
 
-void __fastcall PopFxNotifySystemStateTransition(__int64 a1)
+void __fastcall PopFxNotifySystemStateTransition(struct _KPRCB *a1, __int64 a2, __int64 a3)
 {
-  __int64 v1; // r9
-  __int64 v2; // rax
+  _POP_FX_DEVICE *FxDevice; // r9
+  _POP_FX_PLUGIN *Plugin; // rax
 
-  v1 = *(_QWORD *)(a1 + 35368);
-  if ( v1 )
+  FxDevice = a1->PowerState.FxDevice;
+  if ( FxDevice )
   {
-    v2 = *(_QWORD *)(v1 + 64);
-    if ( v2 )
+    Plugin = FxDevice->Plugin;
+    if ( Plugin )
     {
-      if ( *(_QWORD *)(v2 + 104) )
+      if ( Plugin->AcceptProcessorNotification )
       {
-        guard_dispatch_icall_no_overrides(*(_QWORD *)(v1 + 72));
+        guard_dispatch_icall_no_overrides(FxDevice->PluginHandle);
       }
     }
   }

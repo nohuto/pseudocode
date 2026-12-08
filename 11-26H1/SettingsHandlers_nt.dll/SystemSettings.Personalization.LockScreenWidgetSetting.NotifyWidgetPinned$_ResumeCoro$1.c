@@ -51,7 +51,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Notify
         v1 = *(_QWORD *)(a1 + 232);
         *(_QWORD *)(a1 + 16) = v1;
         wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-          (_QWORD *)(a1 + 24),
+          (MenuItem *)(a1 + 24),
           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 16));
         *(_QWORD *)(a1 + 32) = *(_QWORD *)(v1 + 384);
         Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef((__int64 *)(a1 + 32));
@@ -86,7 +86,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Notify
             winrt::check_hresult((signed int *)(a1 + 208), v6, (unsigned int *)(a1 + 184));
             v7 = winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
                    (__int64 **)(a1 + 32),
-                   (_QWORD *)(a1 + 144));
+                   (struct IUnknown *)(a1 + 144));
             SystemSettings::Personalization::LockScreenWidgetSetting::GetWidgetInstanceFromCanvas(
               (__int64 *)(a1 + 152),
               v7);
@@ -151,6 +151,6 @@ LABEL_18:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

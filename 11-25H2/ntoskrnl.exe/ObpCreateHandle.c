@@ -67,7 +67,7 @@ __int64 __fastcall ObpCreateHandle(
   unsigned __int64 v25; // rcx
   int v26; // esi
   __int64 v27; // rax
-  int v28; // esi
+  unsigned int v28; // esi
   __int64 v29; // rbx
   __int64 v30; // rdx
   unsigned __int64 Handle; // r15
@@ -98,7 +98,7 @@ __int64 __fastcall ObpCreateHandle(
   char v57; // [rsp+58h] [rbp-A1h]
   PRKPROCESS PROCESS; // [rsp+60h] [rbp-99h]
   POBJECT_TYPE *v59; // [rsp+68h] [rbp-91h]
-  void *v60; // [rsp+70h] [rbp-89h]
+  __int64 v60; // [rsp+70h] [rbp-89h]
   __int64 v61; // [rsp+78h] [rbp-81h]
   PVOID v62[2]; // [rsp+80h] [rbp-79h] BYREF
   int v63; // [rsp+90h] [rbp-69h] BYREF
@@ -116,7 +116,7 @@ __int64 __fastcall ObpCreateHandle(
   int v75; // [rsp+F0h] [rbp-9h]
   int v76; // [rsp+F4h] [rbp-5h]
   int *v77; // [rsp+F8h] [rbp-1h]
-  unsigned int v78; // [rsp+130h] [rbp+37h]
+  int v78; // [rsp+130h] [rbp+37h]
   char v79; // [rsp+170h] [rbp+77h]
 
   v78 = a1;
@@ -207,7 +207,7 @@ LABEL_28:
         if ( NamedObject < 0 )
         {
 LABEL_131:
-          v16 = v60;
+          v16 = (void *)v60;
           goto LABEL_132;
         }
         v23 = (void *)v64;
@@ -243,7 +243,7 @@ LABEL_131:
     if ( a4 )
     {
       v69 = (unsigned int *)ObpReferenceSecurityDescriptor(a2 - 48);
-      v26 = SeComputeCreatorDeniedRights((struct _SECURITY_SUBJECT_CONTEXT *)(a4 + 32), a4, v56, v69);
+      v26 = SeComputeCreatorDeniedRights((struct _SECURITY_SUBJECT_CONTEXT *)(a4 + 32), (PACCESS_STATE)a4, v56, v69);
       if ( v69 )
       {
         ObpDereferenceSecurityDescriptorForObject((__int64)v69, a2 - 48);
@@ -296,7 +296,7 @@ LABEL_131:
     if ( (unsigned int)Feature_2460356921__private_IsEnabledDeviceUsageNoInline() )
     {
       ObfReferenceObjectWithTag((PVOID)a2, 'nHbO');
-      v60 = (void *)a2;
+      v60 = a2;
     }
     Handle = ExCreateHandleEx(v68, a2 - 48, v56, a6, v67);
     if ( !Handle )
@@ -346,7 +346,7 @@ LABEL_117:
           v47 = (PVOID *)v62[0];
         }
         ObfDereferenceObjectWithTag(Object, 'bCbO');
-        KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
+        KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
         v29 = (__int64)v59;
         v32 = a11;
       }
@@ -479,9 +479,9 @@ LABEL_87:
           ObHandleRevocationBlockAddObject(v46, a2);
         }
         ExReleaseResourceLite(*(PERESOURCE *)(v43 + 48));
-        KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
+        KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
         ExReleaseResourceLite(*(PERESOURCE *)(v42 + 48));
-        KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
+        KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
       }
       v29 = (__int64)v59;
     }

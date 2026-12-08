@@ -134,7 +134,7 @@ LABEL_10:
   v22[0] = 0;
   _lambda_94a52aaf293b463e10bcc0bf025ba50c_::__autoclassinit2((_lambda_94a52aaf293b463e10bcc0bf025ba50c_ *)v27);
   _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-    v27,
+    (HSTRING_HEADER *)v27,
     (__int64)&v24,
     (__int64)v26,
     (__int64)v22);

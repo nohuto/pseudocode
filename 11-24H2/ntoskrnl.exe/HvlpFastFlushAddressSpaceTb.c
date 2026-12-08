@@ -14,7 +14,7 @@
  *     RtlGetSystemTimePrecise
  */
 
-__int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, volatile _KAFFINITY_EX *a2, char a3)
 {
   __int64 v3; // r10
   int v4; // r9d
@@ -41,7 +41,7 @@ __int64 __fastcall HvlpFastFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3)
   }
   if ( a2 )
   {
-    v18 = HvlpAffinityToVirtualAffinity(*(_QWORD *)(a2 + 8));
+    v18 = HvlpAffinityToVirtualAffinity(a2->Bitmap[0]);
   }
   else
   {
@@ -102,7 +102,7 @@ LABEL_18:
   }
   if ( (v8 & 0x10) != 0 )
   {
-    *((_QWORD *)&v16 + 1) = EtwpGetHostPerfCounter(v11);
+    *((_QWORD *)&v16 + 1) = EtwpGetHostPerfCounter();
   }
   else
   {

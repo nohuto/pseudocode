@@ -83,7 +83,7 @@ signed __int64 __fastcall MiPerformVadSplitting(__int64 a1)
   KIRQL v54; // al
   ULONG_PTR v55; // rax
   unsigned __int64 v56; // [rsp+40h] [rbp-98h]
-  __int64 v57; // [rsp+48h] [rbp-90h]
+  _MMSUPPORT_FULL *v57; // [rsp+48h] [rbp-90h]
   ULONG_PTR v58; // [rsp+50h] [rbp-88h]
   struct _KTHREAD *v59; // [rsp+58h] [rbp-80h]
   unsigned __int64 v60; // [rsp+68h] [rbp-70h]
@@ -98,7 +98,7 @@ signed __int64 __fastcall MiPerformVadSplitting(__int64 a1)
   v2 = *(_DWORD *)(a1 + 16);
   v3 = *(_QWORD *)(a1 + 8);
   Process = (__int64)CurrentThread->ApcState.Process;
-  v57 = Process + 1664;
+  v57 = (_MMSUPPORT_FULL *)(Process + 1664);
   v62 = CurrentThread;
   v58 = 0LL;
   v61 = *(_QWORD *)(a1 + 24);
@@ -159,7 +159,7 @@ signed __int64 __fastcall MiPerformVadSplitting(__int64 a1)
   AbEntrySummary = v11->AbEntrySummary;
   if ( !v11->AbEntrySummary )
   {
-    AbEntrySummary = KiAbTryReclaimOrphanedEntries(v8, (__int64)v11);
+    AbEntrySummary = KiAbTryReclaimOrphanedEntries(v8, v11);
     if ( !AbEntrySummary )
     {
       v17 = Process;
@@ -184,7 +184,7 @@ signed __int64 __fastcall MiPerformVadSplitting(__int64 a1)
     while ( v40 != v39 );
     if ( (v39 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+      KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       v11 = v59;
     }
   }
@@ -205,7 +205,7 @@ signed __int64 __fastcall MiPerformVadSplitting(__int64 a1)
 LABEL_12:
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 1232), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v17 + 1232, v12, v17 + 1232);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v17 + 1232), (__int64 *)v12, v17 + 1232);
   }
   if ( v12 )
   {
@@ -378,7 +378,7 @@ LABEL_12:
   *(_BYTE *)(v3 + 34) = v25;
   MiAdvanceVadView(v3, 0LL);
   MiUnlockVadTree(3, 0x11u);
-  MiUnlockWorkingSetExclusive(v30 + 1664, v22);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)(v30 + 1664), v22);
   if ( v5 )
   {
     MiPostInsertVad(v5, v36, 0LL);
@@ -389,13 +389,13 @@ LABEL_12:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v30 + 1232), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v30 + 1232));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v30 + 1232));
   }
   KeAbPostRelease(v30 + 1232);
   v37 = v62->SpecialApcDisable++ == -1;
   if ( v37 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v62->ApcState.ApcListHead[0].Flink != &v62->152 )
   {
-    KiCheckForKernelApcDelivery(v62, 1LL);
+    KiCheckForKernelApcDelivery();
   }
   if ( v66 )
   {

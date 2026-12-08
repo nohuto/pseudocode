@@ -27,7 +27,7 @@ char __fastcall NtfsFastLock(
   char v9; // r15
   char v10; // r12
   _BYTE *FsContext2; // rax
-  __int64 FsContext; // rbx
+  PVOID FsContext; // rbx
   __int64 v13; // r13
   char v14; // di
   __int64 v15; // rax
@@ -61,16 +61,16 @@ char __fastcall NtfsFastLock(
   FsContext2 = a1->FsContext2;
   if ( FsContext2 && FsContext2[88] == 2 )
   {
-    FsContext = (__int64)a1->FsContext;
+    FsContext = a1->FsContext;
   }
   else
   {
     FsContext = 0LL;
   }
-  v25[1] = FsContext;
+  v25[1] = (__int64)FsContext;
   if ( FsContext )
   {
-    v30 = *(_QWORD *)(FsContext + 176);
+    v30 = *((_QWORD *)FsContext + 22);
     v13 = v30;
     KeEnterCriticalRegion();
     memset(v31, 0, sizeof(v31));
@@ -87,28 +87,28 @@ char __fastcall NtfsFastLock(
     {
       *(_DWORD *)(v16 + 16) &= ~0x100000u;
     }
-    if ( *(_QWORD *)(FsContext + 568) )
+    if ( *((_QWORD *)FsContext + 71) )
     {
-      NtfsAcquireSharedFcb(v16, v13, FsContext, 1);
+      NtfsAcquireSharedFcb(v16, v13, (__int64)FsContext, 1);
       v9 = 1;
       v22 = 1;
     }
     else
     {
-      NtfsAcquireExclusiveFcb(v16, v13, FsContext, 1);
+      NtfsAcquireExclusiveFcb(v16, v13, (__int64)FsContext, 1);
       v24 = 1;
     }
-    if ( (*(_DWORD *)(v13 + 4) & 1) != 0 || (*(_DWORD *)(FsContext + 496) & 0x40) != 0 )
+    if ( (*(_DWORD *)(v13 + 4) & 1) != 0 || (*((_DWORD *)FsContext + 124) & 0x40) != 0 )
     {
       v17 = 0;
       v23 = 0;
     }
     else
     {
-      if ( (!*(_QWORD *)(FsContext + 88) || FsRtlOplockIsFastIoPossible((POPLOCK)(FsContext + 88)))
-        && (*(_QWORD *)(FsContext + 568) || NtfsCreateFileLock(FsContext, 0)) )
+      if ( (!*((_QWORD *)FsContext + 11) || FsRtlOplockIsFastIoPossible((POPLOCK)FsContext + 11))
+        && (*((_QWORD *)FsContext + 71) || NtfsCreateFileLock((__int64)FsContext, 0)) )
       {
-        _InterlockedAdd((volatile signed __int32 *)(*(_QWORD *)(FsContext + 568) + 88LL), 1u);
+        _InterlockedAdd((volatile signed __int32 *)(*((_QWORD *)FsContext + 71) + 88LL), 1u);
         v21 = 1;
         v9 = v22;
         v16 = v25[0];
@@ -119,7 +119,7 @@ char __fastcall NtfsFastLock(
           v22 = 0;
         }
         v17 = FsRtlPrivateLock(
-                *(PFILE_LOCK *)(FsContext + 568),
+                *((PFILE_LOCK *)FsContext + 71),
                 FileObject,
                 FileOffset,
                 Length,
@@ -132,18 +132,18 @@ char __fastcall NtfsFastLock(
                 0LL,
                 0);
         v23 = v17;
-        if ( v17 && *(_BYTE *)(FsContext + 5) == 1 )
+        if ( v17 && *((_BYTE *)FsContext + 5) == 1 )
         {
-          FsRtlAcquireHeaderMutex(FsContext + 112, FsContext + 152);
-          if ( (*(_DWORD *)(*(_QWORD *)(FsContext + 184) + 4LL) & 0x4000005) == 1
+          FsRtlAcquireHeaderMutex((__int64)FsContext + 112, (__int64)FsContext + 152);
+          if ( (*(_DWORD *)(*((_QWORD *)FsContext + 23) + 4LL) & 0x4000005) == 1
             && *(_WORD *)FsContext == 1797
-            && FsRtlOplockIsFastIoPossible((POPLOCK)(FsContext + 88)) )
+            && FsRtlOplockIsFastIoPossible((POPLOCK)FsContext + 11) )
           {
-            if ( *(_DWORD *)(FsContext + 436)
-              || (v18 = *(_QWORD *)(FsContext + 568)) != 0 && *(_BYTE *)(v18 + 16)
-              || (v19 = *(_QWORD *)(FsContext + 184),
-                  (*(_DWORD *)(v19 + 4) & 0x2000000) != 0 || (*(_DWORD *)(FsContext + 496) & 0x4000000) != 0)
-              || *(_QWORD *)(FsContext + 512)
+            if ( *((_DWORD *)FsContext + 109)
+              || (v18 = *((_QWORD *)FsContext + 71)) != 0 && *(_BYTE *)(v18 + 16)
+              || (v19 = *((_QWORD *)FsContext + 23),
+                  (*(_DWORD *)(v19 + 4) & 0x2000000) != 0 || (*((_DWORD *)FsContext + 124) & 0x4000000) != 0)
+              || *((_QWORD *)FsContext + 64)
               || *(_QWORD *)(v19 + 40) )
             {
               v14 = 2;
@@ -153,8 +153,8 @@ char __fastcall NtfsFastLock(
           {
             v14 = 0;
           }
-          *(_BYTE *)(FsContext + 5) = v14;
-          FsRtlReleaseHeaderMutex(FsContext + 112, FsContext + 152);
+          *((_BYTE *)FsContext + 5) = v14;
+          FsRtlReleaseHeaderMutex((__int64)FsContext + 112, (__int64)FsContext + 152);
         }
       }
       else
@@ -166,7 +166,7 @@ char __fastcall NtfsFastLock(
     }
     if ( v10 )
     {
-      _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(FsContext + 568) + 88LL));
+      _InterlockedDecrement((volatile signed __int32 *)(*((_QWORD *)FsContext + 71) + 88LL));
       v16 = v25[0];
       v17 = v23;
       v9 = v22;

@@ -59,7 +59,7 @@ void __fastcall HampDepGroupDereferenceMembers(struct _HAM_DEPENDENCY_WORKER_CON
     }
     *((_DWORD *)v4 + 2) = 0;
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)v2 - 93);
-    CempListEntryRemoveAndClear(v2);
+    CempListEntryRemoveAndClear((_LIST_ENTRY *)v2);
     *((_DWORD *)v4 + 196) = 0;
     RmHamHostDereferenceUnsafe((struct _HAM_DEPENDENCY_WORKER_CONTEXT *)((char *)v2 - 744));
   }

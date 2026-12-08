@@ -30,7 +30,7 @@ __int64 __fastcall CTransitionVisualController::GetSurfaceFromThumbnail(
   int CVI; // esi
   CWindowSnapshot *v13; // rcx
   float v14; // xmm0_4
-  CMILRefCountBase *v15; // rbx
+  CBaseObject *v15; // rbx
   __int64 v17; // rax
   int v18; // eax
   signed __int32 v19; // eax

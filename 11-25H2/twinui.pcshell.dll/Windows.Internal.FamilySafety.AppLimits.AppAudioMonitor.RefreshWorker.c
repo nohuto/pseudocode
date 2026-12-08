@@ -280,7 +280,7 @@ void __fastcall Windows::Internal::FamilySafety::AppLimits::AppAudioMonitor::Ref
         v23 = (__int64 *)((char *)v1 + 112);
         std::wstring::wstring((char **)v85, v62);
         std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-          (__int64)v1 + 112,
+          (RTL_SRWLOCK *)v1 + 14,
           &v80,
           (unsigned __int16 *)v85);
         v24 = v81;

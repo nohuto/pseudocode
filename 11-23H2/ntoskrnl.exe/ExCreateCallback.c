@@ -102,7 +102,7 @@ LABEL_3:
       *((_QWORD *)v13 + 6) = v14;
       *v14 = v15;
       qword_140C2D768 = (__int64)(v13 + 40);
-      ExpUnlockCallbackListExclusive((__int64)CurrentThread);
+      ExpUnlockCallbackListExclusive(CurrentThread);
       inserted = ObInsertObjectEx(v13, 0LL, 1, 0, 0, 0LL, (__int64 *)&Handle);
       if ( inserted >= 0 )
       {

@@ -9,8 +9,8 @@
 
 __int64 __fastcall CRatingsControl::SetSite(CRatingsControl *this, struct IUnknown *a2)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   if ( a2 )
   {
     ((void (__fastcall *)(struct IUnknown *, GUID *, char *))a2->lpVtbl->QueryInterface)(

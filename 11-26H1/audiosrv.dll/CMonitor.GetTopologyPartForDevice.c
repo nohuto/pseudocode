@@ -31,15 +31,11 @@ __int64 __fastcall CMonitor::GetTopologyPartForDevice(struct IMMDevice *a1, stru
         v3 < 0)
     || (v3 = (**v5)(v5, &GUID_ae2de0e4_5bca_4f2d_aa46_5d13f8fdb3a9, a2), v3 < 0) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Bu,
-        (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Bu, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, v3);
     }
   }
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v5);

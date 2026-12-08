@@ -42,11 +42,11 @@ unsigned __int64 __fastcall PspChargeProcessWakeCounter(
   int v20; // r9d
   char v21; // al
   volatile signed __int32 *v22; // rcx
-  int v23; // ecx
+  signed __int32 v23; // ecx
   int v24; // edx
   int v25; // r15d
   bool v26; // zf
-  int v27; // ebp
+  signed int v27; // ebp
   __int64 v28; // r14
   __int64 v29; // rdi
   char v31; // [rsp+40h] [rbp-78h]

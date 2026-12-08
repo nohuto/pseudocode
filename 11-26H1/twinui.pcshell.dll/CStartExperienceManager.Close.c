@@ -24,7 +24,7 @@ __int64 __fastcall CStartExperienceManager::Close(CStartExperienceManager *this)
   int v9; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   __int64 v11; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v12; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = (__int64 *)((char *)this + 512);
   if ( *((_DWORD *)this + 122) )
@@ -67,7 +67,7 @@ __int64 __fastcall CStartExperienceManager::Close(CStartExperienceManager *this)
     (*(void (__fastcall **)(__int64))(*(_QWORD *)*v2 + 32LL))(*v2);
     *((_DWORD *)this + 127) = 0;
   }
-  v12 = 0LL;
+  v12.lpVtbl = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 67, &v12);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
   v11 = 0LL;

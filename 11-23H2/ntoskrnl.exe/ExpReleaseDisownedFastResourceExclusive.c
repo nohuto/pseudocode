@@ -80,7 +80,7 @@ LABEL_10:
       *(_QWORD *)(v11 + 8) = v12;
       *(_QWORD *)a2 = 0LL;
       *(_QWORD *)(a2 + 8) = 0LL;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       if ( (_DWORD)KiIrqlFlags )
       {
         v13 = KeGetCurrentIrql();
@@ -113,7 +113,7 @@ LABEL_35:
     KeAcquireInStackQueuedSpinLockAtDpcLevel(v10, &v30);
     v5 = 1;
     ExpRotateFastOwnerEntrySublistHead(a1, a2, 1);
-    KxReleaseQueuedSpinLock((signed __int64)&v30);
+    KxReleaseQueuedSpinLock(&v30);
     goto LABEL_10;
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel(v10, &v30);
@@ -133,7 +133,7 @@ LABEL_35:
   *(_QWORD *)(v19 + 8) = v20;
   *v18 = 0LL;
   *(_QWORD *)(a2 + 64) = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&v30);
+  KxReleaseQueuedSpinLock(&v30);
   *(_BYTE *)(a2 + 18) = 0;
   v21 = *(_QWORD *)a2;
   v22 = *(_QWORD **)(a2 + 8);
@@ -147,7 +147,7 @@ LABEL_35:
   *(_QWORD *)(a2 + 8) = 0LL;
   *v9 = 0LL;
   *(_QWORD *)(a2 + 48) = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   ExpCommitWakeResourceExclusive(v23, &v34, v24, 0, v33 != 0);
   if ( (_DWORD)KiIrqlFlags )
   {

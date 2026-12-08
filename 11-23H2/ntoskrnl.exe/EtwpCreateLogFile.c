@@ -48,7 +48,7 @@ __int64 __fastcall EtwpCreateLogFile(__int64 a1, char a2, int *a3)
   HANDLE FileHandle; // [rsp+48h] [rbp-71h] BYREF
   int v29; // [rsp+50h] [rbp-69h]
   UNICODE_STRING DestinationString; // [rsp+58h] [rbp-61h] BYREF
-  _SECURITY_CLIENT_CONTEXT *v31; // [rsp+68h] [rbp-51h]
+  __int64 v31; // [rsp+68h] [rbp-51h]
   int *v32; // [rsp+70h] [rbp-49h]
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+78h] [rbp-41h] BYREF
   struct _IO_STATUS_BLOCK v34; // [rsp+88h] [rbp-31h] BYREF
@@ -95,7 +95,7 @@ __int64 __fastcall EtwpCreateLogFile(__int64 a1, char a2, int *a3)
   v9 = _InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v9 & 2) != 0 && (v9 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 688));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 688));
   }
   KeAbPostRelease(a1 + 688);
   v10 = v25;
@@ -111,7 +111,7 @@ __int64 __fastcall EtwpCreateLogFile(__int64 a1, char a2, int *a3)
   if ( a2 && *(_QWORD *)(a1 + 720) )
   {
     ClientContext = (_SECURITY_CLIENT_CONTEXT *)(a1 + 704);
-    v31 = (_SECURITY_CLIENT_CONTEXT *)(a1 + 704);
+    v31 = a1 + 704;
   }
   v13 = (v11 & 0x4000000) == 0;
   while ( 1 )
@@ -152,7 +152,7 @@ LABEL_34:
             *(UNICODE_STRING *)(a1 + 152) = v24;
             if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 688));
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 688));
             }
             KeAbPostRelease(a1 + 688);
             RtlInitUnicodeString(&DestinationString, 0LL);
@@ -170,7 +170,7 @@ LABEL_34:
       break;
     }
     LOBYTE(v12) = v29;
-    ClientContext = v31;
+    ClientContext = (_SECURITY_CLIENT_CONTEXT *)v31;
   }
   v37 = 0x2000LL;
   FileInformation = 0LL;
@@ -196,7 +196,7 @@ LABEL_34:
     v23 = _InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v23 & 2) != 0 && (v23 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 688));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 688));
     }
     KeAbPostRelease(a1 + 688);
     RtlInitUnicodeString((PUNICODE_STRING)(a1 + 184), 0LL);

@@ -21,9 +21,9 @@ HWND *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementat
   __int64 v6; // rcx
   DWORD v7; // ebx
   HANDLE PropW; // rax
-  __int64 v9; // rcx
+  HWND v9; // rcx
   __int64 v10; // rax
-  __int64 v11; // rcx
+  HWND v11; // rcx
   HWND Parent; // rax
   _DWORD *v13; // rcx
   __int64 v14; // rcx
@@ -65,14 +65,14 @@ HWND *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementat
                     (__int64)&v21,
                     (__int64)v19) >= 0 )
         {
-          v9 = v21;
+          v9 = (HWND)v21;
           if ( v21 )
           {
             *a2 = a3;
             v26 = 0LL;
             a2[1] = 0LL;
-            a2[2] = (HWND)v9;
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
+            a2[2] = v9;
+            (*(void (__fastcall **)(HWND))(*(_QWORD *)v9 + 8LL))(v9);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v26);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
             goto LABEL_17;
@@ -85,7 +85,7 @@ HWND *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementat
       v20 = 0LL;
       if ( (*(int (__fastcall **)(LPVOID, HWND, _QWORD, __int64 *))(v10 + 40))(v22[0], a3, 0LL, &v20) >= 0 )
       {
-        v11 = v20;
+        v11 = (HWND)v20;
         if ( v20 )
         {
           break;
@@ -105,8 +105,8 @@ HWND *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementat
       goto LABEL_12;
     }
     *a2 = a3;
-    a2[1] = (HWND)v11;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 8LL))(v11);
+    a2[1] = v11;
+    (*(void (__fastcall **)(HWND))(*(_QWORD *)v11 + 8LL))(v11);
     v26 = 0LL;
     a2[2] = 0LL;
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v26);

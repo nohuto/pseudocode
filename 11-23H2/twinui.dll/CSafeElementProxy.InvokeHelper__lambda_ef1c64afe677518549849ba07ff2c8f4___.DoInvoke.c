@@ -6,13 +6,12 @@
  *     _lambda_ef1c64afe677518549849ba07ff2c8f4_::operator()
  */
 
-unsigned int __fastcall CSafeElementProxy::InvokeHelper__lambda_ef1c64afe677518549849ba07ff2c8f4___::DoInvoke(
-        __int64 a1)
+int __fastcall CSafeElementProxy::InvokeHelper__lambda_ef1c64afe677518549849ba07ff2c8f4___::DoInvoke(__int64 a1)
 {
-  unsigned int result; // eax
+  int result; // eax
   void *v3; // rcx
 
-  result = (unsigned int)lambda_ef1c64afe677518549849ba07ff2c8f4_::operator()((_DWORD *)(a1 + 8), *(_QWORD *)(a1 + 16));
+  result = lambda_ef1c64afe677518549849ba07ff2c8f4_::operator()((_DWORD *)(a1 + 8), *(_QWORD *)(a1 + 16));
   v3 = *(void **)(a1 + 24);
   if ( v3 )
   {

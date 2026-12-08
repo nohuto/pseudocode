@@ -8,7 +8,7 @@
  *     RtlpIsUtf8Process
  */
 
-__int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
+__int64 __fastcall CompareNamesCaseSensitive(PPREFIX_TABLE_ENTRY a1, PSTRING a2)
 {
   unsigned __int16 *v4; // rdx
   unsigned __int16 *v5; // rcx
@@ -20,9 +20,9 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
   unsigned int v12; // ebx
   unsigned int v13; // eax
   unsigned int v14; // r9d
-  __int64 v15; // rbx
+  _PREFIX_TABLE_ENTRY *NextPrefixTree; // rbx
   unsigned __int8 v16; // r8
-  __int64 v17; // rsi
+  char *Buffer; // rsi
   unsigned __int8 v18; // dl
   unsigned __int8 v19; // al
   char v20; // r11
@@ -43,7 +43,7 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
   }
   v8 = *v4;
   v9 = *v5;
-  if ( (_WORD)v9 == 1 && **((_BYTE **)v5 + 1) == 92 && v8 > 1u && **(_BYTE **)(a2 + 8) == 92 )
+  if ( (_WORD)v9 == 1 && **((_BYTE **)v5 + 1) == 92 && v8 > 1u && *a2->Buffer == 92 )
   {
     return 1LL;
   }
@@ -53,29 +53,30 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
     v11 = *v4;
   }
   v12 = v11;
-  v13 = RtlCompareMemory(*(const void **)(a1 + 8), *(const void **)(a2 + 8), v11);
+  v13 = RtlCompareMemory(a1->NextPrefixTree, a2->Buffer, v11);
   v14 = v13;
   if ( v13 < v12 )
   {
-    v15 = *(_QWORD *)(a1 + 8);
+    NextPrefixTree = a1->NextPrefixTree;
     v16 = 0;
-    v17 = *(_QWORD *)(a2 + 8);
+    Buffer = a2->Buffer;
     v18 = 0;
-    v19 = *(_BYTE *)(v15 + v13);
-    v20 = *(_BYTE *)(v17 + v14);
+    v19 = *((_BYTE *)&NextPrefixTree->NodeTypeCode + v13);
+    v20 = Buffer[v14];
     if ( v19 != 92 )
     {
       v16 = v19;
     }
     if ( v20 != 92 )
     {
-      v18 = *(_BYTE *)(v17 + v14);
+      v18 = Buffer[v14];
     }
     if ( v7 )
     {
       if ( v19 == 92 )
       {
-        for ( i = 0; i < v14; i += (*(_WORD *)(v6 + 2LL * *(unsigned __int8 *)(i + v15)) != 0) + 1 )
+        for ( i = 0; i < v14; i += (*(_WORD *)(v6 + 2LL * *((unsigned __int8 *)&NextPrefixTree->NodeTypeCode + i)) != 0)
+                                 + 1 )
         {
           ;
         }
@@ -86,7 +87,7 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
       }
       if ( v20 == 92 )
       {
-        for ( j = 0; j < v14; j += (*(_WORD *)(v6 + 2LL * *(unsigned __int8 *)(j + v17)) != 0) + 1 )
+        for ( j = 0; j < v14; j += (*(_WORD *)(v6 + 2LL * (unsigned __int8)Buffer[j]) != 0) + 1 )
         {
           ;
         }
@@ -111,6 +112,6 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
   }
   else
   {
-    return *(_BYTE *)(v9 + *(_QWORD *)(a2 + 8)) == 92;
+    return a2->Buffer[v9] == 92;
   }
 }

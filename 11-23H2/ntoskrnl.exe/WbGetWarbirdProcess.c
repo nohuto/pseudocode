@@ -92,7 +92,7 @@ __int64 __fastcall WbGetWarbirdProcess(__int64 a1, int a2, __int64 **a3)
     v19 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C70B28, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v19 & 2) != 0 && (v19 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C70B28);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C70B28);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C70B28);
     v20 = KeGetCurrentThread();

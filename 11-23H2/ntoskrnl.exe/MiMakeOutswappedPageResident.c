@@ -107,9 +107,9 @@ unsigned __int64 __fastcall MiMakeOutswappedPageResident(__int64 a1, __int64 a2,
   __int64 v70; // [rsp+50h] [rbp-B8h]
   __int64 v71; // [rsp+58h] [rbp-B0h]
   __int64 v72; // [rsp+60h] [rbp-A8h]
-  __int128 v73; // [rsp+68h] [rbp-A0h] BYREF
+  LIST_ENTRY v73; // [rsp+68h] [rbp-A0h] BYREF
   unsigned __int64 v74; // [rsp+78h] [rbp-90h]
-  _QWORD *v75; // [rsp+80h] [rbp-88h]
+  __int64 v75; // [rsp+80h] [rbp-88h]
   _BYTE BugCheckParameter2[448]; // [rsp+88h] [rbp-80h] BYREF
 
   v69 = 0;
@@ -118,7 +118,7 @@ unsigned __int64 __fastcall MiMakeOutswappedPageResident(__int64 a1, __int64 a2,
   memset(BugCheckParameter2, 0, sizeof(BugCheckParameter2));
   v6 = *(unsigned __int16 *)(a1 + 1838);
   v7 = (_QWORD *)(a1 + 1432);
-  v75 = (_QWORD *)(a1 + 1432);
+  v75 = a1 + 1432;
   v71 = *(_QWORD *)(qword_140C67488 + 8 * v6);
   while ( 1 )
   {
@@ -220,10 +220,10 @@ LABEL_22:
     }
   }
   __writecr8(CurrentIrql);
-  MiInitializePageColorBase(0LL, a5, (__int64)&v73);
-  v29 = _InterlockedExchangeAdd((volatile signed __int32 *)v73, 1u);
+  MiInitializePageColorBase(0LL, a5, &v73);
+  v29 = _InterlockedExchangeAdd((volatile signed __int32 *)v73.Flink, 1u);
   v30 = (_QWORD *)v71;
-  v31 = DWORD2(v73) & v29 | HIDWORD(v73);
+  v31 = (__int64)v73.Blink & v29 | HIDWORD(v73.Blink);
   while ( 1 )
   {
     Page = MiGetPage((__int64)v30, v31, 512);
@@ -442,7 +442,7 @@ LABEL_47:
   }
   __writecr8(v59);
   MiReleasePageFileInfo(v71, v57, 0);
-  v7 = v75;
+  v7 = (_QWORD *)v75;
 LABEL_100:
   ValidPte = MiMakeValidPte(0xFFFFF6FB7DBEDF68uLL, v13, -2147483644);
   v64 = ValidPte;

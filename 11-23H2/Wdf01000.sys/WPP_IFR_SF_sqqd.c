@@ -33,7 +33,8 @@ void __fastcall WPP_IFR_SF_sqqd(
 
   v9 = _a3;
   v10 = -1LL;
-  if ( (word_1C009FD34 & 0x800) != 0 && unk_1C009FD31 >= level )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x800) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= level )
   {
     if ( _a3 )
     {
@@ -55,7 +56,7 @@ void __fastcall WPP_IFR_SF_sqqd(
       v16 = "NULL";
     }
     FxWmiTraceMessage(
-      unk_1C009FD20,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       WPP_PnpCallbacks_cpp_Traceguids,
       _a1,

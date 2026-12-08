@@ -19,13 +19,13 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::
         __int64 a4,
         __int64 a5)
 {
-  __int64 *v8; // rcx
+  _EVENT_DATA_DESCRIPTOR *v8; // rcx
   _QWORD *v9; // rax
   __int64 v11; // [rsp+38h] [rbp+10h] BYREF
 
   *(_QWORD *)a1 = 0LL;
-  v8 = (__int64 *)(a1 + 8);
-  *v8 = *a2;
+  v8 = (_EVENT_DATA_DESCRIPTOR *)(a1 + 8);
+  v8->Ptr = *a2;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v8);
   *(_QWORD *)(a1 + 16) = *a3;
   winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)(a1 + 16));

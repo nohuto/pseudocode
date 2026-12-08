@@ -48,7 +48,10 @@ __int16 __fastcall KeInitializeProfile(
   if ( !v11 )
   {
 LABEL_5:
-    LOWORD(v11) = KiCopyAffinityEx(v9, *(_WORD *)(v9 + 2), (unsigned __int16 *)KeActiveProcessors);
+    LOWORD(v11) = KiCopyAffinityEx(
+                    (_KSTATIC_AFFINITY_BLOCK *)v9,
+                    *(_WORD *)(v9 + 2),
+                    (unsigned __int16 *)KeActiveProcessors);
   }
   return v11;
 }

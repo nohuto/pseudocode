@@ -33,7 +33,7 @@ void __fastcall CDefView::DoCuratedContextMenu(
   struct IShellItemArray *v9; // rdx
   unsigned int LocationContext; // edi
   __int64 v11; // r10
-  __int64 (__fastcall *v12)(__int64, _QWORD, CDefView *, _QWORD); // r11
+  __int64 (__fastcall *v12)(__int64, _QWORD, CDefView *, struct tagPOINT); // r11
   int v13; // eax
   __int128 v14; // xmm1
   __int128 *v15; // rax
@@ -118,7 +118,7 @@ void __fastcall CDefView::DoCuratedContextMenu(
              &v47);
     v45 = 30977;
     v44 = a2;
-    v13 = v12(v11, LocationContext, this, *a5);
+    v13 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))v12)(v11, LocationContext, this, *a5);
     if ( v13 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
@@ -264,7 +264,7 @@ LABEL_26:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xA09,
-      (unsigned int)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DefView.cpp",
+      (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DefView.cpp",
       v39);
     v40 = (volatile signed __int32 *)v49;
     *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::operator->(
@@ -281,7 +281,7 @@ LABEL_26:
         7,
         (__int64)v42);
       tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::complete((__int64 *)v40 + 198);
-      if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_63699087>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_63699087>::GetImpl'::`2'::impl) )
+      if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_63699087>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_63699087>::GetImpl'::`2'::impl) )
       {
         ___CompleteE2ETest__MW4reason__tip_ContextMenuE2ELoadTest__02_CDefView__AEAAXW4LOCATION_CONTEXT_FLAGS__PEAUIShellItemArray___Z(
           (__int64)v40,

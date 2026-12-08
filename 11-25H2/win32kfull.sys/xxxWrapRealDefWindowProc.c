@@ -25,7 +25,7 @@ __int64 __fastcall xxxWrapRealDefWindowProc(
 
   if ( a1 != (struct tagWND *)-1LL )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     v9 = (_QWORD *)CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {

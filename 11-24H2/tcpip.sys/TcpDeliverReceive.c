@@ -40,7 +40,7 @@ void __fastcall TcpDeliverReceive(
   _QWORD *v15; // r15
   LARGE_INTEGER *v16; // rsi
   __int64 QuadPart; // rdx
-  __int64 v18; // rcx
+  LONGLONG v18; // rcx
   ULONG v19; // eax
   unsigned int v20; // eax
   LARGE_INTEGER v21; // [rsp+30h] [rbp-81h]

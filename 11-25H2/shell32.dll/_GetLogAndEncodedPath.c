@@ -46,7 +46,7 @@ __int64 __fastcall _GetLogAndEncodedPath(
   for ( i = 0; i < 4; ++i )
   {
     ppszPath = 0LL;
-    if ( SHGetKnownFolderPath((const KNOWNFOLDERID *const)&unk_18075E120 + i, 0x5000u, 0LL, &ppszPath) >= 0 )
+    if ( SHGetKnownFolderPath((const KNOWNFOLDERID *const)&qword_18075E120[2 * i], 0x5000u, 0LL, &ppszPath) >= 0 )
     {
       v13 = PathCommonPrefixW_0(ppszPath, a2, 0LL);
       v14 = v13;
@@ -54,7 +54,7 @@ __int64 __fastcall _GetLogAndEncodedPath(
       {
         if ( v13 == lstrlenW_0(ppszPath) )
         {
-          StringFromGUID2((const GUID *const)&unk_18075E120 + i, a3, 2084);
+          StringFromGUID2((const GUID *const)&qword_18075E120[2 * i], a3, 2084);
           StringCchCatW(a3, 2084LL, (char *)&a2[v14]);
           v11 = 1;
         }

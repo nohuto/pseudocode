@@ -181,7 +181,7 @@ __int64 __fastcall NtfsFindFilesOwnedBySid(__int64 a1, _IRP *a2)
           *(_QWORD *)((char *)&v33 + 4) = *(_QWORD *)(v36 + 8);
           NtfsReleaseVcb(a1, v9);
           v28 = 0;
-          if ( NtfsEffectiveMode((__int64)a2) == 1 && (*((_WORD *)FsContext2 + 52) & 0x208) == 0 )
+          if ( NtfsEffectiveMode(a2) == 1 && (*((_WORD *)FsContext2 + 52) & 0x208) == 0 )
           {
             CallersUserId = *((_DWORD *)FsContext2 + 23);
             if ( !CallersUserId )
@@ -246,7 +246,7 @@ __int64 __fastcall NtfsFindFilesOwnedBySid(__int64 a1, _IRP *a2)
           v24 = NtfsIterateMft(
                   a1,
                   v9,
-                  &v39,
+                  (_LIST_ENTRY *)&v39,
                   0,
                   (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsFindBySidWorker,
                   (__int64)&v32);

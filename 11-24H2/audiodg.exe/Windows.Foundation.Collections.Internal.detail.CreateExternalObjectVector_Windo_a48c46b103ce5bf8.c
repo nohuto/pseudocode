@@ -19,13 +19,13 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
 {
   int ActivationFactory; // ebx
   HRESULT v4; // eax
-  __int64 v5; // rbx
-  __int64 v6; // rcx
-  __int64 v7; // rcx
-  __int64 v9; // rax
-  __int64 v10; // rcx
-  __int64 v11; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-D8h] BYREF
+  IUnknownVtbl *lpVtbl; // rbx
+  IUnknownVtbl *v6; // rcx
+  IUnknownVtbl *v7; // rcx
+  IUnknownVtbl *v9; // rax
+  IUnknownVtbl *v10; // rcx
+  struct IUnknown v11; // [rsp+20h] [rbp-E0h] BYREF
+  struct IUnknown v12; // [rsp+28h] [rbp-D8h] BYREF
   const WCHAR *v13[2]; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD v14[3]; // [rsp+40h] [rbp-C0h] BYREF
   GUID v15; // [rsp+58h] [rbp-A8h]
@@ -56,7 +56,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
   v17 = GUID_b9f55617_48ec_5ad7_95ca_33395284f28b;
   v18 = GUID_7eeb51c3_d70e_548a_85c2_3cf71b4a124c;
   v19 = GUID_b4cbbfb7_9851_56c9_839d_a10a8b1bb234;
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   string = 0LL;
   v4 = WindowsCreateStringReference(L"Windows.Foundation.Collections.Detail.Vector", 0x2Cu, &hstringHeader, &string);
@@ -76,37 +76,37 @@ LABEL_13:
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
     return (unsigned int)ActivationFactory;
   }
-  v12 = 0LL;
-  v5 = v11;
+  v12.lpVtbl = 0LL;
+  lpVtbl = v11.lpVtbl;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
   ActivationFactory =  Windows::Foundation::Collections::Detail::IVectorStatics::`vcall'{240,{flat}}(
-                        v5,
+                        (__int64)lpVtbl,
                         (__int64)v14,
                         (__int64)&v12);
   if ( ActivationFactory < 0 )
   {
-    v6 = v12;
-    if ( v12 )
+    v6 = v12.lpVtbl;
+    if ( v12.lpVtbl )
     {
-      v12 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+      v12.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v6->QueryInterface + 2))(v6);
     }
-    v7 = v11;
-    if ( v11 )
+    v7 = v11.lpVtbl;
+    if ( v11.lpVtbl )
     {
-      v11 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+      v11.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v7->QueryInterface + 2))(v7);
     }
     return (unsigned int)ActivationFactory;
   }
-  v9 = v12;
-  v12 = 0LL;
-  *a2 = v9;
-  v10 = v11;
-  if ( v11 )
+  v9 = v12.lpVtbl;
+  v12.lpVtbl = 0LL;
+  *a2 = (__int64)v9;
+  v10 = v11.lpVtbl;
+  if ( v11.lpVtbl )
   {
-    v11 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    v11.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))v10->QueryInterface + 2))(v10);
   }
   return 0LL;
 }

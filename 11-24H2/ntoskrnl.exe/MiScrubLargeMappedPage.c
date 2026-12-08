@@ -28,7 +28,7 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
 {
   unsigned int v4; // esi
   __int64 v5; // rbp
-  struct _LIST_ENTRY **p_Blink; // r12
+  _KPROCESS *v6; // r12
   ULONG_PTR v7; // rdi
   unsigned int v8; // r15d
   __int64 v9; // rcx
@@ -63,7 +63,7 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
   __int64 v39; // [rsp+68h] [rbp-90h]
   ULONG_PTR v40; // [rsp+70h] [rbp-88h] BYREF
   unsigned __int64 v41; // [rsp+78h] [rbp-80h]
-  struct _LIST_ENTRY **v42; // [rsp+80h] [rbp-78h]
+  _KPROCESS *v42; // [rsp+80h] [rbp-78h]
   __int128 v43; // [rsp+88h] [rbp-70h] BYREF
   __int64 v44; // [rsp+98h] [rbp-60h]
 
@@ -71,8 +71,8 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
   v5 = a2;
   v40 = 0LL;
   v33 = 0;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v42 = p_Blink;
+  v6 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v42 = v6;
   v36 = 0LL;
   v32 = 0;
   v38 = MiPageSizes[a3];
@@ -104,8 +104,8 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
   {
     v44 = 0LL;
     v43 = 0LL;
-    v30 = MiLockWorkingSetShared((__int64)p_Blink);
-    valid = MiLockLowestValidPageTableEx((__int64)p_Blink, v7, &v40, 0);
+    v30 = MiLockWorkingSetShared(v6);
+    valid = MiLockLowestValidPageTableEx((__int64)v6, v7, &v40, 0);
     v12 = valid;
     if ( valid != v11 )
     {
@@ -154,11 +154,11 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
       {
         break;
       }
-      MiRewritePteWithLockBit((__int64)p_Blink, 0, (volatile __int64 *)v7, CLFS_LSN_NULL_EXT);
+      MiRewritePteWithLockBit((__int64)v6, 0, (volatile __int64 *)v7, CLFS_LSN_NULL_EXT);
       v13 &= 0xCFFFFFFFFFFFFFFFuLL;
     }
     ProcessorFlushList = MiGetProcessorFlushList();
-    MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)p_Blink, *((_DWORD *)ProcessorFlushList + 3), 0, 1);
+    MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)v6, *((_DWORD *)ProcessorFlushList + 3), 0, 1);
     if ( v32 < 1 )
     {
       MiInsertTbFlushEntry(v20, v41, v10, v8);
@@ -183,8 +183,8 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
         {
           MiMakePageBad(0xAAAAAAAAAAAAAAABuLL * (v24 >> 4), 1);
         }
-        if ( (unsigned int)MiWorkingSetIsContended((__int64)p_Blink, 0)
-          || (unsigned int)MiPageTableLockIsContended((__int64)p_Blink, valid)
+        if ( (unsigned int)MiWorkingSetIsContended((__int64)v6, 0)
+          || (unsigned int)MiPageTableLockIsContended((__int64)v6, valid)
           || KeShouldYieldProcessor() )
         {
           v34 = 1;
@@ -217,7 +217,7 @@ LABEL_38:
       v25 = (v25 + 4096) ^ ((v25 + 4096) ^ v25) & 0xFFF0000000000FFFuLL;
     }
     while ( v26 < v37 );
-    p_Blink = v42;
+    v6 = v42;
     if ( v23 == v22 )
     {
       v4 = 1;
@@ -236,10 +236,10 @@ LABEL_50:
     if ( v34 )
     {
       MiUnlockPageTable((__int64)v42, valid);
-      MiUnlockWorkingSetShared((__int64)p_Blink, v30);
+      MiUnlockWorkingSetShared((__int64)v6, v30);
     }
   }
-  MiUnlockPageTable((__int64)p_Blink, v12);
-  MiUnlockWorkingSetShared((__int64)p_Blink, v30);
+  MiUnlockPageTable((__int64)v6, v12);
+  MiUnlockWorkingSetShared((__int64)v6, v30);
   return v4;
 }

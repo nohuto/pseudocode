@@ -41,7 +41,7 @@ __int64 __fastcall TabletModeCoverWindow::CreateDesktopThumbnail(TabletModeCover
   __int64 v19; // rdx
   __int64 v21[2]; // [rsp+40h] [rbp-40h] BYREF
   char v22; // [rsp+50h] [rbp-30h]
-  __int64 v23[2]; // [rsp+58h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+58h] [rbp-28h] BYREF
   _DWORD v24[4]; // [rsp+68h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
@@ -90,7 +90,7 @@ LABEL_8:
   }
   v21[0] = (__int64)*v7;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v21);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v23, v21, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v23, v21, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v21);
   v10 = (__int64 *)((char *)this + 128);
   Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease((__int64 *)this + 16);
@@ -183,7 +183,7 @@ LABEL_8:
     (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodecoverwindow.cpp",
     (const char *)(unsigned int)DesktopBackgroundThumbnail);
 LABEL_21:
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v23);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v23);
 LABEL_22:
   if ( v2 )
   {

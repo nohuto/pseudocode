@@ -82,7 +82,7 @@ void __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::InvokeSh
   const unsigned __int16 *v26; // rdx
   char v27; // al
   volatile signed __int32 *v28; // rax
-  void (__fastcall ***v29)(_QWORD, void *, char *); // rcx
+  void (__fastcall ***v29)(_QWORD, void *, volatile signed __int32 **); // rcx
   volatile signed __int32 *v30; // rax
   __int64 *BooleanValue; // r13
   volatile signed __int32 *v32; // rax
@@ -128,7 +128,7 @@ void __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::InvokeSh
       case 4:
         a1[4] = 0LL;
         v4 = tip2::tip_test<tip2::details::merged_data<_tip_TwinuiNotificationDecayShowACTest,_tip_TwinuiNotificationDecayShowACTest>>::ensure_data(a1 + 4);
-        tip2::details::shared_data<1,0,0>::start((__int64)(*v4 + 2), v1 + 153);
+        tip2::details::shared_data<1,0,0>::start((__int64)(*v4 + 2), (struct _GUID *)(v1 + 153));
         v51 = v1 + 2;
         wil::com_ptr_t<tip2::details::merged_data<_tip_TwinuiNotificationDecayShowACTest,_tip_TwinuiNotificationDecayShowACTest>,wil::err_returncode_policy>::operator=(
           v1 + 2,
@@ -366,14 +366,14 @@ LABEL_34:
                  v1 + 81) )
           {
             winrt::param::hstring::hstring((winrt::param::hstring *)(v1 + 85), L"onButton1Click");
-            v29 = (void (__fastcall ***)(_QWORD, void *, char *))*winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::GetNamedObject(
-                                                                    v15,
-                                                                    v1 + 89,
-                                                                    (__int64 *)v1 + 85);
+            v29 = (void (__fastcall ***)(_QWORD, void *, volatile signed __int32 **))*winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::GetNamedObject(
+                                                                                        v15,
+                                                                                        v1 + 89,
+                                                                                        (__int64 *)v1 + 85);
             if ( v29 )
             {
               v1[156] = 0LL;
-              (**v29)(v29, &winrt::impl::guid_v<winrt::Windows::Data::Json::IJsonValue>, (char *)v1 + 1248);
+              (**v29)(v29, &winrt::impl::guid_v<winrt::Windows::Data::Json::IJsonValue>, v1 + 156);
               v30 = v1[156];
             }
             else
@@ -540,6 +540,6 @@ LABEL_55:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::Services::Iris::IrisCreativeResults>>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::Services::Iris::IrisCreativeResults>>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -17,7 +17,7 @@
 void __fastcall InputDialMenuStateModel::UpdateActiveApp(RTL_SRWLOCK *this)
 {
   HWND ForegroundWindow; // rdi
-  _QWORD *p_Ptr; // rsi
+  RTL_SRWLOCK *v3; // rsi
   int v4; // eax
   __int64 AppId; // rax
   RTL_SRWLOCK *v6; // rbx
@@ -30,7 +30,7 @@ void __fastcall InputDialMenuStateModel::UpdateActiveApp(RTL_SRWLOCK *this)
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
   ForegroundWindow = GetForegroundWindow();
-  p_Ptr = &this[43].Ptr;
+  v3 = this + 43;
   v11 = this + 43;
   InputDial::InputDialTraceProvider::Info(
     "shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
@@ -83,11 +83,11 @@ void __fastcall InputDialMenuStateModel::UpdateActiveApp(RTL_SRWLOCK *this)
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xE0,
-        (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
+        (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
         v7);
       ForegroundWindow = v10;
-      p_Ptr = &v11->Ptr;
+      v3 = v11;
     }
   }
-  *p_Ptr = ForegroundWindow;
+  v3->Ptr = ForegroundWindow;
 }

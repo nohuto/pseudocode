@@ -19,7 +19,7 @@
  *     WmipCopyFromEventQueues
  */
 
-__int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a3)
+__int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, IRP *a3)
 {
   int v3; // r12d
   unsigned int v4; // r13d
@@ -40,18 +40,18 @@ __int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a
   int v21; // eax
   unsigned int v22; // r13d
   unsigned __int64 v23; // r12
-  _DWORD *v24; // rax
+  unsigned int *v24; // rax
   __int64 *v25; // r13
   __int64 v26; // r9
   int v27; // ebx
   int v28; // esi
   __int64 v29; // rax
-  __int64 v30; // rcx
+  union _IRP::$66699B8BF83DC91F51A70E4C6E3F33A6 *p_Tail; // rcx
   unsigned int v31; // r9d
   _KEVENT **v32; // rdx
-  _KEVENT *v33; // rax
-  __int64 *p_WaitListHead; // rax
-  __int64 **v35; // r8
+  struct _LIST_ENTRY *v33; // rax
+  struct _LIST_ENTRY *v34; // rax
+  struct _LIST_ENTRY *Blink; // r8
   bool v36; // bl
   PVOID *v37; // rbx
   __int64 v38; // rdi
@@ -64,7 +64,7 @@ __int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a
   int v45; // [rsp+60h] [rbp-A0h]
   NTSTATUS v46; // [rsp+64h] [rbp-9Ch]
   unsigned int v47; // [rsp+68h] [rbp-98h]
-  _DWORD *v48; // [rsp+70h] [rbp-90h]
+  unsigned int *v48; // [rsp+70h] [rbp-90h]
   int *v49; // [rsp+78h] [rbp-88h]
   __int64 v50; // [rsp+80h] [rbp-80h]
   __int64 v51; // [rsp+88h] [rbp-78h]
@@ -187,9 +187,9 @@ LABEL_12:
   v23 = (v51 + v50) & -(__int64)((unsigned int)Feature_2327208251__private_IsEnabledDeviceUsageNoInline() != 0);
   if ( (_BYTE)v45 == 1 && v6 )
   {
-    v24 = (_DWORD *)v6;
+    v24 = (unsigned int *)v6;
     v25 = (__int64 *)Pool2;
-    v48 = (_DWORD *)v6;
+    v48 = (unsigned int *)v6;
     do
     {
       if ( *(_QWORD *)(*v25 + 72) )
@@ -198,7 +198,7 @@ LABEL_12:
         v24 = v48;
       }
       v25 += 2;
-      v24 = (_DWORD *)((char *)v24 - 1);
+      v24 = (unsigned int *)((char *)v24 - 1);
       v48 = v24;
     }
     while ( v24 );
@@ -206,51 +206,51 @@ LABEL_12:
   }
   if ( !((unsigned __int8)v41 | (unsigned __int8)v42) )
   {
-    v30 = a3 + 120;
+    p_Tail = &a3->Tail;
     v31 = 0;
     *(_QWORD *)&LockHandle.OldIrql = 0LL;
-    *(_QWORD *)(a3 + 128) = a3 + 120;
-    *(_QWORD *)(a3 + 120) = a3 + 120;
+    a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = &a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry;
+    a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = &a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry;
     LockHandle.LockQueue = 0LL;
     if ( v6 )
     {
       v32 = Pool2;
       do
       {
-        v33 = *v32;
-        *(_QWORD *)&v33[3].Header.Lock = a3;
-        p_WaitListHead = (__int64 *)&v33[3].Header.WaitListHead;
-        v35 = *(__int64 ***)(a3 + 128);
-        if ( *v35 != (__int64 *)v30 )
+        v33 = (struct _LIST_ENTRY *)*v32;
+        v33[4].Blink = (struct _LIST_ENTRY *)a3;
+        v34 = v33 + 5;
+        Blink = a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink;
+        if ( (union _IRP::$66699B8BF83DC91F51A70E4C6E3F33A6 *)Blink->Flink != p_Tail )
         {
           __fastfail(3u);
         }
-        *p_WaitListHead = v30;
+        v34->Flink = &p_Tail->Overlay.DeviceQueueEntry.DeviceListEntry;
         ++v31;
-        p_WaitListHead[1] = (__int64)v35;
+        v34->Blink = Blink;
         v32 += 2;
-        *v35 = p_WaitListHead;
-        *(_QWORD *)(a3 + 128) = p_WaitListHead;
+        Blink->Flink = v34;
+        a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = v34;
       }
       while ( v31 < v6 );
     }
     v36 = 0;
     v15 = 259;
-    *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
+    a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
     KeAcquireInStackQueuedSpinLock(&WmipCancelSpinLock, &LockHandle);
-    _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)WmipNotificationIrpCancel);
-    if ( *(_BYTE *)(a3 + 68) )
+    _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)WmipNotificationIrpCancel);
+    if ( a3->Cancel )
     {
       WmipClearIrpObjectList(a3);
       v15 = -1073741536;
-      v36 = _InterlockedExchange64((volatile __int64 *)(a3 + 104), 0LL) != 0;
+      v36 = _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, 0LL) != 0;
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     if ( v36 )
     {
-      *(_QWORD *)(a3 + 56) = 0LL;
-      *(_DWORD *)(a3 + 48) = -1073741536;
-      IofCompleteRequest((PIRP)a3, 0);
+      a3->IoStatus.Information = 0LL;
+      a3->IoStatus.Status = STATUS_CANCELLED;
+      IofCompleteRequest(a3, 0);
     }
     *v49 = 0;
     goto LABEL_60;

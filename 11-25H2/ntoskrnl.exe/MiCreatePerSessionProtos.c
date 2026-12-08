@@ -26,23 +26,15 @@ __int64 __fastcall MiCreatePerSessionProtos(_QWORD *a1, unsigned int a2)
   unsigned __int64 *v5; // rbx
   __int64 *v6; // rax
   __int64 *v7; // rdi
-  __int64 v8; // rbp
-  __int64 i; // rdi
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  bool v14; // zf
+  _QWORD *v8; // rbp
+  _QWORD *i; // rdi
+  bool v10; // zf
   __int64 *SessionProtosInSubsection; // rax
-  __int64 v17; // rcx
-  int v18; // r15d
-  __int64 v19; // r8
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 *v24; // [rsp+70h] [rbp+18h] BYREF
-  _QWORD *v25; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v13; // rcx
+  int v14; // r15d
+  __int64 v15; // r8
+  __int64 *v16; // [rsp+70h] [rbp+18h] BYREF
+  _QWORD *v17; // [rsp+78h] [rbp+20h] BYREF
 
   if ( a2 - 0x7FFFF <= 0xFFF7FFFF )
   {
@@ -61,45 +53,45 @@ __int64 __fastcall MiCreatePerSessionProtos(_QWORD *a1, unsigned int a2)
   {
     *((_BYTE *)v7 + 10) = 1;
   }
-  v8 = (__int64)(a1 + 16);
-  for ( i = (__int64)(a1 + 16); i; i = *(_QWORD *)(i + 16) )
+  v8 = a1 + 16;
+  for ( i = a1 + 16; i; i = (_QWORD *)i[2] )
   {
-    if ( (*(_DWORD *)(i + 32) & 0x20000) != 0 )
+    if ( (i[4] & 0x20000) != 0 )
     {
-      SessionProtosInSubsection = MiLocateSessionProtosInSubsection(i, a2);
-      v24 = SessionProtosInSubsection;
+      SessionProtosInSubsection = MiLocateSessionProtosInSubsection((__int64)i, a2);
+      v16 = SessionProtosInSubsection;
       if ( SessionProtosInSubsection )
       {
         ++*((_DWORD *)SessionProtosInSubsection + 20);
       }
       else
       {
-        v18 = MiAllocatePerSessionProtos(v17, &v24);
-        if ( v18 < 0 )
+        v14 = MiAllocatePerSessionProtos(v13, &v16);
+        if ( v14 < 0 )
         {
-          v25 = 0LL;
+          v17 = 0LL;
           while ( v8 != i )
           {
-            MiDereferenceSubsectionProtos(v8, a2, (__int64 *)&v25);
-            v8 = *(_QWORD *)(v8 + 16);
+            MiDereferenceSubsectionProtos((__int64)v8, a2, (__int64 *)&v17);
+            v8 = (_QWORD *)v8[2];
           }
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock((volatile signed __int64 *)v5);
           }
           KeAbPostRelease((ULONG_PTR)v5);
-          v14 = CurrentThread->SpecialApcDisable++ == -1;
-          if ( v14
+          v10 = CurrentThread->SpecialApcDisable++ == -1;
+          if ( v10
             && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
           {
-            KiCheckForKernelApcDelivery(v21, v20, v22, v23);
+            KiCheckForKernelApcDelivery();
           }
-          MiFreeSubsectionProtos(&v25);
-          return (unsigned int)v18;
+          MiFreeSubsectionProtos(&v17);
+          return (unsigned int)v14;
         }
-        v19 = (__int64)v24;
-        *((_DWORD *)v24 + 16) = a2;
-        MiUpdatePerSessionProto((__int64)a1, i, v19, 1);
+        v15 = (__int64)v16;
+        *((_DWORD *)v16 + 16) = a2;
+        MiUpdatePerSessionProto((__int64)a1, (__int64)i, v15, 1);
       }
     }
   }
@@ -108,10 +100,10 @@ __int64 __fastcall MiCreatePerSessionProtos(_QWORD *a1, unsigned int a2)
     ExfTryToWakePushLock((volatile signed __int64 *)v5);
   }
   KeAbPostRelease((ULONG_PTR)v5);
-  v14 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v14 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v10 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v10 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v11, v10, v12, v13);
+    KiCheckForKernelApcDelivery();
   }
   return 0LL;
 }

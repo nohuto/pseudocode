@@ -148,7 +148,7 @@ LABEL_53:
       (__int64 *)&DemandZeroPte,
       (__int64)v35);
     p_Blink = &PageTablePfnBuddyRaw[2].ReadyListHead.Blink;
-    v31 = MiLockWorkingSetShared((__int64)&PageTablePfnBuddyRaw[2].ReadyListHead.Blink);
+    v31 = MiLockWorkingSetShared((PEPROCESS)((char *)PageTablePfnBuddyRaw + 1024));
     MiMakeSystemAddressValid(v13, (*(_DWORD *)(v20 + 48) >> 10) & 0x7F, v31, 0);
     v21 = *(_QWORD *)v13;
     v22 = ((v13 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;

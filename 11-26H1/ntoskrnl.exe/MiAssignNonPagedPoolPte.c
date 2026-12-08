@@ -26,7 +26,7 @@ __int64 __fastcall MiAssignNonPagedPoolPte(__int64 a1, __int64 a2)
   signed __int64 v14; // rax
   signed __int64 v15; // rcx
   __int64 v16; // rbx
-  unsigned int v18; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+50h] [rbp+8h] BYREF
 
   v4 = (unsigned __int64 *)((((a2 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
   ContainingPageTable = MiGetContainingPageTable((ULONG_PTR)v4);
@@ -71,7 +71,7 @@ __int64 __fastcall MiAssignNonPagedPoolPte(__int64 a1, __int64 a2)
       }
       while ( v15 != v14 );
     }
-    v18 = 0;
+    v18.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)v8 + 6, 0x3FuLL) )
     {
       do
@@ -94,7 +94,7 @@ __int64 __fastcall MiAssignNonPagedPoolPte(__int64 a1, __int64 a2)
   }
   *v4 = (v11 << 12) ^ (ValidPte ^ (v11 << 12)) & 0xFFF0000000000FFFuLL;
   v16 = 48 * ContainingPageTable - 0x220000000000LL;
-  v18 = 0;
+  v18.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 24), 0x3FuLL) )
   {
     do

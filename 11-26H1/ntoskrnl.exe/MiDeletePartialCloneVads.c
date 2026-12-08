@@ -19,7 +19,7 @@ void __fastcall MiDeletePartialCloneVads(_QWORD **P)
 {
   _QWORD **v1; // rbx
   _KPROCESS *Process; // rsi
-  _QWORD *v3; // rbp
+  _QWORD **v3; // rbp
   int v4; // eax
   __int64 v5; // rdi
   unsigned int SessionId; // eax
@@ -30,7 +30,7 @@ void __fastcall MiDeletePartialCloneVads(_QWORD **P)
   {
     do
     {
-      v3 = *v1;
+      v3 = (_QWORD **)*v1;
       v4 = MiReadVadFlags((__int64)v1) & 0x1C;
       if ( v4 == 20 )
       {
@@ -55,7 +55,7 @@ void __fastcall MiDeletePartialCloneVads(_QWORD **P)
       MiReleaseVadEventBlocks((__int64)v1);
       MiCloneDiscardVadCommit((__int64)v1);
       ExFreePoolWithTag(v1, 0);
-      v1 = (_QWORD **)v3;
+      v1 = v3;
     }
     while ( v3 );
   }

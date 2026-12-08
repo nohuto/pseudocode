@@ -21,7 +21,7 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
         unsigned int *a7)
 {
   unsigned int *v7; // r14
-  volatile signed __int64 *v8; // r15
+  _EX_RUNDOWN_REF *v8; // r15
   __int64 v9; // rdi
   struct _KTHREAD *CurrentThread; // rax
   unsigned int v13; // r8d
@@ -41,7 +41,7 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
   unsigned int v28; // [rsp+80h] [rbp+8h]
 
   v7 = a7;
-  v8 = (volatile signed __int64 *)(a1 + 8);
+  v8 = (_EX_RUNDOWN_REF *)(a1 + 8);
   v9 = a2;
   *a7 = 0;
   CurrentThread = KeGetCurrentThread();
@@ -121,7 +121,7 @@ LABEL_14:
   }
 LABEL_20:
   v9 = a2;
-  v8 = (volatile signed __int64 *)(a1 + 8);
+  v8 = (_EX_RUNDOWN_REF *)(a1 + 8);
   v7 = a7;
 LABEL_21:
   *v7 = v13;
@@ -129,7 +129,7 @@ LABEL_22:
   if ( *(struct _KTHREAD **)(a1 + 16) == KeGetCurrentThread() )
   {
     *(_QWORD *)(a1 + 16) = 0LL;
-    if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v8);
     }

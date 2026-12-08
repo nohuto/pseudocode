@@ -18,7 +18,7 @@ PVOID __stdcall RtlLookupFirstMatchingElementGenericTableAvl(PRTL_AVL_TABLE Tabl
 
   *RestartKey = 0LL;
   v11 = 0LL;
-  if ( (unsigned int)FindNodeOrParent((__int64)Table, (__int64)Buffer, &v11) != 1 )
+  if ( (unsigned int)FindNodeOrParent(Table, (__int64)Buffer, &v11) != 1 )
   {
     return 0LL;
   }

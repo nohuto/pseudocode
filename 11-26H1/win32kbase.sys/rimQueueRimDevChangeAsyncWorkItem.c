@@ -17,16 +17,15 @@ void __fastcall rimQueueRimDevChangeAsyncWorkItem(struct RawInputManagerObject *
   void *v3; // rdi
   _QWORD *v6; // rax
   __int64 v7; // rdx
-  __int64 v8; // r8
-  _QWORD *v9; // rbx
-  char v10; // r15
-  char v11; // r12
+  _QWORD *v8; // rbx
+  char v9; // r15
+  char v10; // r12
   __int64 UserSessionState; // rax
-  __int64 v13; // [rsp+28h] [rbp-70h]
+  __int64 v12; // [rsp+28h] [rbp-70h]
 
   v3 = *(void **)(a2 + 32);
   v6 = Win32AllocPoolZInitImpl(256LL, 0x78uLL, 1886417746LL);
-  v9 = v6;
+  v8 = v6;
   if ( v6 )
   {
     v6[1] = v6;
@@ -35,40 +34,40 @@ void __fastcall rimQueueRimDevChangeAsyncWorkItem(struct RawInputManagerObject *
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 77);
     }
-    v9[3] = a1;
+    v8[3] = a1;
     if ( v3 )
     {
       if ( ObReferenceObjectByPointer(v3, 3u, ExRawInputManagerObjectType, 0) < 0 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 92);
       }
-      v9[7] = v3;
+      v8[7] = v3;
     }
-    *((_DWORD *)v9 + 24) = a3;
-    *((_DWORD *)v9 + 8) = 0;
-    *((_DWORD *)v9 + 4) = 2;
-    *((_DWORD *)v9 + 28) = 0;
-    RIMQueueAndSignalAsyncWorkItem(a1, (char **)v9);
+    *((_DWORD *)v8 + 24) = a3;
+    *((_DWORD *)v8 + 8) = 0;
+    *((_DWORD *)v8 + 4) = 2;
+    *((_DWORD *)v8 + 28) = 0;
+    RIMQueueAndSignalAsyncWorkItem(a1, (char **)v8);
   }
   else
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-      || (v10 = 1, (WPP_GLOBAL_Control->Flags[0] & 1) == 0)
+      || (v9 = 1, (WPP_GLOBAL_Control->Flags[0] & 1) == 0)
       || WPP_GLOBAL_Control->Level < 2u )
     {
-      v10 = 0;
+      v9 = 0;
     }
-    v11 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v10 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v7, v8);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v7);
       WPP_RECORDER_AND_TRACE_SF_qqqDSd(
         WPP_GLOBAL_Control->Logger,
+        v9,
         v10,
-        v11,
         *(void **)(UserSessionState + 20504),
         2u,
-        v13,
+        v12,
         0x11u,
         (GUID *)&WPP_1ba86c03915830a8f9a223f96d953441_Traceguids);
     }

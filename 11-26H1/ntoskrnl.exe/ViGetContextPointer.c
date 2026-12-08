@@ -26,6 +26,6 @@ __int64 __fastcall ViGetContextPointer(__int64 a1, int a2)
   {
     return 0LL;
   }
-  IrpExtension = IopAllocateIrpExtension(a1, 3);
+  IrpExtension = IopAllocateIrpExtension((PIRP)a1, 3);
   return (unsigned __int64)(IrpExtension + 4) & -(__int64)(IrpExtension != 0LL);
 }

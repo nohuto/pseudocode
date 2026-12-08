@@ -31,7 +31,7 @@ __int64 __fastcall lambda_0d142282e693a5da8305741b2fcbdc74_::operator()(_QWORD *
   __int128 v18; // [rsp+60h] [rbp-20h] BYREF
   __int64 v19; // [rsp+70h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
-  __int64 v21; // [rsp+B8h] [rbp+38h] BYREF
+  struct _GUID v21; // [rsp+B8h] [rbp+38h] BYREF
 
   v16 = 0LL;
   v17 = 0LL;
@@ -129,8 +129,8 @@ LABEL_27:
               std::_Hash<std::_Uset_traits<wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>,std::_Uhash_compare<wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>,std::hash<wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>>,std::equal_to<wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>>>,std::allocator<wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>>,0>>::emplace<wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>>(
                 v12,
                 (__int64)v13,
-                &v21);
-              wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v21);
+                (__int64 *)&v21);
+              wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v21);
             }
           }
           if ( (_QWORD)v18 )

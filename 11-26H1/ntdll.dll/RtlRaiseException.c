@@ -47,7 +47,7 @@ void __stdcall RtlRaiseException(PEXCEPTION_RECORD ExceptionRecord)
 {
   ULONG v2; // r14d
   unsigned __int64 v3; // rdi
-  unsigned __int64 v4; // rbx
+  ULONG64 v4; // rbx
   unsigned __int64 v5; // rdi
   unsigned __int64 v6; // rcx
   unsigned __int64 v7; // rcx
@@ -75,9 +75,9 @@ void __stdcall RtlRaiseException(PEXCEPTION_RECORD ExceptionRecord)
   ExceptionRecord->ExceptionFlags |= 0x80u;
   v2 = 1048587;
   v3 = 0LL;
-  v4 = qword_1801E04F8;
+  v4 = LdrSystemDllInitBlock.MitigationOptionsMap.Map[1];
   if ( !NtCurrentPeb()->BeingDebugged
-    || (((unsigned __int64)qword_1801E04F8 >> 60) & 3) == 1
+    || ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) == 1
     || RtlGetEnabledExtendedFeatures(0x80000uLL) )
   {
     if ( SharedUserData.XState.EnabledFeatures )
@@ -105,7 +105,7 @@ void __stdcall RtlRaiseException(PEXCEPTION_RECORD ExceptionRecord)
   v8 = alloca(v7);
   v9 = alloca(v7);
   v10 = RtlInitializeExtendedContext2((PCONTEXT)&ImageBase, v2, &ContextEx, v3);
-  RtlpCaptureContext2((__int64)&ImageBase);
+  RtlpCaptureContext2((PCONTEXT)&ImageBase);
   v11 = (ULONG64)v22;
   HistoryTable.Count = 0;
   *(_DWORD *)&HistoryTable.LocalHint = 0x1000000;

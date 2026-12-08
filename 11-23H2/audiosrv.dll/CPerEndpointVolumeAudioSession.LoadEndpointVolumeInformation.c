@@ -153,11 +153,11 @@ LABEL_23:
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 736));
   v16 = v31;
   *((float *)this + 194) = v31;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_g(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, v16);
+    WPP_SF_g(WPP_GLOBAL_Control->Logger, 0x25u, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, v16);
   }
   v17 = v29;
   *((_DWORD *)this + 222) = v29;
@@ -213,12 +213,12 @@ LABEL_48:
         do
         {
           *(float *)(*((_QWORD *)this + 112) + 4 * v27) = *(float *)(*((_QWORD *)this + 112) + 4 * v27) / v25;
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             WPP_SF_dg(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x26u,
               (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
               v27,

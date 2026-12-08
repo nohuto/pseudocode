@@ -43,7 +43,7 @@ __int64 __fastcall CInsightsExperienceManager::RuntimeClassInitialize(
       2u,
       (PEVENT_DATA_DESCRIPTOR)&v11);
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 34, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 34, (__int64)a2);
   v10 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,
@@ -85,7 +85,7 @@ __int64 __fastcall CInsightsExperienceManager::RuntimeClassInitialize(
       v6 = CInsightsExperienceManager::RegisterForMonitorNotification(this);
       if ( v6 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 41, (__int64)this);
+        Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 41, (IUnknown *)this);
         return 0LL;
       }
       v8 = 209LL;

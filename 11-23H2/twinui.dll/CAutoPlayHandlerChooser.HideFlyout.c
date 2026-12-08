@@ -12,12 +12,12 @@ void __fastcall CAutoPlayHandlerChooser::HideFlyout(CAutoPlayHandlerChooser *thi
 {
   __int64 v2; // rcx
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
     WPP_SF_l(
-      *((_QWORD *)WPP_GLOBAL_Control + 7),
+      WPP_GLOBAL_Control[1].Logger,
       0xEu,
       (__int64)&WPP_26b0e15f6d0c3d491cd5fd1ed9cb4416_Traceguids,
       *((_QWORD *)this + 26) != 0LL);

@@ -15,23 +15,21 @@ __int64 __fastcall lambda_038b82d41c29334d2236a1dda7a9d0d1_::operator()(_QWORD *
   __int64 v2; // r14
   int v3; // eax
   unsigned int v4; // ebx
-  unsigned int v6; // edi
+  ULONG v6; // edi
   bool *v7; // rsi
   __int64 *v8; // rcx
   __int64 v9; // rax
   int v10; // eax
   __int64 v11; // rdx
-  __int64 v12; // [rsp+30h] [rbp-20h] BYREF
-  unsigned int v13; // [rsp+38h] [rbp-18h] BYREF
-  int v14; // [rsp+3Ch] [rbp-14h] BYREF
-  int v15; // [rsp+40h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+30h] [rbp-20h] BYREF
+  int v13; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
 
-  v13 = 0;
+  v12.Size = 0;
   v2 = *a1;
-  v3 = (*(__int64 (__fastcall **)(_QWORD, unsigned int *))(**(_QWORD **)(*a1 + 136LL) + 24LL))(
+  v3 = (*(__int64 (__fastcall **)(_QWORD, ULONG *))(**(_QWORD **)(*a1 + 136LL) + 24LL))(
          *(_QWORD *)(*a1 + 136LL),
-         &v13);
+         &v12.Size);
   v4 = v3;
   if ( v3 >= 0 )
   {
@@ -41,15 +39,15 @@ __int64 __fastcall lambda_038b82d41c29334d2236a1dda7a9d0d1_::operator()(_QWORD *
     {
       while ( 1 )
       {
-        if ( v6 >= v13 )
+        if ( v6 >= v12.Size )
         {
           return 0LL;
         }
-        v12 = 0LL;
+        v12.Ptr = 0LL;
         v8 = *(__int64 **)(v2 + 136);
         v9 = *v8;
-        v12 = 0LL;
-        v10 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, __int64 *))(v9 + 32))(
+        v12.Ptr = 0LL;
+        v10 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, _EVENT_DATA_DESCRIPTOR *))(v9 + 32))(
                 v8,
                 v6,
                 &GUID_7d92f390_a3d8_49ae_a962_7a56d38d43ab,
@@ -60,15 +58,15 @@ __int64 __fastcall lambda_038b82d41c29334d2236a1dda7a9d0d1_::operator()(_QWORD *
           v11 = 1573LL;
           goto LABEL_14;
         }
-        v15 = 0;
-        v10 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v12 + 40LL))(v12, &v15);
+        v13 = 0;
+        v10 = (*(__int64 (__fastcall **)(ULONGLONG, int *))(*(_QWORD *)v12.Ptr + 40LL))(v12.Ptr, &v13);
         v4 = v10;
         if ( v10 < 0 )
         {
           break;
         }
-        v14 = 0;
-        v10 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v12 + 48LL))(v12, &v14);
+        v12.Reserved = 0;
+        v10 = (*(__int64 (__fastcall **)(ULONGLONG, ULONG *))(*(_QWORD *)v12.Ptr + 48LL))(v12.Ptr, &v12.Reserved);
         v4 = v10;
         if ( v10 < 0 )
         {
@@ -82,7 +80,7 @@ LABEL_14:
           wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v12);
           return v4;
         }
-        *v7 = v15 != v14;
+        *v7 = v13 != v12.Reserved;
         wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v12);
         ++v6;
         if ( *v7 )

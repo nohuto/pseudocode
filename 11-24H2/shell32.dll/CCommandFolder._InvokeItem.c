@@ -13,10 +13,10 @@
 __int64 __fastcall CCommandFolder::_InvokeItem(struct IUnknown **this, struct IDataObject *a2)
 {
   int ChildIDList; // ebx
-  __int64 v4; // rcx
+  struct IUnknown *v4; // rcx
   LPITEMIDLIST pidl; // [rsp+20h] [rbp-20h] BYREF
   IUnknown *punk; // [rsp+28h] [rbp-18h] BYREF
-  __int64 v8; // [rsp+30h] [rbp-10h] BYREF
+  IUnknown v8; // [rsp+30h] [rbp-10h] BYREF
 
   pidl = 0LL;
   ChildIDList = DataObj_GetChildIDList(a2, (struct _ITEMID_CHILD **)&pidl);
@@ -30,13 +30,16 @@ __int64 __fastcall CCommandFolder::_InvokeItem(struct IUnknown **this, struct ID
                     (void **)&punk);
     if ( ChildIDList >= 0 )
     {
-      v4 = (__int64)this[4];
-      v8 = 0LL;
-      ChildIDList = GetSelectionFromSite(v4, (__int64)&v8);
+      v4 = this[4];
+      v8.lpVtbl = 0LL;
+      ChildIDList = GetSelectionFromSite((__int64)v4, (__int64)&v8);
       if ( (int)(ChildIDList + 0x80000000) < 0 || ChildIDList == -2147023728 )
       {
         IUnknown_SetSite(punk, this[4]);
-        ChildIDList = ((__int64 (__fastcall *)(IUnknown *, __int64, _QWORD))punk->lpVtbl[2].Release)(punk, v8, 0LL);
+        ChildIDList = ((__int64 (__fastcall *)(IUnknown *, struct IUnknownVtbl *, _QWORD))punk->lpVtbl[2].Release)(
+                        punk,
+                        v8.lpVtbl,
+                        0LL);
         IUnknown_SetSite(punk, 0LL);
       }
       SafeRelease<IViewSettings>(&v8);

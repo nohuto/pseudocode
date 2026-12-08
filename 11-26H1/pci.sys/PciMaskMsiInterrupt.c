@@ -25,7 +25,7 @@ char __fastcall PciMaskMsiInterrupt(__int64 a1)
   __int64 v13; // rbx
   ULONG64 v14; // rax
   __int64 v15; // rbx
-  unsigned int v16; // edx
+  __int64 v16; // rdx
   __int64 v17; // rdi
   ULONG64 v18; // rax
   unsigned int v19; // r11d
@@ -85,7 +85,7 @@ char __fastcall PciMaskMsiInterrupt(__int64 a1)
       v15 = *(_QWORD *)(v9 + 56);
       v16 = v10 % PciCfgAccessLogSize;
       *(_DWORD *)(v9 + 36) = v10 + 1;
-      v17 = 48LL * v16;
+      v17 = 48LL * (unsigned int)v16;
       *(_DWORD *)(v17 + v15) = 2;
       *(_WORD *)(v17 + v15 + 10) = v4;
       *(_WORD *)(v17 + v15 + 12) = 2;

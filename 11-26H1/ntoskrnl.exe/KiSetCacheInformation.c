@@ -38,7 +38,7 @@ char KiSetCacheInformation()
     v2->CacheCount = 0;
     if ( Size <= 0x7FFFFFFC )
     {
-      LOBYTE(Size) = KiSetStandardizedCacheInformation((__int64)v2, 4u);
+      LOBYTE(Size) = KiSetStandardizedCacheInformation(v2, 4u);
     }
   }
   v9 = 0;

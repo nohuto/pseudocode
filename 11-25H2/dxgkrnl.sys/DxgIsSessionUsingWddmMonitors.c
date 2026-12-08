@@ -27,7 +27,7 @@ __int64 __fastcall DxgIsSessionUsingWddmMonitors(__int64 a1, __int64 a2)
 
   v2 = 0;
   v12 = 0;
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v5 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( !ProcessDxgProcess || (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0 )

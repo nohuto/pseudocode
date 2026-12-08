@@ -10,7 +10,7 @@
 
 char __fastcall MiLaunchZeroParent(__int64 a1)
 {
-  __int64 (__fastcall *v2)(); // rbp
+  void (__fastcall *v2)(__int64); // rbp
   __int64 v3; // rdi
   bool v4; // zf
   int v5; // eax

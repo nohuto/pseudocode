@@ -26,7 +26,7 @@ char __fastcall VirtualTouchpadProcessor::FindTouchpadAndContact(
 {
   VirtualTouchpadProcessor *v5; // rsi
   char *v6; // r13
-  VirtualTouchpadProcessor *v8; // r14
+  VirtualTouchpadProcessor **v8; // r14
   char v9; // di
   struct VPTPContact **v10; // r12
   NSInstrumentation::CLeakTrackingAllocator *v11; // rdi
@@ -40,7 +40,7 @@ char __fastcall VirtualTouchpadProcessor::FindTouchpadAndContact(
   ULONG v20; // r10d
   POOL_FLAGS v21; // r11
   __int64 v22; // rbx
-  _DWORD *v23; // r8
+  struct tagHID_POINTER_DEVICE_INFO *v23; // r8
   struct VPTPTouchpad **v24; // rax
   __int64 v25; // [rsp+30h] [rbp-D0h] BYREF
   SIZE_T v26; // [rsp+38h] [rbp-C8h] BYREF
@@ -48,7 +48,7 @@ char __fastcall VirtualTouchpadProcessor::FindTouchpadAndContact(
   _BYTE v28[16]; // [rsp+50h] [rbp-B0h] BYREF
   __m128i BackTrace[14]; // [rsp+60h] [rbp-A0h] BYREF
   ULONG Tag; // [rsp+150h] [rbp+50h] BYREF
-  _DWORD *v31; // [rsp+158h] [rbp+58h]
+  struct tagHID_POINTER_DEVICE_INFO *v31; // [rsp+158h] [rbp+58h]
   unsigned __int64 v32; // [rsp+160h] [rbp+60h] BYREF
   struct VPTPTouchpad **v33; // [rsp+168h] [rbp+68h]
 
@@ -56,7 +56,7 @@ char __fastcall VirtualTouchpadProcessor::FindTouchpadAndContact(
   v31 = a2;
   v5 = *this;
   v6 = (char *)a3 + 168;
-  v8 = (VirtualTouchpadProcessor *)this;
+  v8 = this;
   v9 = 0;
   if ( *this == (VirtualTouchpadProcessor *)this )
   {
@@ -105,7 +105,7 @@ char __fastcall VirtualTouchpadProcessor::FindTouchpadAndContact(
     }
 LABEL_16:
     v5 = *(VirtualTouchpadProcessor **)v5;
-    if ( v5 == v8 )
+    if ( v5 == (VirtualTouchpadProcessor *)v8 )
     {
       goto LABEL_17;
     }

@@ -19,7 +19,7 @@ __int64 __fastcall NtDxgkDisplayMuxSwitchPrepare(_OWORD *a1)
   __int64 v4; // r8
   struct DXGPROCESS *Current; // rax
   _OWORD *v7; // rcx
-  volatile void *v8; // rcx
+  _OWORD *v8; // rcx
   _OWORD Destination[16]; // [rsp+50h] [rbp-118h] BYREF
 
   memset(Destination, 0, 0xF8uLL);
@@ -51,7 +51,7 @@ __int64 __fastcall NtDxgkDisplayMuxSwitchPrepare(_OWORD *a1)
     v8 = a1 + 15;
     if ( (unsigned __int64)(a1 + 15) >= MmUserProbeAddress )
     {
-      v8 = (volatile void *)MmUserProbeAddress;
+      v8 = (_OWORD *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(v8, &Destination[15], 8uLL);
     return 0LL;

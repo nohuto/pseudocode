@@ -20,7 +20,7 @@ __int64 __fastcall std::_Ref_count_obj2<Win32AppEngagementInfo>::_Ref_count_obj2
   *(_DWORD *)(a1 + 12) = 1;
   *(_QWORD *)a1 = &std::_Ref_count_obj2<Win32AppEngagementInfo>::`vftable';
   v3 = a1 + 16;
-  std::wstring::wstring(a1 + 16, a2);
+  std::wstring::wstring(a1 + 16, (_RTL_CRITICAL_SECTION *)a2);
   *(_QWORD *)(v3 + 32) = 0LL;
   *(_QWORD *)(v3 + 40) = 0LL;
   v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);

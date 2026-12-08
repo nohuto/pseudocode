@@ -16,14 +16,14 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::RemoveC
   _RTL_GENERIC_TABLE *v3; // rbp
   _QWORD *v4; // rsi
   __int64 v5; // rdi
-  __int64 (__fastcall *v6)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v6)(__int64, RTL_SRWLOCK *); // rbx
   int v7; // eax
   unsigned int v8; // ebx
   __int64 v9; // rdx
   __int64 v11; // rcx
   _QWORD v12[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v14; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = (_RTL_GENERIC_TABLE *)((char *)this + 16);
   v12[1] = 0LL;
@@ -31,9 +31,9 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::RemoveC
   v4 = RtlLookupElementGenericTable((PRTL_GENERIC_TABLE)((char *)this + 16), v12);
   if ( v4 )
   {
-    v14 = 0LL;
+    v14.Ptr = 0LL;
     v5 = *((_QWORD *)this + 12);
-    v6 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v5 + 64LL);
+    v6 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v5 + 64LL);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
     v7 = v6(v5, &v14);
     v8 = v7;
@@ -49,7 +49,7 @@ LABEL_6:
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
       return v8;
     }
-    v7 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v14 + 88LL))(v14, v4[1]);
+    v7 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v14.Ptr + 88LL))(v14.Ptr, v4[1]);
     v8 = v7;
     if ( v7 < 0 )
     {

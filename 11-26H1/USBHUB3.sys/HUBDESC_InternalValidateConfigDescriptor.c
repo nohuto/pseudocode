@@ -29,8 +29,8 @@ char __fastcall HUBDESC_InternalValidateConfigDescriptor(
   _QWORD *v17; // r14
   _QWORD *v18; // r15
   unsigned __int8 *v19; // r8
-  _DWORD *v20; // r12
-  _QWORD *v21; // r13
+  __int64 v20; // r12
+  __int64 v21; // r13
   unsigned __int8 *v22; // rbp
   unsigned __int16 *v23; // r8
   __int64 v25; // [rsp+28h] [rbp-50h]
@@ -38,7 +38,7 @@ char __fastcall HUBDESC_InternalValidateConfigDescriptor(
   __int64 v27; // [rsp+38h] [rbp-40h]
   int v28; // [rsp+80h] [rbp+8h] BYREF
   unsigned int v29; // [rsp+88h] [rbp+10h]
-  _QWORD *v30; // [rsp+90h] [rbp+18h]
+  __int64 v30; // [rsp+90h] [rbp+18h]
 
   v28 = 0;
   v5 = a4;
@@ -149,25 +149,25 @@ LABEL_34:
   {
     if ( HUBDESC_ShouldEnforceWin8ValidationImmutable(a2) )
     {
-      v20 = v13;
-      v30 = (_QWORD *)(a2 + 64);
-      v21 = (_QWORD *)(a2 + 56);
+      v20 = (__int64)v13;
+      v30 = a2 + 64;
+      v21 = a2 + 56;
       v22 = v19;
     }
     else
     {
       if ( !*(_BYTE *)(a2 + 13) )
       {
-        v20 = v13;
-        v30 = (_QWORD *)(a2 + 64);
-        v21 = (_QWORD *)(a2 + 56);
+        v20 = (__int64)v13;
+        v30 = a2 + 64;
+        v21 = a2 + 56;
         v22 = v19;
         goto LABEL_41;
       }
       v22 = a1 + 2;
-      v30 = (_QWORD *)(a2 + 64);
-      v20 = (_DWORD *)(a2 + 72);
-      v21 = (_QWORD *)(a2 + 56);
+      v30 = a2 + 64;
+      v20 = a2 + 72;
+      v21 = a2 + 56;
     }
     *v5 = 2;
 LABEL_41:
@@ -185,9 +185,9 @@ LABEL_41:
         v25,
         v26,
         v27);
-      v18 = v30;
-      v13 = v20;
-      v17 = v21;
+      v18 = (_QWORD *)v30;
+      v13 = (_DWORD *)v20;
+      v17 = (_QWORD *)v21;
     }
     (*(void (__fastcall **)(_QWORD, __int64))(a2 + 24))(*(_QWORD *)(a2 + 40), 61LL);
     v16 = v22;

@@ -69,7 +69,7 @@ BOOL NtUserGetMenuItemRect(HWND WindowHandle, HMENU MenuHandle, ULONG MenuIndex,
       *(_QWORD *)(gptiCurrent + 424LL) = &v26;
       *((_QWORD *)&v26 + 1) = v14;
       HMLockObject(v14);
-      MenuItemRect = xxxGetMenuItemRect((__int64)WindowHandle, v22, MenuIndex, (__int64)&v28);
+      MenuItemRect = xxxGetMenuItemRect((__int64)WindowHandle, v22, MenuIndex, &v28);
       CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext();
       if ( (unsigned __int8)ShouldVirtualizeWindowRect((__int64)WindowHandle, CurrentThreadDpiAwarenessContext) )
       {

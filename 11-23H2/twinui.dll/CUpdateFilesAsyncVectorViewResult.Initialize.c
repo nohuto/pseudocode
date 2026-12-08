@@ -14,14 +14,14 @@ __int64 __fastcall CUpdateFilesAsyncVectorViewResult::Initialize(
 {
   __int64 result; // rax
   void *v5; // r8
-  int v6; // [rsp+38h] [rbp+10h] BYREF
+  _FILETIME v6; // [rsp+38h] [rbp+10h] BYREF
   IUnknown *v7; // [rsp+40h] [rbp+18h] BYREF
 
   result = 0LL;
   if ( *(_QWORD *)a2 )
   {
     v7 = *(IUnknown **)a2;
-    v6 = 1;
+    v6.dwLowDateTime = 1;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)this + 6);
     result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
                (__int64 *)this + 6,

@@ -16,7 +16,7 @@ __int64 __fastcall CTasksFolder::_GetAppletNameFromTaskIDList(
         unsigned __int16 **a3)
 {
   int PropertyStorageFromIDList; // ebx
-  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
+  struct IPropertyStore *v6; // [rsp+20h] [rbp-18h] BYREF
 
   *a3 = 0LL;
   v6 = 0LL;
@@ -28,6 +28,6 @@ __int64 __fastcall CTasksFolder::_GetAppletNameFromTaskIDList(
   {
     PropertyStorageFromIDList = IPropertyStore_GetString(v6, (__int64)&unk_18077D2B8, a3);
   }
-  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v6);
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v6);
   return (unsigned int)PropertyStorageFromIDList;
 }

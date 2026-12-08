@@ -25,7 +25,7 @@ void __fastcall PortpCompleteRequestIrp(__int64 a1, __int64 a2)
   v7[1] = 0;
   v7[0] = v2->IoStatus.Status;
   Information = v2->IoStatus.Information;
-  if ( IsScsiPassThroughEx(a1) )
+  if ( IsScsiPassThroughEx((_IRP *)a1) )
   {
     PortPassThroughExMarshalResultsFromSrbEx(v6, v4, v5, (__int64)v7);
   }

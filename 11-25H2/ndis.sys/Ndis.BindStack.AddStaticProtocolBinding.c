@@ -17,14 +17,14 @@
 __int64 __fastcall Ndis::BindStack::AddStaticProtocolBinding(Ndis::BindStack *this, const wchar_t *a2)
 {
   void *v3; // rcx
-  __int64 *v4; // rdi
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> *v4; // rdi
   unsigned __int64 i; // rdi
   unsigned __int64 m_numElements; // rax
   char v7; // al
-  __int64 *v8; // rbx
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> *v8; // rbx
   UNICODE_STRING DestinationString; // [rsp+20h] [rbp-18h] BYREF
   PVOID P; // [rsp+48h] [rbp+10h] BYREF
-  struct NDIS_BIND_PROTOCOL_DRIVER *v12; // [rsp+50h] [rbp+18h] BYREF
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> v12; // [rsp+50h] [rbp+18h] BYREF
 
   if ( !*a2 )
   {
@@ -33,8 +33,8 @@ __int64 __fastcall Ndis::BindStack::AddStaticProtocolBinding(Ndis::BindStack *th
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, a2);
   RtlUpcaseUnicodeString(&DestinationString, &DestinationString, 0);
-  ndisBindGetProtocolDriver(&v12, &DestinationString, 0, 1);
-  if ( v12 )
+  ndisBindGetProtocolDriver((struct NDIS_BIND_PROTOCOL_DRIVER **)&v12, &DestinationString, 0, 1);
+  if ( v12._p )
   {
     Ndis::BindStack::BuildProtocolLink(v3, &P, (__int64 *)&v12);
   }
@@ -42,8 +42,8 @@ __int64 __fastcall Ndis::BindStack::AddStaticProtocolBinding(Ndis::BindStack *th
   {
     P = 0LL;
   }
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)&v12);
-  v4 = (__int64 *)P;
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(&v12);
+  v4 = (KRef<NDIS_BIND_PROTOCOL_DRIVER> *)P;
   if ( P )
   {
     for ( i = 0LL; ; ++i )
@@ -64,28 +64,32 @@ __int64 __fastcall Ndis::BindStack::AddStaticProtocolBinding(Ndis::BindStack *th
         }
         goto LABEL_9;
       }
-      if ( !Ndis::sortProtocolsByPointer((__int64)&this->Protocols._p[i], (__int64)&P) )
+      if ( !Ndis::sortProtocolsByPointer(
+              &this->Protocols._p[i],
+              (wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)&P) )
       {
         break;
       }
     }
-    if ( !Ndis::sortProtocolsByPointer((__int64)&P, (__int64)&this->Protocols._p[i]) )
+    if ( !Ndis::sortProtocolsByPointer(
+            (wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)&P,
+            &this->Protocols._p[i]) )
     {
       goto LABEL_10;
     }
     v7 = Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertAt(
-           (__int64)this,
+           this,
            i,
            (__int64 *)&P);
 LABEL_9:
     if ( !v7 )
     {
-      v4 = (__int64 *)P;
+      v4 = (KRef<NDIS_BIND_PROTOCOL_DRIVER> *)P;
       goto LABEL_18;
     }
 LABEL_10:
     ++this->ChangeEpoch;
-    v8 = (__int64 *)P;
+    v8 = (KRef<NDIS_BIND_PROTOCOL_DRIVER> *)P;
     P = 0LL;
     if ( v8 )
     {

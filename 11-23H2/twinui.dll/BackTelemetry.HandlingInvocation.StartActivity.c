@@ -24,8 +24,8 @@ void __fastcall BackTelemetry::HandlingInvocation::StartActivity(__int64 a1, int
   _DWORD *v11; // rbx
   const WCHAR *v12; // rcx
   const GUID *v13; // rax
-  int v14; // [rsp+58h] [rbp+7h] BYREF
-  int v15; // [rsp+5Ch] [rbp+Bh] BYREF
+  unsigned int v14; // [rsp+58h] [rbp+7h] BYREF
+  unsigned int v15; // [rsp+5Ch] [rbp+Bh] BYREF
   int v16; // [rsp+60h] [rbp+Fh] BYREF
   DWORD CurrentThreadId; // [rsp+64h] [rbp+13h] BYREF
   __int64 v18; // [rsp+68h] [rbp+17h] BYREF

@@ -38,7 +38,7 @@ __int64 *__fastcall MmAllocateSecureKernelPages(
   unsigned int v14; // ebx
   __int64 *PoolMm; // rax
   unsigned __int64 v16; // rdx
-  int v17; // r8d
+  int AllFlags; // r8d
   __int64 *v18; // rax
   __int64 *v19; // rdi
   __int64 v20; // rax
@@ -47,41 +47,39 @@ __int64 *__fastcall MmAllocateSecureKernelPages(
   __int64 v23; // r12
   unsigned __int8 v24; // r13
   unsigned int v25; // edx
-  __int64 v26; // rdx
-  __int64 v27; // rdi
-  unsigned __int64 v28; // rdi
-  __int64 v29; // r13
-  unsigned int v30; // eax
-  unsigned __int64 v31; // r12
-  int v32; // [rsp+58h] [rbp-21h]
-  unsigned int v33; // [rsp+5Ch] [rbp-1Dh] BYREF
-  int v34; // [rsp+60h] [rbp-19h]
-  unsigned __int64 v35; // [rsp+68h] [rbp-11h]
-  __int64 v36; // [rsp+70h] [rbp-9h] BYREF
+  __int64 v26; // rdi
+  unsigned __int64 v27; // rdi
+  __int64 v28; // r13
+  unsigned int v29; // eax
+  unsigned __int64 v30; // r12
+  int v31; // [rsp+58h] [rbp-21h]
+  _KSCHEDULING_GROUP_POLICY v32; // [rsp+5Ch] [rbp-1Dh] BYREF
+  unsigned __int64 v33; // [rsp+68h] [rbp-11h]
+  __int64 v34; // [rsp+70h] [rbp-9h] BYREF
   __int64 CurrentIrql; // [rsp+78h] [rbp-1h]
-  __int64 *v38; // [rsp+80h] [rbp+7h]
-  __int128 v39; // [rsp+88h] [rbp+Fh] BYREF
-  int v41; // [rsp+F0h] [rbp+77h] BYREF
+  __int64 *v36; // [rsp+80h] [rbp+7h]
+  __int128 v37; // [rsp+88h] [rbp+Fh] BYREF
+  int v39; // [rsp+F0h] [rbp+77h] BYREF
 
-  v41 = a4;
+  v39 = a4;
   v6 = a3;
-  v36 = 0LL;
+  v34 = 0LL;
   v7 = a2;
   *a5 = 0;
-  v39 = 0LL;
+  v37 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
-  LOBYTE(v41) = 0;
+  LOBYTE(v39) = 0;
   PagesForMdl = 0LL;
-  MiInitializePageColorBase(0LL, 3, 0, (__int64)&v39);
-  v9 = _InterlockedExchangeAdd((volatile signed __int32 *)v39, 1u);
-  v10 = MiPartitionObjectToPartition(BugCheckParameter2, 0, (char *)&v41);
+  MiInitializePageColorBase(0LL, 3, 0, (__int64)&v37);
+  v9 = _InterlockedExchangeAdd((volatile signed __int32 *)v37, 1u);
+  v10 = MiPartitionObjectToPartition(BugCheckParameter2, 0, (char *)&v39);
   v11 = (__int64)v10;
   if ( !v10 )
   {
     goto LABEL_2;
   }
   v13 = 0LL;
-  v14 = v9 | DWORD2(v39) & 0xFFFFFF00;
+  v14 = v9 | DWORD2(v37) & 0xFFFFFF00;
   if ( (*((_DWORD *)v10 + 1) & 8) == 0 || (int)MiAcquireNonPagedResources(v10, v7, 0LL, 2LL) < 0 )
   {
 LABEL_44:
@@ -110,26 +108,26 @@ LABEL_44:
     goto LABEL_48;
   }
   v16 = 0LL;
-  v32 = 64;
-  v17 = 22;
-  v35 = 0LL;
+  v31 = 64;
+  AllFlags = 22;
+  v33 = 0LL;
   if ( (_BYTE)CurrentIrql != 2 )
   {
-    v17 = 6;
+    AllFlags = 6;
   }
   v18 = PoolMm + 6;
-  v34 = v17;
+  v32.AllFlags = AllFlags;
   v19 = v18;
-  v38 = &PagesForMdl[v7 + 6];
-  if ( v18 >= v38 )
+  v36 = &PagesForMdl[v7 + 6];
+  if ( v18 >= v36 )
   {
     goto LABEL_31;
   }
   v20 = v6;
-  *(_QWORD *)&v39 = v6;
+  *(_QWORD *)&v37 = v6;
   while ( 1 )
   {
-    SlabPage = MiGetSlabPage(v11, MmSlabTypeToMiSlabType[v20], v14, v17, &v36, 0);
+    SlabPage = MiGetSlabPage(v11, MmSlabTypeToMiSlabType[v20], v14, AllFlags, &v34, 0);
     *v19 = SlabPage;
     if ( SlabPage == -1 )
     {
@@ -139,12 +137,12 @@ LABEL_44:
     if ( (_BYTE)CurrentIrql == 2 )
     {
       v24 = 17;
-      v33 = 0;
+      v32.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v33);
+          KeYieldProcessorEx(&v32);
         }
         while ( *(__int64 *)(v23 + 24) < 0 );
       }
@@ -161,12 +159,12 @@ LABEL_44:
         LOBYTE(v22) = 2;
         KiRaiseIrqlProcessIrqlFlags(v24, v22);
       }
-      v33 = 0;
+      v32.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v33);
+          KeYieldProcessorEx(&v32);
         }
         while ( *(__int64 *)(v23 + 24) < 0 );
       }
@@ -182,7 +180,7 @@ LABEL_44:
     {
       --v13;
       v25 = 3;
-      ++v35;
+      ++v33;
     }
     *(_QWORD *)(v23 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v23 + 16), v25);
     _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -190,37 +188,36 @@ LABEL_44:
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v26) = v24;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v26);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v24);
       }
       __writecr8(v24);
     }
 LABEL_28:
-    v17 = v34;
-    v20 = v39;
-    if ( ++v19 >= v38 )
+    AllFlags = v32.AllFlags;
+    v20 = v37;
+    if ( ++v19 >= v36 )
     {
       goto LABEL_29;
     }
   }
-  v29 = v36;
-  if ( v36 )
+  v28 = v34;
+  if ( v34 )
   {
-    v30 = v32;
-    v31 = v38 - v19;
-    while ( !(unsigned int)MiReplenishSlabAllocator(v29, v31, v30) )
+    v29 = v31;
+    v30 = v36 - v19;
+    while ( !(unsigned int)MiReplenishSlabAllocator(v28, v30, v29) )
     {
       v18 = PagesForMdl + 6;
       if ( v19 != PagesForMdl + 6 )
       {
         goto LABEL_30;
       }
-      if ( (v32 & 0x40) == 0 )
+      if ( (v31 & 0x40) == 0 )
       {
         break;
       }
-      v30 = v32 & 0xFFFFFFBF;
-      v32 &= ~0x40u;
+      v29 = v31 & 0xFFFFFFBF;
+      v31 &= ~0x40u;
     }
     --v19;
     goto LABEL_28;
@@ -229,10 +226,10 @@ LABEL_29:
   v18 = PagesForMdl + 6;
 LABEL_30:
   v7 = a2;
-  v16 = v35;
+  v16 = v33;
 LABEL_31:
-  v27 = (char *)v19 - (char *)v18;
-  if ( (unsigned __int64)v27 < 8 )
+  v26 = (char *)v19 - (char *)v18;
+  if ( (unsigned __int64)v26 < 8 )
   {
 LABEL_48:
     if ( v13 )
@@ -246,11 +243,11 @@ LABEL_48:
     }
     goto LABEL_44;
   }
-  v28 = v27 >> 3 << 12;
+  v27 = v26 >> 3 << 12;
   *PagesForMdl = 0LL;
   PagesForMdl[4] = 0LL;
-  *((_WORD *)PagesForMdl + 4) = 8 * ((v28 >> 12) + 6);
-  PagesForMdl[5] = (unsigned int)v28;
+  *((_WORD *)PagesForMdl + 4) = 8 * ((v27 >> 12) + 6);
+  PagesForMdl[5] = (unsigned int)v27;
   *((_WORD *)PagesForMdl + 5) = 2;
   _InterlockedAdd64((volatile signed __int64 *)(v11 + 23528), v16);
   *a5 = 1;
@@ -260,7 +257,7 @@ LABEL_33:
     MiReleaseNonPagedResources(v11, v13);
   }
 LABEL_2:
-  if ( (_BYTE)v41 )
+  if ( (_BYTE)v39 )
   {
     PsDereferencePartition(*(_QWORD *)(v11 + 256));
   }

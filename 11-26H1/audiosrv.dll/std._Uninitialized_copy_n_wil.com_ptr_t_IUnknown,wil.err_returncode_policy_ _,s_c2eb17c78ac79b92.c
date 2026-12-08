@@ -24,7 +24,7 @@ __int64 *__fastcall std::_Uninitialized_copy_n<wil::com_ptr_t<IUnknown,wil::err_
     do
     {
       wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-        v3,
+        (struct _GUID *)v3,
         *(__int64 *)((char *)v3 + v5));
       ++v3;
       --v4;

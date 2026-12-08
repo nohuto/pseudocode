@@ -8,7 +8,7 @@
  *     ZwFsControlFile
  */
 
-__int64 __fastcall PopSanityCheckHiberFile(void *a1, __int64 a2, _QWORD *a3, _QWORD *a4, _DWORD *a5)
+__int64 __fastcall PopSanityCheckHiberFile(void *a1, PFILE_OBJECT a2, _QWORD *a3, _QWORD *a4, _DWORD *a5)
 {
   NTSTATUS Status; // edx
   __int64 v9; // r10
@@ -22,7 +22,7 @@ __int64 __fastcall PopSanityCheckHiberFile(void *a1, __int64 a2, _QWORD *a3, _QW
   Status = ZwFsControlFile(a1, 0LL, 0LL, 0LL, &v14, 0x9003Bu, a3, 8u, &v13, 8u);
   if ( Status == STATUS_PENDING )
   {
-    KeWaitForSingleObject((PVOID)(a2 + 152), Executive, 0, 0, 0LL);
+    KeWaitForSingleObject(&a2->Event, Executive, 0, 0, 0LL);
     Status = v14.Status;
   }
   if ( Status >= 0 )

@@ -19,22 +19,22 @@ __int64 __fastcall CAutoDestItemsList::_AddItemToDestItemCollectionEx(
         struct IShellItem *a5)
 {
   __int64 v7[2]; // [rsp+30h] [rbp-28h] BYREF
-  struct IShellItem *v8; // [rsp+40h] [rbp-18h] BYREF
+  struct IShellItem v8; // [rsp+40h] [rbp-18h] BYREF
   struct IShellItem *v9; // [rsp+68h] [rbp+10h] BYREF
   float v10; // [rsp+78h] [rbp+20h] BYREF
 
   v10 = a4;
   v9 = a2;
   v7[0] = (__int64)a3;
-  v8 = a5;
+  v8.lpVtbl = (struct IShellItemVtbl *)a5;
   std::vector<ShellItemData>::_Emplace_one_at_back<IShellItem * &,IPropertyStore * &,float &,_FILETIME &>(
     (__int64 *)this + 2,
     (__int64 *)&v9,
     v7,
     (int *)&v10,
     (__int64 *)&v8);
-  v8 = v9;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v8);
+  v8.lpVtbl = (struct IShellItemVtbl *)v9;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
   std::_Tree<std::_Tset_traits<Microsoft::WRL::ComPtr<IShellItem>,ShellItemCompare,std::allocator<Microsoft::WRL::ComPtr<IShellItem>>,0>>::insert<0,0>(
     (__int64 *)this + 5,
     (__int64)v7,

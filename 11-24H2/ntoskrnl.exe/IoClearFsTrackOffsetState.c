@@ -12,7 +12,7 @@ NTSTATUS IoClearFsTrackOffsetState(PIRP Irp)
   int v1; // edx
   __int64 v2; // r9
 
-  if ( !IopIrpHasExtensionType((__int64)Irp, 5u) )
+  if ( !IopIrpHasExtensionType(Irp, 5u) )
   {
     return STATUS_NOT_FOUND;
   }

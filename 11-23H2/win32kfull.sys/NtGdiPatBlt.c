@@ -41,7 +41,7 @@ __int64 __fastcall NtGdiPatBlt(__int64 a1, LONG a2, LONG a3, int a4, int a5, int
   int v11; // edi
   int v12; // r8d
   int v13; // edx
-  int v14; // ecx
+  LONG v14; // ecx
   __int64 v15; // rcx
   struct SURFACE *v16; // rsi
   __int64 v17; // rdx

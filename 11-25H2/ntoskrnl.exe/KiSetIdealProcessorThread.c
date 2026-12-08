@@ -16,8 +16,8 @@ __int64 __fastcall KiSetIdealProcessorThread(struct _KTHREAD *a1, unsigned int a
   unsigned int v5; // edi
   char v9; // r12
   unsigned int UserIdealProcessor; // eax
-  _KAFFINITY_EX *UserAffinity; // rcx
-  __int64 v12; // rsi
+  struct _KAFFINITY_EX *UserAffinity; // rcx
+  struct _KPRCB *v12; // rsi
   __int64 v13; // r8
   __int64 v14; // r10
   unsigned __int64 v15; // rcx
@@ -46,7 +46,7 @@ __int64 __fastcall KiSetIdealProcessorThread(struct _KTHREAD *a1, unsigned int a
   {
     *a4 = UserIdealProcessor;
   }
-  v12 = *((_QWORD *)&KiProcessorBlock + a2);
+  v12 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + a2);
   if ( !KiCheckPrcbAffinityEx(UserAffinity, v12) )
   {
     return (unsigned int)-1073741823;
@@ -54,21 +54,21 @@ __int64 __fastcall KiSetIdealProcessorThread(struct _KTHREAD *a1, unsigned int a
   if ( (*(_DWORD *)(v13 + v14) & 8) != 0 && !a3 )
   {
     a1->UserIdealProcessor = a2;
-    a1->UserAffinityPrimaryGroup = *(unsigned __int8 *)(v12 + 208);
+    a1->UserAffinityPrimaryGroup = v12->Group;
 LABEL_11:
     KiQueueTebUpdateApc((__int64)a1, a5);
     return v5;
   }
-  KiAcquireThreadStateLockForWrite((__int64)a1, &v18, &v17, &v20, (volatile signed __int64 **)&v19);
+  KiAcquireThreadStateLockForWrite(a1, &v18, &v17, &v20, (volatile signed __int64 **)&v19);
   a1->IdealProcessor = a2;
-  a1->AffinityPrimaryGroup = *(unsigned __int8 *)(v12 + 208);
+  a1->AffinityPrimaryGroup = v12->Group;
   if ( !a3 )
   {
     a1->UserIdealProcessor = a2;
     v9 = 1;
-    a1->UserAffinityPrimaryGroup = *(unsigned __int8 *)(v12 + 208);
+    a1->UserAffinityPrimaryGroup = v12->Group;
   }
-  KiUpdateSharedReadyQueueAffinityThread(v12, (__int64)a1);
+  KiUpdateSharedReadyQueueAffinityThread((__int64)v12, a1);
   KiReleaseThreadStateLock(v15, v18, &v17, (__int64)v20, (volatile signed __int64 **)&v19);
   if ( v9 )
   {

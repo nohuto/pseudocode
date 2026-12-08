@@ -46,8 +46,9 @@ void __fastcall RcFrameConsolidation(
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h]
 
   BaseAddress = (PVOID)(*(__int64 (**)(void))(a1 + 32))();
-  if ( (*((_QWORD *)&xmmword_1801EF4F0 + 1) & 0x1000000000000000LL) != 0
-    || (RtlGuardCheckExceptionHandler(BaseAddress, 0, 0LL), (*((_QWORD *)&xmmword_1801EF4F0 + 1) & 0x1000LL) != 0) )
+  if ( (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] & 0x1000000000000000LL) != 0
+    || (RtlGuardCheckExceptionHandler(BaseAddress, 0, 0LL),
+        (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] & 0x1000) != 0) )
   {
     RtlpGuardSynchronizeRestorePc((__int64)&BaseAddress);
   }

@@ -34,8 +34,7 @@ __int64 __fastcall ExUninitializeDeviceAts(__int64 a1)
     v4 = 0LL;
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
-    if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+    if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
     {
       _BitScanForward(&v6, AbEntrySummary);
       v15 = v6;
@@ -54,7 +53,7 @@ __int64 __fastcall ExUninitializeDeviceAts(__int64 a1)
         while ( v10 != v9 );
         if ( (v9 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -72,7 +71,7 @@ __int64 __fastcall ExUninitializeDeviceAts(__int64 a1)
     }
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(&ExpAtsSvmDeviceListLock, v4, &ExpAtsSvmDeviceListLock);
+      ExfAcquirePushLockExclusiveEx(&ExpAtsSvmDeviceListLock, (__int64 *)v4, (__int64)&ExpAtsSvmDeviceListLock);
     }
     if ( v4 )
     {
@@ -91,7 +90,7 @@ __int64 __fastcall ExUninitializeDeviceAts(__int64 a1)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpAtsSvmDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpAtsSvmDeviceListLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpAtsSvmDeviceListLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpAtsSvmDeviceListLock);
   }

@@ -27,7 +27,7 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int128 *a1, unsigned __int64 a2, unsigned 
   BOOL v9; // ebx
   int v10; // r12d
   unsigned __int64 v11; // r10
-  __int64 i; // rcx
+  unsigned __int64 i; // rcx
   __int64 v13; // rax
   __int128 v14; // xmm0
   _OWORD *v15; // rax
@@ -46,8 +46,8 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int128 *a1, unsigned __int64 a2, unsigned 
   ULONG_PTR v29; // [rsp+28h] [rbp-99h]
   _OWORD *v30; // [rsp+38h] [rbp-89h] BYREF
   int v31; // [rsp+40h] [rbp-81h]
-  __int64 v32; // [rsp+48h] [rbp-79h] BYREF
-  __int64 v33; // [rsp+50h] [rbp-71h] BYREF
+  unsigned __int64 v32; // [rsp+48h] [rbp-79h] BYREF
+  unsigned __int64 v33; // [rsp+50h] [rbp-71h] BYREF
   __int64 v34; // [rsp+58h] [rbp-69h] BYREF
   __int128 v35; // [rsp+68h] [rbp-59h] BYREF
   unsigned int v36[3]; // [rsp+78h] [rbp-49h] BYREF
@@ -110,7 +110,7 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int128 *a1, unsigned __int64 a2, unsigned 
     }
     v38 = *((_QWORD *)&v39 + 1);
     v32 = i - (((_DWORD)i - 1) & 0xFFFFF) + 0xFFFFF;
-    v15 = (_OWORD *)RtlpHpVaMgrCtxAlloc((__int64)&unk_140E687D8, (unsigned __int64 *)&v32, v11, v36);
+    v15 = (_OWORD *)RtlpHpVaMgrCtxAlloc((__int64)dword_140E687D8, &v32, v11, v36);
     if ( !v15 )
     {
       goto LABEL_27;
@@ -120,7 +120,7 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int128 *a1, unsigned __int64 a2, unsigned 
     v30 = v15;
     v42 = 0LL;
     v43 = 0LL;
-    RtlpHpVaMgrCtxQuery((__int64)&unk_140E687D8, (__int64)v15, (__int64)&v42);
+    RtlpHpVaMgrCtxQuery((__int64)dword_140E687D8, (__int64)v15, (__int64)&v42);
     *(_QWORD *)v43 = a1;
     *(_QWORD *)&v39 = (a3 + 4095) >> 12;
     v16 = (_QWORD)v39 << 12;
@@ -162,7 +162,7 @@ LABEL_27:
     }
     v9 = 0;
     v35 = *a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v30, (unsigned __int64 *)&v33, 0x8000, &v35);
+    RtlpHpFreeVA((unsigned __int64 *)&v30, &v33, 0x8000, &v35);
     v4 = 0LL;
     v30 = 0LL;
     v10 = 0;
@@ -245,7 +245,7 @@ LABEL_28:
   if ( v4 )
   {
     v35 = *a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v30, (unsigned __int64 *)&v33, 0x8000, &v35);
+    RtlpHpFreeVA((unsigned __int64 *)&v30, &v33, 0x8000, &v35);
   }
   return v7;
 }

@@ -9,7 +9,7 @@
  *     ApiSetResolveToHost_V7
  */
 
-__int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64 a3, char *a4, __int64 a5)
+__int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64 a3, char *a4, UNICODE_STRING *a5)
 {
   _DWORD *v7; // rbx
   char v9; // di
@@ -25,18 +25,18 @@ __int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64
   v7 = (_DWORD *)a1;
   if ( *(_BYTE *)a1 == 7 )
   {
-    return ApiSetResolveToHost_V7(a1, a2, a3, a4, (_OWORD *)a5);
+    return ApiSetResolveToHost_V7(a1, a2, a3, a4, a5);
   }
   if ( *(_DWORD *)a1 == 6 && (*(_DWORD *)(a1 + 8) & 4) != 0 )
   {
     a1 += 28LL;
     if ( *(_BYTE *)a1 == 7 )
     {
-      return ApiSetResolveToHost_V7(a1, a2, a3, a4, (_OWORD *)a5);
+      return ApiSetResolveToHost_V7(a1, a2, a3, a4, a5);
     }
   }
   v9 = 0;
-  *(_OWORD *)a5 = 0LL;
+  *a5 = 0LL;
   v10 = *a2;
   if ( (unsigned int)v10 >= 8 )
   {
@@ -67,9 +67,9 @@ __int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64
             v17 = ApiSetpSearchForApiSetHost(v16, *(const WCHAR **)(a3 + 8), *(_WORD *)a3 >> 1, (__int64)v7);
 LABEL_19:
             v9 = 1;
-            *(_QWORD *)(a5 + 8) = (char *)v7 + *(unsigned int *)(v17 + 12);
-            *(_WORD *)(a5 + 2) = *(_WORD *)(v17 + 16);
-            *(_WORD *)a5 = *(_WORD *)(v17 + 16);
+            a5->Buffer = (wchar_t *)((char *)v7 + *(unsigned int *)(v17 + 12));
+            a5->MaximumLength = *(_WORD *)(v17 + 16);
+            a5->Length = *(_WORD *)(v17 + 16);
             goto LABEL_20;
           }
           if ( *(_DWORD *)(v16 + 20) )

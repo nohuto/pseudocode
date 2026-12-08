@@ -53,7 +53,7 @@ void __fastcall pConvertDfbSurfaceToDibNKAPC(__int64 a1, void *a2, void *a3)
     v9 = *(unsigned int *)(v20 + 116);
     if ( (v9 & 0x20) != 0 )
     {
-      SessionState = W32GetSessionState(v9, v20);
+      SessionState = W32GetSessionState(v9);
       ++*(_DWORD *)(*(_QWORD *)(SessionState + 96) + 4748LL);
       *(_DWORD *)(v20 + 116) &= ~0x20u;
       v8 = v20;

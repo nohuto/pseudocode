@@ -23,12 +23,12 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
 {
   _QWORD *v2; // rax
   HMODULE *v3; // rax
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   HMODULE *v5; // rax
-  __int64 v6; // [rsp+28h] [rbp-38h] BYREF
+  struct IUnknown v6; // [rsp+28h] [rbp-38h] BYREF
   __int64 v7; // [rsp+30h] [rbp-30h] BYREF
   __int64 v8[2]; // [rsp+38h] [rbp-28h] BYREF
-  __int64 (__fastcall *v9)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *); // [rsp+48h] [rbp-18h] BYREF
+  const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall *v9)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *); // [rsp+48h] [rbp-18h] BYREF
   __int64 (__fastcall ***v10)(_QWORD, void *, __int64 *); // [rsp+50h] [rbp-10h] BYREF
 
   v8[1] = (__int64)&qword_180947FC8;
@@ -57,7 +57,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
     winrt::impl::as<winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v6,
       (__int64 (__fastcall ***)(_QWORD, __int64 *, _QWORD **))*v2);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, &v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
     if ( v7 )
     {
@@ -70,8 +70,8 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   }
   v3 = (HMODULE *)WinUICohabitationFunctions::Instance();
   WinUICohabitationFunctions::WinAppSDKCohabitation_RegisterWASDKThreadWrapper(v3);
-  v4 = (__int64 *)winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider::XamlControlsXamlMetaDataProvider((winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider *)v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, v4);
+  v4 = (struct IUnknown *)winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider::XamlControlsXamlMetaDataProvider((winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider *)v8);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 7, v4);
   if ( v8[0] )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v8);

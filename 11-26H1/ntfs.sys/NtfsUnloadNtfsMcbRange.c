@@ -26,7 +26,7 @@
 
 int __fastcall NtfsUnloadNtfsMcbRange(_QWORD *a1, __int64 a2, __int64 a3, unsigned __int8 a4, char a5)
 {
-  __int64 v8; // rax
+  _QWORD *v8; // rax
   char v9; // cl
   __int64 v10; // r13
   unsigned int v11; // ecx
@@ -53,21 +53,21 @@ int __fastcall NtfsUnloadNtfsMcbRange(_QWORD *a1, __int64 a2, __int64 a3, unsign
   {
     McTemplateU0ppiiq_EtwWriteTransfer((__int64)a1, a2, *a1, a1, a2, a3, a4);
   }
-  v8 = (__int64)(a1 + 4);
+  v8 = a1 + 4;
   v9 = a5;
   if ( !a5 )
   {
     ExAcquireAutoExpandPushLockExclusive((__int64)(a1 + 4), 0LL);
-    v8 = (__int64)(a1 + 4);
+    v8 = a1 + 4;
     v9 = 0;
   }
   if ( a2 < 0 || a3 < a2 )
   {
     if ( !v9 )
     {
-      LODWORD(v8) = ExReleaseAutoExpandPushLockExclusive(v8, 0LL);
+      LODWORD(v8) = ExReleaseAutoExpandPushLockExclusive((__int64)v8, 0LL);
     }
-    return v8;
+    return (int)v8;
   }
   if ( (*(_DWORD *)(*a1 + 512LL) & 0x400000) != 0 )
   {
@@ -195,5 +195,5 @@ LABEL_46:
   {
     LODWORD(v8) = McTemplateU0p_EtwWriteTransfer(v28, &mcbsup_c1883, (__int64)a1);
   }
-  return v8;
+  return (int)v8;
 }

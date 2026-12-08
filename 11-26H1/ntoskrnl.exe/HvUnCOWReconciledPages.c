@@ -10,8 +10,8 @@
 
 void __fastcall HvUnCOWReconciledPages(__int64 a1)
 {
-  unsigned int *v2; // rsi
-  unsigned int v3; // ecx
+  RTL_BITMAP *v2; // rsi
+  unsigned int SizeOfBitMap; // ecx
   __int64 v4; // r8
   __int64 v5; // r10
   int v6; // edx
@@ -46,39 +46,39 @@ void __fastcall HvUnCOWReconciledPages(__int64 a1)
 
   if ( (*(_DWORD *)(a1 + 160) & 0x20000) != 0 )
   {
-    v2 = (unsigned int *)(a1 + 1744);
+    v2 = (RTL_BITMAP *)(a1 + 1744);
     if ( *(struct _KTHREAD **)(a1 + 4200) == KeGetCurrentThread() )
     {
-      RtlMergeBitMaps(a1 + 1744, (unsigned int *)(a1 + 1688));
+      RtlMergeBitMaps((RTL_BITMAP *)(a1 + 1744), (unsigned int *)(a1 + 1688));
     }
-    v3 = *v2;
+    SizeOfBitMap = v2->SizeOfBitMap;
     v4 = 0LL;
-    while ( v3 )
+    while ( SizeOfBitMap )
     {
       v5 = *(_QWORD *)(a1 + 1752);
       v6 = *(_DWORD *)(v5 + 4 * v4);
-      if ( v3 < 0x20 )
+      if ( SizeOfBitMap < 0x20 )
       {
-        v7 = ((1 << v3) - 1) ^ v6;
-        v3 = 0;
+        v7 = ((1 << SizeOfBitMap) - 1) ^ v6;
+        SizeOfBitMap = 0;
       }
       else
       {
-        v3 -= 32;
+        SizeOfBitMap -= 32;
         v7 = ~v6;
       }
       *(_DWORD *)(v5 + 4 * v4) = v7;
       v4 = (unsigned int)(v4 + 1);
     }
-    RtlMergeBitMaps((__int64)v2, (unsigned int *)(a1 + 88));
-    RtlMergeBitMaps((__int64)v2, (unsigned int *)(a1 + 112));
+    RtlMergeBitMaps(v2, (unsigned int *)(a1 + 88));
+    RtlMergeBitMaps(v2, (unsigned int *)(a1 + 112));
     v8 = *(struct _KTHREAD **)(a1 + 4200);
     if ( v8 && v8 != KeGetCurrentThread() )
     {
-      RtlMergeBitMaps((__int64)v2, (unsigned int *)(a1 + 1688));
+      RtlMergeBitMaps(v2, (unsigned int *)(a1 + 1688));
     }
-    v9 = *v2;
-    if ( *v2 )
+    v9 = v2->SizeOfBitMap;
+    if ( v2->SizeOfBitMap )
     {
       v10 = *(int **)(a1 + 1752);
       v11 = v10;
@@ -143,14 +143,14 @@ LABEL_49:
         }
       }
 LABEL_25:
-      v23 = *v2;
-      if ( *v2 <= v20 )
+      v23 = v2->SizeOfBitMap;
+      if ( v2->SizeOfBitMap <= v20 )
       {
         return;
       }
       v24 = *(_QWORD *)(a1 + 1752);
       v18 = 0;
-      v19 = *v2;
+      v19 = v2->SizeOfBitMap;
       v25 = v24 + 4 * ((unsigned __int64)(v23 - 1) >> 5);
       v26 = (int *)(v24 + 4 * ((unsigned __int64)v20 >> 5));
       for ( j = *v26 | ((1 << (v20 & 0x1F)) - 1); ; j = *v26 )
@@ -185,7 +185,7 @@ LABEL_25:
         LODWORD(k) = 32;
         v26 = v31;
 LABEL_36:
-        v32 = *v2;
+        v32 = v2->SizeOfBitMap;
         v33 = 32 * (((__int64)v26 - v24) >> 2) + k;
         if ( v33 <= v23 )
         {

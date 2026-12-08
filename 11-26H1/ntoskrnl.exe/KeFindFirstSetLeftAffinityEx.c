@@ -8,19 +8,19 @@
  *     <none>
  */
 
-__int64 __fastcall KeFindFirstSetLeftAffinityEx(__int16 *a1)
+__int64 __fastcall KeFindFirstSetLeftAffinityEx(struct _KAFFINITY_EX *a1)
 {
-  __int16 v1; // dx
+  signed __int16 Count; // dx
   unsigned __int64 v3; // rcx
 
-  v1 = *a1;
-  while ( --v1 >= 0 )
+  Count = a1->Count;
+  while ( --Count >= 0 )
   {
-    v3 = *(_QWORD *)&a1[4 * v1 + 4];
+    v3 = a1->Bitmap[Count];
     if ( v3 )
     {
       _BitScanReverse64(&v3, v3);
-      return *((unsigned int *)qword_140F27D28 + (unsigned int)((v1 << 6) + v3));
+      return *((unsigned int *)qword_140F27D28 + (unsigned int)((Count << 6) + v3));
     }
   }
   return 0xFFFFFFFFLL;

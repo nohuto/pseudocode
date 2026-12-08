@@ -15,7 +15,7 @@ void __fastcall CCopyMoveToMenu::~CCopyMoveToMenu(CCopyMoveToMenu *this)
   *((_QWORD *)this + 2) = &CCopyMoveToMenu::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 4) = &CCopyMoveToMenu::`vftable'{for `IFolderFilter'};
   Pidl_Set((volatile __int64 *)this + 6, 0LL);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 7);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 7);
   *((_QWORD *)this + 2) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
 }

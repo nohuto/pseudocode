@@ -30,7 +30,7 @@ void __stdcall MmProbeAndLockProcessPages(
     v5 = 1;
     KiStackAttachProcess(Process, 0, (__int64)v8);
   }
-  v6 = MiProbeAndLockPages((__int64)MemoryDescriptorList, &v7);
+  v6 = MiProbeAndLockPages(MemoryDescriptorList, &v7);
   if ( v5 )
   {
     KiUnstackDetachProcess((__int64)v8, 0);

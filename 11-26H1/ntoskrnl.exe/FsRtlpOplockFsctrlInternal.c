@@ -39,7 +39,7 @@ __int64 __fastcall FsRtlpOplockFsctrlInternal(__int64 **Oplock, PIRP Irp, unsign
   int v13; // eax
   unsigned int v15; // ebx
   ULONG Options; // eax
-  PFAST_MUTEX *v18; // rsi
+  __int64 *v18; // rsi
   int v19; // r9d
   PVOID Pool2; // rax
   int v21; // eax
@@ -74,15 +74,7 @@ LABEL_100:
         && (Irp->Flags & 0x40) == 0
         && !_bittest((const signed __int32 *)&CurrentStackLocation->FileObject->Flags, 0xEu) )
       {
-        return (unsigned int)FsRtlpRequestExclusiveOplock(
-                               Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               1u,
-                               v5,
-                               v10 | 0x40u,
-                               0,
-                               a5);
+        return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, CurrentStackLocation, Irp, 1u, v5, v10 | 0x40u, 0, a5);
       }
       goto LABEL_36;
     }
@@ -93,17 +85,7 @@ LABEL_100:
         && (Irp->Flags & 0x40) == 0
         && !_bittest((const signed __int32 *)&CurrentStackLocation->FileObject->Flags, 0xEu) )
       {
-        return (unsigned int)FsRtlpRequestShareableOplock(
-                               Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               16,
-                               0LL,
-                               1,
-                               0,
-                               0,
-                               a5,
-                               v5);
+        return (unsigned int)FsRtlpRequestShareableOplock(Oplock, CurrentStackLocation, Irp, 16, 0LL, 1, 0, 0, a5, v5);
       }
       v15 = -1073741598;
       Irp->IoStatus.Status = STATUS_OPLOCK_NOT_GRANTED;
@@ -123,7 +105,7 @@ LABEL_38:
         {
           return (unsigned int)FsRtlpOpBatchBreakClosePending(
                                  (__int64)*Oplock,
-                                 (__int64)Irp->Tail.Overlay.CurrentStackLocation,
+                                 Irp->Tail.Overlay.CurrentStackLocation,
                                  Irp);
         }
         if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 589844 )
@@ -159,8 +141,8 @@ LABEL_17:
                         {
                           return (unsigned int)FsRtlpRequestExclusiveOplock(
                                                  Oplock,
-                                                 (__int64)CurrentStackLocation,
-                                                 (__int64)Irp,
+                                                 CurrentStackLocation,
+                                                 Irp,
                                                  v33,
                                                  v34,
                                                  ((*(_DWORD *)(&MasterIrp->Size + 1) & 1) << 12) | ((*(_DWORD *)(&MasterIrp->Size + 1) & 4) != 0
@@ -204,8 +186,8 @@ LABEL_37:
                       }
                       v15 = FsRtlpRequestShareableOplock(
                               Oplock,
-                              (__int64)CurrentStackLocation,
-                              (__int64)Irp,
+                              CurrentStackLocation,
+                              Irp,
                               ((v19 & 1) << 12) | ((v19 & 4) != 0 ? 0x4000 : 0) | ((v19 & 2) != 0 ? 0x2000 : 0),
                               (_QWORD **)((unsigned __int64)&P & -(__int64)(Pool2 != 0LL)),
                               1,
@@ -278,7 +260,7 @@ LABEL_37:
                       v15 = FsRtlpAcknowledgeOplockBreakByCacheFlags(
                               *Oplock,
                               (__int64 *)CurrentStackLocation,
-                              (__int64)Irp,
+                              Irp,
                               ((v29 & 1) << 12) | ((v29 & 4) != 0 ? 0x4000 : 0) | ((v29 & 2) != 0 ? 0x2000 : 0),
                               (_QWORD **)((unsigned __int64)&P & -(__int64)(v30 != 0LL)),
                               (char)MasterIrp->MdlAddress,
@@ -320,12 +302,7 @@ LABEL_88:
         }
         v28 = 0;
       }
-      return (unsigned int)FsRtlpAcknowledgeOplockBreak(
-                             (__int64)*Oplock,
-                             (__int64)CurrentStackLocation,
-                             (__int64)Irp,
-                             v28,
-                             a5);
+      return (unsigned int)FsRtlpAcknowledgeOplockBreak((__int64)*Oplock, CurrentStackLocation, Irp, v28, a5);
     }
 LABEL_75:
     v10 *= 2;
@@ -343,7 +320,7 @@ LABEL_75:
     v15 = FsRtlpAttachOplockKey(Irp);
     if ( !v15 )
     {
-      return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, (__int64)CurrentStackLocation, 0LL, 1u, 0, 200, 0, a5);
+      return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, CurrentStackLocation, 0LL, 1u, 0, 200, 0, a5);
     }
   }
   else
@@ -354,36 +331,26 @@ LABEL_75:
       v15 = FsRtlpAttachOplockKey(Irp);
       if ( !v15 )
       {
-        v18 = (PFAST_MUTEX *)*Oplock;
+        v18 = *Oplock;
         if ( !*Oplock )
         {
-          v18 = (PFAST_MUTEX *)FsRtlpAllocateOplock();
-          *Oplock = (__int64 *)v18;
+          v18 = FsRtlpAllocateOplock();
+          *Oplock = v18;
         }
         v31[0] = v18;
-        ExAcquireFastMutexUnsafe(v18[19]);
+        ExAcquireFastMutexUnsafe((PFAST_MUTEX)v18[19]);
         v15 = FsRtlCheckOplockEx((POPLOCK)Oplock, Irp, 0x30000000u, 0LL, 0LL, 0LL);
         if ( !v15 )
         {
           P = ExAllocatePool2(POOL_FLAG_RAISE_ON_FAILURE|POOL_FLAG_PAGED, 0x60uLL, 'orSF');
-          v15 = FsRtlpRequestShareableOplock(
-                  Oplock,
-                  (__int64)CurrentStackLocation,
-                  0LL,
-                  0x10000,
-                  (_QWORD **)&P,
-                  0,
-                  0,
-                  0,
-                  a5,
-                  v5);
+          v15 = FsRtlpRequestShareableOplock(Oplock, CurrentStackLocation, 0LL, 0x10000, (_QWORD **)&P, 0, 0, 0, a5, v5);
         }
         if ( P )
         {
           FsRtlpClearOwner((__int64)v18, (__int64)P);
           ExFreePoolWithTag(P, 0);
         }
-        ExReleaseFastMutexUnsafe(v18[19]);
+        ExReleaseFastMutexUnsafe((PFAST_MUTEX)v18[19]);
       }
     }
   }

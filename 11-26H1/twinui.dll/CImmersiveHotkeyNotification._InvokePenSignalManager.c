@@ -25,7 +25,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_InvokePenSignalManager(__int64
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v12);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v12);
   v5 = IUnknown_QueryService(
          *v4,
          &GUID_2fe3e8a9_4505_46e5_8f1e_14dbf97f6e0d,

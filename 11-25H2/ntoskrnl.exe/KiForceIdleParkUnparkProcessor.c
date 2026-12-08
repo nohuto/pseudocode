@@ -20,7 +20,7 @@ void __fastcall KiForceIdleParkUnparkProcessor(struct _KPRCB *a1, char a2)
 
   if ( a2 )
   {
-    KiRcuCheckQuiescent((__int64)a1);
+    KiRcuCheckQuiescent(a1);
     if ( a1->PowerState.Parked )
     {
       if ( !a1->PowerState.SoftParked )
@@ -33,7 +33,7 @@ void __fastcall KiForceIdleParkUnparkProcessor(struct _KPRCB *a1, char a2)
     {
       v3 = &KiForceIdleUnparkRestoreMask;
     }
-    KeInterlockedSetProcessorAffinityEx((__int64)v3, a1->Number);
+    KeInterlockedSetProcessorAffinityEx(v3, a1->Number);
     KeTransitionProcessorParkState(a1, 1);
 LABEL_7:
     v5 = 0;
@@ -54,7 +54,7 @@ LABEL_19:
   Number = a1->Number;
   if ( a1->PowerState.SoftParked )
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&KiForceIdleSoftParkRestoreMask, Number);
+    KeInterlockedClearProcessorAffinityEx(&KiForceIdleSoftParkRestoreMask, Number);
     KeTransitionProcessorParkState(a1, 2);
     v6 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
@@ -71,6 +71,6 @@ LABEL_19:
     }
     goto LABEL_19;
   }
-  KeInterlockedClearProcessorAffinityEx((__int64)&KiForceIdleUnparkRestoreMask, Number);
+  KeInterlockedClearProcessorAffinityEx(&KiForceIdleUnparkRestoreMask, Number);
   KeTransitionProcessorParkState(a1, 0);
 }

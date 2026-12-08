@@ -20,7 +20,7 @@ __int16 __fastcall StorLogMFNDSetOperationInfo(__int64 a1, char a2, char a3, cha
   __int64 v16; // r8
   const wchar_t *v17; // r10
   __int64 v18; // rdx
-  __int128 v19; // [rsp+70h] [rbp-48h] BYREF
+  UNICODE_STRING v19; // [rsp+70h] [rbp-48h] BYREF
   __int128 v20; // [rsp+80h] [rbp-38h] BYREF
 
   if ( StorEtwLoggingEnabled )
@@ -30,7 +30,7 @@ __int16 __fastcall StorLogMFNDSetOperationInfo(__int64 a1, char a2, char a3, cha
     v12 = *(_QWORD *)(a1 + 16);
     v20 = v10;
     v19 = 0LL;
-    result = RaidDriverGetName(v12, (__int64)&v19);
+    result = RaidDriverGetName(v12, &v19);
     if ( (byte_1C0093A07 & 0x20) != 0 )
     {
       v15 = (const wchar_t *)&unk_1C0082788;
@@ -54,7 +54,7 @@ __int16 __fastcall StorLogMFNDSetOperationInfo(__int64 a1, char a2, char a3, cha
                v16,
                *(_DWORD *)(a1 + 56),
                (__int64)&v20,
-               *((const wchar_t **)&v19 + 1),
+               v19.Buffer,
                v15,
                v17,
                a2,

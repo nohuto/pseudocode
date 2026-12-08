@@ -51,14 +51,14 @@ void *__fastcall KeSynchronizeAddressPolicy(__int64 a1)
     CurrentPrcb = KeGetCurrentPrcb();
     v14[0] = 2097153;
     memset(&v14[1], 0, 0x104uLL);
-    KiCopyAffinityEx((__int64)v14, 0x20u, (unsigned __int16 *)(a1 + 368));
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v14, 0x20u, (unsigned __int16 *)(a1 + 368));
     KeRemoveProcessorAffinityEx((unsigned __int16 *)v14, CurrentPrcb->Number);
     v5 = KeCountSetBitsAffinityEx((unsigned __int16 *)v14);
     KiSynchronizeAddressPolicyTarget();
     if ( v5 )
     {
       KiIpiSendPacket(0, (unsigned __int16 *)v14, (__int64)KiSynchronizeAddressPolicyTarget, 1LL, 0LL, 0LL);
-      KiIpiStallOnPacketTargetsPrcb(v8, (__int64)CurrentPrcb);
+      KiIpiStallOnPacketTargetsPrcb(v8, CurrentPrcb);
     }
     if ( (_DWORD)KiIrqlFlags )
     {

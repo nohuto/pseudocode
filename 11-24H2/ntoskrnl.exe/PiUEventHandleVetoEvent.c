@@ -20,9 +20,9 @@
  *     RtlStringCchCopyNW
  */
 
-__int64 __fastcall PiUEventHandleVetoEvent(__int64 a1, __int64 *a2, int a3, __int64 a4, __int64 a5)
+__int64 __fastcall PiUEventHandleVetoEvent(PFILE_OBJECT a1, __int64 *a2, int a3, __int64 a4, IO_STATUS_BLOCK *a5)
 {
-  __int64 v5; // r14
+  char *FsContext2; // r14
   int AllocatedFullProcessImageName; // esi
   PEPROCESS v7; // r12
   UNICODE_STRING *v8; // rdi
@@ -42,7 +42,7 @@ __int64 __fastcall PiUEventHandleVetoEvent(__int64 a1, __int64 *a2, int a3, __in
   UNICODE_STRING v22; // [rsp+38h] [rbp-18h] BYREF
   PEPROCESS Process; // [rsp+80h] [rbp+30h] BYREF
 
-  v5 = *(_QWORD *)(a1 + 32);
+  FsContext2 = (char *)a1->FsContext2;
   Process = 0LL;
   P = 0LL;
   AllocatedFullProcessImageName = 0;
@@ -50,7 +50,7 @@ __int64 __fastcall PiUEventHandleVetoEvent(__int64 a1, __int64 *a2, int a3, __in
   v8 = 0LL;
   v9 = 0;
   v22 = 0LL;
-  if ( !v5 || !a2 || a3 != 8 )
+  if ( !FsContext2 || !a2 || a3 != 8 )
   {
     AllocatedFullProcessImageName = -1073741811;
 LABEL_13:
@@ -61,14 +61,14 @@ LABEL_13:
     goto LABEL_8;
   }
   v10 = *a2;
-  v11 = *(_FAST_MUTEX **)(v5 + 16);
+  v11 = (_FAST_MUTEX *)*((_QWORD *)FsContext2 + 2);
   *(_QWORD *)&DestinationString.Length = *a2;
   ExAcquireFastMutex(v11);
-  v12 = *(__int64 **)(v5 + 96);
-  if ( v12 == (__int64 *)(v5 + 96) )
+  v12 = (__int64 *)*((_QWORD *)FsContext2 + 12);
+  if ( v12 == (__int64 *)(FsContext2 + 96) )
   {
     AllocatedFullProcessImageName = -1073741811;
-    KeReleaseGuardedMutex(*(PKGUARDED_MUTEX *)(v5 + 16));
+    KeReleaseGuardedMutex(*((PKGUARDED_MUTEX *)FsContext2 + 2));
     goto LABEL_10;
   }
   if ( *(_BYTE *)(v12[3] + 77) )
@@ -86,7 +86,7 @@ LABEL_13:
           if ( (_BYTE)v10 )
           {
             *v15 = *(_DWORD *)(&DestinationString.MaximumLength + 1);
-            v17 = PsLookupProcessByProcessId(*(HANDLE *)(v5 + 48), &Process);
+            v17 = PsLookupProcessByProcessId(*((HANDLE *)FsContext2 + 6), &Process);
             v7 = Process;
             if ( v17 < 0
               || (AllocatedFullProcessImageName = PsGetAllocatedFullProcessImageName((__int64)Process, &P),
@@ -137,8 +137,8 @@ LABEL_13:
     }
     KeReleaseGuardedMutex(&PiUEventUsermodeEventQueueLock);
   }
-  PiUEventDequeuePendingEventWorker(v5, v12, 1, 0);
-  KeReleaseGuardedMutex(*(PKGUARDED_MUTEX *)(v5 + 16));
+  PiUEventDequeuePendingEventWorker((__int64)FsContext2, v12, 1, 0);
+  KeReleaseGuardedMutex(*((PKGUARDED_MUTEX *)FsContext2 + 2));
   if ( !v9 )
   {
     goto LABEL_13;
@@ -151,6 +151,6 @@ LABEL_8:
   }
 LABEL_10:
   result = (unsigned int)AllocatedFullProcessImageName;
-  *(_QWORD *)(a5 + 8) = 0LL;
+  a5->Information = 0LL;
   return result;
 }

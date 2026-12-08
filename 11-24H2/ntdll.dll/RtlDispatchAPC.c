@@ -29,7 +29,7 @@ void RtlDispatchAPC(PAPCFUNC ApcRoutine, PVOID Parameter, HANDLE ActxContext)
   }
   else
   {
-    RtlActivateActivationContextUnsafeFast((__int64)v6, (__int64)ActxContext);
+    RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v6, (__int64)ActxContext);
     ((void (__fastcall *)(PVOID))ApcRoutine)(Parameter);
     RtlDeactivateActivationContextUnsafeFast((__int64)v6);
     RtlReleaseActivationContext((PACTIVATION_CONTEXT)ActxContext);

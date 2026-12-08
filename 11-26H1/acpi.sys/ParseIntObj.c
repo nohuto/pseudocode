@@ -14,17 +14,17 @@
 
 __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
 {
-  _DWORD *v4; // rax
+  char *v4; // rax
   unsigned int v8; // edi
-  int v9; // edx
+  __int64 v9; // rdx
   bool v10; // zf
   bool v12; // al
   __int64 v13; // rcx
 
-  v4 = *a2;
+  v4 = (char *)*a2;
   v8 = 0;
   v9 = *(unsigned __int8 *)*a2;
-  *a2 = (char *)v4 + 1;
+  *a2 = v4 + 1;
   *(_WORD *)(a3 + 2) = 1;
   *(_QWORD *)(a3 + 16) = 0LL;
   if ( (_BYTE)v9 == 10 )
@@ -77,14 +77,14 @@ LABEL_3:
   {
     if ( (gDebugger & 0xD0) != 0 )
     {
-      ConPrintf("Zero");
+      ConPrintf("Zero", v9, 1LL, a4);
       return 0LL;
     }
     return v8;
   }
-  if ( v9 != 1 )
+  if ( (_DWORD)v9 != 1 )
   {
-    if ( v9 == 11 )
+    if ( (_DWORD)v9 == 11 )
     {
       *(_WORD *)(a3 + 16) = *(_WORD *)*a2;
       *a2 = (char *)*a2 + 2;
@@ -108,6 +108,6 @@ LABEL_20:
   {
     return v8;
   }
-  ConPrintf("One");
+  ConPrintf("One", v9, 1LL, a4);
   return 0LL;
 }

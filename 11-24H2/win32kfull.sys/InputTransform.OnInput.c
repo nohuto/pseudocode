@@ -58,7 +58,7 @@ __int64 __fastcall InputTransform::OnInput(InputTransform *this, struct tagWND *
 
   v38 = a2;
   v3 = this;
-  if ( ((unsigned __int8)IsInputThread()
+  if ( ((unsigned __int8)IsInputThread(this, a2)
      || (v15 = PtiCurrent(v5, v4), v15 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v16) + 20000)))
     && (v6 = (__int64 *)((char *)v3 + 272), (v7 = *((_QWORD *)v3 + 34)) != 0)
     && (v8 = *(_QWORD *)(v7 + 96)) != 0

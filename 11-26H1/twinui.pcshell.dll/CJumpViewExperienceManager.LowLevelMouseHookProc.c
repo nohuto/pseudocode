@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=2
 LRESULT __fastcall CJumpViewExperienceManager::LowLevelMouseHookProc(int code, WPARAM wParam, LPARAM lParam)
 {
-  __int64 v7; // [rsp+20h] [rbp-50h] BYREF
+  struct IUnknown v7; // [rsp+20h] [rbp-50h] BYREF
   tagPOINT Point; // [rsp+28h] [rbp-48h] BYREF
   struct IUnknown v9; // [rsp+30h] [rbp-40h] BYREF
   __int64 v10; // [rsp+38h] [rbp-38h] BYREF
@@ -42,7 +42,7 @@ LRESULT __fastcall CJumpViewExperienceManager::LowLevelMouseHookProc(int code, W
   }
   if ( *(&g_hoverState + 1) )
   {
-    LODWORD(v7) = 18;
+    LODWORD(v7.lpVtbl) = 18;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
       (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v10,
       (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);

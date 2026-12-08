@@ -64,8 +64,8 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
         char a5)
 {
   __int64 **v6; // r14
-  __int64 v7; // rbx
-  __int64 *v8; // rdi
+  __int64 lpVtbl; // rbx
+  IUnknownVtbl *v8; // rdi
   __int64 *v9; // r12
   __int64 *v10; // rcx
   signed int v11; // eax
@@ -80,7 +80,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
   __int64 *v20; // rcx
   signed int v21; // eax
   _BYTE *v22; // r15
-  _QWORD *v23; // rsi
+  struct MenuItemVtbl *v23; // rsi
   _lambda_12ef4a55c56a96ec7ad58335194b061f_ *v24; // r13
   char IsPlaceholderContent; // al
   _QWORD *v26; // rax
@@ -90,8 +90,8 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
   __int64 v30; // rdx
   char v31; // r8
   __int64 *v32; // rax
-  __int64 *v33; // rax
-  __int64 v34; // rdx
+  struct MenuItemVtbl **v33; // rax
+  struct MenuItemVtbl *v34; // rdx
   char v35; // r8
   __int64 *v36; // rax
   _QWORD *v37; // rax
@@ -106,9 +106,9 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
   __int64 result; // rax
   __int64 *v47; // [rsp+20h] [rbp-1A8h] BYREF
   char v48[8]; // [rsp+28h] [rbp-1A0h] BYREF
-  __int64 *v49; // [rsp+30h] [rbp-198h] BYREF
-  __int64 (__fastcall ***v50)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-190h] BYREF
-  __int64 v51; // [rsp+40h] [rbp-188h] BYREF
+  struct IUnknown v49; // [rsp+30h] [rbp-198h] BYREF
+  MenuItem v50; // [rsp+38h] [rbp-190h] BYREF
+  MenuItem v51; // [rsp+40h] [rbp-188h] BYREF
   __int64 v52; // [rsp+48h] [rbp-180h]
   __int64 v53[4]; // [rsp+50h] [rbp-178h] BYREF
   _lambda_12ef4a55c56a96ec7ad58335194b061f_ *v54; // [rsp+70h] [rbp-158h]
@@ -124,24 +124,24 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
 
   v57[0] = a3;
   v6 = (__int64 **)a2;
-  v7 = a1;
-  v51 = a1;
+  lpVtbl = a1;
+  v51.lpVtbl = (struct MenuItemVtbl *)a1;
   v54 = a2;
   v55 = a3;
   v8 = 0LL;
   v9 = (__int64 *)(a1 + 384);
   v56[0] = a1 + 384;
-  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 384), (__int64 *)a2);
-  v49 = 0LL;
+  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 384), (struct MenuItem *)a2);
+  v49.lpVtbl = 0LL;
   v10 = *v6;
   LODWORD(v59) = 0;
   v60 = 0LL;
-  v11 = (*(__int64 (__fastcall **)(__int64 *, __int64 **))(*v10 + 56))(v10, &v49);
+  v11 = (*(__int64 (__fastcall **)(__int64 *, struct IUnknown *))(*v10 + 56))(v10, &v49);
   try
   {
     winrt::check_hresult((signed int *)&v47, v11, (unsigned int *)&v59);
     v12 = winrt::hstring::c_str((winrt::hstring *)&v49);
-    std::wstring::assign(v7 + 248, (__int64)v12);
+    std::wstring::assign(lpVtbl + 248, (__int64)v12);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v49);
     v13 = (winrt::hstring *)winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
                               v6,
@@ -149,7 +149,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
     v14 = winrt::hstring::c_str(v13);
     v15 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))std::wstring::wstring((__int64)v53, (__int64)v14);
     v59 = v15;
-    std::wstring::operator=(v7 + 320, (__int64)v15);
+    std::wstring::operator=(lpVtbl + 320, (__int64)v15);
     std::wstring::_Tidy_deallocate((__int64)v15);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v49);
     ConnectionCost = (winrt::hstring *)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetConnectionCost(
@@ -158,35 +158,35 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
     v17 = winrt::hstring::c_str(ConnectionCost);
     v18 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))std::wstring::wstring((__int64)v53, (__int64)v17);
     v59 = v18;
-    std::wstring::operator=(v7 + 288, (__int64)v18);
+    std::wstring::operator=(lpVtbl + 288, (__int64)v18);
     std::wstring::_Tidy_deallocate((__int64)v18);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v49);
-    *(_BYTE *)(v7 + 464) = a4;
+    *(_BYTE *)(lpVtbl + 464) = a4;
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_59399197>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59399197>::GetImpl'::`2'::impl) )
     {
-      *(_BYTE *)(v7 + 465) = a5;
+      *(_BYTE *)(lpVtbl + 465) = a5;
     }
-    v19 = std::operator+<unsigned short>((char *)&v59, (__int64)L"LockScreenWidgetSetting_", v7 + 248);
-    std::wstring::operator=((_OWORD *)(v7 + 352), (__int64)v19);
+    v19 = std::operator+<unsigned short>((char *)&v59, (__int64)L"LockScreenWidgetSetting_", lpVtbl + 248);
+    std::wstring::operator=((_OWORD *)(lpVtbl + 352), (__int64)v19);
     std::wstring::_Tidy_deallocate((__int64)&v59);
-    SystemSettings::Personalization::LockScreenWidgetSetting::UpdateIconStream((SystemSettings::Personalization::LockScreenWidgetSetting *)v7);
+    SystemSettings::Personalization::LockScreenWidgetSetting::UpdateIconStream((SystemSettings::Personalization::LockScreenWidgetSetting *)lpVtbl);
     v48[0] = 0;
     v20 = *v6;
     LODWORD(v59) = 0;
     v60 = 0LL;
     v21 = (*(__int64 (__fastcall **)(__int64 *, char *))(*v20 + 272))(v20, v48);
     winrt::check_hresult((signed int *)&v47, v21, (unsigned int *)&v59);
-    v22 = (_BYTE *)(v7 + 408);
-    v53[0] = v7 + 408;
-    *(_BYTE *)(v7 + 408) = v48[0];
-    v23 = (_QWORD *)(v7 + 416);
-    v50 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(v7 + 416);
-    v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(v7 + 416);
+    v22 = (_BYTE *)(lpVtbl + 408);
+    v53[0] = lpVtbl + 408;
+    *(_BYTE *)(lpVtbl + 408) = v48[0];
+    v23 = (struct MenuItemVtbl *)(lpVtbl + 416);
+    v50.lpVtbl = (struct MenuItemVtbl *)(lpVtbl + 416);
+    v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(lpVtbl + 416);
     v24 = v57[0];
-    winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(v7 + 416), (__int64 *)v57[0]);
+    winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(lpVtbl + 416), (struct MenuItem *)v57[0]);
     IsPlaceholderContent = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance3<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>::IsPlaceholderContent((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v9);
     SystemSettings::Personalization::LockScreenWidgetSetting::IsPlaceholderContent(
-      (SystemSettings::Personalization::LockScreenWidgetSetting *)v7,
+      (SystemSettings::Personalization::LockScreenWidgetSetting *)lpVtbl,
       IsPlaceholderContent);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
     {
@@ -204,11 +204,11 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v47,
           &v49);
         if ( winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetRecommendationExtensionStatics2<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetRecommendationExtensionStatics2>::IsRecommendedWidget(
-               &v49,
+               (__int64 **)&v49,
                v9) )
         {
           SystemSettings::Personalization::LockScreenWidgetSetting::IsRecommendedWidget(
-            (SystemSettings::Personalization::LockScreenWidgetSetting *)v7,
+            (SystemSettings::Personalization::LockScreenWidgetSetting *)lpVtbl,
             1);
         }
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v49);
@@ -216,7 +216,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
       else
       {
         SystemSettings::Personalization::LockScreenWidgetSetting::IsRecommendedWidget(
-          (SystemSettings::Personalization::LockScreenWidgetSetting *)v7,
+          (SystemSettings::Personalization::LockScreenWidgetSetting *)lpVtbl,
           0);
       }
       if ( v47 )
@@ -228,7 +228,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
         SystemSettings::Personalization::LockScreenHelper::GetWidgetCanvasExtensionForLock((const wchar_t **)&v47);
         if ( v47 )
         {
-          v26 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId(v7, v61);
+          v26 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId(lpVtbl, v61);
           v27 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v26);
           winrt::param::hstring::hstring((winrt::param::hstring *)v58, v27);
           winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetCanvasExtension<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetCanvasExtension>::GetProperties(
@@ -238,11 +238,11 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
           std::wstring::_Tidy_deallocate((__int64)v61);
           winrt::param::hstring::hstring((winrt::param::hstring *)v57, L"addedFromPreplacedWidgetList");
           if ( winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::HasKey(
-                 &v49,
+                 (__int64 **)&v49,
                  (__int64 *)v57) )
           {
             SystemSettings::Personalization::LockScreenWidgetSetting::IsPreplacedWidget(
-              (SystemSettings::Personalization::LockScreenWidgetSetting *)v7,
+              (SystemSettings::Personalization::LockScreenWidgetSetting *)lpVtbl,
               1);
           }
           _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v49);
@@ -250,7 +250,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
         else
         {
           SystemSettings::Personalization::LockScreenWidgetSetting::IsPreplacedWidget(
-            (SystemSettings::Personalization::LockScreenWidgetSetting *)v7,
+            (SystemSettings::Personalization::LockScreenWidgetSetting *)lpVtbl,
             0);
         }
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v47);
@@ -265,20 +265,20 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
         v8 = 0LL;
         v9 = (__int64 *)v56[0];
         v22 = (_BYTE *)v53[0];
-        v7 = v51;
+        lpVtbl = (__int64)v51.lpVtbl;
         v6 = (__int64 **)v54;
         v24 = v55;
-        v23 = v50;
+        v23 = v50.lpVtbl;
       }
     }
-    if ( *v23 && *v22 )
+    if ( v23->QueryInterface && *v22 )
     {
-      v50 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v7;
+      v50.lpVtbl = (struct MenuItemVtbl *)lpVtbl;
       v29 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v51, &v50);
       v30 = *v29;
       *v29 = 0LL;
       v53[0] = v30;
-      v53[1] = v7;
+      v53[1] = lpVtbl;
       winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetRendererExtension_winrt::WindowsUdk::UI::Shell::Widgets::WidgetActionInvokedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetRendererExtension_winrt::WindowsUdk::UI::Shell::Widgets::WidgetActionInvokedEventArgs___lambda_d8d676b79d2a16ea0387639db5f2c0ed___(
         &v47,
         v53);
@@ -288,30 +288,30 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
               v31,
               &v47);
       __4__event_revoker_UIWidgetRendererExtension_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetRendererExtension_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BHA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
-        (__int64 *)(v7 + 424),
+        (__int64 *)(lpVtbl + 424),
         v32);
       __1__event_revoker_UIWidgetRendererExtension_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetRendererExtension_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BHA_AA_impl_winrt__QEAA_XZ(v56);
       if ( v47 )
       {
         winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v47);
       }
-      wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v51);
-      v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v7;
-      v33 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v50, &v59);
+      wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v51);
+      v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))lpVtbl;
+      v33 = (struct MenuItemVtbl **)wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v50, &v59);
       v34 = *v33;
       *v33 = 0LL;
-      v51 = v34;
-      v52 = v7;
+      v51.lpVtbl = v34;
+      v52 = lpVtbl;
       winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance_winrt::Windows::Foundation::IInspectable___lambda_be02d2518f907e121fa56d444901189b___(
         &v47,
-        &v51);
+        (__int64 *)&v51);
       v36 = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::ContentUpdated(
               (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v9,
               v53,
               v35,
               (__int64 *)&v47);
       __4__event_revoker_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BOA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
-        (__int64 *)(v7 + 440),
+        (__int64 *)(lpVtbl + 440),
         v36);
       __1__event_revoker_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BOA_AA_impl_winrt__QEAA_XZ(v53);
       if ( v47 )
@@ -319,32 +319,32 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
         winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v47);
       }
       wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v50);
-      v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v7;
+      v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))lpVtbl;
       v37 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v50, &v59);
       v38 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v37;
       *v37 = 0LL;
       v59 = v38;
-      *(_QWORD *)&v60 = v7;
+      *(_QWORD *)&v60 = lpVtbl;
       wistd::function_void___cdecl_unsigned_long_const____::function_void___cdecl_unsigned_long_const______lambda_e68334862bce18a26f0f906f2a163c43__void_(
         v62,
         (__int64 *)&v59);
-      v49 = 0LL;
+      v49.lpVtbl = 0LL;
       if ( (int)wil::details::make_wnf_subscription_state<unsigned long>(v39, (__int64)v62, v40, &v49) >= 0 )
       {
-        v8 = v49;
+        v8 = v49.lpVtbl;
       }
-      v49 = v8;
+      v49.lpVtbl = v8;
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=(
-        (Concurrency::details::_RefCounter **)(v7 + 456),
+        (Concurrency::details::_RefCounter **)(lpVtbl + 456),
         (Concurrency::details::_RefCounter **)&v49);
       wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>((Concurrency::details::_RefCounter **)&v49);
       wistd::function<bool (unsigned short const *)>::~function<bool (unsigned short const *)>((__int64)v62);
     }
     else
     {
-      v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v7;
+      v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))lpVtbl;
       v41 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v50, &v59);
-      v51 = v7;
+      v51.lpVtbl = (struct MenuItemVtbl *)lpVtbl;
       v42 = *v41;
       *v41 = 0LL;
       v52 = v42;
@@ -357,7 +357,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Ini
               v43,
               (__int64 *)&v47);
       __4__event_revoker_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BOA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
-        (__int64 *)(v7 + 440),
+        (__int64 *)(lpVtbl + 440),
         v44);
       __1__event_revoker_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BOA_AA_impl_winrt__QEAA_XZ(v53);
       if ( v47 )

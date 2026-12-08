@@ -18,7 +18,7 @@ NTSTATUS __fastcall HUBUCX_GetRootHubInfoUsingUCXIoctl(__int64 a1)
   int v5; // eax
   __int64 v6; // rdx
   NTSTATUS result; // eax
-  int v8; // edi
+  NTSTATUS v8; // edi
   char v9[4]; // [rsp+28h] [rbp-41h]
   char v10[4]; // [rsp+28h] [rbp-41h]
   __int64 v11; // [rsp+30h] [rbp-39h] BYREF
@@ -77,7 +77,7 @@ LABEL_8:
     WdfDriverGlobals,
     v6,
     v17);
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64))(WdfFunctions_01015 + 2080))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64), __int64))(WdfFunctions_01015 + 2080))(
     WdfDriverGlobals,
     v11,
     HUBUCX_GetRootHubInfoUsingUCXIoctlComplete,

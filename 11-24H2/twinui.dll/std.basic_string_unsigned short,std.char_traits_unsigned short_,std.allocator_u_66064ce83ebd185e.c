@@ -17,39 +17,39 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_b70241e9b5ebaad244db
         __int64 a3,
         __int64 a4)
 {
-  __int64 v4; // r14
+  char *v4; // r14
   unsigned __int64 v7; // r15
-  void *v8; // rbx
-  unsigned __int64 v9; // r13
+  char *v8; // rbx
+  void *v9; // r13
   char *v10; // rax
   __int64 v11; // rcx
   char *v12; // rsi
   void *v13; // rbx
 
-  v4 = (__int64)a1[2];
-  if ( 0x7FFFFFFFFFFFFFFELL - v4 < a2 )
+  v4 = (char *)a1[2];
+  if ( 0x7FFFFFFFFFFFFFFELL - (__int64)v4 < a2 )
   {
     std::_Xlen_string();
   }
   v7 = (unsigned __int64)a1[3];
-  v8 = (void *)(v4 + a2);
-  v9 = std::wstring::_Calculate_growth(v4 + a2, v7, 0x7FFFFFFFFFFFFFFEuLL);
-  if ( v9 + 1 > 0x7FFFFFFFFFFFFFFFLL )
+  v8 = &v4[a2];
+  v9 = (void *)std::wstring::_Calculate_growth((__int64)&v4[a2], v7, 0x7FFFFFFFFFFFFFFEuLL);
+  if ( (unsigned __int64)v9 + 1 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Throw_bad_array_new_length();
   }
-  v10 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(2 * (v9 + 1));
+  v10 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(2LL * ((_QWORD)v9 + 1));
   a1[2] = v8;
   v12 = v10;
-  a1[3] = (void *)v9;
+  a1[3] = v9;
   if ( v7 <= 7 )
   {
-    _lambda_b70241e9b5ebaad244db3e52d52cab17_::operator()(v11, v10, a1, v4, a4);
+    _lambda_b70241e9b5ebaad244db3e52d52cab17_::operator()(v11, v10, a1, (__int64)v4, a4);
   }
   else
   {
     v13 = *a1;
-    _lambda_b70241e9b5ebaad244db3e52d52cab17_::operator()(v11, v10, *a1, v4, a4);
+    _lambda_b70241e9b5ebaad244db3e52d52cab17_::operator()(v11, v10, *a1, (__int64)v4, a4);
     std::_Deallocate<16,0>(v13, (struct std::nothrow_t *)(2 * v7 + 2));
   }
   *a1 = v12;

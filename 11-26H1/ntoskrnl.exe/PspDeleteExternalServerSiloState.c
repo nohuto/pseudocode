@@ -31,7 +31,7 @@ __int64 __fastcall PspDeleteExternalServerSiloState(_EJOB *a1)
   __int128 v9; // [rsp+20h] [rbp-28h] BYREF
   __int64 v10; // [rsp+30h] [rbp-18h]
 
-  ServerSiloGlobals = (volatile __int64 *)PsGetServerSiloGlobals((__int64)a1);
+  ServerSiloGlobals = (volatile __int64 *)PsGetServerSiloGlobals(a1);
   if ( *((_QWORD *)ServerSiloGlobals + 104) )
   {
     v4 = PsAttachSiloToCurrentThread(v2);

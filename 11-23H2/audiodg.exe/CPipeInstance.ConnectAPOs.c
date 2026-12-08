@@ -27,12 +27,12 @@ __int64 __fastcall CPipeInstance::ConnectAPOs(CPipeInstance *this, struct IAudio
     || (APOConnectionList = CPipeInstance::CreateAPOConnections(this), APOConnectionList < 0)
     || (APOConnectionList = CPipeInstance::ConfigureAPOInterfaces(this, a2), APOConnectionList < 0) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x24u,
         (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids,
         APOConnectionList);

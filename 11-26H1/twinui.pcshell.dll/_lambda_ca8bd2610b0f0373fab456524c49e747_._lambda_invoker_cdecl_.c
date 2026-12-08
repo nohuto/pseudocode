@@ -12,6 +12,6 @@ const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSta
 {
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
     a2,
-    a1);
+    (struct IUnknown *)a1);
   return a1;
 }

@@ -19,7 +19,7 @@ unsigned __int64 __fastcall KiSetPriorityBoost(__int64 a1, __int64 a2, char a3, 
   *(_BYTE *)(a2 + 564) += 16 * (a3 - *(_BYTE *)(a2 + 195));
   if ( a1 )
   {
-    KiSetPriorityThread(a2, a1, (unsigned int)a3);
+    KiSetPriorityThread(a2, a1, a3);
   }
   else
   {

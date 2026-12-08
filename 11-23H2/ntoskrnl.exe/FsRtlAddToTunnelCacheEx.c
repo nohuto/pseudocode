@@ -211,7 +211,7 @@ LABEL_39:
   {
     LODWORD(Pool2[2].LeftChild) |= 1u;
   }
-  FsRtlPruneTunnelCache((__int64)v12, v35);
+  FsRtlPruneTunnelCache(v12, v35);
   ExReleaseFastMutex(&v12->Mutex);
   FsRtlEmptyFreePoolList((_QWORD **)v35);
 }

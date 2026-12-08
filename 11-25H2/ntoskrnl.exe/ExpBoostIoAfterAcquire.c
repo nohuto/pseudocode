@@ -20,10 +20,10 @@
  *     PsBoostThreadIoEx
  */
 
-void __fastcall ExpBoostIoAfterAcquire(__int64 a1, __int64 a2, unsigned int a3)
+void __fastcall ExpBoostIoAfterAcquire(PERESOURCE a1, __int64 a2, unsigned int a3)
 {
   __int64 v3; // r15
-  __int16 v6; // ax
+  USHORT Flag; // ax
   int v7; // edx
   int v8; // ecx
   __int64 v9; // rax
@@ -31,17 +31,17 @@ void __fastcall ExpBoostIoAfterAcquire(__int64 a1, __int64 a2, unsigned int a3)
   int v11; // edi
   unsigned __int8 CurrentIrql; // r14
   _QWORD *v13; // rdx
-  __int64 v14; // rbx
+  OWNER_ENTRY *p_OwnerEntry; // rbx
   unsigned __int64 v15; // rcx
-  __int64 v16; // rbx
-  __int64 v17; // r9
+  POWNER_ENTRY OwnerTable; // rbx
+  POWNER_ENTRY v17; // r9
   unsigned __int64 v18; // rdx
   unsigned __int64 v19; // rbx
   __int64 v20; // rbx
   __int64 v21; // rax
   unsigned __int8 v22; // dl
-  __int64 v23; // rax
-  __int64 v24; // r8
+  POWNER_ENTRY v23; // rax
+  OWNER_ENTRY *v24; // r8
   unsigned __int8 v25; // bp
   _KDPC *CurrentPrcb; // r14
   _EX_RUNDOWN_REF *v27; // rcx
@@ -53,11 +53,11 @@ void __fastcall ExpBoostIoAfterAcquire(__int64 a1, __int64 a2, unsigned int a3)
   v3 = a3;
   v29 = 0LL;
   v30 = 0LL;
-  v6 = *(_WORD *)(a1 + 26);
-  if ( (v6 & 8) == 0 )
+  Flag = a1->Flag;
+  if ( (Flag & 8) == 0 )
   {
     v7 = 0;
-    if ( (v6 & 4) != 0 )
+    if ( (Flag & 4) != 0 )
     {
       v8 = (*(_DWORD *)(a2 + 1440) >> 9) & 7;
       v9 = *(_QWORD *)(*(_QWORD *)(a2 + 544) + 672LL);
@@ -75,13 +75,13 @@ void __fastcall ExpBoostIoAfterAcquire(__int64 a1, __int64 a2, unsigned int a3)
       }
     }
     v11 = v7 | 2;
-    if ( (*(_BYTE *)(a1 + 26) & 2) == 0 )
+    if ( (a1->ReservedLowFlags & 2) == 0 )
     {
       v11 = v7;
     }
     if ( v11 )
     {
-      *((_QWORD *)&v29 + 1) = a1 + 96;
+      *((_QWORD *)&v29 + 1) = &a1->SpinLock;
       *(_QWORD *)&v29 = 0LL;
       CurrentIrql = KeGetCurrentIrql();
       __writecr8(2uLL);
@@ -92,7 +92,7 @@ void __fastcall ExpBoostIoAfterAcquire(__int64 a1, __int64 a2, unsigned int a3)
       LOBYTE(v30) = CurrentIrql;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(a1 + 96), (__int64)&v29);
+        v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&a1->SpinLock, (__int64)&v29);
         if ( v13 )
         {
           KxWaitForLockOwnerShip((__int64)&v29, v13);
@@ -100,58 +100,57 @@ void __fastcall ExpBoostIoAfterAcquire(__int64 a1, __int64 a2, unsigned int a3)
       }
       else
       {
-        KiAcquireQueuedSpinLockInstrumented((__int64)&v29, (volatile __int64 *)(a1 + 96));
+        KiAcquireQueuedSpinLockInstrumented((__int64)&v29, (volatile __int64 *)&a1->SpinLock);
       }
-      v14 = a1 + 48;
-      if ( *(_QWORD *)(a1 + 48) != a2 )
+      p_OwnerEntry = &a1->OwnerEntry;
+      if ( a1->OwnerEntry.OwnerThread != a2 )
       {
-        v15 = *(_QWORD *)(a1 + 48) != 0LL;
+        v15 = a1->OwnerEntry.OwnerThread != 0;
         if ( !(_DWORD)v3
-          || (v23 = *(_QWORD *)(a1 + 16)) == 0
-          || (unsigned int)v3 >= *(_DWORD *)(v23 + 8)
-          || (v14 = v23 + 16 * v3, *(_QWORD *)v14 != a2) )
+          || (v23 = a1->OwnerTable) == 0LL
+          || (unsigned int)v3 >= v23->TableSize
+          || (p_OwnerEntry = &v23[v3], p_OwnerEntry->OwnerThread != a2) )
         {
-          v16 = *(_QWORD *)(a1 + 16);
-          v17 = v16;
-          v18 = *(unsigned int *)(a1 + 64) + (unsigned __int64)*(unsigned int *)(a1 + 72);
-          if ( v16 && (v24 = v16 + 16LL * *(unsigned int *)(v16 + 8), v14 = v16 + 16, v15 < v18) )
+          OwnerTable = a1->OwnerTable;
+          v17 = OwnerTable;
+          v18 = a1->ActiveEntries + (unsigned __int64)a1->NumberOfSharedWaiters;
+          if ( OwnerTable && (v24 = &OwnerTable[OwnerTable->TableSize], p_OwnerEntry = OwnerTable + 1, v15 < v18) )
           {
-            while ( *(_QWORD *)v14 != a2 )
+            while ( p_OwnerEntry->OwnerThread != a2 )
             {
-              if ( !*(_QWORD *)v14 || (++v15, v15 != v18) )
+              if ( !p_OwnerEntry->OwnerThread || (++v15, v15 != v18) )
               {
-                v14 += 16LL;
-                if ( v14 != v24 )
+                if ( ++p_OwnerEntry != v24 )
                 {
                   continue;
                 }
               }
               goto LABEL_19;
             }
-            KeGetCurrentThread()->ResourceIndex = (v14 - v17) >> 4;
+            KeGetCurrentThread()->ResourceIndex = p_OwnerEntry - v17;
           }
           else
           {
 LABEL_19:
-            v14 = 0LL;
+            p_OwnerEntry = 0LL;
           }
         }
       }
       if ( (v11 & 4) != 0 )
       {
-        if ( (*(_DWORD *)(v14 + 8) & 1) != 0 )
+        if ( (p_OwnerEntry->TableSize & 1) != 0 )
         {
           v11 &= ~4u;
         }
         else
         {
           PsBoostThreadIoEx(a2, 0, 0, 0LL);
-          *(_DWORD *)(v14 + 8) |= 1u;
+          p_OwnerEntry->TableSize |= 1u;
         }
       }
       if ( (v11 & 2) != 0 )
       {
-        if ( (*(_DWORD *)(v14 + 8) & 4) != 0 )
+        if ( (p_OwnerEntry->TableSize & 4) != 0 )
         {
           v11 &= ~2u;
         }
@@ -166,7 +165,10 @@ LABEL_19:
               KiRaiseIrqlProcessIrqlFlags(v25, 2);
             }
             CurrentPrcb = (_KDPC *)KeGetCurrentPrcb();
-            if ( (unsigned int)KiAbThreadInsertList(a2, &CurrentPrcb[581].DpcData, (_QWORD *)(a2 + 808)) )
+            if ( (unsigned int)KiAbThreadInsertList(
+                                 (struct _KTHREAD *)a2,
+                                 &CurrentPrcb[581].DpcData,
+                                 (_QWORD *)(a2 + 808)) )
             {
               KiAbQueueAutoBoostDpc(CurrentPrcb);
             }
@@ -176,7 +178,7 @@ LABEL_19:
             }
             __writecr8(v25);
           }
-          *(_DWORD *)(v14 + 8) |= 4u;
+          p_OwnerEntry->TableSize |= 4u;
         }
       }
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )

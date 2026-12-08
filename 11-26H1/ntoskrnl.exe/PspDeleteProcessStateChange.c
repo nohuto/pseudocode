@@ -17,7 +17,7 @@ LONG_PTR __fastcall PspDeleteProcessStateChange(PVOID *a1)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     PsThawMultiProcess(*a1, 0, *((_DWORD *)a1 + 4));
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   return ObfDereferenceObjectWithTag(*a1, 'cPsP');
 }

@@ -53,7 +53,7 @@ LABEL_5:
   {
     if ( (i[2] & 0x800) == 0 )
     {
-      if ( MmGetControlAreaPartition(*(_QWORD *)((*(i - 5) & 0xFFFFFFFFFFFFFFF0uLL) + 0x28)) != *(_QWORD *)(a2 + 8) )
+      if ( MmGetControlAreaPartition(*(PSECTION_OBJECT_POINTERS *)((*(i - 5) & 0xFFFFFFFFFFFFFFF0uLL) + 0x28)) != *(_QWORD *)(a2 + 8) )
       {
         KeBugCheckEx(0x34u, 0x3BDuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
       }

@@ -39,7 +39,7 @@ __int64 __fastcall NtUserGetPointerDeviceInputSpace(__int64 a1, _QWORD *a2, __in
     {
       InputSpaceId = *(struct _LUID *)(v15 + 228);
     }
-    RtlWriteULong64ToUser(a2, *(_QWORD *)&InputSpaceId);
+    RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a2, *(_QWORD *)&InputSpaceId);
     v5 = 1;
   }
   else

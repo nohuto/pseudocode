@@ -9,9 +9,9 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall MiReleaseImageSection(__int64 a1, __int64 a2)
+__int64 __fastcall MiReleaseImageSection(struct _FILE_OBJECT *a1, __int64 a2)
 {
-  __int64 v2; // rbp
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rbp
   KIRQL v4; // al
   __int64 v5; // r14
   unsigned __int64 v6; // rsi
@@ -21,7 +21,7 @@ __int64 __fastcall MiReleaseImageSection(__int64 a1, __int64 a2)
   int v11; // edx
   bool v12; // zf
 
-  v2 = *(_QWORD *)(a1 + 40);
+  SectionObjectPointer = a1->SectionObjectPointer;
   v4 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a2 + 72));
   v5 = *(_QWORD *)(a2 + 80);
   *(_QWORD *)(a2 + 80) = 0LL;
@@ -43,11 +43,11 @@ __int64 __fastcall MiReleaseImageSection(__int64 a1, __int64 a2)
       SchedulerAssist[5] &= v11;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(v6);
-  KeAbPostRelease(v2 + 16);
+  KeAbPostRelease((ULONG_PTR)&SectionObjectPointer->ImageSectionObject);
   return v5;
 }

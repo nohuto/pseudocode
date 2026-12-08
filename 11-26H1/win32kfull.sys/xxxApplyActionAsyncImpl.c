@@ -157,7 +157,7 @@ char __fastcall xxxApplyActionAsyncImpl(struct tagWND *a1, struct CMonitorTopolo
         {
           DesktopRecalc::SetLastInterceptedTopology(a1, (struct tagWND *)v5, v9);
         }
-        xxxSendMessage(a1, 838LL, 0LL, a3);
+        xxxSendMessage((_SLIST_HEADER **)a1, 838LL, 0LL, (void **)a3);
         return 1;
       }
       kinds = a3->kinds;

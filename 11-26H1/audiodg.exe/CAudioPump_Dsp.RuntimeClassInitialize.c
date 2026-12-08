@@ -134,7 +134,7 @@ LABEL_11:
           if ( v28 >= 0 )
           {
             ThreadpoolTimer = CreateThreadpoolTimer(
-                                lambda_a44ca5afa849b356329534f6ff6e0832_::_lambda_invoker_cdecl_,
+                                (PTP_TIMER_CALLBACK)lambda_a44ca5afa849b356329534f6ff6e0832_::_lambda_invoker_cdecl_,
                                 pv,
                                 0LL);
             wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(

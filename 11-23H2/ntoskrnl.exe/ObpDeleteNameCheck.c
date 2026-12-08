@@ -57,7 +57,7 @@ void __fastcall ObpDeleteNameCheck(__int64 a1)
         v6 = KeGetCurrentThread();
         v11 = (unsigned __int64)v5;
         --v6->KernelApcDisable;
-        v7 = KeAbPreAcquire(v5 + 74, 0LL, 1LL);
+        v7 = KeAbPreAcquire((__int64)(v5 + 74), 0LL);
         if ( !_interlockedbittestandset64(v5 + 74, 0LL) )
         {
           break;

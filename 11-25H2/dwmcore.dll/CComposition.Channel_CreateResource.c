@@ -44,14 +44,14 @@ __int64 __fastcall CComposition::Channel_CreateResource(
   __int64 (__fastcall *v26)(CMILRefCountImpl *); // rax
   __int64 v27; // r8
   _DWORD *v28; // rdx
-  struct CChannelContext *v29; // rcx
+  struct CResourceTable **v29; // rcx
   __int64 (__fastcall *v30)(CResource *); // rax
   unsigned int v32; // edx
   __int64 v33; // rcx
   int v34; // eax
   CResource *v35; // [rsp+30h] [rbp-99h] BYREF
   unsigned int v36; // [rsp+38h] [rbp-91h] BYREF
-  struct CChannelContext *v37; // [rsp+40h] [rbp-89h]
+  struct CResourceTable **v37; // [rsp+40h] [rbp-89h]
   int v38; // [rsp+48h] [rbp-81h] BYREF
   CComposition *v39; // [rsp+50h] [rbp-79h] BYREF
   unsigned __int64 v40; // [rsp+58h] [rbp-71h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall CComposition::Channel_CreateResource(
 
   v4 = *((_DWORD *)a4 + 2);
   v5 = *((_DWORD *)a4 + 1);
-  v37 = (struct CChannelContext *)a2;
+  v37 = a2;
   v39 = this;
   v8 = this;
   v35 = 0LL;
@@ -100,7 +100,7 @@ LABEL_22:
       goto LABEL_22;
     }
     v8 = v39;
-    a2 = (struct CResourceTable **)v37;
+    a2 = v37;
   }
   v11 = *((_QWORD *)a3 + 5);
   v12 = *((_DWORD *)a3 + 6) * v5;
@@ -289,7 +289,7 @@ LABEL_41:
     v50 = 4LL;
     v52 = 8LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_DCOMPEVENT_RESOURCE,
       v27,
       6u,

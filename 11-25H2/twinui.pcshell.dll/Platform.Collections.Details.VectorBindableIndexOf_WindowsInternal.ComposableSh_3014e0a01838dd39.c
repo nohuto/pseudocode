@@ -18,16 +18,16 @@ bool __fastcall Platform::Collections::Details::VectorBindableIndexOf<WindowsInt
         __int64 (__fastcall ***a3)(_QWORD, __int64, __int64 *),
         _DWORD *a4)
 {
-  CWin32ApplicationView *v7; // rbx
+  struct IUnknown *v7; // rbx
   CWin32ApplicationView *v8; // rsi
   bool v10; // bl
 
-  v7 = (CWin32ApplicationView *)__abi_winrt_cast_to(
-                                  1,
-                                  a3,
-                                  (__int64)&_uuidof__AUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__);
-  v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v7);
-  __abi_winrt_ptr_dtor(v7);
+  v7 = (struct IUnknown *)__abi_winrt_cast_to(
+                            1,
+                            a3,
+                            (__int64)&_uuidof__AUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v7);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v7);
   if ( !a3 || v8 )
   {
     v10 = Platform::Collections::Details::VectorIndexOf<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>>(

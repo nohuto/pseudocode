@@ -110,7 +110,7 @@ const unsigned __int16 *__fastcall winrt::Windows::Internal::Shell::implementati
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xE1,
-        (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\remotesessionpersistencehelper.cpp",
+        (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionpersistencehelper.cpp",
         v14);
       v32 = v35;
       *(_QWORD *)v35 = 0LL;

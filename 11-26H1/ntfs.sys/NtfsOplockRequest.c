@@ -219,7 +219,7 @@ __int64 __fastcall NtfsOplockRequest(__int64 a1, _IRP *a2)
         goto LABEL_71;
       }
       v20 = v37;
-      NtfsAcquireSharedFcb(a1, v37, FsContext, 0);
+      NtfsAcquireSharedFcb((GUID *)a1, v37, FsContext, 0);
       v38 = 1;
       v18 = v42;
     }

@@ -23,7 +23,7 @@
 
 __int64 __fastcall TxfPrepareFileForPotentialTxLinkDelete(__int64 a1, __int64 **a2)
 {
-  __int64 v2; // rax
+  __int64 *v2; // rax
   __int64 v3; // rsi
   __int64 **v5; // r14
   __int64 **v6; // r15
@@ -39,7 +39,7 @@ __int64 __fastcall TxfPrepareFileForPotentialTxLinkDelete(__int64 a1, __int64 **
   __int64 *v16; // r15
   __int64 *v17; // rcx
   BOOL v18; // eax
-  __int64 v19; // rcx
+  __int64 *v19; // rcx
   __int64 v20; // rdx
   __int64 *v21; // rax
   __int64 v22; // r14
@@ -69,13 +69,13 @@ __int64 __fastcall TxfPrepareFileForPotentialTxLinkDelete(__int64 a1, __int64 **
   __int64 **v46; // [rsp+60h] [rbp-118h]
   _DWORD *v47; // [rsp+68h] [rbp-110h]
   __int64 *v48; // [rsp+70h] [rbp-108h]
-  __int64 v49; // [rsp+80h] [rbp-F8h]
+  __int64 *v49; // [rsp+80h] [rbp-F8h]
   __int64 v50; // [rsp+88h] [rbp-F0h]
   __int64 v51; // [rsp+90h] [rbp-E8h]
   __int64 v52; // [rsp+98h] [rbp-E0h]
-  __int64 v53; // [rsp+A0h] [rbp-D8h]
-  __int64 v54; // [rsp+A8h] [rbp-D0h]
-  __int64 v55; // [rsp+B0h] [rbp-C8h]
+  __int64 *v53; // [rsp+A0h] [rbp-D8h]
+  __int64 *v54; // [rsp+A8h] [rbp-D0h]
+  __int64 *v55; // [rsp+B0h] [rbp-C8h]
   PERESOURCE *v56; // [rsp+B8h] [rbp-C0h]
   __int64 v57; // [rsp+C0h] [rbp-B8h]
   __int64 v58; // [rsp+C8h] [rbp-B0h]
@@ -84,20 +84,20 @@ __int64 __fastcall TxfPrepareFileForPotentialTxLinkDelete(__int64 a1, __int64 **
   __int64 v63; // [rsp+190h] [rbp+18h] BYREF
   int v64; // [rsp+198h] [rbp+20h]
 
-  v2 = (__int64)a2[6];
+  v2 = a2[6];
   v56 = (PERESOURCE *)(a1 + 392);
   v51 = *(_QWORD *)(a1 + 392);
   v57 = v51;
   v49 = v2;
-  v3 = v2;
+  v3 = (__int64)v2;
   v53 = v2;
   v54 = v2;
   v48 = 0LL;
   LOBYTE(v63) = 0;
-  v55 = v2 + 96;
-  v52 = *(_QWORD *)(v2 + 96);
+  v55 = v2 + 12;
+  v52 = v2[12];
   v58 = v52;
-  if ( *(_WORD *)(v2 + 188) == 1 )
+  if ( *((_WORD *)v2 + 94) == 1 )
   {
     return 0LL;
   }
@@ -244,11 +244,11 @@ LABEL_63:
         }
         if ( v18 )
         {
-          v20 = *(_QWORD *)(*(_QWORD *)v55 + 6248LL);
+          v20 = *(_QWORD *)(*v55 + 6248);
         }
         else
         {
-          v20 = *(_QWORD *)(v19 + 320);
+          v20 = v19[40];
         }
         v21 = TxfCreateAndAcquireFcb(a1, v20, *(_QWORD *)v11, 1, *v11 != *(_DWORD *)(a2[3][23] + 8), &v63);
         v22 = (__int64)v21;

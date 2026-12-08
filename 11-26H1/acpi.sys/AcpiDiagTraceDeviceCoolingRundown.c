@@ -29,7 +29,7 @@ void __fastcall AcpiDiagTraceDeviceCoolingRundown(__int64 a1, char a2, char a3)
   RtlInitUnicodeString(&DestinationString, 0LL);
   if ( AcpiDiagHandle
     && EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_DEVICE_COOLING_RUNDOWN)
-    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&DestinationString, 1) >= 0 )
+    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &DestinationString, 1) >= 0 )
   {
     UserData.Ptr = (unsigned __int64)&v5;
     Buffer = DestinationString.Buffer;

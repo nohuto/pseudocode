@@ -47,7 +47,7 @@ void __fastcall XDCOBJ::vDelete(DC **this, __int64 a2, __int64 a3, __int64 a4)
   __int64 v16; // rcx
   __int64 v17; // r8
   __int64 v18; // r9
-  __int64 v19; // r15
+  DC *v19; // r15
   DC *v20; // rbx
   struct _ENTRY *EntryFromObject; // r14
   struct _DC_ATTR *v22; // rax
@@ -125,9 +125,9 @@ void __fastcall XDCOBJ::vDelete(DC **this, __int64 a2, __int64 a3, __int64 a4)
     NEEDDYNAMICMODECHANGESHARELOCK::vUnlockIfNeeded(&v76, v13, v14);
     if ( (v4 & 0x800000) == 0 )
     {
-      v19 = (__int64)this[2];
+      v19 = this[2];
       v20 = *this;
-      EntryFromObject = GdiHandleManager::GetEntryFromObject(*(GdiHandleManager **)(v19 + 5672), *this);
+      EntryFromObject = GdiHandleManager::GetEntryFromObject(*((GdiHandleManager **)v19 + 709), *this);
       v22 = (struct _DC_ATTR *)GreDecodeUserModePointer(*((void **)EntryFromObject + 2));
       v23 = (__int64)v22;
       if ( v22 )
@@ -137,7 +137,7 @@ void __fastcall XDCOBJ::vDelete(DC **this, __int64 a2, __int64 a3, __int64 a4)
         {
           DC::SaveAttributes(v20, v22);
         }
-        HmgFreeDcAttrFastOpt(v19, v23);
+        HmgFreeDcAttrFastOpt((__int64)v19, v23);
       }
     }
     v24 = (struct HOBJ__ **)*((_QWORD *)*this + 17);

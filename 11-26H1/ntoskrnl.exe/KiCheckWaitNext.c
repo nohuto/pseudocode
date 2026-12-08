@@ -15,7 +15,7 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, _DWORD *a5)
+__int64 __fastcall KiCheckWaitNext(struct _KTHREAD *a1, __int64 a2, char a3, _QWORD *a4, _DWORD *a5)
 {
   unsigned int v9; // ebx
   struct _KPRCB *CurrentPrcb; // rdi
@@ -48,9 +48,9 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
   signed __int32 v38[18]; // [rsp+0h] [rbp-48h] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+50h] [rbp+8h] BYREF
 
-  if ( _bittestandreset((signed __int32 *)(a1 + 116), 2u) )
+  if ( _bittestandreset((signed __int32 *)&a1->116, 2u) )
   {
-    v9 = (2 * _bittestandreset((signed __int32 *)(a1 + 116), 0x10u)) | 1;
+    v9 = (2 * _bittestandreset((signed __int32 *)&a1->116, 0x10u)) | 1;
   }
   else
   {
@@ -64,7 +64,7 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    *(_BYTE *)(a1 + 390) = CurrentIrql;
+    a1->WaitIrql = CurrentIrql;
   }
   CurrentPrcb = KeGetCurrentPrcb();
   if ( CurrentPrcb->NestingLevel <= 1u )
@@ -122,7 +122,7 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
             while ( v30 != v29 );
             if ( (v29 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick(v25);
+              KiRemoveSystemWorkPriorityKick((__int64)v25);
             }
           }
           _enable();
@@ -148,7 +148,7 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
           while ( v35 != v34 );
           if ( (v34 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v27);
+            KiRemoveSystemWorkPriorityKick((__int64)v27);
           }
         }
         _enable();
@@ -179,7 +179,7 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
           while ( v37 != v36 );
           if ( (v36 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v32);
+            KiRemoveSystemWorkPriorityKick((__int64)v32);
           }
         }
         _enable();
@@ -213,7 +213,7 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
       }
       v14 = InterruptTimePrecise - InterruptTimeBias;
       v15 = a5;
-      *a4 = v14 - *(_QWORD *)a2 - *(_QWORD *)(a1 + 248);
+      *a4 = v14 - *(_QWORD *)a2 - a1->RelativeTimerBias;
       *v15 = 2;
     }
     else

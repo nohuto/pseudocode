@@ -58,7 +58,7 @@ PSLIST_ENTRY __fastcall CcDeleteSharedCacheMap(
   int v29; // edx
   __int64 v30; // rdi
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v32; // rdx
+  struct _KLOCK_ENTRY *v32; // rdx
   _SLIST_ENTRY *v33; // rcx
   _SLIST_ENTRY *v34; // rcx
   _SLIST_ENTRY *v35; // rcx
@@ -197,7 +197,7 @@ LABEL_18:
   if ( a4 )
   {
     FsRtlReleaseFile(FileObject);
-    ObFastDereferenceObjectDeferDelete((signed __int64 *)&ListEntry[6], (ULONG_PTR)FileObject, 0x63536343u);
+    ObFastDereferenceObjectDeferDelete(ListEntry + 6, (ULONG_PTR)FileObject, 0x63536343u);
   }
   v25 = ListEntry[11].Next;
   if ( v25 )
@@ -246,7 +246,7 @@ LABEL_18:
     LockHandle->OldIrql = CurrentIrql;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v32 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)LockHandle);
+      v32 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)LockHandle);
       if ( v32 )
       {
         KxWaitForLockOwnerShip((__int64)LockHandle, v32);

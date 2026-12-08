@@ -256,7 +256,7 @@ LABEL_170:
         {
           IoQueueWorkItem(
             *(PIO_WORKITEM *)(v26 + 1032),
-            NvmeControllerRefillShadowQueueRoutine,
+            (PIO_WORKITEM_ROUTINE)NvmeControllerRefillShadowQueueRoutine,
             DelayedWorkQueue,
             *(PVOID *)(v13 + 24));
         }
@@ -488,7 +488,7 @@ LABEL_66:
             v107 = v73;
             v105 = MajorFunction != 3;
             LOBYTE(v100) = v105;
-            v27 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _IO_STACK_LOCATION *, _DWORD, __int64 (__fastcall *)(), _SLIST_ENTRY *, int, _SLIST_ENTRY *, int))(*(_QWORD *)(*(_QWORD *)(v75 + 1144) + 8LL) + 112LL))(
+            v27 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _IO_STACK_LOCATION *, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), _SLIST_ENTRY *, int, _SLIST_ENTRY *, int))(*(_QWORD *)(*(_QWORD *)(v75 + 1144) + 8LL) + 112LL))(
                     *(_QWORD *)(v75 + 1144),
                     *(_QWORD *)(v75 + 8),
                     MdlAddress,
@@ -502,7 +502,7 @@ LABEL_66:
             if ( v27 == -1073741789 )
             {
               LOBYTE(v100) = v105;
-              v27 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _IO_STACK_LOCATION *, int, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v117 + 128) + 1144LL) + 8LL) + 88LL))(
+              v27 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _IO_STACK_LOCATION *, int, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v117 + 128) + 1144LL) + 8LL) + 88LL))(
                       *(_QWORD *)(*(_QWORD *)(v117 + 128) + 1144LL),
                       *(_QWORD *)(*(_QWORD *)(v117 + 128) + 8LL),
                       MdlAddress,
@@ -687,7 +687,7 @@ LABEL_114:
         goto LABEL_114;
       }
       FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v32 + 16), QuadPart);
-      FreeNVMeChainedIoSplitContext(*(_QWORD *)(v32 + 16), v9, v111, (__int64)v20);
+      FreeNVMeChainedIoSplitContext(*(_QWORD *)(v32 + 16), v9, v111, v20);
       if ( FeatureFixFUAForReadIoPerf && IoGetIoPriorityHint(v20) > IoPriorityLow )
       {
         _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v32 + 680) + 8LL * v9));
@@ -733,7 +733,7 @@ LABEL_105:
     }
     goto LABEL_113;
   }
-  v27 = NvmeNamespaceProcessRequest(*(_QWORD *)(v13 + 24), (__int64)v20, v9);
+  v27 = NvmeNamespaceProcessRequest(*(_QWORD *)(v13 + 24), v20, v9);
 LABEL_115:
   if ( v27 == 259 || !v27 )
   {

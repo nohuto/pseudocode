@@ -22,7 +22,7 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
         struct IInspectable **a2)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rbx
+  void *v5; // rbx
   int v6; // ebx
   __int64 result; // rax
   __int64 *v8; // rbx
@@ -37,25 +37,25 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
   int v17; // eax
   unsigned int v18; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v20; // [rsp+48h] [rbp+10h] BYREF
+  RTL_SRWLOCK v20; // [rsp+48h] [rbp+10h] BYREF
   struct IInspectable *v21; // [rsp+50h] [rbp+18h] BYREF
 
   *a2 = 0LL;
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   v4 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v21 = v4;
   v5 = 0LL;
   if ( v4 )
   {
-    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v5 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
     v21 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
   if ( v5 )
   {
-    v20 = v5;
+    v20.Ptr = v5;
     v6 = 0;
   }
   else
@@ -111,7 +111,7 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
               goto LABEL_27;
             }
             v15 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                    v20,
+                    (__int64)v20.Ptr,
                     0,
                     (__int64)v21,
                     1);
@@ -132,9 +132,9 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
             v10 = (struct IInspectableVtbl *)((char *)v10 + 64);
           }
           v17 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                  v20,
+                  (__int64)v20.Ptr,
                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                  a2);
+                  (struct IInspectable *)a2);
           v18 = v17;
           if ( v17 >= 0 )
           {

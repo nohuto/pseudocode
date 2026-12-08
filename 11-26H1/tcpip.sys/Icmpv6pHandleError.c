@@ -29,10 +29,10 @@ void __fastcall Icmpv6pHandleError(__int64 a1, __int64 a2)
   __int128 v16; // xmm13
   __int128 v17; // xmm14
   __int128 v18; // xmm15
-  _WORD *DataBuffer; // rbp
+  char *DataBuffer; // rbp
   unsigned int v20; // edx
   __int64 v21; // rcx
-  _WORD *v22; // rdx
+  IN6_ADDR *v22; // rdx
   int v23; // edx
   __int64 v24; // rax
   int v25; // r9d
@@ -85,7 +85,7 @@ LABEL_15:
   }
   else
   {
-    DataBuffer = NdisGetDataBuffer(v5, 0x28u, Storage, 2u, 0);
+    DataBuffer = (char *)NdisGetDataBuffer(v5, 0x28u, Storage, 2u, 0);
     v20 = v5->CurrentMdlOffset + 40;
     if ( v20 >= *(_DWORD *)(v5->Link.Region + 40) )
     {
@@ -106,12 +106,14 @@ LABEL_15:
     *(_BYTE *)(a2 + 161) = *(_BYTE *)(a1 + 1);
     *(_DWORD *)(a2 + 164) = *(_DWORD *)(a1 + 4);
     *(_QWORD *)(a2 + 8) = v2;
-    *(_QWORD *)(a2 + 24) = DataBuffer + 12;
-    *(_DWORD *)(a2 + 20) = IppGetExternalScopeId(*(_DWORD **)(*(_QWORD *)(a2 + 216) + 8LL), DataBuffer + 12);
+    *(_QWORD *)(a2 + 24) = DataBuffer + 24;
+    *(_DWORD *)(a2 + 20) = IppGetExternalScopeId(
+                             *(_DWORD **)(*(_QWORD *)(a2 + 216) + 8LL),
+                             (IN6_ADDR *)(DataBuffer + 24));
     v21 = *(_QWORD *)(a2 + 216);
     *(_QWORD *)(a2 + 32) = v21;
-    *(_DWORD *)(a2 + 44) = *((unsigned __int8 *)DataBuffer + 6);
-    v22 = *(_WORD **)(a2 + 264);
+    *(_DWORD *)(a2 + 44) = (unsigned __int8)DataBuffer[6];
+    v22 = *(IN6_ADDR **)(a2 + 264);
     *(_QWORD *)(a2 + 168) = v22;
     *(_DWORD *)(a2 + 176) = IppGetExternalScopeId(*(_DWORD **)(v21 + 8), v22);
     do

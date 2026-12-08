@@ -216,7 +216,7 @@ __int64 __fastcall PnpiBiosAddressToIoDescriptor(
       v14->Type = 3;
       *(_DWORD *)(v7 + 8) = (~BugCheckParameter2[5] & 0x20 | 0x10u) >> 4;
       *(_DWORD *)(v7 + 12) = v24;
-      PnpiBiosAddressHandleMemoryFlags((__int64)BugCheckParameter2, (__int64)v14);
+      PnpiBiosAddressHandleMemoryFlags((__int64)BugCheckParameter2, v14);
       v14->u.Port.Alignment = 1;
     }
     v22 = PnpiBiosAddressHandleGlobalFlags((__int64)BugCheckParameter2, v27, v28, v14);

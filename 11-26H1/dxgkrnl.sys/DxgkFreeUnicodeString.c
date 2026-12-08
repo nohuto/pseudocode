@@ -12,14 +12,14 @@
  *     <none>
  */
 
-void __fastcall DxgkFreeUnicodeString(__int64 a1)
+void __fastcall DxgkFreeUnicodeString(struct _UNICODE_STRING *a1)
 {
-  void *v2; // rcx
+  wchar_t *Buffer; // rcx
 
-  v2 = *(void **)(a1 + 8);
-  if ( v2 )
+  Buffer = a1->Buffer;
+  if ( Buffer )
   {
-    ExFreePoolWithTag(v2, 0);
-    *(_OWORD *)a1 = 0LL;
+    ExFreePoolWithTag(Buffer, 0);
+    *a1 = 0LL;
   }
 }

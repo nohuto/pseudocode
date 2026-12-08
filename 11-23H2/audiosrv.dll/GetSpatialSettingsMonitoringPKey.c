@@ -9,7 +9,7 @@
  *     ??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@4@Z
  */
 
-__int64 __fastcall GetSpatialSettingsMonitoringPKey(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall GetSpatialSettingsMonitoringPKey(struct _tagpropertykey *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   __int64 result; // rax
   int v5; // [rsp+50h] [rbp+8h] BYREF
@@ -19,8 +19,8 @@ __int64 __fastcall GetSpatialSettingsMonitoringPKey(__int64 a1, __int64 a2, __in
   result = 0LL;
   if ( a1 )
   {
-    *(_OWORD *)a1 = PKEY_SpatialAudio_Signaling_Key;
-    *(_DWORD *)(a1 + 16) = 2;
+    a1->fmtid = (GUID)PKEY_SpatialAudio_Signaling_Key;
+    a1->pid = 2;
   }
   else
   {

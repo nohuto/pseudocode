@@ -73,15 +73,15 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHos
   unsigned __int64 m; // rcx
   _QWORD *v39; // rax
   __int64 v40; // rdi
-  unsigned __int64 v41; // rsi
-  unsigned __int64 v42; // r8
-  void **v43; // r9
-  void *v44; // r10
+  unsigned __int64 OwningThread; // rsi
+  unsigned __int64 LockSemaphore; // r8
+  PRTL_CRITICAL_SECTION_DEBUG v43; // r9
+  void *DebugInfo; // r10
   __int64 v45; // rcx
   unsigned __int64 v46; // rdx
   __int64 *v47; // rdx
   _QWORD *v48; // rcx
-  void **v49; // r9
+  PRTL_CRITICAL_SECTION_DEBUG v49; // r9
   unsigned __int64 v50; // r11
   signed __int64 v51; // r9
   __int64 v52; // rax
@@ -89,12 +89,12 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHos
   __int64 v54; // r10
   __int64 v55; // rcx
   __int64 *v56; // rsi
-  void **v57; // rdx
+  PRTL_CRITICAL_SECTION_DEBUG v57; // rdx
   unsigned __int64 n; // rcx
   __int64 *v59; // rsi
   _QWORD *v60; // rcx
-  void **v61; // rdx
-  unsigned __int64 v62; // r8
+  PRTL_CRITICAL_SECTION_DEBUG v61; // rdx
+  char *v62; // r8
   signed __int64 v63; // rdx
   const struct std::nothrow_t *v64; // rdx
   __int64 v65; // rcx
@@ -102,7 +102,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHos
   __int64 v68; // rax
   _QWORD *v69; // r15
   unsigned __int64 ii; // rcx
-  void *size_of; // rax
+  _RTL_CRITICAL_SECTION_DEBUG *size_of; // rax
   __int64 v72; // rdx
   float v73; // xmm0_4
   __int64 v74; // rcx
@@ -158,9 +158,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHos
   _QWORD v124[6]; // [rsp+118h] [rbp+10h] BYREF
   __int64 *v125; // [rsp+148h] [rbp+40h] BYREF
   __int64 *v126; // [rsp+158h] [rbp+50h] BYREF
-  void *v127[2]; // [rsp+168h] [rbp+60h] BYREF
-  unsigned __int64 v128; // [rsp+178h] [rbp+70h]
-  unsigned __int64 v129; // [rsp+180h] [rbp+78h]
+  _RTL_CRITICAL_SECTION v127; // [rsp+168h] [rbp+60h] BYREF
 
   v5 = a1;
   v112 = a1;
@@ -357,23 +355,21 @@ LABEL_118:
           goto LABEL_66;
         }
         v40 = (__int64)(v39 + 3);
-        *(_OWORD *)v127 = 0LL;
-        v128 = 0LL;
-        v129 = 0LL;
-        v41 = v39[5];
+        memset(&v127, 0, 32);
+        OwningThread = v39[5];
         if ( v39[6] > 7uLL )
         {
           v40 = *(_QWORD *)v40;
         }
-        if ( v41 > 0x7FFFFFFFFFFFFFFELL )
+        if ( OwningThread > 0x7FFFFFFFFFFFFFFELL )
         {
           std::_Xlen_string();
         }
-        if ( v41 > 7 )
+        if ( OwningThread > 7 )
         {
-          v129 = 7LL;
-          v13 = v41 | 7;
-          if ( (v41 | 7) > 0x7FFFFFFFFFFFFFFELL )
+          v127.LockSemaphore = HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4;
+          v13 = OwningThread | 7;
+          if ( (OwningThread | 7) > 0x7FFFFFFFFFFFFFFELL )
           {
             v13 = 0x7FFFFFFFFFFFFFFELL;
           }
@@ -381,45 +377,45 @@ LABEL_118:
           {
             v13 = 10LL;
           }
-          size_of = (void *)std::_Get_size_of_n<2>(v13 + 1);
+          size_of = (_RTL_CRITICAL_SECTION_DEBUG *)std::_Get_size_of_n<2>(v13 + 1);
           if ( (unsigned __int64)size_of >= 0x1000 )
           {
-            size_of = (void *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>((unsigned __int64)size_of);
+            size_of = (_RTL_CRITICAL_SECTION_DEBUG *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>((unsigned __int64)size_of);
           }
           else if ( size_of )
           {
-            size_of = operator new((__int64)size_of);
+            size_of = (_RTL_CRITICAL_SECTION_DEBUG *)operator new((__int64)size_of);
           }
-          v127[0] = size_of;
-          v128 = v41;
-          v129 = v13;
-          memcpy_0(size_of, (const void *)v40, 2 * v41 + 2);
-          v42 = v129;
-          v41 = v128;
+          v127.DebugInfo = size_of;
+          v127.OwningThread = (HANDLE)OwningThread;
+          v127.LockSemaphore = (HANDLE)v13;
+          memcpy_0(size_of, (const void *)v40, 2 * OwningThread + 2);
+          LockSemaphore = (unsigned __int64)v127.LockSemaphore;
+          OwningThread = (unsigned __int64)v127.OwningThread;
         }
         else
         {
-          v128 = v39[5];
-          v42 = 7LL;
-          v129 = 7LL;
-          *(_OWORD *)v127 = *(_OWORD *)v40;
+          v127.OwningThread = (HANDLE)v39[5];
+          LockSemaphore = 7LL;
+          v127.LockSemaphore = HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4;
+          *(_OWORD *)&v127.DebugInfo = *(_OWORD *)v40;
         }
-        v43 = v127;
-        v44 = v127[0];
-        if ( v42 > 7 )
+        v43 = (PRTL_CRITICAL_SECTION_DEBUG)&v127;
+        DebugInfo = v127.DebugInfo;
+        if ( LockSemaphore > 7 )
         {
-          v43 = (void **)v127[0];
+          v43 = v127.DebugInfo;
         }
         v45 = 0xCBF29CE484222325uLL;
         v46 = 0LL;
-        if ( 2 * v41 )
+        if ( 2 * OwningThread )
         {
           v13 = 0x100000001B3LL;
           do
           {
-            v45 = 0x100000001B3LL * (*((unsigned __int8 *)v43 + v46++) ^ (unsigned __int64)v45);
+            v45 = 0x100000001B3LL * (*((unsigned __int8 *)&v43->Type + v46++) ^ (unsigned __int64)v45);
           }
-          while ( v46 < 2 * v41 );
+          while ( v46 < 2 * OwningThread );
         }
         v47 = (__int64 *)v105[2 * (v45 & v107) + 1];
         if ( v47 == v103 )
@@ -434,12 +430,12 @@ LABEL_118:
           {
             v48 = (_QWORD *)*v48;
           }
-          v49 = v127;
-          if ( v42 > 7 )
+          v49 = (PRTL_CRITICAL_SECTION_DEBUG)&v127;
+          if ( LockSemaphore > 7 )
           {
-            v49 = (void **)v127[0];
+            v49 = v127.DebugInfo;
           }
-          if ( v41 == v47[4] )
+          if ( OwningThread == v47[4] )
           {
             break;
           }
@@ -450,7 +446,7 @@ LABEL_143:
           }
           v47 = (__int64 *)v47[1];
         }
-        v50 = v41;
+        v50 = OwningThread;
         v51 = (char *)v49 - (char *)v48;
         while ( v50 )
         {
@@ -474,18 +470,18 @@ LABEL_177:
         if ( !v47[6] )
         {
 LABEL_84:
-          if ( v42 > 7 )
+          if ( LockSemaphore > 7 )
           {
-            v64 = (const struct std::nothrow_t *)(2 * v42 + 2);
+            v64 = (const struct std::nothrow_t *)(2 * LockSemaphore + 2);
             v111 = (unsigned __int64)v64;
-            v101 = v44;
+            v101 = DebugInfo;
             if ( (unsigned __int64)v64 >= 0x1000 )
             {
               std::_Adjust_manually_vector_aligned(&v101, &v111);
               v64 = (const struct std::nothrow_t *)v111;
-              v44 = v101;
+              DebugInfo = v101;
             }
-            operator delete(v44, v64);
+            operator delete(DebugInfo, v64);
           }
           v14 = (__int64)(a2 + 3);
           v13 = (unsigned __int64)(a2 + 1);
@@ -529,15 +525,15 @@ LABEL_66:
           {
 LABEL_67:
             ++*(_QWORD *)(v13 + 24);
-            v57 = v127;
-            if ( v129 > 7 )
+            v57 = (PRTL_CRITICAL_SECTION_DEBUG)&v127;
+            if ( v127.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
             {
-              v57 = (void **)v127[0];
+              v57 = v127.DebugInfo;
             }
             v40 = 0xCBF29CE484222325uLL;
-            for ( n = 0LL; n < 2 * v128; ++n )
+            for ( n = 0LL; n < 2 * (__int64)v127.OwningThread; ++n )
             {
-              v40 = v54 * (*((unsigned __int8 *)v57 + n) ^ (unsigned __int64)v40);
+              v40 = v54 * (*((unsigned __int8 *)&v57->Type + n) ^ (unsigned __int64)v40);
             }
             v13 = v105[2 * (v107 & v40) + 1];
             v59 = v103;
@@ -550,12 +546,12 @@ LABEL_67:
                 {
                   v60 = (_QWORD *)*v60;
                 }
-                v61 = v127;
-                if ( v129 > 7 )
+                v61 = (PRTL_CRITICAL_SECTION_DEBUG)&v127;
+                if ( v127.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
                 {
-                  v61 = (void **)v127[0];
+                  v61 = v127.DebugInfo;
                 }
-                if ( v128 == *(_QWORD *)(v13 + 32) )
+                if ( v127.OwningThread == *(HANDLE *)(v13 + 32) )
                 {
                   break;
                 }
@@ -566,7 +562,7 @@ LABEL_145:
                 }
                 v13 = *(_QWORD *)(v13 + 8);
               }
-              v62 = v128;
+              v62 = (char *)v127.OwningThread;
               v63 = (char *)v61 - (char *)v60;
               while ( v62 )
               {
@@ -593,7 +589,7 @@ LABEL_186:
             v119 = 0LL;
             v13 = (unsigned __int64)std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);
             v119 = v13;
-            std::wstring::wstring(v13 + 16, (__int64)v127);
+            std::wstring::wstring(v13 + 16, &v127);
             *(_QWORD *)(v13 + 48) = 0LL;
             v87 = v104;
             v88 = v104 + 1;
@@ -655,8 +651,8 @@ LABEL_186:
               {
 LABEL_83:
                 --*(_QWORD *)(v13 + 48);
-                v42 = v129;
-                v44 = v127[0];
+                LockSemaphore = (unsigned __int64)v127.LockSemaphore;
+                DebugInfo = v127.DebugInfo;
                 goto LABEL_84;
               }
             }

@@ -67,7 +67,7 @@ __int64 __fastcall ExperienceManagerUtils::RaiseReactivatedEvent(
   HSTRING newString; // [rsp+40h] [rbp-C0h] BYREF
   int v30; // [rsp+48h] [rbp-B8h]
   __int64 v31; // [rsp+50h] [rbp-B0h] BYREF
-  int v32; // [rsp+58h] [rbp-A8h] BYREF
+  _FILETIME v32; // [rsp+58h] [rbp-A8h] BYREF
   unsigned int v33; // [rsp+60h] [rbp-A0h]
   IUnknown *v34; // [rsp+68h] [rbp-98h] BYREF
   __int64 v35; // [rsp+70h] [rbp-90h] BYREF
@@ -133,7 +133,7 @@ LABEL_10:
     }
     v31 = 0LL;
     if ( a7
-      && (v32 = 2,
+      && (v32.dwLowDateTime = 2,
           v34 = a7,
           Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v31),
           v20 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

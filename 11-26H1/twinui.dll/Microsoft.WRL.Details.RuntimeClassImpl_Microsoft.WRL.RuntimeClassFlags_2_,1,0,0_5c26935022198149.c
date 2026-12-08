@@ -19,12 +19,12 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   const struct _GUID *v5; // r10
   int CanCastTo; // ebx
   _QWORD *v7; // r8
-  _DWORD *v8; // r10
+  struct _GUID *v8; // r10
   __int64 v9; // r9
   int v10; // r11d
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     (*(void (__fastcall **)(Microsoft::WRL::FtmBase *))(*(_QWORD *)v4 + 8LL))(v4);

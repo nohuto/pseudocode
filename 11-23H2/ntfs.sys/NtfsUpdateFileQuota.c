@@ -88,19 +88,28 @@ void __fastcall NtfsUpdateFileQuota(__int64 a1, __int64 a2, __int64 *a3, int a4,
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC00000A2, 0x2A12ACu);
     }
-    NtfsRaiseStatusInternal(a1, -1073741662, 0, 0, 2757292LL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000A2, 0LL, 0LL, 2757292LL);
   }
   Bcb[1] = 0LL;
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, a2, 0LL, 0LL, 0, 0LL, 0, (unsigned int)v39) )
+  if ( !NtfsLookupInFileRecord(
+          (_LIST_ENTRY *)a1,
+          a2,
+          (UNICODE_STRING *)(a2 + 8),
+          (UNICODE_STRING *)0x10,
+          0LL,
+          0LL,
+          0,
+          0LL,
+          0,
+          (unsigned __int64)v39) )
   {
-    a4 = 2757323;
     NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x8F002A12CBLL, v10, (_DWORD *)(a2 + 8), a2, 0);
     NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x8F002A12CBLL);
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x2A12CBu);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 2757323LL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 2757323LL);
   }
   v11 = v39[0] + *(unsigned __int16 *)(v39[0] + 20);
   v28 = *(_QWORD *)(v11 + 56) + *a3;
@@ -137,122 +146,118 @@ void __fastcall NtfsUpdateFileQuota(__int64 a1, __int64 a2, __int64 *a3, int a4,
               (__int64)&v31,
               (__int64)v37,
               v8 + 16) >= 0
-    && (unsigned int)v32 >= 0x38 )
+    && (unsigned int)v32 >= 0x38
+    && (v15 = v33, 4 * *((unsigned __int8 *)v33 + 49) + 56 == (_DWORD)v32) )
   {
-    v15 = v33;
-    if ( 4 * *((unsigned __int8 *)v33 + 49) + 56 == (_DWORD)v32 )
+    v16 = v8 + 56;
+    v29 = v8 + 56;
+    *(_OWORD *)(v8 + 56) = *(_OWORD *)v33;
+    *(_OWORD *)(v8 + 72) = *((_OWORD *)v15 + 1);
+    *(_OWORD *)(v8 + 88) = *((_OWORD *)v15 + 2);
+    v17 = *(_QWORD *)(v8 + 64);
+    v18 = 0LL;
+    v19 = *a3 + v17 < 0;
+    *(_QWORD *)(v8 + 64) = *a3 + v17;
+    if ( v19 )
     {
-      v16 = v8 + 56;
-      v29 = v8 + 56;
-      *(_OWORD *)(v8 + 56) = *(_OWORD *)v33;
-      *(_OWORD *)(v8 + 72) = *((_OWORD *)v15 + 1);
-      *(_OWORD *)(v8 + 88) = *((_OWORD *)v15 + 2);
-      v17 = *(_QWORD *)(v8 + 64);
-      v18 = 0LL;
-      v19 = *a3 + v17 < 0;
-      *(_QWORD *)(v8 + 64) = *a3 + v17;
-      if ( v19 )
-      {
-        *(_QWORD *)(v8 + 64) = 0LL;
-      }
-      v27 = 16;
-      if ( *(_BYTE *)(a1 + 28) == 18 )
-      {
-        v16 = v29;
-        v30 = (_QWORD *)(v29 + 16);
-        *(_QWORD *)(v29 + 16) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-        v27 = 24;
-      }
-      else
-      {
-        v30 = (_QWORD *)(v8 + 72);
-      }
-      if ( !a5 || *a3 <= 0 )
-      {
-        goto LABEL_46;
-      }
-      if ( (unsigned __int64)TotalUserQuotaCharge(v9, v16, v8) <= *(_QWORD *)(v16 + 32)
-        || TotalUserQuotaCharge(v9, v16, v8) < *(_QWORD *)(v16 + 32) + (unsigned __int64)*(unsigned int *)(v9 + 356) )
-      {
-        goto LABEL_40;
-      }
-      *v30 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-      v20 = *(_DWORD *)(v9 + 4504);
-      v16 = v29;
-      if ( (v20 & 0x100) != 0
-        && ((*(_DWORD *)(v29 + 4) & 2) == 0
-         || *(_QWORD *)&SharedUserData.SystemTime.LowPart > (unsigned __int64)(NtfsMaxQuotaNotifyRate
-                                                                             + *(_QWORD *)(v29 + 40))) )
-      {
-        if ( (v20 & 0x20) != 0 && *(_DWORD *)(v9 + 4688) != *(_DWORD *)(v8 + 4) )
-        {
-          NtfsPostUserLimit(a1, v9, v8);
-          v21 = *a3;
-          if ( *a3 <= 0 )
-          {
-            v21 = -*a3;
-          }
-          NtfsAllocateDiskFullContext(a1, v21);
-          if ( NtfsStatusDebugFlags )
-          {
-            NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0x2A136Fu);
-          }
-          NtfsRaiseStatusInternal(a1, -1073741697, 0, a2, 2757487LL);
-        }
-        v22 = RtlLengthSid(v33 + 6);
-        if ( NtfsLogEvent(a1, v33, v22 + 48, 1, 1074004005, 0) )
-        {
-          *(_QWORD *)(v8 + 96) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-          *(_DWORD *)(v16 + 4) |= 2u;
-          v27 = 48;
-        }
-        goto LABEL_40;
-      }
-      if ( (v20 & 0x20) == 0 || *(_DWORD *)(v9 + 4688) == *(_DWORD *)(v8 + 4) )
-      {
-LABEL_40:
-        if ( (unsigned __int64)TotalUserQuotaCharge(v9, v16, v8) > *(_QWORD *)(v16 + 24) )
-        {
-          *v30 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-          v16 = v29;
-          if ( *(_QWORD *)&SharedUserData.SystemTime.LowPart > (unsigned __int64)(NtfsMaxQuotaNotifyRate
-                                                                                + *(_QWORD *)(v29 + 40)) )
-          {
-            if ( (*(_DWORD *)(v9 + 4504) & 0x80u) != 0 )
-            {
-              v23 = RtlLengthSid(v33 + 6);
-              if ( NtfsLogEvent(a1, v33, v23 + 48, 1, 1074004004, 0) )
-              {
-                *(_QWORD *)(v16 + 40) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-                v27 = 48;
-              }
-            }
-            *(_DWORD *)(v16 + 4) &= ~2u;
-          }
-        }
-LABEL_46:
-        *(_DWORD *)(v16 + 4) &= ~4u;
-        *((_QWORD *)&v31 + 1) = v8 + 4;
-        v33 = (_QWORD *)v16;
-        LODWORD(v32) = v27;
-        NtOfsUpdateRecord((_LIST_ENTRY *)a1, *(_QWORD *)(v9 + 136), v18, (__int64)&v31, v26, v8 + 16, (__int64)v37);
-        goto LABEL_55;
-      }
-      v25 = *a3;
-      if ( *a3 <= 0 )
-      {
-        v25 = -*a3;
-      }
-      NtfsAllocateDiskFullContext(a1, v25);
-      if ( NtfsStatusDebugFlags )
-      {
-        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0x2A1393u);
-      }
-      NtfsRaiseStatusInternal(a1, -1073741697, 0, a2, 2757523LL);
+      *(_QWORD *)(v8 + 64) = 0LL;
     }
+    v27 = 16;
+    if ( *(_BYTE *)(a1 + 28) == 18 )
+    {
+      v16 = v29;
+      v30 = (_QWORD *)(v29 + 16);
+      *(_QWORD *)(v29 + 16) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+      v27 = 24;
+    }
+    else
+    {
+      v30 = (_QWORD *)(v8 + 72);
+    }
+    if ( a5 && *a3 > 0 )
+    {
+      if ( (unsigned __int64)TotalUserQuotaCharge(v9, v16, v8) > *(_QWORD *)(v16 + 32)
+        && TotalUserQuotaCharge(v9, v16, v8) >= *(_QWORD *)(v16 + 32) + (unsigned __int64)*(unsigned int *)(v9 + 356) )
+      {
+        *v30 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+        v20 = *(_DWORD *)(v9 + 4504);
+        v16 = v29;
+        if ( (v20 & 0x100) == 0
+          || (*(_DWORD *)(v29 + 4) & 2) != 0
+          && *(_QWORD *)&SharedUserData.SystemTime.LowPart <= (unsigned __int64)(NtfsMaxQuotaNotifyRate
+                                                                               + *(_QWORD *)(v29 + 40)) )
+        {
+          if ( (v20 & 0x20) != 0 && *(_DWORD *)(v9 + 4688) != *(_DWORD *)(v8 + 4) )
+          {
+            v25 = *a3;
+            if ( *a3 <= 0 )
+            {
+              v25 = -*a3;
+            }
+            NtfsAllocateDiskFullContext(a1, v25);
+            if ( NtfsStatusDebugFlags )
+            {
+              NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0x2A1393u);
+            }
+            NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000007F, 0LL, (_LIST_ENTRY *)a2, 2757523LL);
+          }
+        }
+        else
+        {
+          if ( (v20 & 0x20) != 0 && *(_DWORD *)(v9 + 4688) != *(_DWORD *)(v8 + 4) )
+          {
+            NtfsPostUserLimit(a1, v9, v8);
+            v21 = *a3;
+            if ( *a3 <= 0 )
+            {
+              v21 = -*a3;
+            }
+            NtfsAllocateDiskFullContext(a1, v21);
+            if ( NtfsStatusDebugFlags )
+            {
+              NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0x2A136Fu);
+            }
+            NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000007F, 0LL, (_LIST_ENTRY *)a2, 2757487LL);
+          }
+          v22 = RtlLengthSid(v33 + 6);
+          if ( NtfsLogEvent(a1, v33, v22 + 48, 1, 1074004005, 0) )
+          {
+            *(_QWORD *)(v8 + 96) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+            *(_DWORD *)(v16 + 4) |= 2u;
+            v27 = 48;
+          }
+        }
+      }
+      if ( (unsigned __int64)TotalUserQuotaCharge(v9, v16, v8) > *(_QWORD *)(v16 + 24) )
+      {
+        *v30 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+        v16 = v29;
+        if ( *(_QWORD *)&SharedUserData.SystemTime.LowPart > (unsigned __int64)(NtfsMaxQuotaNotifyRate
+                                                                              + *(_QWORD *)(v29 + 40)) )
+        {
+          if ( (*(_DWORD *)(v9 + 4504) & 0x80u) != 0 )
+          {
+            v23 = RtlLengthSid(v33 + 6);
+            if ( NtfsLogEvent(a1, v33, v23 + 48, 1, 1074004004, 0) )
+            {
+              *(_QWORD *)(v16 + 40) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+              v27 = 48;
+            }
+          }
+          *(_DWORD *)(v16 + 4) &= ~2u;
+        }
+      }
+    }
+    *(_DWORD *)(v16 + 4) &= ~4u;
+    *((_QWORD *)&v31 + 1) = v8 + 4;
+    v33 = (_QWORD *)v16;
+    LODWORD(v32) = v27;
+    NtOfsUpdateRecord((_LIST_ENTRY *)a1, *(_QWORD *)(v9 + 136), v18, (__int64)&v31, v26, v8 + 16, (__int64)v37);
   }
-  NtfsMarkQuotaCorrupt(a1, *(_QWORD *)(a1 + 96));
-LABEL_55:
+  else
+  {
+    NtfsMarkQuotaCorrupt(a1, *(_QWORD *)(a1 + 96));
+  }
   NtfsCleanupAttributeContext(v24, v39);
   if ( Bcb[1] )
   {

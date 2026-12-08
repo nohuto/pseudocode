@@ -24,8 +24,8 @@ __int64 __fastcall AccountActionsUI::Create(
 {
   __int64 *v8; // r14
   int v13; // esi
-  int v14; // eax
-  __int64 v15; // rbx
+  int SettingsPopup; // eax
+  __int64 *v15; // rbx
   AccountActionsUI *v16; // rax
   __int64 v17; // rdi
   __int64 v19[4]; // [rsp+40h] [rbp-38h] BYREF
@@ -37,22 +37,22 @@ __int64 __fastcall AccountActionsUI::Create(
     memset(v19, 0, 24);
     v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)v19,
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             11452LL);
     if ( v13 >= 0 )
     {
       a8 = 0LL;
-      v14 = CreateSettingsPopup(v19[0], a3, &a8);
-      v15 = (__int64)a8;
-      if ( v14 >= 0 )
+      SettingsPopup = CreateSettingsPopup(v19[0], a3, (_EVENT_DATA_DESCRIPTOR *)&a8);
+      v15 = a8;
+      if ( SettingsPopup >= 0 )
       {
         v16 = (AccountActionsUI *)DirectUI::HAllocAndZero((DirectUI *)0x160);
         v17 = (__int64)v16;
         if ( v16 )
         {
           AccountActionsUI::AccountActionsUI(v16);
-          if ( (int)AccountActionsUI::Initialize(v17, a1, a2, v15, a4, a5, a6, a7) < 0
-            || (*(int (__fastcall **)(__int64, __int64))(*(_QWORD *)v15 + 352LL))(v15, v17) < 0 )
+          if ( (int)AccountActionsUI::Initialize(v17, a1, a2, (__int64)v15, a4, a5, a6, a7) < 0
+            || (*(int (__fastcall **)(__int64 *, __int64))(*v15 + 352))(v15, v17) < 0 )
           {
             DirectUI::Element::Destroy(v17, 0LL);
           }
@@ -64,7 +64,7 @@ __int64 __fastcall AccountActionsUI::Create(
       }
       if ( v15 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+        (*(void (__fastcall **)(__int64 *))(*v15 + 16))(v15);
       }
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);

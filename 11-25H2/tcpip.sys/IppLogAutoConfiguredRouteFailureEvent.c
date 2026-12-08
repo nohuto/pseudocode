@@ -6,14 +6,20 @@
  *     McTemplateK0qqsqqqbr3br4qqq_EtwWriteTransfer
  */
 
-char __fastcall IppLogAutoConfiguredRouteFailureEvent(__int64 a1, _DWORD *a2, __int64 a3, int *a4, char a5, int *a6)
+char __fastcall IppLogAutoConfiguredRouteFailureEvent(
+        __int64 a1,
+        _DWORD *a2,
+        __int64 a3,
+        int *a4,
+        char a5,
+        IN_ADDR *a6)
 {
-  __int64 v6; // rbp
-  __int64 v7; // rbx
+  int *v6; // rbp
+  IN_ADDR *v7; // rbx
   int v8; // r10d
   int v9; // edi
   int v10; // esi
-  int v11; // r11d
+  ULONG S_addr; // r11d
   char v12; // r14
   char result; // al
 
@@ -22,7 +28,7 @@ char __fastcall IppLogAutoConfiguredRouteFailureEvent(__int64 a1, _DWORD *a2, __
   v8 = 0;
   v9 = 0;
   LOBYTE(v10) = 0;
-  LOBYTE(v11) = 0;
+  LOBYTE(S_addr) = 0;
   v12 = 4;
   result = (char)a6;
   if ( (int *)a3 == &Ipv4Global )
@@ -30,17 +36,17 @@ char __fastcall IppLogAutoConfiguredRouteFailureEvent(__int64 a1, _DWORD *a2, __
     v10 = *a4;
     if ( a6 )
     {
-      v11 = *a6;
+      S_addr = a6->S_un.S_addr;
     }
   }
   else
   {
     v12 = 6;
-    v6 = (__int64)a4;
+    v6 = a4;
     v8 = 16;
     if ( a6 )
     {
-      v7 = (__int64)a6;
+      v7 = a6;
       v9 = 16;
     }
   }
@@ -59,10 +65,10 @@ char __fastcall IppLogAutoConfiguredRouteFailureEvent(__int64 a1, _DWORD *a2, __
                v8,
                v9,
                a5,
-               v6,
-               v7,
+               (__int64)v6,
+               (__int64)v7,
                v10,
-               v11,
+               S_addr,
                v12);
     }
   }

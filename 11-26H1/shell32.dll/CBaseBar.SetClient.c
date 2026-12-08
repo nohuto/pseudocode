@@ -11,12 +11,12 @@
 
 __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a2)
 {
-  __int64 *v2; // rdi
+  IUnknown *v2; // rdi
   __int64 v5; // rcx
   __int64 v6; // rcx
   int v7; // esi
 
-  v2 = (__int64 *)(this + 48);
+  v2 = (IUnknown *)(this + 48);
   if ( *(_QWORD *)(this + 48) )
   {
     *(_QWORD *)(this + 72) = 0LL;
@@ -31,11 +31,11 @@ __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)(this + 64));
+    SafeRelease<IUpdatableItemSet>((IUnknown *)(this + 64));
     SafeRelease<IUpdatableItemSet>(v2);
   }
   v7 = 0;
-  *v2 = (__int64)a2;
+  v2->lpVtbl = (struct IUnknownVtbl *)a2;
   if ( a2 )
   {
     ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
@@ -48,16 +48,16 @@ __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a
         return 2147942414LL;
       }
     }
-    v7 = (**(__int64 (__fastcall ***)(__int64, GUID *, char *))*v2)(
-           *v2,
+    v7 = (*(__int64 (__fastcall **)(struct IUnknownVtbl *, GUID *, unsigned __int64))v2->lpVtbl->QueryInterface)(
+           v2->lpVtbl,
            &GUID_ea5f2d61_e008_11cf_99cb_00c04fd64497,
-           (char *)(this + 64));
+           this + 64);
     if ( v7 >= 0 )
     {
-      v7 = (**(__int64 (__fastcall ***)(__int64, GUID *, char *))*v2)(
-             *v2,
+      v7 = (*(__int64 (__fastcall **)(struct IUnknownVtbl *, GUID *, unsigned __int64))v2->lpVtbl->QueryInterface)(
+             v2->lpVtbl,
              &GUID_eb0fe175_1a3a_11d0_89b3_00a0c90a90ac,
-             (char *)(this + 56));
+             this + 56);
       if ( v7 >= 0 )
       {
         v7 = (*(__int64 (__fastcall **)(_QWORD, unsigned __int64))(**(_QWORD **)(this + 56) + 40LL))(
@@ -65,7 +65,7 @@ __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a
                this & -(__int64)(this != 16));
         if ( v7 >= 0 )
         {
-          IUnknown_GetWindow((IUnknown *)*v2, (HWND *)(this + 72));
+          IUnknown_GetWindow((IUnknown *)v2->lpVtbl, (HWND *)(this + 72));
         }
       }
     }

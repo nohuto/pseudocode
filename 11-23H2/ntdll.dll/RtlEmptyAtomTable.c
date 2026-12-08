@@ -17,7 +17,7 @@ NTSTATUS RtlEmptyAtomTable(PVOID AtomTableHandle, BOOLEAN IncludePinnedAtoms)
   _BYTE *v7; // rbx
   __int64 v9; // rdx
 
-  if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
+  if ( !RtlpLockAtomTable((_RTL_SRWLOCK *)AtomTableHandle) )
   {
     return STATUS_INVALID_PARAMETER;
   }

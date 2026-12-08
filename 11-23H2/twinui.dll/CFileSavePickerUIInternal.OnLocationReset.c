@@ -18,13 +18,13 @@ __int64 __fastcall CFileSavePickerUIInternal::OnLocationReset(CFileSavePickerUII
   __int64 v8[3]; // [rsp+38h] [rbp-28h] BYREF
   __int64 v9; // [rsp+50h] [rbp-10h] BYREF
   __int64 v10; // [rsp+70h] [rbp+10h] BYREF
-  __int64 v11; // [rsp+78h] [rbp+18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+78h] [rbp+18h] BYREF
 
   CInvoker<Windows::Storage::Pickers::Provider::IFileSavePickerUIInternal *,IInspectable *,CFileSavePickerUIInternal,Windows::Foundation::ITypedEventHandler<Windows::Storage::Pickers::Provider::FileSavePickerUIInternal *,IInspectable *>>::CInvoker<Windows::Storage::Pickers::Provider::IFileSavePickerUIInternal *,IInspectable *,CFileSavePickerUIInternal,Windows::Foundation::ITypedEventHandler<Windows::Storage::Pickers::Provider::FileSavePickerUIInternal *,IInspectable *>>(
     (__int64)v7,
     (int (__fastcall ***)(_QWORD, GUID *, IUnknown **))this - 3,
     a3);
-  v11 = 0LL;
+  v11.Ptr = 0LL;
   v10 = 0LL;
   v3 = _lambda_319e580b8c8fe99d3abe75e08ddebadc_::_lambda_319e580b8c8fe99d3abe75e08ddebadc_(
          (__int64)v8,

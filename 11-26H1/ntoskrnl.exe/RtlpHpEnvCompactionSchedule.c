@@ -52,7 +52,7 @@ __int64 __fastcall RtlpHpEnvCompactionSchedule(__int64 a1)
       KeBugCheckEx(0xC7u, 9uLL, v4, (ULONG_PTR)BugCheckParameter3, 0LL);
     }
     ExpCheckForFreedEnhancedTimer(v2);
-    KeSetTimer2(v2, -10000000LL, 0LL, (__int64)BugCheckParameter3);
+    KeSetTimer2(v2, -10000000LL, 0LL, (PEXT_SET_PARAMETERS)BugCheckParameter3);
   }
   return 0LL;
 }

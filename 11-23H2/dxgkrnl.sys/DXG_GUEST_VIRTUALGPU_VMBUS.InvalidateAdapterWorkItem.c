@@ -15,6 +15,6 @@ void __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::InvalidateAdapterWorkItem(
   {
     VgpuTrace(1, 0, DeviceObject, L"DxgkInvalidateDeviceState", 0LL);
   }
-  DxgkInvalidateDeviceState((__int64)DeviceObject);
+  DxgkInvalidateDeviceState(DeviceObject);
   IoFreeWorkItem(Context);
 }

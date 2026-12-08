@@ -7,10 +7,10 @@
  *     <none>
  */
 
-_QWORD *__fastcall PortPassThroughExGetDataBuffers(__int64 a1, __int64 a2, char a3, _QWORD *a4, _QWORD *a5)
+_QWORD *__fastcall PortPassThroughExGetDataBuffers(__int64 a1, _IRP *a2, char a3, _QWORD *a4, _QWORD *a5)
 {
-  __int64 v5; // r10
-  __int64 v6; // rax
+  char *v5; // r10
+  char *v6; // rax
   _QWORD *result; // rax
 
   v5 = 0LL;
@@ -18,11 +18,11 @@ _QWORD *__fastcall PortPassThroughExGetDataBuffers(__int64 a1, __int64 a2, char 
   {
     if ( a3 )
     {
-      v6 = *(_QWORD *)(a1 + 40);
+      v6 = *(char **)(a1 + 40);
     }
     else
     {
-      v6 = *(_QWORD *)(a1 + 40) + *(_QWORD *)(a2 + 24);
+      v6 = (char *)a2->AssociatedIrp.MasterIrp + *(_QWORD *)(a1 + 40);
     }
   }
   else
@@ -34,11 +34,11 @@ _QWORD *__fastcall PortPassThroughExGetDataBuffers(__int64 a1, __int64 a2, char 
   {
     if ( a3 )
     {
-      v5 = *(_QWORD *)(a1 + 48);
+      v5 = *(char **)(a1 + 48);
     }
     else
     {
-      v5 = *(_QWORD *)(a1 + 48) + *(_QWORD *)(a2 + 24);
+      v5 = (char *)a2->AssociatedIrp.MasterIrp + *(_QWORD *)(a1 + 48);
     }
   }
   result = a5;

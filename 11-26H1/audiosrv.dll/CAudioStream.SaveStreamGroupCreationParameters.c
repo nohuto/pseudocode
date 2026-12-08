@@ -31,11 +31,11 @@ __int64 __fastcall CAudioStream::SaveStreamGroupCreationParameters(
   const char *v9; // r9
   LPVOID *v10; // rdx
   struct StreamGroupParams *v11; // rcx
-  __int64 *v12; // rax
+  void **v12; // rax
   __int64 v13; // rcx
-  __int64 *v14; // rdi
+  void **v14; // rdi
   __int64 v15; // rsi
-  __int64 *i; // rbx
+  void **i; // rbx
   void *v17; // r14
   unsigned __int16 *v18; // rbx
   void *v19; // rax
@@ -94,7 +94,7 @@ LABEL_35:
   {
     return 0LL;
   }
-  v12 = (__int64 *)operator new[](0x10uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v12 = (void **)operator new[](0x10uLL, (const struct std::nothrow_t *)&std::nothrow);
   v14 = v12;
   if ( !v12 )
   {
@@ -111,7 +111,7 @@ LABEL_29:
   }
   *v12 = 0LL;
   v12[1] = 0LL;
-  v38 = (void **)v12;
+  v38 = v12;
   v15 = *((_QWORD *)a3 + 1);
   i = v12;
   if ( !v15 )
@@ -134,7 +134,7 @@ LABEL_19:
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
     (void **)&Size,
     0LL);
-  v32 = _AllocString<CTCoAllocPolicy>(v31, v30, *(const wchar_t **)(v15 + 24), &Size);
+  v32 = _AllocString<CTCoAllocPolicy>(v31, v30, *(const wchar_t **)(v15 + 24), (IMMDevice *)&Size);
   v7 = v32;
   if ( v32 < 0 )
   {
@@ -174,13 +174,13 @@ LABEL_10:
       {
         *(_OWORD *)&v21[16 * (unsigned int)v23 + 68] = *(_OWORD *)(v15 + 16LL * (unsigned int)v23 + 68);
       }
-      v24 = (void *)v14[1];
-      v14[1] = (__int64)v22;
+      v24 = v14[1];
+      v14[1] = v22;
       if ( v24 )
       {
         operator delete(v24, (const struct std::nothrow_t *)0x58);
       }
-      v25 = (void *)*v14;
+      v25 = *v14;
       *v14 = 0LL;
       if ( v25 )
       {
@@ -189,7 +189,7 @@ LABEL_10:
       v13 = *(_QWORD *)a3;
       if ( *(_QWORD *)a3 )
       {
-        *v14 = v13;
+        *v14 = (void *)v13;
         (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v13 + 8LL))(v13, v23);
       }
       else
@@ -209,7 +209,7 @@ LABEL_10:
     {
       CoTaskMemFree(v17);
     }
-    MODE_PARAMS::~MODE_PARAMS((void **)v14);
+    MODE_PARAMS::~MODE_PARAMS(v14);
     operator delete(v14, (const struct std::nothrow_t *)0x10);
   }
   else
@@ -224,7 +224,7 @@ LABEL_10:
     {
       CoTaskMemFree(v17);
     }
-    std::default_delete<MODE_PARAMS>::operator()(v28, (void **)v14);
+    std::default_delete<MODE_PARAMS>::operator()(v28, v14);
   }
   return (unsigned int)v7;
 }

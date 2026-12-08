@@ -31,7 +31,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CInsightsExperienc
   {
     v6 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Foundation::IClosable,ILightDismissNotification,IImmersiveMonitorNotification,Windows::Internal::Shell::Experience::IInsightsExperienceManager>>(
            (__int64)v5,
-           (__int64)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+           &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
            a1);
   }
   if ( v5 )

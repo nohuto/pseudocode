@@ -22,14 +22,14 @@
 
 void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rdi
+  struct D2D_RECT_F *v4; // rdi
   __int64 v5; // r8
   const char *v6; // r9
-  __int64 v7; // rbx
-  __int64 v8; // rbx
+  struct D2D_RECT_F *v7; // rbx
+  struct D2D_RECT_F *v8; // rbx
   __int64 v9; // rdi
   __int64 v10; // rdi
-  __int64 v11; // rdi
+  struct D2D_RECT_F *v11; // rdi
   __int128 *v12; // rax
   __int64 *v13; // rcx
   __int128 v14; // xmm0
@@ -55,7 +55,7 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, 
   {
     CMergedRectBase<8>::Optimize(a1 + 16);
   }
-  v4 = a1 + 20;
+  v4 = (struct D2D_RECT_F *)(a1 + 20);
   gsl::details::extent_type<-1>::extent_type<-1>(&v23, *(unsigned int *)(a1 + 16));
   if ( v23 == -1 || a1 == -20 && v23 )
   {
@@ -63,15 +63,14 @@ LABEL_20:
     ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
     __debugbreak();
   }
-  v7 = v4 + 16 * v23;
+  v7 = &v4[v23];
   while ( v4 != v7 )
   {
-    CMergedRectBase<8>::Add(&v29, v4, v5, v6);
-    v4 += 16LL;
+    CMergedRectBase<8>::Add(&v29, v4++, v5, v6);
   }
   if ( *(_BYTE *)(a2 + 2324) )
   {
-    v8 = a2 + 2308;
+    v8 = (struct D2D_RECT_F *)(a2 + 2308);
     *(_QWORD *)&v26.left = 1LL;
     *(_QWORD *)&v26.right = a2 + 2308;
     if ( a2 == -2308 )
@@ -82,7 +81,7 @@ LABEL_20:
   }
   else
   {
-    v8 = a2 + 20;
+    v8 = (struct D2D_RECT_F *)(a2 + 20);
     gsl::details::extent_type<-1>::extent_type<-1>(&v26, *(unsigned int *)(a2 + 16));
     v9 = *(_QWORD *)&v26.left;
     *(_QWORD *)&v26.right = a2 + 20;
@@ -93,11 +92,10 @@ LABEL_20:
   }
   if ( !*(_BYTE *)(a1 + 2272) )
   {
-    v11 = v8 + 16 * v9;
+    v11 = &v8[v9];
     while ( v8 != v11 )
     {
-      CMergedRectBase<8>::Add(&v29, v8, v5, v6);
-      v8 += 16LL;
+      CMergedRectBase<8>::Add(&v29, v8++, v5, v6);
     }
   }
   if ( !v30[436] )
@@ -151,7 +149,7 @@ LABEL_20:
           &v23);
         if ( v26.right > v26.left && v26.bottom > v26.top )
         {
-          CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (__int64)&v26, v20, v21);
+          CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), &v26, v20, v21);
           v22 = *(const struct FastRegion::Internal::CRgnData ***)(a1 + 464);
           if ( v22 )
           {

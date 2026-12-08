@@ -12,8 +12,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned __int64,tip2::tip_test<
         __int64 a2,
         __int64 a3)
 {
-  _QWORD *v5; // r12
-  _QWORD *v6; // r15
+  __int64 *v5; // r12
+  __int64 *v6; // r15
   __int64 v7; // rsi
   __int64 v8; // rax
   __int64 v9; // r10
@@ -23,19 +23,19 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned __int64,tip2::tip_test<
   __int64 v13; // r13
   bool v14; // bl
   __int64 v15; // rcx
-  _QWORD *v16; // rax
+  __int64 *v16; // rax
   __int64 v18; // rax
   __int64 v19; // r12
   bool v20; // bl
   _QWORD *v21; // [rsp+20h] [rbp-58h] BYREF
-  _QWORD *v22; // [rsp+28h] [rbp-50h]
+  __int64 *v22; // [rsp+28h] [rbp-50h]
   __int64 v23; // [rsp+30h] [rbp-48h]
   __int64 v25; // [rsp+88h] [rbp+10h]
 
   if ( a2 != a3 )
   {
-    v5 = *(_QWORD **)(a2 + 8);
-    v6 = (_QWORD *)a1[1];
+    v5 = *(__int64 **)(a2 + 8);
+    v6 = (__int64 *)a1[1];
     v7 = a1[3];
     v23 = a2;
     v21 = a1 + 1;

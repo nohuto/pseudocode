@@ -20,18 +20,18 @@ void __fastcall TxfUndoDeleteFile(
         _QWORD *a7)
 {
   bool v7; // cf
-  __int64 v9; // rbp
+  CLFS_LSN *v9; // rbp
   CLFS_LSN *plsn2; // rdx
   signed int v13; // eax
   NTSTATUS v14; // ebx
   _QWORD *v15; // rax
-  _QWORD *v16; // rsi
+  __int64 v16; // rsi
   __int64 v17; // rdx
   _QWORD *v18; // rcx
   __int64 v19; // [rsp+80h] [rbp+18h] BYREF
 
   v7 = *(_DWORD *)(a3 + 64) < 0xC8u;
-  v9 = (__int64)a5;
+  v9 = a5;
   LOBYTE(v19) = 0;
   if ( v7 )
   {
@@ -75,13 +75,13 @@ void __fastcall TxfUndoDeleteFile(
       if ( v9 )
       {
         v15 = *(_QWORD **)(a2 + 184);
-        v16 = (_QWORD *)(a2 + 176);
-        if ( v15 != v16 )
+        v16 = a2 + 176;
+        if ( v15 != (_QWORD *)v16 )
         {
           while ( v15[3] != *(_QWORD *)(a3 + 8) )
           {
             v15 = (_QWORD *)v15[1];
-            if ( v15 == v16 )
+            if ( v15 == (_QWORD *)v16 )
             {
               return;
             }

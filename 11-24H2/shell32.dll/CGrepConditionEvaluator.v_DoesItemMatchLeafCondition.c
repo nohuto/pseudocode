@@ -42,14 +42,13 @@ __int64 __fastcall CGrepConditionEvaluator::v_DoesItemMatchLeafCondition(
   struct tagPROPVARIANT *v22; // rsi
   ULONG pulRet; // [rsp+40h] [rbp-49h] BYREF
   int v25; // [rsp+44h] [rbp-45h]
-  int v26; // [rsp+48h] [rbp-41h] BYREF
+  LONG v26; // [rsp+48h] [rbp-41h] BYREF
   enum tagCONDITION_OPERATION v27; // [rsp+4Ch] [rbp-3Dh]
   struct tagPROPVARIANT *v28; // [rsp+50h] [rbp-39h]
   int *v29; // [rsp+58h] [rbp-31h]
-  __int16 v30; // [rsp+60h] [rbp-29h] BYREF
-  int v31; // [rsp+68h] [rbp-21h]
+  PROPVARIANT v30; // [rsp+60h] [rbp-29h] BYREF
   struct ICondition *pitem; // [rsp+78h] [rbp-11h] BYREF
-  int v33[2]; // [rsp+80h] [rbp-9h] BYREF
+  int v32[2]; // [rsp+80h] [rbp-9h] BYREF
 
   appended = 0;
   v9 = a4;
@@ -108,13 +107,13 @@ LABEL_17:
           v17 = (HDSA *)*((_QWORD *)this + 26);
           if ( v17 )
           {
-            v33[1] = 0;
-            v33[0] = 0;
+            v32[1] = 0;
+            v32[0] = 0;
             pitem = a5;
             v18 = CDSA_Base<CONDITIONBITSSETCACHE>::Search(v17, (const struct CONDITIONBITSSETCACHE *)&pitem);
             if ( v18 == -1 )
             {
-              appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v33);
+              appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v32);
               if ( appended < 0 )
               {
                 goto LABEL_31;
@@ -124,24 +123,24 @@ LABEL_17:
               {
                 goto LABEL_31;
               }
-              v19 = v33[0];
+              v19 = v32[0];
             }
             else
             {
               v19 = *((_DWORD *)DSA_GetItemPtr(**((HDSA **)this + 26), v18) + 2);
-              v33[0] = v19;
+              v32[0] = v19;
             }
             if ( v19 )
             {
               v20 = *((_QWORD *)this + 5);
               v26 = 0;
-              appended = (*(__int64 (__fastcall **)(__int64, _QWORD, int *))(*(_QWORD *)v20 + 48LL))(v20, pulRet, &v26);
+              appended = (*(__int64 (__fastcall **)(__int64, _QWORD, LONG *))(*(_QWORD *)v20 + 48LL))(v20, pulRet, &v26);
               if ( appended >= 0 )
               {
                 pulRet = 0;
-                v30 = 19;
-                v31 = v26;
-                appended = BitwiseCompareValues((__int64)v28, (__int64)&v30, v33[0], a6, (int *)&pulRet);
+                v30.vt = 19;
+                v30.lVal = v26;
+                appended = BitwiseCompareValues(v28, &v30, v32[0], a6, (int *)&pulRet);
                 if ( appended >= 0 )
                 {
                   *(_DWORD *)a7 = 2 - (pulRet != 0);

@@ -25,7 +25,7 @@ __int64 __fastcall WfpQueryOutgoingPhysicalInterfaceForTunnel(
   int v10; // r11d
   __int64 *v11; // rdi
   __int64 result; // rax
-  char v13; // [rsp+40h] [rbp+8h] BYREF
+  _LOCK_STATE_EX v13; // [rsp+40h] [rbp+8h] BYREF
 
   v7 = a3;
   if ( a2 )
@@ -61,8 +61,8 @@ __int64 __fastcall WfpQueryOutgoingPhysicalInterfaceForTunnel(
     default:
       return 3221225474LL;
   }
-  v13 = 0;
-  result = WfpQueryRealNextHopInterface(v10, (__int16 *)v7, v9, v11, &v13);
+  v13.OldIrql = 0;
+  result = WfpQueryRealNextHopInterface(v10, v7, v9, v11, &v13);
   if ( (_DWORD)result == -1073741275 )
   {
     if ( a2 )
@@ -75,7 +75,7 @@ __int64 __fastcall WfpQueryOutgoingPhysicalInterfaceForTunnel(
   {
     return IppInspectQueryRealNextHopInterface(a4, a2, v11, a6);
   }
-  if ( v13 )
+  if ( v13.OldIrql )
   {
     IppDereferenceInterface((PVOID)*v11);
     return IppInspectQueryRealNextHopInterface(a4, a2, v11, a6);

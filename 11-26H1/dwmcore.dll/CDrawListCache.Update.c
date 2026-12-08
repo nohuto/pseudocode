@@ -647,7 +647,11 @@ LABEL_91:
       v93[6] = v57.m128_i32[0];
       v93[7] = v61;
       LODWORD(v94) = v60;
-      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v93, (float *)v97 + 16, (float *)v97 + 17, 0LL) )
+      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective(
+              (__int64)v93,
+              (struct D2D_SIZE_F *)v97 + 8,
+              (float *)v97 + 17,
+              0LL) )
       {
         *((_DWORD *)v97 + 18) |= 0x40u;
       }

@@ -22,7 +22,7 @@ __int64 __fastcall IoSetDiskIoAttributionFromThread(__int64 a1, struct _KTHREAD 
 {
   _QWORD *Object; // rsi
   int v5; // edi
-  __int64 Process; // rdx
+  _KPROCESS *Process; // rdx
   _KPROCESS *v7; // rbx
   int v8; // ebx
   __int64 v10; // r15
@@ -31,7 +31,7 @@ __int64 __fastcall IoSetDiskIoAttributionFromThread(__int64 a1, struct _KTHREAD 
   unsigned __int64 v13; // r14
   KIRQL v14; // al
   KIRQL v15; // r14
-  void *retaddr; // [rsp+38h] [rbp+0h]
+  __int64 retaddr; // [rsp+38h] [rbp+0h]
 
   Object = a2[1].WaitBlock[1].Object;
   v5 = 0;
@@ -62,8 +62,8 @@ LABEL_23:
 LABEL_24:
     if ( a2 == KeGetCurrentThread() )
     {
-      Process = (__int64)a2->ApcState.Process;
-      if ( (_KPROCESS *)Process != a2->Process && (int)IopSetDiskIoAttributionFromProcess(a1, Process) >= 0 )
+      Process = a2->ApcState.Process;
+      if ( Process != a2->Process && (int)IopSetDiskIoAttributionFromProcess(a1, (__int64)Process) >= 0 )
       {
 LABEL_25:
         v8 = 0;
@@ -84,7 +84,7 @@ LABEL_25:
   {
     v10 = *(_QWORD *)(UserWaitTime + 24);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd(&IopDiskIoAttributionLock, 0xBFFFFFFF);
     _InterlockedDecrement(&IopDiskIoAttributionLock);
@@ -95,7 +95,7 @@ LABEL_25:
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v13);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
   }
   __writecr8(v13);
   if ( !UserWaitTime )

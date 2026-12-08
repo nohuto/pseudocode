@@ -37,12 +37,12 @@
  *     SeCaptureSidAndAttributesArray
  */
 
-__int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __int64 a4)
+__int64 __fastcall PspBuildCreateProcessContext(PPS_ATTRIBUTE_LIST a1, char a2, int a3, __int64 a4)
 {
   KPROCESSOR_MODE v4; // r15
   __int64 v6; // r10
-  __int64 v8; // rdi
-  unsigned __int64 v9; // rax
+  PS_ATTRIBUTE *Attributes; // rdi
+  unsigned __int64 Attribute; // rax
   int v10; // ebx
   __int64 v11; // rcx
   unsigned __int64 v12; // rax
@@ -67,7 +67,7 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   unsigned __int64 v31; // rcx
   unsigned __int64 v32; // rcx
   unsigned __int64 v33; // rcx
-  unsigned __int64 v34; // rcx
+  unsigned __int64 ReturnLength; // rcx
   SIZE_T v35; // rbx
   char *v36; // r14
   PVOID v37; // rax
@@ -83,7 +83,7 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   _DWORD *v47; // rax
   _DWORD *v48; // rax
   SIZE_T v49; // rbx
-  SIZE_T v50; // r15
+  ULONG_PTR v50; // r15
   PVOID v51; // rax
   unsigned __int64 v52; // r14
   SIZE_T v53; // rbx
@@ -111,8 +111,8 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   _PROCESSOR_NUMBER *v75; // rax
   ULONG ProcessorIndexFromNumber; // eax
   _OWORD *v77; // rax
-  volatile void *v78; // rdx
-  volatile void *v79; // rdx
+  PVOID v78; // rdx
+  PVOID v79; // rdx
   _DWORD *v80; // rax
   int IsEnabledDeviceUsageNoInline; // eax
   __int64 v82; // r8
@@ -124,8 +124,8 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   __int128 v88; // xmm2
   __int64 v89; // xmm3_8
   _DWORD *v90; // rax
-  SIZE_T v91; // r15
-  const void *v92; // r14
+  SIZE_T Size; // r15
+  PVOID ValuePtr; // r14
   PVOID Pool2; // rax
   __int64 v94; // r10
   __int64 v95; // r14
@@ -141,7 +141,7 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   __int64 v105; // rdx
   unsigned int v106; // eax
   __int64 v107; // rax
-  _QWORD *v108; // rax
+  _QWORD *Value; // rax
   __int64 v109; // rdx
   unsigned __int64 v110; // rax
   unsigned __int64 v111; // rax
@@ -158,10 +158,10 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   int Object; // [rsp+20h] [rbp-2F8h]
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-2F0h]
   PHANDLE v124; // [rsp+30h] [rbp-2E8h]
-  _QWORD *v125; // [rsp+58h] [rbp-2C0h]
-  __int64 v126; // [rsp+68h] [rbp-2B0h]
-  unsigned __int64 v127; // [rsp+68h] [rbp-2B0h]
-  unsigned __int64 v128; // [rsp+68h] [rbp-2B0h]
+  PS_ATTRIBUTE *v125; // [rsp+58h] [rbp-2C0h]
+  SIZE_T TotalLength; // [rsp+68h] [rbp-2B0h]
+  SIZE_T v127; // [rsp+68h] [rbp-2B0h]
+  SIZE_T v128; // [rsp+68h] [rbp-2B0h]
   _PROCESSOR_NUMBER ProcNumber; // [rsp+70h] [rbp-2A8h] BYREF
   unsigned __int64 v130; // [rsp+78h] [rbp-2A0h]
   __int16 v131; // [rsp+80h] [rbp-298h]
@@ -185,7 +185,7 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   const void *v149; // [rsp+128h] [rbp-1F0h]
   __int64 v150; // [rsp+130h] [rbp-1E8h]
   char *v151; // [rsp+138h] [rbp-1E0h]
-  unsigned __int64 v152; // [rsp+140h] [rbp-1D8h]
+  ULONG_PTR v152; // [rsp+140h] [rbp-1D8h]
   __int64 v153; // [rsp+148h] [rbp-1D0h]
   __int64 v154; // [rsp+150h] [rbp-1C8h]
   _QWORD *v155; // [rsp+160h] [rbp-1B8h]
@@ -204,12 +204,12 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   _OWORD *v168; // [rsp+1C8h] [rbp-150h]
   unsigned __int64 v169; // [rsp+1D0h] [rbp-148h]
   _DWORD *v170; // [rsp+1D8h] [rbp-140h]
-  const void *v171; // [rsp+1E0h] [rbp-138h]
+  void *v171; // [rsp+1E0h] [rbp-138h]
   char *v172; // [rsp+1E8h] [rbp-130h]
   _QWORD *v173; // [rsp+1F0h] [rbp-128h]
   unsigned __int64 v174; // [rsp+1F8h] [rbp-120h]
   char *v175; // [rsp+200h] [rbp-118h]
-  volatile void *v176; // [rsp+210h] [rbp-108h]
+  PVOID v176; // [rsp+210h] [rbp-108h]
   unsigned __int64 v177; // [rsp+218h] [rbp-100h]
   __int64 v178; // [rsp+220h] [rbp-F8h]
   __m128i v179; // [rsp+230h] [rbp-E8h] BYREF
@@ -217,7 +217,7 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   __int128 v181; // [rsp+250h] [rbp-C8h] BYREF
   __int64 v182; // [rsp+260h] [rbp-B8h]
   PVOID v183; // [rsp+270h] [rbp-A8h]
-  volatile void *v184; // [rsp+278h] [rbp-A0h]
+  PVOID v184; // [rsp+278h] [rbp-A0h]
   __int128 v185; // [rsp+280h] [rbp-98h] BYREF
   __int64 v186; // [rsp+290h] [rbp-88h]
   int v187; // [rsp+298h] [rbp-80h]
@@ -259,47 +259,47 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
   {
     ExRaiseDatatypeMisalignment();
   }
-  v126 = *a1;
-  if ( (unsigned __int64)*a1 < 0x28 )
+  TotalLength = a1->TotalLength;
+  if ( a1->TotalLength < 0x28 )
   {
     return 3221225485LL;
   }
-  if ( a2 && v126 != 40 && ((unsigned __int8)a1 & 3) != 0 )
+  if ( a2 && TotalLength != 40 && ((unsigned __int8)a1 & 3) != 0 )
   {
     ExRaiseDatatypeMisalignment();
   }
-  v127 = v126 - 8;
+  v127 = TotalLength - 8;
   if ( (v127 & 0x1F) != 0 )
   {
     return 3221225485LL;
   }
   v128 = v127 >> 5;
-  v8 = (__int64)(a1 + 1);
-  v125 = a1 + 1;
+  Attributes = a1->Attributes;
+  v125 = a1->Attributes;
   while ( v128 )
   {
-    v9 = *(_QWORD *)v8;
-    v152 = *(_QWORD *)v8;
-    if ( a3 && (v9 & 0x10000) == 0 )
+    Attribute = Attributes->Attribute;
+    v152 = Attributes->Attribute;
+    if ( a3 && (Attribute & 0x10000) == 0 )
     {
       goto LABEL_14;
     }
-    if ( (v9 & 0x20000) != 0 && *(_QWORD *)(v8 + 24) )
+    if ( (Attribute & 0x20000) != 0 && Attributes->ReturnLength )
     {
       goto LABEL_14;
     }
-    v178 = 1LL << v9;
+    v178 = 1LL << Attribute;
     v11 = *(_QWORD *)(a4 + 8);
-    if ( (v11 & (1LL << v9)) != 0 )
+    if ( (v11 & (1LL << Attribute)) != 0 )
     {
       goto LABEL_14;
     }
-    *(_QWORD *)(a4 + 8) = (1LL << v9) | v11;
-    if ( v9 > 0x20017 )
+    *(_QWORD *)(a4 + 8) = (1LL << Attribute) | v11;
+    if ( Attribute > 0x20017 )
     {
-      if ( v9 > 0x3001E )
+      if ( Attribute > 0x3001E )
       {
-        v110 = v9 - 393216;
+        v110 = Attribute - 393216;
         if ( v110 )
         {
           v111 = v110 - 1;
@@ -311,11 +311,11 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
               v113 = v112 - 15;
               if ( !v113 )
               {
-                if ( *(_QWORD *)(v8 + 8) != 1LL )
+                if ( Attributes->Size != 1 )
                 {
                   goto LABEL_14;
                 }
-                v121.Level = *(_BYTE *)(v8 + 16);
+                v121.Level = Attributes->Value;
                 *(PS_PROTECTION *)(a4 + 1) = v121;
                 valid = RtlValidProcessProtection(v121);
                 goto LABEL_169;
@@ -330,76 +330,76 @@ __int64 __fastcall PspBuildCreateProcessContext(__int64 *a1, char a2, int a3, __
                   {
                     goto LABEL_341;
                   }
-                  if ( *(_QWORD *)(v8 + 8) != 4LL || (*(_QWORD *)(v8 + 16) & 0xFFFFFFFFFFFFFFF8uLL) != 0 )
+                  if ( Attributes->Size != 4 || (Attributes->Value & 0xFFFFFFFFFFFFFFF8uLL) != 0 )
                   {
                     goto LABEL_14;
                   }
-                  *(_DWORD *)(a4 + 488) = *(_DWORD *)(v8 + 16);
+                  *(_DWORD *)(a4 + 488) = Attributes->Value;
                 }
                 else
                 {
-                  if ( *(_QWORD *)(v8 + 8) != 2LL )
+                  if ( Attributes->Size != 2 )
                   {
                     goto LABEL_14;
                   }
-                  *(_WORD *)(a4 + 168) = *(_WORD *)(v8 + 16);
+                  *(_WORD *)(a4 + 168) = Attributes->Value;
                 }
               }
               else
               {
-                if ( *(_QWORD *)(v8 + 8) != 1LL )
+                if ( Attributes->Size != 1 )
                 {
                   goto LABEL_14;
                 }
-                *(_BYTE *)(a4 + 17) = *(_BYTE *)(a4 + 17) & 0x7F | (*(_QWORD *)(v8 + 16) != 0LL ? 0x80 : 0);
+                *(_BYTE *)(a4 + 17) = *(_BYTE *)(a4 + 17) & 0x7F | (Attributes->Value != 0 ? 0x80 : 0);
               }
             }
             else
             {
-              if ( *(_QWORD *)(v8 + 8) != 8LL )
+              if ( Attributes->Size != 8 )
               {
                 goto LABEL_14;
               }
-              *(_QWORD *)(a4 + 152) = *(_QWORD *)(v8 + 16);
+              *(_QWORD *)(a4 + 152) = Attributes->Value;
             }
           }
           else
           {
-            if ( *(_QWORD *)(v8 + 8) != 8LL )
+            if ( Attributes->Size != 8 )
             {
               goto LABEL_14;
             }
-            *(_QWORD *)(a4 + 144) = *(_QWORD *)(v8 + 16);
+            *(_QWORD *)(a4 + 144) = Attributes->Value;
           }
         }
         else
         {
-          if ( *(_QWORD *)(v8 + 8) != 8LL )
+          if ( Attributes->Size != 8 )
           {
             goto LABEL_14;
           }
-          *(_QWORD *)(a4 + 128) = *(_QWORD *)(v8 + 16);
+          *(_QWORD *)(a4 + 128) = Attributes->Value;
         }
       }
-      else if ( v9 == 196638 )
+      else if ( Attribute == 196638 )
       {
-        if ( !a3 || *(_QWORD *)(v8 + 8) != 8LL )
+        if ( !a3 || Attributes->Size != 8 )
         {
           goto LABEL_14;
         }
-        v108 = *(_QWORD **)(v8 + 16);
-        v173 = v108;
+        Value = (_QWORD *)Attributes->Value;
+        v173 = Value;
         if ( v4 )
         {
-          if ( ((unsigned __int8)v108 & 3) != 0 )
+          if ( ((unsigned __int8)Value & 3) != 0 )
           {
             ExRaiseDatatypeMisalignment();
           }
-          v8 = (__int64)v125;
-          v108 = v173;
+          Attributes = v125;
+          Value = v173;
         }
-        v109 = *v108;
-        *(_QWORD *)(a4 + 480) = *v108;
+        v109 = *Value;
+        *(_QWORD *)(a4 + 480) = *Value;
         v177 = SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures;
         if ( (~(SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures) & v109) != 0 )
         {
@@ -411,34 +411,34 @@ LABEL_14:
       }
       else
       {
-        v68 = v9 - 131096;
+        v68 = Attribute - 131096;
         if ( !v68 )
         {
-          v91 = *(_QWORD *)(v8 + 8);
-          if ( v91 != 40 )
+          Size = Attributes->Size;
+          if ( Size != 40 )
           {
             goto LABEL_14;
           }
-          v92 = *(const void **)(v8 + 16);
-          v171 = v92;
+          ValuePtr = Attributes->ValuePtr;
+          v171 = ValuePtr;
           if ( a2 )
           {
-            if ( ((unsigned __int8)v92 & 3) != 0 )
+            if ( ((unsigned __int8)ValuePtr & 3) != 0 )
             {
               ExRaiseDatatypeMisalignment();
             }
-            v8 = (__int64)v125;
-            v91 = 40LL;
-            v92 = v171;
+            Attributes = v125;
+            Size = 40LL;
+            ValuePtr = v171;
           }
-          Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v91, 'pBnP');
+          Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, Size, 'pBnP');
           *(_QWORD *)(a4 + 408) = Pool2;
           if ( !Pool2 )
           {
             goto LABEL_59;
           }
           v133[1] = 0;
-          memmove(Pool2, v92, v91);
+          memmove(Pool2, ValuePtr, Size);
           v94 = v147;
           v95 = *(_QWORD *)(a4 + 408);
           v150 = v95;
@@ -462,7 +462,7 @@ LABEL_14:
             v99 = a2;
             if ( a2 && ((unsigned __int64)&v96[v98] > 0x7FFFFFFF0000LL || &v96[v98] < v96) )
             {
-              v8 = (__int64)v125;
+              Attributes = v125;
               v96 = v148;
               v97 = v149;
               v95 = v150;
@@ -493,7 +493,7 @@ LABEL_14:
                 if ( v103 > 0x7FFFFFFF0000LL || v103 < (unsigned __int64)v97 )
                 {
                   v101 = *(_QWORD *)(v94 + 408);
-                  v8 = (__int64)v125;
+                  Attributes = v125;
                   v96 = v148;
                   v97 = v149;
                   v95 = v150;
@@ -551,11 +551,11 @@ LABEL_322:
                   v74 = v73 - 65512;
                   if ( !v74 )
                   {
-                    if ( !a3 || *(_QWORD *)(v8 + 8) != 16LL )
+                    if ( !a3 || Attributes->Size != 16 )
                     {
                       goto LABEL_14;
                     }
-                    v77 = *(_OWORD **)(v8 + 16);
+                    v77 = (_OWORD *)Attributes->Value;
                     v168 = v77;
                     if ( v4 )
                     {
@@ -563,7 +563,7 @@ LABEL_322:
                       {
                         ExRaiseDatatypeMisalignment();
                       }
-                      v8 = (__int64)v125;
+                      Attributes = v125;
                       v77 = v168;
                     }
                     *(_OWORD *)(a4 + 320) = *v77;
@@ -579,11 +579,11 @@ LABEL_170:
                   }
                   if ( v74 == 2 )
                   {
-                    if ( !a3 || *(_QWORD *)(v8 + 8) != 4LL )
+                    if ( !a3 || Attributes->Size != 4 )
                     {
                       goto LABEL_14;
                     }
-                    v75 = *(_PROCESSOR_NUMBER **)(v8 + 16);
+                    v75 = (_PROCESSOR_NUMBER *)Attributes->Value;
                     v167 = v75;
                     if ( v4 )
                     {
@@ -591,7 +591,7 @@ LABEL_170:
                       {
                         ExRaiseDatatypeMisalignment();
                       }
-                      v8 = (__int64)v125;
+                      Attributes = v125;
                       v75 = v167;
                     }
                     ProcNumber = *v75;
@@ -620,11 +620,11 @@ LABEL_341:
                   }
                   PspGetAttributeValueSize(v117);
                   FullAttribute = PspGetFullAttribute(v118);
-                  if ( !v120 || *(_QWORD *)(v8 + 8) != v120 )
+                  if ( !v120 || Attributes->Size != v120 )
                   {
                     goto LABEL_14;
                   }
-                  v67 = *(_QWORD *)v8 == FullAttribute;
+                  v67 = Attributes->Attribute == FullAttribute;
 LABEL_194:
                   if ( !v67 )
                   {
@@ -633,11 +633,11 @@ LABEL_194:
                   goto LABEL_323;
                 }
                 if ( !(unsigned int)Feature_OutsideInProtection__private_IsEnabledDeviceUsageNoInline()
-                  || *(_QWORD *)(v8 + 8) != 16LL )
+                  || Attributes->Size != 16 )
                 {
                   goto LABEL_14;
                 }
-                v78 = *(volatile void **)(v8 + 16);
+                v78 = Attributes->ValuePtr;
                 v184 = v78;
                 if ( v4 )
                 {
@@ -683,11 +683,11 @@ LABEL_194:
               else
               {
                 if ( !(unsigned int)Feature_DecoupleAppContainerAndIntegrityLevel__private_IsEnabledDeviceUsageNoInline()
-                  || *(_QWORD *)(v8 + 8) < 0x20uLL )
+                  || Attributes->Size < 0x20 )
                 {
                   goto LABEL_14;
                 }
-                v79 = *(volatile void **)(v8 + 16);
+                v79 = Attributes->ValuePtr;
                 v176 = v79;
                 if ( v4 )
                 {
@@ -809,11 +809,11 @@ LABEL_254:
             }
             else
             {
-              if ( *(_QWORD *)(v8 + 8) != 4LL )
+              if ( Attributes->Size != 4 )
               {
                 goto LABEL_14;
               }
-              v85 = *(_QWORD *)(v8 + 16);
+              v85 = Attributes->Value;
               v169 = v85;
               if ( v4 )
               {
@@ -823,7 +823,7 @@ LABEL_254:
                 }
                 if ( v85 + 4 > 0x7FFFFFFF0000LL || v85 + 4 < v85 )
                 {
-                  v8 = (__int64)v125;
+                  Attributes = v125;
                   v85 = v169;
                 }
               }
@@ -836,15 +836,15 @@ LABEL_254:
           }
           else
           {
-            v86 = *(_QWORD *)(v8 + 8);
+            v86 = Attributes->Size;
             if ( v86 > 0x18 )
             {
               goto LABEL_14;
             }
             v190 = 0LL;
             v191 = 0LL;
-            v8 = (__int64)v125;
-            v87 = v125[2];
+            Attributes = v125;
+            v87 = v125->Value;
             if ( v4 )
             {
               if ( v87 >= 0x7FFFFFFF0000LL )
@@ -872,11 +872,11 @@ LABEL_254:
         }
         else
         {
-          if ( *(_QWORD *)(v8 + 8) != 4LL )
+          if ( Attributes->Size != 4 )
           {
             goto LABEL_14;
           }
-          v90 = *(_DWORD **)(v8 + 16);
+          v90 = (_DWORD *)Attributes->Value;
           v170 = v90;
           if ( v4 )
           {
@@ -884,7 +884,7 @@ LABEL_254:
             {
               ExRaiseDatatypeMisalignment();
             }
-            v8 = (__int64)v125;
+            Attributes = v125;
             v90 = v170;
           }
           *(_DWORD *)(a4 + 392) = *v90;
@@ -893,18 +893,18 @@ LABEL_254:
     }
     else
     {
-      if ( v9 == 131095 )
+      if ( Attribute == 131095 )
       {
-        v64 = *(_QWORD *)(v8 + 8);
+        v64 = Attributes->Size;
         if ( v64 != 524 )
         {
           goto LABEL_14;
         }
-        v65 = *(char **)(v8 + 16);
+        v65 = (char *)Attributes->Value;
         v166 = v65;
         if ( v4 && ((unsigned __int64)(v65 + 524) > 0x7FFFFFFF0000LL || v65 + 524 < v65) )
         {
-          v8 = (__int64)v125;
+          Attributes = v125;
           v64 = 524LL;
           v65 = v166;
         }
@@ -919,23 +919,23 @@ LABEL_254:
         v67 = (**(_DWORD **)(a4 + 400) & 0x40) == 0;
         goto LABEL_194;
       }
-      if ( v9 > 0x2000B )
+      if ( Attribute > 0x2000B )
       {
-        v38 = v9 - 131085;
+        v38 = Attribute - 131085;
         if ( v38 )
         {
           v39 = v38 - 3;
           if ( !v39 )
           {
-            v58 = *(_QWORD *)(v8 + 8);
+            v58 = Attributes->Size;
             if ( v58 > 0x18 )
             {
               goto LABEL_14;
             }
             Destination = 0LL;
             v189 = 0LL;
-            v8 = (__int64)v125;
-            v59 = v125[2];
+            Attributes = v125;
+            v59 = v125->Value;
             if ( v4 )
             {
               if ( v59 >= 0x7FFFFFFF0000LL )
@@ -964,12 +964,12 @@ LABEL_254:
           v40 = v39 - 2;
           if ( !v40 )
           {
-            v53 = *(_QWORD *)(v8 + 8);
+            v53 = Attributes->Size;
             if ( !v53 || (v53 & 7) != 0 || v53 > 0x88 )
             {
               goto LABEL_14;
             }
-            v54 = *(char **)(v8 + 16);
+            v54 = (char *)Attributes->Value;
             v164 = v54;
             if ( v4 )
             {
@@ -979,7 +979,7 @@ LABEL_254:
               }
               if ( (unsigned __int64)&v54[v53] > 0x7FFFFFFF0000LL || &v54[v53] < v54 )
               {
-                v8 = (__int64)v125;
+                Attributes = v125;
                 v54 = v164;
               }
             }
@@ -999,12 +999,12 @@ LABEL_59:
           v41 = v40 - 1;
           if ( !v41 )
           {
-            v49 = *(_QWORD *)(v8 + 8);
+            v49 = Attributes->Size;
             if ( !v49 || (v49 & 7) != 0 || (v49 & 0xFFFFFFFFFFFFFFF8uLL) > 0x7FFFFFFF8LL )
             {
               goto LABEL_14;
             }
-            v50 = *(_QWORD *)(v8 + 16);
+            v50 = Attributes->Value;
             v135 = (char *)v50;
             if ( a2 )
             {
@@ -1014,8 +1014,8 @@ LABEL_59:
               }
               if ( v49 + v50 > 0x7FFFFFFF0000LL || v49 + v50 < v50 )
               {
-                v8 = (__int64)v125;
-                v50 = (SIZE_T)v135;
+                Attributes = v125;
+                v50 = (ULONG_PTR)v135;
               }
             }
             v51 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v49, 'lJsP');
@@ -1050,11 +1050,11 @@ LABEL_59:
           v42 = v41 - 1;
           if ( !v42 )
           {
-            if ( *(_QWORD *)(v8 + 8) != 4LL )
+            if ( Attributes->Size != 4 )
             {
               goto LABEL_14;
             }
-            v48 = *(_DWORD **)(v8 + 16);
+            v48 = (_DWORD *)Attributes->Value;
             v162 = v48;
             if ( v4 )
             {
@@ -1062,7 +1062,7 @@ LABEL_59:
               {
                 ExRaiseDatatypeMisalignment();
               }
-              v8 = (__int64)v125;
+              Attributes = v125;
               v48 = v162;
             }
             *(_DWORD *)(a4 + 384) = *v48;
@@ -1071,11 +1071,11 @@ LABEL_59:
           v43 = v42 - 1;
           if ( !v43 )
           {
-            if ( *(_QWORD *)(v8 + 8) != 4LL )
+            if ( Attributes->Size != 4 )
             {
               goto LABEL_14;
             }
-            v47 = *(_DWORD **)(v8 + 16);
+            v47 = (_DWORD *)Attributes->Value;
             v161 = v47;
             if ( v4 )
             {
@@ -1083,7 +1083,7 @@ LABEL_59:
               {
                 ExRaiseDatatypeMisalignment();
               }
-              v8 = (__int64)v125;
+              Attributes = v125;
               v47 = v161;
             }
             *(_DWORD *)(a4 + 388) = *v47;
@@ -1093,11 +1093,11 @@ LABEL_59:
           {
             goto LABEL_341;
           }
-          if ( *(_QWORD *)(v8 + 8) != 8LL )
+          if ( Attributes->Size != 8 )
           {
             goto LABEL_14;
           }
-          v44 = *(_QWORD *)(v8 + 16);
+          v44 = Attributes->Value;
           v160 = v44;
           if ( v4 )
           {
@@ -1107,7 +1107,7 @@ LABEL_59:
             }
             if ( v44 + 8 > 0x7FFFFFFF0000LL || v44 + 8 < v44 )
             {
-              v8 = (__int64)v125;
+              Attributes = v125;
               v44 = v160;
             }
           }
@@ -1128,11 +1128,11 @@ LABEL_132:
         }
         else
         {
-          if ( *(_QWORD *)(v8 + 8) != 2LL )
+          if ( Attributes->Size != 2 )
           {
             goto LABEL_14;
           }
-          v62 = *(unsigned __int16 **)(v8 + 16);
+          v62 = (unsigned __int16 *)Attributes->Value;
           v165 = v62;
           if ( v4 )
           {
@@ -1140,7 +1140,7 @@ LABEL_132:
             {
               ExRaiseDatatypeMisalignment();
             }
-            v8 = (__int64)v125;
+            Attributes = v125;
             v62 = v165;
           }
           v63 = *v62;
@@ -1153,14 +1153,14 @@ LABEL_132:
           *(_WORD *)(a4 + 170) = v63;
         }
       }
-      else if ( v9 == 131083 )
+      else if ( Attribute == 131083 )
       {
-        v35 = *(_QWORD *)(v8 + 8);
+        v35 = Attributes->Size;
         if ( !v35 || (v35 & 7) != 0 || (v35 & 0xFFFFFFFFFFFFFFF8uLL) > 0x7FFFFFFF8LL )
         {
           goto LABEL_14;
         }
-        v36 = *(char **)(v8 + 16);
+        v36 = (char *)Attributes->Value;
         v135 = v36;
         if ( v4 )
         {
@@ -1170,7 +1170,7 @@ LABEL_132:
           }
           if ( (unsigned __int64)&v36[v35] > 0x7FFFFFFF0000LL || &v36[v35] < v36 )
           {
-            v8 = (__int64)v125;
+            Attributes = v125;
             v36 = v135;
           }
         }
@@ -1185,14 +1185,14 @@ LABEL_132:
       }
       else
       {
-        v12 = v9 - 6;
+        v12 = Attribute - 6;
         if ( !v12 )
         {
-          if ( *(_QWORD *)(v8 + 8) != 64LL )
+          if ( Attributes->Size != 64 )
           {
             goto LABEL_14;
           }
-          v33 = *(_QWORD *)(v8 + 16);
+          v33 = Attributes->Value;
           v159 = v33;
           if ( v4 )
           {
@@ -1206,41 +1206,41 @@ LABEL_132:
             }
             *(_BYTE *)v33 = *(_BYTE *)v33;
             *(_BYTE *)(v33 + 63) = *(_BYTE *)(v33 + 63);
-            v8 = (__int64)v125;
+            Attributes = v125;
             v33 = v159;
           }
           *(_QWORD *)(a4 + 40) = v33;
-          v34 = *(_QWORD *)(v8 + 24);
-          v130 = v34;
-          if ( v34 )
+          ReturnLength = (unsigned __int64)Attributes->ReturnLength;
+          v130 = ReturnLength;
+          if ( ReturnLength )
           {
             if ( v4 )
             {
-              if ( (v34 & 3) != 0 )
+              if ( (ReturnLength & 3) != 0 )
               {
                 ExRaiseDatatypeMisalignment();
               }
-              if ( v34 >= 0x7FFFFFFF0000LL )
+              if ( ReturnLength >= 0x7FFFFFFF0000LL )
               {
-                v34 = 0x7FFFFFFF0000LL;
+                ReturnLength = 0x7FFFFFFF0000LL;
               }
-              *(_BYTE *)v34 = *(_BYTE *)v34;
-              *(_BYTE *)(v34 + 7) = *(_BYTE *)(v34 + 7);
-              v8 = (__int64)v125;
-              v34 = v130;
+              *(_BYTE *)ReturnLength = *(_BYTE *)ReturnLength;
+              *(_BYTE *)(ReturnLength + 7) = *(_BYTE *)(ReturnLength + 7);
+              Attributes = v125;
+              ReturnLength = v130;
             }
-            *(_QWORD *)v34 = 64LL;
+            *(_QWORD *)ReturnLength = 64LL;
           }
           goto LABEL_323;
         }
         v13 = v12 - 65533;
         if ( !v13 )
         {
-          if ( *(_QWORD *)(v8 + 8) != 16LL )
+          if ( Attributes->Size != 16 )
           {
             goto LABEL_14;
           }
-          v31 = *(_QWORD *)(v8 + 16);
+          v31 = Attributes->Value;
           v158 = v31;
           if ( v4 )
           {
@@ -1255,10 +1255,10 @@ LABEL_132:
             *(_BYTE *)v31 = *(_BYTE *)v31;
             *(_BYTE *)(v31 + 15) = *(_BYTE *)(v31 + 15);
             v31 = v158;
-            v8 = (__int64)v125;
+            Attributes = v125;
           }
           *(_QWORD *)(a4 + 24) = v31;
-          v32 = *(_QWORD *)(v8 + 24);
+          v32 = (unsigned __int64)Attributes->ReturnLength;
           v130 = v32;
           if ( v32 )
           {
@@ -1274,7 +1274,7 @@ LABEL_132:
               }
               *(_BYTE *)v32 = *(_BYTE *)v32;
               *(_BYTE *)(v32 + 7) = *(_BYTE *)(v32 + 7);
-              v8 = (__int64)v125;
+              Attributes = v125;
               v32 = v130;
             }
             *(_QWORD *)v32 = 16LL;
@@ -1284,11 +1284,11 @@ LABEL_132:
         v14 = v13 - 1;
         if ( !v14 )
         {
-          if ( *(_QWORD *)(v8 + 8) != 8LL )
+          if ( Attributes->Size != 8 )
           {
             goto LABEL_14;
           }
-          v29 = *(_QWORD *)(v8 + 16);
+          v29 = Attributes->Value;
           v174 = v29;
           if ( v4 )
           {
@@ -1302,11 +1302,11 @@ LABEL_132:
             }
             *(_BYTE *)v29 = *(_BYTE *)v29;
             *(_BYTE *)(v29 + 7) = *(_BYTE *)(v29 + 7);
-            v8 = (__int64)v125;
+            Attributes = v125;
             v29 = v174;
           }
           *(_QWORD *)(a4 + 32) = v29;
-          v30 = *(_QWORD *)(v8 + 24);
+          v30 = (unsigned __int64)Attributes->ReturnLength;
           v130 = v30;
           if ( v30 )
           {
@@ -1322,7 +1322,7 @@ LABEL_132:
               }
               *(_BYTE *)v30 = *(_BYTE *)v30;
               *(_BYTE *)(v30 + 7) = *(_BYTE *)(v30 + 7);
-              v8 = (__int64)v125;
+              Attributes = v125;
               v30 = v130;
             }
             *(_QWORD *)v30 = 8LL;
@@ -1338,15 +1338,15 @@ LABEL_132:
             v17 = v16 - 1;
             if ( !v17 )
             {
-              if ( *(_QWORD *)(v8 + 8) != 1LL )
+              if ( Attributes->Size != 1 )
               {
                 goto LABEL_14;
               }
-              v22 = *(_BYTE **)(v8 + 16);
+              v22 = (_BYTE *)Attributes->Value;
               v157 = v22;
               if ( v4 )
               {
-                v8 = (__int64)v125;
+                Attributes = v125;
                 v22 = v157;
               }
               *(_BYTE *)(a4 + 2) = *v22;
@@ -1355,11 +1355,11 @@ LABEL_132:
             v18 = v17 - 1;
             if ( !v18 )
             {
-              if ( *(_QWORD *)(v8 + 8) != 4LL )
+              if ( Attributes->Size != 4 )
               {
                 goto LABEL_14;
               }
-              v21 = *(_DWORD **)(v8 + 16);
+              v21 = (_DWORD *)Attributes->Value;
               v156 = v21;
               if ( v4 )
               {
@@ -1367,7 +1367,7 @@ LABEL_132:
                 {
                   ExRaiseDatatypeMisalignment();
                 }
-                v8 = (__int64)v125;
+                Attributes = v125;
                 v21 = v156;
               }
               *(_DWORD *)(a4 + 316) = *v21;
@@ -1377,11 +1377,11 @@ LABEL_132:
             {
               goto LABEL_341;
             }
-            if ( *(_QWORD *)(v8 + 8) != 8LL )
+            if ( Attributes->Size != 8 )
             {
               goto LABEL_14;
             }
-            v19 = *(_QWORD **)(v8 + 16);
+            v19 = (_QWORD *)Attributes->Value;
             v155 = v19;
             if ( v4 )
             {
@@ -1389,7 +1389,7 @@ LABEL_132:
               {
                 ExRaiseDatatypeMisalignment();
               }
-              v8 = (__int64)v125;
+              Attributes = v125;
               v19 = v155;
             }
             v145 = 0LL;
@@ -1413,12 +1413,12 @@ LABEL_132:
           }
           else
           {
-            v23 = *(_QWORD *)(v8 + 8);
+            v23 = Attributes->Size;
             if ( !v23 || (v23 & 0xF) != 0 )
             {
               goto LABEL_14;
             }
-            v24 = *(char **)(v8 + 16);
+            v24 = (char *)Attributes->Value;
             v175 = v24;
             if ( v4 )
             {
@@ -1428,7 +1428,7 @@ LABEL_132:
               }
               if ( (unsigned __int64)&v24[v23] > 0x7FFFFFFF0000LL || &v24[v23] < v24 )
               {
-                v8 = (__int64)v125;
+                Attributes = v125;
                 v24 = v175;
               }
             }
@@ -1452,16 +1452,16 @@ LABEL_132:
         }
         else
         {
-          v26 = *(_QWORD *)(v8 + 8);
+          v26 = Attributes->Size;
           if ( !v26 || (v26 & 1) != 0 || v26 > 0xFFFF )
           {
             goto LABEL_14;
           }
-          v27 = *(char **)(v8 + 16);
+          v27 = (char *)Attributes->Value;
           v172 = v27;
           if ( v4 && ((unsigned __int64)&v27[v26] > 0x7FFFFFFF0000LL || &v27[v26] < v27) )
           {
-            v8 = (__int64)v125;
+            Attributes = v125;
             v27 = v172;
           }
           v28 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v26, 'nFsP');
@@ -1483,15 +1483,14 @@ LABEL_323:
     {
       if ( (v152 & 0x80000) != 0 )
       {
-        v10 = PspProcessUserCopyAttribute(v8, v4, a4);
+        v10 = PspProcessUserCopyAttribute((__int64)Attributes, v4, a4);
         if ( v10 < 0 )
         {
           goto LABEL_365;
         }
       }
     }
-    v8 += 32LL;
-    v125 = (_QWORD *)v8;
+    v125 = ++Attributes;
     --v128;
     a3 = v193;
     v6 = v153;
@@ -1504,7 +1503,11 @@ LABEL_365:
   }
   if ( (*(_DWORD *)(a4 + 8) & 0x800LL) != 0 )
   {
-    qsort(*(void **)(a4 + 296), *(unsigned int *)(a4 + 292), 8uLL, PspSortHandleList);
+    qsort(
+      *(void **)(a4 + 296),
+      *(unsigned int *)(a4 + 292),
+      8uLL,
+      (int (__cdecl *)(const void *, const void *))PspSortHandleList);
     if ( **(int **)(a4 + 296) < 0 )
     {
       v10 = -1073741811;

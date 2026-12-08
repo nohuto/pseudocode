@@ -8,7 +8,7 @@
  *     RaidQosSupportedCommand
  */
 
-__int64 __fastcall StorpTelemetryCollectPerfData(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4, char a5)
+__int64 __fastcall StorpTelemetryCollectPerfData(_QWORD *a1, __int64 a2, __int64 a3, PIRP a4, char a5)
 {
   unsigned int v5; // esi
   LARGE_INTEGER v7; // rbx
@@ -66,8 +66,8 @@ __int64 __fastcall StorpTelemetryCollectPerfData(_QWORD *a1, __int64 a2, __int64
   unsigned int v60; // ebx
   __int64 v61; // rcx
   unsigned __int64 *v62; // rdx
-  __int64 v63; // rcx
-  __int64 v64; // rax
+  PIRP MasterIrp; // rcx
+  _IO_STACK_LOCATION *v64; // rax
   char v65; // cl
   unsigned __int64 v66; // rcx
   int v67; // r14d
@@ -77,12 +77,12 @@ __int64 __fastcall StorpTelemetryCollectPerfData(_QWORD *a1, __int64 a2, __int64
   char v71; // al
   char v72; // cl
   char v73; // al
-  char *v74; // rcx
-  char v75; // al
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  unsigned __int8 MajorFunction; // al
   int v76; // edx
   __int64 v77; // rdi
   __int64 v78; // r14
-  ULONGLONG QuadPart; // rax
+  ULONGLONG UnbiasedInterruptTime; // rax
   LARGE_INTEGER v80; // rcx
   char v81; // al
   ULONG64 v82; // rax
@@ -93,12 +93,12 @@ __int64 __fastcall StorpTelemetryCollectPerfData(_QWORD *a1, __int64 a2, __int64
   unsigned __int64 QpcTimeStamp; // [rsp+B0h] [rbp-80h] BYREF
   LARGE_INTEGER PerformanceFrequency; // [rsp+B8h] [rbp-78h] BYREF
   LARGE_INTEGER v89; // [rsp+C0h] [rbp-70h] BYREF
-  unsigned int v90; // [rsp+C8h] [rbp-68h]
+  unsigned int Length; // [rsp+C8h] [rbp-68h]
   int v91; // [rsp+CCh] [rbp-64h]
   BOOL v92; // [rsp+D0h] [rbp-60h]
   BOOL v93; // [rsp+D4h] [rbp-5Ch]
   int v94; // [rsp+D8h] [rbp-58h]
-  unsigned __int64 v95; // [rsp+E0h] [rbp-50h]
+  unsigned __int64 QuadPart; // [rsp+E0h] [rbp-50h]
   int v96; // [rsp+E8h] [rbp-48h]
   PVOID IoAttributionHandle; // [rsp+F0h] [rbp-40h] BYREF
   unsigned __int64 v98; // [rsp+F8h] [rbp-38h]
@@ -108,36 +108,36 @@ __int64 __fastcall StorpTelemetryCollectPerfData(_QWORD *a1, __int64 a2, __int64
   v5 = 0;
   v98 = 0LL;
   v7.QuadPart = 0LL;
-  v95 = 0LL;
+  QuadPart = 0LL;
   v8 = a1;
   QpcTimeStamp = 0LL;
   v9 = 0LL;
   v96 = 0;
-  v90 = 0;
+  Length = 0;
   if ( !a2 )
   {
-    v74 = *(char **)(a4 + 184);
-    v75 = *v74;
-    if ( *v74 == 3 || (v76 = 0, v75 == 4) )
+    CurrentStackLocation = a4->Tail.Overlay.CurrentStackLocation;
+    MajorFunction = CurrentStackLocation->MajorFunction;
+    if ( CurrentStackLocation->MajorFunction == 3 || (v76 = 0, MajorFunction == 4) )
     {
       v76 = 1;
     }
     v91 = v76;
     v94 = 0;
-    v92 = v75 == 3;
-    v93 = v75 == 9;
-    v101 = *(int *)(a4 + 48) < 0;
+    v92 = MajorFunction == 3;
+    v93 = MajorFunction == 9;
+    v101 = a4->IoStatus.Status < 0;
     if ( v76 )
     {
-      v90 = *((_DWORD *)v74 + 2);
-      v95 = *((_QWORD *)v74 + 3);
+      Length = CurrentStackLocation->Parameters.Read.Length;
+      QuadPart = CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
     }
-    v77 = *(unsigned int *)(a4 + 168);
-    v78 = *(unsigned int *)(a4 + 172);
+    v77 = *((unsigned int *)&a4->Tail.CompletionKey + 12);
+    v78 = *((unsigned int *)&a4->Tail.CompletionKey + 13);
     v89.QuadPart = 0LL;
     PerformanceFrequency.QuadPart = 0LL;
     IoAttributionHandle = 0LL;
-    if ( IoGetIoAttributionHandle((PIRP)a4, &IoAttributionHandle) >= 0 )
+    if ( IoGetIoAttributionHandle(a4, &IoAttributionHandle) >= 0 )
     {
       v83.QuadPart = KeQueryUnbiasedInterruptTimePrecise((PULONG64)&PerformanceFrequency.QuadPart);
       v80.QuadPart = 10000000LL;
@@ -213,8 +213,8 @@ LABEL_66:
                 (int)v37 / 10000,
                 v98 / 0x2710,
                 a5,
-                v90,
-                v95,
+                Length,
+                QuadPart,
                 v96);
               v8 = a1;
             }
@@ -276,10 +276,10 @@ LABEL_66:
             if ( !v101 && (*(_BYTE *)(v40 + 507) & 0x10) != 0 )
             {
               v84 = 8;
-              v60 = v90;
+              v60 = Length;
               while ( v5 < 8 )
               {
-                if ( v90 <= *((__int64 *)xmmword_1401780D0 + v5) )
+                if ( Length <= *((__int64 *)xmmword_1401780D0 + v5) )
                 {
                   v84 = v5;
                   break;
@@ -298,7 +298,7 @@ LABEL_66:
             }
             else
             {
-              v60 = v90;
+              v60 = Length;
             }
             v61 = *(_QWORD *)(v40 + 2416);
             if ( !v61 )
@@ -333,32 +333,32 @@ LABEL_76:
             v62[2] += v60;
             if ( v8 )
             {
-              v63 = v8[96];
-              if ( v63 )
+              MasterIrp = (PIRP)v8[96];
+              if ( MasterIrp )
               {
                 goto LABEL_109;
               }
-              v63 = v8[22];
+              MasterIrp = (PIRP)v8[22];
             }
             else if ( a2 )
             {
-              v63 = *(_QWORD *)(a2 + 48);
+              MasterIrp = *(PIRP *)(a2 + 48);
             }
             else
             {
-              v63 = a4;
+              MasterIrp = a4;
             }
-            if ( !v63 )
+            if ( !MasterIrp )
             {
               return 0LL;
             }
 LABEL_109:
-            if ( (*(_DWORD *)(v63 + 16) & 8) == 0 || (v63 = *(_QWORD *)(v63 + 24)) != 0 )
+            if ( (MasterIrp->Flags & 8) == 0 || (MasterIrp = MasterIrp->AssociatedIrp.MasterIrp) != 0LL )
             {
-              v64 = *(_QWORD *)(v63 + 184);
+              v64 = MasterIrp->Tail.Overlay.CurrentStackLocation;
               if ( v64 )
               {
-                if ( (unsigned __int16)*(_DWORD *)(v64 + 16) )
+                if ( (unsigned __int16)v64->Parameters.Create.Options )
                 {
                   v62[3] += v60;
                 }
@@ -418,7 +418,7 @@ LABEL_221:
       if ( UseQPCTime )
       {
 LABEL_192:
-        QuadPart = KeQueryPerformanceCounter(&v89).QuadPart;
+        UnbiasedInterruptTime = KeQueryPerformanceCounter(&v89).QuadPart;
         goto LABEL_179;
       }
     }
@@ -436,9 +436,9 @@ LABEL_180:
         goto LABEL_192;
       }
     }
-    QuadPart = KeQueryUnbiasedInterruptTime();
+    UnbiasedInterruptTime = KeQueryUnbiasedInterruptTime();
 LABEL_179:
-    v7.QuadPart = QuadPart;
+    v7.QuadPart = UnbiasedInterruptTime;
     goto LABEL_180;
   }
   v10 = *(_BYTE *)(a2 + 2);
@@ -679,7 +679,7 @@ LABEL_41:
   {
     v52 = 16LL;
   }
-  v90 = *(_DWORD *)(v52 + a2);
+  Length = *(_DWORD *)(v52 + a2);
   if ( v10 != 40 )
   {
     if ( !v10 && *(_BYTE *)(a2 + 10) )
@@ -756,7 +756,7 @@ LABEL_117:
     {
       v66 = (unsigned __int8)v53[3] | (((unsigned __int8)v53[2] | ((unsigned __int64)(v53[1] & 0x1F) << 8)) << 8);
 LABEL_122:
-      v95 = v66;
+      QuadPart = v66;
     }
     else
     {
@@ -773,7 +773,7 @@ LABEL_122:
       {
         if ( ((v65 + 120) & 0xFD) != 0 )
         {
-          v95 = -1LL;
+          QuadPart = -1LL;
         }
         else
         {
@@ -785,7 +785,7 @@ LABEL_122:
           BYTE2(QpcTimeStamp) = v53[7];
           BYTE1(QpcTimeStamp) = v53[8];
           LOBYTE(QpcTimeStamp) = v53[9];
-          v95 = QpcTimeStamp;
+          QuadPart = QpcTimeStamp;
         }
       }
       else
@@ -794,7 +794,7 @@ LABEL_122:
         BYTE2(QpcTimeStamp) = v53[3];
         BYTE1(QpcTimeStamp) = v53[4];
         LOBYTE(QpcTimeStamp) = v53[5];
-        v95 = QpcTimeStamp;
+        QuadPart = QpcTimeStamp;
       }
     }
   }

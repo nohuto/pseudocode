@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v4; // r10
   __int64 result; // rax
 
-  if ( InlineIsEqualGUID(a2, &GUID_c50898f6_c536_5f47_8583_8b2c2438a13b) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_c50898f6_c536_5f47_8583_8b2c2438a13b) )
   {
     *v2 = (void *)v3;
     return 0LL;

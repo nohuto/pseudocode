@@ -23,7 +23,7 @@ __int64 __fastcall RtlGuardCheckExceptionHandler(void *a1, char a2, char *a3)
   ULONG Size; // [rsp+98h] [rbp+20h] BYREF
 
   Key = 0;
-  if ( !qword_1801E0508 || (byte_1801E04EC & 1) != 0 )
+  if ( !LdrSystemDllInitBlock.CfgBitMap || (LdrSystemDllInitBlock.Flags & 1) != 0 )
   {
     if ( a3 )
     {

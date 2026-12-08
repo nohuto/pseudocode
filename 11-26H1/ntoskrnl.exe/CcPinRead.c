@@ -60,7 +60,7 @@ BOOLEAN __stdcall CcPinRead(
     }
     LOBYTE(Flags) = (SharedCacheMap[38] & 0x200) == 0;
     if ( !(unsigned __int8)CcPinFileData(
-                             (__int64)FileObject,
+                             FileObject,
                              &QuadPart,
                              Length,
                              *(struct _KLOCK_ENTRIES **)&Flags,

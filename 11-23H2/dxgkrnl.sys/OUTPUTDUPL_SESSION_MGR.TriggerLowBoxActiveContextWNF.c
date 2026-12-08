@@ -13,7 +13,7 @@ __int64 __fastcall OUTPUTDUPL_SESSION_MGR::TriggerLowBoxActiveContextWNF(OUTPUTD
   __int64 v3; // rdi
   SID ExplicitScope; // [rsp+60h] [rbp+8h] BYREF
 
-  *(_DWORD *)&ExplicitScope.Revision = PsGetCurrentProcessSessionId();
+  *(_DWORD *)&ExplicitScope.Revision = PsGetCurrentProcessSessionId(this);
   updated = ZwUpdateWnfStateData(
               &WNF_DX_MODERN_OUTPUTDUPLICATION_CONTEXTS,
               (char *)this + 128,

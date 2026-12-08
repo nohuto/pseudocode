@@ -165,7 +165,7 @@ char __fastcall xxxResolveArrangePosition(
          v17,
          &normalRect,
          (int *)&v31,
-         (int *)a3) )
+         a3) )
   {
     a3->kinds &= ~0x80u;
     a3->pointOnMonitor = 0LL;

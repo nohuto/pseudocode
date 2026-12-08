@@ -42,7 +42,7 @@ __int64 __fastcall CDrawingContext::PushOverlayClip(CDrawingContext *this, __int
   CGDISectionBitmapRealization *v26; // [rsp+38h] [rbp-61h] BYREF
   __m128 v27[4]; // [rsp+40h] [rbp-59h] BYREF
   int v28; // [rsp+80h] [rbp-19h]
-  __m128 v29; // [rsp+90h] [rbp-9h] BYREF
+  _EVENT_DATA_DESCRIPTOR v29; // [rsp+90h] [rbp-9h] BYREF
   struct D2D_RECT_F v30; // [rsp+A0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
@@ -55,8 +55,8 @@ __int64 __fastcall CDrawingContext::PushOverlayClip(CDrawingContext *this, __int
     ++v4;
   }
   while ( v4 < 4 );
-  CMILMatrix::Transform2DBoundsHelper<0>((__int64)this + 96, &v30, v29.m128_f32);
-  v9 = CDrawingContext::PushGpuClipRectInternal((__int64)this, 0LL, &v29, 1, 0);
+  CMILMatrix::Transform2DBoundsHelper<0>((__int64)this + 96, &v30, (float *)&v29);
+  v9 = CDrawingContext::PushGpuClipRectInternal((__int64)this, 0LL, (__m128 *)&v29, 1, 0);
   v10 = v9;
   if ( v9 < 0 )
   {
@@ -69,8 +69,8 @@ __int64 __fastcall CDrawingContext::PushOverlayClip(CDrawingContext *this, __int
   }
   else
   {
-    CDrawingContext::GetClipBoundsWorld((__int64)this, v29.m128_f32);
-    if ( v29.m128_f32[2] > v29.m128_f32[0] && v29.m128_f32[3] > v29.m128_f32[1] )
+    CDrawingContext::GetClipBoundsWorld((__int64)this, &v29);
+    if ( *(float *)&v29.Size > *(float *)&v29.Ptr && *(float *)&v29.Reserved > *((float *)&v29.Ptr + 1) )
     {
       v8 = 0;
     }
@@ -113,7 +113,7 @@ __int64 __fastcall CDrawingContext::PushOverlayClip(CDrawingContext *this, __int
         if ( v20 >= 0 )
         {
           v21 = (COverlayContext *)*((_QWORD *)this + 6);
-          (*(void (__fastcall **)(char *, __m128 *))(*((_QWORD *)v25 + 2) + 24LL))(v25 + 16, &v29);
+          (*(void (__fastcall **)(char *, _EVENT_DATA_DESCRIPTOR *))(*((_QWORD *)v25 + 2) + 24LL))(v25 + 16, &v29);
           CurrentVisual = CDrawingContext::GetCurrentVisual(this);
           COverlayContext::NotifyOverlayInvertedContent(v21, CurrentVisual, v23, &v30);
         }

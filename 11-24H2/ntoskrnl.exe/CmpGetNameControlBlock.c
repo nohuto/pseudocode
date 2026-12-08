@@ -38,20 +38,20 @@ _DWORD *__fastcall CmpGetNameControlBlock(__m128i *a1, unsigned int *a2)
   WCHAR v23; // ax
   int v24; // eax
   char *v25; // rdx
-  signed __int64 *v26; // rbx
+  __int64 *v26; // rbx
   signed __int64 v27; // rax
   signed __int64 v28; // rdx
-  signed __int64 v29; // rtt
+  __int64 v29; // rtt
   WCHAR *v31; // r8
   unsigned __int16 *v32; // r9
   unsigned __int16 v33; // dx
   __int16 k; // r15
   __int16 v35; // ax
   WCHAR v36; // cx
-  signed __int64 *v37; // rbx
+  __int64 *v37; // rbx
   signed __int64 v38; // rax
   signed __int64 v39; // rdx
-  signed __int64 v40; // rtt
+  __int64 v40; // rtt
   WCHAR v41; // ax
   __int64 v42; // rdi
   __int64 v43; // r15
@@ -176,9 +176,9 @@ LABEL_45:
           *v17 = (*v17 + 2) ^ ((unsigned __int8)(*v17 + 2) ^ (unsigned __int8)*v17) & 1;
         }
 LABEL_26:
-        v26 = (signed __int64 *)((char *)CmpNameCacheTable
-                               + 16
-                               * (((unsigned __int16)(-30045 * (v3 ^ (v3 >> 9))) ^ (unsigned __int16)((unsigned __int64)(101027 * (v3 ^ (v3 >> 9))) >> 9)) & 0x7FF));
+        v26 = (__int64 *)((char *)CmpNameCacheTable
+                        + 16
+                        * (((unsigned __int16)(-30045 * (v3 ^ (v3 >> 9))) ^ (unsigned __int16)((unsigned __int64)(101027 * (v3 ^ (v3 >> 9))) >> 9)) & 0x7FF));
         _m_prefetchw(v26);
         v27 = *v26;
         v28 = *v26 - 16;
@@ -312,9 +312,9 @@ LABEL_18:
     *((_QWORD *)v25 + 1) = v17 + 2;
     goto LABEL_26;
   }
-  v37 = (signed __int64 *)((char *)CmpNameCacheTable
-                         + 16
-                         * (((unsigned __int16)(-30045 * (v3 ^ (v3 >> 9))) ^ (unsigned __int16)((unsigned __int64)(101027 * (v3 ^ (v3 >> 9))) >> 9)) & 0x7FF));
+  v37 = (__int64 *)((char *)CmpNameCacheTable
+                  + 16
+                  * (((unsigned __int16)(-30045 * (v3 ^ (v3 >> 9))) ^ (unsigned __int16)((unsigned __int64)(101027 * (v3 ^ (v3 >> 9))) >> 9)) & 0x7FF));
   _m_prefetchw(v37);
   v38 = *v37;
   v39 = *v37 - 16;

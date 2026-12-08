@@ -10,7 +10,7 @@ __int64 __fastcall WbGetWowTrapFrame(ULONG *a1, __int64 a2)
 {
   _KPROCESS *Process; // rcx
   __int16 v5; // si
-  int v6; // ecx
+  ULONG v6; // ecx
   int v7; // r8d
   int ContextThread; // edx
 

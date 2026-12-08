@@ -23,47 +23,49 @@ void __fastcall CBtAudioResourceManagerBase::NotifyStreamChange(RTL_SRWLOCK *thi
   void *v8; // rsi
   __int64 v9; // r14
   __int64 v10; // rcx
-  __int128 v11; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v12; // [rsp+30h] [rbp-10h]
-  __int64 v13; // [rsp+70h] [rbp+30h] BYREF
-  RTL_SRWLOCK *v14; // [rsp+80h] [rbp+40h]
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int128 v13; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v14; // [rsp+30h] [rbp-10h]
+  __int64 v15; // [rsp+70h] [rbp+30h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+80h] [rbp+40h]
 
-  v11 = 0LL;
+  v13 = 0LL;
   v4 = 0LL;
-  v12 = 0LL;
+  v14 = 0LL;
   v5 = this + 23;
   AcquireSRWLockShared(this + 23);
-  v14 = v5;
+  v16 = v5;
   v6 = *(_QWORD *)this[25].Ptr;
-  v13 = v6;
+  v15 = v6;
   v7 = 0LL;
   while ( !*(_BYTE *)(v6 + 25) )
   {
     if ( v7 == v4 )
     {
       std::vector<std::function<void (bool)>>::_Emplace_reallocate<std::function<void (bool)> const &>(
-        (__int64 *)&v11,
+        (__int64 *)&v13,
         v7,
         v6 + 40);
-      v4 = v12;
-      v7 = *((_QWORD *)&v11 + 1);
+      v4 = v14;
+      v7 = *((_QWORD *)&v13 + 1);
     }
     else
     {
       std::function<void (bool)>::function<void (bool)>(v7, v6 + 40);
       v7 += 64LL;
-      *((_QWORD *)&v11 + 1) = v7;
+      *((_QWORD *)&v13 + 1) = v7;
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::function<void (bool)>>>>,std::_Iterator_base0>::operator++(&v13);
-    v6 = v13;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::function<void (bool)>>>>,std::_Iterator_base0>::operator++(&v15);
+    v6 = v15;
   }
   if ( v5 )
   {
     ReleaseSRWLockShared(v5);
   }
-  v8 = (void *)v11;
-  v9 = v11;
-  if ( (_QWORD)v11 == v7 )
+  v8 = (void *)v13;
+  v9 = v13;
+  if ( (_QWORD)v13 == v7 )
   {
 LABEL_12:
     if ( v8 )
@@ -76,13 +78,13 @@ LABEL_12:
   {
     while ( 1 )
     {
-      LOBYTE(v13) = a2;
+      LOBYTE(v15) = a2;
       v10 = *(_QWORD *)(v9 + 56);
       if ( !v10 )
       {
         break;
       }
-      (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 16LL))(v10, &v13);
+      (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 16LL))(v10, &v15);
       v9 += 64LL;
       if ( v9 == v7 )
       {
@@ -90,6 +92,6 @@ LABEL_12:
       }
     }
     std::_Xbad_function_call();
-    CBtAudioResourceManagerBase::NotifyStreamChange_::_1_::dtor_0();
+    CBtAudioResourceManagerBase::NotifyStreamChange_::_1_::dtor_0(v12, v11);
   }
 }

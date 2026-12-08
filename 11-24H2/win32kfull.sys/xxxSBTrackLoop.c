@@ -124,7 +124,7 @@ LABEL_22:
       v13(a1, 513LL, 0LL, a2, a3);
       while ( *(struct tagWND **)(*((_QWORD *)v14 + 59) + 128LL) == a1 )
       {
-        if ( !(unsigned int)xxxInternalGetMessage(&v39, 1, 1) )
+        if ( !(unsigned int)xxxInternalGetMessage(&v39, 0LL, 0, 0, 1, 1) )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -150,7 +150,7 @@ LABEL_22:
           }
           return;
         }
-        if ( !(unsigned int)xxxCallMsgFilter((__int64)&v39, 5LL) )
+        if ( !(unsigned int)xxxCallMsgFilter(&v39, 5LL) )
         {
           if ( v39.hwnd == *(HWND *)a1 && (v39.message - 512 <= 0xE || v39.message - 256 <= 9) )
           {
@@ -185,7 +185,7 @@ LABEL_22:
           }
           else
           {
-            xxxTranslateMessage((__int64)&v39, 0LL);
+            xxxTranslateMessage(&v39, 0LL);
             xxxDispatchMessage(&v39, v27);
           }
         }

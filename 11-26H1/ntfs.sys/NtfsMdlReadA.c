@@ -204,7 +204,7 @@ LABEL_41:
     v30 = 0;
     CcMdlRead(v21, v25, v6, MdlChain, IoStatus);
     v30 = 1;
-    NtfsUpdateFileTimestampsForAccess((__int64)v21, *(_QWORD *)(v13 + 184), (__int64)FsContext2);
+    NtfsUpdateFileTimestampsForAccess(v21, *(_QWORD *)(v13 + 184), (__int64)FsContext2);
     v26 = FsContext;
     IoSetTopLevelIrp(0LL);
 LABEL_26:

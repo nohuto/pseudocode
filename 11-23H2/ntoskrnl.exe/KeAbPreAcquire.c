@@ -372,7 +372,7 @@ __int64 __fastcall KeAbPreAcquire(__int64 a1, __int64 a2)
   _disable();
   if ( a2 )
   {
-    KiAbEntryFreeAndEnableInterrupts(a2, (ULONG_PTR)CurrentThread, a1, 0, &v14);
+    KiAbEntryFreeAndEnableInterrupts(a2, CurrentThread, a1, 0, &v14);
 LABEL_5:
     if ( (unsigned __int64)(a1 - qword_140C65AA8) < 0x8000000000LL )
     {
@@ -387,8 +387,7 @@ LABEL_5:
     goto LABEL_8;
   }
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
   {
     _BitScanForward(&v6, AbEntrySummary);
     v13 = v6;
@@ -407,7 +406,7 @@ LABEL_5:
       while ( v12 != v11 );
       if ( (v11 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -417,7 +416,7 @@ LABEL_5:
 LABEL_8:
   if ( (_DWORD)v14 )
   {
-    KiAbThreadRemoveBoostsSlow((ULONG_PTR)CurrentThread, a1, v14);
+    KiAbThreadRemoveBoostsSlow(CurrentThread, a1, v14);
   }
   return v2;
 }

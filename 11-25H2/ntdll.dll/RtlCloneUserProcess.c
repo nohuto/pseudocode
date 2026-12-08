@@ -106,7 +106,7 @@ NTSTATUS RtlCloneUserProcess(
                   v10,
                   v11,
                   (__int64)v19,
-                  (__int64)ProcessInformation,
+                  ProcessInformation,
                   1LL,
                   (__int64)v7,
                   (__int64)ThreadSecurityDescriptor);
@@ -151,7 +151,7 @@ NTSTATUS RtlCloneUserProcess(
       qword_1801D7998 = (__int64)&LdrpSchedulerSharedDataListHead;
       LdrpSchedulerSharedDataListHead = (__int64)&LdrpSchedulerSharedDataListHead;
       LdrpAllocateSchedulerSharedData();
-      LdrpAcquireSchedulerSharedDataSlot((__int64)NtCurrentTeb());
+      LdrpAcquireSchedulerSharedDataSlot(NtCurrentTeb());
     }
   }
   return v17;

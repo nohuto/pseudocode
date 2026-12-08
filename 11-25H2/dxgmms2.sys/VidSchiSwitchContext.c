@@ -12,7 +12,7 @@
 void __fastcall VidSchiSwitchContext(__int64 a1)
 {
   __int64 v1; // rsi
-  unsigned __int64 v2; // rbx
+  __int64 v2; // rbx
   __int64 v3; // rdi
   __int64 v4; // rcx
   __int64 v5; // rax

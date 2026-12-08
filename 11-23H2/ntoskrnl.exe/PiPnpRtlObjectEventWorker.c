@@ -42,7 +42,7 @@ void __fastcall PiPnpRtlObjectEventWorker(_WORD *a1, int a2, int a3, __int64 a4,
   _DWORD *v16; // rcx
   __int128 *v17; // rax
   const wchar_t *v18; // r14
-  unsigned int v19; // r8d
+  int v19; // r8d
   __int128 v20; // xmm0
   int v21; // eax
   char *v22; // rcx
@@ -74,7 +74,7 @@ void __fastcall PiPnpRtlObjectEventWorker(_WORD *a1, int a2, int a3, __int64 a4,
   _ERESOURCE *ObjectManagerForPnpObjectType; // rax
   void *Src; // [rsp+30h] [rbp-40h] BYREF
   char v50[4]; // [rsp+38h] [rbp-38h] BYREF
-  unsigned int v51; // [rsp+3Ch] [rbp-34h]
+  int v51; // [rsp+3Ch] [rbp-34h]
   PVOID P; // [rsp+40h] [rbp-30h] BYREF
   __int128 v53; // [rsp+48h] [rbp-28h]
   __int128 v54; // [rsp+58h] [rbp-18h] BYREF
@@ -145,10 +145,11 @@ void __fastcall PiPnpRtlObjectEventWorker(_WORD *a1, int a2, int a3, __int64 a4,
               }
               v17 = *(__int128 **)(a4 + 16);
               v18 = *(const wchar_t **)(a4 + 8);
+              DWORD1(v54) = a5;
+              v19 = *((_DWORD *)v17 + 4);
               v20 = *v17;
-              v51 = *((_DWORD *)v17 + 4);
-              v19 = v51;
-              *(_QWORD *)&v54 = __PAIR64__(a5, v51);
+              v51 = v19;
+              LODWORD(v54) = v19;
               v53 = v20;
               *((_QWORD *)&v54 + 1) = v18;
               if ( *((_DWORD *)Src + 19) )

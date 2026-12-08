@@ -10,7 +10,7 @@
  */
 
 void __fastcall ndisNblTrackerTransferOneNbl(
-        _QWORD *a1,
+        struct _NET_BUFFER_LIST *a1,
         __int64 a2,
         __int64 a3,
         __int64 a4,
@@ -18,7 +18,7 @@ void __fastcall ndisNblTrackerTransferOneNbl(
         _QWORD *a6,
         _QWORD *a7)
 {
-  unsigned __int8 *v9; // rcx
+  unsigned __int8 *SourceHandle; // rcx
 
   if ( a2 )
   {
@@ -29,12 +29,12 @@ LABEL_8:
       goto LABEL_7;
     }
   }
-  else if ( !a1[15] )
+  else if ( !a1->SourceHandle )
   {
-    a1[15] = ndisSourceHandleFromOwner(a3 & 0xFFFFFFFFFFFFFFFDuLL);
+    a1->SourceHandle = (void *)ndisSourceHandleFromOwner(a3 & 0xFFFFFFFFFFFFFFFDuLL);
   }
-  v9 = (unsigned __int8 *)a1[15];
-  if ( !v9 )
+  SourceHandle = (unsigned __int8 *)a1->SourceHandle;
+  if ( !SourceHandle )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
@@ -48,7 +48,7 @@ LABEL_8:
     }
     goto LABEL_8;
   }
-  if ( (unsigned __int8)(*v9 - 17) > 1u && *v9 != 5 )
+  if ( (unsigned __int8)(*SourceHandle - 17) > 1u && *SourceHandle != 5 )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
@@ -59,11 +59,11 @@ LABEL_8:
         0xCu,
         (LPGUID)&WPP_1f4f9304c13d30d166c4c68f5fb6e586_Traceguids,
         a1,
-        *v9);
+        *SourceHandle);
     }
     goto LABEL_8;
   }
-  if ( v9 != a5 || a1[3] )
+  if ( SourceHandle != a5 || a1->ParentNetBufferList )
   {
     ++*a6;
   }
@@ -74,5 +74,5 @@ LABEL_8:
     ++*a6;
   }
 LABEL_7:
-  a1[45] = a4;
+  a1->NetBufferListInfo[27] = (void *)a4;
 }

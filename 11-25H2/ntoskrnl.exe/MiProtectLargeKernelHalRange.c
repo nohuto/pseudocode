@@ -30,7 +30,7 @@ __int64 __fastcall MiProtectLargeKernelHalRange(__int64 a1, __int64 a2, int a3, 
   unsigned __int64 v9; // r11
   unsigned __int64 v10; // r13
   unsigned __int64 PteAddress; // rbp
-  char *AnyMultiplexedVm; // r14
+  _KPROCESS *AnyMultiplexedVm; // r14
   int v13; // r15d
   unsigned __int64 v14; // rbx
   int v15; // eax
@@ -42,8 +42,8 @@ __int64 __fastcall MiProtectLargeKernelHalRange(__int64 a1, __int64 a2, int a3, 
   LargePteAddress = MiGetLargePteAddress(v7, 1u);
   v10 = MiGetLargePteAddress(v9, 1u);
   PteAddress = 0LL;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-  v18 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
+  v18 = MiLockWorkingSetShared(AnyMultiplexedVm);
   if ( LargePteAddress < v10 )
   {
     v13 = a4 & 1;

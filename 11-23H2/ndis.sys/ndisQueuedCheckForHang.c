@@ -52,7 +52,7 @@ void __fastcall ndisQueuedCheckForHang(struct _NDIS_MINIPORT_BLOCK *a1)
   LARGE_INTEGER Interval; // [rsp+80h] [rbp+8h] BYREF
 
   v2 = 1;
-  if ( !a1->SelectiveSuspend || ndisSetBusyAsync((__int64)a1, 1, 0x31u, 0LL, 0) )
+  if ( !a1->SelectiveSuspend || ndisSetBusyAsync(a1, 1, 0x31u, 0LL, 0) )
   {
     if ( a1->MajorNdisVersion < 6u )
     {
@@ -75,7 +75,7 @@ void __fastcall ndisQueuedCheckForHang(struct _NDIS_MINIPORT_BLOCK *a1)
     if ( v3 )
     {
 LABEL_54:
-      ndisMResetMiniportInternal((__int64)a1, v4);
+      ndisMResetMiniportInternal(a1, v4);
     }
     else if ( (a1->Flags & 0x1000) == 0 )
     {

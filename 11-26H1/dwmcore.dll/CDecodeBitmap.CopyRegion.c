@@ -28,17 +28,14 @@ __int64 __fastcall CDecodeBitmap::CopyRegion(CDecodeBitmap *this, int **a2, stru
   FastRegion::Internal::CRgnData *v17; // rcx
   __int64 v19; // [rsp+50h] [rbp-9h] BYREF
   __int64 v20; // [rsp+58h] [rbp-1h] BYREF
-  unsigned int v21; // [rsp+60h] [rbp+7h] BYREF
-  int v22; // [rsp+64h] [rbp+Bh]
-  int v23; // [rsp+68h] [rbp+Fh]
-  int v24; // [rsp+6Ch] [rbp+13h]
-  _BYTE v25[8]; // [rsp+70h] [rbp+17h] BYREF
-  unsigned __int64 v26; // [rsp+78h] [rbp+1Fh]
-  int *v27; // [rsp+80h] [rbp+27h]
-  __int64 v28; // [rsp+88h] [rbp+2Fh]
-  int v29; // [rsp+90h] [rbp+37h]
+  _EVENT_DATA_DESCRIPTOR v21; // [rsp+60h] [rbp+7h] BYREF
+  _BYTE v22[8]; // [rsp+70h] [rbp+17h] BYREF
+  unsigned __int64 v23; // [rsp+78h] [rbp+1Fh]
+  _DWORD *v24; // [rsp+80h] [rbp+27h]
+  __int64 v25; // [rsp+88h] [rbp+2Fh]
+  int v26; // [rsp+90h] [rbp+37h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
-  __int64 v31; // [rsp+D0h] [rbp+77h] BYREF
+  __int64 v28; // [rsp+D0h] [rbp+77h] BYREF
 
   lpVtbl = a3->lpVtbl;
   v20 = 0LL;
@@ -73,15 +70,15 @@ LABEL_26:
     wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v19);
     goto LABEL_27;
   }
-  v31 = 0LL;
+  v28 = 0LL;
   v12 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v19 + 120LL))(
                                                                v19,
                                                                0LL);
-  if ( v31 )
+  if ( v28 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 16LL))(v31);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
   }
-  v13 = (**v12)(v12, &GUID_dc8e63f3_d12b_4952_b47b_5e45026a862d, &v31);
+  v13 = (**v12)(v12, &GUID_dc8e63f3_d12b_4952_b47b_5e45026a862d, &v28);
   v9 = v13;
   if ( v13 < 0 )
   {
@@ -90,9 +87,9 @@ LABEL_26:
       129LL,
       (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\bitmaps\\decodebitmap.cpp",
       (const char *)(unsigned int)v13);
-    if ( v31 )
+    if ( v28 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 16LL))(v31);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
     }
     if ( v19 )
     {
@@ -113,25 +110,25 @@ LABEL_26:
       132LL,
       (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\bitmaps\\decodebitmap.cpp",
       (const char *)0x8898008DLL);
-    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v31);
+    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v28);
     goto LABEL_26;
   }
-  FastRegion::CRegion::BeginIterator(a2, (__int64)v25);
-  while ( (unsigned __int64)v27 < v26 )
+  FastRegion::CRegion::BeginIterator(a2, (__int64)v22);
+  while ( (unsigned __int64)v24 < v23 )
   {
-    v15 = 2 * v29;
-    v22 = *v27;
-    v16 = *(_DWORD *)(v28 + 4 * v15);
-    v23 = *(_DWORD *)(v28 + 4 * v15 + 4);
-    v24 = v27[2];
-    v21 = v16;
-    CD3DDevice::CopySubresourceRegion(v14, v20, a4, (int *)&v21, v31, 0, v16, v22, 0);
-    FastRegion::Internal::CRgnData::StepIterator(v17, (struct FastRegion::CRegion::Iterator *)v25);
+    v15 = 2 * v26;
+    HIDWORD(v21.Ptr) = *v24;
+    v16 = *(_DWORD *)(v25 + 4 * v15);
+    v21.Size = *(_DWORD *)(v25 + 4 * v15 + 4);
+    v21.Reserved = v24[2];
+    LODWORD(v21.Ptr) = v16;
+    CD3DDevice::CopySubresourceRegion(v14, v20, a4, &v21, v28, 0, v16, SHIDWORD(v21.Ptr), 0);
+    FastRegion::Internal::CRgnData::StepIterator(v17, (struct FastRegion::CRegion::Iterator *)v22);
   }
   CD2DBitmapCache::AddInvalidRegion(this, (const struct FastRegion::Internal::CRgnData **)a2);
-  if ( v31 )
+  if ( v28 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 16LL))(v31);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
   }
   if ( v19 )
   {

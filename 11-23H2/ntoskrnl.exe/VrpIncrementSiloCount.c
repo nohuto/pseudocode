@@ -44,7 +44,7 @@ __int64 VrpIncrementSiloCount()
   v6 = _InterlockedExchangeAdd64((volatile signed __int64 *)&VrpActiveSilosLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v6 & 2) != 0 && (v6 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&VrpActiveSilosLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&VrpActiveSilosLock);
   }
   KeAbPostRelease((ULONG_PTR)&VrpActiveSilosLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

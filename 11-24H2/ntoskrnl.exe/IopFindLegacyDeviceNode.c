@@ -23,7 +23,7 @@ __int64 __fastcall IopFindLegacyDeviceNode(struct _DRIVER_OBJECT *a1, __int64 a2
   __int64 v15; // r8
   __int64 v16; // r9
   PDEVICE_OBJECT v17; // rsi
-  PDEVICE_OBJECT v18; // rcx
+  struct _DEVICE_OBJECT *v18; // rcx
   _QWORD *v19; // rdi
   __int64 v20; // rax
   PDEVICE_OBJECT DeviceObject; // [rsp+20h] [rbp-28h] BYREF
@@ -71,7 +71,7 @@ __int64 __fastcall IopFindLegacyDeviceNode(struct _DRIVER_OBJECT *a1, __int64 a2
     v17 = DeviceObject;
     v18 = DeviceObject;
     DeviceObject->Flags |= 0x1000u;
-    DeviceNode = PipAllocateDeviceNode((__int64)v18, (__int64)&P);
+    DeviceNode = PipAllocateDeviceNode(v18, (__int64)&P);
     if ( DeviceNode != -1073740946 )
     {
       v19 = P;
@@ -106,7 +106,7 @@ __int64 __fastcall IopFindLegacyDeviceNode(struct _DRIVER_OBJECT *a1, __int64 a2
   }
   if ( (*(_DWORD *)(a2 + 48) & 0x1000) == 0 )
   {
-    v10 = PipAllocateDeviceNode(a2, (__int64)&P);
+    v10 = PipAllocateDeviceNode((struct _DEVICE_OBJECT *)a2, (__int64)&P);
     v11 = P;
     DeviceNode = v10;
     if ( P )

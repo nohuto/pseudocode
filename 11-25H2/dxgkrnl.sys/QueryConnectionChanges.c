@@ -52,7 +52,7 @@ __int64 __fastcall QueryConnectionChanges(
     v16 = 8;
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_14016A5B8, byte_140148AC3, a3, 0LL, 5u, v14);
   }
-  ConnectionChanges = DxgkQueryConnectionChanges((__int64)a1, 0, 0, 0, 1u, 0);
+  ConnectionChanges = DxgkQueryConnectionChanges(a1, 0, 0, 0, 1u, 0);
   if ( (unsigned int)dword_14016A5B8 > 5 && tlgKeywordOn((__int64)&dword_14016A5B8, 512LL) )
   {
     v26 = 0;

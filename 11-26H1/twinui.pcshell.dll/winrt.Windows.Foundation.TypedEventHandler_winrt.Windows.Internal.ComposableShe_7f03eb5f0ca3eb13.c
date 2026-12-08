@@ -8,20 +8,20 @@
  */
 
 _QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection_winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollectionChangedEventArgs_::TypedEventHandler_winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection_winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollectionChangedEventArgs___lambda_5f0db137ae2a6c5fc040ef9fe2a6d287___(
-        _QWORD *a1,
+        struct IUnknown *a1,
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *a2)
 {
-  __int64 v4; // rdx
-  _DWORD *v6; // [rsp+38h] [rbp+10h]
+  ULONG (__cdecl *v4)(IUnknown *); // rdx
+  IUnknownVtbl *v6; // [rsp+38h] [rbp+10h]
 
-  v6 = operator new(24LL);
-  v6[2] = 1;
-  v4 = *(_QWORD *)a2;
+  v6 = (IUnknownVtbl *)operator new(24LL);
+  LODWORD(v6->AddRef) = 1;
+  v4 = *(ULONG (__cdecl **)(IUnknown *))a2;
   *(_QWORD *)a2 = 0LL;
-  *((_QWORD *)v6 + 2) = v4;
+  v6->Release = v4;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  *(_QWORD *)v6 = off_180925138;
-  *a1 = v6;
+  v6->QueryInterface = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))off_180925138;
+  a1->lpVtbl = v6;
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(a2);
-  return a1;
+  return &a1->lpVtbl;
 }

@@ -74,7 +74,7 @@ __int64 __fastcall CapabilityUtils::GetDeviceObjectBooleanValue(
       ObjectProperties = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                            v18,
                            v12,
-                           0xFFFFFFFFFFFFFFFFuLL);
+                           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( ObjectProperties >= 0 )
       {
         v13 = *((_DWORD *)a2 + 4);

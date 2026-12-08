@@ -123,7 +123,7 @@ __int64 __fastcall PiDevCfgFindDeviceDriver(__int64 a1, wchar_t *a2, __int64 *a3
   _WORD *Pool2; // [rsp+C0h] [rbp-40h]
   wchar_t *Str; // [rsp+C8h] [rbp-38h]
   int v104; // [rsp+D0h] [rbp-30h]
-  unsigned __int16 **v105; // [rsp+D8h] [rbp-28h]
+  __int64 v105; // [rsp+D8h] [rbp-28h]
   unsigned __int16 *v106; // [rsp+E0h] [rbp-20h]
   const wchar_t *v107; // [rsp+E8h] [rbp-18h]
   __int64 *v108; // [rsp+F0h] [rbp-10h]
@@ -182,7 +182,7 @@ LABEL_10:
   v12 = 0;
   v13 = (unsigned __int16 **)(a1 + 48);
   v97 = 0;
-  v105 = (unsigned __int16 **)(a1 + 48);
+  v105 = a1 + 48;
   do
   {
     v14 = *v13;
@@ -528,7 +528,7 @@ LABEL_96:
           if ( !*v14 )
           {
 LABEL_99:
-            v13 = v105;
+            v13 = (unsigned __int16 **)v105;
             v12 = v97;
             break;
           }
@@ -542,7 +542,7 @@ LABEL_99:
     ++v12;
     v13 += 2;
     v97 = v12;
-    v105 = v13;
+    v105 = (__int64)v13;
   }
   while ( v12 < 3 );
   v42 = Str;

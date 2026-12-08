@@ -54,7 +54,7 @@ __int64 __fastcall UwpWindowManagerBridge::StartWindowWatcher(RTL_SRWLOCK *this)
   {
     wil::AcquireSRWLockExclusive(&v14, this + 32);
     v8 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       v12,
+                       (struct tagRECT *)v12,
                        (__int64)this,
                        (__int64)&v14);
     v9 = GetCurrentThreadId();

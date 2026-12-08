@@ -47,7 +47,7 @@ __int64 __fastcall CD3DDevice::CreateRenderTargetBitmap(
       v18 = 0;
       memset(v16, 0, sizeof(v16));
       ((void (__fastcall *)(struct ID3D11Texture2D *, _OWORD *))v15->lpVtbl->GetDesc)(v15, v16);
-      RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)a1, (__int64 *)v15, a4, a5, a6, a7, a8);
+      RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)a1, v15, a4, a5, a6, a7, a8);
       v11 = RenderTargetBitmap;
       if ( RenderTargetBitmap >= 0 )
       {

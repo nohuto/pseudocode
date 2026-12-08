@@ -30,7 +30,7 @@ __int64 __fastcall MiZeroPageWrite(struct _FILE_OBJECT *a1, LARGE_INTEGER *a2, u
   __int64 v15; // rcx
   unsigned __int64 v16; // r13
   CSHORT v17; // ax
-  _QWORD *p_Next; // rcx
+  PVOID *p_Next; // rcx
   __int64 v19; // rdx
   int Status; // r15d
   int v22; // [rsp+40h] [rbp-C0h]
@@ -97,7 +97,7 @@ __int64 __fastcall MiZeroPageWrite(struct _FILE_OBJECT *a1, LARGE_INTEGER *a2, u
     v16 = (unsigned int)v15;
     p_Mdl->ByteCount = v15;
     v17 = 8 * (((unsigned __int64)(v15 + 4095) >> 12) + 6);
-    p_Next = &v12->Next;
+    p_Next = (PVOID *)&v12->Next;
     p_Mdl->Next = 0LL;
     p_Mdl->Size = v17;
     p_Mdl->StartVa = 0LL;
@@ -108,7 +108,7 @@ __int64 __fastcall MiZeroPageWrite(struct _FILE_OBJECT *a1, LARGE_INTEGER *a2, u
       v19 = v13;
       do
       {
-        *p_Next++ = qword_140E375C0;
+        *p_Next++ = qword_140E375C0[0];
         --v19;
       }
       while ( v19 );
@@ -128,7 +128,7 @@ __int64 __fastcall MiZeroPageWrite(struct _FILE_OBJECT *a1, LARGE_INTEGER *a2, u
     }
     if ( _bittest16(&p_Mdl->MdlFlags, 9u) )
     {
-      MiRetardMdl((__int64)p_Mdl);
+      MiRetardMdl(p_Mdl);
     }
     if ( (p_Mdl->MdlFlags & 1) != 0 )
     {

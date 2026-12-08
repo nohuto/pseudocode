@@ -10,24 +10,24 @@
  */
 
 void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::clear(
-        __int64 a1)
+        RTL_SRWLOCK *a1)
 {
   RTL_SRWLOCK *v1; // rbx
-  __int64 v3; // rax
+  PVOID Ptr; // rax
   __int64 v4; // [rsp+40h] [rbp+20h] BYREF
-  __int64 v5; // [rsp+48h] [rbp+28h] BYREF
+  PVOID v5; // [rsp+48h] [rbp+28h] BYREF
   __int64 v6; // [rsp+50h] [rbp+30h] BYREF
 
   v6 = 0LL;
-  v1 = (RTL_SRWLOCK *)(a1 + 16);
-  _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 16));
-  if ( *(_QWORD *)a1 )
+  v1 = a1 + 2;
+  _Platform_AcquireSRWLockExclusive(a1 + 2);
+  if ( a1->Ptr )
   {
-    _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
-    v3 = *(_QWORD *)a1;
-    *(_QWORD *)a1 = 0LL;
+    _Platform_AcquireSRWLockExclusive(a1 + 1);
+    Ptr = a1->Ptr;
+    a1->Ptr = 0LL;
     v4 = 0LL;
-    v5 = v3;
+    v5 = Ptr;
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>>::operator=(
       (__int64 *)a1,
       &v4);
@@ -37,12 +37,12 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Win
     }
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>>::operator=(
       &v6,
-      &v5);
+      (__int64 *)&v5);
     if ( v5 )
     {
-      winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref(&v5);
+      winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v5);
     }
-    ReleaseSRWLockExclusive_0((PSRWLOCK)(a1 + 8));
+    ReleaseSRWLockExclusive_0(a1 + 1);
     ReleaseSRWLockExclusive_0(v1);
     if ( v6 )
     {

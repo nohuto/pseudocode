@@ -36,10 +36,10 @@ PVOID __fastcall NtfsReadFileRecord(
   int v13; // ecx
   int v14; // eax
   int v15; // eax
-  __int64 v16; // rbx
+  PVOID *v16; // rbx
   __int64 v17; // rdx
   __int64 v18; // r9
-  __int64 v19; // rcx
+  _QWORD *v19; // rcx
   __int16 v20; // cx
   PVOID result; // rax
   __int64 v22; // r9
@@ -99,38 +99,38 @@ PVOID __fastcall NtfsReadFileRecord(
       {
         goto LABEL_19;
       }
-      v16 = a1 + 352;
+      v16 = (PVOID *)(a1 + 352);
       if ( *(_DWORD *)(*(_QWORD *)(a1 + 352) + 44LL) == v13 )
       {
         goto LABEL_12;
       }
     }
-    v16 = a1 + 336;
+    v16 = (PVOID *)(a1 + 336);
     if ( *(_DWORD *)(*(_QWORD *)(a1 + 336) + 44LL) == v13 )
     {
       goto LABEL_12;
     }
   }
-  v16 = a1 + 320;
+  v16 = (PVOID *)(a1 + 320);
   if ( *(_DWORD *)(*(_QWORD *)(a1 + 320) + 44LL) == v13 )
   {
     goto LABEL_12;
   }
 LABEL_11:
-  v16 = a1 + 304;
+  v16 = (PVOID *)(a1 + 304);
   if ( *(_DWORD *)(*(_QWORD *)(a1 + 304) + 44LL) == v13 )
   {
 LABEL_12:
     if ( v16 )
     {
-      *a6 = CcRemapBcb(*(PVOID *)(v16 + 8));
-      v19 = *(_QWORD *)v16;
-      *a7 = *(PVOID *)v16;
+      *a6 = CcRemapBcb(v16[1]);
+      v19 = *v16;
+      *a7 = *v16;
       LOBYTE(v38[0]) = HIBYTE(Microsoft_Windows_NtfsEnableBits) & 2;
       if ( (Microsoft_Windows_NtfsEnableBits & 0x2000000) != 0 )
       {
         memset(v44, 0, sizeof(v44));
-        v23 = *(_QWORD *)(v19 + 32);
+        v23 = v19[4];
         if ( !v23 )
         {
           LODWORD(v23) = *(_DWORD *)a4;
@@ -156,7 +156,7 @@ LABEL_12:
           }
           *(_QWORD *)v44 = v26;
         }
-        McTemplateK0pddt_EtwWriteTransfer(v19, v17, v26, v18, v23, *(_DWORD *)a4, 1);
+        McTemplateK0pddt_EtwWriteTransfer((__int64)v19, v17, v26, v18, v23, *(_DWORD *)a4, 1);
       }
       v9 = (unsigned int *)P;
       goto LABEL_15;

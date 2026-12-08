@@ -64,7 +64,7 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
         unsigned __int64 a7)
 {
   HWND v7; // r14
-  ModalWindowExperienceManager *v8; // r15
+  const unsigned __int16 **v8; // r15
   const unsigned __int16 *v9; // rbx
   std::_Ref_count_base *v10; // rax
   std::_Ref_count_base *v11; // rbx
@@ -159,7 +159,7 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   __int64 v100; // r9
   struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v101; // rbx
   __int64 v102; // rdi
-  __int64 (__fastcall *v103)(__int64, ModalWindowExperienceManager **); // rbx
+  __int64 (__fastcall *v103)(__int64, const unsigned __int16 ***); // rbx
   int v104; // eax
   __int64 v105; // r8
   __int64 v106; // r9
@@ -172,8 +172,8 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   __int64 v113; // rcx
   __int64 v114; // rcx
   const WCHAR *v115; // rcx
-  ModalWindowExperienceManager *v116; // rbx
-  __int64 (__fastcall *v117)(ModalWindowExperienceManager *, __int64 *); // rdi
+  const unsigned __int16 **v116; // rbx
+  __int64 (__fastcall *v117)(const unsigned __int16 **, __int64 *); // rdi
   int v118; // eax
   __int64 v119; // rcx
   __int64 v120; // rcx
@@ -235,60 +235,59 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   ModalExperienceManagerTelemetry *v176; // rcx
   __int64 v178; // rcx
   const WCHAR *v179; // rcx
-  char v180; // [rsp+20h] [rbp-2E8h] BYREF
-  _BYTE v181[7]; // [rsp+21h] [rbp-2E7h] BYREF
-  std::_Ref_count_base *v182[2]; // [rsp+28h] [rbp-2E0h] BYREF
-  __int64 v183; // [rsp+38h] [rbp-2D0h] BYREF
-  __int64 v184; // [rsp+40h] [rbp-2C8h] BYREF
-  __int64 v185; // [rsp+48h] [rbp-2C0h] BYREF
-  __int64 v186; // [rsp+50h] [rbp-2B8h] BYREF
-  unsigned int v187; // [rsp+58h] [rbp-2B0h] BYREF
-  __int64 v188; // [rsp+60h] [rbp-2A8h] BYREF
-  _BYTE v189[8]; // [rsp+68h] [rbp-2A0h] BYREF
-  __int64 v190; // [rsp+70h] [rbp-298h] BYREF
-  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v191; // [rsp+78h] [rbp-290h] BYREF
-  struct IUnknown **v192; // [rsp+80h] [rbp-288h] BYREF
-  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v193; // [rsp+88h] [rbp-280h] BYREF
-  __int64 v194; // [rsp+90h] [rbp-278h] BYREF
-  ModalWindowExperienceManager *v195; // [rsp+98h] [rbp-270h] BYREF
-  __int64 v196; // [rsp+A0h] [rbp-268h] BYREF
-  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v197; // [rsp+A8h] [rbp-260h] BYREF
-  unsigned int v198; // [rsp+B0h] [rbp-258h] BYREF
-  unsigned int v199[3]; // [rsp+B4h] [rbp-254h] BYREF
-  __int64 v200; // [rsp+C0h] [rbp-248h]
-  unsigned __int64 v201; // [rsp+D0h] [rbp-238h]
-  std::_Ref_count_base **v202; // [rsp+D8h] [rbp-230h]
-  ModalWindowExperienceManager *v203; // [rsp+E0h] [rbp-228h]
-  char v204; // [rsp+E8h] [rbp-220h]
+  _BYTE v180[8]; // [rsp+20h] [rbp-2E8h] BYREF
+  std::_Ref_count_base *v181[2]; // [rsp+28h] [rbp-2E0h] BYREF
+  __int64 v182; // [rsp+38h] [rbp-2D0h] BYREF
+  __int64 v183; // [rsp+40h] [rbp-2C8h] BYREF
+  __int64 v184; // [rsp+48h] [rbp-2C0h] BYREF
+  __int64 v185; // [rsp+50h] [rbp-2B8h] BYREF
+  unsigned int v186; // [rsp+58h] [rbp-2B0h] BYREF
+  __int64 v187; // [rsp+60h] [rbp-2A8h] BYREF
+  _BYTE v188[8]; // [rsp+68h] [rbp-2A0h] BYREF
+  __int64 v189; // [rsp+70h] [rbp-298h] BYREF
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v190; // [rsp+78h] [rbp-290h] BYREF
+  struct IUnknown **v191; // [rsp+80h] [rbp-288h] BYREF
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v192; // [rsp+88h] [rbp-280h] BYREF
+  __int64 v193; // [rsp+90h] [rbp-278h] BYREF
+  const unsigned __int16 **v194; // [rsp+98h] [rbp-270h] BYREF
+  __int64 v195; // [rsp+A0h] [rbp-268h] BYREF
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v196; // [rsp+A8h] [rbp-260h] BYREF
+  unsigned int v197; // [rsp+B0h] [rbp-258h] BYREF
+  unsigned int v198[3]; // [rsp+B4h] [rbp-254h] BYREF
+  __int64 v199; // [rsp+C0h] [rbp-248h]
+  unsigned __int64 v200; // [rsp+D0h] [rbp-238h]
+  std::_Ref_count_base **v201; // [rsp+D8h] [rbp-230h]
+  const unsigned __int16 **v202; // [rsp+E0h] [rbp-228h]
+  char v203; // [rsp+E8h] [rbp-220h]
   HSTRING_HEADER hstringHeader; // [rsp+F0h] [rbp-218h] BYREF
-  HSTRING v206; // [rsp+108h] [rbp-200h]
-  ModalWindowExperienceManager *v207; // [rsp+110h] [rbp-1F8h] BYREF
-  __int64 v208; // [rsp+118h] [rbp-1F0h] BYREF
-  _BYTE v209[72]; // [rsp+128h] [rbp-1E0h] BYREF
-  volatile signed __int32 *v210[42]; // [rsp+170h] [rbp-198h] BYREF
+  HSTRING v205; // [rsp+108h] [rbp-200h]
+  const unsigned __int16 **v206; // [rsp+110h] [rbp-1F8h] BYREF
+  __int64 v207; // [rsp+118h] [rbp-1F0h] BYREF
+  _BYTE v208[72]; // [rsp+128h] [rbp-1E0h] BYREF
+  volatile signed __int32 *v209[42]; // [rsp+170h] [rbp-198h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+308h] [rbp+0h]
 
-  v196 = a4;
+  v195 = a4;
   v7 = (HWND)a3;
-  v193 = a2;
-  v8 = (ModalWindowExperienceManager *)this;
-  v195 = (ModalWindowExperienceManager *)this;
-  v197 = a2;
-  v194 = a4;
-  v200 = a5;
-  v201 = a7;
-  v187 = 0;
+  v192 = a2;
+  v8 = this;
+  v194 = this;
+  v196 = a2;
+  v193 = a4;
+  v199 = a5;
+  v200 = a7;
+  v186 = 0;
   v9 = this[30];
   wil::ActivityBase<ModalExperienceManagerTelemetry,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ModalExperienceManagerTelemetry,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v210,
+    (struct wil::details::IFailureCallback *)v209,
     (__int64)"ActivateExperienceActivity");
-  v210[0] = (volatile signed __int32 *)&ModalExperienceManagerTelemetry::ActivateExperienceActivity::`vftable';
+  v209[0] = (volatile signed __int32 *)&ModalExperienceManagerTelemetry::ActivateExperienceActivity::`vftable';
   ModalExperienceManagerTelemetry::ActivateExperienceActivity::StartActivity(
-    (ModalExperienceManagerTelemetry::ActivateExperienceActivity *)v210,
+    (ModalExperienceManagerTelemetry::ActivateExperienceActivity *)v209,
     v9);
   v10 = (std::_Ref_count_base *)operator new(112LL, (const struct std::nothrow_t *)&std::nothrow);
   v11 = v10;
-  v192 = (struct IUnknown **)v10;
+  v191 = (struct IUnknown **)v10;
   if ( v10 )
   {
     ViewInfo::ViewInfo(v10);
@@ -303,10 +302,10 @@ __int64 __fastcall ModalWindowExperienceManager::_ShowModalExperienceAsync(
   v12[3] = 1;
   *(_QWORD *)v12 = &std::_Ref_count<ViewInfoAuto>::`vftable';
   *((_QWORD *)v12 + 2) = v11;
-  v182[0] = v11;
-  v182[1] = (std::_Ref_count_base *)v12;
-  v192 = 0LL;
-  std::_Temporary_owner<ViewInfoAuto>::~_Temporary_owner<ViewInfoAuto>((ViewInfoAuto **)&v192);
+  v181[0] = v11;
+  v181[1] = (std::_Ref_count_base *)v12;
+  v191 = 0LL;
+  std::_Temporary_owner<ViewInfoAuto>::~_Temporary_owner<ViewInfoAuto>((ViewInfoAuto **)&v191);
   if ( !v11 )
   {
     v13 = -2147024882;
@@ -319,9 +318,9 @@ LABEL_19:
       (const char *)(unsigned int)v13);
     goto LABEL_20;
   }
-  *((_QWORD *)v182[0] + 5) = v7;
-  v15 = v182[0];
-  *((_DWORD *)v182[0] + 26) = 100;
+  *((_QWORD *)v181[0] + 5) = v7;
+  v15 = v181[0];
+  *((_DWORD *)v181[0] + 26) = 100;
   v16 = MonitorFromWindow(v7, 1u);
   ScaleFactorForMonitor = GetScaleFactorForMonitor((__int64)v16, (__int64)v15 + 104);
   v18 = ScaleFactorForMonitor;
@@ -345,8 +344,8 @@ LABEL_19:
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)(unsigned int)v18);
   }
-  v19 = *((_QWORD *)v182[0] + 8);
-  v192 = (struct IUnknown **)((char *)v182[0] + 32);
+  v19 = *((_QWORD *)v181[0] + 8);
+  v191 = (struct IUnknown **)((char *)v181[0] + 32);
   if ( !pUnk )
   {
     v13 = -2147024809;
@@ -367,7 +366,7 @@ LABEL_18:
               v19,
               (struct IUnknown *)hstringHeader.Reserved.Reserved1,
               pUnk->lpVtbl[1].QueryInterface,
-              v192);
+              v191);
     }
     else
     {
@@ -379,16 +378,16 @@ LABEL_18:
   {
     goto LABEL_18;
   }
-  v188 = 0LL;
-  wil::EnterCriticalSection((_RTL_CRITICAL_SECTION **)&v192, (_RTL_CRITICAL_SECTION *)((char *)v8 + 336));
-  Microsoft::WRL::ComPtr<IDCompositionVisual2>::operator=(&v188, (_QWORD *)v8 + 56);
+  v187 = 0LL;
+  wil::EnterCriticalSection((_RTL_CRITICAL_SECTION **)&v191, (_RTL_CRITICAL_SECTION *)(v8 + 42));
+  Microsoft::WRL::ComPtr<IDCompositionVisual2>::operator=(&v187, v8 + 56);
   try
   {
     std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::emplace<__int64 &,std::shared_ptr<ViewInfoAuto> &>(
       (float *)v8 + 96,
-      (__int64)&hstringHeader,
-      (_QWORD *)v182[0] + 4,
-      v182);
+      &hstringHeader,
+      (_QWORD *)v181[0] + 4,
+      v181);
   }
   catch ( ... )
   {
@@ -401,17 +400,17 @@ LABEL_18:
         v179,
         L"Unexpected exception when adding the view info to the list");
     }
-    v193 = v197;
-    v8 = v195;
-    v196 = v194;
+    v192 = v196;
+    v8 = v194;
+    v195 = v193;
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>((_RTL_CRITICAL_SECTION **)&v192);
-  v202 = v182;
-  v203 = v8;
-  v204 = 1;
-  v183 = 0LL;
-  v21 = v188;
-  if ( !v188 )
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>((_RTL_CRITICAL_SECTION **)&v191);
+  v201 = v181;
+  v202 = v8;
+  v203 = 1;
+  v182 = 0LL;
+  v21 = v187;
+  if ( !v187 )
   {
     v13 = -2144927145;
     wil::details::in1diag3::Return_Hr(
@@ -419,7 +418,7 @@ LABEL_18:
       1614LL,
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)0x80270257LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
     if ( ModalExperienceManagerTelemetry::IsEnabled(v22) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -429,19 +428,19 @@ LABEL_18:
     }
 LABEL_26:
     ModalWindowExperienceManager::_DismissViewAndRemoveExperience(
-      v8,
-      *(struct EventRegistrationToken *)((char *)v182[0] + 32));
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v188);
+      (ModalWindowExperienceManager *)v8,
+      *(struct EventRegistrationToken *)((char *)v181[0] + 32));
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v187);
 LABEL_20:
-    if ( v182[1] )
+    if ( v181[1] )
     {
-      std::_Ref_count_base::_Decref(v182[1]);
+      std::_Ref_count_base::_Decref(v181[1]);
     }
     goto LABEL_197;
   }
-  v25 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v188 + 24LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
-  v26 = v25(v21, &v183);
+  v25 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v187 + 24LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
+  v26 = v25(v21, &v182);
   v13 = v26;
   if ( v26 < 0 )
   {
@@ -450,7 +449,7 @@ LABEL_20:
       1615LL,
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)(unsigned int)v26);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
     if ( ModalExperienceManagerTelemetry::IsEnabled(v27) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -460,12 +459,12 @@ LABEL_20:
     }
     goto LABEL_26;
   }
-  Microsoft::WRL::ComPtr<IDCompositionVisual2>::operator=((__int64 *)v182[0] + 1, &v183);
-  v186 = 0LL;
-  v30 = v183;
-  v31 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v183 + 32LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
-  v32 = v31(v30, &v186);
+  Microsoft::WRL::ComPtr<IDCompositionVisual2>::operator=((__int64 *)v181[0] + 1, &v182);
+  v185 = 0LL;
+  v30 = v182;
+  v31 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v182 + 32LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+  v32 = v31(v30, &v185);
   v13 = v32;
   if ( v32 < 0 )
   {
@@ -474,8 +473,8 @@ LABEL_20:
       1619LL,
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)(unsigned int)v32);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
     if ( ModalExperienceManagerTelemetry::IsEnabled(v33) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -485,11 +484,11 @@ LABEL_20:
     }
     goto LABEL_26;
   }
-  v185 = 0LL;
-  v36 = v186;
-  v37 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v186 + 144LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-  v38 = v37(v36, &v185);
+  v184 = 0LL;
+  v36 = v185;
+  v37 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v185 + 144LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+  v38 = v37(v36, &v184);
   v13 = v38;
   if ( v38 < 0 )
   {
@@ -498,9 +497,9 @@ LABEL_20:
       1622LL,
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)(unsigned int)v38);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
     if ( ModalExperienceManagerTelemetry::IsEnabled(v39) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -510,7 +509,7 @@ LABEL_20:
     }
     goto LABEL_26;
   }
-  v42 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v185 + 88LL))(v185, 1023LL, 4LL);
+  v42 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v184 + 88LL))(v184, 1023LL, 4LL);
   if ( v42 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -519,7 +518,7 @@ LABEL_20:
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)(unsigned int)v42);
   }
-  v43 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v186 + 112LL))(v186, 255LL, 33LL);
+  v43 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v185 + 112LL))(v185, 255LL, 33LL);
   v13 = v43;
   if ( v43 < 0 )
   {
@@ -528,9 +527,9 @@ LABEL_20:
       1625LL,
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)(unsigned int)v43);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
     if ( ModalExperienceManagerTelemetry::IsEnabled(v44) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -540,15 +539,15 @@ LABEL_20:
     }
     goto LABEL_26;
   }
-  if ( !(unsigned int)IsShellManagedWindow(*((_QWORD *)v182[0] + 5))
-    && GetPropW(*((HWND *)v182[0] + 5), L"_D3DFullscreenWindowProp_") )
+  if ( !(unsigned int)IsShellManagedWindow(*((_QWORD *)v181[0] + 5))
+    && GetPropW(*((HWND *)v181[0] + 5), L"_D3DFullscreenWindowProp_") )
   {
-    v47 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v183 + 48LL))(v183, 5LL);
+    v47 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v182 + 48LL))(v182, 5LL);
     v48 = retaddr;
     if ( v47 >= 0 )
     {
-      *((_BYTE *)v182[0] + 108) = 1;
-      v47 = ModalWindowExperienceManager::_RegisterForHookService(v8);
+      *((_BYTE *)v181[0] + 108) = 1;
+      v47 = ModalWindowExperienceManager::_RegisterForHookService((ModalWindowExperienceManager *)v8);
       v48 = retaddr;
       if ( v47 >= 0 )
       {
@@ -577,10 +576,10 @@ LABEL_52:
     }
     goto LABEL_57;
   }
-  v187 = 0;
-  if ( (unsigned int)GetWindowBand(*((_QWORD *)v182[0] + 5), (__int64)&v187) )
+  v186 = 0;
+  if ( (unsigned int)GetWindowBand(*((_QWORD *)v181[0] + 5), (__int64)&v186) )
   {
-    v52 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v183 + 48LL))(v183, v187);
+    v52 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v182 + 48LL))(v182, v186);
     if ( v52 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -591,45 +590,45 @@ LABEL_52:
     }
   }
 LABEL_57:
-  v53 = v193;
-  v191 = v193;
-  if ( v193 )
+  v53 = v192;
+  v190 = v192;
+  if ( v192 )
   {
-    (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *))(*(_QWORD *)v193 + 8LL))(v193);
+    (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *))(*(_QWORD *)v192 + 8LL))(v192);
   }
-  v190 = 0LL;
+  v189 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions>::As<Windows::Foundation::Collections::IPropertySet>(
-    (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v191,
-    &v190);
-  v184 = v190;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v184);
-  v198 = 0;
+    (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v190,
+    &v189);
+  v183 = v189;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v183);
+  v197 = 0;
   if ( SHRegGetDWORD(
          HKEY_CURRENT_USER,
          L"Software\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\Security",
          L"SuppressSystemDialogs",
-         &v198) < 0
-    || !v198 )
+         &v197) < 0
+    || !v197 )
   {
     goto LABEL_64;
   }
-  v206 = 0LL;
+  v205 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,
     L"ModalExperienceOption.IgnoreSuppressSystemDialogs",
     0x32u,
     0x31u);
-  v187 = 1;
-  v181[0] = 0;
+  v186 = 1;
+  v180[1] = 0;
   v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-               (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-               v206,
+               (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+               v205,
                v54,
-               v181) < 0;
+               &v180[1]) < 0;
   v56 = 0;
   if ( !v55 )
   {
-    v56 = v181[0];
+    v56 = v180[1];
   }
   v57 = v56 == 0;
   v58 = 1;
@@ -641,12 +640,12 @@ LABEL_64:
   if ( v58 )
   {
     MicrosoftTelemetryAssertTriggeredNoArgs();
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
     if ( ModalExperienceManagerTelemetry::IsEnabled(v59) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -655,46 +654,46 @@ LABEL_64:
       ModalExperienceManagerTelemetry::TraceDebugMsg_(v61, L"Clearing launch scope");
     }
     ModalWindowExperienceManager::_DismissViewAndRemoveExperience(
-      v8,
-      *(struct EventRegistrationToken *)((char *)v182[0] + 32));
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v188);
-    if ( v182[1] )
+      (ModalWindowExperienceManager *)v8,
+      *(struct EventRegistrationToken *)((char *)v181[0] + 32));
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v187);
+    if ( v181[1] )
     {
-      std::_Ref_count_base::_Decref(v182[1]);
+      std::_Ref_count_base::_Decref(v181[1]);
     }
     v13 = -2147024891;
   }
   else
   {
-    v206 = 0LL;
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.SuppressTitleBar",
       0x27u,
       0x26u);
-    v181[0] = 0;
+    v180[1] = 0;
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                v206,
+                (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                v205,
                 v62,
-                v181) >= 0 )
+                &v180[1]) >= 0 )
     {
-      v63 = v181[0];
-      v180 = v181[0];
+      v63 = v180[1];
+      v180[0] = v180[1];
     }
     else
     {
       v63 = 0;
-      v180 = 0;
+      v180[0] = 0;
     }
-    *((_BYTE *)v182[0] + 100) = v63 == 0;
+    *((_BYTE *)v181[0] + 100) = v63 == 0;
     if ( v63 && ModalWindowExperienceManager::_IsFixedSizeModalExperience(v53) )
     {
-      v194 = 0LL;
-      v64 = *((_QWORD *)v182[0] + 1);
+      v193 = 0LL;
+      v64 = *((_QWORD *)v181[0] + 1);
       v65 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v64 + 32LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-      v66 = v65(v64, &v194);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
+      v66 = v65(v64, &v193);
       v13 = v66;
       if ( v66 < 0 )
       {
@@ -703,13 +702,13 @@ LABEL_64:
           1677LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v66);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v69) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -724,26 +723,26 @@ LABEL_64:
         1u,
         v67,
         v68);
-      v206 = 0LL;
+      v205 = 0LL;
       Microsoft::WRL::Wrappers::HStringReference::CreateReference(
         &hstringHeader,
         L"ModalExperienceOption.ForceWindowBorders",
         0x29u,
         0x28u);
-      v181[0] = 0;
+      v180[1] = 0;
       v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                   (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                   v206,
+                   (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                   v205,
                    v72,
-                   v181) < 0;
+                   &v180[1]) < 0;
       v73 = 0;
       if ( !v55 )
       {
-        v73 = v181[0];
+        v73 = v180[1];
       }
       if ( !v73 )
       {
-        v74 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v194 + 112LL))(v194, 255LL, 0LL);
+        v74 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v193 + 112LL))(v193, 255LL, 0LL);
         v13 = v74;
         if ( v74 < 0 )
         {
@@ -752,13 +751,13 @@ LABEL_64:
             1685LL,
             (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
             (const char *)(unsigned int)v74);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
           if ( ModalExperienceManagerTelemetry::IsEnabled(v75) )
           {
             wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -769,11 +768,11 @@ LABEL_64:
           goto LABEL_26;
         }
       }
-      v197 = 0LL;
-      v78 = v194;
-      v79 = *(__int64 (__fastcall **)(__int64, struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions **))(*(_QWORD *)v194 + 144LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v197);
-      v80 = v79(v78, &v197);
+      v196 = 0LL;
+      v78 = v193;
+      v79 = *(__int64 (__fastcall **)(__int64, struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions **))(*(_QWORD *)v193 + 144LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v196);
+      v80 = v79(v78, &v196);
       v13 = v80;
       if ( v80 < 0 )
       {
@@ -782,14 +781,14 @@ LABEL_64:
           1697LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v80);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v197);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v196);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v81) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -799,8 +798,8 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      v84 = (*(__int64 (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, __int64, __int64))(*(_QWORD *)v197 + 48LL))(
-              v197,
+      v84 = (*(__int64 (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, __int64, __int64))(*(_QWORD *)v196 + 48LL))(
+              v196,
               1LL,
               1LL);
       v13 = v84;
@@ -811,14 +810,14 @@ LABEL_64:
           1698LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v84);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v197);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v196);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v85) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -828,8 +827,8 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      v88 = (*(__int64 (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, _QWORD))(*(_QWORD *)v197 + 32LL))(
-              v197,
+      v88 = (*(__int64 (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, _QWORD))(*(_QWORD *)v196 + 32LL))(
+              v196,
               0LL);
       v13 = v88;
       if ( v88 < 0 )
@@ -839,14 +838,14 @@ LABEL_64:
           1699LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v88);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v197);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v196);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v89) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -856,14 +855,14 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v197);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v194);
-      v63 = v180;
-      v53 = v193;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v196);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v193);
+      v63 = v180[0];
+      v53 = v192;
     }
     v92 = ModalWindowExperienceManager::_ChangeExperiencePropertiesForView(
-            v8,
-            (struct IApplicationFrameWrapper **)v182[0],
+            (ModalWindowExperienceManager *)v8,
+            (struct IApplicationFrameWrapper **)v181[0],
             v53,
             1);
     v13 = v92;
@@ -874,12 +873,12 @@ LABEL_64:
         1704LL,
         (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
         (const char *)(unsigned int)v92);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
       if ( ModalExperienceManagerTelemetry::IsEnabled(v93) )
       {
         wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -889,9 +888,9 @@ LABEL_64:
       }
       goto LABEL_26;
     }
-    if ( v196 )
+    if ( v195 )
     {
-      v96 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v186 + 72LL))(v186, v196, 0LL);
+      v96 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v185 + 72LL))(v185, v195, 0LL);
       if ( v96 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -901,27 +900,27 @@ LABEL_64:
           (const char *)(unsigned int)v96);
       }
     }
-    v206 = 0LL;
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.SuppressSplashscreen",
       0x2Bu,
       0x2Au);
-    v180 = 0;
+    v180[0] = 0;
     v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                 v206,
+                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                 v205,
                  v97,
-                 &v180) < 0;
+                 v180) < 0;
     v98 = 0;
     if ( !v55 )
     {
-      v98 = v180;
+      v98 = v180[0];
     }
-    v181[0] = v98;
+    v180[1] = v98;
     if ( !v98 )
     {
-      v99 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v183 + 128LL))(v183, 1LL);
+      v99 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v182 + 128LL))(v182, 1LL);
       if ( v99 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -936,14 +935,14 @@ LABEL_64:
         3u,
         v100);
     }
-    v101 = v193;
-    if ( v63 && !ModalWindowExperienceManager::_IsFixedSizeModalExperience(v193) )
+    v101 = v192;
+    if ( v63 && !ModalWindowExperienceManager::_IsFixedSizeModalExperience(v192) )
     {
-      v195 = 0LL;
-      v102 = *((_QWORD *)v182[0] + 1);
-      v103 = *(__int64 (__fastcall **)(__int64, ModalWindowExperienceManager **))(*(_QWORD *)v102 + 32LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-      v104 = v103(v102, &v195);
+      v194 = 0LL;
+      v102 = *((_QWORD *)v181[0] + 1);
+      v103 = *(__int64 (__fastcall **)(__int64, const unsigned __int16 ***))(*(_QWORD *)v102 + 32LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
+      v104 = v103(v102, &v194);
       v13 = v104;
       if ( v104 < 0 )
       {
@@ -952,13 +951,13 @@ LABEL_64:
           1734LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v104);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v107) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -973,29 +972,26 @@ LABEL_64:
         1u,
         v105,
         v106);
-      v206 = 0LL;
+      v205 = 0LL;
       Microsoft::WRL::Wrappers::HStringReference::CreateReference(
         &hstringHeader,
         L"ModalExperienceOption.ForceWindowBorders",
         0x29u,
         0x28u);
-      v180 = 0;
+      v180[0] = 0;
       v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                   (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                   v206,
+                   (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                   v205,
                    v110,
-                   &v180) < 0;
+                   v180) < 0;
       v111 = 0;
       if ( !v55 )
       {
-        v111 = v180;
+        v111 = v180[0];
       }
       if ( !v111 )
       {
-        v112 = (*(__int64 (__fastcall **)(ModalWindowExperienceManager *, __int64, _QWORD))(*(_QWORD *)v195 + 112LL))(
-                 v195,
-                 255LL,
-                 0LL);
+        v112 = (*((__int64 (__fastcall **)(const unsigned __int16 **, __int64, _QWORD))*v194 + 14))(v194, 255LL, 0LL);
         v13 = v112;
         if ( v112 < 0 )
         {
@@ -1004,13 +1000,13 @@ LABEL_64:
             1742LL,
             (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
             (const char *)(unsigned int)v112);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
           if ( ModalExperienceManagerTelemetry::IsEnabled(v113) )
           {
             wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1021,11 +1017,11 @@ LABEL_64:
           goto LABEL_26;
         }
       }
-      v196 = 0LL;
-      v116 = v195;
-      v117 = *(__int64 (__fastcall **)(ModalWindowExperienceManager *, __int64 *))(*(_QWORD *)v195 + 144LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v196);
-      v118 = v117(v116, &v196);
+      v195 = 0LL;
+      v116 = v194;
+      v117 = (__int64 (__fastcall *)(const unsigned __int16 **, __int64 *))*((_QWORD *)*v194 + 18);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v195);
+      v118 = v117(v116, &v195);
       v13 = v118;
       if ( v118 < 0 )
       {
@@ -1034,14 +1030,14 @@ LABEL_64:
           1754LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v118);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v196);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v195);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v119) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1051,7 +1047,7 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      v122 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v196 + 48LL))(v196, 1LL, 1LL);
+      v122 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v195 + 48LL))(v195, 1LL, 1LL);
       v13 = v122;
       if ( v122 < 0 )
       {
@@ -1060,14 +1056,14 @@ LABEL_64:
           1755LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v122);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v196);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v195);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v123) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1077,7 +1073,7 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      v126 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v196 + 32LL))(v196, 0LL);
+      v126 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v195 + 32LL))(v195, 0LL);
       v13 = v126;
       if ( v126 < 0 )
       {
@@ -1086,14 +1082,14 @@ LABEL_64:
           1756LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v126);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v196);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v195);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v127) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1103,123 +1099,123 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v196);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v195);
-      v101 = v193;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v195);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v194);
+      v101 = v192;
     }
-    v199[0] = 0;
+    v198[0] = 0;
     if ( (*(int (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, unsigned int *))(*(_QWORD *)v101 + 120LL))(
            v101,
-           v199) >= 0
-      && v199[0] )
+           v198) >= 0
+      && v198[0] )
     {
-      ModalWindowExperienceManager::_KeepAppAlive(v130, (__int64)v182[0], v199[0]);
+      ModalWindowExperienceManager::_KeepAppAlive(v130, (__int64)v181[0], v198[0]);
     }
-    v189[0] = 0;
+    v188[0] = 0;
     if ( (*(int (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, _BYTE *))(*(_QWORD *)v101 + 136LL))(
            v101,
-           v189) < 0
-      || (v131 = 1, !v189[0]) )
+           v188) < 0
+      || (v131 = 1, !v188[0]) )
     {
       v131 = 0;
     }
-    *((_BYTE *)v182[0] + 81) = v131;
-    v206 = 0LL;
+    *((_BYTE *)v181[0] + 81) = v131;
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.DismissOnIdle",
       0x24u,
       0x23u);
-    v180 = 0;
+    v180[0] = 0;
     v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                 v206,
+                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                 v205,
                  v132,
-                 &v180) < 0;
+                 v180) < 0;
     v133 = 0;
     if ( !v55 )
     {
-      v133 = v180;
+      v133 = v180[0];
     }
-    *((_BYTE *)v182[0] + 92) = v133 != 0;
-    v206 = 0LL;
+    *((_BYTE *)v181[0] + 92) = v133 != 0;
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.ShouldLightDismiss",
       0x29u,
       0x28u);
-    v180 = 0;
+    v180[0] = 0;
     v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                 v206,
+                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                 v205,
                  v134,
-                 &v180) < 0;
+                 v180) < 0;
     v137 = 0;
     if ( !v55 )
     {
-      v137 = v180;
+      v137 = v180[0];
     }
-    *((_BYTE *)v182[0] + 93) = v137 != 0;
+    *((_BYTE *)v181[0] + 93) = v137 != 0;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_ModalExperienceManagerRestoreDialogOptions>::ReportUsage(
       (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ModalExperienceManagerRestoreDialogOptions>::GetImpl'::`2'::impl,
       1u,
       v135,
       v136);
-    v206 = 0LL;
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.LightDismissPreference.DoNotSuppressFirstClick",
       0x45u,
       0x44u);
-    v180 = 0;
+    v180[0] = 0;
     v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                 v206,
+                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                 v205,
                  v138,
-                 &v180) < 0;
+                 v180) < 0;
     v140 = 0;
     if ( !v55 )
     {
-      v140 = v180;
+      v140 = v180[0];
     }
-    *((_DWORD *)v182[0] + 24) = v140 != 0 ? 2050 : 2;
+    *((_DWORD *)v181[0] + 24) = v140 != 0 ? 2050 : 2;
     v141 = 0;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_CUIPopupHelper>::ReportUsage(
       (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_CUIPopupHelper>::GetImpl'::`2'::impl,
       1u,
       3u,
       v139);
-    v180 = 0;
-    (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, char *))(*(_QWORD *)v101 + 152LL))(
+    v180[0] = 0;
+    (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *, _BYTE *))(*(_QWORD *)v101 + 152LL))(
       v101,
-      &v180);
-    v142 = v180 != 0;
-    v187 = v142;
-    if ( v181[0] )
+      v180);
+    v142 = v180[0] != 0;
+    v186 = v142;
+    if ( v180[1] )
     {
       v142 |= 2u;
-      v187 = v142;
+      v186 = v142;
     }
-    v206 = 0LL;
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.LinkAsTreeNode",
       0x25u,
       0x24u);
-    v181[0] = 0;
+    v180[1] = 0;
     v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                 v206,
+                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                 v205,
                  v143,
-                 v181) < 0;
+                 &v180[1]) < 0;
     v144 = 0;
     if ( !v55 )
     {
-      v144 = v181[0];
+      v144 = v180[1];
     }
     if ( v144 )
     {
-      if ( *((_BYTE *)v182[0] + 93) )
+      if ( *((_BYTE *)v181[0] + 93) )
       {
         v141 = 1;
       }
@@ -1227,16 +1223,16 @@ LABEL_64:
       {
         v142 |= 4u;
       }
-      v187 = v142 | 8;
+      v186 = v142 | 8;
     }
-    v193 = 0LL;
-    v192 = (struct IUnknown **)v8;
-    Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v193);
+    v192 = 0LL;
+    v191 = (struct IUnknown **)v8;
+    Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v192);
     v145 = Microsoft::WRL::Details::MakeAndInitialize<ModalExperienceDialog,ModalExperienceDialog,ModalWindowExperienceManager *,std::shared_ptr<ViewInfoAuto> &,enum ModalExperienceDialogConfigFlags &>(
-             &v193,
-             (void **)&v192,
-             v182,
-             (int *)&v187);
+             &v192,
+             (void **)&v191,
+             v181,
+             (int *)&v186);
     v13 = v145;
     if ( v145 < 0 )
     {
@@ -1245,13 +1241,13 @@ LABEL_64:
         1811LL,
         (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
         (const char *)(unsigned int)v145);
-      Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v193);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+      Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v192);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
       if ( ModalExperienceManagerTelemetry::IsEnabled(v146) )
       {
         wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1263,19 +1259,19 @@ LABEL_64:
     }
     if ( v141 )
     {
-      v187 = 0;
-      if ( (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v185 + 96LL))(v185, &v187) >= 0 )
+      v186 = 0;
+      if ( (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v184 + 96LL))(v184, &v186) >= 0 )
       {
-        v187 |= 0x100u;
-        v149 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v185 + 88LL))(v185, 1023LL);
+        v186 |= 0x100u;
+        v149 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v184 + 88LL))(v184, 1023LL);
         if ( v149 >= 0 )
         {
-          v158 = (char *)v193 + 104;
-          if ( !v193 )
+          v158 = (char *)v192 + 104;
+          if ( !v192 )
           {
             v158 = 0LL;
           }
-          v159 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v185 + 160LL))(v185, v158);
+          v159 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v184 + 160LL))(v184, v158);
           v13 = v159;
           if ( v159 < 0 )
           {
@@ -1284,13 +1280,13 @@ LABEL_64:
               1822LL,
               (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
               (const char *)(unsigned int)v159);
-            Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v193);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+            Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v192);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
             if ( ModalExperienceManagerTelemetry::IsEnabled(v160) )
             {
               wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1311,28 +1307,28 @@ LABEL_64:
         }
       }
     }
-    Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v193);
-    v206 = 0LL;
+    Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease((__int64 *)&v192);
+    v205 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"ModalExperienceOption.AllowTransparentBackground",
       0x31u,
       0x30u);
-    v181[0] = 0;
+    v180[1] = 0;
     v55 = (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v184,
-                 v206,
+                 (Windows::Internal::ShellHelpers::PropertySetHelper *)&v183,
+                 v205,
                  v150,
-                 v181) < 0;
+                 &v180[1]) < 0;
     v151 = 0;
     if ( !v55 )
     {
-      v151 = v181[0];
+      v151 = v180[1];
     }
     if ( v151 )
     {
       hstringHeader.Reserved.Reserved1 = 0LL;
-      v152 = *((_QWORD *)v182[0] + 1);
+      v152 = *((_QWORD *)v181[0] + 1);
       v153 = *(__int64 (__fastcall **)(__int64, HSTRING_HEADER *))(*(_QWORD *)v152 + 32LL);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&hstringHeader);
       v154 = v153(v152, &hstringHeader);
@@ -1345,12 +1341,12 @@ LABEL_64:
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v154);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&hstringHeader);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v155) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1373,12 +1369,12 @@ LABEL_64:
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v163);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&hstringHeader);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v164) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1390,22 +1386,22 @@ LABEL_64:
       }
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&hstringHeader);
     }
-    if ( *(_QWORD *)(v200 + 56) )
+    if ( *(_QWORD *)(v199 + 56) )
     {
-      v192 = (struct IUnknown **)v8;
-      Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalAddRef((__int64 *)&v192);
-      v207 = v8;
-      Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalAddRef((__int64 *)&v207);
+      v191 = (struct IUnknown **)v8;
+      Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalAddRef((__int64 *)&v191);
+      v206 = v8;
+      Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalAddRef((__int64 *)&v206);
       std::shared_ptr<Concurrency::details::_Task_impl<unsigned char>>::shared_ptr<Concurrency::details::_Task_impl<unsigned char>>(
-        &v208,
-        v182);
+        &v207,
+        v181);
       std::function<long (Windows::Foundation::Collections::IPropertySet *)>::function<long (Windows::Foundation::Collections::IPropertySet *)>(
-        (__int64)v209,
+        (__int64)v208,
         v167);
       v13 = Windows::Internal::ComTaskPool::QueueTask__lambda_21606eb74f5d2ea88418dbfe02af0882___(
               v168,
-              (volatile signed __int32 *)&v207);
-      lambda_21606eb74f5d2ea88418dbfe02af0882_::__lambda_21606eb74f5d2ea88418dbfe02af0882_((__int64 *)&v207, v169);
+              (volatile signed __int32 *)&v206);
+      lambda_21606eb74f5d2ea88418dbfe02af0882_::__lambda_21606eb74f5d2ea88418dbfe02af0882_((__int64 *)&v206, v169);
       if ( v13 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
@@ -1413,13 +1409,13 @@ LABEL_64:
           1921LL,
           (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
           (const char *)(unsigned int)v13);
-        Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalRelease((__int64 *)&v192);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
+        Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalRelease((__int64 *)&v191);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
         if ( ModalExperienceManagerTelemetry::IsEnabled(v170) )
         {
           wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
@@ -1429,13 +1425,13 @@ LABEL_64:
         }
         goto LABEL_26;
       }
-      Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalRelease((__int64 *)&v192);
+      Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalRelease((__int64 *)&v191);
     }
     wil::ActivityBase<ModalExperienceManagerTelemetry,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
-      v210,
+      v209,
       0);
-    v173 = v182[0];
-    *(_QWORD *)v201 = *((_QWORD *)v182[0] + 4);
+    v173 = v181[0];
+    *(_QWORD *)v200 = *((_QWORD *)v181[0] + 4);
     v174 = (ModalExperienceManagerTelemetry *)*((_QWORD *)v173 + 4);
     if ( ModalExperienceManagerTelemetry::IsEnabled((__int64)v173) )
     {
@@ -1444,20 +1440,20 @@ LABEL_64:
         (void (__cdecl *)())_lambda_0684b42d408370a41e35966251551308_::_lambda_invoker_cdecl_);
       ModalExperienceManagerTelemetry::TraceDebugExperiencMsg_(v176, L"Experience created", v174);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v190);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v191);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v183);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v188);
-    if ( v182[1] )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v189);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v190);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v184);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v185);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v182);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v187);
+    if ( v181[1] )
     {
-      std::_Ref_count_base::_Decref(v182[1]);
+      std::_Ref_count_base::_Decref(v181[1]);
     }
     v13 = 0;
   }
 LABEL_197:
-  ModalExperienceManagerTelemetry::ActivateExperienceActivity::~ActivateExperienceActivity(v210);
+  ModalExperienceManagerTelemetry::ActivateExperienceActivity::~ActivateExperienceActivity(v209);
   return (unsigned int)v13;
 }

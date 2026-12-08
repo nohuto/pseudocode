@@ -84,7 +84,7 @@ __int64 __fastcall PspGetSetContextInternal(
   _CONTEXT *v50; // rsi
   ULONG v51; // ebx
   _CONTEXT *v52; // rbx
-  _QWORD *v53; // rax
+  __int64 *v53; // rax
   __int64 v54; // rdx
   BOOLEAN ContextRecord[4]; // [rsp+70h] [rbp+0h] BYREF
   ULONG ContextFlags; // [rsp+74h] [rbp+4h] BYREF
@@ -98,7 +98,7 @@ __int64 __fastcall PspGetSetContextInternal(
   __int64 v65; // [rsp+B0h] [rbp+40h]
   PCONTEXT_EX v66; // [rsp+B8h] [rbp+48h] BYREF
   PVOID HandlerData; // [rsp+C0h] [rbp+50h] BYREF
-  _QWORD *v68; // [rsp+C8h] [rbp+58h]
+  __int64 *v68; // [rsp+C8h] [rbp+58h]
   __int128 v69; // [rsp+D0h] [rbp+60h] BYREF
   __int64 v70; // [rsp+E0h] [rbp+70h]
   __int128 v71; // [rsp+E8h] [rbp+78h] BYREF
@@ -324,7 +324,7 @@ LABEL_40:
     {
       if ( *(_BYTE *)(a1 + 88) == 1 )
       {
-        v27 = KeVerifyContextXStateCetU((__int64)CurrentThread, *(_QWORD *)(a1 + 120), &v64);
+        v27 = KeVerifyContextXStateCetU(CurrentThread, *(_QWORD *)(a1 + 120), &v64);
         if ( v27 < 0 )
         {
           goto LABEL_81;

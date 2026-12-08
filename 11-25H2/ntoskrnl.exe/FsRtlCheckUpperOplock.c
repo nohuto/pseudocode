@@ -51,7 +51,7 @@ NTSTATUS FsRtlCheckUpperOplock(
   ULONG v32; // [rsp+9Ch] [rbp-12Ch] BYREF
   __int64 v33; // [rsp+A0h] [rbp-128h] BYREF
   char *v34; // [rsp+A8h] [rbp-120h]
-  _BYTE v35[80]; // [rsp+B0h] [rbp-118h] BYREF
+  struct _IO_STACK_LOCATION v35; // [rsp+B0h] [rbp-118h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v36; // [rsp+100h] [rbp-C8h] BYREF
   NTSTATUS *v37; // [rsp+120h] [rbp-A8h]
   __int64 v38; // [rsp+128h] [rbp-A0h]
@@ -76,7 +76,7 @@ NTSTATUS FsRtlCheckUpperOplock(
   v26 = 0;
   v10 = 0;
   v27 = 0;
-  memset_0(v35, 0, 0x48uLL);
+  memset_0(&v35, 0, sizeof(v35));
   v11 = 0;
   if ( !v34 )
   {
@@ -152,7 +152,7 @@ LABEL_19:
         v10 = 28672;
       }
 LABEL_27:
-      v35[0] = 3;
+      v35.MajorFunction = 3;
       v17 = v29;
       v18 = !v9;
       v19 = v30;
@@ -166,7 +166,7 @@ LABEL_32:
             LODWORD(v23) = 0;
             v21 = FsRtlpOplockBreakByCacheFlags(
                     v8,
-                    (__int64)v35,
+                    (__int64)&v35,
                     0LL,
                     Flags | v27,
                     v23,
@@ -216,7 +216,7 @@ LABEL_32:
               LODWORD(v24) = 0;
               v11 = FsRtlpOplockBreakByCacheFlags(
                       v8,
-                      (__int64)v35,
+                      (__int64)&v35,
                       0LL,
                       Flags,
                       v24,
@@ -238,7 +238,7 @@ LABEL_32:
         }
         v20 = FsRtlpOplockBreakToNone(
                 (__int64)v34,
-                (__int64)v35,
+                &v35,
                 0LL,
                 Flags,
                 v23,
@@ -255,7 +255,7 @@ LABEL_32:
       {
         v20 = FsRtlpOplockBreakToII(
                 (__int64)v34,
-                (__int64)v35,
+                &v35,
                 0LL,
                 Flags,
                 v23,

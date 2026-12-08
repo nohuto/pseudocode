@@ -19,7 +19,7 @@ char __fastcall TtmiLogProximityPowerPress(char a1, __int64 a2, int a3, int a4, 
   int v15; // [rsp+44h] [rbp-55h] BYREF
   int v16; // [rsp+48h] [rbp-51h] BYREF
   __int64 v17; // [rsp+50h] [rbp-49h] BYREF
-  _BYTE v18[32]; // [rsp+58h] [rbp-41h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v18[2]; // [rsp+58h] [rbp-41h] BYREF
   int *v19; // [rsp+78h] [rbp-21h]
   int v20; // [rsp+80h] [rbp-19h]
   int v21; // [rsp+84h] [rbp-15h]
@@ -71,7 +71,13 @@ char __fastcall TtmiLogProximityPowerPress(char a1, __int64 a2, int a3, int a4, 
       v17 = a2;
       v14 = a3;
       v15 = a4;
-      LOBYTE(v5) = tlgWriteTransfer_EtwWriteTransfer(&dword_140FD9890, byte_1400522B5, 0LL, 0LL, 8, v18);
+      LOBYTE(v5) = tlgWriteTransfer_EtwWriteTransfer(
+                     (__int64)&dword_140FD9890,
+                     (unsigned __int8 *)byte_1400522B5,
+                     0LL,
+                     0LL,
+                     8u,
+                     v18);
     }
   }
   return (char)v5;

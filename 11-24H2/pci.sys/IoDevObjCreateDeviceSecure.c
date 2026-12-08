@@ -24,7 +24,7 @@ NTSTATUS __fastcall IoDevObjCreateDeviceSecure(
   ULONG DeviceCharacteristics; // r15d
   NTSTATUS result; // eax
   char v14; // di
-  int updated; // ebx
+  NTSTATUS updated; // ebx
   ULONG v16; // r9d
   BOOLEAN Exclusive; // cl
   ULONG DeviceType[4]; // [rsp+40h] [rbp-30h] BYREF
@@ -47,8 +47,7 @@ NTSTATUS __fastcall IoDevObjCreateDeviceSecure(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  if ( !a8
-    || (result = PpRegStateReadCreateClassCreationSettings(a8, (__int64)DriverObject, (__int64)DeviceType), result >= 0) )
+  if ( !a8 || (result = PpRegStateReadCreateClassCreationSettings(a8, DriverObject, (__int64)DeviceType), result >= 0) )
   {
     v14 = DeviceType[0];
     if ( (DeviceType[0] & 2) != 0 )

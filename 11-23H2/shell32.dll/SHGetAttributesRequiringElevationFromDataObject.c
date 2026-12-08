@@ -24,7 +24,7 @@ __int64 __fastcall SHGetAttributesRequiringElevationFromDataObject(
         unsigned int *a5,
         unsigned int *a6)
 {
-  int v10; // eax
+  unsigned int v10; // eax
   unsigned int v11; // r8d
   unsigned int v12; // r12d
   UINT v13; // eax

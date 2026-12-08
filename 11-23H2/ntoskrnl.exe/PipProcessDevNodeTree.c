@@ -49,8 +49,7 @@ __int64 __fastcall PipProcessDevNodeTree(
 {
   char v7; // r15
   int v8; // edi
-  int v9; // r12d
-  int v10; // r13d
+  __int64 v9; // r12
   char *v11; // rsi
   char v12; // dl
   unsigned __int8 v13; // r14
@@ -69,14 +68,14 @@ __int64 __fastcall PipProcessDevNodeTree(
   int v27; // edx
   int started; // eax
   bool v29; // al
-  int UnicodeString; // ebx
+  int v30; // ebx
   _QWORD *v31; // rbx
   int v32; // eax
   __int64 v33; // rax
   char v34[4]; // [rsp+40h] [rbp-38h] BYREF
   unsigned int v35; // [rsp+44h] [rbp-34h]
   unsigned int v36; // [rsp+48h] [rbp-30h]
-  PVOID *v37; // [rsp+50h] [rbp-28h]
+  __int64 v37; // [rsp+50h] [rbp-28h]
   UNICODE_STRING DestinationString; // [rsp+58h] [rbp-20h] BYREF
   char v39; // [rsp+C0h] [rbp+48h] BYREF
   char v40; // [rsp+C8h] [rbp+50h]
@@ -88,9 +87,8 @@ __int64 __fastcall PipProcessDevNodeTree(
   v7 = a7;
   v39 = 0;
   v8 = a4;
-  v37 = (PVOID *)a1;
+  v37 = a1;
   v9 = a3;
-  v10 = a2;
   v11 = (char *)a1;
   DestinationString = 0LL;
   if ( a2 )
@@ -135,7 +133,7 @@ LABEL_4:
     }
     if ( v34[0] )
     {
-      v32 = PipProcessDevNodeTree((_DWORD)IopRootDeviceNode, v10, v9, v8, 0, 0, 1);
+      v32 = PipProcessDevNodeTree((__int64)IopRootDeviceNode, a2, v9, v8, 0, 0, 1);
       LODWORD(a1) = (unsigned __int8)v35;
       if ( v32 == -1073741106 )
       {
@@ -392,7 +390,7 @@ LABEL_76:
 LABEL_49:
     v12 = a7;
 LABEL_50:
-    v24 = v37;
+    v24 = (PVOID *)v37;
 LABEL_51:
     a1 = v35;
     if ( !v34[0] )
@@ -413,17 +411,17 @@ LABEL_51:
   LOBYTE(v35) = 0;
   PnpDeviceCompletionProcessCompletedRequests(1, 1, &v39);
   v13 = 0;
-  PipProcessDevNodeTree((_DWORD)IopRootDeviceNode, v10, v41, v42, a5, a6, 1);
-  UnicodeString = IopAllocateUnicodeString((__int64)&DestinationString, *((_WORD *)v11 + 20));
-  if ( UnicodeString < 0 )
+  PipProcessDevNodeTree((__int64)IopRootDeviceNode, a2, v41, v42, a5, a6, 1);
+  v30 = IopAllocateUnicodeString(&DestinationString, *((_WORD *)v11 + 20));
+  if ( v30 < 0 )
   {
-    ObfDereferenceObject(v37[4]);
-    return (unsigned int)UnicodeString;
+    ObfDereferenceObject(*(PVOID *)(v37 + 32));
+    return (unsigned int)v30;
   }
   else
   {
     RtlCopyUnicodeString(&DestinationString, (PCUNICODE_STRING)(v11 + 40));
-    ObfDereferenceObject(v37[4]);
+    ObfDereferenceObject(*(PVOID *)(v37 + 32));
     PpDevNodeUnlockTree(1);
     PnpSynchronizeDeviceEventQueue();
     PpDevNodeLockTree(1);
@@ -435,7 +433,7 @@ LABEL_51:
       v11 = *(char **)(v31[39] + 40LL);
       v24 = (PVOID *)v11;
       v16 = (ULONG_PTR)v11;
-      v37 = (PVOID *)v11;
+      v37 = (__int64)v11;
       goto LABEL_51;
     }
     return 3221225473LL;

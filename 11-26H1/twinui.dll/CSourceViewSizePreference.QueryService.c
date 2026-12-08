@@ -36,7 +36,7 @@ __int64 __fastcall CSourceViewSizePreference::QueryService(
   }
   if ( v8 )
   {
-    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)(this - 5), v12);
+    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, v12);
     Service = IUnknown_QueryService(*v9, a2, a3, a4);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v12);
   }

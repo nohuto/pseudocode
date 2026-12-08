@@ -185,7 +185,7 @@ void __fastcall NtfsRenameAttributePriv(_LIST_ENTRY *a1, __int64 a2, __int64 a3,
             *(_QWORD *)(a2 + 184),
             (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
             *(unsigned int *)(a2 + 256),
-            v10,
+            (PCUNICODE_STRING)(a2 + 264),
             0LL,
             0,
             0LL,
@@ -263,7 +263,16 @@ void __fastcall NtfsRenameAttributePriv(_LIST_ENTRY *a1, __int64 a2, __int64 a3,
     if ( v32[5] )
     {
       LODWORD(v30) = 0;
-      v26 = NtfsLookupExternalAttribute(a1, v25, v24, a3 + 264, 0LL, 0, 0LL, v30, (__int64)v32);
+      v26 = NtfsLookupExternalAttribute(
+              a1,
+              v25,
+              v24,
+              (const UNICODE_STRING *)(a3 + 264),
+              0LL,
+              0,
+              0LL,
+              v30,
+              (__int64)v32);
     }
     else
     {

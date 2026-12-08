@@ -214,7 +214,7 @@ LABEL_49:
     *(float *)&v35 = (float)rcMonitor.top;
     *(float *)&pt.x = (float)left;
     ControlCenterUITelemetry::ControlCenterTelemetry::EM_PositionViewActivity::ViewExperienceRect<float,float,float,float>(
-      (int *)&pt,
+      &pt,
       (int *)&v35,
       (int *)&v34 + 1,
       (int *)&v34,
@@ -257,7 +257,7 @@ LABEL_49:
       (int *)&v34,
       (int *)&v34 + 1,
       (int *)&v35,
-      (int *)&pt,
+      &pt,
       *(_QWORD *)&pt,
       v34,
       v35,
@@ -269,7 +269,7 @@ LABEL_49:
       (int *)&v34,
       (int *)&v34 + 1,
       (int *)&v35,
-      (int *)&pt,
+      &pt,
       *(_QWORD *)&pt,
       *((_QWORD *)this + 84),
       v35);

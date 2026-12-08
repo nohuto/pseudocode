@@ -73,7 +73,7 @@ char __fastcall KeBoostPriorityThread(__int64 a1, int a2)
         v11 = 15;
       }
       *(_BYTE *)(a1 + 870) = v11 - v10;
-      v13 = KiComputeThreadPriority(a1, 0, 0);
+      v13 = KiComputeThreadPriority((PKTHREAD)a1, 0, 0);
       if ( v13 > v9 )
       {
         if ( (_KTHREAD *)a1 != CurrentThread || CurrentPrcb->NestingLevel )
@@ -104,13 +104,13 @@ char __fastcall KeBoostPriorityThread(__int64 a1, int a2)
           }
           _enable();
         }
-        v20 = v16 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(a1);
+        v20 = v16 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((PKTHREAD)a1);
         if ( (*(_DWORD *)(a1 + 120) & 0x20) != 0 )
         {
           _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 5u);
         }
         *(_QWORD *)(a1 + 32) = v20;
-        KiSetPriorityThread(a1, &v23, v13);
+        KiSetPriorityThread((PKTHREAD)a1, &v23, v13);
         v5 = v13;
       }
     }

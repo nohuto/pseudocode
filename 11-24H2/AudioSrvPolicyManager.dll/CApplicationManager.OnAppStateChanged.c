@@ -25,11 +25,11 @@ void __fastcall CApplicationManager::OnAppStateChanged(
 
   v12 = this;
   v8 = g_ApplicationManager;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, &WPP_04b3144e1140307515c6e24f90880f5f_Traceguids, a2, a4);
+    WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_04b3144e1140307515c6e24f90880f5f_Traceguids, a2, a4);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_2481347897>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_2481347897>::GetImpl'::`2'::impl) )
   {

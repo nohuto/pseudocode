@@ -132,7 +132,7 @@ void __stdcall KeSetSystemGroupAffinityThread(PGROUP_AFFINITY Affinity, PGROUP_A
       case 0:
         goto LABEL_45;
       case 1:
-        KeFirstGroupAffinityEx((__int64)&v17, *(unsigned __int16 **)(CurrentThread + 576));
+        KeFirstGroupAffinityEx(&v17, *(unsigned __int16 **)(CurrentThread + 576));
         break;
       case 2:
 LABEL_45:
@@ -189,13 +189,13 @@ LABEL_17:
       }
       if ( (v8 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( v12 );
   }
-  KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-  KiCheckForThreadDispatch(CurrentPrcb);
+  KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+  KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
   if ( PreviousAffinity )
   {
     *PreviousAffinity = v17;

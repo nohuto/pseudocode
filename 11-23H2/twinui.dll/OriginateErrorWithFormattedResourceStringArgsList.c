@@ -11,7 +11,7 @@ void __fastcall OriginateErrorWithFormattedResourceStringArgsList(unsigned int a
   WCHAR Buffer[520]; // [rsp+40h] [rbp-838h] BYREF
   WCHAR lpBuffer[520]; // [rsp+450h] [rbp-428h] BYREF
 
-  if ( LoadStringW(&_ImageBase, a3, Buffer, 513) )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, a3, Buffer, 513) )
   {
     if ( FormatMessageW(0x400u, Buffer, 0, 0, lpBuffer, 0x201u, a4) )
     {

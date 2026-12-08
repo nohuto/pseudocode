@@ -91,7 +91,7 @@ NTSTATUS __fastcall DpiFdoHandleDevicePower(PDEVICE_OBJECT DeviceObject, PIRP Ir
     if ( LowPart > 1 && !DpiIsPowerRuntimeDStateTransition((__int64)DeviceExtension) )
     {
       v42.QuadPart = -300000000LL;
-      DpiFdoStopMiracastSession((__int64)DeviceObject, 1, &v42, 0x83u);
+      DpiFdoStopMiracastSession(DeviceObject, 1, &v42, 0x83u);
     }
     KeEnterCriticalRegion();
     if ( *((_BYTE *)DeviceExtension + 484) )
@@ -107,7 +107,7 @@ NTSTATUS __fastcall DpiFdoHandleDevicePower(PDEVICE_OBJECT DeviceObject, PIRP Ir
                    (unsigned __int8)HIBYTE(LOWORD(CurrentStackLocation->Parameters.Create.SecurityContext)) >> 4,
                    HIWORD(CurrentStackLocation->Parameters.Read.Length) & 0xF,
                    CurrentStackLocation->Parameters.Create.EaLength))
-        : (v13 = DpiLdaPowerDownAllAdaptersInChain((__int64)DeviceObject, (__int64)Irp)),
+        : (v13 = DpiLdaPowerDownAllAdaptersInChain(DeviceObject, Irp)),
           Status = v13,
           v13 >= 0) )
     {
@@ -178,7 +178,7 @@ LABEL_84:
             {
               if ( DeviceExtension[126] )
               {
-                v35 = DpiLdaPowerUpAdapterInChain((__int64)DeviceObject, (__int64)Irp);
+                v35 = DpiLdaPowerUpAdapterInChain(DeviceObject, Irp);
               }
               else
               {
@@ -364,7 +364,7 @@ LABEL_61:
           {
             DpiSetDevicePowerTransitionStateAtPassiveLevel(v3, 0, 1);
           }
-          DpiRequestIoPowerState(*(_QWORD *)(v3 + 24), 4, v27, 0, v37);
+          DpiRequestIoPowerState(*(struct _DEVICE_OBJECT **)(v3 + 24), 4, v27, 0, v37);
           DxgkCompletePnPTransition((char *)started);
           if ( (int *)v3 != DeviceExtension )
           {

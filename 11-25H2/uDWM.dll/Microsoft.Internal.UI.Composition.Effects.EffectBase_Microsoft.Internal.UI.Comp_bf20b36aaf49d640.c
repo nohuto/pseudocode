@@ -14,11 +14,11 @@ __int64 __fastcall Microsoft::Internal::UI::Composition::Effects::EffectBase<Mic
   HRESULT v2; // eax
   HSTRING v3; // rbx
   int ActivationFactory; // ebx
-  __int64 *v6; // [rsp+20h] [rbp-38h] BYREF
+  RTL_SRWLOCK v6; // [rsp+20h] [rbp-38h] BYREF
   HSTRING_HEADER v7; // [rsp+28h] [rbp-30h] BYREF
   HSTRING v8; // [rsp+40h] [rbp-18h] BYREF
 
-  v6 = 0LL;
+  v6.Ptr = 0LL;
   v8 = 0LL;
   v2 = WindowsCreateStringReference(L"Windows.Foundation.PropertyValue", 0x20u, &v7, &v8);
   if ( v2 < 0 )
@@ -27,16 +27,16 @@ __int64 __fastcall Microsoft::Internal::UI::Composition::Effects::EffectBase<Mic
     __debugbreak();
   }
   v3 = v8;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v6);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v6);
   ActivationFactory = RoGetActivationFactory(
                         (__int64)v3,
                         (__int64)&GUID_629bdbc8_d932_4ff4_96b9_8d96c5c1e858,
                         (__int64)&v6);
   if ( ActivationFactory >= 0 )
   {
-    ActivationFactory = _lambda_f0b0058c35c91142d2603957657c1ded_::operator()(a1, v6);
+    ActivationFactory = _lambda_f0b0058c35c91142d2603957657c1ded_::operator()(a1, (__int64 *)v6.Ptr);
   }
   v8 = 0LL;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v6);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v6);
   return (unsigned int)ActivationFactory;
 }

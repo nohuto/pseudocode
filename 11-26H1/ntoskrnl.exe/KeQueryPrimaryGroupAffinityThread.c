@@ -8,30 +8,30 @@
  *     KiReleaseThreadLockLowerIrql
  */
 
-void __fastcall KeQueryPrimaryGroupAffinityThread(__int64 a1, __int64 a2)
+void __fastcall KeQueryPrimaryGroupAffinityThread(struct _KTHREAD *a1, __int64 a2)
 {
-  _WORD *v4; // rcx
-  __int64 v5; // rax
-  __int64 v6; // rcx
+  _KAFFINITY_EX *Affinity; // rcx
+  __int64 AffinityPrimaryGroup; // rax
+  unsigned __int64 v6; // rcx
   unsigned __int8 v7; // dl
   unsigned __int8 v8; // [rsp+30h] [rbp+8h] BYREF
 
   v8 = 0;
   *(_DWORD *)(a2 + 10) = 0;
   *(_WORD *)(a2 + 14) = 0;
-  KiAcquireThreadLockRaiseToDpc(a1, &v8);
-  *(_WORD *)(a2 + 8) = *(_WORD *)(a1 + 584);
-  v4 = *(_WORD **)(a1 + 576);
-  v5 = *(unsigned __int16 *)(a1 + 584);
-  if ( (unsigned __int16)v5 >= *v4 )
+  KiAcquireThreadLockRaiseToDpc((__int64)a1, &v8);
+  *(_WORD *)(a2 + 8) = a1->AffinityPrimaryGroup;
+  Affinity = a1->Affinity;
+  AffinityPrimaryGroup = a1->AffinityPrimaryGroup;
+  if ( (unsigned __int16)AffinityPrimaryGroup >= Affinity->Count )
   {
     v6 = 0LL;
   }
   else
   {
-    v6 = *(_QWORD *)&v4[4 * v5 + 4];
+    v6 = Affinity->Bitmap[AffinityPrimaryGroup];
   }
   v7 = v8;
   *(_QWORD *)a2 = v6;
-  KiReleaseThreadLockLowerIrql(a1, v7);
+  KiReleaseThreadLockLowerIrql((__int64)a1, v7);
 }

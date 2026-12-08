@@ -29,7 +29,7 @@ __int64 __fastcall xxxReadPostMessage(
   __int64 v16; // rax
   int v17; // ecx
   _QWORD *v18; // rax
-  UINT message; // edx
+  __int64 message; // rdx
   _OWORD *v21; // [rsp+30h] [rbp-58h]
 
   v10 = a6;
@@ -103,10 +103,11 @@ __int64 __fastcall xxxReadPostMessage(
       *((_QWORD *)a1 + 78) = 1LL;
     }
     message = a2->message;
-    if ( message + 2147482655 <= 7 )
+    if ( (unsigned int)(message + 2147482655) <= 7 )
     {
-      a2->message = message & 0x7FFFFFFF;
-      xxxDDETrackGetMessageHook(a2);
+      LODWORD(message) = message & 0x7FFFFFFF;
+      a2->message = message;
+      xxxDDETrackGetMessageHook((__int64)a2, message);
       if ( !v10 && (__int64 *)v14 == FindQMsg(a1, v12, a3, a4, a5, 0) )
       {
         *v21 = *(_OWORD *)&a2->hwnd;

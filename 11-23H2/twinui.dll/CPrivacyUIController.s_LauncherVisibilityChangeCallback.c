@@ -18,20 +18,20 @@ __int64 __fastcall CPrivacyUIController::s_LauncherVisibilityChangeCallback(
         _DWORD *Buffer,
         ULONG Length)
 {
-  PVOID *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   bool v8; // di
   unsigned int v9; // r8d
   volatile signed __int32 *v11; // [rsp+20h] [rbp-18h] BYREF
   bool v12; // [rsp+28h] [rbp-10h]
   volatile signed __int32 *v13; // [rsp+58h] [rbp+20h] BYREF
 
-  v7 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  v7 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x26u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
-    v7 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x26u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+    v7 = WPP_GLOBAL_Control;
   }
   v13 = CallbackContext;
   if ( CallbackContext )
@@ -39,14 +39,14 @@ __int64 __fastcall CPrivacyUIController::s_LauncherVisibilityChangeCallback(
     Microsoft::WRL::Details::SafeUnknownIncrementReference(
       (Microsoft::WRL::Details *)(CallbackContext + 15),
       ChangeStamp);
-    v7 = (PVOID *)WPP_GLOBAL_Control;
+    v7 = WPP_GLOBAL_Control;
   }
   if ( Buffer && Length == 4 )
   {
     v8 = *Buffer != 0;
-    if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 1) != 0 && *((_BYTE *)v7 + 25) >= 5u )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 1) != 0 && v7->Level >= 5u )
     {
-      WPP_SF_l((__int64)v7[2], 0x27u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, v8);
+      WPP_SF_l(v7->Logger, 0x27u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, v8);
     }
     v11 = CallbackContext;
     if ( CallbackContext )

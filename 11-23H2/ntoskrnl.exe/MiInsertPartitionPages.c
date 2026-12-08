@@ -68,14 +68,14 @@ __int64 __fastcall MiInsertPartitionPages(__int16 *a1, __int64 a2, __int64 a3, u
   _DWORD *SchedulerAssist; // r8
   int v32; // eax
   bool v33; // zf
-  __int64 v34; // rsi
+  unsigned __int64 v34; // rsi
   __m128i v35; // xmm0
   __int64 v36; // xmm1_8
   _QWORD *v37; // rax
   _QWORD *v38; // rax
   __int64 v39; // rdi
   _QWORD *v40; // rcx
-  volatile signed __int32 *v41; // rdi
+  __int64 v41; // rdi
   struct _KTHREAD *v42; // rsi
   __int64 v43; // rbx
   unsigned int AbEntrySummary; // eax
@@ -130,7 +130,7 @@ __int64 __fastcall MiInsertPartitionPages(__int16 *a1, __int64 a2, __int64 a3, u
   unsigned __int8 v94; // [rsp+180h] [rbp+80h]
   int v95; // [rsp+188h] [rbp+88h]
   int v96; // [rsp+190h] [rbp+90h]
-  __int64 v97; // [rsp+198h] [rbp+98h]
+  unsigned __int64 v97; // [rsp+198h] [rbp+98h]
 
   v97 = a4;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -311,7 +311,7 @@ LABEL_16:
           SchedulerAssist[5] &= v32;
           if ( v33 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -381,13 +381,13 @@ LABEL_71:
     v96 = *(_DWORD *)(a3 + 24) & 0x21;
     if ( !a5 )
     {
-      v41 = (volatile signed __int32 *)(a2 + 216);
+      v41 = a2 + 216;
       --CurrentThread->SpecialApcDisable;
       v42 = KeGetCurrentThread();
       v43 = 0LL;
       _disable();
       AbEntrySummary = v42->AbEntrySummary;
-      if ( v42->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v22, (__int64)v42)) != 0 )
+      if ( v42->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v22, v42)) != 0 )
       {
         _BitScanForward(&v45, AbEntrySummary);
         v83 = v45;
@@ -406,12 +406,12 @@ LABEL_71:
           while ( v49 != v48 );
           if ( (v48 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v46);
+            KiRemoveSystemWorkPriorityKick((__int64)v46);
           }
         }
         _enable();
         v43 = (__int64)(&v42[1].Process + 12 * v83);
-        if ( (unsigned __int64)v41 - qword_140C65AA8 >= 0x8000000000LL )
+        if ( (unsigned __int64)(v41 - qword_140C65AA8) >= 0x8000000000LL )
         {
           SessionId = -1;
         }
@@ -420,11 +420,11 @@ LABEL_71:
           SessionId = MmGetSessionIdEx((__int64)v42->ApcState.Process);
         }
         *(_DWORD *)(v43 + 8) = SessionId;
-        *(_QWORD *)v43 = (unsigned __int64)v41 & 0x7FFFFFFFFFFFFFFCLL;
+        *(_QWORD *)v43 = v41 & 0x7FFFFFFFFFFFFFFCLL;
       }
-      if ( _interlockedbittestandset64(v41, 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)v41, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx(v41, v43, v41);
+        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v41, (__int64 *)v43, v41);
       }
       if ( v43 )
       {
@@ -500,7 +500,7 @@ LABEL_121:
           v68[5] &= v69;
           if ( v33 )
           {
-            KiRemoveSystemWorkPriorityKick(v67);
+            KiRemoveSystemWorkPriorityKick((__int64)v67);
           }
         }
       }
@@ -541,7 +541,7 @@ LABEL_121:
               v80[5] &= v81;
               if ( v33 )
               {
-                KiRemoveSystemWorkPriorityKick(v79);
+                KiRemoveSystemWorkPriorityKick((__int64)v79);
               }
             }
           }
@@ -595,13 +595,13 @@ LABEL_92:
         }
         if ( !a5 )
         {
-          MiUnlockDynamicMemoryExclusive(a2, (__int64)CurrentThread);
+          MiUnlockDynamicMemoryExclusive(a2, CurrentThread);
         }
         if ( (*(_DWORD *)(a3 + 24) & 0x10) == 0 )
         {
           KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a2 + 16424), &LockHandle);
           MiComputeCommitThresholds((_QWORD *)a2);
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -615,7 +615,7 @@ LABEL_92:
               v56[5] &= v57;
               if ( v33 )
               {
-                KiRemoveSystemWorkPriorityKick(v55);
+                KiRemoveSystemWorkPriorityKick((__int64)v55);
               }
             }
           }

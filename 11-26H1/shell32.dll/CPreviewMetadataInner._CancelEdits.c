@@ -12,7 +12,7 @@
 void __fastcall CPreviewMetadataInner::_CancelEdits(CPreviewMetadataInner *this)
 {
   CPreviewMetadataInner::_FireDoneWithFocus(this);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 30);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 30);
   *((_DWORD *)this + 86) = 1;
   CPreviewMetadataInner::_RefreshMetadata(this);
 }

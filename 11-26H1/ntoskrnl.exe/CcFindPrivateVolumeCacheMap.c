@@ -19,7 +19,7 @@ _QWORD *__fastcall CcFindPrivateVolumeCacheMap(_QWORD *a1, __int64 a2)
   _QWORD *v6; // rbx
   _QWORD *v7; // r14
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v9; // rdx
+  struct _KLOCK_ENTRY *v9; // rdx
   _QWORD *i; // rax
   _QWORD *j; // rcx
   _QWORD *v13; // rdx
@@ -55,7 +55,7 @@ _QWORD *__fastcall CcFindPrivateVolumeCacheMap(_QWORD *a1, __int64 a2)
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v9 = (_QWORD *)_InterlockedExchange64(v4, (__int64)&LockHandle);
+    v9 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v4, (__int64)&LockHandle);
     if ( v9 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v9);

@@ -38,7 +38,7 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
         _DWORD *a14,
         __int64 a15,
         __int64 a16,
-        __int64 a17,
+        NET_BUFFER_LIST *a17,
         int a18)
 {
   unsigned int v19; // esi
@@ -84,7 +84,7 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
   _DWORD *v62; // [rsp+90h] [rbp-70h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+98h] [rbp-68h] BYREF
   _OWORD v64[3]; // [rsp+B0h] [rbp-50h] BYREF
-  _QWORD v65[19]; // [rsp+E0h] [rbp-20h] BYREF
+  __int64 v65[19]; // [rsp+E0h] [rbp-20h] BYREF
   __int64 v66[2]; // [rsp+178h] [rbp+78h] BYREF
   __int128 v67; // [rsp+188h] [rbp+88h]
   __int64 v68; // [rsp+198h] [rbp+98h]
@@ -109,7 +109,7 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
   memset(&v64[1], 0, 32);
   if ( a17 )
   {
-    *(_QWORD *)(a15 + 384) = a17 + 16;
+    *(_QWORD *)(a15 + 384) = &a17->Context;
   }
   if ( a2 && (*(_DWORD *)(a2 + 40) == 6 && (*(_DWORD *)(a2 + 48) & 0x10) == 0 || !*(_BYTE *)(a2 + 618)) )
   {

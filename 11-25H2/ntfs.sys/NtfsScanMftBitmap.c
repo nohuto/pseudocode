@@ -84,7 +84,7 @@ void __fastcall NtfsScanMftBitmap(__int64 a1, __int64 a2)
   if ( v20[5] )
   {
     LODWORD(v18) = 0;
-    v10 = NtfsLookupExternalAttribute((_LIST_ENTRY *)a1, v9, v8, (__int64)v7, 0LL, 0, 0LL, v18, (__int64)v20);
+    v10 = NtfsLookupExternalAttribute((_LIST_ENTRY *)a1, v9, v8, v7, 0LL, 0, 0LL, v18, (__int64)v20);
   }
   else
   {

@@ -18,9 +18,13 @@
  *     SepConstructMandatoryAccessControlList
  */
 
-__int64 __fastcall SepGetMandatoryAccessControlList(__int64 a1, struct _KTHREAD *a2, _QWORD *a3, struct _KTHREAD **a4)
+__int64 __fastcall SepGetMandatoryAccessControlList(
+        struct _SECURITY_SUBJECT_CONTEXT *a1,
+        struct _KTHREAD *a2,
+        _QWORD *a3,
+        struct _KTHREAD **a4)
 {
-  __int64 v4; // rbx
+  PERESOURCE *PrimaryToken; // rbx
   ULONG_PTR v5; // rbp
   struct _KTHREAD *v6; // r13
   int v7; // edi
@@ -29,16 +33,16 @@ __int64 __fastcall SepGetMandatoryAccessControlList(__int64 a1, struct _KTHREAD 
   POBJECT_TYPE *v12; // rax
   ULONG_PTR v13; // rax
   PEPROCESS v14; // rax
-  PEPROCESS v15; // rsi
+  struct _KTHREAD *v15; // rsi
   ULONG_PTR v16; // rax
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v18; // rax
+  PERESOURCE v18; // rax
   __int64 v19; // rax
   __int64 v20; // rcx
   __int64 v21; // rdx
   _ERESOURCE *v22; // rcx
   struct _KTHREAD *v23; // rax
-  __int64 v24; // r15
+  PERESOURCE v24; // r15
   __int64 v25; // rax
   __int64 v26; // rcx
   __int64 v27; // rdx
@@ -55,7 +59,7 @@ __int64 __fastcall SepGetMandatoryAccessControlList(__int64 a1, struct _KTHREAD 
   struct _KTHREAD **v39; // [rsp+78h] [rbp+20h]
 
   v39 = a4;
-  v4 = *(_QWORD *)(a1 + 16);
+  PrimaryToken = (PERESOURCE *)a1->PrimaryToken;
   P = 0LL;
   v5 = 0LL;
   v6 = 0LL;
@@ -78,12 +82,12 @@ LABEL_3:
       v7 = -1073741700;
       goto LABEL_41;
     }
-    v4 = v13;
+    PrimaryToken = (PERESOURCE *)v13;
   }
   else if ( v12 == PsThreadType )
   {
     v14 = IoThreadToProcess(a2);
-    v15 = v14;
+    v15 = (struct _KTHREAD *)v14;
     if ( v14 )
     {
       v16 = PsReferencePrimaryTokenWithTag((__int64)v14, 0x746C6644u);
@@ -92,20 +96,20 @@ LABEL_3:
       {
         goto LABEL_3;
       }
-      v4 = v16;
-      v6 = (struct _KTHREAD *)v15;
+      PrimaryToken = (PERESOURCE *)v16;
+      v6 = v15;
     }
     v8 = v38;
   }
-  if ( *(_QWORD *)(v4 + 1176) )
+  if ( PrimaryToken[147] )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(v4 + 48), 1u);
-    v18 = *(_QWORD *)(v4 + 1472);
+    ExAcquireResourceSharedLite(PrimaryToken[6], 1u);
+    v18 = PrimaryToken[184];
     if ( v18 )
     {
-      v19 = *(_QWORD *)(v18 + 56);
+      v19 = *(_QWORD *)&v18->OwnerEntry.0;
       if ( v19 )
       {
         v20 = *(unsigned __int8 *)(v8 + v19);
@@ -114,7 +118,7 @@ LABEL_3:
           v21 = *(_QWORD *)(*(_QWORD *)(v19 + 264) + 8 * v20);
           if ( v21 )
           {
-            v22 = *(_ERESOURCE **)(v4 + 48);
+            v22 = PrimaryToken[6];
             *a3 = v21;
             ExReleaseResourceLite(v22);
             KeLeaveCriticalRegion();
@@ -123,24 +127,24 @@ LABEL_3:
         }
       }
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v4 + 48));
+    ExReleaseResourceLite(PrimaryToken[6]);
     KeLeaveCriticalRegion();
     v23 = KeGetCurrentThread();
     --v23->KernelApcDisable;
-    ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v4 + 48), 1u);
+    ExAcquireResourceExclusiveLite(PrimaryToken[6], 1u);
     _InterlockedOr(v36, 0);
-    v24 = *(_QWORD *)(v4 + 1472);
+    v24 = PrimaryToken[184];
     if ( !v24 )
     {
       _InterlockedOr(v36, 0);
-      ExReleaseResourceLite(*(PERESOURCE *)(v4 + 48));
+      ExReleaseResourceLite(PrimaryToken[6]);
       KeLeaveCriticalRegion();
       v7 = -1073741823;
 LABEL_40:
       v9 = v39;
       goto LABEL_41;
     }
-    v25 = *(_QWORD *)(v24 + 56);
+    v25 = *(_QWORD *)&v24->OwnerEntry.0;
     if ( v25 )
     {
       v26 = *(unsigned __int8 *)(v8 + v25);
@@ -152,13 +156,13 @@ LABEL_40:
           *a3 = v27;
           _InterlockedOr(v36, 0);
 LABEL_24:
-          ExReleaseResourceLite(*(PERESOURCE *)(v4 + 48));
+          ExReleaseResourceLite(PrimaryToken[6]);
           KeLeaveCriticalRegion();
           goto LABEL_40;
         }
       }
     }
-    v7 = SepConstructMandatoryAccessControlList(v4, (__int64)a2, (ACL **)&P);
+    v7 = SepConstructMandatoryAccessControlList((__int64)PrimaryToken, (__int64)a2, (ACL **)&P);
     if ( v7 >= 0 )
     {
       v28 = P;
@@ -168,7 +172,7 @@ LABEL_27:
         _InterlockedOr(v36, 0);
         goto LABEL_24;
       }
-      v29 = *(unsigned __int8 **)(v24 + 56);
+      v29 = *(unsigned __int8 **)&v24->OwnerEntry.0;
       if ( !v29 )
       {
         Pool2 = (unsigned __int8 *)ExAllocatePool2(POOL_FLAG_PAGED, 0x110uLL, 'MOeS');
@@ -183,14 +187,14 @@ LABEL_30:
         memset_0(Pool2, 255, 0x100uLL);
         *((_QWORD *)v29 + 33) = 0LL;
         v29[256] = 0;
-        *(_QWORD *)(v24 + 56) = v29;
+        *(_QWORD *)&v24->OwnerEntry.0 = v29;
       }
       v31 = v29[256];
       if ( (_BYTE)v31 == 0xFF )
       {
         ExFreePoolWithTag(v28, 0);
         _InterlockedOr(v36, 0);
-        ExReleaseResourceLite(*(PERESOURCE *)(v4 + 48));
+        ExReleaseResourceLite(PrimaryToken[6]);
         KeLeaveCriticalRegion();
         v7 = -1073741670;
         goto LABEL_40;
@@ -215,7 +219,7 @@ LABEL_30:
       v29[256] = v33 + 1;
     }
     _InterlockedOr(v36, 0);
-    ExReleaseResourceLite(*(PERESOURCE *)(v4 + 48));
+    ExReleaseResourceLite(PrimaryToken[6]);
     KeLeaveCriticalRegion();
     if ( P )
     {

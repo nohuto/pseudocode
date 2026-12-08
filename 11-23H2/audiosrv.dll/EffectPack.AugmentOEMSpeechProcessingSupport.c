@@ -54,7 +54,7 @@ __int64 __fastcall EffectPack::AugmentOEMSpeechProcessingSupport(
   int v28; // eax
   SystemEffectDescriptor *v29; // rax
   __int64 *v30; // rax
-  __int64 v31; // rax
+  struct _GUID *v31; // rax
   __int64 *v32; // rax
   int v33[4]; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v34[7]; // [rsp+50h] [rbp-B0h] BYREF
@@ -281,7 +281,9 @@ LABEL_48:
         v30 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 174, v4);
         if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v30, a3) != -1 )
         {
-          v31 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 202, v4);
+          v31 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                  (unsigned __int64 *)this + 202,
+                                  v4);
           if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v31, a3) )
           {
             AECInsertionPolicy = -2147024882;

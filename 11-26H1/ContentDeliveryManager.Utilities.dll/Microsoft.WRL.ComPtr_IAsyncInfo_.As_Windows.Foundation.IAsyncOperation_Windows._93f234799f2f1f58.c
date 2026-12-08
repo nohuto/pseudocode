@@ -17,6 +17,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IAsyncInfo>::As<Windows::Foundation::I
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return v4(v3, &GUID_8db07c2e_d5b7_55b8_b29e_1853d3eac30a, a2);
 }

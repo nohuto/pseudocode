@@ -79,7 +79,7 @@ __int64 __fastcall xxxOldNextWindow(unsigned int a1)
   __int64 v44; // r8
   __int64 v45; // rbx
   int v46; // edx
-  BOOL v47; // r14d
+  _BOOL8 v47; // r14
   struct tagWND *v48; // rdi
   __int64 v49; // rdx
   __int64 v50; // rcx
@@ -508,12 +508,9 @@ LABEL_54:
   if ( v4 )
   {
     xxxSetForegroundWindowWithOptions((const struct tagWND *)v4, 2u, 0, 0);
-    if ( (*(_BYTE *)(v4[5] + 31) & 0x20) != 0 && !v2 )
+    if ( (*(_BYTE *)(v4[5] + 31) & 0x20) != 0 && !v2 && v47 )
     {
-      if ( v47 )
-      {
-        PostMessage((struct tagWND *)v4, 0x112u, 0xF120uLL, 0LL);
-      }
+      PostMessage((struct tagWND *)v4, 0x112u, 0xF120uLL, 0LL);
     }
   }
   xxxCancelCoolSwitch();

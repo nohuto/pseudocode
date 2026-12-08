@@ -33,41 +33,38 @@ __int64 __fastcall DestroyCacheDC(_QWORD *Buffer, __int64 a2, __int64 a3)
   __int64 UserSessionState; // rax
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rax
-  int v13; // edi
-  int v14; // eax
-  int v15; // edi
-  unsigned __int64 v16; // rcx
+  __int64 v10; // rax
+  int v12; // edi
+  int v13; // eax
+  int v14; // edi
+  unsigned __int64 v15; // rcx
+  struct HOBJ__ *v16; // rcx
   struct HOBJ__ *v17; // rcx
-  struct HOBJ__ *v18; // rcx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  int v22; // eax
-  __int64 v23; // rax
-  __int64 v24; // r10
-  _QWORD *v25; // rax
-  __int64 v26; // rdx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  int v20; // eax
+  __int64 v21; // rax
+  __int64 v22; // r10
+  _QWORD *v23; // rax
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // rcx
   __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // rcx
-  __int64 v30; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v32; // rax
+  __int64 v29; // rax
 
   i = Buffer;
   v5 = 0;
   v6 = 0;
   if ( !Buffer )
   {
-    UserSessionState = W32GetUserSessionState(0LL, a2, a3);
+    UserSessionState = W32GetUserSessionState(0LL, a2);
     GreLockVisRgn(*(_QWORD *)(*(_QWORD *)(UserSessionState + 44480) + 48LL));
     v6 = 1;
-    Buffer = *(_QWORD **)(W32GetUserSessionState(v9, v8, v10) + 44480);
+    Buffer = *(_QWORD **)(W32GetUserSessionState(v9, v8) + 44480);
     for ( i = (_QWORD *)Buffer[3]; ; i = (_QWORD *)*i )
     {
-      Buffer = (_QWORD *)(*(_QWORD *)(W32GetUserSessionState(Buffer, a2, a3) + 44480) + 24LL);
+      Buffer = (_QWORD *)(*(_QWORD *)(W32GetUserSessionState(Buffer, a2) + 44480) + 24LL);
       if ( i == Buffer )
       {
         break;
@@ -83,34 +80,34 @@ LABEL_7:
   if ( !i )
   {
 LABEL_6:
-    v11 = W32GetUserSessionState(Buffer, a2, a3);
-    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v11 + 44480) + 48LL));
+    v10 = W32GetUserSessionState(Buffer, a2);
+    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v10 + 44480) + 48LL));
     return 0LL;
   }
-  v13 = *((_DWORD *)i + 12);
-  v14 = v13 | 0x400000;
-  v15 = v13 & 0x400000;
-  *((_DWORD *)i + 12) = v14;
-  if ( (v14 & 0x40000) == 0 )
+  v12 = *((_DWORD *)i + 12);
+  v13 = v12 | 0x400000;
+  v14 = v12 & 0x400000;
+  *((_DWORD *)i + 12) = v13;
+  if ( (v13 & 0x40000) == 0 )
   {
-    v16 = i[3];
-    if ( v16 > 2 )
+    v15 = i[3];
+    if ( v15 > 2 )
     {
-      GreMarkDeletableRgn(v16);
+      GreMarkDeletableRgn(v15);
     }
     DeleteMaybeSpecialRgn((struct HOBJ__ *)i[3]);
     i[3] = 0LL;
   }
-  v17 = (struct HOBJ__ *)i[4];
+  v16 = (struct HOBJ__ *)i[4];
+  if ( v16 )
+  {
+    GreDeleteObject(v16);
+    i[4] = 0LL;
+  }
+  v17 = (struct HOBJ__ *)i[5];
   if ( v17 )
   {
     GreDeleteObject(v17);
-    i[4] = 0LL;
-  }
-  v18 = (struct HOBJ__ *)i[5];
-  if ( v18 )
-  {
-    GreDeleteObject(v18);
     i[5] = 0LL;
   }
   if ( !(unsigned int)GreSetDCOwnerEx((struct HOBJ__ *)i[2], -2147483646, 1, 0) )
@@ -119,7 +116,7 @@ LABEL_6:
   }
   if ( (i[6] & 0x4000) != 0 )
   {
-    if ( !v15 && !i[12] )
+    if ( !v14 && !i[12] )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2107);
     }
@@ -130,52 +127,52 @@ LABEL_6:
     *((_DWORD *)i + 12) &= ~0x4000u;
     tagDCE::SetPwndRedirect((tagDCE *)i, 0LL);
   }
-  if ( !(unsigned int)GrepDeleteDC((HDC)i[2]) )
+  if ( !(unsigned int)GrepDeleteDC((HDC)i[2], 0x400000u) )
   {
     GreSetDCOwnerEx((struct HOBJ__ *)i[2], -2147483630, 1, 0);
 LABEL_35:
     tagDCE::SetPwndOrg((tagDCE *)i, 0LL);
     tagDCE::SetPwndClip((tagDCE *)i, 0LL);
     tagDCE::SetPwndRedirect((tagDCE *)i, 0LL);
-    v29 = i[2];
+    v26 = i[2];
     i[9] = 0LL;
-    GreMarkPendingDestroyDC(v29);
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v30);
+    GreMarkPendingDestroyDC(v26);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v27);
     if ( CurrentProcessWin32Process )
     {
-      v27 = -*(_QWORD *)CurrentProcessWin32Process;
-      v26 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-      CurrentProcessWin32Process &= v26;
+      v25 = -*(_QWORD *)CurrentProcessWin32Process;
+      v24 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+      CurrentProcessWin32Process &= v24;
     }
     *(_DWORD *)(CurrentProcessWin32Process + 12) |= 0x200u;
     goto LABEL_38;
   }
-  v22 = *((_DWORD *)i + 12);
-  if ( (v22 & 2) != 0 && (v22 & 0x1000) == 0 )
+  v20 = *((_DWORD *)i + 12);
+  if ( (v20 & 2) != 0 && (v20 & 0x1000) == 0 )
   {
-    v23 = W32GetUserSessionState(v20, v19, v21);
-    --*(_DWORD *)(v23 + 20844);
+    v21 = W32GetUserSessionState(v19, v18);
+    --*(_DWORD *)(v21 + 20844);
   }
   tagDCE::SetPwndOrg((tagDCE *)i, 0LL);
   tagDCE::SetPwndClip((tagDCE *)i, 0LL);
   tagDCE::SetPwndRedirect((tagDCE *)i, 0LL);
-  v24 = *i;
+  v22 = *i;
   if ( (_QWORD *)*i != i )
   {
-    if ( *(_QWORD **)(v24 + 8) != i || (v25 = (_QWORD *)i[1], (_QWORD *)*v25 != i) )
+    if ( *(_QWORD **)(v22 + 8) != i || (v23 = (_QWORD *)i[1], (_QWORD *)*v23 != i) )
     {
       __fastfail(3u);
     }
-    *v25 = v24;
-    *(_QWORD *)(v24 + 8) = v25;
+    *v23 = v22;
+    *(_QWORD *)(v22 + 8) = v23;
   }
   GreDeleteFastMutex((char *)i);
   v5 = 1;
 LABEL_38:
   if ( v6 )
   {
-    v32 = W32GetUserSessionState(v27, v26, v28);
-    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v32 + 44480) + 48LL));
+    v29 = W32GetUserSessionState(v25, v24);
+    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v29 + 44480) + 48LL));
   }
   return v5;
 }

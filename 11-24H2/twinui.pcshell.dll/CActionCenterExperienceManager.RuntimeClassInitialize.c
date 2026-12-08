@@ -111,7 +111,7 @@ __int64 __fastcall CActionCenterExperienceManager::RuntimeClassInitialize(
   __int64 (__fastcall ***v66)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-160h] BYREF
   unsigned int v67; // [rsp+40h] [rbp-158h] BYREF
   _BYTE v68[4]; // [rsp+44h] [rbp-154h] BYREF
-  __int64 v69; // [rsp+48h] [rbp-150h] BYREF
+  struct IUnknown v69; // [rsp+48h] [rbp-150h] BYREF
   Microsoft::WRL::Details *v70; // [rsp+50h] [rbp-148h] BYREF
   const wchar_t *v71; // [rsp+58h] [rbp-140h] BYREF
   const wchar_t *v72; // [rsp+60h] [rbp-138h] BYREF
@@ -568,10 +568,10 @@ LABEL_8:
         &v69,
         &v73);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 102, &v69);
-    if ( v69 )
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 102, &v69);
+    if ( v69.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v69);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v69);
     }
     v70 = 0LL;
     v74 = &v70;
@@ -613,7 +613,7 @@ LABEL_8:
       v55);
     if ( v82.Reserved.Reserved1 )
     {
-      v57 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get((__int64 *)&v82, v77);
+      v57 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(&v82, v77);
       _revoke_impl___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__AEAAXUIShellViewCoordinator_Shell_UI_WindowsUdk_3__Z(
         (__int64)&v82,
         v57);
@@ -653,7 +653,7 @@ LABEL_8:
       v60);
     if ( v80.Reserved.Reserved1 )
     {
-      v61 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get((__int64 *)&v80, &v79);
+      v61 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(&v80, &v79);
       _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
         (__int64)&v80,
         v61);

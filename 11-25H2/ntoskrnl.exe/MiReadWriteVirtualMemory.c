@@ -149,12 +149,12 @@ LABEL_6:
         {
           v26 = v9;
           v21 = a2;
-          v22 = MiCopyVirtualMemory((__int64)Object, a2, (__int64)Process, a3, a4, PreviousMode, &v27, v26);
+          v22 = MiCopyVirtualMemory((_KPROCESS *)Object, a2, Process, a3, a4, PreviousMode, &v27, v26);
         }
         else
         {
           v21 = a2;
-          v22 = MiCopyVirtualMemory((__int64)Process, a3, (__int64)Object, a2, a4, PreviousMode, &v27, 0);
+          v22 = MiCopyVirtualMemory(Process, a3, (_KPROCESS *)Object, a2, a4, PreviousMode, &v27, 0);
         }
         v18 = v22;
         Process = v29;

@@ -23,7 +23,7 @@ void __fastcall detail::buffer_impl<CLegacySwapChain::CBufferResource,3,1,detail
   unsigned __int64 v7; // rdi
   LPVOID v8; // rbx
   __int64 *v9; // r8
-  __int64 *v10; // rdx
+  CD2DFactory *v10; // rdx
   CD2DFactory *v11; // rcx
   __int64 v12; // rdi
   __int128 v13; // [rsp+20h] [rbp-48h] BYREF
@@ -50,12 +50,12 @@ void __fastcall detail::buffer_impl<CLegacySwapChain::CBufferResource,3,1,detail
     v8 = operator new[](saturated_mul(v7, 0x10uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v13, (__int64)v8, v5);
     v9 = *(__int64 **)(a1 + 8);
-    v10 = *(__int64 **)a1;
+    v10 = *(CD2DFactory **)a1;
     v15 = v13;
     v16 = v14;
     std::uninitialized_move<std::move_iterator<CLegacySwapChain::CBufferResource *>,stdext::checked_array_iterator<CLegacySwapChain::CBufferResource *>>(
       (__int64)&v13,
-      v10,
+      (__int64 *)v10,
       v9,
       &v15);
     detail::destruct_range<CLegacySwapChain::CBufferResource>(*(CD2DFactory **)a1, *(CD2DFactory **)(a1 + 8));

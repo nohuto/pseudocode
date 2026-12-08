@@ -18,7 +18,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsGetObjectIdInternal(_LIST_ENTRY *a1, __int64 a2, char a3, _OWORD *a4)
+__int64 __fastcall NtfsGetObjectIdInternal(_LIST_ENTRY *a1, __int64 a2, char a3, _IRP *a4)
 {
   unsigned int ObjectIdExtendedInfo; // ebx
   __int64 v9; // rcx
@@ -50,10 +50,10 @@ __int64 __fastcall NtfsGetObjectIdInternal(_LIST_ENTRY *a1, __int64 a2, char a3,
       if ( !(unsigned int)Feature_2079555898__private_IsEnabledDeviceUsageNoInline() || *(_DWORD *)(v14[0] + 16LL) == 16 )
       {
         v11 = (_OWORD *)(v14[0] + *(unsigned __int16 *)(v14[0] + 20LL));
-        *a4 = *v11;
+        *(_OWORD *)&a4->Type = *v11;
         if ( a3 )
         {
-          ObjectIdExtendedInfo = NtfsGetObjectIdExtendedInfo(a1, *(_QWORD *)(a2 + 96), (__int64)v11, a4 + 1);
+          ObjectIdExtendedInfo = NtfsGetObjectIdExtendedInfo(a1, *(_QWORD *)(a2 + 96), (__int64)v11, &a4->Flags);
         }
         goto LABEL_16;
       }

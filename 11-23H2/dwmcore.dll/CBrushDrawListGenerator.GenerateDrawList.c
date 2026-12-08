@@ -415,10 +415,10 @@ LABEL_20:
     v33 = v79;
     v34 = *((_QWORD *)v80 + v30);
     v79 = v30;
-    v35 = (*(__int64 (__fastcall **)(__int64, _QWORD, void *, CBrushDrawListGenerator **))(*(_QWORD *)v34 + 32LL))(
+    v35 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 (__fastcall *)(__int64 *, __int64), CBrushDrawListGenerator **))(*(_QWORD *)v34 + 32LL))(
             v34,
             *(_QWORD *)v67,
-            &lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_,
+            lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_,
             &v67);
     *((_QWORD *)v80 + v30) = v34;
     v37 = v35;

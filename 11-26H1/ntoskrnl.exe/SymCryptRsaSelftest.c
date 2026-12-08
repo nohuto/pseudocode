@@ -65,12 +65,12 @@ void SymCryptRsaSelftest()
     SymCryptFatal(1179209811LL, v5, v6, v7);
   }
   if ( (unsigned int)SymCryptRsakeySetValue(
-                       (unsigned int)qword_140026468,
-                       256,
-                       (unsigned int)&rsakey,
+                       (unsigned __int8 *)qword_140026468,
+                       256LL,
+                       (__int64)&rsakey,
                        1,
-                       (__int64)v24,
-                       (__int64)v23,
+                       v24,
+                       v23,
                        2,
                        2,
                        4352,

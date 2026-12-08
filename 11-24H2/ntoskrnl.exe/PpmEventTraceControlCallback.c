@@ -169,7 +169,7 @@ void __fastcall PpmEventTraceControlCallback(
             memset_0(&v29.8, 0, sizeof(v29.8));
             v26 = 3;
             PpmHeteroHgsGetWpsHint(v16 + PpmParkNodes, &v29, &v26);
-            PpmEventHgsContainmentHwUpdate((__int64)&v29, (__int64)&v26, 1);
+            PpmEventHgsContainmentHwUpdate(&v29, (__int64)&v26, 1);
           }
         }
       }
@@ -194,7 +194,7 @@ void __fastcall PpmEventTraceControlCallback(
     {
       PpmInfoTraceProfileSettings();
     }
-    PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
     PpmReleaseLock(&PpmPerfPolicyLock);
     if ( ControlCode == 2 )
     {
@@ -213,12 +213,8 @@ void __fastcall PpmEventTraceControlCallback(
         PpmEventProcessorVetoRundown(v24);
         PpmEventTraceProcessorIdle(v24);
       }
-      PopExecuteOnTargetProcessors(
-        (__int64)&KeActiveProcessors,
-        (__int64)PpmEventTraceProcessorIdleAccounting,
-        0LL,
-        0LL);
-      PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+      PopExecuteOnTargetProcessors(&KeActiveProcessors, (__int64)PpmEventTraceProcessorIdleAccounting, 0LL, 0LL);
+      PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
       if ( PoEnergyEstimationEnabled() )
       {
         PpmEventEnergyEstimationRundown();

@@ -16,7 +16,7 @@ void __fastcall CAudioStream::UpdatePMPStreamingEffectsOverride(CAudioStream *th
   __int64 i; // rax
   __int64 v8; // rcx
   const char *v9; // r9
-  __int128 v10; // [rsp+20h] [rbp-28h] BYREF
+  struct _GUID v10; // [rsp+20h] [rbp-28h] BYREF
   int v11; // [rsp+30h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
@@ -36,7 +36,7 @@ void __fastcall CAudioStream::UpdatePMPStreamingEffectsOverride(CAudioStream *th
   }
   if ( (_BYTE *)i == v6 )
   {
-    v10 = (__int128)*a2;
+    v10 = *a2;
     v11 = a3;
     if ( v6 == v5[2] )
     {

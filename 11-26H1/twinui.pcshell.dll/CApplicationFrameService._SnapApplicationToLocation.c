@@ -50,13 +50,13 @@ __int64 __fastcall CApplicationFrameService::_SnapApplicationToLocation(
   v21 = 0LL;
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
-  v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v19);
+  v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v19);
   ViewForApplication = ApplicationViewHelpers::GetViewForApplication(*v6, a2, (struct IImmersiveApplication *)&v21, v7);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v19);
   if ( ViewForApplication >= 0 )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v19);
+    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v19);
     ViewForApplication = IUnknown_QueryService(
                            *v10,
                            &GUID_fff59320_db70_4865_8fed_8b502d692f12,

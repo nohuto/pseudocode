@@ -38,14 +38,14 @@ void __fastcall NtfsReadAheadCachedBitmap(__int64 **a1, __int64 a2, _QWORD *a3)
   _QWORD *v21; // rbx
   _QWORD *v22; // r14
   _QWORD *v23; // r12
-  __int64 v24; // r11
+  char *v24; // r11
   bool v25; // r13
   __int64 v26; // r8
   __int64 v27; // r9
   _QWORD *v28; // rax
   __int64 v29; // r10
   __int64 v30; // rcx
-  __int64 v31; // r9
+  char *v31; // r9
   bool v32; // zf
   __int64 v33; // r11
   char v34; // r10
@@ -376,13 +376,16 @@ LABEL_162:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v112, 0xC0000102, 0x5051Cu);
     }
-    NtfsRaiseStatusInternal(v112, -1073741566, *(_QWORD *)(v12 + 184) + 8, *(_QWORD *)(v12 + 184), 328988LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)v112,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(v12 + 184) + 8LL),
+      *(_LIST_ENTRY **)(v12 + 184),
+      328988LL);
   }
   if ( !CcMapData(*(PFILE_OBJECT *)(v12 + 280), &FileOffset, v11, 1u, &Bcb, &v103) )
   {
-    NtfsRaiseStatusInternal(v112, -1073741608, 0, 0, 329015LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)v112, 0xC00000D8, 0LL, 0LL, 329015LL);
   }
   RtlInitializeBitMap(&BitMapHeader, (PULONG)v103, v10);
   v14 = (__int64 **)v112;
@@ -403,8 +406,7 @@ LABEL_162:
         v98 = (__int64 **)v14[17];
       }
       *((_DWORD *)v98 + 4) |= 0x20000u;
-      NtfsRaiseStatusInternal((_DWORD)v14, -1073741608, 0, 0, 3738522LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)v14, 0xC00000D8, 0LL, 0LL, 3738522LL);
     }
   }
   v16 = 0;
@@ -486,7 +488,7 @@ LABEL_26:
           v116 = 0LL;
           while ( 1 )
           {
-            v24 = NextForwardRunClear + v3 - 1;
+            v24 = (char *)(NextForwardRunClear + v3 - 1);
             v25 = 0;
             v107 = 0;
             v137 = 0LL;
@@ -511,15 +513,15 @@ LABEL_26:
                 if ( v28[4] )
                 {
                   v29 = v28[2];
-                  if ( v24 >= v29 )
+                  if ( (__int64)v24 >= v29 )
                   {
                     v30 = v28[3];
                     if ( (__int64)v113 <= v30 )
                     {
                       if ( (_QWORD *)*v28 != v22 + 9 )
                       {
-                        v25 = v24 > v30;
-                        v107 = v24 > v30;
+                        v25 = (__int64)v24 > v30;
+                        v107 = (__int64)v24 > v30;
                       }
                       v26 = (__int64)v113;
                       if ( (__int64)v113 < v29 )
@@ -527,12 +529,12 @@ LABEL_26:
                         v26 = v29;
                       }
                       v31 = v24;
-                      if ( v24 > v30 )
+                      if ( (__int64)v24 > v30 )
                       {
-                        v31 = v30;
+                        v31 = (char *)v30;
                       }
                       v124 = v26;
-                      v27 = v31 - v26 + 1;
+                      v27 = (__int64)&v31[-v26 + 1];
                       v125 = v27;
                       v116 = v28;
                       v23 = v28;
@@ -833,8 +835,7 @@ LABEL_47:
 LABEL_206:
           NtfsStatusTraceAndDebugInternal(v71, 0xC0000032, 0x422EEu);
 LABEL_135:
-          NtfsRaiseStatusInternal((_DWORD)v71, -1073741774, 0, 0, 271086LL);
-          __debugbreak();
+          NtfsRaiseStatusInternal(v71, 0xC0000032, 0LL, 0LL, 271086LL);
         }
       }
     }

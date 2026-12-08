@@ -32,7 +32,7 @@ void __fastcall MiZeroCfgSystemWideBitmapWorker(unsigned int *a1, unsigned __int
   unsigned __int64 v3; // rbx
   unsigned __int64 v4; // r8
   __int16 v6; // r9
-  __int64 v7; // r15
+  unsigned __int64 v7; // r15
   unsigned int *v8; // r12
   __int64 v9; // rcx
   unsigned __int64 v10; // r14
@@ -49,7 +49,7 @@ void __fastcall MiZeroCfgSystemWideBitmapWorker(unsigned int *a1, unsigned __int
   __int64 v21; // rax
   unsigned __int64 v22; // rdi
   ULONG_PTR v23; // r14
-  ULONG_PTR v24; // rdi
+  unsigned __int64 v24; // rdi
   __int64 v25; // rbx
   unsigned __int64 v26; // r8
   unsigned int v27; // r12d
@@ -72,11 +72,11 @@ void __fastcall MiZeroCfgSystemWideBitmapWorker(unsigned int *a1, unsigned __int
   ULONG_PTR v44; // rcx
   bool v45; // zf
   __int64 v46; // r12
-  __int64 v47; // rax
+  unsigned __int64 v47; // rax
   unsigned __int64 v48; // r15
   size_t v49; // r8
   void *v50; // rcx
-  ULONG_PTR v51; // r10
+  unsigned __int64 v51; // r10
   unsigned __int64 v52; // r9
   volatile signed __int32 *v53; // r8
   unsigned int v54; // eax
@@ -287,7 +287,7 @@ LABEL_9:
               }
               MiDecrementShareCountEx(v32, 0LL);
               _InterlockedAnd64((volatile signed __int64 *)(v32 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-              MiInsertPageInFreeOrZeroedList(v24);
+              MiInsertPageInFreeOrZeroedList(v24, 2);
               goto LABEL_26;
             }
             v44 = v23;
@@ -319,7 +319,7 @@ LABEL_30:
             v46 = MiDetermineModifiedPageListHead(v21, v62, 0);
             ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(v46 + 32));
           }
-          v47 = MiMapPageInHyperSpaceWorker(v24, 0LL, 0x80000000LL);
+          v47 = MiMapPageInHyperSpaceWorker(v24, 0LL, 0x80000000);
           v48 = v47;
           if ( v15 == v65 )
           {
@@ -393,7 +393,7 @@ LABEL_29:
         MiReleasePageFileInfo(v33, v34, 1);
         goto LABEL_30;
       }
-      v39 = (char *)MiMapPageInHyperSpaceWorker((v22 >> 12) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+      v39 = (char *)MiMapPageInHyperSpaceWorker((v22 >> 12) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
       v40 = (unsigned __int64)v39;
       if ( v15 == v65 )
       {

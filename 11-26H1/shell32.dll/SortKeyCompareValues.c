@@ -47,7 +47,7 @@ __int64 __fastcall SortKeyCompareValues(
           ++v11;
         }
         while ( v10[v11] );
-        if ( (unsigned int)GenerateSortKeyForMatching(v10, v11, 0, (__int64)&pvar) )
+        if ( (unsigned int)GenerateSortKeyForMatching(v10, v11, 0, &pvar) )
         {
           pData = a1->bstrblobVal.pData;
           if ( (pData[8] & 2) != 0 )
@@ -70,7 +70,7 @@ __int64 __fastcall SortKeyCompareValues(
             while ( (unsigned int)v14 < 2 );
           }
           memset(&Size, 0, sizeof(Size));
-          if ( (unsigned int)GenerateSortKeyForMatching(v13, v14, *((_DWORD *)pData + 1), (__int64)&Size) )
+          if ( (unsigned int)GenerateSortKeyForMatching(v13, v14, *((_DWORD *)pData + 1), &Size) )
           {
             ulVal = Size.ulVal;
             v16 = pvar.ulVal;

@@ -8,7 +8,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall ExpFastResourceLegacyIsAcquiredShared(__int64 a1)
+__int64 __fastcall ExpFastResourceLegacyIsAcquiredShared(PERESOURCE a1)
 {
   unsigned int v2; // ebx
   unsigned __int8 CurrentIrql; // di
@@ -28,7 +28,7 @@ __int64 __fastcall ExpFastResourceLegacyIsAcquiredShared(__int64 a1)
   {
     return ExpFastResourceLegacyIsAcquiredShared2((__int64 *)a1);
   }
-  if ( *(_DWORD *)(a1 + 64) )
+  if ( a1->ActiveEntries )
   {
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
@@ -42,7 +42,7 @@ __int64 __fastcall ExpFastResourceLegacyIsAcquiredShared(__int64 a1)
       }
       SchedulerAssist[5] |= v5;
     }
-    FastOwnerEntryForThread = ExpFindFastOwnerEntryForThread((__int64)KeGetCurrentThread(), a1, 0, 0);
+    FastOwnerEntryForThread = ExpFindFastOwnerEntryForThread((__int64)KeGetCurrentThread(), (__int64)a1, 0, 0);
     if ( FastOwnerEntryForThread )
     {
       v8 = FastOwnerEntryForThread + 5;
@@ -70,7 +70,7 @@ __int64 __fastcall ExpFastResourceLegacyIsAcquiredShared(__int64 a1)
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -116,7 +116,7 @@ __int64 __fastcall AddToIndex(_DWORD *a1, __int64 a2, const void **P, __int64 a4
   }
   if ( !*(_DWORD *)(*(_QWORD *)(a2 + 288) + 4LL) )
   {
-    NtfsWriteLog((_DWORD)v9, a2, 0, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
+    NtfsWriteLog((__int64)v9, (_CC_FILE_SIZES *)a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
   }
   for ( i = v26; ; i = FindMoveableIndexRoot((int)a1, a2, (_QWORD *)a4) )
   {

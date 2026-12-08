@@ -27,7 +27,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::CopyCollection(
   v12 = a1;
   if ( !*a2 )
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(a2);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)a2);
     *a2 = 0LL;
     v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v12 = v5;

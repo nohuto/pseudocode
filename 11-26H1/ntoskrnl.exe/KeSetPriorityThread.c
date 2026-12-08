@@ -50,20 +50,19 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   KPRIORITY BasePriority; // eax
   int v15; // ebx
   char v16; // al
-  __int64 v17; // r8
   int IsEnabledNoReportingNoInline; // eax
-  int v20; // esi
-  signed __int32 v21; // eax
-  signed __int32 v22; // ett
-  unsigned int v23; // [rsp+60h] [rbp+8h] BYREF
-  struct _SINGLE_LIST_ENTRY v24; // [rsp+70h] [rbp+18h] BYREF
+  int v19; // esi
+  signed __int32 v20; // eax
+  signed __int32 v21; // ett
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+60h] [rbp+8h] BYREF
+  struct _SINGLE_LIST_ENTRY v23; // [rsp+70h] [rbp+18h] BYREF
 
   if ( Thread->Process == (_KPROCESS *)&unk_140FCAF40 )
   {
     return 1;
   }
   v4 = 0;
-  v24.Next = 0LL;
+  v23.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -74,13 +73,13 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v23 = 0;
+  v22.Value = 0;
   CurrentThread = CurrentPrcb->CurrentThread;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&Thread->ThreadLock, 0LL) )
   {
     do
     {
-      KeYieldProcessorEx(&v23);
+      KeYieldProcessorEx(&v22);
     }
     while ( Thread->ThreadLock );
   }
@@ -94,23 +93,23 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
     else
     {
       _disable();
-      updated = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)Thread, 0LL);
+      updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, (__int64)Thread, 0LL);
       v10 = KeGetCurrentPrcb();
       CycleTime = updated;
       SchedulerAssist = (signed __int32 *)v10->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
-        v21 = *SchedulerAssist;
+        v20 = *SchedulerAssist;
         do
         {
-          v22 = v21;
-          v21 = _InterlockedCompareExchange(SchedulerAssist, v21 & 0xFFDFFFFF, v21);
+          v21 = v20;
+          v20 = _InterlockedCompareExchange(SchedulerAssist, v20 & 0xFFDFFFFF, v20);
         }
-        while ( v22 != v21 );
-        if ( (v21 & 0x200000) != 0 )
+        while ( v21 != v20 );
+        if ( (v20 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v10);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
       _enable();
@@ -133,33 +132,32 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   if ( Priority < 16 )
   {
     IsEnabledNoReportingNoInline = Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline();
-    v20 = Thread->BasePriority;
+    v19 = Thread->BasePriority;
     if ( !IsEnabledNoReportingNoInline )
     {
       goto LABEL_32;
     }
-    v20 += Thread->PriorityDecrement & 0xF;
-    if ( v20 >= 16 )
+    v19 += Thread->PriorityDecrement & 0xF;
+    if ( v19 >= 16 )
     {
-      v20 = 15;
+      v19 = 15;
     }
-    if ( Priority > v20 )
+    if ( Priority > v19 )
     {
 LABEL_32:
       Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline();
-      Thread->DecayBoost = Priority - v20;
+      Thread->DecayBoost = Priority - v19;
     }
   }
   v15 = KiComputeThreadPriority(Thread, 0, 0);
-  v16 = KiSetPriorityThread((unsigned __int64)Thread, &v24, v15);
+  v16 = KiSetPriorityThread(Thread, &v23, v15);
   Thread->ThreadLock = 0LL;
-  LOBYTE(v17) = CurrentIrql;
   if ( v16 )
   {
     v4 = v15;
   }
-  KiProcessDeferredReadyList(CurrentPrcb, &v24, v17);
-  if ( (WORD2(PerfGlobalGroupMask) & 0x2000) != 0 && v4 )
+  KiProcessDeferredReadyList(CurrentPrcb, &v23, CurrentIrql);
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x2000) != 0 && v4 )
   {
     EtwTracePriority((__int64)Thread, 0x530u, v8, v4, 0LL);
   }

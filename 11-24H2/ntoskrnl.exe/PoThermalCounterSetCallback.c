@@ -104,6 +104,6 @@ LABEL_18:
     }
   }
 LABEL_3:
-  PopReleaseRwLock(&PopPolicyDeviceLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   return (unsigned int)Counters;
 }

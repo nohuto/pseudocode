@@ -15,7 +15,7 @@ void __fastcall OUTPUTDUPL_MGR::~OUTPUTDUPL_MGR(OUTPUTDUPL_MGR **this, __int64 a
 
   if ( this[7] != (OUTPUTDUPL_MGR *)(this + 7) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 882;
     DxgkLogInternalTriageEvent(
       0LL,

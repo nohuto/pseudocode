@@ -142,12 +142,7 @@ LABEL_17:
     }
     v34.bottom = v21 + v34.top;
     v34.right = v20 + v34.left;
-    ViewSizeConstraints = CompactOverlayPositioner::ApplyStyleToView(
-                            (__int64)v15,
-                            v27,
-                            (struct IUnknown *)a2,
-                            4,
-                            (__int64)&v34);
+    ViewSizeConstraints = CompactOverlayPositioner::ApplyStyleToView((__int64)v15, v27, (struct IUnknown *)a2, 4, &v34);
     v13 = ViewSizeConstraints;
     if ( ViewSizeConstraints < 0 )
     {

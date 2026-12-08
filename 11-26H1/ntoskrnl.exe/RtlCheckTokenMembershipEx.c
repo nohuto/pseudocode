@@ -124,12 +124,12 @@ LABEL_14:
     SeAccessCheckWithHint(
       (__int64)SecurityDescriptor,
       0,
-      (__int64)&SubjectContext,
+      &SubjectContext,
       0,
       1,
       0,
       &v17,
-      RtlpCheckTokenMembershipGenericMapping,
+      (PGENERIC_MAPPING)RtlpCheckTokenMembershipGenericMapping,
       KeGetCurrentThread()->PreviousMode,
       &v14,
       &v13);

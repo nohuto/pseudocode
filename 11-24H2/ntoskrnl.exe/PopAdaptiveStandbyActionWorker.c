@@ -68,13 +68,13 @@ void PopAdaptiveStandbyActionWorker()
       break;
     }
     dword_140F0806C = 0;
-    PopReleaseRwLock(&PopAdaptiveStandbyLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
     PopAcquirePolicyLock();
     PopPowerAggregatorTriggerAdaptiveAction(v1);
     PopReleasePolicyLock();
   }
   byte_140F08068 = 0;
-  PopReleaseRwLock(&PopAdaptiveStandbyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
     tlgWriteTransfer_EtwWriteTransfer(

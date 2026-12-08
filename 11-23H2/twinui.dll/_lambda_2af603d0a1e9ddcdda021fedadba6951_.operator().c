@@ -85,7 +85,7 @@ __int64 __fastcall lambda_2af603d0a1e9ddcdda021fedadba6951_::operator()(__int64 
           {
             v29 = 0LL;
             Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
-            v18 = BackStack::SwitchToCustomLayoutHelper(v17, (__int64)ppvOut.lpVtbl, v24, 6, &v29);
+            v18 = BackStack::SwitchToCustomLayoutHelper(v17, ppvOut.lpVtbl, v24, 6, &v29);
             if ( v18 >= 0 )
             {
               v18 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64))ppvOut.lpVtbl->QueryInterface + 11))(

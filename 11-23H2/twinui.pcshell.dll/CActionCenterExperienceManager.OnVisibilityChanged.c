@@ -60,7 +60,7 @@ void __fastcall CActionCenterExperienceManager::OnVisibilityChanged(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
   bool v33; // [rsp+D0h] [rbp+8h] BYREF
   __int64 v34; // [rsp+D8h] [rbp+10h] BYREF
-  __int64 (__fastcall *v35)(const struct winrt::WindowsUdk::UI::Shell::IViewCoordinatorStatics *); // [rsp+E0h] [rbp+18h] BYREF
+  const struct winrt::WindowsUdk::UI::Shell::IViewCoordinatorStatics *(__fastcall *v35)(const struct winrt::WindowsUdk::UI::Shell::IViewCoordinatorStatics *, __int64 *); // [rsp+E0h] [rbp+18h] BYREF
   const char *v36; // [rsp+E8h] [rbp+20h] BYREF
 
   v33 = *((_DWORD *)this + 42) == 2;

@@ -75,7 +75,7 @@ __int64 CmThawRegistry()
             HvMarkBaseBlockDirty(v6);
             if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v6 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 80));
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 80));
             }
             KeAbPostRelease(v6 + 80);
           }

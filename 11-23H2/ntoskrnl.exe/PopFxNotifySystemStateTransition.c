@@ -6,24 +6,24 @@
  *     _guard_dispatch_icall
  */
 
-void __fastcall PopFxNotifySystemStateTransition(__int64 a1, char a2, int a3)
+void __fastcall PopFxNotifySystemStateTransition(struct _KPRCB *a1, char a2, int a3)
 {
-  __int64 v3; // r9
-  __int64 v4; // rax
-  __int64 v5; // rcx
+  _POP_FX_DEVICE *FxDevice; // r9
+  _POP_FX_PLUGIN *Plugin; // rax
+  PEPHANDLE__ *PluginHandle; // rcx
   __int64 v6; // rdx
   int *v7; // r8
   int v8; // [rsp+30h] [rbp+8h] BYREF
   int v9; // [rsp+48h] [rbp+20h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 34088);
-  if ( v3 )
+  FxDevice = a1->PowerState.FxDevice;
+  if ( FxDevice )
   {
-    v4 = *(_QWORD *)(v3 + 64);
-    v5 = *(_QWORD *)(v3 + 72);
-    if ( v4 )
+    Plugin = FxDevice->Plugin;
+    PluginHandle = FxDevice->PluginHandle;
+    if ( Plugin )
     {
-      if ( *(_QWORD *)(v4 + 104) )
+      if ( Plugin->AcceptProcessorNotification )
       {
         if ( a2 )
         {
@@ -37,7 +37,7 @@ void __fastcall PopFxNotifySystemStateTransition(__int64 a1, char a2, int a3)
           v6 = 40LL;
           v7 = &v9;
         }
-        (*(void (__fastcall **)(__int64, __int64, int *))(v4 + 104))(v5, v6, v7);
+        Plugin->AcceptProcessorNotification(PluginHandle, v6, v7);
       }
     }
   }

@@ -48,7 +48,7 @@ void __fastcall ndisNsiQueuedIfBlockRodChangeNotification(__int64 a1, __int64 a2
   v18 = *(_DWORD *)(a2 + 96);
   v19 = *(_DWORD *)(a2 + 100);
   v17[0] = 1LL;
-  ndisNsiNotifyClientInterfaceChange(v2, 0, (__int64)v17, 1);
+  ndisNsiNotifyClientInterfaceChange((struct _NDIS_IF_BLOCK *)v2, 0, (__int64)v17, 1);
   v4 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
   NdisDereferenceWithTag(*(_QWORD *)(v2 + 1432), 0xAu);
   if ( (*(_DWORD *)(v2 + 1304))-- == 1 )

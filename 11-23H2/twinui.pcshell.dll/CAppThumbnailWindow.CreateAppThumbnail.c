@@ -47,7 +47,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   int *v20; // r9
   unsigned int v21; // ebx
   __int64 (__fastcall ***v22)(_QWORD, void *, __int64 *); // rbx
-  __int64 v23; // rax
+  __int64 (__fastcall ***v23)(_QWORD, void *, __int64 *); // rax
   int v24; // eax
   unsigned int v25; // edi
   __int64 v26; // r8
@@ -63,18 +63,18 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   int BackgroundThumbnail; // eax
   __int128 v37; // [rsp+30h] [rbp-128h] BYREF
   __int64 v38; // [rsp+40h] [rbp-118h]
-  __int64 (__fastcall ***v39)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-110h] BYREF
-  __int64 (__fastcall ***v40)(_QWORD, void *, __int64 *); // [rsp+50h] [rbp-108h] BYREF
+  RTL_SRWLOCK v39; // [rsp+48h] [rbp-110h] BYREF
+  RTL_SRWLOCK v40; // [rsp+50h] [rbp-108h] BYREF
   __int128 v41; // [rsp+58h] [rbp-100h] BYREF
   __int64 v42; // [rsp+68h] [rbp-F0h]
   __int128 v43; // [rsp+70h] [rbp-E8h] BYREF
   __int64 v44; // [rsp+80h] [rbp-D8h]
   __int64 v45; // [rsp+88h] [rbp-D0h] BYREF
-  __int64 (__fastcall ***v46)(_QWORD, void *, __int64 *); // [rsp+90h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v46; // [rsp+90h] [rbp-C8h] BYREF
   int v47; // [rsp+98h] [rbp-C0h] BYREF
   __int128 v48; // [rsp+A0h] [rbp-B8h] BYREF
-  __int64 (__fastcall ***v49)(_QWORD, void *, __int64 *); // [rsp+B0h] [rbp-A8h] BYREF
-  __int64 v50; // [rsp+B8h] [rbp-A0h] BYREF
+  RTL_SRWLOCK v49; // [rsp+B0h] [rbp-A8h] BYREF
+  RTL_SRWLOCK v50; // [rsp+B8h] [rbp-A0h] BYREF
   HWND TrayWindowForMonitor; // [rsp+C0h] [rbp-98h] BYREF
   int v52; // [rsp+C8h] [rbp-90h] BYREF
   int *v53; // [rsp+D0h] [rbp-88h]
@@ -91,7 +91,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   v2 = *((_QWORD *)this + 2);
   v3 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, GUID *, _QWORD *))(*(_QWORD *)v2 + 120LL);
   v4 = (_QWORD *)((char *)this + 40);
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 5);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 5);
   v5 = *((_DWORD *)this + 37) - *((_DWORD *)this + 35);
   LODWORD(v48) = *((_DWORD *)this + 36) - *((_DWORD *)this + 34);
   DWORD1(v48) = v5;
@@ -109,7 +109,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   v9 = *((_QWORD *)this + 2);
   v10 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int128 *, char *))(*(_QWORD *)v9 + 96LL);
   v11 = (_QWORD *)((char *)this + 64);
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 8);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 8);
   v48 = *(_OWORD *)((char *)this + 136);
   v12 = v10(v9, *v4, 0LL, &v48, (char *)this + 64);
   v13 = v12;
@@ -203,26 +203,25 @@ LABEL_139:
     3u,
     v20);
   v22 = 0LL;
-  v50 = 0LL;
-  v23 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 96LL))(*((_QWORD *)this + 3));
+  v50.Ptr = 0LL;
+  v23 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 3)
+                                                                                               + 96LL))(*((_QWORD *)this + 3));
   if ( v23 )
   {
-    v22 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v23;
-    v50 = v23;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 8LL))(v23);
+    v22 = v23;
+    v50.Ptr = v23;
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *)))(*v23)[1])(v23);
   }
   winrt::impl::as<winrt::Windows::UI::Composition::Compositor,Windows::UI::Composition::ICompositor,0>(&v40, v22);
   winrt::Windows::Foundation::IUnknown::operator=(
     (CAppThumbnailWindow *)((char *)this + 384),
     (winrt::Windows::Foundation::IUnknown *)&v40);
-  if ( v40 )
+  if ( v40.Ptr )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v40);
   }
-  v39 = 0LL;
-  v24 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(*(_QWORD *)*v11 + 104LL))(
-          *v11,
-          &v39);
+  v39.Ptr = 0LL;
+  v24 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(*(_QWORD *)*v11 + 104LL))(*v11, &v39);
   v25 = v24;
   if ( v24 < 0 )
   {
@@ -231,9 +230,9 @@ LABEL_139:
       541LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
       (const char *)(unsigned int)v24);
-    if ( v39 )
+    if ( v39.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v39);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v39);
     }
     if ( v22 )
     {
@@ -261,11 +260,13 @@ LABEL_101:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v45);
     return v25;
   }
-  winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(&v40, v39);
+  winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(
+    &v40,
+    (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v39.Ptr);
   winrt::Windows::Foundation::IUnknown::operator=(
     (CAppThumbnailWindow *)((char *)this + 408),
     (winrt::Windows::Foundation::IUnknown *)&v40);
-  if ( v40 )
+  if ( v40.Ptr )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v40);
   }
@@ -285,9 +286,9 @@ LABEL_101:
       550LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
       (const char *)(unsigned int)ThumbnailsForTopTwoAppsAndAddToExcludeList);
-    if ( v39 )
+    if ( v39.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v39);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v39);
     }
     if ( v22 )
     {
@@ -316,10 +317,8 @@ LABEL_101:
   v29 = *((_QWORD *)this + 52);
   if ( v29 && *((_QWORD *)this + 54) && *((_QWORD *)this + 56) )
   {
-    v46 = 0LL;
-    v30 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(*(_QWORD *)v29 + 104LL))(
-            v29,
-            &v46);
+    v46.Ptr = 0LL;
+    v30 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v29 + 104LL))(v29, &v46);
     v25 = v30;
     if ( v30 < 0 )
     {
@@ -328,13 +327,13 @@ LABEL_101:
         557LL,
         (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
         (const char *)(unsigned int)v30);
-      if ( v46 )
+      if ( v46.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v46);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v46);
       }
-      if ( v39 )
+      if ( v39.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v39);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v39);
       }
       if ( v22 )
       {
@@ -360,7 +359,9 @@ LABEL_101:
       }
       goto LABEL_101;
     }
-    winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(&v48, v46);
+    winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(
+      &v48,
+      (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v46.Ptr);
     winrt::Windows::Foundation::IUnknown::operator=(
       (CAppThumbnailWindow *)((char *)this + 424),
       (winrt::Windows::Foundation::IUnknown *)&v48);
@@ -368,9 +369,8 @@ LABEL_101:
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v48);
     }
-    v49 = 0LL;
-    v31 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 54)
-                                                                                                  + 104LL))(
+    v49.Ptr = 0LL;
+    v31 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(**((_QWORD **)this + 54) + 104LL))(
             *((_QWORD *)this + 54),
             &v49);
     v25 = v31;
@@ -381,17 +381,17 @@ LABEL_101:
         561LL,
         (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
         (const char *)(unsigned int)v31);
-      if ( v49 )
+      if ( v49.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v49);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v49);
       }
-      if ( v46 )
+      if ( v46.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v46);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v46);
       }
-      if ( v39 )
+      if ( v39.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v39);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v39);
       }
       if ( v22 )
       {
@@ -417,7 +417,9 @@ LABEL_101:
       }
       goto LABEL_101;
     }
-    winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(&v48, v49);
+    winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(
+      &v48,
+      (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v49.Ptr);
     winrt::Windows::Foundation::IUnknown::operator=(
       (CAppThumbnailWindow *)((char *)this + 440),
       (winrt::Windows::Foundation::IUnknown *)&v48);
@@ -425,9 +427,8 @@ LABEL_101:
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v48);
     }
-    v40 = 0LL;
-    v32 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 56)
-                                                                                                  + 104LL))(
+    v40.Ptr = 0LL;
+    v32 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(**((_QWORD **)this + 56) + 104LL))(
             *((_QWORD *)this + 56),
             &v40);
     v25 = v32;
@@ -438,21 +439,21 @@ LABEL_101:
         565LL,
         (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
         (const char *)(unsigned int)v32);
-      if ( v40 )
+      if ( v40.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v40);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v40);
       }
-      if ( v49 )
+      if ( v49.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v49);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v49);
       }
-      if ( v46 )
+      if ( v46.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v46);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v46);
       }
-      if ( v39 )
+      if ( v39.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v39);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v39);
       }
       if ( v22 )
       {
@@ -478,7 +479,9 @@ LABEL_101:
       }
       goto LABEL_101;
     }
-    winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(&v48, v40);
+    winrt::impl::as<winrt::Windows::UI::Composition::Visual,IDCompositionVisual2,0>(
+      &v48,
+      (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v40.Ptr);
     winrt::Windows::Foundation::IUnknown::operator=(
       (CAppThumbnailWindow *)((char *)this + 456),
       (winrt::Windows::Foundation::IUnknown *)&v48);
@@ -486,17 +489,17 @@ LABEL_101:
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v48);
     }
-    if ( v40 )
+    if ( v40.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v40);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v40);
     }
-    if ( v49 )
+    if ( v49.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v49);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v49);
     }
-    if ( v46 )
+    if ( v46.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v46);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v46);
     }
   }
   v33 = (winrt::Windows::Foundation::IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
@@ -507,9 +510,9 @@ LABEL_101:
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v48);
   }
-  if ( v39 )
+  if ( v39.Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v39);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v39);
   }
   if ( v22 )
   {

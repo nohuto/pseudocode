@@ -65,7 +65,7 @@ __int64 __fastcall ACPIDevicePowerProcessPhase2SystemSubPhase4(_DWORD *a1)
     *((_QWORD *)Pool2 + 12) = 2LL;
     *((_DWORD *)Pool2 + 36) = 8;
     v8 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, 'ApcA');
-    v9 = AMLIAsyncEvalObject(v5, (__int64)v8, 4, (__int64)v7, &ACPIDeviceCompleteOscReevalPhase, (__int64)a1);
+    v9 = AMLIAsyncEvalObject(v5, (__int64)v8, 4, (__int64)v7, ACPIDeviceCompleteOscReevalPhase, (__int64)a1);
     v1 = v9;
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {

@@ -413,7 +413,7 @@ LABEL_65:
     LOBYTE(v31) = 0;
     Source = 0LL;
     Destination = 0LL;
-    NtfsRepairGetVolumeId((__int64)v37, (__int64)v53[6].Flink, 0, (__int64)&Source, &v31);
+    NtfsRepairGetVolumeId((__int64)v37, (__int64)v53[6].Flink, 0, &Source, &v31);
     if ( !Source.Length || p_Destination == &NtfsEmptyString )
     {
       p_Source = &Source;

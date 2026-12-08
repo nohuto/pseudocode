@@ -78,9 +78,9 @@ void __fastcall MiInitializeLoadedModuleList(__int64 a1)
     MmReleaseLoadLock(Lock);
     *(_QWORD *)(v4 + 144) = v6;
     *(_DWORD *)(v6 + 184) |= 2u;
-    if ( qword_140E2D9C0 == v4 )
+    if ( qword_140E2D9C0[0] == v4 )
     {
-      qword_140E2D9C0 = v6;
+      qword_140E2D9C0[0] = v6;
     }
     if ( *(PVOID *)(v6 + 48) == PsNtosImageBase && (MiFlags & 0x40000) == 0 )
     {

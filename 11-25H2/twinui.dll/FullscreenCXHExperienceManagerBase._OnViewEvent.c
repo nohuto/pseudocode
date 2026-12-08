@@ -39,9 +39,9 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::_OnViewEvent(
   int (__fastcall *v8)(ExperienceManagerUtils *, GUID *, __int64 *); // rbx
   __int64 *v9; // rax
   int v10; // eax
-  void *v11; // rbx
-  _OWORD *v12; // rax
-  _OWORD *v13; // rdi
+  _RTL_CRITICAL_SECTION *v11; // rbx
+  _RTL_CRITICAL_SECTION *v12; // rax
+  _RTL_CRITICAL_SECTION *v13; // rdi
   int v14; // eax
   int LayoutManager; // eax
   __int64 v16; // rdx
@@ -76,7 +76,7 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::_OnViewEvent(
   int v45; // eax
   int v46; // eax
   int v47; // eax
-  void *v48; // [rsp+30h] [rbp-39h] BYREF
+  _RTL_CRITICAL_SECTION *v48; // [rsp+30h] [rbp-39h] BYREF
   struct IImmersiveLayout *v49; // [rsp+38h] [rbp-31h] BYREF
   __int64 v50; // [rsp+40h] [rbp-29h] BYREF
   int v51; // [rsp+48h] [rbp-21h] BYREF
@@ -111,7 +111,7 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::_OnViewEvent(
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v52);
       if ( v48 )
       {
-        v31 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v48 + 32LL))(v48);
+        v31 = (*(__int64 (__fastcall **)(_RTL_CRITICAL_SECTION *))&v48->DebugInfo->EntryCount)(v48);
         if ( v31 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -212,7 +212,9 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::_OnViewEvent(
             (__int64)"shell\\twinui\\oobeexperiencemanager\\lib\\fullscreencxhexperiencemanagerbase.cpp",
             (const char *)(unsigned int)v43);
         }
-        v44 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v48 + 24LL))(v48, 1LL);
+        v44 = ((__int64 (__fastcall *)(_RTL_CRITICAL_SECTION *, __int64))v48->DebugInfo->ProcessLocksList.Blink)(
+                v48,
+                1LL);
         if ( v44 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -240,7 +242,9 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::_OnViewEvent(
             (__int64)"shell\\twinui\\oobeexperiencemanager\\lib\\fullscreencxhexperiencemanagerbase.cpp",
             (const char *)(unsigned int)v45);
         }
-        v46 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v48 + 24LL))(v48, 1LL);
+        v46 = ((__int64 (__fastcall *)(_RTL_CRITICAL_SECTION *, __int64))v48->DebugInfo->ProcessLocksList.Blink)(
+                v48,
+                1LL);
         if ( v46 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -304,21 +308,24 @@ LABEL_29:
   *(_DWORD *)&v53[16] = 0;
   *(_DWORD *)&v53[20] = HIDWORD(v55);
   v11 = 0LL;
-  v12 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  v12 = (_RTL_CRITICAL_SECTION *)operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
   v13 = v12;
   v48 = v12;
   if ( v12 )
   {
-    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>>((__int64)v12);
-    v13[1] = *(_OWORD *)v53;
-    *((_QWORD *)v13 + 4) = *(_QWORD *)&v53[16];
-    *(_QWORD *)v13 = &Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>::*)(Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>,_lambda_4c2f90e277b383035484d400399d73a4_,-1,Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>::`vftable';
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>>(v12);
+    *(_OWORD *)&v13->OwningThread = *(_OWORD *)v53;
+    v13->SpinCount = *(_QWORD *)&v53[16];
+    v13->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)&Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>::*)(Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>,_lambda_4c2f90e277b383035484d400399d73a4_,-1,Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>::`vftable';
     v11 = v13;
     v48 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v48);
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((void **)&v48);
   v48 = v11;
-  v14 = (*(__int64 (__fastcall **)(__int64, void *, RTL_SRWLOCK *))(*(_QWORD *)v50 + 80LL))(v50, v11, this + 31);
+  v14 = (*(__int64 (__fastcall **)(__int64, _RTL_CRITICAL_SECTION *, RTL_SRWLOCK *))(*(_QWORD *)v50 + 80LL))(
+          v50,
+          v11,
+          this + 31);
   v6 = v14;
   if ( v14 < 0 )
   {

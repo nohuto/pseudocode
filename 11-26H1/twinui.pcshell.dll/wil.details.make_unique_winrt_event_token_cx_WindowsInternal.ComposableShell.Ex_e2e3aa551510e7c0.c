@@ -16,23 +16,26 @@ __int64 __fastcall wil::details::make_unique_winrt_event_token_cx<WindowsInterna
         __int64 a4,
         __int64 a5)
 {
-  __int64 v9; // rdi
+  struct IUnknown *v9; // rdi
   int v10; // eax
   __int128 v12; // [rsp+28h] [rbp-40h]
-  __int64 v13; // [rsp+70h] [rbp+8h] BYREF
+  struct IUnknown *v13; // [rsp+70h] [rbp+8h] BYREF
   __int64 v14; // [rsp+78h] [rbp+10h] BYREF
-  __int64 v15; // [rsp+80h] [rbp+18h]
+  struct IUnknown *v15; // [rsp+80h] [rbp+18h]
 
   v9 = 0LL;
   v13 = 0LL;
   if ( a2 )
   {
-    v10 = (**a2)(a2, &_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__, &v13);
+    v10 = (**a2)(
+            a2,
+            &_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__,
+            (__int64 *)&v13);
     __abi_ThrowIfFailed(v10);
     v9 = v13;
   }
   v15 = v9;
-  (*(void (__fastcall **)(__int64, __int64 *, __int64))a3)(v9 + *(int *)(a3 + 8), &v14, a5);
+  (*(void (__fastcall **)(char *, __int64 *, __int64))a3)((char *)v9 + *(int *)(a3 + 8), &v14, a5);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v9);
   *(_QWORD *)&v12 = *(_QWORD *)a4;
   DWORD2(v12) = *(_DWORD *)(a4 + 8) + 8;

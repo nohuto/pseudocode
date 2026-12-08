@@ -37,7 +37,7 @@ _DWORD *__fastcall KeyboardHosting::PositionAndSizeOptionsHelper::GetDefaultKeyb
   double v17; // xmm7_8
   bool v18; // cc
   __int64 v19; // r9
-  __int64 Ptr; // r8
+  PVOID Ptr; // r8
   __int64 v21; // rax
   __int64 inserted; // rcx
   _QWORD *v23; // rax
@@ -117,12 +117,12 @@ LABEL_15:
           *(_QWORD *)&v50 = v12.m128i_i64[0];
           DWORD2(v50) = (int)((double)v14 / v16);
           HIDWORD(v50) = v13;
-          Ptr = (__int64)a1->Ptr;
+          Ptr = a1->Ptr;
           v21 = *((_QWORD *)a1->Ptr + 1);
           *(_QWORD *)&mi.cbSize = v21;
           mi.rcMonitor.top = 0;
           mi.rcMonitor.right = 0;
-          inserted = Ptr;
+          inserted = (__int64)Ptr;
           while ( !*(_BYTE *)(v21 + 25) )
           {
             *(_QWORD *)&mi.cbSize = v21;
@@ -148,7 +148,7 @@ LABEL_15:
             v23 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,KeyboardHosting::ScreenSizeAndDpi>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,KeyboardHosting::ScreenSizeAndDpi>,void *>>>(
                     &v53,
                     (__int64)a1,
-                    Ptr,
+                    (__int64)Ptr,
                     v19,
                     &p_hMonitor);
             v24 = v23[1];

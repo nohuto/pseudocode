@@ -56,6 +56,6 @@ int *__fastcall GetBaseRustExports(int *a1, __int64 a2)
   {
     DbgPrintEx(0x70u, 0, "failed to loaded win32kbase_rs.sys: %08x\n", v3);
   }
-  LOGGED_NTSTATUS::LOGGED_NTSTATUS(a1, v3, 1);
+  LOGGED_NTSTATUS::LOGGED_NTSTATUS((LUID *)a1, v3, 1);
   return a1;
 }

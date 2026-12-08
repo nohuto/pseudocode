@@ -31,7 +31,7 @@ __int64 __fastcall CPublishedItemsFolder::v_GetTargetParentAndItem(
     TargetItemForIDList = GetParentAndChildIDListFromItem(
                             (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v9,
                             (__int64)a3,
-                            a4,
+                            (_EVENT_DATA_DESCRIPTOR *)a4,
                             (LPVOID *)a5);
     (*(void (__fastcall **)(void *))(*(_QWORD *)v9 + 16LL))(v9);
   }

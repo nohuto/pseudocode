@@ -36,7 +36,7 @@ __int64 __fastcall EffectPack::DeriveStreamFormatFromMixFormat(
   unsigned int v20; // edi
   int v22; // [rsp+40h] [rbp-30h] BYREF
   int v23; // [rsp+44h] [rbp-2Ch] BYREF
-  __int64 v24; // [rsp+48h] [rbp-28h] BYREF
+  struct IAudioMediaType *v24; // [rsp+48h] [rbp-28h] BYREF
   struct _GUID v25; // [rsp+50h] [rbp-20h] BYREF
   struct IAudioProcessingObject *v26; // [rsp+60h] [rbp-10h] BYREF
   struct IAudioMediaType *v27; // [rsp+68h] [rbp-8h] BYREF
@@ -60,7 +60,7 @@ LABEL_7:
     {
       wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>(
         &v25,
-        (__int64)a4);
+        a4);
       v24 = 0LL;
       v13 = (*(unsigned int (__fastcall **)(_QWORD))(**((_QWORD **)this + 161) + 56LL))(*((_QWORD *)this + 161)) == 0;
       lpVtbl = v12->lpVtbl;
@@ -68,7 +68,7 @@ LABEL_7:
       {
         IsInputFormatSupported = lpVtbl->IsInputFormatSupported;
         v24 = 0LL;
-        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, struct IAudioMediaType *, _QWORD, __int64 *))IsInputFormatSupported)(
+        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, struct IAudioMediaType *, _QWORD, struct IAudioMediaType **))IsInputFormatSupported)(
                v12,
                a4,
                *(_QWORD *)&v25.Data1,
@@ -82,12 +82,12 @@ LABEL_11:
             v16,
             (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
             (const char *)0x88890008LL);
-          wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v24);
+          wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v24);
           wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v25);
           goto LABEL_27;
         }
         v22 = 0;
-        if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v24 + 24LL))(v24, &v22) < 0 )
+        if ( ((int (__fastcall *)(struct IAudioMediaType *, int *))v24->lpVtbl->IsCompressedFormat)(v24, &v22) < 0 )
         {
           v16 = 7723LL;
           goto LABEL_11;
@@ -102,7 +102,7 @@ LABEL_11:
       {
         IsOutputFormatSupported = lpVtbl->IsOutputFormatSupported;
         v24 = 0LL;
-        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, struct IAudioMediaType *, _QWORD, __int64 *))IsOutputFormatSupported)(
+        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, struct IAudioMediaType *, _QWORD, struct IAudioMediaType **))IsOutputFormatSupported)(
                v12,
                a4,
                *(_QWORD *)&v25.Data1,
@@ -112,7 +112,7 @@ LABEL_11:
           goto LABEL_11;
         }
         v23 = 0;
-        if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v24 + 24LL))(v24, &v23) < 0 )
+        if ( ((int (__fastcall *)(struct IAudioMediaType *, int *))v24->lpVtbl->IsCompressedFormat)(v24, &v23) < 0 )
         {
           v16 = 7733LL;
           goto LABEL_11;
@@ -134,17 +134,17 @@ LABEL_11:
           7739LL,
           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
           (const char *)(unsigned int)v19);
-        wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v24);
+        wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v24);
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v25);
         v10 = v20;
         goto LABEL_27;
       }
-      wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v24);
+      wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v24);
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v25);
     }
     else
     {
-      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v27, (__int64)a4);
+      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v27, a4);
       v18 = v27;
     }
     v27 = 0LL;

@@ -55,7 +55,7 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, void *a2, unsigned int
   HANDLE v17; // r15
   unsigned __int16 v18; // cx
   size_t v19; // rax
-  int v20; // esi
+  NTSTATUS v20; // esi
   char *v21; // rsi
   unsigned int v22; // eax
   __int64 v23; // rcx
@@ -63,7 +63,7 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, void *a2, unsigned int
   int v25; // eax
   char v26; // al
   char v27; // r8
-  int v28; // ecx
+  unsigned int Data1; // ecx
   unsigned int v29; // ecx
   _QWORD *v30; // rsi
   _QWORD *v31; // rax
@@ -73,7 +73,7 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, void *a2, unsigned int
   char v35; // al
   char v36; // dl
   __int64 v37; // rcx
-  char *v38; // r8
+  GUID *v38; // r8
   char *v39; // rcx
   size_t v40; // rax
   int v41; // r13d
@@ -92,8 +92,8 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, void *a2, unsigned int
   __int64 v54; // rdx
   __int64 v55; // rcx
   int RegDwordValue; // eax
-  _OWORD *v57; // r13
-  _OWORD *v58; // r13
+  GUID *v57; // r13
+  GUID *v58; // r13
   PLARGE_INTEGER AllocationSize; // [rsp+20h] [rbp-E0h]
   ULONG ResultLength; // [rsp+60h] [rbp-A0h] BYREF
   ULONG Length; // [rsp+68h] [rbp-98h]
@@ -101,8 +101,8 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, void *a2, unsigned int
   BOOL v63; // [rsp+78h] [rbp-88h]
   int v64; // [rsp+7Ch] [rbp-84h]
   void *Src; // [rsp+80h] [rbp-80h] BYREF
-  _OWORD *v66; // [rsp+88h] [rbp-78h]
-  char *v67; // [rsp+90h] [rbp-70h]
+  GUID *v66; // [rsp+88h] [rbp-78h]
+  GUID *v67; // [rsp+90h] [rbp-70h]
   HANDLE FileHandle; // [rsp+98h] [rbp-68h] BYREF
   __int128 v69; // [rsp+A0h] [rbp-60h] BYREF
   _IO_STATUS_BLOCK v70; // [rsp+B0h] [rbp-50h] BYREF
@@ -254,7 +254,7 @@ LABEL_10:
               v19 = wcslen(v12);
               if ( v19 > 0x7FFE )
               {
-                v20 = -1073741562;
+                v20 = STATUS_NAME_TOO_LONG;
                 goto LABEL_29;
               }
               LOWORD(v71[0]) = 2 * v19;
@@ -326,7 +326,7 @@ LABEL_29:
                     {
                       v24 = (__int64)&v21[(unsigned int)v23 + 32];
                       v25 = *(_DWORD *)(a1 + 308) & 0x4101000 | 0x10001;
-                      v67 = (char *)v24;
+                      v67 = (GUID *)v24;
                       *(_DWORD *)(v24 + 32) = v25;
                       *(_DWORD *)(v24 + 36) = 1;
                       *(_DWORD *)v24 = *(_DWORD *)(a1 + 192);
@@ -349,15 +349,15 @@ LABEL_29:
                     while ( (unsigned int)v23 < (unsigned int)v4 );
                     LODWORD(v11) = (_DWORD)KeyHandle;
                   }
-                  if ( *((_DWORD *)v67 + 11) == 4 )
+                  if ( *(_DWORD *)&v67[2].Data4[4] == 4 )
                   {
-                    v28 = *((_DWORD *)v67 + 66);
+                    Data1 = *(_DWORD *)v67[16].Data4;
                   }
                   else
                   {
-                    v28 = *((_DWORD *)v67 + 68);
+                    Data1 = v67[17].Data1;
                   }
-                  *(_DWORD *)(a1 + 16) = v28;
+                  *(_DWORD *)(a1 + 16) = Data1;
                   memmove(Heap + 72, v21, v4);
                 }
                 else
@@ -411,22 +411,22 @@ LABEL_29:
                   v37 = *((unsigned int *)Heap + 12);
                   if ( (unsigned int)(v37 + 80) <= *(_DWORD *)Heap )
                   {
-                    v38 = &Heap[v37];
+                    v38 = (GUID *)&Heap[v37];
                     v76[0] = 4980812LL;
-                    *((_DWORD *)v38 + 1) = 5242960;
-                    *(_DWORD *)v38 = -1073610750;
-                    *((_DWORD *)v38 + 2) = DWORD2(v82);
-                    *((_DWORD *)v38 + 3) = v82;
-                    v67 = &Heap[v37];
+                    *(_DWORD *)&v38->Data2 = 5242960;
+                    v38->Data1 = -1073610750;
+                    *(_DWORD *)v38->Data4 = DWORD2(v82);
+                    *(_DWORD *)&v38->Data4[4] = v82;
+                    v67 = (GUID *)&Heap[v37];
                     v77[1] = 0;
-                    *((_DWORD *)v38 + 6) = (__int64)v87 / v95;
+                    *(_DWORD *)v38[1].Data4 = (__int64)v87 / v95;
                     v39 = &Heap[v37 + 36];
-                    *((_DWORD *)v38 + 7) = *((_QWORD *)&v87 + 1) / (__int64)v95;
-                    *((_QWORD *)v38 + 2) = *(_QWORD *)(a1 + 8);
-                    *((_DWORD *)v38 + 8) = 0;
+                    *(_DWORD *)&v38[1].Data4[4] = *((_QWORD *)&v87 + 1) / (__int64)v95;
+                    *(_QWORD *)&v38[1].Data1 = *(_QWORD *)(a1 + 8);
+                    v38[2].Data1 = 0;
                     *(_DWORD *)v39 = 0;
                     Src = v39;
-                    v66 = v38 + 64;
+                    v66 = v38 + 4;
                     memset_thunk_772440563353939046(v96, 0, 0x4CuLL);
                     memset_thunk_772440563353939046(v97, 0, 0x4CuLL);
                     ResultLength = 38;
@@ -503,14 +503,14 @@ LABEL_29:
                         RegDwordValue = EtwpGetRegDwordValue(v55, v54, Src);
                         if ( !RegDwordValue || RegDwordValue == -1073741772 )
                         {
-                          v57 = v67 + 48;
-                          *((_QWORD *)v67 + 5) = 0LL;
-                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v76, (__int64)v57) )
+                          v57 = v67 + 3;
+                          *(_QWORD *)v67[2].Data4 = 0LL;
+                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v76, v57) )
                           {
                             *v57 = NullGuid;
                           }
                           v58 = v66;
-                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v77, (__int64)v66) )
+                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v77, v66) )
                           {
                             *v58 = NullGuid;
                           }
@@ -628,7 +628,7 @@ LABEL_56:
                     return v20;
                   }
                 }
-                v20 = -1073741811;
+                v20 = STATUS_INVALID_PARAMETER;
               }
             }
 LABEL_54:

@@ -19,7 +19,7 @@
 
 BOOLEAN __fastcall IopDeviceInterfaceFilterCallback(__int64 a1, const WCHAR *a2, int a3, __int64 a4)
 {
-  char v4; // bl
+  BOOLEAN v4; // bl
   struct _SECURITY_SUBJECT_CONTEXT *v8; // rsi
   __int64 v9; // rbx
   struct _KTHREAD *CurrentThread; // rax

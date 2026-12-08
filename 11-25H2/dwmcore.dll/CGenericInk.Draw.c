@@ -49,7 +49,7 @@ __int64 __fastcall CGenericInk::Draw(
   int v27; // [rsp+34h] [rbp-A5h] BYREF
   struct IDCompositionDirectInkWetStrokePartner *v28; // [rsp+38h] [rbp-A1h] BYREF
   struct D2D_RECT_F v29; // [rsp+40h] [rbp-99h] BYREF
-  __int128 v30; // [rsp+50h] [rbp-89h] BYREF
+  _EVENT_DATA_DESCRIPTOR v30; // [rsp+50h] [rbp-89h] BYREF
   _OWORD v31[2]; // [rsp+60h] [rbp-79h] BYREF
   _BYTE v32[64]; // [rsp+80h] [rbp-59h] BYREF
   int v33; // [rsp+C0h] [rbp-19h]
@@ -130,22 +130,22 @@ LABEL_6:
     v30 = 0LL;
     CMatrixStack::Top((CMatrixStack *)(a2 + 36), (struct CMILMatrix *)v32);
     CMILMatrix::Transform2DBoundsHelper<0>((__int64)v32, &v29, &v34.left);
-    CDrawingContext::GetClipBoundsWorld((__int64)a2, (float *)&v30);
-    if ( *(float *)&v30 > v34.left )
+    CDrawingContext::GetClipBoundsWorld((__int64)a2, &v30);
+    if ( *(float *)&v30.Ptr > v34.left )
     {
-      LODWORD(v34.left) = v30;
+      v34.left = *(FLOAT *)&v30.Ptr;
     }
-    if ( *((float *)&v30 + 1) > v34.top )
+    if ( *((float *)&v30.Ptr + 1) > v34.top )
     {
-      v34.top = *((FLOAT *)&v30 + 1);
+      v34.top = *((FLOAT *)&v30.Ptr + 1);
     }
-    if ( v34.right > *((float *)&v30 + 2) )
+    if ( v34.right > *(float *)&v30.Size )
     {
-      v34.right = *((FLOAT *)&v30 + 2);
+      LODWORD(v34.right) = v30.Size;
     }
-    if ( v34.bottom > *((float *)&v30 + 3) )
+    if ( v34.bottom > *(float *)&v30.Reserved )
     {
-      v34.bottom = *((FLOAT *)&v30 + 3);
+      LODWORD(v34.bottom) = v30.Reserved;
     }
     if ( IsEmpty(&v34) )
     {
@@ -173,8 +173,8 @@ LABEL_6:
   }
   dword_18044CC34 |= 1u;
   LOBYTE(v8) = !v10;
-  v18 = ((__int64 (__fastcall *)(char *, struct IDCompositionDirectInkWetStrokePartner *, __int64))a2[2][8])(
-          (char *)a2 + 16,
+  v18 = ((__int64 (__fastcall *)(struct CD2DResourceManager ***, struct IDCompositionDirectInkWetStrokePartner *, __int64))a2[2][8])(
+          a2 + 2,
           v11,
           v8);
   v9 = v18;

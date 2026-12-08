@@ -13,19 +13,19 @@
  *     RtlReleaseSRWLockExclusive
  */
 
-__int64 __fastcall LdrpPinModule(__int64 a1)
+__int64 __fastcall LdrpPinModule(PLDR_DATA_TABLE_ENTRY a1)
 {
   unsigned int v2; // edi
-  __int64 v3; // rcx
+  _LDR_DDAG_NODE *DdagNode; // rcx
 
   v2 = 0;
   RtlAcquireSRWLockExclusive(&LdrpModuleDatatableLock);
-  v3 = *(_QWORD *)(a1 + 152);
-  if ( *(_DWORD *)(v3 + 24) != -1 && (*(_BYTE *)(*(_QWORD *)v3 - 56LL) & 0x20) == 0 )
+  DdagNode = a1->DdagNode;
+  if ( DdagNode->LoadCount != -1 && ((__int64)DdagNode->Modules.Flink[-4].Blink & 0x20) == 0 )
   {
-    if ( *(_DWORD *)(v3 + 24) )
+    if ( DdagNode->LoadCount )
     {
-      LdrpPinNodeRecurse((__int64 *)v3);
+      LdrpPinNodeRecurse((__int64 *)DdagNode);
     }
     else
     {

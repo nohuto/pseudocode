@@ -200,10 +200,10 @@ LABEL_22:
   if ( v26 == v25 )
   {
     v67 = v24;
-    v27 = (char *)NtfsMapCompressionContext(a8, (__int64)a2);
+    v27 = (char *)NtfsMapCompressionContext(a8, a2);
     if ( !*(_QWORD *)(a8 + 32) || *(_DWORD *)(a8 + 40) < v24 )
     {
-      NtfsAllocateCompressionBuffer(a1, a3, (__int64)a2, a8, &v67, 0);
+      NtfsAllocateCompressionBuffer(a1, a3, a2, a8, &v67, 0);
       if ( v67 >= v24 )
       {
         if ( !v77 )
@@ -380,7 +380,7 @@ LABEL_71:
         }
         if ( *(_QWORD *)(a8 + 48) && !v75 )
         {
-          NtfsDeallocateCompressionBuffer(a1, (__int64)a2, a8, 1);
+          NtfsDeallocateCompressionBuffer(a1, a2, a8, 1);
           v25 = *(_DWORD *)(a8 + 64);
         }
       }
@@ -498,7 +498,7 @@ LABEL_71:
         {
           if ( !*a7 || (*(_DWORD *)(v48 + 4) & 0x10) != 0 )
           {
-            NtfsFillIrpBuffer(a1, (__int64)a2, v49, v25, 0);
+            NtfsFillIrpBuffer(a1, a2, v49, v25, 0);
             if ( (a2->Flags & 2) != 0
               && (*(_BYTE *)(a3 + 4) & 0x20) != 0
               && (*(_WORD *)(a3 + 460) & 0x80FF) == 0x8000
@@ -555,7 +555,7 @@ LABEL_126:
   {
 LABEL_125:
     *(_BYTE *)(a8 + 110) = 1;
-    NtfsDeallocateCompressionBuffer(a1, (__int64)a2, a8, 1);
+    NtfsDeallocateCompressionBuffer(a1, a2, a8, 1);
     return 0xFFFFFFFFLL;
   }
 }

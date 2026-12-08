@@ -11,46 +11,46 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall SessionIdStore::RetrieveInstallResult(__int64 a1, int a2, const WCHAR *a3, _DWORD *a4)
+__int64 __fastcall SessionIdStore::RetrieveInstallResult(__int64 a1, int a2, const WCHAR *a3, _DWORD *a4, __int64 a5)
 {
-  wchar_t **v7; // rdx
-  const WCHAR *v8; // rdx
+  wchar_t **v8; // rdx
+  const WCHAR *v9; // rdx
   unsigned __int32 ValueW; // eax
-  unsigned int v11; // [rsp+20h] [rbp-19h]
-  void *v12[4]; // [rsp+40h] [rbp+7h] BYREF
+  unsigned int v12; // [rsp+20h] [rbp-19h]
+  void *v13[4]; // [rsp+40h] [rbp+7h] BYREF
   int pvData; // [rsp+60h] [rbp+27h] BYREF
   DWORD pcbData; // [rsp+64h] [rbp+2Bh] BYREF
   LPCWSTR lpSubKey[4]; // [rsp+68h] [rbp+2Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+5Fh]
 
-  v7 = &off_180313870;
+  v8 = &off_180313870;
   do
   {
-    if ( *((_DWORD *)v7 + 2) == a2 )
+    if ( *((_DWORD *)v8 + 2) == a2 )
     {
       break;
     }
-    v7 += 2;
+    v8 += 2;
   }
-  while ( v7 != &off_180313920 );
-  std::wstring::wstring(v12, *v7);
+  while ( v8 != &off_180313920 );
+  std::wstring::wstring(v13, *v8);
   std::operator+<unsigned short>(
     (__int64)lpSubKey,
     (char *)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\LanguageComponentsInstaller\\InstallResults\\",
-    v12);
-  std::wstring::_Tidy_deallocate(v12);
+    v13);
+  std::wstring::_Tidy_deallocate(v13);
   pvData = 0;
   pcbData = 4;
   if ( *((_QWORD *)a3 + 3) > 7uLL )
   {
     a3 = *(const WCHAR **)a3;
   }
-  v8 = (const WCHAR *)lpSubKey;
+  v9 = (const WCHAR *)lpSubKey;
   if ( lpSubKey[3] > (LPCWSTR)7 )
   {
-    v8 = lpSubKey[0];
+    v9 = lpSubKey[0];
   }
-  ValueW = RegGetValueW(HKEY_LOCAL_MACHINE, v8, a3, 0x10u, 0LL, &pvData, &pcbData);
+  ValueW = RegGetValueW(HKEY_LOCAL_MACHINE, v9, a3, 0x10u, 0LL, &pvData, &pcbData);
   if ( ValueW - 2 <= 1 )
   {
     std::wstring::_Tidy_deallocate((void **)lpSubKey);
@@ -65,7 +65,7 @@ __int64 __fastcall SessionIdStore::RetrieveInstallResult(__int64 a1, int a2, con
         39LL,
         (__int64)"OneCore\\Internal\\Shell\\inc\\SessionIdStore.h",
         (const char *)ValueW,
-        v11);
+        v12);
     }
     *a4 = pvData;
     std::wstring::_Tidy_deallocate((void **)lpSubKey);

@@ -31,7 +31,7 @@ __int64 __fastcall SearchAppExperienceManager::RuntimeClassInitialize(
   __int64 (__fastcall ***v17)(struct TwinUI::Cortana::ISearchAppExperienceManagerNotification *, GUID *, char *); // [rsp+50h] [rbp+8h] BYREF
   struct IServiceProvider *v18; // [rsp+60h] [rbp+18h] BYREF
 
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 51, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 51, (__int64)a2);
   v6 = **a3;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 61);
   ShellExperienceView = v6(

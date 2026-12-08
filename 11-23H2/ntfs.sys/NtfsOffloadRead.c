@@ -29,7 +29,7 @@
 __int64 __fastcall NtfsOffloadRead(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rsi
-  __int64 v5; // r10
+  _FILE_OBJECT *v5; // r10
   int v6; // edi
   __int64 v7; // r14
   __int64 v8; // r8
@@ -108,7 +108,7 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, _IRP *a2)
   __int64 v82; // [rsp+E0h] [rbp-48h]
   ULONG *v83; // [rsp+E8h] [rbp-40h]
   _LIST_ENTRY *Context; // [rsp+130h] [rbp+8h]
-  PIRP Irp; // [rsp+138h] [rbp+10h]
+  _IRP *Irp; // [rsp+138h] [rbp+10h]
   char v86; // [rsp+140h] [rbp+18h] BYREF
   BOOLEAN v87; // [rsp+148h] [rbp+20h]
 
@@ -130,7 +130,7 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   a2->IoStatus.Information = 0LL;
   FileObject = CurrentStackLocation->FileObject;
-  v67 = NtfsDecodeFileObjectForRead((__int64)FileObject);
+  v67 = NtfsDecodeFileObjectForRead(FileObject);
   if ( !v67 )
   {
     v60 = -1073741811;
@@ -588,7 +588,12 @@ LABEL_213:
         }
         ExReleaseResourceLite(v44);
       }
-      v64 = FsRtlCheckOplock((POPLOCK)(v9 + 88), Irp, v20, NtfsOplockComplete, NtfsPrePostIrp);
+      v64 = FsRtlCheckOplock(
+              (POPLOCK)(v9 + 88),
+              Irp,
+              v20,
+              (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+              (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
       if ( v64 )
       {
         Irp = 0LL;
@@ -877,7 +882,7 @@ LABEL_73:
                   --v53;
                 }
                 while ( v53 );
-                NtfsUpdateFileTimestampsForAccess((__int64)FileObject, (__int64)v77, v73);
+                NtfsUpdateFileTimestampsForAccess(FileObject, (__int64)v77, v73);
               }
               else if ( v40 == -1073740701 || v40 == -1073741637 )
               {

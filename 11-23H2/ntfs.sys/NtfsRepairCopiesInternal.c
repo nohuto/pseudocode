@@ -60,8 +60,8 @@ __int64 __fastcall NtfsRepairCopiesInternal(
   __int64 v34; // r8
   char v35; // cl
   __int64 v36; // rdx
-  unsigned __int64 v37; // rax
-  int v38; // eax
+  _MDL *v37; // rax
+  ULONG v38; // eax
   __int64 v39; // rax
   __int64 v40; // rcx
   __int64 v41; // rdx
@@ -83,7 +83,7 @@ __int64 __fastcall NtfsRepairCopiesInternal(
   __int64 v58; // [rsp+90h] [rbp-C8h]
   __int64 v59; // [rsp+98h] [rbp-C0h]
   const signed __int32 *v60; // [rsp+A0h] [rbp-B8h]
-  __int64 v61; // [rsp+A8h] [rbp-B0h]
+  _MDL *v61; // [rsp+A8h] [rbp-B0h]
   __int64 v62; // [rsp+B0h] [rbp-A8h]
   __int64 v63; // [rsp+B8h] [rbp-A0h]
   __int64 v64[19]; // [rsp+C0h] [rbp-98h] BYREF
@@ -165,7 +165,12 @@ __int64 __fastcall NtfsRepairCopiesInternal(
     goto LABEL_144;
   }
   v19 = (__int64)Context;
-  v67 = FsRtlCheckOplock((POPLOCK)(a4 + 88), Irp, Context, NtfsOplockComplete, NtfsWriteOplockPrePostIrp);
+  v67 = FsRtlCheckOplock(
+          (POPLOCK)(a4 + 88),
+          Irp,
+          Context,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+          (POPLOCK_FS_PREPOST_IRP)NtfsWriteOplockPrePostIrp);
   if ( v67 )
   {
     Irp = 0LL;
@@ -414,10 +419,10 @@ LABEL_105:
     v35 = *v54;
     v36 = (unsigned int)v30 & *(_DWORD *)(v58 + 480);
     v60 = (const signed __int32 *)(v36 + (v34 << *v54));
-    v37 = (*(_QWORD *)v53 << v35) - v36;
-    if ( v37 > v29 )
+    v37 = (_MDL *)((*(_QWORD *)v53 << v35) - v36);
+    if ( (unsigned __int64)v37 > v29 )
     {
-      v37 = v29;
+      v37 = (_MDL *)v29;
     }
     v61 = v37;
     *(_DWORD *)&a7->Type = 28;
@@ -433,7 +438,7 @@ LABEL_105:
     memmove(&a7->ThreadListEntry.Blink, (const void *)(a6 + 28), 4LL * *(unsigned int *)(a6 + 24));
     v39 = *(&a7->Flags + 1);
     *(_QWORD *)((char *)&a7->Type + v39) = v60;
-    *(PMDL *)((char *)&a7->MdlAddress + v39) = (PMDL)v61;
+    *(PMDL *)((char *)&a7->MdlAddress + v39) = v61;
     if ( v19 )
     {
       v40 = v19 + 16;
@@ -458,7 +463,7 @@ LABEL_117:
     CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
     CurrentStackLocation[-1].MajorFunction = 14;
     v43 = Irp->Tail.Overlay.CurrentStackLocation;
-    v43[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v43[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v43[-1].Context = Object;
     v43[-1].Control = 0;
     v43[-1].Control = 64;
@@ -530,7 +535,7 @@ LABEL_139:
       goto LABEL_144;
     }
     LOBYTE(Status) = *v54;
-    v32 += v61 >> *v54;
+    v32 += (__int64)v61 >> *v54;
     v59 = v32;
     v29 -= (unsigned int)v61;
     v51 = v29;

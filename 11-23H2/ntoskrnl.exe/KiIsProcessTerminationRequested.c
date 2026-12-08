@@ -7,13 +7,13 @@
  *     __security_check_cookie
  */
 
-char __fastcall KiIsProcessTerminationRequested(__int64 a1, _DWORD *a2)
+char __fastcall KiIsProcessTerminationRequested(struct _KTHREAD *a1, _DWORD *a2)
 {
   int v2; // eax
   unsigned int v3; // eax
   _DWORD v5[5]; // [rsp+0h] [rbp-2Ch]
 
-  v2 = *(_DWORD *)(a1 + 120);
+  v2 = *(&a1->MiscFlags + 1);
   v5[1] = -1073741523;
   v5[2] = -1073739996;
   v5[3] = -1073739995;

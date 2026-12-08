@@ -43,7 +43,7 @@ unsigned __int64 __fastcall MiGetPrivatePageCount(__int64 a1)
       v2 = v6;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

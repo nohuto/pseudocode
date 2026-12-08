@@ -16,13 +16,13 @@ void __fastcall TouchGestureProcessor::~TouchGestureProcessor(TouchGestureProces
 {
   __int64 *v3; // rdi
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v4; // rsi
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = (__int64 *)((char *)this + 24);
   if ( *((_QWORD *)this + 3) )
   {
     winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-      (__int64 *)this + 3,
+      (struct IUnknown *)this + 3,
       0LL);
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v3 + 104LL))(*v3, *((_QWORD *)this + 6));
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v3 + 120LL))(*v3, *((_QWORD *)this + 7));
@@ -33,7 +33,7 @@ void __fastcall TouchGestureProcessor::~TouchGestureProcessor(TouchGestureProces
       *((_QWORD *)this + 9));
     (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)v4 + 256LL))(*(_QWORD *)v4, *((_QWORD *)this + 10));
     (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)v4 + 272LL))(*(_QWORD *)v4, *((_QWORD *)this + 11));
-    v5 = 0LL;
+    v5.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v3, &v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   }

@@ -13,19 +13,19 @@ __int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_463a6bcddb8
         __int64 a1,
         __int64 *a2)
 {
-  _QWORD *v3; // rax
-  _QWORD *v4; // rbx
+  _EVENT_DATA_DESCRIPTOR *v3; // rax
+  _EVENT_DATA_DESCRIPTOR *v4; // rbx
   DWORD CurrentThreadId; // eax
   unsigned int v6; // ebx
-  _QWORD *v8; // [rsp+50h] [rbp+18h] BYREF
+  _EVENT_DATA_DESCRIPTOR *v8; // [rsp+50h] [rbp+18h] BYREF
 
-  v3 = operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
+  v3 = (_EVENT_DATA_DESCRIPTOR *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
   v4 = v3;
   if ( v3 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>((__int64)v3);
-    lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_(v4 + 2, a2);
-    *v4 = off_1807ECCF0;
+    lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_(v4 + 1, a2);
+    v4->Ptr = (ULONGLONG)off_1807ECCF0;
   }
   else
   {

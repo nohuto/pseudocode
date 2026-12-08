@@ -49,7 +49,7 @@ __int64 __fastcall NtfsCommonQueryInformation(__int64 a1, _IRP *a2)
 {
   char v3; // r10
   unsigned __int64 Options; // r15
-  _QWORD *p_Type; // r14
+  _IRP *MasterIrp; // r14
   _FILE_OBJECT *FileObject; // r12
   __int64 FsContext; // rdi
   __int64 v8; // r9
@@ -135,7 +135,7 @@ __int64 __fastcall NtfsCommonQueryInformation(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   LODWORD(v78) = CurrentStackLocation->Parameters.Read.Length;
   Options = (int)CurrentStackLocation->Parameters.Create.Options;
-  p_Type = &a2->AssociatedIrp.MasterIrp->Type;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   FileObject = CurrentStackLocation->FileObject;
   FsContext = (__int64)FileObject->FsContext;
   v73 = FsContext;
@@ -398,7 +398,7 @@ LABEL_71:
     {
       goto LABEL_102;
     }
-    Status = TxfSetupTransactionContextFromCcb(a1, (__int64)FileObject, 0, 0, 0LL);
+    Status = TxfSetupTransactionContextFromCcb(a1, FileObject, 0, 0, 0LL);
     if ( Status )
     {
       v32 = Status;
@@ -469,7 +469,7 @@ LABEL_115:
       case 9:
         v51 = FsContext2;
         v50 = (__int64)&v78;
-        v49 = p_Type;
+        v49 = MasterIrp;
         break;
       case 0x36:
         LODWORD(v78) = v78 - 12;
@@ -477,7 +477,7 @@ LABEL_115:
         {
           NtfsUpdateScbFromAttribute(a1, FsContext, 0LL);
         }
-        NtfsFillStandardLinkInfo(a1, (__int64)FileObject, (__int64)p_Type, FsContext, FsContext2);
+        NtfsFillStandardLinkInfo(a1, (__int64)FileObject, (__int64)MasterIrp, FsContext, FsContext2);
 LABEL_170:
         v40 = a2;
 LABEL_171:
@@ -561,62 +561,68 @@ LABEL_208:
       case 0x30:
         v51 = FsContext2;
         v50 = (__int64)&v78;
-        v49 = p_Type;
+        v49 = MasterIrp;
         v42 = 1;
         goto LABEL_168;
       case 0x12:
         LODWORD(v78) = v78 - 12;
-        NtfsQueryBasicInfo((__int64)FileObject, FsContext, (__int64)p_Type, &v78, FsContext2);
+        NtfsQueryBasicInfo((__int64)FileObject, FsContext, (__int64)MasterIrp, &v78, FsContext2);
         NtfsQueryStandardInfo(
           (_LIST_ENTRY *)a1,
           (__int64)FileObject,
           FsContext,
-          (__int64)(p_Type + 5),
+          (__int64)&MasterIrp->ThreadListEntry.Blink,
           &v78,
           FsContext2);
-        p_Type[8] = 0LL;
+        *(_QWORD *)&MasterIrp->RequestorMode = 0LL;
         LODWORD(v78) = v78 - 8;
-        p_Type[8] = *(_QWORD *)(*(_QWORD *)(FsContext + 176) + 8LL);
-        NtfsQueryEaInfo((_LIST_ENTRY *)a1, FsContext, (_DWORD *)p_Type + 18, &v78);
-        p_Type[10] = 0LL;
+        *(_QWORD *)&MasterIrp->RequestorMode = *(_QWORD *)(*(_QWORD *)(FsContext + 176) + 8LL);
+        NtfsQueryEaInfo((_LIST_ENTRY *)a1, FsContext, &MasterIrp->UserIosb, &v78);
+        MasterIrp->UserEvent = 0LL;
         LODWORD(v78) = v78 - 8;
-        p_Type[10] = FileObject->CurrentByteOffset.QuadPart;
+        MasterIrp->UserEvent = (PKEVENT)FileObject->CurrentByteOffset.QuadPart;
         v51 = FsContext2;
         v50 = (__int64)&v78;
-        v49 = p_Type + 12;
+        v49 = &MasterIrp->Overlay.AllocationSize + 1;
         break;
       default:
         switch ( (int)Options )
         {
           case 4:
-            NtfsQueryBasicInfo((__int64)FileObject, FsContext, (__int64)p_Type, &v78, FsContext2);
+            NtfsQueryBasicInfo((__int64)FileObject, FsContext, (__int64)MasterIrp, &v78, FsContext2);
             goto LABEL_170;
           case 5:
-            NtfsQueryStandardInfo((_LIST_ENTRY *)a1, (__int64)FileObject, FsContext, (__int64)p_Type, &v78, FsContext2);
+            NtfsQueryStandardInfo(
+              (_LIST_ENTRY *)a1,
+              (__int64)FileObject,
+              FsContext,
+              (__int64)MasterIrp,
+              &v78,
+              FsContext2);
             goto LABEL_170;
           case 6:
-            *p_Type = 0LL;
+            *(_QWORD *)&MasterIrp->Type = 0LL;
             LODWORD(v78) = v78 - 8;
-            *p_Type = *(_QWORD *)(*(_QWORD *)(FsContext + 176) + 8LL);
+            *(_QWORD *)&MasterIrp->Type = *(_QWORD *)(*(_QWORD *)(FsContext + 176) + 8LL);
             goto LABEL_170;
           case 7:
-            NtfsQueryEaInfo((_LIST_ENTRY *)a1, FsContext, p_Type, &v78);
+            NtfsQueryEaInfo((_LIST_ENTRY *)a1, FsContext, MasterIrp, &v78);
             goto LABEL_170;
           case 14:
-            *p_Type = 0LL;
+            *(_QWORD *)&MasterIrp->Type = 0LL;
             LODWORD(v78) = v78 - 8;
-            *p_Type = FileObject->CurrentByteOffset.QuadPart;
+            *(_QWORD *)&MasterIrp->Type = FileObject->CurrentByteOffset.QuadPart;
             goto LABEL_170;
           case 21:
             AlternateNameInfo = NtfsQueryAlternateNameInfo(
                                   (_LIST_ENTRY *)a1,
                                   FsContext,
                                   FsContext2,
-                                  (__int64)p_Type,
+                                  (__int64)MasterIrp,
                                   (unsigned int *)&v78);
             goto LABEL_169;
           case 22:
-            AlternateNameInfo = NtfsQueryStreamsInfo((_LIST_ENTRY *)a1, v10, (__int64)p_Type, (unsigned int *)&v78);
+            AlternateNameInfo = NtfsQueryStreamsInfo((_LIST_ENTRY *)a1, v10, (__int64)MasterIrp, (unsigned int *)&v78);
             goto LABEL_169;
           case 28:
             AlternateNameInfo = NtfsQueryCompressedFileSize(
@@ -624,7 +630,7 @@ LABEL_208:
                                   (__int64)FileObject,
                                   FsContext2,
                                   FsContext,
-                                  (__int64)p_Type,
+                                  (__int64)MasterIrp,
                                   &v78);
             goto LABEL_169;
           case 34:
@@ -633,16 +639,16 @@ LABEL_208:
               NtfsUpdateScbFromAttribute(a1, FsContext, 0LL);
             }
             LODWORD(v78) = v78 - 56;
-            NtfsFillNetworkOpenInfo(a1, 0LL, (__int64)FileObject, (__int64)p_Type, FsContext, FsContext2);
+            NtfsFillNetworkOpenInfo(a1, 0LL, (__int64)FileObject, (__int64)MasterIrp, FsContext, FsContext2);
             goto LABEL_170;
           case 35:
-            NtfsQueryAttributeTagInfo(a1, (__int64)FileObject, FsContext, FsContext2, (__int64)p_Type, &v78);
+            NtfsQueryAttributeTagInfo(a1, (__int64)FileObject, FsContext, FsContext2, (__int64)MasterIrp, &v78);
             goto LABEL_170;
           case 44:
             if ( v79 == 2 )
             {
               v40 = a2;
-              Status = NtfsGetSfioReservation(a1, a2, FileObject, v30, (__int64)p_Type, &v78);
+              Status = NtfsGetSfioReservation(a1, a2, FileObject, v30, (__int64)MasterIrp, &v78);
               goto LABEL_171;
             }
             if ( !NtfsStatusDebugFlags )
@@ -654,18 +660,18 @@ LABEL_208:
             break;
           case 46:
             v40 = a2;
-            Status = NtfsQueryLinksInfo(a1, (__int64)a2, v10, (unsigned int *)&v78, FsContext2);
+            Status = NtfsQueryLinksInfo(a1, a2, v10, (unsigned int *)&v78, FsContext2);
             goto LABEL_171;
           case 59:
-            NtfsQueryIdInfo(FsContext, (__int64)p_Type, &v78);
+            NtfsQueryIdInfo(FsContext, (__int64)MasterIrp, &v78);
             goto LABEL_170;
           case 67:
-            AlternateNameInfo = NtfsQueryDesiredStorageClassInfo(0x1C0000000LL, v10, p_Type, &v78);
+            AlternateNameInfo = NtfsQueryDesiredStorageClassInfo(0x1C0000000LL, v10, MasterIrp, &v78);
             goto LABEL_169;
           case 68:
             SeCaptureSubjectContext(&SubjectContext);
             v63 = 1;
-            NtfsQueryStatInfo(a1, &SubjectContext, (__int64)FileObject, FsContext, p_Type, &v78, FsContext2, 1);
+            NtfsQueryStatInfo(a1, &SubjectContext, (__int64)FileObject, FsContext, MasterIrp, &v78, FsContext2, 1);
             goto LABEL_170;
           case 70:
             SeCaptureSubjectContext(&SubjectContext);
@@ -675,19 +681,19 @@ LABEL_208:
                                   &SubjectContext,
                                   (__int64)FileObject,
                                   FsContext,
-                                  p_Type,
+                                  MasterIrp,
                                   &v78,
                                   FsContext2);
             goto LABEL_169;
           case 71:
             v40 = a2;
-            Status = NtfsQueryCaseSensitiveInfo(a1, (__int64)a2, FsContext, 0LL, FsContext2, p_Type, &v78);
+            Status = NtfsQueryCaseSensitiveInfo(a1, (__int64)a2, FsContext, 0LL, FsContext2, MasterIrp, &v78);
             goto LABEL_171;
           case 74:
-            AlternateNameInfo = NtfsQueryStorageReserveIdInfo(0x1C0000000LL, v10, (__int64)p_Type, &v78);
+            AlternateNameInfo = NtfsQueryStorageReserveIdInfo(0x1C0000000LL, v10, (__int64)MasterIrp, &v78);
             goto LABEL_169;
           case 76:
-            AlternateNameInfo = NtfsQueryKnownFolderInfo(0x1C0000000LL, FsContext, p_Type, &v78);
+            AlternateNameInfo = NtfsQueryKnownFolderInfo(0x1C0000000LL, FsContext, MasterIrp, &v78);
             goto LABEL_169;
           default:
             if ( !NtfsStatusDebugFlags )

@@ -53,6 +53,6 @@ void __fastcall CcPerfLogFlushCache(__int64 a1, __int64 a2, __int64 *a3, int a4,
     v20 = 0;
     v18 = v13;
     v19 = 40;
-    EtwTraceKernelEvent((unsigned int)&v18, 1, -2147352576, 5641, 5249282);
+    EtwTraceKernelEvent((char *)&v18, 1u, 0x80020000, 5641, 5249282);
   }
 }

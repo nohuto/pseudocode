@@ -12,7 +12,7 @@
 struct IUnknown *__fastcall winrt::Windows::Internal::StateRepository::TileViewQueryFilter::TileViewQueryFilter(
         struct IUnknown *this)
 {
-  __int64 (__fastcall *v3)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
 
   _InterlockedIncrement64(&qword_18095E288);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::StateRepository::TileViewQueryFilter,winrt::Windows::Foundation::IActivationFactory> )

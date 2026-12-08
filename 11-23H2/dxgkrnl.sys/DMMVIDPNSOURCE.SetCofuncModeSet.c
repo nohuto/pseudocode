@@ -16,7 +16,7 @@ __int64 __fastcall DMMVIDPNSOURCE::SetCofuncModeSet(
   __int64 *v4; // rbp
   __int64 *v5; // rsi
   __int64 v6; // rdx
-  __int64 v8; // r11
+  struct DMMVIDPNSOURCEMODESET *v8; // r11
   __int64 v9; // rdi
   __int64 v10; // r11
   _QWORD *v11; // rdx
@@ -52,10 +52,10 @@ LABEL_11:
   *(_BYTE *)(*v5 + 136) = 0;
   if ( (unsigned __int64)*(int *)(*v5 + 96) > 1 )
   {
-    v8 = (__int64)this[14];
+    v8 = this[14];
     v9 = *v5;
     if ( !DoublyLinkedList<DMMVIDPNSOURCEMODESET,DoubleLinkedListElementDeleter<DMMVIDPNSOURCEMODESET>>::ContainsByReference(
-            v8,
+            (__int64)v8,
             *v5) )
     {
       v11 = *(_QWORD **)(v10 + 24);

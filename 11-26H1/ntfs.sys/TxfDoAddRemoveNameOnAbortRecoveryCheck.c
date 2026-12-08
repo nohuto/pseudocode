@@ -71,7 +71,7 @@ char __fastcall TxfDoAddRemoveNameOnAbortRecoveryCheck(
       v26 = *v18;
       if ( v16 )
       {
-        NtfsAcquireExclusiveVcb(a1, v26, 1);
+        NtfsAcquireExclusiveVcb((GUID *)a1, v26, 1);
       }
       else
       {

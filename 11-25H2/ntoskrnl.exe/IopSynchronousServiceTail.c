@@ -64,7 +64,7 @@ __int64 __fastcall IopSynchronousServiceTail(
   _DWORD *FileObjectExtension; // rax
   PFILE_OBJECT v21; // rdi
   unsigned int v22; // ecx
-  int v23; // esi
+  unsigned int v23; // esi
   struct _KTHREAD *v24; // rax
   unsigned int v25; // eax
   struct _KTHREAD *CurrentThread; // rax
@@ -128,7 +128,7 @@ LABEL_18:
         if ( (Irp->Flags & 0x10) == 0
           && !a3->CompletionContext
           && a3->FileObjectExtension
-          && IopIsIosbInLockedRange((__int64)a3, (__int64)Irp) )
+          && IopIsIosbInLockedRange(a3, Irp) )
         {
           goto LABEL_34;
         }
@@ -138,7 +138,7 @@ LABEL_33:
       }
       v19 = 1;
     }
-    if ( IopQueueIrpToFileObject((__int64)Irp, (__int64)a3, v19) )
+    if ( IopQueueIrpToFileObject(Irp, a3, v19) )
     {
       goto LABEL_34;
     }
@@ -156,13 +156,13 @@ LABEL_33:
       p_Flags = &Irp->Flags;
     }
   }
-  IopQueueIrpForServiceTail((__int64)Irp, (__int64)a3, a6);
+  IopQueueIrpForServiceTail(Irp, a3, a6);
   if ( (*p_Flags & 0x100) != 0 )
   {
     v18 = *((_QWORD *)&Irp->Tail.CompletionKey + 10);
     if ( (Irp->AllocationFlags & 0x80u) == 0 && v18 && _bittest16((const signed __int16 *)(v18 + 2), 9u) )
     {
-      IopQueuePairedCopyWriteIrp((__int64)Irp);
+      IopQueuePairedCopyWriteIrp(Irp);
     }
   }
 LABEL_34:
@@ -206,8 +206,7 @@ LABEL_34:
       || (FileObject->Vpb->Flags & 0x40) != 0
       || (FsContext = FileObject->FsContext) == 0LL
       || (FsContext[6] & 0x20) != 0
-      || (IopSetIrpPriorityHintFromFileObject((__int64)FileObject, (__int64)Irp),
-          IoGetIoPriorityHint(Irp) < IoPriorityNormal)
+      || (IopSetIrpPriorityHintFromFileObject(FileObject, Irp), IoGetIoPriorityHint(Irp) < IoPriorityNormal)
       || (BYTE12(xmmword_140FC7B50) & 4) != 0 )
     {
       v30 = IopCallDriverReference(DeviceObject, Irp, v16, v21, v23);
@@ -268,7 +267,7 @@ LABEL_62:
   {
     if ( v22 == 259 )
     {
-      v37 = IopWaitForSynchronousIo(Irp, (unsigned int *)v21, a5);
+      v37 = IopWaitForSynchronousIo(Irp, v21, a5);
     }
     IopReleaseFileObjectLock((ULONG_PTR)v21);
     return v37;

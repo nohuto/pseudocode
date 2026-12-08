@@ -18,7 +18,7 @@ void __fastcall RtlpInsertFreeBlock(__int64 a1, unsigned __int64 a2, unsigned __
   unsigned __int64 v3; // rbx
   __int16 v5; // di
   __int64 v6; // rax
-  __int64 v7; // r13
+  unsigned __int64 v7; // r13
   char v8; // al
   unsigned __int16 v9; // si
   char v10; // cl
@@ -69,7 +69,7 @@ void __fastcall RtlpInsertFreeBlock(__int64 a1, unsigned __int64 a2, unsigned __
   unsigned __int16 v55; // [rsp+34h] [rbp-54h]
   unsigned __int64 v56; // [rsp+38h] [rbp-50h]
   __int16 v57; // [rsp+38h] [rbp-50h]
-  __int64 v58; // [rsp+40h] [rbp-48h]
+  unsigned __int64 v58; // [rsp+40h] [rbp-48h]
   unsigned __int64 v59; // [rsp+98h] [rbp+10h]
   unsigned __int64 v60; // [rsp+A0h] [rbp+18h]
   char v61; // [rsp+A8h] [rbp+20h]

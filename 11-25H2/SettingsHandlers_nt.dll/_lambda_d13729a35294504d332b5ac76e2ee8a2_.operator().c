@@ -16,17 +16,17 @@ __int64 __fastcall lambda_d13729a35294504d332b5ac76e2ee8a2_::operator()(
   int v3; // edi
   __int64 v4; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v7; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = *a1;
   if ( !*((_BYTE *)*a1 + 1056) )
   {
-    v7 = *((_QWORD *)v1 + 34);
+    v7.Ptr = (PVOID)*((_QWORD *)v1 + 34);
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v7);
     v3 = ThemeAppModelWrapper::ValidateRegistry(
            (__int64 *)v1 + 119,
            (__int64)L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\AppxThemepacks",
-           &v7);
+           (__int64 *)&v7);
     if ( v3 < 0 )
     {
       v4 = 1898LL;

@@ -37,42 +37,41 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   unsigned int v12; // eax
   SIZE_T v13; // r14
   PVOID Pool2; // rdi
-  WCHAR *v15; // r13
+  unsigned __int16 *v15; // r13
   _QWORD *v16; // rbx
-  __int64 (__fastcall *v17)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD); // r12
+  __int64 (__fastcall *v17)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // r12
   int v18; // eax
   int v19; // r14d
   _QWORD *SessionById; // rax
   _EJOB *v22; // rdi
-  __int64 (__fastcall *v23)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD); // rdi
+  __int64 (__fastcall *v23)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // rdi
   int v24; // eax
   int v25; // eax
   int v26; // eax
   int ObjectPropertyWorker; // eax
   int v28; // eax
-  __int64 v29; // [rsp+20h] [rbp-C1h]
-  int v30; // [rsp+60h] [rbp-81h] BYREF
-  int v31; // [rsp+64h] [rbp-7Dh] BYREF
-  __int64 v32; // [rsp+68h] [rbp-79h] BYREF
-  __int64 v33; // [rsp+70h] [rbp-71h] BYREF
-  __int64 v34; // [rsp+78h] [rbp-69h]
-  HANDLE v35; // [rsp+80h] [rbp-61h]
-  const WCHAR *v36; // [rsp+88h] [rbp-59h]
-  const DEVPROPKEY *v37; // [rsp+90h] [rbp-51h]
-  int *v38; // [rsp+98h] [rbp-49h]
-  char *v39; // [rsp+A0h] [rbp-41h]
-  __int64 v40; // [rsp+A8h] [rbp-39h]
-  ULONG *v41; // [rsp+B0h] [rbp-31h]
-  __int64 v42; // [rsp+B8h] [rbp-29h]
-  void *v43; // [rsp+C0h] [rbp-21h]
+  int v29; // [rsp+60h] [rbp-81h] BYREF
+  int v30; // [rsp+64h] [rbp-7Dh] BYREF
+  PVOID v31; // [rsp+68h] [rbp-79h] BYREF
+  __int64 v32; // [rsp+70h] [rbp-71h] BYREF
+  __int64 v33; // [rsp+78h] [rbp-69h]
+  HANDLE v34; // [rsp+80h] [rbp-61h]
+  const WCHAR *v35; // [rsp+88h] [rbp-59h]
+  const DEVPROPKEY *v36; // [rsp+90h] [rbp-51h]
+  int *v37; // [rsp+98h] [rbp-49h]
+  char *v38; // [rsp+A0h] [rbp-41h]
+  __int64 v39; // [rsp+A8h] [rbp-39h]
+  ULONG *v40; // [rsp+B0h] [rbp-31h]
+  __int64 v41; // [rsp+B8h] [rbp-29h]
+  void *v42; // [rsp+C0h] [rbp-21h]
   GENERIC_MAPPING GenericMapping; // [rsp+D0h] [rbp-11h] BYREF
 
-  v43 = a3;
-  v31 = 0;
-  LODWORD(v32) = 0;
+  v42 = a3;
+  v30 = 0;
+  LODWORD(v31) = 0;
   *a5 = 0;
   ClientToken = a4->ClientToken;
-  v30 = 0;
+  v29 = 0;
   if ( !ClientToken )
   {
     ClientToken = a4->PrimaryToken;
@@ -101,22 +100,22 @@ LABEL_5:
       goto LABEL_5;
     }
   }
-  v35 = v43;
-  v37 = &DEVPKEY_Device_SessionId;
-  v38 = &v30;
+  v34 = v42;
+  v36 = &DEVPKEY_Device_SessionId;
+  v37 = &v29;
+  v32 = 0LL;
   v33 = 0LL;
-  v34 = 0LL;
-  v23 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD))a1[61];
-  v39 = (char *)&v31;
-  v41 = (ULONG *)&v32;
-  v40 = 4LL;
-  v42 = 0LL;
-  v36 = 0LL;
+  v23 = (__int64 (__fastcall *)(PVOID, unsigned __int16 *, __int64, int, int, __int64))a1[61];
+  v38 = (char *)&v30;
+  v40 = (ULONG *)&v31;
+  v39 = 4LL;
+  v41 = 0LL;
+  v35 = 0LL;
   if ( v23 )
   {
     if ( v23 == PiPnpRtlObjectActionCallback )
     {
-      v24 = PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8LL, 1, &v33);
+      v24 = PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8, 1, (__int64)&v32);
     }
     else
     {
@@ -131,7 +130,7 @@ LABEL_5:
       if ( v24 == -1073741536 )
       {
 LABEL_37:
-        v11 = v33;
+        v11 = v32;
         goto LABEL_38;
       }
       if ( v24 )
@@ -142,14 +141,13 @@ LABEL_59:
       }
     }
   }
-  ObjectPropertyWorker = PnpGetObjectPropertyWorker(a1, a2, 1u, v35, v36, (__int64)v37, v38, v39, v40, v41, v42);
+  ObjectPropertyWorker = PnpGetObjectPropertyWorker(a1, a2, 1u, v34, v35, v36, v37, v38, v39, v40, v41);
   v11 = ObjectPropertyWorker;
   if ( v23 )
   {
-    LODWORD(v33) = ObjectPropertyWorker;
-    LODWORD(v29) = 2;
+    LODWORD(v32) = ObjectPropertyWorker;
     v28 = v23 == PiPnpRtlObjectActionCallback
-        ? PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8LL, v29, &v33)
+        ? PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8, 2, (__int64)&v32)
         : guard_dispatch_icall_no_overrides((__int64)a1, a2, 1LL);
     if ( v28 != -1073741822 )
     {
@@ -175,12 +173,12 @@ LABEL_38:
     {
       goto LABEL_63;
     }
-    if ( v30 != 7 )
+    if ( v29 != 7 )
     {
       *a5 = 1;
       goto LABEL_6;
     }
-    if ( v31 != v10 )
+    if ( v30 != v10 )
     {
 LABEL_63:
       if ( v11 < 0 )
@@ -197,8 +195,8 @@ LABEL_6:
     return (unsigned int)v11;
   }
   v12 = 512;
-  v31 = 0;
-  v30 = 512;
+  v30 = 0;
+  v29 = 512;
   LODWORD(v13) = 0;
   GenericMapping.GenericRead = 131073;
   Pool2 = 0LL;
@@ -224,25 +222,25 @@ LABEL_6:
       }
     }
     v16 = *(_QWORD **)&PiPnpRtlCtx;
-    v35 = v43;
-    v30 = 0;
-    v17 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)&PiPnpRtlCtx + 488LL);
-    v38 = &v31;
-    v41 = (ULONG *)&v30;
-    v32 = *(_QWORD *)&PiPnpRtlCtx;
+    v34 = v42;
+    v29 = 0;
+    v17 = *(__int64 (__fastcall **)(PVOID, unsigned __int16 *, __int64, int, int, __int64))(*(_QWORD *)&PiPnpRtlCtx
+                                                                                          + 488LL);
+    v37 = &v30;
+    v40 = (ULONG *)&v29;
+    v31 = *(PVOID *)&PiPnpRtlCtx;
+    v32 = 0LL;
     v33 = 0LL;
-    v34 = 0LL;
-    v42 = 0LL;
-    v36 = 0LL;
-    v37 = (const DEVPROPKEY *)&DEVPKEY_Device_EffectiveRestrictedSD;
-    v39 = (char *)Pool2;
-    v40 = (unsigned int)v13;
+    v41 = 0LL;
+    v35 = 0LL;
+    v36 = (const DEVPROPKEY *)&DEVPKEY_Device_EffectiveRestrictedSD;
+    v38 = (char *)Pool2;
+    v39 = (unsigned int)v13;
     if ( v17 )
     {
-      LODWORD(v29) = 1;
       if ( v17 == PiPnpRtlObjectActionCallback )
       {
-        v18 = PiPnpRtlObjectActionCallback(*(_QWORD *)&PiPnpRtlCtx, v15, 1LL, 8LL, v29, &v33);
+        v18 = PiPnpRtlObjectActionCallback(*(PVOID *)&PiPnpRtlCtx, v15, 1LL, 8, 1, (__int64)&v32);
       }
       else
       {
@@ -256,7 +254,7 @@ LABEL_6:
       {
         if ( v18 == -1073741536 )
         {
-          v11 = v33;
+          v11 = v32;
           goto LABEL_18;
         }
         if ( v18 )
@@ -265,15 +263,14 @@ LABEL_6:
         }
       }
     }
-    v25 = PnpGetObjectPropertyWorker(v16, v15, 1u, v35, v36, (__int64)v37, v38, v39, v40, v41, v42);
+    v25 = PnpGetObjectPropertyWorker(v16, v15, 1u, v34, v35, v36, v37, v38, v39, v40, v41);
     v11 = v25;
     if ( v17 )
     {
-      LODWORD(v33) = v25;
-      LODWORD(v29) = 2;
+      LODWORD(v32) = v25;
       v26 = v17 == PiPnpRtlObjectActionCallback
-          ? PiPnpRtlObjectActionCallback(v32, v15, 1LL, 8LL, v29, &v33)
-          : guard_dispatch_icall_no_overrides(v32, v15, 1LL);
+          ? PiPnpRtlObjectActionCallback(v31, v15, 1LL, 8, 2, (__int64)&v32)
+          : guard_dispatch_icall_no_overrides((__int64)v31, v15, 1LL);
       if ( v26 != -1073741822 )
       {
         break;
@@ -287,13 +284,13 @@ LABEL_18:
       {
         goto LABEL_20;
       }
-      if ( !v30 && Pool2 )
+      if ( !v29 && Pool2 )
       {
         ExFreePoolWithTag(Pool2, 'GpnP');
         Pool2 = 0LL;
       }
 LABEL_41:
-      if ( v31 != 19 )
+      if ( v30 != 19 )
       {
         goto LABEL_24;
       }
@@ -304,11 +301,11 @@ LABEL_41:
       }
       goto LABEL_25;
     }
-    v12 = v30;
+    v12 = v29;
   }
   if ( v26 == -1073741536 )
   {
-    v11 = v33;
+    v11 = v32;
     goto LABEL_18;
   }
   if ( !v26 )

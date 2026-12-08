@@ -81,7 +81,7 @@ __int64 __fastcall CPreviewMetadataInner::_QueueUpExtractionWorkItem(
                               1LL);
             if ( ServiceObject >= 0 )
             {
-              SafeRelease<IViewSettings>((__int64 *)this + 45);
+              SafeRelease<IViewSettings>((IUnknown *)this + 45);
               *((_QWORD *)this + 45) = v11;
               (*(void (__fastcall **)(unsigned __int16 *))(*(_QWORD *)v11 + 8LL))(v11);
             }
@@ -100,7 +100,7 @@ __int64 __fastcall CPreviewMetadataInner::_QueueUpExtractionWorkItem(
         ServiceObject = -2147024882;
       }
       *((_DWORD *)this + 87) = -1;
-      SafeRelease<IViewSettings>((__int64 *)this + 44);
+      SafeRelease<IViewSettings>((IUnknown *)this + 44);
     }
 LABEL_17:
     (*(void (__fastcall **)(_QWORD))(**(_QWORD **)pv.Data4 + 16LL))(*(_QWORD *)pv.Data4);

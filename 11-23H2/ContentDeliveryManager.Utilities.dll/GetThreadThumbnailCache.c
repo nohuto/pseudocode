@@ -33,7 +33,7 @@ __int64 __fastcall GetThreadThumbnailCache(struct _GUID *a1, void **a2, struct _
     if ( Interface >= 0 )
     {
       punk = 0LL;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&punk);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&punk);
       Interface = CoCreateInstance(
                     &GUID_50ef4544_ac9f_4a8e_b21b_8a26180db13f,
                     0LL,
@@ -43,7 +43,7 @@ __int64 __fastcall GetThreadThumbnailCache(struct _GUID *a1, void **a2, struct _
       if ( Interface < 0 )
       {
 LABEL_13:
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&punk);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&punk);
         return (unsigned int)Interface;
       }
       if ( (_DWORD)v8 && v9 != 1 )

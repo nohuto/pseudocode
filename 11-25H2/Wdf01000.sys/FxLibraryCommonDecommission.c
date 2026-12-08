@@ -18,10 +18,10 @@ __int64 __fastcall FxLibraryCommonDecommission()
     DbgPrintEx(0x65u, 0, "%s: ", "Wdf01000");
     DbgPrintEx(0x65u, 0, "LibraryDecommission: enter\n");
   }
-  if ( unk_1400C8028 )
+  if ( FxLibraryGlobals.InternalTracingInitialized )
   {
-    IoWMIRegistrationControl(&WPP_GLOBAL_WDF_Control, 0x80000002);
-    unk_1400C8028 = 0;
+    IoWMIRegistrationControl((PDEVICE_OBJECT)WPP_GLOBAL_WDF_Control, 0x80000002);
+    FxLibraryGlobals.InternalTracingInitialized = 0;
   }
   UninitializeTelemetryAssertsKM();
   RegHandle = Tlgg_TelemetryProviderProv.RegHandle;

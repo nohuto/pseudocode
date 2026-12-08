@@ -90,7 +90,7 @@ LABEL_10:
       v11 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
                          (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v14,
                          &v15);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 88, v11);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 88, v11);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
       v14 = *((_DWORD *)this + 174);
       *(_QWORD *)&v12 = &v14;

@@ -140,14 +140,15 @@ __int64 __fastcall VirtualDesktopGestureWindow::Initialize(VirtualDesktopGesture
   __int64 v114; // [rsp+90h] [rbp-78h] BYREF
   __int64 v115; // [rsp+98h] [rbp-70h] BYREF
   int v116; // [rsp+A0h] [rbp-68h] BYREF
-  __int64 v117[3]; // [rsp+A8h] [rbp-60h] BYREF
-  char v118; // [rsp+C0h] [rbp-48h]
+  _EVENT_DATA_DESCRIPTOR v117; // [rsp+A8h] [rbp-60h] BYREF
+  VirtualDesktopGestureWindow *v118; // [rsp+B8h] [rbp-50h]
+  char v119; // [rsp+C0h] [rbp-48h]
   tagRECT rc; // [rsp+C8h] [rbp-40h] BYREF
-  tagRECT v120; // [rsp+D8h] [rbp-30h] BYREF
-  __int128 v121; // [rsp+E8h] [rbp-20h] BYREF
-  __int64 v122; // [rsp+F8h] [rbp-10h] BYREF
-  LONG v123; // [rsp+100h] [rbp-8h]
-  LONG v124; // [rsp+104h] [rbp-4h]
+  tagRECT v121; // [rsp+D8h] [rbp-30h] BYREF
+  __int128 v122; // [rsp+E8h] [rbp-20h] BYREF
+  __int64 v123; // [rsp+F8h] [rbp-10h] BYREF
+  LONG v124; // [rsp+100h] [rbp-8h]
+  LONG v125; // [rsp+104h] [rbp-4h]
   wil::details::in1diag3 *retaddr; // [rsp+150h] [rbp+48h]
 
   *((_DWORD *)this + 57) = a2;
@@ -165,11 +166,11 @@ __int64 __fastcall VirtualDesktopGestureWindow::Initialize(VirtualDesktopGesture
       (const char *)(unsigned int)v3);
     return v4;
   }
-  v117[2] = (__int64)this;
-  v118 = 1;
+  v118 = this;
+  v119 = 1;
   v107 = (struct tagSIZE)*((_QWORD *)this + 5);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v107);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v117, (__int64 *)&v107, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v117, (__int64 *)&v107, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v107);
   v6 = *((_QWORD *)this + 5);
   v7 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, char *))(*(_QWORD *)v6 + 56LL);
@@ -185,13 +186,13 @@ __int64 __fastcall VirtualDesktopGestureWindow::Initialize(VirtualDesktopGesture
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopgesturehandler.cpp",
       (const char *)(unsigned int)v9);
 LABEL_6:
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v117);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v117);
     DestroyWindow(*((HWND *)this + 1));
     return v4;
   }
-  *(_QWORD *)&v120.left = 0LL;
-  v120.right = *((_DWORD *)this + 48) - *((_DWORD *)this + 46);
-  v120.bottom = *((_DWORD *)this + 49) - *((_DWORD *)this + 47);
+  *(_QWORD *)&v121.left = 0LL;
+  v121.right = *((_DWORD *)this + 48) - *((_DWORD *)this + 46);
+  v121.bottom = *((_DWORD *)this + 49) - *((_DWORD *)this + 47);
   *(_QWORD *)v113 = 0LL;
   v107 = 0LL;
   if ( *((_DWORD *)this + 57) != 2 )
@@ -208,7 +209,7 @@ LABEL_6:
     {
       v67 = (*(__int64 (__fastcall **)(struct tagSIZE, tagRECT *, _QWORD, _QWORD))(**(_QWORD **)&v107 + 24LL))(
               v107,
-              &v120,
+              &v121,
               0LL,
               0LL);
       v4 = v67;
@@ -290,7 +291,7 @@ LABEL_16:
   }
   v10 = (*(__int64 (__fastcall **)(struct tagSIZE, tagRECT *, _QWORD, _QWORD))(**(_QWORD **)&v107 + 24LL))(
           v107,
-          &v120,
+          &v121,
           0LL,
           0LL);
   v4 = v10;
@@ -302,7 +303,7 @@ LABEL_16:
   v10 = VirtualDesktopGestureWindow::SetBackdropBlurEffect(
           this,
           *(struct IDCompThumbnail **)&v107,
-          (const struct Geometry::CRect *)&v120,
+          (const struct Geometry::CRect *)&v121,
           60.0);
   v4 = v10;
   if ( v10 < 0 )
@@ -353,7 +354,7 @@ LABEL_25:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v108);
     goto LABEL_15;
   }
-  v20 = (*(__int64 (__fastcall **)(__int64, tagRECT *, _QWORD, _QWORD))(*(_QWORD *)v108 + 24LL))(v108, &v120, 0LL, 0LL);
+  v20 = (*(__int64 (__fastcall **)(__int64, tagRECT *, _QWORD, _QWORD))(*(_QWORD *)v108 + 24LL))(v108, &v121, 0LL, 0LL);
   v4 = v20;
   if ( v20 < 0 )
   {
@@ -433,7 +434,7 @@ LABEL_79:
     v21 = 183LL;
     goto LABEL_24;
   }
-  rc = v120;
+  rc = v121;
   ScaleFactor = VirtualDesktopGestureWindow::GetScaleFactor(v36);
   InflateRect(&rc, ScaleFactor, ScaleFactor);
   VirtualDesktopGestureWindow::GetScaleFactor(v38);
@@ -524,10 +525,10 @@ LABEL_56:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v110);
     goto LABEL_44;
   }
-  v122 = 0LL;
-  v123 = rc.right - rc.left;
-  v124 = rc.bottom - rc.top;
-  v50 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD, _QWORD))(*(_QWORD *)v110 + 24LL))(v110, &v122, 0LL, 0LL);
+  v123 = 0LL;
+  v124 = rc.right - rc.left;
+  v125 = rc.bottom - rc.top;
+  v50 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD, _QWORD))(*(_QWORD *)v110 + 24LL))(v110, &v123, 0LL, 0LL);
   v4 = v50;
   if ( v50 < 0 )
   {
@@ -589,13 +590,13 @@ LABEL_77:
     v51 = 209LL;
     goto LABEL_56;
   }
-  LODWORD(v121) = ScaleFactor;
-  DWORD1(v121) = ScaleFactor;
-  DWORD2(v121) = ScaleFactor + v120.right - v120.left;
-  HIDWORD(v121) = ScaleFactor + v120.bottom - v120.top;
+  LODWORD(v122) = ScaleFactor;
+  DWORD1(v122) = ScaleFactor;
+  DWORD2(v122) = ScaleFactor + v121.right - v121.left;
+  HIDWORD(v122) = ScaleFactor + v121.bottom - v121.top;
   v50 = (*(__int64 (__fastcall **)(_QWORD, __int128 *, _QWORD, _QWORD))(**(_QWORD **)v113 + 24LL))(
           *(_QWORD *)v113,
-          &v121,
+          &v122,
           0LL,
           0LL);
   v4 = v50;
@@ -674,7 +675,7 @@ LABEL_131:
   }
   BackgroundThumbnail = (*(__int64 (__fastcall **)(__int64, tagRECT *, _QWORD, _QWORD))(*(_QWORD *)v114 + 24LL))(
                           v114,
-                          &v120,
+                          &v121,
                           0LL,
                           0LL);
   v4 = BackgroundThumbnail;
@@ -709,8 +710,8 @@ LABEL_131:
   if ( *((_DWORD *)this + 57) == 2 )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v112);
-    v121 = *(_OWORD *)((char *)this + 184);
-    v83 = v82(v81, *(_QWORD *)v113, 0LL, &v121, v112);
+    v122 = *(_OWORD *)((char *)this + 184);
+    v83 = v82(v81, *(_QWORD *)v113, 0LL, &v122, v112);
     v4 = v83;
     if ( v83 < 0 )
     {
@@ -729,8 +730,8 @@ LABEL_130:
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v112);
-    v121 = *(_OWORD *)((char *)this + 184);
-    v83 = v82(v81, *((_QWORD *)this + 20), 0LL, &v121, v112);
+    v122 = *(_OWORD *)((char *)this + 184);
+    v83 = v82(v81, *((_QWORD *)this + 20), 0LL, &v122, v112);
     v4 = v83;
     if ( v83 < 0 )
     {
@@ -740,7 +741,7 @@ LABEL_130:
   }
   v83 = (*(__int64 (__fastcall **)(_QWORD, tagRECT *, _QWORD, _QWORD))(**(_QWORD **)v112 + 24LL))(
           *(_QWORD *)v112,
-          &v120,
+          &v121,
           0LL,
           0LL);
   v4 = v83;
@@ -831,14 +832,14 @@ LABEL_129:
     rc = 0LL;
     GetWindowRect(TrayWindowForMonitor, &rc);
     MapWindowPoints(0LL, *((HWND *)this + 1), (LPPOINT)&rc, 2u);
-    *(_QWORD *)&v121 = 0LL;
-    DWORD2(v121) = rc.right - rc.left;
-    HIDWORD(v121) = rc.bottom - rc.top;
+    *(_QWORD *)&v122 = 0LL;
+    DWORD2(v122) = rc.right - rc.left;
+    HIDWORD(v122) = rc.bottom - rc.top;
     v107 = 0LL;
     v96 = *((_QWORD *)this + 7);
     v97 = *(__int64 (__fastcall **)(__int64, __int64, HWND, _QWORD, _QWORD, __int128 *, GUID *, struct tagSIZE *))(*(_QWORD *)v96 + 64LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v107);
-    v98 = v97(v96, v110, TrayWindowForMonitor, 0LL, 0LL, &v121, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v107);
+    v98 = v97(v96, v110, TrayWindowForMonitor, 0LL, 0LL, &v122, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v107);
     v4 = v98;
     if ( v98 < 0 )
     {
@@ -911,6 +912,6 @@ LABEL_146:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v112);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v114);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v113);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v117);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v117);
   return 0LL;
 }

@@ -18,7 +18,7 @@ __int64 __fastcall DXGDISPLAYCALLOUTQUEUE::RequestSyncCallout(
         __int64 a3)
 {
   char *v4; // rsi
-  char **v6; // rax
+  struct DISPLAY_CALLOUT_ENTRY **v6; // rax
   __int64 v7; // r8
   int v8; // eax
   __int64 v9; // rbp
@@ -31,14 +31,14 @@ __int64 __fastcall DXGDISPLAYCALLOUTQUEUE::RequestSyncCallout(
   v4 = (char *)this + 48;
   DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v14, this, 0);
   DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v14);
-  v6 = (char **)*((_QWORD *)v4 + 1);
-  if ( *v6 != v4 )
+  v6 = (struct DISPLAY_CALLOUT_ENTRY **)*((_QWORD *)v4 + 1);
+  if ( *v6 != (struct DISPLAY_CALLOUT_ENTRY *)v4 )
   {
     goto LABEL_13;
   }
   *(_QWORD *)a2 = v4;
   *((_QWORD *)a2 + 1) = v6;
-  *v6 = (char *)a2;
+  *v6 = a2;
   *((_QWORD *)v4 + 1) = a2;
   DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v14);
   v8 = DpiGdiSyncDisplayCallout(a3, 1, v7);

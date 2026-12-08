@@ -34,6 +34,7 @@ __int64 __fastcall EfsSetStreamTransition(_LIST_ENTRY *a1, __int64 a2, const UNI
   unsigned int v20; // r9d
   __int16 *v21; // rdi
   __int64 v22; // r8
+  _BOOL8 v23; // rcx
   size_t Size; // [rsp+54h] [rbp-94h] BYREF
   PVOID P; // [rsp+60h] [rbp-88h] BYREF
   __int16 *v27; // [rsp+68h] [rbp-80h] BYREF
@@ -127,7 +128,15 @@ LABEL_23:
         v20 = v19;
         v21 = v27;
         NtOfsPutData((__int64)a1, (__int64)v27, 0LL, v20, v32);
-        if ( !v21 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*v21 - 1795) > 2u )
+        if ( !v21 || (unsigned __int8)XboxCryptoSupported() )
+        {
+          LODWORD(v23) = 1;
+        }
+        else
+        {
+          v23 = (unsigned __int16)(*v21 - 1795) > 2u;
+        }
+        if ( v23 )
         {
           NtOfsFlushAttribute(a1, (__int64)v27, 0);
         }

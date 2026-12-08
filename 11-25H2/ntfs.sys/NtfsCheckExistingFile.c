@@ -109,7 +109,7 @@ __int64 __fastcall NtfsCheckExistingFile(__int64 Context, __int64 a2, __int64 a3
     a2,
     (__int64 *)v13,
     v10,
-    *(_QWORD *)(Context + 104),
+    *(PIRP *)(Context + 104),
     *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(Context + 104) + 184LL) + 8LL) + 16LL),
     0,
     0,
@@ -284,8 +284,8 @@ LABEL_102:
                 *(PIRP *)(Context + 104),
                 0x80u,
                 (PVOID)Context,
-                NtfsOplockComplete,
-                NtfsOplockPrePostIrp,
+                (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp,
                 &GrantedAccess,
                 (PUSHORT)&ShareAccess);
         v35 = v34;

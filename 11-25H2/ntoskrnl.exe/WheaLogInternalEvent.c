@@ -118,7 +118,7 @@ void WheaLogInternalEvent(PWHEA_EVENT_LOG_ENTRY Entry)
       memmove(v8 + 2, Entry, PayloadLength + 32);
       v9 = qword_140EF80B8;
       WheapDeferredEventTotalBytes = v7;
-      if ( (_UNKNOWN *)*qword_140EF80B8 != &WheapDeferredInternalLogs )
+      if ( (_QWORD **)*qword_140EF80B8 != &WheapDeferredInternalLogs )
       {
         __fastfail(3u);
       }

@@ -64,7 +64,7 @@ void __fastcall ndisRestoreFilterHandlersForMediaDisconnect(
       }
       goto LABEL_9;
     }
-    a3->FilterSendNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int))ndisFilterSendNetBufferLists;
+    a3->FilterSendNetBufferListsHandler = ndisFilterSendNetBufferLists;
     a3->FilterCancelSendNetBufferListsHandler = ndisFilterCancelSendNetBufferLists;
   }
   else

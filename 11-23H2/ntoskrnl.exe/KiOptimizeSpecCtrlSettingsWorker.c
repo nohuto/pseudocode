@@ -71,7 +71,7 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(ULONG_PTR Argument)
   }
   if ( CurrentPrcb->CpuVendor == 1 )
   {
-    KiDetectAmdNonArchSsbdSupport((__int64)CurrentPrcb, (__int64 *)&KiSpeculationFeatures);
+    KiDetectAmdNonArchSsbdSupport(CurrentPrcb, (__int64 *)&KiSpeculationFeatures);
   }
   v4 = 0x4000000000LL;
   v5 = 256;
@@ -365,10 +365,10 @@ LABEL_131:
           v4 = 0x4000000000LL;
           goto LABEL_173;
         }
-        if ( (unsigned int)KiIsBranchConfusionPresent((__int64)CurrentPrcb) )
+        if ( (unsigned int)KiIsBranchConfusionPresent(CurrentPrcb) )
         {
           _InterlockedOr64((volatile signed __int64 *)&KiSpeculationFeatures, 0x8000uLL);
-          if ( (unsigned int)KiIsBranchConfusionMitigationDesired((__int64)CurrentPrcb, &KiSpeculationFeatures) )
+          if ( (unsigned int)KiIsBranchConfusionMitigationDesired(CurrentPrcb, &KiSpeculationFeatures) )
           {
             if ( KiIsBranchConfusionMitigationSupported((__int64)CurrentPrcb, &KiSpeculationFeatures) )
             {
@@ -389,7 +389,7 @@ LABEL_138:
         }
         if ( (unsigned int)KiIsTsaMitigationDesired() )
         {
-          if ( KiIsTsaMitigationSupported((__int64)CurrentPrcb) )
+          if ( KiIsTsaMitigationSupported(CurrentPrcb) )
           {
             CurrentPrcb->BpbFeatures |= 0x40u;
 LABEL_145:
@@ -399,7 +399,7 @@ LABEL_145:
             }
             if ( (unsigned int)KiIsSrsoMitigationSupported(v19, &KiSpeculationFeatures) )
             {
-              if ( (unsigned int)KiIsSrsoMitigationDesired((__int64)CurrentPrcb, &KiSpeculationFeatures) )
+              if ( (unsigned int)KiIsSrsoMitigationDesired(CurrentPrcb, &KiSpeculationFeatures) )
               {
                 goto LABEL_151;
               }
@@ -482,6 +482,6 @@ LABEL_173:
   {
     __writemsr(KiSsbdMsr, KiSsbdBit | __readmsr(KiSsbdMsr));
   }
-  KiSetVirtualMitigationControl((__int64)CurrentPrcb);
+  KiSetVirtualMitigationControl(CurrentPrcb);
   return 0LL;
 }

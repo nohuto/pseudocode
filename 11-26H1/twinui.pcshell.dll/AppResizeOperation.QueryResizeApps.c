@@ -320,7 +320,7 @@ LABEL_50:
     }
     v28 = v61;
     v29 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v61 + 48LL);
-    v30 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)(a1 + 88));
+    v30 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)(a1 + 88));
     if ( v29(v28, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v30) >= 0 )
     {
       *(_DWORD *)(a1 + 104) |= 2u;
@@ -360,7 +360,7 @@ LABEL_20:
     }
     v21 = v61;
     v22 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v61 + 48LL);
-    v23 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)(a1 + 88));
+    v23 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)(a1 + 88));
     if ( v22(v21, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v23) >= 0 )
     {
       *(_DWORD *)(a1 + 104) |= 2u;

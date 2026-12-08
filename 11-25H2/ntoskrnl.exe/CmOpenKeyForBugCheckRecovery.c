@@ -56,7 +56,7 @@ __int64 __fastcall CmOpenKeyForBugCheckRecovery(_QWORD *a1, ACCESS_MASK a2, __in
     v9 = v12 & 1;
     if ( (v12 & 1) != 0 )
     {
-      started = CmOpenKey((unsigned __int64)&v16, a2, a3, a4, 0LL, 0);
+      started = CmOpenKey((unsigned __int64)&v16, a2, (POBJECT_ATTRIBUTES)a3, a4, 0LL, 0);
       if ( started < 0 )
       {
         v8 = v16;

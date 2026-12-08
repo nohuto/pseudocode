@@ -39,7 +39,7 @@ __int64 __fastcall MiAllocateFileExtents(
         char a5,
         unsigned int a6)
 {
-  unsigned __int64 v7; // r9
+  ULONG_PTR v7; // r9
   unsigned __int64 v9; // rax
   __int64 v10; // r14
   unsigned __int64 v11; // r12
@@ -60,7 +60,7 @@ __int64 __fastcall MiAllocateFileExtents(
   int FileOnlyPfns; // ebx
   __int64 v27; // r8
   unsigned int *inserted; // rdi
-  __int64 v30; // r13
+  ULONG_PTR v30; // r13
   __int128 *v31; // rcx
   char v32; // dl
   unsigned __int64 v33; // [rsp+28h] [rbp-99h]

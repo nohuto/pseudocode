@@ -29,7 +29,7 @@ __int64 __fastcall CAudioResourceManager::OnMfxDiscoveryEffectsChanged(
   _DWORD *v10; // rcx
   __int64 v11; // r8
   __int64 v12; // r9
-  _WORD *v13; // [rsp+30h] [rbp-98h] BYREF
+  const unsigned __int16 *v13; // [rsp+30h] [rbp-98h] BYREF
   struct _GUID *v14; // [rsp+38h] [rbp-90h] BYREF
   __int64 v15; // [rsp+40h] [rbp-88h] BYREF
   std::_Ref_count_base *v16; // [rsp+48h] [rbp-80h]
@@ -38,7 +38,7 @@ __int64 __fastcall CAudioResourceManager::OnMfxDiscoveryEffectsChanged(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   v13 = a2;
-  std::make_shared<std::wstring,unsigned short const * &>(&v15, &v13);
+  std::make_shared<std::wstring,unsigned short const * &>(&v15, (_WORD **)&v13);
   GetSerialWorkQueue();
   v5 = (__int64 *)lambda_e928bf8df0998d346dd41cf90997d53c_::_lambda_e928bf8df0998d346dd41cf90997d53c_(
                     v18,
@@ -60,7 +60,7 @@ __int64 __fastcall CAudioResourceManager::OnMfxDiscoveryEffectsChanged(
         byte_1801B3CF7,
         v11,
         v12,
-        (const wchar_t **)&v13,
+        &v13,
         (__int64 *)&v14);
     }
     if ( v16 )

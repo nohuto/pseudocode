@@ -9,6 +9,6 @@
 void __fastcall CTryHarderFactory::~CTryHarderFactory(CTryHarderFactory *this)
 {
   *(_QWORD *)this = &CTryHarderFactory::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
   CoTaskMemFree(*((LPVOID *)this + 3));
 }

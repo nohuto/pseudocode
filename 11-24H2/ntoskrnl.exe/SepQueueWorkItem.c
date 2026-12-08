@@ -16,18 +16,18 @@
 
 char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
 {
-  __int64 v4; // rcx
+  _EJOB *v4; // rcx
   char v7; // bp
   char v8; // r12
   _BYTE *v9; // r8
   unsigned __int8 CurrentIrql; // r14
   __int64 v11; // rax
-  _QWORD *v12; // rcx
+  __int64 *v12; // rcx
   struct _KTHREAD *CurrentThread; // rax
-  _QWORD *v14; // rax
+  __int64 *v14; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
-  v4 = *(_QWORD *)(a2 + 56);
+  v4 = *(_EJOB **)(a2 + 56);
   memset(&LockHandle, 0, sizeof(LockHandle));
   v7 = 0;
   v8 = 0;
@@ -71,7 +71,7 @@ LABEL_9:
         *(_DWORD *)(a2 + 52) = _InterlockedIncrement((volatile signed __int32 *)(a1 + 180));
         if ( CurrentIrql == 2 )
         {
-          v12 = *(_QWORD **)(a1 + 24);
+          v12 = *(__int64 **)(a1 + 24);
           if ( *v12 != a1 + 16 )
           {
             goto LABEL_11;
@@ -83,7 +83,7 @@ LABEL_9:
         }
         else
         {
-          v14 = *(_QWORD **)(a1 + 8);
+          v14 = *(__int64 **)(a1 + 8);
           if ( *v14 != a1 )
           {
 LABEL_11:

@@ -15,7 +15,7 @@
  *     TestCreate
  */
 
-_OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *a2)
+_OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _EVENT_DATA_DESCRIPTOR *a2)
 {
   _RTL_CRITICAL_SECTION *v2; // rdi
   __int64 v5; // rdx
@@ -23,7 +23,7 @@ _OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *
   bool v7; // zf
   __int64 v8; // rax
   __int64 v9; // rax
-  __int128 v10; // xmm0
+  _EVENT_DATA_DESCRIPTOR v10; // xmm0
   void *v12; // [rsp+30h] [rbp-D0h] BYREF
   char v13; // [rsp+38h] [rbp-C8h]
   int v14; // [rsp+39h] [rbp-C7h] BYREF
@@ -57,7 +57,7 @@ _OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *
   wil::details::unique_storage<wil::details::resource_policy<HTIPTEST__ *,void (*)(HTIPTEST__ *),&void TestClose(HTIPTEST__ *),wistd::integral_constant<unsigned __int64,0>,HTIPTEST__ *,HTIPTEST__ *,0,std::nullptr_t>>::reset(
     (__int64 *)(a1 + 240),
     v9);
-  v10 = *(_OWORD *)(a1 + 144);
+  v10 = *(_EVENT_DATA_DESCRIPTOR *)(a1 + 144);
   *(_DWORD *)(a1 + 184) = 1;
   *a2 = v10;
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v12);
@@ -65,5 +65,5 @@ _OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *
   {
     LeaveCriticalSection(v2);
   }
-  return a2;
+  return &a2->Ptr;
 }

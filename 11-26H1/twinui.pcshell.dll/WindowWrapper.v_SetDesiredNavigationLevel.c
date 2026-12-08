@@ -42,7 +42,7 @@ void __fastcall WindowWrapper::v_SetDesiredNavigationLevel(__int64 a1, unsigned 
     WindowWrapperBase::NavigateInternal(a1, 3u);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v14,
-      a1);
+      (struct IInspectable *)a1);
     StringRawBuffer = (volatile signed __int32 *)WindowsGetStringRawBuffer(*(HSTRING *)(a1 + 304), 0LL);
     v5 = lambda_8b16b784198cc2ffe8f5be0ce118e36a_::_lambda_8b16b784198cc2ffe8f5be0ce118e36a_(
            v11,

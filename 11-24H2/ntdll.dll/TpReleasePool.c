@@ -26,7 +26,7 @@ void TpReleasePool(PTP_POOL Pool)
   _RTL_SRWLOCK *v7; // rax
   _BYTE *v8; // rcx
   _RTL_SRWLOCK *v9; // rdx
-  __int64 *v10; // rcx
+  const void **v10; // rcx
   void *retaddr; // [rsp+58h] [rbp+0h]
   char v12; // [rsp+68h] [rbp+10h]
   signed __int64 v13; // [rsp+70h] [rbp+18h]
@@ -122,7 +122,7 @@ LABEL_15:
       if ( Pool == (PTP_POOL)TppPoolpGlobalPool )
       {
         v9 = &TppPoolpGlobalPoolLock;
-        v10 = &TppPoolpGlobalPool;
+        v10 = (const void **)&TppPoolpGlobalPool;
       }
       else
       {
@@ -134,8 +134,8 @@ LABEL_15:
           }
           return;
         }
-        v9 = (_RTL_SRWLOCK *)&TppPoolpSerializedPoolLock;
-        v10 = (__int64 *)&TppPoolpSerializedPool;
+        v9 = &TppPoolpSerializedPoolLock;
+        v10 = (const void **)&TppPoolpSerializedPool;
       }
       TppPoolpDereferenceGlobalPool(v10, v9);
     }

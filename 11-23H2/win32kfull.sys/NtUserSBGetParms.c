@@ -11,22 +11,18 @@ __int64 __fastcall NtUserSBGetParms(__int64 a1, __int64 a2, __int128 *a3, ULONG6
 {
   int v6; // r14d
   __int64 v8; // rdx
-  __int64 v9; // rcx
+  __int64 nTrackPos; // rcx
   __int64 v10; // r8
   __int64 v11; // r9
   __int64 v12; // r10
   int v13; // ebx
   _BYTE *v14; // rdx
-  __int128 v16; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v17; // [rsp+40h] [rbp-48h]
-  unsigned int v18; // [rsp+48h] [rbp-40h]
-  __int128 v19; // [rsp+58h] [rbp-30h] BYREF
+  struct tagSCROLLINFO v16; // [rsp+30h] [rbp-58h] BYREF
+  __int128 v17; // [rsp+58h] [rbp-30h] BYREF
 
   v6 = a2;
-  v19 = 0LL;
-  v16 = 0LL;
   v17 = 0LL;
-  v18 = 0;
+  memset(&v16, 0, sizeof(v16));
   EnterSharedCrit(a1, a2);
   v12 = ValidateHwnd(a1);
   v13 = 0;
@@ -43,16 +39,14 @@ __int64 __fastcall NtUserSBGetParms(__int64 a1, __int64 a2, __int128 *a3, ULONG6
     {
       ExRaiseDatatypeMisalignment();
     }
-    v19 = *a3;
-    v16 = *(_OWORD *)a4;
-    v17 = *(_QWORD *)(a4 + 16);
-    v18 = *(_DWORD *)(a4 + 24);
-    v13 = SBGetParms(v12, v6, &v19, &v16);
-    *(_OWORD *)a4 = v16;
-    *(_QWORD *)(a4 + 16) = v17;
-    v9 = v18;
-    *(_DWORD *)(a4 + 24) = v18;
+    v17 = *a3;
+    v16 = *(struct tagSCROLLINFO *)a4;
+    v13 = SBGetParms(v12, v6, &v17, &v16);
+    *(_OWORD *)a4 = *(_OWORD *)&v16.cbSize;
+    *(_QWORD *)(a4 + 16) = *(_QWORD *)&v16.nPage;
+    nTrackPos = (unsigned int)v16.nTrackPos;
+    *(_DWORD *)(a4 + 24) = v16.nTrackPos;
   }
-  UserSessionSwitchLeaveCrit(v9, v8, v10, v11);
+  UserSessionSwitchLeaveCrit(nTrackPos, v8, v10, v11);
   return v13;
 }

@@ -38,7 +38,7 @@ __int64 __fastcall SbSelectProcedure(__int64 a1, int a2, __int64 a3, unsigned in
   char *v20; // rbx
   ULONGLONG v22; // rsi
   LONG v23; // eax
-  ULONGLONG v24; // rsi
+  __int64 v24; // rsi
   LONG v25; // eax
   _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // r9
   __int64 v27; // rcx

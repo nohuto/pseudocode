@@ -190,7 +190,7 @@ LABEL_22:
             a1,
             1LL,
             &v27);
-          v18 = FlushAndWait((__int64 *)a1);
+          v18 = FlushAndWait(a1);
           v8 = v18;
           if ( v18 >= 0 )
           {

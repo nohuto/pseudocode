@@ -21,7 +21,7 @@ NTSTATUS WheaConfigureErrorSource(WHEA_ERROR_SOURCE_TYPE SourceType, PWHEA_ERROR
   __int64 v6; // rbp
   __int64 *v7; // rax
   __int64 *v8; // rbp
-  WHEA_ERROR_SOURCE_RECOVER Recover; // rax
+  void *Recover; // rax
   char v10; // cl
   signed __int32 v12[18]; // [rsp+0h] [rbp-48h] BYREF
 
@@ -83,7 +83,7 @@ NTSTATUS WheaConfigureErrorSource(WHEA_ERROR_SOURCE_TYPE SourceType, PWHEA_ERROR
       {
         goto LABEL_23;
       }
-      Recover = (WHEA_ERROR_SOURCE_RECOVER)WheapGenericErrSrcRecover;
+      Recover = WheapGenericErrSrcRecover;
     }
     *((_QWORD *)v4 + 5) = Recover;
 LABEL_23:
@@ -101,7 +101,7 @@ LABEL_23:
   v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v10 & 2) != 0 && (v10 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapSourceConfiguration + 8 * v2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapSourceConfiguration + 8 * v2);
   }
   KeAbPostRelease((ULONG_PTR)&WheapSourceConfiguration + 64 * v2);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&WheapConfigTableLock, 0LL, 17LL) != 17 )

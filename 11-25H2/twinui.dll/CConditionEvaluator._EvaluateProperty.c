@@ -34,7 +34,7 @@ __int64 __fastcall CConditionEvaluator::_EvaluateProperty(
   struct IPropertyInfoProvider *v17; // rcx
   int v18; // edx
   int v19; // r8d
-  const PROPVARIANT *v20; // rbx
+  PROPVARIANT *v20; // rbx
   VARTYPE vt; // r9
   int v22; // esi
   PKA_FLAGS v23; // edi
@@ -135,7 +135,7 @@ LABEL_65:
       }
       if ( v35 )
       {
-        v16 = BitwiseCompareValues((__int64)propvarIn, (__int64)a3, v35, a7, a8);
+        v16 = BitwiseCompareValues(propvarIn, a3, v35, a7, a8);
         goto LABEL_49;
       }
       v20 = propvarIn;

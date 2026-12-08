@@ -13,7 +13,7 @@ void PsReleaseSiloHardReference(PESILO Silo)
 {
   if ( Silo )
   {
-    PspHardDereferenceSiloWorker((__int64)Silo);
+    PspHardDereferenceSiloWorker(Silo);
     ObfDereferenceObjectWithTag(Silo, 'HliS');
   }
 }

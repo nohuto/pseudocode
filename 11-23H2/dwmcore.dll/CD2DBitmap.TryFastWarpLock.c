@@ -18,9 +18,9 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
         struct IUnknown **a5)
 {
   struct IUnknown **v5; // r13
-  char *v6; // rbx
+  bool *v6; // rbx
   __int64 v11; // rax
-  char *v12; // r14
+  bool *v12; // r14
   char *v13; // rcx
   __int64 v15; // rax
   int v16; // ebx
@@ -30,11 +30,11 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
   struct IUnknown **v20; // rdx
   __m128i v21; // xmm0
   unsigned int v22; // eax
-  int v23; // eax
-  volatile signed __int32 *v24; // rcx
+  unsigned int v23; // eax
+  struct IUnknown **v24; // rcx
 
   v5 = a5;
-  v6 = (char *)this + 244;
+  v6 = (bool *)this + 244;
   *a2 = 0LL;
   *a3 = 0;
   *v5 = 0LL;
@@ -42,7 +42,7 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
   if ( !*((_BYTE *)this + 245) || *v6 )
   {
     v11 = *((_QWORD *)this + 2);
-    v12 = (char *)this + 244;
+    v12 = (bool *)this + 244;
     *((_BYTE *)this + 245) = 1;
     *v6 = 0;
     v13 = (char *)this + *(int *)(v11 + 8) + 16;
@@ -56,7 +56,7 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
       v19 = (struct CD3DDevice *)(*(__int64 (__fastcall **)(char *))(*(_QWORD *)v18 + 8LL))(v18);
       if ( (int)CWarpLockSubresource::Create(v19, v17, v16, (struct CWarpLockSubresource **)&a5) < 0 )
       {
-        v24 = (volatile signed __int32 *)a5;
+        v24 = a5;
       }
       else
       {
@@ -74,7 +74,7 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
       v6 = v12;
       if ( v24 )
       {
-        CMILRefCountBaseT<IUnknown>::InternalRelease(v24);
+        CMILRefCountBaseT<IUnknown>::InternalRelease((volatile signed __int32 *)v24);
       }
     }
   }

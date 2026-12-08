@@ -11,10 +11,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CAtlasedRectsVisual::SetClipMargins(CAtlasedRectsVisual *this, struct _MARGINS *a2)
+__int64 __fastcall CAtlasedRectsVisual::SetClipMargins(CAtlasedRectsVisual *this, const struct _MARGINS *a2)
 {
   unsigned int v2; // edi
-  _DWORD *v5; // rdx
+  struct _MARGINS *v5; // rdx
   struct _MARGINS *v6; // rdx
   void *v8; // rcx
   __int64 v9; // rax
@@ -23,12 +23,12 @@ __int64 __fastcall CAtlasedRectsVisual::SetClipMargins(CAtlasedRectsVisual *this
   v2 = 0;
   if ( a2 )
   {
-    v5 = (_DWORD *)*((_QWORD *)this + 29);
+    v5 = (struct _MARGINS *)*((_QWORD *)this + 29);
     if ( !v5 )
     {
       goto LABEL_10;
     }
-    if ( !operator!=(a2, v5) )
+    if ( !operator!=((struct _MARGINS *)a2, v5) )
     {
       return v2;
     }

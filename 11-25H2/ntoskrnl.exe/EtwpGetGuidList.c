@@ -14,28 +14,33 @@
  *     KeLeaveCriticalRegionThread
  */
 
-__int64 __fastcall EtwpGetGuidList(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, unsigned int *a5)
+__int64 __fastcall EtwpGetGuidList(
+        struct _ETW_SILODRIVERSTATE *a1,
+        unsigned int a2,
+        __int64 a3,
+        unsigned int a4,
+        unsigned int *a5)
 {
   __int64 v5; // rbp
   unsigned int v6; // ebx
   unsigned int v7; // r14d
   unsigned int v8; // esi
-  __int64 v9; // r12
+  struct _ETW_SILODRIVERSTATE *v9; // r12
   unsigned int v10; // edi
   _QWORD *NextGuidEntry; // r13
   __int64 v12; // rdx
   _QWORD *v13; // rcx
   __int64 v14; // rax
-  _QWORD *v15; // rsi
+  char **v15; // rsi
   char v16; // r15
   __int64 v17; // rax
-  __int64 v18; // r12
-  _QWORD **v19; // r14
+  struct _ETW_SILODRIVERSTATE *v18; // r12
+  char *v19; // r14
   signed __int64 *i; // rbp
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v22; // rbx
-  _QWORD **v23; // rax
-  _QWORD *v24; // r8
+  char **v23; // rax
+  char *v24; // r8
   signed __int64 j; // rdx
   signed __int64 v26; // rax
   __int64 v28; // [rsp+30h] [rbp-58h]
@@ -46,7 +51,7 @@ __int64 __fastcall EtwpGetGuidList(__int64 a1, unsigned int a2, __int64 a3, unsi
   v8 = a4;
   v9 = a1;
   v10 = 0;
-  NextGuidEntry = EtwpGetNextGuidEntry(a1, 0LL, a2);
+  NextGuidEntry = EtwpGetNextGuidEntry((__int64)a1, 0LL, a2);
   while ( 1 )
   {
     v12 = v10;
@@ -59,10 +64,10 @@ __int64 __fastcall EtwpGetGuidList(__int64 a1, unsigned int a2, __int64 a3, unsi
     {
       goto LABEL_7;
     }
-    v14 = *v13 - PrivateLoggerNotificationGuid;
-    if ( *v13 == (_QWORD)PrivateLoggerNotificationGuid )
+    v14 = *v13 - *(_QWORD *)&PrivateLoggerNotificationGuid.Data1;
+    if ( *v13 == *(_QWORD *)&PrivateLoggerNotificationGuid.Data1 )
     {
-      v14 = NextGuidEntry[6] - *((_QWORD *)&PrivateLoggerNotificationGuid + 1);
+      v14 = NextGuidEntry[6] - *(_QWORD *)PrivateLoggerNotificationGuid.Data4;
     }
     if ( v14 )
     {
@@ -78,17 +83,14 @@ LABEL_7:
         *(_OWORD *)(v5 + 16 * v12) = *(_OWORD *)v13;
       }
     }
-    v15 = NextGuidEntry;
+    v15 = (char **)NextGuidEntry;
     v16 = 0;
     NextGuidEntry = 0LL;
     v17 = 16LL * v6;
-    v18 = v9
-        + 720
-        + 56LL
-        * (((unsigned __int8)*(_DWORD *)v13 ^ (unsigned __int8)(*((_DWORD *)v13 + 1) ^ *((_DWORD *)v13 + 2) ^ *((_DWORD *)v13 + 3))) & 0x3F);
-    v19 = (_QWORD **)(v17 + v18);
+    v18 = (struct _ETW_SILODRIVERSTATE *)&v9->EtwpGuidHashTable[((unsigned __int8)*(_DWORD *)v13 ^ (unsigned __int8)(*((_DWORD *)v13 + 1) ^ *((_DWORD *)v13 + 2) ^ *((_DWORD *)v13 + 3))) & 0x3F];
+    v19 = (char *)v18 + v17;
     v28 = v17 - 48;
-    for ( i = (signed __int64 *)(v18 + 48); ; v19 = (_QWORD **)((char *)i + v28) )
+    for ( i = (signed __int64 *)&v18->EtwpSecurityProviderGuidEntry.SiloGuidList.Blink; ; v19 = (char *)i + v28 )
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
@@ -101,25 +103,25 @@ LABEL_7:
       {
         *((_BYTE *)v22 + 10) = 1;
       }
-      v23 = v19;
+      v23 = (char **)v19;
       if ( v15 )
       {
-        v23 = (_QWORD **)v15;
+        v23 = v15;
       }
       v24 = *v23;
 LABEL_18:
       if ( v24 != v19 )
       {
         NextGuidEntry = v24;
-        _m_prefetchw(v24 + 4);
-        for ( j = v24[4]; ; j = v26 )
+        _m_prefetchw(v24 + 32);
+        for ( j = *((_QWORD *)v24 + 4); ; j = v26 )
         {
           if ( !j )
           {
-            v24 = (_QWORD *)*v24;
+            v24 = *(char **)v24;
             goto LABEL_18;
           }
-          v26 = _InterlockedCompareExchange64(v24 + 4, j + 1, j);
+          v26 = _InterlockedCompareExchange64((volatile signed __int64 *)v24 + 4, j + 1, j);
           if ( j == v26 )
           {
             break;
@@ -146,9 +148,9 @@ LABEL_18:
       {
         break;
       }
-      v18 += 56LL;
+      v18 = (struct _ETW_SILODRIVERSTATE *)((char *)v18 + 56);
       i += 7;
-      if ( v18 == a1 + 4304 )
+      if ( v18 == (struct _ETW_SILODRIVERSTATE *)a1->EtwpSecurityLoggers )
       {
         NextGuidEntry = 0LL;
         break;

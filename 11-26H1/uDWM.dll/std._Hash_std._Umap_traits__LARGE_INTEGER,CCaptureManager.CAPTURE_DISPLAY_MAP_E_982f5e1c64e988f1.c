@@ -13,8 +13,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_LARGE_INTEGER,CCaptureManager::
         __int64 a3)
 {
   __int64 v5; // rsi
-  _QWORD *v6; // r12
-  _QWORD *v7; // r15
+  __int64 *v6; // r12
+  __int64 *v7; // r15
   __int64 v8; // rax
   __int64 v9; // r10
   __int64 v10; // r11
@@ -22,20 +22,20 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_LARGE_INTEGER,CCaptureManager::
   __int64 v12; // rax
   __int64 v13; // r13
   bool v14; // bl
-  _QWORD *v15; // rax
+  __int64 *v15; // rax
   __int64 v17; // rax
   __int64 v18; // r12
   bool v19; // bl
   _QWORD *v20; // [rsp+20h] [rbp-58h] BYREF
-  _QWORD *v21; // [rsp+28h] [rbp-50h]
+  __int64 *v21; // [rsp+28h] [rbp-50h]
   __int64 v22; // [rsp+30h] [rbp-48h]
   __int64 v24; // [rsp+88h] [rbp+10h]
 
   if ( a2 != a3 )
   {
     v5 = a1[3];
-    v6 = *(_QWORD **)(a2 + 8);
-    v7 = (_QWORD *)a1[1];
+    v6 = *(__int64 **)(a2 + 8);
+    v7 = (__int64 *)a1[1];
     v20 = a1 + 1;
     v21 = v6;
     v22 = a2;

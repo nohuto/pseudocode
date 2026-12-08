@@ -14,7 +14,7 @@ __int64 __fastcall SystemEffectDescriptor::AddEnhancementsDisabledProcessingMode
 {
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)this, a2) )
+  if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((struct _GUID *)this, a2) )
   {
     return 0LL;
   }

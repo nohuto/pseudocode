@@ -10,16 +10,16 @@
 
 __int64 *__fastcall `winrt::impl::make_marshaler'::`2'::marshaler::get_marshaler(__int64 *a1)
 {
-  __int64 v2; // rax
-  __int64 *v3; // rcx
-  __int64 v4; // rbx
+  IUnknownVtbl *lpVtbl; // rax
+  struct IUnknown *v3; // rcx
+  IUnknownVtbl *v4; // rbx
   char v5; // di
-  __int64 v7; // [rsp+50h] [rbp+28h] BYREF
+  struct IUnknown v7; // [rsp+50h] [rbp+28h] BYREF
   LPUNKNOWN ppunkMarshal; // [rsp+58h] [rbp+30h] BYREF
-  __int64 v9; // [rsp+60h] [rbp+38h] BYREF
-  __int64 v10; // [rsp+68h] [rbp+40h] BYREF
+  struct IUnknown v9; // [rsp+60h] [rbp+38h] BYREF
+  struct IUnknown v10; // [rsp+68h] [rbp+40h] BYREF
 
-  LODWORD(v7) = 0;
+  LODWORD(v7.lpVtbl) = 0;
   ppunkMarshal = 0LL;
   WINRT_IMPL_CoCreateFreeThreadedMarshaler(0LL, &ppunkMarshal);
   if ( ppunkMarshal )
@@ -27,25 +27,25 @@ __int64 *__fastcall `winrt::impl::make_marshaler'::`2'::marshaler::get_marshaler
     winrt::impl::try_as<winrt::impl::IMarshal,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v7,
       ppunkMarshal);
-    v2 = v7;
+    lpVtbl = v7.lpVtbl;
     v3 = &v7;
-    v4 = v10;
+    v4 = v10.lpVtbl;
     v5 = 1;
   }
   else
   {
     v4 = 0LL;
     v3 = &v9;
-    v10 = 0LL;
-    v2 = 0LL;
+    v10.lpVtbl = 0LL;
+    lpVtbl = 0LL;
     v5 = 6;
   }
-  *v3 = 0LL;
-  *a1 = v2;
+  v3->lpVtbl = 0LL;
+  *a1 = (__int64)lpVtbl;
   if ( (v5 & 4) != 0 )
   {
     v5 &= ~4u;
-    if ( v9 )
+    if ( v9.lpVtbl )
     {
       winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v9);
     }
@@ -58,13 +58,13 @@ __int64 *__fastcall `winrt::impl::make_marshaler'::`2'::marshaler::get_marshaler
       winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v10);
     }
   }
-  if ( (v5 & 1) != 0 && v7 )
+  if ( (v5 & 1) != 0 && v7.lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v7);
   }
   if ( ppunkMarshal )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&ppunkMarshal);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&ppunkMarshal);
   }
   return a1;
 }

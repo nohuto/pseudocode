@@ -99,6 +99,6 @@ LABEL_12:
            &v17,
            &v16,
            (_BYTE *)(a1 + 149),
-           (int *)&pftDueTime,
+           &pftDueTime,
            (char *)(a1 + 148));
 }

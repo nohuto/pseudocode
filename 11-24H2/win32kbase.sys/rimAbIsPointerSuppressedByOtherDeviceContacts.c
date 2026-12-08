@@ -35,53 +35,52 @@ __int64 __fastcall rimAbIsPointerSuppressedByOtherDeviceContacts(
   POINT v18; // rax
   char pointerFlags; // r15
   __int64 v20; // rdx
-  __int64 v21; // r8
-  char v22; // r12
-  char v23; // r13
+  char v21; // r12
+  char v22; // r13
   __int64 UserSessionState; // rax
-  __int64 v26; // [rsp+28h] [rbp-E0h]
-  __int64 v27; // [rsp+30h] [rbp-D8h]
-  __int64 v28; // [rsp+38h] [rbp-D0h]
-  __int64 v29; // [rsp+40h] [rbp-C8h]
-  __int128 v30; // [rsp+90h] [rbp-78h] BYREF
-  POINT *v31; // [rsp+A0h] [rbp-68h]
-  __int128 v32; // [rsp+A8h] [rbp-60h] BYREF
-  __int64 v33; // [rsp+B8h] [rbp-50h]
-  tagPOINTER_INFO v34; // [rsp+C8h] [rbp-40h] BYREF
-  __int128 v35; // [rsp+128h] [rbp+20h] BYREF
-  __int64 v36; // [rsp+138h] [rbp+30h]
+  __int64 v25; // [rsp+28h] [rbp-E0h]
+  __int64 v26; // [rsp+30h] [rbp-D8h]
+  __int64 v27; // [rsp+38h] [rbp-D0h]
+  __int64 v28; // [rsp+40h] [rbp-C8h]
+  __int128 v29; // [rsp+90h] [rbp-78h] BYREF
+  POINT *v30; // [rsp+A0h] [rbp-68h]
+  __int128 v31; // [rsp+A8h] [rbp-60h] BYREF
+  __int64 v32; // [rsp+B8h] [rbp-50h]
+  tagPOINTER_INFO v33; // [rsp+C8h] [rbp-40h] BYREF
+  __int128 v34; // [rsp+128h] [rbp+20h] BYREF
+  __int64 v35; // [rsp+138h] [rbp+30h]
 
-  if ( !*(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 236) )
+  if ( !*(_DWORD *)(W32GetUserSessionState(a1, a2) + 236) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 329);
   }
   if ( a1->pointerType != (unsigned int)RIMGetPointerInputType(a3, v8, v9) )
   {
-    active = RIMCmActiveContactsBeginNoButton((__int64)&v32, a3);
+    active = RIMCmActiveContactsBeginNoButton((__int64)&v31, a3);
     v11 = *(POINT **)(active + 16);
-    v30 = *(_OWORD *)active;
-    v31 = v11;
+    v29 = *(_OWORD *)active;
+    v30 = v11;
     while ( 1 )
     {
-      RIMCmActiveContactsEnd((__int64)&v35, a3);
+      RIMCmActiveContactsEnd((__int64)&v34, a3);
+      v31 = v34;
       v32 = v35;
-      v33 = v36;
-      if ( !tagLIST_TABLE_ITERATOR::operator!=((__int64)&v30, (__int64)&v32) )
+      if ( !tagLIST_TABLE_ITERATOR::operator!=((__int64)&v29, (__int64)&v31) )
       {
         return 0LL;
       }
-      v12 = v31;
-      x = v31[2].x;
+      v12 = v30;
+      x = v30[2].x;
       v14 = a4 != 0 ? 2672LL : 2432LL;
-      v15 = *(_OWORD *)((char *)&v31->x + v14);
-      *(_OWORD *)&v34.pointerType = *(_OWORD *)((char *)&v31[-2].x + v14);
-      *(_OWORD *)&v34.sourceDevice = v15;
-      v16 = *(_OWORD *)((char *)&v31[4].x + v14);
-      *(_OWORD *)&v34.ptPixelLocation.x = *(_OWORD *)((char *)&v31[2].x + v14);
-      *(_OWORD *)&v34.ptPixelLocationRaw.x = v16;
-      v17 = *(_OWORD *)((char *)&v31[8].x + v14);
-      *(_OWORD *)&v34.dwTime = *(_OWORD *)((char *)&v31[6].x + v14);
-      *(_OWORD *)&v34.PerformanceCount = v17;
+      v15 = *(_OWORD *)((char *)&v30->x + v14);
+      *(_OWORD *)&v33.pointerType = *(_OWORD *)((char *)&v30[-2].x + v14);
+      *(_OWORD *)&v33.sourceDevice = v15;
+      v16 = *(_OWORD *)((char *)&v30[4].x + v14);
+      *(_OWORD *)&v33.ptPixelLocation.x = *(_OWORD *)((char *)&v30[2].x + v14);
+      *(_OWORD *)&v33.ptPixelLocationRaw.x = v16;
+      v17 = *(_OWORD *)((char *)&v30[8].x + v14);
+      *(_OWORD *)&v33.dwTime = *(_OWORD *)((char *)&v30[6].x + v14);
+      *(_OWORD *)&v33.PerformanceCount = v17;
       if ( (x & 2) == 0 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 350);
@@ -98,47 +97,47 @@ __int64 __fastcall rimAbIsPointerSuppressedByOtherDeviceContacts(
           goto LABEL_17;
         }
         v18 = v12[9];
-        pointerFlags = LOBYTE(v34.pointerFlags) | 2;
-        v34.pointerFlags |= 2u;
-        v34.pointerType = 3;
-        v34.ptHimetricLocation = v18;
+        pointerFlags = LOBYTE(v33.pointerFlags) | 2;
+        v33.pointerFlags |= 2u;
+        v33.pointerType = 3;
+        v33.ptHimetricLocation = v18;
       }
       else
       {
-        pointerFlags = v34.pointerFlags;
+        pointerFlags = v33.pointerFlags;
       }
       if ( (pointerFlags & 2) != 0
         && rimAbIsPointerSuppressedByPointer(
              (struct DEVICE_OUTPUT_CONFIG *)(a2 + 156),
              a1,
              (struct DEVICE_OUTPUT_CONFIG *)(a3 + 156),
-             &v34,
+             &v33,
              (*(_DWORD *)(a2 + 368) & 8u) >> 3) )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-          || (v22 = 1, WPP_GLOBAL_Control->Level < 4u) )
+          || (v21 = 1, WPP_GLOBAL_Control->Level < 4u) )
         {
-          v22 = 0;
+          v21 = 0;
         }
-        v23 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-        if ( v22 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        if ( v21 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v20, v21);
+          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
           WPP_RECORDER_AND_TRACE_SF_dDdddDdd(
             WPP_GLOBAL_Control->Logger,
+            v21,
             v22,
-            v23,
             *(void **)(UserSessionState + 20520),
+            v25,
             v26,
             v27,
-            v28,
-            v29);
+            v28);
         }
         return 1LL;
       }
 LABEL_17:
-      RIMCmActiveContactsNext(a3, (__int64)&v30);
+      RIMCmActiveContactsNext(a3, (__int64)&v29);
     }
   }
   return 0LL;

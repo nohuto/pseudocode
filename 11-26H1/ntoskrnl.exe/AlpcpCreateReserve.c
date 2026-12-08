@@ -39,7 +39,7 @@ __int64 __fastcall AlpcpCreateReserve(unsigned __int64 *SiloContext, unsigned __
   volatile signed __int64 *v16; // rbx
   void *v17; // rdx
   AutoBoost *v18; // rbp
-  __int64 v19; // rax
+  unsigned __int64 v19; // rax
   __int64 v20; // rax
   ULONG_PTR BugCheckParameter2; // [rsp+78h] [rbp+10h] BYREF
 

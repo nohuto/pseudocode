@@ -16,10 +16,10 @@
  *     KiWaitSatisfyOther
  */
 
-char __fastcall KeRegisterObjectNotification(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall KeRegisterObjectNotification(_KTIMER *a1, __int64 a2, __int64 a3)
 {
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v7; // rcx
+  struct _LIST_ENTRY *Blink; // rcx
 
   *(_WORD *)(a3 + 16) = 1026;
   *(_QWORD *)(a3 + 24) = a2;
@@ -30,28 +30,28 @@ char __fastcall KeRegisterObjectNotification(__int64 a1, __int64 a2, __int64 a3)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
-  if ( *(int *)(a1 + 4) > 0 )
+  KiAcquireKobjectLockSafe(&a1->Header.Lock);
+  if ( a1->Header.SignalState > 0 )
   {
-    KiWaitSatisfyOther(a1);
+    KiWaitSatisfyOther((__int64)a1);
     *(_BYTE *)(a3 + 17) = 5;
     KiInsertQueueInternal(a2, (__int64 *)a3);
-    _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-    KiExitDispatcher((unsigned __int64)KeGetCurrentPrcb(), 0, 1, 0, CurrentIrql);
+    _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
+    KiExitDispatcher(KeGetCurrentPrcb(), 0, 1, 0, CurrentIrql);
     return 1;
   }
   else
   {
-    v7 = *(_QWORD **)(a1 + 16);
-    if ( *v7 != a1 + 8 )
+    Blink = a1->Header.WaitListHead.Blink;
+    if ( Blink->Flink != &a1->Header.WaitListHead )
     {
       __fastfail(3u);
     }
-    *(_QWORD *)a3 = a1 + 8;
-    *(_QWORD *)(a3 + 8) = v7;
-    *v7 = a3;
-    *(_QWORD *)(a1 + 16) = a3;
-    _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+    *(_QWORD *)a3 = &a1->Header.WaitListHead;
+    *(_QWORD *)(a3 + 8) = Blink;
+    Blink->Flink = (struct _LIST_ENTRY *)a3;
+    a1->Header.WaitListHead.Blink = (struct _LIST_ENTRY *)a3;
+    _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
     if ( KiIrqlFlags )
     {
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

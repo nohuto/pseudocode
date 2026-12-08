@@ -113,7 +113,7 @@ LABEL_12:
       (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SetSiteOnUnknown,
       0LL);
     IUnknown_Set((IUnknown **)(a1 - 16 + 8), a4);
-    SafeRelease<IViewSettings>((__int64 *)(a1 + 312));
+    SafeRelease<IViewSettings>((IUnknown *)(a1 + 312));
     DUI_WalkIUnknownElements(
       *(struct DirectUI::Element **)(a1 + 112),
       (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SetSiteOnUnknown,

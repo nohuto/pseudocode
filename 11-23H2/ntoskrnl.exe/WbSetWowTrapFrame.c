@@ -14,7 +14,7 @@ __int64 __fastcall WbSetWowTrapFrame(ULONG *a1, ULONG *a2)
   __int16 v5; // si
   int v6; // ebp
   struct _KTHREAD *CurrentThread; // rax
-  int v8; // ecx
+  ULONG v8; // ecx
   int ContextThread; // ebx
   struct _KTHREAD *v10; // rax
   bool v11; // zf

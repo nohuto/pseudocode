@@ -373,7 +373,7 @@ LABEL_31:
     v32 = Pool;
     if ( !Pool )
     {
-      MiDereferenceControlArea(v9);
+      MiDereferenceControlArea((__int64)v9);
       return 3221225626LL;
     }
     if ( v98 )
@@ -461,7 +461,7 @@ LABEL_46:
             {
               ObfDereferenceObject(v81);
             }
-            MiDereferenceControlArea(v9);
+            MiDereferenceControlArea((__int64)v9);
             ExFreePoolWithTag(v32, 0);
             return 3221225503LL;
           }
@@ -472,7 +472,7 @@ LABEL_46:
         && *(_QWORD *)(v11 + 1088)
         && (*(_DWORD *)v107 & 0x1000) == 0
         && v11 != PsSecureSystemProcess
-        && ((PspNotifyEnableMask & 1) != 0 || (PerfGlobalGroupMask & 4) != 0) )
+        && ((PspNotifyEnableMask & 1) != 0 || (PerfGlobalGroupMask[0] & 4) != 0) )
       {
         v19 |= 0x800u;
       }
@@ -506,7 +506,7 @@ LABEL_226:
         {
           if ( v104 == 0x200000 )
           {
-            MiReleaseVadEventBlocks(v44, 0LL);
+            MiReleaseVadEventBlocks(v44, 0);
           }
           v90 = *(void **)(v44 + 128);
           if ( v90 )
@@ -515,7 +515,7 @@ LABEL_226:
           }
           ExFreePoolWithTag((PVOID)v44, 0);
         }
-        MiDereferenceControlArea(v52);
+        MiDereferenceControlArea((__int64)v52);
         return (unsigned int)PerSessionProtos;
       }
       if ( (*(_DWORD *)(a2 + 60) & 1) != 0 && v104 != 0x200000 )
@@ -692,7 +692,7 @@ LABEL_263:
               {
                 v57 = v99;
               }
-              if ( (PerfGlobalGroupMask & 0x8000) != 0 )
+              if ( (PerfGlobalGroupMask[0] & 0x8000) != 0 )
               {
                 MiLogMapFileEvent(v44, 0x425u);
                 v57 = v99;
@@ -957,7 +957,7 @@ LABEL_123:
     {
       ObfDereferenceObject(v79);
     }
-    MiDereferenceControlArea(v9);
+    MiDereferenceControlArea((__int64)v9);
     ExFreePoolWithTag(v32, 0);
     return (unsigned int)LargePageVad;
   }

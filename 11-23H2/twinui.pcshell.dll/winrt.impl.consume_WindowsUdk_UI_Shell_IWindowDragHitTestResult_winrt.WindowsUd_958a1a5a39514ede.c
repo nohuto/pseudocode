@@ -11,15 +11,15 @@
  */
 
 __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction(
-        __int64 *a1)
+        RTL_SRWLOCK *a1)
 {
-  __int64 v1; // rcx
+  PVOID Ptr; // rcx
   signed int v2; // eax
   unsigned int v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *a1;
+  Ptr = a1->Ptr;
   v4 = 0;
-  v2 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v1 + 96LL))(v1, &v4);
+  v2 = (*(__int64 (__fastcall **)(PVOID, unsigned int *))(*(_QWORD *)Ptr + 96LL))(Ptr, &v4);
   if ( v2 < 0 )
   {
     winrt::throw_hresult(v2);

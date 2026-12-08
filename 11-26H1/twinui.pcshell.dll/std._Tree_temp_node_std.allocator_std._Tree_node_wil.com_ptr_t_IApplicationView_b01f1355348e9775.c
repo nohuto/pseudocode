@@ -16,16 +16,16 @@ _QWORD *__fastcall std::_Tree_temp_node<std::allocator<std::_Tree_node<wil::com_
         __int64 *a4)
 {
   __int64 size_of; // rax
-  __int64 *v8; // rax
+  char *v8; // rax
   __int64 i; // rcx
 
   *a1 = a2;
   a1[1] = 0LL;
   size_of = std::_Get_size_of_n<40>(1uLL);
-  v8 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
+  v8 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
   a1[1] = v8;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    v8 + 4,
+    (HSTRING_HEADER *)(v8 + 32),
     a4);
   *(_QWORD *)a1[1] = a3;
   *(_QWORD *)(a1[1] + 8LL) = a3;

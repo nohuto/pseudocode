@@ -18,7 +18,7 @@ __int64 __fastcall USBHwGetTransportResources(int a1, _QWORD *a2, _BYTE *a3, uns
   char v12; // dl
   unsigned int v13; // ebx
   char v14; // dl
-  unsigned __int8 *v15; // rdx
+  unsigned int *v15; // rdx
   char v16; // dl
   __int64 v17; // rsi
   char v18; // dl
@@ -121,7 +121,7 @@ __int64 __fastcall USBHwGetTransportResources(int a1, _QWORD *a2, _BYTE *a3, uns
           0xCu,
           (GUID *)&WPP_68bc925086c8316417fde9e8de5eb485_Traceguids);
       }
-      v15 = *(unsigned __int8 **)(v9 + 168);
+      v15 = *(unsigned int **)(v9 + 168);
       break;
     case 2:
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -142,7 +142,7 @@ __int64 __fastcall USBHwGetTransportResources(int a1, _QWORD *a2, _BYTE *a3, uns
           0xEu,
           (GUID *)&WPP_68bc925086c8316417fde9e8de5eb485_Traceguids);
       }
-      v15 = *(unsigned __int8 **)(v8 + 96);
+      v15 = *(unsigned int **)(v8 + 96);
       goto LABEL_62;
     case 3:
       goto LABEL_34;
@@ -165,7 +165,7 @@ __int64 __fastcall USBHwGetTransportResources(int a1, _QWORD *a2, _BYTE *a3, uns
           0xDu,
           (GUID *)&WPP_68bc925086c8316417fde9e8de5eb485_Traceguids);
       }
-      v15 = *(unsigned __int8 **)(v9 + 176);
+      v15 = *(unsigned int **)(v9 + 176);
       break;
     case 6:
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -186,14 +186,14 @@ __int64 __fastcall USBHwGetTransportResources(int a1, _QWORD *a2, _BYTE *a3, uns
           0xFu,
           (GUID *)&WPP_68bc925086c8316417fde9e8de5eb485_Traceguids);
       }
-      v15 = *(unsigned __int8 **)(v8 + 104);
+      v15 = *(unsigned int **)(v8 + 104);
 LABEL_62:
       if ( v15 )
       {
         v21 = 82;
-        if ( *(_DWORD *)v15 < 0x52u )
+        if ( *v15 < 0x52 )
         {
-          v21 = *(_DWORD *)v15;
+          v21 = *v15;
         }
         if ( !*a4 )
         {
@@ -279,7 +279,7 @@ LABEL_95:
   }
   if ( v15 )
   {
-    v21 = *v15;
+    v21 = *(unsigned __int8 *)v15;
     if ( !*a4 )
     {
 LABEL_66:
@@ -290,7 +290,7 @@ LABEL_66:
     {
       goto LABEL_95;
     }
-    v22 = *v15;
+    v22 = *(unsigned __int8 *)v15;
 LABEL_81:
     memmove(a3, v15, v22);
     *a4 = v21;

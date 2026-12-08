@@ -56,7 +56,7 @@ __int64 __fastcall HalpCmciInitializeErrorPacket(__int64 a1, __int64 a2)
     *(_QWORD *)(McaPcrContext + 16) = v3;
   }
   HalpCmcInitializeErrorPacketContents(*(GUID **)(McaPcrContext + 16));
-  *(_OWORD *)(*(_QWORD *)(McaPcrContext + 16) + 32LL) = CMCI_NOTIFY_TYPE_GUID;
+  *(GUID *)(*(_QWORD *)(McaPcrContext + 16) + 32LL) = CMCI_NOTIFY_TYPE_GUID;
   *(_QWORD *)(McaPcrContext + 24) = a1;
   if ( (_DWORD)KiIrqlFlags )
   {

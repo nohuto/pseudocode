@@ -17,7 +17,7 @@ __int64 __fastcall DesktopData::ReadVersionInfo(DesktopData *this, struct IStrea
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v2 = (_DWORD *)((char *)this + 96);
-  v3 = StreamHelper_Read<int>((__int64)this + 96, (__int64 *)a2);
+  v3 = StreamHelper_Read<int>((__int64)this + 96, a2);
   v4 = v3;
   if ( v3 < 0 )
   {

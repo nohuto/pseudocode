@@ -27,7 +27,7 @@ CortanaExperienceHelpers::Testing *__fastcall CortanaExperienceHelpers::GetStore
   _BYTE v9[48]; // [rsp+28h] [rbp-30h] BYREF
   CortanaExperienceHelpers::Testing *v10; // [rsp+80h] [rbp+28h] BYREF
   volatile signed __int32 *v11; // [rsp+88h] [rbp+30h] BYREF
-  __int64 v12; // [rsp+90h] [rbp+38h] BYREF
+  RTL_SRWLOCK v12; // [rsp+90h] [rbp+38h] BYREF
   volatile signed __int32 *v13; // [rsp+98h] [rbp+40h] BYREF
 
   v10 = a1;
@@ -46,7 +46,7 @@ CortanaExperienceHelpers::Testing *__fastcall CortanaExperienceHelpers::GetStore
       (const struct winrt::param::hstring *)&v12,
       (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v9,
       (unsigned int *)&v10);
-    if ( v12 )
+    if ( v12.Ptr )
     {
       winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
         &v12,

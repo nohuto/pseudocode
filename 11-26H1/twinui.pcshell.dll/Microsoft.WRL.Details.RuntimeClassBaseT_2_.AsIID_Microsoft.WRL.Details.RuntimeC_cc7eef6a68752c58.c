@@ -10,18 +10,18 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IThumbnailDeviceSource,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( *a2 )
+  if ( a2->Data1 )
   {
-    if ( *a2 == -336267468
-      && a2[1] == *(_DWORD *)&GUID_ebf4f734_c638_49eb_991f_652a0bc063f0.Data2
-      && a2[2] == *(_DWORD *)GUID_ebf4f734_c638_49eb_991f_652a0bc063f0.Data4
-      && a2[3] == *(_DWORD *)&GUID_ebf4f734_c638_49eb_991f_652a0bc063f0.Data4[4] )
+    if ( a2->Data1 == -336267468
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_ebf4f734_c638_49eb_991f_652a0bc063f0.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_ebf4f734_c638_49eb_991f_652a0bc063f0.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_ebf4f734_c638_49eb_991f_652a0bc063f0.Data4[4] )
     {
       *a3 = a1;
       CanCastTo = 0;
@@ -30,9 +30,9 @@ LABEL_12:
       return (unsigned int)CanCastTo;
     }
   }
-  else if ( a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-         && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-         && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  else if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+         && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+         && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
     *a3 = a1;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);

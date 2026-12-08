@@ -23,7 +23,7 @@ __int64 __fastcall InitializeSystemEffectsInterface(
 {
   __int64 v10; // rax
   bool v11; // cl
-  GUID *v12; // rax
+  struct _GUID *v12; // rax
   __int64 v13; // rdx
   int APOProcessingHostInstance; // edi
   struct APOInitSystemEffects2 *v15; // r8
@@ -116,7 +116,8 @@ LABEL_13:
       v26 = *(_DWORD *)&v32.APOInit.clsid.Data4[4];
       v16 = 56LL;
       LODWORD(v25) = 56;
-      *(_OWORD *)&v27[1] = *(_OWORD *)&v32.pAPOEndpointProperties;
+      *(_QWORD *)&v27[1] = v32.pAPOEndpointProperties;
+      *(_QWORD *)&v27[3] = v32.pAPOSystemEffectsProperties;
       pReserved = v32.pReserved;
       pDeviceCollection = v32.pDeviceCollection;
       v15 = (struct APOInitSystemEffects2 *)&v25;

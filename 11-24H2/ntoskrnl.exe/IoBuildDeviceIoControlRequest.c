@@ -52,7 +52,7 @@ PIRP __stdcall IoBuildDeviceIoControlRequest(
 {
   return IopBuildDeviceIoControlRequest(
            IoControlCode,
-           (__int64)DeviceObject,
+           DeviceObject,
            InputBuffer,
            InputBufferLength,
            (_SLIST_ENTRY *)OutputBuffer,

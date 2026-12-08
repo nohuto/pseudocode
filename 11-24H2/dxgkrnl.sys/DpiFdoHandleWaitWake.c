@@ -6,18 +6,18 @@
  *     <none>
  */
 
-NTSTATUS __fastcall DpiFdoHandleWaitWake(__int64 a1, _IRP *a2)
+NTSTATUS __fastcall DpiFdoHandleWaitWake(_DEVICE_OBJECT *a1, _IRP *a2)
 {
-  __int64 v2; // rdi
+  PVOID DeviceExtension; // rdi
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   _IO_STACK_LOCATION *v6; // rax
 
-  v2 = *(_QWORD *)(a1 + 64);
-  if ( *(_BYTE *)(v2 + 2726) )
+  DeviceExtension = a1->DeviceExtension;
+  if ( *((_BYTE *)DeviceExtension + 2726) )
   {
-    if ( _InterlockedCompareExchange((volatile signed __int32 *)(v2 + 2752), 4, 2) == 3 )
+    if ( _InterlockedCompareExchange((volatile signed __int32 *)DeviceExtension + 688, 4, 2) == 3 )
     {
-      *(_DWORD *)(v2 + 2752) = 7;
+      *((_DWORD *)DeviceExtension + 688) = 7;
       PoStartNextPowerIrp(a2);
       a2->IoStatus.Status = STATUS_CANCELLED;
       IofCompleteRequest(a2, 0);
@@ -25,7 +25,7 @@ NTSTATUS __fastcall DpiFdoHandleWaitWake(__int64 a1, _IRP *a2)
     }
     else
     {
-      *(_QWORD *)(v2 + 2760) = a2;
+      *((_QWORD *)DeviceExtension + 345) = a2;
       a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
       CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
       *(_OWORD *)&CurrentStackLocation[-1].MajorFunction = *(_OWORD *)&CurrentStackLocation->MajorFunction;
@@ -38,17 +38,17 @@ NTSTATUS __fastcall DpiFdoHandleWaitWake(__int64 a1, _IRP *a2)
       v6[-1].Context = 0LL;
       v6[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)DpiFdoWaitWakeIoCompletionRoutine;
       v6[-1].Control = -32;
-      PoCallDriver(*(PDEVICE_OBJECT *)(v2 + 160), a2);
+      PoCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 20), a2);
       return STATUS_PENDING;
     }
   }
   else
   {
-    WdLogSingleEntry1(4LL, *(_QWORD *)(a1 + 64));
+    WdLogSingleEntry1(4LL, (__int64)a1->DeviceExtension);
     WdLogGlobalForLineNumber = 111;
     PoStartNextPowerIrp(a2);
     ++a2->CurrentLocation;
     ++a2->Tail.Overlay.CurrentStackLocation;
-    return PoCallDriver(*(PDEVICE_OBJECT *)(v2 + 160), a2);
+    return PoCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 20), a2);
   }
 }

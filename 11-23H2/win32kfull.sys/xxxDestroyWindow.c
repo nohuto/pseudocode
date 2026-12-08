@@ -111,7 +111,7 @@ __int64 __fastcall xxxDestroyWindow(__int64 *a1)
   __int64 v18; // rdx
   __int64 v19; // rdx
   __int64 v20; // rdx
-  __int64 v21; // r15
+  __int64 *v21; // r15
   __int64 v22; // rax
   __int64 v23; // r9
   __int64 v24; // rcx
@@ -170,9 +170,9 @@ __int64 __fastcall xxxDestroyWindow(__int64 *a1)
   __int64 v77; // rax
   __int64 v78; // r8
   int CanDestroyDefIME; // ebx
-  __int64 v80; // rcx
+  __int64 *v80; // rcx
   struct tagWND *v81; // r9
-  __int64 v82; // r8
+  __int64 *v82; // r8
   _LIST_ENTRY *v83; // r14
   EPOINTFIX *v84; // rax
   __int64 v85; // rax
@@ -259,7 +259,7 @@ LABEL_11:
     }
     if ( IsInsideUserApiHook() )
     {
-      xxxSendMessage(a1, 144LL, 0LL);
+      xxxSendMessage((unsigned __int64 *)a1, 0x90u, 0LL, 0LL);
     }
   }
   ThreadpMenuState = GetThreadpMenuState(a1[2]);
@@ -294,7 +294,7 @@ LABEL_11:
   {
     xxxFlushPalette(a1);
   }
-  v21 = (__int64)(a1 + 17);
+  v21 = a1 + 17;
   v22 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 17));
   if ( tagCLS::RedirectedFieldatomClassName<unsigned short>::operator!=(v22 + 24, (_WORD *)(gpsi + 898LL))
     && (*(_BYTE *)(v23 + 31) & 0xC0) != 0x40
@@ -351,7 +351,7 @@ LABEL_11:
     }
     else
     {
-      xxxSetWindowPos((struct tagWND *)a1, 0, 0, (v6 << 13) + 151);
+      xxxSetWindowPos((struct tagWND *)a1, 0LL, 0, 0, 0, 0, (v6 << 13) + 151);
     }
     if ( (*(_BYTE *)(a1[5] + 31) & 0x10) != 0 )
     {
@@ -497,7 +497,7 @@ LABEL_100:
       zzzInternalDestroyCaret();
     }
 LABEL_108:
-    v21 = (__int64)(a1 + 17);
+    v21 = a1 + 17;
   }
   v67 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 15));
   if ( v67 )
@@ -550,7 +550,7 @@ LABEL_108:
   {
     goto LABEL_139;
   }
-  if ( (*(_BYTE *)(*(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64(v21) + 8) + 10LL) & 1) != 0 )
+  if ( (*(_BYTE *)(*(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v21) + 8) + 10LL) & 1) != 0 )
   {
     goto LABEL_139;
   }
@@ -564,7 +564,7 @@ LABEL_108:
     if ( HmgLockResultBase<META>::operator bool(a1 + 13)
       && (unsigned int)ImeCanDestroyDefIMEforChild(v81, (struct tagWND *)a1) )
     {
-      v80 = *((_QWORD *)v3 + 99);
+      v80 = (__int64 *)*((_QWORD *)v3 + 99);
 LABEL_134:
       xxxDestroyWindow(v80);
     }
@@ -576,7 +576,7 @@ LABEL_134:
     zzzEndDeferWinEventNotify();
     if ( CanDestroyDefIME )
     {
-      v80 = *((_QWORD *)v3 + 99);
+      v80 = (__int64 *)*((_QWORD *)v3 + 99);
       if ( v80 )
       {
         goto LABEL_134;

@@ -13,7 +13,7 @@ HRESULT __fastcall CLockScreenSettingProvider::GetTitle(CLockScreenSettingProvid
   WCHAR Buffer[264]; // [rsp+30h] [rbp-228h] BYREF
 
   *a2 = 0LL;
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x295Eu, Buffer, 260) - 1) > 0x103 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x295Eu, Buffer, 260) - 1) > 0x103 )
   {
     return -2147024774;
   }

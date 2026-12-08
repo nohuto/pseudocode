@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=2
 int SystemSettings::DataModel::_dynamic_initializer_for__c_modifierKeyOptions__()
 {
-  std::wstring::wstring((__int64)&unk_1803A4AB0, (__int64)L"SystemSettings_Accessibility_Narrator_ModifierKey_Caps");
+  std::wstring::wstring((__int64)byte_1803A4AB0, (__int64)L"SystemSettings_Accessibility_Narrator_ModifierKey_Caps");
   dword_1803A4AD0 = 1;
   byte_1803A4AD4 = 0;
   std::wstring::wstring((__int64)&unk_1803A4AD8, (__int64)L"SystemSettings_Accessibility_Narrator_ModifierKey_Insert");
@@ -21,5 +21,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_modifierKeyOptions__(
     (__int64)L"SystemSettings_Accessibility_Narrator_ModifierKey_CapsInsert");
   dword_1803A4B20 = 3;
   byte_1803A4B24 = 1;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_modifierKeyOptions__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_modifierKeyOptions__);
 }

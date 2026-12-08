@@ -18,7 +18,7 @@
 
 struct tagDDECONV *__fastcall xxxFreeDdeConv(struct tagDDECONV *a1)
 {
-  struct tagDDECONV *v1; // rbx
+  __int64 v1; // rbx
   __int64 v2; // rdx
   __int64 v3; // rcx
   struct tagTHREADINFO *v4; // rax
@@ -31,7 +31,7 @@ struct tagDDECONV *__fastcall xxxFreeDdeConv(struct tagDDECONV *a1)
   __int64 v11; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v1 = a1;
+  v1 = (__int64)a1;
   if ( !a1 )
   {
     return 0LL;
@@ -39,19 +39,19 @@ struct tagDDECONV *__fastcall xxxFreeDdeConv(struct tagDDECONV *a1)
   if ( (*((_DWORD *)a1 + 20) & 2) == 0 && (*(_BYTE *)(_HMPheFromObject(*((_QWORD *)a1 + 6)) + 25) & 1) == 0 )
   {
     v4 = PtiCurrent(v3, v2);
-    Win32HM_LockIntoThread<1>((__int64)v4, (__int64)v1, (__int64 *)BugCheckParameter3);
+    Win32HM_LockIntoThread<1>((__int64)v4, v1, (__int64 *)BugCheckParameter3);
     if ( (unsigned int)Feature_433841464__private_IsEnabledDeviceUsageNoInline() )
     {
-      *((_DWORD *)v1 + 20) |= 2u;
+      *(_DWORD *)(v1 + 80) |= 2u;
     }
-    v5 = (__int64 *)*((_QWORD *)v1 + 5);
+    v5 = *(__int64 **)(v1 + 40);
     v6 = 0LL;
     if ( v5 )
     {
       v6 = *v5;
     }
-    PostMessage(*((struct tagWND **)v1 + 6), 0x3E1u, v6, 0LL);
-    v1 = (struct tagDDECONV *)Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v7);
+    PostMessage(*(struct tagWND **)(v1 + 48), 0x3E1u, v6, 0LL);
+    v1 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v7);
     if ( !v1 )
     {
       Win32HMThreadLockBase<tagMONITOR,1,1>::~Win32HMThreadLockBase<tagMONITOR,1,1>(BugCheckParameter3, v8);
@@ -59,35 +59,35 @@ struct tagDDECONV *__fastcall xxxFreeDdeConv(struct tagDDECONV *a1)
     }
     Win32HMThreadLockBase<tagMONITOR,1,1>::~Win32HMThreadLockBase<tagMONITOR,1,1>(BugCheckParameter3, v8);
   }
-  if ( *((_QWORD *)v1 + 4)
-    && (_InterlockedCompareExchange((volatile signed __int32 *)(*((_QWORD *)v1 + 2) + 536LL), 0, 0) & 1) != 0 )
+  if ( *(_QWORD *)(v1 + 32)
+    && (_InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v1 + 16) + 536LL), 0, 0) & 1) != 0 )
   {
-    *(_DWORD *)(*((_QWORD *)v1 + 4) + 80LL) |= 2u;
+    *(_DWORD *)(*(_QWORD *)(v1 + 32) + 80LL) |= 2u;
   }
-  UnlinkConv(v1);
-  v9 = *((_QWORD *)v1 + 11);
+  UnlinkConv((struct tagDDECONV *)v1);
+  v9 = *(_QWORD *)(v1 + 88);
   if ( v9 )
   {
     --*(_WORD *)(v9 + 90);
-    v10 = *((_QWORD *)v1 + 11);
+    v10 = *(_QWORD *)(v1 + 88);
     if ( !*(_WORD *)(v10 + 90) && !*(_WORD *)(v10 + 88) )
     {
       SeDeleteClientSecurity((PSECURITY_CLIENT_CONTEXT)(v10 + 16));
-      Win32FreePool(*((void **)v1 + 11));
+      Win32FreePool(*(void **)(v1 + 88));
     }
-    *((_QWORD *)v1 + 11) = 0LL;
+    *(_QWORD *)(v1 + 88) = 0LL;
   }
-  HMAssignmentUnlock((__int64)v1 + 32);
-  HMAssignmentUnlock((__int64)v1 + 48);
-  HMAssignmentUnlock((__int64)v1 + 40);
-  if ( !(unsigned int)HMMarkObjectDestroy((__int64)v1) )
+  HMAssignmentUnlock(v1 + 32);
+  HMAssignmentUnlock(v1 + 48);
+  HMAssignmentUnlock(v1 + 40);
+  if ( !(unsigned int)HMMarkObjectDestroy(v1) )
   {
-    return v1;
+    return (struct tagDDECONV *)v1;
   }
-  while ( *((_QWORD *)v1 + 7) )
+  while ( *(_QWORD *)(v1 + 56) )
   {
-    PopState(v1, v11);
+    PopState((struct tagDDECONV *)v1, v11);
   }
-  HMFreeObject((__int64)v1);
+  HMFreeObject(v1);
   return 0LL;
 }

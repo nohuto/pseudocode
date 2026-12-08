@@ -33,7 +33,7 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
   unsigned __int64 v8; // r15
   _KPROCESS *Process; // rcx
   volatile _KAFFINITY_EX *ActiveProcessors; // r13
-  __int64 p_Blink; // r12
+  _KPROCESS *v11; // r12
   __int64 *ProcessorFlushList; // r14
   char v13; // si
   int v14; // edi
@@ -49,7 +49,7 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
   __int64 v25; // r9
   __int64 v26; // r10
   unsigned __int64 v27; // r11
-  unsigned __int64 v28; // rbp
+  unsigned __int64 SizeOfBitMap; // rbp
   unsigned __int64 v29; // rbp
   __int64 v30; // rdx
   _QWORD *i; // rdi
@@ -57,7 +57,7 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
   unsigned int v33; // [rsp+34h] [rbp-74h] BYREF
   int v34; // [rsp+38h] [rbp-70h]
   unsigned __int64 LockedVadEvent; // [rsp+40h] [rbp-68h]
-  unsigned __int64 *v36; // [rsp+48h] [rbp-60h]
+  _RTL_BITMAP_EX *v36; // [rsp+48h] [rbp-60h]
   volatile _KAFFINITY_EX *v37; // [rsp+50h] [rbp-58h]
   unsigned __int64 v38; // [rsp+58h] [rbp-50h]
   char v39; // [rsp+B0h] [rbp+8h]
@@ -75,13 +75,13 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
   Process = KeGetCurrentThread()->ApcState.Process;
   v34 = v4 & 1;
   ActiveProcessors = Process[2].ActiveProcessors;
-  p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+  v11 = (_KPROCESS *)((char *)Process + 1024);
   v37 = ActiveProcessors;
   if ( (v4 & 1) != 0 )
   {
     v4 = a4;
     LockedVadEvent = MiLocateLockedVadEvent(a3, 4);
-    v36 = (unsigned __int64 *)(LockedVadEvent + 16);
+    v36 = (_RTL_BITMAP_EX *)(LockedVadEvent + 16);
     ActiveProcessors = v37;
   }
   else
@@ -90,7 +90,7 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
     LockedVadEvent = 0LL;
   }
   ProcessorFlushList = v5;
-  v39 = MiLockWorkingSetShared(p_Blink);
+  v39 = MiLockWorkingSetShared(v11);
   v13 = v39;
   if ( v7 <= v8 )
   {
@@ -106,12 +106,12 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
           MiReleaseProcessorFlushList();
           ProcessorFlushList = 0LL;
         }
-        MiUnlockPageTable(p_Blink, v6);
+        MiUnlockPageTable((__int64)v11, v6);
         v6 = 0LL;
-        if ( (unsigned int)MiWorkingSetIsContended(p_Blink, 0) || KeShouldYieldProcessor() )
+        if ( (unsigned int)MiWorkingSetIsContended((__int64)v11, 0) || KeShouldYieldProcessor() )
         {
-          MiUnlockWorkingSetShared(p_Blink, v13);
-          MiLockWorkingSetShared(p_Blink);
+          MiUnlockWorkingSetShared((__int64)v11, v13);
+          MiLockWorkingSetShared(v11);
         }
       }
       if ( v14 )
@@ -168,16 +168,16 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
         v24 = MiGetLeafVa(v18 + 8);
         if ( v24 <= (((*(unsigned int *)(a3 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a3 + 33) << 32)) << 12) | 0xFFF) )
         {
-          v28 = ((v24 >> 12) - v26) / v27;
+          SizeOfBitMap = ((v24 >> 12) - v26) / v27;
         }
         else
         {
-          v28 = *v36;
+          SizeOfBitMap = v36->SizeOfBitMap;
         }
-        v29 = v28 - v25;
+        v29 = SizeOfBitMap - v25;
         v32 = 1;
         ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(LockedVadEvent + 8));
-        RtlClearBitsEx((__int64)v36, v38, v29);
+        RtlClearBitsEx(v36, v38, v29);
       }
       if ( !NextPageTable )
       {
@@ -194,7 +194,12 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
             if ( !ProcessorFlushList )
             {
               ProcessorFlushList = MiGetProcessorFlushList();
-              MiInitializeTbFlushList((__int64)ProcessorFlushList, p_Blink, *((_DWORD *)ProcessorFlushList + 3), 0, 10);
+              MiInitializeTbFlushList(
+                (__int64)ProcessorFlushList,
+                (__int64)v11,
+                *((_DWORD *)ProcessorFlushList + 3),
+                0,
+                10);
             }
             MiMakePteClean(v15, v17, (__int64)ProcessorFlushList);
           }
@@ -225,9 +230,9 @@ char __fastcall MiMoveDirtyBitsToPfns(unsigned __int64 a1, unsigned __int64 a2, 
     }
     if ( v6 )
     {
-      MiUnlockPageTable(p_Blink, v6);
+      MiUnlockPageTable((__int64)v11, v6);
     }
     v13 = v39;
   }
-  return MiUnlockWorkingSetShared(p_Blink, v13);
+  return MiUnlockWorkingSetShared((__int64)v11, v13);
 }

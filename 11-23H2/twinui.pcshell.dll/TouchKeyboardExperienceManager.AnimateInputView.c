@@ -45,7 +45,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::AnimateInputView(
   tagRECT *p_Rect; // rcx
   int v19; // eax
   unsigned int v20; // r14d
-  char v21; // al
+  __int64 v21; // rax
   __int64 *v22; // rcx
   __int64 v23; // rax
   int v24; // ebx
@@ -173,9 +173,9 @@ __int64 __fastcall TouchKeyboardExperienceManager::AnimateInputView(
   }
   if ( !v4 )
   {
-    v21 = *((_BYTE *)this + 937);
+    v21 = *((unsigned __int8 *)this + 937);
     *((_BYTE *)this + 937) = 0;
-    if ( v21 )
+    if ( (_BYTE)v21 )
     {
       v34[0] = 0;
       v33 = 1;

@@ -18,7 +18,7 @@ __int64 __fastcall PopRequestCompletion(__int64 a1, IRP *a2, __int64 a3)
 {
   ULONG_PTR v3; // rdi
   char v5; // r14
-  int *v7; // rbp
+  IO_STATUS_BLOCK *p_IoStatus; // rbp
   __int64 v9; // rax
   __int64 v10; // rax
   __int64 v11; // rcx
@@ -29,7 +29,7 @@ __int64 __fastcall PopRequestCompletion(__int64 a1, IRP *a2, __int64 a3)
   {
     PopFxNotifyPreDIrpCompletion(v3, (__int64)a2, a2->IoStatus.Status);
   }
-  v7 = (int *)&a2->IoStatus.0;
+  p_IoStatus = &a2->IoStatus;
   if ( *(_QWORD *)(a3 + 216) )
   {
     guard_dispatch_icall_no_overrides(*(_QWORD *)(a3 + 232));
@@ -41,13 +41,13 @@ __int64 __fastcall PopRequestCompletion(__int64 a1, IRP *a2, __int64 a3)
   else
   {
     PopDiagTraceIrpFinish((__int64)a2);
-    if ( *v7 >= 0 )
+    if ( p_IoStatus->Status >= 0 )
     {
       if ( *(_BYTE *)(a3 + 240) )
       {
         PopUpdateWakeSource(*(PVOID *)(a3 + 24));
       }
-      if ( *v7 >= 0 )
+      if ( p_IoStatus->Status >= 0 )
       {
         v9 = *(_QWORD *)(a3 + 24);
         if ( v9 )

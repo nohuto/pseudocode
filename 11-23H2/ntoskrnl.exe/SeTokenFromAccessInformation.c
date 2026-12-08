@@ -19,7 +19,7 @@ NTSTATUS SeTokenFromAccessInformation(
   }
   else
   {
-    SepTokenFromAccessInformation((__int64)AccessInformation, (__int64)Token);
+    SepTokenFromAccessInformation(AccessInformation, (__int64)Token);
     return 0;
   }
 }

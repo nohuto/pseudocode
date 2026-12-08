@@ -75,5 +75,5 @@ void KeFlushQueuedDpcs(void)
     }
     v2 = v9.Bitmap[v3];
   }
-  KeGenericProcessorCallback((__int64 *)&v8, (char (__fastcall *)(__int64, __int64))KiFlushQueuedDpcsWorker, 0LL, 2);
+  KeGenericProcessorCallback(&v8, (char (__fastcall *)(__int64, __int64))KiFlushQueuedDpcsWorker, 0LL, 2);
 }

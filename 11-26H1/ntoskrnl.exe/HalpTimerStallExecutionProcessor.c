@@ -48,7 +48,7 @@ void __fastcall HalpTimerStallExecutionProcessor(__int64 a1, __int64 a2, char a3
   char v37; // [rsp+30h] [rbp-98h]
   unsigned int v38[3]; // [rsp+34h] [rbp-94h] BYREF
   __int128 v39; // [rsp+40h] [rbp-88h] BYREF
-  __int128 v40; // [rsp+50h] [rbp-78h] BYREF
+  _GROUP_AFFINITY v40; // [rsp+50h] [rbp-78h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+60h] [rbp-68h] BYREF
   int v42; // [rsp+C0h] [rbp-8h]
 
@@ -69,14 +69,14 @@ void __fastcall HalpTimerStallExecutionProcessor(__int64 a1, __int64 a2, char a3
   v8 = *((_DWORD *)KiGlobalState + KeGetPcr()->Prcb.Number);
   v9 = 1LL << v8;
   *(_QWORD *)&v39 = 0LL;
-  *((_QWORD *)&v40 + 1) = (unsigned __int16)(v8 >> 6);
-  *(_QWORD *)&v40 = 1LL << v8;
+  *(_QWORD *)&v40.Group = (unsigned __int16)(v8 >> 6);
+  v40.Mask = 1LL << v8;
   if ( (unsigned __int16)(v8 >> 6) < KeActiveProcessors.Count
     && (v10 = (unsigned __int16)(v8 >> 6), (v9 & KeActiveProcessors.Bitmap[v10]) != 0) )
   {
     v11 = 1;
     v9 &= KeActiveProcessors.Bitmap[v10];
-    *(_QWORD *)&v40 = v9;
+    v40.Mask = v9;
   }
   else
   {
@@ -99,7 +99,7 @@ void __fastcall HalpTimerStallExecutionProcessor(__int64 a1, __int64 a2, char a3
   {
     do
     {
-      KeYieldProcessorEx(v38);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)v38);
     }
     while ( *(_QWORD *)(CurrentThread + 64) );
   }
@@ -164,7 +164,7 @@ LABEL_19:
     goto LABEL_21;
   }
 LABEL_20:
-  KiSetSystemAffinityThread(CurrentThread, CurrentPrcb, 0LL, (__int64)&v40, 0x800u, (__int64 *)&v39);
+  KiSetSystemAffinityThread((struct _KTHREAD *)CurrentThread, CurrentPrcb, 0LL, &v40, 0x800u, (__int64 *)&v39);
 LABEL_21:
   KiProcessDeferredReadyList(CurrentPrcb, (_QWORD **)&v39, CurrentIrql);
   PreviousAffinity = v7;
@@ -172,7 +172,7 @@ LABEL_21:
   if ( v11 && (WORD2(xmmword_140FC1C10) & 0x200) != 0 )
   {
     KiCpuPartitionCheckAffinitization(
-      *(_QWORD *)(CurrentThread + 544),
+      *(_KPROCESS **)(CurrentThread + 544),
       CurrentThread,
       *(struct _KAFFINITY_EX **)(CurrentThread + 576),
       1u);

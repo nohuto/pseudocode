@@ -61,7 +61,7 @@ LABEL_4:
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
     v2 = v12;
-    v7 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall *)(void *), __int64, __int64))(**(_QWORD **)(*((_QWORD *)v12 + 2) + 5720LL)
+    v7 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall *)(char *), __int64, __int64))(**(_QWORD **)(*((_QWORD *)v12 + 2) + 5720LL)
                                                                                              + 152LL))(
            *(_QWORD *)(*((_QWORD *)v12 + 2) + 5720LL),
            CManipulation::s_ResetDeltaProperties,

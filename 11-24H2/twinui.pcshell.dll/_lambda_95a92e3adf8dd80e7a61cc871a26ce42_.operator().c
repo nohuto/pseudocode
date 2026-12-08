@@ -19,8 +19,8 @@ void lambda_95a92e3adf8dd80e7a61cc871a26ce42_::operator()(__int64 a1, __int64 a2
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   __int64 v6; // [rsp+38h] [rbp+10h] BYREF
   volatile signed __int32 *v7; // [rsp+48h] [rbp+20h] BYREF
-  va_list va; // [rsp+48h] [rbp+20h]
   va_list va1; // [rsp+50h] [rbp+28h] BYREF
+  va_list va; // [rsp+48h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

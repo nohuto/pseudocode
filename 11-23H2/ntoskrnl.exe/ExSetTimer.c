@@ -35,10 +35,10 @@ BOOLEAN ExSetTimer(PEX_TIMER Timer, LONGLONG DueTime, LONGLONG Period, PEXT_SET_
     v11[0] = Period;
     KeBugCheckEx(0xC7u, 9uLL, 4uLL, (ULONG_PTR)v11, 0LL);
   }
-  if ( Parameters && !ExpTimerSetParametersAreValid((__int64)Parameters) )
+  if ( Parameters && !ExpTimerSetParametersAreValid(Parameters) )
   {
     KeBugCheckEx(0xC7u, 9uLL, 1uLL, v9, BugCheckParameter4);
   }
   ExpCheckForFreedEnhancedTimer((ULONG_PTR)Timer);
-  return KeSetTimer2((__int64)Timer, DueTime, Period, (__int64)Parameters);
+  return KeSetTimer2((__int64)Timer, DueTime, Period, Parameters);
 }

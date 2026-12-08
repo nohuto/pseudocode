@@ -23,7 +23,7 @@ __int64 __fastcall BapdWriteEtwEvents(ULONGLONG a1, unsigned __int64 a2, unsigne
   REGHANDLE v6; // r14
   NTSTATUS v8; // eax
   unsigned __int64 v9; // rsi
-  __int128 *v10; // r15
+  const GUID *v10; // r15
   NTSTATUS v11; // eax
   unsigned int v12; // edi
   __int64 v13; // r10
@@ -53,7 +53,7 @@ __int64 __fastcall BapdWriteEtwEvents(ULONGLONG a1, unsigned __int64 a2, unsigne
   __int64 v37; // rdx
   char v39; // [rsp+40h] [rbp-79h]
   NTSTATUS v40; // [rsp+44h] [rbp-75h]
-  __int128 *v41; // [rsp+48h] [rbp-71h]
+  const GUID *v41; // [rsp+48h] [rbp-71h]
   unsigned __int64 v42; // [rsp+50h] [rbp-69h]
   int Data; // [rsp+60h] [rbp-59h] BYREF
   REGHANDLE RegHandle; // [rsp+68h] [rbp-51h] BYREF
@@ -144,10 +144,10 @@ __int64 __fastcall BapdWriteEtwEvents(ULONGLONG a1, unsigned __int64 a2, unsigne
         }
         if ( v28 )
         {
-          v29 = *(_QWORD *)v10 - v25;
-          if ( *(_QWORD *)v10 == v25 )
+          v29 = *(_QWORD *)&v10->Data1 - v25;
+          if ( *(_QWORD *)&v10->Data1 == v25 )
           {
-            v29 = *((_QWORD *)v10 + 1) - *(_QWORD *)(a2 + 40);
+            v29 = *(_QWORD *)v10->Data4 - *(_QWORD *)(a2 + 40);
           }
           if ( v29 )
           {
@@ -165,7 +165,7 @@ __int64 __fastcall BapdWriteEtwEvents(ULONGLONG a1, unsigned __int64 a2, unsigne
               goto LABEL_65;
             }
             v27 = v47;
-            v41 = (__int128 *)(a2 + 32);
+            v41 = (const GUID *)(a2 + 32);
             if ( *(_BYTE *)(a2 + 51) == 11 )
             {
               EtwSetInformation(v47, EventProviderSetTraits, (PVOID)EventInformation.Ptr, EventInformation.Size);

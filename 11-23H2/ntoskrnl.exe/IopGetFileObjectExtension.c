@@ -27,13 +27,13 @@
  *     <none>
  */
 
-__int64 __fastcall IopGetFileObjectExtension(__int64 a1, int a2, _QWORD *a3)
+__int64 __fastcall IopGetFileObjectExtension(PFILE_OBJECT a1, int a2, _QWORD *a3)
 {
-  _QWORD *v3; // r9
+  _QWORD *FileObjectExtension; // r9
   __int64 result; // rax
 
-  v3 = *(_QWORD **)(a1 + 208);
-  if ( !v3 )
+  FileObjectExtension = a1->FileObjectExtension;
+  if ( !FileObjectExtension )
   {
     if ( a3 )
     {
@@ -41,14 +41,14 @@ __int64 __fastcall IopGetFileObjectExtension(__int64 a1, int a2, _QWORD *a3)
     }
     return 0LL;
   }
-  if ( v3 == IopRevocationExtension )
+  if ( FileObjectExtension == IopRevocationExtension )
   {
     return 0LL;
   }
-  result = v3[a2 + 1];
+  result = FileObjectExtension[a2 + 1];
   if ( a3 )
   {
-    *a3 = v3;
+    *a3 = FileObjectExtension;
   }
   return result;
 }

@@ -15,14 +15,14 @@
 
 void __fastcall MiFreeLargeInitializationCodePages(__int64 a1, __int64 a2, __int64 a3)
 {
-  __int64 v5; // rdx
+  int v5; // edx
   __int64 v6; // r8
   __int64 i; // rdi
   __int64 v8; // rbx
   unsigned __int8 CurrentIrql; // bp
   __int64 v10; // rax
   unsigned __int64 DemandZeroPte; // rax
-  unsigned int v12; // [rsp+58h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+58h] [rbp+20h] BYREF
 
   if ( (unsigned int)MiGetPfnSlabType(a1) == 9 )
   {
@@ -44,7 +44,7 @@ void __fastcall MiFreeLargeInitializationCodePages(__int64 a1, __int64 a2, __int
         LOBYTE(v5) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v5);
       }
-      v12 = 0;
+      v12.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 - 24), 0x3FuLL) )
       {
         do
@@ -75,8 +75,7 @@ void __fastcall MiFreeLargeInitializationCodePages(__int64 a1, __int64 a2, __int
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v5) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }

@@ -23,7 +23,7 @@ void __fastcall MiDeleteKernelStack(__int64 a1, char a2)
   unsigned __int64 v5; // rsi
   __int64 v6; // rbp
   unsigned __int64 v7; // rdi
-  unsigned __int64 v8; // r12
+  __int64 v8; // r12
   unsigned __int64 v9; // r14
   unsigned __int8 v10; // al
   __int64 v11; // rbx
@@ -67,7 +67,7 @@ void __fastcall MiDeleteKernelStack(__int64 a1, char a2)
   v20 = v7;
   v8 = v7;
   v9 = v7 + 8 * v3;
-  v10 = MiLockWorkingSetShared((__int64)&unk_140C69FC0);
+  v10 = MiLockWorkingSetShared((_KPROCESS *)&unk_140C69FC0);
   v24 = v10;
   if ( v7 >= v9 )
   {
@@ -134,8 +134,8 @@ LABEL_7:
   }
   v10 = v24;
 LABEL_16:
-  MiUnlockWorkingSetShared(&unk_140C69FC0, v10);
-  if ( (_UNKNOWN *)v6 != &MiSystemPartition
+  MiUnlockWorkingSetShared((__int64)&unk_140C69FC0, v10);
+  if ( (unsigned __int16 *)v6 != MiSystemPartition
     || (_InterlockedExchangeAdd64(&qword_140C69A88, -v4),
         CurrentPrcb = KeGetCurrentPrcb(),
         v13 = *(_QWORD *)&v21[0],
@@ -187,6 +187,6 @@ LABEL_16:
     _InterlockedExchangeAdd64((volatile signed __int64 *)(v6 + 17280), v13);
   }
 LABEL_21:
-  MiReleasePtes(&unk_140C684C8, v8, (unsigned int)v3);
+  MiReleasePtes((__int64)&unk_140C684C8, v8, v3);
   MiReturnCommit(v6, v4 - *((_QWORD *)&v21[0] + 1));
 }

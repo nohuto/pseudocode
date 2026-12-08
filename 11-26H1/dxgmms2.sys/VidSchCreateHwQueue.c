@@ -13,7 +13,12 @@
  *     VidSchTerminateHwQueue
  */
 
-__int64 __fastcall VidSchCreateHwQueue(__int64 a1, __int64 a2, __int64 a3, __int64 *a4, __int64 a5)
+__int64 __fastcall VidSchCreateHwQueue(
+        __int64 a1,
+        __int64 a2,
+        struct _DXGKARG_QUERYADAPTERINFO *a3,
+        __int64 *a4,
+        __int64 a5)
 {
   __int64 v5; // r13
   int NativeFenceLog; // edi
@@ -51,10 +56,10 @@ __int64 __fastcall VidSchCreateHwQueue(__int64 a1, __int64 a2, __int64 a3, __int
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-50h] BYREF
   __int64 v41; // [rsp+48h] [rbp-38h] BYREF
   int v42; // [rsp+50h] [rbp-30h]
-  int v43; // [rsp+54h] [rbp-2Ch]
+  int pInputData; // [rsp+54h] [rbp-2Ch]
   __int64 v44; // [rsp+58h] [rbp-28h]
   __int128 v45; // [rsp+60h] [rbp-20h]
-  __int64 v46; // [rsp+70h] [rbp-10h]
+  HANDLE hKmdProcessHandle; // [rsp+70h] [rbp-10h]
   __int64 v47; // [rsp+78h] [rbp-8h]
   __int64 v49; // [rsp+C8h] [rbp+48h]
   bool v51; // [rsp+E0h] [rbp+60h]
@@ -63,13 +68,13 @@ __int64 __fastcall VidSchCreateHwQueue(__int64 a1, __int64 a2, __int64 a3, __int
   NativeFenceLog = 0;
   if ( a3 )
   {
-    v9 = *(_DWORD *)(a3 + 4);
+    v9 = *((_DWORD *)&a3->Type + 1);
   }
   else
   {
     v9 = *(_DWORD *)(a5 + 4);
   }
-  v10 = a3;
+  v10 = (__int64)a3;
   v11 = (v9 & 8) != 0;
   if ( !a3 )
   {
@@ -144,10 +149,10 @@ __int64 __fastcall VidSchCreateHwQueue(__int64 a1, __int64 a2, __int64 a3, __int
   {
     v27 = *(_QWORD *)(a2 + 48);
     v28 = *(_QWORD *)(v49 + 8);
-    v42 = *(_DWORD *)(a3 + 4);
-    v44 = *(_QWORD *)(a3 + 16);
-    v43 = *(_DWORD *)(a3 + 8);
-    v46 = *(_QWORD *)(a3 + 40);
+    v42 = *((_DWORD *)&a3->Type + 1);
+    v44 = *(_QWORD *)&a3->InputDataSize;
+    pInputData = (int)a3->pInputData;
+    hKmdProcessHandle = a3->hKmdProcessHandle;
     v45 = 0LL;
     v47 = 0LL;
     v41 = 0LL;

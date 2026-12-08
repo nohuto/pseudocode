@@ -14,10 +14,10 @@ __int64 *__fastcall winrt::impl::heap_implements_winrt::Windows::Internal::Shell
         __int64 *a1,
         char a2)
 {
-  __int64 *v4; // rcx
+  RTL_SRWLOCK *v4; // rcx
 
-  v4 = a1 + 9;
-  if ( *v4 )
+  v4 = (RTL_SRWLOCK *)(a1 + 9);
+  if ( v4->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v4);
   }

@@ -54,7 +54,7 @@ __int64 __fastcall zzzLockWindowUpdate2(struct tagWND *a1, __int64 a2)
   __int64 v32; // rbp
   __int64 v33; // rcx
   char *i; // rbx
-  BOOL v35; // edi
+  _BOOL8 v35; // rdi
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = a2;
@@ -112,11 +112,11 @@ LABEL_9:
         {
           v32 = *(_QWORD *)(W32GetUserSessionState(v19) + 44280);
           SetRectRgnIndirect(v32, (__int64)(i + 24));
-          v35 = GreCombineRgn(v32, v32, *((_QWORD *)i + 5), 4LL) != 1;
+          v35 = (unsigned int)GreCombineRgn(v32, v32, *((_QWORD *)i + 5), 4LL) != 1;
         }
         else
         {
-          v35 = 0;
+          LODWORD(v35) = 0;
         }
         FreeSpb(i);
         if ( !v35 )

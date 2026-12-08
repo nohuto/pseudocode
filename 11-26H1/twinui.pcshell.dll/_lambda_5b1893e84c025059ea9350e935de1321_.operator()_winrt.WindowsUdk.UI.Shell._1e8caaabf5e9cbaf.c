@@ -28,33 +28,33 @@ void __fastcall lambda_5b1893e84c025059ea9350e935de1321_::operator()_winrt::Wind
   float *v9; // rbx
   float *v10; // rax
   __int64 v11; // rdx
-  __int128 v12; // [rsp+20h] [rbp-50h] BYREF
-  __int128 v13; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v14; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v15; // [rsp+50h] [rbp-20h] BYREF
+  struct tagRECT v12; // [rsp+20h] [rbp-50h] BYREF
+  struct tagRECT v13; // [rsp+30h] [rbp-40h] BYREF
+  struct tagRECT v14; // [rsp+40h] [rbp-30h] BYREF
+  struct tagRECT v15; // [rsp+50h] [rbp-20h] BYREF
   char v16; // [rsp+90h] [rbp+20h] BYREF
-  __int64 v17; // [rsp+98h] [rbp+28h] BYREF
+  struct IUnknown v17; // [rsp+98h] [rbp+28h] BYREF
   float v18; // [rsp+A8h] [rbp+38h] BYREF
 
-  v17 = a2;
+  v17.lpVtbl = (IUnknownVtbl *)a2;
   if ( *(_QWORD *)a1 )
   {
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       a3,
       &v17);
     v4 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
-                    &v17,
+                    (__int64 *)&v17,
                     &v12);
     v5 = v4[3]
        + *((float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
-                      &v17,
+                      (__int64 *)&v17,
                       &v13)
          + 1);
     v6 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::StaticSafeWorkArea(
-                    &v17,
+                    (__int64 *)&v17,
                     &v14);
     v7 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::StaticSafeWorkArea(
-                    &v17,
+                    (__int64 *)&v17,
                     &v15);
     v8 = Windows::Foundation::Point::Point(
            (Windows::Foundation::Point *)&v16,
@@ -65,11 +65,11 @@ void __fastcall lambda_5b1893e84c025059ea9350e935de1321_::operator()_winrt::Wind
       *(__int64 **)(a1 + 8),
       _mm_unpacklo_ps((__m128)*(unsigned int *)v8, (__m128)*((unsigned int *)v8 + 1)).m128_i64[0]);
     v9 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
-                    &v17,
+                    (__int64 *)&v17,
                     &v15)
        + 3;
     v10 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
-                     &v17,
+                     (__int64 *)&v17,
                      &v14);
     XamlSwitcherTelemetry::DisplayMonitorInfoUpdate<float,float,double const &>(v10 + 3, v9, (double *)(a1 + 16));
     WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewTimelinePublicNonVirtuals::OnDisplayMonitorInfoChanged(

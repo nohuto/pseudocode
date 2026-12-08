@@ -56,7 +56,7 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::PrependDefaultApp(
     LODWORD(v13) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x2DF,
-                     (unsigned int)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
+                     (__int64)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
                      v7);
     return (unsigned int)v13;
   }

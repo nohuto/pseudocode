@@ -20,7 +20,7 @@ __int64 __fastcall CAgileEnumerableObjectCollection::AddObject(
         struct IUnknown *a2)
 {
   __int64 v3; // rsi
-  volatile signed __int32 *v4; // r14
+  struct IUnknown *v4; // r14
   char v5; // bp
   int v6; // edi
   __int64 v7; // rcx
@@ -56,7 +56,7 @@ LABEL_2:
          &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
          &v21) >= 0 )
   {
-    v4 = (volatile signed __int32 *)a2;
+    v4 = a2;
     *(_QWORD *)&v20 = a2;
     ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
     v7 = v21;
@@ -87,7 +87,7 @@ LABEL_2:
     }
     else
     {
-      v4 = v10;
+      v4 = (struct IUnknown *)v10;
       *(_QWORD *)&v20 = v10;
       v5 = 1;
       BYTE8(v20) = 1;
@@ -198,11 +198,11 @@ LABEL_28:
   }
   if ( v5 )
   {
-    XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release(v4);
+    XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release((volatile signed __int32 *)v4);
   }
   else if ( v4 )
   {
-    (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v4 + 16LL))(v4);
+    ((void (__fastcall *)(struct IUnknown *))v4->lpVtbl->Release)(v4);
   }
   return (unsigned int)v6;
 }

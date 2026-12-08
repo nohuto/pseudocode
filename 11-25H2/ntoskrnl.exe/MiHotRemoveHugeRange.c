@@ -164,7 +164,7 @@ LABEL_15:
     {
       MiLockHugePfnInternal((__int64)v23);
       *v23 = 0LL;
-      RtlClearBitsEx((__int64)&stru_140E30230, SizeOfBitMap + v24, 1uLL);
+      RtlClearBitsEx(&stru_140E30230, SizeOfBitMap + v24, 1uLL);
       _InterlockedAnd(
         (volatile signed __int32 *)(qword_140E30248 + 4 * (((((__int64)v23 - qword_140E30240) >> 3) & 0x3FFFFFuLL) >> 5)),
         ~(1 << ((((__int64)v23 - qword_140E30240) >> 3) & 0x1F)));
@@ -177,7 +177,7 @@ LABEL_15:
   MiReleaseSpinLockExclusive(&dword_140E30280, v25);
   while ( v5 )
   {
-    RtlAvlRemoveNode((unsigned __int64 *)&v42, v5);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&v42, v5);
     if ( !a3 )
     {
       v26 = *(unsigned __int64 **)(v5 + 32);
@@ -196,7 +196,7 @@ LABEL_15:
         ++v21;
         v29 = 48 * (SetBitsAndClear + ((unsigned __int64)(*(_DWORD *)(v5 + 24) & 0x3FFFFF) << 18)) - 0x220000000000LL;
         v30 = _bittest64(v28, SetBitsAndClear);
-        Pool = (_QWORD *)MiAllocatePool(0x40uLL, 0x20uLL);
+        Pool = MiAllocatePool(0x40uLL, 0x20uLL, 1816291661);
         v40 = MiLockPageInline(v29);
         if ( v30 )
         {

@@ -860,10 +860,10 @@ LABEL_97:
       v2[24] = (__int64)EventW;
       v74 = 0LL;
       if ( SHCreateThread(
-             CMultitaskingViewServiceProvider::s_RunMTVThread,
+             (LPTHREAD_START_ROUTINE)CMultitaskingViewServiceProvider::s_RunMTVThread,
              v2,
              8u,
-             CMultitaskingViewServiceProvider::s_InitMTVThread) )
+             (LPTHREAD_START_ROUTINE)CMultitaskingViewServiceProvider::s_InitMTVThread) )
       {
         LastError = 0;
         goto LABEL_105;

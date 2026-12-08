@@ -16,19 +16,19 @@ __int64 __fastcall lambda_010207807052c40a6e15eac9f920b837_::operator()(__int64 
 {
   int Instance; // eax
   unsigned int v3; // ebx
-  __int64 (__fastcall ***v4)(_QWORD, _QWORD, _QWORD); // rbx
-  __int64 (__fastcall *v5)(_QWORD, GUID *, __int64 *); // rdi
+  struct IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v5)(struct IUnknownVtbl *, GUID *, __int64 *); // rdi
   int v6; // eax
   __int64 v7; // rbx
   int v8; // eax
   __int64 v9; // rdx
   __int64 v11; // [rsp+30h] [rbp-28h] BYREF
   __int64 v12; // [rsp+38h] [rbp-20h] BYREF
-  __int64 (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-18h] BYREF
+  IUnknown v13; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+20h]
 
-  v13 = 0LL;
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&v13);
+  v13.lpVtbl = 0LL;
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v13);
   Instance = SHExtCoCreateInstance(
                (__int64)&CLSID_ShellFileDefExt,
                0LL,
@@ -40,10 +40,10 @@ __int64 __fastcall lambda_010207807052c40a6e15eac9f920b837_::operator()(__int64 
   if ( Instance >= 0 )
   {
     v12 = 0LL;
-    v4 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v13;
-    v5 = **v13;
+    lpVtbl = v13.lpVtbl;
+    v5 = *(__int64 (__fastcall **)(struct IUnknownVtbl *, GUID *, __int64 *))v13.lpVtbl->QueryInterface;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
-    v6 = v5(v4, &GUID_e157c3a1_a532_4de2_9480_1452b7426eee, &v12);
+    v6 = v5(lpVtbl, &GUID_e157c3a1_a532_4de2_9480_1452b7426eee, &v12);
     v3 = v6;
     if ( v6 < 0 )
     {
@@ -75,10 +75,10 @@ LABEL_9:
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v11);
         goto LABEL_5;
       }
-      v8 = (*v13)[3](
-             v13,
-             *(GUID **)(*(_QWORD *)(*(_QWORD *)a1 + 1368LL) + 8LL * **(unsigned int **)(a1 + 16)),
-             (__int64 *)(**(_QWORD **)(a1 + 24) + 4LL * **(unsigned int **)(a1 + 16)));
+      v8 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, _QWORD, __int64))v13.lpVtbl->QueryInterface + 3))(
+             v13.lpVtbl,
+             *(_QWORD *)(*(_QWORD *)(*(_QWORD *)a1 + 1368LL) + 8LL * **(unsigned int **)(a1 + 16)),
+             **(_QWORD **)(a1 + 24) + 4LL * **(unsigned int **)(a1 + 16));
       v3 = v8;
       if ( v8 < 0 )
       {
@@ -97,6 +97,6 @@ LABEL_9:
     (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\defcm.cpp",
     (const char *)(unsigned int)Instance);
 LABEL_13:
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&v13);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v13);
   return v3;
 }

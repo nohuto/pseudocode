@@ -39,10 +39,11 @@ __int64 __fastcall CObservableItemCollection::OnItemsAdded(__int64 a1, int a2, _
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
       a3 = (unsigned int)*v6;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
     {
       LODWORD(v8) = a3;
-      WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, a3, a1 - 80, v8);
+      WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x15u, a3, a1 - 80, v8);
     }
     v10 = 0LL;
     LODWORD(v9) = 1;

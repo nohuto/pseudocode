@@ -14,8 +14,8 @@
 __int64 __fastcall CAPOWrapperClient::IsAudioFormatSupported(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
-        __int64 a4,
+        struct IAudioMediaType *a3,
+        struct IAudioMediaType *a4,
         struct IAudioMediaType **a5)
 {
   unsigned int v6; // r14d
@@ -52,7 +52,7 @@ LABEL_17:
   v8 = 0LL;
   if ( a3 )
   {
-    v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a3 + 40LL))(a3);
+    v8 = ((__int64 (__fastcall *)(struct IAudioMediaType *))a3->lpVtbl->GetAudioFormat)(a3);
     if ( !v8 )
     {
       v15 = -2004287480;
@@ -63,7 +63,11 @@ LABEL_17:
   v9 = 0LL;
   if ( a4 )
   {
-    v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, _QWORD))(*(_QWORD *)a4 + 40LL))(a4, a2, a3, 0LL);
+    v9 = ((__int64 (__fastcall *)(struct IAudioMediaType *, __int64, struct IAudioMediaType *, _QWORD))a4->lpVtbl->GetAudioFormat)(
+           a4,
+           a2,
+           a3,
+           0LL);
     if ( !v9 )
     {
       v15 = -2004287480;

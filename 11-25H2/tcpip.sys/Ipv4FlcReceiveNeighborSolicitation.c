@@ -22,7 +22,7 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
         __int64 *a6)
 {
   _LIST_ENTRY *Blink; // rdi
-  __int64 v7; // r13
+  UCHAR *v7; // r13
   __int64 *v8; // rsi
   IN_ADDR *v10; // r15
   _LIST_ENTRY *Flink; // rcx
@@ -48,7 +48,7 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
   if ( !Flink
     || LOBYTE(Flink[2].Blink)
     || !ExAcquireRundownProtectionCacheAwareEx((PEX_RUNDOWN_REF_CACHE_AWARE)Flink[1].Flink, 1u)
-    || (IppIndicateArpPacketsToIpsServiceChain((__int64)a1, 1, (__int64)a3, a4, v10, 0, v8),
+    || (IppIndicateArpPacketsToIpsServiceChain(a1, 1, (__int64)a3, a4, v10, 0, v8),
         ExReleaseRundownProtectionCacheAwareEx((PEX_RUNDOWN_REF_CACHE_AWARE)Blink[6].Flink[1].Flink, 1u),
         *v8) )
   {
@@ -61,13 +61,13 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
     v25 = v16;
     if ( !v15 )
     {
-      v7 = (__int64)a3;
+      v7 = a3;
     }
     v17 = IppHandleNeighborSolicitation(a1, a3, a4, v10, &v24);
     v26 = (__int64)v17;
     if ( v17 )
     {
-      Ipv4pSendNeighborAdvertisement((__int64)a1, v7, (__int64)v25, (__int64)v17);
+      Ipv4pSendNeighborAdvertisement((__int64)a1, (__int64)v7, (__int64)v25, (__int64)v17);
       IppDereferenceLocalAddress(v26);
     }
     else

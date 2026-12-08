@@ -40,7 +40,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
   __int64 v16; // rsi
   int (__fastcall *v17)(__int64, __int64, GUID *, __int64 *); // rbx
   __int64 *v18; // rax
-  __int64 v19; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int64 v20; // rcx
   int (__fastcall *v21)(__int64, __int64, GUID *, __int64 *); // rbx
   __int64 *v22; // rax
@@ -60,7 +60,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
   struct BroadcastDVRActiveAppInfo *v36; // rbx
   char v37; // cl
   int v38; // r10d
-  BOOL v39; // eax
+  _BOOL8 v39; // rax
   int v40; // ecx
   int v41; // edx
   int v42; // r8d
@@ -68,7 +68,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
   unsigned int v44; // r9d
   __int64 v45; // [rsp+30h] [rbp-39h] BYREF
   void *v46; // [rsp+38h] [rbp-31h] BYREF
-  __int64 v47; // [rsp+40h] [rbp-29h] BYREF
+  struct IUnknown v47; // [rsp+40h] [rbp-29h] BYREF
   struct IApplicationView *v48; // [rsp+48h] [rbp-21h] BYREF
   struct BroadcastDVRActiveAppInfo *v49; // [rsp+50h] [rbp-19h] BYREF
   std::_Ref_count_base *v50; // [rsp+58h] [rbp-11h]
@@ -119,11 +119,11 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
     if ( v55 == 8 )
     {
       v51 = 0LL;
-      v47 = 0LL;
+      v47.lpVtbl = 0LL;
       v17 = *(int (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v16 + 24LL);
       v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v47);
       if ( v17(v16, 1LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v18) >= 0
-        && (*(int (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v47 + 32LL))(v47, &v51) >= 0
+        && (*((int (__fastcall **)(IUnknownVtbl *, __int64 **))v47.lpVtbl->QueryInterface + 4))(v47.lpVtbl, &v51) >= 0
         && v8
         && v51 != *(__int64 **)v8 )
       {
@@ -133,7 +133,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
         if ( v21(v16, 5LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v22) >= 0 )
         {
           v53 = 0LL;
-          (*(void (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v47 + 32LL))(v47, &v53);
+          (*((void (__fastcall **)(IUnknownVtbl *, __int64 **))v47.lpVtbl->QueryInterface + 4))(v47.lpVtbl, &v53);
           *(_QWORD *)(v8 + 8) = v53;
         }
         if ( *(_BYTE *)(v8 + 16) )
@@ -193,11 +193,11 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
           v9 = v50;
         }
       }
-      v19 = v47;
-      if ( v47 )
+      lpVtbl = v47.lpVtbl;
+      if ( v47.lpVtbl )
       {
-        v47 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
+        v47.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
       }
     }
     else if ( v55 == 6 )
@@ -215,13 +215,13 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
         Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)&v48, v32 + 4);
         if ( (int)Microsoft::WRL::ComPtr<IApplicationView>::As<IWinRTApplicationView>(&v48, &v46) >= 0 )
         {
-          LODWORD(v47) = 0;
+          LODWORD(v47.lpVtbl) = 0;
           v34 = v46;
           v35 = *(int (__fastcall **)(void *, __int64 *))(*(_QWORD *)v46 + 24LL);
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v45);
           if ( v35(v34, &v45) >= 0
-            && (*(int (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v45 + 104LL))(v45, v33, &v47) >= 0
-            && (_DWORD)v47 )
+            && (*(int (__fastcall **)(__int64, __int64, struct IUnknown *))(*(_QWORD *)v45 + 104LL))(v45, v33, &v47) >= 0
+            && LODWORD(v47.lpVtbl) )
           {
             break;
           }
@@ -239,7 +239,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
           v38 = *((_DWORD *)v49 + 14);
           LOBYTE(v53) = (v38 & 2) != 0;
           v39 = v37 != 0;
-          v40 = v39 | 0x40;
+          v40 = (v37 != 0) | 0x40;
           if ( !*((_BYTE *)v49 + 18) )
           {
             v40 = v39;

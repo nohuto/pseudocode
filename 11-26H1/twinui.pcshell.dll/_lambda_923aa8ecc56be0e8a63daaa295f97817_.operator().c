@@ -24,13 +24,13 @@ void __fastcall lambda_923aa8ecc56be0e8a63daaa295f97817_::operator()(
 {
   __int64 **v6; // rax
   __int64 *v7; // rax
-  __int64 v8; // rbx
+  IUnknownVtbl *v8; // rbx
   __int64 v9; // rcx
   int v10; // esi
   volatile signed __int32 *v11; // [rsp+20h] [rbp-10h] BYREF
   __int64 v12; // [rsp+28h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
-  __int64 v14; // [rsp+78h] [rbp+48h] BYREF
+  struct IUnknown v14; // [rsp+78h] [rbp+48h] BYREF
 
   if ( _lambda_eb21f5065b31fe54e3e22ffca6c3b9a9_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)a3) )
   {
@@ -47,17 +47,17 @@ void __fastcall lambda_923aa8ecc56be0e8a63daaa295f97817_::operator()(
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
     if ( winrt::operator==((__int64 *)&v11, &qword_18092E750) )
     {
-      v8 = *a1;
-      v14 = v8;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v14);
-      v14 = v8;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v14);
+      v8 = (IUnknownVtbl *)*a1;
+      v14.lpVtbl = v8;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v14);
+      v14.lpVtbl = v8;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v14);
       v10 = Windows::Internal::ComTaskPool::QueueTask__lambda_c67ea327729698759a171a3f06b6a64f___(
               v9,
               (volatile signed __int32 *)&v14);
-      if ( v14 )
+      if ( v14.lpVtbl )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+        (*((void (__fastcall **)(IUnknownVtbl *))v14.lpVtbl->QueryInterface + 2))(v14.lpVtbl);
       }
       if ( v10 < 0 )
       {
@@ -69,7 +69,7 @@ void __fastcall lambda_923aa8ecc56be0e8a63daaa295f97817_::operator()(
       }
       if ( v8 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+        (*((void (__fastcall **)(IUnknownVtbl *))v8->QueryInterface + 2))(v8);
       }
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v11);

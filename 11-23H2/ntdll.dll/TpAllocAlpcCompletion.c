@@ -13,5 +13,5 @@ NTSTATUS TpAllocAlpcCompletion(
         PVOID Context,
         PTP_CALLBACK_ENVIRON CallbackEnviron)
 {
-  return TppAllocAlpcCompletion(AlpcReturn, AlpcPort, (__int64)Callback, (__int64)Context, (__int64)CallbackEnviron, 0);
+  return TppAllocAlpcCompletion(AlpcReturn, AlpcPort, (__int64)Callback, (__int64)Context, CallbackEnviron, 0);
 }

@@ -63,7 +63,7 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(TouchKeyboardExperienceManager2 *this)
 {
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   __int64 (__fastcall ***v3)(_QWORD, __int64 *, void ****); // rcx
   signed int v4; // eax
   int v5; // eax
@@ -115,8 +115,8 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
 
   try
   {
-    v2 = winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v48);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 43, v2);
+    v2 = (struct IUnknown *)winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v48);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 43, v2);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v48);
     v3 = (__int64 (__fastcall ***)(_QWORD, __int64 *, void ****))*((_QWORD *)this + 43);
     if ( v3 )

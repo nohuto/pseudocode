@@ -17,15 +17,15 @@
  *     ExUuidCreate
  */
 
-NTSTATUS __fastcall BiCreateObject(unsigned __int64 a1, __int64 a2, unsigned int *a3, __int64 a4, _QWORD *a5)
+NTSTATUS __fastcall BiCreateObject(unsigned __int64 a1, __int64 a2, PBCD_OBJECT_DESCRIPTION a3, __int64 a4, _QWORD *a5)
 {
-  __int64 v5; // r9
-  __int64 v8; // r8
+  __int64 Type; // r9
+  __int64 Version; // r8
   char v9; // r10
   _QWORD *v10; // r11
   __int64 v11; // r8
   _QWORD *v12; // r11
-  int v13; // ebx
+  NTSTATUS v13; // ebx
   UUID *p_Uuid; // r11
   NTSTATUS result; // eax
   int v16; // eax
@@ -44,12 +44,12 @@ NTSTATUS __fastcall BiCreateObject(unsigned __int64 a1, __int64 a2, unsigned int
   v21 = (const WCHAR *)&v26;
   v19 = 0LL;
   *a5 = 0LL;
-  v5 = a3[1];
+  Type = a3->Type;
   v22 = 0LL;
   Handle = 0LL;
-  v8 = *a3;
+  Version = a3->Version;
   Uuid = 0LL;
-  BiLogMessage(2LL, (__int64)L"Creating object. Version: %d. Type: 0x%08x", v8, v5);
+  BiLogMessage(2LL, (__int64)L"Creating object. Version: %d. Type: 0x%08x", Version, Type);
   if ( !BiIsValidObject(a3, v10, v9) )
   {
     return STATUS_NOT_SUPPORTED;

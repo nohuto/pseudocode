@@ -31,7 +31,7 @@ __int64 __fastcall CoverWindow_CreateInstance(struct IUnknown *a1, const struct 
   {
     v7 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,Microsoft::WRL::FtmBase,ITabletModeCoverWindow,ITabletModeChrome>>(
            (__int64)v11,
-           (__int64)&GUID_2c36ae3a_298c_4659_b51a_0859453e8d8f,
+           &GUID_2c36ae3a_298c_4659_b51a_0859453e8d8f,
            a3);
     v5 = v7;
     if ( v7 < 0 )

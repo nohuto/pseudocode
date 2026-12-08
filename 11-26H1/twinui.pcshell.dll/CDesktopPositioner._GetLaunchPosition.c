@@ -39,20 +39,20 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPosition(
   __int64 (__fastcall *v9)(struct IApplicationView *, DiagnosticsInfo *); // rbx
   int v10; // eax
   __int64 v11; // rdi
-  int (__fastcall *v12)(__int64, struct IApplicationView **, DiagnosticsInfo, __int64 *); // rbx
+  int (__fastcall *v12)(__int64, struct IApplicationView **, DiagnosticsInfo, IUnknownVtbl **); // rbx
   BOOL v13; // r14d
   int (__fastcall *v14)(struct IApplicationView *, GUID *, __int64 *); // rbx
   __int64 *v15; // rax
-  __int64 v16; // rbx
-  int (__fastcall *v17)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  int (__fastcall *v17)(IUnknownVtbl *, __int64 *); // rdi
   int DefaultRect; // eax
   __int64 v19; // rdx
   char IsEnabled; // al
   CDesktopPositioner *v21; // rcx
-  __int64 v22; // rbx
+  IUnknownVtbl *v22; // rbx
   int fixed; // eax
-  __int64 v25; // [rsp+30h] [rbp-99h] BYREF
-  __int64 v26; // [rsp+38h] [rbp-91h] BYREF
+  IUnknownVtbl *v25; // [rsp+30h] [rbp-99h] BYREF
+  struct IUnknown v26; // [rsp+38h] [rbp-91h] BYREF
   __int64 v27; // [rsp+40h] [rbp-89h] BYREF
   struct IApplicationView *v28; // [rsp+48h] [rbp-81h] BYREF
   int (__fastcall ***v29)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-79h] BYREF
@@ -140,8 +140,8 @@ LABEL_41:
     }
     v25 = 0LL;
     v11 = *((_QWORD *)this + 34);
-    v12 = *(int (__fastcall **)(__int64, struct IApplicationView **, DiagnosticsInfo, __int64 *))(*(_QWORD *)v11 + 24LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+    v12 = *(int (__fastcall **)(__int64, struct IApplicationView **, DiagnosticsInfo, IUnknownVtbl **))(*(_QWORD *)v11 + 24LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
     if ( ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))v12)(v11, v34, v30, &v25) >= 0 )
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_MaximizeWindow>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_MaximizeWindow>::GetImpl'::`2'::impl) )
@@ -153,27 +153,28 @@ LABEL_41:
                  this,
                  (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v28) )
           {
-            if ( (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v25 + 32LL))(v25, &v27) >= 0 && (_DWORD)v27 == 2 )
+            if ( (*((int (__fastcall **)(IUnknownVtbl *, __int64 *))v25->QueryInterface + 4))(v25, &v27) >= 0
+              && (_DWORD)v27 == 2 )
             {
               v42 = 0LL;
-              if ( (*(int (__fastcall **)(__int64, struct tagRECT *))(*(_QWORD *)v25 + 56LL))(v25, &v42) >= 0 )
+              if ( (*((int (__fastcall **)(IUnknownVtbl *, struct tagRECT *))v25->QueryInterface + 7))(v25, &v42) >= 0 )
               {
                 *(_QWORD *)&v41.left = 0LL;
-                LODWORD(v26) = 3;
+                LODWORD(v26.lpVtbl) = 3;
                 Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41.left);
                 if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CCommonApplicationViewOcclusionPosition,IOcclusionBasedApplicationViewPosition,enum ARRANGEMENT_BASED_VIEW_STATE,tagRECT &>(
                             &v41,
                             (int *)&v26,
                             (__int128 *)&v42.left) >= 0 )
                 {
-                  v22 = *(_QWORD *)&v41.left;
-                  if ( v25 != *(_QWORD *)&v41.left )
+                  v22 = *(IUnknownVtbl **)&v41.left;
+                  if ( v25 != *(IUnknownVtbl **)&v41.left )
                   {
-                    v26 = *(_QWORD *)&v41.left;
-                    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v26);
-                    v26 = v25;
+                    v26.lpVtbl = *(IUnknownVtbl **)&v41.left;
+                    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v26);
+                    v26.lpVtbl = v25;
                     v25 = v22;
-                    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+                    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
                   }
                 }
                 Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41.left);
@@ -190,16 +191,16 @@ LABEL_41:
     else
     {
       v13 = 0;
-      v26 = 0LL;
+      v26.lpVtbl = 0LL;
       v14 = **(int (__fastcall ***)(struct IApplicationView *, GUID *, __int64 *))v28;
       v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v26);
       if ( v14(v28, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v15) >= 0 )
       {
         v27 = 0LL;
-        v16 = v26;
-        v17 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v26 + 24LL);
+        lpVtbl = v26.lpVtbl;
+        v17 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v26.lpVtbl->QueryInterface + 3);
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v27);
-        if ( v17(v16, &v27) >= 0 )
+        if ( v17(lpVtbl, &v27) >= 0 )
         {
           v13 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v27 + 328LL))(v27, 0LL) != 0;
         }
@@ -217,9 +218,9 @@ LABEL_15:
           v19,
           (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
           (const char *)(unsigned int)DefaultRect);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v26);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);
 LABEL_40:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
         goto LABEL_41;
       }
       IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_MaximizeWindow>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_MaximizeWindow>::GetImpl'::`2'::impl);
@@ -262,7 +263,7 @@ LABEL_40:
           goto LABEL_15;
         }
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v26);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);
     }
     fixed = CDesktopPositioner::_FixPosition(this, v4, v29, v37);
     v8 = fixed;
@@ -275,7 +276,7 @@ LABEL_40:
         (const char *)(unsigned int)fixed);
       goto LABEL_40;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v34);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);

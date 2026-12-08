@@ -38,16 +38,12 @@ __int64 __fastcall CIDLDropTarget::DragDropMenuEx(CIDLDropTarget *this, struct D
   struct _DSA *v22; // [rsp+60h] [rbp-A0h]
   struct _DSA *v23; // [rsp+68h] [rbp-98h]
   HDSA hdsa; // [rsp+70h] [rbp-90h]
-  HMENU v25; // [rsp+78h] [rbp-88h] BYREF
-  int v26; // [rsp+80h] [rbp-80h]
-  int v27; // [rsp+84h] [rbp-7Ch]
-  int v28; // [rsp+88h] [rbp-78h]
-  __int64 v29; // [rsp+90h] [rbp-70h]
+  struct _QCMINFO v25; // [rsp+78h] [rbp-88h] BYREF
   _BYTE Src[60]; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v31; // [rsp+DCh] [rbp-24h]
-  __int128 v32; // [rsp+ECh] [rbp-14h]
-  __int64 v33; // [rsp+FCh] [rbp-4h]
-  int v34; // [rsp+104h] [rbp+4h]
+  __int128 v27; // [rsp+DCh] [rbp-24h]
+  __int128 v28; // [rsp+ECh] [rbp-14h]
+  __int64 v29; // [rsp+FCh] [rbp-4h]
+  int v30; // [rsp+104h] [rbp+4h]
 
   v4 = 0;
   v5 = -2147024882;
@@ -71,13 +67,13 @@ __int64 __fastcall CIDLDropTarget::DragDropMenuEx(CIDLDropTarget *this, struct D
         _AddItemsFromKey((__int64)hdsa, *((HKEY *)a2 + 4), L"shellex\\DragDropHandlers", 0LL, 0, 0LL, 0LL, 0, v7);
       }
       v9 = *((_QWORD *)a2 + 1);
-      v27 = 4096;
+      v25.idCmdFirst = 4096;
       v21 = (IUnknown *)*((_QWORD *)this + 2);
       hWnd = (HWND)*((_QWORD *)this + 5);
-      v25 = v6;
-      v26 = 0;
-      v28 = 0x7FFF;
-      v29 = 0LL;
+      v25.hmenu = v6;
+      v25.indexMenu = 0;
+      v25.idCmdLast = 0x7FFF;
+      v25.pIdMap = 0LL;
       HDXA_QueryContextMenu(v22, v9, 1u, (__int64)a2 + 32, 0LL, (__int64)hWnd, &v25, 0, (int *)hdsa, 0LL, v21, v23);
     }
     v10 = 0;
@@ -144,13 +140,13 @@ LABEL_34:
       *(_QWORD *)Src = 104LL;
       *(_QWORD *)&Src[24] = 0LL;
       *(_QWORD *)&Src[16] = (unsigned __int16)(MenuDefaultItem - 4096);
-      v33 = 0LL;
-      v34 = 0;
+      v29 = 0LL;
+      v30 = 0;
       *(_QWORD *)&Src[32] = 0LL;
       *(_DWORD *)&Src[40] = 1;
       *(_OWORD *)&Src[44] = 0LL;
-      v31 = 0LL;
-      v32 = 0LL;
+      v27 = 0LL;
+      v28 = 0LL;
       SetICIKeyModifiers((unsigned int *)&Src[4]);
       HDXA_LetHandlerProcessCommandEx(v22, (struct _CMINVOKECOMMANDINFO *)Src, 0LL, 0LL);
     }

@@ -32,8 +32,8 @@ __int64 __fastcall HUBPDO_EvtDeviceWdmIrpQueryDeviceTextPreprocess(const void *a
   _KEVENT *v18; // r13
   unsigned __int8 *v19; // rax
   __int64 v20; // rbx
-  char *v21; // rax
-  char *v22; // rbp
+  PVOID v21; // rax
+  unsigned __int64 v22; // rbp
   size_t v23; // rbx
 
   v3 = STATUS_NOT_SUPPORTED;
@@ -157,8 +157,8 @@ LABEL_23:
           (v19 = *(unsigned __int8 **)(v6 + 2032)) != 0LL) )
     {
       v20 = (unsigned __int16)((((unsigned __int64)*v19 - 2) >> 1) + 1);
-      v21 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 2 * v20, 'd3HU');
-      v22 = v21;
+      v21 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 2 * v20, 'd3HU');
+      v22 = (unsigned __int64)v21;
       if ( !v21 )
       {
         if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -170,8 +170,8 @@ LABEL_23:
       }
       v23 = 2 * v20 - 2;
       memmove(v21, (const void *)(*(_QWORD *)(v6 + 2032) + 2LL), v23);
-      *(_WORD *)&v22[v23] = 0;
-      a2->IoStatus.Information = (unsigned __int64)v22;
+      *(_WORD *)(v23 + v22) = 0;
+      a2->IoStatus.Information = v22;
       goto LABEL_35;
     }
   }

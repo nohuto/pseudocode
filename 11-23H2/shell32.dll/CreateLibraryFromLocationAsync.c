@@ -67,7 +67,7 @@ __int64 __fastcall CreateLibraryFromLocationAsync(
       {
         CLibraryAddLocationTask::TransferActivity((CLibraryAddLocationTask *)v12, a4);
       }
-      if ( SHCreateThread(CLibraryAddLocationTask::s_LibraryAddLocation, v12, 0x28u, 0LL) )
+      if ( SHCreateThread((LPTHREAD_START_ROUTINE)CLibraryAddLocationTask::s_LibraryAddLocation, v12, 0x28u, 0LL) )
       {
         RealDisplayName = 0;
 LABEL_16:

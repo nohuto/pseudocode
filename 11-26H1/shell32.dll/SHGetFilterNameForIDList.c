@@ -16,7 +16,7 @@
 
 __int64 __fastcall SHGetFilterNameForIDList(const ITEMIDLIST *a1, _QWORD *a2)
 {
-  struct IFilterCondition **v3; // rdi
+  IUnknown *v3; // rdi
   unsigned int v4; // esi
   const struct _ITEMIDLIST_RELATIVE *ID; // rax
   const struct _HIDDENITEMID *HiddenID; // rcx
@@ -28,7 +28,7 @@ __int64 __fastcall SHGetFilterNameForIDList(const ITEMIDLIST *a1, _QWORD *a2)
   __int64 v13; // rdx
   IStream *v14; // rax
   IStream *v15; // r14
-  struct IFilterCondition *v16; // rcx
+  struct IUnknownVtbl *lpVtbl; // rcx
   struct IFilterCondition **v17; // r15
   void *v18; // rcx
   HRESULT v19; // eax
@@ -131,7 +131,7 @@ __int64 __fastcall SHGetFilterNameForIDList(const ITEMIDLIST *a1, _QWORD *a2)
           }
         }
         v4 = pv;
-        v3 = v17;
+        v3 = (IUnknown *)v17;
       }
     }
     else
@@ -145,9 +145,9 @@ LABEL_21:
   {
     if ( v4 )
     {
-      v16 = v3[v4 - 1];
-      v11 = (*(__int64 (__fastcall **)(struct IFilterCondition *, _QWORD, _QWORD *))(*(_QWORD *)v16 + 64LL))(
-              v16,
+      lpVtbl = v3[v4 - 1].lpVtbl;
+      v11 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, _QWORD, _QWORD *))lpVtbl->QueryInterface + 8))(
+              lpVtbl,
               0LL,
               a2);
 LABEL_15:
@@ -155,7 +155,7 @@ LABEL_15:
       {
         for ( i = 0; i < v4; ++i )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)&v3[i]);
+          SafeRelease<IUpdatableItemSet>(&v3[i]);
         }
         CoTaskMemFree(v3);
       }

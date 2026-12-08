@@ -87,7 +87,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CreateNotification(
   HSTRING v67; // [rsp+110h] [rbp-10h]
   HSTRING v68; // [rsp+118h] [rbp-8h]
   HSTRING v69; // [rsp+120h] [rbp+0h]
-  unsigned int *v70; // [rsp+128h] [rbp+8h]
+  struct tagRECT *v70; // [rsp+128h] [rbp+8h]
   unsigned int *v71; // [rsp+130h] [rbp+10h]
   struct Windows::UI::Notifications::IToastNotificationManagerStatics *v72; // [rsp+138h] [rbp+18h]
   struct Windows::UI::Notifications::IToastNotification *v73; // [rsp+140h] [rbp+20h]
@@ -101,7 +101,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CreateNotification(
   v73 = a2;
   v72 = a6;
   v71 = (unsigned int *)a7;
-  v70 = (unsigned int *)a8;
+  v70 = a8;
   StringRawBuffer = (HSTRING)a9;
   v67 = a10;
   v66 = a11;
@@ -239,7 +239,7 @@ LABEL_11:
             v38,
             (__int64)v72,
             v71,
-            v70,
+            (unsigned int *)v70,
             v37,
             v36,
             (unsigned __int16 *)StringRawBuffer,

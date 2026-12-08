@@ -8,9 +8,9 @@
  *     KeBugCheckEx
  */
 
-void __fastcall KiCheckMicrocode(__int64 a1)
+void __fastcall KiCheckMicrocode(struct _KPRCB *a1)
 {
-  char v2; // al
+  unsigned __int8 CpuVendor; // al
   unsigned __int64 v3; // r11
   unsigned int v4; // r9d
   unsigned int v10; // r10d
@@ -18,11 +18,10 @@ void __fastcall KiCheckMicrocode(__int64 a1)
   __int64 i; // rbx
   unsigned int v18; // ecx
 
-  if ( KiMicrocodeTrackerEnabled
-    && (!KiBootProcessorsStarted || *(_DWORD *)(a1 + 36) < (unsigned int)KiBootProcessorCount) )
+  if ( KiMicrocodeTrackerEnabled && (!KiBootProcessorsStarted || a1->Number < KiBootProcessorCount) )
   {
-    v2 = *(_BYTE *)(a1 + 141);
-    if ( v2 == 1 )
+    CpuVendor = a1->CpuVendor;
+    if ( CpuVendor == 1 )
     {
       v3 = 0LL;
       v4 = __readmsr(0x8Bu);
@@ -32,7 +31,7 @@ void __fastcall KiCheckMicrocode(__int64 a1)
     }
     else
     {
-      if ( v2 != 2 )
+      if ( CpuVendor != 2 )
       {
         return;
       }
@@ -59,7 +58,7 @@ void __fastcall KiCheckMicrocode(__int64 a1)
         v18 = *((_DWORD *)&KiMicrocodeTracker + 6 * i + 4);
         if ( v18 != v4 )
         {
-          KeBugCheckEx(0x17Eu, v10, v18, v4, *(unsigned int *)(a1 + 36));
+          KeBugCheckEx(0x17Eu, v10, v18, v4, a1->Number);
         }
         return;
       }

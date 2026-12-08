@@ -38,7 +38,7 @@ float *__fastcall CCompositionMagnifierBrush::GetBackdropSourceRect(__int64 a1, 
   __int64 v26; // rdx
   __int64 v27; // r8
   FLOAT v28; // xmm1_4
-  float width; // xmm6_4
+  FLOAT width; // xmm6_4
   float height; // xmm7_4
   float *result; // rax
   struct D2D_POINT_2F v32; // [rsp+28h] [rbp-89h] BYREF

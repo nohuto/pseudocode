@@ -28,9 +28,9 @@
 
 __int64 __fastcall NtfsLockVolumeInternal(unsigned int *a1, __int64 a2, __int64 a3, __int64 a4, _DWORD *a5)
 {
-  unsigned int v7; // r12d
+  _BOOL8 v7; // r12
   int v8; // r14d
-  int v9; // r15d
+  unsigned int v9; // r15d
   __int64 v10; // r8
   int v11; // r9d
   __int64 v12; // rax
@@ -60,7 +60,7 @@ __int64 __fastcall NtfsLockVolumeInternal(unsigned int *a1, __int64 a2, __int64 
   unsigned int v36; // eax
   unsigned __int16 v37; // dx
   __int64 v38; // rcx
-  int v39; // eax
+  BOOL v39; // eax
   __int64 v40; // rdx
   int v41; // r9d
   __int64 v42; // r9
@@ -118,7 +118,7 @@ __int64 __fastcall NtfsLockVolumeInternal(unsigned int *a1, __int64 a2, __int64 
     v13 = (_DWORD *)(a2 + 4);
     if ( (*(_DWORD *)(a2 + 4) & 1) == 0
       || *(_DWORD *)(a2 + 280)
-      || *(_DWORD *)(a2 + 256) > v11 + v7 + *(_DWORD *)(a2 + 276) )
+      || *(_DWORD *)(a2 + 256) > (unsigned int)(v11 + v7 + *(_DWORD *)(a2 + 276)) )
     {
       if ( (!a1 || (a1[4] & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -214,10 +214,10 @@ LABEL_80:
         KeClearEvent(*(PRKEVENT *)(a2 + 1432));
         v19 = 1;
         v55 = 1;
-        v54 = NtfsFlushVolume((_DWORD)a1);
+        v54 = NtfsFlushVolume(a1, a2, 0x446u);
         if ( v54 == -1073741797 || NtfsAreClustersDangling((__int64)a1, a2) )
         {
-          v54 = NtfsFlushVolume((_DWORD)a1);
+          v54 = NtfsFlushVolume(a1, a2, 0x80u);
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal(0LL, 0xC000049C, 0x120AFFu);
@@ -227,7 +227,7 @@ LABEL_80:
         }
       }
       NtfsSendBeginDismountEvent((__int64)a1, a2, v10, 1);
-      v54 = NtfsFlushVolume((_DWORD)a1);
+      v54 = NtfsFlushVolume(a1, a2, v19 != 0 ? 136 : 8);
       NtfsPerformDismountOnVcb(a1, a2, 0, 0, 1, 0LL);
       SetFlagInterlocked((unsigned int *)(a2 + 4), 0x8000u);
       if ( v19 )
@@ -239,7 +239,7 @@ LABEL_80:
     }
     v20 = *(_DWORD *)(a2 + 260);
     v21 = *(_DWORD *)(a2 + 268);
-    if ( v20 - v21 <= v7 )
+    if ( v20 - v21 <= (unsigned int)v7 )
     {
       v57 = 7;
       if ( (*(_DWORD *)(a2 + 24) & 0x40000) != 0 )
@@ -247,7 +247,7 @@ LABEL_80:
         v9 = 1031;
       }
       v57 = v9;
-      v22 = NtfsFlushVolume((_DWORD)a1);
+      v22 = NtfsFlushVolume(a1, a2, v9);
       v54 = v22;
       if ( v22 < 0 )
       {
@@ -290,7 +290,7 @@ LABEL_80:
       }
       NtfsSendBeginDismountEvent((__int64)a1, a2, v26, 1);
       v57 = v9 | 8;
-      NtfsFlushVolume((_DWORD)a1);
+      NtfsFlushVolume(a1, a2, v9 | 8);
       SetFlagInterlocked((unsigned int *)(a2 + 4), 0x1000000u);
       NtfsPerformDismountOnVcb(a1, a2, 0, 0, 1, 0LL);
       SetFlagInterlocked((unsigned int *)(a2 + 4), 0x8002u);
@@ -348,7 +348,7 @@ LABEL_28:
       v18 = 1182710;
       goto LABEL_80;
     }
-    v27 = NtfsFlushVolume((_DWORD)a1);
+    v27 = NtfsFlushVolume(a1, a2, 7u);
     v54 = v27;
     if ( v27 < 0 )
     {
@@ -358,8 +358,8 @@ LABEL_28:
     NtfsReleaseVcb((__int64)a1, a2);
     NtfsReleaseCheckpointSynchronization(v31, a2, 18);
     CcWaitForCurrentLazyWriterActivity();
-    NtfsAcquireCheckpointSynchronization(a1, a2, 18LL);
-    NtfsAcquireExclusiveVcb((__int64)a1, a2, 1);
+    NtfsAcquireCheckpointSynchronization((__int64)a1, a2, 18);
+    NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
     _InterlockedDecrement((volatile signed __int32 *)(a2 + 260));
     NtfsWakeAndWaitForRepairThreadToTerminate(a2);
     v8 = 2;

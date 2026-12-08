@@ -42,7 +42,7 @@ __int64 __fastcall CBamThrottleSettings::OnShellHookMessage(RTL_SRWLOCK *this, _
   char v33; // al
   DWORD dwProcessId; // [rsp+50h] [rbp-B0h] BYREF
   DWORD v35; // [rsp+54h] [rbp-ACh] BYREF
-  DWORD v36; // [rsp+58h] [rbp-A8h] BYREF
+  int v36; // [rsp+58h] [rbp-A8h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v38; // [rsp+70h] [rbp-90h]
   HANDLE FileHandle; // [rsp+78h] [rbp-88h] BYREF
@@ -63,7 +63,7 @@ __int64 __fastcall CBamThrottleSettings::OnShellHookMessage(RTL_SRWLOCK *this, _
   int v54; // [rsp+14Ch] [rbp+4Ch]
   DWORD *v55; // [rsp+150h] [rbp+50h]
   __int64 v56; // [rsp+158h] [rbp+58h]
-  DWORD *v57; // [rsp+160h] [rbp+60h]
+  int *v57; // [rsp+160h] [rbp+60h]
   __int64 v58; // [rsp+168h] [rbp+68h]
 
   v5 = 0LL;

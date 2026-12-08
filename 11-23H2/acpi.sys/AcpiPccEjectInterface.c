@@ -8,12 +8,12 @@
  *     PciConfigPinToLine
  */
 
-__int64 __fastcall AcpiPccEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall AcpiPccEjectInterface(ULONG_PTR a1, _IRP *a2)
 {
-  __int64 v2; // rsi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rsi
   __int64 DeviceExtension; // rax
   unsigned int v5; // edi
-  __int64 v6; // rsi
+  _LARGE_INTEGER ByteOffset; // rsi
   __int64 v7; // rbx
   __int64 v8; // rax
   __int64 v9; // rcx
@@ -27,20 +27,21 @@ __int64 __fastcall AcpiPccEjectInterface(ULONG_PTR a1, __int64 a2)
   int v17; // ecx
   int v18; // ecx
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  if ( *(_WORD *)(v2 + 16) < 0x80u || !*(_WORD *)(v2 + 18) )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x80u
+    || !CurrentStackLocation->Parameters.QueryInterface.Version )
   {
     return (unsigned int)-1073741811;
   }
-  v6 = *(_QWORD *)(v2 + 24);
-  if ( _bittest64((const signed __int64 *)(DeviceExtension + 8), 0x24u) && *(_DWORD *)(v6 + 32) == -1 )
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+  if ( _bittest64((const signed __int64 *)(DeviceExtension + 8), 0x24u) && *(_DWORD *)(ByteOffset.QuadPart + 32) == -1 )
   {
     v7 = AcpiPccLegacySubspace;
   }
   else
   {
-    v8 = *(unsigned int *)(v6 + 32);
+    v8 = *(unsigned int *)(ByteOffset.QuadPart + 32);
     if ( (unsigned int)v8 >= AcpiPccSubspaceCount )
     {
       return (unsigned int)-1073741637;
@@ -72,7 +73,7 @@ __int64 __fastcall AcpiPccEjectInterface(ULONG_PTR a1, __int64 a2)
       *(_DWORD *)(v7 + 4) |= 1u;
     }
   }
-  if ( *(_QWORD *)(v6 + 40) && (*(_DWORD *)(v7 + 4) & 1) == 0 )
+  if ( *(_QWORD *)(ByteOffset.QuadPart + 40) && (*(_DWORD *)(v7 + 4) & 1) == 0 )
   {
     return (unsigned int)-1073741637;
   }
@@ -85,11 +86,11 @@ __int64 __fastcall AcpiPccEjectInterface(ULONG_PTR a1, __int64 a2)
     {
       **(_WORD **)(v7 + 56) &= ~1u;
       *(_DWORD *)(v7 + 4) = *(_DWORD *)(v7 + 4) & 0xFFFFFFE1 | 6;
-      v15 = *(_QWORD *)(v6 + 40);
+      v15 = *(_QWORD *)(ByteOffset.QuadPart + 40);
       if ( v15 )
       {
         *(_QWORD *)(v7 + 264) = v15;
-        *(_QWORD *)(v7 + 272) = *(_QWORD *)(v6 + 48);
+        *(_QWORD *)(v7 + 272) = *(_QWORD *)(ByteOffset.QuadPart + 48);
         v16 = *(_BYTE *)v7 + 1;
         *(_QWORD *)(v7 + 280) = a1;
         if ( (v16 & 0xFE) == 0 )
@@ -98,23 +99,23 @@ __int64 __fastcall AcpiPccEjectInterface(ULONG_PTR a1, __int64 a2)
         }
       }
       KeReleaseSpinLock((PKSPIN_LOCK)(v7 + 648), v13);
-      v17 = *(_DWORD *)(v6 + 84);
-      *(_QWORD *)(v6 + 16) = PciConfigPinToLine;
-      *(_QWORD *)(v6 + 24) = PciConfigPinToLine;
-      *(_DWORD *)v6 = 65664;
-      *(_QWORD *)(v6 + 8) = 0LL;
-      *(_QWORD *)(v6 + 56) = v7;
-      *(_DWORD *)(v6 + 64) = *(_DWORD *)(v7 + 8);
-      *(_DWORD *)(v6 + 68) = *(_DWORD *)(v7 + 16);
-      *(_QWORD *)(v6 + 72) = *(_QWORD *)(v7 + 24);
-      *(_DWORD *)(v6 + 80) = *(_DWORD *)(v7 + 32);
+      v17 = *(_DWORD *)(ByteOffset.QuadPart + 84);
+      *(_QWORD *)(ByteOffset.QuadPart + 16) = PciConfigPinToLine;
+      *(_QWORD *)(ByteOffset.QuadPart + 24) = PciConfigPinToLine;
+      *(_DWORD *)ByteOffset.QuadPart = 65664;
+      *(_QWORD *)(ByteOffset.QuadPart + 8) = 0LL;
+      *(_QWORD *)(ByteOffset.QuadPart + 56) = v7;
+      *(_DWORD *)(ByteOffset.QuadPart + 64) = *(_DWORD *)(v7 + 8);
+      *(_DWORD *)(ByteOffset.QuadPart + 68) = *(_DWORD *)(v7 + 16);
+      *(_QWORD *)(ByteOffset.QuadPart + 72) = *(_QWORD *)(v7 + 24);
+      *(_DWORD *)(ByteOffset.QuadPart + 80) = *(_DWORD *)(v7 + 32);
       v18 = *(_DWORD *)(v7 + 4) ^ v17;
-      *(_QWORD *)(v6 + 88) = AcpiPccAcquireSubspace;
-      *(_DWORD *)(v6 + 84) ^= v18 & 1;
-      *(_QWORD *)(v6 + 96) = AcpiPccAcquireSubspaceAsync;
-      *(_QWORD *)(v6 + 104) = AcpiPccExecuteCommand;
-      *(_QWORD *)(v6 + 112) = AcpiPccExecuteCommandAsync;
-      *(_QWORD *)(v6 + 120) = AcpiPccReleaseSubspace;
+      *(_QWORD *)(ByteOffset.QuadPart + 88) = AcpiPccAcquireSubspace;
+      *(_DWORD *)(ByteOffset.QuadPart + 84) ^= v18 & 1;
+      *(_QWORD *)(ByteOffset.QuadPart + 96) = AcpiPccAcquireSubspaceAsync;
+      *(_QWORD *)(ByteOffset.QuadPart + 104) = AcpiPccExecuteCommand;
+      *(_QWORD *)(ByteOffset.QuadPart + 112) = AcpiPccExecuteCommandAsync;
+      *(_QWORD *)(ByteOffset.QuadPart + 120) = AcpiPccReleaseSubspace;
       PciConfigPinToLine(0LL);
     }
     else

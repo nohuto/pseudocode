@@ -106,7 +106,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
 {
   __int64 v3; // rdi
   volatile signed __int32 *v4; // r13
-  _FILE_OBJECT *v5; // rbx
+  PFILE_OBJECT v5; // rbx
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rdx
   LARGE_INTEGER v7; // rax
   _QWORD *v8; // rax
@@ -137,6 +137,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
   __int64 v33; // rax
   __int64 v34; // rbx
   int v35; // r8d
+  _BOOL8 v36; // rdx
   __int64 v37; // r8
   __int64 v38; // rdx
   unsigned int *v39; // rcx
@@ -189,6 +190,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
   __int64 v86; // r8
   __int64 v87; // rbx
   int v88; // r8d
+  _BOOL8 v89; // rdx
   __int64 v90; // r8
   __int64 Scb; // rdx
   int v92; // r12d
@@ -212,6 +214,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
   __int64 v110; // r8
   __int64 v111; // rbx
   int v112; // r8d
+  _BOOL8 v113; // rdx
   __int64 v114; // r8
   __int64 v115; // rdx
   char v116; // al
@@ -284,7 +287,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
   __int64 *v183; // r12
   _IRP *v184; // rbx
   _QWORD *v185; // rax
-  __int64 *v186; // rbx
+  _QWORD *v186; // rbx
   _QWORD *v187; // rdx
   __int64 v188; // rax
   LPCGUID ActivityIdThread; // rax
@@ -370,7 +373,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
   PSECTION_OBJECT_POINTERS *p_SectionObjectPointer; // [rsp+1E0h] [rbp-288h]
   LONGLONG *v271; // [rsp+1E8h] [rbp-280h]
   unsigned int v272; // [rsp+1F0h] [rbp-278h]
-  ULONGLONG v273; // [rsp+1F8h] [rbp-270h] BYREF
+  CLFS_LSN v273; // [rsp+1F8h] [rbp-270h] BYREF
   LARGE_INTEGER v274; // [rsp+200h] [rbp-268h] BYREF
   __int64 v275; // [rsp+208h] [rbp-260h]
   _QWORD Buffer[2]; // [rsp+210h] [rbp-258h] BYREF
@@ -421,7 +424,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
   LODWORD(ShortName[2]) = 3407872;
   v5 = a2->Tail.Overlay.CurrentStackLocation->FileObject;
   FileObject = v5;
-  v239 = NtfsDecodeFileObject(v3, (__int64)v5, (__int64)v227, &v224, (__int64)&v223, (__int64)&FsContext, 0);
+  v239 = NtfsDecodeFileObject(v3, v5, (__int64)v227, &v224, (__int64)&v223, (__int64)&FsContext, 0);
   if ( ((v239 - 1) & 0xFFFFFFFB) != 0 )
   {
     p_SectionObjectPointer = &v5->SectionObjectPointer;
@@ -450,7 +453,7 @@ __int64 __fastcall NtfsCommonCleanup(__int64 a1, _IRP *a2)
     if ( v239 == 4 )
     {
       if ( (*(_DWORD *)(*(_QWORD *)v227 + 4LL) & 2) != 0
-        && (_FILE_OBJECT *)(*(_QWORD *)(*(_QWORD *)v227 + 1472LL) & 0xFFFFFFFFFFFFFFFEuLL) == v5 )
+        && (PFILE_OBJECT)(*(_QWORD *)(*(_QWORD *)v227 + 1472LL) & 0xFFFFFFFFFFFFFFFEuLL) == v5 )
       {
         if ( (*(_DWORD *)(v3 + 12) & 0x200) != 0 )
         {
@@ -792,7 +795,7 @@ LABEL_286:
                     NtfsPostSpecial(
                       v3,
                       *(__int64 *)v227,
-                      NtfsDeleteUsnSpecial,
+                      (__int64 (__fastcall *)(int))NtfsDeleteUsnSpecial,
                       (_QWORD *)(*(_QWORD *)v227 + 2144LL),
                       13);
                   }
@@ -831,7 +834,7 @@ LABEL_286:
             FsRtlCheckOplock((POPLOCK)&v223[11], Irp, 0LL, 0LL, 0LL);
             v82 = v223;
           }
-          NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v82, 1);
+          NtfsUpdateScbFromFileObject(FileObject, (__int64)v82, 1);
           *p_Flags |= 0x4000u;
           if ( (*((_DWORD *)FsContext + 1) & 0x800000) != 0 )
           {
@@ -919,7 +922,15 @@ LABEL_354:
                       }
                       v87 = v255 + *(unsigned __int16 *)(v255 + 20);
                       v88 = *((_DWORD *)v224 + 2);
-                      if ( v88 == 5 || *(_DWORD *)(v224[40] + 88LL) == v88 )
+                      if ( v88 == 5 )
+                      {
+                        LODWORD(v89) = 1;
+                      }
+                      else
+                      {
+                        v89 = *(_DWORD *)(v224[40] + 88LL) == v88;
+                      }
+                      if ( v89 )
                       {
                         v90 = *(_QWORD *)(v224[12] + 6328LL);
                       }
@@ -968,7 +979,7 @@ LABEL_354:
                       {
                         NtfsReportDirNotify(
                           v3,
-                          *((_QWORD *)FsContext + 9),
+                          *((PFILE_OBJECT *)FsContext + 9),
                           v93,
                           (unsigned __int16 *)FsContext + 8,
                           *((unsigned __int16 *)FsContext + 16),
@@ -1111,7 +1122,7 @@ LABEL_688:
           }
           goto LABEL_688;
         }
-        NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v223, 1);
+        NtfsUpdateScbFromFileObject(FileObject, (__int64)v223, 1);
         *p_Flags |= 0x4000u;
         if ( v225 )
         {
@@ -1176,7 +1187,12 @@ LABEL_511:
         }
         if ( (v217 & 0x100) != 0 && (*((_DWORD *)v224 + 1) & 0x8000) != 0 )
         {
-          NtfsPostSpecial(v3, *(__int64 *)v227, NtfsDeleteUsnSpecial, (_QWORD *)(*(_QWORD *)v227 + 2144LL), 13);
+          NtfsPostSpecial(
+            v3,
+            *(__int64 *)v227,
+            (__int64 (__fastcall *)(int))NtfsDeleteUsnSpecial,
+            (_QWORD *)(*(_QWORD *)v227 + 2144LL),
+            13);
           BYTE1(v217) &= ~1u;
           ++*((_WORD *)v224 + 94);
           *((_DWORD *)v224 + 1) &= ~0x20u;
@@ -1269,7 +1285,15 @@ LABEL_448:
             }
             v111 = v255 + *(unsigned __int16 *)(v255 + 20);
             v112 = *((_DWORD *)v224 + 2);
-            if ( v112 == 5 || *(_DWORD *)(v224[40] + 88LL) == v112 )
+            if ( v112 == 5 )
+            {
+              LODWORD(v113) = 1;
+            }
+            else
+            {
+              v113 = *(_DWORD *)(v224[40] + 88LL) == v112;
+            }
+            if ( v113 )
             {
               v114 = *(_QWORD *)(v224[12] + 6328LL);
             }
@@ -1337,7 +1361,7 @@ LABEL_448:
             {
               NtfsReportDirNotify(
                 v3,
-                *((_QWORD *)FsContext + 9),
+                *((PFILE_OBJECT *)FsContext + 9),
                 *(__int64 *)v227,
                 (unsigned __int16 *)FsContext + 8,
                 *((unsigned __int16 *)FsContext + 16),
@@ -1484,7 +1508,7 @@ LABEL_516:
           {
             NtfsReportDirNotify(
               v3,
-              *((_QWORD *)FsContext + 9),
+              *((PFILE_OBJECT *)FsContext + 9),
               *(__int64 *)v227,
               (unsigned __int16 *)FsContext + 8,
               *((unsigned __int16 *)FsContext + 16),
@@ -1501,7 +1525,7 @@ LABEL_516:
           }
           v125 = p_Flags;
           *p_Flags &= ~0x4000u;
-          NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v223, 1);
+          NtfsUpdateScbFromFileObject(FileObject, (__int64)v223, 1);
           *v125 |= 0x4000u;
         }
 LABEL_517:
@@ -1598,7 +1622,7 @@ LABEL_517:
               NtfsWriteFileSizes(v3, (__int64)v84, 0LL, 0, 1, 1);
               v127 = v223;
             }
-            NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v127, 1);
+            NtfsUpdateScbFromFileObject(FileObject, (__int64)v127, 1);
             v84 = v223;
           }
 LABEL_627:
@@ -1723,7 +1747,7 @@ LABEL_627:
           if ( !v149.QuadPart )
           {
 LABEL_663:
-            NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v84, 1);
+            NtfsUpdateScbFromFileObject(FileObject, (__int64)v84, 1);
             v84 = v223;
 LABEL_664:
             HighPart = v84[24].HighPart;
@@ -1865,7 +1889,7 @@ LABEL_852:
                       || v217 < 0
                       || (v217 & 0x10000000) != 0 )
                     {
-                      v186 = (__int64 *)p_Information;
+                      v186 = p_Information;
                       *p_Information = 0LL;
                       if ( (v217 & 0x10000000) != 0 )
                       {
@@ -2457,7 +2481,7 @@ LABEL_729:
                   {
                     NtfsReportDirNotify(
                       v3,
-                      *((_QWORD *)FsContext + 9),
+                      *((PFILE_OBJECT *)FsContext + 9),
                       *(__int64 *)v227,
                       (unsigned __int16 *)FsContext + 8,
                       *((unsigned __int16 *)FsContext + 16),
@@ -2498,7 +2522,7 @@ LABEL_729:
                     }
                     NtfsReportDirNotify(
                       v3,
-                      *((_QWORD *)FsContext + 9),
+                      *((PFILE_OBJECT *)FsContext + 9),
                       *(__int64 *)v227,
                       (unsigned __int16 *)FsContext + 8,
                       *((unsigned __int16 *)FsContext + 16),
@@ -2663,8 +2687,17 @@ LABEL_649:
         {
           if ( (v217 & 0x800000) != 0 )
           {
-            v273 = 0LL;
-            v273 = TxfWriteAttributeLogRecord(v3, v224, v84[31].LowPart, (unsigned __int16 *)&v84[32], 0LL, 0, 0, 0, 16);
+            v273.Internal = 0LL;
+            v273.Internal = TxfWriteAttributeLogRecord(
+                              v3,
+                              v224,
+                              v84[31].LowPart,
+                              (unsigned __int16 *)&v84[32],
+                              0LL,
+                              0,
+                              0,
+                              0,
+                              16);
             TxfUpdateTxfDataAttributeMembers(
               (_LIST_ENTRY *)v3,
               (__int64)v224,
@@ -2838,7 +2871,7 @@ LABEL_622:
               NtfsUpdateFileTimestampsForChange((__int64)v224, (__int64)FsContext, 0x400000);
               v146 = p_Flags;
               *p_Flags &= ~0x4000u;
-              NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v223, 1);
+              NtfsUpdateScbFromFileObject(FileObject, (__int64)v223, 1);
               *v146 |= 0x4000u;
               v84 = v223;
               goto LABEL_627;
@@ -2883,8 +2916,8 @@ LABEL_250:
                       Irp,
                       0x20u,
                       (PVOID)v3,
-                      NtfsOplockComplete,
-                      NtfsCleanupOplockPrePostIrp);
+                      (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                      (POPLOCK_FS_PREPOST_IRP)NtfsCleanupOplockPrePostIrp);
               v225 = v73;
               if ( v73 )
               {
@@ -3069,7 +3102,7 @@ LABEL_224:
       }
       v225 = TxfSetupTransactionContextFromCcb(
                v3,
-               (__int64)FileObject,
+               FileObject,
                *(_DWORD *)(*((_QWORD *)FsContext + 10) + 36LL) == 0,
                1,
                0LL);
@@ -3193,7 +3226,15 @@ LABEL_137:
             ExReleaseResourceLite(*(PERESOURCE *)(v224[41] + 136LL));
             v233 = 0LL;
             v35 = *((_DWORD *)v224 + 2);
-            if ( v35 == 5 || *(_DWORD *)(v224[40] + 88LL) == v35 )
+            if ( v35 == 5 )
+            {
+              LODWORD(v36) = 1;
+            }
+            else
+            {
+              v36 = *(_DWORD *)(v224[40] + 88LL) == v35;
+            }
+            if ( v36 )
             {
               v37 = *(_QWORD *)(v224[12] + 6328LL);
             }
@@ -3310,7 +3351,7 @@ LABEL_137:
               {
                 NtfsReportDirNotify(
                   v3,
-                  *((_QWORD *)FsContext + 9),
+                  *((PFILE_OBJECT *)FsContext + 9),
                   *(__int64 *)v227,
                   (unsigned __int16 *)FsContext + 8,
                   *((unsigned __int16 *)FsContext + 16),

@@ -13,13 +13,13 @@
  *     <none>
  */
 
-_OWORD *__fastcall GetPhysicalScreenRect(_OWORD *a1, __int64 a2)
+_OWORD *__fastcall GetPhysicalScreenRect(struct tagRECT *a1, __int64 a2)
 {
-  __int128 v3; // xmm0
+  struct tagRECT v3; // xmm0
   _OWORD *result; // rax
 
-  v3 = *(_OWORD *)(**(_QWORD **)(W32GetUserSessionState(a1, a2) + 58104) + 24LL);
-  result = a1;
+  v3 = *(struct tagRECT *)(**(_QWORD **)(W32GetUserSessionState(a1, a2) + 58104) + 24LL);
+  result = &a1->left;
   *a1 = v3;
   return result;
 }

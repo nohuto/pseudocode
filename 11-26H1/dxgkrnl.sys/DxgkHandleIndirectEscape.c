@@ -24,7 +24,7 @@
 __int64 __fastcall DxgkHandleIndirectEscape(unsigned int a1, unsigned int *a2)
 {
   int v4; // eax
-  _DWORD *v5; // r14
+  unsigned int *v5; // r14
   struct _LUID *v6; // rdi
   _QWORD *Pool2; // rsi
   unsigned int v8; // eax
@@ -220,7 +220,7 @@ LABEL_53:
             {
               if ( *v5 )
               {
-                RtlCopyToUser(*((volatile void **)a2 + 4), Pool2, (unsigned int)*v5);
+                RtlCopyToUser(*((volatile void **)a2 + 4), Pool2, *v5);
               }
             }
             else

@@ -26,7 +26,7 @@ __int64 __fastcall CVirtualDesktopManager::SwitchDesktopForRecoveryInternal(
   {
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 22,
-      (__int64)a2);
+      (IUnknown *)a2);
     return 0LL;
   }
 }

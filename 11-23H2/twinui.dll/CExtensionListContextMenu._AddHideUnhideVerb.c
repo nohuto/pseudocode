@@ -68,7 +68,7 @@ __int64 __fastcall CExtensionListContextMenu::_AddHideUnhideVerb(__int64 a1, uns
       v8 = -2147467259;
       memset(string, 0, 24);
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (v27 != 0) + 8903,
              v9,
              (const unsigned __int16 **)&v29,

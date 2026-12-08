@@ -26,7 +26,7 @@ void __fastcall EtwTimLogRedirectionTrustPolicy(
         unsigned __int8 a5)
 {
   unsigned int v5; // edi
-  PCEVENT_DESCRIPTOR v6; // r13
+  const EVENT_DESCRIPTOR *v6; // r13
   signed __int64 Keyword; // r15
   UNICODE_STRING *v8; // rbx
   signed __int32 v9; // r14d
@@ -349,7 +349,7 @@ LABEL_34:
       {
         v24 = v25;
       }
-      EtwpQueryProcessCommandLine((__int64)v6, (__int64)&v81);
+      EtwpQueryProcessCommandLine((__int64)v6, &v81);
       Length = v81.Length;
       if ( v81.Length )
       {

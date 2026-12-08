@@ -60,7 +60,7 @@ __int64 __fastcall PostInputMessage(
   unsigned int v27; // ecx
   int v28; // edi
   int v29; // ecx
-  __int64 v30; // rdx
+  unsigned __int64 v30; // rdx
   unsigned int v31; // ecx
   __int64 v32; // rbx
   __int64 v33; // rcx

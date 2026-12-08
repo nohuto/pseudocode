@@ -31,7 +31,7 @@ NTSTATUS __fastcall MiWaitForAvailablePages(__int64 a1, LARGE_INTEGER *a2)
   {
     v9 = (void *)(a1 + 15944);
     KeResetEvent((PRKEVENT)(a1 + 15944));
-    KxReleaseQueuedSpinLock((signed __int64)&v15);
+    KxReleaseQueuedSpinLock(&v15);
     OldIrql = v15.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -45,7 +45,7 @@ NTSTATUS __fastcall MiWaitForAvailablePages(__int64 a1, LARGE_INTEGER *a2)
         SchedulerAssist[5] &= v14;
         if ( v8 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -54,7 +54,7 @@ NTSTATUS __fastcall MiWaitForAvailablePages(__int64 a1, LARGE_INTEGER *a2)
   }
   else
   {
-    result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&v15);
+    result = (unsigned int)KxReleaseQueuedSpinLock(&v15);
     v5 = v15.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -71,7 +71,7 @@ NTSTATUS __fastcall MiWaitForAvailablePages(__int64 a1, LARGE_INTEGER *a2)
         v7[5] &= result;
         if ( v8 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v6);
+          KiRemoveSystemWorkPriorityKick((__int64)v6);
         }
       }
     }

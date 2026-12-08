@@ -49,7 +49,7 @@ __int64 CallInstallNewAppxThemes()
   int v28; // [rsp+A0h] [rbp-28h]
   __int64 v29; // [rsp+A8h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
-  LPVOID v31; // [rsp+D0h] [rbp+8h] BYREF
+  RTL_SRWLOCK v31; // [rsp+D0h] [rbp+8h] BYREF
   unsigned int v32; // [rsp+D8h] [rbp+10h] BYREF
   unsigned int v33; // [rsp+E0h] [rbp+18h]
   unsigned int v34; // [rsp+E8h] [rbp+20h] BYREF
@@ -143,7 +143,7 @@ __int64 CallInstallNewAppxThemes()
             (const char *)(unsigned int)v7,
             ppv);
         }
-        LOBYTE(v31) = 0;
+        LOBYTE(v31.Ptr) = 0;
         v34 = 0;
         v9 = ThemeAppModelWrapper::CheckIfThemeFlaggedInRegistry(v18, v8, (bool *)&v31, (BYTE *)&v34);
         if ( v9 < 0 )
@@ -155,11 +155,11 @@ __int64 CallInstallNewAppxThemes()
             (const char *)(unsigned int)v9,
             ppv);
         }
-        if ( !(_BYTE)v31 )
+        if ( !LOBYTE(v31.Ptr) )
         {
           v10 = v18;
-          v31 = v20[0];
-          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v31);
+          v31.Ptr = v20[0];
+          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v31);
           v11 = ThemeAppModelWrapper::InstallThemePackFromExtension((__int64 *)&v31, v10);
           if ( v11 < 0 )
           {
@@ -201,12 +201,12 @@ __int64 CallInstallNewAppxThemes()
   }
   catch ( ... )
   {
-    LODWORD(v31) = wil::details::in1diag3::Return_CaughtException(
-                     retaddr,
-                     (void *)0x820,
-                     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
-                     v15);
-    return (unsigned int)v31;
+    LODWORD(v31.Ptr) = wil::details::in1diag3::Return_CaughtException(
+                         retaddr,
+                         (void *)0x820,
+                         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
+                         v15);
+    return LODWORD(v31.Ptr);
   }
   return result;
 }

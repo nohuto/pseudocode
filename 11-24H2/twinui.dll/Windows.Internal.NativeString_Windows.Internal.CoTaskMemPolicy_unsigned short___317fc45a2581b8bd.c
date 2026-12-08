@@ -28,5 +28,8 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   {
     v2 = 0LL;
   }
-  return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(a1, a2, v2);
+  return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
+           (HSTRING_HEADER *)a1,
+           a2,
+           v2);
 }

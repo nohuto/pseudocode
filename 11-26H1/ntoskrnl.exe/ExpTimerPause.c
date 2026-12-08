@@ -27,7 +27,7 @@ void __fastcall ExpTimerPause(unsigned __int64 a1, __int64 a2, unsigned __int64 
   if ( (v8 & 2) == 0 )
   {
     *(_BYTE *)(a1 + 304) = v8 | 2;
-    v9 = KiCancelTimer(a1, 0);
+    v9 = KiCancelTimer((PKTIMER)a1, 0);
     if ( v9 )
     {
       v12 = *(_BYTE *)(a1 + 1);

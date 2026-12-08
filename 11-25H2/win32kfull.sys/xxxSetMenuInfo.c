@@ -32,8 +32,8 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
   __int64 v13; // rdx
   __int64 v14; // rdx
   __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // rcx
+  __int64 *v16; // rcx
+  __int64 *v17; // rcx
   __int64 v18; // rbx
   __int64 v20; // [rsp+20h] [rbp-40h] BYREF
   __int64 v21; // [rsp+28h] [rbp-38h] BYREF
@@ -111,17 +111,17 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
           Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
             BugCheckParameter3,
             *(_QWORD *)(v12 + 16));
-          xxxSetMenuInfo(v23, a2);
+          xxxSetMenuInfo((__int64 **)v23, a2);
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v14);
           SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v23, v15);
         }
-        v16 = (__int64)a1[2];
+        v16 = a1[2];
         ++v11;
         if ( !v16 )
         {
-          v16 = **a1;
+          v16 = (__int64 *)**a1;
         }
-        v12 = MNGetpItemFromIndex(v16, v11);
+        v12 = MNGetpItemFromIndex((__int64)v16, v11);
         v5 = **a1;
       }
       while ( v11 < *(_DWORD *)(*(_QWORD *)(v5 + 40) + 44LL) );
@@ -136,12 +136,12 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
   {
     goto LABEL_30;
   }
-  v17 = (__int64)a1[2];
+  v17 = a1[2];
   if ( !v17 )
   {
-    v17 = **a1;
+    v17 = (__int64 *)**a1;
   }
-  v18 = MNGetPopupFromMenu(v17, 0LL);
+  v18 = MNGetPopupFromMenu((__int64)v17, 0LL);
   if ( v18 != *(_QWORD *)v20 )
   {
     SmartObjStackRefBase<tagPOPUPMENU>::DecrementCountAndTryFree(&v20);

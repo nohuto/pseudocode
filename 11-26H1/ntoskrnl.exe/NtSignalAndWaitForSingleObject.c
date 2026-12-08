@@ -172,7 +172,7 @@ LABEL_7:
         {
           goto LABEL_13;
         }
-        v9 = KeReleaseSemaphoreEx((__int64)Object, 1, 1, (unsigned __int8)ObHeaderCookie, 1, 0LL);
+        v9 = KeReleaseSemaphoreEx((_KSEMAPHORE *)Object, 1, 1, (unsigned __int8)ObHeaderCookie, 1, 0LL);
         if ( v9 == STATUS_SEMAPHORE_LIMIT_EXCEEDED )
         {
           goto LABEL_13;

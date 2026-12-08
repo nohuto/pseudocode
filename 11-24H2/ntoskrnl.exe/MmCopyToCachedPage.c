@@ -34,8 +34,8 @@
 
 __int64 __fastcall MmCopyToCachedPage(unsigned __int64 a1, void *a2, unsigned int a3, size_t a4, int a5)
 {
-  ULONG_PTR v5; // r13
-  __int64 v6; // r12
+  size_t v5; // r13
+  unsigned __int64 v6; // r12
   ULONG_PTR v7; // r8
   ULONG_PTR BugCheckParameter4; // r9
   __int64 v9; // r10
@@ -44,7 +44,7 @@ __int64 __fastcall MmCopyToCachedPage(unsigned __int64 a1, void *a2, unsigned in
   _QWORD *v12; // rsi
   __int64 v13; // rbx
   ULONG_PTR v14; // rbx
-  __int64 v15; // r12
+  unsigned __int64 v15; // r12
   ULONG_PTR v16; // r13
   unsigned __int64 v17; // rax
   int PageAvoidRead; // eax
@@ -68,7 +68,7 @@ __int64 __fastcall MmCopyToCachedPage(unsigned __int64 a1, void *a2, unsigned in
   int v37; // [rsp+44h] [rbp-74h] BYREF
   unsigned __int64 v38; // [rsp+48h] [rbp-70h] BYREF
   PSLIST_ENTRY ListEntry; // [rsp+50h] [rbp-68h]
-  __int64 v40; // [rsp+58h] [rbp-60h]
+  unsigned __int64 v40; // [rsp+58h] [rbp-60h]
   int v41; // [rsp+60h] [rbp-58h]
   _QWORD *v42; // [rsp+68h] [rbp-50h]
   __int64 v43; // [rsp+70h] [rbp-48h]

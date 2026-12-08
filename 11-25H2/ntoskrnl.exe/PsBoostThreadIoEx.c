@@ -208,7 +208,7 @@ LABEL_8:
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
     CurrentPrcb = (_KDPC *)KeGetCurrentPrcb();
-    if ( (unsigned int)KiAbThreadInsertList(a1, &CurrentPrcb[581].DpcData, (_QWORD *)(a1 + 808)) )
+    if ( (unsigned int)KiAbThreadInsertList((struct _KTHREAD *)a1, &CurrentPrcb[581].DpcData, (_QWORD *)(a1 + 808)) )
     {
       KiAbQueueAutoBoostDpc(CurrentPrcb);
     }

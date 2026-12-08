@@ -29,7 +29,7 @@ void __fastcall CApplicationManager::HandleFrameWindowGhosted(RTL_SRWLOCK *this,
   __int64 (__fastcall ***v8)(__int64, GUID *, __int64 *); // [rsp+38h] [rbp-D0h] BYREF
   RTL_SRWLOCK *v9; // [rsp+40h] [rbp-C8h] BYREF
   void *ppvOut; // [rsp+48h] [rbp-C0h] BYREF
-  void *v11; // [rsp+50h] [rbp-B8h] BYREF
+  HWND v11; // [rsp+50h] [rbp-B8h] BYREF
   int v12; // [rsp+58h] [rbp-B0h]
   volatile signed __int32 *v13[42]; // [rsp+68h] [rbp-A0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1D0h] [rbp+C8h]
@@ -53,7 +53,7 @@ void __fastcall CApplicationManager::HandleFrameWindowGhosted(RTL_SRWLOCK *this,
     {
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-      v5 = CWRLObjectWithGITSite::SiteUnk(this - 24, &v11);
+      v5 = CWRLObjectWithGITSite::SiteUnk(this - 24, (void **)&v11);
       v6 = IUnknown_QueryService((IUnknown *)*v5, &guidService, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v11);
       if ( v6 >= 0 )

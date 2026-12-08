@@ -11,7 +11,8 @@
 _QWORD *__fastcall std::_Uninitialized_copy<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
         _QWORD *a1,
         _QWORD *a2,
-        _QWORD *a3)
+        _QWORD *a3,
+        __int64 a4)
 {
   while ( a1 != a2 )
   {

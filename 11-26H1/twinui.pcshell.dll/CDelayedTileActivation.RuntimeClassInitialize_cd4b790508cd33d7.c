@@ -21,21 +21,22 @@ __int64 __fastcall CDelayedTileActivation::RuntimeClassInitialize(
         __int64 a3,
         __int64 a4,
         IUnknown *punk,
-        int a6)
+        int a6,
+        __int64 a7)
 {
   int ViewValueSetFromSite; // ebx
-  __int64 v10; // rdx
-  IUnknown *v12; // rsi
-  struct Windows::Foundation::Collections::IPropertySet **v13; // r8
-  const struct _GUID *v14; // rdx
-  int v15; // eax
+  __int64 v11; // rdx
+  IUnknown *v13; // rsi
+  struct Windows::Foundation::Collections::IPropertySet **v14; // r8
+  const struct _GUID *v15; // rdx
   int v16; // eax
-  void *v17; // rcx
+  int v17; // eax
   void *v18; // rcx
-  void *v19; // [rsp+20h] [rbp-10h] BYREF
+  void *v19; // rcx
+  void *v20; // [rsp+20h] [rbp-10h] BYREF
   void *ppvOut; // [rsp+28h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  HWND v22; // [rsp+50h] [rbp+20h] BYREF
+  HWND v23; // [rsp+50h] [rbp+20h] BYREF
 
   ViewValueSetFromSite = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                            (LPVOID *)(a1 + 56),
@@ -43,11 +44,11 @@ __int64 __fastcall CDelayedTileActivation::RuntimeClassInitialize(
                            0xFFFFFFFFFFFFFFFFuLL);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 207LL;
+    v11 = 207LL;
 LABEL_3:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v10,
+      v11,
       (__int64)"pcshell\\twinui\\apppositioner\\lib\\delayedappactivation.cpp",
       (const char *)(unsigned int)ViewValueSetFromSite);
     return (unsigned int)ViewValueSetFromSite;
@@ -58,7 +59,7 @@ LABEL_3:
                            0xFFFFFFFFFFFFFFFFuLL);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 208LL;
+    v11 = 208LL;
     goto LABEL_3;
   }
   ViewValueSetFromSite = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
@@ -67,46 +68,46 @@ LABEL_3:
                            0xFFFFFFFFFFFFFFFFuLL);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 209LL;
+    v11 = 209LL;
     goto LABEL_3;
   }
-  v22 = 0LL;
-  v12 = punk;
-  IUnknown_GetParentWindow(punk, &v22);
-  *(_QWORD *)(a1 + 136) = v22;
+  v23 = 0LL;
+  v13 = punk;
+  IUnknown_GetParentWindow(punk, &v23);
+  *(_QWORD *)(a1 + 136) = v23;
   *(_DWORD *)(a1 + 48) = a6;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 128));
-  ViewValueSetFromSite = ViewSizePreferenceHelpers::GetViewValueSetFromSite(v12, (struct IUnknown *)(a1 + 128), v13);
+  ViewValueSetFromSite = ViewSizePreferenceHelpers::GetViewValueSetFromSite(v13, (struct IUnknown *)(a1 + 128), v14);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 224LL;
+    v11 = 224LL;
     goto LABEL_3;
   }
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  if ( IUnknown_QueryService(v12, &IID_IAppActivationUIInfo, &GUID_abad189d_9fa3_4278_b3ca_8ca448a88dcb, &ppvOut) >= 0 )
+  if ( IUnknown_QueryService(v13, &IID_IAppActivationUIInfo, &GUID_abad189d_9fa3_4278_b3ca_8ca448a88dcb, &ppvOut) >= 0 )
   {
-    LODWORD(v22) = 5;
-    if ( (*(int (__fastcall **)(void *, HWND *))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v22) >= 0 )
+    LODWORD(v23) = 5;
+    if ( (*(int (__fastcall **)(void *, HWND *))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v23) >= 0 )
     {
-      BYTE4(v22) = 1;
-      *(_QWORD *)(a1 + 152) = v22;
+      BYTE4(v23) = 1;
+      *(_QWORD *)(a1 + 152) = v23;
     }
   }
-  v19 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
   if ( IUnknown_QueryService(
-         v12,
+         v13,
          &GUID_23710692_92e0_4a33_a781_a81596a4cd7d,
          &GUID_23710692_92e0_4a33_a781_a81596a4cd7d,
-         &v19) >= 0 )
+         &v20) >= 0 )
   {
-    v15 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v19 + 24LL))(v19);
-    if ( v15 >= 0 )
+    v16 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v20 + 24LL))(v20);
+    if ( v16 >= 0 )
     {
-      LOBYTE(v22) = v15 == 0;
-      BYTE1(v22) = 1;
-      *(_WORD *)(a1 + 148) = (_WORD)v22;
+      LOBYTE(v23) = v16 == 0;
+      BYTE1(v23) = 1;
+      *(_WORD *)(a1 + 148) = (_WORD)v23;
     }
     else
     {
@@ -114,30 +115,30 @@ LABEL_3:
         retaddr,
         246LL,
         (__int64)"pcshell\\twinui\\apppositioner\\lib\\delayedappactivation.cpp",
-        (const char *)(unsigned int)v15);
+        (const char *)(unsigned int)v16);
     }
-    v16 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v19 + 32LL))(v19, a1 + 144);
-    if ( v16 < 0 )
+    v17 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v20 + 32LL))(v20, a1 + 144);
+    if ( v17 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         252LL,
         (__int64)"pcshell\\twinui\\apppositioner\\lib\\delayedappactivation.cpp",
-        (const char *)(unsigned int)v16);
+        (const char *)(unsigned int)v17);
     }
   }
-  *(_BYTE *)(a1 + 160) = (int)IUnknown_ServiceExists(v12, v14) >= 0;
-  v17 = v19;
-  if ( v19 )
+  *(_BYTE *)(a1 + 160) = (int)IUnknown_ServiceExists(v13, v15) >= 0;
+  v18 = v20;
+  if ( v20 )
   {
-    v19 = 0LL;
-    (*(void (__fastcall **)(void *))(*(_QWORD *)v17 + 16LL))(v17);
+    v20 = 0LL;
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v18 + 16LL))(v18);
   }
-  v18 = ppvOut;
+  v19 = ppvOut;
   if ( ppvOut )
   {
     ppvOut = 0LL;
-    (*(void (__fastcall **)(void *))(*(_QWORD *)v18 + 16LL))(v18);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v19 + 16LL))(v19);
   }
   return 0LL;
 }

@@ -31,7 +31,7 @@ __int64 __fastcall CompactOverlayPositioner::ControlGained(__int64 a1, struct IO
   CompactOverlayPositioner::ControlGainedHelper((CompactOverlayPositioner *)(a1 - 96), a2);
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
     (__int64)v7,
-    (__int64)a2);
+    a2);
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::begin(
     (__int64)v7,
     (__int64)&v8);

@@ -46,7 +46,7 @@ NTSTATUS __fastcall MiCreateImageFileMap(
   __int64 *v15; // r15
   struct _MDL *Mdl; // rax
   struct _MDL *v17; // r13
-  int v18; // r14d
+  NTSTATUS v18; // r14d
   struct _FILE_OBJECT *v19; // r14
   ULONG LowPart; // edx
   ULONG_PTR Information; // r9
@@ -84,7 +84,7 @@ NTSTATUS __fastcall MiCreateImageFileMap(
   SIZE_T v53; // rax
   unsigned __int64 v54; // rcx
   struct _MDL *v55; // rax
-  __int64 v56; // rcx
+  struct _MDL *v56; // rcx
   unsigned int v57; // edi
   __int64 v58; // rcx
   ULONG_PTR v59; // rdx
@@ -93,10 +93,10 @@ NTSTATUS __fastcall MiCreateImageFileMap(
   __int128 *v62; // rax
   unsigned __int64 v63; // rdi
   struct _MDL *v64; // rax
-  __int64 v65; // rcx
+  struct _MDL *v65; // rcx
   unsigned __int64 v66; // rdx
   int v67; // eax
-  __int64 DeviceObject; // rcx
+  struct _DEVICE_OBJECT *DeviceObject; // rcx
   bool IsDeviceEjectable; // al
   unsigned __int64 v70; // rcx
   char v71; // [rsp+40h] [rbp-C0h]
@@ -159,8 +159,8 @@ NTSTATUS __fastcall MiCreateImageFileMap(
     Mdl->Process = 0LL;
     Next = (ULONG_PTR)Mdl[1].Next;
     CcZeroEndOfLastPage(FileObject);
-    v18 = MiFlushDataSection((__int64)FileObject, &v79);
-    if ( v18 == -1073741740 )
+    v18 = MiFlushDataSection(FileObject, &v79);
+    if ( v18 == STATUS_FILE_LOCK_CONFLICT )
     {
       dword_140C658D0 = 36;
 LABEL_86:
@@ -180,7 +180,7 @@ LABEL_154:
       if ( PsIsCurrentThreadPrefetching() )
       {
         dword_140C658D0 = 37;
-        v18 = -1073740749;
+        v18 = STATUS_ENCOUNTERED_WRITE_IN_PROGRESS;
         goto LABEL_86;
       }
     }
@@ -203,7 +203,7 @@ LABEL_154:
       goto LABEL_14;
     }
     v19 = FileObject;
-    if ( (unsigned int)MiCopyHeaderIfResident((__int64)FileObject, Next) )
+    if ( (unsigned int)MiCopyHeaderIfResident(FileObject, Next) )
     {
       Information = 4096LL;
       v84.Information = 4096LL;
@@ -250,7 +250,7 @@ LABEL_14:
     Information = v84.Information;
     if ( !v84.Information )
     {
-      v18 = MiReadImageHeaders(v19, (char *)v9, (__int64)v17, &v84);
+      v18 = MiReadImageHeaders(v19, (char *)v9, v17, &v84);
       if ( v18 < 0 )
       {
         dword_140C658D0 = 40;
@@ -259,7 +259,7 @@ LABEL_14:
       Information = v84.Information;
       if ( v84.Information != v14 << 12 && v84.Information < 0x40 )
       {
-        v18 = -1073741521;
+        v18 = STATUS_INVALID_IMAGE_NOT_MZ;
         dword_140C658D0 = 41;
 LABEL_94:
         v50 = 0LL;
@@ -278,14 +278,14 @@ LABEL_17:
     v82 = StartVa;
     if ( *(_WORD *)StartVa != 23117 )
     {
-      v18 = -1073741521;
+      v18 = STATUS_INVALID_IMAGE_NOT_MZ;
       goto LABEL_94;
     }
     v23 = StartVa[15];
     v74 = v23;
     if ( (int)v23 + 264 < (unsigned int)v23 )
     {
-      v18 = -1073741520;
+      v18 = STATUS_INVALID_IMAGE_PROTECT;
       dword_140C658D0 = 42;
       goto LABEL_94;
     }
@@ -293,7 +293,7 @@ LABEL_17:
     v25 = (unsigned int)v23;
     if ( (unsigned __int64)(v23 + 264) > FileSize.QuadPart )
     {
-      v18 = -1073741520;
+      v18 = STATUS_INVALID_IMAGE_PROTECT;
       dword_140C658D0 = 43;
       goto LABEL_94;
     }
@@ -308,10 +308,10 @@ LABEL_17:
       }
       v83 = v53;
       v55 = MiCreateMdl((_QWORD *)a2, a3, v53, 1);
-      v56 = (__int64)v55;
+      v56 = v55;
       if ( !v55 )
       {
-        v18 = -1073741670;
+        v18 = STATUS_INSUFFICIENT_RESOURCES;
         dword_140C658D0 = 44;
         goto LABEL_94;
       }
@@ -329,7 +329,7 @@ LABEL_17:
           goto LABEL_94;
         }
         v9 = v88;
-        v56 = (__int64)v17;
+        v56 = v17;
         v78 = v88;
       }
       v18 = MiReadImageHeaders(FileObject, (char *)v9, v56, &v84);
@@ -341,7 +341,7 @@ LABEL_17:
       v58 = v74 & 0xFFF;
       if ( v84.Information != (unsigned int)v83 && v84.Information < v58 + 264 )
       {
-        v18 = -1073741520;
+        v18 = STATUS_INVALID_IMAGE_PROTECT;
         dword_140C658D0 = 46;
         goto LABEL_94;
       }
@@ -356,7 +356,7 @@ LABEL_17:
     {
       if ( v24 > Information )
       {
-        v18 = -1073741520;
+        v18 = STATUS_INVALID_IMAGE_PROTECT;
         dword_140C658D0 = 47;
         goto LABEL_94;
       }
@@ -384,7 +384,7 @@ LABEL_56:
     v29 = *(_DWORD *)(a7 + 16);
     if ( !((v29 >> 12) + ((v29 & 0xFFF) != 0)) )
     {
-      v18 = -1073741701;
+      v18 = STATUS_INVALID_IMAGE_FORMAT;
       dword_140C658D0 = 49;
       goto LABEL_94;
     }
@@ -394,7 +394,7 @@ LABEL_56:
     v86 = v30;
     if ( v74 + v31 + 40 * WORD1(v30) <= v74 )
     {
-      v18 = -1073741701;
+      v18 = STATUS_INVALID_IMAGE_FORMAT;
       dword_140C658D0 = 50;
       goto LABEL_94;
     }
@@ -410,7 +410,7 @@ LABEL_56:
     v75 = v35;
     if ( v35 > v29 )
     {
-      v18 = -1073741701;
+      v18 = STATUS_INVALID_IMAGE_FORMAT;
       dword_140C658D0 = 48;
       goto LABEL_94;
     }
@@ -422,15 +422,15 @@ LABEL_56:
       v94 = v62;
       if ( v61 || (v63 = ((unsigned __int64)v62 + 4095) & 0xFFFFFFFFFFFFF000uLL, (unsigned __int64)v62 > v63) )
       {
-        v18 = -1073741701;
+        v18 = STATUS_INVALID_IMAGE_FORMAT;
         dword_140C658D0 = 51;
         goto LABEL_94;
       }
       v64 = MiCreateMdl((_QWORD *)a2, a3, ((unsigned __int64)v62 + 4095) & 0xFFFFFFFFFFFFF000uLL, 1);
-      v65 = (__int64)v64;
+      v65 = v64;
       if ( !v64 )
       {
-        v18 = -1073741670;
+        v18 = STATUS_INSUFFICIENT_RESOURCES;
         dword_140C658D0 = 52;
         goto LABEL_94;
       }
@@ -449,7 +449,7 @@ LABEL_56:
           goto LABEL_94;
         }
         v9 = v82;
-        v65 = (__int64)v17;
+        v65 = v17;
         v78 = v82;
       }
       else
@@ -464,7 +464,7 @@ LABEL_56:
       }
       if ( v84.Information < (unsigned __int64)v94 )
       {
-        v18 = -1073741701;
+        v18 = STATUS_INVALID_IMAGE_FORMAT;
         dword_140C658D0 = 54;
         goto LABEL_94;
       }
@@ -480,7 +480,7 @@ LABEL_56:
     {
       if ( (a4 & 0x100000) != 0 )
       {
-        v18 = -1073741701;
+        v18 = STATUS_INVALID_IMAGE_FORMAT;
         MiLogCreateImageFileMapFailure(v34, (__int64)v37, *(_DWORD *)(v28 + 64));
         if ( qword_140C37AD8 )
         {
@@ -491,7 +491,7 @@ LABEL_56:
       }
       if ( !MiLegacyImageArchitecture(v86) )
       {
-        v18 = -1073741701;
+        v18 = STATUS_INVALID_IMAGE_FORMAT;
         dword_140C658D0 = 56;
         goto LABEL_94;
       }
@@ -525,7 +525,7 @@ LABEL_56:
       }
       v42 = HIWORD(v87);
       if ( !v71
-        && (IoIsDeviceEjectable((__int64)v37->DeviceObject)
+        && (IoIsDeviceEjectable(v37->DeviceObject)
          || (v42 & 0x400) != 0 && ((unsigned __int8)*(_DWORD *)(v43 + 52) & (unsigned __int8)v44) != 0
          || (v42 & 0x800) != 0 && (*(_DWORD *)(v43 + 52) & 0x10) != 0) )
       {
@@ -540,7 +540,7 @@ LABEL_56:
         {
           v50 = P;
           v80 = 0LL;
-          v18 = -1073741523;
+          v18 = STATUS_COMMITMENT_LIMIT;
           dword_140C658D0 = 57;
 LABEL_155:
           MiDeleteImageCreationMdls(v17, 1);
@@ -573,7 +573,7 @@ LABEL_155:
       }
       if ( v85 )
       {
-        MiInitializeImageProtos((__int64)v15, (__int64)v85);
+        MiInitializeImageProtos((__int64)v15, v85);
       }
       if ( v40 )
       {
@@ -593,18 +593,18 @@ LABEL_155:
         {
           *((_DWORD *)v15 + 14) = v67 | 0x40000;
         }
-        if ( (PerfGlobalGroupMask & 4) != 0 )
+        if ( (PerfGlobalGroupMask[0] & 4) != 0 )
         {
-          DeviceObject = (__int64)v37->DeviceObject;
+          DeviceObject = v37->DeviceObject;
           *(_QWORD *)&v90 = v37->FsContext;
           WORD6(v90) = v42;
-          DWORD2(v90) = *(_DWORD *)(DeviceObject + 52);
+          DWORD2(v90) = DeviceObject->Characteristics;
           IsDeviceEjectable = IoIsDeviceEjectable(DeviceObject);
           v96 = 0;
           v95 = 16;
           HIWORD(v90) = (a4 >> 21) & 1 | (2 * ((2 * ((a4 >> 7) & 1)) | IsDeviceEjectable));
           v94 = &v90;
-          EtwTraceKernelEvent((unsigned int)&v94, 1, 4, 617, 4200450);
+          EtwTraceKernelEvent((__int64)&v94, 1u, 4u, 617, 4200450);
           v47 = a7;
         }
         v48 = v71;

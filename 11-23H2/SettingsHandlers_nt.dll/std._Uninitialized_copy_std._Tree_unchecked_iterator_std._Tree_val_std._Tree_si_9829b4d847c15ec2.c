@@ -13,24 +13,25 @@
 _QWORD *__fastcall std::_Uninitialized_copy<std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,Windows::Data::Input::RadialControllerActionsCache>>>>>(
         __int64 a1,
         __int64 a2,
-        _QWORD *a3)
+        _QWORD *a3,
+        __int64 a4)
 {
-  __int64 v5; // rdi
-  __int64 v7; // [rsp+50h] [rbp+8h] BYREF
-  _QWORD *v8; // [rsp+58h] [rbp+10h]
+  __int64 v6; // rdi
+  __int64 v8; // [rsp+50h] [rbp+8h] BYREF
+  _QWORD *v9; // [rsp+58h] [rbp+10h]
 
-  v7 = a1;
+  v8 = a1;
   while ( a1 != a2 )
   {
-    v5 = a1 + 32;
-    v8 = a3;
+    v6 = a1 + 32;
+    v9 = a3;
     std::wstring::wstring(a3, a1 + 32);
     wil::cloud_store::validated_data_reference::validated_data_reference(
       (wil::cloud_store::validated_data_reference *)(a3 + 4),
-      (const struct wil::cloud_store::validated_data_reference *)(v5 + 32));
+      (const struct wil::cloud_store::validated_data_reference *)(v6 + 32));
     a3 += 16;
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>,std::_Iterator_base0>::operator++(&v7);
-    a1 = v7;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>,std::_Iterator_base0>::operator++(&v8);
+    a1 = v8;
   }
   std::_Destroy_range<std::allocator<std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>>>(
     (__int64)a3,

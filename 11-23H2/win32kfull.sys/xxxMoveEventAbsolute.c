@@ -46,7 +46,7 @@ __int64 __fastcall xxxMoveEventAbsolute(
   __int64 v24; // rax
   bool v25; // zf
   __int64 v26; // rax
-  BOOL v27; // r13d
+  _BOOL8 v27; // r13
   int v28; // edx
   __int64 v29; // rdx
   __int64 v30; // rcx

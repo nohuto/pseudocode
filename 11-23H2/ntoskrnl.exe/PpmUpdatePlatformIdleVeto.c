@@ -50,7 +50,7 @@ __int64 __fastcall PpmUpdatePlatformIdleVeto(__int64 a1)
   }
   v4 = PpmPlatformStates + 448 * v3;
   v5 = KeAcquireSpinLockRaiseToDpc(&PpmIdleVetoLock);
-  updated = PpmUpdateIdleVeto(*(_BYTE *)(a1 + 12), *(_DWORD *)(a1 + 8), v4 + 80, v17);
+  updated = PpmUpdateIdleVeto(*(_BYTE *)(a1 + 12), *(_DWORD *)(a1 + 8), (_PPM_VETO_ACCOUNTING *)(v4 + 80), v17);
   if ( updated < 0 )
   {
     goto LABEL_21;

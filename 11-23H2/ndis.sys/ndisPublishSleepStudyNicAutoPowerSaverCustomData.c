@@ -8,7 +8,7 @@
  */
 
 void __fastcall ndisPublishSleepStudyNicAutoPowerSaverCustomData(
-        __int64 a1,
+        struct _NDIS_MINIPORT_BLOCK *a1,
         __int64 a2,
         const struct _GUID *a3,
         unsigned __int64 a4,
@@ -25,7 +25,7 @@ void __fastcall ndisPublishSleepStudyNicAutoPowerSaverCustomData(
   v9 = 100 * a6;
   v10 = 0LL;
   v13 = 0LL;
-  v14 = (*(_QWORD *)(*(_QWORD *)(a1 + 4456) + 816LL) + 5000LL) / 0x2710uLL;
+  v14 = (*((_QWORD *)a1->AoAc + 102) + 5000LL) / 0x2710uLL;
   if ( a4 )
   {
     v13 = ComputeRoundedAverage(100 * a6, a4);

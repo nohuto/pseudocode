@@ -82,7 +82,7 @@ __int64 __fastcall CNineGridBrush::GetBrushParameters(CNineGridBrush *this, stru
           if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x100000) != 0 )
           {
             McTemplateU0t_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &EVTDESC_NINEGRIDBRUSH_DRAW_ERROR_INVALID_INPUT,
               2147944420LL);
           }

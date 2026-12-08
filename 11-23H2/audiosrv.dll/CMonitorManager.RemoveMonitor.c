@@ -21,7 +21,7 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorManager::CaptureMonitor *a2, char a3)
 {
-  CAudioSessionManager *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   __int64 *v7; // rsi
   _QWORD *v8; // rdi
   __int64 *Next; // rax
@@ -36,11 +36,11 @@ void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorMa
   v13 = 0;
   ATL::CCritSecLock::Lock(&lpCriticalSection);
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Du, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x5Du, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
   }
   if ( *((_QWORD *)this + 16) )
   {
@@ -75,15 +75,11 @@ void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorMa
       {
         CMonitor::Stop(v11);
       }
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x5Eu,
-          (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
-          v10);
+        WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x5Eu, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v10);
       }
       CMonitorManager::CaptureMonitor::Uninitialize(v10);
     }

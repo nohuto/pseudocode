@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int16 __fastcall TouchTargetingRank(__int64 a1, __int64 a2, _DWORD *a3, __int64 a4)
+__int16 __fastcall TouchTargetingRank(__int64 a1, __int64 a2, tagRECT *a3, __int64 a4)
 {
   int v4; // ebx
   int v5; // eax
@@ -29,7 +29,7 @@ __int16 __fastcall TouchTargetingRank(__int64 a1, __int64 a2, _DWORD *a3, __int6
     v5 = a2 - a1;
   }
   v6 = v5 + v4;
-  if ( (int)a1 <= *a3 || (int)a1 >= a3[2] )
+  if ( (int)a1 <= a3->left || (int)a1 >= a3->right )
   {
     v8 = a4 - a2;
     v7 = -v8;

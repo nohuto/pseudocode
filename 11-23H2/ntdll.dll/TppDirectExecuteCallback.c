@@ -12,7 +12,7 @@
 
 void __fastcall TppDirectExecuteCallback(__int64 a1, _RTL_SRWLOCK *a2)
 {
-  unsigned __int64 *v4; // rax
+  _RTL_SRWLOCK *v4; // rax
   _RTL_SRWLOCK *Value; // rdi
   unsigned __int64 v6; // rdx
   bool v7; // bl
@@ -21,7 +21,7 @@ void __fastcall TppDirectExecuteCallback(__int64 a1, _RTL_SRWLOCK *a2)
   __int128 v10; // [rsp+40h] [rbp-18h] BYREF
 
   RtlAcquireSRWLockExclusive(a2 + 4);
-  v4 = (unsigned __int64 *)&a2[5];
+  v4 = a2 + 5;
   Value = (_RTL_SRWLOCK *)a2[5].Value;
   if ( Value == &a2[5] )
   {
@@ -29,14 +29,14 @@ void __fastcall TppDirectExecuteCallback(__int64 a1, _RTL_SRWLOCK *a2)
   }
   else
   {
-    if ( (unsigned __int64 *)Value[1].Value != v4 || (v6 = Value->Value, *(_RTL_SRWLOCK **)(Value->Value + 8) != Value) )
+    if ( (_RTL_SRWLOCK *)Value[1].Value != v4 || (v6 = Value->Value, *(_RTL_SRWLOCK **)(Value->Value + 8) != Value) )
     {
       __fastfail(3u);
     }
-    *v4 = v6;
+    v4->Value = v6;
     *(_QWORD *)(v6 + 8) = v4;
   }
-  v7 = *v4 != (_QWORD)v4;
+  v7 = v4->Value != (_QWORD)v4;
   RtlReleaseSRWLockExclusive(a2 + 4);
   if ( v7 )
   {

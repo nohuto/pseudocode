@@ -47,7 +47,7 @@ __int64 __fastcall PiProcessDeviceResetAction(__int64 a1)
   DeviceNode = v1->DeviceObjectExtension->DeviceNode;
   if ( !DeviceNode || (*((_DWORD *)DeviceNode + 99) & 0x20000) != 0 )
   {
-    IoAddTriageDumpDataBlock((ULONG)v1, (PVOID)v1->Size);
+    IoAddTriageDumpDataBlock((__int64)v1, (PVOID)v1->Size);
     v7 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL);
     if ( v7 )
     {
@@ -55,7 +55,7 @@ __int64 __fastcall PiProcessDeviceResetAction(__int64 a1)
       v8 = (_WORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 56LL);
       if ( *v8 )
       {
-        IoAddTriageDumpDataBlock((ULONG)v8, (PVOID)2);
+        IoAddTriageDumpDataBlock((__int64)v8, (PVOID)2);
         IoAddTriageDumpDataBlock(
           *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 64LL),
           (PVOID)*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 56LL));
@@ -92,7 +92,7 @@ __int64 __fastcall PiProcessDeviceResetAction(__int64 a1)
           }
           else
           {
-            LODWORD(v15) = 0;
+            v15 = 0LL;
           }
           IoAddTriageDumpDataBlock(v15 + 56, (PVOID)2);
           v16 = *(_QWORD *)(a1 + 16);
@@ -131,7 +131,7 @@ __int64 __fastcall PiProcessDeviceResetAction(__int64 a1)
             {
               v23 = 0LL;
             }
-            IoAddTriageDumpDataBlock(*(_QWORD *)(v23 + 16) + 56, (PVOID)2);
+            IoAddTriageDumpDataBlock(*(_QWORD *)(v23 + 16) + 56LL, (PVOID)2);
             v24 = *(_QWORD *)(a1 + 16);
             if ( v24 )
             {

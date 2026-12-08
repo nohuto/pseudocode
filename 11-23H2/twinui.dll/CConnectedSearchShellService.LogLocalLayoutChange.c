@@ -68,7 +68,7 @@ __int64 __fastcall CConnectedSearchShellService::LogLocalLayoutChange(__int64 a1
              (__int64)&v19,
              (volatile int *)&SystemTimeAsFileTime,
              (__int64)v17,
-             (__int64 *)&v21,
+             &v21,
              &v16,
              &v15);
       v6 = Windows::Internal::ComTaskPool::QueueTask__lambda_dd7e14fbb78489d9c0e6a6386988f5e5___(

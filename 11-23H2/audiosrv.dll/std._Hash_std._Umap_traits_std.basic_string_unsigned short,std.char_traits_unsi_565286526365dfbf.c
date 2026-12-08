@@ -16,7 +16,7 @@
 
 _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wistd::unique_ptr<AtmosCheck::EndpointSpecificSpatialTechInfo [0],wistd::default_delete<AtmosCheck::EndpointSpecificSpatialTechInfo [0]>>,std::_Uhash_compare<std::wstring,case_insensitive_hash,case_insensitive_equality>,std::allocator<std::pair<std::wstring const,wistd::unique_ptr<AtmosCheck::EndpointSpecificSpatialTechInfo [0],wistd::default_delete<AtmosCheck::EndpointSpecificSpatialTechInfo [0]>>>>,0>>::find<void>(
         _QWORD *a1,
-        _QWORD *a2,
+        CLSID *a2,
         __int64 *a3)
 {
   __int64 v6; // rax
@@ -34,7 +34,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wistd::unique_ptr<A
   {
     v7 = a1[1];
   }
-  result = a2;
-  *a2 = v7;
+  result = &a2->Data1;
+  *(_QWORD *)&a2->Data1 = v7;
   return result;
 }

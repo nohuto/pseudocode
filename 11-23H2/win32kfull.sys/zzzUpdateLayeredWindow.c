@@ -44,7 +44,7 @@ __int64 __fastcall zzzUpdateLayeredWindow(
   __int128 v15; // xmm0
   __int128 v16; // xmm1
   __int64 v17; // rcx
-  BOOL v18; // esi
+  _BOOL8 v18; // rsi
   char RedirectionFlags; // al
   unsigned int v20; // r12d
   _DWORD *v21; // rdx

@@ -52,9 +52,9 @@ __int64 __fastcall NtfsAddToMatchingDeallocatedClusters(
   ULONG v37; // [rsp+B0h] [rbp+48h]
   LONGLONG SectorCount; // [rsp+B8h] [rbp+50h] BYREF
   __int64 *v39; // [rsp+C0h] [rbp+58h]
-  __int64 *v40; // [rsp+C8h] [rbp+60h]
+  __int64 v40; // [rsp+C8h] [rbp+60h]
 
-  v40 = (__int64 *)a4;
+  v40 = a4;
   v39 = a3;
   v6 = (_DWORD *)(a1 + 16);
   v35 = 0LL;
@@ -104,7 +104,7 @@ LABEL_21:
       if ( v12 == a2 + 1608 )
       {
 LABEL_25:
-        v7 = v40;
+        v7 = (__int64 *)v40;
         goto LABEL_26;
       }
     }

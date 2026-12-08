@@ -112,7 +112,7 @@ __int64 __fastcall NvmeQueryProtocolInfoLogPageData(_SLIST_HEADER *SystemArgumen
   P = 0LL;
   v69 = 0LL;
   a3[7] = 0LL;
-  result = NvmeProtocolSpecificRequestGetData((__int64)a3, 0, &v72, &v65);
+  result = NvmeProtocolSpecificRequestGetData((PIRP)a3, 0, &v72, &v65);
   if ( (int)result >= 0 )
   {
     v13 = (unsigned int *)v72;
@@ -366,7 +366,7 @@ LABEL_110:
                               _interlockedbittestandreset(
                                 (volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256),
                                 3u);
-                              NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+                              NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
                               goto LABEL_96;
                             }
                             memset_0(v70[0], 0, v42);

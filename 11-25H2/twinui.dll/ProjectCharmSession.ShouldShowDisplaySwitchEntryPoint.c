@@ -36,15 +36,15 @@ unsigned __int8 __fastcall ProjectCharmSession::ShouldShowDisplaySwitchEntryPoin
   {
     v2 = 1;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v10 = v11;
     v9 = v11;
     v8 = *((unsigned __int8 *)this + 112);
     LODWORD(v7) = v5;
-    WPP_SF_ldlll(*((_QWORD *)WPP_GLOBAL_Control + 12), v11, *((unsigned __int8 *)this + 112), v2, v7, v8, v9, v10);
+    WPP_SF_ldlll(WPP_GLOBAL_Control[2].Logger, v11, *((unsigned __int8 *)this + 112), v2, v7, v8, v9, v10);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v14);
   return v2;

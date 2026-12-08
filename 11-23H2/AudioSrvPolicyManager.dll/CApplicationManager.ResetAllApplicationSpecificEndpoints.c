@@ -18,7 +18,7 @@ __int64 __fastcall CApplicationManager::ResetAllApplicationSpecificEndpoints(CAp
   CApplication **Next; // rax
   int refreshed; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  _QWORD *v10; // [rsp+30h] [rbp+8h] BYREF
+  CApplicationManager *v10; // [rsp+30h] [rbp+8h] BYREF
   _RTL_CRITICAL_SECTION *v11; // [rsp+40h] [rbp+18h] BYREF
 
   v10 = this;
@@ -26,12 +26,12 @@ __int64 __fastcall CApplicationManager::ResetAllApplicationSpecificEndpoints(CAp
   v4 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v11 = v4;
-  v10 = (_QWORD *)*((_QWORD *)v3 + 9);
+  v10 = (CApplicationManager *)*((_QWORD *)v3 + 9);
   while ( v10 )
   {
     Next = (CApplication **)ATL::CAtlList<CApplication *,ATL::CElementTraits<CApplication *>>::GetNext(
                               (__int64)v5,
-                              &v10);
+                              (_QWORD **)&v10);
     v5 = *Next;
     if ( *((_DWORD *)*Next + 53) == a2 )
     {

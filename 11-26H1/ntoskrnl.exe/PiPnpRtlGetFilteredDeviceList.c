@@ -44,7 +44,7 @@ __int64 __fastcall PiPnpRtlGetFilteredDeviceList(__int64 a1)
   _DWORD *v32; // [rsp+28h] [rbp-71h]
   _DWORD *v33; // [rsp+28h] [rbp-71h]
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-59h] BYREF
-  __int64 (__fastcall *v35)(); // [rsp+50h] [rbp-49h] BYREF
+  char (__fastcall *v35)(__int64, const WCHAR *, unsigned int, __int64); // [rsp+50h] [rbp-49h] BYREF
   __int128 *v36; // [rsp+58h] [rbp-41h]
   __int64 v37; // [rsp+60h] [rbp-39h]
   __int128 v38; // [rsp+68h] [rbp-31h] BYREF
@@ -152,7 +152,7 @@ LABEL_24:
           *(_DWORD *)((char *)&v38 + 9) = 0;
           BYTE8(v38) = v25;
           v39 = *(_OWORD *)(a1 + 32);
-          v35 = (__int64 (__fastcall *)())&PiPnpRtlEnumeratorFilterCallback;
+          v35 = PiPnpRtlEnumeratorFilterCallback;
           v36 = &v38;
           v32 = *(_DWORD **)(a1 + 64);
           v30 = *(_DWORD *)(a1 + 56);
@@ -183,7 +183,7 @@ LABEL_26:
       }
       BYTE8(v38) = v10;
       v39 = *(_OWORD *)(a1 + 32);
-      v35 = (__int64 (__fastcall *)())&PiPnpRtlEnumeratorFilterCallback;
+      v35 = PiPnpRtlEnumeratorFilterCallback;
       v36 = &v38;
       return (unsigned int)PiDmGetObjectList(
                              1,
@@ -207,7 +207,7 @@ LABEL_26:
       return (unsigned int)PiDmGetCmObjectConstraintListFromCache(
                              4,
                              v3,
-                             (__int64)&PiPnpRtlEnumeratorFilterCallback,
+                             (__int64)PiPnpRtlEnumeratorFilterCallback,
                              (__int64)&v38,
                              *(_WORD **)(a1 + 48),
                              *(_DWORD *)(a1 + 56),

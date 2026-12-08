@@ -23,9 +23,9 @@ unsigned __int64 __fastcall IopFindDiskIoAttribution(unsigned __int64 a1)
   _DWORD *SchedulerAssist; // r9
   int v11; // edx
   bool v12; // zf
-  unsigned __int64 v13; // [rsp+30h] [rbp+8h] BYREF
+  _RTL_BALANCED_NODE v13; // [rsp+30h] [rbp+8h] BYREF
 
-  v13 = a1;
+  v13.Children[0] = (_RTL_BALANCED_NODE *)a1;
   v1 = 0LL;
   v2 = ExAcquireSpinLockShared(&IopDiskIoAttributionLock);
   if ( (*(_BYTE *)(&IopDiskIoAttributionTree + 1) & 1) != 0 )

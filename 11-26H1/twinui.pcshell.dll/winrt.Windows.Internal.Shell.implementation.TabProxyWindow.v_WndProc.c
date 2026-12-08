@@ -20,7 +20,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         WPARAM a4,
         LPARAM lParam)
 {
-  __int64 v8; // rdi
+  LRESULT v8; // rdi
   UINT v9; // edx
   UINT v10; // edx
   char v12; // r8
@@ -31,14 +31,11 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
   HWND v17; // rcx
   int v18; // ebx
   const char *v19; // r9
-  __int64 v20; // [rsp+0h] [rbp-38h] BYREF
-  __int64 v21; // [rsp+20h] [rbp-18h]
-  const winrt::hresult_error *v22; // [rsp+28h] [rbp-10h] BYREF
+  const winrt::hresult_error *v20; // [rsp+28h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  char v24; // [rsp+50h] [rbp+18h] BYREF
+  char v22; // [rsp+50h] [rbp+18h] BYREF
 
   v8 = 0LL;
-  v21 = 0LL;
   if ( a3 == winrt::Windows::Internal::Shell::implementation::TabProxyWindow::s_tabSwitchMessageId )
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
@@ -68,17 +65,17 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         try
         {
           winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnFileOpenPickerActivated(
-            (__int64 *)this + 2,
+            (struct IUnknown *)this + 2,
             (__int64 *)this + 3);
         }
         catch ( winrt::hresult_invalid_argument )
         {
-          return v21;
+          return 0LL;
         }
-        catch ( const winrt::hresult_error *v22 )
+        catch ( const winrt::hresult_error *v20 )
         {
-          v18 = *((_DWORD *)v22 + 3);
-          if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v18, (int)&v20) )
+          v18 = *((_DWORD *)v20 + 3);
+          if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v18) )
           {
             wil::details::in1diag3::_FailFast_Unexpected(
               retaddr,
@@ -94,7 +91,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
               (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
               (const char *)(unsigned int)v18);
           }
-          return v21;
+          return 0LL;
         }
       }
       return v8;
@@ -121,7 +118,7 @@ LABEL_19:
       v13 = (char *)this - 24;
       if ( *((_QWORD *)v13 + 6) )
       {
-        winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowThumbnailAsync((__int64)v13, &v24);
+        winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowThumbnailAsync((__int64)v13, &v22);
       }
       break;
     case 0x326u:
@@ -134,7 +131,7 @@ LABEL_19:
       {
         winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowLivePreviewAsync(
           (__int64)this - 24,
-          &v24);
+          &v22);
       }
       break;
     default:

@@ -10,8 +10,8 @@
  */
 
 _DWORD *__fastcall ___ConvertDirtyEnumToFlag__MW4ToplevelWindowDirtyFlags_CTopLevelWindow__0BH__00__YA_AVDirtyFlags__XZ(
-        _DWORD *a1)
+        struct tagRECT *a1)
 {
-  *a1 = 0x800000;
-  return a1;
+  a1->left = 0x800000;
+  return &a1->left;
 }

@@ -231,7 +231,10 @@ LABEL_42:
     *(_QWORD *)&v40 = Length;
     *((_QWORD *)&v40 + 1) = &v28;
     v41 = 0LL;
-    v13 = KeExpandKernelStackAndCallout(CmEnumerateValueKeyFromMergedViewCallout, &Parameter, 0x4800uLL);
+    v13 = KeExpandKernelStackAndCallout(
+            (PEXPAND_STACK_CALLOUT)CmEnumerateValueKeyFromMergedViewCallout,
+            &Parameter,
+            0x4800uLL);
     CmpDetachFromRegistryProcess((__int64)&v54.StaticBitmap[18]);
   }
   else
@@ -243,7 +246,7 @@ LABEL_42:
     *((_QWORD *)&v38 + 1) = v54.StaticBitmap[3];
     *(_QWORD *)&v39 = Length;
     *((_QWORD *)&v39 + 1) = &v28;
-    v13 = KeExpandKernelStackAndCallout(CmEnumerateValueKeyCallout, &Parameter, 0x4800uLL);
+    v13 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmEnumerateValueKeyCallout, &Parameter, 0x4800uLL);
   }
   if ( v13 < 0 )
   {
@@ -294,7 +297,7 @@ LABEL_44:
   }
   if ( v26 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
   }
   if ( v9 )
   {

@@ -11,6 +11,7 @@
  *     McTemplateK0q_EtwWriteTransfer
  */
 
+// local variable allocation has failed, the output may be wrong!
 // write access to const memory has been detected, the output may be wrong!
 __int64 __fastcall VIDMM_PROCESS_HEAP::Rotate(
         __int64 a1,

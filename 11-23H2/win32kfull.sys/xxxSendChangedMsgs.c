@@ -40,7 +40,7 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1)
   unsigned __int64 v8; // rcx
   int v9; // ecx
   int v10; // edx
-  ULONG_PTR v11; // rbx
+  __int64 v11; // rbx
   struct tagSHADOW *j; // rax
   int v13; // r14d
   __int64 v14; // rax
@@ -56,7 +56,7 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1)
   struct tagRECT v24; // [rsp+50h] [rbp-68h] BYREF
   __int128 i; // [rsp+60h] [rbp-58h] BYREF
   __int64 v26; // [rsp+70h] [rbp-48h]
-  __int64 v27; // [rsp+C8h] [rbp+10h] BYREF
+  unsigned __int64 v27; // [rsp+C8h] [rbp+10h] BYREF
 
   v1 = *((_DWORD *)a1 + 7) - 1;
   v2 = *((_QWORD *)a1 + 5);
@@ -147,7 +147,7 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1)
             if ( (*(_DWORD *)(gptiCurrent + 1280LL) & 0x40000) == 0 || gptiCurrent == *(_QWORD *)(v11 + 16) )
             {
               _InterlockedIncrement(&glSendMessage);
-              xxxSendTransformableMessageTimeout(v11, 0, 0, 0LL, 1, 0);
+              xxxSendTransformableMessageTimeout((unsigned __int64 *)v11, 0x47u, 0LL, (__int128 *)v2, 0, 0, 0LL, 1, 0);
             }
             else
             {
@@ -168,7 +168,16 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1)
               {
 LABEL_51:
                 v27 = 0LL;
-                xxxSendTransformableMessageTimeout(v11, 2, 100, (__int64)&v27, 1, 0);
+                xxxSendTransformableMessageTimeout(
+                  (unsigned __int64 *)v11,
+                  0x47u,
+                  0LL,
+                  (__int128 *)v2,
+                  2u,
+                  0x64u,
+                  &v27,
+                  1,
+                  0);
               }
             }
             if ( (*(_DWORD *)(v2 + 156) & 0x40) != 0 )

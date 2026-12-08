@@ -63,14 +63,14 @@ __int64 __fastcall CProperTreeHost::_NavigateTo(CProperTreeHost *this, IUnknown 
   __int64 v19; // rcx
   __int64 v20; // rcx
   __int64 v21; // rcx
-  BOOL v22; // ebx
-  BOOL v23; // r14d
-  BOOL v24; // r15d
+  _BOOL8 v22; // rbx
+  _BOOL8 v23; // r14
+  _BOOL8 v24; // r15
   char v25; // r12
   __int64 v26; // rcx
   __int64 v27; // rcx
   __int64 v28; // rcx
-  void *v29; // [rsp+40h] [rbp-C0h] BYREF
+  struct IShellItem v29; // [rsp+40h] [rbp-C0h] BYREF
   DWORD dwAttrb[2]; // [rsp+48h] [rbp-B8h] BYREF
   __int128 v31; // [rsp+50h] [rbp-B0h] BYREF
   int v32; // [rsp+60h] [rbp-A0h]
@@ -92,9 +92,9 @@ __int64 __fastcall CProperTreeHost::_NavigateTo(CProperTreeHost *this, IUnknown 
   FileExplorerTelemetry::ProperTreeHostNavigate::StartWithCorrelationVector<>(
     (FileExplorerTelemetry::ProperTreeHostNavigate *)v39,
     *v7);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v29);
-  v29 = punk;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v29);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v29.lpVtbl);
+  v29.lpVtbl = (struct IShellItemVtbl *)punk;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v29);
   v8 = 0;
   v38 = 0LL;
   if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v38, punk, 8u) >= 0 )
@@ -206,9 +206,9 @@ LABEL_34:
   ppidl = 0LL;
   if ( SHGetIDListFromObject(punk, &ppidl) >= 0 )
   {
-    v22 = ShouldNavPaneContextMenuShowAllFoldersOption() != 0;
-    v23 = ShouldNavPaneContextMenuShowLibrariesOption() != 0;
-    v24 = ShouldNavPaneContextMenuShowExpandToCurrentFolderOption() != 0;
+    v22 = (unsigned int)ShouldNavPaneContextMenuShowAllFoldersOption() != 0;
+    v23 = (unsigned int)ShouldNavPaneContextMenuShowLibrariesOption() != 0;
+    v24 = (unsigned int)ShouldNavPaneContextMenuShowExpandToCurrentFolderOption() != 0;
     v25 = (unsigned int)IsDelegateRegId((__int64)ppidl) != 0;
     if ( FileExplorerTelemetry::IsEnabled(v26) )
     {

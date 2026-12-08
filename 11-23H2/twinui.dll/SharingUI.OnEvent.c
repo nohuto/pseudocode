@@ -116,15 +116,11 @@ LABEL_36:
           v13 = *v2;
           if ( *v2 == SharingUIRefreshEvent::ProgressShownMaximum )
           {
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+              && WPP_GLOBAL_Control[2].Level >= 4u )
             {
-              WPP_SF_q(
-                *((_QWORD *)WPP_GLOBAL_Control + 12),
-                0xAu,
-                &WPP_e348d75a4c093b12ecc14f51be287213_Traceguids,
-                this);
+              WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0xAu, &WPP_e348d75a4c093b12ecc14f51be287213_Traceguids, this);
             }
             SharingUI::_ConvertHResultIntoUserMessage((__int64)this, v12, 2147549471LL, 0LL, 1u);
             goto LABEL_48;
@@ -139,13 +135,13 @@ LABEL_36:
               goto LABEL_49;
             }
             v17 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 27) + 184LL))(*((_QWORD *)this + 27));
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+              && WPP_GLOBAL_Control[2].Level >= 4u )
             {
               v18 = v17;
               WPP_SF_qd(
-                *((_QWORD *)WPP_GLOBAL_Control + 12),
+                WPP_GLOBAL_Control[2].Logger,
                 0xCu,
                 (__int64)&WPP_e348d75a4c093b12ecc14f51be287213_Traceguids,
                 this,
@@ -158,11 +154,11 @@ LABEL_36:
             }
             goto LABEL_48;
           }
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control[2].Level >= 4u )
           {
-            WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, &WPP_e348d75a4c093b12ecc14f51be287213_Traceguids, this);
+            WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0xBu, &WPP_e348d75a4c093b12ecc14f51be287213_Traceguids, this);
           }
           v14 = StrToID((__int64)L"eProgressForSourceQuery");
           v15 = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)this, v14);

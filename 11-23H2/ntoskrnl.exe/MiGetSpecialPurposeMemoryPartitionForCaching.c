@@ -19,7 +19,7 @@ __int64 __fastcall MiGetSpecialPurposeMemoryPartitionForCaching(__int64 a1, int 
   __int64 v3; // rax
   __int64 v4; // rbp
   struct _KTHREAD *CurrentThread; // r15
-  ULONG_PTR v6; // rbx
+  __int64 v6; // rbx
   __int64 v7; // rdi
   struct _KTHREAD *v8; // r14
   unsigned int AbEntrySummary; // eax
@@ -54,7 +54,7 @@ __int64 __fastcall MiGetSpecialPurposeMemoryPartitionForCaching(__int64 a1, int 
   v8 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v8->AbEntrySummary;
-  if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v8)) != 0 )
+  if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v8)) != 0 )
   {
     _BitScanForward(&v10, AbEntrySummary);
     v19 = v10;
@@ -73,12 +73,12 @@ __int64 __fastcall MiGetSpecialPurposeMemoryPartitionForCaching(__int64 a1, int 
       while ( v14 != v13 );
       if ( (v13 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
     v7 = (__int64)(&v8[1].Process + 12 * v19);
-    if ( v6 - qword_140C65AA8 < 0x8000000000LL )
+    if ( (unsigned __int64)(v6 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)v8->ApcState.Process);
     }
@@ -91,7 +91,7 @@ __int64 __fastcall MiGetSpecialPurposeMemoryPartitionForCaching(__int64 a1, int 
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)v6, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v6, 0LL, v7, v6);
+    ExfAcquirePushLockSharedEx((signed __int64 *)v6, 0, (__int64 *)v7, v6);
   }
   if ( v7 )
   {

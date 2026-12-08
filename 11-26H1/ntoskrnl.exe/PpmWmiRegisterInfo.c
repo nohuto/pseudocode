@@ -26,9 +26,9 @@ NTSTATUS __fastcall PpmWmiRegisterInfo(int a1, __int64 a2, unsigned int a3, wcha
     {
       v11 = 16 * v10;
       v12 = 2 * v10++;
-      *(_OWORD *)&a4[v11 + 12] = *(_OWORD *)(&PpmWmiGuidList)[v12];
-      *(_DWORD *)&a4[v11 + 20] = HIDWORD((&PpmWmiGuidList)[v12 + 1]);
-      *(_DWORD *)&a4[v11 + 22] = (&PpmWmiGuidList)[v12 + 1];
+      *(GUID *)&a4[v11 + 12] = *(&PpmWmiGuidList)[v12];
+      *(_DWORD *)&a4[v11 + 20] = *((_DWORD *)&(&PpmWmiGuidList)[v12] + 3);
+      *(_DWORD *)&a4[v11 + 22] = *((_DWORD *)&(&PpmWmiGuidList)[v12] + 2);
       *(_DWORD *)&a4[v11 + 24] = 280;
     }
     while ( v10 != 8 );

@@ -175,7 +175,7 @@ __int64 __fastcall SeSubProcessToken(
   v64 = 0;
   SeTokenGetNoChildProcessRestricted((PACCESS_TOKEN)a2, &Enforced, &UnlessSecure, &AuditOnly);
   v16 = Enforced;
-  if ( Enforced || AuditOnly )
+  if ( __PAIR16__(Enforced, 0) != AuditOnly )
   {
     v17 = -1073740643;
     if ( (*(_DWORD *)a6 & 2) != 0 )
@@ -231,7 +231,7 @@ __int64 __fastcall SeSubProcessToken(
         {
           Object = 0LL;
           v27 = 0;
-          goto LABEL_111;
+          goto LABEL_110;
         }
       }
       v15 = v67;
@@ -281,7 +281,7 @@ __int64 __fastcall SeSubProcessToken(
     AgentIdDescriptor = SepCreateAppContainerToken(0LL, &Object, 0xF01FFu, (__int64)v80, 0, v58);
     if ( AgentIdDescriptor < 0 )
     {
-      goto LABEL_110;
+      goto LABEL_109;
     }
   }
   else
@@ -290,7 +290,7 @@ __int64 __fastcall SeSubProcessToken(
     if ( AgentIdDescriptor < 0 )
     {
       Object = 0LL;
-      goto LABEL_110;
+      goto LABEL_109;
     }
   }
   IsEnabledDeviceUsageNoInline = Feature_OutsideInProtection__private_IsEnabledDeviceUsageNoInline();
@@ -307,7 +307,7 @@ __int64 __fastcall SeSubProcessToken(
         AgentIdDescriptor = SepSetTokenLowboxNumberEntry((__int64)Object, a5, *((_QWORD *)Object + 98));
         if ( AgentIdDescriptor < 0 )
         {
-          goto LABEL_110;
+          goto LABEL_109;
         }
         v33 = Object;
       }
@@ -325,15 +325,15 @@ __int64 __fastcall SeSubProcessToken(
         }
         SepDereferenceAntiTamperEntry(v36[30], v35);
         v39 = AgentIdDescriptor < 0;
-LABEL_51:
+LABEL_50:
         if ( !v39 )
         {
           v33 = Object;
-          goto LABEL_53;
+          goto LABEL_52;
         }
-LABEL_110:
+LABEL_109:
         v27 = 0;
-        goto LABEL_111;
+        goto LABEL_110;
       }
     }
   }
@@ -348,10 +348,10 @@ LABEL_110:
       *((_DWORD *)Object + 30) = a5;
       AgentIdDescriptor = SepSetTokenLowboxNumber((__int64)Object, *((_QWORD *)Object + 98));
       v39 = AgentIdDescriptor < 0;
-      goto LABEL_51;
+      goto LABEL_50;
     }
   }
-LABEL_53:
+LABEL_52:
   SepSetTokenSessionById((__int64)v33, a5, 0, 0LL, 0LL);
   *((_DWORD *)Object + 30) = a5;
   *((_DWORD *)Object + 50) &= ~0x200000u;
@@ -366,7 +366,7 @@ LABEL_53:
   AgentIdDescriptor = SepSetTokenBnoIsolation((__int64)Object, 0, 0LL, 0, 0LL);
   if ( AgentIdDescriptor < 0 )
   {
-    goto LABEL_110;
+    goto LABEL_109;
   }
   v42 = v70;
   v43 = v67 & 2;
@@ -380,7 +380,7 @@ LABEL_53:
                         v66);
   if ( AgentIdDescriptor < 0 )
   {
-    goto LABEL_110;
+    goto LABEL_109;
   }
   AgentIdDescriptor = SepMandatorySubProcessToken(
                         (_DWORD *)(a2 & -(__int64)(v43 != 0)),
@@ -389,7 +389,7 @@ LABEL_53:
                         &v71);
   if ( AgentIdDescriptor < 0 )
   {
-    goto LABEL_109;
+    goto LABEL_108;
   }
   if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline()
     && v64
@@ -414,14 +414,14 @@ LABEL_53:
   AgentIdDescriptor = SepSetTrustLevelForProcessToken((__int64)Object, (__int64)v70, &v60);
   if ( AgentIdDescriptor < 0 )
   {
-    goto LABEL_109;
+    goto LABEL_108;
   }
   if ( (SepTokenSingletonAttributesConfig & 3) == 3 )
   {
     AgentIdDescriptor = SepSetProcessUniqueAttribute((__int64)Object);
     if ( AgentIdDescriptor < 0 )
     {
-      goto LABEL_109;
+      goto LABEL_108;
     }
   }
   v50 = Object;
@@ -430,7 +430,7 @@ LABEL_53:
     AgentIdDescriptor = SepSetTokenAllApplicationPackagesPolicy((__int64)Object, a7);
     if ( AgentIdDescriptor < 0 )
     {
-      goto LABEL_109;
+      goto LABEL_108;
     }
     v50 = Object;
   }
@@ -464,31 +464,31 @@ LABEL_53:
               AgentIdDescriptor = SepCreateAgentIdDescriptor(v52, (_QWORD *)Object + 149);
               if ( AgentIdDescriptor < 0 )
               {
-                goto LABEL_109;
+                goto LABEL_108;
               }
             }
             v54 = SepAddAgentIdClaimToTokenShared((__int64)Object, (__int64)v52);
-LABEL_93:
+LABEL_92:
             AgentIdDescriptor = v54;
             if ( v54 >= 0 )
             {
               *((_DWORD *)Object + 292) |= 2u;
-              goto LABEL_95;
+              goto LABEL_94;
             }
-LABEL_109:
+LABEL_108:
             v27 = 0;
-            goto LABEL_111;
+            goto LABEL_110;
           }
         }
         else if ( v52 )
         {
           v54 = SepAddAgentIdClaimToToken((__int64)Object, (__int64)v52, v53);
-          goto LABEL_93;
+          goto LABEL_92;
         }
       }
     }
   }
-LABEL_95:
+LABEL_94:
   if ( v74 )
   {
     AgentIdDescriptor = SepSetTokenBnoIsolation(
@@ -499,7 +499,7 @@ LABEL_95:
                           *((HANDLE **)v74 + 3));
     if ( AgentIdDescriptor < 0 )
     {
-      goto LABEL_109;
+      goto LABEL_108;
     }
   }
   if ( !v43 || v49 )
@@ -537,10 +537,10 @@ LABEL_95:
       *v76 = v60;
       v56[1] = v65;
       v56[2] = v66[0];
-LABEL_114:
+LABEL_113:
       if ( v60 )
       {
-        SepDeleteAccessState((__int64)&v86);
+        SepDeleteAccessState(&v86);
       }
       else
       {
@@ -553,14 +553,14 @@ LABEL_114:
   {
     Object = 0LL;
   }
-LABEL_111:
+LABEL_110:
   if ( Object )
   {
     ObfDereferenceObject(Object);
   }
   if ( v27 )
   {
-    goto LABEL_114;
+    goto LABEL_113;
   }
   return (unsigned int)AgentIdDescriptor;
 }

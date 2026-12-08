@@ -133,7 +133,7 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, __int64 a2)
             }
             if ( (*(_DWORD *)(a2 + 8) & 4) != 0 )
             {
-              v21 = DpiAcquireCoreSyncAccessSafe(v7[54], *(_BYTE *)(a2 + 12));
+              v21 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)v7[54], *(_BYTE *)(a2 + 12));
               v3 = v21;
               if ( v21 < 0 )
               {
@@ -303,7 +303,7 @@ LABEL_59:
     }
     if ( v29 )
     {
-      DpiReleaseCoreSyncAccessSafe(v7[54], *(_BYTE *)(a2 + 12), v14);
+      DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)v7[54], *(_BYTE *)(a2 + 12), v14);
     }
     if ( v27 )
     {

@@ -46,7 +46,7 @@ __int64 __fastcall ndisIfQueryObject(struct _NDIS_IF_BLOCK *a1, __int64 a2, _DWO
     }
     else
     {
-      FilterObject = ndisIfQueryMiniportObjectNotPresent((__int64)a1, v6, a3, a4);
+      FilterObject = ndisIfQueryMiniportObjectNotPresent(a1, v6, a3, a4);
     }
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

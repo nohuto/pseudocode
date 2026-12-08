@@ -10,8 +10,8 @@
 
 HWND __fastcall CExplorerBrowserHost::CreateHWND(void **this, HWND a2)
 {
-  __int64 *v2; // rbx
-  __int64 v4; // rcx
+  IUnknown *v2; // rbx
+  struct IUnknownVtbl *lpVtbl; // rcx
   LONG WindowLongW; // eax
   HWND result; // rax
   HWND phwnd; // [rsp+30h] [rbp-30h] BYREF
@@ -19,22 +19,26 @@ HWND __fastcall CExplorerBrowserHost::CreateHWND(void **this, HWND a2)
   __int128 v9; // [rsp+40h] [rbp-20h] BYREF
 
   phwnd = 0LL;
-  v2 = (__int64 *)(this + 40);
+  v2 = (IUnknown *)(this + 40);
   if ( SHCoCreateInstance(0LL, &CLSID_ExplorerBrowser, 0LL, &GUID_dfd3b6b5_c10c_4be9_85f6_a66969f402f6, this + 40) < 0 )
   {
     return phwnd;
   }
-  v4 = *v2;
+  lpVtbl = v2->lpVtbl;
   v8[0] = 8;
   v9 = 0LL;
   v8[1] = 17825857;
-  if ( (*(int (__fastcall **)(__int64, HWND, __int128 *, _DWORD *))(*(_QWORD *)v4 + 24LL))(v4, a2, &v9, v8) < 0
-    || (IUnknown_GetWindow((IUnknown *)*v2, &phwnd), !phwnd)
+  if ( (*((int (__fastcall **)(struct IUnknownVtbl *, HWND, __int128 *, _DWORD *))lpVtbl->QueryInterface + 3))(
+         lpVtbl,
+         a2,
+         &v9,
+         v8) < 0
+    || (IUnknown_GetWindow((IUnknown *)v2->lpVtbl, &phwnd), !phwnd)
     || (WindowLongW = GetWindowLongW(phwnd, -20),
         SetWindowLongW(phwnd, -20, WindowLongW & 0xFFFEFFFF),
         (result = phwnd) == 0LL) )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)*v2 + 32LL))(*v2);
+    (*((void (__fastcall **)(struct IUnknownVtbl *))v2->lpVtbl->QueryInterface + 4))(v2->lpVtbl);
     SafeRelease<IViewSettings>(v2);
     return phwnd;
   }

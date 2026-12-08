@@ -26,7 +26,7 @@
 PVOID __fastcall RtlDebugAllocateHeap(_DWORD *Src, ULONG a2, SIZE_T a3)
 {
   ULONG v7; // ebx
-  __int64 v8; // rax
+  SIZE_T v8; // rax
   unsigned __int64 v9; // rax
   SIZE_T v10; // rax
   PVOID Heap; // rbx
@@ -41,7 +41,7 @@ PVOID __fastcall RtlDebugAllocateHeap(_DWORD *Src, ULONG a2, SIZE_T a3)
   HANDLE LockSemaphore; // rdi
   __int64 v22; // rdx
   char v23; // [rsp+20h] [rbp-78h]
-  PVOID v24; // [rsp+28h] [rbp-70h]
+  void *v24; // [rsp+28h] [rbp-70h]
   _DWORD *v25; // [rsp+A0h] [rbp+8h] BYREF
   ULONG v26; // [rsp+A8h] [rbp+10h]
   unsigned __int16 v27; // [rsp+B8h] [rbp+20h]
@@ -143,7 +143,7 @@ LABEL_46:
     RtlpValidateHeap((__int64)Src, 0);
   }
   v16 = NtCurrentPeb();
-  if ( v24 == (PVOID)RtlpHeapStopOn )
+  if ( v24 == (void *)RtlpHeapStopOn )
   {
     if ( v16->Ldr )
     {
@@ -206,7 +206,7 @@ LABEL_47:
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v18, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(v18, LockSemaphore);
         }
       }
     }

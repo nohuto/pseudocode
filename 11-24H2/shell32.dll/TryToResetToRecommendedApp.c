@@ -61,7 +61,7 @@ __int64 __fastcall TryToResetToRecommendedApp(
   __int64 v24; // rdx
   RTL_SRWLOCK *v25; // r8
   const unsigned __int16 *v26; // r15
-  const unsigned __int16 *v27; // r8
+  unsigned __int16 *v27; // r8
   int ShouldToastUserAboutAppReset; // eax
   __int64 v29; // rdx
   __int64 v30; // rcx

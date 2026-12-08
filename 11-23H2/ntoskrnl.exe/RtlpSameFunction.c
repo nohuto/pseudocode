@@ -11,7 +11,7 @@
 
 _BYTE *__fastcall RtlpSameFunction(_BYTE *a1, __int64 a2, unsigned __int64 a3)
 {
-  __int64 v3; // rbx
+  _BYTE *v3; // rbx
   _BYTE *v5; // rbp
   PRUNTIME_FUNCTION v6; // rax
   unsigned __int64 v7; // rdi
@@ -45,5 +45,5 @@ LABEL_5:
   {
     return v5;
   }
-  return (_BYTE *)v3;
+  return v3;
 }

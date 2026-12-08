@@ -16,7 +16,7 @@ void __fastcall CCLSIDInfoCache::_LoadValuesFromRegistry(CCLSIDInfoCache *this, 
   int *v5; // r9
   char IsEnabled; // al
   DWORD v7; // ecx
-  int v8; // eax
+  unsigned int v8; // eax
   unsigned int v9; // esi
   LPCWSTR *v10; // rdi
   void *pvData; // [rsp+20h] [rbp-E0h]

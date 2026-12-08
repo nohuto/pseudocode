@@ -30,7 +30,7 @@ void __fastcall MiWalkPtesForWriteWatchState(__int64 a1)
   unsigned __int64 VadMandatoryPageSize; // rax
   unsigned __int64 v8; // rsi
   unsigned __int64 v9; // r13
-  __int64 v10; // r12
+  _KPROCESS *v10; // r12
   unsigned __int64 v11; // rdi
   __int64 v12; // rdx
   __int64 *ProcessorFlushList; // r13
@@ -84,7 +84,7 @@ void __fastcall MiWalkPtesForWriteWatchState(__int64 a1)
   VadMandatoryPageSize = MiGetVadMandatoryPageSize(*(_DWORD *)(v3 + 48));
   v8 = 0LL;
   v9 = *(_QWORD *)(a1 + 72);
-  v10 = *(_QWORD *)(a1 + 104) + 1024LL;
+  v10 = (_KPROCESS *)(*(_QWORD *)(a1 + 104) + 1024LL);
   v11 = *(_QWORD *)(a1 + 64);
   v43 = VadMandatoryPageSize;
   v42 = *(__int64 **)(a1 + 192);
@@ -111,13 +111,13 @@ LABEL_3:
         MiReleaseProcessorFlushList();
         ProcessorFlushList = 0LL;
       }
-      MiUnlockPageTableInternal(v10, v8);
+      MiUnlockPageTableInternal((__int64)v10, v8);
       v8 = 0LL;
     }
-    if ( MiWorkingSetIsContended(v10, 0) || KeShouldYieldProcessor() )
+    if ( MiWorkingSetIsContended((__int64)v10, 0) || KeShouldYieldProcessor() )
     {
       LOBYTE(v17) = v48;
-      MiUnlockWorkingSetShared(v10, v17);
+      MiUnlockWorkingSetShared((__int64)v10, v17);
       MiLockWorkingSetShared(v10);
     }
     NextPageTable = MiGetNextPageTable(v11, v14, v48, 1, &v49);
@@ -226,7 +226,12 @@ LABEL_20:
               if ( !ProcessorFlushList )
               {
                 ProcessorFlushList = MiGetProcessorFlushList();
-                MiInitializeTbFlushList((__int64)ProcessorFlushList, v10, *((_DWORD *)ProcessorFlushList + 3), 0, 10);
+                MiInitializeTbFlushList(
+                  (__int64)ProcessorFlushList,
+                  (__int64)v10,
+                  *((_DWORD *)ProcessorFlushList + 3),
+                  0,
+                  10);
               }
               MiMakePteClean(v35, (unsigned __int64)v28, (__int64)ProcessorFlushList);
               v27 = v50;
@@ -248,7 +253,12 @@ LABEL_20:
               if ( !ProcessorFlushList )
               {
                 ProcessorFlushList = MiGetProcessorFlushList();
-                MiInitializeTbFlushList((__int64)ProcessorFlushList, v10, *((_DWORD *)ProcessorFlushList + 3), 0, 10);
+                MiInitializeTbFlushList(
+                  (__int64)ProcessorFlushList,
+                  (__int64)v10,
+                  *((_DWORD *)ProcessorFlushList + 3),
+                  0,
+                  10);
               }
               MiMakePteClean((unsigned __int64)v30, (unsigned __int64)v28, (__int64)ProcessorFlushList);
               v27 = v50;
@@ -296,8 +306,8 @@ LABEL_43:
   }
   if ( v8 )
   {
-    MiUnlockPageTableInternal(v10, v8);
+    MiUnlockPageTableInternal((__int64)v10, v8);
   }
   LOBYTE(v12) = v48;
-  MiUnlockWorkingSetShared(v10, v12);
+  MiUnlockWorkingSetShared((__int64)v10, v12);
 }

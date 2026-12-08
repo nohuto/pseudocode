@@ -40,7 +40,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, un
   int v21; // r12d
   unsigned int *v22; // rax
   unsigned int *Data; // [rsp+20h] [rbp-69h]
-  ULONG DataSize; // [rsp+28h] [rbp-61h]
+  unsigned int DataSize; // [rsp+28h] [rbp-61h]
   UNICODE_STRING ValueName; // [rsp+40h] [rbp-49h] BYREF
   PVOID v26; // [rsp+50h] [rbp-39h] BYREF
   unsigned int *v27; // [rsp+58h] [rbp-31h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, un
   *(_QWORD *)&ValueName.Length = DeviceNode;
   if ( a2 )
   {
-    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry((__int64)a1, 0, 2, (void **)a3, &v31) != -1073741772 )
+    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry(a1, 0, 2, (void **)a3, &v31) != -1073741772 )
     {
       if ( *a3 )
       {
@@ -82,15 +82,15 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, un
       }
       goto LABEL_18;
     }
-    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry((__int64)a1, 1, 1, &KeyHandle, &v31) == -1073741772 )
+    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry(a1, 1, 1, &KeyHandle, &v31) == -1073741772 )
     {
       if ( (*((_DWORD *)DeviceNode + 99) & 1) != 0 )
       {
-        result = PnpGetDeviceResourcesFromRegistry((__int64)a1, 1, 2, &KeyHandle, &v31);
+        result = PnpGetDeviceResourcesFromRegistry(a1, 1, 2, &KeyHandle, &v31);
         if ( (_DWORD)result == -1073741772 )
         {
 LABEL_15:
-          DeviceResourcesFromRegistry = PnpGetDeviceResourcesFromRegistry((__int64)a1, 0, 4, &v26, &v31);
+          DeviceResourcesFromRegistry = PnpGetDeviceResourcesFromRegistry(a1, 0, 4, &v26, &v31);
           v16 = v26;
           if ( DeviceResourcesFromRegistry >= 0 && (!v26 || !*(_DWORD *)v26 || *((_DWORD *)v26 + 1) != 5) )
           {
@@ -237,10 +237,10 @@ LABEL_18:
     {
       return v14;
     }
-    *a4 = PnpDetermineResourceListSize((int *)*a3);
+    *a4 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)*a3);
     return v14;
   }
-  v20 = PnpGetDeviceResourcesFromRegistry((__int64)a1, 0, 7, (void **)a3, a4);
+  v20 = PnpGetDeviceResourcesFromRegistry(a1, 0, 7, (void **)a3, a4);
   result = 0LL;
   if ( v20 != -1073741772 )
   {

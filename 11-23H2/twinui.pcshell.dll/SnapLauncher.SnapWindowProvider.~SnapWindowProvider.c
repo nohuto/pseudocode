@@ -9,10 +9,10 @@
 
 void __fastcall SnapLauncher::SnapWindowProvider::~SnapWindowProvider(SnapLauncher::SnapWindowProvider *this)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
 
-  v2 = (__int64 *)((char *)this + 40);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)((char *)this + 40);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }

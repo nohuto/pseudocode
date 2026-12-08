@@ -87,7 +87,7 @@ void __fastcall TouchGestureProcessor::Initialize(TouchGestureProcessor *this)
                     (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v40,
                     v2);
   v4 = (__int64 *)((char *)this + 24);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 3, v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 3, v3);
   if ( v40 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v40);
@@ -205,7 +205,7 @@ void __fastcall TouchGestureProcessor::Initialize(TouchGestureProcessor *this)
     {
       LODWORD(v40) = 65733;
       winrt::impl::consume_Windows_UI_Input_IGestureRecognizer<winrt::Windows::UI::Input::IGestureRecognizer>::GestureSettings(
-        (__int64 *)this + 5,
+        (struct IUnknown *)this + 5,
         (unsigned int *)&v40);
       winrt::impl::consume_Windows_UI_Input_IGestureRecognizer2<winrt::Windows::UI::Input::GestureRecognizer>::TranslationMinContactCount(
         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))this + 5,
@@ -224,7 +224,7 @@ void __fastcall TouchGestureProcessor::Initialize(TouchGestureProcessor *this)
       v34 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                          (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v41,
                          (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v40);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 16, v34);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 16, v34);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v41);
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Input::GestureRecognizer_winrt::Windows::UI::Input::HoldingEventArgs_::TypedEventHandler_winrt::Windows::UI::Input::GestureRecognizer_winrt::Windows::UI::Input::HoldingEventArgs___lambda_c0ce33e06c92a42a96b12c6bd24e1411___(
         &v40,
@@ -263,6 +263,6 @@ void __fastcall TouchGestureProcessor::Initialize(TouchGestureProcessor *this)
     v38);
   LOBYTE(v39) = 1;
   winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-    (__int64 *)this + 3,
+    (struct IUnknown *)this + 3,
     v39);
 }

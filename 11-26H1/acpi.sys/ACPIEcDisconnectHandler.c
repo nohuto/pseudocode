@@ -6,11 +6,11 @@
  *     <none>
  */
 
-__int64 __fastcall ACPIEcDisconnectHandler(__int64 a1, __int64 a2)
+__int64 __fastcall ACPIEcDisconnectHandler(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rax
-  _BYTE *v5; // r14
-  unsigned int v6; // ebx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _NAMED_PIPE_CREATE_PARAMETERS *Parameters; // r14
+  unsigned int NamedPipeType_low; // ebx
   int v7; // ebp
   PVOID v8; // r12
   unsigned int v9; // esi
@@ -23,23 +23,23 @@ __int64 __fastcall ACPIEcDisconnectHandler(__int64 a1, __int64 a2)
   __int64 v16; // rdx
   __int64 v17; // r8
 
-  v2 = *(_QWORD *)(a2 + 184);
-  if ( *(_DWORD *)(v2 + 16) < 0x20u )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x20 )
   {
     return 3221225507LL;
   }
-  v5 = *(_BYTE **)(v2 + 32);
-  v6 = (unsigned __int8)*v5;
-  v7 = 1 << *v5;
+  Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  NamedPipeType_low = LOBYTE(Parameters->NamedPipeType);
+  v7 = 1 << LOBYTE(Parameters->NamedPipeType);
   v8 = MmLockPagableDataSection(ACPIEcDisconnectHandler);
   v9 = -1073741823;
   v10 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 88));
-  v11 = v6 >> 5;
+  v11 = NamedPipeType_low >> 5;
   v12 = *(_DWORD *)(a1 + 4 * v11 + 156);
   if ( (v12 & v7) != 0 )
   {
     *(_DWORD *)(a1 + 4 * v11 + 156) = ~v7 & v12;
-    v13 = *(unsigned __int8 *)((unsigned __int8)*v5 + a1 + 188);
+    v13 = *(unsigned __int8 *)(LOBYTE(Parameters->NamedPipeType) + a1 + 188);
     v14 = *(_DWORD *)(a1 + 4 * v11 + 124);
     if ( (v14 & v7) != 0 )
     {

@@ -12,20 +12,20 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v3; // rcx
+  struct _GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r10
   unsigned int v6; // r9d
-  _DWORD *v7; // rcx
+  struct _GUID *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r10
   __int64 v10; // rbx
-  _DWORD *v11; // rcx
+  struct _GUID *v11; // rcx
   _QWORD *v12; // r8
   __int64 v13; // r10
   _DWORD *v14; // r11
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_7c925755_3e48_42b4_8677_76372267033f);
+  IsEqualGUID = InlineIsEqualGUID((struct _GUID *)a2, &GUID_7c925755_3e48_42b4_8677_76372267033f);
   v6 = 0;
   if ( IsEqualGUID )
   {

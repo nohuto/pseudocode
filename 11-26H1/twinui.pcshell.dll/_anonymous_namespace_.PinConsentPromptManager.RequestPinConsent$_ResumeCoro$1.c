@@ -98,7 +98,7 @@ void __fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinConsent
           v19);
       }
       v8 = RequestNotificationPinConsentAsync((__int64 *)(a1 + 88), *(_QWORD *)(a1 + 336));
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 56), v8);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 56), (struct IUnknown *)v8);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 88));
       std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
         (_QWORD *)(a1 + 96),
@@ -179,7 +179,7 @@ LABEL_13:
       PinManagerTelemetry::PinConsentPromptCompleted<bool,bool>((char *)(a1 + 233), (char *)(a1 + 232));
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
         (__int64 *)(*(_QWORD *)(a1 + 256) + 104LL),
-        (__int64 *)(a1 + 224));
+        (struct IUnknown *)(a1 + 224));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 224));
       wil::details::lambda_call__lambda_84c775889c05b89f12ed6d0ff428b333___::_lambda_call__lambda_84c775889c05b89f12ed6d0ff428b333___(a1 + 120);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));

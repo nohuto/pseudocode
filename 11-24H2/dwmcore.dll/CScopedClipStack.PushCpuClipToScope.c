@@ -114,7 +114,7 @@ __int64 __fastcall CScopedClipStack::PushCpuClipToScope(
   bool (__fastcall *v49)(CRectanglesShape *); // rax
   const struct D2D_RECT_F *BaseRect; // rax
   bool IsEmpty; // al
-  bool (__fastcall *v52)(CRoundedRectangleShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v52)(CRoundedRectangleShape *, unsigned int *); // rax
   signed __int32 v53; // eax
   __int64 v54; // r9
   unsigned __int64 v55; // rdi
@@ -1186,7 +1186,7 @@ LABEL_45:
     goto LABEL_70;
   }
   v268 = 0;
-  v52 = *(bool (__fastcall **)(CRoundedRectangleShape *__hidden, unsigned int *))(*(_QWORD *)a2 + 64LL);
+  v52 = *(char (__fastcall **)(CRoundedRectangleShape *, unsigned int *))(*(_QWORD *)a2 + 64LL);
   if ( v52 == CRoundedRectangleShape::IsRectangles )
   {
     if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(*((_QWORD *)a2 + 2) + 16LL)) )
@@ -1201,7 +1201,7 @@ LABEL_45:
     v240 = (__int64)(*((_QWORD *)a2 + 3) - *((_QWORD *)a2 + 2)) >> 4;
     v268 = v240;
   }
-  else if ( v52 == CRegionShape::IsRectangles )
+  else if ( (char *)v52 == (char *)CRegionShape::IsRectangles )
   {
     LODWORD(v240) = FastRegion::CRegion::GetRectangleCount((int **)a2 + 2);
     v268 = v240;
@@ -1617,9 +1617,9 @@ LABEL_104:
   {
     TightBounds = CRoundedRectangleShape::GetTightBounds(a2, &v285, (CMILMatrix *)&v259);
   }
-  else if ( (char *)v58 == (char *)CRegionShape::GetTightBounds )
+  else if ( v58 == CRegionShape::GetTightBounds )
   {
-    TightBounds = CRegionShape::GetTightBounds((__int64)a2, (__int64)&v285, (__int64)&v259);
+    TightBounds = CRegionShape::GetTightBounds((__int64)a2, &v285, (__int64)&v259);
   }
   else
   {

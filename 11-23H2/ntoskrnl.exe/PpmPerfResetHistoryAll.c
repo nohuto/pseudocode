@@ -26,7 +26,7 @@ __int64 PpmPerfResetHistoryAll()
   v9 = 0;
   v7 = 0;
   v10 = 0;
-  v6[1] = (unsigned __int16 *)qword_140C0BE78;
+  v6[1] = (unsigned __int16 *)qword_140C0BE78[0];
   v6[0] = (unsigned __int16 *)&PpmCheckRegistered;
   while ( 1 )
   {

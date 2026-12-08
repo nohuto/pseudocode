@@ -16,5 +16,5 @@ void __fastcall CPublishBase::~CPublishBase(CPublishBase *this)
   *((_QWORD *)this + 1) = &CPublishBase::`vftable'{for `IPersistStream'};
   *((_QWORD *)this + 2) = &CPublishBase::`vftable'{for `IPublishedDataPrivate'};
   LocalFree(*((HLOCAL *)this + 4));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
 }

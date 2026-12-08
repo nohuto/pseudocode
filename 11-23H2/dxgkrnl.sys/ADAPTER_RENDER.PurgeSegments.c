@@ -16,7 +16,7 @@
 char __fastcall ADAPTER_RENDER::PurgeSegments(_EX_RUNDOWN_REF *a1, unsigned int a2, __int64 a3)
 {
   DXGADAPTER *Count; // rcx
-  int v7; // edi
+  unsigned int v7; // edi
   char result; // al
   __int64 v9; // rsi
   ULONG_PTR v10; // rdx

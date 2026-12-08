@@ -217,7 +217,7 @@ LABEL_29:
     {
       MiReplicatePteChange(a3, ValidPte, 1);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {

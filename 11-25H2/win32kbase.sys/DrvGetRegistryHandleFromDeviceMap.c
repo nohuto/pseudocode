@@ -76,7 +76,7 @@ HANDLE __fastcall DrvGetRegistryHandleFromDeviceMap(
   __int64 v35; // r8
   wchar_t *v36; // rbx
   __int64 v37; // rdi
-  ULONG v38; // r12d
+  __int64 v38; // r12
   _QWORD *v39; // rax
   _QWORD *v40; // rax
   const WCHAR *v41; // rdx
@@ -85,7 +85,7 @@ HANDLE __fastcall DrvGetRegistryHandleFromDeviceMap(
   unsigned __int64 i; // rsi
   _DWORD *v45; // rax
   unsigned __int64 j; // rdi
-  int v47; // eax
+  unsigned int v47; // eax
   __int64 v48; // rcx
   signed int Length; // r13d
   unsigned __int16 *v50; // rax
@@ -120,8 +120,8 @@ HANDLE __fastcall DrvGetRegistryHandleFromDeviceMap(
   unsigned __int16 m; // ax
   unsigned __int16 *v80; // rbx
   unsigned __int16 *v81; // r13
-  int v82; // r12d
-  int v83; // edi
+  unsigned int v82; // r12d
+  unsigned int v83; // edi
   unsigned __int16 *Str1; // [rsp+40h] [rbp-C0h]
   unsigned __int8 Str1a; // [rsp+40h] [rbp-C0h]
   UNICODE_STRING DestinationString; // [rsp+50h] [rbp-B0h] BYREF
@@ -134,7 +134,7 @@ HANDLE __fastcall DrvGetRegistryHandleFromDeviceMap(
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+98h] [rbp-68h] BYREF
   ULONG ResultLength; // [rsp+C8h] [rbp-38h] BYREF
   ULONG v97; // [rsp+CCh] [rbp-34h] BYREF
-  int v98; // [rsp+D0h] [rbp-30h]
+  unsigned int v98; // [rsp+D0h] [rbp-30h]
   HANDLE v99; // [rsp+D8h] [rbp-28h] BYREF
   wchar_t *v100; // [rsp+E0h] [rbp-20h]
   unsigned __int16 *v101; // [rsp+E8h] [rbp-18h]
@@ -178,7 +178,7 @@ HANDLE __fastcall DrvGetRegistryHandleFromDeviceMap(
     {
       if ( *(_QWORD *)(v56 + 2936) )
       {
-        v60 = *(_QWORD *)(W32GetUserGdiSessionState() + 40);
+        v60 = *(_QWORD *)(W32GetUserGdiSessionState(v18) + 40);
         if ( PsGetCurrentProcess(v62, v61, v63, v64) != v60
           && !UserIsCurrentProcessDwm(v18, v17, v19)
           && (*((_DWORD *)v8 + 40) & 0x4000000) != 0 )
@@ -579,7 +579,7 @@ LABEL_39:
         }
         RtlAppendUnicodeToString(&Destination, L"\\Hardware Profiles\\Current\\System\\CurrentControlSet");
       }
-      v38 = CreateOptions;
+      LODWORD(v38) = CreateOptions;
       goto LABEL_39;
     }
     Str1 = v92;

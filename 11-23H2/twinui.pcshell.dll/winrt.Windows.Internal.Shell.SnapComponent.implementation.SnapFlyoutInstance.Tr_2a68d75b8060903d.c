@@ -15,20 +15,20 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         __int64 a2)
 {
   char v3; // bl
-  __int64 (__fastcall ***v5)(_QWORD, _QWORD *, __int64 *); // rcx
-  __int64 v6; // rcx
+  __int64 (__fastcall ***v5)(_QWORD, _QWORD *, void **); // rcx
+  void *v6; // rcx
   signed int v7; // eax
   int v8; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+40h] [rbp+18h] BYREF
+  void *v10; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v11; // [rsp+40h] [rbp+18h] BYREF
 
   v3 = 0;
   if ( *((_BYTE *)this + 340) )
   {
     return 0;
   }
-  v5 = (__int64 (__fastcall ***)(_QWORD, _QWORD *, __int64 *))*((_QWORD *)this + 37);
+  v5 = (__int64 (__fastcall ***)(_QWORD, _QWORD *, void **))*((_QWORD *)this + 37);
   if ( v5 )
   {
     v10 = 0LL;
@@ -38,14 +38,14 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       winrt::throw_hresult(v7);
     }
     v6 = v10;
-    v11 = v10;
+    v11.Ptr = v10;
   }
   else
   {
-    v11 = 0LL;
+    v11.Ptr = 0LL;
     v6 = 0LL;
   }
-  v8 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v6 + 24LL))(v6, a2);
+  v8 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v6 + 24LL))(v6, a2);
   if ( v8 >= 0 )
   {
     v3 = 1;

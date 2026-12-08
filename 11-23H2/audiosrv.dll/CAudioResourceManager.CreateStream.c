@@ -81,9 +81,9 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
 {
   __int64 *v31; // r12
   struct IProcessSubmixProxy *v32; // r14
-  __int64 v33; // rbx
+  __int128 *v33; // rbx
   __int64 v34; // r13
-  int v35; // edi
+  __int64 v35; // rdi
   enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 ConnectorTypeForStream; // ecx
   unsigned int v37; // edi
   int v38; // eax
@@ -326,7 +326,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   __int64 v276[2]; // [rsp+688h] [rbp+510h] BYREF
   GUID v277; // [rsp+698h] [rbp+520h] BYREF
   GUID v278; // [rsp+6A8h] [rbp+530h] BYREF
-  GUID v279; // [rsp+6B8h] [rbp+540h] BYREF
+  __int128 v279; // [rsp+6B8h] [rbp+540h] BYREF
   GUID v280; // [rsp+6C8h] [rbp+550h] BYREF
   _EVENT_DATA_DESCRIPTOR v281; // [rsp+6D8h] [rbp+560h] BYREF
   struct _GUID v282; // [rsp+6E8h] [rbp+570h] BYREF
@@ -345,7 +345,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   v190 = a26;
   v32 = a29;
   *(_QWORD *)&v218.Data1 = a29;
-  v33 = a30;
+  v33 = (__int128 *)a30;
   v34 = a31;
   if ( (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)a13 + 56LL))(*(_QWORD *)a13) )
   {
@@ -353,7 +353,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   }
   else
   {
-    v35 = HIWORD(a14) & 2;
+    LODWORD(v35) = HIWORD(a14) & 2;
   }
   v201[0] = v35;
   ConnectorTypeForStream = (unsigned int)GetConnectorTypeForStream((EffectPack **)a13, a14, a15, a17, v32);
@@ -362,12 +362,11 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   v278 = GUID_00000000_0000_0000_0000_000000000000;
   v277 = GUID_00000000_0000_0000_0000_000000000000;
   v280 = GUID_00000000_0000_0000_0000_000000000000;
-  v279 = GUID_00000000_0000_0000_0000_000000000000;
-  if ( *(_QWORD *)v33 != *(_QWORD *)&GUID_00000000_0000_0000_0000_000000000000.Data1
-    || *(_QWORD *)(v33 + 8) != *(_QWORD *)GUID_00000000_0000_0000_0000_000000000000.Data4 )
+  v279 = (__int128)GUID_00000000_0000_0000_0000_000000000000;
+  if ( *v33 != *(_OWORD *)&GUID_00000000_0000_0000_0000_000000000000 )
   {
-    v44 = *(_OWORD *)v33;
-    v279 = (GUID)v44;
+    v44 = *v33;
+    v279 = v44;
     v40 = (struct _GUID)v44;
     v273 = (GUID)v44;
     v263 = v44;
@@ -384,7 +383,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
     v43 = (struct _GUID)v44;
     v280 = (GUID)v44;
     v37 = (unsigned int)v191;
-    goto LABEL_12;
+    goto LABEL_11;
   }
   v181 = v35;
   v37 = (unsigned int)v191;
@@ -404,7 +403,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
           &v278,
           &v277,
           &v280,
-          &v279);
+          (GUID *)&v279);
   v39 = v38;
   if ( v38 >= 0 )
   {
@@ -412,8 +411,8 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
     v41 = v278;
     v42 = v277;
     v43 = v280;
-    v44 = (__int128)v279;
-LABEL_12:
+    v44 = v279;
+LABEL_11:
     v214 = 0LL;
     v213 = 0LL;
     v212 = 0LL;
@@ -482,10 +481,10 @@ LABEL_12:
           1477LL,
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
           (const char *)(unsigned int)v48);
-LABEL_225:
+LABEL_224:
         v39 = v48;
       }
-LABEL_226:
+LABEL_225:
       wistd::unique_ptr<tWAVEFORMATEX,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         (void **)&v203,
         0LL);
@@ -863,7 +862,7 @@ LABEL_226:
         1489LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)v102);
-      goto LABEL_226;
+      goto LABEL_225;
     }
     v103 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)v216 + 368LL))(v216);
     pv = 0LL;
@@ -918,17 +917,17 @@ LABEL_226:
     {
       v106 = (unsigned int)v39;
       v107 = 1500LL;
-LABEL_85:
+LABEL_84:
       wil::details::in1diag3::Return_Hr(
         retaddr,
         v107,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)v106);
-LABEL_86:
+LABEL_85:
       std::unique_ptr<MODE_PARAMS>::~unique_ptr<MODE_PARAMS>((__int64 **)&v186);
       v108 = pv;
       pv = 0LL;
-      goto LABEL_87;
+      goto LABEL_86;
     }
     v109 = v186;
     if ( v186 && (v110 = *(_QWORD *)(v186 + 8)) != 0 )
@@ -959,7 +958,7 @@ LABEL_86:
       {
         v106 = (unsigned int)DefaultAecReferenceEndpointId;
         v107 = 1508LL;
-        goto LABEL_85;
+        goto LABEL_84;
       }
       v109 = v186;
     }
@@ -982,9 +981,9 @@ LABEL_86:
         1527LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)EndpointStore);
-LABEL_106:
+LABEL_105:
       wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v185);
-      goto LABEL_86;
+      goto LABEL_85;
     }
     v188 = 0LL;
     CustomResourceManagerService = CEndpointCharacteristics::TryGetCustomResourceManagerService(
@@ -999,9 +998,9 @@ LABEL_106:
         1533LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)CustomResourceManagerService);
-LABEL_109:
+LABEL_108:
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v188);
-      goto LABEL_106;
+      goto LABEL_105;
     }
     v189 = 0LL;
     if ( v188 )
@@ -1046,7 +1045,7 @@ LABEL_109:
         1547LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)v121);
-LABEL_114:
+LABEL_113:
       wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>((_RTL_CRITICAL_SECTION **)&v190);
       wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>((_RTL_CRITICAL_SECTION **)&v189);
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v188);
@@ -1054,12 +1053,12 @@ LABEL_114:
       std::unique_ptr<MODE_PARAMS>::~unique_ptr<MODE_PARAMS>((__int64 **)&v186);
       v108 = pv;
       pv = 0LL;
-LABEL_87:
+LABEL_86:
       if ( v108 )
       {
         CoTaskMemFree(v108);
       }
-      goto LABEL_226;
+      goto LABEL_225;
     }
     v122 = *v31;
     v187 = 0LL;
@@ -1072,9 +1071,9 @@ LABEL_87:
         1551LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)v123);
-LABEL_117:
+LABEL_116:
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v187);
-      goto LABEL_114;
+      goto LABEL_113;
     }
     v184 = 0LL;
     v124 = v187;
@@ -1090,9 +1089,9 @@ LABEL_117:
         1555LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)v126);
-LABEL_120:
+LABEL_119:
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v184);
-      goto LABEL_117;
+      goto LABEL_116;
     }
     if ( v184 )
     {
@@ -1117,16 +1116,16 @@ LABEL_120:
         {
           v129 = (unsigned int)v39;
           v130 = 1569LL;
-LABEL_128:
+LABEL_127:
           wil::details::in1diag3::Return_Hr(
             retaddr,
             v130,
             (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
             (const char *)v129);
           v131 = (LPVOID **)v201;
-LABEL_129:
+LABEL_128:
           std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>(v131);
-          goto LABEL_120;
+          goto LABEL_119;
         }
         v132 = (const struct tWAVEFORMATEX *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v187 + 160LL))(v187);
         if ( !(unsigned int)CompareWaveFormat(*(const struct tWAVEFORMATEX **)(*(_QWORD *)v201 + 24LL), v132)
@@ -1142,7 +1141,7 @@ LABEL_129:
           {
             v129 = (unsigned int)v133;
             v130 = 1581LL;
-            goto LABEL_128;
+            goto LABEL_127;
           }
           wil::com_ptr_t<IVolumeStrip,wil::err_returncode_policy>::reset((__int64 *)&v184);
         }
@@ -1151,7 +1150,7 @@ LABEL_129:
       if ( v184 )
       {
         (*(void (__fastcall **)(__int64 *))(*(v31 - 1) + 64))(v31 - 1);
-LABEL_182:
+LABEL_181:
         if ( v184 )
         {
           *(_QWORD *)&v218.Data1 = 0LL;
@@ -1195,7 +1194,7 @@ LABEL_182:
           }
           std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((LPVOID **)&v218);
         }
-LABEL_191:
+LABEL_190:
         if ( (a14 & 0x400000) != 0 || v34 && !*(_DWORD *)(v34 + 960) && (a14 & 1) != 0 )
         {
           v192 = 0LL;
@@ -1212,9 +1211,9 @@ LABEL_191:
               1717LL,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
               (const char *)(unsigned int)v170);
-LABEL_197:
+LABEL_196:
             wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v192);
-            goto LABEL_120;
+            goto LABEL_119;
           }
           if ( v192 )
           {
@@ -1225,15 +1224,15 @@ LABEL_197:
             if ( v172 < 0 )
             {
               v173 = 1721LL;
-LABEL_201:
+LABEL_200:
               wil::details::in1diag3::Return_Hr(
                 retaddr,
                 v173,
                 (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
                 (const char *)(unsigned int)v172);
-LABEL_202:
+LABEL_201:
               wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v193);
-              goto LABEL_197;
+              goto LABEL_196;
             }
             v174 = RpcImpersonateClient(0LL);
             if ( v174 )
@@ -1243,7 +1242,7 @@ LABEL_202:
                       1726LL,
                       (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
                       (const char *)v174);
-              goto LABEL_202;
+              goto LABEL_201;
             }
             v175 = (*(__int64 (__fastcall **)(__int64, _QWORD, _BYTE *, _BYTE *))(*(_QWORD *)v193 + 32LL))(
                      v193,
@@ -1254,14 +1253,14 @@ LABEL_202:
             if ( v175 < 0 )
             {
               v176 = 1730LL;
-LABEL_207:
+LABEL_206:
               wil::details::in1diag3::Return_Hr(
                 retaddr,
                 v176,
                 (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
                 (const char *)(unsigned int)v175);
               RpcRevertToSelf();
-              goto LABEL_202;
+              goto LABEL_201;
             }
             v177 = *(_QWORD *)(v34 + 48);
             *(_QWORD *)(v34 + 48) = 0LL;
@@ -1277,7 +1276,7 @@ LABEL_207:
             if ( v175 < 0 )
             {
               v176 = 1732LL;
-              goto LABEL_207;
+              goto LABEL_206;
             }
             v178 = *(_QWORD *)(v34 + 352);
             *(_QWORD *)(v34 + 352) = 0LL;
@@ -1293,7 +1292,7 @@ LABEL_207:
             if ( v175 < 0 )
             {
               v176 = 1733LL;
-              goto LABEL_207;
+              goto LABEL_206;
             }
             RpcRevertToSelf();
             if ( v195 == eOffloadConnector )
@@ -1306,7 +1305,7 @@ LABEL_207:
               if ( v172 < 0 )
               {
                 v173 = 1741LL;
-                goto LABEL_201;
+                goto LABEL_200;
               }
               *(_DWORD *)(v34 + 1272) = 1;
               v172 = (*(__int64 (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v235 + 32LL))(v235, v193);
@@ -1314,7 +1313,7 @@ LABEL_207:
               if ( v172 < 0 )
               {
                 v173 = 1743LL;
-                goto LABEL_201;
+                goto LABEL_200;
               }
             }
             wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v193);
@@ -1334,12 +1333,12 @@ LABEL_207:
         {
           CoTaskMemFree(v179);
         }
-        goto LABEL_225;
+        goto LABEL_224;
       }
     }
     if ( *(_QWORD *)&v218.Data1 )
     {
-      goto LABEL_191;
+      goto LABEL_190;
     }
     v191 = 0LL;
     *(_QWORD *)v219 = &v191;
@@ -1375,9 +1374,9 @@ LABEL_207:
         1598LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)v39);
-LABEL_145:
+LABEL_144:
       v131 = (LPVOID **)&v191;
-      goto LABEL_129;
+      goto LABEL_128;
     }
     v270 = v120;
     v269 = 0LL;
@@ -1400,13 +1399,13 @@ LABEL_145:
         1604LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
         (const char *)(unsigned int)v140);
-LABEL_148:
+LABEL_147:
       std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((LPVOID **)&v191);
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v184);
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v187);
       wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>((_RTL_CRITICAL_SECTION **)&v190);
       wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>((_RTL_CRITICAL_SECTION **)&v189);
-      goto LABEL_109;
+      goto LABEL_108;
     }
     v141 = (CAudioResourceManager *)((char *)v137 - 8);
     DoesExclusiveModeOverrideShared = CEndpointCharacteristics::DoesExclusiveModeOverrideShared(*(CEndpointCharacteristics **)a13);
@@ -1426,34 +1425,34 @@ LABEL_148:
             1639LL,
             (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
             (const char *)0x887C005CLL);
-          goto LABEL_157;
+          goto LABEL_156;
         }
         v143 = 1;
-        goto LABEL_160;
+        goto LABEL_159;
       }
       if ( _InterlockedCompareExchange((volatile signed __int32 *)(*((_QWORD *)v185 + 12) + 276LL), 0, 0) )
       {
         v39 = -2005139364;
         v144 = 2289827932LL;
         v145 = 1645LL;
-LABEL_156:
+LABEL_155:
         wil::details::in1diag3::Return_Hr(
           retaddr,
           v145,
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audioresourcemanager.cpp",
           (const char *)v144);
-LABEL_157:
+LABEL_156:
         if ( v269 )
         {
           CAudioResourceManager::ReleaseSaDeviceResource(v202, &v269);
           v269 = 0LL;
         }
-        goto LABEL_145;
+        goto LABEL_144;
       }
     }
     else if ( a15 == AUDCLNT_SHAREMODE_EXCLUSIVE )
     {
-LABEL_160:
+LABEL_159:
       wil::com_ptr_t<IVolumeStrip,wil::err_returncode_policy>::reset((__int64 *)&v184);
       SaDeviceForExclusiveStream = CAudioResourceManager::GetSaDeviceForExclusiveStream(
                                      *((CAudioResourceManager **)v185 + 12),
@@ -1484,7 +1483,7 @@ LABEL_160:
           CAudioResourceManager::ReleaseSaDeviceResource(v202, &v269);
           v269 = 0LL;
         }
-        goto LABEL_148;
+        goto LABEL_147;
       }
       if ( v143 )
       {
@@ -1496,7 +1495,7 @@ LABEL_160:
       {
         v48 = 0;
       }
-      goto LABEL_173;
+      goto LABEL_172;
     }
     wil::com_ptr_t<IVolumeStrip,wil::err_returncode_policy>::reset((__int64 *)&v184);
     if ( (a14 & 1) != 0 )
@@ -1520,7 +1519,7 @@ LABEL_160:
       {
         v144 = (unsigned int)SaDeviceForOffloadedStream;
         v145 = 1659LL;
-        goto LABEL_156;
+        goto LABEL_155;
       }
     }
     else
@@ -1549,10 +1548,10 @@ LABEL_160:
       {
         v144 = (unsigned int)SaDeviceForSharedStream;
         v145 = 1666LL;
-        goto LABEL_156;
+        goto LABEL_155;
       }
     }
-LABEL_173:
+LABEL_172:
     if ( (Microsoft_Windows_AudioEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EtwEventWriteTransfer(v147, &AudioResourceManager_SaDevice_Created, v148, 1u, &v281);
@@ -1579,11 +1578,11 @@ LABEL_173:
       }
       std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((LPVOID **)&v191);
       v31 = v233;
-      goto LABEL_182;
+      goto LABEL_181;
     }
     v144 = (unsigned int)v158;
     v145 = 1680LL;
-    goto LABEL_156;
+    goto LABEL_155;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,

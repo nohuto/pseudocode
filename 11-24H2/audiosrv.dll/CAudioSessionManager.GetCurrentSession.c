@@ -90,7 +90,7 @@ __int64 __fastcall CAudioSessionManager::GetCurrentSession(
   void **v64; // [rsp+80h] [rbp-69h]
   char v65[8]; // [rsp+90h] [rbp-59h] BYREF
   GUID v66; // [rsp+98h] [rbp-51h] BYREF
-  GUID v67; // [rsp+A8h] [rbp-41h]
+  struct _GUID v67; // [rsp+A8h] [rbp-41h]
   int v68; // [rsp+C0h] [rbp-29h]
   int v69; // [rsp+C8h] [rbp-21h]
   int v70; // [rsp+CCh] [rbp-1Dh]

@@ -42,7 +42,7 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   __int64 v10; // rdx
   HDC v11; // rcx
   HWND v12; // rdi
-  __int64 v13; // rcx
+  __int64 *v13; // rcx
   __int64 v14; // rax
   unsigned int v15; // r12d
   __int64 v16; // rcx
@@ -54,28 +54,28 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   __int64 v22; // rdx
   int v23; // ecx
   unsigned int v24; // ecx
-  __int64 v25; // rdx
-  int v26; // ecx
-  unsigned int v27; // eax
-  HDC v28; // rdx
-  _QWORD *v29; // rax
-  struct tagWND *v30; // rcx
-  __int64 v31; // rcx
-  __int64 v32; // rdx
-  __int64 v34; // rdx
-  __int64 v35; // rcx
+  __int64 v25; // rcx
+  __int64 v26; // rdx
+  int v27; // ecx
+  unsigned int v28; // eax
+  HDC v29; // rdx
+  _QWORD *v30; // rax
+  struct tagWND *v31; // rcx
+  __int64 *v32; // rcx
+  __int64 v33; // rdx
+  __int64 v35; // rdx
   __int64 CurrentProcessWin32Process; // rax
   struct tagMENU *v37; // rcx
   int v38; // eax
-  __int64 v39; // rdx
+  __int64 *v39; // rdx
   __int64 SysMenuPtr; // rax
   _QWORD *v41; // rdx
   signed int v42; // edx
-  __int64 v43; // rcx
+  __int64 *v43; // rcx
   __int64 v44; // r11
   int v45; // r10d
   __int64 v46; // rax
-  __int64 v47; // rcx
+  __int64 *v47; // rcx
   HDC DCEx; // rax
   __int64 v49; // rcx
   int v50; // edx
@@ -93,7 +93,7 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   __int64 v62; // rdx
   __int64 v63; // rcx
   __int64 v64; // rax
-  __int64 v65; // rcx
+  __int64 *v65; // rcx
   __int64 v66; // rax
   __int64 v67; // rax
   __int64 v68; // [rsp+28h] [rbp-41h]
@@ -125,7 +125,7 @@ struct tagITEM *__fastcall xxxMNInvertItem(HDC **a1, __int64 **a2, int a3, _QWOR
   {
 LABEL_40:
     Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3);
-    SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v81, v32);
+    SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v81, v33);
     return 0LL;
   }
   if ( **a1 )
@@ -148,8 +148,8 @@ LABEL_40:
       MNDrawArrow(0LL, (__int64)a1, v8);
     }
 LABEL_36:
-    v29 = GetpwndNotifypMenuState((__int64)a4);
-    xxxSendMenuSelect(v30, (struct tagWND *)v12, a2, v8, (__int64)v29);
+    v30 = GetpwndNotifypMenuState((__int64)a4);
+    xxxSendMenuSelect(v31, (struct tagWND *)v12, a2, v8, (__int64)v30);
     goto LABEL_37;
   }
   if ( (*(_DWORD *)(*(_QWORD *)(**a2 + 40) + 40LL) & 1) == 0 )
@@ -168,12 +168,12 @@ LABEL_36:
       v71 = 1;
     }
   }
-  v13 = (__int64)a2[2];
+  v13 = a2[2];
   if ( !v13 )
   {
-    v13 = **a2;
+    v13 = (__int64 *)**a2;
   }
-  v14 = MNGetpItemFromIndex(v13, v8);
+  v14 = MNGetpItemFromIndex((__int64)v13, v8);
   v6 = (struct tagITEM *)v14;
   if ( v14 && ((*(_DWORD *)(*(_QWORD *)(**a2 + 40) + 40LL) & 1) != 0 || (*(_BYTE *)(a4[5] + 31LL) & 0x20) == 0) )
   {
@@ -191,12 +191,12 @@ LABEL_36:
       v42 = a3;
       if ( a3 >= *(_DWORD *)(**a2 + 116) )
       {
-        v43 = (__int64)a2[2];
+        v43 = a2[2];
         if ( !v43 )
         {
-          v43 = **a2;
+          v43 = (__int64 *)**a2;
         }
-        v44 = MNGetpItemFromIndex(v43, *(_DWORD *)(v43 + 116));
+        v44 = MNGetpItemFromIndex((__int64)v43, *((_DWORD *)v43 + 29));
         v42 = *(_DWORD *)(**a2 + 116);
         v45 = *(_DWORD *)(*(_QWORD *)v6 + 68LL)
             + *(_DWORD *)(*(_QWORD *)v6 + 76LL)
@@ -218,12 +218,12 @@ LABEL_36:
       {
         xxxInternalUpdateWindow((struct tagWND *)v12, 1LL);
       }
-      v47 = (__int64)a2[2];
+      v47 = a2[2];
       if ( !v47 )
       {
-        v47 = **a2;
+        v47 = (__int64 *)**a2;
       }
-      if ( MNIspItemValid(v47, (__int64)v6) )
+      if ( MNIspItemValid((__int64)v47, (__int64)v6) )
       {
 LABEL_15:
         v16 = *(_QWORD *)v6;
@@ -333,15 +333,16 @@ LABEL_15:
         }
         if ( (*(_DWORD *)(**a2 + 124) & 3) != 0 )
         {
-          v65 = (__int64)a2[2];
+          v65 = a2[2];
           if ( !v65 )
           {
-            v65 = **a2;
+            v65 = (__int64 *)**a2;
           }
-          v66 = MNGetpItemFromIndex(v65, *(_DWORD *)(v65 + 116));
+          v66 = MNGetpItemFromIndex((__int64)v65, *((_DWORD *)v65 + 29));
           GreSetViewportOrg((__int64)DC, v77, HIDWORD(v77) - *(_DWORD *)(*(_QWORD *)v66 + 68LL));
         }
-        if ( *(_QWORD *)(*(_QWORD *)(**a2 + 40) + 24LL) && !(unsigned int)MNDrawHilite((__int64)a2, v6) )
+        v25 = **a2;
+        if ( *(_QWORD *)(*(_QWORD *)(v25 + 40) + 24LL) && !(unsigned int)MNDrawHilite((__int64)a2, v6) )
         {
           v37 = (struct tagMENU *)a2[2];
           if ( !v37 )
@@ -351,15 +352,15 @@ LABEL_15:
           if ( !(unsigned int)MNIsOwnerDrawItem(v37, v6) )
           {
             v38 = GreSetBkMode(DC, 1);
-            v39 = (__int64)a2[2];
+            v39 = a2[2];
             v75 = v38;
             if ( !v39 )
             {
-              v39 = **a2;
+              v39 = (__int64 *)**a2;
             }
             MNEraseBackground(
               DC,
-              v39,
+              (__int64)v39,
               *(_DWORD *)(*(_QWORD *)v6 + 64LL),
               *(_DWORD *)(*(_QWORD *)v6 + 68LL),
               *(_DWORD *)(*(_QWORD *)v6 + 72LL),
@@ -369,9 +370,9 @@ LABEL_15:
         }
         if ( !v12 )
         {
-          if ( (W32GetCurrentThreadDpiAwarenessContext() & 0xF) != 0 )
+          if ( (W32GetCurrentThreadDpiAwarenessContext(v25, v22) & 0xF) != 0 )
           {
-            CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v35);
+            CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
             if ( CurrentProcessWin32Process )
             {
               CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
@@ -380,17 +381,17 @@ LABEL_15:
           }
           goto LABEL_31;
         }
-        v25 = *((_QWORD *)v12 + 5);
-        v26 = *(_DWORD *)(v25 + 288) & 0xF;
-        if ( v26 == 3 )
+        v26 = *((_QWORD *)v12 + 5);
+        v27 = *(_DWORD *)(v26 + 288) & 0xF;
+        if ( v27 == 3 )
         {
-          v27 = (*(_DWORD *)(v25 + 288) >> 8) & 0x1FF;
+          v28 = (*(_DWORD *)(v26 + 288) >> 8) & 0x1FF;
         }
         else
         {
-          if ( (*(_DWORD *)(v25 + 232) & 0x400) == 0 )
+          if ( (*(_DWORD *)(v26 + 232) & 0x400) == 0 )
           {
-            if ( v26
+            if ( v27
               || (v67 = *(_QWORD *)(*((_QWORD *)v12 + 2) + 496LL)) == 0
               || (*(_DWORD *)(**(_QWORD **)(v67 + 8) + 64LL) & 1) == 0 )
             {
@@ -398,9 +399,9 @@ LABEL_15:
             }
             goto LABEL_31;
           }
-          v27 = GetWindowDpiLastNotify((__int64)v12);
+          v28 = GetWindowDpiLastNotify((__int64)v12);
         }
-        v15 = v27;
+        v15 = v28;
 LABEL_31:
         xxxDrawMenuItem(DC, v15, a2, (__int64)v6, 1, (struct tagWND *)v12);
 LABEL_32:
@@ -411,7 +412,7 @@ LABEL_32:
         GreSelectFont(DC, (__int64)v80);
         GreSetViewportOrg((__int64)DC, v77, SHIDWORD(v77));
         GreSetTextAlign((__int64)DC, v73);
-        _ReleaseDC((HWND)DC, v28);
+        _ReleaseDC((HWND)DC, v29);
         v8 = a3;
 LABEL_35:
         if ( !a5 )
@@ -423,16 +424,16 @@ LABEL_35:
     }
   }
 LABEL_37:
-  v31 = (__int64)a2[2];
-  if ( !v31 )
+  v32 = a2[2];
+  if ( !v32 )
   {
-    v31 = **a2;
+    v32 = (__int64 *)**a2;
   }
-  if ( !MNIspItemValid(v31, (__int64)v6) )
+  if ( !MNIspItemValid((__int64)v32, (__int64)v6) )
   {
     goto LABEL_40;
   }
   Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3);
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v81, v34);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v81, v35);
   return v6;
 }

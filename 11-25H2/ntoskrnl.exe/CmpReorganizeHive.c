@@ -63,7 +63,7 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   __int64 v35; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v36; // [rsp+68h] [rbp-98h] BYREF
   __int128 v37; // [rsp+70h] [rbp-90h] BYREF
-  _BYTE v38[32]; // [rsp+80h] [rbp-80h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v38[2]; // [rsp+80h] [rbp-80h] BYREF
   ULONG_PTR *p_BugCheckParameter3a; // [rsp+A0h] [rbp-60h]
   __int64 v40; // [rsp+A8h] [rbp-58h]
   __int64 *v41; // [rsp+B0h] [rbp-50h]
@@ -131,7 +131,7 @@ LABEL_59:
       v41 = &v36;
       v36 = 0x1000000LL;
       v42 = 8LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, word_14005738A, 0LL, 0LL, 4, v38);
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09FD8, (unsigned __int8 *)word_14005738A, 0LL, 0LL, 4u, v38);
     }
     return (unsigned int)v13;
   }
@@ -245,7 +245,13 @@ LABEL_10:
                 v44 = 4LL;
                 v36 = 0x1000000LL;
                 v46 = 8LL;
-                tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, &dword_1400572CC, 0LL, 0LL, 6, v38);
+                tlgWriteTransfer_EtwWriteTransfer(
+                  (__int64)&dword_140E09FD8,
+                  (unsigned __int8 *)&dword_1400572CC,
+                  0LL,
+                  0LL,
+                  6u,
+                  v38);
               }
               CmpLockRegistry();
               HvLockHiveFlusherShared(BugCheckParameter3);
@@ -283,7 +289,13 @@ LABEL_10:
                 v42 = 4LL;
                 v35 = 0x1000000LL;
                 v44 = 8LL;
-                tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, word_140057322, 0LL, 0LL, 5, v38);
+                tlgWriteTransfer_EtwWriteTransfer(
+                  (__int64)&dword_140E09FD8,
+                  (unsigned __int8 *)word_140057322,
+                  0LL,
+                  0LL,
+                  5u,
+                  v38);
               }
               CmpLockRegistry();
               HvLockHiveFlusherShared(BugCheckParameter3);
@@ -333,7 +345,13 @@ LABEL_10:
               v70 = 0;
               v35 = 0x1000000LL;
               v72 = 8LL;
-              tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, &dword_1400573CC, 0LL, 0LL, 13, v47);
+              tlgWriteTransfer_EtwWriteTransfer(
+                (__int64)&dword_140E09FD8,
+                (unsigned __int8 *)&dword_1400573CC,
+                0LL,
+                0LL,
+                0xDu,
+                (PEVENT_DATA_DESCRIPTOR)v47);
             }
             if ( v13 == -1073741492 || v13 == -2147483606 )
             {

@@ -112,8 +112,8 @@ __int64 __fastcall RaUnitTelemetryIdIoctl(__int64 a1, __int64 a2)
   unsigned int v101; // eax
   char v102; // al
   __int64 v103; // [rsp+20h] [rbp-E0h]
-  ULONG v104; // [rsp+20h] [rbp-E0h]
-  ULONG v105; // [rsp+20h] [rbp-E0h]
+  int v104; // [rsp+20h] [rbp-E0h]
+  int v105; // [rsp+20h] [rbp-E0h]
   __int64 v106; // [rsp+28h] [rbp-D8h]
   char v107; // [rsp+28h] [rbp-D8h]
   char v108; // [rsp+30h] [rbp-D0h]

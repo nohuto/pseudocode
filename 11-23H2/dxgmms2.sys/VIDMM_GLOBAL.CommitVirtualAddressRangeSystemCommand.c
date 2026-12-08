@@ -115,7 +115,7 @@ __int64 __fastcall VIDMM_GLOBAL::CommitVirtualAddressRangeSystemCommand(
                 *(CVirtualAddressAllocator **)a2,
                 (struct VIDMM_MAPPED_VA_RANGE *)v13,
                 (struct VIDMM_ALLOC **)a3,
-                1u);
+                1);
       }
       v5 = v20;
       if ( v20 >= 0 )

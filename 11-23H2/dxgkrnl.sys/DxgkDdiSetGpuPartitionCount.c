@@ -11,7 +11,7 @@
 __int64 __fastcall DxgkDdiSetGpuPartitionCount(ADAPTER_RENDER **a1, int a2, unsigned int *a3)
 {
   __int64 v5; // rbx
-  int v7; // [rsp+28h] [rbp-30h]
+  unsigned int v7; // [rsp+28h] [rbp-30h]
 
   v5 = (int)ADAPTER_RENDER::SetGpuPartitionCount(a1[366], a2, (__int64)a3, 0);
   if ( bTracingEnabled )

@@ -30,8 +30,8 @@ __int64 __fastcall _DrvPrshtApply(struct DRIVEPROPSHEETPAGE *a1)
   const char *v8; // r9
   __int64 v9; // rdi
   WCHAR *v10; // rdx
-  CFilePropSheetPage *v11; // rbx
-  CFilePropSheetPage *v12; // rdi
+  ULONGLONG Ptr; // rbx
+  ULONGLONG v12; // rdi
   int v13; // eax
   __int64 v14; // xmm1_8
   HWND DlgItem; // rdi
@@ -40,7 +40,7 @@ __int64 __fastcall _DrvPrshtApply(struct DRIVEPROPSHEETPAGE *a1)
   CMountPoint *v19; // rdi
   __int64 (__fastcall *v20)(CMountPoint *, HWND, WCHAR *); // rbx
   HWND Parent; // rax
-  CFilePropSheetPage *v22[2]; // [rsp+30h] [rbp-59h] BYREF
+  _EVENT_DATA_DESCRIPTOR v22; // [rsp+30h] [rbp-59h] BYREF
   WCHAR szVolumeName[56]; // [rsp+40h] [rbp-49h] BYREF
 
   v2 = IsDlgButtonChecked(*((HWND *)a1 + 16), 13105);
@@ -56,8 +56,8 @@ __int64 __fastcall _DrvPrshtApply(struct DRIVEPROPSHEETPAGE *a1)
     {
       return 0LL;
     }
-    v22[0] = 0LL;
-    if ( (int)CFilePropSheetPage_Create(v22) < 0 )
+    v22.Ptr = 0LL;
+    if ( (int)CFilePropSheetPage_Create((CFilePropSheetPage **)&v22) < 0 )
     {
       return 0LL;
     }
@@ -72,29 +72,29 @@ __int64 __fastcall _DrvPrshtApply(struct DRIVEPROPSHEETPAGE *a1)
     {
       v10 = *(WCHAR **)(v9 + 8);
     }
-    v11 = v22[0];
+    Ptr = v22.Ptr;
     wil::unique_string_value<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::set_nothrow(
-      (void **)v22[0] + 3,
+      (void **)(v22.Ptr + 24),
       v10,
       v7,
       v8);
-    v22[0] = 0LL;
-    if ( (int)CFilePropSheetPage::GetFolderContentsInfo(v11, v22) >= 0 )
+    v22.Ptr = 0LL;
+    if ( (int)CFilePropSheetPage::GetFolderContentsInfo((CFilePropSheetPage *)Ptr, (struct CFolderContentsInfo **)&v22) >= 0 )
     {
-      v12 = v22[0];
-      *((_QWORD *)v11 + 2) = *((_QWORD *)a1 + 16);
-      *(_OWORD *)((char *)v11 + 1304) = *v5;
-      *((_QWORD *)v11 + 165) = *((_QWORD *)a1 + 21);
-      *((_DWORD *)v11 + 332) = *((_DWORD *)a1 + 44);
-      *(_OWORD *)((char *)v11 + 1332) = *v4;
-      *(_QWORD *)((char *)v11 + 1348) = *(_QWORD *)((char *)a1 + 196);
-      *((_DWORD *)v11 + 339) = *((_DWORD *)a1 + 51);
-      *((_DWORD *)v12 + 165) = *((_DWORD *)a1 + 52);
-      *((_QWORD *)v12 + 83) = *(_QWORD *)(*((_QWORD *)a1 + 15) + 16LL) - *(_QWORD *)(*((_QWORD *)a1 + 15) + 24LL);
-      *((_DWORD *)v11 + 11) = *((_DWORD *)a1 + 53);
-      *((_DWORD *)v11 + 324) = *((_DWORD *)a1 + 54);
-      *((_DWORD *)v11 + 325) = 1;
-      v6 = CFilePropSheetPage::ApplySingleFileAttributes(v11);
+      v12 = v22.Ptr;
+      *(_QWORD *)(Ptr + 16) = *((_QWORD *)a1 + 16);
+      *(_OWORD *)(Ptr + 1304) = *v5;
+      *(_QWORD *)(Ptr + 1320) = *((_QWORD *)a1 + 21);
+      *(_DWORD *)(Ptr + 1328) = *((_DWORD *)a1 + 44);
+      *(_OWORD *)(Ptr + 1332) = *v4;
+      *(_QWORD *)(Ptr + 1348) = *(_QWORD *)((char *)a1 + 196);
+      *(_DWORD *)(Ptr + 1356) = *((_DWORD *)a1 + 51);
+      *(_DWORD *)(v12 + 660) = *((_DWORD *)a1 + 52);
+      *(_QWORD *)(v12 + 664) = *(_QWORD *)(*((_QWORD *)a1 + 15) + 16LL) - *(_QWORD *)(*((_QWORD *)a1 + 15) + 24LL);
+      *(_DWORD *)(Ptr + 44) = *((_DWORD *)a1 + 53);
+      *(_DWORD *)(Ptr + 1296) = *((_DWORD *)a1 + 54);
+      *(_DWORD *)(Ptr + 1300) = 1;
+      v6 = CFilePropSheetPage::ApplySingleFileAttributes((CFilePropSheetPage *)Ptr);
       _DrvPrshtUpdateInfo(a1);
       if ( v6 )
       {
@@ -104,9 +104,9 @@ __int64 __fastcall _DrvPrshtApply(struct DRIVEPROPSHEETPAGE *a1)
         *((_QWORD *)a1 + 21) = v14;
         *((_DWORD *)a1 + 44) = v13;
       }
-      CFolderContentsInfo::Release(v12);
+      CFolderContentsInfo::Release((CFolderContentsInfo *)v12);
     }
-    CFilePropSheetPage::Release(v11);
+    CFilePropSheetPage::Release((CFilePropSheetPage *)Ptr);
     if ( !v6 )
     {
       return 0LL;
@@ -119,11 +119,11 @@ __int64 __fastcall _DrvPrshtApply(struct DRIVEPROPSHEETPAGE *a1)
     v17 = 0;
     GetWindowTextW(DlgItem, szVolumeName, 33);
     v18 = *((_QWORD *)a1 + 14);
-    v22[0] = 0LL;
-    if ( (int)CMountPoint::GetMountPoint(*(WCHAR **)(v18 + 8), 1, v22) >= 0 )
+    v22.Ptr = 0LL;
+    if ( (int)CMountPoint::GetMountPoint(*(WCHAR **)(v18 + 8), 1, &v22) >= 0 )
     {
-      v19 = v22[0];
-      v20 = *(__int64 (__fastcall **)(CMountPoint *, HWND, WCHAR *))(*(_QWORD *)v22[0] + 128LL);
+      v19 = (CMountPoint *)v22.Ptr;
+      v20 = *(__int64 (__fastcall **)(CMountPoint *, HWND, WCHAR *))(*(_QWORD *)v22.Ptr + 128LL);
       Parent = GetParent(*((HWND *)a1 + 16));
       LODWORD(v20) = v20(v19, Parent, szVolumeName);
       CMountPoint::Release(v19);

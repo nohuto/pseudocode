@@ -293,7 +293,7 @@ LABEL_38:
   if ( message + 2147482655 <= 7 )
   {
     a2->message = message & 0x7FFFFFFF;
-    xxxDDETrackGetMessageHook((__int64)a2);
+    xxxDDETrackGetMessageHook(a2);
     if ( !v9 && (__int64 *)v17 == FindQMsg(a1, v15, v47, v48, a5, 0) )
     {
       *(_OWORD *)(v17 + 16) = *(_OWORD *)&a2->hwnd;

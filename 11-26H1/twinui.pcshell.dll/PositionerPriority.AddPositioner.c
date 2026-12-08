@@ -14,7 +14,7 @@ void __fastcall PositionerPriority::AddPositioner(RTL_SRWLOCK *a1, int a2)
   int *v4; // r9
   unsigned int v5; // eax
   _DWORD *i; // r8
-  __int64 v7; // rcx
+  RTL_SRWLOCK *v7; // rcx
   _BYTE *v8; // rax
   int v9; // r8d
   __int64 v10; // r9
@@ -28,7 +28,7 @@ void __fastcall PositionerPriority::AddPositioner(RTL_SRWLOCK *a1, int a2)
   {
     if ( v5 >= 2 )
     {
-      v7 = (__int64)&a1[4];
+      v7 = a1 + 4;
       goto LABEL_9;
     }
     if ( *i == (_DWORD)v2 )
@@ -37,15 +37,15 @@ void __fastcall PositionerPriority::AddPositioner(RTL_SRWLOCK *a1, int a2)
     }
     ++v5;
   }
-  v7 = (__int64)&a1[4];
+  v7 = a1 + 4;
   do
   {
-    v8 = (_BYTE *)std::array<bool,11>::operator[](v7, *v4);
+    v8 = (_BYTE *)std::array<bool,11>::operator[]((__int64)v7, *v4);
     v4 = (int *)(v10 + 4);
     *v8 = 0;
   }
   while ( (unsigned int)(v9 + 1) < 2 );
 LABEL_9:
-  *(_BYTE *)std::array<bool,11>::operator[](v7, v2) = 1;
+  *(_BYTE *)std::array<bool,11>::operator[]((__int64)v7, v2) = 1;
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v11);
 }

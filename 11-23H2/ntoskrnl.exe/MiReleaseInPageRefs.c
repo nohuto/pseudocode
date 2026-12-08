@@ -35,7 +35,9 @@ void __fastcall MiReleaseInPageRefs(ULONG_PTR BugCheckParameter2)
       48 * (*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL,
       *(_QWORD *)(v2 + 24) & 0x3FFFFFFFFFFFFFFFLL);
   }
-  MiLockAndDecrementShareCount(48 * (*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL, 0);
+  MiLockAndDecrementShareCount(
+    (struct _KTHREAD *)(48 * (*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL),
+    0);
   v3 = (unsigned __int8)MiLockPageInline(BugCheckParameter2);
   *(_QWORD *)(BugCheckParameter2 + 24) |= 0x4000000000000000uLL;
   if ( *(__int64 *)(BugCheckParameter2 + 40) < 0 && (*(_DWORD *)(BugCheckParameter2 + 16) & 0x400LL) != 0 )
@@ -56,7 +58,7 @@ void __fastcall MiReleaseInPageRefs(ULONG_PTR BugCheckParameter2)
         *(_DWORD *)(SchedulerAssist + 20) &= v8;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -88,7 +90,7 @@ void __fastcall MiReleaseInPageRefs(ULONG_PTR BugCheckParameter2)
         v12[5] &= v13;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }

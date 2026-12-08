@@ -19,7 +19,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
     v3 = 72LL;
   }
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::GamingOverlay::GameBarWindowControl,enum winrt::Windows::Internal::GamingOverlay::GameBarWindowState>>::remove(
-    v3,
+    (RTL_SRWLOCK *)v3,
     a2);
   return 0LL;
 }

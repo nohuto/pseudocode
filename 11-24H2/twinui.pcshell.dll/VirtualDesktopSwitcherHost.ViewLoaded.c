@@ -98,7 +98,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
       v43 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))((char *)this - 136);
       wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(&v45, &v43);
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)&v46,
+        (HSTRING_HEADER *)&v46,
         &v45);
       winrt::Windows::UI::Xaml::Controls::DragItemsStartingEventHandler::DragItemsStartingEventHandler__lambda_72e1dcf1d191a1fe628d31ef24d41038___(
         &v43,
@@ -117,7 +117,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v43);
       }
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)&v46,
+        (HSTRING_HEADER *)&v46,
         &v45);
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Xaml::UIElement_winrt::Windows::UI::Xaml::DragStartingEventArgs_::TypedEventHandler_winrt::Windows::UI::Xaml::UIElement_winrt::Windows::UI::Xaml::DragStartingEventArgs___lambda_941eca72fc43b2c4835a5fc6680f0a4a___(
         &v43,
@@ -136,7 +136,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v43);
       }
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)&v46,
+        (HSTRING_HEADER *)&v46,
         &v45);
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Xaml::Controls::ListViewBase_winrt::Windows::UI::Xaml::Controls::DragItemsCompletedEventArgs_::TypedEventHandler_winrt::Windows::UI::Xaml::Controls::ListViewBase_winrt::Windows::UI::Xaml::Controls::DragItemsCompletedEventArgs___lambda_95528747bebe02d956eab525d53e8eb3___(
         &v43,

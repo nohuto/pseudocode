@@ -31,7 +31,7 @@ __int64 __fastcall CDrawListCacheSet::GetCache(
   char *v10; // rcx
   __int64 v11; // rax
   struct CDrawListCache *v12; // rcx
-  __int64 v13; // rbx
+  struct CDrawListCache *v13; // rbx
   int v14; // eax
   __int64 v15; // r14
   char *v16; // rcx
@@ -56,7 +56,7 @@ __int64 __fastcall CDrawListCacheSet::GetCache(
   CHAR Response[8]; // [rsp+60h] [rbp-41h] BYREF
   struct CDrawListCache *v37; // [rsp+68h] [rbp-39h] BYREF
   __int64 v38; // [rsp+70h] [rbp-31h] BYREF
-  __int64 v39; // [rsp+78h] [rbp-29h] BYREF
+  struct CDrawListCache *v39; // [rsp+78h] [rbp-29h] BYREF
   __int64 v40; // [rsp+80h] [rbp-21h] BYREF
   _BYTE v41[16]; // [rsp+88h] [rbp-19h] BYREF
   _BYTE v42[16]; // [rsp+98h] [rbp-9h] BYREF
@@ -71,22 +71,22 @@ __int64 __fastcall CDrawListCacheSet::GetCache(
   v10 = (char *)a4 + *(int *)(*((_QWORD *)a4 + 1) + 12LL) + 8;
   v11 = (**(__int64 (__fastcall ***)(char *, _BYTE *))v10)(v10, v41);
   v12 = (struct CDrawListCache *)*((_QWORD *)this + 1);
-  v13 = *(_QWORD *)this;
+  v13 = *(struct CDrawListCache **)this;
   v37 = v12;
   v14 = *(_DWORD *)(v11 + 8);
   *(_DWORD *)Response = v14;
-  while ( (struct CDrawListCache *)v13 != v12 )
+  while ( v13 != v12 )
   {
-    if ( *(_DWORD *)v13 == (_DWORD)v40 && *(_DWORD *)(v13 + 4) == v8 && *(_DWORD *)(v13 + 8) == v14 )
+    if ( *(_DWORD *)v13 == (_DWORD)v40 && *((_DWORD *)v13 + 1) == v8 && *((_DWORD *)v13 + 2) == v14 )
     {
-      v15 = *(_QWORD *)(v13 + 16);
+      v15 = *((_QWORD *)v13 + 2);
       v16 = (char *)a4 + *(int *)(*((_QWORD *)a4 + 1) + 8LL) + 8;
       if ( *(_QWORD *)((*(__int64 (__fastcall **)(char *))(*(_QWORD *)v16 + 8LL))(v16) + 568) )
       {
         if ( *(_BYTE *)(v15 + 101) )
         {
 LABEL_8:
-          v9 = *(volatile signed __int32 **)(v13 + 16);
+          v9 = (volatile signed __int32 *)*((_QWORD *)v13 + 2);
           v8 = v38;
           break;
         }
@@ -99,7 +99,7 @@ LABEL_8:
       v12 = v37;
       v14 = *(_DWORD *)Response;
     }
-    v13 += 24LL;
+    v13 = (struct CDrawListCache *)((char *)v13 + 24);
   }
   v37 = (struct CDrawListCache *)v9;
   if ( !v9 )
@@ -222,7 +222,7 @@ LABEL_25:
       *((_QWORD *)v26 + 2) = v9;
       CMILRefCountImpl::AddReference((CMILRefCountImpl *)(v9 + 2));
       CMILRefCountBaseT<IMILRefCount>::InternalRelease(v9);
-      v17 = v39;
+      v17 = (unsigned int)v39;
     }
     else
     {
@@ -231,7 +231,7 @@ LABEL_25:
       v37 = (struct CDrawListCache *)v9;
       v34 = (char *)a4 + *(int *)(v33 + 12) + 8;
       v35 = *(_DWORD *)((**(__int64 (__fastcall ***)(char *, _BYTE *))v34)(v34, v42) + 8);
-      v39 = *(_QWORD *)this;
+      v39 = *(struct CDrawListCache **)this;
       detail::vector_facade<CDrawListCacheSet::ContentEntry,detail::buffer_impl<CDrawListCacheSet::ContentEntry,2,1,detail::liberal_expansion_policy>>::emplace<unsigned int,unsigned int,enum DXGI_COLOR_SPACE_TYPE,wil::com_ptr_t<CDrawListCache,wil::err_returncode_policy>>(
         (__int64 *)this,
         &v40,

@@ -38,7 +38,7 @@ void __fastcall IopCloseFile(__int64 a1, struct _FILE_OBJECT *a2, __int64 a3, __
   __int64 FileObjectExtension; // rdi
   _QWORD *v8; // r14
   int v9; // r15d
-  __int64 v10; // rcx
+  PFILE_OBJECT v10; // rcx
   _QWORD *v11; // r8
   bool v12; // zf
   PDEVICE_OBJECT RelatedDeviceObject; // rax
@@ -53,7 +53,7 @@ void __fastcall IopCloseFile(__int64 a1, struct _FILE_OBJECT *a2, __int64 a3, __
   struct _IO_STACK_LOCATION *v22; // rcx
   PDEVICE_OBJECT AttachedDevice; // rax
   struct _DEVICE_OBJECT *v24; // r13
-  int v25; // eax
+  ULONG v25; // eax
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR v27; // rax
   IRP *IrpMustSucceed; // rbp
@@ -73,7 +73,7 @@ void __fastcall IopCloseFile(__int64 a1, struct _FILE_OBJECT *a2, __int64 a3, __
   {
     if ( a2->FileObjectExtension )
     {
-      FileObjectExtension = IopGetFileObjectExtension((__int64)a2, 2, 0LL);
+      FileObjectExtension = IopGetFileObjectExtension(a2, 2, 0LL);
       v8 = (_QWORD *)IopGetFileObjectExtension(v10, 4, v11);
     }
     if ( v4 == 1 )
@@ -96,7 +96,7 @@ void __fastcall IopCloseFile(__int64 a1, struct _FILE_OBJECT *a2, __int64 a3, __
         {
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->KernelApcDisable;
-          v27 = KeAbPreAcquire(&a2->Lock, 0LL, 0LL);
+          v27 = KeAbPreAcquire((__int64)&a2->Lock, 0LL);
           if ( !_InterlockedExchange((volatile __int32 *)&a2->Busy, 1) )
           {
             break;
@@ -118,7 +118,7 @@ LABEL_43:
         IopFreeBandwidthContract(a2, v8);
       }
       KeInitializeEvent(&Event, SynchronizationEvent, 0);
-      IopResetEvent((__int64)a2);
+      IopResetEvent(a2);
       IrpMustSucceed = IopAllocateIrpMustSucceed((__int64)v24, v24->StackSize);
       IrpMustSucceed->Tail.Overlay.OriginalFileObject = a2;
       IrpMustSucceed->Tail.Overlay.Thread = KeGetCurrentThread();
@@ -130,7 +130,7 @@ LABEL_43:
       IrpMustSucceed->Flags = 1028;
       CurrentStackLocation[-1].MajorFunction = 18;
       CurrentStackLocation[-1].FileObject = a2;
-      IopQueueThreadIrp((__int64)IrpMustSucceed);
+      IopQueueThreadIrp(IrpMustSucceed);
       v30 = KeGetCurrentThread();
       ++v30->OtherOperationCount;
       __incgsdword(0x2EE4u);
@@ -145,7 +145,7 @@ LABEL_43:
       {
         IopReleaseFileObjectLock((volatile __int32 *)&a2->Type);
       }
-      IopCancelIrpsInFileObjectList((__int64)a2, a1, 0LL, 0LL, 1, 1);
+      IopCancelIrpsInFileObjectList(a2, a1, 0LL, 0LL, 1, 1);
       for ( ; FileObjectExtension; FileObjectExtension = *(_QWORD *)(FileObjectExtension + 40) )
       {
         if ( *(_QWORD *)(FileObjectExtension + 32) == a1 )
@@ -155,13 +155,13 @@ LABEL_43:
       }
       if ( a2->FileObjectExtension )
       {
-        IopCloseFileObjectExtension((__int64)a2);
+        IopCloseFileObjectExtension(a2);
       }
     }
     else
     {
       IopCleanupProcessResources((__int64)a2, a1, FileObjectExtension);
-      if ( (int)IopSetLockOperationProcess((__int64)a2, a1, 1) >= 0 )
+      if ( (int)IopSetLockOperationProcess(a2, a1, 1) >= 0 )
       {
         v12 = (a2->Flags & 0x800) == 0;
         v32 = 0LL;
@@ -182,7 +182,7 @@ LABEL_43:
           {
             v16 = KeGetCurrentThread();
             --v16->KernelApcDisable;
-            v17 = KeAbPreAcquire(&a2->Lock, 0LL, 0LL);
+            v17 = KeAbPreAcquire((__int64)&a2->Lock, 0LL);
             if ( !_InterlockedExchange((volatile __int32 *)&a2->Busy, 1) )
             {
               break;
@@ -230,7 +230,7 @@ LABEL_27:
           *(_WORD *)&v22[-1].MajorFunction = 785;
           v22[-1].FileObject = a2;
           ObfReferenceObject(a2);
-          IopQueueThreadIrp((__int64)v21);
+          IopQueueThreadIrp(v21);
           if ( IofCallDriver(v14, v21) == STATUS_PENDING )
           {
             KeWaitForSingleObject(&Event, UserRequest, 0, 0, 0LL);

@@ -93,7 +93,7 @@ void __fastcall UwpWindowEventDispatcher::QueuePendingActivation(
   }
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(v10 + 32),
-    (__int64)a3);
+    (struct IUnknown *)a3);
   Windows::Internal::ShellHelpers::PropertySetHelper::PropertySetHelper(
     (Windows::Internal::ShellHelpers::PropertySetHelper *)&v29,
     *(struct Windows::Foundation::Collections::IPropertySet **)(v10 + 32));
@@ -158,7 +158,7 @@ void __fastcall UwpWindowEventDispatcher::QueuePendingActivation(
         v26 = *(RTL_SRWLOCK **)(v10 + 8);
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           &v33,
-          (__int64)this);
+          (struct IInspectable *)this);
         v18 = lambda_04d9d8ca76e4934c047f88587232d4c0_::_lambda_04d9d8ca76e4934c047f88587232d4c0_(
                 &v31,
                 (__int64)this,

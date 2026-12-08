@@ -231,8 +231,8 @@ LABEL_34:
   v16 = &xmmword_1801CF910;
   if ( !v15 )
   {
-    GetSpatialSettingsMonitoringPKey((__int64)&xmmword_1801CF910, v14, (__int64)a3, a4);
-    GetSpatialSettingsMonitoringPKey((__int64)&xmmword_1801CF928, v22, v23, v24);
+    GetSpatialSettingsMonitoringPKey((struct _tagpropertykey *)&xmmword_1801CF910, v14, (__int64)a3, a4);
+    GetSpatialSettingsMonitoringPKey((struct _tagpropertykey *)&xmmword_1801CF928, v22, v23, v24);
   }
   do
   {

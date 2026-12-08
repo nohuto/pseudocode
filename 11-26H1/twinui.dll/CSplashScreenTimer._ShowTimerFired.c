@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this)
 {
-  __int64 *v2; // r14
+  __int64 *Ptr; // r14
   int v3; // ebx
   _BYTE *v4; // rax
   __int64 v5; // rbx
@@ -23,15 +23,15 @@ __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this)
   UINT v7; // esi
   bool v8; // zf
   int v9; // eax
-  _QWORD v11[2]; // [rsp+40h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+40h] [rbp-10h] BYREF
   __int64 pvData; // [rsp+70h] [rbp+20h] BYREF
   DWORD pcbData; // [rsp+78h] [rbp+28h] BYREF
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)(this + 5),
-    v11);
-  v2 = (__int64 *)v11[0];
-  if ( *(_QWORD *)v11[0] )
+    &v11);
+  Ptr = (__int64 *)v11.Ptr;
+  if ( *(_QWORD *)v11.Ptr )
   {
     v3 = 0;
     v4 = (char *)this + 114;
@@ -41,7 +41,7 @@ __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this)
       v4 = (char *)this + 114;
       if ( v3 >= 0 && !*((_BYTE *)this + 113) )
       {
-        pvData = *v2;
+        pvData = *Ptr;
         v5 = pvData;
         Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&pvData);
         v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v5 + 48LL))(v5);
@@ -103,6 +103,6 @@ __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this)
       SetTimer(this[13], 3uLL, v7, 0LL);
     }
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v11);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v11);
   return (unsigned int)v3;
 }

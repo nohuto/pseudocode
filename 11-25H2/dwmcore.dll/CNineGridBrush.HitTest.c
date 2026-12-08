@@ -18,7 +18,7 @@ __int64 __fastcall CNineGridBrush::HitTest(
         const struct D2D_POINT_2F *a3,
         bool *a4)
 {
-  __int64 (__fastcall *v8)(__int64, struct D2D_SIZE_F *, __int64); // rax
+  __int64 (__fastcall *v8)(__int64, struct D2D_SIZE_F *, struct D2D_RECT_F *); // rax
   signed __int32 Bounds; // eax
   unsigned __int32 v10; // edi
   float y; // xmm1_4
@@ -34,31 +34,31 @@ __int64 __fastcall CNineGridBrush::HitTest(
   float v22; // xmm7_4
   float v23; // xmm6_4
   float v24; // xmm0_4
-  __int128 v25; // [rsp+38h] [rbp-29h] BYREF
+  struct D2D_RECT_F v25; // [rsp+38h] [rbp-29h] BYREF
   __int128 v26; // [rsp+48h] [rbp-19h] BYREF
   __int128 v27; // [rsp+58h] [rbp-9h]
   __int64 v28; // [rsp+68h] [rbp+7h]
 
   *a4 = 0;
-  v8 = *(__int64 (__fastcall **)(__int64, struct D2D_SIZE_F *, __int64))(*(_QWORD *)this + 184LL);
+  v8 = *(__int64 (__fastcall **)(__int64, struct D2D_SIZE_F *, struct D2D_RECT_F *))(*(_QWORD *)this + 184LL);
   v25 = 0LL;
   if ( v8 == CNineGridBrush::GetBounds )
   {
-    Bounds = CNineGridBrush::GetBounds((__int64)this, a2, (__int64)&v25);
+    Bounds = CNineGridBrush::GetBounds((__int64)this, a2, &v25);
   }
   else
   {
-    Bounds = v8((__int64)this, a2, (__int64)&v25);
+    Bounds = v8((__int64)this, a2, &v25);
   }
   v10 = Bounds;
   if ( Bounds < 0 )
   {
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, Bounds, 0x89u, 0LL);
   }
-  else if ( a3->x >= *(float *)&v25 && *((float *)&v25 + 2) > a3->x )
+  else if ( a3->x >= v25.left && v25.right > a3->x )
   {
     y = a3->y;
-    if ( y >= *((float *)&v25 + 1) && *((float *)&v25 + 3) > y )
+    if ( y >= v25.top && v25.bottom > y )
     {
       *a4 = 1;
       if ( *((_BYTE *)this + 168) )
@@ -122,10 +122,10 @@ __int64 __fastcall CNineGridBrush::HitTest(
         }
         else
         {
-          v22 = *((float *)&v25 + 2) - (float)(*((float *)this + 33) * *((float *)this + 32));
-          v19 = (float)(*((float *)this + 29) * *((float *)this + 28)) + *(float *)&v25;
-          v21 = (float)(*((float *)this + 31) * *((float *)this + 30)) + *((float *)&v25 + 1);
-          v23 = *((float *)&v25 + 3) - (float)(*((float *)this + 35) * *((float *)this + 34));
+          v22 = v25.right - (float)(*((float *)this + 33) * *((float *)this + 32));
+          v19 = (float)(*((float *)this + 29) * *((float *)this + 28)) + v25.left;
+          v21 = (float)(*((float *)this + 31) * *((float *)this + 30)) + v25.top;
+          v23 = v25.bottom - (float)(*((float *)this + 35) * *((float *)this + 34));
         }
         if ( a3->x >= v19 && v22 > a3->x )
         {

@@ -79,7 +79,7 @@ struct D2D_RECT_F *__fastcall CTreeDirty::GetOptimizedRect(
   BOOL v53; // eax
   float *p_left; // rax
   float left; // xmm1_4
-  float v56; // xmm0_4
+  FLOAT v56; // xmm0_4
   float v57; // xmm0_4
   float top; // xmm2_4
   float v59; // xmm0_4
@@ -117,7 +117,7 @@ struct D2D_RECT_F *__fastcall CTreeDirty::GetOptimizedRect(
   float v92; // [rsp+60h] [rbp-A0h]
   float v93; // [rsp+64h] [rbp-9Ch]
   int v94; // [rsp+68h] [rbp-98h]
-  struct D2D_RECT_F *v95; // [rsp+70h] [rbp-90h]
+  const struct D2D_RECT_F *v95; // [rsp+70h] [rbp-90h]
   __m128 v96; // [rsp+78h] [rbp-88h] BYREF
   __int64 **v97; // [rsp+88h] [rbp-78h]
   struct D2D_RECT_F v98; // [rsp+90h] [rbp-70h]
@@ -134,7 +134,7 @@ struct D2D_RECT_F *__fastcall CTreeDirty::GetOptimizedRect(
 
   v10 = a7;
   v11 = a4;
-  v95 = (struct D2D_RECT_F *)a4;
+  v95 = a4;
   v12 = 0LL;
   v13 = a5;
   v89 = a5;

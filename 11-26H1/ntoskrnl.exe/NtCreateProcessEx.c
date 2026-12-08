@@ -36,7 +36,7 @@ NTSTATUS NtCreateProcessEx(
   return PspCreateProcess(
            ProcessHandle,
            DesiredAccess,
-           (__int64)ObjectAttributes,
+           ObjectAttributes,
            (ULONG_PTR)ParentProcess,
            PreviousMode,
            Flags,

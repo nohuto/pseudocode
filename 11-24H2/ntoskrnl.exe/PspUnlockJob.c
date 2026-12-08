@@ -29,19 +29,15 @@
  *     KiCheckForKernelApcDelivery
  */
 
-void __fastcall PspUnlockJob(__int64 a1, __int64 a2)
+void __fastcall PspUnlockJob(__int64 a1, struct _KTHREAD *a2)
 {
-  __int64 v3; // rdx
-  __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-
   ExReleaseResourceLite((PERESOURCE)(a1 + 56));
   if ( a2 )
   {
-    if ( (*(_WORD *)(a2 + 486))++ == 0xFFFF && *(_QWORD *)(a2 + 152) != a2 + 152 )
+    if ( a2->SpecialApcDisable++ == -1
+      && ($782CF2A81CAEA01CE164638178FA3227 *)a2->ApcState.ApcListHead[0].Flink != &a2->152 )
     {
-      KiCheckForKernelApcDelivery(v4, v3, v5, v6);
+      KiCheckForKernelApcDelivery();
     }
   }
 }

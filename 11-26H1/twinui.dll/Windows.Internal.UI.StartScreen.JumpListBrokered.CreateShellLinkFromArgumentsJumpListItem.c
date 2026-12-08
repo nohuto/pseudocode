@@ -342,7 +342,7 @@ LABEL_57:
       v25 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               &pv,
               (__int64)v24,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       v7 = v25;
       if ( v25 < 0 )
       {
@@ -356,7 +356,7 @@ LABEL_57:
     v66 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             &pv,
             (__int64)&pszDefault,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v7 = v66;
     if ( v66 < 0 )
     {
@@ -463,7 +463,7 @@ LABEL_64:
       v37 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               &pv,
               v36,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       v7 = v37;
       if ( v37 < 0 )
       {
@@ -477,7 +477,7 @@ LABEL_64:
     v69 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             &pv,
             (__int64)&pszDefault,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v7 = v69;
     if ( v69 < 0 )
     {

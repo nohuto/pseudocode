@@ -238,7 +238,7 @@ __int64 __fastcall winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(__in
 
   if ( *a1 )
   {
-    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
   }
   return result;
 }

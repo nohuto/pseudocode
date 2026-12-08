@@ -45,7 +45,7 @@ __int64 __fastcall CPreComputeContext::UpdateBVIForVisual(__int64 a1, __int64 *a
   __int64 v22; // rcx
   bool (__fastcall *v23)(__int64, unsigned __int64); // rax
   bool v24; // al
-  __int128 v25; // xmm0
+  struct D2D_RECT_F v25; // xmm0
   int v26; // eax
   struct CVisualTree *VisualTreeNoRef; // rax
   DwmDbg::Backdrops *v28; // rcx
@@ -53,7 +53,7 @@ __int64 __fastcall CPreComputeContext::UpdateBVIForVisual(__int64 a1, __int64 *a
   void **v30; // rdi
   DwmDbg::Backdrops *v31; // rax
   struct CBackdropVisualImage *v32; // [rsp+30h] [rbp-71h] BYREF
-  __int128 v33; // [rsp+38h] [rbp-69h] BYREF
+  struct D2D_RECT_F v33; // [rsp+38h] [rbp-69h] BYREF
   void *v34; // [rsp+48h] [rbp-59h] BYREF
   __int128 v35; // [rsp+50h] [rbp-51h] BYREF
   char *v36; // [rsp+60h] [rbp-41h] BYREF
@@ -77,8 +77,8 @@ __int64 __fastcall CPreComputeContext::UpdateBVIForVisual(__int64 a1, __int64 *a
       (detail::liberal_expansion_policy *)&v38,
       &v35);
     v9 = *(CVisual **)(*((_QWORD *)v38 + 1) + 72LL);
-    *(_QWORD *)&v33 = *((_QWORD *)v39 - 1);
-    v10 = CVisual::EnsureTreeData((CVisual *)a2, (const struct CVisualTree *)v33);
+    *(_QWORD *)&v33.left = *((_QWORD *)v39 - 1);
+    v10 = CVisual::EnsureTreeData((CVisual *)a2, *(const struct CVisualTree **)&v33.left);
     for ( i = (struct CBackdropVisualImage **)v10[18]; i != (struct CBackdropVisualImage **)v10[19]; ++i )
     {
       v12 = *i;
@@ -115,7 +115,7 @@ LABEL_29:
       g_pComposition,
       (const struct CVisual *)a2,
       &v38,
-      VisualTreeNoRef == (struct CVisualTree *)v33,
+      VisualTreeNoRef == *(struct CVisualTree **)&v33.left,
       &v32);
     v16 = v32;
     CTreeData::SetBackdropVisualImage((CTreeData *)v10, (const struct CVisualTreePath *)&v38, v32);
@@ -141,15 +141,19 @@ LABEL_13:
           : (v24 = CEffectBrush::IsOfType(v22, 0x24uLL)),
             v24) )
       {
-        v25 = *(_OWORD *)CCompositionMagnifierBrush::GetBackdropSourceRect(a2[32], v37, (CVisualTree *)v33, a3);
+        v25 = *(struct D2D_RECT_F *)CCompositionMagnifierBrush::GetBackdropSourceRect(
+                                      a2[32],
+                                      v37,
+                                      *(CVisualTree **)&v33.left,
+                                      a3);
       }
       else
       {
-        v25 = *(_OWORD *)a3;
+        v25 = *(struct D2D_RECT_F *)a3;
       }
       LOBYTE(v19) = a4;
       v33 = v25;
-      v26 = CBackdropVisualImage::ValidateRootAndSourceRectangle(v16, (__int64)v9, (__int64)&v33, v19, a5);
+      v26 = CBackdropVisualImage::ValidateRootAndSourceRectangle(v16, (__int64)v9, &v33, v19, a5);
       v20 = v26;
       if ( v26 < 0 )
       {
@@ -169,7 +173,7 @@ LABEL_13:
     else
     {
       LOBYTE(v19) = a4;
-      v20 = CBackdropVisualImage::ValidateRootAndSourceRectangle(v16, (__int64)v9, (__int64)a3, v19, a5);
+      v20 = CBackdropVisualImage::ValidateRootAndSourceRectangle(v16, (__int64)v9, (struct D2D_RECT_F *)a3, v19, a5);
       wil::com_ptr_t<CGdiSpriteBitmap,wil::err_returncode_policy>::~com_ptr_t<CGdiSpriteBitmap,wil::err_returncode_policy>(&v32);
       if ( v20 < 0 )
       {

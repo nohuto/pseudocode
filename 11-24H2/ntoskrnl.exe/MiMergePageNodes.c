@@ -67,7 +67,7 @@ LABEL_7:
             v14 = (_QWORD *)*v14;
           }
           while ( v14 );
-          RtlAvlRemoveNode(a3, v15);
+          RtlAvlRemoveNode((struct _LIST_ENTRY *)a3, v15);
           *(_QWORD *)(v15 + 24) = v5 & 0x3FFFFFFFFFFFFFFFLL;
           RtlAvlInsertNodeEx(v8, (unsigned __int64)v9, v10, (_QWORD *)v15);
           goto LABEL_11;

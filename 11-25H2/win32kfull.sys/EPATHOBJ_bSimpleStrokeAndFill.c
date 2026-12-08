@@ -26,20 +26,20 @@ BOOL __fastcall EPATHOBJ_bSimpleStrokeAndFill(
         MIX a11,
         FLONG flOptions)
 {
-  int mixFill; // r15d
+  MIX mixFill; // r15d
   int *v14; // rcx
   char v16; // r12
   HDEV v17; // r11
-  int v18; // edi
+  BOOL v18; // edi
   int v19; // eax
-  int v20; // ebx
+  BOOL v20; // ebx
   LINEATTRS *plineattrs; // r13
   int v22; // ecx
   MIX v23; // r8d
   CLIPOBJ *v24; // r12
   int v26; // r12d
-  __int64 (__fastcall *v27)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG); // r10
-  __int64 (__fastcall *v28)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG); // r10
+  __int64 (__fastcall *v27)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG); // r10
+  __int64 (__fastcall *v28)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG); // r10
   _OWORD v29[2]; // [rsp+68h] [rbp-49h] BYREF
   _OWORD v30[2]; // [rsp+88h] [rbp-29h] BYREF
   __int64 v31; // [rsp+A8h] [rbp-9h]
@@ -97,7 +97,7 @@ BOOL __fastcall EPATHOBJ_bSimpleStrokeAndFill(
           {
             PushThreadGuardedObject((__int64)v29, (__int64)a1, (__int64)vCleanupPathStackObj);
           }
-          v27 = (__int64 (__fastcall *)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG))*((_QWORD *)v34 + 351);
+          v27 = (__int64 (__fastcall *)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG))*((_QWORD *)v34 + 351);
           if ( v27 )
           {
             v26 = v27(
@@ -135,7 +135,7 @@ BOOL __fastcall EPATHOBJ_bSimpleStrokeAndFill(
       {
         PushThreadGuardedObject((__int64)v29, (__int64)a1, (__int64)vCleanupPathStackObj);
       }
-      v28 = (__int64 (__fastcall *)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG))*((_QWORD *)v34 + 351);
+      v28 = (__int64 (__fastcall *)(unsigned __int64, struct EPATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG))*((_QWORD *)v34 + 351);
       if ( v28 )
       {
         v26 = v28(

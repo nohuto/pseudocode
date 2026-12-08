@@ -12,11 +12,11 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CDefView::GetSelectedObjects(CDefView *this, const struct _ITEMID_CHILD ***a2, unsigned int *a3)
 {
-  __int64 *v6; // rcx
+  struct IObjectCollection *v6; // rcx
   __int64 v7; // r10
   int ChildIdArrayFromItemArray; // ebx
   __int64 v9; // rcx
-  __int64 *v11; // [rsp+30h] [rbp-38h] BYREF
+  struct IObjectCollection *v11; // [rsp+30h] [rbp-38h] BYREF
 
   *a2 = 0LL;
   *a3 = 0;
@@ -25,7 +25,7 @@ __int64 __fastcall CDefView::GetSelectedObjects(CDefView *this, const struct _IT
   v7 = *((_QWORD *)this + 159);
   if ( v7 )
   {
-    ChildIdArrayFromItemArray = (*(__int64 (__fastcall **)(__int64, __int64, __int64, GUID *, __int64 **))(*(_QWORD *)v7 + 240LL))(
+    ChildIdArrayFromItemArray = (*(__int64 (__fastcall **)(__int64, __int64, __int64, GUID *, struct IObjectCollection **))(*(_QWORD *)v7 + 240LL))(
                                   v7,
                                   1LL,
                                   1LL,
@@ -51,7 +51,7 @@ __int64 __fastcall CDefView::GetSelectedObjects(CDefView *this, const struct _IT
   }
   if ( v6 )
   {
-    (*(void (__fastcall **)(__int64 *))(*v6 + 16))(v6);
+    ((void (__fastcall *)(struct IObjectCollection *))v6->lpVtbl->Release)(v6);
   }
   return (unsigned int)ChildIdArrayFromItemArray;
 }

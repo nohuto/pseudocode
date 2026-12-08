@@ -694,7 +694,7 @@ LABEL_163:
                   v129[1] = (struct _LUID *)v121;
                   v130 = 1;
                   v129[0] = (struct _LUID *)this;
-                  Caps = DpiQueryIntegratedDescriptorWrapper((__int64)v121[0]);
+                  Caps = DpiQueryIntegratedDescriptorWrapper(v121[0]);
                   if ( CheckFailed(Caps, 1040, (__int64)this + 92, 0x41Au)
                     || CheckForMdmFaultOrDelayInjection(13, 1042, (__int64)this + 92) )
                   {

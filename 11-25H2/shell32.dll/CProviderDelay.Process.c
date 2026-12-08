@@ -8,6 +8,6 @@
 
 __int64 __fastcall CProviderDelay::Process(CProviderDelay *this)
 {
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
   return 0LL;
 }

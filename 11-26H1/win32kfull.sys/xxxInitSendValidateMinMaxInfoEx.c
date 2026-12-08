@@ -66,7 +66,7 @@ __int64 __fastcall xxxInitSendValidateMinMaxInfoEx(struct tagWND *a1, __int64 a2
   int v38; // eax
   __int64 result; // rax
   struct tagWND *v40; // rax
-  const struct tagWND *v41; // rcx
+  struct tagWND *v41; // rcx
   unsigned int v42; // eax
   int v43; // r15d
   signed int v44; // r12d
@@ -238,7 +238,7 @@ __int64 __fastcall xxxInitSendValidateMinMaxInfoEx(struct tagWND *a1, __int64 a2
   v87[0] = *((_QWORD *)v89 + 56);
   *((_QWORD *)v89 + 56) = v87;
   HMLockObject(v12);
-  xxxSendMessage(a1, 36LL, 0LL, a2);
+  xxxSendMessage((_SLIST_HEADER **)a1, 36LL, 0LL, (void **)a2);
   v33 = *(_QWORD *)(W32GetUserSessionState(v32, v31) + 21040);
   *(_DWORD *)a2 = *(_DWORD *)(v33 + 2124);
   *(_DWORD *)(a2 + 4) = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v33, v34) + 21040) + 2128LL);

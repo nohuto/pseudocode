@@ -27,13 +27,29 @@ __int64 __fastcall PciVirtualization_Constructor(__int64 a1, __int64 a2, __int64
   memset(a5, 0, 0x50uLL);
   *a5 = 65616;
   *((_QWORD *)a5 + 1) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 2, (__int64)PciBusInterface_Reference);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 3, (__int64)PciVirtualization_Dereference);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 5, (__int64)PciVirtualization_GetFunctionData);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 4, (__int64)PciVirtualization_SetFunctionData);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 6, (__int64)PciVirtualization_GetLocation);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 7, (__int64)PciVirtualization_GetResources);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 8, (__int64)PciVirtualization_EnableVirtualization);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 9, (__int64)PciVirtualization_GetVirtualFunctionProbedBars);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 4),
+    (__int64)PciBusInterface_Reference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 6),
+    (__int64)PciVirtualization_Dereference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 10),
+    (__int64)PciVirtualization_GetFunctionData);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 8),
+    (__int64)PciVirtualization_SetFunctionData);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 12),
+    (__int64)PciVirtualization_GetLocation);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)a5 + 1,
+    (__int64)PciVirtualization_GetResources);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciVirtualization_EnableVirtualization);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 18),
+    (__int64)PciVirtualization_GetVirtualFunctionProbedBars);
   return 0LL;
 }

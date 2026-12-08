@@ -130,7 +130,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   winrt::impl::as<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider,IObjMgr,0>(
     &ppv,
     (__int64 (__fastcall ***)(_QWORD, __int64 *, _QWORD **))v3);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 8, (__int64 *)&ppv);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 8, (struct IUnknown *)&ppv);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&ppv);
   if ( v3 )
   {

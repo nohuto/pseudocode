@@ -299,10 +299,11 @@ _BOOL8 __fastcall CPenSession::Initialize(CPenSession *this)
 
   EventHandle = this;
   v1 = this;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xAu,
       (__int64)&WPP_c659a2668e88300a995919efad269855_Traceguids,
       "PENSERVICE_CPenSession::Initialize",
@@ -318,11 +319,12 @@ _BOOL8 __fastcall CPenSession::Initialize(CPenSession *this)
   phToken = 0LL;
   if ( !WTSQueryUserToken(*((_DWORD *)v1 + 1), &phToken) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LODWORD(ReturnLength) = GetLastError();
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         (__int64)&WPP_c659a2668e88300a995919efad269855_Traceguids,
         "PENSERVICE_CPenSession::Initialize",
@@ -785,11 +787,11 @@ LABEL_168:
               }
               v79 = SecurityDescriptor;
               v80 = *((_DWORD *)EventHandle + 1);
-              if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
               {
                 WPP_SF_s(
-                  *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                  WPP_GLOBAL_Control->Logger,
                   0x10u,
                   (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                   "PENSERVICE_CreateEventInSession");
@@ -811,11 +813,11 @@ LABEL_168:
                 }
                 else
                 {
-                  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                    && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
                   {
                     WPP_SF_sSd(
-                      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                      WPP_GLOBAL_Control->Logger,
                       0x11u,
                       v82,
                       "PENSERVICE_CreateEventInSession",
@@ -828,11 +830,11 @@ LABEL_168:
               v83 = TokenInformationLength;
               if ( !TokenInformationLength )
               {
-                if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                  && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
                 {
                   WPP_SF_s(
-                    *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                    WPP_GLOBAL_Control->Logger,
                     0x12u,
                     (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                     "PENSERVICE_CreateEventInSession");
@@ -840,11 +842,11 @@ LABEL_168:
                 v83 = (unsigned __int64)OpenEventInSession(v80, L"{DFFDE213-8CB4-46a9-90EB-3DA843AF66F9}-request");
                 TokenInformationLength = v83;
               }
-              if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
               {
                 WPP_SF_s(
-                  *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                  WPP_GLOBAL_Control->Logger,
                   0x13u,
                   (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                   "PENSERVICE_CreateEventInSession");
@@ -1301,11 +1303,11 @@ LABEL_353:
                     }
                     v153 = SecurityDescriptor;
                     v154 = *((_DWORD *)EventHandle + 1);
-                    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                      && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                     {
                       WPP_SF_s(
-                        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                        WPP_GLOBAL_Control->Logger,
                         0x10u,
                         (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                         "PENSERVICE_CreateEventInSession");
@@ -1327,11 +1329,11 @@ LABEL_353:
                       }
                       else
                       {
-                        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                          && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+                        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
                         {
                           WPP_SF_sSd(
-                            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                            WPP_GLOBAL_Control->Logger,
                             0x11u,
                             v156,
                             "PENSERVICE_CreateEventInSession",
@@ -1344,11 +1346,11 @@ LABEL_353:
                     v157 = TokenInformationLength;
                     if ( !TokenInformationLength )
                     {
-                      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                        && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+                      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
                       {
                         WPP_SF_s(
-                          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                          WPP_GLOBAL_Control->Logger,
                           0x12u,
                           (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                           "PENSERVICE_CreateEventInSession");
@@ -1356,11 +1358,11 @@ LABEL_353:
                       v157 = (unsigned __int64)OpenEventInSession(v154, L"{DFFDE213-8CB4-46a9-90EB-3DA843AF66F9}-show");
                       TokenInformationLength = v157;
                     }
-                    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                      && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                     {
                       WPP_SF_s(
-                        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                        WPP_GLOBAL_Control->Logger,
                         0x13u,
                         (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                         "PENSERVICE_CreateEventInSession");
@@ -1703,11 +1705,11 @@ LABEL_474:
                                     v201 = (HANDLE)TokenInformationLength;
                                     v1 = (CPenSession *)EventHandle;
                                     v202 = *((_DWORD *)EventHandle + 1);
-                                    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                                      && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                                    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                                      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                                     {
                                       WPP_SF_s(
-                                        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                                        WPP_GLOBAL_Control->Logger,
                                         0x10u,
                                         (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                                         "PENSERVICE_CreateEventInSession");
@@ -1731,11 +1733,11 @@ LABEL_474:
                                       }
                                       else
                                       {
-                                        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                                          && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+                                        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                                          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
                                         {
                                           WPP_SF_sSd(
-                                            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                                            WPP_GLOBAL_Control->Logger,
                                             0x11u,
                                             v204,
                                             "PENSERVICE_CreateEventInSession",
@@ -1748,11 +1750,11 @@ LABEL_474:
                                     v205 = EventHandle;
                                     if ( !EventHandle )
                                     {
-                                      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                                        && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+                                      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                                        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
                                       {
                                         WPP_SF_s(
-                                          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                                          WPP_GLOBAL_Control->Logger,
                                           0x12u,
                                           (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                                           "PENSERVICE_CreateEventInSession");
@@ -1760,11 +1762,11 @@ LABEL_474:
                                       v205 = OpenEventInSession(v202, L"{773F1B9A-35B9-4E95-83A0-A210F2DE3B37}-uds");
                                       EventHandle = v205;
                                     }
-                                    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                                      && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                                    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                                      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                                     {
                                       WPP_SF_s(
-                                        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                                        WPP_GLOBAL_Control->Logger,
                                         0x13u,
                                         (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
                                         "PENSERVICE_CreateEventInSession");
@@ -2550,11 +2552,12 @@ LABEL_614:
   {
     CloseHandle(phToken);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     LODWORD(ReturnLengtha) = v9;
     WPP_SF_sD(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xCu,
       (__int64)&WPP_c659a2668e88300a995919efad269855_Traceguids,
       "PENSERVICE_CPenSession::Initialize",

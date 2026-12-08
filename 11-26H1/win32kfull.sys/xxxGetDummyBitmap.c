@@ -15,8 +15,8 @@
 
 void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLIPBDATA *a2)
 {
-  __int64 v4; // rbx
-  __int64 ClipboardData; // rbp
+  void *v4; // rbx
+  void *ClipboardData; // rbp
   struct tagCLIP *ClipFormat; // rax
   void *result; // rax
   struct tagCLIP *v8; // rax
@@ -24,7 +24,7 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   __int64 v10; // rbx
   struct tagTHREADINFO *v11; // rax
   __int64 v12; // rdx
-  __int64 v13; // rbx
+  void *v13; // rbx
   struct tagCLIP *v14; // rax
   struct tagCLIP *v15; // rsi
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
@@ -33,15 +33,15 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   ClipboardData = 0LL;
   if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 7004LL) & 1) != 0 )
   {
-    ClipboardData = xxxGetClipboardData(a1, 9u);
+    ClipboardData = xxxGetClipboardData((struct tagTHREADINFO **)a1, 9u, (__int64)a2);
   }
   ClipFormat = FindClipFormat(a1, 0x11u, 1);
   if ( ClipFormat )
   {
     if ( *((_QWORD *)ClipFormat + 1) != 2LL )
     {
-      result = (void *)xxxGetClipboardData(a1, 0x11u);
-      v4 = (__int64)result;
+      result = xxxGetClipboardData((struct tagTHREADINFO **)a1, 0x11u, (__int64)a2);
+      v4 = result;
       if ( result )
       {
         *(_DWORD *)a2 = 17;
@@ -53,7 +53,7 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   v8 = FindClipFormat(a1, 8u, 1);
   if ( v8 && *((_QWORD *)v8 + 1) != 2LL )
   {
-    v4 = xxxGetClipboardData(a1, 8u);
+    v4 = xxxGetClipboardData((struct tagTHREADINFO **)a1, 8u, (__int64)a2);
   }
   if ( !v4 )
   {
@@ -61,7 +61,7 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   }
   BugCheckParameter3[1] = 0LL;
   BugCheckParameter3[0] = -1LL;
-  v10 = HMValidateHandleNoRip(v4, 6);
+  v10 = HMValidateHandleNoRip((__int64)v4, 6);
   if ( !v10 )
   {
     Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v9);
@@ -69,7 +69,7 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   }
   v11 = PtiCurrent();
   Win32HM_LockIntoThread<1>((__int64)v11, v10, (__int64 *)BugCheckParameter3);
-  v13 = xxxDIBtoBMP((struct tagBITMAPINFO *)(v10 + 20), ClipboardData, *(_DWORD *)(v10 + 16));
+  v13 = (void *)xxxDIBtoBMP((struct tagBITMAPINFO *)(v10 + 20), (__int64)ClipboardData, *(_DWORD *)(v10 + 16));
   if ( v13 )
   {
     v14 = FindClipFormat(a1, 2u, 1);
@@ -78,15 +78,15 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
     {
       UT_FreeCBFormat(v14);
       *((_QWORD *)v15 + 1) = v13;
-      GreSetBitmapOwner(v13, 0LL);
+      GreSetBitmapOwner((__int64)v13, 0LL);
       *(_DWORD *)a2 = 2;
     }
     else
     {
-      GreDeleteObject(v13);
+      GreDeleteObject((__int64)v13);
       v13 = 0LL;
     }
   }
   Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v12);
-  return (void *)v13;
+  return v13;
 }

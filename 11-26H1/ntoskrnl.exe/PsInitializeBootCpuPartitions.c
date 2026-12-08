@@ -151,7 +151,7 @@ __int64 PsInitializeBootCpuPartitions()
                 }
                 memmove(v2, &v2[*((unsigned int *)v2 + 66) + 256], v13);
                 PspCopyNodeRelativeMaskToAffinityEx(Value, (__int64)v22, &v4->Count);
-                RtlOrAffinityEx((struct _KAFFINITY_EX *)(v2 + 800), v4, (__int64)(v2 + 800));
+                RtlOrAffinityEx((struct _KAFFINITY_EX *)(v2 + 800), v4, (struct _KAFFINITY_EX *)(v2 + 800));
               }
             }
             v11 = ZwEnumerateValueKey(v27, v10, KeyValueFullInformation, v2 + 256, 0x118u, &ResultLength);

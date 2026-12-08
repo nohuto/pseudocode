@@ -25,5 +25,5 @@ __int64 UserNotifyUniversalScaleFactorChanged()
   xxxSendNotifyMessage(v1, 26LL, 159LL, v2);
   ExplicitScope.SubAuthority[0] = 0;
   UserSessionState = W32GetUserSessionState(v4, v3);
-  return xxxResetDisplayDevice(*(_QWORD *)(UserSessionState + 20328), (int *)ExplicitScope.SubAuthority, 0LL);
+  return xxxResetDisplayDevice(*(_QWORD *)(UserSessionState + 20328), (struct _LUID *)ExplicitScope.SubAuthority, 0LL);
 }

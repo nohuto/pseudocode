@@ -35,7 +35,7 @@ __int64 __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
   signed __int64 v9; // rbx
   unsigned int v10; // r14d
   __int64 v11; // rdi
-  BOOL v12; // eax
+  _BOOL8 v12; // rax
   unsigned __int8 OldIrql; // r15
   signed __int64 v14; // rcx
   unsigned int v15; // r13d
@@ -165,7 +165,7 @@ __int64 __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
           KxAcquireSpinLock((PKSPIN_LOCK)(v11 + 80));
           v10 = *(_DWORD *)(v11 + 52);
           v12 = v10 == 0;
-          v52 = v12;
+          v52 = v10 == 0;
           v9 = *(_QWORD *)(v11 + 56);
           v57 = v9;
           if ( v10 > 0x800000 )
@@ -186,7 +186,7 @@ __int64 __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
           KxReleaseSpinLock((volatile signed __int64 *)(v11 + 80));
           v44 = (*(_DWORD *)v11 >> 18) & 7;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -337,7 +337,7 @@ __int64 __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
     }
     KxReleaseSpinLock((volatile signed __int64 *)(v27 + 80));
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v29 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -366,7 +366,7 @@ __int64 __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
   v31 = v51;
   CcDecrementOpenCount(v51);
   *(_DWORD *)(v31 + 152) &= ~0x4000u;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v32 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

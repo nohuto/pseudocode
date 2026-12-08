@@ -8,7 +8,7 @@
 
 __int64 __fastcall CLibraryFolderContextMenu::_OnQueryContextMenu(CLibraryFolderContextMenu *this, HMENU a2)
 {
-  if ( !IsInUsersLibrariesFolder(*((__int64 **)this + 9)) )
+  if ( !IsInUsersLibrariesFolder(*((struct IShellItem **)this + 9)) )
   {
     DeleteMenu(a2, *((_DWORD *)this + 14) != 0, 0);
   }

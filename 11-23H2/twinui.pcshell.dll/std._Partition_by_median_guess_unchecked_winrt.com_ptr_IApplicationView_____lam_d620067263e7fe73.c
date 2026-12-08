@@ -15,8 +15,8 @@ FILETIME **__fastcall std::_Partition_by_median_guess_unchecked_winrt::com_ptr_I
   FILETIME *v6; // rbx
   FILETIME v7; // rcx
   FILETIME *v8; // rdi
-  FILETIME *v9; // rdx
-  FILETIME *v10; // rsi
+  unsigned __int64 v9; // rdx
+  unsigned __int64 v10; // rsi
   FILETIME *v11; // rsi
   FILETIME *v12; // r14
   bool v13; // zf
@@ -33,11 +33,11 @@ FILETIME **__fastcall std::_Partition_by_median_guess_unchecked_winrt::com_ptr_I
   v8 = v6 + 1;
   if ( a2 < v6 )
   {
-    v9 = v6;
+    v9 = (unsigned __int64)v6;
     do
     {
-      v10 = v6 - 1;
-      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, &v9[-1], v6) )
+      v10 = (unsigned __int64)&v6[-1];
+      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, (_QWORD *)(v9 - 8), v6) )
       {
         break;
       }
@@ -48,7 +48,7 @@ FILETIME **__fastcall std::_Partition_by_median_guess_unchecked_winrt::com_ptr_I
       --v6;
       v9 = v10;
     }
-    while ( a2 < v10 );
+    while ( (unsigned __int64)a2 < v10 );
   }
   while ( v8 < (FILETIME *)a3
        && !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v8, v6)

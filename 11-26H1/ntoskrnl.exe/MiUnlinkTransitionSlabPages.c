@@ -102,7 +102,7 @@ LABEL_13:
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v21);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v21);
             }
             while ( *(__int64 *)(v18 + 24) < 0 );
           }
@@ -113,7 +113,7 @@ LABEL_13:
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v21);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v21);
             }
             while ( *(__int64 *)(v18 + 24) < 0 );
           }

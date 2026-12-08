@@ -81,7 +81,7 @@ LABEL_10:
               v22 = 17;
               v21 = 0;
               v24 = ((PrototypePteDirect >> 18) & 0x3FFFFFF8) - 0x904C0000000LL;
-              result = MiFindActualFaultingPte(v20, PrototypePteDirect);
+              result = MiFindActualFaultingPte((__int64)v20, PrototypePteDirect);
               if ( !result )
               {
                 return v4;

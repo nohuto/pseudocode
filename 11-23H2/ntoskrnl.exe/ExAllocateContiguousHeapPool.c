@@ -154,7 +154,7 @@ unsigned __int64 __fastcall ExAllocateContiguousHeapPool(
           *(_DWORD *)(PoolTrackTable + 80LL * v22) = a6;
           *(_DWORD *)v24 = a6;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

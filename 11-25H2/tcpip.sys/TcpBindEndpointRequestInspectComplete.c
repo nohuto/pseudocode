@@ -68,7 +68,7 @@ void __fastcall TcpBindEndpointRequestInspectComplete(_QWORD *P, int a2, char a3
   volatile signed __int32 *v35; // r14
   _WORD *v36; // r15
   __int64 v37; // r13
-  char v38; // di
+  __int64 v38; // rdi
   __int64 v39; // r14
   _KPROCESS *v40; // r13
   KIRQL v41; // al

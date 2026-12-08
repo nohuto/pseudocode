@@ -17,10 +17,10 @@ __int64 __fastcall CProjectionBorderManager::_SendBoundsToCaptureControllerFromD
 {
   int DisplayRect; // ebx
   __int64 v5; // rdx
-  _DWORD v7[4]; // [rsp+20h] [rbp-28h] BYREF
+  struct tagRECT v7; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  DisplayRect = CDesktopManager::GetDisplayRect((__int64)CDesktopManager::s_pDesktopManagerInstance, a2, v7);
+  DisplayRect = CDesktopManager::GetDisplayRect((__int64)CDesktopManager::s_pDesktopManagerInstance, a2, &v7);
   if ( DisplayRect < 0 )
   {
     v5 = 1511LL;
@@ -32,7 +32,7 @@ LABEL_3:
       (const char *)(unsigned int)DisplayRect);
     return (unsigned int)DisplayRect;
   }
-  DisplayRect = CCaptureControllerProxy::SetContentSize(a3, (double)(v7[2] - v7[0]), (double)(v7[3] - v7[1]));
+  DisplayRect = CCaptureControllerProxy::SetContentSize(a3, (double)(v7.right - v7.left), (double)(v7.bottom - v7.top));
   if ( DisplayRect < 0 )
   {
     v5 = 1516LL;

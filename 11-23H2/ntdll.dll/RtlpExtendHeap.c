@@ -38,7 +38,7 @@ unsigned __int64 __fastcall RtlpExtendHeap(__int64 a1, unsigned __int64 a2)
   _BYTE *v19; // rcx
   _BYTE *v20; // rcx
   unsigned __int64 v21; // rdx
-  ULONG_PTR v22; // rax
+  unsigned __int64 v22; // rax
   unsigned __int64 v23; // rax
   ULONG_PTR v24[2]; // [rsp+40h] [rbp-10h] BYREF
   PVOID BaseAddress; // [rsp+98h] [rbp+48h] BYREF

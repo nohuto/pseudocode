@@ -44,7 +44,7 @@ __int64 __fastcall SetEfsData_Ge_Fix_EfsLibMemoryLeaks(
   unsigned int v17; // r8d
   unsigned int v18; // edi
   int **v20; // r14
-  __int64 v21; // r15
+  __int64 *v21; // r15
   __int64 v22; // rax
   __int64 v23; // rdi
   unsigned int *v24; // r8
@@ -58,10 +58,11 @@ __int64 __fastcall SetEfsData_Ge_Fix_EfsLibMemoryLeaks(
   __int64 v32; // rcx
   _WORD *v33; // rdi
   __int64 v34; // r8
+  _BOOL8 v35; // rcx
   PVOID *v36; // r14
   int v37; // eax
-  _QWORD *v38; // rax
-  char *v39; // r13
+  __int64 v38; // rax
+  __int64 v39; // r13
   unsigned int *v40; // r14
   unsigned int v41; // eax
   char *v42; // rcx
@@ -139,7 +140,7 @@ LABEL_6:
   {
     v11 = v65;
 LABEL_29:
-    v21 = (__int64)a6;
+    v21 = a6;
     goto LABEL_30;
   }
   EfsStreamInfo = EfsSameContext((int *)v14, *v20, &v63);
@@ -162,7 +163,7 @@ LABEL_29:
     }
     return 0LL;
   }
-  v21 = (__int64)a6;
+  v21 = a6;
   if ( a6 )
   {
     v22 = *a6;
@@ -180,7 +181,7 @@ LABEL_29:
         *(_DWORD *)(v22 + 76) = (*v20)[1];
         *(_DWORD *)(v22 + 80) = (*v20)[6];
         *(_QWORD *)(v22 + 32) = v22 + 40;
-        v60 = *(unsigned int ***)v21;
+        v60 = (unsigned int **)*v21;
         v24 = *v60;
         v63 = (unsigned int **)v24;
         if ( v24 )
@@ -200,12 +201,12 @@ LABEL_29:
           *v60 = 0LL;
           v23 = v61;
         }
-        **(_QWORD **)v21 = *v20;
-        *(_QWORD *)(*(_QWORD *)v21 + 8LL) = v23;
+        *(_QWORD *)*v21 = *v20;
+        *(_QWORD *)(*v21 + 8) = v23;
         v27 = a11;
         ExFreePoolWithTag(*a11, 'msfE');
-        *v27 = *(PVOID *)v21;
-        *(_QWORD *)v21 = 0LL;
+        *v27 = (PVOID)*v21;
+        *v21 = 0LL;
       }
     }
   }
@@ -339,7 +340,15 @@ LABEL_71:
     v33 = (_WORD *)v58;
     NtOfsSetLength(v29, v58, v51);
     NtOfsPutData((__int64)v29, (__int64)v33, 0LL, v51, v59);
-    if ( !v33 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*v33 - 1795) > 2u )
+    if ( !v33 || (unsigned __int8)XboxCryptoSupported() )
+    {
+      LODWORD(v35) = 1;
+    }
+    else
+    {
+      v35 = (unsigned __int16)(*v33 - 1795) > 2u;
+    }
+    if ( v35 )
     {
       NtOfsFlushAttribute(v29, (__int64)v33, 0);
     }
@@ -411,19 +420,19 @@ LABEL_120:
     {
       if ( v21 )
       {
-        v38 = *(_QWORD **)v21;
-        if ( *(_QWORD *)v21 )
+        v38 = *v21;
+        if ( *v21 )
         {
-          v39 = (char *)(v38 + 2);
-          v38[5] = v14 + 10;
-          *((_DWORD *)v38 + 12) = *(_DWORD *)v14;
-          v38[7] = v14[7];
-          v38[8] = v14[8];
-          *((_DWORD *)v38 + 18) = 512;
-          *((_DWORD *)v38 + 19) = *((_DWORD *)v14 + 1);
-          *((_DWORD *)v38 + 20) = *((_DWORD *)v14 + 6);
-          v38[4] = v38 + 5;
-          v63 = *(unsigned int ***)v21;
+          v39 = v38 + 16;
+          *(_QWORD *)(v38 + 40) = v14 + 10;
+          *(_DWORD *)(v38 + 48) = *(_DWORD *)v14;
+          *(_QWORD *)(v38 + 56) = v14[7];
+          *(_QWORD *)(v38 + 64) = v14[8];
+          *(_DWORD *)(v38 + 72) = 512;
+          *(_DWORD *)(v38 + 76) = *((_DWORD *)v14 + 1);
+          *(_DWORD *)(v38 + 80) = *((_DWORD *)v14 + 6);
+          *(_QWORD *)(v38 + 32) = v38 + 40;
+          v63 = (unsigned int **)*v21;
           v40 = *v63;
           if ( *v63 )
           {
@@ -440,11 +449,11 @@ LABEL_120:
             ExFreeToNPagedLookasideList(*((PNPAGED_LOOKASIDE_LIST *)v40 + 9), v40);
             *v63 = 0LL;
           }
-          **(_QWORD **)v21 = v14;
-          *(_QWORD *)(*(_QWORD *)v21 + 8LL) = v39;
+          *(_QWORD *)*v21 = v14;
+          *(_QWORD *)(*v21 + 8) = v39;
           *a9 = v50;
-          *a11 = *(PVOID *)v21;
-          *(_QWORD *)v21 = 0LL;
+          *a11 = (PVOID)*v21;
+          *v21 = 0LL;
           return (unsigned int)EfsStreamInfo;
         }
       }

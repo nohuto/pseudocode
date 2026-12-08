@@ -24,34 +24,35 @@
 __int64 __fastcall DxgkUnlock(__int64 a1, __int64 a2, __int64 a3)
 {
   struct _D3DKMT_UNLOCK *v3; // rdi
+  __int64 v4; // rcx
   char CurrentThreadPreviousMode; // si
   struct _KTHREAD **Current; // r14
-  struct DXGDEVICE *v6; // rdi
-  unsigned int v7; // edi
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v11; // r9
-  const char *v12; // rdx
-  unsigned __int64 *v13; // rcx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  int v16; // [rsp+50h] [rbp-118h] BYREF
-  __int64 v17; // [rsp+58h] [rbp-110h]
-  char v18; // [rsp+60h] [rbp-108h]
-  struct DXGDEVICE *v19; // [rsp+68h] [rbp-100h] BYREF
-  struct DXGDEVICE *v20; // [rsp+70h] [rbp-F8h] BYREF
+  struct DXGDEVICE *v7; // rdi
+  unsigned int v8; // edi
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v12; // r9
+  const char *v13; // rdx
+  unsigned __int64 *v14; // rcx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  int v17; // [rsp+50h] [rbp-118h] BYREF
+  __int64 v18; // [rsp+58h] [rbp-110h]
+  char v19; // [rsp+60h] [rbp-108h]
+  struct DXGDEVICE *v20; // [rsp+68h] [rbp-100h] BYREF
+  struct DXGDEVICE *v21; // [rsp+70h] [rbp-F8h] BYREF
   struct _D3DKMT_UNLOCK Destination; // [rsp+78h] [rbp-F0h] BYREF
-  __int64 v22; // [rsp+88h] [rbp-E0h] BYREF
-  int v23; // [rsp+90h] [rbp-D8h]
-  _BYTE v24[160]; // [rsp+A0h] [rbp-C8h] BYREF
+  __int64 v23; // [rsp+88h] [rbp-E0h] BYREF
+  int v24; // [rsp+90h] [rbp-D8h]
+  _BYTE v25[160]; // [rsp+A0h] [rbp-C8h] BYREF
 
   v3 = (struct _D3DKMT_UNLOCK *)a1;
-  v16 = -1;
-  v17 = 0LL;
+  v17 = -1;
+  v18 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v18 = 1;
-    v16 = 2012;
+    v19 = 1;
+    v17 = 2012;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2012);
@@ -59,14 +60,14 @@ __int64 __fastcall DxgkUnlock(__int64 a1, __int64 a2, __int64 a3)
   }
   else
   {
-    v18 = 0;
+    v19 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v16, 2012);
-  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v17, 2012);
+  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode(v4);
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
   if ( !Current )
   {
-    v7 = -1073741811;
+    v8 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 735;
     DxgkLogInternalTriageEvent(
@@ -80,15 +81,15 @@ __int64 __fastcall DxgkUnlock(__int64 a1, __int64 a2, __int64 a3)
       0LL,
       0LL);
 LABEL_16:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v16);
-    if ( v18 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v17);
+    if ( v19 )
     {
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v8, &EventProfilerExit, v9, v16);
+        McTemplateK0q_EtwWriteTransfer(v9, &EventProfilerExit, v10, v17);
       }
     }
-    return v7;
+    return v8;
   }
   Destination = 0LL;
   if ( CurrentThreadPreviousMode == 1 )
@@ -103,12 +104,12 @@ LABEL_16:
   {
     Destination = *v3;
   }
-  v20 = 0LL;
-  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v19, Destination.hDevice, Current, &v20);
-  v6 = v20;
-  if ( !v20 )
+  v21 = 0LL;
+  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v20, Destination.hDevice, Current, &v21);
+  v7 = v21;
+  if ( !v21 )
   {
-    v7 = -1073741811;
+    v8 = -1073741811;
     WdLogSingleEntry2(2LL, Destination.hDevice, -1073741811LL);
     WdLogGlobalForLineNumber = 767;
     DxgkLogInternalTriageEvent(
@@ -124,40 +125,40 @@ LABEL_16:
     goto LABEL_13;
   }
   DXGDEVICELOCKONAPPROPRIATETHREADMODEL::DXGDEVICELOCKONAPPROPRIATETHREADMODEL(
-    (DXGDEVICELOCKONAPPROPRIATETHREADMODEL *)&v22,
-    v20);
-  COREDEVICEACCESS::COREDEVICEACCESS((__int64)v24, (__int64)v6, 2, v11, 0);
-  COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v24, v12);
-  if ( *((_DWORD *)v6 + 152) != 4 )
+    (DXGDEVICELOCKONAPPROPRIATETHREADMODEL *)&v23,
+    v21);
+  COREDEVICEACCESS::COREDEVICEACCESS((__int64)v25, (__int64)v7, 2, v12, 0);
+  COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v25, v13);
+  if ( *((_DWORD *)v7 + 152) != 4 )
   {
     Destination.hDevice = 0;
-    v7 = DXGDEVICE::Unlock(v20, &Destination, CurrentThreadPreviousMode == 1);
-    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v24);
-    if ( v23 )
+    v8 = DXGDEVICE::Unlock(v21, &Destination, CurrentThreadPreviousMode == 1);
+    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v25);
+    if ( v24 )
     {
-      v13 = (unsigned __int64 *)(v22 + 144);
-      _InterlockedAdd((volatile signed __int32 *)(v22 + 160), 0xFFFFFFFF);
-      ExReleasePushLockSharedEx(v13, 0);
+      v14 = (unsigned __int64 *)(v23 + 144);
+      _InterlockedAdd((volatile signed __int32 *)(v23 + 160), 0xFFFFFFFF);
+      ExReleasePushLockSharedEx(v14, 0);
     }
     else
     {
-      ExReleaseResourceLite(*(PERESOURCE *)(v22 + 136));
+      ExReleaseResourceLite(*(PERESOURCE *)(v23 + 136));
     }
     KeLeaveCriticalRegion();
 LABEL_13:
-    if ( v19 && _InterlockedExchangeAdd64((volatile signed __int64 *)v19 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+    if ( v20 && _InterlockedExchangeAdd64((volatile signed __int64 *)v20 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
     {
-      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v19 + 2), v19);
+      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v20 + 2), v20);
     }
     goto LABEL_16;
   }
-  COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v24);
-  DXGDEVICELOCKONAPPROPRIATETHREADMODEL::~DXGDEVICELOCKONAPPROPRIATETHREADMODEL((DXGDEVICELOCKONAPPROPRIATETHREADMODEL *)&v22);
-  ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v19);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v16);
-  if ( v18 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v25);
+  DXGDEVICELOCKONAPPROPRIATETHREADMODEL::~DXGDEVICELOCKONAPPROPRIATETHREADMODEL((DXGDEVICELOCKONAPPROPRIATETHREADMODEL *)&v23);
+  ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v20);
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v17);
+  if ( v19 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v14, &EventProfilerExit, v15, v16);
+    McTemplateK0q_EtwWriteTransfer(v15, &EventProfilerExit, v16, v17);
   }
   return 0LL;
 }

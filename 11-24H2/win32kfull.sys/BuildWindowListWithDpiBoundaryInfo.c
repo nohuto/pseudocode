@@ -21,7 +21,7 @@ struct tagWLDBI *__fastcall BuildWindowListWithDpiBoundaryInfo(
         struct tagBWL *a3,
         int *a4)
 {
-  __int64 v4; // rbx
+  struct tagWLDBI *v4; // rbx
   unsigned __int8 v5; // di
   char v6; // r12
   int *v7; // r15
@@ -29,7 +29,7 @@ struct tagWLDBI *__fastcall BuildWindowListWithDpiBoundaryInfo(
   struct tagWND *v9; // r13
   __int64 *v11; // r14
   __int64 v12; // rax
-  __int64 *v13; // r15
+  _QWORD *v13; // r15
   __int64 v14; // rax
   struct tagWND *v15; // rdi
   __int64 v16; // r9
@@ -44,7 +44,7 @@ struct tagWLDBI *__fastcall BuildWindowListWithDpiBoundaryInfo(
   __int128 v26; // [rsp+20h] [rbp-58h] BYREF
   __int128 v27; // [rsp+30h] [rbp-48h]
   char v28; // [rsp+80h] [rbp+8h]
-  __int64 v29; // [rsp+90h] [rbp+18h] BYREF
+  struct tagWLDBI *v29; // [rsp+90h] [rbp+18h] BYREF
   int *v30; // [rsp+98h] [rbp+20h]
 
   v30 = a4;
@@ -83,7 +83,7 @@ struct tagWLDBI *__fastcall BuildWindowListWithDpiBoundaryInfo(
             if ( v20 )
             {
               *v13 = v20;
-              v13 = (__int64 *)v20;
+              v13 = (_QWORD *)v20;
               *(_QWORD *)v20 = 0LL;
               *(_QWORD *)(v20 + 8) = *(_QWORD *)v15;
               if ( v15 == a1 )
@@ -131,5 +131,5 @@ struct tagWLDBI *__fastcall BuildWindowListWithDpiBoundaryInfo(
   {
     *v7 = v5;
   }
-  return (struct tagWLDBI *)v4;
+  return v4;
 }

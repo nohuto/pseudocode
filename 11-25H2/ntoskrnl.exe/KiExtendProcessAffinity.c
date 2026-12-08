@@ -53,7 +53,7 @@ unsigned __int16 __fastcall KiExtendProcessAffinity(__int64 a1, unsigned __int16
         KeAddGroupAffinityEx(*(unsigned __int16 **)(a1 + 80), v6, v9);
         if ( !v8 )
         {
-          KiSetIdealNodeProcessByGroup(a1, 0LL, v6);
+          KiSetIdealNodeProcessByGroup((struct _KPROCESS *)a1, 0LL, v6);
           v5 = 1;
         }
       }

@@ -68,7 +68,9 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   {
     return 0LL;
   }
-  if ( !*(_WORD *)(v10 + 28) && !*(_WORD *)(a2 + 4) && IsEqualInputSource((_DWORD *)(v10 + 120), a4) )
+  if ( !*(_WORD *)(v10 + 28)
+    && !*(_WORD *)(a2 + 4)
+    && IsEqualInputSource((_DWORD *)(v10 + 120), (struct tagINPUT_MESSAGE_SOURCE *)a4) )
   {
     if ( (a5 & 0x10) != 0 )
     {

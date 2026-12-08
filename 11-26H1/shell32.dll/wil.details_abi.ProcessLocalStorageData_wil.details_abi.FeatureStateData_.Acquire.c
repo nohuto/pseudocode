@@ -35,7 +35,7 @@ signed int __fastcall wil::details_abi::ProcessLocalStorageData<wil::details_abi
   void *v16; // rdx
   _DWORD *v17; // rcx
   int v18; // eax
-  int v19; // ebx
+  signed int v19; // ebx
   void *v20; // rdx
   void *v21; // rdx
   wil::details *v22; // [rsp+30h] [rbp-D0h] BYREF

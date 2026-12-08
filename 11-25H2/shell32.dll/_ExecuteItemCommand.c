@@ -105,7 +105,7 @@ void __fastcall _ExecuteItemCommand(
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
   }
   v13 = punk;
-  SafeRelease<IViewSettings>(v22);
+  SafeRelease<IViewSettings>((IUnknown *)v22);
   if ( v13 )
   {
     ((void (__fastcall *)(IUnknown *, GUID *, __int64 *))v13->lpVtbl->QueryInterface)(

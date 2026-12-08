@@ -16,7 +16,7 @@ __int64 __fastcall DxgkRegisterDwmProcess(__int64 a1, __int64 a2)
 {
   __int64 v2; // rcx
   struct DXGPROCESS *Current; // rbx
-  unsigned int CurrentProcessSessionId; // eax
+  __int64 CurrentProcessSessionId; // rdx
   __int64 v5; // rcx
   DXGSESSIONMGR *v6; // rdi
   unsigned int v7; // eax
@@ -32,7 +32,7 @@ __int64 __fastcall DxgkRegisterDwmProcess(__int64 a1, __int64 a2)
   Current = DXGPROCESS::GetCurrent(a1, a2);
   if ( Current )
   {
-    CurrentProcessSessionId = PsGetCurrentProcessSessionId(v2);
+    CurrentProcessSessionId = (unsigned int)PsGetCurrentProcessSessionId(v2);
     DxgkLogCodePointPacketForSession(0x73u, CurrentProcessSessionId, 0, 1, 0, 0LL);
     *((_DWORD *)Current + 106) |= 4u;
     v6 = (DXGSESSIONMGR *)*((_QWORD *)DXGGLOBAL::GetGlobal() + 118);
@@ -47,14 +47,14 @@ __int64 __fastcall DxgkRegisterDwmProcess(__int64 a1, __int64 a2)
     }
     DXGSESSIONDATA::ReferenceCurrentProcessAsDwm(SessionDataForSpecifiedSession);
     v9 = 0;
-    v10 = 272LL;
+    v10 = 34LL;
     *(_BYTE *)(*((_QWORD *)Current + 8) + 138LL) = 1;
     while ( 1 )
     {
       DXGGLOBAL::GetGlobal();
-      if ( *(_QWORD *)((char *)&DXGGLOBAL::m_pDxgmmsExport + v10 - 272) )
+      if ( DXGGLOBAL::m_pDxgmmsExport[v10 - 34] )
       {
-        v11 = *(VIDSCH_EXPORT **)((char *)DXGGLOBAL::GetGlobal() + v10);
+        v11 = *(VIDSCH_EXPORT **)((char *)DXGGLOBAL::GetGlobal() + v10 * 8);
         v14 = DXGPROCESS::GetCurrent(v13, v12);
         result = VIDSCH_EXPORT::VidSchRegisterAsDwm(v11, v14);
         if ( (int)result < 0 )
@@ -63,7 +63,7 @@ __int64 __fastcall DxgkRegisterDwmProcess(__int64 a1, __int64 a2)
         }
       }
       ++v9;
-      v10 += 8LL;
+      ++v10;
       if ( v9 >= 2 )
       {
         return 0LL;

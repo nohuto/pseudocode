@@ -17,18 +17,18 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KiQueryEffectivePriorityThread(__int64 a1, struct _KPRCB *a2)
+__int64 __fastcall KiQueryEffectivePriorityThread(struct _KTHREAD *a1, struct _KPRCB *a2)
 {
   int v4; // ebx
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // rax
-  __int64 v7; // rcx
-  __int64 v8; // rdx
-  __int64 v9; // rax
+  _KSCHEDULING_GROUP *volatile SchedulingGroup; // rcx
+  char *v8; // rdx
+  char *v9; // rax
 
-  if ( *(char *)(a1 + 195) >= 16 || !*(_QWORD *)(a1 + 104) )
+  if ( a1->Priority >= 16 || !a1->SchedulingGroup )
   {
-    return (unsigned int)*(char *)(a1 + 195);
+    return (unsigned int)a1->Priority;
   }
   v4 = 0;
   if ( a2 )
@@ -46,33 +46,33 @@ __int64 __fastcall KiQueryEffectivePriorityThread(__int64 a1, struct _KPRCB *a2)
     }
     CurrentPrcb = KeGetCurrentPrcb();
   }
-  v7 = *(_QWORD *)(a1 + 104);
-  if ( v7 )
+  SchedulingGroup = a1->SchedulingGroup;
+  if ( SchedulingGroup )
   {
-    v8 = v7 + CurrentPrcb->ScbOffset;
+    v8 = (char *)SchedulingGroup + CurrentPrcb->ScbOffset;
     if ( a2 )
     {
-      if ( *(char *)(a1 + 195) < 16 && (*(_DWORD *)(a1 + 120) & 0x200) == 0 )
+      if ( a1->Priority < 16 && (*((_DWORD *)&a1->0 + 1) & 0x200) == 0 )
       {
-        v9 = v7 + CurrentPrcb->ScbOffset;
+        v9 = (char *)SchedulingGroup + CurrentPrcb->ScbOffset;
         do
         {
-          if ( (*(_BYTE *)(v9 + 112) & 2) != 0 )
+          if ( (v9[112] & 2) != 0 )
           {
             v4 = -1;
             goto LABEL_16;
           }
-          v9 = *(_QWORD *)(v9 + 416);
+          v9 = (char *)*((_QWORD *)v9 + 52);
         }
         while ( v9 );
         do
         {
-          v4 = *(_DWORD *)(v8 + 124);
+          v4 = *((_DWORD *)v8 + 31);
           if ( v4 )
           {
             break;
           }
-          v8 = *(_QWORD *)(v8 + 416);
+          v8 = (char *)*((_QWORD *)v8 + 52);
         }
         while ( v8 );
       }
@@ -81,12 +81,12 @@ __int64 __fastcall KiQueryEffectivePriorityThread(__int64 a1, struct _KPRCB *a2)
     {
       do
       {
-        v4 = (*(unsigned __int16 *)(v8 + 112) >> 3) & 1;
+        v4 = (*((unsigned __int16 *)v8 + 56) >> 3) & 1;
         if ( v4 )
         {
           break;
         }
-        v8 = *(_QWORD *)(v8 + 416);
+        v8 = (char *)*((_QWORD *)v8 + 52);
       }
       while ( v8 );
     }
@@ -106,6 +106,6 @@ LABEL_16:
   }
   else
   {
-    return (unsigned int)*(char *)(a1 + 195);
+    return (unsigned int)a1->Priority;
   }
 }

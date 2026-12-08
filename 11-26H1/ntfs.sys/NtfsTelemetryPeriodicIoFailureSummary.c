@@ -43,7 +43,7 @@ void __fastcall NtfsTelemetryPeriodicIoFailureSummary(__int64 a1, __int64 a2)
     if ( v16[2564] )
     {
       v5 = (KeQueryUnbiasedInterruptTime() - qword_140099410) / 0xA / 0x3E8 / 0x3E8;
-      NtfsRepairGetVolumeId(a1, a2, 1, (__int64)&UnicodeString, &v23);
+      NtfsRepairGetVolumeId(a1, a2, 1, &UnicodeString, &v23);
       if ( (Microsoft_Windows_NtfsEnableBits & 0x4000) != 0 )
       {
         v6 = &word_140066E08;

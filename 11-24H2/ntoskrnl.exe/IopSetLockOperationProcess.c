@@ -13,23 +13,23 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-__int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall IopSetLockOperationProcess(struct _FILE_OBJECT *a1, __int64 a2, char a3)
 {
   _QWORD *v3; // r13
   char v4; // r12
-  __int64 *v8; // rbx
+  __int64 *FileObjectExtension; // rbx
   _QWORD *v9; // r14
   _QWORD *v10; // rax
-  volatile signed __int32 *v11; // rbx
+  KSPIN_LOCK *p_IrpListLock; // rbx
   unsigned __int8 CurrentIrql; // bp
   __int64 v13; // rax
-  char v14; // di
+  BOOLEAN LockOperation; // di
   _QWORD *i; // rcx
   unsigned int v16; // r14d
-  __int64 v18; // r14
+  _QWORD *v18; // r14
   int v19; // ebp
   __int64 *Pool2; // rax
-  __int64 v21; // r14
+  _QWORD *v21; // r14
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   v3 = 0LL;
@@ -40,10 +40,10 @@ __int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
   }
   if ( !a3 )
   {
-    v8 = *(__int64 **)(a1 + 208);
-    if ( v8 )
+    FileObjectExtension = (__int64 *)a1->FileObjectExtension;
+    if ( FileObjectExtension )
     {
-      if ( v8 == qword_1400148D0 )
+      if ( FileObjectExtension == qword_1400148D0 )
       {
         return (unsigned int)-1073741670;
       }
@@ -52,25 +52,28 @@ __int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
     {
       v19 = 0;
       Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x60uLL, 'EFoI');
-      v8 = Pool2;
+      FileObjectExtension = Pool2;
       if ( !Pool2 )
       {
         v19 = -1073741670;
       }
-      if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 208), (signed __int64)Pool2, 0LL) )
+      if ( _InterlockedCompareExchange64(
+             (volatile signed __int64 *)&a1->FileObjectExtension,
+             (signed __int64)Pool2,
+             0LL) )
       {
         if ( Pool2 && Pool2 != qword_1400148D0 )
         {
           ExFreePoolWithTag(Pool2, 0);
         }
-        v8 = *(__int64 **)(a1 + 208);
+        FileObjectExtension = (__int64 *)a1->FileObjectExtension;
       }
       if ( v19 < 0 )
       {
         return (unsigned int)v19;
       }
     }
-    v9 = (_QWORD *)v8[2];
+    v9 = (_QWORD *)FileObjectExtension[2];
     if ( v9 )
     {
 LABEL_8:
@@ -81,13 +84,13 @@ LABEL_8:
     v9 = v10;
     if ( v10 )
     {
-      if ( _InterlockedCompareExchange64(v8 + 2, (signed __int64)v10, 0LL) )
+      if ( _InterlockedCompareExchange64(FileObjectExtension + 2, (signed __int64)v10, 0LL) )
       {
         ExFreePoolWithTag(v10, 0);
-        v21 = *(_QWORD *)(a1 + 208);
+        v21 = a1->FileObjectExtension;
         if ( v21 )
         {
-          v9 = *(_QWORD **)(v21 + 16);
+          v9 = (_QWORD *)v21[2];
         }
         else
         {
@@ -98,37 +101,37 @@ LABEL_8:
     }
     return (unsigned int)-1073741670;
   }
-  v18 = *(_QWORD *)(a1 + 208);
+  v18 = a1->FileObjectExtension;
   if ( !v18 )
   {
     return 3221225473LL;
   }
-  v9 = *(_QWORD **)(v18 + 16);
+  v9 = (_QWORD *)v18[2];
   if ( !v9 )
   {
     return 3221225473LL;
   }
 LABEL_9:
-  v11 = (volatile signed __int32 *)(a1 + 184);
+  p_IrpListLock = &a1->IrpListLock;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    if ( _interlockedbittestandset64(v11, 0LL) )
+    if ( _interlockedbittestandset64((volatile signed __int32 *)p_IrpListLock, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(a1 + 184));
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&a1->IrpListLock);
     }
   }
   else
   {
-    KiAcquireSpinLockInstrumented((volatile signed __int32 *)(a1 + 184));
+    KiAcquireSpinLockInstrumented((volatile signed __int32 *)&a1->IrpListLock);
   }
   v13 = v9[2];
-  v14 = *(_BYTE *)(a1 + 72);
+  LockOperation = a1->LockOperation;
   if ( v13 )
   {
     for ( i = (_QWORD *)v9[2]; i; i = (_QWORD *)*i )
@@ -154,13 +157,13 @@ LABEL_9:
 LABEL_19:
   v16 = 0;
 LABEL_20:
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
-    _InterlockedAnd64((volatile signed __int64 *)v11, 0LL);
+    _InterlockedAnd64((volatile signed __int64 *)p_IrpListLock, 0LL);
   }
   else
   {
-    KiReleaseSpinLockInstrumented((volatile signed __int64 *)v11, retaddr);
+    KiReleaseSpinLockInstrumented((volatile signed __int64 *)p_IrpListLock, retaddr);
   }
   if ( KiIrqlFlags )
   {
@@ -175,7 +178,7 @@ LABEL_20:
   {
     return v16;
   }
-  if ( !v14 || !v4 )
+  if ( !LockOperation || !v4 )
   {
     return 3221225473LL;
   }

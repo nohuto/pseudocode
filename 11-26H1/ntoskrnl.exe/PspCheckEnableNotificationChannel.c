@@ -51,7 +51,7 @@ __int64 __fastcall PspCheckEnableNotificationChannel(__m128i *Object)
   v3 = (_WNF_STATE_NAME *)((char *)Object[69].m128i_i64 + 4);
   if ( RtlIsZeroMemory((char *)Object[69].m128i_i64 + 4, 8uLL) )
   {
-    PspUnlockJobShared((__int64)Object, (__int64)CurrentThread, (ULONG_PTR)v17);
+    PspUnlockJobShared((__int64)Object, CurrentThread, (ULONG_PTR)v17);
     v4 = PspAllocateNotificationChannel((__int64)Object, (__int64)CurrentThread, &Buffer);
     if ( v4 >= 0 )
     {
@@ -94,7 +94,7 @@ __int64 __fastcall PspCheckEnableNotificationChannel(__m128i *Object)
   else
   {
     v4 = 0;
-    PspUnlockJobShared((__int64)Object, (__int64)CurrentThread, (ULONG_PTR)v17);
+    PspUnlockJobShared((__int64)Object, CurrentThread, (ULONG_PTR)v17);
   }
   if ( !RtlIsZeroMemory(&Buffer, 8uLL) )
   {

@@ -92,7 +92,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     tip2::tip_test<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::operator->(
       (volatile signed __int32 **)&v19,
       (__int64 *)&v20);
-    winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)v3, Src);
+    winrt::hstring::operator std::basic_string_view<unsigned short>((RTL_SRWLOCK *)v3, (HSTRING_HEADER *)Src);
     std::wstring::assign((void **)(*(_QWORD *)v10 + 272LL), Src[0], (unsigned __int64)Src[1]);
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v20);
     v11 = (__int64)(*((_QWORD *)&v17 + 1) - v17) >> 2;

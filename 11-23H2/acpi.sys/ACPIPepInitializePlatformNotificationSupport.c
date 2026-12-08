@@ -121,7 +121,7 @@ char __fastcall ACPIPepInitializePlatformNotificationSupport(char *Context)
         PoRegisterPowerSettingCallback(
           0LL,
           &GUID_PDC_IDLE_RESILIENCY_ENGAGED,
-          ACPIPepPowerSettingChangeCallback,
+          (PPOWER_SETTING_CALLBACK)ACPIPepPowerSettingChangeCallback,
           Context,
           (PVOID *)Context + 34);
       }
@@ -130,13 +130,13 @@ char __fastcall ACPIPepInitializePlatformNotificationSupport(char *Context)
         PoRegisterPowerSettingCallback(
           0LL,
           &GUID_CONSOLE_DISPLAY_STATE,
-          ACPIPepPowerSettingChangeCallback,
+          (PPOWER_SETTING_CALLBACK)ACPIPepPowerSettingChangeCallback,
           Context,
           (PVOID *)Context + 35);
         PoRegisterPowerSettingCallback(
           0LL,
           &GUID_GLOBAL_USER_PRESENCE,
-          ACPIPepPowerSettingChangeCallback,
+          (PPOWER_SETTING_CALLBACK)ACPIPepPowerSettingChangeCallback,
           Context,
           (PVOID *)Context + 36);
       }
@@ -145,7 +145,7 @@ char __fastcall ACPIPepInitializePlatformNotificationSupport(char *Context)
         PoRegisterPowerSettingCallback(
           0LL,
           &GUID_LOW_POWER_EPOCH,
-          ACPIPepPowerSettingChangeCallback,
+          (PPOWER_SETTING_CALLBACK)ACPIPepPowerSettingChangeCallback,
           Context,
           (PVOID *)Context + 37);
       }

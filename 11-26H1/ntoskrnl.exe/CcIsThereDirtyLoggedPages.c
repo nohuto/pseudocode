@@ -14,11 +14,11 @@ char __fastcall CcIsThereDirtyLoggedPages(__int64 a1, _DWORD *a2)
 {
   char v2; // di
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v6; // rdx
+  struct _KLOCK_ENTRY *v6; // rdx
   __int64 *v7; // rax
   __int64 *v8; // rbx
   unsigned __int64 *v9; // rcx
-  _QWORD *v10; // rdx
+  struct _KLOCK_ENTRY *v10; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE v13; // [rsp+38h] [rbp-20h] BYREF
 
@@ -39,7 +39,7 @@ char __fastcall CcIsThereDirtyLoggedPages(__int64 a1, _DWORD *a2)
   v13.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v13);
+    v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v13);
     if ( v6 )
     {
       KxWaitForLockOwnerShip((__int64)&v13, v6);
@@ -70,7 +70,7 @@ char __fastcall CcIsThereDirtyLoggedPages(__int64 a1, _DWORD *a2)
       LockHandle.LockQueue.Lock = v9;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v10 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
+        v10 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
         if ( v10 )
         {
           KxWaitForLockOwnerShip((__int64)&LockHandle, v10);

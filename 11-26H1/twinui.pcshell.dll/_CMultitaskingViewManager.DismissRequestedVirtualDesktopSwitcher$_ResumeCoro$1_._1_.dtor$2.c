@@ -11,5 +11,5 @@ __int64 __fastcall CMultitaskingViewManager::DismissRequestedVirtualDesktopSwitc
         __int64 a2)
 {
   *(_QWORD *)(a2 + 56) = *(_QWORD *)(a2 + 112) + 56LL;
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(__int64 **)(a2 + 56));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(RTL_SRWLOCK **)(a2 + 56));
 }

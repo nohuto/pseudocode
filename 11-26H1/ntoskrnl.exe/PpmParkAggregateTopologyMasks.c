@@ -27,8 +27,8 @@ __int64 __fastcall PpmParkAggregateTopologyMasks(
     do
     {
       v10 = 808LL * v9;
-      RtlOrAffinityEx(a3, (struct _KAFFINITY_EX *)(v10 + a1 + 280), (__int64)a3);
-      result = RtlOrAffinityEx(a4, (struct _KAFFINITY_EX *)(v10 + a1 + 544), (__int64)a4);
+      RtlOrAffinityEx(a3, (struct _KAFFINITY_EX *)(v10 + a1 + 280), a3);
+      result = RtlOrAffinityEx(a4, (struct _KAFFINITY_EX *)(v10 + a1 + 544), a4);
       ++v9;
     }
     while ( v9 < a2 );

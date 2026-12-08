@@ -23,7 +23,7 @@ char __fastcall KiIntSteerLogStatus(char a1)
   {
     v2 = &PPM_ETW_INTERRUPT_STEERING_STATE_RUNDOWN;
   }
-  LOBYTE(v3) = KiIntSteerEtwEventEnabled((__int64)v2);
+  LOBYTE(v3) = KiIntSteerEtwEventEnabled(v2);
   if ( (_BYTE)v3 )
   {
     for ( i = (__int64 *)KiIntTrackRootList; i != &KiIntTrackRootList; i = (__int64 *)*i )

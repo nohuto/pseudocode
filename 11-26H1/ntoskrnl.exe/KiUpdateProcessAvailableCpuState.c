@@ -24,17 +24,17 @@
  *     RtlWriteAcquireTickLock
  */
 
-__int64 __fastcall KiUpdateProcessAvailableCpuState(__int64 a1, char a2)
+__int64 __fastcall KiUpdateProcessAvailableCpuState(_KPROCESS *a1, char a2)
 {
-  __int64 v2; // rdi
+  _KPROCESS_AVAILABLE_CPU_STATE *AvailableCpuState; // rdi
   unsigned __int8 CurrentIrql; // si
-  struct _KAFFINITY_EX *v6; // rdx
-  _WORD *v7; // rcx
-  unsigned __int16 *v8; // rdx
+  struct _KAFFINITY_EX *Affinity; // rdx
+  struct _KAFFINITY_EX *v7; // rcx
+  _KAFFINITY_EX *v8; // rdx
   unsigned __int16 i; // cx
   __int64 result; // rax
 
-  v2 = *(_QWORD *)(a1 + 448);
+  AvailableCpuState = a1->AvailableCpuState;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -48,37 +48,36 @@ __int64 __fastcall KiUpdateProcessAvailableCpuState(__int64 a1, char a2)
   {
     KeAcquireSpinLockAtDpcLevel(&KiCpuPartitionAssignmentLock);
   }
-  RtlWriteAcquireTickLock((signed __int64 *)v2);
-  v6 = *(struct _KAFFINITY_EX **)(v2 + 24);
-  *(_QWORD *)(v2 + 8) = KiCpuSetSequence;
-  KiQueryCpuPartitionAffinityProcess(a1, v6);
-  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
-  RtlAndAffinityEx(*(unsigned __int16 **)(v2 + 24), *(unsigned __int16 **)(a1 + 80), *(_QWORD *)(v2 + 24));
-  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
+  RtlWriteAcquireTickLock((signed __int64 *)AvailableCpuState);
+  Affinity = AvailableCpuState->Affinity;
+  AvailableCpuState->CpuSetSequenceNumber = KiCpuSetSequence;
+  KiQueryCpuPartitionAffinityProcess((__int64)a1, Affinity);
+  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
+  RtlAndAffinityEx(&AvailableCpuState->Affinity->Count, &a1->Affinity->Count, AvailableCpuState->Affinity);
+  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
   if ( KeIsForceParkingEnabled() )
   {
-    v7 = *(_WORD **)(v2 + 24);
-    *(_QWORD *)(v2 + 16) = KiForceParkingSequence;
+    v7 = AvailableCpuState->Affinity;
+    AvailableCpuState->ForceParkSequenceNumber = KiForceParkingSequence;
     KiRemoveForceParkedProcessorsFromAffinity(v7);
   }
-  v8 = *(unsigned __int16 **)(v2 + 24);
-  for ( i = 0; i < *v8; ++i )
+  v8 = AvailableCpuState->Affinity;
+  for ( i = 0; i < v8->Count; ++i )
   {
-    if ( *(_QWORD *)&v8[4 * i + 4] )
+    if ( v8->Bitmap[i] )
     {
-      KiUpdateProcessGlobalIdealNode(a1, (__int64)v8);
+      KiUpdateProcessGlobalIdealNode((__int64)a1, (__int64)v8);
       break;
     }
   }
-  ++*(_QWORD *)v2;
+  ++AvailableCpuState->SequenceNumber.AsULong64;
   if ( !a2 )
   {
     KxReleaseSpinLock(&KiCpuPartitionAssignmentLock);
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v8) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

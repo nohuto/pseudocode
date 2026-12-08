@@ -23,7 +23,7 @@ void __fastcall CleanUpEUDC(__int64 a1, __int64 a2)
   __int64 v11; // rdi
   __int64 v12; // rdx
 
-  SessionState = W32GetSessionState(a1, a2);
+  SessionState = W32GetSessionState(a1);
   v5 = *(_QWORD *)(SessionState + 96) + 4864LL;
   if ( !*(_QWORD *)(*(_QWORD *)(SessionState + 96) + 20392LL) || (v6 = 1, !*(_QWORD *)(v5 + 15456)) )
   {
@@ -54,7 +54,7 @@ void __fastcall CleanUpEUDC(__int64 a1, __int64 a2)
     {
       if ( *(_DWORD *)(v11 - 124) && *(_WORD *)v11 && *(_QWORD *)(v11 + 524) )
       {
-        bUnloadEudcFont(v5 + 664LL * v10 + 10072);
+        bUnloadEudcFont((_LIST_ENTRY *)(v5 + 664LL * v10 + 10072));
       }
       ++v10;
       v11 += 664LL;

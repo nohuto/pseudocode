@@ -100,7 +100,7 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerDataModel::L
   int v47; // [rsp+38h] [rbp-D0h] BYREF
   int v48; // [rsp+3Ch] [rbp-CCh] BYREF
   __int64 v49; // [rsp+40h] [rbp-C8h] BYREF
-  bool (__fastcall *v50)(HWND, const struct _ITEMIDLIST_ABSOLUTE *, __int64); // [rsp+48h] [rbp-C0h] BYREF
+  char (__fastcall *v50)(HWND, const struct _ITEMIDLIST_ABSOLUTE *); // [rsp+48h] [rbp-C0h] BYREF
   const WCHAR *v51; // [rsp+50h] [rbp-B8h]
   __int64 v52; // [rsp+58h] [rbp-B0h]
   __int64 v53; // [rsp+60h] [rbp-A8h]

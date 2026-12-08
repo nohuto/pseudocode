@@ -12,8 +12,8 @@ _QWORD **__fastcall GreSfmDwmStartup(Gre::Base *a1)
   struct Gre::Base::SESSION_GLOBALS *v1; // rdi
   __int64 v2; // rbx
   _QWORD **result; // rax
-  _QWORD *v4; // rcx
-  _QWORD *v5; // rax
+  _QWORD **v4; // rcx
+  _QWORD **v5; // rax
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = Gre::Base::Globals(a1);
@@ -24,11 +24,11 @@ _QWORD **__fastcall GreSfmDwmStartup(Gre::Base *a1)
     GreAcquirePushLockShared(v2);
   }
   result = (_QWORD **)(*((_QWORD *)v1 + 543) + 48LL);
-  v4 = *result;
+  v4 = (_QWORD **)*result;
   while ( v4 != result )
   {
     v5 = v4;
-    v4 = (_QWORD *)*v4;
+    v4 = (_QWORD **)*v4;
     if ( !*((_DWORD *)v5 + 54) )
     {
       *((_DWORD *)v5 + 53) |= 0x10u;

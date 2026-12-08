@@ -22,20 +22,20 @@
 __int64 __fastcall MountCheckedImages(struct IShellItemArray *a1, HWND a2, volatile signed __int32 **a3)
 {
   int AggregatedImageTypes; // eax
-  int v7; // ebx
+  int Ptr; // ebx
   volatile signed __int32 **v8; // rax
   int v9; // r14d
-  HRESULT v10; // eax
+  HRESULT InstanceAsAdmin; // eax
   int v11; // ebx
   __int64 v12; // rdx
   __int64 v13; // r8
   __int64 v14; // r9
   int v15; // ecx
-  void *v17; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61084166>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61084166>::GetImpl'::`2'::impl);
-  LODWORD(v17) = 0;
+  LODWORD(v17.Ptr) = 0;
   AggregatedImageTypes = GetAggregatedImageTypes(a1, (enum DISC_IMAGE_TYPE_FLAGS *)&v17);
   if ( AggregatedImageTypes < 0 )
   {
@@ -45,11 +45,11 @@ __int64 __fastcall MountCheckedImages(struct IShellItemArray *a1, HWND a2, volat
       (__int64)"shell\\shell32\\discimagemount.cpp",
       (const char *)(unsigned int)AggregatedImageTypes);
   }
-  v7 = (int)v17;
+  Ptr = v17.Ptr;
   v8 = tip2::tip_test<tip2::details::merged_data<_tip_DiscImageMountTipTest,_tip_DiscImageMountTipTest>>::operator->(
          a3,
          (volatile signed __int32 **)&v17);
-  if ( !v7 )
+  if ( !Ptr )
   {
     *((_DWORD *)*v8 + 72) = -2147024674;
     return tip2::test_data_control<tip2::details::merged_data<_tip_DiscImageMountTipTest,_tip_DiscImageMountTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DiscImageMountTipTest,_tip_DiscImageMountTipTest>>((volatile signed __int32 **)&v17);
@@ -57,34 +57,39 @@ __int64 __fastcall MountCheckedImages(struct IShellItemArray *a1, HWND a2, volat
   *((_BYTE *)*v8 + 292) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_DiscImageMountTipTest,_tip_DiscImageMountTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DiscImageMountTipTest,_tip_DiscImageMountTipTest>>((volatile signed __int32 **)&v17);
   v9 = 0;
-  LODWORD(v17) = 0;
-  if ( ElevationRequiredForTypes(v7) )
+  LODWORD(v17.Ptr) = 0;
+  if ( ElevationRequiredForTypes(Ptr) )
   {
-    v17 = 0LL;
-    v10 = CoCreateInstanceAsAdmin(a2, &CLSID_ElevatableDiscImageMount, &GUID_3dca391f_7a6c_4240_af1c_fd209d7ec6e5, &v17);
-    v11 = v10;
-    if ( v10 < 0 )
+    v17.Ptr = 0LL;
+    InstanceAsAdmin = CoCreateInstanceAsAdmin(
+                        a2,
+                        &CLSID_ElevatableDiscImageMount,
+                        &GUID_3dca391f_7a6c_4240_af1c_fd209d7ec6e5,
+                        (void **)&v17);
+    v11 = InstanceAsAdmin;
+    if ( InstanceAsAdmin < 0 )
     {
-      if ( v10 == -2147023636 )
+      if ( InstanceAsAdmin == -2147023636 )
       {
         ShowElevationPromptSuppressedError((__int64)a2);
       }
     }
     else
     {
-      v11 = (*(__int64 (__fastcall **)(void *, struct IShellItemArray *, _QWORD, _QWORD, HWND))(*(_QWORD *)v17 + 24LL))(
-              v17,
+      v11 = (*(__int64 (__fastcall **)(ULONGLONG, struct IShellItemArray *, _QWORD, _QWORD, HWND))(*(_QWORD *)v17.Ptr
+                                                                                                 + 24LL))(
+              v17.Ptr,
               a1,
               0LL,
               0LL,
               a2);
     }
-    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&v17);
+    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v17);
   }
   else
   {
     v11 = MountDiscImages((struct IShellItem *)a1, 0, 0LL, a2, (int *)&v17);
-    v9 = (int)v17;
+    v9 = v17.Ptr;
   }
   if ( v11 && v11 != -2147023673 )
   {
@@ -93,7 +98,7 @@ __int64 __fastcall MountCheckedImages(struct IShellItemArray *a1, HWND a2, volat
       v15 = v11;
       goto LABEL_18;
     }
-    LODWORD(v17) = 0;
+    LODWORD(v17.Ptr) = 0;
     if ( (int)MaybeShowActivationErrorPopupIfCritical(0x800711CE, v12, v13, v14, &v17) < 0 )
     {
       v15 = -2147020338;

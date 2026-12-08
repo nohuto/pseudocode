@@ -30,9 +30,9 @@ __int64 __fastcall CImmersiveWindowManager::OnOverrideImmunityChanged(
     if ( a4 == 1 )
     {
       v8 = 2;
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_07b3670f9f4439827ac38cdc0ee4b4bb_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_07b3670f9f4439827ac38cdc0ee4b4bb_Traceguids);
       }
     }
     else
@@ -46,9 +46,9 @@ __int64 __fastcall CImmersiveWindowManager::OnOverrideImmunityChanged(
               (struct IUnknown *)v11,
               0LL) != 0)
          + 1;
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_L(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, &WPP_07b3670f9f4439827ac38cdc0ee4b4bb_Traceguids, v8);
+        WPP_SF_L(WPP_GLOBAL_Control->Logger, 0xBu, &WPP_07b3670f9f4439827ac38cdc0ee4b4bb_Traceguids, v8);
       }
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v11);
     }

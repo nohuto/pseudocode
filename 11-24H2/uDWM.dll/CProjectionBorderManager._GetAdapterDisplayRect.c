@@ -17,7 +17,7 @@ __int64 __fastcall CProjectionBorderManager::_GetAdapterDisplayRect(
 {
   DISPLAYCONFIG_MODE_INFO *v6; // rbx
   DISPLAYCONFIG_PATH_INFO *v7; // rbp
-  LONG DisplayConfigBufferSizes; // eax
+  signed __int32 DisplayConfigBufferSizes; // eax
   unsigned int v10; // esi
   unsigned __int128 v11; // rax
   unsigned __int128 v12; // rax

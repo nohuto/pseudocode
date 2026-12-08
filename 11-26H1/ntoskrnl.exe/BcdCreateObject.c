@@ -28,12 +28,7 @@ NTSTATUS BcdCreateObject(
   v9 = BiAcquireBcdSyncMutant((unsigned __int8)BcdStoreHandle & 1);
   if ( v9 >= 0 )
   {
-    Object = BiCreateObject(
-               (unsigned __int64)BcdStoreHandle,
-               (__int64)Identifier,
-               (unsigned int *)Description,
-               0LL,
-               BcdObjectHandle);
+    Object = BiCreateObject((unsigned __int64)BcdStoreHandle, (__int64)Identifier, Description, 0LL, BcdObjectHandle);
     if ( Object >= 0 )
     {
       if ( BiIsLinkedToFirmwareVariable((unsigned __int64)*BcdObjectHandle, 0LL) )

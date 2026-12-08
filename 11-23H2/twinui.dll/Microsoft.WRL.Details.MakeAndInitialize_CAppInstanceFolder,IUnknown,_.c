@@ -19,8 +19,8 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppInstanceFolder
   CAppInstanceFolder *v2; // rax
   volatile int *v4; // rax
   BOOL IsEqualGUID; // eax
-  _DWORD *v6; // rdx
-  __int64 v7; // rbx
+  struct _GUID *v6; // rdx
+  CAppInstanceFolder *v7; // rbx
   volatile int *v8; // rdx
   int CanCastTo; // esi
   CAppInstanceFolder *v10; // [rsp+30h] [rbp+8h] BYREF
@@ -37,11 +37,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppInstanceFolder
     IsEqualGUID = InlineIsEqualGUID(
                     &GUID_00000000_0000_0000_c000_000000000046,
                     &GUID_00000000_0000_0000_c000_000000000046);
-    v7 = (__int64)v10;
+    v7 = v10;
     if ( IsEqualGUID )
     {
       *a1 = v10;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
+      (*(void (__fastcall **)(CAppInstanceFolder *))(*(_QWORD *)v7 + 8LL))(v7);
       CanCastTo = 0;
     }
     else
@@ -58,7 +58,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppInstanceFolder
     if ( v7 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ShellExperienceHelpers::Internal::IProxyModalWindow,Microsoft::WRL::FtmBase>::Release(
-        v7,
+        (__int64)v7,
         v8);
     }
     return (unsigned int)CanCastTo;

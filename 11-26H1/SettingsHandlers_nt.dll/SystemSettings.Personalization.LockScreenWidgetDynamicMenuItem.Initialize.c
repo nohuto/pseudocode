@@ -31,7 +31,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   _QWORD *v10; // rdi
   __int64 *v11; // rax
   struct winrt::impl::shared_hstring_header *v13[2]; // [rsp+20h] [rbp-98h] BYREF
-  volatile signed __int32 *v14; // [rsp+30h] [rbp-88h] BYREF
+  struct IUnknown v14; // [rsp+30h] [rbp-88h] BYREF
   __int64 v15; // [rsp+38h] [rbp-80h]
   const void *v16; // [rsp+40h] [rbp-78h] BYREF
   unsigned __int64 v17; // [rsp+48h] [rbp-70h]
@@ -40,12 +40,12 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   _QWORD v20[4]; // [rsp+78h] [rbp-40h] BYREF
 
   v6 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)a2, v19);
-  v14 = (volatile signed __int32 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v6);
+  v14.lpVtbl = (IUnknownVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v6);
   v15 = *(_QWORD *)(v7 + 16);
   winrt::hstring::operator=((volatile signed __int32 **)this + 31, (__int64)&v14);
   std::wstring::_Tidy_deallocate((__int64)v19);
   v8 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)a2, v19);
-  v14 = (volatile signed __int32 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v8);
+  v14.lpVtbl = (IUnknownVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v8);
   v15 = *(_QWORD *)(v9 + 16);
   winrt::hstring::operator=((volatile signed __int32 **)this + 32, (__int64)&v14);
   std::wstring::_Tidy_deallocate((__int64)v19);
@@ -65,8 +65,8 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   std::wstring::assign((__int64)this + 216, v16, v17);
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v13);
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v18);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v14);
   std::wstring::_Tidy_deallocate((__int64)v20);
-  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 33, (__int64 *)a3);
+  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 33, a3);
   return 0LL;
 }

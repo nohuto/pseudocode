@@ -12,29 +12,31 @@ __int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_39a60e8a22b
         __int64 a1,
         __int64 a2,
         unsigned int a3,
-        __int64 a4)
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
 {
-  volatile signed __int32 **v5; // rax
-  __int64 v6; // rbx
-  volatile signed __int32 *v7; // rcx
-  unsigned int v8; // edi
-  volatile signed __int32 *v10; // [rsp+30h] [rbp-18h] BYREF
+  volatile signed __int32 **v7; // rax
+  __int64 v8; // rbx
+  volatile signed __int32 *v9; // rcx
+  unsigned int v10; // edi
+  volatile signed __int32 *v12; // [rsp+30h] [rbp-18h] BYREF
 
-  v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_39a60e8a22b56ed731ea7c8e21e681de_____lambda_39a60e8a22b56ed731ea7c8e21e681de___(
-         &v10,
+  v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_39a60e8a22b56ed731ea7c8e21e681de_____lambda_39a60e8a22b56ed731ea7c8e21e681de___(
+         &v12,
          a4);
-  v6 = (__int64)*v5;
-  *v5 = 0LL;
-  v7 = v10;
-  if ( v10 )
+  v8 = (__int64)*v7;
+  *v7 = 0LL;
+  v9 = v12;
+  if ( v12 )
   {
-    v10 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v7);
+    v12 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v9);
   }
-  v8 = SHTaskPoolQueueTask(3LL, 2LL, a3, 0LL, v6, 0LL);
-  if ( v6 )
+  v10 = SHTaskPoolQueueTask(3LL, 2LL, a3, 0LL, v8, 0LL);
+  if ( v8 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
   }
-  return v8;
+  return v10;
 }

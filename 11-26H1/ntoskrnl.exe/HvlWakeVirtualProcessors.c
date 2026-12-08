@@ -42,12 +42,12 @@ __int64 __fastcall HvlWakeVirtualProcessors(__int64 a1)
     v4 = HvlpAcquireHypercallPage((PHYSICAL_ADDRESS *)&v11, 1, (__int64)&v12, 88LL);
     v5 = (v11.m256i_i8[0] & 2) != 0;
     *v4 = -1LL;
-    v6 = HvlpAffinityToHvProcessorSet(a1, v4 + 1, v5 ? 64 : 4072);
+    v6 = HvlpAffinityToHvProcessorSet((struct _KAFFINITY_EX *)a1, v4 + 1, v5 ? 64 : 4072);
     if ( v6 == -1 )
     {
       HvlpReleaseHypercallPage((unsigned int *)&v11, v7);
       v8 = HvlpAcquireHypercallPage((PHYSICAL_ADDRESS *)&v11, 1, 0LL, 0LL);
-      v6 = HvlpAffinityToHvProcessorSet(a1, v8 + 1, 0xFE8u);
+      v6 = HvlpAffinityToHvProcessorSet((struct _KAFFINITY_EX *)a1, v8 + 1, 0xFE8u);
     }
     v3 = HvcallInitiateHypercall(((v6 << 14) + 114688) & 0x3FE0000 | 0x114u, v11.m256i_i64[3], 0LL);
     HvlpReleaseHypercallPage((unsigned int *)&v11, v9);
@@ -55,7 +55,7 @@ __int64 __fastcall HvlWakeVirtualProcessors(__int64 a1)
   else
   {
     v12 = -1LL;
-    v2 = HvlpAffinityToHvProcessorSet(a1, v13, 0x58u);
+    v2 = HvlpAffinityToHvProcessorSet((struct _KAFFINITY_EX *)a1, v13, 0x58u);
     v3 = HvcallFastExtended(((v2 << 14) + 114688) & 0x3FE0000 | 0x10114LL, &v12, v2 + 24, 0LL, 0);
   }
   return HvlpHvToNtStatus(v3);

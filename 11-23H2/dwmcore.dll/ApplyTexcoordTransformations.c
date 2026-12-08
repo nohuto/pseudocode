@@ -17,7 +17,7 @@ __int64 __fastcall ApplyTexcoordTransformations(_QWORD *a1, __int64 a2, unsigned
   signed __int32 v11; // eax
   __int64 v12; // rcx
   unsigned __int32 v13; // ebx
-  __int64 v15; // r15
+  void *v15; // r15
   signed __int32 v16; // eax
   __int64 v17; // rcx
   signed __int32 v18; // eax
@@ -47,7 +47,7 @@ __int64 __fastcall ApplyTexcoordTransformations(_QWORD *a1, __int64 a2, unsigned
   }
   else
   {
-    v15 = (__int64)a5;
+    v15 = a5;
     v16 = ApplyTexcoordExtendMode((__int64)a1, a4, a3, v9, v10, (__int64)a5, &v23);
     v13 = v16;
     if ( v16 < 0 )
@@ -56,7 +56,7 @@ __int64 __fastcall ApplyTexcoordTransformations(_QWORD *a1, __int64 a2, unsigned
     }
     else
     {
-      v18 = ApplyTexcoordExtendMode((__int64)a1, a4, v8, v7[17], v7[20], v15, &v24);
+      v18 = ApplyTexcoordExtendMode((__int64)a1, a4, v8, v7[17], v7[20], (__int64)v15, &v24);
       v13 = v18;
       if ( v18 < 0 )
       {
@@ -70,7 +70,7 @@ __int64 __fastcall ApplyTexcoordTransformations(_QWORD *a1, __int64 a2, unsigned
                      a1,
                      a4,
                      (__int64)word_18033C470,
-                     v15,
+                     (__int64)v15,
                      (__int64)"BorderEffectCombine",
                      &v22);
         v13 = appended;

@@ -8,25 +8,25 @@
  *     <none>
  */
 
-_BOOL8 __fastcall KiShouldSearchSharedReadyQueue(__int64 a1, __int64 a2)
+_BOOL8 __fastcall KiShouldSearchSharedReadyQueue(struct _KPRCB *a1, _KSHARED_READY_QUEUE *a2)
 {
-  char v2; // al
-  __int64 v4; // r8
-  __int64 v5; // rax
+  unsigned __int8 IdleState; // al
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r8
+  unsigned __int64 NonParkedSet; // rax
 
-  v2 = *(_BYTE *)(a1 + 35);
-  if ( (v2 & 0x10) == 0 )
+  IdleState = a1->IdleState;
+  if ( (IdleState & 0x10) == 0 )
   {
     return 1LL;
   }
-  v4 = *(_QWORD *)(a1 + 192);
-  if ( KiForceParkingConfiguration && (v2 & 0x20) != 0 )
+  SchedulerSubNode = a1->SchedulerSubNode;
+  if ( KiForceParkingConfiguration && (IdleState & 0x20) != 0 )
   {
-    v5 = ~*(_QWORD *)(v4 + 104);
+    NonParkedSet = ~SchedulerSubNode->ForceParkRequestSet;
   }
   else
   {
-    v5 = *(_QWORD *)(v4 + 80);
+    NonParkedSet = SchedulerSubNode->NonParkedSet;
   }
-  return (v5 & *(_QWORD *)(a2 + 712)) == 0;
+  return (NonParkedSet & a2->Affinity) == 0;
 }

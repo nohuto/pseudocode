@@ -34,7 +34,7 @@ __int64 __fastcall NtfsIoCallSelf(__int64 a1, _FILE_OBJECT *a2, __int64 a3, UCHA
     CurrentStackLocation[-1].FileObject = a2;
     CurrentStackLocation[-1].DeviceObject = DeviceObject;
     v11 = v9->Tail.Overlay.CurrentStackLocation;
-    v11[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsDsmMapOrAllocationCompletionRoutine;
+    v11[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsDsmMapOrAllocationCompletionRoutine;
     v11[-1].Context = &Object;
     v11[-1].Control = -32;
     --v9->CurrentLocation;

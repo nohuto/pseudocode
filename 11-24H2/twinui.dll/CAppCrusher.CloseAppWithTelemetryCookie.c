@@ -84,7 +84,7 @@ __int64 __fastcall CAppCrusher::CloseAppWithTelemetryCookie(
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v26);
     v28 = 0;
     si128 = _mm_load_si128((const __m128i *)&_xmm);
-    Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(&v26, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(&v26, a2);
     si128.m128i_i64[0] = __PAIR64__(v6, v21);
     v28 = v20[0];
     si128.m128i_i64[1] = __PAIR64__(v13, a5);

@@ -24,7 +24,7 @@ void __fastcall ExpInsertLowLevelTableIntoFreeList(
   __m128i v11; // xmm1
   __int64 *v12; // rax
   __int64 *v13; // rsi
-  unsigned __int64 v14; // rcx
+  _QWORD *v14; // rcx
   __m128i v15; // [rsp+20h] [rbp-18h]
 
   v5 = _mm_unpacklo_epi64((__m128i)(unsigned __int64)a2, (__m128i)(unsigned __int64)a2);
@@ -66,14 +66,14 @@ void __fastcall ExpInsertLowLevelTableIntoFreeList(
     {
       *((_BYTE *)v13 + 10) = 1;
     }
-    v14 = (unsigned __int64)(a2 + 2);
+    v14 = a2 + 2;
     if ( a3[1] )
     {
       *(_QWORD *)(a3[2] + 8) = v14;
     }
     else
     {
-      a3[1] = v14;
+      a3[1] = (unsigned __int64)v14;
     }
     a3[2] = (unsigned __int64)(a2 + 510);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)a3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )

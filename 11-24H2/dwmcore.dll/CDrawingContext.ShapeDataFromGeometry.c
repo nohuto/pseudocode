@@ -23,7 +23,7 @@ __int64 __fastcall CDrawingContext::ShapeDataFromGeometry(
         struct CShapePtr *a3)
 {
   bool v3; // zf
-  CPolygonShape *(__fastcall ***v7)(CPolygonShape *, char); // rbx
+  CRectanglesShape *v7; // rbx
   CPolygonShape *(__fastcall *v8)(CPolygonShape *, char); // rax
   int ShapeData; // eax
   unsigned int v10; // ebx
@@ -38,7 +38,7 @@ __int64 __fastcall CDrawingContext::ShapeDataFromGeometry(
   CRectanglesShape *v19; // rdi
   CPolygonShape *(__fastcall *v20)(CPolygonShape *, char); // rax
   char v22; // r15
-  CPolygonShape *(__fastcall ***v23)(CPolygonShape *, char); // rsi
+  CRectanglesShape *v23; // rsi
   CPolygonShape *(__fastcall *v24)(CPolygonShape *, char); // rax
   CRoundedRectangleShape *v25; // rcx
   CPolygonShape *v26; // rcx
@@ -52,10 +52,10 @@ __int64 __fastcall CDrawingContext::ShapeDataFromGeometry(
   v30 = 0LL;
   if ( !v3 )
   {
-    v7 = *(CPolygonShape *(__fastcall ****)(CPolygonShape *, char))a3;
+    v7 = *(CRectanglesShape **)a3;
     if ( *(_QWORD *)a3 )
     {
-      v8 = **v7;
+      v8 = **(CPolygonShape *(__fastcall ***)(CPolygonShape *, char))v7;
       if ( v8 == CRectanglesShape::`scalar deleting destructor' )
       {
         CRectanglesShape::~CRectanglesShape(*(CRectanglesShape **)a3);
@@ -124,7 +124,7 @@ __int64 __fastcall CDrawingContext::ShapeDataFromGeometry(
     v10 = 0;
     goto LABEL_25;
   }
-  if ( (char *)v13 == (char *)CRegionShape::GetTightBounds )
+  if ( v13 == CRegionShape::GetTightBounds )
   {
     v31 = 0LL;
     if ( FastRegion::CRegion::GetBoundingRect((LONG **)v28 + 2, &v31) )
@@ -159,10 +159,10 @@ LABEL_25:
       v22 = v29;
       if ( *((_BYTE *)a3 + 8) )
       {
-        v23 = *(CPolygonShape *(__fastcall ****)(CPolygonShape *, char))a3;
+        v23 = *(CRectanglesShape **)a3;
         if ( *(_QWORD *)a3 )
         {
-          v24 = **v23;
+          v24 = **(CPolygonShape *(__fastcall ***)(CPolygonShape *, char))v23;
           if ( v24 == CRectanglesShape::`scalar deleting destructor' )
           {
             CRectanglesShape::~CRectanglesShape(*(CRectanglesShape **)a3);

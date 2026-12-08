@@ -28,7 +28,7 @@ __int64 __fastcall PspImplicitAssignProcessToJob(PESILO Silo, unsigned __int64 a
   __int64 v15; // rcx
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobChain((__int64)Silo, (__int64)CurrentThread, 0);
+  PspLockJobChain(Silo, CurrentThread, 0);
   if ( (a3 & 0x400) != 0 )
   {
     EffectiveServerSilo = PsGetEffectiveServerSilo(Silo);
@@ -78,10 +78,10 @@ LABEL_5:
   {
     v11 = 0;
 LABEL_18:
-    PspUnlockJobChain((__int64)Silo, (__int64)CurrentThread, 0);
+    PspUnlockJobChain(Silo, CurrentThread, 0);
     return (unsigned int)v11;
   }
-  if ( !PspValidateJobAssignmentMemoryPartition((__int64)EffectiveServerSilo, 0LL, a2, 1) )
+  if ( !PspValidateJobAssignmentMemoryPartition(EffectiveServerSilo, 0LL, a2, 1) )
   {
     v11 = -1073741637;
     goto LABEL_18;
@@ -96,8 +96,8 @@ LABEL_18:
   {
     goto LABEL_18;
   }
-  PspIncrementJobChainProcessCounts((__int64)EffectiveServerSilo, 0LL, a2, a3);
-  PspApplyJobChainLimitsToProcess((__int64)EffectiveServerSilo, 0LL, a2);
+  PspIncrementJobChainProcessCounts(EffectiveServerSilo, 0LL, a2, a3);
+  PspApplyJobChainLimitsToProcess(EffectiveServerSilo, 0LL, a2);
   if ( (EffectiveServerSilo->JobFlags & 0x1000) != 0 )
   {
     v14 = (volatile signed __int32 *)(a2 + 2472);
@@ -110,7 +110,7 @@ LABEL_18:
     while ( v15 );
     _interlockedbittestandset((volatile signed __int32 *)(a2 + 2508), 0x1Fu);
   }
-  PspUnlockJobChain((__int64)Silo, (__int64)CurrentThread, 0);
+  PspUnlockJobChain(Silo, CurrentThread, 0);
   v12 = PspApplyWorkingSetLimitsToProcess(a2);
   if ( v12 >= 0 && !(unsigned int)MmAssignProcessToJob(a2, 0LL, 0) )
   {

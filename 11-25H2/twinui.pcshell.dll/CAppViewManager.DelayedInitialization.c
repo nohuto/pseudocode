@@ -15,19 +15,19 @@
 __int64 __fastcall CAppViewManager::DelayedInitialization(CAppViewManager *this)
 {
   __int64 *v2; // rax
-  __int64 v3; // rbx
-  int (__fastcall *v4)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  int (__fastcall *v4)(IUnknownVtbl *, __int64 *); // rdi
   unsigned int i; // esi
   __int64 v6; // rcx
   HRESULT v7; // eax
   unsigned __int32 v8; // ebx
   void *v9; // rcx
-  __int64 v10; // rcx
+  IUnknownVtbl *v10; // rcx
   void *v12; // rbx
   __int64 (__fastcall *v13)(void *, char *); // rsi
   int v14; // eax
   void *v15; // rcx
-  __int64 v16; // rcx
+  IUnknownVtbl *v16; // rcx
   __int64 v17; // rbx
   int (__fastcall *v18)(__int64, _QWORD, GUID *, __int64 *); // rdi
   __int64 *v19; // rax
@@ -39,9 +39,9 @@ __int64 __fastcall CAppViewManager::DelayedInitialization(CAppViewManager *this)
   unsigned int v25; // [rsp+90h] [rbp+38h] BYREF
   int v26; // [rsp+98h] [rbp+40h] BYREF
   void *ppvOut; // [rsp+A0h] [rbp+48h] BYREF
-  __int64 v28; // [rsp+A8h] [rbp+50h] BYREF
+  struct IUnknown v28; // [rsp+A8h] [rbp+50h] BYREF
 
-  v28 = 0LL;
+  v28.lpVtbl = 0LL;
   v2 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v28);
   if ( IUnknown_QueryService(
          *((IUnknown **)this + 11),
@@ -50,10 +50,10 @@ __int64 __fastcall CAppViewManager::DelayedInitialization(CAppViewManager *this)
          (void **)v2) >= 0 )
   {
     v21 = 0LL;
-    v3 = v28;
-    v4 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v28 + 24LL);
+    lpVtbl = v28.lpVtbl;
+    v4 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v28.lpVtbl->QueryInterface + 3);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
-    if ( v4(v3, &v21) >= 0 )
+    if ( v4(lpVtbl, &v21) >= 0 )
     {
       v25 = 0;
       if ( (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v21 + 24LL))(v21, &v25) >= 0 )
@@ -63,7 +63,7 @@ __int64 __fastcall CAppViewManager::DelayedInitialization(CAppViewManager *this)
           v23[0] = 0LL;
           v17 = v21;
           v18 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v21 + 32LL);
-          v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v23);
+          v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v23);
           if ( v18(v17, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v19) >= 0 )
           {
             v26 = 0;
@@ -117,11 +117,11 @@ __int64 __fastcall CAppViewManager::DelayedInitialization(CAppViewManager *this)
       ppvOut = 0LL;
       (*(void (__fastcall **)(void *))(*(_QWORD *)v9 + 16LL))(v9);
     }
-    v10 = v28;
-    if ( v28 )
+    v10 = v28.lpVtbl;
+    if ( v28.lpVtbl )
     {
-      v28 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+      v28.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v10->QueryInterface + 2))(v10);
     }
     return v8;
   }
@@ -143,15 +143,15 @@ __int64 __fastcall CAppViewManager::DelayedInitialization(CAppViewManager *this)
       ppvOut = 0LL;
       (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
     }
-    v16 = v28;
-    if ( v28 )
+    v16 = v28.lpVtbl;
+    if ( v28.lpVtbl )
     {
-      v28 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+      v28.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v16->QueryInterface + 2))(v16);
     }
     return v8;
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
   return 0LL;
 }

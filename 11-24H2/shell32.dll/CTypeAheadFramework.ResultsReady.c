@@ -46,7 +46,7 @@ __int64 __fastcall CTypeAheadFramework::ResultsReady(
     *((_DWORD *)this + 103) = 1;
     v10 = (char *)this + 376;
 LABEL_10:
-    v8 = CTypeAheadFramework::_StoreProviderResults(v7, (__int64)a5, v10, (__int64)a4);
+    v8 = CTypeAheadFramework::_StoreProviderResults(v7, (__int64)a5, v10, a4);
     if ( v8 >= 0 )
     {
       return (unsigned int)CTypeAheadFramework::_ProcessNewResults((CTypeAheadFramework *)((char *)this - 8));

@@ -20,7 +20,7 @@
  *     MmMapLockedPagesSpecifyCache
  */
 
-unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
+unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, struct _MDL *a2)
 {
   __int64 v2; // r13
   unsigned __int64 result; // rax
@@ -32,11 +32,11 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
   unsigned __int64 v9; // rsi
   unsigned __int64 v10; // r12
   unsigned __int64 PageForHeader; // r13
-  PVOID v12; // rbx
+  PVOID MappedSystemVa; // rbx
   unsigned __int64 v13; // r15
   __int64 v14; // rbx
   unsigned int v15; // esi
-  unsigned __int64 v16; // [rsp+30h] [rbp-78h]
+  unsigned __int64 ByteCount; // [rsp+30h] [rbp-78h]
   ULONG *v17; // [rsp+38h] [rbp-70h]
   unsigned __int64 v18; // [rsp+40h] [rbp-68h]
   unsigned __int64 v19; // [rsp+48h] [rbp-60h]
@@ -46,7 +46,7 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
 
   v2 = a1;
   v17 = (ULONG *)*((_QWORD *)qword_140E30108 + (*(_WORD *)(a1 + 60) & 0x3FF));
-  v16 = *(unsigned int *)(a2 + 40);
+  ByteCount = a2->ByteCount;
   result = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
   v4 = result;
   if ( (unsigned int)result > 5 )
@@ -91,7 +91,7 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
             v6 = result;
           }
           v10 = v9 + 4096;
-          if ( v9 + 4096 > v16 )
+          if ( v9 + 4096 > ByteCount )
           {
             break;
           }
@@ -100,16 +100,16 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
             PageForHeader = MiGetPageForHeader(v17, (*(_DWORD *)(v2 + 56) >> 20) & 0x7F, 1);
             if ( PageForHeader != -1LL )
             {
-              if ( (*(_BYTE *)(a2 + 10) & 5) != 0 )
+              if ( (a2->MdlFlags & 5) != 0 )
               {
-                v12 = *(PVOID *)(a2 + 24);
+                MappedSystemVa = a2->MappedSystemVa;
               }
               else
               {
-                v12 = MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0xC0000020);
+                MappedSystemVa = MmMapLockedPagesSpecifyCache(a2, 0, MmCached, 0LL, 0, 0xC0000020);
               }
-              v13 = MiMapPageInHyperSpaceWorker(PageForHeader, 0LL, 0x80000000LL);
-              KeCopyPage(v13, (__int64)v12 + v9);
+              v13 = MiMapPageInHyperSpaceWorker(PageForHeader, 0LL, 0x80000000);
+              KeCopyPage(v13, (__int64)MappedSystemVa + v9);
               if ( v10 > v18 )
               {
                 memset_0((void *)(v13 - (unsigned int)(v9 - v18 + 4096) + 4096), 0, (unsigned int)(v9 - v18 + 4096));

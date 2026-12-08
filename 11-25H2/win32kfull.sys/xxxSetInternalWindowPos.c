@@ -14,6 +14,7 @@
  *     xxxSetWindowPos
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall xxxSetInternalWindowPos(struct tagWND *a1, unsigned __int8 a2, struct tagRECT *a3, _QWORD *a4)
 {
   __int64 result; // rax

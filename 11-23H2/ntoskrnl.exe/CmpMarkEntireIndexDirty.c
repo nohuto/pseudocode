@@ -20,10 +20,10 @@ __int64 __fastcall CmpMarkEntireIndexDirty(ULONG_PTR BugCheckParameter3, ULONG_P
 {
   unsigned int v3; // r14d
   unsigned __int64 CellFlat; // rax
-  volatile signed __int64 *v5; // rdi
+  _EX_RUNDOWN_REF *v5; // rdi
   _WORD *v6; // rsi
-  __int64 v7; // rax
-  __int64 v8; // rbp
+  __int64 *v7; // rax
+  __int64 *v8; // rbp
   unsigned int i; // ebp
   __int64 v11; // [rsp+40h] [rbp+8h] BYREF
 
@@ -38,17 +38,17 @@ __int64 __fastcall CmpMarkEntireIndexDirty(ULONG_PTR BugCheckParameter3, ULONG_P
   {
     CellFlat = HvpGetCellPaged(BugCheckParameter3, v3, (__int64)&v11);
   }
-  v5 = (volatile signed __int64 *)(BugCheckParameter3 + 80);
+  v5 = (_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80);
   v6 = (_WORD *)CellFlat;
-  v7 = KeAbPreAcquire(BugCheckParameter3 + 80, 0LL, 0LL);
+  v7 = (__int64 *)KeAbPreAcquire(BugCheckParameter3 + 80, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter3 + 80), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v5, v7, v5);
+    ExfAcquirePushLockExclusiveEx(&v5->Count, v7, (__int64)v5);
   }
   if ( v8 )
   {
-    *(_BYTE *)(v8 + 18) = 1;
+    *((_BYTE *)v8 + 18) = 1;
   }
   if ( (int)HvpMarkCellDirty(BugCheckParameter3, v3, 1, 0) >= 0 && *v6 == 26994 )
   {
@@ -60,7 +60,7 @@ __int64 __fastcall CmpMarkEntireIndexDirty(ULONG_PTR BugCheckParameter3, ULONG_P
       }
     }
   }
-  if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v5);
   }

@@ -61,7 +61,7 @@ __int64 __fastcall CDUIViewFrame::CreateFrameWindow(
                 &GUID_42f85136_db7e_439c_85f1_e4075d135fc8,
                 ppvOut);
     Window = DUI_ShellStyleSheet_InitThread(Service >= 0, *((_QWORD *)this + 10));
-    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)ppvOut);
+    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)ppvOut);
     if ( Window < 0 )
     {
 LABEL_7:

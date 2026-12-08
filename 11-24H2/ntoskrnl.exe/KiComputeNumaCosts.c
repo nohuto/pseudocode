@@ -179,7 +179,7 @@ LABEL_41:
       v8 = v4;
 LABEL_24:
       NodePrimarySubNode = KeGetNodePrimarySubNode(v5);
-      KiQuerySubNodeActiveAffinity(NodePrimarySubNode, (__int64)&Affinity_8, 0LL);
+      KiQuerySubNodeActiveAffinity(NodePrimarySubNode, &Affinity_8, 0LL);
       Affinity_8.Mask &= Affinity_8.Mask ^ (Affinity_8.Mask - 1);
       if ( v3 )
       {
@@ -348,7 +348,7 @@ LABEL_44:
         }
         v47 = (unsigned __int16)KeNumberNodes;
         v62[2 * v39] = 0LL;
-        qsort(Base, v47, 0x10uLL, MiNodeCostSort);
+        qsort(Base, v47, 0x10uLL, (int (__cdecl *)(const void *, const void *))MiNodeCostSort);
         v48 = KeNumberNodes;
         v49 = 0;
         for ( k = (unsigned __int16)KeNumberNodes;

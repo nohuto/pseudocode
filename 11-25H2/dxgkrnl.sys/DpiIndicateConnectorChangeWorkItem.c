@@ -56,7 +56,7 @@ void __fastcall DpiIndicateConnectorChangeWorkItem(_QWORD *IoObject, PVOID Conte
     }
     KeEnterCriticalRegion();
     ExAcquireResourceExclusiveLite((PERESOURCE)(v3 + 3440), 1u);
-    DxgkQueryConnectionChanges((__int64)IoObject, 0, 0, 0, 1u, 0);
+    DxgkQueryConnectionChanges((struct _DEVICE_OBJECT *)IoObject, 0, 0, 0, 1u, 0);
     ExReleaseResourceLite((PERESOURCE)(v3 + 3440));
     KeLeaveCriticalRegion();
     if ( *(_BYTE *)(v3 + 484) )

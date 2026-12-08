@@ -134,7 +134,7 @@ void __fastcall CmpDereferenceKeyControlBlockWithLock(ULONG_PTR BugCheckParamete
     }
     if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
     {
-      ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (__int64)v11);
+      ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (__int64)v11);
     }
     if ( v11 )
     {

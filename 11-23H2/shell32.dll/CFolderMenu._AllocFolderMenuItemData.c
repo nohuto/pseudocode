@@ -13,7 +13,7 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(HBITMAP *a1, __int64 a2, __int64 a3, int a4, _QWORD *a5)
+__int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(HBITMAP *a1, IUnknown *a2, __int64 a3, int a4, _QWORD *a5)
 {
   int v8; // ebp
   char *v9; // rdi
@@ -40,11 +40,11 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(HBITMAP *a1, __int64 a2
   {
     v9 = (char *)v23;
     v10 = (char *)v23 + 72;
-    (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)a2 + 72LL))(a2, (char *)v23 + 72);
-    (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)a2 + 48LL))(a2, v9 + 56);
-    (*(void (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)a2 + 40LL))(a2, a3, v9 + 48);
+    ((void (__fastcall *)(IUnknown *, char *))a2->lpVtbl[3].QueryInterface)(a2, (char *)v23 + 72);
+    ((void (__fastcall *)(IUnknown *, char *))a2->lpVtbl[2].QueryInterface)(a2, v9 + 56);
+    ((void (__fastcall *)(IUnknown *, __int64, char *))a2->lpVtbl[1].Release)(a2, a3, v9 + 48);
     v11 = (PCWSTR *)(v9 + 40);
-    if ( (*(int (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)a2 + 24LL))(a2, a3, v9 + 40) >= 0 )
+    if ( ((int (__fastcall *)(IUnknown *, __int64, char *))a2->lpVtbl[1].QueryInterface)(a2, a3, v9 + 40) >= 0 )
     {
       *(_DWORD *)v9 = -1441927155;
       if ( StrChrW(*v11, 0x26u) )
@@ -62,7 +62,7 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(HBITMAP *a1, __int64 a2
     if ( a4 == 1 || IsEqualGUID((_QWORD *)v9 + 7, &UICID_DefaultVerb) )
     {
       pszIconFile = 0LL;
-      if ( (*(unsigned int (__fastcall **)(__int64, __int64, LPWSTR *))(*(_QWORD *)a2 + 32LL))(a2, a3, &pszIconFile) )
+      if ( ((unsigned int (__fastcall *)(IUnknown *, __int64, LPWSTR *))a2->lpVtbl[1].AddRef)(a2, a3, &pszIconFile) )
       {
         if ( (*v10 & 0x10) != 0 )
         {
@@ -90,7 +90,7 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(HBITMAP *a1, __int64 a2
       CoTaskMemFree(v21);
     }
     *((_QWORD *)v9 + 2) = a2;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(IUnknown *))a2->lpVtbl->AddRef)(a2);
     *a5 = v9;
   }
   return (unsigned int)v8;

@@ -40,7 +40,7 @@ LABEL_9:
     Pool[1] = a2;
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 5784));
     RaUnitAcquireRemoveLock((__int64)(v5 - 8), 0LL, 0);
-    IoQueueWorkItem(*Pool, RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
+    IoQueueWorkItem(*Pool, (PIO_WORKITEM_ROUTINE)RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
     v5 = (_QWORD *)*v5;
     v8 = v4;
     if ( !v4 )

@@ -33,7 +33,7 @@
 __int64 __fastcall DxgkCreateContextVirtualImpl(struct _D3DKMT_CREATECONTEXTVIRTUAL *a1, char a2, __int64 a3)
 {
   struct _KTHREAD **Current; // rsi
-  struct _D3DKMT_CREATECONTEXTVIRTUAL *v6; // rdx
+  const volatile void *v6; // rdx
   struct DXGDEVICE *v7; // r15
   ADAPTER_RENDER *v8; // rsi
   unsigned int HighestBitPos; // eax
@@ -117,7 +117,7 @@ __int64 __fastcall DxgkCreateContextVirtualImpl(struct _D3DKMT_CREATECONTEXTVIRT
     v6 = a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v6 = (struct _D3DKMT_CREATECONTEXTVIRTUAL *)MmUserProbeAddress;
+      v6 = (const volatile void *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(&Destination, v6, 0x28uLL);
   }

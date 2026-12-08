@@ -19,13 +19,13 @@ __int64 __fastcall CAppInstanceView::OnClosing(CAppInstanceView *this, unsigned 
   unsigned int v9; // [rsp+30h] [rbp-58h] BYREF
   __int64 v10; // [rsp+38h] [rbp-50h] BYREF
   _EVENT_DATA_DESCRIPTOR v11; // [rsp+40h] [rbp-48h] BYREF
-  int *v12; // [rsp+50h] [rbp-38h]
+  unsigned int *v12; // [rsp+50h] [rbp-38h]
   __int64 v13; // [rsp+58h] [rbp-30h]
 
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     v9 = a2;
-    v12 = (int *)&v9;
+    v12 = &v9;
     v13 = 4LL;
     McGenEventWrite_EventWriteTransfer(
       &MICROSOFT_TWINUI_PUBLISHER_Context,

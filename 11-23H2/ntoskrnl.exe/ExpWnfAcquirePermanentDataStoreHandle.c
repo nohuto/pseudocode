@@ -17,21 +17,21 @@
 
 NTSTATUS __fastcall ExpWnfAcquirePermanentDataStoreHandle(__int64 a1, _QWORD *a2)
 {
-  volatile signed __int64 *v2; // rbx
+  _EX_RUNDOWN_REF *v2; // rbx
   __int64 v5; // rsi
   __int64 v6; // rax
   NTSTATUS result; // eax
-  __int64 v8; // rax
-  __int64 v9; // rsi
+  __int64 *v8; // rax
+  __int64 *v9; // rsi
   HANDLE Handle; // [rsp+50h] [rbp+8h] BYREF
 
-  v2 = (volatile signed __int64 *)(a1 + 8);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 8);
   while ( 1 )
   {
-    v5 = KeAbPreAcquire(v2, 0LL, 0LL);
-    if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
+    v5 = KeAbPreAcquire((__int64)v2, 0LL);
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v2, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(v2, 0LL, v5, v2);
+      ExfAcquirePushLockSharedEx((signed __int64 *)v2, 0, (__int64 *)v5, (__int64)v2);
     }
     if ( v5 )
     {
@@ -43,7 +43,7 @@ NTSTATUS __fastcall ExpWnfAcquirePermanentDataStoreHandle(__int64 a1, _QWORD *a2
       *a2 = v6;
       return 0;
     }
-    if ( _InterlockedCompareExchange64(v2, 0LL, 17LL) != 17 )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v2, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared((signed __int64 *)v2);
     }
@@ -58,24 +58,24 @@ NTSTATUS __fastcall ExpWnfAcquirePermanentDataStoreHandle(__int64 a1, _QWORD *a2
     {
       return result;
     }
-    v8 = KeAbPreAcquire(v2, 0LL, 0LL);
+    v8 = (__int64 *)KeAbPreAcquire((__int64)v2, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v2, v8, v2);
+      ExfAcquirePushLockExclusiveEx(&v2->Count, v8, (__int64)v2);
     }
     if ( v9 )
     {
-      *(_BYTE *)(v9 + 18) = 1;
+      *((_BYTE *)v9 + 18) = 1;
     }
     if ( !*(_QWORD *)(a1 + 16) )
     {
       *(_QWORD *)(a1 + 16) = Handle;
-      _InterlockedCompareExchange64(v2, 17LL, 1LL);
+      _InterlockedCompareExchange64((volatile signed __int64 *)v2, 17LL, 1LL);
       *a2 = *(_QWORD *)(a1 + 16);
       return 0;
     }
-    if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v2);
     }

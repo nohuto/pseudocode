@@ -26,9 +26,9 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
   __int64 v3; // r8
   __int64 v4; // rdx
   char *v5; // rcx
-  unsigned __int16 v6; // r8
-  char *v7; // r9
-  char *v8; // r10
+  unsigned __int16 Length; // r8
+  char *Buffer; // r9
+  __int64 v8; // r10
   __int64 i; // rdx
   __int64 v10; // rcx
   __int64 v11; // rcx
@@ -41,7 +41,7 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
   char v19[4]; // [rsp+40h] [rbp-C0h] BYREF
   int v20; // [rsp+44h] [rbp-BCh] BYREF
   NTSTRSAFE_PSTR ppszDestEnd; // [rsp+48h] [rbp-B8h] BYREF
-  __int128 v22; // [rsp+50h] [rbp-B0h] BYREF
+  STRING v22; // [rsp+50h] [rbp-B0h] BYREF
   __int128 v23; // [rsp+60h] [rbp-A0h] BYREF
   unsigned __int16 v24; // [rsp+70h] [rbp-90h]
   unsigned __int16 v25; // [rsp+72h] [rbp-8Eh]
@@ -79,23 +79,23 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
     v27[2 * v4] = 2490404;
   }
   while ( v3 != 4 );
-  if ( KeGetBugMessageText(KiBugCheckData[0], (__int64)&v22) )
+  if ( KeGetBugMessageText(KiBugCheckData[0], &v22) )
   {
-    v7 = (char *)*((_QWORD *)&v22 + 1);
-    v6 = v22;
+    Buffer = v22.Buffer;
+    Length = v22.Length;
   }
   else
   {
     RtlStringCbPrintfExA(pszDest, 0xBuLL, &ppszDestEnd, 0LL, 0, "0x%08x", LODWORD(KiBugCheckData[0]));
-    v6 = (_WORD)ppszDestEnd - (unsigned __int16)pszDest;
-    v7 = pszDest;
+    Length = (_WORD)ppszDestEnd - (unsigned __int16)pszDest;
+    Buffer = pszDest;
   }
-  v8 = v26;
-  if ( v6 >= (unsigned __int16)((v25 >> 1) - 1) )
+  v8 = (__int64)v26;
+  if ( Length >= (unsigned __int16)((v25 >> 1) - 1) )
   {
-    v6 = (v25 >> 1) - 1;
+    Length = (v25 >> 1) - 1;
   }
-  for ( i = 0LL; (unsigned __int16)i < v6; *(_WORD *)&v8[2 * v10] = v7[v10] )
+  for ( i = 0LL; (unsigned __int16)i < Length; *(_WORD *)(v8 + 2 * v10) = Buffer[v10] )
   {
     v10 = (unsigned __int16)i;
     LOWORD(i) = i + 1;
@@ -103,7 +103,7 @@ __int64 __fastcall KiDisplayBlueScreen(char a1)
   v11 = (unsigned __int16)i;
   LOWORD(i) = 2 * i;
   v24 = i;
-  *(_WORD *)&v8[2 * v11] = 0;
+  *(_WORD *)(v8 + 2 * v11) = 0;
   InbvAcquireDisplayOwnership(v11, i);
   IoSaveBugCheckProgress(130);
   v12 = KiBugCheckData[0];

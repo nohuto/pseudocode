@@ -30,7 +30,6 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
   int v10; // ebx
   __int64 v11; // rcx
   unsigned __int8 v12; // bl
-  __int64 v13; // rdx
 
   v3 = 0;
   if ( !KdPitchDebugger )
@@ -74,7 +73,7 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
       }
       else
       {
-        PpmCancelExitLatencyTrace((__int64)KeGetCurrentPrcb());
+        PpmCancelExitLatencyTrace(KeGetCurrentPrcb());
         v12 = ObGetCurrentIrql();
         if ( v12 >= 2u )
         {
@@ -94,8 +93,7 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
         {
           if ( KiIrqlFlags )
           {
-            LOBYTE(v13) = CurrentIrql;
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
           }
           __writecr8(CurrentIrql);
         }

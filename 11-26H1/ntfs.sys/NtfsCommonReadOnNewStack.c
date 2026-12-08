@@ -24,7 +24,7 @@ __int64 __fastcall NtfsCommonReadOnNewStack(__int64 a1, __int64 a2, __int64 a3, 
   Parameter[2] = a3;
   Parameter[3] = 0LL;
   v14 = 0LL;
-  v7 = KeExpandKernelStackAndCalloutEx(NtfsCommonReadCallout, Parameter, 0x6000uLL, 0, 0LL);
+  v7 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsCommonReadCallout, Parameter, 0x6000uLL, 0, 0LL);
   v8 = v7;
   if ( !NtfsStatusDebugFlags )
   {
@@ -67,7 +67,7 @@ LABEL_44:
       goto LABEL_46;
     }
     Context = (void *)NtfsGetReadReservedStack(a1, a4);
-    v8 = KeExpandKernelStackAndCalloutEx(NtfsCommonReadCallout, Parameter, 0x6000uLL, 0, Context);
+    v8 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsCommonReadCallout, Parameter, 0x6000uLL, 0, Context);
     if ( NtfsStatusDebugFlags )
     {
       if ( v8 == STATUS_FSFILTER_OP_COMPLETED_SUCCESSFULLY || !v8 || (unsigned int)(v8 - 298) <= 1 )

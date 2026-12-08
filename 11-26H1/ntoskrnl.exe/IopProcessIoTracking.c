@@ -16,61 +16,62 @@
 
 void __fastcall IopProcessIoTracking(__int64 a1, int a2)
 {
-  char v2; // di
+  struct _KLOCK_ENTRIES *v2; // r9
+  char v3; // di
   struct _KTHREAD *CurrentThread; // rax
-  volatile unsigned __int8 *v4; // rdx
-  unsigned __int64 v5; // rbx
-  struct _KTHREAD *v6; // rcx
-  bool v7; // zf
+  volatile unsigned __int8 *v5; // rdx
+  unsigned __int64 v6; // rbx
+  struct _KTHREAD *v7; // rcx
+  bool v8; // zf
   __int64 *i; // rbx
-  __int16 v9; // [rsp+28h] [rbp-50h] BYREF
-  int v10; // [rsp+2Ah] [rbp-4Eh]
-  __int16 v11; // [rsp+2Eh] [rbp-4Ah]
-  __int64 v12; // [rsp+30h] [rbp-48h]
-  int v13; // [rsp+38h] [rbp-40h]
+  __int16 v10; // [rsp+28h] [rbp-50h] BYREF
+  int v11; // [rsp+2Ah] [rbp-4Eh]
+  __int16 v12; // [rsp+2Eh] [rbp-4Ah]
+  __int64 v13; // [rsp+30h] [rbp-48h]
+  int v14; // [rsp+38h] [rbp-40h]
 
-  v12 = a1;
-  v10 = 0;
-  v2 = 0;
+  v13 = a1;
   v11 = 0;
-  v9 = 24;
-  v13 = a2;
+  v3 = 0;
+  v12 = 0;
+  v10 = 24;
+  v14 = a2;
   if ( KeGetCurrentIrql() < 2u )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v2 = 1;
+    v3 = 1;
   }
-  v5 = KeAbPreAcquire((struct _KTHREAD *)&IopPerfIoTrackingLock, 0LL);
+  v6 = KeAbPreAcquire((__int64)&IopPerfIoTrackingLock, 0LL, 1LL, v2);
   if ( !_InterlockedCompareExchange64((volatile signed __int64 *)&IopPerfIoTrackingLock, 17LL, 0LL)
     || ExfTryAcquirePushLockSharedEx(&IopPerfIoTrackingLock, 0) )
   {
-    if ( v5 )
+    if ( v6 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        LOBYTE(v4) = 2;
-        AutoBoost::KiAbpSetEntryValue((AutoBoost *)(v5 + 33), v4, 1);
+        LOBYTE(v5) = 2;
+        AutoBoost::KiAbpSetEntryValue((AutoBoost *)(v6 + 33), v5, 1);
       }
       else
       {
-        *(_BYTE *)(v5 + 10) = 1;
+        *(_BYTE *)(v6 + 10) = 1;
       }
     }
     for ( i = (__int64 *)IopPerfIoTrackingListHead; i != &IopPerfIoTrackingListHead; i = (__int64 *)*i )
     {
-      guard_dispatch_icall_no_overrides((__int64)&v9);
+      guard_dispatch_icall_no_overrides((__int64)&v10);
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&IopPerfIoTrackingLock, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared(&IopPerfIoTrackingLock);
     }
     KeAbPostRelease((ULONG_PTR)&IopPerfIoTrackingLock);
-    if ( v2 == 1 )
+    if ( v3 == 1 )
     {
-      v6 = KeGetCurrentThread();
-      v7 = v6->SpecialApcDisable++ == -1;
-      if ( v7 )
+      v7 = KeGetCurrentThread();
+      v8 = v7->SpecialApcDisable++ == -1;
+      if ( v8 )
       {
         goto LABEL_9;
       }
@@ -78,18 +79,18 @@ void __fastcall IopProcessIoTracking(__int64 a1, int a2)
   }
   else
   {
-    if ( v5 )
+    if ( v6 )
     {
-      KeAbPostReleaseEx((struct _KTHREAD *)&IopPerfIoTrackingLock, v5);
+      KeAbPostReleaseEx((struct _KTHREAD *)&IopPerfIoTrackingLock, v6);
     }
-    if ( v2 == 1 )
+    if ( v3 == 1 )
     {
-      v6 = KeGetCurrentThread();
-      v7 = v6->SpecialApcDisable++ == -1;
-      if ( v7 )
+      v7 = KeGetCurrentThread();
+      v8 = v7->SpecialApcDisable++ == -1;
+      if ( v8 )
       {
 LABEL_9:
-        if ( ($75CFF6FCE1ED24E07DB953F9BF118585 *)v6->ApcState.ApcListHead[0].Flink != &v6->152 )
+        if ( ($75CFF6FCE1ED24E07DB953F9BF118585 *)v7->ApcState.ApcListHead[0].Flink != &v7->152 )
         {
           KiCheckForKernelApcDelivery();
         }

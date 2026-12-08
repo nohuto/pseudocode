@@ -34,7 +34,7 @@ void __fastcall UndockedSearchAppExperienceManager::UnregisterViewCoordinatorEve
     *((_QWORD *)this + 39) = 0LL;
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
       (winrt::Windows::Foundation::IUnknown *)v7,
-      (_QWORD *)this + 37);
+      (RTL_SRWLOCK *)this + 37);
     v7[1] = v2;
     v7[2] = v3;
     v6 = Windows::Internal::ComTaskPool::QueueTask__lambda_e7bb90a6b8bac423fd1716c72f93d12a___(

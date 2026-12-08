@@ -92,9 +92,9 @@ LABEL_10:
   }
   return IppFindOrCreateLocalAddress(
            v8,
-           (unsigned int)&a,
+           (IN_ADDR *)&a,
            1,
-           (_DWORD)a2,
+           (__int64)a2,
            69,
            v17,
            v16,
@@ -103,5 +103,5 @@ LABEL_10:
            (__int64)a3,
            0,
            0LL,
-           a5);
+           (__int64 **)a5);
 }

@@ -12,7 +12,7 @@
  */
 
 __int64 __fastcall std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IHostedApplication>>>>>::operator*(
-        _QWORD *a1)
+        HSTRING_HEADER *a1)
 {
-  return *a1 + 32LL;
+  return (__int64)a1->Reserved.Reserved1 + 32;
 }

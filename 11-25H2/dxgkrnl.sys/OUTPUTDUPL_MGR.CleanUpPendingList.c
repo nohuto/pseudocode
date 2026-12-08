@@ -20,7 +20,7 @@ void __fastcall OUTPUTDUPL_MGR::CleanUpPendingList(struct _KTHREAD **this, struc
   unsigned __int64 *v6; // rdi
   __int64 v7; // rdx
   __int64 v8; // r8
-  struct _KTHREAD *v9; // r14
+  struct _KTHREAD **v9; // r14
   struct _KTHREAD *v10; // rsi
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
@@ -98,10 +98,10 @@ void __fastcall OUTPUTDUPL_MGR::CleanUpPendingList(struct _KTHREAD **this, struc
     DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)(this + 3), v7, v8);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)this + 3, 0);
   }
-  v9 = (struct _KTHREAD *)(this + 7);
+  v9 = this + 7;
   this[4] = KeGetCurrentThread();
   v10 = this[7];
-  while ( v10 != v9 )
+  while ( v10 != (struct _KTHREAD *)v9 )
   {
     v15 = v10;
     v10 = *(struct _KTHREAD **)v10;

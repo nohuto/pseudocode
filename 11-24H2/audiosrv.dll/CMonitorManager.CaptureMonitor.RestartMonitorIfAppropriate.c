@@ -49,9 +49,9 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::RestartMonitorIfAppropriate(
     v23 = 0LL;
     v22 = 0LL;
     SetThreadpoolWait(*((PTP_WAIT *)this + 2), *((HANDLE *)this + 4), 0LL);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       std::wstring::c_str((__int64)this + 168);
       v3 = (const wchar_t *)std::wstring::c_str((__int64)this + 136);
@@ -61,28 +61,24 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::RestartMonitorIfAppropriate(
     v2 = v7(v8, v6, &v23);
     if ( v2 >= 0 && (v9 = std::wstring::c_str((__int64)this + 168), v2 = v10(v11, v9, &v22), v2 >= 0) )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x3Cu,
-          (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-          this);
+        WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x3Cu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, this);
       }
       v21 = 0;
       v12 = CMonitor::Initialize(*((CMonitor **)this + 26), v23, v22, &v21);
       v2 = v12;
       if ( v12 < 0 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           LODWORD(v20) = v12;
           WPP_SF_qd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x3Eu,
             (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
             this,
@@ -105,15 +101,11 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::RestartMonitorIfAppropriate(
       }
       else
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x3Du,
-            (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-            this);
+          WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x3Du, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, this);
         }
         *(_QWORD *)(*((_QWORD *)this + 25) + 304LL) = 0LL;
         *((_DWORD *)this + 6) = 0;
@@ -132,15 +124,11 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::RestartMonitorIfAppropriate(
     {
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v22);
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v23);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x3Fu,
-          (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-          v2);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Fu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v2);
       }
     }
   }

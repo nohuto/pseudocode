@@ -11,12 +11,12 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_capitalizationNeuralReadingItems__()
 {
   std::wstring::wstring(
-    (__int64)&unk_180385350,
+    (__int64)byte_180385350,
     L"SystemSettings_Accessibility_Narrator_CapitalizationReading_Disabled");
   dword_180385370 = 0;
   byte_180385374 = 1;
   std::wstring::wstring((__int64)&unk_180385378, L"SystemSettings_Accessibility_Narrator_CapitalizationReading_SayCap");
   dword_180385398 = 2;
   byte_18038539C = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_capitalizationNeuralReadingItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_capitalizationNeuralReadingItems__);
 }

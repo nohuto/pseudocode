@@ -32,7 +32,7 @@ HRESULT __stdcall DllGetClassObject(const IID *const rclsid, const IID *const ri
   __int64 v16; // rax
   char *v17; // rdi
   __int64 *v18; // rdi
-  const struct Microsoft::WRL::Details::CreatorMap **(__fastcall *v19)(Microsoft::WRL::Details::ModuleBase *__hidden); // rax
+  const struct Microsoft::WRL::Details::CreatorMap **(__fastcall *v19)(Microsoft::WRL::Details::ModuleBase *); // rax
   __int64 *v20; // rdx
   _QWORD *v21; // r8
   __int64 v22; // rax
@@ -42,7 +42,7 @@ HRESULT __stdcall DllGetClassObject(const IID *const rclsid, const IID *const ri
   char *v26; // rax
   volatile signed __int32 *v27; // rdi
   HRESULT v28; // ebx
-  unsigned int (__fastcall *v29)(CInstClassFactory *__hidden); // rax
+  __int64 (__fastcall *v29)(CInstClassFactory *); // rax
   _QWORD *v30; // rcx
   int v31; // [rsp+30h] [rbp-38h] BYREF
 
@@ -89,24 +89,24 @@ HRESULT __stdcall DllGetClassObject(const IID *const rclsid, const IID *const ri
     }
     InitOnceExecuteOnce(
       &Microsoft::WRL::Module<1,Microsoft::WRL::Details::DefaultModule<5>>::initOnceInProc_,
-      _lambda_b0ff8fe1e7249911c18491e6a7e630af_::_lambda_invoker_cdecl_,
+      (PINIT_ONCE_FN)_lambda_b0ff8fe1e7249911c18491e6a7e630af_::_lambda_invoker_cdecl_,
       0LL,
       0LL);
     byte_18074A0E0 = 1;
     *ppv = 0LL;
     v16 = Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_;
-    if ( *(const struct Microsoft::WRL::Details::CreatorMap **(__fastcall **)(Microsoft::WRL::Details::ModuleBase *__hidden))(Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_ + 32LL) == Microsoft::WRL::Details::ModuleBase::GetFirstEntryPointer )
+    if ( *(const struct Microsoft::WRL::Details::CreatorMap **(__fastcall **)(Microsoft::WRL::Details::ModuleBase *))(Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_ + 32) == Microsoft::WRL::Details::ModuleBase::GetFirstEntryPointer )
     {
       v17 = (char *)&_pobjectentryfirst;
     }
     else
     {
-      v17 = (char *)(*(__int64 (__fastcall **)(void *))(Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_
-                                                      + 32LL))(&Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_);
+      v17 = (char *)(*(__int64 (__fastcall **)(__int64 *))(Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_
+                                                         + 32))(&Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_);
       v16 = Microsoft::WRL::Details::StaticStorage<Microsoft::WRL::Details::DefaultModule<5>,0,int>::instance_;
     }
     v18 = (__int64 *)(v17 + 8);
-    v19 = *(const struct Microsoft::WRL::Details::CreatorMap **(__fastcall **)(Microsoft::WRL::Details::ModuleBase *__hidden))(v16 + 40);
+    v19 = *(const struct Microsoft::WRL::Details::CreatorMap **(__fastcall **)(Microsoft::WRL::Details::ModuleBase *))(v16 + 40);
     if ( v19 == Microsoft::WRL::Details::ModuleBase::GetMidEntryPointer )
     {
       v20 = (__int64 *)&_pobjectentrymid;
@@ -185,7 +185,7 @@ HRESULT __stdcall DllGetClassObject(const IID *const rclsid, const IID *const ri
         {
           v28 = (**(__int64 (__fastcall ***)(volatile signed __int32 *, const IID *const, LPVOID *))v27)(v27, riid, ppv);
         }
-        v29 = *(unsigned int (__fastcall **)(CInstClassFactory *__hidden))(*(_QWORD *)v27 + 16LL);
+        v29 = *(__int64 (__fastcall **)(CInstClassFactory *))(*(_QWORD *)v27 + 16LL);
         if ( v29 == CInstClassFactory::Release )
         {
           if ( _InterlockedExchangeAdd(v27 + 6, 0xFFFFFFFF) == 1 )

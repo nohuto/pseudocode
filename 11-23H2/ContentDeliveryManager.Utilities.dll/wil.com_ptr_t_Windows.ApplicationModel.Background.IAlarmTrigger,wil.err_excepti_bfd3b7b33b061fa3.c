@@ -10,15 +10,15 @@
 
 _QWORD *__fastcall wil::com_ptr_t<Windows::ApplicationModel::Background::IAlarmTrigger,wil::err_exception_policy>::query<Windows::ApplicationModel::Background::IBackgroundTrigger>(
         __int64 (__fastcall ****a1)(_QWORD, GUID *, _QWORD *),
-        _QWORD *a2)
+        HSTRING_HEADER *a2)
 {
-  __int64 (__fastcall ***v2)(_QWORD, GUID *, _QWORD *); // rcx
+  __int64 (__fastcall ***v2)(_QWORD, GUID *, HSTRING_HEADER *); // rcx
   int v4; // eax
   int v6; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v2 = *a1;
-  *a2 = 0LL;
+  v2 = (__int64 (__fastcall ***)(_QWORD, GUID *, HSTRING_HEADER *))*a1;
+  a2->Reserved.Reserved1 = 0LL;
   v4 = (**v2)(v2, &GUID_84b3a058_6027_4b87_9790_bdf3f757dbd7, a2);
   if ( v4 < 0 )
   {
@@ -29,5 +29,5 @@ _QWORD *__fastcall wil::com_ptr_t<Windows::ApplicationModel::Background::IAlarmT
       (const char *)(unsigned int)v4,
       v6);
   }
-  return a2;
+  return &a2->Reserved.Reserved1;
 }

@@ -27,9 +27,9 @@ __int64 __fastcall CDVDropTarget::DragEnter(
   const char *v9; // r9
   __int64 result; // rax
   IUnknown **v11; // rsi
-  __int64 *v12; // rdi
+  IUnknown **v12; // rdi
   __int64 v13[4]; // [rsp+40h] [rbp-98h] BYREF
-  __int64 *v14; // [rsp+60h] [rbp-78h] BYREF
+  IUnknown v14; // [rsp+60h] [rbp-78h] BYREF
   void *v15; // [rsp+68h] [rbp-70h] BYREF
   __int64 (__fastcall ***v16)(_QWORD, void *, _QWORD **); // [rsp+70h] [rbp-68h] BYREF
   int v17; // [rsp+78h] [rbp-60h] BYREF
@@ -52,7 +52,7 @@ __int64 __fastcall CDVDropTarget::DragEnter(
         v16);
       winrt::param::hstring::hstring((winrt::param::hstring *)v13, L"FETabItem");
       if ( winrt::impl::consume_Windows_ApplicationModel_DataTransfer_IDataPackageView<winrt::Windows::ApplicationModel::DataTransfer::IDataPackageView>::Contains(
-             &v14,
+             (__int64 **)&v14,
              v13) )
       {
         *a5 = 0;
@@ -82,8 +82,8 @@ __int64 __fastcall CDVDropTarget::DragEnter(
       *((_DWORD *)this + 15) = a3;
       CDVDropTarget::ReleaseCurrentDropTarget((CDVDropTarget *)this);
       *((_DWORD *)this + 6) = 0;
-      v12 = (__int64 *)(this + 1);
-      SafeRelease<IViewSettings>(v12);
+      v12 = this + 1;
+      SafeRelease<IViewSettings>((IUnknown *)v12);
       *((_DWORD *)v12 + 2) = -1;
       v15 = 0LL;
       if ( v11[162]
@@ -91,29 +91,29 @@ __int64 __fastcall CDVDropTarget::DragEnter(
         && CDefView::_GetDragHelper((CDefView *)v11, &GUID_43886924_c7d0_462b_b6ee_8b2432d2bc88, &v15) >= 0 )
       {
         v19 = a4;
-        v14 = 0LL;
-        ((void (__fastcall *)(IUnknown *, GUID *, __int64 **))v11[162]->lpVtbl[16].AddRef)(
+        v14.lpVtbl = 0LL;
+        ((void (__fastcall *)(IUnknown *, GUID *, IUnknown *))v11[162]->lpVtbl[16].AddRef)(
           v11[162],
           &GUID_bad720c2_1cfb_4c93_a340_4146d2ccc234,
           &v14);
-        (*(void (__fastcall **)(void *, IUnknown *, __int64 *, IUnknown *, struct _POINTL *, _DWORD))(*(_QWORD *)v15 + 64LL))(
+        (*(void (__fastcall **)(void *, IUnknown *, struct IUnknownVtbl *, IUnknown *, struct _POINTL *, _DWORD))(*(_QWORD *)v15 + 64LL))(
           v15,
           v11[91],
-          v14,
+          v14.lpVtbl,
           punk,
           &v19,
           0);
-        SafeRelease<IViewSettings>((__int64 *)&v14);
+        SafeRelease<IViewSettings>(&v14);
         (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
       }
-      LODWORD(v14) = 0;
+      LODWORD(v14.lpVtbl) = 0;
       DefViewTelemetry::DVDropTargetDragEnter<unsigned long &,int,unsigned long &,long &,long &,IItem * &>(
         (int *)a5,
         (int *)&v14,
         &v17,
-        (int *)&v18,
+        &v18,
         (unsigned int *)&v18.y,
-        v12);
+        (__int64 *)v12);
       if ( v16 )
       {
         winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)&v16);

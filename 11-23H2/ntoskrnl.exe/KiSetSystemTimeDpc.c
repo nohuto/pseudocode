@@ -45,7 +45,7 @@ __int64 __fastcall KiSetSystemTimeDpc(__int64 a1, __int64 a2, volatile signed __
     *(_DWORD *)a4 = *(_DWORD *)(a4 + 4) | v8;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  active = KiSelectActiveTimerTable((__int64)CurrentPrcb, 1);
+  active = KiSelectActiveTimerTable(CurrentPrcb, 1);
   if ( CurrentPrcb->ClockOwner )
   {
     **(_QWORD **)(a2 + 16) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
@@ -87,7 +87,7 @@ __int64 __fastcall KiSetSystemTimeDpc(__int64 a1, __int64 a2, volatile signed __
   {
     if ( active )
     {
-      KiAdjustTimerDueTimes((__int64)CurrentPrcb, active, a2);
+      KiAdjustTimerDueTimes(CurrentPrcb, active, a2);
     }
     v17 = _InterlockedDecrement((volatile signed __int32 *)a4);
     v18 = ~v17 & 0x80000000;
@@ -105,5 +105,5 @@ __int64 __fastcall KiSetSystemTimeDpc(__int64 a1, __int64 a2, volatile signed __
     }
   }
   _InterlockedDecrement(a3);
-  return KiExitDispatcher((__int64)CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, 2u);
+  return KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, 2u);
 }

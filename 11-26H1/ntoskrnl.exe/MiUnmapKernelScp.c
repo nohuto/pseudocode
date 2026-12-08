@@ -36,6 +36,7 @@ __int64 __fastcall MiUnmapKernelScp(__int64 a1)
   __int64 v13; // rcx
   ULONG_PTR ContainingPageTable; // rax
   __int64 v15; // rcx
+  __int64 result; // rax
   char v17; // [rsp+70h] [rbp+8h]
   _QWORD *v18; // [rsp+78h] [rbp+10h]
 
@@ -49,7 +50,7 @@ __int64 __fastcall MiUnmapKernelScp(__int64 a1)
   v4 = ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   ProcessorFlushList = 0LL;
   v6 = 0LL;
-  v17 = MiLockWorkingSetShared((__int64)&unk_140E371C0);
+  v17 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
   if ( !*(_DWORD *)&stru_140E2D510.WaitBlockFill11[76] )
   {
     goto LABEL_17;
@@ -112,5 +113,6 @@ LABEL_8:
   }
 LABEL_17:
   LOBYTE(v7) = v17;
-  return MiUnlockWorkingSetShared(&unk_140E371C0, v7);
+  MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v7);
+  return result;
 }

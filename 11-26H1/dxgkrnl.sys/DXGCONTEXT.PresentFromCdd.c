@@ -149,7 +149,7 @@ __int64 __fastcall DXGCONTEXT::PresentFromCdd(
   DXGCONTEXT *v100; // [rsp+100h] [rbp-20h]
   COREDEVICEACCESS *v101; // [rsp+108h] [rbp-18h]
   DXGADAPTERSTOPRESETLOCKSHARED *v102; // [rsp+110h] [rbp-10h]
-  _BYTE v103[16]; // [rsp+118h] [rbp-8h] BYREF
+  char v103[16]; // [rsp+118h] [rbp-8h] BYREF
   char v104[8]; // [rsp+128h] [rbp+8h] BYREF
   __int64 v105; // [rsp+130h] [rbp+10h]
   char v106; // [rsp+138h] [rbp+18h]

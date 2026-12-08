@@ -30,7 +30,7 @@ void __fastcall SurfaceHubPositioner::ControlGained(__int64 a1, __int64 a2)
   {
     v9 = 0LL;
     v4 = *(void (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-    v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v9);
+    v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v9);
     v4(a2, 0LL, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v5);
     v6 = SurfaceHubPositioner::_SetDefaultLayout(
            (SurfaceHubPositioner *)(a1 - 112),

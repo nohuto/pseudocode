@@ -19,7 +19,7 @@ DWORD __fastcall CDefView::PrepareForContextMenu(__int64 a1, DWORD a2, POINT *a3
   DWORD result; // eax
   __int64 v10; // rcx
   LPVOID pv; // [rsp+30h] [rbp-88h] BYREF
-  __int128 v12; // [rsp+38h] [rbp-80h] BYREF
+  tagRECT v12; // [rsp+38h] [rbp-80h] BYREF
   _QWORD v13[7]; // [rsp+48h] [rbp-70h] BYREF
   __int64 v14; // [rsp+80h] [rbp-38h]
   tagRECT Rect; // [rsp+88h] [rbp-30h] BYREF

@@ -23,7 +23,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<ViewInfoAuto>>::_Emplace_realloca
   unsigned __int64 v11; // rdx
   unsigned __int64 size_of; // rax
   _QWORD *v13; // rax
-  _QWORD *v14; // r14
+  __int64 v14; // r14
   _QWORD *v15; // r15
   char *v16; // rdx
   _QWORD *v17; // r8
@@ -52,7 +52,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<ViewInfoAuto>>::_Emplace_realloca
   }
   size_of = std::_Get_size_of_n<16>(v8);
   v13 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  v14 = v13;
+  v14 = (__int64)v13;
   v20 = v13;
   v15 = (_QWORD *)((char *)v13 + (v6 & 0xFFFFFFFFFFFFFFF0uLL));
   try
@@ -73,7 +73,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<ViewInfoAuto>>::_Emplace_realloca
         v18,
         a2,
         v13);
-      v21 = (__int64)v14;
+      v21 = v14;
       v17 = v15 + 2;
       v16 = (char *)a1[1];
       v18 = a2;
@@ -84,9 +84,9 @@ _QWORD *__fastcall std::vector<std::shared_ptr<ViewInfoAuto>>::_Emplace_realloca
       std::_Destroy_range<std::allocator<std::shared_ptr<NotesManager::ViewInfo>>>(*a1, a1[1]);
       std::_Deallocate<16,0>((void *)*a1, (struct std::nothrow_t *)((a1[2] - *a1) & 0xFFFFFFFFFFFFFFF0uLL));
     }
-    *a1 = (__int64)v14;
-    a1[1] = (__int64)&v14[2 * v9];
-    a1[2] = (__int64)&v14[2 * v8];
+    *a1 = v14;
+    a1[1] = v14 + 16 * v9;
+    a1[2] = v14 + 16 * v8;
     result = v15;
   }
   catch ( ... )

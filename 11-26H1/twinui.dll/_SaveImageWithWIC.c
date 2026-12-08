@@ -54,7 +54,7 @@ __int64 __fastcall _SaveImageWithWIC(
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
     v10 = GUID_WICPixelFormat32bppBGRA;
     StreamOfWICBitmapSourceWithOptions = GetStreamOfWICBitmapSourceWithOptions(
-                                           ppv,
+                                           (struct IWICImagingFactory *)ppv,
                                            a2,
                                            (__int64)&GUID_ContainerFormatPng,
                                            &v10,

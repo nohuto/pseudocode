@@ -35,7 +35,7 @@ __int64 PopDirectedDripsInitializePhase3()
            &ObjectAttributes,
            0LL,
            0LL,
-           PopDirectedDripsWorkerRoutine,
+           (PKSTART_ROUTINE)PopDirectedDripsWorkerRoutine,
            &PopDirectedDripsState);
     if ( v0 >= 0 )
     {

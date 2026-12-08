@@ -20,7 +20,7 @@
 
 __int64 __fastcall DxgkCreateDoorbellInternal(struct _D3DKMT_CREATE_DOORBELL *a1, __int64 a2, __int64 a3)
 {
-  struct _D3DKMT_CREATE_DOORBELL *v3; // r15
+  ULONG64 v3; // r15
   void *v4; // r12
   ULONG64 v5; // rcx
   ULONG64 v6; // rax
@@ -72,7 +72,7 @@ __int64 __fastcall DxgkCreateDoorbellInternal(struct _D3DKMT_CREATE_DOORBELL *a1
   int v53; // [rsp+100h] [rbp-118h]
   _BYTE v54[224]; // [rsp+110h] [rbp-108h] BYREF
 
-  v3 = a1;
+  v3 = (ULONG64)a1;
   v37 = -1;
   v38 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -98,8 +98,8 @@ __int64 __fastcall DxgkCreateDoorbellInternal(struct _D3DKMT_CREATE_DOORBELL *a1
   v4 = 0LL;
   v47 = 0LL;
   v5 = MmUserProbeAddress;
-  v6 = (ULONG64)v3;
-  if ( (unsigned __int64)v3 >= MmUserProbeAddress )
+  v6 = v3;
+  if ( v3 >= MmUserProbeAddress )
   {
     v6 = MmUserProbeAddress;
   }
@@ -237,14 +237,14 @@ LABEL_18:
                     v44 = *(_QWORD *)(*((_QWORD *)v28 + 18) + 128LL);
                     Src[1] = v4;
                     v47 = 0LL;
-                    if ( (unsigned __int64)v3 >= MmUserProbeAddress )
+                    if ( v3 >= MmUserProbeAddress )
                     {
-                      v3 = (struct _D3DKMT_CREATE_DOORBELL *)MmUserProbeAddress;
+                      v3 = MmUserProbeAddress;
                     }
                     *(_OWORD *)v3 = *(_OWORD *)v41;
-                    *((_OWORD *)v3 + 1) = *(_OWORD *)Src;
-                    *((_OWORD *)v3 + 2) = v43;
-                    *((_QWORD *)v3 + 6) = v44;
+                    *(_OWORD *)(v3 + 16) = *(_OWORD *)Src;
+                    *(_OWORD *)(v3 + 32) = v43;
+                    *(_QWORD *)(v3 + 48) = v44;
                     if ( LODWORD(Src[0]) )
                     {
                       v31 = LODWORD(Src[0]);

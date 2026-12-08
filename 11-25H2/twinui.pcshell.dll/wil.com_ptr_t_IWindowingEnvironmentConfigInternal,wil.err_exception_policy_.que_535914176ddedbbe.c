@@ -13,24 +13,24 @@ void **__fastcall wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_ex
         void **a2)
 {
   Microsoft::WRL::FtmBase *v2; // rcx
-  __int64 (__fastcall *v4)(Microsoft::WRL::FtmBase *, __int64, void **); // rax
+  __int64 (__fastcall *v4)(Microsoft::WRL::FtmBase *, GUID *, void **); // rax
   int v5; // eax
   int v7; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v2 = *a1;
   *a2 = 0LL;
-  v4 = **(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, __int64, void **))v2;
+  v4 = **(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, GUID *, void **))v2;
   if ( v4 == Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IWindowingEnvironmentConfig,IWindowingEnvironmentConfigInternal>> )
   {
     v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IWindowingEnvironmentConfig,IWindowingEnvironmentConfigInternal>>(
            v2,
-           (__int64)&GUID_3c32be79_d44b_4c43_b19b_12f70e686f35,
+           &GUID_3c32be79_d44b_4c43_b19b_12f70e686f35,
            a2);
   }
   else
   {
-    v5 = v4(v2, (__int64)&GUID_3c32be79_d44b_4c43_b19b_12f70e686f35, a2);
+    v5 = v4(v2, &GUID_3c32be79_d44b_4c43_b19b_12f70e686f35, a2);
   }
   if ( v5 < 0 )
   {

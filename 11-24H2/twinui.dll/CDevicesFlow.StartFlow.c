@@ -19,7 +19,7 @@ __int64 __fastcall CDevicesFlow::StartFlow(CDevicesFlow *this, struct IImmersive
   *((_BYTE *)this + 321) = v6 >= 0;
   if ( v6 >= 0 )
   {
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 41, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 41, (IUnknown *)a2);
     *((_QWORD *)this + 33) = a3;
     Ancestor = GetAncestor(a3, 2u);
     *((_QWORD *)this + 34) = Ancestor;

@@ -19,10 +19,10 @@ void __fastcall EtwpShutdownConsumers(__int64 a1)
   AutoBoost *v3; // rax
   void *v4; // rdx
   AutoBoost *v5; // rbx
-  signed __int64 *v6; // rdi
-  signed __int64 v7; // rax
+  struct _LIST_ENTRY *v6; // rdi
+  signed __int64 Flink; // rax
   signed __int64 v8; // r8
-  signed __int64 v9; // rtt
+  struct _LIST_ENTRY *v9; // rtt
   PRKEVENT *v10; // rbx
 
   EtwpRealtimeDisconnectAllConsumers(a1);
@@ -54,15 +54,17 @@ void __fastcall EtwpShutdownConsumers(__int64 a1)
     KeSetEvent(v10[6], 0, 0);
     ObfDereferenceObject(v10);
   }
-  v6 = (signed __int64 *)(a1 + 688);
+  v6 = (struct _LIST_ENTRY *)(a1 + 688);
   _m_prefetchw(v6);
-  v7 = *v6;
-  v8 = *v6 - 16;
-  if ( (unsigned __int64)*v6 >> 4 <= 1 )
+  Flink = (signed __int64)v6->Flink;
+  v8 = (signed __int64)&v6->Flink[-1];
+  if ( (unsigned __int64)v6->Flink >> 4 <= 1 )
   {
     v8 = 0LL;
   }
-  if ( (v7 & 2) != 0 || (v9 = *v6, v9 != _InterlockedCompareExchange64(v6, v8, v7)) )
+  if ( (Flink & 2) != 0
+    || (v9 = v6->Flink,
+        v9 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v6, v8, Flink)) )
   {
     ExfReleasePushLock(v6);
   }

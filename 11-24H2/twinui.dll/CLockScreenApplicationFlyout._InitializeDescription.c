@@ -48,7 +48,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_InitializeDescription(
           v9 = 10457;
         }
       }
-      if ( (unsigned int)(LoadStringW(&_ImageBase, v9, Buffer, 260) - 1) <= 0x103 )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v9, Buffer, 260) - 1) <= 0x103 )
       {
         v10 = (const WCHAR *)*((_QWORD *)this + 10);
         pv = 0LL;

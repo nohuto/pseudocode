@@ -40,7 +40,7 @@ char __fastcall CopilotHotkeyManager::SendWindowMessageOnInvocation(CopilotHotke
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+38h]
 
   v4 = a2;
-  std::wstring::wstring((__int64)lParam, (__int64)this + 208);
+  std::wstring::wstring((__int64)lParam, (_RTL_CRITICAL_SECTION *)((char *)this + 208));
   Msg = 0;
   v16 = 0;
   hWnd = 0LL;
@@ -56,7 +56,7 @@ char __fastcall CopilotHotkeyManager::SendWindowMessageOnInvocation(CopilotHotke
                       (struct FastpathWindowProperty *)lParam);
     if ( !MessageWindow )
     {
-      MessageWindow = !EnumWindows(CopilotHotkeyManager::EnumWindowsCallback, (LPARAM)lParam);
+      MessageWindow = !EnumWindows((WNDENUMPROC)CopilotHotkeyManager::EnumWindowsCallback, (LPARAM)lParam);
     }
   }
   v7 = *((_DWORD *)this + 128);

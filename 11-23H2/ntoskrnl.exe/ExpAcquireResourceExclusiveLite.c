@@ -19,30 +19,30 @@
  *     PerfLogExecutiveResourceWait
  */
 
-__int64 __fastcall ExpAcquireResourceExclusiveLite(__int64 a1, char a2)
+__int64 __fastcall ExpAcquireResourceExclusiveLite(PERESOURCE a1, char a2)
 {
   struct _KTHREAD *CurrentThread; // r15
   bool v5; // r14
-  volatile __int64 *v6; // r8
+  KSPIN_LOCK *p_SpinLock; // r8
   unsigned __int8 CurrentIrql; // dl
   _QWORD *v8; // rdx
   unsigned __int8 v9; // si
-  int v10; // eax
-  __int64 v11; // rax
-  unsigned __int64 v12; // rbx
+  ULONG v10; // eax
+  __int64 Next; // rax
+  unsigned __int64 OldIrql; // rbx
   _DWORD *SchedulerAssist; // r10
   __int64 v15; // r11
-  unsigned int v16; // esi
-  unsigned int v17; // esi
+  ULONG v16; // esi
+  ULONG v17; // esi
   __int64 v18; // rax
   unsigned __int64 v19; // rbx
-  __int64 v20; // rax
+  _QWORD *ExclusiveWaiters; // rax
   __int64 v21; // rax
   unsigned __int64 v22; // rbx
-  _QWORD *v23; // rcx
+  PVOID *v23; // rcx
   unsigned __int8 v24; // cl
   unsigned __int64 v25; // rbx
-  unsigned __int8 v26; // cl
+  unsigned __int8 Lock; // cl
   unsigned __int8 v27; // cl
   unsigned __int8 v28; // cl
   struct _KPRCB *CurrentPrcb; // r9
@@ -64,25 +64,23 @@ __int64 __fastcall ExpAcquireResourceExclusiveLite(__int64 a1, char a2)
   unsigned int v45; // r8d
   int v46; // ecx
   signed __int32 v47[8]; // [rsp+0h] [rbp-70h] BYREF
-  __int64 v48; // [rsp+20h] [rbp-50h] BYREF
-  volatile signed __int64 *v49; // [rsp+28h] [rbp-48h]
-  __int64 v50; // [rsp+30h] [rbp-40h]
-  __int64 v51; // [rsp+38h] [rbp-38h] BYREF
-  __int64 *v52; // [rsp+40h] [rbp-30h]
-  struct _KTHREAD *v53; // [rsp+48h] [rbp-28h]
-  __int64 v54; // [rsp+50h] [rbp-20h]
-  _QWORD v55[3]; // [rsp+58h] [rbp-18h] BYREF
+  _KLOCK_QUEUE_HANDLE v48; // [rsp+20h] [rbp-50h] BYREF
+  PVOID v49; // [rsp+38h] [rbp-38h] BYREF
+  PVOID *v50; // [rsp+40h] [rbp-30h]
+  struct _KTHREAD *v51; // [rsp+48h] [rbp-28h]
+  __int64 v52; // [rsp+50h] [rbp-20h]
+  _QWORD v53[3]; // [rsp+58h] [rbp-18h] BYREF
   __int64 retaddr; // [rsp+98h] [rbp+28h]
 
+  *(_QWORD *)&v48.OldIrql = 0LL;
   v50 = 0LL;
-  v52 = 0LL;
-  BYTE3(v54) = 0;
+  BYTE3(v52) = 0;
   CurrentThread = KeGetCurrentThread();
-  v5 = (DWORD1(PerfGlobalGroupMask) & 0x20000) != 0;
+  v5 = (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0;
   __incgsdword(0x8A78u);
-  v6 = (volatile __int64 *)(a1 + 96);
-  v49 = (volatile signed __int64 *)(a1 + 96);
-  v48 = 0LL;
+  p_SpinLock = &a1->SpinLock;
+  v48.LockQueue.Lock = &a1->SpinLock;
+  v48.LockQueue.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -98,97 +96,103 @@ __int64 __fastcall ExpAcquireResourceExclusiveLite(__int64 a1, char a2)
     }
     SchedulerAssist[5] |= v15;
   }
-  LOBYTE(v50) = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  v48.OldIrql = CurrentIrql;
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v48, v6);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v48, (volatile __int64 *)p_SpinLock);
   }
   else
   {
-    v8 = (_QWORD *)_InterlockedExchange64(v6, (__int64)&v48);
+    v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_SpinLock, (__int64)&v48);
     if ( v8 )
     {
-      KxWaitForLockOwnerShip((__int64)&v48, v8);
+      KxWaitForLockOwnerShip(&v48, v8);
     }
   }
-  if ( !*(_DWORD *)(a1 + 64) )
+  if ( !a1->ActiveEntries )
   {
-    *(_QWORD *)(a1 + 48) = CurrentThread;
-    *(_WORD *)(a1 + 24) = 1;
-    *(_WORD *)(a1 + 26) |= 0x80u;
+    a1->OwnerEntry.OwnerThread = (ERESOURCE_THREAD)CurrentThread;
+    a1->ActiveCount = 1;
+    a1->Flag |= 0x80u;
     v9 = 1;
-    v10 = *(_DWORD *)(a1 + 56) & 7;
-    *(_DWORD *)(a1 + 64) = 1;
-    *(_DWORD *)(a1 + 56) = v10 | 8;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+    v10 = a1->OwnerEntry.TableSize & 7;
+    a1->ActiveEntries = 1;
+    a1->OwnerEntry.TableSize = v10 | 8;
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
     {
       _m_prefetchw(&v48);
-      v11 = v48;
-      if ( !v48 )
+      Next = (__int64)v48.LockQueue.Next;
+      if ( !v48.LockQueue.Next )
       {
-        if ( (__int64 *)_InterlockedCompareExchange64(v49, 0LL, (signed __int64)&v48) == &v48 )
+        if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                      (volatile signed __int64 *)v48.LockQueue.Lock,
+                                      0LL,
+                                      (signed __int64)&v48) == &v48 )
         {
           goto LABEL_9;
         }
-        v11 = KxWaitForLockChainValid(&v48);
+        Next = KxWaitForLockChainValid(&v48);
       }
-      v48 = 0LL;
-      v26 = (unsigned __int8)v49;
-      if ( ((v26 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v11 + 8), (__int64)v49)) & 4) != 0 )
+      v48.LockQueue.Next = 0LL;
+      Lock = (unsigned __int8)v48.LockQueue.Lock;
+      if ( ((Lock ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(Next + 8), (__int64)v48.LockQueue.Lock)) & 4) != 0 )
       {
         _InterlockedOr(v47, 0);
-        KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v11 + 8) >> 5) & 0x7F], 0LL));
+        KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(Next + 8) >> 5) & 0x7F], 0LL));
       }
       goto LABEL_9;
     }
     KiReleaseQueuedSpinLockInstrumented(&v48, retaddr);
 LABEL_9:
-    v12 = (unsigned __int8)v50;
+    OldIrql = v48.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       v28 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && (unsigned __int8)v50 <= 0xFu && v28 >= 2u )
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && v48.OldIrql <= 0xFu && v28 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         v30 = CurrentPrcb->SchedulerAssist;
-        v31 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v50 + 1));
+        v31 = ~(unsigned __int16)(-1LL << (v48.OldIrql + 1));
         v32 = (v31 & v30[5]) == 0;
         v30[5] &= v31;
         if ( v32 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
-    __writecr8(v12);
+    __writecr8(OldIrql);
     __incgsdword(0x8A7Cu);
     __incgsdword(0x8A64u);
     if ( v5 )
     {
-      PerfLogExecutiveResourceAcquire(65569, a1, 1u, *(_DWORD *)(a1 + 68));
+      PerfLogExecutiveResourceAcquire(65569, (__int64)a1, 1u, a1->ContentionCount);
     }
     return v9;
   }
-  if ( *(char *)(a1 + 26) < 0 && *(struct _KTHREAD **)(a1 + 48) == CurrentThread )
+  if ( (a1->ReservedLowFlags & 0x80u) != 0 && (struct _KTHREAD *)a1->OwnerEntry.OwnerThread == CurrentThread )
   {
-    v16 = *(_DWORD *)(a1 + 56) + 8;
-    *(_DWORD *)(a1 + 56) = v16;
+    v16 = a1->OwnerEntry.TableSize + 8;
+    a1->OwnerEntry.TableSize = v16;
     v17 = v16 >> 3;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
     {
       _m_prefetchw(&v48);
-      v18 = v48;
-      if ( !v48 )
+      v18 = (__int64)v48.LockQueue.Next;
+      if ( !v48.LockQueue.Next )
       {
-        if ( (__int64 *)_InterlockedCompareExchange64(v49, 0LL, (signed __int64)&v48) == &v48 )
+        if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                      (volatile signed __int64 *)v48.LockQueue.Lock,
+                                      0LL,
+                                      (signed __int64)&v48) == &v48 )
         {
           goto LABEL_22;
         }
         v18 = KxWaitForLockChainValid(&v48);
       }
-      v48 = 0LL;
-      v27 = (unsigned __int8)v49;
-      if ( ((v27 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v18 + 8), (__int64)v49)) & 4) != 0 )
+      v48.LockQueue.Next = 0LL;
+      v27 = (unsigned __int8)v48.LockQueue.Lock;
+      if ( ((v27 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v18 + 8), (__int64)v48.LockQueue.Lock)) & 4) != 0 )
       {
         _InterlockedOr(v47, 0);
         KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v18 + 8) >> 5) & 0x7F], 0LL));
@@ -197,20 +201,20 @@ LABEL_9:
     }
     KiReleaseQueuedSpinLockInstrumented(&v48, retaddr);
 LABEL_22:
-    v19 = (unsigned __int8)v50;
+    v19 = v48.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       v33 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v33 <= 0xFu && (unsigned __int8)v50 <= 0xFu && v33 >= 2u )
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v33 <= 0xFu && v48.OldIrql <= 0xFu && v33 >= 2u )
       {
         v34 = KeGetCurrentPrcb();
         v35 = v34->SchedulerAssist;
-        v36 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v50 + 1));
+        v36 = ~(unsigned __int16)(-1LL << (v48.OldIrql + 1));
         v32 = (v36 & v35[5]) == 0;
         v35[5] &= v36;
         if ( v32 )
         {
-          KiRemoveSystemWorkPriorityKick(v34);
+          KiRemoveSystemWorkPriorityKick((__int64)v34);
         }
       }
     }
@@ -224,53 +228,56 @@ LABEL_22:
     v45 = v17;
     v46 = 65585;
 LABEL_81:
-    PerfLogExecutiveResourceAcquire(v46, a1, v45, *(_DWORD *)(a1 + 68));
+    PerfLogExecutiveResourceAcquire(v46, (__int64)a1, v45, a1->ContentionCount);
     return 1;
   }
   if ( a2 )
   {
-    ++*(_DWORD *)(a1 + 76);
-    v55[1] = v55;
-    v55[0] = v55;
-    v20 = *(_QWORD *)(a1 + 40);
-    v51 = 0LL;
-    v52 = 0LL;
-    v54 = 393217LL;
-    v53 = CurrentThread;
-    v55[2] = 0LL;
-    if ( v20 )
+    ++a1->NumberOfExclusiveWaiters;
+    v53[1] = v53;
+    v53[0] = v53;
+    ExclusiveWaiters = a1->ExclusiveWaiters;
+    v49 = 0LL;
+    v50 = 0LL;
+    v52 = 393217LL;
+    v51 = CurrentThread;
+    v53[2] = 0LL;
+    if ( ExclusiveWaiters )
     {
-      v23 = *(_QWORD **)(v20 + 8);
-      if ( *v23 != v20 )
+      v23 = (PVOID *)ExclusiveWaiters[1];
+      if ( *v23 != ExclusiveWaiters )
       {
         __fastfail(3u);
       }
-      v52 = *(__int64 **)(v20 + 8);
-      v51 = v20;
-      *v23 = &v51;
-      *(_QWORD *)(v20 + 8) = &v51;
+      v50 = (PVOID *)ExclusiveWaiters[1];
+      v49 = ExclusiveWaiters;
+      *v23 = &v49;
+      ExclusiveWaiters[1] = &v49;
     }
     else
     {
-      v52 = &v51;
-      v51 = (__int64)&v51;
-      *(_QWORD *)(a1 + 40) = &v51;
+      v50 = &v49;
+      v49 = &v49;
+      a1->ExclusiveWaiters = &v49;
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
     {
       _m_prefetchw(&v48);
-      v21 = v48;
-      if ( !v48 )
+      v21 = (__int64)v48.LockQueue.Next;
+      if ( !v48.LockQueue.Next )
       {
-        if ( (__int64 *)_InterlockedCompareExchange64(v49, 0LL, (signed __int64)&v48) == &v48 )
+        if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                      (volatile signed __int64 *)v48.LockQueue.Lock,
+                                      0LL,
+                                      (signed __int64)&v48) == &v48 )
         {
           goto LABEL_31;
         }
         v21 = KxWaitForLockChainValid(&v48);
       }
-      v48 = 0LL;
-      v24 = (unsigned __int8)v49;
-      if ( ((v24 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v21 + 8), (__int64)v49)) & 4) != 0 )
+      v48.LockQueue.Next = 0LL;
+      v24 = (unsigned __int8)v48.LockQueue.Lock;
+      if ( ((v24 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v21 + 8), (__int64)v48.LockQueue.Lock)) & 4) != 0 )
       {
         _InterlockedOr(v47, 0);
         KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v21 + 8) >> 5) & 0x7F], 0LL));
@@ -279,20 +286,20 @@ LABEL_81:
     }
     KiReleaseQueuedSpinLockInstrumented(&v48, retaddr);
 LABEL_31:
-    v22 = (unsigned __int8)v50;
+    v22 = v48.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       v41 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v41 <= 0xFu && (unsigned __int8)v50 <= 0xFu && v41 >= 2u )
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v41 <= 0xFu && v48.OldIrql <= 0xFu && v41 >= 2u )
       {
         v42 = KeGetCurrentPrcb();
         v43 = v42->SchedulerAssist;
-        v44 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v50 + 1));
+        v44 = ~(unsigned __int16)(-1LL << (v48.OldIrql + 1));
         v32 = (v44 & v43[5]) == 0;
         v43[5] &= v44;
         if ( v32 )
         {
-          KiRemoveSystemWorkPriorityKick(v42);
+          KiRemoveSystemWorkPriorityKick((__int64)v42);
         }
       }
     }
@@ -300,10 +307,10 @@ LABEL_31:
     __incgsdword(0x8A84u);
     if ( v5 )
     {
-      PerfLogExecutiveResourceWait(65572, a1, 0);
+      PerfLogExecutiveResourceWait(65572, (__int64)a1, 0);
     }
-    ExpApplyPrewaitBoost(a1);
-    ExpWaitForResource((_DWORD *)a1, (__int64)&v51, 66084, (void (__fastcall *)(_DWORD *))ExpApplyRewaitBoost);
+    ExpApplyPrewaitBoost((__int64)a1);
+    ExpWaitForResource(a1, (__int64)&v49, 66084, (void (__fastcall *)(_DWORD *))ExpApplyRewaitBoost);
     ExpBoostIoAfterAcquire(a1, (__int64)CurrentThread, 0);
     __incgsdword(0x8A7Cu);
     __incgsdword(0x8A64u);
@@ -315,21 +322,21 @@ LABEL_31:
     v46 = 65569;
     goto LABEL_81;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v48);
-  v25 = (unsigned __int8)v50;
+  KxReleaseQueuedSpinLock(&v48);
+  v25 = v48.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     v37 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v37 <= 0xFu && (unsigned __int8)v50 <= 0xFu && v37 >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v37 <= 0xFu && v48.OldIrql <= 0xFu && v37 >= 2u )
     {
       v38 = KeGetCurrentPrcb();
       v39 = v38->SchedulerAssist;
-      v40 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v50 + 1));
+      v40 = ~(unsigned __int16)(-1LL << (v48.OldIrql + 1));
       v32 = (v40 & v39[5]) == 0;
       v39[5] &= v40;
       if ( v32 )
       {
-        KiRemoveSystemWorkPriorityKick(v38);
+        KiRemoveSystemWorkPriorityKick((__int64)v38);
       }
     }
   }

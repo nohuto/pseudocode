@@ -25,14 +25,14 @@
  */
 
 _QWORD *__fastcall wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-        _QWORD *a1,
+        struct _tagpropertykey *a1,
         char *a2,
         unsigned __int64 a3,
         const char *a4)
 {
   unsigned __int64 v4; // rdi
-  __int64 v7; // rbx
-  __int64 v8; // rax
+  unsigned __int64 v7; // rbx
+  unsigned __int64 v8; // rax
   char *v9; // rbx
   _WORD *v10; // rax
   _WORD *v11; // rsi
@@ -88,7 +88,7 @@ _QWORD *__fastcall wil::make_unique_string_nothrow<wil::unique_any_t<wil::detail
     }
     v11[v4] = 0;
   }
-  result = a1;
-  *a1 = v11;
+  result = &a1->fmtid.Data1;
+  *(_QWORD *)&a1->fmtid.Data1 = v11;
   return result;
 }

@@ -18,20 +18,21 @@
  *     PsGetIoPriorityThread
  */
 
-_SLIST_ENTRY *__fastcall IopBuildAsynchronousFsdRequest(
+_SLIST_ENTRY *IopBuildAsynchronousFsdRequest(
         unsigned int a1,
-        __int64 a2,
+        PDEVICE_OBJECT a2,
         _SLIST_ENTRY *a3,
         unsigned int a4,
         _QWORD *a5,
-        __int64 a6)
+        __int64 a6,
+        ...)
 {
   SIZE_T v7; // r15
   _SLIST_ENTRY *Irp; // rbx
   __int64 v11; // r9
   __int64 v12; // r14
   int v13; // eax
-  int v14; // eax
+  ULONG Flags; // eax
   unsigned int v15; // ecx
   _SLIST_ENTRY *result; // rax
   struct _MDL *Mdl; // rax
@@ -39,7 +40,7 @@ _SLIST_ENTRY *__fastcall IopBuildAsynchronousFsdRequest(
   int v19; // eax
 
   v7 = a4;
-  Irp = IopAllocateIrpExReturn(a2, *(_BYTE *)(a2 + 76), 0);
+  Irp = IopAllocateIrpExReturn((__int64)a2, a2->StackSize, 0);
   if ( Irp )
   {
     v12 = *((_QWORD *)&Irp[11].Next + 1);
@@ -59,8 +60,8 @@ LABEL_12:
         return result;
       }
     }
-    v14 = *(_DWORD *)(a2 + 48);
-    if ( (v14 & 4) != 0 )
+    Flags = a2->Flags;
+    if ( (Flags & 4) != 0 )
     {
       Pool2 = ExAllocatePool2(POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED, v7, 'BSoI');
       *((_QWORD *)&Irp[1].Next + 1) = Pool2;
@@ -82,7 +83,7 @@ LABEL_12:
     }
     else
     {
-      if ( (v14 & 0x10) == 0 )
+      if ( (Flags & 0x10) == 0 )
       {
         Irp[7].Next = a3;
 LABEL_7:
@@ -91,10 +92,7 @@ LABEL_7:
         {
           *(_QWORD *)(v12 - 48) = *a5;
         }
-        if ( *(_DWORD *)(a2 + 72) == 7
-          || *(_DWORD *)(a2 + 72) == 8
-          || *(_DWORD *)(a2 + 72) == 9
-          || *(_DWORD *)(a2 + 72) == 36 )
+        if ( a2->DeviceType == 7 || a2->DeviceType == 8 || a2->DeviceType == 9 || a2->DeviceType == 36 )
         {
           IoSetDiskIoAttributionFromThread((__int64)Irp, *((struct _KTHREAD **)&Irp[9].Next + 1));
         }

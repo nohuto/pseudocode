@@ -12,12 +12,12 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall CalculateEdgeWeight(__int64 a1, __int64 a2, __int64 a3, int a4, tagRECT *lprcDst)
+__int64 __fastcall CalculateEdgeWeight(struct IUIAutomation *a1, __int64 a2, __int64 a3, int a4, tagRECT *lprcDst)
 {
   __int64 v7; // rdi
   int v9; // eax
   unsigned int v10; // ebx
-  __int64 (__fastcall *v11)(__int64, __int64 *); // rbx
+  HRESULT (__stdcall *get_ControlViewWalker)(IUIAutomation *, IUIAutomationTreeWalker **); // rbx
   int v12; // eax
   float v13; // xmm6_4
   __int64 v14; // rbx
@@ -62,9 +62,9 @@ __int64 __fastcall CalculateEdgeWeight(__int64 a1, __int64 a2, __int64 a3, int a
     v41 = v7;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v41);
     v40 = 0LL;
-    v11 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 112LL);
+    get_ControlViewWalker = a1->lpVtbl->get_ControlViewWalker;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
-    v12 = v11(a1, &v40);
+    v12 = ((__int64 (__fastcall *)(struct IUIAutomation *, __int64 *))get_ControlViewWalker)(a1, &v40);
     v10 = v12;
     if ( v12 >= 0 )
     {
@@ -91,7 +91,11 @@ __int64 __fastcall CalculateEdgeWeight(__int64 a1, __int64 a2, __int64 a3, int a
         Microsoft::WRL::ComPtr<IUIAutomationElement>::operator=(&v41, &v38);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v38);
         v13 = v13 * 10.0;
-        if ( (*(int (__fastcall **)(__int64, __int64, __int64, int *))(*(_QWORD *)a1 + 24LL))(a1, a3, v38, &v39) >= 0 )
+        if ( ((int (__fastcall *)(struct IUIAutomation *, __int64, __int64, int *))a1->lpVtbl->CompareElements)(
+               a1,
+               a3,
+               v38,
+               &v39) >= 0 )
         {
           if ( v39 )
           {

@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDummyRowsetListen
   void *v2; // rax
   __int64 v3; // rbx
   unsigned int v4; // edi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   volatile int *v6; // rdx
   void *v8; // [rsp+30h] [rbp+8h] BYREF
 

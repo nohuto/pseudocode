@@ -36,8 +36,8 @@ void __fastcall PciBridgeFilterRequirement(__int64 a1, __int64 a2, __int64 a3, _
   ULONGLONG v31; // rdx
   ULONGLONG v32; // rax
   ULONGLONG v33; // rcx
-  ULONGLONG TargetedProcessors; // r8
-  ULONGLONG *v35; // r15
+  _LARGE_INTEGER MaximumAddress; // r8
+  unsigned int *v35; // r15
   ULONGLONG v36; // r8
   int MinimumAddress; // [rsp+20h] [rbp-40h]
   ULONGLONG Alignment; // [rsp+40h] [rbp-20h] BYREF
@@ -130,8 +130,8 @@ LABEL_21:
       v22 = (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(v18 + a1);
       if ( *(_BYTE *)Pool2 == 1 )
       {
-        NullResourceRequirement((_WORD *)a2);
-        NullResourceRequirement((_WORD *)a3);
+        NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a2);
+        NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a3);
         NullResourceRequirement(a4);
 LABEL_65:
         ExFreePoolWithTag(Pool2, 'BicP');
@@ -215,14 +215,14 @@ LABEL_65:
       {
         *(_OWORD *)&a4->Option = *(_OWORD *)a3;
         *(_OWORD *)&a4->u.BusNumber.MaxBusNumber = *(_OWORD *)(a3 + 16);
-        TargetedProcessors = a4->u.Interrupt.TargetedProcessors;
-        if ( *((_QWORD *)v12 + 1) <= TargetedProcessors )
+        MaximumAddress = a4->u.Port.MaximumAddress;
+        if ( *((_QWORD *)v12 + 1) <= MaximumAddress.QuadPart )
         {
-          TargetedProcessors = *((_QWORD *)v12 + 1);
+          MaximumAddress = *(_LARGE_INTEGER *)(v12 + 8);
         }
         else
         {
-          *((_QWORD *)v12 + 1) = TargetedProcessors;
+          *((_LARGE_INTEGER *)v12 + 1) = MaximumAddress;
           *((_QWORD *)v12 + 2) = 0x40000000LL;
         }
         v28 = 0xFFFFFFFFLL;
@@ -230,18 +230,18 @@ LABEL_65:
         {
           *((_QWORD *)v12 + 3) = 0xFFFFFFFFLL;
         }
-        v35 = (ULONGLONG *)(v12 + 16);
+        v35 = (unsigned int *)(v12 + 16);
         if ( !v26 )
         {
           a4->u.Port.Length = *((_DWORD *)v12 + 2);
-          a4->u.Port.Alignment = *(_DWORD *)v35;
+          a4->u.Port.Alignment = *v35;
 LABEL_51:
           if ( *(_BYTE *)(a2 + 1) )
           {
             v29 = *(_DWORD *)(a2 + 8);
             if ( v29 != *(_DWORD *)(a3 + 8) || v29 % *(_DWORD *)(a3 + 12) )
             {
-              NullResourceRequirement((_WORD *)a2);
+              NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a2);
             }
           }
           if ( Pool2[3] && (*(_QWORD *)(a3 + 24) & 0xFFFFFFFF00000000uLL) != 0 )
@@ -254,7 +254,7 @@ LABEL_51:
             {
               *(_QWORD *)(a3 + 24) = v30 + *(_QWORD *)(a3 + 24) - v31;
             }
-            NullResourceRequirement((_WORD *)a2);
+            NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a2);
           }
           if ( *((_QWORD *)v12 + 3) && a4->Type && (a4->u.Port.MaximumAddress.QuadPart & 0xFFFFFFFF00000000uLL) != 0 )
           {
@@ -272,8 +272,8 @@ LABEL_51:
         if ( RtlIoEncodeMemIoResource(
                a4,
                a4->Type,
-               TargetedProcessors,
-               *v35,
+               MaximumAddress.QuadPart,
+               *(_QWORD *)v35,
                a4->u.Port.MinimumAddress.QuadPart,
                a4->u.Interrupt.TargetedProcessors) < 0 )
         {
@@ -291,7 +291,7 @@ LABEL_51:
             a4,
             a4->Type,
             v36,
-            *v35,
+            *(_QWORD *)v35,
             a4->u.Port.MinimumAddress.QuadPart,
             a4->u.Interrupt.TargetedProcessors);
           *((_QWORD *)v12 + 1) = RtlIoDecodeMemIoResource(a4, (PULONGLONG)v12 + 2, 0LL, 0LL);

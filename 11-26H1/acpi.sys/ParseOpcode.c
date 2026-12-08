@@ -36,7 +36,7 @@ __int64 __fastcall ParseOpcode(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int8 *v7; // rbx
   __int64 v8; // rax
   __int64 v9; // r14
-  char *v10; // rdx
+  CHAR *v10; // rdx
   unsigned int NameSpaceObjectNoLock; // edi
   int v12; // eax
   __int64 v13; // rbx
@@ -72,34 +72,34 @@ __int64 __fastcall ParseOpcode(__int64 a1, __int64 a2, __int64 a3)
   _QWORD *i; // rcx
   __int64 v45; // rax
   __int64 v46; // r8
-  char *v47; // rbx
+  CHAR *v47; // rbx
   __int64 v48; // rdx
   __int64 v49; // r8
   void *v50; // rcx
   unsigned int v51; // ecx
   unsigned __int8 *v52; // r8
-  char *v53; // rdx
+  CHAR *v53; // rdx
   __int64 v54; // rbx
   void *v56; // rax
   int v57; // r8d
   __int64 v58; // rdx
   __int64 v59; // r8
   __int64 v60; // rax
-  char v61; // al
+  CHAR v61; // al
   size_t v62; // rbx
   __int64 v63; // r15
   __int64 v64; // r8
   const char *v65; // r9
   __int64 v66; // rcx
-  char *v67; // rax
+  CHAR *v67; // rax
   bool v68; // cf
   __int64 v69; // rcx
   unsigned __int8 v70; // al
   __int64 v71; // r8
   int v72; // r11d
-  char *v73; // r9
+  CHAR *v73; // r9
   unsigned int v74; // edx
-  char *v75; // rax
+  CHAR *v75; // rax
   __int64 v76; // r8
   unsigned __int64 v77; // r10
   _BYTE *Pool2; // rsi
@@ -110,19 +110,19 @@ __int64 __fastcall ParseOpcode(__int64 a1, __int64 a2, __int64 a3)
   __int16 v83; // ax
   int v84; // r10d
   unsigned __int64 v85; // r9
-  char *v86; // rcx
+  CHAR *v86; // rcx
   __int64 v87; // rdx
   const char *v88; // r8
   __int64 v89; // rcx
-  char v90; // al
+  CHAR v90; // al
   int v91; // r11d
   unsigned int v92; // r8d
-  char *v93; // rax
+  CHAR *v93; // rax
   __int64 v94; // r9
   unsigned __int64 v95; // r10
   int v96; // r10d
   unsigned __int64 v97; // r9
-  char *v98; // rcx
+  CHAR *v98; // rcx
   __int64 v99; // rdx
   const char *v100; // r8
   int v101; // eax
@@ -194,7 +194,7 @@ LABEL_5:
   v8 = *v7;
   if ( (_BYTE)v8 == 91 )
   {
-    v10 = (char *)(v7 + 1);
+    v10 = (CHAR *)(v7 + 1);
     v9 = 0LL;
     *(_QWORD *)(a1 + 120) = v7 + 1;
     for ( i = &ExOpcodeTable; i[1]; i += 2 )
@@ -209,7 +209,7 @@ LABEL_5:
   else
   {
     v9 = (__int64)*(&OpcodeTable + v8);
-    v10 = *(char **)(a1 + 120);
+    v10 = *(CHAR **)(a1 + 120);
   }
   if ( !v9 )
   {
@@ -225,7 +225,7 @@ LABEL_5:
       }
       if ( dword_14008AC50[4 * v12] == -1072431103 )
       {
-        RtlStringCchPrintfA(&::pszDest, 0x100uLL, "AMLI_ERROR(%08x): %s", -1072431103, (&off_14008AC58)[2 * v12]);
+        RtlStringCchPrintfA(::pszDest, 0x100uLL, "AMLI_ERROR(%08x): %s", -1072431103, (&off_14008AC58)[2 * v12]);
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_SF_Ds(WPP_GLOBAL_Control->AutoLogContext, v15, v16, v17, UserData, 1, (&off_14008AC58)[v13]);
@@ -343,7 +343,7 @@ LABEL_196:
         AcpiDiagTraceAmlError(a1, -1072431103);
         v52 = *(unsigned __int8 **)(a1 + 120);
         v51 = 128;
-        v53 = (char *)*v52;
+        v53 = (CHAR *)*v52;
         goto LABEL_71;
       }
       if ( (_BYTE)v43 == 0xFF )
@@ -412,7 +412,7 @@ LABEL_46:
     AcpiDiagTraceAmlError(a1, -1072431103);
     v52 = *(unsigned __int8 **)(a1 + 120);
     v51 = 140;
-    v53 = (char *)*v52;
+    v53 = (CHAR *)*v52;
 LABEL_71:
     PrintDebugMessage(v51, v53, v52, 0LL, 0LL);
     return NameSpaceObjectNoLock;
@@ -421,7 +421,7 @@ LABEL_71:
   {
     v45 = *(_QWORD *)(a1 + 96);
     v46 = (unsigned int)(unsigned __int8)*v10 - 104;
-    v47 = (char *)(unsigned int)v46;
+    v47 = (CHAR *)(unsigned int)v46;
     if ( (unsigned int)v46 < *(_DWORD *)(v45 + 60) )
     {
       NameSpaceObjectNoLock = 0;
@@ -568,12 +568,12 @@ LABEL_107:
                   --v77;
                 }
                 while ( v77 );
-                v75 = (char *)((__PAIR128__((unsigned __int64)v75, v77) - 1) >> 64);
+                v75 = (CHAR *)((__PAIR128__((unsigned __int64)v75, v77) - 1) >> 64);
               }
               *v75 = 0;
             }
             *(_QWORD *)(a1 + 120) += 4LL;
-            v73 = *(char **)(a1 + 120);
+            v73 = *(CHAR **)(a1 + 120);
             if ( !--v72 )
             {
               goto LABEL_118;
@@ -608,11 +608,11 @@ LABEL_107:
                     --v85;
                   }
                   while ( v85 );
-                  v86 = (char *)((__PAIR128__((unsigned __int64)v86, v85) - 1) >> 64);
+                  v86 = (CHAR *)((__PAIR128__((unsigned __int64)v86, v85) - 1) >> 64);
                 }
                 *v86 = 0;
               }
-              v73 = *(char **)(a1 + 120);
+              v73 = *(CHAR **)(a1 + 120);
               LODWORD(v69) = v84;
             }
           }
@@ -733,12 +733,12 @@ LABEL_156:
                 --v95;
               }
               while ( v95 );
-              v93 = (char *)((__PAIR128__((unsigned __int64)v93, v95) - 1) >> 64);
+              v93 = (CHAR *)((__PAIR128__((unsigned __int64)v93, v95) - 1) >> 64);
             }
             *v93 = 0;
           }
           *(_QWORD *)(a1 + 120) += 4LL;
-          v10 = *(char **)(a1 + 120);
+          v10 = *(CHAR **)(a1 + 120);
           if ( !--v91 )
           {
             goto LABEL_118;
@@ -773,11 +773,11 @@ LABEL_156:
                   --v97;
                 }
                 while ( v97 );
-                v98 = (char *)((__PAIR128__((unsigned __int64)v98, v97) - 1) >> 64);
+                v98 = (CHAR *)((__PAIR128__((unsigned __int64)v98, v97) - 1) >> 64);
               }
               *v98 = 0;
             }
-            v10 = *(char **)(a1 + 120);
+            v10 = *(CHAR **)(a1 + 120);
             LODWORD(v89) = v96;
           }
         }

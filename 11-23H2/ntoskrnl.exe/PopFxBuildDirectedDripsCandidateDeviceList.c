@@ -13,7 +13,7 @@ signed __int32 __fastcall PopFxBuildDirectedDripsCandidateDeviceList(_QWORD *a1)
 {
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR i; // rdi
-  _QWORD *v4; // rcx
+  _QWORD **v4; // rcx
   _QWORD *v5; // rax
 
   a1[1] = a1;
@@ -27,9 +27,9 @@ signed __int32 __fastcall PopFxBuildDirectedDripsCandidateDeviceList(_QWORD *a1)
     if ( (_InterlockedCompareExchange((volatile signed __int32 *)(i + 824), 0, 0) & 0x40) != 0 )
     {
       PopFxAddRefDevice(i);
-      v4 = (_QWORD *)a1[1];
+      v4 = (_QWORD **)a1[1];
       v5 = (_QWORD *)(i + 872);
-      if ( (_QWORD *)*v4 != a1 )
+      if ( *v4 != a1 )
       {
         __fastfail(3u);
       }
@@ -41,7 +41,7 @@ signed __int32 __fastcall PopFxBuildDirectedDripsCandidateDeviceList(_QWORD *a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopFxDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopFxDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxDeviceListLock);
   }
   return KeAbPostRelease((ULONG_PTR)&PopFxDeviceListLock);
 }

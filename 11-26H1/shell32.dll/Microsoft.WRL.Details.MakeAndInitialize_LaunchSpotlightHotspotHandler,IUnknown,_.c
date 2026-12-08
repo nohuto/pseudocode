@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<LaunchSpotlightHot
   void *v2; // rax
   int CanCastTo; // edi
   LaunchSpotlightHotspotHandler *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // r9
   volatile int *v7; // rdx
   void *v9; // [rsp+30h] [rbp+8h] BYREF

@@ -176,7 +176,7 @@ LABEL_17:
     }
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_RecoverStuckPresentationReadiness>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RecoverStuckPresentationReadiness>::GetImpl'::`2'::impl) )
     {
-      *(_QWORD *)(a1 + 128) = *std::chrono::steady_clock::now((__int64 *)&v29);
+      *(_QWORD *)(a1 + 128) = *std::chrono::steady_clock::now((RTL_SRWLOCK *)&v29);
     }
     v9 = 0;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);

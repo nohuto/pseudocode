@@ -18,7 +18,7 @@
 void __fastcall DXGGLOBAL::IterateProcessAndApplyCSFn(__int64 a1, int a2)
 {
   __int64 v4; // rdi
-  _QWORD *v5; // r14
+  __int64 v5; // r14
   _QWORD *i; // rbx
   _QWORD *v7; // rax
   __int64 v8; // rcx
@@ -42,8 +42,8 @@ void __fastcall DXGGLOBAL::IterateProcessAndApplyCSFn(__int64 a1, int a2)
   KeEnterCriticalRegion();
   ExAcquirePushLockSharedEx((PULONG_PTR)(a1 + 432), 0);
   _InterlockedIncrement((volatile signed __int32 *)(a1 + 448));
-  v5 = (_QWORD *)(a1 + 416);
-  for ( i = *(_QWORD **)(a1 + 416); i != v5 && i && i != (_QWORD *)8; i = (_QWORD *)*i )
+  v5 = a1 + 416;
+  for ( i = *(_QWORD **)(a1 + 416); i != (_QWORD *)v5 && i && i != (_QWORD *)8; i = (_QWORD *)*i )
   {
     DXGPROCESS::AcquireReference((DXGPROCESS *)(i - 1));
     v7 = operator new(0x18uLL, 0x4B677844u, POOL_FLAG_PAGED);

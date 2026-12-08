@@ -49,7 +49,7 @@ __int64 __fastcall EtwpInitializeSiloState(PESILO Silo, __int64 a2)
   signed __int64 v26; // rdx
   signed __int64 v27; // rtt
 
-  v4 = *((_QWORD *)PsGetServerSiloGlobals((__int64)Silo) + 104);
+  v4 = *((_QWORD *)PsGetServerSiloGlobals(Silo) + 104);
   v6 = 0;
   IsHostSilo = PsIsHostSilo(v5);
   if ( IsHostSilo )

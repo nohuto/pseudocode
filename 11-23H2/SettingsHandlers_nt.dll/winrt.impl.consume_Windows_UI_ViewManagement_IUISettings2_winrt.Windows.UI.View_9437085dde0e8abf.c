@@ -10,31 +10,31 @@
 
 // Hidden C++ exception states: #wind=1
 double __fastcall winrt::impl::consume_Windows_UI_ViewManagement_IUISettings2<winrt::Windows::UI::ViewManagement::UISettings>::TextScaleFactor(
-        __int64 *a1)
+        struct IUnknown *a1)
 {
-  __int64 v1; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v2; // eax
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+  IUnknownVtbl *v4; // [rsp+30h] [rbp+8h] BYREF
+  IUnknownVtbl *v5; // [rsp+38h] [rbp+10h] BYREF
   double v6; // [rsp+40h] [rbp+18h] BYREF
 
   v6 = 0.0;
-  v1 = *a1;
-  if ( v1 )
+  lpVtbl = a1->lpVtbl;
+  if ( lpVtbl )
   {
     v4 = 0LL;
-    (**(void (__fastcall ***)(__int64, void *, __int64 *))v1)(
-      v1,
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, IUnknownVtbl **))lpVtbl->QueryInterface)(
+      lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::UI::ViewManagement::IUISettings2>,
       &v4);
-    v1 = v4;
+    lpVtbl = v4;
   }
-  v5 = v1;
-  v2 = (*(__int64 (__fastcall **)(__int64, double *))(*(_QWORD *)v1 + 48LL))(v1, &v6);
+  v5 = lpVtbl;
+  v2 = (*((__int64 (__fastcall **)(IUnknownVtbl *, double *))lpVtbl->QueryInterface + 6))(lpVtbl, &v6);
   if ( v2 < 0 )
   {
     winrt::throw_hresult(v2);
   }
-  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v5);
+  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v5);
   return v6;
 }

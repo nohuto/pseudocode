@@ -78,7 +78,7 @@ NTSTATUS __stdcall NtImpersonateAnonymousToken(HANDLE ThreadHandle)
   }
   if ( _bittest((const signed __int32 *)ClientToken + 50, 0xEu) )
   {
-    AnonymousToken = SepGetAnonymousToken((__int64)ClientToken, &Token);
+    AnonymousToken = SepGetAnonymousToken((_EJOB *)ClientToken, &Token);
     if ( AnonymousToken >= 0 )
     {
       AnonymousToken = PsImpersonateClient((PETHREAD)Object, Token, 1u, 0, SecurityImpersonation);

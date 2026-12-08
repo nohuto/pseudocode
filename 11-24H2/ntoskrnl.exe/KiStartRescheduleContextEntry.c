@@ -74,8 +74,7 @@ void __fastcall KiStartRescheduleContextEntry(
       }
       v10 = 1;
     }
-    if ( (*((_DWORD *)&NextThread->0 + 1) & 0x400000) != 0
-      && KiIsThreadStateControlledByProcessor((__int64)NextThread, (__int64)a2) )
+    if ( (*((_DWORD *)&NextThread->0 + 1) & 0x400000) != 0 && KiIsThreadStateControlledByProcessor(NextThread, a2) )
     {
       KiUpdateVPBackingThreadPriority((ULONG_PTR)NextThread, (__int64)a2, v15, 1);
     }

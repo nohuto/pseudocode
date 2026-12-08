@@ -126,7 +126,7 @@ LABEL_32:
     *(_QWORD *)(v13 + 8) = v14;
     if ( v12[3] >> 2 == 1LL )
     {
-      KeSignalGate(v12[4], 0);
+      KeSignalGate((_KGATE *)v12[4], 0);
     }
     else if ( v12[3] >> 2 == 3LL )
     {

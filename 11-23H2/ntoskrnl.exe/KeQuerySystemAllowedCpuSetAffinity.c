@@ -35,7 +35,7 @@ ULONGLONG __fastcall KeQuerySystemAllowedCpuSetAffinity(unsigned __int16 *a1, UL
     *a1 = 1;
     if ( v6 )
     {
-      KiCopyAffinityEx((__int64)a1, a1[1], (unsigned __int16 *)KeActiveProcessors);
+      KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)a1, a1[1], (unsigned __int16 *)KeActiveProcessors);
       goto LABEL_4;
     }
     v7 = (unsigned __int16)KiActiveGroups;

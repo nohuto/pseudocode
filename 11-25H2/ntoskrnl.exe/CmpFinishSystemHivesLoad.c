@@ -169,7 +169,7 @@ _KAFFINITY_EX *__fastcall CmpFinishSystemHivesLoad(PRKEVENT Event)
     KiUnstackDetachProcess((__int64)&v73.StaticBitmap[2], 0);
     if ( CmRmSystem )
     {
-      TmEnableCallbacks(*((PKRESOURCEMANAGER *)CmRmSystem + 7), CmKtmNotification, CmRmSystem);
+      TmEnableCallbacks(*((PKRESOURCEMANAGER *)CmRmSystem + 7), (PTM_RM_NOTIFICATION)CmKtmNotification, CmRmSystem);
       CmRmFinalizeRecovery((__int64)CmRmSystem);
     }
   }
@@ -500,7 +500,7 @@ LABEL_74:
     KiUnstackDetachProcess((__int64)&v73.StaticBitmap[2], 0);
     if ( CmRmSystem )
     {
-      TmEnableCallbacks(*((PKRESOURCEMANAGER *)CmRmSystem + 7), CmKtmNotification, CmRmSystem);
+      TmEnableCallbacks(*((PKRESOURCEMANAGER *)CmRmSystem + 7), (PTM_RM_NOTIFICATION)CmKtmNotification, CmRmSystem);
       CmRmFinalizeRecovery((__int64)CmRmSystem);
     }
     CmpMountPreloadedHives();

@@ -53,7 +53,7 @@ __int64 __fastcall CmpCreateHiveRootCell(
   __int64 *v23; // rax
   __int64 *v24; // rsi
   int v25; // eax
-  __int64 v26; // rsi
+  _EX_RUNDOWN_REF *v26; // rsi
   __int64 v27; // rax
   int v28; // ecx
   PVOID v29; // r12
@@ -129,7 +129,7 @@ LABEL_13:
               0,
               1,
               0,
-              v37 + 32,
+              (PSECURITY_SUBJECT_CONTEXT)(v37 + 32),
               (GENERIC_MAPPING *)((char *)CmKeyObjectType + 76),
               0LL);
       SecurityDescriptorNode = v19;
@@ -175,13 +175,13 @@ LABEL_13:
       }
       HvMarkBaseBlockDirty(*(_QWORD *)(a4 + 48));
       v25 = HvCheckAndUpdateHiveBackupTimeStamp(*(_QWORD *)(a4 + 48));
-      v26 = *(_QWORD *)(a4 + 48);
+      v26 = *(_EX_RUNDOWN_REF **)(a4 + 48);
       SecurityDescriptorNode = v25;
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v26 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v26[10], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v26 + 80));
+        ExfTryToWakePushLock(v26 + 10);
       }
-      KeAbPostRelease(v26 + 80);
+      KeAbPostRelease((ULONG_PTR)&v26[10]);
       if ( SecurityDescriptorNode >= 0 )
       {
         v27 = *(_QWORD *)(BugCheckParameter2 + 64);

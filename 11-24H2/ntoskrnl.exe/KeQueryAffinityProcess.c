@@ -10,11 +10,11 @@
  *     KiReleaseProcessLockShared
  */
 
-__int64 __fastcall KeQueryAffinityProcess(__int64 a1, struct _KAFFINITY_EX *a2, _OWORD *a3, _OWORD *a4, _WORD *a5)
+__int64 __fastcall KeQueryAffinityProcess(_KPROCESS *a1, struct _KAFFINITY_EX *a2, _OWORD *a3, _OWORD *a4, _WORD *a5)
 {
   unsigned __int8 CurrentIrql; // si
   __int64 v10; // rdx
-  _OWORD *v12; // rax
+  _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *IdealProcessorAssignmentBlock; // rax
 
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -22,24 +22,24 @@ __int64 __fastcall KeQueryAffinityProcess(__int64 a1, struct _KAFFINITY_EX *a2, 
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
-  KiCopyAffinityEx(a2, a2->Size, *(struct _KAFFINITY_EX **)(a1 + 80));
+  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
+  KiCopyAffinityEx(a2, a2->Size, a1->Affinity);
   if ( a3 )
   {
-    *a3 = *(_OWORD *)(a1 + 152);
+    *a3 = a1->ActiveGroupsMask;
   }
   if ( a4 )
   {
-    v12 = *(_OWORD **)(a1 + 184);
-    *a4 = v12[9];
-    a4[1] = v12[10];
-    a4[2] = v12[11];
-    a4[3] = v12[12];
+    IdealProcessorAssignmentBlock = a1->IdealProcessorAssignmentBlock;
+    *a4 = *(_OWORD *)IdealProcessorAssignmentBlock->IdealNode;
+    a4[1] = *(_OWORD *)&IdealProcessorAssignmentBlock->IdealNode[8];
+    a4[2] = *(_OWORD *)&IdealProcessorAssignmentBlock->IdealNode[16];
+    a4[3] = *(_OWORD *)&IdealProcessorAssignmentBlock->IdealNode[24];
   }
   if ( a5 )
   {
-    *a5 = *(_WORD *)(a1 + 416);
+    *a5 = a1->PrimaryGroup;
   }
   LOBYTE(v10) = CurrentIrql;
-  return KiReleaseProcessLockShared(a1, v10);
+  return KiReleaseProcessLockShared((__int64)a1, v10);
 }

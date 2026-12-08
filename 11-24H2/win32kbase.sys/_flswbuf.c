@@ -6,8 +6,8 @@
  *     <none>
  */
 
-__int64 __fastcall flswbuf(__int64 a1, __int64 a2)
+__int64 __fastcall flswbuf(__int64 a1, FILE *a2)
 {
-  *(_DWORD *)(a2 + 24) |= 0x20u;
+  a2->_flag |= 0x20u;
   return 0xFFFFLL;
 }

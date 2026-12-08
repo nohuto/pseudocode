@@ -171,7 +171,7 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
   char v4; // al
   __int64 v5; // rcx
   __int64 v6; // rcx
-  __int64 v7; // rdx
+  unsigned __int64 v7; // rdx
   int v8; // eax
   volatile signed __int32 *v9; // rcx
   __int64 retaddr; // [rsp+38h] [rbp+0h]
@@ -224,7 +224,7 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
     v9 = (volatile signed __int32 *)(v6 + 4 * v7);
     if ( (v8 & 0x3FFFFFFF) != 0 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         _InterlockedAnd(v9, 0xBFFFFFFF);
         _InterlockedDecrement(v9);
@@ -240,7 +240,7 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
       {
         KeBugCheckEx(0x10u, (ULONG_PTR)v9, 0x100uLL, 0LL, 0LL);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         *v9 = 0;
       }

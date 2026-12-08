@@ -80,7 +80,7 @@ NTSTATUS NtWaitForWorkViaWorkerFactory(
   int v31; // edx
   unsigned __int64 *v32; // r15
   unsigned __int8 v33; // r11
-  _QWORD *v34; // rdx
+  struct _KLOCK_ENTRY *v34; // rdx
   __int64 v35; // rax
   BOOLEAN v36; // al
   signed __int64 v37; // rcx
@@ -231,7 +231,7 @@ NTSTATUS NtWaitForWorkViaWorkerFactory(
                   }
                   else if ( v55 )
                   {
-                    KeReleaseSemaphoreEx(v55 + 1304, 1, 1, v28, 5, 0LL);
+                    KeReleaseSemaphoreEx((_KSEMAPHORE *)(v55 + 1304), 1, 1, v28, 5, 0LL);
                   }
                   else if ( (v57 & 1) != 0 )
                   {
@@ -294,7 +294,7 @@ NTSTATUS NtWaitForWorkViaWorkerFactory(
           LockHandle.OldIrql = v33;
           if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
           {
-            v34 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v32, (__int64)&LockHandle);
+            v34 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v32, (__int64)&LockHandle);
             if ( v34 )
             {
               KxWaitForLockOwnerShip((__int64)&LockHandle, v34);

@@ -33,7 +33,7 @@ void __fastcall DXGSESSIONMGR::~DXGSESSIONMGR(DXGSESSIONMGR *this, __int64 a2, _
   }
   if ( *((DXGSESSIONMGR **)this + 40) != (DXGSESSIONMGR *)((char *)this + 320) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 5360;
     DxgkLogInternalTriageEvent(
       0LL,

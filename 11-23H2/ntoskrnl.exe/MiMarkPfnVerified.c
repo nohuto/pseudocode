@@ -109,7 +109,7 @@ char __fastcall MiMarkPfnVerified(ULONG_PTR BugCheckParameter2, char a2)
         SchedulerAssist[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

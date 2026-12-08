@@ -23,10 +23,10 @@ __int64 __fastcall EtwTraceEvent(unsigned __int16 a1, unsigned __int16 *a2, unsi
   unsigned __int16 *v6; // r12
   int v7; // edi
   __int64 v8; // r13
-  __int64 v9; // rsi
+  struct _ETW_SILODRIVERSTATE *v9; // rsi
   char v10; // bl
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v12; // r8
+  _EX_RUNDOWN_REF_CACHE_AWARE *v12; // r8
   signed __int64 *v13; // r9
   signed __int64 v14; // rax
   signed __int64 v15; // rtt
@@ -58,7 +58,7 @@ __int64 __fastcall EtwTraceEvent(unsigned __int16 a1, unsigned __int16 *a2, unsi
   int v42; // [rsp+44h] [rbp-1B4h]
   int v43; // [rsp+48h] [rbp-1B0h]
   unsigned int v45; // [rsp+58h] [rbp-1A0h]
-  __int64 v46; // [rsp+60h] [rbp-198h]
+  struct _ETW_SILODRIVERSTATE *v46; // [rsp+60h] [rbp-198h]
   __int64 v48; // [rsp+78h] [rbp-180h] BYREF
   __int128 v49; // [rsp+80h] [rbp-178h] BYREF
   __int64 v50; // [rsp+90h] [rbp-168h]
@@ -79,14 +79,14 @@ __int64 __fastcall EtwTraceEvent(unsigned __int16 a1, unsigned __int16 *a2, unsi
   v45 = a1;
   if ( a5 )
   {
-    v9 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+    v9 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
   }
   else
   {
-    v9 = EtwpHostSiloState;
+    v9 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
   }
   v46 = v9;
-  if ( (unsigned int)v8 >= *(_DWORD *)(v9 + 16) )
+  if ( (unsigned int)v8 >= v9->MaxLoggers )
   {
     return (unsigned int)-1073741816;
   }
@@ -96,8 +96,8 @@ __int64 __fastcall EtwTraceEvent(unsigned __int16 a1, unsigned __int16 *a2, unsi
     _mm_lfence();
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v12 = *(_QWORD *)(*(_QWORD *)(v9 + 704) + 8 * v8);
-    v13 = (signed __int64 *)(*(_QWORD *)v12 + *(_DWORD *)(v12 + 16) * (KeGetPcr()->Prcb.Number % *(_DWORD *)(v12 + 20)));
+    v12 = v9->EtwpLoggerRundown[v8];
+    v13 = (signed __int64 *)((char *)v12->RunRefs + v12->RunRefSize * (KeGetPcr()->Prcb.Number % v12->Number));
     _m_prefetchw(v13);
     v14 = *v13;
     while ( (v14 & 1) == 0 )
@@ -115,7 +115,7 @@ __int64 __fastcall EtwTraceEvent(unsigned __int16 a1, unsigned __int16 *a2, unsi
   }
 LABEL_10:
   _mm_lfence();
-  v16 = *(_QWORD *)(*(_QWORD *)(v9 + 712) + 8 * v8);
+  v16 = (ULONG_PTR)v9->EtwpLoggerContext[v8];
   if ( (v16 & 1) != 0 )
   {
     EtwpCloseLogger(v45, v9, v10);
@@ -303,7 +303,7 @@ LABEL_36:
 LABEL_69:
   if ( v10 )
   {
-    ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(v9 + 704) + 8LL * v45), 1u);
+    ExReleaseRundownProtectionCacheAwareEx(v9->EtwpLoggerRundown[v45], 1u);
     KeLeaveCriticalRegionThread();
   }
   return v40;

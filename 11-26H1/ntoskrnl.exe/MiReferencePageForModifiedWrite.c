@@ -21,7 +21,7 @@ __int64 __fastcall MiReferencePageForModifiedWrite(ULONG_PTR BugCheckParameter2,
 {
   unsigned __int64 v3; // rcx
   __int64 v5; // r15
-  char v6; // si
+  __int64 v6; // rsi
   char v7; // r12
   struct _KPRCB *CurrentPrcb; // rdx
   signed __int32 CachedResidentAvailable; // eax
@@ -49,7 +49,7 @@ __int64 __fastcall MiReferencePageForModifiedWrite(ULONG_PTR BugCheckParameter2,
     v6 = (*(_QWORD *)(BugCheckParameter2 + 16) & 0x400) != 0;
     if ( (a2 & 2) != 0 )
     {
-      v6 = ((*(_QWORD *)(BugCheckParameter2 + 16) & 0x400LL) != 0) + 2;
+      LOBYTE(v6) = ((*(_QWORD *)(BugCheckParameter2 + 16) & 0x400LL) != 0) + 2;
     }
     v7 = 4;
     if ( (v6 & 2) == 0 )

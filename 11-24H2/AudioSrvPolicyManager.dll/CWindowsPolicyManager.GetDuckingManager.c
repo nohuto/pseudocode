@@ -13,10 +13,10 @@ __int64 __fastcall CWindowsPolicyManager::GetDuckingManager(
         struct IAudioDuckingManager **a2)
 {
   __int64 v2; // r8
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   __int64 v4; // r8
   _QWORD *v5; // r9
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _QWORD *v7; // r9
   __int64 v8; // r10
 

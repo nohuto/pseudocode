@@ -66,7 +66,7 @@ __int64 __fastcall CDecodeStream::FilterAccess(CDecodeStream *this)
         }
         else
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
         }
       }
     }

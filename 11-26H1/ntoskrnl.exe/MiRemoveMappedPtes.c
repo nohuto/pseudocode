@@ -25,7 +25,7 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
   unsigned int *v9; // rax
   ULONG_PTR v10; // rsi
   unsigned __int64 v11; // rbx
-  BOOL v12; // ebp
+  _BOOL8 v12; // rbp
   KIRQL v13; // r14
   __int64 v14; // rcx
   unsigned __int64 v15; // rdx
@@ -60,7 +60,7 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
   }
   if ( (v7 & 0xC) == 0xC )
   {
-    MiDecommitPages((v4 >> 9) & 0xFFFFFFF8, v3 >> 12, v6, 0, 0LL, 80, 0LL, (__int64)v17);
+    MiDecommitPages(((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, v3 >> 12, v6, 0LL, 0LL, 80, 0LL, (__int64)v17);
   }
   else
   {

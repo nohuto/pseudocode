@@ -15,7 +15,7 @@ __int64 StateMachineCreate()
   _RTL_CRITICAL_SECTION *v2; // rax
   __int64 v3; // rcx
   unsigned int v4; // edi
-  CUser *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   unsigned __int16 v6; // dx
   _RTL_CRITICAL_SECTION **v8; // [rsp+58h] [rbp+20h] BYREF
 
@@ -27,15 +27,15 @@ __int64 StateMachineCreate()
   {
     v4 = 14;
     v5 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_14;
     }
     v6 = 27;
 LABEL_10:
-    WPP_SF_(*((_QWORD *)v5 + 2), v6, (__int64)&WPP_3a199ac4e79f3515431425cc83caa3dd_Traceguids);
+    WPP_SF_(v5->Logger, v6, (__int64)&WPP_3a199ac4e79f3515431425cc83caa3dd_Traceguids);
     goto LABEL_14;
   }
   *((_DWORD *)v0 + 10) = 2;
@@ -47,9 +47,9 @@ LABEL_10:
   {
     v4 = 14;
     v5 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_14;
     }

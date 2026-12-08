@@ -25,11 +25,16 @@ void __fastcall AccountsSettingsUI::AddErrorHeaderInfo(AccountsSettingsUI *this,
     memset(v7, 0, 24);
     v9 = 0LL;
     v8 = 0;
-    if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, a2, v6, (const unsigned __int16 **)&v9, &v8)
+    if ( Windows::Internal::ResourceString::FindAndSize(
+           (HINSTANCE)&_ImageBase,
+           a2,
+           v6,
+           (const unsigned __int16 **)&v9,
+           &v8)
       && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                 (LPVOID *)v7,
                 (__int64)v9,
-                v8) >= 0
+                (IRawElementProviderSimple *)v8) >= 0
       && (int)DUI_SetElementTextAndAccName(Descendent, v7[0], (unsigned __int64)&_ImageBase) >= 0 )
     {
       DirectUI::Element::SetLayoutPos((__int64)Descendent, 1LL);

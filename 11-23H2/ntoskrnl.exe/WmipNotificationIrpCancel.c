@@ -16,8 +16,8 @@ void __fastcall WmipNotificationIrpCancel(__int64 a1, IRP *a2)
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLockAtDpcLevel(&WmipCancelSpinLock, &LockHandle);
-  WmipClearIrpObjectList((__int64)a2);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  WmipClearIrpObjectList(a2);
+  KxReleaseQueuedSpinLock(&LockHandle);
   KeReleaseQueuedSpinLock(7uLL, a2->CancelIrql);
   a2->IoStatus.Information = 0LL;
   a2->IoStatus.Status = STATUS_CANCELLED;

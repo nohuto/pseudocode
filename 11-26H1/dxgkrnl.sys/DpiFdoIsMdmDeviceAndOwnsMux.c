@@ -7,32 +7,32 @@
  *     DpiAcpiPrepareDisplayMuxSupport
  */
 
-__int64 __fastcall DpiFdoIsMdmDeviceAndOwnsMux(__int64 a1, unsigned __int8 *a2, bool *a3)
+__int64 __fastcall DpiFdoIsMdmDeviceAndOwnsMux(PDEVICE_OBJECT a1, unsigned __int8 *a2, bool *a3)
 {
-  __int64 v3; // rbx
+  char *DeviceExtension; // rbx
   __int64 result; // rax
 
-  v3 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   *a2 = 0;
   *a3 = 0;
-  if ( !v3 || *(_DWORD *)(v3 + 16) != 1953656900 || *(_DWORD *)(v3 + 20) != 2 )
+  if ( !DeviceExtension || *((_DWORD *)DeviceExtension + 4) != 1953656900 || *((_DWORD *)DeviceExtension + 5) != 2 )
   {
-    WdLogSingleEntry1(4LL, a1);
+    WdLogSingleEntry1(4LL, (__int64)a1);
     WdLogGlobalForLineNumber = 4828;
     return 3221225485LL;
   }
-  if ( !*(_BYTE *)(v3 + 1156) )
+  if ( !DeviceExtension[1156] )
   {
-    WdLogSingleEntry1(4LL, a1);
+    WdLogSingleEntry1(4LL, (__int64)a1);
     WdLogGlobalForLineNumber = 4838;
     return 3221225485LL;
   }
-  result = DpiAcpiPrepareDisplayMuxSupport((struct _FDO_CONTEXT *)v3);
+  result = DpiAcpiPrepareDisplayMuxSupport((struct _FDO_CONTEXT *)DeviceExtension);
   if ( (int)result >= 0 )
   {
     return DISPLAY_MUX_MGR::CheckMdmDeviceAndMuxOwnership(
              (const UNICODE_STRING ***)qword_14016B518,
-             (const struct _DISPLAYCONFIG_DISPLAYMUX_ADAPTER_SUPPORT *)(v3 + 6032),
+             (const struct _DISPLAYCONFIG_DISPLAYMUX_ADAPTER_SUPPORT *)(DeviceExtension + 6032),
              a2,
              a3);
   }

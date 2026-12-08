@@ -18,7 +18,7 @@ __int64 __fastcall TouchEdgeGestureManager::ShowTouchEdgeGripper(
         struct IImmersiveMonitor *a3,
         struct ITouchEdgeGripperEventHandler *a4)
 {
-  _QWORD *v8; // rsi
+  struct ITouchEdgeGripperEventHandler **v8; // rsi
   unsigned int v9; // edi
   int v10; // ebx
   const char *v11; // r9
@@ -43,7 +43,7 @@ __int64 __fastcall TouchEdgeGestureManager::ShowTouchEdgeGripper(
       &v15,
       (__int64 *)&v16,
       (__int64 *)&v17);
-    v8 = (_QWORD *)((char *)this + 72);
+    v8 = (struct ITouchEdgeGripperEventHandler **)((char *)this + 72);
     if ( *((struct ITouchEdgeGripperEventHandler **)this + 9) != a4 )
     {
       if ( *v8 )

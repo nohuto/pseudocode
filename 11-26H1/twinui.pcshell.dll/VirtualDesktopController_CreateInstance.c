@@ -35,7 +35,7 @@ LABEL_5:
   }
   v3 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController2,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController3,IVirtualDesktopControllerInternal,Microsoft::WRL::FtmBase>>(
          (__int64)v8,
-         (__int64)&GUID_0e5cbed4_2860_48f0_a7bb_38614ac683ad,
+         &GUID_0e5cbed4_2860_48f0_a7bb_38614ac683ad,
          a2);
   v4 = v3;
   if ( v3 < 0 )

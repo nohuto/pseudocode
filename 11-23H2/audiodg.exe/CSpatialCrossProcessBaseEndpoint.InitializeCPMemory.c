@@ -37,7 +37,7 @@ __int64 __fastcall CSpatialCrossProcessBaseEndpoint::InitializeCPMemory(
         struct ICrossProcessMemory **a10)
 {
   unsigned int v11; // r15d
-  unsigned int v12; // r13d
+  DWORD v12; // r13d
   unsigned int v13; // r12d
   unsigned __int64 v14; // rsi
   int MemoryRequirement; // eax

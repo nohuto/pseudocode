@@ -197,7 +197,7 @@ __int64 __fastcall UwpWindowManagerBridge::RuntimeClassInitialize(
   *v17 = 0LL;
   v70[0] = v20;
   v70[1] = (__int64)v64;
-  std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2___((__int64)&v66, &v67);
+  std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2___(&v66, &v67);
   if ( !v66._Id )
   {
     v21 = std::_Throw_Cpp_error(1LL);

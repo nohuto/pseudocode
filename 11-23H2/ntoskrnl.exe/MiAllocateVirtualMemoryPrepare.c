@@ -57,22 +57,23 @@ __int64 MiAllocateVirtualMemoryPrepare(__int64 a1, unsigned __int64 a2, ...)
   unsigned __int64 v42; // [rsp+58h] [rbp-50h]
   int v43; // [rsp+B8h] [rbp+10h]
   __int64 v44; // [rsp+C0h] [rbp+18h] BYREF
-  va_list va; // [rsp+C0h] [rbp+18h]
-  __int64 v46; // [rsp+C8h] [rbp+20h]
-  __int64 v47; // [rsp+D0h] [rbp+28h]
-  __int64 v48; // [rsp+D8h] [rbp+30h]
-  __int64 v49; // [rsp+E0h] [rbp+38h]
-  __int64 v50; // [rsp+E8h] [rbp+40h]
-  __int64 v51; // [rsp+F0h] [rbp+48h]
-  __int64 v52; // [rsp+F8h] [rbp+50h]
-  __int64 v53; // [rsp+100h] [rbp+58h]
-  __int64 v54; // [rsp+108h] [rbp+60h]
-  _QWORD *v55; // [rsp+110h] [rbp+68h]
+  __int64 v45; // [rsp+C8h] [rbp+20h]
+  __int64 v46; // [rsp+D0h] [rbp+28h]
+  __int64 v47; // [rsp+D8h] [rbp+30h]
+  __int64 v48; // [rsp+E0h] [rbp+38h]
+  __int64 v49; // [rsp+E8h] [rbp+40h]
+  __int64 v50; // [rsp+F0h] [rbp+48h]
+  __int64 v51; // [rsp+F8h] [rbp+50h]
+  __int64 v52; // [rsp+100h] [rbp+58h]
+  __int64 v53; // [rsp+108h] [rbp+60h]
+  _QWORD *v54; // [rsp+110h] [rbp+68h]
   va_list va1; // [rsp+118h] [rbp+70h] BYREF
+  va_list va; // [rsp+C0h] [rbp+18h]
 
   va_start(va1, a2);
   va_start(va, a2);
   v44 = va_arg(va1, _QWORD);
+  v45 = va_arg(va1, _QWORD);
   v46 = va_arg(va1, _QWORD);
   v47 = va_arg(va1, _QWORD);
   v48 = va_arg(va1, _QWORD);
@@ -81,45 +82,36 @@ __int64 MiAllocateVirtualMemoryPrepare(__int64 a1, unsigned __int64 a2, ...)
   v51 = va_arg(va1, _QWORD);
   v52 = va_arg(va1, _QWORD);
   v53 = va_arg(va1, _QWORD);
-  v54 = va_arg(va1, _QWORD);
-  v55 = va_arg(va1, _QWORD *);
+  v54 = va_arg(va1, _QWORD *);
   v2 = 0;
-  v3 = v54;
-  v4 = v46;
-  v5 = v49;
+  v3 = v53;
+  v4 = v45;
+  v5 = v48;
   v6 = a2;
   v42 = a2;
   Process = KeGetCurrentThread()->ApcState.Process;
   v40 = Process;
-  *(_QWORD *)(v54 + 96) = Process;
+  *(_QWORD *)(v53 + 96) = Process;
   v41 = 0LL;
   Object = 0LL;
   if ( a1 != -1 )
   {
-    v14 = ObpReferenceObjectByHandleWithTag(
-            a1,
-            8,
-            (int)PsProcessType,
-            (unsigned __int8)v50,
-            'mVmM',
-            (__int64)&Object,
-            0LL,
-            0LL);
+    v14 = ObpReferenceObjectByHandleWithTag(a1, 8, (__int64)PsProcessType, v49, 'mVmM', &Object, 0LL, 0LL);
     if ( v14 < 0 )
     {
       goto LABEL_84;
     }
     Process = Object;
-    v4 = v46;
+    v4 = v45;
     v40 = Object;
   }
-  v8 = v47;
-  v9 = v48 & 0xFFF807FF;
-  v10 = v51;
-  v11 = v48 & 0x7F800;
-  v12 = v48 & 0xFFF807FF;
-  v43 = v48 & 0x7F800;
-  v13 = v47;
+  v8 = v46;
+  v9 = v47 & 0xFFF807FF;
+  v10 = v50;
+  v11 = v47 & 0x7F800;
+  v12 = v47 & 0xFFF807FF;
+  v43 = v47 & 0x7F800;
+  v13 = v46;
   *(_QWORD *)(v3 + 88) = Process;
   *(_QWORD *)(v3 + 32) = v4;
   v14 = MiValidateAllocationType(v13, v10, v12);
@@ -171,7 +163,7 @@ __int64 MiAllocateVirtualMemoryPrepare(__int64 a1, unsigned __int64 a2, ...)
         v17 = 0x200000LL;
       }
       v19 = v16 & 0x1A;
-      LODWORD(v54) = v19;
+      LODWORD(v53) = v19;
       if ( (v16 & 0x1A) != 0 )
       {
         if ( ((v19 - 1) & v19) != 0 )
@@ -232,9 +224,9 @@ LABEL_18:
             {
               *(_QWORD *)(v5 + 8) = MiGetUserReservationHighestAddress((__int64)v40, v44);
             }
-            v15 = v46;
+            v15 = v45;
             v18 = v8 & 0x20400000;
-            v19 = v54;
+            v19 = v53;
           }
           if ( (v8 & 0x40000) != 0 )
           {
@@ -332,7 +324,7 @@ LABEL_37:
                     if ( (v8 & 0x2000) != 0 && !v23 && (v8 & 0x4000) == 0 )
                     {
                       UserReservationHighestAddress = MiGetUserReservationHighestAddress((__int64)v40, 0LL);
-                      v28 = v54;
+                      v28 = v53;
                       v27 = UserReservationHighestAddress;
                       *(_QWORD *)(v5 + 8) = UserReservationHighestAddress;
                       if ( v28 && (v28 & 2) == 0 )
@@ -361,14 +353,14 @@ LABEL_45:
                           if ( !v30 || v28 || (v8 & 0x20400000) == 0x20000000 )
                           {
                             *(_BYTE *)(v3 + 56) = v30;
-                            *(_BYTE *)(v3 + 57) = v50;
-                            *(_DWORD *)(v3 + 64) |= v51;
-                            *(_DWORD *)(v3 + 68) = v52;
-                            *(_QWORD *)(v3 + 72) = v53;
+                            *(_BYTE *)(v3 + 57) = v49;
+                            *(_DWORD *)(v3 + 64) |= v50;
+                            *(_DWORD *)(v3 + 68) = v51;
+                            *(_QWORD *)(v3 + 72) = v52;
                             *(_QWORD *)(v3 + 104) = *(_QWORD *)(v5 + 40);
                             *(_QWORD *)(v3 + 112) = *(_QWORD *)(v5 + 56);
                             *(_DWORD *)(v3 + 120) = v41;
-                            v31 = v55;
+                            v31 = v54;
                             *(_DWORD *)(v3 + 52) = v29;
                             v32 = Object;
                             *(_QWORD *)(v3 + 8) = v27;
@@ -393,7 +385,7 @@ LABEL_45:
                       if ( v27 <= 0x7FFFFFFEFFFFLL )
                       {
 LABEL_44:
-                        v28 = v54;
+                        v28 = v53;
                         goto LABEL_45;
                       }
                     }
@@ -405,7 +397,7 @@ LABEL_83:
               }
               if ( (v8 & 0x40000000) != 0 )
               {
-                v37 = (((unsigned __int16)v6 | (unsigned __int16)v46) & 0xFFF) == 0;
+                v37 = (((unsigned __int16)v6 | (unsigned __int16)v45) & 0xFFF) == 0;
               }
               else
               {
@@ -418,11 +410,11 @@ LABEL_83:
                   }
                   else
                   {
-                    v21 = v6 + v46;
+                    v21 = v6 + v45;
                   }
                   goto LABEL_37;
                 }
-                v37 = ((v46 | v6) & (v17 - 1)) == 0;
+                v37 = ((v45 | v6) & (v17 - 1)) == 0;
               }
               if ( !v37 )
               {

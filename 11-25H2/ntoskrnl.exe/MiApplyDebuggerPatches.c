@@ -51,7 +51,7 @@ _UNKNOWN **__fastcall MiApplyDebuggerPatches(unsigned __int64 a1, unsigned __int
       }
       else
       {
-        a2 = MiMapPageInHyperSpaceWorker(a4, 0LL, 0x80000000LL);
+        a2 = MiMapPageInHyperSpaceWorker(a4, 0LL, 0x80000000);
       }
       if ( (*(_DWORD *)(a1 + 92) & 0xC0000) != 0 )
       {

@@ -20,7 +20,7 @@ PVOID __fastcall LdrpGetImportDescriptorForSnap(__int64 a1)
   Size = 0;
   OutHeaders = 0LL;
   v3 = RtlImageDirectoryEntryToData(*(PVOID *)(v1 + 48), 1u, 1u, &Size);
-  if ( v1 == LdrpImageEntry && (((unsigned __int64)qword_1801E04F8 >> 44) & 3) == 1 )
+  if ( v1 == LdrpImageEntry && ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 44) & 3) == 1 )
   {
     RtlImageNtHeaderEx(3u, *(PVOID *)(v1 + 48), 0LL, &OutHeaders);
     if ( (LdrpCheckPagesForTampering((__int64)&OutHeaders->OptionalHeader.DataDirectory[1], 8LL)

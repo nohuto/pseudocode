@@ -25,7 +25,7 @@ __int64 __fastcall CompactOverlayPositioner::ApplyStyleToView(
         struct IImmersiveMonitor *a2,
         struct IUnknown *a3,
         char a4,
-        __int64 a5)
+        struct tagRECT *a5)
 {
   __int64 *v9; // rax
   __int64 v10; // rbx
@@ -48,9 +48,9 @@ __int64 __fastcall CompactOverlayPositioner::ApplyStyleToView(
   int v28; // eax
   LONG v29; // r8d
   LONG cx; // eax
-  int v31; // r9d
+  LONG v31; // r9d
   LONG v32; // eax
-  int v33; // eax
+  LONG v33; // eax
   int v34; // eax
   int v35; // eax
   __int64 v36; // rcx
@@ -329,7 +329,7 @@ __int64 __fastcall CompactOverlayPositioner::ApplyStyleToView(
   {
     if ( (a4 & 8) != 0 )
     {
-      v29 = *(_DWORD *)(a5 + 8) - *(_DWORD *)a5;
+      v29 = a5->right - a5->left;
       cx = v29;
       if ( v40.cx > v29 )
       {
@@ -337,7 +337,7 @@ __int64 __fastcall CompactOverlayPositioner::ApplyStyleToView(
       }
       if ( v41.cx >= cx )
       {
-        v31 = *(_DWORD *)(a5 + 8) - *(_DWORD *)a5;
+        v31 = a5->right - a5->left;
         if ( v40.cx > v29 )
         {
           v31 = v40.cx;
@@ -352,7 +352,7 @@ __int64 __fastcall CompactOverlayPositioner::ApplyStyleToView(
       {
         goto LABEL_55;
       }
-      v33 = *(_DWORD *)(a5 + 8) - *(_DWORD *)a5;
+      v33 = a5->right - a5->left;
       if ( v40.cx > v29 )
       {
         v33 = v40.cx;
@@ -370,20 +370,20 @@ LABEL_55:
         {
           if ( v32 > v29 )
           {
-            *(_DWORD *)a5 += v29 - v32;
-            *(_DWORD *)(a5 + 8) += v29 - v32;
+            a5->left += v29 - v32;
+            a5->right += v29 - v32;
           }
         }
         else
         {
-          *(_DWORD *)a5 += v29 - v32;
+          a5->left += v29 - v32;
         }
       }
     }
     v38 = 0LL;
     v34 = Microsoft::WRL::Details::MakeAndInitialize<CCommonApplicationViewPosition,IApplicationViewPosition,tagRECT &>(
             &v38,
-            (_OWORD *)a5);
+            a5);
     v14 = v34;
     if ( v34 < 0 )
     {

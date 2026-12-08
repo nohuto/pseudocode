@@ -21,7 +21,7 @@ NTSTATUS __fastcall Win32kBaseUserInitialize(HANDLE Handle, __int64 a2, __int64 
   __int64 ProcessWin32Process; // rax
   __int64 v11; // rax
   __int64 v12; // rax
-  int v13; // ebx
+  NTSTATUS v13; // ebx
 
   v3 = a2;
   v5 = WPP_GLOBAL_Control;

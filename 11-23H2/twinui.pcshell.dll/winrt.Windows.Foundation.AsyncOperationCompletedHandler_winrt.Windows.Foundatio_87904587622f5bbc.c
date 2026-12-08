@@ -67,9 +67,9 @@
 
 winrt::Windows::Foundation::IUnknown *__fastcall winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
         winrt::Windows::Foundation::IUnknown *a1,
-        _QWORD *a2)
+        RTL_SRWLOCK *a2)
 {
-  *(_QWORD *)a1 = *a2;
+  *(RTL_SRWLOCK *)a1 = (RTL_SRWLOCK)a2->Ptr;
   winrt::Windows::Foundation::IUnknown::add_ref(a1);
   return a1;
 }

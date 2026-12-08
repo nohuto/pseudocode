@@ -51,7 +51,7 @@ __int64 __fastcall MiUnlinkWorkingSet(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
       break;
     }
     *(_QWORD *)(a1 + 104) = v18;
-    KxReleaseQueuedSpinLock((signed __int64)p_LockHandle);
+    KxReleaseQueuedSpinLock(p_LockHandle);
     OldIrql = p_LockHandle->OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -68,7 +68,7 @@ __int64 __fastcall MiUnlinkWorkingSet(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
         SchedulerAssist[5] &= v14;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -93,7 +93,7 @@ __int64 __fastcall MiUnlinkWorkingSet(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
   result = (__int64)&LockHandle;
   if ( p_LockHandle == &LockHandle )
   {
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)p_LockHandle);
+    result = (__int64)KxReleaseQueuedSpinLock(p_LockHandle);
     v9 = p_LockHandle->OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -110,7 +110,7 @@ __int64 __fastcall MiUnlinkWorkingSet(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
         v17[5] &= result;
         if ( v15 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v16);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
     }

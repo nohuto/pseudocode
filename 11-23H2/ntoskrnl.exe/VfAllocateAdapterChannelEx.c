@@ -83,7 +83,7 @@ __int64 __fastcall VfAllocateAdapterChannelEx(
       AdapterInformationInternal + 10,
       (PLIST_ENTRY)(v13 + 72),
       (PKSPIN_LOCK)&AdapterInformationInternal[11]);
-    v8 = &ViAdapterCallback;
+    v8 = ViAdapterCallback;
     if ( !a6 )
     {
       v8 = 0LL;

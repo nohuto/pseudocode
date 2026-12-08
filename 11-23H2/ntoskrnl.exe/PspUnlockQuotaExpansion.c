@@ -45,7 +45,7 @@ int __fastcall PspUnlockQuotaExpansion(__int64 a1, unsigned __int8 a2)
         SchedulerAssist[5] &= v9;
         if ( v6 )
         {
-          LODWORD(v4) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -56,7 +56,7 @@ int __fastcall PspUnlockQuotaExpansion(__int64 a1, unsigned __int8 a2)
     CurrentThread = KeGetCurrentThread();
     if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 16));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 16));
     }
     LODWORD(v4) = KeAbPostRelease((ULONG_PTR)v2);
     v6 = CurrentThread->SpecialApcDisable++ == -1;
@@ -65,7 +65,7 @@ int __fastcall PspUnlockQuotaExpansion(__int64 a1, unsigned __int8 a2)
       v4 = &CurrentThread->152;
       if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v4->ApcState.ApcListHead[0].Flink != v4 )
       {
-        LODWORD(v4) = KiCheckForKernelApcDelivery();
+        KiCheckForKernelApcDelivery();
       }
     }
   }

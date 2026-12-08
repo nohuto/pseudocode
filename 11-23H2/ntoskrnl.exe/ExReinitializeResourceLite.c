@@ -58,9 +58,7 @@ LABEL_3:
         if ( v9 )
         {
           ++v3;
-          if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
-            && (*(_DWORD *)v8 & 2) == 0
-            && v9 != KeGetCurrentThread() )
+          if ( ExpResourceEnforcesOwnershipTransfer(Resource) && (*(_DWORD *)v8 & 2) == 0 && v9 != KeGetCurrentThread() )
           {
             KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)v9, 3uLL);
           }

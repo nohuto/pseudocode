@@ -36,7 +36,7 @@ __int64 __fastcall ExtEnvAllocatePhysicalMemory(
   char v15; // dl
   __int64 v16; // rax
   __int64 v17; // r12
-  unsigned __int64 v18; // rcx
+  LONGLONG v18; // rcx
   PVOID v19; // rax
   PVOID ContiguousMemorySpecifyCacheNode; // rax
   __int64 v22; // rax

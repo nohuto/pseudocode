@@ -22,10 +22,10 @@ __int64 __fastcall RIMAbArbitratePointerDeviceFrame(HANDLE *a1, __int64 a2)
   char v5; // dl
   char v6; // r8
   __int64 v7; // rbp
-  _QWORD **v8; // rdi
+  HANDLE *v8; // rdi
   unsigned int v9; // r14d
   char v10; // dl
-  _QWORD *v11; // rbx
+  HANDLE *v11; // rbx
   __int64 *v12; // rax
   char v13; // dl
   char v14; // dl
@@ -56,17 +56,17 @@ __int64 __fastcall RIMAbArbitratePointerDeviceFrame(HANDLE *a1, __int64 a2)
       (GUID *)&WPP_d0136f6132203aac44a878359d3f87a2_Traceguids);
   }
   v7 = *(_QWORD *)(a2 + 472);
-  v8 = (_QWORD **)(a1 + 56);
+  v8 = a1 + 56;
   v9 = 1;
   if ( RIMAbIsDeviceArbitrationEnabled((__int64)v4) )
   {
     rimAbRemoveGlobalPenDeadzoneIfExpired((__int64)a1);
     rimAbUpdateDeadzonesAndResurrectContacts((__int64)a1, a2);
-    v11 = *v8;
+    v11 = (HANDLE *)*v8;
     while ( v11 != v8 )
     {
-      v12 = v11 - 1;
-      v11 = (_QWORD *)*v11;
+      v12 = (__int64 *)(v11 - 1);
+      v11 = (HANDLE *)*v11;
       if ( *v12 != v7 )
       {
         v9 &= rimAbSuppressLowerRankActivityForFrame(a1, *v12, v7);

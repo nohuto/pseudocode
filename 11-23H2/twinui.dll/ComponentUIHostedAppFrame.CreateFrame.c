@@ -25,7 +25,7 @@ __int64 __fastcall ComponentUIHostedAppFrame::CreateFrame(
   memset_0(&v14, 0, sizeof(v14));
   v14.cbSize = 80;
   v14.lpfnWndProc = (WNDPROC)CImpWndProc::s_WndProc;
-  v14.hInstance = &_ImageBase;
+  v14.hInstance = (HINSTANCE)&_ImageBase;
   v14.style = 3;
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v14.cbWndExtra = 8;
@@ -43,7 +43,7 @@ __int64 __fastcall ComponentUIHostedAppFrame::CreateFrame(
              a2->bottom - a2->top,
              a3,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (LPVOID)(((unsigned __int64)this + 104) & -(__int64)(this != (ComponentUIHostedAppFrame *)8)));
   *((_QWORD *)this + 14) = Window;
   if ( !Window )

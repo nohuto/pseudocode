@@ -35,7 +35,7 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
   __int64 v8; // rdx
   __int64 v10; // r13
   int v11; // r15d
-  unsigned __int64 *v12; // r14
+  _RTL_BITMAP_EX *v12; // r14
   unsigned __int64 v13; // r10
   unsigned __int64 v14; // rbx
   unsigned __int64 v15; // rax
@@ -48,30 +48,30 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
   __int64 v22; // r15
   unsigned __int64 v23; // rbx
   unsigned __int64 v24; // r11
-  __int64 *v25; // rsi
+  unsigned __int64 **p_Buffer; // rsi
   unsigned __int64 OldIrql; // rbx
-  unsigned __int64 v27; // rcx
-  __int64 *v28; // r8
-  __int64 v29; // r9
-  __int64 *v30; // rdx
+  unsigned __int64 *Buffer; // rcx
+  unsigned __int64 *v28; // r8
+  unsigned __int64 v29; // r9
+  unsigned __int64 *v30; // rdx
   bool i; // zf
   unsigned __int64 v32; // r10
   unsigned __int8 v33; // al
-  unsigned __int64 v34; // rcx
-  __int64 *v35; // r8
-  __int64 v36; // r10
-  __int64 *v37; // rdx
+  unsigned __int64 *v34; // rcx
+  unsigned __int64 *v35; // r8
+  unsigned __int64 v36; // r10
+  unsigned __int64 *v37; // rdx
   bool k; // zf
   bool v39; // zf
-  unsigned __int64 v40; // rcx
-  __int64 *v41; // r8
-  __int64 v42; // r9
-  __int64 *v43; // rdx
+  unsigned __int64 *v40; // rcx
+  unsigned __int64 *v41; // r8
+  unsigned __int64 v42; // r9
+  unsigned __int64 *v43; // rdx
   bool j; // zf
-  __int64 v45; // rdx
-  __int64 *v46; // r8
-  __int64 v47; // rsi
-  __int64 *v48; // rdx
+  unsigned __int64 *v45; // rdx
+  unsigned __int64 *v46; // r8
+  unsigned __int64 v47; // rsi
+  unsigned __int64 *v48; // rdx
   bool m; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
@@ -93,8 +93,8 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
   while ( 1 )
   {
     v10 = (unsigned int)(v10 - 1);
-    v12 = (unsigned __int64 *)(16LL * (unsigned int)v10 + v8 + 16008);
-    if ( !*v12 )
+    v12 = (_RTL_BITMAP_EX *)(16LL * (unsigned int)v10 + v8 + 16008);
+    if ( !v12->SizeOfBitMap )
     {
       break;
     }
@@ -110,7 +110,7 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
     }
     if ( !a4 )
     {
-      if ( v14 >= *v12 )
+      if ( v14 >= v12->SizeOfBitMap )
       {
         goto LABEL_30;
       }
@@ -118,19 +118,19 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
       {
         if ( v17 == 1 )
         {
-          v18 = !_bittest64((const signed __int64 *)(v12[1] + 8 * (v14 >> 6)), (a2 / v13) & 0x3F);
+          v18 = !_bittest64((const signed __int64 *)&v12->Buffer[v14 >> 6], (a2 / v13) & 0x3F);
           goto LABEL_10;
         }
         goto LABEL_30;
       }
-      if ( *v12 - v14 < v17 )
+      if ( v12->SizeOfBitMap - v14 < v17 )
       {
         goto LABEL_30;
       }
-      v27 = v12[1];
-      v28 = (__int64 *)(v27 + 8 * (v14 >> 6));
+      Buffer = v12->Buffer;
+      v28 = &Buffer[v14 >> 6];
       v29 = *v28;
-      v30 = (__int64 *)(v27 + 8 * ((v15 - 1) >> 6));
+      v30 = &Buffer[(v15 - 1) >> 6];
       if ( v28 != v30 )
       {
         for ( i = (v29 & (-1LL << v14)) == 0; i; i = *v28 == 0 )
@@ -150,23 +150,23 @@ LABEL_46:
       v18 = v39;
       goto LABEL_10;
     }
-    if ( v14 >= *v12 )
+    if ( v14 >= v12->SizeOfBitMap )
     {
       goto LABEL_30;
     }
     if ( v17 > 1 )
     {
-      if ( *v12 - v14 < v17 )
+      if ( v12->SizeOfBitMap - v14 < v17 )
       {
         goto LABEL_30;
       }
-      v40 = v12[1];
-      v41 = (__int64 *)(v40 + 8 * (v14 >> 6));
+      v40 = v12->Buffer;
+      v41 = &v40[v14 >> 6];
       v42 = *v41;
-      v43 = (__int64 *)(v40 + 8 * ((v15 - 1) >> 6));
+      v43 = &v40[(v15 - 1) >> 6];
       if ( v41 != v43 )
       {
-        for ( j = ((-1LL << v14) & v42) == -1LL << v14; j; j = *v41 == -1 )
+        for ( j = ((-1LL << v14) & v42) == -1LL << v14; j; j = *v41 == -1LL )
         {
           if ( ++v41 == v43 )
           {
@@ -183,7 +183,7 @@ LABEL_46:
     {
       goto LABEL_30;
     }
-    v18 = _bittest64((const signed __int64 *)(v12[1] + 8 * (v14 >> 6)), (a2 / v13) & 0x3F);
+    v18 = _bittest64((const signed __int64 *)&v12->Buffer[v14 >> 6], (a2 / v13) & 0x3F);
 LABEL_10:
     if ( v18 )
     {
@@ -197,11 +197,11 @@ LABEL_11:
     }
     if ( a4 )
     {
-      RtlSetBitsEx((__int64)v12, v14, v17);
+      RtlSetBitsEx(v12, v14, v17);
     }
     else
     {
-      RtlClearBitsEx((__int64)v12, v14, v17);
+      RtlClearBitsEx(v12, v14, v17);
     }
     if ( !(_DWORD)v10 )
     {
@@ -215,21 +215,21 @@ LABEL_11:
     v24 = v22 - v23;
     if ( a4 )
     {
-      if ( v23 >= *v12 )
+      if ( v23 >= v12->SizeOfBitMap )
       {
         goto LABEL_21;
       }
       if ( v19 > 1 )
       {
-        if ( *v12 - v23 < v19 )
+        if ( v12->SizeOfBitMap - v23 < v19 )
         {
           goto LABEL_21;
         }
-        v25 = (__int64 *)(v12 + 1);
-        v34 = v12[1];
-        v35 = (__int64 *)(v34 + 8 * (v23 >> 6));
+        p_Buffer = &v12->Buffer;
+        v34 = v12->Buffer;
+        v35 = &v34[v23 >> 6];
         v36 = *v35;
-        v37 = (__int64 *)(v34 + 8 * ((v23 + v19 - 1) >> 6));
+        v37 = &v34[(v23 + v19 - 1) >> 6];
         if ( v35 == v37 )
         {
           if ( ((0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v19) << v23) & v36) != 0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v19) << v23 )
@@ -239,7 +239,7 @@ LABEL_11:
         }
         else
         {
-          for ( k = ((-1LL << v23) & v36) == -1LL << v23; k; k = *v35 == -1 )
+          for ( k = ((-1LL << v23) & v36) == -1LL << v23; k; k = *v35 == -1LL )
           {
             if ( ++v35 == v37 )
             {
@@ -257,7 +257,7 @@ LABEL_21:
             break;
           }
           v23 += v19;
-          v25 = (__int64 *)(v12 + 1);
+          p_Buffer = &v12->Buffer;
         }
       }
       else
@@ -266,30 +266,30 @@ LABEL_21:
         {
           goto LABEL_21;
         }
-        v25 = (__int64 *)(v12 + 1);
-        if ( !_bittest64((const signed __int64 *)(v12[1] + 8 * (v23 >> 6)), v23 & 0x3F) )
+        p_Buffer = &v12->Buffer;
+        if ( !_bittest64((const signed __int64 *)&v12->Buffer[v23 >> 6], v23 & 0x3F) )
         {
           goto LABEL_21;
         }
       }
 LABEL_32:
       v32 = v22 - v19;
-      if ( v22 - v19 < *v12 )
+      if ( v22 - v19 < v12->SizeOfBitMap )
       {
         if ( v19 > 1 )
         {
-          if ( *v12 - v32 >= v19 )
+          if ( v12->SizeOfBitMap - v32 >= v19 )
           {
-            v45 = *v25;
-            v46 = (__int64 *)(*v25 + 8 * (v32 >> 6));
+            v45 = *p_Buffer;
+            v46 = &(*p_Buffer)[v32 >> 6];
             v47 = *v46;
-            v48 = (__int64 *)(v45 + 8 * ((unsigned __int64)(v22 - 1) >> 6));
+            v48 = &v45[(unsigned __int64)(v22 - 1) >> 6];
             if ( v46 == v48 )
             {
               v33 = ((0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v19) << v32) & v47) == 0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v19) << v32;
               goto LABEL_36;
             }
-            for ( m = ((-1LL << v32) & v47) == -1LL << v32; m; m = *v46 == -1 )
+            for ( m = ((-1LL << v32) & v47) == -1LL << v32; m; m = *v46 == -1LL )
             {
               if ( ++v46 == v48 )
               {
@@ -304,7 +304,7 @@ LABEL_32:
         }
         else if ( v19 == 1 )
         {
-          v33 = _bittest64((const signed __int64 *)(*v25 + 8 * (v32 >> 6)), ((_BYTE)v22 - 1) & 0x3F);
+          v33 = _bittest64((const signed __int64 *)&(*p_Buffer)[v32 >> 6], ((_BYTE)v22 - 1) & 0x3F);
 LABEL_36:
           if ( v33 )
           {
@@ -327,7 +327,7 @@ LABEL_37:
   }
   if ( v57 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -344,7 +344,7 @@ LABEL_37:
         SchedulerAssist[5] &= v53;
         if ( i )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -27,11 +27,11 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-__int64 __fastcall MmCreateKernelStack(char a1, unsigned int a2, unsigned __int64 a3)
+__int64 __fastcall MmCreateKernelStack(char a1, unsigned int a2, struct _KTHREAD *a3)
 {
   __int64 v3; // r15
   char v4; // di
-  void *v5; // rsi
+  unsigned __int16 *v5; // rsi
   unsigned __int64 v6; // r12
   unsigned int v7; // r14d
   unsigned int v8; // ebp
@@ -78,19 +78,19 @@ __int64 __fastcall MmCreateKernelStack(char a1, unsigned int a2, unsigned __int6
   v3 = a2;
   v44 = 0LL;
   v4 = a1;
-  v5 = &MiSystemPartition;
+  v5 = MiSystemPartition;
   if ( (a1 & 0x10) != 0 )
   {
     v6 = -32LL;
     if ( a3 )
     {
-      v5 = *(void **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(*(_QWORD *)(a3 + 544) + 1838LL));
+      v5 = *(unsigned __int16 **)(qword_140C67488 + 8LL * a3->Process[1].IdealProcessor[25]);
     }
   }
   else if ( a3 )
   {
-    v6 = a3;
-    v5 = *(void **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(*(_QWORD *)(a3 + 544) + 1838LL));
+    v6 = (unsigned __int64)a3;
+    v5 = *(unsigned __int16 **)(qword_140C67488 + 8LL * a3->Process[1].IdealProcessor[25]);
   }
   else
   {
@@ -113,7 +113,7 @@ __int64 __fastcall MmCreateKernelStack(char a1, unsigned int a2, unsigned __int6
     if ( (a1 & 0x10) == 0
       || (v10 = KeGetCurrentPrcb(), v8 = 1, v10->SchedulerSubNode->Affinity.Reserved[0] != (_DWORD)v3)
       || !v10->CachedStack
-      || v5 != &MiSystemPartition
+      || v5 != MiSystemPartition
       || (v11 = _InterlockedExchange64((volatile __int64 *)&v10->CachedStack, 0LL)) == 0 )
     {
       v16 = 794 * v3;
@@ -209,7 +209,7 @@ __int64 __fastcall MmCreateKernelStack(char a1, unsigned int a2, unsigned __int6
                   v36[5] &= v37;
                   if ( v33 )
                   {
-                    KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                    KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
                 }
               }
@@ -232,7 +232,7 @@ __int64 __fastcall MmCreateKernelStack(char a1, unsigned int a2, unsigned __int6
                 v31[5] &= v32;
                 if ( v33 )
                 {
-                  KiRemoveSystemWorkPriorityKick(v30);
+                  KiRemoveSystemWorkPriorityKick((__int64)v30);
                 }
               }
             }
@@ -299,7 +299,7 @@ LABEL_91:
   }
   if ( !(unsigned int)MiAllocateKernelStackPages((__int64)v5, v43 + 8, v9, v6, v3, v4, 0LL) )
   {
-    if ( v5 == &MiSystemPartition )
+    if ( v5 == MiSystemPartition )
     {
       v38 = KeGetCurrentPrcb();
       CachedResidentAvailable = (int)v38->CachedResidentAvailable;
@@ -337,15 +337,15 @@ LABEL_91:
       _InterlockedExchangeAdd64((volatile signed __int64 *)v5 + 2160, v9);
     }
 LABEL_90:
-    MiReleasePtes(&unk_140C684C8, v45, v7 + 1);
+    MiReleasePtes((__int64)&unk_140C684C8, v45, v7 + 1);
     goto LABEL_91;
   }
-  if ( v5 == &MiSystemPartition )
+  if ( v5 == MiSystemPartition )
   {
     _InterlockedExchangeAdd64(&qword_140C69A88, v7);
   }
 LABEL_14:
-  if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 && (v4 & 8) != 0 )
+  if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 && (v4 & 8) != 0 )
   {
     MiLogKernelStackEvent(v14 - (v7 << 12), v9, 1);
   }

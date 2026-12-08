@@ -54,7 +54,7 @@ _BOOL8 __fastcall CTaskbandPin::v_IsAcceptableTarget(
   void *v26; // rdi
   __int64 (__fastcall *v27)(void *, _QWORD, const GUID *, GUID *, struct IShellLinkW **); // rbx
   int v28; // eax
-  struct IShellLinkW v29; // rax
+  struct IShellLinkWVtbl *v29; // rax
   bool v30; // bl
   void *v31; // rcx
   CPinnedList *v32; // rcx
@@ -245,11 +245,11 @@ LABEL_76:
         a3 = v62;
       }
       pidl = 0LL;
-      v29.lpVtbl = a3->lpVtbl;
+      v29 = a3->lpVtbl;
       pv[0] = &pidl;
       pv[1] = 0LL;
       LOBYTE(pv[2]) = 1;
-      Instance = ((__int64 (__fastcall *)(struct IShellLinkW *, LPVOID *))v29.lpVtbl->GetIDList)(a3, &pv[1]);
+      Instance = ((__int64 (__fastcall *)(struct IShellLinkW *, LPVOID *))v29->GetIDList)(a3, &pv[1]);
       wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)pv);
       if ( Instance < 0 )
       {
@@ -450,7 +450,7 @@ LABEL_87:
                 {
                   if ( a5 )
                   {
-                    SafeRelease<IUpdatableItemSet>((__int64 *)a5);
+                    SafeRelease<IUpdatableItemSet>((IUnknown *)a5);
                   }
                 }
               }

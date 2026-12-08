@@ -59,7 +59,7 @@ NTSTATUS RtlCompleteProcessCloning(LOGICAL Completed)
     qword_1801C8988 = (__int64)&LdrpSchedulerSharedDataListHead;
     LdrpSchedulerSharedDataListHead = (__int64)&LdrpSchedulerSharedDataListHead;
     LdrpAllocateSchedulerSharedData();
-    LdrpAcquireSchedulerSharedDataSlot((__int64)NtCurrentTeb());
+    LdrpAcquireSchedulerSharedDataSlot(NtCurrentTeb());
   }
   return result;
 }

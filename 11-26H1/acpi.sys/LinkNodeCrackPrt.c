@@ -227,12 +227,12 @@ __int64 __fastcall LinkNodeCrackPrt(_DEVICE_OBJECT *a1, _QWORD *a2, _DWORD *a3, 
                 v21 = *(_QWORD *)v52;
               }
               dword_14008BD48 = 0;
-              ::pszDest = 0;
+              ::pszDest[0] = 0;
               v11 = v11 & 0xFFFFFF00 | (32 * (v21 & 7)) | (v21 >> 16) & 0x1F;
               v18 = -1073741811;
               FreeDataBuffs((__int64)&v51, 1uLL);
               dword_14008BD48 = 0;
-              ::pszDest = 0;
+              ::pszDest[0] = 0;
               FreeDataBuffs((__int64)v46, 1uLL);
 LABEL_24:
               AMLIDereferenceHandleEx((volatile signed __int32 *)v4);
@@ -317,16 +317,16 @@ LABEL_24:
                 *(_DWORD *)v36 = v25;
               }
               dword_14008BD48 = 0;
-              ::pszDest = 0;
+              ::pszDest[0] = 0;
               FreeDataBuffs((__int64)&v54, 1uLL);
             }
           }
           dword_14008BD48 = 0;
-          ::pszDest = 0;
+          ::pszDest[0] = 0;
           FreeDataBuffs((__int64)&v51, 1uLL);
         }
         dword_14008BD48 = 0;
-        ::pszDest = 0;
+        ::pszDest[0] = 0;
         FreeDataBuffs((__int64)v46, 1uLL);
         if ( v36[0] )
         {
@@ -335,7 +335,7 @@ LABEL_24:
         ++v17;
       }
       dword_14008BD48 = 0;
-      ::pszDest = 0;
+      ::pszDest[0] = 0;
       FreeDataBuffs((__int64)v57, 1uLL);
       v18 = -1073741275;
       if ( !v36[0] )
@@ -410,10 +410,10 @@ LABEL_24:
       AMLIDereferenceHandleEx((volatile signed __int32 *)v4);
 LABEL_69:
       dword_14008BD48 = 0;
-      ::pszDest = 0;
+      ::pszDest[0] = 0;
       FreeDataBuffs((__int64)&v43, 1uLL);
       dword_14008BD48 = 0;
-      ::pszDest = 0;
+      ::pszDest[0] = 0;
       FreeDataBuffs((__int64)&v48, 1uLL);
       return (unsigned int)ProgConfigHeader;
     }

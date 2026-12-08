@@ -19,7 +19,7 @@ int __fastcall DrvWriteDisplayDriverParameters(
 {
   __int64 v8; // rcx
   int result; // eax
-  NTSTATUS v10; // edi
+  int v10; // edi
   char v11; // bl
   PWSTR *p_Name; // rcx
   wchar_t **v13; // rdx
@@ -88,7 +88,7 @@ int __fastcall DrvWriteDisplayDriverParameters(
   int v76; // [rsp+330h] [rbp+230h]
   __int64 v77; // [rsp+338h] [rbp+238h]
   int v78; // [rsp+340h] [rbp+240h]
-  __int64 (__fastcall *v79)(unsigned __int16 *, unsigned int, void *, unsigned int, void *, void *); // [rsp+348h] [rbp+248h]
+  __int64 (__fastcall *v79)(unsigned __int16 *, __int64, void *, __int16, void *, _WORD *); // [rsp+348h] [rbp+248h]
   int v80; // [rsp+350h] [rbp+250h]
   const wchar_t *v81; // [rsp+358h] [rbp+258h]
   _devicemodeW *v82; // [rsp+360h] [rbp+260h]

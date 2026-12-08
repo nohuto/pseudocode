@@ -52,7 +52,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   __int64 *v24; // r12
   unsigned int *v25; // rdx
   unsigned int *v26; // r8
-  const DEVPROPKEY *v27; // r10
+  DEVPROPKEY *v27; // r10
   DEVPROPKEY *v28; // r11
   ULONG *v29; // r13
   int v30; // r9d
@@ -86,7 +86,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   __int64 v58; // [rsp+E8h] [rbp-18h]
   ULONG *v59; // [rsp+F0h] [rbp-10h] BYREF
   DEVPROPKEY *v60; // [rsp+F8h] [rbp-8h]
-  const DEVPROPKEY *v61; // [rsp+100h] [rbp+0h]
+  DEVPROPKEY *v61; // [rsp+100h] [rbp+0h]
   HANDLE v62; // [rsp+108h] [rbp+8h]
   __int64 *v63; // [rsp+110h] [rbp+10h]
   int v64; // [rsp+118h] [rbp+18h]
@@ -209,7 +209,7 @@ LABEL_50:
       v24 = v55;
       v25 = v57;
       v26 = p_NumberOfBytes;
-      v27 = v53;
+      v27 = (DEVPROPKEY *)v53;
       v28 = v52;
       v29 = v51;
       v46 = v57;
@@ -267,7 +267,7 @@ LABEL_48:
                                    a1,
                                    (__int64)v29,
                                    v47,
-                                   (__int64)v48,
+                                   v48,
                                    v44,
                                    (__int64)v24,
                                    NumberOfBytes_4,
@@ -402,7 +402,7 @@ LABEL_73:
                                    v18,
                                    (__int64)v37,
                                    v48,
-                                   (__int64)v47,
+                                   v47,
                                    Handle,
                                    (__int64)v34,
                                    NumberOfBytes_4,

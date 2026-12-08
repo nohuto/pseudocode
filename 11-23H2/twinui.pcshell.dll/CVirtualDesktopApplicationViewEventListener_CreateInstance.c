@@ -26,7 +26,7 @@ __int64 __fastcall CVirtualDesktopApplicationViewEventListener_CreateInstance(
   int v9; // eax
   int v10; // ebx
   _DWORD *v11; // rcx
-  _DWORD *v12; // r9
+  GUID *v12; // r9
   const struct _GUID *v13; // rdx
   unsigned __int64 v15; // r9
   __int64 v16; // rdx

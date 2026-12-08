@@ -16,7 +16,7 @@ void __fastcall HalpDmaReturnToScatterPool(__int64 a1, __int64 a2, char a3)
   unsigned __int8 CurrentIrql; // bp
   volatile __int64 *v7; // rdi
   unsigned __int8 v8; // si
-  _QWORD *v9; // rdx
+  struct _KLOCK_ENTRY *v9; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -38,7 +38,7 @@ void __fastcall HalpDmaReturnToScatterPool(__int64 a1, __int64 a2, char a3)
     LockHandle.OldIrql = v8;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v9 = (_QWORD *)_InterlockedExchange64(v7, (__int64)&LockHandle);
+      v9 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v7, (__int64)&LockHandle);
       if ( v9 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v9);

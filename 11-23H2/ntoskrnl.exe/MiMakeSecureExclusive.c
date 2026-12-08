@@ -20,7 +20,7 @@ __int64 __fastcall MiMakeSecureExclusive(__int64 a1)
   v2 = 0;
   v3 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
   v6 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   for ( i = *(_QWORD *)(a1 + 56) & 0xFFFFFFFFFFFFFFF0uLL; i; i = *(_QWORD *)i )
@@ -37,6 +37,6 @@ __int64 __fastcall MiMakeSecureExclusive(__int64 a1)
   *(_DWORD *)(v3 + 8) |= 0x20u;
   v2 = 1;
 LABEL_7:
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], v6);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], v6);
   return v2;
 }

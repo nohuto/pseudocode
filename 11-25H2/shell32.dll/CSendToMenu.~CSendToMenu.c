@@ -44,5 +44,5 @@ void __fastcall CSendToMenu::~CSendToMenu(CSendToMenu *this)
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
   }
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

@@ -21,21 +21,21 @@ NTSTATUS __fastcall SepAdjustPrivileges(
         char a3,
         unsigned int a4,
         __int64 a5,
-        __int64 a6,
+        PTOKEN_PRIVILEGES a6,
         int *a7,
         _DWORD *a8,
         _BYTE *a9,
         char a10)
 {
-  __int64 v11; // r15
+  PTOKEN_PRIVILEGES v11; // r15
   unsigned int v13; // r14d
   NTSTATUS result; // eax
-  int v15; // r12d
+  NTSTATUS v15; // r12d
   BOOLEAN v16; // r13
   unsigned int i; // edi
   __int64 v18; // rax
   __int64 v19; // rcx
-  volatile void *v20; // rcx
+  char *v20; // rcx
   __int64 v21; // rcx
   unsigned int v22; // r11d
   char v23; // r12
@@ -51,7 +51,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   unsigned __int8 v33; // cf
   int v34; // eax
   __int64 v35; // rcx
-  volatile void *v36; // rcx
+  char *v36; // rcx
   int v37; // eax
   __int64 v38; // rcx
   unsigned int v39; // edx
@@ -63,7 +63,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   __int64 v45; // rcx
   __int64 v46; // rcx
   __int64 v47; // rcx
-  volatile void *v48; // rcx
+  char *v48; // rcx
   __int64 v49; // rax
   __int64 v50; // rcx
   __int64 v51; // rcx
@@ -77,7 +77,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   unsigned int v60; // [rsp+44h] [rbp-BCh] BYREF
   __int64 v61; // [rsp+48h] [rbp-B8h]
   NTSTATUS v62; // [rsp+50h] [rbp-B0h]
-  __int64 v63; // [rsp+58h] [rbp-A8h]
+  PTOKEN_PRIVILEGES v63; // [rsp+58h] [rbp-A8h]
   PSID Sid1[2]; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE *v65; // [rsp+70h] [rbp-90h]
   int *v66; // [rsp+78h] [rbp-88h]
@@ -104,7 +104,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   memset_0(v70, 0, sizeof(v70));
   *a8 = 0;
   *a9 = 0;
-  SepCopyTokenIntegrity(a1, (__int64)Sid1);
+  SepCopyTokenIntegrity(a1, (_SID_AND_ATTRIBUTES *)Sid1);
   result = RtlSidDominates(Sid1[0], SeHighMandatorySid, &Dominates);
   v62 = result;
   v15 = result;
@@ -138,7 +138,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
         if ( a2 )
         {
           v68 = (((1LL << i) & *(_QWORD *)(a1 + 72)) != 0 ? 2 : 0) | ((*(_QWORD *)(a1 + 80) & (1LL << i)) != 0);
-          v63 = (int)i;
+          v63 = (PTOKEN_PRIVILEGES)(int)i;
           Source = (int)i;
           if ( (unsigned int)Feature_2585768251__private_IsEnabledDeviceUsageNoInline() )
           {
@@ -156,7 +156,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
           }
           if ( a6 )
           {
-            v20 = (volatile void *)(a6 + 4 * ((unsigned int)*a8 + 2LL * (unsigned int)*a8 + 1));
+            v20 = (char *)a6->Privileges + 8 * *a8 + 4 * (unsigned int)*a8;
             if ( a10 )
             {
               RtlCopyToUser(v20, &Source, 0xCuLL);
@@ -221,7 +221,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
         {
           if ( v63 )
           {
-            v48 = (volatile void *)(v63 + 4 * ((unsigned int)*a8 + 2LL * (unsigned int)*a8 + 1));
+            v48 = (char *)v63->Privileges + 8 * *a8 + 4 * (unsigned int)*a8;
             if ( a10 )
             {
               RtlCopyToUser(v48, &Source, 0xCuLL);
@@ -255,7 +255,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
       {
         if ( v63 )
         {
-          v36 = (volatile void *)(v63 + 4 * ((unsigned int)*a8 + 2LL * (unsigned int)*a8 + 1));
+          v36 = (char *)v63->Privileges + 8 * *a8 + 4 * (unsigned int)*a8;
           if ( a10 )
           {
             RtlCopyToUser(v36, &Source, 0xCuLL);
@@ -375,7 +375,7 @@ LABEL_72:
   v15 = v62;
   if ( v24 < v22 || v26 )
   {
-    v15 = 262;
+    v15 = STATUS_NOT_ALL_ASSIGNED;
   }
   v11 = v63;
 LABEL_77:

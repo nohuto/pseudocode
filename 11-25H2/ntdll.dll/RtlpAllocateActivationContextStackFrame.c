@@ -10,66 +10,60 @@
  *     RtlRaiseException
  */
 
-__int64 __fastcall RtlpAllocateActivationContextStackFrame(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall RtlpAllocateActivationContextStackFrame(__int64 a1, _ACTIVATION_CONTEXT_STACK *a2, _QWORD *a3)
 {
   unsigned int v5; // ebx
-  _QWORD *v6; // r15
-  unsigned __int64 v7; // r14
-  _QWORD *v8; // rdi
+  _LIST_ENTRY *Flink; // r15
+  _LIST_ENTRY *i; // r14
+  _LIST_ENTRY **p_Blink; // rdi
   int v9; // r8d
-  unsigned int i; // eax
+  unsigned int j; // eax
   __int64 v11; // rcx
-  _DWORD *v12; // rax
+  char *v12; // rax
   _DWORD *Heap; // rax
   _DWORD *v15; // rcx
-  _QWORD *v16; // rdx
-  __int64 v17; // rcx
+  _LIST_ENTRY *v16; // rdx
+  _LIST_ENTRY *v17; // rcx
   EXCEPTION_RECORD ExceptionRecord; // [rsp+20h] [rbp-C8h] BYREF
 
   memset_thunk_772440563353939046(&ExceptionRecord, 0, 0x98uLL);
   if ( a3 && (v5 = 0, *a3 = 0LL, a2) )
   {
-    v6 = *(_QWORD **)(a2 + 8);
-    v7 = a2 + 8;
-    if ( v6 != (_QWORD *)(a2 + 8) )
+    Flink = a2->FrameListCache.Flink;
+    for ( i = &a2->FrameListCache; Flink != i; Flink = Flink->Flink )
     {
-      do
+      p_Blink = &Flink[-1].Blink;
+      if ( LODWORD(Flink[-1].Blink) != 1953721414 )
       {
-        v8 = v6 - 1;
-        if ( *((_DWORD *)v6 - 2) != 1953721414 )
+        ExceptionRecord.ExceptionRecord = 0LL;
+        ExceptionRecord.NumberParameters = 4;
+        ExceptionRecord.ExceptionInformation[0] = 1LL;
+        ExceptionRecord.ExceptionInformation[1] = 1LL;
+        ExceptionRecord.ExceptionInformation[2] = (unsigned __int64)i;
+        ExceptionRecord.ExceptionInformation[3] = (unsigned __int64)&Flink[-1].Blink;
+        ExceptionRecord.ExceptionCode = -1072365547;
+        ExceptionRecord.ExceptionFlags = 1;
+        RtlRaiseException(&ExceptionRecord);
+      }
+      v9 = *((_DWORD *)p_Blink + 1);
+      if ( v9 != 32 )
+      {
+        for ( j = 0; j < 0x20; ++j )
         {
-          ExceptionRecord.ExceptionRecord = 0LL;
-          ExceptionRecord.NumberParameters = 4;
-          ExceptionRecord.ExceptionInformation[0] = 1LL;
-          ExceptionRecord.ExceptionInformation[1] = 1LL;
-          ExceptionRecord.ExceptionInformation[2] = v7;
-          ExceptionRecord.ExceptionInformation[3] = (unsigned __int64)(v6 - 1);
-          ExceptionRecord.ExceptionCode = -1072365547;
-          ExceptionRecord.ExceptionFlags = 1;
-          RtlRaiseException(&ExceptionRecord);
-        }
-        v9 = *((_DWORD *)v8 + 1);
-        if ( v9 != 32 )
-        {
-          for ( i = 0; i < 0x20; ++i )
+          v11 = 12LL * j;
+          if ( ((__int64)p_Blink[v11 + 6] & 4) != 0 )
           {
-            v11 = 12LL * i;
-            if ( (v8[v11 + 6] & 4) != 0 )
+            *((_DWORD *)p_Blink + 1) = v9 + 1;
+            *((_DWORD *)p_Blink + 7) = ~(v9 + 1);
+            v12 = (char *)&p_Blink[v11 + 4];
+            if ( !v12 )
             {
-              *((_DWORD *)v8 + 1) = v9 + 1;
-              *((_DWORD *)v8 + 7) = ~(v9 + 1);
-              v12 = &v8[v11 + 4];
-              if ( !v12 )
-              {
-                break;
-              }
-              goto LABEL_12;
+              break;
             }
+            goto LABEL_12;
           }
         }
-        v6 = (_QWORD *)*v6;
       }
-      while ( v6 != (_QWORD *)v7 );
     }
     Heap = RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, 0xC20uLL);
     v15 = Heap;
@@ -77,7 +71,7 @@ __int64 __fastcall RtlpAllocateActivationContextStackFrame(__int64 a1, __int64 a
     {
       *Heap = 1953721414;
       Heap[6] = 0;
-      v12 = Heap + 8;
+      v12 = (char *)(Heap + 8);
       *((_QWORD *)v15 + 5) = 0LL;
       v15[12] = 12;
       *((_QWORD *)v15 + 7) = 0LL;
@@ -157,7 +151,7 @@ __int64 __fastcall RtlpAllocateActivationContextStackFrame(__int64 a1, __int64 a
       *((_QWORD *)v15 + 232) = 0LL;
       *((_QWORD *)v15 + 233) = 0LL;
       v15[468] = 12;
-      v16 = v15 + 2;
+      v16 = (_LIST_ENTRY *)(v15 + 2);
       *((_QWORD *)v15 + 235) = 0LL;
       *((_QWORD *)v15 + 244) = 0LL;
       *((_QWORD *)v15 + 245) = 0LL;
@@ -209,17 +203,17 @@ __int64 __fastcall RtlpAllocateActivationContextStackFrame(__int64 a1, __int64 a
       *((_QWORD *)v15 + 379) = 0LL;
       v15[1] = 1;
       v15[7] = -2;
-      v17 = *(_QWORD *)v7;
-      if ( *(_QWORD *)(*(_QWORD *)v7 + 8LL) != v7 )
+      v17 = i->Flink;
+      if ( i->Flink->Blink != i )
       {
         __fastfail(3u);
       }
-      *v16 = v17;
-      v16[1] = v7;
-      *(_QWORD *)(v17 + 8) = v16;
-      *(_QWORD *)v7 = v16;
+      v16->Flink = v17;
+      v16->Blink = i;
+      v17->Blink = v16;
+      i->Flink = v16;
 LABEL_12:
-      v12[4] = 8;
+      *((_DWORD *)v12 + 4) = 8;
       *a3 = v12;
     }
     else

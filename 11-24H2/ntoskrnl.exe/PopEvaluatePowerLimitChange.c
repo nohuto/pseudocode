@@ -128,7 +128,7 @@ void __fastcall PopEvaluatePowerLimitChange(__int64 a1)
       }
       v20 = *(_DWORD *)(a1 + 176);
       *(_DWORD *)(a1 + 176) = v20 + 1;
-      PopReleaseRwLock((signed __int64 *)(a1 + 32));
+      PopReleaseRwLock((UNICODE_STRING *)(a1 + 32));
       guard_dispatch_icall_no_overrides(*(_QWORD *)(a1 + 120));
       PopAcquireRwLockExclusive((unsigned __int64 *)(a1 + 32));
       if ( --*(_DWORD *)(a1 + 176) == v20 )

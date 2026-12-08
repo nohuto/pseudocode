@@ -42,7 +42,7 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(
 
   v4 = 0;
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v19,
+    (struct _GUID *)v19,
     (_RTL_CRITICAL_SECTION *)this + 2);
   CConstraintModelResourceManager::MarkWorkItemReleased(this, a2);
   if ( *a2 )
@@ -66,7 +66,7 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(
             (int *)&v20,
             &v21);
           ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-            (__int64)v18,
+            (struct _GUID *)v18,
             (_RTL_CRITICAL_SECTION *)((char *)this + 192));
           v12 = (_QWORD *)*((_QWORD *)this + 29);
           v22 = v12;
@@ -127,25 +127,21 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(
     {
       goto LABEL_25;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Du,
-        (__int64)&WPP_a5774a8bafb0327b6b857065801df2a8_Traceguids,
-        v16);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_a5774a8bafb0327b6b857065801df2a8_Traceguids, v16);
     }
   }
   else
   {
 LABEL_25:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_I(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)&WPP_GLOBAL_Control, v6, *a2);
+      WPP_SF_I(WPP_GLOBAL_Control->Logger, (__int64)&WPP_GLOBAL_Control, v6, *a2);
     }
   }
   ATL::CCritSecLock::~CCritSecLock(v19);

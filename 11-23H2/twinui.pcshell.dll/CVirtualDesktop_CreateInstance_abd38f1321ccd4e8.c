@@ -23,7 +23,7 @@ __int64 __fastcall CVirtualDesktop_CreateInstance(
         void **a5)
 {
   void **v9; // rsi
-  CVirtualDesktop *v10; // rbx
+  void **v10; // rbx
   CVirtualDesktop *v11; // rax
   CVirtualDesktop *v12; // rax
   int v13; // eax
@@ -42,7 +42,7 @@ __int64 __fastcall CVirtualDesktop_CreateInstance(
   {
     v12 = CVirtualDesktop::CVirtualDesktop(v11, a1);
     Microsoft::WRL::ComPtr<CVirtualDesktop>::Attach((__int64 *)&a5, (__int64)v12);
-    v10 = (CVirtualDesktop *)a5;
+    v10 = a5;
   }
   if ( !v10 )
   {
@@ -52,7 +52,7 @@ LABEL_18:
     v18 = (unsigned int)CanCastTo;
     goto LABEL_19;
   }
-  v13 = CVirtualDesktop::RuntimeClassInitialize(v10, a2, a3);
+  v13 = CVirtualDesktop::RuntimeClassInitialize((CVirtualDesktop *)v10, a2, a3);
   CanCastTo = v13;
   if ( v13 >= 0 )
   {
@@ -61,7 +61,7 @@ LABEL_18:
       || InlineIsEqualGUID(v15, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
     {
       *v9 = v10;
-      (*(void (__fastcall **)(CVirtualDesktop *))(*(_QWORD *)v10 + 8LL))(v10);
+      (*((void (__fastcall **)(void **))*v10 + 1))(v10);
       CanCastTo = 0;
     }
     else

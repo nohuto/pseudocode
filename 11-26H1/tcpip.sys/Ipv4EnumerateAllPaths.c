@@ -34,12 +34,10 @@ __int64 __fastcall Ipv4EnumerateAllPaths(__int64 a1)
   __int64 v22; // [rsp+30h] [rbp-98h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-90h] BYREF
   _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR Enumerator; // [rsp+50h] [rbp-78h] BYREF
-  __int128 v25; // [rsp+78h] [rbp-50h] BYREF
-  __int64 v26; // [rsp+88h] [rbp-40h]
+  _KLOCK_QUEUE_HANDLE v25; // [rsp+78h] [rbp-50h] BYREF
 
   v2 = *(_DWORD *)(a1 + 32);
-  v25 = 0LL;
-  v26 = 0LL;
+  memset(&v25, 0, sizeof(v25));
   memset(&LockHandle, 0, sizeof(LockHandle));
   memset(&Enumerator, 0, sizeof(Enumerator));
   if ( v2 == 1 )
@@ -51,7 +49,7 @@ __int64 __fastcall Ipv4EnumerateAllPaths(__int64 a1)
     v7 = *(_QWORD *)(a1 + 16);
     v8 = *(_QWORD *)(a1 + 56);
     v22 = *(_QWORD *)(a1 + 40);
-    IppGetThreadCompartmentInfo((__int64)&Ipv4Global, (__int64)&v25);
+    IppGetThreadCompartmentInfo((__int64)&Ipv4Global, &v25);
 LABEL_3:
     NextCompartment = IppGetNextCompartment((__int64)&Ipv4Global, v3, &v25);
     v10 = NextCompartment;

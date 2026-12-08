@@ -8,14 +8,14 @@
  */
 
 // Hidden C++ exception states: #wind=2
-_QWORD *__fastcall std::make_shared<EffectPackConfiguration,_GUID &>(_QWORD *a1, struct _GUID *a2)
+_QWORD *__fastcall std::make_shared<EffectPackConfiguration,_GUID &>(PROPVARIANT *a1, struct _GUID *a2)
 {
   _DWORD *v4; // rax
-  _DWORD *v5; // rbx
+  LARGE_INTEGER v5; // rbx
   struct _GUID v7; // [rsp+30h] [rbp-18h] BYREF
 
   v4 = operator new(0x768uLL);
-  v5 = v4;
+  v5.QuadPart = (LONGLONG)v4;
   if ( v4 )
   {
     *(_OWORD *)v4 = 0LL;
@@ -27,9 +27,9 @@ _QWORD *__fastcall std::make_shared<EffectPackConfiguration,_GUID &>(_QWORD *a1,
   }
   else
   {
-    v5 = 0LL;
+    v5.QuadPart = 0LL;
   }
-  *a1 = v5 + 4;
-  a1[1] = v5;
-  return a1;
+  *(_QWORD *)&a1->vt = v5.QuadPart + 16;
+  a1->hVal = v5;
+  return &a1->vt;
 }

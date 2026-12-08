@@ -11,7 +11,7 @@
  *     KiSwapThread
  */
 
-char __fastcall KiInSwapSingleProcess(ULONG_PTR a1, __int64 a2, unsigned __int8 a3)
+char __fastcall KiInSwapSingleProcess(struct _KTHREAD *a1, _KPROCESS *a2, unsigned __int8 a3)
 {
   unsigned __int64 v4; // rsi
   char v6; // bp
@@ -25,22 +25,22 @@ char __fastcall KiInSwapSingleProcess(ULONG_PTR a1, __int64 a2, unsigned __int8 
 
   v4 = a3;
   v6 = 1;
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)a2);
-  if ( (*(_DWORD *)(a2 + 840) & 7) != 0 )
+  KiAcquireKobjectLockSafe(&a2->Header.Lock);
+  if ( (a2->StackCount.Value & 7) != 0 )
   {
-    KiRequestProcessInSwap(a1, a2);
+    KiRequestProcessInSwap((__int64)a1, (__int64)a2);
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( (_KTHREAD *)a1 == CurrentPrcb->CurrentThread )
+    if ( a1 == CurrentPrcb->CurrentThread )
     {
-      *(_BYTE *)(a1 + 643) = 23;
-      *(_BYTE *)(a1 + 390) = v4;
-      KiSwapThread(a1, (__int64)CurrentPrcb, 0LL, v7);
+      a1->WaitReason = 23;
+      a1->WaitIrql = v4;
+      KiSwapThread((ULONG_PTR)a1, CurrentPrcb, 0LL, v7);
       return v6;
     }
   }
   else
   {
-    _InterlockedAnd((volatile signed __int32 *)a2, 0xFFFFFF7F);
+    _InterlockedAnd(&a2->Header.Lock, 0xFFFFFF7F);
     v6 = 0;
   }
   if ( (_DWORD)KiIrqlFlags )
@@ -58,7 +58,7 @@ char __fastcall KiInSwapSingleProcess(ULONG_PTR a1, __int64 a2, unsigned __int8 
       SchedulerAssist[5] &= v13;
       if ( v14 )
       {
-        KiRemoveSystemWorkPriorityKick(v11);
+        KiRemoveSystemWorkPriorityKick((__int64)v11);
       }
     }
   }

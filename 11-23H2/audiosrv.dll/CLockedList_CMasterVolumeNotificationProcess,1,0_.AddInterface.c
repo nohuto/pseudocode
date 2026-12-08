@@ -35,7 +35,7 @@ __int64 __fastcall CLockedList<CMasterVolumeNotificationProcess,1,0>::AddInterfa
   try
   {
     std::vector<CLockedList<CMasterVolumeNotificationProcess,1,0>::LockedListEntry,std::allocator<CLockedList<CMasterVolumeNotificationProcess,1,0>::LockedListEntry>>::emplace_back<CMasterVolumeNotificationProcess &,int>(
-      (__int64)&lpCriticalSection[1],
+      lpCriticalSection + 1,
       &v9,
       &v8);
   }
@@ -44,7 +44,7 @@ __int64 __fastcall CLockedList<CMasterVolumeNotificationProcess,1,0>::AddInterfa
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x89,
-                           (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+                           (__int64)"avcore\\audiocore\\Include\\LockedList.h",
                            v6);
   }
 LABEL_6:

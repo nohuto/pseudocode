@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 {
   unsigned int v3; // ebx
   __int64 v4; // r10
-  _DWORD *v5; // rcx
+  struct _GUID *v5; // rcx
   _QWORD *v6; // r8
   __int64 v7; // r11
   int v8; // edi
@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
       goto LABEL_13;
     }
 LABEL_3:
-    if ( !InlineIsEqualGUID(a2, &GUID_9d6d06d7_227e_44d9_a7a8_04e0119577a5) )
+    if ( !InlineIsEqualGUID((struct _GUID *)a2, &GUID_9d6d06d7_227e_44d9_a7a8_04e0119577a5) )
     {
       if ( InlineIsEqualGUID(v5, &GUID_7c9d26b6_c493_49b3_b66a_80bef106286b) )
       {

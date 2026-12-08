@@ -20,7 +20,7 @@ __int64 __fastcall SleepstudyHelper_RegisterPdoWithParentHandle(
   __int64 *v5; // rdi
   int BlockerGuid; // ebx
   int v10; // eax
-  PKSPIN_LOCK v11; // rax
+  KSPIN_LOCK *v11; // rax
   UNICODE_STRING *v13; // [rsp+20h] [rbp-38h] BYREF
   UNICODE_STRING v14[3]; // [rsp+28h] [rbp-30h] BYREF
   PKSPIN_LOCK v15; // [rsp+60h] [rbp+8h] BYREF
@@ -68,7 +68,7 @@ LABEL_17:
 LABEL_15:
   if ( BlockerGuid == -1073741637 )
   {
-    v11 = (PKSPIN_LOCK)&SleepstudyHelperUnsupportedHandle;
+    v11 = (KSPIN_LOCK *)&SleepstudyHelperUnsupportedHandle;
     BlockerGuid = 0;
     goto LABEL_17;
   }

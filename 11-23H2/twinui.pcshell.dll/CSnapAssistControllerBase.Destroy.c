@@ -10,11 +10,17 @@
 
 __int64 __fastcall CSnapAssistControllerBase::Destroy(CSnapAssistControllerBase *this, __int64 a2, __int64 a3, int *a4)
 {
-  std::_Ref_count_base *v5; // rcx
+  __int64 v4; // rdx
+  std::_Ref_count_base *v6; // rcx
 
-  if ( *((_DWORD *)this + 74) )
+  v4 = *((unsigned int *)this + 74);
+  if ( (_DWORD)v4 )
   {
-    (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 14) + 32LL))(*((_QWORD *)this + 14));
+    (*(void (__fastcall **)(_QWORD, __int64, __int64, int *))(**((_QWORD **)this + 14) + 32LL))(
+      *((_QWORD *)this + 14),
+      v4,
+      a3,
+      a4);
     *((_DWORD *)this + 74) = 0;
   }
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
@@ -22,12 +28,12 @@ __int64 __fastcall CSnapAssistControllerBase::Destroy(CSnapAssistControllerBase 
     1u,
     a3,
     a4);
-  v5 = (std::_Ref_count_base *)*((_QWORD *)this + 36);
+  v6 = (std::_Ref_count_base *)*((_QWORD *)this + 36);
   *((_QWORD *)this + 36) = 0LL;
   *((_QWORD *)this + 35) = 0LL;
-  if ( v5 )
+  if ( v6 )
   {
-    std::_Ref_count_base::_Decref(v5);
+    std::_Ref_count_base::_Decref(v6);
   }
   return 0LL;
 }

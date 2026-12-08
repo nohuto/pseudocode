@@ -12,7 +12,7 @@
 
 _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::start(
         volatile signed __int32 **a1,
-        _OWORD *a2)
+        tagRECT *a2)
 {
   volatile signed __int32 *v4; // rcx
   volatile signed __int32 **v5; // rax
@@ -23,6 +23,6 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCre
     wil::com_ptr_t<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>,wil::err_returncode_policy>::reset(a1);
   }
   v5 = tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::ensure_data(a1);
-  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), a2);
-  return a2;
+  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), (_EVENT_DATA_DESCRIPTOR *)a2);
+  return &a2->left;
 }

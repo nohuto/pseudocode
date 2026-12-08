@@ -50,7 +50,7 @@ __int64 __fastcall std::map<std::wstring,std::wstring>::_Try_emplace<std::wstrin
     }
     v16 = a3;
     v8 = *a1;
-    *(_QWORD *)&v13 = a1;
+    v13 = (unsigned __int64)a1;
     v9 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x60uLL);
     std::_Default_allocator_traits<std::allocator<std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *>>>::construct<std::pair<std::wstring const,std::wstring>,std::piecewise_construct_t const &,std::tuple<std::wstring &&>,std::tuple<>>(
       v10,

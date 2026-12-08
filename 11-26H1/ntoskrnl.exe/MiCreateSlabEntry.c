@@ -59,7 +59,7 @@ _QWORD *__fastcall MiCreateSlabEntry(__int64 a1, __int64 a2, int a3, unsigned __
   int v33; // eax
   int v34; // r8d
   unsigned int v35; // r14d
-  unsigned __int64 v36; // rdx
+  int v36; // edx
   unsigned __int64 v37; // rdi
   unsigned __int64 v38; // r13
   unsigned __int8 CurrentIrql; // cl
@@ -80,7 +80,7 @@ _QWORD *__fastcall MiCreateSlabEntry(__int64 a1, __int64 a2, int a3, unsigned __
   unsigned __int8 v55; // [rsp+30h] [rbp-D0h]
   char v56; // [rsp+31h] [rbp-CFh]
   int v57; // [rsp+34h] [rbp-CCh]
-  unsigned int v58; // [rsp+38h] [rbp-C8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v58; // [rsp+38h] [rbp-C8h] BYREF
   unsigned __int64 v59; // [rsp+40h] [rbp-C0h] BYREF
   int v60; // [rsp+48h] [rbp-B8h]
   unsigned __int64 v61; // [rsp+50h] [rbp-B0h]
@@ -108,7 +108,7 @@ _QWORD *__fastcall MiCreateSlabEntry(__int64 a1, __int64 a2, int a3, unsigned __
   memset(v74, 0, 60);
   v8 = LODWORD(MiPageSizes[v7]);
   v9 = *(_QWORD *)(a1 + 176);
-  v58 = v8;
+  v58.Value = v8;
   if ( v9 )
   {
     v48 = 10;
@@ -306,7 +306,7 @@ LABEL_9:
   SlabEntry = MiAllocateSlabEntry(a1);
   if ( SlabEntry )
   {
-    *((_DWORD *)SlabEntry + 21) = v58;
+    *((_DWORD *)SlabEntry + 21) = v58.Value;
     if ( *(_DWORD *)(a1 + 128) == 8 )
     {
       v49 = KeGetCurrentThread();
@@ -344,7 +344,7 @@ LABEL_9:
     {
       v35 = 1;
     }
-    v36 = 0xFFFFDE0000000000uLL;
+    v36 = 0;
     v37 = 48LL * SlabEntry[5] - 0x220000000000LL;
     v38 = 48LL * SlabEntry[6] - 0x220000000000LL;
     if ( v55 != 2 )
@@ -368,7 +368,7 @@ LABEL_9:
       v42 = (unsigned int *)(v37 + 32);
       do
       {
-        v58 = 0;
+        v58.Value = 0;
         while ( _interlockedbittestandset64(v41, 0x3FuLL) )
         {
           do
@@ -379,7 +379,6 @@ LABEL_9:
         }
         *v42 &= 0xFFFF0000;
         _InterlockedOr(v53, 0);
-        v36 = 0xC7FFFFFFFFFFFFFFuLL;
         *(_QWORD *)v41 = ((unsigned __int64)(unsigned int)KiTbFlushTimeStamp << 59) ^ (((unsigned __int64)(unsigned int)KiTbFlushTimeStamp << 59) ^ *(_QWORD *)v41) & 0xC7FFFFFFFFFFFFFFuLL;
         *v42 = *v42 & 0xFFF8FFFF ^ v40;
         v34 = 2;
@@ -421,8 +420,7 @@ LABEL_9:
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v36) = v55;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v36);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v55);
       }
       __writecr8(v46);
     }

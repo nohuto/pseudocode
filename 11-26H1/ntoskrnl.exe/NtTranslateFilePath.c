@@ -30,16 +30,16 @@ NTSTATUS NtTranslateFilePath(
   KPROCESSOR_MODE PreviousMode; // r12
   unsigned int ULongFromUser; // r15d
   ULONG v9; // ebx
-  _DWORD *Pool2; // rax
-  _DWORD *v11; // r14
+  _FILE_PATH *Pool2; // rax
+  _FILE_PATH *v11; // r14
   PVOID v12; // rsi
   int v14; // eax
   unsigned int v15; // eax
   NTSTATUS v16; // edi
-  int v17; // eax
-  int v18; // eax
-  int v19; // eax
-  int v20; // eax
+  ULONG Type; // eax
+  ULONG v18; // eax
+  ULONG v19; // eax
+  ULONG v20; // eax
   NTSTATUS v21; // eax
   unsigned int v22[5]; // [rsp+24h] [rbp-54h] BYREF
   PVOID v23; // [rsp+38h] [rbp-40h]
@@ -101,7 +101,7 @@ NTSTATUS NtTranslateFilePath(
     v9 = OutputFilePath != 0LL ? *OutputFilePathLength : 0;
     v22[0] = v9;
   }
-  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, ULongFromUser, 'rvnE');
+  Pool2 = (_FILE_PATH *)ExAllocatePool2(POOL_FLAG_NON_PAGED, ULongFromUser, 'rvnE');
   v11 = Pool2;
   P = Pool2;
   if ( !Pool2 )
@@ -116,7 +116,7 @@ NTSTATUS NtTranslateFilePath(
   {
     RtlCopyVolatileMemory(Pool2, InputFilePath, ULongFromUser);
   }
-  v11[1] = ULongFromUser;
+  v11->Length = ULongFromUser;
   if ( v9 )
   {
     v12 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v9, 'rvnE');
@@ -133,11 +133,11 @@ NTSTATUS NtTranslateFilePath(
     v12 = 0LL;
     v23 = 0LL;
   }
-  v16 = ExpVerifyFilePath(v11, (unsigned __int64)v11 + (unsigned int)v11[1]);
+  v16 = ExpVerifyFilePath(v11, (unsigned __int64)v11 + v11->Length);
   if ( v16 >= 0 )
   {
-    v17 = v11[2];
-    if ( OutputType == v17 )
+    Type = v11->Type;
+    if ( OutputType == Type )
     {
       if ( v9 < ULongFromUser )
       {
@@ -151,7 +151,7 @@ NTSTATUS NtTranslateFilePath(
     }
     else
     {
-      v18 = v17 - 1;
+      v18 = Type - 1;
       if ( !v18 || (v19 = v18 - 1) == 0 )
       {
         v21 = ExpTranslateArcPath((__int64)v11, OutputType, (char *)v12, v22);

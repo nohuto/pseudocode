@@ -69,10 +69,10 @@ LABEL_8:
     }
   }
   RtlpComplementAffinityEx(a5, a5->Size, &v26);
-  RtlAndAffinityEx(v13, &KeActiveProcessors.Count, (__int64)a5);
+  RtlAndAffinityEx(v13, &KeActiveProcessors.Count, a5);
   if ( a4 )
   {
-    RtlOrAffinityEx(a5, (struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, (__int64)a5);
+    RtlOrAffinityEx(a5, (struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, a5);
   }
   if ( KiSerializeTimerExpiration )
   {
@@ -105,7 +105,7 @@ LABEL_25:
     ++v18;
   }
   while ( v20 < (unsigned __int16)KiActiveGroups );
-  RtlOrAffinityEx(a5, &v26, (__int64)a5);
+  RtlOrAffinityEx(a5, &v26, a5);
   v6 = a2;
   v9 = 0LL;
   v10 = 1;

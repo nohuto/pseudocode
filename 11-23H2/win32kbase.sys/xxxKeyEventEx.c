@@ -47,7 +47,7 @@ void __fastcall xxxKeyEventEx(
         struct _KEYBOARD_VIRTUAL_DEVICE_INFO *a10)
 {
   unsigned int v10; // r13d
-  __int64 v11; // r14
+  unsigned __int16 *v11; // r14
   unsigned __int16 v12; // di
   struct tagTHREADINFO *v13; // r12
   int v14; // esi
@@ -125,7 +125,7 @@ void __fastcall xxxKeyEventEx(
   v80 = a2;
   *(_QWORD *)v65 = 0LL;
   v10 = 0;
-  v11 = (__int64)a6;
+  v11 = a6;
   v12 = a2;
   v13 = gptiCurrent;
   v14 = (unsigned __int16)a1;
@@ -330,7 +330,7 @@ LABEL_61:
       v81,
       v54,
       (__int64)a5,
-      v11,
+      (__int64)v11,
       v63,
       v17,
       a8,
@@ -349,5 +349,5 @@ LABEL_61:
       HMAssignmentLock(v77, 0);
     }
   }
-  CKeyboardProcessor::ForwardInputToKeyboardOverrider(v17, v12, v14, *(_WORD *)v11, a5, v81, *(_WORD *)(v11 + 4), a10);
+  CKeyboardProcessor::ForwardInputToKeyboardOverrider(v17, v12, v14, *v11, a5, v81, v11[2], a10);
 }

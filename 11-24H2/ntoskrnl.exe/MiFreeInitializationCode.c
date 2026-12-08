@@ -24,8 +24,8 @@
 
 __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __int64 a3, int a4)
 {
-  PVOID v4; // rdi
-  __int64 v5; // rsi
+  _QWORD *v4; // rdi
+  _QWORD *v5; // rsi
   __int64 v6; // r14
   ULONG_PTR v7; // r12
   unsigned __int64 v8; // rbx
@@ -58,12 +58,12 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   v27 = 0LL;
   if ( !a4 )
   {
-    v4 = (PVOID)a1[6];
+    v4 = (_QWORD *)a1[6];
   }
   v5 = 0LL;
   if ( !a4 )
   {
-    v5 = (__int64)a1;
+    v5 = a1;
   }
   v6 = (__int64)(a2 << 25) >> 16;
   v30 = (__int64)(a3 - a2) >> 3;
@@ -73,14 +73,14 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   v11 = (v10 - PteAddress) >> 3;
   if ( v5 )
   {
-    ExtendedLoaderBitmap = (RTL_BITMAP *)MiGetExtendedLoaderBitmap(v5);
+    ExtendedLoaderBitmap = (RTL_BITMAP *)MiGetExtendedLoaderBitmap((__int64)v5);
     RtlClearBits(ExtendedLoaderBitmap, v11, v8);
   }
   for ( i = 0LL; !(_DWORD)i; i = 1LL )
   {
-    if ( *(PVOID *)(*((_QWORD *)&MiState + i + 448) + 48LL) == v4 )
+    if ( *(_QWORD **)(*((_QWORD *)&MiState + i + 448) + 48LL) == v4 )
     {
-      RtlSetBitsEx((__int64)&unk_140E2D9C8, (unsigned int)v11, v8);
+      RtlSetBitsEx((_RTL_BITMAP_EX *)qword_140E2D9C8, (unsigned int)v11, v8);
       break;
     }
   }
@@ -127,7 +127,7 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
       MiFreeBootDriverPages(0LL, v4, a2, v8);
       goto LABEL_35;
     }
-    v22 = *(_QWORD *)(v5 + 112);
+    v22 = v5[14];
     if ( v22 )
     {
       v23 = MiSectionControlArea(v22);

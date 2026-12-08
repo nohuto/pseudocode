@@ -14,7 +14,7 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, __int64 a2, __int64 a3, unsigned i
 {
   __int64 v6; // rsi
   PVOID v9; // rcx
-  _QWORD *v10; // rax
+  __int64 v10; // rax
   _QWORD *v11; // r10
   __int64 v12; // rcx
   ULONG v13; // r12d
@@ -60,9 +60,9 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, __int64 a2, __int64 a3, unsigned i
   v9 = 0LL;
   Bcb = 0LL;
   *(_QWORD *)(a2 + 1504) += *(_QWORD *)a4;
-  v10 = (_QWORD *)(a2 + 512);
+  v10 = a2 + 512;
   v11 = *(_QWORD **)(a2 + 512);
-  while ( v11 != v10 )
+  while ( v11 != (_QWORD *)v10 )
   {
     v15 = v11 - 1;
     v16 = 0LL;
@@ -134,13 +134,13 @@ LABEL_34:
     }
     while ( v18 );
     v11 = (_QWORD *)*v11;
-    v10 = (_QWORD *)(a2 + 512);
+    v10 = a2 + 512;
   }
   if ( (a5 & 2) != 0 )
   {
     v42 = (unsigned __int64)v6;
     *((_QWORD *)&v42 + 1) = *(_QWORD *)a4;
-    NtfsWriteLog(a1, *(_QWORD *)(a2 + 72), (_DWORD)v9, 10, (__int64)&v42, 16, 0, 0LL, 0, 0LL, 0, 0, 0);
+    NtfsWriteLog(a1, *(_CC_FILE_SIZES **)(a2 + 72), v9, 10, (unsigned __int64 *)&v42, 16, 0, 0LL, 0, 0LL, 0, 0, 0);
     v9 = Bcb;
   }
   while ( *(__int64 *)a4 > 0 )
@@ -162,13 +162,13 @@ LABEL_34:
       v35 = __PAIR64__(v14, v13);
       NtfsWriteLog(
         a1,
-        *(_QWORD *)(a2 + 72),
-        (_DWORD)Bcb,
+        *(_CC_FILE_SIZES **)(a2 + 72),
+        Bcb,
         22,
-        (__int64)&v35,
+        &v35,
         8,
         21,
-        (__int64)&v35,
+        &v35,
         8,
         *(__int64 *)v34 >> 3,
         0,

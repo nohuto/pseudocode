@@ -21,7 +21,7 @@ __int64 __fastcall ___MakeAndInitialize_VCompletionDelegate__1____WaitForComplet
   unsigned int v4; // edi
   int event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  IUnknown v8; // [rsp+40h] [rbp+8h] BYREF
   void *v9; // [rsp+48h] [rbp+10h] BYREF
 
   *a1 = 0LL;
@@ -35,7 +35,7 @@ __int64 __fastcall ___MakeAndInitialize_VCompletionDelegate__1____WaitForComplet
     *(_QWORD *)(v3 + 8) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::Streams::IRandomAccessStreamWithContentType *>,Microsoft::WRL::FtmBase>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
     *(_DWORD *)(v3 + 48) = 0;
     *(_QWORD *)(v3 + 56) = 0LL;
-    v8 = v3;
+    v8.lpVtbl = (struct IUnknownVtbl *)v3;
     v9 = 0LL;
     event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z = _create___event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z((wil::details **)(v3 + 56), 0, 0LL);
     v4 = event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z;

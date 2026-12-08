@@ -45,7 +45,7 @@ __int64 __fastcall AppSwitchOperation::QueryAppToAppSwitch(
   int v27; // eax
   int v28; // [rsp+30h] [rbp-50h] BYREF
   ImmersiveApplicationLayout *v29; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v30; // [rsp+40h] [rbp-40h] BYREF
+  struct IUnknown v30; // [rsp+40h] [rbp-40h] BYREF
   __int128 v31; // [rsp+48h] [rbp-38h] BYREF
   struct tagSIZE v32[2]; // [rsp+58h] [rbp-28h]
   __int64 v33; // [rsp+68h] [rbp-18h]
@@ -138,22 +138,22 @@ LABEL_10:
     SwitchToApp = v23;
     if ( v23 >= 0 )
     {
-      v30 = 0LL;
+      v30.lpVtbl = 0LL;
       v24 = v29;
       v25 = *(void (__fastcall **)(ImmersiveApplicationLayout *, GUID *, __int64 *))(*(_QWORD *)v29 + 48LL);
       v26 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v30);
       v25(v24, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v26);
-      v27 = (*(__int64 (__fastcall **)(_QWORD, __int64, struct IApplicationView *, __int64))(**(_QWORD **)(a1 + 64)
-                                                                                           + 248LL))(
+      v27 = (*(__int64 (__fastcall **)(_QWORD, IUnknownVtbl *, struct IApplicationView *, __int64))(**(_QWORD **)(a1 + 64)
+                                                                                                  + 248LL))(
               *(_QWORD *)(a1 + 64),
-              v30,
+              v30.lpVtbl,
               a4,
               1LL);
       SwitchToApp = v27;
       if ( v27 >= 0 )
       {
-        CAppLayoutOperation::_AddAnimationData((_QWORD *)(a1 + 24), v30, 5);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
+        CAppLayoutOperation::_AddAnimationData((_QWORD *)(a1 + 24), (__int64)v30.lpVtbl, 5);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v30);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
         return 0LL;
       }
@@ -162,7 +162,7 @@ LABEL_10:
         427LL,
         (__int64)"pcshell\\twinui\\tabletmode\\lib\\appswitchoperation.cpp",
         (const char *)(unsigned int)v27);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v30);
     }
     else
     {

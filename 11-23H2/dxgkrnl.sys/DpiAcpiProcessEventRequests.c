@@ -23,7 +23,7 @@ __int64 __fastcall DpiAcpiProcessEventRequests(
   v4 = *(_QWORD *)(a1 + 64);
   if ( (a2 & 1) != 0 || *(_DWORD *)(a3 + 24) == 3 )
   {
-    result = DpiFdoInvalidateChildRelations(a1, 6u, (__int64)a4);
+    result = DpiFdoInvalidateChildRelations((PDEVICE_OBJECT)a1, 6u, (__int64)a4);
   }
   if ( (a2 & 6) != 0 )
   {

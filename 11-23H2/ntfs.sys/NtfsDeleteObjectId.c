@@ -36,7 +36,7 @@ __int64 __fastcall NtfsDeleteObjectId(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v18,
                        &v14,
                        (__int64)&v15,

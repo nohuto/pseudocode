@@ -68,13 +68,13 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
   size_t Size; // [rsp+38h] [rbp-30h]
   _DWORD *v47; // [rsp+40h] [rbp-28h]
   _QWORD v48[4]; // [rsp+48h] [rbp-20h] BYREF
-  __int64 v49; // [rsp+B0h] [rbp+48h] BYREF
+  struct _DEVICE_OBJECT *v49; // [rsp+B0h] [rbp+48h] BYREF
   PIRP Irp; // [rsp+B8h] [rbp+50h]
   enum _D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING v51; // [rsp+C0h] [rbp+58h] BYREF
   unsigned __int8 v52; // [rsp+C8h] [rbp+60h] BYREF
 
   Irp = a2;
-  v49 = a1;
+  v49 = (struct _DEVICE_OBJECT *)a1;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = *(_QWORD *)(a1 + 64);
   v5 = 0LL;
@@ -93,7 +93,13 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
       (const struct _GUID *)&Parameters->ReadMode,
       0x46u,
       0);
-    v39 = DxgkPowerOnOffMonitor(*(_QWORD *)(v10 + 24), 1u, (unsigned int *)&v49, (int *)Parameters, 1, (GUID *)v48[1]);
+    v39 = DxgkPowerOnOffMonitor(
+            *(struct _DEVICE_OBJECT **)(v10 + 24),
+            1u,
+            (unsigned int *)&v49,
+            Parameters,
+            1,
+            (GUID *)v48[1]);
     CurrentIntegerVSyncFromClientVidPnSource = v39;
     if ( v39 < 0 )
     {
@@ -145,7 +151,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
         {
           LODWORD(v49) = 0;
           v51 = D3DDDI_VSSLO_UNINITIALIZED;
-          CurrentIntegerVSyncFromClientVidPnSource = DpiAcquireCoreSyncAccessSafe(a1, 1);
+          CurrentIntegerVSyncFromClientVidPnSource = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
           if ( CurrentIntegerVSyncFromClientVidPnSource >= 0 )
           {
             CurrentIntegerVSyncFromClientVidPnSource = DmmGetCurrentIntegerVSyncFromClientVidPnSource(
@@ -153,7 +159,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
                                                          *(_DWORD *)(v4 + 156),
                                                          (unsigned int *)&v49,
                                                          &v51);
-            DpiReleaseCoreSyncAccessSafe(a1, 1, v11);
+            DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1, v11);
             if ( CurrentIntegerVSyncFromClientVidPnSource < 0 )
             {
               WdLogSingleEntry1(3LL, *(unsigned int *)(v4 + 156));
@@ -162,7 +168,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
             else
             {
               v12 = v51 == D3DDDI_VSSLO_PROGRESSIVE;
-              *UserBuffer = v49;
+              *UserBuffer = (_DWORD)v49;
               *((_BYTE *)UserBuffer + 4) = v12;
             }
           }

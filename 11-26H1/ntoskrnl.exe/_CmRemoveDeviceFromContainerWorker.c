@@ -105,13 +105,7 @@ __int64 __fastcall CmRemoveDeviceFromContainerWorker(
               v28 = 0LL;
               if ( v21 )
               {
-                PnpDeviceRaisePropertyChangeEventWorker(
-                  (__int64)a1,
-                  a4,
-                  0LL,
-                  0LL,
-                  (__int64)&DEVPKEY_Device_ContainerId,
-                  v21);
+                PnpDeviceRaisePropertyChangeEventWorker((__int64)a1, a4, 0LL, 0LL, &DEVPKEY_Device_ContainerId, v21);
               }
             }
           }

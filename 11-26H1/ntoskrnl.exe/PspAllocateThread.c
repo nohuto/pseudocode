@@ -149,7 +149,7 @@ __int64 __fastcall PspAllocateThread(
   __int64 v95; // [rsp+118h] [rbp-110h]
   __int64 v96; // [rsp+120h] [rbp-108h]
   __int64 v97; // [rsp+130h] [rbp-F8h] BYREF
-  __int64 (__fastcall *v98)(); // [rsp+138h] [rbp-F0h]
+  void *v98; // [rsp+138h] [rbp-F0h]
   __int64 v99; // [rsp+140h] [rbp-E8h]
   __int64 v100; // [rsp+148h] [rbp-E0h]
   __int128 v101; // [rsp+150h] [rbp-D8h]
@@ -262,7 +262,7 @@ LABEL_7:
         v16 = v74;
         goto LABEL_4;
       }
-      v55 = KeSelectInitialIdealProcessorForThread(BugCheckParameter1, (__int64)v49);
+      v55 = KeSelectInitialIdealProcessorForThread((_KPROCESS *)BugCheckParameter1, (__int64)v49);
       *(_DWORD *)(a4 + 20) = v55;
       *(_QWORD *)(a4 + 8) |= 0x4000uLL;
       ProcessorNodeNumber = KeGetProcessorNodeNumberByIndex(v55);

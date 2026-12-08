@@ -12,7 +12,7 @@
 void __fastcall CDWriteText::~CDWriteText(CDWriteText *this)
 {
   std::wstring::_Tidy_deallocate((__int64)this + 296);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 36);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 36);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 35);
   CSpriteVisual::~CSpriteVisual(this);
 }

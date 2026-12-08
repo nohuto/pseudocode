@@ -419,7 +419,7 @@ __int64 __fastcall MiCreateSharedZeroPages(__int64 a1, __int64 *a2)
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&BugCheckParameter4);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter4);
         }
         while ( *(__int64 *)(v39 + 24) < 0 );
       }

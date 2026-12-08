@@ -14,7 +14,7 @@
 __int64 __fastcall WbAddHeapExecutedBlockToLRU(__int64 a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v3; // rbx
+  _EX_RUNDOWN_REF *v3; // rbx
   __int64 *v6; // rax
   __int64 *v7; // rsi
   __int64 *v8; // rcx
@@ -23,13 +23,13 @@ __int64 __fastcall WbAddHeapExecutedBlockToLRU(__int64 a1, __int64 a2)
   bool v11; // zf
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (unsigned __int64 *)(a1 + 80);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 80);
   --CurrentThread->SpecialApcDisable;
   v6 = (__int64 *)KeAbPreAcquire(a1 + 80, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v6, (__int64)v3);
+    ExfAcquirePushLockExclusiveEx(&v3->Count, v6, (__int64)v3);
   }
   if ( v7 )
   {
@@ -48,7 +48,7 @@ __int64 __fastcall WbAddHeapExecutedBlockToLRU(__int64 a1, __int64 a2)
   v9 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v9 & 2) != 0 && (v9 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
   v10 = KeGetCurrentThread();

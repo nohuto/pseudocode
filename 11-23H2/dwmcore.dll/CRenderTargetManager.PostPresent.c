@@ -81,7 +81,7 @@ char __fastcall CRenderTargetManager::PostPresent(CRenderTargetManager *this, ch
           if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
           {
             McGenEventWrite_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &EVTDESC_DETECT_DESKTOP_ENDOFUPDATES,
               v16,
               1u,

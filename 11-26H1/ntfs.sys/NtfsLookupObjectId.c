@@ -50,7 +50,7 @@ __int64 __fastcall NtfsLookupObjectId(_QWORD *a1, __int64 a2, __int64 a3, _QWORD
     v8 = *(__int128 *)((char *)v7 + 2);
   }
   v24 = v8;
-  NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 160) + 184LL), *(_QWORD *)(a2 + 160), 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(a2 + 160) + 184LL), *(_QWORD *)(a2 + 160), 0);
   *((_QWORD *)&v11 + 1) = &v24;
   LODWORD(v11) = 16;
   v12 = 0LL;

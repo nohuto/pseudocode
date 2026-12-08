@@ -11,7 +11,7 @@
 
 bool __fastcall ExIsFastResourceHeldExclusive(ULONG_PTR BugCheckParameter2)
 {
-  char v1; // r10
+  bool v1; // r10
   __int16 v4; // ax
   unsigned __int8 CurrentIrql; // cl
   unsigned __int8 v6; // bl
@@ -66,7 +66,7 @@ bool __fastcall ExIsFastResourceHeldExclusive(ULONG_PTR BugCheckParameter2)
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

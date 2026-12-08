@@ -101,14 +101,14 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemeToColle
   int v73; // [rsp+F4h] [rbp-Ch] BYREF
   int v74; // [rsp+F8h] [rbp-8h] BYREF
   int v75; // [rsp+FCh] [rbp-4h]
-  __int64 *v76; // [rsp+100h] [rbp+0h]
+  RTL_SRWLOCK *v76; // [rsp+100h] [rbp+0h]
   __int64 *v77; // [rsp+108h] [rbp+8h]
   WCHAR String1[264]; // [rsp+110h] [rbp+10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+368h] [rbp+268h]
 
   v75 = a3;
   v4 = a2;
-  v76 = a2;
+  v76 = (RTL_SRWLOCK *)a2;
   v77 = a2;
   v6 = 0;
   v60 = 0LL;
@@ -467,7 +467,7 @@ LABEL_71:
         v49 = 1094LL;
         goto LABEL_71;
       }
-      v4 = v76;
+      v4 = (__int64 *)v76;
     }
     v65 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v65);

@@ -28,7 +28,7 @@ void __fastcall MiClearMappingAndDereferenceIoSpace(unsigned __int64 a1, unsigne
   BOOL IsUltra; // eax
   void *v10; // r11
   ULONG_PTR DemandZeroPte; // rbx
-  __int64 v12; // r11
+  _KPROCESS *v12; // r11
   _QWORD *v13; // r10
   unsigned int v14; // r9d
   unsigned __int64 v15; // rtt
@@ -116,7 +116,7 @@ void __fastcall MiClearMappingAndDereferenceIoSpace(unsigned __int64 a1, unsigne
   if ( KeGetCurrentIrql() == 2 )
   {
     v23 = 17;
-    MiLockWorkingSetSharedAtDpc(v12);
+    MiLockWorkingSetSharedAtDpc((__int64)v12);
   }
   else
   {
@@ -128,7 +128,7 @@ void __fastcall MiClearMappingAndDereferenceIoSpace(unsigned __int64 a1, unsigne
   v13 = 0LL;
   v22 = v36;
   v14 = 0;
-  v12 = v34;
+  v12 = (_KPROCESS *)v34;
   v37 = v39;
   v38 = v4;
   while ( 1 )
@@ -144,13 +144,13 @@ void __fastcall MiClearMappingAndDereferenceIoSpace(unsigned __int64 a1, unsigne
           {
             break;
           }
-          MiZeroAndFlushGoodCitizen(v12, v13, v23, v14, 1);
-          v12 = v34;
+          MiZeroAndFlushGoodCitizen((__int64)v12, v13, v23, v14, 1);
+          v12 = (_KPROCESS *)v34;
           v33 = 0;
         }
         v24 = (_QWORD *)(((v19 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
         v35 = v24;
-        MiLockNestedPageTable(v12, (ULONG_PTR)v24);
+        MiLockNestedPageTable((__int64)v12, (ULONG_PTR)v24);
         v22 = v36;
 LABEL_10:
         if ( *(_QWORD *)v19 )
@@ -201,7 +201,7 @@ LABEL_10:
           }
           v22 = v36;
         }
-        v12 = v34;
+        v12 = (_KPROCESS *)v34;
         v19 += 8LL;
         if ( v19 >= (unsigned __int64)v22 )
         {
@@ -215,11 +215,11 @@ LABEL_10:
     }
     v24 = 0LL;
 LABEL_19:
-    v12 = v34;
+    v12 = (_KPROCESS *)v34;
     if ( v20 >= 1 && v34 )
     {
       MiZeroAndFlushGoodCitizen(v34, v24, v23, v33, 0);
-      v12 = v34;
+      v12 = (_KPROCESS *)v34;
     }
     if ( !v40 )
     {

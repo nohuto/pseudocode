@@ -120,7 +120,7 @@ bool __fastcall CmpIsSystemEntity(char a1, struct _SECURITY_SUBJECT_CONTEXT *p_O
     while ( v11 != ActiveProcessors );
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(LODWORD(Object.PrimaryToken) - 48);
+      ObpPushStackInfo((LIST_ENTRY *)Object.PrimaryToken - 3, 0, 1u, 0x75536553u);
     }
 LABEL_21:
     if ( Object.ClientToken )

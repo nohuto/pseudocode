@@ -176,7 +176,7 @@ LABEL_22:
   }
   v45 = (__int64)RemoveShadow;
   zzzEndDeferWinEventNotify();
-  xxxSetWindowPos(Window, 0, 0, 83);
+  xxxSetWindowPos(Window, (__int64)a1, 0, 0, 0, 0, 83);
   if ( v45 == -1 )
   {
     BugCheckParameter4 = PtiCurrent();

@@ -28,7 +28,7 @@ __int64 __fastcall CExtractConstIcon::GetIconLocation(
   WCHAR *v15; // r10
   bool v16; // sf
   signed int v17; // ebx
-  __int64 *v19; // [rsp+40h] [rbp-20h] BYREF
+  struct IPropertyStore *v19; // [rsp+40h] [rbp-20h] BYREF
   void *ppv; // [rsp+48h] [rbp-18h] BYREF
   LPVOID pv; // [rsp+50h] [rbp-10h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+58h] [rbp-8h]
@@ -83,7 +83,7 @@ LABEL_23:
         v13 = a2 & 0x20;
         v19 = 0LL;
         LODWORD(v23) = v13;
-        if ( (*(int (__fastcall **)(void *, const struct _tagpropertykey *, __int64, _QWORD, GUID *, __int64 **))(*(_QWORD *)ppv + 80LL))(
+        if ( (*(int (__fastcall **)(void *, const struct _tagpropertykey *, __int64, _QWORD, GUID *, struct IPropertyStore **))(*(_QWORD *)ppv + 80LL))(
                ppv,
                &PKEY_IconPath,
                1LL,
@@ -103,7 +103,7 @@ LABEL_23:
             }
             CoTaskMemFree(pv);
           }
-          (*(void (__fastcall **)(__int64 *))(*v19 + 16))(v19);
+          ((void (__fastcall *)(struct IPropertyStore *))v19->lpVtbl->Release)(v19);
           if ( String >= 0 )
           {
 LABEL_13:
@@ -118,7 +118,7 @@ LABEL_13:
           }
           v13 = (int)v23;
         }
-        String = (*(__int64 (__fastcall **)(void *, void *, __int64, _QWORD, GUID *, __int64 **))(*(_QWORD *)ppv + 80LL))(
+        String = (*(__int64 (__fastcall **)(void *, void *, __int64, _QWORD, GUID *, struct IPropertyStore **))(*(_QWORD *)ppv + 80LL))(
                    ppv,
                    &PKEY_IconSecondaryStreamName,
                    1LL,
@@ -134,7 +134,7 @@ LABEL_13:
             String = CExtractConstIcon::_TryGetIconPathWithStreamName(this, (struct IShellItem2 *)ppv, v23);
             CoTaskMemFree(v23);
           }
-          (*(void (__fastcall **)(__int64 *))(*v19 + 16))(v19);
+          ((void (__fastcall *)(struct IPropertyStore *))v19->lpVtbl->Release)(v19);
         }
         goto LABEL_13;
       }

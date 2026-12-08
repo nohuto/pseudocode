@@ -60,7 +60,7 @@ NTSTATUS PsStartSiloMonitor(PSILO_MONITOR Monitor)
         {
           break;
         }
-        if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((__int64)NextSilo) - 1) <= 2 )
+        if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((_EJOB *)NextSilo) - 1) <= 2 )
         {
           v5 = STATUS_NOT_SUPPORTED;
           goto LABEL_36;
@@ -95,7 +95,7 @@ LABEL_14:
           {
             break;
           }
-          if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((__int64)v17) - 1) <= 2 )
+          if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((_EJOB *)v17) - 1) <= 2 )
           {
             ++v15;
             if ( (int)PspInvokeCreateCallback(v18, (__int64)Monitor) < 0 )
@@ -119,7 +119,7 @@ LABEL_14:
               {
                 break;
               }
-              if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((__int64)v22) - 1) <= 2 )
+              if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((_EJOB *)v22) - 1) <= 2 )
               {
                 PspInvokeTerminateCallback(v27, (__int64)Monitor);
                 ++v20;

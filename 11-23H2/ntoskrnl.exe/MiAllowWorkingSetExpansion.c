@@ -29,7 +29,7 @@ void __fastcall MiAllowWorkingSetExpansion(__int64 a1)
     MiInsertSessionWorkingSet(a1 - 192);
   }
   MiReturnWsToExpansionList(a1, 0);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

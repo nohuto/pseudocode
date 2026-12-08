@@ -34,8 +34,8 @@ void __fastcall XamlGamingTaskViewHost::CreateGamingTaskBarViewModelAsync__Resum
   __int64 v8; // rcx
   __int64 v9; // r8
   void **v10; // r9
-  __int64 v11; // r14
-  __int64 v12; // r15
+  struct IUnknown *v11; // r14
+  struct IUnknown *v12; // r15
   int v13; // eax
 
   try
@@ -88,17 +88,17 @@ LABEL_11:
         *(_QWORD *)(v1 + 80) = 0LL;
         v7 = to_cx((__int64 *)(v1 + 40));
         *(_QWORD *)(v1 + 96) = v7;
-        v11 = WindowsInternal::ComposableShell::Experiences::Switcher::GamingTaskBarElementViewModel::GamingTaskBarElementViewModel(
-                v8,
-                (__int64)v7,
-                v9,
-                v10);
+        v11 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::GamingTaskBarElementViewModel::GamingTaskBarElementViewModel(
+                                   v8,
+                                   (__int64)v7,
+                                   v9,
+                                   v10);
         *(_QWORD *)(v1 + 88) = v11;
-        v12 = __abi_winrt_ptr_ctor(v11);
+        v12 = (struct IUnknown *)__abi_winrt_ptr_ctor(v11);
         *(_QWORD *)(v1 + 72) = v12;
         __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v11);
         WindowsDeleteString_0(v7);
-        v13 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*(_QWORD *)(v2 + 112) + 224LL) + 64LL))(
+        v13 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknown *))(**(_QWORD **)(*(_QWORD *)(v2 + 112) + 224LL) + 64LL))(
                 *(_QWORD *)(*(_QWORD *)(v2 + 112) + 224LL),
                 v12);
         __abi_ThrowIfFailed(v13);

@@ -11,5 +11,9 @@ __int64 __fastcall CSimpleQueryWithLinguisticAlternatives::GetAlternative(
         unsigned int a2,
         unsigned __int16 **a3)
 {
-  return _AllocString<CTCoAllocPolicy>((__int64)this, a2, *(const WCHAR **)(*((_QWORD *)this + 6) + 8LL * a2), a3);
+  return _AllocString<CTCoAllocPolicy>(
+           (__int64)this,
+           a2,
+           *(const WCHAR **)(*((_QWORD *)this + 6) + 8LL * a2),
+           (HSTRING_HEADER *)a3);
 }

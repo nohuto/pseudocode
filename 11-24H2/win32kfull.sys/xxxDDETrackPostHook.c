@@ -25,8 +25,8 @@ __int64 __fastcall xxxDDETrackPostHook(unsigned int *a1, struct tagWND *a2, __in
   struct tagDDECONV *DdeConv; // rdi
   __int64 v9; // rdx
   __int64 v10; // rcx
-  unsigned int v11; // ebx
-  int v12; // ecx
+  __int64 v11; // rbx
+  unsigned int v12; // ecx
   struct tagWND *v13; // rax
   __int64 v14; // rdx
   __int64 v15; // rcx
@@ -38,25 +38,25 @@ __int64 __fastcall xxxDDETrackPostHook(unsigned int *a1, struct tagWND *a2, __in
   __int64 v21; // rdx
   __int64 v22; // rdx
   __int64 v23; // rdx
-  BOOL v24; // ecx
+  _BOOL8 v24; // rcx
   bool v25; // zf
   __int64 v26; // rax
-  unsigned int v27; // eax
+  int v27; // eax
   __int64 v28; // rdx
-  BOOL v29; // ecx
+  _BOOL8 v29; // rcx
   __int64 v30; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-68h] BYREF
   _OWORD v33[3]; // [rsp+40h] [rbp-58h] BYREF
   __int64 v34; // [rsp+70h] [rbp-28h]
 
   DdeConv = 0LL;
-  v11 = 2;
+  LODWORD(v11) = 2;
   if ( (*(_DWORD *)(W32GetUserSessionState(a1) + 54240) & 0x4000000) != 0 )
   {
     v12 = *a1;
     v34 = 0LL;
     memset(v33, 0, sizeof(v33));
-    if ( v12 == 994 || v12 == 996 || v12 == 997 || (unsigned int)(v12 - 999) < 2 )
+    if ( v12 == 994 || v12 == 996 || v12 == 997 || v12 - 999 < 2 )
     {
       xxxClientGetDDEHookData(v12, *a4, (__int64)v33);
     }
@@ -71,17 +71,19 @@ __int64 __fastcall xxxDDETrackPostHook(unsigned int *a1, struct tagWND *a2, __in
   {
     if ( *a1 == 992 )
     {
-      return 0;
+LABEL_11:
+      LODWORD(v11) = 0;
+      return (unsigned int)v11;
     }
     v13 = (struct tagWND *)ValidateHwnd(a3);
     if ( !v13 )
     {
-      v11 = (*a1 == 993) + 1;
+      LODWORD(v11) = (*a1 == 993) + 1;
 LABEL_41:
-      if ( v11 != 1
+      if ( (_DWORD)v11 != 1
         || (_InterlockedCompareExchange((volatile signed __int32 *)PtiCurrent(v15, v14) + 134, 0, 0) & 1) != 0 )
       {
-        return v11;
+        return (unsigned int)v11;
       }
       v30 = 0x8000LL;
       switch ( (unsigned __int16)*a1 )
@@ -105,7 +107,7 @@ LABEL_41:
             {
               if ( (unsigned __int16)*a1 != 1000 )
               {
-                return v11;
+                return (unsigned int)v11;
               }
               v30 = 34816LL;
               break;
@@ -117,9 +119,9 @@ LABEL_41:
       if ( DdeConv )
       {
         xxxClientFreeDDEHandle(*a4, v30);
-        return 3;
+        LODWORD(v11) = 3;
       }
-      return v11;
+      return (unsigned int)v11;
     }
     DdeConv = FindDdeConv(v13, a2);
     if ( !DdeConv )
@@ -134,7 +136,7 @@ LABEL_41:
       if ( *((_WORD *)v18 + 340) != 1024 )
       {
         UserSetLastError(1408);
-        return 0;
+        goto LABEL_11;
       }
     }
     v19 = PtiCurrent(v17, v16);
@@ -151,7 +153,7 @@ LABEL_41:
       }
       else
       {
-        v24 = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
+        LODWORD(v24) = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
       }
       if ( !v24 )
       {
@@ -173,7 +175,7 @@ LABEL_27:
         {
           v27 = xxxUnexpectedClientPost(a1, a4, DdeConv);
         }
-        v11 = v27;
+        LODWORD(v11) = v27;
         goto LABEL_40;
       }
       v25 = (*((_DWORD *)DdeConv + 20) & 0xE) == 0;
@@ -187,7 +189,7 @@ LABEL_27:
       }
       else
       {
-        v29 = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
+        LODWORD(v29) = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
       }
       if ( !v29 )
       {
@@ -204,10 +206,10 @@ LABEL_27:
       goto LABEL_27;
     }
 LABEL_39:
-    v11 = 1;
+    LODWORD(v11) = 1;
 LABEL_40:
     Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3, v23);
     goto LABEL_41;
   }
-  return v11;
+  return (unsigned int)v11;
 }

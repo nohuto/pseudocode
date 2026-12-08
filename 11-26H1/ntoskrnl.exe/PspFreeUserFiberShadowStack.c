@@ -68,8 +68,8 @@ __int64 __fastcall PspFreeUserFiberShadowStack(PVOID BaseAddress)
     v12 = 0LL;
     v15 = updated;
     v5 = -320LL - (unsigned int)KiGetTrapFrameApxStateLength();
-    v6 = (volatile void *)(PspGetBaseTrapFrame((__int64)CurrentThread, 0LL) + v5);
-    BaseTrapFrame = PspGetBaseTrapFrame((__int64)CurrentThread, 0LL);
+    v6 = (volatile void *)(PspGetBaseTrapFrame(CurrentThread, 0LL) + v5);
+    BaseTrapFrame = PspGetBaseTrapFrame(CurrentThread, 0LL);
     KiDispatchException(Source, v6, BaseTrapFrame, 1, 0);
   }
   return (unsigned int)updated;

@@ -13,9 +13,9 @@ __int64 __fastcall DestroyTLTItem(__int64 *p, void *pData)
   unsigned int i; // ebx
   CThumbnailQueueItem *v4; // rcx
 
-  SafeRelease<IUpdatableItemSet>(p + 10);
-  SafeRelease<IUpdatableItemSet>(p + 13);
-  SafeRelease<IUpdatableItemSet>(p + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 11);
   for ( i = 0; i < 8; ++i )
   {
     v4 = (CThumbnailQueueItem *)p[(int)i + 2];

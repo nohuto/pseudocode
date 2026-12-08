@@ -48,7 +48,7 @@ void __fastcall NtfsOnDiskFull(__int64 a1)
             *(_QWORD *)(v5 + 72) = *(_QWORD *)(v4 + 6368);
             *(_QWORD *)(v5 + 88) = *(_QWORD *)(v4 + 1440);
             RtlAnsiStringToUnicodeString((PUNICODE_STRING)(v5 + 8), &DestinationString, 0);
-            NtfsPostSpecial(a1, *v3, (__int64 (__fastcall *)(int))&NtfsOnDiskFullWorker, (_QWORD *)v5, 22);
+            NtfsPostSpecial(a1, *v3, (__int64 (__fastcall *)(int))NtfsOnDiskFullWorker, (_QWORD *)v5, 22);
             v5 = 0LL;
           }
         }

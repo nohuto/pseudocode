@@ -22,7 +22,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightAnimatedWallpape
   __int64 v4[2]; // [rsp+20h] [rbp-50h] BYREF
   __int64 v5[4]; // [rsp+30h] [rbp-40h] BYREF
   _BYTE v6[32]; // [rsp+50h] [rbp-20h] BYREF
-  __int64 (__fastcall ***v7)(_QWORD, void *, __int64 *); // [rsp+98h] [rbp+28h] BYREF
+  struct IUnknown v7; // [rsp+98h] [rbp+28h] BYREF
   __int64 *v8; // [rsp+A0h] [rbp+30h] BYREF
   void (__fastcall ***v9)(_QWORD, void *, __int64 *); // [rsp+A8h] [rbp+38h] BYREF
 
@@ -55,7 +55,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightAnimatedWallpape
   winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
     &v8,
     &v7);
-  if ( v7 )
+  if ( v7.lpVtbl )
   {
     winrt::impl::consume_WindowsUdk_UI_Shell_DesktopSpotlight_IDesktopSpotlightExtension2<winrt::WindowsUdk::UI::Shell::DesktopSpotlight::DesktopSpotlightExtension>::EnableDynamicWallpaper(
       &v7,

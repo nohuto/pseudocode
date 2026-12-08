@@ -45,7 +45,7 @@ void __fastcall TxfSwitchToAlternateNameForTxfLoggingOnRemoveLink(
   __int64 v18; // rdx
   __int64 v19; // rsi
   int v20; // edx
-  BOOL v21; // ecx
+  _BOOL8 v21; // rcx
   unsigned __int64 v22; // rdx
   __int16 *Scb; // rbx
   __int64 v24; // rcx
@@ -141,7 +141,14 @@ void __fastcall TxfSwitchToAlternateNameForTxfLoggingOnRemoveLink(
             NtfsUpdateFcbInfoFromDisk(a1, 0, 0, v19, 0LL, 0LL);
           }
           v20 = *(_DWORD *)(v19 + 8);
-          v21 = v20 == 5 || *(_DWORD *)(*(_QWORD *)(v19 + 320) + 88LL) == v20;
+          if ( v20 == 5 )
+          {
+            LODWORD(v21) = 1;
+          }
+          else
+          {
+            v21 = *(_DWORD *)(*(_QWORD *)(v19 + 320) + 88LL) == v20;
+          }
           if ( v21
             || (v22 = *(_QWORD *)(v19 + 328)) != 0 && (*(_QWORD *)(v22 + 24) == a2 || TxfSearchNoRenameList(a2, v22)) )
           {

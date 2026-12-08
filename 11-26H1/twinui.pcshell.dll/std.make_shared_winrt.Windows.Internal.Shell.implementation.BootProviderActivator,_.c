@@ -22,7 +22,7 @@ _QWORD *__fastcall std::make_shared<winrt::Windows::Internal::Shell::implementat
   __int64 v8; // r8
   std::_Ref_count_base *v9; // rcx
   _QWORD v11[2]; // [rsp+28h] [rbp-30h] BYREF
-  std::_Ref_count_base *v12[4]; // [rsp+38h] [rbp-20h] BYREF
+  IID v12; // [rsp+38h] [rbp-20h] BYREF
   void *v13; // [rsp+60h] [rbp+8h]
 
   v13 = operator new(88LL);
@@ -41,13 +41,13 @@ _QWORD *__fastcall std::make_shared<winrt::Windows::Internal::Shell::implementat
       v4 = (std::_Ref_count_base *)a1[1];
       v11[1] = v4;
       v11[0] = v2 + 16;
-      v5 = std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>(v12, v11);
+      v5 = std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>(&v12, v11);
       v7 = *v5;
       *v5 = *(_QWORD *)(v6 + 32);
       *(_QWORD *)(v6 + 32) = v7;
       v8 = v5[1];
       v5[1] = *(_QWORD *)(v6 + 40);
-      v9 = v12[1];
+      v9 = *(std::_Ref_count_base **)v12.Data4;
       *(_QWORD *)(v6 + 40) = v8;
       if ( v9 )
       {

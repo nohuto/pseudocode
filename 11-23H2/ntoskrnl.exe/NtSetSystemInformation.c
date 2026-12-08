@@ -384,7 +384,7 @@ NTSTATUS NtSetSystemInformation(
                 updated = ZwLoadDriver(&DriverServiceName);
                 if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpConDrvLoadLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
                 {
-                  ExfTryToWakePushLock((volatile signed __int64 *)&ExpConDrvLoadLock);
+                  ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpConDrvLoadLock);
                 }
                 KeAbPostRelease((ULONG_PTR)&ExpConDrvLoadLock);
                 goto LABEL_31;
@@ -425,7 +425,7 @@ NTSTATUS NtSetSystemInformation(
                 {
                   v6 = (void *)*((_QWORD *)&v122 + 1);
                 }
-                ThreadPartition = (unsigned __int16 *)MiGetThreadPartition((__int64)KeGetCurrentThread());
+                ThreadPartition = (unsigned __int16 *)MiGetThreadPartition(KeGetCurrentThread());
                 updated = MiCombineIdenticalPages(
                             ThreadPartition,
                             *(void **)&v121.Length,
@@ -1046,7 +1046,7 @@ LABEL_432:
           return STATUS_INVALID_PARAMETER;
         }
         v117 = *(UNICODE_STRING *)v4;
-        updated = PsLookupProcessThreadByCid((__int64)&v117, 0LL, &Object);
+        updated = PsLookupProcessThreadByCid(&v117, 0LL, &Object);
         if ( updated < 0 )
         {
           return updated;
@@ -1213,7 +1213,7 @@ LABEL_292:
       v64 = VfProbeAndCaptureUnicodeStringBuffer((unsigned __int16 *)&v122 + 4, 1);
       if ( v64 < 0 )
       {
-        VfFreeCapturedUnicodeString((__int64)&v121.Buffer);
+        VfFreeCapturedUnicodeString((UNICODE_STRING *)&v121.Buffer);
         return v64;
       }
       v4 = (unsigned __int64)&v121;
@@ -1223,10 +1223,10 @@ LABEL_292:
     {
       return updated;
     }
-    VfFreeCapturedUnicodeString(v4 + 8);
+    VfFreeCapturedUnicodeString((UNICODE_STRING *)(v4 + 8));
     v65 = (UNICODE_STRING *)(v4 + 24);
 LABEL_450:
-    VfFreeCapturedUnicodeString((__int64)v65);
+    VfFreeCapturedUnicodeString(v65);
     return updated;
   }
   if ( v5 == SystemHotpatchInformation )

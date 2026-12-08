@@ -19,11 +19,10 @@ volatile signed __int64 *__fastcall ObpSlowReferenceDeviceMap(_QWORD *a1)
   struct _KTHREAD *CurrentThread; // rdx
   signed __int64 *v4; // rdi
   volatile signed __int64 *v5; // rbx
-  __int64 v6; // rdx
-  struct _KTHREAD *v7; // rcx
-  $BE8551F3C114A96E87D3A3CCB9AD3082 *v9; // rcx
-  signed __int64 v11; // rax
-  signed __int64 v12; // rtt
+  struct _KTHREAD *v6; // rcx
+  bool v7; // zf
+  signed __int64 v9; // rax
+  signed __int64 v10; // rtt
 
   CurrentServerSiloGlobals = (char *)PsGetCurrentServerSiloGlobals();
   CurrentThread = KeGetCurrentThread();
@@ -38,12 +37,12 @@ volatile signed __int64 *__fastcall ObpSlowReferenceDeviceMap(_QWORD *a1)
       __fastfail(0xEu);
     }
     _m_prefetchw(a1);
-    v11 = *a1;
-    while ( (unsigned __int64)(v11 & 0xF) + 14 <= 0xF && v5 == (volatile signed __int64 *)(v11 & 0xFFFFFFFFFFFFFFF0uLL) )
+    v9 = *a1;
+    while ( (unsigned __int64)(v9 & 0xF) + 14 <= 0xF && v5 == (volatile signed __int64 *)(v9 & 0xFFFFFFFFFFFFFFF0uLL) )
     {
-      v12 = v11;
-      v11 = _InterlockedCompareExchange64(a1, v11 + 14, v11);
-      if ( v12 == v11 )
+      v10 = v9;
+      v9 = _InterlockedCompareExchange64(a1, v9 + 14, v9);
+      if ( v10 == v9 )
       {
         goto LABEL_2;
       }
@@ -56,14 +55,11 @@ LABEL_2:
     ExfReleasePushLockShared(v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
-  v7 = KeGetCurrentThread();
-  if ( v7->SpecialApcDisable++ == -1 )
+  v6 = KeGetCurrentThread();
+  v7 = v6->SpecialApcDisable++ == -1;
+  if ( v7 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v6->ApcState.ApcListHead[0].Flink != &v6->152 )
   {
-    v9 = &v7->152;
-    if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v9->ApcState.ApcListHead[0].Flink != v9 )
-    {
-      KiCheckForKernelApcDelivery(v9, v6);
-    }
+    KiCheckForKernelApcDelivery();
   }
   return v5;
 }

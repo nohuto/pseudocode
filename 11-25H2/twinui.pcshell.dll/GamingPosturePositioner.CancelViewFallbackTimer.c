@@ -14,11 +14,11 @@
 
 void __fastcall GamingPosturePositioner::CancelViewFallbackTimer(GamingPosturePositioner *this)
 {
-  __int64 *v1; // rbx
+  RTL_SRWLOCK *v1; // rbx
   __int64 v2; // rcx
   __int64 v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = (__int64 *)((char *)this + 1056);
+  v1 = (RTL_SRWLOCK *)((char *)this + 1056);
   if ( *((_QWORD *)this + 132) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 132);

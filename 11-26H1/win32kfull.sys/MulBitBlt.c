@@ -59,7 +59,7 @@ __int64 __fastcall MulBitBlt(
   struct _DISPSURF *v32; // r9
   SURFOBJ *v33; // rsi
   struct _RECTL *v34; // rbx
-  struct _RECTL *v35; // r14
+  void *v35; // r14
   int v36; // r8d
   __int64 v37; // r10
   _DWORD *p_iUniq; // rdx
@@ -104,7 +104,7 @@ __int64 __fastcall MulBitBlt(
   struct _RECTL *v77; // [rsp+68h] [rbp-98h] BYREF
   int v78; // [rsp+70h] [rbp-90h]
   __int64 v79; // [rsp+78h] [rbp-88h]
-  struct _RECTL *v80; // [rsp+80h] [rbp-80h]
+  void *v80; // [rsp+80h] [rbp-80h]
   POINTL *pptlBrush; // [rsp+88h] [rbp-78h]
   BRUSHOBJ *pbo; // [rsp+90h] [rbp-70h]
   CLIPOBJ *pco; // [rsp+98h] [rbp-68h] BYREF
@@ -333,14 +333,14 @@ LABEL_26:
       v33 = psoSrc;
       v34 = v18;
       v77 = v18;
-      v35 = (struct _RECTL *)pxlo;
-      v80 = (struct _RECTL *)pxlo;
+      v35 = pxlo;
+      v80 = pxlo;
       if ( !psoSrc )
       {
         goto LABEL_29;
       }
       v36 = *((_DWORD *)v32 + 6);
-      v80 = (struct _RECTL *)pxlo;
+      v80 = pxlo;
       if ( !v36 )
       {
         v18 = 0LL;
@@ -394,7 +394,7 @@ LABEL_29:
           v121[3] = v43 + v100.bottom;
           if ( v39 )
           {
-            v46 = ((__int64 (__fastcall *)(__int64, SURFOBJ *, struct _CLIPOBJ *, struct _RECTL *, _DWORD *, struct _POINTL **))v39)(
+            v46 = ((__int64 (__fastcall *)(__int64, SURFOBJ *, struct _CLIPOBJ *, void *, _DWORD *, struct _POINTL **))v39)(
                     v37,
                     v41,
                     v40,
@@ -469,7 +469,7 @@ LABEL_29:
           {
             p_pco = 0LL;
           }
-          v46 = ((__int64 (__fastcall *)(__int64, struct _RECTL *, SURFOBJ *, struct _CLIPOBJ *, struct _RECTL *, _DWORD *, POINTL *, POINTL *, BRUSHOBJ *, CLIPOBJ **, ROP4))v52)(
+          v46 = ((__int64 (__fastcall *)(__int64, struct _RECTL *, SURFOBJ *, struct _CLIPOBJ *, void *, _DWORD *, POINTL *, POINTL *, BRUSHOBJ *, CLIPOBJ **, ROP4))v52)(
                   v99,
                   v77,
                   psoMask,

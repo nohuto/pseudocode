@@ -17,10 +17,14 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-_QWORD *__fastcall CCursorState::ScaleShape(__int64 a1, _QWORD *a2, CCursorState::ShapeData **a3, int *a4)
+_QWORD *__fastcall CCursorState::ScaleShape(
+        __int64 a1,
+        _QWORD *a2,
+        CCursorState::ShapeData **a3,
+        struct D2D_SIZE_U *a4)
 {
   CComposition *v8; // rcx
-  float v9; // xmm6_4
+  float width; // xmm6_4
   float v10; // xmm6_4
   float v11; // xmm7_4
   struct IWICImagingFactoryVtbl *lpVtbl; // rax
@@ -40,10 +44,10 @@ _QWORD *__fastcall CCursorState::ScaleShape(__int64 a1, _QWORD *a2, CCursorState
 
   CCursorState::ShapeData::GetSize(*a3, (__int64)v22);
   v8 = *(CComposition **)(a1 + 72);
-  v9 = (float)*a4;
+  width = (float)(int)a4->width;
   v26 = 0LL;
-  v10 = v9 / (float)v22[0];
-  v11 = (float)a4[1] / (float)v22[1];
+  v10 = width / (float)v22[0];
+  v11 = (float)(int)a4->height / (float)v22[1];
   if ( (int)CComposition::GetImagingFactory(v8, &v26) >= 0 )
   {
     lpVtbl = v26->lpVtbl;
@@ -52,8 +56,8 @@ _QWORD *__fastcall CCursorState::ScaleShape(__int64 a1, _QWORD *a2, CCursorState
       || (*(int (__fastcall **)(__int64, __int64, _QWORD, _QWORD, int))(*(_QWORD *)v25 + 64LL))(
            v25,
            (*((_QWORD *)*a3 + 2) + 32LL) & -(__int64)(*((_QWORD *)*a3 + 2) != 0LL),
-           (unsigned int)*a4,
-           (unsigned int)a4[1],
+           a4->width,
+           a4->height,
            *(_BYTE *)(a1 + 89) == 0 ? 3 : 0) < 0 )
     {
       *a2 = 0LL;

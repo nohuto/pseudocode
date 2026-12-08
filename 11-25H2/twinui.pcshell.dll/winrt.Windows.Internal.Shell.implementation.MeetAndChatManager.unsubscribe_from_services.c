@@ -23,7 +23,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
   if ( *((_QWORD *)this + 33) )
   {
     winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-      *((_QWORD *)this + 11) + 32LL,
+      (RTL_SRWLOCK *)(*((_QWORD *)this + 11) + 32LL),
       *((PVOID *)this + 33));
     *((_QWORD *)this + 33) = 0LL;
   }

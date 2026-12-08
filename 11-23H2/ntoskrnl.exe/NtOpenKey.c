@@ -14,7 +14,7 @@
 
 NTSTATUS NtOpenKey(PHANDLE KeyHandle, ACCESS_MASK DesiredAccess, POBJECT_ATTRIBUTES ObjectAttributes)
 {
-  __int64 v3; // r8
+  POBJECT_ATTRIBUTES v3; // r8
   int v4; // r10d
   HANDLE *v5; // r11
   NTSTATUS v6; // r8d

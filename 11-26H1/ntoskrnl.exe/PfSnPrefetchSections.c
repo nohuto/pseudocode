@@ -21,7 +21,7 @@ __int64 __fastcall PfSnPrefetchSections(__int64 *a1, int a2, int a3, __int64 a4,
   __int64 v5; // r13
   int v6; // r12d
   int v7; // r14d
-  unsigned __int64 *v8; // r15
+  __int64 *v8; // r15
   __int64 v9; // rcx
   unsigned int v10; // edi
   unsigned int v11; // esi
@@ -46,7 +46,7 @@ __int64 __fastcall PfSnPrefetchSections(__int64 *a1, int a2, int a3, __int64 a4,
   v6 = a3;
   v23 = *a1;
   v7 = a2;
-  v8 = (unsigned __int64 *)a1;
+  v8 = a1;
   v9 = *a1;
   v10 = 0;
   *(_OWORD *)&RunRef[0].Count = 0LL;
@@ -113,7 +113,7 @@ LABEL_4:
     }
     while ( v10 < v14 );
     v7 = a2;
-    v8 = (unsigned __int64 *)a1;
+    v8 = a1;
     v5 = v23;
   }
   v18 = _InterlockedCompareExchange64((volatile signed __int64 *)RunRef, 1LL, 0LL);
@@ -143,7 +143,7 @@ LABEL_4:
     if ( DWORD1(v27) )
     {
       v6 = a3;
-      v19 = MmPrefetchPagesEx(DWORD2(v26), (__int64)v24, v8 + 13);
+      v19 = MmPrefetchPagesEx(DWORD2(v26), (__int64)v24, (unsigned __int64 *)v8 + 13);
       if ( v19 >= 0 && !v8[13] )
       {
         v19 = -2147483622;

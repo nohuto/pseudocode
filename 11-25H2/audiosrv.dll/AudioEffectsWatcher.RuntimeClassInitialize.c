@@ -54,7 +54,7 @@ __int64 __fastcall AudioEffectsWatcher::RuntimeClassInitialize(
   const unsigned __int16 *v32; // [rsp+68h] [rbp-59h] BYREF
   HANDLE v33; // [rsp+70h] [rbp-51h] BYREF
   void **v34; // [rsp+78h] [rbp-49h] BYREF
-  __int64 v35; // [rsp+80h] [rbp-41h] BYREF
+  IMMDevice v35; // [rsp+80h] [rbp-41h] BYREF
   char v36; // [rsp+88h] [rbp-39h]
   _QWORD v37[8]; // [rsp+90h] [rbp-31h] BYREF
   _WNF_STATE_NAME StateName; // [rsp+D0h] [rbp+Fh] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall AudioEffectsWatcher::RuntimeClassInitialize(
   *(_DWORD *)(a1 + 184) = a4;
   *(_DWORD *)(a1 + 188) = a5;
   v34 = (void **)(a1 + 56);
-  v35 = 0LL;
+  v35.lpVtbl = 0LL;
   v36 = 1;
   v11 = _AllocString<CTCoAllocPolicy>(v10, v9, a2, &v35);
   wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(&v34);

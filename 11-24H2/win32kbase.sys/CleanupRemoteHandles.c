@@ -35,14 +35,8 @@ __int64 (*__fastcall CleanupRemoteHandles(_QWORD *a1, __int64 a2))(void)
   void *v25; // rcx
   void *v26; // rcx
   __int64 (*result)(void); // rax
-  __int64 v28; // rdx
+  __int64 v28; // rcx
   __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rdx
-  __int64 v33; // rcx
-  __int64 v34; // r8
-  __int64 v35; // r9
 
   a1[1] = 0LL;
   a1[2] = 0LL;
@@ -100,13 +94,13 @@ __int64 (*__fastcall CleanupRemoteHandles(_QWORD *a1, __int64 a2))(void)
   result = IsRemoteConnection((__int64)v26, v18, v20, v21);
   if ( (_DWORD)result )
   {
-    result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v29, v28, v30, v31) + 48) + 504LL);
+    result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v28) + 48) + 504LL);
     if ( result )
     {
       result = (__int64 (*)(void))result();
       if ( (int)result >= 0 )
       {
-        result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v32, v34, v35) + 48) + 512LL);
+        result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v29) + 48) + 512LL);
         if ( result )
         {
           return (__int64 (*)(void))result();

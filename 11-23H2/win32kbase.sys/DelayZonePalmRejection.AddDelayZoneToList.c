@@ -37,7 +37,7 @@ __int64 __fastcall DelayZonePalmRejection::AddDelayZoneToList(
   _QWORD *v17; // rax
   ULONG v18; // r10d
   POOL_FLAGS v19; // r11
-  __int128 v20; // xmm0
+  struct tagRECT v20; // xmm0
   struct tagRECT *v21; // rax
   int v22; // eax
   int v23; // eax
@@ -50,7 +50,7 @@ __int64 __fastcall DelayZonePalmRejection::AddDelayZoneToList(
   PVOID Object; // [rsp+50h] [rbp-B0h] BYREF
   PVOID v32; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v33; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v34; // [rsp+70h] [rbp-90h] BYREF
+  struct tagRECT v34; // [rsp+70h] [rbp-90h] BYREF
   SIZE_T v35; // [rsp+80h] [rbp-80h] BYREF
   PERESOURCE *v36[7]; // [rsp+88h] [rbp-78h] BYREF
   __m128i BackTrace[10]; // [rsp+C0h] [rbp-40h] BYREF
@@ -102,8 +102,8 @@ __int64 __fastcall DelayZonePalmRejection::AddDelayZoneToList(
       v39 = 0LL;
       if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 2053403477, &v39) )
       {
-        *(_QWORD *)&v34 = &v33;
-        *((_QWORD *)&v34 + 1) = &Tag;
+        *(_QWORD *)&v34.left = &v33;
+        *(_QWORD *)&v34.right = &Tag;
         Pool2 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                            (__int64)v13,
                            (__int64)&v34,
@@ -193,11 +193,11 @@ LABEL_23:
   {
     ObReferenceObjectByPointer(v32, 3u, ExCompositionObjectType, 0);
   }
-  v20 = (__int128)*a3;
+  v20 = *a3;
   *(_QWORD *)(Pool2 + 72) = Object;
   *(_QWORD *)(Pool2 + 80) = v32;
   v21 = a5;
-  *(_OWORD *)(Pool2 + 24) = v20;
+  *(struct tagRECT *)(Pool2 + 24) = v20;
   *(struct tagRECT *)(Pool2 + 40) = *v21;
   *(_QWORD *)(Pool2 + 16) = KeGetCurrentThread();
   if ( a6 )
@@ -259,7 +259,7 @@ LABEL_23:
   if ( v28 )
   {
     v29 = *((_DWORD *)this + 1);
-    v34 = (__int128)*a3;
+    v34 = *a3;
     DelayZoneTelemetry::UpdateDelayZoneStateInfo(v28, v29, v16, 3, &v34);
   }
 LABEL_52:

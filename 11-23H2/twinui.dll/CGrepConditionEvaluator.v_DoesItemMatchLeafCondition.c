@@ -38,33 +38,32 @@ __int64 __fastcall CGrepConditionEvaluator::v_DoesItemMatchLeafCondition(
   int v19; // eax
   int v20; // ecx
   struct tagPROPVARIANT *v21; // rsi
-  int v23; // [rsp+44h] [rbp-45h] BYREF
+  LONG v23; // [rsp+44h] [rbp-45h] BYREF
   ULONG pulRet; // [rsp+48h] [rbp-41h] BYREF
   enum tagCONDITION_OPERATION v25; // [rsp+4Ch] [rbp-3Dh]
   struct tagPROPVARIANT *v26; // [rsp+50h] [rbp-39h]
   int *v27; // [rsp+58h] [rbp-31h]
-  __int16 v28; // [rsp+60h] [rbp-29h] BYREF
-  int v29; // [rsp+68h] [rbp-21h]
+  PROPVARIANT v28; // [rsp+60h] [rbp-29h] BYREF
   struct ICondition *pitem; // [rsp+78h] [rbp-11h] BYREF
-  int v31[2]; // [rsp+80h] [rbp-9h] BYREF
+  int v30[2]; // [rsp+80h] [rbp-9h] BYREF
 
   v25 = a4;
   v26 = a2;
   v27 = a8;
   appended = 0;
   v13 = 1;
-  if ( !(unsigned int)operator==((__int64)a3, (__int64)&PKEY_Generic_String)
+  if ( !(unsigned int)operator==((__int64)a3, &PKEY_Generic_String)
     && (!*((_QWORD *)this + 5)
-     || !(unsigned int)operator==(v11, (__int64)&PKEY_FullText)
-     && !(unsigned int)operator==(v14, (__int64)&PKEY_ForceFullText)
-     && !(unsigned int)operator==(v15, (__int64)&PKEY_Search_Contents))
+     || !(unsigned int)operator==(v11, &PKEY_FullText)
+     && !(unsigned int)operator==(v14, &PKEY_ForceFullText)
+     && !(unsigned int)operator==(v15, &PKEY_Search_Contents))
     || *((_DWORD *)this + 17) )
   {
     goto LABEL_16;
   }
   if ( !*((_DWORD *)this + 48)
-    && (!(unsigned int)operator==((__int64)a3, (__int64)&PKEY_ForceFullText)
-     && !(unsigned int)operator==(v16, (__int64)&PKEY_Search_Contents)
+    && (!(unsigned int)operator==((__int64)a3, &PKEY_ForceFullText)
+     && !(unsigned int)operator==(v16, &PKEY_Search_Contents)
      || !*((_DWORD *)this + 49)) )
   {
     goto LABEL_13;
@@ -90,7 +89,7 @@ LABEL_16:
   {
     if ( v12 == COP_APPLICATION_SPECIFIC )
     {
-      if ( (unsigned int)operator==((__int64)a3, (__int64)&PKEY_SFGAOFlags) )
+      if ( (unsigned int)operator==((__int64)a3, &PKEY_SFGAOFlags) )
       {
         appended = PropVariantToUInt32(v17, &pulRet);
         if ( appended >= 0 )
@@ -98,13 +97,13 @@ LABEL_16:
           v18 = (HDSA *)*((_QWORD *)this + 26);
           if ( v18 )
           {
-            v31[1] = 0;
-            v31[0] = 0;
+            v30[1] = 0;
+            v30[0] = 0;
             pitem = a5;
             v19 = CDSA_Base<CONDITIONBITSSETCACHE>::Search(v18, (const struct CONDITIONBITSSETCACHE *)&pitem);
             if ( v19 == -1 )
             {
-              appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v31);
+              appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v30);
               if ( appended < 0 )
               {
                 goto LABEL_30;
@@ -114,24 +113,24 @@ LABEL_16:
               {
                 goto LABEL_30;
               }
-              v20 = v31[0];
+              v20 = v30[0];
             }
             else
             {
               v20 = *((_DWORD *)g_pfn_DSA_GetItemPtr(**((HDSA **)this + 26), v19) + 2);
-              v31[0] = v20;
+              v30[0] = v20;
             }
             if ( v20 )
             {
-              appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, int *))(**((_QWORD **)this + 5) + 48LL))(
+              appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, LONG *))(**((_QWORD **)this + 5) + 48LL))(
                            *((_QWORD *)this + 5),
                            pulRet,
                            &v23);
               if ( appended >= 0 )
               {
-                v28 = 19;
-                v29 = v23;
-                appended = BitwiseCompareValues((__int64)v26, (__int64)&v28, v31[0], a6, &v23);
+                v28.vt = 19;
+                v28.lVal = v23;
+                appended = BitwiseCompareValues(v26, &v28, v30[0], a6, &v23);
                 if ( appended >= 0 )
                 {
                   *(_DWORD *)a7 = 2 - (v23 != 0);
@@ -173,7 +172,7 @@ LABEL_45:
     }
   }
 LABEL_32:
-  if ( !(unsigned int)operator==((__int64)a3, (__int64)&PKEY_Search_Contents) )
+  if ( !(unsigned int)operator==((__int64)a3, &PKEY_Search_Contents) )
   {
     v21 = v26;
     appended = CConditionEvaluator::v_DoesItemMatchLeafCondition(this, v26, a3, v25, a5, a6, a7, v27);

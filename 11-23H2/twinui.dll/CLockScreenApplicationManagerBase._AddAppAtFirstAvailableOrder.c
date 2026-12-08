@@ -30,7 +30,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtFirstAvailableOrd
   signed int j; // r14d
   LSTATUS v15; // eax
   struct IWpnSettingsEndpoint *v16; // rcx
-  PVOID *v17; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v17; // rcx
   __int64 i; // rdx
   const wchar_t *v19; // rax
   LPDWORD lpcSubKeys; // [rsp+20h] [rbp-E0h]
@@ -75,7 +75,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtFirstAvailableOrd
     if ( v11 < 0 )
     {
 LABEL_32:
-      v17 = (PVOID *)WPP_GLOBAL_Control;
+      v17 = WPP_GLOBAL_Control;
     }
     else
     {
@@ -119,24 +119,19 @@ LABEL_26:
           v13[v23] = 1;
         }
       }
-      v17 = (PVOID *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control )
+      v17 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
         goto LABEL_42;
       }
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(lpcSubKeys) = v11;
-        WPP_SF_dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x2Au,
-          &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-          j,
-          lpcSubKeys);
+        WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x2Au, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, j, lpcSubKeys);
         goto LABEL_32;
       }
     }
-    if ( v17 != &WPP_GLOBAL_Control && (*((_BYTE *)v17 + 28) & 2) != 0 )
+    if ( v17 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v17->Flags[0] & 2) != 0 )
     {
       if ( a4 == 1 )
       {
@@ -155,13 +150,7 @@ LABEL_26:
         }
       }
       LODWORD(lpcbMaxSubKeyLen) = v11;
-      WPP_SF_SSd(
-        (TRACEHANDLE)v17[2],
-        0x2Bu,
-        &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-        a5,
-        v19,
-        lpcbMaxSubKeyLen);
+      WPP_SF_SSd(v17->Logger, 0x2Bu, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a5, v19, lpcbMaxSubKeyLen);
     }
 LABEL_42:
     CoTaskMemFree_0(v13);

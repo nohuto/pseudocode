@@ -33,7 +33,7 @@ void __fastcall CReadingPaneModuleInner::_UpdateCoverSheets(__int64 a1, int a2, 
   __int64 *v21; // rax
   __int64 *v22; // rax
   void *v23; // [rsp+20h] [rbp-40h]
-  HLOCAL hMem[2]; // [rsp+30h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR hMem; // [rsp+30h] [rbp-30h] BYREF
   int v25[4]; // [rsp+40h] [rbp-20h] BYREF
   int v26; // [rsp+50h] [rbp-10h]
   int v27; // [rsp+54h] [rbp-Ch]
@@ -53,10 +53,10 @@ void __fastcall CReadingPaneModuleInner::_UpdateCoverSheets(__int64 a1, int a2, 
                   v11,
                   (__int64 (__fastcall *)(_QWORD, size_t, char **))ResourceStringAllocCopyExLocalAlloc,
                   v23,
-                  (char *)hMem) >= 0 )
+                  (char *)&hMem) >= 0 )
       {
-        CReadingPaneModuleInner::_SetCoverSheetText((CReadingPaneModuleInner *)a1, (const unsigned __int16 *)hMem[0]);
-        LocalFree(hMem[0]);
+        CReadingPaneModuleInner::_SetCoverSheetText((CReadingPaneModuleInner *)a1, (const unsigned __int16 *)hMem.Ptr);
+        LocalFree((HLOCAL)hMem.Ptr);
       }
       goto LABEL_12;
     }
@@ -95,7 +95,7 @@ LABEL_14:
   {
     v22 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
             (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-            (__int64 *)hMem);
+            &hMem);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v22) + 12) = 2;
     goto LABEL_25;
   }
@@ -104,12 +104,12 @@ LABEL_14:
   {
     v20 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
             (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-            (__int64 *)hMem);
+            &hMem);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v20) + 12) = 0;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)hMem);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&hMem);
     v21 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
             (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-            (__int64 *)hMem);
+            &hMem);
     *(_BYTE *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v21) + 88) = 1;
     goto LABEL_25;
   }
@@ -118,15 +118,15 @@ LABEL_14:
   {
     v18 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
             (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-            (__int64 *)hMem);
+            &hMem);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v18) + 20) = a4;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)hMem);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&hMem);
     v19 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
             (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-            (__int64 *)hMem);
+            &hMem);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v19) + 12) = 0;
 LABEL_25:
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)hMem);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&hMem);
     tip::tip_test<_tip_ContextMenuCreationTest>::complete((__int64 *)(*(_QWORD *)(a1 + 256) + 320LL));
     return;
   }
@@ -137,7 +137,7 @@ LABEL_25:
     {
       v16 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
               (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-              (__int64 *)hMem);
+              &hMem);
       *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v16) + 12) = 1;
       goto LABEL_25;
     }
@@ -146,8 +146,8 @@ LABEL_25:
   {
     v17 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(
             (_QWORD *)(*(_QWORD *)(a1 + 256) + 320LL),
-            (__int64 *)hMem);
+            &hMem);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v17) + 12) = 0;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)hMem);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&hMem);
   }
 }

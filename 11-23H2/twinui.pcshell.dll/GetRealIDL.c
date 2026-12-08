@@ -18,7 +18,7 @@ __int64 __fastcall GetRealIDL(struct IBindCtx *a1, struct IShellFolder *a2, cons
   int v11; // eax
   LPITEMIDLIST v12; // rax
   _WORD *v13; // rcx
-  struct _ITEMID_CHILD *v14; // rax
+  ITEMIDLIST *v14; // rax
   unsigned int v16; // [rsp+40h] [rbp-268h] BYREF
   __int64 v17; // [rsp+48h] [rbp-260h] BYREF
   WCHAR v18[264]; // [rsp+50h] [rbp-258h] BYREF
@@ -42,11 +42,11 @@ __int64 __fastcall GetRealIDL(struct IBindCtx *a1, struct IShellFolder *a2, cons
     || (v16 = 0, _GetAttributesFromFolderAndIDList(a2, a3, v8, v9, &v16), !v16) && !_IsFilePlaceholder(a2, a3) )
   {
 LABEL_15:
-    v14 = (struct _ITEMID_CHILD *)ILCloneFirst(a3);
-    *a4 = (LPITEMIDLIST)v14;
+    v14 = ILCloneFirst(a3);
+    *a4 = v14;
     return v14 == 0LL ? 0x8007000E : 0;
   }
-  v10 = DisplayNameOfW((__int64)a2, a3, 32769LL, v18);
+  v10 = DisplayNameOfW(a2, a3, 32769LL, v18);
   if ( v10 >= 0 )
   {
     v11 = IShellFolder_ParseDisplayName((__int64)a2, 0LL, (__int64)a1, (__int64)v18, 0LL, (__int64)a4, 0LL);

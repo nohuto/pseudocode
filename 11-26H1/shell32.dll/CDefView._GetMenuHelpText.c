@@ -15,7 +15,7 @@
 void __fastcall CDefView::_GetMenuHelpText(CDefView *this, const WCHAR *a2, unsigned __int16 *pwszDst, __int64 cwchBuf)
 {
   unsigned int v6; // ebp
-  __int64 *v8; // rcx
+  IUnknown *v8; // rcx
   int v9; // eax
   __int64 v10; // r8
   int v11; // r9d
@@ -42,12 +42,12 @@ void __fastcall CDefView::_GetMenuHelpText(CDefView *this, const WCHAR *a2, unsi
           v8 = 0LL;
           goto LABEL_14;
         }
-        v8 = (__int64 *)*((_QWORD *)this + 183);
+        v8 = (IUnknown *)*((_QWORD *)this + 183);
         v9 = 31744;
       }
       else
       {
-        v8 = (__int64 *)*((_QWORD *)this + 83);
+        v8 = (IUnknown *)*((_QWORD *)this + 83);
         v9 = 30977;
       }
 LABEL_15:
@@ -55,7 +55,7 @@ LABEL_15:
       return;
     }
 LABEL_8:
-    v8 = (__int64 *)*((_QWORD *)this + 82);
+    v8 = (IUnknown *)*((_QWORD *)this + 82);
 LABEL_14:
     v9 = 30464;
     goto LABEL_15;

@@ -145,7 +145,7 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::ProcessSurfaceUpdate(
     v71 = &v37;
     v72 = 8LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_SURFACEUPDATE,
       a3,
       0x12u,

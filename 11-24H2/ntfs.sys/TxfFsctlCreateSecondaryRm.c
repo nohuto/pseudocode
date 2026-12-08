@@ -20,14 +20,14 @@
  *     TxfUpdateTxfDataAttributeMembers
  */
 
-__int64 __fastcall TxfFsctlCreateSecondaryRm(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
+__int64 __fastcall TxfFsctlCreateSecondaryRm(_LIST_ENTRY *a1, PFILE_OBJECT a2, __int64 a3)
 {
   unsigned int v5; // ebx
   _LIST_ENTRY *Flink; // r9
   _LIST_ENTRY *Blink; // r15
   __int64 v8; // rsi
   int v10; // ecx
-  BOOL v11; // eax
+  _BOOL8 v11; // rax
   unsigned int v12; // r8d
   __int64 v13; // rdi
   __int64 v14; // r8
@@ -42,7 +42,7 @@ __int64 __fastcall TxfFsctlCreateSecondaryRm(_LIST_ENTRY *a1, __int64 a2, __int6
   v20 = 0;
   Flink = a1[6].Flink;
   Blink = Flink[390].Blink;
-  v8 = *(_QWORD *)(*(_QWORD *)(a2 + 24) + 184LL);
+  v8 = *((_QWORD *)a2->FsContext + 23);
   v18 = 0;
   if ( (HIDWORD(Flink->Flink) & 0x2000000) == 0 )
   {
@@ -59,7 +59,9 @@ __int64 __fastcall TxfFsctlCreateSecondaryRm(_LIST_ENTRY *a1, __int64 a2, __int6
     NtfsAcquireSharedVcb((__int64)a1, (__int64)Blink[1].Flink, 1);
     NtfsAcquireExclusiveFcb((__int64)a1, v8, 0LL, 0);
     if ( *(_QWORD *)(v8 + 320) == *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v8 + 320) + 16LL) + 6248LL)
-      && ((v10 = *(_DWORD *)(v8 + 8), v10 != 5) ? (v11 = *(_DWORD *)(*(_QWORD *)(v8 + 320) + 88LL) == v10) : (v11 = 1),
+      && ((v10 = *(_DWORD *)(v8 + 8), v10 != 5)
+        ? (v11 = *(_DWORD *)(*(_QWORD *)(v8 + 320) + 88LL) == v10)
+        : (LODWORD(v11) = 1),
           !v11 && *(_DWORD *)(v8 + 20) <= 1u && NtfsIsFileDeleteable(a1, v8, &v19)) )
     {
       if ( (*(_DWORD *)(v8 + 4) & 0x40000) == 0 )
@@ -82,8 +84,8 @@ __int64 __fastcall TxfFsctlCreateSecondaryRm(_LIST_ENTRY *a1, __int64 a2, __int6
             v17,
             *(_DWORD *)(a3 + 12) & 3,
             0,
-            (_QWORD *)(a3 + 24),
-            (_QWORD *)(a3 + 32),
+            (CLFS_LSN *)(a3 + 24),
+            (CLFS_LSN *)(a3 + 32),
             (_QWORD *)(a3 + 40),
             0LL,
             0LL,

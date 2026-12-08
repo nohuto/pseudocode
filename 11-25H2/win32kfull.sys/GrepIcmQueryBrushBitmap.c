@@ -82,7 +82,7 @@ __int64 __fastcall GrepIcmQueryBrushBitmap(
                        0x428u);
             if ( DIBits )
             {
-              BitmapBitsSize = GreGetBitmapBitsSize((__int64)a3);
+              BitmapBitsSize = GreGetBitmapBitsSize(a3);
               v14 = BitmapBitsSize;
               if ( BitmapBitsSize )
               {

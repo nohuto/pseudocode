@@ -37,7 +37,7 @@ __int64 __fastcall NtfsGetReparsePointValue(__int64 a1, __int64 a2, __int64 a3, 
   NTSTATUS v18; // edi
   bool v19; // r9
   _REPARSE_DATA_BUFFER::$8DB02542805B819B551E0819B0888122 *p_SymbolicLinkReparseBuffer; // rdi
-  int ReparseTag; // ebx
+  ULONG ReparseTag; // ebx
   NTSTATUS v22; // eax
   _QWORD *i; // rax
   __int64 v24; // rdx
@@ -224,7 +224,7 @@ __int64 __fastcall NtfsGetReparsePointValue(__int64 a1, __int64 a2, __int64 a3, 
       }
       else
       {
-        NtfsTelemetryBadReparse(a4, v18, BufferLength, (int *)v17);
+        NtfsTelemetryBadReparse(a4, v18, BufferLength, v17);
       }
     }
     if ( v61 )
@@ -375,7 +375,7 @@ LABEL_64:
       a2,
       (__int64 *)a4,
       0LL,
-      a3,
+      (PIRP)a3,
       *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 176) + 8LL) + 8LL) + 24LL),
       1,
       0,

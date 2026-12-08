@@ -63,7 +63,7 @@ void __fastcall CcScheduleReadAheadNuma(_QWORD *Object, int *a2, unsigned int a3
   PKSPIN_LOCK SpinLock; // [rsp+60h] [rbp-68h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-60h] BYREF
   KIRQL NewIrql; // [rsp+D0h] [rbp+8h]
-  int v45; // [rsp+E0h] [rbp+18h]
+  unsigned int v45; // [rsp+E0h] [rbp+18h]
   int v46; // [rsp+E8h] [rbp+20h]
 
   v45 = a3;
@@ -97,7 +97,7 @@ void __fastcall CcScheduleReadAheadNuma(_QWORD *Object, int *a2, unsigned int a3
     && (*(_DWORD *)(v11 + 152) & 1) == 0
     && (Object[10] & 0x100000) == 0
     && IoPriorityThread >= 2
-    && CcCanIWriteStreamEx(v13, v14, (__int64)Object, 0x1000000u, 0, 4, 0LL)
+    && CcCanIWriteStreamEx(v13, v14, (PFILE_OBJECT)Object, 0x1000000u, 0, 4, 0LL)
     && !*(_BYTE *)(CurrentNumaNode + 196) )
   {
     v35 = v9;

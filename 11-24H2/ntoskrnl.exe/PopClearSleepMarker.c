@@ -14,5 +14,5 @@ __int64 PopClearSleepMarker()
   *(_QWORD *)&PopBsdPowerTransition = 0LL;
   BYTE8(PopBsdPowerTransition) &= 0xFu;
   PopBsdHandleRequest(9);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

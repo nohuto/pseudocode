@@ -56,21 +56,21 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   unsigned __int64 v17; // rbx
   int v18; // ebx
   void *HeapBackend; // rax
-  unsigned __int64 Slow; // r12
+  __int64 Slow; // r12
   __int16 v21; // ax
   unsigned __int64 v22; // rsi
   unsigned __int64 v23; // rcx
   unsigned __int64 v24; // rbx
-  __int64 v25; // rbx
+  unsigned __int64 v25; // rbx
   int v26; // eax
   __int64 v27; // rax
   __int64 v28; // r9
   __int64 v29; // rcx
   __int64 v30; // r10
-  unsigned __int64 v31; // r8
+  __int64 v31; // r8
   char v32; // cl
-  unsigned __int64 v33; // rdx
-  unsigned __int64 v34; // rdx
+  __int64 v33; // rdx
+  __int64 v34; // rdx
   char v35; // r11
   char v36; // cl
   __int64 v37; // r10
@@ -129,7 +129,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   unsigned int v97; // eax
   int v98; // ecx
   __int64 v101; // rax
-  unsigned __int64 v102; // r8
+  __int64 v102; // r8
   char v103; // cl
   unsigned __int64 v104; // r10
   __int64 v105; // r10
@@ -185,7 +185,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
     {
       __writegsqword(0x250u, 0LL);
       v6 = a3 | 8;
-      v88 = RtlpCallInterceptRoutine(v4, a1, 0, 1, (__int64)&v146);
+      v88 = RtlpCallInterceptRoutine(v4, (HANDLE)a1, 0LL, 1, (__int64)&v146);
       __writegsqword(0x250u, a1 + 20);
       v89 = *(_DWORD *)(a1 + 20);
       if ( (v89 & 0x10) != 0 && *(_DWORD *)(a1 + 224) != (unsigned int)NtCurrentTeb()->ClientId.UniqueThread )
@@ -221,7 +221,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   if ( (v6 & 0x1000) != 0 )
   {
     v72 = RtlpHpPgContextAllocate(a1 + 800, a2, v10, v11);
-    Slow = (unsigned __int64)v72;
+    Slow = (__int64)v72;
     if ( v72 )
     {
       v18 = 3;
@@ -521,7 +521,7 @@ LABEL_85:
 LABEL_100:
     v74 = a2;
 LABEL_101:
-    Slow = (unsigned __int64)RtlpHpLfhSlotAllocateSlow(a1 + 960, v47 + 960, v74, v11);
+    Slow = (__int64)RtlpHpLfhSlotAllocateSlow(a1 + 960, v47 + 960, v74, v11);
     goto LABEL_27;
   }
   v109 = *(_QWORD *)(v46 + a1 + 1016);
@@ -585,7 +585,7 @@ LABEL_101:
     *(_WORD *)((unsigned __int16)v137 + Slow - 2) = v21;
   }
 LABEL_27:
-  if ( Slow != -1LL )
+  if ( Slow != -1 )
   {
     v18 = 2;
     v132 = 2;
@@ -596,7 +596,7 @@ LABEL_20:
   v132 = 3;
   if ( v10 <= 0x20000 )
   {
-    Slow = (unsigned __int64)RtlpHpVsContextAllocate((unsigned __int16 *)(a1 + 704), a2, v10, v11);
+    Slow = (__int64)RtlpHpVsContextAllocate((unsigned __int16 *)(a1 + 704), a2, v10, v11);
   }
   else
   {
@@ -608,7 +608,7 @@ LABEL_20:
     {
       HeapBackend = RtlpHpAllocateHeapBackend(a1, a2, v10, v11);
     }
-    Slow = (unsigned __int64)HeapBackend;
+    Slow = (__int64)HeapBackend;
   }
 LABEL_29:
   v138 = Slow;
@@ -646,7 +646,7 @@ LABEL_30:
     }
     else
     {
-      v27 = RtlCSparseBitmapBitmaskRead((__int64)&unk_1801C4930, 2 * ((Slow - qword_1801C4928) >> 20));
+      v27 = RtlCSparseBitmapBitmaskRead((__int64)&unk_1801C4930, 2 * ((unsigned __int64)(Slow - qword_1801C4928) >> 20));
       if ( !v27 || (_DWORD)v27 == 3 )
       {
         RtlpHpLargeAllocSetExtraPresent((_RTL_SRWLOCK *)a1, Slow);
@@ -664,7 +664,7 @@ LABEL_30:
           v34 = v33 - 32LL * *(unsigned __int8 *)(v33 + 26),
           v35 = *(_BYTE *)(v34 + 24),
           (v35 & 3) != 3)
-      || v31 + ((unsigned int)((__int64)(v34 - v31) >> 5) << v32) != Slow && (v35 & 0x18) == 0 )
+      || v31 + ((unsigned int)((v34 - v31) >> 5) << v32) != Slow && (v35 & 0x18) == 0 )
     {
       v34 = 0LL;
     }
@@ -674,7 +674,7 @@ LABEL_30:
       if ( (v36 & 0x1C) == 8 )
       {
         v37 = v34 & v30;
-        v38 = (unsigned int)((__int64)(v34 - v37) >> 5) << *(_BYTE *)(v28 + a1 + 328);
+        v38 = (unsigned int)((v34 - v37) >> 5) << *(_BYTE *)(v28 + a1 + 328);
         v39 = (unsigned __int16)(qword_1801C3EC8 ^ *(_WORD *)(v37 + v38 + 40) ^ ((v37 + (unsigned __int64)v38) >> 12));
         *(_WORD *)(v39 + Slow - 2) |= 0x4000u;
       }
@@ -698,7 +698,7 @@ LABEL_49:
     *(_BYTE *)(v24 + 2) ^= (v4 ^ *(_BYTE *)(v24 + 2)) & 0xF;
     v91 = v24 + 16;
     __writegsqword(0x250u, 0LL);
-    if ( (int)RtlpCallInterceptRoutine(v4, a1, Slow, 2, v91) >= 0 )
+    if ( (int)RtlpCallInterceptRoutine(v4, (HANDLE)a1, Slow, 2, v91) >= 0 )
     {
       __writegsqword(0x250u, a1 + 20);
       v92 = *(_DWORD *)(a1 + 20);
@@ -708,7 +708,7 @@ LABEL_49:
       }
       goto LABEL_50;
     }
-    RtlpCallInterceptRoutine(v4, a1, Slow, 3, v91);
+    RtlpCallInterceptRoutine(v4, (HANDLE)a1, Slow, 3, v91);
     __writegsqword(0x250u, a1 + 20);
     v93 = *(_DWORD *)(a1 + 20);
     if ( (v93 & 0x10) != 0 && *(_DWORD *)(a1 + 224) != (unsigned int)NtCurrentTeb()->ClientId.UniqueThread )
@@ -719,7 +719,7 @@ LABEL_49:
     {
       goto LABEL_138;
     }
-    v101 = RtlCSparseBitmapBitmaskRead((__int64)&unk_1801C4930, 2 * ((Slow - qword_1801C4928) >> 20));
+    v101 = RtlCSparseBitmapBitmaskRead((__int64)&unk_1801C4930, 2 * ((unsigned __int64)(Slow - qword_1801C4928) >> 20));
     if ( !v101 || (_DWORD)v101 == 3 )
     {
       RtlpHpLargeFree(a1, Slow);
@@ -743,7 +743,7 @@ LABEL_138:
     v103 = *(_BYTE *)(v94 + 8);
     v104 = v102 + 32 * ((unsigned __int64)(unsigned int)(Slow - v102) >> v103);
     v105 = v104 - 32LL * *(unsigned __int8 *)(v104 + 26);
-    v106 = v102 + ((unsigned int)((__int64)(v105 - v102) >> 5) << v103);
+    v106 = v102 + ((unsigned int)((v105 - v102) >> 5) << v103);
     if ( *(_BYTE *)(v105 + 24) + (v106 == Slow) != 11 )
     {
       RtlpHpSegFreeInternal(v94, Slow, v105, 0LL);
@@ -786,7 +786,7 @@ LABEL_51:
       {
         v129 = (_RTL_RUN_ONCE *)(a1 + 368);
       }
-      if ( RtlRunOnceExecuteOnce(v129, RtlpHpPerHeapStackTraceInitialize, 0LL, &Context) >= 0 )
+      if ( RtlRunOnceExecuteOnce(v129, (PRTL_RUN_ONCE_INIT_FN)RtlpHpPerHeapStackTraceInitialize, 0LL, &Context) >= 0 )
       {
         v147 = RtlpHpEnvHandle;
         v123 = (PVOID *)RtlpHpMetadataAlloc(0x600uLL, 0x600uLL, 0, (__int64)&v147);

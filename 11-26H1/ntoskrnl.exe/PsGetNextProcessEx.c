@@ -19,7 +19,7 @@ unsigned __int64 __fastcall PsGetNextProcessEx(_QWORD *Object, __int64 a2, __int
   CurrentThread = KeGetCurrentThread();
   v6 = 0LL;
   v7 = 0;
-  PspLockProcessListShared((__int64)CurrentThread, a2, a3, a4);
+  PspLockProcessListShared(CurrentThread, a2, a3, a4);
   v8 = (__int64 *)PsActiveProcessHead;
   if ( Object )
   {
@@ -35,7 +35,7 @@ unsigned __int64 __fastcall PsGetNextProcessEx(_QWORD *Object, __int64 a2, __int
     }
     v8 = (__int64 *)*v8;
   }
-  PspUnlockProcessListShared((__int64)CurrentThread);
+  PspUnlockProcessListShared(CurrentThread);
   if ( Object )
   {
     ObfDereferenceObjectWithTag(Object, 'tlfD');

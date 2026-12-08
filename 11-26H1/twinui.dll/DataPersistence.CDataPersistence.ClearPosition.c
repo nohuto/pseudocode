@@ -52,7 +52,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::ClearPosition(
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          v23 + 1,
          (__int64)a2,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v7 = v9;
   if ( v9 < 0 )
   {
@@ -80,7 +80,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::ClearPosition(
   v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
           v23 + 1,
           (__int64)a3,
-          0xFFFFFFFFFFFFFFFFuLL);
+          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v12 = v11;
   if ( v11 >= 0 )
   {

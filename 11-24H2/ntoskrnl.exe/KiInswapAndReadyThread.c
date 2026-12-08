@@ -58,12 +58,12 @@ LABEL_3:
           }
           if ( (v8 & 0xF) == 0 )
           {
-            KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+            KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
           }
         }
         while ( Next );
       }
-      LOBYTE(v9) = KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+      LOBYTE(v9) = KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
       return v9;
     }
 LABEL_13:

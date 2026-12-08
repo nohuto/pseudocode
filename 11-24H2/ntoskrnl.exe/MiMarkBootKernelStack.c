@@ -20,10 +20,10 @@
 
 char __fastcall MiMarkBootKernelStack(unsigned __int64 a1, ULONG_PTR a2)
 {
-  ULONG_PTR v3; // r14
+  unsigned __int64 v3; // r14
   unsigned __int64 v4; // rdi
   __int64 *ProcessorFlushList; // rsi
-  char *v6; // r15
+  _KPROCESS *v6; // r15
   unsigned __int8 v7; // r13
   __int64 v8; // rbx
   __int64 v9; // rcx
@@ -34,8 +34,8 @@ char __fastcall MiMarkBootKernelStack(unsigned __int64 a1, ULONG_PTR a2)
   v3 = a1;
   v4 = 0LL;
   ProcessorFlushList = 0LL;
-  v6 = MiVaToFlushVm(a1);
-  v12 = MiLockWorkingSetShared((__int64)v6);
+  v6 = (_KPROCESS *)MiVaToFlushVm(a1);
+  v12 = MiLockWorkingSetShared(v6);
   v7 = v12;
   if ( v3 < a2 )
   {

@@ -33,7 +33,7 @@ void __fastcall ExpSvmDereferenceAsid(unsigned int a1)
     --dword_140C2D428;
     ObfDereferenceObjectWithTag(v4, 'tlfD');
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

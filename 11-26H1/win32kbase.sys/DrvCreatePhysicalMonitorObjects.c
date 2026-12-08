@@ -42,33 +42,31 @@ __int64 __fastcall DrvCreatePhysicalMonitorObjects(
   __int64 j; // rdx
   __int64 (*v26)(void); // rax
   unsigned __int64 *v27; // rdi
-  __int64 v28; // rcx
-  __int64 v29; // rcx
-  __int64 (*v30)(void); // rax
-  int v31; // eax
-  unsigned __int64 v32; // r12
-  void (__fastcall *v33)(unsigned __int64); // rax
-  struct tagGRAPHICS_DEVICE *v34; // [rsp+30h] [rbp-88h] BYREF
-  int v35; // [rsp+38h] [rbp-80h]
-  unsigned int v36[4]; // [rsp+40h] [rbp-78h] BYREF
-  int v37; // [rsp+50h] [rbp-68h]
-  int v38; // [rsp+58h] [rbp-60h]
-  int v39; // [rsp+5Ch] [rbp-5Ch]
-  char *v40; // [rsp+60h] [rbp-58h]
-  _BYTE v41[8]; // [rsp+68h] [rbp-50h] BYREF
-  unsigned int v42; // [rsp+70h] [rbp-48h]
+  __int64 (*v28)(void); // rax
+  int v29; // eax
+  unsigned __int64 v30; // r12
+  void (__fastcall *v31)(unsigned __int64); // rax
+  struct tagGRAPHICS_DEVICE *v32; // [rsp+30h] [rbp-88h] BYREF
+  int v33; // [rsp+38h] [rbp-80h]
+  unsigned int v34[4]; // [rsp+40h] [rbp-78h] BYREF
+  int v35; // [rsp+50h] [rbp-68h]
+  int v36; // [rsp+58h] [rbp-60h]
+  int v37; // [rsp+5Ch] [rbp-5Ch]
+  char *v38; // [rsp+60h] [rbp-58h]
+  _BYTE v39[8]; // [rsp+68h] [rbp-50h] BYREF
+  unsigned int v40; // [rsp+70h] [rbp-48h]
   PVOID P; // [rsp+78h] [rbp-40h]
-  struct _LUID v44; // [rsp+80h] [rbp-38h] BYREF
-  char *v45; // [rsp+88h] [rbp-30h]
+  struct _LUID v42; // [rsp+80h] [rbp-38h] BYREF
+  char *v43; // [rsp+88h] [rbp-30h]
 
   WdLogSingleEntry4(4LL, (__int64)a1, a3, a4, a5);
   WdLogGlobalForLineNumber = 26441;
   v9 = 0LL;
-  v35 = 0;
+  v33 = 0;
   v10 = 0LL;
-  v40 = 0LL;
-  v34 = 0LL;
-  DeviceFromNameAndValidateDevice = DrvGetDeviceFromNameAndValidateDevice(a1, a2, &v34);
+  v38 = 0LL;
+  v32 = 0LL;
+  DeviceFromNameAndValidateDevice = DrvGetDeviceFromNameAndValidateDevice(a1, a2, &v32);
   PhysicalMonitorWrap = DeviceFromNameAndValidateDevice;
   if ( DeviceFromNameAndValidateDevice < 0 )
   {
@@ -76,17 +74,17 @@ __int64 __fastcall DrvCreatePhysicalMonitorObjects(
     WdLogGlobalForLineNumber = 26451;
     return (unsigned int)PhysicalMonitorWrap;
   }
-  v42 = 0;
+  v40 = 0;
   P = 0LL;
-  EnsureMonitorDevices::UpdateMonitorDevicesOnGraphicsDevice((EnsureMonitorDevices *)v41, v34);
+  EnsureMonitorDevices::UpdateMonitorDevicesOnGraphicsDevice((EnsureMonitorDevices *)v39, v32);
   v13 = 0;
-  for ( i = 0; i < v42; ++i )
+  for ( i = 0; i < v40; ++i )
   {
-    *(_OWORD *)v36 = 0LL;
-    v37 = 0;
-    EnsureMonitorDevices::GetMonitorDevice((EnsureMonitorDevices *)v41, i, (struct tagVIDEO_MONITOR_DEVICE *)v36);
+    *(_OWORD *)v34 = 0LL;
+    v35 = 0;
+    EnsureMonitorDevices::GetMonitorDevice((EnsureMonitorDevices *)v39, i, (struct tagVIDEO_MONITOR_DEVICE *)v34);
     v15 = v13 + 1;
-    if ( (v36[0] & 1) == 0 )
+    if ( (v34[0] & 1) == 0 )
     {
       v15 = v13;
     }
@@ -110,8 +108,8 @@ __int64 __fastcall DrvCreatePhysicalMonitorObjects(
     if ( v17 <= 0xFFFFFFFF )
     {
       v10 = (char *)PALLOCMEM(v18, 0x76646747u);
-      v40 = v10;
-      v45 = v10;
+      v38 = v10;
+      v43 = v10;
       if ( !v10 )
       {
         PhysicalMonitorWrap = -1073741801;
@@ -121,7 +119,7 @@ __int64 __fastcall DrvCreatePhysicalMonitorObjects(
       v20 = 0LL;
       while ( 1 )
       {
-        if ( v19 >= v42 )
+        if ( v19 >= v40 )
         {
           v23 = 8LL * a5;
           v24 = -1;
@@ -137,13 +135,13 @@ __int64 __fastcall DrvCreatePhysicalMonitorObjects(
             if ( (unsigned int)v9 > a5 )
             {
               PhysicalMonitorWrap = -1071774234;
-              v39 = -1071774234;
+              v37 = -1071774234;
             }
             else
             {
               for ( j = 0LL; ; j = (unsigned int)(j + 1) )
               {
-                v38 = j;
+                v36 = j;
                 if ( (unsigned int)j >= (unsigned int)v9 )
                 {
                   break;
@@ -155,11 +153,11 @@ __int64 __fastcall DrvCreatePhysicalMonitorObjects(
           }
           break;
         }
-        *(_OWORD *)v36 = 0LL;
-        v37 = 0;
-        EnsureMonitorDevices::GetMonitorDevice((EnsureMonitorDevices *)v41, v19, (struct tagVIDEO_MONITOR_DEVICE *)v36);
-        v44 = *(struct _LUID *)&v36[2];
-        if ( (v36[0] & 1) != 0 )
+        *(_OWORD *)v34 = 0LL;
+        v35 = 0;
+        EnsureMonitorDevices::GetMonitorDevice((EnsureMonitorDevices *)v39, v19, (struct tagVIDEO_MONITOR_DEVICE *)v34);
+        v42 = *(struct _LUID *)&v34[2];
+        if ( (v34[0] & 1) != 0 )
         {
           if ( (_DWORD)v9 == v13 )
           {
@@ -173,7 +171,7 @@ LABEL_47:
               PhysicalMonitorWrap = -1071774233;
               goto LABEL_48;
             }
-            v26 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(1LL) + 24) + 1024LL);
+            v26 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1024LL);
             if ( v26 )
             {
               PhysicalMonitorWrap = v26();
@@ -186,7 +184,7 @@ LABEL_47:
             {
               goto LABEL_48;
             }
-            PhysicalMonitorWrap = CreatePhysicalMonitorWrap((__int64)&v44, v36[1], (__int64)&v10[8 * v20]);
+            PhysicalMonitorWrap = CreatePhysicalMonitorWrap((__int64)&v42, v34[1], (__int64)&v10[8 * v20]);
             if ( PhysicalMonitorWrap < 0 )
             {
               goto LABEL_48;
@@ -194,18 +192,18 @@ LABEL_47:
 LABEL_25:
             v20 = (unsigned int)(v20 + 1);
             v9 = (unsigned int)(v9 + 1);
-            v35 = v9;
+            v33 = v9;
             goto LABEL_26;
           }
-          LODWORD(v34) = 0;
+          LODWORD(v32) = 0;
           SessionState = W32GetSessionState(0LL);
           v22 = COPM::CreateProtectedOutput(
                   *(void ***)(*(_QWORD *)(SessionState + 88) + 3728LL),
                   a4,
-                  &v44,
-                  v36[1],
+                  &v42,
+                  v34[1],
                   (void **)&v10[8 * v20],
-                  (int *)&v34);
+                  (int *)&v32);
           PhysicalMonitorWrap = 0;
           if ( v22 < 0 )
           {
@@ -215,7 +213,7 @@ LABEL_25:
           {
             goto LABEL_48;
           }
-          if ( !(_DWORD)v34 )
+          if ( !(_DWORD)v32 )
           {
             goto LABEL_25;
           }
@@ -240,17 +238,15 @@ LABEL_48:
           {
             if ( a3 == 1 )
             {
-              v29 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v28) + 24);
-              v30 = *(__int64 (**)(void))(v29 + 1040);
-              v31 = v30 ? v30() : -1073741637;
-              if ( v31 >= 0 )
+              v28 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1040LL);
+              v29 = v28 ? v28() : -1073741637;
+              if ( v29 >= 0 )
               {
-                v32 = *v27;
-                v33 = *(void (__fastcall **)(unsigned __int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v29) + 24)
-                                                              + 1048LL);
-                if ( v33 )
+                v30 = *v27;
+                v31 = *(void (__fastcall **)(unsigned __int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1048LL);
+                if ( v31 )
                 {
-                  v33(v32);
+                  v31(v30);
                 }
               }
             }
@@ -263,13 +259,13 @@ LABEL_48:
           --v9;
         }
         while ( v9 );
-        v10 = v40;
+        v10 = v38;
       }
       GreDeleteFastMutex(v10);
     }
     WdLogSingleEntry1(5LL, PhysicalMonitorWrap);
     WdLogGlobalForLineNumber = 26619;
-    EnsureMonitorDevices::~EnsureMonitorDevices((EnsureMonitorDevices *)v41);
+    EnsureMonitorDevices::~EnsureMonitorDevices((EnsureMonitorDevices *)v39);
     return (unsigned int)PhysicalMonitorWrap;
   }
   GreDeleteFastMutex(v10);

@@ -23,7 +23,7 @@ __int64 __fastcall PopOrphanCoolingExtension(__int64 a1)
   __int64 v2; // rdx
   __int64 i; // rdi
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v5; // rcx
+  struct _DEVICE_OBJECT *v5; // rcx
   __int64 Dope; // rax
   __int64 v7; // rcx
   _QWORD *v8; // rax
@@ -57,10 +57,10 @@ __int64 __fastcall PopOrphanCoolingExtension(__int64 a1)
       }
     }
     IsEnabledDeviceUsageNoInline = Feature_Servicing_CoolingFrameworkDeviceCleanupFix__private_IsEnabledDeviceUsageNoInline();
-    v5 = *(_QWORD *)(a1 + 64);
+    v5 = *(struct _DEVICE_OBJECT **)(a1 + 64);
     if ( IsEnabledDeviceUsageNoInline )
     {
-      Dope = *(_QWORD *)(*(_QWORD *)(v5 + 312) + 24LL);
+      Dope = (__int64)v5->DeviceObjectExtension->Dope;
     }
     else
     {

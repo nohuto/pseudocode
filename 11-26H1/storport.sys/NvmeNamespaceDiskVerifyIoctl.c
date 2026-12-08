@@ -13,16 +13,16 @@
  *     NvmeControllerReclaimExtendedCommand
  */
 
-__int64 __fastcall NvmeNamespaceDiskVerifyIoctl(__int64 a1, __int64 a2)
+__int64 __fastcall NvmeNamespaceDiskVerifyIoctl(__int64 a1, PIRP a2)
 {
   __int64 v2; // r15
   int v3; // ebx
-  __int64 v4; // rdi
-  __int64 v5; // rdx
+  PIRP v4; // rdi
+  _IRP *MasterIrp; // rdx
   int v6; // esi
-  __int64 *v7; // r14
+  __int64 *p_CurrentStackLocation; // r14
   unsigned __int64 v8; // r9
-  __int64 v9; // r11
+  __int64 MdlAddress_low; // r11
   unsigned __int64 v10; // r10
   unsigned __int64 v11; // r8
   _BYTE *v12; // rax
@@ -41,7 +41,7 @@ __int64 __fastcall NvmeNamespaceDiskVerifyIoctl(__int64 a1, __int64 a2)
   bool v25; // zf
   unsigned __int64 v26; // rcx
   __int64 v27; // rdx
-  int *v28; // rax
+  int *Information; // rax
   const EVENT_DESCRIPTOR *v29; // rdx
   __int64 v30; // rdx
   char v31; // r13
@@ -73,30 +73,30 @@ __int64 __fastcall NvmeNamespaceDiskVerifyIoctl(__int64 a1, __int64 a2)
   v3 = 0;
   v4 = a2;
   *(_QWORD *)&Guid.Data1 = a2;
-  v5 = *(_QWORD *)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v6 = 0;
-  v7 = (__int64 *)(v4 + 184);
-  if ( !v5 || *(_DWORD *)(*v7 + 16) < 0x10u )
+  p_CurrentStackLocation = (__int64 *)&v4->Tail.Overlay.CurrentStackLocation;
+  if ( !MasterIrp || *(_DWORD *)(*p_CurrentStackLocation + 16) < 0x10u )
   {
     goto LABEL_25;
   }
-  v8 = *(_QWORD *)v5;
-  v9 = *(unsigned int *)(v5 + 8);
-  if ( *(__int64 *)v5 < 0
+  v8 = *(_QWORD *)&MasterIrp->Type;
+  MdlAddress_low = LODWORD(MasterIrp->MdlAddress);
+  if ( *(__int64 *)&MasterIrp->Type < 0
     || (v10 = *(unsigned int *)(a1 + 64), v11 = *(_QWORD *)(a1 + 424) * v10, v8 > v11)
-    || v9 + v8 < v8
-    || ((unsigned int)(v10 - 1) & (v8 | (unsigned int)v9)) != 0
-    || v9 + v8 > v11 )
+    || MdlAddress_low + v8 < v8
+    || ((unsigned int)(v10 - 1) & (v8 | (unsigned int)MdlAddress_low)) != 0
+    || MdlAddress_low + v8 > v11 )
   {
-    v7 = (__int64 *)(v4 + 184);
+    p_CurrentStackLocation = (__int64 *)&v4->Tail.Overlay.CurrentStackLocation;
 LABEL_25:
     v6 = -1073741811;
     goto LABEL_26;
   }
-  if ( !(_DWORD)v9 )
+  if ( !(_DWORD)MdlAddress_low )
   {
 LABEL_9:
-    v7 = (__int64 *)(v4 + 184);
+    p_CurrentStackLocation = (__int64 *)&v4->Tail.Overlay.CurrentStackLocation;
     goto LABEL_26;
   }
   v12 = *(_BYTE **)(v2 + 600);
@@ -112,12 +112,12 @@ LABEL_9:
     }
     v13 = (_DWORD)v10 << 16;
   }
-  v7 = (__int64 *)(v4 + 184);
+  p_CurrentStackLocation = (__int64 *)&v4->Tail.Overlay.CurrentStackLocation;
   v50 = v13 / (unsigned int)v10;
   v55 = v8 / v10;
-  v52 = (unsigned int)v9 / (unsigned int)v10;
-  v14 = (unsigned int)v9 / (unsigned int)v10;
-  if ( (unsigned int)v9 / (unsigned int)v10 )
+  v52 = (unsigned int)MdlAddress_low / (unsigned int)v10;
+  v14 = (unsigned int)MdlAddress_low / (unsigned int)v10;
+  if ( (unsigned int)MdlAddress_low / (unsigned int)v10 )
   {
     ExtendedCommand = NvmeControllerGetExtendedCommand((_SLIST_HEADER *)v2);
     v16 = (_IRP *)ExtendedCommand;
@@ -168,23 +168,23 @@ LABEL_9:
       v18 += v24;
     }
     while ( v17 < v52 );
-    NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)v2, (__int64)v16);
-    v7 = (__int64 *)(v4 + 184);
-    v4 = *(_QWORD *)&Guid.Data1;
+    NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)v2, v16);
+    p_CurrentStackLocation = (__int64 *)&v4->Tail.Overlay.CurrentStackLocation;
+    v4 = *(PIRP *)&Guid.Data1;
   }
 LABEL_26:
   v25 = StorEtwLoggingEnabled == 0;
-  *(_QWORD *)(v4 + 56) = 0LL;
-  *(_BYTE *)(v4 + 141) = -84;
-  *(_DWORD *)(v4 + 48) = v6;
+  v4->IoStatus.Information = 0LL;
+  *((_BYTE *)&v4->Tail.CompletionKey + 21) = -84;
+  v4->IoStatus.Status = v6;
   if ( v25 )
   {
     goto LABEL_92;
   }
   Guid = 0LL;
-  IoGetActivityIdIrp((PIRP)v4, &Guid);
-  v27 = *v7;
-  if ( *(_BYTE *)*v7 == 14 )
+  IoGetActivityIdIrp(v4, &Guid);
+  v27 = *p_CurrentStackLocation;
+  if ( *(_BYTE *)*p_CurrentStackLocation == 14 )
   {
     if ( (byte_1401784B2 & 8) == 0 )
     {
@@ -193,9 +193,9 @@ LABEL_26:
     v29 = &EventNonReadWriteRequestComplete;
     goto LABEL_91;
   }
-  if ( *(_BYTE *)*v7 != 15 )
+  if ( *(_BYTE *)*p_CurrentStackLocation != 15 )
   {
-    if ( *(_BYTE *)*v7 != 27 )
+    if ( *(_BYTE *)*p_CurrentStackLocation != 27 )
     {
       goto LABEL_92;
     }
@@ -203,12 +203,12 @@ LABEL_26:
     {
       if ( (byte_1401784B2 & 0x40) != 0 )
       {
-        v28 = *(int **)(v4 + 56);
-        if ( v28 )
+        Information = (int *)v4->IoStatus.Information;
+        if ( Information )
         {
-          v3 = *v28;
+          v3 = *Information;
         }
-        McTemplateK0pqd_EtwWriteTransfer(v26, v27, &Guid, v4, v3, *(_DWORD *)(v4 + 48));
+        McTemplateK0pqd_EtwWriteTransfer(v26, v27, &Guid, v4, v3, v4->IoStatus.Status);
       }
       goto LABEL_92;
     }
@@ -218,7 +218,7 @@ LABEL_26:
     }
     v29 = &EventPnpRequestComplete;
 LABEL_91:
-    McTemplateK0pd_EtwWriteTransfer(v26, v29, &Guid, v4, *(_DWORD *)(v4 + 48));
+    McTemplateK0pd_EtwWriteTransfer(v26, v29, &Guid, v4, v4->IoStatus.Status);
     goto LABEL_92;
   }
   if ( byte_1401784B1 >= 0 )
@@ -311,7 +311,7 @@ LABEL_85:
         v35 = 0;
         v34 = 0;
       }
-      McTemplateK0pduuuuup_EtwWriteTransfer(v26, v30, &Guid, v4, *(_DWORD *)(v4 + 48), v44, v31, v34, v35, v36, v4);
+      McTemplateK0pduuuuup_EtwWriteTransfer(v26, v30, &Guid, v4, v4->IoStatus.Status, v44, v31, v34, v35, v36, v4);
     }
     goto LABEL_92;
   }
@@ -411,6 +411,6 @@ LABEL_63:
     goto LABEL_66;
   }
 LABEL_92:
-  IofCompleteRequest((PIRP)v4, 0);
+  IofCompleteRequest(v4, 0);
   return (unsigned int)v6;
 }

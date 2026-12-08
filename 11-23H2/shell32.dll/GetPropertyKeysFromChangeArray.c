@@ -11,12 +11,12 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall GetPropertyKeysFromChangeArray(__int64 a1, _QWORD *a2)
+__int64 __fastcall GetPropertyKeysFromChangeArray(struct IPropertyChangeArray *a1, _QWORD *a2)
 {
   int v4; // ebx
   __int64 v5; // rdx
   unsigned int v7; // esi
-  __int64 (__fastcall *v8)(__int64, _QWORD, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *GetAt)(IPropertyChangeArray *, UINT, const IID *const, void **); // rbx
   int v9; // eax
   __int64 v10; // rax
   __int64 v11; // r8
@@ -28,7 +28,7 @@ __int64 __fastcall GetPropertyKeysFromChangeArray(__int64 a1, _QWORD *a2)
   int v17; // [rsp+50h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
 
-  v4 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a1 + 24LL))(a1, &v14);
+  v4 = ((__int64 (__fastcall *)(struct IPropertyChangeArray *, unsigned int *))a1->lpVtbl->GetCount)(a1, &v14);
   if ( v4 < 0 )
   {
     v5 = 493LL;
@@ -54,9 +54,13 @@ LABEL_3:
     while ( 1 )
     {
       v15 = 0LL;
-      v8 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a1 + 32LL);
+      GetAt = a1->lpVtbl->GetAt;
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v15);
-      v9 = v8(a1, v7, &GUID_f917bc8a_1bba_4478_a245_1bde03eb9431, &v15);
+      v9 = ((__int64 (__fastcall *)(struct IPropertyChangeArray *, _QWORD, GUID *, __int64 *))GetAt)(
+             a1,
+             v7,
+             &GUID_f917bc8a_1bba_4478_a245_1bde03eb9431,
+             &v15);
       v4 = v9;
       if ( v9 < 0 )
       {

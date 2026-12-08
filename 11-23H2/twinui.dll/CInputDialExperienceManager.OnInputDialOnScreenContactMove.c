@@ -29,7 +29,7 @@ __int64 __fastcall CInputDialExperienceManager::OnInputDialOnScreenContactMove(
   if ( !*((_BYTE *)this + 438) )
   {
     *((_BYTE *)this + 438) = 1;
-    InputDial::InputDialTelemetry::OnScreenByContactMove<long &,long &>((int *)&v8, &v8.y);
+    InputDial::InputDialTelemetry::OnScreenByContactMove<long &,long &>(&v8, &v8.y);
   }
   *((struct tagPOINT *)this + 55) = a2;
   v4 = CInputDialExperienceManager::SendOnScreenPositionUpdate((CInputDialExperienceManager *)((char *)this - 24), a2);

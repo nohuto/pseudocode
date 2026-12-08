@@ -68,7 +68,7 @@ void __fastcall __noreturn KeBugCheck2(
 {
   const CHAR *v6; // r13
   unsigned __int64 v7; // rsi
-  PCSTR v8; // r12
+  const CHAR *v8; // r12
   const CHAR *v9; // rdi
   unsigned __int64 v10; // r14
   char v11; // r11
@@ -177,7 +177,7 @@ void __fastcall __noreturn KeBugCheck2(
   __int64 v115; // [rsp+A0h] [rbp-68h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+A8h] [rbp-60h]
   char *v117; // [rsp+B0h] [rbp-58h] BYREF
-  __int64 (__fastcall *v118)(); // [rsp+B8h] [rbp-50h]
+  __int64 (__fastcall *v118)(unsigned int); // [rsp+B8h] [rbp-50h]
   PCSTR Format; // [rsp+C0h] [rbp-48h]
   __int128 v120; // [rsp+C8h] [rbp-40h]
   __int128 v121; // [rsp+D8h] [rbp-30h]
@@ -609,7 +609,7 @@ LABEL_138:
       goto LABEL_95;
     }
     v10 = v7;
-    if ( v8 == (PCSTR)10 )
+    if ( v8 == (const CHAR *)10 )
     {
       v10 = a5;
     }
@@ -884,7 +884,7 @@ LABEL_199:
 LABEL_207:
       if ( (unsigned int)KeNumberProcessors_0 > 1 && !KiHypervisorInitiatedCrashDump )
       {
-        KiSetDebuggerOwner((__int64)CurrentPrcb);
+        KiSetDebuggerOwner(CurrentPrcb);
         *(_QWORD *)&v127.Count = 2097153LL;
         memset_0(&v127.8, 0, sizeof(v127.8));
         RtlpCopyAffinityEx(&v127, v127.Size, &KeActiveProcessors);
@@ -895,7 +895,7 @@ LABEL_207:
       IoSaveInitialBugCheckProgress(KiBugCheckData[0], qword_140F28248);
       IoSaveBugCheckProgress(1);
       KiBugCheckProgressCpusFrozen(v75);
-      PoSetProcessorQosForBugcheck((__int64)CurrentPrcb, v80, v81);
+      PoSetProcessorQosForBugcheck(CurrentPrcb, v80, v81);
       if ( v73 )
       {
         v83 = v105[0];

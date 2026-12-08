@@ -104,15 +104,11 @@ LABEL_3:
     v13 = CUser::ImpersonateUser(*(CUser **)(v7 + 32), 0);
     if ( v13 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xAu,
-          (__int64)&WPP_341afdf3c4393d1fdd794db9478168e2_Traceguids,
-          v13);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_341afdf3c4393d1fdd794db9478168e2_Traceguids, v13);
       }
       if ( v26.Buffer )
       {
@@ -159,15 +155,11 @@ LABEL_41:
   {
     CUser::StopImpersonating(v23);
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xBu,
-      (__int64)&WPP_341afdf3c4393d1fdd794db9478168e2_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_341afdf3c4393d1fdd794db9478168e2_Traceguids, LastError);
   }
   v14 = a2;
   *a2 = LastError;

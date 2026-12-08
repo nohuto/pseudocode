@@ -8,7 +8,7 @@
  *     memmove
  */
 
-__int64 __fastcall ConvertToMatrix_3x4(struct _D3DKMDT_GAMMA_RAMP *a1, struct _D3DKMDT_GAMMA_RAMP *a2)
+__int64 __fastcall ConvertToMatrix_3x4(const struct _D3DKMDT_GAMMA_RAMP *a1, struct _D3DKMDT_GAMMA_RAMP *a2)
 {
   D3DDDI_GAMMARAMP_TYPE Type; // eax
   D3DDDI_GAMMA_RAMP_RGB256x3x16 *pRgb256x3x16; // r14
@@ -94,7 +94,7 @@ __int64 __fastcall ConvertToMatrix_3x4(struct _D3DKMDT_GAMMA_RAMP *a1, struct _D
     v17 = a2->Data.pRgb256x3x16;
     *(_DWORD *)&v17->Red[24] = 1065353216;
     InitializeIdentityMatrix((float *)v17->Red, (__int64)a2, 4u);
-    return (unsigned int)ColorSpaceTransformCombine(0LL, (int *)a1, (__int64)a2);
+    return (unsigned int)ColorSpaceTransformCombine(0LL, (struct _D3DKMDT_GAMMA_RAMP *)a1, a2);
   }
   return v6;
 }

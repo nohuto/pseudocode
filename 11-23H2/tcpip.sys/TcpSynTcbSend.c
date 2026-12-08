@@ -30,8 +30,8 @@ void __fastcall TcpSynTcbSend(unsigned __int16 *SpinLock, __int64 a2, KIRQL a3)
   __int64 v17; // r14
   unsigned __int64 v18; // rsi
   __int16 v19; // si
-  KSPIN_LOCK v20; // rax
-  KSPIN_LOCK v21; // rdx
+  _QWORD *v20; // rax
+  __int64 v21; // rdx
   __int64 v22; // rbp
   __int64 v23; // rdx
   __int64 v24; // rcx
@@ -133,15 +133,15 @@ void __fastcall TcpSynTcbSend(unsigned __int16 *SpinLock, __int64 a2, KIRQL a3)
     {
       v19 = 0;
     }
-    v20 = *((_QWORD *)SpinLock + 11);
+    v20 = (_QWORD *)*((_QWORD *)SpinLock + 11);
     v21 = *((_QWORD *)SpinLock + 9);
-    if ( *(_QWORD *)(v20 + 40) == v21 )
+    if ( v20[5] == v21 )
     {
-      v22 = *(_QWORD *)(v20 + 272);
+      v22 = v20[34];
     }
-    else if ( v21 == *(_QWORD *)(v20 + 296) )
+    else if ( v21 == v20[37] )
     {
-      v22 = *(_QWORD *)(v20 + 288);
+      v22 = v20[36];
     }
     else
     {
@@ -149,7 +149,7 @@ void __fastcall TcpSynTcbSend(unsigned __int16 *SpinLock, __int64 a2, KIRQL a3)
     }
     LODWORD(v20) = HIDWORD(KeGetPcr()[1].LockArray);
     v23 = *(_QWORD *)(v21 + 128);
-    v24 = 192 * v20;
+    v24 = 192LL * (_QWORD)v20;
     if ( *((_BYTE *)SpinLock + 137) )
     {
       ++*(_DWORD *)(v24 + v23 + 56);

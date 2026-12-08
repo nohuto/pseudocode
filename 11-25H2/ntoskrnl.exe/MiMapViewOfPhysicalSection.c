@@ -30,7 +30,7 @@ __int64 __fastcall MiMapViewOfPhysicalSection(__int64 a1, unsigned __int64 *a2, 
   int v4; // eax
   __int64 v9; // r15
   struct _KTHREAD *CurrentThread; // r13
-  __int64 Pool; // rax
+  _DWORD *Pool; // rax
   ULONG_PTR v12; // rbx
   int v13; // ecx
   unsigned __int64 v14; // rsi
@@ -61,7 +61,7 @@ __int64 __fastcall MiMapViewOfPhysicalSection(__int64 a1, unsigned __int64 *a2, 
   unsigned __int64 v40; // [rsp+80h] [rbp-48h]
   unsigned __int64 v41; // [rsp+D0h] [rbp+8h] BYREF
   unsigned __int64 *v42; // [rsp+D8h] [rbp+10h]
-  _DWORD *v43; // [rsp+E0h] [rbp+18h]
+  _QWORD *v43; // [rsp+E0h] [rbp+18h]
 
   v43 = a3;
   v42 = a2;
@@ -78,16 +78,16 @@ __int64 __fastcall MiMapViewOfPhysicalSection(__int64 a1, unsigned __int64 *a2, 
   }
   CurrentThread = KeGetCurrentThread();
   v38 = 0LL;
-  Pool = MiAllocatePool(0x40uLL, 0x40uLL);
-  v12 = Pool;
+  Pool = MiAllocatePool(0x40uLL, 0x40uLL, 1818517846);
+  v12 = (ULONG_PTR)Pool;
   if ( !Pool )
   {
     return 3221225626LL;
   }
-  v13 = *(_DWORD *)(Pool + 48);
-  *(_QWORD *)(Pool + 16) = -2LL;
-  *(_QWORD *)(Pool + 40) = 0LL;
-  *(_DWORD *)(Pool + 48) = (v13 & 0xFFFFFF8F | 0x10) ^ ((v13 & 0xFF8F | 0x10) ^ (unsigned __int16)((_WORD)a4 << 7)) & 0xF80 | 0x200000;
+  v13 = Pool[12];
+  *((_QWORD *)Pool + 2) = -2LL;
+  *((_QWORD *)Pool + 5) = 0LL;
+  Pool[12] = (v13 & 0xFFFFFF8F | 0x10) ^ ((v13 & 0xFF8F | 0x10) ^ (unsigned __int16)((_WORD)a4 << 7)) & 0xF80 | 0x200000;
   v37 = -1LL;
   v14 = MiSanitizePage(*a3 >> 12);
   LOCK_ADDRESS_SPACE((__int64)CurrentThread, v9);
@@ -126,7 +126,7 @@ __int64 __fastcall MiMapViewOfPhysicalSection(__int64 a1, unsigned __int64 *a2, 
       goto LABEL_23;
     }
     v17 = v41 + v35 - 1;
-    v18 = (unsigned __int16)*v43 + v41;
+    v18 = (unsigned __int16)*(_DWORD *)v43 + v41;
   }
   v19 = v17 >> 12;
   v40 = v18 >> 12;

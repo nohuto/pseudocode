@@ -233,7 +233,7 @@ LABEL_23:
   v53.top = v12->top - v19;
   v53.right = v12->right - v18;
   v53.bottom = v12->bottom - v19;
-  ERECTL::operator+=((__int64)&v53, (__int64)v12);
+  ERECTL::operator+=(&v53, v12);
   PIDLOCKSPRITEAREA::vLock((PIDLOCKSPRITEAREA *)v76, v20, &v53);
   if ( !v76[0] )
   {

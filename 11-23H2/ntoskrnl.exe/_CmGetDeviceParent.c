@@ -20,8 +20,8 @@ int __fastcall CmGetDeviceParent(__int64 a1, const WCHAR *a2, wchar_t *a3, ULONG
   size_t v4; // rbx
   int result; // eax
   int DeviceRelatedDevice; // ecx
-  ULONG v11; // eax
-  wchar_t *v12; // r8
+  unsigned int v11; // eax
+  const wchar_t *v12; // r8
   int v13; // [rsp+20h] [rbp-E0h]
   ULONG v14; // [rsp+60h] [rbp-A0h] BYREF
   int v15; // [rsp+64h] [rbp-9Ch] BYREF
@@ -65,7 +65,7 @@ int __fastcall CmGetDeviceParent(__int64 a1, const WCHAR *a2, wchar_t *a3, ULONG
         *a4 = 13;
         if ( (unsigned int)v4 >= 0xD )
         {
-          v12 = (wchar_t *)L"HTREE\\ROOT\\0";
+          v12 = L"HTREE\\ROOT\\0";
           return RtlStringCchCopyExW(a3, v4, v12, 0LL, 0LL, 0x900u);
         }
         return -1073741789;
@@ -85,7 +85,7 @@ int __fastcall CmGetDeviceParent(__int64 a1, const WCHAR *a2, wchar_t *a3, ULONG
     *a4 = v11;
     if ( (unsigned int)v4 >= v11 )
     {
-      v12 = (wchar_t *)pszSrc;
+      v12 = (const wchar_t *)pszSrc;
       return RtlStringCchCopyExW(a3, v4, v12, 0LL, 0LL, 0x900u);
     }
     return -1073741789;

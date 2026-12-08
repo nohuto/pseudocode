@@ -36,7 +36,7 @@ __int64 __fastcall DXG_HOST_REMOTEOBJECTCHANNEL::ProcessChannelMessage(
   __int64 v9; // rdi
   _KPROCESS *v10; // rdx
   __int64 v11; // rdi
-  int v12; // eax
+  unsigned int v12; // eax
   __int64 v13; // rax
   unsigned int v14; // eax
   __int64 v15; // r8

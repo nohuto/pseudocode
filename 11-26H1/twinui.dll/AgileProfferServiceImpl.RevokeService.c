@@ -80,7 +80,7 @@ __int64 __fastcall AgileProfferServiceImpl::RevokeService(RTL_SRWLOCK *this, int
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x33,
-                           (unsigned int)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
+                           (__int64)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
                            v13);
   }
   return result;

@@ -39,8 +39,8 @@ _QWORD *__fastcall MiDeleteEmptyPageTables(unsigned __int64 a1, unsigned __int64
   __int64 v20; // [rsp+B0h] [rbp-50h]
   unsigned __int64 v21; // [rsp+B8h] [rbp-48h]
   unsigned __int64 v22; // [rsp+C0h] [rbp-40h]
-  __int64 (__fastcall *v23)(); // [rsp+138h] [rbp+38h]
-  __int64 (__fastcall *v24)(); // [rsp+140h] [rbp+40h]
+  __int64 (__fastcall *v23)(__int64, unsigned __int64, int); // [rsp+138h] [rbp+38h]
+  __int64 (__fastcall *v24)(__int64); // [rsp+140h] [rbp+40h]
   _QWORD *v25; // [rsp+148h] [rbp+48h]
   _BYTE v26[116]; // [rsp+150h] [rbp+50h] BYREF
   int v27; // [rsp+1C4h] [rbp+C4h]
@@ -101,7 +101,7 @@ _QWORD *__fastcall MiDeleteEmptyPageTables(unsigned __int64 a1, unsigned __int64
           v19 = 0;
           v20 = Process + 1024;
           LOCK_PAGE_TABLE_COMMITMENT((__int64)CurrentThread, Process);
-          v18 = MiLockWorkingSetShared(Process + 1024);
+          v18 = MiLockWorkingSetShared((_KPROCESS *)(Process + 1024));
           if ( !MiDeleteVaDirect((__int64)&v16) )
           {
             MiWalkPageTables((__int64)&v16);

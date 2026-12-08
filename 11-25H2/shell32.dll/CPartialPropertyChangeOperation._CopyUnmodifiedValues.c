@@ -94,6 +94,6 @@ LABEL_11:
   v16 = 0LL;
   *a3 = v14;
 LABEL_16:
-  SafeRelease<IViewSettings>((__int64 *)&v16);
+  SafeRelease<IViewSettings>((IUnknown *)&v16);
   return (unsigned int)v8;
 }

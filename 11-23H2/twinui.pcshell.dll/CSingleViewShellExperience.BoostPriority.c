@@ -86,7 +86,7 @@ LABEL_16:
   if ( !*(_QWORD *)(a1 + 144) )
   {
     ThreadpoolTimer = CreateThreadpoolTimer(
-                        lambda_acbcada56500a27ebda644c8cbf644cb_::_lambda_invoker_cdecl_,
+                        (PTP_TIMER_CALLBACK)lambda_acbcada56500a27ebda644c8cbf644cb_::_lambda_invoker_cdecl_,
                         (PVOID)a1,
                         0LL);
     wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
@@ -109,6 +109,6 @@ LABEL_6:
            (__int64 *)&v16,
            &v15,
            (char *)(a1 + 141),
-           (int *)&pftDueTime,
+           &pftDueTime,
            (char *)(a1 + 140));
 }

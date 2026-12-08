@@ -18,5 +18,5 @@ NTSTATUS __stdcall FsRtlRegisterUncProvider(
   {
     HIDWORD(v4) |= 1u;
   }
-  return FsRtlpRegisterUncProvider((__int64)RedirectorDeviceName, 0LL, (__int64)&v4, MupHandle);
+  return FsRtlpRegisterUncProvider(RedirectorDeviceName, 0LL, (const FSRTL_UNC_PROVIDER_REGISTRATION *)&v4, MupHandle);
 }

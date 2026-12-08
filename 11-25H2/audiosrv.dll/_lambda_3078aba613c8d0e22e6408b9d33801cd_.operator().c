@@ -40,11 +40,11 @@ __int64 __fastcall lambda_3078aba613c8d0e22e6408b9d33801cd_::operator()(__int64 
          0LL,
          0LL,
          &v5);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, (__int64)&WPP_607c2386f6db3dbfa5b6b3289d5473fc_Traceguids, v3);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_607c2386f6db3dbfa5b6b3289d5473fc_Traceguids, v3);
   }
   if ( v3 >= 0 )
   {

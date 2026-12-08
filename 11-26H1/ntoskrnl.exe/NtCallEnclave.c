@@ -103,7 +103,7 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
     v11 = KeGetCurrentThread();
     if ( (v11->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v11);
+      KiCopyCounters(v11);
     }
     if ( *(_WORD *)(v4 + 128) )
     {

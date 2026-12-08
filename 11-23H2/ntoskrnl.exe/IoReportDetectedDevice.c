@@ -93,7 +93,7 @@ NTSTATUS __stdcall IoReportDetectedDevice(
   wchar_t *i; // rcx
   __int16 v33; // ax
   struct _DEVICE_OBJECT *v34; // r12
-  PVOID v35; // rcx
+  struct _DEVICE_OBJECT *v35; // rcx
   int v36; // eax
   PVOID Pool2; // rax
   int DeviceInstancePath; // eax
@@ -296,7 +296,7 @@ LABEL_21:
           goto LABEL_20;
         }
         v69 = 0;
-        if ( IopIsReportedAlready((__int64)&Destination, *(void **)&cbMax[1], p_ServiceKeyName, ResourceList, &v69) )
+        if ( IopIsReportedAlready(&Destination, *(void **)&cbMax[1], p_ServiceKeyName, ResourceList, &v69) )
         {
           break;
         }
@@ -325,10 +325,10 @@ LABEL_20:
         goto LABEL_59;
       }
       v34 = (struct _DEVICE_OBJECT *)Object;
-      v35 = Object;
+      v35 = (struct _DEVICE_OBJECT *)Object;
       v67 = 1;
       *((_DWORD *)Object + 12) |= 0x1000u;
-      v36 = PipAllocateDeviceNode((__int64)v35, (__int64)&v71);
+      v36 = PipAllocateDeviceNode(v35, (__int64)&v71);
       v21 = v71;
       if ( v36 == -1073740946 || !v71 )
       {
@@ -409,7 +409,7 @@ LABEL_20:
       appended = RtlStringCbLengthW(psz, cbMax[0], &pcbLength);
       if ( appended < 0 )
       {
-        PnpUnicodeStringToWstrFree(v46, (__int64)p_ServiceKeyName);
+        PnpUnicodeStringToWstrFree(v46, p_ServiceKeyName);
         v40 = appended;
         v41 = 19;
 LABEL_86:
@@ -425,7 +425,7 @@ LABEL_86:
                    v46,
                    (int)pcbLength + 2,
                    0);
-      PnpUnicodeStringToWstrFree(v46, (__int64)p_ServiceKeyName);
+      PnpUnicodeStringToWstrFree(v46, p_ServiceKeyName);
       if ( appended < 0 )
       {
         v42 = appended;
@@ -519,7 +519,7 @@ LABEL_35:
         LOWORD(v84) = LOWORD(cbMax[0]) - 2;
         v49 = (UNICODE_STRING *)&v84;
       }
-      LegacyDeviceIds = IopCreateLegacyDeviceIds((__int64)v34, &v49->Length, (__int64)ResourceList);
+      LegacyDeviceIds = IopCreateLegacyDeviceIds(v34, &v49->Length, ResourceList);
       appended = LegacyDeviceIds;
       v44 = v21;
       if ( LegacyDeviceIds < 0 )

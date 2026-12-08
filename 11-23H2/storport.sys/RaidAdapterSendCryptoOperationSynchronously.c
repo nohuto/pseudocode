@@ -12,7 +12,7 @@ __int64 __fastcall RaidAdapterSendCryptoOperationSynchronously(__int64 a1, __int
 {
   __int64 result; // rax
   __int64 v6; // rcx
-  ULONG_PTR BugCheckParameter2[2]; // [rsp+40h] [rbp-18h] BYREF
+  UNICODE_STRING BugCheckParameter2; // [rsp+40h] [rbp-18h] BYREF
 
   if ( !*(_QWORD *)(a1 + 5544) || !(unsigned int)RaidIsAdapterControlSupported(a1, 18) )
   {
@@ -26,9 +26,9 @@ __int64 __fastcall RaidAdapterSendCryptoOperationSynchronously(__int64 a1, __int
   if ( (_DWORD)result )
   {
     v6 = *(_QWORD *)(a1 + 16);
-    *(_OWORD *)BugCheckParameter2 = 0LL;
-    RaidDriverGetName(v6, (__int64)BugCheckParameter2);
-    KeBugCheckEx(0xF0u, 4uLL, BugCheckParameter2[1], 1uLL, 0LL);
+    BugCheckParameter2 = 0LL;
+    RaidDriverGetName(v6, &BugCheckParameter2);
+    KeBugCheckEx(0xF0u, 4uLL, (ULONG_PTR)BugCheckParameter2.Buffer, 1uLL, 0LL);
   }
   return result;
 }

@@ -21,7 +21,7 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, int *a4, HDC h)
   bool v9; // al
   COLORREF v10; // ebp
   const struct tagRECT *v11; // r8
-  struct Geometry::CRect *v12; // rdi
+  HDC v12; // rdi
   struct Geometry::CRect *v13; // rbx
   HFONT GlyphFont; // rax
   __int64 Color; // rax
@@ -41,7 +41,7 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, int *a4, HDC h)
     GDIHelpers::FillRectARGB(hdc, a2, v11, v10);
   }
   GDIHelpers::FillRectARGB(hdc, a3, v11, v10);
-  v12 = (struct Geometry::CRect *)h;
+  v12 = h;
   v13 = 0LL;
   v17 = 0LL;
   if ( !h )
@@ -55,7 +55,7 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, int *a4, HDC h)
     {
       return;
     }
-    v12 = v17;
+    v12 = (HDC)v17;
   }
   Color = CImmersiveColor::GetColor(0xDBu);
   v16 = 59247LL;
@@ -63,7 +63,7 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, int *a4, HDC h)
   {
     LOWORD(v16) = -6268;
   }
-  GDIHelpers::RenderCenteredGlyph(hdc, (HDC)v12, (const struct tagRECT *)v16, v10, Color & 0xFFFFFF, a3);
+  GDIHelpers::RenderCenteredGlyph(hdc, v12, (const struct tagRECT *)v16, v10, Color & 0xFFFFFF, a3);
   if ( v13 )
   {
     DeleteObject(v13);

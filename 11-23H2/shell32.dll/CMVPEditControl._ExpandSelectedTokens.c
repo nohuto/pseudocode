@@ -29,7 +29,7 @@ void __fastcall CMVPEditControl::_ExpandSelectedTokens(HWND *this)
     }
     if ( hdsa )
     {
-      DSA_DestroyCallback(hdsa, MVPTOKENDATA::s_DestroyCallback, 0LL);
+      DSA_DestroyCallback(hdsa, (PFNDAENUMCALLBACK)MVPTOKENDATA::s_DestroyCallback, 0LL);
     }
   }
   LODWORD(hdsa) = v3.cpMin;

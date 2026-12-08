@@ -22,7 +22,7 @@
 
 __int64 __fastcall PiDevCfgQueryIncludedDriverNode(__int64 a1, const wchar_t *a2, const WCHAR *a3, int a4, _QWORD *a5)
 {
-  const WCHAR *v6; // r14
+  const wchar_t *v6; // r14
   int v8; // ebx
   unsigned int *v9; // r13
   int v10; // eax
@@ -81,10 +81,10 @@ __int64 __fastcall PiDevCfgQueryIncludedDriverNode(__int64 a1, const wchar_t *a2
     }
     if ( KeyHandle )
     {
-      v6 = *(const WCHAR **)(a1 + 48);
+      v6 = *(const wchar_t **)(a1 + 48);
       goto LABEL_19;
     }
-    v6 = *(const WCHAR **)(a1 + 344);
+    v6 = *(const wchar_t **)(a1 + 344);
     if ( v6 )
     {
       if ( *v6 )
@@ -167,7 +167,7 @@ LABEL_41:
         *((_QWORD *)v22 + 47) = v22 + 368;
         *((_QWORD *)v22 + 46) = v22 + 368;
         if ( RtlCreateUnicodeString(v23, v6)
-          && PnpDuplicateUnicodeString((__int64)(v22 + 56), (__int64)&UnicodeString)
+          && PnpDuplicateUnicodeString((UNICODE_STRING *)(v22 + 56), &UnicodeString)
           && RtlCreateUnicodeString((PUNICODE_STRING)(v22 + 88), a3) )
         {
           *((_DWORD *)v22 + 26) = v38;
@@ -311,7 +311,7 @@ LABEL_38:
     goto LABEL_48;
   }
 LABEL_19:
-  if ( PnpDuplicateUnicodeString((__int64)&UnicodeString, a1 + 56) )
+  if ( PnpDuplicateUnicodeString(&UnicodeString, (UNICODE_STRING *)(a1 + 56)) )
   {
     v16 = 0LL;
     if ( *(_QWORD *)&PiPnpRtlCtx )

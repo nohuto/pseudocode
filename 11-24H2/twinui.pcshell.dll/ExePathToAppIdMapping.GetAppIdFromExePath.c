@@ -24,7 +24,7 @@ __int64 __fastcall ExePathToAppIdMapping::GetAppIdFromExePath(RTL_SRWLOCK *a1, _
   v5 = a1 + 1;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v11, a1);
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    (__int64)v5,
+    v5,
     &v9,
     a3);
   v6 = v10;
@@ -41,7 +41,7 @@ __int64 __fastcall ExePathToAppIdMapping::GetAppIdFromExePath(RTL_SRWLOCK *a1, _
   }
   else
   {
-    std::wstring::wstring(a2, v6 + 64);
+    std::wstring::wstring(a2, (_RTL_CRITICAL_SECTION *)(v6 + 64));
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v11);
   return a2;

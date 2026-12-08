@@ -22,7 +22,7 @@ char __fastcall NtfsFlushCacheOnNewStack(__int64 a1, __int64 a2, int a3, unsigne
   v11 = a4;
   v10 = 0;
   v12 = 0LL;
-  v5 = KeExpandKernelStackAndCalloutEx(NtfsFlushCacheCallout, v8, 0x6000uLL, 0, 0LL);
+  v5 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsFlushCacheCallout, v8, 0x6000uLL, 0, 0LL);
   v6 = v5;
   if ( v5 < 0 )
   {

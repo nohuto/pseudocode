@@ -26,7 +26,7 @@ void __fastcall PopArmIdlePhaseWatchdog(int a1)
   __int64 v11; // [rsp+58h] [rbp+Fh]
   __int64 v12; // [rsp+60h] [rbp+17h]
   __int64 *v13; // [rsp+68h] [rbp+1Fh]
-  __int64 (__fastcall *v14)(int, int, int, int, __int64, __int64); // [rsp+78h] [rbp+2Fh]
+  __int64 (__fastcall *v14)(__int64, int, __int64, __int64, __int64, __int64); // [rsp+78h] [rbp+2Fh]
   int *p_InputBuffer; // [rsp+80h] [rbp+37h]
   int v16; // [rsp+B8h] [rbp+6Fh] BYREF
   void *v17; // [rsp+C0h] [rbp+77h] BYREF
@@ -42,7 +42,7 @@ void __fastcall PopArmIdlePhaseWatchdog(int a1)
     v3 = v16;
     qword_140F08678 = v17;
     dword_140F08680 = v16;
-    PopReleaseRwLock((signed __int64 *)&xmmword_140F08668);
+    PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F08668);
     if ( (unsigned int)v2 <= 0x10 && (v4 = 69728, _bittest(&v4, v2)) )
     {
       v5 = PopIdleScanInterval + v3;

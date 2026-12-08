@@ -27,7 +27,7 @@ char __fastcall CcApplyLowIoPriorityToThread(__int64 a1, char a2, _DWORD *a3)
   __int64 *v11; // rbp
   __int64 *v12; // rax
   __int64 *v13; // rbp
-  __int64 v14; // rdx
+  KPRIORITY v14; // edx
 
   CurrentThread = KeGetCurrentThread();
   v5 = a3[1];
@@ -78,15 +78,14 @@ char __fastcall CcApplyLowIoPriorityToThread(__int64 a1, char a2, _DWORD *a3)
       *((_BYTE *)v11 + 10) = 1;
     }
     PsSetIoPriorityThread((__int64)CurrentThread, *(_DWORD *)(a1 + 1276));
-    v14 = *(unsigned int *)(a1 + 1272);
-    if ( (_DWORD)v14 != 32 )
+    v14 = *(_DWORD *)(a1 + 1272);
+    if ( v14 != 32 )
     {
       KeSetPriorityThread(KeGetCurrentThread(), v14);
     }
     if ( (a3[38] & 0x20000000) != 0 )
     {
-      LOBYTE(v14) = 1;
-      PsBoostThreadIoEx(CurrentThread, v14, 0LL, 0LL);
+      PsBoostThreadIoEx((__int64)CurrentThread, 1, 0, 0LL);
       CcUpdateSharedCacheMapFlag((__int64)a3, 0x20000000, 0);
     }
     *(_QWORD *)(a1 + 1256) = 0LL;

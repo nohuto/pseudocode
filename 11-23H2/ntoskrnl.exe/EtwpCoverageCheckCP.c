@@ -47,7 +47,7 @@ __int64 __fastcall EtwpCoverageCheckCP(__int64 a1, __int64 a2)
     EtwpCoverageLockOwner = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpCoverageLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&EtwpCoverageLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EtwpCoverageLock);
     }
     KeAbPostRelease((ULONG_PTR)&EtwpCoverageLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

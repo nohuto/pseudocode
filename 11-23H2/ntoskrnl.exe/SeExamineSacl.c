@@ -29,7 +29,7 @@ void __stdcall SeExamineSacl(
 {
   _DWORD *v7; // rbp
   PACCESS_TOKEN v9; // r13
-  PACL v10; // r10
+  ACL *v10; // r10
   char v12; // si
   _WORD *v13; // rcx
   int v14; // eax
@@ -138,7 +138,7 @@ LABEL_23:
         GenerateAlarma = *(_DWORD *)&v16->AceCount;
         if ( v10 && !v7 )
         {
-          AuthzBasepInitializeResourceClaimsFromSacl((__int64)v10, (__int64)&v29);
+          AuthzBasepInitializeResourceClaimsFromSacl(v10, (__int64)&v29);
           v15 = GenerateAudita;
           v7 = v29;
         }

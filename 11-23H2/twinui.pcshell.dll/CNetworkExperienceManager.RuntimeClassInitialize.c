@@ -99,7 +99,7 @@ __int64 __fastcall CNetworkExperienceManager::RuntimeClassInitialize(
   }
   else
   {
-    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 7, (__int64)this);
+    Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 7, (IUnknown *)this);
     v8 = (void (__fastcall ***)(_QWORD, __int64 *, __int64 *))(((unsigned __int64)this + 40) & -(__int64)(this != 0LL));
     *(_QWORD *)(*(_QWORD *)v5 + 384LL) = v8;
     *(_BYTE *)(*(_QWORD *)v5 + 465LL) = 1;
@@ -149,7 +149,7 @@ __int64 __fastcall CNetworkExperienceManager::RuntimeClassInitialize(
     __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)this + 9,
       v10);
-    __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v21);
+    __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v21);
     if ( v15 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v15);

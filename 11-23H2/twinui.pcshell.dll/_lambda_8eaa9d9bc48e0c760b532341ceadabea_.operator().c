@@ -22,7 +22,7 @@
 __int64 __fastcall lambda_8eaa9d9bc48e0c760b532341ceadabea_::operator()(unsigned int **a1)
 {
   unsigned int *v2; // rdi
-  __int64 (__fastcall ****v3)(_QWORD, GUID *, _QWORD *); // rcx
+  unsigned int *v3; // rcx
   int v4; // r15d
   __int64 v5; // rsi
   __int64 (__fastcall *v6)(__int64, _QWORD, __int64, __int64 *); // rbx
@@ -66,11 +66,11 @@ __int64 __fastcall lambda_8eaa9d9bc48e0c760b532341ceadabea_::operator()(unsigned
   __int64 v44; // [rsp+88h] [rbp+20h] BYREF
 
   v2 = *a1;
-  v3 = (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))(a1[1] + 12);
+  v3 = a1[1] + 12;
   try
   {
     wil::com_ptr_t<Windows::Internal::ApplicationModel::WindowManagement::IAppViewStatics,wil::err_exception_policy>::query<Windows::Internal::ApplicationModel::WindowManagement::IAppViewBehaviorStatics>(
-      v3,
+      (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))v3,
       &v38);
     v4 = *a1[2];
     v43 = 0LL;

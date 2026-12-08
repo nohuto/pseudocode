@@ -10,9 +10,9 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall GetStagingTexture(__int64 a1, __int64 *a2)
+__int64 __fastcall GetStagingTexture(struct ID3D11Texture2D *a1, __int64 *a2)
 {
-  __int64 v5; // rax
+  struct ID3D11Texture2DVtbl *lpVtbl; // rax
   __int64 v6; // rax
   __int64 v7; // rax
   int v8; // eax
@@ -29,18 +29,18 @@ __int64 __fastcall GetStagingTexture(__int64 a1, __int64 *a2)
   int v19; // [rsp+70h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
 
-  (*(void (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a1 + 80LL))(a1, v15);
+  ((void (__fastcall *)(struct ID3D11Texture2D *, _BYTE *))a1->lpVtbl->GetDesc)(a1, v15);
   if ( v16 == 3 )
   {
-    *a2 = a1;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
+    *a2 = (__int64)a1;
+    ((void (__fastcall *)(struct ID3D11Texture2D *))a1->lpVtbl->AddRef)(a1);
     return 0LL;
   }
   else
   {
-    v5 = *(_QWORD *)a1;
+    lpVtbl = a1->lpVtbl;
     v13 = 0LL;
-    (*(void (__fastcall **)(__int64, __int64 **))(v5 + 24))(a1, &v13);
+    ((void (__fastcall *)(struct ID3D11Texture2D *, __int64 **))lpVtbl->GetDevice)(a1, &v13);
     v6 = *v13;
     v14 = 0LL;
     (*(void (__fastcall **)(__int64 *, __int64 *))(v6 + 320))(v13, &v14);
@@ -67,7 +67,7 @@ __int64 __fastcall GetStagingTexture(__int64 a1, __int64 *a2)
           (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\common\\surfacedebug.cpp",
           (const char *)(unsigned int)v10);
       }
-      (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v14 + 376LL))(v14, v12, a1);
+      (*(void (__fastcall **)(__int64, __int64, struct ID3D11Texture2D *))(*(_QWORD *)v14 + 376LL))(v14, v12, a1);
       v11 = v12;
       v12 = 0LL;
       v9 = 0;

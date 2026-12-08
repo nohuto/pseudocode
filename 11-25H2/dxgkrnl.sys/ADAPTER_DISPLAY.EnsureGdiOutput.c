@@ -33,40 +33,38 @@ void __fastcall ADAPTER_DISPLAY::EnsureGdiOutput(
 {
   unsigned __int8 v9; // r15
   DXGGLOBAL *Global; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
   struct DXGSESSIONDATA *SessionData; // rbx
-  _KPROCESS *v14; // rbx
+  _KPROCESS *v12; // rbx
   __int64 i; // rbx
-  __int64 v16; // rcx
-  __int64 v17; // rsi
-  __int64 v18; // rax
-  bool v19; // zf
+  __int64 v14; // rcx
+  __int64 v15; // rsi
+  __int64 v16; // rax
+  bool v17; // zf
   unsigned int j; // ebx
-  __int64 v21; // rsi
+  __int64 v19; // rsi
   unsigned int k; // esi
-  DXGADAPTER *v23; // rbx
+  DXGADAPTER *v21; // rbx
   struct DXGPROCESS *Current; // rax
-  int v25; // eax
-  __int64 v26; // r8
-  __int64 v27; // rbx
-  DXGADAPTER *v28; // rbx
-  int v29; // eax
-  __int64 v30; // r8
-  __int64 v31; // rbx
-  __int64 v32; // rax
-  int v33; // eax
-  __int64 v34; // rbx
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v35; // [rsp+20h] [rbp-A9h]
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v36; // [rsp+20h] [rbp-A9h]
-  _BYTE v38[8]; // [rsp+60h] [rbp-69h] BYREF
-  DXGADAPTER *v39; // [rsp+68h] [rbp-61h]
-  DXGADAPTER *v40; // [rsp+70h] [rbp-59h]
+  int v23; // eax
+  __int64 v24; // r8
+  __int64 v25; // rbx
+  DXGADAPTER *v26; // rbx
+  int v27; // eax
+  __int64 v28; // r8
+  __int64 v29; // rbx
+  __int64 v30; // rax
+  int v31; // eax
+  __int64 v32; // rbx
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v33; // [rsp+20h] [rbp-A9h]
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v34; // [rsp+20h] [rbp-A9h]
+  _BYTE v36[8]; // [rsp+60h] [rbp-69h] BYREF
+  DXGADAPTER *v37; // [rsp+68h] [rbp-61h]
+  DXGADAPTER *v38; // [rsp+70h] [rbp-59h]
   _KAPC_STATE ApcState; // [rsp+78h] [rbp-51h] BYREF
-  char v42; // [rsp+A8h] [rbp-21h]
-  __int128 v43; // [rsp+B0h] [rbp-19h] BYREF
+  char v40; // [rsp+A8h] [rbp-21h]
+  __int128 v41; // [rsp+B0h] [rbp-19h] BYREF
 
-  v43 = 0LL;
+  v41 = 0LL;
   v9 = 0;
   Global = DXGGLOBAL::GetGlobal();
   SessionData = DXGGLOBAL::GetSessionData(Global);
@@ -76,51 +74,51 @@ void __fastcall ADAPTER_DISPLAY::EnsureGdiOutput(
     WdLogGlobalForLineNumber = 2727;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pSessionData != NULL", 2727LL, 0LL, 0LL, 0LL, 0LL);
   }
-  v42 = 0;
-  v14 = (_KPROCESS *)*((_QWORD *)SessionData + 2348);
-  if ( (_KPROCESS *)PsGetCurrentProcess(v12, v11) != v14 )
+  v40 = 0;
+  v12 = (_KPROCESS *)*((_QWORD *)SessionData + 2348);
+  if ( (_KPROCESS *)PsGetCurrentProcess() != v12 )
   {
-    KeStackAttachProcess(v14, &ApcState);
-    v42 = 1;
+    KeStackAttachProcess(v12, &ApcState);
+    v40 = 1;
   }
   for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 24); i = (unsigned int)(i + 1) )
   {
     if ( ADAPTER_DISPLAY::IsPartOfDesktop(this, i) )
     {
-      v16 = *((_QWORD *)this + 16);
-      v17 = (unsigned int)i;
-      v18 = 4032LL * (unsigned int)i;
-      if ( *(_QWORD *)(v18 + v16 + 728) )
+      v14 = *((_QWORD *)this + 16);
+      v15 = (unsigned int)i;
+      v16 = 4032LL * (unsigned int)i;
+      if ( *(_QWORD *)(v16 + v14 + 728) )
       {
-        v19 = *(_DWORD *)(v18 + v16 + 736) == 3;
+        v17 = *(_DWORD *)(v16 + v14 + 736) == 3;
       }
       else
       {
         Current = DXGPROCESS::GetCurrent();
-        v19 = (*(unsigned int (__fastcall **)(_QWORD))(*((_QWORD *)Current + 11) + 320LL))(0LL) == 0;
+        v17 = (*(unsigned int (__fastcall **)(_QWORD))(*((_QWORD *)Current + 11) + 320LL))(0LL) == 0;
       }
-      *((_BYTE *)&v43 + i) = v19;
-      if ( v19 )
+      *((_BYTE *)&v41 + i) = v17;
+      if ( v17 )
       {
         if ( !ADAPTER_DISPLAY::GetCddPrimaryAllocation(this, i, 0) || !ADAPTER_DISPLAY::IsVidPnSourceVisible(this, i) )
         {
           v9 = 1;
-          v29 = DmmEnablePathsFromVidPnSource(a2, i, 1, a3, a6);
-          if ( v29 < 0 )
+          v27 = DmmEnablePathsFromVidPnSource(a2, i, 1, a3, a6);
+          if ( v27 < 0 )
           {
-            v30 = (unsigned int)i;
-            v31 = v29;
-            WdLogSingleEntry3(2LL, *((_QWORD *)this + 2), v30, v29);
-            v32 = *((_QWORD *)this + 2);
+            v28 = (unsigned int)i;
+            v29 = v27;
+            WdLogSingleEntry3(2LL, *((_QWORD *)this + 2), v28, v27);
+            v30 = *((_QWORD *)this + 2);
             WdLogGlobalForLineNumber = 2792;
             DxgkLogInternalTriageEvent(
               0LL,
               0x40000LL,
               0xFFFFFFFFLL,
               L"Failed to restore CDD mode on adapter 0x%I64x VidPn source 0x%I64x (Status = 0x%I64x).",
-              v32,
-              v17,
-              v31,
+              v30,
+              v15,
+              v29,
               0LL,
               0LL);
 LABEL_42:
@@ -139,100 +137,100 @@ LABEL_42:
   if ( v9 )
   {
     ADAPTEROWNERTRACKER::ADAPTEROWNERTRACKER(
-      (ADAPTEROWNERTRACKER *)v38,
+      (ADAPTEROWNERTRACKER *)v36,
       *((PERESOURCE **)this + 2),
       *(struct DXGADAPTER **)(*((_QWORD *)a2 + 2) + 16LL));
     if ( !(*(unsigned int (__fastcall **)(_QWORD, __int128 *, _QWORD, unsigned __int8 *))(*(_QWORD *)(*((_QWORD *)a2 + 5) + 88LL)
                                                                                         + 208LL))(
             *((_QWORD *)this + 2),
-            &v43,
+            &v41,
             *((unsigned int *)this + 24),
             a5) )
     {
-      WdLogSingleEntry4(4LL, (__int64)a2, (unsigned __int8)v43, BYTE1(v43), *((unsigned int *)this + 24));
+      WdLogSingleEntry4(4LL, (__int64)a2, (unsigned __int8)v41, BYTE1(v41), *((unsigned int *)this + 24));
       WdLogGlobalForLineNumber = 2831;
     }
     for ( j = 0; j < *((_DWORD *)this + 24); ++j )
     {
-      v21 = j;
-      if ( !*((_BYTE *)&v43 + j) )
+      v19 = j;
+      if ( !*((_BYTE *)&v41 + j) )
       {
         if ( ADAPTER_DISPLAY::GetCddPrimaryAllocation(this, j, 1) )
         {
-          v25 = DmmDisablePathsFromVidPnSource(a2, j);
-          if ( v25 < 0 )
+          v23 = DmmDisablePathsFromVidPnSource(a2, j);
+          if ( v23 < 0 )
           {
-            v26 = j;
-            v27 = v25;
-            WdLogSingleEntry3(2LL, *((_QWORD *)this + 2), v26, v25);
-            v35 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)*((_QWORD *)this + 2);
+            v24 = j;
+            v25 = v23;
+            WdLogSingleEntry3(2LL, *((_QWORD *)this + 2), v24, v23);
+            v33 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)*((_QWORD *)this + 2);
             WdLogGlobalForLineNumber = 2851;
             DxgkLogInternalTriageEvent(
               0LL,
               0x40000LL,
               0xFFFFFFFFLL,
               L"Failed to disable CDD mode on adapter 0x%I64x VidPn source 0x%I64x (Status = 0x%I64x).",
-              (__int64)v35,
-              v21,
-              v27,
+              (__int64)v33,
+              v19,
+              v25,
               0LL,
               0LL);
-            v28 = v39;
-            if ( v39 )
+            v26 = v37;
+            if ( v37 )
             {
-              DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v39);
+              DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v37);
             }
-            if ( v40 && v28 != v40 )
+            if ( v38 && v26 != v38 )
             {
-              DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v40);
+              DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v38);
             }
             goto LABEL_42;
           }
         }
       }
     }
-    if ( v42 )
+    if ( v40 )
     {
       KeUnstackDetachProcess(&ApcState);
-      v42 = 0;
+      v40 = 0;
     }
     for ( k = 0; k < *((_DWORD *)this + 24); ++k )
     {
-      if ( *((_BYTE *)&v43 + k) )
+      if ( *((_BYTE *)&v41 + k) )
       {
-        v33 = ADAPTER_DISPLAY::SetCopyProtectionWithLock(this, k);
-        if ( v33 < 0 )
+        v31 = ADAPTER_DISPLAY::SetCopyProtectionWithLock(this, k);
+        if ( v31 < 0 )
         {
-          v34 = v33;
-          WdLogSingleEntry3(2LL, *((_QWORD *)this + 2), k, v33);
-          v36 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)*((_QWORD *)this + 2);
+          v32 = v31;
+          WdLogSingleEntry3(2LL, *((_QWORD *)this + 2), k, v31);
+          v34 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)*((_QWORD *)this + 2);
           WdLogGlobalForLineNumber = 2879;
           DxgkLogInternalTriageEvent(
             0LL,
             0x40000LL,
             0xFFFFFFFFLL,
             L"Failed in restoring copy protection on adapter 0x%I64x VidPnSourceId 0x%I64x %08I64x (Status = 0x%I64x)",
-            (__int64)v36,
+            (__int64)v34,
             k,
-            v34,
+            v32,
             0LL,
             0LL);
         }
       }
     }
-    v23 = v39;
-    if ( v39 )
+    v21 = v37;
+    if ( v37 )
     {
-      DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v39);
+      DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v37);
     }
-    if ( v40 && v23 != v40 )
+    if ( v38 && v21 != v38 )
     {
-      DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v40);
+      DXGADAPTER::PopWorkerThreadOfExclusiveOwner((PERESOURCE *)v38);
     }
   }
   *a4 = v9;
 LABEL_32:
-  if ( v42 )
+  if ( v40 )
   {
     KeUnstackDetachProcess(&ApcState);
   }

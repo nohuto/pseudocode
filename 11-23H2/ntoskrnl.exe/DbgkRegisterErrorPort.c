@@ -110,7 +110,7 @@ __int64 __fastcall DbgkRegisterErrorPort(void *Src, size_t Size)
       *((_QWORD *)v13 + 2) = Process;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v13);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v13);
       }
       KeAbPostRelease((ULONG_PTR)v13);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);

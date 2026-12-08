@@ -21,7 +21,7 @@ __int64 __fastcall ndisIfOpenInterfaceRegistryKey(__int64 a1, KRegKey *this, ACC
   int v9; // ebx
   wchar_t v11[256]; // [rsp+40h] [rbp-238h] BYREF
 
-  netsetupBuildObjectPath(2, a1, 0, a4, v11);
+  netsetupBuildObjectPath(2, (struct _GUID *)a1, 0, a4, v11);
   v9 = KRegKey::Open(this, a3, v11, 0LL);
   if ( v9 == -1073741772 )
   {
@@ -29,7 +29,7 @@ __int64 __fastcall ndisIfOpenInterfaceRegistryKey(__int64 a1, KRegKey *this, ACC
     {
       goto LABEL_6;
     }
-    netsetupBuildObjectPath(2, a1, 1, a4, v11);
+    netsetupBuildObjectPath(2, (struct _GUID *)a1, 1, a4, v11);
     v9 = KRegKey::Open(this, a3, v11, 0LL);
   }
   if ( v9 >= 0 )

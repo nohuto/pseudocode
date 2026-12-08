@@ -61,12 +61,11 @@ __int64 __fastcall DrvEnableMDEV(__int64 a1, int a2, unsigned int a3)
   void (__fastcall *v38)(_QWORD, __int64 *, _QWORD, _QWORD, _DWORD); // rax
   void (__fastcall *v39)(_QWORD, _QWORD **, _QWORD, _QWORD, _DWORD); // rax
   __int64 v40; // rdx
-  __int64 v41; // r9
-  void (__fastcall *v42)(__int64, __int64); // rax
-  HSEMAPHORE v43; // [rsp+30h] [rbp-48h] BYREF
-  HSEMAPHORE v44; // [rsp+38h] [rbp-40h] BYREF
+  void (__fastcall *v41)(__int64, __int64); // rax
+  HSEMAPHORE v42; // [rsp+30h] [rbp-48h] BYREF
+  HSEMAPHORE v43; // [rsp+38h] [rbp-40h] BYREF
   _QWORD *i; // [rsp+80h] [rbp+8h] BYREF
-  __int64 v46; // [rsp+98h] [rbp+20h] BYREF
+  __int64 v45; // [rsp+98h] [rbp+20h] BYREF
 
   v6 = 1;
   WdLogSingleEntry2(4LL, a1, a2);
@@ -120,22 +119,22 @@ __int64 __fastcall DrvEnableMDEV(__int64 a1, int a2, unsigned int a3)
       *(_QWORD *)v15 |= 0x10uLL;
     }
   }
-  SEMOBJ<6>::SEMOBJ<6>((_ERESOURCE **)&v44, v11);
+  SEMOBJ<6>::SEMOBJ<6>((_ERESOURCE **)&v43, v11);
   v18 = v8[6];
   GreAcquireSemaphoreCommon<8,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v18);
-  SEMOBJ<10>::SEMOBJ<10>((_ERESOURCE **)&v43, v11);
+  SEMOBJ<10>::SEMOBJ<10>((_ERESOURCE **)&v42, v11);
   if ( a2 )
   {
     PDEVOBJ::bDisabled((PDEVOBJ *)&i, 0);
   }
   j = v8[224];
-  v46 = j;
+  v45 = j;
   if ( (*(_DWORD *)(j + 24) & 0x800) != 0 )
   {
     v38 = (void (__fastcall *)(_QWORD, __int64 *, _QWORD, _QWORD, _DWORD))v8[357];
     if ( v38 )
     {
-      v38(v8[223], &v46, 0LL, 0LL, *(_DWORD *)(j + 28));
+      v38(v8[223], &v45, 0LL, 0LL, *(_DWORD *)(j + 28));
     }
     else
     {
@@ -165,11 +164,11 @@ __int64 __fastcall DrvEnableMDEV(__int64 a1, int a2, unsigned int a3)
           }
           if ( (int)IsDrvRealizeHalftonePaletteSupported(j, v40, v20, v21) >= 0 )
           {
-            j = *(_QWORD *)(W32GetWin32kBaseApiSetTable(j, v19, v20, v41) + 24);
-            v42 = *(void (__fastcall **)(__int64, __int64))(j + 888);
-            if ( v42 )
+            j = *(_QWORD *)(W32GetWin32kBaseApiSetTable(j) + 24);
+            v41 = *(void (__fastcall **)(__int64, __int64))(j + 888);
+            if ( v41 )
             {
-              v42(v34, 1LL);
+              v41(v34, 1LL);
             }
           }
           break;
@@ -177,10 +176,10 @@ __int64 __fastcall DrvEnableMDEV(__int64 a1, int a2, unsigned int a3)
       }
     }
   }
-  v23 = (_ERESOURCE *)v43;
-  if ( v43 )
+  v23 = (_ERESOURCE *)v42;
+  if ( v42 )
   {
-    EtwTraceGreLockReleaseSemaphore((__int64)L"HT", (__int64)v43, v20);
+    EtwTraceGreLockReleaseSemaphore((__int64)L"HT", (__int64)v42, v20);
     v24 = GreGetCurrentThreadCrossSessionCheck();
     if ( v24 )
     {
@@ -199,10 +198,10 @@ __int64 __fastcall DrvEnableMDEV(__int64 a1, int a2, unsigned int a3)
       v18,
       v20);
   }
-  v26 = (_ERESOURCE *)v44;
-  if ( v44 )
+  v26 = (_ERESOURCE *)v43;
+  if ( v43 )
   {
-    EtwTraceGreLockReleaseSemaphore((__int64)L"Sprite", (__int64)v44, v20);
+    EtwTraceGreLockReleaseSemaphore((__int64)L"Sprite", (__int64)v43, v20);
     v27 = GreGetCurrentThreadCrossSessionCheck();
     if ( v27 )
     {

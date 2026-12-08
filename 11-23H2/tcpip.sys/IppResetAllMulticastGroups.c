@@ -18,7 +18,7 @@ void **__fastcall IppResetAllMulticastGroups(__int64 a1)
 {
   void **result; // rax
   void **v3; // rbx
-  _DWORD **v4; // rsi
+  void **v4; // rsi
   _DWORD *v5; // rcx
   __int64 v6; // rcx
   bool v7; // zf
@@ -35,9 +35,9 @@ void **__fastcall IppResetAllMulticastGroups(__int64 a1)
       break;
     }
     v3 = result - 9;
-    v4 = (_DWORD **)(result + 4);
+    v4 = result + 4;
     v5 = *v4;
-    if ( *v4 != (_DWORD *)v4 )
+    if ( *v4 != v4 )
     {
       do
       {
@@ -57,7 +57,7 @@ void **__fastcall IppResetAllMulticastGroups(__int64 a1)
         }
         v5 = (_DWORD *)v8;
       }
-      while ( (_DWORD **)v8 != v4 );
+      while ( (void **)v8 != v4 );
     }
     v6 = (__int64)v3[4];
     *((_DWORD *)v3 + 31) = 0;

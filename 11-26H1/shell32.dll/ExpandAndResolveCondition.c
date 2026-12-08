@@ -52,7 +52,7 @@ LABEL_4:
       if ( v10 < 0 )
       {
 LABEL_13:
-        SafeRelease<IUpdatableItemSet>((__int64 *)&ppunk);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&ppunk);
         goto LABEL_14;
       }
       v10 = ExpandWordWheelCondition(v8, v9, a1, (struct IConditionFactory2 *)hMem, 1, v14, (void **)&ppunk);

@@ -27,7 +27,7 @@ __int64 __fastcall CWindowPropertyTracker::_EnsureRecordExists(
   int v8; // r14d
   _QWORD *v9; // rax
   __int64 v10; // r9
-  CWindowPropertyTracker::CPropertyChangeRecord **v11; // rdi
+  _QWORD *v11; // rdi
   CWindowPropertyTracker::CPropertyChangeRecord *v12; // r10
   unsigned int v13; // eax
   unsigned int v14; // r8d
@@ -49,11 +49,11 @@ __int64 __fastcall CWindowPropertyTracker::_EnsureRecordExists(
   CWindowPropertyTracker::CPropertyChangeRecord *v31[4]; // [rsp+30h] [rbp-20h] BYREF
   void *retaddr; // [rsp+88h] [rbp+38h]
   const struct CStoryboard *v33; // [rsp+98h] [rbp+48h] BYREF
-  CWindowPropertyTracker::CPropertyChangeRecord **v34; // [rsp+A0h] [rbp+50h] BYREF
+  _QWORD *v34; // [rsp+A0h] [rbp+50h] BYREF
   int *v35; // [rsp+A8h] [rbp+58h]
 
   v35 = a4;
-  v34 = (CWindowPropertyTracker::CPropertyChangeRecord **)a3;
+  v34 = a3;
   v33 = a2;
   v31[1] = (CWindowPropertyTracker::CPropertyChangeRecord *)&CDesktopManager::s_csDwmInstance;
   EnterCriticalSection(&CDesktopManager::s_csDwmInstance);

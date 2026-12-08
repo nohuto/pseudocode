@@ -119,7 +119,7 @@ __int64 __fastcall CTouchProcessor::SetManipulationInputTarget(
   _OWORD v72[7]; // [rsp+150h] [rbp+50h] BYREF
   __int64 *v73[14]; // [rsp+1C0h] [rbp+C0h] BYREF
   char v74; // [rsp+230h] [rbp+130h]
-  _BYTE v75[48]; // [rsp+240h] [rbp+140h] BYREF
+  char v75[48]; // [rsp+240h] [rbp+140h] BYREF
   char v76[128]; // [rsp+270h] [rbp+170h] BYREF
   __int128 v77; // [rsp+2F0h] [rbp+1F0h] BYREF
   __int128 v78; // [rsp+300h] [rbp+200h]

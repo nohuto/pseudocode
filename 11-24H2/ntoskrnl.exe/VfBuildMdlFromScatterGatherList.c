@@ -27,7 +27,7 @@ __int64 __fastcall VfBuildMdlFromScatterGatherList(ULONG_PTR a1, __int64 a2, str
   int v16; // edi
   __int64 v17; // rbp
   PMDL Mdl; // rax
-  PMDL v19; // rbx
+  struct _MDL *v19; // rbx
 
   v8 = 0LL;
   RealDmaAdapter = ViGetRealDmaAdapter(a1);

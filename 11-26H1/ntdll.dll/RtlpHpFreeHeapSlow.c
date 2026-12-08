@@ -35,7 +35,7 @@ _BOOL8 __fastcall RtlpHpFreeHeapSlow(__int64 a1, unsigned __int64 a2, __int16 a3
   __int64 v20; // r11
   unsigned __int64 v21; // rdx
   int v22; // eax
-  BOOL v23; // edi
+  _BOOL8 v23; // rdi
   int v24; // [rsp+60h] [rbp+18h] BYREF
 
   v3 = 0;
@@ -101,7 +101,7 @@ LABEL_24:
   if ( RtlpHpHeapGlobals ^ (v13 + a1) ^ *(_QWORD *)(v17 + 0x10) ^ v17 )
   {
     RtlpLogHeapFailure(9, *(_QWORD *)(v14 + a1), a2, 0LL, 0LL, 0LL);
-    v23 = 0;
+    LODWORD(v23) = 0;
   }
   else
   {
@@ -119,15 +119,12 @@ LABEL_24:
       v22 = RtlpHpSegFreeInternal(v13 + a1, a2, v20, &v24);
       v3 = v24;
     }
-    v23 = v22;
+    LODWORD(v23) = v22;
   }
 LABEL_20:
-  if ( *(char *)(a1 + 20) < 0 )
+  if ( *(char *)(a1 + 20) < 0 && v23 )
   {
-    if ( v23 )
-    {
-      RtlpLogHeapFreeEvent(a1, a2, v3);
-    }
+    RtlpLogHeapFreeEvent(a1, a2, v3);
   }
   return v23;
 }

@@ -25,7 +25,7 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
         struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *a2)
 {
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v2; // r14
-  CShellExperienceDispatcher *v3; // rsi
+  RTL_SRWLOCK *v3; // rsi
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v4; // rbx
   RTL_SRWLOCK *v5; // r15
   _QWORD *v6; // rcx
@@ -47,7 +47,7 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
   _QWORD *v23; // rcx
   __int64 *v24; // rax
   __int64 v25; // r8
-  _QWORD *v26; // rax
+  RTL_SRWLOCK **v26; // rax
   HSTRING *v27; // rbx
   HRESULT v28; // eax
   unsigned __int32 v29; // ebx
@@ -55,7 +55,7 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
   __int64 v31; // rdx
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v32; // [rsp+30h] [rbp-38h] BYREF
   HSTRING *v33; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v34; // [rsp+40h] [rbp-28h] BYREF
+  RTL_SRWLOCK *v34; // [rsp+40h] [rbp-28h] BYREF
   RTL_SRWLOCK *v35; // [rsp+48h] [rbp-20h] BYREF
   __int64 v36; // [rsp+50h] [rbp-18h] BYREF
   _QWORD v37[2]; // [rsp+58h] [rbp-10h] BYREF
@@ -64,15 +64,15 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
   HSTRING *v42; // [rsp+C8h] [rbp+60h] BYREF
 
   v2 = a2;
-  v3 = (CShellExperienceDispatcher *)this;
+  v3 = this;
   v4 = 0LL;
   v32 = 0LL;
   v5 = this + 38;
   AcquireSRWLockShared(this + 38);
   v35 = v5;
-  v34 = (__int64)v3 + 240;
+  v34 = v3 + 30;
   std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-    (__int64)v3 + 240,
+    (__int64)&v3[30],
     &string);
   v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
          v6,
@@ -83,7 +83,7 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
     v8,
     v2);
   v9 = (HSTRING **)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-                     (__int64)v3 + 240,
+                     (__int64)&v3[30],
                      &string);
   v10 = v33;
   if ( v33 == *v9 )
@@ -135,9 +135,9 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
                           v37);
       if ( v42 != *v21 )
       {
-        v22 = v34;
+        v22 = (__int64)v34;
         std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          v34,
+          (__int64)v34,
           v37);
         v24 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
                 v23,
@@ -147,9 +147,9 @@ __int64 __fastcall CShellExperienceDispatcher::_OnNavigateToView(
           *v24,
           v25,
           &v42);
-        v26 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-                v22,
-                v37);
+        v26 = (RTL_SRWLOCK **)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+                                v22,
+                                v37);
         if ( v34 == *v26 )
         {
           v27 = v42;
@@ -179,7 +179,7 @@ LABEL_26:
         }
       }
       WindowsDeleteString(string);
-      v3 = (CShellExperienceDispatcher *)this;
+      v3 = this;
       v2 = a2;
     }
   }
@@ -189,7 +189,7 @@ LABEL_26:
   }
   if ( !v11 )
   {
-    v30 = CShellExperienceDispatcher::_OnViewCreated(v3, v2);
+    v30 = CShellExperienceDispatcher::_OnViewCreated((CShellExperienceDispatcher *)v3, v2);
     if ( v30 < 0 )
     {
       v31 = 803LL;
@@ -212,7 +212,7 @@ LABEL_25:
       v31 = 808LL;
       goto LABEL_25;
     }
-    CShellExperienceDispatcher::_FlushQueuedEvents((RTL_SRWLOCK *)v3, v4);
+    CShellExperienceDispatcher::_FlushQueuedEvents(v3, v4);
   }
   if ( v4 )
   {

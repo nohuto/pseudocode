@@ -65,7 +65,7 @@ __int64 __fastcall CUploadQueueManager::EnqueueLayoutEvent(
         EmptyJsonArray = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                            (LPVOID *)v15,
                            (__int64)a2,
-                           0xFFFFFFFFFFFFFFFFuLL);
+                           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         if ( EmptyJsonArray >= 0 )
         {
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v16 + 3);
@@ -107,7 +107,7 @@ __int64 __fastcall CUploadQueueManager::EnqueueLayoutEvent(
       goto LABEL_23;
     }
     if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinalIgnoreCase(
-           *((_QWORD *)a1[11].Ptr + i),
+           *((_EVENT_DATA_DESCRIPTOR **)a1[11].Ptr + i),
            a2,
            -1) == 2 )
     {

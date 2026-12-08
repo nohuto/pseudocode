@@ -29,7 +29,7 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2, __i
   unsigned __int64 *v11; // rbx
   AutoBoost *v12; // rax
   AutoBoost *v13; // rbp
-  _QWORD *v14; // rax
+  PSLIST_ENTRY *v14; // rax
   __int64 v15; // r15
   __int64 v16; // r13
   __int64 v17; // rax
@@ -49,7 +49,7 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2, __i
   volatile unsigned __int8 *v31; // rdx
   AutoBoost *v32; // rbp
   __int64 v33; // rdx
-  _QWORD *v34; // rax
+  PSLIST_ENTRY *v34; // rax
   char v35; // bp
   signed __int64 v36; // rax
   signed __int64 v37; // r8
@@ -125,8 +125,8 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2, __i
     if ( *(_QWORD *)v33 != v33
       || (v35 = 0, *(_DWORD *)(*(_QWORD *)(v7 + 248) + 4 * v15) >= (unsigned int)CcMaxNumberCompleteAsyncReadExWorkItems) )
     {
-      v34 = *(_QWORD **)(v33 + 8);
-      if ( *v34 != v33 )
+      v34 = *(PSLIST_ENTRY **)(v33 + 8);
+      if ( *v34 != (PSLIST_ENTRY)v33 )
       {
         goto LABEL_12;
       }
@@ -145,7 +145,7 @@ void __fastcall CcPostWorkQueueAsyncRead(PSLIST_ENTRY ListEntry, __int64 a2, __i
     }
     if ( (v36 & 2) != 0 || (v44 = *v11, v44 != _InterlockedCompareExchange64((volatile signed __int64 *)v11, v37, v36)) )
     {
-      ExfReleasePushLock(v11);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v11);
     }
     KeAbPostRelease((ULONG_PTR)v11);
     if ( v35 )
@@ -203,7 +203,7 @@ LABEL_15:
     }
     if ( (v27 & 2) != 0 || (v29 = *v11, v29 != _InterlockedCompareExchange64((volatile signed __int64 *)v11, v28, v27)) )
     {
-      ExfReleasePushLock(v11);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v11);
     }
     KeAbPostRelease((ULONG_PTR)v11);
     *v23 = 0LL;
@@ -233,8 +233,8 @@ LABEL_49:
       *((_BYTE *)v13 + 10) = 1;
     }
   }
-  v14 = *(_QWORD **)(a2 + 8);
-  if ( *v14 != a2 )
+  v14 = *(PSLIST_ENTRY **)(a2 + 8);
+  if ( *v14 != (PSLIST_ENTRY)a2 )
   {
 LABEL_12:
     __fastfail(3u);
@@ -262,7 +262,7 @@ LABEL_12:
   }
   if ( (v39 & 2) != 0 || (v41 = *v11, v41 != _InterlockedCompareExchange64((volatile signed __int64 *)v11, v40, v39)) )
   {
-    ExfReleasePushLock(v11);
+    ExfReleasePushLock((struct _LIST_ENTRY *)v11);
   }
   KeAbPostRelease((ULONG_PTR)v11);
   if ( !v38 )

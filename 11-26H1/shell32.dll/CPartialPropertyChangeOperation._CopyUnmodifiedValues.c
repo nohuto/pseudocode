@@ -91,6 +91,6 @@ LABEL_11:
   *a3 = (struct IMultipleValues *)v16;
   v16 = 0LL;
 LABEL_16:
-  SafeRelease<IUpdatableItemSet>((__int64 *)&v16);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&v16);
   return (unsigned int)v8;
 }

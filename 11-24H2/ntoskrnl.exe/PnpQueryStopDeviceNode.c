@@ -19,7 +19,7 @@ __int64 __fastcall PnpQueryStopDeviceNode(__int64 a1, char a2)
   Reconfiguration = -1073741823;
   if ( *(_DWORD *)(a1 + 300) == 778 && ((a2 & 1) == 0 || !PiRebalanceOptOut(a1)) )
   {
-    if ( PnpFindMountableDevice(*(_QWORD *)(a1 + 32)) )
+    if ( PnpFindMountableDevice(*(PDEVICE_OBJECT *)(a1 + 32)) )
     {
       PnpLockMountableDevice(*(_QWORD **)(a1 + 32));
       PipSetDevNodeFlags(a1, 0x1000000u);

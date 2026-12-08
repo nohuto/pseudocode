@@ -33,11 +33,11 @@ __int64 __fastcall AtmosCheck::RegisterAppDeploymentNotifications_Old(AtmosCheck
   __int64 v13; // rcx
   __int64 *v14; // rax
   volatile int *v15; // rdx
-  __int64 v16; // rdi
+  AtmosCheck *v16; // rdi
   __int64 v17; // rcx
   __int64 *v18; // rax
   volatile int *v19; // rdx
-  __int64 v20; // rsi
+  AtmosCheck *v20; // rsi
   __int64 v21; // rcx
   AtmosCheck *v23; // [rsp+20h] [rbp-39h] BYREF
   AtmosCheck *v24; // [rsp+28h] [rbp-31h] BYREF
@@ -88,7 +88,7 @@ __int64 __fastcall AtmosCheck::RegisterAppDeploymentNotifications_Old(AtmosCheck
       v14 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::Foundation::ITypedEventHandler_impl_Windows::Foundation::Internal::AggregateType_Windows::ApplicationModel::PackageCatalog___Windows::ApplicationModel::IPackageCatalog____Windows::Foundation::Internal::AggregateType_Windows::ApplicationModel::PackageUninstallingEventArgs___Windows::ApplicationModel::IPackageUninstallingEventArgs_____::___Windows::ApplicationModel::IPackageCatalog___Windows::ApplicationModel::IPackageUninstallingEventArgs____::DelegateInvokeHelper_Windows::Foundation::ITypedEventHandler_Windows::ApplicationModel::PackageCatalog___Windows::ApplicationModel::PackageUninstallingEventArgs_____lambda_bc3032ee7abc4c4e315774e366e0852a___1_Windows::ApplicationModel::IPackageCatalog___Windows::ApplicationModel::IPackageUninstallingEventArgs_____lambda_bc3032ee7abc4c4e315774e366e0852a___(
               (__int64 *)&v23,
               &v24);
-      v16 = *v14;
+      v16 = (AtmosCheck *)*v14;
       v25 = (AtmosCheck *)*v14;
       *v14 = 0LL;
       v17 = (__int64)v23;
@@ -105,7 +105,7 @@ __int64 __fastcall AtmosCheck::RegisterAppDeploymentNotifications_Old(AtmosCheck
       v18 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::Foundation::ITypedEventHandler_impl_Windows::Foundation::Internal::AggregateType_Windows::ApplicationModel::PackageCatalog___Windows::ApplicationModel::IPackageCatalog____Windows::Foundation::Internal::AggregateType_Windows::ApplicationModel::PackageUpdatingEventArgs___Windows::ApplicationModel::IPackageUpdatingEventArgs_____::___Windows::ApplicationModel::IPackageCatalog___Windows::ApplicationModel::IPackageUpdatingEventArgs____::DelegateInvokeHelper_Windows::Foundation::ITypedEventHandler_Windows::ApplicationModel::PackageCatalog___Windows::ApplicationModel::PackageUpdatingEventArgs_____lambda_a1e2af064512ab595b6fc969e4a2f551___1_Windows::ApplicationModel::IPackageCatalog___Windows::ApplicationModel::IPackageUpdatingEventArgs_____lambda_a1e2af064512ab595b6fc969e4a2f551___(
               &v28,
               &v23);
-      v20 = *v18;
+      v20 = (AtmosCheck *)*v18;
       v24 = (AtmosCheck *)*v18;
       *v18 = 0LL;
       v21 = v28;
@@ -120,10 +120,13 @@ __int64 __fastcall AtmosCheck::RegisterAppDeploymentNotifications_Old(AtmosCheck
       v5 = (*(__int64 (__fastcall **)(_QWORD, __int64, char *))(*(_QWORD *)*v9 + 64LL))(*v9, v12, (char *)this + 144);
       if ( v5 >= 0 )
       {
-        v5 = (*(__int64 (__fastcall **)(_QWORD, __int64, char *))(*(_QWORD *)*v9 + 96LL))(*v9, v16, (char *)this + 152);
+        v5 = (*(__int64 (__fastcall **)(_QWORD, AtmosCheck *, char *))(*(_QWORD *)*v9 + 96LL))(
+               *v9,
+               v16,
+               (char *)this + 152);
         if ( v5 >= 0 )
         {
-          v5 = (*(__int64 (__fastcall **)(_QWORD, __int64, char *))(*(_QWORD *)*v9 + 80LL))(
+          v5 = (*(__int64 (__fastcall **)(_QWORD, AtmosCheck *, char *))(*(_QWORD *)*v9 + 80LL))(
                  *v9,
                  v20,
                  (char *)this + 160);

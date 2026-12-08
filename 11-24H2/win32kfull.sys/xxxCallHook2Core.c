@@ -80,7 +80,7 @@ __int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned
   __int64 v46; // rdx
   __int64 HmodIndex; // rbx
   __int64 v48; // r12
-  __int64 v49; // rdi
+  unsigned int *v49; // rdi
   __int64 v50; // rbx
   __int64 *v51; // rax
   __int64 v52; // rcx
@@ -91,7 +91,7 @@ __int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned
   __int64 v57; // rdx
   __int64 v58; // rbx
   int v60; // edi
-  __int64 v61; // rsi
+  unsigned int *v61; // rsi
   char v62; // r13
   __int64 *v63; // rax
   __int64 v64; // rcx
@@ -111,7 +111,7 @@ __int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned
   char v78; // [rsp+60h] [rbp-2D8h]
   int v79; // [rsp+64h] [rbp-2D4h]
   __int64 v80; // [rsp+70h] [rbp-2C8h] BYREF
-  __int64 v81; // [rsp+78h] [rbp-2C0h]
+  unsigned int *v81; // [rsp+78h] [rbp-2C0h]
   __int64 v82[2]; // [rsp+80h] [rbp-2B8h] BYREF
   __int64 v83; // [rsp+90h] [rbp-2A8h]
   ULONG_PTR v84[6]; // [rsp+98h] [rbp-2A0h] BYREF
@@ -133,7 +133,7 @@ __int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned
   __int64 *v100; // [rsp+178h] [rbp-1C0h]
   __int64 v101; // [rsp+1A0h] [rbp-198h] BYREF
   int v102; // [rsp+1A8h] [rbp-190h]
-  __int64 v103; // [rsp+1B0h] [rbp-188h]
+  unsigned int *v103; // [rsp+1B0h] [rbp-188h]
   int v104; // [rsp+1B8h] [rbp-180h]
   char v105; // [rsp+1BCh] [rbp-17Ch]
   __int64 v106; // [rsp+1C0h] [rbp-178h]
@@ -150,7 +150,7 @@ __int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned
   _BYTE v117[56]; // [rsp+278h] [rbp-C0h] BYREF
   _BYTE v118[56]; // [rsp+2B0h] [rbp-88h] BYREF
 
-  v81 = (__int64)a4;
+  v81 = a4;
   v82[0] = a3;
   v7 = a2;
   v79 = a2;
@@ -219,7 +219,7 @@ __int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned
           (__int64)ReturnLength,
           (__int64)v74,
           v82[0],
-          v81);
+          (__int64)v81);
         Valid = PhkNextValid(Valid);
         InputHookDecision = 0;
         goto LABEL_174;
@@ -330,7 +330,7 @@ LABEL_51:
         LODWORD(v74) = v7;
         LODWORD(ReturnLength) = v10;
         LOBYTE(v22) = v16;
-        EtwTraceUIPIHookError(Valid, v22, v23, (__int64)v11, (__int64)ReturnLength, (__int64)v74, v82[0], v81);
+        EtwTraceUIPIHookError(Valid, v22, v23, (__int64)v11, (__int64)ReturnLength, (__int64)v74, v82[0], (__int64)v81);
       }
       v17 = 1;
     }
@@ -447,8 +447,8 @@ LABEL_98:
       v48 = v82[0];
       v112[2] = v82[0];
       v49 = v81;
-      v112[1] = v81;
-      if ( (unsigned int)xxxCallHook(0, *(int *)(Valid + 48), (__int64)v112, 9) )
+      v112[1] = (__int64)v81;
+      if ( (unsigned int)xxxCallHook(0LL, *(int *)(Valid + 48), (__int64)v112, 9) )
       {
         goto LABEL_168;
       }
@@ -476,7 +476,7 @@ LABEL_98:
     v91[0] = (char *)v11 + 736;
     v91[1] = Valid;
     HMAssignmentLock((__int64)v91, 1LL);
-    v80 = xxxHkCallHook(Valid, v79, v48, v49, v35);
+    v80 = xxxHkCallHook(Valid, v79, v48, (__int64)v49, v35);
     v92[0] = (char *)v11 + 736;
     v92[1] = v50;
     HMAssignmentLock((__int64)v92, 1LL);
@@ -529,9 +529,9 @@ LABEL_174:
   {
     goto LABEL_169;
   }
-  v61 = *((_QWORD *)v11 + 92);
+  v61 = (unsigned int *)*((_QWORD *)v11 + 92);
   v81 = v61;
-  Win32HMOptionalThreadLock<tagWND>::Win32HMOptionalThreadLock<tagWND>(v94, (__int64)v11, v61);
+  Win32HMOptionalThreadLock<tagWND>::Win32HMOptionalThreadLock<tagWND>(v94, (__int64)v11, (__int64)v61);
   v93[0] = (char *)v11 + 736;
   v93[1] = Valid;
   HMAssignmentLock((__int64)v93, 0LL);
@@ -597,7 +597,7 @@ LABEL_141:
       else
       {
         HOOKMSGSTRUCT::CaptureFromDetachedStateLegacy((__int64)&v101, (__int64)v11 + 1584, (__int64)v11 + 1596);
-        v103 = *((_QWORD *)v11 + 201);
+        v103 = (unsigned int *)*((_QWORD *)v11 + 201);
       }
     }
     if ( (_InterlockedCompareExchange((volatile signed __int32 *)v11 + 134, 0, 0) & 0x20000) != 0
@@ -612,7 +612,16 @@ LABEL_141:
       {
         v104 |= 1u;
       }
-      if ( !xxxInterSendMsgEx(0LL, 0x314u, 1, *(struct tagTHREADINFO **)(Valid + 16), (__int64)v95, 1, 0) )
+      if ( !xxxInterSendMsgEx(
+              0LL,
+              0x314u,
+              v82[0],
+              (void **)&v101,
+              1,
+              *(_SLIST_HEADER **)(Valid + 16),
+              (__int64)v95,
+              1,
+              0) )
       {
         v80 = 0LL;
         if ( (*(_DWORD *)(Valid + 64) & 0x80u) == 0 )
@@ -655,10 +664,10 @@ LABEL_141:
   }
   else
   {
-    v80 = xxxInterSendMsgEx(0LL, 0x314u, 1, *(struct tagTHREADINFO **)(Valid + 16), 0LL, 1, 0);
+    v80 = xxxInterSendMsgEx(0LL, 0x314u, v82[0], (void **)&v101, 1, *(_SLIST_HEADER **)(Valid + 16), 0LL, 1, 0);
   }
   v82[0] = (__int64)v11 + 736;
-  v82[1] = v61;
+  v82[1] = (__int64)v61;
   HMAssignmentLock((__int64)v82, 1LL);
   if ( *((_QWORD *)v11 + 66) )
   {

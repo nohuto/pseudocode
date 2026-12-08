@@ -316,7 +316,7 @@ LABEL_62:
     punk = 0LL;
     v55 = 32;
     v31 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*((_QWORD *)this + 6) + 32LL);
-    v32 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+    v32 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
     v33 = (RTL_SRWLOCK *)((char *)this + 48);
     if ( v31 == CWRLObjectWithGITSite::GetSite )
     {

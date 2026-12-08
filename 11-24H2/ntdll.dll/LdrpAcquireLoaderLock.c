@@ -30,9 +30,7 @@ NTSTATUS LdrpAcquireLoaderLock()
   NTSTATUS result; // eax
   NTSTATUS v5; // edi
   _DWORD *v6; // rdx
-  int v7; // r9d
-  char *v8; // rcx
-  int v9; // r9d
+  char *v7; // rcx
 
   v0 = (_BYTE *)(&SharedUserData + 900);
   SharedData = NtCurrentPeb()->SharedData;
@@ -47,11 +45,10 @@ NTSTATUS LdrpAcquireLoaderLock()
   v3 = (_BYTE *)(&SharedUserData + 901);
   if ( *v2 && (NtCurrentPeb()->TracingFlags & 4) != 0 )
   {
-    v8 = RtlGetCurrentServiceSessionId() ? (char *)NtCurrentPeb()->SharedData + 555 : (_BYTE *)(&SharedUserData + 901);
-    if ( (*v8 & 0x20) != 0 )
+    v7 = RtlGetCurrentServiceSessionId() ? (char *)NtCurrentPeb()->SharedData + 555 : (_BYTE *)(&SharedUserData + 901);
+    if ( (*v7 & 0x20) != 0 )
     {
-      LOBYTE(v7) = -1;
-      LdrpLogEtwEvent(5248, -1, 255, v7, 0LL, 0LL);
+      LdrpLogEtwEvent(5248, -1LL, 255, 255, 0LL, 0LL);
     }
   }
   result = RtlEnterCriticalSection(&LdrpLoaderLock);
@@ -71,8 +68,7 @@ NTSTATUS LdrpAcquireLoaderLock()
       }
       if ( (*v3 & 0x20) != 0 )
       {
-        LOBYTE(v9) = -1;
-        LdrpLogEtwEvent(5249, -1, 255, v9, 0LL, 0LL);
+        LdrpLogEtwEvent(5249, -1LL, 255, 255, 0LL, 0LL);
       }
     }
     return v5;

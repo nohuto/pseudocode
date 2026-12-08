@@ -10,44 +10,44 @@
  *     PsGetBaseTrapFrame
  */
 
-__int64 PsPicoWalkUserStack()
+__int64 PsPicoWalkUserStack(__int64 a1, __int64 a2)
 {
   _OWORD *BaseTrapFrame; // rcx
   __int64 result; // rax
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v3; // r9
-  _OWORD *v4; // rax
-  __int128 v5; // xmm1
-  _BYTE v6[400]; // [rsp+20h] [rbp-1A8h] BYREF
+  __int64 v5; // r9
+  _OWORD *v6; // rax
+  __int128 v7; // xmm1
+  _BYTE v8[400]; // [rsp+20h] [rbp-1A8h] BYREF
 
-  memset_0(v6, 0, sizeof(v6));
-  BaseTrapFrame = (_OWORD *)PsGetBaseTrapFrame((__int64)KeGetCurrentThread(), 0LL);
+  memset_0(v8, 0, sizeof(v8));
+  BaseTrapFrame = (_OWORD *)PsGetBaseTrapFrame(KeGetCurrentThread(), 0LL);
   result = 0LL;
   if ( (_QWORD)xmmword_140F06730 )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v3 = 3LL;
-    v4 = v6;
+    v5 = 3LL;
+    v6 = v8;
     do
     {
-      *v4 = *BaseTrapFrame;
-      v4[1] = BaseTrapFrame[1];
-      v4[2] = BaseTrapFrame[2];
-      v4[3] = BaseTrapFrame[3];
-      v4[4] = BaseTrapFrame[4];
-      v4[5] = BaseTrapFrame[5];
-      v4[6] = BaseTrapFrame[6];
-      v4 += 8;
-      v5 = BaseTrapFrame[7];
+      *v6 = *BaseTrapFrame;
+      v6[1] = BaseTrapFrame[1];
+      v6[2] = BaseTrapFrame[2];
+      v6[3] = BaseTrapFrame[3];
+      v6[4] = BaseTrapFrame[4];
+      v6[5] = BaseTrapFrame[5];
+      v6[6] = BaseTrapFrame[6];
+      v6 += 8;
+      v7 = BaseTrapFrame[7];
       BaseTrapFrame += 8;
-      *(v4 - 1) = v5;
-      --v3;
+      *(v6 - 1) = v7;
+      --v5;
     }
-    while ( v3 );
-    *v4 = *BaseTrapFrame;
+    while ( v5 );
+    *v6 = *BaseTrapFrame;
     KeLeaveGuardedRegion();
-    return guard_dispatch_icall_no_overrides(v6);
+    return guard_dispatch_icall_no_overrides(v8);
   }
   return result;
 }

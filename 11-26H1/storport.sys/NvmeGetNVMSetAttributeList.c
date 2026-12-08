@@ -21,7 +21,7 @@ __int64 __fastcall NvmeGetNVMSetAttributeList(_SLIST_HEADER *a1)
   __int64 v7; // rcx
   __int64 v8; // rax
   unsigned __int8 *v9; // r14
-  char *Region; // rax
+  unsigned __int64 Region; // rax
   __int64 v11; // r8
   _OWORD v12[2]; // [rsp+30h] [rbp-28h] BYREF
 
@@ -60,16 +60,16 @@ __int64 __fastcall NvmeGetNVMSetAttributeList(_SLIST_HEADER *a1)
     DmaBuffer = NvmeControllerProcessCommandSync((volatile signed __int32 *)a1, ExtendedCommand, 1);
     if ( DmaBuffer >= 0 )
     {
-      Region = (char *)a1[66].Region;
+      Region = a1[66].Region;
       if ( Region
-        || (Region = (char *)RaidAllocatePool(
-                               POOL_FLAG_NON_PAGED,
-                               (*(unsigned __int16 *)(Alignment + 338) + 1LL) << 7,
-                               0x52436152u,
-                               *(void **)(a1[8].Alignment + 8)),
-            (a1[66].Region = (unsigned __int64)Region) != 0) )
+        || (Region = (unsigned __int64)RaidAllocatePool(
+                                         POOL_FLAG_NON_PAGED,
+                                         (*(unsigned __int16 *)(Alignment + 338) + 1LL) << 7,
+                                         0x52436152u,
+                                         *(void **)(a1[8].Alignment + 8)),
+            (a1[66].Region = Region) != 0) )
       {
-        memmove(Region + 128, v9 + 128, (unsigned __int64)*v9 << 7);
+        memmove((void *)(Region + 128), v9 + 128, (unsigned __int64)*v9 << 7);
       }
       else
       {
@@ -77,7 +77,7 @@ __int64 __fastcall NvmeGetNVMSetAttributeList(_SLIST_HEADER *a1)
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand(a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(a1, ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)a1, 0x1000u, v11, *(__int64 *)&v12[0], *((__int64 *)&v12[0] + 1));
   return (unsigned int)DmaBuffer;
 }

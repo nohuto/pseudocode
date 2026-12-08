@@ -13,8 +13,8 @@
 void __fastcall CcAddExternalCacheInternal(__int64 a1, __int64 a2)
 {
   unsigned __int64 v4; // rdi
-  _QWORD *v5; // rbx
-  _QWORD *v6; // rax
+  __int64 *v5; // rbx
+  __int64 **v6; // rax
   unsigned int v7; // eax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -23,13 +23,13 @@ void __fastcall CcAddExternalCacheInternal(__int64 a1, __int64 a2)
   bool v12; // zf
 
   v4 = KeAcquireSpinLockRaiseToDpc(&CcExternalCacheListLock);
-  v5 = (_QWORD *)(a1 + 32);
-  v6 = *(_QWORD **)(a2 + 8);
-  if ( *v6 != a2 )
+  v5 = (__int64 *)(a1 + 32);
+  v6 = *(__int64 ***)(a2 + 8);
+  if ( *v6 != (__int64 *)a2 )
   {
     __fastfail(3u);
   }
-  v5[1] = v6;
+  v5[1] = (__int64)v6;
   *v5 = a2;
   *v6 = v5;
   v7 = CcNumberOfExternalCaches;

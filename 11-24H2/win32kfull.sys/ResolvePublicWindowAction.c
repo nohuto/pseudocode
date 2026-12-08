@@ -15,7 +15,7 @@ char __fastcall ResolvePublicWindowAction(
         __int64 kinds,
         enum AdvancedWindowPos::ApplyWindowActionError *a3)
 {
-  struct AdvancedWindowPos::CWindowAction *v4; // rdi
+  __int64 v4; // rdi
   WINDOW_ACTION_MODIFIERS modifiers; // r8d
   struct _WINDOW_ACTION *v6; // rsi
   char v7; // r15
@@ -57,7 +57,7 @@ char __fastcall ResolvePublicWindowAction(
   int v44; // eax
   __int64 v45; // [rsp+40h] [rbp-58h]
 
-  v4 = (struct AdvancedWindowPos::CWindowAction *)kinds;
+  v4 = kinds;
   modifiers = a1->modifiers;
   v6 = a1;
   if ( (modifiers & 0xE0) != 0 )
@@ -114,7 +114,7 @@ char __fastcall ResolvePublicWindowAction(
       v12 = 0;
     }
     *(_DWORD *)v4 |= 0x20u;
-    *((_DWORD *)v4 + 10) = v12;
+    *(_DWORD *)(v4 + 40) = v12;
     LODWORD(a1) = v6->kinds;
     if ( (v6->kinds & 6) != 0 )
     {
@@ -135,18 +135,18 @@ char __fastcall ResolvePublicWindowAction(
     *(_DWORD *)v4 |= 0x10u;
     if ( (v6->modifiers & 8) != 0 )
     {
-      *((_DWORD *)v4 + 1) |= 4u;
+      *(_DWORD *)(v4 + 4) |= 4u;
     }
   }
   if ( (v6->kinds & 4) != 0 )
   {
     *(_DWORD *)v4 |= 4u;
-    *(SIZE *)((char *)v4 + 20) = v6->size;
+    *(SIZE *)(v4 + 20) = v6->size;
   }
   if ( (v6->kinds & 2) != 0 )
   {
     *(_DWORD *)v4 |= 2u;
-    *(POINT *)((char *)v4 + 12) = v6->position;
+    *(POINT *)(v4 + 12) = v6->position;
   }
   if ( (v6->modifiers & 1) != 0 )
   {
@@ -155,7 +155,7 @@ char __fastcall ResolvePublicWindowAction(
       *(_DWORD *)a3 = 17;
       return 0;
     }
-    *((_DWORD *)v4 + 1) |= 1u;
+    *(_DWORD *)(v4 + 4) |= 1u;
   }
   v13 = &WPP_RECORDER_INITIALIZED;
   if ( (v6->kinds & 8) != 0 )
@@ -197,17 +197,17 @@ char __fastcall ResolvePublicWindowAction(
     }
     v20 = *p_insertAfter;
     *(_DWORD *)v4 |= 8u;
-    *((_QWORD *)v4 + 4) = v20;
+    *(_QWORD *)(v4 + 32) = v20;
     if ( (v6->modifiers & 0x10) != 0 )
     {
-      *((_DWORD *)v4 + 1) |= 8u;
+      *(_DWORD *)(v4 + 4) |= 8u;
     }
   }
   if ( (v6->kinds & 1) != 0 )
   {
     visible = v6->visible;
     *(_DWORD *)v4 |= 1u;
-    *((_BYTE *)v4 + 8) = visible;
+    *(_BYTE *)(v4 + 8) = visible;
   }
   v22 = v6->kinds;
   if ( (v6->kinds & 0x40) != 0 )
@@ -224,7 +224,7 @@ char __fastcall ResolvePublicWindowAction(
     }
     normalRect = v6->normalRect;
     *(_DWORD *)v4 |= 0x40u;
-    *(RECT *)((char *)v4 + 44) = normalRect;
+    *(RECT *)(v4 + 44) = normalRect;
   }
   v24 = v6->modifiers;
   v25 = 256;
@@ -277,9 +277,9 @@ char __fastcall ResolvePublicWindowAction(
   }
   else
   {
-    *((_DWORD *)v4 + 1) |= 0x200u;
+    *(_DWORD *)(v4 + 4) |= 0x200u;
   }
-  *(POINT *)((char *)v4 + 100) = pointOnMonitor;
+  *(POINT *)(v4 + 100) = pointOnMonitor;
 LABEL_80:
   if ( (v6->modifiers & 0x100) != 0 )
   {
@@ -320,8 +320,8 @@ LABEL_80:
       return 0;
     }
     v36 = *v29;
-    *((_DWORD *)v4 + 1) |= 0x80u;
-    *(_OWORD *)((char *)v4 + 60) = v36;
+    *(_DWORD *)(v4 + 4) |= 0x80u;
+    *(_OWORD *)(v4 + 60) = v36;
   }
   if ( (v27 & v6->modifiers) != 0 )
   {
@@ -353,8 +353,8 @@ LABEL_80:
       *(_DWORD *)a3 = 27;
       return 0;
     }
-    *((_DWORD *)v4 + 1) |= v25;
-    *((_DWORD *)v4 + 24) = dpi;
+    *(_DWORD *)(v4 + 4) |= v25;
+    *(_DWORD *)(v4 + 96) = dpi;
   }
   if ( (v25 & v6->kinds) != 0 )
   {
@@ -401,7 +401,7 @@ LABEL_111:
         v42 = 32 - ((v40 & 0x20) != 0);
         goto LABEL_111;
       }
-      *((_DWORD *)v4 + 1) |= 0x20u;
+      *(_DWORD *)(v4 + 4) |= 0x20u;
     }
     else
     {
@@ -413,11 +413,11 @@ LABEL_111:
           *(_DWORD *)a3 = 33;
           return 0;
         }
-        *((_DWORD *)v4 + 1) |= 0x40u;
+        *(_DWORD *)(v4 + 4) |= 0x40u;
       }
       else if ( v44 )
       {
-        *((_DWORD *)v4 + 1) |= 0x10u;
+        *(_DWORD *)(v4 + 4) |= 0x10u;
       }
     }
   }

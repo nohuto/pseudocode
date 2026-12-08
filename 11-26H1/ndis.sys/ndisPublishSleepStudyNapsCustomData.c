@@ -10,7 +10,7 @@
  */
 
 unsigned int *__fastcall ndisPublishSleepStudyNapsCustomData(
-        __int64 a1,
+        struct _NDIS_MINIPORT_BLOCK *a1,
         __int64 a2,
         __int64 a3,
         __int64 a4,
@@ -18,7 +18,7 @@ unsigned int *__fastcall ndisPublishSleepStudyNapsCustomData(
         __int64 a6,
         char *a7)
 {
-  unsigned __int16 v7; // ax
+  unsigned __int16 IfIndex; // ax
   ULONGLONG v8; // r12
   __int64 v9; // r11
   unsigned int *result; // rax
@@ -35,13 +35,13 @@ unsigned int *__fastcall ndisPublishSleepStudyNapsCustomData(
   struct _GUID v24; // [rsp+90h] [rbp-31h] BYREF
   struct _GUID v25; // [rsp+A0h] [rbp-21h] BYREF
 
-  v7 = *(_WORD *)(a1 + 4056);
+  IfIndex = a1->IfIndex;
   v8 = 0LL;
   v9 = a3;
   v24 = GUID_CS_BLOCKER_GEN;
-  v24.Data3 = v7;
+  v24.Data3 = IfIndex;
   v25 = GUID_CS_BLOCKER_GEN;
-  v25.Data3 = v7;
+  v25.Data3 = IfIndex;
   result = (unsigned int *)(a6 + 4);
   v13 = 1;
   v14 = 1;
@@ -70,9 +70,9 @@ unsigned int *__fastcall ndisPublishSleepStudyNapsCustomData(
             if ( (Microsoft_Windows_SleepStudyEnableBits & 1) != 0 )
             {
               McTemplateK0ujqzr2jxxx_EtwWriteTransfer(
-                a1,
+                (__int64)a1,
                 a2,
-                (const GUID *)(a1 + 4008),
+                &a1->InterfaceGuid,
                 a2,
                 v9,
                 *(_DWORD *)(a4 + 8),
@@ -94,7 +94,7 @@ unsigned int *__fastcall ndisPublishSleepStudyNapsCustomData(
             McTemplateK0ujqzr2jxxx_EtwWriteTransfer(
               v18,
               v19,
-              (const GUID *)(a1 + 4008),
+              &a1->InterfaceGuid,
               a2,
               (__int64)&v25,
               SDWORD2(v23),

@@ -101,7 +101,7 @@ void __fastcall KeSetSchedulingGroupWeights(unsigned int a1, __int64 a2, __int64
       {
         KiGroupSchedulingMinimumRate = 0;
       }
-      KiAssignSchedulingGroupWeights(1, 0, *(_QWORD *)(*(_QWORD *)(a2 + 8 * v6) + 104LL));
+      KiAssignSchedulingGroupWeights(1, 0, *(struct _KSCHEDULING_GROUP **)(*(_QWORD *)(a2 + 8 * v6) + 104LL));
     }
 LABEL_35:
     v27 = *(_QWORD **)(a2 + 8 * v6);
@@ -192,7 +192,7 @@ LABEL_19:
   {
     for ( j = 0LL; (unsigned int)j < a1; j = (unsigned int)(j + 1) )
     {
-      EtwTraceSchedulingGroup(*(__int64 **)(a2 + 8 * j), 1380);
+      EtwTraceSchedulingGroup(*(struct _KSCHEDULING_GROUP **)(a2 + 8 * j), 1380);
     }
   }
 }

@@ -30,7 +30,7 @@ void __fastcall CDeviceOrientationNotificationsHandler::RemoveNotificationClient
   p_LockCount = &this[2].LockCount;
   wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
     &v12,
-    (__int64)a2);
+    (_RTL_CRITICAL_SECTION *)a2);
   v10 = 0LL;
   v11 = &v10;
   v6 = *(LONG **)&this[2].LockCount;

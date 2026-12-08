@@ -16,7 +16,7 @@ void __fastcall PciFilterRequirementsListInterrupts(unsigned int a1, __int64 a2)
   unsigned int v7; // r10d
   unsigned int j; // r9d
   __int64 v9; // rdx
-  __int64 v10; // rcx
+  _IO_RESOURCE_DESCRIPTOR *v10; // rcx
   unsigned int v11; // eax
 
   v2 = 0;
@@ -28,8 +28,8 @@ void __fastcall PciFilterRequirementsListInterrupts(unsigned int a1, __int64 a2)
     for ( j = a1; v7 < (unsigned int)v6; ++v7 )
     {
       v9 = 32LL * v7;
-      v10 = v3 + v9 + 8;
-      if ( *(_BYTE *)(v10 + 1) == 2 && (!a1 || (*(_BYTE *)v10 & 8) == 0) )
+      v10 = (_IO_RESOURCE_DESCRIPTOR *)(v3 + v9 + 8);
+      if ( v10->Type == 2 && (!a1 || (v10->Option & 8) == 0) )
       {
         if ( j )
         {
@@ -58,7 +58,7 @@ void __fastcall PciFilterRequirementsListInterrupts(unsigned int a1, __int64 a2)
         }
         else
         {
-          NullResourceRequirement((_WORD *)v10);
+          NullResourceRequirement(v10);
         }
       }
       v6 = *(unsigned int *)(v3 + 4);

@@ -21,7 +21,7 @@ NTSTATUS __fastcall IopProbeAndLockPages_0(
   {
     if ( (MmTrackLockedPages & 1) != 0 )
     {
-      MmUpdateMdlTracker((unsigned __int64)a1, *(&a4->Blink[7].Flink + a5), a4);
+      MmUpdateMdlTracker(a1, *(&a4->Blink[7].Flink + a5), a4);
     }
     return 0;
   }

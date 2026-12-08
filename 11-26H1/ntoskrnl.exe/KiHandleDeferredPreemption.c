@@ -40,7 +40,7 @@ __int64 __fastcall KiHandleDeferredPreemption(struct _KLOCK_ENTRY *a1, struct _K
   __int64 v11; // r10
   unsigned int v12; // edx
   unsigned __int8 *v13; // rax
-  __int64 NextThread; // r14
+  _KTHREAD *NextThread; // r14
   unsigned __int64 v15; // rdx
   struct _LIST_ENTRY *v16; // rax
   struct LegacyAutoBoost::_KI_AB_TREE_LOCK_HANDLE *p_Blink; // r8
@@ -77,13 +77,13 @@ __int64 __fastcall KiHandleDeferredPreemption(struct _KLOCK_ENTRY *a1, struct _K
   _interlockedbittestandreset((volatile signed __int32 *)&a1[1].TreeNode.16, 0xAu);
   KiAbProcessPreContextSwitch(a1, a2);
   Flink_low = 1;
-  KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, &v31);
+  KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, &v31);
   if ( !CurrentPrcb->NextThread )
   {
     v32.Next = 0LL;
     StaticRescheduleContext = CurrentPrcb->StaticRescheduleContext;
     memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-    KiStartRescheduleContext((__int64)StaticRescheduleContext, &v31, 0LL);
+    KiStartRescheduleContext(StaticRescheduleContext, &v31, 0LL);
     if ( KiIsThreadConstrainedBySchedulingGroup((__int64)a1) )
     {
       v7 = a1[1].TreeNode.Children[0];
@@ -127,13 +127,13 @@ __int64 __fastcall KiHandleDeferredPreemption(struct _KLOCK_ENTRY *a1, struct _K
             0LL,
             0LL);
         }
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
       if ( v32.Next )
       {
         KiReadyDeferredReadyList(CurrentPrcb, &v32);
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v31);
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 0, &v31);
     }
   }
   v9 = v31;
@@ -153,7 +153,7 @@ __int64 __fastcall KiHandleDeferredPreemption(struct _KLOCK_ENTRY *a1, struct _K
     v9 = v10;
     v31 = v10;
   }
-  NextThread = (__int64)CurrentPrcb->NextThread;
+  NextThread = CurrentPrcb->NextThread;
   if ( !NextThread )
   {
     v15 = v9 & 0xFFFFFFFFFFFFFFFEuLL;
@@ -184,16 +184,16 @@ LABEL_19:
     goto LABEL_19;
   }
   CurrentPrcb->NextThread = 0LL;
-  KiCaptureTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)a1);
-  KiUpdatePriorityMatrixForRunningTransition((__int64)CurrentPrcb, NextThread);
-  if ( (_KTHREAD *)NextThread != CurrentPrcb->IdleThread && (CurrentPrcb->IdleState & 1) == 0 )
+  KiCaptureTotalCyclesCurrentThread(CurrentPrcb, (__int64)a1);
+  KiUpdatePriorityMatrixForRunningTransition(CurrentPrcb, NextThread);
+  if ( NextThread != CurrentPrcb->IdleThread && (CurrentPrcb->IdleState & 1) == 0 )
   {
     __fastfail(0x21u);
   }
   BYTE3(a1[7].TreeNode.Right) = 38;
   BYTE6(a1[4].TreeNode.ParentValue) = 0;
   KiQueueReadyThread(CurrentPrcb, (__int64 *)&v31, (__int64 *)a1, 0);
-  v26 = ((__int64 (__fastcall *)(struct _KLOCK_ENTRY *, __int64, _QWORD))KiSwapContext)(a1, NextThread, 0LL);
+  v26 = ((__int64 (__fastcall *)(struct _KLOCK_ENTRY *, _KTHREAD *, _QWORD))KiSwapContext)(a1, NextThread, 0LL);
   KiAbProcessPostContextSwitch((__int64)a1, v27, v28);
   if ( v26 )
   {

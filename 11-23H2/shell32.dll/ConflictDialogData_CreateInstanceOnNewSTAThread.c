@@ -20,16 +20,16 @@ __int64 __fastcall ConflictDialogData_CreateInstanceOnNewSTAThread(struct IConfl
   __int64 *v2; // rax
   __int64 *v3; // rbx
   int v4; // edi
-  _UNKNOWN **v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   signed int Error; // eax
   int v8; // [rsp+20h] [rbp-28h] BYREF
   __int64 v9; // [rsp+28h] [rbp-20h] BYREF
   __int64 *v10; // [rsp+30h] [rbp-18h]
 
   *a1 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Du, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Du, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
   }
   v9 = 0LL;
   v8 = -2147467259;
@@ -78,8 +78,9 @@ __int64 __fastcall ConflictDialogData_CreateInstanceOnNewSTAThread(struct IConfl
     {
       Error = ResultFromKnownLastError();
       v4 = Error;
-      v5 = (_UNKNOWN **)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      v5 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
 LABEL_24:
         if ( v4 >= 0 )
@@ -88,22 +89,18 @@ LABEL_24:
         }
         goto LABEL_10;
       }
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x4Eu,
-        (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
-        Error);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x4Eu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, Error);
     }
-    v5 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v5 = WPP_GLOBAL_Control;
     goto LABEL_24;
   }
   v4 = -2147024882;
 LABEL_9:
-  v5 = (_UNKNOWN **)WPP_GLOBAL_Control;
+  v5 = WPP_GLOBAL_Control;
 LABEL_10:
-  if ( v5 != &WPP_GLOBAL_Control && (*((_BYTE *)v5 + 28) & 2) != 0 )
+  if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 2) != 0 )
   {
-    WPP_SF_d((__int64)v5[2], 0x4Fu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v4);
+    WPP_SF_d(v5->Logger, 0x4Fu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v4);
   }
 LABEL_13:
   if ( v3 )

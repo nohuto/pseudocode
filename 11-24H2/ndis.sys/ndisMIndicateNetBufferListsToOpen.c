@@ -473,8 +473,8 @@ LABEL_86:
         if ( byte_140122870 && (*((_DWORD *)&MiniportHandle->PktMonComp + 14) & 2) != 0 )
         {
           PktMonClientNblDrop(
-            (__int64)&MiniportHandle->PktMonComp,
-            (__int64)v54,
+            &MiniportHandle->PktMonComp,
+            v54,
             MiniportHandle->PktMonComp.PacketType,
             v34,
             (int)Context,
@@ -650,7 +650,7 @@ LABEL_186:
                   v63 = Size;
                 }
                 if ( KeExpandKernelStackAndCalloutEx(
-                       ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+                       (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
                        v124,
                        v63,
                        0,
@@ -940,11 +940,11 @@ LABEL_29:
         if ( (a5 & 1) != 0 || KeGetCurrentIrql() == 2 )
         {
           ndisInvokeIterativeDatapath<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>(
-            (__int64)Alignment,
+            Alignment,
             (__int64)a2,
             Flags,
             v134,
-            (__int64)v22,
+            v22,
             v24,
             v23);
           goto LABEL_55;
@@ -966,7 +966,7 @@ LABEL_29:
               v47 = Size;
             }
             if ( KeExpandKernelStackAndCalloutEx(
-                   ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+                   (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
                    Parameter,
                    v47,
                    0,

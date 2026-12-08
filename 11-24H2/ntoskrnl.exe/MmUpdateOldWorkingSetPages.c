@@ -28,7 +28,7 @@ __int64 __fastcall MmUpdateOldWorkingSetPages(
   __int64 v11; // rax
   int v12; // eax
   int v13; // eax
-  int v14; // ecx
+  _BOOL8 v14; // rcx
   __int64 v15; // rax
   __int64 *v16; // rdx
   __int64 v17; // r8
@@ -97,7 +97,7 @@ __int64 __fastcall MmUpdateOldWorkingSetPages(
     {
       goto LABEL_19;
     }
-    v14 = (*(_DWORD *)(BugCheckParameter1 + 1208) >> 11) & 1;
+    LODWORD(v14) = (*(_DWORD *)(BugCheckParameter1 + 1208) >> 11) & 1;
   }
   else
   {
@@ -117,7 +117,7 @@ LABEL_19:
   v36 = MiUpdateOldWorkingSetPagesTail;
   v34 = -1LL;
   v31 = v31 & 0xFFFF0FFF | ((v5 & 0xF) << 12);
-  v32 = MiLockWorkingSetShared(BugCheckParameter1 + 1024);
+  v32 = MiLockWorkingSetShared((_KPROCESS *)(BugCheckParameter1 + 1024));
   if ( (*(_DWORD *)(BugCheckParameter1 + 500) & 0x20) != 0 )
   {
     v9 = -1073741558;

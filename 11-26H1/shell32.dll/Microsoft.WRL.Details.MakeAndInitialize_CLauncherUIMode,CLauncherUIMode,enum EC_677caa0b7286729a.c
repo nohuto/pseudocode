@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIMode,CLauncherUIMode,enum EC_HOST_UI_MODE,enum LAUNCHER_SERVICES_OPTIONS>(
         __int64 *a1,
-        _DWORD *a2,
+        _EVENT_DATA_DESCRIPTOR *a2,
         int *a3)
 {
   CLauncherUIMode *v6; // rax
@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIMode,CL
   }
   v8 = CLauncherUIMode::CLauncherUIMode(v6);
   v9 = *a3;
-  *((_DWORD *)v8 + 37) = *a2;
+  *((_DWORD *)v8 + 37) = a2->Ptr;
   *((_DWORD *)v8 + 36) = v9;
   (*(void (__fastcall **)(CLauncherUIMode *))(*(_QWORD *)v8 + 8LL))(v8);
   *a1 = (__int64)v8;

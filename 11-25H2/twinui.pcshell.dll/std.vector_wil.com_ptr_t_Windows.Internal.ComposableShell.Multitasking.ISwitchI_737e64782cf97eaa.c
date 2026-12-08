@@ -16,15 +16,15 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<Windows::Internal::ComposableShel
         __int64 *a3)
 {
   volatile signed __int32 **v4; // rbx
-  __int64 v6; // rsi
-  __int64 v7; // rax
+  signed __int64 v6; // rsi
+  signed __int64 v7; // rax
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rdx
   __int64 size_of; // rax
   char *v12; // rax
   __int64 v13; // r14
-  __int64 *v14; // r13
+  char *v14; // r13
   volatile signed __int32 **v15; // rsi
   volatile signed __int32 **v16; // r8
   volatile signed __int32 **v17; // rdx
@@ -62,12 +62,12 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<Windows::Internal::ComposableShel
   v12 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   v13 = (__int64)v12;
   v25 = v12;
-  v14 = (__int64 *)&v12[8 * v6];
-  v15 = (volatile signed __int32 **)(v14 + 1);
+  v14 = &v12[8 * v6];
+  v15 = (volatile signed __int32 **)(v14 + 8);
   try
   {
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      v14,
+      (HSTRING_HEADER *)v14,
       a3);
     v26 = (volatile signed __int32 **)v14;
     v16 = a1[1];
@@ -116,7 +116,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<Windows::Internal::ComposableShel
       v13,
       v27,
       v8);
-    result = v14;
+    result = (__int64 *)v14;
   }
   catch ( ... )
   {

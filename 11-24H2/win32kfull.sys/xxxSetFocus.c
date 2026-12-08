@@ -27,12 +27,12 @@
 struct tagWND *__fastcall xxxSetFocus(struct tagWND *a1, __int64 a2)
 {
   struct tagTHREADINFO *v3; // rax
-  __int64 v4; // rdi
+  struct tagWND *v4; // rdi
   __int64 v5; // rsi
   char *v6; // rbx
   __int64 v7; // r8
   __int64 *v8; // rcx
-  __int64 *v10; // rcx
+  struct tagWND **v10; // rcx
   __int64 v11; // rdx
   int v12; // ecx
   struct tagWND *i; // r14
@@ -101,7 +101,7 @@ LABEL_13:
         {
           v18 = *(_QWORD *)v17;
         }
-        if ( (unsigned int)xxxCallHook(9, *(_QWORD *)a1, v18, 5) )
+        if ( (unsigned int)xxxCallHook(9LL, *(_QWORD *)a1, v18, 5) )
         {
           UserSetLastError(5);
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v19);
@@ -191,7 +191,7 @@ LABEL_54:
           UserSetLastError(87);
 LABEL_66:
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v32);
-          return (struct tagWND *)v4;
+          return v4;
         }
       }
       v17 = *(struct tagWND **)(*(_QWORD *)(v5 + 472) + 136LL);
@@ -218,16 +218,16 @@ LABEL_66:
         if ( ((*(_DWORD *)(v5 + 728) | *(_DWORD *)(*v38 + 16)) & 0x800) != 0 )
         {
           *(_QWORD *)(W32GetUserSessionState(v37) + 15280) = v36;
-          xxxCallHook(8, 0LL, v36, 10);
+          xxxCallHook(8LL, 0LL, v36, 10);
         }
       }
     }
     if ( v17 )
     {
-      v4 = *(_QWORD *)v17;
+      v4 = *(struct tagWND **)v17;
     }
     LOBYTE(v15) = 1;
-    v4 = HMValidateHandleNoSecure(v4, v15);
+    v4 = (struct tagWND *)HMValidateHandleNoSecure((__int64)v4, v15);
     goto LABEL_66;
   }
   if ( ((*((_BYTE *)v3 + 728) | *(_BYTE *)(**((_QWORD **)v3 + 64) + 16LL)) & 0x40) != 0 )
@@ -238,17 +238,17 @@ LABEL_66:
     {
       v7 = *v8;
     }
-    if ( (unsigned int)xxxCallHook(9, 0LL, v7, 5) )
+    if ( (unsigned int)xxxCallHook(9LL, 0LL, v7, 5) )
     {
       return 0LL;
     }
   }
-  v10 = *(__int64 **)(*(_QWORD *)v6 + 136LL);
+  v10 = *(struct tagWND ***)(*(_QWORD *)v6 + 136LL);
   if ( v10 )
   {
     v4 = *v10;
   }
   anonymous_namespace_::xxxSendFocusMessages(v5, 0LL);
   LOBYTE(v11) = 1;
-  return (struct tagWND *)HMValidateHandleNoSecure(v4, v11);
+  return (struct tagWND *)HMValidateHandleNoSecure((__int64)v4, v11);
 }

@@ -29,7 +29,7 @@ __int64 __fastcall CListViewHost::s_ClearGroupItemEntry(CViewGroup **p, void *pD
       {
         (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v4 + 120LL))(v4, *((unsigned int *)v3 + 13));
         *((_DWORD *)v3 + 13) = 0;
-        SafeRelease<IViewSettings>((__int64 *)v3 + 5);
+        SafeRelease<IViewSettings>((IUnknown *)v3 + 5);
       }
       CViewGroup::_UnadviseItem(v3);
       v5 = *p;

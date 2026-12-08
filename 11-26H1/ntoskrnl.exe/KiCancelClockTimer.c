@@ -12,7 +12,7 @@
  *     RtlGetInterruptTimePrecise
  */
 
-char __fastcall KiCancelClockTimer(__int64 a1, signed int a2, char a3)
+char __fastcall KiCancelClockTimer(struct _KPRCB *a1, signed int a2, char a3)
 {
   __int64 v4; // rax
   ULONGLONG InterruptTimePrecise; // rbx
@@ -25,7 +25,7 @@ char __fastcall KiCancelClockTimer(__int64 a1, signed int a2, char a3)
   __int64 v14; // [rsp+78h] [rbp+3Fh]
 
   v4 = 16LL * a2;
-  *(_BYTE *)(v4 + a1 + 38500) &= ~1u;
+  *(&a1->ClockTimerState.ClockTimerEntries[0].TypeFlags + v4) &= ~1u;
   if ( (unsigned int)dword_140E06F48 > 5 )
   {
     PerformanceCounter.LowPart = a2;
@@ -55,7 +55,7 @@ char __fastcall KiCancelClockTimer(__int64 a1, signed int a2, char a3)
     LOBYTE(v4) = KiShouldRearmClockTimer(a1, InterruptTimePrecise, 1);
     if ( (_BYTE)v4 )
     {
-      *(_DWORD *)(a1 + 38480) = 2;
+      a1->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
       LOBYTE(v4) = KiSetNextClockTickDueTime(InterruptTimePrecise, 1);
     }
   }

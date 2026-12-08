@@ -25,7 +25,7 @@ __int64 __fastcall MmEnumerateBadPages(unsigned __int64 **a1)
   unsigned int v5; // esi
   __int64 *v6; // r15
   bool v7; // zf
-  _QWORD *Pool; // rax
+  unsigned __int64 *Pool; // rax
   const void **v9; // rbx
   __int64 v10; // rax
   __int64 v11; // rax
@@ -71,7 +71,7 @@ __int64 __fastcall MmEnumerateBadPages(unsigned __int64 **a1)
     {
       if ( v15 + 1 >= v15
         && v15 + 1 <= 0x1FFFFFFFFFFFFFFFLL
-        && (Pool = MiAllocatePool(0x40uLL, 8 * v15 + 8, 1631743309), (v3 = Pool) != 0LL) )
+        && (Pool = (unsigned __int64 *)MiAllocatePool(0x40uLL, 8 * v15 + 8, 1631743309), (v3 = Pool) != 0LL) )
       {
         v4 = (char *)(Pool + 1);
       }

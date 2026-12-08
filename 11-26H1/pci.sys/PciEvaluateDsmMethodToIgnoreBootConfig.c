@@ -34,7 +34,7 @@ __int64 __fastcall PciEvaluateDsmMethodToIgnoreBootConfig(_DEVICE_OBJECT *a1, _B
   __int128 v20; // [rsp+58h] [rbp-21h] BYREF
   char v21[4]; // [rsp+68h] [rbp-11h]
   _EVENT_DATA_DESCRIPTOR v22[2]; // [rsp+70h] [rbp-9h] BYREF
-  _BYTE v23[16]; // [rsp+90h] [rbp+17h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+90h] [rbp+17h] BYREF
 
   *a2 = 0;
   *a3 = 0;
@@ -153,7 +153,7 @@ LABEL_37:
         {
           v16 = "No";
         }
-        tlgCreate1Sz_char((__int64)v23, v16);
+        tlgCreate1Sz_char(&v23, v16);
         tlgWriteTransfer_EtwWriteTransfer((__int64)v22, (unsigned __int8 *)dword_14004F8AF, v17, v18, 3u, v22);
       }
     }

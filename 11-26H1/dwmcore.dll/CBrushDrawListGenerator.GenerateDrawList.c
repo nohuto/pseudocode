@@ -121,19 +121,18 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
   __int128 v86; // [rsp+1ACh] [rbp+A4h]
   int v87; // [rsp+1BCh] [rbp+B4h]
   BOOL v88; // [rsp+1C0h] [rbp+B8h]
-  float v89; // [rsp+1C4h] [rbp+BCh] BYREF
-  float v90; // [rsp+1C8h] [rbp+C0h] BYREF
-  bool v91; // [rsp+1CCh] [rbp+C4h]
-  char v92; // [rsp+1CDh] [rbp+C5h]
-  _OWORD v93[4]; // [rsp+1D8h] [rbp+D0h] BYREF
-  int v94; // [rsp+218h] [rbp+110h]
-  unsigned int v95; // [rsp+2F8h] [rbp+1F0h]
-  void **v96; // [rsp+300h] [rbp+1F8h] BYREF
+  struct D2D_SIZE_F v89; // [rsp+1C4h] [rbp+BCh] BYREF
+  bool v90; // [rsp+1CCh] [rbp+C4h]
+  char v91; // [rsp+1CDh] [rbp+C5h]
+  _OWORD v92[4]; // [rsp+1D8h] [rbp+D0h] BYREF
+  int v93; // [rsp+218h] [rbp+110h]
+  unsigned int v94; // [rsp+2F8h] [rbp+1F0h]
+  void **v95; // [rsp+300h] [rbp+1F8h] BYREF
 
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   v75 = 1065353216LL;
-  v96 = &CCommonRenderingEffectFactory::`vftable';
-  v6 = &v96;
+  v95 = &CCommonRenderingEffectFactory::`vftable';
+  v6 = &v95;
   v65[0] = this;
   v8 = (void ***)*((_QWORD *)a2 + 1);
   v71 = _mm_load_si128((const __m128i *)&_xmm);
@@ -142,7 +141,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
     v6 = v8;
   }
   v66 = v6;
-  v92 = *((_BYTE *)a2 + 96);
+  v91 = *((_BYTE *)a2 + 96);
   v68 = 0LL;
   v69 = 0;
   v77 = 0;
@@ -156,7 +155,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
   WORD2(v75) = 10666;
   v80 = 0LL;
   v81 = 0LL;
-  v91 = 0;
+  v90 = 0;
   v65[1] = a3;
   if ( *((_BYTE *)a2 + 92) )
   {
@@ -167,12 +166,12 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
     {
       v60 = 0;
       LocalToScopeTransform = 0LL;
-      v95 = 4;
+      v94 = 4;
       v12 = D2D1_ANTIALIAS_MODE_ALIASED;
       if ( !CScopedClipStack::HasCpuClipsInScope((CDrawingContext *)((char *)v9 + 736)) )
       {
 LABEL_13:
-        CCpuClip::Initialize((CCpuClip *)v67, v13, (const struct CMILMatrix *)LocalToScopeTransform, v12, v95, v14);
+        CCpuClip::Initialize((CCpuClip *)v67, v13, (const struct CMILMatrix *)LocalToScopeTransform, v12, v94, v14);
         goto LABEL_14;
       }
       v15 = *((_DWORD *)v9 + 84);
@@ -224,13 +223,13 @@ LABEL_10:
         *(struct CCpuClipAntialiasSinkContext **)&v61.m11 = v56[0];
         *(_QWORD *)&v61.m[1][0] = v57;
         *(_QWORD *)&v61.m[2][0] = v59;
-        CMILMatrix::CMILMatrix((CMILMatrix *)v93, &v61);
-        v60 = v94;
-        *(_OWORD *)v56 = v93[0];
-        v95 = 36;
-        v57 = v93[1];
-        v58 = v93[2];
-        v59 = v93[3];
+        CMILMatrix::CMILMatrix((CMILMatrix *)v92, &v61);
+        v60 = v93;
+        *(_OWORD *)v56 = v92[0];
+        v94 = 36;
+        v57 = v92[1];
+        v58 = v92[2];
+        v59 = v92[3];
       }
       LocalToScopeTransform = (_LIST_ENTRY *)v56;
       if ( CMILMatrix::IsInvertibleDeterminant((float)(*((float *)&v57 + 1) * *(float *)v56) - (float)(*(float *)&v57 * *((float *)v56 + 1))) )
@@ -296,14 +295,14 @@ LABEL_14:
     v62 = v25.m128_i32[0];
     v63 = v28;
     v64 = v27;
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v61, &v89, &v90, 0LL);
+    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v61, &v89, &v89.height, 0LL);
   }
   else
   {
     v35 = sqrtf_0((float)(v23.m128_f32[0] * v23.m128_f32[0]) + (float)(v32 * v32));
     v36 = sqrtf_0((float)(v24.m128_f32[0] * v24.m128_f32[0]) + (float)(v30 * v30));
-    v89 = v35;
-    v90 = v36;
+    v89.width = v35;
+    v89.height = v36;
   }
   v37 = *((unsigned int *)this + 10);
   LODWORD(v80) = v37;
@@ -352,7 +351,7 @@ LABEL_26:
     v85 = v52;
     v86 = v53;
   }
-  v91 = !*((_BYTE *)a2 + 94)
+  v90 = !*((_BYTE *)a2 + 94)
      && CDrawingContext::IsWarpFastPathEnabled(*this)
      && ((unsigned int (__fastcall *)(void ***))(*v66)[1])(v66) == 1
      && !HIDWORD(v81);

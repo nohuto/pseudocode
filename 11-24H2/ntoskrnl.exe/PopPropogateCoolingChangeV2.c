@@ -46,7 +46,7 @@ void __fastcall PopPropogateCoolingChangeV2(__int64 a1, char a2)
   KeLeaveCriticalRegion();
   if ( a2 )
   {
-    PopReleaseRwLock((signed __int64 *)(a1 + 32));
+    PopReleaseRwLock((UNICODE_STRING *)(a1 + 32));
     PopAcquireRwLockExclusive((unsigned __int64 *)v3);
     PopAcquireRwLockExclusive((unsigned __int64 *)(a1 + 32));
     while ( 1 )
@@ -81,7 +81,7 @@ LABEL_9:
       }
       *(_BYTE *)(a1 + 81) = v7;
       *(_BYTE *)(a1 + 82) = v8;
-      PopReleaseRwLock((signed __int64 *)(a1 + 32));
+      PopReleaseRwLock((UNICODE_STRING *)(a1 + 32));
       if ( v8 == v12 )
       {
         v13 = (_QWORD *)(a1 + 112);
@@ -99,6 +99,6 @@ LABEL_9:
       }
       PopAcquireRwLockExclusive((unsigned __int64 *)(a1 + 32));
     }
-    PopReleaseRwLock((signed __int64 *)v3);
+    PopReleaseRwLock((UNICODE_STRING *)v3);
   }
 }

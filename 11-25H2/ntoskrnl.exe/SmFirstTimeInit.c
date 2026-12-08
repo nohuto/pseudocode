@@ -50,13 +50,13 @@ __int64 __fastcall SmFirstTimeInit(struct _SM_PARTITION *a1, unsigned int a2)
   char v15; // al
   __int64 v16; // xmm1_8
   int v17; // eax
-  int v18; // eax
+  unsigned int v18; // eax
   int v19; // eax
   int v20; // eax
   __int64 v21; // rax
   int v22; // edx
   HANDLE Handle; // [rsp+60h] [rbp-49h] BYREF
-  int v25; // [rsp+68h] [rbp-41h] BYREF
+  unsigned int v25; // [rsp+68h] [rbp-41h] BYREF
   PVOID Object; // [rsp+70h] [rbp-39h] BYREF
   __int128 v27; // [rsp+78h] [rbp-31h] BYREF
   __int64 v28; // [rsp+88h] [rbp-21h]

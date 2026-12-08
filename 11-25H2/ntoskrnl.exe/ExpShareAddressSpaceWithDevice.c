@@ -51,9 +51,9 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   __int64 *v21; // rax
   __int64 v22; // r9
   __int64 *v23; // r15
-  PVOID *v24; // rax
-  PVOID *v25; // r13
-  PVOID *v26; // r15
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v24; // rax
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v25; // r13
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v26; // r15
   char v27; // r15
   int v28; // edx
   char v29; // r13
@@ -181,7 +181,7 @@ LABEL_81:
     {
       *((_BYTE *)v23 + 10) = 1;
     }
-    v24 = (PVOID *)ExpAtsSvmDevices;
+    v24 = (struct _NAMED_PIPE_CREATE_PARAMETERS **)ExpAtsSvmDevices;
     if ( ExpAtsSvmDevices != &ExpAtsSvmDevices )
     {
       do
@@ -193,9 +193,9 @@ LABEL_81:
         {
           break;
         }
-        v24 = (PVOID *)*v24;
+        v24 = (struct _NAMED_PIPE_CREATE_PARAMETERS **)*v24;
       }
-      while ( v24 != &ExpAtsSvmDevices );
+      while ( v24 != (struct _NAMED_PIPE_CREATE_PARAMETERS **)&ExpAtsSvmDevices );
       if ( v25[3] == a1 )
       {
         if ( v25 )
@@ -268,9 +268,9 @@ LABEL_61:
             else
             {
               v34 = KeGetCurrentThread()->ApcState.Process;
-              v35 = MiLockWorkingSetExclusive((__int64)&v34[2].ReadyListHead.Blink);
+              v35 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)&v34[2].ReadyListHead.Blink);
               BYTE3(v34[2].ContextSwitches) = HIBYTE(LODWORD(v34[2].ContextSwitches)) | 2;
-              MiUnlockWorkingSetExclusive((__int64)&v34[2].ReadyListHead.Blink, v35);
+              MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&v34[2].ReadyListHead.Blink, v35);
               v10 = guard_dispatch_icall_no_overrides(v39, *((_QWORD *)P + 22));
               if ( v10 < 0 )
               {

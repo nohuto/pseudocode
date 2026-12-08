@@ -18,7 +18,7 @@
 
 ULONG_PTR __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2, char a3)
 {
-  __int64 v3; // rdi
+  ULONG_PTR v3; // rdi
   unsigned __int64 v6; // r12
   signed __int64 v7; // rbx
   unsigned __int64 v8; // rcx
@@ -97,7 +97,7 @@ ULONG_PTR __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2, char a3)
             SchedulerAssist[5] &= v19;
             if ( v15 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -107,7 +107,7 @@ ULONG_PTR __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2, char a3)
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 64), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 64));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 64));
         }
         KeAbPostRelease(a1 + 64);
         CurrentThread = KeGetCurrentThread();
@@ -150,7 +150,7 @@ ULONG_PTR __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2, char a3)
             v23[5] &= v24;
             if ( v15 )
             {
-              KiRemoveSystemWorkPriorityKick(v22);
+              KiRemoveSystemWorkPriorityKick((__int64)v22);
             }
           }
         }
@@ -160,7 +160,7 @@ ULONG_PTR __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2, char a3)
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 64), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 64));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 64));
         }
         KeAbPostRelease(a1 + 64);
         v20 = KeGetCurrentThread();

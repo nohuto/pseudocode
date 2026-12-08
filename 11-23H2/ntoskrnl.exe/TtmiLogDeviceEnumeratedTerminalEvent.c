@@ -19,7 +19,7 @@ char __fastcall TtmiLogDeviceEnumeratedTerminalEvent(int a1, int a2, int a3, int
   int v14; // [rsp+40h] [rbp-69h] BYREF
   int v15; // [rsp+44h] [rbp-65h] BYREF
   int v16; // [rsp+48h] [rbp-61h] BYREF
-  _BYTE v17[32]; // [rsp+58h] [rbp-51h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v17[2]; // [rsp+58h] [rbp-51h] BYREF
   int *v18; // [rsp+78h] [rbp-31h]
   int v19; // [rsp+80h] [rbp-29h]
   int v20; // [rsp+84h] [rbp-25h]
@@ -66,7 +66,13 @@ char __fastcall TtmiLogDeviceEnumeratedTerminalEvent(int a1, int a2, int a3, int
       v15 = a3;
       v16 = a4;
       tlgCreate1Sz_wchar_t((__int64)v33, a5);
-      LOBYTE(v5) = tlgWriteTransfer_EtwWriteTransfer(&dword_140D53918, word_140033412, 0LL, 0LL, 8, v17);
+      LOBYTE(v5) = tlgWriteTransfer_EtwWriteTransfer(
+                     (__int64)&dword_140D53918,
+                     (unsigned __int8 *)word_140033412,
+                     0LL,
+                     0LL,
+                     8u,
+                     v17);
     }
   }
   return (char)v5;

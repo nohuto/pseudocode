@@ -479,7 +479,7 @@ LABEL_95:
         v38 = (_WORD *)(*(_QWORD *)(v4 + 8) + 56LL);
         if ( *v38 )
         {
-          IoAddTriageDumpDataBlock((ULONG)v38, (PVOID)2);
+          IoAddTriageDumpDataBlock((__int64)v38, (PVOID)2);
           IoAddTriageDumpDataBlock(
             *(_QWORD *)(*(_QWORD *)(v4 + 8) + 64LL),
             (PVOID)*(unsigned __int16 *)(*(_QWORD *)(v4 + 8) + 56LL));
@@ -492,13 +492,13 @@ LABEL_95:
         IoAddTriageDumpDataBlock(v39, (PVOID)0x388);
         if ( *v40 )
         {
-          IoAddTriageDumpDataBlock((ULONG)v40, (PVOID)2);
+          IoAddTriageDumpDataBlock((__int64)v40, (PVOID)2);
           IoAddTriageDumpDataBlock(*((_QWORD *)v40 + 1), (PVOID)*v40);
         }
         v41 = (_WORD *)(*(_QWORD *)(*(_QWORD *)(v4 + 312) + 40LL) + 56LL);
         if ( *v41 )
         {
-          IoAddTriageDumpDataBlock((ULONG)v41, (PVOID)2);
+          IoAddTriageDumpDataBlock((__int64)v41, (PVOID)2);
           IoAddTriageDumpDataBlock(
             *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v4 + 312) + 40LL) + 64LL),
             (PVOID)*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v4 + 312) + 40LL) + 56LL));
@@ -519,7 +519,7 @@ LABEL_95:
         v45 = (_WORD *)(*(_QWORD *)(v33 + 8) + 56LL);
         if ( *v45 )
         {
-          IoAddTriageDumpDataBlock((ULONG)v45, (PVOID)2);
+          IoAddTriageDumpDataBlock((__int64)v45, (PVOID)2);
           IoAddTriageDumpDataBlock(
             *(_QWORD *)(*(_QWORD *)(v33 + 8) + 64LL),
             (PVOID)*(unsigned __int16 *)(*(_QWORD *)(v33 + 8) + 56LL));
@@ -532,13 +532,13 @@ LABEL_95:
         IoAddTriageDumpDataBlock(v46, (PVOID)0x388);
         if ( *v47 )
         {
-          IoAddTriageDumpDataBlock((ULONG)v47, (PVOID)2);
+          IoAddTriageDumpDataBlock((__int64)v47, (PVOID)2);
           IoAddTriageDumpDataBlock(*((_QWORD *)v47 + 1), (PVOID)*v47);
         }
         v48 = (_WORD *)(*(_QWORD *)(*(_QWORD *)(v33 + 312) + 40LL) + 56LL);
         if ( *v48 )
         {
-          IoAddTriageDumpDataBlock((ULONG)v48, (PVOID)2);
+          IoAddTriageDumpDataBlock((__int64)v48, (PVOID)2);
           IoAddTriageDumpDataBlock(
             *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v33 + 312) + 40LL) + 64LL),
             (PVOID)*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v33 + 312) + 40LL) + 56LL));
@@ -1172,7 +1172,7 @@ LABEL_216:
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v105, v106, 1);
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v107, *(unsigned __int16 **)(BugCheckParameter2 + 48), 14);
     }
-    PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, (_QWORD *)v4);
+    PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, (_QWORD *)v4);
     PnpNewDeviceNodeDependencyCheck(BugCheckParameter2);
   }
   if ( v85 )

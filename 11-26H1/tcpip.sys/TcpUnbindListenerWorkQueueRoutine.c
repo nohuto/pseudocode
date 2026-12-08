@@ -17,7 +17,7 @@
 void __fastcall TcpUnbindListenerWorkQueueRoutine(_QWORD *P)
 {
   _QWORD *v2; // rbp
-  PVOID v3; // r15
+  _QWORD *v3; // r15
   __int64 v4; // rdi
   int v5; // eax
   KIRQL v6; // r14

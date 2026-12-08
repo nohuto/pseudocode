@@ -238,7 +238,7 @@ LABEL_58:
       if ( v51[2] )
       {
         winrt::Windows::System::LauncherOptions::LauncherOptions(&v42);
-        std::wstring::wstring((__int64)v47, (__int64)this + 240);
+        std::wstring::wstring((__int64)v47, (_RTL_CRITICAL_SECTION *)this + 6);
         v27 = (const unsigned __int16 *)v47;
         if ( *(_QWORD *)((char *)&v49 + 4) > 7uLL )
         {
@@ -376,7 +376,7 @@ LABEL_59:
           }
           else
           {
-            appended = std::wstring::wstring((__int64)v47, (__int64)v16);
+            appended = std::wstring::wstring((__int64)v47, (_RTL_CRITICAL_SECTION *)v16);
             v18 = 2;
           }
           std::wstring::operator=((__int64)v51, appended);
@@ -412,7 +412,7 @@ LABEL_59:
                 (volatile signed __int32 **)&v36)
   + 276) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v36);
-  tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)a3);
+  tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)a3);
   wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hkey);
   std::wstring::_Tidy_deallocate(v51);
   return 1;

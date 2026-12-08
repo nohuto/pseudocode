@@ -170,8 +170,8 @@ LABEL_20:
           }
         }
         v19 = *(struct _KAFFINITY_EX **)(v32[0] + 8 * v12 + 32);
-        RtlSubtractAffinityEx(v19, a2, (__int64)&v38);
-        RtlOrAffinityEx(&v38, &v39, (__int64)&v38);
+        RtlSubtractAffinityEx(v19, a2, &v38);
+        RtlOrAffinityEx(&v38, &v39, &v38);
         Count = v19->Count;
         if ( v19->Count >= v38.Count )
         {

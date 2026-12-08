@@ -180,7 +180,7 @@ LABEL_38:
                                             (const ITEMIDLIST *)v18);
               if ( PropertyStorageFromIDList < 0 )
               {
-                (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a5 + 16LL))(*a5);
+                (*(void (__fastcall **)(void *))(*(_QWORD *)*a5 + 16LL))(*a5);
                 *a5 = 0LL;
               }
               else

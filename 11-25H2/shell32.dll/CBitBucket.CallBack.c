@@ -28,7 +28,7 @@ __int64 __fastcall CBitBucket::CallBack(
 {
   unsigned int v10; // ebx
   volatile signed __int32 *v12; // rax
-  __int64 v13; // r9
+  unsigned __int64 v13; // r9
   volatile signed __int32 *v15; // [rsp+30h] [rbp-38h] BYREF
   volatile signed __int32 *v16; // [rsp+38h] [rbp-30h] BYREF
 

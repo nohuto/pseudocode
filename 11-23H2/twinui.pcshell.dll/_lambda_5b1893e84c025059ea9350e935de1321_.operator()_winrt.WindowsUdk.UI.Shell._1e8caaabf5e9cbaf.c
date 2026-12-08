@@ -30,7 +30,7 @@ void __fastcall lambda_5b1893e84c025059ea9350e935de1321_::operator()_winrt::Wind
   __int128 v11; // [rsp+20h] [rbp-50h] BYREF
   __int128 v12; // [rsp+30h] [rbp-40h] BYREF
   __int128 v13; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v14; // [rsp+50h] [rbp-20h] BYREF
+  RECT v14; // [rsp+50h] [rbp-20h] BYREF
   char v15; // [rsp+90h] [rbp+20h] BYREF
   __int64 v16; // [rsp+98h] [rbp+28h] BYREF
   float v17; // [rsp+A8h] [rbp+38h] BYREF

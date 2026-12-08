@@ -166,7 +166,7 @@ void __fastcall TouchGestureProcessor::StartSwipe(
       *((_WORD *)this + 146) = 0;
       *((_DWORD *)this + 72) = 0;
       v27 = 0LL;
-      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 1, (__int64 *)&v27);
+      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 1, (__int64 *)&v27);
       if ( v27 )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v27);

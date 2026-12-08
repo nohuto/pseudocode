@@ -23,8 +23,8 @@ __int64 __fastcall SttExperienceManagerFactory::CreateInstance(
   unsigned int v7; // ebx
   volatile signed __int64 *v8; // rbx
   int CanCastTo; // edi
-  _DWORD *v11; // rdx
-  _DWORD *v12; // rcx
+  GUID *v11; // rdx
+  GUID *v12; // rcx
   BOOL IsEqualGUID; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   volatile signed __int64 *v15; // [rsp+38h] [rbp+10h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall SttExperienceManagerFactory::CreateInstance(
       *a4 = (void *)v15;
       CanCastTo = 0;
 LABEL_16:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
       goto LABEL_5;
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IWeakReferenceSource,IImmersiveLayoutChanges,SttInternal::ISttExperienceManager,Microsoft::WRL::FtmBase>::CanCastTo(

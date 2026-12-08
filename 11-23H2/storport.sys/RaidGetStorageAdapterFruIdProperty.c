@@ -10,7 +10,7 @@
  *     RaidIsAdapterControlSupported
  */
 
-__int64 __fastcall RaidGetStorageAdapterFruIdProperty(__int64 a1, _DWORD *a2, size_t *a3)
+__int64 __fastcall RaidGetStorageAdapterFruIdProperty(__int64 a1, _IRP *a2, size_t *a3)
 {
   int v7; // esi
   __int64 v8; // rcx
@@ -40,19 +40,19 @@ __int64 __fastcall RaidGetStorageAdapterFruIdProperty(__int64 a1, _DWORD *a2, si
       }
       while ( Src[v8] );
       v9 = (unsigned int)(v8 + 12);
-      *a2 = 16;
-      a2[1] = v9;
+      *(_DWORD *)&a2->Type = 16;
+      *(_DWORD *)(&a2->Size + 1) = v9;
       if ( *a3 >= v9 )
       {
-        a2[2] = v8;
-        memmove(a2 + 3, Src, (unsigned int)v8);
+        LODWORD(a2->MdlAddress) = v8;
+        memmove((char *)&a2->MdlAddress + 4, Src, (unsigned int)v8);
         return (unsigned int)v7;
       }
     }
     else
     {
-      *a2 = 16;
-      a2[1] = 16;
+      *(_DWORD *)&a2->Type = 16;
+      *(_DWORD *)(&a2->Size + 1) = 16;
     }
     *a3 = 8LL;
     return 0LL;

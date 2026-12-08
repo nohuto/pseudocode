@@ -30,7 +30,7 @@ __int64 __fastcall IpGetAllInterfaceHopParameters(__int64 a1)
   v3 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
   memset(&v13, 0, sizeof(v13));
   NewIrql[0] = 0;
-  IppGetThreadCompartmentInfo(v3, (__int64)&v13);
+  IppGetThreadCompartmentInfo(v3, &v13);
   v4 = *(_DWORD *)(a1 + 32);
   if ( v4 )
   {

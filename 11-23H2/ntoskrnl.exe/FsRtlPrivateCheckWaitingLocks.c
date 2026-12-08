@@ -84,7 +84,7 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(__int64 a1, __int64 a2, KIRQL a3)
     KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(v7 + 69));
     if ( v11 )
     {
-      inserted = FsRtlPrivateInsertLock((_QWORD *)a1, *(_QWORD *)(v23 + 48), &v18);
+      inserted = FsRtlPrivateInsertLock((_QWORD *)a1, *(PFILE_OBJECT *)(v23 + 48), &v18);
       *v3 = (_QWORD *)*i;
       if ( i == *(_QWORD **)(a2 + 32) )
       {
@@ -119,7 +119,7 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(__int64 a1, __int64 a2, KIRQL a3)
         (IRP *)v7,
         inserted == 0 ? 0xC000009A : 0,
         &v22,
-        (__int64)Object[1]);
+        (PFILE_OBJECT)Object[1]);
       if ( inserted )
       {
         if ( v22 < 0 )

@@ -44,7 +44,7 @@ __int64 __fastcall KiSrcuReadUnlockRemote(PKE_SRCU Rcu, PKE_SRCU_LOCK Lock)
     CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Size = 32;
     memset_0(&CurrentPrcb->StaticAffinity.KeRcuAffinity.8, 0, sizeof(CurrentPrcb->StaticAffinity.KeRcuAffinity.8));
     KeAddProcessorAffinityEx(p_Count, v3);
-    KiIpiSendPacket(0, p_Count, (__int64)&KiSrcuReadUnlockIpi, (__int64)Rcu, (__int64)Lock, 0LL);
+    KiIpiSendPacket(0, p_Count, (__int64)KiSrcuReadUnlockIpi, (__int64)Rcu, (__int64)Lock, 0LL);
     KiIpiStallOnPacketTargets(v8);
   }
   if ( KiIrqlFlags )

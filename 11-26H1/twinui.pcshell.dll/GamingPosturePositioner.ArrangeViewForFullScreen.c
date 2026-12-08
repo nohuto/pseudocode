@@ -93,7 +93,7 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
   const struct _tlgProvider_t *v45; // rax
   __int64 v46; // r9
   struct IImmersiveMonitor *v47; // [rsp+50h] [rbp-118h] BYREF
-  __int64 (__fastcall ***WindowForView)(ApplicationViewHelpers *, GUID *, __int64 *); // [rsp+58h] [rbp-110h] BYREF
+  __int64 WindowForView; // [rsp+58h] [rbp-110h] BYREF
   _BYTE v49[96]; // [rsp+60h] [rbp-108h] BYREF
   _BYTE v50[80]; // [rsp+C0h] [rbp-A8h] BYREF
   tagRECT Rect; // [rsp+110h] [rbp-58h] BYREF
@@ -127,11 +127,9 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
         v47 = (struct IImmersiveMonitor *)(GetTickCount64() - v7);
         if ( (unsigned __int64)v47 < 0xFA )
         {
-          WindowForView = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))ApplicationViewHelpers::GetWindowForView(
-                                                                                                   a2,
-                                                                                                   v8);
+          WindowForView = ApplicationViewHelpers::GetWindowForView(a2, v8);
           GamingPosturePositionerTelemetryProvider::DetectedArrangeLoop<HWND__ * &,unsigned __int64 &,unsigned int &>(
-            (__int64 *)&WindowForView,
+            &WindowForView,
             (__int64 *)&v47,
             (int *)this + 202);
           std::_Optional_destruct_base<wil::ActivityThreadWatcher,0>::~_Optional_destruct_base<wil::ActivityThreadWatcher,0>((wil::ActivityThreadWatcher *)v49);
@@ -146,7 +144,7 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
         v45 = GamingPosturePositionerTelemetryProvider::Provider(v44);
         if ( *(_DWORD *)v45 > 4u )
         {
-          WindowForView = a2;
+          WindowForView = (__int64)a2;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>>(
             (__int64)v45,
             byte_1808628C2,
@@ -160,7 +158,7 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
       goto LABEL_81;
     }
     v10 = (ApplicationViewHelpers *)ApplicationViewHelpers::GetWindowForView(a2, v9);
-    WindowForView = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v10;
+    WindowForView = (__int64)v10;
     if ( ApplicationViewHelpers::CanMaximizeWindow(v10, v11) )
     {
       if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_59980251>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59980251>::GetImpl'::`2'::impl) )
@@ -189,7 +187,7 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
         {
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
           {
-            GamingPosturePositionerTelemetryProvider::MaximizingWin32View<HWND__ * &>((__int64 *)&WindowForView);
+            GamingPosturePositionerTelemetryProvider::MaximizingWin32View<HWND__ * &>(&WindowForView);
           }
           else if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
           {
@@ -222,7 +220,7 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
         else if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
         {
           GamingPosturePositionerTelemetryProvider::SkippedArrangingView<HWND__ * &,unsigned short const (&)[31]>(
-            (__int64 *)&WindowForView,
+            &WindowForView,
             L"Already full screen borderless");
         }
         else if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
@@ -244,7 +242,7 @@ void __fastcall GamingPosturePositioner::ArrangeViewForFullScreen(
       if ( GamingPosturePositioner::IsFullScreenWindow(this, (HWND)v10) )
       {
         GamingPosturePositionerTelemetryProvider::SkippedArrangingView<HWND__ * &,unsigned short const (&)[18]>(
-          (__int64 *)&WindowForView,
+          &WindowForView,
           v13);
 LABEL_82:
         *((_QWORD *)this + 100) = GetTickCount64();
@@ -261,7 +259,7 @@ LABEL_82:
         if ( GetWindowRect((HWND)v10, &Rect) )
         {
           GamingPosturePositionerTelemetryProvider::RepositioningViewMaximized<HWND__ * &,long &,long &,long &,long &,long &,long &,long &,long &>(
-            (__int64 *)&WindowForView,
+            &WindowForView,
             &Rect.left,
             &Rect.top,
             &Rect.right,
@@ -307,7 +305,7 @@ LABEL_82:
       {
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
         {
-          GamingPosturePositionerTelemetryProvider::RestoringWin32View<HWND__ * &>((__int64 *)&WindowForView);
+          GamingPosturePositionerTelemetryProvider::RestoringWin32View<HWND__ * &>(&WindowForView);
         }
         else if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
         {
@@ -387,7 +385,7 @@ LABEL_62:
             if ( !v41 )
             {
               GamingPosturePositionerTelemetryProvider::SkippedArrangingView<HWND__ * &,unsigned short const (&)[19]>(
-                (__int64 *)&WindowForView,
+                &WindowForView,
                 v42);
               goto LABEL_81;
             }
@@ -395,7 +393,7 @@ LABEL_62:
           else if ( !v41 )
           {
             GamingPosturePositionerTelemetryProvider::RepositioningView<HWND__ * &,long &,long &,long &,long &,long &,long &,long &,long &>(
-              (__int64 *)&WindowForView,
+              &WindowForView,
               &Rect.left,
               &Rect.top,
               &Rect.right,
@@ -427,7 +425,7 @@ LABEL_62:
             goto LABEL_81;
           }
           GamingPosturePositionerTelemetryProvider::SkippedArrangingView<HWND__ * &,unsigned short const (&)[30]>(
-            (__int64 *)&WindowForView,
+            &WindowForView,
             v42);
         }
       }

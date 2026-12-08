@@ -15,7 +15,7 @@ void __fastcall SysMmClosePhysicalObjectByAdapter(struct SYSMM_ADAPTER **a1, str
   v3 = (struct SYSMM_ADAPTER_OBJECT *)(a1 + 8);
   if ( a1[10] != a2 )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 1367;
     DxgkLogInternalTriageEvent(
       0LL,

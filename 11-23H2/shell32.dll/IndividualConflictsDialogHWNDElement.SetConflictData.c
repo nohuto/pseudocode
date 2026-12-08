@@ -33,9 +33,10 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictData(
     v9 = CMappingData::UnMap((CMappingData *)(56LL * a2 + a1 + 576), a3, &v16);
     if ( v9 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_DDd(*((_QWORD *)WPP_GLOBAL_Control + 2), v8, v10, v12, v11, v9);
+        WPP_SF_DDd(WPP_GLOBAL_Control->Logger, v8, v10, v12, v11, v9);
       }
     }
     else
@@ -44,20 +45,15 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictData(
                               (IndividualConflictsDialogHWNDElement *)a1,
                               v16);
       v9 = ConflictTileElement == 0LL;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         v14 = "yes";
         if ( !ConflictTileElement )
         {
           v14 = "no";
         }
-        WPP_SF_DDs(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x1Cu,
-          (__int64)WPP_GLOBAL_Control,
-          v16,
-          *(_DWORD *)(a1 + 504),
-          v14);
+        WPP_SF_DDs(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)WPP_GLOBAL_Control, v16, *(_DWORD *)(a1 + 504), v14);
       }
       if ( ConflictTileElement )
       {
@@ -73,9 +69,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictData(
   else
   {
     v9 = 1;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_DDD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Eu, a2, a3, *(_DWORD *)(a1 + 504), a2);
+      WPP_SF_DDD(WPP_GLOBAL_Control->Logger, 0x1Eu, a2, a3, *(_DWORD *)(a1 + 504), a2);
     }
   }
   return v9;

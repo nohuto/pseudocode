@@ -77,7 +77,7 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSignalSyncObject(
   int v55; // ecx
   __int64 v56; // rbx
   unsigned __int64 *v57; // rdx
-  int v60; // [rsp+5Ch] [rbp-1DCh]
+  unsigned int v60; // [rsp+5Ch] [rbp-1DCh]
   PVOID v61; // [rsp+60h] [rbp-1D8h] BYREF
   unsigned __int64 *v62; // [rsp+68h] [rbp-1D0h]
   unsigned int *v63; // [rsp+70h] [rbp-1C8h]

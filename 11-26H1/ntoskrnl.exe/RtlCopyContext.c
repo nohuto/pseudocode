@@ -37,8 +37,8 @@ NTSTATUS RtlCopyContext(PCONTEXT Context, ULONG ContextFlags, PCONTEXT Source)
   {
     return result;
   }
-  ContextFlagsLocation = (_DWORD *)RtlpGetContextFlagsLocation((__int64)Context, ContextFlags);
-  v8 = (int *)RtlpGetContextFlagsLocation((__int64)Source, v7);
+  ContextFlagsLocation = (_DWORD *)RtlpGetContextFlagsLocation(Context, ContextFlags);
+  v8 = (int *)RtlpGetContextFlagsLocation(Source, v7);
   v10 = *v9;
   v11 = *v8;
   result = RtlpValidateContextFlags(ContextFlags | *v8 | *v9, 0LL);
@@ -65,7 +65,7 @@ NTSTATUS RtlCopyContext(PCONTEXT Context, ULONG ContextFlags, PCONTEXT Source)
     return STATUS_BUFFER_OVERFLOW;
   }
   v20 = 0LL;
-  RtlpCopyLegacyContext(0, (__int64)Context, v12, (__int64)Source);
+  RtlpCopyLegacyContext(0, Context, v12, Source);
   *ContextFlagsLocation |= v10;
   if ( (v15 & 0xFFFFFFFE) != 0 )
   {
@@ -102,9 +102,7 @@ NTSTATUS RtlCopyContext(PCONTEXT Context, ULONG ContextFlags, PCONTEXT Source)
   p_Xmm0 = v20;
 LABEL_8:
   if ( (v14 & 2) == 0
-    || (result = RtlpCopyXStateChunk(0, (__int64)v16, (__int64)v16, (__int64)p_Xmm0, (__int64)p_Xmm0),
-        v13 = result,
-        result >= 0) )
+    || (result = RtlpCopyXStateChunk(0, (__int64)v16, v16, (__int64)p_Xmm0, p_Xmm0), v13 = result, result >= 0) )
   {
     if ( (v14 & 4) == 0 )
     {

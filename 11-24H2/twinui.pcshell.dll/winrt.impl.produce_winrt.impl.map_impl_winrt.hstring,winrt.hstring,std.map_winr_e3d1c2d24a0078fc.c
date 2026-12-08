@@ -12,15 +12,15 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::map_impl<winrt::hstring,win
         __int64 *a2,
         __int64 *a3)
 {
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
   *a2 = 0LL;
   *a3 = 0LL;
-  v5 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v5);
+  v5.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, &v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
-  v5 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, &v5);
+  v5.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a3, &v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   return 0LL;
 }

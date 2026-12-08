@@ -11,10 +11,15 @@
  *     MmCheckCachedPageStates
  */
 
-__int64 __fastcall CcMapDataForOverwrite(__int64 a1, __int64 *a2, unsigned int a3, _QWORD *a4, unsigned __int64 *a5)
+__int64 __fastcall CcMapDataForOverwrite(
+        PFILE_OBJECT a1,
+        __int64 *a2,
+        unsigned int a3,
+        _QWORD *a4,
+        unsigned __int64 *a5)
 {
   struct _KTHREAD *CurrentThread; // r14
-  __int64 v8; // rbx
+  _QWORD *SharedCacheMap; // rbx
   unsigned int v9; // r15d
   unsigned __int64 *v10; // rdi
   unsigned __int64 v11; // rdi
@@ -42,12 +47,12 @@ __int64 __fastcall CcMapDataForOverwrite(__int64 a1, __int64 *a2, unsigned int a
   v24 = CurrentThread;
   v27 = 1;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v8 = *(_QWORD *)(*(_QWORD *)(a1 + 40) + 8LL);
-  if ( (*(_DWORD *)(v8 + 152) & 0x20000) == 0 )
+  SharedCacheMap = a1->SectionObjectPointer->SharedCacheMap;
+  if ( (SharedCacheMap[19] & 0x20000) == 0 )
   {
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(v8 + 536) + 768LL), &LockHandle);
-    *(_DWORD *)(v8 + 152) |= 0x20000u;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(SharedCacheMap[67] + 768LL), &LockHandle);
+    *((_DWORD *)SharedCacheMap + 38) |= 0x20000u;
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -72,7 +77,7 @@ __int64 __fastcall CcMapDataForOverwrite(__int64 a1, __int64 *a2, unsigned int a
   }
   v9 = BYTE4(CurrentThread[1].Queue) + 2 * LODWORD(CurrentThread[1].WaitListEntry.Flink);
   v10 = a5;
-  CcMapDataCommon(a1, a2, a3, 1u, &v22, a5);
+  CcMapDataCommon((__int64)a1, a2, a3, 1u, &v22, a5);
   v11 = *v10;
   v23 = v11;
   v12 = v21;

@@ -35,9 +35,9 @@ char __fastcall CSpotLight::AffectsVisual(CSpotLight *this, const struct CVisual
   float v18; // xmm7_4
   signed __int32 v19; // eax
   __int64 *v20; // rdi
-  __int64 *v21; // rax
+  struct CVisual **v21; // rax
   __int64 *v22; // rcx
-  __int64 v23; // rbx
+  struct CVisual *v23; // rbx
   unsigned __int64 v24; // rax
   struct D2D_RECT_F v25; // [rsp+38h] [rbp-D0h] BYREF
   struct D2D_RECT_F v26; // [rsp+48h] [rbp-C0h] BYREF
@@ -114,22 +114,22 @@ LABEL_21:
               v20 = (__int64 *)((char *)this + 336);
               *(_QWORD *)&v25.left = detail::pointer_buffer_impl<CVisual *,0>::last((__int64 *)this + 42);
               *(_QWORD *)&v26.left = detail::pointer_buffer_impl<CBlurredBackdropCache *,0>::first((_QWORD *)this + 42);
-              v21 = std::find<detail::basic_iterator<CVisual *>,CVisual *>(&v28, &v26, &v25, &v27);
+              v21 = (struct CVisual **)std::find<detail::basic_iterator<CVisual *>,CVisual *>(&v28, &v26, &v25, &v27);
               v22 = (__int64 *)((char *)this + 336);
               v23 = *v21;
               v24 = detail::pointer_buffer_impl<CVisual *,0>::last(v22);
               if ( v7 )
               {
-                if ( v23 != v24 )
+                if ( v23 != (struct CVisual *)v24 )
                 {
-                  v27 = (struct CVisual *)v23;
+                  v27 = v23;
                   detail::vector_facade<CVisual *,detail::pointer_buffer_impl<CVisual *,0>>::erase(
                     v20,
                     &v25,
                     (__int64 *)&v27);
                 }
               }
-              else if ( v23 == v24 )
+              else if ( v23 == (struct CVisual *)v24 )
               {
                 v7 = 1;
                 *(_QWORD *)&v25.left = detail::pointer_buffer_impl<CVisual *,0>::last(v20);

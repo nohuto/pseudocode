@@ -7,7 +7,7 @@
  *     ??$_Emplace_reallocate@V?$shared_ptr@UPeoplePaneViewInfo@@@std@@@?$vector@V?$shared_ptr@UPeoplePaneViewInfo@@@std@@V?$allocator@V?$shared_ptr@UPeoplePaneViewInfo@@@std@@@2@@std@@AEAAPEAV?$shared_ptr@UPeoplePaneViewInfo@@@1@QEAV21@$$QEAV21@@Z
  */
 
-char *__fastcall std::vector<std::shared_ptr<PeoplePaneViewInfo>>::push_back(_QWORD *a1, _QWORD *a2)
+char *__fastcall std::vector<std::shared_ptr<PeoplePaneViewInfo>>::push_back(_QWORD *a1, HSTRING_HEADER *a2)
 {
   __int64 v3; // rdx
   char *result; // rax
@@ -22,11 +22,11 @@ char *__fastcall std::vector<std::shared_ptr<PeoplePaneViewInfo>>::push_back(_QW
   }
   *(_QWORD *)v3 = 0LL;
   *(_QWORD *)(v3 + 8) = 0LL;
-  *(_QWORD *)v3 = *a2;
-  result = (char *)a2[1];
+  *(_QWORD *)v3 = a2->Reserved.Reserved1;
+  result = *(char **)&a2->Reserved.Reserved2[8];
   *(_QWORD *)(v3 + 8) = result;
-  *a2 = 0LL;
-  a2[1] = 0LL;
+  a2->Reserved.Reserved1 = 0LL;
+  *(_QWORD *)&a2->Reserved.Reserved2[8] = 0LL;
   a1[1] += 16LL;
   return result;
 }

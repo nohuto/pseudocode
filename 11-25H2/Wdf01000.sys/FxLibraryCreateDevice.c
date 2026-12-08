@@ -25,12 +25,19 @@ __int64 __fastcall FxLibraryCreateDevice(_UNICODE_STRING *DeviceName)
     {
       break;
     }
-    Device = IoCreateDevice(FxLibraryGlobals.DriverObject, 0, DeviceName, FILE_DEVICE_UNKNOWN, 0, 0, &qword_1400C7E78);
+    Device = IoCreateDevice(
+               FxLibraryGlobals.DriverObject,
+               0,
+               DeviceName,
+               FILE_DEVICE_UNKNOWN,
+               0,
+               0,
+               &FxLibraryGlobals.LibraryDeviceObject);
     if ( Device != STATUS_OBJECT_NAME_COLLISION )
     {
       if ( Device >= 0 )
       {
-        qword_1400C7E78->Flags &= ~0x80u;
+        FxLibraryGlobals.LibraryDeviceObject->Flags &= ~0x80u;
       }
       Pool2 = (_KEVENT *)ExAllocatePool2(0x40uLL, 0x38uLL, 'rDxF');
       v7 = (FxCompanionLibrary *)Pool2;
@@ -46,7 +53,7 @@ __int64 __fastcall FxLibraryCreateDevice(_UNICODE_STRING *DeviceName)
       {
         v7 = 0LL;
       }
-      qword_1400C8090 = v7;
+      FxLibraryGlobals.CompanionLibrary = v7;
       if ( v7 )
       {
         return 0;

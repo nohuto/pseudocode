@@ -43,13 +43,13 @@ __int64 __fastcall PnpInsertEventInQueue(__int64 a1)
   __int64 v11; // rax
   __int64 v12; // rax
   __int64 v13; // r9
-  __int128 Destination; // [rsp+60h] [rbp-48h] BYREF
+  GUID Destination; // [rsp+60h] [rbp-48h] BYREF
 
   Destination = NullGuid;
   ActivityIdThread = IoGetActivityIdThread();
   if ( ActivityIdThread )
   {
-    Destination = (__int128)*ActivityIdThread;
+    Destination = *ActivityIdThread;
   }
   else if ( PnpIsSafeToExamineUserModeTeb()
          && KeGetPcr()->NtTib.$CA37915D5C870FB789FDB4E1DFAF4AA9::$0C350721555332B8E5F23F027599D251::Self )
@@ -61,7 +61,7 @@ __int64 __fastcall PnpInsertEventInQueue(__int64 a1)
   }
   v5 = 0;
   Pool2 = 0LL;
-  *(_OWORD *)(a1 + 88) = Destination;
+  *(GUID *)(a1 + 88) = Destination;
   if ( (byte_140EF466B & 0x10) != 0 )
   {
     v9 = (_QWORD *)(a1 + 120);

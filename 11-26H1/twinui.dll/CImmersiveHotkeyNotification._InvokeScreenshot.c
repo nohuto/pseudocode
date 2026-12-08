@@ -24,7 +24,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_InvokeScreenshot(__int64 a1)
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v10);
+  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v10);
   v3 = IUnknown_QueryService(
          *v2,
          &GUID_be4114d1_997a_4708_8230_0e45a7b3df81,

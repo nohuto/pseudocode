@@ -48,45 +48,43 @@ __int64 __fastcall CPerStreamVolumeAudioSession::PersistSessionConfiguration(CPe
   __int64 v25; // rcx
   __int64 v26; // r8
   __int64 v27; // r9
-  __int128 v28; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v29; // [rsp+40h] [rbp-10h]
+  PROPVARIANT v28; // [rsp+30h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
-  SAFEARRAY *v31; // [rsp+90h] [rbp+40h] BYREF
-  SAFEARRAY *v32; // [rsp+98h] [rbp+48h] BYREF
+  SAFEARRAY *v30; // [rsp+90h] [rbp+40h] BYREF
+  SAFEARRAY *v31; // [rsp+98h] [rbp+48h] BYREF
 
   if ( !*((_QWORD *)this + 116) || !*((_BYTE *)this + 920) || !_InterlockedExchange((volatile __int32 *)this + 244, 0) )
   {
     return 0LL;
   }
-  v31 = (SAFEARRAY *)(((__int64 (__fastcall *)(void ***))ATL::g_strmgr[3])(&ATL::g_strmgr) + 24);
-  v3 = CAudioSessionInstanceId::ToPersistedString((const void **)this + 73, (const void **)&v31, 1);
+  v30 = (SAFEARRAY *)(((__int64 (__fastcall *)(void ***))ATL::g_strmgr[3])(&ATL::g_strmgr) + 24);
+  v3 = CAudioSessionInstanceId::ToPersistedString((const void **)this + 73, (const void **)&v30, 1);
   v4 = v3;
   if ( v3 >= 0 )
   {
-    v28 = 0LL;
-    v29 = 0LL;
-    LOWORD(v28) = 4;
+    memset(&v28, 0, sizeof(v28));
+    v28.vt = 4;
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 736));
-    DWORD2(v28) = *((_DWORD *)this + 194);
+    v28.lVal = *((_DWORD *)this + 194);
     if ( this != (CPerStreamVolumeAudioSession *)-736LL )
     {
       LeaveCriticalSection((LPCRITICAL_SECTION)((char *)this + 736));
     }
     v5 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
-    v6 = v31;
+    v6 = v30;
     if ( *v5 > 4u && tlgKeywordOn((__int64)v5, 2LL) )
     {
-      LODWORD(v31) = DWORD2(v28);
-      v32 = v6;
+      LODWORD(v30) = v28.lVal;
+      v31 = v6;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
         v16,
         byte_1801B52A2,
         v17,
         v18,
-        (const wchar_t **)&v32,
-        (__int64)&v31);
+        (const wchar_t **)&v31,
+        (__int64)&v30);
     }
-    v7 = (*(__int64 (__fastcall **)(_QWORD, void *, __int128 *))(**((_QWORD **)this + 116) + 48LL))(
+    v7 = (*(__int64 (__fastcall **)(_QWORD, void *, PROPVARIANT *))(**((_QWORD **)this + 116) + 48LL))(
            *((_QWORD *)this + 116),
            &PKEY_AudioSession_MasterVolume,
            &v28);
@@ -98,12 +96,12 @@ __int64 __fastcall CPerStreamVolumeAudioSession::PersistSessionConfiguration(CPe
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
         (const char *)(unsigned int)v7);
     }
-    v32 = 0LL;
+    v31 = 0LL;
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 736));
     v8 = *((_DWORD *)this + 222);
     if ( v8 )
     {
-      v19 = ATL::CComSafeArray<float,4>::Create(&v32, v8);
+      v19 = ATL::CComSafeArray<float,4>::Create(&v31, v8);
       if ( v19 >= 0 )
       {
         v20 = 0;
@@ -111,8 +109,8 @@ __int64 __fastcall CPerStreamVolumeAudioSession::PersistSessionConfiguration(CPe
         {
           while ( 1 )
           {
-            LODWORD(v31) = *(_DWORD *)(*((_QWORD *)this + 112) + 4LL * v20);
-            v21 = ATL::CComSafeArray<float,4>::SetAt(&v32, v20, &v31);
+            LODWORD(v30) = *(_DWORD *)(*((_QWORD *)this + 112) + 4LL * v20);
+            v21 = ATL::CComSafeArray<float,4>::SetAt(&v31, v20, &v30);
             if ( v21 < 0 )
             {
               break;
@@ -146,16 +144,16 @@ LABEL_13:
     v10 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
     if ( *v10 > 4u && tlgKeywordOn((__int64)v10, 2LL) )
     {
-      *(_QWORD *)&v28 = *((_QWORD *)this + 112);
-      WORD4(v28) = *((_WORD *)this + 444);
-      v31 = v6;
+      *(_QWORD *)&v28.vt = *((_QWORD *)this + 112);
+      v28.iVal = *((_WORD *)this + 444);
+      v30 = v6;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperArray<4>>(
         v22,
         byte_1801B523A,
         v23,
         v24,
-        (const wchar_t **)&v31,
-        (__int64 *)&v28);
+        (const wchar_t **)&v30,
+        &v28);
     }
     if ( this != (CPerStreamVolumeAudioSession *)-736LL )
     {
@@ -163,10 +161,9 @@ LABEL_13:
     }
     if ( v9 )
     {
-      *(_QWORD *)&v28 = 8196LL;
-      v29 = 0LL;
-      *((_QWORD *)&v28 + 1) = v32;
-      v15 = (*(__int64 (__fastcall **)(_QWORD, void *, __int128 *))(**((_QWORD **)this + 116) + 48LL))(
+      *(_QWORD *)&v28.vt = 8196LL;
+      *(_OWORD *)&v28.decVal.Lo32 = (unsigned __int64)v31;
+      v15 = (*(__int64 (__fastcall **)(_QWORD, void *, PROPVARIANT *))(**((_QWORD **)this + 116) + 48LL))(
               *((_QWORD *)this + 116),
               &PKEY_AudioSession_ChannelVolume,
               &v28);
@@ -179,16 +176,15 @@ LABEL_13:
           (const char *)(unsigned int)v15);
       }
     }
-    ATL::CComSafeArray<float,4>::Destroy(&v32);
-    v28 = 0LL;
-    v29 = 0LL;
-    LOWORD(v28) = 11;
+    ATL::CComSafeArray<float,4>::Destroy(&v31);
+    memset(&v28, 0, sizeof(v28));
+    v28.vt = 11;
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 736));
     v11 = *((_DWORD *)this + 195) == 0;
-    WORD4(v28) = -1;
+    v28.iVal = -1;
     if ( v11 )
     {
-      WORD4(v28) = 0;
+      v28.iVal = 0;
     }
     if ( this != (CPerStreamVolumeAudioSession *)-736LL )
     {
@@ -197,17 +193,17 @@ LABEL_13:
     v12 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
     if ( *v12 > 4u && tlgKeywordOn((__int64)v12, 2LL) )
     {
-      LOBYTE(v31) = WORD4(v28) == 0xFFFF;
-      v32 = v6;
+      LOBYTE(v30) = v28.iVal == 0xFFFF;
+      v31 = v6;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<1>>(
         v25,
         byte_1801B51E4,
         v26,
         v27,
-        (const wchar_t **)&v32,
-        (__int64)&v31);
+        (const wchar_t **)&v31,
+        (__int64)&v30);
     }
-    v13 = (*(__int64 (__fastcall **)(_QWORD, void *, __int128 *))(**((_QWORD **)this + 116) + 48LL))(
+    v13 = (*(__int64 (__fastcall **)(_QWORD, void *, PROPVARIANT *))(**((_QWORD **)this + 116) + 48LL))(
             *((_QWORD *)this + 116),
             &PKEY_AudioSession_Mute,
             &v28);
@@ -236,6 +232,6 @@ LABEL_13:
     4273LL,
     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
     (const char *)(unsigned int)v3);
-  ATL::CStringData::Release((ATL::CStringData *)&v31[-1].cLocks);
+  ATL::CStringData::Release((ATL::CStringData *)&v30[-1].cLocks);
   return v4;
 }

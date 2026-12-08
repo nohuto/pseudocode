@@ -28,8 +28,8 @@
 bool FsRtlInitSystem()
 {
   __int64 i; // rdi
-  _QWORD *v1; // rbx
-  __int64 v2; // rax
+  _ERESOURCE *v1; // rbx
+  ULONG_PTR v2; // rax
   KSPIN_LOCK *v3; // rbp
   unsigned __int16 *v4; // rax
   __int64 v5; // r14
@@ -44,18 +44,18 @@ bool FsRtlInitSystem()
   FsRtlPagingIoResources = (__int64)ExAllocatePoolWithTag((POOL_TYPE)1552, 0x680uLL, 'trSF');
   for ( i = 0LL; i != 16; ++i )
   {
-    v1 = (_QWORD *)(FsRtlPagingIoResources + 104 * i);
+    v1 = (_ERESOURCE *)(FsRtlPagingIoResources + 104 * i);
     if ( (unsigned __int64)v1 < 0xFFFF800000000000uLL || MmDeterminePoolType(FsRtlPagingIoResources + 104 * i) == 256 )
     {
       ExpTraceLogBadResourceAddress((__int64)v1, retaddr);
     }
-    memset_0(v1, 0, 0x68uLL);
+    memset_0(v1, 0, sizeof(_ERESOURCE));
     v2 = 0LL;
-    v1[1] = v1;
-    *v1 = v1;
-    v1[4] = 0LL;
-    v1[5] = 0LL;
-    v1[12] = 0LL;
+    v1->SystemResourcesList.Blink = &v1->SystemResourcesList;
+    v1->SystemResourcesList.Flink = &v1->SystemResourcesList;
+    v1->SharedWaiters = 0LL;
+    v1->ExclusiveWaiters = 0LL;
+    v1->SpinLock = 0LL;
     if ( (NtGlobalFlag & 0x2000) != 0 )
     {
       v3 = RtlpStackTraceDatabase;
@@ -75,8 +75,8 @@ bool FsRtlInitSystem()
       }
       v2 = v7;
     }
-    v1[11] = v2;
-    *((_DWORD *)v1 + 21) = -1;
+    v1->CreatorBackTraceIndex = v2;
+    HIDWORD(v1->Reserved2) = -1;
     ExpAddResourceToSystemResourceList(v1);
     __incgsdword(0x9118u);
     if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )

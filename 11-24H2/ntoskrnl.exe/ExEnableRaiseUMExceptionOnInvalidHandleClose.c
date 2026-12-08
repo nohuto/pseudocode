@@ -12,7 +12,7 @@ __int64 __fastcall ExEnableRaiseUMExceptionOnInvalidHandleClose(__int64 a1, int 
   struct _KTHREAD *CurrentThread; // rsi
 
   CurrentThread = KeGetCurrentThread();
-  ExpLockHandleTableExclusive(a1, (__int64)CurrentThread);
+  ExpLockHandleTableExclusive(a1, CurrentThread);
   if ( a2 )
   {
     if ( a2 == 1 )

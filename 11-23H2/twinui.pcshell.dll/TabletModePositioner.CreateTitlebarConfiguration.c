@@ -27,16 +27,16 @@ __int64 __fastcall TabletModePositioner::CreateTitlebarConfiguration(
   __int64 v7; // r8
   int *v8; // r9
   _DWORD *v9; // rcx
-  _DWORD *v10; // r9
+  GUID *v10; // r9
   const struct _GUID *v11; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile int *v14; // [rsp+30h] [rbp+8h] BYREF
+  struct IApplicationView *v14; // [rsp+30h] [rbp+8h] BYREF
 
-  v14 = (volatile int *)a1;
+  v14 = a1;
   v3 = 0;
   *a2 = 0LL;
   Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((__int64 *)&v14);
-  v6 = v14;
+  v6 = (volatile int *)v14;
   if ( v14 )
   {
     if ( TitlebarOverlayHelpers::OverlayTitlebarsInTabletMode(v5, v4) )
@@ -86,7 +86,7 @@ __int64 __fastcall TabletModePositioner::CreateTitlebarConfiguration(
     {
       goto LABEL_15;
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+    (*(void (__fastcall **)(struct IApplicationViewTitlebarConfiguration *))(*(_QWORD *)*a2 + 8LL))(*a2);
     goto LABEL_15;
   }
   v3 = -2147024882;
@@ -96,6 +96,6 @@ __int64 __fastcall TabletModePositioner::CreateTitlebarConfiguration(
     (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodepositioner.cpp",
     (const char *)0x8007000ELL);
 LABEL_15:
-  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease((volatile int **)&v14);
   return v3;
 }

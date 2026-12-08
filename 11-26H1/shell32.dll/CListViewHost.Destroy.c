@@ -54,7 +54,7 @@ __int64 __fastcall CListViewHost::Destroy(CListViewHost *this)
         0LL,
         &PROPID_ACC_NAME,
         1);
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 132);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 132);
     }
     v6 = (HWND)*((_QWORD *)this + 100);
     if ( v6 )
@@ -62,14 +62,14 @@ __int64 __fastcall CListViewHost::Destroy(CListViewHost *this)
       v7 = (HWND)SendMessageW(v6, 0x101Fu, 0LL, 0LL);
       if ( v7 )
       {
-        RemoveWindowSubclass(v7, CListViewHost::s_HeaderSubclassWndProc, 0LL);
+        RemoveWindowSubclass(v7, (SUBCLASSPROC)CListViewHost::s_HeaderSubclassWndProc, 0LL);
       }
-      RemoveWindowSubclass(*((HWND *)this + 100), CListViewHost::s_ListViewSubclassWndProc, 0LL);
+      RemoveWindowSubclass(*((HWND *)this + 100), (SUBCLASSPROC)CListViewHost::s_ListViewSubclassWndProc, 0LL);
     }
     v8 = (HWND)*((_QWORD *)this + 99);
     if ( v8 )
     {
-      RemoveWindowSubclass(v8, CListViewHost::s_ViewSubclassWndProc, 0LL);
+      RemoveWindowSubclass(v8, (SUBCLASSPROC)CListViewHost::s_ViewSubclassWndProc, 0LL);
     }
     v9 = *((_QWORD *)this + 10);
     *((_QWORD *)this + 10) = 0LL;

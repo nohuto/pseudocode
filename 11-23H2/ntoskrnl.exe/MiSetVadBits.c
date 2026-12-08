@@ -15,7 +15,7 @@ void __fastcall MiSetVadBits(__int64 a1)
   _KPROCESS *Process; // rcx
   __int64 v5; // rsi
   __int64 v6; // rax
-  _QWORD *v7; // r9
+  _RTL_BITMAP_EX *v7; // r9
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // r10
   int v10; // r14d
@@ -32,18 +32,18 @@ void __fastcall MiSetVadBits(__int64 a1)
     v6 = 0LL;
     do
     {
-      v7 = (_QWORD *)(v5 + 72 * v6);
-      v8 = (unsigned __int64)(-524288 * qword_140C67128 + (v7[1] << 19)) >> 16;
+      v7 = (_RTL_BITMAP_EX *)(v5 + 72 * v6);
+      v8 = (unsigned __int64)(-524288 * qword_140C67128 + ((__int64)v7->Buffer << 19)) >> 16;
       if ( v3 >= v8 )
       {
-        v9 = v8 + *v7;
+        v9 = v8 + v7->SizeOfBitMap;
         if ( v2 < v9 )
         {
           v10 = 0;
           v11 = v2;
           if ( v2 < v8 )
           {
-            v11 = (unsigned __int64)(-524288 * qword_140C67128 + (v7[1] << 19)) >> 16;
+            v11 = (unsigned __int64)(-524288 * qword_140C67128 + ((__int64)v7->Buffer << 19)) >> 16;
             v10 = 1;
           }
           if ( v3 >= v9 )
@@ -55,7 +55,7 @@ void __fastcall MiSetVadBits(__int64 a1)
           {
             v12 = v3;
           }
-          RtlSetBitsEx((__int64)v7, v11 - v8, v12 - v11 + 1);
+          RtlSetBitsEx(v7, v11 - v8, v12 - v11 + 1);
           if ( !v10 )
           {
             break;

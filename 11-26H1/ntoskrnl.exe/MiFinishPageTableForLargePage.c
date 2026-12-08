@@ -18,7 +18,7 @@ void __fastcall MiFinishPageTableForLargePage(__int64 a1)
   __int64 v6; // rdi
   __int64 v7; // rax
   bool v8; // zf
-  unsigned int v9; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *(_QWORD *)(a1 + 16) )
   {
@@ -38,7 +38,7 @@ void __fastcall MiFinishPageTableForLargePage(__int64 a1)
         PteShadow = MiReadPteShadow((unsigned __int64)v4, *v4);
       }
       v6 = 48 * ((PteShadow >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v9 = 0;
+      v9.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
       {
         do

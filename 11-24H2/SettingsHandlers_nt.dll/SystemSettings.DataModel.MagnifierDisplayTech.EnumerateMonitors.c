@@ -157,7 +157,7 @@ void __fastcall SystemSettings::DataModel::MagnifierDisplayTech::EnumerateMonito
       v8 = -2147024882;
       if ( v6 )
       {
-        v9 = _BuildDisplayIndex((__int64)pathArray_8[0], v7, numPathArrayElements, &v24);
+        v9 = _BuildDisplayIndex(pathArray_8[0], v7, numPathArrayElements, &v24);
         v8 = v9;
         if ( v9 < 0 )
         {

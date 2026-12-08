@@ -15,11 +15,9 @@ _QWORD *__fastcall MiReferenceOwningSession(ULONG_PTR a1)
   __int64 TopLevelPfn; // rax
   unsigned __int64 v3; // rbx
   _QWORD *v4; // rbx
-  __int128 v6; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v7; // [rsp+30h] [rbp-18h]
+  _KLOCK_QUEUE_HANDLE v6; // [rsp+20h] [rbp-28h] BYREF
 
-  v6 = 0LL;
-  v7 = 0LL;
+  memset(&v6, 0, sizeof(v6));
   TopLevelPfn = MiGetTopLevelPfn(a1);
   if ( (*(_QWORD *)(TopLevelPfn + 24) & 0x4000000000000000LL) != 0 )
   {
@@ -38,7 +36,7 @@ _QWORD *__fastcall MiReferenceOwningSession(ULONG_PTR a1)
     if ( MiTryToAcquireExpansionLockAtDpc(&v6) )
     {
       v4 = MiSelectSessionAttachProcess(v3);
-      KxReleaseQueuedSpinLock((signed __int64)&v6);
+      KxReleaseQueuedSpinLock(&v6);
       return v4;
     }
   }

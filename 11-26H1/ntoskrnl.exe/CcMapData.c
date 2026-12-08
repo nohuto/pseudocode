@@ -57,7 +57,7 @@ BOOLEAN __stdcall CcMapData(
     v14 = Flags;
     LOBYTE(Flags) = 1;
     result = CcPinFileData(
-               (__int64)FileObject,
+               FileObject,
                (__int64 *)FileOffset,
                Length,
                *(struct _KLOCK_ENTRIES **)&Flags,

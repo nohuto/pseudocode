@@ -196,7 +196,7 @@ LABEL_34:
     {
       goto LABEL_10;
     }
-    NetioCopyOpaqueNetBufferListInformation((__int64)v10, (__int64)FragmentNetBufferList);
+    NetioCopyOpaqueNetBufferListInformation(v10, FragmentNetBufferList);
     if ( byte_140122870 )
     {
       v10->NetBufferListInfo[13] = FragmentNetBufferList->NetBufferListInfo[13];

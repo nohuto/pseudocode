@@ -13,14 +13,14 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::scoped_input_iterable<winrt
         __m128i *a2)
 {
   __int64 v3; // rbx
-  __int64 *v4; // rsi
+  RTL_SRWLOCK *v4; // rsi
   unsigned int v5; // ebp
   __int64 v6; // r14
   __int64 v7; // r15
   __int64 v9; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = *(_QWORD *)(a1 + 32);
-  v4 = (__int64 *)a2->m128i_i64[0];
+  v4 = (RTL_SRWLOCK *)a2->m128i_i64[0];
   v5 = _mm_cvtsi128_si32(_mm_srli_si128(*a2, 8));
   if ( v5 >= (unsigned int)((*(_QWORD *)(a1 + 40) - v3) >> 4) )
   {

@@ -43,8 +43,12 @@ char *__fastcall NtfsGrowLookupStack(_LIST_ENTRY *a1, __int64 a2, __int64 a3, _Q
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x140FE3u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1314787LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 184),
+        1314787LL);
     }
     v4 = v6 + 14;
     *(_WORD *)(a2 + 744) = v6 + 14;

@@ -10,9 +10,9 @@
 
 __int64 __fastcall CExeDropTarget::DragLeave(struct IDataObject **this)
 {
-  __int64 *v1; // rbx
+  IUnknown *v1; // rbx
 
-  v1 = (__int64 *)(this + 71);
+  v1 = (IUnknown *)(this + 71);
   RemoveDescriptionFromDataObject(this[71], g_cfDropDescription);
   SafeRelease<IViewSettings>(v1);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ExeDropTarget_AsyncFriendlyName_61501351>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ExeDropTarget_AsyncFriendlyName_61501351>::GetImpl'::`2'::impl) )

@@ -70,8 +70,8 @@ __int64 __fastcall HvpMarkCellDirty(ULONG_PTR BugCheckParameter3, ULONG_PTR BugC
 {
   ULONG_PTR v4; // rdi
   int v6; // eax
-  __int64 v10; // rax
-  __int64 v11; // r14
+  __int64 *v10; // rax
+  __int64 *v11; // r14
   unsigned __int64 CellFlat; // rax
   int *v13; // r8
   int v14; // r14d
@@ -90,15 +90,15 @@ __int64 __fastcall HvpMarkCellDirty(ULONG_PTR BugCheckParameter3, ULONG_PTR BugC
   }
   if ( !a3 )
   {
-    v10 = KeAbPreAcquire(BugCheckParameter3 + 80, 0LL, 0LL);
+    v10 = (__int64 *)KeAbPreAcquire(BugCheckParameter3 + 80, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter3 + 80), 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(BugCheckParameter3 + 80, v10, BugCheckParameter3 + 80);
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(BugCheckParameter3 + 80), v10, BugCheckParameter3 + 80);
     }
     if ( v11 )
     {
-      *(_BYTE *)(v11 + 18) = 1;
+      *((_BYTE *)v11 + 18) = 1;
     }
   }
   if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
@@ -115,7 +115,7 @@ __int64 __fastcall HvpMarkCellDirty(ULONG_PTR BugCheckParameter3, ULONG_PTR BugC
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter3 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter3 + 80));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80));
       }
       KeAbPostRelease(BugCheckParameter3 + 80);
     }
@@ -146,7 +146,7 @@ __int64 __fastcall HvpMarkCellDirty(ULONG_PTR BugCheckParameter3, ULONG_PTR BugC
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter3 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter3 + 80));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80));
       }
       KeAbPostRelease(BugCheckParameter3 + 80);
     }

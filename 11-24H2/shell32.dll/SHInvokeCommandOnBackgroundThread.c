@@ -27,7 +27,7 @@ __int64 __fastcall SHInvokeCommandOnBackgroundThread(
   int v7; // esi
   __int64 v12; // rdx
   int Error; // edi
-  __int64 v14; // rcx
+  const WCHAR *v14; // rcx
   LPSTREAM *v15; // rbx
   DWORD MessagePos; // eax
   LPSTREAM *ppStm[5]; // [rsp+20h] [rbp-28h] BYREF
@@ -39,7 +39,7 @@ __int64 __fastcall SHInvokeCommandOnBackgroundThread(
   {
     return (unsigned int)Error;
   }
-  v14 = (__int64)lpWideCharStr;
+  v14 = lpWideCharStr;
   v15 = ppStm[0];
   if ( !lpWideCharStr )
   {
@@ -47,7 +47,7 @@ __int64 __fastcall SHInvokeCommandOnBackgroundThread(
 LABEL_6:
     if ( a7 )
     {
-      Error = _AllocString<CTCoAllocPolicy>(v14, v12, a7, (char **)v15 + 5);
+      Error = _AllocString<CTCoAllocPolicy>((__int64)v14, v12, a7, (char **)v15 + 5);
       if ( Error < 0 )
       {
         goto LABEL_21;
@@ -75,24 +75,32 @@ LABEL_6:
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_45080165>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_45080165>::GetImpl'::`2'::impl) )
     {
       SHGetThreadRef((IUnknown **)v15 + 8);
-      if ( TrySubmitThreadpoolCallback(s_BackgroundInvokeThreadPoolCallback, v15, 0LL) )
+      if ( TrySubmitThreadpoolCallback((PTP_SIMPLE_CALLBACK)s_BackgroundInvokeThreadPoolCallback, v15, 0LL) )
       {
         return 0;
       }
       Error = ResultFromKnownLastError();
-      SafeRelease<IViewSettings>((__int64 *)v15 + 8);
+      SafeRelease<IViewSettings>((IUnknown *)v15 + 8);
       goto LABEL_21;
     }
     LODWORD(ppStm[0]) = 0;
     v15[10] = (LPSTREAM)ppStm;
-    if ( !SHCreateThread(s_DoInvokeVerb, v15, a2 != 0LL ? 106 : 42, s_DoInvokeVerbSync) )
+    if ( !SHCreateThread(
+            (LPTHREAD_START_ROUTINE)s_DoInvokeVerb,
+            v15,
+            a2 != 0LL ? 106 : 42,
+            (LPTHREAD_START_ROUTINE)s_DoInvokeVerbSync) )
     {
       Error = ResultFromKnownLastError();
       if ( Error != -2147024809 )
       {
         goto LABEL_19;
       }
-      if ( !SHCreateThread(s_DoInvokeVerb, v15, 0x28u, s_DoInvokeVerbSync) )
+      if ( !SHCreateThread(
+              (LPTHREAD_START_ROUTINE)s_DoInvokeVerb,
+              v15,
+              0x28u,
+              (LPTHREAD_START_ROUTINE)s_DoInvokeVerbSync) )
       {
         Error = ResultFromKnownLastError();
 LABEL_19:

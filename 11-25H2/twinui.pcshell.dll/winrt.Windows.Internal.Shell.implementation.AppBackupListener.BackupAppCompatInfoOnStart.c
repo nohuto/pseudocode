@@ -49,19 +49,18 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   void *v23[4]; // [rsp+180h] [rbp-B8h] BYREF
   void *v24[4]; // [rsp+1A0h] [rbp-98h] BYREF
   _OWORD v25[2]; // [rsp+1C0h] [rbp-78h] BYREF
-  void *v26[4]; // [rsp+1E0h] [rbp-58h] BYREF
-  void *v27[4]; // [rsp+200h] [rbp-38h] BYREF
+  _RTL_CRITICAL_SECTION v26; // [rsp+1E0h] [rbp-58h] BYREF
 
   try
   {
     v21 = 0LL;
     si128 = _mm_load_si128((const __m128i *)&_xmm);
     LOWORD(v21) = 0;
-    wil::ExpandEnvironmentStringsW<std::wstring,256>(v27, (__int64)L"%windir%\\appcompat\\Backup");
+    wil::ExpandEnvironmentStringsW<std::wstring,256>((void **)&v26.SpinCount, (__int64)L"%windir%\\appcompat\\Backup");
     CompatJsonFileNameForThisUser = winrt::Windows::Internal::Shell::implementation::AppBackupListener::GetCompatJsonFileNameForThisUser(
                                       (__int64)this,
                                       v25);
-    v3 = std::operator+<unsigned short>((char *)v23, v27, L"\\");
+    v3 = std::operator+<unsigned short>((char *)v23, &v26.SpinCount, L"\\");
     v4 = std::operator+<unsigned short>((__int64 *)v24, v3, CompatJsonFileNameForThisUser);
     std::wstring::operator=((__int64)&v21, (__int64)v4);
     std::wstring::_Tidy_deallocate(v24);
@@ -87,14 +86,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       *(_WORD *)v11 = 0;
       std::wstring::_Tidy_deallocate(v23);
       std::filesystem::path::path(v24, (__int64 *)&off_1807954B0);
-      std::filesystem::operator/((std::filesystem *)v26, (__int64)v25, (std::filesystem::path *)v24);
+      std::filesystem::operator/((std::filesystem *)&v26, (__int64)v25, (std::filesystem::path *)v24);
       v18 = 0LL;
-      std::wstring::wstring((__int64)v23, (__int64)v26);
+      std::wstring::wstring((__int64)v23, &v26);
       v13 = std::filesystem::exists((std::filesystem *)v23, v12);
       std::wstring::_Tidy_deallocate(v23);
       if ( v13 )
       {
-        std::fstream::fstream(v20, v26);
+        std::fstream::fstream(v20, &v26);
         std::istream::operator>>((__int64)v20, (__int64)&v18);
         std::fstream::`vbase destructor'((__int64)v20);
       }
@@ -102,11 +101,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       {
         winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppCompatInfoAsync(v14, &v21);
       }
-      std::wstring::_Tidy_deallocate(v26);
+      std::wstring::_Tidy_deallocate((void **)&v26.DebugInfo);
       std::wstring::_Tidy_deallocate(v24);
       std::wstring::_Tidy_deallocate((void **)v25);
     }
-    std::wstring::_Tidy_deallocate(v27);
+    std::wstring::_Tidy_deallocate((void **)&v26.SpinCount);
   }
   catch ( ... )
   {

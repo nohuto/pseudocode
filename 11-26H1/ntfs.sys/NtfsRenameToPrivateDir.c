@@ -338,7 +338,14 @@ LABEL_129:
     }
     if ( !*(_WORD *)(v11 + 656) )
     {
-      NtfsBuildNormalizedNameWithTxfIsolation(a1, *(_QWORD *)(v11 + 184), v11, 0, 0LL, 0LL, (_OWORD *)(v11 + 656));
+      NtfsBuildNormalizedNameWithTxfIsolation(
+        a1,
+        *(_QWORD *)(v11 + 184),
+        v11,
+        0,
+        0LL,
+        0LL,
+        (UNICODE_STRING *)(v11 + 656));
     }
     if ( v102
       && *(_WORD *)v102 == 1795

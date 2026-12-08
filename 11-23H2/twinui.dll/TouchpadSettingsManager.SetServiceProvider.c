@@ -23,7 +23,7 @@ __int64 __fastcall TouchpadSettingsManager::SetServiceProvider(
     a3,
     a4);
   EnterCriticalSection((LPCRITICAL_SECTION)(v5 + 16));
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)v5, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)v5, a2);
   if ( v5 != (char *)-16LL )
   {
     LeaveCriticalSection((LPCRITICAL_SECTION)(v5 + 16));

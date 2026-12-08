@@ -45,7 +45,7 @@ __int64 __fastcall CWin32ApplicationView::v_SetCloak(__int64 a1, int a2, int a3)
   HWND v28; // rax
   int v29; // ebx
   __int128 v30; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v31; // [rsp+40h] [rbp-30h] BYREF
+  struct tagRECT v31; // [rsp+40h] [rbp-30h] BYREF
   unsigned __int16 *v32; // [rsp+50h] [rbp-20h] BYREF
   __int64 v33; // [rsp+58h] [rbp-18h]
   __int64 v34; // [rsp+60h] [rbp-10h]

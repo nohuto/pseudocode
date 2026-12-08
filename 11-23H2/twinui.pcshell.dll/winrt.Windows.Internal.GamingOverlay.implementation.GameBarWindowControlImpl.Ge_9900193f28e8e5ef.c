@@ -18,17 +18,17 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   int v3; // eax
   LONG WindowLongW; // ebx
   DWORD LastError; // eax
-  bool v6; // bl
+  char v6; // bl
   int v8; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v10; // [rsp+30h] [rbp+8h] BYREF
   HWND hWnd; // [rsp+40h] [rbp+18h] BYREF
 
   v1 = *(_QWORD *)(a1 + 40);
   if ( v1 )
   {
-    v10 = 0LL;
-    v2 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v1 + 32LL))(v1, &v10);
+    v10.Ptr = 0LL;
+    v2 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v1 + 32LL))(v1, &v10);
     if ( v2 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -38,7 +38,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
         (const char *)(unsigned int)v2,
         v8);
     }
-    v3 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v10 + 24LL))(v10, &hWnd);
+    v3 = (*(__int64 (__fastcall **)(PVOID, HWND *))(*(_QWORD *)v10.Ptr + 24LL))(v10.Ptr, &hWnd);
     if ( v3 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -53,7 +53,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
     LastError = GetLastError();
     winrt::check_win32<unsigned long>(LastError);
     v6 = (WindowLongW & 0x8000000) == 0;
-    if ( v10 )
+    if ( v10.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
     }

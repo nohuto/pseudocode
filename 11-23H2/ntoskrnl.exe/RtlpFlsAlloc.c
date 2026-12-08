@@ -84,7 +84,7 @@ __int64 __fastcall RtlpFlsAlloc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, 
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PspTlsContext, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PspTlsContext);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspTlsContext);
     }
     KeAbPostRelease((ULONG_PTR)&PspTlsContext);
     *a5 = v11;
@@ -95,7 +95,7 @@ __int64 __fastcall RtlpFlsAlloc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, 
 LABEL_22:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PspTlsContext, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspTlsContext);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspTlsContext);
   }
   KeAbPostRelease((ULONG_PTR)&PspTlsContext);
   return v7;

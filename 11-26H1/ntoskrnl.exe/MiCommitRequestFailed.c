@@ -26,6 +26,6 @@ void __fastcall MiCommitRequestFailed(__int64 a1)
     && (CurrentThread->MiscFlags & 0x400) == 0
     && (*(_DWORD *)(a1 + 500) & 0x100) != 0 )
   {
-    KeRequestTerminationProcess((__int64)CurrentThread, 1);
+    KeRequestTerminationProcess(CurrentThread, 1);
   }
 }

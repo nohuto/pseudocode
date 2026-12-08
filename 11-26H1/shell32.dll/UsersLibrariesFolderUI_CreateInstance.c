@@ -23,7 +23,7 @@ __int64 __fastcall UsersLibrariesFolderUI_CreateInstance(
   unsigned int v7; // edi
   volatile int *v8; // rdx
   volatile int *v9; // rcx
-  _DWORD *v11; // rcx
+  GUID *v11; // rcx
   __int64 v12; // r8
   __int64 v13; // r8
   int v14; // ebx
@@ -45,7 +45,7 @@ __int64 __fastcall UsersLibrariesFolderUI_CreateInstance(
   if ( v6 >= 0 )
   {
     *a4 = 0LL;
-    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+    if ( InlineIsEqualGUID((GUID *)a3, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *a4 = v12;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);

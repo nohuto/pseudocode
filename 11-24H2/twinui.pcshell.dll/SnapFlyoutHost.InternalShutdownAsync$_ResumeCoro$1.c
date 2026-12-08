@@ -30,7 +30,7 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(char *a1)
   __int64 v2; // rcx
   __int64 v3; // rbx
   __int64 *v4; // rcx
-  _QWORD **v5; // rdi
+  char *v5; // rdi
   __int64 *v6; // rbx
   __int64 v7; // rbx
   __int64 v8; // rdx
@@ -72,7 +72,7 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(char *a1)
         break;
       case 4:
         `wil::resume_foreground<winrt::Windows::System::DispatcherQueue>'::`2'::awaitable::await_resume((__int64)(a1 + 24));
-        v5 = (_QWORD **)(a1 + 56);
+        v5 = a1 + 56;
         v6 = (__int64 *)(a1 + 16);
         winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)a1 + 2, (_QWORD *)a1 + 7);
         if ( *((_QWORD *)a1 + 7) )
@@ -139,10 +139,10 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(char *a1)
             }
           }
           CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)a1 + 8);
-          v5 = (_QWORD **)(a1 + 56);
+          v5 = a1 + 56;
           v6 = (__int64 *)(a1 + 16);
         }
-        winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>(v5);
+        winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>((_QWORD **)v5);
         if ( *v6 )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v6);
@@ -168,6 +168,6 @@ LABEL_26:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

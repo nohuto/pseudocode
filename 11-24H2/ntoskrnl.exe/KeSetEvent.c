@@ -605,7 +605,7 @@ LONG __stdcall KeSetEvent(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
           }
           else
           {
-            KiTryUnwaitThread((__int64)CurrentPrcb, v13, 256LL, 0LL);
+            KiTryUnwaitThread(CurrentPrcb, v13, 256LL, 0LL);
           }
           CurrentPrcb = v45;
           p_WaitListHead = &Event->Header.WaitListHead;
@@ -890,7 +890,7 @@ LABEL_22:
       }
       else
       {
-        KiTryUnwaitThread((__int64)CurrentPrcb, v17, 256LL, 0LL);
+        KiTryUnwaitThread(CurrentPrcb, v17, 256LL, 0LL);
       }
       CurrentPrcb = v45;
     }
@@ -903,6 +903,6 @@ LABEL_14:
   v4 = Wait;
 LABEL_15:
   _InterlockedAnd(&Event->Header.Lock, 0xFFFFFF7F);
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, v4 != 0 ? 3 : 0, 1, v48, v46);
+  KiExitDispatcher(CurrentPrcb, v4 != 0 ? 3 : 0, 1, v48, v46);
   return v47;
 }

@@ -23,22 +23,22 @@ __int64 __fastcall CCDBurn::_SetCachedDriveInfo(const unsigned __int16 *a1, int 
   if ( CachedDriveInfoKey >= 0 )
   {
     RegSetValueExW(hKey, L"Drive Type", 0, 4u, Data, 4u);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       LODWORD(lpData) = *(_DWORD *)Data;
       WPP_SF_SD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xEu,
         (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
         L"Drive Type",
         lpData);
     }
     RegSetValueExW(hKey, L"IsImapiDataBurnSupported", 0, 4u, v10, 4u);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       LODWORD(lpDataa) = *(_DWORD *)v10;
       WPP_SF_SD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xFu,
         (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
         L"IsImapiDataBurnSupported",

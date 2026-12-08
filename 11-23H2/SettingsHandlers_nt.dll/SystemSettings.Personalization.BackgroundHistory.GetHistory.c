@@ -25,7 +25,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetHistor
         struct IInspectable **a2)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rbx
+  void *v5; // rbx
   int v6; // ebx
   unsigned __int64 v7; // r9
   __int64 v8; // rdx
@@ -34,7 +34,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetHistor
   int updated; // eax
   void **v13; // [rsp+20h] [rbp-E0h]
   struct IInspectable *v14; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v15; // [rsp+38h] [rbp-C8h] BYREF
   LPCWSTR pszPath; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v17; // [rsp+48h] [rbp-B8h]
   __int64 v18; // [rsp+50h] [rbp-B0h]
@@ -42,21 +42,21 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetHistor
   wil::details::in1diag3 *retaddr; // [rsp+298h] [rbp+198h]
 
   *a2 = 0LL;
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v15);
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   v4 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v14 = v4;
   v5 = 0LL;
   if ( v4 )
   {
-    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v5 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
     v14 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v14);
   if ( v5 )
   {
-    v15 = v5;
+    v15.Ptr = v5;
     v6 = 0;
   }
   else
@@ -89,7 +89,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetHistor
           if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(pszPath, &v14) >= 0 )
           {
             Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              v15,
+              (__int64)v15.Ptr,
               0,
               (__int64)v14,
               1);
@@ -104,9 +104,9 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetHistor
     if ( updated >= 0 )
     {
       updated = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                  v15,
+                  (__int64)v15.Ptr,
                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                  a2);
+                  (struct IInspectable *)a2);
       v6 = updated;
       if ( updated >= 0 )
       {

@@ -16,7 +16,7 @@
 __int64 __fastcall VmpPauseResumeNotify(__int64 a1, int a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v3; // r14
+  _EX_RUNDOWN_REF *v3; // r14
   struct _KTHREAD *v6; // rax
   unsigned int v7; // eax
   int v8; // esi
@@ -31,7 +31,7 @@ __int64 __fastcall VmpPauseResumeNotify(__int64 a1, int a2)
   int v18; // [rsp+60h] [rbp+30h]
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int64 *)(a1 + 112);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 112);
   v18 = 4;
   --CurrentThread->KernelApcDisable;
   v6 = KeGetCurrentThread();
@@ -58,7 +58,7 @@ __int64 __fastcall VmpPauseResumeNotify(__int64 a1, int a2)
     goto LABEL_31;
   }
   *(_DWORD *)(a1 + 120) = v7 | 1;
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }
@@ -122,7 +122,7 @@ LABEL_28:
 LABEL_29:
   v13 = KeGetCurrentThread();
   --v13->KernelApcDisable;
-  ExAcquirePushLockExclusiveEx((PULONG_PTR)v3, 0);
+  ExAcquirePushLockExclusiveEx(&v3->Count, 0);
   v14 = *(_DWORD *)(a1 + 120) & 0xFFFFFFFE;
   *(_DWORD *)(a1 + 120) = v14;
   if ( v18 != 4 )
@@ -130,7 +130,7 @@ LABEL_29:
     *(_DWORD *)(a1 + 120) = v14 ^ ((unsigned __int8)v14 ^ (unsigned __int8)(2 * v18)) & 6;
   }
 LABEL_31:
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

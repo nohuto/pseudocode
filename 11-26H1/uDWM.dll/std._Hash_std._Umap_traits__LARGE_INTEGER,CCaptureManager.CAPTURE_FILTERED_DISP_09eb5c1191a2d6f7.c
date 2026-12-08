@@ -30,7 +30,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_LARGE_INTEGER,CCaptureManager::
   __int64 v14; // rax
   unsigned __int64 v15; // rax
   __int128 v17; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD *v18; // [rsp+30h] [rbp-28h] BYREF
+  char *v18; // [rsp+30h] [rbp-28h] BYREF
   _QWORD *v19; // [rsp+38h] [rbp-20h]
 
   v8 = std::_Conditionally_enabled_hash<__int64,1>::operator()((__int64)a3);

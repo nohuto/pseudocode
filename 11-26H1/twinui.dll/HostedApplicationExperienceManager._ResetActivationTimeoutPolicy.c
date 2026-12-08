@@ -46,7 +46,7 @@ __int64 __fastcall HostedApplicationExperienceManager::_ResetActivationTimeoutPo
       1227LL,
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
       (const char *)0x80070490LL);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v10);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v10);
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
     goto LABEL_12;
   }
@@ -58,7 +58,7 @@ __int64 __fastcall HostedApplicationExperienceManager::_ResetActivationTimeoutPo
       0LL);
   }
   Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::operator=((__int64 *)&v12, (_QWORD *)(v5 + 40));
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v10);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v10);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
   if ( v12 )
   {

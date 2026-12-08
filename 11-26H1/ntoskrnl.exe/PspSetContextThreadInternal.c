@@ -140,11 +140,7 @@ LABEL_14:
             v14 = v28;
             if ( v28 >= 0 && a3 == 1 && a4 == 1 )
             {
-              EtwTiLogSetContextThread(
-                KeGetCurrentThread()->PreviousMode,
-                (__int64)Thread,
-                (__int64)Context,
-                ContextFlags);
+              EtwTiLogSetContextThread(KeGetCurrentThread()->PreviousMode, Thread, (__int64)Context, ContextFlags);
             }
             return v14;
           }

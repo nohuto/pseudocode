@@ -20,7 +20,7 @@
  */
 
 // Hidden C++ exception states: #wind=6
-_QWORD *__fastcall TryGetAudioPumpDspResourceTokenFromTokenList(_QWORD *a1, __int64 **a2)
+_QWORD *__fastcall TryGetAudioPumpDspResourceTokenFromTokenList(struct _GUID *a1, __int64 **a2)
 {
   __int64 *v3; // r14
   __int64 *v4; // rbx
@@ -37,9 +37,9 @@ _QWORD *__fastcall TryGetAudioPumpDspResourceTokenFromTokenList(_QWORD *a1, __in
   {
     if ( v3 == v4 )
     {
-      *a1 = 0LL;
-      a1[1] = 0LL;
-      return a1;
+      *(_QWORD *)&a1->Data1 = 0LL;
+      *(_QWORD *)a1->Data4 = 0LL;
+      return &a1->Data1;
     }
     v11 = 0LL;
     if ( (**(int (__fastcall ***)(__int64, GUID *, __int64 *))*v3)(
@@ -75,11 +75,11 @@ LABEL_6:
     a1,
     *v3);
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    a1 + 1,
+    (struct _GUID *)a1->Data4,
     v9);
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v9);
   wil::com_ptr_t<IAudioPumpDspResourceTrackerToken,wil::err_returncode_policy>::~com_ptr_t<IAudioPumpDspResourceTrackerToken,wil::err_returncode_policy>(&v10);
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v8);
   wil::com_ptr_t<IAudioPumpDspResourceTrackerToken,wil::err_returncode_policy>::~com_ptr_t<IAudioPumpDspResourceTrackerToken,wil::err_returncode_policy>(&v11);
-  return a1;
+  return &a1->Data1;
 }

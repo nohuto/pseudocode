@@ -31,7 +31,7 @@ __int64 __fastcall CCollapsibleDeviceList::Initialize(
   v4 = 0LL;
   memset(v12, 0, 24);
   v7 = -2147467259;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v3, (__int64)a3, &v14, &v13) )
+  if ( Windows::Internal::ResourceString::FindAndSize((HINSTANCE)&_ImageBase, v3, (__int64)a3, &v14, &v13) )
   {
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (__int64)v12,

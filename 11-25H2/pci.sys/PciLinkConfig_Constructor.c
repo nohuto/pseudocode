@@ -53,9 +53,15 @@ __int64 __fastcall PciLinkConfig_Constructor(__int64 a1, __int64 a2, __int16 a3,
   *(_WORD *)a5 = 48;
   *(_WORD *)(a5 + 2) = a3;
   *(_QWORD *)(a5 + 8) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciRefDereferenceNoop);
-  PciGetDriverProxyEndpoint((_QWORD *)(v11 + 24), v12);
-  PciGetDriverProxyEndpoint((_QWORD *)(v13 + 32), (__int64)PciLinkConfigInterfaceSetMaximumLinkBandwidth);
-  PciGetDriverProxyEndpoint((_QWORD *)(v14 + 40), (__int64)PciLinkConfigInterfaceGetLinkInformation);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciRefDereferenceNoop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v11 + 24), v12);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v13 + 32),
+    (__int64)PciLinkConfigInterfaceSetMaximumLinkBandwidth);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v14 + 40),
+    (__int64)PciLinkConfigInterfaceGetLinkInformation);
   return 0LL;
 }

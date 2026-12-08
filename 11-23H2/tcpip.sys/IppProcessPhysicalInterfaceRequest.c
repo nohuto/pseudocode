@@ -439,7 +439,7 @@ LABEL_51:
                       {
                         IoQueueWorkItem(
                           *((PIO_WORKITEM *)v4 + 16),
-                          IppCleanupCompartmentWorkerRoutine,
+                          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
                           DelayedWorkQueue,
                           (PVOID)v4);
                       }

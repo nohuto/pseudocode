@@ -25,7 +25,7 @@ __int64 __fastcall CMountPoint::GetMountPoint(struct IShellItem *a1, struct CMou
                  &pv);
   if ( MountPoint >= 0 )
   {
-    MountPoint = CMountPoint::GetMountPoint((WCHAR *)pv, 1, a2);
+    MountPoint = CMountPoint::GetMountPoint((WCHAR *)pv, 1, (_EVENT_DATA_DESCRIPTOR *)a2);
     CoTaskMemFree(pv);
   }
   return (unsigned int)MountPoint;

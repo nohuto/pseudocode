@@ -112,7 +112,7 @@ __int64 __fastcall CMultitaskingViewFrame::CreateFrame(__int64 a1, __int64 a2, i
   v79.cbSize = 80;
   memset_0(&v79.style, 0, 0x4CuLL);
   v79.lpfnWndProc = (WNDPROC)CWRLImpWndProc<CMultitaskingViewFrame>::s_WndProcBase;
-  v79.hInstance = &_ImageBase;
+  v79.hInstance = (HINSTANCE)&_ImageBase;
   v79.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v79.lpszClassName = L"MultitaskingViewFrame";
   v79.cbWndExtra = 8;
@@ -121,7 +121,7 @@ __int64 __fastcall CMultitaskingViewFrame::CreateFrame(__int64 a1, __int64 a2, i
   memset(v78, 0, 24);
   v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
          v78,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          *(_DWORD *)(a1 + 56));
   LastError = v6;
   if ( v6 < 0 )

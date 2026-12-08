@@ -22,9 +22,9 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
   __int64 v6; // r8
   int *v7; // r9
   DWORD EffectiveBounds; // ebx
-  unsigned int v9; // xmm1_4
-  unsigned int v10; // xmm2_4
-  float v11; // xmm3_4
+  float v9; // xmm1_4
+  ULONG v10; // xmm2_4
+  ULONG v11; // xmm3_4
   signed __int32 WindowClipShape; // eax
   __int64 v14; // rcx
   signed __int32 TightBounds; // eax
@@ -34,7 +34,7 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
   __int64 v19; // rcx
   __int64 j; // rax
   unsigned int v21; // [rsp+20h] [rbp-40h]
-  __int128 v22; // [rsp+30h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR v22; // [rsp+30h] [rbp-30h] BYREF
   __int128 v23; // [rsp+40h] [rbp-20h] BYREF
 
   ContentBounds = CVisual::GetContentBounds((char *)this, (__int64)a2);
@@ -65,9 +65,9 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
       {
         for ( i = 0LL; i < 16; i += 4LL )
         {
-          *(float *)((char *)&v22 + i) = (float)*(int *)((char *)&v23 + i);
+          *(float *)((char *)&v22.Ptr + i) = (float)*(int *)((char *)&v23 + i);
         }
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a2, (float *)&v22);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)a2, &v22);
         goto LABEL_4;
       }
       v21 = 901;
@@ -89,23 +89,24 @@ LABEL_4:
     }
     for ( j = 0LL; j < 16; j += 4LL )
     {
-      *(float *)((char *)&v22 + j) = (float)*(int *)((char *)&v23 + j);
+      *(float *)((char *)&v22.Ptr + j) = (float)*(int *)((char *)&v23 + j);
     }
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a2, (float *)&v22);
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)a2, &v22);
   }
   if ( !*((_BYTE *)this + 890) && *((_QWORD *)this + 88) )
   {
     v22 = 0LL;
     if ( !*((_QWORD *)this + 99) )
     {
-      *(float *)&v9 = (float)*((int *)this + 183);
+      v9 = (float)*((int *)this + 183);
       *(float *)&v10 = (float)*((int *)this + 184);
-      v11 = (float)*((int *)this + 185);
-      *(float *)&v22 = (float)*((int *)this + 182);
-      *(_QWORD *)((char *)&v22 + 4) = __PAIR64__(v10, v9);
-      *((float *)&v22 + 3) = v11;
+      *(float *)&v11 = (float)*((int *)this + 185);
+      *(float *)&v22.Ptr = (float)*((int *)this + 182);
+      *((float *)&v22.Ptr + 1) = v9;
+      v22.Size = v10;
+      v22.Reserved = v11;
 LABEL_9:
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a2, (float *)&v22);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)a2, &v22);
       return EffectiveBounds;
     }
     *(_QWORD *)&v23 = 0LL;

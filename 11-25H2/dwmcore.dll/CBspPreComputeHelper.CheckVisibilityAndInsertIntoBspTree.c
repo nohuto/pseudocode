@@ -56,8 +56,8 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
   int v36; // r10d
   int v37; // r11d
   int PolygonNoRef; // eax
-  struct CPolygon *v39; // r14
-  struct CPolygon *v40; // rsi
+  struct CPolygon *Ptr; // r14
+  CBspNode *v40; // rsi
   int v41; // eax
   CBspNode *v42; // rax
   DWORD v43; // r9d
@@ -69,7 +69,7 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
   __m128 v50; // [rsp+80h] [rbp+7h]
   __m128 v51; // [rsp+90h] [rbp+17h]
   __int32 v52; // [rsp+A0h] [rbp+27h]
-  struct CPolygon *v53; // [rsp+E8h] [rbp+6Fh] BYREF
+  _EVENT_DATA_DESCRIPTOR v53; // [rsp+E8h] [rbp+6Fh] BYREF
 
   v4 = 0;
   v7 = *(bool (__fastcall **)(CVisual *))(*(_QWORD *)a2 + 256LL);
@@ -133,7 +133,7 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
       v23 = *v10;
       v24 = v10[4].m128_i32[0];
       v25 = v10[1];
-      v53 = 0LL;
+      v53.Ptr = 0LL;
       v26 = *((_DWORD *)this + 56);
       v48 = v23;
       v27 = v10[2];
@@ -167,7 +167,7 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
                        v29,
                        a3,
                        &v53);
-      v39 = v53;
+      Ptr = (struct CPolygon *)v53.Ptr;
       v4 = PolygonNoRef;
       if ( PolygonNoRef < 0 )
       {
@@ -175,7 +175,7 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
       }
       else
       {
-        v40 = *(struct CPolygon **)CWatermarkStack<CBspNode *,64,2,10>::GetTopByReference((__int64)this);
+        v40 = *(CBspNode **)CWatermarkStack<CBspNode *,64,2,10>::GetTopByReference((__int64)this);
         if ( v40 )
         {
           goto LABEL_32;
@@ -186,7 +186,7 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
           *((_DWORD *)this + 2) = v41 - 1;
         }
         v42 = (CBspNode *)CBspNode::operator new();
-        if ( !v42 || (v53 = CBspNode::CBspNode(v42, v20), (v40 = v53) == 0LL) )
+        if ( !v42 || (v53.Ptr = (ULONGLONG)CBspNode::CBspNode(v42, v20), (v40 = (CBspNode *)v53.Ptr) == 0LL) )
         {
           v4 = -2147024882;
           v43 = -2147024882;
@@ -194,9 +194,9 @@ __int64 __fastcall CBspPreComputeHelper::CheckVisibilityAndInsertIntoBspTree(
 LABEL_24:
           MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v43, v47, 0LL);
 LABEL_25:
-          if ( v39 )
+          if ( Ptr )
           {
-            (*(void (__fastcall **)(struct CPolygon *))(*(_QWORD *)v39 + 8LL))(v39);
+            (*(void (__fastcall **)(struct CPolygon *))(*(_QWORD *)Ptr + 8LL))(Ptr);
           }
           if ( (v4 & 0x80000000) != 0 )
           {
@@ -209,7 +209,7 @@ LABEL_25:
         if ( PolygonNoRef >= 0 )
         {
 LABEL_32:
-          PolygonNoRef = CBspNode::PushPolygon(v40, v39, v20);
+          PolygonNoRef = CBspNode::PushPolygon(v40, Ptr, v20);
           v4 = PolygonNoRef;
           if ( PolygonNoRef >= 0 )
           {

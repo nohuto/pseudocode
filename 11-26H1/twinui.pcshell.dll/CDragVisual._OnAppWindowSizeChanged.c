@@ -22,24 +22,24 @@ void __fastcall CDragVisual::_OnAppWindowSizeChanged(CDragVisual *this, void *a2
   __int64 v8; // rax
   void (__fastcall *v9)(__int64 *, void *, __int64 *, char *, _DWORD, _QWORD); // rax
   __int64 v10; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v11; // [rsp+48h] [rbp-38h] BYREF
+  struct IUnknown v11; // [rsp+48h] [rbp-38h] BYREF
   HWND hWnd; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v13[2]; // [rsp+58h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+58h] [rbp-28h] BYREF
   tagRECT Rect; // [rsp+68h] [rbp-18h] BYREF
 
   if ( !*((_BYTE *)this + 279) && *((_QWORD *)this + 10) )
   {
     v10 = *((_QWORD *)this + 9);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v10);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v13, &v10, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v13, &v10, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
     v4 = *((_QWORD *)this + 10);
     hWnd = 0LL;
-    v11 = 0LL;
+    v11.lpVtbl = 0LL;
     v5 = *(int (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v4 + 24LL);
     v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v11);
     if ( v5(v4, 5LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v6) >= 0
-      && (*(int (__fastcall **)(__int64, HWND *))(*(_QWORD *)v11 + 32LL))(v11, &hWnd) >= 0 )
+      && (*((int (__fastcall **)(IUnknownVtbl *, HWND *))v11.lpVtbl->QueryInterface + 4))(v11.lpVtbl, &hWnd) >= 0 )
     {
       Rect = 0LL;
       GetWindowRect(hWnd, &Rect);
@@ -67,7 +67,7 @@ void __fastcall CDragVisual::_OnAppWindowSizeChanged(CDragVisual *this, void *a2
         }
       }
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v13);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v13);
   }
 }

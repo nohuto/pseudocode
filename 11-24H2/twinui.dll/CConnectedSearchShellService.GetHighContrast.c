@@ -42,7 +42,7 @@ signed int __fastcall CConnectedSearchShellService::GetHighContrast(
       v7 = a2;
       v8 = L"none";
     }
-    return _AllocString<CTCoAllocPolicy>(v4, v3, v8, v7);
+    return _AllocString<CTCoAllocPolicy>(v4, v3, v8, (HSTRING_HEADER *)v7);
   }
   return result;
 }

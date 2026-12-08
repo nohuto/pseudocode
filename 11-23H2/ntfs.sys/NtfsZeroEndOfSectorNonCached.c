@@ -113,7 +113,7 @@ char __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned __in
          || (v22 & 0x2000000) != 0 && *(_QWORD *)(a3 + 616) > v19
          || (v22 & 0x4000000) != 0 && *(_QWORD *)(a3 + 616) <= v19) )
       {
-        ((void (__fastcall *)(char *, __int64 *, _QWORD))qword_1C00A8240)(v25, &v26, *(unsigned int *)(v9 + 364));
+        qword_1C00A8240(v25, &v26, *(unsigned int *)(v9 + 364));
       }
     }
     a2->IoStatus.Information = 0LL;
@@ -129,12 +129,7 @@ char __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned __in
          || (v21 & 0x2000000) != 0 && *(_QWORD *)(a3 + 616) > v26
          || (v21 & 0x4000000) != 0 && *(_QWORD *)(a3 + 616) <= v26) )
       {
-        ((void (__fastcall *)(char *, char *, __int64 *, _QWORD, _QWORD))qword_1C00A8248)(
-          v25,
-          v25,
-          &v26,
-          *(unsigned int *)(v9 + 364),
-          *(_QWORD *)(a3 + 488));
+        qword_1C00A8248(v25, v25, &v26, *(unsigned int *)(v9 + 364), *(_QWORD *)(a3 + 488));
       }
     }
     LODWORD(BytesRead) = *(_DWORD *)(v9 + 364);
@@ -144,7 +139,7 @@ char __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned __in
     {
       *(_DWORD *)(a1 + 12) &= ~1u;
     }
-    NtfsDeleteMdlAndBuffer(v9, (__int64)v27, v25);
+    NtfsDeleteMdlAndBuffer(v9, v27, v25);
     result = (char)MdlAddress;
     a2->MdlAddress = MdlAddress;
   }

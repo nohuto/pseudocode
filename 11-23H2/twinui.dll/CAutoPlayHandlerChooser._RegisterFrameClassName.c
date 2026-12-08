@@ -15,7 +15,7 @@ void __fastcall CAutoPlayHandlerChooser::_RegisterFrameClassName(
   memset_0(&WndClass, 0, sizeof(WndClass));
   WndClass.style = 3;
   WndClass.lpfnWndProc = (WNDPROC)CAutoPlayHandlerChooser::FrameWndProc;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   WndClass.lpszClassName = L"AutoplayHandlerChooser";
   RegisterClassW(&WndClass);
 }

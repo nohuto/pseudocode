@@ -24,8 +24,8 @@ __int64 __fastcall RtlpFindAndCommitPages(__int64 a1, PSIZE_T RegionSize)
   __int64 *UCREntry; // rax
   __int64 *v5; // rdi
   __int64 v6; // rax
-  __int64 v7; // rsi
-  unsigned __int64 v8; // rdx
+  unsigned __int64 v7; // rsi
+  ULONG_PTR v8; // rdx
   ULONG PageProtection; // ebp
   NTSTATUS v10; // eax
   unsigned __int8 *v12; // r15
@@ -33,7 +33,7 @@ __int64 __fastcall RtlpFindAndCommitPages(__int64 a1, PSIZE_T RegionSize)
   __int64 v14; // rbp
   __int64 v15; // rax
   unsigned __int64 v16; // rax
-  unsigned __int64 v17; // rdx
+  ULONG_PTR v17; // rdx
   ULONG_PTR v18; // r9
   __int64 v19; // rdx
   unsigned __int64 v20; // r12
@@ -168,7 +168,7 @@ __int64 __fastcall RtlpFindAndCommitPages(__int64 a1, PSIZE_T RegionSize)
   }
   else
   {
-    v20 = ((unsigned __int64)(v14 - v7) >> 16) + 1;
+    v20 = ((v14 - v7) >> 16) + 1;
     if ( v20 >= 0xFE )
     {
       RtlpLogHeapFailure(3, v19, (unsigned __int64)(v5 - 2), v7, 0LL, 0LL);

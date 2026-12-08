@@ -68,7 +68,7 @@ void __fastcall CcScanLogHandleList(__int64 a1, _DWORD *a2, int a3, __int64 *a4)
     {
       v9 = v7 - 2;
       ++*((_DWORD *)v7 - 3);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -149,7 +149,7 @@ LABEL_10:
         }
       }
 LABEL_13:
-      KxReleaseQueuedSpinLock((signed __int64)&v37);
+      KxReleaseQueuedSpinLock(&v37);
       v20 = v37.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -178,7 +178,7 @@ LABEL_13:
     }
     while ( v7 != &CcVolumeCacheMapList );
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v21 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

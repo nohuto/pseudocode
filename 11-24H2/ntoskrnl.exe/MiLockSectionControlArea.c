@@ -26,14 +26,14 @@
  *     TRY_ACQUIRE_EXLOCK_EXCLUSIVE
  */
 
-__int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8 *a3)
+__int64 __fastcall MiLockSectionControlArea(PSECTION_OBJECT_POINTERS a1, char a2, unsigned __int8 *a3)
 {
   int v3; // ebp
   int v5; // edi
   unsigned __int8 CurrentIrql; // bl
   unsigned int v8; // esi
   LONG i; // edx
-  __int64 v10; // rbx
+  char *v10; // rbx
   unsigned __int64 v11; // rbx
   volatile signed __int32 *v13; // rcx
   int v14; // eax
@@ -56,7 +56,7 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8
       {
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         v8 = 0;
         if ( _interlockedbittestandset(&dword_140E2CD80, 0x1Fu) )
@@ -87,13 +87,13 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8
       }
       *a3 = CurrentIrql;
     }
-    v10 = v5 ? *a1 : a1[2];
+    v10 = (char *)(v5 ? a1->DataSectionObject : a1->ImageSectionObject);
     if ( !v10 )
     {
       break;
     }
     v13 = (volatile signed __int32 *)(v10 + 72);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v14 = TRY_ACQUIRE_EXLOCK_EXCLUSIVE(v13);
     }
@@ -103,15 +103,15 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8
     }
     if ( v14 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         dword_140E2CD80 = 0;
-        return v10;
+        return (__int64)v10;
       }
       else
       {
         ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(&dword_140E2CD80, retaddr);
-        return v10;
+        return (__int64)v10;
       }
     }
     MiReleaseSpinLockExclusive(&dword_140E2CD80, *a3);
@@ -119,7 +119,7 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8
   v11 = *a3;
   if ( (_BYTE)v11 == 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       dword_140E2CD80 = 0;
     }
@@ -130,7 +130,7 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8
   }
   else
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       dword_140E2CD80 = 0;
     }
@@ -140,7 +140,7 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, char a2, unsigned __int8
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v11);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
     }
     __writecr8(v11);
   }

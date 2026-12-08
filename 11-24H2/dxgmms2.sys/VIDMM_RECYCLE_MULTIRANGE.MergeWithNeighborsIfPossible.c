@@ -230,7 +230,7 @@ LABEL_81:
     *((_QWORD *)Multirange + 8) = v61;
     *((_QWORD *)Multirange + 9) = v63;
     VIDMM_RECYCLE_MULTIRANGE::MarkAllRangesWithNewOwner((VIDMM_RECYCLE_MULTIRANGE *)Multirange);
-    VIDMM_RECYCLE_HEAP::AddMultirangeToTree((_QWORD *)v4[4], v2, (__int64)Multirange);
+    VIDMM_RECYCLE_HEAP::AddMultirangeToTree((_QWORD *)v4[4], v2, (_LOOKASIDE_LIST_EX *)Multirange);
     if ( *v4 == 1LL && !v6 )
     {
       v48 = (struct VIDMM_RECYCLE_RANGE *)*((_QWORD *)Multirange + 8);

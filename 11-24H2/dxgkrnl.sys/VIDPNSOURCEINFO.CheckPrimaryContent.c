@@ -15,22 +15,18 @@
 
 __int64 __fastcall VIDPNSOURCEINFO::CheckPrimaryContent(VIDPNSOURCEINFO *this)
 {
-  __int64 v3; // rdx
-  __int64 v4; // rcx
   __int64 CurrentProcess; // rax
-  unsigned int v6; // ebx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // rax
+  unsigned int v4; // ebx
+  __int64 v5; // rax
   _EX_RUNDOWN_REF *DisplayedPrimary; // rax
-  _EX_RUNDOWN_REF *v11; // rdi
+  _EX_RUNDOWN_REF *v7; // rdi
   __int64 Count; // rsi
-  int v13; // ebp
-  __int64 v14; // [rsp+20h] [rbp-58h]
-  __int64 v15; // [rsp+28h] [rbp-50h]
-  __int64 v16; // [rsp+50h] [rbp-28h] BYREF
-  int v17; // [rsp+58h] [rbp-20h]
-  _BYTE v18[16]; // [rsp+60h] [rbp-18h] BYREF
+  int v9; // ebp
+  __int64 v10; // [rsp+20h] [rbp-58h]
+  __int64 v11; // [rsp+28h] [rbp-50h]
+  __int64 v12; // [rsp+50h] [rbp-28h] BYREF
+  int v13; // [rsp+58h] [rbp-20h]
+  _BYTE v14[16]; // [rsp+60h] [rbp-18h] BYREF
   LARGE_INTEGER Interval; // [rsp+80h] [rbp+8h] BYREF
 
   if ( *((_DWORD *)this + 12) )
@@ -40,28 +36,28 @@ __int64 __fastcall VIDPNSOURCEINFO::CheckPrimaryContent(VIDPNSOURCEINFO *this)
   if ( DXGPROCESS::GetCurrent() )
   {
     DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE(
-      (DXGDEVICEACCESSLOCKEXCLUSIVE *)v18,
+      (DXGDEVICEACCESSLOCKEXCLUSIVE *)v14,
       *(struct DXGDEVICE **)this);
     DisplayedPrimary = (_EX_RUNDOWN_REF *)DXGDEVICE::GetDisplayedPrimary(
                                             *(struct _KTHREAD ***)this,
                                             *((_DWORD *)this + 2));
-    v11 = DisplayedPrimary;
+    v7 = DisplayedPrimary;
     if ( DisplayedPrimary )
     {
       DxgkReferenceDxgAllocation(DisplayedPrimary);
-      Count = v11[1].Count;
-      v17 = 0;
-      v16 = Count;
+      Count = v7[1].Count;
+      v13 = 0;
+      v12 = Count;
       if ( Count != *(_QWORD *)this )
       {
-        v13 = 0;
-        while ( !(unsigned int)DXGDEVICEACCESSLOCKEXCLUSIVE::TryAcquire((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v16) )
+        v9 = 0;
+        while ( !(unsigned int)DXGDEVICEACCESSLOCKEXCLUSIVE::TryAcquire((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v12) )
         {
           Interval.QuadPart = -160000LL;
           KeDelayExecutionThread(0, 0, &Interval);
-          if ( (unsigned int)++v13 >= 0xA )
+          if ( (unsigned int)++v9 >= 0xA )
           {
-            v6 = -2147483631;
+            v4 = -2147483631;
             WdLogSingleEntry1(2LL, Count);
             WdLogGlobalForLineNumber = 1942;
             DxgkLogInternalTriageEvent(
@@ -78,48 +74,48 @@ __int64 __fastcall VIDPNSOURCEINFO::CheckPrimaryContent(VIDPNSOURCEINFO *this)
           }
         }
       }
-      v6 = VIDPNSOURCEINFO::CheckPrimaryContentWorker(this, (struct DXGALLOCATION *)v11);
+      v4 = VIDPNSOURCEINFO::CheckPrimaryContentWorker(this, (struct DXGALLOCATION *)v7);
 LABEL_13:
-      ExReleaseRundownProtection(v11 + 11);
-      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v16);
+      ExReleaseRundownProtection(v7 + 11);
+      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v12);
     }
     else
     {
       WdLogSingleEntry3(2LL, *((unsigned int *)this + 2), *((int *)this + 5), *((int *)this + 5));
-      v15 = *((int *)this + 5);
-      v14 = *((unsigned int *)this + 2);
+      v11 = *((int *)this + 5);
+      v10 = *((unsigned int *)this + 2);
       WdLogGlobalForLineNumber = 1893;
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"There is no primary allocation for VidPnSource (0x%I64x) on Adapter with LUID (0x%I64x : 0x%I64x)",
-        v14,
-        v15,
-        v15,
+        v10,
+        v11,
+        v11,
         0LL,
         0LL);
-      v6 = -1071775482;
+      v4 = -1071775482;
     }
-    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v18);
+    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v14);
   }
   else
   {
-    CurrentProcess = PsGetCurrentProcess(v4, v3);
-    v6 = -1073741811;
+    CurrentProcess = PsGetCurrentProcess();
+    v4 = -1073741811;
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 1875;
-    v9 = PsGetCurrentProcess(v8, v7);
+    v5 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"0x%I64x 0x%I64x encountered exception",
       -1073741811LL,
-      v9,
+      v5,
       0LL,
       0LL,
       0LL);
   }
-  return v6;
+  return v4;
 }

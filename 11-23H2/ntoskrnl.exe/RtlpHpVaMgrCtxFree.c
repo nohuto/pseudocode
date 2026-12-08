@@ -23,7 +23,7 @@ int __fastcall RtlpHpVaMgrCtxFree(__int64 a1, unsigned __int64 *a2, ULONG_PTR *a
   ULONG_PTR v6; // rsi
   _BYTE *v7; // rax
   __int64 v8; // rbx
-  ULONG_PTR v9; // rdi
+  __int64 v9; // rdi
   $BE8551F3C114A96E87D3A3CCB9AD3082 *v10; // rax
   unsigned __int8 v11; // cl
   unsigned __int64 v12; // r14
@@ -120,7 +120,7 @@ LABEL_4:
           SchedulerAssist[5] &= (unsigned int)v10;
           if ( v18 )
           {
-            LODWORD(v10) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -130,7 +130,7 @@ LABEL_4:
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v9);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v9);
       }
       LODWORD(v10) = KeAbPostRelease(v9);
       CurrentThread = KeGetCurrentThread();
@@ -140,7 +140,7 @@ LABEL_4:
         v10 = &CurrentThread->152;
         if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v10->ApcState.ApcListHead[0].Flink != v10 )
         {
-          LODWORD(v10) = KiCheckForKernelApcDelivery();
+          KiCheckForKernelApcDelivery();
         }
       }
     }

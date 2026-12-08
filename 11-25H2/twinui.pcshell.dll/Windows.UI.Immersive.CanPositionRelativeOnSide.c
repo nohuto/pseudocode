@@ -6,24 +6,24 @@
  *     <none>
  */
 
-char __fastcall Windows::UI::Immersive::CanPositionRelativeOnSide(int *a1, _DWORD *a2, int a3, _DWORD *a4)
+char __fastcall Windows::UI::Immersive::CanPositionRelativeOnSide(int *a1, tagRECT *a2, int a3, tagRECT *a4)
 {
   char v4; // bl
-  int v5; // r11d
-  int v6; // r10d
+  LONG v5; // r11d
+  LONG v6; // r10d
   int v7; // r8d
   int v8; // r8d
   int v10; // r8d
-  int v11; // r10d
-  int v12; // r11d
+  LONG bottom; // r10d
+  LONG right; // r11d
 
   v4 = 0;
   v5 = 0;
   v6 = 0;
   if ( !a3 || (v7 = a3 - 1) == 0 )
   {
-    v12 = a4[2];
-    v11 = a1[1];
+    right = a4->right;
+    bottom = a1[1];
     goto LABEL_13;
   }
   v8 = v7 - 1;
@@ -36,22 +36,22 @@ char __fastcall Windows::UI::Immersive::CanPositionRelativeOnSide(int *a1, _DWOR
       {
         goto LABEL_5;
       }
-      v5 = a4[2] - a1[2];
-      v11 = a4[3];
+      v5 = a4->right - a1[2];
+      bottom = a4->bottom;
 LABEL_14:
-      v6 = v11 - a4[1];
+      v6 = bottom - a4->top;
       goto LABEL_5;
     }
-    v12 = *a1;
-    v11 = a4[3];
+    right = *a1;
+    bottom = a4->bottom;
 LABEL_13:
-    v5 = v12 - *a4;
+    v5 = right - a4->left;
     goto LABEL_14;
   }
-  v5 = a4[2] - *a4;
-  v6 = a4[3] - a1[3];
+  v5 = a4->right - a4->left;
+  v6 = a4->bottom - a1[3];
 LABEL_5:
-  if ( v5 >= a2[2] - *a2 && v6 >= a2[3] - a2[1] )
+  if ( v5 >= a2->right - a2->left && v6 >= a2->bottom - a2->top )
   {
     return 1;
   }

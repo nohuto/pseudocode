@@ -13,12 +13,12 @@
 
 __int64 __fastcall Ipv6pUpdatePathMtu(__int64 a1, __int64 a2, _QWORD *a3)
 {
-  unsigned int *v3; // rdi
-  const void *v4; // r14
+  _LIST_ENTRY *v3; // rdi
+  _QWORD *v4; // r14
   char v6; // r15
   bool v7; // si
-  __int64 v9; // rbp
-  __int64 v10; // rax
+  __int64 Flink; // rbp
+  _OWORD **v10; // rax
   unsigned int ScopeId; // eax
   __int64 Path; // rax
   __int64 v13; // rbx
@@ -28,19 +28,19 @@ __int64 __fastcall Ipv6pUpdatePathMtu(__int64 a1, __int64 a2, _QWORD *a3)
   bool v18; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
 
-  v3 = *(unsigned int **)(a1 + 8);
+  v3 = *(_LIST_ENTRY **)(a1 + 8);
   v4 = a3 + 3;
   v6 = 0;
   v7 = 0;
-  v9 = *(_QWORD *)v3;
-  v10 = *(_QWORD *)(a1 + 16);
+  Flink = (__int64)v3->Flink;
+  v10 = *(_OWORD ***)(a1 + 16);
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( **(_QWORD **)v10 != a3[1] || *(_QWORD *)(*(_QWORD *)v10 + 8LL) != a3[2] )
+  if ( **v10 != *(_OWORD *)(a3 + 1) )
   {
     return 3221226011LL;
   }
   ScopeId = IppGetScopeId(v3, (__int64)(a3 + 3));
-  Path = IppFindPath(v9, 0LL, v4, ScopeId, (__int64)v3, a1);
+  Path = IppFindPath(Flink, 0LL, v4, ScopeId, (__int64)v3, a1);
   v13 = Path;
   if ( !Path )
   {
@@ -51,17 +51,17 @@ __int64 __fastcall Ipv6pUpdatePathMtu(__int64 a1, __int64 a2, _QWORD *a3)
   if ( v16 >= 0x500 )
   {
     v17 = 0;
-    goto LABEL_9;
+    goto LABEL_8;
   }
   if ( byte_1C0213D10 )
   {
     v16 = 1280;
     v17 = 16;
     v7 = (*(_BYTE *)(v13 + 40) & 0x10) == 0;
-LABEL_9:
+LABEL_8:
     if ( v15 > v16 || v7 )
     {
-      RtlAcquireScalableWriteLock(v9 + 768, &LockHandle);
+      RtlAcquireScalableWriteLock(Flink + 768, &LockHandle);
       if ( *(_DWORD *)(v13 + 92) > v16 || v7 )
       {
         v6 = 1;
@@ -71,7 +71,7 @@ LABEL_9:
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       if ( v6 )
       {
-        IppUpdatePathNotification(v9, v13);
+        IppUpdatePathNotification(Flink, v13);
       }
     }
   }

@@ -71,7 +71,7 @@ __int64 __fastcall CFolderMenu::_InsertCommandToMenu(
   IUnknown_SetSite(a2, *(IUnknown **)(a1 + 8));
   IUnknown_SetSelection(a2, a3);
   punk = 0LL;
-  Service = CFolderMenu::_AllocFolderMenuItemData((void *)a1, (__int64)a2, (__int64)a3, a10, (LPWSTR *)&punk);
+  Service = CFolderMenu::_AllocFolderMenuItemData((void *)a1, a2, (__int64)a3, a10, (LPWSTR *)&punk);
   if ( Service >= 0 )
   {
     mi.cbSize = 80;

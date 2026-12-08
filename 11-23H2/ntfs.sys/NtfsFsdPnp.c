@@ -47,7 +47,7 @@ __int64 __fastcall NtfsFsdPnp(__int64 a1, _IRP *a2)
   v18 = 0LL;
   v17 = 0;
   KeEnterCriticalRegion();
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)Irp);
+  VcbFromIrp = NtfsGetVcbFromIrp(Irp);
   if ( *(_BYTE *)(*(_QWORD *)(v5 + 184) + 1LL) == 1
     || *(_BYTE *)(*(_QWORD *)(v5 + 184) + 1LL) == 2
     || (v7 = *(unsigned __int8 *)(*(_QWORD *)(v5 + 184) + 1LL) - 3, *(_BYTE *)(*(_QWORD *)(v5 + 184) + 1LL) == 3)

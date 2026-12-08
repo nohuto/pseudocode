@@ -27,7 +27,7 @@
  *     ViPtLogPoolTraceWrapper
  */
 
-PVOID __fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4, __int64 a5, int a6)
+PVOID __fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4, IRP *a5, int a6)
 {
   __int16 v6; // r15
   unsigned int v9; // esi
@@ -39,9 +39,9 @@ PVOID __fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4
   unsigned int Number; // eax
   char v16; // si
   PVOID result; // rax
-  __int64 v18; // rcx
+  struct _MDL *MdlAddress; // rcx
   _GENERAL_LOOKASIDE *v19; // rsi
-  __int64 *i; // rax
+  PMDL i; // rax
   _GENERAL_LOOKASIDE *P; // rbp
   _GENERAL_LOOKASIDE *L; // rbp
   __int64 v23; // rcx
@@ -124,20 +124,23 @@ LABEL_8:
   {
     if ( a3 )
     {
-      for ( i = *(__int64 **)(a5 + 8); *i; i = (__int64 *)*i )
+      for ( i = a5->MdlAddress; i->Next; i = i->Next )
       {
         ;
       }
-      *i = v14;
+      i->Next = (struct _MDL *)v14;
     }
     else
     {
-      v18 = *(_QWORD *)(a5 + 8);
-      if ( v18 && KernelVerifier == 1 && (VfRuleClasses & 0x20000000000000LL) != 0 && IovAiIrpHasUnlockedMdl(v18) )
+      MdlAddress = a5->MdlAddress;
+      if ( MdlAddress
+        && KernelVerifier == 1
+        && (VfRuleClasses & 0x20000000000000LL) != 0
+        && IovAiIrpHasUnlockedMdl(MdlAddress) )
       {
-        IovLogIrpMdlEvent(*(_QWORD *)(a5 + 8), a5, retaddr);
+        IovLogIrpMdlEvent((__int64)a5->MdlAddress, (__int64)a5, retaddr);
       }
-      *(_QWORD *)(a5 + 8) = v14;
+      a5->MdlAddress = (PMDL)v14;
       v16 = 1;
     }
   }

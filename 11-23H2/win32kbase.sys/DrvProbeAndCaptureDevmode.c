@@ -69,78 +69,76 @@ __int64 __fastcall DrvProbeAndCaptureDevmode(
   unsigned __int64 *v43; // r14
   struct tagGRAPHICS_DEVICE *v44; // r12
   char *v45; // r13
-  __int64 v46; // rcx
-  _DWORD *v47; // r10
-  int v48; // eax
+  _DWORD *v46; // r10
+  int v47; // eax
   struct _devicemodeW *ClosestMode; // rcx
-  int v50; // r8d
-  unsigned int v51; // r12d
-  unsigned int v52; // r11d
-  int v53; // r9d
-  int v54; // esi
-  int v55; // eax
-  int *v56; // rdx
-  int v57; // r8d
-  int v58; // edx
-  __int64 v59; // rcx
-  __int64 v60; // r15
-  __int16 v61; // ax
-  __int64 v62; // rcx
-  struct _devicemodeW *v63; // rdx
-  int v65; // eax
-  __int16 v66; // cx
+  int v49; // r8d
+  unsigned int v50; // r12d
+  unsigned int v51; // r11d
+  int v52; // r9d
+  int v53; // esi
+  int v54; // eax
+  int *v55; // rdx
+  int v56; // r8d
+  int v57; // edx
+  __int64 v58; // r15
+  __int16 v59; // ax
+  __int64 v60; // rcx
+  struct _devicemodeW *v61; // rdx
+  int v63; // eax
+  __int16 v64; // cx
   DWORD dmBitsPerPel; // eax
   DWORD dmPelsWidth; // eax
   DWORD dmPelsHeight; // eax
   DWORD dmDisplayFrequency; // eax
-  int v71; // eax
+  int v69; // eax
   DWORD dmDisplayFlags; // eax
   DWORD *p_dmPanningHeight; // r8
   unsigned int dmDisplayOrientation; // eax
-  DWORD v75; // ecx
+  DWORD v73; // ecx
   unsigned int dmDisplayFixedOutput; // eax
-  char v77; // r10
-  ULONG v78; // r11d
-  char v79; // r12
-  char *v80; // rdx
-  __int64 v81; // rcx
-  unsigned int v82; // r12d
-  _DWORD *v83; // rsi
-  struct _devicemodeW *v84; // rcx
-  _OWORD *v85; // rcx
-  int v86; // ecx
+  char v75; // r10
+  ULONG v76; // r11d
+  char v77; // r12
+  char *v78; // rdx
+  __int64 v79; // rcx
+  unsigned int v80; // r12d
+  _DWORD *v81; // rsi
+  struct _devicemodeW *v82; // rcx
+  _OWORD *v83; // rcx
+  int v84; // ecx
   __int64 DxgkWin32kInterface; // rax
-  int v88; // ecx
-  unsigned int v89; // [rsp+28h] [rbp-E0h]
-  int v90; // [rsp+28h] [rbp-E0h]
-  int v91; // [rsp+2Ch] [rbp-DCh]
-  int v92; // [rsp+30h] [rbp-D8h]
-  int v93; // [rsp+34h] [rbp-D4h]
-  int v94; // [rsp+38h] [rbp-D0h]
+  int v86; // ecx
+  unsigned int v87; // [rsp+28h] [rbp-E0h]
+  int v88; // [rsp+28h] [rbp-E0h]
+  int v89; // [rsp+2Ch] [rbp-DCh]
+  int v90; // [rsp+30h] [rbp-D8h]
+  int v91; // [rsp+34h] [rbp-D4h]
+  int v92; // [rsp+38h] [rbp-D0h]
   LONG x; // [rsp+3Ch] [rbp-CCh]
-  LONG v96; // [rsp+40h] [rbp-C8h]
+  LONG v94; // [rsp+40h] [rbp-C8h]
   DWORD dmPanningWidth; // [rsp+44h] [rbp-C4h]
-  DWORD v98; // [rsp+48h] [rbp-C0h]
-  BOOL v99; // [rsp+4Ch] [rbp-BCh]
-  unsigned __int64 v100[2]; // [rsp+58h] [rbp-B0h] BYREF
+  DWORD v96; // [rsp+48h] [rbp-C0h]
+  BOOL v97; // [rsp+4Ch] [rbp-BCh]
+  unsigned __int64 v98[2]; // [rsp+58h] [rbp-B0h] BYREF
   ULONG Tag[2]; // [rsp+68h] [rbp-A0h] BYREF
-  SIZE_T v102; // [rsp+70h] [rbp-98h] BYREF
-  __int64 v103; // [rsp+78h] [rbp-90h]
-  struct _devicemodeW *v104; // [rsp+80h] [rbp-88h]
-  __int64 v105; // [rsp+88h] [rbp-80h] BYREF
-  void *v106; // [rsp+90h] [rbp-78h]
+  SIZE_T v100; // [rsp+70h] [rbp-98h] BYREF
+  __int64 v101; // [rsp+78h] [rbp-90h]
+  struct _devicemodeW *v102; // [rsp+80h] [rbp-88h]
+  __int64 v103; // [rsp+88h] [rbp-80h] BYREF
+  void *v104; // [rsp+90h] [rbp-78h]
   __m128i BackTrace[14]; // [rsp+98h] [rbp-70h] BYREF
   unsigned int Size; // [rsp+198h] [rbp+90h]
   unsigned int Srca; // [rsp+1A8h] [rbp+A0h]
 
   v12 = -1073741823;
-  v94 = 0;
+  v92 = 0;
   v13 = 0LL;
   dmPanningWidth = 0;
   v14 = 0LL;
-  v98 = 0;
-  v99 = 0;
-  v104 = 0LL;
+  v96 = 0;
+  v97 = 0;
+  v102 = 0LL;
   *a2 = 0LL;
   *a3 = 0;
   if ( a4 )
@@ -166,11 +164,11 @@ __int64 __fastcall DrvProbeAndCaptureDevmode(
       {
         v14 = a10;
       }
-      v104 = v14;
+      v102 = v14;
     }
     dmSize = Src->dmSize;
     dmDriverExtra = Src->dmDriverExtra;
-    v89 = dmSize;
+    v87 = dmSize;
     Srca = dmDriverExtra;
     if ( dmSize < 0xBC )
     {
@@ -197,12 +195,12 @@ __int64 __fastcall DrvProbeAndCaptureDevmode(
     dmFields = v13->dmFields;
     v13->dmDriverExtra = Srca;
     v26 = 1;
-    v13->dmSize = v89;
+    v13->dmSize = v87;
     if ( dmFields )
     {
       v26 = a8;
     }
-    v91 = v26;
+    v89 = v26;
     if ( (dmFields & 0x80020) == 0x80020 && !v13->dmPelsWidth && (dmFields & 0x100000) != 0 && !v13->dmPelsHeight )
     {
       *a3 = 1;
@@ -215,9 +213,9 @@ LABEL_99:
       }
       return v12;
     }
-    v106 = NSInstrumentation::CLeakTrackingAllocator::Allocate(gpLeakTrackingAllocator, 260LL, 0xDCuLL, 0x76656447u);
-    v27 = v106;
-    if ( !v106 )
+    v104 = NSInstrumentation::CLeakTrackingAllocator::Allocate(gpLeakTrackingAllocator, 260LL, 0xDCuLL, 0x76656447u);
+    v27 = v104;
+    if ( !v104 )
     {
       goto LABEL_99;
     }
@@ -289,15 +287,15 @@ LABEL_22:
       {
         goto LABEL_22;
       }
-      v71 = *((_DWORD *)v16 + 46);
+      v69 = *((_DWORD *)v16 + 46);
       *((_DWORD *)v16 + 46) = 0;
-      v94 = v71;
+      v92 = v69;
       if ( (*((_DWORD *)a1 + 40) & 0x800000) == 0 )
       {
         goto LABEL_22;
       }
       v30 = Srca;
-      if ( Srca + v89 != 244 )
+      if ( Srca + v87 != 244 )
       {
 LABEL_23:
         v31 = (const signed __int32 *)(v16 + 72);
@@ -316,7 +314,7 @@ LABEL_23:
         v33 = v13->dmFields;
         if ( (v33 & 0x18000000) == 0x18000000 )
         {
-          if ( v89 < 0xDC )
+          if ( v87 < 0xDC )
           {
             v33 &= 0xE7FFFFFF;
             v13->dmFields = v33;
@@ -329,7 +327,7 @@ LABEL_23:
             {
               v32 = 1;
             }
-            v98 = *p_dmPanningHeight;
+            v96 = *p_dmPanningHeight;
           }
           v34 = v33;
         }
@@ -341,7 +339,7 @@ LABEL_23:
             if ( *((_DWORD *)v16 + 54) < *((_DWORD *)v16 + 44) && *((_DWORD *)v16 + 53) < *((_DWORD *)v16 + 43) )
             {
               dmPanningWidth = *((_DWORD *)v16 + 53);
-              v98 = *((_DWORD *)v16 + 54);
+              v96 = *((_DWORD *)v16 + 54);
             }
             v29 = 0LL;
           }
@@ -356,16 +354,16 @@ LABEL_23:
           }
         }
         v21 = (*((_DWORD *)a1 + 40) & 0x800000) == 0;
-        v103 = 1LL;
+        v101 = 1LL;
         if ( !v21 )
         {
-          v75 = v13->dmFields;
-          v103 = 1LL;
-          if ( (v75 & 0x20400000) == 0x400000 )
+          v73 = v13->dmFields;
+          v101 = 1LL;
+          if ( (v73 & 0x20400000) == 0x400000 )
           {
             v13->dmDisplayFixedOutput = 0;
-            v13->dmFields = v75 | 0x20000000;
-            v103 = 0LL;
+            v13->dmFields = v73 | 0x20000000;
+            v101 = 0LL;
           }
         }
         v35 = 2;
@@ -375,7 +373,7 @@ LABEL_23:
           *((_DWORD *)v16 + 22) = dmDisplayFixedOutput;
           if ( dmDisplayFixedOutput )
           {
-            v92 = 1;
+            v90 = 1;
             if ( dmDisplayFixedOutput > 2 )
             {
               v32 = 1;
@@ -383,7 +381,7 @@ LABEL_23:
           }
           else
           {
-            v92 = 3;
+            v90 = 3;
           }
           if ( (*((_DWORD *)a1 + 40) & 0x800000) != 0 )
           {
@@ -397,25 +395,25 @@ LABEL_23:
           {
             v36 = 2;
           }
-          v92 = v36;
+          v90 = v36;
         }
-        if ( v104 )
+        if ( v102 )
         {
-          v99 = *((_DWORD *)v16 + 22) == 0;
+          v97 = *((_DWORD *)v16 + 22) == 0;
         }
         if ( (v13->dmFields & 0x20) != 0 )
         {
           x = v13->dmPosition.x;
           y = v13->dmPosition.y;
-          v93 = 1;
+          v91 = 1;
         }
         else
         {
-          v93 = *v31 & 0x20;
+          v91 = *v31 & 0x20;
           x = *((_DWORD *)v16 + 19);
           y = *((_DWORD *)v16 + 20);
         }
-        v96 = y;
+        v94 = y;
         if ( v32 == 1 )
         {
           goto LABEL_98;
@@ -437,9 +435,9 @@ LABEL_23:
         }
         v39 = gpLeakTrackingAllocator;
         v40 = v38 + 220;
-        v102 = v40;
+        v100 = v40;
         Tag[0] = 1986356295;
-        v105 = 260LL;
+        v103 = 260LL;
         v41 = *(_DWORD *)gpLeakTrackingAllocator;
         if ( *(_DWORD *)gpLeakTrackingAllocator )
         {
@@ -449,36 +447,36 @@ LABEL_23:
             {
               goto LABEL_98;
             }
-            v100[0] = v29;
-            if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1986356295, v100) )
+            v98[0] = v29;
+            if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1986356295, v98) )
             {
-              v100[0] = (unsigned __int64)&v105;
-              v100[1] = (unsigned __int64)Tag;
-              UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (unsigned __int64 *)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___((__int64)v39, (__int64)v100, &v102);
+              v98[0] = (unsigned __int64)&v103;
+              v98[1] = (unsigned __int64)Tag;
+              UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (unsigned __int64 *)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___((__int64)v39, (__int64)v98, &v100);
               goto LABEL_51;
             }
-            v79 = v77;
+            v77 = v75;
             if ( v40 < 0x1000 || (v40 & 0xFFF) != 0 )
             {
               v40 += 16LL;
-              v79 = 1;
-              v102 = v40;
+              v77 = 1;
+              v100 = v40;
             }
-            UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (unsigned __int64 *)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v40, v78);
+            UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (unsigned __int64 *)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v40, v76);
             if ( !UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 )
             {
               goto LABEL_98;
             }
             _InterlockedAdd64((volatile signed __int64 *)v39 + 16, 1uLL);
             NSInstrumentation::CBackTrace::CBackTrace((PVOID *)BackTrace);
-            if ( v79
+            if ( v77
               && (unsigned __int64)((unsigned __int16)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 & 0xFFF)
                + 16 < 0x1000 )
             {
               if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                      (__int64)v39,
                      UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-                     v100[0],
+                     v98[0],
                      BackTrace) )
               {
                 UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 += 2;
@@ -488,7 +486,7 @@ LABEL_23:
             else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                         (__int64)v39,
                         (__int64)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-                        v100[0],
+                        v98[0],
                         BackTrace) )
             {
               v43 = UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64;
@@ -503,7 +501,7 @@ LABEL_23:
           {
             goto LABEL_98;
           }
-          UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (unsigned __int64 *)ExAllocatePool2((POOL_FLAGS)(v105 & 0xFFFFFFFFFFFFFFFDuLL), v40 + 16, Tag[0]);
+          UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (unsigned __int64 *)ExAllocatePool2((POOL_FLAGS)(v103 & 0xFFFFFFFFFFFFFFFDuLL), v40 + 16, Tag[0]);
           if ( !UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64
             || (_InterlockedAdd64((volatile signed __int64 *)v39 + 14, 1uLL),
                 *UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = 1986356295LL,
@@ -537,21 +535,21 @@ LABEL_52:
           }
 LABEL_55:
           v44 = a1;
-          v90 = 0;
+          v88 = 0;
           v45 = 0LL;
           DrvBuildDevmodeList(a1, 0, 0);
-          v47 = (_DWORD *)*((_QWORD *)a1 + 22);
-          v100[0] = (unsigned __int64)v47;
+          v46 = (_DWORD *)*((_QWORD *)a1 + 22);
+          v98[0] = (unsigned __int64)v46;
           if ( *((_DWORD *)v16 + 42) || *((_DWORD *)v16 + 43) || *((_DWORD *)v16 + 44) || *((_DWORD *)v16 + 21) )
           {
-            v48 = *((_DWORD *)a1 + 40);
-            if ( (v48 & 8) != 0 && !*((_DWORD *)a1 + 46) )
+            v47 = *((_DWORD *)a1 + 40);
+            if ( (v47 & 8) != 0 && !*((_DWORD *)a1 + 46) )
             {
               v45 = v16;
               goto LABEL_63;
             }
             if ( a9
-              && (v48 & 0x800000) != 0
+              && (v47 & 0x800000) != 0
               && *((unsigned __int16 *)v16 + 35) + *((unsigned __int16 *)v16 + 34) == 244
               && v13->dmBitsPerPel != 4
               && *((_DWORD *)v16 + 46) )
@@ -559,34 +557,34 @@ LABEL_55:
               v45 = v16;
               if ( *((_DWORD *)a1 + 47) )
               {
-                v85 = *(_OWORD **)(*((_QWORD *)a1 + 24) + 8LL);
-                if ( v85 )
+                v83 = *(_OWORD **)(*((_QWORD *)a1 + 24) + 8LL);
+                if ( v83 )
                 {
-                  *(_OWORD *)v16 = *v85;
-                  *((_OWORD *)v16 + 1) = v85[1];
-                  *((_OWORD *)v16 + 2) = v85[2];
-                  *((_OWORD *)v16 + 3) = v85[3];
+                  *(_OWORD *)v16 = *v83;
+                  *((_OWORD *)v16 + 1) = v83[1];
+                  *((_OWORD *)v16 + 2) = v83[2];
+                  *((_OWORD *)v16 + 3) = v83[3];
                 }
               }
-              v90 = 1;
-              v50 = 2;
+              v88 = 1;
+              v49 = 2;
+              v52 = 2;
               v53 = 2;
-              v54 = 2;
 LABEL_88:
-              if ( v54 != 2 && a8 && *((_DWORD *)v45 + 46) == *((_DWORD *)v16 + 46) )
+              if ( v53 != 2 && a8 && *((_DWORD *)v45 + 46) == *((_DWORD *)v16 + 46) )
               {
-                v54 = 2;
+                v53 = 2;
               }
               if ( (*((_DWORD *)v44 + 40) & 0x800000) != 0 )
               {
-                if ( v50 == 2 && v53 == 2 && (v92 & 0xFFFFFFFD) == 0 )
+                if ( v49 == 2 && v52 == 2 && (v90 & 0xFFFFFFFD) == 0 )
                 {
-                  v54 = 2;
+                  v53 = 2;
                 }
-                v86 = *((unsigned __int16 *)v45 + 34);
-                if ( v86 + Size != 244 || *((_DWORD *)v16 + 46) || v94 == v47[46] )
+                v84 = *((unsigned __int16 *)v45 + 34);
+                if ( v84 + Size != 244 || *((_DWORD *)v16 + 46) || v92 == v46[46] )
                 {
-                  if ( !Size && v54 && v86 + *((unsigned __int16 *)v45 + 35) == 244 )
+                  if ( !Size && v53 && v84 + *((unsigned __int16 *)v45 + 35) == 244 )
                   {
                     *(unsigned __int64 *)((char *)v43 + 220) = *(_QWORD *)(v45 + 220);
                     Size = *((unsigned __int16 *)v45 + 35);
@@ -599,50 +597,50 @@ LABEL_88:
               }
               memmove(v43, v45, *((unsigned __int16 *)v45 + 34));
               *((_WORD *)v43 + 35) = Size;
-              v60 = *(_QWORD *)(SGDGetSessionState(v59) + 24);
-              if ( !*(_WORD *)(v60 + 1248) )
+              v58 = *(_QWORD *)(SGDGetSessionState() + 24);
+              if ( !*(_WORD *)(v58 + 1248) )
               {
-                v66 = 0;
+                v64 = 0;
                 a8 = 0;
                 if ( qword_1C028DCC0 )
                 {
                   qword_1C028DCC0(1LL, &a8);
-                  v66 = a8;
+                  v64 = a8;
                 }
-                *((_WORD *)v16 + 83) = v66;
-                *(_WORD *)(v60 + 1248) = v66;
+                *((_WORD *)v16 + 83) = v64;
+                *(_WORD *)(v58 + 1248) = v64;
               }
-              v61 = *((_WORD *)v16 + 83);
-              v62 = *((_DWORD *)v43 + 18) | 0x18220000u;
-              *((_DWORD *)v43 + 18) = v62;
-              *((_WORD *)v43 + 83) = v61;
+              v59 = *((_WORD *)v16 + 83);
+              v60 = *((_DWORD *)v43 + 18) | 0x18220000u;
+              *((_DWORD *)v43 + 18) = v60;
+              *((_WORD *)v43 + 83) = v59;
               if ( (*((_DWORD *)v44 + 40) & 0x4000000) != 0 )
               {
                 v12 = 0;
-                if ( !v93 )
+                if ( !v91 )
                 {
 LABEL_94:
                   *((_DWORD *)v43 + 53) = dmPanningWidth;
-                  *((_DWORD *)v43 + 54) = v98;
+                  *((_DWORD *)v43 + 54) = v96;
                   if ( (*((_DWORD *)v44 + 40) & 0x800000) != 0 && Size + *((unsigned __int16 *)v43 + 34) == 244 )
                   {
-                    DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(v62);
+                    DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(v60);
                     (*(void (__fastcall **)(unsigned __int64 *, unsigned __int64 *))(DxgkWin32kInterface + 232))(
                       v43,
                       v43);
                   }
-                  v63 = v104;
-                  if ( v104 )
+                  v61 = v102;
+                  if ( v102 )
                   {
-                    if ( *(_DWORD *)&v104[1].dmDeviceName[6] )
+                    if ( *(_DWORD *)&v102[1].dmDeviceName[6] )
                     {
-                      v88 = *((_DWORD *)v43 + 18) | 0x2000000;
-                      *((_DWORD *)v43 + 18) = v88;
-                      *((_DWORD *)v43 + 49) = *(_DWORD *)&v63[1].dmDeviceName[6];
-                      if ( v99 )
+                      v86 = *((_DWORD *)v43 + 18) | 0x2000000;
+                      *((_DWORD *)v43 + 18) = v86;
+                      *((_DWORD *)v43 + 49) = *(_DWORD *)&v61[1].dmDeviceName[6];
+                      if ( v97 )
                       {
-                        *((_DWORD *)v43 + 18) = v88 | 0x4000000;
-                        *((_DWORD *)v43 + 22) = *(_DWORD *)&v63[1].dmDeviceName[8];
+                        *((_DWORD *)v43 + 18) = v86 | 0x4000000;
+                        *((_DWORD *)v43 + 22) = *(_DWORD *)&v61[1].dmDeviceName[8];
                       }
                     }
                   }
@@ -653,25 +651,25 @@ LABEL_94:
                     *a4 = 1;
                   }
                   *a2 = (struct _devicemodeW *)v43;
-                  if ( !v90 && v54 != 2 )
+                  if ( !v88 && v53 != 2 )
                   {
                     v12 = *((_DWORD *)v16 + 46) != 0 ? -1073741811 : 1073741839;
                   }
                   goto LABEL_98;
                 }
-                v62 = (unsigned int)v62 | 0x20;
-                *((_DWORD *)v43 + 18) = v62;
+                v60 = (unsigned int)v60 | 0x20;
+                *((_DWORD *)v43 + 18) = v60;
               }
               else
               {
-                *((_DWORD *)v43 + 18) = v62 | (v93 != 0 ? 0x20 : 0);
+                *((_DWORD *)v43 + 18) = v60 | (v91 != 0 ? 0x20 : 0);
                 v12 = 0;
               }
               *((_DWORD *)v43 + 19) = x;
-              *((_DWORD *)v43 + 20) = v96;
+              *((_DWORD *)v43 + 20) = v94;
               goto LABEL_94;
             }
-            if ( !v91 )
+            if ( !v89 )
             {
               goto LABEL_63;
             }
@@ -689,12 +687,12 @@ LABEL_94:
           }
           else
           {
-            v65 = *((_DWORD *)a1 + 40);
-            if ( (v65 & 0x6000000) != 0 )
+            v63 = *((_DWORD *)a1 + 40);
+            if ( (v63 & 0x6000000) != 0 )
             {
-              if ( v47 )
+              if ( v46 )
               {
-                *((_DWORD *)v16 + 42) = v47[42];
+                *((_DWORD *)v16 + 42) = v46[42];
                 *((_DWORD *)v16 + 43) = *(_DWORD *)(*((_QWORD *)a1 + 22) + 172LL);
                 *((_DWORD *)v16 + 44) = *(_DWORD *)(*((_QWORD *)a1 + 22) + 176LL);
                 *((_DWORD *)v16 + 46) = *(_DWORD *)(*((_QWORD *)a1 + 22) + 184LL);
@@ -704,162 +702,162 @@ LABEL_94:
               }
               goto LABEL_63;
             }
-            if ( (v65 & 8) != 0 )
+            if ( (v63 & 8) != 0 )
             {
               v12 = *((_DWORD *)a1 + 46) != 0 ? -1073741823 : -1073741776;
               goto LABEL_63;
             }
-            v21 = *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v46) + 24) + 1232LL) == 0;
+            v21 = *(_DWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 1232LL) == 0;
             *((_DWORD *)v16 + 42) = 0;
-            v81 = 8LL * !v21;
-            v82 = !v21;
-            if ( v91 )
+            v79 = 8LL * !v21;
+            v80 = !v21;
+            if ( v89 )
             {
-              v83 = (_DWORD *)((char *)&unk_1C025B350 + v81 + 4);
+              v81 = (_DWORD *)((char *)&unk_1C025B350 + v79 + 4);
               while ( 1 )
               {
-                *((_DWORD *)v16 + 43) = *(v83 - 1);
-                *((_DWORD *)v16 + 44) = *v83;
-                v84 = GetClosestMode(a1, (struct _devicemodeW *)v16, a7, 1);
-                if ( (v84 || (v84 = GetClosestMode(a1, (struct _devicemodeW *)v16, a7, 0)) != 0LL)
-                  && v84->dmBitsPerPel > 0x10 )
+                *((_DWORD *)v16 + 43) = *(v81 - 1);
+                *((_DWORD *)v16 + 44) = *v81;
+                v82 = GetClosestMode(a1, (struct _devicemodeW *)v16, a7, 1);
+                if ( (v82 || (v82 = GetClosestMode(a1, (struct _devicemodeW *)v16, a7, 0)) != 0LL)
+                  && v82->dmBitsPerPel > 0x10 )
                 {
                   break;
                 }
-                ++v82;
-                v83 += 2;
-                if ( v82 >= 3 )
+                ++v80;
+                v81 += 2;
+                if ( v80 >= 3 )
                 {
-                  if ( !v84 )
+                  if ( !v82 )
                   {
                     goto LABEL_197;
                   }
                   break;
                 }
               }
-              *((_DWORD *)v16 + 42) = v84->dmBitsPerPel;
-              *((_DWORD *)v16 + 43) = v84->dmPelsWidth;
-              *((_DWORD *)v16 + 44) = v84->dmPelsHeight;
-              *((_DWORD *)v16 + 46) = v84->dmDisplayFrequency;
-              *((_DWORD *)v16 + 21) = v84->dmDisplayOrientation;
-              *((_DWORD *)v16 + 22) = v84->dmDisplayFixedOutput;
-              *((_DWORD *)v16 + 45) = v84->dmDisplayFlags;
+              *((_DWORD *)v16 + 42) = v82->dmBitsPerPel;
+              *((_DWORD *)v16 + 43) = v82->dmPelsWidth;
+              *((_DWORD *)v16 + 44) = v82->dmPelsHeight;
+              *((_DWORD *)v16 + 46) = v82->dmDisplayFrequency;
+              *((_DWORD *)v16 + 21) = v82->dmDisplayOrientation;
+              *((_DWORD *)v16 + 22) = v82->dmDisplayFixedOutput;
+              *((_DWORD *)v16 + 45) = v82->dmDisplayFlags;
             }
             else
             {
-              *((_DWORD *)v16 + 43) = *(_DWORD *)((char *)&unk_1C025B350 + v81);
-              *((_DWORD *)v16 + 44) = *(_DWORD *)((char *)&unk_1C025B350 + v81 + 4);
+              *((_DWORD *)v16 + 43) = *(_DWORD *)((char *)&unk_1C025B350 + v79);
+              *((_DWORD *)v16 + 44) = *(_DWORD *)((char *)&unk_1C025B350 + v79 + 4);
             }
 LABEL_197:
             v44 = a1;
           }
-          v47 = (_DWORD *)v100[0];
+          v46 = (_DWORD *)v98[0];
 LABEL_63:
-          v50 = 0;
-          v51 = *((_DWORD *)v44 + 47);
+          v49 = 0;
+          v50 = *((_DWORD *)v44 + 47);
+          v51 = 0;
           v52 = 0;
           v53 = 0;
-          v54 = 0;
-          while ( v52 < v51 )
+          while ( v51 < v50 )
           {
-            if ( a7 && *(_DWORD *)(*((_QWORD *)a1 + 24) + 16LL * v52) )
+            if ( a7 && *(_DWORD *)(*((_QWORD *)a1 + 24) + 16LL * v51) )
             {
               goto LABEL_231;
             }
-            v47 = *(_DWORD **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
-            v55 = *((_DWORD *)v16 + 42);
-            if ( v55 )
+            v46 = *(_DWORD **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
+            v54 = *((_DWORD *)v16 + 42);
+            if ( v54 )
             {
-              if ( v55 != v47[42] )
+              if ( v54 != v46[42] )
               {
                 goto LABEL_231;
               }
             }
-            if ( *((_DWORD *)v16 + 43) != v47[43]
-              || *((_DWORD *)v16 + 44) != v47[44]
-              || *((_DWORD *)v16 + 21) != v47[21]
-              || v103 && *((_DWORD *)v16 + 22) != v47[22] && (v92 == 1 || v53 == 2 && v50 == 2) )
+            if ( *((_DWORD *)v16 + 43) != v46[43]
+              || *((_DWORD *)v16 + 44) != v46[44]
+              || *((_DWORD *)v16 + 21) != v46[21]
+              || v101 && *((_DWORD *)v16 + 22) != v46[22] && (v90 == 1 || v52 == 2 && v49 == 2) )
             {
               goto LABEL_231;
             }
             if ( !v45 )
             {
-              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
+              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
             }
-            if ( v50 )
+            if ( v49 )
             {
-              if ( v53 == 2 )
+              if ( v52 == 2 )
               {
                 goto LABEL_114;
               }
             }
             else
             {
+              v52 = 0;
               v53 = 0;
-              v54 = 0;
-              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
-              v50 = 2;
+              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
+              v49 = 2;
             }
-            if ( *((_DWORD *)v16 + 22) == v47[22] || !v103 )
+            if ( *((_DWORD *)v16 + 22) == v46[22] || !v101 )
             {
-              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
-              v53 = 2;
-              v54 = 0;
+              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
+              v52 = 2;
+              v53 = 0;
 LABEL_78:
-              v56 = v47 + 46;
-              if ( v47[46] == 60 && v47[45] == *((_DWORD *)v16 + 45) )
+              v55 = v46 + 46;
+              if ( v46[46] == 60 && v46[45] == *((_DWORD *)v16 + 45) )
               {
-                v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
-                v54 = 1;
+                v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
+                v53 = 1;
               }
               goto LABEL_81;
             }
 LABEL_114:
-            if ( !v54 )
+            if ( !v53 )
             {
               goto LABEL_78;
             }
-            v56 = v47 + 46;
-            if ( v54 == 2 )
+            v55 = v46 + 46;
+            if ( v53 == 2 )
             {
               goto LABEL_231;
             }
 LABEL_81:
-            v57 = *v56;
-            if ( *v56 == 1 && *((_DWORD *)v16 + 46) == 64 && v47[45] == *((_DWORD *)v16 + 45) )
+            v56 = *v55;
+            if ( *v55 == 1 && *((_DWORD *)v16 + 46) == 64 && v46[45] == *((_DWORD *)v16 + 45) )
             {
-              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
-              v54 = 2;
+              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
+              v53 = 2;
 LABEL_221:
-              v50 = 2;
+              v49 = 2;
               goto LABEL_231;
             }
-            v58 = *((_DWORD *)v16 + 46);
-            if ( v57 != v58 )
+            v57 = *((_DWORD *)v16 + 46);
+            if ( v56 != v57 )
             {
               if ( (*((_DWORD *)a1 + 40) & 0x800000) == 0 )
               {
                 goto LABEL_221;
               }
-              if ( *((unsigned __int16 *)v16 + 35) + *((unsigned __int16 *)v16 + 34) != 244 || v58 || v94 != v57 )
+              if ( *((unsigned __int16 *)v16 + 35) + *((unsigned __int16 *)v16 + 34) != 244 || v57 || v92 != v56 )
               {
-                v50 = 2;
+                v49 = 2;
                 goto LABEL_231;
               }
             }
-            v50 = 2;
-            if ( v47[45] == *((_DWORD *)v16 + 45) )
+            v49 = 2;
+            if ( v46[45] == *((_DWORD *)v16 + 45) )
             {
-              v54 = 2;
-              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v52 + 8);
-              if ( v53 == 2 || !*((_DWORD *)v16 + 22) && (*((_DWORD *)a1 + 40) & 0x800000) == 0 )
+              v53 = 2;
+              v45 = *(char **)(*((_QWORD *)a1 + 24) + 16LL * v51 + 8);
+              if ( v52 == 2 || !*((_DWORD *)v16 + 22) && (*((_DWORD *)a1 + 40) & 0x800000) == 0 )
               {
-                v90 = 1;
+                v88 = 1;
                 break;
               }
             }
 LABEL_231:
-            ++v52;
+            ++v51;
           }
           if ( v45 )
           {
@@ -868,12 +866,12 @@ LABEL_231:
           }
           NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)v43);
 LABEL_98:
-          NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)v106);
+          NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)v104);
           goto LABEL_99;
         }
         if ( Srca )
         {
-          v80 = (char *)v13 + v89;
+          v78 = (char *)v13 + v87;
         }
         else
         {
@@ -881,9 +879,9 @@ LABEL_98:
           {
             goto LABEL_55;
           }
-          v80 = &v16[*((unsigned __int16 *)v16 + 34)];
+          v78 = &v16[*((unsigned __int16 *)v16 + 34)];
         }
-        memmove((char *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 220, v80, Size);
+        memmove((char *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 220, v78, Size);
         goto LABEL_55;
       }
       WdLogSingleEntry0(3LL);

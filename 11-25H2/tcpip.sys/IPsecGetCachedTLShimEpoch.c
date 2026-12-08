@@ -32,19 +32,20 @@ __int64 __fastcall IPsecGetCachedTLShimEpoch(__int64 a1, int a2, _WORD *a3, _DWO
   }
   if ( a2 )
   {
-    if ( IPSecPacketIsContextSendPass2(a1) )
+    if ( !IPSecPacketIsContextSendPass2(a1) )
     {
-      SaFromOutboundContext = IPSecGetSaFromOutboundContext(v11);
-      goto LABEL_10;
+      return 0LL;
     }
-    return 0LL;
+    SaFromOutboundContext = IPSecGetSaFromOutboundContext(v11);
   }
-  if ( !IPSecPacketIsContextRcvPass1(a1) )
+  else
   {
-    return 0LL;
+    if ( !IPSecPacketIsContextRcvPass1(a1) )
+    {
+      return 0LL;
+    }
+    SaFromOutboundContext = IPSecGetSaFromInboundContext(v11);
   }
-  SaFromOutboundContext = IPSecGetSaFromInboundContext(v11);
-LABEL_10:
   v14 = SaFromOutboundContext;
   if ( !SaFromOutboundContext || (*(_DWORD *)(SaFromOutboundContext + 508) & 0x80u) == 0 )
   {

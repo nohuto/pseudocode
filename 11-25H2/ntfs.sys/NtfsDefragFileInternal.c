@@ -281,7 +281,7 @@ LABEL_280:
     CurrentStackLocation[-1].MajorFunction = 14;
     CurrentStackLocation[-1].FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
     v23 = a2->Tail.Overlay.CurrentStackLocation;
-    v23[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v23[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v23[-1].Context = PoolWithTag;
     v23[-1].Control = 0;
     v23[-1].Control = 64;
@@ -666,7 +666,7 @@ LABEL_24:
         {
           KeWaitForSingleObject((PVOID)(v10 + 1400), Executive, 0, 0, 0LL);
         }
-        NtfsCheckpointVolume(a1, 0, 0, *(_QWORD *)(a1 + 192));
+        NtfsCheckpointVolume(a1, v10, 1, 0, 0, 0, *(_QWORD *)(a1 + 192));
         LfsFlushToLsn(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 232LL), NtfsLargeMax);
         if ( !_bittest((const signed __int32 *)(a1 + 16), 0x14u)
           && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x40) != 0 )
@@ -1068,7 +1068,7 @@ LABEL_231:
               v79->IoStatus.Information = 0LL;
               if ( v104 )
               {
-                NtfsDeleteMdlAndBuffer(v10, (__int64)Mdl, P);
+                NtfsDeleteMdlAndBuffer(v10, Mdl, P);
                 P = 0LL;
                 Mdl = 0LL;
               }
@@ -1145,7 +1145,7 @@ LABEL_239:
       }
       if ( P && (v11 & 2) != 0 )
       {
-        NtfsDeleteMdlAndBuffer(v10, (__int64)Mdl, P);
+        NtfsDeleteMdlAndBuffer(v10, Mdl, P);
         *(_QWORD *)(v114 + 8) = 0LL;
         P = 0LL;
         Mdl = 0LL;

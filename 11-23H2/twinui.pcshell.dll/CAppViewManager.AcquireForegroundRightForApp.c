@@ -46,9 +46,9 @@ __int64 __fastcall CAppViewManager::AcquireForegroundRightForApp(
     }
     if ( v6 )
     {
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x24u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x24u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
       }
       (*(void (__fastcall **)(PVOID))(*(_QWORD *)CApplicationManagerUtility::g_pIAMGlobals[21].Ptr + 24LL))(CApplicationManagerUtility::g_pIAMGlobals[21].Ptr);
     }

@@ -34,7 +34,7 @@ __int64 __fastcall CGetSupportStatusTask::s_InitSupportStatusProperty(
   }
   a4->lVal = 0;
   a4->vt = 19;
-  if ( !(unsigned int)CanEnumerateItem((__int64 *)a2) )
+  if ( !(unsigned int)CanEnumerateItem(a2) )
   {
     a4->lVal = 2;
     goto LABEL_12;

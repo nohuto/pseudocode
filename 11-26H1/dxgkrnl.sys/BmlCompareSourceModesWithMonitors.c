@@ -63,8 +63,8 @@ __int64 __fastcall BmlCompareSourceModesWithMonitors(
   v14 = (struct _D3DKMDT_2DREGION *)(a4 + 76);
   if ( *(_DWORD *)(v7 + a1 + 36) && *(_DWORD *)(v7 + a1 + 40) )
   {
-    BmlGetModeCategoryForRegion((unsigned int *)(a4 + 76), (unsigned int *)(v7 + a1 + 36), v6);
-    ModeCategoryForRegion = BmlGetModeCategoryForRegion((unsigned int *)v13, (unsigned int *)(v16 + 36), v8);
+    BmlGetModeCategoryForRegion((struct _D3DKMDT_2DREGION *)(a4 + 76), (unsigned int *)(v7 + a1 + 36), v6);
+    ModeCategoryForRegion = BmlGetModeCategoryForRegion(v13, (unsigned int *)(v16 + 36), v8);
     if ( v18 > ModeCategoryForRegion )
     {
       return v9;
@@ -85,8 +85,8 @@ __int64 __fastcall BmlCompareSourceModesWithMonitors(
     WdLogGlobalForLineNumber = 1231;
     return 0LL;
   }
-  BmlGetModeCategoryForRegion((unsigned int *)v14, (unsigned int *)(v10 + 52), v6);
-  v24 = BmlGetModeCategoryForRegion((unsigned int *)v13, (unsigned int *)(v10 + 52), v8);
+  BmlGetModeCategoryForRegion(v14, (unsigned int *)(v10 + 52), v6);
+  v24 = BmlGetModeCategoryForRegion(v13, (unsigned int *)(v10 + 52), v8);
   if ( v25 <= v24 )
   {
     if ( v25 >= v24 )

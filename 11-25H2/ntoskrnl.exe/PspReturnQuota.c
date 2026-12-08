@@ -28,7 +28,7 @@ signed __int64 __fastcall PspReturnQuota(__int64 *a1, ULONG_PTR a2, int a3, ULON
   unsigned __int64 v11; // rbx
   unsigned __int64 v12; // rdx
   unsigned __int64 v13; // r9
-  unsigned __int64 v14; // r8
+  ULONG_PTR v14; // r8
   ULONG_PTR BugCheckParameter4; // rcx
   unsigned __int64 v16; // r9
   signed __int64 v17; // r8

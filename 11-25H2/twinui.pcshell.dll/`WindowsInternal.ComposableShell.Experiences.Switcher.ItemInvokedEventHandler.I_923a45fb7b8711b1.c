@@ -16,24 +16,24 @@ void __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::ItemIn
         __int64 a1,
         __int64 a2)
 {
-  CWin32ApplicationView *v4; // rbx
+  struct IUnknown *v4; // rbx
   CWin32ApplicationView *v5; // rdi
   CWin32ApplicationView *v6; // rbx
   __int64 pExceptionObject; // [rsp+40h] [rbp+8h] BYREF
   CWin32ApplicationView *v8; // [rsp+50h] [rbp+18h]
-  __int64 Exception; // [rsp+58h] [rbp+20h]
+  struct IUnknown *Exception; // [rsp+58h] [rbp+20h]
 
-  v4 = (CWin32ApplicationView *)Platform::Details::IWeakReference::Resolve(
-                                  *(_QWORD *)(a1 + 8),
-                                  (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
+  v4 = (struct IUnknown *)Platform::Details::IWeakReference::Resolve(
+                            *(_QWORD *)(a1 + 8),
+                            (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
   pExceptionObject = (__int64)v4;
-  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v4);
+  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v4);
   v8 = v5;
-  __abi_winrt_ptr_dtor(v4);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
   if ( !v5 )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::DisconnectedException::DisconnectedException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::DisconnectedException::DisconnectedException((__int64)Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::DisconnectedException **)&pExceptionObject;
   }

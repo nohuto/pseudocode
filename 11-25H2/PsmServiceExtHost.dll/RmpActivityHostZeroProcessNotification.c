@@ -52,7 +52,7 @@ void __fastcall RmpActivityHostZeroProcessNotification(char *P)
   RmpActivityHostResourceSetsChanged((struct _RM_ACTIVITY_HOST *)P);
   if ( *((_QWORD *)P + 162) && *((_QWORD *)P + 163) )
   {
-    CempListEntryRemoveAndClear((_QWORD *)P + 162);
+    CempListEntryRemoveAndClear((_LIST_ENTRY *)P + 81);
     RmpObjectRelease(P);
   }
   if ( *((_QWORD *)P + 178) )

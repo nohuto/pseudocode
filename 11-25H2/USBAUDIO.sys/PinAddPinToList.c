@@ -15,7 +15,7 @@ __int64 __fastcall PinAddPinToList(PKSPIN Pin)
   KSPIN_LOCK *v5; // r14
   KIRQL v6; // dl
   KSPIN_LOCK **v7; // rcx
-  __int64 v8; // rcx
+  struct _KSDEVICE *v8; // rcx
   PKSFILTER ParentFilter; // rbx
 
   Context = (KSPIN_LOCK *)Pin->Context;

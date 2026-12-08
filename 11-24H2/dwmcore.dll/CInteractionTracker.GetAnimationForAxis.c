@@ -14,7 +14,7 @@ __int64 __fastcall CInteractionTracker::GetAnimationForAxis(__int64 *a1, int a2,
   int v4; // edx
   __int64 v5; // rbx
   __int64 result; // rax
-  _QWORD *v7; // rdx
+  __int64 *v7; // rdx
   void *retaddr; // [rsp+28h] [rbp+0h]
   __int64 v9; // [rsp+48h] [rbp+20h] BYREF
 

@@ -325,7 +325,7 @@ LABEL_89:
 LABEL_90:
     OffBitBlt(
       (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v47,
-      (int *)&v54,
+      &v54,
       (__int64)a1,
       v61,
       v32,
@@ -333,7 +333,7 @@ LABEL_90:
       (__int64)v56,
       (__int64)v59,
       &v75,
-      (__int64 *)&v74.left,
+      (struct _POINTL *)&v74,
       (__int64)&v60,
       (__int64)v65,
       v64,
@@ -399,7 +399,7 @@ LABEL_90:
 LABEL_112:
       v45 = OffBitBlt(
               (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v51,
-              (int *)&v54,
+              &v54,
               (__int64)a1,
               &v54,
               (__int64)a2,
@@ -407,7 +407,7 @@ LABEL_112:
               (__int64)v56,
               (__int64)v59,
               v55,
-              (__int64 *)a7,
+              a7,
               (__int64)v66,
               (__int64)v65,
               v64,

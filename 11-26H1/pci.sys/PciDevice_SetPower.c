@@ -21,7 +21,7 @@
 __int64 __fastcall PciDevice_SetPower(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4)
 {
   int v4; // eax
-  int v7; // edi
+  unsigned int v7; // edi
   int v8; // r15d
   unsigned int v9; // esi
   KIRQL v10; // r14
@@ -112,7 +112,7 @@ __int64 __fastcall PciDevice_SetPower(__int64 a1, _DWORD *a2, __int64 a3, __int6
   }
   v7 = a2[6];
   v8 = a2[8];
-  if ( (unsigned int)(v7 - 1) > 3 )
+  if ( v7 - 1 > 3 )
   {
     return 3221225485LL;
   }
@@ -137,7 +137,7 @@ __int64 __fastcall PciDevice_SetPower(__int64 a1, _DWORD *a2, __int64 a3, __int6
     v9 = -1073741823;
     switch ( v7 )
     {
-      case 1:
+      case 1u:
         if ( *(_QWORD *)(a3 + 1400) )
         {
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
@@ -173,11 +173,11 @@ __int64 __fastcall PciDevice_SetPower(__int64 a1, _DWORD *a2, __int64 a3, __int6
           }
         }
         return v9;
-      case 2:
-      case 3:
+      case 2u:
+      case 3u:
         PciBus_PowerReference(*(_QWORD *)(a3 + 144), 2);
         break;
-      case 4:
+      case 4u:
         break;
       default:
         return v9;

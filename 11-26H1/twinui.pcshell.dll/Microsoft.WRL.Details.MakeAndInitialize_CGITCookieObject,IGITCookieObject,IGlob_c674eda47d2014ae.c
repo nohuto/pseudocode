@@ -13,14 +13,14 @@
 
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CGITCookieObject,IGITCookieObject,IGlobalInterfaceTable *,IUnknown * &>(
         _QWORD *a1,
-        __int64 *a2,
+        RTL_SRWLOCK *a2,
         __int64 *a3)
 {
   void *v6; // rax
   CGITCookieObject *v7; // rax
   __int64 v8; // rbp
   CGITCookieObject *v9; // rdi
-  __int64 v10; // rbx
+  PVOID Ptr; // rbx
   int v11; // eax
   unsigned int v12; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
@@ -40,16 +40,16 @@ LABEL_11:
   v7 = CGITCookieObject::CGITCookieObject((CGITCookieObject *)v6);
   v8 = *a3;
   v9 = v7;
-  v10 = *a2;
+  Ptr = a2->Ptr;
   v15 = 0LL;
-  if ( *((_QWORD *)v7 + 7) != v10 )
+  if ( *((PVOID *)v7 + 7) != Ptr )
   {
-    if ( v10 )
+    if ( Ptr )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10);
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 8LL))(Ptr);
     }
     v16 = *((_QWORD *)v9 + 7);
-    *((_QWORD *)v9 + 7) = v10;
+    *((_QWORD *)v9 + 7) = Ptr;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
   }
   v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, GUID *, _QWORD *))(**((_QWORD **)v9 + 7) + 24LL))(

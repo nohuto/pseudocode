@@ -21,7 +21,7 @@ void __fastcall StorLogMFNDSetChildPFProperty(__int64 a1, __int64 a2, unsigned _
   __int16 v15; // bx
   const wchar_t *v16; // rdx
   const wchar_t *v17; // rcx
-  __int128 v18; // [rsp+80h] [rbp-48h] BYREF
+  UNICODE_STRING v18; // [rsp+80h] [rbp-48h] BYREF
   __int128 v19; // [rsp+90h] [rbp-38h] BYREF
 
   if ( StorEtwLoggingEnabled )
@@ -31,7 +31,7 @@ void __fastcall StorLogMFNDSetChildPFProperty(__int64 a1, __int64 a2, unsigned _
     v9 = *(_QWORD *)(a1 + 16);
     v19 = v7;
     v18 = 0LL;
-    RaidDriverGetName(v9, (__int64)&v18);
+    RaidDriverGetName(v9, &v18);
     if ( (byte_1C0093A07 & 0x20) != 0 )
     {
       if ( a2 )
@@ -66,7 +66,7 @@ void __fastcall StorLogMFNDSetChildPFProperty(__int64 a1, __int64 a2, unsigned _
         v10,
         *(_DWORD *)(v11 + 56),
         (__int64)&v19,
-        *((const wchar_t **)&v18 + 1),
+        v18.Buffer,
         v16,
         v17,
         v15,

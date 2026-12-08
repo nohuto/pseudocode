@@ -23,7 +23,7 @@ void __fastcall TouchGestureProcessor::FinishPreviousGestureIfNeeded(__int64 a1,
   __int64 *v3; // rcx
   __int64 v4; // rax
   int v5; // r14d
-  std::_Ref_count_base *v6; // rdi
+  _DWORD *v6; // rdi
   __int64 *v7; // rax
   __int64 v8; // rcx
   __int64 v9; // rbx
@@ -34,7 +34,7 @@ void __fastcall TouchGestureProcessor::FinishPreviousGestureIfNeeded(__int64 a1,
   _DWORD v14[2]; // [rsp+40h] [rbp-20h] BYREF
   __int128 v15; // [rsp+48h] [rbp-18h]
   __int16 v16; // [rsp+58h] [rbp-8h]
-  std::_Ref_count_base *v17; // [rsp+80h] [rbp+20h] BYREF
+  RTL_SRWLOCK v17; // [rsp+80h] [rbp+20h] BYREF
 
   v2 = (__int64 *)(a1 + 8);
   v3 = *(__int64 **)(a1 + 8);
@@ -47,19 +47,19 @@ void __fastcall TouchGestureProcessor::FinishPreviousGestureIfNeeded(__int64 a1,
     v16 = 1;
     v5 = (*(__int64 (__fastcall **)(__int64 *, _DWORD *))(v4 + 40))(v3, v14);
     *(_OWORD *)v11 = 0LL;
-    v6 = (std::_Ref_count_base *)operator new(240LL);
-    v17 = v6;
+    v6 = operator new(240LL);
+    v17.Ptr = v6;
     *(_OWORD *)v6 = 0LL;
-    *((_DWORD *)v6 + 2) = 1;
-    *((_DWORD *)v6 + 3) = 1;
+    v6[2] = 1;
+    v6[3] = 1;
     *(_QWORD *)v6 = &std::_Ref_count_obj2<tip::details::test_merged_data<_tip_TouchGestureTest>>::`vftable';
     tip::details::test_merged_data<_tip_TouchGestureTest>::test_merged_data<_tip_TouchGestureTest>(
-      (__int64)v6 + 16,
+      (__int64)(v6 + 4),
       0LL,
       0);
-    v12 = (_DWORD *)((char *)v6 + 16);
-    v13 = v6;
-    std::shared_ptr<KBViewInfo>::operator=(v11, (__int64 *)&v12);
+    v12 = v6 + 4;
+    v13 = (std::_Ref_count_base *)v6;
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v11, (__int64 *)&v12);
     if ( v13 )
     {
       std::_Ref_count_base::_Decref(v13);
@@ -92,11 +92,11 @@ void __fastcall TouchGestureProcessor::FinishPreviousGestureIfNeeded(__int64 a1,
     {
       std::_Ref_count_base::_Decref(v11[1]);
     }
-    v17 = 0LL;
+    v17.Ptr = 0LL;
     winrt::com_ptr<ITouchSwipe>::operator=(v2, (__int64 *)&v17);
-    if ( v17 )
+    if ( v17.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v17);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v17);
     }
   }
 }

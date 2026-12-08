@@ -29,7 +29,7 @@ bool __fastcall KiDoesThreadDominateRescheduleContextEntry(
   v10 = 0LL;
   if ( KiGroupSchedulingEnabled )
   {
-    result = KiEvaluateGroupSchedulingPreemption((__int64 *)a1, (__int64)a2, a3, &v10);
+    result = KiEvaluateGroupSchedulingPreemption(a1, a2, a3, &v10);
     v5 = v10;
   }
   else

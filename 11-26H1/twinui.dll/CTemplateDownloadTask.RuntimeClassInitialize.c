@@ -30,9 +30,9 @@ __int64 __fastcall CTemplateDownloadTask::RuntimeClassInitialize(
 
   v7 = a4;
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 13,
-    (__int64)a2);
-  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 14, (__int64)a6);
+    (RTL_SRWLOCK *)this + 13,
+    (struct IWICBitmapSource *)a2);
+  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 14, (struct INamedPropertyStore *)a6);
   *((_BYTE *)this + 48) = v7;
   v13 = 0LL;
   v14 = 0LL;
@@ -55,7 +55,7 @@ __int64 __fastcall CTemplateDownloadTask::RuntimeClassInitialize(
       Url = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (LPVOID *)this + 10,
               (__int64)a5,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     }
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);

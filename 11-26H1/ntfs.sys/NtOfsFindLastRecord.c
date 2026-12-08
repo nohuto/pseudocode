@@ -30,7 +30,7 @@ __int64 __fastcall NtOfsFindLastRecord(__int64 a1, __int64 a2, __int64 a3, __int
   memset(v16, 0, sizeof(v16));
   v16[12] = (__int64)&v16[14];
   LOWORD(v16[41]) = 3;
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(a2 + 184), a2, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a2 + 184), a2, 0);
   FindFirstIndexEntry(a1, a2, a3, (__int64)v16);
   v10 = (_QWORD *)v16[38];
   v11 = (unsigned __int16 *)(*(_QWORD *)(v16[38] + 16) + **(unsigned int **)(v16[38] + 16));

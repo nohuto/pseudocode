@@ -170,7 +170,7 @@ LABEL_35:
   if ( (BYTE4(v20) & 0x40) != 0 )
   {
     LOBYTE(v20) = 0;
-    v18 = IsShellItemUnderStorageProviderAndShowsState((__int64 *)a2, &v20);
+    v18 = IsShellItemUnderStorageProviderAndShowsState(a2, &v20);
     v19 = v18;
     if ( v18 < 0 )
     {

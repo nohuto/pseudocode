@@ -61,7 +61,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_ShowDesktop(__int64 a1, int a2
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-    v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v23);
+    v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v23);
     v8 = (unsigned int)IUnknown_QueryService(
                          *v7,
                          (const GUID *const)&SID_IImmersiveMonitorService,
@@ -110,7 +110,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_ShowDesktop(__int64 a1, int a2
     if ( v4 )
     {
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-      v15 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v23);
+      v15 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v23);
       v3 = 1;
       if ( IUnknown_QueryService(*v15, &IID_IRealmActivationHistory, &GUID_67136e8b_6914_43f0_8f25_05619927d22e, &v18) >= 0 )
       {

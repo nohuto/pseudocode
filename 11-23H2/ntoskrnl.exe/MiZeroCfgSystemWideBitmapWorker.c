@@ -36,7 +36,7 @@ void __fastcall MiZeroCfgSystemWideBitmapWorker(unsigned int *a1, unsigned __int
 {
   unsigned __int64 v3; // rbx
   unsigned __int64 v4; // r8
-  __int64 v6; // r12
+  unsigned __int64 v6; // r12
   __int64 v7; // r9
   unsigned int *v8; // r13
   __int64 v9; // rcx

@@ -129,7 +129,7 @@ LABEL_11:
   GamingPosturePositioner::HandleUwpApplicationView((RTL_SRWLOCK *)this - 2, a2, IsActivatedWithForegroundRights);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 28,
-    (__int64)a2);
+    (IUnknown *)a2);
   std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v23);
   std::string::_Tidy_deallocate((__int64)&v26);
   return 0LL;

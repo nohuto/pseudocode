@@ -33,12 +33,12 @@ __int64 __fastcall KeRemovePriQueue(_DISPATCHER_HEADER *BugCheckParameter2, char
   unsigned int v9; // ebx
   int v10; // eax
   __int64 v11; // rsi
-  unsigned __int64 Queue; // r8
+  _DISPATCHER_HEADER *Queue; // r8
   unsigned __int64 v13; // rax
   unsigned __int64 v14; // rcx
   unsigned int v15; // esi
   __int64 v16; // rcx
-  struct _LIST_ENTRY *p_WaitListHead; // rax
+  LIST_ENTRY *p_WaitListHead; // rax
   struct _LIST_ENTRY *v18; // rcx
   volatile unsigned int ThreadTimerDelay; // edx
   __int64 v20; // r9
@@ -79,7 +79,7 @@ __int64 __fastcall KeRemovePriQueue(_DISPATCHER_HEADER *BugCheckParameter2, char
   v49 = 0;
   v7 = &CurrentThread->320;
   v8 = a2;
-  v9 = KiCheckWaitNext((__int64)CurrentThread, a4, 0, &v50, &v49);
+  v9 = KiCheckWaitNext(CurrentThread, a4, 0, &v50, &v49);
   while ( 1 )
   {
     v10 = KiBeginThreadWait((__int64)CurrentThread, v8, 15, v6, v9);
@@ -93,10 +93,10 @@ LABEL_30:
       }
       return v11;
     }
-    Queue = (unsigned __int64)CurrentThread->Queue;
-    if ( BugCheckParameter2 != (_DISPATCHER_HEADER *)Queue )
+    Queue = CurrentThread->Queue;
+    if ( BugCheckParameter2 != Queue )
     {
-      KiSwitchPriQueue((__int64)CurrentThread, (__int64)BugCheckParameter2, Queue);
+      KiSwitchPriQueue(CurrentThread, (__int64)BugCheckParameter2, (unsigned __int64)Queue);
     }
     CurrentThread->WaitBlock[0].WaitType = 3;
     CurrentThread->WaitBlockFill4[17] = 4;
@@ -144,9 +144,9 @@ LABEL_30:
           CurrentThread->QueuePriority = (unsigned __int8)v28 | v42;
         }
         CurrentThread->Saturation = 0;
-        KiSetBasePriorityAndClearDecrement((__int64)CurrentThread, &v48);
+        KiSetBasePriorityAndClearDecrement(CurrentThread, &v48);
         KiAdjustRealtimePriorityFloor((ULONG_PTR)CurrentThread, v28);
-        v30 = KiComputeThreadPriority((__int64)CurrentThread, 0, 0);
+        v30 = KiComputeThreadPriority(CurrentThread, 0, 0);
         Priority = CurrentThread->Priority;
         v48 = v30;
         if ( v30 != Priority )
@@ -180,14 +180,14 @@ LABEL_30:
           {
             CycleTime = CurrentThread->CycleTime;
           }
-          v38 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)CurrentThread);
+          v38 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(CurrentThread);
           if ( (*((_DWORD *)&CurrentThread->0 + 1) & 0x20) != 0 )
           {
             _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 5u);
           }
           v39 = v48;
           CurrentThread->QuantumTarget = v38;
-          KiSetPriorityThread((__int64)CurrentThread, 0LL, v39);
+          KiSetPriorityThread(CurrentThread, 0LL, v39);
         }
 LABEL_51:
         CurrentThread->ThreadLock = 0LL;
@@ -291,7 +291,7 @@ LABEL_12:
     v20 = v50;
     v21 = v49;
     CurrentThread->WaitBlockCount = 1;
-    v22 = KiCommitThreadWait((ULONG_PTR)CurrentThread, (__int64 *)&CurrentThread->320, v21, v20, v9, 0LL);
+    v22 = KiCommitThreadWait(CurrentThread, (__int64 *)&CurrentThread->320, v21, v20, v9, 0LL);
     v9 = 0;
     v11 = v22;
     CurrentThread->WaitReason = 0;

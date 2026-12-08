@@ -177,7 +177,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
         v58 = 0;
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           &v68,
-          *v10);
+          (struct IInspectable *)*v10);
         v13 = wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
                 &v68,
                 &v78);
@@ -291,7 +291,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
                 v53[0]);
             }
             ppvOut = 0LL;
-            v27 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)v3 + 48, &v79);
+            v27 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)v3 + 6, &v79);
             v28 = IUnknown_QueryService(
                     *v27,
                     &GUID_ff62716a_0bd0_4105_a6ec_83b09d864267,
@@ -488,7 +488,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x694,
-          (unsigned int)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
+          (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
           v15);
         v3 = this;
         v2 = a2;

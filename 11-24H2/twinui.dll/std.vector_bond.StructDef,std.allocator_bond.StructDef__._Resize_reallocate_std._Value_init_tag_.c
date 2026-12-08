@@ -49,7 +49,7 @@ LABEL_4:
   {
     v6 = std::_Uninitialized_value_construct_n<std::allocator<bond::StructDef>>((bond::StructDef *)&v4[27 * v0], 1 - v0);
     std::_Uninitialized_copy<bond::StructDef *,bond::StructDef *,std::allocator<bond::StructDef>>(
-      bond::detail::SchemaCache<bond::Unknown,void>::schema,
+      (const struct bond::TypeDef **)bond::detail::SchemaCache<bond::Unknown,void>::schema,
       (const struct bond::TypeDef **)qword_1804D31B8,
       (__int64)v4,
       (__int64)&bond::detail::SchemaCache<bond::Unknown,void>::schema);
@@ -63,13 +63,13 @@ LABEL_4:
   if ( bond::detail::SchemaCache<bond::Unknown,void>::schema )
   {
     std::_Destroy_range<std::allocator<bond::StructDef>>(
-      bond::detail::SchemaCache<bond::Unknown,void>::schema,
+      (void **)bond::detail::SchemaCache<bond::Unknown,void>::schema,
       qword_1804D31B8);
     std::_Deallocate<16,0>(
-      bond::detail::SchemaCache<bond::Unknown,void>::schema,
+      (void *)bond::detail::SchemaCache<bond::Unknown,void>::schema,
       (struct std::nothrow_t *)(8 * ((qword_1804D31C0 - bond::detail::SchemaCache<bond::Unknown,void>::schema) >> 3)));
   }
-  bond::detail::SchemaCache<bond::Unknown,void>::schema = v4;
+  bond::detail::SchemaCache<bond::Unknown,void>::schema = (__int64)v4;
   qword_1804D31B8 = (bond::StructDef *)(v4 + 27);
   result = &v4[v3];
   qword_1804D31C0 = (__int64)&v4[v3];

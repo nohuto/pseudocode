@@ -17,19 +17,19 @@ __int64 __fastcall AddConvProp(
   __int64 v9; // rdx
   __int64 v10; // rax
   char *v12; // [rsp+20h] [rbp-18h] BYREF
-  struct tagDDECONV *Prop; // [rsp+28h] [rbp-10h]
+  __int64 Prop; // [rsp+28h] [rbp-10h]
 
   v12 = (char *)a4 + 24;
-  Prop = (struct tagDDECONV *)GetProp((__int64)a1, (unsigned __int16)atomDDETrack, 1u);
+  Prop = GetProp((__int64)a1, (unsigned __int16)atomDDETrack, 1u);
   HMAssignmentLock((__int64)&v12, 0LL);
-  Prop = a1;
+  Prop = (__int64)a1;
   v12 = (char *)a4 + 40;
   HMAssignmentLock((__int64)&v12, 0LL);
-  Prop = a2;
+  Prop = (__int64)a2;
   v12 = (char *)a4 + 48;
   HMAssignmentLock((__int64)&v12, 0LL);
   v12 = (char *)a4 + 32;
-  Prop = a5;
+  Prop = (__int64)a5;
   HMAssignmentLock((__int64)&v12, 0LL);
   *((_QWORD *)a4 + 8) = 0LL;
   *((_QWORD *)a4 + 7) = 0LL;

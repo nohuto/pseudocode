@@ -13,34 +13,34 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHos
         winrt::Windows::Internal::Shell::implementation::WindowTabHost *this,
         struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal **a2)
 {
-  __int64 (__fastcall ***v3)(_QWORD, void *, struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal **); // rcx
-  struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal *v4; // rbx
+  __int64 (__fastcall ***v3)(_QWORD, _QWORD *, RTL_SRWLOCK *); // rcx
+  struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal *Ptr; // rbx
   signed int v5; // eax
-  struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal *v7; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (__int64 (__fastcall ***)(_QWORD, void *, struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal **))*((_QWORD *)this + 14);
-  v7 = 0LL;
+  v3 = (__int64 (__fastcall ***)(_QWORD, _QWORD *, RTL_SRWLOCK *))*((_QWORD *)this + 14);
+  v7.Ptr = 0LL;
   if ( v3 )
   {
-    v5 = (**v3)(v3, &winrt::impl::guid_v<Windows::Internal::Shell::ITabProxyWindowFactoryInternal>, &v7);
+    v5 = (**v3)(v3, winrt::impl::guid_v<Windows::Internal::Shell::ITabProxyWindowFactoryInternal>, &v7);
     if ( v5 < 0 )
     {
       winrt::throw_hresult(v5);
     }
-    v4 = v7;
+    Ptr = (struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal *)v7.Ptr;
   }
   else
   {
-    v4 = 0LL;
+    Ptr = 0LL;
   }
-  if ( v4 )
+  if ( Ptr )
   {
-    (*(void (__fastcall **)(struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal *))(*(_QWORD *)v4 + 8LL))(v4);
+    (*(void (__fastcall **)(struct Windows::Internal::Shell::ITabProxyWindowFactoryInternal *))(*(_QWORD *)Ptr + 8LL))(Ptr);
   }
-  *a2 = v4;
-  if ( v4 )
+  *a2 = Ptr;
+  if ( Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v7);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v7);
   }
   return 0LL;
 }

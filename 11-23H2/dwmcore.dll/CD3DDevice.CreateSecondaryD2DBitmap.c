@@ -19,7 +19,7 @@ __int64 __fastcall CD3DDevice::CreateSecondaryD2DBitmap(
         const struct PixelFormatInfo *a4,
         struct CSecondaryD2DBitmap **a5)
 {
-  int v6; // r14d
+  __int64 v6; // r14
   __int128 v8; // xmm0
   int v9; // ebx
   int CompatibleTextureFormat; // ecx
@@ -50,7 +50,7 @@ __int64 __fastcall CD3DDevice::CreateSecondaryD2DBitmap(
   int v36; // [rsp+A8h] [rbp-9h]
   __int128 v37; // [rsp+B0h] [rbp-1h]
 
-  v6 = *((_DWORD *)a4 + 2);
+  LODWORD(v6) = *((_DWORD *)a4 + 2);
   v26 = *(_QWORD *)a4;
   v8 = *(_OWORD *)a2;
   *a5 = 0LL;

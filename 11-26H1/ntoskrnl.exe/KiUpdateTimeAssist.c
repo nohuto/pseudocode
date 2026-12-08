@@ -33,12 +33,12 @@ unsigned __int64 __fastcall KiUpdateTimeAssist(LARGE_INTEGER *a1, char a2, __int
   unsigned __int128 v21; // rax
   __int64 v22; // rdx
   __int64 v23; // r8
-  volatile unsigned __int64 result; // rax
+  unsigned __int64 result; // rax
   __int64 v25; // r9
   __int64 v26; // rdx
-  unsigned __int64 v27; // rdx
+  volatile unsigned __int64 v27; // rdx
   unsigned __int64 v28; // rdx
-  unsigned int v29; // [rsp+78h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v29; // [rsp+78h] [rbp+10h] BYREF
   __int64 *v30; // [rsp+80h] [rbp+18h]
   volatile unsigned __int64 *v31; // [rsp+88h] [rbp+20h]
 
@@ -46,7 +46,7 @@ unsigned __int64 __fastcall KiUpdateTimeAssist(LARGE_INTEGER *a1, char a2, __int
   v30 = a3;
   v4 = a4;
   v5 = (signed __int64 *)(MmWriteableSharedUserData + 832);
-  v29 = 0;
+  v29.Value = 0;
   v6 = a3;
   if ( a2 )
   {

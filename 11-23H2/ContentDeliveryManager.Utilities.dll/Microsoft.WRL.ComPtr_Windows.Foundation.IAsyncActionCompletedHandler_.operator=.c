@@ -12,13 +12,13 @@ __int64 *__fastcall Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncActionComp
         __int64 *a1,
         __int64 a2)
 {
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v5; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *a1 != a2 )
   {
-    v5 = a2;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v5);
-    v5 = *a1;
+    v5.Reserved.Reserved1 = (PVOID)a2;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v5);
+    v5.Reserved.Reserved1 = (PVOID)*a1;
     *a1 = a2;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v5);
   }

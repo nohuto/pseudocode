@@ -88,7 +88,7 @@ __int64 __fastcall TaskViewHost::CreateFrameForMonitor(TaskViewHost *this, struc
     else
     {
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        *((__int64 **)this + 41),
+        *((HSTRING_HEADER **)this + 41),
         v18);
       *((_QWORD *)this + 41) += 8LL;
     }
@@ -103,7 +103,7 @@ __int64 __fastcall TaskViewHost::CreateFrameForMonitor(TaskViewHost *this, struc
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x24D,
-                           (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
+                           (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
                            v15);
   }
   return result;

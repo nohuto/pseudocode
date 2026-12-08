@@ -16,10 +16,10 @@ void KeClearForceIdle()
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v2; // eax
   signed __int32 v3; // ett
-  unsigned int v4; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v4; // [rsp+30h] [rbp+8h] BYREF
 
   _disable();
-  v4 = 0;
+  v4.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&KiForceIdleLock, 0LL) )
   {
     do
@@ -69,7 +69,7 @@ LABEL_6:
     while ( v3 != v2 );
     if ( (v2 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+      KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
     }
   }
   _enable();

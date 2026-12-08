@@ -272,7 +272,7 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
     }
     if ( CurrentThread->ApcStateIndex )
     {
-      LODWORD(v4) = KiAttachProcess((ULONG_PTR)CurrentThread, (__int64)BugCheckParameter1, CurrentIrql, a2, a3);
+      LODWORD(v4) = KiAttachProcess(CurrentThread, BugCheckParameter1, CurrentIrql, a2, a3);
     }
     else
     {
@@ -323,7 +323,7 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
       if ( (a2 & 1) == 0 && (_InterlockedExchangeAdd(&BugCheckParameter1->StackCount.Value, 8u) & 7) != 0 )
       {
         CurrentThread->ThreadLock = 0LL;
-        KiInSwapSingleProcess((ULONG_PTR)CurrentThread, (__int64)BugCheckParameter1, CurrentIrql);
+        KiInSwapSingleProcess(CurrentThread, BugCheckParameter1, CurrentIrql);
         v24 = KeGetCurrentIrql();
         __writecr8(2uLL);
         if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu )
@@ -412,7 +412,7 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
             v31[5] &= v32;
             if ( v33 )
             {
-              KiRemoveSystemWorkPriorityKick(v30);
+              KiRemoveSystemWorkPriorityKick((__int64)v30);
             }
           }
         }

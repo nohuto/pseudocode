@@ -60,18 +60,18 @@ __int64 __fastcall VIDPN_MGR::AcquireDiagInfo(VIDPN_MGR *a1, char *a2, size_t a3
   struct DXGADAPTER *v28; // rax
   int v29; // eax
   struct DXGADAPTER *v30; // rax
-  __int64 v31; // rcx
+  char *v31; // rcx
   size_t v32; // rbx
   size_t v33; // r8
   _QWORD *v34; // rax
   int v35; // eax
   unsigned __int8 *v36; // rdx
   DXGDIAGNOSTICS *v37; // rcx
-  unsigned __int64 v38; // rbx
+  size_t v38; // rbx
   int v39; // eax
   struct DXGADAPTER *v40; // rax
   const struct DMMVIDPN *ClientCommittedVidPnRef; // rax
-  __int64 v42; // rbx
+  char *v42; // rbx
   struct DXGADAPTER *v43; // rax
   int v44; // eax
   struct DXGADAPTER *v45; // rax
@@ -89,19 +89,19 @@ __int64 __fastcall VIDPN_MGR::AcquireDiagInfo(VIDPN_MGR *a1, char *a2, size_t a3
   struct DXGADAPTER *v57; // rax
   DXGADAPTER *ContainingAdapter; // rax
   struct DXGADAPTER *v59; // rax
-  __int64 v60; // rbx
+  char *v60; // rbx
   struct _DMM_MONITORPRESENCEEVENTSET_SERIALIZATION *v61; // rdi
   struct DXGADAPTER *v62; // rax
   DXGADAPTER *v63; // rax
   int v64; // eax
   struct DXGADAPTER *v65; // rax
   DMMVIDPN *v66; // [rsp+50h] [rbp-49h] BYREF
-  __int64 v67; // [rsp+58h] [rbp-41h] BYREF
+  char *v67; // [rsp+58h] [rbp-41h] BYREF
   __int64 v68; // [rsp+60h] [rbp-39h] BYREF
   __int128 v69; // [rsp+68h] [rbp-31h]
   void **v70; // [rsp+78h] [rbp-21h]
   void *Src; // [rsp+80h] [rbp-19h]
-  unsigned __int64 v72; // [rsp+88h] [rbp-11h]
+  size_t v72; // [rsp+88h] [rbp-11h]
   __int64 v73; // [rsp+90h] [rbp-9h]
   char *v74; // [rsp+F8h] [rbp+5Fh] BYREF
 
@@ -156,18 +156,18 @@ LABEL_7:
         WdLogGlobalForLineNumber = 5081;
         goto LABEL_119;
       }
-      v60 = (__int64)v74;
+      v60 = v74;
       if ( !v74 )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 5086;
       }
-      DMM::AutoBuffer<_DMM_DISPMODECHANGEREQUESTSET_SERIALIZATION>::Initialize(&v68, v60);
+      DMM::AutoBuffer<_DMM_DISPMODECHANGEREQUESTSET_SERIALIZATION>::Initialize(&v68, (SIZE_T)v60);
       v61 = (struct _DMM_MONITORPRESENCEEVENTSET_SERIALIZATION *)Src;
       if ( !Src )
       {
         v62 = VIDPN_MGR::GetContainingAdapter(a1);
-        WdLogSingleEntry2(2LL, v60, (__int64)v62);
+        WdLogSingleEntry2(2LL, (__int64)v60, (__int64)v62);
         WdLogGlobalForLineNumber = 5097;
         LODWORD(v16) = -1073741801;
         goto LABEL_119;
@@ -220,7 +220,7 @@ LABEL_7:
         WdLogSingleEntry0(1LL, 0LL);
         WdLogGlobalForLineNumber = 5231;
       }
-      EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>(&v67, (__int64)a1);
+      EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64 *)&v67, (__int64)a1);
       LODWORD(v74) = 0x8000;
       v35 = DMM::AutoBuffer<unsigned char>::Initialize(&v68, 0x8000uLL, 0LL, POOL_FLAG_PAGED);
       LODWORD(v16) = v35;
@@ -285,7 +285,7 @@ LABEL_7:
       }
       goto LABEL_95;
     }
-    EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>(&v67, (__int64)a1);
+    EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64 *)&v67, (__int64)a1);
     v66 = 0LL;
     ClientVidPnFromLastClientCommitedVidPn = VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(
                                                a1,
@@ -375,7 +375,7 @@ LABEL_100:
       {
         v30 = VIDPN_MGR::GetContainingAdapter(a1);
         WdLogSingleEntry3(2LL, (__int64)a1 + 256, (__int64)v30, v16);
-        v31 = (__int64)v74;
+        v31 = v74;
         WdLogGlobalForLineNumber = 5049;
 LABEL_50:
         DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v31 + 40));
@@ -480,7 +480,7 @@ LABEL_86:
       v74 = 0LL;
       ClientCommittedVidPnRef = VIDPN_MGR::AcquireLastClientCommittedVidPnRef(a1);
       auto_rc<DMMVIDPN const>::reset((__int64 *)&v74, (__int64)ClientCommittedVidPnRef);
-      v42 = (__int64)v74;
+      v42 = v74;
       if ( !v74 )
       {
         v43 = VIDPN_MGR::GetContainingAdapter(a1);
@@ -495,7 +495,7 @@ LABEL_86:
       if ( v44 < 0 )
       {
         v45 = VIDPN_MGR::GetContainingAdapter(a1);
-        WdLogSingleEntry3(2LL, v42, (__int64)v45, v16);
+        WdLogSingleEntry3(2LL, (__int64)v42, (__int64)v45, v16);
         WdLogGlobalForLineNumber = 4966;
         auto_rc<DMMVIDPN const>::reset((__int64 *)&v74, 0LL);
         goto LABEL_119;

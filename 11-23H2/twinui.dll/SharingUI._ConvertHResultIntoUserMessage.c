@@ -29,11 +29,11 @@ void __fastcall SharingUI::_ConvertHResultIntoUserMessage(
   __int64 v13; // rax
 
   v6 = a3;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 2u )
   {
-    WPP_SF_qddS(*((_QWORD *)WPP_GLOBAL_Control + 12), a2, a3, a1, a3, *(_DWORD *)(a1 + 328), a4);
+    WPP_SF_qddS(WPP_GLOBAL_Control[2].Logger, a2, a3, a1, a3, *(_DWORD *)(a1 + 328), a4);
   }
   if ( v6 )
   {

@@ -6,15 +6,21 @@
  *     memcpy_0
  */
 
-__int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, char a4, int a5, _QWORD *a6)
+__int64 __fastcall CreateNewEventEntry(
+        __int128 *a1,
+        __int64 a2,
+        _EVENT_DATA_DESCRIPTOR *a3,
+        char a4,
+        int a5,
+        _QWORD *a6)
 {
-  const void **v6; // rsi
+  ULONG *p_Size; // rsi
   unsigned __int8 v7; // r14
-  __int64 v8; // r15
+  _EVENT_DATA_DESCRIPTOR *v8; // r15
   __int64 v10; // rax
   __int64 v11; // rbx
   unsigned __int8 v12; // r10
-  unsigned int *v13; // r8
+  ULONG *v13; // r8
   __int64 v14; // rcx
   __int64 v15; // rdx
   SIZE_T v16; // rbx
@@ -24,9 +30,9 @@ __int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, cha
   bool v20; // zf
   unsigned __int8 v21; // bp
   unsigned __int8 v22; // cl
-  __int64 v23; // rax
-  char *v24; // r15
-  __int64 v25; // r12
+  char *v23; // rax
+  __int64 v24; // r15
+  char *v25; // r12
   size_t v26; // r8
   void *v27; // rax
   unsigned __int64 v28; // rax
@@ -40,14 +46,14 @@ __int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, cha
   int v36; // eax
   void *v38; // [rsp+20h] [rbp-58h]
 
-  v6 = (const void **)(a3 + 8);
+  p_Size = &a3->Size;
   v7 = 0;
   v8 = a3;
   v10 = 0LL;
   v11 = 0LL;
   v12 = 0;
   *a6 = 0LL;
-  v13 = (unsigned int *)(a3 + 8);
+  v13 = &a3->Size;
   do
   {
     v14 = *v13;
@@ -95,19 +101,19 @@ __int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, cha
   v22 = v21;
   if ( !v20 )
   {
-    v23 = v8 - (_QWORD)v19;
-    v24 = &v19[-a3];
+    v23 = (char *)((char *)v8 - v19);
+    v24 = v19 - (char *)a3;
     v25 = v23;
     do
     {
       if ( v7 < 2u )
       {
-        *(_OWORD *)((char *)v6 + (_QWORD)v24 - 8) = *(_OWORD *)(v6 - 1);
+        *(_OWORD *)((char *)p_Size + v24 - 8) = *(_OWORD *)(p_Size - 2);
       }
       else
       {
-        v26 = *(unsigned int *)v6;
-        if ( *(_DWORD *)v6 && v16 >= v26 )
+        v26 = *p_Size;
+        if ( *p_Size && v16 >= v26 )
         {
           v27 = v18;
           v18 += v26;
@@ -118,13 +124,13 @@ __int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, cha
           v27 = 0LL;
         }
         v38 = v27;
-        memcpy_0(v27, *(v6 - 1), v26);
-        *(const void **)((char *)v6 + (_QWORD)v24 - 8) = v38;
-        *(_DWORD *)((char *)v6 + (_QWORD)v24 + 4) = *(_DWORD *)((char *)v6 + (_QWORD)v24 + v25 + 4);
-        *(_DWORD *)((char *)v6 + (_QWORD)v24) = *(_DWORD *)v6;
+        memcpy_0(v27, *((const void **)p_Size - 1), v26);
+        *(_QWORD *)((char *)p_Size + v24 - 8) = v38;
+        *(ULONG *)((char *)p_Size + v24 + 4) = *(_DWORD *)&v25[(_QWORD)p_Size + v24 + 4];
+        *(ULONG *)((char *)p_Size + v24) = *p_Size;
       }
       ++v7;
-      v6 += 2;
+      p_Size += 4;
     }
     while ( v7 < v21 );
     v8 = a3;
@@ -149,7 +155,7 @@ __int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, cha
   *(_OWORD *)v29 = v30;
   if ( v22 < 0xDu )
   {
-    v31 = (const void **)(v8 + 8 + 16LL * v22);
+    v31 = (const void **)&v8[v22].Size;
     v32 = (unsigned __int8)(13 - v22);
     do
     {
@@ -165,7 +171,7 @@ __int64 __fastcall CreateNewEventEntry(__int128 *a1, __int64 a2, __int64 a3, cha
         v34 = 0LL;
       }
       memcpy_0(v34, *(v31 - 1), v33);
-      v35 = (char *)v31 - 8 - a3;
+      v35 = (char *)v31 - 8LL - (_QWORD)a3;
       *(_QWORD *)&v35[*((_QWORD *)v29 + 2)] = v34;
       *(_DWORD *)&v35[*((_QWORD *)v29 + 2) + 12] = *((_DWORD *)v31 + 1);
       v36 = *(_DWORD *)v31;

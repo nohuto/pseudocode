@@ -9,7 +9,7 @@
 __int64 __fastcall CBandProxy::SetSite(CBandProxy *this, struct IUnknown *a2)
 {
   *((_DWORD *)this + 9) = 0;
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
   IUnknown_Set((IUnknown **)this + 2, a2);
   return 0LL;
 }

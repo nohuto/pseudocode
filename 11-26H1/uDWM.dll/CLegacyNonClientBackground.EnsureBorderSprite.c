@@ -48,7 +48,7 @@ __int64 __fastcall CLegacyNonClientBackground::EnsureBorderSprite(CNineGridVisua
   v2 = (float *)(this + 28);
   if ( *((float *)this + 59) == 0.0
     || (v3 = (const struct tagRECT *)(this + 32),
-        TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty((_DWORD *)this + 64)) )
+        TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty((struct tagRECT *)this + 16)) )
   {
     CLegacyNonClientBackground::ClearBorder((CLegacyNonClientBackground *)this);
   }

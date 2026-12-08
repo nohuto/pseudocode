@@ -26,7 +26,7 @@ char __fastcall DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDepend
   __int64 v6; // r15
   int v7; // ebx
   __int64 v8; // r8
-  unsigned int v9; // eax
+  unsigned int v9; // r9d
   unsigned int v10; // eax
   __int128 v12; // [rsp+30h] [rbp-38h] BYREF
   __int64 v13; // [rsp+40h] [rbp-28h]

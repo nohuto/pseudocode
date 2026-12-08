@@ -27,10 +27,7 @@ NTSTATUS RtlNotifyFeatureUsage(PRTL_FEATURE_USAGE_REPORT FeatureUsageReport)
   v2 = v3;
   if ( v3 >= 0 )
   {
-    v2 = RtlpFcSendFeatureUsageNotifications(
-           (__int64)FeatureUsageReport,
-           *(unsigned int **)(v6 + 56),
-           *(_QWORD *)(v6 + 64));
+    v2 = RtlpFcSendFeatureUsageNotifications(FeatureUsageReport, *(unsigned int **)(v6 + 56), *(_QWORD *)(v6 + 64));
   }
   if ( v4 )
   {

@@ -20,19 +20,19 @@ __int64 __fastcall _GetFolderBindCtx(struct IUnknown *a1, unsigned __int8 a2, st
   __int64 v6; // rcx
   int v7; // eax
   unsigned int v8; // ebx
-  LPBC v10; // [rsp+20h] [rbp-28h] BYREF
+  struct IShellItem v10; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v4 = a2;
-  v10 = 0LL;
+  v10.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v10);
-  v7 = BindCtx_CreateWithObjectParam_10(v6, (__int64)a1, &v10);
+  v7 = BindCtx_CreateWithObjectParam_10(v6, (__int64)a1, (LPBC *)&v10);
   v8 = v7;
   if ( v7 >= 0 )
   {
-    _BindCtx_SetValue<int>(v10, L"FromFileDialog", v4);
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
-    *a3 = v10;
+    _BindCtx_SetValue<int>((struct IBindCtx *)v10.lpVtbl, L"FromFileDialog", v4);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
+    *a3 = (struct IBindCtx *)v10.lpVtbl;
     v8 = 0;
   }
   else

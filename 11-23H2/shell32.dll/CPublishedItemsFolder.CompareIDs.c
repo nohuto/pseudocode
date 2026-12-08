@@ -14,7 +14,7 @@
 __int64 __fastcall CPublishedItemsFolder::CompareIDs(unsigned __int64 this, __int64 a2, ITEMIDLIST *a3, ITEMIDLIST *a4)
 {
   const struct _ITEMIDLIST_RELATIVE **v5; // rdi
-  int TargetItemForIDList; // ebx
+  __int64 v9; // rbx
   CPublishedItemsFolder *v10; // rcx
   CPublishedItemsFolder *v11; // rcx
   int v12; // eax
@@ -27,33 +27,33 @@ __int64 __fastcall CPublishedItemsFolder::CompareIDs(unsigned __int64 this, __in
   int v20; // [rsp+40h] [rbp-48h] BYREF
 
   v5 = (const struct _ITEMIDLIST_RELATIVE **)(this - 80);
-  TargetItemForIDList = CPublishedItemsFolder::_GetTargetItemForIDList(
-                          (const struct _ITEMIDLIST_RELATIVE **)(this - 80),
-                          a3,
-                          &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                          (void **)&v19);
-  if ( TargetItemForIDList >= 0 )
+  LODWORD(v9) = CPublishedItemsFolder::_GetTargetItemForIDList(
+                  (const struct _ITEMIDLIST_RELATIVE **)(this - 80),
+                  a3,
+                  &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                  (void **)&v19);
+  if ( (int)v9 >= 0 )
   {
-    TargetItemForIDList = CPublishedItemsFolder::_GetTargetItemForIDList(
-                            v5,
-                            a4,
-                            &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                            (void **)&v18);
-    if ( TargetItemForIDList < 0 )
+    LODWORD(v9) = CPublishedItemsFolder::_GetTargetItemForIDList(
+                    v5,
+                    a4,
+                    &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                    (void **)&v18);
+    if ( (int)v9 < 0 )
     {
 LABEL_13:
       ((void (__fastcall *)(struct IShellItem *))v19->lpVtbl->Release)(v19);
-      return (unsigned int)TargetItemForIDList;
+      return (unsigned int)v9;
     }
-    TargetItemForIDList = CPublishedItemsFolder::_CompareFolderness(v10, v19, v18);
-    if ( !(_WORD)TargetItemForIDList )
+    LODWORD(v9) = CPublishedItemsFolder::_CompareFolderness(v10, v19, v18);
+    if ( !(_WORD)v9 )
     {
-      TargetItemForIDList = ((__int64 (__fastcall *)(struct IShellItem *, struct IShellItem *, __int64, int *))v19->lpVtbl->Compare)(
-                              v19,
-                              v18,
-                              a2 & 0x10000000,
-                              &v20);
-      if ( TargetItemForIDList >= 0 )
+      LODWORD(v9) = ((__int64 (__fastcall *)(struct IShellItem *, struct IShellItem *, __int64, int *))v19->lpVtbl->Compare)(
+                      v19,
+                      v18,
+                      a2 & 0x10000000,
+                      &v20);
+      if ( (int)v9 >= 0 )
       {
         v12 = v20;
         v13 = v20 < 0;
@@ -65,18 +65,22 @@ LABEL_13:
           v20 = v12;
           if ( !v12 )
           {
-            TargetItemForIDList = ILCompareRelIDs(this & -(__int64)(v5 != 0LL), &a3->mkid.cb, &a4->mkid.cb, a2);
+            LODWORD(v9) = ILCompareRelIDs(
+                            (struct IShellFolder2 *)(this & -(__int64)(v5 != 0LL)),
+                            &a3->mkid.cb,
+                            &a4->mkid.cb,
+                            a2);
             goto LABEL_12;
           }
           v13 = v12 < 0;
         }
         if ( v13 )
         {
-          TargetItemForIDList = 0xFFFF;
+          LODWORD(v9) = 0xFFFF;
         }
         else
         {
-          TargetItemForIDList = v12 > 0;
+          v9 = v12 > 0;
         }
       }
     }
@@ -84,5 +88,5 @@ LABEL_12:
     ((void (__fastcall *)(struct IShellItem *))v18->lpVtbl->Release)(v18);
     goto LABEL_13;
   }
-  return (unsigned int)TargetItemForIDList;
+  return (unsigned int)v9;
 }

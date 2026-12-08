@@ -83,7 +83,7 @@ __int64 __fastcall KiConfigureCpuSetSchedulingInformation(__int64 a1)
   }
   _BitScanForward64(&v11, *(_QWORD *)(*(_QWORD *)(a1 + 192) + 128LL));
   v5[4] = v11;
-  v5[5] = KiGetProcessorEfficiencyClass(a1);
+  v5[5] = KiGetProcessorEfficiencyClass((struct _KPRCB *)a1);
   v5[6] = *(_BYTE *)(a1 + 34057);
   ++KiCpuSetSequence;
   KxReleaseSpinLock((volatile signed __int64 *)&KiCpuSetLock);
@@ -99,7 +99,7 @@ __int64 __fastcall KiConfigureCpuSetSchedulingInformation(__int64 a1)
       v17[5] &= v18;
       if ( v19 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall PortPassThroughGetDataBuffer(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall PortPassThroughGetDataBuffer(__int64 a1, PIRP a2, char a3)
 {
   __int64 result; // rax
   __int64 v4; // rcx
@@ -22,7 +22,7 @@ __int64 __fastcall PortPassThroughGetDataBuffer(__int64 a1, __int64 a2, char a3)
     }
     else
     {
-      return v4 + *(_QWORD *)(a2 + 24);
+      return (__int64)a2->AssociatedIrp.MasterIrp + v4;
     }
   }
   return result;

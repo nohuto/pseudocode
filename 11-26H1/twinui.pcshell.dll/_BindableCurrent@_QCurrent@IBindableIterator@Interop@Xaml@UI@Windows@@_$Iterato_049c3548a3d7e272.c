@@ -14,9 +14,9 @@ __int64 __fastcall _BindableCurrent__QCurrent_IBindableIterator_Interop_Xaml_UI_
         __int64 a1)
 {
   __int64 v1; // rbx
-  __int64 v3; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v3; // [rsp+30h] [rbp+8h]
 
-  v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 80LL))(a1);
+  v3 = (struct IUnknown *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 80LL))(a1);
   v1 = __abi_winrt_ptr_ctor(v3);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   return v1;

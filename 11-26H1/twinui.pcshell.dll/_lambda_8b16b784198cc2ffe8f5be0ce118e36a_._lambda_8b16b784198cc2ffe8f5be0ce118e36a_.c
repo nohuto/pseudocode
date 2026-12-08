@@ -17,7 +17,7 @@ __int64 *__fastcall lambda_8b16b784198cc2ffe8f5be0ce118e36a_::_lambda_8b16b78419
   __int64 *result; // rax
 
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    a1,
+    (HSTRING_HEADER *)a1,
     a2);
   a1[1] = a3;
   a1[2] = *a4;

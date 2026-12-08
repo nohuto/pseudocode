@@ -13,7 +13,7 @@ __int64 __fastcall WfpSignalIPsecDecryptCompleteInternal(NET_BUFFER_LIST *a1, in
   NTSTATUS Context0; // eax
   __int64 v10; // rdi
   __int64 v11; // rbx
-  UINT64 v13; // rcx
+  __int64 v13; // rcx
   UINT64 *context; // [rsp+20h] [rbp-58h]
   UINT64 v15[9]; // [rsp+30h] [rbp-48h] BYREF
 

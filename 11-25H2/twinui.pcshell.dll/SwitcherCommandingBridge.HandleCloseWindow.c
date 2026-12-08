@@ -90,7 +90,7 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,
     v14,
-    v11);
+    (struct IInspectableVtbl *)v11);
   if ( v18 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v18);

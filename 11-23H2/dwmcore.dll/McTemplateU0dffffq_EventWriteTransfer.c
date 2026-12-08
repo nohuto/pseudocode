@@ -50,7 +50,7 @@ ULONG __fastcall McTemplateU0dffffq_EventWriteTransfer(
   v19 = 4LL;
   v21 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_ETWGUID_OCCLUSIONEVENT,
            a3,
            7u,

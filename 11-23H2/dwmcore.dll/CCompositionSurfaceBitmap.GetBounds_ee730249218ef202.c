@@ -15,7 +15,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CCompositionSurfaceBitmap::GetBounds(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall CCompositionSurfaceBitmap::GetBounds(__int64 a1, const struct D2D_SIZE_F *a2, __int64 a3)
 {
   CCompositionSurfaceBitmap *v3; // rsi
   struct IBitmapRealization *RenderingRealization; // r14
@@ -30,12 +30,12 @@ __int64 __fastcall CCompositionSurfaceBitmap::GetBounds(__int64 a1, __int64 a2, 
   RenderingRealization = CCompositionSurfaceBitmap::GetRenderingRealization((CCompositionSurfaceBitmap *)(a1 - 224));
   if ( RenderingRealization )
   {
-    if ( CCompositionSurfaceBitmap::UseLayoutSizeForBounds(v3, (const struct D2D_SIZE_F *)a2) )
+    if ( CCompositionSurfaceBitmap::UseLayoutSizeForBounds(v3, a2) )
     {
       *(_DWORD *)a3 = 0;
       *(_DWORD *)(a3 + 4) = 0;
-      *(_DWORD *)(a3 + 8) = *(_DWORD *)a2;
-      *(_DWORD *)(a3 + 12) = *(_DWORD *)(a2 + 4);
+      *(FLOAT *)(a3 + 8) = a2->width;
+      *(FLOAT *)(a3 + 12) = a2->height;
     }
     else
     {

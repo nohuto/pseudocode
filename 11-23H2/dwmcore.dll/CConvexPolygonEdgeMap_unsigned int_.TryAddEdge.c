@@ -9,25 +9,30 @@
  *     __security_check_cookie
  */
 
-char __fastcall CConvexPolygonEdgeMap<unsigned int>::TryAddEdge(__int64 *a1, float *a2, __int64 a3, int *a4, float a5)
+char __fastcall CConvexPolygonEdgeMap<unsigned int>::TryAddEdge(
+        __int64 *a1,
+        struct D2D_VECTOR_2F *a2,
+        __int64 a3,
+        struct D2D_POINT_2F *a4,
+        float a5)
 {
   __int64 v9; // rax
-  int v10; // eax
+  FLOAT x; // eax
   __int64 v11; // rdx
   __int64 v13; // [rsp+20h] [rbp-38h] BYREF
   __int64 v14; // [rsp+28h] [rbp-30h]
 
-  if ( *a2 != 0.0 || a2[1] != 0.0 )
+  if ( a2->x != 0.0 || a2->y != 0.0 )
   {
     v9 = std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData,CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>,0>>::_Find<D2D_VECTOR_2F>(
            a1,
-           a2);
+           (float *)a2);
     if ( v9 == *a1 )
     {
-      v10 = *a4;
+      x = a4->x;
       v11 = *a1;
       v13 = *(_QWORD *)a3;
-      LODWORD(v14) = v10;
+      *(FLOAT *)&v14 = x;
       std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData,CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>,0>>::_Emplace_hint<D2D_VECTOR_2F const &,CConvexPolygonEdgeMap<unsigned int>::EdgeData &>(
         a1,
         v11,
@@ -42,7 +47,7 @@ char __fastcall CConvexPolygonEdgeMap<unsigned int>::TryAddEdge(__int64 *a1, flo
     {
       v13 = *(_QWORD *)a3;
       *(_QWORD *)(v9 + 36) = v13;
-      *(_DWORD *)(v9 + 44) = *a4;
+      *(FLOAT *)(v9 + 44) = a4->x;
       return 1;
     }
   }

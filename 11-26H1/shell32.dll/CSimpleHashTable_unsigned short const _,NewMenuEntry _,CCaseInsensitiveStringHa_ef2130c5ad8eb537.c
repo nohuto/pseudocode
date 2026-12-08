@@ -15,7 +15,7 @@ __int64 __fastcall CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseI
         __int64 a1,
         int a2,
         const unsigned __int16 **a3,
-        _QWORD *a4)
+        HSTRING_HEADER *a4)
 {
   unsigned int *v5; // rdi
   _QWORD *v6; // r9
@@ -63,7 +63,7 @@ LABEL_5:
       {
         return 2147942487LL;
       }
-      *(_QWORD *)(v12 + 16) = *a4;
+      *(_QWORD *)(v12 + 16) = a4->Reserved.Reserved1;
     }
     else
     {
@@ -74,7 +74,7 @@ LABEL_5:
       if ( v12 )
       {
         *(_QWORD *)(v12 + 8) = *a3;
-        *(_QWORD *)(v12 + 16) = *a4;
+        *(_QWORD *)(v12 + 16) = a4->Reserved.Reserved1;
         *(_DWORD *)v12 = 1;
       }
       ++*(_DWORD *)a1;

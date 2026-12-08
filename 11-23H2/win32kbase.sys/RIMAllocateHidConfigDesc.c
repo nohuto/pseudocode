@@ -69,16 +69,16 @@ __int64 RIMAllocateHidConfigDesc(__int64 a1, __int64 a2, _DEVICE_OBJECT *a3, ...
   __m128i BackTrace[10]; // [rsp+A8h] [rbp-60h] BYREF
   __m128i v48[13]; // [rsp+148h] [rbp+40h] BYREF
   __int64 v51; // [rsp+240h] [rbp+138h] BYREF
-  va_list va; // [rsp+240h] [rbp+138h]
-  unsigned __int16 *v53; // [rsp+248h] [rbp+140h]
-  __int64 v54; // [rsp+250h] [rbp+148h]
+  unsigned __int16 *v52; // [rsp+248h] [rbp+140h]
+  __int64 v53; // [rsp+250h] [rbp+148h]
   va_list va1; // [rsp+258h] [rbp+150h] BYREF
+  va_list va; // [rsp+240h] [rbp+138h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v51 = va_arg(va1, _QWORD);
-  v53 = va_arg(va1, unsigned __int16 *);
-  v54 = va_arg(va1, _QWORD);
+  v52 = va_arg(va1, unsigned __int16 *);
+  v53 = va_arg(va1, _QWORD);
   if ( !v51 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -101,8 +101,8 @@ __int64 RIMAllocateHidConfigDesc(__int64 a1, __int64 a2, _DEVICE_OBJECT *a3, ...
     }
     return 0LL;
   }
-  v5 = v53;
-  if ( !v53[4] )
+  v5 = v52;
+  if ( !v52[4] )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
@@ -121,8 +121,8 @@ __int64 RIMAllocateHidConfigDesc(__int64 a1, __int64 a2, _DEVICE_OBJECT *a3, ...
         1u,
         0x2Eu,
         (GUID *)&WPP_ee34c2b37e913f5a3c321c531693c890_Traceguids,
-        v53[1],
-        *v53);
+        v52[1],
+        *v52);
     }
     return 0LL;
   }
@@ -355,7 +355,7 @@ LABEL_58:
   v41 = 0LL;
   v26 = *((_OWORD *)v5 + 3);
   *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 16) = v25;
-  v27 = v54;
+  v27 = v53;
   *(_OWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 88) = v26;
   *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 104) = *(_QWORD *)v27;
   *(_DWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 112) = *(_DWORD *)(v27 + 8);

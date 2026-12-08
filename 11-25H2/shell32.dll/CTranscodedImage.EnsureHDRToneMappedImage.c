@@ -55,7 +55,7 @@ __int64 __fastcall CTranscodedImage::EnsureHDRToneMappedImage(
   int pstmTemplate; // [rsp+28h] [rbp-E0h]
   int v42[2]; // [rsp+48h] [rbp-C0h] BYREF
   IStream *v43; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 v44; // [rsp+58h] [rbp-B0h] BYREF
+  IWICBitmapSource *v44; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v45; // [rsp+60h] [rbp-A8h] BYREF
   __int64 v46; // [rsp+68h] [rbp-A0h] BYREF
   __int64 *v47; // [rsp+70h] [rbp-98h] BYREF
@@ -222,7 +222,7 @@ LABEL_19:
     v19 = a1[4];
     v20 = *v19;
     v44 = 0LL;
-    v21 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v20 + 80))(v19, &v44);
+    v21 = (*(__int64 (__fastcall **)(__int64 *, IWICBitmapSource **))(v20 + 80))(v19, &v44);
     v10 = v21;
     if ( v21 < 0 )
     {
@@ -234,10 +234,10 @@ LABEL_22:
         (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
         (const char *)(unsigned int)v21);
 LABEL_23:
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v44);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v44);
       goto LABEL_19;
     }
-    v21 = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))(*(_QWORD *)v44 + 64LL))(
+    v21 = ((__int64 (__fastcall *)(IWICBitmapSource *, __int64, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))v44->lpVtbl[1].QueryInterface)(
             v44,
             v45,
             &GUID_WICPixelFormat64bppRGBAHalf,
@@ -339,7 +339,7 @@ LABEL_29:
                       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v48);
                       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v47);
                       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v46);
-                      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v44);
+                      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v44);
                       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v45);
                       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v42);
                       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v43);

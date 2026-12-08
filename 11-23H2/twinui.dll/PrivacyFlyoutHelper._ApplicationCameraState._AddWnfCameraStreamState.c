@@ -21,13 +21,13 @@ __int64 __fastcall PrivacyFlyoutHelper::_ApplicationCameraState::_AddWnfCameraSt
   int v6; // esi
   unsigned __int64 v7; // r9
   __int64 v8; // rdx
-  __int128 v9; // xmm0
-  _OWORD *v10; // rbx
+  struct _WNF_KSCAMERA_STREAMSTATE_INFO v9; // xmm0
+  struct _WNF_KSCAMERA_STREAMSTATE_INFO *v10; // rbx
   __int64 v11; // rdx
   __int64 v12; // rdx
-  _QWORD *v13; // rax
+  struct _WNF_KSCAMERA_STREAMSTATE_INFO **v13; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  _OWORD *v16; // [rsp+40h] [rbp+18h] BYREF
+  struct _WNF_KSCAMERA_STREAMSTATE_INFO *v16; // [rsp+40h] [rbp+18h] BYREF
 
   v16 = 0LL;
   v4 = CTLocalAllocPolicy::Alloc(this, 64, 0x10uLL, (void **)&v16);
@@ -45,7 +45,7 @@ LABEL_9:
     CLocalMemPtr<_WNF_KSCAMERA_STREAMSTATE_INFO>::~CLocalMemPtr<_WNF_KSCAMERA_STREAMSTATE_INFO>((void **)&v16);
     return (unsigned int)v6;
   }
-  v9 = (__int128)*a2;
+  v9 = *a2;
   v10 = v16;
   *v16 = v9;
   v6 = 0;
@@ -59,7 +59,7 @@ LABEL_9:
   {
     v12 = *((_QWORD *)this + 1);
     *((_QWORD *)this + 1) = v12 + 1;
-    v13 = (_QWORD *)(*(_QWORD *)this + 8 * v12);
+    v13 = (struct _WNF_KSCAMERA_STREAMSTATE_INFO **)(*(_QWORD *)this + 8 * v12);
     if ( !v13 )
     {
       goto LABEL_10;
@@ -73,7 +73,7 @@ LABEL_9:
     goto LABEL_9;
   }
 LABEL_10:
-  if ( *((_DWORD *)v10 + 2) == 1 )
+  if ( v10->StreamState == 1 )
   {
     ++*((_DWORD *)this + 14);
   }

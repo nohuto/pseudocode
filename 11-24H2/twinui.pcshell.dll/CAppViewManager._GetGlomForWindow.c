@@ -30,7 +30,7 @@ __int64 __fastcall CAppViewManager::_GetGlomForWindow(
   struct IImmersiveApplicationInternal *v13; // rax
   __int64 v14; // rcx
   struct IImmersiveApplicationInternal *v16; // [rsp+60h] [rbp+30h] BYREF
-  __int64 v17; // [rsp+70h] [rbp+40h] BYREF
+  struct IUnknown v17; // [rsp+70h] [rbp+40h] BYREF
   HWND v18; // [rsp+78h] [rbp+48h] BYREF
 
   *a3 = 0LL;
@@ -42,7 +42,7 @@ __int64 __fastcall CAppViewManager::_GetGlomForWindow(
   v9 = v8(v7, a2, &GUID_c9301630_27da_428e_a432_0a5e49c0ffee, &v16);
   if ( v9 >= 0 )
   {
-    v17 = 0LL;
+    v17.lpVtbl = 0LL;
     v10 = (__int64)v16;
     v11 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v16 + 352LL);
     v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v17);
@@ -50,7 +50,7 @@ __int64 __fastcall CAppViewManager::_GetGlomForWindow(
     if ( v9 >= 0 )
     {
       v18 = 0LL;
-      v9 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v17 + 32LL))(v17, &v18);
+      v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v17.lpVtbl->QueryInterface + 4))(v17.lpVtbl, &v18);
       if ( v9 >= 0 )
       {
         *a4 = a2 == v18;
@@ -59,7 +59,7 @@ __int64 __fastcall CAppViewManager::_GetGlomForWindow(
         *a3 = v13;
       }
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
   }
   v14 = (__int64)v16;
   if ( v16 )

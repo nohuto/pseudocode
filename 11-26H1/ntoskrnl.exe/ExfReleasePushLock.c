@@ -156,15 +156,15 @@
  *     ExfReleasePushLockShared
  */
 
-signed __int64 __fastcall ExfReleasePushLock(_QWORD *a1)
+signed __int64 __fastcall ExfReleasePushLock(struct _LIST_ENTRY *a1)
 {
+  signed __int64 result; // rax
+
   _m_prefetchw(a1);
-  if ( (*a1 & 2) != 0 || *a1 >= 0x10uLL )
+  if ( ((__int64)a1->Flink & 2) == 0 && a1->Flink < (struct _LIST_ENTRY *)0x10 )
   {
-    return ExfReleasePushLockShared();
+    return ExfReleasePushLockExclusive((volatile signed __int64 *)a1);
   }
-  else
-  {
-    return ExfReleasePushLockExclusive(a1);
-  }
+  ExfReleasePushLockShared((unsigned __int64 *)a1);
+  return result;
 }

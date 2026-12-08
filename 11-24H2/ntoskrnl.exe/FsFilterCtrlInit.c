@@ -11,10 +11,10 @@
  *     memset_0
  */
 
-__int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, __int64 a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, PDEVICE_OBJECT a3, __int64 a4, __int64 a5, char a6)
 {
   unsigned int v6; // edi
-  unsigned __int16 v8; // ax
+  unsigned __int16 StackSize; // ax
   void *v9; // rcx
   __int64 result; // rax
 
@@ -27,10 +27,10 @@ __int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, __int64 a3, __int64 a4,
   *(_OWORD *)(a1 + 24) = 0LL;
   *(_OWORD *)(a1 + 40) = 0LL;
   *(_QWORD *)(a1 + 56) = 0LL;
-  v8 = *(char *)(a3 + 76);
-  *(_WORD *)(a1 + 72) = v8;
+  StackSize = a3->StackSize;
+  *(_WORD *)(a1 + 72) = StackSize;
   *(_WORD *)(a1 + 74) = 0;
-  if ( v8 <= 0xFu )
+  if ( StackSize <= 0xFu )
   {
     v9 = (void *)(a1 + 88);
     *(_QWORD *)(a1 + 80) = v9;

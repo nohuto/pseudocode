@@ -27,24 +27,24 @@ ULONG __fastcall ToSetIRTimeout(unsigned int a1, __int64 a2)
   {
     xmmword_1400E1350 = *(_OWORD *)a2;
     qword_1400E1360 = *(_QWORD *)(a2 + 16);
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       TickCount = GetTickCount();
       WPP_SF_DD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x19u,
         (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids,
         v3,
         TickCount);
     }
   }
-  else if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-         && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+         && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, v4);
   }
   RtlLeaveCriticalSection(&stru_1400E10F0);
   return RtlNtStatusToDosError(v5);

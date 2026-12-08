@@ -119,7 +119,7 @@ void __fastcall InitializeRestartState(__int64 a1, __int64 a2, __int64 a3, _QWOR
   __int64 v92; // [rsp+80h] [rbp-378h]
   __int64 v93; // [rsp+88h] [rbp-370h]
   char *v94; // [rsp+90h] [rbp-368h]
-  unsigned __int16 *v95; // [rsp+98h] [rbp-360h]
+  unsigned __int16 *m; // [rsp+98h] [rbp-360h]
   __int64 v96; // [rsp+A0h] [rbp-358h]
   unsigned __int16 *v97[30]; // [rsp+B0h] [rbp-348h] BYREF
   _QWORD v98[28]; // [rsp+1A0h] [rbp-258h] BYREF
@@ -428,7 +428,6 @@ LABEL_26:
   {
     ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 832), 1u);
     NtfsAddOpenAttributeForScb(a1, a2, *(_QWORD *)(a2 + 48));
-    LODWORD(v40) = 0;
   }
   else
   {
@@ -487,7 +486,6 @@ LABEL_26:
       *(_QWORD *)v93 = v47;
       memmove(v47, (char *)Src + v40 + 40, v46);
       LfsTerminateLogQuery(*(_QWORD *)(a2 + 232), v97);
-      LODWORD(v40) = 0;
     }
     if ( *((_DWORD *)PoolWithTag + 12) )
     {
@@ -499,7 +497,7 @@ LABEL_26:
       {
         *(_DWORD *)(a1 + 456) = 78;
         v97[19] = (unsigned __int16 *)0x28A001E0657LL;
-        NtfsAttachCorruptionSimple(a1, 1u, 2050, 0x28A001E0657LL, v40);
+        NtfsAttachCorruptionSimple(a1, 1u, 2050, 0x28A001E0657LL, 0);
         NtfsAttachRepairInfoPriv(a1, 0, 0LL, 0x28A001E0657LL);
         if ( NtfsStatusDebugFlags )
         {
@@ -553,7 +551,6 @@ LABEL_26:
           v66 = FirstRestartTable;
           v89 = FirstRestartTable;
         }
-        LODWORD(v40) = 0;
       }
       else
       {
@@ -571,13 +568,9 @@ LABEL_26:
         NtfsTrackRestartTableLogRecoveryInit(a1, *(_QWORD *)(a2 + 4920));
         v51 = NtfsGetFirstRestartTable(*(_QWORD *)(a2 + 4920));
         v52 = (__int64)v51;
-        for ( Src = v51; ; Src = v51 )
+        Src = v51;
+        while ( v51 )
         {
-          LODWORD(v40) = 0;
-          if ( !v51 )
-          {
-            break;
-          }
           v53 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x30uLL, 'RFtN');
           v87 = v53;
           *v53 = 0LL;
@@ -620,6 +613,7 @@ LABEL_26:
           *((_QWORD *)v57 + 3) = *(_QWORD *)(v52 + 16);
           v51 = NtfsGetNextRestartTable(*(_QWORD *)(a2 + 4920), v52);
           v52 = (__int64)v51;
+          Src = v51;
         }
       }
       LfsTerminateLogQuery(*(_QWORD *)(a2 + 232), v97);
@@ -638,7 +632,7 @@ LABEL_26:
       {
         *(_DWORD *)(a1 + 456) = 74;
         v97[20] = (unsigned __int16 *)0x283001E0717LL;
-        NtfsAttachCorruptionSimple(a1, 1u, 2050, 0x283001E0717LL, v40);
+        NtfsAttachCorruptionSimple(a1, 1u, 2050, 0x283001E0717LL, 0);
         NtfsAttachRepairInfoPriv(a1, 0, 0LL, 0x283001E0717LL);
         if ( NtfsStatusDebugFlags )
         {
@@ -648,19 +642,18 @@ LABEL_26:
       }
       v91 = *((_DWORD *)PoolWithTag + 13);
       v72 = *(unsigned __int16 **)v93;
-      v95 = *(unsigned __int16 **)v93;
-      while ( 1 )
+      for ( m = *(unsigned __int16 **)v93; ; m = v72 )
       {
         v73 = *v72;
         if ( !(_WORD)v73 )
         {
-          goto LABEL_145;
+          goto LABEL_144;
         }
         if ( v71 < 4 )
         {
           *(_DWORD *)(a1 + 456) = 79;
           v97[21] = (unsigned __int16 *)0x284001E072DLL;
-          NtfsAttachCorruptionSimple(a1, 1u, 2050, 0x284001E072DLL, v40);
+          NtfsAttachCorruptionSimple(a1, 1u, 2050, 0x284001E072DLL, 0);
           NtfsAttachRepairInfoPriv(a1, 0, 0LL, 0x284001E072DLL);
           if ( NtfsStatusDebugFlags )
           {
@@ -687,14 +680,14 @@ LABEL_26:
         {
           if ( (unsigned __int16)v73 > v75[1] )
           {
-            goto LABEL_190;
+            goto LABEL_189;
           }
         }
         else if ( (unsigned __int16)v73 < 0x18u
                || (unsigned int)v73 >= *v75 * (unsigned int)v75[1] + 24
                || (v73 - 24) % (unsigned __int64)*v75 )
         {
-LABEL_190:
+LABEL_189:
           *(_DWORD *)(a1 + 456) = 73;
           v97[26] = (unsigned __int16 *)0xE9001E0742LL;
           NtfsAttachCorruptionSimple(a1, 1u, 2050, 0xE9001E0742LL, 0);
@@ -729,15 +722,13 @@ LABEL_190:
         {
           break;
         }
-LABEL_144:
+LABEL_143:
         *(_WORD *)(*((_QWORD *)v77 + 4) + 32LL) = v72[1];
         *(_WORD *)(*((_QWORD *)v77 + 4) + 34LL) = *(_WORD *)(*((_QWORD *)v77 + 4) + 32LL);
         *(_QWORD *)(*((_QWORD *)v77 + 4) + 40LL) = v72 + 2;
         v71 -= v74;
         v91 = v71;
         v72 = (unsigned __int16 *)((char *)v72 + v74);
-        v95 = v72;
-        LODWORD(v40) = 0;
       }
       v78 = *(unsigned __int16 **)(a2 + 1040);
       v79 = v78[3];
@@ -746,9 +737,9 @@ LABEL_144:
       {
         if ( (_DWORD)v80 && (unsigned int)v80 <= v78[1] )
         {
-LABEL_137:
+LABEL_136:
           v82 = 1;
-LABEL_139:
+LABEL_138:
           if ( !v82 )
           {
             *(_DWORD *)(a1 + 456) = 73;
@@ -781,7 +772,7 @@ LABEL_139:
             }
             NtfsRaiseStatusInternal(a1, -1073741774, 0, 0, 1967970LL);
           }
-          goto LABEL_144;
+          goto LABEL_143;
         }
       }
       else if ( (unsigned int)v80 >= 0x18 )
@@ -789,14 +780,14 @@ LABEL_139:
         v81 = *v78;
         if ( (unsigned int)v80 < (unsigned int)v81 * v78[1] + 24 && !((v80 - 24) % v81) )
         {
-          goto LABEL_137;
+          goto LABEL_136;
         }
       }
       v82 = 0;
-      goto LABEL_139;
+      goto LABEL_138;
     }
   }
-LABEL_145:
+LABEL_144:
   if ( PoolWithTag != P )
   {
     ExFreePoolWithTag(PoolWithTag, 0);

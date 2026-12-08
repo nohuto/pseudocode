@@ -33,7 +33,7 @@ __int64 __fastcall TcpSatisfyReceiveRequests(
   bool v15; // r13
   char *v16; // rdx
   unsigned int v17; // r8d
-  __int64 *v18; // rdi
+  int *v18; // rdi
   unsigned __int64 v19; // rax
   char *v20; // rcx
   char v21; // cl
@@ -84,7 +84,7 @@ __int64 __fastcall TcpSatisfyReceiveRequests(
   __int64 v68; // [rsp+B0h] [rbp-50h] BYREF
   PLOOKASIDE_LIST_EX Lookaside; // [rsp+B8h] [rbp-48h]
   int **v70; // [rsp+C0h] [rbp-40h]
-  _QWORD *v71; // [rsp+C8h] [rbp-38h]
+  _QWORD **v71; // [rsp+C8h] [rbp-38h]
   GUID v72[2]; // [rsp+D0h] [rbp-30h] BYREF
   __int128 v73; // [rsp+F0h] [rbp-10h] BYREF
   __int128 v74; // [rsp+100h] [rbp+0h]
@@ -234,7 +234,7 @@ LABEL_14:
     {
       v16 = (char *)qword_140230818;
       v17 = v65;
-      v18 = *(__int64 **)v7;
+      v18 = *(int **)v7;
       v19 = (unsigned __int64)v65 << 6;
       *(_QWORD *)v7 = 0LL;
       v20 = &v16[v19];
@@ -248,7 +248,7 @@ LABEL_14:
       }
       *((_QWORD *)v20 + 6) = v7;
       TcpScheduleFlushDelay(v17);
-      v7 = (int *)v18;
+      v7 = v18;
       if ( !v18 )
       {
         break;

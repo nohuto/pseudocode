@@ -101,7 +101,7 @@ __int64 __fastcall COcclusionContext::FlushOcclusionRects(COcclusionContext *thi
       v23 = v20;
       v22 = v7;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_OCCLUSIONEVENT,
         v3,
         7u,

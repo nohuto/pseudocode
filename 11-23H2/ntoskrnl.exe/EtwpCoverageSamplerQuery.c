@@ -80,7 +80,7 @@ __int64 __fastcall EtwpCoverageSamplerQuery(
   char *v50; // rsi
   char *v51; // r10
   char *v52; // rsi
-  __int64 *v53; // rax
+  ULONG_PTR v53; // rax
   __int64 *v54; // r8
   unsigned int v55; // r9d
   _DWORD *v56; // r11
@@ -95,7 +95,7 @@ __int64 __fastcall EtwpCoverageSamplerQuery(
   struct _KTHREAD *v65; // rcx
   int v66; // edx
   _OWORD *v67; // r15
-  __int64 *v68; // rax
+  ULONG_PTR v68; // rax
   __int64 *v69; // rsi
   __int64 *v70; // r15
   __int64 **v71; // rax
@@ -429,12 +429,12 @@ LABEL_88:
   v52 = &v50[v104];
   v78 = v52;
   v106 = v52;
-  v53 = (__int64 *)(BugCheckParameter2 + 1680);
+  v53 = BugCheckParameter2 + 1680;
   v54 = *(__int64 **)(BugCheckParameter2 + 1680);
   while ( 1 )
   {
     v77 = v54;
-    if ( v54 == v53 )
+    if ( v54 == (__int64 *)v53 )
     {
       break;
     }
@@ -459,7 +459,7 @@ LABEL_88:
       v90 = ++v55;
     }
     v54 = (__int64 *)*v54;
-    v53 = (__int64 *)(BugCheckParameter2 + 1680);
+    v53 = BugCheckParameter2 + 1680;
   }
   *(_DWORD *)(v44 + 40) = v76;
   *(_DWORD *)(v44 + 36) = (_DWORD)v52 - v44;
@@ -526,7 +526,7 @@ LABEL_88:
     *(_QWORD *)(v6 + 1184) = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v6 + 1176), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1176));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1176));
     }
     KeAbPostRelease(v6 + 1176);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -558,10 +558,10 @@ LABEL_88:
   *(_OWORD *)((char *)v67 + 28) = v108;
   *(_OWORD *)((char *)v67 + 44) = v109;
   *(_DWORD *)(v92 + 4) = v61 - v92;
-  v68 = (__int64 *)(BugCheckParameter2 + 1680);
+  v68 = BugCheckParameter2 + 1680;
   v69 = *(__int64 **)(BugCheckParameter2 + 1680);
   v77 = v69;
-  while ( v69 != v68 )
+  while ( v69 != (__int64 *)v68 )
   {
     v70 = v69;
     v103 = v69;
@@ -584,14 +584,14 @@ LABEL_88:
       --*(_DWORD *)(BugCheckParameter2 + 1696);
       EtwpCoverageSamplerFreeTable(v70);
     }
-    v68 = (__int64 *)(BugCheckParameter2 + 1680);
+    v68 = BugCheckParameter2 + 1680;
   }
   ++*(_DWORD *)(BugCheckParameter2 + 1724);
   EtwpCovSampCaptureContextSetPaused(BugCheckParameter2, v88, 0);
   *(_QWORD *)(BugCheckParameter2 + 8) = 0LL;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
   }
   KeAbPostRelease(BugCheckParameter2);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -605,7 +605,7 @@ LABEL_90:
     *(_QWORD *)(v6 + 1184) = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v6 + 1176), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1176));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1176));
     }
     KeAbPostRelease(v6 + 1176);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -615,7 +615,7 @@ LABEL_90:
     *(_QWORD *)(BugCheckParameter2 + 8) = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
     }
     KeAbPostRelease(BugCheckParameter2);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

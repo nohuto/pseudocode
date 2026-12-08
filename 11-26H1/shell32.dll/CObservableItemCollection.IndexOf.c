@@ -88,17 +88,10 @@ __int64 __fastcall CObservableItemCollection::IndexOf(
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
   {
-    WPP_SF_qqddd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      (__int64)a2,
-      (__int64)a3,
-      (__int64)this,
-      (__int64)a2,
-      *a3,
-      *a4,
-      v9);
+    WPP_SF_qqddd(WPP_GLOBAL_Control->Logger, (__int64)a2, (__int64)a3, (__int64)this, (__int64)a2, *a3, *a4, v9);
   }
   return (unsigned int)v9;
 }

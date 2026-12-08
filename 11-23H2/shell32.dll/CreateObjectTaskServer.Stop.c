@@ -26,7 +26,7 @@ __int64 __fastcall CreateObjectTaskServer::Stop(LPUNKNOWN pUnk, int *a2)
     (__int64)"TaskServerStop");
   *(_QWORD *)v7 = &CoCreateInstanceAsSystemTelemetry::TaskServerStop::`vftable';
   CoCreateInstanceAsSystemTelemetry::TaskServerStop::StartActivity((CoCreateInstanceAsSystemTelemetry::TaskServerStop *)v7);
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&pUnk[4]);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset(pUnk + 4);
   if ( LODWORD(pUnk[3].lpVtbl) )
   {
     v4 = CoDisconnectObject(pUnk, 0);

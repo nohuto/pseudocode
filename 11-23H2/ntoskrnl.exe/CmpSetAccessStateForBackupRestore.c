@@ -30,7 +30,7 @@ __int64 __fastcall CmpSetAccessStateForBackupRestore(__int64 a1, KPROCESSOR_MODE
   {
     return 3221225506LL;
   }
-  SepAdjustAccessStateForConstraints((__int64)CmKeyObjectType, a3, 1, a1);
+  SepAdjustAccessStateForConstraints((__int64)CmKeyObjectType, a3, 1, (PACCESS_STATE)a1);
   *(_DWORD *)(a1 + 16) = *(_DWORD *)(a1 + 24) & ~*(_DWORD *)(a1 + 20);
   return 0LL;
 }

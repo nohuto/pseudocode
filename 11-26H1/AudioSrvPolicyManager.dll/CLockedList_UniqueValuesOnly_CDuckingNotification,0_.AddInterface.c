@@ -39,7 +39,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CDuckingNotification,0>::AddInte
   {
     v8 = 1;
     std::vector<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry>>::emplace_back<CDuckingNotification &,int>(
-      (__int64)&lpCriticalSection[1],
+      lpCriticalSection + 1,
       this,
       (int *)&v8);
   }
@@ -48,7 +48,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CDuckingNotification,0>::AddInte
     v8 = wil::details::in1diag3::Return_CaughtException(
            retaddr,
            (void *)0x85,
-           (unsigned int)"onecoreuap\\internal\\avcore\\inc\\audiocore\\LockedList.h",
+           (__int64)"onecoreuap\\internal\\avcore\\inc\\audiocore\\LockedList.h",
            v6);
     CDuckingNotification::~CDuckingNotification(v10);
     return v8;

@@ -40,7 +40,7 @@ BOOLEAN PfxInsertPrefix(PPREFIX_TABLE PrefixTable, PSTRING Prefix, PPREFIX_TABLE
   {
     for ( j = i; ; j = (_PREFIX_TABLE *)&NextPrefixTree[-1].Links.RightChild )
     {
-      v12 = CompareNamesCaseSensitive((__int64)j[2].NextPrefixTree, (__int64)Prefix);
+      v12 = CompareNamesCaseSensitive(j[2].NextPrefixTree, Prefix);
       if ( v12 == 2 )
       {
         break;

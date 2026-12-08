@@ -43,7 +43,7 @@ void __fastcall CmFcManagerUnregisterFeatureConfigurationChangeNotification(__in
   *(_QWORD *)(Count + 8) = v8;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140C14250, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&stru_140C14250);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&stru_140C14250);
   }
   KeAbPostRelease((ULONG_PTR)&stru_140C14250);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

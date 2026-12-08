@@ -13,7 +13,7 @@
 char __fastcall LoggingUtil::AppIdCensorUtility::ExtractDomain(LPCWSTR lpszUrl, unsigned __int16 **a2)
 {
   char v4; // bl
-  unsigned __int64 v5; // rdi
+  __int64 v5; // rdi
   __int64 v6; // rax
   __int64 v7; // rdx
   void *v8; // rcx
@@ -45,7 +45,7 @@ char __fastcall LoggingUtil::AppIdCensorUtility::ExtractDomain(LPCWSTR lpszUrl, 
         ++v5;
       }
       while ( v12[v5] );
-      _AllocStringWorker<CTCoAllocPolicy>(v8, v7, v12, v5, v10, (void **)a2);
+      _AllocStringWorker<CTCoAllocPolicy>(v8, v7, v12, (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v5, v10, (void **)a2);
     }
     else
     {

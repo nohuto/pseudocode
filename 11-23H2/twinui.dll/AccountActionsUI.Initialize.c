@@ -62,7 +62,7 @@ __int64 __fastcall AccountActionsUI::Initialize(
         if ( *(_DWORD *)(a1 + 208) == -2147024875 )
         {
           *(_DWORD *)(a1 + 208) = CDUIResourceManager::InitThread(
-                                    (__int64)&g_AccountActionsDUIResourceManager,
+                                    (__int64)g_AccountActionsDUIResourceManager,
                                     *(_DWORD *)(a1 + 212),
                                     *(_BYTE *)(a1 + 216) & 2);
         }
@@ -75,7 +75,7 @@ __int64 __fastcall AccountActionsUI::Initialize(
             result = DirectUI::Element::Initialize(a1, 0LL, 0LL, 0LL);
             if ( (int)result >= 0 )
             {
-              ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)&g_AccountActionsDUIResourceManager);
+              ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)g_AccountActionsDUIResourceManager);
               if ( ParserForThread )
               {
                 result = DirectUI::DUIXmlParser::CreateElement(

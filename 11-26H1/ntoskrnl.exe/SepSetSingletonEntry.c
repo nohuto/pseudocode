@@ -46,7 +46,7 @@ LABEL_7:
       *(_QWORD *)(v11 + 40) = v11 + 32;
       *(_QWORD *)(v11 + 32) = v11 + 32;
     }
-    v5 = AuthzBasepSetSecurityAttributesToken(*((_DWORD **)v7 + 2), a2, a3);
+    v5 = AuthzBasepSetSecurityAttributesToken(*((_DWORD **)v7 + 2), (_PS_PKG_CLAIM *)a2, a3);
     SepSingletonGlobal[4] |= 1u;
     goto LABEL_7;
   }

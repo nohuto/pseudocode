@@ -69,7 +69,7 @@ char __fastcall MiRemoveWsle(__int64 a1, __int64 a2, __int64 a3, char a4, int a5
   {
     v11 = (LONG *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     LOBYTE(a2) = -1;
     ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v11, a2);
@@ -245,7 +245,7 @@ LABEL_15:
           v27[1] = (__int64)v33;
           *v33 = v27;
           v32[1] = v27;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           goto LABEL_15;
         }
 LABEL_91:
@@ -261,7 +261,7 @@ LABEL_91:
       v37[1] = (__int64)v27;
       *v32 = v27;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     goto LABEL_15;
   }
 LABEL_16:
@@ -278,7 +278,7 @@ LABEL_16:
   {
     v6 = (volatile signed __int32 *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     result = ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v6, retaddr);
   }
@@ -309,7 +309,7 @@ LABEL_16:
       }
     }
   }
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x8000000) != 0 && v8 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000000) != 0 && v8 )
   {
     do
     {

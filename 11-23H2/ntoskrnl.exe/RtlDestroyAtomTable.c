@@ -65,7 +65,7 @@ NTSTATUS RtlDestroyAtomTable(PVOID AtomTableHandle)
     *(_DWORD *)AtomTableHandle = 0;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)AtomTableHandle + 1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)AtomTableHandle + 1);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)AtomTableHandle + 1);
     }
     KeAbPostRelease((ULONG_PTR)AtomTableHandle + 8);
     KeLeaveCriticalRegion();

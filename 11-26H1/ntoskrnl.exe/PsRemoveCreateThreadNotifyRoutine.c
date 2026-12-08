@@ -25,7 +25,7 @@ NTSTATUS __stdcall PsRemoveCreateThreadNotifyRoutine(PCREATE_THREAD_NOTIFY_ROUTI
   {
     if ( (unsigned int)i >= 0x40 )
     {
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
       return STATUS_PROCEDURE_NOT_FOUND;
     }
     v4 = ExReferenceCallBackBlock(&PspCreateThreadNotifyRoutine[i]);
@@ -50,7 +50,7 @@ LABEL_4:
   }
   _InterlockedAdd(v6, 0xFFFFFFFF);
   ExDereferenceCallBackBlock(&PspCreateThreadNotifyRoutine[i], v5);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   ExWaitForRundownProtectionRelease(v5);
   ExFreePoolWithTag(v5, 0);
   return 0;

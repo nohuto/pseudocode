@@ -39,8 +39,7 @@ signed __int32 __fastcall CmpNotifyMachineHiveLoaded(__int64 a1)
   v4 = 0LL;
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
   {
     _BitScanForward(&v6, AbEntrySummary);
     v19 = v6;

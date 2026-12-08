@@ -17,7 +17,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
         unsigned __int16 **a5,
         unsigned __int16 **a6)
 {
-  __int64 **v6; // rdi
+  struct INamedPropertyStore **v6; // rdi
   char *v7; // r14
   int String; // ebx
   unsigned __int16 **v9; // rax
@@ -33,7 +33,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   LPVOID v22; // [rsp+58h] [rbp-20h] BYREF
 
   v20 = 0LL;
-  v6 = (__int64 **)((char *)this + 24);
+  v6 = (struct INamedPropertyStore **)((char *)this + 24);
   v21 = 0LL;
   v7 = 0LL;
   v22 = 0LL;
@@ -70,7 +70,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   }
   if ( a5 )
   {
-    String = INamedPropertyStore_GetString(*((__int64 **)this + 3), (__int64)L"cs", (PWSTR *)&pv);
+    String = INamedPropertyStore_GetString(*((struct INamedPropertyStore **)this + 3), (__int64)L"cs", (PWSTR *)&pv);
     if ( String < 0 )
     {
       goto LABEL_16;

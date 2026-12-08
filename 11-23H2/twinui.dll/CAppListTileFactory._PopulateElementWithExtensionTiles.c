@@ -15,7 +15,11 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int64 a1, __int64 *a2, int a3, __int64 a4)
+__int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(
+        __int64 a1,
+        struct IObjectArray *a2,
+        int a3,
+        __int64 a4)
 {
   __int64 v5; // rdi
   __int64 v8; // rdx
@@ -24,8 +28,8 @@ __int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int
   bool v11; // r15
   unsigned int v12; // esi
   void *v13; // rdx
-  __int64 v14; // rax
-  __int64 (__fastcall *v15)(__int64 *, _QWORD, GUID *, __int64 **); // rbx
+  struct IObjectArrayVtbl *lpVtbl; // rax
+  HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rbx
   __int64 v16; // rdi
   unsigned int v17; // ecx
   __int64 v18; // rdi
@@ -56,7 +60,7 @@ __int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int
   }
   v10 = element_cast<DirectUI::ItemList>(a4);
   v11 = v10 && (unsigned __int8)DirectUI::ItemList::IsReorderable(v10);
-  inserted = (*(__int64 (__fastcall **)(__int64 *, unsigned int *))(*a2 + 24))(a2, &v34);
+  inserted = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))a2->lpVtbl->GetCount)(a2, &v34);
   if ( inserted < 0 )
   {
     goto LABEL_28;
@@ -72,11 +76,15 @@ __int64 __fastcall CAppListTileFactory::_PopulateElementWithExtensionTiles(__int
   }
   while ( v12 < v34 )
   {
-    v14 = *a2;
+    lpVtbl = a2->lpVtbl;
     v25 = 0LL;
-    v15 = *(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, __int64 **))(v14 + 32);
+    GetAt = lpVtbl->GetAt;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v25);
-    inserted = v15(a2, v12, &GUID_b705ff87_550f_46e9_9b40_df628c8fb926, &v25);
+    inserted = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 **))GetAt)(
+                 a2,
+                 v12,
+                 &GUID_b705ff87_550f_46e9_9b40_df628c8fb926,
+                 &v25);
     if ( inserted < 0 )
     {
       goto LABEL_18;

@@ -61,7 +61,7 @@ void __fastcall CDrawingContext::RecordBitmapResourceInfo(CDrawingContext *this,
   {
     v14 = (CMILMatrix *)&CMILMatrix::Identity;
   }
-  if ( (char *)v6 != (char *)&CCompositionSurfaceBitmap::SetCompositionMode )
+  if ( v6 != CCompositionSurfaceBitmap::SetCompositionMode )
   {
     v20 = (__int64)v5;
     v19 = v12;
@@ -87,7 +87,7 @@ LABEL_22:
   v19 = v12;
   v17 = *(void (__fastcall **)(__int64, unsigned __int8, unsigned int, CMILMatrix *, int, __int64))(*(_QWORD *)v15
                                                                                                   + 224LL);
-  if ( (char *)v17 != (char *)&CGlobalCompositionSurfaceInfo::SetCompositionMode )
+  if ( v17 != CGlobalCompositionSurfaceInfo::SetCompositionMode )
   {
     v18 = v4;
     if ( v17 == CGlobalCompositionSurfaceInfo::CBindInfo::SetCompositionMode )

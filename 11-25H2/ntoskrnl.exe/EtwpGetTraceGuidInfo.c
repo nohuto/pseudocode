@@ -18,15 +18,15 @@
  *     memset_0
  */
 
-__int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, _DWORD *a3, unsigned int *a4)
+__int64 __fastcall EtwpGetTraceGuidInfo(struct _ETW_SILODRIVERSTATE *a1, _QWORD *a2, _DWORD *a3, unsigned int *a4)
 {
   size_t v4; // r12
   int v8; // r13d
   unsigned int v9; // ebx
-  __int64 v10; // r14
+  __int64 UserModeGlobalLogger; // r14
   unsigned int i; // edx
   __int64 v12; // rdi
-  __int64 *v13; // r8
+  GUID *v13; // r8
   __int64 v14; // rcx
   unsigned int v15; // ebx
   unsigned __int8 *v16; // rcx
@@ -75,7 +75,7 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, _DWORD *a3, unsi
   int v60; // eax
   unsigned int v61; // eax
   _DWORD *v62; // r13
-  unsigned __int8 *v63; // r14
+  _ETW_SYSTEM_LOGGER_SETTINGS *p_SystemLoggerSettings; // r14
   int v64; // r12d
   unsigned int v65; // esi
   struct _KTHREAD *CurrentThread; // rax
@@ -92,28 +92,28 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, _DWORD *a3, unsi
   v8 = 0;
   v70 = 0;
   v9 = 8;
-  if ( a1 == EtwpHostSiloState )
+  if ( a1 == (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState )
   {
-    v10 = 2147353472LL;
+    UserModeGlobalLogger = 2147353472LL;
   }
   else
   {
-    v10 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 1288LL) + 550LL;
+    UserModeGlobalLogger = (__int64)a1->SiloGlobals->UserSharedData->UserModeGlobalLogger;
   }
   for ( i = 0; i < 0xA; ++i )
   {
     v12 = 2LL * i;
-    v13 = (__int64 *)(&EtwpUmglProviders)[2 * i];
-    v14 = *v13 - *a2;
-    if ( *v13 == *a2 )
+    v13 = (&EtwpUmglProviders)[2 * i];
+    v14 = *(_QWORD *)&v13->Data1 - *a2;
+    if ( *(_QWORD *)&v13->Data1 == *a2 )
     {
-      v14 = v13[1] - a2[1];
+      v14 = *(_QWORD *)v13->Data4 - a2[1];
     }
     if ( !v14 )
     {
       memset_0(a3, 0, v4);
       v15 = 24;
-      v16 = (unsigned __int8 *)(v10 + 2LL * LOBYTE((&EtwpUmglProviders)[v12 + 1]));
+      v16 = (unsigned __int8 *)(UserModeGlobalLogger + 2LL * *((unsigned __int8 *)&(&EtwpUmglProviders)[v12] + 8));
       if ( *v16 )
       {
         v15 = 56;
@@ -148,17 +148,17 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, _DWORD *a3, unsi
     v71[0] = v19;
     v62 = a3 + 6;
     v15 = 24;
-    v63 = (unsigned __int8 *)(a1 + 4504);
+    p_SystemLoggerSettings = &a1->SystemLoggerSettings;
     v64 = v19;
     v65 = v19;
     do
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v67 = EtwpAcquireLoggerContextByLoggerId(a1, *v63, 1);
+      v67 = EtwpAcquireLoggerContextByLoggerId(a1, p_SystemLoggerSettings->EtwpSystemLogger[0].LoggerId, 1);
       if ( v67 )
       {
-        EtwpMapMetaProviderKeywords(MetaProviderContext, a1 + 32LL * v65 + 4556, v71);
+        EtwpMapMetaProviderKeywords(MetaProviderContext, (__int64)&a1->SystemLoggerSettings.EtwpGroupMasks[v65], v71);
         v68 = v71[0];
         if ( v71[0] )
         {
@@ -168,7 +168,7 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, _DWORD *a3, unsi
           {
             *v62 = 1;
             *((_QWORD *)v62 + 2) = v68;
-            *((_WORD *)v62 + 3) = *v63;
+            *((_WORD *)v62 + 3) = p_SystemLoggerSettings->EtwpSystemLogger[0].LoggerId;
             v62 += 8;
           }
         }
@@ -179,7 +179,7 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, _DWORD *a3, unsi
       }
       KeLeaveCriticalRegionThread();
       ++v65;
-      v63 += 2;
+      p_SystemLoggerSettings = (_ETW_SYSTEM_LOGGER_SETTINGS *)((char *)p_SystemLoggerSettings + 2);
     }
     while ( v65 < 8 );
     a3[2] = 0;
@@ -196,7 +196,7 @@ LABEL_59:
   }
   else
   {
-    GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, a2, 0);
+    GuidEntryByGuid = EtwpFindGuidEntryByGuid((__int64)a1, (GUID *)a2, 0);
     if ( GuidEntryByGuid )
     {
       memset_0(a3, 0, *a4);
@@ -297,7 +297,7 @@ LABEL_58:
               *((_QWORD *)v57 + 2) = GuidEntryByGuid[10];
               *((_WORD *)v57 + 3) = *((_WORD *)GuidEntryByGuid + 44);
               EtwpUnreferenceGuidEntry(GuidEntryByGuid);
-LABEL_71:
+LABEL_70:
               *a3 = v41;
               goto LABEL_59;
             }
@@ -311,7 +311,7 @@ LABEL_40:
           }
           if ( v15 <= v42 )
           {
-            goto LABEL_71;
+            goto LABEL_70;
           }
 LABEL_42:
           v17 = -1073741789;

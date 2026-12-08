@@ -26,7 +26,7 @@ __int64 __fastcall InitializeSystemEffectsInterface(
         enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 a6)
 {
   BOOL v10; // eax
-  GUID *v11; // rcx
+  struct _GUID *v11; // rcx
   __int64 v12; // rdx
   __int64 v13; // rcx
   int APOProcessingHostInstance; // ebx

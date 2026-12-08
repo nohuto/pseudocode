@@ -7,7 +7,7 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 __fastcall CompareUnicodeStrings(__int64 a1, __int64 a2)
+__int64 __fastcall CompareUnicodeStrings(__int64 a1, PCUNICODE_STRING a2)
 {
   _QWORD *CurrentServerSiloGlobals; // rax
   unsigned __int16 *v4; // rdx
@@ -23,7 +23,7 @@ __int64 __fastcall CompareUnicodeStrings(__int64 a1, __int64 a2)
   unsigned int v14; // r10d
   __int64 v15; // rcx
   unsigned __int16 *v16; // r11
-  unsigned __int16 *v17; // rbx
+  wchar_t *v17; // rbx
   _WORD *v19; // rcx
   __int64 v20; // rdx
 
@@ -79,11 +79,11 @@ LABEL_8:
   }
   if ( v14 != v5 )
   {
-    goto LABEL_25;
+    goto LABEL_24;
   }
-  v15 = 2LL * v14;
-  v16 = (unsigned __int16 *)(v15 + *((_QWORD *)v6 + 1));
-  v17 = (unsigned __int16 *)(v15 + *(_QWORD *)(a2 + 8));
+  v15 = v14;
+  v16 = (unsigned __int16 *)(v15 * 2 + *((_QWORD *)v6 + 1));
+  v17 = &a2->Buffer[v15];
   if ( v14 < v10 )
   {
     while ( 1 )
@@ -144,7 +144,7 @@ LABEL_8:
         goto LABEL_15;
       }
     }
-LABEL_25:
+LABEL_24:
     if ( v14 < v10 )
     {
       if ( (_WORD)v12 == 92 )
@@ -168,7 +168,7 @@ LABEL_25:
 LABEL_15:
   if ( (unsigned int)v7 < v9 )
   {
-    LOBYTE(v11) = *(_WORD *)(*(_QWORD *)(a2 + 8) + 2 * v7) == 92;
+    LOBYTE(v11) = a2->Buffer[v7] == 92;
     return v11;
   }
   else

@@ -91,7 +91,7 @@ LABEL_8:
   }
   while ( v11 < 8 );
   *(_QWORD *)(v5 + 2408) = v14;
-  KxReleaseQueuedSpinLock((signed __int64)a3);
+  KxReleaseQueuedSpinLock(a3);
   OldIrql = a3->OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

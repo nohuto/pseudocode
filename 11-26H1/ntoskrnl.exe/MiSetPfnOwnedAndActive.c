@@ -26,7 +26,7 @@ __int64 __fastcall MiSetPfnOwnedAndActive(
   unsigned __int8 CurrentIrql; // bp
   unsigned int v10; // esi
   __int64 result; // rax
-  unsigned int v12; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+58h] [rbp+10h] BYREF
 
   v7 = a2;
   if ( (a2 & 4) != 0 )
@@ -54,7 +54,6 @@ __int64 __fastcall MiSetPfnOwnedAndActive(
   else
   {
     CurrentIrql = KeGetCurrentIrql();
-    a2 = 2LL;
     if ( CurrentIrql != 2 )
     {
       __writecr8(2uLL);
@@ -63,7 +62,7 @@ __int64 __fastcall MiSetPfnOwnedAndActive(
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v12 = 0;
+    v12.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
@@ -103,8 +102,7 @@ __int64 __fastcall MiSetPfnOwnedAndActive(
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

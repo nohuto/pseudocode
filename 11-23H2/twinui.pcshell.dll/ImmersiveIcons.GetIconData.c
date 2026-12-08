@@ -53,7 +53,7 @@ __int64 __fastcall ImmersiveIcons::GetIconData(
   int As; // eax
   __int64 v11; // rdx
   int v12; // eax
-  unsigned __int64 v13; // r14
+  unsigned __int64 QuadPart; // r14
   WCHAR *v14; // rsi
   HSTRING v15; // rdx
   HSTRING v16; // rdx
@@ -163,23 +163,19 @@ __int64 __fastcall ImmersiveIcons::GetIconData(
   __int64 v121; // [rsp+A8h] [rbp-58h]
   __int64 v122; // [rsp+B0h] [rbp-50h]
   __int64 (__fastcall ***v123)(_QWORD, GUID *, __int64 *); // [rsp+B8h] [rbp-48h] BYREF
-  LPCWSTR pszPath; // [rsp+C0h] [rbp-40h] BYREF
-  unsigned int v125[2]; // [rsp+C8h] [rbp-38h]
-  __int64 v126; // [rsp+D0h] [rbp-30h]
-  PCWSTR sourceString; // [rsp+D8h] [rbp-28h] BYREF
-  unsigned int v128[2]; // [rsp+E0h] [rbp-20h]
-  __int64 v129; // [rsp+E8h] [rbp-18h]
-  __int64 (__fastcall ***v130)(_QWORD, GUID *, __int64 *); // [rsp+F0h] [rbp-10h] BYREF
+  PROPVARIANT pszPath; // [rsp+C0h] [rbp-40h] BYREF
+  PROPVARIANT sourceString; // [rsp+D8h] [rbp-28h] BYREF
+  __int64 (__fastcall ***v126)(_QWORD, GUID *, __int64 *); // [rsp+F0h] [rbp-10h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+F8h] [rbp-8h] BYREF
-  HSTRING v132; // [rsp+110h] [rbp+10h]
-  HSTRING_HEADER v133; // [rsp+118h] [rbp+18h] BYREF
-  const wchar_t *v134; // [rsp+130h] [rbp+30h]
-  const wchar_t *v135; // [rsp+138h] [rbp+38h]
-  __int64 v136; // [rsp+140h] [rbp+40h] BYREF
+  HSTRING v128; // [rsp+110h] [rbp+10h]
+  HSTRING_HEADER v129; // [rsp+118h] [rbp+18h] BYREF
+  const wchar_t *v130; // [rsp+130h] [rbp+30h]
+  const wchar_t *v131; // [rsp+138h] [rbp+38h]
+  __int64 v132; // [rsp+140h] [rbp+40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+88h]
 
-  v130 = 0LL;
-  ppv = (__int64 *)*Microsoft::WRL::ComPtr<IApplicationResolver>::operator&((__int64)&v130, &v123);
+  v126 = 0LL;
+  ppv = (__int64 *)*Microsoft::WRL::ComPtr<IApplicationResolver>::operator&((__int64)&v126, &v123);
   Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease(ppv);
   v8 = SHCreateItemInKnownFolder(
          &FOLDERID_AppsFolder,
@@ -192,7 +188,7 @@ __int64 __fastcall ImmersiveIcons::GetIconData(
   {
     v115 = 0LL;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v115);
-    As = wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v115, v130, 1u, (__int64)&unk_1808B5020, 4u);
+    As = wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v115, v126, 1u, (__int64)&unk_1808B5020, 4u);
     v9 = As;
     if ( As < 0 )
     {
@@ -211,7 +207,7 @@ LABEL_198:
     LODWORD(v117) = 4;
     As = wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(
            &v115,
-           (__int128 *)&v116[0].unused,
+           (PROPERTYKEY *)v116,
            (ULONG *)a3 + 3);
     v9 = As;
     if ( As < 0 )
@@ -219,12 +215,10 @@ LABEL_198:
       v11 = 239LL;
       goto LABEL_7;
     }
-    pszPath = 0LL;
-    *(_QWORD *)v125 = 0LL;
-    v126 = 0LL;
+    memset(&pszPath, 0, sizeof(pszPath));
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszPath);
-    *(_QWORD *)v125 = -1LL;
-    v126 = -1LL;
+    pszPath.hVal.QuadPart = -1LL;
+    pszPath.bstrblobVal.pData = (BYTE *)-1LL;
     *(_OWORD *)&v116[0].unused = PKEY_Tile_SmallLogoPath;
     LODWORD(v117) = 2;
     v12 = wil::PropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(
@@ -244,13 +238,13 @@ LABEL_197:
       goto LABEL_198;
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&pszPath);
-    v13 = *(_QWORD *)v125;
-    v14 = (WCHAR *)pszPath;
-    Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, pszPath, v125[0]);
+    QuadPart = pszPath.uhVal.QuadPart;
+    v14 = *(WCHAR **)&pszPath.vt;
+    Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, *(PCWSTR *)&pszPath.vt, pszPath.ulVal);
     v120 = 0LL;
     v121 = 0LL;
     v122 = 0LL;
-    if ( ShellMRTHelper::Common::HasFileUriScheme((ShellMRTHelper::Common *)v132, v15) )
+    if ( ShellMRTHelper::Common::HasFileUriScheme((ShellMRTHelper::Common *)v128, v15) )
     {
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v120);
       v121 = -1LL;
@@ -270,7 +264,7 @@ LABEL_36:
       }
       goto LABEL_23;
     }
-    if ( ShellMRTHelper::Common::HasMsAppDataUriScheme((ShellMRTHelper::Common *)v132, v16) )
+    if ( ShellMRTHelper::Common::HasMsAppDataUriScheme((ShellMRTHelper::Common *)v128, v16) )
     {
       string = 0LL;
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&string);
@@ -292,7 +286,7 @@ LABEL_21:
         Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&string);
 LABEL_196:
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v120);
-        v132 = 0LL;
+        v128 = 0LL;
         goto LABEL_197;
       }
       lpString1 = 0LL;
@@ -335,8 +329,8 @@ LABEL_20:
     }
     else if ( !PathIsRelativeW(v14) )
     {
-      v25 = v13;
-      if ( v13 == -1LL )
+      v25 = QuadPart;
+      if ( QuadPart == -1LL )
       {
         if ( v14 )
         {
@@ -424,12 +418,12 @@ LABEL_158:
               1u,
               v101,
               v102);
-            v133.Reserved.Reserved1 = L"Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe!App";
-            *(_QWORD *)&v133.Reserved.Reserved2[8] = L"Microsoft.MicrosoftEdge.Beta_8wekyb3d8bbwe!App";
-            *(_QWORD *)&v133.Reserved.Reserved2[16] = L"Microsoft.MicrosoftEdge.Dev_8wekyb3d8bbwe!App";
-            v134 = L"Microsoft.MicrosoftEdge.Canary_8wekyb3d8bbwe!App";
-            v135 = L"Microsoft.MicrosoftEdge.Internal_8wekyb3d8bbwe!App";
-            v103 = &v133;
+            v129.Reserved.Reserved1 = L"Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe!App";
+            *(_QWORD *)&v129.Reserved.Reserved2[8] = L"Microsoft.MicrosoftEdge.Beta_8wekyb3d8bbwe!App";
+            *(_QWORD *)&v129.Reserved.Reserved2[16] = L"Microsoft.MicrosoftEdge.Dev_8wekyb3d8bbwe!App";
+            v130 = L"Microsoft.MicrosoftEdge.Canary_8wekyb3d8bbwe!App";
+            v131 = L"Microsoft.MicrosoftEdge.Internal_8wekyb3d8bbwe!App";
+            v103 = &v129;
             while ( 1 )
             {
               Reserved1 = &Buffer;
@@ -464,7 +458,7 @@ LABEL_158:
                 break;
               }
               v103 = (HSTRING_HEADER *)((char *)v103 + 8);
-              if ( v103 == (HSTRING_HEADER *)&v136 )
+              if ( v103 == (HSTRING_HEADER *)&v132 )
               {
                 goto LABEL_184;
               }
@@ -527,12 +521,10 @@ LABEL_155:
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v119);
       goto LABEL_196;
     }
-    sourceString = 0LL;
-    *(_QWORD *)v128 = 0LL;
-    v129 = 0LL;
+    memset(&sourceString, 0, sizeof(sourceString));
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&sourceString);
-    *(_QWORD *)v128 = -1LL;
-    v129 = -1LL;
+    sourceString.hVal.QuadPart = -1LL;
+    sourceString.bstrblobVal.pData = (BYTE *)-1LL;
     v27 = ImmersiveIcons::GetPackageFullNameForAppsFolderItem((CallerIdentity *)pszItem, &v115, &sourceString);
     v9 = v27;
     if ( v27 < 0 )
@@ -548,7 +540,7 @@ LABEL_154:
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&sourceString);
       goto LABEL_155;
     }
-    v27 = (*(__int64 (__fastcall **)(LPVOID, PCWSTR))(*(_QWORD *)v119 + 40LL))(v119, sourceString);
+    v27 = (*(__int64 (__fastcall **)(LPVOID, _QWORD))(*(_QWORD *)v119 + 40LL))(v119, *(_QWORD *)&sourceString.vt);
     v9 = v27;
     if ( v27 < 0 )
     {
@@ -591,13 +583,13 @@ LABEL_152:
     }
     memset(v116, 0, sizeof(v116));
     v117 = 0LL;
-    if ( ShellMRTHelper::Common::HasMsAppXUriScheme((ShellMRTHelper::Common *)v132, v35) )
+    if ( ShellMRTHelper::Common::HasMsAppXUriScheme((ShellMRTHelper::Common *)v128, v35) )
     {
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v116);
       *(_QWORD *)&v116[2].unused = -1LL;
       v117 = -1LL;
       v38 = ShellMRTHelper::Common::ConvertMsAppXUriToMsResourceUri(
-              (ShellMRTHelper::Common *)v132,
+              (ShellMRTHelper::Common *)v128,
               (struct Windows::Foundation::IUriRuntimeClass *)v116,
               v37);
       v9 = v38;
@@ -615,27 +607,27 @@ LABEL_151:
         goto LABEL_152;
       }
     }
-    else if ( ShellMRTHelper::Common::HasMsResourceUriScheme((ShellMRTHelper::Common *)v132, v36) )
+    else if ( ShellMRTHelper::Common::HasMsResourceUriScheme((ShellMRTHelper::Common *)v128, v36) )
     {
-      if ( v13 == -1LL )
+      if ( QuadPart == -1LL )
       {
         if ( v14 )
         {
           do
           {
-            ++v13;
+            ++QuadPart;
           }
-          while ( v14[v13] );
+          while ( v14[QuadPart] );
         }
         else
         {
-          v13 = 0LL;
+          QuadPart = 0LL;
         }
       }
       v38 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (__int64)v116,
               (char *)v14,
-              v13);
+              QuadPart);
       v9 = v38;
       if ( v38 < 0 )
       {
@@ -649,7 +641,7 @@ LABEL_151:
       v38 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (__int64)v116,
               (char *)L"Files\\",
-              *(_QWORD *)v125 + 7LL);
+              pszPath.hVal.QuadPart + 7);
       v9 = v38;
       if ( v38 < 0 )
       {
@@ -804,14 +796,14 @@ LABEL_106:
           (const char *)(unsigned int)v61);
         goto LABEL_107;
       }
-      memset(&v133, 0, sizeof(v133));
+      memset(&v129, 0, sizeof(v129));
       v63 = v113;
       v64 = *(int (__fastcall **)(__int64, const wchar_t *, HSTRING_HEADER *))(*(_QWORD *)v113 + 64LL);
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v133);
-      *(_QWORD *)&v133.Reserved.Reserved2[8] = -1LL;
-      *(_QWORD *)&v133.Reserved.Reserved2[16] = -1LL;
-      v45 = (v64(v63, L"AlternateForm", &v133) >= 0) + 1;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v133);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v129);
+      *(_QWORD *)&v129.Reserved.Reserved2[8] = -1LL;
+      *(_QWORD *)&v129.Reserved.Reserved2[16] = -1LL;
+      v45 = (v64(v63, L"AlternateForm", &v129) >= 0) + 1;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v129);
     }
     Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v109);
     if ( v113 )
@@ -942,16 +934,16 @@ LABEL_98:
         }
       }
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpString1);
-      memset(&v133, 0, sizeof(v133));
+      memset(&v129, 0, sizeof(v129));
       v83 = 0;
       if ( v68 )
       {
         v81 = v113;
         v82 = *(int (__fastcall **)(__int64, const wchar_t *, HSTRING_HEADER *))(*(_QWORD *)v113 + 64LL);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v133);
-        *(_QWORD *)&v133.Reserved.Reserved2[8] = -1LL;
-        *(_QWORD *)&v133.Reserved.Reserved2[16] = -1LL;
-        if ( v82(v81, L"Contrast", &v133) >= 0 )
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v129);
+        *(_QWORD *)&v129.Reserved.Reserved2[8] = -1LL;
+        *(_QWORD *)&v129.Reserved.Reserved2[16] = -1LL;
+        if ( v82(v81, L"Contrast", &v129) >= 0 )
         {
           v83 = 1;
         }
@@ -972,7 +964,7 @@ LABEL_139:
           v87,
           (__int64)"shell\\lib\\immersiveapphelpers\\immersiveappiconhelpers.cpp",
           (const char *)(unsigned int)v86);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v133);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v129);
         goto LABEL_149;
       }
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ReplaceChars(&v120);
@@ -986,7 +978,7 @@ LABEL_139:
       *(_DWORD *)a3 = v45;
       *((_DWORD *)a3 + 1) = v46;
       *((_BYTE *)a3 + 8) = v83;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v133);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v129);
 LABEL_157:
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v113);
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v114);
@@ -999,9 +991,12 @@ LABEL_157:
     }
     WindowsDeleteString(0LL);
     string = 0LL;
-    v88 = (ShellMRTHelper::Common *)v132;
+    v88 = (ShellMRTHelper::Common *)v128;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&sourceString);
-    v89 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v133, sourceString, v128[0]);
+    v89 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
+            &v129,
+            *(PCWSTR *)&sourceString.vt,
+            sourceString.ulVal);
     v91 = ShellMRTHelper::Common::TryFallbackToFilePath(v90, (HSTRING)v89[1].Reserved.Reserved1, v88, &string);
     v9 = v91;
     if ( v91 >= 0 )
@@ -1047,6 +1042,6 @@ LABEL_148:
     (__int64)"shell\\lib\\immersiveapphelpers\\immersiveappiconhelpers.cpp",
     (const char *)(unsigned int)v8);
 LABEL_199:
-  Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v130);
+  Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v126);
   return v9;
 }

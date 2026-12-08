@@ -40,7 +40,7 @@ __int64 __fastcall CApplicationManager::RuntimeClassInitialize(CApplicationManag
   {
     qword_18095BC78 = 0LL;
     WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_IAMLIB;
-    WPP_GLOBAL_Control = &WPP_MAIN_CB;
+    WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
     WPP_MAIN_CB = 0LL;
     qword_18095BC80 = 1LL;
     WppInitUm();

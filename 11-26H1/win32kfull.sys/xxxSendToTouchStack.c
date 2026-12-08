@@ -10,7 +10,7 @@
 void __fastcall xxxSendToTouchStack(struct DEVICEINFO *a1, ULONG a2, struct tagPOINTER_TOUCH_INFO *a3, ULONG a4)
 {
   __int64 v4; // rax
-  unsigned int v9; // edi
+  ULONG v9; // edi
   ULONG v10; // eax
   __int64 v11; // rcx
   __int64 CurrentProcessWin32Process; // rax

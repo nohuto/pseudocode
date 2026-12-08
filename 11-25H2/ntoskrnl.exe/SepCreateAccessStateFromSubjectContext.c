@@ -16,12 +16,17 @@
  *     memset_0
  */
 
-__int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2, _QWORD *a3, int a4, _DWORD *a5)
+__int64 __fastcall SepCreateAccessStateFromSubjectContext(
+        _OWORD *a1,
+        struct _ACCESS_STATE *a2,
+        _QWORD *a3,
+        int a4,
+        _GENERIC_MAPPING *a5)
 {
-  int v5; // edi
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rax
+  ACCESS_MASK v5; // edi
+  _DWORD *ClientToken; // rcx
+  PACCESS_TOKEN PrimaryToken; // r8
+  PACCESS_TOKEN v11; // rax
   __int64 result; // rax
 
   v5 = a4;
@@ -29,55 +34,55 @@ __int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2
   {
     if ( a4 < 0 )
     {
-      v5 = *a5 | a4;
+      v5 = a5->GenericRead | a4;
     }
     if ( (v5 & 0x40000000) != 0 )
     {
-      v5 |= a5[1];
+      v5 |= a5->GenericWrite;
     }
     if ( (v5 & 0x20000000) != 0 )
     {
-      v5 |= a5[2];
+      v5 |= a5->GenericExecute;
     }
     if ( (v5 & 0x10000000) != 0 )
     {
-      v5 |= a5[3];
+      v5 |= a5->GenericAll;
     }
     v5 &= 0xFFFFFFFu;
   }
-  memset_0(a2, 0, 0xA0uLL);
+  memset_0(a2, 0, sizeof(struct _ACCESS_STATE));
   memset_0(a3, 0, 0xE0uLL);
-  a2[9] = a3;
-  *((_OWORD *)a2 + 2) = *a1;
-  *((_OWORD *)a2 + 3) = a1[1];
-  v9 = a2[4];
-  if ( v9 )
+  a2->AuxData = a3;
+  *(_OWORD *)&a2->SubjectSecurityContext.ClientToken = *a1;
+  *(_OWORD *)&a2->SubjectSecurityContext.PrimaryToken = a1[1];
+  ClientToken = a2->SubjectSecurityContext.ClientToken;
+  if ( ClientToken )
   {
-    v11 = a2[4];
-    v10 = v11;
+    v11 = a2->SubjectSecurityContext.ClientToken;
+    PrimaryToken = v11;
   }
   else
   {
-    v10 = a2[6];
-    v11 = v10;
+    PrimaryToken = a2->SubjectSecurityContext.PrimaryToken;
+    v11 = PrimaryToken;
   }
-  if ( (*(_DWORD *)(v10 + 64) & *(_DWORD *)(v11 + 72) & 0x800000) != 0 )
+  if ( (*((_DWORD *)PrimaryToken + 16) & *((_DWORD *)v11 + 18) & 0x800000) != 0 )
   {
-    *((_DWORD *)a2 + 3) = 1;
+    a2->Flags = 1;
   }
-  if ( !v9 )
+  if ( !ClientToken )
   {
-    v9 = a2[6];
+    ClientToken = a2->SubjectSecurityContext.PrimaryToken;
   }
-  *((_DWORD *)a2 + 3) |= *(_DWORD *)(v9 + 200) & 0x810;
-  *((_DWORD *)a2 + 4) = v5;
-  *((_DWORD *)a2 + 6) = v5;
-  *a3 = a2 + 10;
-  *a2 = ExpLuidIncrement + _InterlockedExchangeAdd64(&ExpLuid, ExpLuidIncrement);
+  a2->Flags |= ClientToken[50] & 0x810;
+  a2->RemainingDesiredAccess = v5;
+  a2->OriginalDesiredAccess = v5;
+  *a3 = &a2->Privileges;
+  a2->OperationID = (LUID)(ExpLuidIncrement + _InterlockedExchangeAdd64(&ExpLuid, ExpLuidIncrement));
   result = 0LL;
   if ( a5 )
   {
-    *(_OWORD *)(a3 + 1) = *(_OWORD *)a5;
+    *(_GENERIC_MAPPING *)(a3 + 1) = *a5;
   }
   return result;
 }

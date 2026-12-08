@@ -83,7 +83,7 @@ LABEL_10:
   {
     goto LABEL_11;
   }
-  if ( !FsRtlpOplockGetThreadIntegrityLevel((__int64)KeGetCurrentThread(), &v14) )
+  if ( !FsRtlpOplockGetThreadIntegrityLevel(KeGetCurrentThread(), &v14) )
   {
     *(_DWORD *)(a4 + 8) |= 1u;
     return;
@@ -104,7 +104,7 @@ LABEL_14:
         v13[18] = FsRtlpOplockAckTimeoutWorker;
         v13[19] = v13;
         v13[16] = 0LL;
-        KeInitializeDpc((PRKDPC)*a5 + 1, PfSnTracingStateDpcRoutine, *a5);
+        KeInitializeDpc((PRKDPC)*a5 + 1, (PKDEFERRED_ROUTINE)PfSnTracingStateDpcRoutine, *a5);
         KeInitializeTimerEx((PKTIMER)*a5, NotificationTimer);
         *((_DWORD *)*a5 + 44) = (_DWORD)v14;
       }

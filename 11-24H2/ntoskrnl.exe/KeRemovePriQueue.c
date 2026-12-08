@@ -85,7 +85,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
   v53 = 0LL;
   v50 = 0;
   v51 = 0;
-  v52 = KiCheckWaitNext((__int64)CurrentThread, a4, 0, &v53, &v51);
+  v52 = KiCheckWaitNext(CurrentThread, a4, 0, &v53, &v51);
   while ( 1 )
   {
     WaitIrql = CurrentThread->WaitIrql;
@@ -121,7 +121,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
       {
         break;
       }
-      KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 1u);
+      KiReleaseThreadLockLowerIrql(CurrentThread, 1u);
       KiDeliverApc(0, 0LL, 0LL);
       CurrentIrql = KeGetCurrentIrql();
       __writecr8(2uLL);
@@ -206,7 +206,7 @@ LABEL_26:
     Queue = (unsigned __int64)CurrentThread->Queue;
     if ( a1 != Queue )
     {
-      KiSwitchPriQueue((__int64)CurrentThread, a1, Queue);
+      KiSwitchPriQueue(CurrentThread, a1, Queue);
     }
     CurrentThread->WaitBlock[0].WaitType = 3;
     CurrentThread->WaitBlockFill4[17] = 4;
@@ -251,7 +251,7 @@ LABEL_26:
           CurrentThread->QueuePriority = (unsigned __int8)v31 | v44;
         }
         CurrentThread->Saturation = 0;
-        KiSetBasePriorityAndClearDecrement((__int64)CurrentThread, &v50);
+        KiSetBasePriorityAndClearDecrement(CurrentThread, &v50);
         KiAdjustRealtimePriorityFloor((ULONG_PTR)CurrentThread, v31);
         v33 = KiComputeThreadPriority(CurrentThread, 0, 0);
         Priority = CurrentThread->Priority;
@@ -287,7 +287,7 @@ LABEL_26:
             }
             _enable();
           }
-          v40 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)CurrentThread);
+          v40 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(CurrentThread);
           if ( (*((_DWORD *)&CurrentThread->0 + 1) & 0x20) != 0 )
           {
             _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 5u);
@@ -377,7 +377,7 @@ LABEL_35:
     v21 = v53;
     v22 = v51;
     CurrentThread->WaitBlockCount = 1;
-    v23 = KiCommitThreadWait((ULONG_PTR)CurrentThread, (__int64 *)&CurrentThread->320, v22, v21, v7, 0LL);
+    v23 = KiCommitThreadWait(CurrentThread, (__int64 *)&CurrentThread->320, v22, v21, v7, 0LL);
     v52 = 0;
     v9 = v23;
     CurrentThread->WaitReason = 0;

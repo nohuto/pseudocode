@@ -8,9 +8,9 @@
  *     McTemplateK0q_EtwWriteTransfer
  */
 
-NTSTATUS __fastcall ndisTracePeriodicReceivesStart(__int64 a1)
+NTSTATUS __fastcall ndisTracePeriodicReceivesStart(struct _NDIS_MINIPORT_BLOCK *a1)
 {
-  unsigned __int64 v2; // rax
+  _NET_LUID_LH v2; // rax
   NTSTATUS result; // eax
   __int64 v4; // rcx
   _WORD WnodeEventItem[2]; // [rsp+20h] [rbp-48h] BYREF
@@ -32,9 +32,9 @@ NTSTATUS __fastcall ndisTracePeriodicReceivesStart(__int64 a1)
   v10 = 0LL;
   v12 = 0;
   WnodeEventItem[0] = 56;
-  v2 = *(_QWORD *)(a1 + 4024);
+  v2.Value = (ULONG64)a1->NetLuid;
   v6 = 20;
-  v14 = (v2 >> 24) & 0xFFFFFF;
+  v14 = (v2.Value >> 24) & 0xFFFFFF;
   v11 = EtwGuidNdisReceive;
   Number = KeGetPcr()->Prcb.Number;
   v9 = qword_1401220D0;
@@ -44,8 +44,8 @@ NTSTATUS __fastcall ndisTracePeriodicReceivesStart(__int64 a1)
     return McTemplateK0q_EtwWriteTransfer(
              v4,
              &QueuedReceiveStart,
-             (const GUID *)(a1 + 4008),
-             (*(_QWORD *)(a1 + 4024) >> 24) & 0xFFFFFF);
+             &a1->InterfaceGuid,
+             (a1->NetLuid.Value >> 24) & 0xFFFFFF);
   }
   return result;
 }

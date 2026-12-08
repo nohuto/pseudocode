@@ -95,7 +95,7 @@ LABEL_11:
     IofCompleteRequest(a3, 0);
   }
 LABEL_9:
-  NdisTraceLoggingDeviceStarted((__int64)a2, v8, started);
+  NdisTraceLoggingDeviceStarted(a2, v8, started);
   *a5 = 0;
   return (unsigned int)started;
 }

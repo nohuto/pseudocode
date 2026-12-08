@@ -118,7 +118,7 @@ __int64 __fastcall NtfsSetSparse(__int64 a1, __int64 a2)
   v5 = *(_QWORD *)(a2 + 184);
   v6 = *(_FILE_OBJECT **)(v5 + 48);
   v80 = v6;
-  if ( (unsigned int)NtfsDecodeFileObject(a1, (__int64)v6, (__int64)v69, &v85, (__int64)v72, (__int64)&v70, 0) != 2 )
+  if ( (unsigned int)NtfsDecodeFileObject(a1, v6, (__int64)v69, &v85, (__int64)v72, (__int64)&v70, 0) != 2 )
   {
     v7 = -1073741811;
     if ( NtfsStatusDebugFlags )

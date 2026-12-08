@@ -982,7 +982,7 @@ wil_details_FeatureReporting_IncrementUsageInCache	0x39318	.text	wil_details_Fea
 ?ScheduleToRun@CStoryboard@@QEAAXXZ	0x3AE1C	.text	CStoryboard.ScheduleToRun.c	d76060d5c9ba07a5
 ?_LogStoryboardEvent@CStoryboard@@IEAAXXZ	0x3AE48	.text	CStoryboard._LogStoryboardEvent.c	3f8d9a9832ccd3f3
 ?_EnsurePriority@CStoryboard@@IEAAXXZ	0x3B014	.text	CStoryboard._EnsurePriority.c	0a7db819f29ea9ff
-?BitmapReceived@CIconicBitmapRegistry@@QEAAJPEAVCWindowData@@KIIPEAX_KK@Z	0x3B07C	.text	CIconicBitmapRegistry.BitmapReceived.c	82e089cfec7ff067
+?BitmapReceived@CIconicBitmapRegistry@@QEAAJPEAVCWindowData@@KIIPEAX_KK@Z	0x3B07C	.text	CIconicBitmapRegistry.BitmapReceived.c	fcb87c2b770cfd69
 ?Create@CBitmapSource@@SAJIIIIPEBXPEAPEAV1@@Z	0x3B384	.text	CBitmapSource.Create_49866b1635c63d86.c	70e2f362da374967
 ?OnGlobalTimeUpdated@CWindowIconic@@QEAAJXZ	0x3B608	.text	CWindowIconic.OnGlobalTimeUpdated.c	1089b021432cfe83
 ?IconChange@CWindowList@@AEAAJPEBUMILCMD_DWM_REDIRECTION_NOTIFYICONCHANGE@@@Z	0x3B678	.text	CWindowList.IconChange.c	b02ce75ff77c88d5
@@ -2836,7 +2836,7 @@ __scrt_dllmain_uninitialize_c	0x8EB30	.text	__scrt_dllmain_uninitialize_c.c	d6e5
 __scrt_dllmain_uninitialize_critical	0x8EB68	.text	__scrt_dllmain_uninitialize_critical.c	b80afc1b230935fc
 __scrt_initialize_crt	0x8EB84	.text	__scrt_initialize_crt.c	7de8491831a15cac
 __scrt_initialize_onexit_tables	0x8EBC4	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x8EC58	.text	__scrt_is_nonwritable_in_current_image.c	c344b65b8b93e067
+__scrt_is_nonwritable_in_current_image	0x8EC58	.text	__scrt_is_nonwritable_in_current_image.c	ec668b753b138049
 __scrt_release_startup_lock	0x8ECF8	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x8ED24	.text	__scrt_uninitialize_crt.c	94ed32c764b2b4c2
 _onexit	0x8ED54	.text	_onexit.c	38489ac20a451a2a
@@ -4135,7 +4135,7 @@ winrt::impl::implements_delegate_winrt::Windows::Foundation::TypedEventHandler_w
 ?ValidateVisual@CIconicAnimatedVisual@@UEAAJXZ	0xC0D10	.text	CIconicAnimatedVisual.ValidateVisual.c	59d1726105b23d66
 ??1CIconicBitmapRegistry@@UEAA@XZ	0xC0E38	.text	CIconicBitmapRegistry.~CIconicBitmapRegistry.c	4ec23d0d6024cb45
 ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TabThumbnailsRefreshedOnDemand@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0xC0E78	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabThumbnailsRefreshedOnDema_02f17db9d4537556.c	076b2c0c570ba252
-?LivePreviewBitmapReceived@CIconicBitmapRegistry@@QEAAJPEAVCWindowData@@KIIPEBUtagPOINT@@PEBX_KK@Z	0xC0FF4	.text	CIconicBitmapRegistry.LivePreviewBitmapReceived.c	686af61abacfde82
+?LivePreviewBitmapReceived@CIconicBitmapRegistry@@QEAAJPEAVCWindowData@@KIIPEBUtagPOINT@@PEBX_KK@Z	0xC0FF4	.text	CIconicBitmapRegistry.LivePreviewBitmapReceived.c	10d8615bf9256c4a
 ?CloneVisualTree@CImage@@UEAAJPEAPEAVCVisual@@W4CloneOptions@@@Z	0xC1340	.text	CImage.CloneVisualTree.c	d2efcac8793d6ea2
 ?InitializeVisualTreeClone@CImage@@IEAAJPEAV1@W4CloneOptions@@@Z	0xC13E8	.text	CImage.InitializeVisualTreeClone.c	bce5af82209f942a
 ??1CImmersiveIconicBitmapRegistry@@UEAA@XZ	0xC1450	.text	CImmersiveIconicBitmapRegistry.~CImmersiveIconicBitmapRegistry.c	5671cf6c607a99d5

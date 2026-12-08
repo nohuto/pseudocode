@@ -17,45 +17,45 @@
  *     StorEtwIORequestDispatch
  */
 
-void __fastcall RaidUnitSubmitIrpRequest(__int64 a1, __int64 a2, char a3)
+void __fastcall RaidUnitSubmitIrpRequest(__int64 a1, _IRP *a2, char a3)
 {
-  int v3; // ebx
-  __int64 v4; // r14
+  signed int Status; // ebx
+  _IO_STACK_LOCATION *CurrentStackLocation; // r14
   __int64 v7; // rax
   bool v8; // zf
   LARGE_INTEGER PerformanceCounter; // rax
   ULONG64 v10; // rax
-  unsigned __int8 *v11; // rcx
+  _IO_STACK_LOCATION *v11; // rcx
   unsigned int v12; // r8d
   __int64 *v13; // rax
   __int64 v14; // rcx
   __int64 v15; // rdx
-  void (__fastcall *v16)(__int64, _QWORD, _QWORD); // rax
+  void (__fastcall *v16)(__int64, _MDL *, _QWORD); // rax
   _DWORD *v17; // rax
   __int64 v18; // rcx
   __int64 v19; // rax
   __int64 (__fastcall *v20)(__int64, __int64, __int64 *); // rax
-  unsigned int v21; // ecx
+  int v21; // ecx
   __int64 *v22; // rax
   __int64 v23; // rcx
   __int64 v24; // rdx
-  void (__fastcall *v25)(__int64, _QWORD, __int64); // rax
+  void (__fastcall *v25)(__int64, _MDL *, __int64); // rax
   _DWORD *v26; // rax
   __int64 v27; // rcx
   __int64 v28; // rax
   __int64 (__fastcall *v29)(__int64, __int64, __int64 *); // rax
   int v30; // esi
   int v31; // esi
-  int v32; // r15d
+  unsigned int Length; // r15d
   int v33; // esi
   KIRQL v34; // al
   __int64 v35; // rdx
   KIRQL v36; // r12
   int v37; // eax
   __int64 v38; // rcx
-  __int64 *v39; // rdi
+  _LIST_ENTRY *p_ListEntry; // rdi
   __int64 v40; // rax
-  __int64 **v41; // rcx
+  _LIST_ENTRY *v41; // rcx
   unsigned __int64 QpcTimeStamp; // [rsp+40h] [rbp-69h] BYREF
   PVOID IoAttributionHandle; // [rsp+48h] [rbp-61h] BYREF
   __int64 v44[2]; // [rsp+50h] [rbp-59h] BYREF
@@ -65,8 +65,8 @@ void __fastcall RaidUnitSubmitIrpRequest(__int64 a1, __int64 a2, char a3)
   __int128 v48; // [rsp+90h] [rbp-19h] BYREF
   IO_ATTRIBUTION_INFORMATION AttributionInformation; // [rsp+A0h] [rbp-9h] BYREF
 
-  v3 = *(_DWORD *)(a2 + 48);
-  v4 = *(_QWORD *)(a2 + 184);
+  Status = a2->IoStatus.Status;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v44[1] = 0LL;
   v45 = 0LL;
   v46 = 0LL;
@@ -74,52 +74,52 @@ void __fastcall RaidUnitSubmitIrpRequest(__int64 a1, __int64 a2, char a3)
   QpcTimeStamp = 0LL;
   IoAttributionHandle = 0LL;
   v48 = 0LL;
-  if ( v3 >= 0 || a3 )
+  if ( Status >= 0 || a3 )
   {
 LABEL_2:
     DWORD1(v48) = 4;
     v44[0] = (__int64)&v48;
     LOWORD(v48) = 1;
-    RaUnitFillIrpData(a2, v44);
+    RaUnitFillIrpData((__int64)a2, v44);
     v7 = *((_QWORD *)&v45 + 1);
     **((_OWORD **)&v45 + 1) = 0LL;
     *(_OWORD *)(v7 + 16) = 0LL;
-    if ( *(_QWORD *)(a2 + 56) )
+    if ( a2->IoStatus.Information )
     {
       goto LABEL_16;
     }
-    if ( IoGetIoAttributionHandle((PIRP)a2, &IoAttributionHandle) >= 0 )
+    if ( IoGetIoAttributionHandle(a2, &IoAttributionHandle) >= 0 )
     {
       v10 = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
-      v11 = *(unsigned __int8 **)(a2 + 184);
+      v11 = a2->Tail.Overlay.CurrentStackLocation;
       memset(&AttributionInformation.Flags, 0, 20);
       QpcTimeStamp = v10;
       AttributionInformation.Version = 1;
-      v12 = *v11 | _mm_cvtsi128_si32((__m128i)0LL) & 0xFFFFFF00 | 0x100;
+      v12 = v11->MajorFunction | _mm_cvtsi128_si32((__m128i)0LL) & 0xFFFFFF00 | 0x100;
       AttributionInformation.CurrentTime = v10;
       AttributionInformation.Flags.AllFlags = v12;
       IoRecordIoAttribution(IoAttributionHandle, &AttributionInformation);
       _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(a1 + 32) + 12LL));
       PerformanceCounter.QuadPart = QpcTimeStamp;
 LABEL_13:
-      *(_DWORD *)(a2 + 168) = PerformanceCounter.LowPart;
+      *((_DWORD *)&a2->Tail.CompletionKey + 12) = PerformanceCounter.LowPart;
       v8 = StorEtwLoggingEnabled == 0;
-      *(_DWORD *)(a2 + 172) = PerformanceCounter.HighPart;
+      *((_DWORD *)&a2->Tail.CompletionKey + 13) = PerformanceCounter.HighPart;
       if ( !v8
         && ((byte_1401784B1 & 8) != 0
          || (byte_1401784B1 & 0x10) != 0
          || (byte_1401784B1 & 2) != 0
          || (byte_1401784B1 & 4) != 0)
-        && (*(_BYTE *)v4 == 3 || *(_BYTE *)v4 == 4) )
+        && (CurrentStackLocation->MajorFunction == 3 || CurrentStackLocation->MajorFunction == 4) )
       {
-        StorEtwIORequestDispatch((_IRP *)a2);
+        StorEtwIORequestDispatch(a2);
       }
       if ( (qword_140177448 & 0x2000) != 0 )
       {
         DbgLogRequest(
           *(_QWORD *)(a1 + 24),
           49,
-          a2,
+          (__int64)a2,
           (unsigned __int8)BYTE2(*(_DWORD *)(a1 + 104)) | ((((unsigned __int64)(unsigned __int8)*(_DWORD *)(a1 + 104) << 8) | (unsigned __int8)BYTE1(*(_DWORD *)(a1 + 104))) << 8),
           0LL,
           0LL,
@@ -134,10 +134,10 @@ LABEL_16:
       }
       if ( RaidIsUnitControlSupported(a1, 30) )
       {
-        if ( *(_BYTE *)v4 == 3 )
+        if ( CurrentStackLocation->MajorFunction == 3 )
         {
           v22 = (__int64 *)(*(_QWORD *)(a1 + 24) + 896LL);
-          if ( *(_QWORD *)(a2 + 8) )
+          if ( a2->MdlAddress )
           {
             if ( *(_QWORD *)(a1 + 24) != -896LL )
             {
@@ -148,13 +148,13 @@ LABEL_16:
                 if ( v24 )
                 {
                   if ( *(int *)(*(_QWORD *)(a1 + 24) + 924LL) >= 3
-                    && (v25 = *(void (__fastcall **)(__int64, _QWORD, __int64))(v24 + 240)) != 0LL )
+                    && (v25 = *(void (__fastcall **)(__int64, _MDL *, __int64))(v24 + 240)) != 0LL )
                   {
-                    v25(v23, *(_QWORD *)(a2 + 8), 1LL);
+                    v25(v23, a2->MdlAddress, 1LL);
                   }
                   else
                   {
-                    KeFlushIoBuffers(*(PMDL *)(a2 + 8), 1u, 1u);
+                    KeFlushIoBuffers(a2->MdlAddress, 1u, 1u);
                   }
                 }
               }
@@ -209,19 +209,19 @@ LABEL_31:
               return;
             }
 LABEL_50:
-            *(_DWORD *)(a2 + 48) = v21;
-            *(_QWORD *)(a2 + 56) = 0LL;
-            RaidUnitCompleteIrpRequest((PIRP)a2);
+            a2->IoStatus.Status = v21;
+            a2->IoStatus.Information = 0LL;
+            RaidUnitCompleteIrpRequest(a2, Status);
             return;
           }
 LABEL_59:
           v21 = v30 != 0 ? 0xC0000001 : 0;
           goto LABEL_31;
         }
-        if ( *(_BYTE *)v4 == 4 )
+        if ( CurrentStackLocation->MajorFunction == 4 )
         {
           v13 = (__int64 *)(*(_QWORD *)(a1 + 24) + 896LL);
-          if ( *(_QWORD *)(a2 + 8) )
+          if ( a2->MdlAddress )
           {
             if ( *(_QWORD *)(a1 + 24) != -896LL )
             {
@@ -232,13 +232,13 @@ LABEL_59:
                 if ( v15 )
                 {
                   if ( *(int *)(*(_QWORD *)(a1 + 24) + 924LL) >= 3
-                    && (v16 = *(void (__fastcall **)(__int64, _QWORD, _QWORD))(v15 + 240)) != 0LL )
+                    && (v16 = *(void (__fastcall **)(__int64, _MDL *, _QWORD))(v15 + 240)) != 0LL )
                   {
-                    v16(v14, *(_QWORD *)(a2 + 8), 0LL);
+                    v16(v14, a2->MdlAddress, 0LL);
                   }
                   else
                   {
-                    KeFlushIoBuffers(*(PMDL *)(a2 + 8), 0, 1u);
+                    KeFlushIoBuffers(a2->MdlAddress, 0, 1u);
                   }
                 }
               }
@@ -320,10 +320,10 @@ LABEL_11:
     PerformanceCounter.QuadPart = KeQueryUnbiasedInterruptTime();
     goto LABEL_12;
   }
-  v32 = 0;
-  if ( *(_BYTE *)v4 == 3 || *(_BYTE *)v4 == 4 )
+  Length = 0;
+  if ( CurrentStackLocation->MajorFunction == 3 || CurrentStackLocation->MajorFunction == 4 )
   {
-    v32 = *(_DWORD *)(v4 + 8);
+    Length = CurrentStackLocation->Parameters.Read.Length;
   }
   v34 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(*(_QWORD *)(a1 + 32) + 24LL));
   v35 = *(_QWORD *)(a1 + 32);
@@ -334,25 +334,25 @@ LABEL_11:
     if ( v37 < 8 && *(int *)(v35 + 8) < 0x40000 )
     {
       *(_DWORD *)(v35 + 4) = v37 + 1;
-      *(_DWORD *)(*(_QWORD *)(a1 + 32) + 8LL) += v32;
+      *(_DWORD *)(*(_QWORD *)(a1 + 32) + 8LL) += Length;
       KeReleaseSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 32) + 24LL), v36);
       goto LABEL_2;
     }
   }
-  if ( IoGetIoAttributionHandle((PIRP)a2, &IoAttributionHandle) >= 0 )
+  if ( IoGetIoAttributionHandle(a2, &IoAttributionHandle) >= 0 )
   {
-    RaUnitAttributedIoQueued(v38, a2, IoAttributionHandle);
+    RaUnitAttributedIoQueued(v38, (__int64)a2, IoAttributionHandle);
   }
-  v39 = (__int64 *)(a2 + 168);
+  p_ListEntry = &a2->Tail.Overlay.ListEntry;
   v40 = *(_QWORD *)(a1 + 32) + 48LL;
-  v41 = *(__int64 ***)(*(_QWORD *)(a1 + 32) + 56LL);
-  if ( *v41 != (__int64 *)v40 )
+  v41 = *(_LIST_ENTRY **)(*(_QWORD *)(a1 + 32) + 56LL);
+  if ( v41->Flink != (_LIST_ENTRY *)v40 )
   {
     __fastfail(3u);
   }
-  v39[1] = (__int64)v41;
-  *v39 = v40;
-  *v41 = v39;
-  *(_QWORD *)(v40 + 8) = v39;
+  p_ListEntry->Blink = v41;
+  p_ListEntry->Flink = (_LIST_ENTRY *)v40;
+  v41->Flink = p_ListEntry;
+  *(_QWORD *)(v40 + 8) = p_ListEntry;
   KeReleaseSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 32) + 24LL), v36);
 }

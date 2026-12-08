@@ -30,7 +30,7 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::UpdatePrevi
   unsigned __int16 *v7; // rdi
   unsigned __int16 *v8; // rdx
   char *v9; // rcx
-  char v10; // r15
+  __int64 v10; // r15
   bool v11; // al
   __m128 v12; // xmm6
   __m128 v13; // xmm7
@@ -71,14 +71,14 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::UpdatePrevi
     v9 = (char *)this + 312;
     if ( IsEnabled )
     {
-      v10 = *((_BYTE *)this + 368);
+      v10 = *((unsigned __int8 *)this + 368);
       *((_BYTE *)this + 368) = 0;
       if ( v7 )
       {
         v8 = v7;
       }
       v11 = std::operator!=<unsigned short>((__int64)v9, (__int64)v8);
-      if ( v11 || v10 )
+      if ( v11 || (_BYTE)v10 )
       {
         v11 = 1;
       }

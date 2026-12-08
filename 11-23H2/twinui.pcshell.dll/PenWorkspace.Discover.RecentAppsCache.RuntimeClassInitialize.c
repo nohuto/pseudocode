@@ -30,7 +30,7 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::RuntimeClassInitiali
   Thread = (char *)CreateThread(
                      0LL,
                      0LL,
-                     PenWorkspace::Discover::RecentAppsCache::s_ProcessQueueThreadProc,
+                     (LPTHREAD_START_ROUTINE)PenWorkspace::Discover::RecentAppsCache::s_ProcessQueueThreadProc,
                      this,
                      0,
                      0LL);

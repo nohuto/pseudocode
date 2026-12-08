@@ -55,7 +55,7 @@ __int64 __fastcall AlpcpCancelMessage(__int64 a1, ULONG_PTR a2, int a3)
   __int64 v23; // rcx
   int v24; // r13d
   int v25; // eax
-  volatile signed __int64 *v26; // rbp
+  _EX_RUNDOWN_REF *v26; // rbp
   int v27; // eax
   signed __int32 v29[10]; // [rsp+0h] [rbp-78h] BYREF
   __int64 v30; // [rsp+28h] [rbp-50h]
@@ -243,7 +243,7 @@ LABEL_59:
         v30 = 0LL;
         v29[8] = 0;
         *(_QWORD *)(a2 + 32) = 0LL;
-        KeReleaseSemaphoreEx(v23 + 1240, 1, 1);
+        KeReleaseSemaphoreEx((_KSEMAPHORE *)(v23 + 1240), 1, 1);
       }
     }
     else if ( v9 )
@@ -295,7 +295,7 @@ LABEL_67:
         {
           if ( v25 == 4 )
           {
-            v26 = (volatile signed __int64 *)(v5 + 200);
+            v26 = (_EX_RUNDOWN_REF *)(v5 + 200);
             ExAcquirePushLockExclusiveEx((PULONG_PTR)(v5 + 200), 0);
             --*(_DWORD *)(v5 + 460);
             *(_DWORD *)(a2 + 40) &= 0xFFFFFFF8;
@@ -305,11 +305,11 @@ LABEL_67:
           }
           else
           {
-            v26 = (volatile signed __int64 *)(v5 + 136);
+            v26 = (_EX_RUNDOWN_REF *)(v5 + 136);
             ExAcquirePushLockExclusiveEx((PULONG_PTR)(v5 + 136), 0);
             AlpcpRemoveMessagePort(v5, a2);
           }
-          if ( (_InterlockedExchangeAdd64(v26, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v26, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v26);
           }

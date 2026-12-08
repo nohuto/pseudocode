@@ -22,11 +22,11 @@
 
 __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a1, char a2, __int64 a3)
 {
-  const struct _D3DKMT_DESTROYCONTEXT *v4; // rbx
+  unsigned int *p_hContext; // rbx
   __int64 v5; // rdx
   __int64 v6; // rcx
   struct DXGPROCESS *Current; // r14
-  D3DKMT_HANDLE hContext; // edi
+  unsigned int v8; // edi
   unsigned int v9; // esi
   __int64 v10; // r8
   int v11; // edx
@@ -45,7 +45,7 @@ __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a
   _BYTE v25[24]; // [rsp+78h] [rbp-50h] BYREF
   _BYTE v26[32]; // [rsp+90h] [rbp-38h] BYREF
 
-  v4 = a1;
+  p_hContext = &a1->hContext;
   v22 = -1;
   v23 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -86,22 +86,22 @@ __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a
   }
   if ( a2 )
   {
-    if ( (unsigned __int64)v4 >= MmUserProbeAddress )
+    if ( (unsigned __int64)p_hContext >= MmUserProbeAddress )
     {
-      v4 = (const struct _D3DKMT_DESTROYCONTEXT *)MmUserProbeAddress;
+      p_hContext = (unsigned int *)MmUserProbeAddress;
     }
-    hContext = v4->hContext;
+    v8 = *p_hContext;
   }
   else
   {
-    hContext = v4->hContext;
+    v8 = *p_hContext;
   }
   DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v25, Current);
-  v9 = (hContext >> 6) & 0xFFFFFF;
+  v9 = (v8 >> 6) & 0xFFFFFF;
   if ( v9 < *((_DWORD *)Current + 74) )
   {
     v10 = *((_QWORD *)Current + 35);
-    if ( ((hContext >> 25) & 0x60) == (*(_BYTE *)(v10 + 16LL * v9 + 8) & 0x60)
+    if ( ((v8 >> 25) & 0x60) == (*(_BYTE *)(v10 + 16LL * v9 + 8) & 0x60)
       && (*(_DWORD *)(v10 + 16LL * v9 + 8) & 0x2000) == 0 )
     {
       v11 = *(_DWORD *)(v10 + 16LL * v9 + 8) & 0x1F;
@@ -121,7 +121,7 @@ __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a
 LABEL_17:
   if ( !v12 )
   {
-    WdLogSingleEntry2(3LL, hContext, -1073741811LL);
+    WdLogSingleEntry2(3LL, v8, -1073741811LL);
     DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v25);
     DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
     if ( v24 )
@@ -141,11 +141,9 @@ LABEL_32:
   {
     v13 = *((_QWORD *)Current + 35);
     v14 = *(_DWORD *)(v13 + 16LL * v9 + 8);
-    if ( ((hContext >> 25) & 0x60) == (*(_BYTE *)(v13 + 16LL * v9 + 8) & 0x60)
-      && (v14 & 0x2000) == 0
-      && (v14 & 0x1F) != 0 )
+    if ( ((v8 >> 25) & 0x60) == (*(_BYTE *)(v13 + 16LL * v9 + 8) & 0x60) && (v14 & 0x2000) == 0 && (v14 & 0x1F) != 0 )
     {
-      *(_DWORD *)(v13 + 16LL * ((hContext >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+      *(_DWORD *)(v13 + 16LL * ((v8 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
     }
   }
   DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v25);

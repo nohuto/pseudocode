@@ -11,7 +11,7 @@
 __int64 __fastcall RaidGetStorageAdapterSelfEncryptionProperty(__int64 a1, _DWORD *a2, size_t *a3)
 {
   size_t v6; // r8
-  unsigned __int64 v7; // rax
+  size_t v7; // rax
   char v9; // r14
   int TcgProperties; // eax
   _OWORD v11[2]; // [rsp+20h] [rbp-48h] BYREF

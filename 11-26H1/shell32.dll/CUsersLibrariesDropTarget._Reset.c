@@ -9,6 +9,6 @@
 
 void __fastcall CUsersLibrariesDropTarget::_Reset(CUsersLibrariesDropTarget *this)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
 }

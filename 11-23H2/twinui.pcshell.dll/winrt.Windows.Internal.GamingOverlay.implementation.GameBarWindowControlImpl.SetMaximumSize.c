@@ -21,16 +21,16 @@ void __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   int v8; // eax
   int v9; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v11; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+48h] [rbp+20h] BYREF
+  RTL_SRWLOCK v11; // [rsp+30h] [rbp+8h] BYREF
+  PVOID Ptr; // [rsp+48h] [rbp+20h] BYREF
 
   v5 = *(_QWORD *)(a1 + 40);
   if ( v5 )
   {
-    LODWORD(v11) = (int)*a3;
-    HIDWORD(v11) = (int)a3[1];
-    v12 = v11;
-    v6 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v5 + 80LL))(v5, &v12);
+    LODWORD(v11.Ptr) = (int)*a3;
+    HIDWORD(v11.Ptr) = (int)a3[1];
+    Ptr = v11.Ptr;
+    v6 = (*(__int64 (__fastcall **)(__int64, PVOID *))(*(_QWORD *)v5 + 80LL))(v5, &Ptr);
     if ( v6 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -40,8 +40,8 @@ void __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
         (const char *)(unsigned int)v6,
         v9);
     }
-    v11 = 0LL;
-    v7 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(a1 + 40) + 32LL))(*(_QWORD *)(a1 + 40), &v11);
+    v11.Ptr = 0LL;
+    v7 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(**(_QWORD **)(a1 + 40) + 32LL))(*(_QWORD *)(a1 + 40), &v11);
     if ( v7 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -51,7 +51,7 @@ void __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
         (const char *)(unsigned int)v7,
         v9);
     }
-    v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 224LL))(v11);
+    v8 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 224LL))(v11.Ptr);
     if ( v8 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -63,7 +63,7 @@ void __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
     }
     *(_QWORD *)(a1 + 72) = *(_QWORD *)a3;
     *(_BYTE *)(a1 + 148) = 0;
-    if ( v11 )
+    if ( v11.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v11);
     }

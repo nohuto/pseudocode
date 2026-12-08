@@ -12,12 +12,12 @@
  *     RtlAcquireSRWLockExclusive
  */
 
-char __fastcall RtlpLockAtomTable(__int64 a1)
+char __fastcall RtlpLockAtomTable(_RTL_SRWLOCK *a1)
 {
-  if ( !a1 || *(_DWORD *)a1 != 1836020801 )
+  if ( !a1 || a1->0 != 1836020801 )
   {
     return 0;
   }
-  RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 8));
+  RtlAcquireSRWLockExclusive(a1 + 1);
   return 1;
 }

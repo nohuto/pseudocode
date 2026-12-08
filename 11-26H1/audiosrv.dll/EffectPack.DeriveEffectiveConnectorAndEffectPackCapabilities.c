@@ -119,7 +119,7 @@ __int64 __fastcall EffectPack::DeriveEffectiveConnectorAndEffectPackCapabilities
       if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)this + 2000, &v44) )
       {
         v31 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                          (unsigned __int64 *)this + 182,
+                                          (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                           0LL);
         v44 = GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
         v6 = SystemEffectDescriptor::AddEnhancementsDisabledProcessingMode(v31, &v44);
@@ -150,7 +150,7 @@ __int64 __fastcall EffectPack::DeriveEffectiveConnectorAndEffectPackCapabilities
               if ( v39 )
               {
                 v40 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                                  (unsigned __int64 *)this + 182,
+                                                  (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                                   0LL);
                 v43 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
                         (unsigned __int64 *)this + 214,

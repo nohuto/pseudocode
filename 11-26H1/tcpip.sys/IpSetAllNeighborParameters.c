@@ -53,7 +53,7 @@ __int64 __fastcall IpSetAllNeighborParameters(__int64 a1)
   v3 = *(_QWORD **)(a1 + 16);
   v4 = *(_OWORD **)(a1 + 32);
   v5 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
-  IppGetThreadCompartmentInfo(v5, (__int64)&v25);
+  IppGetThreadCompartmentInfo(v5, &v25);
   if ( v2 != 4 )
   {
 LABEL_8:

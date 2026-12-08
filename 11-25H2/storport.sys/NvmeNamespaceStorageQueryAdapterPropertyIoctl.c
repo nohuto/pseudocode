@@ -18,7 +18,7 @@ NTSTATUS __fastcall NvmeNamespaceStorageQueryAdapterPropertyIoctl(__int64 a1, __
   PIRP Irp; // rax
   int v8; // ebx
   _IRP *v9; // rsi
-  int v10; // ebp
+  NTSTATUS v10; // ebp
   _IRP *v11; // rdx
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v13; // r8d
@@ -91,7 +91,7 @@ NTSTATUS __fastcall NvmeNamespaceStorageQueryAdapterPropertyIoctl(__int64 a1, __
   }
   else
   {
-    v10 = -1073741801;
+    v10 = STATUS_NO_MEMORY;
     v40 = STATUS_NO_MEMORY;
   }
   v14 = StorEtwLoggingEnabled == 0;

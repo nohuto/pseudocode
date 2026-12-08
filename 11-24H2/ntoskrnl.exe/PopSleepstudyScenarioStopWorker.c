@@ -22,5 +22,5 @@ __int64 PopSleepstudyScenarioStopWorker()
   {
     PopDiagTraceSleepStudyStart(v0[57]);
   }
-  return PopReleaseRwLock(&PopSleepstudySessionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSleepstudySessionLock);
 }

@@ -37,7 +37,7 @@ __int64 __fastcall BadgeWindowController::StartCollapseTimer(BadgeWindowControll
   __int64 v15; // [rsp+30h] [rbp-29h] BYREF
   __int64 v16; // [rsp+38h] [rbp-21h] BYREF
   BadgeWindowController *v17; // [rsp+40h] [rbp-19h] BYREF
-  _QWORD v18[2]; // [rsp+48h] [rbp-11h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+48h] [rbp-11h] BYREF
   BadgeWindowController *v19; // [rsp+58h] [rbp-1h] BYREF
   __int128 v20; // [rsp+60h] [rbp+7h]
   __int64 v21; // [rsp+70h] [rbp+17h] BYREF
@@ -54,10 +54,10 @@ __int64 __fastcall BadgeWindowController::StartCollapseTimer(BadgeWindowControll
   Microsoft::WRL::ComPtr<FacadeWindow>::InternalAddRef((__int64 *)&v17, v3);
   v4 = *(_QWORD *)*wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
                      (__int64)this + 400,
-                     v18);
+                     &v18);
   v15 = v4;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v15);
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v18);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v18);
   TickCount = GetTickCount();
   v19 = this;
   Microsoft::WRL::ComPtr<FacadeWindow>::InternalAddRef((__int64 *)&v19, v6);

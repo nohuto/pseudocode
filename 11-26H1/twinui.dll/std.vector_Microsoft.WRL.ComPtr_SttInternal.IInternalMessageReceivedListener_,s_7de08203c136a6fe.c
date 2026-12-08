@@ -18,8 +18,8 @@ __int64 *__fastcall std::vector<Microsoft::WRL::ComPtr<SttInternal::IInternalMes
         __int64 *a2,
         __int64 *a3)
 {
-  __int64 v5; // rsi
-  __int64 v6; // rax
+  signed __int64 v5; // rsi
+  signed __int64 v6; // rax
   __int64 v8; // r15
   __int64 v9; // r14
   __int64 size_of; // rax

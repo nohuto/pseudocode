@@ -21,10 +21,10 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Add
   _QWORD *v6; // rax
   winrt::Windows::Internal::Shell::implementation::TabProxyWindow *v8; // [rsp+30h] [rbp-48h] BYREF
   _BYTE v9[16]; // [rsp+38h] [rbp-40h] BYREF
-  __int128 v10; // [rsp+48h] [rbp-30h] BYREF
+  struct tagRECT v10; // [rsp+48h] [rbp-30h] BYREF
 
   v4 = *((_QWORD *)this + 1);
-  v5 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((__int64 *)this + 2);
+  v5 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((RTL_SRWLOCK *)this + 2);
   winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory::CreateTabProxyWindow(
     v4,
     &v8,

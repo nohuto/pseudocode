@@ -19,7 +19,7 @@
 void __fastcall NtfsDeleteFromAttributeList(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v6; // r9
-  __int64 v7; // r13
+  _BYTE *v7; // r13
   int v8; // r12d
   __int64 v9; // r14
   __int64 v10; // r9
@@ -27,20 +27,20 @@ void __fastcall NtfsDeleteFromAttributeList(__int64 a1, __int64 a2, __int64 a3)
   unsigned int v12; // ecx
   unsigned int v13; // edx
   __int64 v14; // rax
-  int v15; // r14d
+  __int64 v15; // r14
   __int64 v16; // rcx
   SIZE_T Length; // [rsp+20h] [rbp-108h]
   char v18[8]; // [rsp+28h] [rbp-100h]
   __int64 v19; // [rsp+30h] [rbp-F8h]
   char v20[8]; // [rsp+38h] [rbp-F0h]
   __int64 v21; // [rsp+50h] [rbp-D8h]
-  _QWORD v22[12]; // [rsp+60h] [rbp-C8h] BYREF
+  PVOID v22[12]; // [rsp+60h] [rbp-C8h] BYREF
   __int128 v23; // [rsp+C0h] [rbp-68h]
   int v24[4]; // [rsp+D0h] [rbp-58h] BYREF
 
   v21 = *(_QWORD *)(a3 + 8);
   memset(v22, 0, 0x58uLL);
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, a2, 0LL, 0LL, 0, 0LL, 0, (__int64)v22) )
+  if ( !NtfsLookupInFileRecord(a1, (CLFS_LSN *)a2, (_DWORD *)(a2 + 8), 32LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v22) )
   {
     NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x4900033E06LL, v6, (_DWORD *)(a2 + 8), a2, 0);
     NtfsAttachRepairInfoPriv(a1, 256, 0LL, 0x4900033E06LL);
@@ -51,7 +51,7 @@ void __fastcall NtfsDeleteFromAttributeList(__int64 a1, __int64 a2, __int64 a3)
     NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 212486LL);
   }
   v7 = v22[0];
-  v8 = *(_DWORD *)(v22[0] + 4LL);
+  v8 = *((_DWORD *)v22[0] + 1);
   if ( (*(_DWORD *)(a1 + 16) & 0x2000000) == 0 )
   {
     v9 = *(_QWORD *)(a3 + 56);
@@ -86,7 +86,7 @@ void __fastcall NtfsDeleteFromAttributeList(__int64 a1, __int64 a2, __int64 a3)
       if ( *(_WORD *)(v9 + 26) == LastCompactedSizeSignature )
       {
         v12 = *(_DWORD *)(v9 + 28);
-        if ( v12 <= *(_DWORD *)((*(_BYTE *)(v7 + 8) != 0 ? 0x28 : 0) + v7 + 16) )
+        if ( v12 <= *(_DWORD *)&v7[(v7[8] != 0 ? 0x28 : 0) + 16] )
         {
           v13 = *(unsigned __int16 *)(*(_QWORD *)(a3 + 32) + 4LL);
           if ( v12 > v13 )
@@ -115,18 +115,28 @@ void __fastcall NtfsDeleteFromAttributeList(__int64 a1, __int64 a2, __int64 a3)
             *(_QWORD *)v20);
         }
         LODWORD(Length) = 6;
-        NtfsChangeAttributeValue(a1, a2, 26, (int)&v24[2] + 2, Length, 0, 1, 0, 1, v22);
+        NtfsChangeAttributeValue((_DWORD *)a1, (LARGE_INTEGER *)a2, 0x1Au, (char *)&v24[2] + 2, Length, 0, 1, 0, 1, v22);
       }
     }
   }
   v14 = *(_QWORD *)(a3 + 32);
   v15 = *(unsigned __int16 *)(v14 + 4);
   LODWORD(Length) = *(_DWORD *)(a3 + 64) - (v14 + v15);
-  NtfsChangeAttributeValue(a1, a2, v14 - *(_DWORD *)(a3 + 56), v14 + v15, Length, 1, 1, 0, 1, v22);
+  NtfsChangeAttributeValue(
+    (_DWORD *)a1,
+    (LARGE_INTEGER *)a2,
+    v14 - *(_DWORD *)(a3 + 56),
+    (void *)(v14 + v15),
+    Length,
+    1,
+    1,
+    0,
+    1,
+    v22);
   if ( !*(_QWORD *)(v21 + 32) )
   {
-    *(_QWORD *)a3 += *(_DWORD *)(v22[0] + 4LL) - v8;
+    *(_QWORD *)a3 += *((_DWORD *)v22[0] + 1) - v8;
   }
-  *(_QWORD *)(a3 + 64) += -v15;
+  *(_QWORD *)(a3 + 64) += -(int)v15;
   NtfsCleanupAttributeContext(v16, v22);
 }

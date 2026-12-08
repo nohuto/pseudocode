@@ -51,7 +51,7 @@ void __fastcall MiProbeAndLockPages(__int64 a1, char a2, int a3)
   memset_0(&v21, 0, 0xB0uLL);
   v6 = MiProbeAndLockPrepare(
          (__int64)&v21,
-         a1,
+         (PMDL)a1,
          *(_QWORD *)(a1 + 32) + *(unsigned int *)(a1 + 44),
          *(unsigned int *)(a1 + 40),
          a2,

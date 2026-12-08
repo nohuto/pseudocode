@@ -38,7 +38,7 @@ void __fastcall KiAdaptThreadIdealProcessorForProcessIdealSetChange(
   __int64 v25; // rdx
   bool v26; // zf
   unsigned __int64 v27; // r10
-  __int128 v28; // [rsp+30h] [rbp-58h] BYREF
+  _GROUP_AFFINITY v28; // [rsp+30h] [rbp-58h] BYREF
 
   v7 = a5;
   v9 = a6;
@@ -55,7 +55,7 @@ void __fastcall KiAdaptThreadIdealProcessorForProcessIdealSetChange(
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&a5);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&a5);
     }
     while ( a2->ThreadLock );
   }
@@ -76,11 +76,11 @@ void __fastcall KiAdaptThreadIdealProcessorForProcessIdealSetChange(
     UserAffinityPrimaryGroup = a2->AffinityPrimaryGroup;
     UserAffinity = a2->Affinity;
   }
-  WORD4(v28) = UserAffinityPrimaryGroup;
+  v28.Group = UserAffinityPrimaryGroup;
   v18 = (unsigned __int16)UserAffinityPrimaryGroup >= UserAffinity->Count
       ? 0LL
       : UserAffinity->Bitmap[UserAffinityPrimaryGroup];
-  *(_QWORD *)&v28 = v18;
+  v28.Mask = v18;
   v19 = (unsigned __int16)UserAffinityPrimaryGroup >= a3->Count
       ? 0LL
       : a3->Bitmap[(unsigned __int16)UserAffinityPrimaryGroup];
@@ -114,7 +114,7 @@ LABEL_21:
     if ( v21 != 2 || (v13 = 1, *a7 % (unsigned int)__popcnt(v20) >= (unsigned int)__popcnt(v19)) )
     {
       v24 = (unsigned __int16)KeSelectIdealProcessor(
-                                (__int64)&v28,
+                                &v28,
                                 &a1->IdealProcessorAssignmentBlock->ThreadSeed[(unsigned __int16)UserAffinityPrimaryGroup],
                                 (__int64)&a5,
                                 1u);

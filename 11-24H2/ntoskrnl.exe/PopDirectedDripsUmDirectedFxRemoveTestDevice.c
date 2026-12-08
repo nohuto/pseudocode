@@ -41,7 +41,7 @@ __int64 __fastcall PopDirectedDripsUmDirectedFxRemoveTestDevice(unsigned int a1,
     {
       v5 = -1073741275;
     }
-    PopReleaseRwLock(&PopDirectedDripsUmLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopDirectedDripsUmLock);
   }
   return v5;
 }

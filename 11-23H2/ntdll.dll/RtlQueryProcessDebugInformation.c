@@ -88,7 +88,7 @@ NTSTATUS RtlQueryProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PR
   Buffer->OffsetFree = 208LL;
   if ( Flags == -2147481600 )
   {
-    return RtlpQueryCriticalSectionOwner(UniqueProcessId, (__int64)Buffer);
+    return RtlpQueryCriticalSectionOwner(UniqueProcessId, Buffer);
   }
   v10 = 0;
   if ( !v8 )
@@ -123,20 +123,19 @@ NTSTATUS RtlQueryProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PR
   }
   if ( NtCurrentTeb()->ClientId.UniqueProcess == UniqueProcessId || (Flags & 0x40000000) != 0 || Handle )
   {
-    if ( (Flags & 0x41) == 0
-      || (LODWORD(v3) = RtlQueryProcessModuleInformation(v4, Flags, (__int64)Buffer), !(_DWORD)v3) )
+    if ( (Flags & 0x41) == 0 || (LODWORD(v3) = RtlQueryProcessModuleInformation(v4, Flags, Buffer), !(_DWORD)v3) )
     {
       if ( (Flags & 2) == 0 || (LODWORD(v3) = RtlQueryProcessBackTraceInformation(Buffer), !(_DWORD)v3) )
       {
         if ( (Flags & 0x20) == 0 || (LODWORD(v3) = RtlQueryProcessLockInformation(Buffer), !(_DWORD)v3) )
         {
-          if ( (Flags & 0x21C) == 0 || (LODWORD(v3) = RtlQueryProcessHeapInformation((__int64)Buffer), !(_DWORD)v3) )
+          if ( (Flags & 0x21C) == 0 || (LODWORD(v3) = RtlQueryProcessHeapInformation(Buffer), !(_DWORD)v3) )
           {
             if ( (Flags & 0x80u) == 0 || (LODWORD(v3) = AVrfpQueryProcessVerifierOptions(Buffer), !(_DWORD)v3) )
             {
               if ( (Flags & 0xC00) != 0 )
               {
-                LODWORD(v3) = RtlpQueryCriticalSectionOwnerInformation((__int64)Buffer, Flags);
+                LODWORD(v3) = RtlpQueryCriticalSectionOwnerInformation(Buffer, Flags);
               }
             }
           }
@@ -188,7 +187,7 @@ NTSTATUS RtlQueryProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PR
   }
   v15 = v23;
   ProcessHandle = 0LL;
-  result = RtlpChangeQueryDebugBufferTarget((__int64)Buffer, UniqueProcessId, v23, &ProcessHandle);
+  result = RtlpChangeQueryDebugBufferTarget(Buffer, UniqueProcessId, v23, &ProcessHandle);
   if ( result >= 0 )
   {
     v16 = ProcessHandle;
@@ -270,11 +269,7 @@ NTSTATUS RtlQueryProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PR
       }
       if ( (int)v3 >= 0 )
       {
-        v20 = RtlpValidateRemoteDebugInformation(
-                (unsigned __int64 *)Buffer,
-                Flags,
-                (unsigned __int64)&Buffer[1],
-                Buffer->OffsetFree - 208);
+        v20 = RtlpValidateRemoteDebugInformation(Buffer, Flags, (unsigned __int64)&Buffer[1], Buffer->OffsetFree - 208);
 LABEL_71:
         LODWORD(v3) = v20;
       }

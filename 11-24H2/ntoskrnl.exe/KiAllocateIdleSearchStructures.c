@@ -9,7 +9,7 @@
  *     memset_0
  */
 
-__int64 __fastcall KiAllocateIdleSearchStructures(__int64 a1)
+__int64 __fastcall KiAllocateIdleSearchStructures(struct _KPRCB *a1)
 {
   unsigned int v1; // ebx
   unsigned int v3; // esi
@@ -23,8 +23,8 @@ __int64 __fastcall KiAllocateIdleSearchStructures(__int64 a1)
   __int64 v11; // r15
   unsigned int v12; // esi
   __int64 v13; // r12
-  _WORD *v14; // rax
-  _WORD *v15; // r14
+  _KI_COOPERATIVE_IDLE_SEARCH_GENERATION *v14; // rax
+  _KI_COOPERATIVE_IDLE_SEARCH_GENERATION *v15; // r14
   POOL_EXTENDED_PARAMETER ExtendedParameters; // [rsp+30h] [rbp-10h] BYREF
   __int16 v18; // [rsp+80h] [rbp+40h]
   __int16 v19; // [rsp+82h] [rbp+42h]
@@ -35,7 +35,7 @@ __int64 __fastcall KiAllocateIdleSearchStructures(__int64 a1)
   v19 = KiSubNodeCount - 1;
   v1 = 0;
   v3 = 0;
-  v4 = *(unsigned __int16 *)(*(_QWORD *)(a1 + 192) + 138LL);
+  v4 = a1->SchedulerSubNode->Affinity.Reserved[0];
   v20 = v4 | 0x80000000;
   while ( v3 < 2 )
   {
@@ -63,7 +63,7 @@ __int64 __fastcall KiAllocateIdleSearchStructures(__int64 a1)
     *((_QWORD *)v8 + 2) = v9 | 0x80;
     ++v3;
     *((_WORD *)v8 + 530) = 64;
-    *(_QWORD *)(a1 + 8 * v5 + 37896) = v8;
+    a1->LocalSearchContexts[v5] = (_KI_COOPERATIVE_IDLE_SEARCH_CONTEXT *)v8;
   }
   for ( i = 0; i < 2; ++i )
   {
@@ -78,15 +78,20 @@ __int64 __fastcall KiAllocateIdleSearchStructures(__int64 a1)
     *(_QWORD *)&ExtendedParameters.0 |= 0x100uLL;
     v13 = 32LL * v12;
     ExtendedParameters.PreferredNode = v20;
-    v14 = ExAllocatePool3(POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED, v13 + 16, 'GSiK', &ExtendedParameters, 1u);
+    v14 = (_KI_COOPERATIVE_IDLE_SEARCH_GENERATION *)ExAllocatePool3(
+                                                      POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED,
+                                                      v13 + 16,
+                                                      'GSiK',
+                                                      &ExtendedParameters,
+                                                      1u);
     v15 = v14;
     if ( !v14 )
     {
       return (unsigned int)-1073741670;
     }
     memset_0(v14, 0, v13 + 16);
-    v15[4] = v12;
-    *(_QWORD *)(a1 + 8 * v11 + 37928) = v15;
+    v15->AllocatedTargetEntries = v12;
+    a1->SearchGenerations[v11] = v15;
   }
   return v1;
 }

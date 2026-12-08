@@ -21,14 +21,17 @@ __int64 __fastcall NtUserPostThreadMessage(unsigned int a1, unsigned int a2, uns
   __int64 v12; // rcx
   __int64 *v13; // rbp
   struct tagTHREADINFO *v14; // r14
-  char v15; // r12
+  __int64 v15; // rdx
   __int64 v16; // rcx
+  __int64 v17; // r8
+  char v18; // r12
+  __int64 v19; // rcx
   __int64 UserSessionState; // rax
-  __int64 v19; // [rsp+20h] [rbp-78h]
-  __int64 v20; // [rsp+28h] [rbp-70h]
-  __int64 v21; // [rsp+30h] [rbp-68h]
-  __int64 v22; // [rsp+38h] [rbp-60h]
-  char v23; // [rsp+A8h] [rbp+10h]
+  __int64 v22; // [rsp+20h] [rbp-78h]
+  __int64 v23; // [rsp+28h] [rbp-70h]
+  __int64 v24; // [rsp+30h] [rbp-68h]
+  __int64 v25; // [rsp+38h] [rbp-60h]
+  char v26; // [rsp+A8h] [rbp+10h]
 
   v7 = a3;
   EnterCrit(0LL, 0LL);
@@ -51,7 +54,7 @@ LABEL_4:
     && (_InterlockedCompareExchange((volatile signed __int32 *)v14 + 134, 0, 0) & 8) == 0
     && !GetDesktopView(*((_QWORD *)v14 + 58), v13[62]) )
   {
-    if ( !(unsigned __int8)HasTcbPrivilege() )
+    if ( !(unsigned __int8)HasTcbPrivilege(v16, v15, v17) )
     {
       goto LABEL_4;
     }
@@ -62,25 +65,25 @@ LABEL_4:
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x8000) == 0
-        || (v15 = 1, WPP_GLOBAL_Control->Level < 3u) )
+        || (v18 = 1, WPP_GLOBAL_Control->Level < 3u) )
       {
-        v15 = 0;
+        v18 = 0;
       }
-      v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v15 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v18 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
         tagTHREADINFO::GetTID((__int64)v13);
         tagTHREADINFO::GetTID((__int64)v14);
-        UserSessionState = W32GetUserSessionState(v16);
+        UserSessionState = W32GetUserSessionState(v19);
         WPP_RECORDER_AND_TRACE_SF_LDD(
           WPP_GLOBAL_Control->Logger,
-          v15,
-          v23,
+          v18,
+          v26,
           *(void **)(UserSessionState + 56744),
-          v19,
-          v20,
-          v21,
-          v22);
+          v22,
+          v23,
+          v24,
+          v25);
         v7 = a3;
       }
       EtwTraceUIPIMsgError(*((_QWORD *)v14 + 58), v13[58], a2, v7, a4);

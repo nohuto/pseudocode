@@ -17,7 +17,7 @@
  *     KiUpdateThreadPriority
  */
 
-_UNKNOWN **__fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
+_UNKNOWN **__fastcall KiCompleteKernelInit(struct _KPRCB *a1, __int64 a2, int a3)
 {
   char v3; // bl
   unsigned __int8 CurrentIrql; // cl
@@ -32,9 +32,9 @@ _UNKNOWN **__fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
   v14 = 0LL;
   if ( !a3 )
   {
-    *(_DWORD *)(a1 + 13224) = KiMaximumDpcQueueDepth;
-    *(_DWORD *)(a1 + 13232) = KiMinimumDpcRate;
-    *(_DWORD *)(a1 + 33108) = KiAdjustDpcThreshold;
+    a1->MaximumDpcQueueDepth = KiMaximumDpcQueueDepth;
+    a1->MinimumDpcRate = KiMinimumDpcRate;
+    a1->AdjustDpcThreshold = KiAdjustDpcThreshold;
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -69,24 +69,22 @@ _UNKNOWN **__fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
       KeBugCheckEx(0x31u, HeteroConfigBuffer, 0xDuLL, 0LL, 0LL);
     }
   }
-  v8 = KiInitializeThreadCycleTable(a1);
+  v8 = KiInitializeThreadCycleTable((__int64)a1);
   if ( v8 < 0 )
   {
     KeBugCheckEx(0x31u, v8, 0xCuLL, 0LL, 0LL);
   }
-  _interlockedbittestandset64((volatile signed __int32 *)(*(_QWORD *)(a1 + 192) + 80LL), *(unsigned __int8 *)(a1 + 209));
-  _interlockedbittestandset64(
-    (volatile signed __int32 *)(*(_QWORD *)(a1 + 192) + 104LL),
-    *(unsigned __int8 *)(a1 + 209));
-  KiAcquirePrcbLocksForIsolationUnit(a1, 0, &v14);
-  *(_BYTE *)(a1 + 35) = 1;
-  if ( !*(_QWORD *)(a1 + 16) )
+  _interlockedbittestandset64((volatile signed __int32 *)&a1->SchedulerSubNode->NonParkedSet, a1->GroupIndex);
+  _interlockedbittestandset64((volatile signed __int32 *)&a1->SchedulerSubNode->NonIsrTargetedSet, a1->GroupIndex);
+  KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, &v14);
+  a1->IdleState = 1;
+  if ( !a1->NextThread )
   {
     v3 = 1;
     KiSetProcessorIdle(a1, 1, 1);
   }
-  KiUpdateThreadPriority(a1, v9, a2, 0, v3);
+  KiUpdateThreadPriority((__int64)a1, v9, a2, 0, v3);
   KiReleasePrcbLocksForIsolationUnit(&v14);
-  KiAddCpuToSystemCpuPartition(a1);
-  return KiCreateCpuSetForProcessor(a1);
+  KiAddCpuToSystemCpuPartition((__int64)a1);
+  return KiCreateCpuSetForProcessor((__int64)a1);
 }

@@ -7,7 +7,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall UmfdQueryAdvanceWidths(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5, int a6)
+__int64 __fastcall UmfdQueryAdvanceWidths(__int64 a1, struct _FONTOBJ *a2, int a3, __int64 a4, __int64 a5, int a6)
 {
   int v6; // ebx
   void **v12; // [rsp+38h] [rbp-59h] BYREF
@@ -16,7 +16,7 @@ __int64 __fastcall UmfdQueryAdvanceWidths(__int64 a1, __int64 a2, int a3, __int6
   __int64 v15; // [rsp+50h] [rbp-41h]
   char v16; // [rsp+58h] [rbp-39h]
   __int64 v17; // [rsp+60h] [rbp-31h]
-  __int64 v18; // [rsp+68h] [rbp-29h]
+  struct _FONTOBJ *v18; // [rsp+68h] [rbp-29h]
   int v19; // [rsp+70h] [rbp-21h]
   __int64 v20; // [rsp+78h] [rbp-19h]
   __int64 v21; // [rsp+80h] [rbp-11h]
@@ -52,6 +52,6 @@ __int64 __fastcall UmfdQueryAdvanceWidths(__int64 a1, __int64 a2, int a3, __int6
   v18 = a2;
   v19 = a3;
   v20 = a4;
-  UmfdClientSendAndWaitForCompletion(*(_DWORD *)(*(_QWORD *)(a2 + 24) + 20LL), (__int64)&v12);
+  UmfdClientSendAndWaitForCompletion(*(_DWORD *)(a2->iFile + 20), (__int64)&v12);
   return (unsigned int)v23;
 }

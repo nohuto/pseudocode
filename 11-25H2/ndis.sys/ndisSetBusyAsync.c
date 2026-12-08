@@ -17,10 +17,10 @@ bool __fastcall ndisSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64 a4
 {
   if ( (*(_DWORD *)(a1 + 120) & 0x80u) == 0 )
   {
-    return ndisWdmSetBusyAsync(a1, a2, a3, a4, a5);
+    return ndisWdmSetBusyAsync((struct _NDIS_MINIPORT_BLOCK *)a1, a2, a3, a4, a5);
   }
   else
   {
-    return ndisWdfSetBusyAsync(a1, a2, a3, a4, a5);
+    return ndisWdfSetBusyAsync((struct _NDIS_MINIPORT_BLOCK *)a1, a2, a3, (struct _NET_BUFFER_LIST *)a4, a5);
   }
 }

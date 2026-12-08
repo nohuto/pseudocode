@@ -22,11 +22,11 @@ __int64 __fastcall IconNameTable::ReadIcons(char **this, struct IStream *a2)
   int v4; // ebx
   __int64 v5; // rdx
   char **v7; // rax
-  _QWORD *v8; // r14
+  char **v8; // r14
   __int64 v9; // rcx
   char *v10; // rdx
   void **unique; // rax
-  _QWORD *v12; // r15
+  char **v12; // r15
   void *v13; // rcx
   unsigned __int64 v14; // rax
   unsigned __int64 i; // rdi
@@ -43,7 +43,7 @@ __int64 __fastcall IconNameTable::ReadIcons(char **this, struct IStream *a2)
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
 
   v25 = 0LL;
-  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v25, (__int64 *)a2);
+  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v25, a2);
   if ( v4 < 0 )
   {
     v5 = 153LL;
@@ -97,7 +97,7 @@ LABEL_32:
     {
       return 0LL;
     }
-    v22 = (LPVOID *)(*v8 + 8 * i);
+    v22 = (LPVOID *)&(*v8)[8 * i];
     v23 = 0LL;
     v24 = 1;
     v4 = StreamHelper_ReadString(a2, &v23);
@@ -114,7 +114,7 @@ LABEL_32:
     {
       break;
     }
-    v17 = *(_WORD **)(*v8 + 8 * i);
+    v17 = *(_WORD **)&(*v8)[8 * i];
     v18 = 0;
     v19 = -1LL;
     do
@@ -143,7 +143,7 @@ LABEL_32:
 LABEL_25:
       ++v17;
     }
-    *(_DWORD *)(*v12 + 4 * i) = v18;
+    *(_DWORD *)&(*v12)[4 * i] = v18;
     v14 = v25;
   }
   v5 = 162LL;

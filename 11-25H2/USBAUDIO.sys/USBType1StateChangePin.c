@@ -88,15 +88,15 @@ __int64 __fastcall USBType1StateChangePin(PKSPIN Pin, int a2, int a3)
     *(_BYTE *)(v9 + 116) = 0;
     KeReleaseSpinLock(Context + 14, v14);
     v23.QuadPart = -50000000LL;
-    v7 = PinWaitForStarvationTimeout((__int64)Pin, &v23);
+    v7 = PinWaitForStarvationTimeout(Pin, &v23);
     if ( v7 == 258 )
     {
-      USBHwDataPipeReset((__int64)Pin);
-      PinWaitForStarvationTimeout((__int64)Pin, 0LL);
+      USBHwDataPipeReset(Pin);
+      PinWaitForStarvationTimeout(Pin, 0LL);
     }
     if ( *(_BYTE *)(v9 + 112) )
     {
-      USBType1AsyncEndpointAbortFeedback((__int64)Pin);
+      USBType1AsyncEndpointAbortFeedback(Pin);
     }
     KsPinReleaseProcessingMutex(Pin);
     *(_BYTE *)(v9 + 115) = USBType1NeedLockDelay((__int64)Context);
@@ -110,11 +110,11 @@ __int64 __fastcall USBType1StateChangePin(PKSPIN Pin, int a2, int a3)
     }
     if ( !*((_BYTE *)Context + 46) )
     {
-      v7 = USBHwSelectStreamingAudioInterface((__int64)Pin, *(unsigned __int8 **)(v8 + 144));
+      v7 = USBHwSelectStreamingAudioInterface(Pin, *(unsigned __int8 **)(v8 + 144));
     }
     goto LABEL_58;
   }
-  v7 = USBHwSelectStreamingAudioInterface((__int64)Pin, *(unsigned __int8 **)(v8 + 136));
+  v7 = USBHwSelectStreamingAudioInterface(Pin, *(unsigned __int8 **)(v8 + 136));
   if ( (v7 & 0x80000000) == 0 )
   {
     if ( *(_BYTE *)(v9 + 112) )
@@ -147,7 +147,7 @@ __int64 __fastcall USBType1StateChangePin(PKSPIN Pin, int a2, int a3)
             (GUID *)&WPP_77b18e6bd3093988f4322be2ad038fa2_Traceguids);
         }
 LABEL_54:
-        USBHwSelectStreamingAudioInterface((__int64)Pin, *(unsigned __int8 **)(v8 + 144));
+        USBHwSelectStreamingAudioInterface(Pin, *(unsigned __int8 **)(v8 + 144));
 LABEL_58:
         if ( (v7 & 0x80000000) == 0 )
         {
@@ -157,7 +157,7 @@ LABEL_58:
       }
       *((_DWORD *)Context + 26) = *(_DWORD *)(v9 + 880);
     }
-    v7 = USBType1SetSampleRate((__int64)Pin, *((_DWORD *)Context + 26));
+    v7 = USBType1SetSampleRate(Pin, *((_DWORD *)Context + 26));
     if ( (v7 & 0x80000000) == 0 )
     {
       return v7;

@@ -40,7 +40,7 @@ __int64 __fastcall ExFreeHeapPool(ULONG_PTR BugCheckParameter2)
   unsigned int v12; // r12d
   __int64 v13; // r15
   ULONG_PTR v14; // rsi
-  unsigned __int64 v15; // r13
+  ULONG_PTR v15; // r13
   char v16; // cl
   ULONG_PTR v17; // rax
   unsigned __int8 v18; // al

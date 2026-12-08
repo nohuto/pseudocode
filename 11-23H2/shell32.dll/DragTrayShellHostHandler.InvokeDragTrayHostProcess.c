@@ -67,7 +67,7 @@ void __fastcall DragTrayShellHostHandler::InvokeDragTrayHostProcess(
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
       (__int64 *)a2,
       v18,
-      v13);
+      (struct IInspectableVtbl *)v13);
     if ( *(_QWORD *)v13 )
     {
       winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)v13);

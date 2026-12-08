@@ -40,7 +40,7 @@ __int64 __fastcall NtfsWalkAndUpdateSecurityStream(_LIST_ENTRY *a1, __int64 a2, 
   unsigned int v24; // ebx
   __int64 v25; // [rsp+0h] [rbp-B8h] BYREF
   char v26; // [rsp+30h] [rbp-88h]
-  signed int updated; // [rsp+34h] [rbp-84h]
+  int updated; // [rsp+34h] [rbp-84h]
   void *Source1; // [rsp+38h] [rbp-80h] BYREF
   PVOID Bcb; // [rsp+40h] [rbp-78h] BYREF
   PVOID v30; // [rsp+48h] [rbp-70h] BYREF

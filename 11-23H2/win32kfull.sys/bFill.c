@@ -41,8 +41,8 @@ __int64 __fastcall bFill(
   __int128 *v31; // rdi
   int v32; // r11d
   int v33; // ecx
-  int v34; // ecx
-  int v35; // r11d
+  LONG left; // ecx
+  LONG right; // r11d
   int *v36; // rax
   unsigned int v37; // eax
   unsigned int v38; // [rsp+20h] [rbp-658h]
@@ -50,7 +50,7 @@ __int64 __fastcall bFill(
   char *v40; // [rsp+30h] [rbp-648h]
   int *v42; // [rsp+60h] [rbp-618h]
   int v43; // [rsp+70h] [rbp-608h]
-  __int128 v44; // [rsp+88h] [rbp-5F0h]
+  struct _RECTL v44; // [rsp+88h] [rbp-5F0h]
   __int128 v45; // [rsp+98h] [rbp-5E0h] BYREF
   __int128 v46; // [rsp+A8h] [rbp-5D0h]
   __int128 v47; // [rsp+B8h] [rbp-5C0h]
@@ -95,7 +95,7 @@ __int64 __fastcall bFill(
             || a2->right <= *(_DWORD *)(v13 + 16LL * i + 8)
             || a2->bottom <= *(_DWORD *)(v13 + 16LL * i + 12) )
           {
-            ERECTL::operator*=((int *)&v52, &a2->left);
+            ERECTL::operator*=((int *)&v52, (XLATEOBJ *)a2);
             if ( v10 )
             {
               ((void (__fastcall *)(__int64, _QWORD, void *))a4)(v13 + 16LL * (i - v10), v10, a5);
@@ -150,7 +150,7 @@ __int64 __fastcall bFill(
             HIDWORD(v49) = *(_DWORD *)(v19 + 16LL * j + 4);
             v50 = *(_DWORD *)(v19 + 16LL * j + 8);
             v51 = *(_DWORD *)(v19 + 16LL * j + 12);
-            ERECTL::operator*=((int *)&v49, &a2->left);
+            ERECTL::operator*=((int *)&v49, (XLATEOBJ *)a2);
             if ( v16 )
             {
               ((void (__fastcall *)(__int64, _QWORD, void *))a4)(v19 + 16LL * (j - v16), v16, a5);
@@ -208,7 +208,7 @@ __int64 __fastcall bFill(
   v55 = 0LL;
   if ( a2 )
   {
-    v44 = (__int128)*a2;
+    v44 = *a2;
     DWORD1(v55) = 16 * a2->top;
     HIDWORD(v55) = 16 * a2->bottom;
   }
@@ -274,25 +274,25 @@ __int64 __fastcall bFill(
         {
           if ( a2 )
           {
-            v34 = v44;
-            if ( v32 >= (int)v44 )
+            left = v44.left;
+            if ( v32 >= v44.left )
             {
-              v34 = v32;
+              left = v32;
             }
-            *v27 = v34;
-            v35 = DWORD2(v44);
-            if ( *((_DWORD *)v31 + 3) <= SDWORD2(v44) )
+            *v27 = left;
+            right = v44.right;
+            if ( *((_DWORD *)v31 + 3) <= v44.right )
             {
-              v35 = *((_DWORD *)v31 + 3);
+              right = *((_DWORD *)v31 + 3);
             }
             v36 = v27 + 4;
-            if ( v34 >= v35 )
+            if ( left >= right )
             {
               v36 = v27;
             }
             v42 = v36;
             v37 = v25 + 1;
-            if ( v34 >= v35 )
+            if ( left >= right )
             {
               v37 = v25;
             }
@@ -303,9 +303,9 @@ __int64 __fastcall bFill(
             *v27 = v32;
             ++v25;
             v42 = v27 + 4;
-            v35 = *((_DWORD *)v31 + 3);
+            right = *((_DWORD *)v31 + 3);
           }
-          v27[2] = v35;
+          v27[2] = right;
           v27[1] = v38;
           v27[3] = v28;
           v27 = v42;

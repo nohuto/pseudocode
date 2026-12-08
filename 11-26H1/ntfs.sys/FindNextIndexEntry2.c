@@ -47,7 +47,7 @@ __int64 __fastcall FindNextIndexEntry2(_QWORD *a1, __int64 a2, __int64 a3, __int
   __int64 v6; // rax
   __int64 v9; // rsi
   __int64 v11; // r10
-  __int64 v12; // rdx
+  _BOOL8 v12; // rdx
   bool v13; // bp
   bool v14; // bp
   char *v15; // rbx
@@ -77,7 +77,7 @@ __int64 __fastcall FindNextIndexEntry2(_QWORD *a1, __int64 a2, __int64 a3, __int
   char v39; // [rsp+D0h] [rbp+8h] BYREF
   int v40; // [rsp+D8h] [rbp+10h]
   __int64 v41; // [rsp+E0h] [rbp+18h]
-  int v42; // [rsp+E8h] [rbp+20h]
+  BOOL v42; // [rsp+E8h] [rbp+20h]
 
   v41 = a3;
   v6 = a1[13];
@@ -248,7 +248,7 @@ LABEL_7:
         LODWORD(v38) = 0;
         v36 = v17 + 8;
         v35[0] = v17[5];
-        if ( (_BYTE)v42 )
+        if ( v42 )
         {
           v38 = (char *)v17 + *v17;
           LODWORD(v37) = v17[1];
@@ -283,7 +283,7 @@ LABEL_7:
       {
         v21 = (_QWORD *)(a2 + 688);
         v22 = *(_QWORD *)(a2 + 688);
-        if ( (_BYTE)v42 )
+        if ( v42 )
         {
           if ( ((unsigned __int8 (__fastcall *)(__int64, __int64, unsigned __int16 *, bool))NtfsIsInExpression[v22])(
                  v34,

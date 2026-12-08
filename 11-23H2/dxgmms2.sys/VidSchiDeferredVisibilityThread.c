@@ -41,7 +41,7 @@ char __fastcall VidSchiDeferredVisibilityThread(__int64 a1, __int64 a2, __int64 
   {
     v17 = 0;
   }
-  DxgCoreInterface[79]((ADAPTER_DISPLAY *)&v15, (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)4024);
+  ((void (__fastcall *)(int *, __int64, __int64))DxgCoreInterface[79])(&v15, 4024LL, a3);
   DxgCoreInterface[14]((ADAPTER_DISPLAY *)a1, (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)3);
   if ( *(_DWORD *)(a1 + 200) == 1 )
   {

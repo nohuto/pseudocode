@@ -9,10 +9,10 @@
  *     <none>
  */
 
-__int64 __fastcall _GetStorageTypeForOpenVirtualDisk(int a1, __int64 a2)
+__int64 __fastcall _GetStorageTypeForOpenVirtualDisk(int a1, _VIRTUAL_STORAGE_TYPE *a2)
 {
   GUID v2; // xmm0
-  int v3; // eax
+  DWORD v3; // eax
 
   if ( a1 == 2 )
   {
@@ -24,7 +24,7 @@ __int64 __fastcall _GetStorageTypeForOpenVirtualDisk(int a1, __int64 a2)
     v2 = VIRTUAL_STORAGE_TYPE_VENDOR_UNKNOWN;
     v3 = 0;
   }
-  *(GUID *)(a2 + 4) = v2;
-  *(_DWORD *)a2 = v3;
+  a2->VendorId = v2;
+  a2->DeviceId = v3;
   return 0LL;
 }

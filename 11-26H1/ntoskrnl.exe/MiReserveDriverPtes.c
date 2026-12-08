@@ -50,14 +50,14 @@ unsigned __int64 __fastcall MiReserveDriverPtes(int a1, __int64 a2)
     v4 = a1 + 15;
     v5 = (unsigned int)(a1 + 15) >> 4;
     v6 = 0;
-    MiLockDriverMappings((__int64)CurrentThread);
+    MiLockDriverMappings(CurrentThread);
     if ( !a2 )
     {
       v7 = MiReserveExistingDriverPtes(v5);
       if ( v7 )
       {
 LABEL_4:
-        MiUnlockDriverMappings((__int64)CurrentThread);
+        MiUnlockDriverMappings(CurrentThread);
         return v7;
       }
       v6 = (unsigned __int8)ExGenRandom(1);
@@ -115,9 +115,9 @@ LABEL_4:
         stru_140E2D510.SchedulerApc.SystemArgument1 = PoolMm;
         goto LABEL_4;
       }
-      MiReturnSystemVa(v25, (__int64)((v10 << 28) + (PteAddress << 25)) >> 16, 11LL);
+      MiReturnSystemVa(v25, (__int64)((v10 << 28) + (PteAddress << 25)) >> 16, 11);
     }
-    MiUnlockDriverMappings((__int64)CurrentThread);
+    MiUnlockDriverMappings(CurrentThread);
     ExFreePoolWithTag(PoolMm, 0);
   }
   return 0LL;

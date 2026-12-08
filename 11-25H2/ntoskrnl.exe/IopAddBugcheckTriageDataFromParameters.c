@@ -24,10 +24,10 @@ char __fastcall IopAddBugcheckTriageDataFromParameters(int a1, __int64 a2, __int
   __int64 v11; // rcx
   __int64 v12; // r8
   char v13; // dl
-  ULONG *v14; // rcx
+  __int64 v14; // rcx
   __int64 v15; // rbx
   __int64 v16; // rdx
-  unsigned __int64 v17; // rcx
+  __int64 v17; // rcx
   unsigned int v18; // r8d
   ULONG MaxDataSize[20]; // [rsp+20h] [rbp-68h] BYREF
 
@@ -72,8 +72,8 @@ char __fastcall IopAddBugcheckTriageDataFromParameters(int a1, __int64 a2, __int
       PnpSaveGlobalsToMinidump();
       v12 = a4;
       v13 = 1;
-      v14 = (ULONG *)a3;
-      return IopAddBugcheckPnpWatchdogTriageData((__int64)v14, v13, v12);
+      v14 = a3;
+      return IopAddBugcheckPnpWatchdogTriageData(v14, v13, v12);
     case 160:
       if ( a2 == 1560 )
       {
@@ -101,9 +101,9 @@ char __fastcall IopAddBugcheckTriageDataFromParameters(int a1, __int64 a2, __int
       PnpSaveGlobalsToMinidump();
       PnpInitializeTriageBlock(MaxDataSize);
       v12 = a5;
-      v14 = MaxDataSize;
+      v14 = (__int64)MaxDataSize;
       v13 = 0;
-      return IopAddBugcheckPnpWatchdogTriageData((__int64)v14, v13, v12);
+      return IopAddBugcheckPnpWatchdogTriageData(v14, v13, v12);
     case 257:
       if ( a3 )
       {

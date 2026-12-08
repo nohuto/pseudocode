@@ -13,7 +13,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
   __int64 v1; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = 0LL;
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 6, &v1);
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 6, &v1);
   if ( v1 )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v1);

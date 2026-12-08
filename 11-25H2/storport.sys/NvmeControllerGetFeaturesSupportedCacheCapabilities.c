@@ -12,7 +12,7 @@
 __int64 __fastcall NvmeControllerGetFeaturesSupportedCacheCapabilities(_SLIST_HEADER *SystemArgument2, char a2)
 {
   int v4; // esi
-  __int64 v5; // rdi
+  _IRP *v5; // rdi
   _SLIST_HEADER *v7; // rcx
   __int64 v8; // r10
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
@@ -31,7 +31,7 @@ __int64 __fastcall NvmeControllerGetFeaturesSupportedCacheCapabilities(_SLIST_HE
     goto LABEL_8;
   }
   ExtendedCommand = NvmeControllerGetExtendedCommand(v7);
-  v5 = (__int64)ExtendedCommand;
+  v5 = (_IRP *)ExtendedCommand;
   if ( !ExtendedCommand )
   {
     v4 = -1073741670;

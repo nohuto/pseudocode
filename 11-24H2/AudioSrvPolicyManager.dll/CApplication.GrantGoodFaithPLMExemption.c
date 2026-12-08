@@ -15,7 +15,7 @@
 __int64 __fastcall CApplication::GrantGoodFaithPLMExemption(const wchar_t **this)
 {
   _RTL_CRITICAL_SECTION *v2; // rbx
-  _UNKNOWN **v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   int started; // ebx
   _RTL_CRITICAL_SECTION *v6; // [rsp+30h] [rbp+8h] BYREF
 
@@ -24,13 +24,13 @@ __int64 __fastcall CApplication::GrantGoodFaithPLMExemption(const wchar_t **this
   v6 = v2;
   if ( *((_DWORD *)this + 108) )
   {
-    v3 = (_UNKNOWN **)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    v3 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, this[3]);
-      v3 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x10u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, this[3]);
+      v3 = WPP_GLOBAL_Control;
     }
     started = -2147024809;
   }
@@ -50,11 +50,11 @@ __int64 __fastcall CApplication::GrantGoodFaithPLMExemption(const wchar_t **this
       CApplicationManager::ApplyPBMPolicy(g_ApplicationManager, (struct CApplication *)this, 0xA3u, 0);
       goto LABEL_15;
     }
-    v3 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v3 = WPP_GLOBAL_Control;
   }
-  if ( v3 != &WPP_GLOBAL_Control && (*((_DWORD *)v3 + 7) & 0x40000000) != 0 && *((_BYTE *)v3 + 25) >= 2u )
+  if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3->Flags[0] & 0x40000000) != 0 && v3->Level >= 2u )
   {
-    WPP_SF_d((TRACEHANDLE)v3[2], 0x11u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, started);
+    WPP_SF_d(v3->Logger, 0x11u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, started);
   }
   AudPolicyLogError("CApplication::GrantGoodFaithPLMExemption", 1216, started);
 LABEL_15:

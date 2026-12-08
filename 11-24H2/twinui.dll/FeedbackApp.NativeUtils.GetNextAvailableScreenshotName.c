@@ -15,35 +15,29 @@ __int64 __fastcall FeedbackApp::NativeUtils::GetNextAvailableScreenshotName(
         unsigned __int16 **a3)
 {
   int LatestCaptureIndex; // ebx
-  __int64 v6; // rax
-  __int64 v8; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v9; // [rsp+28h] [rbp-18h]
-  __int64 v10; // [rsp+30h] [rbp-10h]
-  int v11; // [rsp+58h] [rbp+18h] BYREF
+  PVOID Reserved1; // rax
+  HSTRING_HEADER v8; // [rsp+20h] [rbp-20h] BYREF
+  int v9; // [rsp+58h] [rbp+18h] BYREF
 
   *(_QWORD *)a2 = 0LL;
-  v11 = 0;
+  v9 = 0;
   LatestCaptureIndex = FeedbackApp::NativeUtils::GetLatestCaptureIndex(
                          this,
-                         (unsigned __int16 *)&v11,
+                         (unsigned __int16 *)&v9,
                          (unsigned int *)a3);
   if ( LatestCaptureIndex >= 0 )
   {
-    v8 = 0LL;
-    v9 = 0LL;
-    v10 = 0LL;
+    memset(&v8, 0, sizeof(v8));
     LatestCaptureIndex = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
                            &v8,
                            L"%s\\Capture%03u.png",
                            this,
-                           (unsigned int)(v11 + 1));
+                           (unsigned int)(v9 + 1));
     if ( LatestCaptureIndex >= 0 )
     {
-      v6 = v8;
-      v8 = 0LL;
-      v10 = 0LL;
-      v9 = 0LL;
-      *(_QWORD *)a2 = v6;
+      Reserved1 = v8.Reserved.Reserved1;
+      memset(&v8, 0, sizeof(v8));
+      *(_QWORD *)a2 = Reserved1;
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v8);
   }

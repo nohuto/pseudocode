@@ -47,7 +47,7 @@ _DWORD *__fastcall _lambda_50bb0220b5fa1030b541f5726b219874_::operator()(_QWORD 
   }
   if ( v6 )
   {
-    return (_DWORD *)winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v6);
+    return (_DWORD *)winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v6);
   }
   return result;
 }

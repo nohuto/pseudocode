@@ -26,15 +26,15 @@ NTSTATUS __fastcall RaidAdapterQueryDeviceRelationsIrp(__int64 a1, _IRP *a2)
   __int64 v8; // rcx
   int v9; // esi
   __int64 v10; // rcx
-  signed int v11; // esi
+  int v11; // esi
   unsigned __int16 *v12; // r14
   __int64 v13; // r12
   void (__fastcall *v14)(__int64, __int64, _QWORD, unsigned __int16 *, int); // r15
   int v15; // eax
   __int64 v16; // rcx
   _IO_STACK_LOCATION *v17; // rax
-  int v18; // eax
-  int v19; // esi
+  NTSTATUS v18; // eax
+  NTSTATUS v19; // esi
   __int64 Logger; // rcx
   signed __int32 v21[8]; // [rsp+0h] [rbp-80h] BYREF
   __int64 v22; // [rsp+20h] [rbp-60h]

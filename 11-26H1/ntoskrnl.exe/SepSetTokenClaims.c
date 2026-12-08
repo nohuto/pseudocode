@@ -86,7 +86,7 @@ LABEL_50:
       ExFreePoolWithTag(ClaimCollectionNoLists, 0);
       goto LABEL_7;
     }
-    v8 = AuthzBasepSetSecurityAttributesToken(SecurityAttributesList, &v34, a2);
+    v8 = AuthzBasepSetSecurityAttributesToken(SecurityAttributesList, (_PS_PKG_CLAIM *)&v34, a2);
     if ( v8 < 0 )
     {
       goto LABEL_43;
@@ -104,7 +104,7 @@ LABEL_39:
       v8 = -1073741670;
       goto LABEL_40;
     }
-    v8 = AuthzBasepSetSecurityAttributesToken(v27, &v34, a3);
+    v8 = AuthzBasepSetSecurityAttributesToken(v27, (_PS_PKG_CLAIM *)&v34, a3);
     if ( v8 < 0 )
     {
 LABEL_40:

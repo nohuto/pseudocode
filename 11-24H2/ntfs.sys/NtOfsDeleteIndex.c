@@ -62,7 +62,7 @@ void __fastcall NtOfsDeleteIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
       if ( v12[5] )
       {
         LODWORD(v11) = 0;
-        v9 = NtfsLookupExternalAttribute(a1, a2, i, a3 + 264, 0LL, 1u, 0LL, v11, (__int64)v12);
+        v9 = NtfsLookupExternalAttribute(a1, a2, i, (const UNICODE_STRING *)(a3 + 264), 0LL, 1u, 0LL, v11, (__int64)v12);
       }
       else
       {

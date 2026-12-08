@@ -20,8 +20,8 @@ void lambda_f7729cf07ac1cf5d574dc5881a9cd216_::operator()(__int64 a1, __int64 a2
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v10; // [rsp+48h] [rbp+10h] BYREF
   __int64 v11; // [rsp+58h] [rbp+20h] BYREF
-  va_list va; // [rsp+58h] [rbp+20h]
   va_list va1; // [rsp+60h] [rbp+28h] BYREF
+  va_list va; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

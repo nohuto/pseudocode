@@ -21,12 +21,12 @@
 
 char __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, unsigned __int64 a3)
 {
-  __int64 v3; // r12
+  signed __int64 v3; // r12
   __int64 v6; // rdi
-  _KCORE_CONTROL_BLOCK *v7; // rcx
-  unsigned __int64 *v8; // r8
-  unsigned int v9; // r9d
-  int ProcessorCount; // edx
+  unsigned __int64 *v7; // rcx
+  _KCORE_CONTROL_BLOCK *v8; // r8
+  unsigned int ProcessorCount; // r9d
+  int v10; // edx
   __int64 v11; // rbx
   char v12; // r10
   _BYTE *v13; // rax
@@ -36,7 +36,7 @@ char __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, uns
   int v17; // r8d
   unsigned __int64 *v18; // r9
   int IsIsolationUnitIdleByHandle; // eax
-  struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
+  _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
   struct _KI_RESCHEDULE_CONTEXT *v22; // r15
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *RescheduleContextEntryForPrcb; // rax
   unsigned __int8 *v24; // rcx
@@ -96,24 +96,24 @@ char __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, uns
   v6 = 0LL;
   v62 = 0LL;
   v66 = 0LL;
-  v7 = *(_KCORE_CONTROL_BLOCK **)(a2 + 36440);
-  v8 = *(unsigned __int64 **)(v3 + 36440);
-  if ( v7 == (_KCORE_CONTROL_BLOCK *)v8 )
+  v7 = *(unsigned __int64 **)(a2 + 36440);
+  v8 = *(_KCORE_CONTROL_BLOCK **)(v3 + 36440);
+  if ( v7 == (unsigned __int64 *)v8 )
   {
-    KiAcquirePrcbLocksForIsolationUnit(v3, 1, (unsigned __int64 *)&v62);
+    KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v3, 1, (unsigned __int64 *)&v62);
     v11 = v62;
     v63 = v62;
   }
   else
   {
-    v9 = *(unsigned __int8 *)v8;
-    ProcessorCount = v7->ProcessorCount;
+    ProcessorCount = v8->ProcessorCount;
+    v10 = *(unsigned __int8 *)v7;
     v6 = a2 | 1;
     v66 = a2 | 1;
     v11 = v3 | 1;
     v63 = v3 | 1;
     v62 = v3 | 1;
-    KiAcquireMultiplePrcbLockArrays((unsigned __int64 *)v7->Prcbs, ProcessorCount, v8 + 1, v9);
+    KiAcquireMultiplePrcbLockArrays(v7 + 1, v10, (unsigned __int64 *)v8->Prcbs, ProcessorCount);
   }
   if ( (*(_BYTE *)(v3 + 35) & 1) != 0
     || (IsIsolationUnitIdleByHandle = KiIsIsolationUnitIdleByHandle(&v62),
@@ -124,14 +124,14 @@ char __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, uns
   }
   StaticRescheduleContext = a1->StaticRescheduleContext;
   v68 = (unsigned __int64)StaticRescheduleContext;
-  memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-  KiStartRescheduleContext((__int64)StaticRescheduleContext, &v62, 0LL);
+  memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
+  KiStartRescheduleContext(StaticRescheduleContext, &v62, 0LL);
   if ( v6 )
   {
     v22 = &v71;
     v67 = &v71;
     memset_0(&v71, 0, sizeof(v71));
-    KiStartRescheduleContext((__int64)&v71, &v66, 0LL);
+    KiStartRescheduleContext(&v71, &v66, 0LL);
   }
   else
   {
@@ -204,7 +204,7 @@ char __fastcall KiAttemptToStealStandbyThread(struct _KPRCB *a1, __int64 a2, uns
       while ( (unsigned int)v29 < v22->ProcessorCount );
       v11 = v63;
       v61 = v32;
-      StaticRescheduleContext = (struct _KI_RESCHEDULE_CONTEXT *)v68;
+      StaticRescheduleContext = (_KI_RESCHEDULE_CONTEXT *)v68;
     }
     if ( v22->IsolationWidth == KiIsolationWidthCore )
     {
@@ -372,7 +372,7 @@ LABEL_65:
     }
 LABEL_69:
     v49 = v65;
-    KiFlushSoftwareInterruptBatch((char *)&v65->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&v65->DeferredDispatchInterrupts);
     goto LABEL_54;
   }
   v49 = v65;

@@ -7,9 +7,9 @@
  *     memset
  */
 
-__int64 __fastcall USBDInternal_BuildServicePath(__int64 a1, _QWORD *a2)
+__int64 __fastcall USBDInternal_BuildServicePath(PDEVICE_OBJECT a1, _QWORD *a2)
 {
-  __int64 v2; // rbx
+  _DRIVER_OBJECT *DriverObject; // rbx
   char *v4; // rsi
   signed int v5; // ebx
   const void *v6; // r14
@@ -28,12 +28,13 @@ __int64 __fastcall USBDInternal_BuildServicePath(__int64 a1, _QWORD *a2)
   char *v19; // rax
   __int64 result; // rax
 
-  v2 = *(_QWORD *)(a1 + 8);
+  DriverObject = a1->DriverObject;
   v4 = 0LL;
-  if ( *(_WORD *)(v2 + 56) > 0x10u && RtlCompareMemory(*(const void **)(v2 + 64), L"\\Driver\\", 0x10uLL) == 16 )
+  if ( DriverObject->DriverName.Length > 0x10u
+    && RtlCompareMemory(DriverObject->DriverName.Buffer, L"\\Driver\\", 0x10uLL) == 16 )
   {
-    v6 = (const void *)(*(_QWORD *)(v2 + 64) + 16LL);
-    v7 = *(unsigned __int16 *)(v2 + 56) - 16;
+    v6 = DriverObject->DriverName.Buffer + 8;
+    v7 = DriverObject->DriverName.Length - 16;
     v8 = v7 + 24;
     PoolWithTag = (char *)ExAllocatePoolWithTag(PoolType, v7 + 24, 'h3HU');
     v4 = PoolWithTag;
@@ -131,7 +132,7 @@ __int64 __fastcall USBDInternal_BuildServicePath(__int64 a1, _QWORD *a2)
   {
     if ( g_EnableDbgPrints )
     {
-      DbgPrintEx(0x4Du, 0, "Unexpected Driver name, Drvobj 0x%p\n", (const void *)v2);
+      DbgPrintEx(0x4Du, 0, "Unexpected Driver name, Drvobj 0x%p\n", DriverObject);
     }
     v5 = -1073741595;
   }

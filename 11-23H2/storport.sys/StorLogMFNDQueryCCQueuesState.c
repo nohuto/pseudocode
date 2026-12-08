@@ -35,7 +35,7 @@ void __fastcall StorLogMFNDQueryCCQueuesState(__int64 a1, char a2, __int64 a3, u
   __int16 v30; // [rsp+F8h] [rbp-70h]
   __int16 v31; // [rsp+FCh] [rbp-6Ch]
   char v32; // [rsp+100h] [rbp-68h]
-  __int128 v33; // [rsp+108h] [rbp-60h] BYREF
+  UNICODE_STRING v33; // [rsp+108h] [rbp-60h] BYREF
   __int128 v34; // [rsp+118h] [rbp-50h] BYREF
 
   if ( StorEtwLoggingEnabled )
@@ -45,7 +45,7 @@ void __fastcall StorLogMFNDQueryCCQueuesState(__int64 a1, char a2, __int64 a3, u
     v10 = *(_QWORD *)(a1 + 16);
     v34 = v8;
     v33 = 0LL;
-    RaidDriverGetName(v10, (__int64)&v33);
+    RaidDriverGetName(v10, &v33);
     if ( byte_1C0093A03 < 0 )
     {
       v12 = (a3 + 44) & -(__int64)(a3 != 0);
@@ -106,7 +106,7 @@ void __fastcall StorLogMFNDQueryCCQueuesState(__int64 a1, char a2, __int64 a3, u
         (__int64)v21,
         *(_DWORD *)(v11 + 56),
         (__int64)&v34,
-        *((const wchar_t **)&v33 + 1),
+        v33.Buffer,
         v21,
         v22,
         a2,

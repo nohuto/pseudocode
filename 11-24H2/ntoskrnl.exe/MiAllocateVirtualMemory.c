@@ -38,7 +38,7 @@
 __int64 __fastcall MiAllocateVirtualMemory(__int64 a1, __int64 *a2, __int64 *a3, __int64 a4, __int64 *a5)
 {
   __int64 *v5; // r15
-  struct _LIST_ENTRY *v6; // r14
+  __int64 *v6; // r14
   unsigned int v8; // ebx
   __int64 v9; // rdx
   __int64 v10; // r8
@@ -95,7 +95,7 @@ __int64 __fastcall MiAllocateVirtualMemory(__int64 a1, __int64 *a2, __int64 *a3,
   _OWORD v62[3]; // [rsp+98h] [rbp-19h] BYREF
 
   v5 = a5;
-  v6 = (struct _LIST_ENTRY *)a3;
+  v6 = a3;
   LODWORD(a3) = 0;
   v59 = a4;
   v60 = a2;
@@ -135,7 +135,7 @@ __int64 __fastcall MiAllocateVirtualMemory(__int64 a1, __int64 *a2, __int64 *a3,
   {
     v55 = -1073741755;
 LABEL_48:
-    v14 = v6;
+    v14 = (struct _LIST_ENTRY *)v6;
     goto LABEL_49;
   }
   v13 = *(_KPROCESS **)(a1 + 88);
@@ -145,7 +145,7 @@ LABEL_48:
     v8 |= 1u;
   }
   v55 = MiValidateVadMetadataFlags(a1, v9, v10, v11);
-  v14 = v6;
+  v14 = (struct _LIST_ENTRY *)v6;
   if ( v55 < 0 )
   {
     goto LABEL_49;

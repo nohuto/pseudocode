@@ -15,7 +15,7 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall _ResolveItemArray(__int64 a1, CDummyUnknown *a2, int a3, IShellItemArray **a4)
+__int64 __fastcall _ResolveItemArray(struct IShellItemArray *a1, CDummyUnknown *a2, int a3, IShellItemArray **a4)
 {
   CDummyUnknown *v5; // r12
   UINT v7; // esi
@@ -41,7 +41,7 @@ __int64 __fastcall _ResolveItemArray(__int64 a1, CDummyUnknown *a2, int a3, IShe
   v7 = 0;
   *a4 = 0LL;
   cidl = 0;
-  ItemCountWithOption = _GetItemCountWithOption(a1, a3, &cidl);
+  ItemCountWithOption = _GetItemCountWithOption((__int64)a1, a3, &cidl);
   if ( ItemCountWithOption >= 0 )
   {
     v9 = 0LL;
@@ -67,7 +67,7 @@ __int64 __fastcall _ResolveItemArray(__int64 a1, CDummyUnknown *a2, int a3, IShe
             goto LABEL_25;
           }
           v23 = 0LL;
-          ItemCountWithOption = (*(__int64 (__fastcall **)(__int64, _QWORD, IUnknown **))(*(_QWORD *)a1 + 64LL))(
+          ItemCountWithOption = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, IUnknown **))a1->lpVtbl->GetItemAt)(
                                   a1,
                                   v7,
                                   &v23);

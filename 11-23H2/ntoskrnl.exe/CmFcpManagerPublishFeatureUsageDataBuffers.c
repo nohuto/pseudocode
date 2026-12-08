@@ -72,7 +72,7 @@ LABEL_29:
   {
     if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock(a1 + 169);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1 + 169);
     }
     KeAbPostRelease((ULONG_PTR)(a1 + 169));
     v9 = PortHandle;
@@ -95,7 +95,7 @@ LABEL_29:
   }
   if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock(a1 + 169);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1 + 169);
   }
   KeAbPostRelease((ULONG_PTR)(a1 + 169));
   v9 = PortHandle;

@@ -128,7 +128,7 @@ LABEL_31:
             ExfTryToWakePushLock((volatile signed __int64 *)v11 + 1);
           }
           KeAbPostRelease((ULONG_PTR)(v11 + 1));
-          KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+          KiLeaveCriticalRegionUnsafe(CurrentThread);
           goto LABEL_34;
         }
         PsThawMultiProcess(v15, 0, 1u);

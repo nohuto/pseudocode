@@ -79,7 +79,7 @@ void KiQuantumEnd()
   _QWORD **v30; // rsi
   char v31; // r15
   _QWORD *v32; // rdi
-  __int64 v33; // rbx
+  struct _KTHREAD *v33; // rbx
   bool v34; // cl
   bool v35; // zf
   int GuestSchedulerAssistPriority; // eax
@@ -105,7 +105,7 @@ void KiQuantumEnd()
   _LIST_ENTRY *v56; // r14
   int v57; // r12d
   _LIST_ENTRY *Flink; // rdi
-  __int64 p_Blink; // rbx
+  struct _KTHREAD *p_Blink; // rbx
   bool v60; // cl
   __int64 v61; // rsi
   int v62; // eax
@@ -119,7 +119,7 @@ void KiQuantumEnd()
   char v70; // bl
   int v71; // eax
   unsigned int v72; // r13d
-  ULONG_PTR v73; // rbp
+  __int64 v73; // rbp
   __int64 *RescheduleContextEntryForPrcb; // rax
   __int64 v75; // rdx
   __int64 *v76; // r11
@@ -135,7 +135,7 @@ void KiQuantumEnd()
   char v86; // al
   _QWORD **v87; // rbx
   char v88; // r11
-  __int64 p_DeferredDispatchInterrupts; // rsi
+  _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // rsi
   char v90; // di
   __int64 v91; // rax
   int v92; // esi
@@ -221,7 +221,7 @@ void KiQuantumEnd()
         }
         else
         {
-          v4 = KiComputeNewPriority(CurrentThread, 1, 1);
+          v4 = KiComputeNewPriority((PKTHREAD)CurrentThread, 1, 1);
           KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, (__int64 *)&v117);
           v6 = 0LL;
           if ( !CurrentPrcb->NextThread )
@@ -268,7 +268,7 @@ void KiQuantumEnd()
         KzHeteroRefreshWorkloadProperties(CurrentThread, v14, v137);
         KiReleaseThreadStateLock(v15, v137, &v139, v138);
       }
-      if ( KiCheckPreferredHeteroProcessor(CurrentThread, (__int64)CurrentPrcb, 1) )
+      if ( KiCheckPreferredHeteroProcessor(CurrentThread, CurrentPrcb, 1) )
       {
         _interlockedbittestandset((volatile signed __int32 *)(CurrentThread + 120), 0xCu);
       }
@@ -286,7 +286,7 @@ void KiQuantumEnd()
     goto LABEL_84;
   }
   v16 = 1;
-  LOBYTE(v19) = KiShouldScanSharedReadyQueue((__int64)CurrentPrcb);
+  LOBYTE(v19) = KiShouldScanSharedReadyQueue(CurrentPrcb);
   if ( !v19 )
   {
     goto LABEL_84;
@@ -333,7 +333,7 @@ void KiQuantumEnd()
     v32 = *v30;
     do
     {
-      v33 = (__int64)(v32 - 27);
+      v33 = (struct _KTHREAD *)(v32 - 27);
       v34 = 0;
       v35 = (*(_DWORD *)(v32 - 12) & 0x400000) == 0;
       v32 = (_QWORD *)*v32;
@@ -342,12 +342,12 @@ void KiQuantumEnd()
         GuestSchedulerAssistPriority = KiReadGuestSchedulerAssistPriority(v33, 0LL);
         v25 = v118;
         v28 = SharedUserData.TickCount.LowPart;
-        v34 = GuestSchedulerAssistPriority != *(_DWORD *)(v33 + 1024);
+        v34 = GuestSchedulerAssistPriority != v33->SchedulerAssistPriorityFloor;
       }
-      if ( (int)(v28 - *(_DWORD *)(v33 + 436) - 300) > 0 )
+      if ( (int)(v28 - v33->WaitBlock[2].SpareLong - 300) > 0 )
       {
-        KiRemoveThreadFromSharedReadyQueue(SharedReadyQueue, v33, v31);
-        KiInsertDeferredReadyList((__int64)&v132, v33);
+        KiRemoveThreadFromSharedReadyQueue(SharedReadyQueue, (__int64)v33, v31);
+        KiInsertDeferredReadyList((__int64)&v132, (__int64)v33);
         v25 = --v118;
 LABEL_50:
         v28 = SharedUserData.TickCount.LowPart;
@@ -355,8 +355,8 @@ LABEL_50:
       }
       if ( v34 )
       {
-        KiRemoveThreadFromSharedReadyQueue(SharedReadyQueue, v33, v31);
-        KiInsertDeferredReadyList((__int64)&v132, v33);
+        KiRemoveThreadFromSharedReadyQueue(SharedReadyQueue, (__int64)v33, v31);
+        KiInsertDeferredReadyList((__int64)&v132, (__int64)v33);
         v25 = v118;
         goto LABEL_50;
       }
@@ -414,11 +414,11 @@ LABEL_51:
         }
         if ( (v44 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((__int64)&v38->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&v38->DeferredDispatchInterrupts);
         }
       }
       while ( v40 );
-      KiFlushSoftwareInterruptBatch((__int64)&v38->DeferredDispatchInterrupts);
+      KiFlushSoftwareInterruptBatch(&v38->DeferredDispatchInterrupts);
     }
     while ( v37 );
     SharedReadyQueue = (__int64)v136;
@@ -485,7 +485,7 @@ LABEL_84:
     Flink = v56->Flink;
     while ( 2 )
     {
-      p_Blink = (__int64)&Flink[-14].Blink;
+      p_Blink = (struct _KTHREAD *)&Flink[-14].Blink;
       v60 = 0;
       v35 = ((__int64)Flink[-6].Flink & 0x400000) == 0;
       v61 = (__int64)Flink;
@@ -494,19 +494,19 @@ LABEL_84:
       {
         v62 = KiReadGuestSchedulerAssistPriority(p_Blink, 0LL);
         v49 = SharedUserData.TickCount.LowPart;
-        v60 = v62 != *(_DWORD *)(p_Blink + 1024);
+        v60 = v62 != p_Blink->SchedulerAssistPriorityFloor;
       }
-      if ( (int)(v49 - *(_DWORD *)(p_Blink + 436) - 300) > 0 )
+      if ( (int)(v49 - p_Blink->WaitBlock[2].SpareLong - 300) > 0 )
       {
         KiRemoveThreadFromReadyQueue(v54, v61, v55);
-        KiInsertDeferredReadyList((__int64)&v134, p_Blink);
+        KiInsertDeferredReadyList((__int64)&v134, (__int64)p_Blink);
         --v52;
         goto LABEL_97;
       }
       if ( v60 )
       {
         KiRemoveThreadFromReadyQueue(v54, v61, v55);
-        KiInsertDeferredReadyList((__int64)&v134, p_Blink);
+        KiInsertDeferredReadyList((__int64)&v134, (__int64)p_Blink);
 LABEL_97:
         v49 = SharedUserData.TickCount.LowPart;
       }
@@ -574,11 +574,11 @@ LABEL_97:
         }
         if ( (v70 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((__int64)&v64->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&v64->DeferredDispatchInterrupts);
         }
       }
       while ( v66 );
-      KiFlushSoftwareInterruptBatch((__int64)&v64->DeferredDispatchInterrupts);
+      KiFlushSoftwareInterruptBatch(&v64->DeferredDispatchInterrupts);
     }
     while ( v63 );
     CurrentPrcb = v64;
@@ -663,12 +663,12 @@ LABEL_131:
       if ( v88 )
       {
         KiCompleteRescheduleContext(v142, (__int64)CurrentPrcb);
-        p_DeferredDispatchInterrupts = (__int64)&CurrentPrcb->DeferredDispatchInterrupts;
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        p_DeferredDispatchInterrupts = &CurrentPrcb->DeferredDispatchInterrupts;
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
       else
       {
-        p_DeferredDispatchInterrupts = (__int64)&CurrentPrcb->DeferredDispatchInterrupts;
+        p_DeferredDispatchInterrupts = &CurrentPrcb->DeferredDispatchInterrupts;
       }
       if ( v87 )
       {
@@ -722,7 +722,7 @@ LABEL_131:
     {
       CurrentPrcb->NextThread = 0LL;
       _disable();
-      KiEndThreadCycleAccumulation((__int64)CurrentPrcb, v73, 0LL);
+      KiEndThreadCycleAccumulation(CurrentPrcb, v73, 0LL);
       v97 = KeGetCurrentPrcb();
       SchedulerAssist = (signed __int32 *)v97->SchedulerAssist;
       if ( SchedulerAssist )
@@ -750,8 +750,8 @@ LABEL_131:
       }
       *(_BYTE *)(NextThread + 388) = 2;
       *(_BYTE *)(v73 + 643) = 30;
-      KiQueueReadyThread(CurrentPrcb, (__int64 *)&v117, v73);
-      KiAbProcessContextSwitch(v73, 1);
+      KiQueueReadyThread(CurrentPrcb, (__int64 *)&v117, (struct _KTHREAD *)v73);
+      KiAbProcessContextSwitch((_KTHREAD *)v73, 1);
       IsUserVaAccessAllowed = KeIsUserVaAccessAllowed(0LL);
       if ( KeSmapEnabled )
       {
@@ -802,7 +802,7 @@ LABEL_184:
     if ( v109 != (unsigned __int8)CurrentPrcb->PrcbFlags.PrcbFlags )
     {
       v110 = CurrentPrcb->PrcbFlags.PrcbFlags & 0x300;
-      if ( PoSetProcessorQoS((__int64)CurrentPrcb, v109, (__int64)v104, v103) )
+      if ( PoSetProcessorQoS(CurrentPrcb, v109, (__int64)v104, v103) )
       {
         CurrentPrcb->PrcbFlags.PrcbFlags &= 0xFFFFFCFF;
         PrcbFlags = CurrentPrcb->PrcbFlags.PrcbFlags;
@@ -815,7 +815,7 @@ LABEL_184:
       LOBYTE(v92) = v110 != 0;
       if ( v92 != ((PrcbFlags & 0x300) != 0) )
       {
-        KeUpdatePendingQosRequest((__int64)CurrentPrcb);
+        KeUpdatePendingQosRequest(CurrentPrcb);
       }
     }
     if ( v108 )

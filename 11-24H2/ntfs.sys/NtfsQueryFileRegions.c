@@ -20,7 +20,7 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
   unsigned __int8 *FsContext2; // rax
   __int64 v9; // r12
   int v10; // eax
-  __int64 MasterIrp; // r14
+  _IRP *MasterIrp; // r14
   unsigned int Options; // eax
   char v13; // r8
   signed int v14; // edx
@@ -31,7 +31,7 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
   __int64 v19; // r9
   __int64 v20; // rax
   __int64 v21; // r8
-  __int64 *v22; // rdx
+  char *v22; // rdx
   __int64 v23; // rcx
   __int64 v24; // r10
   __int64 v25; // rax
@@ -39,7 +39,7 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
   int v27; // eax
   __int64 v28; // r10
   __int64 v29; // r8
-  __int64 *v30; // rcx
+  char *v30; // rcx
   __int64 v31; // r8
   signed int v32; // edi
   bool v33; // sf
@@ -48,11 +48,11 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
   char v37; // [rsp+40h] [rbp-B8h]
   int v38; // [rsp+44h] [rbp-B4h]
   char v39; // [rsp+48h] [rbp-B0h]
-  __int64 *v40; // [rsp+50h] [rbp-A8h] BYREF
+  char *p_Flags; // [rsp+50h] [rbp-A8h] BYREF
   __m128i si128; // [rsp+58h] [rbp-A0h]
   __int64 v42; // [rsp+68h] [rbp-90h]
   __int64 v43; // [rsp+70h] [rbp-88h]
-  __int64 v44; // [rsp+78h] [rbp-80h]
+  _IRP *v44; // [rsp+78h] [rbp-80h]
   __int64 v45; // [rsp+80h] [rbp-78h]
   __int64 v46; // [rsp+88h] [rbp-70h]
   __int64 v47; // [rsp+90h] [rbp-68h]
@@ -93,9 +93,9 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
   }
   if ( v10 == 2 )
   {
-    MasterIrp = (__int64)a2->AssociatedIrp.MasterIrp;
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
     v44 = MasterIrp;
-    v40 = (__int64 *)(MasterIrp + 16);
+    p_Flags = (char *)&MasterIrp->Flags;
     Options = CurrentStackLocation->Parameters.Create.Options;
     if ( Options )
     {
@@ -109,8 +109,8 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
         }
         goto LABEL_40;
       }
-      si128 = *(__m128i *)MasterIrp;
-      v42 = *(_QWORD *)(MasterIrp + 16);
+      si128 = *(__m128i *)&MasterIrp->Type;
+      v42 = *(_QWORD *)&MasterIrp->Flags;
       v13 = v42;
     }
     else
@@ -198,7 +198,7 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
           v19 = v51;
 LABEL_24:
           v50 = 16;
-          *(_OWORD *)MasterIrp = 0LL;
+          *(_OWORD *)&MasterIrp->Type = 0LL;
           if ( (v42 & 0x18) != 0 )
           {
             v48 = si128;
@@ -207,8 +207,8 @@ LABEL_24:
                     (__int64)a1,
                     FsContext,
                     v48.m128i_i64,
-                    MasterIrp,
-                    &v40,
+                    (__int64)MasterIrp,
+                    &p_Flags,
                     CurrentStackLocation->Parameters.Read.Length,
                     &v50);
           }
@@ -220,21 +220,21 @@ LABEL_24:
             {
               if ( si128.m128i_i64[0] >= v19 )
               {
-                v30 = v40;
-                *v40 = si128.m128i_i64[0];
+                v30 = p_Flags;
+                *(_QWORD *)p_Flags = si128.m128i_i64[0];
                 v31 = v21 - v20;
                 if ( si128.m128i_i64[1] < v31 )
                 {
                   v31 = si128.m128i_i64[1];
                 }
-                v30[1] = v31;
-                v30[2] = 0LL;
+                *((_QWORD *)v30 + 1) = v31;
+                *((_QWORD *)v30 + 2) = 0LL;
                 v50 = 40;
-                v40 += 3;
+                p_Flags += 24;
                 goto LABEL_46;
               }
-              v22 = v40;
-              *v40 = si128.m128i_i64[0];
+              v22 = p_Flags;
+              *(_QWORD *)p_Flags = si128.m128i_i64[0];
               v23 = v19 - v20;
               v24 = si128.m128i_i64[1];
               v25 = si128.m128i_i64[1];
@@ -242,13 +242,13 @@ LABEL_24:
               {
                 v25 = v23;
               }
-              v22[1] = v25;
-              v22[2] = 1LL;
+              *((_QWORD *)v22 + 1) = v25;
+              *((_QWORD *)v22 + 2) = 1LL;
               v50 = 40;
-              v26 = v22 + 3;
-              v40 = v26;
-              v27 = *(_DWORD *)(MasterIrp + 4) + 1;
-              *(_DWORD *)(MasterIrp + 4) = v27;
+              v26 = (__int64 *)(v22 + 24);
+              p_Flags = (char *)v26;
+              v27 = *(_DWORD *)(&MasterIrp->Size + 1) + 1;
+              *(_DWORD *)(&MasterIrp->Size + 1) = v27;
               if ( v19 < v21 && *(v26 - 2) < v24 )
               {
                 if ( CurrentStackLocation->Parameters.Read.Length >= 0x40 )
@@ -263,12 +263,12 @@ LABEL_24:
                   v26[1] = v28;
                   v26[2] = 0LL;
                   v50 = 64;
-                  v40 = v26 + 3;
+                  p_Flags = (char *)(v26 + 3);
 LABEL_46:
-                  ++*(_DWORD *)(MasterIrp + 4);
+                  ++*(_DWORD *)(&MasterIrp->Size + 1);
                   goto LABEL_62;
                 }
-                *(_DWORD *)(MasterIrp + 4) = v27 + 1;
+                *(_DWORD *)(&MasterIrp->Size + 1) = v27 + 1;
                 v38 = -2147483643;
               }
             }
@@ -280,7 +280,7 @@ LABEL_62:
           }
           if ( (v38 & 0xC0000000) != 0xC0000000 )
           {
-            *(_DWORD *)(MasterIrp + 8) = ((__int64)v40 - MasterIrp - 16) / 24;
+            LODWORD(MasterIrp->MdlAddress) = (p_Flags - (char *)MasterIrp - 16) / 24;
             a2->IoStatus.Information = v50;
           }
           v32 = v38;

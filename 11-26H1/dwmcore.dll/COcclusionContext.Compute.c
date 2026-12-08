@@ -78,13 +78,13 @@ __int64 __fastcall COcclusionContext::Compute(
   COverlayContext **v39; // r15
   struct D2D_RECT_F v40; // [rsp+40h] [rbp-C8h] BYREF
   __int64 *v41; // [rsp+50h] [rbp-B8h]
-  struct CVisualTree *v42; // [rsp+58h] [rbp-B0h] BYREF
+  CVisual **v42; // [rsp+58h] [rbp-B0h] BYREF
   struct tagRECT v43; // [rsp+60h] [rbp-A8h] BYREF
   FastRegion::CRegion *v44; // [rsp+78h] [rbp-90h] BYREF
   int v45; // [rsp+80h] [rbp-88h] BYREF
 
   v6 = a5;
-  v42 = (struct CVisualTree *)a2;
+  v42 = a2;
   v41 = a5;
   v10 = 0;
   if ( COcclusionContext::IsCurrent(this) )

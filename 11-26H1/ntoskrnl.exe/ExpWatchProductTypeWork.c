@@ -376,7 +376,7 @@ LABEL_38:
     || (v36 = ExpKeyManipLock,
         v36 != _InterlockedCompareExchange64((volatile signed __int64 *)&ExpKeyManipLock, v35, ExpKeyManipLock)) )
   {
-    ExfReleasePushLock(&ExpKeyManipLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&ExpKeyManipLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpKeyManipLock);
   if ( v1 )

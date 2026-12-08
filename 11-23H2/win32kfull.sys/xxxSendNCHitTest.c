@@ -22,8 +22,8 @@ void __fastcall xxxSendNCHitTest(
   int v6; // ebp
   __int64 v7; // rbx
   float *v9; // rax
-  int v10; // ecx
-  int v11; // eax
+  int x; // ecx
+  int y; // eax
   POINT v12; // r8
   __int64 v13; // r9
   BOOL v14; // edi
@@ -38,7 +38,7 @@ void __fastcall xxxSendNCHitTest(
   __int64 v23; // [rsp+90h] [rbp+8h] BYREF
   struct tagPOINT v24; // [rsp+98h] [rbp+10h]
   POINT v25; // [rsp+A0h] [rbp+18h]
-  __int64 v26; // [rsp+A8h] [rbp+20h]
+  struct tagPOINT v26; // [rsp+A8h] [rbp+20h]
 
   v25 = a3;
   v24 = a2;
@@ -49,20 +49,20 @@ void __fastcall xxxSendNCHitTest(
   {
     v25.x += a4->x;
     v25.y += a4->y;
-    v26 = (__int64)*a4;
+    v26 = *a4;
     if ( (unsigned int)IsWindowDesktopComposed((__int64)BugCheckParameter2)
       && (v9 = (float *)BugCheckParameter2[27]) != 0LL )
     {
-      v10 = (int)(float)((float)(int)v26 * *v9);
-      v11 = (int)(float)((float)SHIDWORD(v26) * v9[5]);
+      x = (int)(float)((float)v26.x * *v9);
+      y = (int)(float)((float)v26.y * v9[5]);
     }
     else
     {
-      v11 = HIDWORD(v26);
-      v10 = v26;
+      y = v26.y;
+      x = v26.x;
     }
-    v24.x += v10;
-    v24.y += v11;
+    v24.x += x;
+    v24.y += y;
     v7 = (__int64)v24;
     a3 = v25;
   }

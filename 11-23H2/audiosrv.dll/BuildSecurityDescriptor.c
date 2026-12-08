@@ -20,7 +20,7 @@ __int64 __fastcall BuildSecurityDescriptor()
   DWORD v6; // r14d
   ACL *v7; // rax
   void *v8; // rax
-  CAudioSessionManager *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   DWORD LastError; // eax
   unsigned __int16 v13; // dx
@@ -41,47 +41,43 @@ __int64 __fastcall BuildSecurityDescriptor()
   if ( !v3 )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
     v11 = 10;
 LABEL_24:
-    WPP_SF_(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids);
+    WPP_SF_(v10->Logger, v11, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids);
     goto LABEL_12;
   }
   if ( !InitializeSecurityDescriptor(v3, 1u) )
   {
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
     LastError = GetLastError();
     v13 = 11;
 LABEL_62:
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      v13,
-      (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, v13, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, LastError);
     goto LABEL_12;
   }
   if ( !AllocateAndInitializeSid(&pIdentifierAuthority, 1u, 0, 0, 0, 0, 0, 0, 0, 0, &pSid) )
   {
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
     v14 = GetLastError();
     v15 = 12;
 LABEL_33:
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), v15, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, v14);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, v15, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, v14);
     goto LABEL_12;
   }
   LengthSid = GetLengthSid(AudiosrvSid);
@@ -91,9 +87,9 @@ LABEL_33:
   if ( !v7 )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
@@ -102,9 +98,9 @@ LABEL_33:
   }
   if ( !InitializeAcl(v7, v6, 2u) )
   {
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
@@ -114,9 +110,9 @@ LABEL_33:
   }
   if ( !AddAccessAllowedAce(v1, 2u, 0xF001Fu, AudiosrvSid) )
   {
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
@@ -126,9 +122,9 @@ LABEL_33:
   }
   if ( !AddAccessAllowedAce(v1, 2u, 4u, pSid) )
   {
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
@@ -138,9 +134,9 @@ LABEL_33:
   }
   if ( !SetSecurityDescriptorDacl(v4, 1, v1, 0) )
   {
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
@@ -154,9 +150,9 @@ LABEL_33:
   if ( !v8 )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_12;
     }
@@ -168,9 +164,9 @@ LABEL_33:
     v2 = 1;
     goto LABEL_12;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LastError = GetLastError();
     v13 = 19;

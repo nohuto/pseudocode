@@ -36,7 +36,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
   PVOID Object; // [rsp+38h] [rbp-50h] BYREF
   PVOID v22; // [rsp+40h] [rbp-48h] BYREF
   PVOID v23; // [rsp+48h] [rbp-40h] BYREF
-  __int16 *v24; // [rsp+50h] [rbp-38h]
+  _KTIMER *v24; // [rsp+50h] [rbp-38h]
   PKSPIN_LOCK SpinLock; // [rsp+58h] [rbp-30h]
 
   v8 = 0;
@@ -66,7 +66,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
       if ( v12 >= 0 )
       {
         AssociatedWaitObject = ObGetAssociatedWaitObject((__int64)v22);
-        v24 = AssociatedWaitObject;
+        v24 = (_KTIMER *)AssociatedWaitObject;
         if ( AssociatedWaitObject && (((*(_BYTE *)AssociatedWaitObject & 0x7F) - 2) & 0xFD) != 0 )
         {
           v9 = 1;
@@ -93,7 +93,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
               v16[10] = v22;
               v17 = v23;
               v16[11] = v23;
-              v18 = KeRegisterObjectNotification((__int64)v24, (__int64)v17, (__int64)v16);
+              v18 = KeRegisterObjectNotification(v24, (__int64)v17, (__int64)v16);
               KeReleaseSpinLock(SpinLock, v8);
               v9 = 0;
               if ( AlreadySignaled )

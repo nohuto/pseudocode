@@ -53,7 +53,7 @@ void __fastcall TouchGestureProcessor::FinishSwipe(
     }
     wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>(&v14);
     v14 = 0LL;
-    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this, (__int64 *)&v14);
+    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((IUnknownVtbl *)this, (__int64 *)&v14);
     if ( v14 )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v14);

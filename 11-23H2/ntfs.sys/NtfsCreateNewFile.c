@@ -171,7 +171,7 @@ __int64 __fastcall NtfsCreateNewFile(
   signed int v92; // ebx
   __int64 v93; // rcx
   __int16 v94; // ax
-  unsigned __int16 v95; // ax
+  __int64 v95; // rax
   int v96; // eax
   __int64 v97; // rcx
   int v98; // r11d
@@ -370,7 +370,7 @@ __int64 __fastcall NtfsCreateNewFile(
   int v291; // [rsp+210h] [rbp-1C8h] BYREF
   __int64 v292; // [rsp+218h] [rbp-1C0h]
   __int64 v293; // [rsp+220h] [rbp-1B8h]
-  __int64 v294; // [rsp+228h] [rbp-1B0h]
+  struct _KTHREAD *v294; // [rsp+228h] [rbp-1B0h]
   __int64 v295; // [rsp+230h] [rbp-1A8h]
   __int128 v296; // [rsp+240h] [rbp-198h]
   _DWORD *v297; // [rsp+250h] [rbp-188h]
@@ -398,7 +398,7 @@ __int64 __fastcall NtfsCreateNewFile(
   v13 = a10;
   v283 = a10;
   v285 = a11;
-  v294 = (__int64)a11;
+  v294 = a11;
   v14 = 0;
   Bcb = 0LL;
   FileOffset.QuadPart = 0LL;
@@ -588,7 +588,7 @@ LABEL_37:
   {
     if ( *(int *)(v33 + 176) >= 0
       || _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v33 + 320) + 132LL), 4, 4)
-      || (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)Name, 0LL) < 0 )
+      || (int)TxfConvertMungedNameToTxfFileId(0LL, Name, 0LL) < 0 )
     {
       if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
         && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x20) != 0 )
@@ -659,7 +659,7 @@ LABEL_37:
     v40 = 0;
     v270 = 0;
   }
-  NtfsAccessCheck((_LIST_ENTRY *)a1, v13, *(__int64 **)(v11 + 176), 0LL, (__int64)Irp[0], v40, 1, 1, 0);
+  NtfsAccessCheck((_LIST_ENTRY *)a1, v13, *(__int64 **)(v11 + 176), 0LL, Irp[0], v40, 1, 1, 0);
   v43 = v39[4] | v39[5];
   v39[5] = v43;
   if ( (v43 & 0x2000000) != 0 )
@@ -1427,18 +1427,7 @@ LABEL_265:
     else
     {
       v138 = v134 ? 0 : **(_WORD **)v243 - Name->Length;
-      v137 = NtfsOpenNewAttr(
-               a1,
-               (__int64)Irp[0],
-               (__int64 **)Lcb,
-               v253,
-               v138,
-               v278,
-               a8,
-               1,
-               v130,
-               (unsigned __int8 *)&v233,
-               v13);
+      v137 = NtfsOpenNewAttr(a1, Irp[0], (__int64 **)Lcb, v253, v138, v278, a8, 1, v130, (unsigned __int8 *)&v233, v13);
       v136 = (__int64 *)(v13 + 104);
     }
     OwnerSecurityDescriptor = v137;
@@ -1477,7 +1466,7 @@ LABEL_265:
       }
       if ( *(int *)(*(_QWORD *)(v249 + 176) + 176LL) < 0 )
       {
-        if ( (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)Name, 0LL) < 0 )
+        if ( (int)TxfConvertMungedNameToTxfFileId(0LL, Name, 0LL) < 0 )
         {
           v143 = v249;
           goto LABEL_565;
@@ -1610,7 +1599,7 @@ LABEL_345:
         NtfsAssignSecurity(
           (_LIST_ENTRY *)a1,
           *(_QWORD *)(v249 + 176),
-          (__int64)Irp[0],
+          Irp[0],
           v245,
           (LARGE_INTEGER *)v263,
           Bcb,
@@ -1692,7 +1681,7 @@ LABEL_345:
             v158,
             (_FILE_FULL_EA_INFORMATION *)MasterIrp,
             *(_DWORD *)(*(_QWORD *)(v13 + 176) + 32LL),
-            (__int64)&Irp[0]->IoStatus);
+            &Irp[0]->IoStatus);
         }
         v164 = *(_QWORD *)(v13 + 224);
         if ( !v164 || (*(_WORD *)(v164 + 2) & 0x200) == 0 )
@@ -1788,7 +1777,7 @@ LABEL_376:
         *(_QWORD *)(v13 + 96) = v158;
         NtfsEncryptionCreateCallback(
           a1,
-          (__int64)Irp[0],
+          Irp[0],
           *(_QWORD *)(v13 + 104),
           *(_QWORD *)(v13 + 112),
           *(_QWORD *)(v11 + 176),
@@ -1864,7 +1853,7 @@ LABEL_376:
           {
             NtfsReportDirNotify(
               a1,
-              *(_QWORD *)(*(_QWORD *)(v13 + 112) + 72LL),
+              *(PFILE_OBJECT *)(*(_QWORD *)(v13 + 112) + 72LL),
               *v281,
               (unsigned __int16 *)(*(_QWORD *)(v13 + 112) + 16LL),
               *(unsigned __int16 *)(*(_QWORD *)(v13 + 112) + 32LL),

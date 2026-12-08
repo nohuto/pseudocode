@@ -30,10 +30,10 @@ __int64 __fastcall BroadcastDVRComponent::RegistryChangeNotificationCallback(Bro
   BroadcastDVRComponent *v13; // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+38h]
   unsigned int v15; // [rsp+80h] [rbp+40h] BYREF
-  volatile signed __int32 *v16; // [rsp+88h] [rbp+48h] BYREF
+  BroadcastDVRComponent *v16; // [rsp+88h] [rbp+48h] BYREF
 
   v15 = 0;
-  v16 = (volatile signed __int32 *)this;
+  v16 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v16);
   v2 = 0;
   v3 = 0;
@@ -149,11 +149,11 @@ LABEL_3:
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v13);
   v4 = *((_DWORD *)this + 60);
   v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_ada185189abb389ce449ddc8fe061d95_____lambda_ada185189abb389ce449ddc8fe061d95___(
-         &v16,
+         (volatile signed __int32 **)&v16,
          v12);
   v6 = (__int64)*v5;
   *v5 = 0LL;
-  v7 = v16;
+  v7 = (volatile signed __int32 *)v16;
   if ( v16 )
   {
     v16 = 0LL;

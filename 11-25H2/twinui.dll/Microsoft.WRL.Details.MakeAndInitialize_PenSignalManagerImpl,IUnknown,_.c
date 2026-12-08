@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<PenSignalManagerIm
   PenSignalManagerImpl *v2; // rax
   PenSignalManagerImpl *v3; // rbx
   int v4; // edi
-  __int64 (__fastcall *v5)(__int64, __int64, _QWORD *); // rax
+  __int64 (__fastcall *v5)(__int64, GUID *, _QWORD *); // rax
   int v6; // eax
 
   *a1 = 0LL;
@@ -36,17 +36,17 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<PenSignalManagerIm
   }
   else
   {
-    v5 = **(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))v3;
+    v5 = **(__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))v3;
     if ( v5 == Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IPenSignalManager,Microsoft::WRL::FtmBase>> )
     {
       v6 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IPenSignalManager,Microsoft::WRL::FtmBase>>(
              (__int64)v3,
-             (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+             &GUID_00000000_0000_0000_c000_000000000046,
              a1);
     }
     else
     {
-      v6 = v5((__int64)v3, (__int64)&GUID_00000000_0000_0000_c000_000000000046, a1);
+      v6 = v5((__int64)v3, &GUID_00000000_0000_0000_c000_000000000046, a1);
     }
     v4 = v6;
     (*(void (__fastcall **)(PenSignalManagerImpl *))(*(_QWORD *)v3 + 16LL))(v3);

@@ -22,7 +22,7 @@ __int64 __fastcall CD3DDevice::CreateCompositionSwapChain(
         unsigned int a5,
         struct ICompositionSwapChain **a6)
 {
-  int LockCount; // ebx
+  LONG LockCount; // ebx
   int DXGIFactory; // eax
   __int64 v11; // rbx
   __int64 (__fastcall *v12)(__int64, ULONG_PTR, HANDLE, struct D2D_SIZE_U *, _QWORD, __int64 **); // rdi

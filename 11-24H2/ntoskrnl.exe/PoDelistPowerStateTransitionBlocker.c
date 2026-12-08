@@ -36,7 +36,7 @@ __int64 PoDelistPowerStateTransitionBlocker()
     }
     else
     {
-      v1 = (PVOID *)((char *)&PopStateTransitonBlameStack + 48 * (unsigned int)dword_140F0E1C0);
+      v1 = (PVOID *)&PopStateTransitonBlameStack[3 * (unsigned int)dword_140F0E1C0];
       ObfDereferenceObject(v1[1]);
       ObfDereferenceObject(*v1);
       *(_OWORD *)v1 = 0LL;
@@ -44,7 +44,7 @@ __int64 PoDelistPowerStateTransitionBlocker()
       *((_OWORD *)v1 + 2) = 0LL;
       --dword_140F0E1C0;
     }
-    PopReleaseRwLock((signed __int64 *)&xmmword_140F0E1C8);
+    PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0E1C8);
   }
   return v0;
 }

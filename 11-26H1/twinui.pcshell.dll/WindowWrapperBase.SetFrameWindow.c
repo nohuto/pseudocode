@@ -24,7 +24,7 @@ __int64 __fastcall WindowWrapperBase::SetFrameWindow(__int64 a1, __int64 a2, int
   v12 = a3;
   v11 = a2;
   v3 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v9,
+         (HSTRING_HEADER *)v9,
          a1 - 56,
          (__int64)&v11,
          (__int64)&v12);

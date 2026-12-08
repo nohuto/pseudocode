@@ -17,7 +17,7 @@ __int64 __fastcall std::vector<CProcessingModeParameters::AudioEffectState>::_Em
         _BYTE *a2,
         __int64 a3)
 {
-  __int64 v6; // rsi
+  signed __int64 v6; // rsi
   unsigned __int64 v7; // rax
   __int64 v8; // r15
   unsigned __int64 v9; // r12

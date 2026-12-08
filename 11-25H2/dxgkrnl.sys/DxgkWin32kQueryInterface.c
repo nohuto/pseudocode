@@ -60,7 +60,7 @@ __int64 __fastcall DxgkWin32kQueryInterface(struct _DXGKWIN32K_INTERFACE *a1, un
     *((_QWORD *)a1 + 40) = DxgkConvertDisplayConfigCScalingToDdiScaling;
     *((_QWORD *)a1 + 41) = DxgkGetGlobalRawmodeFlag;
     *((_QWORD *)a1 + 42) = DxgkSetGlobalRawmodeFlag;
-    *((_QWORD *)a1 + 43) = &DxgkQueryModeListCacheLuid;
+    *((_QWORD *)a1 + 43) = DxgkQueryModeListCacheLuid;
     *((_QWORD *)a1 + 44) = DxgkThreadCallout;
     *((_QWORD *)a1 + 45) = DxgkSessionConnected;
     *((_QWORD *)a1 + 46) = DxgkPreSessionDisconnected;
@@ -89,14 +89,14 @@ __int64 __fastcall DxgkWin32kQueryInterface(struct _DXGKWIN32K_INTERFACE *a1, un
     *((_QWORD *)a1 + 69) = DxgkConvertLegacyQDCAdapterAndIdToActual;
     *((_QWORD *)a1 + 70) = DxgkDisplayOnOff;
     *((_QWORD *)a1 + 71) = DxgkIsVirtualizationDisabledForTarget;
-    *((_QWORD *)a1 + 72) = &DxgkIsSourceInHardwareClone;
+    *((_QWORD *)a1 + 72) = DxgkIsSourceInHardwareClone;
     *((_QWORD *)a1 + 73) = DxgkProcessLockScreen;
     *((_QWORD *)a1 + 76) = DxgkUpdateDpiInfoForNewOverride;
     *((_QWORD *)a1 + 77) = DxgkInitializeDpi;
     *((_QWORD *)a1 + 78) = DxgkGetDpiOverrideForSource;
     *((_QWORD *)a1 + 79) = DxgkGetLegacyDpiInfo;
-    *((_QWORD *)a1 + 80) = &DxgkWin32kSetPointerPosition;
-    *((_QWORD *)a1 + 81) = &DxgkWin32kSetPointerShape;
+    *((_QWORD *)a1 + 80) = DxgkWin32kSetPointerPosition;
+    *((_QWORD *)a1 + 81) = DxgkWin32kSetPointerShape;
     *((_QWORD *)a1 + 104) = DxgkWin32kSetDDAPointer;
     *((_QWORD *)a1 + 82) = DxgkGetUseHWGPUInRemoteSession;
     *((_QWORD *)a1 + 84) = DxgkGetMonitorEdid;
@@ -110,7 +110,7 @@ __int64 __fastcall DxgkWin32kQueryInterface(struct _DXGKWIN32K_INTERFACE *a1, un
     *((_QWORD *)a1 + 89) = DxgkEnumerateModesForPathsModality;
     *((_QWORD *)a1 + 90) = DxgCreateLiveDumpWithWdLogs;
     *((_QWORD *)a1 + 93) = DxgkCheckDisplayState;
-    *((_QWORD *)a1 + 94) = &DxgkSetKernelDisplayPolicy;
+    *((_QWORD *)a1 + 94) = DxgkSetKernelDisplayPolicy;
     *((_QWORD *)a1 + 95) = DxgkSendDisplayBrokerMessage;
     *((_QWORD *)a1 + 96) = DxgkGetWddmRemoteSessionGdiViewRange;
     *((_QWORD *)a1 + 97) = DxgkGetVirtualRefreshRateInfo;

@@ -58,7 +58,7 @@ __int64 __fastcall IPsecCreateFwdStateHelper(__int64 a1, int a2, _QWORD *a3)
     || (v6 = 1,
         WfpRestructureHashtable(&gIPsecFwdStateTable),
         (started = WfpStartTimer(
-                     (__int64)&IPsecVerifyFwdStateIdleCallback,
+                     (__int64)IPsecVerifyFwdStateIdleCallback,
                      *((_DWORD *)v8 + 52),
                      (_LIST_ENTRY *)v8,
                      dword_1C0224780,

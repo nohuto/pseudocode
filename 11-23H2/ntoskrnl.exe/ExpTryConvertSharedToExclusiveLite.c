@@ -27,11 +27,11 @@ char ExpTryConvertSharedToExclusiveLite()
   memset(&LockHandle, 0, sizeof(LockHandle));
   CurrentThread = (__int64)KeGetCurrentThread();
   KeAcquireInStackQueuedSpinLock(&CmpRegistryLock.SpinLock, &LockHandle);
-  v1 = ExpTryUpgradeResource((__int64)&CmpRegistryLock);
+  v1 = ExpTryUpgradeResource(&CmpRegistryLock);
   if ( v1 )
   {
     v2 = (CurrentThread & 3) != 0 ? 0 : *(unsigned __int8 *)(CurrentThread + 1120);
-    v3 = (OWNER_ENTRY *)ExpFindCurrentThread((__int64)&CmpRegistryLock, CurrentThread, &LockHandle, 0, 0, v2);
+    v3 = (OWNER_ENTRY *)ExpFindCurrentThread(&CmpRegistryLock, CurrentThread, &LockHandle, 0, 0, v2);
     if ( v3 != &CmpRegistryLock.OwnerEntry )
     {
       CmpRegistryLock.OwnerEntry = *v3;
@@ -39,7 +39,7 @@ char ExpTryConvertSharedToExclusiveLite()
       *v3 = 0LL;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

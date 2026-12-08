@@ -20,74 +20,72 @@
 
 void __fastcall RFONTOBJ::vMakeInactive(RFONTOBJ *this)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  unsigned int v4; // ecx
-  struct RFONT **v5; // rbx
-  int v6; // esi
+  __int64 v2; // rcx
+  unsigned int v3; // ecx
+  struct RFONT **v4; // rbx
+  int v5; // esi
   int InactiveHelper; // eax
-  __int64 v8; // rdx
-  struct RFONT *v9; // rcx
-  int v10; // ebp
-  __int64 v11; // rbx
-  __int64 v12; // rdi
-  __int64 v13[2]; // [rsp+20h] [rbp-98h] BYREF
-  struct RFONT *v14[14]; // [rsp+30h] [rbp-88h] BYREF
+  struct RFONT *v7; // rcx
+  int v8; // ebp
+  __int64 v9; // rbx
+  __int64 v10; // rdi
+  __int64 v11[2]; // [rsp+20h] [rbp-98h] BYREF
+  struct RFONT *v12[14]; // [rsp+30h] [rbp-88h] BYREF
 
-  memset_0(v14, 0, sizeof(v14));
+  memset_0(v12, 0, sizeof(v12));
   if ( *(_QWORD *)this )
   {
-    v13[0] = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v3, v2) + 96) + 20328LL);
+    v11[0] = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v2) + 96) + 20328LL);
     GreAcquireSemaphoreCommon<18,void (*)(HSEMAPHORE__ *)>(
       (void (__fastcall *)(__int64))GreAcquireSemaphoreInternal,
-      v13[0]);
+      v11[0]);
     if ( *(int *)(*(_QWORD *)this + 668LL) <= 0 )
     {
-      SEMOBJ<18>::vUnlock(v13);
+      SEMOBJ<18>::vUnlock(v11);
       return;
     }
-    SEMOBJ<18>::vUnlock(v13);
-    v4 = *(_DWORD *)(*(_QWORD *)this + 848LL);
-    if ( v4 > 0xA )
+    SEMOBJ<18>::vUnlock(v11);
+    v3 = *(_DWORD *)(*(_QWORD *)this + 848LL);
+    if ( v3 > 0xA )
     {
-      v5 = (struct RFONT **)PALLOCMEM(8 * v4 + 32, 1718382187LL);
-      if ( !v5 )
+      v4 = (struct RFONT **)PALLOCMEM(8 * v3 + 32, 1718382187LL);
+      if ( !v4 )
       {
         return;
       }
-      v6 = 1;
+      v5 = 1;
     }
     else
     {
-      v5 = v14;
-      v6 = 0;
+      v4 = v12;
+      v5 = 0;
     }
-    InactiveHelper = RFONTOBJ::bMakeInactiveHelper(this, v5);
-    v9 = *v5;
-    v10 = InactiveHelper;
-    if ( *v5 )
+    InactiveHelper = RFONTOBJ::bMakeInactiveHelper(this, v4);
+    v7 = *v4;
+    v8 = InactiveHelper;
+    if ( *v4 )
     {
-      v12 = 0LL;
+      v10 = 0LL;
       do
       {
-        v13[0] = (__int64)v9;
-        RFONTOBJ::bMakeInactiveHelper((RFONTOBJ *)v13, 0LL);
-        v13[0] = 0LL;
-        RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v13);
-        v9 = v5[++v12];
+        v11[0] = (__int64)v7;
+        RFONTOBJ::bMakeInactiveHelper((RFONTOBJ *)v11, 0LL);
+        v11[0] = 0LL;
+        RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v11);
+        v7 = v4[++v10];
       }
-      while ( v9 );
+      while ( v7 );
     }
-    if ( v6 )
+    if ( v5 )
     {
-      Win32FreePool(v5);
+      Win32FreePool(v4);
     }
-    if ( v10 )
+    if ( v8 )
     {
-      v11 = *(_QWORD *)(W32GetSessionState(v9, v8) + 96);
-      GreAcquirePushLockShared2<16,0>(v11 + 4864);
-      _InterlockedDecrement((volatile signed __int32 *)(v11 + 13500));
-      GreReleasePushLockShared2<16,0>(v11 + 4864);
+      v9 = *(_QWORD *)(W32GetSessionState(v7) + 96);
+      GreAcquirePushLockShared2<16,0>(v9 + 4864);
+      _InterlockedDecrement((volatile signed __int32 *)(v9 + 13500));
+      GreReleasePushLockShared2<16,0>(v9 + 4864);
     }
   }
 }

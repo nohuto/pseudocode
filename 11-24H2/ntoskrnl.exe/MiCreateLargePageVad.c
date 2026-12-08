@@ -15,18 +15,18 @@
  *     UNLOCK_ADDRESS_SPACE_SHARED
  */
 
-__int64 __fastcall MiCreateLargePageVad(unsigned __int64 a1, __int64 a2, void *a3)
+__int64 __fastcall MiCreateLargePageVad(unsigned __int64 a1, __int64 a2, void *a3, __int64 a4)
 {
-  int v3; // r15d
+  int v4; // r15d
   __int64 Pool; // rbx
   struct _KTHREAD *CurrentThread; // r14
   _KPROCESS *Process; // r12
-  __int64 v10; // rcx
-  unsigned __int64 v11; // rbp
-  int v12; // r9d
-  int v14; // esi
+  __int64 v11; // rcx
+  unsigned __int64 v12; // rbp
+  int v13; // r9d
+  int v15; // esi
 
-  v3 = 1;
+  v4 = 1;
   Pool = 1LL;
   if ( (*(_DWORD *)(a2 + 48) & 0x200000) != 0 )
   {
@@ -42,9 +42,9 @@ __int64 __fastcall MiCreateLargePageVad(unsigned __int64 a1, __int64 a2, void *a
       return 3221225626LL;
     }
   }
-  v10 = *(unsigned int *)(a2 + 52);
-  v11 = v10 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 32);
-  if ( !v11 )
+  v11 = *(unsigned int *)(a2 + 52);
+  v12 = v11 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 32);
+  if ( !v12 )
   {
     if ( !a3 )
     {
@@ -52,7 +52,7 @@ __int64 __fastcall MiCreateLargePageVad(unsigned __int64 a1, __int64 a2, void *a
     }
     goto LABEL_7;
   }
-  if ( (unsigned int)MiChargeProcessPhysicalPages(a1, v10 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 32)) )
+  if ( (unsigned int)MiChargeProcessPhysicalPages(a1, v11 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 32)) )
   {
     if ( a3 )
     {
@@ -63,33 +63,33 @@ LABEL_9:
       if ( Pool )
       {
         *(_DWORD *)(Pool + 80) = 16;
-        MiInsertVadEvent(a2, (unsigned __int64 *)Pool, 0);
+        MiInsertVadEvent(a2, (_SLIST_ENTRY *)Pool, 0);
       }
       return 0LL;
     }
-    if ( v12 || Process != (_KPROCESS *)a1 )
+    if ( v13 || Process != (_KPROCESS *)a1 )
     {
-      v3 = 0;
+      v4 = 0;
     }
     else
     {
       LOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, a1);
     }
-    v14 = MiChargeFullProcessCommitment(a1, v11);
-    if ( v3 )
+    v15 = MiChargeFullProcessCommitment(a1, v12);
+    if ( v4 )
     {
       UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, a1);
     }
-    if ( v14 >= 0 )
+    if ( v15 >= 0 )
     {
       goto LABEL_9;
     }
-    _InterlockedAdd64((volatile signed __int64 *)(a1 + 1392), -(__int64)v11);
+    _InterlockedAdd64((volatile signed __int64 *)(a1 + 1392), -(__int64)v12);
     if ( Pool )
     {
       ExFreePoolWithTag((PVOID)Pool, 0);
     }
-    return (unsigned int)v14;
+    return (unsigned int)v15;
   }
   else
   {

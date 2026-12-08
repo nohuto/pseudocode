@@ -8,10 +8,10 @@
  *     RawEndOperation
  */
 
-__int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall RawQueryInformation(__int64 a1, IRP *a2, __int64 a3)
 {
   BOOLEAN v6; // al
-  __int64 v7; // rdx
+  ULONG_PTR v7; // rdx
   unsigned int v8; // ebx
 
   v6 = RawBeginOperation(a1, *(_QWORD *)(a3 + 48));
@@ -24,14 +24,14 @@ __int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
       {
         v8 = 0;
         v7 = 8LL;
-        **(_QWORD **)(a2 + 24) = *(_QWORD *)(*(_QWORD *)(a3 + 48) + 104LL);
+        *(_QWORD *)a2->AssociatedIrp.MasterIrp = *(_QWORD *)(*(_QWORD *)(a3 + 48) + 104LL);
         *(_DWORD *)(a3 + 8) -= 8;
       }
       else
       {
         v8 = -2147483643;
       }
-      *(_QWORD *)(a2 + 56) = v7;
+      a2->IoStatus.Information = v7;
     }
     else
     {
@@ -43,7 +43,7 @@ __int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
   {
     v8 = -1073741202;
   }
-  *(_DWORD *)(a2 + 48) = v8;
-  IofCompleteRequest((PIRP)a2, 1);
+  a2->IoStatus.Status = v8;
+  IofCompleteRequest(a2, 1);
   return v8;
 }

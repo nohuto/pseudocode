@@ -37,7 +37,7 @@ __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPo
       1u,
       &v13);
   }
-  LoadStringW(&_ImageBase, 0x1591u, Buffer, 128);
+  LoadStringW((HINSTANCE)&_ImageBase, 0x1591u, Buffer, 128);
   v13.Ptr = 0LL;
   v7 = CreateSettingsPopup((__int64)Buffer, (__int64)a2, &v13);
   Ptr = (struct IPopupWindow *)v13.Ptr;

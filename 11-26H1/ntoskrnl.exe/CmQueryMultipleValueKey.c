@@ -88,7 +88,7 @@ __int64 __fastcall CmQueryMultipleValueKey(
   unsigned __int64 v61; // [rsp+98h] [rbp-B0h]
   unsigned int v62[2]; // [rsp+A0h] [rbp-A8h] BYREF
   char *v63; // [rsp+A8h] [rbp-A0h] BYREF
-  BOOL v64; // [rsp+B0h] [rbp-98h]
+  int v64; // [rsp+B0h] [rbp-98h]
   unsigned int v65; // [rsp+B4h] [rbp-94h]
   int v66; // [rsp+B8h] [rbp-90h]
   ULONG_PTR v67; // [rsp+C0h] [rbp-88h]
@@ -302,7 +302,7 @@ LABEL_32:
     {
       v27 = v19;
       v68 = v19;
-      if ( v64 )
+      if ( (_BYTE)v64 )
       {
         CmpFindNameInList(v19, (int *)(v12 + 280), (unsigned __int8 **)v31, 0LL, 0LL, &v48);
         ValueByName = v48;

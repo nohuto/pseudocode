@@ -95,18 +95,18 @@ __int64 __fastcall CDesktopBrowser::SetDesktopXamlIslandWorkAreas(CDesktopBrowse
   __int64 *v38; // rdi
   struct IUnknownVtbl *v39; // rcx
   int v40; // [rsp+20h] [rbp-298h] BYREF
-  __int64 *v41; // [rsp+28h] [rbp-290h] BYREF
+  struct IUnknownVtbl *v41; // [rsp+28h] [rbp-290h] BYREF
   __int64 (__fastcall ***v42)(_QWORD, void *, __int64 *); // [rsp+30h] [rbp-288h] BYREF
-  void (__fastcall ***v43)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-280h] BYREF
+  struct IUnknown v43; // [rsp+38h] [rbp-280h] BYREF
   void (__fastcall ***v44)(_QWORD, __int64 *, __int64 *); // [rsp+40h] [rbp-278h] BYREF
   __int64 (__fastcall ***v45)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-270h] BYREF
   __int64 (__fastcall ***v46[2])(_QWORD, void *, __int64 *); // [rsp+50h] [rbp-268h] BYREF
   __int128 v47; // [rsp+60h] [rbp-258h] BYREF
   __int64 (__fastcall ***v48)(_QWORD, void *, _QWORD **); // [rsp+70h] [rbp-248h] BYREF
-  __int64 *v49; // [rsp+78h] [rbp-240h] BYREF
-  __int64 *v50; // [rsp+80h] [rbp-238h] BYREF
-  __int64 *v51; // [rsp+88h] [rbp-230h] BYREF
-  __int64 *v52; // [rsp+90h] [rbp-228h] BYREF
+  struct IUnknown v49; // [rsp+78h] [rbp-240h] BYREF
+  struct IUnknown v50; // [rsp+80h] [rbp-238h] BYREF
+  struct IUnknown v51; // [rsp+88h] [rbp-230h] BYREF
+  struct IUnknown v52; // [rsp+90h] [rbp-228h] BYREF
   winrt::Windows::UI::Composition::ICompositionEffectFactory *v53[2]; // [rsp+98h] [rbp-220h] BYREF
   __int64 v54; // [rsp+A8h] [rbp-210h]
   __int64 v55; // [rsp+B0h] [rbp-208h] BYREF
@@ -136,7 +136,7 @@ __int64 __fastcall CDesktopBrowser::SetDesktopXamlIslandWorkAreas(CDesktopBrowse
   __int64 *v79; // [rsp+178h] [rbp-140h] BYREF
   _QWORD v80[4]; // [rsp+180h] [rbp-138h] BYREF
   _BYTE v81[16]; // [rsp+1A0h] [rbp-118h] BYREF
-  __int64 *v82; // [rsp+1B0h] [rbp-108h] BYREF
+  struct IUnknownVtbl *v82; // [rsp+1B0h] [rbp-108h] BYREF
   __int64 *v83; // [rsp+1B8h] [rbp-100h] BYREF
   volatile signed __int32 *v84[2]; // [rsp+1C0h] [rbp-F8h] BYREF
   tagMONITORINFO mi; // [rsp+1D0h] [rbp-E8h] BYREF
@@ -216,7 +216,7 @@ __int64 __fastcall CDesktopBrowser::SetDesktopXamlIslandWorkAreas(CDesktopBrowse
         winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostChildWindow_WASDK2<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK>::Scale(
           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v83,
           v12);
-        v43 = 0LL;
+        v43.lpVtbl = 0LL;
         if ( CDesktopBrowser::IsXamlDesktopControllerEnabled(this) )
         {
           std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfo_______lambda_964381f84c060f99c0fa2109a7d400fc___(
@@ -262,7 +262,7 @@ __int64 __fastcall CDesktopBrowser::SetDesktopXamlIslandWorkAreas(CDesktopBrowse
                     &v62);
             winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
               v14,
-              (__int64 *)&v43);
+              &v43);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v62);
           }
           v15 = winrt::impl::consume_Microsoft_UI_Xaml_Controls_IPanel<winrt::Microsoft::UI::Xaml::Controls::Grid>::Children(
@@ -272,19 +272,19 @@ __int64 __fastcall CDesktopBrowser::SetDesktopXamlIslandWorkAreas(CDesktopBrowse
           if ( v16 )
           {
             v82 = 0LL;
-            (*(void (__fastcall **)(struct IUnknownVtbl *, void *, __int64 **))v16->QueryInterface)(
+            (*(void (__fastcall **)(struct IUnknownVtbl *, void *, struct IUnknownVtbl **))v16->QueryInterface)(
               v16,
               &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IUIElement>,
               &v82);
-            v49 = v82;
+            v49.lpVtbl = v82;
           }
           else
           {
-            v49 = 0LL;
+            v49.lpVtbl = 0LL;
           }
           winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
             v15,
-            (__int64 *)&v49);
+            &v49);
           winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v49);
           winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v63);
           winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v64);
@@ -323,14 +323,14 @@ __int64 __fastcall CDesktopBrowser::SetDesktopXamlIslandWorkAreas(CDesktopBrowse
       }
       else
       {
-        v41 = *(__int64 **)(v76[0] + 24LL);
+        v41 = *(struct IUnknownVtbl **)(v76[0] + 24LL);
         Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef((__int64 *)&v41);
         *(float *)&v47 = (float)mi.rcWork.left;
         *((float *)&v47 + 1) = (float)mi.rcWork.top;
         *((float *)&v47 + 2) = (float)(mi.rcWork.right - mi.rcWork.left);
         *((float *)&v47 + 3) = (float)(mi.rcWork.bottom - mi.rcWork.top);
         winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostChildWindow_WASDK<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow_WASDK>::Bounds(
-          &v41,
+          (__int64 **)&v41,
           &v47);
         GetIslandScaleFactorOverrideForMonitor(*v8);
         winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostChildWindow_WASDK2<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK>::Scale(
@@ -467,19 +467,19 @@ LABEL_47:
             if ( v34 )
             {
               v82 = 0LL;
-              (*(void (__fastcall **)(struct IUnknownVtbl *, void *, __int64 **))v34->QueryInterface)(
+              (*(void (__fastcall **)(struct IUnknownVtbl *, void *, struct IUnknownVtbl **))v34->QueryInterface)(
                 v34,
                 &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IUIElement>,
                 &v82);
-              v50 = v82;
+              v50.lpVtbl = v82;
             }
             else
             {
-              v50 = 0LL;
+              v50.lpVtbl = 0LL;
             }
             winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
               v33,
-              (__int64 *)&v50);
+              &v50);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v50);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v72);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v73);
@@ -515,15 +515,15 @@ LABEL_47:
               {
                 v82 = 0LL;
                 (**v44)(v44, (__int64 *)&winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IUIElement>, (__int64 *)&v82);
-                v51 = v82;
+                v51.lpVtbl = v82;
               }
               else
               {
-                v51 = 0LL;
+                v51.lpVtbl = 0LL;
               }
               winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
                 v37,
-                (__int64 *)&v51);
+                &v51);
               winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v51);
               winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v74);
             }
@@ -534,19 +534,19 @@ LABEL_47:
             if ( v39 )
             {
               v82 = 0LL;
-              (*(void (__fastcall **)(struct IUnknownVtbl *, void *, __int64 **))v39->QueryInterface)(
+              (*(void (__fastcall **)(struct IUnknownVtbl *, void *, struct IUnknownVtbl **))v39->QueryInterface)(
                 v39,
                 &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IUIElement>,
                 &v82);
-              v52 = v82;
+              v52.lpVtbl = v82;
             }
             else
             {
-              v52 = 0LL;
+              v52.lpVtbl = 0LL;
             }
             winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
               v38,
-              (__int64 *)&v52);
+              &v52);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v52);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v75);
             winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v56);

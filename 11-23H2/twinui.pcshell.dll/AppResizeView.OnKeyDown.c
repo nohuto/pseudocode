@@ -17,10 +17,9 @@ __int64 __fastcall AppResizeView::OnKeyDown(AppResizeView *this, volatile int *a
   int ScaleFactorForDevice; // eax
   int v8; // ecx
   int v9; // edx
-  int v10; // eax
+  LONG v10; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v12; // [rsp+30h] [rbp+8h] BYREF
-  int v13; // [rsp+34h] [rbp+Ch]
+  struct tagPOINT v12; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (int)a2;
   if ( *((_BYTE *)this + 64) )
@@ -49,8 +48,8 @@ __int64 __fastcall AppResizeView::OnKeyDown(AppResizeView *this, volatile int *a
     {
       v10 = *((_DWORD *)this + 17);
     }
-    v12 = v10;
-    v13 = *((_DWORD *)this + 28);
+    v12.x = v10;
+    v12.y = *((_DWORD *)this + 28);
     AppResizeView::UpdateAppResizeData((__int64)this - 32, &v12, 0);
     return 0LL;
   }

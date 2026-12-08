@@ -24,7 +24,7 @@ int *__fastcall wil::vector_range_nothrow<Windows::Foundation::Collections::IVec
     v5 = *a1;
     v6 = a1 + 4;
     v7 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)*a1 + 48LL);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 4);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 4));
     v8 = (_DWORD *)a1[2];
     result = (int *)v7(v5, a2, v6);
     *v8 = (_DWORD)result;

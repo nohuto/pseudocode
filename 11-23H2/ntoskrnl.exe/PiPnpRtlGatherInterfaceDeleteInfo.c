@@ -25,7 +25,7 @@ __int64 __fastcall PiPnpRtlGatherInterfaceDeleteInfo(_WORD *a1, char ***a2)
   int v11; // eax
   __int64 v13; // [rsp+60h] [rbp-49h] BYREF
   __int64 v14; // [rsp+68h] [rbp-41h] BYREF
-  __int128 v15; // [rsp+70h] [rbp-39h] BYREF
+  GUID v15; // [rsp+70h] [rbp-39h] BYREF
   wchar_t v16[40]; // [rsp+80h] [rbp-29h] BYREF
 
   v2 = 0LL;
@@ -67,7 +67,7 @@ LABEL_22:
     {
       goto LABEL_22;
     }
-    if ( PnpStringFromGuid((int *)&v15, v16) >= 0 )
+    if ( PnpStringFromGuid(&v15, v16) >= 0 )
     {
       v6 = PiDmGetObject(4, v16, *a2 + 1);
       if ( ((v6 + 0x80000000) & 0x80000000) == 0 && v6 != -1073741772 )
@@ -121,7 +121,7 @@ LABEL_22:
     {
       goto LABEL_22;
     }
-    v6 = PnpStringFromGuid((int *)&v15, v16);
+    v6 = PnpStringFromGuid(&v15, v16);
     if ( v6 < 0 )
     {
       goto LABEL_22;

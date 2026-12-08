@@ -29,46 +29,43 @@ void __fastcall CTouchProcessor::DetermineTouchpadPointerTargetWindow(
         struct tagPOINT *a9,
         struct CInputDest *a10)
 {
-  __int64 v12; // r8
-  char v13; // bl
-  char v14; // r13
-  char v15; // r15
-  struct CPointerInfoNode *v16; // r15
-  int *v17; // r13
-  int v18; // eax
-  __int64 v19; // r8
-  __int64 v20; // rdx
-  char v21; // di
-  __int64 v22; // r8
-  char v23; // r15
-  char v24; // bp
-  int *v25; // rsi
+  char v12; // bl
+  char v13; // r13
+  char v14; // r15
+  struct CPointerInfoNode *v15; // r15
+  int *v16; // r13
+  int v17; // eax
+  __int64 v18; // rdx
+  char v19; // di
+  __int64 v20; // r8
+  char v21; // r15
+  char v22; // bp
+  int *v23; // rsi
   __int64 UserSessionState; // rax
-  __int64 v27; // rax
+  __int64 v25; // rax
+  __int64 v26; // rax
+  char v27; // di
   __int64 v28; // rax
-  char v29; // di
-  __int64 v30; // rax
-  char v31; // r15
-  char v32; // bp
-  __int64 v33; // rax
-  struct tagPOINT *v34; // rsi
-  struct tagWND *v35; // rax
-  __int64 v36; // rcx
-  CInputDest *v37; // rax
-  __int64 v38; // rdx
-  __int64 v39; // r8
-  struct CInputDest *v41; // [rsp+48h] [rbp-F0h] BYREF
-  int *v42; // [rsp+50h] [rbp-E8h]
-  struct CPointerInfoNode *v43; // [rsp+58h] [rbp-E0h]
-  struct tagPOINT *v44; // [rsp+60h] [rbp-D8h]
-  _BYTE v45[128]; // [rsp+70h] [rbp-C8h] BYREF
+  char v29; // r15
+  char v30; // bp
+  __int64 v31; // rax
+  struct tagPOINT *v32; // rsi
+  struct tagWND *v33; // rax
+  __int64 v34; // rcx
+  CInputDest *v35; // rax
+  __int64 v36; // rdx
+  __int64 v37; // r8
+  struct CInputDest *v39; // [rsp+48h] [rbp-F0h] BYREF
+  int *v40; // [rsp+50h] [rbp-E8h]
+  struct CPointerInfoNode *v41; // [rsp+58h] [rbp-E0h]
+  struct tagPOINT *v42; // [rsp+60h] [rbp-D8h]
+  _BYTE v43[128]; // [rsp+70h] [rbp-C8h] BYREF
 
-  v43 = a4;
-  v41 = a2;
-  v44 = a9;
-  v42 = a8;
+  v41 = a4;
+  v39 = a2;
+  v42 = a9;
+  v40 = a8;
   CInputDest::~CInputDest(a10, (__int64)a2, (__int64)a3);
-  LOBYTE(v12) = 8;
   if ( (*((_DWORD *)a3 + 57) & 8) != 0 && !a6 )
   {
     *(_OWORD *)((char *)a5 + 600) = 0LL;
@@ -78,148 +75,103 @@ void __fastcall CTouchProcessor::DetermineTouchpadPointerTargetWindow(
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v23 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v23 = 0;
+      v21 = 0;
     }
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
-      || (v24 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+      || (v22 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
-      v24 = 0;
+      v22 = 0;
     }
-    if ( v23 || v24 )
+    if ( v21 || v22 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v12);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v23,
-        v24,
+        v21,
+        v22,
         *(void **)(UserSessionState + 70512),
         5u,
         4u,
         0x121u,
         (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
     }
-    v25 = v42;
-    CTouchProcessor::DeterminePointerTargetWindow(this, v41, v43, a5, a7, v42, a9, a10);
-    if ( (*((_DWORD *)v43 + 45) & 0x10000) != 0 )
+    v23 = v40;
+    CTouchProcessor::DeterminePointerTargetWindow(this, v39, v41, a5, a7, v40, a9, a10);
+    if ( (*((_DWORD *)v41 + 45) & 0x10000) != 0 )
     {
       *((_DWORD *)a5 + 150) = 1;
       if ( *(_DWORD *)a10 )
       {
         *((_QWORD *)a5 + 76) = CInputDest::GetWindowHandle(a10);
-        *((_DWORD *)a5 + 154) = *v25;
+        *((_DWORD *)a5 + 154) = *v23;
         *(struct tagPOINT *)((char *)a5 + 620) = *a9;
       }
     }
   }
   else
   {
-    v13 = 1;
+    v12 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v14 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v13 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    {
+      v13 = 0;
+    }
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
+      || (v14 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
       v14 = 0;
     }
-    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
-      || (v15 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    if ( v13 || v14 )
     {
-      v15 = 0;
-    }
-    if ( v14 || v15 )
-    {
-      v27 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v12);
+      v25 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v13,
         v14,
-        v15,
-        *(void **)(v27 + 70512),
+        *(void **)(v25 + 70512),
         5u,
         4u,
         0x122u,
         (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
     }
-    v16 = v43;
-    v17 = v42;
-    v41 = 0LL;
-    v18 = CTouchProcessor::RecheckPointerCapture(this, *((_QWORD *)v43 + 2), a7, &v41, v42);
-    v20 = 0LL;
-    if ( v18 )
+    v15 = v41;
+    v16 = v40;
+    v39 = 0LL;
+    v17 = CTouchProcessor::RecheckPointerCapture(this, *((_QWORD *)v41 + 2), a7, &v39, v40);
+    v18 = 0LL;
+    if ( v17 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v19 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v21 = 0;
+        v19 = 0;
       }
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
         || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
       {
-        v13 = 0;
+        v12 = 0;
       }
-      if ( v21 || v13 )
+      if ( v19 || v12 )
       {
-        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v19);
+        v26 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v21,
-          v13,
-          *(void **)(v28 + 70512),
+          v19,
+          v12,
+          *(void **)(v26 + 70512),
           5u,
           4u,
           0x123u,
           (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
       }
-      CTouchProcessor::GetPointerOffset(this, *((_WORD *)v16 + 86), v44);
-      CInputDest::operator=((__int64)a10, (__int64)v41, v22);
+      CTouchProcessor::GetPointerOffset(this, *((_WORD *)v15 + 86), v42);
+      CInputDest::operator=((__int64)a10, (__int64)v39, v20);
     }
     else if ( *((_DWORD *)a5 + 150) )
-    {
-      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v31 = 1, WPP_GLOBAL_Control->Level < 5u) )
-      {
-        v31 = 0;
-      }
-      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
-        || (v32 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
-      {
-        v32 = 0;
-      }
-      if ( v31 || v32 )
-      {
-        v33 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v19);
-        WPP_RECORDER_AND_TRACE_SF_(
-          WPP_GLOBAL_Control->Logger,
-          v31,
-          v32,
-          *(void **)(v33 + 70512),
-          5u,
-          4u,
-          0x125u,
-          (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
-        v20 = 0LL;
-      }
-      v34 = v44;
-      *v17 = 0;
-      LOBYTE(v20) = 1;
-      *v34 = 0LL;
-      v35 = (struct tagWND *)HMValidateHandleNoSecure(*((_QWORD *)a5 + 76), v20);
-      if ( v35 )
-      {
-        v36 = *((_QWORD *)v35 + 5);
-        if ( *(char *)(v36 + 20) >= 0 && *(char *)(v36 + 19) >= 0 )
-        {
-          *v17 = *((_DWORD *)a5 + 154);
-          *v34 = *(struct tagPOINT *)((char *)a5 + 620);
-          v37 = CInputDest::CInputDest((CInputDest *)v45, v35);
-          CInputDest::operator=(a10, v37);
-          CInputDest::~CInputDest((CInputDest *)v45, v38, v39);
-        }
-      }
-    }
-    else
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -228,18 +180,63 @@ void __fastcall CTouchProcessor::DetermineTouchpadPointerTargetWindow(
         v29 = 0;
       }
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
-        || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+        || (v30 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
       {
-        v13 = 0;
+        v30 = 0;
       }
-      if ( v29 || v13 )
+      if ( v29 || v30 )
       {
-        v30 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v19);
+        v31 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v29,
-          v13,
-          *(void **)(v30 + 70512),
+          v30,
+          *(void **)(v31 + 70512),
+          5u,
+          4u,
+          0x125u,
+          (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
+        v18 = 0LL;
+      }
+      v32 = v42;
+      *v16 = 0;
+      LOBYTE(v18) = 1;
+      *v32 = 0LL;
+      v33 = (struct tagWND *)HMValidateHandleNoSecure(*((_QWORD *)a5 + 76), v18);
+      if ( v33 )
+      {
+        v34 = *((_QWORD *)v33 + 5);
+        if ( *(char *)(v34 + 20) >= 0 && *(char *)(v34 + 19) >= 0 )
+        {
+          *v16 = *((_DWORD *)a5 + 154);
+          *v32 = *(struct tagPOINT *)((char *)a5 + 620);
+          v35 = CInputDest::CInputDest((CInputDest *)v43, v33);
+          CInputDest::operator=(a10, v35);
+          CInputDest::~CInputDest((CInputDest *)v43, v36, v37);
+        }
+      }
+    }
+    else
+    {
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
+        || (v27 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      {
+        v27 = 0;
+      }
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
+        || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+      {
+        v12 = 0;
+      }
+      if ( v27 || v12 )
+      {
+        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
+        WPP_RECORDER_AND_TRACE_SF_(
+          WPP_GLOBAL_Control->Logger,
+          v27,
+          v12,
+          *(void **)(v28 + 70512),
           5u,
           4u,
           0x124u,

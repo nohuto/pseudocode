@@ -130,7 +130,7 @@ void __fastcall TxfPrepareFileForTxfLogging(
       && *(_WORD *)(a3 + 190) != 1
       && !ExIsResourceAcquiredSharedLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(a4[3] + 184LL) + 104LL) + 64LL)) )
     {
-      NtfsAcquireSharedFcb(a1, *(_QWORD *)(a4[3] + 184LL), a4[3], 0);
+      NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a4[3] + 184LL), a4[3], 0);
       v12 = 1;
     }
     if ( a4 )
@@ -269,7 +269,7 @@ LABEL_6:
                   *(_DWORD *)(a5 + 156) &= ~0x400u;
                 }
                 NtfsAcquireExclusiveFcb(a1, v17, 0LL, 0);
-                NtfsAcquireSharedFcb(a1, v17, 0LL, 0);
+                NtfsAcquireSharedFcb((GUID *)a1, v17, 0LL, 0);
               }
             }
             else
@@ -342,7 +342,7 @@ LABEL_27:
                     0,
                     (__int64)v16,
                     (__int64)v16,
-                    (_OWORD *)Scb + 41);
+                    (UNICODE_STRING *)Scb + 41);
                   LOBYTE(v16) = 0;
                 }
                 TxfAllocateAndStoreNameForTxfLogging(

@@ -40,7 +40,7 @@ char __fastcall CDragVisual::_UpdateThumbnailRect(__int64 a1, int a2)
   LONG v25; // eax
   int v26; // r8d
   const struct Geometry::CRect *v27; // rdx
-  struct tagSIZE *v28; // rax
+  tagPOINT *v28; // rax
   BOOL v29; // r8d
   LONG *v30; // rax
   HWND v31; // rdx
@@ -76,9 +76,8 @@ char __fastcall CDragVisual::_UpdateThumbnailRect(__int64 a1, int a2)
   v2 = 0;
   *(_BYTE *)(a1 + 277) = 0;
   y = 0;
-  nNumber.x = 0;
+  nNumber = 0LL;
   v5 = 0;
-  nNumber.y = 0;
   x = 0;
   if ( !a2 )
   {
@@ -99,7 +98,7 @@ LABEL_7:
     LODWORD(ScaledPoint) = ScaledPoint[1];
     v59.x = v15;
     v59.y = (int)ScaledPoint;
-    v16 = Geometry::CPoint::ScreenToClient(&v60, v14, (LONG *)&v59);
+    v16 = Geometry::CPoint::ScreenToClient(&v60, v14, &v59);
     x = nNumber.x;
     v17 = v16;
     v18 = MulDiv(nNumber.x, *(_DWORD *)(a1 + 332), 100);
@@ -169,7 +168,7 @@ LABEL_20:
     LODWORD(v40) = v40[1];
     v59.x = v42;
     v59.y = (int)v40;
-    v43 = Geometry::CPoint::ScreenToClient(&v60, v41, (LONG *)&v59);
+    v43 = Geometry::CPoint::ScreenToClient(&v60, v41, &v59);
     x = nNumber.x;
     v44 = v43;
     v45 = MulDiv(nNumber.x, *(_DWORD *)(a1 + 332), 100);
@@ -182,7 +181,7 @@ LABEL_20:
     v59.y = v48 - nNumber.y / 2;
     v49 = &nNumber;
 LABEL_21:
-    v37 = Geometry::CPoint::ScreenToClient(v49, *(HWND *)(a1 + 152), (LONG *)p_nNumber);
+    v37 = Geometry::CPoint::ScreenToClient(v49, *(HWND *)(a1 + 152), p_nNumber);
     goto LABEL_22;
   }
   v9 = v8 - 1;
@@ -198,16 +197,16 @@ LABEL_21:
       v26,
       (int *)&v59,
       (const struct tagSIZE *)&nNumber);
-    v28 = (struct tagSIZE *)Geometry::CSize::MulDiv((int *)&v59, (int *)&nNumber, 125, 100);
+    v28 = (tagPOINT *)Geometry::CSize::MulDiv((int *)&v59, (int *)&nNumber, 125, 100);
     v29 = *(_DWORD *)(a1 + 148) == 6;
-    nNumber = (tagPOINT)*v28;
+    nNumber = *v28;
     v30 = CDragVisual::_GetScaledPoint(a1, &v60, v29);
     v31 = *(HWND *)(a1 + 152);
     v32 = *v30;
     LODWORD(v30) = v30[1];
     v59.x = v32;
     v59.y = (int)v30;
-    v33 = Geometry::CPoint::ScreenToClient(&v60, v31, (LONG *)&v59);
+    v33 = Geometry::CPoint::ScreenToClient(&v60, v31, &v59);
     x = nNumber.x;
     v34 = v33;
     v35 = MulDiv(nNumber.x, *(_DWORD *)(a1 + 332), 100);
@@ -215,7 +214,7 @@ LABEL_21:
     v5 = v34->x - v35;
     v59.x = 0;
     v59.y = *(_DWORD *)(a1 + 196);
-    v37 = Geometry::CPoint::ScreenToClient(&v60, v36, (LONG *)&v59);
+    v37 = Geometry::CPoint::ScreenToClient(&v60, v36, &v59);
     y = nNumber.y;
 LABEL_22:
     v2 = v37->y;
@@ -234,7 +233,7 @@ LABEL_22:
 LABEL_13:
     v51 = *(HWND *)(a1 + 152);
     nNumber.y = v25;
-    nNumber = *Geometry::CPoint::ScreenToClient(&v59, v51, (LONG *)&nNumber);
+    nNumber = *Geometry::CPoint::ScreenToClient(&v59, v51, &nNumber);
     v5 = nNumber.x;
     v2 = nNumber.y;
     goto LABEL_23;

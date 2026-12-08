@@ -26,7 +26,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementati
 {
   __int64 *v6; // rdi
   __int64 *v7; // r15
-  __int64 v8; // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager *v9; // rax
   __int64 v10; // rcx
   __int64 v11; // r8
@@ -34,10 +34,10 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementati
   __int64 *i; // rbx
   __int64 *j; // r15
   __int64 *v15; // r15
-  __int64 *v16; // rax
+  struct IUnknown *v16; // rax
   __int64 *v17; // rdx
-  __int64 v18; // rax
-  __int64 v20; // [rsp+70h] [rbp+40h] BYREF
+  IUnknownVtbl *v18; // rax
+  struct IUnknown v20; // [rsp+70h] [rbp+40h] BYREF
   __int64 *v21; // [rsp+78h] [rbp+48h]
   void (__fastcall ***v22)(_QWORD, const char *, __int64 *); // [rsp+88h] [rbp+58h] BYREF
 
@@ -49,23 +49,23 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementati
   while ( v6 != v7 )
   {
     winrt::weak_ref<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager>::get(v6, &v20);
-    v8 = v20;
-    if ( v20 && winrt::Windows::Foundation::operator==((float *)(v20 + 32), a3) )
+    lpVtbl = v20.lpVtbl;
+    if ( v20.lpVtbl && winrt::Windows::Foundation::operator==((float *)&v20.lpVtbl[1].AddRef, a3) )
     {
-      v20 = 0LL;
+      v20.lpVtbl = 0LL;
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
       goto LABEL_8;
     }
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
     ++v6;
   }
-  v8 = 0LL;
+  lpVtbl = 0LL;
 LABEL_8:
-  v20 = v8;
+  v20.lpVtbl = lpVtbl;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v20);
-  if ( v20 )
+  if ( v20.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
   }
   if ( a1 )
   {
@@ -110,22 +110,22 @@ LABEL_8:
         *(_QWORD *)(a1 + 16) = i;
       }
     }
-    v16 = winrt::Windows::Internal::Shell::SnapComponent::implementation::ExtensionCache::TryGetForWorkArea<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>>(
-            a1,
-            &v20,
-            v11,
-            a3);
+    v16 = (struct IUnknown *)winrt::Windows::Internal::Shell::SnapComponent::implementation::ExtensionCache::TryGetForWorkArea<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>>(
+                               a1,
+                               &v20,
+                               v11,
+                               a3);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, v16);
-    if ( v20 )
+    if ( v20.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
     }
     if ( !*a2 )
     {
       winrt::Windows::Foundation::IUnknown::operator=(a2, (__int64 *)&v22);
-      v20 = 0LL;
+      v20.lpVtbl = 0LL;
       winrt::weak_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::from_com_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource const &>(
-        &v20,
+        (__int64 *)&v20,
         &v22);
       v17 = *(__int64 **)(a1 + 16);
       if ( v17 == *(__int64 **)(a1 + 24) )
@@ -133,18 +133,18 @@ LABEL_8:
         std::vector<winrt::weak_ref<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager>>::_Emplace_reallocate<winrt::weak_ref<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager>>(
           (__int64 **)(a1 + 8),
           v17,
-          &v20);
+          (__int64 *)&v20);
       }
       else
       {
-        v18 = v20;
-        v20 = 0LL;
-        *v17 = v18;
+        v18 = v20.lpVtbl;
+        v20.lpVtbl = 0LL;
+        *v17 = (__int64)v18;
         *(_QWORD *)(a1 + 16) += 8LL;
       }
-      if ( v20 )
+      if ( v20.lpVtbl )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
       }
     }
     ReleaseSRWLockExclusive((PSRWLOCK)a1);

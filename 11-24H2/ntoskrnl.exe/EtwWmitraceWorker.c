@@ -20,7 +20,7 @@
 
 void EtwWmitraceWorker()
 {
-  __int64 v0; // rdi
+  struct _ETW_SILODRIVERSTATE *v0; // rdi
   int SiloBySessionId; // ebx
   int v2; // eax
   unsigned int v3; // ebx
@@ -51,11 +51,11 @@ void EtwWmitraceWorker()
     {
       goto LABEL_34;
     }
-    v0 = *(_QWORD *)(*(_QWORD *)(v8 + 1504) + 832LL);
+    v0 = *(struct _ETW_SILODRIVERSTATE **)(*(_QWORD *)(v8 + 1504) + 832LL);
   }
   else
   {
-    v0 = EtwpHostSiloState;
+    v0 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
   }
   switch ( EtwWmitraceWork )
   {
@@ -92,7 +92,7 @@ void EtwWmitraceWorker()
       break;
     case 2:
       EtwpPrepareWmitraceLoggerInfo(&v10);
-      v2 = EtwpQueryTrace(v0, &v10);
+      v2 = EtwpQueryTrace((__int64)v0, &v10);
       SiloBySessionId = v2;
       if ( v2 < 0 )
       {
@@ -107,14 +107,14 @@ void EtwWmitraceWorker()
       break;
     case 3:
       EtwpPrepareWmitraceLoggerInfo(&v10);
-      v2 = EtwpQueryTrace(v0, &v10);
+      v2 = EtwpQueryTrace((__int64)v0, &v10);
       SiloBySessionId = v2;
       if ( v2 < 0 )
       {
         goto LABEL_24;
       }
       v16 |= 0x80000u;
-      updated = EtwpUpdateTrace(v0, (__int64)&v10);
+      updated = EtwpUpdateTrace((__int64)v0, (__int64)&v10);
       SiloBySessionId = updated;
       if ( updated < 0 )
       {
@@ -129,7 +129,7 @@ void EtwWmitraceWorker()
         break;
       }
       EtwpPrepareWmitraceLoggerInfo(&v10);
-      v2 = EtwpQueryTrace(v0, &v10);
+      v2 = EtwpQueryTrace((__int64)v0, &v10);
       SiloBySessionId = v2;
       if ( v2 >= 0 )
       {

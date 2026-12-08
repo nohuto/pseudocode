@@ -16,7 +16,7 @@ __int64 __fastcall MiCloneCaptureVadCommit(__int64 a1)
   _QWORD *Pool; // rax
   _QWORD *v3; // rdi
   int v5; // ebp
-  unsigned __int64 *v6; // r12
+  _MMSUPPORT_FULL *v6; // r12
   unsigned __int64 v7; // rsi
   unsigned __int64 v8; // r14
   LONG *SharedVm; // rbx
@@ -43,13 +43,13 @@ __int64 __fastcall MiCloneCaptureVadCommit(__int64 a1)
   Pool[1] = 0LL;
   *Pool = 0LL;
   v5 = 0;
-  v6 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v6 = (_MMSUPPORT_FULL *)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
   v7 = 8 * ((*(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32)) & 0xFFFFFFFFFLL)
      - 0x98000000000LL;
   v21 = 8 * ((*(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32)) & 0xFFFFFFFFFLL)
       - 0x98000000000LL;
   v8 = v21;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)v6);
+  SharedVm = (LONG *)MiGetSharedVm(v6);
   v10 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   v11 = v10;
@@ -86,7 +86,7 @@ LABEL_14:
     }
     if ( v14 == 16 )
     {
-      MiUnlockWorkingSetExclusive((__int64)v6, v11);
+      MiUnlockWorkingSetExclusive(v6, v11);
       v18 = MiAllocatePool(64LL, 0x90uLL, 0x6356694Du);
       if ( !v18 )
       {
@@ -96,7 +96,7 @@ LABEL_14:
       v18[1] = 0LL;
       *v18 = v3;
       v3 = v18;
-      v19 = (LONG *)MiGetSharedVm((__int64)v6);
+      v19 = (LONG *)MiGetSharedVm(v6);
       ExAcquireSpinLockExclusive(v19);
       v19[1] = 0;
     }
@@ -105,7 +105,7 @@ LABEL_13:
     goto LABEL_14;
   }
 LABEL_15:
-  MiUnlockWorkingSetExclusive((__int64)v6, v11);
+  MiUnlockWorkingSetExclusive(v6, v11);
 LABEL_16:
   *(_QWORD *)(a1 + 8) = v3;
   if ( v5 < 0 )

@@ -15,19 +15,19 @@ void __fastcall XamlLauncherState::CompleteAutoInvokeTestIfNecessary(XamlLaunche
 {
   volatile signed __int32 **v1; // rsi
   __int64 v3; // rbx
-  volatile signed __int32 *v4; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v4; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = (volatile signed __int32 **)((char *)this + 1000);
   if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)this + 125) )
   {
-    std::chrono::steady_clock::now((__int64 *)&v4);
-    v3 = ((__int64)v4 - *((_QWORD *)this + 128)) / 1000000;
+    std::chrono::steady_clock::now(&v4);
+    v3 = ((__int64)v4.Ptr - *((_QWORD *)this + 128)) / 1000000;
     *((_QWORD *)*tip2::tip_test<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::operator->(
                    v1,
-                   &v4)
+                   (volatile signed __int32 **)&v4)
     + 35) = v3;
-    tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>(&v4);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v1);
+    tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>((volatile signed __int32 **)&v4);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)v1);
     *((GUID *)this + 63) = GUID_NULL;
   }
 }

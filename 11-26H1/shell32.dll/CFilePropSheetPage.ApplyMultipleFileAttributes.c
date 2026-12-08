@@ -88,7 +88,7 @@ LABEL_12:
     *(_OWORD *)((char *)this + 1304) = *(_OWORD *)((char *)this + 1332);
     *(_OWORD *)((char *)this + 1316) = *((_OWORD *)this + 84);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 178);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 178);
   SHChangeNotify(0, 0x1000u, 0LL, 0LL);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&dwItem1);
   return v2;

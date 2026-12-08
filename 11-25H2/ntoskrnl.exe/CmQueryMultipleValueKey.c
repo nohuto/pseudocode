@@ -141,7 +141,7 @@ __int64 __fastcall CmQueryMultipleValueKey(
   if ( *(_QWORD *)(a1 + 56) || *(_QWORD *)(a1 + 64) )
   {
     CmpLockKcbShared(v12);
-    if ( CmpIsKeyDeletedForKeyBody(a1, 0LL) )
+    if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) )
     {
       v15 = (*(_DWORD *)(a1 + 48) & 1) != 0 ? 0x2A9 : 0;
       CmpUnlockKcb(v12);
@@ -164,7 +164,7 @@ LABEL_7:
     v68 = v10;
   }
   CmpLockTwoKcbsShared(v10, v12);
-  if ( CmpIsKeyDeletedForKeyBody(a1, (__int64)v11) )
+  if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, (__int64)v11) )
   {
     v17 = *(_DWORD *)(a1 + 48);
 LABEL_15:
@@ -173,7 +173,7 @@ LABEL_15:
     goto LABEL_7;
   }
   v18 = v52;
-  if ( a2 && CmpIsKeyDeletedForKeyBody(a2, (__int64)v52) )
+  if ( a2 && CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a2, (__int64)v52) )
   {
     v17 = *(_DWORD *)(a2 + 48);
     goto LABEL_15;

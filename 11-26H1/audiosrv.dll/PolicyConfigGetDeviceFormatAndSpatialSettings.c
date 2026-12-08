@@ -66,13 +66,13 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
   char v45; // [rsp+D8h] [rbp+Fh]
   wil::details::in1diag3 *retaddr; // [rsp+110h] [rbp+47h]
   _QWORD *v47; // [rsp+130h] [rbp+67h] BYREF
-  va_list va; // [rsp+130h] [rbp+67h]
-  _QWORD *v49; // [rsp+138h] [rbp+6Fh] BYREF
-  va_list va1; // [rsp+138h] [rbp+6Fh]
-  unsigned int *v51; // [rsp+140h] [rbp+77h]
-  _QWORD *v52; // [rsp+148h] [rbp+7Fh] BYREF
-  va_list va2; // [rsp+148h] [rbp+7Fh]
+  _QWORD *v48; // [rsp+138h] [rbp+6Fh] BYREF
+  unsigned int *v49; // [rsp+140h] [rbp+77h]
+  _QWORD *v50; // [rsp+148h] [rbp+7Fh] BYREF
   va_list va3; // [rsp+150h] [rbp+87h] BYREF
+  va_list va; // [rsp+130h] [rbp+67h]
+  va_list va1; // [rsp+138h] [rbp+6Fh]
+  va_list va2; // [rsp+148h] [rbp+7Fh]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -80,10 +80,10 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
   va_start(va, a3);
   v47 = va_arg(va1, _QWORD *);
   va_copy(va2, va1);
-  v49 = va_arg(va2, _QWORD *);
-  v51 = va_arg(va2, unsigned int *);
+  v48 = va_arg(va2, _QWORD *);
+  v49 = va_arg(va2, unsigned int *);
   va_copy(va3, va2);
-  v52 = va_arg(va3, _QWORD *);
+  v50 = va_arg(va3, _QWORD *);
   v34 = 0LL;
   v33 = 0LL;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnableLKDForAudio>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnableLKDForAudio>::GetImpl'::`2'::impl) )
@@ -131,17 +131,17 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
   if ( v47 )
   {
     *v47 = 0LL;
-    if ( !v49 )
+    if ( !v48 )
     {
       v15 = 2949LL;
       goto LABEL_14;
     }
-    *v49 = 0LL;
-    v17 = v52;
-    if ( v52 )
+    *v48 = 0LL;
+    v17 = v50;
+    if ( v50 )
     {
-      *v52 = 0LL;
-      v17 = v52;
+      *v50 = 0LL;
+      v17 = v50;
     }
     Src = 0LL;
     va_copy((va_list)v41, va);
@@ -193,11 +193,11 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
     {
       memcpy_0(v22, Src, *((unsigned __int16 *)Src + 8) + 18LL);
       v23 = MIDL_user_allocate(0x48uLL);
-      *v49 = v23;
+      *v48 = v23;
       if ( v23 )
       {
         v24 = v31;
-        v25 = v51;
+        v25 = v49;
         *v23 = *v31;
         v23[1] = v24[1];
         v23[2] = v24[2];
@@ -208,10 +208,10 @@ __int64 PolicyConfigGetDeviceFormatAndSpatialSettings(__int64 a1, __int64 a2, un
         {
           *v25 = v30;
         }
-        if ( v52 )
+        if ( v50 )
         {
           v27 = MIDL_user_allocate(834 * v26);
-          *v52 = v27;
+          *v50 = v27;
           if ( !v27 )
           {
             v16 = -2147024882;

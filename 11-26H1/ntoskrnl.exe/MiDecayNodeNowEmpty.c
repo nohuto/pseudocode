@@ -46,7 +46,7 @@ char __fastcall MiDecayNodeNowEmpty(__int64 a1)
     v7 = (unsigned __int64)v6 >> 3;
     LOBYTE(v3) = *(_BYTE *)(v7 + qword_140E34BA0) | (1 << (v6 & 7));
     *(_BYTE *)(v7 + qword_140E34BA0) = v3;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
     {
       dword_140E34B90 = 0;
     }

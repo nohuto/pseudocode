@@ -45,7 +45,7 @@ __int64 __fastcall VfGetScatterGatherListEx(
     _InterlockedIncrement((volatile signed __int32 *)&AdapterInformationInternal[12].Flink + 1);
     _InterlockedIncrement((volatile signed __int32 *)&AdapterInformationInternal[12].Blink);
     VERIFY_BUFFER_LOCKED((ULONG_PTR)a4);
-    v19 = ViCheckMdlLength(a4, a5, a6);
+    v19 = ViCheckMdlLength((PMDL)a4, a5, a6);
     if ( v19 )
     {
       v20 = v19;

@@ -31,7 +31,7 @@ __int64 __fastcall ImmersiveAssociationHelpers::GetAppProgIdForProtocol(
   PCWSTR packageFamilyName; // [rsp+68h] [rbp+17h] BYREF
   __int64 v18; // [rsp+70h] [rbp+1Fh]
   __int64 v19; // [rsp+78h] [rbp+27h]
-  LPCWSTR lpSubKey[3]; // [rsp+80h] [rbp+2Fh] BYREF
+  HSTRING_HEADER lpSubKey; // [rsp+80h] [rbp+2Fh] BYREF
   HKEY phkResult; // [rsp+C8h] [rbp+77h] BYREF
 
   *a3 = 0LL;
@@ -62,9 +62,9 @@ __int64 __fastcall ImmersiveAssociationHelpers::GetAppProgIdForProtocol(
                                                    v8);
     if ( SinglePackageFullNameFromPackageFamilyName >= 0 )
     {
-      memset(lpSubKey, 0, sizeof(lpSubKey));
+      memset(&lpSubKey, 0, sizeof(lpSubKey));
       SinglePackageFullNameFromPackageFamilyName = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                                                     lpSubKey,
+                                                     &lpSubKey,
                                                      L"Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppMo"
                                                       "del\\Repository\\Packages\\%s\\%s\\Capabilities\\URLAssociations",
                                                      *(_QWORD *)v11,
@@ -72,7 +72,7 @@ __int64 __fastcall ImmersiveAssociationHelpers::GetAppProgIdForProtocol(
       if ( SinglePackageFullNameFromPackageFamilyName >= 0 )
       {
         phkResult = 0LL;
-        v9 = RegOpenKeyExW(HKEY_CLASSES_ROOT, lpSubKey[0], 0, 0x20019u, &phkResult);
+        v9 = RegOpenKeyExW(HKEY_CLASSES_ROOT, (LPCWSTR)lpSubKey.Reserved.Reserved1, 0, 0x20019u, &phkResult);
         SinglePackageFullNameFromPackageFamilyName = v9;
         if ( v9 > 0 )
         {
@@ -84,7 +84,7 @@ __int64 __fastcall ImmersiveAssociationHelpers::GetAppProgIdForProtocol(
         }
         CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>(&phkResult);
       }
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)lpSubKey);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpSubKey);
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v11);
   }

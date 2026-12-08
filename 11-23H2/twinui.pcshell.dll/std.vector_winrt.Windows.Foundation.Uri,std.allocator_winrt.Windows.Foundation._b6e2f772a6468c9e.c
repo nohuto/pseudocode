@@ -18,8 +18,8 @@ char *__fastcall std::vector<winrt::Windows::Foundation::Uri>::_Emplace_realloca
         __int64 *a2,
         _QWORD *a3)
 {
-  __int64 v5; // rsi
-  __int64 v6; // rax
+  signed __int64 v5; // rsi
+  signed __int64 v6; // rax
   __int64 v7; // r12
   __int64 v8; // r15
   __int64 size_of; // rax
@@ -53,7 +53,7 @@ char *__fastcall std::vector<winrt::Windows::Foundation::Uri>::_Emplace_realloca
   {
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
       (winrt::Windows::Foundation::IUnknown *)v12,
-      a3);
+      (RTL_SRWLOCK *)a3);
     v19 = (winrt::Windows::Foundation::IUnknown *)v12;
     v13 = a1[1];
     v14 = v11;

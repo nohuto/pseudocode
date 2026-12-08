@@ -121,7 +121,7 @@ LABEL_29:
   }
 LABEL_30:
   SmpCleanupStalePageFiles();
-  SmpRecordCreatedPageFiles(v7 == 0, (__int64)v11);
+  SmpRecordCreatedPageFiles(v7 == 0, v11);
 LABEL_31:
   if ( v11[0].Buffer )
   {

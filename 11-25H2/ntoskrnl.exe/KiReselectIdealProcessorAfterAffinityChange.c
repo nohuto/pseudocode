@@ -27,5 +27,5 @@ __int64 __fastcall KiReselectIdealProcessorAfterAffinityChange(__int64 a1, __int
     v7 = *(_QWORD *)(v5 + 8 * v6 + 216);
   }
   v9[2] = v7;
-  return KeSelectIdealProcessor(a2, a4, (__int64)v9, 3u);
+  return KeSelectIdealProcessor((_GROUP_AFFINITY *)a2, a4, (__int64)v9, 3u);
 }

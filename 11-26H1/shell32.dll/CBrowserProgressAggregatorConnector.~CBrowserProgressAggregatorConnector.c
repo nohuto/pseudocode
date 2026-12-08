@@ -19,7 +19,7 @@ void __fastcall CBrowserProgressAggregatorConnector::~CBrowserProgressAggregator
   *(_QWORD *)this = &CBrowserProgressAggregatorConnector::`vftable'{for `IBrowserProgressConnection'};
   *((_QWORD *)this + 1) = &CBrowserProgressAggregatorConnector::`vftable'{for `IInfoBarHost'};
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
   v2 = (CBrowserProgressAggregator *)*((_QWORD *)this + 10);
   *((_QWORD *)this + 10) = 0LL;
   if ( v2 )

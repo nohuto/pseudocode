@@ -35,7 +35,7 @@ __int64 __fastcall SnapInteraction::InteractionTracker::SubscribeToServices(
   {
     if ( v7 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 7);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 7);
     }
     *v6 = a2;
     v7 = a2;

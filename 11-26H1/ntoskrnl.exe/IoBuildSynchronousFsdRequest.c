@@ -27,7 +27,7 @@ PIRP __stdcall IoBuildSynchronousFsdRequest(
 
   v7 = IopBuildAsynchronousFsdRequest(
          MajorFunction,
-         (__int64)DeviceObject,
+         DeviceObject,
          (_SLIST_ENTRY *)Buffer,
          Length,
          StartingOffset,

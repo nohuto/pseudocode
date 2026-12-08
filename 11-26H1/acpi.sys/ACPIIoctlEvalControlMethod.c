@@ -17,9 +17,9 @@
  *     FreeDataBuffs
  */
 
-__int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  int v3; // esi
+  unsigned int LowPart; // esi
   __int64 *v4; // r13
   void *v5; // r15
   PVOID v6; // rdi
@@ -27,9 +27,9 @@ __int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3
   __int64 v10; // r9
   int v11; // eax
   int v12; // ebx
-  int v13; // esi
-  int v14; // esi
-  int v15; // esi
+  unsigned int v13; // esi
+  unsigned int v14; // esi
+  unsigned int v15; // esi
   char v16; // r8
   int v17; // eax
   char v18; // r8
@@ -39,7 +39,7 @@ __int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3
   KPRIORITY Priority; // [rsp+B0h] [rbp+58h]
   PVOID P; // [rsp+B8h] [rbp+60h] BYREF
 
-  v3 = *(_DWORD *)(a3 + 24);
+  LowPart = a3->Parameters.Read.ByteOffset.LowPart;
   v4 = 0LL;
   v5 = 0LL;
   v20 = 0LL;
@@ -50,35 +50,35 @@ __int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3
   LODWORD(v23) = 0;
   KeEnterCriticalRegion();
   Priority = KeSetPriorityThread(KeGetCurrentThread(), 16);
-  switch ( v3 )
+  switch ( LowPart )
   {
-    case 3325956:
+    case 0x32C004u:
       v11 = ACPIIoctlEvalPreProcessingV1(
               a1,
               (__int64)a2,
-              a3,
+              (__int64)a3,
               v10,
               (volatile signed __int32 **)&v20,
               (__int64)&P,
               v21,
               (unsigned int *)&v23);
       break;
-    case 3325976:
-      v11 = ACPIIoctlEvalPreProcessingV1Ex(a1, (__int64)a2, a3);
+    case 0x32C018u:
+      v11 = ACPIIoctlEvalPreProcessingV1Ex(a1, a2, (__int64)a3);
       break;
-    case 3326012:
+    case 0x32C03Cu:
       v11 = ACPIIoctlEvalPreProcessingV2(
               a1,
               (__int64)a2,
-              a3,
+              (__int64)a3,
               v10,
               (volatile signed __int32 **)&v20,
               (__int64)&P,
               v21,
               (unsigned int *)&v23);
       break;
-    case 3326020:
-      v11 = ACPIIoctlEvalPreProcessingV2Ex(a1, (__int64)a2, a3);
+    case 0x32C044u:
+      v11 = ACPIIoctlEvalPreProcessingV2Ex(a1, a2, (__int64)a3);
       break;
     default:
       goto LABEL_11;
@@ -102,7 +102,7 @@ LABEL_11:
   }
   if ( v12 >= 0 )
   {
-    v13 = v3 - 3325956;
+    v13 = LowPart - 3325956;
     if ( v13 )
     {
       v14 = v13 - 20;
@@ -115,7 +115,7 @@ LABEL_11:
           {
 LABEL_25:
             dword_14008BD48 = 0;
-            pszDest = 0;
+            pszDest[0] = 0;
             FreeDataBuffs((__int64)v6, 1uLL);
             goto LABEL_26;
           }

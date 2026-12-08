@@ -21,7 +21,7 @@ __int64 KiStartSavingSupervisorState()
   updated = KiUpdateSavedSupervisorState();
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiSupervisorXStateFeaturesLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&KiSupervisorXStateFeaturesLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KiSupervisorXStateFeaturesLock);
   }
   KeAbPostRelease((ULONG_PTR)&KiSupervisorXStateFeaturesLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

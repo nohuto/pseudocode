@@ -18,7 +18,7 @@ __int64 __fastcall MiCreatePlaceholderStorage(__int64 a1)
 {
   _KPROCESS *Process; // rsi
   int v3; // ebx
-  __int64 Pool; // rax
+  unsigned __int64 *Pool; // rax
   unsigned __int64 *v5; // rdi
   __int64 Vad; // rax
 
@@ -26,11 +26,11 @@ __int64 __fastcall MiCreatePlaceholderStorage(__int64 a1)
   v3 = PsChargeProcessNonPagedPoolQuota((__int64)Process, 0x98uLL);
   if ( v3 >= 0 )
   {
-    Pool = MiAllocatePool(0x40uLL, 0x58uLL);
-    v5 = (unsigned __int64 *)Pool;
+    Pool = (unsigned __int64 *)MiAllocatePool(0x40uLL, 0x58uLL, 1936747853);
+    v5 = Pool;
     if ( Pool )
     {
-      *(_DWORD *)(Pool + 80) = 128;
+      *((_DWORD *)Pool + 20) = 128;
       Vad = MiAllocateVad(0LL, 0LL, 2);
       v5[1] = Vad;
       if ( Vad )

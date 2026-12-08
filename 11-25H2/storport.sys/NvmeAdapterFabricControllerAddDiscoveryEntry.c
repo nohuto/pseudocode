@@ -13,7 +13,7 @@ __int64 __fastcall NvmeAdapterFabricControllerAddDiscoveryEntry(_QWORD *a1, _OWO
   __int64 v6; // rdx
   _OWORD *v7; // rcx
   __int128 v8; // xmm1
-  _QWORD *v9; // rdx
+  _QWORD **v9; // rdx
 
   v4 = 0;
   Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x410uLL, 0x52436152u, *(void **)(a1[16] + 8LL));
@@ -37,8 +37,8 @@ __int64 __fastcall NvmeAdapterFabricControllerAddDiscoveryEntry(_QWORD *a1, _OWO
       --v6;
     }
     while ( v6 );
-    v9 = (_QWORD *)a1[202];
-    if ( (_QWORD *)*v9 != a1 + 201 )
+    v9 = (_QWORD **)a1[202];
+    if ( *v9 != a1 + 201 )
     {
       __fastfail(3u);
     }

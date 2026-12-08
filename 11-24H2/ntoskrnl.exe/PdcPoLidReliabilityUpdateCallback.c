@@ -22,7 +22,7 @@ __int64 __fastcall PdcPoLidReliabilityUpdateCallback(char a1)
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
     BYTE1(PopBsdPowerTransitionExtension) = BYTE1(PopBsdPowerTransitionExtension) & 0xEF | (16 * (a1 & 1));
     PopBsdHandleRequest(2);
-    return PopReleaseRwLock(&PopBsdUpdateLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   }
   return result;
 }

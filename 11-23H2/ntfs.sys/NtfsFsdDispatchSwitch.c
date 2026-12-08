@@ -66,7 +66,7 @@ __int64 __fastcall NtfsFsdDispatchSwitch(_LIST_ENTRY *a1, PIRP Irp, char a3)
   memset(v33, 0, sizeof(v33));
   v34 = 0LL;
   v35 = 0LL;
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)Irp);
+  VcbFromIrp = NtfsGetVcbFromIrp(Irp);
   v8 = NtfsInitializeTopLevelIrp((__int64)v33, 0, VcbFromIrp);
   v9 = 0LL;
   if ( a1 )
@@ -129,7 +129,7 @@ LABEL_49:
         }
         else
         {
-          Ea = NtfsCommonQueryEa(v11, (unsigned __int64)Irp);
+          Ea = NtfsCommonQueryEa(v11, Irp);
         }
         goto LABEL_49;
       case 8:
@@ -188,7 +188,7 @@ LABEL_49:
         }
         else
         {
-          Ea = NtfsCommonQuerySecurityInfo((__int64)v11, (__int64)Irp);
+          Ea = NtfsCommonQuerySecurityInfo((__int64)v11, Irp);
         }
         goto LABEL_49;
       case 0x15:

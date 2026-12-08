@@ -16,7 +16,7 @@
 __int64 __fastcall NtDxgkGetNativeFenceLogDetailInternal(struct _D3DKMT_GETNATIVEFENCELOGDETAIL *a1)
 {
   struct _KTHREAD **Current; // rdi
-  struct _D3DKMT_GETNATIVEFENCELOGDETAIL *v4; // rdx
+  const volatile void *v4; // rdx
   const wchar_t *v5; // r9
   struct DXGHWQUEUE *v6; // [rsp+50h] [rbp-98h] BYREF
   _BYTE v7[24]; // [rsp+58h] [rbp-90h] BYREF
@@ -43,7 +43,7 @@ __int64 __fastcall NtDxgkGetNativeFenceLogDetailInternal(struct _D3DKMT_GETNATIV
   v4 = a1;
   if ( (unsigned __int64)a1 >= MmUserProbeAddress )
   {
-    v4 = (struct _D3DKMT_GETNATIVEFENCELOGDETAIL *)MmUserProbeAddress;
+    v4 = (const volatile void *)MmUserProbeAddress;
   }
   RtlCopyVolatileMemory(Destination, v4, 0x60uLL);
   if ( HIDWORD(Destination[0]) || !RtlIsZeroMemory(&Destination[4], 0x40uLL) )

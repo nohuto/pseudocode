@@ -9,7 +9,14 @@
  *     KiIpiSendRequest
  */
 
-__int64 __fastcall KiIpiSendRequestEx(__int64 a1, int a2, char *a3, _OWORD *a4, __int64 a5, __int64 a6, __int64 a7)
+__int64 __fastcall KiIpiSendRequestEx(
+        struct _KPRCB *a1,
+        int a2,
+        char *a3,
+        _OWORD *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
 {
   unsigned int v7; // ebx
   __int64 result; // rax
@@ -22,12 +29,12 @@ __int64 __fastcall KiIpiSendRequestEx(__int64 a1, int a2, char *a3, _OWORD *a4, 
     if ( (unsigned int)KeNumberProcessors_0 > 1 )
     {
 LABEL_3:
-      KiIpiSendRequest(a1, a2, a3, a4, a5);
+      KiIpiSendRequest(a1, a2, (_KSTATIC_AFFINITY_BLOCK *)a3, a4, a5);
       if ( a6 )
       {
         guard_dispatch_icall_no_overrides(a7);
       }
-      for ( result = *(unsigned int *)(a1 + 11648); (_DWORD)result; result = *(unsigned int *)(a1 + 11648) )
+      for ( result = (unsigned int)a1->PacketBarrier; (_DWORD)result; result = (unsigned int)a1->PacketBarrier )
       {
         if ( (++v7 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
@@ -48,7 +55,7 @@ LABEL_3:
     for ( i = 0; i < *(_WORD *)a3; ++i )
     {
       v11 = *(_QWORD *)&a3[8 * i + 8];
-      if ( v11 && (i != *(unsigned __int8 *)(a1 + 208) || v11 != *(_QWORD *)(a1 + 200)) )
+      if ( v11 && (i != a1->Group || v11 != a1->GroupSetMember) )
       {
         goto LABEL_3;
       }

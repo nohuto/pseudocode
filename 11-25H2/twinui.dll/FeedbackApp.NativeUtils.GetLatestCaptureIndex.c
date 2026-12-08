@@ -24,19 +24,19 @@ __int64 __fastcall FeedbackApp::NativeUtils::GetLatestCaptureIndex(
   int v9; // ecx
   signed int v10; // eax
   unsigned int v12; // [rsp+20h] [rbp-E0h] BYREF
-  LPCWSTR lpFileName[3]; // [rsp+28h] [rbp-D8h] BYREF
+  HSTRING_HEADER lpFileName; // [rsp+28h] [rbp-D8h] BYREF
   _WIN32_FIND_DATAW FindFileData; // [rsp+40h] [rbp-C0h] BYREF
 
   *(_DWORD *)a2 = 0;
-  memset(lpFileName, 0, sizeof(lpFileName));
+  memset(&lpFileName, 0, sizeof(lpFileName));
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-         lpFileName,
+         &lpFileName,
          L"%s\\*.png",
          this);
   if ( v4 >= 0 )
   {
     memset_0(&FindFileData, 0, sizeof(FindFileData));
-    FirstFileW = FindFirstFileW(lpFileName[0], &FindFileData);
+    FirstFileW = FindFirstFileW((LPCWSTR)lpFileName.Reserved.Reserved1, &FindFileData);
     if ( FirstFileW != (HANDLE)-1LL )
     {
       goto LABEL_8;
@@ -123,6 +123,6 @@ LABEL_20:
     }
   }
 LABEL_28:
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)lpFileName);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpFileName);
   return (unsigned int)v4;
 }

@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 *__fastcall CClassicWindowManager::s_ClassicWindowFromClassicWindowExternal(__int64 *a1, _QWORD **a2)
 {
-  void (__fastcall *v3)(_QWORD **, GUID *, volatile signed __int32 **); // rax
+  __int64 (__fastcall *v3)(__int64, GUID *, _QWORD *, __int64); // rax
   __int64 (*v4)(void); // rax
   __int64 *ClassicWindow; // rax
   __int64 v6; // rcx
@@ -22,8 +22,8 @@ __int64 *__fastcall CClassicWindowManager::s_ClassicWindowFromClassicWindowExter
   volatile signed __int32 *v10; // [rsp+30h] [rbp+8h] BYREF
 
   v10 = 0LL;
-  v3 = (void (__fastcall *)(_QWORD **, GUID *, volatile signed __int32 **))**a2;
-  if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindowExternal,IClassicWindowContainer,Microsoft::WRL::FtmBase>::QueryInterface )
+  v3 = (__int64 (__fastcall *)(__int64, GUID *, _QWORD *, __int64))**a2;
+  if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindowExternal,IClassicWindowContainer,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindowExternal,IClassicWindowContainer,Microsoft::WRL::FtmBase>::QueryInterface(
       (__int64)a2,
@@ -33,7 +33,10 @@ __int64 *__fastcall CClassicWindowManager::s_ClassicWindowFromClassicWindowExter
   }
   else
   {
-    v3(a2, &GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb, &v10);
+    ((void (__fastcall *)(_QWORD **, GUID *, volatile signed __int32 **))v3)(
+      a2,
+      &GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb,
+      &v10);
   }
   v4 = *(__int64 (**)(void))(*(_QWORD *)v10 + 24LL);
   if ( (char *)v4 == (char *)CClassicWindowExternal::GetClassicWindow )

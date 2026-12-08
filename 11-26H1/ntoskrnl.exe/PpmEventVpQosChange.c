@@ -10,18 +10,18 @@
  *     EtwWriteEx
  */
 
-BOOLEAN __fastcall PpmEventVpQosChange(__int64 a1)
+BOOLEAN __fastcall PpmEventVpQosChange(struct _KPRCB *a1)
 {
   BOOLEAN result; // al
-  __int16 v3; // [rsp+40h] [rbp-C0h] BYREF
+  __int16 Group; // [rsp+40h] [rbp-C0h] BYREF
   int v4; // [rsp+44h] [rbp-BCh] BYREF
   int v5; // [rsp+48h] [rbp-B8h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v7; // [rsp+60h] [rbp-A0h]
+  unsigned int *p_MHz; // [rsp+60h] [rbp-A0h]
   __int64 v8; // [rsp+68h] [rbp-98h]
-  __int16 *v9; // [rsp+70h] [rbp-90h]
+  __int16 *p_Group; // [rsp+70h] [rbp-90h]
   __int64 v10; // [rsp+78h] [rbp-88h]
-  __int64 v11; // [rsp+80h] [rbp-80h]
+  unsigned __int8 *p_GroupIndex; // [rsp+80h] [rbp-80h]
   __int64 v12; // [rsp+88h] [rbp-78h]
   int *v13; // [rsp+90h] [rbp-70h]
   __int64 v14; // [rsp+98h] [rbp-68h]
@@ -39,20 +39,20 @@ BOOLEAN __fastcall PpmEventVpQosChange(__int64 a1)
   __int64 v26; // [rsp+F8h] [rbp-8h]
   int *v27; // [rsp+100h] [rbp+0h]
   __int64 v28; // [rsp+108h] [rbp+8h]
-  __int64 v29; // [rsp+110h] [rbp+10h]
+  _KHETERO_CPU_QOS *p_ResolvedQosClass; // [rsp+110h] [rbp+10h]
   __int64 v30; // [rsp+118h] [rbp+18h]
 
   v5 = 100;
-  v3 = 0;
+  Group = 0;
   v4 = 0;
   if ( PpmEtwRegistered || (result = EtwEventEnabled(PpmEtwHandle, &PPM_ETW_PROCESSOR_PERF_STATE_CHANGE)) != 0 )
   {
-    v3 = *(unsigned __int8 *)(a1 + 208);
+    Group = a1->Group;
     *(_QWORD *)&UserData.Size = 4LL;
     UserData.Ptr = (ULONGLONG)&v4;
-    v7 = a1 + 68;
-    v9 = &v3;
-    v11 = a1 + 209;
+    p_MHz = &a1->MHz;
+    p_Group = &Group;
+    p_GroupIndex = &a1->GroupIndex;
     v13 = &v5;
     v15 = &v5;
     v17 = &v5;
@@ -61,7 +61,7 @@ BOOLEAN __fastcall PpmEventVpQosChange(__int64 a1)
     v23 = &v4;
     v25 = &v4;
     v27 = &v4;
-    v29 = a1 + 35548;
+    p_ResolvedQosClass = &a1->PowerState.ResolvedQosClass;
     v8 = 4LL;
     v10 = 2LL;
     v12 = 1LL;

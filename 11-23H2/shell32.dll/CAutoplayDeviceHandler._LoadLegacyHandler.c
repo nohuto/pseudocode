@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CAutoplayDeviceHandler::_LoadLegacyHandler(LPVOID *this, const unsigned __int16 *a2)
 {
-  _QWORD *v4; // r14
+  LPVOID *v4; // r14
   PCWSTR *v5; // rsi
   char **v6; // r15
   int DeviceProperties; // ebx
@@ -43,7 +43,7 @@ __int64 __fastcall CAutoplayDeviceHandler::_LoadLegacyHandler(LPVOID *this, cons
   DeviceProperties = GetDeviceProperties(a2, &ppv);
   if ( DeviceProperties >= 0 )
   {
-    DeviceProperties = (*(__int64 (__fastcall **)(LPVOID, const wchar_t *, _QWORD *))(*(_QWORD *)ppv + 48LL))(
+    DeviceProperties = (*(__int64 (__fastcall **)(LPVOID, const wchar_t *, LPVOID *))(*(_QWORD *)ppv + 48LL))(
                          ppv,
                          L"DeviceHandlers",
                          v4);

@@ -116,16 +116,16 @@ __int64 __fastcall TrackSystemEffectBehavior(__int64 a1, int a2, int a3, unsigne
     if ( (_BYTE)v6 )
     {
 LABEL_36:
-      v16 = (*(__int64 (__fastcall **)(__int64 *, HINSTANCE__ *, PROPVARIANT *))(*v25 + 48))(
+      v16 = (*(__int64 (__fastcall **)(__int64 *, char *, PROPVARIANT *))(*v25 + 48))(
               v25,
-              &_ImageBase + 5 * v8 + 213444,
+              (char *)&_ImageBase + 20 * v8 + 853776,
               &pvar);
       goto LABEL_31;
     }
 LABEL_30:
-    v16 = (*(__int64 (__fastcall **)(__int64 *, HINSTANCE__ *, PROPVARIANT *))(*v25 + 48))(
+    v16 = (*(__int64 (__fastcall **)(__int64 *, char *, PROPVARIANT *))(*v25 + 48))(
             v25,
-            &_ImageBase + 5 * v8 + 213464,
+            (char *)&_ImageBase + 20 * v8 + 853856,
             &pvar);
 LABEL_31:
     v9 = a1;

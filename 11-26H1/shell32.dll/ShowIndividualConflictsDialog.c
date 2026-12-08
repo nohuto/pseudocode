@@ -71,9 +71,9 @@ __int64 __fastcall ShowIndividualConflictsDialog(
   v29 = a6;
   v9 = 0;
   *a7 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Du, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Du, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
   }
   v10 = 1;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_IndividualConflictsDialogTipTest>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_IndividualConflictsDialogTipTest>::GetImpl'::`2'::impl)
@@ -187,13 +187,9 @@ __int64 __fastcall ShowIndividualConflictsDialog(
   if ( v19 < 0 )
   {
 LABEL_35:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Eu,
-        (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-        v19);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Eu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v19);
     }
   }
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v34);

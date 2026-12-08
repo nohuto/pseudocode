@@ -34,7 +34,7 @@ __int64 __fastcall CDesktopPositioner::CreateAppViewOperationWithTitleBarAndChro
   int v12; // eax
   _DWORD *v13; // rcx
   _DWORD *v14; // rcx
-  _DWORD *v15; // r9
+  GUID *v15; // r9
   _DWORD *v16; // rdx
   unsigned __int64 v18; // r9
   __int64 v19; // rdx
@@ -114,7 +114,7 @@ LABEL_21:
       *a3 = (struct IApplicationViewOperation *)v6;
       CanCastTo = 0;
 LABEL_8:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(struct IApplicationViewOperation *))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_9;
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Windows::Internal::ComposableShell::Tabs::IApplicationViewTabOperation,Microsoft::WRL::FtmBase>::CanCastTo(

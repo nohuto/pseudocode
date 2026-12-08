@@ -135,7 +135,7 @@ LABEL_9:
     }
     v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
             &v23,
-            &_ImageBase,
+            (HMODULE)&_ImageBase,
             0x34BDu,
             v21 + 1);
     v7 = v14;

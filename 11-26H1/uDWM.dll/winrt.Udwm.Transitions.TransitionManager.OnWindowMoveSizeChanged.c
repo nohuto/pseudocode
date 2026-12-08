@@ -15,8 +15,8 @@ void __fastcall winrt::Udwm::Transitions::TransitionManager::OnWindowMoveSizeCha
         HWND a2)
 {
   _QWORD *v3; // rcx
-  __int64 v4; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
   HWND v6; // [rsp+38h] [rbp+10h] BYREF
 
   v6 = a2;
@@ -27,16 +27,17 @@ void __fastcall winrt::Udwm::Transitions::TransitionManager::OnWindowMoveSizeCha
       v3,
       &v5,
       (__int64)&v6);
-    if ( v5 != *((_QWORD *)this + 9) )
+    if ( v5.lpVtbl != (IUnknownVtbl *)*((_QWORD *)this + 9) )
     {
-      v4 = *(_QWORD *)(v5 + 24);
-      v5 = v4;
-      if ( v4 )
+      QueryInterface = v5.lpVtbl[1].QueryInterface;
+      v5.lpVtbl = (IUnknownVtbl *)QueryInterface;
+      if ( QueryInterface )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+        (*(void (__fastcall **)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **)))(*(_QWORD *)QueryInterface
+                                                                                           + 8LL))(QueryInterface);
       }
-      winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::PostTransition(&v5);
-      if ( v4 )
+      winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::PostTransition((__int64 *)&v5);
+      if ( QueryInterface )
       {
         winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v5);
       }

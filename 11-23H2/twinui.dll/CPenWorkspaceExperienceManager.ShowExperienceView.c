@@ -51,7 +51,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::ShowExperienceView(pplx::deta
   int v14; // eax
   unsigned int v15; // ebx
   pplx::details::_RefCounterBase **v17; // rdi
-  pplx::cancellation_token_source *v18; // rbx
+  pplx::details::_CancellationTokenState **v18; // rbx
   pplx::details::_RefCounterBase *v19; // rdi
   pplx::details::_RefCounterBase *v20; // r12
   pplx::details::_RefCounterBase *v21; // r14
@@ -90,8 +90,8 @@ __int64 __fastcall CPenWorkspaceExperienceManager::ShowExperienceView(pplx::deta
           v4,
           v5) )
   {
-    qword_18054AEB0 = SetWindowsHookExW(13, CPenWorkspaceExperienceManager::PWSManagerLowLevelHook, 0LL, 0);
-    hhk = SetWindowsHookExW(14, CPenWorkspaceExperienceManager::PWSManagerLowLevelMouseHook, 0LL, 0);
+    qword_18054AEB0 = SetWindowsHookExW(13, (HOOKPROC)CPenWorkspaceExperienceManager::PWSManagerLowLevelHook, 0LL, 0);
+    hhk = SetWindowsHookExW(14, (HOOKPROC)CPenWorkspaceExperienceManager::PWSManagerLowLevelMouseHook, 0LL, 0);
   }
   if ( CPenWorkspaceExperienceManager::IsLockScreenActive() )
   {
@@ -142,16 +142,16 @@ __int64 __fastcall CPenWorkspaceExperienceManager::ShowExperienceView(pplx::deta
     }
     v17 = this + 82;
     pplx::details::_CancellationTokenState::_Cancel(this[82]);
-    v18 = pplx::cancellation_token_source::cancellation_token_source((pplx::cancellation_token_source *)&v31);
-    if ( this + 82 != (pplx::details::_CancellationTokenState **)v18 )
+    v18 = (pplx::details::_CancellationTokenState **)pplx::cancellation_token_source::cancellation_token_source((pplx::cancellation_token_source *)&v31);
+    if ( this + 82 != v18 )
     {
       if ( *v17 )
       {
         pplx::details::_RefCounterBase::_Release(*v17);
       }
       *v17 = 0LL;
-      *v17 = *(pplx::details::_RefCounterBase **)v18;
-      *(_QWORD *)v18 = 0LL;
+      *v17 = *v18;
+      *v18 = 0LL;
     }
     if ( v31 )
     {

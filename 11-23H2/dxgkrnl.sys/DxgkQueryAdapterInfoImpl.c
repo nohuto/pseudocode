@@ -76,7 +76,7 @@
 
 __int64 __fastcall DxgkQueryAdapterInfoImpl(const struct _D3DKMT_QUERYADAPTERINFO *a1, char a2, struct DXGADAPTER *a3)
 {
-  const struct _D3DKMT_QUERYADAPTERINFO *v5; // rdi
+  ULONG64 v5; // rdi
   _EJOB *v6; // r13
   __int64 v7; // rdx
   __int64 v8; // rcx
@@ -160,7 +160,7 @@ __int64 __fastcall DxgkQueryAdapterInfoImpl(const struct _D3DKMT_QUERYADAPTERINF
   char v87; // cl
   int v88; // eax
   unsigned __int8 IsDriverUpdateInProgress; // al
-  void *v90; // rbx
+  _DEVICE_OBJECT *v90; // rbx
   struct DXGADAPTER *v91; // rax
   int v92; // edx
   int v93; // eax
@@ -238,7 +238,7 @@ __int64 __fastcall DxgkQueryAdapterInfoImpl(const struct _D3DKMT_QUERYADAPTERINF
   wchar_t Str2[20]; // [rsp+280h] [rbp-58h] BYREF
 
   v134 = a2;
-  v5 = a1;
+  v5 = (ULONG64)a1;
   v136 = -1;
   v6 = 0LL;
   v137 = 0LL;
@@ -309,17 +309,17 @@ LABEL_75:
   v151 = 0LL;
   if ( a2 )
   {
-    if ( (unsigned __int64)v5 >= MmUserProbeAddress )
+    if ( v5 >= MmUserProbeAddress )
     {
-      v5 = (const struct _D3DKMT_QUERYADAPTERINFO *)MmUserProbeAddress;
+      v5 = MmUserProbeAddress;
     }
-    v19 = *(_OWORD *)&v5->hAdapter;
-    v20 = *(_QWORD *)&v5->PrivateDriverDataSize;
+    v19 = *(_OWORD *)v5;
+    v20 = *(_QWORD *)(v5 + 16);
   }
   else
   {
-    v19 = *(_OWORD *)&v5->hAdapter;
-    v20 = *(_QWORD *)&v5->PrivateDriverDataSize;
+    v19 = *(_OWORD *)v5;
+    v20 = *(_QWORD *)(v5 + 16);
   }
   Size = v20;
   *(_OWORD *)Src = v19;
@@ -831,10 +831,10 @@ LABEL_122:
                 {
                   goto LABEL_321;
                 }
-                v90 = (void *)*((_QWORD *)v86 + 27);
+                v90 = (_DEVICE_OBJECT *)*((_QWORD *)v86 + 27);
                 ObfReferenceObject(v90);
                 DXGPAIREDADAPTERSTOPRESETLOCKSHARED::Release((DXGPAIREDADAPTERSTOPRESETLOCKSHARED *)v163);
-                DxgkInvalidateDeviceState((__int64)v90);
+                DxgkInvalidateDeviceState(v90);
                 ObfDereferenceObject(v90);
                 AdapterRegistryInfo = 0;
                 DXGPAIREDADAPTERSTOPRESETLOCKSHARED::~DXGPAIREDADAPTERSTOPRESETLOCKSHARED((DXGPAIREDADAPTERSTOPRESETLOCKSHARED *)v163);

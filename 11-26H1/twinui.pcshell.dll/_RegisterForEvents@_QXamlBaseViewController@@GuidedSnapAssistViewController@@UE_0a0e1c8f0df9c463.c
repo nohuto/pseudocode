@@ -40,34 +40,34 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
         const char *a4)
 {
   __int64 *v6; // rsi
-  _QWORD *v7; // rbx
+  struct IUnknown *v7; // rbx
   __int64 v8; // r8
   __int64 *v9; // rax
-  _QWORD *v10; // rbx
+  struct IUnknown *v10; // rbx
   __int64 v11; // r8
   __int64 *v12; // rax
-  _QWORD *v13; // rbx
+  struct IUnknown *v13; // rbx
   __int64 v14; // r8
   __int64 *v15; // rax
-  _QWORD *v16; // rbx
+  struct IUnknown *v16; // rbx
   __int64 v17; // r8
   __int64 *v18; // rax
-  __int64 (__fastcall ***v19)(_QWORD, void *, _QWORD); // rcx
-  void (__fastcall **v20)(_QWORD, __int64 *, __int64 *); // rbx
+  __int64 (__fastcall ***v19)(_QWORD, void *, struct IUnknown **); // rcx
+  struct IUnknown *v20; // rbx
   int v21; // eax
-  __int64 v22; // rsi
-  _QWORD *v23; // rbx
+  struct IUnknown *v22; // rsi
+  struct IUnknown *v23; // rbx
   char v24; // dl
   __int64 *v25; // rax
   _QWORD v27[2]; // [rsp+30h] [rbp-50h] BYREF
   __int128 v28; // [rsp+40h] [rbp-40h] BYREF
-  void (__fastcall **v29)(_QWORD, __int64 *, __int64 *); // [rsp+50h] [rbp-30h] BYREF
+  struct IUnknown *v29; // [rsp+50h] [rbp-30h] BYREF
   _QWORD v30[2]; // [rsp+58h] [rbp-28h] BYREF
   int v31; // [rsp+68h] [rbp-18h]
   int v32; // [rsp+6Ch] [rbp-14h]
   __int64 v33; // [rsp+70h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
-  void (__fastcall **v35)(_QWORD, __int64 *, __int64 *); // [rsp+A0h] [rbp+20h] BYREF
+  struct IUnknown *v35; // [rsp+A0h] [rbp+20h] BYREF
 
   v6 = a1 + 45;
   if ( a1[45] )
@@ -78,13 +78,13 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
       (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\guidedsnapassistviewcontroller.cpp",
       a4);
   }
-  __abi_winrt_ptr_assign(v6, (__int64)a4);
+  __abi_winrt_ptr_assign(v6, (__int64)a4, a3);
   XamlBaseViewController::RegisterActivationChanged((__int64)(a1 + 1), a2);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))Platform::Details::Heap::Allocate(24LL, 304LL);
-  v7 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler::ItemInvokedEventHandler(
-         v35,
-         (__int64)a1);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))v7;
+  v35 = (struct IUnknown *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  v7 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler::ItemInvokedEventHandler(
+                            v35,
+                            (__int64)a1);
+  v35 = v7;
   v9 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler>(
          &v29,
          *v6,
@@ -94,12 +94,12 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
     v9);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v29);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)v30);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v7);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))Platform::Details::Heap::Allocate(24LL, 304LL);
-  v10 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler(
-          v35,
-          (__int64)a1);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))v10;
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
+  v35 = (struct IUnknown *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  v10 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler(
+                             v35,
+                             (__int64)a1);
+  v35 = v10;
   v12 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler>(
           &v29,
           *v6,
@@ -109,12 +109,12 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
     v12);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v29);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)v30);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v10);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))Platform::Details::Heap::Allocate(24LL, 304LL);
-  v13 = WindowsInternal::ComposableShell::Experiences::Switcher::BecameEmptyEventHandler::BecameEmptyEventHandler(
-          v35,
-          (__int64)a1);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))v13;
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v10);
+  v35 = (struct IUnknown *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  v13 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::BecameEmptyEventHandler::BecameEmptyEventHandler(
+                             v35,
+                             (__int64)a1);
+  v35 = v13;
   v15 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::BecameEmptyEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::BecameEmptyEventHandler>(
           &v29,
           *v6,
@@ -124,12 +124,12 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
     v15);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v29);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)v30);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v13);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))Platform::Details::Heap::Allocate(24LL, 304LL);
-  v16 = WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler(
-          v35,
-          (__int64)a1);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))v16;
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v13);
+  v35 = (struct IUnknown *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  v16 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler(
+                             v35,
+                             (__int64)a1);
+  v35 = v16;
   v18 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler>(
           &v29,
           *v6,
@@ -139,8 +139,8 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
     v18);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v29);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)v30);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v16);
-  v19 = (__int64 (__fastcall ***)(_QWORD, void *, _QWORD))*v6;
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v16);
+  v19 = (__int64 (__fastcall ***)(_QWORD, void *, struct IUnknown **))*v6;
   v20 = 0LL;
   v35 = 0LL;
   if ( v19 )
@@ -149,22 +149,22 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
     __abi_ThrowIfFailed(v21);
     v20 = v35;
   }
-  v22 = __abi_winrt_ptr_ctor((__int64)v20);
+  v22 = (struct IUnknown *)__abi_winrt_ptr_ctor(v20);
   v27[1] = v22;
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v20);
-  v35 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))Platform::Details::Heap::Allocate(24LL, 304LL);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v20);
+  v35 = (struct IUnknown *)Platform::Details::Heap::Allocate(24LL, 304LL);
   *(_QWORD *)&v28 = GuidedSnapAssistViewController::OnRegionInvoked;
   DWORD2(v28) = 0;
-  v23 = Windows::Foundation::TypedEventHandler<Platform::Object __gc *,WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistRegionViewModel __gc *>::TypedEventHandler<Platform::Object __gc *,WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistRegionViewModel __gc *>(
-          v35,
-          (__int64)a1,
-          &v28);
+  v23 = (struct IUnknown *)Windows::Foundation::TypedEventHandler<Platform::Object __gc *,WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistRegionViewModel __gc *>::TypedEventHandler<Platform::Object __gc *,WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistRegionViewModel __gc *>(
+                             v35,
+                             (__int64)a1,
+                             &v28);
   _add__Q__ISnapAssistViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__RegionInvoked_SnapAssistViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAV__TypedEventHandler_PE_AAVObject_Platform__PE_AAVSnapAssistRegionViewModel_Switcher_Experiences_ComposableShell_WindowsInternal___9Windows___Z(
-    v22,
+    (__int64)v22,
     &v35,
     (__int64)v23);
   v29 = v35;
-  v30[0] = Platform::Details::GetWeakReference(v22);
+  v30[0] = Platform::Details::GetWeakReference((__int64)v22);
   v30[1] = _remove__Q__ISnapAssistViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__RegionInvoked_SnapAssistViewModel_2345_UE_AAAXVEventRegistrationToken_Foundation_Windows___Z;
   v31 = 0;
   v32 = HIDWORD(v30[0]);
@@ -174,13 +174,16 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssist
     (__int64 *)&v29);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::SnapAssistViewModel>::reset(&v29);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)v30);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v23);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v23);
   v27[0] = Platform::Details::GetWeakReference((__int64)a1);
   *(_QWORD *)&v28 = 0LL;
   winrt::Windows::Foundation::EventHandler_winrt::Windows::UI::Xaml::Media::RenderedEventArgs_::EventHandler_winrt::Windows::UI::Xaml::Media::RenderedEventArgs___lambda_6f20433e237056822ca4350483f9bb11___(
     &v35,
     (Platform::WeakReference *)v27);
-  v25 = winrt::Windows::UI::Xaml::Media::CompositionTarget::Rendered((__int64 *)&v29, v24, &v35);
+  v25 = winrt::Windows::UI::Xaml::Media::CompositionTarget::Rendered(
+          (__int64 *)&v29,
+          v24,
+          (void (__fastcall ***)(_QWORD, __int64 *, __int64 *))&v35);
   __4__factory_event_revoker_UICompositionTargetStatics3_Media_Xaml_UI_Windows_winrt___MP8type___abi_UICompositionTargetStatics3_Media_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     a1 + 43,
     v25);

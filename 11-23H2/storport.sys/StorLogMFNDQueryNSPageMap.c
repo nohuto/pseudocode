@@ -18,7 +18,7 @@ void __fastcall StorLogMFNDQueryNSPageMap(__int64 a1, __int64 a2, unsigned __int
   __int64 v12; // r8
   const wchar_t *v13; // rdx
   const wchar_t *v14; // rcx
-  __int128 v15; // [rsp+70h] [rbp-38h] BYREF
+  UNICODE_STRING v15; // [rsp+70h] [rbp-38h] BYREF
   __int128 v16; // [rsp+80h] [rbp-28h] BYREF
 
   if ( StorEtwLoggingEnabled )
@@ -28,7 +28,7 @@ void __fastcall StorLogMFNDQueryNSPageMap(__int64 a1, __int64 a2, unsigned __int
     v9 = *(_QWORD *)(a1 + 16);
     v16 = v7;
     v15 = 0LL;
-    RaidDriverGetName(v9, (__int64)&v15);
+    RaidDriverGetName(v9, &v15);
     if ( byte_1C0093A03 < 0 )
     {
       if ( v10 )
@@ -57,7 +57,7 @@ void __fastcall StorLogMFNDQueryNSPageMap(__int64 a1, __int64 a2, unsigned __int
         v12,
         *(_DWORD *)(a1 + 56),
         (__int64)&v16,
-        *((const wchar_t **)&v15 + 1),
+        v15.Buffer,
         v13,
         v14,
         v12,

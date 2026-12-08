@@ -63,7 +63,7 @@ LABEL_10:
     }
   }
 LABEL_17:
-  ExfTryToWakePushLock(a1);
+  ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1);
   if ( v3 )
   {
     v7 = v3 + 6;

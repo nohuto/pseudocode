@@ -125,25 +125,25 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall KiAbTryReclaimOrphanedEntries(__int64 a1, __int64 a2)
+__int64 __fastcall KiAbTryReclaimOrphanedEntries(__int64 a1, struct _KTHREAD *a2)
 {
   struct _KPRCB *CurrentPrcb; // r9
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v5; // eax
   signed __int32 v6; // ett
-  char v7; // cl
+  signed __int8 AbOrphanedEntrySummary; // cl
 
-  if ( *(_BYTE *)(a2 + 870) )
+  if ( a2->AbOrphanedEntrySummary )
   {
-    v7 = *(_BYTE *)(a2 + 870);
-    *(_BYTE *)(a2 + 870) = 0;
-    return (unsigned int)v7;
+    AbOrphanedEntrySummary = a2->AbOrphanedEntrySummary;
+    a2->AbOrphanedEntrySummary = 0;
+    return (unsigned int)AbOrphanedEntrySummary;
   }
   else
   {
-    if ( (*(_DWORD *)(a2 + 120) & 0x10000) == 0 )
+    if ( (*((_DWORD *)&a2->0 + 1) & 0x10000) == 0 )
     {
-      _interlockedbittestandset((volatile signed __int32 *)(a2 + 120), 0x10u);
+      _interlockedbittestandset((volatile signed __int32 *)&a2->116 + 1, 0x10u);
     }
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
@@ -159,7 +159,7 @@ __int64 __fastcall KiAbTryReclaimOrphanedEntries(__int64 a1, __int64 a2)
       while ( v6 != v5 );
       if ( (v5 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

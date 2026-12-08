@@ -39,7 +39,7 @@ signed __int64 *__fastcall ExAcquireCacheAwarePushLockSharedEx(
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
     if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)CurrentThread)) != 0 )
+      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, CurrentThread)) != 0 )
     {
       _BitScanForward(&v7, AbEntrySummary);
       v15 = v7;

@@ -74,15 +74,15 @@
  *     KiUpdatePriorityMatrixForRunningTransition
  */
 
-void __fastcall KiExitDispatcher(__int64 a1, struct _KTHREAD *a2, int a3, unsigned int a4, unsigned __int8 a5)
+void __fastcall KiExitDispatcher(struct _KPRCB *a1, struct _KTHREAD *a2, int a3, unsigned int a4, unsigned __int8 a5)
 {
   char v6; // bl
   unsigned __int64 v9; // rdi
-  _KTHREAD *v10; // rax
-  __int64 v11; // rbp
-  _KTHREAD *v12; // rcx
+  _KTHREAD *NextThread; // rax
+  _KTHREAD *v11; // rbp
+  _KTHREAD *CurrentThread; // rcx
   unsigned __int8 v13; // al
-  __int64 v14; // rbx
+  _KTHREAD *v14; // rbx
   struct _KTHREAD *v15; // rdx
   struct LegacyAutoBoost::_KI_AB_TREE_LOCK_HANDLE *v16; // r8
   bool v17; // al
@@ -92,80 +92,82 @@ void __fastcall KiExitDispatcher(__int64 a1, struct _KTHREAD *a2, int a3, unsign
   unsigned __int64 v21; // [rsp+20h] [rbp-38h] BYREF
   int v22; // [rsp+28h] [rbp-30h] BYREF
   __int128 v23; // [rsp+2Ch] [rbp-2Ch]
-  __int64 v24; // [rsp+60h] [rbp+8h] BYREF
+  struct _KPRCB *v24; // [rsp+60h] [rbp+8h] BYREF
 
   v6 = (unsigned __int8)a2 & 1;
-  if ( *(_QWORD *)(a1 + 11656)
+  if ( a1->DeferredReadyListHead.Next
     && (!v6 && ((unsigned __int8)a2 & 4) == 0
-     || !KiDirectSwitchThread((struct _KPRCB *)a1, (struct _KTHREAD *)a4, ((unsigned __int8)a2 & 2) != 0)) )
+     || !KiDirectSwitchThread(a1, (struct _KTHREAD *)a4, ((unsigned __int8)a2 & 2) != 0)) )
   {
-    KiProcessThreadWaitList((struct _KPRCB *)a1, a3, a4, 0);
+    KiProcessThreadWaitList(a1, a3, a4, 0);
   }
   if ( v6 )
   {
-    v12 = *(_KTHREAD **)(a1 + 8);
+    CurrentThread = a1->CurrentThread;
     v13 = a5;
-    v12->MiscFlags |= 4u;
-    v12->WaitIrql = v13;
+    CurrentThread->MiscFlags |= 4u;
+    CurrentThread->WaitIrql = v13;
     return;
   }
   v9 = a5;
-  v10 = *(_KTHREAD **)(a1 + 16);
+  NextThread = a1->NextThread;
   if ( a5 < 2u )
   {
-    v11 = *(_QWORD *)(a1 + 8);
-    if ( v10 )
+    v11 = a1->CurrentThread;
+    if ( NextThread )
     {
       KiAbProcessPreContextSwitch((struct _KLOCK_ENTRY *)v11, a2);
       v24 = a1;
-      v21 = a1 & 0xFFFFFFFFFFFFFFFEuLL;
+      v21 = (unsigned __int64)a1 & 0xFFFFFFFFFFFFFFFEuLL;
       KiAcquireMultiplePrcbLocks((__int64)&v24, 1u);
-      v14 = *(_QWORD *)(a1 + 16);
-      *(_QWORD *)(a1 + 16) = 0LL;
-      KiCaptureTotalCyclesCurrentThread(a1, v11);
+      v14 = a1->NextThread;
+      a1->NextThread = 0LL;
+      KiCaptureTotalCyclesCurrentThread(a1, (__int64)v11);
       KiUpdatePriorityMatrixForRunningTransition(a1, v14);
-      *(_BYTE *)(v11 + 643) = 32;
-      *(_BYTE *)(v11 + 390) = v9;
-      KiQueueReadyThread((struct _KPRCB *)a1, (__int64 *)&v21, (__int64 *)v11, 0);
-      LOBYTE(v14) = ((__int64 (__fastcall *)(__int64, __int64, _QWORD))KiSwapContext)(v11, v14, (unsigned __int8)v9);
-      KiAbProcessPostContextSwitch(v11, v15, v16);
+      v11->WaitReason = 32;
+      v11->WaitIrql = v9;
+      KiQueueReadyThread(a1, (__int64 *)&v21, (__int64 *)&v11->Header.Lock, 0);
+      LOBYTE(v14) = ((__int64 (__fastcall *)(_KTHREAD *, _KTHREAD *, _QWORD))KiSwapContext)(
+                      v11,
+                      v14,
+                      (unsigned __int8)v9);
+      KiAbProcessPostContextSwitch((__int64)v11, v15, v16);
       if ( !(_BYTE)v14 )
       {
         goto LABEL_12;
       }
       if ( KiIrqlFlags )
       {
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
       }
     }
     else
     {
-      if ( (*(_DWORD *)(v11 + 116) & 0x40) == 0 )
+      if ( (v11->MiscFlags & 0x40) == 0 )
       {
 LABEL_12:
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v9);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
         }
         __writecr8(v9);
         return;
       }
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = 1;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
       }
     }
     __writecr8(1uLL);
-    *(_DWORD *)(v11 + 116) &= ~0x40u;
+    v11->MiscFlags &= ~0x40u;
     KiDeliverApc(0, 0LL, 0LL);
     goto LABEL_12;
   }
-  if ( v10 && !*(_BYTE *)(a1 + 14650) )
+  if ( NextThread && !a1->DpcRoutineActive )
   {
-    if ( *(_BYTE *)(a1 + 32) )
+    if ( a1->NestingLevel )
     {
-      *(_BYTE *)(a1 + 6) = 1;
+      a1->InterruptRequest = 1;
     }
     else
     {

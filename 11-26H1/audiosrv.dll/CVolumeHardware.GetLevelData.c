@@ -66,11 +66,11 @@ __int64 __fastcall CVolumeHardware::GetLevelData(CVolumeHardware *this)
   v1 = this;
   v2 = -2147467259;
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, v1);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, v1);
   }
   v3 = (_QWORD *)((char *)v1 + 256);
   v30 = (_QWORD *)((char *)v1 + 256);
@@ -82,17 +82,12 @@ __int64 __fastcall CVolumeHardware::GetLevelData(CVolumeHardware *this)
   v31 = (unsigned int *)((char *)v1 + 116);
   *((_DWORD *)v1 + 29) = *((_DWORD *)v1 + 71);
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v24) = *v4;
-    WPP_SF_qD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x1Du,
-      (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
-      v1,
-      v24);
+    WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, v1, v24);
   }
   v29 = (__int64 *)((char *)v1 + 80);
   ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::SetCount((__int64)v1 + 80, 0LL);
@@ -131,12 +126,12 @@ LABEL_42:
       goto LABEL_42;
     }
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v24) = v8;
-      WPP_SF_qdggg(*((_QWORD *)WPP_GLOBAL_Control + 2), v10, v11, v1, v24, v40, v39, v38);
+      WPP_SF_qdggg(WPP_GLOBAL_Control->Logger, v10, v11, v1, v24, v40, v39, v38);
     }
     v12 = v39;
     v13 = v40;
@@ -151,13 +146,13 @@ LABEL_42:
       goto LABEL_42;
     }
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v24) = v8;
       WPP_SF_qdg(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Fu,
         (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
         v1,
@@ -195,11 +190,11 @@ LABEL_42:
     ++v8;
   }
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qgg(*((_QWORD *)WPP_GLOBAL_Control + 2), v14, v15, v1, v6, v7);
+    WPP_SF_qgg(WPP_GLOBAL_Control->Logger, v14, v15, v1, v6, v7);
   }
   v16 = 0;
   if ( *v4 )

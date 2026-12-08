@@ -53,7 +53,7 @@ __int64 __fastcall _IsEqualAndOrCondition(struct ICondition *a1, struct IConditi
         {
           goto LABEL_9;
         }
-        v6 = IsEqualCondition(v13, v12, a3);
+        v6 = IsEqualCondition((struct IUnknown *)v13, v12, a3);
         ((void (__fastcall *)(struct ICondition *))v13->lpVtbl->Release)(v13);
         ((void (__fastcall *)(struct ICondition *))v12->lpVtbl->Release)(v12);
         if ( !v6 )
@@ -67,8 +67,8 @@ __int64 __fastcall _IsEqualAndOrCondition(struct ICondition *a1, struct IConditi
         goto LABEL_10;
       }
 LABEL_9:
-      SafeRelease<IViewSettings>((__int64 *)&v12);
-      SafeRelease<IViewSettings>((__int64 *)&v13);
+      SafeRelease<IViewSettings>((IUnknown *)&v12);
+      SafeRelease<IViewSettings>((IUnknown *)&v13);
       v6 = 0;
 LABEL_10:
       ((void (__fastcall *)(struct IEnumUnknown *))v14->lpVtbl->Release)(v14);

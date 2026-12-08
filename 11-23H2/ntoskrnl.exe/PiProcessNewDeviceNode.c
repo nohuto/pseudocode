@@ -1076,7 +1076,7 @@ LABEL_63:
     }
     PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v63, *(_QWORD *)(MaxDataSize + 48), 1);
     PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v64, *(_QWORD *)(MaxDataSize + 48), 14);
-    PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, (_QWORD *)v3);
+    PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, (_QWORD *)v3);
     PnpNewDeviceNodeDependencyCheck(MaxDataSize);
   }
   if ( v48 )

@@ -57,7 +57,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::unordered_map<
     v16 = &qword_180961808;
     v7 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(112LL);
     v17 = v7;
-    std::wstring::wstring((__int64)(v7 + 16), (__int64)a3);
+    std::wstring::wstring((__int64)(v7 + 16), (_RTL_CRITICAL_SECTION *)a3);
     std::unordered_map<enum winrt::Windows::Internal::Shell::CloudPCState,unsigned int>::unordered_map<enum winrt::Windows::Internal::Shell::CloudPCState,unsigned int>((__int64)(v7 + 48));
     v8 = qword_180961810 + 1;
     if ( qword_180961810 + 1 < 0 )

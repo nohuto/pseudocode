@@ -37,7 +37,7 @@ __int64 __fastcall MulLineTo(
   struct _DISPSURF *v21; // [rsp+C8h] [rbp-38h]
   SURFOBJ *v22; // [rsp+D0h] [rbp-30h]
   struct _CLIPOBJ *v23; // [rsp+D8h] [rbp-28h]
-  int *v24; // [rsp+E0h] [rbp-20h]
+  struct _POINTL *v24; // [rsp+E0h] [rbp-20h]
   _BYTE v25[40]; // [rsp+F0h] [rbp-10h] BYREF
   __int64 v26; // [rsp+118h] [rbp+18h]
   char v27; // [rsp+120h] [rbp+20h]

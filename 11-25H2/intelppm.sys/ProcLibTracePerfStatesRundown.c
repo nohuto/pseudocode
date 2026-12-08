@@ -35,7 +35,7 @@ void __fastcall ProcLibTracePerfStatesRundown(__int64 a1)
                                                               (__int64)&PPM_ETW_PERF_STATES_RUNDOWN,
                                                               (__int64)&PPM_ETW_PERF_STATES_RUNDOWN_HV,
                                                               (__int64)&v13,
-                                                              (__int64)&UserData);
+                                                              &UserData);
   v3 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

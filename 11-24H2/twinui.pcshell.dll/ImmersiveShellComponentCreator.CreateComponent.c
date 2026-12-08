@@ -21,7 +21,7 @@
 __int64 __fastcall ImmersiveShellComponentCreator::CreateComponent(
         ImmersiveShellComponentCreator *this,
         const struct _GUID *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   unsigned __int64 v7; // rsi
@@ -39,7 +39,7 @@ __int64 __fastcall ImmersiveShellComponentCreator::CreateComponent(
   RTL_SRWLOCK *v19; // rdi
   void *v20; // rcx
   __int64 v21; // rcx
-  __int64 (__fastcall *v23)(RetailDemoExperienceManagerFactory *, _QWORD, struct _GUID *, void **); // rax
+  __int64 (__fastcall *v23)(RetailDemoExperienceManagerFactory *, _QWORD, const struct _GUID *, void **); // rax
   int Instance; // eax
   unsigned int v25; // ebx
   __int64 v26; // rcx
@@ -54,7 +54,7 @@ __int64 __fastcall ImmersiveShellComponentCreator::CreateComponent(
   v31 = 0LL;
   InitOnceExecuteOnce(
     &Microsoft::WRL::Module<1,Microsoft::WRL::Details::DefaultModule<1>>::initOnceInProc_,
-    _lambda_5f1dd388c03885d19ee806198d2ac5ef_::_lambda_invoker_cdecl_,
+    (PINIT_ONCE_FN)_lambda_5f1dd388c03885d19ee806198d2ac5ef_::_lambda_invoker_cdecl_,
     0LL,
     0LL);
   byte_18094A068 = 1;
@@ -212,7 +212,7 @@ LABEL_25:
 LABEL_27:
   if ( v15 >= 0 )
   {
-    v23 = *(__int64 (__fastcall **)(RetailDemoExperienceManagerFactory *, _QWORD, struct _GUID *, void **))(*(_QWORD *)v16 + 24LL);
+    v23 = *(__int64 (__fastcall **)(RetailDemoExperienceManagerFactory *, _QWORD, const struct _GUID *, void **))(*(_QWORD *)v16 + 24LL);
     if ( (char *)v23 == (char *)Microsoft::WRL::SimpleClassFactory<CVirtualDesktopComponent,0>::CreateInstance )
     {
       Instance = Microsoft::WRL::SimpleClassFactory<CVirtualDesktopComponent,0>::CreateInstance(
@@ -223,14 +223,14 @@ LABEL_27:
     }
     else if ( (char *)v23 == (char *)RetailDemoExperienceManagerFactory::CreateInstance )
     {
-      Instance = RetailDemoExperienceManagerFactory::CreateInstance(v16, 0LL, a3, a4);
+      Instance = RetailDemoExperienceManagerFactory::CreateInstance(v16, 0LL, (struct _GUID *)a3, a4);
     }
     else if ( (char *)v23 == (char *)wil::wrl_factory_for_winrt_com_class<GamingPosturePositioner>::CreateInstance )
     {
       Instance = wil::wrl_factory_for_winrt_com_class<GamingPosturePositioner>::CreateInstance(
                    (__int64)v16,
                    0LL,
-                   (int *)a3,
+                   (struct _GUID *)a3,
                    a4);
     }
     else

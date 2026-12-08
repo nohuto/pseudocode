@@ -73,7 +73,7 @@ LABEL_13:
                &ppv);
       if ( Data >= 0 )
       {
-        Data = BindCtx_AddObjectParam_13((__int64)pbc, v11, (__int64)ppv);
+        Data = BindCtx_AddObjectParam_13(pbc, v11, (__int64)ppv);
       }
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
       if ( Data >= 0 )

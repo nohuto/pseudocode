@@ -43,7 +43,7 @@ LABEL_5:
       (const char *)(unsigned int)ViewArrayForView);
     goto LABEL_6;
   }
-  ViewArrayForView = ShellPositionerManager::PerformPositionerHandoff(a1, (__int64)v16[0], a3, a4, a5, a6, a7);
+  ViewArrayForView = ShellPositionerManager::PerformPositionerHandoff(a1, v16[0], a3, a4, a5, a6, a7);
   v13 = ViewArrayForView;
   if ( ViewArrayForView < 0 )
   {

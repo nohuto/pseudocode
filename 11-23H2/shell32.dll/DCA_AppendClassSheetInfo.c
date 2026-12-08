@@ -43,7 +43,7 @@ __int64 __fastcall DCA_AppendClassSheetInfo(
              a2) >= 0 )
       {
         nPages = a3->nPages;
-        v11 = (*(__int64 (__fastcall **)(LPVOID, __int64 (__fastcall *)(), struct _PROPSHEETHEADERW_V2 *))(*(_QWORD *)v14 + 24LL))(
+        v11 = (*(__int64 (__fastcall **)(LPVOID, __int64 (__fastcall *)(__int64, __int64), struct _PROPSHEETHEADERW_V2 *))(*(_QWORD *)v14 + 24LL))(
                 v14,
                 lambda_4f1c161cc141d98d31e20066b0cd2187_::_lambda_invoker_cdecl_,
                 a3);

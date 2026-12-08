@@ -147,7 +147,7 @@ NTSTATUS NtCreateTokenEx(
   {
     return STATUS_BAD_TOKEN_TYPE;
   }
-  result = SeCaptureSecurityQos(*(__int64 *)v67, PreviousMode, &v41, &v78);
+  result = SeCaptureSecurityQos(*(POBJECT_ATTRIBUTES *)v67, PreviousMode, &v41, &v78);
   if ( result >= 0 )
   {
     v43 = PreviousMode;
@@ -286,12 +286,12 @@ LABEL_22:
         }
         if ( v75 && v20 >= 0 )
         {
-          v20 = SepCaptureTokenSecurityAttributesInformation((__int64)v75, 0LL, 1, PreviousMode, 0, &P);
+          v20 = SepCaptureTokenSecurityAttributesInformation(v75, 0LL, 1, PreviousMode, 0, &P);
           v44 = v20;
         }
         if ( v76 && v20 >= 0 )
         {
-          v20 = SepCaptureTokenSecurityAttributesInformation((__int64)v76, 0LL, 1, PreviousMode, 0, &v56);
+          v20 = SepCaptureTokenSecurityAttributesInformation(v76, 0LL, 1, PreviousMode, 0, &v56);
           v44 = v20;
         }
         if ( v77 && v20 >= 0 )

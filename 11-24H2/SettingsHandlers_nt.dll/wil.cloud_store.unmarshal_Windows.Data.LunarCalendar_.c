@@ -30,7 +30,7 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::LunarCalendar>(__i
   bond *v11; // rcx
   const char *v12; // r9
   __int64 v14; // [rsp+28h] [rbp-90h] BYREF
-  __int64 *v15; // [rsp+30h] [rbp-88h] BYREF
+  RTL_SRWLOCK **v15; // [rsp+30h] [rbp-88h] BYREF
   volatile signed __int32 *v16; // [rsp+38h] [rbp-80h] BYREF
   char v17; // [rsp+40h] [rbp-78h]
   __int16 v18; // [rsp+50h] [rbp-68h]
@@ -40,7 +40,7 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::LunarCalendar>(__i
   volatile signed __int32 *v22; // [rsp+88h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
   int v26; // [rsp+C8h] [rbp+10h] BYREF
-  __int64 v27; // [rsp+D8h] [rbp+20h] BYREF
+  RTL_SRWLOCK *v27; // [rsp+D8h] [rbp+20h] BYREF
 
   v5 = a1;
   *(_DWORD *)a1 = 0;
@@ -94,7 +94,7 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::LunarCalendar>(__i
       (const char *)(unsigned int)v9,
       1);
   }
-  wil::details::out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>(&v15);
+  wil::details::out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>((__int64 **)&v15);
   if ( v27 )
   {
     wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
@@ -132,6 +132,6 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::LunarCalendar>(__i
     }
     boost::detail::shared_count::~shared_count(&v22);
   }
-  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v27);
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v27);
   return v5;
 }

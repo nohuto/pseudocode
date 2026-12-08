@@ -362,7 +362,7 @@ LABEL_12:
   while ( v16 != ActiveProcessors );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(PrimaryToken - 48);
+    ObpPushStackInfo((LIST_ENTRY *)(PrimaryToken - 48), 0, 1u, 0x75536553u);
   }
 LABEL_18:
   Object.PrimaryToken = 0LL;

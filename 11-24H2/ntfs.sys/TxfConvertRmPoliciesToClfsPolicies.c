@@ -35,7 +35,7 @@ __int64 __fastcall TxfConvertRmPoliciesToClfsPolicies(__int64 a1, __int64 a2, in
   unsigned int v20; // ecx
   ULONG v21; // eax
   NTSTATUS v22; // eax
-  ULONG v23; // eax
+  int v23; // eax
   unsigned int v24; // ecx
   __int16 v25; // ax
   int v26; // ecx

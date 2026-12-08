@@ -566,7 +566,7 @@ LABEL_121:
           }
           else
           {
-            FirstSetLeftAffinity = KeFindFirstSetLeftAffinityEx((__int16 *)&v100);
+            FirstSetLeftAffinity = KeFindFirstSetLeftAffinityEx(&v100);
           }
           *((_DWORD *)v10 + 45) = FirstSetLeftAffinity;
           v88 = *((_DWORD *)KiGlobalState + FirstSetLeftAffinity);

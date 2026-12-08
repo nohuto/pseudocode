@@ -14,7 +14,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
   __int64 v4; // rax
 
   *(_DWORD *)(a1 + 8) = 1;
-  *(_QWORD *)(a1 + 16) = __abi_winrt_ptr_ctor(*a2);
+  *(_QWORD *)(a1 + 16) = __abi_winrt_ptr_ctor((struct IUnknown *)*a2);
   v4 = a2[1];
   a2[1] = 0LL;
   *(_QWORD *)(a1 + 24) = v4;

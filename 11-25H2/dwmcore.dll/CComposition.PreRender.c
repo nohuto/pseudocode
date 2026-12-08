@@ -84,7 +84,7 @@ __int64 __fastcall CComposition::PreRender(CComposition *this, bool *a2)
   _QWORD *v34; // r14
   _QWORD *n; // rbx
   __int64 v36; // rsi
-  void (__fastcall *v37)(CAnimationController *__hidden); // rax
+  void (__fastcall *v37)(CAnimationController *); // rax
   const char *v38; // r9
   unsigned __int64 v39; // rcx
   HANDLE CurrentThread; // rax
@@ -390,7 +390,7 @@ __int64 __fastcall CComposition::PreRender(CComposition *this, bool *a2)
     v150 = &v127;
     v151 = 8LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSQUEUEEVENT_Start,
       v19,
       2u,
@@ -431,7 +431,7 @@ __int64 __fastcall CComposition::PreRender(CComposition *this, bool *a2)
           v146 = 4LL;
           v148 = 4LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &CHANNELBATCHES_PROCESSED,
             v25,
             4u,
@@ -450,7 +450,7 @@ __int64 __fastcall CComposition::PreRender(CComposition *this, bool *a2)
     v153 = &v128;
     v154 = 8LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSQUEUEEVENT_Stop,
       v25,
       2u,
@@ -491,7 +491,7 @@ LABEL_37:
     for ( n = (_QWORD *)*v34; n != v34; n = (_QWORD *)*n )
     {
       v36 = n[2];
-      v37 = **(void (__fastcall ***)(CAnimationController *__hidden))v36;
+      v37 = **(void (__fastcall ***)(CAnimationController *))v36;
       if ( v37 == CAnimationController::NotifyBatchProcessingComplete )
       {
         if ( (*(_BYTE *)(v36 + 8) & 3) != 0 )

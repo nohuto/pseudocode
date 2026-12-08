@@ -16,24 +16,24 @@
  *     RtlGetInterruptTimePrecise
  */
 
-char __fastcall KiSetClockTimerKTimerDeadlines(__int64 a1, ULONGLONG a2, char a3)
+char __fastcall KiSetClockTimerKTimerDeadlines(struct _KPRCB *a1, ULONGLONG a2, char a3)
 {
   __int64 v4; // rdi
   int IsEnabledNoReportingNoInline; // eax
-  int v8; // r12d
+  unsigned int v8; // r12d
   ULONGLONG InterruptTimePrecise; // rcx
   char v10; // r14
-  LARGE_INTEGER v11; // rbx
-  char v12; // al
+  unsigned __int64 v11; // rbx
+  unsigned __int8 TypeFlags; // al
   char result; // al
   char v14; // [rsp+40h] [rbp-C0h] BYREF
   char v15; // [rsp+41h] [rbp-BFh] BYREF
   int v16; // [rsp+44h] [rbp-BCh] BYREF
-  int v17; // [rsp+48h] [rbp-B8h] BYREF
+  unsigned int v17; // [rsp+48h] [rbp-B8h] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+50h] [rbp-B0h] BYREF
   ULONGLONG v19; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v20; // [rsp+60h] [rbp-A0h] BYREF
-  ULONGLONG v21; // [rsp+68h] [rbp-98h] BYREF
+  unsigned __int64 v21; // [rsp+68h] [rbp-98h] BYREF
   char v22[32]; // [rsp+70h] [rbp-90h] BYREF
   ULONGLONG *v23; // [rsp+90h] [rbp-70h]
   __int64 v24; // [rsp+98h] [rbp-68h]
@@ -41,11 +41,11 @@ char __fastcall KiSetClockTimerKTimerDeadlines(__int64 a1, ULONGLONG a2, char a3
   __int64 v26; // [rsp+A8h] [rbp-58h]
   __int64 *v27; // [rsp+B0h] [rbp-50h]
   __int64 v28; // [rsp+B8h] [rbp-48h]
-  ULONGLONG *v29; // [rsp+C0h] [rbp-40h]
+  unsigned __int64 *v29; // [rsp+C0h] [rbp-40h]
   __int64 v30; // [rsp+C8h] [rbp-38h]
   LARGE_INTEGER *p_PerformanceCounter; // [rsp+D0h] [rbp-30h]
   __int64 v32; // [rsp+D8h] [rbp-28h]
-  int *v33; // [rsp+E0h] [rbp-20h]
+  unsigned int *v33; // [rsp+E0h] [rbp-20h]
   __int64 v34; // [rsp+E8h] [rbp-18h]
   char *v35; // [rsp+F0h] [rbp-10h]
   __int64 v36; // [rsp+F8h] [rbp-8h]
@@ -63,11 +63,11 @@ char __fastcall KiSetClockTimerKTimerDeadlines(__int64 a1, ULONGLONG a2, char a3
   }
   if ( v4 > 0 )
   {
-    v11.QuadPart = v4;
+    v11 = v4;
   }
   else
   {
-    v11.QuadPart = InterruptTimePrecise - v4;
+    v11 = InterruptTimePrecise - v4;
   }
   if ( (unsigned int)dword_140E070A0 > 5 )
   {
@@ -79,7 +79,7 @@ char __fastcall KiSetClockTimerKTimerDeadlines(__int64 a1, ULONGLONG a2, char a3
     v27 = &v20;
     v16 = 1;
     v26 = 4LL;
-    v21 = v11.QuadPart - InterruptTimePrecise;
+    v21 = v11 - InterruptTimePrecise;
     v20 = v4;
     v29 = &v21;
     p_PerformanceCounter = &PerformanceCounter;
@@ -88,20 +88,26 @@ char __fastcall KiSetClockTimerKTimerDeadlines(__int64 a1, ULONGLONG a2, char a3
     v37 = &v15;
     v28 = 8LL;
     v30 = 8LL;
-    PerformanceCounter = v11;
+    PerformanceCounter.QuadPart = v11;
     v32 = 8LL;
     v17 = v8;
     v34 = 4LL;
     v14 = v10;
     v36 = 1LL;
     v38 = 1LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E070A0, word_140048422, 0LL, 0LL, 10, v22);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E070A0,
+      (unsigned __int8 *)word_140048422,
+      0LL,
+      0LL,
+      0xAu,
+      (PEVENT_DATA_DESCRIPTOR)v22);
   }
-  v12 = *(_BYTE *)(a1 + 38324);
-  *(LARGE_INTEGER *)(a1 + 38312) = v11;
-  result = v12 & 0xFD;
-  *(_DWORD *)(a1 + 38320) = v8;
-  *(_BYTE *)(a1 + 38324) = result | (2 * v10) | 1;
+  TypeFlags = a1->ClockTimerState.ClockTimerEntries[1].TypeFlags;
+  a1->ClockTimerState.ClockTimerEntries[1].DueTime = v11;
+  result = TypeFlags & 0xFD;
+  a1->ClockTimerState.ClockTimerEntries[1].TolerableDelay = v8;
+  a1->ClockTimerState.ClockTimerEntries[1].TypeFlags = result | (2 * v10) | 1;
   if ( a3 )
   {
     if ( KiClockOwnerOneShotRequest )

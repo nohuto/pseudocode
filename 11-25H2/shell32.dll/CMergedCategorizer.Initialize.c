@@ -15,6 +15,6 @@ HRESULT __fastcall CMergedCategorizer::Initialize(
   void **ppv; // rbx
 
   ppv = (void **)((char *)this + 16);
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
   return SHBindToObject(0LL, a2, 0LL, &CLSID_MergedFolder, ppv);
 }

@@ -12,7 +12,7 @@
 
 void __fastcall CPTPEngine::SendMouseUpIfPending(CPTPEngine *this, unsigned int *a2)
 {
-  int v2; // eax
+  unsigned int v2; // eax
   int v3; // edx
 
   v2 = *a2;

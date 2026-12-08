@@ -11,7 +11,7 @@
  *     SepLocateTokenTrustLevel
  */
 
-__int64 __fastcall SepAdjustAccessStateForConstraints(__int64 a1, __int64 a2, char a3, __int64 a4)
+__int64 __fastcall SepAdjustAccessStateForConstraints(__int64 a1, __int64 a2, char a3, PACCESS_STATE a4)
 {
   __int64 result; // rax
   int v5; // ebx
@@ -19,18 +19,18 @@ __int64 __fastcall SepAdjustAccessStateForConstraints(__int64 a1, __int64 a2, ch
   int v10; // ebp
   int v11; // eax
   int v12; // r12d
-  __int64 v13; // r8
+  PACCESS_TOKEN ClientToken; // r8
   __int64 TrustLabelAce; // rax
   __int64 v15; // r14
   int v16; // ebx
   int v17; // r12d
   void *v18; // r15
   void *TokenTrustLevel; // rax
-  int v20; // ecx
+  ULONG Flags; // ecx
   __int64 v21; // [rsp+30h] [rbp-38h] BYREF
   BOOLEAN DominatesTrust; // [rsp+88h] [rbp+20h] BYREF
 
-  result = *(unsigned int *)(a4 + 12);
+  result = a4->Flags;
   v5 = 0;
   DominatesTrust = 0;
   v6 = -1;
@@ -53,12 +53,12 @@ __int64 __fastcall SepAdjustAccessStateForConstraints(__int64 a1, __int64 a2, ch
     {
       v12 = 0;
     }
-    v13 = *(_QWORD *)(a4 + 32);
-    if ( !v13 )
+    ClientToken = a4->SubjectSecurityContext.ClientToken;
+    if ( !ClientToken )
     {
-      v13 = *(_QWORD *)(a4 + 48);
+      ClientToken = a4->SubjectSecurityContext.PrimaryToken;
     }
-    SepFilterCheck(a2, 0LL, v13, 1, (int *)&v21);
+    SepFilterCheck(a2, 0LL, (__int64)ClientToken, 1, (int *)&v21);
     if ( BYTE4(v21) && a3 )
     {
       v6 = v21;
@@ -69,7 +69,7 @@ __int64 __fastcall SepAdjustAccessStateForConstraints(__int64 a1, __int64 a2, ch
     {
       v18 = (void *)(TrustLabelAce + 8);
       if ( TrustLabelAce == -8
-        || (TokenTrustLevel = (void *)SepLocateTokenTrustLevel((__int64 *)(a4 + 32)),
+        || (TokenTrustLevel = (void *)SepLocateTokenTrustLevel(&a4->SubjectSecurityContext),
             RtlSidDominatesForTrust(TokenTrustLevel, v18, &DominatesTrust),
             !DominatesTrust) )
       {
@@ -81,17 +81,17 @@ __int64 __fastcall SepAdjustAccessStateForConstraints(__int64 a1, __int64 a2, ch
     v17 = result & v12;
     if ( v10 != -1 || v6 != -1 )
     {
-      v20 = *(_DWORD *)(a4 + 12);
-      result = *(unsigned int *)(a4 + 20);
-      if ( (v20 & 2) != 0 )
+      Flags = a4->Flags;
+      result = a4->PreviouslyGrantedAccess;
+      if ( (Flags & 2) != 0 )
       {
         result = ~v16 & (unsigned int)result;
       }
-      if ( (v20 & 4) != 0 )
+      if ( (Flags & 4) != 0 )
       {
         result = ~v17 & (unsigned int)result;
       }
-      *(_DWORD *)(a4 + 20) = result;
+      a4->PreviouslyGrantedAccess = result;
     }
   }
   return result;

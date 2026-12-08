@@ -10,10 +10,10 @@
 
 void __fastcall CListViewHost::_ReleaseCurrentCollection(CListViewHost *this)
 {
-  __int64 *v1; // rdi
+  IUnknown *v1; // rdi
   __int64 v3; // rcx
 
-  v1 = (__int64 *)((char *)this + 936);
+  v1 = (IUnknown *)((char *)this + 936);
   v3 = *((_QWORD *)this + 117);
   if ( v3 )
   {
@@ -21,5 +21,5 @@ void __fastcall CListViewHost::_ReleaseCurrentCollection(CListViewHost *this)
     *((_DWORD *)this + 236) = 0;
     SafeRelease<IUpdatableItemSet>(v1);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 140);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 140);
 }

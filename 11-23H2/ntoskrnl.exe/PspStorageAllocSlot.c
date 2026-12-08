@@ -41,7 +41,7 @@ __int64 __fastcall PspStorageAllocSlot(ULONG *a1)
   v5 = _InterlockedExchangeAdd64((volatile signed __int64 *)&PspStorageBitmapLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v5 & 2) != 0 && (v5 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspStorageBitmapLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspStorageBitmapLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspStorageBitmapLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

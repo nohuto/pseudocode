@@ -20,7 +20,7 @@ void __fastcall CConstraintModelResourceManager::MarkWorkItemReleased(
   _QWORD *v7; // [rsp+40h] [rbp+8h] BYREF
 
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v6,
+    (struct _GUID *)v6,
     (_RTL_CRITICAL_SECTION *)((char *)this + 192));
   v4 = (_QWORD *)*((_QWORD *)this + 29);
   v7 = v4;

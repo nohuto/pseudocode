@@ -355,7 +355,11 @@ LABEL_42:
       v55[6] = v40.m128_i32[0];
       v55[7] = v44;
       LODWORD(v56) = v43;
-      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v55, (float *)v4 + 16, (float *)v4 + 17, 0LL) )
+      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective(
+              (__int64)v55,
+              (struct D2D_SIZE_F *)v4 + 8,
+              (float *)v4 + 17,
+              0LL) )
       {
         *((_DWORD *)v4 + 18) |= 0x40u;
       }

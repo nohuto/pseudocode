@@ -39,7 +39,7 @@ NTSTATUS NtCreateMutant(
   _QWORD *v18; // rbx
   __int64 v20; // [rsp+40h] [rbp-58h] BYREF
   __int64 v21; // [rsp+50h] [rbp-48h] BYREF
-  __int128 v22; // [rsp+58h] [rbp-40h] BYREF
+  UNICODE_STRING v22; // [rsp+58h] [rbp-40h] BYREF
 
   v21 = 0LL;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -96,11 +96,11 @@ NTSTATUS NtCreateMutant(
   DefaultNonPagedPoolCharge = v8->TypeInfo.DefaultNonPagedPoolCharge;
   *(_DWORD *)(v11 + 20) = v8->TypeInfo.DefaultPagedPoolCharge;
   *(_DWORD *)(v11 + 24) = DefaultNonPagedPoolCharge;
-  inserted = ObpAllocateObject((_DWORD *)v11, PreviousMode, (__int64)v8, &v22, 56, &v20, 0LL);
+  inserted = ObpAllocateObject((_DWORD *)v11, PreviousMode, v8, &v22, 56, &v20, 0LL);
   if ( inserted < 0 )
   {
 LABEL_13:
-    if ( *((_QWORD *)&v22 + 1) )
+    if ( v22.Buffer )
     {
       ObpFreeObjectNameBuffer((__int64)&v22);
     }

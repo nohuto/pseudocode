@@ -21,6 +21,7 @@ __int64 __fastcall KeForceResumeProcess(__int64 a1)
   struct _KPRCB *CurrentPrcb; // rbp
   LONG *v5; // r14
   __int64 v6; // rdx
+  __int64 result; // rax
   _QWORD *i; // rbx
 
   v2 = (_QWORD **)(a1 + 48);
@@ -42,11 +43,12 @@ __int64 __fastcall KeForceResumeProcess(__int64 a1)
       KiThawSingleThread((__int64)CurrentPrcb, (__int64)(i - 95), 1, 1);
     }
     ExReleaseSpinLockExclusiveFromDpcLevel(v5);
-    return KiExitDispatcher(CurrentPrcb, CurrentIrql);
+    KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
   }
   else
   {
     LOBYTE(v6) = CurrentIrql;
-    return KiReleaseProcessLockExclusive(a1, v6);
+    return KiReleaseProcessLockExclusive((struct _KPROCESS *)a1, v6);
   }
+  return result;
 }

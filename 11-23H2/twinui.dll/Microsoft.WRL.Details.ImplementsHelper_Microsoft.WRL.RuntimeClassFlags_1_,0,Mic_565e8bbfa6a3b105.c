@@ -13,15 +13,15 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _QWORD *v3; // r8
+  __int64 *v3; // r8
   _DWORD *v4; // r11
   __int64 result; // rax
   _DWORD *v6; // r11
-  _DWORD *v7; // r11
+  GUID *v7; // r11
   int v8; // r10d
   _DWORD *v9; // r11
 
-  if ( InlineIsEqualGUID(a2, &GUID_8b97f5ac_023f_43c2_ad4b_d94aa08582bd) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_8b97f5ac_023f_43c2_ad4b_d94aa08582bd) )
   {
     goto LABEL_5;
   }

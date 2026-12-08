@@ -212,7 +212,7 @@ LABEL_38:
   *(_QWORD *)&v37 = *(_QWORD *)&v51[32];
   DWORD2(v37) = Length;
   v38 = &v27;
-  v12 = KeExpandKernelStackAndCallout(CmEnumerateKeyCallout, &Parameter, 0x4800uLL);
+  v12 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmEnumerateKeyCallout, &Parameter, 0x4800uLL);
   if ( v12 < 0 )
   {
     goto LABEL_38;
@@ -262,7 +262,7 @@ LABEL_40:
   }
   if ( v24 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
   }
   if ( v9 )
   {

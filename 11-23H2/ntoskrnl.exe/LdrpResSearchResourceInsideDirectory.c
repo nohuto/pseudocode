@@ -14,7 +14,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
         __int64 a2,
         ULONGLONG a3,
         ULONGLONG a4,
-        __int64 a5,
+        PIMAGE_NT_HEADERS a5,
         ULONGLONG ullSubtrahendb,
         const wchar_t **a7,
         int a8,
@@ -24,7 +24,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
         int a12,
         _WORD *a13)
 {
-  __int64 v14; // r11
+  ULONGLONG v14; // r11
   unsigned int v16; // ebx
   unsigned int v17; // edx
   const wchar_t **v18; // r9
@@ -63,9 +63,9 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   char v51; // al
   __int64 v52; // rax
   __int64 v53; // r10
-  __int64 v54; // r9
-  __int16 v55; // ax
-  unsigned int v56; // r10d
+  _IMAGE_NT_HEADERS64 *v54; // r9
+  unsigned __int16 Magic; // ax
+  unsigned int VirtualAddress; // r10d
   __int64 v57; // rsi
   __int64 v58; // rax
   __int64 v59; // r9
@@ -90,11 +90,11 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   int v78; // [rsp+7Ch] [rbp-ACh]
   int v79; // [rsp+80h] [rbp-A8h]
   ULONGLONG v80; // [rsp+88h] [rbp-A0h]
-  const wchar_t *v81; // [rsp+90h] [rbp-98h]
+  unsigned __int64 v81; // [rsp+90h] [rbp-98h]
   unsigned int *v82; // [rsp+98h] [rbp-90h]
   unsigned int *v83; // [rsp+A0h] [rbp-88h]
   __int128 v84; // [rsp+A8h] [rbp-80h]
-  __int16 v85; // [rsp+B8h] [rbp-70h]
+  signed __int16 v85; // [rsp+B8h] [rbp-70h]
   __int64 v86; // [rsp+C0h] [rbp-68h]
   unsigned int *v87; // [rsp+C8h] [rbp-60h]
   int v88; // [rsp+D0h] [rbp-58h]
@@ -169,7 +169,7 @@ LABEL_12:
     goto LABEL_55;
   }
   v76 = (unsigned __int64)*v18;
-  v81 = (const wchar_t *)v76;
+  v81 = v76;
   if ( !v24 && a8 == 3 )
   {
     v80 = v21;
@@ -185,7 +185,7 @@ LABEL_12:
     if ( (~(_BYTE)v19 & 4) != 0 )
     {
       v76 = (unsigned __int16)a9[2];
-      v81 = (const wchar_t *)v76;
+      v81 = v76;
     }
   }
   if ( (a12 & 0x1000) != 0
@@ -281,7 +281,7 @@ LABEL_27:
       v74 = v37 + a4;
     }
     v17 = *v26;
-    v81 = (const wchar_t *)*v26;
+    v81 = *v26;
 LABEL_55:
     v38 = v19 & 2;
     if ( v22 && !v38 )
@@ -309,35 +309,35 @@ LABEL_55:
       if ( (a1 & 1) != 0 )
       {
         v54 = a5;
-        v55 = *(_WORD *)(a5 + 24);
-        if ( v55 == 267 )
+        Magic = a5->OptionalHeader.Magic;
+        if ( Magic == 267 )
         {
-          v56 = *(_DWORD *)(a5 + 136);
+          VirtualAddress = a5->OptionalHeader.DataDirectory[0].VirtualAddress;
         }
-        else if ( v55 == 523 )
+        else if ( Magic == 523 )
         {
-          v56 = *(_DWORD *)(a5 + 152);
+          VirtualAddress = a5->OptionalHeader.DataDirectory[2].VirtualAddress;
         }
         else
         {
-          v56 = 0;
+          VirtualAddress = 0;
         }
-        if ( !v56 )
+        if ( !VirtualAddress )
         {
           v74 = 0LL;
           return (unsigned int)-1073741687;
         }
-        v57 = v56;
+        v57 = VirtualAddress;
         if ( (a12 & 0x1000) != 0 )
         {
-          if ( RtlULongLongAdd(v39, v56, &pullResult) < 0 || RtlULongLongSub(pullResult, a4, &pullResult) < 0 )
+          if ( RtlULongLongAdd(v39, VirtualAddress, &pullResult) < 0 || RtlULongLongSub(pullResult, a4, &pullResult) < 0 )
           {
             return (unsigned int)-1073741701;
           }
           v54 = a5;
         }
         v40 = v39 + v57 - a4;
-        v58 = LdrpSectionTableFromVirtualAddress(v39, v14, v54, v54, v56, v91);
+        v58 = LdrpSectionTableFromVirtualAddress(v39, v14, v54, (__int64)v54, VirtualAddress, v91);
         if ( !v58 )
         {
           goto LABEL_151;
@@ -557,7 +557,7 @@ LABEL_42:
       }
       v27 = (unsigned __int16)a9[4 * (unsigned __int16)v68 + 2];
       v76 = v27;
-      v81 = (const wchar_t *)v27;
+      v81 = v27;
       v26 = (unsigned int *)v84;
       goto LABEL_28;
     }
@@ -596,8 +596,8 @@ LABEL_42:
       }
       else
       {
-        v33 = (int)v81;
-        v32 = (int)v81;
+        v33 = v81;
+        v32 = v81;
       }
       v30 = v83;
     }

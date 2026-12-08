@@ -15,7 +15,7 @@
 int __fastcall CrmLogStateMonitorRundown(unsigned int *a1)
 {
   unsigned int v2; // ebx
-  int v3; // ebx
+  unsigned int v3; // ebx
   __int64 v4; // rax
   unsigned __int16 v5; // r8
   __int64 v7; // [rsp+30h] [rbp-D0h] BYREF

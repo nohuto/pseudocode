@@ -16,7 +16,7 @@ __int64 __fastcall TdrTimedOperationWaitForSingleObject(
         BOOLEAN Alertable,
         LARGE_INTEGER *a6)
 {
-  __int64 QuadPart; // rdx
+  LONGLONG QuadPart; // rdx
   LARGE_INTEGER v11; // rcx
   unsigned __int32 v12; // edi
   union _LARGE_INTEGER v14; // [rsp+30h] [rbp-18h] BYREF

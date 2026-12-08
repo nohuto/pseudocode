@@ -31,7 +31,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
   __int128 v11; // [rsp+20h] [rbp-1D8h] BYREF
   _BYTE v12[56]; // [rsp+30h] [rbp-1C8h] BYREF
   __int64 v13; // [rsp+68h] [rbp-190h]
-  __int64 v14; // [rsp+70h] [rbp-188h] BYREF
+  struct tagRECT v14; // [rsp+70h] [rbp-188h] BYREF
   _BYTE v15[8]; // [rsp+80h] [rbp-178h] BYREF
   _QWORD v16[14]; // [rsp+88h] [rbp-170h] BYREF
   _BYTE v17[8]; // [rsp+F8h] [rbp-100h] BYREF

@@ -13,14 +13,16 @@ NEEDDYNAMICMODECHANGESHARELOCK *__fastcall NEEDDYNAMICMODECHANGESHARELOCK::NEEDD
         char a2)
 {
   __int64 v4; // rdi
+  __int64 v5; // rcx
 
   *(_BYTE *)this = a2;
   if ( a2 )
   {
-    v4 = *(_QWORD *)(SGDGetSessionState() + 24);
-    if ( *(_QWORD *)(v4 + 80) )
+    v4 = *(_QWORD *)(SGDGetSessionState(this) + 24);
+    v5 = *(_QWORD *)(v4 + 80);
+    if ( v5 )
     {
-      ExEnterPriorityRegionAndAcquireResourceShared();
+      ExEnterPriorityRegionAndAcquireResourceShared(v5);
     }
     EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", *(_QWORD *)(v4 + 80));
   }

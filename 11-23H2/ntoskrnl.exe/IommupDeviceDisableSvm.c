@@ -58,7 +58,7 @@ __int64 __fastcall IommupDeviceDisableSvm(__int64 a1, __int64 a2)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 376), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 376));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 376));
   }
   KeAbPostRelease(a1 + 376);
   *(_DWORD *)(a1 + 384) &= 0xFFFFFF03;

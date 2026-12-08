@@ -26,7 +26,7 @@ __int64 __fastcall ShellWindowPos::PositionWindowAsyncOld(
   struct tagTHREADINFO *v6; // rbx
   const struct tagRECT *v7; // rbp
   __int64 v8; // rdi
-  struct tagWND *v9; // r14
+  struct tagTHREADINFO **v9; // r14
   __int64 v10; // rdx
   char v11; // r15
   char v12; // r13
@@ -55,7 +55,7 @@ __int64 __fastcall ShellWindowPos::PositionWindowAsyncOld(
   v6 = a1[2];
   v7 = a3;
   v8 = a2;
-  v9 = (struct tagWND *)a1;
+  v9 = a1;
   if ( v6 == PtiCurrent() )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1124);
@@ -81,7 +81,7 @@ __int64 __fastcall ShellWindowPos::PositionWindowAsyncOld(
       v31,
       v32,
       (__int64)v33);
-    v9 = (struct tagWND *)a1;
+    v9 = a1;
     v7 = a3;
     v8 = a2;
   }
@@ -138,7 +138,7 @@ __int64 __fastcall ShellWindowPos::PositionWindowAsyncOld(
                            *(struct tagTHREADINFO **)(v25 + 16),
                            *(struct tagQ **)(*(_QWORD *)(v25 + 16) + 464LL),
                            0x1Bu,
-                           v9,
+                           (struct tagWND *)v9,
                            0,
                            0LL,
                            (__int64)v23,
@@ -147,7 +147,7 @@ __int64 __fastcall ShellWindowPos::PositionWindowAsyncOld(
         goto LABEL_33;
       }
     }
-    else if ( PostEventMessageWindow((struct tagTHREADINFO **)v9, 0x1Bu, 0LL, (__int64)v23) )
+    else if ( PostEventMessageWindow(v9, 0x1Bu, 0LL, (__int64)v23) )
     {
       goto LABEL_33;
     }

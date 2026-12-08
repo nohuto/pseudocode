@@ -41,11 +41,11 @@
 
 __int64 __fastcall CmSetLastWriteTimeKey(__int64 *a1, _QWORD *a2)
 {
-  ULONG_PTR v4; // rdi
+  __int64 v4; // rdi
   char v5; // r15
   int started; // ebx
   __int64 v7; // r8
-  char *v8; // r14
+  struct _KLOCK_ENTRIES *v8; // r14
   int v9; // eax
   __int64 v10; // rdx
   __int64 v11; // r8
@@ -59,7 +59,7 @@ __int64 __fastcall CmSetLastWriteTimeKey(__int64 *a1, _QWORD *a2)
   PPRIVILEGE_SET Privileges[2]; // [rsp+48h] [rbp-31h]
   int v21; // [rsp+58h] [rbp-21h] BYREF
   __int128 v22; // [rsp+60h] [rbp-19h] BYREF
-  char *v23; // [rsp+70h] [rbp-9h] BYREF
+  struct _KLOCK_ENTRIES *v23; // [rsp+70h] [rbp-9h] BYREF
   _KAPC_STATE ApcState; // [rsp+78h] [rbp-1h] BYREF
 
   v18 = 0LL;
@@ -100,7 +100,7 @@ __int64 __fastcall CmSetLastWriteTimeKey(__int64 *a1, _QWORD *a2)
     }
     if ( a1[7] || a1[8] )
     {
-      started = CmpTransSearchAddTransFromKeyBody((__int64)a1, &v23);
+      started = CmpTransSearchAddTransFromKeyBody((__int64)a1, (char **)&v23);
       if ( started < 0 )
       {
         goto LABEL_37;
@@ -128,7 +128,7 @@ LABEL_37:
           goto LABEL_40;
         }
         CmpTransEnlistUowInKcb(UnitOfWork, v4);
-        started = CmpTransEnlistUowInCmTrans((_QWORD *)v16, (__int64)v8);
+        started = CmpTransEnlistUowInCmTrans((_QWORD *)v16, v8);
         if ( started >= 0 )
         {
           if ( CmpLockIXLockIntent((unsigned int *)(v4 + 248), v16)

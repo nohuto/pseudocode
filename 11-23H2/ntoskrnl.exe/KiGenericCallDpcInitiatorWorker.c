@@ -39,7 +39,7 @@ void __fastcall KiGenericCallDpcInitiatorWorker(__int64 a1, _QWORD *a2)
     }
     SchedulerAssist[5] |= v9;
   }
-  KiInitiateGenericCallDpc(a1, a2);
+  KiInitiateGenericCallDpc((struct _KPRCB *)a1, a2);
   if ( (_DWORD)KiIrqlFlags )
   {
     v10 = KeGetCurrentIrql();
@@ -59,7 +59,7 @@ void __fastcall KiGenericCallDpcInitiatorWorker(__int64 a1, _QWORD *a2)
   __writecr8(CurrentIrql);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiDpcCorralLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&KiDpcCorralLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KiDpcCorralLock);
   }
   KeAbPostRelease((ULONG_PTR)&KiDpcCorralLock);
   v6 = KeGetCurrentThread();

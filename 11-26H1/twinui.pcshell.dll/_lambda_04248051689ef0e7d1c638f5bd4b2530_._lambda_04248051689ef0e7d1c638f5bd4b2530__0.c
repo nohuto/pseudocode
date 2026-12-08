@@ -43,7 +43,7 @@ __int64 __fastcall lambda_04248051689ef0e7d1c638f5bd4b2530_::_lambda_04248051689
   *(_QWORD *)(a1 + 56) = v17;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 64),
-    *a8);
+    (struct IInspectable *)*a8);
   *(_QWORD *)(a1 + 72) = *a9;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)(a1 + 72));
   *(_QWORD *)(a1 + 80) = 0LL;
@@ -58,6 +58,6 @@ __int64 __fastcall lambda_04248051689ef0e7d1c638f5bd4b2530_::_lambda_04248051689
   *(_DWORD *)(a1 + 96) = a11;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 104),
-    *a12);
+    (struct IInspectable *)*a12);
   return a1;
 }

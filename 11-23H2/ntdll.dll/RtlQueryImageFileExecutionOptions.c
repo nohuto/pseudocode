@@ -16,22 +16,23 @@ __int64 __fastcall RtlQueryImageFileExecutionOptions(
         int a3,
         _DWORD *a4,
         unsigned int a5,
-        ULONG *a6)
+        ULONG *a6,
+        __int64 a7)
 {
-  NTSTATUS v10; // eax
+  NTSTATUS v11; // eax
   unsigned __int32 ImageFileKeyOption; // ebx
   HANDLE Handle; // [rsp+50h] [rbp+8h] BYREF
 
   if ( a1 )
   {
-    v10 = RtlpOpenImageFileOptionsKeyEx(a1, 9u, 0, &Handle);
+    v11 = RtlpOpenImageFileOptionsKeyEx(a1, 9u, 0, &Handle);
   }
   else
   {
-    v10 = RtlpOpenBaseImageFileOptionsKey(&Handle);
+    v11 = RtlpOpenBaseImageFileOptionsKey(&Handle);
   }
-  ImageFileKeyOption = v10;
-  if ( v10 >= 0 )
+  ImageFileKeyOption = v11;
+  if ( v11 >= 0 )
   {
     ImageFileKeyOption = RtlQueryImageFileKeyOption(Handle, a2, a3, a4, a5, a6);
     if ( a1 )

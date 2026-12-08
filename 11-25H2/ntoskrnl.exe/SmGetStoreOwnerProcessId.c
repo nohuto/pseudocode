@@ -58,7 +58,7 @@ __int64 __fastcall SmGetStoreOwnerProcessId(__int64 a1)
       }
       if ( _InterlockedCompareExchange64(v4, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v1 + 2232);
+        ExfReleasePushLockShared((signed __int64 *)(v1 + 2232));
       }
       KeAbPostRelease(v1 + 2232);
       KeLeaveCriticalRegion();

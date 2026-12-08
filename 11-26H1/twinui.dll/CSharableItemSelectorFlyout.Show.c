@@ -70,7 +70,7 @@ __int64 __fastcall CSharableItemSelectorFlyout::Show(CSharableItemSelectorFlyout
             FlyoutContent = -2147467259;
             LOWORD(v18) = 0;
             if ( Windows::Internal::ResourceString::FindAndSize(
-                   &_ImageBase,
+                   (HINSTANCE)&_ImageBase,
                    0xABFu,
                    v8,
                    (const unsigned __int16 **)&v21,
@@ -79,7 +79,7 @@ __int64 __fastcall CSharableItemSelectorFlyout::Show(CSharableItemSelectorFlyout
               v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                       v17,
                       (__int64)v21,
-                      (unsigned __int16)v18);
+                      (IRawElementProviderSimple *)(unsigned __int16)v18);
               v9 = v17[0];
               FlyoutContent = v10;
             }

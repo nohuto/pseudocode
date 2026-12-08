@@ -67,7 +67,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
   if ( v6 == 13 )
   {
     KeResumeClockTimer(a1);
-    PpmResetPerfEngineForProcessor((__int64)CurrentPrcb, 0);
+    PpmResetPerfEngineForProcessor(CurrentPrcb, 0);
     if ( *(_BYTE *)(v3 + 4) )
     {
       v8 = KeGetCurrentPrcb();
@@ -102,7 +102,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
     {
       case 2:
         LOBYTE(a2) = 1;
-        PopFxNotifySystemStateTransition((__int64)CurrentPrcb, a2, (unsigned int)dword_140F0C90C);
+        PopFxNotifySystemStateTransition(CurrentPrcb, a2, (unsigned int)dword_140F0C90C);
         break;
       case 3:
         KeSaveIptStateBeforeProcessorGoesOffline();
@@ -192,7 +192,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
         }
         break;
       case 14:
-        PopFxNotifySystemStateTransition((__int64)CurrentPrcb, 0LL, (unsigned int)dword_140F0C90C);
+        PopFxNotifySystemStateTransition(CurrentPrcb, 0LL, (unsigned int)dword_140F0C90C);
         break;
       case 15:
         if ( *(_BYTE *)(v3 + 5) )
@@ -200,7 +200,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
           KeRestoreExtendedAndSupervisorState(v3 + 8);
         }
         KeRestoreIptStateAfterProcessorComesOnline();
-        PpmResetPerfEngineForProcessor((__int64)CurrentPrcb, 1);
+        PpmResetPerfEngineForProcessor(CurrentPrcb, 1);
         break;
       default:
         break;

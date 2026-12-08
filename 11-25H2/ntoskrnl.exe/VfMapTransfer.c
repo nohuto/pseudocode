@@ -20,100 +20,100 @@
 
 __int64 VfMapTransfer(ULONG_PTR a1, ...)
 {
-  unsigned __int64 v2; // r15
-  __int64 v3; // rdi
-  __int64 *v4; // rsi
+  unsigned __int64 v1; // r15
+  __int64 v2; // rdi
+  struct _MDL *v3; // rsi
   __int64 RealDmaAdapter; // r13
   struct _LIST_ENTRY *AdapterInformationInternal; // rax
-  char v8; // r12
-  __int64 v9; // rbp
-  unsigned int *v10; // r14
-  unsigned int v11; // eax
-  unsigned int v12; // ebx
+  char v7; // r12
+  __int64 v8; // rbp
+  unsigned int *v9; // r14
+  unsigned int v10; // eax
+  unsigned int v11; // ebx
   __int64 MapRegisterFile; // rax
-  __int64 v14; // rbx
-  unsigned int v15; // eax
-  int v16; // eax
-  __int64 v17; // rbx
-  CHAR Response[8]; // [rsp+28h] [rbp-50h]
-  __int64 *v20; // [rsp+88h] [rbp+10h] BYREF
-  va_list va; // [rsp+88h] [rbp+10h]
-  __int64 v22; // [rsp+90h] [rbp+18h] BYREF
-  va_list va1; // [rsp+90h] [rbp+18h]
-  unsigned __int64 v24; // [rsp+98h] [rbp+20h] BYREF
-  va_list va2; // [rsp+98h] [rbp+20h]
-  unsigned int *v26; // [rsp+A0h] [rbp+28h]
-  __int64 v27; // [rsp+A8h] [rbp+30h]
+  __int64 v13; // rbx
+  unsigned int v14; // eax
+  int v15; // eax
+  __int64 v16; // rbx
+  __int64 Response; // [rsp+28h] [rbp-50h]
+  struct _MDL *v19; // [rsp+88h] [rbp+10h] BYREF
+  __int64 v20; // [rsp+90h] [rbp+18h] BYREF
+  unsigned __int64 v21; // [rsp+98h] [rbp+20h] BYREF
+  unsigned int *v22; // [rsp+A0h] [rbp+28h]
+  __int64 v23; // [rsp+A8h] [rbp+30h]
   va_list va3; // [rsp+B0h] [rbp+38h] BYREF
+  va_list va; // [rsp+88h] [rbp+10h]
+  va_list va1; // [rsp+90h] [rbp+18h]
+  va_list va2; // [rsp+98h] [rbp+20h]
 
   va_start(va3, a1);
   va_start(va2, a1);
   va_start(va1, a1);
   va_start(va, a1);
-  v20 = va_arg(va1, __int64 *);
+  v19 = va_arg(va1, struct _MDL *);
   va_copy(va2, va1);
-  v22 = va_arg(va2, _QWORD);
+  v20 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v24 = va_arg(va3, _QWORD);
-  v26 = va_arg(va3, unsigned int *);
-  v27 = va_arg(va3, _QWORD);
-  v2 = v24;
-  v3 = v22;
-  v4 = v20;
+  v21 = va_arg(va3, _QWORD);
+  v22 = va_arg(va3, unsigned int *);
+  v23 = va_arg(va3, _QWORD);
+  v1 = v21;
+  v2 = v20;
+  v3 = v19;
   RealDmaAdapter = ViGetRealDmaAdapter(a1);
   AdapterInformationInternal = ViGetAdapterInformationInternal(a1, 1);
-  v8 = v27;
-  v9 = (__int64)AdapterInformationInternal;
-  v10 = v26;
+  v7 = v23;
+  v8 = (__int64)AdapterInformationInternal;
+  v9 = v22;
   if ( AdapterInformationInternal )
   {
     VF_ASSERT_MAX_IRQL();
-    VERIFY_BUFFER_LOCKED((ULONG_PTR)v4);
-    ViCheckAdapterBuffers(v9);
-    if ( *(_DWORD *)(v9 + 224) == 3 )
+    VERIFY_BUFFER_LOCKED((ULONG_PTR)v3);
+    ViCheckAdapterBuffers(v8);
+    if ( *(_DWORD *)(v8 + 224) == 3 )
     {
-      v11 = ViCheckMdlLength(v4, 0LL, *v10);
-      if ( v11 )
+      v10 = ViCheckMdlLength(v3, 0LL, *v9);
+      if ( v10 )
       {
-        v12 = v11;
+        v11 = v10;
         ViHalPreprocessOptions(
           byte_140E0EAD8,
           (__int64 *)"The provided MDL is not sufficient to satisfy the requested length",
           36LL,
-          v11,
+          v10,
           0LL,
           0LL);
-        VfReportIssueWithOptions(0xE6u, 0x24uLL, v12, 0LL, 0LL, byte_140E0EAD8);
+        VfReportIssueWithOptions(0xE6u, 0x24uLL, v11, 0LL, 0LL, byte_140E0EAD8);
       }
     }
-    if ( v3 == -559026163 )
+    if ( v2 == -559026163 )
     {
-      v3 = 0LL;
+      v2 = 0LL;
     }
     else
     {
-      MapRegisterFile = ViGetMapRegisterFile(v3);
-      v14 = MapRegisterFile;
+      MapRegisterFile = ViGetMapRegisterFile(v2);
+      v13 = MapRegisterFile;
       if ( MapRegisterFile )
       {
-        v15 = ViMapDoubleBuffer(MapRegisterFile, (PMDL)v4, v2, *v10, v8);
-        if ( v15
-          && (*v10 = v15, v16 = ViSwap((__int64 *)va1, (__int64 *)va, (unsigned __int64 *)va2), v2 = v24, v4 = v20, v16) )
+        v14 = ViMapDoubleBuffer(MapRegisterFile, v3, v1, *v9, v7);
+        if ( v14
+          && (*v9 = v14, v15 = ViSwap((__int64 *)va1, (__int64 *)va, (unsigned __int64 *)va2), v1 = v21, v3 = v19, v15) )
         {
-          v3 = v22;
+          v2 = v20;
         }
         else
         {
-          v3 = *(_QWORD *)(v14 + 48);
+          v2 = *(_QWORD *)(v13 + 48);
         }
       }
     }
   }
-  Response[0] = v8;
-  v17 = guard_dispatch_icall_no_overrides(RealDmaAdapter, v4, v3, v2, v10, *(_QWORD *)Response);
-  if ( v9 )
+  LOBYTE(Response) = v7;
+  v16 = guard_dispatch_icall_no_overrides(RealDmaAdapter, v3, v2, v1, v9, Response);
+  if ( v8 )
   {
-    INCREASE_MAPPED_TRANSFER_BYTE_COUNT(v9, *v10, 0);
+    INCREASE_MAPPED_TRANSFER_BYTE_COUNT(v8, *v9, 0);
   }
-  return v17;
+  return v16;
 }

@@ -17,7 +17,7 @@
 __int64 __fastcall CEndpointCharacteristics::TryAddFormat(
         CEndpointCharacteristics *this,
         struct EffectPack *a2,
-        struct tWAVEFORMATEX *a3)
+        const struct tWAVEFORMATEX *a3)
 {
   int PacketSizeConstraints; // eax
   int v5; // edi
@@ -52,12 +52,12 @@ __int64 __fastcall CEndpointCharacteristics::TryAddFormat(
   struct tWAVEFORMATEX *v35; // [rsp+120h] [rbp+77h]
   unsigned int v36; // [rsp+128h] [rbp+7Fh] BYREF
 
-  v35 = a3;
+  v35 = (struct tWAVEFORMATEX *)a3;
   pvData = a2;
   v28 = 0LL;
   v29[0] = 0;
   v29[1] = 3;
-  PacketSizeConstraints = GetPacketSizeConstraints((__int64)g_DeviceEnumerator, *((_QWORD *)this + 9), &v28);
+  PacketSizeConstraints = GetPacketSizeConstraints(g_DeviceEnumerator, *((_QWORD *)this + 9), &v28);
   v5 = 0;
   if ( PacketSizeConstraints != -2147023728 )
   {

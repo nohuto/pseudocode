@@ -158,6 +158,6 @@ LABEL_22:
     ExfReleasePushLockShared(&HandleTableListLock);
   }
   KeAbPostRelease((ULONG_PTR)&HandleTableListLock);
-  KiLeaveCriticalRegionUnsafe((__int64)v27);
+  KiLeaveCriticalRegionUnsafe(v27);
   return v7;
 }

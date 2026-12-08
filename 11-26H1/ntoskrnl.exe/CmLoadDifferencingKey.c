@@ -265,7 +265,7 @@ LABEL_20:
     v15 = 0LL;
     goto LABEL_98;
   }
-  v20 = CmpCaptureUnicodeString((__int64)&DestinationString, (unsigned int *)v70, PreviousMode);
+  v20 = CmpCaptureUnicodeString(&DestinationString, (unsigned int *)v70, PreviousMode);
   v38 = v20;
   if ( v20 < 0 )
   {
@@ -404,7 +404,7 @@ LABEL_56:
       LOBYTE(v62) = PreviousMode;
       v63 = &v43;
       p_BugCheckParameter4 = &BugCheckParameter4;
-      v27 = CmLoadAppKeyCallout;
+      v27 = (void (__cdecl *)(PVOID))CmLoadAppKeyCallout;
     }
     else
     {

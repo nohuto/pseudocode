@@ -7,29 +7,29 @@
  *     ndisTracePeriodicRcvOnOff
  */
 
-bool __fastcall ndisReceiveQueueingOff(__int64 a1)
+bool __fastcall ndisReceiveQueueingOff(struct _NDIS_MINIPORT_BLOCK *a1)
 {
-  char v2; // al
-  void (__fastcall *v3)(struct _NDIS_FILTER_BLOCK *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int); // rcx
-  bool v4; // zf
+  unsigned __int8 InitMode; // al
+  void (__fastcall *v3)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int); // rcx
+  unsigned __int8 v4; // zf
   bool result; // al
 
-  *(_DWORD *)(a1 + 3168) = 0;
+  a1->PeriodicReceiveQueue.State = PeriodicReceivesOff;
   if ( BYTE2(dword_140125028) )
   {
-    ndisTracePeriodicRcvOnOff(a1, 0, 0, 0LL);
+    ndisTracePeriodicRcvOnOff((__int64)a1, 0, 0, 0LL);
   }
-  v2 = *(_BYTE *)(a1 + 1995);
-  v3 = ndisMDispatchReceiveNetBufferListsWithLock;
-  v4 = v2 == 0;
-  if ( !v2 )
+  InitMode = a1->InitMode;
+  v3 = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisMDispatchReceiveNetBufferListsWithLock;
+  v4 = InitMode == 0;
+  if ( !InitMode )
   {
-    v3 = (void (__fastcall *)(struct _NDIS_FILTER_BLOCK *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisMDispatchReceiveNetBufferLists;
+    v3 = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisMDispatchReceiveNetBufferLists;
   }
-  result = v2 == 0;
-  *(_BYTE *)(a1 + 2665) = v4;
-  *(_QWORD *)(a1 + 2136) = v3;
-  *(_QWORD *)(a1 + 2144) = v3;
+  result = InitMode == 0;
+  a1->NormalTopReceive = v4;
+  a1->TopIndicateNetBufferListsHandler = v3;
+  a1->TopIndicateLoopbackNetBufferListsHandler = v3;
   --dword_140123420;
   return result;
 }

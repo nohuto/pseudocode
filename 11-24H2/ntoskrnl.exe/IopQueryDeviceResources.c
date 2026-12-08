@@ -26,7 +26,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
 {
   unsigned int v4; // edi
   struct _DEVICE_OBJECT *v7; // r13
-  unsigned int *v9; // rsi
+  _DWORD *v9; // rsi
   _DWORD *DeviceNode; // rax
   __int64 v11; // rcx
   unsigned int *v12; // rax
@@ -40,9 +40,9 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
   PVOID Pool2; // rax
   unsigned int v21; // eax
   int v22; // r13d
-  unsigned int *v23; // rax
+  _DWORD *v23; // rax
   PVOID Data; // [rsp+20h] [rbp-79h]
-  ULONG DataSize; // [rsp+28h] [rbp-71h]
+  unsigned int DataSize; // [rsp+28h] [rbp-71h]
   PVOID Src; // [rsp+40h] [rbp-59h] BYREF
   _DWORD *v27; // [rsp+48h] [rbp-51h]
   UNICODE_STRING ValueName; // [rsp+50h] [rbp-49h] BYREF
@@ -52,7 +52,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
   HANDLE KeyHandle; // [rsp+100h] [rbp+67h] BYREF
   int v33; // [rsp+108h] [rbp+6Fh] BYREF
   int v34; // [rsp+110h] [rbp+77h] BYREF
-  unsigned int *v35; // [rsp+118h] [rbp+7Fh] BYREF
+  _DWORD *v35; // [rsp+118h] [rbp+7Fh] BYREF
 
   KeyHandle = a1;
   v4 = 0;
@@ -71,7 +71,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
   v27 = DeviceNode;
   if ( a2 )
   {
-    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry((__int64)v7, 0, 2, a3, &v33) != -1073741772 )
+    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry(v7, 0, 2, a3, &v33) != -1073741772 )
     {
       if ( *a3 )
       {
@@ -88,11 +88,11 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
       }
       goto LABEL_18;
     }
-    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry((__int64)v7, 1, 1, (void **)&v35, &v33) != -1073741772 )
+    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry(v7, 1, 1, (void **)&v35, &v33) != -1073741772 )
     {
       v9 = v35;
 LABEL_15:
-      DeviceResourcesFromRegistry = PnpGetDeviceResourcesFromRegistry((__int64)v7, 0, 4, &v29, &v33);
+      DeviceResourcesFromRegistry = PnpGetDeviceResourcesFromRegistry(v7, 0, 4, &v29, &v33);
       v17 = v29;
       if ( DeviceResourcesFromRegistry >= 0 && (!v29 || !*(_DWORD *)v29 || *((_DWORD *)v29 + 1) != 5) )
       {
@@ -109,13 +109,13 @@ LABEL_15:
           }
           return (unsigned int)v22;
         }
-        if ( (v27[99] & 1) != 0 || v34 && v9[7] <= 1 )
+        if ( (v27[99] & 1) != 0 || v34 && v9[7] <= 1u )
         {
           if ( v9 )
           {
             ExFreePoolWithTag(v9, 0);
           }
-          v9 = (unsigned int *)Src;
+          v9 = Src;
           goto LABEL_66;
         }
         v15 = PnpMergeFilteredResourceRequirementsList(Src, v9, (unsigned int **)&ValueName);
@@ -130,7 +130,7 @@ LABEL_15:
         }
         if ( (v15 & 0x80000000) == 0 )
         {
-          v9 = *(unsigned int **)&ValueName.Length;
+          v9 = *(_DWORD **)&ValueName.Length;
 LABEL_66:
           v7 = (struct _DEVICE_OBJECT *)KeyHandle;
           goto LABEL_18;
@@ -198,7 +198,7 @@ LABEL_18:
     }
     if ( (v27[99] & 1) != 0 )
     {
-      result = PnpGetDeviceResourcesFromRegistry((__int64)v7, 1, 2, (void **)&v35, &v33);
+      result = PnpGetDeviceResourcesFromRegistry(v7, 1, 2, (void **)&v35, &v33);
       if ( (_DWORD)result == -1073741772 )
       {
         result = 0LL;
@@ -215,7 +215,7 @@ LABEL_28:
       v12 = (unsigned int *)*((_QWORD *)v27 + 55);
       if ( v12 )
       {
-        v23 = (unsigned int *)ExAllocatePool2(POOL_FLAG_PAGED, *v12, '  pP');
+        v23 = ExAllocatePool2(POOL_FLAG_PAGED, *v12, '  pP');
         v9 = v23;
         if ( !v23 )
         {
@@ -248,10 +248,10 @@ LABEL_28:
     {
       return v15;
     }
-    *a4 = PnpDetermineResourceListSize(*a3);
+    *a4 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)*a3);
     return v15;
   }
-  v21 = PnpGetDeviceResourcesFromRegistry((__int64)v7, 0, 7, a3, a4);
+  v21 = PnpGetDeviceResourcesFromRegistry(v7, 0, 7, a3, a4);
   if ( v21 != -1073741772 )
   {
     return v21;

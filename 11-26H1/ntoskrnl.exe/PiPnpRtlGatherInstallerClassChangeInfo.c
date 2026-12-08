@@ -14,7 +14,7 @@
 
 __int64 __fastcall PiPnpRtlGatherInstallerClassChangeInfo(unsigned __int16 *a1, unsigned __int16 *a2, PVOID *a3)
 {
-  PVOID Pool2; // rax
+  _QWORD *Pool2; // rax
   int Object; // ebx
   int ObjectProperty; // eax
   int v9; // eax
@@ -35,7 +35,7 @@ __int64 __fastcall PiPnpRtlGatherInstallerClassChangeInfo(unsigned __int16 *a1, 
   }
   if ( a2 )
   {
-    Object = PiDmAddCacheReferenceForObject(2, a2, (_QWORD *)Pool2 + 2);
+    Object = PiDmAddCacheReferenceForObject(2, a2, Pool2 + 2);
     if ( Object < 0 )
     {
       goto LABEL_13;
@@ -67,7 +67,7 @@ __int64 __fastcall PiPnpRtlGatherInstallerClassChangeInfo(unsigned __int16 *a1, 
   {
     goto LABEL_13;
   }
-  Object = PnpStringFromGuid(v13, v14);
+  Object = PnpStringFromGuid((const GUID *)v13, v14);
   if ( Object < 0 )
   {
     goto LABEL_13;

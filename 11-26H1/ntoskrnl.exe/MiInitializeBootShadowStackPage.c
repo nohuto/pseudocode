@@ -78,7 +78,7 @@ void __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v32);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v32);
     }
     while ( *(__int64 *)(v4 + 24) < 0 );
   }
@@ -109,7 +109,7 @@ void __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   {
     v15 = MiVaToFlushVm(v7);
     v17 = v16 + ((a1 >> 9) & 0x7FFFFFFFF8LL);
-    v18 = MiLockWorkingSetShared((__int64)v15);
+    v18 = MiLockWorkingSetShared((_KPROCESS *)v15);
     MiLockPageTableInternal((__int64)v15, v17, 0);
     v19 = *(_QWORD *)a1;
     v20 = 0xFFFFF6FB7DBED000uLL;
@@ -184,7 +184,7 @@ void __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   {
     v8 = MiVaToFlushVm(v7);
     v10 = v9 + ((a1 >> 9) & 0x7FFFFFFFF8LL);
-    v11 = MiLockWorkingSetShared((__int64)v8);
+    v11 = MiLockWorkingSetShared((_KPROCESS *)v8);
     MiLockPageTableInternal((__int64)v8, v10, 0);
     v12 = *(_QWORD *)(v4 + 40);
     *(_QWORD *)a1 = 0LL;

@@ -32,7 +32,7 @@ __int64 __fastcall StLockTryAcquireExclusive(ULONG_PTR BugCheckParameter2, unsig
   v6 = 0LL;
   _disable();
   AbEntrySummary = v5->AbEntrySummary;
-  if ( v5->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)v5)) != 0 )
+  if ( v5->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, v5)) != 0 )
   {
     _BitScanForward(&v8, AbEntrySummary);
     v17 = v8;

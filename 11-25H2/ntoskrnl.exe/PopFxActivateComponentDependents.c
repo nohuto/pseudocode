@@ -94,7 +94,7 @@ void __fastcall PopFxActivateComponentDependents(__int64 a1)
     KxReleaseSpinLock((volatile signed __int64 *)(v15 + 128));
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v19);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v19);
     }
     __writecr8(v19);
     if ( v18 )
@@ -131,11 +131,11 @@ void __fastcall PopFxActivateComponentDependents(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     if ( _interlockedbittestandset64(v4, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(a1 + 128));
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(a1 + 128));
     }
   }
   else
@@ -281,7 +281,7 @@ LABEL_12:
     *(_QWORD *)v9[1] = v7;
     v9[1] = v11;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)v4, 0LL);
   }

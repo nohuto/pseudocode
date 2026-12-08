@@ -74,7 +74,7 @@ void KeRcuReadUnlock(void)
       while ( v9 != v8 );
       if ( (v8 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v6);
+        KiRemoveSystemWorkPriorityKick((__int64)v6);
       }
     }
     _enable();
@@ -83,13 +83,13 @@ void KeRcuReadUnlock(void)
   {
     if ( CurrentPrcb->RcuData.ExpediteReporting )
     {
-      KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+      KiRcuCheckQuiescent(KeGetCurrentPrcb());
     }
     if ( (unsigned __int8)DispatchPin < 2u )
     {
       if ( KiIrqlFlags )
       {
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)DispatchPin);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), DispatchPin);
       }
       __writecr8(DispatchPin);
     }

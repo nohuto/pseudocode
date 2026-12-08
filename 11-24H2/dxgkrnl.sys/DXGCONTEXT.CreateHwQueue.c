@@ -21,8 +21,8 @@ __int64 __fastcall DXGCONTEXT::CreateHwQueue(
   __int64 v5; // rcx
   _QWORD *v9; // rax
   int v10; // esi
-  DXGHWQUEUE *v11; // rax
-  DXGHWQUEUE **v12; // rcx
+  struct DXGHWQUEUE *v11; // rax
+  struct DXGHWQUEUE **v12; // rcx
   __int64 v13; // rdx
 
   v5 = *((_QWORD *)this + 2);
@@ -89,7 +89,7 @@ __int64 __fastcall DXGCONTEXT::CreateHwQueue(
     if ( v10 >= 0 )
     {
       v11 = *a4;
-      v12 = (DXGHWQUEUE **)((char *)this + 400);
+      v12 = (struct DXGHWQUEUE **)((char *)this + 400);
       v13 = *((_QWORD *)this + 50);
       if ( *(DXGCONTEXT **)(v13 + 8) != (DXGCONTEXT *)((char *)this + 400) )
       {

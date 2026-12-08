@@ -29,11 +29,11 @@ __int64 __fastcall CApplicationManager::RegisterSoundLevelNotificationClient(
   v7 = CApplicationManager::Register(v5, a2);
   if ( v7 < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
     }
     AudPolicyLogError("CApplicationManager::RegisterSoundLevelNotificationClient", 490, v7);
   }

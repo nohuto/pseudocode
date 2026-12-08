@@ -36,7 +36,7 @@ volatile signed __int32 **__fastcall tip2::tip_test<tip2::details::merged_data<t
   if ( ((*v9)[7] & 0xC000) != 0x4000 )
   {
     tip2::tip_test<tip2::details::merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>>::complete_and_fail(
-      (__int64 *)a1,
+      (HSTRING_HEADER *)a1,
       16419,
       0LL);
   }

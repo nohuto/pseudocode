@@ -51,28 +51,28 @@
 
 // Hidden C++ exception states: #wind=3
 __int64 *__fastcall DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
-        __int64 *a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         __int64 *a2,
         __int64 a3,
         __int64 a4)
 {
   __int64 v7; // rcx
 
-  *a1 = *a2;
-  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(a1);
-  a1[1] = a4;
+  a1->Ptr = *a2;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)a1);
+  *(_QWORD *)&a1->Size = a4;
   if ( a4 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a4 + 8LL))(a4);
   }
-  if ( *a1 )
+  if ( a1->Ptr )
   {
-    (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)*a1 + 24LL))(*a1, a3);
+    (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)a1->Ptr + 24LL))(a1->Ptr, a3);
   }
-  v7 = a1[1];
+  v7 = *(_QWORD *)&a1->Size;
   if ( v7 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 24LL))(v7);
   }
-  return a1;
+  return (__int64 *)a1;
 }

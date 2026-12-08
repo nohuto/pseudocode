@@ -22,7 +22,7 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(__m128i *a1, RECT *a2, _
   __int64 v4; // rbx
   unsigned int CurrentThreadDpiAwarenessContext; // r12d
   unsigned int v10; // esi
-  struct tagRECT v11; // xmm1
+  RECT v11; // xmm1
   unsigned int v12; // edi
   __int64 v13; // rax
   __int64 v14; // r15
@@ -79,7 +79,7 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(__m128i *a1, RECT *a2, _
   if ( (((unsigned __int16)(CurrentThreadDpiAwarenessContext >> 8) ^ (unsigned __int16)(v10 >> 8)) & 0x1FF) == 0
     || IsRectEmptyInl(a2) && !a2->left && !a2->top )
   {
-    *(struct tagRECT *)a1 = v11;
+    *(RECT *)a1 = v11;
     return 0LL;
   }
   if ( a3 && (int)Is_GetTopLevelWindowSupported() >= 0 )

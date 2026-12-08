@@ -71,7 +71,7 @@ __int64 __fastcall sub_140A2373C(__int64 a1, __int64 a2, __int64 a3, struct _KLO
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
     *((_DWORD *)v7 + 24) = 1048577;
-    ContextThreadInternal = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), (__int64)(v7 + 6), 0, 1, 1);
+    ContextThreadInternal = PspGetContextThreadInternal(KeGetCurrentThread(), (__int64)(v7 + 6), 0, 1, 1);
     if ( ContextThreadInternal >= 0 )
     {
       v7[37] = v12;

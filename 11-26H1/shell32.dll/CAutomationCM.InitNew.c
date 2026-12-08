@@ -13,13 +13,13 @@ __int64 __fastcall CAutomationCM::InitNew(CAutomationCM *this)
   struct _DSA *v2; // rcx
   __int64 result; // rax
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   SysFreeString(*((BSTR *)this + 5));
   *((_QWORD *)this + 5) = 0LL;
   v2 = (struct _DSA *)*((_QWORD *)this + 11);
   if ( v2 )
   {
-    DSA_DestroyCallback(v2, CAutomationCM::_DestroyVARIANTARG, 0LL);
+    DSA_DestroyCallback(v2, (PFNDAENUMCALLBACK)CAutomationCM::_DestroyVARIANTARG, 0LL);
     *((_QWORD *)this + 11) = 0LL;
   }
   *((_DWORD *)this + 20) = 0;

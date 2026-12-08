@@ -115,7 +115,7 @@ __int64 __fastcall CXHHostAppManagerBase::Initialize(
       v15 = lpsz;
       v16 = wcschr(a4, 0x3Fu);
       v17 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-              (_QWORD *)this + 11,
+              (HSTRING_HEADER *)((char *)this + 88),
               L"%s%ccorrelationId=%s",
               a4,
               v16 != 0LL ? 38 : 63,

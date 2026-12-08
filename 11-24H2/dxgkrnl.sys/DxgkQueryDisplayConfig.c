@@ -42,40 +42,39 @@ __int64 __fastcall DxgkQueryDisplayConfig(
   __int64 v21; // rdi
   unsigned int i; // eax
   __int64 v23; // rax
-  __int64 v24; // rdx
+  __int64 v24; // rax
   __int64 v25; // rax
-  __int64 v26; // rax
-  struct DXGPROCESS *v27; // rsi
-  struct DXGPROCESS *v28; // rax
-  int v29; // edx
-  unsigned int *v30; // rcx
-  unsigned int v31; // eax
-  unsigned int v32; // edx
-  __int64 v33; // rbx
-  __int64 v35; // rcx
-  __int64 v36; // r8
+  struct DXGPROCESS *v26; // rsi
+  struct DXGPROCESS *v27; // rax
+  int v28; // edx
+  unsigned int *v29; // rcx
+  unsigned int v30; // eax
+  unsigned int v31; // edx
+  __int64 v32; // rbx
+  __int64 v34; // rcx
+  __int64 v35; // r8
   unsigned int DisplayConfigInternal; // ebx
-  __int64 v39; // rcx
-  __int64 v40; // r8
+  __int64 v38; // rcx
+  __int64 v39; // r8
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  struct DXGTHREAD *v44; // rax
-  struct _ETHREAD *v45; // rbx
-  KSPIN_LOCK *v46; // rax
-  __int64 v47; // [rsp+58h] [rbp-28h] BYREF
-  char v48; // [rsp+60h] [rbp-20h]
-  int v49; // [rsp+68h] [rbp-18h] BYREF
-  __int64 v50; // [rsp+70h] [rbp-10h]
-  char v51; // [rsp+78h] [rbp-8h]
+  struct DXGTHREAD *v43; // rax
+  struct _ETHREAD *v44; // rbx
+  KSPIN_LOCK *v45; // rax
+  __int64 v46; // [rsp+58h] [rbp-28h] BYREF
+  char v47; // [rsp+60h] [rbp-20h]
+  int v48; // [rsp+68h] [rbp-18h] BYREF
+  __int64 v49; // [rsp+70h] [rbp-10h]
+  char v50; // [rsp+78h] [rbp-8h]
 
-  v49 = -1;
+  v48 = -1;
   v7 = (unsigned int)a1;
-  v50 = 0LL;
+  v49 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
   {
-    v51 = 1;
-    v49 = 2176;
+    v50 = 1;
+    v48 = 2176;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, (__int64)a3, 2176);
@@ -83,9 +82,9 @@ __int64 __fastcall DxgkQueryDisplayConfig(
   }
   else
   {
-    v51 = 0;
+    v50 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v49, 2176);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v48, 2176);
   v8 = 0;
   v11 = *((_QWORD *)DXGGLOBAL::GetGlobal() + 183);
   if ( *(_BYTE *)v11 )
@@ -94,7 +93,7 @@ __int64 __fastcall DxgkQueryDisplayConfig(
     WdLogGlobalForLineNumber = 276;
     goto LABEL_45;
   }
-  CurrentProcess = PsGetCurrentProcess(v10, v9);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v14 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( ProcessDxgProcess && (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) == 0 )
@@ -136,14 +135,14 @@ LABEL_8:
   if ( !(_BYTE)v17 )
   {
     v18 = v11 + 8;
-    v48 = 0;
-    v47 = v11 + 8;
+    v47 = 0;
+    v46 = v11 + 8;
     if ( v11 == -8 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 637;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pMutex != NULL", 637LL, 0LL, 0LL, 0LL, 0LL);
-      v18 = v47;
+      v18 = v46;
     }
     if ( *(struct _KTHREAD **)(v18 + 24) == KeGetCurrentThread() )
     {
@@ -151,7 +150,7 @@ LABEL_8:
       WdLogGlobalForLineNumber = 644;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"!m_pMutex->IsOwner()", 644LL, 0LL, 0LL, 0LL, 0LL);
     }
-    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v47);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v46);
     v8 = *(_DWORD *)(v11 + 632);
     v21 = v11 + 56;
     for ( i = 0; ; ++i )
@@ -177,26 +176,26 @@ LABEL_8:
         {
           *a5 = *(enum DISPLAYCONFIG_TOPOLOGY_ID *)(v21 + 24);
         }
-        v25 = PsGetCurrentProcess(a5, v24);
-        v26 = PsGetProcessDxgProcess(v25);
-        v27 = (struct DXGPROCESS *)v26;
-        if ( !v26 || (*(_DWORD *)(v26 + 408) & 0x80) != 0 )
+        v24 = PsGetCurrentProcess();
+        v25 = PsGetProcessDxgProcess(v24);
+        v26 = (struct DXGPROCESS *)v25;
+        if ( !v25 || (*(_DWORD *)(v25 + 408) & 0x80) != 0 )
         {
-          v44 = DXGTHREAD::GetCurrent();
-          if ( v44 )
+          v43 = DXGTHREAD::GetCurrent();
+          if ( v43 )
           {
-            v28 = (struct DXGPROCESS *)*((_QWORD *)v44 + 3);
-            if ( v28 )
+            v27 = (struct DXGPROCESS *)*((_QWORD *)v43 + 3);
+            if ( v27 )
             {
               goto LABEL_28;
             }
           }
           else
           {
-            v45 = KeGetCurrentThread();
-            v46 = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
-            v28 = DXGGLOBAL::SearchDxgThreadList(v46, v45);
-            if ( v28 )
+            v44 = KeGetCurrentThread();
+            v45 = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
+            v27 = DXGGLOBAL::SearchDxgThreadList(v45, v44);
+            if ( v27 )
             {
               goto LABEL_28;
             }
@@ -214,32 +213,32 @@ LABEL_8:
               0LL);
           }
         }
-        v28 = v27;
+        v27 = v26;
 LABEL_28:
-        v29 = *(_DWORD *)(v11 + 632);
-        v30 = (unsigned int *)((char *)v28 + 564);
-        if ( v29 != *((_DWORD *)v28 + 142) )
+        v28 = *(_DWORD *)(v11 + 632);
+        v29 = (unsigned int *)((char *)v27 + 564);
+        if ( v28 != *((_DWORD *)v27 + 142) )
         {
-          *((_DWORD *)v28 + 142) = v29;
-          *v30 = 0;
+          *((_DWORD *)v27 + 142) = v28;
+          *v29 = 0;
         }
-        v31 = *v30;
-        v32 = *v30 + 1;
-        *v30 = v32;
-        if ( (v31 & v32) == 0 && v32 != 2 )
+        v30 = *v29;
+        v31 = *v29 + 1;
+        *v29 = v31;
+        if ( (v30 & v31) == 0 && v31 != 2 )
         {
-          DxgkLogCodePointPacket(0x4Du, v32, *(_DWORD *)(v21 + 4), *(_DWORD *)(v21 + 28), 0LL);
+          DxgkLogCodePointPacket(0x4Du, v31, *(_DWORD *)(v21 + 4), *(_DWORD *)(v21 + 28), 0LL);
         }
-        if ( v48 )
+        if ( v47 )
         {
-          v48 = 0;
-          v33 = v47;
-          if ( *(struct _KTHREAD **)(v47 + 24) != KeGetCurrentThread() )
+          v47 = 0;
+          v32 = v46;
+          if ( *(struct _KTHREAD **)(v46 + 24) != KeGetCurrentThread() )
           {
-            WdLogSingleEntry5(0LL, 275LL, 4LL, v47, 0LL, 0LL);
+            WdLogSingleEntry5(0LL, 275LL, 4LL, v46, 0LL, 0LL);
             WdLogGlobalForLineNumber = 568;
           }
-          if ( *(int *)(v33 + 32) <= 0 )
+          if ( *(int *)(v32 + 32) <= 0 )
           {
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 571;
@@ -254,19 +253,19 @@ LABEL_28:
               0LL,
               0LL);
           }
-          if ( (*(_DWORD *)(v33 + 32))-- == 1 )
+          if ( (*(_DWORD *)(v32 + 32))-- == 1 )
           {
-            *(_QWORD *)(v33 + 24) = 0LL;
-            ExReleasePushLockExclusiveEx((PULONG_PTR)(v33 + 8), 0);
+            *(_QWORD *)(v32 + 24) = 0LL;
+            ExReleasePushLockExclusiveEx((PULONG_PTR)(v32 + 8), 0);
           }
           KeLeaveCriticalRegion();
         }
-        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
-        if ( v51 )
+        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v48);
+        if ( v50 )
         {
           if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
           {
-            McTemplateK0q_EtwWriteTransfer(v35, &EventProfilerExit, v36, v49);
+            McTemplateK0q_EtwWriteTransfer(v34, &EventProfilerExit, v35, v48);
           }
         }
         return 0LL;
@@ -280,7 +279,7 @@ LABEL_43:
       *(_QWORD *)(WdLogNewEntry5_WdTrace(v20, v19) + 24) = v7;
       WdLogGlobalForLineNumber = 303;
     }
-    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v47);
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v46);
   }
 LABEL_45:
   DisplayConfigInternal = QueryDisplayConfigInternal(
@@ -291,10 +290,10 @@ LABEL_45:
                             a3,
                             (struct DISPLAYCONFIG_PATH_INFO_INTERNAL *)a4,
                             a5);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v49);
-  if ( v51 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v48);
+  if ( v50 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v39, &EventProfilerExit, v40, v49);
+    McTemplateK0q_EtwWriteTransfer(v38, &EventProfilerExit, v39, v48);
   }
   return DisplayConfigInternal;
 }

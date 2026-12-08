@@ -18,7 +18,7 @@ __int64 __fastcall CPublishedItemsFolder::v_GetTransfer(
 {
   int TargetItemForIDList; // ebx
   void *v9; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v10; // [rsp+38h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+38h] [rbp-40h] BYREF
 
   TargetItemForIDList = CPublishedItemsFolder::_GetTargetItemForIDList(
                           this - 6,
@@ -34,8 +34,8 @@ __int64 __fastcall CPublishedItemsFolder::v_GetTransfer(
                             0LL);
     if ( TargetItemForIDList >= 0 )
     {
-      TargetItemForIDList = (*(__int64 (__fastcall **)(__int64, HWND, const struct _GUID *, void **))(*(_QWORD *)v10 + 64LL))(
-                              v10,
+      TargetItemForIDList = (*(__int64 (__fastcall **)(ULONGLONG, HWND, const struct _GUID *, void **))(*(_QWORD *)v10.Ptr + 64LL))(
+                              v10.Ptr,
                               a3,
                               a4,
                               a5);

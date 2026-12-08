@@ -72,7 +72,7 @@ __int64 __fastcall CServiceModule::MonitorThreadProc(void *a1)
   PVOID v35; // rcx
   int v36; // eax
   __int64 v37; // r8
-  DWORD v38; // esi
+  __int64 v38; // rsi
   DWORD v39; // eax
   struct CServiceModule::ScmEvent *v40; // rbx
   PSLIST_ENTRY v41; // rax
@@ -121,10 +121,11 @@ __int64 __fastcall CServiceModule::MonitorThreadProc(void *a1)
   __int64 v85; // [rsp+2A0h] [rbp+1A0h]
   wil::details::in1diag3 *retaddr; // [rsp+2E8h] [rbp+1E8h]
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x93u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -207,7 +208,7 @@ __int64 __fastcall CServiceModule::MonitorThreadProc(void *a1)
       v10 = CM_Register_Notification(
               (__int64)v76,
               (__int64)v2,
-              (__int64)&ControllerDetector::CMEventCallback,
+              (__int64)ControllerDetector::CMEventCallback,
               (__int64)&v2[1]);
       if ( v10 )
       {
@@ -229,10 +230,7 @@ __int64 __fastcall CServiceModule::MonitorThreadProc(void *a1)
     {
       HidGuid = 0LL;
       HidD_GetHidGuid(&HidGuid);
-      v15 = ControllerDetector::RegisterForInterfaceConnectionEvents(
-              (__int64)v2,
-              (__int128 *)&HidGuid,
-              (__int64 *)&v2[2]);
+      v15 = ControllerDetector::RegisterForInterfaceConnectionEvents((__int64)v2, (__int128 *)&HidGuid, v2 + 2);
       v12 = v15;
       if ( v15 < 0 )
       {
@@ -419,34 +417,40 @@ LABEL_81:
   if ( qword_18004C1B0 )
   {
     Handles[qword_18004C1A8 != 0] = (HANDLE)qword_18004C1B0;
-    *(&HidGuid.Data1 + v38++) = 1;
+    *(&HidGuid.Data1 + (unsigned int)v38) = 1;
+    LODWORD(v38) = v38 + 1;
   }
   if ( qword_18004C1C8 )
   {
-    Handles[v38] = (HANDLE)qword_18004C1C8;
-    *(&HidGuid.Data1 + v38++) = 2;
+    Handles[(unsigned int)v38] = (HANDLE)qword_18004C1C8;
+    *(&HidGuid.Data1 + (unsigned int)v38) = 2;
+    LODWORD(v38) = v38 + 1;
   }
   if ( qword_18004C190 )
   {
-    Handles[v38] = (HANDLE)qword_18004C190;
-    *(&HidGuid.Data1 + v38++) = 3;
+    Handles[(unsigned int)v38] = (HANDLE)qword_18004C190;
+    *(&HidGuid.Data1 + (unsigned int)v38) = 3;
+    LODWORD(v38) = v38 + 1;
   }
   if ( qword_18004C1C0 )
   {
-    Handles[v38] = qword_18004C1C0;
-    *(&HidGuid.Data1 + v38++) = 4;
+    Handles[(unsigned int)v38] = qword_18004C1C0;
+    *(&HidGuid.Data1 + (unsigned int)v38) = 4;
+    LODWORD(v38) = v38 + 1;
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl)
     && qword_18004C400 )
   {
-    Handles[v38] = qword_18004C400;
-    *(&HidGuid.Data1 + v38++) = 5;
+    Handles[(unsigned int)v38] = qword_18004C400;
+    *(&HidGuid.Data1 + (unsigned int)v38) = 5;
+    LODWORD(v38) = v38 + 1;
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TabsvcLockDelay>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TabsvcLockDelay>::GetImpl'::`2'::impl)
     && (unsigned __int64)(qword_18004C408 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
   {
-    Handles[v38] = (HANDLE)qword_18004C408;
-    *(&HidGuid.Data1 + v38++) = 6;
+    Handles[(unsigned int)v38] = (HANDLE)qword_18004C408;
+    *(&HidGuid.Data1 + (unsigned int)v38) = 6;
+    LODWORD(v38) = v38 + 1;
   }
   while ( 1 )
   {
@@ -460,10 +464,11 @@ LABEL_81:
       switch ( *(&HidGuid.Data1 + v39) )
       {
         case 0u:
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x96u,
               (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
               "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -506,10 +511,11 @@ LABEL_81:
           }
           continue;
         case 3u:
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x97u,
               (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
               "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -669,10 +675,10 @@ LABEL_120:
       }
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x94u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -688,10 +694,11 @@ LABEL_166:
       wil::details::in1diag3::_Log_Hr(retaddr, 3602LL, v68, (const char *)(unsigned int)v67);
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x98u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::MonitorThreadProc");

@@ -26,7 +26,7 @@ __int64 __fastcall std::wstring::replace(
   __int64 v17; // rax
   __int64 v18; // rdx
   char *v19; // r9
-  __int64 v20; // rdi
+  unsigned __int64 v20; // rdi
   char *v21; // [rsp+90h] [rbp+28h]
 
   std::_String_val<std::_Simple_types<unsigned short>>::_Check_offset(a1, a2);

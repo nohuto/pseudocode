@@ -101,23 +101,23 @@ __int64 CPlaybackManager::ComputeAggregateHostedApplicationState(__int64 a1, con
   void *v85; // [rsp+D8h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+120h] [rbp+47h]
   __int64 v88; // [rsp+140h] [rbp+67h] BYREF
-  va_list va; // [rsp+140h] [rbp+67h]
-  __int64 v90; // [rsp+148h] [rbp+6Fh]
-  _DWORD *v91; // [rsp+150h] [rbp+77h]
-  bool *v92; // [rsp+158h] [rbp+7Fh]
+  __int64 v89; // [rsp+148h] [rbp+6Fh]
+  _DWORD *v90; // [rsp+150h] [rbp+77h]
+  bool *v91; // [rsp+158h] [rbp+7Fh]
   va_list va1; // [rsp+160h] [rbp+87h] BYREF
+  va_list va; // [rsp+140h] [rbp+67h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v88 = va_arg(va1, _QWORD);
-  v90 = va_arg(va1, _QWORD);
-  v91 = va_arg(va1, _DWORD *);
-  v92 = va_arg(va1, bool *);
-  v3 = v90;
+  v89 = va_arg(va1, _QWORD);
+  v90 = va_arg(va1, _DWORD *);
+  v91 = va_arg(va1, bool *);
+  v3 = v89;
   v73 = 0LL;
-  if ( (unsigned int)(v90 - 2) > 1 )
+  if ( (unsigned int)(v89 - 2) > 1 )
   {
-    if ( (_DWORD)v90 != 1 )
+    if ( (_DWORD)v89 != 1 )
     {
       goto LABEL_80;
     }
@@ -496,9 +496,9 @@ LABEL_16:
     {
       if ( *(_QWORD *)(v9 + 56) == v9 + 56 )
       {
-        *v91 = 1;
+        *v90 = 1;
         v66 = (_QWORD **)(v11 + 312);
-        *v92 = *(_DWORD *)(v9 + 96) != 1;
+        *v91 = *(_DWORD *)(v9 + 96) != 1;
         while ( 1 )
         {
           v67 = *v66;
@@ -520,8 +520,8 @@ LABEL_16:
       }
       else
       {
-        *v91 = 3;
-        v14 = v92;
+        *v90 = 3;
+        v14 = v91;
         v15 = *(_DWORD *)(v9 + 96) != 3;
         *(_DWORD *)(v9 + 96) = 3;
         *v14 = v15;
@@ -529,8 +529,8 @@ LABEL_16:
     }
     else
     {
-      *v91 = 2;
-      v30 = v92;
+      *v90 = 2;
+      v30 = v91;
       v31 = *(_DWORD *)(v9 + 96) != 2;
       *(_DWORD *)(v9 + 96) = 2;
       *v30 = v31;
@@ -538,8 +538,8 @@ LABEL_16:
     goto LABEL_20;
   }
 LABEL_80:
-  *v91 = 1;
-  *v92 = 0;
+  *v90 = 1;
+  *v91 = 0;
 LABEL_20:
   if ( *((_QWORD *)&v73 + 1) )
   {

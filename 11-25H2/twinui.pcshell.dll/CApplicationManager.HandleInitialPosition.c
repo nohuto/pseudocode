@@ -24,7 +24,7 @@ __int64 __fastcall CApplicationManager::HandleInitialPosition(
 {
   CApplicationManager *v9; // rcx
   int v10; // ebx
-  __int64 (__fastcall *v11)(CImmersiveApp *, struct IApplicationPresentationLayer **); // rbx
+  void (__fastcall *v11)(struct IImmersiveApplicationInternal *, GUID *, struct IImmersiveApplication **); // rbx
   int PresentationLayer; // eax
   int v13; // eax
   __int64 (__fastcall *v14)(RTL_SRWLOCK *, struct _GUID *, void **); // rdi
@@ -57,15 +57,17 @@ __int64 __fastcall CApplicationManager::HandleInitialPosition(
   }
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   v28 = 0LL;
-  v11 = (__int64 (__fastcall *)(CImmersiveApp *, struct IApplicationPresentationLayer **))(*a2)[63];
+  v11 = (*a2)[63];
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
-  if ( v11 == CImmersiveApp::GetPresentationLayer )
+  if ( (char *)v11 == (char *)CImmersiveApp::GetPresentationLayer )
   {
     PresentationLayer = CImmersiveApp::GetPresentationLayer((CImmersiveApp *)a2, &v28);
   }
   else
   {
-    PresentationLayer = v11((CImmersiveApp *)a2, &v28);
+    PresentationLayer = ((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, struct IImmersiveApplication **), struct IApplicationPresentationLayer **))v11)(
+                          a2,
+                          &v28);
   }
   if ( PresentationLayer >= 0 )
   {
@@ -85,7 +87,7 @@ __int64 __fastcall CApplicationManager::HandleInitialPosition(
   punk = 0LL;
   LODWORD(v33) = 2;
   v14 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*((_QWORD *)this - 24) + 32LL);
-  v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v16 = (RTL_SRWLOCK *)((char *)this - 192);
   if ( v14 == CWRLObjectWithGITSite::GetSite )
   {

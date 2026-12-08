@@ -56,8 +56,8 @@ __int64 WfpSetVpnTriggerSids(__int64 a1, __int64 a2, _QWORD *a3, ...)
   char v34; // [rsp+D0h] [rbp+67h]
   __int64 *v36; // [rsp+E0h] [rbp+77h] BYREF
   __int64 v37; // [rsp+E8h] [rbp+7Fh] BYREF
-  va_list va; // [rsp+E8h] [rbp+7Fh]
   va_list va1; // [rsp+F0h] [rbp+87h] BYREF
+  va_list va; // [rsp+E8h] [rbp+7Fh]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -168,7 +168,7 @@ __int64 WfpSetVpnTriggerSids(__int64 a1, __int64 a2, _QWORD *a3, ...)
           Enumerator_24 = 0LL;
           RtlInitEnumerationHashTable(appSidTable, (PRTL_DYNAMIC_HASH_TABLE_ENUMERATOR)((char *)&HashTable + 8));
           *(_QWORD *)&HashTable = v20;
-          while ( WfpHashtableIteratorGetNext((__int64)&HashTable, &v28) )
+          while ( WfpHashtableIteratorGetNext((_RTL_DYNAMIC_HASH_TABLE_ENUMERATOR *)&HashTable, &v28) )
           {
             BYTE4(v28[2].Linkage.Flink) = 0;
           }

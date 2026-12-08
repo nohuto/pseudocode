@@ -116,7 +116,7 @@ __int64 __fastcall Win32kPnpNotify(
   if ( (int)IsxxxSetCsrssThreadDesktopSupported(v5, v4, v6, v7) < 0
     || *(_QWORD *)(W32GetUserSessionState(v11, v10) + 20328) )
   {
-    DrvLogDiagDisplayChange((__int64)a1, 6);
+    DrvLogDiagDisplayChange(a1, 6);
     v17 = *(_QWORD *)(W32GetUserSessionState(v15, v14) + 44480);
     v19 = *(_QWORD *)(v17 + 16);
     if ( a1->Param )

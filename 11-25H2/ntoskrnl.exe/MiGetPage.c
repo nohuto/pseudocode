@@ -156,7 +156,7 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, int a3)
   __int64 v80; // rax
   unsigned int v81; // ebx
   unsigned int v82; // ebx
-  int v83; // r15d
+  unsigned int v83; // r15d
   int v84; // ecx
   BOOL v85; // r12d
   __int64 v86; // r9
@@ -724,7 +724,7 @@ LABEL_50:
     *(_QWORD *)(PerfectColorHeadPage + 16) = CLFS_LSN_NULL_EXT;
     if ( v120 )
     {
-      MiSetOriginalPtePfnFromFreeList((__int64 *)(PerfectColorHeadPage + 16));
+      MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(PerfectColorHeadPage + 16));
 LABEL_52:
       *(_QWORD *)PerfectColorHeadPage = 0LL;
       goto LABEL_54;
@@ -1104,7 +1104,7 @@ LABEL_102:
         }
         else
         {
-          MiZeroLargePage(0, PerfectColorHeadPage, v83, v65, (v82 >> 3) & 1);
+          MiZeroLargePage(0LL, PerfectColorHeadPage, v83, v65, (v82 >> 3) & 1);
         }
         *(_QWORD *)(PerfectColorHeadPage + 16) &= 0xFFFFFFFFFFFFFC1FuLL;
       }

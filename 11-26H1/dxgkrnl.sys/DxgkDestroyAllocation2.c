@@ -19,32 +19,33 @@ __int64 __fastcall DxgkDestroyAllocation2(__int128 *Source)
   __int64 v2; // rcx
   __int64 v3; // r8
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // r12
+  __int64 v5; // rcx
   char CurrentThreadPreviousMode; // si
-  __int64 v6; // rdx
-  __int64 v7; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   struct DXGPROCESS *Current; // r14
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  unsigned int v12; // edi
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  _BYTE v15[8]; // [rsp+50h] [rbp-88h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v16; // [rsp+58h] [rbp-80h] BYREF
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  unsigned int v13; // edi
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  _BYTE v16[8]; // [rsp+50h] [rbp-88h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v17; // [rsp+58h] [rbp-80h] BYREF
   __int128 Destination; // [rsp+60h] [rbp-78h] BYREF
-  unsigned int v18[2]; // [rsp+70h] [rbp-68h]
+  unsigned int v19[2]; // [rsp+70h] [rbp-68h]
   GUID ActivityId; // [rsp+78h] [rbp-60h] BYREF
-  char v20; // [rsp+88h] [rbp-50h]
+  char v21; // [rsp+88h] [rbp-50h]
 
-  v15[0] = 0;
+  v16[0] = 0;
   ActivityId = 0LL;
   EtwActivityIdControl(3u, &ActivityId);
-  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 52LL, 0LL, (__int64)&v16, (__int64)v15);
-  v4 = v16;
+  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 52LL, 0LL, (__int64)&v17, (__int64)v16);
+  v4 = v17;
   ActivityId.Data1 = -1;
   *(_QWORD *)ActivityId.Data4 = 0LL;
   if ( (qword_1401684C0 & 2) != 0 )
   {
-    v20 = 1;
+    v21 = 1;
     ActivityId.Data1 = 2105;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
@@ -53,30 +54,30 @@ __int64 __fastcall DxgkDestroyAllocation2(__int128 *Source)
   }
   else
   {
-    v20 = 0;
+    v21 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&ActivityId, 2105);
-  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
-  Current = DXGPROCESS::GetCurrent(v7, v6);
+  DXGETWPROFILER_BASE_PushProfilerEntry(&ActivityId, 2105);
+  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode(v5);
+  Current = DXGPROCESS::GetCurrent(v8, v7);
   if ( Current )
   {
     Destination = 0LL;
-    *(_QWORD *)v18 = 0LL;
+    *(_QWORD *)v19 = 0LL;
     if ( CurrentThreadPreviousMode == 1 )
     {
       RtlCopyFromUser(&Destination, Source, 0x18uLL);
-      if ( ((v18[1] >> 2) & 0x1FFFFFFF) != 0 )
+      if ( ((v19[1] >> 2) & 0x1FFFFFFF) != 0 )
       {
         WdLogSingleEntry0(3LL);
         WdLogGlobalForLineNumber = 10895;
         DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&ActivityId);
-        if ( v20 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+        if ( v21 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
         {
-          McTemplateK0q_EtwWriteTransfer(v9, &EventProfilerExit, v10, ActivityId.Data1);
+          McTemplateK0q_EtwWriteTransfer(v10, &EventProfilerExit, v11, ActivityId.Data1);
         }
-        if ( v15[0] )
+        if ( v16[0] )
         {
-          DisplayScenarioContextDissociate((__int64)&v16);
+          DisplayScenarioContextDissociate((__int64)&v17);
         }
         return -1073741811LL;
       }
@@ -84,21 +85,21 @@ __int64 __fastcall DxgkDestroyAllocation2(__int128 *Source)
     else
     {
       Destination = *Source;
-      *(_QWORD *)v18 = *((_QWORD *)Source + 2);
+      *(_QWORD *)v19 = *((_QWORD *)Source + 2);
     }
-    v12 = DxgkDestroyAllocationHelper(
+    v13 = DxgkDestroyAllocationHelper(
             Current,
             Destination,
             DWORD1(Destination),
             *((unsigned int **)&Destination + 1),
-            v18[0],
-            (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)v18[1],
+            v19[0],
+            (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)v19[1],
             v4,
             CurrentThreadPreviousMode == 1);
   }
   else
   {
-    v12 = -1073741811;
+    v13 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 10880;
     DxgkLogInternalTriageEvent(
@@ -113,13 +114,13 @@ __int64 __fastcall DxgkDestroyAllocation2(__int128 *Source)
       0LL);
   }
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&ActivityId);
-  if ( v20 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  if ( v21 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v13, &EventProfilerExit, v14, ActivityId.Data1);
+    McTemplateK0q_EtwWriteTransfer(v14, &EventProfilerExit, v15, ActivityId.Data1);
   }
-  if ( v15[0] )
+  if ( v16[0] )
   {
-    DisplayScenarioContextDissociate((__int64)&v16);
+    DisplayScenarioContextDissociate((__int64)&v17);
   }
-  return v12;
+  return v13;
 }

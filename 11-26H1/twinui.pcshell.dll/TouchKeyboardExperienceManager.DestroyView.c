@@ -24,14 +24,14 @@ __int64 __fastcall TouchKeyboardExperienceManager::DestroyView(
   __int64 *v2; // r14
   int v5; // eax
   unsigned int v6; // ebp
-  char v7; // al
-  char v8; // al
+  __int64 v7; // rax
+  __int64 v8; // rax
   int v10; // eax
   unsigned int v11; // eax
   unsigned int v12; // eax
   int v13; // [rsp+20h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v15; // [rsp+50h] [rbp+8h] BYREF
+  struct IUnknown v15; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)a2 + 8);
   if ( *((_QWORD *)a2 + 1) )
@@ -74,19 +74,19 @@ __int64 __fastcall TouchKeyboardExperienceManager::DestroyView(
       v13);
   }
   TouchKeyboardExperienceManager::FireInputPaneHidingEvent(this, *((_DWORD *)a2 + 26), 1);
-  v7 = *((_BYTE *)this + 928);
+  v7 = *((unsigned __int8 *)this + 928);
   *((_BYTE *)this + 928) = 0;
-  if ( v7 )
+  if ( (_BYTE)v7 )
   {
-    v15 = 0LL;
+    v15.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 103, &v15);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
     v11 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)this + 231, 5LL);
     TouchKeyboardExperienceManager::UpdateShellRunningAnimationInShellPreference(this, v11, (WCHAR *)L"Show", 0);
   }
-  v8 = *((_BYTE *)this + 929);
+  v8 = *((unsigned __int8 *)this + 929);
   *((_BYTE *)this + 929) = 0;
-  if ( v8 )
+  if ( (_BYTE)v8 )
   {
     v12 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)this + 231, 5LL);
     TouchKeyboardExperienceManager::UpdateShellRunningAnimationInShellPreference(this, v12, (WCHAR *)L"Hide", 0);

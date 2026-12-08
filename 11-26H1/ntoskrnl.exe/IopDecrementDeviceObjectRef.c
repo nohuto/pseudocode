@@ -33,7 +33,7 @@ __int64 __fastcall IopDecrementDeviceObjectRef(ULONG_PTR BugCheckParameter2, cha
   void *ArbitraryUserPointer; // rax
   __int64 v9; // rcx
   volatile __int64 *v10; // rdx
-  _QWORD *v11; // rax
+  struct _KLOCK_ENTRY *v11; // rax
   unsigned __int8 v13; // si
   volatile signed __int64 **v14; // rbx
   __int64 v15; // rcx
@@ -72,7 +72,7 @@ __int64 __fastcall IopDecrementDeviceObjectRef(ULONG_PTR BugCheckParameter2, cha
   v10 = (volatile __int64 *)*((_QWORD *)ArbitraryUserPointer + 21);
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v11 = (_QWORD *)_InterlockedExchange64(v10, v9);
+    v11 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v10, v9);
     if ( v11 )
     {
       KxWaitForLockOwnerShip(v9, v11);
@@ -116,7 +116,7 @@ __int64 __fastcall IopDecrementDeviceObjectRef(ULONG_PTR BugCheckParameter2, cha
     {
       goto LABEL_17;
     }
-    v15 = KxWaitForLockChainValid((__int64 *)v14);
+    v15 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)v14);
   }
   *v14 = 0LL;
   v16 = (__int64)v14[1];
@@ -146,7 +146,7 @@ LABEL_16:
           while ( v24 != v23 );
           if ( (v23 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();

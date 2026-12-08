@@ -29,7 +29,7 @@ void __fastcall IoDiskIoAttributionQuery(__int64 a1, _OWORD *a2, _OWORD *a3)
   LODWORD(v11) = _mm_cvtsi128_si32((__m128i)0LL) | 0x200;
   v13[0] = KeQueryUnbiasedInterruptTimePrecise(v13);
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 40), &LockHandle);
-  IopRecordIoAttribution((unsigned __int64 *)a1, (__int64)&v10, 3);
+  IopRecordIoAttribution((unsigned __int64 *)a1, (IO_ATTRIBUTION_INFORMATION *)&v10, 3);
   v6 = *(_OWORD *)(a1 + 104);
   *a2 = *(_OWORD *)(a1 + 88);
   v7 = *(_OWORD *)(a1 + 128);

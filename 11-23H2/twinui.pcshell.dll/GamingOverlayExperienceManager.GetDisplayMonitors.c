@@ -74,7 +74,7 @@ __int64 __fastcall GamingOverlayExperienceManager::GetDisplayMonitors(__int64 a1
   std::wstring::wstring(&v25, L"game", v9);
   std::vector<std::wstring>::emplace_back<std::wstring>((_QWORD *)(a1 + 1152), (__int64)&v25);
   std::wstring::_Tidy_deallocate((__int64)&v25);
-  if ( !EnumDisplayMonitors(0LL, 0LL, GamingOverlayExperienceManager::MonitorEnumProc, a1 - 136) )
+  if ( !EnumDisplayMonitors(0LL, 0LL, (MONITORENUMPROC)GamingOverlayExperienceManager::MonitorEnumProc, a1 - 136) )
   {
     v10 = -2147467259;
     wil::details::in1diag3::Return_Hr(

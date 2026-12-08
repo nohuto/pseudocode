@@ -41,7 +41,7 @@ __int64 __fastcall NtfsPostCorruptionWorkItem(__int64 a1, int a2, __int64 a3, in
       *((_DWORD *)v11 + 6) = a5;
       *((_QWORD *)v11 + 4) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
       *((_DWORD *)v11 + 10) = a6;
-      NtfsPostSpecial(a1, *(_QWORD *)(a1 + 96), (__int64 (__fastcall *)(int))&NtfsCorruptionWorker, v11, 18);
+      NtfsPostSpecial(a1, *(_QWORD *)(a1 + 96), (__int64 (__fastcall *)(int))NtfsCorruptionWorker, v11, 18);
       if ( a3 )
       {
         *(_OWORD *)a3 = 0LL;

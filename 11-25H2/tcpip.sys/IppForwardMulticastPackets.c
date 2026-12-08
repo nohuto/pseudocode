@@ -277,7 +277,7 @@ LABEL_50:
         v28,
         3,
         -536854196);
-      IppCompleteAndFreePacketList(ClonePacketForForwarding, 0LL);
+      IppCompleteAndFreePacketList(ClonePacketForForwarding, 0);
     }
     v4 = v34;
 LABEL_56:

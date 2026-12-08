@@ -113,7 +113,7 @@ LABEL_35:
   *(_OWORD *)DataBuffer = *(_OWORD *)(a2 + 144);
   DataBuffer[4] = *(_DWORD *)(a2 + 160);
   memmove(DataBuffer + 5, *(const void **)(a2 + 128), *(unsigned __int16 *)(a2 + 136));
-  Ipv4pFillPacketChecksum(v16);
+  Ipv4pFillPacketChecksum((_NET_BUFFER *)v16);
   *(_DWORD *)(v16 + 92) ^= (*(_DWORD *)(v16 + 92) ^ IppReassembleEcnField(a2)) & 3;
   *((_DWORD *)v17 + 77) = *(_DWORD *)(a2 + 216);
   v18 = *(_BYTE *)(a2 + 220);

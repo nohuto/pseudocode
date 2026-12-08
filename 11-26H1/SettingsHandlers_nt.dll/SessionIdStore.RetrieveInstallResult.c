@@ -13,40 +13,40 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall SessionIdStore::RetrieveInstallResult(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4)
+__int64 __fastcall SessionIdStore::RetrieveInstallResult(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4, __int64 a5)
 {
-  wchar_t **v6; // rax
-  int v7; // r8d
+  wchar_t **v7; // rax
+  int v8; // r8d
   wchar_t **i; // rdx
-  const WCHAR *v9; // rax
-  LPCWSTR v10; // r8
+  const WCHAR *v10; // rax
+  LPCWSTR v11; // r8
   unsigned __int32 ValueW; // eax
   unsigned int pdwType; // [rsp+20h] [rbp-19h]
-  _BYTE v14[32]; // [rsp+40h] [rbp+7h] BYREF
+  _BYTE v15[32]; // [rsp+40h] [rbp+7h] BYREF
   int pvData; // [rsp+60h] [rbp+27h] BYREF
   DWORD pcbData; // [rsp+64h] [rbp+2Bh] BYREF
-  _BYTE v17[32]; // [rsp+68h] [rbp+2Fh] BYREF
+  _BYTE v18[32]; // [rsp+68h] [rbp+2Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+5Fh]
 
-  v6 = std::end<Details::PayloadInfo const,11>(a1, a2, (unsigned int)a2);
-  for ( i = &off_1802C33F0; i != v6 && *((_DWORD *)i + 2) != v7; i += 2 )
+  v7 = std::end<Details::PayloadInfo const,11>(a1, a2, (unsigned int)a2);
+  for ( i = &off_1802C33F0; i != v7 && *((_DWORD *)i + 2) != v8; i += 2 )
   {
     ;
   }
-  std::wstring::wstring((__int64)v14, (__int64)*i);
+  std::wstring::wstring((__int64)v15, (__int64)*i);
   std::operator+<unsigned short>(
-    (__int64)v17,
+    (__int64)v18,
     (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\LanguageComponentsInstaller\\InstallResults\\",
-    (__int64)v14);
-  std::wstring::_Tidy_deallocate((__int64)v14);
+    (__int64)v15);
+  std::wstring::_Tidy_deallocate((__int64)v15);
   pvData = 0;
   pcbData = 4;
   std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
-  v9 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v17);
-  ValueW = RegGetValueW(HKEY_LOCAL_MACHINE, v9, v10, 0x10u, 0LL, &pvData, &pcbData);
+  v10 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
+  ValueW = RegGetValueW(HKEY_LOCAL_MACHINE, v10, v11, 0x10u, 0LL, &pvData, &pcbData);
   if ( ValueW - 2 <= 1 )
   {
-    std::wstring::_Tidy_deallocate((__int64)v17);
+    std::wstring::_Tidy_deallocate((__int64)v18);
     return 2147943568LL;
   }
   else
@@ -61,7 +61,7 @@ __int64 __fastcall SessionIdStore::RetrieveInstallResult(__int64 a1, __int64 a2,
         pdwType);
     }
     *a4 = pvData;
-    std::wstring::_Tidy_deallocate((__int64)v17);
+    std::wstring::_Tidy_deallocate((__int64)v18);
     return 0LL;
   }
 }

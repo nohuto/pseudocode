@@ -14,7 +14,7 @@ __int64 __fastcall EfsKeyControl(__int64 a1, unsigned int *a2, __int64 **a3)
   __int64 v4; // r15
   int SymmetricKey; // ebx
   __int64 *v6; // r13
-  int v7; // edx
+  unsigned int v7; // edx
   __int64 v8; // r14
   __int64 v9; // rax
   __int64 v10; // rcx

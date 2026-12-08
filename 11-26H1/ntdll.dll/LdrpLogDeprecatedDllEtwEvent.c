@@ -49,7 +49,7 @@ int __fastcall LdrpLogDeprecatedDllEtwEvent(unsigned __int16 *a1)
       v7 = *a1 + 2;
       *(_QWORD *)&v10 = v5;
       *((_QWORD *)&v10 + 1) = v7;
-      EtwpEventWriteFull(RegHandle, (__int64)&DeprecatedDll, 0LL, 0, 0, 0LL, 0LL, 1u, (__int64)&v10);
+      EtwpEventWriteFull(RegHandle, &DeprecatedDll, 0LL, 0, 0, 0LL, 0LL, 1u, (__int64)&v10);
       LODWORD(Heap_0) = EtwNotificationUnregister(RegHandle, 0LL);
     }
     if ( v5 != *v2 )

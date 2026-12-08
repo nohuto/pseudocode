@@ -36,7 +36,7 @@ __int64 __fastcall OutputDuplPresentInternal(
   struct DXGADAPTER **v10; // rbx
   struct DXGADAPTER **v11; // rax
   int OutputDuplManager; // ebx
-  OUTPUTDUPL_MGR *RemoteOutputDuplMgr; // rbx
+  struct OUTPUTDUPL_MGR *RemoteOutputDuplMgr; // rbx
   __int64 v14; // rax
   __int64 v15; // r8
   __int64 v16; // rcx

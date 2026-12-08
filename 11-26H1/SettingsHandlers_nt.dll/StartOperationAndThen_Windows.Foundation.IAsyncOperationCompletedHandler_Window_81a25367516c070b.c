@@ -19,10 +19,10 @@ __int64 __fastcall StartOperationAndThen<Windows::Foundation::IAsyncOperationCom
   void *v3; // rbx
   void *v4; // rax
   unsigned int v5; // edi
-  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v7; // [rsp+38h] [rbp+10h] BYREF
   void *v8; // [rsp+40h] [rbp+18h] BYREF
 
-  v7 = *a2;
+  v7.Ptr = (PVOID)*a2;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v7);
   v3 = 0LL;
   v4 = operator new(24LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -36,7 +36,7 @@ __int64 __fastcall StartOperationAndThen<Windows::Foundation::IAsyncOperationCom
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v8);
   v8 = v3;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v7);
   if ( v3 )
   {
     v5 = (*(__int64 (__fastcall **)(__int64, void *))(*(_QWORD *)a1 + 48LL))(a1, v3);

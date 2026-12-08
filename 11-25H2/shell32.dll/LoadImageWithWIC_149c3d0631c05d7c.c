@@ -21,7 +21,7 @@ __int64 __fastcall LoadImageWithWIC(void *a1, __int64 a2, __int64 a3, _QWORD *a4
 
   *a4 = 0LL;
   ppv = a1;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&ppv);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&ppv);
   v6 = ppv;
   if ( !ppv )
   {

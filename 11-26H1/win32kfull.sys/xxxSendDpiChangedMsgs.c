@@ -27,7 +27,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *a1, struct tagRECT *a2, str
   __int64 v14; // rbx
   char v15; // al
   char v16; // r12
-  __int64 v17; // rsi
+  HWND v17; // rsi
   int v18; // edi
   __int64 UserSessionState; // rax
   HWND *i; // rbx
@@ -37,7 +37,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *a1, struct tagRECT *a2, str
   char v25; // [rsp+80h] [rbp-19h]
   char v26; // [rsp+81h] [rbp-18h]
   char v27; // [rsp+82h] [rbp-17h]
-  struct tagRECT v28; // [rsp+88h] [rbp-11h] BYREF
+  RECT v28; // [rsp+88h] [rbp-11h] BYREF
   struct tagRECT v29; // [rsp+98h] [rbp-1h] BYREF
 
   v5 = *((_QWORD *)a1 + 5);
@@ -109,7 +109,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *a1, struct tagRECT *a2, str
   }
   if ( v15 || v16 )
   {
-    v17 = *(_QWORD *)a1;
+    v17 = *(HWND *)a1;
     v18 = *(unsigned __int16 *)(*((_QWORD *)a1 + 5) + 284LL);
     UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
     WPP_RECORDER_AND_TRACE_SF_qddddddd(

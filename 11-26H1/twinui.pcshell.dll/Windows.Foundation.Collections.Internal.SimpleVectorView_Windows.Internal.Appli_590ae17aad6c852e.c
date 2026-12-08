@@ -18,20 +18,20 @@ __int64 Windows::Foundation::Collections::Internal::SimpleVectorView<Windows::In
   _QWORD v6[4]; // [rsp+40h] [rbp-20h] BYREF
   int v7; // [rsp+78h] [rbp+18h] BYREF
   _DWORD *v8; // [rsp+80h] [rbp+20h] BYREF
-  va_list va; // [rsp+80h] [rbp+20h]
-  _BYTE *v10; // [rsp+88h] [rbp+28h] BYREF
-  va_list va1; // [rsp+88h] [rbp+28h]
+  _BYTE *v9; // [rsp+88h] [rbp+28h] BYREF
   va_list va2; // [rsp+90h] [rbp+30h] BYREF
+  va_list va; // [rsp+80h] [rbp+20h]
+  va_list va1; // [rsp+88h] [rbp+28h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v8 = va_arg(va1, _DWORD *);
   va_copy(va2, va1);
-  v10 = va_arg(va2, _BYTE *);
+  v9 = va_arg(va2, _BYTE *);
   v7 = a2;
   *v8 = 0;
-  *v10 = 0;
+  *v9 = 0;
   va_copy((va_list)v5, va);
   va_copy((va_list)&v5[1], va1);
   v2 = _lambda_af149c4d4fe8359e9efd356eff0389fc_::_lambda_af149c4d4fe8359e9efd356eff0389fc_(

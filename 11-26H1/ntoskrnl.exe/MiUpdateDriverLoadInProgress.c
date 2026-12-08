@@ -13,10 +13,10 @@
  *     RtlInsertInvertedFunctionTable
  */
 
-void __fastcall MiUpdateDriverLoadInProgress(__int64 a1, _QWORD *a2, int a3, int a4)
+void __fastcall MiUpdateDriverLoadInProgress(__int64 a1, struct _LIST_ENTRY *a2, int a3, int a4)
 {
   unsigned __int8 v8; // si
-  _QWORD *v9; // rdi
+  _QWORD *p_Flink; // rdi
   struct _LIST_ENTRY *Flink; // rax
   __int64 v11; // rax
   _QWORD *v12; // rcx
@@ -34,7 +34,7 @@ void __fastcall MiUpdateDriverLoadInProgress(__int64 a1, _QWORD *a2, int a3, int
 
   if ( a4 != 2 )
   {
-    v9 = (_QWORD *)a1;
+    p_Flink = (_QWORD *)a1;
 LABEL_6:
     v8 = MmLockLoadedModuleListExclusive();
     switch ( a4 )
@@ -51,11 +51,11 @@ LABEL_6:
         stru_140E2D510.ThreadListEntry.Flink = (struct _LIST_ENTRY *)a1;
         goto LABEL_9;
       case 3:
-        v11 = *v9;
-        if ( *(_QWORD **)(*v9 + 8LL) == v9 )
+        v11 = *p_Flink;
+        if ( *(_QWORD **)(*p_Flink + 8LL) == p_Flink )
         {
-          v12 = (_QWORD *)v9[1];
-          if ( (_QWORD *)*v12 == v9 )
+          v12 = (_QWORD *)p_Flink[1];
+          if ( (_QWORD *)*v12 == p_Flink )
           {
             *v12 = v11;
             *(_QWORD *)(v11 + 8) = v12;
@@ -70,11 +70,11 @@ LABEL_9:
         *(_DWORD *)(a1 + 64) = a3;
         goto LABEL_9;
       case 2:
-        v13 = *v9;
-        if ( *(_QWORD **)(*v9 + 8LL) == v9 )
+        v13 = *p_Flink;
+        if ( *(_QWORD **)(*p_Flink + 8LL) == p_Flink )
         {
-          v14 = (_QWORD *)v9[1];
-          if ( (_QWORD *)*v14 == v9 )
+          v14 = (_QWORD *)p_Flink[1];
+          if ( (_QWORD *)*v14 == p_Flink )
           {
             *v14 = v13;
             *(_QWORD *)(v13 + 8) = v14;
@@ -90,7 +90,7 @@ LABEL_21:
   }
   if ( (a3 & 0x10000000) == 0 )
   {
-    v9 = a2;
+    p_Flink = &a2->Flink;
     goto LABEL_6;
   }
   v8 = MmLockLoadedModuleListExclusive();
@@ -137,11 +137,7 @@ LABEL_20:
       v17 = Blink;
     }
   }
-  RtlAvlInsertNodeEx(
-    (__int64 *)&stru_140E2D510.SuspendEvent.Header.WaitListHead,
-    (unsigned __int64)v17,
-    v16,
-    (_QWORD *)(a1 + 208));
+  RtlAvlInsertNodeEx(&stru_140E2D510.SuspendEvent.Header.WaitListHead, (unsigned __int64)v17, v16, (_QWORD *)(a1 + 208));
   *(_DWORD *)(a1 + 184) |= 0x400u;
   MmUnlockLoadedModuleListExclusive(v8);
   if ( (MiFlags & 0x100000) == 0 )

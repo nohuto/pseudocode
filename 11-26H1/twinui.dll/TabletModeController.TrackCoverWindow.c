@@ -13,7 +13,7 @@ void __fastcall TabletModeController::TrackCoverWindow(RTL_SRWLOCK *this, HWND a
   RTL_SRWLOCK *v6; // rbx
   RTL_SRWLOCK *v7; // rdi
   char *Ptr; // r8
-  _QWORD *v9; // rdx
+  HWND *v9; // rdx
   unsigned __int64 i; // rcx
   HWND *v11; // r9
 
@@ -28,7 +28,7 @@ void __fastcall TabletModeController::TrackCoverWindow(RTL_SRWLOCK *this, HWND a
                 (__int64)v7,
                 (unsigned __int64)(Ptr + 1)) >= 0 )
     {
-      v9 = (char *)v7->Ptr + 8 * (__int64)v7[1].Ptr++;
+      v9 = (HWND *)((char *)v7->Ptr + 8 * (__int64)v7[1].Ptr++);
       if ( v9 )
       {
         *v9 = a2;

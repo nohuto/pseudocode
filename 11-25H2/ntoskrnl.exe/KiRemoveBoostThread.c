@@ -32,7 +32,7 @@
 
 __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
 {
-  struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r13
+  _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r13
   int v5; // r14d
   int v6; // eax
   int v7; // esi
@@ -80,14 +80,14 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
       }
       while ( *(_QWORD *)(a2 + 64) );
     }
-    v7 = KiComputeThreadPriority(a2, 1, 0);
+    v7 = KiComputeThreadPriority((PKTHREAD)a2, 1, 0);
     v20 = *(_WORD *)(a2 + 518);
     if ( (v20 & 0xFF0) == 0 )
     {
       ++v7;
     }
     *(_WORD *)(a2 + 518) = v20 & 0xF00F;
-    v5 = KiComputeThreadPriority(a2, 0, v19);
+    v5 = KiComputeThreadPriority((PKTHREAD)a2, 0, v19);
     v6 = 1;
   }
   else
@@ -111,14 +111,14 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
       {
         CurrentPrcb = KeGetCurrentPrcb();
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (unsigned __int64 *)&v23);
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (unsigned __int64 *)&v23);
       v11 = 0;
       NextThread = CurrentPrcb->NextThread;
       v24 = KeGetCurrentPrcb();
       v28 = *(char *)(a2 + 195);
       v27 = 0;
       v26 = 0;
-      KiUpdateThreadPriority((__int64)CurrentPrcb, v13, a2, v5, NextThread == 0LL);
+      KiUpdateThreadPriority(CurrentPrcb, v13, (struct _KTHREAD *)a2, v5, NextThread == 0LL);
       if ( !NextThread )
       {
         if ( v5 >= v28 )
@@ -137,12 +137,12 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
           *(_BYTE *)(a2 + 112) |= 0x10u;
         }
       }
-      KiUpdateSharedReadyQueueAffinityThread(0LL, a2);
+      KiUpdateSharedReadyQueueAffinityThread(0LL, (struct _KTHREAD *)a2);
       v15 = v24;
       if ( v26 )
       {
         StaticRescheduleContext = v24->StaticRescheduleContext;
-        KiStartRescheduleContext((__int64)StaticRescheduleContext, &v23, 0LL);
+        KiStartRescheduleContext(StaticRescheduleContext, &v23, 0LL);
         RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(StaticRescheduleContext, CurrentPrcb);
         RescheduleContextEntryForPrcb->___u5[0] |= 2u;
         KiSearchForNewThreadsForRescheduleContext(v17, (__int64 *)&v22);
@@ -161,18 +161,18 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
             0LL,
             0LL);
         }
-        KiFlushSoftwareInterruptBatch((char *)&v15->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&v15->DeferredDispatchInterrupts);
       }
       if ( v11 > 0 )
       {
-        KiHvEnlightenedGuestPriorityKick((__int64)v15, (__int64)CurrentPrcb, v11);
+        KiHvEnlightenedGuestPriorityKick(v15, CurrentPrcb, v11);
       }
       a1 = CurrentPrcb;
     }
     *(_QWORD *)(a2 + 64) = 0LL;
     if ( v22.Next )
     {
-      KiReadyDeferredReadyList(a1, (__int64 *)&v22);
+      KiReadyDeferredReadyList(a1, &v22);
     }
   }
   return (unsigned int)v7;

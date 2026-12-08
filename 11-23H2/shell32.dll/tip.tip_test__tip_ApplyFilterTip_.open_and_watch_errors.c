@@ -67,6 +67,6 @@ __int64 __fastcall tip::tip_test<_tip_ApplyFilterTip>::open_and_watch_errors(_QW
     (struct wil::details::IFailureCallback *)a2,
     0LL,
     *a1 != 0LL);
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)(a2 + 48), a1);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)(a2 + 48), a1);
   return a2;
 }

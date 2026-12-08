@@ -75,15 +75,7 @@ LABEL_13:
     }
     else if ( v5 == 1 )
     {
-      WheapAttemptPhysicalPageOffline(
-        *(LARGE_INTEGER *)(a1 + 8),
-        *(__int64 *)(a1 + 8) >> 12,
-        0LL,
-        1,
-        0,
-        0,
-        0,
-        (__int64)Pool2);
+      WheapAttemptPhysicalPageOffline(*(LARGE_INTEGER *)(a1 + 8), *(__int64 *)(a1 + 8) >> 12, 0LL, 1, 0, 0, 0, Pool2);
       goto LABEL_18;
     }
     v3 = -1073741811;

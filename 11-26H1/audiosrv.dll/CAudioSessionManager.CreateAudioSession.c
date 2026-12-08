@@ -87,15 +87,15 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
   CAudioSession *v55; // [rsp+58h] [rbp-F0h] BYREF
   BOOL fPending; // [rsp+60h] [rbp-E8h] BYREF
   struct CAudioSession *v57; // [rsp+68h] [rbp-E0h] BYREF
-  CAudioSessionManager *v58; // [rsp+70h] [rbp-D8h] BYREF
+  _RTL_RUN_ONCE *v58; // [rsp+70h] [rbp-D8h] BYREF
   int v59[2]; // [rsp+78h] [rbp-D0h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+80h] [rbp-C8h] BYREF
   GUID v61; // [rsp+90h] [rbp-B8h] BYREF
   struct CAudioSession **v62; // [rsp+A0h] [rbp-A8h]
-  CAudioSessionManager *v63; // [rsp+A8h] [rbp-A0h]
+  _RTL_RUN_ONCE *v63; // [rsp+A8h] [rbp-A0h]
   CAudioSession **v64; // [rsp+B0h] [rbp-98h]
   char v65; // [rsp+B8h] [rbp-90h]
-  CAudioSessionManager *v66; // [rsp+C0h] [rbp-88h]
+  _RTL_RUN_ONCE *v66; // [rsp+C0h] [rbp-88h]
   GUID *v67; // [rsp+C8h] [rbp-80h]
   char v68; // [rsp+D0h] [rbp-78h]
   _RTL_CRITICAL_SECTION *v69; // [rsp+D8h] [rbp-70h]
@@ -133,7 +133,7 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
       v15 = v55;
       v16 = (_RTL_CRITICAL_SECTION *)((char *)v55 + 544);
       EnterCriticalSection((LPCRITICAL_SECTION)((char *)v55 + 544));
-      v58 = (CAudioSessionManager *)v16;
+      v58 = (_RTL_RUN_ONCE *)v16;
       if ( (*(unsigned int (__fastcall **)(__int64))(*((_QWORD *)v15 + 1) + 32LL))((__int64)v15 + 8) != 2 )
       {
         v17 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 40LL))(a2);
@@ -269,10 +269,10 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
       v29 = GUID_00000000_0000_0000_0000_000000000000;
       if ( (v23 & 4) == 0 && !(*(unsigned __int8 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 448LL))(a2) )
       {
-        v29 = *(GUID *)(*(__int64 (__fastcall **)(struct IAudioProcess *, _RTL_RUN_ONCE **, char *))(*(_QWORD *)a2 + 464LL))(
+        v29 = *(GUID *)(*(__int64 (__fastcall **)(struct IAudioProcess *, _RTL_RUN_ONCE **, const wchar_t **))(*(_QWORD *)a2 + 464LL))(
                          a2,
                          &v70,
-                         (char *)a3 + 24);
+                         a3 + 3);
       }
       v61 = v29;
       v30 = (*(__int64 (__fastcall **)(CAudioSession *, _RTL_RUN_ONCE *, struct IAudioProcess *, const wchar_t **, int, unsigned int, unsigned int, GUID *))(*(_QWORD *)v55 + 168LL))(
@@ -309,16 +309,16 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
       {
         std::_Hash<std::_Umap_traits<CAudioSessionInstanceId,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>,std::_Uhash_compare<CAudioSessionInstanceId,std::hash<CAudioSessionInstanceId>,std::equal_to<CAudioSessionInstanceId>>,std::allocator<std::pair<CAudioSessionInstanceId const,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>>>,0>>::emplace<CAudioSessionInstanceId &,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy> &>(
           (__int64)&this[6],
-          (__int64)&v61,
+          &v61,
           (const struct CAudioSessionInstanceId *)a3,
           (__int64 *)&v55);
-        v66 = (CAudioSessionManager *)this;
+        v66 = this;
         v67 = &v61;
         v68 = 1;
-        v63 = (CAudioSessionManager *)this;
+        v63 = this;
         v64 = &v55;
         v65 = 1;
-        v58 = (CAudioSessionManager *)this;
+        v58 = this;
         fPending = 0;
         if ( !InitOnceBeginInitialize(this + 37, 0, &fPending, 0LL) )
         {
@@ -481,7 +481,7 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSession(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x181,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
                            v20);
   }
   return result;

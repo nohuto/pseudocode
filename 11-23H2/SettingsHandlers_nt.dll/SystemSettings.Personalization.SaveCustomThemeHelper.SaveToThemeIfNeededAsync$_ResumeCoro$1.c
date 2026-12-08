@@ -23,7 +23,7 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::SaveToTh
         __int64 a1)
 {
   _WORD *v2; // rsi
-  WCHAR *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rcx
   char v5; // al
   __int64 v6; // rdx

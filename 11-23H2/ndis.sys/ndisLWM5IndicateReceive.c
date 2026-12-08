@@ -11,7 +11,7 @@
  */
 
 void __fastcall ndisLWM5IndicateReceive(
-        __int64 a1,
+        struct _X_FILTER *a1,
         __int64 a2,
         void *a3,
         unsigned int a4,
@@ -19,7 +19,7 @@ void __fastcall ndisLWM5IndicateReceive(
         unsigned int a6,
         size_t Size)
 {
-  __int64 v7; // r13
+  _NDIS_MINIPORT_BLOCK *Miniport; // r13
   _NPAGED_LOOKASIDE_LIST *v8; // r14
   size_t v9; // r15
   size_t v10; // r12
@@ -55,12 +55,12 @@ void __fastcall ndisLWM5IndicateReceive(
   LODWORD(v38) = a4;
   Src = a3;
   v36 = a2;
-  v7 = *(_QWORD *)(a1 + 296);
+  Miniport = a1->Miniport;
   v8 = 0LL;
   Status = 0;
   Packet = 0LL;
   v9 = a4;
-  if ( (*(_DWORD *)(v7 + 120) & 0x20000000) == 0 )
+  if ( (Miniport->Flags & 0x20000000) == 0 )
   {
     return;
   }
@@ -174,10 +174,10 @@ LABEL_34:
     *((_QWORD *)&Packet->Private.PhysicalCount + 6 * (v26 / 3 - (unsigned __int64)ndisPacketStackSize) + v26 % 3) = 0LL;
     v25 = Packet;
   }
-  v17 = (*(__int64 (__fastcall **)(PNDIS_PACKET, int *, _QWORD, __int64, _DWORD, _DWORD))(*(_QWORD *)(v7 + 3760) + 216LL))(
+  v17 = ((__int64 (__fastcall *)(PNDIS_PACKET, int *, void *, __int64, _DWORD, _DWORD))Miniport->DriverHandle->MiniportDriverCharacteristics.ResetHandlerEx)(
           v25,
           &v31,
-          *(_QWORD *)(v7 + 24),
+          Miniport->MiniportAdapterContext,
           v36,
           0,
           v10);
@@ -207,12 +207,12 @@ LABEL_32:
   }
 LABEL_27:
   *(unsigned int *)((char *)&Packet->Private.Count + Packet->Private.NdisPacketOobOffset) = 0;
-  if ( !*(_DWORD *)(v7 + 464) )
+  if ( Miniport->MediaType == NdisMedium802_3 )
   {
     *(_DWORD *)((char *)&Packet->Private.Tail + Packet->Private.NdisPacketOobOffset) = 14;
   }
-  (*(void (__fastcall **)(__int64, PNDIS_PACKET *, __int64))(v7 + 432))(v7, &Packet, 1LL);
-  if ( (*(_DWORD *)(v7 + 120) & 0x40000) == 0 )
+  Miniport->PacketIndicateHandler(Miniport, &Packet, 1u);
+  if ( (Miniport->Flags & 0x40000) == 0 )
   {
     v30 = Packet;
     if ( *(unsigned int *)((char *)&Packet->Private.Count + Packet->Private.NdisPacketOobOffset) != 259 )

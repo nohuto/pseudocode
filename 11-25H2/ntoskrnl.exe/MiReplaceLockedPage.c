@@ -23,11 +23,10 @@ __int64 __fastcall MiReplaceLockedPage(ULONG_PTR a1, unsigned __int64 a2, int a3
   char PfnChannel; // di
   char v10; // al
   __int64 Page; // rax
-  unsigned __int64 v12; // rbx
+  __int64 v12; // rbx
   ULONG_PTR v13; // rdi
-  __int64 v14; // rdx
-  int v16; // [rsp+30h] [rbp-38h]
-  unsigned __int8 v17; // [rsp+70h] [rbp+8h] BYREF
+  int v15; // [rsp+30h] [rbp-38h]
+  unsigned __int8 v16; // [rsp+70h] [rbp+8h] BYREF
 
   if ( (*(_QWORD *)(a1 + 24) & 0x3FFFFFFFFFFFFFFFLL) != 1 )
   {
@@ -41,21 +40,21 @@ __int64 __fastcall MiReplaceLockedPage(ULONG_PTR a1, unsigned __int64 a2, int a3
   {
     return 0LL;
   }
-  v17 = 17;
-  v16 = *(_DWORD *)(a1 + 32);
+  v16 = 17;
+  v15 = *(_DWORD *)(a1 + 32);
   v8 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4) % (unsigned int)dword_140E2DE4C;
   PfnChannel = MiGetPfnChannel(a1);
   v10 = MiPageToNode(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4));
   Page = MiGetPage(
            *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL)),
-           (unsigned __int8)v8 | ((PfnChannel & 1 | (2 * ((8 * (BYTE2(v16) & 0xC0 | 0x30)) | v10 & 0x3Fu))) << 8),
+           (unsigned __int8)v8 | ((PfnChannel & 1 | (2 * ((8 * (BYTE2(v15) & 0xC0 | 0x30)) | v10 & 0x3Fu))) << 8),
            a3);
   if ( Page == -1 )
   {
     return 0LL;
   }
   v12 = 48 * Page - 0x220000000000LL;
-  v13 = MiLockProtoPoolPage(*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL, &v17);
+  v13 = MiLockProtoPoolPage(*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL, &v16);
   if ( !v13 )
   {
 LABEL_12:
@@ -64,18 +63,17 @@ LABEL_12:
   }
   if ( (unsigned int)MiGetPfnSlabType(a1) != 9 || !(unsigned int)MiTradeActivePage(a1, v12, a2, a4, 0) )
   {
-    MiUnlockProtoPoolPage(v13, v17);
+    MiUnlockProtoPoolPage(v13, v16);
     goto LABEL_12;
   }
   MiUnlockProtoPoolPage(v13, 0x11u);
   *(_QWORD *)(a1 + 16) = CLFS_LSN_NULL_EXT;
-  MiSetOriginalPtePfnFromFreeList((__int64 *)(a1 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a1 + 16));
   MiReleaseFreshPageAtDpc(a1);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v14) = v17;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
   }
-  __writecr8(v17);
+  __writecr8(v16);
   return 1LL;
 }

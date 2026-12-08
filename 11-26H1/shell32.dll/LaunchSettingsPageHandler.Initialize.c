@@ -17,7 +17,7 @@ __int64 __fastcall LaunchSettingsPageHandler::Initialize(
         const unsigned __int16 *a2,
         struct IPropertyBag *a3)
 {
-  char *v4; // rdi
+  void **v4; // rdi
   HRESULT StrAlloc; // eax
   unsigned int v6; // ebx
   __int64 v7; // rdx
@@ -25,7 +25,7 @@ __int64 __fastcall LaunchSettingsPageHandler::Initialize(
   PWSTR value[3]; // [rsp+20h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
 
-  v4 = (char *)(this + 18);
+  v4 = this + 18;
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(this + 18);
   value[0] = 0LL;
   value[1] = (PWSTR)-1LL;

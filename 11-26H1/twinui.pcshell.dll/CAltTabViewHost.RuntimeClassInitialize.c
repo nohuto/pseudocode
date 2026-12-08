@@ -105,7 +105,7 @@ __int64 __fastcall CAltTabViewHost::RuntimeClassInitialize(
   int v72; // [rsp+98h] [rbp-68h] BYREF
   int v73; // [rsp+9Ch] [rbp-64h] BYREF
   struct IMultitaskingViewManagerInternal *v74; // [rsp+A0h] [rbp-60h] BYREF
-  struct IObservableObjectArray *v75; // [rsp+A8h] [rbp-58h] BYREF
+  struct IMultitaskingViewGestureState *v75; // [rsp+A8h] [rbp-58h] BYREF
   int v76; // [rsp+B0h] [rbp-50h] BYREF
   struct IImmersiveAppCrusher *v77; // [rsp+B8h] [rbp-48h] BYREF
   struct IApplicationViewSwitcher *v78; // [rsp+C0h] [rbp-40h] BYREF
@@ -351,7 +351,7 @@ LABEL_51:
     v41 = 139LL;
     goto LABEL_33;
   }
-  v45 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 24);
+  v45 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 24);
   v74 = *v14;
   v46 = v74;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v74);

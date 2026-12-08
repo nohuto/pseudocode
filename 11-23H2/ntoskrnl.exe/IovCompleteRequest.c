@@ -14,7 +14,7 @@
 
 LONG_PTR __fastcall IovCompleteRequest(IRP *BugCheckParameter1, char a2)
 {
-  ULONG_PTR CancelRoutine; // r8
+  PDRIVER_CANCEL CancelRoutine; // r8
   ULONG_PTR Status; // rax
   bool v6; // sf
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
@@ -38,10 +38,10 @@ LONG_PTR __fastcall IovCompleteRequest(IRP *BugCheckParameter1, char a2)
     {
       VerifierBugCheckIfAppropriate(0x44u, (ULONG_PTR)BugCheckParameter1, 0x48AuLL, 0LL, 0LL);
     }
-    CancelRoutine = (ULONG_PTR)BugCheckParameter1->CancelRoutine;
+    CancelRoutine = BugCheckParameter1->CancelRoutine;
     if ( CancelRoutine )
     {
-      VerifierBugCheckIfAppropriate(0xC9u, 7uLL, CancelRoutine, (ULONG_PTR)BugCheckParameter1, 0LL);
+      VerifierBugCheckIfAppropriate(0xC9u, 7uLL, (ULONG_PTR)CancelRoutine, (ULONG_PTR)BugCheckParameter1, 0LL);
     }
     Status = BugCheckParameter1->IoStatus.Status;
     if ( (_DWORD)Status == 259 || (_DWORD)Status == -1 )
@@ -54,7 +54,7 @@ LONG_PTR __fastcall IovCompleteRequest(IRP *BugCheckParameter1, char a2)
     }
   }
   v13 = retaddr;
-  IovpCompleteRequest1((unsigned __int64)BugCheckParameter1, a2, (__int64)&v10);
+  IovpCompleteRequest1(BugCheckParameter1, a2, (__int64)&v10);
   if ( (!IovpDisabledWithoutReboot || v10) && BugCheckParameter1->CurrentLocation <= BugCheckParameter1->StackCount )
   {
     v6 = BugCheckParameter1->IoStatus.Status < 0;

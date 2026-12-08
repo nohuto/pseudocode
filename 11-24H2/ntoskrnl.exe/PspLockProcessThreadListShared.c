@@ -11,13 +11,13 @@
  *     KeAbPreAcquire
  */
 
-signed __int64 __fastcall PspLockProcessThreadListShared(__int64 a1, __int64 a2)
+signed __int64 __fastcall PspLockProcessThreadListShared(__int64 a1, struct _KTHREAD *a2)
 {
   volatile signed __int64 *v2; // rdi
   __int64 *v3; // rbx
   signed __int64 result; // rax
 
-  --*(_WORD *)(a2 + 484);
+  --a2->KernelApcDisable;
   v2 = (volatile signed __int64 *)(a1 + 1504);
   v3 = KeAbPreAcquire(a1 + 1504, 0LL);
   result = _InterlockedCompareExchange64(v2, 17LL, 0LL);

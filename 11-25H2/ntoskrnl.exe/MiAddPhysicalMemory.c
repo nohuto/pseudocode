@@ -68,10 +68,10 @@ __int64 __fastcall MiAddPhysicalMemory(ULONG *a1, __int64 *a2, _DWORD *a3, unsig
       {
         goto LABEL_7;
       }
-      MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       if ( (unsigned int)MiMemoryRangeAlreadyExists(v21, v22) )
       {
-        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
 LABEL_7:
         v14 = -1073741800;
 LABEL_8:
@@ -82,7 +82,7 @@ LABEL_37:
         return v14;
       }
       byte_140E2D880 = 1;
-      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       v19[0] = MiMapNewPfns((__int64)v20);
       v14 = v19[0];
       if ( v19[0] < 0 )

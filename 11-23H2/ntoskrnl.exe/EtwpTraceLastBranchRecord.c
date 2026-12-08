@@ -30,7 +30,7 @@ char __fastcall EtwpTraceLastBranchRecord(int *a1, _QWORD *a2, struct _KTHREAD *
   __int64 v17; // rdx
   __int64 v18; // rax
   int v19; // ecx
-  int v20; // r8d
+  unsigned int v20; // r8d
   unsigned int v22; // [rsp+28h] [rbp-8h]
   unsigned int v23; // [rsp+30h] [rbp+0h] BYREF
   int v24; // [rsp+34h] [rbp+4h] BYREF
@@ -39,12 +39,10 @@ char __fastcall EtwpTraceLastBranchRecord(int *a1, _QWORD *a2, struct _KTHREAD *
   __int128 v27; // [rsp+48h] [rbp+18h] BYREF
   __int128 v28; // [rsp+58h] [rbp+28h]
   __int128 v29; // [rsp+68h] [rbp+38h]
-  __int128 *v30; // [rsp+78h] [rbp+48h] BYREF
-  int v31; // [rsp+80h] [rbp+50h]
-  int v32; // [rsp+84h] [rbp+54h]
-  unsigned int *v33; // [rsp+88h] [rbp+58h]
-  int v34; // [rsp+90h] [rbp+60h]
-  int v35; // [rsp+94h] [rbp+64h]
+  struct _EVENT_DATA_DESCRIPTOR v30; // [rsp+78h] [rbp+48h] BYREF
+  unsigned int *v31; // [rsp+88h] [rbp+58h]
+  int v32; // [rsp+90h] [rbp+60h]
+  int v33; // [rsp+94h] [rbp+64h]
 
   v24 = 0;
   v27 = 0LL;
@@ -100,15 +98,15 @@ char __fastcall EtwpTraceLastBranchRecord(int *a1, _QWORD *a2, struct _KTHREAD *
           v18 = *((_QWORD *)a1 + 128);
           v22 = a4 & 0xFFFFE600 | 2;
           v19 = *(_DWORD *)(v18 + 4);
-          v32 = 0;
-          v35 = 0;
-          v30 = &v27;
+          v30.Reserved = 0;
+          v33 = 0;
+          v30.Ptr = (ULONGLONG)&v27;
           LODWORD(v28) = v19;
-          v34 = v24;
+          v32 = v24;
           v20 = *a1;
-          v31 = 24;
-          v33 = v14;
-          LOBYTE(CurrentPrcb) = EtwpLogKernelEvent((unsigned int)&v30, v17, v20, 2, 3104, v22);
+          v30.Size = 24;
+          v31 = v14;
+          EtwpLogKernelEvent(&v30, v17, v20, 2u, 3104, v22);
         }
         if ( !v11 )
         {

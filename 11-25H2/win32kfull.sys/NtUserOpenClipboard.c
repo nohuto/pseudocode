@@ -28,55 +28,51 @@ __int64 __fastcall NtUserOpenClipboard(__int64 a1, _DWORD *a2)
   struct tagTHREADINFO *v11; // rbx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v16; // r8
-  __int64 v17; // rax
-  int v18; // edi
-  bool v19; // bl
-  __int64 v20; // rcx
-  __int64 v21; // rax
-  struct tagTHREADINFO *v22; // rbx
-  __int64 v23; // rcx
-  __int64 v24; // r15
-  __int64 v25; // rdx
-  __int64 v26; // rax
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  const char *v29; // rbx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // r9
+  __int64 v15; // r8
+  __int64 v16; // rax
+  int v17; // edi
+  bool v18; // bl
+  __int64 v19; // rax
+  struct tagTHREADINFO *v20; // rbx
+  __int64 v21; // rcx
+  __int64 v22; // r15
+  __int64 v23; // rdx
+  __int64 v24; // rax
+  __int64 v25; // rcx
+  __int64 v26; // r8
+  const char *v27; // rbx
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 v30; // r9
+  __int64 v31; // rax
+  __int64 v32; // r8
   __int64 v33; // rax
-  __int64 v34; // r8
+  __int64 v34; // rax
   __int64 v35; // rcx
-  __int64 v36; // rax
+  __int64 v36; // r8
   __int64 v37; // rcx
-  __int64 v38; // rax
-  __int64 v39; // rcx
-  __int64 v40; // r8
-  __int64 v41; // rcx
+  __int64 v38; // r8
+  __int64 v39; // r9
+  int v40; // ecx
+  __int64 v41; // rdx
   __int64 v42; // r8
-  __int64 v43; // r9
-  int v44; // ecx
-  __int64 v45; // rdx
-  __int64 v46; // r8
   int LastError; // eax
-  int v48; // eax
-  bool v49; // sf
-  int v50; // eax
-  __int64 v51; // rcx
-  __int64 v52; // r8
-  __int64 v53; // r9
-  __int64 v54; // rcx
-  __int64 v55; // r8
-  __int64 v57; // [rsp+40h] [rbp-48h] BYREF
+  int v44; // eax
+  bool v45; // sf
+  int v46; // eax
+  __int64 v47; // rcx
+  __int64 v48; // r8
+  __int64 v49; // r9
+  __int64 v50; // rcx
+  __int64 v51; // r8
+  __int64 v53; // [rsp+40h] [rbp-48h] BYREF
   ULONG_PTR BugCheckParameter3[8]; // [rsp+48h] [rbp-40h] BYREF
-  const wchar_t *v59; // [rsp+90h] [rbp+8h] BYREF
-  const wchar_t *v60; // [rsp+A0h] [rbp+18h] BYREF
-  const wchar_t *v61; // [rsp+A8h] [rbp+20h] BYREF
+  const wchar_t *v55; // [rsp+90h] [rbp+8h] BYREF
+  const wchar_t *v56; // [rsp+A0h] [rbp+18h] BYREF
+  const wchar_t *v57; // [rsp+A8h] [rbp+20h] BYREF
 
-  LODWORD(v59) = 0;
+  LODWORD(v55) = 0;
   EnterCrit(0LL, 0LL);
   if ( a1 )
   {
@@ -92,118 +88,118 @@ __int64 __fastcall NtUserOpenClipboard(__int64 a1, _DWORD *a2)
     v6 = 0LL;
   }
   v8 = (const wchar_t *)(*((_QWORD *)PtiCurrent() + 58) + 984LL);
-  v60 = v8;
+  v56 = v8;
   if ( *(_DWORD *)(W32GetUserSessionState(v10, v9) + 53604)
-    || (v11 = PtiCurrent(), v14 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 50488), *((_QWORD *)v11 + 62) == v14) )
+    || (v11 = PtiCurrent(), *((_QWORD *)v11 + 62) == *(_QWORD *)(W32GetUserSessionState(v13, v12) + 50488)) )
   {
     if ( (unsigned int)dword_1403BFBF0 > 5 && tlgKeywordOn((__int64)&dword_1403BFBF0, 0x400000000000LL) )
     {
-      v60 = v8;
-      LODWORD(v59) = -2147024891;
-      v29 = "OnLockscreen";
-      v61 = (const wchar_t *)"OnLockscreen";
+      v56 = v8;
+      LODWORD(v55) = -2147024891;
+      v27 = "OnLockscreen";
+      v57 = (const wchar_t *)"OnLockscreen";
       BugCheckParameter3[0] = 1LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-        v54,
+        v50,
         byte_14038B138,
-        v55,
+        v51,
         (__int64)BugCheckParameter3,
-        (const size_t **)&v61,
-        (__int64)&v59,
-        &v60);
+        (const size_t **)&v57,
+        (__int64)&v55,
+        &v56);
     }
     else
     {
-      v29 = "OnLockscreen";
+      v27 = "OnLockscreen";
     }
     if ( (unsigned int)dword_1403BFC98 <= 5 || !tlgKeywordOn((__int64)&dword_1403BFC98, 1LL) )
     {
       goto LABEL_72;
     }
 LABEL_71:
-    v60 = v8;
-    LODWORD(v59) = -2147024891;
-    v61 = (const wchar_t *)v29;
+    v56 = v8;
+    LODWORD(v55) = -2147024891;
+    v57 = (const wchar_t *)v27;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-      v30,
+      v28,
       byte_14038B0FB,
-      v31,
-      v32,
-      (const size_t **)&v61,
-      (__int64)&v59,
-      &v60);
+      v29,
+      v30,
+      (const size_t **)&v57,
+      (__int64)&v55,
+      &v56);
 LABEL_72:
-    v44 = 5;
+    v40 = 5;
 LABEL_73:
     v7 = 0;
-    UserSetLastError(v44);
+    UserSetLastError(v40);
     goto LABEL_74;
   }
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v14);
-  v16 = CurrentProcessWin32Process;
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+  v15 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
-    v16 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
+    v15 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
   }
-  v17 = v16 + 300;
-  if ( !v16 )
+  v16 = v15 + 300;
+  if ( !v15 )
   {
-    v17 = 4LL;
+    v16 = 4LL;
   }
-  v18 = *(_DWORD *)v17;
-  v19 = *(_DWORD *)v17 != 0;
+  v17 = *(_DWORD *)v16;
+  v18 = *(_DWORD *)v16 != 0;
   if ( !(unsigned int)Feature_OpenClipboardByAc__private_IsEnabledDeviceUsageNoInline() )
   {
 LABEL_17:
-    if ( !v19 )
+    if ( !v18 )
     {
       goto LABEL_29;
     }
     goto LABEL_18;
   }
-  if ( !v18 )
+  if ( !v17 )
   {
     goto LABEL_16;
   }
-  v21 = PsGetCurrentProcessWin32Process(v20);
-  if ( v21 )
+  v19 = PsGetCurrentProcessWin32Process();
+  if ( v19 )
   {
-    v21 &= -(__int64)(*(_QWORD *)v21 != 0LL);
+    v19 &= -(__int64)(*(_QWORD *)v19 != 0LL);
   }
-  if ( !(unsigned int)IsImmersiveAppRestricted(v21) )
+  if ( !(unsigned int)IsImmersiveAppRestricted(v19) )
   {
 LABEL_16:
-    v19 = 0;
+    v18 = 0;
     goto LABEL_17;
   }
 LABEL_18:
-  v22 = PtiCurrent();
-  v23 = *((_QWORD *)v22 + 62);
-  v24 = *(_QWORD *)(v23 + 40);
-  if ( !*(_QWORD *)(W32GetUserSessionState(v23, v25) + 20064) || !(unsigned int)ForegroundInputOwnerMatch(v22, 1LL) )
+  v20 = PtiCurrent();
+  v21 = *((_QWORD *)v20 + 62);
+  v22 = *(_QWORD *)(v21 + 40);
+  if ( !*(_QWORD *)(W32GetUserSessionState(v21, v23) + 20064) || !(unsigned int)ForegroundInputOwnerMatch(v20, 1LL) )
   {
-    v26 = *(_QWORD *)(v24 + 112);
-    if ( !v26 || *(struct tagTHREADINFO **)(v26 + 16) != v22 )
+    v24 = *(_QWORD *)(v22 + 112);
+    if ( !v24 || *(struct tagTHREADINFO **)(v24 + 16) != v20 )
     {
       if ( (unsigned int)dword_1403BFBF0 > 5 && tlgKeywordOn((__int64)&dword_1403BFBF0, 0x400000000000LL) )
       {
-        v60 = v8;
-        LODWORD(v59) = -2147024891;
-        v29 = "NoForeground";
-        v61 = (const wchar_t *)"NoForeground";
-        v57 = 1LL;
+        v56 = v8;
+        LODWORD(v55) = -2147024891;
+        v27 = "NoForeground";
+        v57 = (const wchar_t *)"NoForeground";
+        v53 = 1LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-          v27,
+          v25,
           byte_14038B138,
-          v28,
-          (__int64)&v57,
-          (const size_t **)&v61,
-          (__int64)&v59,
-          &v60);
+          v26,
+          (__int64)&v53,
+          (const size_t **)&v57,
+          (__int64)&v55,
+          &v56);
       }
       else
       {
-        v29 = "NoForeground";
+        v27 = "NoForeground";
       }
       if ( (unsigned int)dword_1403BFC98 <= 5 || !tlgKeywordOn((__int64)&dword_1403BFC98, 1LL) )
       {
@@ -215,84 +211,82 @@ LABEL_18:
 LABEL_29:
   if ( v6 )
   {
-    v33 = PsGetCurrentProcessWin32Process(v20);
-    v34 = v33;
-    if ( v33 )
+    v31 = PsGetCurrentProcessWin32Process();
+    v32 = v31;
+    if ( v31 )
     {
-      v34 = -(__int64)(*(_QWORD *)v33 != 0LL) & v33;
+      v32 = -(__int64)(*(_QWORD *)v31 != 0LL) & v31;
     }
-    v35 = *(_QWORD *)(*(_QWORD *)(v6 + 16) + 464LL);
-    if ( *(_QWORD *)(v35 + 664) != *(_QWORD *)(v34 + 664) )
+    if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + 16) + 464LL) + 664LL) != *(_QWORD *)(v32 + 664) )
     {
-      v36 = PsGetCurrentProcessWin32Process(v35);
-      if ( v36 )
+      v33 = PsGetCurrentProcessWin32Process();
+      if ( v33 )
       {
-        v36 &= -(__int64)(*(_QWORD *)v36 != 0LL);
+        v33 &= -(__int64)(*(_QWORD *)v33 != 0LL);
       }
-      if ( *(_QWORD *)(v36 + 664) )
+      if ( *(_QWORD *)(v33 + 664) )
       {
-        v37 = *(_QWORD *)(*(_QWORD *)(v6 + 16) + 464LL);
-        if ( *(_QWORD *)(v37 + 664) )
+        if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + 16) + 464LL) + 664LL) )
         {
           goto LABEL_40;
         }
-        v38 = PsGetCurrentProcessWin32Process(v37);
-        if ( v38 )
+        v34 = PsGetCurrentProcessWin32Process();
+        if ( v34 )
         {
-          v38 &= -(__int64)(*(_QWORD *)v38 != 0LL);
+          v34 &= -(__int64)(*(_QWORD *)v34 != 0LL);
         }
-        if ( (*(_DWORD *)(*(_QWORD *)(v38 + 664) + 64LL) & 4) != 0 )
+        if ( (*(_DWORD *)(*(_QWORD *)(v34 + 664) + 64LL) & 4) != 0 )
         {
 LABEL_40:
           UserSetLastError(87);
           if ( (unsigned int)dword_1403BFBF0 > 5 && tlgKeywordOn((__int64)&dword_1403BFBF0, 0x400000000000LL) )
           {
-            v60 = v8;
-            LODWORD(v59) = -2147024809;
-            v61 = (const wchar_t *)"InvalidParameter";
-            v57 = 1LL;
+            v56 = v8;
+            LODWORD(v55) = -2147024809;
+            v57 = (const wchar_t *)"InvalidParameter";
+            v53 = 1LL;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-              v39,
+              v35,
               byte_14038B138,
-              v40,
-              (__int64)&v57,
-              (const size_t **)&v61,
-              (__int64)&v59,
-              &v60);
+              v36,
+              (__int64)&v53,
+              (const size_t **)&v57,
+              (__int64)&v55,
+              &v56);
           }
           if ( (unsigned int)dword_1403BFC98 > 5 && tlgKeywordOn((__int64)&dword_1403BFC98, 1LL) )
           {
-            v60 = v8;
-            LODWORD(v59) = -2147024809;
-            v61 = (const wchar_t *)"InvalidParameter";
+            v56 = v8;
+            LODWORD(v55) = -2147024809;
+            v57 = (const wchar_t *)"InvalidParameter";
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-              v41,
+              v37,
               byte_14038B0FB,
-              v42,
-              v43,
-              (const size_t **)&v61,
-              (__int64)&v59,
-              &v60);
+              v38,
+              v39,
+              (const size_t **)&v57,
+              (__int64)&v55,
+              &v56);
           }
-          v44 = 0;
+          v40 = 0;
           goto LABEL_73;
         }
       }
     }
   }
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, v6);
-  v7 = OpenClipboard(v6, (int *)&v59);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v45);
+  v7 = OpenClipboard(v6, (int *)&v55);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v41);
   v5 = MmUserProbeAddress;
   v4 = MmUserProbeAddress;
   if ( (unsigned __int64)a2 >= MmUserProbeAddress )
   {
     a2 = (_DWORD *)MmUserProbeAddress;
   }
-  *a2 = (_DWORD)v59;
+  *a2 = (_DWORD)v55;
   if ( (unsigned int)dword_1403BFBF0 > 5 && tlgKeywordOn((__int64)&dword_1403BFBF0, 0x400000000000LL) )
   {
-    v61 = v8;
+    v57 = v8;
     if ( v7 )
     {
       LastError = 0;
@@ -305,44 +299,44 @@ LABEL_40:
         LastError = (unsigned __int16)LastError | 0x80070000;
       }
     }
-    LODWORD(v59) = LastError;
-    v57 = (__int64)"FunctionExit";
+    LODWORD(v55) = LastError;
+    v53 = (__int64)"FunctionExit";
     BugCheckParameter3[0] = 1LL;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
       v5,
       byte_14038B138,
-      v46,
+      v42,
       (__int64)BugCheckParameter3,
-      (const size_t **)&v57,
-      (__int64)&v59,
-      &v61);
+      (const size_t **)&v53,
+      (__int64)&v55,
+      &v57);
   }
   if ( !v7 )
   {
-    v48 = UserGetLastError();
-    v49 = v48 < 0;
-    if ( v48 > 0 )
+    v44 = UserGetLastError();
+    v45 = v44 < 0;
+    if ( v44 > 0 )
     {
-      v49 = 1;
+      v45 = 1;
     }
-    if ( v49 && (unsigned int)dword_1403BFC98 > 5 && tlgKeywordOn((__int64)&dword_1403BFC98, 1LL) )
+    if ( v45 && (unsigned int)dword_1403BFC98 > 5 && tlgKeywordOn((__int64)&dword_1403BFC98, 1LL) )
     {
-      v59 = v8;
-      v50 = UserGetLastError();
-      if ( v50 > 0 )
+      v55 = v8;
+      v46 = UserGetLastError();
+      if ( v46 > 0 )
       {
-        v50 = (unsigned __int16)v50 | 0x80070000;
+        v46 = (unsigned __int16)v46 | 0x80070000;
       }
-      LODWORD(v60) = v50;
-      v61 = (const wchar_t *)"FunctionExit";
+      LODWORD(v56) = v46;
+      v57 = (const wchar_t *)"FunctionExit";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-        v51,
+        v47,
         byte_14038B0FB,
-        v52,
-        v53,
-        (const size_t **)&v61,
-        (__int64)&v60,
-        &v59);
+        v48,
+        v49,
+        (const size_t **)&v57,
+        (__int64)&v56,
+        &v55);
     }
   }
 LABEL_74:

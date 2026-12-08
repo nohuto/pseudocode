@@ -36,7 +36,7 @@ void __fastcall CActivationBasedAppAndGlomCollection::RemoveApplication(
   __int64 v16; // r8
   __int64 v17; // rcx
   __int64 v18; // rdi
-  int v19; // eax
+  __int64 v19; // rax
   __int64 v20; // rcx
   __int64 v21; // rcx
   __int64 v22; // rcx

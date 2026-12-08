@@ -13,7 +13,7 @@
 
 __int64 __fastcall StorEtwMiniportLogByteStream(
         __int64 a1,
-        __int64 a2,
+        _MDL *a2,
         int a3,
         int a4,
         __int64 a5,
@@ -101,16 +101,16 @@ __int64 __fastcall StorEtwMiniportLogByteStream(
   v40 = 0LL;
   if ( a2 )
   {
-    if ( *(_WORD *)a2 != 1 )
+    if ( LOWORD(a2->Next) != 1 )
     {
       return (unsigned int)-1056964602;
     }
-    if ( *(_DWORD *)(a2 + 4) < 4u )
+    if ( HIDWORD(a2->Next) < 4 )
     {
       return (unsigned int)-1056964602;
     }
-    LOWORD(v36) = *(_WORD *)(a2 + 8);
-    BYTE2(v36) = *(_BYTE *)(a2 + 10);
+    LOWORD(v36) = a2->Size;
+    BYTE2(v36) = a2->MdlFlags;
     Unit = RaidAdapterFindUnit(a1, v36);
     FirstUnit = (__int64)Unit;
     if ( !Unit )

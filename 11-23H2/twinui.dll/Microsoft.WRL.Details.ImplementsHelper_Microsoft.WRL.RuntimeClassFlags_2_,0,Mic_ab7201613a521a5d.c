@@ -15,9 +15,9 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         void **a3)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   unsigned int CanCastTo; // r8d
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
 
   Microsoft::WRL::ChainInterfaces<IOcclusionBasedApplicationViewPosition,IApplicationViewArrangePosition,IApplicationViewPosition,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::Verify<2>();
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_a2d5db46_2d5e_4f51_b7b2_5c713b7b9aa1);

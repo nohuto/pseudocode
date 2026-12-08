@@ -17,7 +17,7 @@
 
 __int64 __fastcall CmpDereferenceNameControlBlockWithLock(_WORD *a1)
 {
-  char *v1; // r15
+  _WORD *v1; // r15
   __int64 v3; // rdi
   unsigned __int64 *v4; // rsi
   __int64 *v5; // rax
@@ -30,7 +30,7 @@ __int64 __fastcall CmpDereferenceNameControlBlockWithLock(_WORD *a1)
   signed __int64 v12; // rdx
   signed __int64 v13; // rtt
 
-  v1 = (char *)(a1 + 4);
+  v1 = a1 + 4;
   v3 = 16LL
      * (((unsigned __int16)(-30045 * (a1[4] ^ (*((_DWORD *)a1 + 2) >> 9))) ^ (unsigned __int16)((unsigned __int64)(unsigned int)(101027 * (*((_DWORD *)a1 + 2) ^ (*((_DWORD *)a1 + 2) >> 9))) >> 9)) & 0x7FF);
   v4 = (unsigned __int64 *)((char *)CmpNameCacheTable + v3);
@@ -55,7 +55,7 @@ __int64 __fastcall CmpDereferenceNameControlBlockWithLock(_WORD *a1)
       {
         break;
       }
-      if ( (char *)v9 == v1 )
+      if ( (_WORD *)v9 == v1 )
       {
         *i = *(_QWORD *)(v9 + 8);
         break;

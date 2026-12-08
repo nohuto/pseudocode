@@ -15,7 +15,7 @@
 LPVOID __fastcall NewObjData(HANDLE a1, __int64 a2)
 {
   unsigned int v2; // r8d
-  __int64 v3; // rbx
+  void *v3; // rbx
   unsigned int v5; // r8d
   unsigned int v6; // r8d
   SIZE_T v7; // r8
@@ -133,7 +133,7 @@ LABEL_33:
     AcpiDiagTraceAmlError(0LL, -1072431101);
     ObjectTypeName = (const void *)GetObjectTypeName(*(unsigned __int16 *)(a2 + 2));
     PrintDebugMessage(0x70u, ObjectTypeName, 0LL, 0LL, 0LL);
-    return (LPVOID)v3;
+    return v3;
   }
   v7 = *(unsigned int *)(a2 + 24);
   v8 = 1179992648;

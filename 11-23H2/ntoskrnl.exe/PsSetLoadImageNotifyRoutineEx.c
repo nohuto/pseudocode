@@ -31,7 +31,7 @@ NTSTATUS PsSetLoadImageNotifyRoutineEx(PLOAD_IMAGE_NOTIFY_ROUTINE NotifyRoutine,
   if ( v3 )
   {
     v4 = 0LL;
-    while ( !ExCompareExchangeCallBack((signed __int64 *)&PspLoadImageNotifyRoutine.Ptr + v4, v3, 0LL) )
+    while ( !ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspLoadImageNotifyRoutine.Ptr + v4, v3, 0LL) )
     {
       v4 = (unsigned int)(v4 + 1);
       if ( (unsigned int)v4 >= 0x40 )

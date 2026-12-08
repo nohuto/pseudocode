@@ -28,7 +28,7 @@ __int64 __fastcall MiShareValidPage(__int64 a1, __int64 a2, unsigned __int64 a3)
   int v8; // r12d
   __int64 v9; // rcx
   __int64 v10; // rax
-  __int64 v11; // rsi
+  unsigned __int64 v11; // rsi
   __int64 v12; // rcx
   unsigned __int64 v13; // r11
   __int64 v14; // rax
@@ -47,7 +47,7 @@ __int64 __fastcall MiShareValidPage(__int64 a1, __int64 a2, unsigned __int64 a3)
   __int64 CombineDomain; // rax
   __int64 v29; // r8
   __int64 v30; // [rsp+30h] [rbp-58h]
-  unsigned __int64 v31; // [rsp+90h] [rbp+8h] BYREF
+  __int64 v31; // [rsp+90h] [rbp+8h] BYREF
   __int64 v32; // [rsp+98h] [rbp+10h]
   __int64 v33; // [rsp+A0h] [rbp+18h]
   __int64 v34; // [rsp+A8h] [rbp+20h]
@@ -120,7 +120,7 @@ LABEL_9:
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v31);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v31);
       }
       while ( *(__int64 *)(v11 + 24) < 0 );
     }

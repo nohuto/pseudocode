@@ -8,46 +8,46 @@
  *     RtlAcquireReadLockAtDpcLevel
  */
 
-__int64 __fastcall IpNlpFilterIndicationBySessionInformation(__int64 *a1)
+__int64 __fastcall IpNlpFilterIndicationBySessionInformation(_KLOCK_QUEUE_HANDLE *a1)
 {
   __int64 v1; // rdi
-  __int64 v2; // rbx
-  __int64 v4; // rdx
+  _KSPIN_LOCK_QUEUE *Next; // rbx
+  PKSPIN_LOCK Lock; // rdx
   BOOLEAN v5; // al
   unsigned int v6; // edx
   int v7; // esi
   __int64 i; // rcx
 
-  v1 = a1[2];
+  v1 = *(_QWORD *)&a1->OldIrql;
   if ( (unsigned int)(*(_DWORD *)(v1 + 24) - 3) <= 1 )
   {
-    v4 = a1[1];
-    if ( v4 )
+    Lock = a1->LockQueue.Lock;
+    if ( Lock )
     {
-      if ( *(_QWORD *)(v4 + 8) != *(_QWORD *)(v1 + 8) )
+      if ( Lock[1] != *(_QWORD *)(v1 + 8) )
       {
         return 0LL;
       }
     }
   }
-  v2 = *a1;
-  if ( !*a1 )
+  Next = a1->LockQueue.Next;
+  if ( !a1->LockQueue.Next )
   {
     return 2LL;
   }
-  if ( !a1[1] && *(_QWORD *)v2 )
+  if ( !a1->LockQueue.Lock && Next->Next )
   {
     v7 = *(_DWORD *)(*(_QWORD *)(v1 + 8) + 8LL);
-    RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(v2 + 112));
-    for ( i = 0LL; (_DWORD)i != **(_DWORD **)v2; i = (unsigned int)(i + 1) )
+    RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)&Next[7]);
+    for ( i = 0LL; (_DWORD)i != LODWORD(Next->Next->Next); i = (unsigned int)(i + 1) )
     {
-      if ( *(_DWORD *)(*(_QWORD *)v2 + 4 * i + 4) == v7 )
+      if ( *((_DWORD *)&Next->Next->Next + i + 1) == v7 )
       {
-        _InterlockedDecrement((volatile signed __int32 *)(v2 + 120));
+        _InterlockedDecrement((volatile signed __int32 *)&Next[7].Lock);
         goto LABEL_5;
       }
     }
-    _InterlockedDecrement((volatile signed __int32 *)(v2 + 120));
+    _InterlockedDecrement((volatile signed __int32 *)&Next[7].Lock);
     if ( (unk_14023682F & 0x20) != 0 )
     {
       McTemplateK0d_EtwWriteTransfer(
@@ -59,7 +59,7 @@ __int64 __fastcall IpNlpFilterIndicationBySessionInformation(__int64 *a1)
     return 0LL;
   }
 LABEL_5:
-  if ( *(_BYTE *)(v2 + 48) == 10 )
+  if ( LOBYTE(Next[3].Next) == 10 )
   {
     return 2LL;
   }

@@ -176,7 +176,7 @@ LABEL_5:
              0,
              0LL,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (LPVOID)a1);
   v28 = Window;
   v41[3] = Window;

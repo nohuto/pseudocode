@@ -36,11 +36,11 @@ __int64 __fastcall CPrivacyUIController::_GetAppIdAndVisibility(
   AppIdFromProcessId = CallerIdentity::GetAppIdFromProcessId(ProcessId, &v12, v7);
   if ( AppIdFromProcessId < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_L(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x29u, v9, a1->ProcessId);
+      WPP_SF_L(WPP_GLOBAL_Control->Logger, 0x29u, v9, a1->ProcessId);
     }
     AppIdFromProcessId = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
                            (__int64)&v12,

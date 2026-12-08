@@ -9,34 +9,34 @@
  *     ?KiUpdateCpuTargetByWeight@@YAXPEAU_KSCHEDULING_GROUP@@E@Z
  */
 
-void __fastcall KiAssignSchedulingGroupWeights(int a1, unsigned __int8 a2, __int64 a3)
+void __fastcall KiAssignSchedulingGroupWeights(int a1, unsigned __int8 a2, struct _KSCHEDULING_GROUP *a3)
 {
-  struct _LIST_ENTRY *v5; // rsi
+  _LIST_ENTRY *p_ChildList; // rsi
   struct _LIST_ENTRY *Flink; // rbx
   struct _KSCHEDULING_GROUP *p_Blink; // rcx
-  unsigned int v8; // edi
+  unsigned int ChildMinRate; // edi
 
   if ( a1 )
   {
     if ( a3 )
     {
-      v8 = *(_DWORD *)(a3 + 12);
+      ChildMinRate = a3->ChildMinRate;
 LABEL_5:
-      v5 = (struct _LIST_ENTRY *)(a3 + 80);
-      Flink = *(struct _LIST_ENTRY **)(a3 + 80);
+      p_ChildList = &a3->ChildList;
+      Flink = a3->ChildList.Flink;
       goto LABEL_6;
     }
-    v8 = KiGroupSchedulingMinimumRate;
+    ChildMinRate = KiGroupSchedulingMinimumRate;
   }
   else
   {
     if ( a3 )
     {
-      if ( !*(_DWORD *)(a3 + 20) )
+      if ( !a3->ChildTotalWeight )
       {
         return;
       }
-      v8 = *(_DWORD *)(a3 + 16);
+      ChildMinRate = a3->ChildMinWeight;
     }
     else
     {
@@ -44,7 +44,7 @@ LABEL_5:
       {
         return;
       }
-      v8 = KiGroupSchedulingMinimumWeight;
+      ChildMinRate = KiGroupSchedulingMinimumWeight;
     }
     if ( a3 )
     {
@@ -52,14 +52,14 @@ LABEL_5:
     }
   }
   Flink = KiSchedulingGroupList.Flink;
-  v5 = &KiSchedulingGroupList;
+  p_ChildList = &KiSchedulingGroupList;
   do
   {
 LABEL_6:
     p_Blink = (struct _KSCHEDULING_GROUP *)&Flink[-4].Blink;
     if ( (HIDWORD(Flink[-4].Blink) & 1) == a1 )
     {
-      p_Blink->RelativeWeight = (p_Blink->Policy.Weight << 7) / v8;
+      p_Blink->RelativeWeight = (p_Blink->Policy.Weight << 7) / ChildMinRate;
       if ( !a1 )
       {
         KiUpdateCpuTargetByWeight(p_Blink, a2);
@@ -67,5 +67,5 @@ LABEL_6:
     }
     Flink = Flink->Flink;
   }
-  while ( Flink != v5 );
+  while ( Flink != p_ChildList );
 }

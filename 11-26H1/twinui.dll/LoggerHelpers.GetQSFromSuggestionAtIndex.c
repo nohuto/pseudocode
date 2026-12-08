@@ -118,7 +118,7 @@ LABEL_21:
       TypeFromSuggestionItem = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                  v15,
                                  (__int64)v13,
-                                 0xFFFFFFFFFFFFFFFFuLL);
+                                 (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( TypeFromSuggestionItem >= 0 )
       {
         goto LABEL_27;

@@ -32,7 +32,7 @@ void __fastcall NvmeCompletionDpcRoutine(
         volatile signed __int32 *SystemArgument1,
         _QWORD **SystemArgument2)
 {
-  _DWORD *v4; // r13
+  volatile signed __int32 *v4; // r13
   char v6; // di
   char v7; // al
   _OWORD *v8; // r14
@@ -48,10 +48,10 @@ void __fastcall NvmeCompletionDpcRoutine(
   __int64 v18; // r8
   int v19; // r14d
   __int64 v20; // rax
-  __int64 v21; // r8
+  _QWORD *v21; // r8
   __int64 v22; // rax
   __int64 v23; // rax
-  void (__fastcall *v24)(_DWORD *, _QWORD, _OWORD *); // r9
+  void (__fastcall *v24)(volatile signed __int32 *, _QWORD, _OWORD *); // r9
   _IRP *v25; // r9
   PIRP v26; // rsi
   __int64 v27; // rdx
@@ -74,10 +74,10 @@ void __fastcall NvmeCompletionDpcRoutine(
   __int64 v44; // rax
   __int64 QuadPart; // r13
   char v46; // r14
-  __int64 v47; // rbx
+  _QWORD *v47; // rbx
   __int64 v48; // rsi
   KIRQL v49; // r12
-  _QWORD *v50; // rbx
+  _QWORD **v50; // rbx
   __int64 v51; // rax
   unsigned __int64 v52; // r8
   PVOID v53; // rbx
@@ -119,8 +119,8 @@ void __fastcall NvmeCompletionDpcRoutine(
   __int64 v89; // rbx
   int v90; // ecx
   unsigned int v91; // eax
-  __int64 v92; // rax
-  __int64 v93; // rcx
+  _QWORD *v92; // rax
+  _QWORD *v93; // rcx
   signed __int32 v94; // esi
   __int64 v95; // rcx
   unsigned __int16 *v96; // r8
@@ -150,8 +150,8 @@ void __fastcall NvmeCompletionDpcRoutine(
   bool v120; // al
   __int16 v121; // si
   unsigned int v122; // eax
-  __int64 v123; // rax
-  __int64 v124; // rcx
+  _QWORD *v123; // rax
+  _QWORD *v124; // rcx
   signed __int32 v125[8]; // [rsp+0h] [rbp-120h] BYREF
   unsigned int *v126; // [rsp+20h] [rbp-100h]
   __int64 v127; // [rsp+28h] [rbp-F8h]
@@ -168,7 +168,7 @@ void __fastcall NvmeCompletionDpcRoutine(
   char v138; // [rsp+B8h] [rbp-68h]
   __int16 v139; // [rsp+BAh] [rbp-66h]
   unsigned int v140; // [rsp+BCh] [rbp-64h]
-  _QWORD *v141; // [rsp+C0h] [rbp-60h]
+  _QWORD **v141; // [rsp+C0h] [rbp-60h]
   ULONG CurrentProcessorNumber; // [rsp+CCh] [rbp-54h]
   unsigned int v143; // [rsp+D0h] [rbp-50h] BYREF
   signed __int32 v144; // [rsp+D4h] [rbp-4Ch]
@@ -187,7 +187,7 @@ void __fastcall NvmeCompletionDpcRoutine(
 
   v141 = SystemArgument2;
   v143 = 0;
-  v4 = SystemArgument2;
+  v4 = (volatile signed __int32 *)SystemArgument2;
   v139 = 0;
   v144 = 0;
   v6 = 0;
@@ -404,8 +404,8 @@ LABEL_27:
             1,
             0) )
     {
-      v21 = *((_QWORD *)v4 + 16);
-      v22 = *(_QWORD *)(v21 + 160);
+      v21 = (_QWORD *)*((_QWORD *)v4 + 16);
+      v22 = v21[20];
       if ( *(_BYTE *)v22 == 1
         && _InterlockedExchangeAdd(
              *(volatile signed __int32 **)(*(_QWORD *)(v22 + 16)
@@ -415,14 +415,14 @@ LABEL_27:
                                                                + 4)),
              0xFFFFFFFF) == 1 )
       {
-        PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v21 + 160) + 8LL), 0, 2u);
+        PoFxIdleComponent(**(POHANDLE **)(v21[20] + 8LL), 0, 2u);
         LOWORD(v9) = v135;
         v13 = v136;
         v16 = v137;
       }
     }
     v23 = *(_QWORD *)(v13 + 32);
-    v24 = *(void (__fastcall **)(_DWORD *, _QWORD, _OWORD *))((char *)&v16->ThreadListEntry.Flink + v23);
+    v24 = *(void (__fastcall **)(volatile signed __int32 *, _QWORD, _OWORD *))((char *)&v16->ThreadListEntry.Flink + v23);
     if ( v24 )
     {
       v24(v4, *(_LIST_ENTRY **)((char *)&v137->ThreadListEntry.Blink + v23), v148);
@@ -433,7 +433,11 @@ LABEL_27:
     if ( (*((_BYTE *)&v137->IoStatus.Information + *(_QWORD *)(v13 + 32) + 4) & 0x20) != 0
       && !_interlockedbittestandset(v4 + 268, 6u) )
     {
-      IoQueueWorkItem(*((PIO_WORKITEM *)v4 + 130), NvmeControllerRestartRoutine, DelayedWorkQueue, v4);
+      IoQueueWorkItem(
+        *((PIO_WORKITEM *)v4 + 130),
+        (PIO_WORKITEM_ROUTINE)NvmeControllerRestartRoutine,
+        DelayedWorkQueue,
+        (PVOID)v4);
       LOWORD(v9) = v135;
       v13 = v136;
       v25 = v137;
@@ -620,8 +624,8 @@ LABEL_89:
       v47 = v141[16];
       v48 = *(_QWORD *)(QuadPart + 24);
       v49 = KfRaiseIrql(2u);
-      (*(void (__fastcall **)(_QWORD, __int64, bool))(*(_QWORD *)(*(_QWORD *)(v47 + 1144) + 8LL) + 96LL))(
-        *(_QWORD *)(v47 + 1144),
+      (*(void (__fastcall **)(_QWORD, __int64, bool))(*(_QWORD *)(v47[143] + 8LL) + 96LL))(
+        v47[143],
         v48,
         (v46 & 1) == 0);
       if ( v49 < 2u )
@@ -917,7 +921,7 @@ LABEL_170:
     }
     else
     {
-      v89 = *(_QWORD *)(v50[138] + 8 * v57);
+      v89 = v50[138][v57];
       v26->IoStatus.Status = v19;
       if ( v41 )
       {
@@ -931,7 +935,7 @@ LABEL_170:
         KeInsertQueueDpc(*(PRKDPC *)(v89 + 24), (PVOID)v89, 0LL);
       }
     }
-    v4 = v141;
+    v4 = (volatile signed __int32 *)v141;
     v13 = v136;
     v25 = v137;
 LABEL_176:
@@ -957,13 +961,10 @@ LABEL_176:
       v143 = v91;
       if ( v138 == 1 )
       {
-        v92 = *((_QWORD *)v4 + 16);
-        v93 = *((_QWORD *)v4 + 206);
+        v92 = (_QWORD *)*((_QWORD *)v4 + 16);
+        v93 = (_QWORD *)*((_QWORD *)v4 + 206);
         v126 = &v143;
-        (*(void (__fastcall **)(__int64, _QWORD, __int64))(v92 + 528))(
-          v93 + 64,
-          *((unsigned int *)SystemArgument1 + 4),
-          4LL);
+        ((void (__fastcall *)(_QWORD *, _QWORD, __int64))v92[66])(v93 + 8, *((unsigned int *)SystemArgument1 + 4), 4LL);
         v13 = v136;
         v25 = v137;
       }
@@ -984,7 +985,7 @@ LABEL_176:
     v95 = *(_QWORD *)(v13 + 32);
     ++v139;
     v96 = (unsigned __int16 *)((char *)&v25->IoStatus.Pointer + v95 + 6);
-    v31 = v4[237] == 0;
+    v31 = *((_DWORD *)v4 + 237) == 0;
     v149 = v96;
     if ( v31 )
     {
@@ -1049,7 +1050,7 @@ LABEL_176:
           v113 = _InterlockedIncrement((volatile signed __int32 *)&v105->UserBuffer + 1);
           if ( v113 < (unsigned __int16)v133 )
           {
-            v4 = v141;
+            v4 = (volatile signed __int32 *)v141;
             v94 = v144;
           }
           else
@@ -1064,7 +1065,7 @@ LABEL_176:
               v115 = (unsigned int)v105->IoStatus.Status;
             }
             v103->IoStatus.Information = v115;
-            FreeNVMeChainedIoSplitContext(v104[2], v102, (__int64)v105, (__int64)v103);
+            FreeNVMeChainedIoSplitContext(v104[2], v102, (__int64)v105, v103);
             if ( FeatureFixFUAForReadIoPerf && IoGetIoPriorityHint(v103) > IoPriorityLow )
             {
               v116 = v140;
@@ -1092,7 +1093,7 @@ LABEL_176:
                 PoFxIdleComponent(**(POHANDLE **)(v119 + 8), 0, 2u);
               }
             }
-            v4 = v141;
+            v4 = (volatile signed __int32 *)v141;
             v13 = v136;
             v94 = v144;
             if ( v114 == 259 )
@@ -1113,7 +1114,7 @@ LABEL_229:
           }
           v97 = v134;
         }
-        if ( v4[238] )
+        if ( *((_DWORD *)v4 + 238) )
         {
           v120 = NvmeProcessPendingIoInCompletionDpc((__int64)v4, (_SLIST_HEADER *)v13, (__int64)v96, v96);
 LABEL_227:
@@ -1121,7 +1122,7 @@ LABEL_227:
           v97 = v120;
           goto LABEL_228;
         }
-        if ( !v4[240] )
+        if ( !*((_DWORD *)v4 + 240) )
         {
           goto LABEL_228;
         }
@@ -1129,7 +1130,7 @@ LABEL_227:
       }
       else
       {
-        if ( !v4[239] )
+        if ( !*((_DWORD *)v4 + 239) )
         {
           goto LABEL_229;
         }
@@ -1186,13 +1187,10 @@ LABEL_230:
     v143 = v122;
     if ( v138 == 1 )
     {
-      v123 = *((_QWORD *)v4 + 16);
-      v124 = *((_QWORD *)v4 + 206);
+      v123 = (_QWORD *)*((_QWORD *)v4 + 16);
+      v124 = (_QWORD *)*((_QWORD *)v4 + 206);
       v126 = &v143;
-      (*(void (__fastcall **)(__int64, _QWORD, __int64))(v123 + 528))(
-        v124 + 64,
-        *((unsigned int *)SystemArgument1 + 4),
-        4LL);
+      ((void (__fastcall *)(_QWORD *, _QWORD, __int64))v123[66])(v124 + 8, *((unsigned int *)SystemArgument1 + 4), 4LL);
     }
     else
     {
@@ -1211,7 +1209,7 @@ LABEL_241:
   if ( (v6 & 1) == 0 )
   {
 LABEL_243:
-    if ( v4[226] != 3 )
+    if ( *((_DWORD *)v4 + 226) != 3 )
     {
       *(_DWORD *)(*((_QWORD *)v4 + 115) + 16LL) = 1 << *((_BYTE *)SystemArgument1 + 24);
       _InterlockedOr(v125, 0);

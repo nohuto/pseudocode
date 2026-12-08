@@ -21,8 +21,8 @@ __int64 __fastcall FacadeWindow_CreateInstance(
   int CanCastTo; // ebx
   unsigned __int64 v7; // r9
   __int64 v8; // rdx
-  _DWORD *v9; // rcx
-  _DWORD *v10; // r9
+  struct _GUID *v9; // rcx
+  GUID *v10; // r9
   _DWORD *v11; // rdx
   struct IFacadeWindow *v12; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
@@ -80,7 +80,7 @@ LABEL_10:
       goto LABEL_8;
     }
   }
-  (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+  (*(void (__fastcall **)(struct IFacadeWindow *))(*(_QWORD *)*a4 + 8LL))(*a4);
 LABEL_8:
   if ( CanCastTo < 0 )
   {

@@ -80,13 +80,13 @@ void __fastcall CApplicationManager::OnApplicationInteractivityChanged(
   const wchar_t *v33; // r11
   const wchar_t *v34; // rdx
   unsigned int v35; // ebp
-  int v36; // edi
+  BOOL v36; // edi
   int v37; // eax
   int v38; // eax
   int v39; // eax
   int v40; // eax
   int v41; // eax
-  int v42; // ebx
+  _BOOL8 v42; // rbx
   const wchar_t *v43; // rax
   __int64 v44; // r10
   _QWORD *v45; // rsi
@@ -104,7 +104,7 @@ void __fastcall CApplicationManager::OnApplicationInteractivityChanged(
   int v57; // ebx
   _QWORD *v58; // rdx
   __int64 v59; // r8
-  BOOL v60; // edx
+  _BOOL8 v60; // rdx
   _RTL_CRITICAL_SECTION *v61; // rbx
   _QWORD *v62; // rdx
   __int64 v63; // rax
@@ -132,9 +132,9 @@ void __fastcall CApplicationManager::OnApplicationInteractivityChanged(
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)this + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 32));
   v74 = v4;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v5 = L"INTERACTIVE";
     if ( !*((_DWORD *)a2 + 52) )
@@ -142,7 +142,7 @@ void __fastcall CApplicationManager::OnApplicationInteractivityChanged(
       v5 = L"NOT_INTERACTIVE";
     }
     WPP_SF_SS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x2Du,
       &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids,
       *((const wchar_t **)a2 + 3),
@@ -386,9 +386,9 @@ LABEL_92:
     LODWORD(v80) = v26;
     PLMExemptionStatus = CApplicationManager::GetPLMExemptionStatus((__int64)this, (__int64)a2, v24);
     v82 = PLMExemptionStatus;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       v28 = L"(override)";
       if ( !*((_DWORD *)a2 + 160) )
@@ -517,9 +517,9 @@ LABEL_162:
         goto LABEL_172;
       }
     }
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v43 = SoundLevelToString(v26);
       WPP_SF_SS(
@@ -548,11 +548,11 @@ LABEL_153:
       EnterCriticalSection((LPCRITICAL_SECTION)((char *)a2 + 224));
       v81 = (_RTL_CRITICAL_SECTION *)((char *)a2 + 224);
       *((_DWORD *)a2 + 68) = 1;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x14u, &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids);
       }
       v72 = -4400000LL;
       (*(void (__fastcall **)(struct CAudioThreadPool *, _QWORD, __int64 *, _QWORD, _DWORD))(*(_QWORD *)ThreadPool + 24LL))(
@@ -698,7 +698,7 @@ LABEL_178:
       v56 = 0;
     }
   }
-  v60 = CApplication::HasPlayToStreams(a2) != 0;
+  v60 = (unsigned int)CApplication::HasPlayToStreams(a2) != 0;
   if ( v56 && !v60 )
   {
     TsSessionIdAddActiveMediaApp(v52, a2);

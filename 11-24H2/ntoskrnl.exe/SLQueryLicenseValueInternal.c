@@ -81,7 +81,7 @@ __int64 __fastcall SLQueryLicenseValueInternal(
   __int64 v54; // [rsp+E8h] [rbp-120h]
   const UNICODE_STRING *v55; // [rsp+F0h] [rbp-118h]
   _DWORD *v56; // [rsp+F8h] [rbp-110h]
-  const void **p_Buffer; // [rsp+108h] [rbp-100h]
+  wchar_t **p_Buffer; // [rsp+108h] [rbp-100h]
   wchar_t *Str2[8]; // [rsp+110h] [rbp-F8h]
   _BYTE Buf1[112]; // [rsp+150h] [rbp-B8h] BYREF
 
@@ -103,7 +103,7 @@ __int64 __fastcall SLQueryLicenseValueInternal(
   {
     if ( a6 )
     {
-      p_Buffer = (const void **)&a2->Buffer;
+      p_Buffer = &a2->Buffer;
       if ( a2->Buffer )
       {
         if ( a2->Length >= 2u )

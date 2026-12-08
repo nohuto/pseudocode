@@ -31,7 +31,7 @@ void __fastcall IppUpdatePathNotification(__int64 a1, _QWORD *a2)
         *Pool2 = WorkItem;
         IppReferencePath((__int64)a2);
         Pool2[1] = a2;
-        IoQueueWorkItem(v8, IppUpdatePathNotificationWorker, DelayedWorkQueue, Pool2);
+        IoQueueWorkItem(v8, (PIO_WORKITEM_ROUTINE)IppUpdatePathNotificationWorker, DelayedWorkQueue, Pool2);
       }
       else
       {

@@ -24,25 +24,21 @@ void __fastcall CSession::AsyncTurnOffMonitor(PTP_WORK *Context)
     v4 = TpAllocWork(v1, MonitorOffWorkerCallback, Context, 0LL);
     if ( v4 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x32u,
-          (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids,
-          v4);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x32u, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids, v4);
       }
       NtPowerInformation(SystemMonitorHiberBootPowerOff, 0LL, 0, 0LL, 0);
       return;
     }
   }
   TpPostWork(*v1);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x33u, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x33u, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
   }
 }

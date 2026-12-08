@@ -120,7 +120,7 @@ __int64 __fastcall NtfsRearrangeFile(__int64 a1, PIRP Irp)
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   v76 = CurrentStackLocation;
   v6 = 2LL;
-  if ( (unsigned int)NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v62, &v63, &v61, &v75, 1) != 2 )
+  if ( (unsigned int)NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v62, &v63, &v61, &v75, 1) != 2 )
   {
     if ( NtfsStatusDebugFlags )
     {

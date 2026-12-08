@@ -71,7 +71,7 @@ void __fastcall CHolographicClient::ProcessMessage(
   __int64 *v42; // rdx
   __int64 v43; // rax
   __int64 v44; // [rsp+30h] [rbp-10h] BYREF
-  void (__fastcall ***v45)(_QWORD, GUID *, _QWORD *); // [rsp+38h] [rbp-8h] BYREF
+  struct IUnknown *v45; // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
 
   if ( a2 > 0xF )
@@ -182,8 +182,10 @@ void __fastcall CHolographicClient::ProcessMessage(
     v35 = v34 - 2;
     if ( !v35 )
     {
-      v45 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a3;
-      wil::try_com_query_nothrow<IHolographicExclusiveModeManagerProxy,IUnknown * &>(&v44, &v45);
+      v45 = a3;
+      wil::try_com_query_nothrow<IHolographicExclusiveModeManagerProxy,IUnknown * &>(
+        &v44,
+        (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v45);
       if ( v44 )
       {
         (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 152LL))(*((_QWORD *)this + 3));

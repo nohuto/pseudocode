@@ -12,5 +12,5 @@ void __fastcall KiSlistRollbackDpc(
         PVOID SystemArgument1,
         PVOID SystemArgument2)
 {
-  KiRequestSchedulerApcThread((__int64)KeGetCurrentThread());
+  KiRequestSchedulerApcThread(KeGetCurrentThread());
 }

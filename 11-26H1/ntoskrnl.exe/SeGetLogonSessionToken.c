@@ -13,7 +13,7 @@ NTSTATUS __fastcall SeGetLogonSessionToken(void *a1, KPROCESSOR_MODE a2, __int64
 {
   NTSTATUS result; // eax
   PVOID v6; // rdi
-  int inserted; // ebx
+  NTSTATUS inserted; // ebx
   PVOID v8; // [rsp+40h] [rbp-40h] BYREF
   __int64 v9; // [rsp+48h] [rbp-38h] BYREF
   _BYTE v10[48]; // [rsp+50h] [rbp-30h] BYREF
@@ -46,7 +46,7 @@ NTSTATUS __fastcall SeGetLogonSessionToken(void *a1, KPROCESSOR_MODE a2, __int64
     }
     else
     {
-      inserted = -1073741700;
+      inserted = STATUS_NO_TOKEN;
     }
     ObfDereferenceObject(v6);
     return inserted;

@@ -262,12 +262,12 @@ LABEL_72:
           if ( (*(_DWORD *)(v95[0] + 36) & 0x4000) != 0 )
           {
             v75 = 0LL;
-            if ( (unsigned int)UserGetRedirectedWindowOrigin(a2, (__int64)&v75) )
+            if ( (unsigned int)UserGetRedirectedWindowOrigin(a2, &v75) )
             {
               ERECTL::bOffsetAdd((ERECTL *)&rcSrc1, &v75, 0);
             }
           }
-          if ( v31 && (unsigned int)UserGetRedirectedWindowOrigin(a2, (__int64)&v74) )
+          if ( v31 && (unsigned int)UserGetRedirectedWindowOrigin(a2, &v74) )
           {
             ERECTL::bOffsetAdd((ERECTL *)&rcSrc1, &v74, 0);
           }

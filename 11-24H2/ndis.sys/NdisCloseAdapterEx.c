@@ -26,7 +26,7 @@ NDIS_STATUS __stdcall NdisCloseAdapterEx(NDIS_HANDLE NdisBindingHandle)
       NdisBindingHandle);
   }
   *((_BYTE *)NdisBindingHandle + 65) = 1;
-  NdisCloseAdapter(&v5, (__int64)NdisBindingHandle);
+  NdisCloseAdapter(&v5, (struct _NDIS_OPEN_BLOCK *)NdisBindingHandle);
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     return v5;

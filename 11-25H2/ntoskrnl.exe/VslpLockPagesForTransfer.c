@@ -53,7 +53,7 @@
 __int64 __fastcall VslpLockPagesForTransfer(__int64 a1, struct _MDL *a2, unsigned int a3, LOCK_OPERATION a4, char a5)
 {
   LOCK_OPERATION v5; // r11d
-  ULONG v6; // r9d
+  unsigned int v6; // r9d
   struct _MDL *v7; // r10
   struct _MDL *Pool2; // rdi
   char v9; // r14
@@ -152,7 +152,7 @@ LABEL_24:
       if ( (v9 & 0x10) != 0
         || (Pool2->Next = v10, v10 = Pool2, v19 = Pool2, v7 = Pool2, v21 = Pool2, v6 = v11, v22 = v11, v11 <= 0x1000) )
       {
-        v12 = VslpLockMdlForTransfer(a1, (__int64)Pool2, v9);
+        v12 = VslpLockMdlForTransfer(a1, Pool2, v9);
         if ( v12 >= 0 )
         {
           *(_DWORD *)(a1 + 64) |= 8u;

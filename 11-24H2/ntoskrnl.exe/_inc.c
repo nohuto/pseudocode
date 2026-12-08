@@ -7,14 +7,14 @@
  *     xHalTimerQueryRtcErrors
  */
 
-__int64 __fastcall inc(__int64 a1)
+__int64 __fastcall inc(FILE *a1)
 {
-  if ( --*(_DWORD *)(a1 + 8) < 0 )
+  if ( --a1->_cnt < 0 )
   {
     return (unsigned int)xHalTimerQueryRtcErrors();
   }
   else
   {
-    return *(unsigned __int8 *)(*(_QWORD *)a1)++;
+    return *(unsigned __int8 *)a1->_ptr++;
   }
 }

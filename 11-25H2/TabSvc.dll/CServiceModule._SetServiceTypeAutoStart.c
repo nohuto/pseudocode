@@ -20,14 +20,15 @@ __int64 __fastcall CServiceModule::_SetServiceTypeAutoStart(CServiceModule *this
   __int64 v8; // rbp
   SC_HANDLE v9; // rax
   SC_HANDLE v10; // rdi
-  struct _GUID *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   __int64 v13; // [rsp+20h] [rbp-58h]
   DWORD pcbBytesNeeded; // [rsp+88h] [rbp+10h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x3Au,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::_SetServiceTypeAutoStart");
@@ -58,11 +59,11 @@ __int64 __fastcall CServiceModule::_SetServiceTypeAutoStart(CServiceModule *this
           if ( *(_DWORD *)(v8 + 4) == 2 )
           {
             v4 = 1;
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x3Bu,
                 (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
                 "PENSERVICE_CServiceModule::_SetServiceTypeAutoStart");
@@ -76,10 +77,11 @@ __int64 __fastcall CServiceModule::_SetServiceTypeAutoStart(CServiceModule *this
     if ( !v4 )
     {
 LABEL_17:
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x3Cu,
           (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
           "PENSERVICE_CServiceModule::_SetServiceTypeAutoStart");
@@ -98,15 +100,15 @@ LABEL_17:
     }
   }
   v11 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     goto LABEL_29;
   }
-  if ( (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     LODWORD(v13) = GetLastError();
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x3Du,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::_SetServiceTypeAutoStart",
@@ -114,10 +116,10 @@ LABEL_17:
 LABEL_25:
     v11 = WPP_GLOBAL_Control;
   }
-  if ( v11 != (struct _GUID *)&WPP_GLOBAL_Control && (v11[1].Data4[4] & 0x10) != 0 )
+  if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v11[1].Data1,
+      v11->Logger,
       0x3Eu,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::_SetServiceTypeAutoStart");

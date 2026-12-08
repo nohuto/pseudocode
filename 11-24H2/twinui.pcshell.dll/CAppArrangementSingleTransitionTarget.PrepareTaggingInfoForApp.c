@@ -44,7 +44,7 @@ __int64 __fastcall CAppArrangementSingleTransitionTarget::PrepareTaggingInfoForA
   v25 = 0LL;
   *((_DWORD *)this + 10) = 4095;
   v8 = *(__int64 (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v25);
+  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v25);
   v10 = v8(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v9);
   v12 = v10;
   if ( v10 >= 0 )

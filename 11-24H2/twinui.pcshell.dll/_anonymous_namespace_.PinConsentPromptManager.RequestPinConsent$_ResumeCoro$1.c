@@ -43,7 +43,7 @@ void __fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinConsent
   __int64 v5; // r15
   _QWORD *v6; // rax
   __int64 v7; // rdx
-  __int64 *v8; // rax
+  winrt::impl::implements_delegate_base **v8; // rax
   __int64 v9; // rcx
   __int64 v10; // rax
   __int64 v11; // rcx
@@ -91,10 +91,10 @@ void __fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinConsent
           (const char *)0x8000000ELL,
           v19);
       }
-      v8 = (__int64 *)RequestNotificationPinConsentAsync(
-                        (winrt::impl::implements_delegate_base **)(a1 + 88),
-                        *(_QWORD *)(a1 + 313));
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 56), v8);
+      v8 = RequestNotificationPinConsentAsync(
+             (winrt::impl::implements_delegate_base **)(a1 + 88),
+             *(_QWORD *)(a1 + 313));
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 56), (struct IUnknown *)v8);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 88));
       std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>((_QWORD *)(a1 + 96), (_QWORD *)(a1 + 297));
       v21 = *v4;
@@ -169,8 +169,8 @@ LABEL_13:
       *(_BYTE *)(a1 + 233) = v22 != 0;
       PinManagerTelemetry::PinConsentPromptCompleted<bool,bool>((char *)(a1 + 233), (char *)(a1 + 232));
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-        (__int64 *)(*(_QWORD *)(a1 + 272) + 104LL),
-        (__int64 *)(a1 + 224));
+        (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 272) + 104LL),
+        (struct IUnknown *)(a1 + 224));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 224));
       wil::details::lambda_call__lambda_84c775889c05b89f12ed6d0ff428b333___::_lambda_call__lambda_84c775889c05b89f12ed6d0ff428b333___(a1 + 120);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));

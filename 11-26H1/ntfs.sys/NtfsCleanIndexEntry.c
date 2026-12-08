@@ -28,8 +28,8 @@ char __fastcall NtfsCleanIndexEntry(
   int v14; // ebp
   unsigned __int16 *v15; // r9
   __int64 v16; // rax
-  _BYTE *v17; // r9
-  unsigned __int64 v18; // rdx
+  char *v17; // r9
+  char *v18; // rdx
   size_t v19; // r8
   void *v20; // r9
   unsigned __int64 v21; // rax
@@ -76,12 +76,22 @@ char __fastcall NtfsCleanIndexEntry(
   {
     v16 = a6[5];
     v17 = (char *)a6 + v16 + 16;
-    v18 = (unsigned __int64)a6 + ((v16 + 3) & 0xFFFFFFFFFFFFFFFCuLL) + 16;
-    if ( v18 < (unsigned __int64)v17 || (v13 = a7, v18 > a7) || v18 > (unsigned __int64)a6 + *a6 )
+    v18 = (char *)a6 + ((v16 + 3) & 0xFFFFFFFFFFFFFFFCuLL) + 16;
+    if ( v18 < v17 || (v13 = a7, (unsigned __int64)v18 > a7) || v18 > (char *)a6 + *a6 )
     {
       if ( !a3 )
       {
-        NtfsAttachRepairInfo_IndexOffset(a1, v18, 0x1990014272CLL, 0, v25, a4, 0LL, a5, 0LL, (unsigned __int64)a6);
+        NtfsAttachRepairInfo_IndexOffset(
+          a1,
+          (__int64)v18,
+          0x1990014272CLL,
+          0,
+          v25,
+          a4,
+          0LL,
+          a5,
+          0LL,
+          (unsigned __int64)a6);
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x14272Cu);
@@ -90,7 +100,7 @@ char __fastcall NtfsCleanIndexEntry(
       }
       NtfsAttachCorruption_IndexAttribute(
         a1,
-        v18,
+        (__int64)v18,
         0x19A00142738LL,
         0,
         (__int64 *)(a2 + 8),
@@ -105,7 +115,7 @@ char __fastcall NtfsCleanIndexEntry(
       }
       NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 1320760LL);
     }
-    if ( !NtfsIsZeroMemory(v17, (unsigned int)(v18 - (_DWORD)v17)) )
+    if ( !NtfsIsZeroMemory(v17, (unsigned int)((_DWORD)v18 - (_DWORD)v17)) )
     {
       memset(v20, 0, v19);
       *a9 = 1;

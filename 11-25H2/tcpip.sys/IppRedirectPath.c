@@ -27,7 +27,7 @@
 
 _LIST_ENTRY **__fastcall IppRedirectPath(_LIST_ENTRY *a1, __int64 a2, IN_ADDR *a3, _DWORD *a4, IN_ADDR *a)
 {
-  __int64 Blink; // rbx
+  _LIST_ENTRY *Blink; // rbx
   _QWORD *v7; // rsi
   volatile signed __int64 *v10; // rbp
   _LIST_ENTRY **Neighbor; // rdi
@@ -52,10 +52,10 @@ _LIST_ENTRY **__fastcall IppRedirectPath(_LIST_ENTRY *a1, __int64 a2, IN_ADDR *a
   __int64 v31; // [rsp+68h] [rbp-60h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp-58h] BYREF
 
-  Blink = (__int64)a1->Blink;
+  Blink = a1->Blink;
   v7 = 0LL;
   v29 = 0LL;
-  P = *(PVOID *)Blink;
+  P = Blink->Flink;
   v10 = 0LL;
   Neighbor = 0LL;
   v31 = *((_QWORD *)P + 5);
@@ -71,8 +71,8 @@ _LIST_ENTRY **__fastcall IppRedirectPath(_LIST_ENTRY *a1, __int64 a2, IN_ADDR *a
     IppDereferenceLocalAddress((__int64)AddressOnInterface);
     return 0LL;
   }
-  ScopeId = IppGetScopeId((_DWORD *)Blink, a3);
-  Path = (__int64 *)IppFindPath(*(_QWORD *)Blink, 0LL, a3, ScopeId, Blink, a2);
+  ScopeId = IppGetScopeId(Blink, a3);
+  Path = (__int64 *)IppFindPath((__int64)Blink->Flink, 0LL, a3, ScopeId, (__int64)Blink, a2);
   if ( !Path )
   {
     return 0LL;
@@ -94,34 +94,16 @@ _LIST_ENTRY **__fastcall IppRedirectPath(_LIST_ENTRY *a1, __int64 a2, IN_ADDR *a
       {
         if ( (unk_1402338AE & 4) != 0 )
         {
-          McTemplateK0qqqqbr3br3_EtwWriteTransfer(
-            0LL,
-            v20,
-            v21,
-            *(_DWORD *)(Blink + 8),
-            a3->S_un.S_addr,
-            *a4,
-            0,
-            0LL,
-            0LL);
+          McTemplateK0qqqqbr3br3_EtwWriteTransfer(0LL, v20, v21, (int)Blink->Blink, a3->S_un.S_addr, *a4, 0, 0LL, 0LL);
         }
       }
       else if ( (unk_1402338AE & 4) != 0 )
       {
-        McTemplateK0qqqqbr3br3_EtwWriteTransfer(
-          0LL,
-          v20,
-          v21,
-          *(_DWORD *)(Blink + 8),
-          0,
-          0,
-          16,
-          (__int64)a3,
-          (__int64)a4);
+        McTemplateK0qqqqbr3br3_EtwWriteTransfer(0LL, v20, v21, (int)Blink->Blink, 0, 0, 16, (__int64)a3, (__int64)a4);
       }
       goto LABEL_29;
     }
-    v22 = IppRouteToDestinationInternal(*(_QWORD *)Blink, a, (_DWORD *)Blink, a2, (__int64)&v29);
+    v22 = IppRouteToDestinationInternal((__int64)Blink->Flink, a, Blink, a2, (__int64)&v29);
     v7 = v29;
     if ( v22 >= 0 )
     {
@@ -164,9 +146,9 @@ LABEL_29:
         Neighbor = 0LL;
       }
     }
-    if ( *(__int64 **)(*(_QWORD *)Blink + 40LL) == &Ipv6Global && !memcmp(a3, a, v28) )
+    if ( (__int64 *)Blink->Flink[2].Blink == &Ipv6Global && !memcmp(a3, a, v28) )
     {
-      Neighbor = IppFindOrCreateNeighbor(Blink, a1, a, 1);
+      Neighbor = IppFindOrCreateNeighbor((__int64)Blink, a1, a, 1);
     }
     if ( !Neighbor )
     {

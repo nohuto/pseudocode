@@ -13,15 +13,15 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
         _DWORD *a2,
         _QWORD *a3)
 {
-  _DWORD *v5; // rcx
-  _QWORD *v6; // r8
-  _DWORD *v7; // rcx
-  _QWORD *v8; // r8
+  struct _GUID *v5; // rcx
+  __int64 *v6; // r8
+  struct _GUID *v7; // rcx
+  __int64 *v8; // r8
   int CanCastTo; // ebx
   int v10; // r9d
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( !InlineIsEqualGUID((struct _GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v5, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( InlineIsEqualGUID(v7, &GUID_cd292360_2763_4085_8a9f_74b224a29175) )
@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
                     a2);
       if ( CanCastTo == -2147467262 )
       {
-        if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046) )
+        if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_00000038_0000_0000_c000_000000000046) )
         {
           CanCastTo = 0;
           *v8 = a1 + 176;
@@ -51,7 +51,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
         return (unsigned int)CanCastTo;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v8 + 8LL))(*v8);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)*v8 + 8LL))(*v8);
     return (unsigned int)CanCastTo;
   }
   *v6 = a1;

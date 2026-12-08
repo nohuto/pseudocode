@@ -17,7 +17,7 @@ void __fastcall InvalidateGDIWindows(struct tagWND *a1)
   __int64 Prop; // rax
   struct EWNDOBJ *v3; // rdi
   int v4; // r9d
-  __int64 i; // rbx
+  struct tagWND *i; // rbx
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
   if ( a1 )
@@ -38,7 +38,7 @@ void __fastcall InvalidateGDIWindows(struct tagWND *a1)
       CalcVisRgn((HRGN *)&v6, a1, a1, v4);
       GreSetClientRgn(v3, v6, (unsigned int *)(*((_QWORD *)a1 + 5) + 104LL));
     }
-    for ( i = *((_QWORD *)a1 + 14); i; i = *(_QWORD *)(i + 88) )
+    for ( i = (struct tagWND *)*((_QWORD *)a1 + 14); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
     {
       InvalidateGDIWindows(i);
     }

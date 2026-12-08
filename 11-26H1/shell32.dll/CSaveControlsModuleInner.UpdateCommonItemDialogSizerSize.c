@@ -22,20 +22,19 @@ void __fastcall CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(CSaveC
   CDUISizerElement *Descendent; // rdi
   int v5; // ebx
   signed int v6; // ebx
-  int v7; // [rsp+30h] [rbp-38h] BYREF
+  int Reserved; // [rsp+30h] [rbp-38h] BYREF
   HWND v8; // [rsp+38h] [rbp-30h] BYREF
   int v9; // [rsp+40h] [rbp-28h] BYREF
-  void *ppvOut; // [rsp+48h] [rbp-20h] BYREF
-  int v11[2]; // [rsp+50h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppvOut; // [rsp+48h] [rbp-20h] BYREF
 
   if ( *((_QWORD *)this + 26) )
   {
-    ppvOut = 0LL;
+    ppvOut.Ptr = 0LL;
     if ( IUnknown_QueryService(
            *((IUnknown **)this + 25),
            &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
            &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
-           &ppvOut) < 0 )
+           (void **)&ppvOut) < 0 )
     {
       goto LABEL_10;
     }
@@ -50,20 +49,21 @@ void __fastcall CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(CSaveC
     DUI_GetElementRootHWND(this, &v8);
     CAppControlHost::GetContentSize(
       *((CAppControlHost **)this + 26),
-      (__int64)v11,
+      (__int64)&ppvOut.Size,
       0x7FFF,
       (struct DirectUI::Surface *)0x7FFF);
-    v7 = v11[1];
-    SHPhysicalToLogicalDPI(v8, &v7, 0LL);
-    v5 = v7;
+    Reserved = ppvOut.Reserved;
+    SHPhysicalToLogicalDPI(v8, &Reserved, 0LL);
+    v5 = Reserved;
     v9 = 0;
-    if ( (*(int (__fastcall **)(void *, int *))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v9) < 0 || (v9 & 0x800) != 0 )
+    if ( (*(int (__fastcall **)(ULONGLONG, int *))(*(_QWORD *)ppvOut.Ptr + 40LL))(ppvOut.Ptr, &v9) < 0
+      || (v9 & 0x800) != 0 )
     {
       v6 = 3 * v5 + 25;
       if ( (int)CDUISizerElement::GetMinSize(Descendent) >= v6 )
       {
 LABEL_10:
-        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppvOut);
+        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&ppvOut);
         return;
       }
     }

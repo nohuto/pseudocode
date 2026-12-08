@@ -246,7 +246,7 @@ __int64 __fastcall SystemSettings::ContinuumSetting::CContinuumSettingSingleton:
     else
     {
       ThreadpoolTimer = CreateThreadpoolTimer(
-                          SystemSettings::ContinuumSetting::CContinuumSettingSingleton::s_TimerCallback,
+                          (PTP_TIMER_CALLBACK)SystemSettings::ContinuumSetting::CContinuumSettingSingleton::s_TimerCallback,
                           this,
                           0LL);
       *((_QWORD *)this + 32) = ThreadpoolTimer;

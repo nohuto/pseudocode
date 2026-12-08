@@ -41,9 +41,9 @@ __int64 __fastcall SetAppCompatFlags(__int64 a1)
   int v26; // ecx
   ULONG64 v27; // r8
   ULONG64 v28; // rdx
-  __int64 v29; // rcx
+  __int64 v29; // rax
   __int64 v30; // rax
-  __int64 v31; // rax
+  __int64 v31; // rcx
   unsigned __int64 v32; // r15
   __int64 v33; // rax
   __int64 v34; // rdx
@@ -175,7 +175,7 @@ LABEL_6:
     memmove(v12, v9, v21);
     *(_WORD *)(*(_QWORD *)(a1 + 464) + 1014LL) = 0;
   }
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v12);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v52 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
@@ -204,26 +204,26 @@ LABEL_6:
     if ( v45 )
     {
       *(_QWORD *)(a1 + 696) &= ~0x800000000000000uLL;
-      v30 = PsGetCurrentProcessWin32Process(v29);
-      v53 = v30;
-      if ( v30 )
+      v29 = PsGetCurrentProcessWin32Process();
+      v53 = v29;
+      if ( v29 )
       {
-        v14 = v30 & -(__int64)(*(_QWORD *)v30 != 0LL);
-        v30 = v14;
+        v14 = v29 & -(__int64)(*(_QWORD *)v29 != 0LL);
+        v29 = v14;
         v53 = v14;
       }
-      *(_DWORD *)(v30 + 12) &= ~0x20000000u;
+      *(_DWORD *)(v29 + 12) &= ~0x20000000u;
     }
     else
     {
-      v31 = PsGetCurrentProcessWin32Process(v29);
-      v54 = v31;
-      if ( v31 )
+      v30 = PsGetCurrentProcessWin32Process();
+      v54 = v30;
+      if ( v30 )
       {
-        v31 &= -(__int64)(*(_QWORD *)v31 != 0LL);
-        v54 = v31;
+        v30 &= -(__int64)(*(_QWORD *)v30 != 0LL);
+        v54 = v30;
       }
-      *(_DWORD *)(v31 + 12) |= 0x20000000u;
+      *(_DWORD *)(v30 + 12) |= 0x20000000u;
       TraceLoggingGDIScaledAppEvent();
     }
   }
@@ -234,24 +234,22 @@ LABEL_6:
     v19 = 1;
   }
   v45 = v19;
-  LOBYTE(v18) = *(_BYTE *)(*(_QWORD *)(a1 + 464) + 808LL) & 0x30;
-  if ( (_BYTE)v18 == 16 )
+  if ( (*(_BYTE *)(*(_QWORD *)(a1 + 464) + 808LL) & 0x30) == 0x10 )
   {
     **(_QWORD **)(a1 + 528) |= 0x10000000uLL;
     v19 = v45;
   }
   if ( !v19 )
   {
-    v18 = 0x880000000000000LL;
     if ( (*(_QWORD *)(a1 + 696) & 0x880000000000000LL) != 0 )
     {
       *(_QWORD *)(*(_QWORD *)(a1 + 528) + 224LL) |= 0x10uLL;
       goto LABEL_22;
     }
-    v18 = *(_QWORD *)(a1 + 464);
-    if ( (*(_BYTE *)(v18 + 808) & 0x30) != 0x10 )
+    v31 = *(_QWORD *)(a1 + 464);
+    if ( (*(_BYTE *)(v31 + 808) & 0x30) != 0x10 )
     {
-      if ( (unsigned int)IsImmersiveBroker(v18) )
+      if ( (unsigned int)IsImmersiveBroker(v31) )
       {
         *(_QWORD *)(*(_QWORD *)(a1 + 528) + 224LL) |= 0x80uLL;
       }
@@ -265,14 +263,10 @@ LABEL_22:
     *(_QWORD *)(*(_QWORD *)(a1 + 528) + 224LL) |= 0x20uLL;
   }
   v20 = *(_DWORD *)(a1 + 696);
-  if ( (v20 & 0x10000000) == 0 )
+  if ( (v20 & 0x10000000) == 0 && *(_WORD *)(a1 + 680) < 0x600u )
   {
-    v18 = 1536LL;
-    if ( *(_WORD *)(a1 + 680) < 0x600u )
-    {
-      *(_DWORD *)(a1 + 696) = v20 | 0x20000000;
-      *(_DWORD *)(*(_QWORD *)(a1 + 528) + 24LL) |= 0x20000000u;
-    }
+    *(_DWORD *)(a1 + 696) = v20 | 0x20000000;
+    *(_DWORD *)(*(_QWORD *)(a1 + 528) + 24LL) |= 0x20000000u;
   }
   v32 = v11 & 0xFFFFFFFFFFFFFFFEuLL;
   if ( v32 >= 0xB4 )
@@ -280,7 +274,7 @@ LABEL_22:
     _report_rangecheckfailure();
   }
   *(WCHAR *)((char *)SourceString + v32) = 0;
-  v33 = PsGetCurrentProcessWin32Process(v18);
+  v33 = PsGetCurrentProcessWin32Process();
   if ( v33 )
   {
     v33 &= -(__int64)(*(_QWORD *)v33 != 0LL);
@@ -327,5 +321,5 @@ LABEL_22:
   *(_DWORD *)(a1 + 688) = Value;
   *(WCHAR *)((char *)SourceString + v32) = 0;
   RtlInitUnicodeString(&DestinationString, SourceString);
-  return SetAppImeCompatFlags(a1, (__int64)&DestinationString);
+  return SetAppImeCompatFlags(a1, &DestinationString);
 }

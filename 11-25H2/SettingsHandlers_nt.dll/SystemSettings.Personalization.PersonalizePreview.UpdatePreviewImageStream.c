@@ -31,7 +31,7 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::UpdatePrevi
   unsigned __int8 IsEnabled; // al
   unsigned __int16 *v8; // rdx
   _QWORD *v9; // rcx
-  char v10; // di
+  __int64 v10; // rdi
   __int64 v11; // r8
   _WORD *v12; // r10
   _WORD *v13; // r11
@@ -78,13 +78,13 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::UpdatePrevi
     v9 = (_QWORD *)((char *)this + 312);
     if ( IsEnabled )
     {
-      v10 = *((_BYTE *)this + 368);
+      v10 = *((unsigned __int8 *)this + 368);
       *((_BYTE *)this + 368) = 0;
       if ( v21 )
       {
         v8 = v21;
       }
-      if ( !std::wstring::_Equal(v9, v8) || v10 )
+      if ( !std::wstring::_Equal(v9, v8) || (_BYTE)v10 )
       {
         v15 = 1;
         v14 = 1;

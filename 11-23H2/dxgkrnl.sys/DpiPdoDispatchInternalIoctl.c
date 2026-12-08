@@ -32,7 +32,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
   enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY Length; // ecx
   unsigned int Options; // edx
   __int64 LowPart; // rbp
-  int *Parameters; // r15
+  unsigned int *p_NamedPipeType; // r15
   __int64 v13; // rax
   _QWORD *DeviceExtension; // r13
   DXGADAPTER *v15; // rbx
@@ -67,7 +67,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
   Length = CurrentStackLocation->Parameters.Read.Length;
   Options = CurrentStackLocation->Parameters.Create.Options;
   LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
-  Parameters = (int *)CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
   v13 = *(int *)(v4 + 496);
   DeviceExtension = v8->DeviceExtension;
   v33 = Length;
@@ -89,7 +89,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
         {
           if ( (unsigned int)Length >= 0x28 )
           {
-            LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+            LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
             if ( (int)VideoOutputTechnology < 0 )
             {
               goto LABEL_38;
@@ -105,7 +105,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
                                            *(_DWORD *)(v4 + 504),
                                            &v33,
                                            0LL);
-            DpiReleaseCoreSyncAccessSafe(a1, 0, v23);
+            DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v23);
             if ( (int)VideoOutputTechnology >= 0 )
             {
               Information = 40LL;
@@ -120,7 +120,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
         }
         break;
       case 0x23242F:
-        if ( Parameters )
+        if ( p_NamedPipeType )
         {
           if ( Options >= 4 )
           {
@@ -130,7 +130,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
               DpiCheckForOutstandingD3Requests(v4);
             }
             ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v4 + 168), 1u);
-            LODWORD(VideoOutputTechnology) = DpiPdoSetDevicePower(a1, *Parameters, 0);
+            LODWORD(VideoOutputTechnology) = DpiPdoSetDevicePower((PDEVICE_OBJECT)a1, *p_NamedPipeType, 0);
             if ( *(_BYTE *)(v4 + 484) )
             {
               DpiEnableD3Requests(*(_QWORD *)(v4 + 24));
@@ -151,13 +151,13 @@ LABEL_38:
         {
           goto LABEL_38;
         }
-        if ( Parameters )
+        if ( p_NamedPipeType )
         {
           if ( Options >= 0x10 )
           {
-            if ( (unsigned int)(Parameters[1] - 1) <= 0x3F )
+            if ( p_NamedPipeType[1] - 1 <= 0x3F )
             {
-              LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+              LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
               if ( (int)VideoOutputTechnology < 0 )
               {
                 goto LABEL_38;
@@ -168,13 +168,13 @@ LABEL_38:
               VideoOutputTechnology = ((int (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))DeviceExtension[377])(
                                         *(_QWORD *)(v4 + 48),
                                         *(unsigned int *)(v4 + 504),
-                                        (unsigned int)*Parameters,
-                                        (unsigned int)Parameters[1],
-                                        *((_QWORD *)Parameters + 1));
+                                        *p_NamedPipeType,
+                                        p_NamedPipeType[1],
+                                        *((_QWORD *)p_NamedPipeType + 1));
               DxgkReleaseAdapterDdiSync((DXGADAPTER *)DeviceExtension[489]);
               KeReleaseMutex(*(PRKMUTEX *)(*(_QWORD *)(v4 + 936) + 72LL), 0);
               DxgkReleaseAdapterOpmI2CSync(DeviceExtension[489]);
-              DpiReleaseCoreSyncAccessSafe(a1, 0, v28);
+              DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v28);
               if ( (int)VideoOutputTechnology >= 0 )
               {
                 goto LABEL_38;
@@ -194,13 +194,13 @@ LABEL_50:
         {
           goto LABEL_38;
         }
-        if ( Parameters )
+        if ( p_NamedPipeType )
         {
           if ( Options >= 8 )
           {
             if ( UserBuffer && (unsigned int)(Length - 1) <= 0x3F )
             {
-              LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+              LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
               if ( (int)VideoOutputTechnology < 0 )
               {
                 goto LABEL_38;
@@ -213,14 +213,14 @@ LABEL_50:
               VideoOutputTechnology = ((int (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY, void *))DeviceExtension[378])(
                                         *(_QWORD *)(v4 + 48),
                                         *(unsigned int *)(v4 + 504),
-                                        (unsigned int)*Parameters,
-                                        (unsigned int)Parameters[1],
+                                        *p_NamedPipeType,
+                                        p_NamedPipeType[1],
                                         v33,
                                         v30);
               DxgkReleaseAdapterDdiSync((DXGADAPTER *)DeviceExtension[489]);
               KeReleaseMutex(*(PRKMUTEX *)(*(_QWORD *)(v4 + 936) + 72LL), 0);
               DxgkReleaseAdapterOpmI2CSync(DeviceExtension[489]);
-              DpiReleaseCoreSyncAccessSafe(a1, 0, v25);
+              DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v25);
               if ( (int)VideoOutputTechnology >= 0 )
               {
                 Information = (unsigned int)v24;
@@ -239,7 +239,7 @@ LABEL_52:
       case 0x232483:
       case 0x232487:
 LABEL_78:
-        v29 = DpiPdoHandleOpmIoctls(a1, (__int64)a2);
+        v29 = DpiPdoHandleOpmIoctls(a1, a2);
         Information = a2->IoStatus.Information;
         LODWORD(VideoOutputTechnology) = v29;
         goto LABEL_27;
@@ -269,7 +269,7 @@ LABEL_51:
     goto LABEL_38;
   }
 LABEL_11:
-  LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+  LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   if ( (int)VideoOutputTechnology < 0 )
   {
     goto LABEL_38;
@@ -313,7 +313,7 @@ LABEL_76:
                                        (DxgMonitor::MonitorDescriptorState **)v31,
                                        LowPart,
                                        v35,
-                                       Parameters,
+                                       p_NamedPipeType,
                                        v33,
                                        (char *)UserBuffer,
                                        v32);
@@ -340,7 +340,7 @@ LABEL_28:
 LABEL_29:
   WdLogSingleEntry1(3LL, v21);
 LABEL_26:
-  DpiReleaseCoreSyncAccessSafe(a1, 0, v19);
+  DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v19);
 LABEL_27:
   a2->IoStatus.Status = VideoOutputTechnology;
   a2->IoStatus.Information = Information;

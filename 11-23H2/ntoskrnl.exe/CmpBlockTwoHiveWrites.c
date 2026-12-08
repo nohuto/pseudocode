@@ -19,15 +19,15 @@ __int64 __fastcall CmpBlockTwoHiveWrites(volatile signed __int32 *P, __int64 a2,
   char v4; // bp
   _EX_RUNDOWN_REF *i; // rcx
   __int64 *NextActiveHive; // rax
-  _EX_RUNDOWN_REF *v10; // rsi
+  __int64 v10; // rsi
   _QWORD *v11; // rcx
 
   v3 = 0;
   v4 = 0;
-  for ( i = 0LL; ; i = v10 )
+  for ( i = 0LL; ; i = (_EX_RUNDOWN_REF *)v10 )
   {
     NextActiveHive = CmpGetNextActiveHive(i);
-    v10 = (_EX_RUNDOWN_REF *)NextActiveHive;
+    v10 = (__int64)NextActiveHive;
     if ( !NextActiveHive )
     {
       break;
@@ -38,7 +38,7 @@ __int64 __fastcall CmpBlockTwoHiveWrites(volatile signed __int32 *P, __int64 a2,
       {
         CmpReferenceHive((__int64)NextActiveHive);
       }
-      HvLockHiveFlusherExclusive((__int64)v10);
+      HvLockHiveFlusherExclusive(v10);
       if ( P == (volatile signed __int32 *)v10 )
       {
         v3 = 1;
@@ -49,7 +49,7 @@ __int64 __fastcall CmpBlockTwoHiveWrites(volatile signed __int32 *P, __int64 a2,
       }
       if ( (!P || v3 == 1) && (!a2 || v4 == 1) )
       {
-        ExReleaseRundownProtection_0(v10 + 205);
+        ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v10 + 1640));
         break;
       }
     }

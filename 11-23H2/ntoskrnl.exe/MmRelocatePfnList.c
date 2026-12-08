@@ -19,7 +19,7 @@
 
 __int64 __fastcall MmRelocatePfnList(__int64 a1, _QWORD *a2, unsigned int a3, unsigned int a4)
 {
-  int v9; // r13d
+  unsigned int v9; // r13d
   struct _KTHREAD *CurrentThread; // r15
   _QWORD *v11; // r12
   unsigned __int64 v12; // r14
@@ -29,7 +29,7 @@ __int64 __fastcall MmRelocatePfnList(__int64 a1, _QWORD *a2, unsigned int a3, un
   __int128 v16; // [rsp+68h] [rbp-98h] BYREF
   __int64 v17; // [rsp+78h] [rbp-88h]
   __int64 v18; // [rsp+80h] [rbp-80h] BYREF
-  __int128 v19; // [rsp+88h] [rbp-78h] BYREF
+  LIST_ENTRY v19; // [rsp+88h] [rbp-78h] BYREF
   _BYTE v20[128]; // [rsp+A0h] [rbp-60h] BYREF
 
   v15 = 0;
@@ -50,14 +50,14 @@ __int64 __fastcall MmRelocatePfnList(__int64 a1, _QWORD *a2, unsigned int a3, un
   MiInitializePageColorBase(
     (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
     a3 + 1,
-    (__int64)&v19);
+    &v19);
   if ( !(unsigned int)MiCreateUltraThreadContext((__int64)v20, (__int64)&v19, 8, 0) )
   {
     return 3221225626LL;
   }
   CurrentThread = KeGetCurrentThread();
   v11 = &a2[3 * a1];
-  MiLockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+  MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
   while ( a2 < v11 )
   {
     v12 = a2[1];
@@ -105,7 +105,7 @@ LABEL_19:
     a2[2] = v14;
     a2 += 3;
   }
-  MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
   MiDeleteUltraThreadContext((__int64)v20);
   return 0LL;
 }

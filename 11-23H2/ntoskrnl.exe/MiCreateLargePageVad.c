@@ -15,18 +15,18 @@
  *     UNLOCK_ADDRESS_SPACE_SHARED
  */
 
-__int64 __fastcall MiCreateLargePageVad(ULONG_PTR a1, __int64 a2, void *a3)
+__int64 __fastcall MiCreateLargePageVad(ULONG_PTR a1, __int64 a2, void *a3, __int64 a4)
 {
-  int v3; // r12d
+  int v4; // r12d
   __int64 Pool; // rbx
   struct _KTHREAD *CurrentThread; // r14
   _KPROCESS *Process; // r13
-  __int64 v11; // rax
-  unsigned __int64 v12; // rdi
-  int v13; // r9d
-  int v14; // ebp
+  __int64 v12; // rax
+  unsigned __int64 v13; // rdi
+  int v14; // r9d
+  int v15; // ebp
 
-  v3 = 1;
+  v4 = 1;
   Pool = 1LL;
   if ( (*(_DWORD *)(a2 + 48) & 0x200000) != 0 )
   {
@@ -42,10 +42,10 @@ __int64 __fastcall MiCreateLargePageVad(ULONG_PTR a1, __int64 a2, void *a3)
       return 3221225626LL;
     }
   }
-  v11 = *(unsigned int *)(a2 + 52);
-  LODWORD(v11) = v11 & 0x7FFFFFFF;
-  v12 = v11 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 31);
-  if ( !v12 )
+  v12 = *(unsigned int *)(a2 + 52);
+  LODWORD(v12) = v12 & 0x7FFFFFFF;
+  v13 = v12 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 31);
+  if ( !v13 )
   {
     if ( !a3 )
     {
@@ -56,7 +56,7 @@ LABEL_23:
     *(_QWORD *)(Pool + 24) = a3;
     goto LABEL_24;
   }
-  if ( !(unsigned int)MiChargeProcessPhysicalPages(a1, v11 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 31)) )
+  if ( !(unsigned int)MiChargeProcessPhysicalPages(a1, v12 | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 31)) )
   {
     if ( Pool )
     {
@@ -68,27 +68,27 @@ LABEL_23:
   {
     goto LABEL_23;
   }
-  if ( v13 || Process != (_KPROCESS *)a1 )
+  if ( v14 || Process != (_KPROCESS *)a1 )
   {
-    v3 = 0;
+    v4 = 0;
   }
   else
   {
     LOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, a1);
   }
-  v14 = MiChargeFullProcessCommitment(a1, v12);
-  if ( v3 )
+  v15 = MiChargeFullProcessCommitment(a1, v13);
+  if ( v4 )
   {
     UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, a1);
   }
-  if ( v14 < 0 )
+  if ( v15 < 0 )
   {
-    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 2032), -(__int64)v12);
+    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 2032), -(__int64)v13);
     if ( Pool )
     {
       ExFreePoolWithTag((PVOID)Pool, 0);
     }
-    return (unsigned int)v14;
+    return (unsigned int)v15;
   }
 LABEL_24:
   if ( Pool )

@@ -20,7 +20,7 @@ __int64 __fastcall AppCustomizedMenuMap::_CreateAndSetGlobalToolSection(__int64 
   unsigned int v5; // ebx
   __int64 v6; // r9
   __int64 v7; // rdx
-  _DWORD *v8; // rsi
+  _DWORD *Reserved1; // rsi
   int v9; // eax
   __int64 v10; // r8
   unsigned __int64 v11; // r9
@@ -29,13 +29,13 @@ __int64 __fastcall AppCustomizedMenuMap::_CreateAndSetGlobalToolSection(__int64 
   __int64 *v14; // rdi
   __int64 v15; // rax
   __int64 v16; // rax
-  __int64 v20[3]; // [rsp+30h] [rbp-18h] BYREF
+  HSTRING_HEADER v20; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   unsigned __int64 v22; // [rsp+58h] [rbp+10h] BYREF
 
   v22 = a2;
-  std::make_shared<MenuSection,>(v20);
-  if ( std::operator==<InputGlobalToolHandler>(v20) )
+  std::make_shared<MenuSection,>((__int64 *)&v20);
+  if ( std::operator==<InputGlobalToolHandler>(&v20) )
   {
     v5 = -2147024882;
     v6 = 2147942414LL;
@@ -48,8 +48,8 @@ LABEL_5:
       (const char *)v6);
     goto LABEL_8;
   }
-  v8 = (_DWORD *)v20[0];
-  v9 = MenuSection::SetTools(v20[0], a3);
+  Reserved1 = v20.Reserved.Reserved1;
+  v9 = MenuSection::SetTools((__int64)v20.Reserved.Reserved1, a3);
   v5 = v9;
   if ( v9 < 0 )
   {
@@ -57,13 +57,13 @@ LABEL_5:
     v7 = 1350LL;
     goto LABEL_5;
   }
-  *v8 = 0;
+  *Reserved1 = 0;
   try
   {
     *(_DWORD *)std::map<HWND__ *,unsigned int>::operator[]((__int64 *)(a1 + 24), &v22, v10, v11) = 1;
     v14 = (__int64 *)(a1 + 8);
     v12 = (_QWORD *)std::map<HWND__ *,InputDialCustomizedAppToolsInfo>::operator[](v14, &v22);
-    std::vector<std::shared_ptr<MenuSection>>::push_back(v12, v20);
+    std::vector<std::shared_ptr<MenuSection>>::push_back(v12, &v20);
   }
   catch ( ... )
   {
@@ -82,6 +82,6 @@ LABEL_5:
   *(_QWORD *)(v16 + 36) = 0LL;
   *(_DWORD *)(v16 + 44) = 0;
 LABEL_8:
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v20);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v20);
   return v5;
 }

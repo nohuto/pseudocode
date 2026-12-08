@@ -38,7 +38,7 @@ _QWORD *__fastcall xxxMNSetGapState(struct tagWND *a1, unsigned int a2, char a3,
   int v23; // eax
   __int64 v24; // rdx
   __int64 v26[2]; // [rsp+20h] [rbp-40h] BYREF
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-30h] BYREF
+  RECT BugCheckParameter3; // [rsp+30h] [rbp-30h] BYREF
   __int128 v28; // [rsp+40h] [rbp-20h] BYREF
 
   SmartObjStackRefBase<tagPOPUPMENU>::Init(v26, 0LL);
@@ -119,9 +119,9 @@ LABEL_20:
                               + 68LL);
               DWORD1(v28) -= v23;
               HIDWORD(v28) -= v23;
-              Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)a1);
+              Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)a1);
               xxxInvalidateRect(a1, (__int64)&v28, 1);
-              Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v24);
+              Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v24);
             }
           }
         }

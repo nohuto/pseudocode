@@ -15,7 +15,7 @@ __int64 __fastcall NtfsAsyncOffloadReadCompletionRoutine(__int64 a1, _IRP *a2, _
 {
   _DWORD *v5; // rsi
   __int64 v6; // rbp
-  int Status; // eax
+  NTSTATUS Status; // eax
   int v8; // ecx
   _IRP *MasterIrp; // rdx
   _OWORD *v10; // rcx

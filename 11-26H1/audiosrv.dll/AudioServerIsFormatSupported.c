@@ -56,7 +56,7 @@ __int64 __fastcall AudioServerIsFormatSupported(
         struct tWAVEFORMATEX **a6)
 {
   struct tWAVEFORMATEX *v8; // rbx
-  const struct tWAVEFORMATEX *v10; // rdi
+  struct tWAVEFORMATEX *v10; // rdi
   _TP_TIMER **v11; // rax
   _TP_TIMER **v12; // rsi
   _TP_TIMER *v13; // rbx
@@ -93,7 +93,7 @@ __int64 __fastcall AudioServerIsFormatSupported(
   void **v44; // rcx
   struct IMMDevice *v45; // rbx
   int v46; // r13d
-  int v47; // r15d
+  __int64 v47; // r15
   int v48; // edi
   __int64 (__fastcall *v49)(struct IAudioPolicyManager *, _QWORD, struct IAudioProcess **); // rdi
   int v50; // eax
@@ -159,7 +159,7 @@ __int64 __fastcall AudioServerIsFormatSupported(
               v14,
               (_TP_TIMER *)L"AudioServerIsFormatSupported",
               v13);
-      v10 = *(const struct tWAVEFORMATEX **)&v72.Data1;
+      v10 = *(struct tWAVEFORMATEX **)&v72.Data1;
       v8 = v71[0];
     }
     std::unique_ptr<CWatchdogTimer<1>>::reset(&v80, v11);
@@ -179,7 +179,7 @@ __int64 __fastcall AudioServerIsFormatSupported(
               v20,
               (_TP_TIMER *)L"AudioServerIsFormatSupported",
               v19);
-      v10 = *(const struct tWAVEFORMATEX **)&v72.Data1;
+      v10 = *(struct tWAVEFORMATEX **)&v72.Data1;
       v8 = v71[0];
     }
     std::unique_ptr<CWatchdogTimer_Old<1>>::reset(&v79, v17);
@@ -400,8 +400,8 @@ LABEL_50:
     {
       v45 = v67;
       v46 = IsExclusiveModeDisabled(v67);
-      v47 = IsOffloadDisabled(v45);
-      if ( !v47 || (v48 = v46 == 0, !v46) )
+      LODWORD(v47) = IsOffloadDisabled(v45);
+      if ( !(_DWORD)v47 || (v48 = v46 == 0, !v46) )
       {
         v48 = v46 == 0;
         if ( g_PolicyManager )
@@ -444,7 +444,7 @@ LABEL_50:
                     *(unsigned int *)(a4 + 48),
                     1LL);
           }
-          if ( !v47 && (*(unsigned int (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)v73 + 88LL))(v73) )
+          if ( !(_DWORD)v47 && (*(unsigned int (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)v73 + 88LL))(v73) )
           {
             v47 = AllowUseofOffloadResources(v69[0], v73, *(_DWORD *)(a4 + 48)) == 0;
           }

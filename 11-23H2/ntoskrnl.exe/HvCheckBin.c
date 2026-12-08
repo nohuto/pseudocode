@@ -27,7 +27,7 @@ __int64 __fastcall HvCheckBin(
   __int64 v14; // rdx
   __int64 v15; // r8
   __int64 v16; // rax
-  int *v17; // rsi
+  char *v17; // rsi
   char v19; // al
   int v20; // edx
   _DWORD *v21; // rcx
@@ -80,7 +80,7 @@ LABEL_14:
     }
     v16 = (unsigned int)-(int)v15;
     if ( (unsigned int)v16 > (unsigned int)v14
-      || (v17 = (int *)((char *)v13 + v16), (char *)v13 + v16 > (char *)a2 + (unsigned int)v14) )
+      || (v17 = (char *)v13 + v16, (char *)v13 + v16 > (char *)a2 + (unsigned int)v14) )
     {
       v8 = -1073741492;
       if ( !a7 )
@@ -140,9 +140,9 @@ LABEL_14:
       v10 = v23;
     }
 LABEL_12:
-    v13 = v17;
+    v13 = (int *)v17;
     LODWORD(v14) = a2[2];
-    if ( v17 >= (_DWORD *)((char *)a2 + (unsigned int)v14) )
+    if ( v17 >= (char *)a2 + (unsigned int)v14 )
     {
       a4 = v24;
       v7 = a7;
@@ -160,7 +160,7 @@ LABEL_12:
         HvAddToLayoutStats(a6, v15);
         HvMoveLayoutStats(v21);
       }
-      v17 = (int *)((char *)v13 + *v13);
+      v17 = (char *)v13 + *v13;
       goto LABEL_12;
     }
     v8 = -1073741492;

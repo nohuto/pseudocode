@@ -42,7 +42,7 @@ __int64 __fastcall CApplicationViewManager::SwitchTo(CApplicationViewManager *th
   punk = 0LL;
   LODWORD(v13) = 2;
   v6 = *(void (__fastcall **)(char *, GUID *, __int64 *))(*((_QWORD *)this - 15) + 32LL);
-  v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v6((char *)this - 120, &GUID_00000000_0000_0000_c000_000000000046, v7);
   v8 = ShellPositionerHelpers::PerformCallbackOnView__lambda_1d00f12315efdac3c7fe20551257e9a0___(punk, v5, v4);
   v9 = punk;

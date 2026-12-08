@@ -287,7 +287,7 @@ LABEL_20:
             v23 = *((_QWORD *)StartContext + 26);
             if ( (*((_DWORD *)StartContext + 3) & 0x200) != 0 )
             {
-              v10 = NtfsCommonVolumeOpen((__int64)StartContext, v4);
+              v10 = NtfsCommonVolumeOpen((__int64)StartContext, (_IRP *)v4);
               v55 = v10;
             }
             else
@@ -336,7 +336,7 @@ LABEL_20:
             }
             break;
           case 7:
-            NtfsCommonQueryEa((__int64)StartContext, v4);
+            NtfsCommonQueryEa((__int64)StartContext, (PIRP)v4);
             break;
           case 8:
             NtfsCommonSetEa((__int64)StartContext, (PIRP)v4);
@@ -345,10 +345,10 @@ LABEL_20:
             NtfsCommonFlushBuffers((__int64)StartContext, (_IRP *)v4);
             break;
           case 10:
-            NtfsCommonQueryVolumeInfo((__int64)StartContext, (_QWORD *)v4);
+            NtfsCommonQueryVolumeInfo((__int64)StartContext, (PIRP)v4);
             break;
           case 11:
-            NtfsCommonSetVolumeInfo(StartContext, v4);
+            NtfsCommonSetVolumeInfo(StartContext, (PIRP)v4);
             break;
           case 12:
             NtfsCommonDirectoryControl(StartContext, (PIRP)v4);
@@ -366,13 +366,13 @@ LABEL_20:
             NtfsCommonCleanup((__int64)StartContext, (_IRP *)v4);
             break;
           case 20:
-            NtfsCommonQuerySecurityInfo((__int64)StartContext, v4);
+            NtfsCommonQuerySecurityInfo((__int64)StartContext, (PIRP)v4);
             break;
           case 21:
             NtfsCommonSetSecurityInfo((__int64)StartContext, (PIRP)v4);
             break;
           case 25:
-            NtfsCommonQueryQuota(StartContext, v4);
+            NtfsCommonQueryQuota(StartContext, (PIRP)v4);
             break;
           case 26:
             NtfsCommonSetQuota(StartContext, (PIRP)v4);

@@ -19,7 +19,7 @@ void __fastcall GamepadButtonTracker::OnDoublePressTimerElapsed(
         const struct winrt::Windows::System::Threading::ThreadPoolTimer *a2)
 {
   bool v3; // di
-  __int64 v4; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown v4; // [rsp+20h] [rbp-28h] BYREF
   RTL_SRWLOCK *v5; // [rsp+28h] [rbp-20h] BYREF
 
   v5 = 0LL;
@@ -32,8 +32,8 @@ void __fastcall GamepadButtonTracker::OnDoublePressTimerElapsed(
   if ( *((_QWORD *)this + 2) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 2);
-    v4 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, &v4);
+    v4.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 2, &v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   }
   *((_BYTE *)this + 25) = 0;

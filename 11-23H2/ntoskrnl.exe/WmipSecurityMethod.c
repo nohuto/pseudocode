@@ -114,7 +114,7 @@ __int64 __fastcall WmipSecurityMethod(
           *((unsigned __int8 *)Object + 38),
           *((unsigned __int8 *)Object + 39));
         RtlInitUnicodeString(&DestinationString, pszDest);
-        v13 = WmipSaveGuidSecurityDescriptor((__int64)&DestinationString, v16);
+        v13 = WmipSaveGuidSecurityDescriptor(&DestinationString, v16);
         ExFreePoolWithTag(v16, 0);
       }
     }

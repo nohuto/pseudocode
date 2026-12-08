@@ -54,7 +54,7 @@ __int64 __fastcall MiReplaceTransitionPage(ULONG_PTR BugCheckParameter2, ULONG_P
   unsigned int v14; // r12d
   int PfnSlabType; // eax
   int v16; // r8d
-  __int64 v17; // rdx
+  int v17; // edx
   ULONG_PTR v18; // rbx
   bool v19; // zf
   __int64 v20; // rcx
@@ -154,9 +154,9 @@ __int64 __fastcall MiReplaceTransitionPage(ULONG_PTR BugCheckParameter2, ULONG_P
     v16 = (unsigned __int8)BYTE2(*(_DWORD *)(a2 + 32)) >> 6;
     v17 = (unsigned __int8)BYTE2(*(_DWORD *)(BugCheckParameter2 + 32)) >> 6;
     v59 = PfnSlabType;
-    if ( v16 != (_DWORD)v17 )
+    if ( v16 != v17 )
     {
-      MiChangePageAttribute(a2, v17, 1LL);
+      MiChangePageAttribute(a2, v17);
     }
     *(_QWORD *)(a2 + 24) &= 0xC7FFFFFFFFFFFFFFuLL;
     MiCopyPfnEntryEx(a2, BugCheckParameter2);
@@ -388,7 +388,7 @@ LABEL_43:
         else
         {
           v8 |= 1u;
-          v38 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL)
+          v38 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000)
               + 8 * ((*(_QWORD *)(BugCheckParameter2 + 8) >> 3) & 0x1FFLL);
         }
         v39 = MI_READ_PTE_LOCK_FREE(v38);

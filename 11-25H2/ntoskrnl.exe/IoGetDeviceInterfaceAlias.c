@@ -130,7 +130,7 @@ LABEL_42:
       ObjectProperty = STATUS_ACCESS_DENIED;
       goto LABEL_34;
     }
-    ObjectProperty = PnpStringFromGuid((int *)AliasInterfaceClassGuid, v37);
+    ObjectProperty = PnpStringFromGuid(AliasInterfaceClassGuid, v37);
     if ( ObjectProperty >= 0 )
     {
       CurrentThread = KeGetCurrentThread();
@@ -260,6 +260,6 @@ LABEL_38:
     }
   }
 LABEL_34:
-  PnpUnicodeStringToWstrFree(v6, (__int64)SymbolicLinkName);
+  PnpUnicodeStringToWstrFree(v6, SymbolicLinkName);
   return ObjectProperty;
 }

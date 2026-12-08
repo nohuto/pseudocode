@@ -29,7 +29,7 @@ __int64 __fastcall VmMergeMemoryRanges(unsigned __int64 a1, __int64 a2)
     v5 = VmpMergeMemoryRanges((PEX_SPIN_LOCK)v4, a1 >> 12, a2);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 88), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v4 + 88));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v4 + 88));
     }
     KeAbPostRelease(v4 + 88);
     KeLeaveCriticalRegion();

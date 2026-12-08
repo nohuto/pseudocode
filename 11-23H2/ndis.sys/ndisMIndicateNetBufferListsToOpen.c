@@ -310,7 +310,7 @@ LABEL_11:
     {
       if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
       {
-        PktMonClientNblLogNdis((__int64)&v7->PktMonEdge, (__int64)a2, a3, 1LL);
+        PktMonClientNblLogNdis(&v7->PktMonEdge, (__int64)a2, a3, 1LL);
         v9 = v54;
       }
     }

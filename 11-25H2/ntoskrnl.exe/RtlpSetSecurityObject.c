@@ -33,17 +33,18 @@
  *     SeSinglePrivilegeCheckEx
  */
 
-__int64 __fastcall RtlpSetSecurityObject(
+__int64 RtlpSetSecurityObject(
         __int64 a1,
         unsigned int a2,
         __int64 a3,
         __int64 *a4,
         __int16 a5,
         int a6,
-        _DWORD *a7,
-        __int64 *a8)
+        PGENERIC_MAPPING a7,
+        __int64 *a8,
+        ...)
 {
-  _DWORD *v8; // rbx
+  _DWORD *p_GenericRead; // rbx
   __int64 v10; // r13
   _UNKNOWN **v12; // r11
   char *v13; // r12
@@ -55,8 +56,8 @@ __int64 __fastcall RtlpSetSecurityObject(
   __int64 v19; // rcx
   __int64 v20; // rcx
   __int16 v21; // dx
-  int v22; // r8d
-  int v23; // r9d
+  unsigned int v22; // r8d
+  unsigned int v23; // r9d
   unsigned int v24; // eax
   _BYTE *v25; // r10
   __int64 v26; // rax
@@ -119,7 +120,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   _BYTE *AceByType; // rax
   _BYTE *v85; // rdi
   PSID SeMediumMandatorySid; // rsi
-  __int64 v87; // rbx
+  PACCESS_TOKEN ClientToken; // rbx
   struct _KTHREAD *CurrentThread; // rax
   _DWORD *TokenTrustLevel; // rax
   void *v90; // rdi
@@ -131,7 +132,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   unsigned __int16 v96; // dx
   int v97; // r9d
   __int16 v98; // ax
-  __int64 v99; // rcx
+  ACL *v99; // rcx
   unsigned __int8 *AceBySid; // rax
   int v101; // esi
   unsigned int v102; // edx
@@ -157,7 +158,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   __int64 v122; // rax
   unsigned __int8 *v123; // r8
   unsigned __int8 v124; // cl
-  int v125; // r14d
+  unsigned int v125; // r14d
   unsigned int v126; // eax
   int v127; // ecx
   __int64 v128; // rax
@@ -190,7 +191,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   __int64 v155; // [rsp+C8h] [rbp-40h]
   int v156; // [rsp+D0h] [rbp-38h]
   _DWORD Size[3]; // [rsp+D4h] [rbp-34h]
-  __int64 *p_SubjectContext; // [rsp+E0h] [rbp-28h]
+  SECURITY_SUBJECT_CONTEXT *p_SubjectContext; // [rsp+E0h] [rbp-28h]
   __int64 v159; // [rsp+E8h] [rbp-20h]
   __int64 PoolWithTag; // [rsp+F0h] [rbp-18h] BYREF
   unsigned int v161; // [rsp+F8h] [rbp-10h]
@@ -209,7 +210,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   _UNKNOWN *retaddr; // [rsp+1F0h] [rbp+E8h] BYREF
 
   v12 = &retaddr;
-  v8 = a7;
+  p_GenericRead = &a7->GenericRead;
   v10 = a3;
   v169 = a6;
   Dominates[0] = 0;
@@ -238,7 +239,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   v168 = 0LL;
   v14 = *(_WORD *)(a3 + 2);
   v155 = (__int64)a7;
-  p_SubjectContext = a8;
+  p_SubjectContext = (SECURITY_SUBJECT_CONTEXT *)a8;
   v141 = 0;
   LODWORD(v145) = 0;
   *(_QWORD *)&Size[1] = 0LL;
@@ -300,7 +301,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   {
     SeCaptureSubjectContext(&SubjectContext);
     LOBYTE(v12) = v156;
-    p_SubjectContext = (__int64 *)&SubjectContext;
+    p_SubjectContext = &SubjectContext;
   }
   v20 = *a4;
   if ( *(__int16 *)(*a4 + 2) >= 0 )
@@ -470,20 +471,20 @@ LABEL_22:
       {
         SeMediumMandatorySid = SeExports->SeMediumMandatorySid;
       }
-      v87 = *p_SubjectContext;
-      if ( !*p_SubjectContext )
+      ClientToken = p_SubjectContext->ClientToken;
+      if ( !p_SubjectContext->ClientToken )
       {
-        v87 = p_SubjectContext[2];
+        ClientToken = p_SubjectContext->PrimaryToken;
       }
-      if ( *(_DWORD *)(v87 + 192) == 2 && *(int *)(v87 + 196) < 2 )
+      if ( *((_DWORD *)ClientToken + 48) == 2 && *((int *)ClientToken + 49) < 2 )
       {
         goto LABEL_173;
       }
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      ExAcquireResourceSharedLite(*(PERESOURCE *)(v87 + 48), 1u);
-      SepCopyTokenIntegrity(v87, (__int64)Sid1);
-      ExReleaseResourceLite(*(PERESOURCE *)(v87 + 48));
+      ExAcquireResourceSharedLite(*((PERESOURCE *)ClientToken + 6), 1u);
+      SepCopyTokenIntegrity((__int64)ClientToken, (_SID_AND_ATTRIBUTES *)Sid1);
+      ExReleaseResourceLite(*((PERESOURCE *)ClientToken + 6));
       KeLeaveCriticalRegionThread();
       if ( (v83 & 8) != 0 )
       {
@@ -497,7 +498,7 @@ LABEL_22:
         }
       }
       if ( RtlSidDominates(Sid1[0], SeMediumMandatorySid, Dominates) < 0
-        || !Dominates[0] && !(unsigned __int8)SeSinglePrivilegeCheckEx(SeRelabelPrivilege, (__int64)p_SubjectContext, 1) )
+        || !Dominates[0] && !(unsigned __int8)SeSinglePrivilegeCheckEx(SeRelabelPrivilege, p_SubjectContext, 1) )
       {
 LABEL_173:
         valid = -1073740730;
@@ -891,7 +892,7 @@ LABEL_202:
     *(_QWORD *)&Size[1] = 0LL;
     v167 = 0LL;
   }
-  v8 = (_DWORD *)v155;
+  p_GenericRead = (_DWORD *)v155;
   v25 = Src;
   v144 = 1;
 LABEL_27:
@@ -983,7 +984,7 @@ LABEL_27:
               *(_WORD *)(v10 + 2) & 0x140C,
               v25,
               (__int64)v28,
-              v8,
+              p_GenericRead,
               1,
               (PVOID *)&PoolWithTag,
               &v138);
@@ -1038,8 +1039,8 @@ LABEL_103:
     valid = RtlpCreateServerAcl(
               (__int64)v33,
               v140,
-              *(unsigned __int8 **)(*(_QWORD *)(p_SubjectContext[2] + 152)
-                                  + 16LL * *(unsigned int *)(p_SubjectContext[2] + 144)),
+              *(unsigned __int8 **)(*((_QWORD *)p_SubjectContext->PrimaryToken + 19)
+                                  + 16LL * *((unsigned int *)p_SubjectContext->PrimaryToken + 36)),
               &v168,
               &v136);
     Dominates[0] = v136;
@@ -1283,12 +1284,12 @@ LABEL_216:
             {
               if ( v98 >= 0 )
               {
-                v99 = *(_QWORD *)(v41 + 32);
+                v99 = *(ACL **)(v41 + 32);
               }
               else
               {
                 v122 = *v42;
-                v99 = (_DWORD)v122 ? v41 + v122 : 0LL;
+                v99 = (_DWORD)v122 ? (ACL *)(v41 + v122) : 0LL;
               }
             }
             else
@@ -1378,7 +1379,7 @@ LABEL_61:
     ExFreePoolWithTag(v50, 0);
   }
 LABEL_71:
-  if ( p_SubjectContext == (__int64 *)&SubjectContext )
+  if ( p_SubjectContext == &SubjectContext )
   {
     SeReleaseSubjectContext(&SubjectContext);
   }

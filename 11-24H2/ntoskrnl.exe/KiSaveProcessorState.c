@@ -49,5 +49,5 @@ __int64 __fastcall KiSaveProcessorState(__int64 a1, __int64 a2)
     }
   }
   KeContextFromKframes(a1, a2, (__int64)Context);
-  return KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v11);
+  return KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v11);
 }

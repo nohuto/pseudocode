@@ -17,11 +17,11 @@ void __fastcall InteractiveControlDevice::DetectPressAndHoldGesture(
   int v3; // r14d
   __int16 v4; // r15
   int v7; // r12d
-  int v8; // esi
+  unsigned int v8; // esi
   __int64 v9; // rcx
   int v10; // edi
   struct InteractiveControlManager *v11; // rax
-  int v12; // eax
+  unsigned int v12; // eax
   struct InteractiveControlManager *v13; // rax
   __int64 v14; // rdx
 
@@ -68,7 +68,7 @@ void __fastcall InteractiveControlDevice::DetectPressAndHoldGesture(
     *((_QWORD *)this + 44) = SetRITTimer(
                                0LL,
                                *((_DWORD *)v13 + 37),
-                               (__int64)&lambda_947f1e7f3cd2cfe4f04f18e4940370e8_::_lambda_invoker_cdecl_,
+                               (__int64)lambda_947f1e7f3cd2cfe4f04f18e4940370e8_::_lambda_invoker_cdecl_,
                                1);
   }
   else if ( v3 )

@@ -29,7 +29,7 @@ void __fastcall HampDepGroupAddHost(struct _HAM_DEPENDENCY_GROUP *a1, _RTL_BALAN
   char v17; // [rsp+70h] [rbp+8h] BYREF
   int v18; // [rsp+78h] [rbp+10h] BYREF
   __int64 v19; // [rsp+80h] [rbp+18h] BYREF
-  volatile signed __int64 v20; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v20; // [rsp+88h] [rbp+20h] BYREF
 
   if ( _InterlockedIncrement64((volatile signed __int64 *)a1 + 12) <= 1 )
   {

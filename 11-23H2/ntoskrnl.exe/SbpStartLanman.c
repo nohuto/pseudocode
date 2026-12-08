@@ -21,13 +21,13 @@ __int64 SbpStartLanman()
   PFILE_OBJECT v3; // r14
   NTSTATUS Status; // edi
   char *Pool2; // rax
-  PDEVICE_OBJECT v6; // rdx
+  struct _DEVICE_OBJECT *v6; // rdx
   IRP *v7; // rax
   IRP *v8; // rdx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   struct _DEVICE_OBJECT *v10; // rcx
   struct _NAMED_PIPE_CREATE_PARAMETERS *v11; // rax
-  PDEVICE_OBJECT v12; // rdx
+  struct _DEVICE_OBJECT *v12; // rdx
   IRP *v13; // rax
   IRP *v14; // rdx
   struct _IO_STACK_LOCATION *v15; // rax
@@ -102,17 +102,7 @@ __int64 SbpStartLanman()
   LOWORD(Object.Header.Lock) = 1;
   Object.Header.Size = 6;
   Object.Header.SignalState = 0;
-  v7 = IopBuildDeviceIoControlRequest(
-         0x80140191,
-         (__int64)v6,
-         &v22,
-         0x24u,
-         (__int64)Pool2,
-         0x8Cu,
-         0,
-         &Object,
-         &v21,
-         retaddr);
+  v7 = IopBuildDeviceIoControlRequest(0x80140191, v6, &v22, 0x24u, (__int64)Pool2, 0x8Cu, 0, &Object, &v21, retaddr);
   v8 = v7;
   if ( !v7 )
   {
@@ -164,7 +154,7 @@ __int64 SbpStartLanman()
       LOWORD(Object.Header.Lock) = 1;
       Object.Header.Size = 6;
       Object.Header.SignalState = 0;
-      v13 = IopBuildDeviceIoControlRequest(0x1403A0u, (__int64)v12, v11, 0x7Eu, 0LL, 0, 0, &Object, &v21, retaddr);
+      v13 = IopBuildDeviceIoControlRequest(0x1403A0u, v12, v11, 0x7Eu, 0LL, 0, 0, &Object, &v21, retaddr);
       v14 = v13;
       if ( v13 )
       {

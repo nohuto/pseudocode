@@ -64,7 +64,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   __int64 *v15; // r14
   const __m128i *v16; // rsi
   char *v17; // rdi
-  _DWORD *(__fastcall *v18)(__int64, tagRECT *); // rax
+  __int64 (__fastcall *v18)(char *, __m128i *); // rax
   _DWORD *PixelFormatInfo; // rax
   char *v20; // rcx
   int v21; // ebx
@@ -92,7 +92,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   int v43; // eax
   int v44; // eax
   int v45; // eax
-  _DWORD *(__fastcall *v46)(__int64, tagRECT *); // rax
+  _DWORD *(__fastcall *v46)(__int64, __m128i *); // rax
   char *v47; // rcx
   _DWORD *v48; // rax
   __int64 (__fastcall *v49)(__int64); // rax
@@ -129,7 +129,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   int v80; // r15d
   char v81; // r14
   char v82; // di
-  char v83; // si
+  _BOOL8 v83; // rsi
   _QWORD *v84; // rax
   __int64 v85; // rdx
   unsigned int v86; // eax
@@ -138,7 +138,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   int v89; // ebx
   bool v90; // r15
   __int64 v91; // rsi
-  __int64 (__fastcall *v92)(__int64, tagRECT *); // rdi
+  __int64 (__fastcall *v92)(__int64, __m128i *); // rdi
   int v93; // ebx
   _QWORD *v94; // rax
   const EVENT_DESCRIPTOR *v95; // rdx
@@ -231,7 +231,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   int v183; // [rsp+238h] [rbp+D0h]
   _OWORD v184[7]; // [rsp+248h] [rbp+E0h] BYREF
   tagRECT rcDst; // [rsp+2B8h] [rbp+150h] BYREF
-  tagRECT v186; // [rsp+2C8h] [rbp+160h] BYREF
+  __m128i v186; // [rsp+2C8h] [rbp+160h] BYREF
   RECT rc; // [rsp+2D8h] [rbp+170h] BYREF
   RECT rcSrc1; // [rsp+2E8h] [rbp+180h] BYREF
   RECT rcSrc2; // [rsp+2F8h] [rbp+190h] BYREF
@@ -239,7 +239,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   __int128 v191; // [rsp+318h] [rbp+1B0h]
   __int128 v192; // [rsp+328h] [rbp+1C0h]
   __int128 v193; // [rsp+338h] [rbp+1D0h]
-  _OWORD v194[2]; // [rsp+348h] [rbp+1E0h] BYREF
+  struct D2D_RECT_F v194[2]; // [rsp+348h] [rbp+1E0h] BYREF
 
   v13 = this;
   v14 = a5;
@@ -256,7 +256,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   memset_0(&rc.top, 0, 0x6CuLL);
   (*(void (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)(*(_QWORD *)v13 + 8LL) + 24LL))(*(_QWORD *)v13 + 8LL, v179);
   v17 = (char *)a5 + 8;
-  v18 = *(_DWORD *(__fastcall **)(__int64, tagRECT *))(*((_QWORD *)a5 + 1) + 24LL);
+  v18 = *(__int64 (__fastcall **)(char *, __m128i *))(*((_QWORD *)a5 + 1) + 24LL);
   if ( (char *)v18 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
   {
     PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)a5 + 8, &v186);
@@ -266,11 +266,11 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
     v20 = (char *)a5 + 8;
     if ( (char *)v18 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
     {
-      PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v20, &v186);
+      PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v20, (tagRECT *)&v186);
     }
     else
     {
-      PixelFormatInfo = v18((__int64)v20, &v186);
+      PixelFormatInfo = (_DWORD *)v18(v20, &v186);
     }
   }
   if ( PixelFormatInfo[1] != 1 )
@@ -334,7 +334,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
         v160 = *(float *)&v42 + 6291456.25;
         LODWORD(v190) = (int)(LODWORD(v160) << 10) >> 11;
         *(_QWORD *)((char *)&v190 + 4) = a11;
-        v46 = *(_DWORD *(__fastcall **)(__int64, tagRECT *))(*(_QWORD *)v17 + 24LL);
+        v46 = *(_DWORD *(__fastcall **)(__int64, __m128i *))(*(_QWORD *)v17 + 24LL);
         v47 = (char *)a5 + 8;
         if ( (char *)v46 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
         {
@@ -432,10 +432,10 @@ LABEL_45:
         }
         else
         {
-          PixelAlign(&v186.left, (unsigned int *)&rcDst, v62);
-          v64 = (__m128i)v186;
+          PixelAlign(v186.m128i_i32, (unsigned int *)&rcDst, v62);
+          v64 = v186;
         }
-        v194[0] = v64;
+        v194[0] = (struct D2D_RECT_F)v64;
         v170 = v64.m128i_i64[0];
         v65 = _mm_srli_si128(v64, 8).m128i_u64[0];
         v168 = (float *)v65;
@@ -522,7 +522,7 @@ LABEL_45:
               v82 = (*(__int64 (__fastcall **)(CDxHandleBitmapRealization *))(*(_QWORD *)v79 + 144LL))(v79);
               v83 = v167 != 0LL;
               LODWORD(v79) = (*(unsigned __int8 (__fastcall **)(CDxHandleBitmapRealization *))(*(_QWORD *)v79 + 168LL))(v79);
-              v84 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v171 + 2) + 24LL))(
+              v84 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __m128i *))(*((_QWORD *)v171 + 2) + 24LL))(
                                 (__int64)v171 + 16,
                                 &v186);
               McTemplateU0xdddddddqqddddddddddddqqq_EventWriteTransfer(
@@ -579,7 +579,7 @@ LABEL_45:
               {
                 if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
                 {
-                  v88 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 2) + 24LL))(
+                  v88 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __m128i *))(*((_QWORD *)v14 + 2) + 24LL))(
                                     (__int64)v14 + 16,
                                     &v186);
                   McTemplateU0x_EventWriteTransfer(
@@ -608,7 +608,7 @@ LABEL_191:
                   goto LABEL_90;
                 }
                 v91 = *(_QWORD *)v13;
-                v92 = *(__int64 (__fastcall **)(__int64, tagRECT *))(**(_QWORD **)v13 + 24LL);
+                v92 = *(__int64 (__fastcall **)(__int64, __m128i *))(**(_QWORD **)v13 + 24LL);
                 v93 = *(_DWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 1) + 24LL))(
                                    (__int64)v14 + 8,
                                    &rcDst);
@@ -618,7 +618,7 @@ LABEL_191:
                   {
                     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
                     {
-                      v96 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 2) + 24LL))(
+                      v96 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __m128i *))(*((_QWORD *)v14 + 2) + 24LL))(
                                         (__int64)v14 + 16,
                                         &v186);
                       McTemplateU0xqqdddd_EventWriteTransfer(
@@ -644,7 +644,7 @@ LABEL_191:
                   {
                     goto LABEL_90;
                   }
-                  v94 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 2) + 24LL))(
+                  v94 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __m128i *))(*((_QWORD *)v14 + 2) + 24LL))(
                                     (__int64)v14 + 16,
                                     &v186);
                   v95 = (const EVENT_DESCRIPTOR *)&EVTDESC_ADVANCED_DIRECTFLIP_NORESTORE_RECORDCANDIDATE;
@@ -664,7 +664,7 @@ LABEL_90:
                       v194);
                     goto LABEL_189;
                   }
-                  v94 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 2) + 24LL))(
+                  v94 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __m128i *))(*((_QWORD *)v14 + 2) + 24LL))(
                                     (__int64)v14 + 16,
                                     &v186);
                   v95 = (const EVENT_DESCRIPTOR *)&EVTDESC_ADVANCED_DIRECTFLIP_RECORDCANDIDATE;
@@ -692,8 +692,8 @@ LABEL_90:
             else if ( v99 && *((_DWORD *)v13 + 12) )
             {
 LABEL_110:
-              v101 = (RenderTargetInfo *)(*(__int64 (__fastcall **)(__int64, _OWORD *))(*(_QWORD *)(*(_QWORD *)v13 + 8LL)
-                                                                                      + 24LL))(
+              v101 = (RenderTargetInfo *)(*(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *))(*(_QWORD *)(*(_QWORD *)v13 + 8LL)
+                                                                                                 + 24LL))(
                                            *(_QWORD *)v13 + 8LL,
                                            v194);
               if ( RenderTargetInfo::IsHDR(v101)
@@ -736,10 +736,10 @@ LABEL_110:
                     rcDst.left = rcSrc1.top;
                     rcDst.bottom = rcSrc2.left;
                     MonitorTransform = COverlayContext::GetMonitorTransform(v13);
-                    CMonitorTransform::GetClipBox((__int64)MonitorTransform, (__int64)v194, *((_BYTE *)v13 + 19089));
+                    CMonitorTransform::GetClipBox((__int64)MonitorTransform, v194, *((_BYTE *)v13 + 19089));
                     v87 &= TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(
                              (unsigned int *)v194,
-                             (unsigned int *)&rcDst);
+                             &rcDst);
                   }
                   a13 = v87;
                 }
@@ -850,24 +850,24 @@ LABEL_166:
                     if ( *(float *)&v132 <= *(float *)&v126.left || v134 <= v131 )
                     {
 LABEL_184:
-                      v186 = (tagRECT)DirectX::g_XMZero;
+                      v186 = (__m128i)DirectX::g_XMZero;
                     }
                     else
                     {
-                      PixelAlign(&v186.left, (unsigned int *)&rcDst, v132);
+                      PixelAlign(v186.m128i_i32, (unsigned int *)&rcDst, v132);
                     }
                     v135 = _mm_loadu_si128(v16);
                     v136 = v165 != 0LL;
-                    rcDst = v186;
+                    rcDst = (tagRECT)v186;
                     v137 = rc;
                     v138 = rcSrc1;
                     v139 = rcSrc2;
                     v140 = v190;
                     v141 = v191;
-                    *(_QWORD *)&v186.left = v170;
-                    *(_QWORD *)&v186.right = v168;
+                    v186.m128i_i64[0] = v170;
+                    v186.m128i_i64[1] = (__int64)v168;
                     v142 = *(_DWORD *)(a10 + 64);
-                    v194[0] = *(_OWORD *)a10;
+                    v194[0] = *(struct D2D_RECT_F *)a10;
                     v178 = *(_OWORD *)(a10 + 16);
                     v177 = *(_OWORD *)(a10 + 32);
                     v176 = *(_OWORD *)(a10 + 48);
@@ -894,7 +894,7 @@ LABEL_184:
                     v182[1] = v144;
                     v182[2] = v145;
                     v182[3] = v146;
-                    v194[0] = v135;
+                    v194[0] = (struct D2D_RECT_F)v135;
                     v184[0] = v137;
                     v184[1] = v138;
                     v184[2] = v139;
@@ -924,7 +924,7 @@ LABEL_184:
                       v153 = *(_DWORD *)(*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 1) + 24LL))(
                                           (__int64)v14 + 8,
                                           &rcDst);
-                      v154 = *(_DWORD *)((*(__int64 (__fastcall **)(__int64, tagRECT *))(*((_QWORD *)v14 + 1) + 32LL))(
+                      v154 = *(_DWORD *)((*(__int64 (__fastcall **)(__int64, __m128i *))(*((_QWORD *)v14 + 1) + 32LL))(
                                            (__int64)v14 + 8,
                                            &v186)
                                        + 4);

@@ -135,7 +135,7 @@ PRUNTIME_FUNCTION __fastcall MiInitializeLoadedModuleList(__int64 a1)
       goto LABEL_50;
     }
     v12 = BugCheckParameter3;
-    MiUpdateDriverLoadInProgress(BugCheckParameter3, (_QWORD *)v9, 0x10000000, 2);
+    MiUpdateDriverLoadInProgress(BugCheckParameter3, (struct _LIST_ENTRY *)v9, 0x10000000, 2);
     MmReleaseLoadLock(Lock);
     *(_QWORD *)(v9 + 144) = v12;
     *(_DWORD *)(v12 + 184) |= 2u;

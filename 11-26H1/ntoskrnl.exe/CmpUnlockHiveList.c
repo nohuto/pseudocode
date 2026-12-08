@@ -34,6 +34,7 @@ __int64 CmpUnlockHiveList()
 {
   signed __int64 v0; // rdx
   ULONG_PTR v1; // rtt
+  __int64 result; // rax
 
   _m_prefetchw(&CmpHiveListHeadLock);
   v0 = CmpHiveListHeadLock - 16;
@@ -45,7 +46,8 @@ __int64 CmpUnlockHiveList()
     || (v1 = CmpHiveListHeadLock,
         v1 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpHiveListHeadLock, v0, CmpHiveListHeadLock)) )
   {
-    ExfReleasePushLock(&CmpHiveListHeadLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpHiveListHeadLock);
   }
-  return KeAbPostRelease((ULONG_PTR)&CmpHiveListHeadLock);
+  KeAbPostRelease((ULONG_PTR)&CmpHiveListHeadLock);
+  return result;
 }

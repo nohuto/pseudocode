@@ -28,7 +28,7 @@ __int64 __fastcall NtfsBuildNormalizedName2(__int64 a1, __int64 a2, __int64 a3, 
   __int16 v14; // dx
   char v15; // r13
   __int64 v17; // [rsp+20h] [rbp-B8h]
-  _BYTE v18[11]; // [rsp+41h] [rbp-97h] BYREF
+  char v18[11]; // [rsp+41h] [rbp-97h] BYREF
   __int16 v19; // [rsp+4Ch] [rbp-8Ch] BYREF
   int v20; // [rsp+50h] [rbp-88h] BYREF
   __int64 v21; // [rsp+58h] [rbp-80h]
@@ -44,7 +44,8 @@ __int64 __fastcall NtfsBuildNormalizedName2(__int64 a1, __int64 a2, __int64 a3, 
   v27 = a2;
   v24 = *(_QWORD *)(a1 + 96);
   v8 = v24;
-  *(_WORD *)&v18[2] = 0;
+  v18[3] = 0;
+  v18[2] = 0;
   v21 = 0LL;
   Bcb = 0LL;
   v18[1] = 0;
@@ -128,8 +129,9 @@ LABEL_39:
     NtfsRaiseStatusInternal(a1, 0xC00000D8, 0LL, 0LL, 4334934LL);
   }
   NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v8 + 48) + 184LL), 0);
+  v18[2] = 0;
   NtfsAcquireExclusiveFcb(a1, v13, 0LL, 4);
-  *(_WORD *)&v18[1] = 1;
+  v18[1] = 1;
   ExAcquirePushLockSharedEx((PULONG_PTR)(v8 + 656), 0);
   _InterlockedDecrement((volatile signed __int32 *)(v13 + 28));
   ExReleasePushLockEx(v8 + 656, 0LL);

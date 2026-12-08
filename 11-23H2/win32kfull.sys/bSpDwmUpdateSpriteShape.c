@@ -35,13 +35,13 @@ __int64 __fastcall bSpDwmUpdateSpriteShape(
   int top; // edx
   LONG right; // r9d
   LONG bottom; // r10d
-  struct SFMLOGICALSURFACE *v18; // rbx
+  struct _SURFOBJ **v18; // rbx
   __int64 v19; // rdx
   LONG v20; // r14d
   LONG v21; // r15d
   struct tagSIZE v22; // rdx
   __int64 v23; // rcx
-  XLATEOBJ *v24; // r15
+  struct _XLATEOBJ *v24; // r15
   __int64 v25; // rax
   unsigned int inited; // eax
   unsigned int v27; // eax
@@ -92,7 +92,7 @@ __int64 __fastcall bSpDwmUpdateSpriteShape(
             {
               goto LABEL_25;
             }
-            v18 = *a9;
+            v18 = (struct _SURFOBJ **)*a9;
             v19 = *((_QWORD *)*a9 + 23);
             v35[0] = 0LL;
             SURFREFVIEW::bMap((__int64)v35, v19);
@@ -107,7 +107,7 @@ __int64 __fastcall bSpDwmUpdateSpriteShape(
             if ( a8 )
             {
               ERECTL::bOffsetSubtract((ERECTL *)&v37, &v30, 0);
-              ERECTL::operator*=(&v37.left, &a8->left);
+              ERECTL::operator*=(&v37.left, (XLATEOBJ *)a8);
               v30.x = v20 + v37.left;
               v30.y = v21 + v37.top;
             }
@@ -126,12 +126,12 @@ LABEL_25:
               return v13;
             }
             v23 = *((_QWORD *)v12 + 751);
-            v24 = (XLATEOBJ *)((char *)v12 + 6896);
+            v24 = (struct _XLATEOBJ *)((char *)v12 + 6896);
             v25 = *((_QWORD *)v12 + 750);
             v31 = v22;
             if ( !a6
               || (inited = EXLATEOBJ::bInitXlateObj((Gre::Base *)&v31, 0LL, 0, (__int64)a6, v23, v25, v25, 0, 0, 0, 0),
-                  v24 = (XLATEOBJ *)v31,
+                  v24 = (struct _XLATEOBJ *)v31,
                   (v13 = inited) != 0) )
             {
               if ( (*((_DWORD *)a2 + 35) & 0x20) != 0 )
@@ -145,24 +145,13 @@ LABEL_25:
                 }
                 if ( (unsigned int)bNeedRenderHint((struct PDEVOBJ *)&v32) )
                 {
-                  v29 = RedirStretchBlt(
-                          *((struct _SURFOBJ **)v18 + 23),
-                          a4,
-                          0LL,
-                          0LL,
-                          v24,
-                          0LL,
-                          0LL,
-                          (RECTL *)&v37,
-                          (RECTL *)&v38,
-                          0LL,
-                          3);
+                  v29 = RedirStretchBlt(v18[23], a4, 0LL, 0LL, v24, 0LL, 0LL, (RECTL *)&v37, (RECTL *)&v38, 0LL, 3);
                 }
-                else if ( (*(_DWORD *)(*((_QWORD *)v18 + 23) + 88LL) & 2) != 0 )
+                else if ( ((__int64)v18[23][1].hsurf & 2) != 0 )
                 {
-                  v29 = (*((__int64 (__fastcall **)(_QWORD, struct _SURFOBJ *, _QWORD, _QWORD, XLATEOBJ *, _QWORD, _QWORD, struct tagRECT *, struct tagRECT *, _QWORD, int))v33
+                  v29 = (*((__int64 (__fastcall **)(struct _SURFOBJ *, struct _SURFOBJ *, _QWORD, _QWORD, struct _XLATEOBJ *, _QWORD, _QWORD, struct tagRECT *, struct tagRECT *, _QWORD, int))v33
                          + 353))(
-                          *((_QWORD *)v18 + 23),
+                          v18[23],
                           a4,
                           0LL,
                           0LL,
@@ -176,8 +165,8 @@ LABEL_25:
                 }
                 else
                 {
-                  v29 = ((__int64 (__fastcall *)(_QWORD, struct _SURFOBJ *, _QWORD, _QWORD, XLATEOBJ *, _QWORD, _QWORD, struct tagRECT *, struct tagRECT *, _QWORD, int))EngStretchBlt)(
-                          *((_QWORD *)v18 + 23),
+                  v29 = ((__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, _QWORD, _QWORD, struct _XLATEOBJ *, _QWORD, _QWORD, struct tagRECT *, struct tagRECT *, _QWORD, int))EngStretchBlt)(
+                          v18[23],
                           a4,
                           0LL,
                           0LL,
@@ -199,19 +188,13 @@ LABEL_25:
               {
                 if ( (unsigned int)bNeedRenderHint((struct PDEVOBJ *)&v32) )
                 {
-                  v27 = ((__int64 (__fastcall *)(_QWORD, struct _SURFOBJ *, _QWORD, XLATEOBJ *, struct tagRECT *, struct _POINTL *))RedirCopyBits)(
-                          *((_QWORD *)v18 + 23),
-                          a4,
-                          0LL,
-                          v24,
-                          &v37,
-                          &v30);
+                  v27 = RedirCopyBits(v18[23], a4, 0LL, v24, (struct _RECTL *)&v37, &v30);
                 }
-                else if ( (*(_DWORD *)(*((_QWORD *)v18 + 23) + 88LL) & 0x400) != 0 )
+                else if ( ((__int64)v18[23][1].hsurf & 0x400) != 0 )
                 {
-                  v27 = (*((__int64 (__fastcall **)(_QWORD, struct _SURFOBJ *, _QWORD, XLATEOBJ *, struct tagRECT *, struct _POINTL *))v33
+                  v27 = (*((__int64 (__fastcall **)(struct _SURFOBJ *, struct _SURFOBJ *, _QWORD, struct _XLATEOBJ *, struct tagRECT *, struct _POINTL *))v33
                          + 352))(
-                          *((_QWORD *)v18 + 23),
+                          v18[23],
                           a4,
                           0LL,
                           v24,
@@ -220,8 +203,8 @@ LABEL_25:
                 }
                 else
                 {
-                  v27 = ((__int64 (__fastcall *)(_QWORD, struct _SURFOBJ *, _QWORD, XLATEOBJ *, struct tagRECT *, struct _POINTL *))EngCopyBits)(
-                          *((_QWORD *)v18 + 23),
+                  v27 = ((__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, _QWORD, struct _XLATEOBJ *, struct tagRECT *, struct _POINTL *))EngCopyBits)(
+                          v18[23],
                           a4,
                           0LL,
                           v24,
@@ -233,9 +216,9 @@ LABEL_25:
                 {
                   goto LABEL_23;
                 }
-                vSpUpdateDirtyRgn(a2, v18, 0LL, &v37, a7, 0);
+                vSpUpdateDirtyRgn(a2, (struct SFMLOGICALSURFACE *)v18, 0LL, &v37, a7, 0);
               }
-              vSpUpdateDirtyRgn(a2, v18, 0LL, &v37, a7, 0);
+              vSpUpdateDirtyRgn(a2, (struct SFMLOGICALSURFACE *)v18, 0LL, &v37, a7, 0);
             }
 LABEL_23:
             EXLATEOBJ::vAltUnlock((Gre::Base **)&v31);

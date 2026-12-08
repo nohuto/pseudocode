@@ -20,7 +20,7 @@
 __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *this)
 {
   int v1; // r12d
-  CRenderTargetManager *Ptr; // rsi
+  ULONGLONG Ptr; // rsi
   _QWORD *v3; // rbx
   _QWORD *i; // rdi
   __int64 v5; // r8
@@ -57,7 +57,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
   _EVENT_DATA_DESCRIPTOR v37; // [rsp+A8h] [rbp+17h] BYREF
 
   v1 = 0;
-  Ptr = this;
+  Ptr = (ULONGLONG)this;
   v37.Ptr = (ULONGLONG)this;
   if ( CCommonRegistryData::ForceFullDirtyRendering )
   {
@@ -70,17 +70,17 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
   {
     (**(void (__fastcall ***)(_QWORD, LARGE_INTEGER))*v3)(*v3, PerformanceCount);
   }
-  *((_BYTE *)Ptr + 744) = 1;
-  if ( *((_BYTE *)Ptr + 750) )
+  *(_BYTE *)(Ptr + 744) = 1;
+  if ( *(_BYTE *)(Ptr + 750) )
   {
-    CRenderTargetManager::UpdateCapabilities(Ptr);
+    CRenderTargetManager::UpdateCapabilities((CRenderTargetManager *)Ptr);
   }
   if ( (*(unsigned __int8 (__fastcall **)(CComposition *))(*(_QWORD *)g_pComposition + 56LL))(g_pComposition) )
   {
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &VISUALTREEREMOTING_SKIP_RENDER_ON_SERVER,
         v5,
         1u,
@@ -89,17 +89,17 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
   }
   else if ( g_pComposition && *((_BYTE *)g_pComposition + 6505) && *((_DWORD *)g_pComposition + 1623) )
   {
-    v6 = CRenderTargetManager::ComputeOverlayConfiguration(Ptr);
+    v6 = CRenderTargetManager::ComputeOverlayConfiguration((CRenderTargetManager *)Ptr);
     v1 = v6;
     if ( v6 < 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(20, &dword_1802FA4B0, 3u, v6, 0xB4u, 0LL);
     }
-    v7 = (__int64 *)*((_QWORD *)Ptr + 3);
+    v7 = *(__int64 **)(Ptr + 24);
     lpMem = v36;
     v34 = (__int128 *)v36;
     v35 = &v37;
-    v8 = (__int64)(*((_QWORD *)Ptr + 4) - (_QWORD)v7) >> 3;
+    v8 = (__int64)(*(_QWORD *)(Ptr + 32) - (_QWORD)v7) >> 3;
     if ( v8 )
     {
       if ( v8 == 1 )
@@ -114,8 +114,8 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
         QueryPerformanceCounter(&PerformanceCount);
         v22 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)g_pComposition + 44) + 24LL))(*((_QWORD *)g_pComposition
                                                                                               + 44));
-        v23 = (__int64 *)*((_QWORD *)Ptr + 3);
-        v24 = (__int64 *)*((_QWORD *)Ptr + 4);
+        v23 = *(__int64 **)(Ptr + 24);
+        v24 = *(__int64 **)(Ptr + 32);
         v25 = *(_QWORD *)(v22 + 24);
         while ( v23 != v24 )
         {
@@ -140,7 +140,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
           &v31,
           ((char *)v34 - (_BYTE *)lpMem) >> 4,
           0);
-        Ptr = (CRenderTargetManager *)v37.Ptr;
+        Ptr = v37.Ptr;
       }
     }
     v9 = (__int128 *)lpMem;
@@ -149,7 +149,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
     {
       v11 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)(*(_QWORD *)v9 + 8LL) + 64LL))(
               *(_QWORD *)v9 + 8LL,
-              *((_QWORD *)Ptr + 86));
+              *(_QWORD *)(Ptr + 688));
       v12 = v11;
       if ( v11 < 0 )
       {
@@ -176,13 +176,13 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
       HeapFree(ProcessHeap, 0, v14);
     }
   }
-  if ( !*((_BYTE *)Ptr + 753) )
+  if ( !*(_BYTE *)(Ptr + 753) )
   {
-    v18 = (_QWORD *)*((_QWORD *)Ptr + 10);
-    v19 = (_QWORD *)*((_QWORD *)Ptr + 11);
+    v18 = *(_QWORD **)(Ptr + 80);
+    v19 = *(_QWORD **)(Ptr + 88);
     while ( v18 != v19 )
     {
-      v20 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*v18 + 64LL))(*v18, *((_QWORD *)Ptr + 86));
+      v20 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*v18 + 64LL))(*v18, *(_QWORD *)(Ptr + 688));
       v21 = v20;
       if ( v20 < 0 )
       {
@@ -195,7 +195,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
       ++v18;
     }
   }
-  CRenderTargetManager::EndTargetEnumeration(Ptr);
+  CRenderTargetManager::EndTargetEnumeration((CRenderTargetManager *)Ptr);
   if ( v1 )
   {
     return (unsigned int)v1;

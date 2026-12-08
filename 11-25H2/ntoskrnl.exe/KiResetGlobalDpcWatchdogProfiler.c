@@ -7,18 +7,18 @@
  *     <none>
  */
 
-__int64 __fastcall KiResetGlobalDpcWatchdogProfiler(__int64 a1)
+__int64 __fastcall KiResetGlobalDpcWatchdogProfiler(struct _KPRCB *a1)
 {
-  __int64 v1; // rdx
+  void **DpcWatchdogProfile; // rdx
   __int64 result; // rax
 
-  v1 = *(_QWORD *)(a1 + 36520);
-  if ( v1 && *(_QWORD *)(a1 + 36528) != v1 )
+  DpcWatchdogProfile = a1->DpcWatchdogProfile;
+  if ( DpcWatchdogProfile && a1->DpcWatchdogProfileCurrentEmptyCapture != DpcWatchdogProfile )
   {
-    result = *(unsigned int *)(a1 + 33716);
-    if ( *(_DWORD *)(a1 + 33708) < (int)result )
+    result = a1->DpcWatchdogProfileCumulativeDpcThresholdTicks;
+    if ( a1->DpcWatchdogCount < (int)result )
     {
-      *(_QWORD *)(a1 + 36528) = v1;
+      a1->DpcWatchdogProfileCurrentEmptyCapture = DpcWatchdogProfile;
     }
   }
   return result;

@@ -24,7 +24,7 @@ __int64 __fastcall DragViewTracker_CreateInstance(const struct _GUID *a1, void *
   if ( v8 )
   {
     v4 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IDragViewTracker,Microsoft::WRL::FtmBase>>(
-           (__int64)v8,
+           v8,
            &GUID_924cae84_12c0_4f00_9ed6_9ec910300e96,
            a2);
     v6 = v4;

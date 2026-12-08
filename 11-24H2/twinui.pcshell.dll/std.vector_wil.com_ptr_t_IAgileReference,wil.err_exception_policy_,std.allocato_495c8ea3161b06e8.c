@@ -16,15 +16,15 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
         __int64 *a3)
 {
   __int64 *v4; // rbx
-  __int64 v6; // rsi
-  __int64 v7; // rax
+  signed __int64 v6; // rsi
+  signed __int64 v7; // rax
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rdx
   __int64 size_of; // rax
   char *v12; // rax
   __int64 v13; // r14
-  __int64 *v14; // r13
+  char *v14; // r13
   __int64 *v15; // rsi
   __int64 *v16; // r8
   __int64 *v17; // rdx
@@ -62,14 +62,14 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
   v12 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   v13 = (__int64)v12;
   v25 = v12;
-  v14 = (__int64 *)&v12[8 * v6];
-  v15 = v14 + 1;
+  v14 = &v12[8 * v6];
+  v15 = (__int64 *)(v14 + 8);
   try
   {
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      v14,
+      (HSTRING_HEADER *)v14,
       a3);
-    v26 = v14;
+    v26 = (__int64 *)v14;
     v16 = a1[1];
     v17 = *a1;
     v18 = (__int64 *)v13;
@@ -108,11 +108,13 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>>(v18, v20);
     std::vector<wil::com_ptr_t<IAgileReference,wil::err_exception_policy>>::_Change_array((__int64)a1, v13, v27, v8);
-    result = v14;
+    result = (__int64 *)v14;
   }
   catch ( ... )
   {
-    std::_Destroy_range<std::allocator<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>>(v26, v14 + 1);
+    std::_Destroy_range<std::allocator<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>>(
+      v26,
+      (__int64 *)v14 + 1);
     std::_Deallocate<16,0>(v25, (const struct std::nothrow_t *)(8 * v8));
     throw;
   }

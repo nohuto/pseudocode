@@ -54,7 +54,7 @@ void __fastcall winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrappe
     winrt::Udwm::Transitions::implementation::UserResizeVisual::StartHideAnimation_::_2_::_lambda_1_::__lambda_1_((__int64 *)&v11);
     if ( v10 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v10);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&v10);
     }
   }
   else

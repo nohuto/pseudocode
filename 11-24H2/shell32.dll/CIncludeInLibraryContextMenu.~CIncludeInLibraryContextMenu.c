@@ -13,8 +13,8 @@ void __fastcall CIncludeInLibraryContextMenu::~CIncludeInLibraryContextMenu(CInc
   *(_QWORD *)this = &CIncludeInLibraryContextMenu::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CIncludeInLibraryContextMenu::`vftable'{for `IContextMenu3'};
   *((_QWORD *)this + 3) = &CIncludeInLibraryContextMenu::`vftable'{for `IShellExtInit'};
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
   SafeRelease<IUpdatableItemSet>((CPropertyValue **)this + 7);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

@@ -42,7 +42,7 @@ __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   unsigned __int64 v19; // rbx
   int v20; // esi
   unsigned __int64 v22; // rbx
-  ULONG_PTR v23; // rsi
+  struct _KTHREAD *v23; // rsi
   int v24; // r14d
   struct _KPRCB *v25; // r9
   unsigned __int64 v26; // r8
@@ -176,7 +176,7 @@ LABEL_39:
     return MiUnlockWorkingSetOptimal((__int64)AnyMultiplexedVm, v14, v30);
   }
   v22 = ZeroPte;
-  v23 = 48 * (*(_QWORD *)(v4 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+  v23 = (struct _KTHREAD *)(48 * (*(_QWORD *)(v4 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL);
   v24 = 0;
   if ( !MiPteInShadowRange(a1) )
   {
@@ -205,7 +205,7 @@ LABEL_51:
     MiWritePteShadow(a1);
   }
   KeFlushSingleTb((__int64)(a1 << 25) >> 16, 0, 1);
-  MiLockAndDecrementShareCount(v4, 1);
+  MiLockAndDecrementShareCount((struct _KTHREAD *)v4, 1);
   MiLockAndDecrementShareCount(v23, 0);
   v25 = KeGetCurrentPrcb();
   v26 = 1LL;

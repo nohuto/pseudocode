@@ -80,7 +80,7 @@ __int64 __fastcall MiInitializePartitionSpecialPurposeMemory(__int64 a1, _OWORD 
       *((_BYTE *)v11 + 10) = 1;
     }
     v12 = KeExpandKernelStackAndCallout(
-            MiInitializePartitionSpecialPurposeMemoryCallout,
+            (PEXPAND_STACK_CALLOUT)MiInitializePartitionSpecialPurposeMemoryCallout,
             &Parameter,
             (unsigned int)KeKernelStackSize / 3);
     if ( v12 < 0

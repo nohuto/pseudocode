@@ -83,7 +83,7 @@ __int64 __fastcall CTaskbandPin::_TryDestinationViaAppID(
         }
         ((void (__fastcall *)(struct IShellLinkW *))v16->lpVtbl->Release)(v16);
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v14);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v14);
     }
     CoTaskMemFree(pv);
   }

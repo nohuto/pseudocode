@@ -99,7 +99,7 @@ unsigned __int64 __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int6
           }
           RtlAvlInsertNodeEx((unsigned __int64 *)v8, (unsigned __int64)v10, v11, v9);
           *(_QWORD *)(v8 + 16) += a2;
-          result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          result = (unsigned __int64)KxReleaseQueuedSpinLock(&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -116,7 +116,7 @@ unsigned __int64 __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int6
               SchedulerAssist[5] &= result;
               if ( v16 )
               {
-                result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }

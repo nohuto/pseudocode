@@ -20,7 +20,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
   _OWORD *v6; // rbp
   unsigned __int64 v7; // r8
   __int64 v8; // rdi
-  BOOL v9; // esi
+  _BOOL8 v9; // rsi
   char *v10; // r15
   int v11; // r9d
   _OWORD *v12; // r14
@@ -41,7 +41,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
   unsigned int v27; // edi
   unsigned int v28; // eax
   __int64 v29; // rcx
-  __int64 v30; // r8
+  unsigned __int64 v30; // r8
   __int64 v31; // rax
   int v32; // edx
   int v33; // r9d
@@ -105,7 +105,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
     PteAddress = MiGetPteAddress((unsigned __int64)v2);
     v18 = 0LL;
     v39 = 0;
-    v47 = PteAddress + 8LL * (v9 + (v16 >> 12));
+    v47 = PteAddress + 8LL * ((unsigned int)v9 + (v16 >> 12));
     do
     {
       if ( v17 == 1 )

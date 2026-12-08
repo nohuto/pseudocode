@@ -38,7 +38,7 @@ __int64 __fastcall CAppThumbnailWindow::TryCreateThumbnailsForTopTwoAppsAndAddTo
     v5 = v16;
     if ( v16 )
     {
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 52);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 52);
       ThumbnailAppWithChilden = CAppThumbnailWindow::CreateThumbnailAppWithChilden(
                                   this,
                                   v4,
@@ -55,7 +55,7 @@ LABEL_5:
         return (unsigned int)ThumbnailAppWithChilden;
       }
       v9 = (_QWORD *)((char *)this + 432);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 54);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 54);
       ThumbnailAppWithChilden = CAppThumbnailWindow::CreateThumbnailAppWithChilden(
                                   this,
                                   v4,
@@ -66,7 +66,7 @@ LABEL_5:
         goto LABEL_5;
       }
       v10 = (_QWORD *)((char *)this + 448);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 56);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 56);
       ThumbnailAppWithChilden = CAppThumbnailWindow::CreateThumbnailAppWithChilden(
                                   this,
                                   v5,

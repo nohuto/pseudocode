@@ -33,6 +33,6 @@ void __fastcall LightDismissWatcher::Close(RTL_SRWLOCK *this)
   v4[0] = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v4);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v5);
-  winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::clear((__int64)&this[13]);
+  winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::clear(this + 13);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
 }

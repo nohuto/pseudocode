@@ -10,7 +10,7 @@
  *     xxxMNCanClose
  */
 
-__int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, _DWORD *a4, int *a5, int a6)
+__int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, RECT *a4, int *a5, int a6)
 {
   __int64 v10; // r8
   int v11; // ecx
@@ -26,13 +26,13 @@ __int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, _DWORD 
   __int16 v21; // ax
   __int64 v22; // rax
   int *v23; // rax
-  int v24; // edx
+  LONG top; // edx
   int v25; // eax
-  int v26; // r9d
+  LONG v26; // r9d
   unsigned __int16 v27; // r10
   int v28; // r8d
   __int64 v29; // rcx
-  int v30; // eax
+  LONG v30; // eax
   int v32; // [rsp+68h] [rbp+10h]
 
   *a3 = 0;
@@ -68,10 +68,10 @@ __int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, _DWORD 
                   WindowDpiLastNotify);
   }
   v15 = (_DWORD *)a1[5];
-  *a4 = v15[22] - v14;
-  a4[2] = v14 + v15[24];
-  a4[1] = v15[23] - v14;
-  a4[3] = v14 + v15[25];
+  a4->left = v15[22] - v14;
+  a4->right = v14 + v15[24];
+  a4->top = v15[23] - v14;
+  a4->bottom = v14 + v15[25];
   v16 = a1[5];
   v32 = -*(_DWORD *)(v16 + 92);
   v17 = -*(_DWORD *)(v16 + 88);
@@ -88,7 +88,7 @@ __int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, _DWORD 
         goto LABEL_31;
       }
       LOWORD(v17) = v17 + 2;
-      a4[2] += -2 * DpiDependentMetric;
+      a4->right += -2 * DpiDependentMetric;
       v23 = a5;
       if ( (*(_BYTE *)(a1[5] + 31LL) & 0x20) == 0 )
       {
@@ -103,7 +103,7 @@ __int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, _DWORD 
       {
         if ( (*(_BYTE *)(v22 + 25) & 4) != 0 )
         {
-          a4[2] -= DpiDependentMetric;
+          a4->right -= DpiDependentMetric;
           *a5 = 11;
           *a3 = -3712;
         }
@@ -113,7 +113,7 @@ __int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, __int16 *a3, _DWORD 
       {
         goto LABEL_31;
       }
-      a4[2] -= DpiDependentMetric;
+      a4->right -= DpiDependentMetric;
       v23 = a5;
       if ( (*(_BYTE *)(a1[5] + 31LL) & 1) == 0 )
       {
@@ -140,22 +140,22 @@ LABEL_31:
     return (unsigned __int16)v17 | (v27 << 16);
   }
 LABEL_32:
-  v24 = a4[1];
-  v25 = a4[2] - DpiDependentMetric;
+  top = a4->top;
+  v25 = a4->right - DpiDependentMetric;
   LOWORD(v17) = v25 + v17;
-  v26 = a4[2] + 1;
-  v27 = v24 + v32 + 2;
+  v26 = a4->right + 1;
+  v27 = top + v32 + 2;
   v28 = v25 - 1;
-  a4[2] = v26;
-  *a4 = v25 - 1;
-  a4[1] = v24 - 1;
-  a4[3] = v20 + v24 + 1;
+  a4->right = v26;
+  a4->left = v25 - 1;
+  a4->top = top - 1;
+  a4->bottom = v20 + top + 1;
   v29 = a1[5];
   if ( (*(_BYTE *)(v29 + 26) & 0x40) != 0 )
   {
     v30 = *(_DWORD *)(v29 + 88) + *(_DWORD *)(v29 + 96) - v28;
-    a4[2] = v30;
-    *a4 = v30 + v28 - v26;
+    a4->right = v30;
+    a4->left = v30 + v28 - v26;
   }
   return (unsigned __int16)v17 | (v27 << 16);
 }

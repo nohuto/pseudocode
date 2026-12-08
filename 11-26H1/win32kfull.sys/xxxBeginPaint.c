@@ -94,35 +94,35 @@ __int64 __fastcall xxxBeginPaint(unsigned int **a1, __int64 a2)
   unsigned int *v71; // rax
   HRGN v72; // rsi
   HDC DCEx; // rax
-  __int64 v74; // rbx
+  HDC v74; // rbx
   __int64 result; // rax
   unsigned __int64 NCUpdateRgn; // rbx
   int v77; // esi
-  __int64 v78; // rbx
+  unsigned int *v78; // rbx
   __int64 v79; // rdx
   __int64 v80; // rcx
   void *v81; // rax
-  __int64 v82; // rbx
+  unsigned int *v82; // rbx
   __int64 v83; // rdx
   __int64 v84; // rcx
   void *v85; // rax
   int v86; // esi
-  __int64 v87; // rbx
+  unsigned int *v87; // rbx
   __int64 v88; // rdx
   __int64 v89; // rcx
   void *v90; // rax
   int v91; // esi
-  __int64 v92; // rbx
+  unsigned int *v92; // rbx
   __int64 v93; // rdx
   __int64 v94; // rcx
   void *v95; // rax
   int v96; // esi
-  __int64 v97; // rbx
+  unsigned int *v97; // rbx
   __int64 v98; // rdx
   __int64 v99; // rcx
   void *v100; // rax
   int v101; // esi
-  __int64 v102; // rbx
+  unsigned int *v102; // rbx
   __int64 v103; // rdx
   __int64 v104; // rcx
   void *v105; // rax
@@ -199,9 +199,9 @@ LABEL_80:
   }
 LABEL_77:
   DirtyVisRgnTrackers((struct tagWND *)a1, v11);
-  v97 = (__int64)*a1;
+  v97 = *a1;
   v100 = (void *)ReferenceDwmApiPort(v99, v98);
-  DwmAsyncChildStyleChange(v100, v97, v96, v9);
+  DwmAsyncChildStyleChange(v100, (__int64)v97, v96, v9);
 LABEL_78:
   if ( (v14 & 0x1C40000) != 0 || (v12 & 0x200A0381) != 0 )
   {
@@ -257,9 +257,9 @@ LABEL_49:
   }
 LABEL_46:
   DirtyVisRgnTrackers((struct tagWND *)a1, v22);
-  v78 = (__int64)*a1;
+  v78 = *a1;
   v81 = (void *)ReferenceDwmApiPort(v80, v79);
-  DwmAsyncChildStyleChange(v81, v78, v77, v20);
+  DwmAsyncChildStyleChange(v81, (__int64)v78, v77, v20);
 LABEL_47:
   if ( (v25 & 0x1C40000) != 0 || (v23 & 0x200A0381) != 0 )
   {
@@ -328,9 +328,9 @@ LABEL_88:
   }
 LABEL_85:
   DirtyVisRgnTrackers((struct tagWND *)a1, v31);
-  v102 = (__int64)*a1;
+  v102 = *a1;
   v105 = (void *)ReferenceDwmApiPort(v104, v103);
-  DwmAsyncChildStyleChange(v105, v102, v101, v34);
+  DwmAsyncChildStyleChange(v105, (__int64)v102, v101, v34);
 LABEL_86:
   if ( (v37 & 0x1C40000) != 0 || (v35 & 0x200A0381) != 0 )
   {
@@ -397,9 +397,9 @@ LABEL_64:
     }
 LABEL_61:
     DirtyVisRgnTrackers((struct tagWND *)a1, v46);
-    v87 = (__int64)*a1;
+    v87 = *a1;
     v90 = (void *)ReferenceDwmApiPort(v89, v88);
-    DwmAsyncChildStyleChange(v90, v87, v86, v48);
+    DwmAsyncChildStyleChange(v90, (__int64)v87, v86, v48);
 LABEL_62:
     if ( (v49 & 0x1C40000) != 0 || (v45 & 0x200A0381) != 0 )
     {
@@ -454,9 +454,9 @@ LABEL_72:
     }
 LABEL_69:
     DirtyVisRgnTrackers((struct tagWND *)a1, v56);
-    v92 = (__int64)*a1;
+    v92 = *a1;
     v95 = (void *)ReferenceDwmApiPort(v94, v93);
-    DwmAsyncChildStyleChange(v95, v92, v91, v58);
+    DwmAsyncChildStyleChange(v95, (__int64)v92, v91, v58);
 LABEL_70:
     if ( (v59 & 0x1C40000) != 0 || (v55 & 0x200A0381) != 0 )
     {
@@ -504,9 +504,9 @@ LABEL_56:
         }
 LABEL_53:
         DirtyVisRgnTrackers((struct tagWND *)a1, v64);
-        v82 = (__int64)*a1;
+        v82 = *a1;
         v85 = (void *)ReferenceDwmApiPort(v84, v83);
-        DwmAsyncChildStyleChange(v85, v82, v3, v69);
+        DwmAsyncChildStyleChange(v85, (__int64)v82, v3, v69);
 LABEL_54:
         if ( (v70 & 0x1C40000) != 0 || (v67 & 0x200A0381) != 0 )
         {
@@ -559,7 +559,7 @@ LABEL_34:
   DCEx = _GetDCEx((HWND)a1, v72, 0x10080u);
   *(_QWORD *)a2 = DCEx;
   rcSrc2 = 0LL;
-  v74 = (__int64)DCEx;
+  v74 = DCEx;
   if ( (unsigned int)GreGetClipBox((__int64)DCEx, a2 + 12, 1LL) != 1 )
   {
     if ( *(char *)(*((_QWORD *)a1[17] + 1) + 8LL) >= 0
@@ -568,12 +568,12 @@ LABEL_34:
     {
       if ( v40 )
       {
-        xxxSendEraseBkgnd((struct tagWND *)a1);
+        xxxSendEraseBkgnd((struct tagWND *)a1, v74, v72);
       }
     }
   }
   xxxSendChildNCPaint((struct tagWND *)a1);
-  result = v74;
+  result = (__int64)v74;
   *(_DWORD *)(a2 + 8) = (*((unsigned __int8 *)a1[5] + 17) >> 2) & 1;
   return result;
 }

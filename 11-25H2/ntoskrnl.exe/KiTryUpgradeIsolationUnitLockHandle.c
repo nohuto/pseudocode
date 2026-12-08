@@ -14,17 +14,17 @@ char __fastcall KiTryUpgradeIsolationUnitLockHandle(int *a1, unsigned int a2)
   int v4; // edx
   unsigned __int64 v5; // rax
   unsigned __int64 *v6; // r10
-  __int64 *v7; // rdi
+  struct _SINGLE_LIST_ENTRY *v7; // rdi
   __int64 v8; // r8
   unsigned int v9; // r11d
   __int64 v10; // rdx
-  __int64 v11; // r9
+  __int64 Next; // r9
   __int64 v12; // rcx
   __int64 v14; // [rsp+30h] [rbp-10h] BYREF
   unsigned __int64 v15; // [rsp+38h] [rbp-8h] BYREF
   unsigned int v16; // [rsp+60h] [rbp+20h] BYREF
   int v17; // [rsp+70h] [rbp+30h] BYREF
-  __int64 *v18; // [rsp+78h] [rbp+38h] BYREF
+  struct _SINGLE_LIST_ENTRY *v18; // [rsp+78h] [rbp+38h] BYREF
 
   v2 = 0;
   v3 = a2;
@@ -41,22 +41,22 @@ char __fastcall KiTryUpgradeIsolationUnitLockHandle(int *a1, unsigned int a2)
   LODWORD(v8) = 0;
   v9 = v16;
   v10 = 0LL;
-  v11 = *v18;
+  Next = (__int64)v18->Next;
   if ( v16 )
   {
     v12 = v14;
     do
     {
-      if ( *(_QWORD *)v12 == v11 )
+      if ( *(_QWORD *)v12 == Next )
       {
         v8 = (unsigned int)(v8 + 1);
         if ( (_DWORD)v8 == v17 )
         {
-          v11 = -1LL;
+          Next = -1LL;
         }
         else
         {
-          v11 = v7[v8];
+          Next = (__int64)v7[v8].Next;
         }
       }
       else

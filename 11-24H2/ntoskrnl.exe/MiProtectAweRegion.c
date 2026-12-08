@@ -89,7 +89,7 @@ __int64 __fastcall MiProtectAweRegion(unsigned __int64 a1, unsigned __int64 a2, 
   ULONG_PTR v57; // rbx
   int v58; // esi
   int v59; // [rsp+30h] [rbp-D8h]
-  __int64 p_Blink; // [rsp+38h] [rbp-D0h]
+  _KPROCESS *v60; // [rsp+38h] [rbp-D0h]
   int v61; // [rsp+40h] [rbp-C8h]
   int v62; // [rsp+44h] [rbp-C4h]
   int v63; // [rsp+48h] [rbp-C0h]
@@ -117,7 +117,7 @@ __int64 __fastcall MiProtectAweRegion(unsigned __int64 a1, unsigned __int64 a2, 
   v65 = 0LL;
   ProcessorFlushList = 0LL;
   Process = CurrentThread->ApcState.Process;
-  p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+  v60 = (_KPROCESS *)((char *)Process + 1024);
   v8 = a3;
   v59 = 1;
   v9 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -194,7 +194,7 @@ __int64 __fastcall MiProtectAweRegion(unsigned __int64 a1, unsigned __int64 a2, 
   if ( v23 )
   {
 LABEL_26:
-    MiUnlockAweVadsShared((__int64)CurrentThread, v11);
+    MiUnlockAweVadsShared(CurrentThread, v11);
     return 3221225496LL;
   }
 LABEL_22:
@@ -211,7 +211,7 @@ LABEL_28:
     v64 = 1;
   }
 LABEL_30:
-  MiUnlockAweVadsShared((__int64)CurrentThread, v11);
+  MiUnlockAweVadsShared(CurrentThread, v11);
   v62 = *v19 & 0x600000;
   v69 = *(_QWORD *)(v14 + 16);
   v61 = 0;
@@ -254,7 +254,7 @@ LABEL_30:
   v35 = 0LL;
   v76 = v9;
   v36 = v9;
-  v37 = MiLockWorkingSetShared(p_Blink);
+  v37 = MiLockWorkingSetShared(v60);
   v77 = v37;
   if ( v9 <= v78 )
   {
@@ -280,11 +280,11 @@ LABEL_30:
           }
           v34 = 0LL;
         }
-        MiUnlockPageTable(p_Blink, valid);
-        MiUnlockWorkingSetShared(p_Blink, v37);
-        MiLockWorkingSetShared(p_Blink);
+        MiUnlockPageTable((__int64)v60, valid);
+        MiUnlockWorkingSetShared((__int64)v60, v37);
+        MiLockWorkingSetShared(v60);
       }
-      valid = MiLockLowestValidPageTableEx(p_Blink, v9, &v72, 0);
+      valid = MiLockLowestValidPageTableEx((__int64)v60, v9, &v72, 0);
       v65 = valid;
       if ( valid == ((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL )
       {
@@ -309,7 +309,7 @@ LABEL_112:
               MiFlushGraphicsPtes(v34, ((__int64)(v35 - v34) >> 3) + 1);
             }
           }
-          MiUnlockPageTable(p_Blink, v65);
+          MiUnlockPageTable((__int64)v60, v65);
         }
         goto LABEL_120;
       }
@@ -429,7 +429,7 @@ LABEL_70:
       {
         *(_QWORD *)v9 = TransitionPte;
 LABEL_81:
-        v50 = p_Blink;
+        v50 = (__int64)v60;
 LABEL_82:
         v51 = (__int64)ProcessorFlushList;
         if ( ProcessorFlushList )
@@ -470,12 +470,12 @@ LABEL_82:
       }
     }
     v54 = v49;
-    v50 = p_Blink;
-    MiRewritePteWithLockBit(p_Blink, 0, (volatile __int64 *)v9, v54);
+    v50 = (__int64)v60;
+    MiRewritePteWithLockBit((__int64)v60, 0, (volatile __int64 *)v9, v54);
     goto LABEL_82;
   }
 LABEL_120:
-  MiUnlockWorkingSetShared(p_Blink, v37);
+  MiUnlockWorkingSetShared((__int64)v60, v37);
   *a5 = v59;
   return 0LL;
 }

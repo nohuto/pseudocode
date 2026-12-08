@@ -18,7 +18,7 @@ void __fastcall EngCloseFNTCache(__int64 a1, __int64 a2)
   __int64 v6; // rdx
   __int64 v7; // rcx
 
-  v2 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96);
+  v2 = *(_QWORD *)(W32GetSessionState(a1) + 96);
   v3 = *(_DWORD *)(v2 + 19592);
   if ( (v3 & 3) != 0 )
   {

@@ -20,19 +20,18 @@ char __fastcall MiLogMdlRangeEvent(_KPROCESS *Process, _QWORD *a2, unsigned __in
   __int64 v10; // rbx
   __int64 Flink_low; // rdi
   unsigned __int8 CurrentIrql; // r14
-  __int64 v13; // rdx
-  __int64 v14; // rdi
-  _QWORD *v15; // rdx
-  _QWORD *v16; // rax
-  unsigned int v18; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v19; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v20; // [rsp+48h] [rbp-28h]
-  _QWORD v21[2]; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v13; // rdi
+  _QWORD *v14; // rdx
+  _QWORD *v15; // rax
+  _KSCHEDULING_GROUP_POLICY v17; // [rsp+30h] [rbp-40h] BYREF
+  __int128 v18; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v19; // [rsp+48h] [rbp-28h]
+  _QWORD v20[2]; // [rsp+50h] [rbp-20h] BYREF
 
-  v20 = 0LL;
+  v19 = 0LL;
   CurrentThread = (struct _KTHREAD *)*a2;
   v7 = a2;
-  v19 = 0LL;
+  v18 = 0LL;
   v8 = 48LL * (_QWORD)CurrentThread - 0x220000000000LL;
   LOBYTE(CurrentThread) = (*(_QWORD *)(v8 + 40) >> 60) & 7;
   if ( (_BYTE)CurrentThread != 1 )
@@ -70,12 +69,12 @@ LABEL_4:
     LOBYTE(a2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)a2);
   }
-  v18 = 0;
+  v17.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v18);
+      KeYieldProcessorEx(&v17);
     }
     while ( *(__int64 *)(v8 + 24) < 0 );
   }
@@ -87,8 +86,7 @@ LABEL_4:
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v13) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     LOBYTE(CurrentThread) = CurrentIrql;
     __writecr8(CurrentIrql);
@@ -96,22 +94,22 @@ LABEL_4:
 LABEL_21:
   if ( a4 )
   {
-    v14 = v10 | (16 * Flink_low);
+    v13 = v10 | (16 * Flink_low);
     do
     {
-      v15 = v7;
-      *((_QWORD *)&v19 + 1) = *v7;
-      *(_QWORD *)&v19 = v14;
+      v14 = v7;
+      *((_QWORD *)&v18 + 1) = *v7;
+      *(_QWORD *)&v18 = v13;
       do
       {
-        v16 = v7++;
+        v15 = v7++;
         --a4;
       }
-      while ( a4 && *v7 == a5 + *v16 );
-      v21[1] = 24LL;
-      v20 = v7 - v15;
-      v21[0] = &v19;
-      LOBYTE(CurrentThread) = EtwTraceKernelEvent((unsigned int)v21, 1, 536870913, a3, 290462468);
+      while ( a4 && *v7 == a5 + *v15 );
+      v20[1] = 24LL;
+      v19 = v7 - v14;
+      v20[0] = &v18;
+      EtwTraceKernelEvent((__int64)v20, 1u, 0x20000001u, a3, 0x11501B04u);
     }
     while ( a4 );
   }

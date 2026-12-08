@@ -33,7 +33,7 @@ void __fastcall IppNotifyAddressChangeAtPassive(_QWORD *P)
   __int16 v9; // r15
   __int16 v10; // ax
   __int64 v11; // rdx
-  char *v12; // rbx
+  int *v12; // rbx
   int *v13; // r12
   _QWORD *v14; // rbx
   _QWORD *v15; // r12
@@ -134,11 +134,11 @@ void __fastcall IppNotifyAddressChangeAtPassive(_QWORD *P)
     v29 = v23;
     IppScheduleWolWorkItem(0LL, v2, v23);
   }
-  if ( (*(_BYTE *)(v2 + 56) & 0x20) != 0 && (v12 = (char *)(P + 3), *((_DWORD *)P + 6) == 2)
-    || (v12 = (char *)(P + 3), v13 = (int *)(P + 3), !*((_DWORD *)P + 6)) && *(_DWORD *)(v2 + 104) == 2 )
+  if ( (*(_BYTE *)(v2 + 56) & 0x20) != 0 && (v12 = (int *)(P + 3), *((_DWORD *)P + 6) == 2)
+    || (v12 = (int *)(P + 3), v13 = (int *)(P + 3), !*((_DWORD *)P + 6)) && *(_DWORD *)(v2 + 104) == 2 )
   {
     IppScheduleWolWorkItem(0LL, v2, v29 | 0x10);
-    v13 = (int *)v12;
+    v13 = v12;
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( RoReferenceEx((volatile signed __int32 *)(v6 + 19536)) )

@@ -55,12 +55,12 @@ LABEL_5:
                         a1 + 24,
                         (winrt *)(a1 + 56));
       v4 = *(_QWORD *)(a1 + 145);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v4 + 328), v3);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v4 + 328), v3);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));
       winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 24));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
       *(_QWORD *)(a1 + 112) = v4;
-      *(_QWORD *)(a1 + 120) = &CToastCenterExperienceManager::OnDisplayMonitorInfoChanged;
+      *(_QWORD *)(a1 + 120) = CToastCenterExperienceManager::OnDisplayMonitorInfoChanged;
       *(_DWORD *)(a1 + 128) = 0;
       *(_DWORD *)(a1 + 132) = *(_DWORD *)(a1 + 84);
       v5 = operator new(40LL);

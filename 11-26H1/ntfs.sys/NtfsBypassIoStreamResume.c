@@ -39,7 +39,7 @@ __int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _QWORD *a2)
   memset(v4, 0, v6);
   *v4 = 7;
   v7 = *(_FILE_OBJECT **)(v2 + 48);
-  v8 = NtfsDecodeFileObject(a1, (__int64)v7, &v18, v17, &v19, &v20, 0);
+  v8 = NtfsDecodeFileObject(a1, v7, &v18, (_IO_STATUS_BLOCK *)v17, &v19, &v20, 0);
   if ( v8 == 2 )
   {
     v11 = v18;

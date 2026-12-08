@@ -17,7 +17,7 @@ _RTL_DYNAMIC_HASH_TABLE_ENTRY *__fastcall IPsecGetFwdStateEntry(__int64 a1)
   PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
   unsigned __int64 v5; // rcx
   unsigned __int64 v6; // rcx
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v7; // rbx
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v7; // rbx
   _RTL_DYNAMIC_HASH_TABLE_CONTEXT v9; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&v9, 0, sizeof(v9));

@@ -52,7 +52,7 @@ __int64 PpmIdleRegisterDefaultStates()
       v4 = 2LL;
     }
     PopAcquireRwLockExclusive((struct _KTHREAD *)&PpmIdlePolicyLock);
-    v3 = PopExecuteOnTargetProcessors((__int64)&KeActiveProcessors, (__int64)PpmIdleInstallDefaultStates, v2, v4);
+    v3 = PopExecuteOnTargetProcessors(&KeActiveProcessors, (__int64)PpmIdleInstallDefaultStates, v2, v4);
     PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
     ExFreePoolWithTag((PVOID)v2, 'iMPP');
   }

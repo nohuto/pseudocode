@@ -18,7 +18,7 @@ bool TcpMppEvaluateFootprint()
   __int64 v4; // rdi
   ULONG ActiveProcessorCount; // eax
   __int64 v6; // rdx
-  char v7; // si
+  bool v7; // si
   __int64 v8; // r8
   __int64 v9; // r9
   __int64 v10; // rax

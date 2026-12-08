@@ -25,12 +25,12 @@ char __fastcall CTouchProcessor::GenerateDeparturesForActivePointers(PERESOURCE 
   struct RIMDEV *v3; // r14
   char v4; // r12
   __int64 v5; // rcx
-  PERESOURCE **v6; // r15
-  PERESOURCE *v7; // rsi
-  __int64 **v8; // r13
+  PERESOURCE *v6; // r15
+  PERESOURCE v7; // rsi
+  PERESOURCE *v8; // r13
   __int16 v9; // bx
-  __int64 *v10; // rdx
-  unsigned int v11; // r10d
+  PERESOURCE Flink; // rdx
+  unsigned int ExclusiveWaiters; // r10d
   unsigned int v12; // r8d
   __int64 v13; // rbx
   char *v14; // rbp
@@ -53,46 +53,46 @@ char __fastcall CTouchProcessor::GenerateDeparturesForActivePointers(PERESOURCE 
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 16399);
   }
   CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v23, this + 4, 0LL);
-  v6 = (PERESOURCE **)(this + 10);
+  v6 = this + 10;
   v24 = 0;
-  v7 = (PERESOURCE *)this[10];
-  if ( v7 != this + 10 )
+  v7 = this[10];
+  if ( v7 != (PERESOURCE)(this + 10) )
   {
-    v8 = (__int64 **)(this + 6);
+    v8 = this + 6;
     do
     {
-      v9 = *((_WORD *)v7 + 9);
-      v10 = *v8;
-      LOWORD(v26) = *((_WORD *)v7 + 8);
+      v9 = WORD1(v7->OwnerTable);
+      Flink = *v8;
+      LOWORD(v26) = v7->OwnerTable;
       while ( 1 )
       {
-        if ( v10 == (__int64 *)v8 )
+        if ( Flink == (PERESOURCE)v8 )
         {
           v13 = 0LL;
           goto LABEL_12;
         }
-        v11 = *((_DWORD *)v10 + 10);
+        ExclusiveWaiters = (unsigned int)Flink->ExclusiveWaiters;
         v12 = 0;
-        if ( v11 )
+        if ( ExclusiveWaiters )
         {
           break;
         }
 LABEL_9:
-        v10 = (__int64 *)*v10;
+        Flink = (PERESOURCE)Flink->SystemResourcesList.Flink;
       }
       while ( 1 )
       {
         v5 = 520LL * v12;
-        if ( *(_WORD *)(v5 + v10[29] + 160) == v9 )
+        if ( *(_WORD *)(v5 + *(_QWORD *)&Flink[2].ActiveCount + 160) == v9 )
         {
           break;
         }
-        if ( ++v12 >= v11 )
+        if ( ++v12 >= ExclusiveWaiters )
         {
           goto LABEL_9;
         }
       }
-      v13 = CTouchProcessor::ReferenceFrameInt(v5, (__int64)(v10 - 1));
+      v13 = CTouchProcessor::ReferenceFrameInt(v5, (__int64)&Flink[-1].SpinLock);
 LABEL_12:
       v14 = 0LL;
       if ( !v3 || v13 && *(struct RIMDEV **)(*(_QWORD *)(v13 + 256) + 16LL) == v3 )
@@ -147,11 +147,11 @@ LABEL_12:
       }
       else
       {
-        v7 = (PERESOURCE *)*v7;
+        v7 = (PERESOURCE)v7->SystemResourcesList.Flink;
       }
       v4 = 0;
     }
-    while ( v7 != (PERESOURCE *)v6 );
+    while ( v7 != (PERESOURCE)v6 );
   }
   CInpLockGuardExclusive::~CInpLockGuardExclusive(v23);
   return v24;

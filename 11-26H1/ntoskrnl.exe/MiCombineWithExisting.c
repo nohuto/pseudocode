@@ -29,7 +29,7 @@
 __int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   unsigned __int64 v4; // r13
-  __int64 v5; // r14
+  _KSCHEDULING_GROUP_POLICY v5; // r14
   volatile __int64 *v6; // r15
   unsigned __int64 *v7; // rdi
   volatile unsigned __int64 v8; // rsi
@@ -59,7 +59,7 @@ __int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __i
   __int64 v33; // rdx
   char v34; // r10
   __int64 v35; // r8
-  __int64 v36; // [rsp+30h] [rbp-69h] BYREF
+  _KSCHEDULING_GROUP_POLICY v36; // [rsp+30h] [rbp-69h] BYREF
   __int64 v37; // [rsp+38h] [rbp-61h] BYREF
   unsigned __int64 *v38; // [rsp+40h] [rbp-59h]
   _QWORD *v39; // [rsp+48h] [rbp-51h]
@@ -72,18 +72,18 @@ __int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __i
   __int64 v46[2]; // [rsp+90h] [rbp-9h] BYREF
 
   v4 = *(_QWORD *)(a2 + 16);
-  v5 = a1[14];
+  v5 = (_KSCHEDULING_GROUP_POLICY)a1[14];
   v46[0] = a4;
   v43 = a2;
   v39 = a1;
   v44 = 0LL;
-  v37 = v5;
+  v37 = (__int64)v5;
   v45 = 0LL;
   v6 = (volatile __int64 *)(((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v7 = (unsigned __int64 *)(a3 + 32);
   v38 = (unsigned __int64 *)(a3 + 32);
   v8 = *v6;
-  v36 = *a1;
+  v36 = (_KSCHEDULING_GROUP_POLICY)*a1;
   v40 = MiLockProtoPoolPage(a3 + 32, 0LL);
   if ( !v40 )
   {
@@ -145,12 +145,12 @@ __int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __i
   }
   PrototypePteDirect = MiMakePrototypePteDirect((unsigned __int64)v38);
   WsleContents = MiGetWsleContents(v19, v16);
-  LODWORD(v36) = 0;
+  v36.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v36);
+      KeYieldProcessorEx(&v36);
     }
     while ( *(__int64 *)(v10 - 0x21FFFFFFFFE8LL) < 0 );
   }
@@ -166,13 +166,13 @@ __int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __i
   v23 = PrototypePteDirect | 0x800;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
   {
-    LODWORD(v36) = 1;
+    v36.Value = 1;
     MiIdentifyPfn(v42, 0LL, (unsigned __int64 *)&v44);
     v21 = v40;
   }
   else
   {
-    LODWORD(v36) = 0;
+    v36.Value = 0;
   }
   v24 = *v6;
   v25 = ((unsigned __int64)MiFlags >> 28) & 3;
@@ -232,7 +232,7 @@ LABEL_27:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v37);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v37);
     }
     while ( *(__int64 *)(v30 - 0x21FFFFFFFFE8LL) < 0 );
   }
@@ -249,7 +249,7 @@ LABEL_27:
   }
   _InterlockedAnd64((volatile signed __int64 *)(v30 - 0x21FFFFFFFFE8LL), 0x7FFFFFFFFFFFFFFFuLL);
   MiResolveProtoCombine((ULONG_PTR)v6, v29, v31);
-  if ( (_DWORD)v36 )
+  if ( v36.Value )
   {
     *((_QWORD *)&v45 + 1) = v31;
     v46[0] = (__int64)&v44;

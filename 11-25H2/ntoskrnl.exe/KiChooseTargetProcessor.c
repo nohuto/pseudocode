@@ -27,7 +27,7 @@
  */
 
 __int64 __fastcall KiChooseTargetProcessor(
-        __int64 a1,
+        struct _KPRCB *a1,
         __int64 a2,
         struct _KAFFINITY_EX *a3,
         __int64 a4,
@@ -40,16 +40,16 @@ __int64 __fastcall KiChooseTargetProcessor(
   int v11; // ebx
   __int64 v12; // rax
   __int64 v13; // r15
-  __int64 v14; // rsi
+  struct _KPRCB *v14; // rsi
   __int64 v15; // rcx
   __int64 result; // rax
   __int64 v17; // rdi
-  __int64 v18; // r12
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r12
   __int64 v19; // r15
   __int64 v20; // rax
   __int64 v21; // rax
   int v22; // eax
-  __int64 v23; // rdi
+  _KSCHEDULER_SUBNODE *v23; // rdi
   __int64 v24; // rax
   unsigned __int64 v25; // rcx
   unsigned __int64 v26; // rdx
@@ -70,7 +70,7 @@ __int64 __fastcall KiChooseTargetProcessor(
   unsigned __int16 FirstSetRightGroupMask; // ax
   __int64 v42; // r11
   __int64 v43; // rbx
-  __int64 v44; // rax
+  unsigned __int64 v44; // rax
   char v45; // cl
   unsigned __int64 v46; // rax
   int v47; // edx
@@ -101,15 +101,15 @@ __int64 __fastcall KiChooseTargetProcessor(
   __int64 v72; // rax
   __int64 v73; // rax
   __int64 v74; // rax
-  __int64 v75; // rax
+  __int64 Group; // rax
   unsigned __int64 v76; // rcx
-  unsigned __int64 v77; // rdi
+  unsigned __int64 IdleNonParkedCpuSet; // rdi
   __int64 v78; // rbx
   __int64 v79; // rax
   __int64 v80; // rdx
-  __int64 v81; // r8
-  __int64 v82; // rax
-  char v83; // cl
+  unsigned __int64 v81; // r8
+  unsigned __int64 v82; // rax
+  char GroupIndex; // cl
   unsigned __int64 v84; // rax
   int v85; // edx
   int v86; // eax
@@ -129,7 +129,7 @@ __int64 __fastcall KiChooseTargetProcessor(
   __int64 v100; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v101; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v102; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v103; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned __int64 v103; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v104; // [rsp+68h] [rbp-98h]
   __int64 v105; // [rsp+70h] [rbp-90h]
   __int64 v106; // [rsp+78h] [rbp-88h] BYREF
@@ -143,8 +143,8 @@ __int64 __fastcall KiChooseTargetProcessor(
   __int64 v114; // [rsp+B0h] [rbp-50h]
   __int64 v115; // [rsp+B8h] [rbp-48h]
   __int64 *v116; // [rsp+C0h] [rbp-40h]
-  __int64 v117; // [rsp+C8h] [rbp-38h]
-  __int64 v118; // [rsp+D0h] [rbp-30h] BYREF
+  struct _KPRCB *v117; // [rsp+C8h] [rbp-38h]
+  _KSCHEDULER_SUBNODE *v118; // [rsp+D0h] [rbp-30h] BYREF
   __int64 v119; // [rsp+D8h] [rbp-28h] BYREF
   __int64 v120; // [rsp+E0h] [rbp-20h] BYREF
   unsigned __int64 v121; // [rsp+E8h] [rbp-18h]
@@ -176,16 +176,16 @@ __int64 __fastcall KiChooseTargetProcessor(
     {
       v12 = *(unsigned int *)(v8 + 536);
       LODWORD(v12) = v12 & 0x7FFFFFFF;
-      v117 = *((_QWORD *)&KiProcessorBlock + v12);
-      v13 = v117;
-      v14 = KiTryLocalThreadSchedule(a1, v117, v8, a3, (__int64)&v96);
+      v117 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + v12);
+      v13 = (__int64)v117;
+      v14 = (struct _KPRCB *)KiTryLocalThreadSchedule((__int64)a1, (__int64)v117, v8, a3, (__int64)&v96);
       if ( !v14 )
       {
         break;
       }
 LABEL_3:
       KiAcquirePrcbLocksForIsolationUnit(v14, v11, (unsigned __int64 *)&v100);
-      if ( (unsigned int)KiIsIsolationUnitIdleByHandle(&v100) && (*(_BYTE *)(v14 + 35) & 0x10) == 0 )
+      if ( (unsigned int)KiIsIsolationUnitIdleByHandle(&v100) && (v14->IdleState & 0x10) == 0 )
       {
         v15 = v106;
         result = v100;
@@ -197,19 +197,19 @@ LABEL_3:
     }
     memset_0(&v127.8, 0, sizeof(v127.8));
     v17 = *(_QWORD *)(v10 + 192);
-    v18 = *(_QWORD *)(a1 + 192);
+    SchedulerSubNode = a1->SchedulerSubNode;
     v19 = *(_QWORD *)(v13 + 192);
     v112 = 0LL;
     v14 = 0LL;
     v20 = *(unsigned __int16 *)(v17 + 138);
     v119 = 0LL;
     v105 = v17;
-    v116 = (__int64 *)v18;
+    v116 = (__int64 *)SchedulerSubNode;
     v115 = *((_QWORD *)&KeNodeBlock + v20);
     v21 = *(unsigned __int16 *)(v19 + 138);
     *(_QWORD *)&v127.Count = 2097153LL;
     v114 = *((_QWORD *)&KeNodeBlock + v21);
-    v113 = *((_QWORD *)&KeNodeBlock + *(unsigned __int16 *)(v18 + 138));
+    v113 = *((_QWORD *)&KeNodeBlock + SchedulerSubNode->Affinity.Reserved[0]);
     memset_0(&v127.8, 0, sizeof(v127.8));
     KiCopyAffinityEx(&v127, v127.Size, a3);
     v99 = v11;
@@ -230,7 +230,7 @@ LABEL_3:
       if ( v105 )
       {
         memset_0(Destination, 0, sizeof(Destination));
-        v23 = v105;
+        v23 = (_KSCHEDULER_SUBNODE *)v105;
         v24 = *(unsigned __int16 *)(v105 + 136);
         if ( (unsigned __int16)v24 >= a3->Count )
         {
@@ -261,13 +261,13 @@ LABEL_62:
             v26 = v121;
           }
           v27 = v101;
-          if ( (v101 & *(_QWORD *)(v23 + 24)) != 0 )
+          if ( (v101 & v23->IdleSmtSet) != 0 )
           {
             if ( !(_BYTE)v96 || (unsigned int)__popcnt(v26) >= KiPerfIsoEnabled )
             {
-              v27 = v101 & *(_QWORD *)(v23 + 24);
+              v27 = v101 & v23->IdleSmtSet;
 LABEL_16:
-              RtlCopyVolatileMemory(Destination, (const volatile void *)(v23 + 576), 0x40uLL);
+              RtlCopyVolatileMemory(Destination, &v23->ModuleShareCounts, 0x40uLL);
               v28 = KiReduceAffinityToRankListMinimums(v27, (__int64)Destination);
               v10 = v104;
               v29 = 0LL;
@@ -277,7 +277,7 @@ LABEL_16:
               {
                 goto LABEL_17;
               }
-              if ( v14 && (v28 & *(_QWORD *)(v14 + 200)) != 0 )
+              if ( v14 && (v28 & v14->GroupSetMember) != 0 )
               {
                 v11 = v99;
                 i = v99;
@@ -286,10 +286,10 @@ LABEL_68:
                 goto LABEL_3;
               }
               v44 = v28 & *(_QWORD *)(v104 + 36448);
-              if ( (v30 & *(_QWORD *)(v104 + 36448)) == 0 && (!v14 || (v44 = v30 & *(_QWORD *)(v14 + 36448)) == 0) )
+              if ( (v30 & *(_QWORD *)(v104 + 36448)) == 0 && (!v14 || (v44 = v30 & v14->CoreProcessorSet) == 0) )
               {
                 v44 = *(_QWORD *)(v104 + 36472) & v30;
-                if ( !v44 && (!v14 || (v44 = *(_QWORD *)(v14 + 36448) & v30) == 0) )
+                if ( !v44 && (!v14 || (v44 = v14->CoreProcessorSet & v30) == 0) )
                 {
                   if ( (KiCacheAwareScheduling & 1) == 0 )
                   {
@@ -312,9 +312,9 @@ LABEL_17:
                   {
                     if ( v14 )
                     {
-                      if ( (*(_QWORD *)(v14 + 36464) & v30) != 0 )
+                      if ( (v14->LLCMask & v30) != 0 )
                       {
-                        v30 &= *(_QWORD *)(v14 + 36464);
+                        v30 &= v14->LLCMask;
                       }
                       v101 = v30;
                     }
@@ -329,11 +329,11 @@ LABEL_17:
           }
           else if ( !(_BYTE)v96 )
           {
-            if ( *(_QWORD *)(a1 + 192) != v23 )
+            if ( a1->SchedulerSubNode != v23 )
             {
               goto LABEL_16;
             }
-            KiReduceByEffectiveIdleSmtSet(a1, &v101);
+            KiReduceByEffectiveIdleSmtSet((__int64)a1, &v101);
             goto LABEL_62;
           }
         }
@@ -364,7 +364,7 @@ LABEL_39:
           v70 = *(unsigned __int16 *)(v43 + 136);
           if ( (unsigned __int16)v70 < a3->Count && a3->Bitmap[v70] != v42 )
           {
-            v71 = KiSelectIdleProcessor(a3, a1, v104, v43, v42, (char *)&v96);
+            v71 = KiSelectIdleProcessor(a3, (__int64)a1, v104, v43, v42, (char *)&v96);
             v29 = 0LL;
             v10 = v71;
             if ( v71 )
@@ -397,7 +397,7 @@ LABEL_18:
     {
       goto LABEL_20;
     }
-    v48 = v117;
+    v48 = (__int64)v117;
     v10 = 0LL;
     memset((char *)&v122[1] + 8, 0, 24);
     v49 = (*(unsigned __int8 *)(v114 + 10) >> 3) & 1;
@@ -430,7 +430,7 @@ LABEL_95:
             v73 = *(unsigned __int16 *)(v58 + 136);
             if ( (unsigned __int16)v73 < a3->Count && a3->Bitmap[v73] != v57 )
             {
-              v74 = KiSelectIdleProcessor(a3, a1, v104, v58, v57, (char *)&v96);
+              v74 = KiSelectIdleProcessor(a3, (__int64)a1, v104, v58, v57, (char *)&v96);
               v29 = 0LL;
               v10 = v74;
               if ( v74 )
@@ -503,9 +503,9 @@ LABEL_93:
       }
       goto LABEL_95;
     }
-    if ( *(_QWORD *)(a1 + 192) == v19 )
+    if ( a1->SchedulerSubNode == (_KSCHEDULER_SUBNODE *)v19 )
     {
-      KiReduceByEffectiveIdleSmtSet(a1, &v102);
+      KiReduceByEffectiveIdleSmtSet((__int64)a1, &v102);
       goto LABEL_89;
     }
 LABEL_101:
@@ -552,7 +552,7 @@ LABEL_101:
 LABEL_106:
     v65 = v99;
 LABEL_107:
-    v18 = (__int64)v116;
+    SchedulerSubNode = (_KSCHEDULER_SUBNODE *)v116;
     v11 = v65;
     i = v65;
     if ( v10 )
@@ -561,7 +561,7 @@ LABEL_107:
     }
     v31 = v105;
 LABEL_20:
-    if ( v18 == v31 || v18 == v19 )
+    if ( SchedulerSubNode == (_KSCHEDULER_SUBNODE *)v31 || SchedulerSubNode == (_KSCHEDULER_SUBNODE *)v19 )
     {
       goto LABEL_21;
     }
@@ -578,43 +578,43 @@ LABEL_20:
     i = v11;
     while ( 2 )
     {
-      if ( !v18 )
+      if ( !SchedulerSubNode )
       {
         goto LABEL_168;
       }
       memset_0(v130, 0, sizeof(v130));
-      v75 = *(unsigned __int16 *)(v18 + 136);
-      if ( (unsigned __int16)v75 >= a3->Count )
+      Group = SchedulerSubNode->Affinity.Group;
+      if ( (unsigned __int16)Group >= a3->Count )
       {
         v76 = 0LL;
       }
       else
       {
-        v76 = a3->Bitmap[v75];
+        v76 = a3->Bitmap[Group];
       }
-      v77 = *(_QWORD *)(v18 + 8);
-      v78 = v76 & v77 & *(_QWORD *)(v18 + 8LL * i + 16);
+      IdleNonParkedCpuSet = SchedulerSubNode->IdleNonParkedCpuSet;
+      v78 = v76 & IdleNonParkedCpuSet & *(&SchedulerSubNode->IdleCpuSet + i);
       v103 = v78;
       if ( !v78 )
       {
         goto LABEL_152;
       }
-      if ( (*(_BYTE *)(v18 + 184) & 1) == 0 )
+      if ( (*(_BYTE *)&SchedulerSubNode->Flags & 1) == 0 )
       {
         goto LABEL_156;
       }
-      if ( (_BYTE)v96 && KiFindRankBiasedIdleSmtSet(v18, &v103) )
+      if ( (_BYTE)v96 && KiFindRankBiasedIdleSmtSet((__int64)SchedulerSubNode, &v103) )
       {
 LABEL_151:
         v78 = v103;
         goto LABEL_156;
       }
       v78 = v103;
-      if ( (v103 & *(_QWORD *)(v18 + 24)) != 0 )
+      if ( (v103 & SchedulerSubNode->IdleSmtSet) != 0 )
       {
-        if ( !(_BYTE)v96 || (unsigned int)__popcnt(v77) >= KiPerfIsoEnabled )
+        if ( !(_BYTE)v96 || (unsigned int)__popcnt(IdleNonParkedCpuSet) >= KiPerfIsoEnabled )
         {
-          v78 = v103 & *(_QWORD *)(v18 + 24);
+          v78 = v103 & SchedulerSubNode->IdleSmtSet;
           goto LABEL_156;
         }
         goto LABEL_152;
@@ -625,25 +625,25 @@ LABEL_152:
         v10 = 0LL;
         goto LABEL_166;
       }
-      if ( *(_QWORD *)(a1 + 192) == v18 )
+      if ( a1->SchedulerSubNode == SchedulerSubNode )
       {
-        KiReduceByEffectiveIdleSmtSet(a1, &v103);
+        KiReduceByEffectiveIdleSmtSet((__int64)a1, &v103);
         goto LABEL_151;
       }
 LABEL_156:
-      RtlCopyVolatileMemory(v130, (const volatile void *)(v18 + 576), 0x40uLL);
+      RtlCopyVolatileMemory(v130, &SchedulerSubNode->ModuleShareCounts, 0x40uLL);
       v79 = KiReduceAffinityToRankListMinimums(v78, (__int64)v130);
       v80 = v79;
       v103 = v79;
-      if ( (v79 & *(_QWORD *)(a1 + 200)) != 0 )
+      if ( (v79 & a1->GroupSetMember) != 0 )
       {
-        v10 = a1;
+        v10 = (__int64)a1;
         v29 = 0LL;
       }
       else
       {
-        v81 = v79 & *(_QWORD *)(a1 + 36448);
-        if ( v81 || (v81 = v79 & *(_QWORD *)(a1 + 36472)) != 0 )
+        v81 = v79 & a1->CoreProcessorSet;
+        if ( v81 || (v81 = v79 & a1->GroupModuleProcessorSet) != 0 )
         {
           v103 = v81;
         }
@@ -652,29 +652,30 @@ LABEL_156:
           v81 = v79;
           if ( (KiCacheAwareScheduling & 1) != 0 )
           {
-            v82 = v79 & *(_QWORD *)(a1 + 36464);
-            if ( (v80 & *(_QWORD *)(a1 + 36464)) != 0 )
+            v82 = v79 & a1->LLCMask;
+            if ( (v80 & a1->LLCMask) != 0 )
             {
-              v103 = v80 & *(_QWORD *)(a1 + 36464);
+              v103 = v80 & a1->LLCMask;
               v81 = v82;
             }
           }
         }
-        v83 = *(_BYTE *)(a1 + 209);
+        GroupIndex = a1->GroupIndex;
         v29 = 0LL;
-        _BitScanForward64(&v84, __ROR8__(v81, v83));
-        v85 = *(unsigned __int8 *)(a1 + 208) << 6;
+        _BitScanForward64(&v84, __ROR8__(v81, GroupIndex));
+        v85 = a1->Group << 6;
         v111 = v84;
-        v10 = *((_QWORD *)&KiProcessorBlock + *((unsigned int *)qword_140F23608 + (((_BYTE)v84 + v83) & 0x3Fu) + v85));
+        v10 = *((_QWORD *)&KiProcessorBlock
+              + *((unsigned int *)qword_140F23608 + (((_BYTE)v84 + GroupIndex) & 0x3Fu) + v85));
       }
       if ( v10 )
       {
         break;
       }
 LABEL_166:
-      if ( v127.Count > *(_WORD *)(v18 + 136) )
+      if ( v127.Count > SchedulerSubNode->Affinity.Group )
       {
-        v127.Bitmap[*(unsigned __int16 *)(v18 + 136)] &= ~*(_QWORD *)(v18 + 128);
+        v127.Bitmap[SchedulerSubNode->Affinity.Group] &= ~SchedulerSubNode->Affinity.Mask;
       }
 LABEL_168:
       KeInitializeSchedulerSubNodeEnumerationContext(&v123, v113);
@@ -686,15 +687,15 @@ LABEL_168:
         {
           break;
         }
-        v87 = v118;
-        if ( v118 != v18 )
+        v87 = (__int64)v118;
+        if ( v118 != SchedulerSubNode )
         {
-          v88 = *(unsigned __int16 *)(v118 + 136);
+          v88 = v118->Affinity.Group;
           if ( (unsigned __int16)v88 < a3->Count )
           {
             if ( a3->Bitmap[v88] )
             {
-              v89 = KiSelectIdleProcessor(a3, a1, v104, v118, 0LL, (char *)&v96);
+              v89 = KiSelectIdleProcessor(a3, (__int64)a1, v104, (__int64)v118, 0LL, (char *)&v96);
               v29 = 0LL;
               v10 = v89;
               if ( v89 )
@@ -758,7 +759,7 @@ LABEL_21:
                     {
                       if ( a3->Bitmap[v94] )
                       {
-                        v10 = KiSelectIdleProcessor(a3, a1, v104, v120, 0LL, (char *)&v96);
+                        v10 = KiSelectIdleProcessor(a3, (__int64)a1, v104, v120, 0LL, (char *)&v96);
                         if ( v10 )
                         {
                           goto LABEL_197;
@@ -779,7 +780,7 @@ LABEL_21:
               }
 LABEL_197:
               i = v11;
-              v14 = v10;
+              v14 = (struct _KPRCB *)v10;
               if ( v10 )
               {
                 goto LABEL_127;
@@ -797,7 +798,7 @@ LABEL_197:
       }
     }
 LABEL_25:
-    v14 = v10;
+    v14 = (struct _KPRCB *)v10;
     if ( v10 )
     {
 LABEL_127:

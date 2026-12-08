@@ -13,14 +13,14 @@ __int64 __fastcall std::vector<winrt::com_ptr<IApplicationView>>::_Change_array(
         __int64 a3,
         __int64 a4)
 {
-  __int64 *v4; // rdi
-  __int64 *v9; // rbp
+  RTL_SRWLOCK *v4; // rdi
+  RTL_SRWLOCK *v9; // rbp
   __int64 result; // rax
 
-  v4 = *(__int64 **)a1;
+  v4 = *(RTL_SRWLOCK **)a1;
   if ( *(_QWORD *)a1 )
   {
-    v9 = *(__int64 **)(a1 + 8);
+    v9 = *(RTL_SRWLOCK **)(a1 + 8);
     while ( v4 != v9 )
     {
       winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(v4++);

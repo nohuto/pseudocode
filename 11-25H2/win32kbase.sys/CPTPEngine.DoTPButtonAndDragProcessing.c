@@ -26,17 +26,17 @@ void __fastcall CPTPEngine::DoTPButtonAndDragProcessing(
   int v6; // r15d
   int v7; // r12d
   LONG x; // ecx
-  BOOL v10; // edx
+  _BOOL8 v10; // rdx
   struct tagPOINT v11; // r13
   unsigned int v12; // ebp
   int v13; // eax
   LONG v14; // r9d
   int v15; // ecx
-  int v16; // esi
+  LONG v16; // esi
   bool v17; // zf
   __int64 v18; // r9
   LONG v19; // eax
-  unsigned int v20; // ecx
+  LONG v20; // ecx
   __int64 v21; // r9
   unsigned int v22; // r14d
   _DWORD *v23; // rsi
@@ -64,7 +64,7 @@ void __fastcall CPTPEngine::DoTPButtonAndDragProcessing(
   LONG v45; // eax
   int v46; // edx
   LONG v47; // r9d
-  unsigned int v48; // r9d
+  LONG v48; // r9d
   int v49; // ecx
   int v50; // r8d
   int v51; // edx

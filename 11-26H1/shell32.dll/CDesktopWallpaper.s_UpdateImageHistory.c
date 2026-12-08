@@ -23,7 +23,7 @@ __int64 __fastcall CDesktopWallpaper::s_UpdateImageHistory(WCHAR *lpString2)
   WCHAR *v6; // rdi
   unsigned int i; // edi
   unsigned int v8; // edi
-  unsigned __int16 *v9; // r9
+  WCHAR *v9; // r9
   __int64 v10; // rax
   void (__fastcall *bIgnoreCase)(void **); // [rsp+20h] [rbp-E0h]
   LPCWSTR pszPath[3]; // [rsp+30h] [rbp-D0h] BYREF

@@ -24,7 +24,7 @@ __int64 __fastcall BindCtx_SetMode(__int64 a1, __int64 a2, LPBC *a3)
     BindCtx = ((__int64 (__fastcall *)(LPBC, _QWORD *))v5->lpVtbl->SetBindOptions)(v5, v7);
     if ( BindCtx < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)a3);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)a3);
     }
   }
   return (unsigned int)BindCtx;

@@ -37,7 +37,7 @@ struct DXGPRESENTHISTORYTOKENQUEUE *__fastcall ADAPTER_RENDER::GetPresentHistory
   DXGPRESENTHISTORYTOKENQUEUE *v18; // rax
   DXGPRESENTHISTORYTOKENQUEUE *v19; // rsi
 
-  CurrentProcess = PsGetCurrentProcess(this, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessSessionId = PsGetProcessSessionId(CurrentProcess);
   v8 = (const void **)((char *)this + 1016);
   v9 = ProcessSessionId;

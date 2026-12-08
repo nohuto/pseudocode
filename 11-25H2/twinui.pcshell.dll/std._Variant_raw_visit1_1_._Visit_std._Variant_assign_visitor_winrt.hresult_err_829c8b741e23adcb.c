@@ -17,8 +17,8 @@ void __fastcall std::_Variant_raw_visit1<1>::_Visit<std::_Variant_assign_visitor
   __int64 v5; // rdi
   __int64 v6; // rcx
   _QWORD *v7; // rcx
-  __int64 *v8; // rbx
-  __int64 v9; // rdi
+  _EVENT_DATA_DESCRIPTOR *v8; // rbx
+  ULONGLONG v9; // rdi
   __int64 v10; // rbx
 
   if ( a1 )
@@ -35,16 +35,16 @@ void __fastcall std::_Variant_raw_visit1<1>::_Visit<std::_Variant_assign_visitor
       }
       else
       {
-        v8 = (__int64 *)(v5 + 16);
+        v8 = (_EVENT_DATA_DESCRIPTOR *)(v5 + 16);
         *(_DWORD *)(v5 + 12) = *(_DWORD *)(a3 + 12);
         v9 = *(_QWORD *)(a3 + 16);
-        if ( *v8 != v9 )
+        if ( v8->Ptr != v9 )
         {
-          if ( *v8 )
+          if ( v8->Ptr )
           {
-            winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v8);
+            winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v8);
           }
-          *v8 = v9;
+          v8->Ptr = v9;
           Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v8);
         }
       }

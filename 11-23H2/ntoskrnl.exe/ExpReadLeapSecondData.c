@@ -151,7 +151,7 @@ LABEL_21:
   v12 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpLeapSecondDataLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v12 & 2) != 0 && (v12 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpLeapSecondDataLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpLeapSecondDataLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpLeapSecondDataLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

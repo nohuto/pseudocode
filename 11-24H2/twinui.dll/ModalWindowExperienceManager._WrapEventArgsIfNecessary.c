@@ -45,7 +45,7 @@ __int64 __fastcall ModalWindowExperienceManager::_WrapEventArgsIfNecessary(
   _BYTE v25[8]; // [rsp+28h] [rbp-39h] BYREF
   __int64 (__fastcall ***v26)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-31h] BYREF
   __int64 v27; // [rsp+38h] [rbp-29h] BYREF
-  __int64 (__fastcall ***v28)(_QWORD, _QWORD, _QWORD); // [rsp+40h] [rbp-21h] BYREF
+  __int64 (__fastcall ***v28)(_QWORD, GUID *, _QWORD); // [rsp+40h] [rbp-21h] BYREF
   __int64 (__fastcall ***v29)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp-19h] BYREF
   __int64 v30; // [rsp+50h] [rbp-11h] BYREF
   __int64 v31; // [rsp+58h] [rbp-9h] BYREF
@@ -88,7 +88,7 @@ __int64 __fastcall ModalWindowExperienceManager::_WrapEventArgsIfNecessary(
   }
   if ( v10 )
   {
-    v28 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))a2;
+    v28 = a2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v28);
     v26 = 0LL;
     v11 = **a2;

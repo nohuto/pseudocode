@@ -16,54 +16,55 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactDisplay
         HSTRING *a1,
         struct IContact *a2,
         struct Windows::ApplicationModel::Contacts::Internal::IContactsListManager *a3,
-        __int64 a4)
+        __int64 a4,
+        __int64 a5)
 {
-  int v7; // ebx
+  int v8; // ebx
   struct IContactVtbl *lpVtbl; // rax
   HRESULT (__stdcall *QueryInterface)(IContact *, const IID *const, void **); // rbx
-  __int64 v11; // [rsp+20h] [rbp-28h] BYREF
-  const unsigned __int16 *v12[4]; // [rsp+28h] [rbp-20h] BYREF
+  __int64 v12; // [rsp+20h] [rbp-28h] BYREF
+  HSTRING_HEADER v13; // [rsp+28h] [rbp-20h] BYREF
 
-  v7 = Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeContactInfo(
+  v8 = Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeContactInfo(
          (Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation *)a1,
          a2,
          a3);
-  if ( v7 >= 0 )
+  if ( v8 >= 0 )
   {
     lpVtbl = a2->lpVtbl;
-    v11 = 0LL;
+    v12 = 0LL;
     QueryInterface = lpVtbl->QueryInterface;
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v11);
-    v7 = ((__int64 (__fastcall *)(struct IContact *, GUID *, __int64 *))QueryInterface)(
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
+    v8 = ((__int64 (__fastcall *)(struct IContact *, GUID *, __int64 *))QueryInterface)(
            a2,
            &GUID_f312f365_bb77_4c94_802d_8328cee40c08,
-           &v11);
-    if ( v7 >= 0 )
+           &v12);
+    if ( v8 >= 0 )
     {
-      v7 = Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeActionControls(
+      v8 = Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeActionControls(
              (__int64)a1,
-             v11,
+             v12,
              a4);
-      if ( v7 >= 0 )
+      if ( v8 >= 0 )
       {
         if ( WindowsIsStringEmpty(a1[6]) )
         {
-          memset(v12, 0, 24);
-          v7 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
-                 (__int64)v12,
-                 &_ImageBase,
+          memset(&v13, 0, sizeof(v13));
+          v8 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
+                 (__int64)&v13,
+                 (HINSTANCE)&_ImageBase,
                  11313LL);
-          if ( v7 >= 0 )
+          if ( v8 >= 0 )
           {
-            v7 = Microsoft::WRL::Wrappers::HString::Set<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
+            v8 = Microsoft::WRL::Wrappers::HString::Set<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
                    a1 + 6,
-                   v12);
+                   (const unsigned __int16 **)&v13);
           }
-          Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v12);
+          Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v13);
         }
       }
     }
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v11);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
   }
-  return (unsigned int)v7;
+  return (unsigned int)v8;
 }

@@ -15,7 +15,7 @@
 __int64 __fastcall NtfsNotifyChangeDirectory(__int64 a1, _IRP *a2, __int64 a3, __int64 a4, PVOID FsContext)
 {
   _SECURITY_SUBJECT_CONTEXT *PoolWithTag; // rsi
-  __int64 (__fastcall *v9)(); // r14
+  BOOLEAN (__fastcall *v9)(__int64, _QWORD *, _SECURITY_SUBJECT_CONTEXT *); // r14
   int v10; // edi
   int v11; // r12d
   volatile signed __int32 *v12; // rdi
@@ -66,8 +66,7 @@ __int64 __fastcall NtfsNotifyChangeDirectory(__int64 a1, _IRP *a2, __int64 a3, _
     if ( byte_140099E7E )
     {
       if ( !_bittest16((const signed __int16 *)FsContext + 52, 9u)
-        && ((unsigned __int8)PsIsThreadImpersonating((__int64)KeGetCurrentThread())
-         || NtfsEffectiveMode((__int64)a2) == 1) )
+        && ((unsigned __int8)PsIsThreadImpersonating((__int64)KeGetCurrentThread()) || NtfsEffectiveMode(a2) == 1) )
       {
         if ( !PoolWithTag )
         {

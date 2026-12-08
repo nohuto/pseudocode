@@ -15,7 +15,7 @@ bool __fastcall winrt::com_ptr<Windows::Internal::GamingOverlay::IGamingOverlayE
 {
   if ( *a1 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
   }
   return a2(*a3, a4, &winrt::impl::guid_v<Windows::Internal::GamingOverlay::IGamingOverlayExperienceManager>, a1) >= 0;
 }

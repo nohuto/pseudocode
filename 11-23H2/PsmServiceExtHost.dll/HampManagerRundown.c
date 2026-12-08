@@ -44,7 +44,7 @@ void __fastcall HampManagerRundown(struct _HOST_ACTIVITY_MANAGER *a1, __int64 a2
   struct _RM_HAM_ACTIVITY_HOST *j; // rax
   struct _RM_HAM_ACTIVITY_HOST *v13; // rbx
   volatile signed __int64 *v14; // rdx
-  _RTL_SRWLOCK *Ptr; // rcx
+  struct _HOST_ACTIVITY_MANAGER *Ptr; // rcx
   struct _HAM_HOST_DEPENDENCY *k; // rax
   struct _HAM_DEPENDENCY_GROUP *v17; // rax
   __int64 v18; // rdx
@@ -132,10 +132,10 @@ void __fastcall HampManagerRundown(struct _HOST_ACTIVITY_MANAGER *a1, __int64 a2
     HampHostQueueTerminateEx((__int64)j, 3u, 2816, 0LL, 0, 0, 0LL, &v24);
   }
   v14 = 0LL;
-  Ptr = (_RTL_SRWLOCK *)a1;
+  Ptr = a1;
   while ( 1 )
   {
-    v17 = (struct _HAM_DEPENDENCY_GROUP *)HampManagerEnumerateDependencyGroups(Ptr, v14);
+    v17 = (struct _HAM_DEPENDENCY_GROUP *)HampManagerEnumerateDependencyGroups((_RTL_SRWLOCK *)Ptr, v14);
     v19 = (_RTL_SRWLOCK *)v17;
     if ( !v17 )
     {
@@ -152,7 +152,7 @@ void __fastcall HampManagerRundown(struct _HOST_ACTIVITY_MANAGER *a1, __int64 a2
     }
     HampDepGroupReleaseLockExclusive((struct _HAM_DEPENDENCY_GROUP *)v19);
     HampDepGroupRunStateChangeWorker((struct _HAM_DEPENDENCY_GROUP *)v19);
-    Ptr = (_RTL_SRWLOCK *)v19[4].Ptr;
+    Ptr = (struct _HOST_ACTIVITY_MANAGER *)v19[4].Ptr;
     v14 = (volatile signed __int64 *)v19;
   }
   HampManagerAcquireLockShared((_RTL_SRWLOCK *)a1, v18);

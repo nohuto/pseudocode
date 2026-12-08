@@ -19,12 +19,12 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Gami
 {
   int ActivationFactoryByPCWSTR; // eax
   __int64 v7; // r8
-  CWin32ApplicationView *Instance; // rbx
-  CWin32ApplicationView *v9; // rdi
+  struct IUnknown *Instance; // rbx
+  struct IUnknown *v9; // rdi
   __int64 v10; // rbx
   _DWORD v12[4]; // [rsp+20h] [rbp-10h] BYREF
   CWin32ApplicationView *v13; // [rsp+40h] [rbp+10h] BYREF
-  CWin32ApplicationView *v14; // [rsp+58h] [rbp+28h]
+  struct IUnknown *v14; // [rsp+58h] [rbp+28h]
 
   v12[0] = 300647776;
   v12[1] = 988080170;
@@ -38,16 +38,16 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Gami
                                 a4);
   __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
   LOBYTE(v7) = a3;
-  Instance = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISnapAssistViewModelFactory::CreateInstance(
-                                        (__int64)v13,
-                                        a2,
-                                        v7);
+  Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISnapAssistViewModelFactory::CreateInstance(
+                                  (__int64)v13,
+                                  a2,
+                                  v7);
   v14 = Instance;
-  v9 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)Instance);
+  v9 = (struct IUnknown *)__abi_winrt_ptr_ctor(Instance);
   v14 = v9;
-  __abi_winrt_ptr_dtor(Instance);
-  v10 = __abi_winrt_ptr_ctor((__int64)v9);
-  __abi_winrt_ptr_dtor(v9);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)Instance);
+  v10 = __abi_winrt_ptr_ctor(v9);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v9);
   __abi_winrt_ptr_dtor(v13);
   return v10;
 }

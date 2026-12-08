@@ -32,10 +32,7 @@ char __fastcall ExpTryEnterWorkerFactoryAwayMode(_QWORD *Object)
       {
         *((_DWORD *)Object + 102) = v3 | 0x600;
         ObfReferenceObjectWithTag(Object, 'tlfD');
-        KeRegisterObjectNotification(
-          *(_QWORD *)(v2 + 8),
-          (__int64)&ExpWorkerFactoryManagerQueue,
-          (__int64)(Object + 77));
+        KeRegisterObjectNotification(*(_KTIMER **)(v2 + 8), &ExpWorkerFactoryManagerQueue, (__int64)(Object + 77));
       }
     }
   }

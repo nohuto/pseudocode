@@ -17,7 +17,7 @@ void __fastcall EtwCleanupSiloState(_QWORD *P)
   unsigned int i; // edx
   unsigned int j; // esi
   struct _KTHREAD *CurrentThread; // rax
-  signed __int64 *v5; // r14
+  _QWORD *v5; // r14
   __int64 *v6; // rbp
   unsigned int k; // ecx
 
@@ -49,7 +49,7 @@ LABEL_20:
     }
     for ( k = 0; k < 3; ++k )
     {
-      if ( (signed __int64 *)v5[2 * k] != &v5[2 * k] )
+      if ( (_QWORD *)v5[2 * k] != &v5[2 * k] )
       {
         goto LABEL_20;
       }

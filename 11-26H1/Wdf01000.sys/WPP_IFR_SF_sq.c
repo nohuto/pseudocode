@@ -25,7 +25,7 @@ void __fastcall WPP_IFR_SF_sq(
   __int64 v8; // rdi
   unsigned __int64 v11; // rsi
   __int64 v14; // rbp
-  int v15; // eax
+  unsigned int v15; // eax
   bool v16; // zf
   unsigned __int64 v17; // rsi
   __int64 v18; // rax
@@ -36,11 +36,11 @@ void __fastcall WPP_IFR_SF_sq(
   v8 = -1LL;
   v11 = (unsigned __int64)flags >> 16;
   v14 = 5LL;
-  v15 = *(&WPP_GLOBAL_WDF_Control.Characteristics + 16 * v11 + (((flags - 1) >> 5) & 0x7FF));
-  if ( _bittest(&v15, (flags - 1) & 0x1F) )
+  v15 = WPP_GLOBAL_WDF_Control[v11].Control.Flags[((flags - 1) >> 5) & 0x7FF];
+  if ( _bittest((const int *)&v15, (flags - 1) & 0x1F) )
   {
     v17 = v11 << 6;
-    if ( *((_BYTE *)&WPP_GLOBAL_WDF_Control.Flags + v17 + 1) >= level )
+    if ( *(&WPP_GLOBAL_WDF_Control[0].Control.Level + v17) >= level )
     {
       if ( _a1 )
       {
@@ -62,7 +62,7 @@ void __fastcall WPP_IFR_SF_sq(
         v20 = "NULL";
       }
       FxWmiTraceMessage(
-        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control.CurrentIrp + v17),
+        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control[0].Control.Logger + v17),
         43LL,
         traceGuid,
         id,

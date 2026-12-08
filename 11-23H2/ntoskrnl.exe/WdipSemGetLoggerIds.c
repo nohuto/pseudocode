@@ -21,7 +21,7 @@ __int64 WdipSemGetLoggerIds()
   v5 = 0LL;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, L"DiagLog");
-  v0 = EtwQueryTraceHandleByLoggerName((__int64)&DestinationString, &v5);
+  v0 = EtwQueryTraceHandleByLoggerName(&DestinationString, &v5);
   if ( v0 < 0 )
   {
     v1 = 0;
@@ -32,7 +32,7 @@ __int64 WdipSemGetLoggerIds()
   }
   _InterlockedExchange(&WdipDiagLoggerId, v1);
   RtlInitUnicodeString(&DestinationString, L"WdiContextLog");
-  result = EtwQueryTraceHandleByLoggerName((__int64)&DestinationString, &v5);
+  result = EtwQueryTraceHandleByLoggerName(&DestinationString, &v5);
   if ( (int)result < 0 )
   {
     v3 = 0;

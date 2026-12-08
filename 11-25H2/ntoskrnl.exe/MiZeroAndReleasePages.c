@@ -104,7 +104,7 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, char a2, c
       --v11[2];
       if ( (HIWORD(*(_DWORD *)(v12 + 32)) & 0xC0) == 0xC0 )
       {
-        MiSetOriginalPtePfnFromFreeList((__int64 *)(v12 + 16));
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v12 + 16));
         v32 = MiPfnBestZeroAttribute(v12, 1);
         MiChangePageAttribute(v12, v32);
       }
@@ -134,7 +134,7 @@ LABEL_12:
       }
       else
       {
-        MiZeroLargePage(0, v12, i, BYTE2(v25) >> 6, v35 == 2);
+        MiZeroLargePage(0LL, v12, i, BYTE2(v25) >> 6, v35 == 2);
       }
       v26 = &v37[3 * i];
       v27 = (unsigned __int64 *)v26[1];

@@ -26,7 +26,7 @@ __int64 __fastcall CLineGeometry::GetShapeDataCore(
   signed __int32 v8; // eax
   struct ID2D1SimplifiedGeometrySink *v9; // rbx
   CPathSegmentsShape *v10; // rax
-  CPathSegmentsShape *v11; // rdi
+  CRectanglesShape *v11; // rdi
   unsigned int v13; // [rsp+20h] [rbp-38h]
   struct CPathData *v14[2]; // [rsp+30h] [rbp-28h] BYREF
   size_t v15[3]; // [rsp+40h] [rbp-18h] BYREF
@@ -37,7 +37,8 @@ __int64 __fastcall CLineGeometry::GetShapeDataCore(
   v5 = (CPolygonBuilder *)MIDL_user_allocate(0x48uLL);
   if ( v5 )
   {
-    *(_OWORD *)v15 = 0uLL;
+    v15[0] = 0LL;
+    v15[1] = 0LL;
     v5 = (CPolygonBuilder *)CPathData::CPathData((__int64)v5, g_DeviceManager, v15);
   }
   Microsoft::WRL::ComPtr<CPathData>::operator=(v14, v5);

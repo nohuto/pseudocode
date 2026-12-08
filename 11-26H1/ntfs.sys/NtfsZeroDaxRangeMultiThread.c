@@ -137,7 +137,7 @@ LABEL_19:
   v38 = 0LL;
   KeInitializeEvent((PRKEVENT)&Event[1], NotificationEvent, 0);
   LODWORD(Event[0]) = a1;
-  NtfsAcquireSharedFcb(a2, *(_QWORD *)(a3 + 184), a3, 0);
+  NtfsAcquireSharedFcb((GUID *)a2, *(_QWORD *)(a3 + 184), a3, 0);
   v19 = a3;
   *(_QWORD *)(a2 + 544) = a3;
   v20 = 0LL;

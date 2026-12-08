@@ -30,7 +30,7 @@ __int64 __fastcall CActivationErrorPopupCommand::get_Label(
   v11 = 0LL;
   v10 = 0;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          *((_DWORD *)this + 6),
          a3,
          (const unsigned __int16 **)&v11,

@@ -32,7 +32,7 @@ void __fastcall lambda_7814559f2e5978e3931afcf6062d6abe_::operator()(
   if ( v9
     && !(unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View(a3) )
   {
-    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(a3);
+    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((struct IUnknown *)a3);
     v7 = (Microsoft::WRL::Details::WeakReferenceImpl *)((char *)*a1 + 24);
     if ( NetworkConnectivityLevel == 1 )
     {

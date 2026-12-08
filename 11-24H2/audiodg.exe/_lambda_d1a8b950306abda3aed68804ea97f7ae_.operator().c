@@ -54,11 +54,11 @@ __int64 __fastcall lambda_d1a8b950306abda3aed68804ea97f7ae_::operator()(__int64 
   int v31; // [rsp+90h] [rbp+37h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
   }
   Frequency.QuadPart = 0LL;
   QueryPerformanceFrequency(&Frequency);
@@ -143,11 +143,11 @@ LABEL_17:
   v24 = v10;
   v11 = OpenServiceW(v10, L"AUDIOSRV", 4u);
   v23 = v11;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
   }
   *(_OWORD *)Buffer = 0LL;
   *(_OWORD *)dwProcessId = 0LL;
@@ -173,12 +173,12 @@ LABEL_28:
       (const char *)0x8000FFFFLL);
     goto LABEL_28;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xDu,
       (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids,
       dwProcessId[3]);

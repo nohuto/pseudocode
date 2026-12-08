@@ -15,56 +15,57 @@ char __fastcall QuietHoursServiceTraceProvider::DisplaySettingsChange::MonitorCo
         char *a3,
         char *a4,
         int *a5,
-        int *a6)
+        int *a6,
+        __int64 a7)
 {
-  __int64 *v10; // rax
-  __int64 v11; // r10
-  const GUID *v12; // r8
-  int v13; // ecx
-  char v15; // [rsp+30h] [rbp-59h] BYREF
-  char v16; // [rsp+31h] [rbp-58h] BYREF
-  char v17; // [rsp+32h] [rbp-57h] BYREF
-  int v18; // [rsp+34h] [rbp-55h] BYREF
-  int v19; // [rsp+38h] [rbp-51h] BYREF
-  _EVENT_DATA_DESCRIPTOR v20; // [rsp+40h] [rbp-49h] BYREF
-  char *v21; // [rsp+60h] [rbp-29h]
-  __int64 v22; // [rsp+68h] [rbp-21h]
-  char *v23; // [rsp+70h] [rbp-19h]
-  __int64 v24; // [rsp+78h] [rbp-11h]
-  char *v25; // [rsp+80h] [rbp-9h]
-  __int64 v26; // [rsp+88h] [rbp-1h]
-  int *v27; // [rsp+90h] [rbp+7h]
-  __int64 v28; // [rsp+98h] [rbp+Fh]
-  int *v29; // [rsp+A0h] [rbp+17h]
-  __int64 v30; // [rsp+A8h] [rbp+1Fh]
+  __int64 *v11; // rax
+  __int64 v12; // r10
+  const GUID *v13; // r8
+  int v14; // ecx
+  char v16; // [rsp+30h] [rbp-59h] BYREF
+  char v17; // [rsp+31h] [rbp-58h] BYREF
+  char v18; // [rsp+32h] [rbp-57h] BYREF
+  int v19; // [rsp+34h] [rbp-55h] BYREF
+  int v20; // [rsp+38h] [rbp-51h] BYREF
+  _EVENT_DATA_DESCRIPTOR v21; // [rsp+40h] [rbp-49h] BYREF
+  char *v22; // [rsp+60h] [rbp-29h]
+  __int64 v23; // [rsp+68h] [rbp-21h]
+  char *v24; // [rsp+70h] [rbp-19h]
+  __int64 v25; // [rsp+78h] [rbp-11h]
+  char *v26; // [rsp+80h] [rbp-9h]
+  __int64 v27; // [rsp+88h] [rbp-1h]
+  int *v28; // [rsp+90h] [rbp+7h]
+  __int64 v29; // [rsp+98h] [rbp+Fh]
+  int *v30; // [rsp+A0h] [rbp+17h]
+  __int64 v31; // [rsp+A8h] [rbp+1Fh]
 
-  v10 = wil::details::static_lazy<QuietHoursServiceTraceProvider>::get(
+  v11 = wil::details::static_lazy<QuietHoursServiceTraceProvider>::get(
           a1,
           (void (__cdecl *)())_lambda_3e99779ae024b4cc2633b5bd58c680c2_::_lambda_invoker_cdecl_);
-  if ( *(_DWORD *)v10[1] > 5u )
+  if ( *(_DWORD *)v11[1] > 5u )
   {
-    LOBYTE(v10) = tlgKeywordOn(v10[1], 0x200000000000LL);
-    if ( (_BYTE)v10 )
+    LOBYTE(v11) = tlgKeywordOn(v11[1], 0x200000000000LL);
+    if ( (_BYTE)v11 )
     {
-      v12 = (const GUID *)(*(_QWORD *)(a1 + 48) + 8LL);
-      v30 = 4LL;
-      v28 = 4LL;
-      v18 = *a6;
-      v26 = 1LL;
-      v24 = 1LL;
-      v13 = *a5;
-      v15 = *a4;
-      v16 = *a3;
-      v17 = *a2;
-      v29 = &v18;
-      v27 = &v19;
-      v25 = &v15;
-      v23 = &v16;
-      v21 = &v17;
-      v19 = v13;
-      v22 = 1LL;
-      LOBYTE(v10) = tlgWriteTransfer_EventWriteTransfer(v11, (unsigned __int8 *)dword_1804BD5A8, v12, 0LL, 7u, &v20);
+      v13 = (const GUID *)(*(_QWORD *)(a1 + 48) + 8LL);
+      v31 = 4LL;
+      v29 = 4LL;
+      v19 = *a6;
+      v27 = 1LL;
+      v25 = 1LL;
+      v14 = *a5;
+      v16 = *a4;
+      v17 = *a3;
+      v18 = *a2;
+      v30 = &v19;
+      v28 = &v20;
+      v26 = &v16;
+      v24 = &v17;
+      v22 = &v18;
+      v20 = v14;
+      v23 = 1LL;
+      LOBYTE(v11) = tlgWriteTransfer_EventWriteTransfer(v12, (unsigned __int8 *)dword_1804BD5A8, v13, 0LL, 7u, &v21);
     }
   }
-  return (char)v10;
+  return (char)v11;
 }

@@ -19,7 +19,7 @@ __int64 __fastcall NtfsAsyncFileLevelTrimCompletionRoutine(__int64 a1, _IRP *a2,
   _ERESOURCE *v10; // rcx
   unsigned int i; // edi
   _IRP *MasterIrp; // rdi
-  int Status; // eax
+  NTSTATUS Status; // eax
   __int64 v14; // rdx
   __int64 v15; // rbx
   __int64 v16; // r13
@@ -30,7 +30,7 @@ __int64 __fastcall NtfsAsyncFileLevelTrimCompletionRoutine(__int64 a1, _IRP *a2,
   __m128i v21; // xmm0
   __int64 v22; // rbx
   __int64 v23; // rdi
-  HANDLE CurrentProcessId; // rax
+  HANDLE CurrentProcessId; // r8
   __int64 v25; // [rsp+78h] [rbp+10h]
 
   if ( *(_WORD *)a3 == 1862 )

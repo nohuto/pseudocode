@@ -10,7 +10,7 @@
 
 unsigned __int8 __fastcall ADAPTER_DISPLAY::OpmValidateAdapterHandle(DXGADAPTER **this, ADAPTER_DISPLAY *a2)
 {
-  ADAPTER_DISPLAY *i; // rax
+  DXGADAPTER *i; // rax
 
   if ( !DXGADAPTER::IsCoreResourceSharedOwner(this[2]) )
   {
@@ -22,9 +22,9 @@ unsigned __int8 __fastcall ADAPTER_DISPLAY::OpmValidateAdapterHandle(DXGADAPTER 
     WdLogSingleEntry1(1LL, 6783LL);
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_OpmI2CMutex.IsOwner()", 6783LL, 0LL, 0LL, 0LL, 0LL);
   }
-  for ( i = this[44]; ; i = *(ADAPTER_DISPLAY **)i )
+  for ( i = this[44]; ; i = *(DXGADAPTER **)i )
   {
-    if ( i == (ADAPTER_DISPLAY *)(this + 44) )
+    if ( i == (DXGADAPTER *)(this + 44) )
     {
       return 0;
     }

@@ -15,21 +15,21 @@
  *     DpiLdaStopAllAdaptersInChain
  */
 
-__int64 __fastcall DpiKsrStopAdapter(__int64 a1, _IRP *a2)
+__int64 __fastcall DpiKsrStopAdapter(PDEVICE_OBJECT a1, _IRP *a2)
 {
-  __int64 v2; // rbx
+  PVOID DeviceExtension; // rbx
   unsigned __int32 v5; // ebp
   __int64 v6; // r14
   __int64 v7; // rdx
   _BYTE v9[8]; // [rsp+20h] [rbp-38h] BYREF
   __int64 v10; // [rsp+28h] [rbp-30h]
 
-  v2 = *(_QWORD *)(a1 + 64);
-  if ( *(_BYTE *)(v2 + 1158)
-    || *(_BYTE *)(v2 + 2716)
-    || *(_BYTE *)(v2 + 2718)
-    || *(_BYTE *)(v2 + 2719)
-    || *(_BYTE *)(v2 + 480) )
+  DeviceExtension = a1->DeviceExtension;
+  if ( *((_BYTE *)DeviceExtension + 1158)
+    || *((_BYTE *)DeviceExtension + 2716)
+    || *((_BYTE *)DeviceExtension + 2718)
+    || *((_BYTE *)DeviceExtension + 2719)
+    || *((_BYTE *)DeviceExtension + 480) )
   {
     return 3221225659LL;
   }
@@ -39,35 +39,35 @@ __int64 __fastcall DpiKsrStopAdapter(__int64 a1, _IRP *a2)
   v6 = v10;
   AcquireMiniportListMutex();
   KeEnterCriticalRegion();
-  if ( *(_BYTE *)(v2 + 484) )
+  if ( *((_BYTE *)DeviceExtension + 484) )
   {
-    DpiCheckForOutstandingD3Requests(v2);
+    DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
   }
-  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v2 + 168), 1u);
-  if ( *(_DWORD *)(v2 + 504) )
+  ExAcquireResourceExclusiveLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
+  if ( *((_DWORD *)DeviceExtension + 126) )
   {
-    DpiLdaStopAllAdaptersInChain(a1, v6);
+    DpiLdaStopAllAdaptersInChain((__int64)a1, v6);
   }
   else
   {
-    DpiFdoStopAdapter(a1, v6);
+    DpiFdoStopAdapter((__int64)a1, v6);
   }
-  if ( v2 && *(_DWORD *)(v2 + 16) == 1953656900 && *(_DWORD *)(v2 + 20) == 2 )
+  if ( DeviceExtension && *((_DWORD *)DeviceExtension + 4) == 1953656900 && *((_DWORD *)DeviceExtension + 5) == 2 )
   {
-    SysMmDestroyAdapter(*(struct SYSMM_ADAPTER **)(v2 + 5832), v7);
+    SysMmDestroyAdapter(*((struct SYSMM_ADAPTER **)DeviceExtension + 729), v7);
   }
-  if ( *(_BYTE *)(v2 + 484) )
+  if ( *((_BYTE *)DeviceExtension + 484) )
   {
-    DpiEnableD3Requests(*(_QWORD *)(v2 + 24));
+    DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
   }
-  ExReleaseResourceLite(*(PERESOURCE *)(v2 + 168));
+  ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
   KeLeaveCriticalRegion();
   ReleaseMiniportListMutex();
   if ( a2 )
   {
     ++a2->CurrentLocation;
     ++a2->Tail.Overlay.CurrentStackLocation;
-    v5 = PoCallDriver(*(PDEVICE_OBJECT *)(v2 + 160), a2);
+    v5 = PoCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 20), a2);
   }
   CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v9);
   return v5;

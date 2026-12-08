@@ -24,13 +24,25 @@ __int64 __fastcall JointDivider::EnsureWindow(HWND *this)
     v9.cbSize = 80;
     memset_0(&v9.style, 0, 0x4CuLL);
     v9.lpfnWndProc = (WNDPROC)CWRLImpWndProc<JointDivider>::s_WndProcBase;
-    v9.hInstance = &_ImageBase;
+    v9.hInstance = (HINSTANCE)&_ImageBase;
     v9.lpszClassName = L"JointDivider";
     CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F84);
     v9.cbWndExtra = 8;
     v9.hCursor = CursorW;
     RegisterClassExW(&v9);
-    CreateWindowExW(0x8000000u, L"JointDivider", 0LL, 0x80000000, 0, 0, 0, 0, this[11], 0LL, &_ImageBase, this);
+    CreateWindowExW(
+      0x8000000u,
+      L"JointDivider",
+      0LL,
+      0x80000000,
+      0,
+      0,
+      0,
+      0,
+      this[11],
+      0LL,
+      (HINSTANCE)&_ImageBase,
+      this);
     v4 = (__int64)this[6];
     if ( !v4 )
     {

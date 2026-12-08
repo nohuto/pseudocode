@@ -17,7 +17,7 @@ char *__fastcall CGroupingStoryboard::_RecordUnionRect(_QWORD *a1, __int64 a2, R
   unsigned int v9; // [rsp+30h] [rbp+8h] BYREF
   unsigned int v10; // [rsp+48h] [rbp+20h] BYREF
 
-  v5 = (*(__int64 (__fastcall **)(_QWORD *))(*a1 + 144LL))(a1);
+  v5 = (*(__int64 (__fastcall **)(_QWORD *, __int64))(*a1 + 144LL))(a1, a2);
   v9 = 0;
   v10 = v5;
   v6 = a1 + 16;

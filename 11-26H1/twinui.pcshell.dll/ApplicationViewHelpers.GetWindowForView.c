@@ -106,7 +106,7 @@ __int64 __fastcall ApplicationViewHelpers::GetWindowForView(
         struct IApplicationView *a2)
 {
   __int64 (__fastcall **v2)(ApplicationViewHelpers *, GUID *, __int64 *); // rax
-  int (__fastcall *v4)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v4)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
   int v5; // eax
   __int64 v6; // rbx
   __int64 (__fastcall **v8)(ApplicationViewHelpers *, GUID *, __int64 *); // rax
@@ -116,7 +116,7 @@ __int64 __fastcall ApplicationViewHelpers::GetWindowForView(
   __int64 (__fastcall *v12)(__int64, __int64 *); // rdi
   int v13; // eax
   __int64 v14; // rbx
-  __int64 (__fastcall *v15)(__int64, __int64, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v15)(__int64, __int64, GUID *, struct IUnknown *); // rdi
   int v16; // eax
   __int64 v17; // rdx
   __int64 v18; // rbx
@@ -124,7 +124,7 @@ __int64 __fastcall ApplicationViewHelpers::GetWindowForView(
   __int64 *v20; // rax
   _QWORD v21[2]; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  __int64 v23; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v23; // [rsp+60h] [rbp+20h] BYREF
   __int64 v24; // [rsp+68h] [rbp+28h] BYREF
   __int64 v25; // [rsp+70h] [rbp+30h] BYREF
   __int64 v26; // [rsp+78h] [rbp+38h] BYREF
@@ -132,9 +132,9 @@ __int64 __fastcall ApplicationViewHelpers::GetWindowForView(
   v2 = *this;
   v21[0] = 0LL;
   v26 = 0LL;
-  v4 = (int (__fastcall *)(ApplicationViewHelpers *, GUID *, __int64 *))*v2;
+  v4 = *v2;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v26);
-  if ( v4((ApplicationViewHelpers *)this, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, &v26) < 0 )
+  if ( (int)v4((ApplicationViewHelpers *)this, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, &v26) < 0 )
   {
     v8 = *this;
     v25 = 0LL;
@@ -165,9 +165,9 @@ __int64 __fastcall ApplicationViewHelpers::GetWindowForView(
       goto LABEL_12;
     }
     v14 = v24;
-    v23 = 0LL;
-    v15 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v24 + 24LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+    v23.lpVtbl = 0LL;
+    v15 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, struct IUnknown *))(*(_QWORD *)v24 + 24LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
     v16 = v15(v14, 5LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, &v23);
     if ( v16 == -2147023728 )
     {
@@ -182,11 +182,11 @@ __int64 __fastcall ApplicationViewHelpers::GetWindowForView(
     }
     else
     {
-      v16 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v23 + 32LL))(v23, v21);
+      v16 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD *))v23.lpVtbl->QueryInterface + 4))(v23.lpVtbl, v21);
       if ( v16 >= 0 )
       {
 LABEL_11:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
 LABEL_12:
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
 LABEL_13:

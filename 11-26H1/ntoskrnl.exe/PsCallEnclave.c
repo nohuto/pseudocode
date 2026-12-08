@@ -185,7 +185,7 @@ LABEL_4:
         ExfTryToWakePushLock((volatile signed __int64 *)v13 + 14);
       }
       KeAbPostRelease((ULONG_PTR)(v13 + 112));
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
       if ( v17 )
       {
         v56 = 0LL;
@@ -195,7 +195,7 @@ LABEL_4:
       EnclaveReturnFrame = -1073741800;
       goto LABEL_32;
     }
-    BaseTrapFrame = (AutoBoost *)PsGetBaseTrapFrame((__int64)CurrentThread, 0LL);
+    BaseTrapFrame = (AutoBoost *)PsGetBaseTrapFrame(CurrentThread, 0LL);
     v56 = BaseTrapFrame;
     --CurrentThread->SpecialApcDisable;
     EnclaveReturnFrame = RtlPrepareEnclaveCall(
@@ -260,7 +260,7 @@ LABEL_66:
         ExfTryToWakePushLock((volatile signed __int64 *)v13 + 14);
       }
       KeAbPostRelease((ULONG_PTR)(v13 + 112));
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
       if ( *(_DWORD *)(v17 + 36) != -1 )
       {
 LABEL_23:
@@ -324,7 +324,7 @@ LABEL_30:
                 ExfTryToWakePushLock((volatile signed __int64 *)v13 + 14);
               }
               KeAbPostRelease((ULONG_PTR)(v13 + 112));
-              KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+              KiLeaveCriticalRegionUnsafe(CurrentThread);
             }
             goto LABEL_32;
           }
@@ -407,13 +407,13 @@ LABEL_30:
               }
               v28 = 0LL;
 LABEL_99:
-              RtlAvlInsertNodeEx((__int64 *)v13 + 13, (unsigned __int64)v28, v26, (_QWORD *)v17);
+              RtlAvlInsertNodeEx((LIST_ENTRY *)(v13 + 104), (unsigned __int64)v28, v26, (_QWORD *)v17);
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13 + 14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
                 ExfTryToWakePushLock((volatile signed __int64 *)v13 + 14);
               }
               KeAbPostRelease((ULONG_PTR)(v13 + 112));
-              KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+              KiLeaveCriticalRegionUnsafe(CurrentThread);
             }
             ++*(_DWORD *)(v17 + 36);
           }
@@ -446,13 +446,13 @@ LABEL_99:
                   *((_BYTE *)v46 + 10) = 1;
                 }
               }
-              RtlAvlRemoveNode((__int64 *)v13 + 13, v17);
+              RtlAvlRemoveNode((struct _LIST_ENTRY *)(v13 + 104), v17);
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13 + 14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
                 ExfTryToWakePushLock((volatile signed __int64 *)v13 + 14);
               }
               KeAbPostRelease((ULONG_PTR)(v13 + 112));
-              KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+              KiLeaveCriticalRegionUnsafe(CurrentThread);
             }
           }
         }
@@ -497,7 +497,7 @@ LABEL_77:
       ExfTryToWakePushLock((volatile signed __int64 *)v13 + 14);
     }
     KeAbPostRelease((ULONG_PTR)(v13 + 112));
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     if ( EnclaveReturnFrame < 0 )
     {
       goto LABEL_32;

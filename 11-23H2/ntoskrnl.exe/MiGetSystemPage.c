@@ -49,7 +49,7 @@ __int64 __fastcall MiGetSystemPage(_QWORD *a1, __int64 a2)
       SchedulerAssist[5] &= v10;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

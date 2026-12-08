@@ -25,12 +25,11 @@ __int64 __fastcall LdrpDecrementModuleLoadCountEx(__int64 a1, __int64 i)
   unsigned int v8; // edi
   _DWORD *SharedData; // rdx
   _BYTE *v10; // rcx
-  int v12; // r9d
-  _BYTE *v13; // rcx
-  int v14; // [rsp+48h] [rbp+10h] BYREF
+  _BYTE *v12; // rcx
+  int v13; // [rsp+48h] [rbp+10h] BYREF
 
   v2 = i;
-  v14 = 0;
+  v13 = 0;
   if ( (_DWORD)i && *(_DWORD *)(*(_QWORD *)(a1 + 152) + 24LL) == 1 )
   {
     return 3221226029LL;
@@ -56,9 +55,9 @@ __int64 __fastcall LdrpDecrementModuleLoadCountEx(__int64 a1, __int64 i)
     RtlpAcquireSRWLockExclusiveContended((volatile signed __int64 *)&LdrpModuleDatatableLock, i);
   }
   v7 = *(_QWORD *)(a1 + 152);
-  v8 = LdrpDecrementNodeLoadCountLockHeld(v7, v2, &v14);
+  v8 = LdrpDecrementNodeLoadCountLockHeld(v7, v2, &v13);
   RtlReleaseSRWLockExclusive(&LdrpModuleDatatableLock);
-  if ( v14 )
+  if ( v13 )
   {
     LdrpAcquireLoaderLock();
     LdrpUnloadNode(v7);
@@ -76,16 +75,15 @@ __int64 __fastcall LdrpDecrementModuleLoadCountEx(__int64 a1, __int64 i)
     {
       if ( RtlGetCurrentServiceSessionId() )
       {
-        v13 = (char *)NtCurrentPeb()->SharedData + 555;
+        v12 = (char *)NtCurrentPeb()->SharedData + 555;
       }
       else
       {
-        v13 = (_BYTE *)(&SharedUserData + 901);
+        v12 = (_BYTE *)(&SharedUserData + 901);
       }
-      if ( (*v13 & 0x20) != 0 )
+      if ( (*v12 & 0x20) != 0 )
       {
-        LOBYTE(v12) = 8;
-        LdrpLogEtwEvent(5282, 0, 0, v12, 0LL, 0LL);
+        LdrpLogEtwEvent(5282, 0LL, 0, 8, 0LL, 0LL);
       }
     }
   }

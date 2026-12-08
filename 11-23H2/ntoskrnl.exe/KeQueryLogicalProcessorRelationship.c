@@ -47,36 +47,36 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   PPROCESSOR_NUMBER v22; // r15
   ULONG ProcessorIndexFromNumber; // ecx
   ULONG v24; // eax
-  unsigned __int16 *v25; // rdi
+  _KSTATIC_AFFINITY_BLOCK *v25; // rdi
   ULONG v26; // edx
   unsigned __int64 v27; // r8
   _WORD *v28; // r9
-  __int64 v29; // r13
+  struct _KPRCB *v29; // r13
   int v30; // eax
   __int64 v31; // r15
-  __int64 v32; // r12
+  unsigned __int64 CoreProcessorSet; // r12
   int v33; // eax
   __int64 v34; // rcx
   bool v35; // al
   int v36; // eax
   int v37; // eax
   unsigned int v38; // eax
-  __int64 v39; // rbx
+  struct _KPRCB *v39; // rbx
   __int64 v40; // r13
-  unsigned __int16 *v41; // r8
-  __int64 v42; // r15
+  unsigned __int16 *p_Count; // r8
+  __int64 Group; // r15
   _PROCESSOR_NUMBER *v43; // r12
   size_t v44; // r8
   unsigned __int16 *v45; // r15
   int v46; // eax
   unsigned __int16 v47; // r9
-  unsigned __int16 Group; // r10
+  unsigned __int16 v48; // r10
   USHORT v49; // r9
   unsigned __int16 v50; // dx
   unsigned int v51; // r8d
   unsigned __int64 v52; // rcx
   unsigned __int16 v53; // r11
-  unsigned __int16 v54; // ax
+  unsigned __int16 Count; // ax
   unsigned __int16 v55; // dx
   unsigned __int64 v56; // r9
   __int64 v57; // rcx
@@ -101,7 +101,7 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   unsigned __int16 v76; // r8
   unsigned __int16 v77; // ax
   unsigned __int16 v78; // r11
-  __int64 v79; // r10
+  unsigned __int64 v79; // r10
   __int64 v80; // rcx
   __int64 v81; // rax
   int v82; // edx
@@ -254,7 +254,7 @@ LABEL_32:
     v91 = 0;
     v24 = KeNumberProcessors_0 - 1;
   }
-  v25 = (unsigned __int16 *)v99[0];
+  v25 = (_KSTATIC_AFFINITY_BLOCK *)v99[0];
   LODWORD(v92) = v24;
   v26 = ProcessorIndexFromNumber;
   v94 = ProcessorIndexFromNumber;
@@ -269,18 +269,18 @@ LABEL_32:
     Size[0] = v99[6];
     while ( 1 )
     {
-      v29 = KiProcessorBlock[ProcessorIndexFromNumber];
+      v29 = (struct _KPRCB *)KiProcessorBlock[ProcessorIndexFromNumber];
       if ( v4 == RelationProcessorPackage || v4 == RelationAll )
       {
-        KiCopyAffinityEx((__int64)v25, v25[1], (unsigned __int16 *)(v29 + 34576));
+        KiCopyAffinityEx(v25, v25->KeFlushTbAffinity.Size, &v29->PackageProcessorSet.Count);
         LODWORD(v102) = 0;
         v89 = 0;
         v30 = KiTryPopulateLogicalProcessorInformation(
-                v25,
+                &v25->KeFlushTbAffinity.Count,
                 v96,
                 v22 != 0LL,
                 3,
-                (__int64)v5,
+                v5,
                 v90,
                 v10,
                 (unsigned int *)&v102,
@@ -310,15 +310,15 @@ LABEL_64:
       {
         if ( v4 == RelationProcessorModule || v4 == RelationAll )
         {
-          KiCopyAffinityEx((__int64)v25, v25[1], (unsigned __int16 *)(v29 + 38416));
+          KiCopyAffinityEx(v25, v25->KeFlushTbAffinity.Size, &v29->ModuleProcessorSet.Count);
           LODWORD(v102) = 0;
           v89 = 0;
           v37 = KiTryPopulateLogicalProcessorInformation(
-                  v25,
+                  &v25->KeFlushTbAffinity.Count,
                   v98,
                   v22 != 0LL,
                   7,
-                  (__int64)v5,
+                  v5,
                   v90,
                   v10,
                   (unsigned int *)&v102,
@@ -348,7 +348,7 @@ LABEL_64:
         }
         v38 = (unsigned int)v7;
         LODWORD(v102) = (_DWORD)v7;
-        if ( *(_DWORD *)(v29 + 34452) <= (unsigned int)v7 )
+        if ( v29->CacheCount <= (unsigned int)v7 )
         {
           goto LABEL_119;
         }
@@ -356,44 +356,44 @@ LABEL_64:
         while ( 2 )
         {
           v40 = v38;
-          v41 = (unsigned __int16 *)(264LL * v38 + v39 + 40632);
+          p_Count = &v39->CacheProcessorSet[v38].Count;
           if ( KiSplitLargeCaches == (_DWORD)v7 )
           {
-            KiCopyAffinityEx((__int64)v25, v25[1], v41);
+            KiCopyAffinityEx(v25, v25->KeFlushTbAffinity.Size, p_Count);
           }
           else
           {
-            v42 = *(unsigned __int8 *)(v39 + 208);
-            LOWORD(Size[2]) = v42;
-            if ( (unsigned __int16)v42 >= *v41 )
+            Group = v39->Group;
+            LOWORD(Size[2]) = Group;
+            if ( (unsigned __int16)Group >= *p_Count )
             {
               v43 = v7;
             }
             else
             {
-              v43 = *(_PROCESSOR_NUMBER **)&v41[4 * v42 + 4];
+              v43 = *(_PROCESSOR_NUMBER **)&p_Count[4 * Group + 4];
             }
-            v44 = 8LL * *v25;
+            v44 = 8LL * v25->KeFlushTbAffinity.Count;
             Size[1] = v43;
-            memset(v25 + 4, 0, v44);
-            *v25 = 1;
-            if ( (_WORD)v42 )
+            memset(&v25->KeSyncContextAffinity.8, 0, v44);
+            v25->KeFlushTbAffinity.Count = 1;
+            if ( (_WORD)Group )
             {
-              if ( v25[1] > (unsigned __int16)v42 )
+              if ( v25->KeFlushTbAffinity.Size > (unsigned __int16)Group )
               {
-                *v25 = v42 + 1;
+                v25->KeFlushTbAffinity.Count = Group + 1;
                 goto LABEL_87;
               }
             }
             else
             {
 LABEL_87:
-              *(_QWORD *)&v25[4 * v42 + 4] |= (unsigned __int64)v43;
+              v25->KeFlushTbAffinity.Bitmap[Group] |= (unsigned __int64)v43;
             }
             v9 = v88;
           }
           v45 = (unsigned __int16 *)v99[v40 + 1];
-          v46 = KiAndAffinityEx(v25, v45, 0LL, 0);
+          v46 = KiAndAffinityEx(&v25->KeFlushTbAffinity.Count, v45, 0LL, 0);
           v7 = 0LL;
           if ( !ProcessorNumber && v46 )
           {
@@ -411,27 +411,27 @@ LABEL_87:
             v7 = 0LL;
             if ( ProcessorNumber )
             {
-              Group = ProcessorNumber->Group;
+              v48 = ProcessorNumber->Group;
             }
             else
             {
-              KeFirstGroupAffinityEx((__int64)&Size[1], v25);
-              Group = Size[2];
+              KeFirstGroupAffinityEx((_GROUP_AFFINITY *)&Size[1], v25);
+              v48 = Size[2];
               v7 = 0LL;
             }
             v49 = 0;
             v50 = 0;
-            if ( *v25 )
+            if ( v25->KeFlushTbAffinity.Count )
             {
               do
               {
-                if ( *(_QWORD *)&v25[4 * v50 + 4] )
+                if ( v25->KeFlushTbAffinity.Bitmap[v50] )
                 {
                   ++v49;
                 }
                 ++v50;
               }
-              while ( v50 < *v25 );
+              while ( v50 < v25->KeFlushTbAffinity.Count );
               v9 = v88;
             }
             v51 = (16 * v49 + 47) & 0xFFFFFFF8;
@@ -445,44 +445,44 @@ LABEL_87:
             {
               v5->Relationship = RelationCache;
               v5->Size = v51;
-              LOWORD(Size[2]) = Group;
-              v5->Processor.Flags = *(_BYTE *)(v39 + 12 * v40 + 34392);
-              v5->Processor.EfficiencyClass = *(_BYTE *)(v39 + 12 * v40 + 34393);
-              v5->Cache.LineSize = *(_WORD *)(v39 + 12 * v40 + 34394);
-              v5->Cache.CacheSize = *(_DWORD *)(v39 + 12 * v40 + 34396);
-              v5->Cache.Type = *(_DWORD *)(v39 + 12 * v40 + 34400);
+              LOWORD(Size[2]) = v48;
+              v5->Processor.Flags = v39->Cache[v40].Level;
+              v5->Processor.EfficiencyClass = v39->Cache[v40].Associativity;
+              v5->Cache.LineSize = v39->Cache[v40].LineSize;
+              v5->Cache.CacheSize = v39->Cache[v40].Size;
+              v5->Cache.Type = v39->Cache[v40].Type;
               v5->Cache.GroupCount = v49;
               *(_OWORD *)&v5->SharedComputeUnit.Reserved[4] = 0LL;
               WORD2(v5->SharedComputeUnit.GroupMasks[0].Mask) = 0;
-              if ( Group >= *v25 )
+              if ( v48 >= v25->KeFlushTbAffinity.Count )
               {
                 v52 = 0LL;
               }
               else
               {
-                v52 = *(_QWORD *)&v25[4 * Group + 4];
+                v52 = v25->KeFlushTbAffinity.Bitmap[v48];
               }
               *(_OWORD *)&v5->SharedComputeUnit.GroupMasks[0].Group = 0LL;
-              v5->Cache.GroupMask.Group = Group;
+              v5->Cache.GroupMask.Group = v48;
               v5->Cache.GroupMask.Mask = v52;
               v53 = 1;
-              v54 = *v25;
+              Count = v25->KeFlushTbAffinity.Count;
               v55 = 0;
               Size[1] = v52;
-              if ( v54 )
+              if ( Count )
               {
                 do
                 {
-                  if ( v55 != Group )
+                  if ( v55 != v48 )
                   {
                     LOWORD(Size[2]) = v55;
-                    if ( v55 >= v54 )
+                    if ( v55 >= Count )
                     {
                       Size[1] = 0LL;
                     }
                     else
                     {
-                      v56 = *(_QWORD *)&v25[4 * v55 + 4];
+                      v56 = v25->KeFlushTbAffinity.Bitmap[v55];
                       Size[1] = v56;
                       if ( v56 )
                       {
@@ -494,10 +494,10 @@ LABEL_87:
                       }
                     }
                   }
-                  v54 = *v25;
+                  Count = v25->KeFlushTbAffinity.Count;
                   ++v55;
                 }
-                while ( v55 < *v25 );
+                while ( v55 < v25->KeFlushTbAffinity.Count );
                 v22 = ProcessorNumber;
               }
               v5 = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)((char *)v5 + v51);
@@ -506,7 +506,7 @@ LABEL_87:
           }
           v38 = (_DWORD)v102 + 1;
           LODWORD(v102) = v38;
-          if ( v38 >= *(_DWORD *)(v39 + 34452) )
+          if ( v38 >= v39->CacheCount )
           {
             v4 = RelationshipType;
             goto LABEL_119;
@@ -514,15 +514,15 @@ LABEL_87:
           continue;
         }
       }
-      KiCopyAffinityEx((__int64)v25, v25[1], (unsigned __int16 *)(v29 + 38080));
+      KiCopyAffinityEx(v25, v25->KeFlushTbAffinity.Size, &v29->DieProcessorSet.Count);
       LODWORD(v102) = 0;
       v89 = 0;
       v36 = KiTryPopulateLogicalProcessorInformation(
-              v25,
+              &v25->KeFlushTbAffinity.Count,
               v97,
               v22 != 0LL,
               5,
-              (__int64)v5,
+              v5,
               v90,
               v10,
               (unsigned int *)&v102,
@@ -552,11 +552,11 @@ LABEL_119:
         goto LABEL_121;
       }
     }
-    v31 = *(unsigned __int8 *)(v29 + 208);
-    v32 = *(_QWORD *)(v29 + 34912);
-    LOWORD(Size[2]) = *(unsigned __int8 *)(v29 + 208);
-    Size[1] = v32;
-    v33 = KeAndGroupAffinityEx(v28, (__int64)&Size[1], 0LL);
+    v31 = v29->Group;
+    CoreProcessorSet = v29->CoreProcessorSet;
+    LOWORD(Size[2]) = v29->Group;
+    Size[1] = CoreProcessorSet;
+    v33 = KeAndGroupAffinityEx(v28, (_GROUP_AFFINITY *)&Size[1], 0LL);
     v7 = 0LL;
     if ( !ProcessorNumber && v33 )
     {
@@ -568,7 +568,7 @@ LABEL_119:
       if ( *(_WORD *)(Size[0] + 2LL) <= (unsigned __int16)v31 )
       {
 LABEL_60:
-        v35 = *(_QWORD *)(v29 + 200) != v32;
+        v35 = v29->GroupSetMember != CoreProcessorSet;
         v10 += 48;
         if ( v10 > v90 )
         {
@@ -584,8 +584,8 @@ LABEL_60:
         *(_OWORD *)((char *)&v5->NumaNode.NodeNumber + 2) = 0LL;
         *(_DWORD *)&v5->SharedComputeUnit.Reserved[10] = 0;
         v5->SharedComputeUnit.GroupMasks[0] = 0LL;
-        v5->Processor.GroupMask[0].Group = *(unsigned __int8 *)(v29 + 208);
-        v5->Processor.GroupMask[0].Mask = *(_QWORD *)(v29 + 34912);
+        v5->Processor.GroupMask[0].Group = v29->Group;
+        v5->Processor.GroupMask[0].Mask = v29->CoreProcessorSet;
         v5 = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)((char *)v5 + 48);
 LABEL_62:
         v9 = v88;
@@ -595,7 +595,7 @@ LABEL_63:
       }
       *(_WORD *)Size[0] = v31 + 1;
     }
-    *(_QWORD *)(v34 + 8 * v31 + 8) |= v32;
+    *(_QWORD *)(v34 + 8 * v31 + 8) |= CoreProcessorSet;
     goto LABEL_60;
   }
 LABEL_121:
@@ -617,7 +617,7 @@ LABEL_121:
       }
       if ( NodePrimarySubNode )
       {
-        KiQuerySubNodeActiveAffinity(NodePrimarySubNode, (__int64)&Size[1], 0LL);
+        KiQuerySubNodeActiveAffinity(NodePrimarySubNode, (_GROUP_AFFINITY *)&Size[1], 0LL);
         v64 = Size[2];
         v65 = 0;
         v66 = Size[1];
@@ -667,22 +667,22 @@ LABEL_168:
       {
         if ( !v70 || *(unsigned __int16 *)(*(_QWORD *)(KiProcessorBlock[v68] + 192) + 138LL) == v69 )
         {
-          KeQueryNodeActiveAffinityEx(v69, v25, 0LL);
+          KeQueryNodeActiveAffinityEx(v69, &v25->KeFlushTbAffinity.Count, 0LL);
           v7 = 0LL;
           v71 = 0;
           v72 = 0;
           v73 = *(unsigned __int8 *)(KeNodeBlock[v69] + 12);
-          if ( *v25 )
+          if ( v25->KeFlushTbAffinity.Count )
           {
             do
             {
-              if ( *(_QWORD *)&v25[4 * v72 + 4] )
+              if ( v25->KeFlushTbAffinity.Bitmap[v72] )
               {
                 ++v71;
               }
               ++v72;
             }
-            while ( v72 < *v25 );
+            while ( v72 < v25->KeFlushTbAffinity.Count );
             v70 = ProcessorNumber;
             if ( v71 )
             {
@@ -701,27 +701,27 @@ LABEL_168:
                 v5->Processor.GroupCount = v71;
                 *(_OWORD *)v5->Group.Reserved = 0LL;
                 *(_WORD *)&v5->SharedComputeUnit.Reserved[12] = 0;
-                if ( (unsigned __int16)v73 >= *v25 )
+                if ( (unsigned __int16)v73 >= v25->KeFlushTbAffinity.Count )
                 {
                   v75 = 0LL;
                 }
                 else
                 {
-                  v75 = *(_QWORD *)&v25[4 * v73 + 4];
+                  v75 = v25->KeFlushTbAffinity.Bitmap[v73];
                 }
                 v5->SharedComputeUnit.GroupMasks[0] = 0LL;
                 v5->Processor.GroupMask[0].Mask = v75;
                 v5->Processor.GroupMask[0].Group = v73;
                 v76 = 0;
-                v77 = *v25;
+                v77 = v25->KeFlushTbAffinity.Count;
                 v78 = 1;
-                if ( *v25 )
+                if ( v25->KeFlushTbAffinity.Count )
                 {
                   do
                   {
                     if ( v76 != (_WORD)v73 && v76 < v77 )
                     {
-                      v79 = *(_QWORD *)&v25[4 * v76 + 4];
+                      v79 = v25->KeFlushTbAffinity.Bitmap[v76];
                       if ( v79 )
                       {
                         v80 = v78++;
@@ -731,10 +731,10 @@ LABEL_168:
                         *((_QWORD *)&v5->Relationship + v81) = v79;
                       }
                     }
-                    v77 = *v25;
+                    v77 = v25->KeFlushTbAffinity.Count;
                     ++v76;
                   }
-                  while ( v76 < *v25 );
+                  while ( v76 < v25->KeFlushTbAffinity.Count );
                   v9 = v88;
                 }
                 v5 = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)((char *)v5 + v74);

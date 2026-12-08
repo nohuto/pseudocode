@@ -60,7 +60,7 @@ BOOLEAN __stdcall CcPinRead(
       v17 = ++v13;
     }
     if ( !(unsigned __int8)CcPinFileData(
-                             (__int64)FileObject,
+                             FileObject,
                              &QuadPart,
                              v11,
                              (SharedCacheMap[38] & 0x200) == 0,

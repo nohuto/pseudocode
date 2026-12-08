@@ -45,10 +45,10 @@ __int64 __fastcall CBrushRenderingEffect::UpdateBitmaps(CBrushRenderingEffect *t
   CCachedImageProducer **v22; // rsi
   __int64 v23; // rcx
   __int64 v24; // rax
-  __int64 (__fastcall *v25)(CCachedVisualImage *__hidden, struct IBitmapRealization **); // r14
+  __int64 (__fastcall *v25)(CCachedVisualImage *, struct IBitmapRealization **); // r14
   DWORD v26; // edi
   _QWORD *v27; // r14
-  struct IBitmapRealization *(__fastcall *v28)(CGlobalCompositionSurfaceInfo *__hidden); // rax
+  struct IBitmapRealization *(__fastcall *v28)(CGlobalCompositionSurfaceInfo *); // rax
   __int64 v29; // rax
   volatile signed __int32 *v30; // rcx
   void (*v31)(void); // rax
@@ -106,7 +106,7 @@ __int64 __fastcall CBrushRenderingEffect::UpdateBitmaps(CBrushRenderingEffect *t
     v17 = v16
         ? (CMILMatrix *)(*((_QWORD *)a2 + 36) + 68LL * (unsigned int)(v16 - 1))
         : (CMILMatrix *)&CMILMatrix::Identity;
-    if ( (char *)v10 == (char *)&CCompositionSurfaceBitmap::SetCompositionMode )
+    if ( v10 == CCompositionSurfaceBitmap::SetCompositionMode )
     {
       if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v9 + 3) )
       {
@@ -117,7 +117,7 @@ __int64 __fastcall CBrushRenderingEffect::UpdateBitmaps(CBrushRenderingEffect *t
       v19 = v17;
       v42 = v15;
       v20 = *(void (__fastcall **)(__int64, unsigned __int8, unsigned int, CMILMatrix *, int, __int64))(*(_QWORD *)v18 + 224LL);
-      if ( (char *)v20 == (char *)&CGlobalCompositionSurfaceInfo::SetCompositionMode )
+      if ( v20 == CGlobalCompositionSurfaceInfo::SetCompositionMode )
       {
         CGlobalCompositionSurfaceInfo::CBindInfo::SetCompositionMode(v18 + 112, v44, 0, v17, v15, v11);
         goto LABEL_20;
@@ -150,7 +150,7 @@ LABEL_20:
     v23 = *((_QWORD *)v8 + 4);
     v24 = *(_QWORD *)v21;
     *((_QWORD *)v8 + 4) = 0LL;
-    v25 = *(__int64 (__fastcall **)(CCachedVisualImage *__hidden, struct IBitmapRealization **))(v24 + 64);
+    v25 = *(__int64 (__fastcall **)(CCachedVisualImage *, struct IBitmapRealization **))(v24 + 64);
     if ( v23 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
@@ -161,7 +161,7 @@ LABEL_20:
       if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v21 + 3) )
       {
         v27 = (_QWORD *)*((_QWORD *)v21 + 3);
-        v28 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *__hidden))(*v27 + 48LL);
+        v28 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *))(*v27 + 48LL);
         if ( v28 == CGlobalCompositionSurfaceInfo::GetRenderingRealization )
         {
           if ( !v27[30] )

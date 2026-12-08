@@ -26,20 +26,19 @@ int __fastcall rimProcessPointerDeviceButtonContact(
   _HIDP_PREPARSED_DATA *PreparsedData; // r13
   LARGE_INTEGER *v10; // rbx
   LARGE_INTEGER v11; // rcx
-  LARGE_INTEGER v12; // r8
-  char v13; // si
-  char v14; // bp
-  __int64 v15; // rax
-  LONG v16; // esi
-  _WORD *v17; // rbp
-  ULONG v18; // eax
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  char v21; // bl
-  _UNKNOWN **v22; // rax
-  char v23; // di
+  char v12; // si
+  char v13; // bp
   __int64 UserSessionState; // rax
-  LARGE_INTEGER v25; // rax
+  LONG v15; // esi
+  _WORD *v16; // rbp
+  ULONG v17; // eax
+  __int64 v18; // rdx
+  char v19; // bl
+  _UNKNOWN **v20; // rax
+  char v21; // di
+  __int64 v22; // rax
+  __int64 v23; // r8
+  LARGE_INTEGER v24; // rax
   LARGE_INTEGER PerformanceCounter; // [rsp+48h] [rbp-40h]
   ULONG UsageLength; // [rsp+98h] [rbp+10h] BYREF
 
@@ -54,27 +53,24 @@ int __fastcall rimProcessPointerDeviceButtonContact(
     v10 = 0LL;
   }
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
-  v13 = 0;
+  v12 = 0;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     v11.QuadPart = WPP_GLOBAL_Control->Flags[0];
     if ( (v11.LowPart & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      v13 = 1;
+      v12 = 1;
     }
   }
-  v14 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-  if ( v13 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  v13 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  if ( v12 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v15 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))W32GetUserSessionState)(
-            (LARGE_INTEGER)v11.QuadPart,
-            WPP_GLOBAL_Control,
-            (LARGE_INTEGER)v12.QuadPart);
+    UserSessionState = W32GetUserSessionState((LARGE_INTEGER)v11.QuadPart, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
+      v12,
       v13,
-      v14,
-      *(void **)(v15 + 20504),
+      *(void **)(UserSessionState + 20504),
       4u,
       1u,
       0x20u,
@@ -82,12 +78,12 @@ int __fastcall rimProcessPointerDeviceButtonContact(
   }
   if ( *(_DWORD *)(v5 + 24) == 7 )
   {
-    v16 = 0;
+    v15 = 0;
   }
   else
   {
     UsageLength = 0x20000;
-    v16 = 0;
+    v15 = 0;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 757);
   }
   if ( !v10 )
@@ -95,40 +91,40 @@ int __fastcall rimProcessPointerDeviceButtonContact(
     UsageLength = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 758);
   }
-  v17 = *(_WORD **)(v5 + 832);
-  v18 = *(_DWORD *)(v5 + 1056);
-  UsageLength = v18;
-  if ( !v17 )
+  v16 = *(_WORD **)(v5 + 832);
+  v17 = *(_DWORD *)(v5 + 1056);
+  UsageLength = v17;
+  if ( !v16 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3132);
-    v18 = UsageLength;
+    v17 = UsageLength;
   }
-  memset(v17, 0, 2LL * v18);
-  if ( HidP_GetUsages(HidP_Input, 9u, 0, v17, &UsageLength, PreparsedData, a3, a4) >= 0 )
+  memset(v16, 0, 2LL * v17);
+  if ( HidP_GetUsages(HidP_Input, 9u, 0, v16, &UsageLength, PreparsedData, a3, a4) >= 0 )
   {
     if ( UsageLength )
     {
-      v19 = UsageLength;
+      v18 = UsageLength;
       do
       {
-        switch ( *v17 )
+        switch ( *v16 )
         {
           case 1:
-            v16 |= 0x16u;
+            v15 |= 0x16u;
             break;
           case 2:
-            v16 |= 0x26u;
+            v15 |= 0x26u;
             break;
           case 3:
-            v16 |= 0x46u;
+            v15 |= 0x46u;
             break;
         }
-        ++v17;
-        --v19;
+        ++v16;
+        --v18;
       }
-      while ( v19 );
+      while ( v18 );
     }
-    if ( (v16 & 4) != 0 )
+    if ( (v15 & 4) != 0 )
     {
       if ( !__CFSHR__(v10[4].LowPart, 2) )
       {
@@ -150,35 +146,35 @@ int __fastcall rimProcessPointerDeviceButtonContact(
     {
       v10[6] = PerformanceCounter;
       v10[302].LowPart = a5;
-      v10[304].LowPart = RIMGetPointerInputType(v5, v19, v20);
-      v10[305].HighPart = v16;
+      v10[304].LowPart = RIMGetPointerInputType(v5, v18, v23);
+      v10[305].HighPart = v15;
       v10[312].LowPart = *(_DWORD *)(v5 + 852);
       v10[314] = *(LARGE_INTEGER *)(v5 + 880);
-      v25 = *(LARGE_INTEGER *)(((*(_DWORD *)(a2 + 168) & 0x2000 | 0x4000uLL) >> 10) + a2);
+      v24 = *(LARGE_INTEGER *)(((*(_DWORD *)(a2 + 168) & 0x2000 | 0x4000uLL) >> 10) + a2);
       v10[295].HighPart |= 1u;
-      v10[306] = v25;
+      v10[306] = v24;
     }
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-    || (v21 = 1, WPP_GLOBAL_Control->Level < 4u) )
+    || (v19 = 1, WPP_GLOBAL_Control->Level < 4u) )
   {
-    v21 = 0;
+    v19 = 0;
   }
-  v22 = &WPP_RECORDER_INITIALIZED;
-  v23 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-  if ( v21 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  v20 = &WPP_RECORDER_INITIALIZED;
+  v21 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  if ( v19 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v19, v20);
-    LODWORD(v22) = WPP_RECORDER_AND_TRACE_SF_(
+    v22 = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
+    LODWORD(v20) = WPP_RECORDER_AND_TRACE_SF_(
                      WPP_GLOBAL_Control->Logger,
+                     v19,
                      v21,
-                     v23,
-                     *(void **)(UserSessionState + 20504),
+                     *(void **)(v22 + 20504),
                      4u,
                      1u,
                      0x21u,
                      (GUID *)&WPP_5bc0abda392a34c906365a746010945a_Traceguids);
   }
-  return (int)v22;
+  return (int)v20;
 }

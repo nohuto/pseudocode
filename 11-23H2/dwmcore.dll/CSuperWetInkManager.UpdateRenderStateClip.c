@@ -21,13 +21,13 @@ bool __fastcall CSuperWetInkManager::UpdateRenderStateClip(
   __m128i v7; // xmm0
   unsigned int v8; // ecx
   bool v9; // cc
-  unsigned int v10; // edx
-  unsigned int v11; // r8d
-  unsigned int v12; // r9d
+  unsigned __int32 v10; // edx
+  ULONG v11; // r8d
+  ULONG v12; // r9d
   unsigned int v13; // eax
-  unsigned int v14; // eax
-  unsigned int v15; // eax
-  unsigned int v16; // eax
+  __int32 v14; // eax
+  ULONG v15; // eax
+  ULONG v16; // eax
   __m128i v18; // [rsp+20h] [rbp-30h] BYREF
   int v19[4]; // [rsp+30h] [rbp-20h] BYREF
 
@@ -39,7 +39,7 @@ bool __fastcall CSuperWetInkManager::UpdateRenderStateClip(
   {
     v18 = *(__m128i *)a1;
   }
-  v6 = PixelAlign(v19, (float *)v18.m128i_i32);
+  v6 = PixelAlign(v19, (_EVENT_DATA_DESCRIPTOR *)&v18);
   v7 = *a2;
   v8 = 0;
   v9 = *v6 <= 0;
@@ -69,7 +69,7 @@ bool __fastcall CSuperWetInkManager::UpdateRenderStateClip(
     v13 = v8;
   }
   v18.m128i_i32[0] = v13;
-  v14 = v18.m128i_u32[1];
+  v14 = v18.m128i_i32[1];
   if ( v10 > v18.m128i_i32[1] )
   {
     v14 = v10;

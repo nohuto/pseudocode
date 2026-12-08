@@ -115,14 +115,7 @@ __int64 __fastcall NtfsDeleteStorageReserve(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   *(_OWORD *)v78 = 0LL;
   v63 = 0;
-  v7 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)v59,
-         &v71,
-         (__int64)&v70,
-         (__int64)&v69,
-         1);
+  v7 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)v59, &v71, (__int64)&v70, (__int64)&v69, 1);
   v8 = v7;
   if ( (unsigned int)(v7 - 2) > 2 && v7 != 6 )
   {
@@ -141,7 +134,7 @@ LABEL_7:
     }
     return v9;
   }
-  if ( !NtfsEffectiveMode((__int64)v2) || v69 && _bittest16((const signed __int16 *)(v69 + 104), 9u) )
+  if ( !NtfsEffectiveMode(v2) || v69 && _bittest16((const signed __int16 *)(v69 + 104), 9u) )
   {
     Options = CurrentStackLocation->Parameters.Create.Options;
     v66 = Options;

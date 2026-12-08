@@ -48,22 +48,22 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   signed int Error; // ebx
   __int64 (__fastcall ***v22)(_QWORD, void *, __int64 *); // rbx
   __int64 (__fastcall ***v23)(_QWORD, void *, __int64 *); // rax
-  __int64 *v24; // rax
+  struct IUnknown *v24; // rax
   int v25; // eax
   unsigned int v26; // edi
-  __int64 *v27; // rax
+  struct IUnknown *v27; // rax
   __int64 v28; // r9
   __int64 v29; // r8
   __int64 v30; // r9
   int ThumbnailsForTopTwoAppsAndAddToExcludeList; // eax
   __int64 v32; // rcx
   int v33; // eax
-  __int64 *v34; // rax
+  struct IUnknown *v34; // rax
   int v35; // eax
-  __int64 *v36; // rax
+  struct IUnknown *v36; // rax
   int v37; // eax
-  __int64 *v38; // rax
-  __int64 *PropertySet; // rax
+  struct IUnknown *v38; // rax
+  struct IUnknown *PropertySet; // rax
   int v40; // eax
   int TrayThumbnail; // eax
   int BackgroundThumbnail; // eax
@@ -222,10 +222,10 @@ LABEL_129:
     v54[0] = v23;
     ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *)))(*v23)[1])(v23);
   }
-  v24 = winrt::com_ptr<Windows::UI::Composition::ICompositor>::as<winrt::Windows::UI::Composition::Compositor>(
-          v54,
-          &v51);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, v24);
+  v24 = (struct IUnknown *)winrt::com_ptr<Windows::UI::Composition::ICompositor>::as<winrt::Windows::UI::Composition::Compositor>(
+                             v54,
+                             &v51);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 48, v24);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v51);
   v43 = 0LL;
   v25 = (*(__int64 (__fastcall **)(_QWORD, char **))(*(_QWORD *)*v11 + 104LL))(*v11, &v43);
@@ -267,10 +267,10 @@ LABEL_95:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v50);
     return v26;
   }
-  v27 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
-          (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v43,
-          &v51);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 51, v27);
+  v27 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                             (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v43,
+                             &v51);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 51, v27);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v51);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_3FingerAnimationSwitchApps>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_3FingerAnimationSwitchApps>::GetImpl'::`2'::impl,
@@ -365,8 +365,10 @@ LABEL_95:
       }
       goto LABEL_95;
     }
-    v34 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v52, lParam);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, v34);
+    v34 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                               &v52,
+                               lParam);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 53, v34);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     v53 = 0LL;
     v35 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 54)
@@ -417,8 +419,10 @@ LABEL_95:
       }
       goto LABEL_95;
     }
-    v36 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v53, lParam);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 55, v36);
+    v36 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                               &v53,
+                               lParam);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 55, v36);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     v51 = 0LL;
     v37 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 56)
@@ -473,8 +477,10 @@ LABEL_95:
       }
       goto LABEL_95;
     }
-    v38 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v51, lParam);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 57, v38);
+    v38 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                               &v51,
+                               lParam);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 57, v38);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     if ( v51 )
     {
@@ -489,10 +495,10 @@ LABEL_95:
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v52);
     }
   }
-  PropertySet = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
-                  (__int64 **)this + 48,
-                  lParam);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 49, PropertySet);
+  PropertySet = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
+                                     (__int64 **)this + 48,
+                                     lParam);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 49, PropertySet);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
   if ( v43 )
   {

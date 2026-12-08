@@ -138,7 +138,7 @@ LABEL_19:
       v32 = mii;
       Error = ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
                 a4 & 1,
-                (__int64)&v32,
+                &v32,
                 (__int64)v33,
                 *(POINT **)v28,
                 hData,
@@ -195,14 +195,11 @@ LABEL_39:
               {
                 if ( v27 )
                 {
-                  ImmersiveContextMenuHelper::HandleMergedMenus(
-                    (ImmersiveContextMenuHelper *)mii.hSubMenu,
-                    (HMENU)a2,
-                    v15);
+                  ImmersiveContextMenuHelper::HandleMergedMenus((ImmersiveContextMenuHelper *)mii.hSubMenu, a2, v15);
                 }
                 else
                 {
-                  ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu((int)mii.hSubMenu, (int)a2, v28[0], a4 | 0x10, hData);
+                  ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(mii.hSubMenu, a2, *(HWND *)v28, a4 | 0x10, hData);
                 }
               }
             }

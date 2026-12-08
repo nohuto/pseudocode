@@ -25,7 +25,7 @@ char __fastcall MI_WSLE_LOG_ACCESS(__int64 a1, unsigned __int64 a2)
   unsigned __int64 v5; // rbx
   __int64 v6; // rax
   unsigned __int64 v7; // rdx
-  int v8; // eax
+  _BOOL8 v8; // rax
 
   v4 = -1;
   v5 = (__int64)(a2 << 25) >> 16;
@@ -44,7 +44,7 @@ char __fastcall MI_WSLE_LOG_ACCESS(__int64 a1, unsigned __int64 a2)
         {
           goto LABEL_7;
         }
-        v8 = (*(_DWORD *)(a1 + 184) >> 11) & 1;
+        LODWORD(v8) = (*(_DWORD *)(a1 + 184) >> 11) & 1;
       }
       else
       {

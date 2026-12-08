@@ -25,7 +25,7 @@
 void __fastcall DXGDEVICE::Stop(ADAPTER_RENDER **this, char a2)
 {
   ADAPTER_RENDER *v4; // rcx
-  DXGOVERLAY *i; // rdi
+  ADAPTER_RENDER *i; // rdi
   ADAPTER_RENDER *j; // rdi
   __int64 v7; // r8
   DXGPROCESS *v8; // rcx
@@ -60,7 +60,7 @@ void __fastcall DXGDEVICE::Stop(ADAPTER_RENDER **this, char a2)
     DXGDEVICE::FlushDeferredDestruction((DXGDEVICE *)this, 0LL, 0, 0);
     DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v10, (ADAPTER_RENDER *)((char *)this[2] + 856), 0);
     DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v10);
-    for ( i = this[64]; i != (DXGOVERLAY *)(this + 64) && i; i = *(DXGOVERLAY **)i )
+    for ( i = this[64]; i != (ADAPTER_RENDER *)(this + 64) && i; i = *(ADAPTER_RENDER **)i )
     {
       DXGOVERLAY::Stop(i);
     }

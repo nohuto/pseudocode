@@ -101,7 +101,7 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerDataModel::L
   int v45; // [rsp+38h] [rbp-D0h] BYREF
   int v46; // [rsp+3Ch] [rbp-CCh] BYREF
   __int64 v47; // [rsp+40h] [rbp-C8h]
-  HKEY v48; // [rsp+48h] [rbp-C0h] BYREF
+  char (__fastcall *v48)(HWND, const struct _ITEMIDLIST_ABSOLUTE *); // [rsp+48h] [rbp-C0h] BYREF
   const WCHAR *v49; // [rsp+50h] [rbp-B8h]
   __int64 v50; // [rsp+58h] [rbp-B0h]
   __int64 v51; // [rsp+60h] [rbp-A8h]
@@ -187,7 +187,7 @@ LABEL_22:
                     *(_QWORD *)(v12[(_QWORD)Ptr - 1] + 8LL),
                     *(_QWORD *)(v12[(_QWORD)Ptr - 1] + 32LL)) < 0
           || (v56 = (WCHAR *)*((_QWORD *)v10->Ptr + (_QWORD)Ptr - 1),
-              v60 = v48,
+              v60 = (HKEY)v48,
               (int)CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::AddItem(
                      (__int64)&v62,
                      (LPCWSTR *)&v60,
@@ -447,7 +447,7 @@ LABEL_62:
       }
       while ( v42 );
     }
-    v48 = (HKEY)CloseBannerForExplorerWindow;
+    v48 = CloseBannerForExplorerWindow;
     v49 = 0LL;
     EnumShellBrowsers((__int64 (__fastcall *)(LONGLONG, __int64))RunWindowCallback, (__int64)&v48);
   }

@@ -154,7 +154,7 @@ LABEL_17:
     }
     v13 = winrt::com_ptr<IUnknown>::as<winrt::WindowsUdk::UI::Shell::Dashboard::DashboardExtension>(&v33, &v24);
     v14 = (winrt::impl::implements_delegate_base **)(a1 + 136);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 136), v13);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 136), v13);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
     *(_BYTE *)(a1 + 264) = 0;
     if ( v33 )

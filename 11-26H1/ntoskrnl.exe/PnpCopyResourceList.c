@@ -13,9 +13,9 @@ PVOID __fastcall PnpCopyResourceList(int *Src)
   unsigned int v2; // eax
   unsigned int v3; // esi
   PVOID Pool2; // rax
-  PVOID v5; // rbx
+  void *v5; // rbx
 
-  v2 = PnpDetermineResourceListSize(Src);
+  v2 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)Src);
   if ( !v2 )
   {
     return 0LL;

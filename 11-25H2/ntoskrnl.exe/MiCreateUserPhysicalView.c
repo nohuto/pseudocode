@@ -27,7 +27,7 @@ int __fastcall MiCreateUserPhysicalView(__int64 a1, int a2, __int64 a3, _WORD *a
   KPROCESSOR_MODE PreviousMode; // r8
   ACCESS_MASK v14; // edx
   int result; // eax
-  __int64 v16; // r14
+  _KPROCESS *v16; // r14
   unsigned __int64 v17; // rax
   __int64 v18; // rbp
   unsigned __int64 v19; // rbx
@@ -41,7 +41,7 @@ int __fastcall MiCreateUserPhysicalView(__int64 a1, int a2, __int64 a3, _WORD *a
   int v27; // eax
   unsigned int v28; // eax
   PVOID Object; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v30; // [rsp+38h] [rbp-30h] BYREF
+  _KPROCESS *v30; // [rsp+38h] [rbp-30h] BYREF
   PVOID v31; // [rsp+80h] [rbp+18h] BYREF
 
   Object = 0LL;
@@ -76,7 +76,7 @@ int __fastcall MiCreateUserPhysicalView(__int64 a1, int a2, __int64 a3, _WORD *a
       return -1073741816;
     }
     v7 = MiSectionControlArea((__int64)v31);
-    v16 = *(_QWORD *)(v7 + 8);
+    v16 = *(_KPROCESS **)(v7 + 8);
     v17 = MiPageChainCount(v16);
     v18 = v17;
     if ( (v8 & 2) != 0 )
@@ -149,7 +149,7 @@ LABEL_34:
     LockedVadEvent = (unsigned __int64 *)MiLocateLockedVadEvent(a1, 256);
 LABEL_43:
     LockedVadEvent[4] = a1;
-    LockedVadEvent[5] = v16;
+    LockedVadEvent[5] = (unsigned __int64)v16;
     AweInfoPartition = (_WORD *)MiGetAweInfoPartition(v16);
     v26 = LockedVadEvent + 6;
     *a4 = *AweInfoPartition;

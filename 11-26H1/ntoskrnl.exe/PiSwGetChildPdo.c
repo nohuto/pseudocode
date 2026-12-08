@@ -79,7 +79,7 @@ PDEVICE_OBJECT __fastcall PiSwGetChildPdo(PDEVICE_OBJECT DeviceObject, __int64 a
     {
       goto LABEL_34;
     }
-    PiSwProcessRemove(*(_QWORD *)(PdoAssociation + 40), 0);
+    PiSwProcessRemove(*(struct _DEVICE_OBJECT **)(PdoAssociation + 40), 0);
     v3 = 0LL;
     goto LABEL_30;
   }

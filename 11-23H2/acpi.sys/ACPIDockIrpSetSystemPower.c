@@ -67,8 +67,8 @@ __int64 __fastcall ACPIDockIrpSetSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *
     }
     result = ACPIDeviceIrpWarmEjectRequest(
                (_QWORD *)v8,
-               (__int64)a2,
-               (void (__fastcall *)(__int64, __int64, __int64))&ACPIDeviceIrpCompleteRequest,
+               a2,
+               (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpCompleteRequest,
                *(_DWORD *)(v7 + 192) == 4);
     if ( (_DWORD)result == -1073741802 )
     {
@@ -110,7 +110,7 @@ __int64 __fastcall ACPIDockIrpSetSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *
     a2->IoStatus.Status = 0;
     v18->Control |= 1u;
     _InterlockedIncrement((volatile signed __int32 *)(v7 + 728));
-    PoRequestPowerIrp(DeviceObject, 2u, v9, ACPIBusIrpSetSystemPowerComplete, a2, 0LL);
+    PoRequestPowerIrp(DeviceObject, 2u, v9, (PREQUEST_POWER_COMPLETE)ACPIBusIrpSetSystemPowerComplete, a2, 0LL);
     return 259LL;
   }
   return result;

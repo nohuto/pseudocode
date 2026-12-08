@@ -35,7 +35,7 @@ int __cdecl ungetc_nolock(int Character, FILE *Stream)
   }
   if ( !Stream->_base )
   {
-    getbuf((__int64)Stream);
+    getbuf(Stream);
   }
   ptr = Stream->_ptr;
   if ( Stream->_ptr == Stream->_base )

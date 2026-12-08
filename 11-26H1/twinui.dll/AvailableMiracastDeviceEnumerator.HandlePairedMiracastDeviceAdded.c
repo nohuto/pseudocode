@@ -48,30 +48,22 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceAdd
     v14 = 0LL;
     if ( (*(int (__fastcall **)(struct IMiracastDeviceChallenge *))(*(_QWORD *)v13 + 32LL))(v13) < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x15u,
-          (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids,
-          a2 + 8);
+        WPP_SF_S(WPP_GLOBAL_Control[2].Logger, 0x15u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids, a2 + 8);
       }
       v7 = *((_BYTE *)this + 120) == 0;
       v6 = 0LL;
     }
     else
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x14u,
-          (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids,
-          a2 + 8);
+        WPP_SF_S(WPP_GLOBAL_Control[2].Logger, 0x14u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids, a2 + 8);
       }
       v4 = 1;
       v6 = v13;
@@ -89,39 +81,36 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceAdd
     AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo::~EnumeratedMiracastDeviceInfo((AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo *)v12);
     if ( v9 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x17u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x17u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
       }
     }
-    else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+           && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_SP(*((_QWORD *)WPP_GLOBAL_Control + 12), v10, v11, v5, v14);
+      WPP_SF_SP(WPP_GLOBAL_Control[2].Logger, v10, v11, v5, v14);
     }
     Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::~SyncLockCriticalSection(&v15);
     if ( v9 < 0 || !v4 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x18u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x18u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
       }
       (*(void (__fastcall **)(struct IMiracastDeviceChallenge *))(*(_QWORD *)v13 + 24LL))(v13);
       if ( v9 >= 0 && !v4 )
       {
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control[2].Level >= 2u )
         {
-          WPP_SF_(
-            *((_QWORD *)WPP_GLOBAL_Control + 12),
-            0x19u,
-            (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x19u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
         }
         AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceChallengeComplete((__int64)this, v5, 2);
       }

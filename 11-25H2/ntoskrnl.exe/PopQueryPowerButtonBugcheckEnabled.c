@@ -41,7 +41,7 @@ __int64 PopQueryPowerButtonBugcheckEnabled()
   v4 = PopPowerButtonLiveDumpConfig;
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPowerButtonBugcheckLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&PopPowerButtonBugcheckLock);
+    ExfReleasePushLockShared((signed __int64 *)&PopPowerButtonBugcheckLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopPowerButtonBugcheckLock);
   KeLeaveCriticalRegion();

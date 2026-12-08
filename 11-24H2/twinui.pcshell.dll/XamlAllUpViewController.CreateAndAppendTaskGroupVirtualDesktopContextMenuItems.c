@@ -34,21 +34,21 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
         __int64 a3)
 {
   __int64 v3; // r15
-  CWin32ApplicationView *VirtualDesktopCollectionForSwitchItem; // rbx
+  struct IUnknown *VirtualDesktopCollectionForSwitchItem; // rbx
   CWin32ApplicationView *v7; // r14
   winrt *v8; // rax
   char IsVisibleOnDesktops; // bl
   __int64 v10; // rcx
   __int64 v11; // rax
   CWin32ApplicationView *v12; // rbx
-  __int64 v13; // rcx
+  struct IUnknown *v13; // rcx
   void **v14; // r12
-  CWin32ApplicationView *v15; // rbx
+  struct IUnknown *v15; // rbx
   __int64 *v16; // r15
   unsigned int v17; // edi
   __int64 v18; // rcx
   __int64 (__fastcall ****v19)(_QWORD, void *, __int64 *); // r14
-  CWin32ApplicationView *Instance; // rbx
+  struct IUnknown *Instance; // rbx
   struct IUnknown *v21; // rsi
   winrt *v22; // rbx
   winrt *v23; // rax
@@ -62,7 +62,7 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
   int v31; // eax
   HSTRING v32; // rdi
   __int64 v33; // rcx
-  CWin32ApplicationView *v34; // rbx
+  struct IUnknown *v34; // rbx
   CWin32ApplicationView *v35; // rsi
   CWin32ApplicationView *v36; // rbx
   __int64 v37; // rdx
@@ -71,25 +71,25 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
   int v40; // eax
   __int64 v41; // [rsp+30h] [rbp-50h] BYREF
   CWin32ApplicationView *v42; // [rsp+38h] [rbp-48h]
-  __int64 (__fastcall ****v43)(_QWORD, void *, __int64 *); // [rsp+40h] [rbp-40h] BYREF
+  __int64 v43; // [rsp+40h] [rbp-40h] BYREF
   CWin32ApplicationView *v44; // [rsp+48h] [rbp-38h]
   void *v45; // [rsp+50h] [rbp-30h]
   CWin32ApplicationView *v46; // [rsp+58h] [rbp-28h]
-  CWin32ApplicationView *v47; // [rsp+60h] [rbp-20h]
+  void *v47; // [rsp+60h] [rbp-20h]
   void **v48; // [rsp+68h] [rbp-18h]
   __int64 *v49; // [rsp+70h] [rbp-10h]
-  CWin32ApplicationView *v51; // [rsp+D8h] [rbp+58h] BYREF
+  struct IUnknown *v51; // [rsp+D8h] [rbp+58h] BYREF
 
   v3 = a3;
   v44 = 0LL;
-  VirtualDesktopCollectionForSwitchItem = (CWin32ApplicationView *)XamlAllUpViewController::GetVirtualDesktopCollectionForSwitchItem(a1);
+  VirtualDesktopCollectionForSwitchItem = (struct IUnknown *)XamlAllUpViewController::GetVirtualDesktopCollectionForSwitchItem(a1);
   v51 = VirtualDesktopCollectionForSwitchItem;
-  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)VirtualDesktopCollectionForSwitchItem);
+  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(VirtualDesktopCollectionForSwitchItem);
   v46 = v7;
-  __abi_winrt_ptr_dtor(VirtualDesktopCollectionForSwitchItem);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)VirtualDesktopCollectionForSwitchItem);
   if ( v7 && *(_QWORD *)(a1 + 200) )
   {
-    v43 = (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 216);
+    v43 = a1 + 216;
     LODWORD(v51) = 1;
     v8 = from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>((winrt *)&v41, a2);
     IsVisibleOnDesktops = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupSwitchItemController<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupSwitchItemController>::IsVisibleOnDesktops(
@@ -106,7 +106,7 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
       v41 = v11;
       if ( v11 )
       {
-        v13 = v11 + 8;
+        v13 = (struct IUnknown *)(v11 + 8);
       }
       else
       {
@@ -115,24 +115,24 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
       v14 = (void **)__abi_winrt_ptr_ctor(v13);
       v48 = v14;
       __abi_winrt_ptr_dtor(v12);
-      v15 = (CWin32ApplicationView *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v7);
+      v15 = (struct IUnknown *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v7);
       v41 = (__int64)v15;
-      v16 = (__int64 *)__abi_winrt_ptr_ctor((__int64)v15);
+      v16 = (__int64 *)__abi_winrt_ptr_ctor(v15);
       v49 = v16;
-      __abi_winrt_ptr_dtor(v15);
+      __abi_winrt_ptr_dtor((CWin32ApplicationView *)v15);
       v17 = 0;
       if ( (unsigned int)Windows::UI::Xaml::Interop::IBindableVector::Size::get(v16) )
       {
-        v19 = v43;
+        v19 = (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v43;
         do
         {
-          Instance = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
-                                                (__int64)v16,
-                                                v17);
+          Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
+                                          (__int64)v16,
+                                          v17);
           v47 = Instance;
-          v21 = (struct IUnknown *)__abi_winrt_ptr_ctor((__int64)Instance);
+          v21 = (struct IUnknown *)__abi_winrt_ptr_ctor(Instance);
           v45 = v21;
-          __abi_winrt_ptr_dtor(Instance);
+          __abi_winrt_ptr_dtor((CWin32ApplicationView *)Instance);
           v22 = from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>((winrt *)&v41, v21);
           v23 = from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>((winrt *)&v43, a2);
           LOBYTE(v22) = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupSwitchItemController<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupSwitchItemController>::IsVisibleOnDesktop(
@@ -143,7 +143,7 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v41);
           if ( !(_BYTE)v22 )
           {
-            v24 = Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop::Name::get((__int64)v21);
+            v24 = Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop::Name::get(v21);
             v42 = (CWin32ApplicationView *)v24;
             XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v25, v17, (__int64)v24, (__int64)v14);
             WindowsDeleteString_0(v24);
@@ -182,16 +182,16 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
     v42 = 0LL;
     v32 = XamlAllUpViewController::GetResourceString(v10, 0x5EBu);
     v45 = v32;
-    v34 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitcherContextMenuItem::SwitcherContextMenuItem(
-                                     v33,
-                                     (__int64)v32,
-                                     0x5EBu,
-                                     0LL,
-                                     0LL);
-    v42 = v34;
-    v35 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v34);
+    v34 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitcherContextMenuItem::SwitcherContextMenuItem(
+                               v33,
+                               (__int64)v32,
+                               0x5EBu,
+                               0LL,
+                               0LL);
+    v42 = (CWin32ApplicationView *)v34;
+    v35 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v34);
     v42 = v35;
-    __abi_winrt_ptr_dtor(v34);
+    __abi_winrt_ptr_dtor((CWin32ApplicationView *)v34);
     WindowsDeleteString_0(v32);
     v36 = (CWin32ApplicationView *)__abi_winrt_cast_to(
                                      0,

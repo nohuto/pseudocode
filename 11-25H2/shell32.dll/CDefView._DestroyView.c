@@ -38,7 +38,7 @@ __int64 __fastcall CDefView::_DestroyView(CDefView *this, int a2)
   HACCEL v14; // rcx
   int v15; // eax
   __int64 v16; // rcx
-  __int64 v18; // [rsp+30h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v4 = *((_DWORD *)this + 222);
@@ -67,14 +67,14 @@ __int64 __fastcall CDefView::_DestroyView(CDefView *this, int a2)
       {
         IUnknown_ProfferService(*v6, (__int64)&GUID_831d1dff_7f57_4720_87e4_cb57d6214428, 0LL);
       }
-      SafeRelease<IViewSettings>((__int64 *)this + 179);
+      SafeRelease<IViewSettings>((IUnknown *)this + 179);
     }
     v8 = (IUnknown *)*((_QWORD *)this + 138);
     if ( v8 )
     {
       IUnknown_SetSite(v8, 0LL);
       (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 138) + 64LL))(*((_QWORD *)this + 138));
-      SafeRelease<IViewSettings>((__int64 *)this + 138);
+      SafeRelease<IViewSettings>((IUnknown *)this + 138);
     }
     v9 = *((_QWORD *)this + 173);
     if ( v9 )
@@ -129,9 +129,9 @@ __int64 __fastcall CDefView::_DestroyView(CDefView *this, int a2)
       wil::try_com_query_nothrow<ICustomCollection3,IItemCollection * &>(
         &v18,
         (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))this + 164);
-      if ( v18 )
+      if ( v18.Ptr )
       {
-        v15 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v18 + 24LL))(v18, 0LL);
+        v15 = (*(__int64 (__fastcall **)(ULONGLONG, _QWORD))(*(_QWORD *)v18.Ptr + 24LL))(v18.Ptr, 0LL);
         if ( v15 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -154,7 +154,7 @@ __int64 __fastcall CDefView::_DestroyView(CDefView *this, int a2)
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 80);
+    SafeRelease<IViewSettings>((IUnknown *)this + 80);
   }
   return 0LL;
 }

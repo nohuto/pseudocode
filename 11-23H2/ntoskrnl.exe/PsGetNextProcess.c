@@ -36,13 +36,11 @@
 __int64 *__fastcall PsGetNextProcess(_QWORD *Object)
 {
   struct _KTHREAD *CurrentThread; // rsi
-  __int64 v3; // rbx
+  __int64 *v3; // rbx
   __int64 *v4; // r15
   int v5; // ebp
   __int64 *v6; // r14
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  bool v9; // zf
+  bool v7; // zf
 
   CurrentThread = KeGetCurrentThread();
   v3 = 0LL;
@@ -81,10 +79,10 @@ LABEL_6:
     ExfReleasePushLockShared((signed __int64 *)&PspActiveProcessLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspActiveProcessLock);
-  v9 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v9 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v7 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v7 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v8, v7);
+    KiCheckForKernelApcDelivery();
   }
   if ( Object )
   {
@@ -94,5 +92,5 @@ LABEL_6:
   {
     return v4;
   }
-  return (__int64 *)v3;
+  return v3;
 }

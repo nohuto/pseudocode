@@ -27,7 +27,7 @@ void __fastcall CDDisplayRenderTarget::NotifyRenderedRect(__int64 a1, struct Mil
       CMILMatrix::Transform2DBoundsHelper<0>((CMILMatrix *)(a1 + (v4 ? 18344LL : 18208LL)), a2, (float *)&v7);
       a2 = (struct MilRectF *)&v7;
     }
-    v5 = PixelAlign(v8, (float *)a2);
+    v5 = PixelAlign(v8, (_EVENT_DATA_DESCRIPTOR *)a2);
     v6 = *(_QWORD *)(a1 + 184);
     a2 = (struct MilRectF *)&v7;
     v7 = *(_OWORD *)v5;

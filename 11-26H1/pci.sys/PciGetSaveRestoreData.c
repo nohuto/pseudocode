@@ -9,7 +9,7 @@
 char __fastcall PciGetSaveRestoreData(_BYTE *a1, unsigned __int8 *a2)
 {
   char result; // al
-  _BYTE *v5; // rsi
+  unsigned __int8 *v5; // rsi
 
   *(_QWORD *)a2 = 0LL;
   *((_WORD *)a2 + 4) = 0;

@@ -11,13 +11,13 @@
  *     <none>
  */
 
-tagPOINT *__fastcall Geometry::CPoint::ClientToScreen(tagPOINT *a1, HWND a2, LONG *a3)
+tagPOINT *__fastcall Geometry::CPoint::ClientToScreen(tagPOINT *a1, HWND a2, struct tagPOINT *a3)
 {
-  LONG v3; // eax
+  LONG x; // eax
 
-  v3 = *a3;
-  a1->y = a3[1];
-  a1->x = v3;
+  x = a3->x;
+  a1->y = a3->y;
+  a1->x = x;
   MapWindowPoints(a2, 0LL, a1, 1u);
   return a1;
 }

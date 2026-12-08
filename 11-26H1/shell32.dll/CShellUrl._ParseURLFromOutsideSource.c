@@ -65,7 +65,7 @@ __int64 __fastcall CShellUrl::_ParseURLFromOutsideSource(
               v18 = 0LL,
               BindCtx_RegisterUIWindow(0LL, v14, &v18),
               CanContinue = SHParseDisplayName(pszUrl, v18, &ppidl, 0, 0LL),
-              SafeRelease<IUpdatableItemSet>((__int64 *)&v18),
+              SafeRelease<IUpdatableItemSet>((IUnknown *)&v18),
               CanContinue >= 0) )
         {
           CShellUrl::_SetPidl((CShellUrl *)a1, ppidl);

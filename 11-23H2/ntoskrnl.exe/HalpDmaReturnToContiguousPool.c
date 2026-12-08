@@ -39,7 +39,7 @@ void __fastcall HalpDmaReturnToContiguousPool(__int64 a1, unsigned __int64 a2, c
   }
   if ( CurrentIrql != 15 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

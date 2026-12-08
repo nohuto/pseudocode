@@ -128,7 +128,7 @@ __int64 __fastcall AlpcpCaptureSecurityAttribute(char *SiloContext, __int64 a2, 
               }
               if ( _InterlockedCompareExchange64(v15, 0LL, 17LL) != 17 )
               {
-                ExfReleasePushLockShared(v15);
+                ExfReleasePushLockShared((signed __int64 *)v15);
               }
               KeAbPostRelease((ULONG_PTR)v15);
               if ( (*(_BYTE *)(v8 - 4) & 4) != 0 )
@@ -148,7 +148,7 @@ __int64 __fastcall AlpcpCaptureSecurityAttribute(char *SiloContext, __int64 a2, 
 LABEL_19:
         if ( _InterlockedCompareExchange64(v15, 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v15);
+          ExfReleasePushLockShared((signed __int64 *)v15);
         }
         KeAbPostRelease((ULONG_PTR)v15);
         v9 = v23;

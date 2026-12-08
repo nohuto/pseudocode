@@ -6,16 +6,16 @@
  *     memset
  */
 
-__int64 __fastcall CmpRegUtilAllocateUnicodeString(__int64 a1, unsigned __int16 a2)
+__int64 __fastcall CmpRegUtilAllocateUnicodeString(UNICODE_STRING *a1, unsigned __int16 a2)
 {
   __int64 v2; // rdi
-  PVOID PoolWithTag; // rax
+  wchar_t *PoolWithTag; // rax
 
   v2 = a2;
-  *(_WORD *)(a1 + 2) = a2 + 2;
-  *(_WORD *)a1 = 0;
-  PoolWithTag = ExAllocatePoolWithTag(PagedPool, a2 + 2LL, 'cUpP');
-  *(_QWORD *)(a1 + 8) = PoolWithTag;
+  a1->MaximumLength = a2 + 2;
+  a1->Length = 0;
+  PoolWithTag = (wchar_t *)ExAllocatePoolWithTag(PagedPool, a2 + 2LL, 'cUpP');
+  a1->Buffer = PoolWithTag;
   if ( !PoolWithTag )
   {
     return 3221225626LL;

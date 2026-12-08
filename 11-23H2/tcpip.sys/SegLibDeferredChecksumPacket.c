@@ -39,7 +39,7 @@ __int64 __fastcall SegLibDeferredChecksumPacket(
   {
     return 3221225507LL;
   }
-  result = SegLibPvtDeferredChecksumIpv4HeaderNetBuffer(a1, (__int64)a2, v10, (__int64)DataBufferWithOffset);
+  result = SegLibPvtDeferredChecksumIpv4HeaderNetBuffer(a1, a2, v10, (__int64)DataBufferWithOffset);
   if ( (int)result >= 0 )
   {
 LABEL_19:
@@ -57,7 +57,7 @@ LABEL_19:
     {
       return 3221225507LL;
     }
-    result = SegLibPvtDeferredChecksumTransport(a1, (__int64)a2, v12, 0, v13 + 8);
+    result = SegLibPvtDeferredChecksumTransport(a1, a2, v12, 0, v13 + 8);
     if ( (int)result >= 0 )
     {
 LABEL_20:
@@ -74,7 +74,7 @@ LABEL_20:
       {
         return 3221225507LL;
       }
-      result = SegLibPvtDeferredChecksumTransport(a1, (__int64)a2, v12, a6, v14 + 3);
+      result = SegLibPvtDeferredChecksumTransport(a1, a2, v12, a6, v14 + 3);
       if ( (int)result >= 0 )
       {
         return 0LL;

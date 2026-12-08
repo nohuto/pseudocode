@@ -58,35 +58,34 @@ __int64 __fastcall GreGetDeviceCaps(HDC a1, int a2)
   __int64 v35; // rdx
   __int64 v36; // rcx
   __int64 v37; // r8
-  __int64 v38; // r8
-  unsigned int v39; // ebx
-  __int64 v40; // r8
-  _ERESOURCE **v41; // [rsp+30h] [rbp-49h] BYREF
-  bool v42; // [rsp+38h] [rbp-41h]
-  __int64 v43; // [rsp+40h] [rbp-39h] BYREF
-  int v44; // [rsp+48h] [rbp-31h]
-  __int64 v45; // [rsp+50h] [rbp-29h]
-  __int64 v46; // [rsp+58h] [rbp-21h]
-  __int64 v47; // [rsp+60h] [rbp-19h] BYREF
-  _QWORD *v48; // [rsp+68h] [rbp-11h]
-  __int128 v49; // [rsp+80h] [rbp+7h] BYREF
-  __int128 v50; // [rsp+90h] [rbp+17h]
-  char v51; // [rsp+A0h] [rbp+27h]
-  __int64 v52; // [rsp+F0h] [rbp+77h] BYREF
-  __int64 v53; // [rsp+F8h] [rbp+7Fh] BYREF
+  unsigned int v38; // ebx
+  __int64 v39; // r8
+  _ERESOURCE **v40; // [rsp+30h] [rbp-49h] BYREF
+  bool v41; // [rsp+38h] [rbp-41h]
+  __int64 v42; // [rsp+40h] [rbp-39h] BYREF
+  int v43; // [rsp+48h] [rbp-31h]
+  __int64 v44; // [rsp+50h] [rbp-29h]
+  __int64 v45; // [rsp+58h] [rbp-21h]
+  __int64 v46; // [rsp+60h] [rbp-19h] BYREF
+  _QWORD *v47; // [rsp+68h] [rbp-11h]
+  __int128 v48; // [rsp+80h] [rbp+7h] BYREF
+  __int128 v49; // [rsp+90h] [rbp+17h]
+  char v50; // [rsp+A0h] [rbp+27h]
+  __int64 v51; // [rsp+F0h] [rbp+77h] BYREF
+  __int64 v52; // [rsp+F8h] [rbp+7Fh] BYREF
 
   if ( !(unsigned __int8)PsIsWin32KFilterEnabled()
     || (Win32KFilterSet = PsGetWin32KFilterSet(), a1 != (HDC)-589410304LL)
     || Win32KFilterSet != 5 )
   {
-    v45 = *(_QWORD *)(W32GetSessionState(v4) + 88);
-    v46 = 0LL;
-    v43 = 0LL;
-    v44 = 0;
-    UnexpectedThreadTerminationHandler<DCOBJ>::UnexpectedThreadTerminationHandler<DCOBJ>((__int64)&v47);
-    DCOBJ::vLock((DCOBJ *)&v43, a1);
+    v44 = *(_QWORD *)(W32GetSessionState(v4) + 88);
+    v45 = 0LL;
+    v42 = 0LL;
+    v43 = 0;
+    UnexpectedThreadTerminationHandler<DCOBJ>::UnexpectedThreadTerminationHandler<DCOBJ>((__int64)&v46);
+    DCOBJ::vLock((DCOBJ *)&v42, a1);
+    v48 = 0LL;
     v49 = 0LL;
-    v50 = 0LL;
     CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v6, v5);
     if ( CurrentThreadWin32Thread )
     {
@@ -99,8 +98,8 @@ __int64 __fastcall GreGetDeviceCaps(HDC a1, int a2)
     v9 = v8 + 8;
     v10 = -v8;
     v11 = (__int128 *)(v9 & -(__int64)(v10 != 0));
-    *(_QWORD *)&v50 = &v43;
-    *((_QWORD *)&v50 + 1) = UnexpectedThreadTerminationHandler<APIDCOBJ>::OnUnexpectedThreadTerminationStatic;
+    *(_QWORD *)&v49 = &v42;
+    *((_QWORD *)&v49 + 1) = UnexpectedThreadTerminationHandler<APIDCOBJ>::OnUnexpectedThreadTerminationStatic;
     if ( v11 )
     {
       v12 = (_QWORD *)v11 + 11;
@@ -109,38 +108,38 @@ __int64 __fastcall GreGetDeviceCaps(HDC a1, int a2)
       {
         goto LABEL_6;
       }
-      *(_QWORD *)&v49 = *((_QWORD *)v11 + 11);
-      v11 = &v49;
-      *((_QWORD *)&v49 + 1) = v12;
-      *(_QWORD *)(v13 + 8) = &v49;
-      v10 = (__int64)&v49;
-      *v12 = &v49;
+      *(_QWORD *)&v48 = *((_QWORD *)v11 + 11);
+      v11 = &v48;
+      *((_QWORD *)&v48 + 1) = v12;
+      *(_QWORD *)(v13 + 8) = &v48;
+      v10 = (__int64)&v48;
+      *v12 = &v48;
     }
     else
     {
-      *((_QWORD *)&v49 + 1) = &v49;
-      *(_QWORD *)&v49 = &v49;
+      *((_QWORD *)&v48 + 1) = &v48;
+      *(_QWORD *)&v48 = &v48;
     }
-    v51 = 1;
-    if ( !v43 )
+    v50 = 1;
+    if ( !v42 )
     {
       goto LABEL_37;
     }
-    if ( *(_WORD *)(v43 + 12) != 1 )
+    if ( *(_WORD *)(v42 + 12) != 1 )
     {
       MicrosoftTelemetryAssertTriggeredNoArgsKM(v10, v11);
     }
-    v14 = *(unsigned __int16 *)(v43 + 12);
+    v14 = *(unsigned __int16 *)(v42 + 12);
     if ( (_WORD)v14 != 1 )
     {
-      DCOBJ::vUnlock((DCOBJ *)&v43);
+      DCOBJ::vUnlock((DCOBJ *)&v42);
     }
-    if ( v43 )
+    if ( v42 )
     {
-      v15 = *(_DWORD *)(*(_QWORD *)(v43 + 48) + 40LL);
+      v15 = *(_DWORD *)(*(_QWORD *)(v42 + 48) + 40LL);
       v18 = *(_ERESOURCE ***)(W32GetSessionState(v14) + 88);
-      v41 = v18;
-      v42 = (v15 & 0x8000) == 0;
+      v40 = v18;
+      v41 = (v15 & 0x8000) == 0;
       if ( (v15 & 0x8000) == 0 )
       {
         if ( gbLockEtw && (Microsoft_Windows_Win32kEnableBits & 0x10) != 0 )
@@ -150,10 +149,10 @@ __int64 __fastcall GreGetDeviceCaps(HDC a1, int a2)
         EngAcquireSemaphoreShared((HSEMAPHORE)&(*v18)[6]);
         GrepAcquireLockValidate<1>();
       }
-      v52 = *(_QWORD *)(v43 + 48);
-      if ( v52 )
+      v51 = *(_QWORD *)(v42 + 48);
+      if ( v51 )
       {
-        DeviceCapsInternal = GreGetDeviceCapsInternal((struct PDEVOBJ *)&v52, a2);
+        DeviceCapsInternal = GreGetDeviceCapsInternal((struct PDEVOBJ *)&v51, a2);
         if ( (v15 & 0x8000) == 0 )
         {
           v24 = *v18 + 6;
@@ -170,33 +169,33 @@ __int64 __fastcall GreGetDeviceCaps(HDC a1, int a2)
           }
           GreReleaseSemaphoreSharedInternal(v24);
         }
-        v29 = *((_QWORD *)&v49 + 1);
-        v43 &= -(__int64)(v51 != 0);
-        v30 = v49;
-        if ( *(__int128 **)(v49 + 8) == &v49 && **((__int128 ***)&v49 + 1) == &v49 )
+        v29 = *((_QWORD *)&v48 + 1);
+        v42 &= -(__int64)(v50 != 0);
+        v30 = v48;
+        if ( *(__int128 **)(v48 + 8) == &v48 && **((__int128 ***)&v48 + 1) == &v48 )
         {
-          **((_QWORD **)&v49 + 1) = v49;
+          **((_QWORD **)&v48 + 1) = v48;
           *(_QWORD *)(v30 + 8) = v29;
-          v31 = v43;
-          *((_QWORD *)&v49 + 1) = &v49;
-          *(_QWORD *)&v49 = &v49;
-          if ( v43 )
+          v31 = v42;
+          *((_QWORD *)&v48 + 1) = &v48;
+          *(_QWORD *)&v48 = &v48;
+          if ( v42 )
           {
-            if ( v44 && (*(_DWORD *)(v43 + 44) & 2) != 0 )
+            if ( v43 && (*(_DWORD *)(v42 + 44) & 2) != 0 )
             {
-              DCOBJ::RestoreAttributesHelper((DCOBJ *)&v43);
-              *(_DWORD *)(v43 + 44) &= ~2u;
-              v31 = v43;
-              v44 = 0;
+              DCOBJ::RestoreAttributesHelper((DCOBJ *)&v42);
+              *(_DWORD *)(v42 + 44) &= ~2u;
+              v31 = v42;
+              v43 = 0;
             }
             _InterlockedDecrement16((volatile signed __int16 *)(v31 + 12));
-            v43 = 0LL;
+            v42 = 0LL;
           }
-          v32 = v47;
-          v33 = v48;
-          if ( *(__int64 **)(v47 + 8) == &v47 && (__int64 *)*v48 == &v47 )
+          v32 = v46;
+          v33 = v47;
+          if ( *(__int64 **)(v46 + 8) == &v46 && (__int64 *)*v47 == &v46 )
           {
-            *v48 = v47;
+            *v47 = v46;
             *(_QWORD *)(v32 + 8) = v33;
             return DeviceCapsInternal;
           }
@@ -204,30 +203,30 @@ __int64 __fastcall GreGetDeviceCaps(HDC a1, int a2)
 LABEL_6:
         __fastfail(3u);
       }
-      NEEDDYNAMICMODECHANGESHARELOCK::vUnlockIfNeeded(&v41, v16, v19);
+      NEEDDYNAMICMODECHANGESHARELOCK::vUnlockIfNeeded(&v40, v16, v19);
     }
     else
     {
 LABEL_37:
       EngSetLastError(6u);
     }
-    APIDCOBJ::~APIDCOBJ((APIDCOBJ *)&v43);
+    APIDCOBJ::~APIDCOBJ((APIDCOBJ *)&v42);
     return 0LL;
   }
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v52);
-  v53 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v36, v35, v37) + 58104) + 40LL);
-  if ( !v53 )
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v51);
+  v52 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v36, v35) + 58104) + 40LL);
+  if ( !v52 )
   {
     GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
       (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-      v52,
-      v38);
+      v51,
+      v37);
     return 0LL;
   }
-  v39 = GreGetDeviceCapsInternal((struct PDEVOBJ *)&v53, a2);
+  v38 = GreGetDeviceCapsInternal((struct PDEVOBJ *)&v52, a2);
   GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
     (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-    v52,
-    v40);
-  return v39;
+    v51,
+    v39);
+  return v38;
 }

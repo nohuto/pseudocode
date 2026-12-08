@@ -51,7 +51,7 @@ NTSTATUS __stdcall NtPrivilegedServiceAuditAlarm(
   v25 = 0LL;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   SeCaptureSubjectContext(&SubjectContext);
-  if ( !SeCheckAuditPrivilege((__int64 *)&SubjectContext, PreviousMode) )
+  if ( !SeCheckAuditPrivilege(&SubjectContext, PreviousMode) )
   {
     v20 = STATUS_PRIVILEGE_NOT_HELD;
 LABEL_36:

@@ -49,10 +49,10 @@ void __fastcall AppViewDataSourceAdapterBase::InitializeDataSource(
   }
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 4,
-    (__int64)a2);
+    (IUnknown *)a2);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 5,
-    (__int64)a3);
+    (IUnknown *)a3);
   v12 = *((_QWORD *)this + 7);
   v13 = a5;
   *((_QWORD *)this + 7) = a5;

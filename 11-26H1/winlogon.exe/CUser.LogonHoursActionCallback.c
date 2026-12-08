@@ -27,11 +27,11 @@ void __fastcall CUser::LogonHoursActionCallback(PTP_CALLBACK_INSTANCE Instance, 
   LARGE_INTEGER v15; // [rsp+38h] [rbp+10h] BYREF
   LARGE_INTEGER DueTime; // [rsp+48h] [rbp+20h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Au, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x5Au, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
   }
   LogonHoursExtension = GetLogonHoursExtension((struct CUser *)Context, 1);
   v5 = LogonHoursExtension;
@@ -50,15 +50,11 @@ void __fastcall CUser::LogonHoursActionCallback(PTP_CALLBACK_INSTANCE Instance, 
       if ( !v5 )
       {
 LABEL_12:
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x5Bu,
-            (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
-            v5);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x5Bu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v5);
         }
         return;
       }
@@ -82,15 +78,11 @@ LABEL_12:
     }
     goto LABEL_12;
   }
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x5Cu,
-      (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
-      Context[74]);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x5Cu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, Context[74]);
   }
   CUser::LogonHoursTakeAction((CUser *)Context);
 }

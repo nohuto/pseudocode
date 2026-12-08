@@ -9,22 +9,22 @@
  *     KiUpdateThreadPriority
  */
 
-__int64 __fastcall KiPrepareReadyThreadForRescheduling(__int64 a1, int a2, __int64 *a3)
+__int64 __fastcall KiPrepareReadyThreadForRescheduling(struct _KTHREAD *a1, int a2, struct _SINGLE_LIST_ENTRY *a3)
 {
   unsigned int v4; // edi
   __int64 result; // rax
   __int16 v7; // cx
   unsigned int v8; // r9d
-  unsigned __int64 v9; // rsi
-  unsigned int v10; // edx
-  unsigned __int64 v11; // rcx
+  volatile unsigned __int64 CycleTime; // rsi
+  __int64 PriorityDecrement; // rdx
+  unsigned __int64 QuantumTarget; // rcx
 
   v4 = KiLockQuantumTarget;
   if ( KiSchedulerForegroundBoostDecayPolicy
     || (unsigned int)(a2 - 8) > 1
-    || SharedUserData.TickCount.LowPart - KiNormalPriorityBoostReadyTimeTicks < *(_DWORD *)(a1 + 436) )
+    || SharedUserData.TickCount.LowPart - KiNormalPriorityBoostReadyTimeTicks < a1->WaitBlock[2].SpareLong )
   {
-    if ( (unsigned int)(a2 - 1) > 0xD || SharedUserData.TickCount.LowPart - 300 < *(_DWORD *)(a1 + 436) )
+    if ( (unsigned int)(a2 - 1) > 0xD || SharedUserData.TickCount.LowPart - 300 < a1->WaitBlock[2].SpareLong )
     {
       goto LABEL_4;
     }
@@ -37,22 +37,22 @@ __int64 __fastcall KiPrepareReadyThreadForRescheduling(__int64 a1, int a2, __int
     v4 = KiLockQuantumTarget * KiNormalPriorityBoostingPeriodMultiplier;
     v8 = 11;
   }
-  v9 = *(_QWORD *)(a1 + 72);
-  v10 = *(unsigned __int16 *)(a1 + 518);
-  if ( (unsigned __int8)(v10 >> 4) < v8 )
+  CycleTime = a1->CycleTime;
+  PriorityDecrement = (unsigned __int16)a1->PriorityDecrement;
+  if ( (unsigned __int8)((unsigned __int16)a1->PriorityDecrement >> 4) < v8 )
   {
-    *(_WORD *)(a1 + 518) = v10 ^ (v10 ^ v7) & 0xFF0;
+    a1->PriorityDecrement = PriorityDecrement ^ (PriorityDecrement ^ v7) & 0xFF0;
   }
-  KiUpdateThreadPriority(0, v10, a1, v8, 0);
-  v11 = *(_QWORD *)(a1 + 32);
-  if ( v9 > v11 || v11 - v9 < v4 )
+  KiUpdateThreadPriority(0LL, PriorityDecrement, (__int64)a1, v8, 0);
+  QuantumTarget = a1->QuantumTarget;
+  if ( CycleTime > QuantumTarget || QuantumTarget - CycleTime < v4 )
   {
-    *(_QWORD *)(a1 + 32) = v9 + v4;
+    a1->QuantumTarget = CycleTime + v4;
   }
 LABEL_4:
-  KiEnterDeferredReadyState(a1);
-  result = *a3;
-  *(_QWORD *)(a1 + 216) = *a3;
-  *a3 = a1 + 216;
+  KiEnterDeferredReadyState((__int64)a1);
+  result = (__int64)a3->Next;
+  a1->SwapListEntry = (_SINGLE_LIST_ENTRY)a3->Next;
+  a3->Next = (struct _SINGLE_LIST_ENTRY *)&a1->216;
   return result;
 }

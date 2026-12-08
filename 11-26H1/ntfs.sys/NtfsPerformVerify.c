@@ -16,7 +16,7 @@ NTSTATUS __fastcall NtfsPerformVerify(__int64 a1, _IRP *a2)
   _DEVICE_OBJECT *Flink; // r14
   _DWORD *SystemArgument2; // rax
   NTSTATUS result; // eax
-  unsigned int v11; // ebx
+  unsigned __int32 v11; // ebx
   char v12; // al
   NTSTATUS v13; // eax
   char v14; // al

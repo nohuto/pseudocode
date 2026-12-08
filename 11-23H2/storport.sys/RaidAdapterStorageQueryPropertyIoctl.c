@@ -95,11 +95,11 @@ __int64 __fastcall RaidAdapterStorageQueryPropertyIoctl(_DWORD *a1, _IRP *a2)
               }
               goto LABEL_10;
             }
-            StorageAdapterTemperatureProperty = RaidGetStorageAdapterCryptoProperty((__int64)a1, (__int64)a2, &Length);
+            StorageAdapterTemperatureProperty = RaidGetStorageAdapterCryptoProperty((__int64)a1, a2, &Length);
           }
           else
           {
-            StorageAdapterTemperatureProperty = RaidGetStorageAdapterRpmbProperty(a1, (__int64)a2, &Length);
+            StorageAdapterTemperatureProperty = RaidGetStorageAdapterRpmbProperty(a1, a2, &Length);
           }
         }
         else
@@ -143,10 +143,7 @@ __int64 __fastcall RaidAdapterStorageQueryPropertyIoctl(_DWORD *a1, _IRP *a2)
       }
       else
       {
-        StorageAdapterTemperatureProperty = RaidGetStorageAdapterSerialNumberProperty(
-                                              (__int64)a1,
-                                              (wchar_t *)MasterIrp,
-                                              &Length);
+        StorageAdapterTemperatureProperty = RaidGetStorageAdapterSerialNumberProperty((__int64)a1, MasterIrp, &Length);
       }
     }
     else

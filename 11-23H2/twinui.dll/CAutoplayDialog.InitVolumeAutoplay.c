@@ -62,11 +62,11 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
   v39 = a8;
   lpsz = a11;
   pv[0] = a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_SSDDD(*((_QWORD *)WPP_GLOBAL_Control + 7), (__int64)a2, (__int64)a3, a3, a4);
+    WPP_SF_SSDDD(WPP_GLOBAL_Control[1].Logger, (__int64)a2, (__int64)a3, a3, a4);
     a2 = (struct IAutoPlayDeviceDataManager *)pv[0];
   }
   ContentTypeString = -2147024809;
@@ -204,7 +204,11 @@ LABEL_53:
                                                 (WCHAR *)&v39);
                           if ( ContentTypeString >= 0 )
                           {
-                            ContentTypeString = SHFormatResMessageArgAlloc(&_ImageBase, 0x26FAu, (WCHAR *)pv, v39);
+                            ContentTypeString = SHFormatResMessageArgAlloc(
+                                                  (HMODULE)&_ImageBase,
+                                                  0x26FAu,
+                                                  (WCHAR *)pv,
+                                                  v39);
                             if ( ContentTypeString >= 0 )
                             {
                               ContentTypeString = CAutoPlayHandlerChooser::Init(
@@ -215,7 +219,7 @@ LABEL_53:
                               if ( ContentTypeString >= 0 )
                               {
                                 ContentTypeString = SHFormatResMessageArgAlloc(
-                                                      &_ImageBase,
+                                                      (HMODULE)&_ImageBase,
                                                       0x2708u,
                                                       (WCHAR *)&lpsz,
                                                       v39);

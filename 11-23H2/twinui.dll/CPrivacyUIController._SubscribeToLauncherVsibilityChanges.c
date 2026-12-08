@@ -51,15 +51,11 @@ __int64 __fastcall CPrivacyUIController::_SubscribeToLauncherVsibilityChanges(PW
   if ( v4 < 0 )
   {
 LABEL_9:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x28u,
-        (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-        v4);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, v4);
     }
   }
   return (unsigned int)v4;

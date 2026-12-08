@@ -70,8 +70,8 @@ __int64 __fastcall CPublishedItemsFolder::v_CreateViewObject(
     {
       v7 = ((__int64 (__fastcall *)(IShellView *, struct _GUID *, void **))ppsv->lpVtbl->QueryInterface)(ppsv, a3, a4);
     }
-    SafeRelease<IViewSettings>((__int64 *)&pcsfv.pshf);
-    SafeRelease<IViewSettings>((__int64 *)&pcsfv.psfvcb);
+    SafeRelease<IViewSettings>((IUnknown *)&pcsfv.pshf);
+    SafeRelease<IViewSettings>((IUnknown *)&pcsfv.psfvcb);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppsv);
     return v7;
   }

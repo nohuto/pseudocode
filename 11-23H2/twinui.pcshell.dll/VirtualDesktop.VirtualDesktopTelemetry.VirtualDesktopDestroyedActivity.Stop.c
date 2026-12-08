@@ -16,7 +16,7 @@
 
 void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyedActivity::Stop(
         __int64 a1,
-        __int64 a2,
+        struct IUnknown *a2,
         __int64 a3,
         int a4)
 {
@@ -60,7 +60,7 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyed
   _BYTE v44[16]; // [rsp+150h] [rbp+10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+48h]
 
-  v7 = (*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a2 + 32LL))(a2, v44);
+  v7 = ((__int64 (__fastcall *)(struct IUnknown *, _BYTE *))a2->lpVtbl[1].AddRef)(a2, v44);
   if ( v7 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(

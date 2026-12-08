@@ -29,7 +29,7 @@ __int64 __fastcall ExpressPortExitLinkQuiescentMode(__int64 a1)
   KeWaitForSingleObject(&v4[7], Executive, 0, 0, 0LL);
   for ( i = (ULONG_PTR)v4[6].Header.WaitListHead.Flink; i; i = *(_QWORD *)(i + 152) )
   {
-    PciGetDriverProxyEndpoint(&v8, (__int64)PciUpdateHardware);
+    PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v8, (__int64)PciUpdateHardware);
     v6 = PciDeviceCallCritical(i, v8, 1uLL);
     if ( v6 < 0 )
     {

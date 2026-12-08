@@ -48,7 +48,7 @@ __int64 __fastcall GetTemplateStringForTaskCompletionFlags(int a1, WCHAR *a2)
   {
     v3 = (a1 & 0x40) != 0 ? 10812 : 10803;
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, v3, a2, 260) - 1) <= 0x103 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v3, a2, 260) - 1) <= 0x103 )
   {
     return 0LL;
   }

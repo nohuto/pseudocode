@@ -20,7 +20,7 @@ __int64 PopDetermineBucketFrequencies()
   unsigned int v7; // edx
   unsigned int j; // r10d
   unsigned int v9; // r8d
-  BOOL v10; // ecx
+  _BOOL8 v10; // rcx
   int v11; // ebx
   unsigned int v12; // r8d
   unsigned int v13; // ecx
@@ -64,7 +64,7 @@ LABEL_18:
     v33[i + 6] = 0;
   }
   *((_QWORD *)&v30 + 1) = qword_140E0B598[0];
-  *(_QWORD *)&v30 = &PpmPerfStatesRegistered;
+  *(_QWORD *)&v30 = PpmPerfStatesRegistered;
   while ( !(unsigned int)KeEnumerateNextProcessor(&v34, (unsigned __int16 **)&v30) )
   {
     Prcb = KeGetPrcb(v34);
@@ -108,7 +108,7 @@ LABEL_18:
       if ( v9 >= 0x2710 )
       {
         v9 = 10000;
-        v10 = 1;
+        LODWORD(v10) = 1;
         if ( v29[j + 2] < 0x2710u )
         {
           v9 = v29[j + 2];
@@ -172,7 +172,7 @@ LABEL_18:
     }
   }
   *((_QWORD *)&v30 + 1) = qword_140E0B598[0];
-  *(_QWORD *)&v30 = &PpmPerfStatesRegistered;
+  *(_QWORD *)&v30 = PpmPerfStatesRegistered;
   LOWORD(v31) = 0;
   while ( 1 )
   {

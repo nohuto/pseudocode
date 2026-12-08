@@ -89,10 +89,10 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerAdd
   __int64 v61; // [rsp+40h] [rbp-10h] BYREF
   HSTRING v62; // [rsp+48h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
-  void (__fastcall ***v64)(_QWORD, GUID *, _QWORD *); // [rsp+90h] [rbp+40h] BYREF
+  struct IInspectable *v64; // [rsp+90h] [rbp+40h] BYREF
   int v65; // [rsp+98h] [rbp+48h] BYREF
 
-  v64 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a3;
+  v64 = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::GetImpl'::`2'::impl,
     1u,
@@ -105,7 +105,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerAdd
     1067,
     "SetProperty: propertyName=%ws",
     StringRawBuffer);
-  wil::try_com_query_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(&v61, &v64);
+  wil::try_com_query_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(
+    &v61,
+    (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v64);
   if ( !v61 )
   {
     v9 = -2147418113;
@@ -330,7 +332,7 @@ LABEL_30:
         }
       }
     }
-    (*((void (__fastcall **)(HSTRING *, SystemSettings::DataModel *, _QWORD))**v53 + 16))(*v53, a2, v64);
+    (*((void (__fastcall **)(HSTRING *, SystemSettings::DataModel *, struct IInspectable *))**v53 + 16))(*v53, a2, v64);
     goto LABEL_61;
   }
   v45 = *((_DWORD *)this + 54);

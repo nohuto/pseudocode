@@ -26,7 +26,7 @@ const void **__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned s
   }
   else
   {
-    ATL::CSimpleStringT<unsigned short,0>::Empty((__int64 *)a1);
+    ATL::CSimpleStringT<unsigned short,0>::Empty((_LIST_ENTRY *)a1);
   }
   return a1;
 }

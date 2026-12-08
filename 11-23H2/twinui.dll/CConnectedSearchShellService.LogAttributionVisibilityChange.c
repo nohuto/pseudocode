@@ -69,7 +69,7 @@ __int64 __fastcall CConnectedSearchShellService::LogAttributionVisibilityChange(
              (__int64)&v18,
              (volatile int *)&SystemTimeAsFileTime,
              (__int64)v16,
-             (__int64 *)&v20,
+             &v20,
              &v15,
              &CurrentViewMode);
       v5 = Windows::Internal::ComTaskPool::QueueTask__lambda_8810f743cb6386bf85de5eda4cada026___(

@@ -32,7 +32,7 @@ __int64 __fastcall GreDrawStream(Gre::Base *a1, unsigned int a2, int *a3)
   int v13; // ecx
   int v14; // edx
   int v16; // eax
-  _DWORD *v17; // r12
+  int *v17; // r12
   unsigned int v18; // r13d
   struct SURFACE *v19; // r9
   char *v20; // rdx
@@ -52,7 +52,7 @@ __int64 __fastcall GreDrawStream(Gre::Base *a1, unsigned int a2, int *a3)
   int v34; // edx
   int v35; // edx
   int v36; // eax
-  LONG *v37; // rdx
+  struct _RECTL *v37; // rdx
   LONG left; // r8d
   int v39; // eax
   LONG top; // r10d
@@ -243,7 +243,7 @@ LABEL_55:
       {
         LODWORD(v48) = 24;
         if ( v18 < 0x18
-          || (Gre::Base *)(int)v17[1] != v69
+          || (Gre::Base *)v17[1] != v69
           || !v71[0]
           || (*(_DWORD *)(v71[0] + 36) & 0x10000) != 0
           || !v55 && !(unsigned int)DEVLOCKOBJ::bLock((__int64)&v61, (__int64)v71, 0LL) )
@@ -336,7 +336,7 @@ LABEL_24:
       {
         goto LABEL_49;
       }
-      SURFREFDC::vLock((SURFREFDC *)v53, (int)v17[1]);
+      SURFREFDC::vLock((SURFREFDC *)v53, v17[1]);
       v50 = (struct SURFACE *)v54;
       if ( !v54 )
       {
@@ -451,14 +451,14 @@ LABEL_24:
         }
         v49 = v36;
       }
-      v37 = v17 + 1;
+      v37 = (struct _RECTL *)(v17 + 1);
       if ( v56 )
       {
-        ERECTL::operator+=((__int64)&v60, (__int64)v37);
+        ERECTL::operator+=(&v60, v37);
       }
       else
       {
-        v60.left = *v37;
+        v60.left = v37->left;
         v60.top = v17[2];
         v60.right = v17[3];
         v60.bottom = v17[4];

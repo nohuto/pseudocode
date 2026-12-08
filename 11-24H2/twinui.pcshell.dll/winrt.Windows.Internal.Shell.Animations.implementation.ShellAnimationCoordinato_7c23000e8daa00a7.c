@@ -19,13 +19,13 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::She
         __int64 a3,
         __int64 a4)
 {
-  volatile signed __int64 *v5; // rdi
+  winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator *v5; // rdi
   __int64 v6; // r8
   __int64 v7; // r9
-  __int64 *v8; // rax
+  unsigned int *v8; // rax
   __int64 (__fastcall ***v9)(__int64, const wchar_t *, __int64 *); // [rsp+30h] [rbp+8h] BYREF
   __int64 v10; // [rsp+38h] [rbp+10h] BYREF
-  _QWORD *v11; // [rsp+40h] [rbp+18h] BYREF
+  winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator *v11; // [rsp+40h] [rbp+18h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_InputDrivenEdgeAnimations>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_InputDrivenEdgeAnimations>::GetImpl'::`2'::impl,
@@ -38,17 +38,17 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::She
   {
     v11 = this;
     winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef((__int64)this);
-    v5 = (volatile signed __int64 *)this;
+    v5 = this;
   }
   winrt::impl::as<winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator,winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator,0>(
     &v9,
-    v5);
-  v8 = (__int64 *)winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager::Create(
-                    (unsigned int *)&v10,
-                    &v9,
-                    v6,
-                    v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 3, v8);
+    (volatile signed __int64 *)v5);
+  v8 = winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager::Create(
+         (unsigned int *)&v10,
+         &v9,
+         v6,
+         v7);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 3, (struct IUnknown *)v8);
   if ( v10 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v10);
@@ -59,6 +59,6 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::She
   }
   if ( v5 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v11);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v11);
   }
 }

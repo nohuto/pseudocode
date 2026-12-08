@@ -10,31 +10,31 @@
  *     WPP_RECORDER_SF_qdqss
  */
 
-__int64 __fastcall ACPIDeviceIrpDeviceRequest(ULONG_PTR a1, __int64 a2, __int64 (__fastcall *a3)())
+__int64 __fastcall ACPIDeviceIrpDeviceRequest(ULONG_PTR a1, _IRP *a2, __int64 (__fastcall *a3)())
 {
   __int64 DeviceExtension; // rax
-  __int64 v6; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   __int64 v7; // rbx
   char v8; // r8
   POWER_STATE v9; // r14d
-  int v10; // r15d
+  int EaLength; // r15d
   const char *v11; // rcx
   const char *v12; // rdx
   __int64 v13; // rax
-  int v14; // esi
+  int Status; // esi
   __int64 v16; // rax
   KIRQL v17; // al
   char *v18; // rcx
   KIRQL v19; // si
-  _QWORD *Pool2; // rax
+  _IRP *Pool2; // rax
   int v21; // eax
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v6 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v7 = DeviceExtension;
   v8 = 0;
-  v9.SystemState = *(_SYSTEM_POWER_STATE *)(v6 + 24);
-  v10 = *(_DWORD *)(v6 + 32);
+  v9.SystemState = (_SYSTEM_POWER_STATE)CurrentStackLocation->Parameters.Power.State;
+  EaLength = CurrentStackLocation->Parameters.Create.EaLength;
   v11 = (const char *)&qword_1C00622D0;
   v12 = (const char *)&qword_1C00622D0;
   if ( DeviceExtension )
@@ -58,24 +58,24 @@ __int64 __fastcall ACPIDeviceIrpDeviceRequest(ULONG_PTR a1, __int64 a2, __int64 
       0xAu,
       0x1Fu,
       (LPGUID)&WPP_afb93ce9a898342faba18bc7242ff62e_Traceguids,
-      a2,
+      (char)a2,
       LOBYTE(v9.SystemState) - 1,
       v8,
       v11,
       v12);
   }
-  if ( *(_BYTE *)(a2 + 65) )
+  if ( a2->PendingReturned )
   {
-    *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
-  v14 = *(_DWORD *)(a2 + 48);
-  if ( v14 < 0 || v9.SystemState == *(_DWORD *)(v7 + 384) )
+  Status = a2->IoStatus.Status;
+  if ( Status < 0 || v9.SystemState == *(_DWORD *)(v7 + 384) )
   {
     if ( a3 )
     {
-      ((void (__fastcall *)(__int64, __int64, _QWORD))a3)(v7, a2, (unsigned int)v14);
+      ((void (__fastcall *)(__int64, _IRP *, _QWORD))a3)(v7, a2, (unsigned int)Status);
     }
-    return (unsigned int)v14;
+    return (unsigned int)Status;
   }
   else
   {
@@ -98,13 +98,13 @@ __int64 __fastcall ACPIDeviceIrpDeviceRequest(ULONG_PTR a1, __int64 a2, __int64 
           {
             if ( *((_QWORD *)v18 + 5) == v7 )
             {
-              Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x10uLL, 'PpcA');
+              Pool2 = (_IRP *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x10uLL, 'PpcA');
               if ( Pool2 )
               {
-                *Pool2 = a2;
-                a2 = (__int64)Pool2;
-                Pool2[1] = a3;
-                a3 = ACPIWaitWakeEnableOnPowerUp;
+                *(_QWORD *)&Pool2->Type = a2;
+                a2 = Pool2;
+                Pool2->MdlAddress = (_MDL *)a3;
+                a3 = (__int64 (__fastcall *)())ACPIWaitWakeEnableOnPowerUp;
               }
               break;
             }
@@ -114,7 +114,7 @@ __int64 __fastcall ACPIDeviceIrpDeviceRequest(ULONG_PTR a1, __int64 a2, __int64 
         }
       }
     }
-    if ( (unsigned int)(v10 - 4) <= 1 || (v21 = 0, v10 == 6) )
+    if ( (unsigned int)(EaLength - 4) <= 1 || (v21 = 0, EaLength == 6) )
     {
       v21 = 1;
     }
@@ -123,8 +123,8 @@ __int64 __fastcall ACPIDeviceIrpDeviceRequest(ULONG_PTR a1, __int64 a2, __int64 
              v9,
              0LL,
              (void (__fastcall *)(__int64, __int64, __int64))a3,
-             a2,
-             v10,
+             (__int64)a2,
+             EaLength,
              0,
              8 * v21);
   }

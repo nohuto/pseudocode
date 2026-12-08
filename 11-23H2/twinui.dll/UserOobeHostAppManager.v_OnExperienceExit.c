@@ -78,9 +78,9 @@ LABEL_6:
     }
   }
 LABEL_16:
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_612d25e22a1136c714eb699486b70e0f_Traceguids, v2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_612d25e22a1136c714eb699486b70e0f_Traceguids, v2);
   }
   return 0LL;
 }

@@ -139,11 +139,11 @@ LABEL_9:
     }
     goto LABEL_9;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Pi(*((_QWORD *)WPP_GLOBAL_Control + 2), v17, v18, (__int64)(*((_QWORD *)&v24 + 1) - v24) >> 3, a2);
+    WPP_SF_Pi(WPP_GLOBAL_Control->Logger, v17, v18, (__int64)(*((_QWORD *)&v24 + 1) - v24) >> 3, a2);
   }
   if ( !(*(unsigned __int8 (__fastcall **)(unsigned __int64))(*(_QWORD *)v21 + 104LL))(v21) )
   {
@@ -156,11 +156,11 @@ LABEL_9:
       *((_QWORD **)&v24 + 1),
       (__int64 *)v28);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v27);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, v19, a2);
+      WPP_SF_P(WPP_GLOBAL_Control->Logger, 0x1Bu, v19, a2);
     }
     wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v21);
   }

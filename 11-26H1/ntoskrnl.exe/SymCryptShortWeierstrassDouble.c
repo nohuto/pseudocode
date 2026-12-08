@@ -13,7 +13,7 @@
 __int64 __fastcall SymCryptShortWeierstrassDouble(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
 {
   __int64 v5; // r9
-  _DWORD *v6; // r12
+  _KTIMER *v6; // r12
   __int64 v8; // rdi
   __int64 v10; // r13
   __int64 v11; // rbx
@@ -25,7 +25,7 @@ __int64 __fastcall SymCryptShortWeierstrassDouble(__int64 a1, __int64 a2, __int6
   __int64 v18; // [rsp+68h] [rbp-40h]
 
   v5 = *(unsigned int *)(a1 + 36);
-  v6 = *(_DWORD **)(a1 + 616);
+  v6 = *(_KTIMER **)(a1 + 616);
   v18 = 0LL;
   v8 = v5 + a2 + 32;
   v16 = v8;

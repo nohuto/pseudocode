@@ -19,7 +19,7 @@ __int64 __fastcall CopilotHotkeyManager::EnumWindowsCallback(HWND a1, __int64 a2
   {
     return 1LL;
   }
-  v5 = (void **)std::wstring::wstring((__int64)v7, a2);
+  v5 = (void **)std::wstring::wstring((__int64)v7, (_RTL_CRITICAL_SECTION *)a2);
   if ( !CopilotHotkeyManager::IsTargetAppWindow(a1, v5) )
   {
     return 1LL;

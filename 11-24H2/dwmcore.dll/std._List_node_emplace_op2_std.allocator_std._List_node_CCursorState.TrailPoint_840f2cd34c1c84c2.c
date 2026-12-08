@@ -20,7 +20,7 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<CC
   __int128 v11; // xmm8
   __m128i v12; // xmm6
   char v13; // bl
-  __int64 v14; // rdx
+  struct ID3D11Texture2D *v14; // rdx
   __int64 v15; // xmm7_8
   _QWORD *result; // rax
 
@@ -31,7 +31,7 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<CC
   v11 = *a7;
   v12 = _mm_loadu_si128(a6);
   v13 = *a5;
-  v14 = *a4;
+  v14 = (struct ID3D11Texture2D *)*a4;
   v15 = *((_QWORD *)a7 + 2);
   *(_QWORD *)(v10 + 16) = *a3;
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(

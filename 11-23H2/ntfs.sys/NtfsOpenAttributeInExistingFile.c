@@ -65,7 +65,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
   __int16 v23; // ax
   __int16 v24; // cx
   __int64 result; // rax
-  wchar_t *Buffer; // rcx
+  PWCH Buffer; // rcx
   char v27; // bl
   __int64 v28; // rax
   unsigned __int16 v29; // cx
@@ -79,7 +79,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
   __int64 v37; // rcx
   unsigned __int8 v38; // al
   unsigned int v39; // r15d
-  wchar_t *v40; // rcx
+  PWCH v40; // rcx
   __int64 v41; // rcx
   _DWORD *TxfScb; // rax
   __int64 v43; // rdx
@@ -605,7 +605,7 @@ LABEL_102:
               if ( (v11 & 0x80000000) == 0 )
               {
                 NtfsPostUsnChangeWithOverrideOption(a1, v12, 0x200000, 0, 0LL, 0LL, 0LL);
-                v11 = NtfsOpenNewAttr(a1, (__int64)Irp, v62, v12, v72, v76, 128, 0, a7, 0LL, a8);
+                v11 = NtfsOpenNewAttr(a1, Irp, v62, v12, v72, v76, 128, 0, a7, 0LL, a8);
               }
             }
           }

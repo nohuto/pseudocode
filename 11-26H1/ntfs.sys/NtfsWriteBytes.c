@@ -27,7 +27,7 @@ void __fastcall NtfsWriteBytes(
         int a6,
         __int16 a7)
 {
-  ULONG v9; // r15d
+  unsigned int v9; // r15d
   _MDL *v10; // rsi
   char v11; // r12
   char *v12; // r13
@@ -37,7 +37,7 @@ void __fastcall NtfsWriteBytes(
   ULONG ByteCount; // r14d
   char *v17; // r13
   _MDL *Mdl; // rax
-  ULONG v19; // eax
+  unsigned int v19; // eax
   _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   __int16 v21; // ax
   bool v22; // cf

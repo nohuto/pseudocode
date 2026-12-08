@@ -10,7 +10,7 @@
 void __fastcall CRecycleBinEnumMgr::~CRecycleBinEnumMgr(CRecycleBinEnumMgr *this)
 {
   *(_QWORD *)this = &CRecycleBinEnumMgr::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   *((_DWORD *)this + 7) = 0;
   CRecycleBinManager::Release(*((CRecycleBinManager **)this + 2));
 }

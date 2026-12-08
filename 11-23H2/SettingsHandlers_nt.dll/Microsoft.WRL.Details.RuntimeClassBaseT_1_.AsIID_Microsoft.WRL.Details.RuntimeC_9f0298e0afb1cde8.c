@@ -75,24 +75,24 @@
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
         __int64 a1,
         _DWORD *a2,
-        _QWORD *a3)
+        struct IInspectable *a3)
 {
-  _DWORD *v3; // rcx
+  struct _GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r9
-  _DWORD *v6; // rcx
-  _DWORD *v7; // rcx
+  struct _GUID *v6; // rcx
+  struct _GUID *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r9
   int CanCastTo; // ebx
-  _DWORD *v11; // rcx
+  struct _GUID *v11; // rcx
   __int64 v12; // r9
   _DWORD *v13; // r10
   __int64 v14; // r11
   __int64 v15; // r11
 
-  *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  a3->lpVtbl = 0LL;
+  if ( !InlineIsEqualGUID((struct _GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( InlineIsEqualGUID(v6, &GUID_b32bdca4_5e52_5b27_bc5d_d66a1a268c2a) )

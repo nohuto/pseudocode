@@ -19,7 +19,7 @@ __int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(
         struct IPartsList *a3)
 {
   int v6; // ebx
-  CAudioSessionManager *v7; // r10
+  WPP_TRACE_CONTROL_BLOCK *v7; // r10
   struct IUnknown *v8; // rcx
   int v10; // eax
   int v11; // ecx
@@ -32,15 +32,11 @@ __int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(
 
   v14 = 0LL;
   v16 = 0;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x21u,
-      (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this);
   }
   if ( !a2 )
   {
@@ -64,23 +60,16 @@ __int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(
     goto LABEL_39;
   }
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x22u,
-        (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
-        this,
-        pv);
+      WPP_SF_qS(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this, pv);
       v7 = WPP_GLOBAL_Control;
     }
-    if ( v7 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v7 + 7) & 0x10000) != 0
-      && *((_BYTE *)v7 + 25) >= 4u )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10000) != 0 && v7->Level >= 4u )
     {
-      WPP_SF_q(*((_QWORD *)v7 + 2), 0x23u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this);
+      WPP_SF_q(v7->Logger, 0x23u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this);
       v7 = WPP_GLOBAL_Control;
     }
   }
@@ -132,11 +121,9 @@ __int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(
   if ( *((_QWORD *)this + 31) )
   {
 LABEL_19:
-    if ( v7 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v7 + 7) & 0x10000) != 0
-      && *((_BYTE *)v7 + 25) >= 4u )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10000) != 0 && v7->Level >= 4u )
     {
-      WPP_SF_q(*((_QWORD *)v7 + 2), 0x24u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this);
+      WPP_SF_q(v7->Logger, 0x24u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this);
     }
     v6 = (*(__int64 (__fastcall **)(_QWORD, __int64, GUID *, char *))(**((_QWORD **)this + 31) + 104LL))(
            *((_QWORD *)this + 31),

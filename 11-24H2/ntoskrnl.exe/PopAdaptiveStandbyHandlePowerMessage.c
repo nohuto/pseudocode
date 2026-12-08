@@ -23,9 +23,9 @@ void __fastcall PopAdaptiveStandbyHandlePowerMessage(__int64 a1)
   __int64 v5; // r8
   int v6; // r9d
   int v7; // eax
-  LPCGUID v8; // rax
+  const GUID *v8; // rax
   int v9; // ecx
-  LPCGUID ActivityIdThread; // rax
+  const GUID *ActivityIdThread; // rax
   char *v11; // rdx
   __int64 v12; // rcx
   char v13; // [rsp+38h] [rbp-29h] BYREF
@@ -33,7 +33,7 @@ void __fastcall PopAdaptiveStandbyHandlePowerMessage(__int64 a1)
   PVOID v15; // [rsp+40h] [rbp-21h] BYREF
   GUID ActivityId; // [rsp+48h] [rbp-19h] BYREF
   LPCGUID OriginalId; // [rsp+58h] [rbp-9h]
-  _BYTE v18[32]; // [rsp+68h] [rbp+7h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v18[2]; // [rsp+68h] [rbp+7h] BYREF
   PVOID *v19; // [rsp+88h] [rbp+27h]
   int v20; // [rsp+90h] [rbp+2Fh]
   int v21; // [rsp+94h] [rbp+33h]
@@ -53,7 +53,13 @@ void __fastcall PopAdaptiveStandbyHandlePowerMessage(__int64 a1)
     v14 = v3;
     v20 = 4;
     v19 = (PVOID *)&v14;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E082E8, word_14004F1C2, &ActivityId, v2, 3, v18);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E082E8,
+      (unsigned __int8 *)word_14004F1C2,
+      &ActivityId,
+      v2,
+      3u,
+      v18);
   }
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopAdaptiveStandbyLock);
   if ( *(_DWORD *)a1 == 19 )
@@ -96,13 +102,19 @@ void __fastcall PopAdaptiveStandbyHandlePowerMessage(__int64 a1)
         v20 = 4;
         v23 = 8;
         v8 = IoGetActivityIdThread();
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140E082E8, &dword_14004F21C, v8, 0LL, 4, v18);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140E082E8,
+          (unsigned __int8 *)&dword_14004F21C,
+          v8,
+          0LL,
+          4u,
+          v18);
       }
       qword_140F07EC0 = 0LL;
     }
     if ( qword_140F07EA8 != *(_QWORD *)(a1 + 8) )
     {
-      PopAdaptiveStandbyQueryReserveConfiguration((__int64)&PopAdaptiveStandbyContext, v4, v5, v6);
+      PopAdaptiveStandbyQueryReserveConfiguration((__int64)PopAdaptiveStandbyContext, v4, v5, v6);
       goto LABEL_16;
     }
     v9 = *(_DWORD *)(a1 + 16);
@@ -122,12 +134,18 @@ void __fastcall PopAdaptiveStandbyHandlePowerMessage(__int64 a1)
     ActivityIdThread = IoGetActivityIdThread();
     v11 = byte_14004F2E9;
   }
-  tlgWriteTransfer_EtwWriteTransfer(&dword_140E082E8, v11, ActivityIdThread, 0LL, 4, v18);
+  tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E082E8, (unsigned __int8 *)v11, ActivityIdThread, 0LL, 4u, v18);
 LABEL_16:
-  PopReleaseRwLock(&PopAdaptiveStandbyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E082E8, &word_14004F2C6, &ActivityId, OriginalId, 2, v18);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E082E8,
+      (unsigned __int8 *)&word_14004F2C6,
+      &ActivityId,
+      OriginalId,
+      2u,
+      v18);
   }
   IoClearActivityIdThread(OriginalId);
 }

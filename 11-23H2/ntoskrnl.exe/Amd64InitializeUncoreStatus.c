@@ -19,7 +19,7 @@ __int64 __fastcall Amd64InitializeUncoreStatus(__int64 a1, __int64 *a2, int a3, 
   void *v12; // rax
   __int64 v13; // rcx
   void *v14; // rbp
-  __int64 *v15; // rax
+  __int64 **v15; // rax
 
   v4 = *a2;
   v8 = a1;
@@ -54,14 +54,14 @@ LABEL_6:
         *(_DWORD *)(v4 + 20) = a3;
         *(_DWORD *)(v4 + 16) = v8;
         *(_QWORD *)(v4 + 24) = v14;
-        v15 = (__int64 *)a2[1];
-        if ( (__int64 *)*v15 != a2 )
+        v15 = (__int64 **)a2[1];
+        if ( *v15 != a2 )
         {
           __fastfail(3u);
         }
         *(_QWORD *)v4 = a2;
         *(_QWORD *)(v4 + 8) = v15;
-        *v15 = v4;
+        *v15 = (__int64 *)v4;
         a2[1] = v4;
       }
       else

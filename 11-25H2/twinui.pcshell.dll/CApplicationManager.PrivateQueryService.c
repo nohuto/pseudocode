@@ -15,8 +15,8 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CApplicationManager::PrivateQueryService(
         CApplicationManager *this,
-        struct _GUID *a2,
-        struct _GUID *a3,
+        const struct _GUID *a2,
+        const struct _GUID *a3,
         void **a4)
 {
   unsigned int v4; // r10d
@@ -29,7 +29,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   __int64 v13; // rax
   __int64 v14; // rax
   Microsoft::WRL::Details *v15; // rcx
-  unsigned int (__fastcall *v16)(Microsoft::WRL::Details *, struct _GUID *, void **); // rax
+  unsigned int (__fastcall *v16)(Microsoft::WRL::Details *, const struct _GUID *, void **); // rax
 
   *a4 = 0LL;
   v4 = -2147467262;
@@ -40,7 +40,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   }
   if ( !v5 )
   {
-    return (unsigned int)(**((__int64 (__fastcall ***)(char *, struct _GUID *, void **))this - 24))(
+    return (unsigned int)(**((__int64 (__fastcall ***)(char *, const struct _GUID *, void **))this - 24))(
                            (char *)this - 192,
                            a3,
                            a4);
@@ -52,7 +52,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   }
   if ( !v8 )
   {
-    return (***((unsigned int (__fastcall ****)(_QWORD, struct _GUID *, void **))this + 49))(
+    return (***((unsigned int (__fastcall ****)(_QWORD, const struct _GUID *, void **))this + 49))(
              *((_QWORD *)this + 49),
              a3,
              a4);
@@ -64,7 +64,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   }
   if ( !v9 )
   {
-    return (***((unsigned int (__fastcall ****)(_QWORD, struct _GUID *, void **))this + 45))(
+    return (***((unsigned int (__fastcall ****)(_QWORD, const struct _GUID *, void **))this + 45))(
              *((_QWORD *)this + 45),
              a3,
              a4);
@@ -76,7 +76,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   }
   if ( !v10 )
   {
-    return (unsigned int)(**((__int64 (__fastcall ***)(char *, struct _GUID *, void **))this - 24))(
+    return (unsigned int)(**((__int64 (__fastcall ***)(char *, const struct _GUID *, void **))this - 24))(
                            (char *)this - 192,
                            a3,
                            a4);
@@ -88,7 +88,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   }
   if ( !v11 )
   {
-    return (***((unsigned int (__fastcall ****)(_QWORD, struct _GUID *, void **))this + 44))(
+    return (***((unsigned int (__fastcall ****)(_QWORD, const struct _GUID *, void **))this + 44))(
              *((_QWORD *)this + 44),
              a3,
              a4);
@@ -103,7 +103,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
     return (unsigned int)CApplicationManager::_IWMFromWindow(
                            (CApplicationManager *)((char *)this - 192),
                            (HWND)a2,
-                           a3,
+                           (struct _GUID *)a3,
                            a4);
   }
   v13 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&GUID_88b25c81_171b_48b0_91d6_c75846bcf035.Data1;
@@ -120,7 +120,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
     }
     if ( !v14 )
     {
-      return (***((unsigned int (__fastcall ****)(_QWORD, struct _GUID *, void **))this + 71))(
+      return (***((unsigned int (__fastcall ****)(_QWORD, const struct _GUID *, void **))this + 71))(
                *((_QWORD *)this + 71),
                a3,
                a4);
@@ -129,7 +129,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
   else
   {
     v15 = (Microsoft::WRL::Details *)*((_QWORD *)this + 52);
-    v16 = **(unsigned int (__fastcall ***)(Microsoft::WRL::Details *, struct _GUID *, void **))v15;
+    v16 = **(unsigned int (__fastcall ***)(Microsoft::WRL::Details *, const struct _GUID *, void **))v15;
     if ( (char *)v16 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,Microsoft::WRL::ChainInterfaces<IApplicationFrameServiceTestability,IApplicationFrameService,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IApplicationFrameEventHandler,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       return (unsigned int)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,Microsoft::WRL::ChainInterfaces<IApplicationFrameServiceTestability,IApplicationFrameService,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IApplicationFrameEventHandler,Microsoft::WRL::FtmBase>::QueryInterface(
@@ -141,7 +141,7 @@ __int64 __fastcall CApplicationManager::PrivateQueryService(
     {
       return (unsigned int)Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,Microsoft::WRL::ChainInterfaces<IApplicationFrameServiceTestability,IApplicationFrameService,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IApplicationFrameEventHandler,Microsoft::WRL::FtmBase>>(
                              v15,
-                             a3,
+                             (GUID *)a3,
                              (Microsoft::WRL::Details **)a4);
     }
     else

@@ -7,39 +7,39 @@
  *     KiDisconnectSecondaryInterruptInternal
  */
 
-_QWORD *__fastcall KiProcessPendingDisconnect(int a1, __int64 a2, __int64 a3)
+_QWORD *__fastcall KiProcessPendingDisconnect(int a1, struct _KINTERRUPT *a2, struct _LIST_ENTRY *a3)
 {
   _QWORD *result; // rax
-  __int64 v6; // rsi
+  _DWORD **DisconnectData; // rsi
   int v7; // eax
-  _QWORD *v8; // rbx
+  _LIST_ENTRY *p_InterruptListEntry; // rbx
 
-  result = (_QWORD *)*(unsigned int *)(a2 + 104);
+  result = (_QWORD *)(unsigned int)a2->InternalState;
   if ( ((unsigned __int8)result & 2) != 0 )
   {
     result = 0LL;
-    if ( !*(_WORD *)(a2 + 102) )
+    if ( !a2->ActiveCount )
     {
-      v6 = *(_QWORD *)(a2 + 144);
+      DisconnectData = (_DWORD **)a2->DisconnectData;
       if ( a1 )
       {
         v7 = KiDisconnectSecondaryInterruptInternal(a2);
       }
       else
       {
-        v7 = KiDisconnectInterruptInternal(a2, *(_DWORD **)(v6 + 8));
+        v7 = KiDisconnectInterruptInternal(a2, DisconnectData[1]);
       }
-      *(_DWORD *)(v6 + 16) = v7;
-      v8 = (_QWORD *)(a2 + 8);
-      result = *(_QWORD **)(a3 + 8);
-      if ( *result != a3 )
+      *((_DWORD *)DisconnectData + 4) = v7;
+      p_InterruptListEntry = &a2->InterruptListEntry;
+      result = &a3->Blink->Flink;
+      if ( (struct _LIST_ENTRY *)*result != a3 )
       {
         __fastfail(3u);
       }
-      *v8 = a3;
-      v8[1] = result;
-      *result = v8;
-      *(_QWORD *)(a3 + 8) = v8;
+      p_InterruptListEntry->Flink = a3;
+      p_InterruptListEntry->Blink = (struct _LIST_ENTRY *)result;
+      *result = p_InterruptListEntry;
+      a3->Blink = p_InterruptListEntry;
     }
   }
   return result;

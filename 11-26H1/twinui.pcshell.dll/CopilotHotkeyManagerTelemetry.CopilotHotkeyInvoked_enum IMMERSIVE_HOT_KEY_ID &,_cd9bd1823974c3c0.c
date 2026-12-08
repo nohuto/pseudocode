@@ -13,7 +13,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
         int *a1,
         __int64 a2,
         int *a3,
-        int *a4,
+        struct IUnknown *a4,
         __int128 *a5)
 {
   const struct _tlgProvider_t *v8; // rax
@@ -21,7 +21,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
   __int64 v10; // r9
   __int64 v11; // r10
   __int128 v12; // xmm0
-  int v14; // [rsp+58h] [rbp+Fh] BYREF
+  int lpVtbl; // [rsp+58h] [rbp+Fh] BYREF
   int v15; // [rsp+5Ch] [rbp+13h] BYREF
   int v16; // [rsp+60h] [rbp+17h] BYREF
   __int64 v17; // [rsp+68h] [rbp+1Fh] BYREF
@@ -36,7 +36,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
     if ( (_BYTE)v8 )
     {
       v18 = &v20;
-      v14 = *a4;
+      lpVtbl = (int)a4->lpVtbl;
       v12 = *a5;
       v15 = *a3;
       v17 = 0x2000000LL;
@@ -51,7 +51,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
                      (__int64)&v16,
                      &v19,
                      (__int64)&v15,
-                     (__int64)&v14,
+                     (__int64)&lpVtbl,
                      (__int64 *)&v18,
                      (__int64)&v17);
     }

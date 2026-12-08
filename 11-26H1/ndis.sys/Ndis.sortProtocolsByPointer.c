@@ -7,7 +7,9 @@
  *     <none>
  */
 
-bool __fastcall Ndis::sortProtocolsByPointer(__int64 a1, __int64 a2)
+bool __fastcall Ndis::sortProtocolsByPointer(
+        wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *a1,
+        wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *a2)
 {
-  return *(_QWORD *)(*(_QWORD *)a1 + 80LL) < *(_QWORD *)(*(_QWORD *)a2 + 80LL);
+  return a1->__ptr_.__value_->BindDriver._p < a2->__ptr_.__value_->BindDriver._p;
 }

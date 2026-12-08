@@ -12,11 +12,11 @@ signed __int64 __fastcall DpxAcquireSimpleRundown(__int64 a1)
   int v2; // ebx
   volatile signed __int64 *v3; // rbx
   signed __int64 result; // rax
-  unsigned int v5; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+30h] [rbp+8h] BYREF
 
   Number = KeGetPcr()->Prcb.Number;
   v2 = *(_DWORD *)(a1 + 8) - 1;
-  v5 = 0;
+  v5.Value = 0;
   v3 = (volatile signed __int64 *)(*(_QWORD *)a1 + *(_DWORD *)(a1 + 12) * (Number & v2));
   for ( result = _InterlockedExchangeAdd64(v3, 2uLL); (result & 1) != 0; result = *v3 )
   {

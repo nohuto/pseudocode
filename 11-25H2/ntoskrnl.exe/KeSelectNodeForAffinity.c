@@ -8,7 +8,7 @@
  *     <none>
  */
 
-__int64 __fastcall KeSelectNodeForAffinity(__int64 a1)
+__int64 __fastcall KeSelectNodeForAffinity(struct _GROUP_AFFINITY *a1)
 {
   unsigned __int16 v3; // cx
   unsigned int v4; // r9d
@@ -36,10 +36,10 @@ __int64 __fastcall KeSelectNodeForAffinity(__int64 a1)
     v5 = *((_QWORD *)&KeNodeBlock + v3);
     if ( (*(_BYTE *)(v5 + 10) & 1) == 0 )
     {
-      v6 = *(_QWORD *)(v5 + 8LL * *(unsigned __int16 *)(a1 + 8) + 32);
+      v6 = *(_QWORD *)(v5 + 8LL * a1->Group + 32);
       if ( v6 )
       {
-        if ( (*(_QWORD *)(v6 + 128) & *(_QWORD *)a1) != 0LL )
+        if ( (*(_QWORD *)(v6 + 128) & a1->Mask) != 0 )
         {
           break;
         }
@@ -57,10 +57,10 @@ __int64 __fastcall KeSelectNodeForAffinity(__int64 a1)
           v3 = 0;
         }
         v5 = *((_QWORD *)&KeNodeBlock + v3);
-        v8 = *(_QWORD *)(v5 + 8LL * *(unsigned __int16 *)(a1 + 8) + 32);
+        v8 = *(_QWORD *)(v5 + 8LL * a1->Group + 32);
         if ( v8 )
         {
-          if ( (*(_QWORD *)(v8 + 128) & *(_QWORD *)a1) != 0LL )
+          if ( (*(_QWORD *)(v8 + 128) & a1->Mask) != 0 )
           {
             break;
           }

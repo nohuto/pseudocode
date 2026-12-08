@@ -25,7 +25,7 @@ void __fastcall LegacyAutoBoost::KiAbThreadRemoveBoostsSlow(
     if ( (a3 & 0x40000000) != 0 )
     {
       _InterlockedDecrement((volatile signed __int32 *)this + 215);
-      PsBoostThreadIo(this);
+      PsBoostThreadIo(this, 1, a3, (struct _SINGLE_LIST_ENTRY *)a4.AllFields);
     }
     if ( v4 < 0 )
     {

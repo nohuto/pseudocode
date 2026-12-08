@@ -16,27 +16,27 @@ bool __fastcall ShellPositionerTelemetry::DoesAppHaveQuirk(
   bool v4; // si
   int (__fastcall *v5)(_QWORD, GUID *, __int64 *); // rbx
   __int64 *v6; // rax
-  __int64 v7; // rbx
-  int (__fastcall *v8)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  int (__fastcall *v8)(IUnknownVtbl *, __int64 *); // rdi
   __int64 v10; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+50h] [rbp+18h] BYREF
+  struct IUnknown v11; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = 0;
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   v10 = 0LL;
   v5 = **a1;
   v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v11);
   if ( v5(a1, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v6) >= 0 )
   {
-    v7 = v11;
-    v8 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v11 + 24LL);
+    lpVtbl = v11.lpVtbl;
+    v8 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v11.lpVtbl->QueryInterface + 3);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v10);
-    if ( v8(v7, &v10) >= 0 )
+    if ( v8(lpVtbl, &v10) >= 0 )
     {
       v4 = (*(unsigned int (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v10 + 328LL))(v10, a2) != 0;
     }
   }
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v10);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v11);
   return v4;
 }

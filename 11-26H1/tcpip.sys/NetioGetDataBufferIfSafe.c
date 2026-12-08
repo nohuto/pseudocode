@@ -12,27 +12,27 @@
  *     <none>
  */
 
-char *__fastcall NetioGetDataBufferIfSafe(__int64 a1, unsigned int a2, int a3)
+char *__fastcall NetioGetDataBufferIfSafe(PNET_BUFFER a1, unsigned int a2, int a3)
 {
-  __int64 v5; // rcx
-  char *v6; // rax
+  MDL *CurrentMdl; // rcx
+  char *MappedSystemVa; // rax
   char *v7; // rdx
   char *result; // rax
 
-  v5 = *(_QWORD *)(a1 + 8);
-  if ( *(_DWORD *)(v5 + 40) - *(_DWORD *)(a1 + 16) < a2 )
+  CurrentMdl = a1->CurrentMdl;
+  if ( CurrentMdl->ByteCount - a1->CurrentMdlOffset < a2 )
   {
     return 0LL;
   }
-  if ( (*(_BYTE *)(v5 + 10) & 5) != 0 )
+  if ( (CurrentMdl->MdlFlags & 5) != 0 )
   {
-    v6 = *(char **)(v5 + 24);
+    MappedSystemVa = (char *)CurrentMdl->MappedSystemVa;
   }
   else
   {
-    v6 = (char *)MmMapLockedPagesSpecifyCache((PMDL)v5, 0, MmCached, 0LL, 0, 0x40000000u);
+    MappedSystemVa = (char *)MmMapLockedPagesSpecifyCache(CurrentMdl, 0, MmCached, 0LL, 0, 0x40000000u);
   }
-  v7 = &v6[*(unsigned int *)(a1 + 16)];
+  v7 = &MappedSystemVa[a1->CurrentMdlOffset];
   result = 0LL;
   if ( ((a3 - 1) & (unsigned int)v7) == 0 )
   {

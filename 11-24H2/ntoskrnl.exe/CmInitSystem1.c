@@ -164,14 +164,14 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   if ( (unsigned int)Feature_Servicing_CmpRegistryLockToCacheAwarePushlock__private_IsEnabledDeviceUsageNoInline() )
   {
     dword_140EF7308 = 1;
-    CmpRegistryLockDescriptor[0] = (__int64)ExAllocateCacheAwarePushLock(1);
-    CmpRegistryLock = (PERESOURCE)CmpRegistryLockDescriptor[0];
+    CmpRegistryLockDescriptor.SystemResourcesList.Flink = (struct _LIST_ENTRY *)ExAllocateCacheAwarePushLock(1);
+    CmpRegistryLock = (PERESOURCE)CmpRegistryLockDescriptor.SystemResourcesList.Flink;
   }
   else
   {
     dword_140EF7308 = 0;
-    ExInitializeResourceLite2(CmpRegistryLockDescriptor, -1);
-    CmpRegistryLock = (PERESOURCE)CmpRegistryLockDescriptor;
+    ExInitializeResourceLite2(&CmpRegistryLockDescriptor, -1);
+    CmpRegistryLock = &CmpRegistryLockDescriptor;
   }
   CmpPostLock.Count = 1;
   CmpPostLock.Event.Header.WaitListHead.Blink = &CmpPostLock.Event.Header.WaitListHead;

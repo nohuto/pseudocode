@@ -17,7 +17,7 @@ char __fastcall lambda_25495582e01c220b49bc381fe2ef8aa2_::operator()(__int64 *a1
   int v3; // eax
   wil *v4; // rcx
   __int64 v5; // rcx
-  CGlobalRudeWindowManager *v6; // rdi
+  __int64 v6; // rdi
   _QWORD *v7; // rsi
   __int64 appended; // rax
   __int64 v9; // rcx
@@ -47,7 +47,7 @@ char __fastcall lambda_25495582e01c220b49bc381fe2ef8aa2_::operator()(__int64 *a1
   {
     return 1;
   }
-  v6 = (CGlobalRudeWindowManager *)*a1;
+  v6 = *a1;
   v7 = (_QWORD *)(*a1 + 656);
   appended = std::_Fnv1a_append_bytes(v5, (const unsigned __int8 *const)&v16, 8uLL);
   v9 = std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::_Find_last<__int64>(
@@ -59,9 +59,9 @@ char __fastcall lambda_25495582e01c220b49bc381fe2ef8aa2_::operator()(__int64 *a1
   {
     v9 = v7[1];
   }
-  if ( v9 == *((_QWORD *)v6 + 83) )
+  if ( v9 == *(_QWORD *)(v6 + 664) )
   {
-    if ( !(*(unsigned __int8 (__fastcall **)(_QWORD, HWND))(**((_QWORD **)v6 + 100) + 64LL))(*((_QWORD *)v6 + 100), v16)
+    if ( !(*(unsigned __int8 (__fastcall **)(_QWORD, HWND))(**(_QWORD **)(v6 + 800) + 64LL))(*(_QWORD *)(v6 + 800), v16)
       || (*(unsigned __int8 (__fastcall **)(_QWORD, HWND))(**(_QWORD **)(*a1 + 800) + 144LL))(
            *(_QWORD *)(*a1 + 800),
            v16) )
@@ -104,7 +104,7 @@ char __fastcall lambda_25495582e01c220b49bc381fe2ef8aa2_::operator()(__int64 *a1
     v14[1] = &v16;
     v14[2] = v6;
     CGlobalRudeWindowManager::ForEachMonitorFullscreenWindowIsOn__lambda_f119b5be3c27cf8ea448dfc70960b72f___(
-      (__int64)v6,
+      v6,
       (RudeWindowTraceLogging::CalculateRudeWindows *)a1[2],
       v16,
       *(_QWORD *)a1[3],

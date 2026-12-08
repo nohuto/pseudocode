@@ -32,13 +32,14 @@
  *     ObpPushStackInfo
  */
 
-__int64 __fastcall ObpTraceObjectReferenceIfActive(int a1)
+// local variable allocation has failed, the output may be wrong!
+__int64 __fastcall ObpTraceObjectReferenceIfActive(int a1, __int64 a2, __int64 a3)
 {
   __int64 result; // rax
 
   if ( ObpTraceFlags )
   {
-    return ObpPushStackInfo(a1);
+    ObpPushStackInfo(*(LIST_ENTRY **)&a1, 1, a2, a3);
   }
   return result;
 }

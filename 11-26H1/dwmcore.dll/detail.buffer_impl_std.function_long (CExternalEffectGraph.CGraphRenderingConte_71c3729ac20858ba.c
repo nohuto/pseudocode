@@ -24,7 +24,7 @@ void __fastcall detail::buffer_impl<std::function<long (CExternalEffectGraph::CG
   __int64 v8; // r8
   __int64 v9; // rdx
   __int64 *v10; // rcx
-  unsigned __int64 v11; // rdi
+  __int64 v11; // rdi
   __int128 v12; // [rsp+20h] [rbp-48h] BYREF
   __int64 v13; // [rsp+30h] [rbp-38h]
   __int128 v14; // [rsp+40h] [rbp-28h] BYREF

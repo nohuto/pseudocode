@@ -77,7 +77,7 @@ __int64 __fastcall WmipBuildTraceDeviceList(int a1, __int64 **a2, unsigned int *
           SchedulerAssist[5] &= v25;
           if ( v21 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -115,7 +115,7 @@ __int64 __fastcall WmipBuildTraceDeviceList(int a1, __int64 **a2, unsigned int *
       v19[5] &= v20;
       if ( v21 )
       {
-        KiRemoveSystemWorkPriorityKick(v18);
+        KiRemoveSystemWorkPriorityKick((__int64)v18);
       }
     }
   }

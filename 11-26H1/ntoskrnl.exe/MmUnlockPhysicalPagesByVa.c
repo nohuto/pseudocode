@@ -26,7 +26,7 @@ volatile _KAFFINITY_EX *__fastcall MmUnlockPhysicalPagesByVa(__int64 a1, __int64
   struct _LIST_ENTRY **p_Blink; // [rsp+40h] [rbp-99h]
   unsigned __int64 v16; // [rsp+48h] [rbp-91h]
   unsigned __int64 v17; // [rsp+50h] [rbp-89h]
-  __int64 (__fastcall *v18)(int, int, int, int, int, int, int, int, int, int, int, ULONG_PTR, ULONG_PTR); // [rsp+C8h] [rbp-11h]
+  __int64 (__fastcall *v18)(__int64, unsigned __int64, int); // [rsp+C8h] [rbp-11h]
   __int128 *v19; // [rsp+D8h] [rbp-1h]
   __int128 v20; // [rsp+E0h] [rbp+7h] BYREF
   unsigned __int64 v21; // [rsp+F0h] [rbp+17h]
@@ -44,11 +44,11 @@ volatile _KAFFINITY_EX *__fastcall MmUnlockPhysicalPagesByVa(__int64 a1, __int64
   v16 = a1 & 0xFFFFFFFFFFFFF000uLL;
   p_Blink = &Process[2].ReadyListHead.Blink;
   v17 = (a1 & 0xFFFFFFFFFFFFF000uLL) - 1 + (v8 << 12);
-  v14 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v14 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   v9 = v14;
   MiWalkPageTables((__int64)v13);
   LOBYTE(v10) = v9;
-  MiUnlockWorkingSetShared(&Process[2].ReadyListHead.Blink, v10);
+  MiUnlockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink, v10);
   LODWORD(v11) = KeGetPcr()->Prcb.Number;
   result = Process[2].ActiveProcessors;
   _InterlockedAdd64((volatile signed __int64 *)&result[2].StaticBitmap[8 * ((v11 >> 1) & 3) + 5], -(__int64)v8);

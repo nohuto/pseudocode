@@ -33,7 +33,7 @@ __int64 __fastcall CanWriteToFolderItem(struct IShellItem *a1)
     CoTaskMemFree((LPVOID)lpFileName);
     if ( !v3 && !(unsigned int)IsNetworkItem(a1) )
     {
-      LOBYTE(v2) = (unsigned int)CheckElevatedPermissionToShellItem((__int64 *)a1) == 0;
+      LOBYTE(v2) = (unsigned int)CheckElevatedPermissionToShellItem(a1) == 0;
     }
   }
   return v2;

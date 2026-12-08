@@ -32,7 +32,7 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   __int64 v8[4]; // [rsp+28h] [rbp-50h] BYREF
   __int64 v9[6]; // [rsp+48h] [rbp-30h] BYREF
   unsigned __int16 *v10; // [rsp+90h] [rbp+18h] BYREF
-  __int64 v11; // [rsp+98h] [rbp+20h] BYREF
+  struct IUnknown v11; // [rsp+98h] [rbp+20h] BYREF
   struct IUnknown v12; // [rsp+A0h] [rbp+28h] BYREF
   volatile signed __int32 *v13; // [rsp+A8h] [rbp+30h] BYREF
 
@@ -68,7 +68,7 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   PackagesForUser = (__int64 **)winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
                                   (__int64 **)&v12,
                                   &v13,
-                                  v9,
+                                  (RTL_SRWLOCK *)v9,
                                   v8);
   winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
     PackagesForUser,
@@ -82,7 +82,7 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
     return 0LL;
   }
   v6 = winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::Current(
-         &v11,
+         (__int64 *)&v11,
          (winrt *)v7);
   winrt::impl::consume_Windows_ApplicationModel_IPackage2<winrt::Windows::ApplicationModel::Package>::PublisherDisplayName(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v6,

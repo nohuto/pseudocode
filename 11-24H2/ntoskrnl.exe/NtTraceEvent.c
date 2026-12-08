@@ -76,15 +76,15 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
   signed __int64 v44; // rcx
   signed __int64 i; // rax
   unsigned __int16 v46; // r10
-  __int64 v47; // r14
-  unsigned int v48; // edi
+  struct _ETW_SILODRIVERSTATE *v47; // r14
+  unsigned int LoggerId; // edi
   struct _KTHREAD *v49; // rax
   __int64 *v50; // rax
   __int64 *v51; // rsi
   char v52; // r15
   __int64 v53; // rax
   __int64 v54; // rcx
-  __int64 v55; // rax
+  _PERFINFO_GROUPMASK *v55; // rax
   char v56; // r9
   signed __int64 v57; // rax
   signed __int64 v58; // rdx
@@ -125,7 +125,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
   HANDLE v93; // [rsp+150h] [rbp-88h] BYREF
   ULONG v94; // [rsp+158h] [rbp-80h]
   int v95; // [rsp+15Ch] [rbp-7Ch]
-  __int128 v96; // [rsp+160h] [rbp-78h] BYREF
+  GUID v96; // [rsp+160h] [rbp-78h] BYREF
   __int128 v97; // [rsp+170h] [rbp-68h] BYREF
   __int128 v98; // [rsp+180h] [rbp-58h]
 
@@ -392,18 +392,18 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
     {
       case 0x600u:
         v63 = 0;
-        v47 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
-        v48 = v46;
+        v47 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+        LoggerId = v46;
         if ( v46 == 0xFFFF || !v46 )
         {
-          v48 = *(unsigned __int8 *)(v47 + 4504);
+          LoggerId = v47->SystemLoggerSettings.EtwpSystemLogger[0].LoggerId;
         }
-        if ( v48 >= *(_DWORD *)(v47 + 16) )
+        if ( LoggerId >= v47->MaxLoggers )
         {
           return STATUS_INVALID_HANDLE;
         }
         v52 = KeGetCurrentThread()->PreviousMode;
-        v53 = EtwpOpenLogger(v48, v47, v52, &v63);
+        v53 = EtwpOpenLogger(LoggerId, v47, v52, &v63);
         v54 = v53;
         if ( !v53 )
         {
@@ -411,15 +411,15 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         }
         if ( (*(_DWORD *)(v53 + 12) & 0x2000000) != 0 )
         {
-          v55 = v47 + 32LL * *(unsigned __int8 *)(v53 + 818) + 4556;
-          v56 = v55 && (*(_DWORD *)(v55 + 4) & 0x28) != 0;
+          v55 = &v47->SystemLoggerSettings.EtwpGroupMasks[*(unsigned __int8 *)(v53 + 818)];
+          v56 = v55 && (v55->Masks[1] & 0x28) != 0;
           v11 = EtwpSetMark(v54, Fields, FieldSize, v56, v52);
         }
         else
         {
           v11 = STATUS_INVALID_PARAMETER;
         }
-        EtwpCloseLogger(v48, v47, v63);
+        EtwpCloseLogger(LoggerId, v47, v63);
         return v11;
       case 0x400u:
         v27 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
@@ -534,7 +534,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
   v74 = *((_DWORD *)Fields + 28);
   v83 = *((_QWORD *)Fields + 6);
   v64 = *((_BYTE *)Fields + 44);
-  v96 = *(_OWORD *)TraceHandle;
+  v96 = *(GUID *)TraceHandle;
   CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
   GuidEntryByGuid = EtwpFindGuidEntryByGuid(CurrentServerSiloGlobals[104], &v96, 0);
   v35 = GuidEntryByGuid;

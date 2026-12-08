@@ -43,69 +43,73 @@
 
 __int64 __fastcall KeInsertQueueApc(__int64 a1, __int64 a2, __int64 a3)
 {
-  __int64 v4; // rcx
-  bool v5; // r10
-  char v6; // cl
-  __int64 v7; // r13
-  __int64 v8; // rbx
-  char v9; // dl
+  char v3; // r9
+  char v4; // r12
+  __int64 v6; // rcx
+  bool v7; // r10
+  char v8; // cl
+  __int64 v9; // r13
+  __int64 v10; // rbx
+  char v11; // dl
   struct _KTHREAD *CurrentThread; // r8
-  bool v11; // zf
-  char v12; // bp
+  bool v13; // zf
+  char v14; // bp
   unsigned __int8 CurrentIrql; // r14
   struct _KPRCB *CurrentPrcb; // r15
-  unsigned int v15; // esi
-  __int64 v16; // rsi
-  unsigned __int8 v17; // di
-  __int64 v19; // rcx
-  __int64 v20; // [rsp+40h] [rbp-48h]
-  bool v21; // [rsp+90h] [rbp+8h]
+  unsigned int v17; // esi
+  __int64 v18; // rsi
+  unsigned __int8 v19; // di
+  __int64 v21; // rcx
+  __int64 v22; // [rsp+40h] [rbp-48h]
+  bool v23; // [rsp+90h] [rbp+8h]
 
-  v5 = 0;
+  v4 = v3;
+  v7 = 0;
   if ( EtwThreatIntProvRegHandle )
   {
-    if ( (v4 = *(_QWORD *)(EtwThreatIntProvRegHandle + 32), *(_DWORD *)(v4 + 96))
-      && (*(_DWORD *)(v4 + 112) & 0x3000LL) != 0
-      && (*(_QWORD *)(v4 + 120) & 0x3000LL) == *(_QWORD *)(v4 + 120)
+    if ( (v6 = *(_QWORD *)(EtwThreatIntProvRegHandle + 32), *(_DWORD *)(v6 + 96))
+      && (*(_DWORD *)(v6 + 112) & 0x3000LL) != 0
+      && (*(_QWORD *)(v6 + 120) & 0x3000LL) == *(_QWORD *)(v6 + 120)
       || *(_WORD *)(EtwThreatIntProvRegHandle + 102)
-      && (v19 = *(_QWORD *)(EtwThreatIntProvRegHandle + 40), *(_DWORD *)(v19 + 96))
-      && (*(_DWORD *)(v19 + 112) & 0x3000LL) != 0
-      && (*(_QWORD *)(v19 + 120) & 0x3000LL) == *(_QWORD *)(v19 + 120) )
+      && (v21 = *(_QWORD *)(EtwThreatIntProvRegHandle + 40), *(_DWORD *)(v21 + 96))
+      && (*(_DWORD *)(v21 + 112) & 0x3000LL) != 0
+      && (*(_QWORD *)(v21 + 120) & 0x3000LL) == *(_QWORD *)(v21 + 120) )
     {
-      v5 = 1;
+      v7 = 1;
     }
   }
-  v6 = *(_BYTE *)(a1 + 81);
-  v7 = *(_QWORD *)(a1 + 56);
-  v20 = *(_QWORD *)(a1 + 48);
-  v21 = v6 != 0;
-  if ( *(__int64 (__fastcall **)(int, int, int, int, __int64))(a1 + 32) != KeSpecialUserApcKernelRoutine || v6 )
+  v8 = *(_BYTE *)(a1 + 81);
+  v9 = *(_QWORD *)(a1 + 56);
+  v22 = *(_QWORD *)(a1 + 48);
+  v23 = v8 != 0;
+  if ( *(__int64 (__fastcall **)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))(a1 + 32) != KeSpecialUserApcKernelRoutine
+    || v8 )
   {
-    v8 = *(_QWORD *)(a1 + 8);
-    v9 = 0;
+    v10 = *(_QWORD *)(a1 + 8);
+    v11 = 0;
     CurrentThread = KeGetCurrentThread();
-    if ( v6 )
+    if ( v8 )
     {
-      v11 = CurrentThread->Process == *(_KPROCESS **)(v8 + 544);
+      v13 = CurrentThread->Process == *(_KPROCESS **)(v10 + 544);
       goto LABEL_11;
     }
   }
   else
   {
-    v8 = *(_QWORD *)(a1 + 8);
-    v9 = 1;
+    v10 = *(_QWORD *)(a1 + 8);
+    v11 = 1;
     CurrentThread = KeGetCurrentThread();
   }
-  v11 = CurrentThread->ApcState.Process == *(_KPROCESS **)(v8 + 544);
+  v13 = CurrentThread->ApcState.Process == *(_KPROCESS **)(v10 + 544);
 LABEL_11:
-  if ( v5 && !v11 && (v6 || v9) )
+  if ( v7 && !v13 && (v8 || v11) )
   {
-    v12 = 1;
-    ObfReferenceObjectWithTag((PVOID)v8, 'QIeK');
+    v14 = 1;
+    ObfReferenceObjectWithTag((PVOID)v10, 'QIeK');
   }
   else
   {
-    v12 = 0;
+    v14 = 0;
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -114,48 +118,48 @@ LABEL_11:
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v15 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 64), 0LL) )
+  v17 = 0;
+  while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 64), 0LL) )
   {
     do
     {
-      if ( (++v15 & HvlLongSpinCountMask) == 0
+      if ( (++v17 & HvlLongSpinCountMask) == 0
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v15);
+        HvlNotifyLongSpinWait(v17);
       }
       else
       {
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(v8 + 64) );
+    while ( *(_QWORD *)(v10 + 64) );
   }
-  if ( (*(_DWORD *)(v8 + 116) & 0x4000) == 0 || *(_BYTE *)(a1 + 82) )
+  if ( (*(_DWORD *)(v10 + 116) & 0x4000) == 0 || *(_BYTE *)(a1 + 82) )
   {
-    v16 = a3;
-    v17 = 0;
+    v18 = a3;
+    v19 = 0;
   }
   else
   {
-    v16 = a3;
+    v18 = a3;
     *(_QWORD *)(a1 + 64) = a2;
     *(_QWORD *)(a1 + 72) = a3;
     *(_BYTE *)(a1 + 82) = 1;
     KiInsertQueueApc(a1);
-    KiSignalThreadForApc((__int64)CurrentPrcb, a1, CurrentIrql, 0);
-    v17 = 1;
+    KiSignalThreadForApc(CurrentPrcb, a1, CurrentIrql, 0);
+    v19 = 1;
   }
-  *(_QWORD *)(v8 + 64) = 0LL;
-  KiExitDispatcher(CurrentPrcb, CurrentIrql);
-  if ( v12 )
+  *(_QWORD *)(v10 + 64) = 0LL;
+  KiExitDispatcher(CurrentPrcb, 0, 1, v4, CurrentIrql);
+  if ( v14 )
   {
-    if ( v17 )
+    if ( v19 )
     {
-      EtwTiLogInsertQueueUserApc(KeGetCurrentThread()->PreviousMode, v8, v20, v7, a2, v16, v21);
+      EtwTiLogInsertQueueUserApc(KeGetCurrentThread()->PreviousMode, v10, v22, v9, a2, v18, v23);
     }
-    ObfDereferenceObjectWithTag((PVOID)v8, 'QIeK');
+    ObfDereferenceObjectWithTag((PVOID)v10, 'QIeK');
   }
-  return v17;
+  return v19;
 }

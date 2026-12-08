@@ -17,7 +17,7 @@ __int64 __fastcall DpiFdoHandleDisplayDetectControl(__int64 a1, unsigned int *a2
 {
   int v2; // ebx
   unsigned __int64 v4; // rcx
-  int v5; // esi
+  unsigned int v5; // esi
   int v6; // esi
   bool v8; // zf
   _QWORD *v9; // rax
@@ -26,7 +26,7 @@ __int64 __fastcall DpiFdoHandleDisplayDetectControl(__int64 a1, unsigned int *a2
   int v12; // eax
   char v13; // al
   char *v14; // rdx
-  __int64 *v15; // r15
+  struct _DEVICE_OBJECT **v15; // r15
   char *v16; // r12
   bool v18; // r14
   int IsChildConnected; // eax
@@ -78,7 +78,7 @@ LABEL_15:
         return (unsigned int)v2;
       }
       v16 = (char *)a2 + 17;
-      v15 = (__int64 *)(a1 + 24);
+      v15 = (struct _DEVICE_OBJECT **)(a1 + 24);
       IsChildConnected = DpiPdoIsChildConnected(
                            *(_QWORD *)(a1 + 24),
                            v4 & 0xFFFFFF,
@@ -103,7 +103,7 @@ LABEL_15:
           || (v13 = 0, v14 = v16, v11 = (__int64 *)(a1 + 24), v2 == 1075708975) )
         {
 LABEL_12:
-          v15 = v11;
+          v15 = (struct _DEVICE_OBJECT **)v11;
           v16 = v14;
           if ( v2 < 0 )
           {
@@ -116,7 +116,7 @@ LABEL_12:
 LABEL_40:
           if ( *((_BYTE *)a2 + 18) )
           {
-            ConnectionChanges = DxgkQueryConnectionChanges(*v15, 0, *((_BYTE *)a2 + 16), *v16, 0, 0);
+            ConnectionChanges = DxgkQueryConnectionChanges((__int64)*v15, 0, *((_BYTE *)a2 + 16), *v16, 0, 0);
             v2 = ConnectionChanges;
             if ( ConnectionChanges >= 0 )
             {
@@ -189,14 +189,14 @@ LABEL_43:
       {
         goto LABEL_63;
       }
-      if ( (int)DpiAcquireCoreSyncAccessSafe(*v11, 0) >= 0 )
+      if ( (int)DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)*v11, 0) >= 0 )
       {
         v25 = DmmSetTargetForceableState(*(DXGADAPTER **)(a1 + 3912), *((_DWORD *)v29 - 2), v2 == 1075708975);
         if ( v25 < 0 )
         {
           WdLogSingleEntry3(2LL, v25, v2 == 1075708975, 0LL);
         }
-        DpiReleaseCoreSyncAccessSafe(*v11, 0, v26);
+        DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)*v11, 0, v26);
       }
       if ( v2 != 1075708975 )
       {

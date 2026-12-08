@@ -8,7 +8,7 @@
  */
 
 int __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_ShellViewButtonBoundsChanged_ProcessPositionSearchAppWindow<long &,long &,long &,long &>(
-        _DWORD *a1,
+        RECT *a1,
         int *a2,
         int *a3,
         unsigned int *a4)
@@ -28,7 +28,7 @@ int __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceM
     v9 = *a3;
     v10 = *a2;
     v11 = *a4;
-    v16[0] = *a1;
+    v16[0] = a1->left;
     v14 = v9;
     v15 = v10;
     v13 = v11;

@@ -22,7 +22,7 @@ __int64 __fastcall sub_1409FBE50(__int64 a1, _DWORD *a2, _DWORD *a3, unsigned in
 {
   _DWORD *v8; // rbx
   __int64 v9; // rdi
-  signed __int64 *v10; // rsi
+  _EX_RUNDOWN_REF *v10; // rsi
   __int64 v11; // rbx
   unsigned int v12; // eax
   __int64 v13; // r14
@@ -59,12 +59,12 @@ __int64 __fastcall sub_1409FBE50(__int64 a1, _DWORD *a2, _DWORD *a3, unsigned in
   v33 = 0LL;
   if ( !*(_QWORD *)a1 && *(_QWORD *)(a1 + 46832) )
   {
-    v10 = (signed __int64 *)(a1 + 47024);
+    v10 = (_EX_RUNDOWN_REF *)(a1 + 47024);
     ExAcquirePushLockSharedEx((PULONG_PTR)(a1 + 47024), 0);
     v11 = *(_QWORD *)(v9 + 47016);
-    if ( _InterlockedCompareExchange64(v10, 0LL, 17LL) != 17 )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v10, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v10);
+      ExfReleasePushLockShared((signed __int64 *)v10);
     }
     KeAbPostRelease((ULONG_PTR)v10);
     if ( !v11 )
@@ -98,9 +98,9 @@ LABEL_12:
     {
       goto LABEL_36;
     }
-    ExAcquirePushLockExclusiveEx((PULONG_PTR)v10, 0);
+    ExAcquirePushLockExclusiveEx(&v10->Count, 0);
     v14 = *(_QWORD *)(v9 + 47016);
-    if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v10);
     }

@@ -12,8 +12,8 @@
 
 __int64 __fastcall CDefView::OnItemStateChanged(__int64 a1, unsigned __int8 a2, unsigned __int8 a3)
 {
-  int v6; // esi
-  int v7; // edi
+  __int64 v6; // rsi
+  __int64 v7; // rdi
   int v8; // ebp
   __int64 v9; // rcx
   int v10; // eax
@@ -24,14 +24,14 @@ __int64 __fastcall CDefView::OnItemStateChanged(__int64 a1, unsigned __int8 a2, 
   v6 = (a3 & 2) != 0;
   if ( (a3 & 1) != 0 )
   {
-    v6 = ((a3 & 2) != 0) + 2;
+    LODWORD(v6) = ((a3 & 2) != 0) + 2;
   }
   v7 = (a2 & 2) != 0;
   if ( (a2 & 1) != 0 )
   {
-    v7 = ((a2 & 2) != 0) + 2;
+    LODWORD(v7) = ((a2 & 2) != 0) + 2;
   }
-  if ( v7 != v6 )
+  if ( (_DWORD)v7 != (_DWORD)v6 )
   {
     v8 = v6 ^ v7;
     if ( (((unsigned __int8)v6 ^ (unsigned __int8)v7) & 2) != 0 )
@@ -48,7 +48,7 @@ __int64 __fastcall CDefView::OnItemStateChanged(__int64 a1, unsigned __int8 a2, 
     }
     else if ( (v8 & 1) != 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)(a1 + 808));
+      SafeRelease<IUpdatableItemSet>((IUnknown *)(a1 + 808));
     }
     v10 = *(_DWORD *)(a1 + 544);
     if ( (v10 & 0x2000) != 0 )

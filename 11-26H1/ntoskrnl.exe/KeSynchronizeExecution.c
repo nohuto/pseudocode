@@ -27,10 +27,7 @@ BOOLEAN __stdcall KeSynchronizeExecution(
   SynchronizeIrql = Interrupt->SynchronizeIrql;
   if ( !(_BYTE)SynchronizeIrql )
   {
-    return KiSynchronizePassiveInterruptExecution(
-             (__int64)Interrupt,
-             (__int64)SynchronizeRoutine,
-             (__int64)SynchronizeContext);
+    return KiSynchronizePassiveInterruptExecution(Interrupt, (__int64)SynchronizeRoutine, (__int64)SynchronizeContext);
   }
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != (_BYTE)SynchronizeIrql )

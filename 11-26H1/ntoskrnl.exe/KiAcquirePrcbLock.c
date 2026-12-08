@@ -6,7 +6,7 @@
  *     HvlNotifyLongSpinWait
  */
 
-__int64 __fastcall KiAcquirePrcbLock(__int64 a1)
+__int64 __fastcall KiAcquirePrcbLock(struct _KPRCB *a1)
 {
   unsigned int v2; // edi
   __int64 result; // rax
@@ -16,7 +16,7 @@ __int64 __fastcall KiAcquirePrcbLock(__int64 a1)
 
   v2 = 0;
 LABEL_2:
-  if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 48), 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
   {
     while ( 1 )
     {
@@ -43,7 +43,7 @@ LABEL_17:
       }
       _mm_pause();
 LABEL_5:
-      result = *(_QWORD *)(a1 + 48);
+      result = a1->PrcbLock;
       if ( !result )
       {
         goto LABEL_2;

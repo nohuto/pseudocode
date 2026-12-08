@@ -314,7 +314,11 @@ LABEL_71:
     WorkItem = IoAllocateWorkItem((PDEVICE_OBJECT)p_CsqCompleteCanceledIrp[21]);
     if ( WorkItem )
     {
-      IoQueueWorkItemEx(WorkItem, StorNotificationFreeCallerContextWorker, DelayedWorkQueue, p_CsqCompleteCanceledIrp);
+      IoQueueWorkItemEx(
+        WorkItem,
+        (PIO_WORKITEM_ROUTINE_EX)StorNotificationFreeCallerContextWorker,
+        DelayedWorkQueue,
+        p_CsqCompleteCanceledIrp);
     }
   }
 }

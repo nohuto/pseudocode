@@ -24,7 +24,7 @@ void __fastcall xxxEndScroll(HWND hWnd, int a2)
 {
   __int64 v4; // rbx
   unsigned int v5; // ebp
-  __int64 (__fastcall *v6)(HWND); // rax
+  void (__fastcall *v6)(HWND, int, __int64, int); // rax
   struct tagSBCALC *v7; // rdx
   struct tagSBWND *v8; // rax
   int MessagePos; // eax
@@ -55,7 +55,7 @@ void __fastcall xxxEndScroll(HWND hWnd, int a2)
   {
     return;
   }
-  v6 = *(__int64 (__fastcall **)(HWND))(v4 + 48);
+  v6 = *(void (__fastcall **)(HWND, int, __int64, int))(v4 + 48);
   if ( (char *)v6 != (char *)xxxTrackThumb )
   {
     if ( v6 == xxxTrackBox )

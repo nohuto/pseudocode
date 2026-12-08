@@ -55,7 +55,7 @@ __int64 __fastcall SmpExecuteCommand(
     {
       v8 = 0LL;
     }
-    v9 = SmpParseCommandLine((__int64)CommandLine, &v24, &UnicodeString, v8, &Source);
+    v9 = SmpParseCommandLine(CommandLine, &v24, &UnicodeString, v8, &Source);
     if ( v9 < 0 )
     {
       if ( CommandLine )

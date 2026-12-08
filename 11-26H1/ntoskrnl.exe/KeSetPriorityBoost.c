@@ -17,25 +17,25 @@
  *     KiSetPriorityThread
  */
 
-__int64 __fastcall KeSetPriorityBoost(unsigned __int64 a1, int a2)
+__int64 __fastcall KeSetPriorityBoost(struct _KTHREAD *a1, int a2)
 {
   __int64 result; // rax
   int v3; // edi
   unsigned __int8 CurrentIrql; // bp
   struct _KPRCB *CurrentPrcb; // r14
-  int v7; // eax
+  int Priority; // eax
   unsigned int v8; // esi
   char v9; // r12
-  unsigned __int64 v10; // r15
+  volatile unsigned __int64 CycleTime; // r15
   unsigned __int64 v11; // rsi
-  unsigned __int64 v12; // rcx
-  char v13; // di
+  unsigned __int64 QuantumTarget; // rcx
   struct _SINGLE_LIST_ENTRY *Next; // rbx
+  char v14; // di
   struct _SINGLE_LIST_ENTRY v15; // [rsp+50h] [rbp+8h] BYREF
 
   result = (__int64)&unk_140FCAF40;
   v3 = a2;
-  if ( *(_UNKNOWN **)(a1 + 544) != &unk_140FCAF40 )
+  if ( a1->Process != (_KPROCESS *)&unk_140FCAF40 )
   {
     v15.Next = 0LL;
     CurrentIrql = KeGetCurrentIrql();
@@ -49,15 +49,15 @@ __int64 __fastcall KeSetPriorityBoost(unsigned __int64 a1, int a2)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v7 = *(char *)(a1 + 195);
-    if ( (char)v7 <= 0 || v7 >= v3 )
+    Priority = a1->Priority;
+    if ( (char)Priority <= 0 || Priority >= v3 )
     {
       goto LABEL_34;
     }
     v8 = 0;
     v9 = 0;
-    v10 = *(_QWORD *)(a1 + 72);
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+    CycleTime = a1->CycleTime;
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
       do
       {
@@ -72,48 +72,49 @@ __int64 __fastcall KeSetPriorityBoost(unsigned __int64 a1, int a2)
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(a1 + 64) );
+      while ( a1->ThreadLock );
     }
-    if ( *(char *)(a1 + 195) > 0 && *(char *)(a1 + 195) < v3 )
+    if ( a1->Priority > 0 && a1->Priority < v3 )
     {
       v9 = 1;
       v11 = (unsigned int)KiLockQuantumTarget;
-      if ( (unsigned __int8)(*(unsigned __int16 *)(a1 + 518) >> 4) < (char)v3 )
+      if ( (unsigned __int8)((unsigned __int16)a1->PriorityDecrement >> 4) < (char)v3 )
       {
-        *(_WORD *)(a1 + 518) ^= ((16 * (char)v3) ^ *(_WORD *)(a1 + 518)) & 0xFF0;
+        a1->PriorityDecrement ^= ((16 * (char)v3) ^ a1->PriorityDecrement) & 0xFF0;
       }
       KiSetPriorityThread(a1, &v15, (char)v3);
-      v12 = *(_QWORD *)(a1 + 32);
-      if ( v10 > v12 || v12 - v10 < v11 )
+      QuantumTarget = a1->QuantumTarget;
+      if ( CycleTime > QuantumTarget || QuantumTarget - CycleTime < v11 )
       {
-        *(_QWORD *)(a1 + 32) = v10 + v11;
+        a1->QuantumTarget = CycleTime + v11;
       }
     }
-    *(_QWORD *)(a1 + 64) = 0LL;
+    a1->ThreadLock = 0LL;
     if ( v9 )
     {
+      Next = v15.Next;
       if ( v15.Next )
       {
-        v13 = 0;
+        v14 = 0;
         v15.Next = v15.Next->Next;
         do
         {
-          KiDeferredReadySingleThread(CurrentPrcb);
+          KiDeferredReadySingleThread(CurrentPrcb, Next - 27, &v15, 0LL);
           Next = v15.Next;
-          ++v13;
+          ++v14;
           if ( v15.Next )
           {
             v15.Next = v15.Next->Next;
           }
-          if ( (v13 & 0xF) == 0 )
+          if ( (v14 & 0xF) == 0 )
           {
-            KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+            KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
           }
         }
         while ( Next );
       }
-      KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-      return KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
+      KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+      KiCheckForThreadDispatch((__int64)CurrentPrcb, (struct _KTHREAD *)CurrentIrql);
     }
     else
     {

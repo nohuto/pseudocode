@@ -184,9 +184,9 @@ void __fastcall PiDevCfgLogDeviceStarted(__int64 a1)
         {
           if ( (byte_140EF0312 & 0x40) != 0 )
           {
-            PnpGetLogString((__int64)&v28);
-            PnpGetLogString((__int64)&v27);
-            LogString = PnpGetLogString((__int64)&v30);
+            PnpGetLogString(&v28);
+            PnpGetLogString(&v27);
+            LogString = PnpGetLogString(&v30);
             McTemplateK0zzjzzzdd_EtwWriteTransfer(
               v18,
               (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceStart_RebootRequired,
@@ -203,9 +203,9 @@ void __fastcall PiDevCfgLogDeviceStarted(__int64 a1)
         }
         else if ( ((unsigned __int8)v3 & (unsigned __int8)byte_140EF0312) != 0 )
         {
-          PnpGetLogString((__int64)&v28);
-          PnpGetLogString((__int64)&v27);
-          v22 = PnpGetLogString((__int64)&v30);
+          PnpGetLogString(&v28);
+          PnpGetLogString(&v27);
+          v22 = PnpGetLogString(&v30);
           McTemplateK0zzjzzzdd_EtwWriteTransfer(
             *(unsigned int *)(a1 + 404),
             (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceStart_Failure,
@@ -222,9 +222,9 @@ void __fastcall PiDevCfgLogDeviceStarted(__int64 a1)
       }
       else if ( (byte_140EF0312 & 0x10) != 0 )
       {
-        PnpGetLogString((__int64)&v28);
-        PnpGetLogString((__int64)&v27);
-        v11 = PnpGetLogString((__int64)&v30);
+        PnpGetLogString(&v28);
+        PnpGetLogString(&v27);
+        v11 = PnpGetLogString(&v30);
         McTemplateK0zzjzzzdd_EtwWriteTransfer(
           *(unsigned int *)(a1 + 404),
           (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceStart_Success,

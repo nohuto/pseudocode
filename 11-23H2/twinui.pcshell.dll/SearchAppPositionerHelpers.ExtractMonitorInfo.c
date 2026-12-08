@@ -32,8 +32,8 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
 {
   HMONITOR v6; // r15
   winrt *v7; // rcx
-  __int64 (__fastcall *v8)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *); // rdi
-  __int64 (__fastcall *v9)(__int64 (__fastcall *)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *), SID *, GUID *, __int64 *); // rbx
+  __int64 v8; // rdi
+  __int64 (__fastcall *v9)(__int64, SID *, GUID *, __int64 *); // rbx
   signed int v10; // eax
   __int64 v11; // rbx
   int (__fastcall *v12)(__int64, HMONITOR, SID *, GUID *, int *); // rdi
@@ -55,7 +55,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
   float v28; // xmm3_4
   float v29; // xmm0_4
   float v30; // xmm1_4
-  __int64 (__fastcall *v32)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *); // [rsp+30h] [rbp-138h] BYREF
+  void (__fastcall *v32)(__int64, __int64 *); // [rsp+30h] [rbp-138h] BYREF
   unsigned int v33; // [rsp+38h] [rbp-130h] BYREF
   int v34[2]; // [rsp+40h] [rbp-128h] BYREF
   __int64 v35; // [rsp+48h] [rbp-120h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
   wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+0h]
 
   v39[1] = (__int64)a3;
-  v32 = (__int64 (__fastcall *)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *))*a3;
+  v32 = (void (__fastcall *)(__int64, __int64 *))*a3;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v32);
   winrt::check_bool<Microsoft::WRL::ComPtr<IServiceProvider>>((winrt *)&v32);
   memset_0(&rcMonitor, 0, 0x54uLL);
@@ -88,8 +88,8 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
   }
   rcMonitor = mi.rcMonitor;
   v39[0] = 0LL;
-  v8 = (__int64 (__fastcall *)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *))*a3;
-  v9 = *(__int64 (__fastcall **)(__int64 (__fastcall *)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *), SID *, GUID *, __int64 *))(*(_QWORD *)*a3 + 24LL);
+  v8 = *a3;
+  v9 = *(__int64 (__fastcall **)(__int64, SID *, GUID *, __int64 *))(*(_QWORD *)*a3 + 24LL);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v39);
   v10 = v9(v8, &SID_IImmersiveMonitorService, &GUID_4d4c1e64_e410_4faa_bafa_59ca069bfec2, v39);
   if ( v10 < 0 )
@@ -176,11 +176,11 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
   else
   {
     _InterlockedDecrement64(&qword_18098E3D8);
-    v32 = _lambda_a9de7e7a0851adce5db2c194794b7096_::_lambda_invoker_cdecl_;
+    v32 = (void (__fastcall *)(__int64, __int64 *))_lambda_a9de7e7a0851adce5db2c194794b7096_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::WindowsUdk::UI::Shell::TaskbarLayout,winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics>::call<winrt::WindowsUdk::UI::Shell::TaskbarLayout (*)(winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics const &)>(
       v23,
       (__int64)&v35,
-      (void (__fastcall **)(__int64, __int64 *))&v32);
+      &v32);
   }
   winrt::impl::consume_WindowsUdk_UI_Shell_ITaskbarLayout<winrt::WindowsUdk::UI::Shell::ITaskbarLayout>::GetAlignment(
     &v35,

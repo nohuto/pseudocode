@@ -19,7 +19,7 @@ void __fastcall RaidAdapterSendPowerToMiniportWorkItemRoutine(PDEVICE_OBJECT Dev
   DeviceExtension = DeviceObject->DeviceExtension;
   v4 = (_IRP *)Context[1];
   v5 = *Context;
-  v6 = RaidAdapterSendPowerToMiniport((__int64)DeviceExtension, (__int64)v4);
+  v6 = RaidAdapterSendPowerToMiniport((__int64)DeviceExtension, v4);
   v7 = v6;
   if ( v6 == -2147483631 )
   {

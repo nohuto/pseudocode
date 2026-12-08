@@ -21,14 +21,14 @@ __int64 __fastcall SepSetProcessUniqueAttribute(__int64 a1)
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-30h] BYREF
   __int128 v10; // [rsp+50h] [rbp-20h]
   unsigned __int64 *v11; // [rsp+60h] [rbp-10h]
-  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v12; // [rsp+80h] [rbp+10h] BYREF
+  _PS_PKG_CLAIM v12; // [rsp+80h] [rbp+10h] BYREF
 
   v11 = 0LL;
   v12 = 0LL;
   DestinationString = 0LL;
   v10 = 0LL;
   v6 = _InterlockedIncrement64(&ExpLuid);
-  result = SepAddLuidToIndexEntry(&v6, &v5, &v12);
+  result = SepAddLuidToIndexEntry(&v6, &v5, (_RTL_DYNAMIC_HASH_TABLE_ENTRY **)&v12);
   if ( (int)result >= 0 )
   {
     v3 = *(_QWORD *)(a1 + 1136);
@@ -36,17 +36,17 @@ __int64 __fastcall SepSetProcessUniqueAttribute(__int64 a1)
     {
       SepDereferenceLuidToIndexEntry(v3);
     }
-    *(_QWORD *)(a1 + 1136) = v12;
+    *(_PS_PKG_CLAIM *)(a1 + 1136) = v12;
     RtlInitUnicodeString(&DestinationString, L"TSA://ProcUnique");
     v4 = *(_DWORD **)(a1 + 776);
     LODWORD(v10) = 2;
     *(_QWORD *)((char *)&v10 + 4) = 0x200000041LL;
     v11 = &v5;
     p_DestinationString = &DestinationString;
-    LODWORD(v12) = 4;
+    v12.Flags = 4;
     v7[0] = 1;
     v7[1] = 1;
-    return AuthzBasepSetSecurityAttributesToken(v4, (int *)&v12, (__int64)v7);
+    return AuthzBasepSetSecurityAttributesToken(v4, &v12, (__int64)v7);
   }
   return result;
 }

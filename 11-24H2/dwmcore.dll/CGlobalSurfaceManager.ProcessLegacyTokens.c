@@ -76,7 +76,7 @@ __int64 __fastcall CGlobalSurfaceManager::ProcessLegacyTokens(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSPRESENTHISTORY_Start,
       (__int64)a3,
       1u,
@@ -133,7 +133,7 @@ __int64 __fastcall CGlobalSurfaceManager::ProcessLegacyTokens(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"^",
       (__int64)a3,
       1u,
@@ -179,7 +179,7 @@ __int64 __fastcall CGlobalSurfaceManager::ProcessLegacyTokens(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"_",
       (__int64)a3,
       1u,
@@ -215,7 +215,7 @@ LABEL_10:
       v51 = (int *)&v38;
       v52 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSPRESENTHISTORY_GetPresentHistory,
         (__int64)v16,
         3u,
@@ -288,7 +288,7 @@ LABEL_10:
         v44 = &v40;
         v45 = 4LL;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSPRESENTHISTORY_GetPresentHistory,
           (__int64)v16,
           3u,
@@ -306,7 +306,7 @@ LABEL_21:
     v43 = 4LL;
     v45 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"A",
       (__int64)v16,
       3u,

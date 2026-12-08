@@ -25,7 +25,7 @@ __int64 __fastcall PspExecuteJobFreezeThawCallback(__int64 a1, int *a2)
   v5 = 0LL;
   while ( 1 )
   {
-    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess(a1, (__int64)CurrentThread, &v10, v5);
+    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess((PESILO)a1, (__int64)CurrentThread, &v10, v5);
     v7 = NextJobProcess;
     if ( !NextJobProcess )
     {

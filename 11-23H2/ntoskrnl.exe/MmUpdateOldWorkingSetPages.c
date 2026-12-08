@@ -19,7 +19,7 @@ __int64 __fastcall MmUpdateOldWorkingSetPages(ULONG_PTR BugCheckParameter1, int 
   int v7; // eax
   unsigned int v8; // edi
   int v9; // eax
-  __int64 v10; // rcx
+  _KPROCESS *v10; // rcx
   bool v11; // zf
   _QWORD v13[28]; // [rsp+20h] [rbp-E0h] BYREF
   _QWORD v14[22]; // [rsp+100h] [rbp+0h] BYREF

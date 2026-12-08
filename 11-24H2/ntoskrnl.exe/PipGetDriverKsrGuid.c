@@ -11,19 +11,19 @@
  *     ZwClose
  */
 
-__int64 __fastcall PipGetDriverKsrGuid(__int64 a1, GUID *a2)
+__int64 __fastcall PipGetDriverKsrGuid(PDRIVER_OBJECT a1, GUID *a2)
 {
-  UNICODE_STRING *v3; // rcx
+  UNICODE_STRING *p_ServiceKeyName; // rcx
   int DriverKsrGuidRegistryValue; // ebx
   UNICODE_STRING v6; // [rsp+30h] [rbp-10h] BYREF
   HANDLE Handle; // [rsp+60h] [rbp+20h] BYREF
   HANDLE v8; // [rsp+70h] [rbp+30h] BYREF
 
-  v3 = (UNICODE_STRING *)(*(_QWORD *)(a1 + 48) + 24LL);
+  p_ServiceKeyName = &a1->DriverExtension->ServiceKeyName;
   Handle = (HANDLE)-1LL;
   v8 = (HANDLE)-1LL;
   v6 = 0LL;
-  DriverKsrGuidRegistryValue = PipOpenServiceEnumKeys(v3, 0x20019u, &v8, 0LL, 0);
+  DriverKsrGuidRegistryValue = PipOpenServiceEnumKeys(p_ServiceKeyName, 0x20019u, &v8, 0LL, 0);
   if ( DriverKsrGuidRegistryValue >= 0 )
   {
     v6.Buffer = (wchar_t *)L"Parameters";

@@ -8,7 +8,10 @@
  *     ??$to_abi@UITransitionAnimationVisualNative@@UTopLevelWindow3DWrapper@implementation@Transitions@Udwm@winrt@@@winrt@@YAPEAUITransitionAnimationVisualNative@@PEBU?$producer_convert@UTopLevelWindow3DWrapper@implementation@Transitions@Udwm@winrt@@UITransitionAnimationVisualNative@@X@impl@0@@Z
  */
 
-__int64 __fastcall std::_Atomic_storage<unsigned int,4>::load(__int64 a1)
+__int64 __fastcall std::_Atomic_storage<unsigned int,4>::load(__int64 a1, __int64 a2, __int64 a3)
 {
-  return *(unsigned int *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(a1);
+  return *(unsigned int *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(
+                            a1,
+                            a2,
+                            a3);
 }

@@ -28,7 +28,7 @@ void __fastcall CmpCleanupTransactionState(__int64 a1, _QWORD *a2, int a3, char 
 {
   struct _KTHREAD *CurrentThread; // rax
   _QWORD *v9; // rcx
-  void **v10; // rax
+  _QWORD **v10; // rax
   void *v11; // rcx
   struct _KTHREAD *v12; // rax
   __int64 v13; // rdx
@@ -44,7 +44,7 @@ void __fastcall CmpCleanupTransactionState(__int64 a1, _QWORD *a2, int a3, char 
   --CurrentThread->KernelApcDisable;
   ExAcquireFastMutexUnsafe(&CmpTransactionListLock);
   v9 = (_QWORD *)*a2;
-  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v10 = (void **)a2[1], *v10 != a2) )
+  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v10 = (_QWORD **)a2[1], *v10 != a2) )
   {
     __fastfail(3u);
   }

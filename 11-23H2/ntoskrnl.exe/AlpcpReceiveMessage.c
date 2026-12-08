@@ -19,9 +19,9 @@
 
 __int64 __fastcall AlpcpReceiveMessage(
         __int64 a1,
-        unsigned __int64 a2,
+        PPORT_MESSAGE a2,
         unsigned __int64 *a3,
-        int *a4,
+        PALPC_MESSAGE_ATTRIBUTES a4,
         LARGE_INTEGER *a5)
 {
   __int64 *v8; // r10
@@ -43,7 +43,7 @@ __int64 __fastcall AlpcpReceiveMessage(
   unsigned int v24; // ecx
   __int64 v25; // rax
   __int64 v26; // rdx
-  int v27; // ecx
+  unsigned int AllocatedAttributes; // ecx
   __int64 v28; // rax
   __int64 v29; // rcx
   ULONG v30; // eax
@@ -56,14 +56,14 @@ __int64 __fastcall AlpcpReceiveMessage(
   __int16 v37; // ax
   unsigned __int16 v38; // ax
   unsigned __int64 v39; // r13
-  void *v40; // rdx
+  PPORT_MESSAGE p_MessageId; // rdx
   __int16 v41; // ax
   __int16 v42; // cx
   KPROCESSOR_MODE PreviousMode; // [rsp+30h] [rbp-A8h]
   int v45; // [rsp+34h] [rbp-A4h]
   int v46; // [rsp+38h] [rbp-A0h]
-  int v47; // [rsp+3Ch] [rbp-9Ch]
-  int v48; // [rsp+40h] [rbp-98h]
+  unsigned int CallbackId; // [rsp+3Ch] [rbp-9Ch]
+  unsigned int MessageId; // [rsp+40h] [rbp-98h]
   int v49; // [rsp+50h] [rbp-88h]
   unsigned __int64 v50; // [rsp+58h] [rbp-80h]
   __int64 v51; // [rsp+60h] [rbp-78h]
@@ -88,8 +88,8 @@ __int64 __fastcall AlpcpReceiveMessage(
   v11 = PreviousMode;
   v55 = 0LL;
   v50 = -1LL;
-  v48 = 0;
-  v47 = 0;
+  MessageId = 0;
+  CallbackId = 0;
   if ( PreviousMode )
   {
     v12 = (__int64)a5;
@@ -105,26 +105,26 @@ __int64 __fastcall AlpcpReceiveMessage(
     v13 = v10 & 0xC0000000;
     if ( (v10 & 0xC0000000) == 0x80000000 )
     {
-      if ( (a2 & 3) != 0 )
+      if ( ((unsigned __int8)a2 & 3) != 0 )
       {
         goto LABEL_62;
       }
       v32 = 0x7FFFFFFF0000LL;
-      if ( a2 < 0x7FFFFFFF0000LL )
+      if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
       {
-        v32 = a2;
+        v32 = (__int64)a2;
       }
       *(_BYTE *)v32 = *(_BYTE *)v32;
       *(_BYTE *)(v32 + 23) = *(_BYTE *)(v32 + 23);
     }
     else
     {
-      v14 = a2;
-      if ( (a2 & 3) != 0 )
+      v14 = (__int64)a2;
+      if ( ((unsigned __int8)a2 & 3) != 0 )
       {
         goto LABEL_62;
       }
-      if ( a2 >= 0x7FFFFFFF0000LL )
+      if ( (unsigned __int64)a2 >= 0x7FFFFFFF0000LL )
       {
         v14 = 0x7FFFFFFF0000LL;
       }
@@ -136,18 +136,18 @@ __int64 __fastcall AlpcpReceiveMessage(
     {
       if ( v13 == 0x80000000 )
       {
-        v48 = *(_DWORD *)(a2 + 16);
-        v47 = *(_DWORD *)(a2 + 20);
+        MessageId = *((_DWORD *)&a2->DoNotUseThisField + 2);
+        CallbackId = *((_DWORD *)&a2->DoNotUseThisField + 3);
       }
       else
       {
-        v48 = *(_DWORD *)(a2 + 24);
-        v47 = *(_DWORD *)(a2 + 32);
+        MessageId = a2->MessageId;
+        CallbackId = a2->CallbackId;
       }
     }
     if ( !a4 )
     {
-      v27 = 0;
+      AllocatedAttributes = 0;
       v45 = 0;
       v46 = 0;
       goto LABEL_37;
@@ -231,7 +231,7 @@ __int64 __fastcall AlpcpReceiveMessage(
       v8 = (__int64 *)a1;
 LABEL_36:
       v46 = v16;
-      v27 = v45;
+      AllocatedAttributes = v45;
 LABEL_37:
       if ( a3 )
       {
@@ -247,7 +247,7 @@ LABEL_37:
           v29 = 0x7FFFFFFF0000LL;
         }
         *(_QWORD *)v29 = *(_QWORD *)v29;
-        v27 = v46;
+        AllocatedAttributes = v46;
         v45 = v46;
       }
       v33 = v53;
@@ -270,18 +270,18 @@ LABEL_62:
   v33 = v10 & 0x1000000;
   if ( v33 )
   {
-    v48 = *(_DWORD *)(a2 + 24);
-    v47 = *(_DWORD *)(a2 + 32);
+    MessageId = a2->MessageId;
+    CallbackId = a2->CallbackId;
   }
   if ( a4 )
   {
-    v27 = *a4;
+    AllocatedAttributes = a4->AllocatedAttributes;
   }
   else
   {
-    v27 = 0;
+    AllocatedAttributes = 0;
   }
-  v45 = v27;
+  v45 = AllocatedAttributes;
   if ( a3 )
   {
     v50 = *a3;
@@ -293,11 +293,11 @@ LABEL_62:
 LABEL_63:
   if ( v33 )
   {
-    v34 = AlpcpReceiveDirectMessagePort(v8, v48, v47, &BugCheckParameter2, v27);
+    v34 = AlpcpReceiveDirectMessagePort(v8, MessageId, CallbackId, &BugCheckParameter2, AllocatedAttributes);
   }
   else
   {
-    v34 = AlpcpReceiveMessagePort(v8, v11, a5, &BugCheckParameter2, v27);
+    v34 = AlpcpReceiveMessagePort(v8, v11, a5, &BugCheckParameter2, AllocatedAttributes);
   }
   v35 = v34;
   if ( !v34 )
@@ -325,50 +325,50 @@ LABEL_63:
       *(_QWORD *)(BugCheckParameter2 + 200) = v56;
       if ( (v49 & 0xC0000000) == 0x80000000 )
       {
-        *(_WORD *)a2 = *(_WORD *)(v36 + 240);
-        *(_WORD *)(a2 + 2) = *(_WORD *)(v36 + 240) + 24;
+        a2->u1.s1.DataLength = *(_WORD *)(v36 + 240);
+        a2->u1.s1.TotalLength = *(_WORD *)(v36 + 240) + 24;
         v41 = *(_WORD *)(v36 + 246);
         if ( v41 )
         {
-          *(_WORD *)(a2 + 6) = v41 - 16;
+          a2->u2.s2.DataInfoOffset = v41 - 16;
         }
         else
         {
-          *(_WORD *)(a2 + 6) = 0;
+          a2->u2.s2.DataInfoOffset = 0;
         }
         v42 = *(_WORD *)(v36 + 244) | 0x1000;
-        *(_WORD *)(a2 + 4) = v42;
-        *(_DWORD *)(a2 + 8) = *(_DWORD *)(v36 + 248);
-        *(_DWORD *)(a2 + 12) = *(_DWORD *)(v36 + 256);
-        *(_DWORD *)(a2 + 16) = *(_DWORD *)(v36 + 264);
-        *(_DWORD *)(a2 + 20) = *(_DWORD *)(v36 + 272);
-        *(_DWORD *)(a2 + 20) = *(_DWORD *)(v36 + 272);
+        a2->u2.s2.Type = v42;
+        LODWORD(a2->DoNotUseThisField) = *(_DWORD *)(v36 + 248);
+        HIDWORD(a2->DoNotUseThisField) = *(_DWORD *)(v36 + 256);
+        *((_DWORD *)&a2->DoNotUseThisField + 2) = *(_DWORD *)(v36 + 264);
+        *((_DWORD *)&a2->DoNotUseThisField + 3) = *(_DWORD *)(v36 + 272);
+        *((_DWORD *)&a2->DoNotUseThisField + 3) = *(_DWORD *)(v36 + 272);
         v39 = v51;
         if ( (*(_DWORD *)(v51 + 256) & 0x1000) != 0 )
         {
-          *(_WORD *)(a2 + 4) = v42 & 0xC00F;
+          a2->u2.s2.Type = v42 & 0xC00F;
         }
-        v40 = (void *)(a2 + 24);
+        p_MessageId = (PPORT_MESSAGE)&a2->MessageId;
       }
       else
       {
-        *(_OWORD *)a2 = *(_OWORD *)(v36 + 240);
-        *(_OWORD *)(a2 + 16) = *(_OWORD *)(v36 + 256);
-        *(_QWORD *)(a2 + 32) = *(_QWORD *)(v36 + 272);
+        *(_OWORD *)&a2->u1.s1.DataLength = *(_OWORD *)(v36 + 240);
+        *($7161409A6DF6852040B222E4A4E1E07C *)((char *)&a2->8 + 8) = *($7161409A6DF6852040B222E4A4E1E07C *)(v36 + 256);
+        a2->ClientViewSize = *(_QWORD *)(v36 + 272);
         v39 = v51;
         if ( (*(_DWORD *)(v51 + 256) & 0x1000) != 0 )
         {
-          *(_WORD *)(a2 + 4) = *(_WORD *)(v36 + 244) & 0xC00F;
+          a2->u2.s2.Type = *(_WORD *)(v36 + 244) & 0xC00F;
         }
-        v40 = (void *)(a2 + 40);
+        p_MessageId = a2 + 1;
       }
       if ( *(_QWORD *)(v36 + 176) )
       {
-        AlpcpGetDataFromUserVaSafe(v36, v40);
+        AlpcpGetDataFromUserVaSafe(v36, p_MessageId);
       }
       else
       {
-        AlpcpReadMessageData(v36, (char *)v40);
+        AlpcpReadMessageData(v36, (char *)p_MessageId);
       }
       if ( a4 )
       {

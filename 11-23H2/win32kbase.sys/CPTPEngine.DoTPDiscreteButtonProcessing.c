@@ -17,9 +17,9 @@ __int64 __fastcall CPTPEngine::DoTPDiscreteButtonProcessing(CPTPEngine *this, st
   int v10; // r8d
   int v11; // r14d
   _DWORD *v12; // rsi
-  int v13; // edx
+  _BOOL8 v13; // rdx
   int v14; // r9d
-  int v15; // r12d
+  _BOOL8 v15; // r12
   unsigned int v16; // eax
   unsigned int v17; // edx
   int v18; // r15d

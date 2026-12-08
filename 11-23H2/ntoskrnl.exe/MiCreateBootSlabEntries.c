@@ -18,7 +18,7 @@ __int64 __fastcall MiCreateBootSlabEntries(__int64 a1, unsigned __int64 a2, __in
   int v4; // ebx
   __int64 v5; // r12
   unsigned __int64 v6; // rsi
-  __int64 v8; // r13
+  unsigned __int64 v8; // r13
   RTL_BITMAP *Pool; // rax
   __int64 v10; // rdi
   _DWORD *v11; // r10

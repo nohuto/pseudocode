@@ -9,17 +9,17 @@
 
 __int64 __fastcall lambda_824c6eb626f18db003f69816ba8f789d_::__lambda_824c6eb626f18db003f69816ba8f789d_(__int64 *a1)
 {
-  __int64 *v2; // rcx
+  struct IUnknown *v2; // rcx
   __int64 result; // rax
 
-  v2 = a1 + 1;
-  if ( *v2 )
+  v2 = (struct IUnknown *)(a1 + 1);
+  if ( v2->lpVtbl )
   {
     result = winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(v2);
   }
   if ( *a1 )
   {
-    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(a1);
+    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)a1);
   }
   return result;
 }

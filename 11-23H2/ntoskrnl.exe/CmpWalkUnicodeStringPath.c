@@ -16,7 +16,7 @@ __int64 __fastcall CmpWalkUnicodeStringPath(ULONG_PTR BugCheckParameter3, ULONG_
 {
   unsigned int v3; // edi
   __int64 CellFlat; // rax
-  __m128i v7; // [rsp+20h] [rbp-20h] BYREF
+  UNICODE_STRING v7; // [rsp+20h] [rbp-20h] BYREF
   __int128 v8; // [rsp+30h] [rbp-10h] BYREF
   unsigned int v9; // [rsp+68h] [rbp+28h] BYREF
   unsigned int v10; // [rsp+70h] [rbp+30h] BYREF
@@ -29,8 +29,8 @@ __int64 __fastcall CmpWalkUnicodeStringPath(ULONG_PTR BugCheckParameter3, ULONG_
   v8 = *a3;
   while ( 1 )
   {
-    CmpGetNextName((__int16 *)&v8, (__int64)&v7, (bool *)&v9);
-    if ( !v7.m128i_i16[0] )
+    CmpGetNextName((__int16 *)&v8, &v7, (bool *)&v9);
+    if ( !v7.Length )
     {
       break;
     }
@@ -45,7 +45,7 @@ __int64 __fastcall CmpWalkUnicodeStringPath(ULONG_PTR BugCheckParameter3, ULONG_
     if ( CellFlat )
     {
       v9 = 0;
-      CmpFindSubKeyByNameWithStatus(BugCheckParameter3, CellFlat, &v7, &v9);
+      CmpFindSubKeyByNameWithStatus(BugCheckParameter3, CellFlat, (__m128i *)&v7, &v9);
       v3 = v9;
       if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
       {

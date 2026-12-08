@@ -81,7 +81,7 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
   __int128 v53; // [rsp+40h] [rbp-58h] BYREF
   UNICODE_STRING String1; // [rsp+50h] [rbp-48h] BYREF
   int v56; // [rsp+B8h] [rbp+20h]
-  unsigned __int16 *p_Length; // [rsp+C8h] [rbp+30h]
+  __int64 *v57; // [rsp+C8h] [rbp+30h]
 
   v10 = a2;
   v11 = (UNICODE_STRING *)a1;
@@ -106,7 +106,7 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
     {
       v12 = 0;
       String1 = 0LL;
-      LdrpGetBaseNameFromFullName(a1, (__int64)&String1);
+      LdrpGetBaseNameFromFullName((UNICODE_STRING *)a1, &String1);
       v13 = LdrpHashUnicodeString(&String1.Length);
       RtlAcquireSRWLockShared(&LdrpModuleDatatableLock);
       LoadedDllByNameLockHeld = LdrpFindLoadedDllByNameLockHeld(&String1, v11, a3, a6, v13);
@@ -182,10 +182,10 @@ LABEL_84:
   }
   else
   {
-    LdrpGetBaseNameFromFullName(0LL, (__int64)&String1);
+    LdrpGetBaseNameFromFullName(0LL, &String1);
     p_String1 = &String1;
   }
-  p_Length = &p_String1->Length;
+  v57 = (__int64 *)p_String1;
   v40 = LdrpHashUnicodeString(&p_String1->Length);
   RtlAcquireSRWLockShared(&LdrpModuleDatatableLock);
   LoadedDllByNameLockHeld = LdrpFindLoadedDllByNameLockHeld(p_String1, 0LL, a3, a6, v40);
@@ -220,7 +220,7 @@ LABEL_84:
       {
         v43 = 3;
       }
-      LdrpLogEtwEvent(5280, 0LL, 0, v43, p_Length, 0LL);
+      LdrpLogEtwEvent(5280, 0LL, 0, v43, (unsigned __int16 *)v57, 0LL);
     }
   }
 LABEL_11:
@@ -366,7 +366,7 @@ LABEL_17:
       }
       if ( *(_QWORD *)(v20 + 80) )
       {
-        LdrpFreeUnicodeString(v20 + 72);
+        LdrpFreeUnicodeString((UNICODE_STRING *)(v20 + 72));
       }
       RtlFreeHeap_0(LdrpHeap, 0, (PVOID)v20);
       if ( v50 == v49 )

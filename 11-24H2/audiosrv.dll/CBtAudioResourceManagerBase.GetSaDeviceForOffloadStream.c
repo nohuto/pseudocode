@@ -92,7 +92,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
     else
     {
       wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-        v32++,
+        (struct _GUID *)v32++,
         v35);
     }
     if ( CompareStringOrdinal(*(LPCWCH *)(a1 + 56), -1, *(LPCWCH *)(*a2 + 48LL), -1, 1) != 2 )

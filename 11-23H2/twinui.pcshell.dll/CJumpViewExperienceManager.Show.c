@@ -40,10 +40,10 @@
 // Hidden C++ exception states: #wind=6
 __int64 __fastcall CJumpViewExperienceManager::Show(Microsoft::WRL::Wrappers::Details **this, HSTRING a2, HSTRING a3)
 {
-  CJumpViewExperienceManager *v4; // rdi
+  Microsoft::WRL::Wrappers::Details **v4; // rdi
   int v5; // eax
   int v6; // edx
-  _QWORD *v7; // rsi
+  Microsoft::WRL::Wrappers::Details **v7; // rsi
   int v8; // eax
   unsigned int v9; // ebx
   __int64 v11; // rbx
@@ -78,27 +78,27 @@ __int64 __fastcall CJumpViewExperienceManager::Show(Microsoft::WRL::Wrappers::De
   _BYTE v40[320]; // [rsp+1D0h] [rbp+D0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+338h] [rbp+238h]
 
-  v4 = (CJumpViewExperienceManager *)this;
+  v4 = this;
   v33 = a2;
   if ( *((_DWORD *)this + 48) != 2 )
   {
     if ( *(_DWORD *)this[74] == 1 )
     {
       v5 = Microsoft::WRL::Wrappers::Details::CompareStringOrdinal(this[45], a2, a3);
-      this = (Microsoft::WRL::Wrappers::Details **)v4;
+      this = v4;
       if ( v5 )
       {
-        CJumpViewExperienceManager::FireCancelledEvent(v4);
+        CJumpViewExperienceManager::FireCancelledEvent((CJumpViewExperienceManager *)v4);
         JumpViewProvider::ShowJumpViewActivity::TransferToCurrentThread(
-          (__int64)v4 + 544,
+          (__int64)(v4 + 68),
           (struct wil::details::IFailureCallback *)v39);
         JumpViewProvider::ShowJumpViewActivity::JumpViewCancelledByAnotherInvoke((JumpViewProvider::ShowJumpViewActivity *)v39);
-        CJumpViewExperienceManager::CancelJumpViewTelemetryTimeout(v4);
+        CJumpViewExperienceManager::CancelJumpViewTelemetryTimeout((CJumpViewExperienceManager *)v4);
         wil::ActivityBase<JumpViewProvider,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
           (__int64)v39,
           v6);
         JumpViewProvider::ShowJumpViewActivity::~ShowJumpViewActivity((JumpViewProvider::ShowJumpViewActivity *)v39);
-        this = (Microsoft::WRL::Wrappers::Details **)v4;
+        this = v4;
       }
     }
     v7 = this + 45;
@@ -137,7 +137,7 @@ LABEL_46:
       Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>(&v32);
       return v9;
     }
-    v12 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v32 + 56LL))(v32, *v7);
+    v12 = (*(__int64 (__fastcall **)(__int64, Microsoft::WRL::Wrappers::Details *))(*(_QWORD *)v32 + 56LL))(v32, *v7);
     v9 = v12;
     if ( v12 < 0 )
     {
@@ -174,7 +174,7 @@ LABEL_46:
     *((_BYTE *)v4 + 521) = v31[0] != 0;
     v15 = 0;
     JumpViewProvider::ShowJumpViewActivity::ShowJumpViewActivity((JumpViewProvider::ShowJumpViewActivity *)v40);
-    if ( **((_DWORD **)v4 + 74) != 1 )
+    if ( *(_DWORD *)v4[74] != 1 )
     {
       v16 = CJumpViewExperienceManager::BeginTelemetryActivity(
               (__int64)v4,
@@ -183,11 +183,11 @@ LABEL_46:
       JumpViewProvider::ShowJumpViewActivity::operator=((__int64)v40, (__int64)v16);
       JumpViewProvider::ShowJumpViewActivity::~ShowJumpViewActivity((JumpViewProvider::ShowJumpViewActivity *)v39);
       v17 = JumpViewProvider::ShowJumpViewActivity::Split((__int64)v40, v39);
-      JumpViewProvider::ShowJumpViewActivity::operator=((__int64)v4 + 544, (__int64)v17);
+      JumpViewProvider::ShowJumpViewActivity::operator=((__int64)(v4 + 68), (__int64)v17);
       JumpViewProvider::ShowJumpViewActivity::~ShowJumpViewActivity((JumpViewProvider::ShowJumpViewActivity *)v39);
       v15 = 1;
     }
-    CJumpViewExperienceManager::BeginJumpViewTelemetryTimeout((_TP_TIMER **)v4);
+    CJumpViewExperienceManager::BeginJumpViewTelemetryTimeout(v4);
     v18 = CJumpViewExperienceManager::EnsureActivationArgs((HSTRING *)v4);
     v9 = v18;
     if ( v18 < 0 )
@@ -248,7 +248,7 @@ LABEL_43:
     }
     if ( *((_DWORD *)v4 + 48) )
     {
-      v22 = CSingleViewShellExperience::NavigateView((__int64)v4 + 152, 3u);
+      v22 = CSingleViewShellExperience::NavigateView((__int64)(v4 + 19), 3u);
       v9 = v22;
       if ( v22 < 0 )
       {
@@ -260,10 +260,10 @@ LABEL_43:
               &hstringHeader,
               (const WCHAR **)&JumpViewExperienceEvents::NotifyLaunchArguments);
       v22 = ExperienceManagerUtils::RaiseReactivatedEvent(
-              *((ExperienceManagerUtils **)v4 + 22),
+              v4[22],
               (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)*((unsigned int *)v4 + 70),
-              *((HSTRING *)v4 + 20),
-              *((HSTRING *)v4 + 21),
+              (HSTRING)v4[20],
+              (HSTRING)v4[21],
               (HSTRING)v29[1].Reserved.Reserved1,
               v28);
       v9 = v22;
@@ -280,7 +280,7 @@ LABEL_43:
                 v24,
                 v25) )
     {
-      if ( CJumpViewExperienceManager::IsShowingOnHover(v4) )
+      if ( CJumpViewExperienceManager::IsShowingOnHover((CJumpViewExperienceManager *)v4) )
       {
         v22 = CSingleViewShellExperience::Show(
                 v27,
@@ -291,7 +291,7 @@ LABEL_43:
           v26 = 469LL;
           goto LABEL_43;
         }
-        CJumpViewExperienceManager::StartMouseHoverHook(v4);
+        CJumpViewExperienceManager::StartMouseHoverHook((CJumpViewExperienceManager *)v4);
       }
       else
       {
@@ -309,7 +309,7 @@ LABEL_43:
     else
     {
       v22 = CSingleViewShellExperience::Show(
-              (__int64)v4 + 152,
+              (__int64)(v4 + 19),
               *((_BYTE *)v4 + 521) == 0 ? (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)4 : 0);
       v9 = v22;
       if ( v22 < 0 )
@@ -320,7 +320,7 @@ LABEL_43:
     }
     v36 = 0;
     winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::ReportVisibility(
-      (_QWORD *)v4 + 109,
+      v4 + 109,
       &v36);
     if ( v15 )
     {

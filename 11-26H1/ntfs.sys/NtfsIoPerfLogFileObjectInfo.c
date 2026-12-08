@@ -162,7 +162,7 @@ void __fastcall NtfsIoPerfLogFileObjectInfo(__int64 a1)
     && (v10 = v5[3]) != 0
     && (v69 = v10, v11 = *(_QWORD *)(v10 + 184), v7 = *(const wchar_t **)(v11 + 8), v58 = v7, (__int64)v54 > 0) )
   {
-    NtfsAcquireSharedFcb(a1, v11, v10, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, v11, v10, 0);
     v12 = (__int64)v63 >> *(_BYTE *)(v3 + 488);
     v13 = (((__int64)v63 + *(unsigned int *)(v3 + 480) + (_QWORD)v54) >> *(_BYTE *)(v3 + 488)) - v12;
     if ( v10 == *(_QWORD *)(v3 + 192) )
@@ -206,7 +206,7 @@ void __fastcall NtfsIoPerfLogFileObjectInfo(__int64 a1)
     _InterlockedIncrement((volatile signed __int32 *)(v3 + 10608));
     if ( (int)FsLibIoFailureAddTableEntry((__int64)v9, 0, (__int64 *)v76, v51, &DestinationString, &StringIn) >= 0 )
     {
-      NtfsRepairGetVolumeId(0LL, v3, 1, (__int64)&UnicodeString, &v49);
+      NtfsRepairGetVolumeId(0LL, v3, 1, &UnicodeString, &v49);
       if ( a1 )
       {
         LOWORD(SourceString) = 255;
@@ -393,7 +393,7 @@ void __fastcall NtfsIoPerfLogFileObjectInfo(__int64 a1)
                    &DestinationString,
                    &StringIn) >= 0 )
   {
-    NtfsRepairGetVolumeId(0LL, v3, 1, (__int64)&UnicodeString, &v49);
+    NtfsRepairGetVolumeId(0LL, v3, 1, &UnicodeString, &v49);
     if ( a1 )
     {
       LOWORD(SourceStringa) = 255;

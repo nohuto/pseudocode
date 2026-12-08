@@ -80,13 +80,13 @@ void __fastcall EtwpLogSessionWorkingSetInfo(__int64 a1)
           v16 = 68 * v5;
           if ( a1 )
           {
-            EtwpLogKernelEvent((unsigned int)&UserData, *(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 2, 638, 4200452);
+            EtwpLogKernelEvent(&UserData, *(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 2u, 638, 4200452);
           }
           else
           {
             if ( _bittest((_DWORD *)PerfGlobalGroupMask + 1, 0x17u) )
             {
-              EtwTraceKernelEvent((unsigned int)&UserData, 2, 545259520, 638, 4200452);
+              EtwTraceKernelEvent((__int64)&UserData, 2u, 0x20800000u, 638, 4200452);
             }
             if ( EtwpHostSiloState != -4540 )
             {

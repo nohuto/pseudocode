@@ -27,7 +27,7 @@ NTSTATUS __fastcall RaUnitSetTemperatureThresholdIoctl(__int64 a1, _IRP *a2)
       a2->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
       return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), a2);
     }
-    v5 = RaBuildSetTemperatureThresholdBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &P, &v8);
+    v5 = RaBuildSetTemperatureThresholdBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, &v8);
     if ( v5 >= 0 )
     {
       if ( !P )

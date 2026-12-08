@@ -8,10 +8,10 @@
  *     DragQueryFileAorW
  */
 
-_BOOL8 __fastcall DataObj_GoAsyncForCompat(__int64 *a1)
+_BOOL8 __fastcall DataObj_GoAsyncForCompat(struct IDataObject *a1)
 {
   BOOL v1; // ebx
-  __int64 v2; // rax
+  struct IDataObjectVtbl *lpVtbl; // rax
   STGMEDIUM v4; // [rsp+30h] [rbp-D0h] BYREF
   __int16 v5; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v6; // [rsp+50h] [rbp-B0h]
@@ -25,10 +25,10 @@ _BOOL8 __fastcall DataObj_GoAsyncForCompat(__int64 *a1)
   v6 = 0LL;
   memset(&v4, 0, sizeof(v4));
   v5 = 15;
-  v2 = *a1;
+  lpVtbl = a1->lpVtbl;
   v7 = 1;
   v9 = 1;
-  if ( (*(int (__fastcall **)(__int64 *, __int16 *, STGMEDIUM *))(v2 + 24))(a1, &v5, &v4) >= 0
+  if ( ((int (__fastcall *)(struct IDataObject *, __int16 *, STGMEDIUM *))lpVtbl->GetData)(a1, &v5, &v4) >= 0
     && (unsigned int)DragQueryFileAorW(v4.hBitmap, -1, 0LL, 0, 0, 0) == 1
     && (unsigned int)DragQueryFileAorW(v4.hBitmap, 0, (CHAR *)pszFirst, 0x104u, 0, 0) )
   {

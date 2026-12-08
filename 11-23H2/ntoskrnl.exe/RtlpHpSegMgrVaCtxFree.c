@@ -27,26 +27,25 @@ unsigned __int64 __fastcall RtlpHpSegMgrVaCtxFree(__int64 a1, __int64 a2, _QWORD
   unsigned __int16 *v17; // rax
   unsigned __int16 *v18; // rcx
   unsigned __int16 *v19; // rax
-  __int64 v20; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  bool v22; // zf
+  bool v21; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
-  int v25; // eax
+  int v24; // eax
   _DWORD *SchedulerAssist; // r8
-  __int16 *v27; // [rsp+50h] [rbp+8h] BYREF
+  __int16 *v26; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = a2 & 0xFFFFFFFFFFE00000uLL;
-  v27 = 0LL;
+  v26 = 0LL;
   v7 = 0LL;
-  RtlpHpQueryVA(a2 & 0xFFFFFFFFFFE00000uLL, a2, &v27, 0LL);
+  RtlpHpQueryVA(a2 & 0xFFFFFFFFFFE00000uLL, a2, &v26, 0LL);
   v8 = (a2 - v5) / *a3;
   v9 = RtlpHpAcquireLockExclusive((LONG *)(a1 + 112), *(_DWORD *)(a1 + 40) & 1);
-  v10 = v27;
+  v10 = v26;
   v11 = v9;
-  v12 = (unsigned __int16)(v27[1] ^ (1 << v8));
+  v12 = (unsigned __int16)(v26[1] ^ (1 << v8));
   v13 = 0x200000uLL / *a3;
-  v27[1] = v12;
+  v26[1] = v12;
   v14 = *v10;
   v15 = (unsigned __int64)(unsigned __int16)*v10 >> 15;
   if ( v12 == (1 << v13) - 1 )
@@ -111,13 +110,13 @@ LABEL_16:
         && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        v25 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
+        v24 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v22 = (v25 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v25;
-        if ( v22 )
+        v21 = (v24 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v24;
+        if ( v21 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -127,14 +126,14 @@ LABEL_16:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 112), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 112));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 112));
     }
     KeAbPostRelease(a1 + 112);
     CurrentThread = KeGetCurrentThread();
-    v22 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v22 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v21 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v21 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(CurrentThread, v20);
+      KiCheckForKernelApcDelivery();
     }
   }
   if ( v5 )

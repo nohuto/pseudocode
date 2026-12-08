@@ -24,7 +24,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring co
     std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>(
       a1,
       a2,
-      v3[2]);
+      (void **)v3[2]);
     v6 = v3;
     v3 = (void **)*v3;
     std::wstring::~wstring(v6 + 4);

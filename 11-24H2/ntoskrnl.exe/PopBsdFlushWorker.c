@@ -13,6 +13,6 @@ __int64 PopBsdFlushWorker()
 {
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
   PopBsdFlush(7);
-  PopReleaseRwLock(&PopBsdUpdateLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   return PopOkayToQueueNextWorkItem((__int64)&PopBsdFlushWorkItem);
 }

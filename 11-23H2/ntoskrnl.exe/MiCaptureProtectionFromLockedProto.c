@@ -64,7 +64,7 @@ unsigned __int64 __fastcall MiCaptureProtectionFromLockedProto(unsigned __int64 
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -84,7 +84,7 @@ unsigned __int64 __fastcall MiCaptureProtectionFromLockedProto(unsigned __int64 
       v16[5] &= v15;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(v14);
+        KiRemoveSystemWorkPriorityKick((__int64)v14);
       }
     }
   }

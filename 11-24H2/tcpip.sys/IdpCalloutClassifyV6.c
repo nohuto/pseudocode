@@ -43,7 +43,7 @@ LABEL_9:
       *a7 = 4098;
       return result;
     }
-    result = IdpGetArrivalIfLuid((__int64)a3, (__int64)a1, v16);
+    result = IdpGetArrivalIfLuid(a3, (__int64)a1, v16);
     if ( !result )
     {
       if ( (unsigned int)IdpIsIfLuidPublic(v16[0], *(_QWORD *)(*(_QWORD *)(a5 + 56) + 72LL)) )

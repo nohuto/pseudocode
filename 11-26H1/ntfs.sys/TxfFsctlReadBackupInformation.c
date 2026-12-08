@@ -59,7 +59,7 @@ __int64 __fastcall TxfFsctlReadBackupInformation(
     *((_OWORD *)a4 + 2) = 0LL;
     *((_QWORD *)a4 + 6) = 0LL;
     *(_DWORD *)a4 = 65592;
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(v9 + 184), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v9 + 184), 0LL, 0);
     *((_QWORD *)a4 + 3) = *(_QWORD *)(*(_QWORD *)(v9 + 184) + 240LL);
     *((_QWORD *)a4 + 4) = *(_QWORD *)(*(_QWORD *)(v9 + 184) + 256LL);
     *((_QWORD *)a4 + 5) = *(_QWORD *)(*(_QWORD *)(v9 + 184) + 248LL);

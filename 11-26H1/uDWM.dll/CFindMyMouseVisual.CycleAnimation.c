@@ -31,7 +31,7 @@ __int64 __fastcall CFindMyMouseVisual::CycleAnimation(CFindMyMouseVisual *this, 
   __int64 v14; // [rsp+40h] [rbp-88h] BYREF
   _QWORD v15[16]; // [rsp+48h] [rbp-80h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
-  __int64 v19; // [rsp+E8h] [rbp+20h] BYREF
+  struct IUnknown v19; // [rsp+E8h] [rbp+20h] BYREF
 
   if ( *(_QWORD *)(a3 + 56) )
   {
@@ -40,7 +40,7 @@ __int64 __fastcall CFindMyMouseVisual::CycleAnimation(CFindMyMouseVisual *this, 
       winrt::impl::consume_Windows_UI_Composition_ICompositionObject<winrt::Windows::UI::Composition::SpriteVisual>::Compositor(
         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))this + 23,
         &v13);
-      LODWORD(v19) = 1;
+      LODWORD(v19.lpVtbl) = 1;
       winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateScopedBatch(
         &v13,
         &v12,
@@ -53,13 +53,13 @@ __int64 __fastcall CFindMyMouseVisual::CycleAnimation(CFindMyMouseVisual *this, 
              a2,
              (__int64)this);
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::Foundation::IInspectable_winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs_::TypedEventHandler_winrt::Windows::Foundation::IInspectable_winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs___CFindMyMouseVisual::CycleAnimation_::_13_::_lambda_1___(
-        &v19,
+        (__int64 *)&v19,
         v8);
       winrt::impl::consume_Windows_UI_Composition_ICompositionScopedBatch<winrt::Windows::UI::Composition::ICompositionScopedBatch>::Completed(
         &v12,
         &v14,
         (__int64)&v19);
-      if ( v19 )
+      if ( v19.lpVtbl )
       {
         winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v19);
       }
@@ -72,14 +72,14 @@ __int64 __fastcall CFindMyMouseVisual::CycleAnimation(CFindMyMouseVisual *this, 
     }
     catch ( ... )
     {
-      LODWORD(v19) = wil::details::in1diag3::Return_CaughtException(
-                       retaddr,
-                       (void *)0xD6,
-                       (unsigned int)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
-                       v10);
+      LODWORD(v19.lpVtbl) = wil::details::in1diag3::Return_CaughtException(
+                              retaddr,
+                              (void *)0xD6,
+                              (__int64)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
+                              v10);
       __1__event_t_V__shared_storage_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___details_wil__Uerr_exception_policy_3__wil__QEAA_XZ((__int64)a2);
       std::_Func_class<void,>::_Tidy(a3, v11);
-      return (unsigned int)v19;
+      return LODWORD(v19.lpVtbl);
     }
   }
   else

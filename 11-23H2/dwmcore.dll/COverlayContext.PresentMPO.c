@@ -421,7 +421,7 @@ LABEL_77:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_OVERLAY_PRESENT_Stop,
         v21,
         1u,

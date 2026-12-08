@@ -56,7 +56,7 @@ __int64 __fastcall MiTranslatePageForCopy(
   __int16 v26; // ax
   __int64 v27; // rax
   __int64 v28; // rsi
-  __int64 v29; // rbx
+  _KPROCESS *v29; // rbx
   unsigned __int64 valid; // rax
   __int16 v31; // r10
   __int16 v32; // dx
@@ -204,10 +204,10 @@ LABEL_38:
     SessionVm = (__int64)MiGetAnyMultiplexedVm(v14);
     goto LABEL_13;
   }
-  v29 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
-  v66[7] = v29;
+  v29 = (_KPROCESS *)((char *)Process + 1664);
+  v66[7] = (unsigned __int64)v29;
   BYTE4(v66[8]) = MiLockWorkingSetShared(v29);
-  valid = MiLockLowestValidPageTable(v29, v11, &v63);
+  valid = MiLockLowestValidPageTable((__int64)v29, v11, &v63);
   v66[9] = valid;
   if ( valid != ((a1 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL )
   {

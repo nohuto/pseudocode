@@ -14,18 +14,18 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall lambda_a8635596ed7ae5e31c94755e25628c9f_::operator()(__int64 a1)
 {
-  CWin32ApplicationView *v2; // rbx
+  struct IUnknown *v2; // rbx
   CWin32ApplicationView *v3; // rsi
   __int64 *v4; // rbx
   __int64 v5; // rdi
   __int64 v6; // rdx
   int v7; // eax
 
-  v2 = (CWin32ApplicationView *)Platform::Details::ResolveWeakReference(
-                                  (__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
-                                  a1);
-  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v2);
-  __abi_winrt_ptr_dtor(v2);
+  v2 = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                            (__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
+                            a1);
+  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v2);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v2);
   if ( v3 )
   {
     v4 = (__int64 *)(a1 + 8);

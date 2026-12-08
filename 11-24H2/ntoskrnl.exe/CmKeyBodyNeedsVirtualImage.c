@@ -27,7 +27,7 @@ bool __fastcall CmKeyBodyNeedsVirtualImage(__int64 a1)
   v4 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 32LL);
   CmpLockRegistry();
   CmpLockKcbShared(*(_QWORD *)(a1 + 8));
-  if ( !CmpIsKeyDeletedForKeyBody(a1, 0LL) )
+  if ( !CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) )
   {
     v3 = (*(_BYTE *)(v4 + 4112) & 0x10) != 0;
   }

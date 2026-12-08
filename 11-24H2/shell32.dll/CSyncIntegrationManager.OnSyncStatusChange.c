@@ -98,28 +98,28 @@ LABEL_3:
     *(_QWORD *)&pv.vt = 0LL;
     v45 = 0LL;
     v41 = 0LL;
-    IPropertyStore_GetUInt32((__int64)a5, (__int64)&PKEY_Sync_ItemState, &v35);
+    IPropertyStore_GetUInt32(a5, (__int64)&PKEY_Sync_ItemState, &v35);
     if ( *(_QWORD *)&pv.vt )
     {
       CoTaskMemFree(*(LPVOID *)&pv.vt);
     }
     pv.hVal.QuadPart = -1LL;
     pv.bstrblobVal.pData = (BYTE *)-1LL;
-    IPropertyStore_GetString((__int64)a5, (__int64)&PKEY_Sync_ItemStatusText, (PWSTR *)&pv);
+    IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusText, (PWSTR *)&pv);
     if ( v45 )
     {
       CoTaskMemFree(v45);
     }
     v46 = -1LL;
     v47 = -1LL;
-    IPropertyStore_GetString((__int64)a5, (__int64)&PKEY_Sync_ItemStatusDescription, (PWSTR *)&v45);
+    IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusDescription, (PWSTR *)&v45);
     if ( v41 )
     {
       CoTaskMemFree(v41);
     }
     hMutex = (HANDLE)-1LL;
     v43 = -1LL;
-    IPropertyStore_GetString((__int64)a5, (__int64)&PKEY_Sync_ItemStatusAction, (PWSTR *)&v41);
+    IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusAction, (PWSTR *)&v41);
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
       v21 = &pszStart;

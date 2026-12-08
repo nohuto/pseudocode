@@ -235,7 +235,7 @@ LABEL_19:
           if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10000000) != 0 )
           {
             McTemplateU0q_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &Pinning_D3DUnpinStart,
               ((char *)v52[1] - (char *)v52[0]) >> 3);
           }
@@ -250,7 +250,7 @@ LABEL_19:
           }
           if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10000000) != 0 )
           {
-            McTemplateU0q_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &Pinning_D3DUnpinStop, v42);
+            McTemplateU0q_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &Pinning_D3DUnpinStop, v42);
           }
           if ( v42 )
           {

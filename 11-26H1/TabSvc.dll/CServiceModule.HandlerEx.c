@@ -14,7 +14,7 @@
 __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int64 a3, _DWORD *a4)
 {
   int v5; // esi
-  struct _GUID *v8; // r10
+  WPP_TRACE_CONTROL_BLOCK *v8; // r10
   int v9; // ebx
   __int64 v10; // rdx
   __int64 v11; // r8
@@ -32,10 +32,11 @@ __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int
 
   v5 = a3;
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x5Au,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::HandlerEx");
@@ -65,33 +66,34 @@ __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int
   switch ( a2 )
   {
     case 1:
-      if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v8[1].Data1,
+          v8->Logger,
           0x5Eu,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::HandlerEx");
       }
       CServiceModule::SetServiceStatusHelper(this, 3, a3, (__int64)a4);
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x42u,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::_StopServiceAsync");
       }
       SetEvent(*((HANDLE *)this + 14));
       v8 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
-        if ( (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
         {
           goto LABEL_45;
         }
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x43u,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::_StopServiceAsync");
@@ -99,10 +101,10 @@ __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int
       }
       return 1LL;
     case 2:
-      if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v8[1].Data1,
+          v8->Logger,
           0x5Cu,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::HandlerEx");
@@ -110,10 +112,10 @@ __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int
       CServiceModule::SetServiceStatusHelper(this, 7, a3, (__int64)a4);
       goto LABEL_44;
     case 3:
-      if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v8[1].Data1,
+          v8->Logger,
           0x5Du,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::HandlerEx");
@@ -121,10 +123,10 @@ __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int
       CServiceModule::SetServiceStatusHelper(this, 4, a3, (__int64)a4);
       goto LABEL_44;
     case 4:
-      if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v8[1].Data1,
+          v8->Logger,
           0x5Bu,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::HandlerEx");
@@ -134,11 +136,11 @@ __int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, __int
     case 11:
       goto LABEL_37;
     case 13:
-      if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
       {
         UserDataCount[0] = v5;
         WPP_SF_sd(
-          *(_QWORD *)&v8[1].Data1,
+          v8->Logger,
           0x60u,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::HandlerEx",
@@ -161,11 +163,11 @@ LABEL_37:
       }
       goto LABEL_40;
     case 14:
-      if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
       {
         UserDataCount[0] = v5;
         WPP_SF_sd(
-          *(_QWORD *)&v8[1].Data1,
+          v8->Logger,
           0x5Fu,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::HandlerEx",
@@ -178,20 +180,20 @@ LABEL_40:
         goto LABEL_44;
       }
       v8 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
-        if ( (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
         {
           UserDataCount[0] = v9;
-          WPP_SF_sL(*(_QWORD *)&WPP_GLOBAL_Control[1].Data1, v10, v11, v12, *(_QWORD *)UserDataCount);
+          WPP_SF_sL(WPP_GLOBAL_Control->Logger, v10, v11, v12, *(_QWORD *)UserDataCount);
 LABEL_44:
           v8 = WPP_GLOBAL_Control;
         }
 LABEL_45:
-        if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+        if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&v8[1].Data1,
+            v8->Logger,
             0x62u,
             (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
             "PENSERVICE_CServiceModule::HandlerEx");

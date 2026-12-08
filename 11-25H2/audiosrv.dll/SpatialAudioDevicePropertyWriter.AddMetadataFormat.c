@@ -133,7 +133,7 @@ __int64 __fastcall SpatialAudioDevicePropertyWriter::AddMetadataFormat(
           *(_QWORD *)&v23[5] = &v25;
           v24.fmtid = (GUID)PKEY_SpatialAudio_Metadata_Id_Array;
           *(_OWORD *)&v23[1] = 0LL;
-          LOWORD(v23[1]) = 65;
+          strcpy((char *)&v23[1], "A");
           v23[3] = 18;
           v24.pid = v17 + 2;
           v10 = SpatialAudioDevicePropertyWriter::SetPropertyValue(this, &v24, (struct tagPROPVARIANT *)&v23[1]);
@@ -143,7 +143,7 @@ __int64 __fastcall SpatialAudioDevicePropertyWriter::AddMetadataFormat(
             *(_QWORD *)&v23[5] = v5;
             v24.pid = v17 + 2;
             *(_OWORD *)&v23[1] = 0LL;
-            LOWORD(v23[1]) = 65;
+            strcpy((char *)&v23[1], "A");
             v23[3] = v23[0];
             v24.fmtid = (GUID)PKEY_SpatialAudio_Metadata_Dictionary_Array;
             v10 = SpatialAudioDevicePropertyWriter::SetPropertyValue(this, &v24, (struct tagPROPVARIANT *)&v23[1]);

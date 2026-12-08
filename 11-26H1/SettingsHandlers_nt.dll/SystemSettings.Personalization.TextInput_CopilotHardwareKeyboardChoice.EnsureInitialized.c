@@ -46,10 +46,10 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   __int64 **PackagesForUser; // rax
   int v16; // eax
   wchar_t *v17; // r9
-  __int64 v19; // [rsp+58h] [rbp-B0h] BYREF
+  struct IUnknown v19; // [rsp+58h] [rbp-B0h] BYREF
   struct IUnknown v20; // [rsp+60h] [rbp-A8h] BYREF
   HKEY v21; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v22; // [rsp+70h] [rbp-98h] BYREF
+  RTL_SRWLOCK v22; // [rsp+70h] [rbp-98h] BYREF
   __int64 v23[4]; // [rsp+78h] [rbp-90h] BYREF
   _QWORD v24[4]; // [rsp+98h] [rbp-70h] BYREF
   _BYTE v25[16]; // [rsp+B8h] [rbp-50h] BYREF

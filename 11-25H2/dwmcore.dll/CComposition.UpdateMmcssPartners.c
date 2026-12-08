@@ -21,7 +21,7 @@ __int64 __fastcall CComposition::UpdateMmcssPartners(CComposition *this)
   int v5; // esi
   signed __int32 v6; // eax
   int v7; // edi
-  __int64 v9; // rax
+  struct ID3D11Texture2D *v9; // rax
   int (__fastcall ***v10)(_QWORD, GUID *, __int64 *); // rbx
   __int64 v11; // [rsp+30h] [rbp-50h] BYREF
   _BYTE v12[72]; // [rsp+38h] [rbp-48h] BYREF
@@ -33,10 +33,10 @@ __int64 __fastcall CComposition::UpdateMmcssPartners(CComposition *this)
   {
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       &v15,
-      **((_QWORD **)this + 82));
+      **((struct ID3D11Texture2D ***)this + 82));
     if ( v15 )
     {
-      v9 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v15 + 224LL))(v15);
+      v9 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v15 + 224LL))(v15);
       wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
         &v14,
         v9);

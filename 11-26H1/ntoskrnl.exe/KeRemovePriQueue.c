@@ -35,7 +35,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
   struct _KTHREAD *v7; // rbp
   unsigned __int64 v8; // r12
   unsigned __int64 WaitIrql; // rbp
-  char v10; // r15
+  char Value; // r15
   unsigned int v11; // eax
   unsigned int v12; // esi
   unsigned __int8 v13; // cl
@@ -81,20 +81,20 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
   int v54; // [rsp+34h] [rbp-64h] BYREF
   unsigned __int64 v55; // [rsp+38h] [rbp-60h]
   struct _SINGLE_LIST_ENTRY v56[11]; // [rsp+40h] [rbp-58h] BYREF
-  unsigned int v59; // [rsp+B0h] [rbp+18h] BYREF
-  int v60; // [rsp+B8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v59; // [rsp+B0h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v60; // [rsp+B8h] [rbp+20h] BYREF
 
-  LOBYTE(v59) = a3;
+  LOBYTE(v59.Value) = a3;
   CurrentThread = KeGetCurrentThread();
   v6 = a2;
   v54 = 0;
   if ( _bittestandreset((signed __int32 *)&CurrentThread->116, 2u) )
   {
-    v60 = (2 * _bittestandreset((signed __int32 *)&CurrentThread->116, 0x10u)) | 1;
+    v60.Value = (2 * _bittestandreset((signed __int32 *)&CurrentThread->116, 0x10u)) | 1;
   }
   else
   {
-    v60 = 0;
+    v60.Value = 0;
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
     {
@@ -107,7 +107,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
     CurrentThread->WaitIrql = CurrentIrql;
   }
   v7 = CurrentThread;
-  KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+  KiRcuCheckQuiescent(KeGetCurrentPrcb());
   if ( a4 )
   {
     if ( *(int *)(a4 + 4) < 0 )
@@ -133,7 +133,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
   while ( 1 )
   {
     WaitIrql = v7->WaitIrql;
-    v10 = v59;
+    Value = v59.Value;
     v56[0].Next = 0LL;
     while ( 1 )
     {
@@ -141,7 +141,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
       CurrentThread->WaitRegister.Flags = 0;
       CurrentThread->WaitMode = v6;
       CurrentThread->MiscFlags = v11;
-      if ( v10 )
+      if ( Value )
       {
         CurrentThread->MiscFlags = v11 | 0x10;
       }
@@ -185,9 +185,9 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
       }
       CurrentThread->WaitIrql = 0;
     }
-    v14 = v60;
+    v14 = v60.Value;
     v15 = v55;
-    if ( v10 )
+    if ( Value )
     {
       Alerted = CurrentThread->Alerted;
       if ( _bittest(&Alerted, v6) )
@@ -222,7 +222,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
 LABEL_43:
         CurrentThread->WaitBlockFill6[68] = 5;
         CurrentThread->WaitReason = 15;
-        v14 = v60;
+        v14 = v60.Value;
         CurrentThread->WaitBlock[2].SpareLong = SharedUserData.TickCount.LowPart;
         CurrentThread->ThreadLock = 0LL;
         goto LABEL_44;
@@ -269,16 +269,16 @@ LABEL_44:
     {
       if ( Queue )
       {
-        KiActivateWaiterQueueWithNoLocks((__int64)CurrentThread, Queue, &CurrentThread->QueueListEntry.Flink);
+        KiActivateWaiterQueueWithNoLocks(CurrentThread, Queue, &CurrentThread->QueueListEntry.Flink);
       }
       KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
       v22 = 0;
-      v60 = 0;
+      v60.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v60);
+          KeYieldProcessorEx(&v60);
         }
         while ( CurrentThread->ThreadLock );
       }
@@ -305,12 +305,12 @@ LABEL_44:
     KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
     if ( *(_DWORD *)(a1 + 4) )
     {
-      v60 = 0;
+      v60.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v60);
+          KeYieldProcessorEx(&v60);
         }
         while ( CurrentThread->ThreadLock );
       }
@@ -334,7 +334,7 @@ LABEL_44:
           CurrentThread->QueuePriority = v47 | (unsigned __int8)v37;
         }
         CurrentThread->Saturation = 0;
-        KiSetBasePriorityAndClearDecrement((__int64)CurrentThread, &v54);
+        KiSetBasePriorityAndClearDecrement(CurrentThread, &v54);
         KiAdjustRealtimePriorityFloor((ULONG_PTR)CurrentThread, v37);
         v39 = KiComputeThreadPriority(CurrentThread, 0, 0);
         if ( v39 != CurrentThread->Priority )
@@ -347,7 +347,7 @@ LABEL_44:
           else
           {
             _disable();
-            updated = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)CurrentThread, 0LL);
+            updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, (__int64)CurrentThread, 0LL);
             v42 = KeGetCurrentPrcb();
             CycleTime = updated;
             SchedulerAssist = (signed __int32 *)v42->SchedulerAssist;
@@ -374,7 +374,7 @@ LABEL_44:
             _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 5u);
           }
           CurrentThread->QuantumTarget = v45;
-          KiSetPriorityThread((unsigned __int64)CurrentThread, 0LL, v39);
+          KiSetPriorityThread(CurrentThread, 0LL, v39);
         }
         CurrentThread->ThreadLock = 0LL;
         goto LABEL_113;
@@ -467,7 +467,7 @@ LABEL_83:
       return v27;
     }
     v28 = 0;
-    v60 = 0;
+    v60.Value = 0;
     v29 = KeGetCurrentIrql();
     if ( v29 != 2 )
     {
@@ -481,7 +481,7 @@ LABEL_83:
     v7 = CurrentThread;
     CurrentThread->WaitIrql = v29;
   }
-  v59 = 0;
+  v59.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
   {
     do

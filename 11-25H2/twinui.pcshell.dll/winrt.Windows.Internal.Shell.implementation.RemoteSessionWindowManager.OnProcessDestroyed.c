@@ -62,7 +62,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   int v25; // [rsp+40h] [rbp-288h] BYREF
   volatile signed __int32 *v26; // [rsp+48h] [rbp-280h] BYREF
   RTL_SRWLOCK *v27; // [rsp+50h] [rbp-278h] BYREF
-  volatile signed __int32 *v28; // [rsp+58h] [rbp-270h] BYREF
+  struct IUnknown v28; // [rsp+58h] [rbp-270h] BYREF
   int BootToCloudModeType; // [rsp+60h] [rbp-268h] BYREF
   const WCHAR *v30; // [rsp+68h] [rbp-260h] BYREF
   void *v31; // [rsp+70h] [rbp-258h] BYREF
@@ -81,7 +81,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   CloudPCTelemetry::ProviderProcessDestroyedEventFired<unsigned int const &,unsigned short const *>(
     (int *)a3,
     (const WCHAR **)&v27);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v28);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v28);
   v25 = 0;
   v10 = *(_QWORD *)winrt::Windows::Internal::Shell::ProcessTracker::Current((char *)&v27, v7, v8, v9);
   LODWORD(v31) = 0;
@@ -108,7 +108,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
       if ( v24 != this[10].Ptr )
       {
         CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v13);
-        if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v28) == 3 )
+        if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v28) == 3 )
         {
           Ptr = this[5].Ptr;
           v16 = *(void (__fastcall **)(PVOID, volatile signed __int32 *, volatile signed __int32 **))(*(_QWORD *)Ptr + 32LL);

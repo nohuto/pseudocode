@@ -77,7 +77,7 @@ void __fastcall MiHandleBootImage(__int64 a1, __int64 a2)
       {
         if ( (unsigned int)MiGetPfnSlabType(48 * ((*v8 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL) == 9 )
         {
-          BootImagePageProtection = MiGetBootImagePageProtection(v2, (__int64)OutHeaders, v14, &v19);
+          BootImagePageProtection = MiGetBootImagePageProtection(v2, OutHeaders, v14, &v19);
           DriverPage = MiAllocateDriverPage((__int64)&MiSystemPartition, BootImagePageProtection, 1);
           if ( DriverPage != -1LL )
           {

@@ -27,7 +27,7 @@ signed __int32 __fastcall AlpcpInsertMessagePendingQueue(__int64 a1, __int64 a2)
   *(_QWORD *)(a1 + 192) = a2;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 176), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 176));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 176));
   }
   return KeAbPostRelease(a1 + 176);
 }

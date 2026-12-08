@@ -95,10 +95,10 @@ void __fastcall SeSecurityDescriptorChangedAuditAlarm(
   void *v73; // rcx
   __int16 v74; // ax
   __int64 v75; // rax
-  _WORD *v76; // rdx
+  ACL *v76; // rdx
   __int16 v77; // ax
   __int64 v78; // rax
-  _WORD *v79; // rcx
+  ACL *v79; // rcx
   unsigned __int16 *v80; // r12
   unsigned __int16 *p_Length; // r13
   __int64 v82; // rdi
@@ -608,14 +608,14 @@ LABEL_30:
       {
         if ( v74 >= 0 )
         {
-          v76 = *(_WORD **)(v21 + 32);
+          v76 = *(ACL **)(v21 + 32);
 LABEL_185:
           v77 = *(_WORD *)(v26 + 2);
           if ( (v77 & 4) != 0 )
           {
             if ( v77 >= 0 )
             {
-              v79 = *(_WORD **)(v26 + 32);
+              v79 = *(ACL **)(v26 + 32);
 LABEL_191:
               if ( !SepIsAclEqual(v79, v76) )
               {
@@ -626,7 +626,7 @@ LABEL_191:
             v78 = *(unsigned int *)(v26 + 16);
             if ( (_DWORD)v78 )
             {
-              v79 = (_WORD *)(v26 + v78);
+              v79 = (ACL *)(v26 + v78);
               goto LABEL_191;
             }
           }
@@ -636,7 +636,7 @@ LABEL_191:
         v75 = *(unsigned int *)(v21 + 16);
         if ( (_DWORD)v75 )
         {
-          v76 = (_WORD *)(v21 + v75);
+          v76 = (ACL *)(v21 + v75);
           goto LABEL_185;
         }
       }
@@ -656,7 +656,7 @@ LABEL_199:
       if ( (v13 & 8) != 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           &v87->Length,
           v80,
@@ -669,7 +669,7 @@ LABEL_199:
       if ( (v13 & 0x20) != 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           p_Length,
           v80,
@@ -682,7 +682,7 @@ LABEL_199:
       if ( (v13 & 0x40) != 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           p_Length,
           v80,
@@ -696,7 +696,7 @@ LABEL_199:
       if ( v83 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           p_Length,
           v80,

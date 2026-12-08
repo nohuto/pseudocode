@@ -42,7 +42,7 @@ __int64 __fastcall LdrpMapDllSearchPath(UNICODE_STRING *Source)
   __int128 v16; // xmm1
   __int64 v17; // rdx
   const WCHAR *v19; // rcx
-  __int64 *v20; // r8
+  void *v20; // r8
   bool v21; // [rsp+50h] [rbp-B0h] BYREF
   char v22; // [rsp+51h] [rbp-AFh] BYREF
   int v23; // [rsp+54h] [rbp-ACh] BYREF
@@ -133,12 +133,11 @@ LABEL_12:
         v20 = v24;
         if ( v9 < 0 )
         {
-          v20 = (__int64 *)Source;
+          v20 = Source;
         }
-        ((void (__fastcall *)(__int128 *, char *, __int64 *))(SharedUserData.Cookie ^ __ROR8__(
-                                                                                        g_pfnSE_LdrResolveDllName,
-                                                                                        64
-                                                                                      - (SharedUserData.Cookie & 0x3F))))(
+        ((void (__fastcall *)(__int128 *, char *, void *))(SharedUserData.Cookie ^ __ROR8__(
+                                                                                     g_pfnSE_LdrResolveDllName,
+                                                                                     64 - (SharedUserData.Cookie & 0x3F))))(
           &v27,
           &v22,
           v20);

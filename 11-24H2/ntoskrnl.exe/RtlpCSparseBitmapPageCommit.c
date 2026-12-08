@@ -29,7 +29,7 @@ __int64 __fastcall RtlpCSparseBitmapPageCommit(__int64 a1, unsigned __int64 a2, 
   __int64 v18; // r8
   ULONG_PTR v19; // [rsp+20h] [rbp-60h]
   int v20; // [rsp+28h] [rbp-58h]
-  __int64 v21; // [rsp+38h] [rbp-48h]
+  unsigned __int64 v21; // [rsp+38h] [rbp-48h]
   int v22[2]; // [rsp+50h] [rbp-30h] BYREF
   __int128 v23; // [rsp+60h] [rbp-20h]
   __int128 v24; // [rsp+70h] [rbp-10h] BYREF
@@ -44,7 +44,16 @@ __int64 __fastcall RtlpCSparseBitmapPageCommit(__int64 a1, unsigned __int64 a2, 
     v25 = 4096LL;
     *(_QWORD *)v22 = *(_QWORD *)a1 + (v5 << 12);
     LODWORD(v19) = 4;
-    v12 = RtlpHpEnvAllocVA((int)v22, (int)&v25, 0, 1073745920, v19, v20, *(unsigned __int8 *)(a1 + 50), v21, 0);
+    v12 = RtlpHpEnvAllocVA(
+            (unsigned __int64 *)v22,
+            &v25,
+            0LL,
+            1073745920,
+            v19,
+            v20,
+            *(unsigned __int8 *)(a1 + 50),
+            v21,
+            0);
     if ( v12 < 0 )
     {
       return (unsigned int)v12;
@@ -110,7 +119,16 @@ __int64 __fastcall RtlpCSparseBitmapPageCommit(__int64 a1, unsigned __int64 a2, 
     v25 = 4096LL;
     *(_QWORD *)v22 = *(_QWORD *)(a1 + 8) + (v7 << 12);
     LODWORD(v19) = 4;
-    v12 = RtlpHpEnvAllocVA((int)v22, (int)&v25, 0, 1073745920, v19, v20, *(unsigned __int8 *)(a1 + 50), v21, 0);
+    v12 = RtlpHpEnvAllocVA(
+            (unsigned __int64 *)v22,
+            &v25,
+            0LL,
+            1073745920,
+            v19,
+            v20,
+            *(unsigned __int8 *)(a1 + 50),
+            v21,
+            0);
     if ( v12 < 0 )
     {
       RtlpCSparseBitmapUnlock((int *)a3);

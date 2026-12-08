@@ -12,7 +12,7 @@ void __fastcall Platform::WriteOnlyArray<WindowsInternal::ComposableShell::Exper
 {
   void *v2; // rdi
   __int64 v3; // rbp
-  __int64 *v4; // rsi
+  struct IUnknown **v4; // rsi
 
   if ( !*(_BYTE *)(a1 + 44) )
   {
@@ -22,7 +22,7 @@ void __fastcall Platform::WriteOnlyArray<WindowsInternal::ComposableShell::Exper
       if ( *(_DWORD *)(a1 + 40) )
       {
         v3 = *(unsigned int *)(a1 + 40);
-        v4 = *(__int64 **)(a1 + 48);
+        v4 = *(struct IUnknown ***)(a1 + 48);
         do
         {
           __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*v4++);

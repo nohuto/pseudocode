@@ -18,7 +18,7 @@ __int64 __fastcall PositionAdjustmentHistory_CreateInstance(const struct _GUID *
   _QWORD *v3; // rax
   volatile int *v4; // rdx
   _QWORD *v5; // rbx
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _DWORD *v7; // rcx
   volatile int *v8; // rcx
   int v9; // ebx

@@ -16,65 +16,66 @@
 
 __int64 __fastcall CmpCallbackFillObjectContext(int a1, __int64 *a2, _QWORD *a3)
 {
+  struct _KLOCK_ENTRIES *v3; // r9
   __int64 result; // rax
-  _QWORD *v6; // rdi
+  _QWORD *v7; // rdi
   struct _KTHREAD *CurrentThread; // rax
-  _DWORD *v8; // r15
-  void *v9; // rdx
-  AutoBoost *v10; // rbp
+  __int64 v9; // r15
+  void *v10; // rdx
+  AutoBoost *v11; // rbp
   _QWORD *i; // rax
-  signed __int64 v12; // rdx
-  ULONG_PTR v13; // rtt
-  _QWORD *v14; // r15
-  struct _KTHREAD *v15; // rax
-  _DWORD *v16; // rdi
-  void *v17; // rdx
-  AutoBoost *v18; // rbp
+  signed __int64 v13; // rdx
+  ULONG_PTR v14; // rtt
+  _QWORD *v15; // r15
+  struct _KTHREAD *v16; // rax
+  __int64 v17; // rdi
+  void *v18; // rdx
+  AutoBoost *v19; // rbp
   _QWORD *j; // rax
-  signed __int64 v20; // rdx
-  ULONG_PTR v21; // rtt
-  _QWORD *v22; // rdi
-  struct _KTHREAD *v23; // rax
-  _DWORD *v24; // r15
-  void *v25; // rdx
-  AutoBoost *v26; // rbp
-  _QWORD *v27; // rax
-  signed __int64 v28; // rdx
-  ULONG_PTR v29; // rtt
-  _QWORD *v30; // rdi
-  _DWORD *v31; // rsi
+  signed __int64 v21; // rdx
+  ULONG_PTR v22; // rtt
+  _QWORD *v23; // rdi
+  struct _KTHREAD *v24; // rax
+  __int64 v25; // r15
+  void *v26; // rdx
+  AutoBoost *v27; // rbp
+  _QWORD *v28; // rax
+  signed __int64 v29; // rdx
+  ULONG_PTR v30; // rtt
+  _QWORD *v31; // rdi
+  __int64 v32; // rsi
   _QWORD *k; // rax
 
   if ( a1 == 30 )
   {
 LABEL_2:
     result = *a2;
-    if ( *a2 && *(_DWORD *)result == 1803104306 && (v6 = (_QWORD *)(result + 72), (_QWORD *)*v6 != v6) )
+    if ( *a2 && *(_DWORD *)result == 1803104306 && (v7 = (_QWORD *)(result + 72), (_QWORD *)*v7 != v7) )
     {
       CurrentThread = KeGetCurrentThread();
-      v8 = 0LL;
+      v9 = 0LL;
       --CurrentThread->KernelApcDisable;
-      v10 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&CmpContextListLock, 0LL);
+      v11 = (AutoBoost *)KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL, v3);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
       {
-        ExfAcquirePushLockSharedEx(&CmpContextListLock, 0LL, v10, &CmpContextListLock);
+        ExfAcquirePushLockSharedEx(&CmpContextListLock, 0, v11, (struct _KLOCK_ENTRIES *)&CmpContextListLock);
       }
-      if ( v10 )
+      if ( v11 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v10, v9);
+          AutoBoost::KiAbpPostAcquire(v11, v10);
         }
         else
         {
-          *((_BYTE *)v10 + 10) = 1;
+          *((_BYTE *)v11 + 10) = 1;
         }
       }
-      for ( i = (_QWORD *)*v6; i != v6; i = (_QWORD *)*i )
+      for ( i = (_QWORD *)*v7; i != v7; i = (_QWORD *)*i )
       {
         if ( i[4] == *a3 )
         {
-          v8 = (_DWORD *)i[7];
+          v9 = i[7];
           break;
         }
         if ( i[4] < *a3 )
@@ -83,59 +84,59 @@ LABEL_2:
         }
       }
       _m_prefetchw(&CmpContextListLock);
-      v12 = CmpContextListLock - 16;
+      v13 = CmpContextListLock - 16;
       if ( CmpContextListLock >> 4 <= 1 )
       {
-        v12 = 0LL;
+        v13 = 0LL;
       }
       if ( (CmpContextListLock & 2) != 0
-        || (v13 = CmpContextListLock,
-            v13 != _InterlockedCompareExchange64(
+        || (v14 = CmpContextListLock,
+            v14 != _InterlockedCompareExchange64(
                      (volatile signed __int64 *)&CmpContextListLock,
-                     v12,
+                     v13,
                      CmpContextListLock)) )
       {
-        ExfReleasePushLock(&CmpContextListLock);
+        ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
       }
       KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
       result = (__int64)KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
     }
     else
     {
-      v8 = 0LL;
+      v9 = 0LL;
     }
-    a2[2] = (__int64)v8;
+    a2[2] = v9;
   }
   else if ( a1 == 28 )
   {
 LABEL_24:
     result = a2[1];
-    if ( result && *(_DWORD *)result == 1803104306 && (v14 = (_QWORD *)(result + 72), (_QWORD *)*v14 != v14) )
+    if ( result && *(_DWORD *)result == 1803104306 && (v15 = (_QWORD *)(result + 72), (_QWORD *)*v15 != v15) )
     {
-      v15 = KeGetCurrentThread();
-      v16 = 0LL;
-      --v15->KernelApcDisable;
-      v18 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&CmpContextListLock, 0LL);
+      v16 = KeGetCurrentThread();
+      v17 = 0LL;
+      --v16->KernelApcDisable;
+      v19 = (AutoBoost *)KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL, v3);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
       {
-        ExfAcquirePushLockSharedEx(&CmpContextListLock, 0LL, v18, &CmpContextListLock);
+        ExfAcquirePushLockSharedEx(&CmpContextListLock, 0, v19, (struct _KLOCK_ENTRIES *)&CmpContextListLock);
       }
-      if ( v18 )
+      if ( v19 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v18, v17);
+          AutoBoost::KiAbpPostAcquire(v19, v18);
         }
         else
         {
-          *((_BYTE *)v18 + 10) = 1;
+          *((_BYTE *)v19 + 10) = 1;
         }
       }
-      for ( j = (_QWORD *)*v14; j != v14; j = (_QWORD *)*j )
+      for ( j = (_QWORD *)*v15; j != v15; j = (_QWORD *)*j )
       {
         if ( j[4] == *a3 )
         {
-          v16 = (_DWORD *)j[7];
+          v17 = j[7];
           break;
         }
         if ( j[4] < *a3 )
@@ -144,28 +145,28 @@ LABEL_24:
         }
       }
       _m_prefetchw(&CmpContextListLock);
-      v20 = CmpContextListLock - 16;
+      v21 = CmpContextListLock - 16;
       if ( CmpContextListLock >> 4 <= 1 )
       {
-        v20 = 0LL;
+        v21 = 0LL;
       }
       if ( (CmpContextListLock & 2) != 0
-        || (v21 = CmpContextListLock,
-            v21 != _InterlockedCompareExchange64(
+        || (v22 = CmpContextListLock,
+            v22 != _InterlockedCompareExchange64(
                      (volatile signed __int64 *)&CmpContextListLock,
-                     v20,
+                     v21,
                      CmpContextListLock)) )
       {
-        ExfReleasePushLock(&CmpContextListLock);
+        ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
       }
       KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
       result = (__int64)KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
     }
     else
     {
-      v16 = 0LL;
+      v17 = 0LL;
     }
-    a2[11] = (__int64)v16;
+    a2[11] = v17;
   }
   else
   {
@@ -189,66 +190,66 @@ LABEL_24:
         return result;
       case 3:
         result = *a2;
-        if ( !*a2 || *(_DWORD *)result != 1803104306 || (v22 = (_QWORD *)(result + 72), (_QWORD *)*v22 == v22) )
+        if ( !*a2 || *(_DWORD *)result != 1803104306 || (v23 = (_QWORD *)(result + 72), (_QWORD *)*v23 == v23) )
         {
-          v24 = 0LL;
+          v25 = 0LL;
           goto LABEL_69;
         }
-        v23 = KeGetCurrentThread();
-        v24 = 0LL;
-        --v23->KernelApcDisable;
-        v26 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&CmpContextListLock, 0LL);
+        v24 = KeGetCurrentThread();
+        v25 = 0LL;
+        --v24->KernelApcDisable;
+        v27 = (AutoBoost *)KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL, v3);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
         {
-          ExfAcquirePushLockSharedEx(&CmpContextListLock, 0LL, v26, &CmpContextListLock);
+          ExfAcquirePushLockSharedEx(&CmpContextListLock, 0, v27, (struct _KLOCK_ENTRIES *)&CmpContextListLock);
         }
-        if ( v26 )
+        if ( v27 )
         {
           if ( (KiAbpGlobalState & 1) != 0 )
           {
-            AutoBoost::KiAbpPostAcquire(v26, v25);
+            AutoBoost::KiAbpPostAcquire(v27, v26);
           }
           else
           {
-            *((_BYTE *)v26 + 10) = 1;
+            *((_BYTE *)v27 + 10) = 1;
           }
         }
-        v27 = (_QWORD *)*v22;
+        v28 = (_QWORD *)*v23;
         while ( 2 )
         {
-          if ( v27 != v22 )
+          if ( v28 != v23 )
           {
-            if ( v27[4] == *a3 )
+            if ( v28[4] == *a3 )
             {
-              v24 = (_DWORD *)v27[7];
+              v25 = v28[7];
             }
-            else if ( v27[4] >= *a3 )
+            else if ( v28[4] >= *a3 )
             {
-              v27 = (_QWORD *)*v27;
+              v28 = (_QWORD *)*v28;
               continue;
             }
           }
           break;
         }
         _m_prefetchw(&CmpContextListLock);
-        v28 = CmpContextListLock - 16;
+        v29 = CmpContextListLock - 16;
         if ( CmpContextListLock >> 4 <= 1 )
         {
-          v28 = 0LL;
+          v29 = 0LL;
         }
         if ( (CmpContextListLock & 2) != 0
-          || (v29 = CmpContextListLock,
-              v29 != _InterlockedCompareExchange64(
+          || (v30 = CmpContextListLock,
+              v30 != _InterlockedCompareExchange64(
                        (volatile signed __int64 *)&CmpContextListLock,
-                       v28,
+                       v29,
                        CmpContextListLock)) )
         {
-          ExfReleasePushLock(&CmpContextListLock);
+          ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
         }
         KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
         result = (__int64)KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
 LABEL_69:
-        a2[5] = (__int64)v24;
+        a2[5] = v25;
         return result;
       case 8:
       case 9:
@@ -298,14 +299,14 @@ LABEL_69:
         {
           if ( *(_DWORD *)result == 1803104306 )
           {
-            v30 = (_QWORD *)(result + 72);
-            if ( (_QWORD *)*v30 != v30 )
+            v31 = (_QWORD *)(result + 72);
+            if ( (_QWORD *)*v31 != v31 )
             {
-              v31 = 0LL;
+              v32 = 0LL;
               CmpLockContextListShared();
-              for ( k = (_QWORD *)*v30; ; k = (_QWORD *)*k )
+              for ( k = (_QWORD *)*v31; ; k = (_QWORD *)*k )
               {
-                if ( k == v30 )
+                if ( k == v31 )
                 {
                   goto LABEL_82;
                 }
@@ -318,16 +319,16 @@ LABEL_69:
                   goto LABEL_82;
                 }
               }
-              v31 = (_DWORD *)k[7];
+              v32 = k[7];
 LABEL_82:
               result = (__int64)CmpUnlockContextList();
               goto LABEL_83;
             }
           }
         }
-        v31 = 0LL;
+        v32 = 0LL;
 LABEL_83:
-        a2[9] = (__int64)v31;
+        a2[9] = v32;
         break;
       case 38:
       case 41:

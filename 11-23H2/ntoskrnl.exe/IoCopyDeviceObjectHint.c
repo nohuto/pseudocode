@@ -19,12 +19,12 @@ __int64 __fastcall IoCopyDeviceObjectHint(__int64 a1, __int64 a2)
   __int64 v11; // [rsp+28h] [rbp-10h]
   _QWORD *FileObjectExtension; // [rsp+50h] [rbp+18h] BYREF
 
-  FileObjectExtension = (_QWORD *)IopGetFileObjectExtension(a2, 1, 0LL);
+  FileObjectExtension = (_QWORD *)IopGetFileObjectExtension((PFILE_OBJECT)a2, 1, 0LL);
   if ( FileObjectExtension )
   {
     return 3221225473LL;
   }
-  v7 = (_QWORD *)IopGetFileObjectExtension(a1, v3, v4);
+  v7 = (_QWORD *)IopGetFileObjectExtension((PFILE_OBJECT)a1, v3, v4);
   if ( v7 )
   {
     SetSpecificExtension = IopGetSetSpecificExtension(v10, v6, 0x20u, v6, &FileObjectExtension, (__int64 *)(v8 & v11));

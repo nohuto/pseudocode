@@ -29,7 +29,7 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
         struct CPipeInstance **a3)
 {
   int v5; // r14d
-  BOOL v6; // r12d
+  _BOOL8 v6; // r12
   int FxPropertyStore; // eax
   int v8; // eax
   unsigned int v9; // r15d
@@ -84,11 +84,11 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
   v48 = 0LL;
   v49 = 10;
   v6 = *(_DWORD *)a2 != 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids);
   }
   *a3 = 0LL;
   v42 = 0LL;
@@ -234,7 +234,7 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v20 + 16LL))(v20);
     *((_QWORD *)v17 + 19) = 0LL;
   }
-  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v17 + 30, (__int64)a1);
+  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v17 + 30, (struct IAudioMediaType *)a1);
   *(_QWORD *)v17 = 0LL;
   *((_DWORD *)v17 + 2) = 1;
   v21 = *((_QWORD *)&v46 + 1);

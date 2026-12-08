@@ -22,10 +22,10 @@ void __stdcall FsRtlTeardownPerStreamContexts(PFSRTL_ADVANCED_FCB_HEADER Advance
   void (__stdcall **Flink)(PVOID); // rsi
   void (__stdcall *v7)(PVOID); // rax
   unsigned __int8 v8; // al
-  _DWORD *v9; // rcx
+  struct _LIST_ENTRY *v9; // rcx
   unsigned __int8 v10; // al
   unsigned __int8 v11; // al
-  _DWORD *v12; // rcx
+  struct _LIST_ENTRY *v12; // rcx
 
   if ( (*((_BYTE *)AdvancedHeader + 7) & 0xF0u) >= 0x50 )
   {
@@ -65,7 +65,7 @@ LABEL_7:
       p_FilterContexts->Flink = (struct _LIST_ENTRY *)v7;
       *((_QWORD *)v7 + 1) = p_FilterContexts;
       v8 = *((_BYTE *)AdvancedHeader + 7) >> 4;
-      if ( v8 >= 3u && (v9 = AdvancedHeader->AePushLock) != 0LL )
+      if ( v8 >= 3u && (v9 = (struct _LIST_ENTRY *)AdvancedHeader->AePushLock) != 0LL )
       {
         FsRtlReleaseAutoExpandPushLockExclusive(v9);
       }
@@ -106,7 +106,7 @@ LABEL_24:
       }
     }
     v11 = *((_BYTE *)AdvancedHeader + 7) >> 4;
-    if ( v11 >= 3u && (v12 = AdvancedHeader->AePushLock) != 0LL )
+    if ( v11 >= 3u && (v12 = (struct _LIST_ENTRY *)AdvancedHeader->AePushLock) != 0LL )
     {
       FsRtlReleaseAutoExpandPushLockExclusive(v12);
     }

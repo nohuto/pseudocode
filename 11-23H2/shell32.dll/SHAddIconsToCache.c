@@ -13,15 +13,16 @@
 __int64 __fastcall SHAddIconsToCache(__int64 a1)
 {
   unsigned int v2; // edi
-  _RTL_CRITICAL_SECTION *v3; // rax
-  __int64 v4; // rcx
-  int v5; // r8d
-  _RTL_CRITICAL_SECTION *v6; // rax
-  _DWORD *v8; // rbx
-  int v9; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v3; // rcx
+  _RTL_CRITICAL_SECTION *v4; // rax
+  __int64 v5; // rcx
+  int v6; // r8d
+  _RTL_CRITICAL_SECTION *v7; // rax
+  _DWORD *v9; // rbx
+  int v10; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = -1;
-  v9 = -1;
+  v10 = -1;
   if ( !(unsigned int)_IsSHILInited() )
   {
     FileIconInit(1);
@@ -30,20 +31,20 @@ __int64 __fastcall SHAddIconsToCache(__int64 a1)
       return 0xFFFFFFFFLL;
     }
   }
-  v3 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache();
-  EnterCriticalSection(v3);
-  v5 = *(_DWORD *)(a1 + 32);
-  if ( (v5 & 0x10) != 0
-    || (v9 = LookupBackIconIndex(*(unsigned __int16 **)(a1 + 16), *(_DWORD *)(a1 + 24), v5), v2 = v9, v9 == -1) )
+  v4 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache(v3);
+  EnterCriticalSection(v4);
+  v6 = *(_DWORD *)(a1 + 32);
+  if ( (v6 & 0x10) != 0
+    || (v10 = LookupBackIconIndex(*(unsigned __int16 **)(a1 + 16), *(_DWORD *)(a1 + 24), v6), v2 = v10, v10 == -1) )
   {
-    if ( *(_DWORD *)Global_WindowsStorage_fEndInitialized(v4)
-      || (v8 = (_DWORD *)Global_WindowsStorage_dwThreadInitializing(), GetCurrentThreadId() == *v8) )
+    if ( *(_DWORD *)Global_WindowsStorage_fEndInitialized(v5)
+      || (v9 = (_DWORD *)Global_WindowsStorage_dwThreadInitializing(), GetCurrentThreadId() == *v9) )
     {
-      AddToBackIconTable(a1, (__int64)&v9);
-      v2 = v9;
+      AddToBackIconTable(a1, (__int64)&v10);
+      v2 = v10;
     }
   }
-  v6 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache();
-  LeaveCriticalSection(v6);
+  v7 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache(v5);
+  LeaveCriticalSection(v7);
   return v2;
 }

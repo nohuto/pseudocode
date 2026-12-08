@@ -7,10 +7,10 @@
  *     RtlRbInsertNodeEx
  */
 
-int __fastcall LdrpInsertModuleToIndexLockHeld(__int64 a1, _DWORD *a2)
+int __fastcall LdrpInsertModuleToIndexLockHeld(__int64 a1, PIMAGE_NT_HEADERS a2)
 {
-  unsigned int v2; // r9d
-  unsigned int v4; // r10d
+  unsigned int TimeDateStamp; // r9d
+  unsigned int SizeOfImage; // r10d
   unsigned __int64 Root; // rdx
   BOOLEAN v6; // r8
   unsigned __int64 v7; // rax
@@ -19,11 +19,11 @@ int __fastcall LdrpInsertModuleToIndexLockHeld(__int64 a1, _DWORD *a2)
   unsigned __int64 v10; // rax
   int result; // eax
 
-  v2 = a2[2];
-  *(_DWORD *)(a1 + 128) = v2;
-  *(_DWORD *)(a1 + 288) = a2[22];
-  v4 = a2[20];
-  *(_DWORD *)(a1 + 64) = v4;
+  TimeDateStamp = a2->FileHeader.TimeDateStamp;
+  *(_DWORD *)(a1 + 128) = TimeDateStamp;
+  *(_DWORD *)(a1 + 288) = a2->OptionalHeader.CheckSum;
+  SizeOfImage = a2->OptionalHeader.SizeOfImage;
+  *(_DWORD *)(a1 + 64) = SizeOfImage;
   Root = (unsigned __int64)LdrpMappingInfoIndex.Root;
   if ( (*(_BYTE *)&LdrpMappingInfoIndex.0 & 1) != 0 && LdrpMappingInfoIndex.Root )
   {
@@ -34,7 +34,8 @@ int __fastcall LdrpInsertModuleToIndexLockHeld(__int64 a1, _DWORD *a2)
   {
     while ( 1 )
     {
-      if ( v2 <= *(_DWORD *)(Root - 96) && (v2 < *(_DWORD *)(Root - 96) || v4 < *(_DWORD *)(Root - 160)) )
+      if ( TimeDateStamp <= *(_DWORD *)(Root - 96)
+        && (TimeDateStamp < *(_DWORD *)(Root - 96) || SizeOfImage < *(_DWORD *)(Root - 160)) )
       {
         v7 = *(_QWORD *)Root;
         if ( (*(_BYTE *)&LdrpMappingInfoIndex.0 & 1) != 0 )

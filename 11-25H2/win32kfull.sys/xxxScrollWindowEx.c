@@ -65,8 +65,8 @@ __int64 __fastcall xxxScrollWindowEx(
   __int64 v28; // rcx
   struct tagRECT *v29; // rdx
   unsigned int v30; // r15d
-  unsigned int v31; // r8d
-  unsigned int v32; // r12d
+  LONG v31; // r8d
+  LONG v32; // r12d
   int v33; // edi
   HWND v34; // rdi
   bool v35; // zf
@@ -100,7 +100,7 @@ __int64 __fastcall xxxScrollWindowEx(
   LONG v63; // ecx
   __int64 v64; // rcx
   unsigned int v65; // edx
-  unsigned int v66; // r8d
+  int v66; // r8d
   __int64 v67; // rdx
   __int64 i; // rdi
   __int64 v69; // rsi
@@ -110,7 +110,7 @@ __int64 __fastcall xxxScrollWindowEx(
   int v74; // [rsp+50h] [rbp-B0h]
   int v75; // [rsp+54h] [rbp-ACh]
   int v76; // [rsp+54h] [rbp-ACh]
-  int v78; // [rsp+5Ch] [rbp-A4h]
+  unsigned int v78; // [rsp+5Ch] [rbp-A4h]
   int v79; // [rsp+60h] [rbp-A0h]
   HRGN v80; // [rsp+68h] [rbp-98h]
   HWND hWnd; // [rsp+78h] [rbp-88h]
@@ -267,7 +267,7 @@ LABEL_21:
     if ( !a4 )
     {
       p_rcSrc2 = &rcSrc2;
-      GetRect(a1, (__int64)&rcSrc2, 17);
+      GetRect(a1, &rcSrc2, 17);
       if ( (v24 & 2) == 0 )
       {
         GreDPtoLP(v26, (__int64)&rcSrc2);
@@ -476,7 +476,12 @@ LABEL_70:
                   v70 = (unsigned __int16)(*(_WORD *)(*(_QWORD *)v69 + 108LL) - *(_WORD *)(v72 + 108));
                   v71 = (unsigned __int16)(*(_WORD *)(*(_QWORD *)v69 + 104LL) - *(_WORD *)(v72 + 104));
                 }
-                xxxSendTransformableMessage(i, 3, 0, v71 | (v70 << 16), 0);
+                xxxSendTransformableMessage(
+                  (const struct tagTHREADINFO **)i,
+                  3LL,
+                  0LL,
+                  (ULONG_PTR *)(v71 | (v70 << 16)),
+                  0);
               }
             }
             Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3, v67);

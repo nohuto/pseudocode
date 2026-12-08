@@ -10,7 +10,7 @@
  *     KeReleaseQueuedSpinLock
  */
 
-__int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, _WORD *a3, int *a4)
+__int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, PCUNICODE_STRING a3, int *a4)
 {
   KIRQL i; // al
   __int64 v9; // r8
@@ -52,7 +52,7 @@ __int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, _WORD *a3, int *
     KeReleaseQueuedSpinLock(9uLL, v12);
     v16 = *(_DWORD *)(a1 + 64);
     v20 = 0LL;
-    if ( *a3 || (v17 = 1, *(_QWORD *)(a1 + 40)) )
+    if ( a3->Length || (v17 = 1, *(_QWORD *)(a1 + 40)) )
     {
       v17 = 0;
     }

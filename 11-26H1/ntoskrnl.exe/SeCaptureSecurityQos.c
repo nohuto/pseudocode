@@ -12,7 +12,7 @@
  *     SeValidateSecurityQos
  */
 
-__int64 __fastcall SeCaptureSecurityQos(__int64 a1, char a2, _BYTE *a3, _DWORD *a4)
+__int64 __fastcall SeCaptureSecurityQos(POBJECT_ATTRIBUTES a1, char a2, _BYTE *a3, _DWORD *a4)
 {
   __int64 ULong64FromUser; // rbx
   unsigned int ULongFromUser; // eax
@@ -24,15 +24,15 @@ __int64 __fastcall SeCaptureSecurityQos(__int64 a1, char a2, _BYTE *a3, _DWORD *
   {
     if ( a2 )
     {
-      if ( (a1 & 3) != 0 )
+      if ( ((unsigned __int8)a1 & 3) != 0 )
       {
         goto LABEL_4;
       }
-      ULong64FromUser = RtlReadULong64FromUser(a1 + 40);
+      ULong64FromUser = RtlReadULong64FromUser((__int64)&a1->SecurityQualityOfService);
     }
     else
     {
-      ULong64FromUser = *(_QWORD *)(a1 + 40);
+      ULong64FromUser = (__int64)a1->SecurityQualityOfService;
     }
     if ( ULong64FromUser )
     {

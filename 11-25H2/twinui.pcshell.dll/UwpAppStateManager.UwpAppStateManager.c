@@ -30,7 +30,7 @@ UwpAppStateManager *__fastcall UwpAppStateManager::UwpAppStateManager(
   *((_QWORD *)this + 7) = 0LL;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)this + 8,
-    (__int64)a2);
+    (struct IInspectable *)a2);
   *((_QWORD *)this + 9) = 0LL;
   *((_QWORD *)this + 10) = 0LL;
   *((_QWORD *)this + 11) = 0LL;

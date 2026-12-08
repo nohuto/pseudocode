@@ -22,7 +22,7 @@ void __fastcall MiUnlockFlushMdl(PMDL MemoryDescriptorList, __int64 a2, int *a3)
 
   if ( _bittest16(&MemoryDescriptorList->MdlFlags, 9u) )
   {
-    MiRetardMdl((__int64)MemoryDescriptorList);
+    MiRetardMdl(MemoryDescriptorList);
   }
   if ( (MemoryDescriptorList->MdlFlags & 1) != 0 )
   {

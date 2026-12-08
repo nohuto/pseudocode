@@ -28,7 +28,13 @@
  *     SeSinglePrivilegeCheck
  */
 
-__int64 __fastcall PsOpenThread(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, char a5, KPROCESSOR_MODE PreviousMode)
+__int64 __fastcall PsOpenThread(
+        HANDLE *a1,
+        int a2,
+        PCOBJECT_ATTRIBUTES a3,
+        _OWORD *a4,
+        char a5,
+        KPROCESSOR_MODE PreviousMode)
 {
   __int64 ULong64FromUser; // rax
   bool v10; // r14
@@ -86,9 +92,9 @@ __int64 __fastcall PsOpenThread(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, char
     RtlWriteULong64ToUser(a1, ULong64FromUser);
     v27 = 1LL;
     ProbeForRead((volatile void *)a3, 1uLL, 4u);
-    v10 = RtlReadULong64FromUser(a3 + 16) != 0;
+    v10 = RtlReadULong64FromUser((__int64)&a3->ObjectName) != 0;
     v21 = v10;
-    v11 = RtlReadULongFromUser((unsigned int *)(a3 + 24)) & 0x1DF2;
+    v11 = RtlReadULongFromUser(&a3->Attributes) & 0x1DF2;
     v26 = v11;
     if ( a4 )
     {
@@ -106,8 +112,8 @@ __int64 __fastcall PsOpenThread(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, char
   }
   else
   {
-    v10 = *(_QWORD *)(a3 + 16) != 0LL;
-    v11 = (PreviousMode != 0 ? 7666 : 73714) & *(_DWORD *)(a3 + 24);
+    v10 = a3->ObjectName != 0LL;
+    v11 = (PreviousMode != 0 ? 7666 : 73714) & a3->Attributes;
     if ( a4 )
     {
       *(_OWORD *)ThreadId = *a4;

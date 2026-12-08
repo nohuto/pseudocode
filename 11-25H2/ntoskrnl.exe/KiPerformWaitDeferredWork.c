@@ -59,10 +59,10 @@ __int64 __fastcall KiPerformWaitDeferredWork(__int64 BugCheckParameter1, char a2
       *(_DWORD *)(BugCheckParameter1 + 856) = v13;
       if ( v13 < 1 << v10 && *(char *)(BugCheckParameter1 + 195) <= 31 )
       {
-        v14 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
+        v14 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
         if ( v14 < *(char *)(BugCheckParameter1 + 195) )
         {
-          KiSetPriorityThread(BugCheckParameter1, a4, v14);
+          KiSetPriorityThread((PKTHREAD)BugCheckParameter1, a4, v14);
         }
       }
     }

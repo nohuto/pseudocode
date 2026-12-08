@@ -47,7 +47,7 @@ void __fastcall NtfsScanEntireBitmap(__int64 **a1, __int64 a2, int a3, int a4)
 {
   __int64 v4; // r15
   __int64 **v5; // r12
-  LARGE_INTEGER v6; // rdi
+  __int64 v6; // rdi
   PVOID v7; // rbx
   int v8; // r14d
   bool v9; // al
@@ -179,7 +179,7 @@ void __fastcall NtfsScanEntireBitmap(__int64 **a1, __int64 a2, int a3, int a4)
   NTSTATUS v137; // [rsp+120h] [rbp-350h] BYREF
   NTSTATUS v138; // [rsp+124h] [rbp-34Ch]
   ULONG LowPart; // [rsp+128h] [rbp-348h]
-  LARGE_INTEGER v140; // [rsp+130h] [rbp-340h]
+  __int64 QuadPart; // [rsp+130h] [rbp-340h]
   __int64 v141; // [rsp+138h] [rbp-338h]
   __int16 v142; // [rsp+140h] [rbp-330h]
   _QWORD *v143; // [rsp+148h] [rbp-328h]
@@ -213,8 +213,8 @@ void __fastcall NtfsScanEntireBitmap(__int64 **a1, __int64 a2, int a3, int a4)
   v135 = a1;
   v147 = a1;
   v154 = a2;
-  v6.QuadPart = a2;
-  v140.QuadPart = a2;
+  v6 = a2;
+  QuadPart = a2;
   LODWORD(BitMapHeader.Buffer) = 0;
   *(_QWORD *)&BitMapHeader.SizeOfBitMap = 0LL;
   Bcb = 0LL;
@@ -273,7 +273,7 @@ void __fastcall NtfsScanEntireBitmap(__int64 **a1, __int64 a2, int a3, int a4)
   }
   if ( (v13 & 8) != 0 )
   {
-    NtfsAcquireExclusiveScbEx(v5, *(_QWORD *)(v4 + 72), 0LL);
+    NtfsAcquireExclusiveScbEx(v5, *(_QWORD *)(v4 + 72), 0);
     v13 |= 0x80u;
     v119 = v13;
     v117 = v13;
@@ -382,7 +382,7 @@ LABEL_15:
       }
       v25 = (v24 + 7) >> 3;
       FileOffset.QuadPart = v22 >> 3;
-      v26 = *(_QWORD *)(v6.QuadPart + 72);
+      v26 = *(_QWORD *)(v6 + 72);
       if ( v22 >> 3 < 0 || (v22 >> 3) + v25 > *(_QWORD *)(v26 + 24) )
       {
         NtfsAttachCorruption_BadOrOrphanFRS(
@@ -398,13 +398,16 @@ LABEL_15:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC0000102, 0x5051Cu);
         }
-        NtfsRaiseStatusInternal((_DWORD)v5, -1073741566, *(_QWORD *)(v26 + 184) + 8, *(_QWORD *)(v26 + 184), 328988LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          (_LIST_ENTRY *)v5,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(v26 + 184) + 8LL),
+          *(_LIST_ENTRY **)(v26 + 184),
+          328988LL);
       }
       if ( !CcMapData(*(PFILE_OBJECT *)(v26 + 280), &FileOffset, v25, 1u, &Bcb, &v149) )
       {
-        NtfsRaiseStatusInternal((_DWORD)v5, -1073741608, 0, 0, 329015LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)v5, 0xC00000D8, 0LL, 0LL, 329015LL);
       }
       RtlInitializeBitMap(&BitMapHeader, (PULONG)v149, v24);
       if ( (v13 & 2) != 0 )
@@ -493,8 +496,7 @@ LABEL_15:
             v75 = (__int64 **)v5[17];
           }
           *((_DWORD *)v75 + 4) |= 0x20000u;
-          NtfsRaiseStatusInternal((_DWORD)v5, -1073741608, 0, 0, 3738522LL);
-          __debugbreak();
+          NtfsRaiseStatusInternal((_LIST_ENTRY *)v5, 0xC00000D8, 0LL, 0LL, 3738522LL);
         }
       }
       v30 = 0;
@@ -756,8 +758,7 @@ LABEL_79:
               {
                 NtfsStatusTraceAndDebugInternal(v78, 0xC0000032, 0x422EEu);
               }
-              NtfsRaiseStatusInternal((_DWORD)v78, -1073741774, 0, 0, 271086LL);
-              __debugbreak();
+              NtfsRaiseStatusInternal(v78, 0xC0000032, 0LL, 0LL, 271086LL);
             }
           }
         }
@@ -786,12 +787,12 @@ LABEL_79:
             v77 = v120 | 1;
             v13 = v76 | 0x40;
             v117 = v13;
-            v6 = v140;
+            v6 = QuadPart;
             v7 = P;
             goto LABEL_232;
           }
         }
-        NtfsAcquireExclusiveScbEx(v5, *(_QWORD *)(v4 + 72), 0LL);
+        NtfsAcquireExclusiveScbEx(v5, *(_QWORD *)(v4 + 72), 0);
         v117 = v76 | 0x80;
         v145 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
         if ( *(_QWORD *)&SharedUserData.SystemTime.LowPart - 144000000000LL < *(_QWORD *)(v4 + 1376) )
@@ -800,7 +801,7 @@ LABEL_79:
           v13 = v76 | 0xC0;
           v117 |= 0x40u;
           v7 = v125;
-          v6 = v140;
+          v6 = QuadPart;
           goto LABEL_232;
         }
         P = v125;
@@ -810,7 +811,7 @@ LABEL_79:
       SizeOfBitMap = BitMapHeader.SizeOfBitMap;
       v21 = BitMapHeader.SizeOfBitMap + v146;
       v146 = v21;
-      v6 = v140;
+      v6 = QuadPart;
       v8 = v120;
     }
     InputBuffer = 0LL;
@@ -860,8 +861,7 @@ LABEL_82:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC000009A, 0x121383u);
         }
-        NtfsRaiseStatusInternal((_DWORD)v5, -1073741670, 0, 0, 1184643LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)v5, 0xC000009A, 0LL, 0LL, 1184643LL);
       }
       v54->Tail.Overlay.CurrentStackLocation[-1].Flags = v54->Tail.Overlay.CurrentStackLocation[-1].Flags;
       v56 = NtfsCallStorageDriver((__int64)v5, v53, v54, (__int64)v5[12], 0LL, 0LL, &v137);
@@ -879,8 +879,7 @@ LABEL_82:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, v57, 0x1213A0u);
         }
-        NtfsRaiseStatusInternal((_DWORD)v5, v57, 0, 0, 1184672LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)v5, v57, 0LL, 0LL, 1184672LL);
       }
       Status = v137;
       if ( v137 == STATUS_PENDING )
@@ -968,8 +967,8 @@ LABEL_82:
   v117 = v13;
   v7 = P;
 LABEL_232:
-  v140 = KeQueryPerformanceCounter(0LL);
-  v95 = 1000000 * (v140.QuadPart - PerformanceCounter.QuadPart) / NtfsPerformanceFrequency.QuadPart;
+  QuadPart = KeQueryPerformanceCounter(0LL).QuadPart;
+  v95 = 1000000 * (QuadPart - PerformanceCounter.QuadPart) / NtfsPerformanceFrequency.QuadPart;
   v134 = v95;
   if ( (*(_DWORD *)(v4 + 4) & 1) != 0 )
   {
@@ -1077,14 +1076,14 @@ LABEL_232:
   }
   if ( v121 )
   {
-    *(_QWORD *)(v6.QuadPart + 1376) = 0LL;
-    *(_DWORD *)(v4 + 5524) = *(_DWORD *)(v6.QuadPart + 5524) & 0xFFFFFFF9 | 2;
+    *(_QWORD *)(v6 + 1376) = 0LL;
+    *(_DWORD *)(v4 + 5524) = *(_DWORD *)(v6 + 5524) & 0xFFFFFFF9 | 2;
     NtfsLimitCachedRunsBinTarget((__int64)v102, v4, 0xFFFFu);
   }
   else
   {
-    *(_QWORD *)(v6.QuadPart + 1376) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-    *(_DWORD *)(v6.QuadPart + 5524) &= 0xFFFFFFF9;
+    *(_QWORD *)(v6 + 1376) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+    *(_DWORD *)(v6 + 5524) &= 0xFFFFFFF9;
     v13 = v117;
   }
   if ( v13 < 0 )

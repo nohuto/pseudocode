@@ -14,7 +14,7 @@
 char __fastcall PopFxNextComponentChildRelationSafe(__int64 a1, __int64 a2, _QWORD *a3)
 {
   char v3; // si
-  _QWORD *v4; // rbp
+  __int64 v4; // rbp
   _QWORD **v7; // r14
   _QWORD *v8; // rbx
   _QWORD *v10; // rdi
@@ -22,7 +22,7 @@ char __fastcall PopFxNextComponentChildRelationSafe(__int64 a1, __int64 a2, _QWO
   _QWORD *v12; // rax
 
   v3 = 0;
-  v4 = (_QWORD *)(a1 + 440);
+  v4 = a1 + 440;
   if ( a2 )
   {
     KxReleaseSpinLock((volatile signed __int64 *)(a2 + 8));
@@ -35,7 +35,7 @@ char __fastcall PopFxNextComponentChildRelationSafe(__int64 a1, __int64 a2, _QWO
   while ( 1 )
   {
     v8 = *v7;
-    if ( *v7 == v4 )
+    if ( *v7 == (_QWORD *)v4 )
     {
       break;
     }

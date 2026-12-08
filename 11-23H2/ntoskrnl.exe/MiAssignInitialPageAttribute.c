@@ -49,7 +49,7 @@ char __fastcall MiAssignInitialPageAttribute(__int64 a1, char a2)
         SchedulerAssist[5] &= v9;
         if ( v10 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

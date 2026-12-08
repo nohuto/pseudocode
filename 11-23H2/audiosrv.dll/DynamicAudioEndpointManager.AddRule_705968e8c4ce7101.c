@@ -295,7 +295,7 @@ LABEL_30:
             (__int64)&v31,
             (__int64 *)this + 123,
             v23);
-    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)(*(_QWORD *)v25 + 40LL), (__int64)v24);
+    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)(*(_QWORD *)v25 + 40LL), v24);
     *a4 = (*((_QWORD *)this + 123))++;
     wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v30);
     wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)v28);

@@ -88,7 +88,7 @@ LABEL_19:
     || !CcCanIWriteStreamEx(
           (KSPIN_LOCK *)v5,
           (__int64)PrivateVolumeCacheMap,
-          *(_QWORD *)(v6 + 96) & 0xFFFFFFFFFFFFFFF0uLL,
+          (PFILE_OBJECT)(*(_QWORD *)(v6 + 96) & 0xFFFFFFFFFFFFFFF0uLL),
           0x1000000u,
           0,
           8,

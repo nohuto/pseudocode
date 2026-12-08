@@ -9,13 +9,13 @@
 
 __int64 __fastcall RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
         _QWORD *a1,
-        __int64 a2,
+        _IRP *a2,
         _QWORD *a3,
         unsigned int *a4)
 {
   __int64 v4; // r14
   int v5; // edi
-  _DWORD *v6; // r15
+  _IRP *MasterIrp; // r15
   char *v7; // r10
   unsigned int v8; // esi
   unsigned __int8 v9; // bp
@@ -31,7 +31,7 @@ __int64 __fastcall RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
 
   v4 = a1[8];
   v5 = 0;
-  v6 = *(_DWORD **)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v7 = 0LL;
   v8 = 0;
   if ( *(_DWORD *)v4 == 1431193940 )
@@ -46,22 +46,22 @@ __int64 __fastcall RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
   {
     v4 = 0LL;
   }
-  if ( *v6 == 49 || *v6 == 50 )
+  if ( *(_DWORD *)&MasterIrp->Type == 49 || *(_DWORD *)&MasterIrp->Type == 50 )
   {
     v9 = 0;
   }
   else
   {
-    if ( (unsigned int)(*v6 - 67) >= 2 )
+    if ( (unsigned int)(*(_DWORD *)&MasterIrp->Type - 67) >= 2 )
     {
       v13 = -1073741585;
       goto LABEL_19;
     }
     v9 = 1;
   }
-  v10 = v6[2 * v9 + 6];
+  v10 = *(&MasterIrp->AssociatedIrp.IrpCount + 2 * v9);
   v11 = v9 != 0 ? 104 : 80;
-  v18 = v6[2 * v9 + 7];
+  v18 = *((_DWORD *)&MasterIrp->AssociatedIrp.SystemBuffer + 2 * v9 + 1);
   v12 = v18 + v11;
   if ( !v10 )
   {
@@ -107,17 +107,17 @@ LABEL_11:
     *((_DWORD *)v7 + 6) = v8 - 28;
     *((_DWORD *)v7 + 7) = v9 != 0 ? 1 : 48;
     *((_DWORD *)v7 + 8) = v9 != 0 ? 72 : 48;
-    *((_DWORD *)v7 + 9) = v6[2 * v9 + 2];
-    *((_DWORD *)v7 + 10) = v6[2 * v9 + 3];
-    *((_DWORD *)v7 + 11) = v6[2 * v9 + 4];
-    *((_DWORD *)v7 + 12) = v6[2 * v9 + 5];
-    *((_DWORD *)v7 + 16) = v6[2 * v9 + 9];
-    *((_DWORD *)v7 + 17) = v6[2 * v9 + 10];
-    *((_DWORD *)v7 + 18) = v6[2 * v9 + 11];
+    *((_DWORD *)v7 + 9) = *((_DWORD *)&MasterIrp->MdlAddress + 2 * v9);
+    *((_DWORD *)v7 + 10) = *((_DWORD *)&MasterIrp->MdlAddress + 2 * v9 + 1);
+    *((_DWORD *)v7 + 11) = *(&MasterIrp->Flags + 2 * v9);
+    *((_DWORD *)v7 + 12) = *(&MasterIrp->Flags + 2 * v9 + 1);
+    *((_DWORD *)v7 + 16) = *((_DWORD *)&MasterIrp->ThreadListEntry.Flink + 2 * v9 + 1);
+    *((_DWORD *)v7 + 17) = *((_DWORD *)&MasterIrp->ThreadListEntry.Blink + 2 * v9);
+    *((_DWORD *)v7 + 18) = *((_DWORD *)&MasterIrp->ThreadListEntry.Blink + 2 * v9 + 1);
     if ( v9 )
     {
-      *((_DWORD *)v7 + 19) = v6[2 * v9 + 12];
-      *((_DWORD *)v7 + 20) = v6[2 * v9 + 13];
+      *((_DWORD *)v7 + 19) = *(&MasterIrp->IoStatus.Status + 2 * v9);
+      *((_DWORD *)v7 + 20) = *((_DWORD *)&MasterIrp->IoStatus.Pointer + 2 * v9 + 1);
       *(_OWORD *)(v7 + 84) = 0LL;
     }
     if ( v10 )

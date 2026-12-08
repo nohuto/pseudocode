@@ -13,7 +13,7 @@ __int64 __fastcall CallerIdentity::GetPackageFullNameFromProcess(HANDLE hProcess
   int v6; // ebx
   __int64 v7; // rdx
   __int64 v8; // rcx
-  PWSTR v9; // rdi
+  WCHAR *v9; // rdi
   LONG v10; // eax
   int v12; // [rsp+20h] [rbp-28h]
   UINT32 packageFullNameLength; // [rsp+58h] [rbp+10h] BYREF

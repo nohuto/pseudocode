@@ -22,7 +22,7 @@ void __fastcall ExpReleaseResourceForThreadLite(ULONG_PTR BugCheckParameter1, UL
 {
   volatile __int64 *v2; // rsi
   unsigned __int8 CurrentIrql; // r14
-  _QWORD *v6; // rdx
+  struct _KLOCK_ENTRY *v6; // rdx
   struct _KTHREAD *CurrentThread; // r8
   int v8; // esi
   int v9; // edi
@@ -38,13 +38,13 @@ void __fastcall ExpReleaseResourceForThreadLite(ULONG_PTR BugCheckParameter1, UL
   unsigned int v19; // r9d
   int v20; // r12d
   __int64 v21; // rcx
-  __int64 v22; // rdx
+  OWNER_ENTRY *v22; // rdx
   char v23; // si
   unsigned __int64 v24; // r8
   __int64 v25; // rcx
-  __int64 v26; // rdx
+  OWNER_ENTRY *v26; // rdx
   unsigned __int64 v27; // r9
-  __int64 v28; // rcx
+  OWNER_ENTRY *v28; // rcx
   _QWORD *v29; // rdx
   _QWORD *v30; // rdx
   int v31; // r12d
@@ -100,7 +100,7 @@ void __fastcall ExpReleaseResourceForThreadLite(ULONG_PTR BugCheckParameter1, UL
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v6 = (_QWORD *)_InterlockedExchange64(v2, (__int64)&LockHandle);
+    v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v2, (__int64)&LockHandle);
     if ( v6 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v6);
@@ -141,7 +141,7 @@ LABEL_24:
       }
       return;
     }
-    ExpFreeOwnerEntry(BugCheckParameter1 + 48);
+    ExpFreeOwnerEntry((OWNER_ENTRY *)(BugCheckParameter1 + 48));
     v10 = *(_DWORD *)(BugCheckParameter1 + 68);
     v11 = 0LL;
     v12 = *(_BYTE *)(BugCheckParameter1 + 26);
@@ -202,7 +202,7 @@ LABEL_18:
     v19 = *(unsigned __int8 *)(BugCheckParameter3 + 1120);
   }
   v21 = *(_QWORD *)(BugCheckParameter1 + 48);
-  v22 = BugCheckParameter1 + 48;
+  v22 = (OWNER_ENTRY *)(BugCheckParameter1 + 48);
   v23 = 1;
   if ( v21 != BugCheckParameter3 )
   {
@@ -210,32 +210,31 @@ LABEL_18:
     if ( !v19
       || (v25 = *(_QWORD *)(BugCheckParameter1 + 16)) == 0
       || v19 >= *(_DWORD *)(v25 + 8)
-      || (v22 = v25 + 16LL * v19, *(_QWORD *)v22 != BugCheckParameter3) )
+      || (v22 = (OWNER_ENTRY *)(v25 + 16LL * v19), v22->OwnerThread != BugCheckParameter3) )
     {
-      v26 = *(_QWORD *)(BugCheckParameter1 + 16);
+      v26 = *(OWNER_ENTRY **)(BugCheckParameter1 + 16);
       if ( !v26
         || (v27 = *(unsigned int *)(BugCheckParameter1 + 64)
                 + (unsigned __int64)*(unsigned int *)(BugCheckParameter1 + 72),
-            v28 = v26 + 16LL * *(unsigned int *)(v26 + 8),
-            v22 = v26 + 16,
+            v28 = &v26[v26->TableSize],
+            v22 = v26 + 1,
             v24 >= v27) )
       {
 LABEL_45:
         KeBugCheckEx(0xE3u, BugCheckParameter1, BugCheckParameter3, *(_QWORD *)(BugCheckParameter1 + 16), 2uLL);
       }
-      while ( *(_QWORD *)v22 != BugCheckParameter3 )
+      while ( v22->OwnerThread != BugCheckParameter3 )
       {
-        if ( !*(_QWORD *)v22 || (++v24, v24 != v27) )
+        if ( !v22->OwnerThread || (++v24, v24 != v27) )
         {
-          v22 += 16LL;
-          if ( v22 != v28 )
+          if ( ++v22 != v28 )
           {
             continue;
           }
         }
         goto LABEL_45;
       }
-      KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)(v22 - *(_DWORD *)(BugCheckParameter1 + 16)) >> 4;
+      KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)v22 - *(_DWORD *)(BugCheckParameter1 + 16)) >> 4;
     }
   }
   if ( !v22 )
@@ -243,8 +242,8 @@ LABEL_45:
     goto LABEL_45;
   }
   v31 = v20 & 0x20000;
-  v32 = *(_DWORD *)(v22 + 8) & 7 | (8 * (*(_DWORD *)(v22 + 8) >> 3) - 8);
-  *(_DWORD *)(v22 + 8) = v32;
+  v32 = v22->TableSize & 7 | (8 * (v22->TableSize >> 3) - 8);
+  v22->TableSize = v32;
   if ( v32 >= 8 )
   {
     v40 = v32 >> 3;

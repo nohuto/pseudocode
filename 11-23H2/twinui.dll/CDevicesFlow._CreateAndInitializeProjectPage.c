@@ -71,14 +71,11 @@ __int64 __fastcall CDevicesFlow::_CreateAndInitializeProjectPage(CDevicesFlow *t
       {
         if ( (*(unsigned __int8 (__fastcall **)(struct IDevicesCharmProjectionManager *))(*(_QWORD *)v12 + 40LL))(v12) )
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control[2].Level >= 4u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 12),
-              0xCu,
-              (__int64)&WPP_a707f3632dfe3a7c36a176f097ed4503_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xCu, (__int64)&WPP_a707f3632dfe3a7c36a176f097ed4503_Traceguids);
           }
         }
         else

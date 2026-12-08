@@ -40,7 +40,7 @@ __int64 __fastcall MiProtectPagedPool(ULONG_PTR a1, unsigned int a2, __int64 *a3
   int v24; // r8d
   unsigned __int64 v25; // rcx
   unsigned __int64 v26; // rax
-  unsigned int v27; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v27; // [rsp+70h] [rbp+8h] BYREF
 
   v3 = *(_QWORD *)a1;
   v4 = a2;
@@ -101,7 +101,7 @@ __int64 __fastcall MiProtectPagedPool(ULONG_PTR a1, unsigned int a2, __int64 *a3
     {
       MiAddVaToProtectFlushList((__int64)&unk_140E37440, a1, a3);
     }
-    v27 = 0;
+    v27.Value = 0;
     v14 = *((_QWORD *)qword_140E2EF88 + (unsigned __int16)word_140E374EE);
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {

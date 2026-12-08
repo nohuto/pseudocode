@@ -63,7 +63,7 @@ CachedDataSource *__fastcall CachedDataSource::CachedDataSource(
   v30[1] = this;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     this,
-    (__int64)a4);
+    (struct IInspectable *)a4);
   if ( !a2 || !*(_QWORD *)a5 || (v9 = 1, !*(_QWORD *)a6) )
   {
     v9 = 0;
@@ -101,12 +101,12 @@ CachedDataSource *__fastcall CachedDataSource::CachedDataSource(
   v13 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
                      (winrt *)&v23,
                      v24);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 5, v13);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 5, v13);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   if ( *((_BYTE *)this + 9) )
   {
     TaskGroupsDataSourceAdapter = (__int64 *)TryGetTaskGroupsDataSourceAdapter((winrt *)&v23, *(__int64 **)this);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, TaskGroupsDataSourceAdapter);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, TaskGroupsDataSourceAdapter);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   }
   if ( *((_BYTE *)this + 8) )
@@ -114,7 +114,7 @@ CachedDataSource *__fastcall CachedDataSource::CachedDataSource(
     v16 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
             (__int64 *)this + 5,
             &v23);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 4, v16);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 4, v16);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     v28 = *(winrt::impl::implements_delegate_base **)a5;
     v17 = v28;

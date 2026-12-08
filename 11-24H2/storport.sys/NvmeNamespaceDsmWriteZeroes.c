@@ -157,7 +157,7 @@ __int64 __fastcall NvmeNamespaceDsmWriteZeroes(__int64 a1, __int64 a2)
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)*v11, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)*v11, (_IRP *)ExtendedCommand);
   if ( *(_QWORD *)&v24[0] )
   {
     NvmeFreeDmaBuffer(*v11, v5, v22, *(__int64 *)&v24[0], *((__int64 *)&v24[0] + 1));

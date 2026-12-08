@@ -23,21 +23,21 @@
 void __fastcall CopilotHotkeyManager::InvokeSearch(CopilotHotkeyManager *this)
 {
   __int64 *v2; // rdi
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   __int64 v4; // rdx
   struct IUnknown *v5; // rax
   __int64 v6[4]; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v7; // [rsp+70h] [rbp+20h] BYREF
+  struct IUnknown v7; // [rsp+70h] [rbp+20h] BYREF
   struct IUnknown v8; // [rsp+78h] [rbp+28h] BYREF
   struct IUnknown v9; // [rsp+80h] [rbp+30h] BYREF
 
   v2 = (__int64 *)((char *)this + 144);
   if ( !*((_QWORD *)this + 18) )
   {
-    LODWORD(v7) = 1;
-    v3 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                      (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
-                      (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
+    LODWORD(v7.lpVtbl) = 1;
+    v3 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                              (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
+                              (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, v3);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   }
@@ -46,21 +46,21 @@ void __fastcall CopilotHotkeyManager::InvokeSearch(CopilotHotkeyManager *this)
     winrt::WindowsUdk::UI::Shell::ShowShellViewOptions::ShowShellViewOptions(&v9);
     winrt::param::hstring::hstring((winrt::param::hstring *)v6, L"QuerySource=HWCoPilot");
     winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions<winrt::WindowsUdk::UI::Shell::IShowShellViewOptions>::Context(
-      (__int64 *)&v9,
+      &v9,
       v6);
     winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
       (__int64 **)v2,
       &v7,
-      (__int64 *)&v9);
+      &v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID57832725>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID57832725>::GetImpl'::`2'::impl) )
     {
-      LODWORD(v7) = 3;
+      LODWORD(v7.lpVtbl) = 3;
       LODWORD(v8.lpVtbl) = *((_DWORD *)this + 167);
       CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const (&)[9],unsigned int,unsigned int,_GUID &>(
         (int *)this + 144,
         v4,
-        (int *)&v8,
+        &v8,
         (int *)&v7,
         (__int128 *)((char *)this + 180));
     }

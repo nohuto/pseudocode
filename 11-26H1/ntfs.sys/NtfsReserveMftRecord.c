@@ -95,7 +95,7 @@ void __fastcall NtfsReserveMftRecord(__int64 a1, __int64 a2, __int64 *a3)
     }
     if ( v8 )
     {
-      NtfsFreeBitmapBuffer(a1, (__int64)&BitMapHeader);
+      NtfsFreeBitmapBuffer(a1, &BitMapHeader);
     }
     if ( Bcb )
     {
@@ -104,7 +104,7 @@ void __fastcall NtfsReserveMftRecord(__int64 a1, __int64 a2, __int64 *a3)
     }
     NtfsMapStream(a1, *(__int64 *)&v31.SizeOfBitMap, (LARGE_INTEGER)v6, v17, &Bcb, (PVOID *)&BitMapBuffer);
     RtlInitializeBitMap(&BitMapHeader, BitMapBuffer, 8 * v17);
-    v8 = NtfsAddDeallocatedRecords(a2, *(_QWORD *)(a2 + 48), 8 * v6, 0, (__int64)&BitMapHeader);
+    v8 = NtfsAddDeallocatedRecords(a2, *(_QWORD *)(a2 + 48), 8 * v6, 0, &BitMapHeader);
     ClearBits = RtlFindClearBits(&BitMapHeader, 2u, HintIndex);
     v25 = ClearBits;
     if ( v14 == -1 )
@@ -141,7 +141,7 @@ void __fastcall NtfsReserveMftRecord(__int64 a1, __int64 a2, __int64 *a3)
   {
     if ( v8 )
     {
-      NtfsFreeBitmapBuffer(a1, (__int64)&BitMapHeader);
+      NtfsFreeBitmapBuffer(a1, &BitMapHeader);
       v8 = 0;
     }
     if ( Bcb )
@@ -200,7 +200,7 @@ LABEL_30:
   *(_DWORD *)(a1 + 4) |= 0x80u;
   if ( v8 )
   {
-    NtfsFreeBitmapBuffer(a1, (__int64)&BitMapHeader);
+    NtfsFreeBitmapBuffer(a1, &BitMapHeader);
   }
   if ( Bcb )
   {

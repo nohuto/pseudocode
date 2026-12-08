@@ -169,7 +169,7 @@ LABEL_30:
                     a1,
                     v7,
                     0x80u,
-                    (__int64)&NtfsUpcaseInfoName,
+                    (const UNICODE_STRING *)&NtfsUpcaseInfoName,
                     0LL,
                     0,
                     0LL,

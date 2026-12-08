@@ -21,7 +21,7 @@ __int64 *__fastcall winrt::impl::make_factory<winrt::Windows::Internal::Shell::X
 {
   __int64 v2; // rbx
   _QWORD *v3; // rax
-  __int64 v4; // rsi
+  __int64 *v4; // rsi
   signed int v5; // eax
   __int64 v7; // [rsp+38h] [rbp-29h] BYREF
   __int64 *v8; // [rsp+40h] [rbp-21h] BYREF
@@ -55,8 +55,8 @@ __int64 *__fastcall winrt::impl::make_factory<winrt::Windows::Internal::Shell::X
   else
   {
     v3 = winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK,>();
-    v4 = (unsigned __int64)(v3 + 2) & -(__int64)(v3 != 0LL);
-    v8 = (__int64 *)v4;
+    v4 = (__int64 *)((unsigned __int64)(v3 + 2) & -(__int64)(v3 != 0LL));
+    v8 = v4;
     v10 = &`winrt::impl::make_factory<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK>'::`7'::lock;
     _Platform_AcquireSRWLockExclusive(&`winrt::impl::make_factory<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK>'::`7'::lock);
     (*(void (__fastcall **)(__int64, _DWORD *, __int64 *))(*(_QWORD *)v2 + 48LL))(v2, v15, &v13);
@@ -69,10 +69,10 @@ __int64 *__fastcall winrt::impl::make_factory<winrt::Windows::Internal::Shell::X
       v14[0] = 0;
       v11 = 0;
       v12 = 0LL;
-      v5 = (*(__int64 (__fastcall **)(__int64, _DWORD *, __int64, char *))(*(_QWORD *)v2 + 80LL))(v2, v15, v4, v14);
+      v5 = (*(__int64 (__fastcall **)(__int64, _DWORD *, __int64 *, char *))(*(_QWORD *)v2 + 80LL))(v2, v15, v4, v14);
       winrt::check_hresult(&v9, v5, &v11);
       v8 = 0LL;
-      *a1 = v4;
+      *a1 = (__int64)v4;
     }
     ReleaseSRWLockExclusive_0(&`winrt::impl::make_factory<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK>'::`7'::lock);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);

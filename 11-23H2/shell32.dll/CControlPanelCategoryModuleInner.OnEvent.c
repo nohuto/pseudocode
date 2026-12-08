@@ -203,7 +203,7 @@ LABEL_49:
           CControlPanelLink::AdjustAppletPidlForCategoryView((CControlPanelLink *)v13);
           *(_QWORD *)&pv.Size = this;
           pv.Ptr = (ULONGLONG)&Points;
-          lambda_4715020ae342f29745aa8c0f78df6bab_::operator()((__int64 *)&pv);
+          lambda_4715020ae342f29745aa8c0f78df6bab_::operator()(&pv);
           if ( CControlPanelCategoryModuleInner::_ShouldAppletOpenInNewWindow(
                  v23,
                  *(const ITEMIDLIST **)(*(_QWORD *)&Points + 224LL)) )

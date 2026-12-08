@@ -24,7 +24,7 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateCopyProtection(DXGADAPTER **this, unsi
   struct _KTHREAD **Current; // r14
   NTSTATUS v11; // eax
   unsigned int Data1; // ebp
-  char *v13; // rdi
+  DXGADAPTER **v13; // rdi
   char v14; // r9
   DXGADAPTER *v15; // r8
   unsigned int v16; // r11d
@@ -33,10 +33,10 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateCopyProtection(DXGADAPTER **this, unsi
   char v19; // cl
   int v20; // edi
   char *v21; // rax
-  struct DXGCOPYPROTECTION *v22; // rbx
-  __int64 v23; // rax
-  struct DXGCOPYPROTECTION *v24; // rcx
-  struct DXGCOPYPROTECTION **v25; // rax
+  DXGADAPTER *v22; // rbx
+  DXGADAPTER *v23; // rax
+  DXGADAPTER *v24; // rcx
+  DXGADAPTER **v25; // rax
   LARGE_INTEGER Interval; // [rsp+50h] [rbp-68h] BYREF
   _BYTE v28[16]; // [rsp+58h] [rbp-60h] BYREF
   UUID Uuid; // [rsp+68h] [rbp-50h] BYREF
@@ -103,7 +103,7 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateCopyProtection(DXGADAPTER **this, unsi
     KeDelayExecutionThread(0, 0, &Interval);
   }
   Data1 = Uuid.Data1;
-  v13 = (char *)(this + 10);
+  v13 = this + 10;
   do
   {
     v14 = 1;
@@ -133,7 +133,7 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateCopyProtection(DXGADAPTER **this, unsi
   }
   while ( !v14 );
   v21 = (char *)operator new[](0x40uLL, 0x4B677844u, POOL_FLAG_PAGED);
-  v22 = (struct DXGCOPYPROTECTION *)v21;
+  v22 = (DXGADAPTER *)v21;
   if ( v21 )
   {
     *((_QWORD *)v21 + 2) = this;
@@ -143,15 +143,15 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateCopyProtection(DXGADAPTER **this, unsi
     *((_DWORD *)v21 + 12) = Data1;
     *((_DWORD *)v21 + 13) = a2;
     *((_DWORD *)v21 + 14) = a3;
-    v23 = *(_QWORD *)v13;
-    if ( *(char **)(*(_QWORD *)v13 + 8LL) != v13 )
+    v23 = *v13;
+    if ( *((DXGADAPTER ***)*v13 + 1) != v13 )
     {
       goto LABEL_31;
     }
     *(_QWORD *)v22 = v23;
     *((_QWORD *)v22 + 1) = v13;
-    *(_QWORD *)(v23 + 8) = v22;
-    *(_QWORD *)v13 = v22;
+    *((_QWORD *)v23 + 1) = v22;
+    *v13 = v22;
     v20 = ADAPTER_DISPLAY::SetCopyProtection(this, a2);
     if ( v20 >= 0 )
     {
@@ -159,9 +159,8 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateCopyProtection(DXGADAPTER **this, unsi
       *a4 = Data1;
       goto LABEL_34;
     }
-    v24 = *(struct DXGCOPYPROTECTION **)v22;
-    if ( *(struct DXGCOPYPROTECTION **)(*(_QWORD *)v22 + 8LL) != v22
-      || (v25 = (struct DXGCOPYPROTECTION **)*((_QWORD *)v22 + 1), *v25 != v22) )
+    v24 = *(DXGADAPTER **)v22;
+    if ( *(DXGADAPTER **)(*(_QWORD *)v22 + 8LL) != v22 || (v25 = (DXGADAPTER **)*((_QWORD *)v22 + 1), *v25 != v22) )
     {
 LABEL_31:
       __fastfail(3u);

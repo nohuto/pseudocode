@@ -15,7 +15,7 @@ char __fastcall IopFreeCopyObjectsFromIrp(_QWORD *a1)
   __int64 v3; // r8
   struct _MDL *v4; // rcx
 
-  LOBYTE(IsEnabledDeviceUsageNoInline) = IopIrpHasExtensionType((__int64)a1, 9u);
+  LOBYTE(IsEnabledDeviceUsageNoInline) = IopIrpHasExtensionType((PIRP)a1, 9u);
   if ( (_BYTE)IsEnabledDeviceUsageNoInline && a1[14] )
   {
     v4 = (struct _MDL *)a1[1];

@@ -106,7 +106,7 @@ LABEL_5:
   *(float *)v23.m128i_i32 = *(float *)v23.m128i_i32 / _mm_cvtepi32_ps(v22).m128_f32[0];
   v14 = v23;
 LABEL_6:
-  if ( !(unsigned int)bIFIMetricsToLogFontW2(a1, a2 + 12, (__int64)v11, _mm_cvtsi128_si32(v14)) )
+  if ( !(unsigned int)bIFIMetricsToLogFontW2(a1, a2 + 12, v11, _mm_cvtsi128_si32(v14)) )
   {
     return 0LL;
   }

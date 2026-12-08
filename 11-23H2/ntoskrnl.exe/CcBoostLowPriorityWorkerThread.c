@@ -17,14 +17,14 @@
 
 signed __int32 __fastcall CcBoostLowPriorityWorkerThread(__int64 a1, __int64 a2)
 {
-  volatile signed __int64 *v4; // rbx
+  _EX_RUNDOWN_REF *v4; // rbx
   __int64 v6; // rax
 
   if ( a2 && !*(_DWORD *)(a2 + 4) )
   {
     KeBugCheckEx(0x34u, 0x59EuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
-  v4 = (volatile signed __int64 *)(a1 + 1280);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 1280);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 1280), 0);
   if ( *(_QWORD *)(a1 + 1256)
     && (int)PsGetIoPriorityThread((__int64)KeGetCurrentThread()) > 0
@@ -39,11 +39,11 @@ signed __int32 __fastcall CcBoostLowPriorityWorkerThread(__int64 a1, __int64 a2)
     }
     if ( (*(_DWORD *)(v6 + 152) & 0x20000000) == 0 )
     {
-      PsBoostThreadIoEx(*(_QWORD *)(a1 + 1256), 0LL, 0LL, 0LL);
+      PsBoostThreadIoEx(*(_QWORD *)(a1 + 1256), 0, 0, 0LL);
       CcUpdateSharedCacheMapFlag(*(_QWORD *)(a1 + 1264), 0x20000000, 1);
     }
   }
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

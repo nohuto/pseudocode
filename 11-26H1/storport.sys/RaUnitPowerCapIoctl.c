@@ -14,7 +14,7 @@ NTSTATUS __fastcall RaUnitPowerCapIoctl(__int64 a1, __int64 a2)
 {
   int v3; // ebx
   _DWORD *v4; // rdx
-  int v5; // esi
+  NTSTATUS v5; // esi
   __int64 v6; // rcx
   bool v8; // zf
   unsigned __int64 v9; // rcx
@@ -47,7 +47,7 @@ NTSTATUS __fastcall RaUnitPowerCapIoctl(__int64 a1, __int64 a2)
 
   v3 = 0;
   v4 = *(_DWORD **)(a2 + 24);
-  v5 = -1073741808;
+  v5 = STATUS_INVALID_DEVICE_REQUEST;
   if ( *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL) >= 0x18u )
   {
     if ( v4 && *v4 == 1 && v4[1] >= 0x18u && v4[2] <= 1u )
@@ -62,12 +62,12 @@ NTSTATUS __fastcall RaUnitPowerCapIoctl(__int64 a1, __int64 a2)
     }
     else
     {
-      v5 = -1073741811;
+      v5 = STATUS_INVALID_PARAMETER;
     }
   }
   else
   {
-    v5 = -1073741820;
+    v5 = STATUS_INFO_LENGTH_MISMATCH;
   }
   v8 = StorEtwLoggingEnabled == 0;
   *(_QWORD *)(a2 + 56) = 0LL;

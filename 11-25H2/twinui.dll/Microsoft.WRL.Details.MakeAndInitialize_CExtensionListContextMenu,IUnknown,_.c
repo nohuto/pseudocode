@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CExtensionListCont
   void *v2; // rax
   volatile int *v3; // rbx
   unsigned int v4; // edi
-  _DWORD *v5; // rcx
+  struct _GUID *v5; // rcx
   BOOL IsEqualGUID; // eax
   volatile int *v7; // rdx
   __int64 v8; // rbx

@@ -34,7 +34,12 @@ __int64 __fastcall GenerateTitleFromHwnd(HWND a1, unsigned __int16 **a2, __int64
     v12 = 0LL;
     v8 = 0;
     v6 = -2147467259;
-    if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0xAC4u, a3, (const unsigned __int16 **)&v12, &v8) )
+    if ( !Windows::Internal::ResourceString::FindAndSize(
+            (HINSTANCE)&_ImageBase,
+            0xAC4u,
+            a3,
+            (const unsigned __int16 **)&v12,
+            &v8) )
     {
       goto LABEL_7;
     }

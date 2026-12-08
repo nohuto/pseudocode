@@ -22,7 +22,7 @@ void __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
   __int64 v6; // rax
   __int64 v7; // rdi
   signed int v8; // eax
-  char v9; // al
+  __int64 v9; // rax
   _BYTE v10[16]; // [rsp+20h] [rbp-28h] BYREF
   __int64 v11; // [rsp+30h] [rbp-18h]
   void (__fastcall **v12)(_QWORD); // [rsp+38h] [rbp-10h]
@@ -31,7 +31,7 @@ void __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
 
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v14,
-    *(_QWORD **)(a1 + 8));
+    *(RTL_SRWLOCK **)(a1 + 8));
   v4 = *(__int64 ***)(a1 + 8);
   winrt::impl::resume_apartment_context::resume_apartment_context((winrt::impl::resume_apartment_context *)v10);
   v11 = a1;
@@ -51,9 +51,9 @@ void __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v13);
   }
-  v9 = *(_BYTE *)(a1 + 24);
+  v9 = *(unsigned __int8 *)(a1 + 24);
   *(_BYTE *)(a1 + 24) = 0;
-  if ( !v9 )
+  if ( !(_BYTE)v9 )
   {
     (*a2)(a2);
   }

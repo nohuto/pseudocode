@@ -32,7 +32,7 @@ void __fastcall KeFlushTb(int a1, int a2)
   unsigned __int16 i; // cx
   unsigned __int64 v8; // r8
   unsigned __int64 v9; // rcx
-  _KPROCESS *v10; // rbx
+  _KPROCESS *Process; // rbx
   unsigned __int8 v11; // si
   unsigned __int8 v12; // bl
   struct _KTHREAD *CurrentThread; // rax
@@ -46,11 +46,9 @@ void __fastcall KeFlushTb(int a1, int a2)
   unsigned __int8 v21; // bl
   unsigned __int64 v22; // rax
   unsigned __int64 v23; // rax
-  _KPROCESS *Process; // rcx
-  _KPROCESS_SECURE_STATE v25; // rax
-  signed __int32 v26[8]; // [rsp+0h] [rbp-A8h] BYREF
-  _OWORD v27[6]; // [rsp+20h] [rbp-88h] BYREF
-  __int64 v28; // [rsp+80h] [rbp-28h]
+  signed __int32 v24[8]; // [rsp+0h] [rbp-A8h] BYREF
+  _OWORD v25[6]; // [rsp+20h] [rbp-88h] BYREF
+  __int64 v26; // [rsp+80h] [rbp-28h]
 
   if ( (HvlEnlightenments & 4) == 0 )
   {
@@ -74,19 +72,12 @@ LABEL_43:
 LABEL_25:
       if ( KeGetCurrentThread()->ApcState.Process->SecureState.EntireField )
       {
-        memset(v27, 0, sizeof(v27));
-        v28 = 0LL;
+        memset(v25, 0, sizeof(v25));
+        v26 = 0LL;
         if ( KeGetCurrentIrql() <= 2u )
         {
-          Process = KeGetCurrentThread()->ApcState.Process;
-          v25.EntireField = (unsigned __int64)Process->SecureState;
-          LOBYTE(Process) = 2;
-          *((_QWORD *)&v27[0] + 1) = v25.EntireField & 0xFFFFFFFFFFFFFFFCuLL;
-          ((void (__fastcall *)(_KPROCESS *, __int64, _QWORD, _OWORD *))VslpEnterIumSecureMode)(
-            Process,
-            256LL,
-            0LL,
-            v27);
+          *((_QWORD *)&v25[0] + 1) = KeGetCurrentThread()->ApcState.Process->SecureState.EntireField & 0xFFFFFFFFFFFFFFFCuLL;
+          VslpEnterIumSecureMode(2u, 256, 0, (__int64)v25);
         }
       }
       goto LABEL_28;
@@ -103,7 +94,7 @@ LABEL_25:
   }
   if ( !a2 )
   {
-    _InterlockedOr(v26, 0);
+    _InterlockedOr(v24, 0);
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 12 )
     {
@@ -204,7 +195,7 @@ LABEL_51:
   }
   else
   {
-    _InterlockedOr(v26, 0);
+    _InterlockedOr(v24, 0);
     v20 = KeGetCurrentThread()->ApcState.Process->ActiveProcessors;
   }
   if ( v19 )
@@ -246,7 +237,7 @@ LABEL_58:
     }
     else
     {
-      HvlpFastFlushAddressSpaceTb(v19, (__int64)v20, v18);
+      HvlpFastFlushAddressSpaceTb(v19, v20, v18);
     }
     goto LABEL_24;
   }
@@ -281,14 +272,14 @@ LABEL_28:
   {
     if ( VmTbFlushEnabled )
     {
-      v10 = KeGetCurrentThread()->ApcState.Process;
-      if ( v10[3].ProcessListEntry.Blink )
+      Process = KeGetCurrentThread()->ApcState.Process;
+      if ( Process[3].ProcessListEntry.Blink )
       {
         v11 = KeGetCurrentIrql();
         if ( v11 > 2u )
         {
           __int2c();
-          VmpFlushTb((LONG *)v10[3].ProcessListEntry.Blink, 0, 0LL);
+          VmpFlushTb((LONG *)Process[3].ProcessListEntry.Blink, 0, 0LL);
         }
         else
         {
@@ -305,7 +296,7 @@ LABEL_28:
               KiRaiseIrqlProcessIrqlFlags(v11, (int)ActiveProcessors);
             }
           }
-          VmpFlushTb((LONG *)v10[3].ProcessListEntry.Blink, 0, 0LL);
+          VmpFlushTb((LONG *)Process[3].ProcessListEntry.Blink, 0, 0LL);
           if ( v11 < 2u )
           {
             if ( KiIrqlFlags )

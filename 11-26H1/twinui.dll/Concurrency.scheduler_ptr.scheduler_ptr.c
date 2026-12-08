@@ -14,7 +14,7 @@ _QWORD *__fastcall Concurrency::scheduler_ptr::scheduler_ptr(_QWORD *a1, _QWORD 
   __int64 v3; // rcx
   __int64 v4; // rax
   __int64 v5; // rcx
-  __int64 v6; // rdx
+  HSTRING_HEADER *v6; // rdx
 
   std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
     a1,

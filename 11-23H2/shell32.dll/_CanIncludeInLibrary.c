@@ -53,9 +53,9 @@ __int64 __fastcall _CanIncludeInLibrary(struct IUnknown *a1, struct IShellItemAr
   {
     if ( !(unsigned int)IsValidLibraryLocation(v13)
       || (unsigned int)IsItemUnderLibrary(v13)
-      || ItemIsSystemDrive((__int64)v13)
+      || ItemIsSystemDrive(v13)
       || (!a3 ? (v10 = CanIndexLocation(v13, 0LL)) : (v10 = CanIndexLocationCheckPolicy(v13, 0LL)),
-          !v10 && !(unsigned int)IsFastLocation((__int64)v13, a3 == 0)) )
+          !v10 && !(unsigned int)IsFastLocation(v13, a3 == 0)) )
     {
       v4 = 2;
     }

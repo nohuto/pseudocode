@@ -27,7 +27,7 @@ __int64 __fastcall PopQueryLastStateTransitionInfo(_OWORD *a1)
       a1[1] = PopStateTransitonBlameStack[v3 + 1];
       a1[2] = PopStateTransitonBlameStack[v3 + 2];
     }
-    PopReleaseRwLock((signed __int64 *)&xmmword_140F0E1C8);
+    PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0E1C8);
   }
   else
   {

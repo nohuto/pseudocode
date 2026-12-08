@@ -23,16 +23,15 @@ char __fastcall KiResumeClockTimer(__int64 a1)
   __int64 v5; // rcx
   ULONGLONG InterruptTimePrecise; // r14
   unsigned __int8 CurrentIrql; // si
-  __int64 v8; // rdx
-  __int64 v9; // [rsp+70h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+78h] [rbp+10h] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+80h] [rbp+18h] BYREF
 
-  v10 = 0LL;
+  v9 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
   v2 = KiClockState;
   result = KiClockTimerOwner;
-  v9 = 0LL;
+  v8 = 0LL;
   if ( CurrentPrcb->Number == (_DWORD)KiClockTimerOwner )
   {
     v4 = 1;
@@ -77,7 +76,7 @@ LABEL_9:
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
     }
     KiSetClockTimer(
-      (__int64)CurrentPrcb,
+      CurrentPrcb,
       InterruptTimePrecise,
       -(__int64)(unsigned int)KeQuantumEndTimerIncrement,
       KeMinimumIncrement,
@@ -86,23 +85,22 @@ LABEL_9:
       0);
     if ( v4 || !KiSerializeTimerExpiration )
     {
-      KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, InterruptTimePrecise, v4);
+      KiSetClockTimerKTimerDeadlines(CurrentPrcb, InterruptTimePrecise, v4);
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v8) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }
-  result = KiRestoreClockTickRate(InterruptTimePrecise, &v9, (int *)&v10);
+  result = KiRestoreClockTickRate(InterruptTimePrecise, &v8, (int *)&v9);
   if ( v4 )
   {
     if ( v2 == 2 )
     {
       LOBYTE(v2) = _InterlockedExchange(&KiClockState, 0);
     }
-    KiEventClockStateChange(0, v2, &v10, &v9);
+    KiEventClockStateChange(0, v2, &v9, &v8);
     result = InterruptTimePrecise + KeTimeIncrement;
     KiClockTimerNextTickTime = InterruptTimePrecise + (unsigned int)KeTimeIncrement;
   }

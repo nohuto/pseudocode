@@ -30,11 +30,11 @@ __int64 __fastcall IommupMapDeviceInternal(KSPIN_LOCK *a1, __int64 a2, int *a3)
   __int64 v11; // rcx
   unsigned int DeviceSvmCapabilities; // edi
   __int64 v14; // rdx
-  __int64 v15; // r9
+  int *v15; // r9
   _QWORD *v16; // r14
   char v17; // bp
   int v18; // ecx
-  int v19; // eax
+  unsigned int v19; // eax
   __int64 v20; // rcx
   int v21; // eax
   __int64 v22; // rax
@@ -44,7 +44,7 @@ __int64 __fastcall IommupMapDeviceInternal(KSPIN_LOCK *a1, __int64 a2, int *a3)
   __int64 v26; // rcx
   _QWORD *v28; // rax
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v30; // rax
+  KSPIN_LOCK *v30; // rax
   KSPIN_LOCK v31; // rcx
   KSPIN_LOCK *v32; // rax
   KSPIN_LOCK *v33; // rcx
@@ -88,9 +88,9 @@ LABEL_4:
   {
     return DeviceSvmCapabilities;
   }
-  v15 = (__int64)a3;
+  v15 = a3;
   v7 = v39[0];
-  v10 = IommupHvMapDevice(*(_QWORD *)(a2 + 32), v14, v39[0], v15);
+  v10 = IommupHvMapDevice(*(_QWORD *)(a2 + 32), v14, v39[0], (__int64)v15);
   v9 = v42;
 LABEL_11:
   DeviceSvmCapabilities = v10;
@@ -158,7 +158,7 @@ LABEL_11:
           v16[1] = v30;
           *v16 = v31;
           *(_QWORD *)(v31 + 8) = v16;
-          *v30 = v16;
+          *v30 = (KSPIN_LOCK)v16;
           v32 = a1 + 4;
           v33 = (KSPIN_LOCK *)a1[4];
           if ( v33 == a1 + 4 )

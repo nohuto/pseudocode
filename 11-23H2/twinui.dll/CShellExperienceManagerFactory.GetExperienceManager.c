@@ -254,7 +254,7 @@ LABEL_32:
   {
     (*(void (__fastcall **)(PVOID))(*(_QWORD *)v27 + 16LL))(v27);
   }
-  v28 = Microsoft::WRL::AsWeak<IInspectable>(v35, (__int64 *)&v13[5]);
+  v28 = Microsoft::WRL::AsWeak<IInspectable>(v35, v13 + 5);
   v29 = v28;
   if ( v28 >= 0 )
   {

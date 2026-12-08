@@ -49,7 +49,7 @@ __int64 __fastcall MiSectionDelete(__int64 a1)
     RtlAvlRemoveNode((unsigned __int64 *)&qword_140C65608, (unsigned __int64 *)a1);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65610, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65610);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65610);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C65610);
     v12 = CurrentThread->SpecialApcDisable++ == -1;

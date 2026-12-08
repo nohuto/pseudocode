@@ -66,7 +66,7 @@ __int64 __fastcall NvmeControllerBuildIoPollingConfiguration(__int64 a1)
   v5 = (__int64 *)(a1 + 1736);
   **(_BYTE **)(a1 + 1736) = 0;
 LABEL_4:
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, ExtendedCommand);
   result = NvmeFreeDmaBuffer(a1, 0x1000u, v6, v17, *((__int64 *)&v17 + 1));
   if ( !*(_BYTE *)*v5 )
   {

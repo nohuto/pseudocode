@@ -290,7 +290,7 @@ LABEL_82:
           v80[5] &= v81;
           if ( v82 )
           {
-            KiRemoveSystemWorkPriorityKick(v79);
+            KiRemoveSystemWorkPriorityKick((__int64)v79);
             v65 = LargePage;
           }
         }
@@ -530,7 +530,7 @@ LABEL_117:
             v89[5] &= v90;
             if ( v82 )
             {
-              KiRemoveSystemWorkPriorityKick(v88);
+              KiRemoveSystemWorkPriorityKick((__int64)v88);
             }
           }
         }
@@ -716,13 +716,13 @@ LABEL_101:
         while ( v72 != v71 );
         if ( (v71 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v69);
+          KiRemoveSystemWorkPriorityKick((__int64)v69);
         }
       }
       _enable();
       v61 = 0;
 LABEL_66:
-      if ( (DWORD1(PerfGlobalGroupMask) & 0x4000000) != 0 )
+      if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x4000000) != 0 )
       {
         EtwTraceShouldYieldProcessor(v61, DpcWatchdogCount, DpcTimeCount);
       }

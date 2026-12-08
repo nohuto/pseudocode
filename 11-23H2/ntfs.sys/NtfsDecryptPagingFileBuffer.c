@@ -7,12 +7,12 @@
  *     _guard_dispatch_icall_nop
  */
 
-__int64 __fastcall NtfsDecryptPagingFileBuffer(__int64 a1, __int64 a2, __int64 a3, __int64 a4, ULONG Length)
+__int64 __fastcall NtfsDecryptPagingFileBuffer(__int64 a1, __int64 a2, PMDL a3, __int64 a4, ULONG Length)
 {
-  ULONG v5; // ebx
-  _FAST_MUTEX *v8; // r8
+  unsigned int v5; // ebx
+  __int64 v8; // r8
   bool v9; // zf
-  PVOID v10; // rcx
+  PVOID MappedSystemVa; // rcx
   PVOID v11; // rax
   __int64 result; // rax
   ULONG v13; // edi
@@ -26,24 +26,24 @@ __int64 __fastcall NtfsDecryptPagingFileBuffer(__int64 a1, __int64 a2, __int64 a
   v20 = a4;
   v5 = 0;
   v18 = 0LL;
-  v8 = (_FAST_MUTEX *)a1;
-  v9 = (*(_BYTE *)(a3 + 10) & 5) == 0;
+  v8 = a1;
+  v9 = (a3->MdlFlags & 5) == 0;
   memset(&TargetMdl.MdlFlags + 1, 0, 20);
   if ( v9 )
   {
-    v11 = MmMapLockedPagesSpecifyCache((PMDL)a3, 0, MmCached, 0LL, 0, 0x40000020u);
+    v11 = MmMapLockedPagesSpecifyCache(a3, 0, MmCached, 0LL, 0, 0x40000020u);
     a4 = v20;
-    v10 = v11;
-    v8 = (_FAST_MUTEX *)a1;
+    MappedSystemVa = v11;
+    v8 = a1;
   }
   else
   {
-    v10 = *(PVOID *)(a3 + 24);
+    MappedSystemVa = a3->MappedSystemVa;
   }
-  if ( v10 )
+  if ( MappedSystemVa )
   {
     return ((__int64 (__fastcall *)(PVOID, __int64 *, _QWORD, _QWORD))qword_1C00A8240)(
-             v10,
+             MappedSystemVa,
              &v20,
              Length,
              *(_QWORD *)(a2 + 488));
@@ -61,7 +61,7 @@ __int64 __fastcall NtfsDecryptPagingFileBuffer(__int64 a1, __int64 a2, __int64 a
   if ( Length )
   {
     v14 = Length;
-    v15 = v8 + 103;
+    v15 = (_FAST_MUTEX *)(v8 + 5768);
     if ( Length >= 0x1000 )
     {
       v14 = 4096;
@@ -69,7 +69,7 @@ __int64 __fastcall NtfsDecryptPagingFileBuffer(__int64 a1, __int64 a2, __int64 a
     do
     {
       KeAcquireGuardedMutex(v15);
-      IoBuildPartialMdl((PMDL)a3, &TargetMdl, (PVOID)(*(_QWORD *)(a3 + 32) + v5 + *(_DWORD *)(a3 + 44)), v13);
+      IoBuildPartialMdl(a3, &TargetMdl, (char *)a3->StartVa + v5 + a3->ByteOffset, v13);
       v16 = MmMapLockedPagesWithReservedMapping(*(PVOID *)(a1 + 5760), 'bftN', &TargetMdl, MmCached);
       ((void (__fastcall *)(PVOID, __int64 *, _QWORD, _QWORD))qword_1C00A8240)(v16, &v20, v13, *(_QWORD *)(a2 + 488));
       MmUnmapReservedMapping(*(PVOID *)(a1 + 5760), 'bftN', &TargetMdl);

@@ -46,7 +46,7 @@ __int64 __fastcall PciType1_GetRequirements(__int64 a1, __int64 a2)
   {
     v5 = v4 + 1;
     v6 = v4 ? 0 : v19[v5 + 4];
-    result = PciRequirementFromBar(v19[v4 + 4], v6, a2 + 32LL * v4, &v20);
+    result = PciRequirementFromBar(v19[v4 + 4], v6, (_IO_RESOURCE_DESCRIPTOR *)(a2 + 32LL * v4), &v20);
     if ( (int)result < 0 )
     {
       break;

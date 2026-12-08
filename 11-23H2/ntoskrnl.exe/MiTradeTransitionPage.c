@@ -80,7 +80,7 @@ __int64 __fastcall MiTradeTransitionPage(ULONG_PTR BugCheckParameter2, unsigned 
             SchedulerAssist[5] &= v30;
             if ( v26 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -118,7 +118,7 @@ __int64 __fastcall MiTradeTransitionPage(ULONG_PTR BugCheckParameter2, unsigned 
 LABEL_21:
           ++dword_140C13700;
           *(_QWORD *)(BugCheckParameter2 + 16) = ZeroPte;
-          MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(BugCheckParameter2 + 16));
+          MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(BugCheckParameter2 + 16));
           _InterlockedAnd64((volatile signed __int64 *)(BugCheckParameter2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -132,7 +132,7 @@ LABEL_21:
               v38[5] &= v37;
               if ( v26 )
               {
-                KiRemoveSystemWorkPriorityKick(v36);
+                KiRemoveSystemWorkPriorityKick((__int64)v36);
               }
             }
           }
@@ -188,7 +188,7 @@ LABEL_49:
             v34[5] &= v33;
             if ( v26 )
             {
-              KiRemoveSystemWorkPriorityKick(v32);
+              KiRemoveSystemWorkPriorityKick((__int64)v32);
             }
           }
         }
@@ -216,7 +216,7 @@ LABEL_49:
       v24[5] &= v25;
       if ( v26 )
       {
-        KiRemoveSystemWorkPriorityKick(v23);
+        KiRemoveSystemWorkPriorityKick((__int64)v23);
       }
     }
   }

@@ -36,7 +36,7 @@ void __fastcall winrt::impl::promise_base<std::experimental::coroutine_traits<wi
     v3 = std::make_exception_ptr<winrt::hresult_canceled>(v4, v7);
     __ExceptionPtrAssign(a1 + 56, (__int64)v3);
     __ExceptionPtrDestroy((__int64)v4);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v8, (__int64 *)(a1 + 88));
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v8, (struct IUnknown *)(a1 + 88));
     v2 = v8;
   }
   ReleaseSRWLockExclusive_0((PSRWLOCK)(a1 + 72));

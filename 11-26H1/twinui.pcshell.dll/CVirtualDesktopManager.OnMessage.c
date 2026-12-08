@@ -29,7 +29,10 @@ __int64 __fastcall CVirtualDesktopManager::OnMessage(CVirtualDesktopManager *thi
   *(_QWORD *)v8 = 0LL;
   v4 = (char *)this - 48;
   wil::details::GetWeakReference<CVirtualDesktopManager>((__int64)this - 48, v8);
-  lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(&v9, (__int64)v4, (__int64 *)v8);
+  lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(
+    (HSTRING_HEADER *)&v9,
+    (__int64)v4,
+    (__int64 *)v8);
   v6 = Windows::Internal::ComTaskPool::QueueTask__lambda_3fd5a9359bd88b84e59fbdca2ad299ce____(v5, &v9);
   v7 = v6;
   if ( v6 >= 0 )

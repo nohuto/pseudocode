@@ -46,7 +46,7 @@ void __stdcall CcMdlWriteAbort(PFILE_OBJECT FileObject, PMDL MdlChain)
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(SharedCacheMap[67] + 768LL), &LockHandle);
     CcDecrementOpenCount((__int64)SharedCacheMap);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

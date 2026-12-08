@@ -189,7 +189,7 @@ __int64 __fastcall CSpatialProperties::GetAudioFormatForSpatialFormat(
       v15 = 2734LL;
       goto LABEL_92;
     }
-    if ( (unsigned __int8)g_ListOfSpatialTech > 9u )
+    if ( g_ListOfSpatialTech[0] > 9u )
     {
       v15 = 2735LL;
 LABEL_92:

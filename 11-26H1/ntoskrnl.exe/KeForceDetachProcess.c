@@ -75,7 +75,7 @@ __int64 __fastcall KeForceDetachProcess(__int64 a1, char a2)
     v5 = 2 * v4;
     if ( v3 )
     {
-      return KiDetachProcess(result, v5 | 1u);
+      return KiDetachProcess((PRKAPC_STATE)result, v5 | 1u);
     }
     else
     {
@@ -129,7 +129,7 @@ __int64 __fastcall KeForceDetachProcess(__int64 a1, char a2)
         {
           break;
         }
-        KiReleaseThreadLockLowerIrql(CurrentThread, 0LL);
+        KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
         KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, v29);
       }
       if ( !CurrentThread->ApcStateIndex

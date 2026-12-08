@@ -63,7 +63,7 @@ GamingFallbackWindow *__fastcall GamingFallbackWindow::GamingFallbackWindow(
   memset_0(&v19.style, 0, 0x4CuLL);
   v19.style = 512;
   v19.lpfnWndProc = (WNDPROC)GamingFallbackWindow::FallbackWndProc;
-  v19.hInstance = &_ImageBase;
+  v19.hInstance = (HINSTANCE)&_ImageBase;
   v19.lpszClassName = L"GamingFallbackWindow";
   v19.cbWndExtra = 8;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )

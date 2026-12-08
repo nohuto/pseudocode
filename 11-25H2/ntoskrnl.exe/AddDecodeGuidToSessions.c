@@ -25,7 +25,7 @@ bool __fastcall AddDecodeGuidToSessions(__int64 a1)
     }
     v1 &= v1 - 1;
     v7 = EtwpAcquireLoggerContextByLoggerId(
-           *(_QWORD *)(*(_QWORD *)(a1 + 32) + 648LL),
+           *(struct _ETW_SILODRIVERSTATE **)(*(_QWORD *)(a1 + 32) + 648LL),
            *(unsigned __int16 *)(32LL * v5 + *(_QWORD *)(a1 + 32) + 134),
            0);
     v2 = EtwpTrackDecodeGuidForSession((__int64)v7, a1);

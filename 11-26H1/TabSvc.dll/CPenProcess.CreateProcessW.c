@@ -72,30 +72,24 @@ LABEL_3:
   StringCchCatW(v25, v5, (char *)this + 566);
   StartupInfo.lpDesktop = v25;
   memset(&ProcessInformation, 0, sizeof(ProcessInformation));
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v8 = L"<no command line>";
     if ( lpCommandLine )
     {
       v8 = lpCommandLine;
     }
-    WPP_SF_sSSS(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
-      (__int64)v8,
-      v6,
-      v7,
-      lpApplicationName,
-      (const wchar_t *)this + 283,
-      v8);
+    WPP_SF_sSSS(WPP_GLOBAL_Control->Logger, (__int64)v8, v6, v7, lpApplicationName, (const wchar_t *)this + 283, v8);
   }
   Environment = 0LL;
   if ( !CreateEnvironmentBlock(&Environment, a2, 0)
-    && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-    && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     LODWORD(lpThreadAttributes) = GetLastError();
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x11u,
       (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
       "PENSERVICE_CPenProcess::CreateProcessW",
@@ -121,11 +115,11 @@ LABEL_3:
   SH<void *,SH_HANDLE>::Reset(&ProcessInformation.hThread);
   if ( !v9 )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       LODWORD(lpThreadAttributesa) = GetLastError();
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x12u,
         (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
         "PENSERVICE_CPenProcess::CreateProcessW",

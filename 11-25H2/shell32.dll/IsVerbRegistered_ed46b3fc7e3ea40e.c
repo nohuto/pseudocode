@@ -37,7 +37,7 @@ bool __fastcall IsVerbRegistered(struct IShellItem *a1, const unsigned __int16 *
     {
       v12 = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
-      if ( (int)anonymous_namespace_::GetTargetItem((__int64)a1, v7, &v12) >= 0 )
+      if ( (int)anonymous_namespace_::GetTargetItem(a1, v7, &v12) >= 0 )
       {
         v8 = v12;
         v9 = *(int (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, struct IQueryAssociations **))(*(_QWORD *)v12 + 24LL);

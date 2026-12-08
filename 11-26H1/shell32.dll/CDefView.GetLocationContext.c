@@ -46,7 +46,7 @@ int __fastcall CDefView::GetLocationContext(__int64 a1, struct IShellItemArray *
   }
   if ( !IsFileSystemItem(v9) )
   {
-    GetCLSID((__int64)v7, (__int64 *)v9);
+    GetCLSID((__int64)v7, v9);
     if ( v8 )
     {
       if ( _(v7, &CLSID_RecycleBin) )

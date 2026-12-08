@@ -92,9 +92,9 @@ __int64 __fastcall CAudioSessionManager::Disconnect(_RTL_CRITICAL_SECTION *a1, u
   v4 = a2;
   v5 = a1;
   v42 = a1;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v6 = (const wchar_t *)std::wstring::c_str((__int64)&a1[6]);
     WPP_SF_S(*(_QWORD *)(v7 + 16), 0x22u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids, v6);

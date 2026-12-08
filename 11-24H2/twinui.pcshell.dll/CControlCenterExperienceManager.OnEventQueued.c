@@ -127,7 +127,7 @@ __int64 __fastcall CControlCenterExperienceManager::OnEventQueued(
   char v76; // [rsp+5Ah] [rbp-AEh] BYREF
   char v77; // [rsp+5Bh] [rbp-ADh] BYREF
   struct Windows::Foundation::IPropertyValue *v78; // [rsp+60h] [rbp-A8h] BYREF
-  __int64 (__fastcall ***v79)(_QWORD, GUID *, __int64 *); // [rsp+68h] [rbp-A0h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v79; // [rsp+68h] [rbp-A0h] BYREF
   UINT32 length[2]; // [rsp+70h] [rbp-98h] BYREF
   __int64 v81; // [rsp+78h] [rbp-90h] BYREF
   HSTRING v82; // [rsp+80h] [rbp-88h] BYREF
@@ -154,7 +154,7 @@ __int64 __fastcall CControlCenterExperienceManager::OnEventQueued(
   ControlCenterUITelemetry::ControlCenterTelemetry::EM_EventQueuedActivity::StartActivity(
     (ControlCenterUITelemetry::ControlCenterTelemetry::EM_EventQueuedActivity *)&v89,
     StringRawBuffer);
-  v79 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a4;
+  v79 = a4;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v79);
   v8 = 0;
   if ( v7 == 4 )
@@ -322,7 +322,7 @@ LABEL_121:
       __debugbreak();
     }
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v79,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v79,
                 (__int64)string,
                 v16,
                 &v76) >= 0
@@ -393,7 +393,7 @@ LABEL_121:
       __debugbreak();
     }
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v79,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v79,
                 (__int64)string,
                 v26,
                 &v77) >= 0 )
@@ -465,7 +465,7 @@ LABEL_121:
       __debugbreak();
     }
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v79,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v79,
                 (__int64)string,
                 v36,
                 &v74) >= 0 )
@@ -629,7 +629,7 @@ LABEL_66:
     {
       LODWORD(v78) = 2;
       if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                  &v79,
+                  (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v79,
                   (__int64)string,
                   v55,
                   &v75) >= 0 )
@@ -658,7 +658,7 @@ LABEL_66:
       {
         LODWORD(v78) = 6;
         if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                    &v79,
+                    (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v79,
                     (__int64)v88,
                     v59,
                     &v75) >= 0 )

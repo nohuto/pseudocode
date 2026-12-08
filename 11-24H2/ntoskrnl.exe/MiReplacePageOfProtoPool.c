@@ -95,7 +95,7 @@ __int64 __fastcall MiReplacePageOfProtoPool(unsigned __int64 a1, __int64 a2, __i
     v63 = 0;
     v8 = 48 * a2 - 0x220000000000LL;
     v68 = 48 * a3 - 0x220000000000LL;
-    UltraMapping = MiGetUltraMapping(a4 + 96, 3LL, 1LL, 4LL);
+    UltraMapping = MiGetUltraMapping(a4 + 96, 3, 1LL, 4);
     v9 = UltraMapping;
     v10 = (ULONG_PTR *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     v70 = v10;

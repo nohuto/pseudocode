@@ -21,7 +21,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         int *a4,
         LPARAM lParam)
 {
-  __int64 v8; // rdi
+  LRESULT v8; // rdi
   UINT v9; // edx
   UINT v10; // edx
   __int64 v12; // r8
@@ -29,7 +29,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
   __int64 v14; // r8
   int *v15; // r9
   LPARAM v16; // r9
-  WPARAM v17; // r8
+  int *v17; // r8
   HWND v18; // rcx
   signed int v19; // eax
   char v20; // [rsp+50h] [rbp+18h] BYREF
@@ -79,12 +79,12 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
       v17 = 0LL;
       v18 = this[1];
 LABEL_19:
-      PostMessageW(v18, v9, v17, v16);
+      PostMessageW(v18, v9, (WPARAM)v17, v16);
       return v8;
     case 0x313:
       winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SwitchToTab((__int64)(this - 3), 0, a3, a4);
       v16 = lParam;
-      v17 = (WPARAM)a4;
+      v17 = a4;
       v9 = 787;
       v18 = this[4];
       goto LABEL_19;

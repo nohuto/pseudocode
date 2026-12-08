@@ -8,7 +8,7 @@
  *     <none>
  */
 
-__int64 __fastcall KiAffinityContainsProcessorsOtherThanSelf(__int64 a1, unsigned __int16 *a2)
+__int64 __fastcall KiAffinityContainsProcessorsOtherThanSelf(struct _KPRCB *a1, unsigned __int16 *a2)
 {
   unsigned __int16 i; // ax
   __int64 v3; // r9
@@ -22,7 +22,7 @@ __int64 __fastcall KiAffinityContainsProcessorsOtherThanSelf(__int64 a1, unsigne
     v3 = *(_QWORD *)&a2[4 * i + 4];
     if ( v3 )
     {
-      if ( i != *(unsigned __int8 *)(a1 + 208) || v3 != *(_QWORD *)(a1 + 200) )
+      if ( i != a1->Group || v3 != a1->GroupSetMember )
       {
         break;
       }

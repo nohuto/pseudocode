@@ -32,7 +32,7 @@ __int64 __fastcall MiCompleteRestrictedImageFault(__int64 a1, unsigned __int64 a
   __int64 v12; // r12
   __int64 v13; // rcx
   __int64 v14; // r12
-  __int64 v15; // rsi
+  _QWORD *v15; // rsi
   unsigned __int64 v16; // rbx
   __int64 v17; // rdi
   unsigned __int64 v18; // r14
@@ -84,14 +84,14 @@ __int64 __fastcall MiCompleteRestrictedImageFault(__int64 a1, unsigned __int64 a
     while ( 1 )
     {
       v14 = *v4;
-      v15 = 48 * *v4 - 0x220000000000LL;
-      v16 = *(_QWORD *)(v15 + 16);
+      v15 = (_QWORD *)(48 * *v4 - 0x220000000000LL);
+      v16 = v15[2];
       v17 = v16;
       if ( qword_140C65C00 && (v16 & 0x10) == 0 )
       {
         v17 = v16 & ~qword_140C65C00;
       }
-      v18 = *(_QWORD *)(v15 + 8) | 0x8000000000000000uLL;
+      v18 = v15[1] | 0x8000000000000000uLL;
       v19 = v6 + 8 * ((__int64)(v18 - v9) >> 3);
       if ( v13 )
       {
@@ -106,7 +106,7 @@ __int64 __fastcall MiCompleteRestrictedImageFault(__int64 a1, unsigned __int64 a
       }
       v7 = a1;
       v21 = MiMakeValidPte(v19, v14, (v16 >> 5) & 0x1F) & 0xFFFFFFFFFFFFFFDFuLL;
-      MiQueueCoreWorkingSetEntries(a1, v19, v15);
+      MiQueueCoreWorkingSetEntries(a1, v19, (__int64)v15);
       Wsle = MiAllocateWsle(v32, v19, v15, 0, v21, 12, 0LL);
       v5 = v36;
       v6 = a2;
@@ -165,7 +165,7 @@ LABEL_17:
   {
     do
     {
-      MiLockAndDecrementShareCount(48 * v4[v11++] - 0x220000000000LL, 0);
+      MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * v4[v11++] - 0x220000000000LL), 0);
     }
     while ( v11 != v5 );
     v20 = (unsigned __int64)v29;

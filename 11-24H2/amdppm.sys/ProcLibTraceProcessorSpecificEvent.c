@@ -30,7 +30,7 @@ char __fastcall ProcLibTraceProcessorSpecificEvent(__int64 a1, __int64 a2, __int
                                                               a2,
                                                               a3,
                                                               (__int64)&v10,
-                                                              (__int64)&UserData);
+                                                              &UserData);
   v7 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

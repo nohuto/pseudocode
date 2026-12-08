@@ -23,7 +23,7 @@ __int64 __fastcall lambda_2523032462d1e91cfaeb4f9eaa5116b4_::_lambda_2523032462d
   __int64 v12; // rcx
 
   *(_QWORD *)a1 = *a2;
-  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef((__int64 *)a1);
+  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)a1);
   *(_QWORD *)(a1 + 16) = *(_QWORD *)(v8 + 8);
   *(_QWORD *)(a1 + 24) = *(_QWORD *)(v8 + 16);
   *(_QWORD *)(a1 + 8) = *(_QWORD *)v8;

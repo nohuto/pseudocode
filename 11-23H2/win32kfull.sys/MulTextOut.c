@@ -51,7 +51,7 @@ __int64 __fastcall MulTextOut(
   struct _DISPSURF *v33; // [rsp+150h] [rbp+48h]
   __int64 v34; // [rsp+158h] [rbp+50h]
   struct _CLIPOBJ *v35; // [rsp+160h] [rbp+58h]
-  int *v36; // [rsp+168h] [rbp+60h]
+  struct _POINTL *v36; // [rsp+168h] [rbp+60h]
   _BYTE v37[88]; // [rsp+178h] [rbp+70h] BYREF
   SURFOBJ *pso; // [rsp+1D0h] [rbp+C8h]
 

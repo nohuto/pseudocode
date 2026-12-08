@@ -6,7 +6,7 @@
  *     HviIsAnyHypervisorPresent
  */
 
-void __fastcall KiDetectAmdNonArchSsbdSupport(__int64 a1)
+void __fastcall KiDetectAmdNonArchSsbdSupport(struct _KPRCB *a1)
 {
   __int64 v12; // rax
 
@@ -32,7 +32,7 @@ void __fastcall KiDetectAmdNonArchSsbdSupport(__int64 a1)
     }
     if ( !HviIsAnyHypervisorPresent() )
     {
-      switch ( *(_BYTE *)(a1 + 64) )
+      switch ( a1->CpuType )
       {
         case 0x15:
           v12 = 0x40000000000000LL;

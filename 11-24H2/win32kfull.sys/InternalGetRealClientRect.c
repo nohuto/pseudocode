@@ -13,20 +13,20 @@
  *     GetRect
  */
 
-__int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2, char a3, __int64 a4, int a5)
+__int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, tagRECT *a2, char a3, __int64 a4, int a5)
 {
   __int64 v6; // rdi
   __int64 v9; // rcx
   unsigned __int16 v10; // ax
   __m128i *MonitorRectForDpi; // rax
   __int64 v12; // rcx
-  __m128i v13; // xmm0
+  tagRECT v13; // xmm0
   __int64 result; // rax
   __int64 v15; // rcx
   UINT DpiForSystem; // eax
   UINT v17; // eax
   __m128i v18; // [rsp+20h] [rbp-58h] BYREF
-  __m128i v19; // [rsp+30h] [rbp-48h] BYREF
+  tagRECT v19; // [rsp+30h] [rbp-48h] BYREF
 
   v6 = a4;
   v9 = *(_WORD *)(*((_QWORD *)a1 + 5) + 42LL) & 0x2FFF;
@@ -46,16 +46,16 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
     }
     if ( (a3 & 4) != 0 )
     {
-      MonitorRectForDpi = GetMonitorRectForDpi(&v19, v6, v10);
+      MonitorRectForDpi = GetMonitorRectForDpi((__m128i *)&v19, v6, v10);
     }
     else
     {
       MonitorRectForDpi = GetMonitorWorkRectForDpi(&v18, v6, v10);
     }
-    v13 = *MonitorRectForDpi;
+    v13 = (tagRECT)*MonitorRectForDpi;
     result = (__int64)&v19;
     v19 = v13;
-    *(__m128i *)a2 = v13;
+    *a2 = v13;
   }
   else
   {
@@ -65,14 +65,14 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
       if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL) & 4) != 0 )
       {
         DpiForSystem = GetDpiForSystem();
-        *(_DWORD *)(a2 + 12) += GetDpiDependentMetric(1, DpiForSystem);
+        a2->bottom += GetDpiDependentMetric(1, DpiForSystem);
       }
       result = *((_QWORD *)a1 + 5);
       if ( (*(_BYTE *)(result + 16) & 2) != 0 )
       {
         v17 = GetDpiForSystem();
         result = GetDpiDependentMetric(0, v17);
-        *(_DWORD *)(a2 + 8) += result;
+        a2->right += result;
       }
     }
   }
@@ -83,7 +83,7 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
     if ( (*(_DWORD *)(v15 + 2120) & 0xFFFFFFF7) <= 1 )
     {
       result = *(unsigned int *)(*(_QWORD *)(W32GetUserSessionState(v15) + 21056) + 2088LL);
-      *(_DWORD *)(a2 + 12) -= result;
+      a2->bottom -= result;
       return result;
     }
     switch ( *(_DWORD *)(v15 + 2120) & 0xFFFFFFF7 )
@@ -91,19 +91,19 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
       case 2u:
       case 3u:
         result = *(unsigned int *)(*(_QWORD *)(W32GetUserSessionState(v15) + 21056) + 2088LL);
-        *(_DWORD *)(a2 + 4) += result;
+        a2->top += result;
         return result;
       case 4u:
         goto LABEL_27;
       case 5u:
 LABEL_26:
         result = *(unsigned int *)(*(_QWORD *)(W32GetUserSessionState(v15) + 21056) + 2084LL);
-        *(_DWORD *)(a2 + 8) -= result;
+        a2->right -= result;
         return result;
       case 6u:
 LABEL_27:
         result = *(unsigned int *)(*(_QWORD *)(W32GetUserSessionState(v15) + 21056) + 2084LL);
-        *(_DWORD *)a2 += result;
+        a2->left += result;
         return result;
       case 7u:
         goto LABEL_26;

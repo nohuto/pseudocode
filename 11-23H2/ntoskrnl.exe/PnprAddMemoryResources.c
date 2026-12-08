@@ -9,11 +9,11 @@
  *     RtlCmDecodeMemIoResource
  */
 
-__int64 __fastcall PnprAddMemoryResources(__int64 a1, _DWORD **a2)
+__int64 __fastcall PnprAddMemoryResources(struct _DEVICE_OBJECT *a1, _DWORD **a2)
 {
   _DWORD *v3; // rbx
   _DWORD *v4; // r14
-  __int64 v5; // rbp
+  _QWORD *DeviceNode; // rbp
   unsigned int *v6; // rbp
   __int64 v7; // rcx
   unsigned int v8; // edi
@@ -40,13 +40,13 @@ __int64 __fastcall PnprAddMemoryResources(__int64 a1, _DWORD **a2)
   v4 = *a2;
   if ( a1 )
   {
-    v5 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+    DeviceNode = a1->DeviceObjectExtension->DeviceNode;
   }
   else
   {
-    v5 = 0LL;
+    DeviceNode = 0LL;
   }
-  v6 = *(unsigned int **)(v5 + 416);
+  v6 = (unsigned int *)DeviceNode[52];
   if ( !v6 )
   {
     v7 = PnprContext;

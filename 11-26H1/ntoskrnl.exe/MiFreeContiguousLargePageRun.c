@@ -26,9 +26,9 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
   unsigned __int64 v6; // rbx
   __int64 v7; // rdi
   unsigned __int64 *v8; // r14
-  unsigned int i; // edi
+  __int64 i; // rdi
   unsigned __int64 v10; // r13
-  __int64 v11; // rdx
+  int v11; // edx
   int PfnPageSizeIndex; // ebp
   __int64 v13; // r12
   unsigned __int64 v14; // rbp
@@ -49,7 +49,7 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
   __int64 v30; // [rsp+58h] [rbp-50h] BYREF
   __int64 v31[9]; // [rsp+60h] [rbp-48h] BYREF
   int v32; // [rsp+B0h] [rbp+8h]
-  unsigned int v33; // [rsp+C8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v33; // [rsp+C8h] [rbp+20h] BYREF
 
   v3 = *(_DWORD *)(a1 + 8);
   v4 = 0LL;
@@ -80,9 +80,9 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
       do
       {
         v8 = (unsigned __int64 *)(48 * v6 - 0x220000000000LL);
-        for ( i = !_bittest64(&KeFeatureBits, 0x25u); ; ++i )
+        for ( i = !_bittest64(&KeFeatureBits, 0x25u); ; LODWORD(i) = i + 1 )
         {
-          v10 = MiPageSizes[i];
+          v10 = MiPageSizes[(unsigned int)i];
           if ( ((v10 - 1) & v6) == 0 && v5 >= v10 )
           {
             break;
@@ -111,7 +111,7 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
                 LOBYTE(v11) = 2;
                 KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v11);
               }
-              v33 = 0;
+              v33.Value = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
               {
                 do
@@ -126,8 +126,7 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
               {
                 if ( KiIrqlFlags )
                 {
-                  LOBYTE(v11) = CurrentIrql;
-                  KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+                  KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
                 }
                 __writecr8(CurrentIrql);
               }
@@ -139,7 +138,7 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
           }
           PfnPageSizeIndex = v32;
         }
-        if ( i > 1 )
+        if ( (unsigned int)i > 1 )
         {
           v17 = v25;
         }
@@ -150,20 +149,20 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
           MiUpdateLargePageBitMap(v25, v6, v16, 0);
         }
         v18 = 0LL;
-        if ( PfnPageSizeIndex != i )
+        if ( PfnPageSizeIndex != (_DWORD)i )
         {
           while ( 1 )
           {
             active = MiCoalesceActivePagesIntoFree(v18, v6, i);
             v18 = active;
-            if ( active || i + 1 == PfnPageSizeIndex )
+            if ( active || (_DWORD)i + 1 == PfnPageSizeIndex )
             {
               break;
             }
-            ++i;
+            LODWORD(i) = i + 1;
           }
         }
-        v20 = MiPageSizes[i];
+        v20 = MiPageSizes[(unsigned int)i];
         if ( (_DWORD)v18 )
         {
           MiFreeLargePageCharges(v17, v20, 0);

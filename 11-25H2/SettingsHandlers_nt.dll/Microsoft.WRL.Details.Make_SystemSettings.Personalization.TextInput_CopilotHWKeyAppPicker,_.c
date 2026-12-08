@@ -10,13 +10,13 @@
  */
 
 _QWORD *__fastcall Microsoft::WRL::Details::Make<SystemSettings::Personalization::TextInput_CopilotHWKeyAppPicker,>(
-        _QWORD *a1)
+        HSTRING_HEADER *a1)
 {
   _QWORD *v2; // rax
   _QWORD *v3; // rbx
   void *v5; // [rsp+30h] [rbp+8h] BYREF
 
-  *a1 = 0LL;
+  a1->Reserved.Reserved1 = 0LL;
   v2 = operator new(240LL, (const struct std::nothrow_t *)&std::nothrow);
   v3 = v2;
   v5 = v2;
@@ -32,13 +32,13 @@ _QWORD *__fastcall Microsoft::WRL::Details::Make<SystemSettings::Personalization
     v3[27] = 0LL;
     v3[28] = 0LL;
     v3[29] = 0LL;
-    if ( *a1 )
+    if ( a1->Reserved.Reserved1 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 16LL))(*a1);
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)a1->Reserved.Reserved1 + 16LL))(a1->Reserved.Reserved1);
     }
-    *a1 = v3;
+    a1->Reserved.Reserved1 = v3;
     v5 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v5);
-  return a1;
+  return &a1->Reserved.Reserved1;
 }

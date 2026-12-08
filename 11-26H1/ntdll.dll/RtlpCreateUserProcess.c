@@ -14,21 +14,21 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
         _RTL_USER_PROCESS_PARAMETERS *a2,
         ULONG a3,
         ULONG a4,
-        __int64 a5,
-        __int64 a6)
+        PRTL_USER_PROCESS_EXTENDED_PARAMETERS a5,
+        PRTL_USER_PROCESS_INFORMATION a6)
 {
   unsigned int v11; // ecx
-  ULONG_PTR v12; // rdx
+  HANDLE ParentProcess; // rdx
   __int64 v13; // rax
-  ULONG_PTR v14; // rdx
+  HANDLE DebugPort; // rdx
   __int64 v15; // rax
-  ULONG_PTR v16; // rdx
+  HANDLE TokenHandle; // rdx
   __int64 v17; // rax
   __int64 v18; // rax
-  __int16 v19; // ax
+  USHORT NodeNumber; // ax
   __int64 v20; // rax
   __int64 v21; // rax
-  int Flags; // eax
+  signed int Flags; // eax
   __int64 v23; // rax
   __int16 v24; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v25; // [rsp+68h] [rbp-98h] BYREF
@@ -39,7 +39,7 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   _PS_ATTRIBUTE_LIST AttributeList; // [rsp+140h] [rbp+40h] BYREF
   __int64 v31; // [rsp+168h] [rbp+68h]
   __int64 v32; // [rsp+170h] [rbp+70h]
-  __int64 v33; // [rsp+178h] [rbp+78h]
+  SECTION_IMAGE_INFORMATION *p_ImageInformation; // [rsp+178h] [rbp+78h]
   __int64 v34; // [rsp+180h] [rbp+80h]
   _QWORD v35[37]; // [rsp+188h] [rbp+88h] BYREF
 
@@ -50,9 +50,9 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   v25 = 0LL;
   *(&ThreadObjectAttributes.Length + 1) = 0;
   *(&ThreadObjectAttributes.Attributes + 1) = 0;
-  memset_thunk_772440563353939046((void *)(a6 + 4), 0, 0x64uLL);
-  *(_DWORD *)a6 = 104;
-  if ( a5 && *(_WORD *)a5 != 1 )
+  memset_thunk_772440563353939046(&a6->Length + 1, 0, 0x64uLL);
+  a6->Length = 104;
+  if ( a5 && a5->Version != 1 )
   {
     return STATUS_INVALID_PARAMETER;
   }
@@ -62,7 +62,7 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   ProcessObjectAttributes.ObjectName = 0LL;
   if ( a5 )
   {
-    ProcessObjectAttributes.SecurityDescriptor = *(PSECURITY_DESCRIPTOR *)(a5 + 8);
+    ProcessObjectAttributes.SecurityDescriptor = a5->ProcessSecurityDescriptor;
   }
   else
   {
@@ -75,7 +75,7 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   ThreadObjectAttributes.ObjectName = 0LL;
   if ( a5 )
   {
-    ThreadObjectAttributes.SecurityDescriptor = *(PSECURITY_DESCRIPTOR *)(a5 + 16);
+    ThreadObjectAttributes.SecurityDescriptor = a5->ThreadSecurityDescriptor;
   }
   else
   {
@@ -86,8 +86,8 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   memset_thunk_772440563353939046(&CreateInfo, 0, 0x58uLL);
   CreateInfo.Size = 88LL;
   *(_BYTE *)&CreateInfo.InitState.1 = 4;
-  AttributeList.Attributes[0].Value = a6 + 24;
-  v33 = a6 + 40;
+  AttributeList.Attributes[0].Value = (ULONG_PTR)&a6->ClientId;
+  p_ImageInformation = &a6->ImageInformation;
   AttributeList.Attributes[0].Attribute = 65539LL;
   v11 = 2;
   AttributeList.Attributes[0].Size = 16LL;
@@ -110,46 +110,46 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   }
   if ( a5 )
   {
-    v12 = *(_QWORD *)(a5 + 24);
-    if ( v12 )
+    ParentProcess = a5->ParentProcess;
+    if ( ParentProcess )
     {
       v13 = v11;
       v11 |= 1u;
       AttributeList.Attributes[v13].Attribute = 393216LL;
       AttributeList.Attributes[v13].Size = 8LL;
       AttributeList.Attributes[v13].ReturnLength = 0LL;
-      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v13 * 32) = v12;
+      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v13 * 32) = (ULONG_PTR)ParentProcess;
     }
-    v14 = *(_QWORD *)(a5 + 32);
-    if ( v14 )
+    DebugPort = a5->DebugPort;
+    if ( DebugPort )
     {
       v15 = v11++;
       AttributeList.Attributes[v15].Attribute = 393217LL;
       AttributeList.Attributes[v15].Size = 8LL;
       AttributeList.Attributes[v15].ReturnLength = 0LL;
-      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v15 * 32) = v14;
+      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v15 * 32) = (ULONG_PTR)DebugPort;
     }
-    v16 = *(_QWORD *)(a5 + 40);
-    if ( v16 )
+    TokenHandle = a5->TokenHandle;
+    if ( TokenHandle )
     {
       v17 = v11++;
       AttributeList.Attributes[v17].Attribute = 393218LL;
       AttributeList.Attributes[v17].Size = 8LL;
       AttributeList.Attributes[v17].ReturnLength = 0LL;
-      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v17 * 32) = v16;
+      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v17 * 32) = (ULONG_PTR)TokenHandle;
     }
-    if ( *(_QWORD *)(a5 + 48) )
+    if ( a5->JobHandle )
     {
       v18 = v11++;
       AttributeList.Attributes[v18].Attribute = 131091LL;
       AttributeList.Attributes[v18].Size = 8LL;
       AttributeList.Attributes[v18].ReturnLength = 0LL;
-      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v18 * 32) = a5 + 48;
+      *(ULONG_PTR *)((char *)&AttributeList.Attributes[0].Value + v18 * 32) = (ULONG_PTR)&a5->JobHandle;
     }
-    v19 = *(_WORD *)(a5 + 2);
-    if ( v19 )
+    NodeNumber = a5->NodeNumber;
+    if ( NodeNumber )
     {
-      v24 = v19 - 1;
+      v24 = NodeNumber - 1;
       v20 = v11++;
       AttributeList.Attributes[v20].Attribute = 131085LL;
       AttributeList.Attributes[v20].Size = 2LL;
@@ -184,8 +184,8 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   }
   AttributeList.TotalLength = (32LL * v11) | 8;
   return NtCreateUserProcess(
-           (PHANDLE)(a6 + 8),
-           (PHANDLE)(a6 + 16),
+           &a6->ProcessHandle,
+           &a6->ThreadHandle,
            0x2000000u,
            0x2000000u,
            &ProcessObjectAttributes,

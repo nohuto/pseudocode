@@ -336,7 +336,7 @@ LABEL_34:
         LODWORD(v91) = wil::details::in1diag3::Return_CaughtException(
                          retaddr,
                          (void *)0x10EA,
-                         (unsigned int)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
+                         (__int64)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
                          v30);
         CGuard<CDwmCS>::~CGuard<CDwmCS>(&v77);
         return (unsigned int)v91;

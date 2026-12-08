@@ -35,7 +35,7 @@ HRESULT __stdcall DllGetClassObject(const IID *const rclsid, const IID *const ri
 
   InitOnceExecuteOnce(
     &Microsoft::WRL::Module<1,Microsoft::WRL::Details::DefaultModule<1>>::initOnceInProc_,
-    _lambda_5f1dd388c03885d19ee806198d2ac5ef_::_lambda_invoker_cdecl_,
+    (PINIT_ONCE_FN)_lambda_5f1dd388c03885d19ee806198d2ac5ef_::_lambda_invoker_cdecl_,
     0LL,
     0LL);
   byte_18094A068 = 1;

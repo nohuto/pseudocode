@@ -137,10 +137,10 @@
  *     ExpWaitForSpinLockSharedAndAcquire
  */
 
-__int64 __fastcall MiLockWorkingSetShared(__int64 a1)
+__int64 __fastcall MiLockWorkingSetShared(_KPROCESS *a1)
 {
   unsigned __int8 v1; // al
-  volatile __int32 *v2; // rbx
+  unsigned __int64 *v2; // rbx
   unsigned __int8 v3; // di
   unsigned __int8 CurrentIrql; // dl
   _DWORD *SchedulerAssist; // r9
@@ -151,7 +151,7 @@ __int64 __fastcall MiLockWorkingSetShared(__int64 a1)
   signed __int32 v11; // [rsp+30h] [rbp+8h]
   signed __int32 v12; // [rsp+38h] [rbp+10h]
 
-  v1 = *(_BYTE *)(a1 + 184) & 7;
+  v1 = a1->Affinity.StaticBitmap[12] & 7;
   if ( v1 > 4u )
   {
     if ( v1 != 5 )
@@ -178,10 +178,10 @@ __int64 __fastcall MiLockWorkingSetShared(__int64 a1)
   if ( v1 != 2 )
   {
 LABEL_3:
-    v2 = (volatile __int32 *)(a1 + 192);
+    v2 = &a1->Affinity.StaticBitmap[13];
     goto LABEL_4;
   }
-  v2 = (volatile __int32 *)&unk_140C6A240;
+  v2 = (unsigned __int64 *)&unk_140C6A240;
 LABEL_4:
   v3 = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -198,21 +198,21 @@ LABEL_4:
     }
     v8[5] |= v9;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v2, v3);
   }
   else
   {
-    _m_prefetchw((const void *)v2);
-    v10 = *v2 & 0x7FFFFFFF;
-    v12 = _InterlockedCompareExchange(v2, v10 + 1, v10);
+    _m_prefetchw(v2);
+    v10 = *(_DWORD *)v2 & 0x7FFFFFFF;
+    v12 = _InterlockedCompareExchange((volatile signed __int32 *)v2, v10 + 1, v10);
     if ( v12 != v10 )
     {
       while ( v12 >= 0 )
       {
         v11 = v12;
-        v12 = _InterlockedCompareExchange(v2, v12 + 1, v12);
+        v12 = _InterlockedCompareExchange((volatile signed __int32 *)v2, v12 + 1, v12);
         if ( v12 == v11 )
         {
           goto LABEL_7;
@@ -224,7 +224,7 @@ LABEL_4:
 LABEL_7:
   if ( *((_DWORD *)v2 + 1) )
   {
-    _InterlockedExchange(v2 + 1, 0);
+    _InterlockedExchange((volatile __int32 *)v2 + 1, 0);
   }
   return v3;
 }

@@ -89,7 +89,7 @@ LABEL_7:
             v14 = 0;
           }
           CItemTile::_InitDate((struct tagPROPVARIANT *)a1, &v22, v14);
-          FreeConfirmConflictItem((__int64 *)&v22);
+          FreeConfirmConflictItem(&v22);
         }
         goto LABEL_23;
       }

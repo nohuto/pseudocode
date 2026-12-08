@@ -20,7 +20,7 @@ void __fastcall AddToTightDirtyRegion(struct MilRectF *a1, char a2, CMILMatrix *
   int v8; // r10d
   int v9; // edx
   signed __int32 v10; // eax
-  __int128 v11; // [rsp+20h] [rbp-39h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+20h] [rbp-39h] BYREF
   _DWORD *v12; // [rsp+30h] [rbp-29h] BYREF
   _DWORD v13[3]; // [rsp+38h] [rbp-21h] BYREF
   _DWORD v14[2]; // [rsp+44h] [rbp-15h] BYREF
@@ -36,13 +36,13 @@ void __fastcall AddToTightDirtyRegion(struct MilRectF *a1, char a2, CMILMatrix *
   }
   else
   {
-    v11 = *(_OWORD *)a1;
+    v11 = *(_EVENT_DATA_DESCRIPTOR *)a1;
   }
   if ( a2 && !TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsEmpty((float *)&v11) )
   {
     TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::Inflate((float *)&v11, 1.0, 1.0);
   }
-  v6 = PixelAlign(v17, (float *)&v11);
+  v6 = PixelAlign(v17, &v11);
   v12 = v13;
   v7 = v6[2];
   v8 = *v6;

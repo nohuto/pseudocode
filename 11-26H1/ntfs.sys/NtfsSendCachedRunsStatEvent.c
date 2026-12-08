@@ -205,7 +205,7 @@ void __fastcall NtfsSendCachedRunsStatEvent(__int64 a1, unsigned __int16 *a2)
   v100 = 0;
   if ( (Microsoft_Windows_NtfsEnableBits & 0x800) != 0 )
   {
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v4 + 72) + 184LL), *(_QWORD *)(v4 + 72), 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v4 + 72) + 184LL), *(_QWORD *)(v4 + 72), 0);
     v99 = 1;
     UserData.Ptr = v4 + 7824;
     *(_QWORD *)&UserData.Size = 16LL;

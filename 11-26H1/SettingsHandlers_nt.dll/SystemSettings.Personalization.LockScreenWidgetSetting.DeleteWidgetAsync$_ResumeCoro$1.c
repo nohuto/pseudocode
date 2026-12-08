@@ -71,7 +71,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete
         v3 = *((_QWORD *)Block + 57);
         *((_QWORD *)Block + 2) = v3;
         wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-          (_QWORD *)Block + 3,
+          (MenuItem *)Block + 3,
           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 2);
         *((_QWORD *)Block + 4) = *(_QWORD *)(v3 + 384);
         Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef((__int64 *)Block + 4);
@@ -156,10 +156,10 @@ LABEL_14:
         {
           winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
             (__int64 **)Block + 4,
-            (_QWORD *)Block + 27);
+            (struct IUnknown *)Block + 27);
           v9 = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::DeleteAsync(
                  (__int64 **)Block + 4,
-                 (_QWORD *)Block + 28);
+                 (RTL_SRWLOCK *)Block + 28);
           *((_QWORD *)Block + 29) = 0LL;
           *((_QWORD *)Block + 30) = v9;
           *((_QWORD *)Block + 31) = 0LL;
@@ -265,6 +265,6 @@ LABEL_20:
   catch ( ... )
   {
     *((_WORD *)Block + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

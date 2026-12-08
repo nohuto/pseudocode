@@ -348,7 +348,7 @@ __int64 __fastcall SystemSettings::Personalization::CBackgroundSingleton::OnSing
             &SubscriptionHandle,
             WNF_SHEL_DESKTOP_BACKGROUND_SET_TO_SLIDESHOW,
             ChangeStamp,
-            _lambda_d93655bd33d44513d4ad201382c30aa7_::_lambda_invoker_cdecl_,
+            (PWNF_USER_CALLBACK)_lambda_d93655bd33d44513d4ad201382c30aa7_::_lambda_invoker_cdecl_,
             v43,
             0LL,
             0,

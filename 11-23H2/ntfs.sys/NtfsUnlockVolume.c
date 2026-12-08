@@ -32,7 +32,7 @@ __int64 __fastcall NtfsUnlockVolume(__int64 a1, _IRP *a2)
   v16 = 0LL;
   v4 = 1;
   FileObject = CurrentStackLocation->FileObject;
-  NtfsDecodeFileObject(a1, (__int64)FileObject, (__int64)&v15, v14, (__int64)&v17, (__int64)&v16, 1);
+  NtfsDecodeFileObject(a1, FileObject, (__int64)&v15, v14, (__int64)&v17, (__int64)&v16, 1);
   if ( v16 && _bittest16((const signed __int16 *)(v16 + 104), 9u) )
   {
     v7 = NtfsUnlockVolumeInternal((char *)a1, v15);

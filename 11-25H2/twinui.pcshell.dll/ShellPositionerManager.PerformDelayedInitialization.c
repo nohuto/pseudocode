@@ -23,12 +23,12 @@ __int64 __fastcall ShellPositionerManager::PerformDelayedInitialization(ShellPos
   __int64 v9; // rbx
   int (__fastcall *v10)(__int64, _QWORD, GUID *, __int64 *); // rdi
   __int64 *v11; // rax
-  int (__fastcall *v12)(char *, __int64, GUID *, __int64 *); // rbx
+  int (__fastcall *v12)(char *, IUnknownVtbl *, GUID *, __int64 *); // rbx
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
   unsigned int v15; // [rsp+60h] [rbp+30h] BYREF
   __int64 v16; // [rsp+68h] [rbp+38h] BYREF
   __int64 v17; // [rsp+70h] [rbp+40h] BYREF
-  __int64 v18; // [rsp+78h] [rbp+48h] BYREF
+  struct IUnknown v18; // [rsp+78h] [rbp+48h] BYREF
 
   v16 = 0LL;
   v2 = *((_QWORD *)this + 17);
@@ -45,22 +45,22 @@ __int64 __fastcall ShellPositionerManager::PerformDelayedInitialization(ShellPos
     {
       for ( i = 0; i < v15; ++i )
       {
-        v18 = 0LL;
+        v18.lpVtbl = 0LL;
         v9 = v16;
         v10 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v16 + 32LL);
         v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v18);
         if ( v10(v9, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v11) >= 0 )
         {
           v17 = 0LL;
-          v12 = *(int (__fastcall **)(char *, __int64, GUID *, __int64 *))(*((_QWORD *)this + 8) + 56LL);
+          v12 = *(int (__fastcall **)(char *, IUnknownVtbl *, GUID *, __int64 *))(*((_QWORD *)this + 8) + 56LL);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
-          if ( v12((char *)this + 64, v18, &GUID_ee010e17_919a_4068_868b_675acf787303, &v17) >= 0 )
+          if ( v12((char *)this + 64, v18.lpVtbl, &GUID_ee010e17_919a_4068_868b_675acf787303, &v17) >= 0 )
           {
-            (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v17 + 104LL))(v17, v18);
+            (*(void (__fastcall **)(__int64, IUnknownVtbl *))(*(_QWORD *)v17 + 104LL))(v17, v18.lpVtbl);
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
         }
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v18);
       }
       v5 = 0;
     }

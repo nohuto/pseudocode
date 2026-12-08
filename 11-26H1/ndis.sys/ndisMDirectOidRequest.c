@@ -55,7 +55,7 @@ __int64 __fastcall ndisMDirectOidRequest(_QWORD *a1, struct _NDIS_OID_REQUEST *a
       if ( v4 != 259 )
       {
 LABEL_9:
-        ndisMDereferenceOpenUnlocked((__int64)a1, 6u);
+        ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)a1, 6u);
       }
     }
     else

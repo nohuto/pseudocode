@@ -11,7 +11,7 @@ __int64 __fastcall PropertyGetMicArrayGeometryBasicSupport(_IRP *a1, __int64 a2,
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int Options; // ebx
   unsigned int Length; // ebp
-  PKSFILTER FilterFromIrp; // rcx
+  struct _KSFILTER *FilterFromIrp; // rcx
   __int64 result; // rax
   __int64 v11; // [rsp+40h] [rbp+8h] BYREF
 

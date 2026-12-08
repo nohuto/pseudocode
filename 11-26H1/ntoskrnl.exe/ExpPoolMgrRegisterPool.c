@@ -25,7 +25,7 @@ __int64 __fastcall ExpPoolMgrRegisterPool(_DWORD *a1, __int64 a2, __int64 a3, st
   struct _KLOCK_ENTRIES *v12; // r9
   int v13; // esi
   __int64 v14; // rsi
-  __int64 v15; // r14
+  _DWORD *v15; // r14
   _QWORD *v16; // rax
 
   CurrentThread = KeGetCurrentThread();
@@ -51,10 +51,10 @@ __int64 __fastcall ExpPoolMgrRegisterPool(_DWORD *a1, __int64 a2, __int64 a3, st
   if ( (*a1 & 1) == 0 || (*(_DWORD *)(a2 + 4) & 1) == 0 || (v13 = ExpPoolPhase1Init(a2), v13 >= 0) )
   {
     v14 = 3 * v6;
-    v15 = (__int64)&a1[6 * v6 + 4];
+    v15 = &a1[6 * v6 + 4];
     ExpPoolMgrAcquirePoolListLockExclusive((__int64)a1, (__int64)v9, v11, v12);
     v16 = *(_QWORD **)&a1[2 * v14 + 6];
-    if ( *v16 != v15 )
+    if ( (_DWORD *)*v16 != v15 )
     {
       __fastfail(3u);
     }

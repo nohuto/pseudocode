@@ -259,7 +259,7 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
       v16 = v5;
       v47 = v41;
       v48 = 4;
-      EtwTraceKernelEvent((unsigned int)&v47, 1, -1610612728, 1353, 4200706);
+      EtwTraceKernelEvent((__int64)&v47, 1u, 0xA0000008, 1353, 4200706);
     }
     else
     {
@@ -274,7 +274,7 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
       v42[0] = v16;
       v50 = v42;
       v51 = 4;
-      EtwTraceKernelEvent((unsigned int)&v50, 1, -1610612728, 1354, 4200706);
+      EtwTraceKernelEvent((__int64)&v50, 1u, 0xA0000008, 1354, 4200706);
     }
     if ( *(char *)(a4 + 1) < 0 )
     {
@@ -383,7 +383,7 @@ LABEL_45:
       v53[0] = v43;
       v53[1] = 4LL;
       v24 = 1;
-      EtwTraceKernelEvent((unsigned int)v53, 1, -1610612728, 1353, 4200706);
+      EtwTraceKernelEvent((__int64)v53, 1u, 0xA0000008, 1353, 4200706);
     }
     else
     {
@@ -398,7 +398,7 @@ LABEL_45:
       v44[0] = v5;
       v54[0] = v44;
       v54[1] = 4LL;
-      EtwTraceKernelEvent((unsigned int)v54, 1, -1610612728, 1354, 4200706);
+      EtwTraceKernelEvent((__int64)v54, 1u, 0xA0000008, 1354, 4200706);
       v25 = (_QWORD *)(a4 + 8);
     }
     v26 = *(_BYTE *)(a4 + 1);
@@ -480,7 +480,7 @@ LABEL_69:
       v31[5] &= 0xFFFF0001;
       if ( v32 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -489,7 +489,7 @@ LABEL_80:
   if ( v37 )
   {
     v45 = 0;
-    KeReleaseSemaphoreEx((__int64)&VslpIumThreadSemaphore, 0, 1);
+    KeReleaseSemaphoreEx((_KSEMAPHORE *)&VslpIumThreadSemaphore, 0, 1);
   }
 LABEL_82:
   if ( v40 )
@@ -510,7 +510,7 @@ LABEL_82:
         v35[5] &= v36;
         if ( v32 )
         {
-          KiRemoveSystemWorkPriorityKick(v34);
+          KiRemoveSystemWorkPriorityKick((__int64)v34);
         }
       }
     }

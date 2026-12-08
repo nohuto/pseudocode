@@ -23,7 +23,7 @@ __int64 MiProtectSharedUserPage()
   __int64 v0; // rax
   unsigned __int64 v1; // r14
   __int64 result; // rax
-  unsigned __int64 v3; // rdi
+  __int64 v3; // rdi
   int ProtectionPfnCompatible; // eax
   unsigned __int64 ValidPte; // rbx
   int v6; // ebp
@@ -76,7 +76,7 @@ LABEL_9:
   {
     MiWritePteShadow(v3);
   }
-  MmWriteableSharedUserData = (__int64)(v3 << 25) >> 16;
+  MmWriteableSharedUserData = v3 << 25 >> 16;
   v8 = MiMakeProtectionPfnCompatible(1, 48 * v1 - 0x220000000000LL);
   v9 = MiMakeValidPte(0xFFFFF6FBC0000000uLL, v1, v8 | 0x20000000u);
   v10 = v9;

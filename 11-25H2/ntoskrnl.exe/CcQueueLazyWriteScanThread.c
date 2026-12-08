@@ -21,7 +21,7 @@
 void __fastcall CcQueueLazyWriteScanThread(_QWORD *StartContext)
 {
   _BYTE *v1; // r12
-  char *v2; // r13
+  _QWORD *v2; // r13
   int v4; // r14d
   char v5; // si
   NTSTATUS v6; // eax
@@ -45,7 +45,7 @@ void __fastcall CcQueueLazyWriteScanThread(_QWORD *StartContext)
   v1 = StartContext + 123;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v20 = 0LL;
-  v2 = (char *)(StartContext + 166);
+  v2 = StartContext + 166;
   Object[2] = StartContext + 123;
   Object[0] = StartContext + 110;
   Object[5] = StartContext + 166;

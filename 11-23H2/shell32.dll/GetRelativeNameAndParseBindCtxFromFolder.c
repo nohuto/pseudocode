@@ -98,7 +98,7 @@ __int64 __fastcall GetRelativeNameAndParseBindCtxFromFolder(
       ParsingBindCtx = _AllocStringWorker<CTCoAllocPolicy>(v9, v8, v18, v10, (int)v12, a3);
       if ( ParsingBindCtx < 0 )
       {
-        ((void (__fastcall *)(_QWORD))(*a4)->lpVtbl->Release)(*a4);
+        ((void (__fastcall *)(struct IBindCtx *))(*a4)->lpVtbl->Release)(*a4);
         *a4 = 0LL;
       }
     }

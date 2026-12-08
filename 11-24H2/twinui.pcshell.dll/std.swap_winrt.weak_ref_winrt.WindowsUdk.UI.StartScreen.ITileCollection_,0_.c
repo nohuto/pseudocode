@@ -16,18 +16,18 @@ __int64 *__fastcall std::swap<winrt::weak_ref<winrt::WindowsUdk::UI::StartScreen
         __int64 *a1,
         __int64 *a2)
 {
-  __int64 v2; // rax
+  IUnknownVtbl *v2; // rax
   __int64 *result; // rax
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = *a1;
+  v2 = (IUnknownVtbl *)*a1;
   *a1 = 0LL;
-  v5 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
-  result = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v5);
-  if ( v5 )
+  v5.lpVtbl = v2;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, (struct IUnknown *)a2);
+  result = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, &v5);
+  if ( v5.lpVtbl )
   {
-    return (__int64 *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v5);
+    return (__int64 *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v5);
   }
   return result;
 }

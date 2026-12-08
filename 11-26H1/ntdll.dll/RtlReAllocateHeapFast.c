@@ -32,7 +32,7 @@ char *__fastcall RtlReAllocateHeapFast(__int64 a1, int a2, unsigned __int64 a3, 
   unsigned __int64 v5; // r14
   int v8; // r12d
   struct _TEB *v9; // rbx
-  unsigned __int64 v10; // r14
+  char *v10; // r14
   signed int v11; // esi
   int v12; // eax
   NTSTATUS v13; // r15d
@@ -61,7 +61,7 @@ char *__fastcall RtlReAllocateHeapFast(__int64 a1, int a2, unsigned __int64 a3, 
   __int64 v36; // rcx
   __int64 v37; // r9
   __int64 v38; // r9
-  int v39; // eax
+  unsigned __int64 v39; // rax
   struct _TEB *v40; // rbx
   unsigned __int16 v42; // [rsp+34h] [rbp-114h]
   unsigned __int64 v44; // [rsp+38h] [rbp-110h]
@@ -251,7 +251,7 @@ LABEL_132:
     {
       v28 = 0LL;
     }
-    if ( (int)RtlpCallInterceptRoutine(v8, a1, v5, 5, v28) < 0 )
+    if ( (int)RtlpCallInterceptRoutine(v8, (HANDLE)a1, v5, 5, v28) < 0 )
     {
       v20 = STATUS_ACCESS_VIOLATION;
       v4 = v44;
@@ -381,7 +381,7 @@ LABEL_129:
         {
           RtlSizeHeap((HANDLE)a1, 0, (PCVOID)v5);
           v39 = RtlpSetupExtendedBlock(a1, v16, v5, v38, v42, v8);
-          RtlpCallInterceptRoutine(v8, a1, v39, 6, v5);
+          RtlpCallInterceptRoutine(v8, (HANDLE)a1, v39, 6, v5);
         }
         goto LABEL_131;
       }
@@ -397,9 +397,9 @@ LABEL_129:
       {
         return Heap;
       }
-      v10 = RtlpSetupExtendedBlock(a1, v16, (__int64)Heap, v37, v42, v8);
-      RtlpCallInterceptRoutine(v8, a1, v10, 6, (__int64)Heap);
-      return (char *)v10;
+      v10 = (char *)RtlpSetupExtendedBlock(a1, v16, (__int64)Heap, v37, v42, v8);
+      RtlpCallInterceptRoutine(v8, (HANDLE)a1, (unsigned __int64)v10, 6, (__int64)Heap);
+      return v10;
     }
     goto LABEL_129;
   }
@@ -439,10 +439,10 @@ LABEL_129:
     {
       v11 = 0;
     }
-    v10 = RtlpHpReAllocateHeap(a1, v11, v5, v4);
-    if ( ((v10 + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
+    v10 = (char *)RtlpHpReAllocateHeap(a1, v11, v5, v4);
+    if ( ((unsigned __int64)(v10 + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
     {
-      v13 = v10 != 0 ? -1073741819 : -1073741801;
+      v13 = v10 != 0LL ? -1073741819 : -1073741801;
       v10 = 0LL;
       v14 = NtCurrentTeb();
       v14->LastStatusValue = v13;
@@ -466,5 +466,5 @@ LABEL_129:
     v9->LastErrorValue = RtlNtStatusToDosErrorNoTeb(0);
     return 0LL;
   }
-  return (char *)v10;
+  return v10;
 }

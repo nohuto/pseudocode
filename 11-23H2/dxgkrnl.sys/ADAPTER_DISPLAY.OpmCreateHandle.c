@@ -11,7 +11,7 @@
 __int64 __fastcall ADAPTER_DISPLAY::OpmCreateHandle(DXGADAPTER **this, void *a2, void **a3)
 {
   _BYTE *v6; // rax
-  _QWORD *v8; // rcx
+  DXGADAPTER **v8; // rcx
   DXGADAPTER *v9; // rdx
 
   if ( !DXGADAPTER::IsCoreResourceSharedOwner(this[2]) )
@@ -40,7 +40,7 @@ __int64 __fastcall ADAPTER_DISPLAY::OpmCreateHandle(DXGADAPTER **this, void *a2,
   *(_QWORD *)v6 = v9;
   *((_QWORD *)v6 + 1) = v8;
   *((_QWORD *)v9 + 1) = v6;
-  *v8 = v6;
+  *v8 = (DXGADAPTER *)v6;
   *a3 = v6;
   return 0LL;
 }

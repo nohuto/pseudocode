@@ -34,13 +34,12 @@ __int64 __fastcall LdrpCallInitRoutine(
   _BYTE *v15; // rcx
   int v16; // eax
   unsigned __int8 *v17; // rcx
-  int v18; // r9d
-  unsigned __int8 v19; // [rsp+48h] [rbp-298h]
+  unsigned __int8 v18; // [rsp+48h] [rbp-298h]
   _BYTE Fields[6]; // [rsp+68h] [rbp-278h] BYREF
-  __int16 v21; // [rsp+6Eh] [rbp-272h]
-  __int64 v22; // [rsp+88h] [rbp-258h]
-  char v23; // [rsp+90h] [rbp-250h]
-  char v24; // [rsp+91h] [rbp-24Fh]
+  __int16 v20; // [rsp+6Eh] [rbp-272h]
+  __int64 v21; // [rsp+88h] [rbp-258h]
+  char v22; // [rsp+90h] [rbp-250h]
+  char v23; // [rsp+91h] [rbp-24Fh]
 
   SharedData = NtCurrentPeb()->SharedData;
   if ( SharedData && *SharedData )
@@ -69,20 +68,20 @@ __int64 __fastcall LdrpCallInitRoutine(
     if ( (*v15 & 0x20) != 0 )
     {
       memset_thunk_772440563353939046(Fields, 0, 0x240uLL);
-      v21 = 5283;
+      v20 = 5283;
       if ( a2 == -1 )
       {
         v16 = 0;
       }
       else
       {
-        v22 = a2;
+        v21 = a2;
         v16 = 1;
       }
       if ( v16 )
       {
-        v23 = 0;
-        v24 = a3;
+        v22 = 0;
+        v23 = a3;
       }
       if ( RtlGetCurrentServiceSessionId() )
       {
@@ -99,7 +98,7 @@ __int64 __fastcall LdrpCallInitRoutine(
   {
     v11 = (_BYTE *)(&SharedUserData + 901);
   }
-  v19 = LdrpCallInitRoutineInternal(a1, a2, a3, a4);
+  v18 = LdrpCallInitRoutineInternal(a1, a2, a3, a4);
   v12 = NtCurrentPeb()->SharedData;
   if ( v12 && *v12 )
   {
@@ -113,13 +112,12 @@ __int64 __fastcall LdrpCallInitRoutine(
     }
     if ( (*v11 & 0x20) != 0 )
     {
-      LOBYTE(v18) = -1;
-      LdrpLogEtwEvent(5270, a2, 255, v18, 0LL, 0LL);
+      LdrpLogEtwEvent(5270, a2, 255, 255, 0LL, 0LL);
     }
   }
-  if ( !v19 && a3 == 1 )
+  if ( !v18 && a3 == 1 )
   {
     LdrpLogError(-1073741502, 150, 1, 0LL);
   }
-  return v19;
+  return v18;
 }

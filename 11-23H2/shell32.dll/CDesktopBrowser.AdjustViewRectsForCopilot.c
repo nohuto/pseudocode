@@ -21,7 +21,7 @@ void __fastcall CDesktopBrowser::AdjustViewRectsForCopilot(CDesktopBrowser *this
   HMONITOR *v9; // rdi
   unsigned int v10; // ebx
   HMONITOR *v11; // rdi
-  int v12; // [rsp+20h] [rbp-40h] BYREF
+  POINT v12; // [rsp+20h] [rbp-40h] BYREF
   POINT pt; // [rsp+28h] [rbp-38h] BYREF
   RECT rcSrc2; // [rsp+30h] [rbp-30h] BYREF
   POINT v15; // [rsp+40h] [rbp-20h] BYREF
@@ -40,13 +40,9 @@ void __fastcall CDesktopBrowser::AdjustViewRectsForCopilot(CDesktopBrowser *this
       {
         if ( (*(unsigned int (__fastcall **)(POINT, RECT *))(**(_QWORD **)&v15 + 24LL))(v15, &rcSrc2) )
         {
-          v12 = rcSrc2.bottom - rcSrc2.top;
+          v12.x = rcSrc2.bottom - rcSrc2.top;
           pt.x = rcSrc2.right - rcSrc2.left;
-          DesktopIconLayoutTelemetry::AdjustForCopilot<long &,long &,long,long>(
-            &rcSrc2.left,
-            &rcSrc2.top,
-            (int *)&pt,
-            &v12);
+          DesktopIconLayoutTelemetry::AdjustForCopilot<long &,long &,long,long>(&rcSrc2.left, &rcSrc2.top, &pt, &v12);
           v8 = 0;
           if ( a2 )
           {
@@ -76,8 +72,8 @@ void __fastcall CDesktopBrowser::AdjustViewRectsForCopilot(CDesktopBrowser *this
               &rcSrc2) )
   {
     pt.x = rcSrc2.bottom - rcSrc2.top;
-    v12 = rcSrc2.right - rcSrc2.left;
-    DesktopIconLayoutTelemetry::AdjustForCopilot<long &,long &,long,long>(&rcSrc2.left, &rcSrc2.top, &v12, (int *)&pt);
+    v12.x = rcSrc2.right - rcSrc2.left;
+    DesktopIconLayoutTelemetry::AdjustForCopilot<long &,long &,long,long>(&rcSrc2.left, &rcSrc2.top, &v12, &pt);
     v10 = 0;
     if ( a2 )
     {

@@ -18,7 +18,7 @@ __int64 __fastcall NtfsEncryptionKeyCtl(__int64 a1, _IRP *a2)
   unsigned int v7; // edi
   unsigned int v8; // r8d
   _IRP *MasterIrp; // rdi
-  unsigned int Options; // edx
+  ULONG Options; // edx
   unsigned int v11; // eax
   unsigned int v12; // ecx
   __int64 MdlAddress_low; // r9

@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall SystemTray::TrayInfoTipActivator::QueryInterface(
         SystemTray::TrayInfoTipActivator *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx

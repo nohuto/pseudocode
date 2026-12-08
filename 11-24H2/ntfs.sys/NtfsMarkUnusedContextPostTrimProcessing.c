@@ -106,7 +106,7 @@ char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
   _QWORD *v77; // [rsp+98h] [rbp-320h]
   __int64 v78; // [rsp+A0h] [rbp-318h] BYREF
   signed __int64 v79; // [rsp+A8h] [rbp-310h] BYREF
-  _QWORD **v80; // [rsp+B0h] [rbp-308h]
+  __int64 v80; // [rsp+B0h] [rbp-308h]
   int v81; // [rsp+B8h] [rbp-300h]
   LONGLONG Lbn; // [rsp+C0h] [rbp-2F8h] BYREF
   LONGLONG LargeVbn; // [rsp+C8h] [rbp-2F0h] BYREF
@@ -126,7 +126,7 @@ char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
   _BYTE v97[544]; // [rsp+160h] [rbp-258h] BYREF
 
   v2 = (_QWORD **)a1;
-  v80 = (_QWORD **)a1;
+  v80 = a1;
   v91 = a1;
   v66 = 0;
   Vbn = 0LL;
@@ -464,7 +464,7 @@ LABEL_88:
                 v41 = (_QWORD *)*v41;
                 v40 = (_QWORD *)(v10 + 512);
               }
-              v2 = v80;
+              v2 = (_QWORD **)v80;
               if ( !v39 )
               {
                 goto LABEL_69;

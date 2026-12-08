@@ -30,11 +30,11 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
   int EndpointStore; // eax
   unsigned int v19; // edi
   const char *v20; // r9
-  struct CEndpointStore *v21; // rdi
+  _RTL_CRITICAL_SECTION *v21; // rdi
   _RTL_CRITICAL_SECTION **v22; // r14
   int v23; // eax
   unsigned int v24; // edi
-  struct CEndpointStore *v25; // rdi
+  _RTL_CRITICAL_SECTION *v25; // rdi
   int v26; // eax
   unsigned int v27; // esi
   LPCRITICAL_SECTION v28; // [rsp+50h] [rbp-38h] BYREF
@@ -72,11 +72,11 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
           (const char *)(unsigned int)EndpointStore);
         if ( v31 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v31);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v31);
         }
         return v19;
       }
-      v21 = v31;
+      v21 = (_RTL_CRITICAL_SECTION *)v31;
       v22 = (_RTL_CRITICAL_SECTION **)(*(__int64 (__fastcall **)(_QWORD, LPCRITICAL_SECTION *))(**((_QWORD **)v31 + 13)
                                                                                               + 120LL))(
                                         *((_QWORD *)v31 + 13),
@@ -93,14 +93,14 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
       {
         LeaveCriticalSection(lpCriticalSection);
       }
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v21);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v21);
     }
     v31 = 0LL;
     v23 = CEndpointStoreCache::GetEndpointStore(v14, this[6], &v31);
     v24 = v23;
     if ( v23 >= 0 )
     {
-      v25 = v31;
+      v25 = (_RTL_CRITICAL_SECTION *)v31;
       (*(void (__fastcall **)(_QWORD, LPCRITICAL_SECTION *))(**((_QWORD **)v31 + 13) + 120LL))(
         *((_QWORD *)v31 + 13),
         &v28);
@@ -124,7 +124,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
           {
             LeaveCriticalSection(v28);
           }
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v25);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v25);
           if ( v16 )
           {
             LeaveCriticalSection(v16);
@@ -142,7 +142,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
           {
             LeaveCriticalSection(v28);
           }
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v25);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v25);
           if ( v16 )
           {
             LeaveCriticalSection(v16);
@@ -161,7 +161,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
         {
           LeaveCriticalSection(v28);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v25);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v25);
         if ( v16 )
         {
           LeaveCriticalSection(v16);
@@ -178,7 +178,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForOffloadStream(
         (const char *)(unsigned int)v23);
       if ( v31 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v31);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v31);
       }
       if ( v16 )
       {

@@ -24,7 +24,7 @@ __int64 __fastcall KsepDbCacheInsertDevice(PCWSTR SourceString, __int64 a2)
   memset_0(v6, 0, 0x44uLL);
   KsepCacheLock((struct _KTHREAD *)qword_140E67038);
   RtlInitUnicodeString(&DestinationString, SourceString);
-  if ( !KsepCacheLookup(qword_140E67038, (__int64)v6) )
+  if ( !KsepCacheLookup((struct _KTHREAD *)qword_140E67038, (__int64)v6) )
   {
     KsepCacheInsert(qword_140E67038, a2);
     v4 = 0;

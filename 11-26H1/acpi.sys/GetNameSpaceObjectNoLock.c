@@ -28,7 +28,7 @@ __int64 __fastcall GetNameSpaceObjectNoLock(const char *a1, __int64 a2, __int64 
   const char *v8; // rbx
   unsigned __int64 v9; // rax
   char v10; // r12
-  volatile signed __int32 *v11; // rdi
+  __int64 *v11; // rdi
   __int64 v12; // rax
   unsigned int v13; // edi
   int j; // eax
@@ -38,7 +38,7 @@ __int64 __fastcall GetNameSpaceObjectNoLock(const char *a1, __int64 a2, __int64 
   __int64 v18; // r9
   __int64 result; // rax
   __int64 v20; // rsi
-  volatile signed __int32 *i; // rcx
+  __int64 i; // rcx
   int UserData; // [rsp+20h] [rbp-E0h]
   const char *v23; // [rsp+40h] [rbp-C0h] BYREF
   int v24; // [rsp+48h] [rbp-B8h]
@@ -91,12 +91,12 @@ __int64 __fastcall GetNameSpaceObjectNoLock(const char *a1, __int64 a2, __int64 
   }
   if ( !*v8 )
   {
-    i = (volatile signed __int32 *)v4;
+    i = v4;
 LABEL_40:
     result = 0LL;
     if ( (gdwfAMLI & 4) != 0 )
     {
-      _InterlockedIncrement(i + 28);
+      _InterlockedIncrement((volatile signed __int32 *)(i + 112));
     }
     return result;
   }
@@ -126,8 +126,8 @@ LABEL_50:
 LABEL_13:
   while ( 1 )
   {
-    v11 = (volatile signed __int32 *)(v4 + 24);
-    if ( *(volatile signed __int32 **)v11 != v11 )
+    v11 = (__int64 *)(v4 + 24);
+    if ( (__int64 *)*v11 != v11 )
     {
       break;
     }
@@ -165,9 +165,9 @@ LABEL_33:
     LODWORD(v23) = 1600085855;
     v20 = (unsigned int)v12;
     memmove(&v23, v8, (unsigned int)v12);
-    for ( i = *(volatile signed __int32 **)v11; v11 != i && *((_QWORD *)i + 2); i = *(volatile signed __int32 **)i )
+    for ( i = *v11; v11 != (__int64 *)i && *(_QWORD *)(i + 16); i = *(_QWORD *)i )
     {
-      if ( *((_DWORD *)i + 10) == (_DWORD)v23 )
+      if ( *(_DWORD *)(i + 40) == (_DWORD)v23 )
       {
         v8 += v20;
         v23 = v8;
@@ -177,10 +177,10 @@ LABEL_33:
         }
         else if ( !*v8 )
         {
-          *a3 = (__int64)i;
+          *a3 = i;
           goto LABEL_40;
         }
-        v4 = (__int64)i;
+        v4 = i;
         goto LABEL_13;
       }
     }
@@ -198,7 +198,7 @@ LABEL_33:
     if ( dword_14008AC50[4 * j] == -1073741773 )
     {
       RtlStringCchPrintfA(
-        &::pszDest,
+        ::pszDest,
         0x100uLL,
         "AMLI_ERROR(%08x): %s",
         -1073741773,

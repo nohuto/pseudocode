@@ -20,12 +20,12 @@ void __fastcall CStaticPropertyControl::~CStaticPropertyControl(CStaticPropertyC
   *((_QWORD *)this + 8) = &CStaticPropertyControl::`vftable'{for `IPropertyControl'};
   *((_QWORD *)this + 9) = &CStaticPropertyControl::`vftable'{for `IDrawPropertyControl'};
   *((_DWORD *)this + 49) = 1000;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 41);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 41);
   v2 = *((_QWORD *)this + 42);
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 104LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 42);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 42);
   CPropertyControlBase::~CPropertyControlBase(this);
 }

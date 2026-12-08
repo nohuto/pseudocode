@@ -14,7 +14,7 @@ void __fastcall DxgkCddUnsubscribeWnfStateChange(_EX_RUNDOWN_REF *Context)
   WorkItem = IoAllocateWorkItem((PDEVICE_OBJECT)g_pDriverObject);
   if ( WorkItem )
   {
-    IoQueueWorkItemEx(WorkItem, DxgkUnsubscribeWnfStateChangeWork, DelayedWorkQueue, Context);
+    IoQueueWorkItemEx(WorkItem, (PIO_WORKITEM_ROUTINE_EX)DxgkUnsubscribeWnfStateChangeWork, DelayedWorkQueue, Context);
   }
   else
   {

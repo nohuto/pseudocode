@@ -17,7 +17,7 @@
 
 struct tagQMSG *__fastcall _HandleDelegatedInputWorker(struct tagTHREADINFO *a1, unsigned int a2, struct tagQMSG *a3)
 {
-  __int64 v3; // rbp
+  struct tagQMSG *v3; // rbp
   __int64 v7; // rdx
   __int64 v8; // rcx
   __int64 CurrentThreadWin32Thread; // rax
@@ -33,10 +33,10 @@ struct tagQMSG *__fastcall _HandleDelegatedInputWorker(struct tagTHREADINFO *a1,
   __int64 v20; // rax
   int v21; // ecx
   __int64 UserSessionState; // rax
-  __int64 v23; // [rsp+90h] [rbp+18h]
+  struct tagQMSG *v23; // [rsp+90h] [rbp+18h]
 
-  v3 = *(_QWORD *)a3;
-  v23 = *(_QWORD *)a3;
+  v3 = *(struct tagQMSG **)a3;
+  v23 = *(struct tagQMSG **)a3;
   AtomicExecutionCheck::EnforceConsistency(a1);
   CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v8, v7);
   v10 = CurrentThreadWin32Thread;
@@ -45,7 +45,7 @@ struct tagQMSG *__fastcall _HandleDelegatedInputWorker(struct tagTHREADINFO *a1,
   if ( (*((_DWORD *)a3 + 25) & 0x100) != 0 )
   {
     *(_DWORD *)(CurrentThreadWin32Thread + 28) = v11;
-    return (struct tagQMSG *)v3;
+    return v3;
   }
   EtwTraceBeginDelegatedInputWorker((__int64)a3, a2);
   InputTraceLogging::DManip::HandleDelegatedInput(a3);
@@ -121,5 +121,5 @@ LABEL_4:
 LABEL_16:
   EtwTraceEndDelegatedInputWorker((__int64)a3, a2);
   --*(_DWORD *)(v10 + 28);
-  return (struct tagQMSG *)v3;
+  return v3;
 }

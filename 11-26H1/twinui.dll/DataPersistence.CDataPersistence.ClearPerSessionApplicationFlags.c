@@ -32,7 +32,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::ClearPerSessionApplication
   unsigned int v14; // r15d
   RTL_SRWLOCK *v15; // rax
   __int64 v16; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-8h] BYREF
+  const WCHAR *v17; // [rsp+38h] [rbp-8h] BYREF
   LPCWCH v18; // [rsp+88h] [rbp+48h] BYREF
   int v19; // [rsp+90h] [rbp+50h] BYREF
   RTL_SRWLOCK *v20; // [rsp+98h] [rbp+58h] BYREF
@@ -68,7 +68,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::ClearPerSessionApplication
           else
           {
             LOBYTE(v16) = 0;
-            v17 = (__int64)a2;
+            v17 = a2;
             ___RemoveIfCallback_URemoveIfFreeString__1__DeleteItem___CStringHashTable_W4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare____QEAAJAEBQEBG_Z____CSimpleHashTable_PEBGW4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare__VCDefaultResizePolicy__VCDefaultRehashPolicy____QEAAXAEAURemoveIfFreeString__1__DeleteItem___CStringHashTable_W4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare____QEAAJAEBQEBG_Z__Z(
               v10,
               (__int64)&v16);
@@ -87,7 +87,7 @@ LABEL_11:
             if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                         (LPVOID *)(v16 + 8),
                         (__int64)a2,
-                        0xFFFFFFFFFFFFFFFFuLL) < 0 )
+                        (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL) < 0 )
             {
               (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
               goto LABEL_11;
@@ -99,8 +99,8 @@ LABEL_11:
             }
             v16 = a1 - 136;
             Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v16);
-            v17 = v11;
-            Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v17);
+            v17 = (const WCHAR *)v11;
+            Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
             v14 = *(_DWORD *)(a1 + 32);
             v15 = (RTL_SRWLOCK *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
             if ( v15 )

@@ -27,7 +27,7 @@ void __fastcall MiRemoveSecureEntry(ULONG_PTR BugCheckParameter2, unsigned __int
   v5 = 0;
   v6 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
   v9 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   for ( i = *(_QWORD *)(BugCheckParameter2 + 56) & 0xFFFFFFFFFFFFFFF0uLL; i; i = *(_QWORD *)i )
@@ -54,7 +54,7 @@ void __fastcall MiRemoveSecureEntry(ULONG_PTR BugCheckParameter2, unsigned __int
     }
     v6 = (_QWORD *)i;
   }
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], v9);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], v9);
   if ( !v5 )
   {
     KeBugCheckEx(0x1Au, 0x15001uLL, BugCheckParameter2, (ULONG_PTR)BugCheckParameter3, 0LL);

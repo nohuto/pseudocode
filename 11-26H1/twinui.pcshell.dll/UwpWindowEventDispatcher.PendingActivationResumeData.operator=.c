@@ -24,7 +24,7 @@ __int64 *__fastcall UwpWindowEventDispatcher::PendingActivationResumeData::opera
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
   }
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(a1 + 1, a2 + 1);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)a1 + 1, a2 + 1);
   a1[2] = a2[2];
   *((_DWORD *)a1 + 6) = *((_DWORD *)a2 + 6);
   return a1;

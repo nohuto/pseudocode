@@ -22,11 +22,11 @@ __int64 __fastcall CAudioSession::GetIconPath(CAudioSession *this, unsigned __in
   EnterCriticalSection((LPCRITICAL_SECTION)this + 7);
   v5 = (const wchar_t *)*((_QWORD *)this + 32);
   v6 = 2LL * (*((_DWORD *)v5 - 4) + 1);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, v5);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, v5);
   }
   v7 = (unsigned __int16 *)MIDL_user_allocate(v6);
   *a2 = v7;

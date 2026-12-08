@@ -12,7 +12,7 @@
  *     <none>
  */
 
-__int64 __fastcall KeFirstGroupAffinityEx(__int64 a1, unsigned __int16 *a2)
+__int64 __fastcall KeFirstGroupAffinityEx(_GROUP_AFFINITY *a1, unsigned __int16 *a2)
 {
   unsigned __int16 i; // ax
 
@@ -20,9 +20,9 @@ __int64 __fastcall KeFirstGroupAffinityEx(__int64 a1, unsigned __int16 *a2)
   {
     if ( *(_QWORD *)&a2[4 * i + 4] )
     {
-      *(_OWORD *)a1 = 0LL;
-      *(_WORD *)(a1 + 8) = i;
-      *(_QWORD *)a1 = *(_QWORD *)&a2[4 * i + 4];
+      *a1 = 0LL;
+      a1->Group = i;
+      a1->Mask = *(_QWORD *)&a2[4 * i + 4];
       return 0LL;
     }
   }

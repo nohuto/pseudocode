@@ -61,9 +61,9 @@ __int64 __fastcall CBrushRenderingGraph::GatherEffectInputs(
   __int64 v18; // rdi
   __int64 v19; // rax
   __int64 v20; // rsi
-  _QWORD *v21; // r15
+  __int64 v21; // r15
   __int64 v22; // r12
-  _QWORD *v23; // rbx
+  __int64 v23; // rbx
   __int64 v24; // rdi
   __int64 v25; // rdx
   __int64 v26; // rsi
@@ -269,18 +269,18 @@ __int64 __fastcall CBrushRenderingGraph::GatherEffectInputs(
       v18 = 0x6DB6DB6DB6DB6DB7LL * v17;
       v19 = std::_Allocate<16,std::_Default_allocate_traits,0>((SIZE_T)v52);
       v20 = *a4;
-      v21 = (_QWORD *)v19;
+      v21 = v19;
       v22 = v19;
       if ( *a4 != a4[1] )
       {
-        v23 = (_QWORD *)a4[1];
+        v23 = a4[1];
         do
         {
           detail::construct<EffectInput,EffectInput>(v22, v20);
           v22 += 112LL;
           v20 += 112LL;
         }
-        while ( (_QWORD *)v20 != v23 );
+        while ( v20 != v23 );
         v9 = v55;
       }
       if ( *a4 )
@@ -289,9 +289,9 @@ __int64 __fastcall CBrushRenderingGraph::GatherEffectInputs(
         std::_Deallocate<16,0>((_QWORD *)*a4, 16 * ((a4[2] - *a4) >> 4));
       }
       v15 = (unsigned int)v51;
-      *a4 = (__int64)v21;
-      a4[1] = (__int64)&v21[14 * v18];
-      a4[2] = (__int64)v52 + (_QWORD)v21;
+      *a4 = v21;
+      a4[1] = v21 + 112 * v18;
+      a4[2] = (__int64)v52 + v21;
     }
     v24 = 0LL;
     if ( !v15 )

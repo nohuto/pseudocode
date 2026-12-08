@@ -16,7 +16,7 @@ void __fastcall CTopLevelWindow::OnSystemBackdropUpdated(CTopLevelWindow *this)
 {
   int *v2; // rax
   int *v3; // rax
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v4);
   CVisual::SetDirtyFlags(this, *v2);

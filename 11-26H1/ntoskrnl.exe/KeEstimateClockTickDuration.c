@@ -102,7 +102,7 @@ int *__fastcall KeEstimateClockTickDuration(
   v21 = v14;
   if ( v16 )
   {
-    KiGetNextTimerExpirationDueTime(a1, 0, a6, a3, a4, a5, &v26, &v21, 0LL);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 0, a6, a3, a4, a5, &v26, &v21, 0LL);
     v12 = v26;
     if ( v15 != -1LL && v15 >= v26 )
     {
@@ -121,7 +121,7 @@ int *__fastcall KeEstimateClockTickDuration(
       a2 = 0;
       goto LABEL_20;
     }
-    KiGetNextTimerExpirationDueTime(a1, 1, a6, a3, a4, a5, &v26, &v21, 0LL);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 1, a6, a3, a4, a5, &v26, &v21, 0LL);
     v12 = v26;
     if ( a6 + (unsigned int)KiLastRequestedTimeIncrement >= v26 )
     {

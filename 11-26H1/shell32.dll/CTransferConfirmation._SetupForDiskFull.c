@@ -110,7 +110,7 @@ __int64 __fastcall CTransferConfirmation::_SetupForDiskFull(CTransferConfirmatio
   v16 = (char *)this + 248;
   if ( *((_QWORD *)this + 31) )
   {
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 248);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 248));
   }
   v17 = -2147467259;
   pv = 0LL;

@@ -734,7 +734,7 @@ LABEL_242:
         {
           return 3221225476LL;
         }
-        result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+        result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
         if ( (int)result < 0 )
         {
           return result;
@@ -1016,7 +1016,7 @@ LABEL_73:
       {
         return 3221225476LL;
       }
-      result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+      result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
       updated = result;
       if ( (int)result < 0 )
       {
@@ -1090,7 +1090,7 @@ LABEL_73:
     {
       if ( v4 == 16 )
       {
-        result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+        result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
         updated = result;
         if ( (int)result < 0 )
         {

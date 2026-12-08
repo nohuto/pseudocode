@@ -35,12 +35,12 @@ LABEL_12:
   }
   a4->lVal = 0;
   a4->vt = 19;
-  if ( !(unsigned int)CanEnumerateItem((__int64)a2) )
+  if ( !(unsigned int)CanEnumerateItem(a2) )
   {
     a4->lVal = 2;
     goto LABEL_12;
   }
-  if ( !v8 && !(unsigned int)IsFastLocation((__int64)a2, 0) )
+  if ( !v8 && !(unsigned int)IsFastLocation(a2, 0) )
   {
     a4->lVal = 3;
     goto LABEL_12;

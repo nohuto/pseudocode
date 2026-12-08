@@ -25,7 +25,7 @@ __int64 __fastcall CSharedStreamGroupProxy::AddAuxiliaryInputStream(
   unsigned __int64 v12; // r9
   int v13; // edi
   __int64 v14; // rcx
-  __int128 v15; // xmm0
+  struct _GUID v15; // xmm0
   _DWORD *v16; // rcx
   __int64 v17; // r8
   __int64 v18; // r9
@@ -35,7 +35,7 @@ __int64 __fastcall CSharedStreamGroupProxy::AddAuxiliaryInputStream(
   char *v22; // [rsp+40h] [rbp-28h] BYREF
   char v23; // [rsp+48h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  unsigned __int64 v25; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v25; // [rsp+70h] [rbp+8h] BYREF
 
   if ( *(_QWORD *)(this + 440) )
   {
@@ -86,9 +86,9 @@ LABEL_3:
     {
       SystemAudioStream::operator=(this + 408, (__int64)a5);
     }
-    v15 = (__int128)*a2;
+    v15 = *a2;
     *(_QWORD *)(this + 1696) = a3;
-    *(_OWORD *)(this + 1704) = v15;
+    *(struct _GUID *)(this + 1704) = v15;
     v16 = (_DWORD *)wil::details::static_lazy<AudioSrvTelemetryProvider>::get(
                       v14,
                       _lambda_b4cb8953ddd9016186cd5ae31274160b_::_lambda_invoker_cdecl_)[1];

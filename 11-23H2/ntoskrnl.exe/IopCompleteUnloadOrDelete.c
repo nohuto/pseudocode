@@ -107,7 +107,7 @@ char __fastcall IopCompleteUnloadOrDelete(ULONG_PTR BugCheckParameter2, unsigned
       {
         ObDereferenceSecurityDescriptor(v20, 1u);
       }
-      IopInsertRemoveDevice(*(_QWORD *)(BugCheckParameter2 + 8), BugCheckParameter2, 0);
+      IopInsertRemoveDevice(*(PDRIVER_OBJECT *)(BugCheckParameter2 + 8), BugCheckParameter2, 0);
       ObfDereferenceObject((PVOID)BugCheckParameter2);
       v7 = 1;
       if ( !v8 )

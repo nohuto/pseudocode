@@ -57,7 +57,15 @@ void __fastcall PpmEventTraceMultiClassHeteroResponse(
         UserData->Ptr = (ULONGLONG)&v30;
         *(_QWORD *)&UserData->Size = 1LL;
         v25 = 1;
-        PpmEventAddAffinityMaskAsSubset(0LL, a2, (__int64)v26, (__int64)v29, (__int64)UserData, v28, &v27, &v25);
+        PpmEventAddAffinityMaskAsSubset(
+          0LL,
+          (struct _KAFFINITY_EX *)a2,
+          (__int64)v26,
+          (__int64)v29,
+          (__int64)UserData,
+          v28,
+          &v27,
+          &v25);
         v14 = v25;
         v15 = 2LL * v25;
         *(&UserData->Ptr + v15) = (ULONGLONG)&v24;

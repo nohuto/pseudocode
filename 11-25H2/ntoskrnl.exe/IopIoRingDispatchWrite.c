@@ -67,7 +67,7 @@ LABEL_11:
     if ( result >= 0 )
     {
       v12 = (struct _FILE_OBJECT *)Object;
-      if ( IopFileObjectRevoked((__int64)Object) )
+      if ( IopFileObjectRevoked((PFILE_OBJECT)Object) )
       {
         result = ObfDereferenceObject(v12);
         v6 = -1073739504;

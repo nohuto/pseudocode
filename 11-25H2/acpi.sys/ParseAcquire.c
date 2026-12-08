@@ -20,11 +20,11 @@
 
 __int64 __fastcall ParseAcquire(__int64 a1, __int64 a2, void *a3)
 {
-  unsigned int v3; // eax
+  int v3; // eax
   _QWORD *v5; // r13
   DWORD v6; // edx
   const void *v7; // rdi
-  unsigned int *v9; // rbx
+  _DWORD *v9; // rbx
   int v10; // ecx
   __int64 v11; // r9
   __int64 v12; // rbx
@@ -58,7 +58,7 @@ __int64 __fastcall ParseAcquire(__int64 a1, __int64 a2, void *a3)
   _QWORD *v41; // rcx
   unsigned int v42; // eax
   __int64 v43; // rdx
-  unsigned int *v44; // rbp
+  __int64 v44; // rbp
   unsigned int v45; // ebx
   bool v46; // al
   __int64 v47; // rcx
@@ -69,7 +69,7 @@ __int64 __fastcall ParseAcquire(__int64 a1, __int64 a2, void *a3)
   v5 = 0LL;
   v6 = v3 & 0xF;
   LODWORD(v7) = (_DWORD)a3;
-  v9 = (unsigned int *)(a2 + 16);
+  v9 = (_DWORD *)(a2 + 16);
   if ( v6 == 3 )
   {
     v10 = 3;
@@ -120,11 +120,11 @@ LABEL_37:
           v43 = *(_QWORD *)(a2 + 32);
           *v9 = v3 & 0xFFF7FFFF;
           ReleaseASLMutex(a1, v43, 0);
-          v44 = (unsigned int *)(a2 + 16);
+          v44 = a2 + 16;
         }
         else
         {
-          v44 = v9;
+          v44 = (__int64)v9;
         }
         if ( (*v9 & 0x20000) != 0 )
         {
@@ -138,7 +138,7 @@ LABEL_37:
             LODWORD(v7) = -1072431101;
           }
         }
-        v9 = v44;
+        v9 = (_DWORD *)v44;
         if ( *(_DWORD *)(*(_QWORD *)(a2 + 32) + 32LL) == 3 )
         {
           if ( *(_WORD *)(a2 + 40) == 0xFFFF )
@@ -398,7 +398,7 @@ LABEL_30:
     }
 LABEL_33:
     ++*(_DWORD *)(a2 + 16);
-    v9 = (unsigned int *)(a2 + 16);
+    v9 = (_DWORD *)(a2 + 16);
 LABEL_34:
     if ( (_DWORD)v7 == 32773
       || (v6 = *(_DWORD *)(*(_QWORD *)(a2 + 32) + 32LL), v6 != 3)

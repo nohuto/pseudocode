@@ -88,7 +88,7 @@ __int64 __fastcall CLegacyRenderTarget::RenderDirtyRegion(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McTemplateU0xqq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_RENDEREVENT_Start,
       (__int64)a2,
       0,

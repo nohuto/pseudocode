@@ -19,16 +19,16 @@ PVOID __stdcall RtlEnumerateGenericTableLikeADirectory(
 {
   bool v7; // zf
   PVOID *v9; // rsi
-  PVOID *v12; // rdi
+  _RTL_BALANCED_LINKS *v12; // rdi
   PULONG v13; // r12
-  void *v14; // rbx
-  PVOID *v15; // rcx
+  _RTL_BALANCED_LINKS *v14; // rbx
+  _RTL_BALANCED_LINKS *v15; // rcx
   int v16; // ecx
   int NodeOrParent; // eax
 
   v7 = Table->NumberGenericTableElements == 0;
   v9 = RestartKey;
-  v12 = (PVOID *)*RestartKey;
+  v12 = (_RTL_BALANCED_LINKS *)*RestartKey;
   RestartKey = (PVOID *)*RestartKey;
   if ( v7 )
   {
@@ -48,18 +48,18 @@ PVOID __stdcall RtlEnumerateGenericTableLikeADirectory(
   {
     RestartKey = 0LL;
   }
-  NodeOrParent = FindNodeOrParent((__int64)Table, (__int64)Buffer, &RestartKey);
+  NodeOrParent = FindNodeOrParent(Table, (__int64)Buffer, &RestartKey);
   if ( NodeOrParent != 1 )
   {
     if ( NodeOrParent != 3 )
     {
-      v12 = RestartKey;
+      v12 = (_RTL_BALANCED_LINKS *)RestartKey;
       goto LABEL_7;
     }
-    v15 = RestartKey;
+    v15 = (_RTL_BALANCED_LINKS *)RestartKey;
     goto LABEL_6;
   }
-  v12 = RestartKey;
+  v12 = (_RTL_BALANCED_LINKS *)RestartKey;
 LABEL_4:
   if ( !NextFlag )
   {
@@ -69,19 +69,19 @@ LABEL_4:
   {
     v15 = v12;
 LABEL_6:
-    v12 = (PVOID *)RealSuccessor(v15);
+    v12 = (_RTL_BALANCED_LINKS *)RealSuccessor(v15);
 LABEL_7:
     if ( !v12 )
     {
       return 0LL;
     }
-    v16 = guard_dispatch_icall_no_overrides((__int64)Table, v12 + 4, MatchData);
+    v16 = guard_dispatch_icall_no_overrides((__int64)Table, &v12[1], MatchData);
   }
   while ( v16 == -1073741198 );
   *v9 = v12;
   if ( !v16 )
   {
-    v14 = v12 + 4;
+    v14 = v12 + 1;
   }
   *v13 = Table->DeleteCount;
   return v14;

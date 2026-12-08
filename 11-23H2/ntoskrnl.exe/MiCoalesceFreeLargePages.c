@@ -48,7 +48,7 @@ void __fastcall MiCoalesceFreeLargePages(__int64 a1, unsigned __int64 a2, int a3
   __int64 v28; // r10
   __int64 v29; // r8
   unsigned int v30; // ebp
-  __int64 v31; // r14
+  unsigned __int64 v31; // r14
   __int64 v32; // rbx
   unsigned __int64 v33; // rdi
   __int64 v34; // r14
@@ -81,7 +81,7 @@ void __fastcall MiCoalesceFreeLargePages(__int64 a1, unsigned __int64 a2, int a3
   unsigned int v63; // [rsp+5Ch] [rbp-8Ch]
   int v64; // [rsp+60h] [rbp-88h] BYREF
   struct _KTHREAD *v65; // [rsp+68h] [rbp-80h]
-  __int64 v66; // [rsp+78h] [rbp-70h]
+  unsigned __int64 v66; // [rsp+78h] [rbp-70h]
   __int64 v67; // [rsp+80h] [rbp-68h]
   __int128 v68; // [rsp+90h] [rbp-58h]
 
@@ -109,7 +109,7 @@ void __fastcall MiCoalesceFreeLargePages(__int64 a1, unsigned __int64 a2, int a3
   _disable();
   AbEntrySummary = v14->AbEntrySummary;
   if ( v14->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)CurrentThread, (__int64)v14),
+    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)CurrentThread, v14),
         v11 = (__int64)BugCheckParameter2,
         AbEntrySummary) )
   {

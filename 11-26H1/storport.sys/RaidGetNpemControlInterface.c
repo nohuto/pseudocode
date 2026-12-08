@@ -9,9 +9,9 @@
  *     RaidQueryNpemControlInterface
  */
 
-__int64 __fastcall RaidGetNpemControlInterface(_QWORD *a1, _QWORD *a2)
+__int64 __fastcall RaidGetNpemControlInterface(_DEVICE_OBJECT *a1, _QWORD *a2)
 {
-  __int64 v3; // rdi
+  void *DeviceExtension; // rdi
   __int64 v5; // rax
   PVOID Pool; // rax
   PVOID v7; // rbx
@@ -22,16 +22,16 @@ __int64 __fastcall RaidGetNpemControlInterface(_QWORD *a1, _QWORD *a2)
   {
     return 3221225485LL;
   }
-  v3 = a1[8];
-  if ( *(_DWORD *)v3 != 1094997074 )
+  DeviceExtension = a1->DeviceExtension;
+  if ( *(_DWORD *)DeviceExtension != 1094997074 )
   {
     return 3221225485LL;
   }
-  if ( !v3 )
+  if ( !DeviceExtension )
   {
     return 3221225473LL;
   }
-  v5 = *(_QWORD *)(v3 + 5768);
+  v5 = *((_QWORD *)DeviceExtension + 721);
   if ( v5 )
   {
     *a2 = v5;
@@ -43,7 +43,9 @@ __int64 __fastcall RaidGetNpemControlInterface(_QWORD *a1, _QWORD *a2)
     v7 = Pool;
     if ( Pool )
     {
-      NpemControlInterface = RaidQueryNpemControlInterface(*(PDEVICE_OBJECT *)(v3 + 32), (_LARGE_INTEGER)Pool);
+      NpemControlInterface = RaidQueryNpemControlInterface(
+                               *((PDEVICE_OBJECT *)DeviceExtension + 4),
+                               (_LARGE_INTEGER)Pool);
       if ( NpemControlInterface < 0
         || (LOBYTE(v8) = 1,
             NpemControlInterface = (*((__int64 (__fastcall **)(_QWORD, __int64))v7 + 4))(*((_QWORD *)v7 + 1), v8),
@@ -56,7 +58,7 @@ __int64 __fastcall RaidGetNpemControlInterface(_QWORD *a1, _QWORD *a2)
       {
         *a2 = v7;
       }
-      *(_QWORD *)(v3 + 5768) = v7;
+      *((_QWORD *)DeviceExtension + 721) = v7;
       return (unsigned int)NpemControlInterface;
     }
     else

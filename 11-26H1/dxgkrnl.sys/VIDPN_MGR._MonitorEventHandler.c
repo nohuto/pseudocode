@@ -35,7 +35,7 @@ __int64 __fastcall VIDPN_MGR::_MonitorEventHandler(
   unsigned int v15; // edi
   __int64 v16; // rax
   __int64 v17; // rsi
-  struct HDXGMONITOR__ *v18; // r8
+  __int64 v18; // r8
   _QWORD *v19; // rdx
   unsigned int v20; // edx
   __int64 v21; // rsi
@@ -123,7 +123,7 @@ LABEL_53:
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 6436;
           }
-          v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, v18, 10);
+          v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, (struct HDXGMONITOR__ *)v18, 10);
           ADAPTER_DISPLAY::RequestAsyncMonitorEventCallout(*(_QWORD *)(a1 + 3232), a2, 10, v8, 1, a7, 0);
 LABEL_49:
           DxgkInvalidateQdcCache();
@@ -134,7 +134,7 @@ LABEL_49:
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 6461;
           }
-          v34 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, v18, 11);
+          v34 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, (struct HDXGMONITOR__ *)v18, 11);
           goto LABEL_66;
       }
       if ( (_DWORD)v11 != 12 )
@@ -150,7 +150,7 @@ LABEL_71:
         WdLogGlobalForLineNumber = 6472;
       }
       v24 = 12;
-      v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, v18, 12);
+      v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, (struct HDXGMONITOR__ *)v18, 12);
       v37 = a7;
       v36 = 0;
     }
@@ -225,9 +225,9 @@ LABEL_19:
           v19 = (_QWORD *)(*(_QWORD *)(v17 + 120) + 24LL);
           if ( (_QWORD *)*v19 != v19 )
           {
-            v18 = (struct HDXGMONITOR__ *)(*v19 - 8LL);
+            v18 = *v19 - 8LL;
           }
-          if ( !v18 || (v20 = *((_DWORD *)v18 + 6), v20 == -1) )
+          if ( !v18 || (v20 = *(_DWORD *)(v18 + 24), v20 == -1) )
           {
             WdLogSingleEntry1(2LL, v17);
             WdLogGlobalForLineNumber = 6237;
@@ -240,7 +240,7 @@ LABEL_19:
         {
           v20 = a2;
         }
-        v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, v20, v18, v11);
+        v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, v20, (struct HDXGMONITOR__ *)v18, v11);
         if ( !(*(_DWORD *)(v17 + 536) | (unsigned int)v11)
           && !*(_BYTE *)(a1 + 3129)
           && (unsigned __int64)(v8 - 1) <= 4
@@ -303,7 +303,7 @@ LABEL_19:
         goto LABEL_50;
       }
       v24 = 1;
-      v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, v18, 1);
+      v15 = VIDPN_MGR::OnMonitorConnectionChanged(v17, a2, (struct HDXGMONITOR__ *)v18, 1);
       if ( *(_DWORD *)(v17 + 536) )
       {
         goto LABEL_86;
@@ -316,7 +316,7 @@ LABEL_85:
     ADAPTER_DISPLAY::RequestAsyncMonitorEventCallout(*(_QWORD *)(a1 + 3232), a2, v25, v8, v36, v37, 0);
     goto LABEL_86;
   }
-  WdLogSingleEntry0(2LL);
+  WdLogSingleEntry0(2LL, a2, a3);
   WdLogGlobalForLineNumber = 6185;
   v15 = -1071775742;
 LABEL_87:

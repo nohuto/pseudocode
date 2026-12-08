@@ -42,12 +42,12 @@ void __fastcall SystemSettings::Personalization::TouchKeyboardCustomThemeSinglet
   unsigned int *v16; // r8
   unsigned int v17; // r9d
   SystemSettings::Personalization *v18; // rcx
-  int unused; // eax
+  unsigned int unused; // eax
   unsigned int *v20; // r8
   unsigned int v21; // r9d
   const unsigned __int16 *v22; // r8
   unsigned int v23; // r9d
-  const wchar_t **v24; // rax
+  char *v24; // rax
   SystemSettings::Personalization *v25; // rcx
   HSTRING *v26; // r8
   unsigned int v27; // ebx
@@ -286,13 +286,13 @@ LABEL_13:
   {
     if ( !*((_BYTE *)qword_180420308 + 208) )
     {
-      v24 = (const wchar_t **)&SystemSettings::Personalization::preBakedTextInputThemeListLight;
+      v24 = SystemSettings::Personalization::preBakedTextInputThemeListLight;
       if ( !IsAppLightTheme )
       {
-        v24 = (const wchar_t **)&SystemSettings::Personalization::preBakedTextInputThemeListDark;
+        v24 = SystemSettings::Personalization::preBakedTextInputThemeListDark;
       }
       unused = SystemSettings::Personalization::GetMicrophoneItemBackgroundColor(
-                 &v24[18 * (unsigned int)SystemSettings::Personalization::c_textinputCustomThemeIndex],
+                 (const wchar_t **)&v24[144 * (unsigned int)SystemSettings::Personalization::c_textinputCustomThemeIndex],
                  qword_180420308,
                  (__int64)v22,
                  v23);

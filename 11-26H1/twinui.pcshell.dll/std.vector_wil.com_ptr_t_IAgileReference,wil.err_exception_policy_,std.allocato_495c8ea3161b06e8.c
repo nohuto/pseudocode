@@ -18,15 +18,15 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
         __int64 *a3)
 {
   unsigned __int64 v3; // rsi
-  __int64 v5; // rdi
+  signed __int64 v5; // rdi
   __int64 *v6; // rbx
-  __int64 v7; // rax
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
   __int64 size_of; // rax
   __int64 *v13; // r14
-  __int64 *v14; // r13
+  HSTRING_HEADER *v14; // r13
   __int64 *v15; // rdi
   __int64 *v16; // r8
   __int64 *v17; // rcx
@@ -37,8 +37,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
   __int64 *v22; // rcx
   __int64 v23; // rax
   _QWORD v25[3]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 *v26; // [rsp+38h] [rbp-40h]
-  __int64 *v27; // [rsp+40h] [rbp-38h]
+  HSTRING_HEADER *v26; // [rsp+38h] [rbp-40h]
+  char *v27; // [rsp+40h] [rbp-38h]
 
   v3 = 0x1FFFFFFFFFFFFFFFLL;
   v5 = a2 - *a1;
@@ -63,9 +63,9 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
   v25[0] = a1;
   v13 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
   v25[2] = v3;
-  v14 = &v13[v5];
-  v15 = v14 + 1;
-  v27 = v14 + 1;
+  v14 = (HSTRING_HEADER *)&v13[v5];
+  v15 = (__int64 *)&v14->Reserved.Reserved2[8];
+  v27 = &v14->Reserved.Reserved2[8];
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
     v14,
     a3);
@@ -95,7 +95,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>>(v17, v17);
     v22 = a1[1];
-    v26 = v13;
+    v26 = (HSTRING_HEADER *)v13;
     while ( v6 != v22 )
     {
       v23 = *v6;
@@ -114,5 +114,5 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IAgileReference,wil::err_exceptio
     v9,
     v3);
   std::vector<wil::com_ptr_t<IDCompThumbnail,wil::err_returncode_policy>>::_Reallocation_guard::~_Reallocation_guard((__int64)v25);
-  return v14;
+  return (__int64 *)v14;
 }

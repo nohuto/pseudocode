@@ -43,7 +43,7 @@ __int64 __fastcall LdrpFindLoadedDllInternal(UNICODE_STRING *p_String1, __int64 
     String1 = 0LL;
     if ( !p_String1 )
     {
-      LdrpGetBaseNameFromFullName(0LL, (__int64)&String1);
+      LdrpGetBaseNameFromFullName(0LL, &String1);
       p_String1 = &String1;
     }
     v9 = LdrpHashUnicodeString(&p_String1->Length);
@@ -96,7 +96,7 @@ __int64 __fastcall LdrpFindLoadedDllInternal(UNICODE_STRING *p_String1, __int64 
     *(_OWORD *)BaseAddress = 0LL;
     if ( (a5 & 0x200) != 0 )
     {
-      v15 = LdrpResolveDllName((__m128i *)p_String1, &v19, (__int64)&String1, BaseAddress, a5);
+      v15 = LdrpResolveDllName((__m128i *)p_String1, &v19, &String1, BaseAddress, a5);
     }
     else
     {

@@ -51,9 +51,9 @@ void __fastcall NtfsSendUnusedClustersHint(_QWORD *a1, LONGLONG a2, unsigned int
   LONGLONG LargeVbn; // [rsp+50h] [rbp-48h] BYREF
   __int64 v36; // [rsp+58h] [rbp-40h]
   __int64 v37; // [rsp+60h] [rbp-38h]
-  __int64 v38; // [rsp+A0h] [rbp+8h]
+  _QWORD *v38; // [rsp+A0h] [rbp+8h]
 
-  v38 = (__int64)a1;
+  v38 = a1;
   v6 = a3;
   v8 = a1;
   v36 = a1[13];
@@ -72,7 +72,7 @@ void __fastcall NtfsSendUnusedClustersHint(_QWORD *a1, LONGLONG a2, unsigned int
         McTemplateU0ppd_EtwWriteTransfer((__int64)a1, &delnotify_c196, v36, a2, a3);
       }
     }
-    else if ( (a1[2] & 0x100000LL) == 0
+    else if ( (a1[2] & 0x100000) == 0
            && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x40) != 0 )
     {
       McTemplateU0p_EtwWriteTransfer((__int64)a1, &delnotify_c206, v36);
@@ -146,20 +146,20 @@ void __fastcall NtfsSendUnusedClustersHint(_QWORD *a1, LONGLONG a2, unsigned int
     if ( !a2 )
     {
       v37 = 0xD30039016CLL;
-      NtfsAttachCorruptionSimple(v38, 1u, 2050, 0xD30039016CLL, 0);
-      NtfsAttachRepairInfoPriv(v38, 0, 0LL, 0xD30039016CLL);
+      NtfsAttachCorruptionSimple((__int64)v38, 1u, 2050, 0xD30039016CLL, 0);
+      NtfsAttachRepairInfoPriv((__int64)v38, 0, 0LL, 0xD30039016CLL);
       if ( NtfsStatusDebugFlags )
       {
-        NtfsStatusTraceAndDebugInternal(v38, 0xC0000032, 0x39016Cu);
+        NtfsStatusTraceAndDebugInternal((__int64)v38, 0xC0000032, 0x39016Cu);
       }
-      NtfsRaiseStatusInternal(v38, -1073741774, 0, 0, 3735916LL);
+      NtfsRaiseStatusInternal((__int64)v38, -1073741774, 0, 0, 3735916LL);
     }
     a1 = a5;
     if ( !*a5 )
     {
       if ( FsRtlAddBaseMcbEntryEx((PBASE_MCB)(*((_QWORD *)*a4 + 3) + 16LL), a2, a2, v6) >= 0 )
       {
-        if ( (*(_DWORD *)(v38 + 16) & 0x100000) == 0
+        if ( (v38[2] & 0x100000) == 0
           && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x40) != 0 )
         {
           LODWORD(v31) = v6;
@@ -170,15 +170,14 @@ void __fastcall NtfsSendUnusedClustersHint(_QWORD *a1, LONGLONG a2, unsigned int
         v12[6] += 16;
         *(_QWORD *)(*((_QWORD *)*a4 + 3) + 48LL) += v6;
 LABEL_16:
-        v8 = (_QWORD *)v38;
+        v8 = v38;
         goto LABEL_17;
       }
       a1 = a5;
     }
     *(_BYTE *)a1 = 1;
-    v8 = (_QWORD *)v38;
-    if ( (*(_DWORD *)(v38 + 16) & 0x100000) != 0
-      || (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x40) == 0 )
+    v8 = v38;
+    if ( (v38[2] & 0x100000) != 0 || (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x40) == 0 )
     {
       goto LABEL_18;
     }

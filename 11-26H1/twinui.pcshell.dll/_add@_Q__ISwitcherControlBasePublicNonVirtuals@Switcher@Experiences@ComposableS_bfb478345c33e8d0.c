@@ -15,14 +15,14 @@ _QWORD *__fastcall _add__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Exper
         _QWORD *a2,
         __int64 a3)
 {
-  __int64 v6; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v6; // [rsp+38h] [rbp+10h]
 
   *a2 = 0LL;
-  v6 = __abi_winrt_cast_to(
-         0,
-         a1,
-         (__int64)&_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__);
-  LODWORD(a3) = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD *))(*(_QWORD *)v6 + 320LL))(v6, a3, a2);
+  v6 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            a1,
+                            (__int64)&_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  LODWORD(a3) = ((__int64 (__fastcall *)(struct IUnknown *, __int64, _QWORD *))v6->lpVtbl[13].AddRef)(v6, a3, a2);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
   __abi_ThrowIfFailed(a3);
   return a2;

@@ -80,7 +80,7 @@ __int64 __fastcall CTasksFolder::CallBack(
     {
       ppvOut = 0LL;
       v12 = IUnknown_QueryService(v11, &IID_IVerifyingTrust, &GUID_00000000_0000_0000_c000_000000000046, &ppvOut);
-      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppvOut);
+      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&ppvOut);
       v10 = v12 >= 0;
     }
     memset(&v29, 0, sizeof(v29));

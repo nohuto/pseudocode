@@ -9,12 +9,12 @@
  *     SmpWaitForSingleSubSys
  */
 
-NTSTATUS __fastcall SmpSbCreateSession(int a1, void *a2, __int128 *a3, __int64 a4, _OWORD *a5)
+NTSTATUS __fastcall SmpSbCreateSession(int a1, void *a2, _RTL_USER_PROCESS_INFORMATION *a3, __int64 a4, _OWORD *a5)
 {
-  int v5; // eax
+  ULONG SubSystemType; // eax
   volatile signed __int32 *v8; // rax
   volatile signed __int32 *v9; // rbx
-  int v10; // edi
+  NTSTATUS v10; // edi
   __int128 v11; // xmm0
   __int128 v12; // xmm1
   __int128 v13; // xmm0
@@ -26,10 +26,10 @@ NTSTATUS __fastcall SmpSbCreateSession(int a1, void *a2, __int128 *a3, __int64 a
   NTSTATUS v19; // ebx
   int v20; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v21; // [rsp+48h] [rbp-B8h]
-  int v22; // [rsp+50h] [rbp-B0h]
+  ULONG v22; // [rsp+50h] [rbp-B0h]
   _PORT_MESSAGE LpcReply; // [rsp+60h] [rbp-A0h] BYREF
   int v24; // [rsp+88h] [rbp-78h]
-  int v25; // [rsp+8Ch] [rbp-74h]
+  NTSTATUS v25; // [rsp+8Ch] [rbp-74h]
   signed __int32 v26; // [rsp+90h] [rbp-70h]
   HANDLE TargetHandle[2]; // [rsp+98h] [rbp-68h] BYREF
   HANDLE SourceHandle[2]; // [rsp+A8h] [rbp-58h] BYREF
@@ -42,10 +42,10 @@ NTSTATUS __fastcall SmpSbCreateSession(int a1, void *a2, __int128 *a3, __int64 a
   __int128 v35; // [rsp+110h] [rbp+10h]
   HANDLE ThreadHandle; // [rsp+1B0h] [rbp+B0h] BYREF
 
-  v5 = *((_DWORD *)a3 + 18);
+  SubSystemType = a3->ImageInformation.SubSystemType;
   v20 = 1;
   v21 = 0LL;
-  v22 = v5;
+  v22 = SubSystemType;
   v8 = SmpSearchKnownSubSysDatabase(a1, (__int64)&v20);
   v9 = v8;
   if ( v8 )
@@ -55,27 +55,27 @@ NTSTATUS __fastcall SmpSbCreateSession(int a1, void *a2, __int128 *a3, __int64 a
     {
       goto LABEL_11;
     }
-    v11 = *a3;
+    v11 = *(_OWORD *)&a3->Length;
     v34 = 0;
-    v12 = a3[1];
+    v12 = *(_OWORD *)&a3->ThreadHandle;
     *(_OWORD *)TargetHandle = v11;
-    v13 = a3[2];
+    v13 = *(_OWORD *)&a3->ClientId.UniqueThread;
     *(_OWORD *)SourceHandle = v12;
-    v14 = a3[3];
+    v14 = *(_OWORD *)&a3->ImageInformation.ZeroBits;
     v29 = v13;
-    v15 = a3[4];
+    v15 = *(_OWORD *)&a3->ImageInformation.CommittedStackSize;
     v30 = v14;
-    v16 = a3[5];
+    v16 = *(_OWORD *)&a3->ImageInformation.MajorOperatingSystemVersion;
     v31 = v15;
-    v33 = *((_QWORD *)a3 + 12);
+    v33 = *(_QWORD *)&a3->ImageInformation.ImageFileSize;
     v32 = v16;
     v35 = a5 ? *a5 : 0LL;
-    v10 = NtDuplicateObject(a2, *((HANDLE *)a3 + 1), *((HANDLE *)v9 + 4), &TargetHandle[1], 0x1FFFFFu, 0, 0);
+    v10 = NtDuplicateObject(a2, a3->ProcessHandle, *((HANDLE *)v9 + 4), &TargetHandle[1], 0x1FFFFFu, 0, 0);
     if ( v10 < 0 )
     {
       goto LABEL_11;
     }
-    v10 = NtDuplicateObject(a2, *((HANDLE *)a3 + 2), *((HANDLE *)v9 + 4), SourceHandle, 0x1FFFFFu, 0, 0);
+    v10 = NtDuplicateObject(a2, a3->ThreadHandle, *((HANDLE *)v9 + 4), SourceHandle, 0x1FFFFFu, 0, 0);
     if ( v10 >= 0 )
     {
       v17 = _InterlockedIncrement(v9 + 1);
@@ -99,11 +99,11 @@ LABEL_11:
     NtDuplicateObject(*((HANDLE *)v9 + 4), TargetHandle[1], 0LL, 0LL, 0, 0, 1u);
     goto LABEL_11;
   }
-  if ( *((_DWORD *)a3 + 18) != 1 )
+  if ( a3->ImageInformation.SubSystemType != 1 )
   {
     return STATUS_NO_SUCH_PACKAGE;
   }
-  result = NtDuplicateObject(a2, *((HANDLE *)a3 + 2), (HANDLE)0xFFFFFFFFFFFFFFFFLL, &ThreadHandle, 2u, 0, 0);
+  result = NtDuplicateObject(a2, a3->ThreadHandle, (HANDLE)0xFFFFFFFFFFFFFFFFLL, &ThreadHandle, 2u, 0, 0);
   if ( result >= 0 )
   {
     v19 = NtResumeThread(ThreadHandle, 0LL);

@@ -211,8 +211,9 @@ __int64 __fastcall EtwpStartLogger(__int64 a1, __int64 a2)
      || !*(_DWORD *)(a2 + 60)
      || (*(_DWORD *)(a2 + 112) & 2) != 0
      || _bittest((const signed __int32 *)(a2 + 64), 0x19u)
-     || *(_QWORD *)(a2 + 24) == SystemTraceControlGuid && *(_QWORD *)(a2 + 32) == 0x3969A8086000829ALL
-     || *(_QWORD *)(a2 + 24) == CKCLGuid && *(_QWORD *)(a2 + 32) == 0x74F156D0633E71AFLL
+     || *(_QWORD *)(a2 + 24) == *(_QWORD *)&SystemTraceControlGuid.Data1
+     && *(_QWORD *)(a2 + 32) == *(_QWORD *)SystemTraceControlGuid.Data4
+     || *(_QWORD *)(a2 + 24) == *(_QWORD *)&CKCLGuid.Data1 && *(_QWORD *)(a2 + 32) == *(_QWORD *)CKCLGuid.Data4
      || (v5 & 4) != 0) )
   {
     goto LABEL_57;
@@ -317,11 +318,13 @@ LABEL_57:
   }
   v15 = *(_QWORD *)(v4 + 712);
   v68 = v15;
-  if ( *(_QWORD *)&Uuid.Data1 == SystemTraceControlGuid && *(_QWORD *)Uuid.Data4 == 0x3969A8086000829ALL
-    || *(_QWORD *)&Uuid.Data1 == CKCLGuid && *(_QWORD *)Uuid.Data4 == 0x74F156D0633E71AFLL )
+  if ( *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&SystemTraceControlGuid.Data1
+    && *(_QWORD *)Uuid.Data4 == *(_QWORD *)SystemTraceControlGuid.Data4
+    || *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&CKCLGuid.Data1 && *(_QWORD *)Uuid.Data4 == *(_QWORD *)CKCLGuid.Data4 )
   {
     RtlFreeAnsiString(&DestinationString);
-    if ( *(_QWORD *)&Uuid.Data1 == SystemTraceControlGuid && *(_QWORD *)Uuid.Data4 == 0x3969A8086000829ALL )
+    if ( *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&SystemTraceControlGuid.Data1
+      && *(_QWORD *)Uuid.Data4 == *(_QWORD *)SystemTraceControlGuid.Data4 )
     {
       v59 = 0;
       v16 = L"NT Kernel Logger";
@@ -369,7 +372,8 @@ LABEL_95:
     FileName = -1073741801;
     goto LABEL_58;
   }
-  if ( *(_QWORD *)&Uuid.Data1 == AuditLoggerGuid && *(_QWORD *)Uuid.Data4 == 0x95D20E9D19317292uLL )
+  if ( *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&AuditLoggerGuid.Data1
+    && *(_QWORD *)Uuid.Data4 == *(_QWORD *)AuditLoggerGuid.Data4 )
   {
     v60 = 3;
     if ( (v5 & 0x1000000) != 0 )
@@ -393,7 +397,8 @@ LABEL_75:
     goto LABEL_95;
   }
   if ( !wcsicmp(DestinationString.Buffer, L"Eventlog-Security")
-    && (*(_QWORD *)&Uuid.Data1 != AuditLoggerGuid || *(_QWORD *)Uuid.Data4 != 0x95D20E9D19317292uLL) )
+    && (*(_QWORD *)&Uuid.Data1 != *(_QWORD *)&AuditLoggerGuid.Data1
+     || *(_QWORD *)Uuid.Data4 != *(_QWORD *)AuditLoggerGuid.Data4) )
   {
     goto LABEL_75;
   }
@@ -488,7 +493,7 @@ LABEL_99:
       goto LABEL_166;
     }
   }
-  if ( HeapGuid == *(_QWORD *)&Uuid.Data1 && *(_QWORD *)Uuid.Data4 == 0x4AA2F2756B3425A8LL )
+  if ( *(_QWORD *)&HeapGuid.Data1 == *(_QWORD *)&Uuid.Data1 && *(_QWORD *)HeapGuid.Data4 == *(_QWORD *)Uuid.Data4 )
   {
     v61 = 0;
   }
@@ -499,7 +504,7 @@ LABEL_99:
   if ( (*(_DWORD *)(a2 + 64) & 0x2000000) != 0 && v59 == 8 )
   {
     if ( *(int *)(a2 + 112) < 0
-      || (FileName = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL), FileName >= 0) )
+      || (FileName = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL), FileName >= 0) )
     {
       v25 = 2;
       v59 = 2;

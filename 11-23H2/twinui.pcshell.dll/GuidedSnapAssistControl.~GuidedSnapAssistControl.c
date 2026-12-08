@@ -15,11 +15,11 @@ void __fastcall GuidedSnapAssistControl::~GuidedSnapAssistControl(GuidedSnapAssi
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)this + 4);
   if ( *((_QWORD *)this + 3) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 3);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 3);
   }
   if ( *((_QWORD *)this + 2) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 2);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 2);
   }
   v2 = (std::_Ref_count_base *)*((_QWORD *)this + 1);
   if ( v2 )

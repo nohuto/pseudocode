@@ -20,7 +20,7 @@ char __fastcall anonymous_namespace_::IsAppsFolderEntryPresent(__int128 *a1)
   if ( *((_QWORD *)a1 + 1)
     && (v5 = 0LL,
         v6 = *a1,
-        AppsFolderItem = TryGetAppsFolderItem(&v7, (SecondaryTileIdentifierHelpers **)&v6, (__int64)&v5),
+        AppsFolderItem = TryGetAppsFolderItem(&v7, (SecondaryTileIdentifierHelpers **)&v6, (PROPVARIANT *)&v5),
         v1 = 1,
         *AppsFolderItem) )
   {

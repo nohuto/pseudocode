@@ -111,7 +111,7 @@ LABEL_8:
       }
       else
       {
-        v18 = KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 9), &KeActiveProcessors, (__int64)(v7 + 72));
+        v18 = KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 9), &KeActiveProcessors, (struct _KAFFINITY_EX *)(v7 + 72));
       }
       if ( !v18 )
       {

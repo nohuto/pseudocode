@@ -13,7 +13,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2)
 {
   _DWORD *v4; // rcx
-  _QWORD *v5; // r8
+  __int64 *v5; // r8
   __int64 result; // rax
   _DWORD *v7; // rcx
   _QWORD *v8; // r8

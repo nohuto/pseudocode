@@ -67,7 +67,7 @@ LONG __fastcall EtwpRealtimeUpdateConsumers(__int64 a1, __int64 a2, __int64 a3, 
       || (v22 = *(_QWORD *)(a1 + 688),
           v22 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 688), v21, v20)) )
     {
-      ExfReleasePushLock((_QWORD *)(a1 + 688));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 688));
     }
     KeAbPostRelease(a1 + 688);
     v23 = *(_QWORD *)(v19 + 40);
@@ -123,7 +123,7 @@ LONG __fastcall EtwpRealtimeUpdateConsumers(__int64 a1, __int64 a2, __int64 a3, 
       || (v13 = *(_QWORD *)(a1 + 688),
           v13 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 688), v12, v11)) )
     {
-      ExfReleasePushLock((_QWORD *)(a1 + 688));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 688));
     }
     KeAbPostRelease(a1 + 688);
     for ( i = *(_QWORD **)(a1 + 328); i != (_QWORD *)(a1 + 328); i = (_QWORD *)*i )

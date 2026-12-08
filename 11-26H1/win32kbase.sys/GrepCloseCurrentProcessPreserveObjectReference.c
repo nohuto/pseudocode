@@ -95,13 +95,13 @@ __int64 GrepCloseCurrentProcessPreserveObjectReference(void)
   v3 = *(_QWORD *)(W32GetSessionState(v1) + 88);
   if ( *(_DWORD *)(v3 + 3112) )
   {
-    v2 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v2) + 24);
+    v2 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
     v41 = *(int (**)(void))(v2 + 2800);
     if ( v41 )
     {
       if ( v41() >= 0 )
       {
-        v2 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v2) + 24);
+        v2 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
         v42 = *(void (**)(void))(v2 + 2808);
         if ( v42 )
         {

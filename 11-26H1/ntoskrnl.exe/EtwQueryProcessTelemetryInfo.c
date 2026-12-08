@@ -62,7 +62,7 @@ __int64 __fastcall EtwQueryProcessTelemetryInfo(
   unsigned int *v28; // rcx
   _DWORD *v29; // rcx
   __int64 v30; // rbx
-  char *v31; // rcx
+  _DWORD *v31; // rcx
   char *v32; // rbx
   int v33; // eax
   int *v34; // rcx
@@ -129,7 +129,7 @@ __int64 __fastcall EtwQueryProcessTelemetryInfo(
     {
       KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v59);
       EtwpQueryProcessOtherInfo(BugCheckParameter1, (__int64)&v51);
-      EtwpQueryProcessCommandLine(BugCheckParameter1, (__int64)P);
+      EtwpQueryProcessCommandLine(BugCheckParameter1, (UNICODE_STRING *)P);
       KiUnstackDetachProcess((__int64)v59, 0);
       ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(BugCheckParameter1 + 488));
       v9 = v51;
@@ -291,7 +291,7 @@ __int64 __fastcall EtwQueryProcessTelemetryInfo(
           Destination[18] = 96;
         }
         v30 = (unsigned int)Lengtha;
-        v31 = (char *)(Destination + 24);
+        v31 = Destination + 24;
         if ( a4 )
         {
           RtlCopyToUser(v31, Source, (unsigned int)Lengtha);

@@ -14,14 +14,14 @@
 __int64 __fastcall CFontPropertySetStg::Release(CFontPropertySetStg *this)
 {
   unsigned __int32 v2; // edi
-  __int64 *v4; // rcx
+  IUnknown *v4; // rcx
 
   v2 = _InterlockedDecrement((volatile signed __int32 *)this + 6);
   if ( v2 == *((_DWORD *)this + 7) )
   {
     _InterlockedIncrement((volatile signed __int32 *)this + 6);
-    v4 = (__int64 *)((char *)this + 40);
-    if ( *v4 )
+    v4 = (IUnknown *)((char *)this + 40);
+    if ( v4->lpVtbl )
     {
       _InterlockedDecrement((volatile signed __int32 *)this + 7);
       SafeRelease<IUpdatableItemSet>(v4);

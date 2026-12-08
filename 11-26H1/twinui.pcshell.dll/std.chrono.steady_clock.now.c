@@ -32,7 +32,7 @@
  *     <none>
  */
 
-__int64 *__fastcall std::chrono::steady_clock::now(__int64 *a1)
+__int64 *__fastcall std::chrono::steady_clock::now(RTL_SRWLOCK *a1)
 {
   __int64 perf_frequency; // rdi
   __int64 perf_counter; // rax
@@ -48,11 +48,11 @@ __int64 *__fastcall std::chrono::steady_clock::now(__int64 *a1)
   {
     if ( perf_frequency == 24000000 )
     {
-      *a1 = 1000000000 * (perf_counter / 24000000) + 1000000000 * (perf_counter % 24000000) / 24000000;
-      return a1;
+      a1->Ptr = (PVOID)(1000000000 * (perf_counter / 24000000) + 1000000000 * (perf_counter % 24000000) / 24000000);
+      return (__int64 *)a1;
     }
     v4 = 1000000000 * (perf_counter / perf_frequency) + 1000000000 * (perf_counter % perf_frequency) / perf_frequency;
   }
-  *a1 = v4;
-  return a1;
+  a1->Ptr = (PVOID)v4;
+  return (__int64 *)a1;
 }

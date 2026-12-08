@@ -9,7 +9,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::UI::Core::ICoreWindowFactory,Microsoft::WRL::CloakedIid<CWrlLightweightHandlerServer>,Microsoft::WRL::CloakedIid<IConfigureWindowFactory>,Microsoft::WRL::CloakedIid<ICoreWindowFactoryPriv>>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
+        struct _GUID *a2,
         _QWORD *a3)
 {
   BOOL IsEqualGUID; // eax
@@ -25,10 +25,10 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v13; // r10
   __int64 v14; // r11
 
-  if ( *a2 != -852941984
-    || a2[1] != *(_DWORD *)&GUID_cd292360_2763_4085_8a9f_74b224a29175.Data2
-    || a2[2] != *(_DWORD *)GUID_cd292360_2763_4085_8a9f_74b224a29175.Data4
-    || a2[3] != *(_DWORD *)&GUID_cd292360_2763_4085_8a9f_74b224a29175.Data4[4] )
+  if ( a2->Data1 != -852941984
+    || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_cd292360_2763_4085_8a9f_74b224a29175.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_cd292360_2763_4085_8a9f_74b224a29175.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_cd292360_2763_4085_8a9f_74b224a29175.Data4[4] )
   {
     IsEqualGUID = InlineIsEqualGUID(a2, &GUID_00000003_0000_0000_c000_000000000046);
     v7 = 0;

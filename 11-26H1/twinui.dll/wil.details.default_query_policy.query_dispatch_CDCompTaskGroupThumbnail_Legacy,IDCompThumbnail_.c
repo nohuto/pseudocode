@@ -19,7 +19,7 @@ __int64 __fastcall wil::details::default_query_policy::query_dispatch<CDCompTask
   _DWORD *v5; // r10
   int CanCastTo; // ebx
   _QWORD *v7; // r8
-  _DWORD *v8; // r10
+  struct _GUID *v8; // r10
   __int64 v9; // r9
   int v10; // r11d
 

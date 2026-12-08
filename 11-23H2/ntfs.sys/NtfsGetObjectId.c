@@ -12,7 +12,7 @@
 __int64 __fastcall NtfsGetObjectId(_LIST_ENTRY *a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rbx
-  __int64 FileObject; // rdx
+  _FILE_OBJECT *FileObject; // rdx
   int v6; // ebp
   _IRP *MasterIrp; // rax
   signed int ObjectIdInternal; // eax
@@ -27,7 +27,7 @@ __int64 __fastcall NtfsGetObjectId(_LIST_ENTRY *a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v14 = 0LL;
   v16 = 0LL;
-  FileObject = (__int64)CurrentStackLocation->FileObject;
+  FileObject = CurrentStackLocation->FileObject;
   v6 = 1;
   v13[0] = 0LL;
   v15 = 0LL;

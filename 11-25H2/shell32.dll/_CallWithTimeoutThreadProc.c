@@ -34,7 +34,7 @@ __int64 __fastcall CallWithTimeoutThreadProc(HANDLE *lpThreadParameter, __int64 
   }
   else
   {
-    v4((CGetVolumeNameForVolumeMountPointParams *)lpThreadParameter);
+    ((void (__fastcall *)(HANDLE *, __int64, __int64))v4)(lpThreadParameter, a2, a3);
   }
   if ( !SetEvent(lpThreadParameter[2]) )
   {

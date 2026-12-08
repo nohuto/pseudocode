@@ -45,7 +45,7 @@ PVOID __fastcall ExAllocateHeapPool(
   ULONG_PTR v6; // rdi
   unsigned int v7; // ebx
   ULONG_PTR v9; // rsi
-  unsigned __int32 v10; // r8d
+  unsigned int v10; // r8d
   unsigned __int64 v11; // r10
   int v12; // r15d
   POOL_TYPE v13; // r14d
@@ -80,7 +80,7 @@ PVOID __fastcall ExAllocateHeapPool(
   __int64 v42; // rbx
   int v43; // eax
   __int64 v44; // r13
-  ULONG_PTR v45; // rdi
+  _SLIST_ENTRY *v45; // rdi
   __int64 v47; // rcx
   unsigned int v48; // eax
   __int64 v49; // rcx
@@ -117,7 +117,7 @@ PVOID __fastcall ExAllocateHeapPool(
   _QWORD *LimitEntry; // rax
   unsigned __int64 OldIrql; // rsi
   unsigned __int64 v82; // r8
-  unsigned __int64 HeapSpecialPool; // rax
+  void *HeapSpecialPool; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -136,7 +136,7 @@ PVOID __fastcall ExAllocateHeapPool(
   __int64 *v99; // [rsp+48h] [rbp-79h]
   __int64 v100; // [rsp+48h] [rbp-79h]
   __int64 v101; // [rsp+48h] [rbp-79h]
-  unsigned __int64 v102; // [rsp+50h] [rbp-71h]
+  _SLIST_ENTRY *v102; // [rsp+50h] [rbp-71h]
   int v103; // [rsp+58h] [rbp-69h] BYREF
   _SLIST_ENTRY **p_Next; // [rsp+60h] [rbp-61h] BYREF
   _SLIST_ENTRY *v105; // [rsp+68h] [rbp-59h] BYREF
@@ -203,12 +203,12 @@ LABEL_6:
      && ((unsigned int)ExCheckSingleFilter(v15, MmSpecialPoolTag) || v82 >= v9 + 16 && v82 < v9 + 32)
      || (v14 & 1) != 0) )
   {
-    HeapSpecialPool = ExAllocateHeapSpecialPool(v13, v9, v15);
-    v11 = HeapSpecialPool;
+    HeapSpecialPool = (void *)ExAllocateHeapSpecialPool(v13, v9, v15);
+    v11 = (unsigned __int64)HeapSpecialPool;
     if ( HeapSpecialPool )
     {
       _InterlockedIncrement(&ExpSpecialAllocations);
-      return (PVOID)HeapSpecialPool;
+      return HeapSpecialPool;
     }
     v5 = 0LL;
   }
@@ -264,7 +264,7 @@ LABEL_156:
     if ( v54 < v9 )
     {
 LABEL_190:
-      v45 = (ULONG_PTR)v5;
+      v45 = v5;
       if ( !v11 )
       {
         goto LABEL_192;
@@ -287,7 +287,7 @@ LABEL_191:
       Heap = RtlpHpSegAlloc(v67, v54, v54, v54, ((unsigned int)v13 >> 9) & 2);
     }
     v56 = Heap;
-    v102 = Heap;
+    v102 = (_SLIST_ENTRY *)Heap;
     if ( !Heap )
     {
       v45 = 0LL;
@@ -295,7 +295,7 @@ LABEL_191:
     }
     if ( !(unsigned int)ExpAddTagForBigPages(Heap, v15, v54, v13, 0, 0) )
     {
-      v11 = v102;
+      v11 = (unsigned __int64)v102;
       v5 = 0LL;
       v45 = 0LL;
       goto LABEL_191;
@@ -370,7 +370,7 @@ LABEL_102:
             *(_DWORD *)(v63 + PoolTrackTable) = v15;
             *(_DWORD *)v65 = v15;
           }
-          KxReleaseQueuedSpinLock((signed __int64)&v110);
+          KxReleaseQueuedSpinLock(&v110);
           OldIrql = v110.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -387,7 +387,7 @@ LABEL_102:
               SchedulerAssist[5] &= v87;
               if ( v88 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -506,11 +506,7 @@ LABEL_136:
       {
         goto LABEL_136;
       }
-      if ( (int)((__int64 (__fastcall *)(__int64, _QWORD, __int64, _SLIST_ENTRY **))CLFS_LSN_NULL_EXT)(
-                  v18,
-                  0LL,
-                  1LL,
-                  &v105) < 0 )
+      if ( ((int (__fastcall *)(__int64, _QWORD, __int64, _SLIST_ENTRY **))CLFS_LSN_NULL_EXT)(v18, 0LL, 1LL, &v105) < 0 )
       {
         goto LABEL_169;
       }
@@ -629,11 +625,11 @@ LABEL_106:
       {
         *(_BYTE *)(v92 + 2) ^= (*(_BYTE *)(v92 + 2) ^ v97) & 0xF;
         if ( (_WORD)v97 != 1
-          || (int)((__int64 (__fastcall *)(__int64, unsigned __int64, __int64, unsigned __int64))CLFS_LSN_NULL_EXT)(
-                    v18,
-                    v32,
-                    2LL,
-                    v92 + 16) < 0 )
+          || ((int (__fastcall *)(__int64, unsigned __int64, __int64, unsigned __int64))CLFS_LSN_NULL_EXT)(
+               v18,
+               v32,
+               2LL,
+               v92 + 16) < 0 )
         {
           RtlpHpFreeHeap((_DWORD *)v18, v32, v22, 0LL, 0LL);
           goto LABEL_169;
@@ -716,7 +712,7 @@ LABEL_50:
           *(_DWORD *)(v42 + PoolTrackTable) = v116;
           *(_DWORD *)v44 = v116;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v77 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -730,7 +726,7 @@ LABEL_50:
             v95[5] &= v96;
             if ( v88 )
             {
-              KiRemoveSystemWorkPriorityKick(v94);
+              KiRemoveSystemWorkPriorityKick((__int64)v94);
             }
           }
         }
@@ -770,18 +766,18 @@ LABEL_57:
   {
     *(_QWORD *)(v32 + 8) = ExpPoolQuotaCookie ^ v32;
   }
-  v45 = v32 + 16;
+  v45 = (_SLIST_ENTRY *)(v32 + 16);
 LABEL_61:
   if ( v12 )
   {
     if ( v45 )
     {
-      return (PVOID)v45;
+      return v45;
     }
   }
   else
   {
-    ExFreeHeapPool(v45);
+    ExFreeHeapPool((ULONG_PTR)v45);
     v45 = 0LL;
   }
 LABEL_192:
@@ -789,5 +785,5 @@ LABEL_192:
   {
     RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
   }
-  return (PVOID)v45;
+  return v45;
 }

@@ -279,7 +279,7 @@ LABEL_76:
       }
 LABEL_81:
       _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&v6->Type + 4256LL), 3u);
-      NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)v6);
+      NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), v6);
       return v22;
     }
     v25 = 37;

@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v10; // rcx
   const struct _GUID *v11; // rcx
   const struct _GUID *v12; // rcx
-  _DWORD *v13; // r10
+  struct _GUID *v13; // r10
 
   if ( InlineIsEqualGUID(a2, &GUID_e5249a4e_d659_4443_a969_cb3fb223848c) )
   {

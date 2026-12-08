@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall std::call_once__lambda_6398bdcb35f3f5d1df35d6a197e92527___(_RTL_RUN_ONCE *a1, __int64 a2)
 {
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   _RTL_RUN_ONCE *v5; // [rsp+20h] [rbp-38h] BYREF
   __int64 v6; // [rsp+28h] [rbp-30h]
   __int64 v7; // [rsp+30h] [rbp-28h] BYREF
@@ -29,8 +29,8 @@ void __fastcall std::call_once__lambda_6398bdcb35f3f5d1df35d6a197e92527___(_RTL_
   {
     v5 = a1;
     v6 = 4LL;
-    v4 = winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>(&v7);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a2 + 40LL), v4);
+    v4 = (struct IUnknown *)winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>(&v7);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(*(_QWORD *)a2 + 40LL), v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     LODWORD(v6) = 0;
     std::_Init_once_completer::~_Init_once_completer((std::_Init_once_completer *)&v5);

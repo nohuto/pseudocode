@@ -457,7 +457,7 @@ LABEL_30:
               *(_QWORD *)(*(v19 - 4) + 72) = 0LL;
               IoQueueWorkItem(
                 *(PIO_WORKITEM *)(*(v19 - 4) + 64),
-                RaAcquirePowerRefWorkRoutine,
+                (PIO_WORKITEM_ROUTINE)RaAcquirePowerRefWorkRoutine,
                 CriticalWorkQueue,
                 (PVOID)(*(v19 - 4) + 64));
             }

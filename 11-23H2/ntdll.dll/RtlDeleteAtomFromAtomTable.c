@@ -14,7 +14,7 @@ NTSTATUS RtlDeleteAtomFromAtomTable(PVOID AtomTableHandle, RTL_ATOM Atom)
   NTSTATUS v4; // ebx
   _RTL_HANDLE_TABLE_ENTRY *v5; // rax
 
-  if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
+  if ( !RtlpLockAtomTable((_RTL_SRWLOCK *)AtomTableHandle) )
   {
     return STATUS_INVALID_PARAMETER;
   }

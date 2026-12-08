@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<CAppointmentHostedWindowActivationInfo
         __int64 *a2)
 {
   __int64 v2; // rdi
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   _DWORD *v5; // rcx
   int CanCastTo; // edi
 

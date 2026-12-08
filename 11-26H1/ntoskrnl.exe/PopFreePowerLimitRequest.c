@@ -25,8 +25,8 @@ _QWORD *__fastcall PopFreePowerLimitRequest(_QWORD *P)
   unsigned int i; // ebp
   char v4; // bp
   _QWORD *v5; // rax
-  PVOID *v6; // rcx
-  __int64 v7; // rcx
+  _QWORD **v6; // rcx
+  struct _DEVICE_OBJECT *v7; // rcx
   __int64 v8; // rcx
   _QWORD *v9; // rax
   _QWORD *v10; // rcx
@@ -70,7 +70,7 @@ _QWORD *__fastcall PopFreePowerLimitRequest(_QWORD *P)
     {
       goto LABEL_30;
     }
-    v6 = (PVOID *)P[1];
+    v6 = (_QWORD **)P[1];
     if ( *v6 != P )
     {
       goto LABEL_30;
@@ -80,7 +80,7 @@ _QWORD *__fastcall PopFreePowerLimitRequest(_QWORD *P)
     P[8] = 0LL;
     if ( (_QWORD *)v2[2] == v2 + 2 )
     {
-      v7 = v2[7];
+      v7 = (struct _DEVICE_OBJECT *)v2[7];
       if ( !v7 )
       {
 LABEL_16:

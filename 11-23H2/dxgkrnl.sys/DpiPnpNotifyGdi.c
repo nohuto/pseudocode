@@ -8,11 +8,17 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall DpiPnpNotifyGdi(__int64 a1, unsigned __int8 a2, __int64 a3, __int64 a4, char a5, __int64 a6)
+__int64 __fastcall DpiPnpNotifyGdi(
+        struct _DEVICE_OBJECT *a1,
+        unsigned __int8 a2,
+        __int64 a3,
+        __int64 a4,
+        char a5,
+        __int64 a6)
 {
   __int64 v9; // rax
   __int64 v10; // r8
-  __int64 v12; // rcx
+  _BYTE *DeviceExtension; // rcx
   __int128 v13; // [rsp+38h] [rbp-61h] BYREF
   __int128 v14; // [rsp+48h] [rbp-51h]
   _DWORD v15[2]; // [rsp+60h] [rbp-39h] BYREF
@@ -29,12 +35,14 @@ __int64 __fastcall DpiPnpNotifyGdi(__int64 a1, unsigned __int8 a2, __int64 a3, _
   v14 = 0LL;
   if ( a1
     && !a2
-    && (v12 = *(_QWORD *)(a1 + 64), *((_QWORD *)&v13 + 1) = *(_QWORD *)(v12 + 152), *(_DWORD *)(v12 + 16) == 1953656900)
-    && *(_DWORD *)(v12 + 20) == 2 )
+    && (DeviceExtension = a1->DeviceExtension,
+        *((_QWORD *)&v13 + 1) = *((_QWORD *)DeviceExtension + 19),
+        *((_DWORD *)DeviceExtension + 4) == 1953656900)
+    && *((_DWORD *)DeviceExtension + 5) == 2 )
   {
-    BYTE12(v14) = *(_BYTE *)(v12 + 3920) >> 7;
-    BYTE14(v14) = *(_DWORD *)(v12 + 4000) == 3;
-    v9 = *(_QWORD *)(v12 + 2672);
+    BYTE12(v14) = DeviceExtension[3920] >> 7;
+    BYTE14(v14) = *((_DWORD *)DeviceExtension + 1000) == 3;
+    v9 = *((_QWORD *)DeviceExtension + 334);
   }
   else
   {
@@ -42,7 +50,7 @@ __int64 __fastcall DpiPnpNotifyGdi(__int64 a1, unsigned __int8 a2, __int64 a3, _
   }
   *(_QWORD *)&v14 = a2;
   LODWORD(v13) = 7;
-  if ( !a1 || (BYTE13(v14) = 1, qword_1C0140740 != a1) )
+  if ( !a1 || (BYTE13(v14) = 1, (struct _DEVICE_OBJECT *)qword_1C0140740 != a1) )
   {
     BYTE13(v14) = 0;
   }

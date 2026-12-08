@@ -43,7 +43,7 @@ __int64 __fastcall NtUserDrawCaptionTemp(
   __int64 v22; // rdx
   void *v24[2]; // [rsp+40h] [rbp-C8h] BYREF
   __int64 v25; // [rsp+50h] [rbp-B8h]
-  __int128 v26; // [rsp+60h] [rbp-A8h] BYREF
+  struct tagRECT v26; // [rsp+60h] [rbp-A8h] BYREF
   ULONG_PTR BugCheckParameter2[4]; // [rsp+70h] [rbp-98h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+90h] [rbp-78h] BYREF
   ULONG_PTR v29[2]; // [rsp+A0h] [rbp-68h] BYREF
@@ -82,32 +82,32 @@ __int64 __fastcall NtUserDrawCaptionTemp(
   tagTLBLOCK::_unnamed_type_list_::_unnamed_type_list_((tagTLBLOCK::_unnamed_type_list_ *)BugCheckParameter2);
   v30 = (RECT)*UmpDetail::ReadFromUser<tagRECT>(&v26, a3);
   v26 = 0LL;
-  LODWORD(v26) = RtlReadULongFromUser(a6);
+  v26.left = RtlReadULongFromUser(a6);
   ULong64FromUser = RtlReadULong64FromUser(a6 + 2);
   v17 = (const void *)ULong64FromUser;
-  *((_QWORD *)&v26 + 1) = ULong64FromUser;
-  *(_OWORD *)v24 = v26;
+  *(_QWORD *)&v26.right = ULong64FromUser;
+  *(struct tagRECT *)v24 = v26;
   if ( ULong64FromUser )
   {
     if ( (ULong64FromUser & 1) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    v18 = ULong64FromUser + (unsigned __int16)v26 + 2LL;
+    v18 = ULong64FromUser + LOWORD(v26.left) + 2LL;
     if ( v18 <= ULong64FromUser || v18 >= MmUserProbeAddress )
     {
       ExRaiseAccessViolation();
     }
-    if ( (unsigned __int16)v26 > WORD1(v26) )
+    if ( LOWORD(v26.left) > HIWORD(v26.left) )
     {
-      if ( (v26 & 1) == 0 )
+      if ( (v26.left & 1) == 0 )
       {
         goto LABEL_22;
       }
     }
-    else if ( (v26 & 1) == 0 )
+    else if ( (v26.left & 1) == 0 )
     {
-      v19 = (void *)Win32AllocPoolWithQuotaZInit((unsigned __int16)v26 + 2LL, 2020897621LL);
+      v19 = (void *)Win32AllocPoolWithQuotaZInit(LOWORD(v26.left) + 2LL, 2020897621LL);
       v24[1] = v19;
       if ( !v19 )
       {

@@ -28,7 +28,7 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
   int v12; // edi
   char v13; // si
   int appended; // ebx
-  __int64 v15; // rdi
+  _BYTE *v15; // rdi
   unsigned __int16 v16; // ax
   __int64 v17; // r8
   __int64 v18; // r9
@@ -49,7 +49,7 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
   {
     return 0LL;
   }
-  qsort(v7, v6, 0x18uLL, CompareObjectTypes);
+  qsort(v7, v6, 0x18uLL, (int (__cdecl *)(const void *, const void *))CompareObjectTypes);
   v9 = v7[5] - 1;
   for ( i = 0LL; (unsigned int)i < (unsigned int)v6; i = (unsigned int)(i + 1) )
   {
@@ -57,7 +57,7 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
     v12 = v11[5];
     if ( v12 == v9 )
     {
-      v15 = (__int64)a6;
+      v15 = a6;
     }
     else
     {
@@ -77,8 +77,8 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
         v20 = 0;
       }
       v9 = v12;
-      v15 = (__int64)a6;
-      appended = AdtpAppendString((__int64)DestinationString, (__int64)a6, (__int64)&v23, &v22);
+      v15 = a6;
+      appended = AdtpAppendString((__int64)DestinationString, (__int64)a6, &v23, &v22);
       if ( v13 )
       {
         ExFreePoolWithTag(v23.Buffer, 0);
@@ -94,24 +94,24 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
     {
       v16 = 3;
     }
-    appended = AdtpAppendZString((__int64)DestinationString, v15, off_140010008[v16], &v22);
+    appended = AdtpAppendZString((__int64)DestinationString, (__int64)v15, off_140010008[v16], &v22);
     if ( appended < 0 )
     {
       return (unsigned int)appended;
     }
     v21 = 0;
-    appended = AdtpBuildGuidString(v11, (__int64)&v23, v17, v18, v19, &v21);
+    appended = AdtpBuildGuidString(v11, &v23, v17, v18, v19, &v21);
     if ( appended < 0 )
     {
       return (unsigned int)appended;
     }
-    appended = AdtpAppendString((__int64)DestinationString, v15, (__int64)&v23, &v22);
+    appended = AdtpAppendString((__int64)DestinationString, (__int64)v15, &v23, &v22);
     ExFreePoolWithTag(v23.Buffer, 0);
     if ( appended < 0 )
     {
       return (unsigned int)appended;
     }
-    appended = AdtpAppendZString((__int64)DestinationString, v15, L"\r\n", &v22);
+    appended = AdtpAppendZString((__int64)DestinationString, (__int64)v15, L"\r\n", &v22);
     if ( appended < 0 )
     {
       return (unsigned int)appended;

@@ -11,7 +11,7 @@
 
 __int64 __fastcall OffGradientFill(
         __int64 (__fastcall *a1)(__int64, struct _CLIPOBJ *, __int64, _DWORD *, unsigned int, __int64, int, __int128 *, __int64 *, int),
-        int *a2,
+        struct _POINTL *a2,
         __int64 a3,
         struct _CLIPOBJ *a4,
         __int64 a5,
@@ -20,13 +20,13 @@ __int64 __fastcall OffGradientFill(
         __int64 a8,
         int a9,
         __int128 *a10,
-        __int64 *a11,
+        POINTL *a11,
         int a12)
 {
-  int v12; // r14d
-  int v13; // esi
-  int v14; // edx
-  __int64 *v15; // r15
+  LONG y; // r14d
+  LONG x; // esi
+  LONG v14; // edx
+  POINTL *v15; // r15
   __int128 *v16; // r13
   _DWORD *v17; // rbx
   _DWORD *v18; // rax
@@ -41,9 +41,9 @@ __int64 __fastcall OffGradientFill(
   __int64 (__fastcall *v28)(__int64, struct _CLIPOBJ *, __int64, _DWORD *, unsigned int, __int64, int, __int128 *, __int64 *, int); // [rsp+88h] [rbp-29h]
   __int128 v29; // [rsp+90h] [rbp-21h] BYREF
 
-  v12 = a2[1];
-  v13 = *a2;
-  v14 = *a2;
+  y = a2->y;
+  x = a2->x;
+  v14 = a2->x;
   v15 = a11;
   v16 = a10;
   v17 = a6;
@@ -52,22 +52,22 @@ __int64 __fastcall OffGradientFill(
   v24 = a8;
   v27 = a3;
   v26 = a4;
-  CLIPOBJ_vOffset(a4, v14, v12);
+  CLIPOBJ_vOffset(a4, v14, y);
   v29 = 0LL;
   if ( a10 )
   {
-    LODWORD(v29) = v13 + *(_DWORD *)a10;
-    DWORD2(v29) = v13 + *((_DWORD *)a10 + 2);
-    DWORD1(v29) = v12 + *((_DWORD *)a10 + 1);
+    LODWORD(v29) = x + *(_DWORD *)a10;
+    DWORD2(v29) = x + *((_DWORD *)a10 + 2);
+    DWORD1(v29) = y + *((_DWORD *)a10 + 1);
     v16 = &v29;
-    HIDWORD(v29) = v12 + *((_DWORD *)a10 + 3);
+    HIDWORD(v29) = y + *((_DWORD *)a10 + 3);
   }
   v23 = 0LL;
   if ( a11 )
   {
-    LODWORD(v23) = *(_DWORD *)a11 - v13;
-    v15 = &v23;
-    HIDWORD(v23) = *((_DWORD *)a11 + 1) - v12;
+    LODWORD(v23) = a11->x - x;
+    v15 = (POINTL *)&v23;
+    HIDWORD(v23) = a11->y - y;
   }
   v18 = a6;
   v19 = a7;
@@ -76,21 +76,21 @@ __int64 __fastcall OffGradientFill(
     v20 = a7;
     do
     {
-      *v18 += v13;
-      v18[1] += v12;
+      *v18 += x;
+      v18[1] += y;
       v18 += 4;
       --v20;
     }
     while ( v20 );
   }
-  v21 = v28(v27, v26, v25, a6, a7, v24, a9, v16, v15, a12);
-  CLIPOBJ_vOffset(v26, -v13, -v12);
+  v21 = v28(v27, v26, v25, a6, a7, v24, a9, v16, (__int64 *)v15, a12);
+  CLIPOBJ_vOffset(v26, -x, -y);
   if ( a7 )
   {
     do
     {
-      *v17 -= v13;
-      v17[1] -= v12;
+      *v17 -= x;
+      v17[1] -= y;
       v17 += 4;
       --v19;
     }

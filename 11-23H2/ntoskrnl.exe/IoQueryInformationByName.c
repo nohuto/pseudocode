@@ -52,8 +52,8 @@ NTSTATUS IoQueryInformationByName(
   v13 = FileInformationClass;
   result = IopValidateQueryInformationParameters(
              v11,
-             (__int64)KeGetCurrentThread(),
-             (unsigned __int64)IoStatusBlock,
+             KeGetCurrentThread(),
+             IoStatusBlock,
              (unsigned __int64)FileInformation,
              Length,
              FileInformationClass);
@@ -127,7 +127,7 @@ NTSTATUS IoQueryInformationByName(
     __incgsdword(0x2EE4u);
     v17 = ObOpenObjectByNameEx(
             (__int64)ObjectAttributes,
-            (__int64)IoFileObjectType,
+            (POBJECT_TYPE)IoFileObjectType,
             v11,
             0LL,
             128,

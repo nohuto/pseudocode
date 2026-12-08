@@ -112,7 +112,7 @@ __int64 __fastcall CImmersiveShellBuilder::CreateImmersiveShellController(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x4C4,
-                           (unsigned int)"pcshell\\twinui\\immersiveshellbuilder\\lib\\immersiveshellbuilder.cpp",
+                           (__int64)"pcshell\\twinui\\immersiveshellbuilder\\lib\\immersiveshellbuilder.cpp",
                            v12);
   }
   return result;

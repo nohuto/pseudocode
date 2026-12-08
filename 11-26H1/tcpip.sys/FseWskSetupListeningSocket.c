@@ -10,7 +10,7 @@
  *     WPP_SF_qq
  */
 
-void __fastcall FseWskSetupListeningSocket(_QWORD *a1, _QWORD *a2)
+void __fastcall FseWskSetupListeningSocket(_WSK_PROVIDER_NPI *a1, _QWORD *a2)
 {
   __int64 v2; // r15
   _IRP *v4; // rbx
@@ -23,8 +23,8 @@ void __fastcall FseWskSetupListeningSocket(_QWORD *a1, _QWORD *a2)
   int Status; // r9d
   WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   unsigned __int16 v14; // dx
-  __int64 v15; // rcx
-  __int64 v16; // rax
+  PWSK_CLIENT Client; // rcx
+  const WSK_PROVIDER_DISPATCH *Dispatch; // rax
   int v17; // eax
   __int64 *Information; // r12
   __int64 v19; // r13
@@ -55,7 +55,7 @@ void __fastcall FseWskSetupListeningSocket(_QWORD *a1, _QWORD *a2)
   {
     IoReuseIrp(v4, STATUS_UNSUCCESSFUL);
     CurrentStackLocation = v4->Tail.Overlay.CurrentStackLocation;
-    CurrentStackLocation[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&FseWskSyncIrpCompletionRoutine;
+    CurrentStackLocation[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)FseWskSyncIrpCompletionRoutine;
     CurrentStackLocation[-1].Context = &Event;
     CurrentStackLocation[-1].Control = -32;
     (*(void (__fastcall **)(__int64 *, _IRP *))(**v9 + 8))(*v9, v4);
@@ -64,10 +64,10 @@ void __fastcall FseWskSetupListeningSocket(_QWORD *a1, _QWORD *a2)
     IoReuseIrp(v4, STATUS_UNSUCCESSFUL);
 LABEL_4:
     v11 = v4->Tail.Overlay.CurrentStackLocation;
-    v11[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&FseWskSyncIrpCompletionRoutine;
+    v11[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)FseWskSyncIrpCompletionRoutine;
     v11[-1].Context = &Event;
     v11[-1].Control = -32;
-    (*(void (__fastcall **)(_QWORD, __int64, __int64))(a1[1] + 8LL))(*a1, 34LL, 1LL);
+    ((void (__fastcall *)(PWSK_CLIENT, __int64, __int64))a1->Dispatch->WskSocket)(a1->Client, 34LL, 1LL);
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
     Status = v4->IoStatus.Status;
     if ( Status < 0 )
@@ -91,7 +91,7 @@ LABEL_12:
     *(_OWORD *)&v27[4] = v20;
     IoReuseIrp(v4, STATUS_UNSUCCESSFUL);
     v21 = v4->Tail.Overlay.CurrentStackLocation;
-    v21[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&FseWskSyncIrpCompletionRoutine;
+    v21[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)FseWskSyncIrpCompletionRoutine;
     v21[-1].Context = &Event;
     v21[-1].Control = -32;
     (*(void (__fastcall **)(__int64 *, _BYTE *, _QWORD, _IRP *))(v19 + 16))(Information, v27, 0LL, v4);
@@ -108,7 +108,7 @@ LABEL_12:
         *(_BYTE *)(v2 + 40) = 1;
         IoReuseIrp(v4, STATUS_UNSUCCESSFUL);
         v23 = v4->Tail.Overlay.CurrentStackLocation;
-        v23[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&FseWskSyncIrpCompletionRoutine;
+        v23[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)FseWskSyncIrpCompletionRoutine;
         v23[-1].Context = &Event;
         v23[-1].Control = -32;
         (*(void (__fastcall **)(__int64 *, _IRP *))(v19 + 8))(Information, v4);
@@ -133,12 +133,12 @@ LABEL_23:
     ExReleaseSpinLockExclusive(v7, v8);
     goto LABEL_24;
   }
-  v15 = *a1;
+  Client = a1->Client;
   *(_QWORD *)&v26 = &NPI_WSK_INTERFACE_ID;
-  v16 = a1[1];
+  Dispatch = a1->Dispatch;
   DWORD2(v26) = 512;
-  v17 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int128 *, _QWORD, _QWORD, _QWORD, _QWORD))(v16 + 24))(
-          v15,
+  v17 = ((__int64 (__fastcall *)(PWSK_CLIENT, __int64, __int64, __int128 *, _QWORD, _QWORD, _QWORD, _QWORD))Dispatch->WskControlClient)(
+          Client,
           7LL,
           16LL,
           &v26,

@@ -433,7 +433,7 @@ LABEL_66:
         }
       }
 LABEL_60:
-      KeIntSteerPeriodic(v58, (__int64)v40, (__int64)v38, (__int64)v39);
+      KeIntSteerPeriodic(v58, v40, v38, v39);
       break;
   }
   return 1;

@@ -275,7 +275,7 @@ LABEL_48:
     v39 = 0LL;
     v23 = *((_QWORD *)this + 10);
     v24 = *(__int64 (__fastcall **)(__int64, LPBC, const GUID *, GUID *, struct IUnknown **))(*(_QWORD *)v23 + 24LL);
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&v39);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&v39);
     v25 = v24(v23, ppbc[0], &BHID_SFViewObject, &GUID_00000122_0000_0000_c000_000000000046, &v39);
     v18 = v25;
     if ( v25 < 0 )

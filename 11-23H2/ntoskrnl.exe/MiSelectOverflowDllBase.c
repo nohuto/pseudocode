@@ -25,13 +25,12 @@ __int64 __fastcall MiSelectOverflowDllBase(__int64 a1, unsigned __int64 a2)
   __int64 *v12; // r15
   struct _KTHREAD *CurrentThread; // rbx
   unsigned __int64 v14; // r12
-  __int64 v15; // rax
+  __int64 *v15; // rax
   signed __int8 v16; // cf
-  __int64 v17; // rdi
+  __int64 *v17; // rdi
   __int64 v18; // rdi
   __int64 v19; // rax
-  __int64 v20; // rdx
-  $BE8551F3C114A96E87D3A3CCB9AD3082 *v22; // rcx
+  bool v20; // zf
 
   v3 = ((*(_DWORD *)(a1 + 8) << 12) + 0xFFFF) & 0xFFFF0000;
   v4 = (unsigned int)v3;
@@ -54,16 +53,16 @@ __int64 __fastcall MiSelectOverflowDllBase(__int64 a1, unsigned __int64 a2)
     CurrentThread = KeGetCurrentThread();
     v14 = v7 + v11;
     --CurrentThread->SpecialApcDisable;
-    v15 = KeAbPreAcquire(&qword_140C65800, 0LL, 0LL);
+    v15 = (__int64 *)KeAbPreAcquire((__int64)&qword_140C65800, 0LL);
     v16 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140C65800, 0LL);
     v17 = v15;
     if ( v16 )
     {
-      ExfAcquirePushLockExclusiveEx(&qword_140C65800, v15, &qword_140C65800);
+      ExfAcquirePushLockExclusiveEx(&qword_140C65800, v15, (__int64)&qword_140C65800);
     }
     if ( v17 )
     {
-      *(_BYTE *)(v17 + 18) = 1;
+      *((_BYTE *)v17 + 18) = 1;
     }
     v18 = *v12;
     if ( v4 > v14 - *v12 )
@@ -78,16 +77,13 @@ __int64 __fastcall MiSelectOverflowDllBase(__int64 a1, unsigned __int64 a2)
     *v12 = v19;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65800, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65800);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65800);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C65800);
-    if ( CurrentThread->SpecialApcDisable++ == -1 )
+    v20 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v20 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      v22 = &CurrentThread->152;
-      if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v22->ApcState.ApcListHead[0].Flink != v22 )
-      {
-        KiCheckForKernelApcDelivery(v22, v20);
-      }
+      KiCheckForKernelApcDelivery();
     }
     return v18;
   }

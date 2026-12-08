@@ -27,29 +27,25 @@ __int64 __fastcall DXGSWAPCHAIN::UnOrderedPresent(struct _KTHREAD **this, struct
   __int64 v16; // r8
   __int64 v17; // rdi
   int v18; // eax
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  const wchar_t *v21; // r9
+  const wchar_t *v19; // r9
   __int64 CurrentProcess; // rax
   HANDLE hNtPresentSurfaceHandle; // rdi
-  __int64 v24; // rbx
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // rax
-  int v28; // eax
-  void *v29; // r8
-  int v30; // eax
-  __int64 v31; // [rsp+20h] [rbp-118h]
-  PVOID v32; // [rsp+20h] [rbp-118h]
-  HANDLE v33; // [rsp+20h] [rbp-118h]
-  __int64 v34; // [rsp+28h] [rbp-110h]
-  __int64 v35; // [rsp+28h] [rbp-110h]
-  __int64 v36; // [rsp+30h] [rbp-108h]
-  __int64 v37; // [rsp+30h] [rbp-108h]
-  __int64 v38; // [rsp+38h] [rbp-100h]
-  _BYTE v39[64]; // [rsp+50h] [rbp-E8h] BYREF
-  _BYTE v40[128]; // [rsp+90h] [rbp-A8h] BYREF
-  __int64 v41; // [rsp+140h] [rbp+8h] BYREF
+  __int64 v22; // rbx
+  __int64 v23; // rax
+  int v24; // eax
+  void *v25; // r8
+  int v26; // eax
+  __int64 v27; // [rsp+20h] [rbp-118h]
+  PVOID v28; // [rsp+20h] [rbp-118h]
+  HANDLE v29; // [rsp+20h] [rbp-118h]
+  __int64 v30; // [rsp+28h] [rbp-110h]
+  __int64 v31; // [rsp+28h] [rbp-110h]
+  __int64 v32; // [rsp+30h] [rbp-108h]
+  __int64 v33; // [rsp+30h] [rbp-108h]
+  __int64 v34; // [rsp+38h] [rbp-100h]
+  _BYTE v35[64]; // [rsp+50h] [rbp-E8h] BYREF
+  _BYTE v36[128]; // [rsp+90h] [rbp-A8h] BYREF
+  __int64 v37; // [rsp+140h] [rbp+8h] BYREF
 
   if ( this[3] != KeGetCurrentThread() )
   {
@@ -100,11 +96,11 @@ LABEL_7:
   pMetaData = a2->pMetaData;
   if ( *((PVOID *)v13 + 12) == pMetaData )
   {
-    memset(v40, 0, sizeof(v40));
-    *(_DWORD *)&v40[12] = a2->bProducer;
+    memset(v36, 0, sizeof(v36));
+    *(_DWORD *)&v36[12] = a2->bProducer;
     v18 = DXGSWAPCHAIN::AcquireBuffer(
             (DXGSWAPCHAIN *)this,
-            (struct _D3DKMT_ACQUIRESWAPCHAIN *)v40,
+            (struct _D3DKMT_ACQUIRESWAPCHAIN *)v36,
             (unsigned int *)&a2[1],
             0);
     v17 = v18;
@@ -117,73 +113,73 @@ LABEL_7:
       }
       if ( a2->bProducer && a2->hNtPresentSurfaceHandle )
       {
-        v41 = 0LL;
-        CurrentProcess = PsGetCurrentProcess(v20, v19);
+        v37 = 0LL;
+        CurrentProcess = PsGetCurrentProcess();
         hNtPresentSurfaceHandle = a2->hNtPresentSurfaceHandle;
-        v24 = CurrentProcess;
-        v27 = PsGetCurrentProcess(v26, v25);
-        LOBYTE(v38) = 1;
-        LODWORD(v36) = 6;
-        LODWORD(v34) = 0;
-        LODWORD(v31) = 0;
-        v28 = ObDuplicateObject(v27, (__int64)hNtPresentSurfaceHandle, v24, (__int64)&v41, v31, v34, v36, v38);
-        v17 = v28;
-        if ( v28 < 0 )
+        v22 = CurrentProcess;
+        v23 = PsGetCurrentProcess();
+        LOBYTE(v34) = 1;
+        LODWORD(v32) = 6;
+        LODWORD(v30) = 0;
+        LODWORD(v27) = 0;
+        v24 = ObDuplicateObject(v23, (__int64)hNtPresentSurfaceHandle, v22, (__int64)&v37, v27, v30, v32, v34);
+        v17 = v24;
+        if ( v24 < 0 )
         {
-          WdLogSingleEntry2(2LL, (__int64)a2->hNtPresentSurfaceHandle, v28);
-          v33 = a2->hNtPresentSurfaceHandle;
+          WdLogSingleEntry2(2LL, (__int64)a2->hNtPresentSurfaceHandle, v24);
+          v29 = a2->hNtPresentSurfaceHandle;
           WdLogGlobalForLineNumber = 3014;
           DxgkLogInternalTriageEvent(
             0LL,
             0x40000LL,
             0xFFFFFFFFLL,
             L"Failed to duplicate Fence Nt handle 0x%I64x, error 0x%I64x",
-            (__int64)v33,
+            (__int64)v29,
             v17,
             0LL,
             0LL,
             0LL);
           goto LABEL_19;
         }
-        *((_QWORD *)v13 + 6) = v41;
+        *((_QWORD *)v13 + 6) = v37;
         *((_QWORD *)v13 + 7) = *(_QWORD *)&a2->PresentBufferIdx;
       }
-      memset(v39, 0, sizeof(v39));
-      v29 = *(void **)&a2[1].bProducer;
-      *(_DWORD *)&v39[8] = a2->bProducer;
-      *(_DWORD *)&v39[32] = HIDWORD(a2[1].hNtSwapChain);
-      v30 = DXGSWAPCHAIN::ReleaseBuffer((DXGSWAPCHAIN *)this, (struct _D3DKMT_RELEASESWAPCHAIN *)v39, v29, 1, 0);
-      v17 = v30;
-      if ( v30 >= 0 )
+      memset(v35, 0, sizeof(v35));
+      v25 = *(void **)&a2[1].bProducer;
+      *(_DWORD *)&v35[8] = a2->bProducer;
+      *(_DWORD *)&v35[32] = HIDWORD(a2[1].hNtSwapChain);
+      v26 = DXGSWAPCHAIN::ReleaseBuffer((DXGSWAPCHAIN *)this, (struct _D3DKMT_RELEASESWAPCHAIN *)v35, v25, 1, 0);
+      v17 = v26;
+      if ( v26 >= 0 )
       {
         return (unsigned int)v17;
       }
-      WdLogSingleEntry1(2LL, v30);
-      v21 = L"ReleaseBuffer() failed with 0x%I64x for un-ordered present";
+      WdLogSingleEntry1(2LL, v26);
+      v19 = L"ReleaseBuffer() failed with 0x%I64x for un-ordered present";
       WdLogGlobalForLineNumber = 3033;
     }
     else
     {
       WdLogSingleEntry1(2LL, v18);
-      v21 = L"AcquireBuffer() failed with 0x%I64x for un-ordered present";
+      v19 = L"AcquireBuffer() failed with 0x%I64x for un-ordered present";
       WdLogGlobalForLineNumber = 2989;
     }
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v21, v17, 0LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v19, v17, 0LL, 0LL, 0LL, 0LL);
     return (unsigned int)v17;
   }
   WdLogSingleEntry3(2LL, (__int64)pMetaData, *((_QWORD *)v12 + 12), hNtSwapChain_low);
-  v37 = LODWORD(v6->hNtSwapChain);
-  v35 = *((_QWORD *)this[8] + 12);
-  v32 = a2->pMetaData;
+  v33 = LODWORD(v6->hNtSwapChain);
+  v31 = *((_QWORD *)this[8] + 12);
+  v28 = a2->pMetaData;
   WdLogGlobalForLineNumber = 2975;
   DxgkLogInternalTriageEvent(
     0LL,
     0x40000LL,
     0xFFFFFFFFLL,
     L"Surface handle (0x%I64x) provided by caller does not match the handle (0x%I64x) for that index (0x%I64x)",
-    (__int64)v32,
-    v35,
-    v37,
+    (__int64)v28,
+    v31,
+    v33,
     0LL,
     0LL);
   LODWORD(v17) = -1073741811;

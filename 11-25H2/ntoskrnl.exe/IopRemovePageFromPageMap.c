@@ -97,7 +97,7 @@ LABEL_14:
           {
             break;
           }
-          RtlClearBitsEx((__int64)a1, v14, 1uLL);
+          RtlClearBitsEx((_RTL_BITMAP_EX *)a1, v14, 1uLL);
           ++*a2;
           v5 = v14 + 1;
         }
@@ -105,7 +105,7 @@ LABEL_14:
       }
       else
       {
-        RtlClearBitsEx((__int64)a1, a3, a4);
+        RtlClearBitsEx((_RTL_BITMAP_EX *)a1, a3, a4);
       }
     }
     return 0LL;

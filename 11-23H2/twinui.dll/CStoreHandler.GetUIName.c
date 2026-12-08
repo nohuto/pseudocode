@@ -15,12 +15,12 @@ __int64 __fastcall CStoreHandler::GetUIName(CStoreHandler *this, WCHAR *a2, __in
   v3 = (_WORD *)*((_QWORD *)this + 3);
   if ( v3 && *v3 )
   {
-    return SHFormatResMessageArgAlloc(&_ImageBase, 0xC23u, a2);
+    return SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0xC23u, a2);
   }
   else
   {
     return TResourceStringAllocCopyEx<unsigned short *>(
-             &_ImageBase,
+             (HMODULE)&_ImageBase,
              0xC2Fu,
              a3,
              (__int64 (__fastcall *)(_QWORD, size_t, char **))&ResourceStringAllocCopyExCoAlloc,

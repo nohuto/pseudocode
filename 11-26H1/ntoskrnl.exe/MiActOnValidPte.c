@@ -59,7 +59,7 @@ __int64 __fastcall MiActOnValidPte(__int64 a1)
   unsigned __int64 v36; // [rsp+30h] [rbp-58h] BYREF
   __int64 v37; // [rsp+38h] [rbp-50h]
   __int64 v38; // [rsp+40h] [rbp-48h]
-  unsigned int v39; // [rsp+90h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v39; // [rsp+90h] [rbp+8h] BYREF
   int v40; // [rsp+98h] [rbp+10h]
   unsigned __int64 *v41; // [rsp+A0h] [rbp+18h]
   _KPROCESS *v42; // [rsp+A8h] [rbp+20h]
@@ -142,7 +142,7 @@ __int64 __fastcall MiActOnValidPte(__int64 a1)
       return 274LL;
     }
   }
-  v39 = 0;
+  v39.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
   {
     do

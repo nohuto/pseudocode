@@ -16,7 +16,7 @@ void __fastcall ProcessKeyboardInjectedInputViaRim(__int64 a1, __int64 a2)
                        *(_QWORD *)(a2 + 392),
                        *(_DWORD *)(a2 + 400)) )
   {
-    ProcessKeyboardInjectedInput(a1, (__int64 *)a2, 0LL);
+    ProcessKeyboardInjectedInput((struct _UNICODE_STRING *)a1, (__int64 *)a2, 0LL);
   }
   else
   {

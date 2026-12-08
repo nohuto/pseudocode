@@ -15,7 +15,7 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
         winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureController *this,
         struct IServiceProvider *a2)
 {
-  _QWORD *v4; // rbx
+  struct IServiceProvider **v4; // rbx
   HRESULT (__cdecl *QueryService)(IServiceProvider *, const GUID *const, const IID *const, void **); // rbp
   int v6; // eax
   int v7; // [rsp+20h] [rbp-18h]
@@ -23,7 +23,7 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_57721926>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_57721926>::GetImpl'::`2'::impl) )
   {
-    v4 = (_QWORD *)((char *)this + 152);
+    v4 = (struct IServiceProvider **)((char *)this + 152);
     if ( *((struct IServiceProvider **)this + 19) != a2 )
     {
       if ( *v4 )

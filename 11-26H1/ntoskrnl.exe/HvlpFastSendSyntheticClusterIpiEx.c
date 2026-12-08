@@ -15,7 +15,7 @@ __int64 __fastcall HvlpFastSendSyntheticClusterIpiEx(__int64 a1, unsigned int a2
   _QWORD v5[13]; // [rsp+48h] [rbp-80h] BYREF
 
   v4 = a2;
-  v2 = HvlpAffinityToHvProcessorSet(a1, v5, 0x58u);
+  v2 = HvlpAffinityToHvProcessorSet((struct _KAFFINITY_EX *)a1, v5, 0x58u);
   return (unsigned __int16)HvcallFastExtended(((v2 << 14) + 114688) & 0x3FE0000 | 0x10015u, &v4, v2 + 24, 0LL, 0) != 0
        ? 0xC0000001
        : 0;

@@ -230,7 +230,7 @@ LABEL_90:
         v39 = DirectUI::Element::FindDescendent(v36, v38);
         if ( v3 == 3 )
         {
-          LoadStringW(&_ImageBase, 0x2275u, Buffer, 256);
+          LoadStringW((HINSTANCE)&_ImageBase, 0x2275u, Buffer, 256);
           if ( !*((_QWORD *)this + 18) )
           {
             goto LABEL_36;
@@ -263,7 +263,7 @@ LABEL_25:
         {
           goto LABEL_90;
         }
-        LoadStringW(&_ImageBase, 0x2276u, Buffer, 256);
+        LoadStringW((HINSTANCE)&_ImageBase, 0x2276u, Buffer, 256);
         if ( !*((_QWORD *)this + 18) )
         {
 LABEL_36:
@@ -329,7 +329,7 @@ LABEL_60:
             DirectUI::Element::SetAccValue(v55, (__int64)Buffer);
             goto LABEL_89;
           }
-          LoadStringW(&_ImageBase, 0x2266u, Buffer, 256);
+          LoadStringW((HINSTANCE)&_ImageBase, 0x2266u, Buffer, 256);
           if ( !*((_QWORD *)this + 18) )
           {
             goto LABEL_60;
@@ -358,7 +358,7 @@ LABEL_50:
           *((_DWORD *)this + 90) = 2;
           goto LABEL_60;
         }
-        LoadStringW(&_ImageBase, 0x2265u, Buffer, 256);
+        LoadStringW((HINSTANCE)&_ImageBase, 0x2265u, Buffer, 256);
         if ( !*((_QWORD *)this + 18) )
         {
           goto LABEL_60;
@@ -403,7 +403,7 @@ LABEL_58:
     else
     {
       v80.Ptr = 0LL;
-      if ( (unsigned int)(LoadStringW(&_ImageBase, (((v3 - 1) & 0xFFFFFFFD) != 0) + 8835, (LPWSTR)&v80, 4) - 1) > 3 )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, (((v3 - 1) & 0xFFFFFFFD) != 0) + 8835, (LPWSTR)&v80, 4) - 1) > 3 )
       {
         goto LABEL_70;
       }
@@ -432,7 +432,7 @@ LABEL_58:
         LOBYTE(v67) = v3 != 1;
         v68 = v67 + 8833;
       }
-      if ( (unsigned int)(LoadStringW(&_ImageBase, v68, Buffer, 260) - 1) > 0x103 )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v68, Buffer, 260) - 1) > 0x103 )
       {
 LABEL_70:
         DefaultEndpoint = -2147024774;

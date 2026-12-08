@@ -9,13 +9,13 @@
  *     <none>
  */
 
-__int64 __fastcall IopSymlinkGetMostRecentlyUsedName(__int64 a1)
+__int64 __fastcall IopSymlinkGetMostRecentlyUsedName(UNICODE_STRING *a1)
 {
-  __int64 i; // rax
+  UNICODE_STRING *i; // rax
 
-  for ( i = *(_QWORD *)(a1 + 8); i; i = *(_QWORD *)(i + 8) )
+  for ( i = (UNICODE_STRING *)a1->Buffer; i; i = (UNICODE_STRING *)i->Buffer )
   {
     a1 = i;
   }
-  return a1;
+  return (__int64)a1;
 }

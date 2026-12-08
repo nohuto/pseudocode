@@ -12,7 +12,7 @@
 __int64 __fastcall ClearSendMessages(__int64 a1, __int64 a2)
 {
   __int64 result; // rax
-  _QWORD *v4; // rdi
+  __int64 v4; // rdi
   _QWORD *v5; // rsi
   int v6; // ecx
   int v7; // ecx
@@ -32,9 +32,9 @@ __int64 __fastcall ClearSendMessages(__int64 a1, __int64 a2)
   __int128 v21; // [rsp+80h] [rbp-18h]
 
   result = W32GetUserSessionState(a1, a2);
-  v4 = (_QWORD *)(result + 56640);
+  v4 = result + 56640;
   v5 = *(_QWORD **)(result + 56640);
-  while ( v5 != v4 )
+  while ( v5 != (_QWORD *)v4 )
   {
     v8 = v5;
     v5 = (_QWORD *)*v5;
@@ -68,10 +68,12 @@ __int64 __fastcall ClearSendMessages(__int64 a1, __int64 a2)
         v21 = 0LL;
         Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, v9);
         xxxInterSendMsgEx(
-          (struct tagWND *)v8[14],
+          (_SLIST_HEADER **)v8[14],
           *((_DWORD *)v8 + 26),
+          0LL,
+          0LL,
           0,
-          (struct tagTHREADINFO *)v8[8],
+          (_SLIST_HEADER *)v8[8],
           (__int64)&v17,
           1,
           *((_DWORD *)v8 + 21) & 0x10000);

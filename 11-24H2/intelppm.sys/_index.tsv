@@ -59,7 +59,7 @@ ProcLibTraceRegisterParameterEvents	0x4168	.text	ProcLibTraceRegisterParameterEv
 FireWmiEvent	0x42E0	.text	FireWmiEvent.c	4fb460bfbf892666
 WPP_RECORDER_SF_dd	0x4388	.text	WPP_RECORDER_SF_dd_802ef0ed8b6b8ea0.c	900d716cfb7d5cc2
 QueryProcMeasValues	0x44B0	.text	QueryProcMeasValues.c	2aba0c4671bca498
-SetPerformanceEnergyBiasPolicy	0x45E0	.text	SetPerformanceEnergyBiasPolicy.c	9ceaf33045e7369c
+SetPerformanceEnergyBiasPolicy	0x45E0	.text	SetPerformanceEnergyBiasPolicy.c	c23f74314f649c4d
 PerfSelectionFeedback	0x4680	.text	PerfSelectionFeedback.c	40a6783eba4459bc
 PepDevicePowerControlCallback	0x46C0	.text	PepDevicePowerControlCallback.c	28e0dc019888ca8f
 PepPlatformIdleVeto	0x480C	.text	PepPlatformIdleVeto.c	4fa55088add86c23
@@ -84,7 +84,7 @@ QuickCapTraceDpc	0x5200	.text	QuickCapTraceDpc.c	c2584630d16a89eb
 QueueCapWork	0x5230	.text	QueueCapWork.c	e184392765ccb6c5
 EvtDeviceD0Entry	0x52F0	.text	EvtDeviceD0Entry.c	5ff66540e85115f8
 ResetEnumerationContext	0x53CC	.text	ResetEnumerationContext.c	c92d9cb086ecce4f
-SetTurboDisablePolicy	0x53F0	.text	SetTurboDisablePolicy.c	8b26e19fa645dd71
+SetTurboDisablePolicy	0x53F0	.text	SetTurboDisablePolicy.c	09df8ee46f02a4f8
 InitializeEnumerationContext	0x54D4	.text	InitializeEnumerationContext.c	ba9dd7e24a11ccfe
 CpcSubspaceCommitPerformance	0x54F0	.text	CpcSubspaceCommitPerformance.c	a25e01c878cfed01
 EnableHwpInterrupt	0x5540	.text	EnableHwpInterrupt.c	ca9f1545c5c897a4
@@ -137,14 +137,14 @@ IsHgsEnabled	0x735C	.text	IsHgsEnabled.c	b3cc559421aa1c16
 IsProcGV3Enabled	0x7370	.text	IsProcGV3Enabled.c	b41ff343597e05f0
 IsShortQosHysteresisTargetCpu	0x738C	.text	IsShortQosHysteresisTargetCpu.c	462aa9cedfc30f59
 IsTargettedCpuForQosExperiment_Intel	0x7408	.text	IsTargettedCpuForQosExperiment_Intel.c	442fb191dcfce654
-PerfControlHwpHidden	0x7460	.text	PerfControlHwpHidden.c	03ec8ed258654a6e
-PerfControlHwpHv	0x7520	.text	PerfControlHwpHv.c	0468d0c88094fb68
+PerfControlHwpHidden	0x7460	.text	PerfControlHwpHidden.c	81b15d240573c2ef
+PerfControlHwpHv	0x7520	.text	PerfControlHwpHv.c	1568b418784e3a9b
 PerfControlHwpLp	0x7600	.text	PerfControlHwpLp.c	2ff6a913e0a87d2c
-PerfControlIntelPccWorkaround	0x7650	.text	PerfControlIntelPccWorkaround.c	51500bc0e7e353d4
+PerfControlIntelPccWorkaround	0x7650	.text	PerfControlIntelPccWorkaround.c	32941377de2821fb
 ReConnectHwpInterrupt	0x76B0	.text	ReConnectHwpInterrupt.c	70d385654ef0fd22
-SetFFHThrottleStateHidden	0x7720	.text	SetFFHThrottleStateHidden.c	e68d426cf86223eb
-SetGV3PerfStateAndTurboHidden	0x7750	.text	SetGV3PerfStateAndTurboHidden.c	6ad3ff6336e878ed
-SetGV3PerfStateHidden	0x7800	.text	SetGV3PerfStateHidden.c	5b23479c09d5d1c1
+SetFFHThrottleStateHidden	0x7720	.text	SetFFHThrottleStateHidden.c	e64eeddfda882c21
+SetGV3PerfStateAndTurboHidden	0x7750	.text	SetGV3PerfStateAndTurboHidden.c	558585680cf49df2
+SetGV3PerfStateHidden	0x7800	.text	SetGV3PerfStateHidden.c	30520d78a1314d78
 wil_details_AreDependenciesEnabled	0x7868	.text	wil_details_AreDependenciesEnabled.c	65d90c4fea005375
 wil_details_FeatureReporting_IncrementOpportunityInCache	0x78E8	.text	wil_details_FeatureReporting_IncrementOpportunityInCache.c	c61821f2e9736bf2
 wil_details_FeatureReporting_IncrementUsageInCache	0x79C0	.text	wil_details_FeatureReporting_IncrementUsageInCache.c	5829c905e02a5eae
@@ -178,7 +178,7 @@ GetDevExtByAcpiId	0x8BE4	.text	GetDevExtByAcpiId.c	19448a963226b995
 GetDevExtFromLpIndex	0x8C10	.text	GetDevExtFromLpIndex.c	664f229f3f865de2
 InitializeSingleEnumerationContext	0x8C3C	.text	InitializeSingleEnumerationContext.c	2746c696f3f15636
 MapAdddressSpaceForGenAddr	0x8C54	.text	MapAdddressSpaceForGenAddr.c	b1ed84811b6fe825
-ReadIoMemRawHidden	0x8C98	.text	ReadIoMemRawHidden.c	7e229c19e89cdbdc
+ReadIoMemRawHidden	0x8C98	.text	ReadIoMemRawHidden.c	cb55d3e1303a25d3
 WriteGenAddrHidden	0x8D28	.text	WriteGenAddrHidden.c	f9086480b2019144
 WriteGenAddrHiddenEx	0x8DC8	.text	WriteGenAddrHiddenEx.c	fbe6aa27347e928b
 WriteGenAddrMaybeHiddenEx	0x8DFC	.text	WriteGenAddrMaybeHiddenEx.c	aaee22023c88de4b
@@ -646,7 +646,7 @@ GetRegistryDwordValueNoDefault	0x475F4	PAGE	GetRegistryDwordValueNoDefault.c	895
 HwDebugInitializeRegistryDebugRegisters	0x47674	PAGE	HwDebugInitializeRegistryDebugRegisters.c	51a6a108747efe85
 GetCPUFamilyAndModel	0x48008	PAGED	GetCPUFamilyAndModel.c	85bd8303b75e7e01
 __security_init_cookie	0x49008	INIT	__security_init_cookie.c	3d59675516d29ed8
-InitDriver	0x4903C	INIT	InitDriver.c	1cb9d8ddfc0c8092
+InitDriver	0x4903C	INIT	InitDriver.c	b0e2bb8affc31bf4
 ProcLibTraceInvalidPowerCurve	0x494D4	INIT	ProcLibTraceInvalidPowerCurve.c	721202da0087ae97
 DriverEntry	0x495E4	INIT	DriverEntry.c	bf000aac39bbf140
 wil_InitializeFeatureStaging	0x49798	INIT	wil_InitializeFeatureStaging.c	7b3817e2004c65e4

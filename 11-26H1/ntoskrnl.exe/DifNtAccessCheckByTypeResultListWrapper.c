@@ -92,7 +92,7 @@ LABEL_7:
     }
   }
 LABEL_17:
-  v30 = SeAccessCheckByType(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, 1);
+  v30 = SeAccessCheckByType(a1, a2, a3, a4, a5, a6, a7, (PPRIVILEGE_SET)a8, a9, a10, a11, 1);
   if ( v15 )
   {
     if ( !VfDifRunningWithoutReboot && (v20 = 0, (VfOptionFlags & 0x800) == 0)

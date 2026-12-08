@@ -23,7 +23,7 @@ __int64 __fastcall PopPowerAggregatorActiveToScreenOffStateHandler(__int64 a1)
   v2 = *(_DWORD *)(v1 + 24);
   *(_DWORD *)(v1 + 304) = 0;
   LODWORD(v1) = PopGetMonitorReasonFromPowerEventId(v2) & 0xFFFFFF;
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   PopSleepstudyStartNextSession(1, v1);
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);
   return 0LL;

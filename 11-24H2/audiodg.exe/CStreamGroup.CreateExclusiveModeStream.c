@@ -27,13 +27,13 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
   const struct _tlgProvider_t *v7; // rax
   int v8; // eax
   unsigned int v9; // ebx
-  __int64 v10; // rbx
+  _RTL_CRITICAL_SECTION *v10; // rbx
   __int64 v11; // r8
   ATL::CAtlException *v13; // rbx
   __int64 v14; // [rsp+28h] [rbp-1A0h]
   __int64 v15; // [rsp+30h] [rbp-198h]
   __int64 v16; // [rsp+38h] [rbp-190h]
-  __int64 v17; // [rsp+50h] [rbp-178h] BYREF
+  _RTL_CRITICAL_SECTION *v17; // [rsp+50h] [rbp-178h] BYREF
   char *v18; // [rsp+58h] [rbp-170h] BYREF
   _RTL_CRITICAL_SECTION *v19[2]; // [rsp+60h] [rbp-168h] BYREF
   GUID v20; // [rsp+70h] [rbp-158h] BYREF
@@ -115,8 +115,8 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
       v3 = v21;
     }
     CSAutoLock<1>::~CSAutoLock<1>((_RTL_CRITICAL_SECTION **)&v20);
-    *((_QWORD *)v3 + 4) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v10 + 88LL))(v10);
-    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v17);
+    *((_QWORD *)v3 + 4) = (*(__int64 (__fastcall **)(_RTL_CRITICAL_SECTION *))&v10->DebugInfo[1].Flags)(v10);
+    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v17);
     CSAutoLock<1>::~CSAutoLock<1>(v19);
     CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
     EtwEventActivityIdControl(4u, &ActivityId);
@@ -128,7 +128,7 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
     (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\streamgroup.cpp",
     (const char *)(unsigned int)v8);
 LABEL_7:
-  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v17);
+  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v17);
   CSAutoLock<1>::~CSAutoLock<1>(v19);
 LABEL_11:
   CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);

@@ -99,7 +99,7 @@ bool __fastcall SepCommonAccessCheckEx(
   __int64 v65; // r8
   __int16 v66; // ax
   __int64 v67; // rax
-  __int64 v68; // rax
+  ACL *v68; // rax
   int v69; // ecx
   int v70; // edx
   int v71; // r13d
@@ -191,7 +191,7 @@ bool __fastcall SepCommonAccessCheckEx(
   int v157; // r10d
   int v158; // esi
   __int64 v159; // rbx
-  char v160; // r14
+  _BOOL8 v160; // r14
   ULONGLONG v161; // rax
   struct _LIST_ENTRY *Blink; // rcx
   _DWORD *v163; // [rsp+38h] [rbp-F8h]
@@ -399,7 +399,7 @@ LABEL_106:
     }
     v76 = *(_DWORD *)(a3 + 20) | *(_DWORD *)(a3 + 16);
     v77 = *(_QWORD *)(a3 + 8);
-    TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)SubjectContext);
+    TokenTrustLevel = SepLocateTokenTrustLevel(SubjectContext);
     SeLogAccessFailure((char *)Object, 0LL, 0LL, TokenTrustLevel, *(_QWORD *)(v77 + 8), v76, 0);
     if ( !a2 )
     {
@@ -607,7 +607,7 @@ LABEL_46:
     {
       if ( v66 >= 0 )
       {
-        v68 = *(_QWORD *)(v65 + 32);
+        v68 = *(ACL **)(v65 + 32);
         v176 = v41;
       }
       else
@@ -615,7 +615,7 @@ LABEL_46:
         v67 = *(unsigned int *)(v65 + 16);
         if ( (_DWORD)v67 )
         {
-          v68 = v65 + v67;
+          v68 = (ACL *)(v65 + v67);
         }
         else
         {
@@ -820,7 +820,7 @@ LABEL_52:
         v158 = *(_DWORD *)(a3 + 20) | *(_DWORD *)(a3 + 16);
         v159 = *(_QWORD *)(a3 + 8);
         v160 = **(_DWORD **)(a4 + 16) >= 0;
-        v161 = SepLocateTokenTrustLevel((__int64 *)SubjectContext);
+        v161 = SepLocateTokenTrustLevel(SubjectContext);
         SeLogAccessFailure((char *)Object, 0LL, 0LL, v161, *(_QWORD *)(v159 + 8), v158, v160);
         v60 = DWORD2(v214);
         v30 = v206;
@@ -1008,7 +1008,7 @@ LABEL_248:
       v102 = v191;
       if ( !v191 )
       {
-        v103 = AuthzBasepInitializeResourceClaimsFromSacl((__int64)v201, (__int64)&v191);
+        v103 = AuthzBasepInitializeResourceClaimsFromSacl(v201, (__int64)&v191);
         v102 = v191;
         v104 = (unsigned __int8)v189;
         if ( v103 < 0 )

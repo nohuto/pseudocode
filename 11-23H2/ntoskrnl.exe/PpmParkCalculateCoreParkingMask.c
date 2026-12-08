@@ -63,7 +63,7 @@ char PpmParkCalculateCoreParkingMask()
   unsigned int v45; // edx
   unsigned int v46; // eax
   __int64 v47; // rcx
-  int v48; // edx
+  _BOOL8 v48; // rdx
   int v49; // eax
   __int128 v51; // [rsp+80h] [rbp-80h] BYREF
   __int64 v52; // [rsp+90h] [rbp-70h]

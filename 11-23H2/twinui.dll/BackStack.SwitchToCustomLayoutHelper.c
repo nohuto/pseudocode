@@ -9,10 +9,10 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall BackStack::SwitchToCustomLayoutHelper(__int64 a1, __int64 a2, __int64 a3, int a4, _QWORD *a5)
+__int64 __fastcall BackStack::SwitchToCustomLayoutHelper(__int64 a1, IUnknownVtbl *a2, __int64 a3, int a4, _QWORD *a5)
 {
   _QWORD *v5; // r14
-  __int64 (__fastcall *v9)(__int64, GUID *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v9)(IUnknownVtbl *, GUID *, GUID *, __int64 *); // rbx
   int v10; // eax
   unsigned int v11; // ebx
   __int64 v12; // rdx
@@ -22,7 +22,7 @@ __int64 __fastcall BackStack::SwitchToCustomLayoutHelper(__int64 a1, __int64 a2,
   v5 = a5;
   v15 = 0LL;
   *a5 = 0LL;
-  v9 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64 *))(*(_QWORD *)a2 + 80LL);
+  v9 = (__int64 (__fastcall *)(IUnknownVtbl *, GUID *, GUID *, __int64 *))*((_QWORD *)a2->QueryInterface + 10);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v15);
   v10 = v9(a2, &CLSID_TabletModePositionerOperation, &GUID_ef9dff78_5b41_4081_a5aa_407c9421d1b6, &v15);
   v11 = v10;

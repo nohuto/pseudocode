@@ -29,7 +29,7 @@ void __fastcall NvmeNamespaceDirectedPowerUpRequestD0(__int64 Context)
            *(PDEVICE_OBJECT *)(Context + 8),
            2u,
            (POWER_STATE)1,
-           NvmeNamespaceDirectedPowerUpCompletion,
+           (PREQUEST_POWER_COMPLETE)NvmeNamespaceDirectedPowerUpCompletion,
            (PVOID)Context,
            0LL) == STATUS_PENDING )
     {

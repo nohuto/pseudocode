@@ -23,6 +23,6 @@ void __fastcall ndisIfUpdateInterfaceHiddenFlag(struct _NDIS_IF_BLOCK *a1, unsig
     v2[1] = &a1->ifHideInterfaceInUi;
     v3 = 1;
     v4 = 642;
-    ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)v2, 1);
+    ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)v2, 1);
   }
 }

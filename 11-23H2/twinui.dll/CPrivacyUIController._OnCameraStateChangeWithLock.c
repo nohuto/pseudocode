@@ -53,12 +53,12 @@ void __fastcall CPrivacyUIController::_OnCameraStateChangeWithLock(
   v31 = a3;
   v3 = (unsigned int)a3;
   v4 = a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x15u,
       (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
       (unsigned int)a3 >> 4);
@@ -83,12 +83,12 @@ void __fastcall CPrivacyUIController::_OnCameraStateChangeWithLock(
   v11 = 0;
   do
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       LODWORD(v24) = v4->ProcessId;
-      WPP_SF_LL(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)a2, a3, v4->StreamState, v24);
+      WPP_SF_LL(WPP_GLOBAL_Control->Logger, (__int64)a2, a3, v4->StreamState, v24);
     }
     StreamState = v4->StreamState;
     v32 = StreamState;
@@ -109,12 +109,12 @@ void __fastcall CPrivacyUIController::_OnCameraStateChangeWithLock(
                            (enum CPrivacyUIController::_AppUsingCameraVisibility *)&v30);
     if ( AppIdAndVisibility < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         LODWORD(v24) = AppIdAndVisibility;
-        WPP_SF_Ld(*((_QWORD *)WPP_GLOBAL_Control + 2), v14, v15, v4->ProcessId, v24);
+        WPP_SF_Ld(WPP_GLOBAL_Control->Logger, v14, v15, v4->ProcessId, v24);
       }
       goto LABEL_37;
     }
@@ -123,15 +123,11 @@ void __fastcall CPrivacyUIController::_OnCameraStateChangeWithLock(
     AppIdAndVisibility = updated;
     if ( updated < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x18u,
-          (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-          updated);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, updated);
       }
 LABEL_30:
       if ( v18 != 1 && v4->StreamState != 1 )
@@ -206,12 +202,12 @@ LABEL_45:
   {
     v8 = v6;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     LODWORD(v24) = v29;
-    WPP_SF_dd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, &WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, v9, v24);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x19u, &WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, v9, v24);
   }
   v21 = *((_DWORD *)this + 44);
   if ( *((_BYTE *)this + 108) == (_BYTE)v6 )
@@ -239,20 +235,16 @@ LABEL_59:
       v22 = v6;
     }
     *((_BYTE *)this + 107) = v22;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       v23 = L"on";
       if ( !v7 )
       {
         v23 = L"off";
       }
-      WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Au,
-        (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-        v23);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, v23);
     }
     CPrivacyUIController::_TryTriggerPrivacyUINotificationWithLock(this);
   }

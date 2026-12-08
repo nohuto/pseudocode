@@ -193,7 +193,7 @@ LABEL_27:
   }
   if ( Balance )
   {
-    if ( (unsigned int)RebalanceNode((__int64)v15) )
+    if ( (unsigned int)RebalanceNode(v15) )
     {
       goto LABEL_24;
     }

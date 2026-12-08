@@ -30,7 +30,7 @@ __int64 __fastcall CExternalD3DRenderer::Create(
     *((_QWORD *)v9 + 3) = (char *)a1 + 1104;
     *((_BYTE *)v9 + 70) = 1;
     CD3DResourceManager::RegisterResource((struct CD3DDevice *)((char *)a1 + 1104), v9);
-    wil::com_ptr_t<IUnknown,wil::err_returncode_policy>::operator=((__int64 *)v9 + 12, (__int64)a2);
+    wil::com_ptr_t<IUnknown,wil::err_returncode_policy>::operator=((__int64 *)v9 + 12, a2);
     *a3 = v9;
     return 0;
   }

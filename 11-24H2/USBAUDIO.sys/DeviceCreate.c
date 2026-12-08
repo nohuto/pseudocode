@@ -103,12 +103,12 @@ __int64 __fastcall DeviceCreate(__int64 a1, __int64 a2)
       v6[82] = v6 + 82;
       v3 = IoCsqInitialize(
              (PIO_CSQ)(v6 + 73),
-             CsInsertIrp,
-             CSidebandDevice::staticCsqRemoveIrp,
-             CsPeekNextIrp,
-             CsAcquireLock,
-             CsReleaseLock,
-             CsCompleteCanceledIrp);
+             (PIO_CSQ_INSERT_IRP)CsInsertIrp,
+             (PIO_CSQ_REMOVE_IRP)CSidebandDevice::staticCsqRemoveIrp,
+             (PIO_CSQ_PEEK_NEXT_IRP)CsPeekNextIrp,
+             (PIO_CSQ_ACQUIRE_LOCK)CsAcquireLock,
+             (PIO_CSQ_RELEASE_LOCK)CsReleaseLock,
+             (PIO_CSQ_COMPLETE_CANCELED_IRP)CsCompleteCanceledIrp);
       if ( v3 >= 0 )
       {
         v3 = (*(__int64 (__fastcall **)(__int64))pExtBusDeviceDispatchTable)(a1);

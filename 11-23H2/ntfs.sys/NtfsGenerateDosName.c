@@ -120,7 +120,7 @@ LABEL_14:
   }
   if ( !v23 )
   {
-    v17 = TxfCheckNamePair((__int64)a1, v21, (__int64)v22, (__int64)&Name8dot3, 0);
+    v17 = TxfCheckNamePair((__int64)a1, v21, v22, &Name8dot3, 0);
     if ( v17 < 0 )
     {
       if ( v17 == -33 )

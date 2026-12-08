@@ -28,14 +28,14 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
 {
   unsigned int v4; // esi
   volatile signed __int32 *v5; // rdi
-  RTL_SRWLOCK v6; // rax
+  _QWORD *Ptr; // rax
   struct IUnknown **v7; // rcx
   Microsoft::WRL::Details::EventTargetArray *v8; // rbx
   bool v9; // r12
   __int64 v10; // r13
   RTL_SRWLOCK *v11; // r13
   int v12; // ebx
-  RTL_SRWLOCK v14; // rax
+  struct IUnknown ***v14; // rax
   struct IUnknown **v15; // r15
   RTL_SRWLOCK *v16; // rcx
   struct IUnknown *v17; // rdi
@@ -50,17 +50,17 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   v21 = 0LL;
   v5 = 0LL;
   wil::AcquireSRWLockExclusive(v18, a1 + 2);
-  v6.Ptr = a1->Ptr;
+  Ptr = a1->Ptr;
   if ( !a1->Ptr )
   {
 LABEL_8:
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v18);
     return v4;
   }
-  v7 = (struct IUnknown **)*((_QWORD *)v6.Ptr + 2);
+  v7 = (struct IUnknown **)Ptr[2];
   v8 = 0LL;
   v9 = 0;
-  v10 = *((_QWORD *)v6.Ptr + 3) - (_QWORD)v7;
+  v10 = Ptr[3] - (_QWORD)v7;
   v19 = 0LL;
   v11 = (RTL_SRWLOCK *)((v10 >> 3) - 1);
   v22 = v11;
@@ -71,10 +71,10 @@ LABEL_18:
     if ( v9 )
     {
       wil::AcquireSRWLockExclusive(&v22, a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v21, (char *)a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v21, a1);
       Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         (volatile signed __int32 **)a1,
-        (char *)&v19);
+        (RTL_SRWLOCK *)&v19);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v22);
       v5 = v21;
       v8 = v19;
@@ -93,12 +93,12 @@ LABEL_18:
     v4 = v12;
     goto LABEL_8;
   }
-  v14.Ptr = a1->Ptr;
+  v14 = (struct IUnknown ***)a1->Ptr;
   v8 = v19;
   v15 = (struct IUnknown **)*((_QWORD *)a1->Ptr + 2);
   v16 = (RTL_SRWLOCK *)*((_QWORD *)a1->Ptr + 4);
   v22 = v16;
-  if ( v15 != *((struct IUnknown ***)v14.Ptr + 3) )
+  if ( v15 != v14[3] )
   {
     v17 = v20;
     do

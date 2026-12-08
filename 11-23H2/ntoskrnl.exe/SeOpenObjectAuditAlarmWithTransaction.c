@@ -527,7 +527,7 @@ LABEL_113:
         AccessState->PreviouslyGrantedAccess,
         0,
         0LL,
-        (__int64)AccessState);
+        AccessState);
       v14 = v60;
     }
     v50 = v63;

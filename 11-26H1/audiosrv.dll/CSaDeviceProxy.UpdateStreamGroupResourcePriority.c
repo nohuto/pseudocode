@@ -17,9 +17,9 @@ __int64 __fastcall CSaDeviceProxy::UpdateStreamGroupResourcePriority(
 {
   __int64 v4; // rbx
   char v9; // si
-  __int64 *v10; // rdx
-  __int64 *v11; // r8
-  __int64 *v12; // rcx
+  _RTL_CRITICAL_SECTION_DEBUG *v10; // rdx
+  _RTL_CRITICAL_SECTION_DEBUG *v11; // r8
+  __int64 *CriticalSection; // rcx
   __int64 *v13; // rax
   int v14; // eax
   unsigned int v15; // edi
@@ -34,24 +34,27 @@ __int64 __fastcall CSaDeviceProxy::UpdateStreamGroupResourcePriority(
   EnterCriticalSection((LPCRITICAL_SECTION)v4);
   if ( a2 - 1 <= 1 )
   {
-    v10 = *(__int64 **)(v4 + 40);
+    v10 = *(_RTL_CRITICAL_SECTION_DEBUG **)(v4 + 40);
     v11 = v10;
-    v12 = (__int64 *)v10[1];
-    if ( !*((_BYTE *)v12 + 25) )
+    CriticalSection = (__int64 *)v10->CriticalSection;
+    if ( !*((_BYTE *)CriticalSection + 25) )
     {
       do
       {
-        v13 = v12 + 2;
-        if ( *((_DWORD *)v12 + 7) >= a4 )
+        v13 = CriticalSection + 2;
+        if ( *((_DWORD *)CriticalSection + 7) >= a4 )
         {
-          v13 = v12;
-          v11 = v12;
+          v13 = CriticalSection;
+          v11 = (_RTL_CRITICAL_SECTION_DEBUG *)CriticalSection;
         }
-        v12 = (__int64 *)*v13;
+        CriticalSection = (__int64 *)*v13;
       }
       while ( !*(_BYTE *)(*v13 + 25) );
     }
-    if ( !*((_BYTE *)v11 + 25) && a4 >= *((_DWORD *)v11 + 7) && v11 != v10 && (*((_DWORD *)v11 + 8))-- == 1 )
+    if ( !BYTE1(v11->ProcessLocksList.Blink)
+      && a4 >= HIDWORD(v11->ProcessLocksList.Blink)
+      && v11 != v10
+      && v11->EntryCount-- == 1 )
     {
       std::_Tree<std::_Tmap_traits<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,unsigned long>>,0>>::erase<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,unsigned long>>>>,0>(
         (_QWORD *)(v4 + 40),

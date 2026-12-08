@@ -22,7 +22,7 @@ __int64 __fastcall WbGetTrapFrame(__int64 a1, __int64 a2)
   else
   {
     *(_DWORD *)(a1 + 96) = 1048577;
-    ContextThreadInternal = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), a1 + 48, 0, 1, 1);
+    ContextThreadInternal = PspGetContextThreadInternal(KeGetCurrentThread(), a1 + 48, 0, 1, 1);
     if ( ContextThreadInternal >= 0 )
     {
       *(_QWORD *)(a2 + 8) = *(_QWORD *)(a1 + 296);

@@ -16,14 +16,15 @@ void **__fastcall CServiceModule::EnsurePenSession(CServiceModule *this, int a2)
   unsigned int PenSession; // eax
   int v5; // edx
   CServiceModule *v6; // rcx
-  struct _GUID *v7; // r11
+  WPP_TRACE_CONTROL_BLOCK *v7; // r11
   void **v8; // rbx
   void **v10; // rax
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x24u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::EnsurePenSession",
@@ -40,10 +41,10 @@ void **__fastcall CServiceModule::EnsurePenSession(CServiceModule *this, int a2)
   {
     v8 = *(void ***)(*((_QWORD *)this + 34) + 8LL * PenSession);
   }
-  if ( v7 != (struct _GUID *)&WPP_GLOBAL_Control && (v7[1].Data4[4] & 0x10) != 0 )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v7[1].Data1,
+      v7->Logger,
       0x25u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::EnsurePenSession");

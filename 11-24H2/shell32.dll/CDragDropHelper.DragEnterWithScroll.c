@@ -51,7 +51,7 @@ __int64 __fastcall CDragDropHelper::DragEnterWithScroll(
       DesktopWindow = GetDesktopWindow();
     }
     *((_QWORD *)this + 2) = DesktopWindow;
-    SafeRelease<IViewSettings>((__int64 *)this + 3);
+    SafeRelease<IViewSettings>((IUnknown *)this + 3);
     v10 = (void **)((char *)this + 24);
     if ( a3 )
     {

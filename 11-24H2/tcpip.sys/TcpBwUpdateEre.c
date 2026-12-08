@@ -43,7 +43,7 @@ __int64 __fastcall TcpBwUpdateEre(__int64 a1, unsigned int *a2, char a3)
   int v24; // r9d
   __int64 v25; // rdx
   __int64 v26; // rdx
-  char *v27; // rcx
+  unsigned int *v27; // rcx
   bool v28; // r14
   __int64 v29; // r13
   __int64 v30; // r12
@@ -209,15 +209,15 @@ LABEL_21:
         }
         v26 = *(_QWORD *)(a1 + 928);
         result = *(unsigned __int16 *)(a1 + 776);
-        v27 = *(char **)(v26 + 56);
-        if ( a2 == (unsigned int *)v27 )
+        v27 = *(unsigned int **)(v26 + 56);
+        if ( a2 == v27 )
         {
-          if ( (result & 0x80u) != 0LL && v27[44] )
+          if ( (result & 0x80u) != 0LL && *((_BYTE *)v27 + 44) )
           {
-            v52 = ((unsigned int)((*(unsigned int *)v27 * ((unsigned __int64)*(unsigned int *)(a1 + 712) >> 3)) >> 32) >> 20
-                || (v13 = (*(unsigned int *)v27 * ((unsigned __int64)*(unsigned int *)(a1 + 712) >> 3)) >> 20) != 0)
-               && *((_DWORD *)v27 + 13) > 3 * (v13 >> 2)
-               && v27[8] > 14;
+            v52 = ((unsigned int)((*v27 * ((unsigned __int64)*(unsigned int *)(a1 + 712) >> 3)) >> 32) >> 20
+                || (v13 = (*v27 * ((unsigned __int64)*(unsigned int *)(a1 + 712) >> 3)) >> 20) != 0)
+               && v27[13] > 3 * (v13 >> 2)
+               && *((char *)v27 + 8) > 14;
             v33 = a2[1];
             v34 = *a2;
             v35 = *(_QWORD *)(a1 + 24);

@@ -28,7 +28,7 @@ void __fastcall UndockedSearchAppExperienceManager::ProcessShellViewButtonBounds
   float v9; // xmm1_4
   void (__fastcall ***v10)(_QWORD, __int64 *, __int64 *); // [rsp+20h] [rbp-50h] BYREF
   __int64 *v11; // [rsp+28h] [rbp-48h] BYREF
-  __int128 v12; // [rsp+30h] [rbp-40h] BYREF
+  struct tagRECT v12; // [rsp+30h] [rbp-40h] BYREF
   RECT v13; // [rsp+40h] [rbp-30h] BYREF
   RECT rc; // [rsp+50h] [rbp-20h] BYREF
 
@@ -41,14 +41,14 @@ void __fastcall UndockedSearchAppExperienceManager::ProcessShellViewButtonBounds
   v4 = MonitorFromRect(&rc, 1u);
   v13 = 0LL;
   (*(void (__fastcall **)(_QWORD, __int64 **))(**((_QWORD **)this + 12) + 80LL))(*((_QWORD *)this + 12), &v11);
-  LODWORD(v12) = 1;
+  v12.left = 1;
   winrt::impl::consume_WindowsUdk_UI_Shell_ITaskbarLayout<winrt::WindowsUdk::UI::Shell::ITaskbarLayout>::GetShellViewButtonBoundsInRawPixels(
     &v11,
     &v10,
     (__int64)v4,
     (unsigned int *)&v12);
-  *(_QWORD *)&v12 = 0LL;
-  if ( winrt::Windows::Foundation::operator!=(&v10, (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v12) )
+  *(_QWORD *)&v12.left = 0LL;
+  if ( winrt::Windows::Foundation::operator!=(&v10, &v12) )
   {
     v5 = (float *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
                     (__int64 *)&v10,

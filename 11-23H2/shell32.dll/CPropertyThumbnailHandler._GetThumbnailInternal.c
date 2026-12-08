@@ -35,7 +35,7 @@ __int64 __fastcall CPropertyThumbnailHandler::_GetThumbnailInternal(
   __int64 v17; // rdi
   __int64 (__fastcall *v18)(__int64, struct IShellItem **); // rbx
   struct IPropertyStore *v19; // [rsp+40h] [rbp-29h] BYREF
-  __int64 v20; // [rsp+48h] [rbp-21h] BYREF
+  CPropertyThumbnailHandler *v20; // [rsp+48h] [rbp-21h] BYREF
   struct IShellItem *v21; // [rsp+50h] [rbp-19h] BYREF
   PROPVARIANT v22; // [rsp+58h] [rbp-11h] BYREF
   PROPVARIANT pvar; // [rsp+70h] [rbp+7h] BYREF
@@ -56,10 +56,10 @@ __int64 __fastcall CPropertyThumbnailHandler::_GetThumbnailInternal(
     if ( (*(int (__fastcall **)(__int64 *, char *, __int64))(v10 + 80))(v6, v8, 1LL) >= 0 )
     {
       v20 = 0LL;
-      Unknown = IPropertyStore_GetUnknown((__int64)v19, (__int64)v8, v11, (void **)&v20);
+      Unknown = IPropertyStore_GetUnknown(v19, (__int64)v8, v11, (void **)&v20);
       if ( Unknown >= 0 )
       {
-        Unknown = CreateHBITMAPFromStream(v20, *((_QWORD *)this + 9), v13, a2);
+        Unknown = CreateHBITMAPFromStream((__int64)v20, *((_QWORD *)this + 9), v13, a2);
       }
       goto LABEL_19;
     }
@@ -84,8 +84,8 @@ LABEL_21:
     goto LABEL_20;
   }
   v20 = 0LL;
-  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v20);
-  if ( (int)IPropertyStore_GetUnknown((__int64)v19, (__int64)&PKEY_ThumbnailStream, v15, (void **)&v20) < 0 )
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v20);
+  if ( (int)IPropertyStore_GetUnknown(v19, (__int64)&PKEY_ThumbnailStream, v15, (void **)&v20) < 0 )
   {
     memset(&v22, 0, sizeof(v22));
     Unknown = ((__int64 (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))v19->lpVtbl->GetValue)(
@@ -109,10 +109,10 @@ LABEL_21:
   }
   else
   {
-    Unknown = CreateHBITMAPFromStream(v20, *((_QWORD *)this + 9), v16, a2);
+    Unknown = CreateHBITMAPFromStream((__int64)v20, *((_QWORD *)this + 9), v16, a2);
   }
 LABEL_19:
-  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v20);
 LABEL_20:
   if ( Unknown < 0 )
   {
@@ -122,9 +122,9 @@ LABEL_22:
   LODWORD(v21) = Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v19);
   if ( (_DWORD)v21 )
   {
-    v20 = (__int64)this;
+    v20 = this;
     PropertyThumbnailHandlerTelemetry::GetThumbnailInternalPropStoreLeak<CPropertyThumbnailHandler *,unsigned long const &>(
-      &v20,
+      (__int64 *)&v20,
       (int *)&v21);
   }
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v19);

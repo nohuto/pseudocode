@@ -30,7 +30,7 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, __int64 a2, _DWORD *a3, unsi
   unsigned __int64 v10; // r14
   unsigned int i; // eax
   __int64 v12; // rbx
-  __int64 *v13; // rdx
+  GUID *v13; // rdx
   __int64 v14; // rcx
   __int64 *MetaProviderContext; // rbx
   struct _KLOCK_ENTRIES *v16; // r9
@@ -114,16 +114,16 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, __int64 a2, _DWORD *a3, unsi
   for ( i = 0; i < 0xA; ++i )
   {
     v12 = 2LL * i;
-    v13 = (__int64 *)(&EtwpUmglProviders)[2 * i];
-    v14 = *v13 - *(_QWORD *)a2;
-    if ( *v13 == *(_QWORD *)a2 )
+    v13 = (&EtwpUmglProviders)[2 * i];
+    v14 = *(_QWORD *)&v13->Data1 - *(_QWORD *)a2;
+    if ( *(_QWORD *)&v13->Data1 == *(_QWORD *)a2 )
     {
-      v14 = v13[1] - *(_QWORD *)(a2 + 8);
+      v14 = *(_QWORD *)v13->Data4 - *(_QWORD *)(a2 + 8);
     }
     if ( !v14 )
     {
       memset_0(a3, 0, v4);
-      v46 = LOBYTE((&EtwpUmglProviders)[v12 + 1]);
+      v46 = *((unsigned __int8 *)&(&EtwpUmglProviders)[v12] + 8);
       if ( *(_BYTE *)(v9 + 2 * v46) )
       {
         v47 = 56;

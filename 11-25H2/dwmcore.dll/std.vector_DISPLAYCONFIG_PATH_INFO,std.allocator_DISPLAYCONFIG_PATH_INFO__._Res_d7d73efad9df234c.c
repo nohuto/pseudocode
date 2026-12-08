@@ -14,7 +14,7 @@ char *__fastcall std::vector<DISPLAYCONFIG_PATH_INFO>::_Resize_reallocate<std::_
         const void **a1,
         unsigned __int64 a2)
 {
-  __int64 v4; // r14
+  signed __int64 v4; // r14
   unsigned __int64 v5; // rcx
   unsigned __int64 v6; // rdx
   unsigned __int64 v7; // r14

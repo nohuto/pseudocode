@@ -68,7 +68,7 @@ void __fastcall NtfsNonCachedResidentRead(__int64 a1, __int64 a2, __int64 a3, un
     NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 1838357LL);
   }
   v11 = v19[0] + *(unsigned __int16 *)(v19[0] + 20LL);
-  v12 = NtfsMapUserBufferNoRaise(a2, 16);
+  v12 = NtfsMapUserBufferNoRaise((_IRP *)a2, 16);
   if ( !v12 )
   {
     *(_QWORD *)v20 = 0LL;
@@ -116,7 +116,7 @@ void __fastcall NtfsNonCachedResidentRead(__int64 a1, __int64 a2, __int64 a3, un
   *(_QWORD *)(a2 + 56) = (unsigned int)Length;
   if ( v9 )
   {
-    NtfsReservedUnmapBuffer(v18 + 5448, (__int64)v20);
+    NtfsReservedUnmapBuffer(v18 + 5448, (_MDL *)v20);
   }
   NtfsCleanupAttributeContext(v17, v19);
 }

@@ -33,7 +33,7 @@ __int64 __fastcall DpiBrightnessIfSetBacklightOptimization(_QWORD *a1, unsigned 
   KeWaitForSingleObject((PVOID)(v4 + 4408), Executive, 0, 0, 0LL);
   if ( *(_QWORD *)(v2 + 72) )
   {
-    v8 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+    v8 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
     if ( v8 >= 0 )
     {
       v10 = a1[8];
@@ -50,7 +50,7 @@ __int64 __fastcall DpiBrightnessIfSetBacklightOptimization(_QWORD *a1, unsigned 
         }
         else
         {
-          v8 = DpiCallDrvSetBacklightOptimizationLevel((__int64)a1, v11, a2);
+          v8 = DpiCallDrvSetBacklightOptimizationLevel((struct _DEVICE_OBJECT *)a1, v11, a2);
           if ( v8 >= 0 )
           {
             *(_DWORD *)(v10 + 4396) = a2;
@@ -61,7 +61,7 @@ __int64 __fastcall DpiBrightnessIfSetBacklightOptimization(_QWORD *a1, unsigned 
       {
         v8 = -1073741637;
       }
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v9);
+      DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v9);
     }
   }
   KeReleaseMutex(v7, 0);

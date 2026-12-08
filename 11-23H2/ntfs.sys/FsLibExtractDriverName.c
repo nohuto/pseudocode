@@ -29,6 +29,6 @@ NTSTATUS __fastcall FsLibExtractDriverName(__int64 a1, UNICODE_STRING *a2)
     v8.MaximumLength = v6;
     v8.Length = Length;
   }
-  NtfsCopyUnicodeStringFromCountedString((__int64)a2, Buffer, Length, 8u);
+  NtfsCopyUnicodeStringFromCountedString(a2, Buffer, Length, 8u);
   return RtlAppendUnicodeStringToString(a2, &SysExtName);
 }

@@ -12,7 +12,7 @@
 PVOID CmpAllocateParseContext()
 {
   PVOID Pool; // rax
-  PVOID v1; // rbx
+  void *v1; // rbx
 
   Pool = CmpAllocatePool(POOL_FLAG_NON_PAGED, 0x1D0uLL, 0x34364D43u);
   v1 = Pool;

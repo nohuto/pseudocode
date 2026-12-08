@@ -22,8 +22,14 @@ __int64 __fastcall PciLegacyDeviceInterface_Constructor(
   }
   *(_DWORD *)a5 = 40;
   *(_QWORD *)(a5 + 8) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciLegacyDeviceInterface_Reference);
-  PciGetDriverProxyEndpoint((_QWORD *)(v6 + 24), (__int64)PciLegacyDeviceInterface_Dereference);
-  PciGetDriverProxyEndpoint((_QWORD *)(v7 + 32), (__int64)PciLegacyDeviceInterface_GetLegacyDevice);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciLegacyDeviceInterface_Reference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v6 + 24),
+    (__int64)PciLegacyDeviceInterface_Dereference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v7 + 32),
+    (__int64)PciLegacyDeviceInterface_GetLegacyDevice);
   return 0LL;
 }

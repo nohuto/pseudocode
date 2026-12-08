@@ -13,7 +13,7 @@ __int64 __fastcall MiInitializeProbePacketVm(__int64 a1)
   unsigned __int64 v1; // rsi
   int v3; // ebx
   unsigned int v4; // eax
-  void *v5; // rcx
+  _KPROCESS *v5; // rcx
   __int64 v6; // rcx
 
   v1 = *(_QWORD *)(a1 + 8);
@@ -28,42 +28,42 @@ __int64 __fastcall MiInitializeProbePacketVm(__int64 a1)
     if ( v1 < 0x7FFFFFFF0000LL )
     {
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 2;
-      v5 = (void *)(*(_QWORD *)(a1 + 88) + 1024LL);
+      v5 = (_KPROCESS *)(*(_QWORD *)(a1 + 88) + 1024LL);
       goto LABEL_4;
     }
   }
   switch ( v3 )
   {
     case 5:
-      v5 = &unk_140E37440;
+      v5 = (_KPROCESS *)&unk_140E37440;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 6;
       break;
     case 7:
-      v5 = &unk_140E3D8C0;
+      v5 = (_KPROCESS *)&unk_140E3D8C0;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 4;
       break;
     case 4:
     case 14:
-      v5 = &unk_140E37800;
+      v5 = (_KPROCESS *)&unk_140E37800;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 8;
       break;
     case 17:
-      v5 = &unk_140E37300;
+      v5 = (_KPROCESS *)&unk_140E37300;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 0xE;
       break;
     case 11:
-      v5 = &unk_140E371C0;
+      v5 = (_KPROCESS *)&unk_140E371C0;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 0xC;
       break;
     case 13:
-      v5 = &unk_140E376C0;
+      v5 = (_KPROCESS *)&unk_140E376C0;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 0x10;
       break;
     case 18:
     case 15:
       return 3221225477LL;
     default:
-      v5 = &unk_140E37580;
+      v5 = (_KPROCESS *)&unk_140E37580;
       v4 = *(_DWORD *)(a1 + 104) & 0xFFFFFFE1 | 0xA;
       break;
   }
@@ -77,7 +77,7 @@ LABEL_4:
   }
   else
   {
-    *(_BYTE *)(a1 + 72) = MiLockWorkingSetShared((__int64)v5);
+    *(_BYTE *)(a1 + 72) = MiLockWorkingSetShared(v5);
   }
   if ( v3 == 7 )
   {

@@ -54,7 +54,7 @@ _QWORD *__fastcall xxxDoScrollMenu(struct tagWND *a1, __int64 a2, unsigned int a
   char v32; // [rsp+71h] [rbp-58h]
   __int64 v33[2]; // [rsp+78h] [rbp-51h] BYREF
   __int64 v34; // [rsp+88h] [rbp-41h]
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+90h] [rbp-39h] BYREF
+  RECT BugCheckParameter3; // [rsp+90h] [rbp-39h] BYREF
   int v36[16]; // [rsp+A0h] [rbp-29h] BYREF
 
   SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v33, a2);
@@ -155,9 +155,9 @@ _QWORD *__fastcall xxxDoScrollMenu(struct tagWND *a1, __int64 a2, unsigned int a
     {
       v22 = *(_QWORD *)v33[0];
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v22);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v22);
     v23 = xxxTrackPopupMenuEx((__int64)v33, 386LL, (__int16)a4, SWORD1(a4), (__int64)a1, 0LL);
-    Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3, v24);
+    Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(&BugCheckParameter3, v24);
     if ( v23 )
     {
       v20 = (unsigned __int8)v23;

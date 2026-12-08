@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<PublicShellFeedbac
   PublicShellFeedbackBroker *v11; // r8
   const struct _GUID *v12; // rcx
   PublicShellFeedbackBroker *v13; // r8
-  _DWORD *v14; // r9
+  struct _GUID *v14; // r9
   void *v16; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;

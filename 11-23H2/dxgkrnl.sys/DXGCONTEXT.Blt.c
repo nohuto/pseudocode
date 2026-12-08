@@ -62,7 +62,7 @@ __int64 __fastcall DXGCONTEXT::Blt(
   int v36; // ecx
   __int64 Height; // r8
   __int64 v38; // rdx
-  unsigned int v39; // eax
+  UINT v39; // eax
   int *p_top; // rbx
   __int64 v41; // rcx
   __int64 v42; // rsi
@@ -87,7 +87,7 @@ __int64 __fastcall DXGCONTEXT::Blt(
   unsigned int v61; // r9d
   struct DXGHWQUEUE **v62; // r8
   int v63; // eax
-  struct tagRECT *v65; // [rsp+28h] [rbp-D8h]
+  DXGCONTEXT *v65; // [rsp+28h] [rbp-D8h]
   __int64 v66; // [rsp+30h] [rbp-D0h]
   struct DXGALLOCATION *v67; // [rsp+38h] [rbp-C8h]
   __int64 v68; // [rsp+40h] [rbp-C0h]
@@ -293,7 +293,7 @@ LABEL_75:
       v68 = (*(_DWORD *)(*((_QWORD *)v69 + 6) + 4LL) >> 6) & 0xF;
       v67 = v69;
       v66 = *((unsigned int *)v69 + 4);
-      v65 = (struct tagRECT *)this;
+      v65 = this;
 LABEL_64:
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v31, v20, (__int64)v65, v66, (__int64)v67, v68);
       goto LABEL_75;

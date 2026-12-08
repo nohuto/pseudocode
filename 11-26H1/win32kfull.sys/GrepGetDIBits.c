@@ -49,7 +49,7 @@ __int64 __fastcall GrepGetDIBits(
   unsigned int v24; // eax
   __int64 v25; // rbx
   __int64 v26; // rax
-  Gre::Base *v27; // rcx
+  unsigned int *v27; // rcx
   int v28; // eax
   unsigned int v29; // edi
   Gre::Base *v30; // rcx
@@ -139,10 +139,10 @@ LABEL_14:
         v26 = *(_QWORD *)this;
         v52 = 0;
         v46 = v26;
-        v27 = *(Gre::Base **)(v26 + 48);
-        a6 = (unsigned int *)v27;
+        v27 = *(unsigned int **)(v26 + 48);
+        a6 = v27;
         v43 = *(_QWORD *)(v26 + 88);
-        if ( (*((_DWORD *)v27 + 10) & 0x8000) != 0 )
+        if ( (v27[10] & 0x8000) != 0 )
         {
           DIBitsInternalWorker = GreGetDIBitsInternalWorker(
                                    v23,
@@ -167,7 +167,7 @@ LABEL_14:
         }
         else
         {
-          if ( IsDwmActive(v27) )
+          if ( IsDwmActive((Gre::Base *)v27) )
           {
             NEEDGRELOCK::vLock((__int64)v44, (__int64)&v46);
             if ( v42 )

@@ -24,15 +24,15 @@ void __fastcall WindowArrangementView::ResetPlaceModeIdleTimer(WindowArrangement
   DWORD CurrentThreadId; // eax
   int v9; // edi
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  volatile int *v11; // [rsp+40h] [rbp+8h] BYREF
+  WindowArrangementView *v11; // [rsp+40h] [rbp+8h] BYREF
   volatile signed __int32 *v12; // [rsp+48h] [rbp+10h] BYREF
-  volatile int *v13; // [rsp+50h] [rbp+18h] BYREF
+  WindowArrangementView *v13; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = (__int64 *)((char *)this + 136);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 17);
-  v13 = (volatile int *)this;
+  v13 = this;
   Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v13, v3);
-  v11 = (volatile int *)this;
+  v11 = this;
   Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v11, v4);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v2);
   v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_af32df4a401f889ca6e3593a0d1a6fcf_____lambda_af32df4a401f889ca6e3593a0d1a6fcf___(
@@ -60,6 +60,6 @@ void __fastcall WindowArrangementView::ResetPlaceModeIdleTimer(WindowArrangement
       (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
       (const char *)(unsigned int)v9);
   }
-  Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v11);
-  Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v13);
+  Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v11);
+  Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v13);
 }

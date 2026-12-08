@@ -77,9 +77,9 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
 {
   double v6; // xmm2_8
   struct CShape **v7; // r12
-  __int64 v10; // rbx
+  int **v10; // rbx
   unsigned int v11; // r14d
-  __int64 (*v12)(void); // rax
+  bool (__fastcall *v12)(CRectanglesShape *); // rax
   float *v13; // rcx
   char v14; // dl
   __int64 v15; // rax
@@ -89,18 +89,18 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   bool v19; // dl
   __int64 v20; // rax
   char v21; // al
-  __int64 v22; // rax
+  int *v22; // rax
   __int64 v23; // r15
-  bool (__fastcall *v24)(CRegionShape *__hidden, unsigned int *); // rdx
-  bool (__fastcall *v25)(CRectanglesShape *__hidden, unsigned int *); // rax
-  __int64 v26; // rax
+  bool (__fastcall *v24)(CRegionShape *, unsigned int *); // rdx
+  char (__fastcall *v25)(CRectanglesShape *, unsigned int *); // rax
+  int *v26; // rax
   float v27; // xmm0_4
-  __int64 v29; // rax
-  bool (__fastcall *v30)(CRectanglesShape *__hidden, unsigned int *); // rax
-  __int64 v31; // rcx
+  int *v29; // rax
+  char (__fastcall *v30)(CRectanglesShape *, unsigned int *); // rax
+  int *v31; // rcx
   __int64 v32; // r12
-  LONG *v33; // rax
-  __int64 v34; // rax
+  __int64 v33; // rax
+  int *v34; // rax
   __int64 (__fastcall *v35)(__int64, struct D2D_RECT_F *, __int64); // rax
   signed __int32 v36; // eax
   char v37; // al
@@ -123,23 +123,23 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   float v54; // xmm0_4
   signed __int32 v55; // eax
   float v57; // xmm0_4
-  __int64 v58; // rax
-  bool (__fastcall *v59)(CRectanglesShape *__hidden, unsigned int *); // rax
-  __int64 v60; // rdx
+  int *v58; // rax
+  char (__fastcall *v59)(CRectanglesShape *, unsigned int *); // rax
+  int *v60; // rdx
   const struct D2D_VECTOR_2F *v61; // rcx
   const struct D2D_VECTOR_2F *v62; // rdx
   __int64 v63; // r8
   __int64 v64; // rdx
   __int64 v65; // rax
   bool v66; // al
-  LONG *v67; // rax
-  bool (__fastcall *v68)(CRectanglesShape *__hidden, unsigned int *); // rax
+  __int64 v67; // rax
+  char (__fastcall *v68)(CRectanglesShape *, unsigned int *); // rax
   __int64 v69; // rax
   float v70; // xmm0_4
   __int64 v71; // rax
-  __int64 v72; // rax
-  __int64 (__fastcall *v73)(__int64, __int64, __int64); // rdx
-  __int64 (__fastcall *v74)(__int64, struct D2D_RECT_F *, _QWORD); // rax
+  int *v72; // rax
+  __int64 (__fastcall *v73)(__int64, struct D2D_RECT_F *, __int64); // rdx
+  __int64 (__fastcall *v74)(__int64, struct D2D_RECT_F *, __int64); // rax
   struct D2D_RECT_F *v75; // rcx
   unsigned __int64 v76; // rax
   unsigned __int64 v77; // r14
@@ -194,7 +194,7 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   float v127; // xmm0_4
   __int64 v128; // rcx
   signed __int32 v129; // eax
-  __int64 v130; // rcx
+  unsigned __int64 v130; // rcx
   __int64 v131; // rcx
   char *v132; // rax
   struct CShape **v133; // rcx
@@ -205,20 +205,20 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   signed __int32 v138; // eax
   const struct FastRegion::Internal::CRgnData **v139; // rbx
   signed __int32 v140; // eax
-  LONG *v141; // rax
+  __int64 v141; // rax
   __int64 (__fastcall *v142)(__int64, struct D2D_RECT_F *, __int64); // rax
   signed __int32 TightBounds; // eax
   char *v144; // rax
   char *v145; // rsi
   bool v146; // zf
   __int64 v147; // rax
-  bool (__fastcall *v148)(CRoundedRectangleShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v148)(CRoundedRectangleShape *, unsigned int *); // rax
   __int64 v149; // rcx
   __int64 v150; // r14
   CThreadContext *v151; // rax
   CThreadContext *v152; // rax
   signed __int32 v153; // eax
-  __int64 v154; // rax
+  int *v154; // rax
   char (__fastcall *v155)(__int64, __int64, int); // rax
   signed __int32 v156; // eax
   bool v157; // zf
@@ -283,19 +283,19 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   v7 = a6;
   v194[0] = a6;
   *(_QWORD *)&v201.left = 0LL;
-  v10 = (__int64)a1;
+  v10 = (int **)a1;
   *a6 = 0LL;
   v11 = 0;
   if ( !a1 )
   {
     goto LABEL_61;
   }
-  v12 = *(__int64 (**)(void))(*a1 + 16LL);
-  if ( (char *)v12 == (char *)CRectanglesShape::IsEmpty )
+  v12 = *(bool (__fastcall **)(CRectanglesShape *))(*a1 + 16LL);
+  if ( v12 == CRectanglesShape::IsEmpty )
   {
     v13 = (float *)a1[2];
     v14 = 1;
-    v15 = (__int64)(*(_QWORD *)(v10 + 24) - (_QWORD)v13) >> 4;
+    v15 = ((char *)v10[3] - (char *)v13) >> 4;
     if ( v15 )
     {
       if ( v15 == 1 )
@@ -313,7 +313,7 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   }
   else
   {
-    v14 = v12();
+    v14 = ((__int64 (__fastcall *)(_QWORD *, __int64))v12)(a1, a2);
   }
   if ( v14 )
   {
@@ -467,36 +467,36 @@ LABEL_426:
     }
     goto LABEL_415;
   }
-  v22 = *(_QWORD *)v10;
+  v22 = *v10;
   v23 = 0LL;
   v191 = 0;
   v24 = CRegionShape::IsRectangles;
-  v25 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(v22 + 64);
+  v25 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))*((_QWORD *)v22 + 8);
   if ( v25 == CRoundedRectangleShape::IsRectangles )
   {
-    v26 = *(_QWORD *)(v10 + 16);
-    v27 = *(float *)(v26 + 32);
-    if ( *(_BYTE *)(v26 + 68) )
+    v26 = v10[2];
+    v27 = *((float *)v26 + 8);
+    if ( *((_BYTE *)v26 + 68) )
     {
       if ( v27 <= 0.0 )
       {
         goto LABEL_111;
       }
-      v57 = *(float *)(v26 + 36);
+      v57 = *((float *)v26 + 9);
     }
     else
     {
-      if ( v27 > 0.0 && *(float *)(v26 + 36) > 0.0
-        || *(float *)(v26 + 40) > 0.0 && *(float *)(v26 + 44) > 0.0
-        || *(float *)(v26 + 48) > 0.0 && *(float *)(v26 + 52) > 0.0 )
+      if ( v27 > 0.0 && *((float *)v26 + 9) > 0.0
+        || *((float *)v26 + 10) > 0.0 && *((float *)v26 + 11) > 0.0
+        || *((float *)v26 + 12) > 0.0 && *((float *)v26 + 13) > 0.0 )
       {
         goto LABEL_23;
       }
-      if ( *(float *)(v26 + 56) <= 0.0 )
+      if ( *((float *)v26 + 14) <= 0.0 )
       {
         goto LABEL_111;
       }
-      v57 = *(float *)(v26 + 60);
+      v57 = *((float *)v26 + 15);
     }
     if ( v57 > 0.0 )
     {
@@ -507,14 +507,14 @@ LABEL_426:
   {
     if ( v25 == CRectanglesShape::IsRectangles )
     {
-      v65 = (__int64)(*(_QWORD *)(v10 + 24) - *(_QWORD *)(v10 + 16)) >> 4;
+      v65 = ((char *)v10[3] - (char *)v10[2]) >> 4;
       v191 = v65;
     }
     else
     {
-      if ( v25 == CRegionShape::IsRectangles )
+      if ( (char *)v25 == (char *)CRegionShape::IsRectangles )
       {
-        LODWORD(v65) = FastRegion::CRegion::GetRectangleCount((int **)(v10 + 16));
+        LODWORD(v65) = FastRegion::CRegion::GetRectangleCount(v10 + 2);
         v191 = v65;
       }
       else
@@ -533,9 +533,9 @@ LABEL_426:
     }
   }
 LABEL_111:
-  v67 = *(LONG **)a3;
+  v67 = *(_QWORD *)a3;
   v192 = 0;
-  v68 = (bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *))*((_QWORD *)v67 + 8);
+  v68 = *(char (__fastcall **)(CRectanglesShape *, unsigned int *))(v67 + 64);
   if ( v68 != CRoundedRectangleShape::IsRectangles )
   {
     if ( v68 == CRectanglesShape::IsRectangles )
@@ -543,7 +543,7 @@ LABEL_111:
       v71 = (__int64)(*(_QWORD *)(a3 + 24) - *(_QWORD *)(a3 + 16)) >> 4;
       v192 = v71;
     }
-    else if ( v68 == CRegionShape::IsRectangles )
+    else if ( (char *)v68 == (char *)CRegionShape::IsRectangles )
     {
       LODWORD(v71) = FastRegion::CRegion::GetRectangleCount((int **)(a3 + 16));
       v192 = v71;
@@ -561,7 +561,7 @@ LABEL_111:
       goto LABEL_136;
     }
 LABEL_23:
-    if ( (*(unsigned int (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v10 + 8LL))(v10, v24) == 2
+    if ( (*((unsigned int (__fastcall **)(int **, _QWORD))*v10 + 1))(v10, v24) == 2
       && (*(unsigned int (__fastcall **)(unsigned __int64))(*(_QWORD *)a3 + 8LL))(a3) == 2
       && (!a4 || CMILMatrix::Is2DAxisAlignedIntegerPreserving((CMILMatrix *)a4, v64, v6)) )
     {
@@ -674,35 +674,35 @@ LABEL_23:
       CRegionShape::`vector deleting destructor'((CRegionShape *)v137, 1);
       return v11;
     }
-    v29 = *(_QWORD *)v10;
+    v29 = *v10;
     v193 = 0;
-    v30 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(v29 + 64);
+    v30 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))*((_QWORD *)v29 + 8);
     if ( v30 == CRoundedRectangleShape::IsRectangles )
     {
-      v31 = *(_QWORD *)(v10 + 16);
-      if ( !*(_BYTE *)(v31 + 68) )
+      v31 = v10[2];
+      if ( !*((_BYTE *)v31 + 68) )
       {
-        if ( *(float *)(v31 + 32) > 0.0 && *(float *)(v31 + 36) > 0.0
-          || *(float *)(v31 + 40) > 0.0 && *(float *)(v31 + 44) > 0.0
-          || *(float *)(v31 + 48) > 0.0 && *(float *)(v31 + 52) > 0.0
-          || CRoundedRectangleGeometryData::IsRoundedCorner((const struct D2D_VECTOR_2F *)(v31 + 56)) )
+        if ( *((float *)v31 + 8) > 0.0 && *((float *)v31 + 9) > 0.0
+          || *((float *)v31 + 10) > 0.0 && *((float *)v31 + 11) > 0.0
+          || *((float *)v31 + 12) > 0.0 && *((float *)v31 + 13) > 0.0
+          || CRoundedRectangleGeometryData::IsRoundedCorner((const struct D2D_VECTOR_2F *)v31 + 7) )
         {
           goto LABEL_30;
         }
         goto LABEL_292;
       }
-      v146 = !CRoundedRectangleGeometryData::IsRoundedCorner((const struct D2D_VECTOR_2F *)(v31 + 32));
+      v146 = !CRoundedRectangleGeometryData::IsRoundedCorner((const struct D2D_VECTOR_2F *)v31 + 4);
     }
     else
     {
       if ( v30 == CRectanglesShape::IsRectangles )
       {
-        v147 = (__int64)(*(_QWORD *)(v10 + 24) - *(_QWORD *)(v10 + 16)) >> 4;
+        v147 = ((char *)v10[3] - (char *)v10[2]) >> 4;
         v193 = v147;
       }
-      else if ( v30 == CRegionShape::IsRectangles )
+      else if ( (char *)v30 == (char *)CRegionShape::IsRectangles )
       {
-        LODWORD(v147) = FastRegion::CRegion::GetRectangleCount((int **)(v10 + 16));
+        LODWORD(v147) = FastRegion::CRegion::GetRectangleCount(v10 + 2);
         v193 = v147;
       }
       else
@@ -720,7 +720,7 @@ LABEL_23:
       goto LABEL_30;
     }
 LABEL_292:
-    v148 = *(bool (__fastcall **)(CRoundedRectangleShape *__hidden, unsigned int *))(*(_QWORD *)a3 + 64LL);
+    v148 = *(char (__fastcall **)(CRoundedRectangleShape *, unsigned int *))(*(_QWORD *)a3 + 64LL);
     if ( v148 == CRoundedRectangleShape::IsRectangles )
     {
       v149 = *(_QWORD *)(a3 + 16);
@@ -739,16 +739,16 @@ LABEL_292:
 LABEL_335:
         if ( !a4 && a5 == 1 )
         {
-          v154 = *(_QWORD *)v10;
+          v154 = *v10;
           v199 = 0LL;
-          v155 = *(char (__fastcall **)(__int64, __int64, int))(v154 + 80);
+          v155 = (char (__fastcall *)(__int64, __int64, int))*((_QWORD *)v154 + 10);
           if ( v155 == CRectanglesShape::GetRectangles )
           {
-            CRectanglesShape::GetRectangles(v10, (__int64)&v199, 1);
+            CRectanglesShape::GetRectangles((__int64)v10, (__int64)&v199, 1);
           }
           else
           {
-            v155(v10, (__int64)&v199, 1);
+            v155((__int64)v10, (__int64)&v199, 1);
           }
           if ( (*(unsigned int (__fastcall **)(unsigned __int64))(*(_QWORD *)a3 + 8LL))(a3) == 2 )
           {
@@ -777,21 +777,21 @@ LABEL_335:
       goto LABEL_335;
     }
 LABEL_30:
-    if ( !(*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10) )
+    if ( !(*((unsigned int (__fastcall **)(int **))*v10 + 1))(v10) )
     {
       goto LABEL_31;
     }
-    v58 = *(_QWORD *)v10;
+    v58 = *v10;
     LODWORD(v190[0]) = 0;
-    v59 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(v58 + 64);
+    v59 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))*((_QWORD *)v58 + 8);
     if ( v59 == CRoundedRectangleShape::IsRectangles )
     {
-      v60 = *(_QWORD *)(v10 + 16);
-      v61 = (const struct D2D_VECTOR_2F *)(v60 + 32);
-      if ( !*(_BYTE *)(v60 + 68) )
+      v60 = v10[2];
+      v61 = (const struct D2D_VECTOR_2F *)(v60 + 8);
+      if ( !*((_BYTE *)v60 + 68) )
       {
-        if ( v61->x > 0.0 && *(float *)(v60 + 36) > 0.0
-          || CRoundedRectangleGeometryData::IsRoundedCorner((const struct D2D_VECTOR_2F *)(v60 + 40))
+        if ( v61->x > 0.0 && *((float *)v60 + 9) > 0.0
+          || CRoundedRectangleGeometryData::IsRoundedCorner((const struct D2D_VECTOR_2F *)v60 + 5)
           || CRoundedRectangleGeometryData::IsRoundedCorner(v62 + 6)
           || CRoundedRectangleGeometryData::IsRoundedCorner(v63, 3u) )
         {
@@ -806,13 +806,13 @@ LABEL_32:
             return v11;
           }
           v32 = v23;
-          if ( !(*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10) )
+          if ( !(*((unsigned int (__fastcall **)(int **))*v10 + 1))(v10) )
           {
-            v32 = *(_QWORD *)(v10 + 16) + 16LL;
+            v32 = (__int64)(v10[2] + 4);
           }
-          v33 = *(LONG **)a3;
+          v33 = *(_QWORD *)a3;
           v198 = v11;
-          if ( !(*((unsigned int (__fastcall **)(unsigned __int64))v33 + 1))(a3) )
+          if ( !(*(unsigned int (__fastcall **)(unsigned __int64))(v33 + 8))(a3) )
           {
             v23 = *(_QWORD *)(a3 + 16) + 16LL;
             if ( a4 )
@@ -837,9 +837,9 @@ LABEL_32:
             v199 = 0LL;
             if ( v32 )
             {
-              v141 = *(LONG **)a3;
+              v141 = *(_QWORD *)a3;
               *(_QWORD *)&v200.left = v32;
-              v142 = (__int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64))*((_QWORD *)v141 + 6);
+              v142 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v141 + 48);
               if ( v142 == CRectanglesShape::GetTightBounds )
               {
                 TightBounds = CRectanglesShape::GetTightBounds(a3, &v199, (__int64)a4);
@@ -857,16 +857,16 @@ LABEL_32:
             }
             else
             {
-              v34 = *(_QWORD *)v10;
+              v34 = *v10;
               *(_QWORD *)&v200.left = v23;
-              v35 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v34 + 48);
+              v35 = (__int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64))*((_QWORD *)v34 + 6);
               if ( v35 == CRectanglesShape::GetTightBounds )
               {
-                v36 = CRectanglesShape::GetTightBounds(v10, &v199, 0LL);
+                v36 = CRectanglesShape::GetTightBounds((__int64)v10, &v199, 0LL);
               }
               else
               {
-                v36 = v35(v10, &v199, 0LL);
+                v36 = v35((__int64)v10, &v199, 0LL);
               }
               v11 = v36;
               if ( v36 < 0 )
@@ -1049,12 +1049,12 @@ LABEL_268:
     {
       if ( v59 == CRectanglesShape::IsRectangles )
       {
-        v158 = (__int64)(*(_QWORD *)(v10 + 24) - *(_QWORD *)(v10 + 16)) >> 4;
+        v158 = ((char *)v10[3] - (char *)v10[2]) >> 4;
         LODWORD(v190[0]) = v158;
       }
-      else if ( v59 == CRegionShape::IsRectangles )
+      else if ( (char *)v59 == (char *)CRegionShape::IsRectangles )
       {
-        LODWORD(v158) = FastRegion::CRegion::GetRectangleCount((int **)(v10 + 16));
+        LODWORD(v158) = FastRegion::CRegion::GetRectangleCount(v10 + 2);
         LODWORD(v190[0]) = v158;
       }
       else
@@ -1138,21 +1138,21 @@ LABEL_201:
     return v11;
   }
 LABEL_137:
-  v72 = *(_QWORD *)v10;
+  v72 = *v10;
   v73 = CRegionShape::GetTightBounds;
   v23 = 1LL;
   v199 = 0LL;
-  v74 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, _QWORD))(v72 + 48);
+  v74 = (__int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64))*((_QWORD *)v72 + 6);
   v200 = 0LL;
   if ( v74 != CRectanglesShape::GetTightBounds )
   {
-    if ( (char *)v74 == (char *)CRegionShape::GetTightBounds )
+    if ( v74 == CRegionShape::GetTightBounds )
     {
-      v129 = CRegionShape::GetTightBounds(v10, (__int64)&v199, 0LL);
+      v129 = CRegionShape::GetTightBounds((__int64)v10, &v199, 0LL);
     }
     else
     {
-      v129 = v74(v10, &v199, 0LL);
+      v129 = v74((__int64)v10, &v199, 0LL);
     }
     v11 = v129;
     if ( v129 < 0 )
@@ -1162,8 +1162,8 @@ LABEL_137:
     }
     goto LABEL_220;
   }
-  v75 = *(struct D2D_RECT_F **)(v10 + 16);
-  v76 = (__int64)(*(_QWORD *)(v10 + 24) - (_QWORD)v75) >> 4;
+  v75 = (struct D2D_RECT_F *)v10[2];
+  v76 = ((char *)v10[3] - (char *)v75) >> 4;
   if ( v76 )
   {
     v77 = 1LL;
@@ -1174,11 +1174,11 @@ LABEL_137:
       do
       {
         TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(&v199.left, &v75[v180].left);
-        v75 = *(struct D2D_RECT_F **)(v10 + 16);
+        v75 = (struct D2D_RECT_F *)v10[2];
         ++v180;
         ++v77;
       }
-      while ( v77 < (__int64)(*(_QWORD *)(v10 + 24) - (_QWORD)v75) >> 4 );
+      while ( v77 < ((char *)v10[3] - (char *)v75) >> 4 );
       v7 = v194[0];
 LABEL_220:
       v73 = CRegionShape::GetTightBounds;
@@ -1271,9 +1271,9 @@ LABEL_145:
     v11 = 0;
     goto LABEL_146;
   }
-  if ( (char *)v78 == (char *)CRegionShape::GetTightBounds )
+  if ( v78 == CRegionShape::GetTightBounds )
   {
-    v134 = CRegionShape::GetTightBounds(a3, (__int64)&v200, (__int64)a4);
+    v134 = CRegionShape::GetTightBounds(a3, &v200, (__int64)a4);
   }
   else
   {
@@ -1315,7 +1315,8 @@ LABEL_146:
               MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v163, 0x2B8u, 0LL);
             }
           }
-          else if ( (*(unsigned int (__fastcall **)(__int64, __int64 (__fastcall *)(__int64, __int64, __int64)))(*(_QWORD *)v10 + 8LL))(
+          else if ( (*((unsigned int (__fastcall **)(int **, __int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64)))*v10
+                     + 1))(
                       v10,
                       v73) == 2
                  && (*(unsigned int (__fastcall **)(unsigned __int64))(*(_QWORD *)a3 + 8LL))(a3) == 2
@@ -1439,7 +1440,7 @@ LABEL_415:
       *(_QWORD *)&v199.right = 0LL;
       *(_QWORD *)&v199.left = 0LL;
     }
-    if ( (*(unsigned int (__fastcall **)(__int64, __int64 (__fastcall *)(__int64, __int64, __int64)))(*(_QWORD *)v10 + 8LL))(
+    if ( (*((unsigned int (__fastcall **)(int **, __int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64)))*v10 + 1))(
            v10,
            v73) == 2
       && (*(unsigned int (__fastcall **)(unsigned __int64))(*(_QWORD *)a3 + 8LL))(a3) == 2
@@ -1528,23 +1529,23 @@ LABEL_415:
     }
     v110 = *((_QWORD *)v105 + 4);
     a3 = (v108 - v107) >> 4;
-    v10 = (__int64)(v105 + 40);
+    v10 = (int **)(v105 + 40);
     v201 = (struct tagRECT)v199;
     if ( (v110 - (__int64)v108) >> 4 )
     {
 LABEL_193:
       v196 = 0LL;
-      v111 = (__int64)&v108[-v10] >> 4;
+      v111 = (v108 - (char *)v10) >> 4;
       *((_QWORD *)&v195 + 1) = 1LL;
       v112 = v111 - a3;
       v203 = 0LL;
-      *(_QWORD *)&v195 = v10 + 16 * v111;
+      *(_QWORD *)&v195 = &v10[2 * v111];
       if ( !(_QWORD)v195 )
       {
         goto LABEL_194;
       }
       v203 = (struct D2D_VECTOR_2F)1LL;
-      v130 = ((__int64)&v108[-v10] >> 4) - a3;
+      v130 = ((v108 - (char *)v10) >> 4) - a3;
       if ( v112 > 1 )
       {
         v130 = 1LL;
@@ -1560,7 +1561,7 @@ LABEL_224:
 LABEL_231:
           *((_QWORD *)v105 + 3) += 16LL;
           v133 = v194[0];
-          *(struct tagRECT *)(v10 + 16 * a3) = v201;
+          *(struct tagRECT *)&v10[2 * a3] = v201;
           *v133 = (struct CShape *)v105;
           return v11;
         }
@@ -1576,10 +1577,7 @@ LABEL_231:
           else if ( (__int64)(16 * v111 - 16 * a3 - 16) >> 4 >= 0 )
           {
 LABEL_230:
-            memmove_0(
-              (void *)(16 * v111 + v10 - (16 * v111 - 16 * a3 - 16)),
-              (const void *)(v10 + 16 * a3),
-              16 * v111 - 16 * a3 - 16);
+            memmove_0((char *)&v10[2 * v111 + 2] - (16 * v111 - 16 * a3), &v10[2 * a3], 16 * v111 - 16 * a3 - 16);
             goto LABEL_231;
           }
         }
@@ -1639,10 +1637,10 @@ LABEL_194:
         v170 = 0LL;
       }
       operator delete(v170);
-      v10 = *((_QWORD *)v105 + 2);
-      v108 = (char *)(v10 + 16 * a3);
+      v10 = (int **)*((_QWORD *)v105 + 2);
+      v108 = (char *)&v10[2 * a3];
       *((_QWORD *)v105 + 3) = v108;
-      *((_QWORD *)v105 + 4) = v10 + 16 * v165;
+      *((_QWORD *)v105 + 4) = &v10[2 * v165];
       goto LABEL_193;
     }
     std::_Xoverflow_error((__int64)"overflow");
@@ -1666,7 +1664,7 @@ LABEL_194:
     if ( !TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::DoesContain(&v200.left, &v199.left)
       && !IsEmpty(&v199) )
     {
-      if ( !CanCombineToRegion(v10, v183, a3, (CMILMatrix *)a4) )
+      if ( !CanCombineToRegion((__int64)v10, v183, a3, (CMILMatrix *)a4) )
       {
         return v11;
       }

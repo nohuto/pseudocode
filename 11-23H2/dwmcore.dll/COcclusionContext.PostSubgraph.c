@@ -730,7 +730,7 @@ LABEL_26:
   if ( v130 >= 0 )
   {
     v179 = *COcclusionContext::GetDestinationRect((__int64)this, &v179, (__int64)&v180);
-    v132 = (const struct tagRECT *)PixelAlign((int *)&v173, v179.m128_f32);
+    v132 = (const struct tagRECT *)PixelAlign((int *)&v173, (_EVENT_DATA_DESCRIPTOR *)&v179);
     v133 = CRegion::TryAddRectangle((void **)this + 168, v132);
     if ( v133 < 0 )
     {

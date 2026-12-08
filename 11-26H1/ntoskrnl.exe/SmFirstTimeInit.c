@@ -52,10 +52,10 @@ __int64 __fastcall SmFirstTimeInit(struct _SM_PARTITION *a1, unsigned int a2, __
   char v19; // al
   __int64 v20; // xmm1_8
   int v21; // eax
-  int v22; // eax
+  unsigned int v22; // eax
   int v23; // eax
   __int64 v24; // rdx
-  char v25; // cl
+  __int64 v25; // rcx
   PVOID Object; // [rsp+60h] [rbp-49h] BYREF
   HANDLE Handle; // [rsp+68h] [rbp-41h] BYREF
   __int128 v29; // [rsp+70h] [rbp-39h] BYREF
@@ -245,7 +245,7 @@ __int64 __fastcall SmFirstTimeInit(struct _SM_PARTITION *a1, unsigned int a2, __
   if ( (*((_DWORD *)a1 + 584) & 0xC00) == 0xC00 )
   {
     v24 = (unsigned int)-(int)v24;
-    v25 = ((_DWORD)v24 != 0) + 2;
+    LOBYTE(v25) = ((_DWORD)v24 != 0) + 2;
   }
   PrivateWorkerPool = MmStoreRegister(*((__int64 **)a1 + 276), v24, 3072LL, (__int64)v15, v25);
   if ( PrivateWorkerPool >= 0 )

@@ -77,15 +77,15 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(__int64 *a1)
+__int64 __fastcall Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(RTL_SRWLOCK *a1)
 {
-  __int64 v1; // rcx
+  PVOID Ptr; // rcx
   __int64 result; // rax
 
-  v1 = *a1;
-  if ( v1 )
+  Ptr = a1->Ptr;
+  if ( Ptr )
   {
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 8LL))(v1);
+    return (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 8LL))(Ptr);
   }
   return result;
 }

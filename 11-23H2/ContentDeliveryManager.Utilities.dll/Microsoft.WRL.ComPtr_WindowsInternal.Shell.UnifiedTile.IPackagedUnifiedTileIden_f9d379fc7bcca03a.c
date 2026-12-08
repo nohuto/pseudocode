@@ -13,7 +13,7 @@ __int64 *__fastcall Microsoft::WRL::ComPtr<WindowsInternal::Shell::UnifiedTile::
         __int64 *a2)
 {
   __int64 v3; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v5; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = *a2;
   if ( *a1 != *a2 )
@@ -22,7 +22,7 @@ __int64 *__fastcall Microsoft::WRL::ComPtr<WindowsInternal::Shell::UnifiedTile::
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 8LL))(*a2);
     }
-    v5 = *a1;
+    v5.Reserved.Reserved1 = (PVOID)*a1;
     *a1 = v3;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v5);
   }

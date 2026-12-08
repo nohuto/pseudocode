@@ -83,7 +83,7 @@ __int64 __fastcall PiDevCfgResolveVariableExpression(__int64 a1, void *a2, __int
   size_t v63; // r9
   SIZE_T v64; // rdx
   const WCHAR *v65; // rcx
-  BOOL v66; // ecx
+  _BOOL8 v66; // rcx
   int v67; // ecx
   int v68; // ecx
   int v69; // ecx
@@ -139,7 +139,7 @@ __int64 __fastcall PiDevCfgResolveVariableExpression(__int64 a1, void *a2, __int
   int v119; // ecx
   int v120; // r8d
   unsigned int v121; // r9d
-  int v122; // eax
+  __int64 v122; // rax
   int v123; // ecx
   int v124; // ecx
   int v125; // ecx
@@ -598,7 +598,7 @@ LABEL_137:
               v65 = v142;
               v64 = v143;
 LABEL_118:
-              v66 = RtlCompareUnicodeStrings(v65, v64 >> 1, v47, v63 >> 1, 1u) == 0;
+              LODWORD(v66) = RtlCompareUnicodeStrings(v65, v64 >> 1, v47, v63 >> 1, 1u) == 0;
               goto LABEL_119;
             }
             if ( v143 >= 2u )
@@ -870,7 +870,7 @@ LABEL_317:
                 RegistryValue = -1073741676;
                 goto LABEL_309;
               }
-              v122 = v109 / v111;
+              LODWORD(v122) = v109 / v111;
               goto LABEL_191;
             }
             v116 = v115 - 1;

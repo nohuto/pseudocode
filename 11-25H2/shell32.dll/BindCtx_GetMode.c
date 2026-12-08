@@ -7,7 +7,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall BindCtx_GetMode(__int64 a1)
+__int64 __fastcall BindCtx_GetMode(struct IBindCtx *a1)
 {
   unsigned int v1; // ebx
   int v3; // [rsp+20h] [rbp-28h] BYREF
@@ -20,7 +20,7 @@ __int64 __fastcall BindCtx_GetMode(__int64 a1)
     v3 = 16;
     v4 = 0LL;
     v5 = 0;
-    if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)a1 + 56LL))(a1, &v3) >= 0 )
+    if ( ((int (__fastcall *)(struct IBindCtx *, int *))a1->lpVtbl->GetBindOptions)(a1, &v3) >= 0 )
     {
       return HIDWORD(v4);
     }

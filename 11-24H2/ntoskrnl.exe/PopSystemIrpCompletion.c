@@ -27,7 +27,7 @@ __int64 __fastcall PopSystemIrpCompletion(__int64 a1, IRP *a2, __int64 a3)
   __int64 v8; // rax
   __int64 v9; // rsi
   int v10; // ebp
-  int v11; // esi
+  NTSTATUS v11; // esi
   PRKSEMAPHORE *v12; // rdi
   IRP *v14; // [rsp+30h] [rbp-48h] BYREF
   NTSTATUS v15; // [rsp+38h] [rbp-40h]
@@ -45,11 +45,11 @@ __int64 __fastcall PopSystemIrpCompletion(__int64 a1, IRP *a2, __int64 a3)
     v15 = Status;
     v17[1] = 16LL;
     v17[0] = &v14;
-    EtwTraceKernelEvent((unsigned int)v17, 1, -2147450880, 4647, 5249026);
+    EtwTraceKernelEvent((char *)v17, 1u, 0x80008000, 4647, 5249026);
   }
   if ( *(_BYTE *)(v6 + 184) != 2
     || (v8 = PopFxLockDevice(v5 - 160, 0, 0), (v9 = v8) == 0)
-    || (!*(_QWORD *)(v8 + 136) ? (v10 = 0) : (v10 = PopFxNotifyPostSIrpCompletion(v8, (__int64)a2)),
+    || (!*(_QWORD *)(v8 + 136) ? (v10 = 0) : (v10 = PopFxNotifyPostSIrpCompletion(v8, a2)),
         PopFxDereferenceDevice(v9, 0),
         v10 != 259) )
   {
@@ -60,9 +60,9 @@ __int64 __fastcall PopSystemIrpCompletion(__int64 a1, IRP *a2, __int64 a3)
     }
     if ( v11 < 0 )
     {
-      DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((__int64)a2);
+      DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a2);
     }
-    PopDequeueQuerySetIrp((__int64)a2);
+    PopDequeueQuerySetIrp(a2);
     PopFreeIrp(a2);
     v12 = (PRKSEMAPHORE *)qword_140F0C4B0;
     if ( (unsigned __int8)(*(_BYTE *)qword_140F0C4B0 - 2) <= 1u && *((int *)qword_140F0C4B0 + 1) > 1 )

@@ -7,14 +7,14 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall CmpBuildVirtualReplicationStack(__int64 a1, __int64 a2, _DWORD *a3, _QWORD *a4)
+__int64 __fastcall CmpBuildVirtualReplicationStack(__int64 a1, UNICODE_STRING *a2, _DWORD *a3, _QWORD *a4)
 {
   int v6; // eax
   __int64 v7; // rbx
   _DWORD *Pool2; // r9
   __int64 result; // rax
   __int64 v11; // r8
-  _WORD *v12; // rdx
+  wchar_t *Buffer; // rdx
   __int16 v13; // cx
   _WORD *v14; // rdx
   __int16 v15; // cx
@@ -30,11 +30,11 @@ __int64 __fastcall CmpBuildVirtualReplicationStack(__int64 a1, __int64 a2, _DWOR
     return 3221225626LL;
   }
   LODWORD(v11) = 4;
-  v12 = *(_WORD **)(a2 + 8);
-  v13 = *(_OWORD *)a2;
+  Buffer = a2->Buffer;
+  v13 = (__int16)*a2;
   while ( 1 )
   {
-    if ( *v12 == 92 )
+    if ( *Buffer == 92 )
     {
       LODWORD(v11) = v11 - 1;
       if ( !(_DWORD)v11 )
@@ -49,9 +49,9 @@ LABEL_21:
       ExFreePoolWithTag(Pool2, 0);
       return 3221225485LL;
     }
-    ++v12;
+    ++Buffer;
   }
-  v14 = v12 + 1;
+  v14 = Buffer + 1;
   v15 = v13 - 2;
   while ( v15 )
   {

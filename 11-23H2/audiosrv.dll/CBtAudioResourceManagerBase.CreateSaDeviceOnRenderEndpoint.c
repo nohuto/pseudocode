@@ -109,7 +109,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
           (const char *)(unsigned int)EndpointStore);
         if ( v48[0] )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v48[0]);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v48[0]);
         }
         return v16;
       }
@@ -132,7 +132,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
         LeaveCriticalSection(lpCriticalSection[0]);
       }
       v10 = CBtAudioResourceManagerBase::DoMicrophoneSaDevicesExist(v21, v19);
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v19);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v19);
     }
     lpCriticalSection[0] = 0LL;
     v22 = CEndpointStoreCache::GetEndpointStore(
@@ -149,7 +149,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
         (const char *)(unsigned int)v22);
       if ( lpCriticalSection[0] )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)lpCriticalSection[0]);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(lpCriticalSection[0]);
       }
       if ( v13 )
       {
@@ -189,7 +189,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
           {
             LeaveCriticalSection(v47[0]);
           }
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
           if ( v13 )
           {
             LeaveCriticalSection(v13);
@@ -211,7 +211,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -232,7 +232,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -255,7 +255,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnRenderEndpoint(
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -268,7 +268,7 @@ LABEL_94:
       {
         LeaveCriticalSection(v47[0]);
       }
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
       if ( v13 )
       {
         LeaveCriticalSection(v13);
@@ -292,7 +292,7 @@ LABEL_94:
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -318,7 +318,7 @@ LABEL_94:
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -343,7 +343,7 @@ LABEL_94:
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -365,7 +365,7 @@ LABEL_94:
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -416,7 +416,7 @@ LABEL_90:
       {
         LeaveCriticalSection(v47[0]);
       }
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
       if ( v13 )
       {
         LeaveCriticalSection(v13);
@@ -439,7 +439,7 @@ LABEL_90:
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);
@@ -474,7 +474,7 @@ LABEL_90:
         {
           LeaveCriticalSection(v47[0]);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v24);
         if ( v13 )
         {
           LeaveCriticalSection(v13);

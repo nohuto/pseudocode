@@ -25,10 +25,10 @@
 __int64 __fastcall KeTerminateThread(AutoBoost *this)
 {
   __int64 v2; // rdx
-  __int64 v3; // rdi
+  struct _KPROCESS *v3; // rdi
   char *v4; // rsi
-  __int64 v5; // rcx
-  _QWORD *v6; // rax
+  struct _LIST_ENTRY *Flink; // rcx
+  struct _LIST_ENTRY *Blink; // rax
   __int64 v7; // rcx
   char **v8; // rax
   unsigned __int64 v9; // rdx
@@ -46,17 +46,17 @@ __int64 __fastcall KeTerminateThread(AutoBoost *this)
   unsigned int v21; // r8d
   signed __int32 v23[8]; // [rsp+0h] [rbp-78h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v25; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+80h] [rbp+8h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  LOBYTE(v25) = 0;
+  LOBYTE(v25.Value) = 0;
   KiCheckIfStackExpandCalloutActive((ULONG_PTR)this);
   v2 = *((_QWORD *)this + 45);
   if ( v2 )
   {
-    KeDisableProfiling((__int64)this, *(_QWORD *)(v2 + 8));
+    KeDisableProfiling((PETHREAD)this, *(_QWORD *)(v2 + 8));
   }
-  v3 = *((_QWORD *)this + 68);
+  v3 = (struct _KPROCESS *)*((_QWORD *)this + 68);
   *((_BYTE *)this + 643) = 22;
   KiAcquireProcessLockExclusive(v3, (unsigned __int8 *)&v25);
   v4 = (char *)this + 760;
@@ -65,17 +65,18 @@ __int64 __fastcall KeTerminateThread(AutoBoost *this)
     LockHandle.LockQueue.Next = 0LL;
     LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)KiProcessListLock;
     KxAcquireQueuedSpinLock((__int64)&LockHandle, KiProcessListLock);
-    v5 = *(_QWORD *)(v3 + 272);
-    if ( *(_QWORD *)(v5 + 8) != v3 + 272 || (v6 = *(_QWORD **)(v3 + 280), *v6 != v3 + 272) )
+    Flink = v3->ProcessListEntry.Flink;
+    if ( Flink->Blink != &v3->ProcessListEntry
+      || (Blink = v3->ProcessListEntry.Blink, Blink->Flink != &v3->ProcessListEntry) )
     {
 LABEL_18:
       __fastfail(3u);
     }
-    *v6 = v5;
-    *(_QWORD *)(v5 + 8) = v6;
+    Blink->Flink = Flink;
+    Flink->Blink = Blink;
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)v3);
+  KiAcquireKobjectLockSafe(&v3->Header.Lock);
   v7 = *(_QWORD *)v4;
   if ( *(char **)(*(_QWORD *)v4 + 8LL) != v4 )
   {
@@ -88,16 +89,16 @@ LABEL_18:
   }
   *v8 = (char *)v7;
   *(_QWORD *)(v7 + 8) = v8;
-  _InterlockedAnd((volatile signed __int32 *)v3, 0xFFFFFF7F);
+  _InterlockedAnd(&v3->Header.Lock, 0xFFFFFF7F);
   if ( *((_QWORD *)this + 13) )
   {
     KiSetThreadSchedulingGroup((struct _KTHREAD *)this, 0LL);
   }
-  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 64));
+  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)&v3->ProcessLock);
   v9 = *((_QWORD *)this + 29);
   if ( v9 )
   {
-    KiActivateWaiterQueueWithNoLocks((__int64)this, v9, (_QWORD *)this + 65);
+    KiActivateWaiterQueueWithNoLocks((struct _KTHREAD *)this, v9, (_QWORD *)this + 65);
   }
   CurrentPrcb = KeGetCurrentPrcb();
   KiAcquireKobjectLockSafe((volatile signed __int32 *)this);
@@ -117,7 +118,7 @@ LABEL_18:
         goto LABEL_17;
       case 2:
         *(_BYTE *)(v15 + 17) = 5;
-        KiInsertQueueInternal(v14[3], (_QWORD *)v15);
+        KiInsertQueueInternal(v14[3], (LIST_ENTRY *)v15);
         break;
       case 4:
         *(_BYTE *)(v15 + 17) = 5;
@@ -137,7 +138,7 @@ LABEL_17:
   *((_BYTE *)this + 388) = 4;
   if ( CurrentPrcb->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(CurrentPrcb, 1LL, 0LL, 0LL);
+    KiProcessThreadWaitList(CurrentPrcb, 1, 0, 0);
   }
   v18 = (signed __int64 *)((char *)this + 1256);
   _m_prefetchw(&PsReaperListHead);
@@ -173,7 +174,7 @@ LABEL_25:
   _InterlockedOr(v23, 0);
   if ( *((_QWORD *)this + 8) )
   {
-    v25 = 0;
+    v25.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)this + 16, 0LL) )
     {
       do
@@ -184,5 +185,5 @@ LABEL_25:
     }
     *((_QWORD *)this + 8) = 0LL;
   }
-  return KiSwapThread((struct _KLOCK_ENTRY *)this);
+  return KiSwapThread((struct _KTHREAD *)this, CurrentPrcb, 0LL);
 }

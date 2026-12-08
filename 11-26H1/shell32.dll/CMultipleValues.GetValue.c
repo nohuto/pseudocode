@@ -13,7 +13,7 @@ __int64 __fastcall CMultipleValues::GetValue(CMultipleValues *this, struct tagPR
   a2->vt = 0;
   if ( *((_BYTE *)this + 64) )
   {
-    inited = InitPropVariantFromPropVariantDSA((HDSA *)this + 7, (__int64)a2);
+    inited = InitPropVariantFromPropVariantDSA((HDSA *)this + 7, a2);
     if ( inited >= 0 )
     {
       PropVariantClear((PROPVARIANT *)((char *)this + 32));

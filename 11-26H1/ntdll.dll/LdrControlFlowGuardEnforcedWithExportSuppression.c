@@ -17,5 +17,7 @@
 
 _BOOL8 LdrControlFlowGuardEnforcedWithExportSuppression()
 {
-  return qword_1801E0508 && (byte_1801E04EC & 1) == 0 && (BYTE5(qword_1801E04F0) & 3) == 3;
+  return LdrSystemDllInitBlock.CfgBitMap
+      && (LdrSystemDllInitBlock.Flags & 1) == 0
+      && (BYTE5(LdrSystemDllInitBlock.MitigationOptionsMap.Map[0]) & 3) == 3;
 }

@@ -15,13 +15,13 @@ char __fastcall StorPortPauseDevice(__int64 a1, unsigned __int8 a2, int *a3, uns
   __int64 v5; // rax
   int v6; // r12d
   int v8; // ebp
-  __int64 v9; // rsi
+  int *v9; // rsi
   int v10; // r15d
   int *v11; // r10
   __int64 v12; // rdx
   int v13; // ecx
-  __int64 v14; // r14
-  __int64 v15; // rcx
+  int *v14; // r14
+  int *v15; // rcx
   unsigned int v16; // r11d
   __int64 v17; // rcx
   __int64 *Unit; // rax
@@ -54,7 +54,7 @@ char __fastcall StorPortPauseDevice(__int64 a1, unsigned __int8 a2, int *a3, uns
       }
       else if ( v13 == 1094997074 )
       {
-        v9 = *(_QWORD *)v5;
+        v9 = *(int **)v5;
       }
     }
   }
@@ -63,24 +63,24 @@ char __fastcall StorPortPauseDevice(__int64 a1, unsigned __int8 a2, int *a3, uns
     v14 = v9;
     if ( !v9 )
     {
-      v14 = (__int64)v11;
+      v14 = v11;
     }
     v15 = v9;
     if ( !v9 )
     {
-      v15 = (__int64)v11;
+      v15 = v11;
     }
     if ( v15 )
     {
-      if ( *(_DWORD *)v15 != 1314275652 )
+      if ( *v15 != 1314275652 )
       {
-        v16 = *(_DWORD *)(v15 + 4996);
+        v16 = v15[1249];
         if ( v16 )
         {
-          a3 = *(int **)(v15 + 5000);
+          a3 = (int *)*((_QWORD *)v15 + 625);
           if ( a3 )
           {
-            v12 = 6LL * (_InterlockedIncrement((volatile signed __int32 *)(v15 + 4992)) % v16);
+            v12 = 6LL * (_InterlockedIncrement(v15 + 1248) % v16);
             a3[2 * v12] = 16;
             *(_QWORD *)&a3[2 * v12 + 10] = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
             *(_QWORD *)&a3[2 * v12 + 2] = retaddr;
@@ -94,7 +94,7 @@ char __fastcall StorPortPauseDevice(__int64 a1, unsigned __int8 a2, int *a3, uns
   }
   if ( v9 )
   {
-    v17 = *(unsigned int *)(v9 + 56);
+    v17 = (unsigned int)v9[14];
   }
   else if ( v11 )
   {
@@ -113,7 +113,7 @@ char __fastcall StorPortPauseDevice(__int64 a1, unsigned __int8 a2, int *a3, uns
     LOBYTE(v24) = v6;
     BYTE1(v24) = v10;
     BYTE2(v24) = v8;
-    Unit = RaidAdapterFindUnit(v9, v24);
+    Unit = RaidAdapterFindUnit((__int64)v9, v24);
     v19 = (__int64)Unit;
     if ( Unit )
     {
@@ -139,14 +139,14 @@ char __fastcall StorPortPauseDevice(__int64 a1, unsigned __int8 a2, int *a3, uns
         *(_DWORD *)(v19 + 1460) = v24;
         *(_DWORD *)(v19 + 1464) = a5;
         RaidPauseUnitQueue(v19);
-        ExpInterlockedPushEntrySList((PSLIST_HEADER)(v9 + 1168), (PSLIST_ENTRY)(v19 + 1424));
-        KeInsertQueueDpc((PRKDPC)(v9 + 1080), (PVOID)(v9 + 1072), 0LL);
+        ExpInterlockedPushEntrySList((PSLIST_HEADER)v9 + 73, (PSLIST_ENTRY)(v19 + 1424));
+        KeInsertQueueDpc((PRKDPC)(v9 + 270), v9 + 268, 0LL);
         return 1;
       }
       _InterlockedIncrement(&RaidUnloggedErrors);
       if ( (qword_140177448 & 0x800) != 0 )
       {
-        DbgLogRequest(v9, 22, retaddr, 594LL, 0LL, 0LL, 0LL);
+        DbgLogRequest((__int64)v9, 22, retaddr, 594LL, 0LL, 0LL, 0LL);
       }
     }
     else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

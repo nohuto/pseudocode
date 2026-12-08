@@ -18,7 +18,7 @@ __int64 __fastcall ColorCorrectImageWithWIC(
 {
   HRESULT Instance; // ebx
   struct IWICColorTransform *v9; // rcx
-  __int64 (__fastcall **lpVtbl)(struct IWICColorTransform *, GUID *, struct IWICBitmapSource **); // rax
+  struct IWICColorTransformVtbl *lpVtbl; // rax
   HRESULT v11; // eax
   struct IWICColorTransform *v12; // rcx
   struct IWICColorTransform *v14; // [rsp+30h] [rbp-18h] BYREF
@@ -26,7 +26,7 @@ __int64 __fastcall ColorCorrectImageWithWIC(
 
   *a4 = 0LL;
   ppv[0] = a1;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)ppv);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)ppv);
   if ( ppv[0]
     || (Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)ppv),
         Instance = CoCreateInstance(&CLSID_WICImagingFactory2, 0LL, 1u, &GUID_ec5ec8a9_c395_4314_9c77_54d7a935ff70, ppv),
@@ -36,15 +36,18 @@ __int64 __fastcall ColorCorrectImageWithWIC(
     Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease((__int64 *)&v14);
     if ( (int)_GetsRGBTransformer(a2, (struct IWICBitmapSource *)a3, a1, &v14) < 0 )
     {
-      lpVtbl = (__int64 (__fastcall **)(struct IWICColorTransform *, GUID *, struct IWICBitmapSource **))a3->lpVtbl;
+      lpVtbl = a3->lpVtbl;
       v9 = a3;
     }
     else
     {
       v9 = v14;
-      lpVtbl = (__int64 (__fastcall **)(struct IWICColorTransform *, GUID *, struct IWICBitmapSource **))v14->lpVtbl;
+      lpVtbl = v14->lpVtbl;
     }
-    v11 = (*lpVtbl)(v9, &GUID_00000120_a8f2_4877_ba0a_fd2b6645fb94, a4);
+    v11 = ((__int64 (__fastcall *)(struct IWICColorTransform *, GUID *, struct IWICBitmapSource **))lpVtbl->QueryInterface)(
+            v9,
+            &GUID_00000120_a8f2_4877_ba0a_fd2b6645fb94,
+            a4);
     v12 = v14;
     Instance = v11;
     if ( v14 )

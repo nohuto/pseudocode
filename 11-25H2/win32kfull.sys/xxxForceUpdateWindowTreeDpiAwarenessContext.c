@@ -60,7 +60,7 @@ void __fastcall xxxForceUpdateWindowTreeDpiAwarenessContext(struct tagWND *a1, u
   UserSessionState = W32GetUserSessionState(v15, v14);
   PostMessage(
     a1,
-    126LL,
+    0x7Eu,
     *(unsigned __int16 *)(*(_QWORD *)(UserSessionState + 21056) + 6996LL),
     (unsigned __int16)(v19.m128i_i16[4] - v19.m128i_i16[0]) | ((unsigned __int16)(v19.m128i_i16[6] - v19.m128i_i16[2]) << 16));
   if ( (((unsigned __int16)((unsigned int)v5 >> 8) ^ (unsigned __int16)(v7 >> 8)) & 0x1FF) != 0 )
@@ -89,7 +89,7 @@ void __fastcall xxxForceUpdateWindowTreeDpiAwarenessContext(struct tagWND *a1, u
     goto LABEL_8;
   }
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(&v19, (__int64)a1);
-  xxxSetWindowPos(a1, 0, 0, 55);
+  xxxSetWindowPos(a1, 0LL, 0, 0, 0, 0, 55);
   v9 = (struct tagWND *)*((_QWORD *)a1 + 14);
   for ( i = &v19; ; i = (__m128i *)BugCheckParameter3 )
   {

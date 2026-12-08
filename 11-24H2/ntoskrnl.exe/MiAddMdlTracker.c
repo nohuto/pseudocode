@@ -24,7 +24,7 @@ _QWORD *__fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int64 a2, int
   PEPROCESS v7; // rbp
   bool v8; // bl
   struct _LIST_ENTRY *Flink; // rdi
-  __int64 v10; // rsi
+  _QWORD *v10; // rsi
   LONG *p_Blink; // rcx
   KIRQL v12; // bp
   struct _LIST_ENTRY *v13; // rdx
@@ -43,7 +43,7 @@ _QWORD *__fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int64 a2, int
       if ( HIDWORD(Flink[1].Blink) )
       {
         result = ExAllocateFromNPagedLookasideList(&Lookaside);
-        v10 = (__int64)result;
+        v10 = result;
         if ( result )
         {
           result[3] = BugCheckParameter3;
@@ -58,15 +58,15 @@ _QWORD *__fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int64 a2, int
             *(_QWORD *)&v15[0] = MiGetInstructionPointer();
             *((_QWORD *)&v15[0] + 1) = retaddr;
           }
-          *(_OWORD *)(v10 + 72) = v15[0];
-          *(_OWORD *)(v10 + 88) = v15[1];
-          *(_OWORD *)(v10 + 104) = v15[2];
-          *(_OWORD *)(v10 + 120) = v15[3];
-          *(_OWORD *)(v10 + 136) = v15[4];
-          *(_OWORD *)(v10 + 152) = v15[5];
-          *(_OWORD *)(v10 + 168) = v15[6];
-          *(_DWORD *)(v10 + 56) = a3;
-          *(_QWORD *)(v10 + 184) = v7;
+          *(_OWORD *)(v10 + 9) = v15[0];
+          *(_OWORD *)(v10 + 11) = v15[1];
+          *(_OWORD *)(v10 + 13) = v15[2];
+          *(_OWORD *)(v10 + 15) = v15[3];
+          *(_OWORD *)(v10 + 17) = v15[4];
+          *(_OWORD *)(v10 + 19) = v15[5];
+          *(_OWORD *)(v10 + 21) = v15[6];
+          *((_DWORD *)v10 + 14) = a3;
+          v10[23] = v7;
           p_Blink = (LONG *)&Flink[1].Blink;
           if ( KeGetCurrentIrql() == 2 )
           {
@@ -106,7 +106,7 @@ _QWORD *__fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int64 a2, int
               v13 = Blink;
             }
           }
-          RtlAvlInsertNodeEx((unsigned __int64 *)Flink, (unsigned __int64)v13, v8, (_QWORD *)v10);
+          RtlAvlInsertNodeEx((unsigned __int64 *)Flink, (unsigned __int64)v13, v8, v10);
           Flink[1].Flink = (struct _LIST_ENTRY *)((char *)Flink[1].Flink + a2);
           return (_QWORD *)MiReleaseSpinLockExclusive(&Flink[1].Blink, v12);
         }

@@ -25,14 +25,14 @@ __int64 HvpMapHiveImage(ULONG_PTR BugCheckParameter2, __int64 a2, unsigned int a
   __int64 v13; // [rsp+60h] [rbp+8h] BYREF
   unsigned int v14; // [rsp+70h] [rbp+18h] BYREF
   void *v15; // [rsp+78h] [rbp+20h] BYREF
-  va_list va; // [rsp+78h] [rbp+20h]
-  __int64 v17; // [rsp+80h] [rbp+28h]
+  __int64 v16; // [rsp+80h] [rbp+28h]
   va_list va1; // [rsp+88h] [rbp+30h] BYREF
+  va_list va; // [rsp+78h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v15 = va_arg(va1, void *);
-  v17 = va_arg(va1, _QWORD);
+  v16 = va_arg(va1, _QWORD);
   v14 = a3;
   v3 = *(_QWORD *)(BugCheckParameter2 + 56);
   v13 = 0LL;
@@ -40,7 +40,7 @@ __int64 HvpMapHiveImage(ULONG_PTR BugCheckParameter2, __int64 a2, unsigned int a
   v14 = 0;
   v15 = 0LL;
 LABEL_2:
-  v6 = HvpReadHiveDataFromFile(v17, &v13, &v14);
+  v6 = HvpReadHiveDataFromFile(v16, &v13, &v14);
   Bin = v6;
   if ( v6 >= 0 )
   {

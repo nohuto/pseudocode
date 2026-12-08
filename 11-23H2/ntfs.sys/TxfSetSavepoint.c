@@ -18,7 +18,7 @@ __int64 __fastcall TxfSetSavepoint(__int64 a1, int *a2)
   char *v9; // rax
   _QWORD *v10; // rax
   __int64 v11; // rcx
-  __int64 v13; // [rsp+60h] [rbp+18h] BYREF
+  CLFS_WRITE_ENTRY v13; // [rsp+60h] [rbp+18h] BYREF
 
   v4 = 0;
   TxfTransFreeze(a1, 0);
@@ -74,7 +74,7 @@ LABEL_4:
   }
 LABEL_13:
   ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a1 + 24) + 80LL));
-  v13 = a1;
+  v13.Buffer = (PVOID)a1;
   TxfDereferenceTransaction(&v13, 1);
   return v4;
 }

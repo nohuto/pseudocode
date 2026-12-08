@@ -51,7 +51,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::ShutdownServices(
   {
     KeyboardHosting::TabTipAdapter::UnInitialize(v5);
     v8 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 66, (__int64 *)&v8);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 66, (__int64 *)&v8);
     if ( v8 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v8);

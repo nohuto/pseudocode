@@ -33,6 +33,6 @@ __int64 __fastcall KiResetClockInterval(PRTL_BALANCED_NODE Node)
   {
     InterruptTimePrecise = RtlGetInterruptTimePrecise(&PerformanceCounter);
   }
-  KiSetClockTimerKTimerDeadlines((__int64)KeGetCurrentPrcb(), InterruptTimePrecise, 0);
+  KiSetClockTimerKTimerDeadlines(KeGetCurrentPrcb(), InterruptTimePrecise, 0);
   return KiSetNextClockTickDueTime(InterruptTimePrecise, 1);
 }

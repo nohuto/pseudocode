@@ -19,11 +19,11 @@ char __fastcall xxxUpdateActionForArrangeMigrate(
         int a6,
         struct tagRECT *a7,
         int *a8,
-        _DWORD *a9)
+        struct _WINDOW_ACTION *a9)
 {
   struct tagRECT v9; // xmm0
   char result; // al
-  int v11; // eax
+  WINDOW_PLACEMENT_STATE v11; // eax
   int v12[4]; // [rsp+50h] [rbp-28h] BYREF
   struct tagRECT v13; // [rsp+60h] [rbp-18h] BYREF
 
@@ -33,18 +33,18 @@ char __fastcall xxxUpdateActionForArrangeMigrate(
   result = xxxMigrateArrangedRect(a1, a2, a3, a4, a5, a6, &v13, v12, a8, a9);
   if ( result )
   {
-    v11 = MaxStateFromAwpState(v12[0]);
+    v11 = (unsigned int)MaxStateFromAwpState(v12[0]);
     if ( a6 == 2 )
     {
       if ( v11 )
       {
-        if ( v11 == 1 )
+        if ( v11 == WPS_MAXIMIZED )
         {
-          a9[1] |= 0x40u;
+          a9->modifiers |= 0x40u;
         }
-        else if ( v11 == 3 )
+        else if ( v11 == WPS_ARRANGED )
         {
-          a9[1] |= 0x80u;
+          a9->modifiers |= 0x80u;
         }
         else
         {
@@ -53,13 +53,13 @@ char __fastcall xxxUpdateActionForArrangeMigrate(
       }
       else
       {
-        a9[1] |= 0x20u;
+        a9->modifiers |= 0x20u;
       }
     }
     else
     {
-      *a9 |= 0x20u;
-      a9[10] = v11;
+      a9->kinds |= 0x20u;
+      a9->placementState = v11;
     }
     return 1;
   }

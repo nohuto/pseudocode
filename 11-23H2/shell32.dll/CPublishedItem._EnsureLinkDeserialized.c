@@ -23,7 +23,10 @@ __int64 __fastcall CPublishedItem::_EnsureLinkDeserialized(CPublishedItem *this,
   {
     return (unsigned int)(**(__int64 (__fastcall ***)(_QWORD, const struct _GUID *, void **))*v3)(*v3, a2, a3);
   }
-  String = INamedPropertyStore_GetString(*((__int64 **)this + 5), (__int64)L"serializedLink", (PWSTR *)&pv);
+  String = INamedPropertyStore_GetString(
+             *((struct INamedPropertyStore **)this + 5),
+             (__int64)L"serializedLink",
+             (PWSTR *)&pv);
   if ( String >= 0 )
   {
     String = DeserializeTextToLink((__int16 *)pv, v6, v3);

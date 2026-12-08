@@ -38,7 +38,7 @@ __int64 __fastcall RaUnitScsiGetDumpPointersIoctl(__int64 a1, _IRP *a2)
   char v6; // r13
   _IRP *MasterIrp; // rsi
   char *Pool; // rax
-  char *v9; // rbx
+  _QWORD *v9; // rbx
   __int64 v10; // rcx
   POHANDLE *v11; // rcx
   __int64 v12; // rax
@@ -156,9 +156,9 @@ LABEL_78:
   {
     if ( PoFxRegisterCrashdumpDevice(**(POHANDLE **)(a1 + 1792)) >= 0 )
     {
-      *v9 = 1;
+      *(_BYTE *)v9 = 1;
       v6 = 1;
-      *((_QWORD *)v9 + 1) = **(_QWORD **)(a1 + 1792);
+      v9[1] = **(_QWORD **)(a1 + 1792);
     }
     ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(a1 + 1784));
   }
@@ -166,8 +166,8 @@ LABEL_78:
   if ( v11 && PoFxRegisterCrashdumpDevice(*v11) >= 0 )
   {
     v6 = 1;
-    v9[32] = 1;
-    *((_QWORD *)v9 + 5) = **(_QWORD **)(*(_QWORD *)(a1 + 24) + 4896LL);
+    *((_BYTE *)v9 + 32) = 1;
+    v9[5] = **(_QWORD **)(*(_QWORD *)(a1 + 24) + 4896LL);
   }
   *(_WORD *)(*(_QWORD *)(a1 + 24) + 4962LL) = 1;
   *(_WORD *)(*(_QWORD *)(a1 + 24) + 4960LL) = 40;
@@ -177,8 +177,8 @@ LABEL_78:
     && (v12 = *(_QWORD *)(a1 + 24), (v13 = *(_QWORD *)(v12 + 4992)) != 0)
     && *(_QWORD *)(v12 + 4984) )
   {
-    *((_QWORD *)v9 + 7) = v13;
-    *((_QWORD *)v9 + 8) = *(_QWORD *)(*(_QWORD *)(a1 + 24) + 4968LL);
+    v9[7] = v13;
+    v9[8] = *(_QWORD *)(*(_QWORD *)(a1 + 24) + 4968LL);
   }
   else
   {
@@ -191,10 +191,10 @@ LABEL_78:
   MasterIrp->Overlay.AsynchronousParameters.UserApcContext = v9;
   MasterIrp->Overlay.AllocationSize.QuadPart = (__int64)StorDumpDevicePowerOn;
 LABEL_19:
-  *((_QWORD *)v9 + 2) = a1 + 1782;
+  v9[2] = a1 + 1782;
   v14 = *(_QWORD *)(a1 + 24) + 4829LL;
-  *((_QWORD *)v9 + 3) = a1 + 1783;
-  *((_QWORD *)v9 + 6) = v14;
+  v9[3] = a1 + 1783;
+  v9[6] = v14;
   v15 = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x58uLL, 0x44436152u, *(void **)(a1 + 8));
   v55 = v15;
   if ( !v15 || (v5 = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x58uLL, 0x44436152u, *(void **)(a1 + 8))) == 0LL )
@@ -427,7 +427,7 @@ LABEL_87:
     goto LABEL_65;
   }
 LABEL_48:
-  RaidDriverGetName(*(_QWORD *)(v2 + 16), (__int64)&String2);
+  RaidDriverGetName(*(_QWORD *)(v2 + 16), &String2);
   if ( *(_BYTE *)(v2 + 4306) != v30 )
   {
     RtlStringCbPrintfW((NTSTRSAFE_PWSTR)v5 + 4, 0x1EuLL, L"%ws.sys", String2.Buffer);

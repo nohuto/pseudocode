@@ -27,7 +27,7 @@ NTSTATUS __stdcall ObGetObjectSecurity(
   void *v11; // rax
   PVOID Pool2; // rax
   __int64 (__fastcall *v14)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char); // rax
-  __int16 *v15; // r9
+  PSECURITY_DESCRIPTOR v15; // r9
   NTSTATUS SetSecurityObject; // eax
   NTSTATUS v17; // r15d
   int v18; // eax
@@ -54,21 +54,23 @@ NTSTATUS __stdcall ObGetObjectSecurity(
     }
     *MemoryAllocated = 1;
     v14 = *(__int64 (__fastcall **)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char))(v6 + 152);
-    v15 = (__int16 *)*SecurityDescriptor;
+    v15 = *SecurityDescriptor;
+    LOBYTE(v25) = 0;
     v24 = (_DWORD *)(v6 + 76);
     v23 = *(_DWORD *)(v6 + 100);
     v21 = (char *)Object - 8;
     if ( (char *)v14 == (char *)CmpSecurityMethod )
     {
       SetSecurityObject = CmpSecurityMethod(
-                            (_DWORD)Object,
+                            (struct _FILE_OBJECT *)Object,
                             1,
-                            (unsigned int)&v27,
-                            (_DWORD)v15,
-                            (__int64)&NumberOfBytes,
-                            (__int64)v21,
+                            &v27,
+                            v15,
+                            (ULONG *)&NumberOfBytes,
+                            (ULONG_PTR)v21,
                             v23,
-                            (__int64)v24);
+                            v24,
+                            v25);
     }
     else if ( v14 == IopGetSetSecurityObject )
     {
@@ -76,7 +78,7 @@ NTSTATUS __stdcall ObGetObjectSecurity(
                             (struct _FILE_OBJECT *)Object,
                             1,
                             &v27,
-                            v15,
+                            (__int16 *)v15,
                             (PULONG)&NumberOfBytes,
                             (int)v21,
                             v23,

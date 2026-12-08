@@ -87,7 +87,7 @@ __int64 __fastcall LdrpConvertLangFallbackListToMultiSz(
   int v64; // [rsp+60h] [rbp-59h]
   __int64 v65; // [rsp+68h] [rbp-51h]
   unsigned int *v66; // [rsp+70h] [rbp-49h]
-  __int64 v67; // [rsp+78h] [rbp-41h]
+  _DWORD *v67; // [rsp+78h] [rbp-41h]
   _WORD v68[16]; // [rsp+80h] [rbp-39h] BYREF
   wchar_t String[4]; // [rsp+A0h] [rbp-19h] BYREF
   __int16 v70; // [rsp+A8h] [rbp-11h]
@@ -97,7 +97,7 @@ __int64 __fastcall LdrpConvertLangFallbackListToMultiSz(
   v7 = a2;
   v8 = a7;
   v9 = a3;
-  v67 = (__int64)a7;
+  v67 = a7;
   v66 = a4;
   String1 = a3;
   if ( !a4 )
@@ -475,7 +475,7 @@ LABEL_41:
   }
   while ( v17 < *(_WORD *)(a1 + 4) );
   a4 = v66;
-  v8 = (_DWORD *)v67;
+  v8 = v67;
 LABEL_43:
   if ( v9 )
   {

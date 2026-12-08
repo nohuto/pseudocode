@@ -161,7 +161,7 @@ LABEL_43:
   XmmRegisters = 0LL;
   v22 = 0LL;
   v23 = 0;
-  RtlpCopyLegacyContext(v20, (__int64)Context, v15, (__int64)Source);
+  RtlpCopyLegacyContext(v20, Context, v15, Source);
   *v25 |= v11;
   if ( (v26 & 0xFFFFFFFE) != 0 )
   {

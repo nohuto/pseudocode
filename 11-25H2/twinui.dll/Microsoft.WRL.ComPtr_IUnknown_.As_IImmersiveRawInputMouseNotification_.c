@@ -14,11 +14,11 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IUnknown>::As<IImmersiveRawInputMouseN
 {
   __int64 (__fastcall ***v2)(__int64, __int64, __int64 *); // rdi
   __int64 v4; // rcx
-  __int64 (__fastcall *v5)(__int64, __int64, __int64 *); // rsi
+  __int64 (__fastcall *v5)(__int64, GUID *, __int64 *); // rsi
 
   v2 = *a1;
   v4 = *a2;
-  v5 = **v2;
+  v5 = (__int64 (__fastcall *)(__int64, GUID *, __int64 *))**v2;
   if ( *a2 )
   {
     *a2 = 0LL;
@@ -28,11 +28,11 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IUnknown>::As<IImmersiveRawInputMouseN
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
              (__int64)v2,
-             (__int64)&GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309,
+             &GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309,
              a2);
   }
   else
   {
-    return v5((__int64)v2, (__int64)&GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309, a2);
+    return v5((__int64)v2, &GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309, a2);
   }
 }

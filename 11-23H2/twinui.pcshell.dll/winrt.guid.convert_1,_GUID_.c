@@ -13,37 +13,37 @@
  *     <none>
  */
 
-__int64 __fastcall winrt::guid::convert<1,_GUID>(__int64 a1, int *a2)
+__int64 __fastcall winrt::guid::convert<1,_GUID>(__int64 a1, GUID *a2)
 {
   __int64 result; // rax
-  char v3; // si
-  char v4; // bp
-  char v5; // r10
-  char v6; // r11
-  char v7; // di
-  char v8; // r14
-  char v9; // r15
-  __int16 v10; // r9
-  __int16 v11; // r8
-  int v12; // ecx
+  unsigned __int8 v3; // si
+  unsigned __int8 v4; // bp
+  unsigned __int8 v5; // r10
+  unsigned __int8 v6; // r11
+  unsigned __int8 v7; // di
+  unsigned __int8 v8; // r14
+  unsigned __int8 v9; // r15
+  unsigned __int16 Data3; // r9
+  unsigned __int16 Data2; // r8
+  unsigned int Data1; // ecx
 
   result = a1;
-  v3 = *((_BYTE *)a2 + 12);
-  v4 = *((_BYTE *)a2 + 13);
-  v5 = *((_BYTE *)a2 + 8);
-  v6 = *((_BYTE *)a2 + 9);
-  v7 = *((_BYTE *)a2 + 11);
-  v8 = *((_BYTE *)a2 + 14);
-  v9 = *((_BYTE *)a2 + 15);
-  v10 = *((_WORD *)a2 + 3);
-  v11 = *((_WORD *)a2 + 2);
-  v12 = *a2;
-  *(_BYTE *)(result + 10) = *((_BYTE *)a2 + 10);
+  v3 = a2->Data4[4];
+  v4 = a2->Data4[5];
+  v5 = a2->Data4[0];
+  v6 = a2->Data4[1];
+  v7 = a2->Data4[3];
+  v8 = a2->Data4[6];
+  v9 = a2->Data4[7];
+  Data3 = a2->Data3;
+  Data2 = a2->Data2;
+  Data1 = a2->Data1;
+  *(_BYTE *)(result + 10) = a2->Data4[2];
   *(_BYTE *)(result + 12) = v3;
   *(_BYTE *)(result + 13) = v4;
-  *(_DWORD *)result = v12;
-  *(_WORD *)(result + 4) = v11;
-  *(_WORD *)(result + 6) = v10;
+  *(_DWORD *)result = Data1;
+  *(_WORD *)(result + 4) = Data2;
+  *(_WORD *)(result + 6) = Data3;
   *(_BYTE *)(result + 8) = v5;
   *(_BYTE *)(result + 9) = v6;
   *(_BYTE *)(result + 11) = v7;

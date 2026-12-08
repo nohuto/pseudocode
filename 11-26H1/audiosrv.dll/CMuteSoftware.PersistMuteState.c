@@ -38,12 +38,12 @@ void __fastcall CMuteSoftware::PersistMuteState(CMuteSoftware *this)
   if ( _InterlockedExchange((volatile __int32 *)this + 25, 0) )
   {
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x18u,
         (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids,
         *((const wchar_t **)this + 4));
@@ -66,16 +66,11 @@ void __fastcall CMuteSoftware::PersistMuteState(CMuteSoftware *this)
         memset(&pvar, 0, sizeof(pvar));
         pvar.vt = 11;
         if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-          && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_Sl(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x19u,
-            v6,
-            *((const wchar_t **)this + 4),
-            *((_DWORD *)this + 6));
+          WPP_SF_Sl(WPP_GLOBAL_Control->Logger, 0x19u, v6, *((const wchar_t **)this + 4), *((_DWORD *)this + 6));
         }
         if ( *((_DWORD *)this + 6) )
         {

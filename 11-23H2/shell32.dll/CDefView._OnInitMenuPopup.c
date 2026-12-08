@@ -39,7 +39,7 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
   UINT MenuItemID; // eax
   __int64 v20; // rcx
   void *v22; // [rsp+40h] [rbp-59h] BYREF
-  struct IContextMenu *v23; // [rsp+48h] [rbp-51h] BYREF
+  IUnknown v23; // [rsp+48h] [rbp-51h] BYREF
   tagMENUITEMINFOW mii; // [rsp+50h] [rbp-49h] BYREF
   struct IContextMenu *v25[2]; // [rsp+A0h] [rbp+7h] BYREF
 
@@ -60,7 +60,7 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
             SHUnprepareMenuForDefcm(hMenu);
             v11 = (IUnknown **)((char *)this + 632);
             IUnknown_SetSite(*((IUnknown **)this + 79), 0LL);
-            SafeRelease<IContextMenu>((__int64 *)this + 79);
+            SafeRelease<IContextMenu>((IUnknown *)this + 79);
             v12 = *((_DWORD *)this + 180);
             if ( v12 == 2 )
             {
@@ -69,17 +69,17 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
               v22 = 0LL;
               CDefView::_CreateSelectionContextMenu((void **)this, 0, &GUID_000214e4_0000_0000_c000_000000000046, &v22);
               v14 = *((_QWORD *)this + 75);
-              v23 = 0LL;
-              (*(void (__fastcall **)(__int64, _QWORD, GUID *, struct IContextMenu **))(*(_QWORD *)v14 + 64LL))(
+              v23.lpVtbl = 0LL;
+              (*(void (__fastcall **)(__int64, _QWORD, GUID *, IUnknown *))(*(_QWORD *)v14 + 64LL))(
                 v14,
                 *((_QWORD *)this + 86),
                 &GUID_000214e4_0000_0000_c000_000000000046,
                 &v23);
               v25[0] = (struct IContextMenu *)v22;
-              v25[1] = v23;
+              v25[1] = (struct IContextMenu *)v23.lpVtbl;
               Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs(v25, v15, v16, (_QWORD *)this + 79);
-              SafeRelease<IContextMenu>((__int64 *)&v22);
-              SafeRelease<IContextMenu>((__int64 *)&v23);
+              SafeRelease<IContextMenu>((IUnknown *)&v22);
+              SafeRelease<IContextMenu>(&v23);
             }
             else if ( v12 == 1 )
             {

@@ -23,7 +23,7 @@ __int64 __fastcall CVirtualDesktopApplicationViewEventListener_CreateInstance(
   void **v8; // rdi
   int v9; // eax
   unsigned int v10; // ebx
-  volatile signed __int32 *v11; // rcx
+  void **v11; // rcx
   int v12; // eax
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
   struct IVirtualDesktopManagerPrivate *v15; // [rsp+60h] [rbp+20h] BYREF
@@ -52,7 +52,7 @@ __int64 __fastcall CVirtualDesktopApplicationViewEventListener_CreateInstance(
   {
     v12 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>>(
             (__int64)a8,
-            (int *)&GUID_727f9e97_76ee_497b_a942_b6371328485c,
+            &GUID_727f9e97_76ee_497b_a942_b6371328485c,
             v8);
     v10 = v12;
     if ( v12 < 0 )
@@ -72,11 +72,11 @@ __int64 __fastcall CVirtualDesktopApplicationViewEventListener_CreateInstance(
       135LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopapplicationvieweventlistener.cpp",
       (const char *)(unsigned int)v9);
-    v11 = (volatile signed __int32 *)a8;
+    v11 = a8;
     if ( a8 )
     {
       a8 = 0LL;
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>::Release(v11);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>::Release((volatile signed __int32 *)v11);
     }
   }
   return v10;

@@ -37,7 +37,7 @@ __int64 __fastcall PnpCallAddDevice(__int64 a1, __int64 a2, __int64 a3, int a4)
       *(_QWORD *)(a2 + 64),
       *(const wchar_t **)(a1 + 48));
   }
-  v8 = PnpSetDeviceAffinityThread(*(_QWORD *)(a1 + 32), &PreviousAffinity);
+  v8 = PnpSetDeviceAffinityThread(*(PDEVICE_OBJECT *)(a1 + 32), &PreviousAffinity);
   v15[1] = a1;
   v15[2] = a2;
   v9 = v8;

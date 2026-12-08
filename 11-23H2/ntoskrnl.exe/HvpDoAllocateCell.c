@@ -31,9 +31,9 @@ __int64 __fastcall HvpDoAllocateCell(
 {
   __int64 v7; // r15
   unsigned int v9; // ebx
-  volatile signed __int64 *v10; // rdi
-  __int64 v11; // rax
-  __int64 v12; // rsi
+  _EX_RUNDOWN_REF *v10; // rdi
+  __int64 *v11; // rax
+  __int64 *v12; // rsi
   char v13; // r14
   unsigned int FreeCell; // r12d
   unsigned int *v15; // r14
@@ -46,7 +46,7 @@ __int64 __fastcall HvpDoAllocateCell(
   unsigned int v22; // eax
   __int64 v23; // rax
   int v24; // esi
-  __int64 v25; // r12
+  ULONG_PTR v25; // r12
   unsigned int v27; // ebx
   ULONG_PTR v28; // rdx
   unsigned __int64 CellFlat; // rax
@@ -79,16 +79,16 @@ __int64 __fastcall HvpDoAllocateCell(
       v9 = v27 + 16;
     }
   }
-  v10 = (volatile signed __int64 *)(BugCheckParameter2 + 80);
-  v11 = KeAbPreAcquire(BugCheckParameter2 + 80, 0LL, 0LL);
+  v10 = (_EX_RUNDOWN_REF *)(BugCheckParameter2 + 80);
+  v11 = (__int64 *)KeAbPreAcquire(BugCheckParameter2 + 80, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 80), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(BugCheckParameter2 + 80, v11, BugCheckParameter2 + 80);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(BugCheckParameter2 + 80), v11, BugCheckParameter2 + 80);
   }
   if ( v12 )
   {
-    *(_BYTE *)(v12 + 18) = 1;
+    *((_BYTE *)v12 + 18) = 1;
   }
   v13 = 1;
   FreeCell = HvpFindFreeCell(BugCheckParameter2, v9, v7, a3, (unsigned __int64 *)&v36, &v35);
@@ -181,7 +181,7 @@ __int64 __fastcall HvpDoAllocateCell(
       HvpEnlistFreeCell(BugCheckParameter2, FreeCell + v7, v17, a3);
     }
   }
-  if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v10);
   }
@@ -211,7 +211,7 @@ LABEL_23:
   }
   if ( v13 )
   {
-    if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v10);
     }

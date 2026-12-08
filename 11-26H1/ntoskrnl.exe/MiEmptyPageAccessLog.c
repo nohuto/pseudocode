@@ -38,11 +38,11 @@ void __fastcall MiEmptyPageAccessLog(__int64 a1, _QWORD *a2)
   __int64 v15; // r10
   __int16 v16; // r11
   int v17; // ebp
-  __int64 **v18; // r14
+  _SLIST_ENTRY ***v18; // r14
   unsigned __int64 v19; // r13
-  __int64 v20; // rbp
+  _SLIST_ENTRY *v20; // rbp
   ULONG_PTR v21; // rax
-  __int64 *v22; // rsi
+  _SLIST_ENTRY **v22; // rsi
   __int64 v23; // rax
   __int64 v24; // rcx
   int v25; // esi
@@ -158,16 +158,16 @@ LABEL_26:
   {
     goto LABEL_26;
   }
-  v18 = (__int64 **)(v3[5] + 8LL);
+  v18 = (_SLIST_ENTRY ***)(v3[5] + 8LL);
   if ( (unsigned __int64)v18 <= v3[6] - 8LL )
   {
     v19 = v3[6] - 8LL;
     do
     {
       v20 = **v18;
-      v21 = MiReferenceControlAreaFileWithTag(v20, 0x63536D4Du, v40);
-      v22 = *(__int64 **)(v21 + 24);
-      ObFastDereferenceObjectDeferDelete((signed __int64 *)(v20 + 64), v21, 0x63536D4Du);
+      v21 = MiReferenceControlAreaFileWithTag((__int64)v20, 0x63536D4Du, v40);
+      v22 = *(_SLIST_ENTRY ***)(v21 + 24);
+      ObFastDereferenceObjectDeferDelete(v20 + 4, v21, 0x63536D4Du);
       *v18++ = v22;
     }
     while ( (unsigned __int64)v18 <= v19 );

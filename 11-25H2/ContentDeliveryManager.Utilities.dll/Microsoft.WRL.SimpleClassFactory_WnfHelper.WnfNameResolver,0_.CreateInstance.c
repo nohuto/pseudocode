@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<WnfHelper::WnfNameResolver
         _QWORD *a4)
 {
   int v6; // ebx
-  __int64 (__fastcall ***v8)(_QWORD, __int64, _QWORD *); // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v8; // [rsp+38h] [rbp+10h] BYREF
 
   *a4 = 0LL;
   if ( a2 )
@@ -25,13 +25,13 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<WnfHelper::WnfNameResolver
   }
   else
   {
-    v8 = 0LL;
+    v8.Reserved.Reserved1 = 0LL;
     v6 = Microsoft::WRL::Details::MakeAndInitialize<WnfHelper::WnfNameResolver,IUnknown,>((__int64 *)&v8);
     if ( v6 >= 0 )
     {
-      v6 = (**v8)(v8, a3, a4);
+      v6 = (**(__int64 (__fastcall ***)(PVOID, __int64, _QWORD *))v8.Reserved.Reserved1)(v8.Reserved.Reserved1, a3, a4);
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
   }
   return (unsigned int)v6;
 }

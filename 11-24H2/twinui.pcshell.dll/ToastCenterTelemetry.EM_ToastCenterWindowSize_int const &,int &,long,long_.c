@@ -8,7 +8,7 @@
  */
 
 int __fastcall ToastCenterTelemetry::EM_ToastCenterWindowSize<int const &,int &,long,long>(
-        _DWORD *a1,
+        struct tagRECT *a1,
         int *a2,
         int *a3,
         int *a4)
@@ -42,7 +42,7 @@ int __fastcall ToastCenterTelemetry::EM_ToastCenterWindowSize<int const &,int &,
     v11 = *a4;
     v12 = *a3;
     v13 = *a2;
-    v14[0] = *a1;
+    v14[0] = a1->left;
     v26 = &v11;
     v24 = &v12;
     v22 = &v13;

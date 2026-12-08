@@ -46,7 +46,7 @@ __int64 __fastcall MiMakeVaRangePhysicallyContiguous(__int64 a1, unsigned __int6
   v7 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v8 = ((((v5 << 12) + a2 - 1) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v9 = 0LL;
-  v10 = MiLockWorkingSetShared(a1);
+  v10 = MiLockWorkingSetShared((_KPROCESS *)a1);
   while ( v7 <= v8 )
   {
     if ( v9 )
@@ -109,7 +109,7 @@ LABEL_8:
       break;
     }
     *(_QWORD *)(v12 + 16) = CLFS_LSN_NULL_EXT;
-    MiSetOriginalPtePfnFromFreeList((__int64 *)(v12 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v12 + 16));
     MiReturnFreeZeroPage(v12, 0);
     _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     if ( (v7 & 0x78) == 0 && (unsigned int)MiWorkingSetIsContended(a1, 0) || KeShouldYieldProcessor() )
@@ -120,7 +120,7 @@ LABEL_8:
         v9 = 0LL;
       }
       MiUnlockWorkingSetShared(a1, v10);
-      MiLockWorkingSetShared(a1);
+      MiLockWorkingSetShared((_KPROCESS *)a1);
     }
     v7 += 8LL;
   }

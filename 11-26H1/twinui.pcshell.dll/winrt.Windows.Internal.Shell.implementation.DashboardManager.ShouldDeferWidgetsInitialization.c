@@ -4361,7 +4361,7 @@ LABEL_598:
   {
     v1346 = 0LL;
     dword_18092E2E8 = v79;
-    ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+    ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
     v490 = 0LL;
     if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
     {

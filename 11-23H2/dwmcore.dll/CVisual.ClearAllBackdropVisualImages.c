@@ -27,7 +27,7 @@ void __fastcall CVisual::ClearAllBackdropVisualImages(CVisual *this)
       if ( v6 )
       {
         detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-          (__int64 *)&i[-12],
+          i - 12,
           0LL,
           v6);
       }
@@ -37,7 +37,7 @@ void __fastcall CVisual::ClearAllBackdropVisualImages(CVisual *this)
   if ( v4 )
   {
     detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-      (__int64 *)this + 63,
+      (_LIST_ENTRY *)((char *)this + 504),
       0LL,
       v4);
   }

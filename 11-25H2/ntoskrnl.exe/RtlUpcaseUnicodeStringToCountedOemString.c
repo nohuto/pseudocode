@@ -122,7 +122,7 @@ NTSTATUS __stdcall RtlUpcaseUnicodeStringToCountedOemString(
         if ( v22 >= 0 )
         {
           DestinationString->Length = v27[0];
-          if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString) )
+          if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, SourceString) )
           {
             v23 = STATUS_UNMAPPABLE_CHARACTER;
           }

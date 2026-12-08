@@ -17,23 +17,23 @@ __int64 __fastcall EngDrawStream(
         CLIPOBJ *a3,
         __int64 a4,
         int a5,
-        int *a6,
+        struct _POINTL *a6,
         unsigned int a7,
         __int64 a8,
         _QWORD *a9)
 {
   int v9; // esi
-  int *v10; // r12
+  struct _POINTL *v10; // r12
   unsigned int v12; // r14d
   unsigned int v13; // edx
-  __int64 v14; // r15
+  unsigned __int64 v14; // r15
   __int64 v15; // rbx
   int *v16; // rdi
-  __int64 v17; // r11
+  __int64 x; // r11
   __int64 v18; // r9
   __int64 v19; // rcx
   __int64 v20; // r8
-  __int64 v22; // r10
+  __int64 y; // r10
   LONG v23; // edx
   int v24; // ecx
   __int64 (__fastcall *v25)(struct _SURFOBJ *, __int64, CLIPOBJ *, __int64); // r9
@@ -63,7 +63,7 @@ __int64 __fastcall EngDrawStream(
       {
         return v13;
       }
-      v17 = *v10;
+      x = v10->x;
       v34 = *(v16 - 2);
       v18 = *(v16 - 1);
       v35 = *(v16 - 1);
@@ -71,19 +71,19 @@ __int64 __fastcall EngDrawStream(
       v36 = *v16;
       v20 = v16[1];
       v37 = v16[1];
-      if ( (unsigned __int64)(v17 + v34 + 0x80000000LL) <= 0xFFFFFFFF
-        && (unsigned __int64)(v17 + v19 + 0x80000000LL) <= 0xFFFFFFFF )
+      if ( (unsigned __int64)(x + v34 + 0x80000000LL) <= 0xFFFFFFFF
+        && (unsigned __int64)(x + v19 + 0x80000000LL) <= 0xFFFFFFFF )
       {
-        v22 = a6[1];
-        if ( (unsigned __int64)(v22 + v18 + 0x80000000LL) <= 0xFFFFFFFF
-          && (unsigned __int64)(v22 + v20 + 0x80000000LL) <= 0xFFFFFFFF )
+        y = a6->y;
+        if ( (unsigned __int64)(y + v18 + 0x80000000LL) <= 0xFFFFFFFF
+          && (unsigned __int64)(y + v20 + 0x80000000LL) <= 0xFFFFFFFF )
         {
-          v23 = v17 + v34;
-          v24 = v17 + v19;
+          v23 = x + v34;
+          v24 = x + v19;
           v34 = v23;
           v36 = v24;
-          v35 = v22 + v18;
-          v37 = v22 + v20;
+          v35 = y + v18;
+          v37 = y + v20;
           if ( v23 >= v24 )
           {
             if ( v23 - v24 >= 0 )

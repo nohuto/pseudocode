@@ -34,7 +34,7 @@ BOOLEAN __stdcall CcPurgeCacheSection(
   PLARGE_INTEGER v7; // rdi
   __int64 v8; // r15
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v10; // rdx
+  struct _KLOCK_ENTRY *v10; // rdx
   _QWORD *SharedCacheMap; // rbx
   bool v12; // cl
   char v13; // r15
@@ -73,7 +73,7 @@ BOOLEAN __stdcall CcPurgeCacheSection(
   v23.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v10 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v23);
+    v10 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v23);
     if ( v10 )
     {
       KxWaitForLockOwnerShip((__int64)&v23, v10);
@@ -99,7 +99,7 @@ BOOLEAN __stdcall CcPurgeCacheSection(
   {
     goto LABEL_11;
   }
-  if ( v8 != *(_QWORD *)(MmGetControlAreaPartition((__int64)SectionObjectPointer) + 8) )
+  if ( v8 != *(_QWORD *)(MmGetControlAreaPartition(SectionObjectPointer) + 8) )
   {
     KeBugCheckEx(0x34u, 0x14DCuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }

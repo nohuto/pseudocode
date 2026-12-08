@@ -63,7 +63,7 @@ PMDL __stdcall IoAllocateMdl(
   unsigned int Number; // eax
   char v15; // r14
   PMDL result; // rax
-  PMDL MdlAddress; // rcx
+  struct _MDL *MdlAddress; // rcx
   _GENERAL_LOOKASIDE *v18; // r14
   PMDL i; // rax
   _GENERAL_LOOKASIDE *P; // r15
@@ -160,7 +160,7 @@ LABEL_8:
       if ( MdlAddress
         && KernelVerifier == 1
         && (VfRuleClasses & 0x20000000000000LL) != 0
-        && IovAiIrpHasUnlockedMdl((__int64)MdlAddress) )
+        && IovAiIrpHasUnlockedMdl(MdlAddress) )
       {
         IovLogIrpMdlEvent((__int64)Irp->MdlAddress, (__int64)Irp, retaddr);
       }

@@ -234,7 +234,7 @@ void __fastcall MiInsertPageInList(ULONG_PTR a1, unsigned int a2)
     if ( SlabAllocatorRepurposedStandbyList == -1 )
     {
       MiRestoreTransitionPte(a1, 0);
-      MiInsertPageInFreeOrZeroedList((__int64)(a1 + 0x220000000000LL) / 48, 2LL);
+      MiInsertPageInFreeOrZeroedList((__int64)(a1 + 0x220000000000LL) / 48, 2);
       return;
     }
     v8 = v62;

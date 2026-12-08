@@ -20,7 +20,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorView<
   v7 = a2;
   *a2 = 0;
   v6 = &v7;
-  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v5, a1, (__int64)&v7);
+  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v5,
+         a1,
+         (__int64)&v7);
   return XWinRT::detail::InvalidationChecker<Windows::Foundation::Collections::Internal::Vector<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdEqualityPredicate,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdLifetimeTraits,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,1,1,0>>,XWinRT::IntVersionTag>::Do<_lambda_c5f94a9a091a6b088e4d631a21b7c55d_,_lambda_a91ebf0f08d9f59902543a90933b4813_>(
            (unsigned int *)(v3 + 80),
            *(_QWORD *)(v3 + 72),

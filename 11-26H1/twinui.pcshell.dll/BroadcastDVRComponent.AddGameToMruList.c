@@ -40,7 +40,7 @@ void __fastcall BroadcastDVRComponent::AddGameToMruList(
   _QWORD *v13; // rax
   const char *v14; // r9
   DWORD dwProcessId[2]; // [rsp+30h] [rbp-2E8h] BYREF
-  __int64 (__fastcall ***v16)(_QWORD, void *, _QWORD **); // [rsp+38h] [rbp-2E0h] BYREF
+  struct IUnknown v16; // [rsp+38h] [rbp-2E0h] BYREF
   __int64 *v17; // [rsp+40h] [rbp-2D8h] BYREF
   __int64 *v18; // [rsp+48h] [rbp-2D0h] BYREF
   __int64 ticks; // [rsp+58h] [rbp-2C0h] BYREF
@@ -123,7 +123,7 @@ void __fastcall BroadcastDVRComponent::AddGameToMruList(
         }
         std::wstring::assign((void **)v26, v7, v8);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v17);
-        if ( v16 )
+        if ( v16.lpVtbl )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
         }
@@ -196,7 +196,7 @@ void __fastcall BroadcastDVRComponent::AddGameToMruList(
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x101C,
-        (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\broadcastdvrprovider.cpp",
+        (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\broadcastdvrprovider.cpp",
         v14);
     }
   }

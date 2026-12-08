@@ -25,18 +25,18 @@ __int64 __fastcall CObservableItemCollection::OnAsyncResetTaskComplete(
         int a4,
         __int64 *a5)
 {
-  int v9; // edi
+  signed int v9; // edi
   unsigned __int64 v10; // r15
   __int64 v11; // rsi
   __int64 v12; // rax
   int v13; // r13d
   unsigned int v15; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v16; // [rsp+38h] [rbp-38h]
+  struct IShellItemVtbl *v16; // [rsp+38h] [rbp-38h]
   struct IUnknown *v17; // [rsp+40h] [rbp-30h] BYREF
   __int64 v18; // [rsp+48h] [rbp-28h] BYREF
   unsigned int v19; // [rsp+50h] [rbp-20h]
   int v20; // [rsp+54h] [rbp-1Ch]
-  __int64 v21; // [rsp+58h] [rbp-18h] BYREF
+  struct IShellItem v21; // [rsp+58h] [rbp-18h] BYREF
 
   CObservableItemCollectionSink::AsyncResetOperationCompleted(*(CObservableItemCollectionSink **)(a1 + 112));
   if ( a4 < 0 )
@@ -84,8 +84,8 @@ __int64 __fastcall CObservableItemCollection::OnAsyncResetTaskComplete(
         v19 = v15;
         v20 = *(_DWORD *)(v11 + v12 + 4);
         v13 = v20;
-        v16 = *(_QWORD *)(v11 + v12 + 8);
-        v21 = v16;
+        v16 = *(struct IShellItemVtbl **)(v11 + v12 + 8);
+        v21.lpVtbl = v16;
         Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v21);
         if ( v13 )
         {
@@ -98,13 +98,17 @@ __int64 __fastcall CObservableItemCollection::OnAsyncResetTaskComplete(
                         v15,
                         (struct IObjectWithItem **)&v17) >= 0 )
             {
-              ((void (__fastcall *)(struct IUnknown *, __int64))v17->lpVtbl[1].QueryInterface)(v17, v16);
+              ((void (__fastcall *)(struct IUnknown *, struct IShellItemVtbl *))v17->lpVtbl[1].QueryInterface)(v17, v16);
               v18 = 0LL;
               if ( (int)Microsoft::WRL::ComPtr<IObjectWithItem>::As<IItemEventSink>(
                           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v17,
                           &v18) >= 0 )
               {
-                (*(void (__fastcall **)(__int64, __int64, __int64, _QWORD))(*(_QWORD *)v18 + 24LL))(v18, 2LL, v16, 0LL);
+                (*(void (__fastcall **)(__int64, __int64, struct IShellItemVtbl *, _QWORD))(*(_QWORD *)v18 + 24LL))(
+                  v18,
+                  2LL,
+                  v16,
+                  0LL);
               }
               CObservableItemCollection::_SetWindowOnItem((CObservableItemCollection *)(a1 - 72), v17);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
@@ -116,7 +120,7 @@ __int64 __fastcall CObservableItemCollection::OnAsyncResetTaskComplete(
         {
           CObservableItemCollection::_SendItemChanged((CObservableItemCollection *)(a1 - 72), v15);
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
         ++v10;
         v11 += 16LL;
       }

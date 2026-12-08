@@ -28,7 +28,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
         char a5,
         char a6,
         char a7,
-        __int64 a8)
+        _WHEA_RECOVERY_CONTEXT *a8)
 {
   unsigned __int64 v8; // r15
   char v9; // bl
@@ -42,7 +42,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
   __int64 v20; // [rsp+38h] [rbp-61h] BYREF
   __int64 v21; // [rsp+40h] [rbp-59h] BYREF
   LARGE_INTEGER StartAddress; // [rsp+48h] [rbp-51h] BYREF
-  struct _SINGLE_LIST_ENTRY *v23; // [rsp+50h] [rbp-49h]
+  unsigned __int64 v23; // [rsp+50h] [rbp-49h]
   __int128 *v24; // [rsp+58h] [rbp-41h]
   _BYTE Entry[42]; // [rsp+60h] [rbp-39h] BYREF
 
@@ -51,7 +51,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
   v24 = a3;
   StartAddress = a1;
   memset(Entry, 0, sizeof(Entry));
-  v23 = (struct _SINGLE_LIST_ENTRY *)(a2 << 12);
+  v23 = a2 << 12;
   v20 = a2 << 12;
   v21 = 4096LL;
   if ( a5 )
@@ -74,10 +74,10 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
     {
       return v14;
     }
-    *(_BYTE *)(a8 + 48) = 0;
+    a8->PageInfo[0].NotifyFlags.AsUCHAR = 0;
     if ( a4 )
     {
-      *(_BYTE *)(a8 + 48) = 1;
+      a8->PageInfo[0].NotifyFlags.AsUCHAR = 1;
       v9 = 1;
     }
     NotifyAllOfflinesPolicy = WheaGetNotifyAllOfflinesPolicy();
@@ -86,10 +86,10 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
     {
       if ( NotifyAllOfflinesPolicy )
       {
-        *(_BYTE *)(a8 + 48) = v9 | 0x40;
+        a8->PageInfo[0].NotifyFlags.AsUCHAR = v9 | 0x40;
         if ( !v14 )
         {
-          *(_BYTE *)(a8 + 48) = v9 | 0xC0;
+          a8->PageInfo[0].NotifyFlags.AsUCHAR = v9 | 0xC0;
         }
       }
       WheapCallInUsePageNotificationCallbacks(a2, a5, 1u, a8);
@@ -104,7 +104,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
     *(_DWORD *)&Entry[37] = a2;
     Entry[41] = v16;
     WheaLogInternalEvent((PWHEA_EVENT_LOG_ENTRY)Entry);
-    v8 = (unsigned __int64)v23;
+    v8 = v23;
   }
   if ( *(_BYTE *)off_140E09478 )
   {

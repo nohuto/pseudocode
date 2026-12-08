@@ -19,7 +19,7 @@
 
 char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, unsigned __int8 a2)
 {
-  __int64 p_CheckContext; // r14
+  _PROC_PERF_CHECK_CONTEXT *p_CheckContext; // r14
   _PROC_PERF_DOMAIN *Domain; // rdi
   bool v5; // r12
   char v6; // r15
@@ -34,12 +34,12 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, unsigned __int8 a2
   signed __int32 v16; // eax
   signed __int32 v17; // ett
 
-  p_CheckContext = (__int64)&a1->PowerState.CheckContext;
+  p_CheckContext = &a1->PowerState.CheckContext;
   Domain = a1->PowerState.CheckContext.Domain;
   v5 = 0;
   v6 = 1;
   Master = Domain->Master;
-  if ( (_PROC_PERF_CHECK_CONTEXT *)p_CheckContext == Master || (v8 = 0, Domain->InitiateAllProcessors) )
+  if ( p_CheckContext == Master || (v8 = 0, Domain->InitiateAllProcessors) )
   {
     v8 = 1;
   }
@@ -47,8 +47,7 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, unsigned __int8 a2
   {
     v8 = 1;
   }
-  if ( a1 != KeGetCurrentPrcb()
-    && ((_PROC_PERF_CHECK_CONTEXT *)p_CheckContext == Master || v8 && Domain->AffinitizeControl) )
+  if ( a1 != KeGetCurrentPrcb() && (p_CheckContext == Master || v8 && Domain->AffinitizeControl) )
   {
     return 0;
   }
@@ -66,7 +65,7 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, unsigned __int8 a2
     {
       v6 = 0;
     }
-    v9 = PpmPerfArbitratorApplyProcessorState((__int64)a1, v8, a2);
+    v9 = PpmPerfArbitratorApplyProcessorState(a1, v8, a2);
     if ( v6 )
     {
       KxReleaseSpinLock(&Constraint->QosUpdateLock);
@@ -94,7 +93,7 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, unsigned __int8 a2
     }
     if ( v9 )
     {
-      if ( (_PROC_PERF_CHECK_CONTEXT *)p_CheckContext == Domain->Master && Domain->DomainPerfControlHandler )
+      if ( p_CheckContext == Domain->Master && Domain->DomainPerfControlHandler )
       {
         LOBYTE(v14) = a2;
         LOBYTE(SchedulerAssist) = v8;
@@ -102,9 +101,9 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, unsigned __int8 a2
       }
       if ( !a2 )
       {
-        PpmEventLegacyProcessorPerfStateChange((__int64)a1);
+        PpmEventLegacyProcessorPerfStateChange(a1);
         PpmScaleIdleStateValues((__int64)&a1->PowerState);
-        PpmEventTraceExpectedUtility(p_CheckContext);
+        PpmEventTraceExpectedUtility((__int64)p_CheckContext);
       }
     }
   }

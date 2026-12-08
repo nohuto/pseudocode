@@ -30,11 +30,11 @@ __int64 __fastcall KiComputeThreadAffinity(__int64 a1)
   __int64 v3; // r15
   ULONGLONG v4; // rax
   ULONGLONG TickLock; // rdi
-  unsigned __int16 *v6; // rsi
+  _KSTATIC_AFFINITY_BLOCK *v6; // rsi
   __int64 v8; // rsi
   __int64 v9; // r14
   __int64 v10; // rcx
-  __int128 v11; // [rsp+28h] [rbp-E0h] BYREF
+  _GROUP_AFFINITY v11; // [rsp+28h] [rbp-E0h] BYREF
   _DWORD v12[68]; // [rsp+38h] [rbp-D0h] BYREF
 
   v11 = 0LL;
@@ -53,7 +53,7 @@ __int64 __fastcall KiComputeThreadAffinity(__int64 a1)
       v12[0] = 2097153;
       TickLock = v4;
       memset(&v12[1], 0, 0x104uLL);
-      KiCopyAffinityEx((__int64)v12, 0x20u, *(unsigned __int16 **)(a1 + 552));
+      KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v12, 0x20u, *(unsigned __int16 **)(a1 + 552));
       if ( (unsigned int)KeCountSetBitsAffinityEx((unsigned __int16 *)v12) > 1 )
       {
         KiComputeCpuSetAffinity(a1, (unsigned __int16 *)v12);
@@ -63,23 +63,23 @@ __int64 __fastcall KiComputeThreadAffinity(__int64 a1)
                               v12,
                               HIWORD(v12[0])) )
         {
-          KiCopyAffinityEx((__int64)v12, HIWORD(v12[0]), *(unsigned __int16 **)(a1 + 552));
+          KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v12, HIWORD(v12[0]), *(unsigned __int16 **)(a1 + 552));
         }
       }
-      v6 = *(unsigned __int16 **)(a1 + 576);
-      if ( !(unsigned int)KeIsEqualAffinityEx(v6, (unsigned __int16 *)v12) )
+      v6 = *(_KSTATIC_AFFINITY_BLOCK **)(a1 + 576);
+      if ( !(unsigned int)KeIsEqualAffinityEx(&v6->KeFlushTbAffinity.Count, (unsigned __int16 *)v12) )
       {
-        KiCopyAffinityEx((__int64)v6, v6[1], (unsigned __int16 *)v12);
+        KiCopyAffinityEx(v6, v6->KeFlushTbAffinity.Size, (unsigned __int16 *)v12);
         v8 = *(unsigned int *)(a1 + 196);
         v9 = KiProcessorBlock[v8];
         if ( !(unsigned int)KeCheckProcessorAffinityEx(*(unsigned __int16 **)(a1 + 576), *(_DWORD *)(a1 + 196)) )
         {
-          KeFirstGroupAffinityEx((__int64)&v11, v12);
+          KeFirstGroupAffinityEx(&v11, v12);
           v8 = (unsigned __int16)KiReselectIdealProcessorAfterAffinityChange(
                                    a1,
                                    (__int64)&v11,
                                    v9,
-                                   (_WORD *)(v3 + 2 * (WORD4(v11) + 322LL)));
+                                   (_WORD *)(v3 + 2 * (v11.Group + 322LL)));
         }
         v10 = KiProcessorBlock[v8];
         *(_DWORD *)(a1 + 588) = v8;

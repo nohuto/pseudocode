@@ -66,52 +66,51 @@ __int64 __fastcall MiPrivateFixup(__int64 a1, __int64 **a2, unsigned int a3, __i
   unsigned __int64 ValidPte; // rbx
   int v34; // ecx
   __int64 *v35; // rbx
-  __int64 v36; // rdx
-  unsigned int v37; // ebx
+  unsigned int v36; // ebx
   int IsFaultPteIntact; // r12d
-  unsigned __int64 v39; // r15
-  __int64 v40; // rcx
-  char v41; // al
+  unsigned __int64 v38; // r15
+  __int64 v39; // rcx
+  char v40; // al
   unsigned __int8 CurrentIrql; // cl
-  unsigned __int8 v44; // di
+  unsigned __int8 v43; // di
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v47; // eax
-  unsigned __int8 v48; // cl
-  struct _KPRCB *v49; // r10
-  _DWORD *v50; // r9
-  int v51; // eax
-  unsigned __int8 v52; // al
-  struct _KPRCB *v53; // r9
-  _DWORD *v54; // r8
-  int v55; // eax
-  int v56; // [rsp+30h] [rbp-61h]
+  int v46; // eax
+  unsigned __int8 v47; // cl
+  struct _KPRCB *v48; // r10
+  _DWORD *v49; // r9
+  int v50; // eax
+  unsigned __int8 v51; // al
+  struct _KPRCB *v52; // r9
+  _DWORD *v53; // r8
+  int v54; // eax
+  int v55; // [rsp+30h] [rbp-61h]
   ULONG_PTR BugCheckParameter3; // [rsp+50h] [rbp-41h] BYREF
-  __int64 *v58; // [rsp+58h] [rbp-39h]
-  unsigned __int64 v59; // [rsp+60h] [rbp-31h]
-  unsigned __int64 v60; // [rsp+68h] [rbp-29h]
-  __int64 v61; // [rsp+70h] [rbp-21h]
-  __int64 v62; // [rsp+78h] [rbp-19h] BYREF
-  __int64 v63; // [rsp+80h] [rbp-11h]
+  __int64 *v57; // [rsp+58h] [rbp-39h]
+  unsigned __int64 v58; // [rsp+60h] [rbp-31h]
+  unsigned __int64 v59; // [rsp+68h] [rbp-29h]
+  __int64 v60; // [rsp+70h] [rbp-21h]
+  __int64 v61; // [rsp+78h] [rbp-19h] BYREF
+  __int64 v62; // [rsp+80h] [rbp-11h]
   ULONG_PTR BugCheckParameter2; // [rsp+88h] [rbp-9h]
-  __int64 v65[9]; // [rsp+90h] [rbp-1h] BYREF
-  unsigned __int8 v66; // [rsp+E8h] [rbp+57h] BYREF
-  __int64 **v67; // [rsp+F0h] [rbp+5Fh]
-  unsigned int v68; // [rsp+F8h] [rbp+67h]
-  __int64 v69; // [rsp+100h] [rbp+6Fh]
+  __int64 v64[9]; // [rsp+90h] [rbp-1h] BYREF
+  unsigned __int8 v65; // [rsp+E8h] [rbp+57h] BYREF
+  __int64 **v66; // [rsp+F0h] [rbp+5Fh]
+  unsigned int v67; // [rsp+F8h] [rbp+67h]
+  __int64 v68; // [rsp+100h] [rbp+6Fh]
 
-  v69 = a4;
-  v68 = a3;
-  v67 = a2;
+  v68 = a4;
+  v67 = a3;
+  v66 = a2;
   v6 = *(_QWORD *)(a1 + 56);
   CurrentThread = KeGetCurrentThread();
   v10 = *(_QWORD *)a1;
-  v66 = 0;
+  v65 = 0;
   v15 = (*(_BYTE *)(v6 + 184) & 7) == 0;
   Process = (__int64)CurrentThread->ApcState.Process;
-  v61 = Process;
-  v63 = v6;
-  v60 = v10;
+  v60 = Process;
+  v62 = v6;
+  v59 = v10;
   if ( !v15 || (v12 = *(struct _KTHREAD **)(Process + 1248)) == 0LL )
   {
     v13 = (*(_DWORD *)(a4 + 16) >> 5) & 0x1F;
@@ -140,12 +139,12 @@ LABEL_6:
       return 3221225626LL;
     }
 LABEL_7:
-    v59 = ((v10 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v62 = MI_READ_PTE_LOCK_FREE(v59);
+    v58 = ((v10 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+    v61 = MI_READ_PTE_LOCK_FREE(v58);
     v17 = 0xAAAAAAAAAAAAAAABuLL * ((a4 + 0x220000000000LL) >> 4);
     BugCheckParameter2 = v17;
     MiObtainFaultCharges(v14, 1uLL, 2);
-    if ( v16 || v60 < 0xFFFF800000000000uLL )
+    if ( v16 || v59 < 0xFFFF800000000000uLL )
     {
       v18 = *((_DWORD *)MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * ((a4 + 0x220000000000LL) >> 4)) + 2);
       PfnChannel = MiGetPfnChannel(a4);
@@ -156,45 +155,45 @@ LABEL_7:
       DriverPage = BugCheckParameter3;
       if ( BugCheckParameter3 == -1LL )
       {
-        v37 = -1073741670;
+        v36 = -1073741670;
         goto LABEL_56;
       }
-      v21 = v59;
+      v21 = v58;
     }
     else
     {
-      v58 = (__int64 *)MiReleaseFaultState(a1 + 56, 1u, &v66);
+      v57 = (__int64 *)MiReleaseFaultState(a1 + 56, 1u, &v65);
       if ( (_DWORD)KiIrqlFlags
         && (CurrentIrql = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) != 0)
         && CurrentIrql <= 0xFu )
       {
-        v44 = v66;
-        if ( v66 <= 0xFu && CurrentIrql >= 2u )
+        v43 = v65;
+        if ( v65 <= 0xFu && CurrentIrql >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v44 = v66;
-          v47 = ~(unsigned __int16)(-1LL << (v66 + 1));
-          v15 = (v47 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v47;
+          v43 = v65;
+          v46 = ~(unsigned __int16)(-1LL << (v65 + 1));
+          v15 = (v46 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v46;
           if ( v15 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
       else
       {
-        v44 = v66;
+        v43 = v65;
       }
-      __writecr8(v44);
+      __writecr8(v43);
       DriverPage = MiAllocateDriverPage((__int64)v14, v13, 0);
       BugCheckParameter3 = DriverPage;
-      MiRelockFaultState(a1 + 56, (__int64)v58);
-      v21 = v59;
-      if ( !(unsigned int)MiIsFaultPteIntact(a1, *(_QWORD *)a1, v59, &v62) )
+      MiRelockFaultState(a1 + 56, (__int64)v57);
+      v21 = v58;
+      if ( !(unsigned int)MiIsFaultPteIntact(a1, *(_QWORD *)a1, v58, &v61) )
       {
-        v37 = -1073740748;
+        v36 = -1073740748;
 LABEL_56:
         if ( DriverPage != -1LL )
         {
@@ -203,9 +202,9 @@ LABEL_56:
         MiReturnFaultCharges((__int64)v14, 1uLL, 2);
         if ( v16 )
         {
-          MiReleasePtes(&qword_140C69A00, v16, 1LL);
+          MiReleasePtes((__int64)&qword_140C69A00, v16, 1u);
         }
-        return v37;
+        return v36;
       }
     }
     v22 = 48 * DriverPage - 0x220000000000LL;
@@ -213,7 +212,7 @@ LABEL_56:
     if ( v23 )
     {
       EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)CurrentThread);
-      v25 = v60;
+      v25 = v59;
       v27 = (unsigned int)(v26 + 1);
       *((_DWORD *)v23 + 48) |= 0x20u;
       *((_DWORD *)v23 + 20) = v26;
@@ -226,109 +225,109 @@ LABEL_56:
         v21,
         (__int64)v23,
         EffectivePagePriorityThread & 7 | 0x48);
-      if ( (*(_BYTE *)(v63 + 184) & 7) == 0 )
+      if ( (*(_BYTE *)(v62 + 184) & 7) == 0 )
       {
-        _InterlockedExchangeAdd64((volatile signed __int64 *)(v61 + 1272), (unsigned int)v27);
+        _InterlockedExchangeAdd64((volatile signed __int64 *)(v60 + 1272), (unsigned int)v27);
       }
-      v65[0] = MI_READ_PTE_LOCK_FREE(v21);
-      v58 = *v67;
-      v28 = v58;
-      *((_QWORD *)v23 + 26) = v67;
+      v64[0] = MI_READ_PTE_LOCK_FREE(v21);
+      v57 = *v66;
+      v28 = v57;
+      *((_QWORD *)v23 + 26) = v66;
       _InterlockedAdd64(v28 + 14, v27);
-      v29 = MiReleaseFaultState(a1 + 56, v27, &v66);
+      v29 = MiReleaseFaultState(a1 + 56, v27, &v65);
       CurrentThread->SpecialApcDisable -= v27;
-      v61 = v29;
+      v60 = v29;
       if ( (_DWORD)KiIrqlFlags
-        && (v48 = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & (unsigned __int8)v27) != 0)
-        && v48 <= 0xFu )
+        && (v47 = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & (unsigned __int8)v27) != 0)
+        && v47 <= 0xFu )
       {
-        v30 = v66;
-        if ( v66 <= 0xFu && v48 >= 2u )
+        v30 = v65;
+        if ( v65 <= 0xFu && v47 >= 2u )
         {
-          v49 = KeGetCurrentPrcb();
-          v50 = v49->SchedulerAssist;
-          v30 = v66;
-          v51 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v27 + v66));
-          v15 = (v51 & v50[5]) == 0;
-          v50[5] &= v51;
+          v48 = KeGetCurrentPrcb();
+          v49 = v48->SchedulerAssist;
+          v30 = v65;
+          v50 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v27 + v65));
+          v15 = (v50 & v49[5]) == 0;
+          v49[5] &= v50;
           if ( v15 )
           {
-            KiRemoveSystemWorkPriorityKick(v49);
+            KiRemoveSystemWorkPriorityKick((__int64)v48);
           }
         }
       }
       else
       {
-        v30 = v66;
+        v30 = v65;
       }
       __writecr8(v30);
       v31 = BugCheckParameter3;
       MiCopyPage(BugCheckParameter3, BugCheckParameter2, v16 != 0 ? 73 : 17);
       if ( !v16 )
       {
-        v35 = v58;
+        v35 = v57;
 LABEL_24:
         MiDereferenceControlAreaProbe((__int64)v35, 0);
-        v37 = 0;
+        v36 = 0;
         KeGetCurrentIrql();
         __writecr8(1uLL);
         v15 = CurrentThread->SpecialApcDisable++ == -1;
         if ( v15
           && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(1LL, v36);
+          KiCheckForKernelApcDelivery();
         }
-        MiRelockFaultState(a1 + 56, v61);
-        IsFaultPteIntact = MiIsFaultPteIntact(a1, *(_QWORD *)a1, v59, v65);
-        v39 = (unsigned __int8)MiLockPageInline(v22);
+        MiRelockFaultState(a1 + 56, v60);
+        IsFaultPteIntact = MiIsFaultPteIntact(a1, *(_QWORD *)a1, v58, v64);
+        v38 = (unsigned __int8)MiLockPageInline(v22);
         *(_BYTE *)(v22 + 34) &= ~0x20u;
-        v40 = *(_QWORD *)(v22 + 24);
+        v39 = *(_QWORD *)(v22 + 24);
         *(_QWORD *)v22 = 0LL;
-        if ( (v40 & 0x4000000000000000LL) == 0 )
+        if ( (v39 & 0x4000000000000000LL) == 0 )
         {
           *(_BYTE *)(v22 + 34) |= 0x10u;
         }
         if ( IsFaultPteIntact )
         {
           MiAddLockedPageCharge(v22, 3);
-          v41 = *(_BYTE *)(v22 + 34) & 0xFE;
+          v40 = *(_BYTE *)(v22 + 34) & 0xFE;
           *(_QWORD *)(v22 + 24) ^= (*(_QWORD *)(v22 + 24) ^ (*(_QWORD *)(v22 + 24) + 1LL)) & 0x3FFFFFFFFFFFFFFFLL;
-          *(_BYTE *)(v22 + 34) = v41 | 6;
-          if ( !v16 && v60 >= 0xFFFF800000000000uLL )
+          *(_BYTE *)(v22 + 34) = v40 | 6;
+          if ( !v16 && v59 >= 0xFFFF800000000000uLL )
           {
             *(_BYTE *)(v22 + 35) |= 8u;
           }
         }
         else
         {
-          v37 = -1073740748;
+          v36 = -1073740748;
         }
         MiRemoveLockedPageChargeAndDecRef(v22);
         _InterlockedAnd64((volatile signed __int64 *)(v22 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( (_DWORD)KiIrqlFlags )
         {
-          v52 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v52 <= 0xFu && (unsigned __int8)v39 <= 0xFu && v52 >= 2u )
+          v51 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v51 <= 0xFu && (unsigned __int8)v38 <= 0xFu && v51 >= 2u )
           {
-            v53 = KeGetCurrentPrcb();
-            v54 = v53->SchedulerAssist;
-            v55 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v39 + 1));
-            v15 = (v55 & v54[5]) == 0;
-            v54[5] &= v55;
+            v52 = KeGetCurrentPrcb();
+            v53 = v52->SchedulerAssist;
+            v54 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v38 + 1));
+            v15 = (v54 & v53[5]) == 0;
+            v53[5] &= v54;
             if ( v15 )
             {
-              KiRemoveSystemWorkPriorityKick(v53);
+              KiRemoveSystemWorkPriorityKick((__int64)v52);
             }
           }
         }
-        __writecr8(v39);
+        __writecr8(v38);
         *((_DWORD *)v23 + 48) &= ~0x20u;
         if ( *((int *)v23 + 44) > 1 )
         {
           KeSetEvent((PRKEVENT)(v23 + 56), 0, 0);
         }
         MiFreeInPageSupportBlock((PSLIST_ENTRY)v23);
-        return v37;
+        return v36;
       }
       ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, v22);
       ValidPte = MiMakeValidPte(v16, v31, ProtectionPfnCompatible | 0xA0000000);
@@ -357,21 +356,21 @@ LABEL_18:
       {
         MiWritePteShadow(v16);
       }
-      if ( _bittest64((const signed __int64 *)(v69 + 40), 0x28u) || *(__int64 *)(v69 + 8) <= 0 )
+      if ( _bittest64((const signed __int64 *)(v68 + 40), 0x28u) || *(__int64 *)(v68 + 8) <= 0 )
       {
-        v35 = v58;
-        MiRelocateImagePfn(v58, v16 << 25 >> 16, v68, v31, a5, v56, a6 | 0x24);
+        v35 = v57;
+        MiRelocateImagePfn(v57, v16 << 25 >> 16, v67, v31, a5, v55, a6 | 0x24);
       }
       else
       {
-        v35 = v58;
+        v35 = v57;
       }
-      MiReleasePtes(&qword_140C69A00, v16, 1LL);
+      MiReleasePtes((__int64)&qword_140C69A00, v16, 1u);
       goto LABEL_24;
     }
     if ( v16 )
     {
-      MiReleasePtes(&qword_140C69A00, v16, 1LL);
+      MiReleasePtes((__int64)&qword_140C69A00, v16, 1u);
     }
     MiReleaseFreshPage(v22);
     MiReturnFaultCharges((__int64)v14, 1uLL, 2);

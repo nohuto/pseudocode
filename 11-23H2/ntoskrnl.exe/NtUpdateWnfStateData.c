@@ -19,7 +19,7 @@ NTSTATUS NtUpdateWnfStateData(
            (__int64 *)StateName,
            Buffer,
            Length,
-           (__int128 *)TypeId,
+           TypeId,
            (char *)ExplicitScope,
            MatchingChangeStamp,
            CheckStamp,

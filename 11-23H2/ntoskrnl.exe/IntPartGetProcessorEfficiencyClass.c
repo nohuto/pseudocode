@@ -17,5 +17,5 @@ bool __fastcall IntPartGetProcessorEfficiencyClass(_PROCESSOR_NUMBER *a1)
     return 0;
   }
   ProcessorIndexFromNumber = KeGetProcessorIndexFromNumber(a1);
-  return KiGetProcessorEfficiencyClass(KiProcessorBlock[ProcessorIndexFromNumber]);
+  return KiGetProcessorEfficiencyClass((struct _KPRCB *)KiProcessorBlock[ProcessorIndexFromNumber]);
 }

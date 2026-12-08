@@ -26,7 +26,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
   _QWORD *v6; // rbx
   int *v8; // [rsp+30h] [rbp-39h] BYREF
   int v9; // [rsp+38h] [rbp-31h] BYREF
-  const unsigned __int16 *v10; // [rsp+40h] [rbp-29h]
+  unsigned __int16 *v10; // [rsp+40h] [rbp-29h]
   __int128 v11; // [rsp+48h] [rbp-21h]
   __int128 v12; // [rsp+58h] [rbp-11h]
   char v13; // [rsp+68h] [rbp-1h]

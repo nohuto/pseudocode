@@ -55,7 +55,7 @@ __int64 __fastcall NtfsSendSdsCompactionEvent(__int64 a1, __int64 a2)
     }
     if ( (*(_DWORD *)(a2 + 4) & 0x8000823) == 1 && (*(_DWORD *)(a2 + 4) & 0x2000000) == 0 && *(_QWORD *)(a2 + 104) )
     {
-      NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&DestinationString, &v10);
+      NtfsRepairGetVolumeId(a1, a2, 0, &DestinationString, &v10);
       Length = DestinationString.Length;
       if ( !DestinationString.Length )
       {

@@ -12,6 +12,6 @@ void __fastcall PpmEnableCoordinatedIdleStates(unsigned int *a1, char a2)
 {
   PpmIdleCoordinatedMode = a2;
   PpmPlatformStates = (__int64)a1;
-  PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
   PopFxEnablePlatformStates(*a1);
 }

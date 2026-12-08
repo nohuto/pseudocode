@@ -15,7 +15,7 @@ __int64 __fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
         __int64 a2,
         __int64 a3,
         char a4,
-        int *a5,
+        struct tagPOINT *a5,
         _DWORD *a6,
         unsigned int a7,
         __int64 a8,
@@ -26,10 +26,10 @@ __int64 __fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   char v13; // si
   __int128 *UnionRegion; // rax
   __int128 v15; // xmm0
-  int v16; // eax
-  __int64 v17; // rdx
-  int v18; // ecx
-  __int64 v19; // rcx
+  LONG v16; // eax
+  __int64 x_high; // rdx
+  LONG v18; // ecx
+  __int64 y_high; // rcx
   __int64 result; // rax
   __int64 UserSessionState; // rdi
   __int64 v22; // rdx
@@ -68,46 +68,46 @@ __int64 __fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   v15 = *UnionRegion;
   v41 = v15;
   v16 = v11 * (DWORD2(v15) - v15);
-  *a5 = v16;
+  a5->x = v16;
   if ( v16 < 0 )
   {
     *a6 = -(unsigned __int16)-(__int16)v16;
-    v17 = -((unsigned int)-*a5 >> 16);
+    x_high = -((unsigned int)-a5->x >> 16);
   }
   else
   {
     *a6 = (unsigned __int16)v16;
-    v17 = HIWORD(*a5);
+    x_high = HIWORD(a5->x);
   }
   v18 = v10 * (HIDWORD(v15) - DWORD1(v15));
-  *a5 = v17;
-  a5[1] = v18;
+  a5->x = x_high;
+  a5->y = v18;
   if ( v18 < 0 )
   {
     a6[1] = -(unsigned __int16)-(__int16)v18;
-    v19 = -((unsigned int)-a5[1] >> 16);
+    y_high = -((unsigned int)-a5->y >> 16);
   }
   else
   {
     a6[1] = (unsigned __int16)v18;
-    v19 = HIWORD(a5[1]);
+    y_high = HIWORD(a5->y);
   }
-  a5[1] = v19;
+  a5->y = y_high;
   if ( v13 )
   {
-    *a5 += v15;
-    a5[1] = v19 + DWORD1(v15);
+    a5->x += v15;
+    a5->y = y_high + DWORD1(v15);
   }
   *(_QWORD *)&v41 = 0LL;
   result = 0LL;
   *(_QWORD *)(a1 + 36) = 0LL;
   if ( (a9 & 1) == 0 || (a4 & 0x20) != 0 )
   {
-    result = (__int64)ApiSetEditionMagnificationMousePosition((__int64)a5, v17, DWORD1(v15), v15);
+    result = (__int64)ApiSetEditionMagnificationMousePosition((__int64)a5, x_high, DWORD1(v15), v15);
   }
   if ( (a9 & 4) == 0 )
   {
-    UserSessionState = W32GetUserSessionState(v19, v17);
+    UserSessionState = W32GetUserSessionState(y_high, x_high);
     v24 = *(unsigned int *)(W32GetUserSessionState(v23, v22) + 15748);
     *(_DWORD *)(UserSessionState + 24 * v24 + 15752) = v11 | 0xFFFF0000;
     v25 = W32GetUserSessionState(v24, 3 * v24);

@@ -20,6 +20,6 @@ bool __fastcall lambda_7b359f7de2cb9222ee62c5860a33e596_::operator()(
   {
     v3 = *a1 == v5;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v5);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v5);
   return v3;
 }

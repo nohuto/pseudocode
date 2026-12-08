@@ -52,7 +52,7 @@ __int64 __fastcall NtfsFsdCleanup(__int64 a1, _IRP *a2)
   }
   else
   {
-    VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+    VcbFromIrp = NtfsGetVcbFromIrp(a2);
     v5 = NtfsInitializeTopLevelIrp((__int64)v15, 0, VcbFromIrp);
     LowLimit = (unsigned __int64)v17;
     memset(v17, 0, sizeof(v17));

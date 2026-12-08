@@ -13,7 +13,7 @@ __int64 __fastcall CPreviewTitleAreaInner::OnSelectedItemChanged(CPreviewTitleAr
   __int64 v3; // r8
 
   *((_DWORD *)this + 16) = -1;
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   *((_BYTE *)this + 16) = 1;
   return CPreviewTitleAreaInner::_RefreshMetadata((IUnknown **)this - 29, v2, v3);
 }

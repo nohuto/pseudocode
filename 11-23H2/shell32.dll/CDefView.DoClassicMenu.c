@@ -38,7 +38,7 @@ void __fastcall CDefView::DoClassicMenu(
   unsigned int v16; // ebx
   _QWORD *v17; // rax
   _QWORD *v18; // rax
-  __int128 v19; // [rsp+30h] [rbp-61h] BYREF
+  _EVENT_DATA_DESCRIPTOR v19; // [rsp+30h] [rbp-61h] BYREF
   struct IContextMenu *v20; // [rsp+40h] [rbp-51h]
   _BYTE v21[8]; // [rsp+50h] [rbp-41h] BYREF
   _BYTE v22[24]; // [rsp+58h] [rbp-39h] BYREF
@@ -53,17 +53,17 @@ void __fastcall CDefView::DoClassicMenu(
     tip::tip_test<_tip_ContextMenuSelectionTest>::start(v8, &v19);
     v10 = tip::tip_test<_tip_ContextMenuSelectionTest>::operator->(v8, &v19);
     *(_DWORD *)(tip::test_data_control<_tip_ContextMenuSelectionTest>::operator->(v10) + 8) = 1;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)&v19);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v19);
     *v9 = 1;
     LocationContext = CDefView::GetLocationContext((__int64)this, a5);
     v12 = tip::tip_test<_tip_ContextMenuSelectionTest>::operator->(v8, &v19);
     *(_DWORD *)(tip::test_data_control<_tip_ContextMenuSelectionTest>::operator->(v12) + 16) = LocationContext;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)&v19);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v19);
   }
   MenuDefaultItem = GetMenuDefaultItem(a3, 0, 0);
   v14 = tip::tip_test<_tip_ContextMenuSelectionTest>::operator->(v8, &v19);
   *(_DWORD *)(tip::test_data_control<_tip_ContextMenuSelectionTest>::operator->(v14) + 28) = MenuDefaultItem;
-  tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)&v19);
+  tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v19);
   v15 = tip::tip_test<_tip_ContextMenuSelectionTest>::ensure_data(v8);
   tip::test_watcher<_tip_ContextMenuSelectionTest>::test_watcher<_tip_ContextMenuSelectionTest>(
     (struct wil::details::IFailureCallback *)v21,
@@ -77,11 +77,11 @@ void __fastcall CDefView::DoClassicMenu(
           *((_DWORD *)this + 276));
   v17 = tip::tip_test<_tip_ContextMenuSelectionTest>::operator->(v8, &v19);
   *(_DWORD *)(tip::test_data_control<_tip_ContextMenuSelectionTest>::operator->(v17) + 12) = v16;
-  tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)&v19);
+  tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v19);
   tip::tip_test<_tip_ContextMenuCreationTest>::complete(v8);
   v18 = tip::tip_test<_tip_ContextMenuSelectionTest>::operator->(v8, &v19);
   *v9 = *(_DWORD *)(tip::test_data_control<_tip_ContextMenuSelectionTest>::operator->(v18) + 8);
-  tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)&v19);
+  tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v19);
   CDefView::Invoke((CDefView *)((char *)this + 424), v20, a5, a3, v16, *a4);
   if ( v24 )
   {

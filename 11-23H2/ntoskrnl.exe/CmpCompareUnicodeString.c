@@ -13,10 +13,10 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 __fastcall CmpCompareUnicodeString(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall CmpCompareUnicodeString(UNICODE_STRING *a1, UNICODE_STRING *a2, char a3)
 {
-  unsigned __int16 *v4; // rdi
-  unsigned __int16 *v5; // rsi
+  wchar_t *Buffer; // rdi
+  wchar_t *v5; // rsi
   unsigned __int16 v6; // bx
   unsigned __int16 v7; // r9
   unsigned __int16 v8; // r10
@@ -26,15 +26,15 @@ __int64 __fastcall CmpCompareUnicodeString(__int64 a1, __int64 a2, char a3)
   _QWORD *v13; // rax
   unsigned __int16 v14; // r11
 
-  v4 = *(unsigned __int16 **)(a1 + 8);
-  v5 = *(unsigned __int16 **)(a2 + 8);
-  v6 = *(_WORD *)a2 >> 1;
-  v7 = *(_WORD *)a1 >> 1;
+  Buffer = a1->Buffer;
+  v5 = a2->Buffer;
+  v6 = a2->Length >> 1;
+  v7 = a1->Length >> 1;
   if ( v7 )
   {
     while ( v6 )
     {
-      v8 = *v4++;
+      v8 = *Buffer++;
       v9 = *v5++;
       if ( v8 != v9 )
       {

@@ -13,20 +13,20 @@
  */
 
 _QWORD *__fastcall winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
-        __int64 *a1,
+        struct IUnknown *a1,
         _QWORD *a2)
 {
-  __int64 v3; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v4; // eax
   unsigned int v6; // [rsp+20h] [rbp-28h] BYREF
   __int128 v7; // [rsp+28h] [rbp-20h]
   signed int v8; // [rsp+50h] [rbp+8h] BYREF
 
   *a2 = 0LL;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v6 = 0;
   v7 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 56LL))(v3);
+  v4 = (*((__int64 (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 7))(lpVtbl);
   winrt::check_hresult(&v8, v4, &v6);
   return a2;
 }

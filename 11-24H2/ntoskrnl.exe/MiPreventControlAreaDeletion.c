@@ -43,7 +43,7 @@ __int64 __fastcall MiPreventControlAreaDeletion(__int64 a1, __int64 *a2, _QWORD 
   v9 = *(_DWORD *)(v8 + 56);
   if ( v9 & 1 | ((v9 & 2) != 0) )
   {
-    goto LABEL_18;
+    goto LABEL_17;
   }
   if ( (v9 & 0x20) == 0 )
   {
@@ -58,7 +58,7 @@ __int64 __fastcall MiPreventControlAreaDeletion(__int64 a1, __int64 *a2, _QWORD 
       *a2 = v7;
       goto LABEL_13;
     }
-LABEL_18:
+LABEL_17:
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v8 + 72));
     return 0LL;
   }
@@ -80,7 +80,7 @@ LABEL_13:
   ++*(_DWORD *)(v8 + 76);
   *a3 = 0LL;
   MiRemoveUnusedSegment(v8);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *(_DWORD *)(v8 + 72) = 0;
   }

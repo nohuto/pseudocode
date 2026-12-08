@@ -153,7 +153,7 @@ __int64 __fastcall CManipulationManager::QueueMidManipulationUpdate(__int64 a1, 
       }
       if ( a2 == 4 && (Microsoft_Windows_Dwm_CoreEnableBits & 0x4000) != 0 )
       {
-        v17 = (const EVENT_DESCRIPTOR *)&MIDMANIPULATION_UPDATE_VISUAL_PROP;
+        v17 = &MIDMANIPULATION_UPDATE_VISUAL_PROP;
 LABEL_40:
         McTemplateU0x_EventWriteTransfer(v8, v17, a3);
       }

@@ -35,7 +35,7 @@ void __fastcall ndisFilterSendNetBufferLists(void *a1, struct _NET_BUFFER_LIST *
     v10 = *((_QWORD *)a1 + 53) + 96 * v4;
     if ( ((a4 & 1) != 0 || KeGetCurrentIrql() == 2) && *(_BYTE *)(v10 + 16) )
     {
-      ndisIterativeDPAddNblsToTracker<0>((_QWORD *)v10, (__int64)v11, a4 | 1, a3);
+      ndisIterativeDPAddNblsToTracker<0>((_QWORD *)v10, v11, a4 | 1, a3);
     }
     else
     {

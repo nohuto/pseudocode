@@ -13,9 +13,9 @@
 _QWORD *__fastcall PnpDeviceCompletionQueueRemoveCompletedRequest(__int64 a1, _QWORD *a2)
 {
   KIRQL v3; // al
-  __int64 v4; // rdx
+  _QWORD *v4; // rdx
   unsigned __int64 v5; // rbx
-  _QWORD *v6; // rax
+  _QWORD **v6; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -24,15 +24,15 @@ _QWORD *__fastcall PnpDeviceCompletionQueueRemoveCompletedRequest(__int64 a1, _Q
 
   KeWaitForSingleObject(&byte_140C5CAC8, Executive, 0, 0, 0LL);
   v3 = KeAcquireSpinLockRaiseToDpc(&qword_140C5CAE8);
-  v4 = *a2;
+  v4 = (_QWORD *)*a2;
   v5 = v3;
-  v6 = (_QWORD *)a2[1];
-  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (_QWORD *)*v6 != a2 )
+  v6 = (_QWORD **)a2[1];
+  if ( *(_QWORD **)(*a2 + 8LL) != a2 || *v6 != a2 )
   {
     __fastfail(3u);
   }
   *v6 = v4;
-  *(_QWORD *)(v4 + 8) = v6;
+  v4[1] = v6;
   KxReleaseSpinLock((volatile signed __int64 *)&qword_140C5CAE8);
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -49,7 +49,7 @@ _QWORD *__fastcall PnpDeviceCompletionQueueRemoveCompletedRequest(__int64 a1, _Q
       SchedulerAssist[5] &= v11;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

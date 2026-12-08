@@ -158,13 +158,13 @@ __int64 __fastcall SharingUI::_GetExtensionsAndDataFormats(SharingUI *this)
       }
     }
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v30 = v31;
     v29 = v32;
-    WPP_SF_ddd(*((_QWORD *)WPP_GLOBAL_Control + 12), v3, v5, v4, v29, v30);
+    WPP_SF_ddd(WPP_GLOBAL_Control[2].Logger, v3, v5, v4, v29, v30);
   }
   return (unsigned int)v4;
 }

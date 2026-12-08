@@ -23,11 +23,11 @@ __int64 __fastcall WlRemindersClear(int a1)
   memset_0(v7, 0, 0x1248uLL);
   memset_0(&v6, 0, sizeof(v6));
   memset(&v5, 0, sizeof(v5));
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids);
   }
   StringCchPrintfW(v7, 2340LL, L" -c -s %ld -f %ld -t %s -m %s -a %d -u %s", 0LL, 0LL, L"Empty", L"Empty", a1, L"Empty");
   v6.lpDesktop = L"Winsta0\\Default";
@@ -37,15 +37,11 @@ __int64 __fastcall WlRemindersClear(int a1)
   v3 = v2;
   if ( v2 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x20u,
-        (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids,
-        v2);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x20u, (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids, v2);
     }
   }
   else

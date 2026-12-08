@@ -90,7 +90,7 @@ char __fastcall CcShouldSpinAsyncReadWorkerThread(__int64 a1, _QWORD *a2, _QWORD
     }
     if ( (v19 & 2) != 0 || v19 != _InterlockedCompareExchange64((volatile signed __int64 *)v9, v20, v19) )
     {
-      ExfReleasePushLock(v9);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v9);
     }
     KeAbPostRelease((ULONG_PTR)v9);
     if ( !*a3 )

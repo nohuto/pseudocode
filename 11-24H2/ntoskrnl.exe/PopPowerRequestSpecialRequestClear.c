@@ -37,7 +37,7 @@ __int64 __fastcall PopPowerRequestSpecialRequestClear(__int64 a1, int a2)
     {
       v3 = -1073741811;
     }
-    PopReleaseRwLock(&PopPowerRequestLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
     if ( v7 )
     {
       if ( v6 )

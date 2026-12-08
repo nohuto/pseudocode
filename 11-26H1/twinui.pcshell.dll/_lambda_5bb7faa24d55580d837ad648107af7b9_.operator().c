@@ -11,7 +11,7 @@
 
 void __fastcall lambda_5bb7faa24d55580d837ad648107af7b9_::operator()(char *a1)
 {
-  void **v1; // rbp
+  char *v1; // rbp
   char v3; // r14
   __int64 v4; // rdx
   __int64 v5; // rcx
@@ -25,7 +25,7 @@ void __fastcall lambda_5bb7faa24d55580d837ad648107af7b9_::operator()(char *a1)
   std::_Ref_count_base *v13; // [rsp+28h] [rbp-20h]
   __int64 i; // [rsp+50h] [rbp+8h] BYREF
 
-  v1 = (void **)(a1 + 8);
+  v1 = a1 + 8;
   v3 = 0;
   v4 = **(_QWORD **)(*(_QWORD *)a1 + 264LL);
   for ( i = v4; ; v4 = i )
@@ -33,7 +33,7 @@ void __fastcall lambda_5bb7faa24d55580d837ad648107af7b9_::operator()(char *a1)
     if ( v4 == *(_QWORD *)(*(_QWORD *)a1 + 264LL) )
     {
       v7 = a1 + 17;
-      v6 = v1;
+      v6 = (void **)v1;
       v9 = a1 + 16;
       goto LABEL_13;
     }

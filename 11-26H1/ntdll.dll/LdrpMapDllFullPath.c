@@ -35,7 +35,7 @@ __int64 __fastcall LdrpMapDllFullPath(__m128i *a1)
   v10 = 0;
   v7 = a1[2].m128i_i32[0];
   *(_DWORD *)&v9.Length = 0x1000000;
-  v3 = LdrpResolveDllName(a1, &v9, v2 + 88, (_OWORD *)(v2 + 72), v7);
+  v3 = LdrpResolveDllName(a1, &v9, (UNICODE_STRING *)(v2 + 88), (_OWORD *)(v2 + 72), v7);
   v4 = v3;
   if ( a1[11].m128i_i64[0] )
   {

@@ -66,7 +66,7 @@ __int64 __fastcall CBrushRenderingGraph::GetInputBrushParameters(
   __int64 v11; // rax
   CSurfaceBrush *v12; // rsi
   CSurfaceDrawListBrush *v13; // r12
-  __int64 (__fastcall *v14)(CSurfaceBrush *, struct CBrushDrawListGenerator *); // rax
+  __int64 (__fastcall *v14)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CBrushDrawListGenerator *); // rax
   int BrushParameters; // eax
   _OWORD *v16; // r15
   signed __int32 IntermediateSurfaceBrush; // edi
@@ -189,18 +189,18 @@ __int64 __fastcall CBrushRenderingGraph::GetInputBrushParameters(
   *(_QWORD *)&v100 = 0x3F8000003F800000LL;
   v98 = *(_QWORD *)v84;
   *((_QWORD *)&v100 + 1) = 0x3F8000003F800000LL;
-  v14 = *(__int64 (__fastcall **)(CSurfaceBrush *, struct CBrushDrawListGenerator *))(*(_QWORD *)v12 + 336LL);
-  if ( v14 == CSurfaceBrush::GetBrushParameters )
+  v14 = *(__int64 (__fastcall **)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CBrushDrawListGenerator *))(*(_QWORD *)v12 + 336LL);
+  if ( (char *)v14 == (char *)CSurfaceBrush::GetBrushParameters )
   {
     BrushParameters = CSurfaceBrush::GetBrushParameters(v12, (struct CBrushDrawListGenerator *)&v95);
   }
-  else if ( (char *)v14 == (char *)CBitmapRenderStrategy::GetBrushParameters )
+  else if ( v14 == CBitmapRenderStrategy::GetBrushParameters )
   {
     BrushParameters = CBitmapRenderStrategy::GetBrushParameters(v12, (const struct CSurfaceBrush *)&v95, 0LL);
   }
   else
   {
-    BrushParameters = ((__int64 (__fastcall *)(CSurfaceBrush *, struct CDrawingContext **, _QWORD))v14)(v12, &v95, 0LL);
+    BrushParameters = v14(v12, (const struct CSurfaceBrush *)&v95, 0LL);
   }
   v16 = (_OWORD *)((char *)a6 + 24);
   IntermediateSurfaceBrush = BrushParameters;
@@ -321,7 +321,7 @@ LABEL_68:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200000) != 0 )
         {
           McTemplateU0t_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_EFFECTBRUSH_DRAW_IGNORE_INVALID_INPUT,
             (unsigned int)IntermediateSurfaceBrush);
         }

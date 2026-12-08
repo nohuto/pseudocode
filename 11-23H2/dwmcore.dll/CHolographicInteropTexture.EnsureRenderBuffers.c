@@ -24,8 +24,8 @@ __int64 __fastcall CHolographicInteropTexture::EnsureRenderBuffers(
         enum DXGI_FORMAT a3)
 {
   unsigned int v3; // r12d
-  CD3DDevice *v4; // r13
-  char *v6; // rsi
+  struct CD3DDevice *v4; // r13
+  void *v6; // rsi
   __int64 Ptr_high; // rcx
   unsigned int Ptr; // eax
   char v9; // r15
@@ -45,7 +45,7 @@ __int64 __fastcall CHolographicInteropTexture::EnsureRenderBuffers(
   int v23; // ecx
   signed __int32 RenderTargetBitmap; // eax
   __int64 v25; // rcx
-  struct CHolographicInteropTexture *v26; // rdx
+  RTL_SRWLOCK *v26; // rdx
   CHolographicInteropTaskQueue **v27; // rcx
   struct ID3D11Texture2D *v29; // [rsp+40h] [rbp-59h] BYREF
   enum DXGI_FORMAT v30; // [rsp+48h] [rbp-51h]
@@ -145,12 +145,12 @@ LABEL_37:
             MilInstrumentationCheckHR_MaybeFailFast(v16, 0LL, 0, v15, 0x250u, 0LL);
             goto LABEL_31;
           }
-          v17 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, _QWORD, __int64))(*(_QWORD *)v31 + 104LL))(
+          v17 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, _QWORD, char *))(*(_QWORD *)v31 + 104LL))(
                   v31,
                   0LL,
                   0x80000000LL,
                   0LL,
-                  (__int64)this[v10 + 26].Ptr + 96 * v3 + 8);
+                  (char *)this[v10 + 26].Ptr + 96 * v3 + 8);
           LODWORD(v6) = v17;
           if ( v17 < 0 )
           {
@@ -175,7 +175,7 @@ LABEL_37:
             v23 = DisplayId::Hmd;
           }
           v4 = v32;
-          RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)v32, (__int64)v29, 1u, v20, v23, v21, v19);
+          RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)v32, v29, 1u, v20, v23, v21, v19);
           LODWORD(v6) = RenderTargetBitmap;
           if ( RenderTargetBitmap < 0 )
           {
@@ -198,7 +198,7 @@ LABEL_31:
       }
     }
     ReleaseSRWLockExclusive(this + 51);
-    v26 = (struct CHolographicInteropTexture *)this;
+    v26 = this;
     v27 = (CHolographicInteropTaskQueue **)this[11].Ptr;
     if ( BYTE2(this[30].Ptr) )
     {
@@ -207,7 +207,7 @@ LABEL_31:
     }
 LABEL_33:
     BYTE2(this[30].Ptr) = v9;
-    CHolographicManager::PostInteropTextureInitialize(v27, v26);
+    CHolographicManager::PostInteropTextureInitialize(v27, (struct CHolographicInteropTexture *)v26);
 LABEL_34:
     BYTE1(this[30].Ptr) = v9;
     if ( (int)v6 < 0 )

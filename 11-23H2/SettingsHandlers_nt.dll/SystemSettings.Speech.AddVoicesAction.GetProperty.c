@@ -33,7 +33,7 @@ __int64 __fastcall SystemSettings::Speech::AddVoicesAction::GetProperty(
 {
   const unsigned __int16 *v6; // r8
   void *v7; // rax
-  __int64 v8; // rbx
+  void *Ptr; // rbx
   int v9; // edi
   unsigned __int64 v10; // r9
   __int64 v11; // rdx
@@ -57,7 +57,7 @@ __int64 __fastcall SystemSettings::Speech::AddVoicesAction::GetProperty(
   void *v30; // [rsp+20h] [rbp-50h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+28h] [rbp-48h] BYREF
   __int64 v32; // [rsp+40h] [rbp-30h]
-  __int64 v33; // [rsp+48h] [rbp-28h] BYREF
+  RTL_SRWLOCK v33; // [rsp+48h] [rbp-28h] BYREF
   int v34; // [rsp+50h] [rbp-20h] BYREF
   struct IInspectable *v35; // [rsp+58h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
@@ -66,27 +66,27 @@ __int64 __fastcall SystemSettings::Speech::AddVoicesAction::GetProperty(
   if ( SystemSettings::DataModel::IsHstringEqual(a2, L"Value", (const unsigned __int16 *)a3) )
   {
     v35 = 0LL;
-    v33 = 0LL;
+    v33.Ptr = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v33);
-    v33 = 0LL;
+    v33.Ptr = 0LL;
     v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v30 = v7;
-    v8 = 0LL;
+    Ptr = 0LL;
     if ( v7 )
     {
-      v8 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v7);
+      Ptr = (void *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v7);
       v30 = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v30);
-    if ( v8 )
+    if ( Ptr )
     {
-      v33 = v8;
+      v33.Ptr = Ptr;
       v9 = 0;
     }
     else
     {
       v9 = -2147024882;
-      v8 = v33;
+      Ptr = v33.Ptr;
     }
     if ( v9 < 0 )
     {
@@ -102,11 +102,11 @@ LABEL_15:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
       return (unsigned int)v9;
     }
-    v9 = SystemSettings::Speech::DownloadVoicesHelper::DownloadableVoicesCollection(v8, (_QWORD *)this + 31);
+    v9 = SystemSettings::Speech::DownloadVoicesHelper::DownloadableVoicesCollection((__int64)Ptr, (_QWORD *)this + 31);
     LODWORD(v30) = v9;
     v34 = 0;
     Size = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
-             v33,
+             (__int64)v33.Ptr,
              &v34);
     if ( Size < 0 )
     {
@@ -203,7 +203,7 @@ LABEL_15:
       return 0LL;
     }
     v24 = 0;
-    v33 = 0LL;
+    v33.Ptr = 0LL;
     v35 = 0LL;
     v32 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
@@ -219,15 +219,15 @@ LABEL_15:
     {
       v28 = (__int64)v35;
       AddRef = v35->lpVtbl[1].AddRef;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
-      ActivationFactory = ((__int64 (__fastcall *)(__int64, __int64 *))AddRef)(v28, &v33);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
+      ActivationFactory = ((__int64 (__fastcall *)(__int64, RTL_SRWLOCK *))AddRef)(v28, &v33);
       ResourceStringValue = ActivationFactory;
       if ( ActivationFactory >= 0 )
       {
-        if ( v33 )
+        if ( v33.Ptr )
         {
           v34 = 0;
-          ActivationFactory = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v33 + 56LL))(v33, &v34);
+          ActivationFactory = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v33.Ptr + 56LL))(v33.Ptr, &v34);
           ResourceStringValue = ActivationFactory;
           if ( ActivationFactory < 0 )
           {
@@ -242,7 +242,7 @@ LABEL_15:
         if ( ActivationFactory >= 0 )
         {
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
           return 0LL;
         }
         v27 = 141LL;
@@ -263,7 +263,7 @@ LABEL_45:
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\speech\\lib\\addvoicesaction.cpp",
       (const char *)(unsigned int)ActivationFactory);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     return (unsigned int)ResourceStringValue;
   }
   ResourceStringValue = SystemSettings::DataModel::GetResourceStringValue(

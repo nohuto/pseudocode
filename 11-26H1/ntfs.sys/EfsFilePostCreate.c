@@ -29,7 +29,7 @@ __int64 __fastcall EfsFilePostCreate(
   void *v16; // rcx
   void *v17; // rcx
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  _SECURITY_SUBJECT_CONTEXT *AccessState; // r14
+  PACCESS_STATE AccessState; // r14
   PACCESS_TOKEN ClientToken; // r15
   __int64 v22; // rcx
   int v23; // eax
@@ -62,15 +62,15 @@ __int64 __fastcall EfsFilePostCreate(
     v26 = 0LL;
     v27 = 0LL;
     SecurityContext = CurrentStackLocation->Parameters.Create.SecurityContext;
-    AccessState = (_SECURITY_SUBJECT_CONTEXT *)SecurityContext->AccessState;
-    ClientToken = AccessState[1].ClientToken;
+    AccessState = SecurityContext->AccessState;
+    ClientToken = AccessState->SubjectSecurityContext.ClientToken;
     if ( ClientToken )
     {
-      ImpersonationLevel = AccessState[1].ImpersonationLevel;
+      ImpersonationLevel = AccessState->SubjectSecurityContext.ImpersonationLevel;
     }
     else
     {
-      ClientToken = AccessState[1].PrimaryToken;
+      ClientToken = AccessState->SubjectSecurityContext.PrimaryToken;
       ImpersonationLevel = SecurityImpersonation;
       if ( !ClientToken )
       {
@@ -101,7 +101,7 @@ LABEL_29:
                     a1,
                     a2,
                     a3,
-                    (__int64)SecurityContext,
+                    SecurityContext,
                     ClientToken,
                     a6,
                     a4,
@@ -139,10 +139,10 @@ LABEL_6:
     EnterpriseContext = SeQueryInformationToken(ClientToken, TokenUser, &TokenInformation);
     if ( EnterpriseContext >= 0 )
     {
-      EnterpriseContext = SrpGetEnterpriseContext(AccessState + 1, &v26);
+      EnterpriseContext = SrpGetEnterpriseContext(&AccessState->SubjectSecurityContext, &v26);
       if ( EnterpriseContext >= 0 )
       {
-        EnterpriseContext = SrpGetEvaluationFlags(AccessState + 1, &v27);
+        EnterpriseContext = SrpGetEvaluationFlags(&AccessState->SubjectSecurityContext, &v27);
       }
     }
     v12 = (void **)TokenInformation;

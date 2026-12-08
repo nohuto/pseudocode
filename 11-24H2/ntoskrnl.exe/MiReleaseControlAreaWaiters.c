@@ -85,7 +85,7 @@ _UNKNOWN **__fastcall MiReleaseControlAreaWaiters(_QWORD *a1)
       }
 LABEL_14:
       _InterlockedAnd(v3, 0xFFFFFF7F);
-      result = (_UNKNOWN **)KiExitDispatcher(CurrentPrcb, CurrentIrql);
+      KiExitDispatcher(CurrentPrcb, 0, 1, 1, CurrentIrql);
       a1 = v2;
       if ( !v2 )
       {
@@ -117,7 +117,7 @@ LABEL_14:
         {
           break;
         }
-        if ( (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v9, *(unsigned __int16 *)(v9 + 18), 0LL) )
+        if ( (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v9, *(unsigned __int16 *)(v9 + 18), 0LL) )
         {
 LABEL_13:
           if ( (*((_DWORD *)v3 + 1))-- == 1 )
@@ -140,7 +140,7 @@ LABEL_13:
       }
       else
       {
-        KiTryUnwaitThread((__int64)CurrentPrcb, v9, 256LL, 0LL);
+        KiTryUnwaitThread(CurrentPrcb, v9, 256LL, 0LL);
       }
     }
   }

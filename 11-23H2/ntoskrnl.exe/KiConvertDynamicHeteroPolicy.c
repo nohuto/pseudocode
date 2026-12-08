@@ -20,7 +20,7 @@ __int64 __fastcall KiConvertDynamicHeteroPolicy(__int64 a1)
   v3 = v2;
   if ( v2 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
   {
-    KiSetThreadQosLevelUnsafe(a1, v2);
+    KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v2);
   }
   return (unsigned int)KiDynamicHeteroCpuPolicy[2 * v3 + v5];
 }

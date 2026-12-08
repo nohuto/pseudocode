@@ -12,7 +12,7 @@
 
 __int64 __fastcall IopReportBootResources(int a1, __int64 a2, int *a3)
 {
-  unsigned int *v4; // rdi
+  int *v4; // rdi
   unsigned int v6; // eax
   __int64 v7; // rbx
   size_t v9; // rbp
@@ -20,8 +20,8 @@ __int64 __fastcall IopReportBootResources(int a1, __int64 a2, int *a3)
   _QWORD *v11; // rax
   void *v12; // rcx
 
-  v4 = (unsigned int *)a3;
-  v6 = PnpDetermineResourceListSize(a3);
+  v4 = a3;
+  v6 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)a3);
   if ( v6 )
   {
     if ( a2 )
@@ -29,7 +29,7 @@ __int64 __fastcall IopReportBootResources(int a1, __int64 a2, int *a3)
       v7 = *(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL);
       if ( (*(_DWORD *)(v7 + 396) & 1) == 0 )
       {
-        return IopAllocateBootResources(a1, a2, v4);
+        return IopAllocateBootResources(a1, a2, (unsigned int *)v4);
       }
       if ( !*(_QWORD *)(v7 + 544) )
       {
@@ -63,7 +63,7 @@ __int64 __fastcall IopReportBootResources(int a1, __int64 a2, int *a3)
     }
     if ( v7 )
     {
-      v4 = *(unsigned int **)(v7 + 544);
+      v4 = *(int **)(v7 + 544);
     }
     v11[2] = v4;
     v11[1] = a2;

@@ -21,7 +21,7 @@ __int64 __fastcall WindowSizeConverter::DisplaySettingsChange(__int64 a1, struct
   __int64 v7; // r8
   unsigned int **v9; // rax
   WindowSizeConverter *v10; // rcx
-  __int64 v11; // [rsp+20h] [rbp-10h] BYREF
+  struct tagRECT v11; // [rsp+20h] [rbp-10h] BYREF
   struct IApplicationFrame *v12; // [rsp+50h] [rbp+20h] BYREF
   int v13; // [rsp+68h] [rbp+38h] BYREF
 

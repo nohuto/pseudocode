@@ -14,8 +14,8 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
   const GUID **v5; // rsi
   const GUID *v6; // r8
   const struct wil::FailureInfo *v7; // rdx
-  _QWORD *v8; // rbx
-  TRACEHANDLE v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rbx
+  TRACEHANDLE UmRegistrationHandle; // rcx
   _TRACE_GUID_REGISTRATION TraceGuidReg; // [rsp+40h] [rbp-B8h] BYREF
   _OWORD v12[9]; // [rsp+50h] [rbp-A8h] BYREF
   __int64 v13; // [rsp+E0h] [rbp-18h]
@@ -28,7 +28,7 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
     WPP_MAIN_CB = 0LL;
     WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_AudioTrace;
     v5 = (const GUID **)&WPP_REGISTRATION_GUIDS;
-    WPP_GLOBAL_Control = &WPP_MAIN_CB;
+    WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
     do
     {
       v6 = *v5;
@@ -56,23 +56,23 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
     if ( !lpvReserved )
     {
       v8 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
         if ( WPP_GLOBAL_Control )
         {
           do
           {
-            v9 = v8[1];
-            if ( v9 )
+            UmRegistrationHandle = v8->UmRegistrationHandle;
+            if ( UmRegistrationHandle )
             {
-              UnregisterTraceGuids(v9);
-              v8[1] = 0LL;
+              UnregisterTraceGuids(UmRegistrationHandle);
+              v8->UmRegistrationHandle = 0LL;
             }
-            v8 = (_QWORD *)*v8;
+            v8 = v8->Next;
           }
           while ( v8 );
         }
-        WPP_GLOBAL_Control = &WPP_GLOBAL_Control;
+        WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control;
       }
     }
     McGenEventUnregister_EventUnregister();

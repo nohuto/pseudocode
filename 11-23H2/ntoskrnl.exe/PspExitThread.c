@@ -124,10 +124,7 @@ struct _KPRCB *__fastcall PspExitThread(int a1)
   v47 = CurrentThread;
   Process = CurrentThread->Process;
   v3 = (ULONG_PTR)Process;
-  PspClearProcessThreadCidRefs(
-    (__int64)CurrentThread,
-    *(_QWORD *)&CurrentThread[1].CurrentRunTime,
-    (ULONG_PTR)CurrentThread);
+  PspClearProcessThreadCidRefs(CurrentThread, *(_QWORD *)&CurrentThread[1].CurrentRunTime, (ULONG_PTR)CurrentThread);
   v4 = (ULONG_PTR)CurrentThread->ApcState.Process;
   if ( Process != (_KPROCESS *)v4 )
   {
@@ -144,7 +141,7 @@ struct _KPRCB *__fastcall PspExitThread(int a1)
       SchedulerAssist[5] &= 0xFFFF0001;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -159,7 +156,7 @@ struct _KPRCB *__fastcall PspExitThread(int a1)
   }
   if ( CurrentThread[1].ApcState.ApcListHead[1].Flink )
   {
-    KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, 0LL);
+    KeSetThreadChargeOnlySchedulingGroup(CurrentThread, 0LL);
     ObfDereferenceObjectWithTag(CurrentThread[1].ApcState.ApcListHead[1].Flink, 'yQsP');
     CurrentThread[1].ApcState.ApcListHead[1].Flink = 0LL;
   }
@@ -176,7 +173,7 @@ struct _KPRCB *__fastcall PspExitThread(int a1)
   v52 = 0;
   Object = 0LL;
   CurrentThread[1].Timer.DueTime.LowPart = a1;
-  if ( (PerfGlobalGroupMask & 2) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 2) != 0 )
   {
     EtwTraceThread((__int64)CurrentThread, 0LL, 0);
   }
@@ -223,7 +220,7 @@ struct _KPRCB *__fastcall PspExitThread(int a1)
           {
             if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v3 + 1080));
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v3 + 1080));
             }
             KeAbPostRelease(v3 + 1080);
             KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -246,7 +243,7 @@ struct _KPRCB *__fastcall PspExitThread(int a1)
   }
   if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v3 + 1080));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v3 + 1080));
   }
   KeAbPostRelease(v3 + 1080);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -293,7 +290,7 @@ LABEL_23:
     ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(v3);
     PspCatchCriticalBreak(
       (__int64)"Critical thread 0x%p (in %s) exited\n",
-      (ULONG_PTR)CurrentThread,
+      CurrentThread,
       v3 + 1448,
       ProcessServerSilo,
       v7);
@@ -301,7 +298,7 @@ LABEL_23:
   if ( v52 && (*(_DWORD *)(v3 + 1124) & 0x2000) != 0 )
   {
     v38 = (_EJOB *)PsGetProcessServerSilo(v3);
-    PspCatchCriticalBreak((__int64)"Critical process 0x%p (%s) exited\n", v3, v3 + 1448, v38, v7);
+    PspCatchCriticalBreak((__int64)"Critical process 0x%p (%s) exited\n", (struct _KTHREAD *)v3, v3 + 1448, v38, v7);
   }
   InitialStack = CurrentThread[1].InitialStack;
   if ( InitialStack )
@@ -446,7 +443,7 @@ LABEL_23:
       *(_QWORD *)(v3 + 2120) = 0LL;
     }
   }
-  KeRundownApcQueues((__int64)CurrentThread);
+  KeRundownApcQueues(CurrentThread);
   if ( CurrentThread->SchedulerApc.SystemArgument2 && PspLegoNotifyRoutine )
   {
     PspLegoNotifyRoutine(CurrentThread);

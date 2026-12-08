@@ -182,7 +182,7 @@ LABEL_37:
                 }
                 if ( (*(_BYTE *)(v15 + 66) & 0x40) != 0 )
                 {
-                  *((_BYTE *)&qword_140E62850 + ((unsigned __int64)(unsigned int)v13 >> 3)) |= 1 << (v13 & 7);
+                  qword_140E62850[(unsigned __int64)(unsigned int)v13 >> 3] |= 1 << (v13 & 7);
                 }
                 v13 = (unsigned int)(v13 + 1);
                 if ( (unsigned int)v13 >= (unsigned int)v14 )

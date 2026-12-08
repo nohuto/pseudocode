@@ -32,9 +32,9 @@ __int64 __fastcall IopQueryNameInternal(
 {
   struct _FILE_OBJECT *v9; // rax
   UNICODE_STRING *v10; // r14
-  ULONG v11; // edi
+  unsigned int v11; // edi
   UNICODE_STRING *v13; // rsi
-  _DWORD *p_Type; // rcx
+  PDEVICE_OBJECT v14; // rcx
   int NameStringMode; // ebx
   unsigned int v16; // edx
   char v17; // al
@@ -49,17 +49,17 @@ __int64 __fastcall IopQueryNameInternal(
   IRP *v26; // rdi
   __int64 v27; // rcx
   int v28; // ecx
-  char *v29; // rdx
+  UNICODE_STRING *v29; // rdx
   unsigned int v30; // r8d
   __int64 v31; // rdi
-  ULONG Length; // eax
-  int v34; // eax
+  unsigned int Length; // eax
+  ULONG Characteristics; // eax
   UNICODE_STRING *Pool2; // rax
-  int v36; // ecx
+  ULONG v36; // ecx
   const wchar_t *v37; // rdx
   unsigned __int16 v38; // ax
   __int64 v39; // [rsp+40h] [rbp-A8h] BYREF
-  char *v40; // [rsp+48h] [rbp-A0h]
+  UNICODE_STRING *v40; // [rsp+48h] [rbp-A0h]
   PVOID P; // [rsp+50h] [rbp-98h]
   int Buffer_high; // [rsp+58h] [rbp-90h]
   void *v43; // [rsp+60h] [rbp-88h]
@@ -70,7 +70,7 @@ __int64 __fastcall IopQueryNameInternal(
   bool v49; // [rsp+F8h] [rbp+10h]
   char v50; // [rsp+F8h] [rbp+10h]
   ULONG NumberOfBytesa; // [rsp+110h] [rbp+28h]
-  ULONG NumberOfBytesb; // [rsp+110h] [rbp+28h]
+  unsigned int NumberOfBytesb; // [rsp+110h] [rbp+28h]
 
   v9 = a1;
   LODWORD(v39) = 0;
@@ -104,17 +104,17 @@ __int64 __fastcall IopQueryNameInternal(
       v13 = a4;
     }
   }
-  p_Type = &v9->DeviceObject->Type;
+  v14 = v9->DeviceObject;
   if ( !a3 )
   {
     goto LABEL_7;
   }
-  v34 = p_Type[13];
-  if ( (v34 & 0x10) != 0 )
+  Characteristics = v14->Characteristics;
+  if ( (Characteristics & 0x10) != 0 )
   {
-    v36 = p_Type[13];
+    v36 = v14->Characteristics;
     v37 = L"\\\\?\\vmsmb";
-    if ( (v34 & 0x80000) == 0 )
+    if ( (Characteristics & 0x80000) == 0 )
     {
       v37 = L"\\";
     }
@@ -137,7 +137,7 @@ __int64 __fastcall IopQueryNameInternal(
   }
   else
   {
-    NameStringMode = IoVolumeDeviceToDosName(p_Type, v13);
+    NameStringMode = IoVolumeDeviceToDosName(v14, v13);
     v16 = v13->Length + 18;
     LODWORD(v39) = v16;
   }
@@ -145,9 +145,9 @@ __int64 __fastcall IopQueryNameInternal(
   if ( NameStringMode < 0 )
   {
 LABEL_76:
-    p_Type = &a1->DeviceObject->Type;
+    v14 = a1->DeviceObject;
 LABEL_7:
-    NameStringMode = ObQueryNameStringMode((_DWORD)p_Type, (_DWORD)v13, v11, (unsigned int)&v39, 0);
+    NameStringMode = ObQueryNameStringMode((struct _FILE_OBJECT *)v14, (__int64)v13, v11, (ULONG *)&v39, 0);
     v16 = v39;
     v17 = 0;
     NumberOfBytesa = v39;
@@ -235,7 +235,7 @@ LABEL_15:
   if ( a7 == 1 )
   {
     v24 = v10;
-    v40 = (char *)v10;
+    v40 = v10;
     if ( !v23 )
     {
       v11 = v11 - v20 + 4;
@@ -248,14 +248,14 @@ LABEL_15:
     {
       v24 = a4;
     }
-    v40 = (char *)v24;
+    v40 = v24;
   }
   else
   {
     v24 = (UNICODE_STRING *)((char *)v18 - 4);
     Buffer_high = HIDWORD(v18[-1].Buffer);
     v11 = (_DWORD)a4 + v11 - ((_DWORD)v18 - 4) - 2;
-    v40 = (char *)&v18[-1].Buffer + 4;
+    v40 = (UNICODE_STRING *)((char *)v18 - 4);
   }
   NumberOfBytesb = v11;
   if ( (a7 != 1 || v19) && (v21->Flags & 2) != 0 )
@@ -316,8 +316,8 @@ LABEL_15:
     }
     LODWORD(v39) = 4;
     v29 = v40;
-    *(_DWORD *)v40 = 0;
-    *((_WORD *)v29 + 2) = 92;
+    *(_DWORD *)&v40->Length = 0;
+    *(&v29->MaximumLength + 1) = 92;
     NameStringMode = 0;
   }
   else
@@ -330,7 +330,7 @@ LABEL_15:
   }
   if ( v50 )
   {
-    *a6 += *(_DWORD *)v29;
+    *a6 += *(_DWORD *)&v29->Length;
     NameStringMode = -1073741820;
     if ( NumberOfBytes >= 0x10 )
     {
@@ -339,22 +339,22 @@ LABEL_15:
   }
   else
   {
-    v30 = *(_DWORD *)v29;
-    if ( (unsigned int)(v39 - 4) <= *(_DWORD *)v29 )
+    v30 = *(_DWORD *)&v29->Length;
+    if ( (unsigned int)(v39 - 4) <= *(_DWORD *)&v29->Length )
     {
       v30 = v39 - 4;
     }
-    LODWORD(v39) = (_DWORD)v18 + *(_DWORD *)v29 - (_DWORD)a4;
-    if ( *((_WORD *)v29 + 2) == 92 )
+    LODWORD(v39) = (_DWORD)v18 + *(_DWORD *)&v29->Length - (_DWORD)a4;
+    if ( *(&v29->MaximumLength + 1) == 92 )
     {
       v31 = v30;
       if ( a7 == 1 )
       {
-        memmove(v18, v29 + 4, v30);
+        memmove(v18, &v29->MaximumLength + 1, v30);
       }
       else
       {
-        *(_DWORD *)v29 = Buffer_high;
+        *(_DWORD *)&v29->Length = Buffer_high;
       }
       v43 = (char *)v18 + v31;
       *(unsigned __int16 *)((char *)&v18->Length + v31) = 0;

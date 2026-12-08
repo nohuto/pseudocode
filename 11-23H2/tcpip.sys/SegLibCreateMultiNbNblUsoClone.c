@@ -174,7 +174,7 @@ __int64 __fastcall SegLibCreateMultiNbNblUsoClone(
   v119[0] = 0;
   v121 = 0;
   v110 = 0;
-  SegLibPvtProcessAdditionalUsoOffloadInfo((__int64)v11, a5, &v122, v119, &v121, &v116, &v115, &v114, &v111);
+  SegLibPvtProcessAdditionalUsoOffloadInfo(v11, a5, &v122, v119, &v121, &v116, &v115, &v114, &v111);
   v13 = qword_1C021E9C8;
   v14 = 4;
   if ( qword_1C021E9C8 && *(_BYTE *)(qword_1C021E9C8 + 48) )
@@ -210,7 +210,7 @@ __int64 __fastcall SegLibCreateMultiNbNblUsoClone(
   }
   *(_QWORD *)&v138[20] = v13;
   v21 = 0LL;
-  v22 = SegLibPvtUsoInitialize((__int64)MaximumLength, (__int64)v11, v18, v19, v122, v119[0], v111);
+  v22 = SegLibPvtUsoInitialize((__int64)MaximumLength, v11, v18, v19, v122, v119[0], v111);
   if ( v22 < 0 )
   {
     goto LABEL_157;

@@ -34,7 +34,7 @@ __int64 __fastcall PopBatteryUpdateTestExempt(unsigned __int8 a1)
   int v11; // eax
   __int64 *j; // rbx
   int v14; // [rsp+30h] [rbp-40h] BYREF
-  _BYTE v15[32]; // [rsp+38h] [rbp-38h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v15[2]; // [rsp+38h] [rbp-38h] BYREF
   int *v16; // [rsp+58h] [rbp-18h]
   int v17; // [rsp+60h] [rbp-10h]
   int v18; // [rsp+64h] [rbp-Ch]
@@ -63,7 +63,13 @@ __int64 __fastcall PopBatteryUpdateTestExempt(unsigned __int8 a1)
               v14 = v8;
               v17 = 4;
               v16 = &v14;
-              tlgWriteTransfer_EtwWriteTransfer(&dword_140E07748, &word_14004C416, 0LL, 0LL, 3, v15);
+              tlgWriteTransfer_EtwWriteTransfer(
+                (__int64)&dword_140E07748,
+                (unsigned __int8 *)&word_14004C416,
+                0LL,
+                0LL,
+                3u,
+                v15);
             }
           }
           else
@@ -87,7 +93,13 @@ __int64 __fastcall PopBatteryUpdateTestExempt(unsigned __int8 a1)
               v14 = v7;
               v17 = 4;
               v16 = &v14;
-              tlgWriteTransfer_EtwWriteTransfer(&dword_140E07748, byte_14004C5E1, 0LL, 0LL, 3, v15);
+              tlgWriteTransfer_EtwWriteTransfer(
+                (__int64)&dword_140E07748,
+                (unsigned __int8 *)byte_14004C5E1,
+                0LL,
+                0LL,
+                3u,
+                v15);
             }
             PopBatteryQueueWork(3u);
           }
@@ -105,7 +117,13 @@ __int64 __fastcall PopBatteryUpdateTestExempt(unsigned __int8 a1)
           qword_140F0C7D8 = 0LL;
           if ( (unsigned int)dword_140E07748 > 5 )
           {
-            tlgWriteTransfer_EtwWriteTransfer(&dword_140E07748, &dword_14004C444, 0LL, 0LL, 2, v15);
+            tlgWriteTransfer_EtwWriteTransfer(
+              (__int64)&dword_140E07748,
+              (unsigned __int8 *)&dword_14004C444,
+              0LL,
+              0LL,
+              2u,
+              v15);
           }
         }
       }
@@ -131,7 +149,13 @@ __int64 __fastcall PopBatteryUpdateTestExempt(unsigned __int8 a1)
             v14 = v11;
             v17 = 4;
             v16 = &v14;
-            tlgWriteTransfer_EtwWriteTransfer(&dword_140E07748, word_14004C47A, 0LL, 0LL, 3, v15);
+            tlgWriteTransfer_EtwWriteTransfer(
+              (__int64)&dword_140E07748,
+              (unsigned __int8 *)word_14004C47A,
+              0LL,
+              0LL,
+              3u,
+              v15);
           }
         }
       }
@@ -149,6 +173,6 @@ __int64 __fastcall PopBatteryUpdateTestExempt(unsigned __int8 a1)
     }
     PopBatteryQueueWork(8u);
   }
-  PopReleaseRwLock((signed __int64 *)&PopCB);
+  PopReleaseRwLock((UNICODE_STRING *)&PopCB);
   return 0LL;
 }

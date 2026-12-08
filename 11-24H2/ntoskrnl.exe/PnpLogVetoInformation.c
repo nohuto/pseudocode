@@ -74,7 +74,7 @@ _QWORD *__fastcall PnpLogVetoInformation(__int64 a1, _QWORD *a2)
         v7 = 0LL;
         P = 0LL;
       }
-      IopAllocateUnicodeString((__int64)&DestinationString, 0xC90u);
+      IopAllocateUnicodeString(&DestinationString, 0xC90u);
       for ( i = (_QWORD *)*v14; ; i = (_QWORD *)v11[1] )
       {
         v11 = i - 1;
@@ -93,10 +93,10 @@ _QWORD *__fastcall PnpLogVetoInformation(__int64 a1, _QWORD *a2)
       PnpDiagnosticTraceAppVeto(
         v13,
         (int)v6[1].Header.WaitListHead.Flink,
-        (__int64)v7,
+        v7,
         a1,
         (__int64)ProcessCommandLine,
-        (__int64)&DestinationString);
+        &DestinationString);
       if ( v5 )
       {
         RtlFreeAnsiString(v7);

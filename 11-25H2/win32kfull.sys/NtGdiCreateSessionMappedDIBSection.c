@@ -64,7 +64,7 @@ LABEL_24:
   v14 = v26;
   if ( v26 )
   {
-    BitmapBitsSize = GreGetBitmapBitsSize((__int64)v26);
+    BitmapBitsSize = GreGetBitmapBitsSize(v26);
     v16 = BitmapBitsSize;
     v35 = BitmapBitsSize;
     if ( BitmapBitsSize )

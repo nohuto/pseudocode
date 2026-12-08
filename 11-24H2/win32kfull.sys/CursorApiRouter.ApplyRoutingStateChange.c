@@ -26,7 +26,7 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(unsigned int *a1, unsig
   __int64 v7; // rdx
   __int64 v8; // rcx
   void *v9; // rax
-  CursorApiRouter *v10; // rcx
+  __int64 v10; // rdx
   CursorApiRouter *v11; // rcx
   CursorApiRouter *v12; // rcx
   unsigned __int8 v13; // di
@@ -50,12 +50,12 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(unsigned int *a1, unsig
   if ( a2[1] != *a2 )
   {
     EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v18, (__int64)a2);
-    v10 = (CursorApiRouter *)(a2[1] - 1);
+    v11 = (CursorApiRouter *)(a2[1] - 1);
     if ( a2[1] == 1 )
     {
       if ( *a2 == 2 )
       {
-        CursorApiRouter::DestroyGreTrailsTimerIfExists(v10);
+        CursorApiRouter::DestroyGreTrailsTimerIfExists(v11);
         GreSetPointer(0LL, *a1, 0, 0);
         if ( a3 != 1 )
         {
@@ -66,10 +66,10 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(unsigned int *a1, unsig
     else if ( a2[1] == 2 && *a2 == 1 )
     {
       *((_BYTE *)a1 + 18) = 0;
-      CursorApiRouter::SetDWMCursorDesktopVisibility(v10, 0LL);
-      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v11) )
+      CursorApiRouter::SetDWMCursorDesktopVisibility(v11, 0LL);
+      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v12) )
       {
-        CursorApiRouter::EnsureGreTrailsTimer(v12);
+        CursorApiRouter::EnsureGreTrailsTimer(v11);
       }
       if ( a3 != 1 )
       {
@@ -78,7 +78,7 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(unsigned int *a1, unsig
     }
     if ( (_BYTE)v18 )
     {
-      UserSessionSwitchLeaveCrit();
+      UserSessionSwitchLeaveCrit(v11, v10);
     }
     v13 = IsInputProcessingActivated();
     v15 = IsRemoteConnection(v14);

@@ -27,7 +27,7 @@ _QWORD *__fastcall GetAncestor(_QWORD *a1, int a2)
   _QWORD *v17; // rax
   __int64 DesktopWindow; // rax
   __int64 v19; // r8
-  __int64 MessageWindow; // rax
+  _QWORD *MessageWindow; // rax
   _QWORD *v21; // r8
 
   v2 = a1[3];
@@ -78,8 +78,8 @@ _QWORD *__fastcall GetAncestor(_QWORD *a1, int a2)
               {
                 break;
               }
-              MessageWindow = GetMessageWindow((__int64)a1);
-              if ( a1 == (_QWORD *)MessageWindow )
+              MessageWindow = (_QWORD *)GetMessageWindow((__int64)a1);
+              if ( a1 == MessageWindow )
               {
                 break;
               }

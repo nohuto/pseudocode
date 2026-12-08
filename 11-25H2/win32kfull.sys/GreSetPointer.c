@@ -27,102 +27,100 @@ __int64 __fastcall GreSetPointer(struct _CURSINFO *a1, int a2, unsigned int a3, 
   HDEV v13; // rbx
   unsigned __int8 v14; // al
   __int64 v15; // rdi
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // rdx
-  unsigned __int64 v19; // rcx
-  __int64 v20; // r12
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  BOOL v23; // r8d
-  int v24; // edx
-  __int64 ***v26; // rcx
-  __int64 **v27; // r14
-  int v28; // r15d
-  __int64 *v29; // rax
-  __int64 v30; // rbx
+  __int64 v16; // rcx
+  __int64 v17; // rdx
+  unsigned __int64 v18; // rcx
+  __int64 v19; // r12
+  __int64 v20; // rcx
+  BOOL v21; // r8d
+  int v22; // edx
+  __int64 ***v24; // rcx
+  __int64 **v25; // r14
+  int v26; // r15d
+  __int64 *v27; // rax
+  __int64 v28; // rbx
   __int64 SessionState; // rax
-  unsigned __int8 v32; // [rsp+30h] [rbp-68h]
-  BOOL v33; // [rsp+34h] [rbp-64h]
-  __int64 v34; // [rsp+38h] [rbp-60h] BYREF
-  __int64 v35; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v36; // [rsp+48h] [rbp-50h]
-  struct _GRETHREAD *v37; // [rsp+50h] [rbp-48h]
-  _BYTE v38[64]; // [rsp+58h] [rbp-40h] BYREF
+  unsigned __int8 v30; // [rsp+30h] [rbp-68h]
+  BOOL v31; // [rsp+34h] [rbp-64h]
+  __int64 v32; // [rsp+38h] [rbp-60h] BYREF
+  __int64 v33; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v34; // [rsp+48h] [rbp-50h]
+  struct _GRETHREAD *v35; // [rsp+50h] [rbp-48h]
+  _BYTE v36[64]; // [rsp+58h] [rbp-40h] BYREF
 
   v8 = 0;
   CurrentThread = GreGetCurrentThread();
-  v37 = CurrentThread;
-  v32 = 0;
+  v35 = CurrentThread;
+  v30 = 0;
   v11 = Gre::Base::Globals(v10);
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v35, v11);
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v33, v11);
   HDEV = UserGetHDEV();
   v13 = (HDEV)HDEV;
   if ( HDEV )
   {
-    v34 = HDEV;
+    v32 = HDEV;
     if ( CurrentThread )
     {
       v14 = *((_BYTE *)CurrentThread + 344);
       *((_DWORD *)CurrentThread + 86) &= ~1u;
-      v32 = v14;
+      v30 = v14;
     }
-    NEEDGRELOCK::vLock((__int64)v38, (__int64)&v34);
-    v15 = *(_QWORD *)(v34 + 56);
-    v36 = v15;
+    NEEDGRELOCK::vLock((__int64)v36, (__int64)&v32);
+    v15 = *(_QWORD *)(v32 + 56);
+    v34 = v15;
     GreAcquireSemaphoreInternal(v15);
     GrepAcquireLockValidate<4>();
-    v18 = *(_QWORD *)(W32GetSessionState(v17, v16) + 96);
-    v19 = (unsigned __int64)a1 & -(__int64)(a1 != 0LL);
-    *(_QWORD *)(v18 + 24) = v19;
-    *(_BYTE *)(v18 + 44) = a1 != 0LL;
-    *(_DWORD *)(v18 + 32) = a2;
-    *(_DWORD *)(v18 + 36) = a3;
-    *(_DWORD *)(v18 + 40) = a4;
-    v20 = 0LL;
-    v33 = bDontShowPointer(v19, v18);
-    v23 = v33;
-    if ( v33 )
+    v17 = *(_QWORD *)(W32GetSessionState(v16) + 96);
+    v18 = (unsigned __int64)a1 & -(__int64)(a1 != 0LL);
+    *(_QWORD *)(v17 + 24) = v18;
+    *(_BYTE *)(v17 + 44) = a1 != 0LL;
+    *(_DWORD *)(v17 + 32) = a2;
+    *(_DWORD *)(v17 + 36) = a3;
+    *(_DWORD *)(v17 + 40) = a4;
+    v19 = 0LL;
+    v31 = bDontShowPointer(v18, v17);
+    v21 = v31;
+    if ( v31 )
     {
-      SessionState = W32GetSessionState(v22, v21);
-      v23 = v33;
+      SessionState = W32GetSessionState(v20);
+      v21 = v31;
       *(_DWORD *)(*(_QWORD *)(SessionState + 96) + 76LL) = 1;
       if ( (a2 & 0x20) != 0 )
       {
         v8 = 1;
         LOBYTE(a2) = a2 | 0x40;
-        v20 = 1LL;
+        v19 = 1LL;
       }
     }
-    v24 = *(_DWORD *)(v34 + 40);
-    if ( (v24 & 0x20000) != 0 )
+    v22 = *(_DWORD *)(v32 + 40);
+    if ( (v22 & 0x20000) != 0 )
     {
-      v26 = *(__int64 ****)(v34 + 1784);
-      v27 = *v26;
-      v28 = *((_DWORD *)v26 + 4);
+      v24 = *(__int64 ****)(v32 + 1784);
+      v25 = *v24;
+      v26 = *((_DWORD *)v24 + 4);
       do
       {
-        v29 = v27[6];
-        if ( !v23 || (v29[264] & 0x2000) != 0 || (v29[5] & 4) != 0 || v20 )
+        v27 = v25[6];
+        if ( !v21 || (v27[264] & 0x2000) != 0 || (v27[5] & 4) != 0 || v19 )
         {
-          v30 = v29[7];
-          GreAcquireSemaphoreInternal(v30);
+          v28 = v27[7];
+          GreAcquireSemaphoreInternal(v28);
           GrepAcquireLockValidate<4>();
-          vSetPointer((HDEV)v27[6], a1, a2, a3, a4);
-          if ( v30 )
+          vSetPointer((HDEV)v25[6], a1, a2, a3, a4);
+          if ( v28 )
           {
-            GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v30);
+            GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v28);
           }
-          v23 = v33;
+          v21 = v31;
         }
-        v27 = (__int64 **)*v27;
-        --v28;
+        v25 = (__int64 **)*v25;
+        --v26;
       }
-      while ( v28 );
-      v15 = v36;
-      CurrentThread = v37;
+      while ( v26 );
+      v15 = v34;
+      CurrentThread = v35;
     }
-    else if ( !v23 || (*(_DWORD *)(v34 + 2112) & 0x2000) != 0 || (v24 & 4) != 0 || v8 )
+    else if ( !v21 || (*(_DWORD *)(v32 + 2112) & 0x2000) != 0 || (v22 & 4) != 0 || v8 )
     {
       vSetPointer(v13, a1, a2, a3, a4);
     }
@@ -130,11 +128,11 @@ __int64 __fastcall GreSetPointer(struct _CURSINFO *a1, int a2, unsigned int a3, 
     {
       GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v15);
     }
-    NEEDGRELOCK::vUnlock((__int64)v38);
+    NEEDGRELOCK::vUnlock((__int64)v36);
     if ( CurrentThread )
     {
-      *((_DWORD *)CurrentThread + 86) ^= ((unsigned __int8)*((_DWORD *)CurrentThread + 86) ^ v32) & 1;
+      *((_DWORD *)CurrentThread + 86) ^= ((unsigned __int8)*((_DWORD *)CurrentThread + 86) ^ v30) & 1;
     }
   }
-  return GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v35);
+  return GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v33);
 }

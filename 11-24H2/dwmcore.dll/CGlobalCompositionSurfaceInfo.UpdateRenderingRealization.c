@@ -53,7 +53,7 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::UpdateRenderingRealization(
   __int64 v23; // rcx
   __m128 *v24; // rax
   __int64 v25; // rcx
-  _DWORD *(__fastcall *v26)(__int64, _DWORD *); // rax
+  __int64 (__fastcall *v26)(__int64, tagRECT *); // rax
   _DWORD *PixelFormatInfo; // rax
   __int64 v28; // xmm0_8
   __int64 v29; // rcx
@@ -61,7 +61,7 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::UpdateRenderingRealization(
   char (__fastcall *v31)(__int64, __int64, float *); // rax
   int v32; // eax
   __int64 v33; // rcx
-  _DWORD *(__fastcall *v34)(__int64, _DWORD *); // rax
+  __int64 (__fastcall *v34)(char *, tagRECT *); // rax
   _DWORD *v35; // rax
   __int64 v36; // xmm0_8
   int v37; // esi
@@ -142,7 +142,7 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::UpdateRenderingRealization(
   __int128 v113; // [rsp+80h] [rbp-80h]
   int v114; // [rsp+90h] [rbp-70h]
   __int128 v115; // [rsp+A0h] [rbp-60h] BYREF
-  _DWORD v116[4]; // [rsp+B0h] [rbp-50h] BYREF
+  tagRECT v116; // [rsp+B0h] [rbp-50h] BYREF
   __int128 v117; // [rsp+C0h] [rbp-40h] BYREF
   __int128 v118; // [rsp+D0h] [rbp-30h] BYREF
   __int128 v119; // [rsp+E0h] [rbp-20h] BYREF
@@ -232,18 +232,18 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::UpdateRenderingRealization(
       v24 = (__m128 *)(*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v23 + 112LL))(v23, v126);
       v25 = *((_QWORD *)this + 30) + 8LL;
       v16 = *v24;
-      v26 = *(_DWORD *(__fastcall **)(__int64, _DWORD *))(*(_QWORD *)v25 + 24LL);
-      if ( v26 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+      v26 = *(__int64 (__fastcall **)(__int64, tagRECT *))(*(_QWORD *)v25 + 24LL);
+      if ( (char *)v26 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
       {
-        PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo(v25, v116);
+        PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo(v25, &v116);
       }
-      else if ( v26 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+      else if ( (char *)v26 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
       {
-        PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo(v25, v116);
+        PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo(v25, &v116);
       }
       else
       {
-        PixelFormatInfo = v26(v25, v116);
+        PixelFormatInfo = (_DWORD *)v26(v25, &v116);
       }
       v28 = *(_QWORD *)PixelFormatInfo;
       v29 = *((_QWORD *)this + 30);
@@ -297,21 +297,21 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::UpdateRenderingRealization(
       v33 = *(_QWORD *)a2;
       v107 = v32;
       v17 = *(__m128 *)(*(__int64 (__fastcall **)(struct ISwapChainRealization *, _QWORD *))(v33 + 112))(a2, v126);
-      v34 = *(_DWORD *(__fastcall **)(__int64, _DWORD *))(*((_QWORD *)a2 + 1) + 24LL);
-      if ( v34 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+      v34 = *(__int64 (__fastcall **)(char *, tagRECT *))(*((_QWORD *)a2 + 1) + 24LL);
+      if ( (char *)v34 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
       {
-        v35 = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)a2 + 8, v116);
+        v35 = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)a2 + 8, &v116);
       }
       else
       {
         v94 = (char *)a2 + 8;
-        if ( v34 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+        if ( (char *)v34 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
         {
-          v35 = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v94, v116);
+          v35 = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v94, &v116);
         }
         else
         {
-          v35 = v34((__int64)v94, v116);
+          v35 = (_DWORD *)v34(v94, &v116);
         }
       }
       v36 = *(_QWORD *)v35;

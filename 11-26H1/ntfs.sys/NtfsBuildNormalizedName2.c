@@ -33,7 +33,7 @@ __int64 __fastcall NtfsBuildNormalizedName2(__int64 a1, __int64 a2, __int64 a3, 
   unsigned int v19; // r8d
   char v20; // bl
   PVOID *v22; // [rsp+20h] [rbp-98h]
-  _WORD v23[5]; // [rsp+41h] [rbp-77h] BYREF
+  _BYTE v23[11]; // [rsp+41h] [rbp-77h] BYREF
   int v24; // [rsp+4Ch] [rbp-6Ch] BYREF
   unsigned int v25; // [rsp+50h] [rbp-68h]
   int v26; // [rsp+54h] [rbp-64h] BYREF
@@ -51,22 +51,23 @@ __int64 __fastcall NtfsBuildNormalizedName2(__int64 a1, __int64 a2, __int64 a3, 
   v33 = a2;
   v29 = *(_QWORD *)(a1 + 104);
   v9 = v29;
-  v23[1] = 0;
+  v23[3] = 0;
+  v23[2] = 0;
   v10 = 0LL;
   v30 = 0LL;
   Bcb = 0LL;
   LOBYTE(v6) = 0;
   v27 = (int)v6;
-  HIBYTE(v23[0]) = 0;
+  v23[1] = 0;
   v24 = 0;
   v31 = 0LL;
-  *(_WORD *)((char *)&v23[3] + 1) = 0;
+  *(_WORD *)&v23[7] = 0;
   v26 = 0;
   *a6 = 0;
   if ( !ExIsResourceAcquiredSharedLite((PERESOURCE)(v9 + 2160)) )
   {
     NtfsAcquireSharedVcb(a1, v9, 1);
-    HIBYTE(v23[1]) = 1;
+    v23[3] = 1;
   }
   if ( (*(_DWORD *)(v9 + 4) & 1) != 0 )
   {
@@ -81,8 +82,8 @@ __int64 __fastcall NtfsBuildNormalizedName2(__int64 a1, __int64 a2, __int64 a3, 
       goto LABEL_6;
     }
     v13 = (unsigned __int64)(unsigned int)v33 << *(_BYTE *)(v9 + 492);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v9 + 48) + 184LL), 0LL, 0);
-    LOBYTE(v23[1]) = 1;
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v9 + 48) + 184LL), 0LL, 0);
+    v23[2] = 1;
     if ( v13 >= *(_QWORD *)(*(_QWORD *)(v9 + 48) + 32LL) || WORD2(v33) )
     {
       v11 = -1073741809;
@@ -92,8 +93,8 @@ __int64 __fastcall NtfsBuildNormalizedName2(__int64 a1, __int64 a2, __int64 a3, 
       }
       goto LABEL_46;
     }
-    NtfsQueryMftRecord(a1, v9, (int *)&v33, v14, (_WORD *)((char *)&v23[3] + 1), 0LL, &v26);
-    if ( (v26 & 3) != 3 || HIWORD(v33) && *(_WORD *)((char *)&v23[3] + 1) != HIWORD(v33) )
+    NtfsQueryMftRecord(a1, v9, (int *)&v33, v14, &v23[7], 0LL, &v26);
+    if ( (v26 & 3) != 3 || HIWORD(v33) && *(_WORD *)&v23[7] != HIWORD(v33) )
     {
       v11 = -1073741533;
       if ( NtfsStatusDebugFlags )
@@ -117,7 +118,7 @@ LABEL_42:
       }
       goto LABEL_43;
     }
-    HIWORD(v33) = *(_WORD *)((char *)&v23[3] + 1);
+    HIWORD(v33) = *(_WORD *)&v23[7];
     LODWORD(v22) = 38;
     v10 = NtfsCreateFcb(a1, v9, 0LL, v33, v22, &v24);
     v30 = v10;
@@ -127,10 +128,11 @@ LABEL_42:
       NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 4334997LL);
     }
     NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v9 + 48) + 184LL), 0);
+    v23[2] = 0;
     NtfsAcquireExclusiveFcb(a1, v10, 0LL, 4);
     LOBYTE(v16) = 1;
     v27 = v16;
-    *(_WORD *)((char *)v23 + 1) = 1;
+    v23[1] = 1;
     ExAcquirePushLockSharedEx((PULONG_PTR)(v9 + 656), 0);
     _InterlockedDecrement((volatile signed __int32 *)(v10 + 28));
     ExReleasePushLockEx(v9 + 656, 0LL);
@@ -188,9 +190,9 @@ LABEL_46:
     {
       if ( ((*(_DWORD *)(v10 + 4) & 1) != 0 || (v24 & 1) == 0) && !*(_DWORD *)(v10 + 24) )
       {
-        LOBYTE(v23[0]) = 0;
+        v23[0] = 0;
         NtfsTeardownStructures(a1, v10, 0LL, 1, v23);
-        if ( LOBYTE(v23[0]) )
+        if ( v23[0] )
         {
           v20 = 0;
         }
@@ -206,11 +208,11 @@ LABEL_46:
     CcUnpinData(Bcb);
     Bcb = 0LL;
   }
-  if ( LOBYTE(v23[1]) )
+  if ( v23[2] )
   {
     NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v9 + 48) + 184LL), 0);
   }
-  if ( HIBYTE(v23[1]) )
+  if ( v23[3] )
   {
     NtfsReleaseVcb(a1, v9);
   }

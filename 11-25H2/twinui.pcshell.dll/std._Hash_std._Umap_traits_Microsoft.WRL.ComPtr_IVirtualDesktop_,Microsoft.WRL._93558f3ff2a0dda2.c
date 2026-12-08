@@ -26,10 +26,10 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
   _QWORD *v11; // r15
   CWin32ApplicationView *v12; // rcx
   CWin32ApplicationView *v13; // r14
-  __int64 (__fastcall **v14)(__int64, int *, __int64 *); // rax
-  __int64 (__fastcall *v15)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall **v14)(__int64, struct _GUID *, __int64 *); // rax
+  __int64 (__fastcall *v15)(__int64, struct _GUID *, __int64 *); // rax
   int Interface; // eax
-  __int64 (__fastcall *v17)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall *v17)(__int64, struct _GUID *, __int64 *); // rax
   int v18; // eax
   int v19; // r14d
   void (*v20)(void); // rax
@@ -61,7 +61,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
           {
             goto LABEL_18;
           }
-          v14 = *(__int64 (__fastcall ***)(__int64, int *, __int64 *))v12;
+          v14 = *(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))v12;
           v24 = 0LL;
           v23 = 0LL;
           v15 = *v14;
@@ -69,10 +69,10 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
           {
             Interface = CWin32ApplicationView::QueryInterface(v12, &GUID_00000000_0000_0000_c000_000000000046, &v24);
           }
-          else if ( v15 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+          else if ( (char *)v15 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
           {
             Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                          (__int64)v12,
+                          (struct IUnknown *)v12,
                           &GUID_00000000_0000_0000_c000_000000000046,
                           (__int64 *)&v24);
           }
@@ -81,7 +81,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
             Interface = v15 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface
                       ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                           (__int64)v12,
-                          (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                          &GUID_00000000_0000_0000_c000_000000000046,
                           (__int64 *)&v24)
                       : ((__int64 (__fastcall *)(CWin32ApplicationView *, GUID *, void **, __int64 (__fastcall *)(CWin32ApplicationView *, struct _GUID *, void **)))v15)(
                           v12,
@@ -93,15 +93,15 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
           {
             goto LABEL_16;
           }
-          v17 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))v13;
+          v17 = **(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))v13;
           if ( (char *)v17 == (char *)CWin32ApplicationView::QueryInterface )
           {
             v18 = CWin32ApplicationView::QueryInterface(v13, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v23);
           }
-          else if ( v17 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+          else if ( (char *)v17 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
           {
             v18 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                    (__int64)v13,
+                    (struct IUnknown *)v13,
                     &GUID_00000000_0000_0000_c000_000000000046,
                     (__int64 *)&v23);
           }
@@ -110,9 +110,9 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
             v18 = v17 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface
                 ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)v13,
-                    (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                    &GUID_00000000_0000_0000_c000_000000000046,
                     (__int64 *)&v23)
-                : v17((__int64)v13, (int *)&GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v23);
+                : v17((__int64)v13, &GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v23);
           }
           v19 = v18;
           if ( v18 >= 0 )

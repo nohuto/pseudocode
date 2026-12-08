@@ -24,12 +24,12 @@ __int64 __fastcall _InsertAt__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Sw
   unsigned __int64 v5; // rcx
   __int64 v7; // [rsp+20h] [rbp-18h] BYREF
   __int64 v8; // [rsp+28h] [rbp-10h] BYREF
-  __int64 Exception; // [rsp+40h] [rbp+8h] BYREF
-  _QWORD **v10; // [rsp+50h] [rbp+18h] BYREF
+  struct IUnknown *Exception; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown *v10; // [rsp+50h] [rbp+18h] BYREF
 
-  v10 = a3;
+  v10 = (struct IUnknown *)a3;
   v3 = a2;
-  v10 = (_QWORD **)__abi_winrt_ptr_ctor((__int64)a3);
+  v10 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a3);
   try
   {
     Platform::Collections::Details::IncrementCounter((_QWORD *)(a1 + 80));
@@ -41,9 +41,9 @@ __int64 __fastcall _InsertAt__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Sw
                                                                                   + 1));
     std::vector<Platform::Agile<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,1>>::emplace<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc * &>(
       *(__int64 **)(a1 + 96),
-      &Exception,
+      (__int64 *)&Exception,
       **(_QWORD **)(a1 + 96) + 32LL * (unsigned int)v3,
-      &v10);
+      (_QWORD ***)&v10);
     Platform::Collections::Vector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>,1>::Notify(
       a1,
       1,
@@ -51,17 +51,17 @@ __int64 __fastcall _InsertAt__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Sw
   }
   catch ( std::bad_alloc )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::OutOfMemoryException::OutOfMemoryException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::OutOfMemoryException::OutOfMemoryException((__int64)Exception);
     v7 = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::OutOfMemoryException **)&v7;
   }
   catch ( std::exception )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::FailureException::FailureException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::FailureException::FailureException((__int64)Exception);
     v8 = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::FailureException **)&v8;
   }
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v10);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v10);
 }

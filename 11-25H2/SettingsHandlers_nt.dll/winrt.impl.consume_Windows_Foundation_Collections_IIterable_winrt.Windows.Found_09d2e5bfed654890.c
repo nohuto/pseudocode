@@ -15,18 +15,18 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterable
         __int64 **a1,
         _QWORD *a2)
 {
-  _QWORD *v3; // rax
-  _QWORD *v5; // [rsp+48h] [rbp+10h] BYREF
+  IUnknownVtbl *lpVtbl; // rax
+  struct IUnknown v5; // [rsp+48h] [rbp+10h] BYREF
 
-  v5 = a2;
+  v5.lpVtbl = (IUnknownVtbl *)a2;
   winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
     a1,
     &v5);
   if ( _lambda_4e5520e07e2a58037a4a6cdfef71092b_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 *)&v5) )
   {
-    v3 = v5;
-    v5 = 0LL;
-    *a2 = v3;
+    lpVtbl = v5.lpVtbl;
+    v5.lpVtbl = 0LL;
+    *a2 = lpVtbl;
   }
   else
   {

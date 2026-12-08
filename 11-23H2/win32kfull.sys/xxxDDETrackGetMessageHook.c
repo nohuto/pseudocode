@@ -18,11 +18,11 @@
  *     xxxFreeDdeConv
  */
 
-struct _HANDLEENTRY *__fastcall xxxDDETrackGetMessageHook(__int64 a1)
+struct _HANDLEENTRY *__fastcall xxxDDETrackGetMessageHook(struct tagMSG *a1)
 {
-  __int64 v2; // rcx
+  HWND hwnd; // rcx
   struct _HANDLEENTRY *result; // rax
-  struct tagWND *v4; // rsi
+  struct _HANDLEENTRY *v4; // rsi
   struct tagWND *v5; // rax
   __int64 v6; // rdx
   __int64 v7; // rcx
@@ -38,7 +38,7 @@ struct _HANDLEENTRY *__fastcall xxxDDETrackGetMessageHook(__int64 a1)
   BOOL v17; // eax
   struct tagDDECONV *v18; // rax
   __int64 ThreadWin32Thread; // rax
-  __int64 v20; // rbx
+  struct _HANDLEENTRY *v20; // rbx
   int v21; // esi
   void *v22; // rax
   __int64 v23; // rdx
@@ -53,24 +53,24 @@ struct _HANDLEENTRY *__fastcall xxxDDETrackGetMessageHook(__int64 a1)
   void *v32; // [rsp+80h] [rbp+10h] BYREF
 
   v32 = 0LL;
-  v12 = *(_DWORD *)(a1 + 8) == 993;
+  v12 = a1->message == 993;
   v27 = 0LL;
   v31 = 0LL;
   v26 = 0LL;
   v30 = 0LL;
   if ( v12 )
   {
-    v2 = *(_QWORD *)a1;
+    hwnd = a1->hwnd;
     v28 = 0LL;
     v29 = 0LL;
-    result = (struct _HANDLEENTRY *)ValidateHwnd(v2);
+    result = (struct _HANDLEENTRY *)ValidateHwnd((__int64)hwnd);
     v4 = result;
     if ( !result )
     {
       return result;
     }
     ThreadLockAlways((__int64)result, (__int64)&v28);
-    v5 = (struct tagWND *)HMValidateCatHandleNoSecure(*(_QWORD *)(a1 + 16));
+    v5 = (struct tagWND *)HMValidateCatHandleNoSecure(a1->wParam);
     if ( !v5 )
     {
       goto LABEL_22;
@@ -143,43 +143,43 @@ LABEL_22:
     }
     return (struct _HANDLEENTRY *)ThreadUnlock1(v7, v6, v9);
   }
-  result = (struct _HANDLEENTRY *)HMValidateHandleNoRipNoIL(*(_QWORD *)(a1 + 24));
-  v20 = (__int64)result;
+  result = (struct _HANDLEENTRY *)HMValidateHandleNoRipNoIL(a1->lParam);
+  v20 = result;
   if ( result )
   {
     v21 = *((_DWORD *)result + 16);
     ThreadLockAlways((__int64)result, (__int64)&v30);
-    v22 = xxxCopyDDEOut(*(struct tagINTDDEINFO **)(v20 + 56), &v32);
-    *(_QWORD *)(a1 + 24) = v22;
+    v22 = xxxCopyDDEOut(*((struct tagINTDDEINFO **)v20 + 7), &v32);
+    a1->lParam = (LPARAM)v22;
     if ( !v22 )
     {
-      *(_DWORD *)(a1 + 8) = 993;
+      a1->message = 993;
     }
     result = (struct _HANDLEENTRY *)ThreadUnlock1(v24, v23, v25);
     if ( result )
     {
       if ( (v21 & 0x200) != 0 )
       {
-        return FreeDdeXact(v20);
+        return FreeDdeXact((__int64)v20);
       }
       else
       {
         result = (struct _HANDLEENTRY *)v32;
-        if ( *(_QWORD *)(v20 + 40) )
+        if ( *((_QWORD *)v20 + 5) )
         {
-          *(_QWORD *)(v20 + 48) = v32;
+          *((_QWORD *)v20 + 6) = v32;
         }
         else
         {
-          *(_QWORD *)(v20 + 40) = v32;
+          *((_QWORD *)v20 + 5) = v32;
         }
       }
     }
   }
   else
   {
-    *(_QWORD *)(a1 + 24) = 0LL;
-    *(_DWORD *)(a1 + 8) = 0;
+    a1->lParam = 0LL;
+    a1->message = 0;
   }
   return result;
 }

@@ -45,7 +45,7 @@ __int64 __fastcall UdpCountEndpoints(unsigned __int16 a1)
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
   v4 = 2;
-  v5 = *((_QWORD *)&UdpInetTransport + v1 + 59);
+  v5 = UdpInetTransport[v1 + 59];
   if ( v5
     && (v6 = *(_QWORD *)(v5 + 16),
         (_InterlockedExchangeAdd64(

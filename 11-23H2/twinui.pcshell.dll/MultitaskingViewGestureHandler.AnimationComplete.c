@@ -58,7 +58,7 @@ void __fastcall MultitaskingViewGestureHandler::AnimationComplete(__int64 a1, in
                                  &v12);
   v9 = (__int64)v7 + 16;
   v10 = v7;
-  std::shared_ptr<KBViewInfo>::operator=(v11, &v9);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v11, &v9);
   if ( v10 )
   {
     std::_Ref_count_base::_Decref(v10);

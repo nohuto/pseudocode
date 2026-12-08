@@ -38,7 +38,7 @@ ULONG __fastcall McTemplateU0s_EventWriteTransfer(__int64 a1, __int64 a2, const 
   v9 = 0;
   v7 = a3;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_SHADER_LINK_Info,
            (__int64)a3,
            2u,

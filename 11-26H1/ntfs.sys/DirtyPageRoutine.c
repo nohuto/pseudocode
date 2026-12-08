@@ -16,7 +16,7 @@ void __fastcall DirtyPageRoutine(
         LARGE_INTEGER *Context2)
 {
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // r15
-  __int64 QuadPart; // r14
+  LONGLONG QuadPart; // r14
   _DWORD *v11; // rax
   ULONG v12; // ebp
   ULONG i; // ebx
@@ -24,7 +24,7 @@ void __fastcall DirtyPageRoutine(
   unsigned __int16 *v15; // r8
   ULONG v16; // r12d
   char *v17; // rcx
-  int v18; // eax
+  ULONG v18; // eax
   LONGLONG v19; // r8
   void *v20; // rcx
 

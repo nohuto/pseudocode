@@ -22,7 +22,7 @@ void __fastcall CDirtyRegion::Optimize(CDirtyRegion *this)
   unsigned int v4; // esi
   unsigned int i; // r14d
   __int64 v6; // r15
-  __m128 *v7; // rbp
+  float *v7; // rbp
   __int64 v8; // r11
   float *v9; // r10
   __int64 v10; // r12
@@ -113,8 +113,8 @@ LABEL_9:
   {
 LABEL_10:
     v6 = i;
-    v7 = (__m128 *)((char *)this + 16 * i + 1568);
-    if ( v7->m128_f32[2] > v7->m128_f32[0] && v7->m128_f32[3] > v7->m128_f32[1] )
+    v7 = (float *)((char *)this + 16 * i + 1568);
+    if ( v7[2] > *v7 && v7[3] > v7[1] )
     {
       v8 = i + 1;
       if ( (unsigned int)v8 < 8 )
@@ -134,9 +134,11 @@ LABEL_10:
             {
               break;
             }
-            v83 = *v7;
+            v83 = *(__m128 *)v7;
             v84 = v83;
-            TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v83.m128_f32, (float *)(v12 - 8));
+            TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+              (_EVENT_DATA_DESCRIPTOR *)&v83,
+              (_EVENT_DATA_DESCRIPTOR *)(v12 - 8));
             if ( *v38 > v39 )
             {
               v39 = *v38;
@@ -170,8 +172,7 @@ LABEL_10:
             }
             if ( fmaxf(
                    (float)((float)(v83.m128_f32[2] - v83.m128_f32[0]) * (float)(v83.m128_f32[3] - v83.m128_f32[1]))
-                 - (float)((float)((float)((float)(v7->m128_f32[3] - v7->m128_f32[1])
-                                         * (float)(v7->m128_f32[2] - v7->m128_f32[0]))
+                 - (float)((float)((float)((float)(v7[3] - v7[1]) * (float)(v7[2] - *v7))
                                  + (float)((float)(v44 - *(v9 - 1)) * (float)(*v9 - *v38)))
                          - (float)((float)(v42 - v39) * (float)(v45 - v40))),
                    0.0) < 50000.0 )
@@ -193,8 +194,8 @@ LABEL_10:
         v84.m128_u64[0] = (unsigned int)v8;
         v83 = *((__m128 *)this + i + 98);
         TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-          v83.m128_f32,
-          (float *)((char *)this + v13 + 1568));
+          (_EVENT_DATA_DESCRIPTOR *)&v83,
+          (_EVENT_DATA_DESCRIPTOR *)((char *)this + v13 + 1568));
         v16 = v83.m128_f32[0];
         v17 = v83.m128_f32[3];
         v18 = v83.m128_f32[1];
@@ -397,8 +398,8 @@ LABEL_10:
         while ( v31 );
 LABEL_41:
         TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-          (float *)this + 4 * v6 + 424,
-          (float *)this + 4 * v84.m128_u64[0] + 424);
+          (_EVENT_DATA_DESCRIPTOR *)this + v6 + 106,
+          (_EVENT_DATA_DESCRIPTOR *)this + v84.m128_u64[0] + 106);
         v36 = 2 * (v35 + 106);
         *((_QWORD *)this + v36 + 1) = 0LL;
         *((_QWORD *)this + v36) = 0LL;

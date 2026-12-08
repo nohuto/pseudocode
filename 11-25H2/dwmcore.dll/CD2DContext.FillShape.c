@@ -75,7 +75,7 @@ __int64 __fastcall CD2DContext::FillShape(
     p_m21 = &m11;
     v33 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_DRAWEVENT_Start,
       v13,
       3u,
@@ -110,7 +110,7 @@ __int64 __fastcall CD2DContext::FillShape(
     *((_DWORD *)this + 98) = a5;
   }
   v29 = v30;
-  if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT) )
+  if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT) )
   {
     v19 = *(_QWORD *)a3;
     *(_OWORD *)&v30.m11 = 0LL;
@@ -139,7 +139,7 @@ __int64 __fastcall CD2DContext::FillShape(
       v40 = 4LL;
       v42 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT,
         v21,
         5u,
@@ -170,7 +170,7 @@ __int64 __fastcall CD2DContext::FillShape(
     p_m21 = &m21;
     v33 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"3",
       v24,
       3u,

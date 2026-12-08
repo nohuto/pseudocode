@@ -17,8 +17,8 @@ __int64 __fastcall CTaskWindow::SetPositionAndViewData(
         const struct APPLICATION_VIEW_DATA *a3)
 {
   int v6; // ebx
-  __int64 (__fastcall ***v7)(__int64, int *, __int64); // rbx
-  __int64 (__fastcall *v8)(__int64, int *, __int64); // rsi
+  _QWORD **v7; // rbx
+  void (__fastcall *v8)(_QWORD **, GUID *, __int64 *); // rsi
   ImmersiveOwnedWindowHelper *v9; // rax
   const struct tagRECT *v10; // r8
   __int64 v11; // rcx
@@ -28,26 +28,26 @@ __int64 __fastcall CTaskWindow::SetPositionAndViewData(
   if ( (*((_BYTE *)this + 60) & 2) == 0 )
   {
     v13 = 0LL;
-    v7 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 6);
-    v8 = **v7;
+    v7 = (_QWORD **)*((_QWORD *)this + 6);
+    v8 = (void (__fastcall *)(_QWORD **, GUID *, __int64 *))**v7;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
-    if ( v8 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+    if ( (char *)v8 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
         (__int64)v7,
         (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
         (__int64)&v13);
     }
-    else if ( v8 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+    else if ( (char *)v8 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
         (__int64)v7,
-        (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
+        &GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
         (__int64)&v13);
     }
     else
     {
-      v8((__int64)v7, (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a, (__int64)&v13);
+      v8(v7, &GUID_9230a21d_831d_414f_87f1_f0131a16a75a, &v13);
     }
     v6 = (*(__int64 (__fastcall **)(__int64, const struct tagRECT *const, const struct APPLICATION_VIEW_DATA *))(*(_QWORD *)v13 + 80LL))(
            v13,

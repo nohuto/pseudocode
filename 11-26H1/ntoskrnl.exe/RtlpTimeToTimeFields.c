@@ -14,7 +14,7 @@
  *     RtlpTimeToTimeFieldsNoLeapSeconds
  */
 
-__int64 __fastcall RtlpTimeToTimeFields(__int64 *a1, _WORD *a2)
+__int64 __fastcall RtlpTimeToTimeFields(__int64 *a1, PTIME_FIELDS a2)
 {
   _QWORD *v2; // r8
   unsigned int v4; // edx
@@ -173,13 +173,13 @@ __int64 __fastcall RtlpTimeToTimeFields(__int64 *a1, _WORD *a2)
     }
   }
   result = v38;
-  *a2 = v31;
-  a2[1] = v28;
-  a2[2] = v29;
-  a2[3] = v32;
-  a2[4] = v30 / 0x3C % 0x3C;
-  a2[7] = v38;
-  a2[5] = v33;
-  a2[6] = v34;
+  a2->Year = v31;
+  a2->Month = v28;
+  a2->Day = v29;
+  a2->Hour = v32;
+  a2->Minute = v30 / 0x3C % 0x3C;
+  a2->Weekday = v38;
+  a2->Second = v33;
+  a2->Milliseconds = v34;
   return result;
 }

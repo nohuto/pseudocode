@@ -15,12 +15,10 @@ __int64 __fastcall DmmCacheDisplayModeChangeRequest(DXGADAPTER *a1, int a2, __in
 {
   __int64 v8; // rax
   __int64 v9; // rdi
-  __int64 v10; // rdx
-  __int64 v11; // rcx
   __int64 CurrentProcess; // rax
   __int128 *ProcessImageFileName; // rax
   __int64 result; // rax
-  __int64 v15; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v13; // [rsp+60h] [rbp+8h] BYREF
 
   if ( !a1 )
   {
@@ -53,8 +51,8 @@ __int64 __fastcall DmmCacheDisplayModeChangeRequest(DXGADAPTER *a1, int a2, __in
   v9 = *(_QWORD *)(v8 + 104);
   if ( v9 )
   {
-    EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>(&v15, *(_QWORD *)(v8 + 104));
-    CurrentProcess = PsGetCurrentProcess(v11, v10);
+    EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>(&v13, *(_QWORD *)(v8 + 104));
+    CurrentProcess = PsGetCurrentProcess();
     ProcessImageFileName = (__int128 *)PsGetProcessImageFileName(CurrentProcess);
     VIDPN_MGR::CacheDisplayModeChangeRequest(
       v9,
@@ -65,7 +63,7 @@ __int64 __fastcall DmmCacheDisplayModeChangeRequest(DXGADAPTER *a1, int a2, __in
       3,
       *(_DWORD *)(*((_QWORD *)a1 + 396) + 424LL),
       ProcessImageFileName);
-    DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v15 + 40));
+    DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v13 + 40));
     return 0LL;
   }
   else

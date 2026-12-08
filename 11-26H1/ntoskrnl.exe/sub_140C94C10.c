@@ -10,7 +10,7 @@
 
 void __fastcall sub_140C94C10(_DWORD *a1)
 {
-  void *v1; // rsi
+  _DWORD *v1; // rsi
   _DWORD *v2; // rbx
   __int64 v3; // rbp
   bool v4; // zf
@@ -65,7 +65,7 @@ void __fastcall sub_140C94C10(_DWORD *a1)
   unsigned __int64 v53; // rax
   __int64 v54; // rax
   unsigned __int64 k; // rax
-  void *v56; // [rsp+20h] [rbp-78h]
+  _DWORD *v56; // [rsp+20h] [rbp-78h]
   __int64 v57; // [rsp+28h] [rbp-70h]
   _BYTE v58[104]; // [rsp+30h] [rbp-68h] BYREF
   int v60; // [rsp+A8h] [rbp+10h]
@@ -302,7 +302,7 @@ void __fastcall sub_140C94C10(_DWORD *a1)
 LABEL_53:
   if ( _InterlockedExchangeAdd((volatile signed __int32 *)(*(_QWORD *)v2 + 32LL), 0xFFFFFFFF) == 1 )
   {
-    KeSignalGate(*(_QWORD *)v2 + 8LL, 1);
+    KeSignalGate((_KGATE *)(*(_QWORD *)v2 + 8LL), 1);
   }
   if ( v1 )
   {

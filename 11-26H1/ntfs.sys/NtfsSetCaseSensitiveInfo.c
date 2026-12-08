@@ -14,7 +14,7 @@
  *     NtfsUpdateStandardInformation
  */
 
-__int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, _DWORD *a2, PIRP a3, __int64 a4, __int64 a5)
 {
   int v7; // r13d
   char v8; // r15
@@ -30,16 +30,16 @@ __int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, _DWORD *a2, __int64 a3, 
   __int64 v18; // rcx
   int v19; // eax
   unsigned int v20; // eax
-  _DWORD *v22; // [rsp+F8h] [rbp+10h] BYREF
+  _DWORD *p_Type; // [rsp+F8h] [rbp+10h] BYREF
   int v23; // [rsp+100h] [rbp+18h]
   __int64 v24; // [rsp+108h] [rbp+20h]
 
   v24 = a4;
-  v22 = a2;
+  p_Type = a2;
   LOWORD(v7) = 0;
   v8 = 0;
   v9 = 0;
-  v22 = *(_DWORD **)(a3 + 24);
+  p_Type = &a3->AssociatedIrp.MasterIrp->Type;
   if ( *(_BYTE *)(a5 + 88) == 3 )
   {
     if ( *(_QWORD *)(a1 + 400) )
@@ -53,14 +53,14 @@ __int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, _DWORD *a2, __int64 a3, 
       goto LABEL_4;
     }
     v12 = (__int64 *)(a4 + 184);
-    v10 = NtfsCaseSensitiveInfoAccessCheck(a1, a3, *(_QWORD **)(a4 + 184), a5);
+    v10 = NtfsCaseSensitiveInfoAccessCheck(a1, (__int64)a3, *(_QWORD **)(a4 + 184), a5);
     if ( v10 < 0 )
     {
       goto LABEL_43;
     }
     v13 = *v12;
     v7 = *(_DWORD *)(*v12 + 16);
-    if ( (*v22 & 1) != 0 )
+    if ( (*p_Type & 1) != 0 )
     {
       if ( (dword_140099CD4 & 1) == 0 )
       {
@@ -90,7 +90,7 @@ LABEL_43:
             {
               v17 = 0;
             }
-            LODWORD(v22) = v17;
+            LODWORD(p_Type) = v17;
             McTemplateU0ppwwpipdwd_EtwWriteTransfer(
               *(unsigned __int16 *)(a4 + 264) >> 1,
               &fileinfo_c7973,
@@ -107,7 +107,7 @@ LABEL_43:
       }
       if ( (v7 & 0x400) == 0 )
       {
-        if ( (dword_140099CD4 & 2) != 0 && !NtfsIsFileDeleteable(a1, v13, &v22) )
+        if ( (dword_140099CD4 & 2) != 0 && !NtfsIsFileDeleteable(a1, v13, &p_Type) )
         {
           v10 = -1073741567;
           if ( !NtfsStatusDebugFlags )

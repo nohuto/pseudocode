@@ -50,14 +50,14 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStTrimWsStoreBatch(
   PVOID BaseAddress; // [rsp+30h] [rbp-20h] BYREF
   PVOID P; // [rsp+38h] [rbp-18h]
   ULONG_PTR RegionSize; // [rsp+40h] [rbp-10h] BYREF
-  unsigned __int64 *v35; // [rsp+48h] [rbp-8h]
+  __int64 v35; // [rsp+48h] [rbp-8h]
 
   v6 = a1;
   v7 = a4;
   v9 = a2;
   BaseAddress = 0LL;
   v10 = (unsigned __int64 *)(a1 + 6024);
-  v35 = (unsigned __int64 *)(a1 + 6024);
+  v35 = a1 + 6024;
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 6024), 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared((signed __int64 *)(a1 + 6024));
@@ -106,7 +106,7 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStTrimWsStoreBatch(
           ++v19;
         }
         while ( v18 < (unsigned int)v7 );
-        v10 = v35;
+        v10 = (unsigned __int64 *)v35;
       }
       if ( ZwQueryVirtualMemory(
              (HANDLE)0xFFFFFFFFFFFFFFFFLL,
@@ -158,7 +158,7 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStTrimWsStoreBatch(
             ++a3;
           }
           while ( v24 < (unsigned int)v7 );
-          v10 = v35;
+          v10 = (unsigned __int64 *)v35;
         }
       }
       else

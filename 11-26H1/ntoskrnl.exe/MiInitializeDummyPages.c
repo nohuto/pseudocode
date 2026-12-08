@@ -29,7 +29,7 @@ void MiInitializeDummyPages()
   __int64 v10; // rbx
   __int64 v11; // r8
   unsigned int v12; // [rsp+60h] [rbp+8h]
-  unsigned int v13; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+68h] [rbp+10h] BYREF
 
   v0 = 0;
   DemandZeroPte = MiMakeDemandZeroPte(1);
@@ -54,7 +54,7 @@ void MiInitializeDummyPages()
           LOBYTE(v3) = 2;
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v3);
         }
-        v13 = 0;
+        v13.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
         {
           do

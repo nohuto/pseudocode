@@ -525,7 +525,7 @@ LABEL_107:
     ExfTryToWakePushLock((volatile signed __int64 *)(Process + 1552));
   }
   KeAbPostRelease(Process + 1552);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(Process + 488));
   return (unsigned int)v9;
 }

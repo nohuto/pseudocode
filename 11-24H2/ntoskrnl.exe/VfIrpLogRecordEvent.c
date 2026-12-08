@@ -46,7 +46,7 @@ void __fastcall VfIrpLogRecordEvent(__int16 a1, _DWORD *a2, __int64 a3)
       if ( Pool2 )
       {
         Pool2->List.Flink = 0LL;
-        Pool2->WorkerRoutine = (void (__fastcall *)(void *))ViIrpLogExposeWmiCallback;
+        Pool2->WorkerRoutine = ViIrpLogExposeWmiCallback;
         Pool2->Parameter = Pool2;
         ExQueueWorkItem(Pool2, DelayedWorkQueue);
       }

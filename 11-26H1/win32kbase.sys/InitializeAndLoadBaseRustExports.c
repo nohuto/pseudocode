@@ -20,7 +20,7 @@ int *__fastcall InitializeAndLoadBaseRustExports(int *a1, _QWORD *a2)
   *((_QWORD *)&v8 + 1) = L"\\SystemRoot\\System32\\win32kbase_rs.sys";
   xmmword_1402ACE18 = v8;
   v4 = ZwSetSystemInformation(SystemLoadGdiDriverInSystemSpace, &xmmword_1402ACE18, 0x30uLL);
-  LOGGED_NTSTATUS::LOGGED_NTSTATUS(a1, v4, 2);
+  LOGGED_NTSTATUS::LOGGED_NTSTATUS((LUID *)a1, v4, 2);
   if ( *a1 >= 0 )
   {
     v5 = RtlImageNtHeader(BaseAddress);

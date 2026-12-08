@@ -133,17 +133,21 @@ LABEL_41:
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_50179255>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_50179255>::GetImpl'::`2'::impl);
         *(_QWORD *)(a1 + 16) = 0LL;
         v2 = tip2::tip_test<tip2::details::merged_data<_tip_SettingsStoreAppInstallerTest,_tip_SettingsStoreAppInstallerTest>>::ensure_data((volatile signed __int32 **)(a1 + 16));
-        tip2::details::shared_data<1,0,0>::start((__int64)(*v2 + 2), (_OWORD *)(a1 + 552));
+        tip2::details::shared_data<1,0,0>::start((__int64)(*v2 + 2), (GUID *)(a1 + 552));
         tip2::tip_test<tip2::details::merged_data<_tip_SettingsStoreAppInstallerTest,_tip_SettingsStoreAppInstallerTest>>::operator->(
           (volatile signed __int32 **)(a1 + 16),
           (__int64 *)(a1 + 24));
         *(_QWORD *)(a1 + 640) = a1 + 25;
         v3 = *(_QWORD *)(a1 + 24);
         *(_QWORD *)(v3 + 308) = *(_QWORD *)(a1 + 697);
-        winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)(a1 + 681), (_QWORD *)(a1 + 568));
+        winrt::hstring::operator std::basic_string_view<unsigned short>(
+          (RTL_SRWLOCK *)(a1 + 681),
+          (HSTRING_HEADER *)(a1 + 568));
         std::wstring::assign((void **)(v3 + 320), *v4, *(_QWORD *)(a1 + 576));
         *(_QWORD *)(a1 + 656) = a1 + 17;
-        winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)(a1 + 689), (_QWORD *)(a1 + 584));
+        winrt::hstring::operator std::basic_string_view<unsigned short>(
+          (RTL_SRWLOCK *)(a1 + 689),
+          (HSTRING_HEADER *)(a1 + 584));
         std::wstring::assign((void **)(v3 + 352), *v5, *(_QWORD *)(a1 + 592));
         tip2::test_data_control<tip2::details::merged_data<_tip_SettingsStoreAppInstallerTest,_tip_SettingsStoreAppInstallerTest>>::close((volatile signed __int32 **)(a1 + 24));
         *(_QWORD *)(a1 + 624) = a1 - 112;

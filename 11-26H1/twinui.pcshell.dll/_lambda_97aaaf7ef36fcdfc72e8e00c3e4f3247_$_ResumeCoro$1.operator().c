@@ -61,7 +61,7 @@ LABEL_7:
       winrt::impl::timespan_awaiter::~timespan_awaiter((_TP_TIMER **)(a1 + 16));
       *(_QWORD *)(a1 + 56) = 0LL;
       v4 = *(_QWORD *)(a1 + 96);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v4 + 104), (__int64 *)(a1 + 56));
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v4 + 104), (struct IUnknown *)(a1 + 56));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));
       *(_QWORD *)(a1 + 64) = v4;
       *v2 = 0;

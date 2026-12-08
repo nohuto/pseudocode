@@ -17,7 +17,7 @@ char __fastcall PpmEventDomainPerfStateChange(__int64 a1)
   __int64 v4; // rcx
   unsigned __int16 v5; // ax
   unsigned __int16 v6; // di
-  _OWORD *v7; // rdx
+  _GROUP_AFFINITY *v7; // rdx
   bool v8; // cf
   __int64 v9; // rcx
   bool v10; // zf
@@ -75,10 +75,10 @@ char __fastcall PpmEventDomainPerfStateChange(__int64 a1)
         LOWORD(v25) = 0;
         do
         {
-          v7 = &v37[v5];
+          v7 = (_GROUP_AFFINITY *)&v37[v5];
           v8 = v6 < LOWORD(KeActiveProcessors[0]);
           *v7 = 0LL;
-          *((_WORD *)v7 + 4) = v6;
+          v7->Group = v6;
           if ( v8 )
           {
             v9 = qword_140D1EFF8[v6];
@@ -87,8 +87,8 @@ char __fastcall PpmEventDomainPerfStateChange(__int64 a1)
           {
             v9 = 0LL;
           }
-          *(_QWORD *)v7 = v9;
-          v10 = (unsigned int)KeAndGroupAffinityEx((_WORD *)(a1 + 24), (__int64)v7, (char *)v7) == 0;
+          v7->Mask = v9;
+          v10 = (unsigned int)KeAndGroupAffinityEx((_WORD *)(a1 + 24), v7, v7) == 0;
           v5 = v25;
           if ( !v10 )
           {

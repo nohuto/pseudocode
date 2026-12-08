@@ -254,7 +254,7 @@ LABEL_24:
   ExReleaseFastMutex(&PopSettingLock);
   if ( v36 )
   {
-    PoRegisterPowerSettingCallback(0LL, v8, PopTracePowerSettingChange, 0LL, 0LL);
+    PoRegisterPowerSettingCallback(0LL, v8, (PPOWER_SETTING_CALLBACK)PopTracePowerSettingChange, 0LL, 0LL);
   }
   ExFreePoolWithTag(v10, 'teSP');
   if ( (unsigned int)PopOsInitPhase >= 3 )

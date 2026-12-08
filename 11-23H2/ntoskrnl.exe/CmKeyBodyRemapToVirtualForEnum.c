@@ -400,7 +400,7 @@ LABEL_76:
     }
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(LODWORD(v41[1]) - 48);
+      ObpPushStackInfo((_SINGLE_LIST_ENTRY *)v41[1] - 6, 0, 1, 1968399699);
     }
   }
   if ( v40 )

@@ -123,7 +123,7 @@ LABEL_50:
   else if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 2) != 0 )
   {
     McGenEventWrite_EtwEventWriteTransfer(
-      &Microsoft_Windows_Dwm_Udwm_Provider_Context,
+      Microsoft_Windows_Dwm_Udwm_Provider_Context,
       &UdwmTouchDragVisual_BeginDraw_Info,
       v6,
       1u,

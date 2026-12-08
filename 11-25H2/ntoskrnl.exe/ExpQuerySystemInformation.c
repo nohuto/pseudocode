@@ -174,7 +174,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   bool v22; // zf
   __int64 v23; // rcx
   unsigned int v24; // ebx
-  int SystemProcessorInformation; // eax
+  NTSTATUS SystemProcessorInformation; // eax
   int SystemPlatformBinary; // eax
   unsigned int v27; // edx
   int v28; // ebx
@@ -183,7 +183,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   int v31; // ebx
   unsigned int v32; // r14d
   _DWORD *v33; // rdx
-  int PageFileInformation; // eax
+  NTSTATUS PageFileInformation; // eax
   int v35; // ebx
   int v36; // ebx
   int v37; // ebx
@@ -210,7 +210,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   int v58; // ebx
   int v59; // ebx
   int v60; // ebx
-  int SystemBasicInformation; // eax
+  NTSTATUS SystemBasicInformation; // eax
   unsigned int v62; // r12d
   __int64 v63; // rdx
   unsigned int *v64; // r8
@@ -229,7 +229,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   BOOLEAN v77; // al
   __int64 v78; // rdx
   struct _KTHREAD *CurrentThread; // rbx
-  NTSTATUS v80; // r14d
+  int v80; // r14d
   unsigned int v81; // r9d
   unsigned int v82; // r12d
   unsigned int v83; // r14d
@@ -290,7 +290,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   int v138; // ebx
   int v139; // ebx
   void *v140; // rcx
-  int SystemProcessorFeaturesInformation; // eax
+  NTSTATUS SystemProcessorFeaturesInformation; // eax
   char v142; // cl
   int NestedPageProtectionFlags; // ebx
   char v144; // cl
@@ -305,7 +305,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   void *v153; // rbx
   PVOID v154; // r12
   _SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX *v155; // rax
-  int CpuSetInformation; // eax
+  NTSTATUS CpuSetInformation; // eax
   unsigned __int16 v157; // bx
   unsigned __int16 v158; // cx
   unsigned __int16 v159; // cx
@@ -352,7 +352,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   unsigned int v200; // ecx
   PVOID *Object; // [rsp+20h] [rbp-3C8h]
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-3C0h]
-  int BootGraphicsInformation; // [rsp+30h] [rbp-3B8h]
+  NTSTATUS BootGraphicsInformation; // [rsp+30h] [rbp-3B8h]
   unsigned int Size; // [rsp+34h] [rbp-3B4h] BYREF
   char Size_4; // [rsp+38h] [rbp-3B0h]
   _PROCESSOR_NUMBER ProcNumber; // [rsp+3Ch] [rbp-3ACh] BYREF
@@ -362,7 +362,7 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   unsigned __int16 NumberOfBytes_4; // [rsp+54h] [rbp-394h]
   size_t v211; // [rsp+58h] [rbp-390h] BYREF
   char v212[4]; // [rsp+60h] [rbp-388h] BYREF
-  ULONG v213; // [rsp+64h] [rbp-384h]
+  unsigned int v213; // [rsp+64h] [rbp-384h]
   int Relationship_low; // [rsp+68h] [rbp-380h]
   unsigned int *v215; // [rsp+70h] [rbp-378h]
   unsigned __int16 v216; // [rsp+78h] [rbp-370h]
@@ -878,7 +878,7 @@ LABEL_443:
             case 140:
               if ( !a6 && Length < 8 )
               {
-                BootGraphicsInformation = -1073741811;
+                BootGraphicsInformation = STATUS_INVALID_PARAMETER;
                 goto LABEL_953;
               }
               BootGraphicsInformation = BgkQueryBootGraphicsInformation(2, (__int64)&Size);
@@ -1046,7 +1046,7 @@ LABEL_943:
             {
               if ( Length < 0xC )
               {
-                BootGraphicsInformation = -1073741820;
+                BootGraphicsInformation = STATUS_INFO_LENGTH_MISMATCH;
               }
               else
               {
@@ -1504,7 +1504,7 @@ LABEL_637:
       v152 = a1 - 180;
       if ( a1 == 180 )
       {
-        PageFileInformation = ExpQueryInterruptSteeringInformation((int *)Information, v16, (_DWORD *)a4, Length, &Size);
+        PageFileInformation = ExpQueryInterruptSteeringInformation(Information, v16, (_DWORD *)a4, Length, &Size);
         goto LABEL_949;
       }
 LABEL_716:
@@ -1610,13 +1610,13 @@ LABEL_459:
                 BootGraphicsInformation = 0;
                 goto LABEL_466;
               }
-              if ( BootGraphicsInformation != -1073741820 )
+              if ( BootGraphicsInformation != STATUS_INFO_LENGTH_MISMATCH )
               {
                 goto LABEL_466;
               }
               if ( Size > Length )
               {
-                BootGraphicsInformation = -1073741820;
+                BootGraphicsInformation = STATUS_INFO_LENGTH_MISMATCH;
                 goto LABEL_466;
               }
               if ( v108 && v108 != (struct _KAFFINITY_EX *)&Src )
@@ -1632,7 +1632,7 @@ LABEL_459:
               NumberOfBytes = Size;
               p_ProcNumber = (_PROCESSOR_NUMBER *)v217;
             }
-            BootGraphicsInformation = -1073741670;
+            BootGraphicsInformation = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_466:
             if ( !v108 || v108 == (struct _KAFFINITY_EX *)&Src )
             {
@@ -1714,12 +1714,7 @@ LABEL_468:
       {
         if ( a1 == 239 )
         {
-          PageFileInformation = ExpQuerySystemMemoryNumaInformation(
-                                  (__int64 *)Information,
-                                  v16,
-                                  (_OWORD *)a4,
-                                  Length,
-                                  &Size);
+          PageFileInformation = ExpQuerySystemMemoryNumaInformation(Information, v16, (_OWORD *)a4, Length, &Size);
           goto LABEL_949;
         }
         if ( a1 == 240 )
@@ -1761,14 +1756,14 @@ LABEL_468:
       if ( Size_4 )
       {
 LABEL_850:
-        BootGraphicsInformation = -1073741727;
+        BootGraphicsInformation = STATUS_PRIVILEGE_NOT_HELD;
         goto LABEL_953;
       }
       v189 = (const void *)ExpOslRamdiskInfo;
       if ( !ExpOslRamdiskInfo )
       {
 LABEL_852:
-        BootGraphicsInformation = -1073741810;
+        BootGraphicsInformation = STATUS_NO_SUCH_DEVICE;
         goto LABEL_953;
       }
       v200 = 24 * *(_DWORD *)(ExpOslRamdiskInfo + 4) + 8;
@@ -1785,7 +1780,7 @@ LABEL_852:
       {
         LOBYTE(HandleInformation) = KeGetCurrentThread()->PreviousMode;
         PageFileInformation = CmQueryBuildVersionInformation(
-                                (int *)Information,
+                                Information,
                                 v16,
                                 (char *)a4,
                                 Length,
@@ -1832,7 +1827,7 @@ LABEL_852:
           if ( a1 == 198 )
           {
             BootGraphicsInformation = guard_dispatch_icall_no_overrides(34LL, 0LL, 0LL, &NumberOfBytes);
-            if ( BootGraphicsInformation != -1073741820 )
+            if ( BootGraphicsInformation != STATUS_INFO_LENGTH_MISMATCH )
             {
               return STATUS_NOT_SUPPORTED;
             }
@@ -2342,7 +2337,7 @@ LABEL_320:
             if ( Length != 24 )
             {
 LABEL_290:
-              BootGraphicsInformation = -1073741820;
+              BootGraphicsInformation = STATUS_INFO_LENGTH_MISMATCH;
               goto LABEL_953;
             }
             *(_OWORD *)ProcessId = *(_OWORD *)a4;
@@ -2365,7 +2360,7 @@ LABEL_290:
               BootGraphicsInformation = PsQueryFullProcessImageName((__int64)Process, (_OWORD *)(a4 + 8), v233, &v222);
               ObfDereferenceObjectWithTag(Process, 'tlfD');
               KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
-              if ( BootGraphicsInformation == -1073741820 )
+              if ( BootGraphicsInformation == STATUS_INFO_LENGTH_MISMATCH )
               {
                 *(_WORD *)(a4 + 10) = v222;
               }
@@ -2482,7 +2477,7 @@ LABEL_469:
       {
         if ( a1 == 106 )
         {
-          BootGraphicsInformation = -1073741821;
+          BootGraphicsInformation = STATUS_INVALID_INFO_CLASS;
           goto LABEL_953;
         }
         v94 = a1 - 100;
@@ -2562,7 +2557,7 @@ LABEL_469:
             return STATUS_INVALID_INFO_CLASS;
           }
           BootGraphicsInformation = guard_dispatch_icall_no_overrides(23LL, 0LL, 0LL, &NumberOfBytes);
-          if ( BootGraphicsInformation == -1073741820 )
+          if ( BootGraphicsInformation == STATUS_INFO_LENGTH_MISMATCH )
           {
             if ( Length >= NumberOfBytes && a4 )
             {
@@ -2604,21 +2599,21 @@ LABEL_422:
             goto LABEL_423;
           }
 LABEL_321:
-          BootGraphicsInformation = -1073741637;
+          BootGraphicsInformation = STATUS_NOT_SUPPORTED;
           goto LABEL_953;
         }
         WORD4(v239) = v13;
         *(_QWORD *)&v239 = KeQueryGroupAffinity(v13);
         v217 = __popcnt(v239);
         BootGraphicsInformation = PpmCapturePerformanceDistribution(0LL, 0, v217, (__int64)&v239, &NumberOfBytes);
-        if ( BootGraphicsInformation != -1073741820 )
+        if ( BootGraphicsInformation != STATUS_INFO_LENGTH_MISMATCH )
         {
           goto LABEL_953;
         }
         v93 = NumberOfBytes;
         if ( NumberOfBytes > Length )
         {
-          BootGraphicsInformation = -1073741820;
+          BootGraphicsInformation = STATUS_INFO_LENGTH_MISMATCH;
           goto LABEL_578;
         }
         v108 = (struct _KAFFINITY_EX *)ExAllocatePool2(POOL_FLAG_NON_PAGED, NumberOfBytes, 'tMPP');
@@ -2626,7 +2621,7 @@ LABEL_321:
         if ( !v108 )
         {
 LABEL_438:
-          BootGraphicsInformation = -1073741670;
+          BootGraphicsInformation = STATUS_INSUFFICIENT_RESOURCES;
           goto LABEL_953;
         }
         BootGraphicsInformation = PpmCapturePerformanceDistribution(
@@ -2699,7 +2694,7 @@ LABEL_442:
           goto LABEL_382;
         }
 LABEL_383:
-        BootGraphicsInformation = -1073741789;
+        BootGraphicsInformation = STATUS_BUFFER_TOO_SMALL;
         goto LABEL_953;
       }
       goto LABEL_459;
@@ -3096,7 +3091,7 @@ LABEL_761:
           }
         }
 LABEL_167:
-        BootGraphicsInformation = -1073741822;
+        BootGraphicsInformation = STATUS_NOT_IMPLEMENTED;
         goto LABEL_953;
       }
       goto LABEL_592;

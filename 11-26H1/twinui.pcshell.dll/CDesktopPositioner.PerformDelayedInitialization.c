@@ -45,10 +45,8 @@ __int64 __fastcall CDesktopPositioner::PerformDelayedInitialization(CDesktopPosi
   __int64 v17; // [rsp+40h] [rbp-61h] BYREF
   __int64 v18; // [rsp+48h] [rbp-59h] BYREF
   wil::details::registry_watcher_state *v19; // [rsp+50h] [rbp-51h] BYREF
-  __int64 v20; // [rsp+58h] [rbp-49h] BYREF
-  __int64 v21; // [rsp+60h] [rbp-41h] BYREF
-  __int64 v22; // [rsp+68h] [rbp-39h] BYREF
-  _QWORD v23[15]; // [rsp+70h] [rbp-31h] BYREF
+  HSTRING_HEADER v20; // [rsp+58h] [rbp-49h] BYREF
+  _QWORD v21[15]; // [rsp+70h] [rbp-31h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+100h] [rbp+5Fh]
 
   v2 = (CDesktopPositioner *)((char *)this - 48);
@@ -101,9 +99,9 @@ LABEL_5:
       &v20,
       &v17);
     wistd::function_void___cdecl_bool_const____::function_void___cdecl_bool_const______lambda_9749c4e18566b8d242b244bea4bcaf57__void_(
-      v23,
+      v21,
       &v19);
-    wnf_subscription = (wil::details **)wil::make_wnf_subscription_nothrow<bool>(&v16, v10, (__int64)v23);
+    wnf_subscription = (wil::details **)wil::make_wnf_subscription_nothrow<bool>(&v16, v10, (__int64)v21);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=(
       (wil::details **)this + 64,
       wnf_subscription);
@@ -111,7 +109,7 @@ LABEL_5:
     {
       wil::details::delete_wnf_subscription_state(v16, v12);
     }
-    wistd::function<bool (long)>::~function<bool (long)>((__int64)v23);
+    wistd::function<bool (long)>::~function<bool (long)>((__int64)v21);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_MaximizeWindow>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_MaximizeWindow>::GetImpl'::`2'::impl) )
@@ -123,25 +121,25 @@ LABEL_5:
       &v16,
       (volatile int *)this + 134);
     wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-      &v21,
+      (HSTRING_HEADER *)&v20.Reserved.Reserved2[8],
       &v17);
     wil::com_ptr_t<CreationThreadDispatcher,wil::err_exception_policy>::com_ptr_t<CreationThreadDispatcher,wil::err_exception_policy>(
-      &v22,
+      &v20.Reserved.Reserved2[16],
       (volatile int *)&v16);
     wistd::function_void___cdecl_enum_wil::RegistryChangeKind__::function_void___cdecl_enum_wil::RegistryChangeKind____lambda_1122fa1413f5556f320677f2e06fba22__void_(
-      v23,
-      &v21);
+      v21,
+      (__int64 *)&v20.Reserved.Reserved2[8]);
     registry_watcher_nothrow = wil::make_registry_watcher_nothrow(
                                  &v19,
                                  HKEY_CURRENT_USER,
                                  L"Software\\Microsoft\\Accessibility",
                                  0,
-                                 (__int64)v23);
+                                 (__int64)v21);
     wil::unique_any_t<wil::registry_watcher_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>,wil::err_returncode_policy>>::operator=(
       (wil::details::registry_watcher_state **)this + 65,
       registry_watcher_nothrow);
     wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>(&v19);
-    wistd::function<bool (long)>::~function<bool (long)>((__int64)v23);
+    wistd::function<bool (long)>::~function<bool (long)>((__int64)v21);
     CDesktopPositioner::_RefreshMaximizeByDefaultSetting(v2);
     wil::com_ptr_t<CreationThreadDispatcher,wil::err_exception_policy>::~com_ptr_t<CreationThreadDispatcher,wil::err_exception_policy>(
       (__int64 *)&v16,

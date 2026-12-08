@@ -10,8 +10,8 @@
 void __fastcall CPFDropTarget::~CPFDropTarget(CPFDropTarget *this)
 {
   *(_QWORD *)this = &CPFDropTarget::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 5);
 }

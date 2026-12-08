@@ -17,12 +17,12 @@ __int64 __fastcall CPCSettingsFolder::_RunQueryAndGetEnumIDList(
         int a2,
         char a3,
         int a4,
-        __int64 a5,
+        struct ISearchFolderItemFactory *a5,
         __int64 a6)
 {
-  __int64 v7; // rdi
+  struct ISearchFolderItemFactory *v7; // rdi
   __int64 v8; // r14
-  __int64 (__fastcall *v9)(__int64, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *GetShellItem)(ISearchFolderItemFactory *, const IID *const, void **); // rbx
   int v10; // ebx
   __int64 v11; // rbx
   __int64 (__fastcall *v12)(__int64, _QWORD, void *, GUID *, struct IItemCollectionFactory **); // rdi
@@ -42,9 +42,12 @@ __int64 __fastcall CPCSettingsFolder::_RunQueryAndGetEnumIDList(
   v7 = a5;
   v8 = a6;
   v19 = 0LL;
-  v9 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)a5 + 104LL);
+  GetShellItem = a5->lpVtbl->GetShellItem;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
-  v10 = v9(v7, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &v19);
+  v10 = ((__int64 (__fastcall *)(struct ISearchFolderItemFactory *, GUID *, __int64 *))GetShellItem)(
+          v7,
+          &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+          &v19);
   if ( v10 >= 0 )
   {
     v18 = 0LL;

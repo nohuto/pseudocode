@@ -31,7 +31,7 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
   __int64 v10; // rcx
   unsigned __int64 v11; // rax
   int v12; // r9d
-  int v13; // r10d
+  unsigned int v13; // r10d
   void *v14; // rcx
   char v15; // cl
   char v16; // al
@@ -44,7 +44,7 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
   ULONG_PTR v23; // rcx
   ULONG_PTR ValidPte; // rax
   int v25; // [rsp+30h] [rbp-88h] BYREF
-  int v26; // [rsp+34h] [rbp-84h]
+  unsigned int v26; // [rsp+34h] [rbp-84h]
   __int64 v27; // [rsp+38h] [rbp-80h]
   ULONG_PTR BugCheckParameter2; // [rsp+40h] [rbp-78h]
   __int64 v29; // [rsp+48h] [rbp-70h]
@@ -95,7 +95,7 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
     v31 = (__int64)(*(_QWORD *)(a1 + 80) << 25) >> 16;
     v18 = (__int64)(v5 << 25) >> 16;
     v27 = v18;
-    v19 = MiLockWorkingSetShared((__int64)p_Blink);
+    v19 = MiLockWorkingSetShared((_KPROCESS *)p_Blink);
     while ( 1 )
     {
       if ( v5 > a4 )
@@ -124,7 +124,7 @@ LABEL_45:
             MiUnlockPageTable((__int64)p_Blink, v17);
           }
           MiUnlockWorkingSetShared((__int64)p_Blink, v19);
-          MiLockWorkingSetShared((__int64)p_Blink);
+          MiLockWorkingSetShared((_KPROCESS *)p_Blink);
 LABEL_22:
           v17 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
           MiMakeSystemAddressValid(v5, (*(_DWORD *)(a1 + 48) >> 12) & 0x7F, v19, 0);

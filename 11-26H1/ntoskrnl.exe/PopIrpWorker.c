@@ -125,7 +125,7 @@ LABEL_8:
       v13 = *(_QWORD *)(v10 + 16);
       v14 = v10 - 168;
       v15 = *(_DWORD **)(v13 + 40);
-      PoDeviceAcquireIrp(v10 - 168, *(_BYTE *)(v13 + 1), (__int64)v15);
+      PoDeviceAcquireIrp((PIRP)(v10 - 168), *(_BYTE *)(v13 + 1), (__int64)v15);
       v17 = *(_QWORD *)(v10 + 72LL * *(char *)(v10 - 102) + 32);
       if ( *(_BYTE *)(v17 + 184) == 2 && *(_DWORD *)(v17 + 188) == 1 && *(_DWORD **)(v17 + 32) == v15 )
       {

@@ -9,7 +9,7 @@
  *     SmmIommuUnmapIdentityRange
  */
 
-NTSTATUS __fastcall SmmUnmapIommu(__int64 a1, __int64 a2, _DWORD *a3)
+NTSTATUS __fastcall SmmUnmapIommu(__int64 a1, __int64 a2, struct _MDL *a3)
 {
   __int64 v3; // rcx
   NTSTATUS result; // eax
@@ -18,7 +18,7 @@ NTSTATUS __fastcall SmmUnmapIommu(__int64 a1, __int64 a2, _DWORD *a3)
   v3 = *(_QWORD *)(a1 + 48);
   if ( a2 )
   {
-    v5 = (unsigned __int64)(unsigned int)a3[10] >> 12;
+    v5 = (unsigned __int64)a3->ByteCount >> 12;
     if ( SmmGlobal.Version >= 4 )
     {
       goto LABEL_7;

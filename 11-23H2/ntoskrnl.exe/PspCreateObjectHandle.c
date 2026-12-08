@@ -32,7 +32,13 @@ __int64 __fastcall PspCreateObjectHandle(void *a1, __int64 a2, struct _OBJECT_TY
     {
       if ( *v6 )
       {
-        SePrivilegeObjectAuditAlarm(*v3, (__int64 *)(a2 + 32), *(_DWORD *)(a2 + 20), v6, 1, *(_BYTE *)(a2 + 388));
+        SePrivilegeObjectAuditAlarm(
+          *v3,
+          (struct _SECURITY_SUBJECT_CONTEXT *)(a2 + 32),
+          *(_DWORD *)(a2 + 20),
+          v6,
+          1,
+          *(_BYTE *)(a2 + 388));
       }
     }
   }

@@ -19,9 +19,9 @@
 
 __int64 __fastcall GreGetDeviceCaps(struct HOBJ__ *a1, int a2)
 {
-  __int64 v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rbx
+  __int64 v6; // rcx
   unsigned int DeviceCapsInternal; // ebx
   _QWORD v9[8]; // [rsp+20h] [rbp-40h] BYREF
   __int64 v10; // [rsp+80h] [rbp+20h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall GreGetDeviceCaps(struct HOBJ__ *a1, int a2)
   else
   {
     DCOBJ::DCOBJ((DCOBJ *)v9, a1);
-    v5 = v9[0];
+    v4 = v9[0];
     if ( v9[0] )
     {
       if ( (*(_DWORD *)(*(_QWORD *)(v9[0] + 48LL) + 40LL) & 0x8000) != 0 )
@@ -52,15 +52,16 @@ __int64 __fastcall GreGetDeviceCaps(struct HOBJ__ *a1, int a2)
       else
       {
         LOBYTE(v10) = 1;
-        v6 = *(_QWORD *)(SGDGetSessionState(v4) + 24);
-        if ( *(_QWORD *)(v6 + 80) )
+        v5 = *(_QWORD *)(SGDGetSessionState() + 24);
+        v6 = *(_QWORD *)(v5 + 80);
+        if ( v6 )
         {
-          ExEnterPriorityRegionAndAcquireResourceShared();
+          ExEnterPriorityRegionAndAcquireResourceShared(v6);
         }
-        EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", *(_QWORD *)(v6 + 80));
-        v5 = v9[0];
+        EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", *(_QWORD *)(v5 + 80));
+        v4 = v9[0];
       }
-      v11 = *(_QWORD *)(v5 + 48);
+      v11 = *(_QWORD *)(v4 + 48);
       if ( v11 )
       {
         DeviceCapsInternal = GreGetDeviceCapsInternal((struct PDEVOBJ *)&v11, a2);

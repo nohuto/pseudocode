@@ -137,7 +137,7 @@ __int64 __fastcall RaidUnitCompleteResetRequest(__int64 a1)
     v43 = v13;
     tlgWriteTransfer_EtwWriteTransfer(v14, (unsigned __int8 *)dword_1C0085100, v12, v13, 9u, &v23);
   }
-  RaidUnitEndDeviceBusy(v4, (__int64)v3);
+  RaidUnitEndDeviceBusy(v4, v3);
   if ( (*(_BYTE *)(a1 + 17) & 2) != 0 )
   {
     RaidUnitPoFxIdleComponentFromMiniport(v4, *(_DWORD *)(a1 + 748));
@@ -170,7 +170,7 @@ __int64 __fastcall RaidUnitCompleteResetRequest(__int64 a1)
   }
   if ( (qword_1C0093468 & 0x10) != 0 )
   {
-    RaidLogRequestComplete(*(_QWORD *)(v4 + 24), (__int64)v3, v1);
+    RaidLogRequestComplete(*(_QWORD *)(v4 + 24), v3, v1);
   }
   return RaidCompleteRequestEx(v3, 0, v3->IoStatus.Status);
 }

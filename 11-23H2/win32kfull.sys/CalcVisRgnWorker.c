@@ -56,15 +56,15 @@ __int64 __fastcall CalcVisRgnWorker(struct tagWND *a1, HRGN *a2, int a3)
   __int64 v32; // rbx
   float *v33; // r15
   const float *v34; // r14
-  __int32 left; // edx
-  __int32 v36; // ecx
-  __int32 v37; // edx
-  __int32 bottom; // ecx
+  LONG left; // edx
+  LONG v36; // ecx
+  LONG v37; // edx
+  LONG bottom; // ecx
   int v39; // ebx
   int v40; // ebx
   struct tagWND *v41; // rax
-  __int32 v42; // ecx
-  __int32 v43; // edx
+  LONG v42; // ecx
+  LONG v43; // edx
   int v44; // ecx
   struct tagWND *v45; // r12
   int v46; // esi
@@ -131,7 +131,7 @@ __int64 __fastcall CalcVisRgnWorker(struct tagWND *a1, HRGN *a2, int a3)
   __int64 v108; // [rsp+50h] [rbp-B8h]
   __int64 v109; // [rsp+58h] [rbp-B0h]
   __int64 v110; // [rsp+60h] [rbp-A8h] BYREF
-  __m128i v111; // [rsp+68h] [rbp-A0h] BYREF
+  tagRECT v111; // [rsp+68h] [rbp-A0h] BYREF
   __int64 v112; // [rsp+78h] [rbp-90h]
   __int64 *v113; // [rsp+80h] [rbp-88h]
   __int128 v114; // [rsp+88h] [rbp-80h] BYREF
@@ -314,7 +314,7 @@ LABEL_242:
                                                                                              + 288LL) >> 8)) & 0x1FF) == 0) )
       {
         v33 = (float *)((char *)v4 + 224);
-        v111 = *(__m128i *)(v26 + 104);
+        v111 = *(tagRECT *)(v26 + 104);
         goto LABEL_54;
       }
       v31 = GetWindowCoordinateSpaceDpi((const struct tagWND *)v20);
@@ -329,7 +329,7 @@ LABEL_242:
 LABEL_70:
         v40 = 0;
         v41 = v107;
-        v111 = *(__m128i *)(*(_QWORD *)(v20 + 40) + 104LL);
+        v111 = *(tagRECT *)(*(_QWORD *)(v20 + 40) + 104LL);
         v33 = (float *)((char *)v107 + 224);
         if ( v105 )
         {
@@ -346,12 +346,12 @@ LABEL_68:
           v105 = 1;
           v106 = v30;
           v41 = v107;
-          v111 = *(__m128i *)(*(_QWORD *)(v20 + 40) + 104LL);
+          v111 = *(tagRECT *)(*(_QWORD *)(v20 + 40) + 104LL);
           v33 = (float *)((char *)v107 + 224);
 LABEL_71:
           v34 = (const float *)(v20 + 224);
           if ( DpiRectContainsRectWithSubpixel(
-                 &v111,
+                 (__m128i *)&v111,
                  (const float *)(v20 + 224),
                  (const struct tagWND *)v20,
                  (__m128i *)&v124,
@@ -362,8 +362,8 @@ LABEL_71:
           }
           else
           {
-            LogicalToPhysicalInPlaceRectWithSubpixel((const struct tagWND *)v20, v111.m128i_i32, 0LL);
-            PhysicalToLogicalInPlaceRectWithSubpixel(v107, v111.m128i_i32, 0LL);
+            LogicalToPhysicalInPlaceRectWithSubpixel((const struct tagWND *)v20, &v111.left, 0LL);
+            PhysicalToLogicalInPlaceRectWithSubpixel(v107, &v111.left, 0LL);
           }
           if ( v40 )
           {
@@ -373,22 +373,22 @@ LABEL_71:
         }
         v33 = (float *)((char *)v107 + 224);
         v106 = v30;
-        v111 = *(__m128i *)(*(_QWORD *)(v20 + 40) + 104LL);
+        v111 = *(tagRECT *)(*(_QWORD *)(v20 + 40) + 104LL);
       }
 LABEL_54:
-      PhysicalToLogicalInPlaceRect(v19, (unsigned int *)&v111);
+      PhysicalToLogicalInPlaceRect(v19, &v111);
       v34 = (const float *)(v20 + 224);
 LABEL_55:
       left = v124.left;
       v36 = v124.right;
-      if ( v124.left <= v111.m128i_i32[0] )
+      if ( v124.left <= v111.left )
       {
-        left = v111.m128i_i32[0];
+        left = v111.left;
       }
       v124.left = left;
-      if ( v124.right >= v111.m128i_i32[2] )
+      if ( v124.right >= v111.right )
       {
-        v36 = v111.m128i_i32[2];
+        v36 = v111.right;
       }
       v124.right = v36;
       if ( left >= v36 )
@@ -397,14 +397,14 @@ LABEL_55:
       }
       v37 = v124.top;
       bottom = v124.bottom;
-      if ( v124.top <= v111.m128i_i32[1] )
+      if ( v124.top <= v111.top )
       {
-        v37 = v111.m128i_i32[1];
+        v37 = v111.top;
       }
       v124.top = v37;
-      if ( v124.bottom >= v111.m128i_i32[3] )
+      if ( v124.bottom >= v111.bottom )
       {
-        bottom = v111.m128i_i32[3];
+        bottom = v111.bottom;
       }
       v124.bottom = bottom;
       if ( v37 >= bottom )
@@ -415,17 +415,23 @@ LABEL_240:
       }
 LABEL_65:
       v39 = 0;
-      v111 = *(__m128i *)(*(_QWORD *)(v20 + 40) + 88LL);
+      v111 = *(tagRECT *)(*(_QWORD *)(v20 + 40) + 88LL);
       if ( v105 )
       {
-        if ( DpiRectContainsRectWithSubpixel(&v111, v34, (const struct tagWND *)v20, (__m128i *)&v124, v33, v107) )
+        if ( DpiRectContainsRectWithSubpixel(
+               (__m128i *)&v111,
+               v34,
+               (const struct tagWND *)v20,
+               (__m128i *)&v124,
+               v33,
+               v107) )
         {
           v39 = 1;
         }
         else
         {
-          LogicalToPhysicalInPlaceRectWithSubpixel((const struct tagWND *)v20, v111.m128i_i32, 0LL);
-          PhysicalToLogicalInPlaceRectWithSubpixel(v107, v111.m128i_i32, 0LL);
+          LogicalToPhysicalInPlaceRectWithSubpixel((const struct tagWND *)v20, &v111.left, 0LL);
+          PhysicalToLogicalInPlaceRectWithSubpixel(v107, &v111.left, 0LL);
         }
         if ( v39 )
         {
@@ -434,18 +440,18 @@ LABEL_65:
       }
       else
       {
-        PhysicalToLogicalInPlaceRect(v19, (unsigned int *)&v111);
+        PhysicalToLogicalInPlaceRect(v19, &v111);
       }
       v42 = v124.left;
       v43 = v124.right;
-      if ( v124.left <= v111.m128i_i32[0] )
+      if ( v124.left <= v111.left )
       {
-        v42 = v111.m128i_i32[0];
+        v42 = v111.left;
       }
       v124.left = v42;
-      if ( v124.right >= v111.m128i_i32[2] )
+      if ( v124.right >= v111.right )
       {
-        v43 = v111.m128i_i32[2];
+        v43 = v111.right;
       }
       v124.right = v43;
       if ( v42 >= v43 )
@@ -454,14 +460,14 @@ LABEL_65:
       }
       v44 = v124.top;
       right = (unsigned int)v124.bottom;
-      if ( v124.top <= v111.m128i_i32[1] )
+      if ( v124.top <= v111.top )
       {
-        v44 = v111.m128i_i32[1];
+        v44 = v111.top;
       }
       v124.top = v44;
-      if ( v124.bottom >= v111.m128i_i32[3] )
+      if ( v124.bottom >= v111.bottom )
       {
-        right = v111.m128i_u32[3];
+        right = (unsigned int)v111.bottom;
       }
       v124.bottom = right;
       if ( v44 >= (int)right )

@@ -41,7 +41,7 @@ unsigned __int64 __fastcall TlShimInspectConnectRequestComplete(
     }
     TlShimInjectRedirectedPacket(
       v10,
-      a4,
+      (SOCKADDR *)a4,
       v11,
       *(NET_BUFFER_LIST **)a1,
       v8,

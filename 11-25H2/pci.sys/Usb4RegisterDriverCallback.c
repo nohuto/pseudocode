@@ -12,7 +12,9 @@ NTSTATUS __fastcall Usb4RegisterDriverCallback(_IO_REMOVE_LOCK *Context)
   PDRIVER_NOTIFICATION_CALLBACK_ROUTINE CallbackRoutine; // [rsp+50h] [rbp+8h] BYREF
 
   CallbackRoutine = 0LL;
-  PciGetDriverProxyEndpoint(&CallbackRoutine, (__int64)&Usb4NhiDriverNotificationCallback);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&CallbackRoutine,
+    (__int64)Usb4NhiDriverNotificationCallback);
   IoAcquireRemoveLockEx(Context + 1, 0LL, File, 1u, 0x20u);
   result = IoRegisterPlugPlayNotification(
              EventCategoryDeviceInterfaceChange,

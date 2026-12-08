@@ -138,7 +138,10 @@ NTSTATUS __stdcall NtLockFile(
     }
     v17[72] = 1;
     v18 = (struct _FILE_OBJECT *)Object;
-    result = IopSetLockOperationProcess((__int64)Object, (__int64)KeGetCurrentThread()->ApcState.Process, 0);
+    result = IopSetLockOperationProcess(
+               (struct _FILE_OBJECT *)Object,
+               (__int64)KeGetCurrentThread()->ApcState.Process,
+               0);
     if ( result >= 0 )
     {
       if ( Event )

@@ -29,9 +29,9 @@ __int64 __fastcall BroadcastDVRComponent::UpdateCapturingEnabledForProcess(
   char v15; // [rsp+34h] [rbp-14h]
   void *v16; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  volatile signed __int32 *v18; // [rsp+50h] [rbp+8h] BYREF
+  BroadcastDVRComponent *v18; // [rsp+50h] [rbp+8h] BYREF
 
-  v18 = (volatile signed __int32 *)this;
+  v18 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v18);
   v14 = a2;
   v15 = a3;
@@ -39,11 +39,11 @@ __int64 __fastcall BroadcastDVRComponent::UpdateCapturingEnabledForProcess(
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v16);
   v6 = *((_DWORD *)this + 60);
   v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_4b0ee7c27c3136ae97d3cffced6ec7e1_____lambda_4b0ee7c27c3136ae97d3cffced6ec7e1___(
-         &v18,
+         (volatile signed __int32 **)&v18,
          (__int64)&v14);
   v8 = (__int64)*v7;
   *v7 = 0LL;
-  v9 = v18;
+  v9 = (volatile signed __int32 *)v18;
   if ( v18 )
   {
     v18 = 0LL;

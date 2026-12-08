@@ -29,18 +29,18 @@ __int64 __fastcall CTempAppVisualArray::GetItemForObject(
   struct IUnknown *v16; // r8
   int v17; // ebx
   __int64 (__fastcall ***v18)(_QWORD, const struct _GUID *, void **); // rcx
-  struct IUnknown *v20; // [rsp+20h] [rbp-20h] BYREF
+  struct IUnknown v20; // [rsp+20h] [rbp-20h] BYREF
   __int64 v21; // [rsp+28h] [rbp-18h] BYREF
   __int64 v22; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
   __int64 (__fastcall ***v24)(_QWORD, GUID *, __int64 *); // [rsp+78h] [rbp+38h] BYREF
-  struct IUnknown *v25; // [rsp+88h] [rbp+48h] BYREF
+  IUnknownVtbl *v25; // [rsp+88h] [rbp+48h] BYREF
 
   *a4 = 0LL;
   lpVtbl = a2->lpVtbl;
-  v20 = 0LL;
+  v20.lpVtbl = 0LL;
   QueryInterface = lpVtbl->QueryInterface;
-  v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v20);
+  v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v20);
   v11 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))QueryInterface)(
           a2,
           &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513,
@@ -58,7 +58,7 @@ LABEL_12:
     goto LABEL_14;
   }
   v22 = 0LL;
-  v25 = v20;
+  v25 = v20.lpVtbl;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v25);
   v14 = 0LL;
   for ( i = 0LL; i < *((_QWORD *)this + 3); ++i )
@@ -67,7 +67,7 @@ LABEL_12:
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v21);
     v24 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(*((_QWORD *)this + 2) + 8 * i);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v24);
-    v17 = CTempAppVisualFinderByView::Compare(&v25, &v24, v16);
+    v17 = CTempAppVisualFinderByView::Compare((struct IUnknown **)&v25, &v24, v16);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
     if ( !v17 )

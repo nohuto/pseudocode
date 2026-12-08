@@ -30,7 +30,7 @@ __int64 __fastcall BuildReportDescriptor(
   unsigned int v6; // r10d
   unsigned int v7; // r14d
   struct tagUSAGE_PROPERTIES *v8; // r13
-  unsigned int v9; // esi
+  __int64 v9; // rsi
   char v10; // r15
   __int128 v11; // xmm1
   unsigned __int64 v12; // rcx
@@ -81,7 +81,7 @@ __int64 __fastcall BuildReportDescriptor(
   a5 = 0;
   v8 = a3;
   v43 = 0;
-  v9 = 0;
+  LODWORD(v9) = 0;
   v10 = 0;
   v46 = 1;
   v11 = *(_OWORD *)&a3->unit;
@@ -136,14 +136,14 @@ LABEL_31:
       {
         goto LABEL_34;
       }
-      return v9;
+      return (unsigned int)v9;
     }
     if ( v19 == 1 )
     {
       if ( !NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x78707355u)
         || v18 + 16 < v18 )
       {
-        return v9;
+        return (unsigned int)v9;
       }
       v21 = ExAllocatePool2((POOL_FLAGS)(v47 & 0xFFFFFFFFFFFFFFFDuLL), v18 + 16, Tag);
       Pool2 = (__int64)v21;
@@ -161,7 +161,7 @@ LABEL_31:
     }
     if ( v19 != 2 )
     {
-      return v9;
+      return (unsigned int)v9;
     }
     *(_QWORD *)&v49.level = 0LL;
     if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(
@@ -186,7 +186,7 @@ LABEL_31:
     Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v18, v22);
     if ( !Pool2 )
     {
-      return v9;
+      return (unsigned int)v9;
     }
     _InterlockedIncrement64((volatile signed __int64 *)v17 + 16);
     NSInstrumentation::CBackTrace::CBackTrace((PVOID *)BackTrace);
@@ -225,8 +225,8 @@ LABEL_34:
               v26 = *(_OWORD *)&v25->unit;
               *(_OWORD *)&v49.level = *(_OWORD *)&v25->level;
               *(_OWORD *)&v49.unit = v26;
-              v9 = BuildMainItem((unsigned __int8 *)Pool2, v42, &a5, &v49, &v50, v41, &v46, &v43);
-              if ( !v9 )
+              LODWORD(v9) = BuildMainItem((unsigned __int8 *)Pool2, v42, &a5, &v49, &v50, v41, &v46, &v43);
+              if ( !(_DWORD)v9 )
               {
                 goto LABEL_55;
               }
@@ -237,7 +237,7 @@ LABEL_34:
             ++v25;
           }
           while ( v7 < v24 );
-          if ( v9 )
+          if ( (_DWORD)v9 )
           {
             v27 = a5;
             v28 = 0;
@@ -248,11 +248,11 @@ LABEL_34:
             {
               do
               {
-                if ( !v9 )
+                if ( !(_DWORD)v9 )
                 {
                   break;
                 }
-                v9 = CloneLogicalCollection((unsigned __int8 *)Pool2, v42, &a5, v27);
+                LODWORD(v9) = CloneLogicalCollection((unsigned __int8 *)Pool2, v42, &a5, v27);
                 ++v28;
               }
               while ( v28 < v29 );
@@ -268,8 +268,8 @@ LABEL_34:
                 v33 = *(_OWORD *)&v8->unit;
                 *(_OWORD *)&v51.level = *(_OWORD *)&v8->level;
                 *(_OWORD *)&v51.unit = v33;
-                v9 = BuildMainItem((unsigned __int8 *)Pool2, v42, &a5, &v51, &v50, v41, &v46, &v43);
-                if ( !v9 )
+                LODWORD(v9) = BuildMainItem((unsigned __int8 *)Pool2, v42, &a5, &v51, &v50, v41, &v46, &v43);
+                if ( !(_DWORD)v9 )
                 {
                   goto LABEL_55;
                 }
@@ -280,7 +280,7 @@ LABEL_34:
               ++v8;
             }
             while ( v31 < v32 );
-            if ( v9 )
+            if ( (_DWORD)v9 )
             {
               if ( (v30 & 7) != 0 )
               {
@@ -309,12 +309,12 @@ LABEL_34:
         }
 LABEL_55:
         NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)Pool2);
-        return v9;
+        return (unsigned int)v9;
       }
     }
     _InterlockedAdd64((volatile signed __int64 *)v17 + 17, 1uLL);
     _lambda_fbf80a8de0504b0922e6810f5f982d9a_::_lambda_invoker_cdecl_<void *>((PVOID)Pool2);
-    return v9;
+    return (unsigned int)v9;
   }
   return 0LL;
 }

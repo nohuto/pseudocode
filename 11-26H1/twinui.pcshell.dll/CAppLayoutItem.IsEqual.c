@@ -33,8 +33,8 @@ _BOOL8 __fastcall CAppLayoutItem::IsEqual(
   __int64 *v14; // rax
   const struct APPLICATION_VIEW_DATA *v15; // r8
   __int64 v17; // [rsp+20h] [rbp-39h] BYREF
-  unsigned __int64 v18; // [rsp+28h] [rbp-31h] BYREF
-  unsigned __int64 v19; // [rsp+30h] [rbp-29h] BYREF
+  struct IUnknown v18; // [rsp+28h] [rbp-31h] BYREF
+  struct IUnknown v19; // [rsp+30h] [rbp-29h] BYREF
   RTL_SRWLOCK *v20; // [rsp+38h] [rbp-21h] BYREF
   RTL_SRWLOCK *v21; // [rsp+40h] [rbp-19h] BYREF
   RECT rc2; // [rsp+48h] [rbp-11h] BYREF
@@ -47,19 +47,19 @@ _BOOL8 __fastcall CAppLayoutItem::IsEqual(
   Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v17);
   if ( v5((struct IAppLayoutItem *)a2, &GUID_972224dc_7815_4df5_9adc_96bd3e7902fd, &v17) >= 0 )
   {
-    v19 = 0LL;
-    v18 = 0LL;
+    v19.lpVtbl = 0LL;
+    v18.lpVtbl = 0LL;
     v6 = (int (__fastcall *)(char *, GUID *, __int64 *))**((_QWORD **)this - 1);
-    v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v19);
+    v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v19);
     if ( v6((char *)this - 8, &GUID_00000000_0000_0000_c000_000000000046, v7) >= 0 )
     {
       v8 = **a2;
-      v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v18);
+      v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v18);
       if ( v8((struct IAppLayoutItem *)a2, &GUID_00000000_0000_0000_c000_000000000046, v9) >= 0 )
       {
         v21 = 0LL;
         v20 = 0LL;
-        if ( v18 > v19 )
+        if ( v18.lpVtbl > v19.lpVtbl )
         {
           v11 = (RTL_SRWLOCK *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v17 + 56LL))(v17);
           Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&rc2, v11);
@@ -80,7 +80,7 @@ _BOOL8 __fastcall CAppLayoutItem::IsEqual(
             &v21,
             (RTL_SRWLOCK **)&rc2);
           wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&rc2);
-          if ( v19 != v18 )
+          if ( v19.lpVtbl != v18.lpVtbl )
           {
             v10 = (RTL_SRWLOCK *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v17 + 56LL))(v17);
             Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&rc2, v10);
@@ -101,7 +101,7 @@ _BOOL8 __fastcall CAppLayoutItem::IsEqual(
           *(_QWORD *)&rc2.left = 0LL;
           v12 = v17;
           v13 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v17 + 32LL);
-          v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&rc2.left);
+          v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&rc2);
           if ( v13(v12, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v14) >= 0 )
           {
             v4 = SHIsSameObject(*(struct IUnknown **)&rc2.left, *((struct IUnknown **)this + 5));

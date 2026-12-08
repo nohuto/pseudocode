@@ -188,7 +188,7 @@ __int64 __fastcall xxxSendMessageCallback(
       LODWORD(v49) = a7;
       v34 = v48;
     }
-    return xxxBroadcastMessageEx(0LL, v10, a3, v12, (__int64)v34, a8, 0);
+    return xxxBroadcastMessageEx(0LL, v10, a3, (ULONG_PTR *)a4, v12, (union tagBROADCASTMSG *)v34, a8, 0);
   }
   else
   {
@@ -242,7 +242,16 @@ __int64 __fastcall xxxSendMessageCallback(
         v27 = v48;
       }
       LODWORD(BugCheckParameter4) = 0;
-      return xxxInterSendMsgEx((struct tagWND *)a1, v10, BugCheckParameter4, a1[2], (__int64)v27, a8, a9);
+      return xxxInterSendMsgEx(
+               (_SLIST_HEADER **)a1,
+               v10,
+               a3,
+               (void **)a4,
+               BugCheckParameter4,
+               (_SLIST_HEADER *)a1[2],
+               (__int64)v27,
+               a8,
+               a9);
     }
     else
     {

@@ -569,7 +569,7 @@ LABEL_34:
   if ( (unsigned int)GreGetClipBox((__int64)DCEx, a2 + 12, 1LL) != 1 )
   {
     if ( *(char *)(*(_QWORD *)(*((_QWORD *)hWnd + 17) + 8LL) + 8LL) >= 0
-      || (GetRect((const struct tagWND *)hWnd, (__int64)&rcSrc2, 17),
+      || (GetRect((const struct tagWND *)hWnd, &rcSrc2, 17),
           IntersectRect((LPRECT)(a2 + 12), (const RECT *)(a2 + 12), &rcSrc2)) )
     {
       if ( v39 )

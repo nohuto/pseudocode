@@ -36,7 +36,7 @@ __int64 __fastcall CDefView::RefreshObject(IShellFolder **this, const ITEMIDLIST
     {
       ItemAndIndex = -2147467259;
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v8);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v8);
   }
   return (unsigned int)ItemAndIndex;
 }

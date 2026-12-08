@@ -119,7 +119,7 @@ LABEL_25:
   a3[2] = *(struct _D3DDDI_RATIONAL *)(v12 + 152);
   a3[3].Numerator = (int)(*(_DWORD *)(v12 + 120) << 29) >> 29;
   a3[3].Denominator = v22;
-  ConvertDMMScalingToGdiScaling(v24, &a3[4]);
+  ConvertDMMScalingToGdiScaling(v24, a3 + 4);
   a3[7] = DMMVIDEOSIGNALMODE::GetPresentationVSync((const struct _D3DKMDT_VIDEO_SIGNAL_INFO *)(v12 + 72));
   a3[8] = *(struct _D3DDDI_RATIONAL *)(v12 + 144);
   a3[9].Numerator = *(_DWORD *)(v12 + 160);

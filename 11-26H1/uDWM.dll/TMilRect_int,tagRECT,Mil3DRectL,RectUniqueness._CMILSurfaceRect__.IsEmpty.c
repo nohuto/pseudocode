@@ -11,7 +11,7 @@
  *     <none>
  */
 
-bool __fastcall TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(_DWORD *a1)
+bool __fastcall TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(struct tagRECT *a1)
 {
-  return a1[2] <= *a1 || a1[3] <= a1[1];
+  return a1->right <= a1->left || a1->bottom <= a1->top;
 }

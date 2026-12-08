@@ -54,7 +54,7 @@ __int64 __fastcall PolicyConfigGetPropertyValue(__int64 a1, __int64 a2, unsigned
   v23 = 0;
   if ( (unsigned int)v6 >= 0x3E8 )
   {
-    ThreadpoolTimer = CreateThreadpoolTimer(CWatchdogTimer<1>::TimerCallback, pv, 0LL);
+    ThreadpoolTimer = CreateThreadpoolTimer((PTP_TIMER_CALLBACK)CWatchdogTimer<1>::TimerCallback, pv, 0LL);
     pv[0] = ThreadpoolTimer;
     if ( ThreadpoolTimer )
     {

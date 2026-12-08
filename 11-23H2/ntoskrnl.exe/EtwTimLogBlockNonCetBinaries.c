@@ -122,7 +122,7 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   v67 = v13;
   v69 = 0;
   v68 = v12;
-  EtwpQueryProcessCommandLine(a2, (__int64)&v40[1]);
+  EtwpQueryProcessCommandLine(a2, (UNICODE_STRING *)&v40[1]);
   v14 = LOWORD(v40[1]);
   v15 = (void *)v40[2];
   v71 = 2LL;
@@ -217,7 +217,13 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
     v63 = 4LL;
     v40[0] = 0x1000000LL;
     v65 = 8LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140C066C0, byte_140035BE9, 0LL, 0LL, 14, v41);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140C066C0,
+      (unsigned __int8 *)byte_140035BE9,
+      0LL,
+      0LL,
+      0xEu,
+      (PEVENT_DATA_DESCRIPTOR)v41);
   }
   if ( v15 )
   {

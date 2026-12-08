@@ -218,7 +218,7 @@ LABEL_17:
     {
       goto LABEL_20;
     }
-    if ( PnpStringFromGuid((int *)Source2, v49) < 0 )
+    if ( PnpStringFromGuid((GUID *)Source2, v49) < 0 )
     {
 LABEL_71:
       *(_QWORD *)v42 = 0LL;

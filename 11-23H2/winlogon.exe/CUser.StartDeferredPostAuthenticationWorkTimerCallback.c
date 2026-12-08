@@ -17,10 +17,10 @@ void __fastcall CUser::StartDeferredPostAuthenticationWorkTimerCallback(
         PVOID Context,
         PTP_TIMER Timer)
 {
-  CUser *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   int DWORD; // eax
   bool v6; // sf
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   _TP_WAIT *v8; // rcx
   void *v9; // rdx
   _TP_WAIT *v10; // rcx
@@ -29,16 +29,16 @@ void __fastcall CUser::StartDeferredPostAuthenticationWorkTimerCallback(
   unsigned int v13; // [rsp+48h] [rbp+10h] BYREF
 
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x77u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x77u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
       v4 = WPP_GLOBAL_Control;
     }
-    if ( v4 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v4 + 28) & 0x20) != 0 && *((_BYTE *)v4 + 25) >= 4u )
+    if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 0x20) != 0 && v4->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)v4 + 2), 0x78u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(v4->Logger, 0x78u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
   }
   CUser::UpdateProfileFromLsaLogonSession((_LUID *)Context);
@@ -65,11 +65,11 @@ void __fastcall CUser::StartDeferredPostAuthenticationWorkTimerCallback(
   }
   if ( v13 == 1 && (unsigned int)CUser::IsSmartCardLogon((CUser *)Context) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x79u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x79u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     WinlogonProvider::SkipPasswordExpiryRemindersForScLogon();
     return;
@@ -79,29 +79,29 @@ void __fastcall CUser::StartDeferredPostAuthenticationWorkTimerCallback(
     goto LABEL_15;
   }
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0 || WPP_GLOBAL_Control->Level < 4u )
     {
 LABEL_16:
-      if ( v7 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x20) != 0 && *((_BYTE *)v7 + 25) >= 4u )
+      if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x20) != 0 && v7->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)v7 + 2), 0x7Bu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+        WPP_SF_(v7->Logger, 0x7Bu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
       }
       goto LABEL_20;
     }
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x7Au, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x7Au, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
 LABEL_15:
     v7 = WPP_GLOBAL_Control;
     goto LABEL_16;
   }
 LABEL_20:
   CUser::NotifyPasswordExpirationIfNecessary((CUser *)Context);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x7Cu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x7Cu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   v8 = (_TP_WAIT *)*((_QWORD *)Context + 39);
   if ( v8 )

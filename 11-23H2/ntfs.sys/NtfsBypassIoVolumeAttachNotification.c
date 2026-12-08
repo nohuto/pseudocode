@@ -52,7 +52,7 @@ LABEL_15:
           ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v3 + 32));
           ExRundownCompleted((PEX_RUNDOWN_REF)(v3 + 32));
         }
-        NtfsCopyUnicodeStringFromCountedString(v3 + 112, a3->Buffer, a3->Length, 0);
+        NtfsCopyUnicodeStringFromCountedString((UNICODE_STRING *)(v3 + 112), a3->Buffer, a3->Length, 0);
       }
       goto LABEL_15;
     }

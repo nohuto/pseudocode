@@ -16,7 +16,6 @@ void __stdcall KeInvalidateRangeAllCaches(PVOID BaseAddress, ULONG Length)
 {
   unsigned __int8 CurrentIrql; // bl
   struct _KPRCB *CurrentPrcb; // rsi
-  __int64 v6; // rdx
 
   if ( Length >= KiLargestCacheSize )
   {
@@ -34,16 +33,14 @@ void __stdcall KeInvalidateRangeAllCaches(PVOID BaseAddress, ULONG Length)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 12);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v6 = 1LL;
     if ( (unsigned int)KeNumberProcessors_0 > 1 )
     {
-      KiIpiSendRequest((__int64)CurrentPrcb, 1, 0LL, 0LL, 7LL);
-      KiIpiWaitForRequestBarrier((__int64)CurrentPrcb);
+      KiIpiSendRequest(CurrentPrcb, 1, 0LL, 0LL, 7LL);
+      KiIpiWaitForRequestBarrier(CurrentPrcb);
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v6) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
     KeInvalidateRangeAllCachesNoIpi((__int64)BaseAddress, Length);

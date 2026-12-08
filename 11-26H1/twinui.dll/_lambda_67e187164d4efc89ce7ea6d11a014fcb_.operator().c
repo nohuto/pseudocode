@@ -59,5 +59,5 @@ void __fastcall lambda_67e187164d4efc89ce7ea6d11a014fcb_::operator()(__int64 a1)
       (const char *)(unsigned int)v4,
       v6[0]);
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v6);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v6);
 }

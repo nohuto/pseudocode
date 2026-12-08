@@ -26,7 +26,7 @@ __int64 __fastcall MiDeleteVadAwePtes(__int64 a1, unsigned __int64 a2, int a3)
   unsigned __int64 v14; // r10
   __int64 v15; // r11
   __int64 v16; // r8
-  _QWORD *v17; // r11
+  unsigned __int64 v17; // r11
   _QWORD *v18; // rdx
   __int64 v19; // rax
   __int64 v20; // rcx
@@ -43,7 +43,7 @@ __int64 __fastcall MiDeleteVadAwePtes(__int64 a1, unsigned __int64 a2, int a3)
   __int128 *v32; // [rsp+30h] [rbp-78h]
   __int128 v33; // [rsp+40h] [rbp-68h] BYREF
   __int64 v34; // [rsp+50h] [rbp-58h]
-  unsigned int v36; // [rsp+B8h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v36; // [rsp+B8h] [rbp+10h] BYREF
   int v37; // [rsp+C0h] [rbp+18h]
   __int64 v38; // [rsp+C8h] [rbp+20h]
 
@@ -96,7 +96,7 @@ __int64 __fastcall MiDeleteVadAwePtes(__int64 a1, unsigned __int64 a2, int a3)
           v10 = 1LL;
           break;
         }
-        v36 = 0;
+        v36.Value = 0;
         _InterlockedOr(v29, 0);
         while ( _bittest(&KiTbFlushTimeStamp, 0) )
         {
@@ -123,8 +123,8 @@ __int64 __fastcall MiDeleteVadAwePtes(__int64 a1, unsigned __int64 a2, int a3)
       v16 = 8LL;
       v15 = 1LL;
     }
-    v17 = (_QWORD *)(a2 + 16 * v15);
-    if ( (unsigned __int64)(v17 - 1) <= v14 )
+    v17 = a2 + 16 * v15;
+    if ( v17 - 8 <= v14 )
     {
       v18 = (_QWORD *)(v16 + a2);
       do
@@ -135,9 +135,9 @@ __int64 __fastcall MiDeleteVadAwePtes(__int64 a1, unsigned __int64 a2, int a3)
         }
         ++v13;
         v19 = v10 + 1;
-        v18 = v17;
+        v18 = (_QWORD *)v17;
         v20 = 15LL;
-        v17 = (_QWORD *)((char *)v17 + v16);
+        v17 += v16;
         if ( !v10 )
         {
           v19 = 0LL;

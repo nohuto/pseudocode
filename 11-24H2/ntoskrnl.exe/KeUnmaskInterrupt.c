@@ -19,7 +19,7 @@ __int64 __fastcall KeUnmaskInterrupt(__int64 *a1, unsigned __int8 a2, _DWORD *a3
   unsigned int v13; // edx
 
   v6 = 0;
-  IsInterruptTypeSecondary = KiIsInterruptTypeSecondary(a3);
+  IsInterruptTypeSecondary = KiIsInterruptTypeSecondary((_KEVENT *)a3);
   for ( i = 0; i < a2; ++i )
   {
     v9 = a1[i];

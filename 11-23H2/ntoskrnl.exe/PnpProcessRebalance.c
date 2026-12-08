@@ -48,7 +48,7 @@ __int64 __fastcall PnpProcessRebalance(__int64 a1)
     --CurrentThread->KernelApcDisable;
     KeWaitForSingleObject(&PpRegistrySemaphore, DelayExecution, 0, 0, 0LL);
     v6 = PnpRebalance((ULONG_PTR)v3, 0LL, 0, v4);
-    KeReleaseSemaphoreEx((__int64)&PpRegistrySemaphore, 0, 1);
+    KeReleaseSemaphoreEx(&PpRegistrySemaphore, 0, 1);
     KeLeaveCriticalRegion();
     if ( v6 >= 0 )
     {

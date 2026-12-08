@@ -74,9 +74,9 @@ __int64 __fastcall CPreComputeContext::PostSubgraph(CPreComputeContext *this, co
   int v21; // r8d
   int v22; // ecx
   int v23; // ecx
-  __int64 v24; // rbx
-  __int64 v25; // rdi
-  __int64 v26; // r12
+  CVisual ***v24; // rbx
+  CVisual ***v25; // rdi
+  CVisual **v26; // r12
   _QWORD *v27; // rsi
   ULONGLONG v28; // rdi
   CPreComputeContext *v29; // r15
@@ -611,13 +611,13 @@ LABEL_21:
       return v165;
     }
   }
-  v24 = *(_QWORD *)this;
-  v25 = *((_QWORD *)this + 1);
+  v24 = *(CVisual ****)this;
+  v25 = (CVisual ***)*((_QWORD *)this + 1);
   while ( v24 != v25 )
   {
-    v26 = *(_QWORD *)(v24 + 432);
+    v26 = v24[54];
     v27 = 0LL;
-    if ( (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v26 + 184LL))(v26) )
+    if ( (*((unsigned __int8 (__fastcall **)(CVisual **))*v26 + 23))(v26) )
     {
       v27 = (_QWORD *)(v5 + 336);
     }
@@ -643,7 +643,7 @@ LABEL_21:
           v55 = (_QWORD *)*v54;
           if ( (_QWORD *)*v54 != v54 )
           {
-            while ( v55[4] != v26 )
+            while ( (CVisual **)v55[4] != v26 )
             {
               v55 = (_QWORD *)*v55;
               if ( v55 == v54 )
@@ -659,23 +659,23 @@ LABEL_21:
 LABEL_36:
     if ( *((_BYTE *)v27 + 8) )
     {
-      v68 = *(_DWORD *)(v24 + 360);
+      v68 = *((_DWORD *)v24 + 90);
       if ( v68 )
       {
-        *(_DWORD *)(v24 + 360) = v68 - 1;
+        *((_DWORD *)v24 + 90) = v68 - 1;
       }
       *((_BYTE *)v27 + 8) = 0;
     }
     if ( *((_BYTE *)v27 + 9) )
     {
-      v69 = *(_DWORD *)(v24 + 392);
+      v69 = *((_DWORD *)v24 + 98);
       if ( v69 )
       {
-        *(_DWORD *)(v24 + 392) = v69 - 1;
+        *((_DWORD *)v24 + 98) = v69 - 1;
       }
       *((_BYTE *)v27 + 9) = 0;
     }
-    v24 += 456LL;
+    v24 += 57;
   }
   v28 = v234.Ptr;
   v29 = v237[0];
@@ -1502,7 +1502,7 @@ LABEL_67:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_P3D_BUILDING_BSPTREE_Stop,
       v191,
       1u,
@@ -1510,7 +1510,7 @@ LABEL_67:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_P3D_BUILDING_POLYGONLIST_Start,
         v192,
         1u,
@@ -1546,7 +1546,7 @@ LABEL_67:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_P3D_BUILDING_POLYGONLIST_Stop,
         v197,
         1u,

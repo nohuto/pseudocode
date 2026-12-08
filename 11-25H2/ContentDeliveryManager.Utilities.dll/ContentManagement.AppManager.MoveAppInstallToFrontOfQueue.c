@@ -25,11 +25,11 @@ __int64 __fastcall ContentManagement::AppManager::MoveAppInstallToFrontOfQueue(
   int v12; // eax
   __int64 v13; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v16; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v16; // [rsp+30h] [rbp+8h] BYREF
   struct Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager *v17; // [rsp+48h] [rbp+20h] BYREF
 
   v17 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
   AppInstallManager = ContentManagement::AppManager::GetAppInstallManager(this - 6, &v17);
   v10 = AppInstallManager;
   if ( AppInstallManager >= 0 )
@@ -37,14 +37,17 @@ __int64 __fastcall ContentManagement::AppManager::MoveAppInstallToFrontOfQueue(
     HasStoreAppInstallCapability = ContentManagement::EnsureCallingProcessHasStoreAppInstallCapability(v8, v7, v9);
     if ( HasStoreAppInstallCapability >= 0 )
     {
-      v16 = 0LL;
+      v16.Reserved.Reserved1 = 0LL;
       v12 = Microsoft::WRL::ComPtr<Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager>::As<Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager3>(
               (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v17,
-              &v16);
+              (__int64 *)&v16);
       v10 = v12;
       if ( v12 >= 0 )
       {
-        v12 = (*(__int64 (__fastcall **)(__int64, HSTRING, HSTRING))(*(_QWORD *)v16 + 104LL))(v16, a2, a3);
+        v12 = (*(__int64 (__fastcall **)(PVOID, HSTRING, HSTRING))(*(_QWORD *)v16.Reserved.Reserved1 + 104LL))(
+                v16.Reserved.Reserved1,
+                a2,
+                a3);
         v10 = v12;
         if ( v12 >= 0 )
         {
@@ -79,6 +82,6 @@ __int64 __fastcall ContentManagement::AppManager::MoveAppInstallToFrontOfQueue(
       (const char *)(unsigned int)AppInstallManager);
   }
 LABEL_11:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
   return v10;
 }

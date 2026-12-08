@@ -14,7 +14,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded_::_1_::dtor_12(__int64
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 112) &= ~1u;
-    return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(_QWORD *)(a2 + 32));
+    return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(struct IUnknown **)(a2 + 32));
   }
   return result;
 }

@@ -16,62 +16,62 @@
  *     PsGetServerSiloGlobals
  */
 
-void ExShutdownSystem()
+void ExShutdownSystem(__int64 a1)
 {
-  int v0; // edx
-  BOOLEAN v1; // cl
+  int v1; // edx
+  BOOLEAN v2; // cl
   _QWORD *ServerSiloGlobals; // rbx
-  struct _KLOCK_ENTRIES *v3; // r9
-  void *v4; // rcx
+  struct _KLOCK_ENTRIES *v4; // r9
   void *v5; // rcx
-  AutoBoost *v6; // rax
-  void *v7; // rdx
-  signed __int8 v8; // cf
-  AutoBoost *v9; // rbx
-  signed __int64 v10; // r8
-  ULONG_PTR v11; // rtt
+  void *v6; // rcx
+  AutoBoost *v7; // rax
+  void *v8; // rdx
+  signed __int8 v9; // cf
+  AutoBoost *v10; // rbx
+  signed __int64 v11; // r8
+  ULONG_PTR v12; // rtt
 
   ServerSiloGlobals = PsGetServerSiloGlobals(0LL);
-  if ( v0 )
+  if ( v1 )
   {
-    if ( v0 == 1 && (PopShutdownCleanly & 2) != 0 )
+    if ( v1 == 1 && (PopShutdownCleanly & 2) != 0 )
     {
-      ExSwapinWorkerThreads(v1);
+      ExSwapinWorkerThreads(v2);
     }
   }
   else
   {
     ExpRecordShutdownTime();
-    v4 = (void *)ServerSiloGlobals[107];
+    v5 = (void *)ServerSiloGlobals[107];
     ExpTooLateForErrors = 1;
     ExpShuttingDown = 1;
-    if ( v4 )
-    {
-      ObfDereferenceObject(v4);
-      ServerSiloGlobals[107] = 0LL;
-    }
-    v5 = (void *)ServerSiloGlobals[106];
     if ( v5 )
     {
-      ObfDereferenceObjectWithTag(v5, 'eHxE');
+      ObfDereferenceObject(v5);
+      ServerSiloGlobals[107] = 0LL;
+    }
+    v6 = (void *)ServerSiloGlobals[106];
+    if ( v6 )
+    {
+      ObfDereferenceObjectWithTag(v6, 'eHxE');
       ServerSiloGlobals[106] = 0LL;
     }
-    v6 = (AutoBoost *)KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL, 0LL, v3);
-    v8 = _interlockedbittestandset64((volatile signed __int32 *)&ExpKeyManipLock, 0LL);
-    v9 = v6;
-    if ( v8 )
-    {
-      ExfAcquirePushLockExclusiveEx(&ExpKeyManipLock, v6, (struct _KTHREAD *)&ExpKeyManipLock);
-    }
+    v7 = (AutoBoost *)KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL, 0LL, v4);
+    v9 = _interlockedbittestandset64((volatile signed __int32 *)&ExpKeyManipLock, 0LL);
+    v10 = v7;
     if ( v9 )
+    {
+      ExfAcquirePushLockExclusiveEx(&ExpKeyManipLock, v7, (struct _KTHREAD *)&ExpKeyManipLock);
+    }
+    if ( v10 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v9, v7);
+        AutoBoost::KiAbpPostAcquire(v10, v8);
       }
       else
       {
-        *((_BYTE *)v9 + 10) = 1;
+        *((_BYTE *)v10 + 10) = 1;
       }
     }
     if ( ExpControlKey )
@@ -95,16 +95,16 @@ void ExShutdownSystem()
       ExpSetupKey = 0LL;
     }
     _m_prefetchw(&ExpKeyManipLock);
-    v10 = ExpKeyManipLock - 16;
+    v11 = ExpKeyManipLock - 16;
     if ( ExpKeyManipLock >> 4 <= 1 )
     {
-      v10 = 0LL;
+      v11 = 0LL;
     }
     if ( (ExpKeyManipLock & 2) != 0
-      || (v11 = ExpKeyManipLock,
-          v11 != _InterlockedCompareExchange64((volatile signed __int64 *)&ExpKeyManipLock, v10, ExpKeyManipLock)) )
+      || (v12 = ExpKeyManipLock,
+          v12 != _InterlockedCompareExchange64((volatile signed __int64 *)&ExpKeyManipLock, v11, ExpKeyManipLock)) )
     {
-      ExfReleasePushLock(&ExpKeyManipLock);
+      ExfReleasePushLock((struct _LIST_ENTRY *)&ExpKeyManipLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpKeyManipLock);
   }

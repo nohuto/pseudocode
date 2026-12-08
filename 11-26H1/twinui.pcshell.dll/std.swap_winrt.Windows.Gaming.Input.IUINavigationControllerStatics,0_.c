@@ -19,7 +19,7 @@ __int64 *__fastcall std::swap<winrt::Windows::Gaming::Input::IUINavigationContro
   v2 = *a1;
   v5[0] = *a1;
   *a1 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, (struct IUnknown *)a2);
   result = v5;
   if ( a2 == v5 )
   {

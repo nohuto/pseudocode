@@ -21,7 +21,7 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
 
   v9 = 0;
   v2 = a2 << 7;
-  KiAcquireProcessLockExclusive(a1, &v9);
+  KiAcquireProcessLockExclusive((struct _KPROCESS *)a1, &v9);
   v4 = *(_DWORD *)(a1 + 136);
   do
   {
@@ -36,5 +36,5 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
   while ( v6 != v4 );
   KiUpdateProcessThreadQos(a1);
   LOBYTE(v7) = v9;
-  return KiReleaseProcessLockExclusive(a1, v7);
+  return KiReleaseProcessLockExclusive((struct _KPROCESS *)a1, v7);
 }

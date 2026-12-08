@@ -15,7 +15,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
 {
   __int64 v3; // rbx
   __int64 result; // rax
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = a1 + 32;
   if ( !a1 )
@@ -30,8 +30,8 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
         (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v3,
         a2,
         a3);
-      v5 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v3, &v5);
+      v5.lpVtbl = 0LL;
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v3, &v5);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
     }
     result = 0LL;

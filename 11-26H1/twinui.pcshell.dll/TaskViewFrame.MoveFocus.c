@@ -19,8 +19,8 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
   __int64 *v4; // rcx
   const char *v5; // r9
   struct IUnknown *v6; // rdx
-  __int64 *LastFocusableElement; // rax
-  __int64 *FirstFocusableElement; // rax
+  struct IUnknown *LastFocusableElement; // rax
+  struct IUnknown *FirstFocusableElement; // rax
   __int64 *v9; // rax
   __int64 result; // rax
   void (__fastcall ***v11)(_QWORD, void *, __int64 **); // [rsp+20h] [rbp-18h] BYREF
@@ -51,9 +51,9 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
         {
           v14 = 0LL;
         }
-        LastFocusableElement = (__int64 *)winrt::Windows::UI::Xaml::Input::FocusManager::FindLastFocusableElement(
-                                            (const struct winrt::Windows::UI::Xaml::DependencyObject *)v12,
-                                            (__int64 *)&v14);
+        LastFocusableElement = (struct IUnknown *)winrt::Windows::UI::Xaml::Input::FocusManager::FindLastFocusableElement(
+                                                    (const struct winrt::Windows::UI::Xaml::DependencyObject *)v12,
+                                                    (__int64 *)&v14);
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v15, LastFocusableElement);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v12);
       }
@@ -69,9 +69,9 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
         {
           v14 = 0LL;
         }
-        FirstFocusableElement = (__int64 *)winrt::Windows::UI::Xaml::Input::FocusManager::FindFirstFocusableElement(
-                                             (const struct winrt::Windows::UI::Xaml::DependencyObject *)v12,
-                                             (__int64 *)&v14);
+        FirstFocusableElement = (struct IUnknown *)winrt::Windows::UI::Xaml::Input::FocusManager::FindFirstFocusableElement(
+                                                     (const struct winrt::Windows::UI::Xaml::DependencyObject *)v12,
+                                                     (__int64 *)&v14);
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v15, FirstFocusableElement);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v12);
       }

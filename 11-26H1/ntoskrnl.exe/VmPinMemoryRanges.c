@@ -29,7 +29,7 @@ __int64 __fastcall VmPinMemoryRanges(
 {
   struct _KLOCK_ENTRIES *v8; // r9
   unsigned __int64 v9; // r14
-  unsigned __int64 *v10; // r13
+  unsigned __int64 v10; // r13
   unsigned __int64 *v11; // rdi
   signed int v12; // ebx
   unsigned __int64 *v13; // rsi
@@ -79,7 +79,7 @@ __int64 __fastcall VmPinMemoryRanges(
     v32 = 0LL;
   }
   v9 = a3;
-  v10 = (unsigned __int64 *)(a1 + 16 * a3);
+  v10 = a1 + 16 * a3;
   v29 = a2;
   v27 = 0;
   v11 = (unsigned __int64 *)a1;
@@ -105,10 +105,10 @@ __int64 __fastcall VmPinMemoryRanges(
       *((_BYTE *)v16 + 10) = 1;
     }
   }
-  if ( a1 >= (unsigned __int64)v10 )
+  if ( a1 >= v10 )
   {
 LABEL_22:
-    if ( v11 == v10 )
+    if ( v11 == (unsigned __int64 *)v10 )
     {
       v20 = a5;
       goto LABEL_28;
@@ -150,7 +150,7 @@ LABEL_22:
         v11 += 2 * v9;
         v29 += v9;
       }
-      if ( v11 >= v10 )
+      if ( (unsigned __int64)v11 >= v10 )
       {
         goto LABEL_22;
       }

@@ -54,10 +54,10 @@ __int64 __fastcall Windows::Internal::AsyncWindowOperation::CWindowData::Disable
     *(_QWORD *)&v12.Data1 = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
     if ( (int)CallerIdentity::GetCoreApplicationViewForWindow((CallerIdentity *)this[7], v5, &v12, v6) >= 0
-      && (*(int (__fastcall **)(_QWORD, unsigned __int64, char *))(**(_QWORD **)&v12.Data1 + 88LL))(
+      && (*(int (__fastcall **)(_QWORD, unsigned __int64, HWND *))(**(_QWORD **)&v12.Data1 + 88LL))(
            *(_QWORD *)&v12.Data1,
            (unsigned __int64)(this + 1) & -(__int64)(this != (HWND *)8),
-           (char *)this + 88) >= 0 )
+           this + 11) >= 0 )
     {
       *(_QWORD *)v12.Data4 = 0LL;
       Data4 = v12.Data4;
@@ -76,7 +76,7 @@ __int64 __fastcall Windows::Internal::AsyncWindowOperation::CWindowData::Disable
           v8,
           &GUID_00000037_0000_0000_c000_000000000046,
           &v13,
-          (int *)&Data4);
+          (_FILETIME *)&Data4);
       }
       Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)v12.Data4);
     }

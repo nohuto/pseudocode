@@ -186,7 +186,7 @@ LABEL_22:
       v11 = PsOpenProcess(
               (unsigned __int64)&v31,
               DesiredAccess,
-              (__int64)&v32,
+              &v32,
               (__int128 *)((char *)&Destination + 8),
               0,
               PreviousMode);

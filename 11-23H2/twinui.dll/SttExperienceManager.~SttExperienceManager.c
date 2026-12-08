@@ -39,7 +39,7 @@ void __fastcall SttExperienceManager::~SttExperienceManager(SttExperienceManager
   }
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 328));
   std::vector<StoredMessage>::_Tidy((__int64 *)this + 38);
-  std::vector<Microsoft::WRL::ComPtr<SttInternal::IInternalMessageReceivedListener>>::_Tidy((__int64 *)this + 35);
+  std::vector<Microsoft::WRL::ComPtr<SttInternal::IInternalMessageReceivedListener>>::_Tidy((HSTRING_HEADER *)((char *)this + 280));
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)this + 30);
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)this + 29);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 28);

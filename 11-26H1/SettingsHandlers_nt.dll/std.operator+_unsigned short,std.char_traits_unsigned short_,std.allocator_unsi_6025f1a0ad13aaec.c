@@ -10,15 +10,15 @@
  *     ?insert@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@_KQEBG0@Z
  */
 
-__int64 __fastcall std::operator+<unsigned short>(__int64 a1, __int64 a2)
+__int64 __fastcall std::operator+<unsigned short>(__int64 a1, __int64 a2, __int64 a3)
 {
-  char *v3; // rax
-  __int64 v4; // rdx
-  void **v5; // r10
-  void **v6; // rax
+  char *v4; // rax
+  __int64 v5; // rdx
+  void **v6; // r10
+  void **v7; // rax
 
-  v3 = (char *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
-  v6 = std::wstring::insert(v5, v4, v3, *(_QWORD *)(v4 + 16));
-  std::wstring::wstring(a1, (__int64)v6);
+  v4 = (char *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
+  v7 = std::wstring::insert(v6, v5, v4, *(_QWORD *)(v5 + 16));
+  std::wstring::wstring(a1, (__int64)v7);
   return a1;
 }

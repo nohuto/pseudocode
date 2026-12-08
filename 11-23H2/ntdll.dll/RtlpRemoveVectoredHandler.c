@@ -29,13 +29,13 @@ __int64 __fastcall RtlpRemoveVectoredHandler(void **a1, unsigned int a2)
   int v17; // ecx
 
   v4 = 3LL * a2;
-  v5 = (void **)(&LdrpVectorHandlerList + 3 * a2 + 1);
-  RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)*(&LdrpVectorHandlerList + 3 * a2));
+  v5 = (void **)&LdrpVectorHandlerList[3 * a2 + 1];
+  RtlAcquireSRWLockExclusive(LdrpVectorHandlerList[3 * a2]);
   for ( i = (void **)*v5; ; i = (void **)*i )
   {
     if ( i == v5 )
     {
-      RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)*(&LdrpVectorHandlerList + v4));
+      RtlReleaseSRWLockExclusive(LdrpVectorHandlerList[v4]);
       return 0LL;
     }
     if ( i == a1 )
@@ -105,7 +105,7 @@ LABEL_9:
   }
   v13 = i;
 LABEL_16:
-  RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)*(&LdrpVectorHandlerList + v4));
+  RtlReleaseSRWLockExclusive(LdrpVectorHandlerList[v4]);
   if ( v13 )
   {
     RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v13[2]);

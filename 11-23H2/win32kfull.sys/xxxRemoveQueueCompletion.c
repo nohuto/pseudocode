@@ -25,7 +25,7 @@ __int64 xxxRemoveQueueCompletion()
   memset(&v4, 0, sizeof(v4));
   v0 = 1;
   v1 = ZwRemoveIoCompletionEx(*(HANDLE *)(gptiCurrent + 1472LL), &v4, 1u, &v5, &v6, 0);
-  v2 = xxxHandleQueueCompletion(gptiCurrent, v1, (__int64)&v4, 1);
+  v2 = xxxHandleQueueCompletion(gptiCurrent, v1, &v4, 1);
   if ( v2 == 3 )
   {
     ZwAssociateWaitCompletionPacket(

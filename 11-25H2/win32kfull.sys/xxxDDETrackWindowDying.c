@@ -30,8 +30,8 @@ void __fastcall xxxDDETrackWindowDying(__int64 a1, __int64 a2)
   __int64 v8; // rdx
   __int64 v9; // rax
   __int64 v10; // rax
-  unsigned __int64 *v11; // rax
-  unsigned __int64 v12; // r8
+  __int64 *v11; // rax
+  __int64 v12; // r8
   __int64 v13; // rcx
   int v14; // ebx
   __int64 v15; // rsi
@@ -82,7 +82,7 @@ void __fastcall xxxDDETrackWindowDying(__int64 a1, __int64 a2)
           {
             *(_DWORD *)(v2 + 80) |= 2u;
           }
-          v11 = *(unsigned __int64 **)(v2 + 40);
+          v11 = *(__int64 **)(v2 + 40);
           if ( v11 )
           {
             v12 = *v11;

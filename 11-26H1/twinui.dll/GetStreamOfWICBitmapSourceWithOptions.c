@@ -14,7 +14,7 @@
  */
 
 __int64 __fastcall GetStreamOfWICBitmapSourceWithOptions(
-        void *a1,
+        struct IWICImagingFactory *a1,
         struct IWICBitmapSource *a2,
         __int64 a3,
         struct _GUID *a4,
@@ -34,7 +34,7 @@ __int64 __fastcall GetStreamOfWICBitmapSourceWithOptions(
   v6 = a6;
   ppv[0] = a1;
   a6->lpVtbl = 0LL;
-  if ( a1 && ((*(void (__fastcall **)(void *))(*(_QWORD *)a1 + 8LL))(a1), ppv[0])
+  if ( a1 && (((void (__fastcall *)(struct IWICImagingFactory *))a1->lpVtbl->AddRef)(a1), ppv[0])
     || (Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)ppv),
         Instance = CoCreateInstance(&CLSID_WICImagingFactory2, 0LL, 1u, &GUID_ec5ec8a9_c395_4314_9c77_54d7a935ff70, ppv),
         Instance >= 0) )

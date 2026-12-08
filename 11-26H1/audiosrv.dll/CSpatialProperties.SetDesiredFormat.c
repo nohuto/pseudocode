@@ -43,7 +43,7 @@ char __fastcall CSpatialProperties::SetDesiredFormat(
   WORD wBitsPerSample; // [rsp+72h] [rbp-8Eh] BYREF
   WORD nChannels; // [rsp+74h] [rbp-8Ch] BYREF
   DWORD nSamplesPerSec; // [rsp+78h] [rbp-88h] BYREF
-  _RTL_CRITICAL_SECTION *v34; // [rsp+80h] [rbp-80h] BYREF
+  LPCRITICAL_SECTION v34; // [rsp+80h] [rbp-80h] BYREF
   DWORD nAvgBytesPerSec; // [rsp+88h] [rbp-78h] BYREF
   __int64 p_SubFormat; // [rsp+90h] [rbp-70h] BYREF
   const wchar_t *v37; // [rsp+98h] [rbp-68h] BYREF

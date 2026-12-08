@@ -98,19 +98,19 @@ void __fastcall PopCalculateCsSummary(__int64 a1, int a2)
     v56 = 0;
   }
   v7 = PopMeasureEnergyChange((__int64)&v50, (__int64)&CsSessionEnergyCounter);
-  v8 = HIDWORD(xmmword_140C3CF34);
-  if ( HIDWORD(xmmword_140C3CF34) )
+  v8 = qword_140C3CF40;
+  if ( (_DWORD)qword_140C3CF40 )
   {
-    LODWORD(v7) = (unsigned int)(100 * xmmword_140C3CF44) / HIDWORD(xmmword_140C3CF34);
+    LODWORD(v7) = 100 * HIDWORD(qword_140C3CF40) / (unsigned int)qword_140C3CF40;
   }
   else
   {
     LOBYTE(v7) = 0;
   }
   v9 = 0;
-  if ( (xmmword_140C3CF34 & 0x40000000) == 0 )
+  if ( (unk_140C3CF34 & 0x40000000) == 0 )
   {
-    v9 = xmmword_140C3CF44;
+    v9 = HIDWORD(qword_140C3CF40);
   }
   v57 = v7;
   v44 = *((_QWORD *)&v51 + 1) - qword_140CF7CD0;

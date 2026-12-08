@@ -10,7 +10,7 @@
 __int64 __fastcall CEnumerableObjectCollection::RemoveObjectAt(CEnumerableObjectCollection *this, unsigned int a2)
 {
   unsigned __int64 v2; // r9
-  __int64 v4; // rdi
+  struct IUnknown *v4; // rdi
   __int64 v5; // rcx
   unsigned int v6; // ebx
 
@@ -21,7 +21,7 @@ __int64 __fastcall CEnumerableObjectCollection::RemoveObjectAt(CEnumerableObject
   }
   else
   {
-    v4 = *(_QWORD *)(*((_QWORD *)this + 5) + 8LL * a2);
+    v4 = *(struct IUnknown **)(*((_QWORD *)this + 5) + 8LL * a2);
     if ( a2 != v2 - 1 )
     {
       v5 = *((_QWORD *)this + 5) + 8LL * a2;

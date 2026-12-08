@@ -30,7 +30,7 @@ _QWORD *__fastcall MiDrainSystemAccessLog(__int64 a1)
   int v13; // eax
   bool v14; // zf
 
-  result = MiGetSharedVm(a1);
+  result = MiGetSharedVm((_MMSUPPORT_FULL *)a1);
   v3 = result;
   if ( result[5] )
   {
@@ -46,7 +46,7 @@ _QWORD *__fastcall MiDrainSystemAccessLog(__int64 a1)
       }
       SchedulerAssist[5] |= v9;
     }
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExAcquireSpinLockExclusiveAtDpcLevel(SharedVm + 16);
     v6 = (_SLIST_ENTRY *)v3[5];
     if ( v6 )
@@ -54,7 +54,7 @@ _QWORD *__fastcall MiDrainSystemAccessLog(__int64 a1)
       MiEmptyPageAccessLog(v6);
       v3[5] = 0LL;
     }
-    v7 = (LONG *)MiGetSharedVm(a1);
+    v7 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExReleaseSpinLockExclusiveFromDpcLevel(v7 + 16);
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -68,7 +68,7 @@ _QWORD *__fastcall MiDrainSystemAccessLog(__int64 a1)
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

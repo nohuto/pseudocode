@@ -6,26 +6,27 @@
  *     RaidIsAdapterControlSupported
  */
 
-__int64 __fastcall RaidAdapterQueryCoolingInterface(__int64 a1, __int64 a2)
+__int64 __fastcall RaidAdapterQueryCoolingInterface(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rbx
-  __int64 v5; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  _LARGE_INTEGER ByteOffset; // rax
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( !(unsigned int)RaidIsAdapterControlSupported(a1, 14) )
   {
     return 3221225659LL;
   }
-  if ( *(_WORD *)(v2 + 16) < 0x38u || !*(_WORD *)(v2 + 18) )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x38u
+    || !CurrentStackLocation->Parameters.QueryInterface.Version )
   {
     return 3221225485LL;
   }
-  v5 = *(_QWORD *)(v2 + 24);
-  *(_QWORD *)(v5 + 40) = 0LL;
-  *(_QWORD *)(v5 + 16) = RaidNullReference;
-  *(_QWORD *)(v5 + 24) = RaidNullReference;
-  *(_QWORD *)(v5 + 48) = RaidAdapterPassiveCoolingCallback;
-  *(_DWORD *)v5 = 65592;
-  *(_QWORD *)(v5 + 8) = a1;
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+  *(_QWORD *)(ByteOffset.QuadPart + 40) = 0LL;
+  *(_QWORD *)(ByteOffset.QuadPart + 16) = RaidNullReference;
+  *(_QWORD *)(ByteOffset.QuadPart + 24) = RaidNullReference;
+  *(_QWORD *)(ByteOffset.QuadPart + 48) = RaidAdapterPassiveCoolingCallback;
+  *(_DWORD *)ByteOffset.QuadPart = 65592;
+  *(_QWORD *)(ByteOffset.QuadPart + 8) = a1;
   return 0LL;
 }

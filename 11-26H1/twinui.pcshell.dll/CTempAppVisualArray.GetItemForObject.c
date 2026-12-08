@@ -28,15 +28,15 @@ __int64 __fastcall CTempAppVisualArray::GetItemForObject(
   __int64 v16; // [rsp+30h] [rbp-10h] BYREF
   unsigned __int64 v17; // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
-  struct IUnknown *v19; // [rsp+78h] [rbp+38h] BYREF
-  struct IUnknown *v20; // [rsp+88h] [rbp+48h] BYREF
+  IUnknownVtbl *v19; // [rsp+78h] [rbp+38h] BYREF
+  struct IUnknown v20; // [rsp+88h] [rbp+48h] BYREF
 
   *a4 = 0LL;
   lpVtbl = a2->lpVtbl;
   v17 = 0LL;
-  v20 = 0LL;
+  v20.lpVtbl = 0LL;
   QueryInterface = lpVtbl->QueryInterface;
-  v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v20);
+  v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v20);
   v11 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))QueryInterface)(
           a2,
           &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513,
@@ -53,12 +53,12 @@ LABEL_6:
       (const char *)(unsigned int)v11);
     goto LABEL_8;
   }
-  v19 = v20;
+  v19 = v20.lpVtbl;
   v16 = 0LL;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v19);
   v12 = CTSimpleFixedArray<Microsoft::WRL::ComPtr<ITemporaryAppVisual>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<ITemporaryAppVisual>>>::FindEx<CTempAppVisualFinderByView>(
           (_QWORD *)this + 2,
-          &v19,
+          (struct IUnknown **)&v19,
           &v16,
           &v17);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);

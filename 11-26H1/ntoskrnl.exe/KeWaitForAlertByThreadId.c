@@ -30,7 +30,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, __int64 a2, struct _KTHREAD
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   struct _KTHREAD *v10; // r15
-  unsigned __int64 v11; // rbp
+  __int64 v11; // rbp
   unsigned __int64 WaitIrql; // r15
   unsigned int v13; // esi
   unsigned __int8 v14; // cl
@@ -95,7 +95,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, __int64 a2, struct _KTHREAD
         while ( v26 != v25 );
         if ( (v25 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -112,7 +112,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, __int64 a2, struct _KTHREAD
   }
   else
   {
-    v33 = 0;
+    LOBYTE(v33) = 0;
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
     {
@@ -125,7 +125,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, __int64 a2, struct _KTHREAD
     CurrentThread->WaitIrql = CurrentIrql;
   }
   v10 = CurrentThread;
-  KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+  KiRcuCheckQuiescent(KeGetCurrentPrcb());
   if ( a2 )
   {
     if ( *(int *)(a2 + 4) < 0 )
@@ -180,10 +180,10 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, __int64 a2, struct _KTHREAD
       CurrentThread->ThreadLock = 0LL;
       if ( KiIrqlFlags )
       {
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
       }
       __writecr8(1uLL);
-      KiDeliverApc(0LL, 0LL, 0LL);
+      KiDeliverApc(0, 0LL, 0LL);
       v14 = KeGetCurrentIrql();
       if ( v14 != 2 )
       {
@@ -250,14 +250,14 @@ LABEL_45:
     CurrentThread->WaitBlock[0].Object = a3;
     CurrentThread->WaitBlockFill4[17] = 5;
     CurrentThread->WaitBlockCount = 1;
-    v17 = KiCommitThreadWait((ULONG_PTR)CurrentThread, v33, 0LL);
+    v17 = KiCommitThreadWait((ULONG_PTR)CurrentThread, (__int64 *)&CurrentThread->320, v5, v11, v33, 0LL);
     CurrentThread->WaitReason = 0;
     v20 = v17;
     if ( v17 != 256 )
     {
       goto LABEL_46;
     }
-    v33 = 0;
+    LOBYTE(v33) = 0;
     v23 = KeGetCurrentIrql();
     if ( v23 != 2 )
     {
@@ -276,14 +276,14 @@ LABEL_45:
   CurrentThread->ThreadLock = 0LL;
   if ( v27 )
   {
-    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v29, (unsigned __int8)WaitIrql);
+    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v29, WaitIrql);
     v20 = 192;
   }
   else
   {
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)WaitIrql);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), WaitIrql);
     }
     __writecr8(WaitIrql);
     v20 = 192;

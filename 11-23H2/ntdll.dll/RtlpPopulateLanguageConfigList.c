@@ -88,8 +88,8 @@ __int64 __fastcall RtlpPopulateLanguageConfigList(HANDLE KeyHandle, _QWORD *a2, 
       }
     }
     v14 = (unsigned __int64)v13 >> 1;
-    v15 = *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x74 + 2 * v14);
-    *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x74 + 2 * v14) = 0;
+    v15 = *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 2 * v14 + 0x74);
+    *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 2 * v14 + 0x74) = 0;
     LanguageSpec = RtlpMuiRegGetLanguageSpec(
                      v6,
                      (const WCHAR *)v3 + 58,
@@ -104,7 +104,7 @@ __int64 __fastcall RtlpPopulateLanguageConfigList(HANDLE KeyHandle, _QWORD *a2, 
     }
     v18 = *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 8);
     v19 = *v3;
-    *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x74 + 2 * v14) = v15;
+    *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 2 * v14 + 0x74) = v15;
     v20 = v19 << 14;
     *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x38) = v18;
     v21 = *(unsigned int *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x68);
@@ -141,7 +141,7 @@ LABEL_27:
         v26 = *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0xC);
         *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x3A) = ((*(_BYTE *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL)
                                                                                          + 1) & 3) << (2 * v25)) | v20 & ~(3 << (2 * v25));
-        *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x3E + 2LL * v25) = v26;
+        *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 2LL * v25 + 0x3E) = v26;
         v20 = *(_WORD *)(((unsigned __int64)&v33 & 0xFFFFFFFFFFFFFFE0uLL) + 0x3A);
       }
       v12 = RtlStringCbLengthW(v22, v24, (_QWORD *)v3 + 6);

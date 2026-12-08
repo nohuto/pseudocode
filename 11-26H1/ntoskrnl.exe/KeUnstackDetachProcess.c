@@ -62,7 +62,7 @@ void __stdcall KeUnstackDetachProcess(PRKAPC_STATE ApcState)
   {
     if ( Process )
     {
-      KiDetachProcess((__int64)ApcState, 0);
+      KiDetachProcess(ApcState, 0);
     }
     else
     {

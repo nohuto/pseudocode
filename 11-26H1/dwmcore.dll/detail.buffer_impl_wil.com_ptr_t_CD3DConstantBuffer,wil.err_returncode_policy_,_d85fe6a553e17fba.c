@@ -23,7 +23,7 @@ unsigned __int64 __fastcall detail::buffer_impl<wil::com_ptr_t<CD3DConstantBuffe
   unsigned __int64 v7; // rbp
   LPVOID v8; // rsi
   __int64 *v9; // rbx
-  __int64 *v10; // rdi
+  volatile signed __int32 **v10; // rdi
   __int64 v11; // rdx
   _QWORD *v12; // rax
   volatile signed __int32 **v13; // rcx
@@ -52,13 +52,13 @@ unsigned __int64 __fastcall detail::buffer_impl<wil::com_ptr_t<CD3DConstantBuffe
     v8 = operator new[](saturated_mul(v7, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v15, (__int64)v8, v6);
     v9 = *(__int64 **)(a1 + 8);
-    v10 = *(__int64 **)a1;
+    v10 = *(volatile signed __int32 ***)a1;
     v11 = ((__int64)v9 - *(_QWORD *)a1) >> 3;
     v17 = v15;
     v18 = v16;
     v12 = (_QWORD *)std::_Get_unwrapped_n<stdext::checked_array_iterator<CDrawListEntry * *> &,__int64>(&v17, v11);
     std::_Uninitialized_move_unchecked<std::move_iterator<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy> *>,wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy> *>(
-      v10,
+      (__int64 *)v10,
       v9,
       v12);
     detail::destruct_range<wil::com_ptr_t<CD3DConstantBuffer,wil::err_returncode_policy>>(

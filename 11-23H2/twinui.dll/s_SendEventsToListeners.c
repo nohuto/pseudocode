@@ -44,7 +44,7 @@ __int64 __fastcall s_SendEventsToListeners(
   __int64 v25; // [rsp+48h] [rbp-51h] BYREF
   __int64 v26; // [rsp+50h] [rbp-49h] BYREF
   __int128 v27; // [rsp+58h] [rbp-41h]
-  int (__fastcall ***v28)(_QWORD, _QWORD, _QWORD); // [rsp+70h] [rbp-29h] BYREF
+  int (__fastcall ***v28)(_QWORD, GUID *, __int64 *); // [rsp+70h] [rbp-29h] BYREF
   int v29; // [rsp+78h] [rbp-21h]
   int v30; // [rsp+7Ch] [rbp-1Dh]
   int v31; // [rsp+80h] [rbp-19h]
@@ -82,7 +82,7 @@ __int64 __fastcall s_SendEventsToListeners(
                 v26 = *(_QWORD *)(*a3 + 8 * v12);
                 (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 8LL))(v16);
                 v27 = 0LL;
-                v28 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))a4;
+                v28 = a4;
                 Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v28);
                 v29 = a5;
                 v30 = a6;

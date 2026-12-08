@@ -33,38 +33,30 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
   signed __int64 v15; // rax
   signed __int64 v16; // rdx
   signed __int64 v17; // rtt
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  struct _KTHREAD *v22; // rax
-  bool v23; // zf
-  unsigned __int64 v24; // rtt
-  struct _KTHREAD *v25; // rax
-  __int64 *v26; // rbp
-  signed __int64 v27; // rax
-  signed __int64 v28; // rdx
-  signed __int64 v29; // rtt
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  struct _KTHREAD *v34; // rax
-  unsigned __int64 v35; // rtt
+  struct _KTHREAD *v18; // rax
+  bool v19; // zf
+  unsigned __int64 v20; // rtt
+  struct _KTHREAD *v21; // rax
+  __int64 *v22; // rbp
+  signed __int64 v23; // rax
+  signed __int64 v24; // rdx
+  signed __int64 v25; // rtt
+  struct _KTHREAD *v26; // rax
+  unsigned __int64 v27; // rtt
   _QWORD *Pool2; // rax
-  _QWORD *v38; // rcx
-  __int128 v39; // [rsp+20h] [rbp-68h] BYREF
-  __int128 v40; // [rsp+30h] [rbp-58h]
-  __int128 v41; // [rsp+40h] [rbp-48h]
-  _QWORD *v42; // [rsp+90h] [rbp+8h]
+  _QWORD **v30; // rcx
+  __int128 v31; // [rsp+20h] [rbp-68h] BYREF
+  __int128 v32; // [rsp+30h] [rbp-58h]
+  __int128 v33; // [rsp+40h] [rbp-48h]
+  _QWORD *v34; // [rsp+90h] [rbp+8h]
 
   v3 = (_EX_RUNDOWN_REF **)(a1 + 200);
-  v39 = 0LL;
-  v40 = 0LL;
-  v41 = 0LL;
+  v31 = 0LL;
+  v32 = 0LL;
+  v33 = 0LL;
   CurrentThread = KeGetCurrentThread();
   v8 = 0LL;
-  v42 = 0LL;
+  v34 = 0LL;
   v9 = 0LL;
   --CurrentThread->KernelApcDisable;
   ObfReferenceObjectWithTag(*(PVOID *)(a2 + 8), 'bCbO');
@@ -101,17 +93,17 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
           ExfReleasePushLock(v11);
         }
         KeAbPostRelease((ULONG_PTR)v11);
-        v22 = KeGetCurrentThread();
-        v23 = v22->SpecialApcDisable++ == -1;
-        if ( v23 && ($782CF2A81CAEA01CE164638178FA3227 *)v22->ApcState.ApcListHead[0].Flink != &v22->152 )
+        v18 = KeGetCurrentThread();
+        v19 = v18->SpecialApcDisable++ == -1;
+        if ( v19 && ($782CF2A81CAEA01CE164638178FA3227 *)v18->ApcState.ApcListHead[0].Flink != &v18->152 )
         {
-          KiCheckForKernelApcDelivery(v19, v18, v20, v21);
+          KiCheckForKernelApcDelivery();
         }
         if ( v9 )
         {
           _m_prefetchw(v9);
-          v24 = v9->Count & 0xFFFFFFFFFFFFFFFEuLL;
-          if ( v24 != _InterlockedCompareExchange64((volatile signed __int64 *)v9, v24 - 2, v24) )
+          v20 = v9->Count & 0xFFFFFFFFFFFFFFFEuLL;
+          if ( v20 != _InterlockedCompareExchange64((volatile signed __int64 *)v9, v20 - 2, v20) )
           {
             ExfReleaseRundownProtection(v9);
           }
@@ -120,7 +112,7 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
         if ( i[6].Count )
         {
           Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'lFbO');
-          v42 = Pool2;
+          v34 = Pool2;
           v8 = Pool2;
           if ( !Pool2 )
           {
@@ -132,24 +124,24 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
             }
             else
             {
-              *(_QWORD *)&v39 = *(_QWORD *)a2;
-              v40 = *(unsigned __int64 *)(a2 + 16);
-              *((_QWORD *)&v39 + 1) = *(_QWORD *)(a2 + 8);
-              v41 = 0xC000009AuLL;
-              ObpCallPostOperationCallbacks((__int64)&v39, a3);
+              *(_QWORD *)&v31 = *(_QWORD *)a2;
+              v32 = *(unsigned __int64 *)(a2 + 16);
+              *((_QWORD *)&v31 + 1) = *(_QWORD *)(a2 + 8);
+              v33 = 0xC000009AuLL;
+              ObpCallPostOperationCallbacks((__int64)&v31, a3);
             }
             return 3221225626LL;
           }
           Pool2[2] = i;
           Pool2[3] = 0LL;
-          v38 = (_QWORD *)a3[1];
-          if ( (_QWORD *)*v38 != a3 )
+          v30 = (_QWORD **)a3[1];
+          if ( *v30 != a3 )
           {
             __fastfail(3u);
           }
           *Pool2 = a3;
-          Pool2[1] = v38;
-          *v38 = Pool2;
+          Pool2[1] = v30;
+          *v30 = Pool2;
           a3[1] = Pool2;
         }
         if ( i[5].Count )
@@ -165,44 +157,44 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
           }
           *(_QWORD *)(a2 + 24) = 0LL;
         }
-        v25 = KeGetCurrentThread();
-        --v25->SpecialApcDisable;
-        v26 = KeAbPreAcquire((__int64)v11, 0LL);
+        v21 = KeGetCurrentThread();
+        --v21->SpecialApcDisable;
+        v22 = KeAbPreAcquire((__int64)v11, 0LL);
         if ( _InterlockedCompareExchange64(v11, 17LL, 0LL) )
         {
-          ExfAcquirePushLockSharedEx(v11, 0, v26, (__int64)v11);
+          ExfAcquirePushLockSharedEx(v11, 0, v22, (__int64)v11);
         }
-        if ( v26 )
+        if ( v22 )
         {
-          *((_BYTE *)v26 + 10) = 1;
+          *((_BYTE *)v22 + 10) = 1;
         }
-        v8 = v42;
+        v8 = v34;
       }
     }
   }
   _m_prefetchw(v11);
-  v27 = *v11;
-  v28 = *v11 - 16;
+  v23 = *v11;
+  v24 = *v11 - 16;
   if ( (*v11 & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
   {
-    v28 = 0LL;
+    v24 = 0LL;
   }
-  if ( (v27 & 2) != 0 || (v29 = *v11, v29 != _InterlockedCompareExchange64(v11, v28, v27)) )
+  if ( (v23 & 2) != 0 || (v25 = *v11, v25 != _InterlockedCompareExchange64(v11, v24, v23)) )
   {
     ExfReleasePushLock(v11);
   }
   KeAbPostRelease((ULONG_PTR)v11);
-  v34 = KeGetCurrentThread();
-  v23 = v34->SpecialApcDisable++ == -1;
-  if ( v23 && ($782CF2A81CAEA01CE164638178FA3227 *)v34->ApcState.ApcListHead[0].Flink != &v34->152 )
+  v26 = KeGetCurrentThread();
+  v19 = v26->SpecialApcDisable++ == -1;
+  if ( v19 && ($782CF2A81CAEA01CE164638178FA3227 *)v26->ApcState.ApcListHead[0].Flink != &v26->152 )
   {
-    KiCheckForKernelApcDelivery(v31, v30, v32, v33);
+    KiCheckForKernelApcDelivery();
   }
   if ( v9 )
   {
     _m_prefetchw(v9);
-    v35 = v9->Count & 0xFFFFFFFFFFFFFFFEuLL;
-    if ( v35 != _InterlockedCompareExchange64((volatile signed __int64 *)v9, v35 - 2, v35) )
+    v27 = v9->Count & 0xFFFFFFFFFFFFFFFEuLL;
+    if ( v27 != _InterlockedCompareExchange64((volatile signed __int64 *)v9, v27 - 2, v27) )
     {
       ExfReleaseRundownProtection(v9);
     }

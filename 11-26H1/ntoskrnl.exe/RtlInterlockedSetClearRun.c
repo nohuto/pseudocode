@@ -10,7 +10,7 @@
  *     <none>
  */
 
-__int64 __fastcall RtlInterlockedSetClearRun(__int64 a1, unsigned int a2, unsigned int a3)
+__int64 __fastcall RtlInterlockedSetClearRun(RTL_BITMAP *a1, unsigned int a2, unsigned int a3)
 {
   __int64 v3; // r10
   volatile signed __int32 *v4; // r9
@@ -18,7 +18,7 @@ __int64 __fastcall RtlInterlockedSetClearRun(__int64 a1, unsigned int a2, unsign
   int v6; // r8d
   signed __int32 v7; // ett
   unsigned int v9; // r14d
-  int v10; // ebx
+  unsigned int v10; // ebx
   signed __int32 v11; // eax
   int v12; // r15d
   signed __int32 v13; // ett
@@ -31,7 +31,7 @@ __int64 __fastcall RtlInterlockedSetClearRun(__int64 a1, unsigned int a2, unsign
   __int64 v20; // r14
 
   v3 = a2 & 0x1F;
-  v4 = (volatile signed __int32 *)((*(_QWORD *)(a1 + 8) + ((unsigned __int64)a2 >> 3)) & 0xFFFFFFFFFFFFFFFCuLL);
+  v4 = (volatile signed __int32 *)(((unsigned __int64)a1->Buffer + ((unsigned __int64)a2 >> 3)) & 0xFFFFFFFFFFFFFFFCuLL);
   if ( v3 + (unsigned __int64)a3 > 0x20 )
   {
     v9 = a3;
@@ -61,7 +61,7 @@ LABEL_8:
             }
             v20 = v9 - a3;
             v18 = v20;
-            v19 = (volatile signed __int32 *)(*(_QWORD *)(a1 + 8) + 4 * ((unsigned __int64)a2 >> 5));
+            v19 = (volatile signed __int32 *)&a1->Buffer[(unsigned __int64)a2 >> 5];
             if ( (unsigned __int64)(v3 + v20) <= 0x20 )
             {
               if ( (_DWORD)v20 == 32 )
@@ -109,7 +109,7 @@ LABEL_26:
         }
         v17 = v9 - a3;
         v18 = v17;
-        v19 = (volatile signed __int32 *)(*(_QWORD *)(a1 + 8) + 4 * ((unsigned __int64)a2 >> 5));
+        v19 = (volatile signed __int32 *)&a1->Buffer[(unsigned __int64)a2 >> 5];
         if ( (unsigned __int64)(v3 + v17) <= 0x20 )
         {
           if ( (_DWORD)v17 == 32 )

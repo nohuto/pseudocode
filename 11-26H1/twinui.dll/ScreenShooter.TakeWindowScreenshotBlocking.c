@@ -31,7 +31,7 @@ __int64 __fastcall ScreenShooter::TakeWindowScreenshotBlocking(ScreenShooter *th
   }
   if ( !FindWindowW(L"Shell_ScreenshotOverlay", 0LL) )
   {
-    v7 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 104, &v13);
+    v7 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 13, &v13);
     IsCapturable = ScreenShooter::_IsCapturable(v8, DesktopWindow, *v7);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
     if ( IsCapturable )

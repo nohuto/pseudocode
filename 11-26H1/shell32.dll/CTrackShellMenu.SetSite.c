@@ -9,10 +9,10 @@
 
 __int64 __fastcall CTrackShellMenu::SetSite(CTrackShellMenu *this, struct IUnknown *a2)
 {
-  _QWORD *v2; // rbx
+  struct IUnknown **v2; // rbx
 
-  v2 = (_QWORD *)((char *)this + 40);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
+  v2 = (struct IUnknown **)((char *)this + 40);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
   *v2 = a2;
   if ( a2 )
   {

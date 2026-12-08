@@ -67,7 +67,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   signed __int64 v42; // rsi
   KSPIN_LOCK v43; // rcx
   __int64 v44; // rax
-  __int64 (__fastcall *v45)(); // rax
+  char (__fastcall *v45)(__int64); // rax
   __int64 v46; // rcx
   __int64 v47; // rcx
   char v48; // al
@@ -682,7 +682,7 @@ LABEL_30:
           v101.LockQueue.Next = *(_KSPIN_LOCK_QUEUE **)(v43 + 40);
           v44 = *(_QWORD *)(v43 + 48);
           v103 = 0LL;
-          v45 = *(__int64 (__fastcall **)())(v44 + 160);
+          v45 = *(char (__fastcall **)(__int64))(v44 + 160);
           if ( v45 == IpNlpValidateLocalAddress )
           {
             if ( (*(_BYTE *)(v31 + 56) & 0x20) != 0 )

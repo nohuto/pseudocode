@@ -41,7 +41,9 @@ int __fastcall ExpressBridgeRegisterDeviceForAspmCallbacks(__int64 a1)
   if ( v3 == v4 )
   {
     if ( *(_QWORD *)(v1 + 2472)
-      || (PciGetDriverProxyEndpoint(&Callback, (__int64)ExpressLinkPowerSchemeCallback),
+      || (PciGetDriverProxyEndpoint(
+            (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Callback,
+            (__int64)ExpressLinkPowerSchemeCallback),
           result = PoRegisterPowerSettingCallback(
                      *(PDEVICE_OBJECT *)(**(_QWORD **)(v1 + 8) + 264LL),
                      &GUID_PCIEXPRESS_ASPM_POLICY,
@@ -52,7 +54,9 @@ int __fastcall ExpressBridgeRegisterDeviceForAspmCallbacks(__int64 a1)
     {
       if ( !*(_QWORD *)(v1 + 2480) )
       {
-        PciGetDriverProxyEndpoint(&Callback, (__int64)ExpressAspmStateOverrideCallback);
+        PciGetDriverProxyEndpoint(
+          (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Callback,
+          (__int64)ExpressAspmStateOverrideCallback);
         return PoRegisterPowerSettingCallback(
                  *(PDEVICE_OBJECT *)(**(_QWORD **)(v1 + 8) + 264LL),
                  &GUID_LOW_POWER_EPOCH,

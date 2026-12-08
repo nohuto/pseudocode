@@ -74,7 +74,7 @@ __int64 __fastcall PsAdjustBasicEnclaveThreadList(__int64 a1, unsigned __int64 a
         v13 = (_QWORD *)*v13;
       }
     }
-    RtlAvlRemoveNode((unsigned __int64 *)(a1 + 104), (__int64)v13);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(a1 + 104), (__int64)v13);
     goto LABEL_25;
   }
   v15 = *v12;

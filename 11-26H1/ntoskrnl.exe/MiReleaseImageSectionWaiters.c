@@ -9,14 +9,14 @@
  *     KeAbPostRelease
  */
 
-__int64 __fastcall MiReleaseImageSectionWaiters(__int64 a1, __int64 a2)
+__int64 __fastcall MiReleaseImageSectionWaiters(PFILE_OBJECT a1, __int64 a2)
 {
-  __int64 v2; // rsi
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rsi
   LONG *v3; // rdi
   KIRQL v5; // al
   __int64 v6; // rbp
 
-  v2 = *(_QWORD *)(a1 + 40);
+  SectionObjectPointer = a1->SectionObjectPointer;
   v3 = (LONG *)(a2 + 72);
   v5 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a2 + 72));
   *(_DWORD *)(a2 + 56) &= ~2u;
@@ -30,6 +30,6 @@ __int64 __fastcall MiReleaseImageSectionWaiters(__int64 a1, __int64 a2)
   {
     ExReleaseSpinLockExclusive(v3, v5);
   }
-  KeAbPostRelease(v2 + 16);
+  KeAbPostRelease((ULONG_PTR)&SectionObjectPointer->ImageSectionObject);
   return v6;
 }

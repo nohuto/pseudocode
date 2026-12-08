@@ -12,13 +12,13 @@
  *     SepPrivilegeCheck
  */
 
-__int64 __fastcall SeSinglePrivilegeCheckEx(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall SeSinglePrivilegeCheckEx(__int64 a1, SECURITY_SUBJECT_CONTEXT *a2, char a3)
 {
   unsigned int v3; // edi
   int v4; // r15d
-  __int64 v6; // rcx
+  PACCESS_TOKEN ClientToken; // rcx
   unsigned __int8 v7; // bp
-  __int64 v8; // rax
+  _QWORD **PrimaryToken; // rax
   void *v9; // rsi
   PSE_EXPORTS v11; // r14
   __int64 *v12; // r8
@@ -43,27 +43,27 @@ __int64 __fastcall SeSinglePrivilegeCheckEx(__int64 a1, __int64 a2, char a3)
   {
     return 1LL;
   }
-  v6 = *(_QWORD *)a2;
-  if ( !*(_QWORD *)a2 )
+  ClientToken = a2->ClientToken;
+  if ( !a2->ClientToken )
   {
-    v6 = *(_QWORD *)(a2 + 16);
+    ClientToken = a2->PrimaryToken;
 LABEL_4:
     v3 = v20[0];
-    v7 = SepPrivilegeCheck(v6, (__int64)&v21, 1u, 1, a3);
+    v7 = SepPrivilegeCheck((__int64)ClientToken, (__int64)&v21, 1u, 1, a3);
     goto LABEL_5;
   }
-  if ( *(int *)(a2 + 8) >= 2 )
+  if ( a2->ImpersonationLevel >= SecurityImpersonation )
   {
     goto LABEL_4;
   }
   v7 = 0;
 LABEL_5:
-  v8 = *(_QWORD *)a2;
-  if ( !*(_QWORD *)a2 )
+  PrimaryToken = (_QWORD **)a2->ClientToken;
+  if ( !a2->ClientToken )
   {
-    v8 = *(_QWORD *)(a2 + 16);
+    PrimaryToken = (_QWORD **)a2->PrimaryToken;
   }
-  v9 = **(void ***)(v8 + 152);
+  v9 = (void *)*PrimaryToken[19];
   if ( RtlEqualSid(SeLocalSystemSid, v9) )
   {
     return v7;
@@ -119,11 +119,11 @@ LABEL_27:
   {
 LABEL_11:
     SepAdtPrivilegedServiceAuditAlarm(
-      (struct _SECURITY_SUBJECT_CONTEXT *)a2,
+      a2,
       &SeSubsystemName,
       0LL,
-      *(_QWORD *)a2,
-      *(_QWORD *)(a2 + 16),
+      (__int64)a2->ClientToken,
+      (__int64)a2->PrimaryToken,
       v20,
       v7);
   }

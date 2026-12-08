@@ -47,7 +47,7 @@ __int64 __fastcall ACPIBuildProcessRunMethodPhaseCheckSta(__int64 a1)
     v5 = 0;
     v6 = ACPIVerifyAndCopyFirmwareDependencies(*(__int64 **)(v1 + 760), a1 + 88, (_QWORD *)(v1 + 648));
     dword_14008BD48 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     FreeDataBuffs(a1 + 88, 1uLL);
     if ( v6 < 0 )
     {

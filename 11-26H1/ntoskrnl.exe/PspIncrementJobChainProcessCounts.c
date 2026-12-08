@@ -7,44 +7,44 @@
  *     PspSendJobNotification
  */
 
-void __fastcall PspIncrementJobChainProcessCounts(__int64 a1, __int64 a2, __int64 a3, __int16 a4)
+void __fastcall PspIncrementJobChainProcessCounts(PESILO a1, __int64 a2, __int64 a3, __int16 a4)
 {
-  __int64 v6; // rbx
+  PESILO v6; // rbx
   int v7; // r9d
-  int v8; // eax
+  unsigned int TotalProcesses; // eax
 
-  if ( a1 != a2 )
+  if ( a1 != (PESILO)a2 )
   {
     v6 = a1;
     v7 = a4 & 0x8000;
     do
     {
-      v8 = *(_DWORD *)(a1 + 212);
-      if ( v8 != -1 )
+      TotalProcesses = a1->TotalProcesses;
+      if ( TotalProcesses != -1 )
       {
-        *(_DWORD *)(a1 + 212) = v8 + 1;
+        a1->TotalProcesses = TotalProcesses + 1;
       }
-      ++*(_DWORD *)(a1 + 216);
-      ++*(_DWORD *)(a1 + 1456);
+      ++a1->ActiveProcesses;
+      ++a1->ShadowActiveProcessCount;
       if ( v7 || (*(_DWORD *)(a3 + 1532) & 0x20) != 0 )
       {
-        ++*(_DWORD *)(a1 + 1460);
+        ++a1->ActiveAuxiliaryProcessCount;
       }
-      a1 = *(_QWORD *)(a1 + 1304);
+      a1 = a1->ParentJob;
     }
-    while ( a1 != a2 );
+    while ( a1 != (PESILO)a2 );
     do
     {
-      _InterlockedAnd((volatile signed __int32 *)(v6 + 1552), 0xFFDFFFFF);
-      if ( *(_QWORD *)(v6 + 552) )
+      _InterlockedAnd((volatile signed __int32 *)&v6->1552, 0xFFDFFFFF);
+      if ( v6->CompletionPort )
       {
-        if ( (*(_DWORD *)(v6 + 1104) & 0x40) != 0 )
+        if ( (v6->CompletionFilter & 0x40) != 0 )
         {
-          PspSendJobNotification(v6, 6LL, *(_QWORD *)(a3 + 464), 0);
+          PspSendJobNotification((__int64)v6, 6LL, *(_QWORD *)(a3 + 464), 0);
         }
       }
-      v6 = *(_QWORD *)(v6 + 1304);
+      v6 = v6->ParentJob;
     }
-    while ( v6 != a2 );
+    while ( v6 != (PESILO)a2 );
   }
 }

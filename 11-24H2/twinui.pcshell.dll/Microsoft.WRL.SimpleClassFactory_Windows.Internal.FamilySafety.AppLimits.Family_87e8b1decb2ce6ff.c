@@ -19,10 +19,10 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<Windows::Internal::FamilyS
 {
   int v6; // ebx
   __int64 (__fastcall ***v8)(_QWORD, _QWORD, _QWORD); // rbx
-  __int64 (__fastcall *v9)(__int64, _DWORD *, __int64 *); // rax
+  __int64 (__fastcall *v9)(__int64, struct _GUID *, __int64 *); // rax
   unsigned int Interface; // eax
   unsigned int v11; // edi
-  __int64 (__fastcall ***v12)(__int64, _DWORD *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
+  __int64 (__fastcall ***v12)(__int64, struct _GUID *, _QWORD *); // [rsp+38h] [rbp+10h] BYREF
 
   *a4 = 0LL;
   if ( a2 )
@@ -37,7 +37,7 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<Windows::Internal::FamilyS
   {
     if ( v12 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, _DWORD *, __int64 *)))(*v12)[2])(v12);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, struct _GUID *, _QWORD *)))(*v12)[2])(v12);
     }
     return (unsigned int)v6;
   }
@@ -47,26 +47,26 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<Windows::Internal::FamilyS
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IImmersiveApplicationManager,IImmersiveShellHookNotification,IImmersiveApplicationArrayService,IImmersiveApplicationArrayService2,IImmersiveApplicationVisibilityOverride,IIAMServiceProvider,ISpecialWindowMessageCallback,IImmersiveMonitorNotification,IApplicationManagerViewPosition,IImmersiveApplicationNotificationService,IImmersiveAppNotificationListeners,IImmersiveApplicationManagerInternal,IImmersiveApplicationManagerSafeForSyncCallouts,IImmersiveApplicationManagerSafeForSyncCallouts2,IApplicationStateChangeHandler,IImmersiveSessionIdleNotification,IRequestTrustedComponentForegroundControlInitialization,IAppSwitchingTestability,IImmersiveApplicationPresentation,IApplicationViewReconstitution,IApplicationViewSerialization,IPrivilegedOperationsConsumer,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectProviderForWindow,IImmersiveApplicationTerminator,IImmersiveApplicationTitleBarManager,IUncloakWindowService,IXamlIslandPopupManager,IWindowManagementShowMoveSizeEvents>::QueryInterface(
                   (__int64)v12,
-                  a3,
+                  (GUID *)a3,
                   a4);
   }
   else if ( v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IMultitaskingViewVisibilityService,IMultitaskingViewVisibilityServiceInternal,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IMultitaskingViewVisibilityService,IMultitaskingViewVisibilityServiceInternal,Microsoft::WRL::FtmBase>::QueryInterface(
                   (__int64)v12,
-                  a3,
+                  (struct _GUID *)a3,
                   a4);
   }
   else if ( v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IShellPositionerManager,IApplicationViewChangeListener,ITabletModeChangeListener,IShellPositionerActivationHandler,IShellPositionerFrameworkViewTypeChangedHandler,IShellPositionerPresentationRequestedHandler>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IShellPositionerManager,IApplicationViewChangeListener,ITabletModeChangeListener,IShellPositionerActivationHandler,IShellPositionerFrameworkViewTypeChangedHandler,IShellPositionerPresentationRequestedHandler>::QueryInterface(
                   (__int64)v12,
-                  a3,
+                  (struct _GUID *)a3,
                   a4);
   }
   else
   {
-    Interface = v9((__int64)v12, a3, a4);
+    Interface = v9((__int64)v12, (struct _GUID *)a3, a4);
   }
   v11 = Interface;
   ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD)))(*v8)[2])(v8);

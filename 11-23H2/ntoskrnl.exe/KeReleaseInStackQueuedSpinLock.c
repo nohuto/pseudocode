@@ -28,9 +28,9 @@ void __stdcall KeReleaseInStackQueuedSpinLock(PKLOCK_QUEUE_HANDLE LockHandle)
   signed __int32 v10[10]; // [rsp+0h] [rbp-28h] BYREF
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    KiReleaseQueuedSpinLockInstrumented((__int64 *)LockHandle, retaddr);
+    KiReleaseQueuedSpinLockInstrumented(LockHandle, retaddr);
     goto LABEL_4;
   }
   _m_prefetchw(LockHandle);
@@ -44,7 +44,7 @@ void __stdcall KeReleaseInStackQueuedSpinLock(PKLOCK_QUEUE_HANDLE LockHandle)
     {
       goto LABEL_4;
     }
-    Next = KxWaitForLockChainValid((__int64 *)LockHandle);
+    Next = KxWaitForLockChainValid(LockHandle);
   }
   LockHandle->LockQueue.Next = 0LL;
   Lock = LockHandle->LockQueue.Lock;
@@ -70,7 +70,7 @@ LABEL_4:
       SchedulerAssist[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -101,7 +101,7 @@ __int64 __fastcall NtfsIsVolumeDirty(_LIST_ENTRY *a1, _IRP *a2)
   *p_Type = 0;
   if ( (unsigned int)NtfsDecodeFileObject(
                        (__int64)a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v18,
                        &v16,
                        (__int64)&v19,

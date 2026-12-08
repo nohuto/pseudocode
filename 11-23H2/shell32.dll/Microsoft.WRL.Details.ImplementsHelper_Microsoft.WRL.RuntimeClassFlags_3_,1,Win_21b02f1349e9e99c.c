@@ -11,16 +11,16 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v2; // rcx
+  GUID *v2; // rcx
   _QWORD *v3; // r8
   __int64 v4; // r11
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _QWORD *v7; // r8
   unsigned int v8; // r9d
   __int64 v9; // r11
   _DWORD *v10; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_0fb0a64f_6895_424a_bc33_a555cff7ffe3) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_0fb0a64f_6895_424a_bc33_a555cff7ffe3) )
   {
     *v3 = v4;
     return 0LL;

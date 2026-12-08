@@ -80,7 +80,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetSaDeviceForSharedStream(
     else
     {
       wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-        v23++,
+        (struct _GUID *)v23++,
         v26);
     }
     v16 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 56LL))(*a2);

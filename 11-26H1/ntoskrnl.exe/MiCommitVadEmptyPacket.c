@@ -11,10 +11,10 @@
 
 void __fastcall MiCommitVadEmptyPacket(__int64 a1, int a2)
 {
-  __int64 v2; // rdi
+  _MMSUPPORT_FULL *v2; // rdi
   unsigned __int64 v5; // rdx
 
-  v2 = *(_QWORD *)a1;
+  v2 = *(_MMSUPPORT_FULL **)a1;
   if ( *(_WORD *)(a1 + 48) )
   {
     MiIncreaseUsedPtes(a1, *(_QWORD *)(a1 + 40), *(unsigned __int16 *)(a1 + 48), 2);
@@ -23,7 +23,7 @@ void __fastcall MiCommitVadEmptyPacket(__int64 a1, int a2)
   v5 = *(_QWORD *)(a1 + 16);
   if ( v5 )
   {
-    MiUnlockPageTableInternal(v2, v5);
+    MiUnlockPageTableInternal((__int64)v2, v5);
     *(_QWORD *)(a1 + 16) = 0LL;
   }
   if ( !a2 )
@@ -35,7 +35,7 @@ void __fastcall MiCommitVadEmptyPacket(__int64 a1, int a2)
     }
     else
     {
-      MiUnlockWorkingSetShared(v2, v5);
+      MiUnlockWorkingSetShared((__int64)v2, v5);
     }
   }
 }

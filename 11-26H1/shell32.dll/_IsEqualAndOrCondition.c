@@ -13,7 +13,7 @@
 __int64 __fastcall _IsEqualAndOrCondition(struct ICondition *a1, struct ICondition *a2, struct IPropertyKeyStore *a3)
 {
   struct IConditionVtbl *lpVtbl; // rax
-  unsigned int v6; // ebx
+  BOOL v6; // ebx
   struct IConditionVtbl *v7; // rax
   struct IEnumUnknown *v8; // rdi
   int v9; // ebx
@@ -53,7 +53,7 @@ __int64 __fastcall _IsEqualAndOrCondition(struct ICondition *a1, struct IConditi
         {
           goto LABEL_8;
         }
-        v6 = IsEqualCondition(v13, v12, a3);
+        v6 = IsEqualCondition((struct IUnknown *)v13, v12, a3);
         ((void (__fastcall *)(struct ICondition *))v13->lpVtbl->Release)(v13);
         ((void (__fastcall *)(struct ICondition *))v12->lpVtbl->Release)(v12);
         if ( !v6 )
@@ -64,8 +64,8 @@ __int64 __fastcall _IsEqualAndOrCondition(struct ICondition *a1, struct IConditi
       if ( v10 >= 0 )
       {
 LABEL_8:
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v12);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v13);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v12);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v13);
         v6 = 0;
         goto LABEL_10;
       }

@@ -68,7 +68,7 @@ __int64 __fastcall ScreenShooter::_ShowProtectedContentMessage(ScreenShooter *th
         ProtectedContentMessage = -2147467259;
         LOWORD(v18) = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x1BD3u,
                v4,
                (const unsigned __int16 **)&v19,
@@ -77,7 +77,7 @@ __int64 __fastcall ScreenShooter::_ShowProtectedContentMessage(ScreenShooter *th
           v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  v17,
                  (__int64)v19,
-                 (unsigned __int16)v18);
+                 (IRawElementProviderSimple *)(unsigned __int16)v18);
           v5 = v17[0];
           ProtectedContentMessage = v6;
         }
@@ -93,7 +93,7 @@ __int64 __fastcall ScreenShooter::_ShowProtectedContentMessage(ScreenShooter *th
             ProtectedContentMessage = -2147467259;
             LOWORD(v18) = 0;
             if ( Windows::Internal::ResourceString::FindAndSize(
-                   &_ImageBase,
+                   (HINSTANCE)&_ImageBase,
                    0x1BD1u,
                    v7,
                    (const unsigned __int16 **)&v12,
@@ -102,7 +102,7 @@ __int64 __fastcall ScreenShooter::_ShowProtectedContentMessage(ScreenShooter *th
               v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                       v16,
                       (__int64)v12,
-                      (unsigned __int16)v18);
+                      (IRawElementProviderSimple *)(unsigned __int16)v18);
               v8 = v16[0];
               ProtectedContentMessage = v10;
             }

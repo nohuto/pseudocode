@@ -24,7 +24,13 @@ __int64 __fastcall GetVersionDataFromVersionResource(HANDLE hProcess, _QWORD *a2
   *a3 = 0LL;
   lpExeName = 0LL;
   dwSize = 260;
-  Error = _AllocStringWorker<CTCoAllocPolicy>((__int64)hProcess, (__int64)a2, 0LL, 0x104uLL, v9, &lpExeName);
+  Error = _AllocStringWorker<CTCoAllocPolicy>(
+            (__int64)hProcess,
+            (__int64)a2,
+            0LL,
+            (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)0x104,
+            v9,
+            &lpExeName);
   if ( Error >= 0 )
   {
     if ( QueryFullProcessImageNameW(hProcess, 0, lpExeName, &dwSize) || (Error = ResultFromKnownLastError(), Error >= 0) )

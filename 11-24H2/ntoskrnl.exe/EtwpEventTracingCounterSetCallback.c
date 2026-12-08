@@ -20,7 +20,7 @@ __int64 __fastcall EtwpEventTracingCounterSetCallback(int a1, __int64 a2)
 {
   __int64 result; // rax
   _PCW_BUFFER *v3; // r13
-  __int64 v4; // rsi
+  struct _ETW_SILODRIVERSTATE *v4; // rsi
   __int64 v5; // r8
   _DWORD *i; // rdx
   _QWORD *NextGuidEntry; // rax
@@ -47,14 +47,14 @@ __int64 __fastcall EtwpEventTracingCounterSetCallback(int a1, __int64 a2)
   if ( (unsigned int)(a1 - 2) <= 1 )
   {
     v3 = *(_PCW_BUFFER **)(a2 + 24);
-    v4 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+    v4 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
     if ( v5 == 1 )
     {
       *(_QWORD *)&v18[12] = 0LL;
       *(_DWORD *)&v18[20] = 0;
       for ( i = 0LL; ; i = NextGuidEntry )
       {
-        NextGuidEntry = EtwpGetNextGuidEntry(v4, i, 0);
+        NextGuidEntry = EtwpGetNextGuidEntry((__int64)v4, i, 0);
         if ( !NextGuidEntry )
         {
           break;
@@ -75,8 +75,8 @@ __int64 __fastcall EtwpEventTracingCounterSetCallback(int a1, __int64 a2)
           ++*(_DWORD *)&v18[16];
         }
       }
-      *(_DWORD *)v18 = *(_DWORD *)(v4 + 4404);
-      *(_QWORD *)&v18[4] = *(_QWORD *)(v4 + 4396);
+      *(_DWORD *)v18 = v4->EtwpCounters.SessionCount;
+      *(_QWORD *)&v18[4] = *(_QWORD *)v4->EtwpCounters.PoolUsage;
       Data.Data = v18;
       Data.Size = 24;
       if ( ExGetExtensionTable((_EX_RUNDOWN_REF *)ExpPcwExtensionHost) )
@@ -92,7 +92,7 @@ __int64 __fastcall EtwpEventTracingCounterSetCallback(int a1, __int64 a2)
     else
     {
       v8 = 0;
-      for ( j = 0LL; (unsigned int)j < *(_DWORD *)(v4 + 16); j = (unsigned int)(j + 1) )
+      for ( j = 0LL; (unsigned int)j < v4->MaxLoggers; j = (unsigned int)(j + 1) )
       {
         v10 = EtwpAcquireLoggerContextByLoggerId(v4, j, 0);
         if ( v10 )

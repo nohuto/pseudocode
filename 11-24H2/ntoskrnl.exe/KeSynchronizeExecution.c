@@ -27,10 +27,7 @@ BOOLEAN __stdcall KeSynchronizeExecution(
   SynchronizeIrql = Interrupt->SynchronizeIrql;
   if ( !(_BYTE)SynchronizeIrql )
   {
-    return KiSynchronizePassiveInterruptExecution(
-             (__int64)Interrupt,
-             (__int64)SynchronizeRoutine,
-             (__int64)SynchronizeContext);
+    return KiSynchronizePassiveInterruptExecution(Interrupt, (__int64)SynchronizeRoutine, (__int64)SynchronizeContext);
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(SynchronizeIrql);
@@ -43,7 +40,7 @@ BOOLEAN __stdcall KeSynchronizeExecution(
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)ActualLock, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)ActualLock);
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)ActualLock);
     }
   }
   else

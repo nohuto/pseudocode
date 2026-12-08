@@ -15,7 +15,6 @@
 
 __int64 __fastcall RFONTOBJ::bMakeInactiveHelper(RFONTOBJ *this, struct RFONT **a2)
 {
-  struct RFONT **v2; // rdi
   unsigned int v4; // r15d
   __int64 v5; // r14
   __int64 SessionState; // rax
@@ -50,16 +49,15 @@ __int64 __fastcall RFONTOBJ::bMakeInactiveHelper(RFONTOBJ *this, struct RFONT **
   _OWORD v36[2]; // [rsp+30h] [rbp-20h] BYREF
   __int64 v37; // [rsp+80h] [rbp+30h] BYREF
 
-  v2 = a2;
   v4 = 0;
   if ( !*(_QWORD *)this )
   {
     return 0LL;
   }
   v5 = 0LL;
-  SessionState = W32GetSessionState(this, a2);
+  SessionState = W32GetSessionState(this);
   v7 = *(_QWORD *)(SessionState + 96) + 4864LL;
-  if ( v2 )
+  if ( a2 )
   {
     GreAcquirePushLockShared2<16,0>(*(_QWORD *)(SessionState + 96) + 4864LL);
     _InterlockedIncrement((volatile signed __int32 *)(v7 + 8636));
@@ -81,25 +79,25 @@ __int64 __fastcall RFONTOBJ::bMakeInactiveHelper(RFONTOBJ *this, struct RFONT **
   {
     goto LABEL_45;
   }
-  if ( v2 )
+  if ( a2 )
   {
     v9 = *(struct RFONT **)(*(_QWORD *)this + 728LL);
     if ( v9 )
     {
-      *v2++ = v9;
+      *a2++ = v9;
       *(_QWORD *)(*(_QWORD *)this + 728LL) = 0LL;
     }
     v4 = 1;
     v10 = *(struct RFONT **)(*(_QWORD *)this + 736LL);
     if ( v10 )
     {
-      *v2++ = v10;
+      *a2++ = v10;
       *(_QWORD *)(*(_QWORD *)this + 736LL) = 0LL;
     }
     v11 = *(struct RFONT **)(*(_QWORD *)this + 744LL);
     if ( v11 )
     {
-      *v2++ = v11;
+      *a2++ = v11;
       *(_QWORD *)(*(_QWORD *)this + 744LL) = 0LL;
     }
     v12 = *(_QWORD *)this;
@@ -108,7 +106,7 @@ __int64 __fastcall RFONTOBJ::bMakeInactiveHelper(RFONTOBJ *this, struct RFONT **
       v34 = *(struct RFONT **)(*(_QWORD *)(v12 + 752) + 8LL * i);
       if ( v34 )
       {
-        *v2++ = v34;
+        *a2++ = v34;
         *(_QWORD *)(*(_QWORD *)(*(_QWORD *)this + 752LL) + 8LL * i) = 0LL;
       }
       v12 = *(_QWORD *)this;
@@ -213,7 +211,7 @@ LABEL_29:
   *v26 = (__int64)v25;
 LABEL_45:
   SEMOBJ<18>::vUnlock(&v37);
-  if ( v2 && !v4 )
+  if ( a2 && !v4 )
   {
     GreAcquirePushLockShared2<16,0>(v7);
     _InterlockedDecrement((volatile signed __int32 *)(v7 + 8636));

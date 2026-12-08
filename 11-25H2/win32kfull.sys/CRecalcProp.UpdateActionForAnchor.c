@@ -22,7 +22,7 @@ void __fastcall CRecalcProp::UpdateActionForAnchor(
         __int64 a1,
         __int64 a2,
         CMonitorTopology::MonitorData **a3,
-        _DWORD *a4,
+        struct tagRECT *a4,
         struct CRecalcState *a5,
         int a6,
         char a7)
@@ -118,7 +118,7 @@ void __fastcall CRecalcProp::UpdateActionForAnchor(
       if ( v21 )
       {
         v22 = *(const struct tagWND **)(a1 + 16);
-        *a4 = 6;
+        a4->left = 6;
         if ( IsArranged(v22) )
         {
           CMonitorTopology::MonitorData::LogicalWorkArea(*v7, &v45, *(const struct tagWND **)(a1 + 16));

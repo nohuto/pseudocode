@@ -24,7 +24,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::OnViewPropertiesChanging(
   __int64 v5; // rdx
   LONG left; // ecx
   __int64 v8; // rdx
-  int *v9; // rdi
+  POINT *v9; // rdi
   __int64 v10; // r8
   float v11; // xmm0_4
   float v12; // xmm1_4
@@ -56,7 +56,7 @@ LABEL_4:
     this[50].x = mi.rcMonitor.left;
     v8 = HIDWORD(*(_QWORD *)&mi.rcMonitor.left);
     this[50].y = mi.rcMonitor.top;
-    v9 = (int *)&this[49];
+    v9 = this + 49;
     this[49].x = mi.rcMonitor.right - left;
     this[49].y = mi.rcMonitor.bottom - v8;
     LOBYTE(this[63].x) = 1;
@@ -92,7 +92,7 @@ LABEL_4:
     LOBYTE(this[63].x) = 0;
     *(_QWORD *)&mi.rcWork.top = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
-    v9 = (int *)&this[49];
+    v9 = this + 49;
   }
   if ( this[60].y )
   {
@@ -106,7 +106,7 @@ LABEL_4:
         (const char *)(unsigned int)v13);
     }
   }
-  if ( this[69].x || *v9 > 1 || this[49].y > 1 )
+  if ( this[69].x || v9->x > 1 || this[49].y > 1 )
   {
     v4 = CPenWorkspaceExperienceManager::PositionWindowCore((CPenWorkspaceExperienceManager *)&this[-13]);
     if ( v4 < 0 )

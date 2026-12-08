@@ -8,7 +8,7 @@
  *     HvlNotifyLongSpinWait
  */
 
-__int64 __fastcall KiIpiWaitForRequestBarrier(__int64 a1)
+__int64 __fastcall KiIpiWaitForRequestBarrier(struct _KPRCB *a1)
 {
   __int64 result; // rax
   unsigned int i; // ebx
@@ -16,8 +16,8 @@ __int64 __fastcall KiIpiWaitForRequestBarrier(__int64 a1)
   __int64 v5; // rdx
   __int64 v6; // rdx
 
-  result = *(unsigned int *)(a1 + 11776);
-  for ( i = 0; (_DWORD)result; result = *(unsigned int *)(a1 + 11776) )
+  result = (unsigned int)a1->PacketBarrier;
+  for ( i = 0; (_DWORD)result; result = (unsigned int)a1->PacketBarrier )
   {
     if ( (++i & HvlLongSpinCountMask) == 0 && (HvlEnlightenments & 0x40) != 0 )
     {

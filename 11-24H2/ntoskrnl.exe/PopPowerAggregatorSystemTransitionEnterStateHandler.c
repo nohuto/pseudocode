@@ -26,7 +26,7 @@ __int64 __fastcall PopPowerAggregatorSystemTransitionEnterStateHandler(__int64 a
     v3 = MonitorReasonFromPowerEventId & 0xFFFFFF;
     LODWORD(v5[0]) = 5;
     PopPowerAggregatorSetCurrentState(a1, (__int64)v5);
-    PopReleaseRwLock(&PopPowerAggregatorLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
     PopSuspendResumePdc(1LL);
     PopPowerRequestRevokeRequestsForSleep();
     KeSetEvent((PRKEVENT)(a1 + 264), 0, 0);

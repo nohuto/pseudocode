@@ -81,7 +81,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   int v35; // eax
   __int64 **Ptr; // r12
   __int64 v37; // rdi
-  __int64 *v38; // rbx
+  RTL_SRWLOCK **v38; // rbx
   bool v39; // zf
   char v40; // al
   signed int v41; // eax
@@ -100,19 +100,19 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   RTL_SRWLOCK *v55; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v56; // [rsp+60h] [rbp-A0h] BYREF
   int v57[2]; // [rsp+68h] [rbp-98h] BYREF
-  winrt::impl *v58; // [rsp+70h] [rbp-90h] BYREF
+  RTL_SRWLOCK v58; // [rsp+70h] [rbp-90h] BYREF
   winrt::impl *v59; // [rsp+78h] [rbp-88h] BYREF
   RTL_SRWLOCK v60; // [rsp+80h] [rbp-80h] BYREF
   std::_Ref_count_base *v61; // [rsp+88h] [rbp-78h]
   RTL_SRWLOCK v62; // [rsp+A0h] [rbp-60h] BYREF
   std::_Ref_count_base *v63; // [rsp+A8h] [rbp-58h]
   winrt::impl *v64; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v65; // [rsp+C8h] [rbp-38h] BYREF
+  RTL_SRWLOCK v65; // [rsp+C8h] [rbp-38h] BYREF
   struct IUnknown v66; // [rsp+D0h] [rbp-30h] BYREF
   _QWORD v67[4]; // [rsp+D8h] [rbp-28h] BYREF
   _QWORD v68[11]; // [rsp+F8h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+158h] [rbp+58h]
-  __int64 v70; // [rsp+170h] [rbp+70h] BYREF
+  RTL_SRWLOCK v70; // [rsp+170h] [rbp+70h] BYREF
   winrt::impl *v71; // [rsp+178h] [rbp+78h] BYREF
 
   *(_QWORD *)a2 = 0LL;
@@ -134,13 +134,13 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
     if ( *(_QWORD *)v52 )
     {
       v7 = 0;
-      LODWORD(v70) = 0;
-      v8 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)v52 + 56LL))(*(_QWORD *)v52, &v70);
+      LODWORD(v70.Ptr) = 0;
+      v8 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(**(_QWORD **)v52 + 56LL))(*(_QWORD *)v52, &v70);
       if ( v8 < 0 )
       {
         winrt::throw_hresult(v8);
       }
-      while ( v7 != (_DWORD)v70 )
+      while ( v7 != LODWORD(v70.Ptr) )
       {
         v51 = 0LL;
         v10 = v5 | 4;
@@ -182,7 +182,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
                 (const struct Application *)&v60,
                 &v71);
               winrt::impl::consume_Windows_Internal_StateRepository_IApplicationResourceResolver<winrt::Windows::Internal::StateRepository::IApplicationResourceResolver>::GetDisplayNameLocalized(
-                (__int64 *)&v60,
+                &v60,
                 &v54);
               winrt::impl::consume_Windows_Internal_StateRepository_IApplication<winrt::Windows::Internal::StateRepository::IApplication>::ApplicationUserModelId(
                 (__int64 *)&v71,
@@ -198,7 +198,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
                       &v55,
                       (struct winrt::hstring *)&v54,
                       &v59,
-                      &v58,
+                      (winrt::impl **)&v58,
                       (struct winrt::hstring *)v57);
               if ( v22 < 0 )
               {
@@ -211,11 +211,11 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
               }
               wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>(
                 &v65,
-                (__int64)v55);
+                v55);
               std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::push_back(
                 (__int64 **)a2,
                 &v65);
-              wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v65);
+              wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v65);
               wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v55);
               winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v57);
               winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v58);
@@ -243,14 +243,14 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
       &v71);
     winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v71);
     v23 = 0;
-    LODWORD(v70) = 0;
+    LODWORD(v70.Ptr) = 0;
     v24 = *(_QWORD *)v57;
-    v25 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)v57 + 56LL))(*(_QWORD *)v57, &v70);
+    v25 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(**(_QWORD **)v57 + 56LL))(*(_QWORD *)v57, &v70);
     if ( v25 < 0 )
     {
       winrt::throw_hresult(v25);
     }
-    while ( v23 != (_DWORD)v70 )
+    while ( v23 != LODWORD(v70.Ptr) )
     {
       v71 = 0LL;
       v27 = v5 | 0x40;
@@ -276,7 +276,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
               (const struct Application *)&v58,
               &v71);
             winrt::impl::consume_Windows_Internal_StateRepository_IApplicationResourceResolver<winrt::Windows::Internal::StateRepository::IApplicationResourceResolver>::GetDisplayNameLocalized(
-              (__int64 *)&v58,
+              &v58,
               &v59);
             winrt::impl::consume_Windows_Internal_StateRepository_IApplication<winrt::Windows::Internal::StateRepository::IApplication>::ApplicationUserModelId(
               (__int64 *)&v71,
@@ -305,10 +305,10 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
             }
             wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>(
               &v62,
-              (__int64)v53);
+              v53);
             std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::push_back(
               (__int64 **)a2,
-              (__int64 *)&v62);
+              &v62);
             wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v62);
             wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v53);
             winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v52);
@@ -334,8 +334,8 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
     Ptr[22],
     Ptr[23]);
   Ptr[23] = Ptr[22];
-  v38 = *(__int64 **)(v37 + 8);
-  while ( v38 != *(__int64 **)v37 )
+  v38 = *(RTL_SRWLOCK ***)(v37 + 8);
+  while ( v38 != *(RTL_SRWLOCK ***)v37 )
   {
     wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>(
       &v70,
@@ -343,7 +343,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
     std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::push_back(
       Ptr + 22,
       &v70);
-    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v70);
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v70);
   }
   std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::_Tidy(v37);
   if ( v63 )
@@ -362,7 +362,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   winrt::param::hstring::hstring((winrt::param::hstring *)&v60, L"Microsoft.WindowsStore_8wekyb3d8bbwe");
   v62.Ptr = 0LL;
   winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-    (__int64 *)&v66,
+    &v66,
     v52,
     &v62,
     &v60);
@@ -385,14 +385,14 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
     }
     v44 = v71;
     v54 = v71;
-    LOBYTE(v70) = 0;
+    LOBYTE(v70.Ptr) = 0;
     v45 = wil::details::WaitForCompletion<Windows::Foundation::IAsyncOperation<bool> *>(
             (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v71,
             v42,
             v43);
     if ( v45 >= 0 )
     {
-      v45 = (*(__int64 (__fastcall **)(winrt::impl *, __int64 *))(*(_QWORD *)v44 + 64LL))(v44, &v70);
+      v45 = (*(__int64 (__fastcall **)(winrt::impl *, RTL_SRWLOCK *))(*(_QWORD *)v44 + 64LL))(v44, &v70);
     }
     if ( v45 < 0 )
     {
@@ -403,14 +403,14 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
         (const char *)(unsigned int)v45,
         v50);
     }
-    v46 = (_BYTE)v70 != 0;
-    v70 = 0LL;
+    v46 = LOBYTE(v70.Ptr) != 0;
+    v70.Ptr = 0LL;
     v47 = winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
             (__int64 *)v52,
             (__int64 *)&v60);
     v48 = winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v47, &v70) == 0;
     winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v60);
-    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v70);
+    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v70);
     if ( !v48 || v46 )
     {
       v4 = 0;

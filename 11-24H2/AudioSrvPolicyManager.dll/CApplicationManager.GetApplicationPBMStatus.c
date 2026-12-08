@@ -81,9 +81,9 @@ __int64 __fastcall CApplicationManager::GetApplicationPBMStatus(
     }
     *(_DWORD *)a5 = v12;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v13 = L"(override)";
     if ( !*((_DWORD *)a2 + 160) )

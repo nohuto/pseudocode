@@ -24,7 +24,7 @@ __int64 __fastcall CTransitionWindowSnapshot::Initialize(
   struct tagRECT v10; // xmm0
   int *v11; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v13; // [rsp+48h] [rbp+20h] BYREF
+  struct tagPOINT v13; // [rsp+48h] [rbp+20h] BYREF
 
   v6 = CSpriteVisual::Initialize(this);
   if ( v6 < 0 )

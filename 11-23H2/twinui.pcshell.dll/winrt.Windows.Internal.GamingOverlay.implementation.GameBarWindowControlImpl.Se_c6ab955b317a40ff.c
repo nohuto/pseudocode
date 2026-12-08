@@ -22,7 +22,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   char result; // al
   int v8; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v10; // [rsp+30h] [rbp+8h] BYREF
   HWND hWnd; // [rsp+40h] [rbp+18h] BYREF
 
   v2 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 48) + 24LL))(*(_QWORD *)(a1 + 48));
@@ -34,8 +34,8 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
       (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
       (const char *)(unsigned int)v2);
   }
-  v10 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(a1 + 40) + 32LL))(*(_QWORD *)(a1 + 40), &v10);
+  v10.Ptr = 0LL;
+  v3 = (*(__int64 (__fastcall **)(_QWORD, RTL_SRWLOCK *))(**(_QWORD **)(a1 + 40) + 32LL))(*(_QWORD *)(a1 + 40), &v10);
   if ( v3 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -45,7 +45,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
       (const char *)(unsigned int)v3,
       v8);
   }
-  v4 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v10 + 24LL))(v10, &hWnd);
+  v4 = (*(__int64 (__fastcall **)(PVOID, HWND *))(*(_QWORD *)v10.Ptr + 24LL))(v10.Ptr, &hWnd);
   if ( v4 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -78,7 +78,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
       (const char *)0x80004005LL,
       v8);
   }
-  if ( v10 )
+  if ( v10.Ptr )
   {
     return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
   }

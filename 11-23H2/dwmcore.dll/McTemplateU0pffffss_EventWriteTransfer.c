@@ -101,7 +101,7 @@ ULONG __fastcall McTemplateU0pffffss_EventWriteTransfer(
   }
   v30 = v10;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_ETWGUID_VISUAL_RENDERCONTENT,
            (__int64)v10,
            8u,

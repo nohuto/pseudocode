@@ -27,7 +27,7 @@ __int64 __fastcall BadgeWindow::LoadFonts(void **this, int a2)
   wil::details::in1diag3 *retaddr; // [rsp+128h] [rbp+28h]
 
   memset_0(&lf, 0, sizeof(lf));
-  if ( FontHelpers::LoadFontIndirectFromResource((__int64)&lf, a2) )
+  if ( FontHelpers::LoadFontIndirectFromResource(&lf, a2) )
   {
     v12[0] = 0LL;
     v4 = CreateFontIndirectW(&lf);

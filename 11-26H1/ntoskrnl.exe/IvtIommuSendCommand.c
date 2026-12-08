@@ -18,7 +18,7 @@
  *     KxAcquireQueuedSpinLock
  */
 
-char __fastcall IvtIommuSendCommand(__int64 a1, _QWORD *a2, int a3)
+char IvtIommuSendCommand(__int64 a1, _QWORD *a2, int a3, ...)
 {
   _QWORD *v4; // r13
   __int64 v5; // r11

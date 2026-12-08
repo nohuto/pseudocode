@@ -37,7 +37,7 @@ __int64 __fastcall CExternalEffectGraph::CGraphRenderingContext::PushTarget(
   v5 = CDrawingContext::PushOffScreenRenderingLayer(
          v2,
          (CDeviceManager *)(*((_QWORD *)this + 2) + 1560LL),
-         (float *)this + 10,
+         (struct D2D_SIZE_F *)this + 5,
          *((_DWORD *)this + 2),
          3,
          &v14);

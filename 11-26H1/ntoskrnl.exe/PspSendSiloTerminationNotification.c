@@ -10,7 +10,7 @@
  *     PspUnlockJobShared
  */
 
-void __fastcall PspSendSiloTerminationNotification(__int64 a1, int a2)
+void __fastcall PspSendSiloTerminationNotification(_EJOB *a1, int a2)
 {
   __int64 v2; // rsi
   struct _KTHREAD *CurrentThread; // rdi
@@ -20,10 +20,10 @@ void __fastcall PspSendSiloTerminationNotification(__int64 a1, int a2)
   memset_0(v5, 0, 0x48uLL);
   CurrentThread = KeGetCurrentThread();
   ExInitializeFastOwnerEntry((__int64)v5);
-  PspLockJobShared(a1, (__int64)CurrentThread, (ULONG_PTR)v5);
-  if ( *(_QWORD *)(a1 + 552) && (*(_DWORD *)(a1 + 1104) & 0x2000) != 0 )
+  PspLockJobShared((__int64)a1, CurrentThread, (ULONG_PTR)v5);
+  if ( a1->CompletionPort && (a1->CompletionFilter & 0x2000) != 0 )
   {
-    PspSendJobNotification(a1, 13LL, v2, 0);
+    PspSendJobNotification((__int64)a1, 13LL, v2, 0);
   }
-  PspUnlockJobShared(a1, (__int64)CurrentThread, (ULONG_PTR)v5);
+  PspUnlockJobShared((__int64)a1, CurrentThread, (ULONG_PTR)v5);
 }

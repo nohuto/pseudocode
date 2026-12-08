@@ -17,16 +17,11 @@ __int64 __fastcall CVADServer::GetChannelVolume(CVADServer *this, unsigned int a
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v4 = a2;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x12u,
-      (__int64)&WPP_09ae8f41bb453bc35d3b802f4338d8f9_Traceguids,
-      this,
-      a2);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_09ae8f41bb453bc35d3b802f4338d8f9_Traceguids, this, a2);
   }
   v6 = (_RTL_CRITICAL_SECTION *)((char *)this + 192);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 192));

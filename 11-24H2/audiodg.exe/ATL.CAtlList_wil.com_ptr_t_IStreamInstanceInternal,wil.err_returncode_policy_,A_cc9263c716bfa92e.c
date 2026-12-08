@@ -13,7 +13,7 @@ _QWORD *__fastcall ATL::CAtlList<wil::com_ptr_t<IStreamInstanceInternal,wil::err
         _QWORD *a2)
 {
   __int64 *v2; // rdi
-  __int64 v5; // rax
+  __int64 *v5; // rax
 
   v2 = *a1;
   if ( !*a1 )
@@ -22,12 +22,12 @@ _QWORD *__fastcall ATL::CAtlList<wil::com_ptr_t<IStreamInstanceInternal,wil::err
   }
   wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
     a2,
-    v2[2]);
-  v5 = *v2;
+    (_RTL_CRITICAL_SECTION *)v2[2]);
+  v5 = (__int64 *)*v2;
   *a1 = (__int64 *)*v2;
   if ( v5 )
   {
-    *(_QWORD *)(v5 + 8) = 0LL;
+    v5[1] = 0LL;
   }
   else
   {

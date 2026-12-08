@@ -36,8 +36,8 @@ void __fastcall lambda_f0f0704f501388b5535c1eee59b56383_::operator()_winrt::Wind
   v11 = a1;
   v3 = a1;
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-    a3,
-    &v13);
+    (RTL_SRWLOCK *)a3,
+    (RECT *)&v13);
   if ( !*((_BYTE *)*v3 + 120) )
   {
     v4 = *((_QWORD *)*v3 + 4);

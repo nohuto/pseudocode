@@ -300,7 +300,7 @@ LABEL_28:
 LABEL_77:
   if ( v10 != -1LL )
   {
-    RtlClearBitsEx((__int64)BitMapHeader, v10, NumberToFind);
+    RtlClearBitsEx(BitMapHeader, v10, NumberToFind);
   }
   return v10;
 }

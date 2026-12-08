@@ -40,7 +40,7 @@ __int64 __fastcall CDCompVirtualDesktopThumbnail_CreateInstance(
   v8 = Microsoft::WRL::Details::MakeAndInitialize<CDCompVirtualDesktopThumbnail,CDCompVirtualDesktopThumbnail,tagSIZE const * &,tagRECT const &,HWND__ * &,IDCompThumbnailParent * &,ISwitchThumbnailDeviceManager * &,ISwitchThumbnailFactory * &>(
          &a7,
          &v15,
-         (__int64)a2,
+         a2,
          &v16,
          &v17,
          &a5,

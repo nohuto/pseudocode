@@ -39,14 +39,14 @@ __int64 __fastcall TabletModePositioner::InitializePosition(
   int v20; // eax
   __int64 v21; // rdx
   __int64 v23; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v24; // [rsp+38h] [rbp-18h] BYREF
+  struct IUnknown v24; // [rsp+38h] [rbp-18h] BYREF
   __int64 v25; // [rsp+40h] [rbp-10h] BYREF
   unsigned int v26; // [rsp+48h] [rbp-8h]
   int v27; // [rsp+4Ch] [rbp-4h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
   struct IUnknown v29; // [rsp+78h] [rbp+28h] BYREF
 
-  v24 = 0LL;
+  v24.lpVtbl = 0LL;
   v7 = **a2;
   v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v24);
   if ( v7((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v8) < 0
@@ -158,6 +158,6 @@ LABEL_25:
     (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodepositioner.cpp",
     (const char *)(unsigned int)DetailsForActivation);
 LABEL_26:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
   return v14;
 }

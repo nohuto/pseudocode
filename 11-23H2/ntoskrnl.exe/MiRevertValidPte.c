@@ -47,7 +47,7 @@ void __fastcall MiRevertValidPte(__int64 a1, unsigned __int64 a2, int a3, unsign
   unsigned __int64 v23; // rdi
   __int64 v24; // rbx
   int v25; // r15d
-  BOOL v26; // r12d
+  _BOOL8 v26; // r12
   unsigned __int64 v27; // r14
   unsigned __int64 v28; // r13
   volatile __int64 v29; // rcx
@@ -345,7 +345,7 @@ LABEL_24:
     {
       v35 = MiGetLeafVa(v27);
       MiCaptureWriteWatchDirtyBit((__int64)KeGetCurrentThread()->ApcState.Process, v35, (__int64 **)a1);
-      v26 = 0;
+      LODWORD(v26) = 0;
     }
     v24 ^= (v24 ^ (v28 << 12)) & 0xFFFFFFFFFF000LL;
     if ( !v25 )

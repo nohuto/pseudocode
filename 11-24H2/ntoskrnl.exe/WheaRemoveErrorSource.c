@@ -40,7 +40,7 @@ void WheaRemoveErrorSource(ULONG ErrorSourceId)
   ErrorSource = WheapGetErrorSource((__int64)&WheapErrorSourceTable, ErrorSourceId);
   v3 = (__int64)ErrorSource;
   if ( ErrorSource
-    && WheapIsErrorSourceTypeAddable((__int64)(ErrorSource + 12))
+    && WheapIsErrorSourceTypeAddable((PWHEA_ERROR_SOURCE_DESCRIPTOR)(ErrorSource + 12))
     && (unsigned int)(*(_DWORD *)(v3 + 108) - 3) > 1 )
   {
     v5 = 7LL;

@@ -37,7 +37,7 @@ __int64 __fastcall HampClientCreate(
   __int16 *v21; // r15
   __int16 v22; // cx
   unsigned int v23; // edi
-  _DWORD *v25; // rax
+  char *v25; // rax
   __int64 v26; // rcx
   __int128 v27; // xmm0
   NTSTATUS v28; // eax
@@ -56,7 +56,7 @@ __int64 __fastcall HampClientCreate(
       {
         break;
       }
-      v25 = (_DWORD *)((char *)v25 + 2);
+      v25 += 2;
       --v26;
     }
     while ( v26 );
@@ -126,7 +126,7 @@ __int64 __fastcall HampClientCreate(
       *((_QWORD *)v18 + 17) = a9;
     }
     if ( !v22
-      || (v28 = TpAllocTimer((PTP_TIMER *)v18 + 26, HampClientRundownTimerCallback, v18, 0LL),
+      || (v28 = TpAllocTimer((PTP_TIMER *)v18 + 26, (PTP_TIMER_CALLBACK)HampClientRundownTimerCallback, v18, 0LL),
           v20 = 0LL,
           v23 = v28,
           v28 >= 0) )

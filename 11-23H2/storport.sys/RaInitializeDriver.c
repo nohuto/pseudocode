@@ -9,7 +9,7 @@
  *     StorpRegisterTraceLogging
  */
 
-__int64 __fastcall RaInitializeDriver(__int64 a1, _QWORD *a2, __int64 a3, const UNICODE_STRING *a4)
+__int64 __fastcall RaInitializeDriver(__int64 a1, PDRIVER_OBJECT a2, __int64 a3, const UNICODE_STRING *a4)
 {
   if ( SharedUserData.QpcBypassEnabled )
   {
@@ -20,16 +20,16 @@ __int64 __fastcall RaInitializeDriver(__int64 a1, _QWORD *a2, __int64 a3, const 
     McGenEventRegister_EtwRegister();
     StorpRegisterTraceLogging();
   }
-  a2[14] = RaDriverCreateIrp;
-  a2[16] = RaDriverCloseIrp;
-  a2[28] = RaDriverDeviceControlIrp;
-  a2[29] = RaDriverScsiIrp;
-  a2[41] = RaDriverPnpIrp;
-  a2[36] = RaDriverPowerIrp;
-  a2[37] = RaDriverSystemControlIrp;
-  *(_QWORD *)(a2[6] + 8LL) = RaDriverAddDevice;
-  a2[12] = 0LL;
-  a2[13] = RaDriverUnload;
+  a2->MajorFunction[0] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverCreateIrp;
+  a2->MajorFunction[2] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverCloseIrp;
+  a2->MajorFunction[14] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverDeviceControlIrp;
+  a2->MajorFunction[15] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverScsiIrp;
+  a2->MajorFunction[27] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverPnpIrp;
+  a2->MajorFunction[22] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverPowerIrp;
+  a2->MajorFunction[23] = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *))RaDriverSystemControlIrp;
+  a2->DriverExtension->AddDevice = (int (__fastcall *)(_DRIVER_OBJECT *, _DEVICE_OBJECT *))RaDriverAddDevice;
+  a2->DriverStartIo = 0LL;
+  a2->DriverUnload = (void (__fastcall *)(_DRIVER_OBJECT *))RaDriverUnload;
   *(_QWORD *)(a1 + 8) = a2;
   *(_QWORD *)(a1 + 16) = a3;
   RaDuplicateUnicodeString((PUNICODE_STRING)(a1 + 40), a4, a3, a2);

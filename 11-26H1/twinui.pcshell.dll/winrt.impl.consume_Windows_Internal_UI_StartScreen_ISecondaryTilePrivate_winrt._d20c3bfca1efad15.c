@@ -22,17 +22,18 @@
  */
 
 signed int *__fastcall winrt::impl::consume_Windows_Internal_UI_StartScreen_ISecondaryTilePrivate<winrt::Windows::Internal::UI::StartScreen::ISecondaryTilePrivate>::CreateInTileStore(
-        __int64 *a1)
+        __int64 *a1,
+        __int64 a2)
 {
-  __int64 v1; // rcx
-  signed int v2; // eax
-  unsigned int v4; // [rsp+20h] [rbp-28h] BYREF
-  __int128 v5; // [rsp+28h] [rbp-20h]
-  signed int v6; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v2; // rcx
+  signed int v3; // eax
+  unsigned int v5; // [rsp+20h] [rbp-28h] BYREF
+  __int128 v6; // [rsp+28h] [rbp-20h]
+  signed int v7; // [rsp+50h] [rbp+8h] BYREF
 
-  v1 = *a1;
-  v4 = 0;
-  v5 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 104LL))(v1);
-  return winrt::check_hresult(&v6, v2, &v4);
+  v2 = *a1;
+  v5 = 0;
+  v6 = 0LL;
+  v3 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v2 + 104LL))(v2, a2);
+  return winrt::check_hresult(&v7, v3, &v5);
 }

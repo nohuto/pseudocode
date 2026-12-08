@@ -24,15 +24,15 @@
  */
 
 __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-        _QWORD *a1,
+        PROPVARIANT *a1,
         _WORD *a2)
 {
   _WORD *v2; // r14
   unsigned __int64 v4; // rdi
-  __int64 v5; // rax
+  LARGE_INTEGER hVal; // rax
   unsigned __int64 v6; // rax
   unsigned __int64 v7; // rsi
-  unsigned __int64 v8; // r8
+  unsigned __int64 pData; // r8
   _WORD *v9; // rax
   unsigned __int64 v10; // r8
   _WORD *v11; // rdx
@@ -40,7 +40,7 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   _WORD *v13; // rcx
   unsigned __int64 v15; // rdx
   LPVOID v16; // rax
-  _WORD *v17; // rcx
+  __int64 v17; // rcx
 
   v2 = a2;
   if ( !a2 )
@@ -53,60 +53,60 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
     ++v4;
   }
   while ( a2[v4] );
-  v5 = a1[1];
-  if ( v5 == -1 )
+  hVal = a1->hVal;
+  if ( hVal.QuadPart == -1 )
   {
-    v17 = (_WORD *)*a1;
+    v17 = *(_QWORD *)&a1->vt;
     if ( v17 )
     {
-      v5 = -1LL;
+      hVal.QuadPart = -1LL;
       do
       {
-        ++v5;
+        ++hVal.QuadPart;
       }
-      while ( v17[v5] );
+      while ( *(_WORD *)(v17 + 2 * hVal.QuadPart) );
     }
     else
     {
-      v5 = 0LL;
+      hVal.QuadPart = 0LL;
     }
-    a1[1] = v5;
+    a1->hVal = hVal;
   }
-  v6 = v4 + v5;
+  v6 = v4 + hVal.QuadPart;
   v7 = v6 + 1;
   if ( v6 + 1 < v6 )
   {
     return 2147942934LL;
   }
-  v8 = a1[2];
-  if ( v8 == -1LL )
+  pData = (unsigned __int64)a1->bstrblobVal.pData;
+  if ( pData == -1LL )
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(a1);
-    if ( *a1 )
+    if ( *(_QWORD *)&a1->vt )
     {
-      v8 = a1[1] + 1LL;
+      pData = a1->hVal.QuadPart + 1;
     }
     else
     {
-      v8 = 0LL;
+      pData = 0LL;
     }
-    a1[2] = v8;
+    a1->bstrblobVal.pData = (BYTE *)pData;
   }
-  if ( !v8 )
+  if ( !pData )
   {
     if ( is_mul_ok(v7, 2uLL) )
     {
       v9 = CoTaskMemAlloc(2 * v7);
       if ( v9 )
       {
-        a1[2] = v7;
-        *a1 = v9;
+        a1->bstrblobVal.pData = (BYTE *)v7;
+        *(_QWORD *)&a1->vt = v9;
         *v9 = 0;
 LABEL_11:
         v10 = v4 + 1;
         if ( v4 != -1LL )
         {
-          v11 = (_WORD *)(*a1 + 2LL * a1[1]);
+          v11 = (_WORD *)(*(_QWORD *)&a1->vt + 2 * a1->hVal.QuadPart);
           if ( v4 > 0x7FFFFFFE || v10 > 0x7FFFFFFF )
           {
             *v11 = 0;
@@ -137,35 +137,35 @@ LABEL_11:
             *v13 = 0;
           }
         }
-        a1[1] += v4;
+        a1->hVal.QuadPart += v4;
         return 0LL;
       }
       return 2147942414LL;
     }
     return 2147942934LL;
   }
-  if ( v7 <= v8 )
+  if ( v7 <= pData )
   {
     goto LABEL_11;
   }
-  if ( !is_mul_ok(v8, 2uLL) )
+  if ( !is_mul_ok(pData, 2uLL) )
   {
     return 2147942934LL;
   }
-  v15 = v8 + 2048;
-  if ( v8 <= 0x800 )
+  v15 = pData + 2048;
+  if ( pData <= 0x800 )
   {
-    v15 = 2 * v8;
+    v15 = 2 * pData;
   }
   if ( v7 <= v15 )
   {
     v7 = v15;
   }
-  v16 = CoTaskMemRealloc((LPVOID)*a1, 2 * v7);
+  v16 = CoTaskMemRealloc(*(LPVOID *)&a1->vt, 2 * v7);
   if ( v16 )
   {
-    a1[2] = v7;
-    *a1 = v16;
+    a1->bstrblobVal.pData = (BYTE *)v7;
+    *(_QWORD *)&a1->vt = v16;
     goto LABEL_11;
   }
   return 2147942414LL;

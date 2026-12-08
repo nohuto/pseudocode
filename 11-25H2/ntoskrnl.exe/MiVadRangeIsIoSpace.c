@@ -20,7 +20,7 @@ __int64 __fastcall MiVadRangeIsIoSpace(__int64 a1, unsigned __int64 a2, unsigned
   ULONG_PTR v6; // rbx
   unsigned __int64 v7; // r14
   unsigned __int64 v8; // rsi
-  struct _LIST_ENTRY **p_Blink; // rbp
+  _KPROCESS *v9; // rbp
   unsigned __int8 v10; // r13
   unsigned __int64 v11; // rax
   unsigned __int64 v12; // rbx
@@ -31,8 +31,8 @@ __int64 __fastcall MiVadRangeIsIoSpace(__int64 a1, unsigned __int64 a2, unsigned
   v6 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v7 = (((a2 + a3 - 1) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v8 = 0LL;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v10 = MiLockWorkingSetShared((__int64)p_Blink);
+  v9 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v10 = MiLockWorkingSetShared(v9);
   if ( v6 > v7 )
   {
     goto LABEL_16;
@@ -45,7 +45,7 @@ __int64 __fastcall MiVadRangeIsIoSpace(__int64 a1, unsigned __int64 a2, unsigned
       {
         goto LABEL_6;
       }
-      MiUnlockPageTable((__int64)p_Blink, v8);
+      MiUnlockPageTable((__int64)v9, v8);
     }
     v8 = ((v6 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     MiMakeSystemAddressValid(v6, 0, v10, 0);
@@ -57,14 +57,14 @@ LABEL_6:
     }
     v6 += 8LL;
     if ( (v6 & 0x78) == 0
-      && ((unsigned int)MiWorkingSetIsContended((__int64)p_Blink, 0)
-       || (unsigned int)MiPageTableLockIsContended((__int64)p_Blink, v8)
+      && ((unsigned int)MiWorkingSetIsContended((__int64)v9, 0)
+       || (unsigned int)MiPageTableLockIsContended((__int64)v9, v8)
        || KeShouldYieldProcessor()) )
     {
-      MiUnlockPageTable((__int64)p_Blink, v8);
-      MiUnlockWorkingSetShared((__int64)p_Blink, v10);
+      MiUnlockPageTable((__int64)v9, v8);
+      MiUnlockWorkingSetShared((__int64)v9, v10);
       v8 = 0LL;
-      MiLockWorkingSetShared((__int64)p_Blink);
+      MiLockWorkingSetShared(v9);
     }
   }
   while ( v6 <= v7 );
@@ -72,10 +72,10 @@ LABEL_6:
   v3 = a2;
   if ( v8 )
   {
-    MiUnlockPageTable((__int64)p_Blink, v8);
+    MiUnlockPageTable((__int64)v9, v8);
   }
 LABEL_16:
-  MiUnlockWorkingSetShared((__int64)p_Blink, v10);
+  MiUnlockWorkingSetShared((__int64)v9, v10);
   v12 = (__int64)(v6 << 25) >> 16;
   if ( v12 >= v3 )
   {

@@ -8,7 +8,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall SetEndpointLevel(__int64 a1, unsigned int a2, __int64 a3)
+__int64 __fastcall SetEndpointLevel(struct IUnknown *a1, unsigned int a2, __int64 a3)
 {
   __int64 result; // rax
   __int64 v5; // [rsp+30h] [rbp-38h] BYREF
@@ -18,7 +18,7 @@ __int64 __fastcall SetEndpointLevel(__int64 a1, unsigned int a2, __int64 a3)
   result = StringCchPrintfW(v6, 13LL, L"Level:%x", a2);
   if ( (int)result >= 0 )
   {
-    return (*(__int64 (__fastcall **)(__int64, unsigned __int16 *, __int64, __int64 *, int))(*(_QWORD *)a1 + 128LL))(
+    return ((__int64 (__fastcall *)(struct IUnknown *, unsigned __int16 *, __int64, __int64 *, int))a1->lpVtbl[5].AddRef)(
              a1,
              v6,
              11LL,

@@ -198,14 +198,14 @@ LABEL_46:
       if ( KiClockTimerPerCpuTickScheduling )
       {
         KiSetClockTimer(
-          (__int64)CurrentPrcb,
+          CurrentPrcb,
           *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart,
           -(__int64)(unsigned int)KeQuantumEndTimerIncrement,
           KeMinimumIncrement,
           3,
           1,
           0);
-        KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart, 0);
+        KiSetClockTimerKTimerDeadlines(CurrentPrcb, *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart, 0);
         ClockTickDueTime = (unsigned int)KiSetNextClockTickDueTime(
                                            *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart,
                                            1);
@@ -287,6 +287,6 @@ LABEL_11:
       KiDynamicTickDisableReason = 2;
     }
     KiSetupTimeIncrement(v20, v21);
-    KiInitializeProcessorCycleAccumulation((__int64)CurrentPrcb);
+    KiInitializeProcessorCycleAccumulation(CurrentPrcb);
   }
 }

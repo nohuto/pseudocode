@@ -30,9 +30,9 @@ __int64 __fastcall CTemplateDownloadTask::RuntimeClassInitialize(
 
   v7 = a4;
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 13,
-    (__int64)a2);
-  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 14, (__int64)a6);
+    (RTL_SRWLOCK *)this + 13,
+    (struct IWICBitmapSource *)a2);
+  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 14, (struct INamedPropertyStore *)a6);
   v13 = 0LL;
   v14 = 0LL;
   v15 = 0LL;

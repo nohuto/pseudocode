@@ -12,18 +12,18 @@
 
 void __fastcall CDragVisual::TargetMonitorChanged(CDragVisual *this, IUnknown *a2)
 {
-  __int64 *v2; // rbx
+  RTL_SRWLOCK *v2; // rbx
   __int64 v4; // rcx
   __int64 *v6; // rbx
   int v7; // [rsp+60h] [rbp+8h] BYREF
   __int64 v8; // [rsp+70h] [rbp+18h] BYREF
   __int64 v9; // [rsp+78h] [rbp+20h] BYREF
 
-  v2 = (__int64 *)((char *)this + 40);
+  v2 = (RTL_SRWLOCK *)((char *)this + 40);
   v4 = *((_QWORD *)this + 5);
   if ( !v4 || (*(int (__fastcall **)(__int64, IUnknown *, int *))(*(_QWORD *)v4 + 96LL))(v4, a2, &v7) >= 0 && !v7 )
   {
-    if ( *v2 )
+    if ( v2->Ptr )
     {
       *((_DWORD *)this + 30) = -1;
       *((_BYTE *)this + 250) = 1;

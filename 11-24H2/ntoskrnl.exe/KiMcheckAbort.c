@@ -45,7 +45,7 @@ void __fastcall KiMcheckAbort(__int64 a1, __int64 _RDX, __int64 a3, __int64 a4)
   unsigned __int64 InitialStack; // rcx
   struct _KTHREAD *CurrentThread; // rcx
   __int64 (__fastcall **v34)(int, int, int, int, int, int, int, int, int, int, int, int, int, __int16); // rcx
-  __int64 (__fastcall *v35)(); // rax
+  __int64 (__fastcall *v35)(int, int, int, int, int, int, int, int, int, int, int, int, int, __int16); // rax
   bool v36; // zf
   _KIDTENTRY64 *IdtBase; // rax
   __m128i v38; // [rsp+0h] [rbp-90h] BYREF
@@ -248,7 +248,7 @@ LABEL_38:
     CurrentThread = KeGetCurrentThread();
     if ( (CurrentThread->Header.LockNV & 0x10000) != 0 && (CurrentThread->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)CurrentThread);
+      KiCopyCounters(CurrentThread);
       CurrentThread = KeGetCurrentThread();
     }
     _mm_setcsr(v44);
@@ -322,7 +322,7 @@ LABEL_72:
     KiKernelIstMceExit();
     return;
   }
-  v35 = (__int64 (__fastcall *)())KxMcheckAlternateReturn;
+  v35 = KxMcheckAlternateReturn;
   v36 = (KiKvaShadow & 1) == 0;
   if ( (KiKvaShadow & 1) != 0 )
   {
@@ -336,7 +336,7 @@ LABEL_72:
     IdtBase[2].Alignment = (unsigned __int64)v34;
     v35 = KxMcheckAlternateReturnShadow;
   }
-  retaddr = (__int64 (__fastcall *)(int, int, int, int, int, int, int, int, int, int, int, int, int, __int16))v35;
+  retaddr = v35;
   if ( v36 )
   {
     goto LABEL_69;

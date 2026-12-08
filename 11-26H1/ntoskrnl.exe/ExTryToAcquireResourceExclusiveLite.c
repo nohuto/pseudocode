@@ -43,6 +43,6 @@ BOOLEAN __stdcall ExTryToAcquireResourceExclusiveLite(PERESOURCE Resource)
   }
   else
   {
-    return ExpTryToAcquireResourceExclusiveLite((__int64)Resource);
+    return ExpTryToAcquireResourceExclusiveLite(Resource);
   }
 }

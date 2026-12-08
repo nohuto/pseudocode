@@ -35,7 +35,7 @@ __int64 __fastcall MiDeleteNonPagedPoolPte(__int64 a1, unsigned __int64 a2, int 
   __int64 *v23; // rax
   signed __int32 v24[8]; // [rsp+0h] [rbp-88h] BYREF
   unsigned __int64 v25; // [rsp+30h] [rbp-58h]
-  unsigned int v26; // [rsp+98h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v26; // [rsp+98h] [rbp+10h] BYREF
 
   v3 = *(_QWORD *)a2;
   if ( (*(_QWORD *)a2 & 1) != 0 && a3 <= 1 )
@@ -102,7 +102,7 @@ __int64 __fastcall MiDeleteNonPagedPoolPte(__int64 a1, unsigned __int64 a2, int 
       {
         *(_QWORD *)(v9 + 48) = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       }
-      v26 = 0;
+      v26.Value = 0;
       *(_DWORD *)(v9 + 40) = v11 + 1;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {

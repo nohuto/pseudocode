@@ -184,17 +184,17 @@ __int64 __fastcall CAudioSessionManager::Disconnect(CAudioSessionManager *a1, un
   LODWORD(v87) = a2;
   v76 = a3;
   v97 = 0;
-  v5 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v5 = (CEndpointStoreCache *)WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v6 = (const wchar_t *)((char *)v4 + 240);
     if ( *((_QWORD *)v4 + 33) >= 8uLL )
     {
       v6 = *(const wchar_t **)v6;
     }
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, v6);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, v6);
   }
   v83 = 0LL;
   v84 = 0LL;
@@ -218,7 +218,7 @@ __int64 __fastcall CAudioSessionManager::Disconnect(CAudioSessionManager *a1, un
       (const char *)(unsigned int)EndpointStore);
     if ( v81 )
     {
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v81);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v81);
     }
     return v10;
   }

@@ -53,7 +53,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::DeleteTheme(
   {
     v20 = 0;
     *(_QWORD *)&v15 = v21;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v15);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v15);
     IsAppxTheme = ThemeAppModelWrapper::IsAppxTheme((__int64 *)&v15, &v20);
     v7 = IsAppxTheme;
     if ( IsAppxTheme >= 0 )

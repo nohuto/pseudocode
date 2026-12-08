@@ -337,7 +337,7 @@ LABEL_32:
   if ( *(_DWORD *)(*((_QWORD *)this + 26) + 204LL) == 10 )
   {
     v60.cx = 2;
-    BannerTelemetry::BannerSuppressed<unsigned int>((int *)&v60);
+    BannerTelemetry::BannerSuppressed<unsigned int>(&v60);
     v23 = -2147023728;
   }
   else

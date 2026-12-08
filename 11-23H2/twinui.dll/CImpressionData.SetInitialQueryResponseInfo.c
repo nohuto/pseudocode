@@ -22,7 +22,7 @@ __int64 __fastcall CImpressionData::SetInitialQueryResponseInfo(
   AcquireSRWLockExclusive((PSRWLOCK)this + 2);
   v10 = v4;
   Microsoft::WRL::ComPtr<IStream>::operator=((__int64 *)this + 48, (__int64)a2);
-  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 49, (__int64)a4);
+  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 49, a4);
   LODWORD(v4) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                   (__int64)this + 240,
                   (__int64)a3,

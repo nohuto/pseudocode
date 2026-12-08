@@ -20,24 +20,23 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(_QWORD *a1, _
   _BYTE *v9; // rdx
   char *v10; // rax
   std::_Ref_count_base *v11; // rbx
-  int v12; // [rsp+20h] [rbp-48h]
-  __int64 v13; // [rsp+28h] [rbp-40h] BYREF
-  std::_Ref_count_base *v14; // [rsp+30h] [rbp-38h]
+  __int64 v12; // [rsp+28h] [rbp-40h] BYREF
+  std::_Ref_count_base *v13; // [rsp+30h] [rbp-38h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  struct CPdcActivationClient *v16; // [rsp+70h] [rbp+8h] BYREF
-  _QWORD *v17; // [rsp+78h] [rbp+10h]
-  CAudioStream **v18; // [rsp+80h] [rbp+18h] BYREF
-  char *v19; // [rsp+88h] [rbp+20h]
+  struct CPdcActivationClient *v15; // [rsp+70h] [rbp+8h] BYREF
+  _QWORD *v16; // [rsp+78h] [rbp+10h]
+  CAudioStream **v17; // [rsp+80h] [rbp+18h] BYREF
+  char *v18; // [rsp+88h] [rbp+20h]
 
-  v18 = a3;
-  v17 = a2;
+  v17 = a3;
+  v16 = a2;
   v4 = a2;
   *a2 = 0LL;
   a2[1] = 0LL;
   if ( *a1 )
   {
     v7 = (struct _Mtx_internal_imp_t *)(a1 + 4);
-    v16 = (struct CPdcActivationClient *)(a1 + 4);
+    v15 = (struct CPdcActivationClient *)(a1 + 4);
     v8 = (std::_Mutex_base *)(a1 + 4);
     try
     {
@@ -48,7 +47,7 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(_QWORD *a1, _
         std::vector<Sarm::CSpatialAudioResourceManager::AppPolicyChangeSubscription>::_Emplace_reallocate<Sarm::CSpatialAudioResourceManager::AppPolicyChangeSubscription>(
           (__int64)(a1 + 1),
           v9,
-          &v18);
+          &v17);
       }
       else
       {
@@ -56,10 +55,10 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(_QWORD *a1, _
         a1[2] += 8LL;
       }
       _Mtx_unlock(v7);
-      v16 = (struct CPdcActivationClient *)a1;
+      v15 = (struct CPdcActivationClient *)a1;
       v10 = (char *)operator new(0x28uLL);
       v11 = (std::_Ref_count_base *)v10;
-      v19 = v10;
+      v18 = v10;
       if ( v10 )
       {
         *(_OWORD *)v10 = 0LL;
@@ -68,30 +67,29 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(_QWORD *a1, _
         *(_QWORD *)v10 = &std::_Ref_count_obj2<CPdcTimerActivation>::`vftable';
         std::_Construct_in_place<CPdcTimerActivation,CPdcActivationClient *,CVADServer * &>(
           (CPdcTimerActivation *)(v10 + 16),
-          &v16,
-          &v18);
+          &v15,
+          &v17);
       }
       else
       {
         v11 = 0LL;
       }
-      v13 = (__int64)v11 + 16;
-      v14 = v11;
-      std::shared_ptr<std::function<void (void)>>::operator=(v4, &v13);
-      if ( v14 )
+      v12 = (__int64)v11 + 16;
+      v13 = v11;
+      std::shared_ptr<std::function<void (void)>>::operator=(v4, &v12);
+      if ( v13 )
       {
-        std::_Ref_count_base::_Decref(v14);
+        std::_Ref_count_base::_Decref(v13);
       }
     }
     catch ( std::bad_alloc )
     {
       wil::details::in1diag3::Log_Hr(
         retaddr,
-        (void *)0x38,
-        (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\pdcactivationclient.cpp",
-        (const char *)0x8007000ELL,
-        v12);
-      return v17;
+        56LL,
+        (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\pdcactivationclient.cpp",
+        (const char *)0x8007000ELL);
+      return v16;
     }
   }
   return v4;

@@ -27,7 +27,7 @@ void __fastcall xwil::lifetime_base_impl<UnderlayInstance,xwil::shared_ptr_trait
   void *v6; // rdx
   void *v7; // rdx
   std::_Ref_count_base *v8; // rcx
-  RTL_SRWLOCK *v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v10; // [rsp+38h] [rbp+10h] BYREF
 
   *(_QWORD *)(a1 - 208) = &xwil::lifetime_base_impl<UnderlayInstance,xwil::shared_ptr_traits<UnderlayInstance>>::`vftable'{for `xwil::lifetime_base_impl<UnderlayInstance,xwil::shared_ptr_traits<UnderlayInstance>>'};
@@ -35,13 +35,13 @@ void __fastcall xwil::lifetime_base_impl<UnderlayInstance,xwil::shared_ptr_trait
   v2 = *(int *)(*(_QWORD *)(a1 - 184) + 4LL);
   *(_DWORD *)(v2 + a1 - 188) = v2 - 184;
   wil::AcquireSRWLockExclusive(&v10, (RTL_SRWLOCK *)(a1 - 104));
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 - 96), (__int64 *)&v9);
+  v9.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 - 96), &v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v10);
-  wil::AcquireSRWLockExclusive(&v9, (RTL_SRWLOCK *)(a1 - 176));
+  wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v9, (RTL_SRWLOCK *)(a1 - 176));
   std::_Optional_destruct_base<std::variant<winrt::hresult_error,std::exception_ptr>,0>::reset(a1 - 80);
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v9);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v9);
   v3 = *(void **)(a1 - 32);
   if ( v3 )
   {

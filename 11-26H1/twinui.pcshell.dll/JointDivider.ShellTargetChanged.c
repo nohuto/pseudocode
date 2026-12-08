@@ -78,7 +78,7 @@ LABEL_9:
     v20 = 0LL;
     v13 = v22;
     v14 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v22 + 48LL);
-    v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v20);
+    v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v20);
     if ( v14(v13, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v15) >= 0 && SHIsSameObject(v20, a2) )
     {
       *((_DWORD *)this + 8) = 1;
@@ -87,7 +87,7 @@ LABEL_9:
     {
       v16 = v21;
       v17 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v21 + 48LL);
-      v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v20);
+      v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v20);
       if ( v17(v16, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v18) >= 0 && SHIsSameObject(v20, a2) )
       {
         *((_DWORD *)this + 8) = 2;

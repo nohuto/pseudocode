@@ -38,7 +38,7 @@ __int64 __fastcall LdrpLoadDependentModuleA(
   ULONG UnicodeStringActualByteCount; // [rsp+38h] [rbp-D0h] BYREF
   _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-C8h] BYREF
   __int64 v25; // [rsp+50h] [rbp-B8h]
-  __int64 v26; // [rsp+58h] [rbp-B0h]
+  _QWORD *v26; // [rsp+58h] [rbp-B0h]
   UNICODE_STRING OriginalName; // [rsp+68h] [rbp-A0h] BYREF
   _WORD v28[128]; // [rsp+78h] [rbp-90h] BYREF
 
@@ -46,7 +46,7 @@ __int64 __fastcall LdrpLoadDependentModuleA(
   OriginalName.Buffer = v28;
   UTF8StringByteCount = SourceString->Length;
   v25 = a3;
-  v26 = (__int64)a6;
+  v26 = a6;
   *(_DWORD *)&OriginalName.Length = 0x1000000;
   v28[0] = 0;
   if ( !(_WORD)UTF8StringByteCount )
@@ -109,7 +109,7 @@ LABEL_8:
     RtlAnsiStringToUnicodeString(&DestinationString, SourceString, 0);
     OriginalName.Length += DestinationString.Length;
     a3 = v25;
-    v7 = (_QWORD *)v26;
+    v7 = v26;
     goto LABEL_9;
   }
   if ( v16 <= 0xFFFE )

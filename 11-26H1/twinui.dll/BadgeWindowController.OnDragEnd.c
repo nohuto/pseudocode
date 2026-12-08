@@ -24,13 +24,13 @@ __int64 __fastcall BadgeWindowController::OnDragEnd(BadgeWindowController *this,
   int v5; // edi
   int v6; // ebx
   __int64 v7; // rax
-  __int64 *v8; // rdi
+  __int64 *Ptr; // rdi
   int v9; // eax
   unsigned int v10; // ebx
   __int64 v11; // rdx
   int v13; // [rsp+20h] [rbp-1C8h]
   unsigned int v14; // [rsp+30h] [rbp-1B8h] BYREF
-  _QWORD v15[2]; // [rsp+38h] [rbp-1B0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+38h] [rbp-1B0h] BYREF
   _BYTE v16[40]; // [rsp+48h] [rbp-1A0h] BYREF
   volatile signed __int32 *v17[42]; // [rsp+70h] [rbp-178h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+0h]
@@ -58,13 +58,13 @@ __int64 __fastcall BadgeWindowController::OnDragEnd(BadgeWindowController *this,
   v14 = 0;
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 392,
-    v15);
+    &v15);
   v5 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 72LL))(*((_QWORD *)this + 2));
   v6 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 64LL))(*((_QWORD *)this + 2));
   v7 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 2) + 56LL))(*((_QWORD *)this + 2), v16);
   v13 = v5;
-  v8 = (__int64 *)v15[0];
-  v9 = BadgeWindowUtils::ComputeBadgeOffsetForView(*(__int64 **)v15[0], v7, (int *)a2, v6, v13, (int *)&v14);
+  Ptr = (__int64 *)v15.Ptr;
+  v9 = BadgeWindowUtils::ComputeBadgeOffsetForView(*(__int64 **)v15.Ptr, v7, (int *)a2, v6, v13, (int *)&v14);
   v10 = v9;
   if ( v9 < 0 )
   {
@@ -77,7 +77,7 @@ LABEL_10:
       (const char *)(unsigned int)v9);
     goto LABEL_11;
   }
-  v9 = BadgeWindowController::PersistBadgeOffsetForView((__int64)this - 8, *v8, v14, 3LL);
+  v9 = BadgeWindowController::PersistBadgeOffsetForView((__int64)this - 8, *Ptr, v14, 3LL);
   v10 = v9;
   if ( v9 < 0 )
   {
@@ -85,6 +85,6 @@ LABEL_10:
     goto LABEL_10;
   }
 LABEL_11:
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v15);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v15);
   return v10;
 }

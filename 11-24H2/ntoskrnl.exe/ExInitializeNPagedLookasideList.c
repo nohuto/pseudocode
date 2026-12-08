@@ -18,7 +18,7 @@ void __stdcall ExInitializeNPagedLookasideList(
         USHORT Depth)
 {
   ExInitializeNPagedLookasideListInternal(
-    (__int64)Lookaside,
+    Lookaside,
     (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))Allocate,
     (void (__stdcall *)(PVOID))Free,
     Flags,

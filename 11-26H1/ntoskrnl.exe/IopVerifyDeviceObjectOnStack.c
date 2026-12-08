@@ -13,14 +13,14 @@
  *     KxWaitForLockOwnerShip
  */
 
-char __fastcall IopVerifyDeviceObjectOnStack(__int64 a1, __int64 a2, char a3)
+char __fastcall IopVerifyDeviceObjectOnStack(PDEVICE_OBJECT a1, __int64 a2, char a3)
 {
   unsigned __int8 CurrentIrql; // di
-  __int64 v5; // rsi
+  struct _DEVICE_OBJECT *v5; // rsi
   void *ArbitraryUserPointer; // rax
   __int64 v8; // rcx
   volatile __int64 *v9; // r8
-  _QWORD *v10; // rdx
+  struct _KLOCK_ENTRY *v10; // rdx
   volatile signed __int64 **v12; // rbx
   __int64 v13; // rcx
   volatile __int64 *v14; // rcx
@@ -29,7 +29,7 @@ char __fastcall IopVerifyDeviceObjectOnStack(__int64 a1, __int64 a2, char a3)
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   CurrentIrql = 0;
-  v5 = a2;
+  v5 = (struct _DEVICE_OBJECT *)a2;
   if ( a3 )
   {
     CurrentIrql = KeGetCurrentIrql();
@@ -47,7 +47,7 @@ char __fastcall IopVerifyDeviceObjectOnStack(__int64 a1, __int64 a2, char a3)
     v9 = (volatile __int64 *)*((_QWORD *)ArbitraryUserPointer + 21);
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v10 = (_QWORD *)_InterlockedExchange64(v9, v8);
+      v10 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v9, v8);
       if ( v10 )
       {
         KxWaitForLockOwnerShip(v8, v10);
@@ -86,7 +86,7 @@ LABEL_21:
           __writecr8(CurrentIrql);
           return 1;
         }
-        v13 = KxWaitForLockChainValid((__int64 *)v12);
+        v13 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)v12);
       }
       *v12 = 0LL;
       v14 = (volatile __int64 *)(v13 + 8);
@@ -98,7 +98,7 @@ LABEL_21:
       }
       goto LABEL_21;
     }
-    a1 = *(_QWORD *)(a1 + 24);
+    a1 = a1->AttachedDevice;
   }
   while ( a1 );
   if ( a3 )

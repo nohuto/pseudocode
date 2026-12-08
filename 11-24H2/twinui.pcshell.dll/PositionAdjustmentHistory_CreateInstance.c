@@ -25,7 +25,7 @@ __int64 __fastcall PositionAdjustmentHistory_CreateInstance(const struct _GUID *
   {
     v3 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPositionAdjustmentHistory,IPositionAdjustmentHistoryTestHook>>(
            (__int64)v9,
-           (__int64)&GUID_7ae7ff38_b4c2_4847_a3b7_4657c8b5bc82,
+           &GUID_7ae7ff38_b4c2_4847_a3b7_4657c8b5bc82,
            a2);
     if ( v3 >= 0 )
     {

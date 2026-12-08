@@ -7,7 +7,7 @@
  *     xxxMNRecomputeBarIfNeeded
  */
 
-__int64 __fastcall xxxGetMenuItemRect(__int64 a1, __int64 **a2, unsigned int a3, __int64 a4)
+__int64 __fastcall xxxGetMenuItemRect(__int64 a1, __int64 **a2, unsigned int a3, tagRECT *a4)
 {
   __int64 v4; // r15
   __int64 MenuPwnd; // rbx
@@ -22,8 +22,8 @@ __int64 __fastcall xxxGetMenuItemRect(__int64 a1, __int64 **a2, unsigned int a3,
   __int64 v16; // r8
   _DWORD *v17; // rax
   __int64 v18; // rdx
-  int v19; // r8d
-  int v20; // r9d
+  LONG v19; // r8d
+  LONG v20; // r9d
   _DWORD *v21; // rcx
   int v22; // ebx
   int v23; // esi
@@ -32,7 +32,7 @@ __int64 __fastcall xxxGetMenuItemRect(__int64 a1, __int64 **a2, unsigned int a3,
   __int64 v26; // [rsp+30h] [rbp-28h]
 
   v4 = a3;
-  *(_OWORD *)a4 = 0LL;
+  *a4 = 0LL;
   MenuPwnd = a1;
   if ( a3 >= *(_DWORD *)(*(_QWORD *)(**a2 + 40) + 44LL) )
   {
@@ -70,9 +70,9 @@ __int64 __fastcall xxxGetMenuItemRect(__int64 a1, __int64 **a2, unsigned int a3,
   }
   v18 = *(_QWORD *)(**a2 + 88) + 96 * v4;
   v19 = *(_DWORD *)(*(_QWORD *)v18 + 72LL);
-  *(_DWORD *)(a4 + 8) = v19;
+  a4->right = v19;
   v20 = *(_DWORD *)(*(_QWORD *)v18 + 76LL);
-  *(_DWORD *)(a4 + 12) = v20;
+  a4->bottom = v20;
   v21 = *(_DWORD **)v18;
   if ( v8 )
   {
@@ -84,9 +84,9 @@ __int64 __fastcall xxxGetMenuItemRect(__int64 a1, __int64 **a2, unsigned int a3,
   }
   v23 = v21[17] + v11;
   result = 1LL;
-  *(_DWORD *)a4 += v22;
-  *(_DWORD *)(a4 + 4) += v23;
-  *(_DWORD *)(a4 + 8) = v19 + v22;
-  *(_DWORD *)(a4 + 12) = v20 + v23;
+  a4->left += v22;
+  a4->top += v23;
+  a4->right = v19 + v22;
+  a4->bottom = v20 + v23;
   return result;
 }

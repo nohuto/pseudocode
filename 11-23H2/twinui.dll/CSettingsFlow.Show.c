@@ -69,7 +69,7 @@ __int64 __fastcall CSettingsFlow::Show(
              v12,
              &GUID_00000000_0000_0000_c000_000000000046,
              &v19,
-             (int *)&v16);
+             (_FILETIME *)&v16);
       if ( v8 >= 0 )
       {
         v16 = a2;

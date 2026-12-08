@@ -27,7 +27,7 @@ NTSTATUS NtQuerySystemEnvironmentValueEx(
   char v10; // bl
   __int64 v11; // rbx
   unsigned __int16 v12; // ax
-  char *v13; // rdx
+  unsigned __int64 v13; // rdx
   __int64 v14; // rcx
   ULONG v15; // eax
   unsigned __int64 v16; // rbx
@@ -103,8 +103,8 @@ LABEL_27:
     {
       ExRaiseDatatypeMisalignment();
     }
-    v13 = (char *)(Src.m128i_i64[1] + v12);
-    if ( (unsigned __int64)v13 > 0x7FFFFFFF0000LL || (unsigned __int64)v13 < Src.m128i_i64[1] )
+    v13 = Src.m128i_i64[1] + v12;
+    if ( v13 > 0x7FFFFFFF0000LL || v13 < Src.m128i_i64[1] )
     {
       MEMORY[0x7FFFFFFF0000] = 0;
     }

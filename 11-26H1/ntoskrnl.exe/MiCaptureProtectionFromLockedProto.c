@@ -12,7 +12,7 @@ __int64 __fastcall MiCaptureProtectionFromLockedProto(unsigned __int64 *a1)
   unsigned __int64 v3; // rbx
   unsigned __int64 v5; // rax
   __int64 v6; // rdi
-  unsigned int v7; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+60h] [rbp+8h] BYREF
 
   while ( 1 )
   {
@@ -34,7 +34,7 @@ __int64 __fastcall MiCaptureProtectionFromLockedProto(unsigned __int64 *a1)
         }
       }
     }
-    v7 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
     {
       do

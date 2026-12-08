@@ -27,7 +27,7 @@ __int64 __fastcall CThumbnailLookupTable::Resize(CThumbnailLookupTable *this, un
   unsigned int v8; // r15d
   unsigned int v9; // eax
   __int64 v10; // r8
-  __int64 *v11; // rsi
+  IUnknown *v11; // rsi
   __int64 v12; // r15
   unsigned int v14; // r15d
   int *v15; // rcx
@@ -222,7 +222,7 @@ LABEL_32:
             }
           }
           *((_DWORD *)this + 8) = v14;
-          SafeRelease<IViewSettings>((__int64 *)this + 6);
+          SafeRelease<IViewSettings>((IUnknown *)this + 6);
           FixedImageList = (**(__int64 (__fastcall ***)(_QWORD, GUID *, char *))v26[0])(
                              v26[0],
                              &GUID_192b9d83_50fc_457b_90a0_2b82a8b5dae1,
@@ -248,7 +248,7 @@ LABEL_15:
     (*(void (__fastcall **)(void *, _QWORD))(*(_QWORD *)v22 + 280LL))(v22, 0LL);
   }
 LABEL_19:
-  v11 = v26;
+  v11 = (IUnknown *)v26;
   v12 = 8LL;
   do
   {

@@ -9,38 +9,39 @@
  */
 
 void __fastcall winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *))
+        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
+        __int64 a2)
 {
-  __int64 (__fastcall ***v1)(_QWORD, void *, __int64 *); // rcx
-  signed int v2; // eax
-  __int64 v3; // rbx
-  signed int v4; // eax
-  unsigned int v5; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v6; // [rsp+28h] [rbp-28h]
-  signed int v7; // [rsp+60h] [rbp+10h] BYREF
-  __int64 v8; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v9; // [rsp+78h] [rbp+28h] BYREF
+  __int64 (__fastcall ***v2)(_QWORD, void *, __int64 *); // rcx
+  signed int v3; // eax
+  __int64 v4; // rbx
+  signed int v5; // eax
+  unsigned int v6; // [rsp+20h] [rbp-30h] BYREF
+  __int128 v7; // [rsp+28h] [rbp-28h]
+  signed int v8; // [rsp+60h] [rbp+10h] BYREF
+  __int64 v9; // [rsp+70h] [rbp+20h] BYREF
+  __int64 v10; // [rsp+78h] [rbp+28h] BYREF
 
-  v1 = *a1;
-  if ( v1 )
+  v2 = *a1;
+  if ( v2 )
   {
-    v8 = 0LL;
-    v2 = (**v1)(v1, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v8);
-    v3 = v8;
-    v9 = v8;
+    v9 = 0LL;
+    v3 = (**v2)(v2, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v9);
+    v4 = v9;
+    v10 = v9;
   }
   else
   {
-    v2 = 0;
-    v9 = 0LL;
-    v3 = 0LL;
+    v3 = 0;
+    v10 = 0LL;
+    v4 = 0LL;
   }
-  v5 = 0;
-  v6 = 0LL;
-  winrt::check_hresult(&v7, v2, &v5);
-  v5 = 0;
-  v6 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 56LL))(v3);
-  winrt::check_hresult(&v7, v4, &v5);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
+  v6 = 0;
+  v7 = 0LL;
+  winrt::check_hresult(&v8, v3, &v6);
+  v6 = 0;
+  v7 = 0LL;
+  v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 56LL))(v4);
+  winrt::check_hresult(&v8, v5, &v6);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
 }

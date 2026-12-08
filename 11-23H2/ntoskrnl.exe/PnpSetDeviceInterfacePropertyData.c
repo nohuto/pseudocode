@@ -12,7 +12,7 @@
  */
 
 __int64 __fastcall PnpSetDeviceInterfacePropertyData(
-        __int64 a1,
+        PUNICODE_STRING a1,
         __int64 a2,
         LCID a3,
         __int64 a4,
@@ -29,7 +29,7 @@ __int64 __fastcall PnpSetDeviceInterfacePropertyData(
   memset(v15, 0, 0xAAuLL);
   *(_QWORD *)&String.Length = 0LL;
   v13 = 0LL;
-  if ( !a1 || !*(_QWORD *)(a1 + 8) || !*(_WORD *)a1 )
+  if ( !a1 || !a1->Buffer || !a1->Length )
   {
     return (unsigned int)-1073741811;
   }
@@ -47,7 +47,7 @@ __int64 __fastcall PnpSetDeviceInterfacePropertyData(
   {
     Buffer = 0LL;
   }
-  v11 = PnpUnicodeStringToWstr(&v13, 0LL, (unsigned __int16 *)a1);
+  v11 = PnpUnicodeStringToWstr(&v13, 0LL, &a1->Length);
   if ( v11 >= 0 )
   {
     v11 = PiPnpRtlSetObjectProperty(*(size_t *)&PiPnpRtlCtx, v13, 3u, 0LL, (__int64)Buffer, a2, a5, a7, a6, 0);

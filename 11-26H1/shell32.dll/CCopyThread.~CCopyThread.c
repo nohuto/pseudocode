@@ -12,7 +12,7 @@
 void __fastcall CCopyThread::~CCopyThread(CCopyThread *this)
 {
   *(_QWORD *)this = &CCopyThread::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   RevokeFromGIT(*((_DWORD *)this + 14));
   LocalFree(*((HLOCAL *)this + 3));
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)this + 16);

@@ -31,7 +31,7 @@ __int64 __fastcall NtfsCachedRead(
   _DWORD *v17; // r12
   BOOLEAN v18; // r9
   ULONG v19; // r13d
-  _IO_STATUS_BLOCK *p_IoStatus; // rdi
+  IO_STATUS_BLOCK *p_IoStatus; // rdi
   _CC_FILE_SIZES *v22; // r8
   int v23; // eax
   __int64 v24; // rax

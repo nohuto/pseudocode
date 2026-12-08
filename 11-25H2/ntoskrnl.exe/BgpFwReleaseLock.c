@@ -64,8 +64,7 @@ __int64 __fastcall BgpFwReleaseLock(__int64 a1, __int64 a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = v3;
-        result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
       }
       __writecr8(v3);
     }

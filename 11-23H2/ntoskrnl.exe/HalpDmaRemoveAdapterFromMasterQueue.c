@@ -18,7 +18,7 @@ char __fastcall HalpDmaRemoveAdapterFromMasterQueue(__int64 a1)
   _QWORD **v4; // rbx
   char v5; // di
   _QWORD *v6; // rax
-  _QWORD *v7; // rsi
+  __int64 v7; // rsi
   _QWORD **v8; // rcx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
@@ -42,11 +42,11 @@ char __fastcall HalpDmaRemoveAdapterFromMasterQueue(__int64 a1)
   v6 = *v4;
   if ( *v4 != v4 )
   {
-    v7 = (_QWORD *)(a1 + 168);
+    v7 = a1 + 168;
     while ( 1 )
     {
       v8 = (_QWORD **)*v6;
-      if ( v6 == v7 )
+      if ( v6 == (_QWORD *)v7 )
       {
         break;
       }
@@ -66,7 +66,7 @@ char __fastcall HalpDmaRemoveAdapterFromMasterQueue(__int64 a1)
     v8[1] = v16;
   }
 LABEL_7:
-  KxReleaseQueuedSpinLock((signed __int64)&v17);
+  KxReleaseQueuedSpinLock(&v17);
   OldIrql = v17.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -16,31 +16,31 @@ __int64 __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Vir
         __int64 a2,
         __int64 a3)
 {
-  __int64 v6; // rbx
-  __int64 (__fastcall ***v7)(_QWORD, __int64, __int64 *); // rdi
+  struct IUnknown *v6; // rbx
+  struct IUnknown *v7; // rdi
   __int64 Exception; // rax
-  __int64 v9; // rbx
-  __int64 v11; // [rsp+20h] [rbp-28h]
+  struct IUnknown *v9; // rbx
+  struct IUnknown *v11; // [rsp+20h] [rbp-28h]
   __int64 pExceptionObject; // [rsp+50h] [rbp+8h] BYREF
-  __int64 (__fastcall ***v13)(_QWORD, __int64, __int64 *); // [rsp+68h] [rbp+20h]
+  struct IUnknown *v13; // [rsp+68h] [rbp+20h]
 
-  v6 = Platform::Details::IWeakReference::Resolve(
-         *(_QWORD *)(a1 + 8),
-         (__int64)&_uuidof__AVVirtualDesktopSwitcherController__);
-  pExceptionObject = v6;
-  v7 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_ptr_ctor(v6);
+  v6 = (struct IUnknown *)Platform::Details::IWeakReference::Resolve(
+                            *(_QWORD *)(a1 + 8),
+                            (__int64)&_uuidof__AVVirtualDesktopSwitcherController__);
+  pExceptionObject = (__int64)v6;
+  v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(v6);
   v13 = v7;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
   if ( !v7 )
   {
     Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    v11 = Platform::DisconnectedException::DisconnectedException(Exception);
+    v11 = (struct IUnknown *)Platform::DisconnectedException::DisconnectedException(Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(v11);
     throw (Platform::DisconnectedException **)&pExceptionObject;
   }
-  v9 = __abi_winrt_cast_to(0, v7, (__int64)&_uuidof__AVVirtualDesktopSwitcherController__);
-  pExceptionObject = v9;
-  (*(void (__fastcall **)(__int64, __int64, __int64))(a1 + 16))(v9 + *(int *)(a1 + 24), a2, a3);
+  v9 = (struct IUnknown *)__abi_winrt_cast_to(0, v7, (__int64)&_uuidof__AVVirtualDesktopSwitcherController__);
+  pExceptionObject = (__int64)v9;
+  (*(void (__fastcall **)(char *, __int64, __int64))(a1 + 16))((char *)v9 + *(int *)(a1 + 24), a2, a3);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v9);
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v7);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
 }

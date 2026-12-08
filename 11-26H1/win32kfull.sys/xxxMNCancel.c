@@ -33,16 +33,16 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
 {
   unsigned __int64 v5; // r12
   __int64 v7; // rdx
-  __int64 v8; // rax
+  __int64 *v8; // rax
   struct tagWND *v9; // rdi
   __int64 v10; // rdx
   int v11; // ebx
   __int64 **v12; // rax
   __int64 v13; // rdx
-  __int64 v14; // r8
+  unsigned __int64 v14; // r8
   __int64 v15; // rdx
   int v17; // [rsp+34h] [rbp-4Ch]
-  __int64 v18[2]; // [rsp+38h] [rbp-48h] BYREF
+  __int64 *v18[2]; // [rsp+38h] [rbp-48h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+48h] [rbp-38h] BYREF
   ULONG_PTR v20[2]; // [rsp+58h] [rbp-28h] BYREF
   __int64 v21[3]; // [rsp+68h] [rbp-18h] BYREF
@@ -58,20 +58,20 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
     if ( (**(_DWORD **)v18[0] & 0x80000) == 0 )
     {
       **(_DWORD **)v18[0] |= 0x80000u;
-      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v20, *(_QWORD *)(*(_QWORD *)v18[0] + 16LL));
-      xxxMNCloseHierarchy(*(_QWORD *)v18[0], a1);
-      xxxMNSelectItem(v18, a1, 0xFFFFFFFFLL);
+      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v20, *(_QWORD *)(*v18[0] + 16));
+      xxxMNCloseHierarchy(*v18[0], a1);
+      xxxMNSelectItem(v18, a1, -1);
       v8 = v18[0];
       *(_DWORD *)(a1 + 8) &= ~1u;
-      v9 = *(struct tagWND **)(*(_QWORD *)v8 + 8LL);
+      v9 = *(struct tagWND **)(*v8 + 8);
       Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v9);
       xxxMNReleaseCapture(a1);
       if ( (v17 & 8) != 0 )
       {
-        xxxWindowEvent(7u, *(__int64 **)(*(_QWORD *)v18[0] + 16LL), -4, 0, 0);
-        if ( *(_QWORD *)(*(_QWORD *)v18[0] + 16LL) )
+        xxxWindowEvent(7u, *(__int64 **)(*v18[0] + 16), -4, 0, 0);
+        if ( *(_QWORD *)(*v18[0] + 16) )
         {
-          xxxDestroyWindow(*(struct tagWND **)(*(_QWORD *)v18[0] + 16LL));
+          xxxDestroyWindow(*(struct tagWND **)(*v18[0] + 16));
         }
       }
       if ( v9 )
@@ -91,7 +91,7 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
           {
             v14 = 0LL;
           }
-          xxxSendMessage(v9, 530LL, v14, 0LL);
+          xxxSendMessage((_SLIST_HEADER **)v9, 530LL, v14, 0LL);
         }
         if ( a2 )
         {
@@ -111,5 +111,5 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v20, v15);
     }
   }
-  return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v18, v7);
+  return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)v18, v7);
 }

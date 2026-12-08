@@ -247,7 +247,7 @@ LABEL_3:
   v10 = 0x1000D0000LL;
   v112 = EnableSolitaryIO
       || (v8 & 0x102) != 0x102 && (v8 & 0x80010) == 0 && ((unsigned int)v9 > 0x20 || !_bittest64(&v10, v9));
-  v115 = RaUnitAcquireRemoveLock(a1, v5, 1);
+  v115 = RaUnitAcquireRemoveLock(a1, (_IRP *)v5, 1);
   if ( v115 >= 0 )
   {
     *(_BYTE *)(v3 + 3) &= ~0x80u;

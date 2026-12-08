@@ -80,7 +80,7 @@ _DWORD *__fastcall RtlpAllocateHeap(
   __int64 v44; // rdi
   bool v46; // zf
   __int64 v47; // rax
-  __int64 v48; // rdx
+  unsigned __int64 v48; // rdx
   __int64 *v49; // r8
   struct _TEB *v50; // rdi
   NTSTATUS v51; // ecx
@@ -105,8 +105,8 @@ _DWORD *__fastcall RtlpAllocateHeap(
   _BYTE *v70; // rcx
   unsigned __int64 v71; // r8
   __int64 *v72; // rax
-  unsigned __int64 v73; // rax
-  unsigned __int64 v74; // rdx
+  SIZE_T v73; // rax
+  SIZE_T v74; // rdx
   __int64 *v75; // rcx
   unsigned __int16 LFHContext; // ax
   void *v77; // r8
@@ -115,7 +115,7 @@ _DWORD *__fastcall RtlpAllocateHeap(
   SIZE_T v80; // rdi
   SIZE_T v81; // r12
   _BYTE *v82; // rcx
-  __int64 v84; // r13
+  SIZE_T v84; // r13
   unsigned __int64 v85; // r13
   char v86; // [rsp+40h] [rbp-E8h]
   int v87; // [rsp+44h] [rbp-E4h]
@@ -134,7 +134,7 @@ _DWORD *__fastcall RtlpAllocateHeap(
   __int64 v100; // [rsp+C0h] [rbp-68h]
   __int64 *v101; // [rsp+C8h] [rbp-60h]
   unsigned __int64 v102; // [rsp+D0h] [rbp-58h]
-  unsigned __int64 v103; // [rsp+D8h] [rbp-50h]
+  SIZE_T v103; // [rsp+D8h] [rbp-50h]
   ULONG_PTR v104; // [rsp+E0h] [rbp-48h]
   unsigned __int64 v106; // [rsp+148h] [rbp+20h] BYREF
 

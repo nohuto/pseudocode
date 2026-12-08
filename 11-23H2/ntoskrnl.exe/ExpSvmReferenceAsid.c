@@ -47,7 +47,7 @@ LABEL_14:
     goto LABEL_14;
   }
   v3[1] = v5 + 1;
-  KxReleaseQueuedSpinLock((signed __int64)&v14);
+  KxReleaseQueuedSpinLock(&v14);
   OldIrql = v14.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

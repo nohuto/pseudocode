@@ -19,7 +19,7 @@
 
 __int64 __fastcall FsRtlpOplockBreakToII(
         __int64 a1,
-        __int64 a2,
+        struct _IO_STACK_LOCATION *a2,
         __int64 a3,
         int a4,
         char a5,
@@ -57,7 +57,7 @@ __int64 __fastcall FsRtlpOplockBreakToII(
   else
   {
     v17 = 0;
-    if ( FsRtlpOplockKeysEqual(*(struct _FILE_OBJECT **)(a2 + 48), *(struct _FILE_OBJECT **)(a1 + 8), 0) )
+    if ( FsRtlpOplockKeysEqual(a2->FileObject, *(struct _FILE_OBJECT **)(a1 + 8), 0) )
     {
       return v17;
     }
@@ -110,7 +110,7 @@ LABEL_20:
       FsRtlpModifyThreadPriorities(a1, 0LL, 1);
       FsRtlpOplockSendModernAppTermination(a1, 0LL);
       *a12 = 0;
-      return (unsigned int)FsRtlpWaitOnIrp(a1, a3, a6, a7, a8, &v25, 0, a9, a10, a11, a13);
+      return (unsigned int)FsRtlpWaitOnIrp(a1, (IRP *)a3, a6, a7, a8, &v25, 0, a9, a10, a11, a13);
     }
   }
   *(_QWORD *)(v19 + 56) = 8LL;

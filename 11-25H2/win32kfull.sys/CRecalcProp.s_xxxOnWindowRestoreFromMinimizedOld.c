@@ -26,13 +26,13 @@ bool __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimizedOld(
   CRecalcProp *v11; // r14
   char v12; // si
   char v13; // r15
-  __int64 v14; // rdi
+  HWND v14; // rdi
   __int64 v15; // rcx
   int v16; // ebx
   __int64 UserSessionState; // rax
   char v19; // r14
   char v20; // r15
-  __int64 v21; // rbx
+  HWND v21; // rbx
   __int64 v22; // rax
   unsigned int v23; // eax
   HWND v24; // rcx
@@ -77,7 +77,7 @@ bool __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimizedOld(
     v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v14 = *(_QWORD *)a1;
+      v14 = *(HWND *)a1;
       v15 = *(_QWORD *)(*((_QWORD *)RecalcProperty + 4) + 16LL);
       v16 = *(_DWORD *)(v15 + 12);
       UserSessionState = W32GetUserSessionState(v15, 0LL);
@@ -105,7 +105,7 @@ bool __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimizedOld(
   v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v19 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v21 = *(_QWORD *)a1;
+    v21 = *(HWND *)a1;
     v22 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,

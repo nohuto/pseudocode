@@ -29,7 +29,7 @@ void __fastcall AcpiDiagTraceButtonNotification(__int64 a1, int a2, int a3)
   RtlInitUnicodeString(&DestinationString, 0LL);
   if ( AcpiDiagHandle
     && EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_BUTTON_NOTIFICATION)
-    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&DestinationString, 1) >= 0 )
+    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &DestinationString, 1) >= 0 )
   {
     v4 = DestinationString.Length >> 1;
     UserData.Ptr = (unsigned __int64)&v4;

@@ -21,7 +21,7 @@ _QWORD *__fastcall ATL::CAtlList<wil::com_ptr_t<IPart,wil::err_returncode_policy
     ATL::AtlThrowImpl(-2147467259);
   }
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    a2,
+    (struct _GUID *)a2,
     v2[2]);
   v5 = *v2;
   *a1 = *v2;

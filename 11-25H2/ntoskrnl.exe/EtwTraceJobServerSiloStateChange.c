@@ -11,11 +11,11 @@
  *     EtwWrite
  */
 
-BOOLEAN __fastcall EtwTraceJobServerSiloStateChange(__int64 a1, int a2)
+BOOLEAN __fastcall EtwTraceJobServerSiloStateChange(PEJOB a1, int a2)
 {
   BOOLEAN result; // al
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v5; // [rsp+40h] [rbp-30h]
+  unsigned int *p_JobId; // [rsp+40h] [rbp-30h]
   __int64 v6; // [rsp+48h] [rbp-28h]
   int *v7; // [rsp+50h] [rbp-20h]
   __int64 v8; // [rsp+58h] [rbp-18h]
@@ -25,9 +25,9 @@ BOOLEAN __fastcall EtwTraceJobServerSiloStateChange(__int64 a1, int a2)
   result = EtwEventEnabled(EtwpPsProvRegHandle, &JobServerSiloStateChange);
   if ( result )
   {
-    UserData.Ptr = a1 + 1472;
+    UserData.Ptr = (ULONGLONG)&a1->ContainerId;
     *(_QWORD *)&UserData.Size = 16LL;
-    v5 = a1 + 1468;
+    p_JobId = &a1->JobId;
     v6 = 4LL;
     v7 = &v9;
     v8 = 4LL;

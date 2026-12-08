@@ -21,7 +21,7 @@ __int64 __fastcall DpiDxgkDdiQueryDeviceDescriptor(
   __int64 v5; // rsi
   __int64 v9; // rcx
   __int64 v10; // r8
-  int v11; // ebx
+  unsigned int v11; // ebx
   int v12; // eax
   __int64 v13; // rdx
   __int64 v14; // rcx

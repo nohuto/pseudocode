@@ -18,7 +18,7 @@ __int64 __fastcall DxgkGetAdapterVirtualTopologyEnabledNoLock(__int64 a1, _DWORD
   }
   else
   {
-    WdLogSingleEntry0(2LL);
+    WdLogSingleEntry0(2LL, a2);
     WdLogGlobalForLineNumber = 1352;
     DxgkLogInternalTriageEvent(
       0LL,

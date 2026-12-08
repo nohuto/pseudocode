@@ -20,6 +20,8 @@ char __fastcall DxgMonitor::EdidMonitorDescriptor::TryGetDescriptor(
   a3->DataSize = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2) + 16LL);
   a3->pData = (void *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2) + 24LL);
   a3->Type = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2) + 12LL);
-  ConvertMonitorCapablitiesOrigin(*(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2) + 8LL), &a3->Origin);
+  ConvertMonitorCapablitiesOrigin(
+    *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2) + 8LL),
+    (struct _D3DKMDT_MONITOR_FREQUENCY_RANGE *)&a3->Origin);
   return 1;
 }

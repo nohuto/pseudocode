@@ -54,7 +54,7 @@ PVOID __fastcall VfHandlePoolAlloc(
   POOL_FLAGS v13; // rcx
   ULONG v14; // r8d
   SIZE_T v15; // rdx
-  __int64 v17; // r12
+  ULONG_PTR v17; // r12
   __int64 v18; // r15
   EX_POOL_PRIORITY v19; // r14d
   PSLIST_ENTRY v20; // rsi
@@ -153,7 +153,7 @@ LABEL_4:
   v18 = v42;
   if ( (v42 & 2) != 0 && (VfRuleClasses & 4) != 0 && (unsigned int)VfFaultsIsSystemSufficientlyBooted() )
   {
-    CarReportRuleViolationFromNt(0xC2u, 0x9AuLL, v18 & 0xFFFFFFFFFFFFFF7FuLL, BugCheckParameter3, Taga, 2, v17);
+    CarReportRuleViolationFromNt(194, 154LL, v18 & 0xFFFFFFFFFFFFFF7FuLL, BugCheckParameter3, Taga, 2u, v17);
   }
   v19 = Priority;
   if ( (VfRuleClasses & 1) != 0 || DifpSpecialPoolEnabled )

@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall Ndis::BindState::GetAllBindContexts(__int64 a1)
+__int64 __fastcall Ndis::BindState::GetAllBindContexts(Ndis::BindState *a1)
 {
-  return a1 + 48;
+  return (__int64)&a1->m_bindContext;
 }

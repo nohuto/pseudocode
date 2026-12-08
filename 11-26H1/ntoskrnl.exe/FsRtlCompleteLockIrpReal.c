@@ -12,9 +12,15 @@
  *     IofCompleteRequest
  */
 
-_DWORD *__fastcall FsRtlCompleteLockIrpReal(__int64 a1, __int64 a2, IRP *a3, NTSTATUS a4, _DWORD *a5, __int64 a6)
+_DWORD *__fastcall FsRtlCompleteLockIrpReal(
+        __int64 a1,
+        __int64 a2,
+        IRP *a3,
+        NTSTATUS a4,
+        struct _IO_STATUS_BLOCK *a5,
+        __int64 a6)
 {
-  int v6; // ebx
+  NTSTATUS v6; // ebx
   _DWORD *result; // rax
 
   v6 = a4;
@@ -32,7 +38,7 @@ _DWORD *__fastcall FsRtlCompleteLockIrpReal(__int64 a1, __int64 a2, IRP *a3, NTS
     a3->IoStatus.Status = a4;
     IofCompleteRequest(a3, 1);
   }
-  result = a5;
-  *a5 = v6;
+  result = &a5->0;
+  a5->Status = v6;
   return result;
 }

@@ -152,7 +152,7 @@ LABEL_21:
   }
   LOBYTE(v41) = 7;
   LOBYTE(v8) = 27;
-  DeviceCapabilities = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64, __int64 *, int))(WdfFunctions_01015 + 584))(
+  DeviceCapabilities = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64), __int64, __int64 *, int))(WdfFunctions_01015 + 584))(
                          WdfDriverGlobals,
                          v42,
                          TUNNEL_EvtIrpPreprocessQueryDevRelations,
@@ -452,7 +452,8 @@ LABEL_39:
         v46 = 0LL;
         v44 = 0LL;
         v45[0] = 0x100000001LL;
-        *(_OWORD *)&v45[1] = (unsigned __int64)v40;
+        v45[2] = 0LL;
+        v45[1] = v40;
         v43 = 0LL;
         LODWORD(v43) = 56;
         v31 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int128 *, __int64))(WdfFunctions_01015 + 104))(
@@ -465,7 +466,8 @@ LABEL_39:
           v46 = 0LL;
           v44 = 0LL;
           v45[0] = 0x100000001LL;
-          *(_OWORD *)&v45[1] = (unsigned __int64)v40;
+          v45[2] = 0LL;
+          v45[1] = v40;
           v43 = 0LL;
           LODWORD(v43) = 56;
           v33 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int128 *, __int64))(WdfFunctions_01015 + 2496))(

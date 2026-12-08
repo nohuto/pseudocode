@@ -51,7 +51,7 @@
 // Hidden C++ exception states: #wind=18 #try_helpers=1
 char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSettingMigrationFlagIfNeeded(bool *a1)
 {
-  char *v1; // r15
+  char *lpVtbl; // r15
   LockScreenWidgetMigrationTelemetry *v2; // rcx
   const unsigned __int16 *v3; // r9
   bool v4; // si
@@ -116,7 +116,7 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
   volatile signed __int32 *v64; // [rsp+58h] [rbp-160h] BYREF
   void (__fastcall ***v65)(_QWORD, __int64 *, __int64 *); // [rsp+60h] [rbp-158h] BYREF
   __int64 *v66; // [rsp+68h] [rbp-150h] BYREF
-  IUnknownVtbl *lpVtbl; // [rsp+70h] [rbp-148h] BYREF
+  struct IUnknown v67; // [rsp+70h] [rbp-148h] BYREF
   int pvData; // [rsp+78h] [rbp-140h] BYREF
   unsigned __int16 *v69; // [rsp+80h] [rbp-138h] BYREF
   LPCWSTR lpValue; // [rsp+88h] [rbp-130h] BYREF
@@ -129,7 +129,7 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
   __int128 v77; // [rsp+C0h] [rbp-F8h] BYREF
   DWORD pcbData; // [rsp+D0h] [rbp-E8h] BYREF
   __int64 v79; // [rsp+D8h] [rbp-E0h] BYREF
-  __int64 (__fastcall ***v80)(_QWORD, void *, __int64 *); // [rsp+E0h] [rbp-D8h] BYREF
+  struct IUnknown v80; // [rsp+E0h] [rbp-D8h] BYREF
   __int64 v81; // [rsp+E8h] [rbp-D0h] BYREF
   __int64 (__fastcall ***v82)(_QWORD, void *, __int64 *); // [rsp+F0h] [rbp-C8h] BYREF
   __int64 *v83; // [rsp+F8h] [rbp-C0h] BYREF
@@ -140,11 +140,11 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
   wchar_t String[16]; // [rsp+168h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+0h]
 
-  v1 = (char *)a1;
-  lpVtbl = (IUnknownVtbl *)a1;
+  lpVtbl = (char *)a1;
+  v67.lpVtbl = (IUnknownVtbl *)a1;
   v76.lpVtbl = (IUnknownVtbl *)a1;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_50179255>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_50179255>::GetImpl'::`2'::impl);
-  *v1 = 0;
+  *lpVtbl = 0;
   lpSubKey = L"Software\\Microsoft\\Windows\\CurrentVersion\\Lock Screen";
   lpValue = L"HasMigratedDetailedStatus";
   v72 = L"HasLockCanvasWithRecommendationsMigratedFromLockCanvasV1";
@@ -183,7 +183,7 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\LockScreenHelper.h",
           v12);
         HasUserSeenLockScreenSinceLastOSSwap = v60;
-        lpVtbl = v76.lpVtbl;
+        v67.lpVtbl = v76.lpVtbl;
       }
       v60 = (unsigned int)LockScreenWidgetMigrationTelemetry::ReadTriStateDword(
                             v11,
@@ -228,7 +228,7 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
       *((_BYTE *)v32 + 334) = wil::details::FeatureImpl<__WilFeatureTraits_Feature_57383290>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_57383290>::GetImpl'::`2'::impl);
       tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenWidgetMigrationTest,_tip_LockScreenWidgetMigrationTest>>::close((volatile signed __int32 **)&v65);
       tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenWidgetMigrationTest,_tip_LockScreenWidgetMigrationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenWidgetMigrationTest,_tip_LockScreenWidgetMigrationTest>>((volatile signed __int32 **)&v65);
-      v1 = (char *)lpVtbl;
+      lpVtbl = (char *)v67.lpVtbl;
     }
   }
   v86[0] = (__int64 *)&v64;
@@ -251,10 +251,10 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
         (__int64)lpSubKey,
         L"HasLockCanvasWithRecommendationsMigratedFromDetailedStatus");
       wil::reg::try_get_value<unsigned int>((__int64)&v79, -2147483647LL, (__int64)lpSubKey, v72);
-      wil::reg::try_get_value<unsigned int>((__int64)&lpVtbl, -2147483647LL, (__int64)lpSubKey, v69);
+      wil::reg::try_get_value<unsigned int>((__int64)&v67, -2147483647LL, (__int64)lpSubKey, v69);
       if ( !BYTE4(v77) && !BYTE4(v79) )
       {
-        if ( !BYTE4(lpVtbl) )
+        if ( !BYTE4(v67.lpVtbl) )
         {
           v59 = 0;
           wil::reg::set_value<unsigned long>(v57, lpSubKey, v69, &v59);
@@ -265,9 +265,9 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
         {
           if ( tip2::tip_test<tip2::details::merged_data<_tip_LockScreenWidgetMigrationTest,_tip_LockScreenWidgetMigrationTest>>::operator bool((__int64 *)&v64) )
           {
-            if ( BYTE4(lpVtbl) )
+            if ( BYTE4(v67.lpVtbl) )
             {
-              v58 = *(_DWORD *)std::optional<unsigned long>::value((__int64)&lpVtbl);
+              v58 = *(_DWORD *)std::optional<unsigned long>::value((__int64)&v67);
             }
             else
             {
@@ -312,7 +312,7 @@ LABEL_64:
   {
     PersonalizeSettingsTelemetry::LockScreenWidgetSkipMigrateDetailStatus();
     SHSetValueW(HKEY_CURRENT_USER, lpSubKey, lpValue, 4u, &pvData, 4u);
-    *v1 = 1;
+    *lpVtbl = 1;
     v59 = 1;
     wil::reg::set_value<unsigned long>(v35, lpSubKey, v75, &v59);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_LockReliabilityMeasuresWave2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_LockReliabilityMeasuresWave2>::GetImpl'::`2'::impl) )
@@ -385,7 +385,7 @@ LABEL_64:
               ++*(_DWORD *)(*v43 + 328);
               tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenWidgetMigrationTest,_tip_LockScreenWidgetMigrationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenWidgetMigrationTest,_tip_LockScreenWidgetMigrationTest>>(&v85);
             }
-            *v1 = 1;
+            *lpVtbl = 1;
             winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
               &v66,
               &v80);
@@ -394,11 +394,11 @@ LABEL_64:
                                 &v79);
             winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
               v44,
-              &lpVtbl);
+              &v67);
             winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v79);
-            v45 = winrt::hstring::c_str((winrt::hstring *)&lpVtbl);
+            v45 = winrt::hstring::c_str((winrt::hstring *)&v67);
             if ( CompareStringOrdinal(v45, -1, L"MicrosoftWindows.Dashboard_cw5n1h2txyewy!Widgets", -1, 1) == 2
-              || (v47 = winrt::hstring::c_str((winrt::hstring *)&lpVtbl),
+              || (v47 = winrt::hstring::c_str((winrt::hstring *)&v67),
                   CompareStringOrdinal(v47, -1, L"MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy!Widgets", -1, 1) == 2) )
             {
               v59 = 1;
@@ -411,7 +411,7 @@ LABEL_64:
               v59 = 2;
               wil::reg::set_value<unsigned long>(v46, lpSubKey, v71, &v59);
             }
-            winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&lpVtbl);
+            winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v67);
             winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v80);
           }
         }
@@ -439,7 +439,7 @@ LABEL_64:
           winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v77);
           if ( v59 == 0x10000 )
           {
-            *v1 = 1;
+            *lpVtbl = 1;
             winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v73);
             winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v74);
             break;
@@ -454,11 +454,11 @@ LABEL_64:
     winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v81);
     winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v65);
     SHSetValueW(HKEY_CURRENT_USER, lpSubKey, lpValue, 4u, &pvData, 4u);
-    PersonalizeSettingsTelemetry::LockScreenWidgetMigrateDetailStatusCompleted<bool &>(v1);
+    PersonalizeSettingsTelemetry::LockScreenWidgetMigrateDetailStatusCompleted<bool &>(lpVtbl);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_57383290>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_57383290>::GetImpl'::`2'::impl)
       || wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
     {
-      v59 = *v1 != 0;
+      v59 = *lpVtbl != 0;
       wil::reg::set_value<unsigned long>(v53, lpSubKey, v75, &v59);
     }
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_LockReliabilityMeasuresWave2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_LockReliabilityMeasuresWave2>::GetImpl'::`2'::impl)

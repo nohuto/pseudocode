@@ -32,7 +32,7 @@ __int64 __fastcall EtwpCheckGuidAccessAndDoRundown(
 
   v18 = 0LL;
   v19 = 0LL;
-  result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+  result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
   v10 = result;
   if ( (int)result >= 0 )
   {

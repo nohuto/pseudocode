@@ -17,7 +17,7 @@ NDIS_STATUS __stdcall NdisIfRegisterInterface(
            NdisProviderHandle,
            NetLuid.Value,
            (__int64)ProviderIfContext,
-           (__int64)pIfInfo,
+           pIfInfo,
            0,
            0,
            pfIndex);

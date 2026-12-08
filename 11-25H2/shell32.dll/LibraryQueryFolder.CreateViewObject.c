@@ -265,7 +265,7 @@ LABEL_31:
       v36 = 0LL;
       v16 = *((_QWORD *)this + 10);
       v17 = *(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, struct IUnknown **))(*(_QWORD *)v16 + 24LL);
-      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&v36);
+      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&v36);
       v18 = v17(v16, *(_QWORD *)&pcsfv.cbSize, &BHID_SFViewObject, &GUID_00000122_0000_0000_c000_000000000046, &v36);
       v13 = v18;
       if ( v18 < 0 )

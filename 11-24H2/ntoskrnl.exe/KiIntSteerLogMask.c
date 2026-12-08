@@ -34,7 +34,7 @@ char __fastcall KiIntSteerLogMask(char a1)
   {
     v1 = &KMPnPRundownEvt_SleepStudy_ConnectionResource;
   }
-  result = KiIntSteerEtwEventEnabled((__int64)v1);
+  result = KiIntSteerEtwEventEnabled(v1);
   if ( result )
   {
     UserData.Reserved = 0;

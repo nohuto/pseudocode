@@ -25,7 +25,7 @@ char __fastcall MiWriteEnclavePte(
         int a4,
         int a5)
 {
-  struct _LIST_ENTRY **p_Blink; // r14
+  _KPROCESS *v9; // r14
   unsigned __int64 v10; // rbp
   unsigned __int8 v11; // r12
   __int64 v12; // rdi
@@ -34,11 +34,11 @@ char __fastcall MiWriteEnclavePte(
   unsigned int v15; // r8d
   char result; // al
 
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+  v9 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
   v10 = ((BugCheckParameter2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( a5 )
   {
-    v11 = MiLockWorkingSetShared((__int64)p_Blink);
+    v11 = MiLockWorkingSetShared(v9);
     MiMakeSystemAddressValid(BugCheckParameter2, (*(_DWORD *)(a3 + 48) >> 12) & 0x7F, v11, 0);
   }
   else
@@ -84,8 +84,8 @@ char __fastcall MiWriteEnclavePte(
   result = 0;
   if ( a5 )
   {
-    MiUnlockPageTable((__int64)p_Blink, v10);
-    return MiUnlockWorkingSetShared((__int64)p_Blink, v11);
+    MiUnlockPageTable((__int64)v9, v10);
+    return MiUnlockWorkingSetShared((__int64)v9, v11);
   }
   return result;
 }

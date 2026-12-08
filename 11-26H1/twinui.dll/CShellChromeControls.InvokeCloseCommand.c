@@ -22,7 +22,7 @@ __int64 __fastcall CShellChromeControls::InvokeCloseCommand(__int64 a1, __int64 
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, v9);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 136), v9);
   v5 = IUnknown_QueryService(*v4, &stru_18041CA88, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v9);
   if ( v5 >= 0 )

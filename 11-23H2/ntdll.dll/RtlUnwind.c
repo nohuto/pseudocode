@@ -24,7 +24,7 @@ void __stdcall RtlUnwind(PVOID TargetFrame, PVOID TargetIp, PEXCEPTION_RECORD Ex
   PCONTEXT_EX ContextLength; // [rsp+30h] [rbp+0h] BYREF
 
   v4 = 0LL;
-  v5 = ((unsigned __int64)qword_18019C3B8 >> 60) & 3;
+  v5 = (unk_18019C3B8 >> 60) & 3;
   if ( v5 == 1 )
   {
     v4 = 2048LL;

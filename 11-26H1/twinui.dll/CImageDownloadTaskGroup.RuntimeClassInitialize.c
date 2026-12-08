@@ -128,7 +128,7 @@ __int64 __fastcall CImageDownloadTaskGroup::RuntimeClassInitialize(
             Instance = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                          &v37,
                          (__int64)a2[v41],
-                         0xFFFFFFFFFFFFFFFFuLL);
+                         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
             if ( Instance >= 0 )
             {
               if ( v7 != v8
@@ -177,7 +177,7 @@ __int64 __fastcall CImageDownloadTaskGroup::RuntimeClassInitialize(
         goto LABEL_27;
       }
     }
-    Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 19, (__int64)a4);
+    Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 19, (struct INamedPropertyStore *)a4);
     v23 = v28;
     if ( *((_QWORD *)this + 6) != v28 )
     {

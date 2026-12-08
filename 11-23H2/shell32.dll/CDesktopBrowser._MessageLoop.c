@@ -66,10 +66,10 @@ LABEL_11:
   }
   if ( Msg.lParam == 1 )
   {
-    EnumWindows(CloseWindow_Callback, 0LL);
+    EnumWindows((WNDENUMPROC)CloseWindow_Callback, 0LL);
     LODWORD(lParam) = 0;
     TickCount = GetTickCount();
-    EnumWindows(FindBrowserWindow_Callback, (LPARAM)&lParam);
+    EnumWindows((WNDENUMPROC)FindBrowserWindow_Callback, (LPARAM)&lParam);
     while ( (_DWORD)lParam )
     {
       if ( GetTickCount() - TickCount > 0x3A98 )
@@ -81,7 +81,7 @@ LABEL_11:
         Sleep(0x64u);
       }
       LODWORD(lParam) = 0;
-      EnumWindows(FindBrowserWindow_Callback, (LPARAM)&lParam);
+      EnumWindows((WNDENUMPROC)FindBrowserWindow_Callback, (LPARAM)&lParam);
     }
   }
 }

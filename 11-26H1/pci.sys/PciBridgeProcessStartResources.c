@@ -9,13 +9,17 @@
  *     PciIsVgaResource
  */
 
-__int64 __fastcall PciBridgeProcessStartResources(__int64 a1, unsigned __int64 a2, unsigned int a3, _OWORD *a4)
+__int64 __fastcall PciBridgeProcessStartResources(
+        __int64 a1,
+        _CM_PARTIAL_RESOURCE_DESCRIPTOR *a2,
+        unsigned int a3,
+        _OWORD *a4)
 {
   unsigned int v4; // ebp
   __int64 v5; // rbx
-  unsigned __int64 v8; // r8
-  char v9; // al
-  __int16 v10; // cx
+  _CM_PARTIAL_RESOURCE_DESCRIPTOR *v8; // r8
+  unsigned __int8 Type; // al
+  unsigned __int16 Flags; // cx
   __int128 v11; // xmm0
   __int64 v12; // rax
   __int64 v13; // rcx
@@ -23,40 +27,40 @@ __int64 __fastcall PciBridgeProcessStartResources(__int64 a1, unsigned __int64 a
   v4 = 0;
   v5 = a3;
   memset(a4, 0, 0x78uLL);
-  v8 = a2 + 20 * v5;
+  v8 = &a2[v5];
   while ( a2 < v8 )
   {
-    v9 = *(_BYTE *)a2;
-    if ( (*(_BYTE *)a2 == 3 || v9 == 7 || v9 == 1) && *(_DWORD *)(a2 + 12) )
+    Type = a2->Type;
+    if ( (a2->Type == 3 || Type == 7 || Type == 1) && a2->u.Generic.Length )
     {
-      if ( (v9 == 3 || v9 == 7) && (v10 = *(_WORD *)(a2 + 2), (v10 & 0x40) != 0) )
+      if ( (Type == 3 || Type == 7) && (Flags = a2->Flags, (Flags & 0x40) != 0) )
       {
-        v11 = *(_OWORD *)a2;
-        if ( (v10 & 4) != 0 )
+        v11 = *(_OWORD *)&a2->Type;
+        if ( (Flags & 4) != 0 )
         {
           *(_OWORD *)((char *)a4 + 20) = v11;
-          *((_DWORD *)a4 + 9) = *(_DWORD *)(a2 + 16);
+          *((_DWORD *)a4 + 9) = *((_DWORD *)&a2->u.Memory48 + 3);
         }
         else
         {
           *a4 = v11;
-          *((_DWORD *)a4 + 4) = *(_DWORD *)(a2 + 16);
+          *((_DWORD *)a4 + 4) = *((_DWORD *)&a2->u.Memory48 + 3);
         }
       }
-      else if ( v9 == 1 && *(char *)(a2 + 2) < 0 )
+      else if ( Type == 1 && SLOBYTE(a2->Flags) < 0 )
       {
-        *(_OWORD *)((char *)a4 + 40) = *(_OWORD *)a2;
-        *((_DWORD *)a4 + 14) = *(_DWORD *)(a2 + 16);
+        *(_OWORD *)((char *)a4 + 40) = *(_OWORD *)&a2->Type;
+        *((_DWORD *)a4 + 14) = *((_DWORD *)&a2->u.Memory48 + 3);
       }
-      else if ( PciIsVgaResource(a2) && v4 < 3 )
+      else if ( PciIsVgaResource((__int64)a2) && v4 < 3 )
       {
         v12 = v4++ + 3LL;
         v13 = 5 * v12;
-        *(_OWORD *)((char *)a4 + 4 * v13) = *(_OWORD *)a2;
-        *((_DWORD *)a4 + v13 + 4) = *(_DWORD *)(a2 + 16);
+        *(_OWORD *)((char *)a4 + 4 * v13) = *(_OWORD *)&a2->Type;
+        *((_DWORD *)a4 + v13 + 4) = *((_DWORD *)&a2->u.Memory48 + 3);
       }
     }
-    a2 += 20LL;
+    ++a2;
   }
   return 0LL;
 }

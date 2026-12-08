@@ -152,7 +152,7 @@ LABEL_19:
         }
 LABEL_20:
         v11 = this[5];
-        SafeRelease<IUpdatableItemSet>(v25);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)v25);
         if ( v11 )
         {
           ((void (__fastcall *)(IPropertyBag *, GUID *, __int64 *))v11->lpVtbl->QueryInterface)(

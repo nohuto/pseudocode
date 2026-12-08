@@ -157,7 +157,7 @@ LABEL_30:
     }
     else
     {
-      v7 = DpiFdoCreateChildDescriptor(a1, v23, 0, &v31, (__int64)&v32, 0);
+      v7 = DpiFdoCreateChildDescriptor(a1, v23, 0, &v31, &v32, 0);
       if ( v7 < 0 )
       {
         v6 = 0x80000000;

@@ -30,17 +30,19 @@ void __fastcall StartList::GetSettingConfigurationValue(StartList *this, BYTE *a
     v7 = StartList::_oobeAccessibilityKeyString;
   }
   v8 = ATL::CRegKey::Open(a4, (HKEY)v6, v7, 0x2001Fu);
-  if ( v8 && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( v8
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v8);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x22u, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v8);
   }
   v10 = 1024;
   v9 = ATL::CRegKey::QueryStringValue(a4, StartList::_settingConfiguration, a2, &v10);
   if ( v9 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v9);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x23u, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v9);
     }
     *(_WORD *)a2 = 0;
   }

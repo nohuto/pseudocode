@@ -35,7 +35,7 @@ __int64 __fastcall CRealmActivationHistory::SetActiveApp(_QWORD **a1, int a2)
     {
       ppvOut[0] = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)ppvOut);
-      v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)(a1 - 5), &v13);
+      v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1 - 5, &v13);
       v8 = (unsigned int)IUnknown_QueryService(
                            *v7,
                            (const GUID *const)&SID_ImmersiveLauncher,
@@ -65,7 +65,7 @@ LABEL_14:
       case 4u:
         ppvOut[0] = 0LL;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)ppvOut);
-        v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)(a1 - 5), &v13);
+        v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1 - 5, &v13);
         Service = IUnknown_QueryService(
                     *v10,
                     (const GUID *const)&SID_ImmersiveLauncher,
@@ -112,7 +112,7 @@ LABEL_14:
 LABEL_3:
   ppvOut[0] = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)ppvOut);
-  v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)(a1 - 5), &v13);
+  v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1 - 5, &v13);
   Service = IUnknown_QueryService(
               *v5,
               &GUID_584fdf8e_cd5b_4cd6_ae98_502c34817e0e,

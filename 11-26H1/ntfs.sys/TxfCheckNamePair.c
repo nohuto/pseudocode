@@ -9,7 +9,7 @@
  *     TxfLookupNextIsoName
  */
 
-__int64 __fastcall TxfCheckNamePair(__int64 a1, __int64 a2, __int64 a3, __int64 a4, char a5)
+__int64 __fastcall TxfCheckNamePair(__int64 a1, __int64 a2, const UNICODE_STRING *a3, UNICODE_STRING *a4, char a5)
 {
   __int64 result; // rax
   unsigned int v9; // ebx
@@ -17,7 +17,7 @@ __int64 __fastcall TxfCheckNamePair(__int64 a1, __int64 a2, __int64 a3, __int64 
   char v11; // si
   __int64 v12; // rdx
   __int64 v13; // r13
-  __int64 v14; // rax
+  PWCH v14; // rax
   __int64 v15; // rcx
   _QWORD *v16; // rax
   __int16 v17; // cx
@@ -28,7 +28,7 @@ __int64 __fastcall TxfCheckNamePair(__int64 a1, __int64 a2, __int64 a3, __int64 
   _QWORD *v22; // [rsp+38h] [rbp-70h] BYREF
   PVOID RestartKey[3]; // [rsp+40h] [rbp-68h] BYREF
   __int64 Buffer; // [rsp+58h] [rbp-50h] BYREF
-  __int64 v25; // [rsp+60h] [rbp-48h]
+  PWCH v25; // [rsp+60h] [rbp-48h]
   __int128 v26; // [rsp+68h] [rbp-40h] BYREF
 
   result = 0LL;
@@ -54,13 +54,13 @@ __int64 __fastcall TxfCheckNamePair(__int64 a1, __int64 a2, __int64 a3, __int64 
           LOWORD(Buffer) = 4;
           if ( v11 )
           {
-            WORD1(Buffer) = (unsigned __int8)(*(_WORD *)a3 >> 1);
-            v14 = *(_QWORD *)(a3 + 8);
+            WORD1(Buffer) = (unsigned __int8)(a3->Length >> 1);
+            v14 = a3->Buffer;
           }
           else
           {
-            WORD1(Buffer) = (unsigned __int8)(*(_WORD *)a4 >> 1);
-            v14 = *(_QWORD *)(a4 + 8);
+            WORD1(Buffer) = (unsigned __int8)(a4->Length >> 1);
+            v14 = a4->Buffer;
           }
           v25 = v14;
           v15 = *(_QWORD *)(a2 + 528);
@@ -160,7 +160,7 @@ __int64 __fastcall TxfCheckNamePair(__int64 a1, __int64 a2, __int64 a3, __int64 
                              *(_QWORD *)(*(_QWORD *)(a2 + 192) + 784LL),
                              *(_DWORD *)(*(_QWORD *)(a2 + 192) + 780LL),
                              (unsigned __int16 *)&v26,
-                             (unsigned __int16 *)a3,
+                             &a3->Length,
                              0xFFFFFFFF,
                              0) );
     v9 = -37;

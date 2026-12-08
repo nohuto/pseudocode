@@ -25,7 +25,7 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
   __int64 i; // rcx
   __int64 j; // rax
   __int64 v10; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = GreRealizePalette((HDC)a1);
   v3 = v2;
@@ -37,7 +37,7 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
       v6 = (__int64 *)v5;
       if ( v5 )
       {
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v5);
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v5);
         xxxBroadcastPaletteChanged(v6);
         for ( i = *(_QWORD *)(W32GetUserSessionState(v7) + 51032); i; i = *(_QWORD *)(i + 8) )
         {
@@ -50,7 +50,7 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
           }
         }
         GreRealizePalette((HDC)a1);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v10);
       }
     }
     FreeAllSpbs(v4);

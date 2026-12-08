@@ -22,9 +22,9 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateProtectedSession(
         struct DXGPROTECTEDSESSION **a7)
 {
   _EX_RUNDOWN_REF *v11; // rax
-  DXGPROTECTEDSESSION *v12; // rbx
+  DXGADAPTER **v12; // rbx
   int v13; // ebp
-  DXGPROTECTEDSESSION **v15; // rax
+  DXGADAPTER **v15; // rax
   DXGADAPTER *v16; // rcx
   _BYTE v17[16]; // [rsp+50h] [rbp-28h] BYREF
 
@@ -51,7 +51,7 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateProtectedSession(
   }
   *a7 = 0LL;
   v11 = (_EX_RUNDOWN_REF *)DXGQUOTAALLOCATOR<256,1265072196>::operator new(0xA0uLL);
-  v12 = (DXGPROTECTEDSESSION *)v11;
+  v12 = (DXGADAPTER **)v11;
   if ( v11 )
   {
     v11[2].Count = (ULONG_PTR)this;
@@ -74,7 +74,7 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateProtectedSession(
     HIDWORD(v11[18].Ptr) = 1;
     v11[19].Count = 0LL;
     ExInitializeRundownProtection(v11 + 17);
-    v13 = DXGPROTECTEDSESSION::Initialize(v12, a2, a3, a4, a5, a6);
+    v13 = DXGPROTECTEDSESSION::Initialize((DXGPROTECTEDSESSION *)v12, a2, a3, a4, a5, a6);
     if ( v13 >= 0 )
     {
       DXGPROTECTEDSESSIONMUTEX::DXGPROTECTEDSESSIONMUTEX(
@@ -86,18 +86,18 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateProtectedSession(
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v12 = v16;
-      *((_QWORD *)v12 + 1) = v15;
+      *v12 = v16;
+      v12[1] = (DXGADAPTER *)v15;
       *((_QWORD *)v16 + 1) = v12;
-      *v15 = v12;
+      *v15 = (DXGADAPTER *)v12;
       DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v17);
       _InterlockedIncrement64((volatile signed __int64 *)this[2] + 3);
-      *a7 = v12;
+      *a7 = (struct DXGPROTECTEDSESSION *)v12;
       return 0LL;
     }
     else
     {
-      DXGPROTECTEDSESSION::`scalar deleting destructor'(v12);
+      DXGPROTECTEDSESSION::`scalar deleting destructor'((DXGPROTECTEDSESSION *)v12);
       return (unsigned int)v13;
     }
   }

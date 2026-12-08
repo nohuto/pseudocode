@@ -13,7 +13,7 @@
 _QWORD *__fastcall std::make_shared<UwpAppPackageInfo,std::wstring const &>(_QWORD *a1, __int64 a2)
 {
   _QWORD *v4; // rax
-  void **v6; // [rsp+28h] [rbp-50h]
+  _RTL_CRITICAL_SECTION *v6; // [rsp+28h] [rbp-50h]
   _BYTE v7[40]; // [rsp+38h] [rbp-40h] BYREF
   _DWORD *v8; // [rsp+90h] [rbp+18h]
 
@@ -22,8 +22,8 @@ _QWORD *__fastcall std::make_shared<UwpAppPackageInfo,std::wstring const &>(_QWO
   v8[2] = 1;
   v8[3] = 1;
   *(_QWORD *)v8 = &std::_Ref_count_obj2<UwpAppPackageInfo>::`vftable';
-  v6 = (void **)std::wstring::wstring((__int64)v7, a2);
-  std::wstring::wstring((__int64)(v8 + 4), (__int64)v6);
+  v6 = (_RTL_CRITICAL_SECTION *)std::wstring::wstring((__int64)v7, (_RTL_CRITICAL_SECTION *)a2);
+  std::wstring::wstring((__int64)(v8 + 4), v6);
   *((_QWORD *)v8 + 6) = 0LL;
   *((_QWORD *)v8 + 7) = 0LL;
   v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);
@@ -32,7 +32,7 @@ _QWORD *__fastcall std::make_shared<UwpAppPackageInfo,std::wstring const &>(_QWO
   v4[2] = v4;
   *((_WORD *)v4 + 12) = 257;
   *((_QWORD *)v8 + 6) = v4;
-  std::wstring::_Tidy_deallocate(v6);
+  std::wstring::_Tidy_deallocate((void **)&v6->DebugInfo);
   *a1 = v8 + 4;
   a1[1] = v8;
   return a1;

@@ -32,7 +32,7 @@ __int64 __fastcall bSpDwmCreateLogicalSurface(
   int v13; // eax
   struct SFMLOGICALSURFACE *v14; // rax
   Gre::Base *v15; // rcx
-  HLSURF HLSURFClone; // rdi
+  __int64 HLSURFClone; // rdi
   struct Gre::Base::SESSION_GLOBALS *v17; // rax
   __int64 v18; // r8
   HDEV v19; // rdx
@@ -42,7 +42,7 @@ __int64 __fastcall bSpDwmCreateLogicalSurface(
   unsigned int v23; // r8d
   __int64 v24; // r13
   Gre::Base *v26; // rcx
-  HLSURF v27; // r14
+  __int64 v27; // r14
   struct Gre::Base::SESSION_GLOBALS *v28; // rax
   __int64 v29; // r8
   HDEV v30; // rdx
@@ -96,7 +96,7 @@ __int64 __fastcall bSpDwmCreateLogicalSurface(
         {
           v17 = Gre::Base::Globals(v15);
           LOBYTE(v18) = 18;
-          v37 = (struct SFMLOGICALSURFACE *)HmgLock((__int64)v17, (__int64)HLSURFClone, v18, 0LL);
+          v37 = (struct SFMLOGICALSURFACE *)HmgLock((__int64)v17, HLSURFClone, v18, 0LL);
         }
         ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v42);
         a3 = v37;
@@ -126,7 +126,7 @@ LABEL_11:
           bFToL(v21, (int *)a4, 6u);
           bFToL(v22, &a4->cy, v23);
         }
-        SpCreateSurface((__int64)v40, (__int64)a1, (unsigned int *)a4);
+        SpCreateSurface((__int64)v40, (__int64)a1, a4);
         v24 = v41;
         if ( v41 )
         {
@@ -165,7 +165,7 @@ LABEL_19:
   {
     v28 = Gre::Base::Globals(v26);
     LOBYTE(v29) = 18;
-    v37 = (struct SFMLOGICALSURFACE *)HmgLock((__int64)v28, (__int64)v27, v29, 0LL);
+    v37 = (struct SFMLOGICALSURFACE *)HmgLock((__int64)v28, v27, v29, 0LL);
   }
   ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v42);
   v31 = v37;

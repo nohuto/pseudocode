@@ -11,7 +11,7 @@
 __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEMIDLIST **a3, unsigned int *a4)
 {
   __int64 result; // rax
-  __int64 *v8; // rsi
+  IUnknown *v8; // rsi
   unsigned int PidlFromStream; // ebx
   __int64 v10; // rax
   int v11; // eax
@@ -24,13 +24,13 @@ __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEM
   result = *((unsigned int *)this + 6);
   if ( !(_DWORD)result )
   {
-    v8 = (__int64 *)((char *)this + 32);
+    v8 = (IUnknown *)((char *)this + 32);
     if ( *((_QWORD *)this + 4) )
     {
       goto LABEL_5;
     }
     v10 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 2) + 40LL))(*((_QWORD *)this + 2), 0LL);
-    *v8 = v10;
+    v8->lpVtbl = (struct IUnknownVtbl *)v10;
     if ( v10 )
     {
       if ( (unsigned int)SHIsEmptyStream(v10) )
@@ -45,7 +45,7 @@ __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEM
         *((_DWORD *)this + 10) = *((_DWORD *)this + 11) < (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v12 + 80LL))(v12);
       }
     }
-    if ( *v8 )
+    if ( v8->lpVtbl )
     {
 LABEL_5:
       *a3 = 0LL;

@@ -21,7 +21,7 @@ __int64 __fastcall lambda_a196522e28cbefec8f1ebe5a826d98cf_::_lambda_invoker_cde
   unsigned __int64 *v6; // rdi
   __int64 v7; // rdx
   __int64 v8; // r8
-  _QWORD *v9; // r14
+  __int64 v9; // r14
   _QWORD *v10; // rsi
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
@@ -99,10 +99,10 @@ __int64 __fastcall lambda_a196522e28cbefec8f1ebe5a826d98cf_::_lambda_invoker_cde
     DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)(a1 + 24), v7, v8);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 24), 0);
   }
-  v9 = (_QWORD *)(a1 + 56);
+  v9 = a1 + 56;
   *(_QWORD *)(a1 + 32) = KeGetCurrentThread();
   v10 = *(_QWORD **)(a1 + 56);
-  while ( v10 != v9 )
+  while ( v10 != (_QWORD *)v9 )
   {
     v16 = v10;
     v10 = (_QWORD *)*v10;

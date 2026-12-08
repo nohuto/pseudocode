@@ -34,7 +34,7 @@ __int64 __fastcall PFFOBJ::QueryGlyphMetricsPlusBits(
     return 0xFFFFFFFFLL;
   }
   ATTACHOBJ::ATTACHOBJ((ATTACHOBJ *)&v16, this);
-  GlyphMetricsPlusBits = UmfdQueryGlyphMetricsPlusBits((__int64)a2, (__int64)a3, a4, a5, (__int64)a6, (__int64)a7);
+  GlyphMetricsPlusBits = UmfdQueryGlyphMetricsPlusBits((__int64)a2, a3, a4, a5, (__int64)a6, (__int64)a7);
   if ( !ValidateGlyphDataAndBitmap(GlyphMetricsPlusBits, 1, *a7) )
   {
     ATTACHOBJ::~ATTACHOBJ((ATTACHOBJ *)&v16);

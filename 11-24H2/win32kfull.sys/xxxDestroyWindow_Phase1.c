@@ -52,7 +52,7 @@ void __fastcall xxxDestroyWindow_Phase1(struct tagTHREADINFO **a1, struct tagTHR
 
   if ( IsInsideUserApiHook((__int64)a1) )
   {
-    xxxSendTransformableMessageTimeout((struct tagWND *)a1, 0x90u, 0, 0, 0LL, 1, 1);
+    xxxSendTransformableMessageTimeout(a1, 144LL, 0LL, 0LL, 0, 0, 0LL, 1u, 1);
   }
   v6 = *((_QWORD *)a1[2] + 82);
   if ( v6 )
@@ -142,7 +142,7 @@ void __fastcall xxxDestroyWindow_Phase1(struct tagTHREADINFO **a1, struct tagTHR
     }
     else
     {
-      xxxSetWindowPos((struct tagWND *)a1, 0, 0, a3 != 0 ? 8343 : 151);
+      xxxSetWindowPos((struct tagWND *)a1, 0LL, 0, 0, 0, 0, a3 != 0 ? 8343 : 151);
     }
     if ( (*((_BYTE *)a1[5] + 31) & 0x10) != 0 )
     {

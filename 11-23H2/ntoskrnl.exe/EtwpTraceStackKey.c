@@ -194,7 +194,7 @@ LABEL_20:
                     v32[5] &= v33;
                     if ( v34 )
                     {
-                      KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                      KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                     }
                   }
                 }
@@ -283,7 +283,7 @@ LABEL_72:
           v44[5] &= v45;
           if ( v34 )
           {
-            KiRemoveSystemWorkPriorityKick(v43);
+            KiRemoveSystemWorkPriorityKick((__int64)v43);
           }
         }
       }
@@ -330,7 +330,7 @@ LABEL_72:
       v50[5] &= v51;
       if ( v34 )
       {
-        KiRemoveSystemWorkPriorityKick(v49);
+        KiRemoveSystemWorkPriorityKick((__int64)v49);
       }
     }
   }
@@ -344,7 +344,7 @@ LABEL_82:
   *(_DWORD *)(a4 + 28) = 0;
   *(_QWORD *)(a4 + 16) = &ListEntry;
   *(_DWORD *)(a4 + 24) = 8;
-  EtwpLogKernelEvent(a4, *(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 2, a3, a2);
+  EtwpLogKernelEvent((struct _EVENT_DATA_DESCRIPTOR *)a4, *(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 2u, a3, a2);
   EtwpDereferenceStackEntry((__int64)ListEntry, *(int ***)(a1 + 1008));
   return v7;
 }

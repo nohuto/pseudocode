@@ -38,22 +38,15 @@ __int64 __fastcall CImmersiveApp::_SetApplicationWindowSynch(__int64 a1, HWND a2
 
   v7 = *(_DWORD *)(a1 + 568) & 4;
   v8 = v7 != 0;
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sdl(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-      (__int64)a2,
-      a3,
-      *(const wchar_t **)(a1 + 576),
-      *(_DWORD *)(a1 + 584),
-      1);
+    WPP_SF_Sdl(WPP_GLOBAL_Control->Logger, (__int64)a2, a3, *(const wchar_t **)(a1 + 576), *(_DWORD *)(a1 + 584), 1);
   }
   v14 = 0LL;
   if ( v7 )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
-    v9 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 + 48, &v15);
+    v9 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 + 48), &v15);
     v10 = IAMPrivate_QueryObject(
             *v9,
             &GUID_e4c1a137_9674_4fb6_8dd2_ce9400c0ffee,

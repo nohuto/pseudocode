@@ -28,7 +28,6 @@ void __fastcall NtfsCheckForTrimThrottling(__int64 a1)
       v4 = *(_QWORD *)(a1 + 136);
     }
     *(_DWORD *)(v4 + 16) |= 0x20000u;
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 3738587LL);
-    JUMPOUT(0x1C01E2820LL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 3738587LL);
   }
 }

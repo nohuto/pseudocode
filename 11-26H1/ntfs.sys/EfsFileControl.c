@@ -50,15 +50,15 @@ __int64 __fastcall EfsFileControl(
         PVOID *a26)
 {
   _UNKNOWN **v26; // rax
-  unsigned __int64 v28; // rsi
-  unsigned __int64 v29; // r15
+  PDEVICE_OBJECT v28; // rsi
+  PDEVICE_OBJECT v29; // r15
   bool *v30; // r14
   int v31; // edi
   __int64 v32; // r8
   unsigned int v33; // r12d
   int v34; // r9d
   unsigned int v35; // r13d
-  __int64 *v36; // rcx
+  __int64 *p_DriverObject; // rcx
   unsigned int v38; // esi
   void *v39; // r15
   unsigned int v40; // r9d
@@ -74,12 +74,12 @@ __int64 __fastcall EfsFileControl(
   __int128 v50; // [rsp+88h] [rbp-70h]
   __int128 v51; // [rsp+98h] [rbp-60h]
   int v52; // [rsp+A8h] [rbp-50h]
-  unsigned __int64 v53; // [rsp+B0h] [rbp-48h]
+  PDEVICE_OBJECT v53; // [rsp+B0h] [rbp-48h]
   _UNKNOWN *retaddr; // [rsp+F8h] [rbp+0h] BYREF
   char v55; // [rsp+100h] [rbp+8h]
 
   v26 = &retaddr;
-  v28 = (unsigned __int64)a1;
+  v28 = a1;
   memset(Size, 0, sizeof(Size));
   v47 = 0;
   v49 = 0LL;
@@ -119,7 +119,7 @@ LABEL_122:
     EfspTraceLogAssert((__int64)a1, 5, v41, v40);
     goto LABEL_25;
   }
-  v31 = EfspValidateAndParseFsctl(v28, a2, &v44, (__int64)&v49);
+  v31 = EfspValidateAndParseFsctl((unsigned __int64)v28, a2, &v44, (__int64)&v49);
   if ( v31 < 0 )
   {
     goto LABEL_25;
@@ -129,7 +129,7 @@ LABEL_122:
   {
     v29 = v28;
     v53 = v28;
-    LOBYTE(a1) = *(_BYTE *)(v28 + 6);
+    LOBYTE(a1) = BYTE2(v28->ReferenceCount);
     *a22 = (char)a1;
   }
   v34 = DWORD2(v49);
@@ -297,10 +297,10 @@ LABEL_84:
         *a25 = 1;
         goto LABEL_25;
       }
-      v36 = (__int64 *)(v29 + 8);
+      p_DriverObject = (__int64 *)&v29->DriverObject;
       if ( !v29 )
       {
-        v36 = 0LL;
+        p_DriverObject = 0LL;
       }
       goto LABEL_23;
     }
@@ -310,21 +310,21 @@ LABEL_84:
       {
         if ( (a6 & 0x12) != 0 || EfpsPerformAccessCheck(SecurityDescriptor, 0x102u, 1) )
         {
-          v36 = (__int64 *)(v29 + 8);
+          p_DriverObject = (__int64 *)&v29->DriverObject;
           if ( !v29 )
           {
-            v36 = 0LL;
+            p_DriverObject = 0LL;
           }
 LABEL_23:
-          v31 = SetEfsData((__int64)&v49, a7, a5, a9, a11, v36, a20, DeviceObject, a24, a25, a26);
+          v31 = SetEfsData((__int64)&v49, a7, a5, a9, a11, p_DriverObject, a20, DeviceObject, a24, a25, a26);
           EfspReleaseFsCtlData((__int64)&v49);
           if ( *a22 && !*a26 )
           {
             *a22 = 0;
           }
-          if ( v29 && *(_QWORD *)(v29 + 8) )
+          if ( v29 && v29->DriverObject )
           {
-            FreeContextDataBlock((PVOID *)(v29 + 8));
+            FreeContextDataBlock((PVOID *)&v29->DriverObject);
           }
           goto LABEL_25;
         }

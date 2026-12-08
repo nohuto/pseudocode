@@ -100,7 +100,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
   int v27; // eax
   int v28; // eax
   __int64 (__fastcall ***v29)(__int64, int *, __int64); // rdi
-  unsigned __int64 v30; // r15
+  unsigned __int64 Ptr; // r15
   unsigned __int64 v31; // rbx
   unsigned int v32; // eax
   UINT32 v33; // edx
@@ -258,7 +258,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
   __int64 v185; // [rsp+F0h] [rbp-3E8h] BYREF
   __int64 v186; // [rsp+F8h] [rbp-3E0h] BYREF
   HSTRING v187; // [rsp+100h] [rbp-3D8h] BYREF
-  __int64 (__fastcall ***v188)(__int64, int *, __int64); // [rsp+108h] [rbp-3D0h] BYREF
+  RTL_SRWLOCK v188; // [rsp+108h] [rbp-3D0h] BYREF
   int v189[2]; // [rsp+110h] [rbp-3C8h] BYREF
   int v190; // [rsp+118h] [rbp-3C0h] BYREF
   int v191; // [rsp+11Ch] [rbp-3BCh] BYREF
@@ -478,7 +478,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
     v190 = 0;
     v240 = 0LL;
     v29 = (__int64 (__fastcall ***)(__int64, int *, __int64))L"ViewSizePreferences.SourceWindow";
-    v30 = -1LL;
+    Ptr = -1LL;
     v31 = -1LL;
     do
     {
@@ -663,7 +663,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
         v24 = (unsigned __int64)v4 + 472;
         AcquireSRWLockShared((PSRWLOCK)v4 + 59);
         v225 = (RTL_SRWLOCK *)((char *)v4 + 472);
-        v188 = (__int64 (__fastcall ***)(__int64, int *, __int64))((char *)v4 - 16);
+        v188.Ptr = (char *)v4 - 16;
         v44 = v168;
         v45 = 0LL;
         v238 = 0LL;
@@ -702,12 +702,12 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
         v29 = v45;
         v170 = v45;
         v52 = v45 == 0LL;
-        v30 = (unsigned __int64)v188;
+        Ptr = (unsigned __int64)v188.Ptr;
         if ( !v52 )
         {
           goto LABEL_46;
         }
-        TombstonedView = UwpWindowEventDispatcher::GetTombstonedView((__int64)v188, (__int64 *)&v204, v207);
+        TombstonedView = UwpWindowEventDispatcher::GetTombstonedView((__int64)v188.Ptr, (__int64 *)&v204, v207);
         v29 = (__int64 (__fastcall ***)(__int64, int *, __int64))*TombstonedView;
         *TombstonedView = 0LL;
         v170 = v29;
@@ -901,17 +901,17 @@ LABEL_175:
           }
           v128 = 1;
           v29 = 0LL;
-          v188 = 0LL;
+          v188.Ptr = 0LL;
           Ptr_high = HIDWORD(v59[12].Ptr);
           if ( LOBYTE(v59[12].Ptr) )
           {
             if ( (_DWORD)Ptr_high )
             {
-              CachedView = UwpWindowEventDispatcher::GetCachedView(v30, &v229, Ptr_high);
-              wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)&v188, CachedView);
+              CachedView = UwpWindowEventDispatcher::GetCachedView(Ptr, &v229, Ptr_high);
+              wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(&v188, CachedView);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v229);
-              v29 = v188;
-              if ( v188 )
+              v29 = (__int64 (__fastcall ***)(__int64, int *, __int64))v188.Ptr;
+              if ( v188.Ptr )
               {
                 goto LABEL_191;
               }
@@ -923,10 +923,10 @@ LABEL_175:
           }
           if ( v128 )
           {
-            v130 = UwpWindowEventDispatcher::GetCachedView(v30, v230, v168);
+            v130 = UwpWindowEventDispatcher::GetCachedView(Ptr, v230, v168);
             v29 = (__int64 (__fastcall ***)(__int64, int *, __int64))*v130;
             *v130 = 0LL;
-            v188 = v29;
+            v188.Ptr = v29;
             if ( v230[0] )
             {
               (*(void (__fastcall **)(__int64))(*(_QWORD *)v230[0] + 16LL))(v230[0]);
@@ -955,7 +955,7 @@ LABEL_69:
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v208 + 16LL))(v208);
           }
 LABEL_73:
-          v30 = -1LL;
+          Ptr = -1LL;
           v24 = (unsigned int)v198;
           v4 = v176;
 LABEL_74:
@@ -992,7 +992,7 @@ LABEL_77:
               v70 = v176;
               wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
                 v211,
-                *((_QWORD *)v176 + 38));
+                *((struct IInspectable **)v176 + 38));
               v86 = v211[0];
               v87 = *(void (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v211[0] + 64LL);
               v88 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, int *, __int64)))(*v29)[57])(v29);
@@ -1290,7 +1290,7 @@ LABEL_81:
               v186 = 0LL;
               v109 = **v100;
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v186);
-              if ( (char *)v109 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForNavigationRequest>> )
+              if ( v109 == Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForNavigationRequest>> )
               {
                 v110 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForNavigationRequest>>(
                          (__int64)v100,
@@ -1428,16 +1428,16 @@ LABEL_247:
           v242 = 0LL;
           do
           {
-            ++v30;
+            ++Ptr;
           }
-          while ( aExperienceid[v30] );
-          if ( v30 <= 0xFFFFFFFF )
+          while ( aExperienceid[Ptr] );
+          if ( Ptr <= 0xFFFFFFFF )
           {
-            v134 = Microsoft::WRL::Wrappers::HStringReference::AddOne(v30);
+            v134 = Microsoft::WRL::Wrappers::HStringReference::AddOne(Ptr);
             v135 = v134 - 1;
-            if ( (unsigned int)v30 < v134 )
+            if ( (unsigned int)Ptr < v134 )
             {
-              v135 = v30;
+              v135 = Ptr;
             }
             v136 = WindowsCreateStringReference(L"ExperienceId", v135, &v241, &v242);
             if ( v136 >= 0 )
@@ -1559,7 +1559,7 @@ LABEL_221:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x4E5,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
                            v116);
   }
   return result;

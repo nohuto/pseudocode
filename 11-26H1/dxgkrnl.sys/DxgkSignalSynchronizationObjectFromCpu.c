@@ -198,7 +198,7 @@ LABEL_30:
             }
             return v17;
           }
-          ULongFromUser = RtlReadULongFromUser(Source + 6);
+          ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)Source + 6);
           Destination.Flags.Value = ULongFromUser;
           if ( (((unsigned int)ULongFromUser >> 3) & 0xFFFFFFF) == 0 )
           {

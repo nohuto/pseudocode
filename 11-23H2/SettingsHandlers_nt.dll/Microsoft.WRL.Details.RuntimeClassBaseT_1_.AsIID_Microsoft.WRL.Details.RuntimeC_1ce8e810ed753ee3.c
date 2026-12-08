@@ -14,11 +14,11 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
         struct _GUID *a2,
         _QWORD *a3)
 {
-  _DWORD *v4; // rcx
+  struct _GUID *v4; // rcx
   _QWORD *v5; // r8
   __int64 v6; // r9
-  _DWORD *v7; // rdx
-  _DWORD *v8; // rcx
+  GUID *v7; // rdx
+  struct _GUID *v8; // rcx
   void **v9; // r8
   __int64 v10; // r9
   int CanCastTo; // ebx

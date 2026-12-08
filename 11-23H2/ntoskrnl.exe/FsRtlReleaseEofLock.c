@@ -19,7 +19,7 @@ int __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
   _QWORD *v3; // r15
   struct _KTHREAD *CurrentThread; // rbp
   __int64 v5; // rdi
-  __int64 v6; // rsi
+  _FAST_MUTEX *v6; // rsi
   unsigned int AbEntrySummary; // eax
   unsigned int v8; // ecx
   struct _KPRCB *CurrentPrcb; // r8
@@ -61,11 +61,10 @@ int __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
   v3 = 0LL;
   CurrentThread = KeGetCurrentThread();
   v5 = 0LL;
-  v6 = *(_QWORD *)(*(_QWORD *)(a1 + 24) + 48LL);
+  v6 = *(_FAST_MUTEX **)(*(_QWORD *)(a1 + 24) + 48LL);
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
   {
     _BitScanForward(&v8, AbEntrySummary);
     v38 = v8;
@@ -89,7 +88,7 @@ int __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
     }
     _enable();
     v5 = (__int64)(&CurrentThread[1].Process + 12 * v38);
-    if ( (unsigned __int64)(v6 - qword_140C65AA8) < 0x8000000000LL )
+    if ( (unsigned __int64)v6 - qword_140C65AA8 < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)CurrentThread->ApcState.Process);
     }
@@ -98,11 +97,11 @@ int __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
       SessionId = -1;
     }
     *(_DWORD *)(v5 + 8) = SessionId;
-    *(_QWORD *)v5 = v6 & 0x7FFFFFFFFFFFFFFCLL;
+    *(_QWORD *)v5 = (unsigned __int64)v6 & 0x7FFFFFFFFFFFFFFCLL;
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(1uLL);
-  if ( !_interlockedbittestandreset((volatile signed __int32 *)v6, 0) )
+  if ( !_interlockedbittestandreset(&v6->Count, 0) )
   {
     ExpAcquireFastMutexContended(v6, (__int64 *)v5);
   }
@@ -110,8 +109,8 @@ int __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
   {
     *(_BYTE *)(v5 + 18) = 1;
   }
-  *(_QWORD *)(v6 + 8) = KeGetCurrentThread();
-  *(_DWORD *)(v6 + 48) = CurrentIrql;
+  v6->Owner = KeGetCurrentThread();
+  v6->OldIrql = CurrentIrql;
   if ( v41 )
   {
     _InterlockedIncrement(v41);

@@ -33,7 +33,12 @@ bool __fastcall EtwpIsGuidAllowed(__int64 a1, const void *a2)
   v7 = *(unsigned __int16 *)(a1 + 1328);
   if ( (_WORD)v7 )
   {
-    v6 = bsearch(a2, *(const void **)(a1 + 1336), v7, 0x10uLL, EtwpCompareGuid) == 0LL;
+    v6 = bsearch(
+           a2,
+           *(const void **)(a1 + 1336),
+           v7,
+           0x10uLL,
+           (int (__cdecl *)(const void *, const void *))EtwpCompareGuid) == 0LL;
   }
   if ( _InterlockedCompareExchange64(v2, 0LL, 17LL) != 17 )
   {

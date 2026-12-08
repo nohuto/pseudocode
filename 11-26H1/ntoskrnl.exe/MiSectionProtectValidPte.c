@@ -19,7 +19,7 @@
 __int64 __fastcall MiSectionProtectValidPte(__int64 a1, __int64 a2, unsigned __int64 a3, unsigned __int64 a4)
 {
   int v4; // r12d
-  unsigned __int64 v5; // rbx
+  __int64 v5; // rbx
   unsigned __int64 v6; // rdi
   __int64 v8; // rbp
   unsigned __int64 v9; // r15

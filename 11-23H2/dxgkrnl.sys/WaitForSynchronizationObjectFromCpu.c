@@ -59,7 +59,7 @@ __int64 __fastcall WaitForSynchronizationObjectFromCpu(
   __int64 v29; // rdx
   int v30; // ecx
   __int64 v31; // rbx
-  struct DXGDEVICE *v32; // r8
+  PERESOURCE *v32; // r8
   _BYTE *v33; // rcx
   __int64 v34; // r8
   int v35; // r10d
@@ -107,7 +107,7 @@ __int64 __fastcall WaitForSynchronizationObjectFromCpu(
   _BYTE Src[32]; // [rsp+A0h] [rbp-60h] BYREF
   int v79; // [rsp+C0h] [rbp-40h]
   PRKEVENT Event; // [rsp+C8h] [rbp-38h] BYREF
-  struct DXGDEVICE *v81; // [rsp+D0h] [rbp-30h] BYREF
+  PERESOURCE *v81; // [rsp+D0h] [rbp-30h] BYREF
   char v82; // [rsp+D8h] [rbp-28h]
   __int64 v83; // [rsp+E0h] [rbp-20h]
   _BYTE *v84; // [rsp+E8h] [rbp-18h]
@@ -133,7 +133,7 @@ __int64 __fastcall WaitForSynchronizationObjectFromCpu(
   struct DXGADAPTER *v104; // [rsp+1D8h] [rbp+D8h]
   char v105; // [rsp+1E0h] [rbp+E0h]
   __int64 v106; // [rsp+1E8h] [rbp+E8h]
-  struct DXGDEVICE *v107; // [rsp+208h] [rbp+108h]
+  PERESOURCE *v107; // [rsp+208h] [rbp+108h]
   char v108; // [rsp+210h] [rbp+110h]
 
   v4 = 0LL;
@@ -143,7 +143,7 @@ __int64 __fastcall WaitForSynchronizationObjectFromCpu(
   Event = 0LL;
   Object = 0LL;
   Pool2 = 0LL;
-  v81 = (struct DXGDEVICE *)a3;
+  v81 = a3;
   v82 = 0;
   v83 = (__int64)(a3 + 2);
   if ( a3 )
@@ -188,7 +188,7 @@ __int64 __fastcall WaitForSynchronizationObjectFromCpu(
     _InterlockedIncrement64(v11 + 3);
     v103 = -1LL;
   }
-  v107 = (struct DXGDEVICE *)a3;
+  v107 = a3;
   v108 = 0;
   if ( KeGetCurrentThread() != *((struct _KTHREAD **)v99 + 23) )
   {
@@ -547,8 +547,8 @@ LABEL_187:
         DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)&v71);
         goto LABEL_188;
       }
-      v32 = *(struct DXGDEVICE **)(v31 + 16);
-      if ( v32 != (struct DXGDEVICE *)a3 )
+      v32 = *(PERESOURCE **)(v31 + 16);
+      if ( v32 != a3 )
       {
         v58 = v90;
         WdLogSingleEntry3(2LL, a1->ObjectHandleArray[v90 / 4], (__int64)v32, (__int64)a3);

@@ -402,7 +402,7 @@ LABEL_66:
     goto LABEL_59;
   }
   memset(&ppszPathOut, 0, sizeof(ppszPathOut));
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&ppszPathOut);
   *(_QWORD *)&ppszPathOut.Reserved.Reserved2[8] = -1LL;
   *(_QWORD *)&ppszPathOut.Reserved.Reserved2[16] = -1LL;
   v25 = PathAllocCombine(*(PCWSTR *)(a1 + 72), (PCWSTR)a3, 0, (PWSTR *)&ppszPathOut);
@@ -421,7 +421,7 @@ LABEL_66:
       v67 = 0LL;
       v66 = 0LL;
       *a4 = v27;
-      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&ppszPathOut);
 LABEL_71:
       v24 = 0;
       goto LABEL_72;
@@ -431,7 +431,7 @@ LABEL_71:
       314LL,
       (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
       (const char *)(unsigned int)v26);
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&ppszPathOut);
   }
   else
   {
@@ -440,7 +440,7 @@ LABEL_71:
       313LL,
       (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
       (const char *)(unsigned int)v25);
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&ppszPathOut);
   }
 LABEL_72:
   string = 0LL;

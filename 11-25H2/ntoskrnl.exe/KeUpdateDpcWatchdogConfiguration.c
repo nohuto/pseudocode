@@ -105,7 +105,7 @@ __int64 __fastcall KeUpdateDpcWatchdogConfiguration(void *Src, size_t Size, int 
     __writecr8(CurrentIrql);
     KiCreateDpcLimitsProcessorConfiguration((__int64)v18, v13, v14);
     KeGenericProcessorCallback(
-      (__int64 *)&KeActiveProcessors,
+      (struct _KAFFINITY_EX *)&KeActiveProcessors,
       (char (__fastcall *)(__int64, __int64))KiUpdateProcessorDpcWatchdogConfiguration,
       (__int64)v18,
       2);

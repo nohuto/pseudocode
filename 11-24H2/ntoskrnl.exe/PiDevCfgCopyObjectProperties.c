@@ -38,8 +38,8 @@ __int64 __fastcall PiDevCfgCopyObjectProperties(
   PVOID v20; // r15
   int GenericStorePropertyKeys; // eax
   _WORD *v22; // rdi
-  HANDLE v23; // r9
-  HANDLE v24; // r9
+  void *v23; // r9
+  void *v24; // r9
   __int64 v25; // rax
   char *v26; // r9
   char *v27; // rcx

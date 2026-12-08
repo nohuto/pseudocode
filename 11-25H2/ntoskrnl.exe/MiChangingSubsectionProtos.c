@@ -17,31 +17,31 @@
 __int64 __fastcall MiChangingSubsectionProtos(__int64 *BugCheckParameter2, char a2, __int64 a3)
 {
   __int64 v3; // r13
-  int *v4; // rax
+  __int64 v4; // rax
   int v5; // ebp
   _DWORD *v6; // r12
-  int *v9; // r14
+  _DWORD *v9; // r14
   KIRQL v10; // si
   int v11; // edx
   int v12; // ecx
   __int64 v13; // rcx
-  ULONG_PTR v14; // rbp
+  _KLOCK_ENTRY *v14; // rbp
   __int64 v15; // r14
   __int64 *v16; // rax
   __int64 v17; // rdx
   __int64 *v19; // rax
-  int *v20; // [rsp+20h] [rbp-48h]
+  _DWORD *v20; // [rsp+20h] [rbp-48h]
   int v22; // [rsp+88h] [rbp+20h]
 
   v3 = *BugCheckParameter2;
-  v4 = (int *)(a3 + 8);
-  v20 = (int *)(a3 + 8);
+  v4 = a3 + 8;
+  v20 = (_DWORD *)(a3 + 8);
   v5 = a2 & 0x10;
   v6 = (_DWORD *)(a3 + 12);
   v22 = v5;
   while ( 1 )
   {
-    v9 = v4;
+    v9 = (_DWORD *)v4;
     v10 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 72));
     if ( v5 )
     {
@@ -89,7 +89,7 @@ __int64 __fastcall MiChangingSubsectionProtos(__int64 *BugCheckParameter2, char 
         if ( (*(_DWORD *)(v13 + 8) & 0x40) == 0 )
         {
           v16 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
-          v14 = (ULONG_PTR)v16;
+          v14 = (_KLOCK_ENTRY *)v16;
           v13 = v15;
           if ( v16 )
           {
@@ -132,14 +132,14 @@ __int64 __fastcall MiChangingSubsectionProtos(__int64 *BugCheckParameter2, char 
       break;
     }
     MiReleaseSpinLockExclusive((_DWORD *)(v3 + 72), v10);
-    KeWaitForGate(a3 + 16, 18LL);
+    KeWaitForGate(a3 + 16, 18, 0);
     if ( v14 )
     {
       KeAbPreAcquire((__int64)BugCheckParameter2, v14);
-      KeAbPostReleaseEx((ULONG_PTR)BugCheckParameter2, v14);
+      KeAbPostReleaseEx((ULONG_PTR)BugCheckParameter2, (ULONG_PTR)v14);
     }
     v5 = v22;
-    v4 = v20;
+    v4 = (__int64)v20;
   }
   MiReleaseSpinLockExclusive((_DWORD *)(v3 + 72), v10);
   return 0LL;

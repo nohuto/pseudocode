@@ -7,30 +7,30 @@
  *     KiActivateWaiterQueueWithNoLocks
  */
 
-__int64 __fastcall KiSwitchQueue(__int64 a1, __int64 a2, unsigned __int64 a3)
+__int64 __fastcall KiSwitchQueue(struct _KTHREAD *a1, __int64 a2, unsigned __int64 a3)
 {
-  _QWORD *v3; // rdi
+  _LIST_ENTRY *p_QueueListEntry; // rdi
   __int64 result; // rax
-  _QWORD *v7; // rcx
+  struct _LIST_ENTRY *v7; // rcx
 
-  v3 = (_QWORD *)(a1 + 520);
+  p_QueueListEntry = &a1->QueueListEntry;
   if ( a3 )
   {
-    KiActivateWaiterQueueWithNoLocks(a1, a3, v3);
+    KiActivateWaiterQueueWithNoLocks((__int64)a1, a3, p_QueueListEntry);
   }
-  *(_QWORD *)(a1 + 232) = a2;
+  a1->Queue = (_DISPATCHER_HEADER *volatile)a2;
   _InterlockedIncrement((volatile signed __int32 *)(a2 + 40));
   KiAcquireKobjectLockSafe((volatile signed __int32 *)a2);
   result = a2 + 48;
-  v7 = *(_QWORD **)(a2 + 56);
-  if ( *v7 != a2 + 48 )
+  v7 = *(struct _LIST_ENTRY **)(a2 + 56);
+  if ( v7->Flink != (struct _LIST_ENTRY *)(a2 + 48) )
   {
     __fastfail(3u);
   }
-  *v3 = result;
-  v3[1] = v7;
-  *v7 = v3;
-  *(_QWORD *)(a2 + 56) = v3;
+  p_QueueListEntry->Flink = (struct _LIST_ENTRY *)result;
+  p_QueueListEntry->Blink = v7;
+  v7->Flink = p_QueueListEntry;
+  *(_QWORD *)(a2 + 56) = p_QueueListEntry;
   _InterlockedAnd((volatile signed __int32 *)a2, 0xFFFFFF7F);
   return result;
 }

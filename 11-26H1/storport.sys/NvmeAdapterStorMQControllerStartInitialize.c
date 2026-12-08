@@ -24,7 +24,7 @@ __int64 __fastcall NvmeAdapterStorMQControllerStartInitialize(__int64 a1, __int6
     {
       IoQueueWorkItemEx(
         *(PIO_WORKITEM *)(v2 + 176),
-        NvmeAdapterStorMQControllerInitializeWorker,
+        (PIO_WORKITEM_ROUTINE_EX)NvmeAdapterStorMQControllerInitializeWorker,
         DelayedWorkQueue,
         (PVOID)v2);
     }

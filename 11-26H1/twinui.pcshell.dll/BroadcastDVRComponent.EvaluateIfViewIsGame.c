@@ -40,7 +40,7 @@ __int64 __fastcall BroadcastDVRComponent::EvaluateIfViewIsGame(
   __int64 v21; // rcx
   int (__fastcall *v23)(_QWORD **, GUID *, __int64 *); // rbx
   __int64 v24; // rbx
-  int (__fastcall *v25)(__int64, __int64 **); // rdi
+  int (__fastcall *v25)(__int64, __int64 *); // rdi
   __int64 v26; // rax
   char v27; // r15
   BroadcastDVRComponent *v28; // rcx
@@ -55,13 +55,13 @@ __int64 __fastcall BroadcastDVRComponent::EvaluateIfViewIsGame(
   void **v37; // rbx
   void *v38; // rdi
   void *v39; // rcx
-  __int64 v40; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int64 v41; // rcx
   __int64 v42; // rcx
   PCWSTR v43; // rax
   void *v44; // [rsp+40h] [rbp-40h] BYREF
   HWND hwnd; // [rsp+48h] [rbp-38h] BYREF
-  __int64 v46; // [rsp+50h] [rbp-30h] BYREF
+  struct IUnknown v46; // [rsp+50h] [rbp-30h] BYREF
   __int64 v47; // [rsp+58h] [rbp-28h] BYREF
   __int64 v48; // [rsp+60h] [rbp-20h] BYREF
   void *v49[3]; // [rsp+68h] [rbp-18h] BYREF
@@ -131,15 +131,15 @@ LABEL_12:
   }
   v47 = 0LL;
   v52 = 0LL;
-  v46 = 0LL;
+  v46.lpVtbl = 0LL;
   v23 = (int (__fastcall *)(_QWORD **, GUID *, __int64 *))**a2;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v47);
   if ( v23(a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, &v47) >= 0 )
   {
     v24 = v47;
-    v25 = *(int (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v47 + 24LL);
+    v25 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v47 + 24LL);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v52);
-    if ( v25(v24, &v52) < 0 )
+    if ( v25(v24, (__int64 *)&v52) < 0 )
     {
 LABEL_35:
       v11 = (char)pv;
@@ -170,14 +170,14 @@ LABEL_35:
     v31 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v46);
     if ( v30(v29, 1LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v31) >= 0 )
     {
-      (*(void (__fastcall **)(__int64, HWND *))(*(_QWORD *)v46 + 32LL))(v46, &hwnd);
+      (*((void (__fastcall **)(IUnknownVtbl *, HWND *))v46.lpVtbl->QueryInterface + 4))(v46.lpVtbl, &hwnd);
     }
     v32 = (__int64)v52;
     v33 = *(int (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*v52 + 24);
     v34 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v46);
     if ( v33(v32, 5LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v34) >= 0 )
     {
-      (*(void (__fastcall **)(__int64, void **))(*(_QWORD *)v46 + 32LL))(v46, v49);
+      (*((void (__fastcall **)(IUnknownVtbl *, void **))v46.lpVtbl->QueryInterface + 4))(v46.lpVtbl, v49);
     }
     v35 = (__int64)v44;
     if ( v44 )
@@ -219,11 +219,11 @@ LABEL_33:
     goto LABEL_35;
   }
 LABEL_36:
-  v40 = v46;
-  if ( v46 )
+  lpVtbl = v46.lpVtbl;
+  if ( v46.lpVtbl )
   {
-    v46 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v40 + 16LL))(v40);
+    v46.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
   }
   v41 = (__int64)v52;
   if ( v52 )

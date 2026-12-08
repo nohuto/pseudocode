@@ -482,7 +482,7 @@ NTSTATUS __stdcall KeWaitForSingleObject(
   volatile __int64 WaitStatus; // rsi
   unsigned __int8 v15; // al
   __int64 *v16; // r11
-  unsigned int v17; // r14d
+  int v17; // r14d
   struct _KPRCB *v18; // r15
   int v19; // edx
   __int64 v20; // r9
@@ -661,12 +661,12 @@ NTSTATUS __stdcall KeWaitForSingleObject(
           v51[5] &= 0xFFFF0003;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
       __writecr8(1uLL);
-      KiDeliverApc(0LL, 0LL, 0LL);
+      KiDeliverApc(0, 0LL, 0LL);
       v48 = KeGetCurrentIrql();
       __writecr8(2uLL);
       if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v48 <= 0xFu )
@@ -697,7 +697,7 @@ LABEL_99:
         v46 = v8;
         v47 = KeGetCurrentPrcb();
 LABEL_100:
-        KiCheckForThreadDispatch((__int64)v47, v46);
+        KiCheckForThreadDispatch(v47, v46);
         return WaitStatus;
       }
     }
@@ -752,7 +752,7 @@ LABEL_100:
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v17);
+          HvlNotifyLongSpinWait();
         }
         else
         {
@@ -852,7 +852,7 @@ LABEL_25:
     {
       KeAbPreWait(v24);
       LODWORD(WaitStatus) = (unsigned int)KiCommitThreadWait(
-                                            (ULONG_PTR)CurrentThread,
+                                            CurrentThread,
                                             (__int64 *)&CurrentThread->320,
                                             v85,
                                             QuadPart,
@@ -871,7 +871,7 @@ LABEL_25:
     }
     else
     {
-      LODWORD(WaitStatus) = (unsigned int)KiCommitThreadWait((ULONG_PTR)CurrentThread, v16, v21, v20, v96);
+      LODWORD(WaitStatus) = (unsigned int)KiCommitThreadWait(CurrentThread, v16, v21, v20, v96);
     }
     CurrentThread->AbWaitObject = 0LL;
     if ( (_DWORD)WaitStatus != 256 )
@@ -905,7 +905,7 @@ LABEL_25:
   if ( v34 == 0x80000000 )
   {
     _InterlockedAnd((volatile signed __int32 *)v13, 0xFFFFFF7F);
-    KiFastExitThreadWait(v18, (__int64)CurrentThread, v11);
+    KiFastExitThreadWait(v18, CurrentThread, v11);
     RtlRaiseStatus(STATUS_MUTANT_LIMIT_EXCEEDED);
   }
   v35 = v34 - 1;
@@ -976,9 +976,9 @@ LABEL_36:
         if ( v65 )
         {
           KiCompleteRescheduleContext(v101, (__int64)v18);
-          KiFlushSoftwareInterruptBatch((__int64)&v18->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&v18->DeferredDispatchInterrupts);
         }
-        KiProcessDeferredReadyList(v18, &v95, (unsigned __int8)v27);
+        KiProcessDeferredReadyList((__int64)v18, &v95, v27);
         return WaitStatus;
       }
       goto LABEL_171;
@@ -1101,14 +1101,14 @@ LABEL_156:
       if ( v57 )
       {
         KiCompleteRescheduleContext(v100, (__int64)v18);
-        KiFlushSoftwareInterruptBatch((__int64)&v18->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&v18->DeferredDispatchInterrupts);
       }
-      KiProcessDeferredReadyList(v18, &v93, (unsigned __int8)v27);
+      KiProcessDeferredReadyList((__int64)v18, &v93, v27);
       return WaitStatus;
     }
 LABEL_171:
-    KiCheckForThreadDispatch((__int64)v18, 1u);
-    KiDeliverApc(0LL, 0LL, 0LL);
+    KiCheckForThreadDispatch(v18, 1u);
+    KiDeliverApc(0, 0LL, 0LL);
     if ( (_DWORD)KiIrqlFlags )
     {
       v73 = KeGetCurrentIrql();
@@ -1120,7 +1120,7 @@ LABEL_171:
         v75[5] &= 0xFFFF0001;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(v74);
+          KiRemoveSystemWorkPriorityKick((__int64)v74);
         }
       }
     }
@@ -1146,7 +1146,7 @@ LABEL_38:
       v78[5] &= v79;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(v77);
+        KiRemoveSystemWorkPriorityKick((__int64)v77);
       }
     }
   }

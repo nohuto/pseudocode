@@ -69,7 +69,7 @@ void __fastcall NtfsFsLimitationWorker(__int64 a1, __int64 *P)
   v17 = 1;
   v6 = 0;
   NtfsFillVcbVolumeGuid(a1);
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&UnicodeString, (_BYTE *)v15 + 1);
+  NtfsRepairGetVolumeId(a1, v4, 1, &UnicodeString, (_BYTE *)v15 + 1);
   if ( (int)NtfsBuildPathNameForEventLog(a1, P[3], v7, 0, UserData, &DestinationString, v15) < 0 )
   {
     LOBYTE(v15[0]) = 0;

@@ -14,7 +14,7 @@ _QWORD *__fastcall lambda_ad045d4b5c3bf658d2720d8e49b9b5c2_::_lambda_ad045d4b5c3
         _QWORD *a4)
 {
   __int64 v6; // rcx
-  _QWORD *v7; // r8
+  RTL_SRWLOCK *v7; // r8
 
   std::weak_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>::weak_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>(
     a1,
@@ -24,6 +24,6 @@ _QWORD *__fastcall lambda_ad045d4b5c3bf658d2720d8e49b9b5c2_::_lambda_ad045d4b5c3
     v7);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 3),
-    a4);
+    (RTL_SRWLOCK *)a4);
   return a1;
 }

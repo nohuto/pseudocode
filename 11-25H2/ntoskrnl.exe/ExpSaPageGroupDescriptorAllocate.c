@@ -28,7 +28,7 @@ PVOID __fastcall ExpSaPageGroupDescriptorAllocate(__int64 a1, char a2)
   unsigned int v6; // esi
   POOL_FLAGS v7; // r12
   PVOID result; // rax
-  __int64 v9; // rdi
+  char *v9; // rdi
   __int64 *v10; // rax
   __int64 *v11; // rbx
   int v12; // eax
@@ -57,16 +57,16 @@ PVOID __fastcall ExpSaPageGroupDescriptorAllocate(__int64 a1, char a2)
   v6 = MaximumProcessorCount;
   v7 = a2 != 0 ? POOL_FLAG_PAGED : POOL_FLAG_NON_PAGED;
   result = ExAllocatePool2(v7, 0x80uLL, 'aSxE');
-  v9 = (__int64)result;
+  v9 = (char *)result;
   if ( !result )
   {
     return result;
   }
   memset_0(result, 0, 0x80uLL);
-  *(_QWORD *)(v9 + 48) = 512LL;
-  *(_QWORD *)(v9 + 56) = v9 + 64;
-  *(_DWORD *)(v9 + 36) = 512;
-  *(_QWORD *)(v9 + 16) = a1;
+  *((_QWORD *)v9 + 6) = 512LL;
+  *((_QWORD *)v9 + 7) = v9 + 64;
+  *((_DWORD *)v9 + 9) = 512;
+  *((_QWORD *)v9 + 2) = a1;
   v10 = KeAbPreAcquire((__int64)&ExSaPageGroupDescriptorArrayLock, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExSaPageGroupDescriptorArrayLock, 0LL) )
@@ -82,9 +82,9 @@ PVOID __fastcall ExpSaPageGroupDescriptorAllocate(__int64 a1, char a2)
   }
   v12 = ExpSaBinaryArrayInsert(
           ExSaPageGroupDescriptorArray,
-          v9,
+          (__int64)v9,
           KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0]);
-  *(_DWORD *)(v9 + 32) = v12;
+  *((_DWORD *)v9 + 8) = v12;
   if ( v12 == -1 )
   {
     goto LABEL_28;
@@ -152,20 +152,20 @@ LABEL_17:
   if ( !v18 )
   {
 LABEL_28:
-    if ( *(_DWORD *)(v9 + 32) != -1 )
+    if ( *((_DWORD *)v9 + 8) != -1 )
     {
       while ( (_DWORD)v5 )
       {
         v5 = (unsigned int)(v5 - 1);
         v20 = *(_QWORD *)(ExSaPageArrays + 8 * v5);
-        v21 = *(_DWORD *)(v9 + 32);
+        v21 = *((_DWORD *)v9 + 8);
         _BitScanReverse(&v22, v21);
         ExFreePoolWithTag(*(PVOID *)(*(_QWORD *)(v20 + 8LL * (v22 - 2)) + 8LL * ((1 << v22) ^ v21) + 8), 0);
-        ExpSaBinaryArrayRemove(v20, *(_DWORD *)(v9 + 32));
+        ExpSaBinaryArrayRemove(v20, *((_DWORD *)v9 + 8));
       }
-      ExpSaBinaryArrayRemove(ExSaPageGroupDescriptorArray, *(_DWORD *)(v9 + 32));
+      ExpSaBinaryArrayRemove(ExSaPageGroupDescriptorArray, *((_DWORD *)v9 + 8));
     }
-    ExFreePoolWithTag((PVOID)v9, 0);
+    ExFreePoolWithTag(v9, 0);
     v9 = 0LL;
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExSaPageGroupDescriptorArrayLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -173,5 +173,5 @@ LABEL_28:
     ExfTryToWakePushLock((volatile signed __int64 *)&ExSaPageGroupDescriptorArrayLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExSaPageGroupDescriptorArrayLock);
-  return (PVOID)v9;
+  return v9;
 }

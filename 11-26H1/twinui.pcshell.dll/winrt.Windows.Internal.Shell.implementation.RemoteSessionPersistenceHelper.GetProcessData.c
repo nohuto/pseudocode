@@ -55,7 +55,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessio
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x108,
-        (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\remotesessionpersistencehelper.cpp",
+        (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionpersistencehelper.cpp",
         v8);
       v9 = v14;
       *v14 = 0LL;

@@ -12,7 +12,7 @@
 __int64 __fastcall CNotificationDispatcherBase::QueueNotification(RTL_SRWLOCK *this, struct IDispatchNotification *a2)
 {
   unsigned int v4; // r14d
-  HWND *v5; // rdi
+  RTL_SRWLOCK *v5; // rdi
   RTL_SRWLOCK *v6; // r15
   PVOID Ptr; // rdx
   int v8; // ebp
@@ -28,7 +28,7 @@ __int64 __fastcall CNotificationDispatcherBase::QueueNotification(RTL_SRWLOCK *t
   {
     goto LABEL_13;
   }
-  v5 = (HWND *)&this[2];
+  v5 = this + 2;
   if ( !this[2].Ptr )
   {
     goto LABEL_13;
@@ -48,17 +48,17 @@ __int64 __fastcall CNotificationDispatcherBase::QueueNotification(RTL_SRWLOCK *t
     {
       goto LABEL_9;
     }
-    v5 = (HWND *)&this[2];
+    v5 = this + 2;
   }
   ++this[6].Ptr;
   v4 = v8;
-  v10 = v5;
+  v10 = (HWND *)v5;
   v11 = (__int64 *)((char *)v6->Ptr + 8 * (__int64)v6[1].Ptr - 8);
   v9 = a2;
   if ( !v11 || (*v11 = 0LL, v11 == v13) )
   {
 LABEL_9:
-    v10 = v5;
+    v10 = (HWND *)v5;
     v4 = v8;
     if ( v9 )
     {

@@ -22,14 +22,14 @@ __int64 SmartCookie::Register<IRudeWindowManager,long (IRudeWindowManager::*)(IR
   __int64 v8[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v10; // [rsp+58h] [rbp+20h] BYREF
-  va_list va; // [rsp+58h] [rbp+20h]
-  unsigned __int64 v12; // [rsp+60h] [rbp+28h]
+  unsigned __int64 v11; // [rsp+60h] [rbp+28h]
   va_list va1; // [rsp+68h] [rbp+30h] BYREF
+  va_list va; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v10 = va_arg(va1, _QWORD);
-  v12 = va_arg(va1, _QWORD);
+  v11 = va_arg(va1, _QWORD);
   if ( *(_DWORD *)(a1 + 120) )
   {
     v5 = -2147019873;
@@ -40,7 +40,7 @@ LABEL_3:
   }
   v5 =  IImmersiveApplicationNotificationService::`vcall'{24,{flat}}(
          a2,
-         (v12 + 56) & ((unsigned __int128)-(__int128)v12 >> 64));
+         (v11 + 56) & ((unsigned __int128)-(__int128)v11 >> 64));
   if ( v5 < 0 )
   {
     v6 = 42LL;

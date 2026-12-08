@@ -48,14 +48,14 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
   __int64 v30; // [rsp+28h] [rbp-80h] BYREF
   struct IVirtualDesktop *v31; // [rsp+30h] [rbp-78h] BYREF
   struct Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *v32; // [rsp+38h] [rbp-70h] BYREF
-  __int64 v33[2]; // [rsp+40h] [rbp-68h] BYREF
+  struct tagRECT v33; // [rsp+40h] [rbp-68h] BYREF
   unsigned int v34; // [rsp+50h] [rbp-58h] BYREF
   __int64 v35[2]; // [rsp+58h] [rbp-50h] BYREF
   int v36; // [rsp+68h] [rbp-40h] BYREF
   __int64 v37[7]; // [rsp+70h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
   int v39; // [rsp+B0h] [rbp+8h] BYREF
-  __int64 v40; // [rsp+C0h] [rbp+18h] BYREF
+  struct IObjectArray *v40; // [rsp+C0h] [rbp+18h] BYREF
   __int64 v41; // [rsp+C8h] [rbp+20h] BYREF
 
   *a3 = 0LL;
@@ -92,13 +92,13 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
       if ( v14 >= 0 )
       {
         details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-          (__int64)v33,
+          &v33,
           v40);
         details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::begin(
-          (__int64)v33,
+          (__int64)&v33,
           (__int64)&v34);
         details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-          (__int64)v33,
+          &v33,
           (__int64)&v36);
         v16 = v41;
         while ( 1 )
@@ -107,13 +107,13 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
           {
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v37);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v35);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33.left);
             v17 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v16 + 64LL))(v16, a3);
             v18 = v17;
             if ( v17 >= 0 )
             {
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
               if ( SRWLock )
               {
                 ReleaseSRWLockShared(SRWLock);
@@ -128,7 +128,7 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
                 (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktopdatasource.cpp",
                 (const char *)(unsigned int)v17);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
               if ( SRWLock )
               {
                 ReleaseSRWLockShared(SRWLock);
@@ -157,9 +157,9 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v37);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v35);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33.left);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
             if ( SRWLock )
             {
               ReleaseSRWLockShared(SRWLock);
@@ -179,9 +179,9 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v37);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v35);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33.left);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
             if ( SRWLock )
             {
               ReleaseSRWLockShared(SRWLock);
@@ -208,9 +208,9 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v37);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v35);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33.left);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
               if ( SRWLock )
               {
                 ReleaseSRWLockShared(SRWLock);
@@ -232,9 +232,9 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v37);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v35);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33.left);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
               if ( SRWLock )
               {
                 ReleaseSRWLockShared(SRWLock);
@@ -258,7 +258,7 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
         (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktopdatasource.cpp",
         (const char *)(unsigned int)v14);
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v41);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
       if ( SRWLock )
       {
         ReleaseSRWLockShared(SRWLock);
@@ -272,7 +272,7 @@ __int64 __fastcall VirtualDesktopDataSource::GetVirtualDesktops(RTL_SRWLOCK *thi
         199LL,
         (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktopdatasource.cpp",
         (const char *)(unsigned int)v10);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
       if ( SRWLock )
       {
         ReleaseSRWLockShared(SRWLock);

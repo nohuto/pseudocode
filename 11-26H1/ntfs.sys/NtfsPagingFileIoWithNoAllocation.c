@@ -61,7 +61,7 @@ void __fastcall NtfsPagingFileIoWithNoAllocation(
   NTSTATUS v40; // eax
   unsigned __int32 v41; // edx
   unsigned int v42; // r8d
-  PMDL v43; // rcx
+  _MDL *v43; // rcx
   char v44; // [rsp+50h] [rbp-B0h]
   char v45; // [rsp+51h] [rbp-AFh]
   unsigned int v46; // [rsp+54h] [rbp-ACh]
@@ -226,7 +226,7 @@ LABEL_24:
         }
 LABEL_34:
         v34 = Irp->Tail.Overlay.CurrentStackLocation;
-        v34[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+        v34[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
         v34[-1].Context = &Event;
         v34[-1].Control = -32;
         v35 = CurrentStackLocation[-1].MajorFunction;
@@ -338,7 +338,7 @@ LABEL_61:
   {
     if ( *(_QWORD *)(a2 + 504) && Irp->Tail.Overlay.CurrentStackLocation->MajorFunction == 3 && *(int *)(a2 + 200) >= 0 )
     {
-      NtfsDecryptPagingFileBuffer(v6, a2, (__int64)v43, *(__int64 *)v47, v7);
+      NtfsDecryptPagingFileBuffer(v6, a2, v43, *(__int64 *)v47, v7);
     }
     Irp->IoStatus.Information = v7;
   }

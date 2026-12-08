@@ -68,14 +68,7 @@ __int64 __fastcall NtfsQueryCachedRuns(__int64 a1, _IRP *a2)
   v31 = 0;
   v27 = 0;
   v26 = 0;
-  v5 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)&v30,
-         v36,
-         (__int64)&v32,
-         (__int64)&v29,
-         1);
+  v5 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v30, v36, (__int64)&v32, (__int64)&v29, 1);
   if ( (unsigned int)(v5 - 2) <= 2 || v5 == 6 )
   {
     if ( (v29[26] & 0x200) == 0 )

@@ -51,7 +51,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopMana
           v5 = CanCastTo;
           if ( CanCastTo >= 0 )
           {
-            (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+            (*(void (__fastcall **)(void *))(*(_QWORD *)*a1 + 8LL))(*a1);
           }
         }
       }

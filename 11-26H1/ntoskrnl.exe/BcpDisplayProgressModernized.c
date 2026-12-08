@@ -42,7 +42,7 @@ __int64 __fastcall BcpDisplayProgressModernized(unsigned int a1, int a2)
     }
     *(_QWORD *)&Source.Length = 0x80000LL;
     Source.Buffer = (wchar_t *)&v13;
-    BcpConvertProgressToString(a1, (__int64)&Source);
+    BcpConvertProgressToString(a1, &Source);
     v7 = &stru_140E3ED60;
     *(_QWORD *)&Destination.Length = 0LL;
     Destination.MaximumLength = word_140E3EE38;

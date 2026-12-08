@@ -19,13 +19,13 @@ __int64 __fastcall GuidedSnapAssistViewController::DismissViewAnimated(__int64 a
   HWND v5; // rcx
   _QWORD *v6; // rax
   __int64 result; // rax
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v8; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = (__int64 *)(a1 + 376);
   if ( *(_QWORD *)(a1 + 376) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)(a1 + 376));
-    v8 = 0LL;
+    v8.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v4, &v8);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   }
@@ -42,9 +42,9 @@ __int64 __fastcall GuidedSnapAssistViewController::DismissViewAnimated(__int64 a
          (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))(a1 + 56),
          &v8);
   result = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v6 + 32LL))(*v6);
-  if ( v8 )
+  if ( v8.lpVtbl )
   {
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+    return (*((__int64 (__fastcall **)(IUnknownVtbl *))v8.lpVtbl->QueryInterface + 2))(v8.lpVtbl);
   }
   return result;
 }

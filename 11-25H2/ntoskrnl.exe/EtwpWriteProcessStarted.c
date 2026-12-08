@@ -21,7 +21,7 @@ char __fastcall EtwpWriteProcessStarted(
   unsigned __int64 LastRebalanceQpc; // rax
   __int64 *v6; // rbx
   __int64 v11; // rcx
-  __int64 v12; // r9
+  const GUID *v12; // r9
   unsigned __int8 *v13; // rcx
   int v14; // eax
   int v16; // [rsp+38h] [rbp-D0h] BYREF
@@ -34,7 +34,7 @@ char __fastcall EtwpWriteProcessStarted(
   unsigned __int64 CycleTime; // [rsp+60h] [rbp-A8h] BYREF
   unsigned __int64 ContextSwitches; // [rsp+68h] [rbp-A0h] BYREF
   __int64 Time; // [rsp+70h] [rbp-98h] BYREF
-  _BYTE v26[32]; // [rsp+78h] [rbp-90h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v26[2]; // [rsp+78h] [rbp-90h] BYREF
   struct _LIST_ENTRY **p_Flink; // [rsp+98h] [rbp-70h]
   __int64 v28; // [rsp+A0h] [rbp-68h]
   int *v29; // [rsp+A8h] [rbp-60h]
@@ -132,14 +132,20 @@ char __fastcall EtwpWriteProcessStarted(
       }
       v14 = v13[1];
       v54 = v13;
-      v56 = v12;
+      v56 = (int)v12;
       v58 = 2LL;
-      v60[1] = v12;
+      v60[1] = (_DWORD)v12;
       v55 = 4 * v14 + 8;
       v57 = v60;
       v59 = *((_QWORD *)a4 + 1);
       v60[0] = *a4;
-      LOBYTE(LastRebalanceQpc) = tlgWriteTransfer_EtwWriteTransfer(&dword_140E09218, &word_14005422E, 0LL, v12, 20, v26);
+      LOBYTE(LastRebalanceQpc) = tlgWriteTransfer_EtwWriteTransfer(
+                                   (__int64)&dword_140E09218,
+                                   (unsigned __int8 *)&word_14005422E,
+                                   0LL,
+                                   v12,
+                                   0x14u,
+                                   v26);
     }
   }
   return LastRebalanceQpc;

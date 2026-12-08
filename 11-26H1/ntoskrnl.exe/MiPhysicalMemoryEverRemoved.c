@@ -15,7 +15,7 @@ _BOOL8 __fastcall MiPhysicalMemoryEverRemoved(unsigned __int64 a1, __int64 a2, i
   bool v7; // cc
   unsigned __int64 v8; // r8
   char v9; // r10
-  __int64 v10; // rbx
+  unsigned __int64 v10; // rbx
   __int64 v11; // rdi
   unsigned __int64 v12; // rsi
   bool v13; // zf
@@ -41,7 +41,7 @@ _BOOL8 __fastcall MiPhysicalMemoryEverRemoved(unsigned __int64 a1, __int64 a2, i
   v8 = v3 - v6;
   if ( !a3 )
   {
-    RtlSetBitsEx((__int64)&qword_140E2DB78, a1 >> 18, v8);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)&qword_140E2DB78, a1 >> 18, v8);
     return 1LL;
   }
   if ( v6 < qword_140E2DB78 )

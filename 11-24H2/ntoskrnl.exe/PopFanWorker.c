@@ -282,5 +282,5 @@ LABEL_20:
   {
     PopFanUpdateRunningState(v4);
   }
-  return PopReleaseRwLock((signed __int64 *)(a1 + 400));
+  return PopReleaseRwLock((UNICODE_STRING *)(a1 + 400));
 }

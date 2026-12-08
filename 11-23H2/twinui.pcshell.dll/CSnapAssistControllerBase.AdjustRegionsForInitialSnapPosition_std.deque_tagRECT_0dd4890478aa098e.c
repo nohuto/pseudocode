@@ -24,7 +24,7 @@ __int64 **__fastcall CSnapAssistControllerBase::AdjustRegionsForInitialSnapPosit
   int v8; // eax
   struct IImmersiveMonitor *v9; // rdx
   int v10; // eax
-  unsigned int SnapRegionAnchorLocations; // eax
+  int SnapRegionAnchorLocations; // eax
   __int64 v12; // rdi
   __int64 v13; // r11
   __int64 v14; // rsi

@@ -27,7 +27,7 @@ signed __int32 __fastcall PopDirectedDripsDiagBroadcastTreeEnd(__int64 a1, int a
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopDirectedDripsDiagLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PopDirectedDripsDiagLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopDirectedDripsDiagLock);
     }
     return KeAbPostRelease((ULONG_PTR)&PopDirectedDripsDiagLock);
   }

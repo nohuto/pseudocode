@@ -216,7 +216,7 @@ LABEL_41:
     *a6 = v23;
     if ( a2 )
     {
-      Mode = BindCtx_GetMode((__int64)a4);
+      Mode = BindCtx_GetMode(a4);
       v16 = CLibrariesFolderBase::_WrapPropertyStore(v27, a2, (const ITEMIDLIST *)a3, v25, Mode, a5, a6);
     }
     else
@@ -232,7 +232,7 @@ LABEL_41:
               &pidl);
       if ( v16 >= 0 )
       {
-        v30 = BindCtx_GetMode((__int64)a4);
+        v30 = BindCtx_GetMode(a4);
         v28 = v37[0];
         v16 = CLibrariesFolderBase::_WrapPropertyStore(
                 v31,

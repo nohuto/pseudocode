@@ -9,22 +9,25 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall GetCLSID(__int64 a1, __int64 *a2)
+__int64 __fastcall GetCLSID(__int64 a1, struct IShellItem *a2)
 {
-  __int64 v4; // rax
+  struct IShellItemVtbl *lpVtbl; // rax
   __int64 v6; // [rsp+30h] [rbp-28h] BYREF
   __int128 v7; // [rsp+38h] [rbp-20h] BYREF
 
-  v4 = *a2;
+  lpVtbl = a2->lpVtbl;
   v6 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, _QWORD, const GUID *, GUID *, __int64 *))(v4 + 24))(
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))lpVtbl->BindToHandler)(
          a2,
          0LL,
          &BHID_SFObject,
          &GUID_0000010c_0000_0000_c000_000000000046,
          &v6) >= 0
     && (*(int (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v6 + 24LL))(v6, &v7) >= 0
-    || (*(int (__fastcall **)(__int64 *, const PROPERTYKEY *, __int128 *))(*a2 + 112))(a2, &PKEY_NamespaceCLSID, &v7) >= 0 )
+    || ((int (__fastcall *)(struct IShellItem *, const PROPERTYKEY *, __int128 *))a2->lpVtbl[1].GetAttributes)(
+         a2,
+         &PKEY_NamespaceCLSID,
+         &v7) >= 0 )
   {
     *(_OWORD *)a1 = v7;
     *(_BYTE *)(a1 + 16) = 1;

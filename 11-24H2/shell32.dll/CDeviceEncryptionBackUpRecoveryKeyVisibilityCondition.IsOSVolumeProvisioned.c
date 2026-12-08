@@ -52,11 +52,12 @@ LABEL_6:
             MountPoint = CMountPoint::GetLocalMountPoint(v5, &v13),
             MountPoint < 0) )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
           v11 = MountPoint;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xEu,
             (__int64)&WPP_ff9dacc0678a35134a70fff2df308e63_Traceguids,
             Buffer,
@@ -72,34 +73,27 @@ LABEL_6:
         {
           *a1 = 1;
         }
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), v6, v8, *a1);
+          WPP_SF_l(WPP_GLOBAL_Control->Logger, v6, v8, *a1);
         }
       }
       goto LABEL_20;
     }
     MountPoint = -2147024785;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xDu,
-        (__int64)&WPP_ff9dacc0678a35134a70fff2df308e63_Traceguids,
-        -2147024785);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_ff9dacc0678a35134a70fff2df308e63_Traceguids, -2147024785);
     }
   }
   else
   {
     Error = ResultFromKnownLastError();
     MountPoint = Error;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xCu,
-        (__int64)&WPP_ff9dacc0678a35134a70fff2df308e63_Traceguids,
-        Error);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_ff9dacc0678a35134a70fff2df308e63_Traceguids, Error);
     }
     if ( MountPoint >= 0 )
     {

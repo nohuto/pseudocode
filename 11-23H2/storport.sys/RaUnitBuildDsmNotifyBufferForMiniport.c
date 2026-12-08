@@ -7,9 +7,9 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaUnitBuildDsmNotifyBufferForMiniport(__int64 a1, __int64 a2, _QWORD *a3, _DWORD *a4)
+__int64 __fastcall RaUnitBuildDsmNotifyBufferForMiniport(__int64 a1, _IRP *a2, _QWORD *a3, _DWORD *a4)
 {
-  unsigned int *v4; // rbp
+  unsigned int *MasterIrp; // rbp
   unsigned int v5; // ebx
   char *v7; // r14
   unsigned __int64 v8; // rsi
@@ -20,12 +20,12 @@ __int64 __fastcall RaUnitBuildDsmNotifyBufferForMiniport(__int64 a1, __int64 a2,
   char *Pool; // rax
   __int64 v15; // rax
 
-  v4 = *(unsigned int **)(a2 + 24);
+  MasterIrp = (unsigned int *)a2->AssociatedIrp.MasterIrp;
   v5 = 0;
   v7 = 0LL;
   LODWORD(v8) = 0;
-  v9 = (char *)v4 + v4[3];
-  if ( *(_BYTE *)(a2 + 64) || *(_DWORD *)v9 < 0x1Cu || *(_DWORD *)v9 > v4[4] || *((_DWORD *)v9 + 2) != 1 )
+  v9 = (char *)MasterIrp + MasterIrp[3];
+  if ( a2->RequestorMode || *(_DWORD *)v9 < 0x1Cu || *(_DWORD *)v9 > MasterIrp[4] || *((_DWORD *)v9 + 2) != 1 )
   {
     goto LABEL_23;
   }
@@ -62,7 +62,7 @@ LABEL_23:
   }
   v12 = 3;
 LABEL_12:
-  v8 = ((v4[6] + 7LL) & 0xFFFFFFFFFFFFFFF8uLL) + 76;
+  v8 = ((MasterIrp[6] + 7LL) & 0xFFFFFFFFFFFFFFF8uLL) + 76;
   if ( v8 > 0xFFFFFFFF )
   {
     v5 = -1073741811;
@@ -84,8 +84,8 @@ LABEL_12:
       *((_DWORD *)Pool + 10) = v12;
       *(_QWORD *)(Pool + 44) = 0LL;
       *((_DWORD *)Pool + 13) = 0;
-      *((_DWORD *)Pool + 14) = v4[6] >> 4;
-      memmove(Pool + 60, (char *)v4 + v4[5], v4[6]);
+      *((_DWORD *)Pool + 14) = MasterIrp[6] >> 4;
+      memmove(Pool + 60, (char *)MasterIrp + MasterIrp[5], MasterIrp[6]);
     }
     else
     {

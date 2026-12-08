@@ -45,7 +45,7 @@ void __fastcall MiSetPagingOfDriver(__int64 a1, unsigned __int64 a2, __int64 *a3
   ProcessorFlushList = 0LL;
   v9 = 0LL;
   v10 = 0LL;
-  v11 = MiLockWorkingSetShared((__int64)&unk_140E371C0);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
   v22 = v11;
   if ( v4 <= (unsigned __int64)a3 )
   {

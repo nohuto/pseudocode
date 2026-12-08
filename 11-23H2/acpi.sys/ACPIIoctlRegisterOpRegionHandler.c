@@ -7,10 +7,10 @@
  *     RegisterOperationRegionHandler
  */
 
-__int64 __fastcall ACPIIoctlRegisterOpRegionHandler(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlRegisterOpRegionHandler(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v4; // ebx
-  unsigned int v5; // esi
+  unsigned int Options; // ebx
+  unsigned int Length; // esi
   __int64 *v6; // r10
   int v7; // ebx
   _IRP *MasterIrp; // rcx
@@ -19,13 +19,13 @@ __int64 __fastcall ACPIIoctlRegisterOpRegionHandler(ULONG_PTR a1, _IRP *a2, __in
   unsigned int *v12; // [rsp+40h] [rbp+8h] BYREF
 
   v12 = 0LL;
-  v4 = *(_DWORD *)(a3 + 16);
-  v5 = *(_DWORD *)(a3 + 8);
+  Options = a3->Parameters.Create.Options;
+  Length = a3->Parameters.Read.Length;
   v6 = *(__int64 **)(ACPIInternalGetDeviceExtension(a1) + 760);
   a2->IoStatus.Information = 32LL;
-  if ( v4 >= 0x20 )
+  if ( Options >= 0x20 )
   {
-    if ( v5 >= 0x10 )
+    if ( Length >= 0x10 )
     {
       MasterIrp = a2->AssociatedIrp.MasterIrp;
       if ( *(_DWORD *)&MasterIrp->Type == 1215263297 )

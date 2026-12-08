@@ -12,7 +12,7 @@
 
 void __fastcall PpmHeteroComputeCoreParkingUtilities(
         int a1,
-        __int64 a2,
+        struct _KAFFINITY_EX *a2,
         unsigned int *a3,
         void *a4,
         _QWORD *a5,
@@ -27,7 +27,7 @@ void __fastcall PpmHeteroComputeCoreParkingUtilities(
   unsigned int v16; // ebp
   unsigned __int64 v17; // rsi
   unsigned __int16 v18; // bx
-  _DWORD *v19; // rbp
+  unsigned int *v19; // rbp
   unsigned __int64 v20; // rdx
   __int64 Prcb; // r14
   unsigned int v22; // edx
@@ -43,18 +43,18 @@ void __fastcall PpmHeteroComputeCoreParkingUtilities(
   *a5 = 0LL;
   memset_0(a3, 0, v9);
   memset_0(a4, 0, 4LL * (unsigned int)KeMaximumProcessors);
-  v12 = *(_QWORD *)(a2 + 8);
+  v12 = a2->Bitmap[0];
   v13 = 0;
   v14 = -1;
   do
   {
     while ( !v12 )
     {
-      if ( ++v13 >= *(_WORD *)a2 )
+      if ( ++v13 >= a2->Count )
       {
         goto LABEL_6;
       }
-      v12 = *(_QWORD *)(a2 + 8LL * v13 + 8);
+      v12 = a2->Bitmap[v13];
     }
     _BitScanForward64(&v15, v12);
     v12 &= ~(1LL << v15);
@@ -66,7 +66,7 @@ void __fastcall PpmHeteroComputeCoreParkingUtilities(
   }
   while ( v14 != a1 );
 LABEL_6:
-  v17 = *(_QWORD *)(a2 + 8);
+  v17 = a2->Bitmap[0];
   v18 = 0;
   v19 = a3;
   v27 = v14;
@@ -98,12 +98,12 @@ LABEL_6:
       *a5 += a3[v7];
       v7 = (unsigned int)(v7 + 1);
     }
-    if ( ++v18 >= *(_WORD *)a2 )
+    if ( ++v18 >= a2->Count )
     {
       break;
     }
-    v17 = *(_QWORD *)(a2 + 8LL * v18 + 8);
+    v17 = a2->Bitmap[v18];
   }
-  qsort(v19, (unsigned int)v7, 4uLL, PpmUtilityComparer);
-  qsort(a4, (unsigned int)v7, 4uLL, PpmUtilityComparer);
+  qsort(v19, (unsigned int)v7, 4uLL, (int (__cdecl *)(const void *, const void *))PpmUtilityComparer);
+  qsort(a4, (unsigned int)v7, 4uLL, (int (__cdecl *)(const void *, const void *))PpmUtilityComparer);
 }

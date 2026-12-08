@@ -75,7 +75,7 @@ __int64 __fastcall MiAddLockedPageCharge(__int64 a1, char a2, __int64 a3, unsign
     }
     v13 = (unsigned int)-(v5 != 0);
     if ( *(__int64 *)(a1 + 40) < 0 && (*(_DWORD *)(a1 + 16) & 0x400LL) != 0
-      || (a4 = 0xFFFFF68000000000uLL, v14 = 0, (*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL) <= 0xFFFFF6BFFFFFFF78uLL)
+      || (v14 = 0, (*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL) <= 0xFFFFF6BFFFFFFF78uLL)
       && (*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL) >= 0xFFFFF68000000000uLL
       && (*(_BYTE *)(a1 + 35) & 0x20) != 0 )
     {
@@ -83,7 +83,7 @@ __int64 __fastcall MiAddLockedPageCharge(__int64 a1, char a2, __int64 a3, unsign
     }
     v15 = (*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL;
     v16 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v15);
-    if ( v14 && !(unsigned int)MiChargeCommit(*((_QWORD *)qword_140E2EF88 + v15), 1LL, 4 * (v5 ^ 1u) + 4, a4) )
+    if ( v14 && !(unsigned int)MiChargeCommit(*((ULONG_PTR **)qword_140E2EF88 + v15), 1uLL, 4 * (v5 ^ 1u) + 4) )
     {
       return 0LL;
     }

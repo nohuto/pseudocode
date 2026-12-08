@@ -46,7 +46,7 @@ void __stdcall MmUnmapReservedMapping(PVOID BaseAddress, ULONG PoolTag, PMDL Mem
   v5 = (ULONG_PTR)BaseAddress;
   if ( _bittest16(&MemoryDescriptorList->MdlFlags, 9u) )
   {
-    v5 = (ULONG_PTR)BaseAddress - (unsigned int)MiRetardMdl((__int64)MemoryDescriptorList);
+    v5 = (ULONG_PTR)BaseAddress - (unsigned int)MiRetardMdl(MemoryDescriptorList);
   }
   ByteCount = MemoryDescriptorList->ByteCount;
   v7 = (LODWORD(MemoryDescriptorList->StartVa) + MemoryDescriptorList->ByteOffset) & 0xFFF;

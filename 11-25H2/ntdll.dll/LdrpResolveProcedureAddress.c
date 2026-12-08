@@ -28,7 +28,7 @@
 
 __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3, ULONG a4, char a5, char **a6)
 {
-  __int64 *v6; // rsi
+  char **v6; // rsi
   unsigned __int64 v7; // rax
   char *v8; // rbx
   char v10; // r12
@@ -47,7 +47,7 @@ __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3,
   int v23; // r10d
   __int64 v24; // r8
   char *v25; // rcx
-  char *v26; // rdx
+  signed __int64 v26; // rdx
   unsigned __int8 v27; // al
   int v28; // eax
   ULONG v29; // ebx
@@ -92,7 +92,7 @@ __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3,
   __int128 v70; // [rsp+100h] [rbp+0h]
   __int128 v71; // [rsp+110h] [rbp+10h]
 
-  v6 = (__int64 *)a6;
+  v6 = a6;
   v7 = a2[10];
   v8 = 0LL;
   v61 = (__int64)a2;
@@ -139,7 +139,7 @@ __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3,
         v40 = LdrpCheckRedirection(a1, (__int64)BaseAddress, a3);
         if ( v40 != -4530927 )
         {
-          *v6 = v40;
+          *v6 = (char *)v40;
           return 0LL;
         }
       }
@@ -269,11 +269,11 @@ LABEL_15:
         }
         v24 = v22;
         v25 = a3;
-        v26 = (char *)(v13 + *(unsigned int *)(v13 + *((unsigned int *)v18 + 8) + 4LL * v22) - (_QWORD)a3);
+        v26 = v13 + *(unsigned int *)(v13 + *((unsigned int *)v18 + 8) + 4LL * v22) - (_QWORD)a3;
         while ( 1 )
         {
           v27 = *v25;
-          if ( *v25 != v26[(_QWORD)v25] )
+          if ( *v25 != v25[v26] )
           {
             break;
           }
@@ -284,7 +284,7 @@ LABEL_15:
             goto LABEL_25;
           }
         }
-        v28 = v27 < (unsigned int)v26[(_QWORD)v25] ? -1 : 1;
+        v28 = v27 < (unsigned __int8)v25[v26] ? -1 : 1;
 LABEL_25:
         if ( !v28 )
         {
@@ -311,7 +311,7 @@ LABEL_25:
 LABEL_35:
       v31 = -1073741702;
 LABEL_36:
-      v6 = (__int64 *)a6;
+      v6 = a6;
       goto LABEL_37;
     }
     v41 = Value;
@@ -329,7 +329,7 @@ LABEL_36:
     }
     v29 = v41 - *((_DWORD *)v18 + 4);
 LABEL_27:
-    v6 = (__int64 *)a6;
+    v6 = a6;
     if ( v29 >= *((_DWORD *)v18 + 5) )
     {
       break;
@@ -402,7 +402,7 @@ LABEL_91:
       {
         LdrpDestroyNode(v51);
       }
-      v6 = (__int64 *)a6;
+      v6 = a6;
     }
     a1 = v59;
     v8 = 0LL;
@@ -418,7 +418,7 @@ LABEL_37:
     else
     {
       v35 = (void *)*((_QWORD *)BaseAddress + 6);
-      if ( qword_1801F0508 && (dword_1801F04EC & 1) == 0 )
+      if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
       {
         v63 = 0LL;
         v62 = 0LL;

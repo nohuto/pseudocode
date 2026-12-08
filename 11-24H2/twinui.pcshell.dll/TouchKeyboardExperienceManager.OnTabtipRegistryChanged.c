@@ -446,8 +446,8 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnTabtipRegistryChanged(
       (bool *)this + 1540,
       (bool *)this + 2068);
     v50 = (const WCHAR *)((char *)this + 1048);
-    std::wstring::wstring((__int64)&lpString1, (__int64)this + 1048);
-    std::wstring::wstring((__int64)&v65, (__int64)this + 1576);
+    std::wstring::wstring((__int64)&lpString1, (_RTL_CRITICAL_SECTION *)((char *)this + 1048));
+    std::wstring::wstring((__int64)&v65, (_RTL_CRITICAL_SECTION *)((char *)this + 1576));
     v51 = *((_BYTE *)this + 1540);
     LOBYTE(v61) = *((_BYTE *)this + 2068);
     TouchKeyboardExperienceManager::UpdateShellPreferencesBasedOnThemesString(

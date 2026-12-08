@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TouchpadVolumeGest
   char *v2; // rax
   __int64 v3; // rbx
   _QWORD *v4; // rsi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // rcx
   volatile int *v7; // rdx
   int CanCastTo; // esi

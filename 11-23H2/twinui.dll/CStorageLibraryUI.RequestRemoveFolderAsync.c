@@ -40,7 +40,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(__int64 a1, __int
   _BYTE v26[16]; // [rsp+98h] [rbp+Fh] BYREF
   __int64 v27; // [rsp+A8h] [rbp+1Fh]
   __int64 v28[6]; // [rsp+B0h] [rbp+27h] BYREF
-  __int64 v29; // [rsp+100h] [rbp+77h] BYREF
+  _FILETIME v29; // [rsp+100h] [rbp+77h] BYREF
   __int64 v30; // [rsp+108h] [rbp+7Fh] BYREF
 
   *a3 = 0LL;
@@ -67,7 +67,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(__int64 a1, __int
       if ( ValidatedStorageItem >= 0 )
       {
         v17 = 0LL;
-        LODWORD(v29) = 2;
+        v29.dwLowDateTime = 2;
         v21 = (IUnknown *)a1;
         v10 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
                             (__int64)&v17,
@@ -77,7 +77,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(__int64 a1, __int
           v10,
           &GUID_00000000_0000_0000_c000_000000000046,
           &v21,
-          (int *)&v29);
+          &v29);
         v18 = 0LL;
         if ( !v17 || (v18 = a1 - 16, a1 == 16) )
         {

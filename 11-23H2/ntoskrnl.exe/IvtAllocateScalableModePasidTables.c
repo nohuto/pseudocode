@@ -24,7 +24,7 @@ __int64 __fastcall IvtAllocateScalableModePasidTables(
         __int64 *a5)
 {
   int v8; // edi
-  int v9; // r9d
+  unsigned int v9; // r9d
   unsigned int v10; // r12d
   int v11; // esi
   __int64 v12; // rcx
@@ -154,7 +154,7 @@ __int64 __fastcall IvtAllocateScalableModePasidTables(
     *(_QWORD *)(v29 + 8) = v28;
     *v27 = v28;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( (_DWORD)KiIrqlFlags )
   {
     v20 = KeGetCurrentIrql();

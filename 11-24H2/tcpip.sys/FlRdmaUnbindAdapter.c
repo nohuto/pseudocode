@@ -26,7 +26,11 @@ __int64 __fastcall FlRdmaUnbindAdapter(__int64 a1, __int64 a2)
   FlRdmapLogInterfaceEvent((_DWORD *)a2, 1, 0);
   if ( inited )
   {
-    IoQueueWorkItem(*(PIO_WORKITEM *)(a2 + 96), FlRdmapNSINotificationWorkerRoutine, DelayedWorkQueue, (PVOID)a2);
+    IoQueueWorkItem(
+      *(PIO_WORKITEM *)(a2 + 96),
+      (PIO_WORKITEM_ROUTINE)FlRdmapNSINotificationWorkerRoutine,
+      DelayedWorkQueue,
+      (PVOID)a2);
   }
   FlpUninitializeProviderInterfaces(a2);
   FlRdmapLogInterfaceEvent((_DWORD *)a2, 2, 0);

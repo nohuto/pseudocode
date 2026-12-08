@@ -74,13 +74,16 @@ LARGE_INTEGER __fastcall InsertSimpleRoot(__int64 a1, __int64 a2, const void **a
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x50589u);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v15 + 184) + 8, *(_QWORD *)(v15 + 184), 329097LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(v15 + 184) + 8LL),
+      *(_LIST_ENTRY **)(v15 + 184),
+      329097LL);
   }
   if ( !CcPinMappedData(*(PFILE_OBJECT *)(v15 + 280), &FileOffset, v14, *(_DWORD *)(a1 + 12) & 1, (PVOID *)(a4 + 16)) )
   {
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329111LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329111LL);
   }
   v32 = 0LL;
   v16 = v8 + *(unsigned __int16 *)(v8 + 20) + 16LL;
@@ -134,38 +137,7 @@ LARGE_INTEGER __fastcall InsertSimpleRoot(__int64 a1, __int64 a2, const void **a
     *(_DWORD *)(v16 + 8) += *((unsigned __int16 *)a3 + 4);
     v25 = 1;
   }
-  if ( v25 )
-  {
-    if ( !*(_DWORD *)(*(_QWORD *)(a2 + 288) + 4LL) )
-    {
-      NtfsWriteLog(a1, a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
-    }
-    v26 = *(_QWORD *)(a2 + 184);
-    if ( *(_QWORD *)(a4 + 48) )
-    {
-      v27 = *(unsigned int *)(*(_QWORD *)(a4 + 32) + 16LL);
-    }
-    else
-    {
-      v27 = *(unsigned int *)(v26 + 8);
-    }
-    result = NtfsWriteLog(
-               a1,
-               *(_QWORD *)(v30 + 48),
-               *(void **)(a4 + 16),
-               12,
-               (unsigned __int64 *)v9,
-               v9[4],
-               13,
-               0LL,
-               0,
-               v27 << *(_BYTE *)(*(_QWORD *)(v26 + 96) + 492LL),
-               (unsigned __int16)v8 - (unsigned __int16)v29,
-               (unsigned __int16)v9 - (unsigned __int16)v8,
-               *(_DWORD *)(v30 + 360));
-    v29[1] = result;
-  }
-  else
+  if ( !v25 )
   {
 LABEL_33:
     NtfsAttachCorruption_IndexAttribute(
@@ -183,12 +155,40 @@ LABEL_33:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x141C5Cu);
     }
-    return (LARGE_INTEGER)NtfsRaiseStatusInternal(
-                            a1,
-                            -1073741566,
-                            (unsigned int)*(_QWORD *)(a2 + 184) + 8,
-                            *(_QWORD *)(a2 + 184),
-                            1317980LL);
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 184),
+      1317980LL);
   }
+  if ( !*(_DWORD *)(*(_QWORD *)(a2 + 288) + 4LL) )
+  {
+    NtfsWriteLog(a1, a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
+  }
+  v26 = *(_QWORD *)(a2 + 184);
+  if ( *(_QWORD *)(a4 + 48) )
+  {
+    v27 = *(unsigned int *)(*(_QWORD *)(a4 + 32) + 16LL);
+  }
+  else
+  {
+    v27 = *(unsigned int *)(v26 + 8);
+  }
+  result = NtfsWriteLog(
+             a1,
+             *(_QWORD *)(v30 + 48),
+             *(void **)(a4 + 16),
+             12,
+             (unsigned __int64 *)v9,
+             v9[4],
+             13,
+             0LL,
+             0,
+             v27 << *(_BYTE *)(*(_QWORD *)(v26 + 96) + 492LL),
+             (unsigned __int16)v8 - (unsigned __int16)v29,
+             (unsigned __int16)v9 - (unsigned __int16)v8,
+             *(_DWORD *)(v30 + 360));
+  v29[1] = result;
   return result;
 }

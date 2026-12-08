@@ -19,23 +19,23 @@ ULONG McTemplateU0xxqq_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   __int64 v9; // [rsp+70h] [rbp+1Fh]
   va_list v10; // [rsp+78h] [rbp+27h]
   __int64 v11; // [rsp+80h] [rbp+2Fh]
-  va_list va; // [rsp+B8h] [rbp+67h]
-  __int64 v13; // [rsp+B8h] [rbp+67h] BYREF
-  __int64 v14; // [rsp+C0h] [rbp+6Fh] BYREF
-  va_list va1; // [rsp+C0h] [rbp+6Fh]
-  __int64 v16; // [rsp+C8h] [rbp+77h] BYREF
-  va_list va2; // [rsp+C8h] [rbp+77h]
+  __int64 v12; // [rsp+B8h] [rbp+67h] BYREF
+  __int64 v13; // [rsp+C0h] [rbp+6Fh] BYREF
+  __int64 v14; // [rsp+C8h] [rbp+77h] BYREF
   va_list va3; // [rsp+D0h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+B8h] [rbp+67h]
+  va_list va1; // [rsp+C0h] [rbp+6Fh]
+  va_list va2; // [rsp+C8h] [rbp+77h]
 
   va_start(va3, a2);
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
-  v13 = va_arg(va1, _QWORD);
+  v12 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v14 = va_arg(va2, _QWORD);
+  v13 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v16 = va_arg(va3, _QWORD);
+  v14 = va_arg(va3, _QWORD);
   v5 = 8LL;
   va_copy(v4, va);
   v7 = 8LL;
@@ -47,7 +47,7 @@ ULONG McTemplateU0xxqq_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   return McGenEventWrite_EventWriteTransfer(
            Microsoft_Windows_Dwm_Core_Provider_Context,
            &FlipAwayFenceCreate,
-           v13,
+           v12,
            5u,
            &v3);
 }

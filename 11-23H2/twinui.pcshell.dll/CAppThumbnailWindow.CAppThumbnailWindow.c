@@ -43,7 +43,7 @@ CAppThumbnailWindow *__fastcall CAppThumbnailWindow::CAppThumbnailWindow(
   *((_QWORD *)this + 15) = 0LL;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
     (_QWORD *)this + 16,
-    (__int64)a5);
+    (struct IUnknown *)a5);
   *(_OWORD *)((char *)this + 136) = *(_OWORD *)a2;
   *((_QWORD *)this + 19) = *a4;
   *((_QWORD *)this + 20) = 0LL;

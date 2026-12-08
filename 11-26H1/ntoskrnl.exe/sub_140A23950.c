@@ -95,7 +95,7 @@ __int64 __fastcall sub_140A23950(__int64 a1, _QWORD *a2, void *a3, unsigned int 
         else
         {
           *((_DWORD *)v37 + 24) = 1048577;
-          WowTrapFrame = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), (__int64)(v7 + 6), 0, 1, 1);
+          WowTrapFrame = PspGetContextThreadInternal(KeGetCurrentThread(), (__int64)(v7 + 6), 0, 1, 1);
           if ( WowTrapFrame < 0 )
           {
             goto LABEL_12;
@@ -157,7 +157,7 @@ __int64 __fastcall sub_140A23950(__int64 a1, _QWORD *a2, void *a3, unsigned int 
                   CurrentThread = KeGetCurrentThread();
                   --CurrentThread->SpecialApcDisable;
                   *((_DWORD *)v7 + 24) = 1048577;
-                  WowTrapFrame = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), (__int64)(v7 + 6), 0, 1, 1);
+                  WowTrapFrame = PspGetContextThreadInternal(KeGetCurrentThread(), (__int64)(v7 + 6), 0, 1, 1);
                   if ( WowTrapFrame >= 0 )
                   {
                     v7[25] = v34;

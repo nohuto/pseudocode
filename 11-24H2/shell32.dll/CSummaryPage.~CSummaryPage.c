@@ -13,7 +13,7 @@ void __fastcall CSummaryPage::~CSummaryPage(CSummaryPage *this)
   *((_QWORD *)this + 2) = &CSummaryPage::`vftable'{for `ISubItemCallback'};
   *((_QWORD *)this + 3) = &CSummaryPage::`vftable'{for `CObjectWindow'};
   ILFree(*((LPITEMIDLIST *)this + 7));
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
   *((_QWORD *)this + 3) = &CObjectWindow::`vftable';
 }

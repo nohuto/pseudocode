@@ -54,7 +54,7 @@ PVOID *__fastcall RtlpCreateHeap(
 {
   _RTL_CRITICAL_SECTION *v9; // rcx
   __int64 v10; // rsi
-  char v11; // r13
+  __int64 v11; // r13
   volatile signed __int32 *v12; // rbx
   int v13; // r14d
   _OWORD *v14; // rbx
@@ -401,7 +401,7 @@ LABEL_21:
       {
         if ( (a1 & 1) != 0 )
         {
-          v11 = (v99 != 0) + 2;
+          LOBYTE(v11) = (v99 != 0) + 2;
         }
         if ( (int)RtlpProcessHeapsInsert(v30, v11) < 0 )
         {

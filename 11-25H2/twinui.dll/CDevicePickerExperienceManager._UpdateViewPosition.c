@@ -21,28 +21,24 @@ void __fastcall CDevicePickerExperienceManager::_UpdateViewPosition(
 
   if ( *((_QWORD *)this + 23) && *((_BYTE *)this + 104) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v7 = *((_DWORD *)this + 25);
       v6 = *((_DWORD *)this + 24);
       v5 = *((_DWORD *)this + 23);
-      WPP_SF_dddd(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, a3, *((_DWORD *)this + 22), v5, v6, v7);
+      WPP_SF_dddd(WPP_GLOBAL_Control->Logger, a2, a3, *((_DWORD *)this + 22), v5, v6, v7);
     }
     v4 = CSingleViewShellExperience::SetPosition(
            (CDevicePickerExperienceManager *)((char *)this + 160),
            (const struct tagRECT *)((char *)this + 88));
     if ( v4 < 0
-      && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Du,
-        (__int64)&WPP_ef7378d72a773e4dde68cf543698c960_Traceguids,
-        v4);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_ef7378d72a773e4dde68cf543698c960_Traceguids, v4);
     }
   }
 }

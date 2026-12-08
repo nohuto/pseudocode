@@ -11,7 +11,7 @@
  *     ExAllocatePool2
  */
 
-__int64 __fastcall PipAllocateDeviceNode(__int64 a1, __int64 a2)
+__int64 __fastcall PipAllocateDeviceNode(PDEVICE_OBJECT a1, __int64 a2)
 {
   PVOID Pool2; // rax
   _QWORD *v5; // rax
@@ -52,8 +52,8 @@ __int64 __fastcall PipAllocateDeviceNode(__int64 a1, __int64 a2)
   if ( a1 )
   {
     *(_QWORD *)(*(_QWORD *)a2 + 32LL) = a1;
-    *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL) = *(_QWORD *)a2;
-    *(_DWORD *)(a1 + 48) &= ~0x80u;
+    a1->DeviceObjectExtension->DeviceNode = *(PVOID *)a2;
+    a1->Flags &= ~0x80u;
   }
   v7 = (_QWORD *)(*(_QWORD *)a2 + 472LL);
   v7[1] = v7;

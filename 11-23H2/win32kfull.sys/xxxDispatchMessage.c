@@ -61,7 +61,7 @@ __int64 __fastcall xxxDispatchMessage(__int64 a1)
   __int64 v31; // rcx
   void *v32; // rax
   __int64 v33; // rax
-  __int64 (__fastcall *v34)(int, int, int, int, __int64, __int64, char); // rax
+  __int64 (__fastcall *v34)(__int64 *, int, __int64, __int64, __int64, __int64, char); // rax
   unsigned __int64 v35; // rax
   __int64 v36; // rbp
   unsigned int v37; // r10d
@@ -162,11 +162,11 @@ LABEL_44:
         v13 = *(unsigned int *)(a1 + 8);
         if ( (unsigned int)v13 < 0x400 )
         {
-          v34 = (__int64 (__fastcall *)(int, int, int, int, __int64, __int64, char))gapfnScSendMessage[(unsigned __int8)MessageTable[v13]];
+          v34 = (__int64 (__fastcall *)(__int64 *, int, __int64, __int64, __int64, __int64, char))gapfnScSendMessage[(unsigned __int8)MessageTable[v13]];
         }
         else
         {
-          v34 = (__int64 (__fastcall *)(int, int, int, int, __int64, __int64, char))SfnDWORD;
+          v34 = (__int64 (__fastcall *)(__int64 *, int, __int64, __int64, __int64, __int64, char))SfnDWORD;
         }
         v12 = (__int64)SfnINWPARAMCHAR;
         if ( v34 == SfnINWPARAMCHAR && (v14 & 8) != 0 )
@@ -397,9 +397,9 @@ LABEL_27:
     }
     goto LABEL_24;
   }
-  v12 = gtmrListHead;
+  v12 = gtmrListHead[0];
   v16 = 0LL;
-  v13 = gtmrListHead;
+  v13 = gtmrListHead[0];
 LABEL_88:
   ThreadUnlock1(v13, v12, v14);
   v60 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();

@@ -47,7 +47,7 @@ __int64 __fastcall CApplicationManager::ForgetApplicationsInPackage(
   ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 104, &v12);
+  v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 13, &v12);
   v9 = (unsigned int)IUnknown_QueryService(
                        *v8,
                        &GUID_b70e7ce8_5eb0_4e5a_af6c_05e57f1e87a3,

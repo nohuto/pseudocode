@@ -29,7 +29,7 @@ __int64 __fastcall lambda_de7ca9b0ec13d6a85971aebf8330bbf3_::operator()(__int64 
   v3 = a1;
   v4 = *a1;
   v17 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
   try
   {
     v6 =  Windows::Storage::IStorageFileStatics::`vcall'{48,{flat}}(v4, (__int64)&v17, v5);
@@ -43,7 +43,7 @@ __int64 __fastcall lambda_de7ca9b0ec13d6a85971aebf8330bbf3_::operator()(__int64 
         v11);
     }
     wil::wait_for_completion<Windows::Foundation::IAsyncAction>(v17, v7, v8);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
   }
   catch ( ... )
   {
@@ -56,6 +56,6 @@ __int64 __fastcall lambda_de7ca9b0ec13d6a85971aebf8330bbf3_::operator()(__int64 
     v2 = a2;
   }
   *(_BYTE *)(v2 + 16) = 1;
-  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::reset(v3 + 1);
+  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::reset((struct IUnknown *)v3 + 1);
   return 0LL;
 }

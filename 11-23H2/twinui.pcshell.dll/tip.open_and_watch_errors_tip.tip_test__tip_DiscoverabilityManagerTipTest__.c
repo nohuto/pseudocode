@@ -35,7 +35,7 @@ struct wil::details::IFailureCallback *__fastcall tip::open_and_watch_errors<tip
                                  &v9);
   v6 = (__int64)v3 + 16;
   v7 = v3;
-  std::shared_ptr<KBViewInfo>::operator=(v8, &v6);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v8, &v6);
   if ( v7 )
   {
     std::_Ref_count_base::_Decref(v7);

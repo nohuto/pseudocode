@@ -39,7 +39,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, _QWORD **a2, vola
   {
     KiUpdateNumberProcessors(*((_DWORD *)*a2 + 9));
     KiInitializeProcessor((__int64)*a2);
-    KiConfigureProcessorBlock((__int64)*a2);
+    KiConfigureProcessorBlock((struct _KPRCB *)*a2);
     KeSetAffinityProcess((unsigned __int64)PsInitialSystemProcess, 0, (unsigned __int16 *)KeActiveProcessors);
     v17[0] = 2097153;
     memset(&v17[1], 0, 0x104uLL);
@@ -60,7 +60,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, _QWORD **a2, vola
       SchedulerAssist[5] |= v9;
     }
     KiIpiSendPacket(0, (unsigned __int16 *)v17, (__int64)KiInitDynamicProcessorIpi, 0LL, 0LL, 0LL);
-    KiIpiStallOnPacketTargetsPrcb(v10, (__int64)KeGetCurrentPrcb());
+    KiIpiStallOnPacketTargetsPrcb(v10, KeGetCurrentPrcb());
     if ( (_DWORD)KiIrqlFlags )
     {
       v11 = KeGetCurrentIrql();
@@ -80,7 +80,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, _QWORD **a2, vola
     __writecr8(CurrentIrql);
     KeRestoreMtrrBroadcast();
     ((void (__fastcall *)(_QWORD, char *))off_140C01AC0[0])(0LL, (char *)*a2 + 36);
-    KiConfigureSchedulingInformation((__int64)*a2, 1);
+    KiConfigureSchedulingInformation((struct _KPRCB *)*a2, 1);
     KiReconfigureSubNodeSchedulingInformation((*a2)[24], *a2);
     KiBarrierWait = 0;
     *((_BYTE *)a2 + 8) = 1;
@@ -92,7 +92,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, _QWORD **a2, vola
       _mm_pause();
     }
   }
-  result = KiConfigureSchedulingInformation((__int64)KeGetCurrentPrcb(), 1);
+  result = KiConfigureSchedulingInformation(KeGetCurrentPrcb(), 1);
   _InterlockedDecrement(a3);
   return result;
 }

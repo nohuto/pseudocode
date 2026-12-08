@@ -18,8 +18,8 @@ __int64 *__fastcall std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell:
         __int64 *a3)
 {
   unsigned __int64 v3; // rbx
-  __int64 v5; // r14
-  __int64 v7; // rax
+  signed __int64 v5; // r14
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx

@@ -16,7 +16,7 @@
  *     memset_0
  */
 
-__int64 __fastcall HvlpAffinityToHvProcessorSet(__int64 a1, _QWORD *a2, unsigned int a3)
+__int64 __fastcall HvlpAffinityToHvProcessorSet(struct _KAFFINITY_EX *a1, _QWORD *a2, unsigned int a3)
 {
   unsigned __int64 v3; // r13
   unsigned int v6; // r9d
@@ -38,13 +38,13 @@ __int64 __fastcall HvlpAffinityToHvProcessorSet(__int64 a1, _QWORD *a2, unsigned
   }
   v6 = 0;
   *a2 = 0LL;
-  v7 = *(_QWORD *)(a1 + 8);
+  v7 = a1->Bitmap[0];
   v8 = 0;
   while ( 1 )
   {
     while ( !v7 )
     {
-      if ( ++v8 >= *(_WORD *)a1 )
+      if ( ++v8 >= a1->Count )
       {
         if ( v6 )
         {
@@ -64,7 +64,7 @@ LABEL_13:
         a2[1] = v14;
         return 8 * v6;
       }
-      v7 = *(_QWORD *)(a1 + 8LL * v8 + 8);
+      v7 = a1->Bitmap[v8];
     }
     _BitScanForward64(&v9, v7);
     v7 &= ~(1LL << v9);

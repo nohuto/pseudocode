@@ -30,7 +30,7 @@ unsigned __int8 __fastcall MiFillPhysicalPages(ULONG_PTR BugCheckParameter2, __i
   int v9; // r8d
   int v10; // eax
   unsigned __int64 ValidPte; // rdi
-  _QWORD *v12; // rbx
+  unsigned __int64 *v12; // rbx
   unsigned __int64 UltraMapping; // rsi
   unsigned __int64 *v14; // rcx
   unsigned __int8 result; // al
@@ -83,10 +83,10 @@ unsigned __int8 __fastcall MiFillPhysicalPages(ULONG_PTR BugCheckParameter2, __i
         }
         SchedulerAssist[5] |= v17;
       }
-      v12 = KeGetCurrentPrcb()->MmInternal;
-      UltraMapping = MiGetUltraMapping(v12 + 1556, 3LL, 1LL);
+      v12 = (unsigned __int64 *)KeGetCurrentPrcb()->MmInternal;
+      UltraMapping = MiGetUltraMapping(v12 + 1556, 3u, 1LL, 0);
       v14 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-      v12[1543] = v14;
+      v12[1543] = (unsigned __int64)v14;
       v3 = a3;
       *v14 = ValidPte;
     }
@@ -174,7 +174,7 @@ LABEL_28:
           v23[5] &= v24;
           if ( v25 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

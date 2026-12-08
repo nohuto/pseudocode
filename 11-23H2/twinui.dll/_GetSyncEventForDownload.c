@@ -28,7 +28,7 @@ __int64 __fastcall _GetSyncEventForDownload(
   __int64 v13; // rbx
   __int64 (__fastcall *v14)(__int64, GUID *, __int64); // rdi
   HANDLE EventW; // rax
-  __int64 v17; // [rsp+40h] [rbp-40h] BYREF
+  struct IPropertyStore *v17; // [rsp+40h] [rbp-40h] BYREF
   __int64 v18; // [rsp+48h] [rbp-38h] BYREF
   LPCWSTR lpName; // [rsp+50h] [rbp-30h] BYREF
   LPVOID pv; // [rsp+58h] [rbp-28h] BYREF
@@ -53,7 +53,7 @@ __int64 __fastcall _GetSyncEventForDownload(
     v21 = fmtid;
     v22 = pid;
     v14 = *(__int64 (__fastcall **)(__int64, GUID *, __int64))(*(_QWORD *)v18 + 80LL);
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
     String = v14(v13, &v21, 1LL);
     if ( String >= 0 )
     {
@@ -82,7 +82,7 @@ __int64 __fastcall _GetSyncEventForDownload(
       }
       CoTaskMemFree(pv);
     }
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v18);
   return (unsigned int)String;

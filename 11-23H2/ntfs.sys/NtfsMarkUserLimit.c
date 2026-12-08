@@ -30,7 +30,7 @@ void __fastcall NtfsMarkUserLimit(__int64 a1, __int64 a2)
   __int64 v12; // [rsp+58h] [rbp-A0h]
   _QWORD *v13; // [rsp+60h] [rbp-98h]
   __int64 v14; // [rsp+68h] [rbp-90h]
-  PVOID v15; // [rsp+70h] [rbp-88h] BYREF
+  __int64 v15; // [rsp+70h] [rbp-88h] BYREF
   __int128 v16; // [rsp+78h] [rbp-80h] BYREF
   __int64 v17; // [rsp+88h] [rbp-70h]
   int v18; // [rsp+90h] [rbp-68h]
@@ -38,7 +38,7 @@ void __fastcall NtfsMarkUserLimit(__int64 a1, __int64 a2)
   __int128 v20; // [rsp+A0h] [rbp-58h]
   PVOID Bcb; // [rsp+B0h] [rbp-48h]
 
-  v15 = (PVOID)a2;
+  v15 = a2;
   v14 = *(_QWORD *)(a1 + 96);
   v4 = v14;
   v11 = 0LL;
@@ -100,7 +100,7 @@ void __fastcall NtfsMarkUserLimit(__int64 a1, __int64 a2)
   {
     KeAcquireGuardedMutex((PKGUARDED_MUTEX)(v4 + 4624));
     *(_DWORD *)(a2 + 8) &= ~1u;
-    NtfsDereferenceQuotaControlBlock(v4, &v15, 1);
+    NtfsDereferenceQuotaControlBlock(v4, (PVOID *)&v15, 1);
     KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v4 + 4624));
   }
   if ( Bcb )

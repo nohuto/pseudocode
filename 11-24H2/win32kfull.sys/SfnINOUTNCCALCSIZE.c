@@ -46,7 +46,7 @@ ULONG_PTR __fastcall SfnINOUTNCCALCSIZE(
   __int64 v23; // rdx
   __int64 v24; // rcx
   ULONG_PTR v25; // rsi
-  _OWORD *v26; // rbx
+  __int128 *v26; // rbx
   bool v27; // zf
   __int64 v28; // rax
   __int128 v29; // xmm2
@@ -166,7 +166,7 @@ ULONG_PTR __fastcall SfnINOUTNCCALCSIZE(
     RtlCopyFromUser(&v41, Source, 0x18uLL);
     v44 = v41;
     v45 = Address;
-    v26 = Address;
+    v26 = (__int128 *)Address;
     ProbeForRead(Address, 0x60uLL, 4u);
     if ( a3 )
     {
@@ -179,8 +179,8 @@ ULONG_PTR __fastcall SfnINOUTNCCALCSIZE(
         a4[1] = v26[1];
         a4[2] = v26[2];
         *((_QWORD *)a4 + 6) = *((_QWORD *)v26 + 6);
-        *(_OWORD *)v28 = *(_OWORD *)((char *)v26 + 56);
-        *(_OWORD *)(v28 + 16) = *(_OWORD *)((char *)v26 + 72);
+        *(_OWORD *)v28 = *(__int128 *)((char *)v26 + 56);
+        *(_OWORD *)(v28 + 16) = *(__int128 *)((char *)v26 + 72);
         *(_QWORD *)(v28 + 32) = *((_QWORD *)v26 + 11);
       }
       else

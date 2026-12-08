@@ -50,7 +50,7 @@ void __fastcall IopMcRemoveMdlPagesFromTable(ULONG_PTR BugCheckParameter2, ULONG
         KeYieldProcessorEx(&v13);
         v9 = ExAcquireSpinLockExclusive(&dword_140F8D3A4);
       }
-      RtlAvlRemoveNode((unsigned __int64 *)&qword_140F8D3A8, v10);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140F8D3A8, v10);
       ++v8;
       v10 += 32LL;
     }

@@ -17,14 +17,14 @@
  *     WPP_RECORDER_AND_TRACE_SF_qq
  */
 
-NTSTATUS __fastcall DeviceRequestPowerUp(__int64 a1)
+NTSTATUS __fastcall DeviceRequestPowerUp(PKSDEVICE a1)
 {
   _QWORD *v1; // rdi
   _DWORD *v3; // rdx
   char v4; // al
   PVOID Context; // [rsp+20h] [rbp-38h]
 
-  v1 = *(_QWORD **)(a1 + 16);
+  v1 = a1->Context;
   v3 = (_DWORD *)v1[66];
   if ( v3 )
   {
@@ -45,5 +45,11 @@ NTSTATUS __fastcall DeviceRequestPowerUp(__int64 a1)
       0x2Au,
       (GUID *)&WPP_aa3cf7caa90839f5a9c3aa01e0530757_Traceguids);
   }
-  return PoRequestPowerIrp(*(PDEVICE_OBJECT *)(a1 + 32), 2u, (POWER_STATE)1, PowerIrpComplete, v1, 0LL);
+  return PoRequestPowerIrp(
+           a1->PhysicalDeviceObject,
+           2u,
+           (POWER_STATE)1,
+           (PREQUEST_POWER_COMPLETE)PowerIrpComplete,
+           v1,
+           0LL);
 }

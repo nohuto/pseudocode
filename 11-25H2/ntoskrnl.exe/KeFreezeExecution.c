@@ -95,7 +95,7 @@ LABEL_4:
       KdDebuggerLockMaxWaitTime = v5;
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    KiStartDebugAccumulation((__int64)CurrentPrcb);
+    KiStartDebugAccumulation(CurrentPrcb);
     LOBYTE(v8) = 1;
     guard_dispatch_icall_no_overrides(v8, 0LL);
     KiClockLatencyMeasurementEnabled = 0;
@@ -103,7 +103,7 @@ LABEL_4:
     {
       KiFreezeOwner = (__int64)CurrentPrcb;
       CurrentPrcb->IpiFrozen = 4;
-      KiSetDebuggerOwner((__int64)CurrentPrcb);
+      KiSetDebuggerOwner(CurrentPrcb);
       if ( !KiFreezeTimeout || PpmNonInterruptibleCount )
       {
         v9 = 20000;

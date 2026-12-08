@@ -20,7 +20,7 @@
  *     xxxWindowEvent
  */
 
-_QWORD *__fastcall xxxCalcClientRect(__int64 *a1, _DWORD *a2, int a3)
+_QWORD *__fastcall xxxCalcClientRect(__int64 *a1, RECT *a2, int a3)
 {
   __int64 v4; // r14
   __int64 v5; // rdi
@@ -29,7 +29,7 @@ _QWORD *__fastcall xxxCalcClientRect(__int64 *a1, _DWORD *a2, int a3)
   int v9; // r12d
   int v10; // esi
   int v11; // edi
-  char v12; // dl
+  __int64 v12; // rdx
   _DWORD *v13; // rax
   int v14; // esi
   int v15; // edi
@@ -57,10 +57,10 @@ _QWORD *__fastcall xxxCalcClientRect(__int64 *a1, _DWORD *a2, int a3)
   int v37; // r8d
   int DpiDependentMetric; // eax
   int v39; // r13d
-  int v40; // esi
-  int v41; // edi
-  int v42; // r12d
-  int v43; // r15d
+  int left; // esi
+  int bottom; // edi
+  LONG right; // r12d
+  LONG v43; // r15d
   __int64 v44; // rdi
   __int64 v45; // rdx
   int v46; // ecx
@@ -104,15 +104,15 @@ _QWORD *__fastcall xxxCalcClientRect(__int64 *a1, _DWORD *a2, int a3)
   __int64 v84; // rax
   int v85; // [rsp+38h] [rbp-39h]
   __int64 v86; // [rsp+40h] [rbp-31h]
-  __int128 v87; // [rsp+48h] [rbp-29h]
-  __int128 v88; // [rsp+48h] [rbp-29h]
+  RECT v87; // [rsp+48h] [rbp-29h]
+  RECT v88; // [rsp+48h] [rbp-29h]
   __int64 *v89; // [rsp+58h] [rbp-19h] BYREF
   __int64 v90; // [rsp+60h] [rbp-11h] BYREF
   __int64 v91; // [rsp+68h] [rbp-9h]
   __int128 v92; // [rsp+70h] [rbp-1h] BYREF
   __int64 v93; // [rsp+80h] [rbp+Fh]
   char v94; // [rsp+D8h] [rbp+67h]
-  int v97; // [rsp+F0h] [rbp+7Fh]
+  LONG v97; // [rsp+F0h] [rbp+7Fh]
   int v98; // [rsp+F0h] [rbp+7Fh]
   int v99; // [rsp+F0h] [rbp+7Fh]
 
@@ -244,12 +244,12 @@ LABEL_11:
   v27 = a1[5];
   if ( (*(_BYTE *)(v27 + 31) & 0x20) != 0 )
   {
-    a2[2] = *a2;
-    a2[3] = a2[1];
+    a2->right = a2->left;
+    a2->bottom = a2->top;
     goto LABEL_43;
   }
-  v86 = HIDWORD(*(_QWORD *)a2);
-  v87 = *(_OWORD *)a2;
+  v86 = HIDWORD(*(_QWORD *)&a2->left);
+  v87 = *a2;
   if ( (*(_BYTE *)(v27 + 30) & 0xC0) == 0xC0 )
   {
     v57 = *(_DWORD *)(v27 + 28);
@@ -259,7 +259,7 @@ LABEL_11:
     if ( !(unsigned int)IsWindowDesktopComposed((__int64)a1) )
     {
 LABEL_70:
-      v28 = GetCaptionHeight((__int64)a1) + DWORD1(v87);
+      v28 = GetCaptionHeight((__int64)a1) + v87.top;
       goto LABEL_14;
     }
     v60 = (_DWORD *)a1[5];
@@ -309,7 +309,7 @@ LABEL_117:
     }
     goto LABEL_113;
   }
-  v28 = HIDWORD(*(_QWORD *)a2);
+  v28 = HIDWORD(*(_QWORD *)&a2->left);
 LABEL_14:
   v29 = a1[5];
   v30 = *(_DWORD *)(v29 + 288) & 0xF;
@@ -391,15 +391,15 @@ LABEL_14:
   {
     v39 = v36 + DpiDependentMetric + GetResizeBorderWidthForDpiWithAppCompat2(v31, v33);
   }
-  v40 = v87 + v39;
-  v41 = HIDWORD(v87) - v39;
-  LODWORD(v87) = v87 + v39;
-  v42 = DWORD2(v87) - v39;
-  HIDWORD(v87) = v41;
+  left = v87.left + v39;
+  bottom = v87.bottom - v39;
+  v87.left += v39;
+  right = v87.right - v39;
+  v87.bottom = bottom;
   v43 = v28 + v39;
-  DWORD2(v88) = DWORD2(v87) - v39;
-  DWORD1(v88) = v43;
-  v97 = v41;
+  v88.right = v87.right - v39;
+  v88.top = v43;
+  v97 = bottom;
   if ( (*(_BYTE *)(a1[5] + 31) & 0xC0) != 0x40 )
   {
     v44 = a1[21];
@@ -426,46 +426,46 @@ LABEL_14:
       }
       *(_DWORD *)(*(_QWORD *)(v79 + 40) + 40LL) |= 0x200u;
       ThreadLockAlways(v79, (__int64)&v92);
-      v42 = DWORD2(v88);
-      v40 = v88;
-      v43 += xxxMenuBarCompute(&v89, (__int64)a1, v43 - (int)v86, v39, DWORD2(v88) - (int)v88);
-      DWORD1(v88) = v43;
+      right = v88.right;
+      left = v88.left;
+      v43 += xxxMenuBarCompute(&v89, (__int64)a1, v43 - (int)v86, v39, v88.right - v88.left);
+      v88.top = v43;
       v80 = *(_QWORD *)(*((_QWORD *)&v92 + 1) + 40LL);
       *(_DWORD *)(v80 + 40) &= ~0x200u;
       ThreadUnlock1(v80, v81, v82);
     }
     else
     {
-      v42 = DWORD2(v88);
-      v40 = v88;
+      right = v88.right;
+      left = v88.left;
     }
-    v41 = HIDWORD(v88);
+    bottom = v88.bottom;
   }
   v45 = a1[5];
   v46 = 0;
-  if ( v43 >= v41 )
+  if ( v43 >= bottom )
   {
-    v41 = v43;
+    bottom = v43;
   }
-  HIDWORD(v88) = v41;
-  if ( (*(_BYTE *)(v45 + 21) & 2) != 0 && v40 >= v42 )
+  v88.bottom = bottom;
+  if ( (*(_BYTE *)(v45 + 21) & 2) != 0 && left >= right )
   {
-    DWORD2(v88) = v40;
+    v88.right = left;
   }
   else
   {
     LOBYTE(v46) = v43 >= v97;
     if ( !v46 )
     {
-      if ( (*(_BYTE *)(v45 + 25) & 2) != 0 && v42 - v40 >= 4 && v41 - v43 >= 4 )
+      if ( (*(_BYTE *)(v45 + 25) & 2) != 0 && right - left >= 4 && bottom - v43 >= 4 )
       {
         SetOrClrWF(1, (struct tagWND *)a1, 0x410u, 1);
-        v40 += 2;
-        v42 -= 2;
+        left += 2;
+        right -= 2;
         v43 += 2;
-        *(_QWORD *)&v88 = __PAIR64__(v43, v40);
-        v41 -= 2;
-        *((_QWORD *)&v88 + 1) = __PAIR64__(v41, v42);
+        *(_QWORD *)&v88.left = __PAIR64__(v43, left);
+        bottom -= 2;
+        *(_QWORD *)&v88.right = __PAIR64__(bottom, right);
       }
       v51 = a1[5];
       if ( (*(_BYTE *)(v51 + 30) & 0x10) != 0
@@ -477,13 +477,13 @@ LABEL_14:
           ? (WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(a1[2] + 432) + 284LL))
           : (WindowDpiLastNotify = 96),
             v68 = GetDpiDependentMetric(1, WindowDpiLastNotify),
-            v41 - v43 > v68) )
+            bottom - v43 > v68) )
       {
         SetOrClrWF(1, (struct tagWND *)a1, 4u, 1);
         v52 = a3;
         if ( !a3 )
         {
-          HIDWORD(v88) = v41 - v68;
+          v88.bottom = bottom - v68;
         }
       }
       else
@@ -511,25 +511,25 @@ LABEL_14:
           v55 = *(unsigned __int16 *)(*(_QWORD *)(a1[2] + 432) + 284LL);
         }
         v56 = GetDpiDependentMetric(0, v55);
-        if ( v42 - v40 >= v56 )
+        if ( right - left >= v56 )
         {
           SetOrClrWF(1, (struct tagWND *)a1, 2u, 1);
           if ( !v52 )
           {
             if ( ((*(_BYTE *)(a1[5] + 26) & 0x40) != 0) == ((*(_BYTE *)(a1[5] + 25) & 0x40) != 0) )
             {
-              DWORD2(v88) = v42 - v56;
+              v88.right = right - v56;
             }
             else
             {
-              LODWORD(v88) = v56 + v40;
+              v88.left = v56 + left;
             }
           }
         }
       }
     }
   }
-  *(_OWORD *)a2 = v88;
+  *a2 = v88;
 LABEL_43:
   v47 = a1[5];
   if ( v94 != (*(_BYTE *)(v47 + 16) & 0xF) && *(char *)(v47 + 23) < 0 )

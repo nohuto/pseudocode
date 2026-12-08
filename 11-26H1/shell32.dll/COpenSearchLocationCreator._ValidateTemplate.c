@@ -22,7 +22,7 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
   BSTR v4; // rdi
   BSTR v5; // r8
   PCWSTR psz2; // [rsp+20h] [rbp-50h] BYREF
-  LPVOID v8[3]; // [rsp+28h] [rbp-48h] BYREF
+  PROPVARIANT v8; // [rsp+28h] [rbp-48h] BYREF
   int v9; // [rsp+40h] [rbp-30h] BYREF
   IUri *ppURI; // [rsp+48h] [rbp-28h] BYREF
   PCWSTR psz1; // [rsp+50h] [rbp-20h] BYREF
@@ -40,7 +40,7 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
       v3 = ((__int64 (__fastcall *)(IUri *, BSTR *))ppURI->lpVtbl->GetSchemeName)(ppURI, &v13);
       if ( v3 >= 0 )
       {
-        memset(v8, 0, sizeof(v8));
+        memset(&v8, 0, sizeof(v8));
         v4 = (BSTR)&pszStart;
         v5 = (BSTR)&pszStart;
         if ( v13 )
@@ -48,7 +48,7 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
           v5 = v13;
         }
         v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-               v8,
+               (LPVOID *)&v8,
                (__int64)L"%s%s",
                (__int64)v5,
                (__int64)L"://");
@@ -62,17 +62,20 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
             {
               v4 = bstrString;
             }
-            v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(v8, v4);
+            v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v8, v4);
             if ( v3 >= 0 )
             {
               psz2 = 0LL;
               v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::DetachInitializeIfEmpty(
-                     (__int64 *)v8,
+                     (__int64 *)&v8,
                      &psz2);
               if ( v3 >= 0 )
               {
                 psz1 = 0LL;
-                if ( (int)IPropertyStore_GetString(this[5], (__int64)&PKEY_Search_ProviderWebDomain, (PWSTR *)&psz1) >= 0
+                if ( (int)IPropertyStore_GetString(
+                            (struct IPropertyStore *)this[5],
+                            (__int64)&PKEY_Search_ProviderWebDomain,
+                            (PWSTR *)&psz1) >= 0
                   && *psz1 )
                 {
                   v3 = UrlCompareW(psz1, psz2, 0) != 0 ? 0x80028CA0 : 0;
@@ -83,7 +86,10 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
                 }
                 else
                 {
-                  v3 = IPropertyStore_SetString(this[5], (__int64)&PKEY_Search_ProviderWebDomain, (__int64)psz2);
+                  v3 = IPropertyStore_SetString(
+                         (struct IPropertyStore *)this[5],
+                         (__int64)&PKEY_Search_ProviderWebDomain,
+                         (__int64)psz2);
                 }
                 CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&psz1);
               }
@@ -92,7 +98,7 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
           }
           SysFreeString(bstrString);
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v8);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v8);
       }
       SysFreeString(v13);
     }

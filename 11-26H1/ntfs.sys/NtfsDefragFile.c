@@ -16,9 +16,9 @@ __int64 __fastcall NtfsDefragFile(_DWORD *Context1, PIRP Irp)
   _IO_STACK_LOCATION *CurrentStackLocation; // rsi
   PFILE_OBJECT FileObject; // rcx
   unsigned __int64 FsContext; // r9
-  __int64 FsContext2; // rcx
+  ULONG_PTR FsContext2; // rcx
   __int64 v8; // r15
-  __int64 v9; // r9
+  _QWORD *v9; // r9
   int v10; // eax
   unsigned int v11; // esi
   unsigned int v12; // r8d
@@ -44,8 +44,7 @@ __int64 __fastcall NtfsDefragFile(_DWORD *Context1, PIRP Irp)
   __int128 v33; // [rsp+78h] [rbp-50h]
   PVOID Object; // [rsp+D0h] [rbp+8h] BYREF
   __int64 v35; // [rsp+D8h] [rbp+10h] BYREF
-  __int64 v36; // [rsp+E0h] [rbp+18h] BYREF
-  __int64 v37; // [rsp+E8h] [rbp+20h] BYREF
+  _IO_STATUS_BLOCK v36; // [rsp+E0h] [rbp+18h] BYREF
 
   Object = 0LL;
   v32 = 0LL;
@@ -57,12 +56,12 @@ __int64 __fastcall NtfsDefragFile(_DWORD *Context1, PIRP Irp)
   v31 = FsContext;
   if ( FsContext )
   {
-    FsContext2 = (__int64)FileObject->FsContext2;
+    FsContext2 = (ULONG_PTR)FileObject->FsContext2;
     v8 = *(_QWORD *)(FsContext + 192);
     v35 = v8;
-    v37 = FsContext2;
-    v9 = *(_QWORD *)(FsContext + 184);
-    v36 = v9;
+    v36.Information = FsContext2;
+    v9 = *(_QWORD **)(FsContext + 184);
+    v36.Pointer = v9;
     v10 = *(_DWORD *)(v8 + 4);
     if ( (v10 & 1) == 0 && (!FsContext2 || *(_BYTE *)(FsContext2 + 88) != 4 || (v10 & 2) == 0) )
     {
@@ -74,9 +73,9 @@ __int64 __fastcall NtfsDefragFile(_DWORD *Context1, PIRP Irp)
     v8 = 0LL;
     v35 = 0LL;
     FsContext2 = 0LL;
-    v37 = 0LL;
+    v36.Information = 0LL;
     v9 = 0LL;
-    v36 = 0LL;
+    v36.Pointer = 0LL;
   }
   if ( !FsContext2 || !_bittest16((const signed __int16 *)(FsContext2 + 104), 9u) )
   {
@@ -93,13 +92,13 @@ __int64 __fastcall NtfsDefragFile(_DWORD *Context1, PIRP Irp)
       }
       if ( v9 )
       {
-        v27 = *(_QWORD *)(v9 + 8);
+        v27 = v9[1];
       }
       else
       {
         v27 = 0LL;
       }
-      v28 = *(_QWORD *)(v9 + 96);
+      v28 = v9[12];
       v29 = *(_QWORD *)(v28 + 248);
       v30 = *(_WORD *)(v29 + 6);
       if ( v30 > 0x40u || (v30 & 1) != 0 )
@@ -213,11 +212,11 @@ LABEL_28:
       v19 = 808004;
       goto LABEL_81;
     }
-    v20 = NtfsDecodeFileObject((__int64)Context1, (__int64)Object, &v35, &v36, &v31, &v37, 0);
+    v20 = NtfsDecodeFileObject((__int64)Context1, (PFILE_OBJECT)Object, &v35, &v36, &v31, &v36.Information, 0);
     if ( ((v20 - 2) & 0xFFFFFFFA) != 0
       || v20 == 7
-      || (*(_DWORD *)(v36 + 4) & 4) != 0
-      || (v21 = *(_DWORD *)(v36 + 8), v21 < 4) && v21
+      || (*((_DWORD *)v36.Pointer + 1) & 4) != 0
+      || (v21 = *((_DWORD *)v36.Pointer + 2), v21 < 4) && v21
       || v21 - 6 <= 2
       || v21 < 4
       && *(_DWORD *)(v31 + 256) == 128
@@ -263,7 +262,7 @@ LABEL_28:
           v24 = (__int64)MasterIrp[2];
           if ( v24 >= 0 && v24 < *(_QWORD *)(v35 + 296) )
           {
-            v11 = NtfsDefragFileInternal(Context1, Irp, v31, v37, (__int64)MasterIrp);
+            v11 = NtfsDefragFileInternal(Context1, Irp, v31, v36.Information, (__int64)MasterIrp);
             ObfDereferenceObject(Object);
             if ( !NtfsStatusDebugFlags
               || !v11

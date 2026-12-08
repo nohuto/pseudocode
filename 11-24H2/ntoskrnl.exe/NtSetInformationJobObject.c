@@ -242,7 +242,7 @@ NTSTATUS NtSetInformationJobObject(
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+D8h] [rbp-BC0h] BYREF
   void *v156; // [rsp+F8h] [rbp-BA0h]
   __int64 v157[2]; // [rsp+100h] [rbp-B98h] BYREF
-  __int64 v158; // [rsp+110h] [rbp-B88h]
+  unsigned __int64 v158; // [rsp+110h] [rbp-B88h]
   __int64 v159; // [rsp+118h] [rbp-B80h] BYREF
   _QWORD *v160; // [rsp+120h] [rbp-B78h]
   __int64 v161; // [rsp+128h] [rbp-B70h] BYREF
@@ -326,7 +326,7 @@ NTSTATUS NtSetInformationJobObject(
   memset_0(v217, 0, 0x100uLL);
   v159 = 0LL;
   v161 = 0LL;
-  *(_WORD *)v139 = 0;
+  v139[0] = 0;
   v164 = 0LL;
   memset_0(&v204, 0, 0x98uLL);
   v196 = 0LL;
@@ -347,6 +347,7 @@ NTSTATUS NtSetInformationJobObject(
   v199 = 0LL;
   v200 = 0LL;
   v142 = 0LL;
+  v139[1] = 0;
   memset(&RequiredPrivileges, 0, sizeof(RequiredPrivileges));
   BugCheckParameter1[0] = 0LL;
   *(_OWORD *)v157 = 0LL;
@@ -901,12 +902,12 @@ LABEL_235:
                 }
                 if ( (v22[32] & 0x10) != 0 )
                 {
-                  KeFirstGroupAffinityEx((__int64)&v163, (unsigned __int16 *)v22 + 132);
+                  KeFirstGroupAffinityEx((_GROUP_AFFINITY *)&v163, (unsigned __int16 *)v22 + 132);
                   PrimaryGroupThread = v163.m128i_u16[4];
                 }
                 else
                 {
-                  PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
+                  PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
                   v163.m128i_i16[4] = PrimaryGroupThread;
                 }
                 if ( v210 != (KeActiveProcessors.Bitmap[PrimaryGroupThread] & v210) )
@@ -1105,7 +1106,9 @@ LABEL_72:
                 if ( v13 >= 0 )
                 {
                   if ( *((_QWORD *)Context + 154)
-                    || (MiniCompletionPacket = IoAllocateMiniCompletionPacket(PspNotificationPacketCallback, Context)) != 0LL )
+                    || (MiniCompletionPacket = IoAllocateMiniCompletionPacket(
+                                                 (PIO_MINI_PACKET_CALLBACK_ROUTINE)PspNotificationPacketCallback,
+                                                 Context)) != 0LL )
                   {
                     ExAcquireResourceExclusiveLite((PERESOURCE)(v22 + 7), 1u);
                     if ( v22[69] || (v22[32] & 0x2000) != 0 && (v22[194] & 1) != 0 )
@@ -1128,13 +1131,7 @@ LABEL_72:
                       PspUnlockJobMemoryLimitsExclusive((__int64)v22, 0LL, 0LL, v25);
                       if ( (v22[138] & 0x40) != 0 )
                       {
-                        PspEnumJobsAndProcessesInJobHierarchy(
-                          v22,
-                          0LL,
-                          0LL,
-                          (__int64 (__fastcall *)(__int64, __int64))PspAssociateCompletionPortCallback,
-                          v22,
-                          1);
+                        PspEnumJobsAndProcessesInJobHierarchy(v22, 0LL, 0LL, PspAssociateCompletionPortCallback, v22, 1);
                       }
                       ExReleaseResourceLite((PERESOURCE)(v22 + 7));
                     }
@@ -1375,7 +1372,7 @@ LABEL_320:
       {
 LABEL_284:
         v22 = Context;
-        PspLockJobChain((__int64)Context, (__int64)Thread, 0);
+        PspLockJobChain((PESILO)Context, Thread, 0);
         v77 = *((_DWORD *)v22 + 388);
         if ( (v74 & 1) != 0 )
         {
@@ -1487,7 +1484,7 @@ LABEL_292:
               EtwTraceJobSetQuery((__int64)v22, 15, (__int64)&v159, 0LL, 0, 0x725u);
             }
 LABEL_318:
-            PspUnlockJobChain((__int64)v22, (__int64)Thread);
+            PspUnlockJobChain((PESILO)v22, Thread);
             goto LABEL_527;
           }
         }
@@ -1551,7 +1548,7 @@ LABEL_282:
       {
         v121 = v173.m128i_i8[0] & 1;
         v120 = 8;
-        PspLockRootJobExclusive((__int64)Context, (__int64)Thread, BugCheckParameter1);
+        PspLockRootJobExclusive((__int64)Context, Thread, BugCheckParameter1);
         for ( j = 0; !j; j = 1 )
         {
           if ( v22 == (_QWORD *)BugCheckParameter1[0] )
@@ -1574,7 +1571,7 @@ LABEL_465:
           }
           ExReleaseResourceLite((PERESOURCE)(v22 + 7));
 LABEL_471:
-          PspUnlockJob(BugCheckParameter1[0], (__int64)Thread);
+          PspUnlockJob(BugCheckParameter1[0], Thread);
           v120 = 0;
         }
       }
@@ -1582,7 +1579,7 @@ LABEL_471:
       if ( v120 == 8 )
       {
         PspUnlockJobConditionally((__int64)v22, (__int64)BugCheckParameter1);
-        PspUnlockJob(BugCheckParameter1[0], (__int64)Thread);
+        PspUnlockJob(BugCheckParameter1[0], Thread);
         goto LABEL_528;
       }
       goto LABEL_527;
@@ -2111,7 +2108,7 @@ LABEL_349:
               }
               else
               {
-                PspHardDereferenceSiloWorker((__int64)Context);
+                PspHardDereferenceSiloWorker((PESILO)Context);
                 v13 = 0;
               }
             }

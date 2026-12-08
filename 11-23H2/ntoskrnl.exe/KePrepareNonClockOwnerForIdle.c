@@ -71,11 +71,11 @@ __int64 __fastcall KePrepareNonClockOwnerForIdle(__int64 *a1)
   }
   if ( v4 != -1 )
   {
-    KiSetClockTimer((__int64)CurrentPrcb, v4, 0, 0, 0, 0);
+    KiSetClockTimer(CurrentPrcb, v4, 0, 0, 0, 0);
   }
   if ( v5 != -1 )
   {
-    KiSetClockTimer((__int64)CurrentPrcb, v5, 0, 1, 0, 0);
+    KiSetClockTimer(CurrentPrcb, v5, 0, 1, 0, 0);
   }
   v7 = 0LL;
   v8 = &CurrentPrcb->ClockTimerState.ClockTimerEntries[0].12;
@@ -115,7 +115,7 @@ __int64 __fastcall KePrepareNonClockOwnerForIdle(__int64 *a1)
       goto LABEL_20;
     }
   }
-  if ( KiShouldRearmClockTimer((__int64)CurrentPrcb, 0) )
+  if ( KiShouldRearmClockTimer(CurrentPrcb, 0) )
   {
     CurrentPrcb->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
     KiSetNextClockTickDueTime(0);

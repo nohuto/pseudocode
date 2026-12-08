@@ -88,9 +88,9 @@ __int64 __fastcall MiReserveUserMemory(__int64 a1, __int64 *a2, int a3, unsigned
   __int64 *v46; // rbp
   __int64 ProcessPartition; // rax
   struct _KTHREAD *v48; // rbp
-  __int64 v49; // rax
-  __int64 v50; // rbx
-  volatile signed __int64 *v51; // rsi
+  __int64 *v49; // rax
+  __int64 *v50; // rbx
+  _EX_RUNDOWN_REF *v51; // rsi
   unsigned int *v52; // rbx
   int LargePageVad; // [rsp+50h] [rbp-68h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+58h] [rbp-60h]
@@ -358,16 +358,16 @@ LABEL_21:
           if ( P )
           {
             MiPreparePlaceholderVadReplacement((__int64)P, *(_QWORD *)(a1 + 88), v8);
-            v49 = KeAbPreAcquire(v11 + 40, 0LL, 0LL);
+            v49 = (__int64 *)KeAbPreAcquire(v11 + 40, 0LL);
             v50 = v49;
             if ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 40), 0LL) )
             {
-              ExfAcquirePushLockExclusiveEx(v11 + 40, v49, v11 + 40);
+              ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v11 + 40), v49, v11 + 40);
             }
             v24 = v55;
             if ( v50 )
             {
-              *(_BYTE *)(v50 + 18) = 1;
+              *((_BYTE *)v50 + 18) = 1;
             }
             v34 = CurrentThread;
           }
@@ -395,7 +395,7 @@ LABEL_43:
                 *v61 = v24;
                 return 0LL;
               }
-              v51 = (volatile signed __int64 *)BugCheckParameter2;
+              v51 = (_EX_RUNDOWN_REF *)BugCheckParameter2;
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
                 ExfTryToWakePushLock(v51);
@@ -453,7 +453,7 @@ LABEL_147:
               v28 = -1073741755;
 LABEL_144:
               v52 = (unsigned int *)P;
-              MiDeleteVad((PVOID)v11);
+              MiDeleteVad((unsigned int *)v11, (unsigned __int64)P, 0);
               if ( v52 )
               {
                 MiFinishPlaceholderVadReplacement(v52, v8, 1);
@@ -502,7 +502,7 @@ LABEL_124:
         {
           UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)v48, *(_QWORD *)(a1 + 88));
         }
-        MiReleaseVadEventBlocks(v11, 0LL);
+        MiReleaseVadEventBlocks(v11, 0);
         ExFreePoolWithTag((PVOID)v11, 0);
         return (unsigned int)v28;
       }

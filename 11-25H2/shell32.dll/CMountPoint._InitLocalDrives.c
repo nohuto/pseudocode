@@ -49,7 +49,7 @@ __int64 __fastcall CMountPoint::_InitLocalDrives(__int64 a1)
   if ( (unsigned int)IsDesktopExplorerProcess() )
   {
     LODWORD(ThreadId.Ptr) = 0;
-    Thread = CreateThread(0LL, 0LL, FirstHardwareEnumThreadProc, 0LL, 0, (LPDWORD)&ThreadId);
+    Thread = CreateThread(0LL, 0LL, (LPTHREAD_START_ROUTINE)FirstHardwareEnumThreadProc, 0LL, 0, (LPDWORD)&ThreadId);
     v7 = Thread;
     if ( !Thread )
     {

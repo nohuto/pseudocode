@@ -10,18 +10,18 @@
 
 char __fastcall IopCheckDeviceFlags(__int64 a1, int a2)
 {
-  _DWORD *v2; // rdi
+  struct _DEVICE_OBJECT *v2; // rdi
   char v4; // si
-  _DWORD *LowerDeviceObjectWithTag; // rbx
+  struct _DEVICE_OBJECT *LowerDeviceObjectWithTag; // rbx
 
-  v2 = *(_DWORD **)(a1 + 48);
+  v2 = *(struct _DEVICE_OBJECT **)(a1 + 48);
   v4 = 0;
   ObfReferenceObjectWithTag(v2, 'pPoP');
   if ( v2 )
   {
-    while ( (a2 & v2[12]) == 0 )
+    while ( (a2 & v2->Flags) == 0 )
     {
-      LowerDeviceObjectWithTag = IoGetLowerDeviceObjectWithTag((__int64)v2, 0x70506F50u);
+      LowerDeviceObjectWithTag = (struct _DEVICE_OBJECT *)IoGetLowerDeviceObjectWithTag(v2, 0x70506F50u);
       ObfDereferenceObjectWithTag(v2, 'pPoP');
       v2 = LowerDeviceObjectWithTag;
       if ( !LowerDeviceObjectWithTag )

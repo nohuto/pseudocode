@@ -33,7 +33,7 @@ __int64 __fastcall IopIncrementCompletionContextUsageCountAndReadData(
     BugCheckParameter4 = v10[2];
     v10[2] = BugCheckParameter4 + 1;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)(BugCheckParameter1 + 184), 0LL);
   }
@@ -43,7 +43,7 @@ __int64 __fastcall IopIncrementCompletionContextUsageCountAndReadData(
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v11);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
   }
   __writecr8(v11);
   if ( v10 )

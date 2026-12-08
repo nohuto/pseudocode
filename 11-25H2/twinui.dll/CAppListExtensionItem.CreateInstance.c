@@ -38,8 +38,8 @@ __int64 __fastcall CAppListExtensionItem::CreateInstance(
     if ( v8 >= 0 )
     {
       Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-        (__int64 *)(v7 + 16),
-        (__int64)a1);
+        (RTL_SRWLOCK *)(v7 + 16),
+        (struct IWICBitmapSource *)a1);
       *a3 = 0LL;
       if ( InlineIsEqualGUID(&GUID_b705ff87_550f_46e9_9b40_df628c8fb926, &GUID_00000000_0000_0000_c000_000000000046) )
       {

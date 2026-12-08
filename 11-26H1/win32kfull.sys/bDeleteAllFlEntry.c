@@ -26,33 +26,33 @@ __int64 __fastcall bDeleteAllFlEntry(__int64 a1, __int64 a2)
   int v11; // r8d
   _QWORD *v12; // rdx
   _QWORD *v13; // r9
-  _QWORD *v14; // r11
+  _LIST_ENTRY ***v14; // r11
   int v15; // eax
   _QWORD *v16; // rax
-  _QWORD *v17; // rax
+  _LIST_ENTRY ***v17; // rax
   __int64 v18; // rdx
   _QWORD *v19; // rax
   int v20; // eax
-  _QWORD *v21; // rbx
-  _QWORD *v22; // rdi
-  _QWORD *v23; // rax
-  _QWORD *v25; // [rsp+20h] [rbp-20h] BYREF
-  _QWORD **v26; // [rsp+28h] [rbp-18h]
-  __int128 v27; // [rsp+30h] [rbp-10h] BYREF
+  _LIST_ENTRY *v21; // rbx
+  _LIST_ENTRY *v22; // rdi
+  _LIST_ENTRY *Blink; // rax
+  _LIST_ENTRY *v25; // [rsp+20h] [rbp-20h] BYREF
+  _LIST_ENTRY ***v26; // [rsp+28h] [rbp-18h]
+  _LIST_ENTRY v27; // [rsp+30h] [rbp-10h] BYREF
 
-  v26 = &v25;
-  v25 = &v25;
+  v26 = (_LIST_ENTRY ***)&v25;
+  v25 = (_LIST_ENTRY *)&v25;
   v27 = 0LL;
-  v2 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96) + 4864LL;
+  v2 = *(_QWORD *)(W32GetSessionState(a1) + 96) + 4864LL;
   GreAcquirePushLockExclusive2<16,1>(v2);
   WaitForConcurrentEUDCOperationCompletion((struct Gre::Font::GLOBALS *)v2);
   vUnlinkAllEudcRFONTsAndPFEs(1LL, v3);
   vUnlinkAllEudcFromRFONTList(v5, v4);
-  if ( *(_QWORD *)(v2 + 8656) || *(_QWORD *)(v2 + 8664) )
+  if ( *(_OWORD *)(v2 + 8656) != 0LL )
   {
     for ( i = 0LL; i < 2; ++i )
     {
-      *((_QWORD *)&v27 + i) = *(_QWORD *)(v2 + 8 * i + 8656);
+      *((_QWORD *)&v27.Flink + i) = *(_QWORD *)(v2 + 8 * i + 8656);
     }
     *(_OWORD *)(v2 + 8656) = 0LL;
     ++*(_DWORD *)(v2 + 9232);
@@ -89,21 +89,21 @@ LABEL_13:
     do
     {
       v13 = v12;
-      v14 = v12;
+      v14 = (_LIST_ENTRY ***)v12;
       v12 = (_QWORD *)*v12;
       v15 = *((_DWORD *)v13 + 4);
       if ( v15 )
       {
         if ( v15 != 1 || (*(_DWORD *)(v2 + 8648) & 8) == 0 )
         {
-LABEL_37:
+LABEL_36:
           ++v11;
           continue;
         }
       }
       else if ( (*(_DWORD *)(v2 + 8648) & 2) == 0 )
       {
-        goto LABEL_37;
+        goto LABEL_36;
       }
       if ( (_QWORD *)v12[1] != v13 )
       {
@@ -123,8 +123,8 @@ LABEL_37:
       }
       v13[1] = v26;
       *v14 = &v25;
-      *v17 = v13;
-      v26 = (_QWORD **)v13;
+      *v17 = (_LIST_ENTRY **)v13;
+      v26 = (_LIST_ENTRY ***)v13;
     }
     while ( v12 != v9 + 2 );
     if ( !v11 )
@@ -149,27 +149,27 @@ LABEL_37:
   }
 LABEL_25:
   GreReleasePushLockExclusive2<16,1>(v2);
-  if ( v27 != 0 )
+  if ( *(_OWORD *)&v27 != 0LL )
   {
-    bUnloadEudcFont((__int64)&v27);
+    bUnloadEudcFont(&v27);
   }
   v21 = v25;
-  while ( v21 != &v25 )
+  while ( v21 != (_LIST_ENTRY *)&v25 )
   {
     v22 = v21;
-    v21 = (_QWORD *)*v21;
-    if ( (_QWORD *)v21[1] != v22 )
+    v21 = v21->Flink;
+    if ( v21->Blink != v22 )
     {
       goto LABEL_13;
     }
-    v23 = (_QWORD *)v22[1];
-    if ( (_QWORD *)*v23 != v22 )
+    Blink = v22->Blink;
+    if ( Blink->Flink != v22 )
     {
       goto LABEL_13;
     }
-    *v23 = v21;
-    v21[1] = v23;
-    bUnloadEudcFont((__int64)(v22 + 4));
+    Blink->Flink = v21;
+    v21->Blink = Blink;
+    bUnloadEudcFont(v22 + 2);
     Win32FreePool(v22);
   }
   return 1LL;

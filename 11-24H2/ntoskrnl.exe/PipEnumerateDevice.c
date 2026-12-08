@@ -54,7 +54,7 @@ __int64 __fastcall PipEnumerateDevice(__int64 a1, int a2, int a3)
     PnpDiagnosticTraceObject(&KMPnPEvt_DeviceEnum_Start, (unsigned __int16 *)(a1 + 40));
     PipClearDevNodeFlags(a1, 8);
     PnpPoFxActivateDevice(a1, 128);
-    v7 = PnpQueryDeviceRelations(*(_QWORD **)(a1 + 32), 0, (IO_COMPLETION_ROUTINE *)&PnpDeviceCompletionRoutine, v5);
+    v7 = PnpQueryDeviceRelations(*(_QWORD **)(a1 + 32), 0, (IO_COMPLETION_ROUTINE *)PnpDeviceCompletionRoutine, v5);
     v9 = v7;
     if ( v7 == 259 )
     {

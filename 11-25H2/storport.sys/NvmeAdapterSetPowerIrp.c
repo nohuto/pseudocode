@@ -19,7 +19,7 @@ NTSTATUS __fastcall NvmeAdapterSetPowerIrp(__int64 a1, __int64 a2)
   int v5; // edx
   int v6; // eax
   bool v7; // zf
-  int v8; // esi
+  NTSTATUS v8; // esi
   unsigned __int64 v9; // rcx
   __int64 v10; // rdx
   int *v11; // rax
@@ -83,7 +83,7 @@ NTSTATUS __fastcall NvmeAdapterSetPowerIrp(__int64 a1, __int64 a2)
     return IofCallDriver(*(PDEVICE_OBJECT *)(a1 + 24), (PIRP)a2);
   }
   v7 = StorEtwLoggingEnabled == 0;
-  v8 = -1073741823;
+  v8 = STATUS_UNSUCCESSFUL;
   *(_DWORD *)(a2 + 48) = -1073741823;
   *(_BYTE *)(a2 + 141) = -84;
   if ( v7 )

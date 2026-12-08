@@ -30,7 +30,7 @@ NTSTATUS NtMapUserPhysicalPages(PVOID VirtualAddress, SIZE_T NumberOfPages, PULO
   _QWORD *Pool; // rdi
   NTSTATUS v10; // ebx
   _QWORD *AweNode; // rax
-  __int64 v13; // rbx
+  _KPROCESS *v13; // rbx
   unsigned __int64 AweViewPageSize; // r9
   __int64 v15; // rcx
   __int64 v16; // r9
@@ -96,7 +96,7 @@ LABEL_33:
       }
       if ( v7 )
       {
-        MiUnlockAweVadsShared((__int64)CurrentThread, v7);
+        MiUnlockAweVadsShared(CurrentThread, v7);
       }
       if ( v25 )
       {
@@ -124,7 +124,7 @@ LABEL_9:
     {
       goto LABEL_10;
     }
-    v13 = AweNode[4];
+    v13 = (_KPROCESS *)AweNode[4];
     AweViewPageSize = MiGetAweViewPageSize((__int64)AweNode);
     if ( !AweViewPageSize )
     {
@@ -158,7 +158,7 @@ LABEL_10:
       }
       PteAddress = MiGetPteAddress(PteAddress);
     }
-    v24 = MiLockAwePagesShared(v13, (__int64)CurrentThread);
+    v24 = MiLockAwePagesShared((__int64)v13, CurrentThread);
     if ( v25 )
     {
       if ( (unsigned __int64)Pool <= 1 )
@@ -170,13 +170,13 @@ LABEL_10:
     {
       goto LABEL_29;
     }
-    v10 = MiReferenceIncomingPhysicalPages(v13, (__int64)Pool, NumberOfPages, 0LL, (__int64)&v27, v8, v23);
+    v10 = MiReferenceIncomingPhysicalPages((__int64)v13, (__int64)Pool, NumberOfPages, 0LL, (__int64)&v27, v8, v23);
     if ( v10 < 0 )
     {
 LABEL_30:
       if ( v24 )
       {
-        MiUnlockAweVadsShared((__int64)CurrentThread, v24);
+        MiUnlockAweVadsShared(CurrentThread, v24);
       }
       v7 = v26;
       goto LABEL_33;

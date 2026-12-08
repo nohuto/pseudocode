@@ -17,7 +17,7 @@ __int64 __fastcall CObservableItemCollection::_GetCurrentSizeAndVersion(
 {
   __int64 v4; // rcx
   unsigned int v5; // edi
-  _UNKNOWN **v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   __int64 v10; // [rsp+20h] [rbp-58h]
   __int64 v11; // [rsp+28h] [rbp-50h]
   int v12; // [rsp+40h] [rbp-38h] BYREF
@@ -45,23 +45,23 @@ __int64 __fastcall CObservableItemCollection::_GetCurrentSizeAndVersion(
   *a2 = 0;
   v5 = -2147483638;
   *a3 = 0;
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return v5;
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     LODWORD(v10) = -2147483638;
-    WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, (__int64)a3, (__int64)this, v10);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)a3, (__int64)this, v10);
 LABEL_9:
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
   }
-  if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 0x40) != 0 )
+  if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x40) != 0 )
   {
     LODWORD(v11) = v5;
     LODWORD(v10) = *a2;
-    WPP_SF_qdd((__int64)v8[2], (__int64)a2, (__int64)a3, (__int64)this, v10, v11);
+    WPP_SF_qdd(v8->Logger, (__int64)a2, (__int64)a3, (__int64)this, v10, v11);
   }
   return v5;
 }

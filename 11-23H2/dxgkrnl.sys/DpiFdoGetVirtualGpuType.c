@@ -11,22 +11,22 @@
  *     <none>
  */
 
-__int64 __fastcall DpiFdoGetVirtualGpuType(__int64 a1)
+__int64 __fastcall DpiFdoGetVirtualGpuType(struct _IRP *a1)
 {
-  __int64 v1; // rbx
-  __int64 v2; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  PFILE_OBJECT FileObject; // rcx
   unsigned int v3; // ebx
   UNICODE_STRING DestinationString; // [rsp+20h] [rbp-18h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 184);
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, L"\\GPUPARAV");
-  v2 = *(_QWORD *)(v1 + 48);
+  FileObject = CurrentStackLocation->FileObject;
   v3 = 0;
-  if ( !v2 )
+  if ( !FileObject )
   {
     return 0LL;
   }
-  LOBYTE(v3) = RtlFindUnicodeSubstring((PCUNICODE_STRING)(v2 + 88), &DestinationString, 1u) != 0LL;
+  LOBYTE(v3) = RtlFindUnicodeSubstring(&FileObject->FileName, &DestinationString, 1u) != 0LL;
   return v3;
 }

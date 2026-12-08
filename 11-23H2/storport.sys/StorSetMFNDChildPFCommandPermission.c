@@ -11,9 +11,9 @@
  *     StorSetMFNDOperationPrivilege
  */
 
-__int64 __fastcall StorSetMFNDChildPFCommandPermission(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall StorSetMFNDChildPFCommandPermission(__int64 a1, _IRP *a2, _QWORD *a3)
 {
-  __int64 v6; // rdi
+  _MDL **p_MdlAddress; // rdi
   char v7; // r13
   _BYTE *Pool; // rsi
   unsigned __int16 v9; // r12
@@ -28,7 +28,7 @@ __int64 __fastcall StorSetMFNDChildPFCommandPermission(__int64 a1, __int64 a2, _
   int v19; // [rsp+E0h] [rbp+67h] BYREF
   int v20; // [rsp+E8h] [rbp+6Fh] BYREF
 
-  v6 = 0LL;
+  p_MdlAddress = 0LL;
   v7 = 0;
   Pool = 0LL;
   memset_0(v16, 0, 0x40uLL);
@@ -48,15 +48,15 @@ LABEL_24:
     v19 = -1073741436;
     goto LABEL_24;
   }
-  if ( *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL) < 0x28u )
+  if ( a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options < 0x28 )
   {
     v19 = -1073741585;
     goto LABEL_24;
   }
-  v6 = *(_QWORD *)(a2 + 24) + 8LL;
-  if ( *(_WORD *)v6 == 1
-    && *(_DWORD *)(*(_QWORD *)(a2 + 24) + 12LL) >= 0x20u
-    && (unsigned int)(*(_DWORD *)(*(_QWORD *)(a2 + 24) + 20LL) - 1) <= 0xFE )
+  p_MdlAddress = &a2->AssociatedIrp.MasterIrp->MdlAddress;
+  if ( *(_WORD *)p_MdlAddress == 1
+    && HIDWORD(a2->AssociatedIrp.MasterIrp->MdlAddress) >= 0x20
+    && *(&a2->AssociatedIrp.MasterIrp->Flags + 1) - 1 <= 0xFE )
   {
     if ( *(_DWORD *)(a1 + 5960) != 1 )
     {
@@ -67,7 +67,7 @@ LABEL_24:
       }
       v7 = 1;
     }
-    v10 = 4 * *(_DWORD *)(v6 + 12) + 4;
+    v10 = 4 * *((_DWORD *)p_MdlAddress + 3) + 4;
     Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, v10, 0x464D6152u, *(void **)(a1 + 8));
     if ( !Pool )
     {
@@ -75,10 +75,12 @@ LABEL_24:
       goto LABEL_24;
     }
     v11 = 0LL;
-    for ( *Pool = *(_BYTE *)(v6 + 12); (unsigned int)v11 < *(_DWORD *)(v6 + 12); v11 = (unsigned int)(v11 + 1) )
+    for ( *Pool = *((_BYTE *)p_MdlAddress + 12);
+          (unsigned int)v11 < *((_DWORD *)p_MdlAddress + 3);
+          v11 = (unsigned int)(v11 + 1) )
     {
-      Pool[4 * v11 + 4] = *(_BYTE *)(v6 + 16LL * (unsigned int)v11 + 28);
-      if ( (*(_DWORD *)(v6 + 16LL * (unsigned int)v11 + 24) & 1) != 0 )
+      Pool[4 * v11 + 4] = BYTE4(p_MdlAddress[2 * (unsigned int)v11 + 3]);
+      if ( ((__int64)p_MdlAddress[2 * (unsigned int)v11 + 3] & 1) != 0 )
       {
         *(_DWORD *)&Pool[4 * v11 + 4] |= 0x100u;
       }
@@ -108,6 +110,6 @@ LABEL_25:
   {
     StorSetMFNDOperationPrivilege(a1, 0);
   }
-  StorLogMFNDSetChildPFCommandPermission(a1, v6, v9, v13);
+  StorLogMFNDSetChildPFCommandPermission(a1, (__int64)p_MdlAddress, v9, v13);
   return (unsigned int)v13;
 }

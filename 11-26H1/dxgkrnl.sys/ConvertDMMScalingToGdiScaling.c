@@ -9,7 +9,7 @@
  *     DxgkLogInternalTriageEvent
  */
 
-__int64 __fastcall ConvertDMMScalingToGdiScaling(int a1, _DWORD *a2)
+__int64 __fastcall ConvertDMMScalingToGdiScaling(int a1, struct _D3DDDI_RATIONAL *a2)
 {
   unsigned int v3; // esi
 
@@ -19,16 +19,16 @@ __int64 __fastcall ConvertDMMScalingToGdiScaling(int a1, _DWORD *a2)
     case 1:
       goto LABEL_7;
     case 2:
-      *a2 = 2;
+      a2->Numerator = 2;
       return v3;
     case 3:
-      *a2 = 1;
+      a2->Numerator = 1;
       return v3;
     case 4:
     case 5:
     case 255:
 LABEL_7:
-      *a2 = 0;
+      a2->Numerator = 0;
       break;
     default:
       WdLogSingleEntry1(3LL, a1);
@@ -48,7 +48,7 @@ LABEL_7:
           0LL,
           0LL);
       }
-      *a2 = 0;
+      a2->Numerator = 0;
       return 0;
   }
   return v3;

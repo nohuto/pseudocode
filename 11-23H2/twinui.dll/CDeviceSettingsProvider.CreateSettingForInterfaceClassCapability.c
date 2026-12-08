@@ -63,7 +63,7 @@ __int64 __fastcall CDeviceSettingsProvider::CreateSettingForInterfaceClassCapabi
         {
           v8 = (*(__int64 (__fastcall **)(LPVOID, _QWORD))(*(_QWORD *)ppv + 104LL))(ppv, 0LL);
           (*(void (__fastcall **)(LPVOID, _QWORD, bool))(*(_QWORD *)ppv + 64LL))(ppv, 0LL, v12 == 1);
-          if ( !v12 && LoadStringW(&_ImageBase, 0x15C8u, Buffer, 260) )
+          if ( !v12 && LoadStringW((HINSTANCE)&_ImageBase, 0x15C8u, Buffer, 260) )
           {
             (*(void (__fastcall **)(LPVOID, WCHAR *))(*(_QWORD *)ppv + 80LL))(ppv, Buffer);
           }

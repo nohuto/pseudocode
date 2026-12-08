@@ -7,40 +7,40 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall ACPIEcReadWrite(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall ACPIEcReadWrite(ULONG_PTR a1, _IRP *a2)
 {
   __int64 DeviceExtension; // rax
-  __int64 v4; // r8
+  _IO_STACK_LOCATION *CurrentStackLocation; // r8
   __int64 v5; // rcx
   int v7; // eax
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = *(_QWORD *)(DeviceExtension + 184);
-  if ( *(_BYTE *)(a2 + 64) )
+  if ( a2->RequestorMode )
   {
-    *(_DWORD *)(a2 + 48) = -1073741790;
-    IofCompleteRequest((PIRP)a2, 0);
+    a2->IoStatus.Status = -1073741790;
+    IofCompleteRequest(a2, 0);
     return 3221225506LL;
   }
   else
   {
-    *(_QWORD *)(a2 + 56) = *(unsigned int *)(v4 + 8);
-    *(_DWORD *)(a2 + 48) = 259;
-    *(_BYTE *)(v4 + 3) |= 1u;
+    a2->IoStatus.Information = CurrentStackLocation->Parameters.Read.Length;
+    a2->IoStatus.Status = 259;
+    CurrentStackLocation->Control |= 1u;
     v7 = ACPIEcQueueEcIrp(
            v5,
-           (*(_BYTE *)v4 != 3) + 0x80,
-           *(_QWORD *)(v4 + 24),
-           *(_DWORD *)(v4 + 8),
-           *(_QWORD *)(a2 + 24),
+           (CurrentStackLocation->MajorFunction != 3) + 0x80,
+           CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart,
+           CurrentStackLocation->Parameters.Read.Length,
+           (__int64)a2->AssociatedIrp.MasterIrp,
            (__int64)ACPIEcReadWriteCompletion,
-           a2);
+           (__int64)a2);
     if ( v7 < 0 )
     {
-      *(_QWORD *)(a2 + 56) = 0LL;
-      *(_DWORD *)(a2 + 48) = v7;
-      IofCompleteRequest((PIRP)a2, 0);
+      a2->IoStatus.Information = 0LL;
+      a2->IoStatus.Status = v7;
+      IofCompleteRequest(a2, 0);
     }
     return 259LL;
   }

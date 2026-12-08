@@ -9,9 +9,9 @@
 
 void __fastcall KiUpdateThreadCpuSetAffinitiesFromDpcLevel(__int64 a1, __int64 *a2)
 {
-  unsigned int v4; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = 0;
+  v4.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
   {
     do

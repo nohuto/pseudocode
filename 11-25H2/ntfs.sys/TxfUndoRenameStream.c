@@ -93,11 +93,11 @@ void __fastcall TxfUndoRenameStream(_LIST_ENTRY *a1, __int64 a2, __int64 a3, CLF
   CLFS_LSN plsn1; // [rsp+88h] [rbp-190h] BYREF
   const CLFS_LSN *v55; // [rsp+90h] [rbp-188h]
   unsigned int v56; // [rsp+98h] [rbp-180h]
-  ULONGLONG v57; // [rsp+A0h] [rbp-178h] BYREF
+  CLFS_LSN v57; // [rsp+A0h] [rbp-178h] BYREF
   __int64 v58; // [rsp+A8h] [rbp-170h]
   int v59[2]; // [rsp+B0h] [rbp-168h] BYREF
   CLFS_LSN *v60; // [rsp+B8h] [rbp-160h]
-  __int64 v61; // [rsp+C0h] [rbp-158h] BYREF
+  PFILE_OBJECT v61; // [rsp+C0h] [rbp-158h] BYREF
   __int64 v62; // [rsp+C8h] [rbp-150h] BYREF
   __int64 v63[2]; // [rsp+D0h] [rbp-148h] BYREF
   int v64[4]; // [rsp+E0h] [rbp-138h] BYREF
@@ -116,7 +116,7 @@ void __fastcall TxfUndoRenameStream(_LIST_ENTRY *a1, __int64 a2, __int64 a3, CLF
   v55 = (const CLFS_LSN *)a2;
   v63[1] = (__int64)a1;
   plsn1.Internal = 0LL;
-  v57 = 0LL;
+  v57.Internal = 0LL;
   v65 = 0LL;
   v61 = 0LL;
   *(_OWORD *)v64 = 0LL;
@@ -301,7 +301,7 @@ LABEL_57:
         v25 = v58;
         v26 = v55;
 LABEL_64:
-        v57 = Internal;
+        v57.Internal = Internal;
         v9 = 1;
         v50 = 1;
 LABEL_65:

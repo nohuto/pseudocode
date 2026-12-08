@@ -54,7 +54,7 @@ void __fastcall CrmStateMonitorPostShellReadyUsageCallback(__int64 a1, int a2, u
         {
           (*((void (__fastcall **)(unsigned int *, _QWORD, _DWORD *))i - 1))(i - 2, *v6, v10);
         }
-        CrmLogStateMonitorStateSet((int *)v6, (__int64)v11);
+        CrmLogStateMonitorStateSet((_RTL_SRWLOCK *)v6, (__int64)v11);
         goto LABEL_14;
       }
     }

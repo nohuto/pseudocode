@@ -36,7 +36,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CMountPoint::GetMountPoint(WCHAR *a1, int a2, _QWORD *a3)
+__int64 __fastcall CMountPoint::GetMountPoint(WCHAR *a1, int a2, _EVENT_DATA_DESCRIPTOR *a3)
 {
   struct CMountPoint *Ptr; // rbx
   int DriveNumberW; // esi
@@ -67,7 +67,7 @@ __int64 __fastcall CMountPoint::GetMountPoint(WCHAR *a1, int a2, _QWORD *a3)
   {
     McGenEventWrite_EventWriteTransfer((__int64)a1, &Shell32_MountPoint_GetMountPoint_Start, (__int64)a3, 1u, &v28);
   }
-  *a3 = 0LL;
+  a3->Ptr = 0LL;
   Ptr = 0LL;
   v28.Ptr = 0LL;
   DriveNumberW = PathGetDriveNumberW(a1);
@@ -83,7 +83,7 @@ __int64 __fastcall CMountPoint::GetMountPoint(WCHAR *a1, int a2, _QWORD *a3)
     v10 = v28.Ptr;
     v11 = v28.Ptr == 0 ? 0x80004005 : 0;
     v28.Ptr = 0LL;
-    *a3 = v10;
+    a3->Ptr = v10;
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(v10, &Shell32_MountPoint_GetMountPoint_Stop, v9, 1u, &v29);
@@ -166,7 +166,7 @@ LABEL_28:
   v26 = -2147467259;
   if ( Ptr )
   {
-    *a3 = Ptr;
+    a3->Ptr = (ULONGLONG)Ptr;
     v26 = 0;
   }
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )

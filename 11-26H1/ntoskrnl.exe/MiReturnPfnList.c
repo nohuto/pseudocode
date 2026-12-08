@@ -17,7 +17,7 @@ __int64 __fastcall MiReturnPfnList(__int64 a1)
   __int64 *i; // rbx
   __int64 v4; // rdx
   unsigned __int8 CurrentIrql; // di
-  unsigned int v7; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+60h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 16);
   for ( i = MiUnlinkPageChainHead(a1); i; i = MiUnlinkPageChainHead(a1) )
@@ -33,7 +33,7 @@ __int64 __fastcall MiReturnPfnList(__int64 a1)
       LOBYTE(v4) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4);
     }
-    v7 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)i + 6, 0x3FuLL) )
     {
       do

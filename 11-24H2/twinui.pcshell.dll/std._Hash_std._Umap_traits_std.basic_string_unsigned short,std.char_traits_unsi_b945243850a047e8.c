@@ -105,7 +105,7 @@ LABEL_22:
     v26[0] = a1 + 2;
     v19 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);
     v26[1] = v19;
-    std::wstring::wstring((__int64)(v19 + 16), (__int64)a3);
+    std::wstring::wstring((__int64)(v19 + 16), (_RTL_CRITICAL_SECTION *)a3);
     *((_QWORD *)v19 + 6) = 0LL;
     v20 = *((_QWORD *)a1 + 2) + 1LL;
     if ( v20 < 0 )

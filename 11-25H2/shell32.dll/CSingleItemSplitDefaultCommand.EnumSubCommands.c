@@ -50,7 +50,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
   struct IUICommand *v24; // [rsp+58h] [rbp-21h] BYREF
   void *v25; // [rsp+60h] [rbp-19h] BYREF
   void *v26; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v27; // [rsp+70h] [rbp-9h] BYREF
+  IEnumAssocHandlers *v27; // [rsp+70h] [rbp-9h] BYREF
   __int64 v28; // [rsp+78h] [rbp-1h] BYREF
   unsigned __int16 *v29; // [rsp+80h] [rbp+7h] BYREF
   __int64 v30; // [rsp+88h] [rbp+Fh]
@@ -64,7 +64,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
     goto LABEL_40;
   }
   v27 = 0LL;
-  appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, const GUID *, GUID *, __int64 *))(**((_QWORD **)this + 5) + 24LL))(
+  appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, const GUID *, GUID *, IEnumAssocHandlers **))(**((_QWORD **)this + 5) + 24LL))(
                *((_QWORD *)this + 5),
                0LL,
                &BHID_EnumAssocHandlers,
@@ -210,7 +210,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
       CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)&v22);
     }
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v27 + 16LL))(v27);
+    ((void (__fastcall *)(IEnumAssocHandlers *))v27->lpVtbl->Release)(v27);
     CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>(&hdpa);
     if ( appended >= 0 )
     {

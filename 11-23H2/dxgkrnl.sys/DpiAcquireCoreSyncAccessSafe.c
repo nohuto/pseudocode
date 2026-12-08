@@ -48,9 +48,9 @@
  *     McTemplateK0q_EtwWriteTransfer
  */
 
-__int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
+__int64 __fastcall DpiAcquireCoreSyncAccessSafe(struct _DEVICE_OBJECT *a1, char a2)
 {
-  __int64 v2; // rsi
+  _QWORD *DeviceExtension; // rsi
   unsigned int v4; // edi
   __int64 v5; // rax
   __int64 v6; // rbx
@@ -69,9 +69,9 @@ __int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
   __int64 v20; // [rsp+58h] [rbp-18h]
   char v21; // [rsp+60h] [rbp-10h]
 
-  v2 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v4 = 0;
-  v5 = *(_QWORD *)(v2 + 32);
+  v5 = DeviceExtension[4];
   v6 = *(_QWORD *)(v5 + 64);
   if ( *(_BYTE *)(v6 + 482) )
   {
@@ -85,11 +85,13 @@ __int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
     v16 = -1073741810LL;
     goto LABEL_33;
   }
-  if ( *(_DWORD *)(v2 + 16) != 1953656900
-    || *(_DWORD *)(v2 + 20) != 5 && *(_DWORD *)(v2 + 20) != 2 && *(_DWORD *)(v2 + 20) != 6 )
+  if ( *((_DWORD *)DeviceExtension + 4) != 1953656900
+    || *((_DWORD *)DeviceExtension + 5) != 5
+    && *((_DWORD *)DeviceExtension + 5) != 2
+    && *((_DWORD *)DeviceExtension + 5) != 6 )
   {
     v4 = -1073741637;
-    v18 = *(_QWORD *)(v2 + 24);
+    v18 = DeviceExtension[3];
     v16 = -1073741637LL;
     v17 = 2LL;
 LABEL_35:

@@ -6,24 +6,24 @@
  *     <none>
  */
 
-__int64 __fastcall PspCreateUserContext(__int64 a1, char a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall PspCreateUserContext(_CONTEXT *a1, char a2, __int64 a3, __int64 a4, __int64 a5)
 {
   __int64 result; // rax
 
   if ( (a2 & 1) == 0 )
   {
-    *(_DWORD *)(a1 + 48) = 1048587;
+    a1->ContextFlags = 1048587;
   }
   result = a5;
-  *(_WORD *)(a1 + 66) = 43;
-  *(_DWORD *)(a1 + 52) = 8064;
-  *(_DWORD *)(a1 + 280) = 8064;
-  *(_QWORD *)(a1 + 248) = a3;
-  *(_QWORD *)(a1 + 128) = a4;
-  *(_QWORD *)(a1 + 136) = a5;
-  *(_DWORD *)(a1 + 58) = 2818091;
-  *(_DWORD *)(a1 + 62) = 2818131;
-  *(_WORD *)(a1 + 56) = 51;
-  *(_WORD *)(a1 + 256) = 639;
+  a1->SegSs = 43;
+  a1->MxCsr = 8064;
+  a1->FltSave.MxCsr = 8064;
+  a1->Rip = a3;
+  a1->Rcx = a4;
+  a1->Rdx = a5;
+  *(_DWORD *)&a1->SegDs = 2818091;
+  *(_DWORD *)&a1->SegFs = 2818131;
+  a1->SegCs = 51;
+  a1->FltSave.ControlWord = 639;
   return result;
 }

@@ -13,7 +13,7 @@
  *     StorReset
  */
 
-__int64 __fastcall RaidAdapterDeviceReset(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall RaidAdapterDeviceReset(__int64 a1, _IRP *a2, __int64 a3)
 {
   int v7; // r14d
   unsigned int v8; // ebx
@@ -91,12 +91,12 @@ __int64 __fastcall RaidAdapterDeviceReset(__int64 a1, __int64 a2, __int64 a3)
           *(_QWORD *)(a1 + 8),
           a3,
           (__int64)Event,
-          (void (__fastcall *)(__int64, __int64, __int64))&RaidAdapterStopOnGatewayEmpty) )
+          (void (__fastcall *)(__int64, __int64, __int64))RaidAdapterStopOnGatewayEmpty) )
   {
     KeWaitForSingleObject(Event, Executive, 0, 0, 0LL);
   }
-  v12 = StorReset(*(_QWORD *)(a1 + 576) + 16LL, *(_DWORD *)(a2 + 8), *(_QWORD *)(a2 + 16));
-  if ( v12 >= 0 && (*(_BYTE *)(a2 + 16) & 1) == 0 )
+  v12 = StorReset(*(_QWORD *)(a1 + 576) + 16LL, (unsigned int)a2->MdlAddress, *(_QWORD *)&a2->Flags);
+  if ( v12 >= 0 && (a2->Flags & 1) == 0 )
   {
     v25 = 0LL;
     v23 = 16;

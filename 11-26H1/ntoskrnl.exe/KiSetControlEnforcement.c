@@ -6,13 +6,13 @@
  *     Feature_CET_User_AMD_Canonicalize_Perf_Fix__private_IsEnabledDeviceUsageNoInline
  */
 
-char __fastcall KiSetControlEnforcement(__int64 a1, _QWORD *a2)
+char __fastcall KiSetControlEnforcement(struct _KPRCB *a1, _QWORD *a2)
 {
   unsigned __int64 v13; // rax
 
   _RAX = 0LL;
   __asm { cpuid }
-  if ( (unsigned __int8)(*(_BYTE *)(a1 + 141) - 1) <= 1u && (unsigned int)_RAX >= 7 )
+  if ( (unsigned __int8)(a1->CpuVendor - 1) <= 1u && (unsigned int)_RAX >= 7 )
   {
     _RAX = 7LL;
     __asm { cpuid }
@@ -27,12 +27,12 @@ char __fastcall KiSetControlEnforcement(__int64 a1, _QWORD *a2)
     if ( (((*a2 & 0x800000LL) != 0) & (unsigned __int8)_RAX) != 0 )
     {
       *a2 |= 0x400000000000uLL;
-      *(_QWORD *)(a1 + 36960) |= 0x400000000000uLL;
+      a1->FeatureBits |= 0x400000000000uLL;
       v13 = __readcr4();
       _RAX = v13 | 0x800000;
       __writecr4(_RAX);
       KiUserCetAllowed = 1;
-      if ( !*(_DWORD *)(a1 + 36) && *(_BYTE *)(a1 + 141) == 1 && *(_BYTE *)(a1 + 64) == 25 )
+      if ( !a1->Number && a1->CpuVendor == 1 && a1->CpuType == 25 )
       {
         LODWORD(_RAX) = Feature_CET_User_AMD_Canonicalize_Perf_Fix__private_IsEnabledDeviceUsageNoInline();
         if ( (_DWORD)_RAX )

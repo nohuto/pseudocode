@@ -30,7 +30,7 @@ __int64 __fastcall CIAMGlobals::QueueViewManagementTask<_lambda_e3476b40c3599fe2
   }
   v3 = _lambda_e02303751d4e49a7e603e0304fd9978e_::_lambda_e02303751d4e49a7e603e0304fd9978e_(
          &v8,
-         (__int64 *)&CApplicationManagerUtility::g_pIAMGlobals[14],
+         CApplicationManagerUtility::g_pIAMGlobals + 14,
          a2);
   v6 = Windows::Internal::ComTaskPool::QueueTask<_lambda_e02303751d4e49a7e603e0304fd9978e_>(
          v5,

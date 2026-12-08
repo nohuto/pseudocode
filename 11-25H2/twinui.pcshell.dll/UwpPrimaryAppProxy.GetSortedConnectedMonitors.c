@@ -25,8 +25,8 @@ __int64 **__fastcall UwpPrimaryAppProxy::GetSortedConnectedMonitors(__int64 a1, 
   int v7; // eax
   int v8; // eax
   __int64 v9; // rdx
-  __int64 v11; // [rsp+28h] [rbp-48h] BYREF
-  __int64 v12[2]; // [rsp+30h] [rbp-40h] BYREF
+  struct IObjectArray *v11; // [rsp+28h] [rbp-48h] BYREF
+  struct tagRECT v12; // [rsp+30h] [rbp-40h] BYREF
   unsigned int v13; // [rsp+40h] [rbp-30h] BYREF
   __int64 v14[2]; // [rsp+48h] [rbp-28h] BYREF
   int v15; // [rsp+58h] [rbp-18h] BYREF
@@ -41,7 +41,7 @@ __int64 **__fastcall UwpPrimaryAppProxy::GetSortedConnectedMonitors(__int64 a1, 
   v18 = a1;
   v4 = *a3;
   v11 = 0LL;
-  v5 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v4 + 112))(a3, &v11);
+  v5 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v4 + 112))(a3, &v11);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -55,13 +55,13 @@ __int64 **__fastcall UwpPrimaryAppProxy::GetSortedConnectedMonitors(__int64 a1, 
   a2[1] = 0LL;
   std::list<wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>>::_Alloc_sentinel_and_proxy(a2);
   details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-    (__int64)v12,
+    &v12,
     v11);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-    (__int64)v12,
+    (__int64)&v12,
     (__int64)&v13);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-    (__int64)v12,
+    (__int64)&v12,
     (__int64)&v15);
   while ( v13 != v15 || v14[1] != v16[1] )
   {
@@ -112,7 +112,7 @@ __int64 **__fastcall UwpPrimaryAppProxy::GetSortedConnectedMonitors(__int64 a1, 
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v12);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v11);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12.left);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v11);
   return a2;
 }

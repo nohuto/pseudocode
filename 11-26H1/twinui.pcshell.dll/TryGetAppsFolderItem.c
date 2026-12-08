@@ -17,7 +17,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-_QWORD *__fastcall TryGetAppsFolderItem(_QWORD *a1, SecondaryTileIdentifierHelpers **a2, __int64 a3)
+_QWORD *__fastcall TryGetAppsFolderItem(_QWORD *a1, SecondaryTileIdentifierHelpers **a2, PROPVARIANT *a3)
 {
   SecondaryTileIdentifierHelpers *v5; // rdi
   unsigned __int16 *v6; // rax
@@ -31,12 +31,12 @@ _QWORD *__fastcall TryGetAppsFolderItem(_QWORD *a1, SecondaryTileIdentifierHelpe
 
   pv[0] = 0LL;
   v5 = *a2;
-  if ( *(_QWORD *)(a3 + 8) )
+  if ( a3->hVal.QuadPart )
   {
     v6 = (unsigned __int16 *)wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put(pv);
     FullyQualifiedTileIdentifier = SecondaryTileIdentifierHelpers::CreateFullyQualifiedTileIdentifier(
                                      v5,
-                                     *(const unsigned __int16 **)a3,
+                                     *(const unsigned __int16 **)&a3->vt,
                                      v6,
                                      v7);
     if ( FullyQualifiedTileIdentifier < 0 )

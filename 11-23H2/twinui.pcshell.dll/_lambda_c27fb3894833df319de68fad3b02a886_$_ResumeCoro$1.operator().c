@@ -64,7 +64,7 @@ void __fastcall lambda_c27fb3894833df319de68fad3b02a886___ResumeCoro_1::operator
   __int64 v27; // rdx
   __int64 v28; // r8
   int *v29; // r9
-  char **v30; // rbx
+  char *v30; // rbx
   __int16 v31; // ax
   unsigned __int32 v32; // eax
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
@@ -156,7 +156,7 @@ LABEL_30:
         *((_QWORD *)a1 + 34) = 40000000LL;
         *((_QWORD *)a1 + 35) = 0LL;
         *((_DWORD *)a1 + 72) = 0;
-        v30 = (char **)(a1 + 296);
+        v30 = a1 + 296;
         *((_QWORD *)a1 + 37) = a1 + 256;
         if ( _await_ready___notify_awaiter_Uawaitable__1__resume_after_winrt__YA_V__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__impl_winrt__QEAA_NXZ((__int64)(a1 + 296)) )
         {
@@ -172,7 +172,7 @@ LABEL_33:
 LABEL_23:
         *((_WORD *)a1 + 4) = v31;
         ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVCControlCenterExperienceManager___experimental_std_____notify_awaiter_Uawaitable__1__resume_after_winrt__YA_V__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVCControlCenterExperienceManager___experimental_std___experimental_std___Z(
-          v30,
+          (char **)v30,
           (__int64)a1);
         return;
       }
@@ -242,7 +242,7 @@ LABEL_21:
         *((_QWORD *)a1 + 22) = 40000000LL;
         *((_QWORD *)a1 + 23) = 0LL;
         *((_DWORD *)a1 + 48) = 0;
-        v30 = (char **)(a1 + 200);
+        v30 = a1 + 200;
         *((_QWORD *)a1 + 25) = a1 + 160;
         if ( _await_ready___notify_awaiter_Uawaitable__1__resume_after_winrt__YA_V__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__impl_winrt__QEAA_NXZ((__int64)(a1 + 200)) )
         {

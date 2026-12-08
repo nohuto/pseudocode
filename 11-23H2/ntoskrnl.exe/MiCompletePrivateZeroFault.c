@@ -122,7 +122,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(_QWORD *a1, __int64 a2, unsigned _
   int v91; // eax
   bool v92; // zf
   __int64 v93; // rdi
-  ULONG_PTR v94; // rdi
+  struct _KTHREAD *v94; // rdi
   struct _LIST_ENTRY *v95; // rcx
   __int64 v96; // rcx
   int v97; // [rsp+40h] [rbp-C0h]
@@ -152,16 +152,15 @@ __int64 __fastcall MiCompletePrivateZeroFault(_QWORD *a1, __int64 a2, unsigned _
   signed __int64 v121; // [rsp+F0h] [rbp-10h]
   __int128 v122; // [rsp+F8h] [rbp-8h]
   __int128 v123; // [rsp+108h] [rbp+8h]
-  __int64 v124; // [rsp+118h] [rbp+18h]
-  unsigned __int64 v125; // [rsp+120h] [rbp+20h]
-  _QWORD *v126; // [rsp+180h] [rbp+80h] BYREF
-  __int64 v127; // [rsp+188h] [rbp+88h]
-  unsigned __int64 v128; // [rsp+190h] [rbp+90h] BYREF
-  char v129; // [rsp+198h] [rbp+98h]
+  unsigned __int64 v124[11]; // [rsp+118h] [rbp+18h]
+  _QWORD *v125; // [rsp+180h] [rbp+80h] BYREF
+  __int64 v126; // [rsp+188h] [rbp+88h]
+  unsigned __int64 v127; // [rsp+190h] [rbp+90h] BYREF
+  char v128; // [rsp+198h] [rbp+98h]
 
-  v128 = a3;
-  v127 = a2;
-  v126 = a1;
+  v127 = a3;
+  v126 = a2;
+  v125 = a1;
   v3 = (_QWORD *)a1[7];
   v4 = a1;
   v5 = (a1[2] >> 9) & 0x7FFFFFFFF8LL;
@@ -250,7 +249,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(_QWORD *a1, __int64 a2, unsigned _
         || LeafVa >= 0xFFFFF68000000000uLL && LeafVa <= 0xFFFFF6FFFFFFFFFFuLL )
       {
 LABEL_21:
-        a3 = v128;
+        a3 = v127;
         v15 = 0;
         goto LABEL_22;
       }
@@ -394,18 +393,18 @@ LABEL_41:
       MiWritePteShadow(v7);
     }
 LABEL_42:
-    v27 = v127;
-    v99 = v127;
-    v28 = (volatile signed __int64 *)(v127 + 24);
-    v29 = *(_QWORD *)(v127 + 24) & 0xFFFFFFFFFFLL;
-    v105 = (volatile signed __int64 *)(v127 + 24);
+    v27 = v126;
+    v99 = v126;
+    v28 = (volatile signed __int64 *)(v126 + 24);
+    v29 = *(_QWORD *)(v126 + 24) & 0xFFFFFFFFFFLL;
+    v105 = (volatile signed __int64 *)(v126 + 24);
     if ( v29 == 0x3FFFFFFFFFLL )
     {
-      v127 = 0LL;
+      v126 = 0LL;
     }
     else
     {
-      v127 = 48 * v29 - 0x220000000000LL;
+      v126 = 48 * v29 - 0x220000000000LL;
     }
     v30 = *v28;
     v31 = _InterlockedCompareExchange64(v28, *v28 & 0xFFFFFF0000000000uLL, *v28);
@@ -577,23 +576,23 @@ LABEL_42:
     v44 = *(_QWORD *)(v99 + 40);
     v120 = 0LL;
     v121 = v44;
-    v124 = 0LL;
-    v125 = v43 | v44 & 0xFFFFFF0000000000uLL;
+    v124[0] = 0LL;
+    v124[1] = v43 | v44 & 0xFFFFFF0000000000uLL;
     v118 = 0LL;
     v119 = 0LL;
     v122 = 0LL;
     v123 = 0LL;
-    v45 = _InterlockedCompareExchange64((volatile signed __int64 *)(v99 + 40), v125, v44);
-    v125 = v45;
+    v45 = _InterlockedCompareExchange64((volatile signed __int64 *)(v99 + 40), v124[1], v44);
+    v124[1] = v45;
     if ( v121 != v45 )
     {
       do
       {
         v121 = v45;
         v87 = v45;
-        v125 = v43 | v45 & 0xFFFFFF0000000000uLL;
-        v45 = _InterlockedCompareExchange64((volatile signed __int64 *)(v99 + 40), v125, v45);
-        v125 = v45;
+        v124[1] = v43 | v45 & 0xFFFFFF0000000000uLL;
+        v45 = _InterlockedCompareExchange64((volatile signed __int64 *)(v99 + 40), v124[1], v45);
+        v124[1] = v45;
       }
       while ( v87 != v45 );
     }
@@ -615,7 +614,7 @@ LABEL_42:
     }
     v51 = v97;
     v52 = 17;
-    v129 = 17;
+    v128 = 17;
     v53 = v97 & 1;
     if ( (v97 & 1) == 0 )
     {
@@ -635,13 +634,13 @@ LABEL_42:
           while ( *(__int64 *)v105 < 0 );
         }
         while ( _interlockedbittestandset64((volatile signed __int32 *)v105, 0x3FuLL) );
-        v4 = v126;
-        v52 = v129;
+        v4 = v125;
+        v52 = v128;
       }
       else
       {
         v52 = MiLockPageInline(v99);
-        v129 = v52;
+        v128 = v52;
       }
       v51 = v97;
       v42 = v99;
@@ -662,7 +661,7 @@ LABEL_67:
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v46 + 24), 0x3FuLL) );
       v53 = v97 & 1;
       v42 = v99;
-      v52 = v129;
+      v52 = v128;
       v51 = v97;
     }
     *(_QWORD *)(v46 + 24) ^= (*(_QWORD *)(v46 + 24) ^ (*(_QWORD *)(v46 + 24) + 1LL)) & 0x3FFFFFFFFFFFFFFFLL;
@@ -672,7 +671,7 @@ LABEL_67:
       MiChangePageAttribute(v42, v100, 1u);
       v53 = v97 & 1;
       v42 = v99;
-      v52 = v129;
+      v52 = v128;
       v51 = v97;
     }
     *(_BYTE *)(v42 + 35) ^= (*(_BYTE *)(v42 + 35) ^ v49) & 7;
@@ -705,9 +704,9 @@ LABEL_67:
             SchedulerAssist[5] &= v91;
             if ( v92 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               v42 = v99;
-              v52 = v129;
+              v52 = v128;
             }
             v51 = v97;
           }
@@ -747,7 +746,7 @@ LABEL_266:
       {
         _InterlockedExchangeAdd64((volatile signed __int64 *)&Process[1].Affinity.StaticBitmap[13], 1uLL);
       }
-      MiLockAndDecrementShareCount(v99, 0);
+      MiLockAndDecrementShareCount((struct _KTHREAD *)v99, 0);
       if ( v114
         && (__int64)(v7 << 25) >> 16 == *(_QWORD *)(v114[1] + 16LL * v114[3]) + (v114[4] << 12)
         && *(_BYTE *)v114 != 5 )
@@ -786,7 +785,7 @@ LABEL_99:
     v15 = v102;
     v24 = v104 + 1;
     v104 = v24;
-    if ( v24 >= v128 )
+    if ( v24 >= v127 )
     {
       v62 = 273;
       goto LABEL_101;
@@ -900,13 +899,13 @@ LABEL_92:
     __incgsdword(0x2E9Cu);
     goto LABEL_99;
   }
-  v94 = 48 * (*(_QWORD *)(v99 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-  LODWORD(v128) = 0;
+  v94 = (struct _KTHREAD *)(48 * (*(_QWORD *)(v99 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL);
+  LODWORD(v127) = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)v105, 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v128);
+      KeYieldProcessorEx(&v127);
     }
     while ( *(__int64 *)v105 < 0 );
   }
@@ -917,7 +916,7 @@ LABEL_92:
   _InterlockedAnd64(v105, 0x7FFFFFFFFFFFFFFFuLL);
   MiLockAndDecrementShareCount(v94, 0);
   v62 = -1073741801;
-  MiFreePageChain(v127);
+  MiFreePageChain(v126);
   if ( (v61 & 4) != 0 )
   {
     --*(_WORD *)(v4[1] + 66LL);
@@ -972,12 +971,12 @@ LABEL_102:
     v111 = v69;
     v70 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v111) >> 12) & 0xFFFFFFFFFFLL)
         - 0x220000000000LL;
-    LODWORD(v126) = 0;
+    LODWORD(v125) = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v70 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v126);
+        KeYieldProcessorEx(&v125);
       }
       while ( *(__int64 *)(v70 + 24) < 0 );
     }

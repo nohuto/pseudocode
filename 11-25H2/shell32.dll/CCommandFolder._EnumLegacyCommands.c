@@ -34,8 +34,8 @@ __int64 __fastcall CCommandFolder::_EnumLegacyCommands(CCommandFolder *this, str
     {
       appended = CCommandFolder::_AppendLegacyCommands(this, v6[0]);
     }
-    SafeRelease<IViewSettings>((__int64 *)&v6[1]);
-    SafeRelease<IViewSettings>((__int64 *)v6);
+    SafeRelease<IViewSettings>((IUnknown *)&v6[1]);
+    SafeRelease<IViewSettings>((IUnknown *)v6);
   }
   return (unsigned int)appended;
 }

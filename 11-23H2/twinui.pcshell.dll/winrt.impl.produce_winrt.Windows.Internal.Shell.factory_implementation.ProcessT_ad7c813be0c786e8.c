@@ -23,7 +23,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::factory
   }
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v6,
-    (_QWORD *)v3);
+    (RTL_SRWLOCK *)v3);
   v4 = v6;
   v6 = 0LL;
   *a2 = v4;

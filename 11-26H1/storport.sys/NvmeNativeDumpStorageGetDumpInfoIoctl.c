@@ -14,13 +14,13 @@
  *     NvmeNativeDumpFreeDumpDriverInfo
  */
 
-__int64 __fastcall NvmeNativeDumpStorageGetDumpInfoIoctl(__int64 a1, __int64 a2)
+__int64 __fastcall NvmeNativeDumpStorageGetDumpInfoIoctl(__int64 a1, PIRP a2)
 {
   int v2; // ebx
-  __int64 *v5; // rsi
+  $D0FC26AD9CAE40933DDB9D7327FA6B34 *v5; // rsi
   int v6; // r15d
-  _BYTE *v7; // rsi
-  __int64 v8; // rsi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rsi
+  __int64 Parameters; // rsi
   char *v9; // r8
   _QWORD *v10; // rdx
   _QWORD *v11; // rax
@@ -35,7 +35,7 @@ __int64 __fastcall NvmeNativeDumpStorageGetDumpInfoIoctl(__int64 a1, __int64 a2)
   bool v20; // zf
   unsigned __int64 v21; // rcx
   __int64 v22; // rdx
-  int *v23; // rax
+  int *Information; // rax
   const EVENT_DESCRIPTOR *v24; // rdx
   __int64 v25; // rdx
   _BYTE *v26; // r9
@@ -72,28 +72,28 @@ __int64 __fastcall NvmeNativeDumpStorageGetDumpInfoIoctl(__int64 a1, __int64 a2)
   v48 = 0;
   v49[0] = 0;
   DbgPrintEx(0x59u, 2u, "\n*\n* NvmeNativeDumpStorageGetDumpInfoIoctl\n*\n\n");
-  v5 = (__int64 *)(a2 + 184);
+  v5 = &a2->Tail.Overlay.64;
   if ( g_Bailout )
   {
     v6 = -1073741637;
     goto LABEL_30;
   }
-  v7 = (_BYTE *)*v5;
-  *(_QWORD *)(a2 + 56) = 0LL;
-  if ( *(_BYTE *)(a2 + 64) )
+  CurrentStackLocation = v5->CurrentStackLocation;
+  a2->IoStatus.Information = 0LL;
+  if ( a2->RequestorMode )
   {
     v6 = -1073741790;
 LABEL_5:
-    v5 = (__int64 *)(a2 + 184);
+    v5 = &a2->Tail.Overlay.64;
     goto LABEL_30;
   }
-  if ( *((_DWORD *)v7 + 4) < 0x48u )
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x48 )
   {
     v6 = -1073741789;
     goto LABEL_5;
   }
-  v8 = *((_QWORD *)v7 + 4);
-  if ( *(_DWORD *)v8 != 72 )
+  Parameters = (__int64)CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  if ( *(_DWORD *)Parameters != 72 )
   {
     v6 = -1073741811;
     goto LABEL_5;
@@ -101,7 +101,14 @@ LABEL_5:
   v6 = NvmeNativeDumpCreateDumpDiskInfo(a1, &Guid);
   if ( v6 >= 0 )
   {
-    v6 = NvmeNativeDumpCreateDumpAdapterInfo(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 128LL), a1, v8, &v50, &v48, &v51, v49);
+    v6 = NvmeNativeDumpCreateDumpAdapterInfo(
+           *(_QWORD *)(*(_QWORD *)(a1 + 16) + 128LL),
+           a1,
+           Parameters,
+           &v50,
+           &v48,
+           &v51,
+           v49);
     if ( v6 < 0 )
     {
       v19 = v50;
@@ -112,16 +119,16 @@ LABEL_5:
       v9 = v51;
       if ( !v49[0] )
       {
-        v10 = *(_QWORD **)(v8 + 64);
+        v10 = *(_QWORD **)(Parameters + 64);
         v11 = v51 + 8;
-        if ( *v10 != v8 + 56 )
+        if ( *v10 != Parameters + 56 )
         {
           goto LABEL_19;
         }
-        *v11 = v8 + 56;
+        *v11 = Parameters + 56;
         *((_QWORD *)v9 + 2) = v10;
         *v10 = v11;
-        *(_QWORD *)(v8 + 64) = v11;
+        *(_QWORD *)(Parameters + 64) = v11;
       }
       v12 = 0LL;
       v13 = *(_QWORD **)&Guid.Data1;
@@ -130,32 +137,32 @@ LABEL_5:
       *(_QWORD *)(*(_QWORD *)&Guid.Data1 + 64LL) = v9;
       if ( !v48 )
       {
-        v15 = *(_QWORD **)(v8 + 48);
+        v15 = *(_QWORD **)(Parameters + 48);
         v16 = v14 + 1;
-        if ( *v15 != v8 + 40 )
+        if ( *v15 != Parameters + 40 )
         {
           goto LABEL_19;
         }
-        *v16 = v8 + 40;
+        *v16 = Parameters + 40;
         v14[2] = v15;
         *v15 = v16;
-        *(_QWORD *)(v8 + 48) = v16;
+        *(_QWORD *)(Parameters + 48) = v16;
       }
       v13[7] = v14;
-      v17 = *(_QWORD **)(v8 + 32);
+      v17 = *(_QWORD **)(Parameters + 32);
       v18 = v13 + 1;
       v19 = 0LL;
       v50 = 0LL;
-      if ( *v17 != v8 + 24 )
+      if ( *v17 != Parameters + 24 )
       {
 LABEL_19:
         __fastfail(3u);
       }
-      *v18 = v8 + 24;
+      *v18 = Parameters + 24;
       v13[2] = v17;
       *v17 = v18;
-      *(_QWORD *)(v8 + 32) = v18;
-      *(_QWORD *)(v8 + 16) = v13;
+      *(_QWORD *)(Parameters + 32) = v18;
+      *(_QWORD *)(Parameters + 16) = v13;
       *(_QWORD *)&Guid.Data1 = 0LL;
     }
     if ( !v49[0] && v12 )
@@ -167,23 +174,23 @@ LABEL_19:
       NvmeNativeDumpFreeDumpAdapterInfo(&v50);
     }
   }
-  v5 = (__int64 *)(a2 + 184);
+  v5 = &a2->Tail.Overlay.64;
   if ( *(_QWORD *)&Guid.Data1 )
   {
     NvmeNativeDumpFreeDumpDiskInfo((PVOID *)&Guid);
   }
 LABEL_30:
   v20 = StorEtwLoggingEnabled == 0;
-  *(_BYTE *)(a2 + 141) = -84;
-  *(_DWORD *)(a2 + 48) = v6;
+  *((_BYTE *)&a2->Tail.CompletionKey + 21) = -84;
+  a2->IoStatus.Status = v6;
   if ( v20 )
   {
     goto LABEL_96;
   }
   Guid = 0LL;
-  IoGetActivityIdIrp((PIRP)a2, &Guid);
-  v22 = *v5;
-  if ( *(_BYTE *)*v5 == 14 )
+  IoGetActivityIdIrp(a2, &Guid);
+  v22 = (__int64)v5->CurrentStackLocation;
+  if ( v5->CurrentStackLocation->MajorFunction == 14 )
   {
     if ( (byte_1401784B2 & 8) == 0 )
     {
@@ -192,9 +199,9 @@ LABEL_30:
     v24 = &EventNonReadWriteRequestComplete;
     goto LABEL_95;
   }
-  if ( *(_BYTE *)*v5 != 15 )
+  if ( v5->CurrentStackLocation->MajorFunction != 15 )
   {
-    if ( *(_BYTE *)*v5 != 27 )
+    if ( v5->CurrentStackLocation->MajorFunction != 27 )
     {
       goto LABEL_96;
     }
@@ -202,12 +209,12 @@ LABEL_30:
     {
       if ( (byte_1401784B2 & 0x40) != 0 )
       {
-        v23 = *(int **)(a2 + 56);
-        if ( v23 )
+        Information = (int *)a2->IoStatus.Information;
+        if ( Information )
         {
-          v2 = *v23;
+          v2 = *Information;
         }
-        LODWORD(v46) = *(_DWORD *)(a2 + 48);
+        LODWORD(v46) = a2->IoStatus.Status;
         LODWORD(v45) = v2;
         McTemplateK0pqd_EtwWriteTransfer(v21, v22, &Guid, a2, v45, v46);
       }
@@ -219,7 +226,7 @@ LABEL_30:
     }
     v24 = &EventPnpRequestComplete;
 LABEL_95:
-    LODWORD(v45) = *(_DWORD *)(a2 + 48);
+    LODWORD(v45) = a2->IoStatus.Status;
     McTemplateK0pd_EtwWriteTransfer(v21, v24, &Guid, a2, v45);
     goto LABEL_96;
   }
@@ -315,7 +322,7 @@ LABEL_89:
       }
       LOBYTE(v47) = v38;
       LOBYTE(v46) = v40;
-      LODWORD(v45) = *(_DWORD *)(a2 + 48);
+      LODWORD(v45) = a2->IoStatus.Status;
       McTemplateK0pduuuuup_EtwWriteTransfer(v21, v25, &Guid, a2, v45, v46, v47, v28, v29, v30, a2);
     }
     goto LABEL_96;
@@ -412,6 +419,6 @@ LABEL_64:
     }
   }
 LABEL_96:
-  IofCompleteRequest((PIRP)a2, 0);
+  IofCompleteRequest(a2, 0);
   return (unsigned int)v6;
 }

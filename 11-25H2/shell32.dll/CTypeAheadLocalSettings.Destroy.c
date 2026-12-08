@@ -22,7 +22,7 @@ void __fastcall CTypeAheadLocalSettings::Destroy(LPVOID *a1)
   {
     do
     {
-      SafeRelease<IViewSettings>((__int64 *)a1[4] + v2);
+      SafeRelease<IViewSettings>((IUnknown *)a1[4] + v2);
       v2 = (unsigned int)(v2 + 1);
     }
     while ( (unsigned int)v2 < *((_DWORD *)a1 + 6) );

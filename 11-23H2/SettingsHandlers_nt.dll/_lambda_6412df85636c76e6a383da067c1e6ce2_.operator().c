@@ -23,11 +23,11 @@ __int64 __fastcall lambda_6412df85636c76e6a383da067c1e6ce2_::operator()(__int64 
   _BYTE v10[96]; // [rsp+40h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+5Fh]
   char v12; // [rsp+B0h] [rbp+67h] BYREF
-  __int64 v13; // [rsp+B8h] [rbp+6Fh] BYREF
+  RTL_SRWLOCK v13; // [rsp+B8h] [rbp+6Fh] BYREF
 
-  v13 = **(_QWORD **)a1;
+  v13.Ptr = **(PVOID **)a1;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
-  IsAppxTheme = ThemeAppModelWrapper::IsAppxTheme(&v13, &v12);
+  IsAppxTheme = ThemeAppModelWrapper::IsAppxTheme((__int64 *)&v13, &v12);
   v4 = IsAppxTheme;
   if ( IsAppxTheme >= 0 )
   {

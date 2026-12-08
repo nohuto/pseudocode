@@ -31,7 +31,7 @@ __int64 __fastcall CTempAppVisualFinderByView::Compare(
     v5 = v10;
     v9 = 0LL;
     v6 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v10 + 48LL);
-    v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v9);
+    v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v9);
     if ( v6(v5, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v7) >= 0 && v9 )
     {
       v4 = SHIsSameObject(v9, *a1) - 1;

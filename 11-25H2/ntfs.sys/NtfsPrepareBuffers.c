@@ -85,8 +85,7 @@ __int64 __fastcall NtfsPrepareBuffers(
   }
   if ( (*(_DWORD *)(a1 + 12) & 1) == 0 )
   {
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 793777LL);
-    JUMPOUT(0x1401F39EELL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 793777LL);
   }
   if ( v8 || *(_BYTE *)(a8 + 109) )
   {
@@ -114,7 +113,7 @@ __int64 __fastcall NtfsPrepareBuffers(
   if ( v19 )
   {
 LABEL_19:
-    v16 = NtfsPlanComplexIoRuns(a1, (__int64)a2, v10, v29, v15, a6, (unsigned int *)a7, a8);
+    v16 = NtfsPlanComplexIoRuns(a1, a2, v10, v29, v15, a6, (unsigned int *)a7, a8);
   }
   else
   {
@@ -131,8 +130,7 @@ LABEL_7:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000009A, 0xC1D4Au);
       }
-      NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 793930LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000009A, 0LL, 0LL, 793930LL);
     }
     if ( a2->IoStatus.Status >= 0 )
     {

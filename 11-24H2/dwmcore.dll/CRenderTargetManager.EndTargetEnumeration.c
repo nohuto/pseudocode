@@ -24,28 +24,28 @@
 void __fastcall CRenderTargetManager::EndTargetEnumeration(CRenderTargetManager *this)
 {
   __int64 **v1; // rdi
-  int (__fastcall ****v3)(_QWORD, GUID *, __int64 *); // rbp
-  int (__fastcall ****v4)(_QWORD, GUID *, __int64 *); // r15
+  struct ID3D11Texture2D **v3; // rbp
+  struct ID3D11Texture2D **v4; // r15
   __int64 *v5; // rdx
   const __m128i *v6; // rcx
-  int (__fastcall ***v7)(_QWORD, GUID *, __int64 *); // r14
-  _QWORD *v8; // rax
-  _QWORD *i; // rbx
-  _QWORD *v10; // rdx
-  int (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // rcx
+  struct ID3D11Texture2D *v7; // r14
+  struct ID3D11Texture2D **v8; // rax
+  struct ID3D11Texture2D **i; // rbx
+  struct ID3D11Texture2D **v10; // rdx
+  struct ID3D11Texture2D *v11; // rcx
   __int64 v12; // rcx
-  _QWORD *v13; // rax
+  struct ID3D11Texture2D **v13; // rax
   struct CComposition *v14; // rcx
   int v15; // r8d
   __m128i *trivial_8; // rax
   __m128i *v17; // r8
-  int (__fastcall ***v18)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+8h] BYREF
+  struct ID3D11Texture2D *v18; // [rsp+50h] [rbp+8h] BYREF
   __int64 v19; // [rsp+58h] [rbp+10h] BYREF
 
   v1 = (__int64 **)((char *)this + 160);
   *((_BYTE *)this + 744) = 0;
-  v3 = (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 21);
-  v4 = (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 20);
+  v3 = (struct ID3D11Texture2D **)*((_QWORD *)this + 21);
+  v4 = (struct ID3D11Texture2D **)*((_QWORD *)this + 20);
   if ( v4 == v3 )
   {
     goto LABEL_2;
@@ -79,27 +79,33 @@ void __fastcall CRenderTargetManager::EndTargetEnumeration(CRenderTargetManager 
       {
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           v1[1]++,
-          (__int64)v7);
+          v7);
       }
       goto LABEL_8;
     }
     v18 = 0LL;
-    if ( (**v7)(v7, &GUID_246c9be3_da00_417e_8eb0_aefc3aebe2a9, (__int64 *)&v18) < 0 )
+    if ( ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, struct ID3D11Texture2D **))v7->lpVtbl->QueryInterface)(
+           v7,
+           &GUID_246c9be3_da00_417e_8eb0_aefc3aebe2a9,
+           &v18) < 0 )
     {
-      v8 = (_QWORD *)*((_QWORD *)this + 11);
-      for ( i = (_QWORD *)*((_QWORD *)this + 10); ; ++i )
+      v8 = (struct ID3D11Texture2D **)*((_QWORD *)this + 11);
+      for ( i = (struct ID3D11Texture2D **)*((_QWORD *)this + 10); ; ++i )
       {
         v10 = i;
-        if ( i == v8 || (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*i == v7 )
+        if ( i == v8 || *i == v7 )
         {
           break;
         }
       }
       if ( i != v8 )
       {
-        v11 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*i;
+        v11 = *i;
         v19 = 0LL;
-        if ( (**v11)(v11, &GUID_3426b083_3cb1_4ffc_9ad5_931f482bb72e, &v19) >= 0 )
+        if ( ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, __int64 *))v11->lpVtbl->QueryInterface)(
+               v11,
+               &GUID_3426b083_3cb1_4ffc_9ad5_931f482bb72e,
+               &v19) >= 0 )
         {
           *((_BYTE *)this + 750) = 1;
         }
@@ -116,14 +122,14 @@ void __fastcall CRenderTargetManager::EndTargetEnumeration(CRenderTargetManager 
 LABEL_21:
       if ( v12 )
       {
-        (*(void (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v12 + 16LL))(v12, v10);
+        (*(void (__fastcall **)(__int64, struct ID3D11Texture2D **))(*(_QWORD *)v12 + 16LL))(v12, v10);
       }
       goto LABEL_8;
     }
-    v13 = (_QWORD *)*((_QWORD *)this + 4);
-    v10 = (_QWORD *)*((_QWORD *)this + 3);
+    v13 = (struct ID3D11Texture2D **)*((_QWORD *)this + 4);
+    v10 = (struct ID3D11Texture2D **)*((_QWORD *)this + 3);
     v12 = (__int64)v18;
-    while ( v10 != v13 && (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*v10 != v18 )
+    while ( v10 != v13 && *v10 != v18 )
     {
       ++v10;
     }
@@ -133,7 +139,7 @@ LABEL_21:
     }
     v14 = g_pComposition;
     v15 = CCommonRegistryData::m_compositorClockPolicy;
-    if ( *v10 == *(_QWORD *)this )
+    if ( *v10 == *(struct ID3D11Texture2D **)this )
     {
       *(_QWORD *)this = 0LL;
       if ( !v15 )
@@ -141,7 +147,7 @@ LABEL_21:
         *((_BYTE *)v14 + 6508) = 1;
       }
     }
-    if ( *v10 == *((_QWORD *)this + 1) )
+    if ( *v10 == *((struct ID3D11Texture2D **)this + 1) )
     {
       *((_QWORD *)this + 1) = 0LL;
       if ( v15 == 1 )

@@ -35,7 +35,7 @@ char __fastcall Command_HandleCommandCompletionEvent(__int64 a1, __int64 a2)
   __int64 v12; // rsi
   GUID *v13; // r8
   char *v14; // rdi
-  _QWORD *v15; // rsi
+  __int64 v15; // rsi
   int v16; // ecx
   __int64 v17; // rax
   char **v18; // rcx
@@ -124,7 +124,7 @@ char __fastcall Command_HandleCommandCompletionEvent(__int64 a1, __int64 a2)
       v9 = *(char **)v9;
     }
     v14 = *v8;
-    v15 = (_QWORD *)(a1 + 96);
+    v15 = a1 + 96;
     while ( v14 != (char *)v8 )
     {
       if ( *((_DWORD *)v14 + 4) != 2 )
@@ -191,9 +191,9 @@ LABEL_31:
       *(_QWORD *)v19 = v14;
       v27 = *(_QWORD **)(a1 + 96);
       v36 = v14;
-      if ( v27 != v15 )
+      if ( v27 != (_QWORD *)v15 )
       {
-        if ( (_QWORD *)v27[1] != v15 )
+        if ( v27[1] != v15 )
         {
           goto LABEL_31;
         }

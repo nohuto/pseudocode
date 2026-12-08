@@ -7,27 +7,27 @@
  *     WPP_RECORDER_AND_TRACE_SF_dddds
  */
 
-__int64 __fastcall anonymous_namespace_::FitRectToWorkArea(int *a1, unsigned int *a2, char a3)
+__int64 __fastcall anonymous_namespace_::FitRectToWorkArea(int *a1, RECT *a2, char a3)
 {
   char v3; // di
   char v6; // r15
   char v7; // r12
-  unsigned int v8; // ebp
-  unsigned int v9; // ebx
-  unsigned int v10; // edi
-  unsigned int v11; // esi
+  LONG bottom; // ebp
+  LONG right; // ebx
+  LONG top; // edi
+  LONG left; // esi
   void *v12; // r9
   const char *v13; // rax
-  signed int v14; // r8d
-  signed int v15; // r10d
-  signed int v16; // r9d
-  signed int v17; // edx
-  signed int v18; // ecx
-  signed int v19; // r11d
+  int v14; // r8d
+  LONG v15; // r10d
+  int v16; // r9d
+  int v17; // edx
+  int v18; // ecx
+  int v19; // r11d
   int v20; // ebx
   __int64 result; // rax
-  signed int v22; // r9d
-  signed int v23; // ecx
+  LONG v22; // r9d
+  LONG v23; // ecx
   __int64 v24; // [rsp+20h] [rbp-78h]
   __int64 v25; // [rsp+28h] [rbp-70h]
   __int64 v26; // [rsp+30h] [rbp-68h]
@@ -45,21 +45,34 @@ __int64 __fastcall anonymous_namespace_::FitRectToWorkArea(int *a1, unsigned int
   }
   if ( v7 || v6 )
   {
-    v8 = a2[3];
-    v9 = a2[2];
-    v10 = a2[1];
-    v11 = *a2;
+    bottom = a2->bottom;
+    right = a2->right;
+    top = a2->top;
+    left = a2->left;
     v12 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 56744);
     v13 = "true";
     if ( !a3 )
     {
       v13 = "false";
     }
-    WPP_RECORDER_AND_TRACE_SF_dddds(WPP_GLOBAL_Control->Logger, v7, v6, v12, v24, v25, v26, v27, v11, v10, v9, v8, v13);
+    WPP_RECORDER_AND_TRACE_SF_dddds(
+      WPP_GLOBAL_Control->Logger,
+      v7,
+      v6,
+      v12,
+      v24,
+      v25,
+      v26,
+      v27,
+      left,
+      top,
+      right,
+      bottom,
+      v13);
     v3 = a3;
   }
   v14 = a1[2];
-  v15 = a2[2];
+  v15 = a2->right;
   v16 = a1[3];
   v17 = v16;
   v18 = a1[1];
@@ -73,7 +86,7 @@ __int64 __fastcall anonymous_namespace_::FitRectToWorkArea(int *a1, unsigned int
     a1[1] = v18;
   }
   v20 = *a1;
-  result = *a2;
+  result = (unsigned int)a2->left;
   if ( *a1 < (int)result )
   {
     *a1 = result;
@@ -85,7 +98,7 @@ __int64 __fastcall anonymous_namespace_::FitRectToWorkArea(int *a1, unsigned int
     a1[2] = v14;
     v19 = v18;
   }
-  v22 = a2[3];
+  v22 = a2->bottom;
   if ( v17 > v22 )
   {
     a1[2] = v14;
@@ -94,7 +107,7 @@ __int64 __fastcall anonymous_namespace_::FitRectToWorkArea(int *a1, unsigned int
     v17 = v22;
     a1[1] = v19;
   }
-  v23 = a2[1];
+  v23 = a2->top;
   if ( v19 < v23 )
   {
     a1[2] = v14;

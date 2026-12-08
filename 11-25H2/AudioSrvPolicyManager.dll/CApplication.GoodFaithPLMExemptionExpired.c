@@ -23,12 +23,12 @@ __int64 __fastcall CApplication::GoodFaithPLMExemptionExpired(CApplication *this
     *((_DWORD *)this + 160) = 0;
     *((_DWORD *)this + 161) = 1;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x15u,
       &WPP_779210261cfa344ddffcdd5800459f11_Traceguids,
       *((const wchar_t **)this + 3));

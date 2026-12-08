@@ -104,7 +104,13 @@ __int64 __fastcall KiTraceLogHeteroRundown(__int64 a1)
       v72 = 4LL;
       v27 = PpmHeteroMultiCoreClassesEnabled != 0;
       v71 = &v27;
-      tlgWriteTransfer_EtwWriteTransfer(a1, byte_14004A9C5, 0LL, 0LL, 7, v62);
+      tlgWriteTransfer_EtwWriteTransfer(
+        a1,
+        (unsigned __int8 *)byte_14004A9C5,
+        0LL,
+        0LL,
+        7u,
+        (PEVENT_DATA_DESCRIPTOR)v62);
     }
     v39[0] = "KHeteroCpuPolicyAll";
     v39[1] = "KHeteroCpuPolicyLarge";

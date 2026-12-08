@@ -20,7 +20,7 @@ __int64 __fastcall NtfsReadBootSector(_LIST_ENTRY *a1, _IRP *a2, __int64 a3, PVO
   _MDL *Mdl; // rax
   _MDL *v11; // r13
   int i; // esi
-  int Status; // eax
+  NTSTATUS Status; // eax
   __int64 v14; // rcx
   __int64 v16; // [rsp+20h] [rbp-E8h]
   ULONG64 BytesRead; // [rsp+30h] [rbp-D8h]
@@ -74,7 +74,7 @@ __int64 __fastcall NtfsReadBootSector(_LIST_ENTRY *a1, _IRP *a2, __int64 a3, PVO
       NtfsWaitOnIo((__int64)a1, a2, 0LL);
       a2->IoStatus.Information = 0LL;
       Status = a2->IoStatus.Status;
-      if ( Status == -2147483626 )
+      if ( Status == STATUS_VERIFY_REQUIRED )
       {
         LODWORD(v16) = *(_DWORD *)(a3 + 364);
         v18 = NtfsPerformVerifyDiskRead((__int64)a1, a3, VirtualAddress, v9, v16);
@@ -95,7 +95,7 @@ __int64 __fastcall NtfsReadBootSector(_LIST_ENTRY *a1, _IRP *a2, __int64 a3, PVO
         a2->IoStatus.Status = 0;
         Status = 0;
       }
-      else if ( Status == -1071579136 || Status == -1071579096 )
+      else if ( Status == STATUS_FVE_LOCKED_VOLUME || Status == STATUS_FVE_CONV_RECOVERY_FAILED )
       {
         break;
       }

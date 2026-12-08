@@ -52,7 +52,7 @@ void __fastcall StartupNotification::ShowStartupAppNotification(
   unsigned __int16 *v24[3]; // [rsp+B8h] [rbp+Fh] BYREF
   unsigned __int16 *v25[6]; // [rsp+D0h] [rbp+27h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
-  __int64 *v27; // [rsp+110h] [rbp+67h] BYREF
+  const unsigned __int16 *v27; // [rsp+110h] [rbp+67h] BYREF
   int v28; // [rsp+120h] [rbp+77h] BYREF
   __int64 (__fastcall ***v29)(_QWORD, void *, __int64 *); // [rsp+128h] [rbp+7Fh] BYREF
 
@@ -63,13 +63,13 @@ void __fastcall StartupNotification::ShowStartupAppNotification(
   }
   if ( (unsigned int)dword_180955738 > 5 )
   {
-    v27 = (__int64 *)a1;
+    v27 = a1;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
       (__int64)&dword_180955738,
       byte_1808953FB,
       0LL,
       v6,
-      (const WCHAR **)&v27);
+      &v27);
   }
   v28 = 5;
   v15 = (unsigned int *)&v28;
@@ -103,7 +103,7 @@ void __fastcall StartupNotification::ShowStartupAppNotification(
     v23 = 0LL;
     v7 = (**v21)(v21, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlElement>, &v16);
     winrt::check_hresult((signed int *)&v27, v7, (unsigned int *)&v22);
-    v27 = v16;
+    v27 = (const unsigned __int16 *)v16;
   }
   else
   {
@@ -112,13 +112,13 @@ void __fastcall StartupNotification::ShowStartupAppNotification(
   winrt::param::hstring::hstring((winrt::param::hstring *)v14, L"ms-settings:startupapps");
   winrt::param::hstring::hstring((winrt::param::hstring *)&v22, L"launch");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlElement<winrt::Windows::Data::Xml::Dom::IXmlElement>::SetAttribute(
-    &v27,
+    (__int64 **)&v27,
     &v22,
     v14);
   winrt::param::hstring::hstring((winrt::param::hstring *)v14, L"protocol");
   winrt::param::hstring::hstring((winrt::param::hstring *)&v22, L"activationType");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlElement<winrt::Windows::Data::Xml::Dom::IXmlElement>::SetAttribute(
-    &v27,
+    (__int64 **)&v27,
     &v22,
     v14);
   winrt::param::hstring::hstring((winrt::param::hstring *)v14, L"text");
@@ -140,7 +140,7 @@ void __fastcall StartupNotification::ShowStartupAppNotification(
   memset(v24, 0, sizeof(v24));
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v25,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0x89Au,
          a1);
   if ( v9 < 0 )
@@ -154,7 +154,7 @@ void __fastcall StartupNotification::ShowStartupAppNotification(
   }
   v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
           (__int64)v24,
-          &_ImageBase,
+          (HMODULE)&_ImageBase,
           0x89Bu);
   if ( v10 < 0 )
   {

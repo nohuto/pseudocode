@@ -9,7 +9,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_6(__int64 a1, __int64 a2, CDummyUnknown *a3)
+__int64 __fastcall BindCtx_AddObjectParam_6(LPBC a1, __int64 a2, CDummyUnknown *a3)
 {
   CDummyUnknown *v4; // rax
   unsigned int v5; // ebx
@@ -20,7 +20,7 @@ __int64 __fastcall BindCtx_AddObjectParam_6(__int64 a1, __int64 a2, CDummyUnknow
   v7 = v4;
   if ( v4 && (v7 = CDummyUnknown::CDummyUnknown(v4)) != 0LL )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, const wchar_t *, CDummyUnknown *))(*(_QWORD *)a1 + 72LL))(
+    v5 = ((__int64 (__fastcall *)(LPBC, const wchar_t *, CDummyUnknown *))a1->lpVtbl->RegisterObjectParam)(
            a1,
            L"GetAsyncHandler",
            v7);

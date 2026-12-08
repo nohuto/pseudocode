@@ -24,26 +24,22 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::Show(HSTRING *this, HSTR
   int v7; // eax
   __int64 v8; // rdx
   HSTRING_HEADER *v9; // rax
-  PCWSTR sourceString; // [rsp+20h] [rbp-50h] BYREF
-  unsigned int v12[2]; // [rsp+28h] [rbp-48h]
-  __int64 v13; // [rsp+30h] [rbp-40h]
-  HSTRING v14; // [rsp+38h] [rbp-38h] BYREF
+  PROPVARIANT sourceString; // [rsp+20h] [rbp-50h] BYREF
+  HSTRING v12; // [rsp+38h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+40h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
 
-  v14 = a2;
+  v12 = a2;
   v4 = CPeopleBarJumpViewExperienceManager::Dismiss((CPeopleBarJumpViewExperienceManager *)this);
   if ( v4 >= 0 )
   {
-    v4 = Microsoft::WRL::Wrappers::HString::Set(this + 39, &v14);
+    v4 = Microsoft::WRL::Wrappers::HString::Set(this + 39, &v12);
     if ( v4 < 0 )
     {
       v5 = 123LL;
       goto LABEL_3;
     }
-    sourceString = 0LL;
-    *(_QWORD *)v12 = 0LL;
-    v13 = 0LL;
+    memset(&sourceString, 0, sizeof(sourceString));
     StringRawBuffer = WindowsGetStringRawBuffer(a2, 0LL);
     v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
            (__int64)&sourceString,
@@ -54,7 +50,10 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::Show(HSTRING *this, HSTR
     if ( v7 >= 0 )
     {
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&sourceString);
-      v9 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, sourceString, v12[0]);
+      v9 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
+             &hstringHeader,
+             *(PCWSTR *)&sourceString.vt,
+             sourceString.ulVal);
       v7 = CSingleViewShellExperience::SetArgs(this + 7, (HSTRING)v9[1].Reserved.Reserved1);
       v4 = v7;
       if ( v7 >= 0 )

@@ -77,7 +77,7 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
   __int64 v21; // [rsp+90h] [rbp-70h]
   __int64 v22[28]; // [rsp+A0h] [rbp-60h] BYREF
   char v23; // [rsp+190h] [rbp+90h]
-  __int64 BugCheckParameter2; // [rsp+198h] [rbp+98h]
+  ULONG_PTR BugCheckParameter2; // [rsp+198h] [rbp+98h]
   __int64 v25; // [rsp+1A0h] [rbp+A0h]
   unsigned __int64 v26; // [rsp+1A8h] [rbp+A8h]
 
@@ -204,7 +204,7 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
         MiManageSubsectionView(v22, (_QWORD *)(BaseLoaderPortion + 160), 4);
       }
       MiUnlockDriverCode(BugCheckParameter3);
-      MiDecommitPages(BugCheckParameter2, v26, v25, 0, 0LL, 32, 0LL, (__int64)&v18);
+      MiDecommitPages(BugCheckParameter2, v26, v25, 0LL, 0LL, 32, 0LL, (__int64)&v18);
       v17 = HIDWORD(v19);
       v16 = DWORD2(v19);
       _InterlockedAdd((volatile signed __int32 *)&stru_140E2D510.UserTime, v18 - DWORD2(v19));

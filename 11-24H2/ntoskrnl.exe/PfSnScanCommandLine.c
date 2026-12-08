@@ -30,7 +30,7 @@ __int64 __fastcall PfSnScanCommandLine(_DWORD *a1, unsigned int *a2, int a3)
   {
     return 3221225865LL;
   }
-  result = PfSnCaptureParamBlockString((__int64)UnsafeProcessParameters, &UnsafeProcessParameters[7], (__int64)v12);
+  result = PfSnCaptureParamBlockString(UnsafeProcessParameters, &UnsafeProcessParameters[7], (__int64)v12);
   if ( (int)result >= 0 )
   {
     v9 = PfSnParsePrefetchParam(v12, &v13);

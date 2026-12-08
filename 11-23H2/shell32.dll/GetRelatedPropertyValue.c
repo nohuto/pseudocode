@@ -11,7 +11,12 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall GetRelatedPropertyValue(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, _DWORD *a5)
+__int64 __fastcall GetRelatedPropertyValue(
+        __int64 a1,
+        struct IPropertyDescriptionRelatedPropertyInfo *a2,
+        __int64 a3,
+        _QWORD *a4,
+        _DWORD *a5)
 {
   int PropertyValue; // ebx
   __int64 v9; // [rsp+30h] [rbp-30h] BYREF
@@ -23,7 +28,7 @@ __int64 __fastcall GetRelatedPropertyValue(__int64 a1, __int64 a2, __int64 a3, _
     *a5 = 0;
   }
   v9 = 0LL;
-  PropertyValue = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)a2 + 192LL))(
+  PropertyValue = ((__int64 (__fastcall *)(struct IPropertyDescriptionRelatedPropertyInfo *, __int64, GUID *, __int64 *))a2->lpVtbl->GetRelatedProperty)(
                     a2,
                     a3,
                     &GUID_6f79d558_3e96_4549_a1d1_7d75d2288814,
@@ -31,7 +36,7 @@ __int64 __fastcall GetRelatedPropertyValue(__int64 a1, __int64 a2, __int64 a3, _
   if ( PropertyValue >= 0 )
   {
     memset(&pvar, 0, sizeof(pvar));
-    PropertyValue = GetPropertyValue(a1, v9, (__int64)&pvar);
+    PropertyValue = GetPropertyValue((struct IPropertyStoreCache *)a1, v9, &pvar);
     if ( PropertyValue >= 0 )
     {
       PropertyValue = (*(__int64 (__fastcall **)(__int64, PROPVARIANT *, _QWORD, _QWORD *))(*(_QWORD *)v9 + 176LL))(

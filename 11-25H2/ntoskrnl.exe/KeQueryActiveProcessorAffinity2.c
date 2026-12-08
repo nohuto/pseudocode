@@ -9,31 +9,31 @@
  *     <none>
  */
 
-__int64 __fastcall KeQueryActiveProcessorAffinity2(__int64 a1)
+__int64 __fastcall KeQueryActiveProcessorAffinity2(struct _KAFFINITY_EX *a1)
 {
-  unsigned __int16 v1; // dx
+  unsigned __int16 Size; // dx
   unsigned __int16 v3; // r9
   unsigned __int16 v4; // dx
   __int64 v5; // rcx
   __int64 v6; // rax
 
-  v1 = *(_WORD *)(a1 + 2);
-  v3 = v1;
-  if ( (unsigned __int16)KeActiveProcessors <= v1 )
+  Size = a1->Size;
+  v3 = Size;
+  if ( (unsigned __int16)KeActiveProcessors <= Size )
   {
     v3 = KeActiveProcessors;
   }
-  *(_WORD *)(a1 + 2) = v1;
+  a1->Size = Size;
   v4 = 0;
-  *(_WORD *)a1 = v3;
-  for ( *(_DWORD *)(a1 + 4) = 0; v4 < v3; *(_QWORD *)(a1 + 8 * v5 + 8) = *((_QWORD *)&KeActiveProcessors + v5 + 1) )
+  a1->Count = v3;
+  for ( a1->Reserved = 0; v4 < v3; a1->Bitmap[v5] = *((_QWORD *)&KeActiveProcessors + v5 + 1) )
   {
     v5 = v4++;
   }
-  while ( v4 < *(_WORD *)(a1 + 2) )
+  while ( v4 < a1->Size )
   {
     v6 = v4++;
-    *(_QWORD *)(a1 + 8 * v6 + 8) = 0LL;
+    a1->Bitmap[v6] = 0LL;
   }
   return (unsigned int)KeNumberProcessors_0;
 }

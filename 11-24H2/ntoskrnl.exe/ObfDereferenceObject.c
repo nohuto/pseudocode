@@ -656,7 +656,7 @@ LONG_PTR __stdcall ObfDereferenceObject(PVOID Object)
   v1 = (char *)Object - 48;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)v1);
+    ObpPushStackInfo((LIST_ENTRY *)v1, 0, 1u, 0x746C6644u);
   }
   v3 = _InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL);
   v4 = v3 <= 1;

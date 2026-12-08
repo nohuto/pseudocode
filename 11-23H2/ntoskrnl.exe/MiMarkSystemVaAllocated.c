@@ -19,14 +19,14 @@ __int64 __fastcall MiMarkSystemVaAllocated(int a1, __int64 a2, __int64 a3, int a
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rbx
   __int64 *v10; // rax
-  __int64 *v11; // rsi
+  _RTL_BITMAP_EX *v11; // rsi
   unsigned __int64 v12; // rbp
   unsigned __int64 v14; // rbx
   unsigned __int64 v15; // r8
-  __int64 v16; // rcx
-  __int64 *v17; // rdx
-  __int64 v18; // r9
-  __int64 *v19; // r8
+  unsigned __int64 *Buffer; // rcx
+  unsigned __int64 *v17; // rdx
+  unsigned __int64 v18; // r9
+  unsigned __int64 *v19; // r8
   bool v20; // zf
   bool i; // zf
   unsigned __int64 OldIrql; // rbx
@@ -42,7 +42,7 @@ __int64 __fastcall MiMarkSystemVaAllocated(int a1, __int64 a2, __int64 a3, int a
   v8 = (a3 - a2) >> 3;
   v9 = a2 << 25 >> 16 << 25 >> 16;
   v10 = MiSystemVaToDynamicBitmap(a1);
-  v11 = v10;
+  v11 = (_RTL_BITMAP_EX *)v10;
   v12 = v10[4];
   if ( v9 < v12 )
   {
@@ -53,12 +53,12 @@ __int64 __fastcall MiMarkSystemVaAllocated(int a1, __int64 a2, __int64 a3, int a
   if ( a5 )
   {
     v15 = v14 + v8 - 1;
-    if ( v15 >= *v11
-      && (v15 >= v11[2]
+    if ( v15 >= v11->SizeOfBitMap
+      && (v15 >= v11[1].SizeOfBitMap
        || !(unsigned int)MiExtendDynamicBitMap(
-                           v11,
-                           (unsigned __int64 *)v11,
-                           (v15 - *v11 + 0x8000) & 0xFFFFFFFFFFFF8000uLL,
+                           (__int64 *)v11,
+                           &v11->SizeOfBitMap,
+                           (v15 - v11->SizeOfBitMap + 0x8000) & 0xFFFFFFFFFFFF8000uLL,
                            v5,
                            1)) )
     {
@@ -67,22 +67,22 @@ __int64 __fastcall MiMarkSystemVaAllocated(int a1, __int64 a2, __int64 a3, int a
   }
   if ( !a4 )
   {
-    RtlClearBitsEx((__int64)v11, v14, v8);
+    RtlClearBitsEx(v11, v14, v8);
     v8 = -(__int64)v8;
     goto LABEL_25;
   }
-  if ( v14 >= *v11 )
+  if ( v14 >= v11->SizeOfBitMap )
   {
     goto LABEL_6;
   }
   if ( v8 > 1 )
   {
-    if ( *v11 - v14 >= v8 )
+    if ( v11->SizeOfBitMap - v14 >= v8 )
     {
-      v16 = v11[1];
-      v17 = (__int64 *)(v16 + 8 * (v14 >> 6));
+      Buffer = v11->Buffer;
+      v17 = &Buffer[v14 >> 6];
       v18 = *v17;
-      v19 = (__int64 *)(v16 + 8 * ((v14 + v8 - 1) >> 6));
+      v19 = &Buffer[(v14 + v8 - 1) >> 6];
       if ( v17 == v19 )
       {
         v20 = (v18 & (0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v8) << v14)) == 0;
@@ -108,16 +108,16 @@ LABEL_6:
     v7 = 0;
     goto LABEL_26;
   }
-  if ( v8 != 1 || _bittest64((const signed __int64 *)(v11[1] + 8 * (v14 >> 6)), v14 & 0x3F) )
+  if ( v8 != 1 || _bittest64((const signed __int64 *)&v11->Buffer[v14 >> 6], v14 & 0x3F) )
   {
     goto LABEL_6;
   }
 LABEL_23:
-  RtlSetBitsEx((__int64)v11, v14, v8);
+  RtlSetBitsEx(v11, v14, v8);
 LABEL_25:
   _InterlockedExchangeAdd64(&MiState[v5 + 2521], v8);
 LABEL_26:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -134,7 +134,7 @@ LABEL_26:
       SchedulerAssist[5] &= v26;
       if ( v20 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -243,7 +243,7 @@ char __fastcall KiDispatchException(int *Source, volatile void *a2, __int64 a3, 
           }
           v23 = CurrentPrcb;
 LABEL_91:
-          LOBYTE(v11) = KiRemoveSystemWorkPriorityKick(v23);
+          KiRemoveSystemWorkPriorityKick((__int64)v23);
 LABEL_92:
           _enable();
           return (char)v11;
@@ -305,7 +305,7 @@ LABEL_92:
           while ( v30 != v29 );
           if ( (v29 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v27);
+            KiRemoveSystemWorkPriorityKick((__int64)v27);
           }
         }
         _enable();

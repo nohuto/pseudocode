@@ -32,7 +32,7 @@ __int64 __fastcall DxgkGetDisplayConfigBufferSizes(__int64 a1, int *a2, __int64 
   __int64 v13; // rcx
   __int64 v14; // r8
   int v16; // eax
-  __int64 (__fastcall *v17)(struct DXGADAPTER *, void *); // rbx
+  __int64 (__fastcall *v17)(struct DXGADAPTER *, _DWORD *); // rbx
   struct DXGGLOBAL *Global; // rax
   int v19; // ebx
   int v20; // eax
@@ -108,7 +108,7 @@ LABEL_26:
       }
       if ( v16 == 2 )
       {
-        v17 = (__int64 (__fastcall *)(struct DXGADAPTER *, void *))CalcActivePathDisplayConfigBufferSizeCallback;
+        v17 = CalcActivePathDisplayConfigBufferSizeCallback;
         goto LABEL_22;
       }
       if ( v16 != 4 )

@@ -104,7 +104,7 @@ LABEL_16:
       *((_DWORD *)Pool2 + 7) = -2147483646;
       *((_DWORD *)Pool2 + 8) = a1;
       *((_DWORD *)Pool2 + 9) = 12;
-      *(_OWORD *)(Pool2 + 40) = DEVICE_DRIVER_NOTIFY_TYPE_GUID;
+      *(GUID *)(Pool2 + 40) = DEVICE_DRIVER_NOTIFY_TYPE_GUID;
       *((_DWORD *)Pool2 + 16) = 7;
       *((_DWORD *)Pool2 + 18) = 80;
       *((_QWORD *)*a2 + 2) = Pool2 + 88;

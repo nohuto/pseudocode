@@ -20,11 +20,10 @@ NTSTATUS NtUserRaiseLowerShellWindow(HWND WindowHandle, BOOLEAN SetWithOptions)
   __int64 v7; // rcx
   NTSTATUS v8; // edi
   struct tagWND *v9; // rsi
-  __int64 v10; // rcx
-  __int64 v11; // rbx
+  __int64 v10; // rbx
   __int64 CurrentProcessWin32Process; // rax
-  int v13; // ecx
-  __int64 v14; // rdx
+  int v12; // ecx
+  __int64 v13; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
   v2 = SetWithOptions;
@@ -39,19 +38,19 @@ NTSTATUS NtUserRaiseLowerShellWindow(HWND WindowHandle, BOOLEAN SetWithOptions)
     if ( (v6 & 0xFFFFFFFD) != 0 )
     {
       Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-      v11 = *(_QWORD *)(v4 + 512);
-      if ( !*(_QWORD *)(v11 + 176) )
+      v10 = *(_QWORD *)(v4 + 512);
+      if ( !*(_QWORD *)(v10 + 176) )
       {
         goto LABEL_14;
       }
-      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v10);
+      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
       if ( CurrentProcessWin32Process )
       {
         CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
       }
-      if ( *(_QWORD *)(v11 + 176) == CurrentProcessWin32Process )
+      if ( *(_QWORD *)(v10 + 176) == CurrentProcessWin32Process )
       {
-        if ( *(struct tagWND **)(v11 + 168) == v9 )
+        if ( *(struct tagWND **)(v10 + 168) == v9 )
         {
           if ( v2 )
           {
@@ -67,17 +66,17 @@ NTSTATUS NtUserRaiseLowerShellWindow(HWND WindowHandle, BOOLEAN SetWithOptions)
           }
           v8 = xxxSetWindowPos(v9, v2 == 0, 0, 0, 0, 0, 19);
 LABEL_16:
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
           goto LABEL_17;
         }
-        v13 = 87;
+        v12 = 87;
       }
       else
       {
 LABEL_14:
-        v13 = 5;
+        v12 = 5;
       }
-      UserSetLastError(v13);
+      UserSetLastError(v12);
       goto LABEL_16;
     }
   }

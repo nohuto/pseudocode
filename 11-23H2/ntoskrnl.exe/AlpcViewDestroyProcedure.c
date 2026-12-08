@@ -31,7 +31,7 @@ __int64 __fastcall AlpcViewDestroyProcedure(__int64 a1)
   __int64 *v7; // rdi
   _KPROCESS *v8; // rcx
   void *v9; // rcx
-  volatile signed __int64 *v10; // rbx
+  _EX_RUNDOWN_REF *v10; // rbx
   _OWORD v12[3]; // [rsp+20h] [rbp-48h] BYREF
 
   v1 = 0LL;
@@ -97,8 +97,8 @@ __int64 __fastcall AlpcViewDestroyProcedure(__int64 a1)
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(*v7 + 2048), 0);
     **(_QWORD **)(a1 + 88) = *(_QWORD *)(a1 + 80);
     *(_QWORD *)(*(_QWORD *)(a1 + 80) + 8LL) = *(_QWORD *)(a1 + 88);
-    v10 = (volatile signed __int64 *)(*v7 + 2048);
-    if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    v10 = (_EX_RUNDOWN_REF *)(*v7 + 2048);
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v10);
     }

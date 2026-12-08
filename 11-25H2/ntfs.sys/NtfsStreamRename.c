@@ -98,7 +98,7 @@ __int64 __fastcall NtfsStreamRename(__int64 a1, __int64 a2, __int64 a3, __int64 
       {
         NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, 0xF5016u);
       }
-      goto LABEL_89;
+      goto LABEL_90;
     }
     if ( (v44[0].Length & 2) != 0 )
     {
@@ -110,29 +110,29 @@ __int64 __fastcall NtfsStreamRename(__int64 a1, __int64 a2, __int64 a3, __int64 
           NtfsStatusTraceAndDebugInternal(0LL, 0xC0000024, 0xF5024u);
         }
         Attribute = -1073741788;
-        goto LABEL_90;
+        goto LABEL_91;
       }
     }
     if ( *(_DWORD *)(a4 + 256) != 128 )
     {
       if ( !NtfsStatusDebugFlags )
       {
-LABEL_89:
-        Attribute = -1073741811;
 LABEL_90:
+        Attribute = -1073741811;
+LABEL_91:
         v10 = v36;
-        goto LABEL_91;
+        goto LABEL_92;
       }
       v14 = 1003571;
 LABEL_19:
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, v14);
-      goto LABEL_89;
+      goto LABEL_90;
     }
     if ( !LOWORD(v44[2].Buffer) && (*(_DWORD *)(a3 + 176) & 0x10000000) != 0 )
     {
       if ( !NtfsStatusDebugFlags )
       {
-        goto LABEL_89;
+        goto LABEL_90;
       }
       v14 = 1003583;
       goto LABEL_19;
@@ -171,7 +171,7 @@ LABEL_19:
         {
           if ( !NtfsStatusDebugFlags )
           {
-            goto LABEL_89;
+            goto LABEL_90;
           }
           v14 = 1003678;
           goto LABEL_19;
@@ -180,7 +180,7 @@ LABEL_19:
         {
           if ( !NtfsStatusDebugFlags )
           {
-            goto LABEL_89;
+            goto LABEL_90;
           }
           v14 = 1003689;
           goto LABEL_19;
@@ -213,25 +213,25 @@ LABEL_19:
             NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0xF50C8u);
           }
           Attribute = -1073741790;
-          goto LABEL_90;
+          goto LABEL_91;
         }
         if ( !_bittest16((const signed __int16 *)(v10 + 460), 0xEu) )
         {
-          goto LABEL_56;
+          goto LABEL_57;
         }
         if ( *(_DWORD *)(v10 + 256) != 128 )
         {
-          goto LABEL_56;
+          goto LABEL_57;
         }
         if ( !qword_140099A60 )
         {
-          goto LABEL_56;
+          goto LABEL_57;
         }
         v43[0] = 0LL;
         v40 = 0;
         if ( (int)qword_140099A60(a1, a3, v10 + 264, &v40, v43) < 0 || (unsigned int)(v40 - 1) > 1 )
         {
-          goto LABEL_56;
+          goto LABEL_57;
         }
         if ( !qword_140099A70 )
         {
@@ -240,12 +240,12 @@ LABEL_19:
             NtfsStatusTraceAndDebugInternal(0LL, 0xC0000010, 0xF50F0u);
           }
           Attribute = -1073741808;
-          goto LABEL_90;
+          goto LABEL_91;
         }
         Attribute = qword_140099A70(a1, a3);
         if ( Attribute >= 0 )
         {
-LABEL_56:
+LABEL_57:
           v18 = *(_QWORD *)(a3 + 120);
           if ( v18 )
           {
@@ -337,7 +337,7 @@ LABEL_56:
           NtfsRenameAttributePriv((_LIST_ENTRY *)a1, a4, v10, v20 == 0, *(_WORD *)(a4 + 460));
           NtfsPostUsnChangeWithOverrideOption(a1, a3, 0x200000, 0, 0LL, 0LL, 0LL);
           NtfsCheckpointCurrentTransaction(a1);
-          NtfsUpdateFileTimestampsForModification(a2, a3, a5);
+          NtfsUpdateFileTimestampsForModification((PFILE_OBJECT)a2, a3, a5);
           if ( !v20 || !v21 )
           {
             NtfsUpdateDefaultDataScb(a4, v10);
@@ -346,7 +346,7 @@ LABEL_56:
         }
       }
     }
-LABEL_91:
+LABEL_92:
     if ( v34 )
     {
       NtfsCleanupAttributeContext(v13, v48);
@@ -377,7 +377,7 @@ LABEL_91:
     v25 = *(_DWORD *)(v10 + 200);
     if ( (v25 & 0x20000) == 0 || *(__int64 *)(v10 + 32) >= 0 )
     {
-      goto LABEL_127;
+      goto LABEL_128;
     }
     v26 = 0LL;
     if ( *(__int64 *)(v10 + 464) <= 0 )
@@ -386,7 +386,7 @@ LABEL_91:
     }
     if ( v26 <= *(_QWORD *)(v10 + 40) )
     {
-      goto LABEL_127;
+      goto LABEL_128;
     }
     if ( (v25 & 0x200) != 0 )
     {
@@ -399,7 +399,7 @@ LABEL_91:
       if ( v28 < v26 )
       {
         v29 = (*(_DWORD *)(v10 + 200) & 0x200) == 0;
-        goto LABEL_123;
+        goto LABEL_124;
       }
       if ( *(_QWORD *)(v10 + 40) > v26 )
       {
@@ -414,25 +414,25 @@ LABEL_91:
             }
             *(_QWORD *)(v10 + 464) = v30;
           }
-          goto LABEL_126;
+          goto LABEL_127;
         }
         if ( (v27 & 0x200) == 0 )
         {
-          goto LABEL_125;
+          goto LABEL_126;
         }
         v29 = v28 == v26;
-LABEL_123:
+LABEL_124:
         if ( !v29 )
         {
           v10 = v36;
         }
-LABEL_125:
+LABEL_126:
         *(_QWORD *)(v10 + 464) = v26;
       }
     }
-LABEL_126:
-    *(_QWORD *)(v10 + 40) = v26;
 LABEL_127:
+    *(_QWORD *)(v10 + 40) = v26;
+LABEL_128:
     *(_QWORD *)(v10 + 32) = 0LL;
     if ( (*(_DWORD *)(v10 + 200) & 0x200) != 0 )
     {
@@ -441,12 +441,12 @@ LABEL_127:
     v31 = *(_DWORD *)(v10 + 200);
     if ( (v31 & 0x20000) == 0 )
     {
-      goto LABEL_141;
+      goto LABEL_142;
     }
     v32 = *(_QWORD *)(v10 + 464);
     if ( v32 < 0 )
     {
-      goto LABEL_131;
+      goto LABEL_132;
     }
     if ( *(__int64 *)(v10 + 40) > 0 )
     {
@@ -454,26 +454,26 @@ LABEL_127:
       {
         if ( (v31 & 0x200) == 0 )
         {
-LABEL_140:
+LABEL_141:
           *(_QWORD *)(v10 + 464) = 0LL;
-          goto LABEL_141;
+          goto LABEL_142;
         }
         v33 = v32 == 0;
-LABEL_138:
+LABEL_139:
         if ( !v33 )
         {
           v10 = v36;
         }
-        goto LABEL_140;
+        goto LABEL_141;
       }
       if ( v32 > 0 )
       {
-LABEL_131:
+LABEL_132:
         v33 = (*(_DWORD *)(v10 + 200) & 0x200) == 0;
-        goto LABEL_138;
+        goto LABEL_139;
       }
     }
-LABEL_141:
+LABEL_142:
     *(_QWORD *)(v10 + 40) = 0LL;
     *(_DWORD *)(v10 + 256) = 0;
     *(_DWORD *)(v10 + 512) |= 0x40u;

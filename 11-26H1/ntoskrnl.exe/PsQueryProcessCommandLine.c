@@ -42,7 +42,7 @@ __int64 __fastcall PsQueryProcessCommandLine(
   __int64 v21; // rdx
   BOOLEAN v23; // [rsp+40h] [rbp-E8h]
   PEX_RUNDOWN_REF RunRef; // [rsp+48h] [rbp-E0h]
-  unsigned __int16 v25; // [rsp+52h] [rbp-D6h]
+  int v25; // [rsp+50h] [rbp-D8h]
   __int64 v27; // [rsp+90h] [rbp-98h] BYREF
   __m128i v28; // [rsp+A0h] [rbp-88h]
   _KAPC_STATE ApcState; // [rsp+B0h] [rbp-78h] BYREF
@@ -57,7 +57,7 @@ __int64 __fastcall PsQueryProcessCommandLine(
     v9 = -1073741558;
     goto LABEL_37;
   }
-  v25 = 0;
+  HIWORD(v25) = 0;
   v9 = 0;
   KeStackAttachProcess(PROCESS, &ApcState);
   v10 = 0LL;
@@ -70,8 +70,8 @@ __int64 __fastcall PsQueryProcessCommandLine(
   {
     ULongFromUser = RtlReadULongFromUser((unsigned int *)(v10 + 16));
     ULong64FromUser = RtlReadULong64FromUser(ULongFromUser + 64LL);
-    v25 = WORD1(ULong64FromUser);
     v16 = ULong64FromUser;
+    v25 = ULong64FromUser;
     v15 = ULong64FromUser >> 16;
     v14 = (volatile void *)HIDWORD(ULong64FromUser);
   }
@@ -84,7 +84,7 @@ __int64 __fastcall PsQueryProcessCommandLine(
       v28.m128i_i32[1] = 0;
       v28.m128i_i32[0] = RtlReadULongFromUser((unsigned int *)(v13 + 112));
       v28.m128i_i64[1] = RtlReadULong64FromUser(v13 + 120);
-      v25 = v28.m128i_u16[1];
+      HIWORD(v25) = v28.m128i_i16[1];
       v14 = (volatile void *)_mm_srli_si128(v28, 8).m128i_u64[0];
       LOWORD(v15) = _mm_extract_epi16(v28, 1);
       v16 = _mm_cvtsi128_si32(v28);
@@ -97,7 +97,7 @@ __int64 __fastcall PsQueryProcessCommandLine(
       v16 = 0;
     }
   }
-  ProbeForRead(v14, v25, 2u);
+  ProbeForRead(v14, HIWORD(v25), 2u);
   KiUnstackDetachProcess((__int64)&ApcState, 0);
   if ( v9 < 0 )
   {

@@ -37,7 +37,7 @@ ComputeProcessorEnergyUsingMsr	0x26B0	.text	ComputeProcessorEnergyUsingMsr.c	293
 C1Idle	0x2770	.text	C1Idle.c	9e2426048e265a29
 WriteGenAddrHiddenEx	0x27D0	.text	WriteGenAddrHiddenEx.c	fbe6aa27347e928b
 WriteGenAddrHidden	0x2804	.text	WriteGenAddrHidden.c	b8f7f0a9d3453c33
-WriteIoMemRawHidden	0x2898	.text	WriteIoMemRawHidden.c	7fed32f0c0876cdd
+WriteIoMemRawHidden	0x2898	.text	WriteIoMemRawHidden.c	1aded9bac78eddd9
 WriteGenAddrEx	0x292C	.text	WriteGenAddrEx.c	ab269a2daa553bb8
 WriteGenAddr	0x29AC	.text	WriteGenAddr.c	2e49657ebf3a4e4d
 AcpiNotifyCallback	0x2A20	.text	AcpiNotifyCallback.c	742b0748c2231d9d
@@ -58,11 +58,11 @@ ACountMCountHardwareFeedback	0x3140	.text	ACountMCountHardwareFeedback.c	1822426
 AmdPpmDeviceStart	0x3190	.text	AmdPpmDeviceStart.c	5a1d9e8c0a27f9f9
 IsFastCppcSupported	0x319C	.text	IsFastCppcSupported.c	c0ec21e3a5400795
 PerfControlCppcRequestMsr	0x3220	.text	PerfControlCppcRequestMsr.c	5a9604ae626ff558
-PerfControlCppcRequestMsrHidden	0x32C0	.text	PerfControlCppcRequestMsrHidden.c	229706df40b74989
-PerfControlCppcRequestMsrHiddenHv	0x3380	.text	PerfControlCppcRequestMsrHiddenHv.c	a43971e5d85d8838
+PerfControlCppcRequestMsrHidden	0x32C0	.text	PerfControlCppcRequestMsrHidden.c	1d02410bc4aab1ee
+PerfControlCppcRequestMsrHiddenHv	0x3380	.text	PerfControlCppcRequestMsrHiddenHv.c	798693e106c154d4
 PerfSelectionCppcRequestMsr	0x3440	.text	PerfSelectionCppcRequestMsr.c	66b33647e25303c6
-SetFFHPStateHidden	0x3560	.text	SetFFHPStateHidden.c	cc4f535f6274b5a5
-SetPerformanceBoostMode	0x35A0	.text	SetPerformanceBoostMode.c	b97a504be205d74f
+SetFFHPStateHidden	0x3560	.text	SetFFHPStateHidden.c	96d70715a4c0f971
+SetPerformanceBoostMode	0x35A0	.text	SetPerformanceBoostMode.c	6a9bcf0a0420726a
 ?FxStubDriverUnloadCommon@@YAXXZ	0x362C	.text	FxStubDriverUnloadCommon.c	8af7469a052176d7
 FxDriverEntry	0x3670	.text	FxDriverEntry.c	701630dce6cea2fa
 FxDriverEntryWorker	0x36A4	.text	FxDriverEntryWorker.c	6deff216cce120db
@@ -83,7 +83,7 @@ ReadGenAddrHiddenEx	0x3D84	.text	ReadGenAddrHiddenEx.c	5b2d7f1d38ddd6a2
 ReadGenAddrMaybeHiddenEx	0x3DB8	.text	ReadGenAddrMaybeHiddenEx.c	ac6adfdcf4f07b8c
 ReadIoMemRaw	0x3DE0	.text	ReadIoMemRaw.c	e11948b7a637fa43
 ReadIoMemRawEx	0x3E48	.text	ReadIoMemRawEx.c	5e03a227ac5be151
-ReadIoMemRawHidden	0x3F28	.text	ReadIoMemRawHidden.c	8b2bbe71bf71374a
+ReadIoMemRawHidden	0x3F28	.text	ReadIoMemRawHidden.c	fc5c891a8ce14471
 WriteIoMemRaw	0x3FBC	.text	WriteIoMemRaw.c	8e93add10eba25f4
 WriteIoMemRawEx	0x402C	.text	WriteIoMemRawEx.c	14f72d1f3291b143
 ProcLibTracePccCapChange	0x4100	.text	ProcLibTracePccCapChange.c	3c0b38dab9a421bd
@@ -281,7 +281,7 @@ AmdPctGetPlatformCtrInfo	0x20890	PAGE	AmdPctGetPlatformCtrInfo.c	c86f165998699ad
 AmdPctProbePlatformCtr	0x208D8	PAGE	AmdPctProbePlatformCtr.c	e943792347d7e5fd
 AmdPctSnapPlatformCtrs	0x20980	PAGE	AmdPctSnapPlatformCtrs.c	553825616196788c
 GetCppcRequestMsrPerfControlHandler	0x209A0	PAGE	GetCppcRequestMsrPerfControlHandler.c	3ac94ee3a4d40891
-InitDriver	0x20BC0	PAGE	InitDriver.c	5439405c0389a86a
+InitDriver	0x20BC0	PAGE	InitDriver.c	7c23d6fae34f6929
 IsACountMCountSupported	0x20E58	PAGE	IsACountMCountSupported.c	ebabd121c80d39d0
 ValidatePStateCapability	0x20ED0	PAGE	ValidatePStateCapability.c	3119dbd25e9aa724
 GetRegistryDwordValue	0x20F74	PAGE	GetRegistryDwordValue.c	e83aac8d985e6727

@@ -203,7 +203,7 @@ LABEL_24:
     Microsoft::WRL::Details::SafeUnknownIncrementReference((LaunchSpotlightHotspotHandler *)((char *)this + 140), v10);
   }
   v14 = lambda_715ed22b9b510a2264f503cf468573e2_::_lambda_715ed22b9b510a2264f503cf468573e2__0(
-          (__int64)&pExecInfo,
+          &pExecInfo,
           (__int64)v29,
           (__int64)v25,
           (__int64)v27,

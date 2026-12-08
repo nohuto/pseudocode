@@ -19,7 +19,7 @@
  *     memset_0
  */
 
-__int64 __fastcall CreateBitmapFromIcon(HICON a1, unsigned int a2, __int64 a3, LONG *a4, _QWORD *a5)
+__int64 __fastcall CreateBitmapFromIcon(HICON a1, unsigned int a2, __int64 a3, struct tagSIZE *a4, _QWORD *a5)
 {
   HDC DC; // rax
   HDC v9; // rbx
@@ -35,7 +35,7 @@ __int64 __fastcall CreateBitmapFromIcon(HICON a1, unsigned int a2, __int64 a3, L
   void *ppvObj[2]; // [rsp+40h] [rbp-A1h] BYREF
   __int64 v22; // [rsp+50h] [rbp-91h] BYREF
   _BYTE v23[8]; // [rsp+58h] [rbp-89h] BYREF
-  int v24; // [rsp+60h] [rbp-81h]
+  unsigned int v24; // [rsp+60h] [rbp-81h]
   HDC v25; // [rsp+68h] [rbp-79h]
   LONG v26; // [rsp+78h] [rbp-69h]
   LONG v27; // [rsp+7Ch] [rbp-65h]
@@ -43,15 +43,14 @@ __int64 __fastcall CreateBitmapFromIcon(HICON a1, unsigned int a2, __int64 a3, L
   int v29; // [rsp+8Ch] [rbp-55h]
   int v30; // [rsp+90h] [rbp-51h]
   __int64 v31; // [rsp+B0h] [rbp-31h] BYREF
-  LONG v32; // [rsp+B8h] [rbp-29h]
-  LONG v33; // [rsp+BCh] [rbp-25h]
+  LONG cx; // [rsp+B8h] [rbp-29h]
+  LONG cy; // [rsp+BCh] [rbp-25h]
   BITMAPINFO pbmi; // [rsp+C0h] [rbp-21h] BYREF
 
   *(_QWORD *)&pbmi.bmiHeader.biClrImportant = 0LL;
   pbmi.bmiHeader.biSize = 40;
   *a5 = 0LL;
-  pbmi.bmiHeader.biWidth = *a4;
-  pbmi.bmiHeader.biHeight = a4[1];
+  *(struct tagSIZE *)&pbmi.bmiHeader.biWidth = *a4;
   *(_OWORD *)&pbmi.bmiHeader.biSizeImage = 0LL;
   *(_QWORD *)&pbmi.bmiHeader.biPlanes = 2097153LL;
   DC = GetDC(0LL);
@@ -77,15 +76,15 @@ LABEL_23:
     return (unsigned int)Interface;
   }
   h = SelectObject(CompatibleDC, v10);
-  v32 = *a4;
-  v33 = a4[1];
+  cx = a4->cx;
+  cy = a4->cy;
   v31 = 0LL;
   SHFillRectClr((__int64)v13, (__int64)&v31, 0xFFFFFFFFLL);
   ppvObj[0] = 0LL;
   if ( a1 )
   {
     Interface = -2147024882;
-    v17 = ImageList_Create(*a4, a4[1], 0x21u, 1, 1);
+    v17 = ImageList_Create(a4->cx, a4->cy, 0x21u, 1, 1);
     v18 = v17;
     if ( !v17 )
     {
@@ -107,8 +106,8 @@ LABEL_23:
     }
     Interface = (*(__int64 (__fastcall **)(void *, _QWORD, _QWORD))(*(_QWORD *)ppvObj[0] + 256LL))(
                   ppvObj[0],
-                  (unsigned int)*a4,
-                  (unsigned int)a4[1]);
+                  (unsigned int)a4->cx,
+                  (unsigned int)a4->cy);
     if ( Interface < 0 )
     {
       goto LABEL_10;
@@ -119,8 +118,8 @@ LABEL_23:
   {
     v22 = 88LL;
     memset_0(v23, 0, 0x50uLL);
-    v26 = *a4;
-    v27 = a4[1];
+    v26 = a4->cx;
+    v27 = a4->cy;
     v28 = -16777216;
     v29 = -16777216;
     v24 = a2 & 0xFFFFFF;

@@ -17,46 +17,48 @@ __int64 __fastcall EditionLLMouseWheelHook(__int64 a1, __int64 a2, const struct 
   char v5; // bp
   __int64 v6; // r13
   struct tagTHREADINFO *v9; // rdi
-  __int64 v10; // rcx
+  __int64 v10; // rdx
   __int64 v11; // rcx
+  __int64 v12; // rcx
+  __int64 v13; // rcx
   __int64 Valid; // rsi
-  __int64 v14; // rbx
-  __int64 v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // rcx
-  const size_t **v19[9]; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v16; // rbx
+  __int64 v17; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rcx
+  const size_t **v21[9]; // [rsp+30h] [rbp-48h] BYREF
 
   v5 = *(_BYTE *)(a1 + 12) & 1;
   v6 = (unsigned int)a2;
   v9 = PtiCurrent(a1, a2);
-  if ( (unsigned __int8)IsInputThread() )
+  if ( (unsigned __int8)IsInputThread(v11, v10) )
   {
-    v11 = *(_QWORD *)(W32GetUserSessionState(v10) + 19840);
+    v13 = *(_QWORD *)(W32GetUserSessionState(v12) + 19840);
   }
   else
   {
-    v11 = (__int64)v9;
+    v13 = (__int64)v9;
   }
-  Valid = PhkFirstValid(v11, 14);
+  Valid = PhkFirstValid(v13, 14);
   if ( !Valid )
   {
     return 0LL;
   }
-  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(v19, (const size_t *)"LowLevelMouseWheelHook", 0LL);
-  v14 = *((_QWORD *)v9 + 201);
+  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(v21, (const size_t *)"LowLevelMouseWheelHook", 0LL);
+  v16 = *((_QWORD *)v9 + 201);
   *((_QWORD *)v9 + 201) = a1;
-  v15 = xxxCallHook2(Valid, 0, v6, (unsigned int *)a1, 1);
-  *((_QWORD *)v9 + 201) = v14;
-  if ( !v15 )
+  v17 = xxxCallHook2(Valid, 0, v6, (unsigned int *)a1, 1);
+  *((_QWORD *)v9 + 201) = v16;
+  if ( !v17 )
   {
-    if ( !a4 || (LOBYTE(v17) = v5, IsGpqForegroundAccessibleOnInputThread(v17, a3)) )
+    if ( !a4 || (LOBYTE(v19) = v5, IsGpqForegroundAccessibleOnInputThread(v19, a3)) )
     {
-      InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v19, v16);
+      InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v21, v18);
       return 0LL;
     }
-    MSGLUA_GPQFOREGROUND(v18, v16);
+    MSGLUA_GPQFOREGROUND(v20, v18);
   }
-  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v19, v16);
+  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v21, v18);
   return 1LL;
 }

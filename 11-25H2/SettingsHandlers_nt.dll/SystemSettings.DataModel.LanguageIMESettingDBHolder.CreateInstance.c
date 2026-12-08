@@ -32,7 +32,7 @@ __int64 __fastcall SystemSettings::DataModel::LanguageIMESettingDBHolder::Create
   const WCHAR *v15; // [rsp+20h] [rbp-78h] BYREF
   __int64 v16; // [rsp+28h] [rbp-70h] BYREF
   struct IInspectable *v17; // [rsp+30h] [rbp-68h] BYREF
-  const WCHAR *v18; // [rsp+38h] [rbp-60h] BYREF
+  LPCWCH v18; // [rsp+38h] [rbp-60h] BYREF
   __int64 v19; // [rsp+40h] [rbp-58h] BYREF
   __int64 v20; // [rsp+48h] [rbp-50h] BYREF
   HSTRING_HEADER v21; // [rsp+50h] [rbp-48h] BYREF

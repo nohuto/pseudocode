@@ -22,7 +22,7 @@ void __fastcall MiOutSwapWorkingSet(__int64 a1, __int64 a2, __int64 a3, __int64 
 
   memset(v12, 0, sizeof(v12));
   v9 = (*(_BYTE *)(a1 + 184) & 7) == 0;
-  v12[19] = &MiOutSwapWorkingSetPte;
+  v12[19] = MiOutSwapWorkingSetPte;
   v12[3] = a1;
   v12[21] = a5;
   LODWORD(v12[0]) = 129;
@@ -35,7 +35,7 @@ void __fastcall MiOutSwapWorkingSet(__int64 a1, __int64 a2, __int64 a3, __int64 
     LODWORD(v12[0]) = 131;
     v12[4] = a3;
     v12[5] = a4;
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     v11 = ExAcquireSpinLockExclusive(SharedVm);
     SharedVm[1] = 0;
     HIBYTE(v12[0]) = v11;
@@ -44,9 +44,9 @@ void __fastcall MiOutSwapWorkingSet(__int64 a1, __int64 a2, __int64 a3, __int64 
   {
     HIBYTE(v12[0]) = 17;
   }
-  MiWalkPageTables(v12);
+  MiWalkPageTables((__int64)v12);
   if ( (*(_BYTE *)(a1 + 184) & 7) == 0 )
   {
-    MiUnlockWorkingSetExclusive(a1, HIBYTE(v12[0]));
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, HIBYTE(v12[0]));
   }
 }

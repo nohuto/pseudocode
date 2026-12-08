@@ -29,7 +29,7 @@ void __fastcall ObpDereferenceNamedObject(__int64 a1)
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(a1);
+    ObpPushStackInfo((LIST_ENTRY *)a1, 0, 1u, 0x746C6644u);
   }
   v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)a1, 0xFFFFFFFFFFFFFFFFuLL);
   v3 = v2 <= 1;
@@ -51,7 +51,7 @@ void __fastcall ObpDereferenceNamedObject(__int64 a1)
     }
     if ( KeAreAllApcsDisabled() )
     {
-      ObpDeferObjectDeletion(a1);
+      ObpDeferObjectDeletion((LIST_ENTRY *)a1);
     }
     else
     {
@@ -64,7 +64,7 @@ void __fastcall ObpDereferenceNamedObject(__int64 a1)
       {
         ObpDeregisterObject(a1);
       }
-      ObpRemoveObjectRoutine(a1, 0LL);
+      ObpRemoveObjectRoutine(a1, 0);
     }
   }
 }

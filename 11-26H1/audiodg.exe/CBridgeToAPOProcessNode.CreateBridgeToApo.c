@@ -29,10 +29,10 @@ __int64 __fastcall CBridgeToAPOProcessNode::CreateBridgeToApo(
   int v15; // eax
   int v16; // eax
   __int64 v17; // rdx
-  CEndpointInstance *v18; // rax
+  struct IAudioMediaType *v18; // rax
   struct IUnknown *v20; // [rsp+20h] [rbp-60h]
   __int64 v21; // [rsp+30h] [rbp-50h] BYREF
-  CEndpointInstance *v22; // [rsp+38h] [rbp-48h] BYREF
+  struct IAudioMediaType *v22; // [rsp+38h] [rbp-48h] BYREF
   __int64 v23; // [rsp+40h] [rbp-40h] BYREF
   int v24[2]; // [rsp+48h] [rbp-38h] BYREF
   struct IAudioProcessingObject *v25; // [rsp+50h] [rbp-30h] BYREF
@@ -49,7 +49,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::CreateBridgeToApo(
   v23 = 0LL;
   (*(void (__fastcall **)(struct IDeviceGraphObjectCache *, __int64 *))(v9 + 72))(a2, &v23);
   v22 = 0LL;
-  v27 = &v22;
+  v27 = (CEndpointInstance **)&v22;
   v28.lpVtbl = 0LL;
   v29 = 1;
   v10 = a5;
@@ -80,8 +80,8 @@ __int64 __fastcall CBridgeToAPOProcessNode::CreateBridgeToApo(
     if ( v14 >= 0 )
     {
       v33 = 0LL;
-      v15 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD))v22)(
-              *(_QWORD *)v22,
+      v15 = (*(__int64 (__fastcall **)(struct IAudioMediaTypeVtbl *, GUID *, _QWORD))v22->lpVtbl->QueryInterface)(
+              v22->lpVtbl,
               &GUID_30a99515_1527_4451_af9f_00c5f0234daf,
               &v33);
       BridgeSourceEndpointInstance = v15;
@@ -98,7 +98,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::CreateBridgeToApo(
           {
             v18 = v22;
             v22 = 0LL;
-            this[4] = (struct IAudioMediaType *)v18;
+            this[4] = v18;
             ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v21);
             ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v33);
             ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v32);
@@ -152,7 +152,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::CreateBridgeToApo(
       (const char *)BridgeSourceEndpointInstance);
   }
 LABEL_15:
-  std::unique_ptr<CEndpointInstance>::~unique_ptr<CEndpointInstance>(&v22);
+  std::unique_ptr<CEndpointInstance>::~unique_ptr<CEndpointInstance>((CEndpointInstance **)&v22);
   ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v23);
   return BridgeSourceEndpointInstance;
 }

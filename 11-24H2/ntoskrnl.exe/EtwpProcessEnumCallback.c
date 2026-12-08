@@ -29,7 +29,7 @@ __int64 __fastcall EtwpProcessEnumCallback(PEPROCESS Process, __int64 a2)
   _DWORD *v5; // rbx
   char v7; // r13
   char v8; // r15
-  __int64 ProcessServerSilo; // rax
+  _EJOB *ProcessServerSilo; // rax
   __int64 v10; // rcx
   char v11; // bp
   _QWORD *ServerSiloGlobals; // rax
@@ -49,7 +49,7 @@ __int64 __fastcall EtwpProcessEnumCallback(PEPROCESS Process, __int64 a2)
   memset(&ApcState, 0, sizeof(ApcState));
   v7 = 0;
   v8 = 0;
-  ProcessServerSilo = PsGetProcessServerSilo((__int64)Process);
+  ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)Process);
   if ( *(_QWORD *)(v2 + 1360) != EtwpHostSiloState )
   {
     ServerSiloGlobals = PsGetServerSiloGlobals(ProcessServerSilo);

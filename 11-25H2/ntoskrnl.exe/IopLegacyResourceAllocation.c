@@ -29,7 +29,7 @@ __int64 __fastcall IopLegacyResourceAllocation(
         int a1,
         struct _DRIVER_OBJECT *a2,
         __int64 a3,
-        __int64 a4,
+        PIO_RESOURCE_REQUIREMENTS_LIST a4,
         const void **a5)
 {
   struct _KTHREAD *CurrentThread; // rax
@@ -37,19 +37,19 @@ __int64 __fastcall IopLegacyResourceAllocation(
   struct _DRIVER_OBJECT *v9; // r13
   int LegacyDeviceNode; // r14d
   __int64 v11; // rbx
-  _DWORD *v12; // rcx
+  struct _CM_RESOURCE_LIST *v12; // rcx
   SIZE_T v13; // r13
   PVOID Pool2; // r12
   __int64 v15; // rsi
-  _DWORD *v16; // rax
-  void *v17; // rbx
+  struct _CM_RESOURCE_LIST *v16; // rax
+  struct _CM_RESOURCE_LIST *v17; // rbx
   ULONG v18; // eax
   __int64 v20; // [rsp+30h] [rbp-50h] BYREF
   __int64 v21; // [rsp+38h] [rbp-48h] BYREF
   __int64 v22; // [rsp+40h] [rbp-40h] BYREF
   int v23; // [rsp+48h] [rbp-38h]
   int v24; // [rsp+4Ch] [rbp-34h]
-  __int64 v25; // [rsp+58h] [rbp-28h]
+  PIO_RESOURCE_REQUIREMENTS_LIST v25; // [rsp+58h] [rbp-28h]
   PVOID P; // [rsp+68h] [rbp-18h]
   __int64 v27; // [rsp+70h] [rbp-10h]
   int v28; // [rsp+78h] [rbp-8h]
@@ -78,9 +78,9 @@ LABEL_10:
   }
   else if ( a4 )
   {
-    if ( *(_DWORD *)(a4 + 4) == -1 )
+    if ( a4->InterfaceType == InterfaceTypeUndefined )
     {
-      *(_DWORD *)(a4 + 4) = 1;
+      a4->InterfaceType = Isa;
     }
     *(_QWORD *)(v11 + 16) = IopRootDeviceNode;
   }
@@ -100,10 +100,10 @@ LABEL_11:
     LegacyDeviceNode = v28;
     if ( v28 >= 0 )
     {
-      v12 = P;
+      v12 = (struct _CM_RESOURCE_LIST *)P;
       if ( *a5 )
       {
-        v12 = *a5;
+        v12 = (struct _CM_RESOURCE_LIST *)*a5;
       }
       v13 = (unsigned int)PnpDetermineResourceListSize(v12);
       Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v13, '  pP');
@@ -142,7 +142,7 @@ LABEL_11:
 LABEL_23:
   if ( v15 )
   {
-    v16 = IopCombineLegacyResources(v15);
+    v16 = (struct _CM_RESOURCE_LIST *)IopCombineLegacyResources(v15);
     v17 = v16;
     if ( v16 )
     {
@@ -153,7 +153,7 @@ LABEL_23:
   }
   if ( v6 != 3 && a4 )
   {
-    IopSetLegacyResourcesFlag((__int64)v9);
+    IopSetLegacyResourcesFlag(v9);
   }
 LABEL_29:
   KeReleaseSemaphore(&PpRegistrySemaphore, 0, 1, 0);

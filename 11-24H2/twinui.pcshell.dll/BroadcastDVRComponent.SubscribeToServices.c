@@ -73,7 +73,7 @@ LABEL_16:
       goto LABEL_16;
     }
     v8 = a2->lpVtbl->QueryService;
-    v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 24);
+    v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 24);
     v5 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v8)(
            a2,
            &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -169,7 +169,7 @@ LABEL_16:
             (PWNF_USER_SUBSCRIPTION *)this + 52,
             WNF_SHEL_LOGON_COMPLETE,
             0,
-            BroadcastDVRComponent::StaticShellReadyWNFCallback,
+            (PWNF_USER_CALLBACK)BroadcastDVRComponent::StaticShellReadyWNFCallback,
             (char *)this - 56,
             0LL,
             0,

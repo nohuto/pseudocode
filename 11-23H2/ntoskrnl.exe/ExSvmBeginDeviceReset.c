@@ -37,7 +37,7 @@ __int64 __fastcall ExSvmBeginDeviceReset(__int64 a1, __int64 a2)
   v6 = 0LL;
   _disable();
   AbEntrySummary = v5->AbEntrySummary;
-  if ( v5->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v5)) != 0 )
+  if ( v5->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v5)) != 0 )
   {
     _BitScanForward(&v8, AbEntrySummary);
     v20 = v8;
@@ -101,7 +101,7 @@ __int64 __fastcall ExSvmBeginDeviceReset(__int64 a1, __int64 a2)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpAtsSvmDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpAtsSvmDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpAtsSvmDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpAtsSvmDeviceListLock);
   v18 = CurrentThread->SpecialApcDisable++ == -1;

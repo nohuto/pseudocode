@@ -39,7 +39,15 @@ __int64 __fastcall MiMapImageScpCfgPages(__int64 a1, __int64 a2)
       MiLockVad((__int64)CurrentThread, a2);
       MiGetImageExtensionBaseAddress(a2);
       v11 = MiMakePrototypePteDirect(v6 + 32) | 0x800;
-      MiDecommitPages((v8 >> 9) & 0xFFFFFFF8, 1, 0, a1, a2, 1, (__int64)&v11, (__int64)v9);
+      MiDecommitPages(
+        ((v8 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
+        1LL,
+        0LL,
+        (_KPROCESS *)a1,
+        (struct _LIST_ENTRY *)a2,
+        1,
+        &v11,
+        (__int64)v9);
       return MiUnlockVad((__int64)CurrentThread, a2);
     }
   }

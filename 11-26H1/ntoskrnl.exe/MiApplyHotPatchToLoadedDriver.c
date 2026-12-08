@@ -19,9 +19,11 @@
  *     VslPrepareDriverForPatch
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall MiApplyHotPatchToLoadedDriver(unsigned __int64 a1, unsigned __int16 *a2, int a3)
 {
   unsigned __int64 v4; // rcx
+  void *v5; // r15
   __int64 PteAddress; // rax
   unsigned int v8; // edx
   unsigned __int64 v9; // r8
@@ -29,7 +31,7 @@ __int64 __fastcall MiApplyHotPatchToLoadedDriver(unsigned __int64 a1, unsigned _
   __int64 v12; // rcx
   int v13; // edx
   int v14; // ebx
-  int SystemImage; // eax
+  int v15; // eax
   __int64 BaseLoaderPortion; // rax
   __int64 v17; // r9
   int v18; // edi
@@ -52,6 +54,7 @@ __int64 __fastcall MiApplyHotPatchToLoadedDriver(unsigned __int64 a1, unsigned _
   v4 = *(_QWORD *)(a1 + 48);
   v30 = 0LL;
   v25 = 0LL;
+  v5 = *(void **)&a3;
   v27 = 0LL;
   v26 = 0LL;
   v28 = 0LL;
@@ -77,13 +80,13 @@ __int64 __fastcall MiApplyHotPatchToLoadedDriver(unsigned __int64 a1, unsigned _
   v14 = MiGenerateSystemImageNames(a2, 0LL, 0LL, &v25, &v27, &v26);
   if ( v14 >= 0 )
   {
-    SystemImage = MmLoadSystemImageEx((_DWORD)a2, 0, 0, a3, v11, (__int64)&v30, (__int64)&v31);
-    v14 = SystemImage;
-    if ( SystemImage != -1073741411 )
+    v15 = MmLoadSystemImageEx((UNICODE_STRING *)a2, 0LL, 0LL, v5, v11, &v30, &v31);
+    v14 = v15;
+    if ( v15 != -1073741411 )
     {
-      if ( SystemImage != -1073741554 )
+      if ( v15 != -1073741554 )
       {
-        if ( SystemImage < 0 )
+        if ( v15 < 0 )
         {
           return (unsigned int)v14;
         }

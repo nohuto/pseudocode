@@ -40,7 +40,7 @@ BOOLEAN __stdcall RtlInsertEntryHashTable(
   {
     if ( !Context->ChainHead )
     {
-      RtlpPopulateContext((__int64)HashTable, (unsigned __int64 **)Context, Signature);
+      RtlpPopulateContext(HashTable, (unsigned __int64 **)Context, Signature);
     }
     ChainHead = v4->ChainHead;
   }

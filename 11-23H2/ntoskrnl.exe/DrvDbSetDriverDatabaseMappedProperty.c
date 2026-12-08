@@ -45,7 +45,7 @@ __int64 __fastcall DrvDbSetDriverDatabaseMappedProperty(
   __int64 (**v23)[3]; // r8
   __int64 *v24; // r9
   __int64 v25; // rcx
-  HANDLE v26; // rcx
+  void *v26; // rcx
   int v27; // eax
   __int64 v29; // rax
   bool v30; // zf

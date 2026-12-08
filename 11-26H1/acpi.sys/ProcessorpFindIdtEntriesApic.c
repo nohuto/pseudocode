@@ -25,7 +25,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
         int a8)
 {
   __int64 v8; // rdi
-  int DeviceIdtAssignment; // ebx
+  NTSTATUS DeviceIdtAssignment; // ebx
   __int128 v12; // xmm0
   NTSTATUS result; // eax
   NTSTATUS DevicePolicy; // eax
@@ -33,7 +33,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
   __int16 v16; // r14
   char v17; // r12
   __int64 v18; // rdx
-  int AffinitizedIdtEntries; // esi
+  NTSTATUS AffinitizedIdtEntries; // esi
   ULONGLONG GroupAffinity; // rax
   __int64 v21; // r8
   __int128 v22; // xmm0
@@ -119,12 +119,12 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
       }
       else
       {
-        AffinitizedIdtEntries = -1073741823;
+        AffinitizedIdtEntries = STATUS_UNSUCCESSFUL;
       }
     }
     else
     {
-      AffinitizedIdtEntries = -1073741811;
+      AffinitizedIdtEntries = STATUS_INVALID_PARAMETER;
     }
     if ( AffinitizedIdtEntries < 0 )
     {
@@ -165,7 +165,7 @@ LABEL_27:
     v25 = 0;
     v34 = 0LL;
     v36 = 0LL;
-    AffinitizedIdtEntries = -1073741275;
+    AffinitizedIdtEntries = STATUS_NOT_FOUND;
     v35 = 0LL;
     v31 = 0;
     for ( v29[0] = 0; !v25; v25 = v29[0] )
@@ -203,7 +203,7 @@ LABEL_38:
       v27 = 0;
       v34 = 0LL;
       v36 = 0LL;
-      AffinitizedIdtEntries = -1073741275;
+      AffinitizedIdtEntries = STATUS_NOT_FOUND;
       v35 = 0LL;
       v31 = 0;
       for ( v29[0] = 0; !v27; v27 = v29[0] )

@@ -25,12 +25,12 @@ void __fastcall CPreviewMetadataInner::~CPreviewMetadataInner(CPreviewMetadataIn
   {
     *(_QWORD *)(v2 + 144) = 0LL;
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 45) + 32LL))(*((_QWORD *)this + 45), 0LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 45);
+    SafeRelease<IViewSettings>((IUnknown *)this + 45);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 34);
-  SafeRelease<IViewSettings>((__int64 *)this + 37);
-  SafeRelease<IViewSettings>((__int64 *)this + 44);
-  SafeRelease<IViewSettings>((__int64 *)this + 36);
+  SafeRelease<IViewSettings>((IUnknown *)this + 34);
+  SafeRelease<IViewSettings>((IUnknown *)this + 37);
+  SafeRelease<IViewSettings>((IUnknown *)this + 44);
+  SafeRelease<IViewSettings>((IUnknown *)this + 36);
   if ( *((_DWORD *)this + 84) )
   {
     v3 = *((_QWORD *)this + 40);
@@ -43,8 +43,8 @@ void __fastcall CPreviewMetadataInner::~CPreviewMetadataInner(CPreviewMetadataIn
         1LL);
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 40);
-  SafeRelease<IViewSettings>((__int64 *)this + 30);
+  SafeRelease<IViewSettings>((IUnknown *)this + 40);
+  SafeRelease<IViewSettings>((IUnknown *)this + 30);
   *(_QWORD *)this = &CElementWithSite::`vftable'{for `DirectUI::Element'};
   *((_QWORD *)this + 25) = &CControlPanelPage::`vftable'{for `IUnknown'};
   *((_QWORD *)this + 26) = &CPreviewBackground::`vftable';

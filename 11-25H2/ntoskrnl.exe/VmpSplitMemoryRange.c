@@ -29,7 +29,7 @@ __int64 __fastcall VmpSplitMemoryRange(__int64 SpinLock, unsigned __int64 a2, __
   unsigned __int64 v13; // rbx
   unsigned __int8 v14; // r8
   _QWORD *MemoryRanges; // rbp
-  __int64 v16; // rbx
+  unsigned __int64 v16; // rbx
   int v17; // eax
   unsigned int v18; // ecx
   unsigned __int64 v19; // rdx
@@ -39,8 +39,8 @@ __int64 __fastcall VmpSplitMemoryRange(__int64 SpinLock, unsigned __int64 a2, __
   __int64 *v23; // rbx
   __int64 *v24; // rsi
   _RTL_BALANCED_NODE **v25; // r15
-  __int64 v26; // r13
-  __int64 v27; // rcx
+  unsigned __int64 v26; // r13
+  unsigned __int64 v27; // rcx
   int v28; // eax
   unsigned __int64 v29; // rdx
   BOOLEAN v30; // r8
@@ -56,12 +56,12 @@ __int64 __fastcall VmpSplitMemoryRange(__int64 SpinLock, unsigned __int64 a2, __
   int v41; // r13d
   __int64 v42; // rcx
   __int64 v43; // [rsp+30h] [rbp-78h]
-  __int64 v44; // [rsp+48h] [rbp-60h] BYREF
+  unsigned __int64 v44; // [rsp+48h] [rbp-60h] BYREF
   __int64 v45; // [rsp+50h] [rbp-58h]
   __int64 v46; // [rsp+58h] [rbp-50h]
   void *v47; // [rsp+60h] [rbp-48h]
   __int64 v48; // [rsp+68h] [rbp-40h]
-  __int64 v49; // [rsp+C0h] [rbp+18h]
+  unsigned __int64 v49; // [rsp+C0h] [rbp+18h]
 
   v6 = 0LL;
   v47 = 0LL;

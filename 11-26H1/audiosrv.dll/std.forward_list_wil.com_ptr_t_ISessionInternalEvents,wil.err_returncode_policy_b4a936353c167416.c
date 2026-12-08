@@ -20,7 +20,9 @@ __int64 __fastcall std::forward_list<wil::com_ptr_t<ISessionInternalEvents,wil::
   v6 = a1;
   v7 = 0LL;
   v4 = std::_Allocate<16,std::_Default_allocate_traits>(0x10uLL);
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(v4 + 1, *a2);
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+    v4 + 1,
+    (struct IAudioEndpointVolumeCallback *)*a2);
   *v4 = *a1;
   v7 = 0LL;
   *a1 = v4;

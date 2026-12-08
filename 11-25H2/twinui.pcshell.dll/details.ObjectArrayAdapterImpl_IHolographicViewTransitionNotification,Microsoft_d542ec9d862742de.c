@@ -29,7 +29,7 @@ __int64 __fastcall details::ObjectArrayAdapterImpl<IHolographicViewTransitionNot
     {
       v4 = *(_QWORD *)v2;
       v5 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(**(_QWORD **)v2 + 32LL);
-      v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)a1 + 1);
+      v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)a1 + 1);
       result = v5(v4, *a1, &GUID_76bb2cfb_c246_41ec_b9c3_671e5347cf51, v6);
       if ( (int)result >= 0 )
       {

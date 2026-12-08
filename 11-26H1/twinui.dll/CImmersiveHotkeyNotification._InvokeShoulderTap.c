@@ -36,7 +36,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_InvokeShoulderTap(__int64 a1)
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1, &v15);
+  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1, &v15);
   v3 = IUnknown_QueryService(*v2, &stru_18043CD70, &GUID_2e8fcb18_a0ee_41ad_8ef8_77fb3a370ca5, &ppvOut);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
   if ( v3 < 0 )

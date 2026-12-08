@@ -10,10 +10,12 @@
 
 bool __fastcall TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(
         unsigned int *a1,
-        unsigned int *a2)
+        tagRECT *a2)
 {
-  unsigned int v2; // r8d
+  unsigned __int32 right; // r8d
 
-  v2 = a2[2];
-  return v2 <= *a2 || a2[3] <= a2[1] || *a2 >= *a1 && a2[1] >= a1[1] && v2 <= a1[2] && a2[3] <= a1[3];
+  right = a2->right;
+  return right <= a2->left
+      || a2->bottom <= (unsigned __int32)a2->top
+      || a2->left >= *a1 && a2->top >= a1[1] && right <= a1[2] && a2->bottom <= a1[3];
 }

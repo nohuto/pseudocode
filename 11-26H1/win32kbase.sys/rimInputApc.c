@@ -125,7 +125,7 @@ void __fastcall rimInputApc(char *ApcContext, const struct _IO_STATUS_BLOCK *IoS
               v33 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
               if ( v32 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
               {
-                UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12, v13);
+                UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
                 WPP_RECORDER_AND_TRACE_SF_qqd(
                   WPP_GLOBAL_Control->Logger,
                   v32,
@@ -166,7 +166,7 @@ void __fastcall rimInputApc(char *ApcContext, const struct _IO_STATUS_BLOCK *IoS
               v26 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
               if ( v25 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
               {
-                v27 = W32GetUserSessionState(WPP_GLOBAL_Control, v12, v13);
+                v27 = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
                 WPP_RECORDER_AND_TRACE_SF_qqd(
                   WPP_GLOBAL_Control->Logger,
                   v25,
@@ -222,7 +222,7 @@ void __fastcall rimInputApc(char *ApcContext, const struct _IO_STATUS_BLOCK *IoS
       v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v21 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v23 = W32GetUserSessionState(WPP_GLOBAL_Control, v9, v10);
+        v23 = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
         WPP_RECORDER_AND_TRACE_SF_qq(
           WPP_GLOBAL_Control->Logger,
           v21,

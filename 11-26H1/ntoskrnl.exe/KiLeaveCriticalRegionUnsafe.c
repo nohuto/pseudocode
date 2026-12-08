@@ -85,14 +85,14 @@
  *     KiCheckForKernelApcDelivery
  */
 
-_QWORD *__fastcall KiLeaveCriticalRegionUnsafe(__int64 a1)
+_QWORD *__fastcall KiLeaveCriticalRegionUnsafe(struct _KTHREAD *a1)
 {
   _QWORD *result; // rax
 
-  if ( (*(_WORD *)(a1 + 484))++ == 0xFFFF )
+  if ( a1->KernelApcDisable++ == -1 )
   {
-    result = (_QWORD *)(a1 + 152);
-    if ( (_QWORD *)*result != result && !*(_WORD *)(a1 + 486) )
+    result = &a1->152;
+    if ( (_QWORD *)*result != result && !a1->SpecialApcDisable )
     {
       return (_QWORD *)KiCheckForKernelApcDelivery();
     }

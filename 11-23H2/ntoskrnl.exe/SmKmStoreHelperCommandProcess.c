@@ -121,12 +121,7 @@ LABEL_10:
       }
       if ( v9 >= 0 )
       {
-        BaseAddress = (PVOID)SmFpAllocate(
-                               *(LONG **)(a1 + 120),
-                               5,
-                               (struct _KTHREAD *)a1,
-                               (__int64)v11,
-                               *(_DWORD *)(a3 + 20) & 1);
+        BaseAddress = (PVOID)SmFpAllocate(*(LONG **)(a1 + 120), 5, (struct _KTHREAD *)a1, v11, *(_DWORD *)(a3 + 20) & 1);
         if ( BaseAddress )
         {
           *(_QWORD *)(a3 + 24) = v11;

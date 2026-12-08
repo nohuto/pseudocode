@@ -19,12 +19,12 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_
         __int64 *a3)
 {
   __int64 *v3; // rbp
-  __int64 v6; // rax
+  signed __int64 v6; // rax
   __int64 v8; // r15
   __int64 v9; // r14
   unsigned __int64 size_of; // rax
   __int64 *v11; // rax
-  __int64 v12; // rdx
+  struct IAudioEndpointVolumeCallback *v12; // rdx
   __int64 *v13; // rdi
   __int64 *v14; // rbp
   __int64 *v15; // rdx
@@ -44,7 +44,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_
   v9 = std::vector<Microsoft::WRL::ComPtr<IStreamGroupProxy>>::_Calculate_growth(a1, v6 + 1);
   size_of = std::_Get_size_of_n<8>(v9);
   v11 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  v12 = *a3;
+  v12 = (struct IAudioEndpointVolumeCallback *)*a3;
   v19[0] = a1;
   v13 = v11;
   v19[2] = v9;

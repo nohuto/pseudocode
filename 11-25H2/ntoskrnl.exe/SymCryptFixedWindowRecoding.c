@@ -12,7 +12,7 @@
 
 __int64 __fastcall SymCryptFixedWindowRecoding(int a1, __int64 a2, const __m128i *a3, __int64 a4, _DWORD *a5, int a6)
 {
-  __int64 v6; // r14
+  _DWORD *v6; // r14
   int v7; // esi
   __int64 v8; // r13
   unsigned int v9; // ecx
@@ -33,7 +33,7 @@ __int64 __fastcall SymCryptFixedWindowRecoding(int a1, __int64 a2, const __m128i
   __int64 v24; // [rsp+88h] [rbp+10h]
 
   v24 = a2;
-  v6 = (__int64)a5;
+  v6 = a5;
   v7 = -1 << a1;
   v8 = a4;
   v9 = a1 - 1;
@@ -65,11 +65,11 @@ __int64 __fastcall SymCryptFixedWindowRecoding(int a1, __int64 a2, const __m128i
     }
     while ( v12 );
     v12 = (unsigned int)(a6 - 1);
-    v6 = (__int64)a5;
+    v6 = a5;
     v8 = a4;
     a2 = v24;
   }
-  *(_DWORD *)(v6 + 4 * v12) = 0;
+  v6[v12] = 0;
   result = (v10 >> 1) & (v13 >> 1) & ((unsigned int)SymCryptIntGetValueLsbits32(a2) >> 1);
   *(_DWORD *)(v8 + 4 * v12) = result;
   return result;

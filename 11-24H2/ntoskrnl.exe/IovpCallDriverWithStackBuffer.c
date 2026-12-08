@@ -69,7 +69,7 @@ LABEL_7:
       }
     }
   }
-  VfBeforeCallDriver((__int64)Object, (ULONG_PTR)a2, (__int64)v13);
+  VfBeforeCallDriver((__int64)Object, a2, (__int64)v13);
   if ( (IopFunctionPointerMask & 2) != 0 )
   {
     v10 = IopPerfCallDriver(Object, a2);

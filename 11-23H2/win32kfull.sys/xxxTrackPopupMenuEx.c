@@ -71,7 +71,7 @@ __int64 __fastcall xxxTrackPopupMenuEx(_QWORD **a1, unsigned int a2, LONG a3, LO
   __int64 Window; // r15
   char v27; // al
   struct tagWND *v28; // rcx
-  _QWORD **v29; // rbx
+  __int64 ***v29; // rbx
   struct tagMENUSTATE *v30; // rdi
   __int64 v31; // rbx
   __int64 v32; // rdx
@@ -85,7 +85,7 @@ __int64 __fastcall xxxTrackPopupMenuEx(_QWORD **a1, unsigned int a2, LONG a3, LO
   _QWORD *v40; // rax
   __int64 v41; // rdx
   __int64 v42; // r9
-  _QWORD *v43; // r8
+  __int64 *v43; // r8
   __int64 v44; // rdx
   __int64 v45; // rcx
   __int64 v46; // r8
@@ -94,7 +94,7 @@ __int64 __fastcall xxxTrackPopupMenuEx(_QWORD **a1, unsigned int a2, LONG a3, LO
   int v49; // ecx
   __int16 WindowDpiLastNotify; // dx
   __int64 v51; // rax
-  _QWORD *v52; // rcx
+  __int64 *v52; // rcx
   POINT v53; // rbx
   struct tagMONITOR *v54; // r10
   unsigned int v55; // r9d
@@ -104,7 +104,7 @@ __int64 __fastcall xxxTrackPopupMenuEx(_QWORD **a1, unsigned int a2, LONG a3, LO
   __int64 v59[2]; // [rsp+90h] [rbp-80h] BYREF
   unsigned int v60; // [rsp+A0h] [rbp-70h]
   unsigned int v61; // [rsp+A4h] [rbp-6Ch]
-  signed __int32 v62; // [rsp+A8h] [rbp-68h] BYREF
+  unsigned int v62; // [rsp+A8h] [rbp-68h] BYREF
   POINT pt; // [rsp+B0h] [rbp-60h]
   int v64; // [rsp+B8h] [rbp-58h]
   POINT v65; // [rsp+C0h] [rbp-50h]
@@ -269,18 +269,18 @@ LABEL_35:
       {
         xxxEnableChildWindowDpiMessageX((struct tagWND *)Window);
       }
-      v29 = a1;
+      v29 = (__int64 ***)a1;
     }
     else
     {
-      v29 = a1;
+      v29 = (__int64 ***)a1;
       if ( (*(_DWORD *)(*(_QWORD *)(**a1 + 40LL) + 40LL) & 0x40000000) == 0 )
       {
         xxxInheritWindowMonitor((struct tagWND *)Window, (__int64 *)a5, 0);
       }
     }
     v30 = 0LL;
-    if ( (*(_DWORD *)(*(_QWORD *)(**v29 + 40LL) + 40LL) & 0x40000000) == 0
+    if ( (*(_DWORD *)((**v29)[5] + 40) & 0x40000000) == 0
       && (unsigned int)IsWindowShellCloaked((struct tagWND *const)Window, 1)
       && !(unsigned int)IsWindowShellCloaked((struct tagWND *const)a5, 0) )
     {
@@ -315,7 +315,7 @@ LABEL_35:
     *v36 = v37;
     v39 = (MenuHelpers *)(**(_DWORD **)v59[0] & 0xFFFFFFBF | (v38 ? 0x40 : 0));
     **(_DWORD **)v59[0] = (_DWORD)v39;
-    if ( MenuHelpers::GetMenuRightAlignHint(v39) || (*(_DWORD *)(*(_QWORD *)(**v29 + 40LL) + 40LL) & 0x20) != 0 )
+    if ( MenuHelpers::GetMenuRightAlignHint(v39) || (*(_DWORD *)((**v29)[5] + 40) & 0x20) != 0 )
     {
       **(_DWORD **)v59[0] |= 0x10u;
     }
@@ -338,7 +338,11 @@ LABEL_35:
       }
       if ( (**(_DWORD **)v59[0] & 0x800) == 0 )
       {
-        xxxSendMessage(a5, 529LL, ((unsigned __int64)(unsigned int)~**(_DWORD **)v59[0] >> 2) & 1);
+        xxxSendMessage(
+          (unsigned __int64 *)a5,
+          0x211u,
+          ((unsigned __int64)(unsigned int)~**(_DWORD **)v59[0] >> 2) & 1,
+          0LL);
         v41 = v67[0];
       }
       if ( xxxMNStartMenu((__int64)v59, v41, -1) )
@@ -351,24 +355,28 @@ LABEL_35:
         if ( (**(_DWORD **)v59[0] & 0x800) == 0 && *(_QWORD *)(*(_QWORD *)v59[0] + 8LL) )
         {
           ThreadLockAlways(*(_QWORD *)(*(_QWORD *)v59[0] + 8LL), (__int64)&v73);
-          v43 = v29[2];
+          v43 = (__int64 *)v29[2];
           if ( !v43 )
           {
-            v43 = (_QWORD *)**v29;
+            v43 = **v29;
           }
-          xxxSendMessage(*(_QWORD *)(*(_QWORD *)v59[0] + 8LL), 279LL, *v43);
+          xxxSendMessage(
+            *(unsigned __int64 **)(*(_QWORD *)v59[0] + 8LL),
+            0x117u,
+            *v43,
+            (**(_DWORD **)v59[0] & 4) != 0 ? (__int128 *)0x10000 : 0);
           ThreadUnlock1(v45, v44, v46);
           **(_DWORD **)v59[0] |= 0x200000u;
         }
         if ( (*(_DWORD *)(Window + 320) & 0x100000) != 0 )
         {
           v47 = 0;
-          if ( *(_DWORD *)(*(_QWORD *)(**v29 + 40LL) + 44LL) )
+          if ( *(_DWORD *)((**v29)[5] + 44) )
           {
-            while ( (**(_DWORD **)(96LL * v47 + *(_QWORD *)(**v29 + 88LL)) & 0x100) == 0
-                 && *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(**v29 + 88LL) + 96LL * v47) + 96LL) != -1LL )
+            while ( (**(_DWORD **)(96LL * v47 + (**v29)[11]) & 0x100) == 0
+                 && *(_QWORD *)(*(_QWORD *)((**v29)[11] + 96LL * v47) + 96LL) != -1LL )
             {
-              if ( (unsigned int)++v47 >= *(_DWORD *)(*(_QWORD *)(**v29 + 40LL) + 44LL) )
+              if ( (unsigned int)++v47 >= *(_DWORD *)((**v29)[5] + 44) )
               {
                 goto LABEL_99;
               }
@@ -397,28 +405,28 @@ LABEL_99:
         {
           WindowDpiLastNotify = *(_WORD *)(*(_QWORD *)(*(_QWORD *)(Window + 16) + 432LL) + 284LL);
         }
-        if ( WindowDpiLastNotify != *(_WORD *)(**v29 + 76LL) )
+        if ( WindowDpiLastNotify != *((_WORD *)**v29 + 38) )
         {
-          *(_WORD *)(**v29 + 76LL) = WindowDpiLastNotify;
-          v52 = v29[2];
+          *((_WORD *)**v29 + 38) = WindowDpiLastNotify;
+          v52 = (__int64 *)v29[2];
           if ( !v52 )
           {
-            v52 = (_QWORD *)**v29;
+            v52 = **v29;
           }
           MNClearCachedPopupSizes(v52);
         }
-        *(_QWORD *)&rcSrc1.left = xxxSendMessage(Window, 482LL, 1LL);
+        *(_QWORD *)&rcSrc1.left = xxxSendMessage((unsigned __int64 *)Window, 0x1E2u, 1LL, 0LL);
         if ( rcSrc1.left )
         {
           if ( (unsigned int)CInputGlobals::GetLastInputType(gpInputGlobals) == 1
             || (unsigned int)CInputGlobals::GetLastInputType(gpInputGlobals) == 4 )
           {
             *(_DWORD *)(v67[0] + 8) |= 0x20u;
-            *(_DWORD *)(*(_QWORD *)(**v29 + 40LL) + 40LL) |= 4u;
+            *(_DWORD *)((**v29)[5] + 40) |= 4u;
           }
           else
           {
-            *(_DWORD *)(*(_QWORD *)(**v29 + 40LL) + 40LL) &= ~4u;
+            *(_DWORD *)((**v29)[5] + 40) &= ~4u;
           }
           v61 = LOWORD(rcSrc1.left) + 6;
           v60 = HIWORD(rcSrc1.left) + 6;
@@ -483,7 +491,7 @@ LABEL_137:
               {
                 **(_DWORD **)v59[0] ^= 0x1800000u;
               }
-              if ( (((**(_DWORD **)v59[0] & 0xF800000) != 0) & !_bittest(&v62, 0xEu)) != 0 )
+              if ( (((**(_DWORD **)v59[0] & 0xF800000) != 0) & !_bittest((const signed __int32 *)&v62, 0xEu)) != 0 )
               {
                 **(_DWORD **)v59[0] |= 0x8000000u;
               }
@@ -548,7 +556,7 @@ LABEL_56:
     xxxMNReleaseCapture(v67[0]);
     if ( (a2 & 0x80u) == 0 )
     {
-      xxxSendMessage(a5, 530LL, ((unsigned __int64)~a2 >> 9) & 1);
+      xxxSendMessage((unsigned __int64 *)a5, 0x212u, ((unsigned __int64)~a2 >> 9) & 1, 0LL);
     }
     pt.x = 1;
     v35 = 0;

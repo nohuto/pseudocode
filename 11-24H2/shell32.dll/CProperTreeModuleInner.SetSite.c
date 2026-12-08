@@ -33,9 +33,9 @@ __int64 __fastcall CProperTreeModuleInner::SetSite(CProperTreeModuleInner *this,
 
   IUnknown_Set((IUnknown **)this + 1, a2);
   CProperTreeModuleInner::_SaveSettings((CProperTreeModuleInner *)((char *)this - 208));
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
   v4 = (struct IUnknown **)((char *)this + 48);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
   HWND = 0LL;
   if ( a2 )
   {

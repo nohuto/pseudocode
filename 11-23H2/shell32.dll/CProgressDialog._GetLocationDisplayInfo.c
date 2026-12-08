@@ -82,7 +82,7 @@ LABEL_4:
     {
       goto LABEL_24;
     }
-    CProgressDialog::_UpdateDisplayPathFlag(a1, (__int64)a2, a3);
+    CProgressDialog::_UpdateDisplayPathFlag(a1, a2, a3);
     if ( a3 == 1 ? *(_DWORD *)(a1 + 188) : *(_DWORD *)(a1 + 192) )
     {
       goto LABEL_24;

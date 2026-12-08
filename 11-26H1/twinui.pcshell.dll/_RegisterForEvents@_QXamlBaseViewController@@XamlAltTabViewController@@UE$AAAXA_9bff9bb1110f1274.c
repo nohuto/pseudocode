@@ -46,20 +46,20 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
   __int64 *v12; // rax
   void (__fastcall **v13)(_QWORD, __int64 *, __int64 *); // r14
   int v14; // eax
-  _QWORD *v15; // rbx
-  __int64 v16; // rdi
+  struct IUnknown *v15; // rbx
+  struct IUnknown *v16; // rdi
   __int64 v17; // rbx
-  _QWORD *v18; // rdi
+  struct IUnknown *v18; // rdi
   __int64 v19; // rbx
-  _QWORD *v20; // rdi
+  struct IUnknown *v20; // rdi
   __int64 v21; // rbx
-  _QWORD *v22; // rdi
+  struct IUnknown *v22; // rdi
   __int64 v23; // rbx
-  _QWORD *v25; // [rsp+30h] [rbp-40h] BYREF
+  _QWORD *p_lpVtbl; // [rsp+30h] [rbp-40h] BYREF
   void (__fastcall **v26)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-38h] BYREF
   __int64 v27[2]; // [rsp+40h] [rbp-30h] BYREF
   __int128 v28; // [rsp+50h] [rbp-20h] BYREF
-  __int64 (__fastcall *v29)(); // [rsp+60h] [rbp-10h]
+  void (__fastcall *v29)(__int64); // [rsp+60h] [rbp-10h]
   __int64 v30; // [rsp+68h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
   _QWORD *WeakReference; // [rsp+A0h] [rbp+30h] BYREF
@@ -84,7 +84,7 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
   }
   XamlBaseViewController::RegisterActivationChanged((__int64)(a1 + 1), a2);
   WeakReference = (_QWORD *)Platform::Details::GetWeakReference((__int64)a1);
-  v25 = 0LL;
+  p_lpVtbl = 0LL;
   v9 = (char *)operator new(24LL);
   winrt::impl::implements_delegate_base::implements_delegate_base((winrt::impl::implements_delegate_base *)(v9 + 8));
   *(_QWORD *)(v10 + 16) = WeakReference;
@@ -99,11 +99,11 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
     v12);
   if ( v27[0] )
   {
-    v25 = (_QWORD *)v27[0];
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v25);
+    p_lpVtbl = (_QWORD *)v27[0];
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&p_lpVtbl);
     _revoke_impl___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__AEAAXUIShellViewCoordinator_Shell_UI_WindowsUdk_3__Z(
       (__int64)v27,
-      (__int64 *)&v25);
+      (__int64 *)&p_lpVtbl);
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v27);
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
@@ -116,27 +116,27 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
     v13 = (void (__fastcall **)(_QWORD, __int64 *, __int64 *))WeakReference;
   }
   v26 = v13;
-  v25 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   *(_QWORD *)&v28 = XamlAltTabViewController::OnAltKeyUp;
   DWORD2(v28) = 0;
-  v15 = Windows::UI::Xaml::Input::KeyEventHandler::KeyEventHandler(v25, (__int64)a1, &v28);
-  v25 = v15;
+  v15 = (struct IUnknown *)Windows::UI::Xaml::Input::KeyEventHandler::KeyEventHandler(p_lpVtbl, (__int64)a1, &v28);
+  p_lpVtbl = &v15->lpVtbl;
   _add__QIUIElement_Xaml_UI_Windows__KeyUp_UIElement_234_UE_AAA_AVEventRegistrationToken_Foundation_4_PE_AAVKeyEventHandler_Input_234__Z(
     (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v13,
     v27,
     (__int64)v15);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v15);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v13);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v15);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v13);
   WeakReference = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
-  v16 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler::ItemInvokedEventHandler(
-          (__int64)WeakReference,
-          (__int64)a1);
-  v27[0] = v16;
+  v16 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler::ItemInvokedEventHandler(
+                             (__int64)WeakReference,
+                             (__int64)a1);
+  v27[0] = (__int64)v16;
   v17 = a1[42];
   WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::SwitchItemInvoked::add(
     v17,
     &WeakReference,
-    v16);
+    (__int64)v16);
   *(_QWORD *)&v28 = WeakReference;
   *((_QWORD *)&v28 + 1) = Platform::Details::GetWeakReference(v17);
   v29 = WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::SwitchItemInvoked::remove;
@@ -148,9 +148,9 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)((char *)&v28 + 8));
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v16);
   WeakReference = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
-  v18 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler(
-          WeakReference,
-          (__int64)a1);
+  v18 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler(
+                             WeakReference,
+                             (__int64)a1);
   v27[0] = (__int64)v18;
   v19 = a1[42];
   WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::SwitchItemCloseInvoked::add(
@@ -166,11 +166,11 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
     (__int64 *)&v28);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v28);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)((char *)&v28 + 8));
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v18);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v18);
   WeakReference = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
-  v20 = WindowsInternal::ComposableShell::Experiences::Switcher::BecameEmptyEventHandler::BecameEmptyEventHandler(
-          WeakReference,
-          (__int64)a1);
+  v20 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::BecameEmptyEventHandler::BecameEmptyEventHandler(
+                             WeakReference,
+                             (__int64)a1);
   v27[0] = (__int64)v20;
   v21 = a1[42];
   WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::BecameEmpty::add(
@@ -186,11 +186,11 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
     (__int64 *)&v28);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v28);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)((char *)&v28 + 8));
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v20);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v20);
   WeakReference = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
-  v22 = WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler(
-          WeakReference,
-          (__int64)a1);
+  v22 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler(
+                             WeakReference,
+                             (__int64)a1);
   v27[0] = (__int64)v22;
   v23 = a1[42];
   WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::LightDismiss::add(
@@ -206,5 +206,5 @@ __int64 __fastcall _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewCo
     (__int64 *)&v28);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::reset(&v28);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)((char *)&v28 + 8));
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v22);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v22);
 }

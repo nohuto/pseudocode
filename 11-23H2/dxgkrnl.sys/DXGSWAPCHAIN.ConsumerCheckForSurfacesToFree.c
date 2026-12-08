@@ -11,7 +11,7 @@
 
 __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(__int64 this, struct _D3DKMT_RELEASESWAPCHAIN *a2)
 {
-  DXGSWAPCHAIN *v3; // rbx
+  __int64 v3; // rbx
   unsigned int bProducer; // ebp
   unsigned int v5; // edi
   __int64 v6; // rdx
@@ -22,7 +22,7 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(__int64 this, st
   DXGSWAPCHAIN *v11; // rcx
   unsigned int v12; // eax
 
-  v3 = (DXGSWAPCHAIN *)this;
+  v3 = this;
   if ( *(struct _KTHREAD **)(this + 24) != KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 3578LL);
@@ -31,13 +31,13 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(__int64 this, st
   bProducer = a2[1].bProducer;
   v5 = 0;
   a2[1].bProducer = 0;
-  if ( !*((_DWORD *)v3 + 14) )
+  if ( !*(_DWORD *)(v3 + 56) )
   {
     return 0LL;
   }
   while ( 1 )
   {
-    v6 = *((_QWORD *)v3 + 27);
+    v6 = *(_QWORD *)(v3 + 216);
     v7 = *(_QWORD *)(v6 + 16);
     if ( v7 )
     {
@@ -57,7 +57,7 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(__int64 this, st
       }
     }
     v9 = 112LL * v5;
-    v10 = v9 + *((_QWORD *)v3 + 8);
+    v10 = v9 + *(_QWORD *)(v3 + 64);
     if ( *(_DWORD *)(v10 + 8) != 2 )
     {
       goto LABEL_13;
@@ -65,8 +65,8 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(__int64 this, st
     DXGSWAPCHAIN::DestroySurfacesResourcesLocal(this, 1LL, v10);
     DXGSWAPCHAIN::DestroySurfacesResourcesGlobal(
       v11,
-      (struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *)(v9 + *((_QWORD *)v3 + 8)));
-    memset((void *)(v9 + *((_QWORD *)v3 + 8)), 0, 0x70uLL);
+      (struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *)(v9 + *(_QWORD *)(v3 + 64)));
+    memset((void *)(v9 + *(_QWORD *)(v3 + 64)), 0, 0x70uLL);
     v12 = a2[1].bProducer;
     if ( v12 >= bProducer )
     {
@@ -75,20 +75,20 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(__int64 this, st
     this = v12;
     *((_DWORD *)a2[1].pMetaData + v12) = v5;
     ++a2[1].bProducer;
-    --*((_DWORD *)v3 + 15);
+    --*(_DWORD *)(v3 + 60);
 LABEL_13:
-    if ( ++v5 >= *((_DWORD *)v3 + 14) )
+    if ( ++v5 >= *(_DWORD *)(v3 + 56) )
     {
       return 0LL;
     }
   }
-  WdLogSingleEntry1(2LL, (__int64)v3);
+  WdLogSingleEntry1(2LL, v3);
   DxgkLogInternalTriageEvent(
     0LL,
     0x40000LL,
     0xFFFFFFFFLL,
     L"Caller only provided 0x%I64x entires in deferred free list, that was not enough. Swapchain 0x%I64x",
-    (__int64)v3,
+    v3,
     0LL,
     0LL,
     0LL,

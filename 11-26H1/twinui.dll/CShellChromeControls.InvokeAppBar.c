@@ -47,7 +47,7 @@ __int64 __fastcall CShellChromeControls::InvokeAppBar(__int64 a1, __int64 *a2, i
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, &v28);
+  v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 136), &v28);
   v7 = (unsigned int)IUnknown_QueryService(
                        *v6,
                        (const GUID *const)&SID_FullScreenManager,

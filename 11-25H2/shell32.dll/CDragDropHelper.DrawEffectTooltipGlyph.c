@@ -24,10 +24,10 @@ __int64 __fastcall CDragDropHelper::DrawEffectTooltipGlyph(
         enum DROPIMAGETYPE a2,
         const struct tagRECT *a3)
 {
-  int v6; // ebx
-  int v7; // ebx
-  int v8; // ebx
-  int v9; // ebx
+  __int32 v6; // ebx
+  __int32 v7; // ebx
+  __int32 v8; // ebx
+  __int32 v9; // ebx
   int ThemeColor; // ebx
   __int64 v11; // rdx
   unsigned __int16 v12; // di

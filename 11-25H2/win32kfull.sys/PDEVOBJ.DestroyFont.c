@@ -23,7 +23,7 @@ void __fastcall PDEVOBJ::DestroyFont(PDEVOBJ *this, struct _FONTOBJ *a2)
   __int64 (__fastcall *v8)(struct _FONTOBJ *); // rax
   __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
-  SessionState = W32GetSessionState(this, a2);
+  SessionState = W32GetSessionState(this);
   SEMOBJ<17>::SEMOBJ<17>(&v9, *(_QWORD *)(SessionState + 96) + 4872LL);
   v5 = *(_DWORD *)(*(_QWORD *)&a2[2].iUniq + 68LL);
   SEMOBJ<17>::vUnlock(&v9, v6);

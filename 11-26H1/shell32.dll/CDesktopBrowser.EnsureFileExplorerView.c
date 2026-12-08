@@ -21,7 +21,7 @@ __int64 __fastcall CDesktopBrowser::EnsureFileExplorerView(IUnknown *punkSite)
   {
     return 0LL;
   }
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&punkSite[117]);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(punkSite + 117);
   Instance = CoCreateInstance(
                &GUID_67ddd311_9225_48de_bfc8_49c9d3ae0904,
                0LL,

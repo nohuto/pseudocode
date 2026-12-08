@@ -18,12 +18,12 @@
 
 __int64 __fastcall winrt::hresult_error::hresult_error(__int64 a1, unsigned int a2, __int64 a3, unsigned int *a4)
 {
-  __int64 *v4; // rsi
+  RTL_SRWLOCK *v4; // rsi
   IErrorInfoVtbl *lpVtbl; // rax
   __int64 v9; // rbx
-  __int64 v10; // rdi
-  void (__fastcall *v11)(__int64, __int64); // rbx
-  void (__fastcall ***v12)(_QWORD, void *, BSTR *); // rcx
+  RTL_SRWLOCK v10; // rdi
+  void (__fastcall *v11)(PVOID, __int64); // rbx
+  void (__fastcall ***Ptr)(_QWORD, void *, BSTR *); // rcx
   void (__fastcall **v13)(_QWORD, void *, BSTR *); // rax
   IErrorInfo *v14; // rbx
   HRESULT (__cdecl *GetDescription)(IErrorInfo *, BSTR *); // rsi
@@ -36,7 +36,7 @@ __int64 __fastcall winrt::hresult_error::hresult_error(__int64 a1, unsigned int 
   BSTR pbstr; // [rsp+60h] [rbp+20h] BYREF
 
   *(_QWORD *)a1 = 0LL;
-  v4 = (__int64 *)(a1 + 16);
+  v4 = (RTL_SRWLOCK *)(a1 + 16);
   pperrinfo = 0LL;
   *(_DWORD *)(a1 + 8) = -1430532899;
   *(_DWORD *)(a1 + 12) = a2;
@@ -63,16 +63,16 @@ __int64 __fastcall winrt::hresult_error::hresult_error(__int64 a1, unsigned int 
   }
   if ( v9 )
   {
-    v10 = *v4;
-    v11 = *(void (__fastcall **)(__int64, __int64))(*(_QWORD *)*v4 + 32LL);
+    v10.Ptr = v4->Ptr;
+    v11 = *(void (__fastcall **)(PVOID, __int64))(*(_QWORD *)v4->Ptr + 32LL);
     winrt::handle_type<winrt::impl::bstr_traits>::close((OLECHAR **)a1);
-    v11(v10, a1);
-    v12 = (void (__fastcall ***)(_QWORD, void *, BSTR *))*v4;
-    if ( *v4 )
+    v11(v10.Ptr, a1);
+    Ptr = (void (__fastcall ***)(_QWORD, void *, BSTR *))v4->Ptr;
+    if ( v4->Ptr )
     {
-      v13 = *v12;
+      v13 = *Ptr;
       pbstr = 0LL;
-      (*v13)(v12, &winrt::impl::guid_v<winrt::impl::ILanguageExceptionErrorInfo2>, &pbstr);
+      (*v13)(Ptr, &winrt::impl::guid_v<winrt::impl::ILanguageExceptionErrorInfo2>, &pbstr);
       if ( pbstr )
       {
         (*(void (__fastcall **)(BSTR, _QWORD))(*(_QWORD *)pbstr + 40LL))(pbstr, 0LL);

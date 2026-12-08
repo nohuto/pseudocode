@@ -6,26 +6,26 @@
  *     PciQueryDeviceUsageInTree
  */
 
-__int64 __fastcall PciQueryDeviceUsage(_QWORD *a1)
+__int64 __fastcall PciQueryDeviceUsage(_IRP *a1)
 {
-  int *v2; // rcx
-  __int64 v3; // rax
+  int *p_Type; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   __int64 result; // rax
 
-  v2 = (int *)a1[3];
-  if ( !v2 )
+  p_Type = (int *)&a1->AssociatedIrp.MasterIrp->Type;
+  if ( !p_Type )
   {
     return 3221225485LL;
   }
-  v3 = a1[23];
-  if ( *(_DWORD *)(v3 + 16) < 0xCu || *(_DWORD *)(v3 + 8) < 4u )
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.Create.Options < 0xC || CurrentStackLocation->Parameters.Read.Length < 4 )
   {
     return 3221225485LL;
   }
-  result = PciQueryDeviceUsageInTree(*v2, v2[1], v2[2], v2);
+  result = PciQueryDeviceUsageInTree(*p_Type, p_Type[1], p_Type[2], p_Type);
   if ( (int)result >= 0 )
   {
-    a1[7] = 4LL;
+    a1->IoStatus.Information = 4LL;
     return 0LL;
   }
   return result;

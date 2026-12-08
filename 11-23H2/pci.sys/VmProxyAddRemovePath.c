@@ -10,10 +10,10 @@
  *     WPP_RECORDER_SF_d
  */
 
-__int64 __fastcall VmProxyAddRemovePath(__int64 a1, __int64 a2, char a3, char a4)
+__int64 __fastcall VmProxyAddRemovePath(__int64 a1, _IRP *a2, char a3, char a4)
 {
-  unsigned int *v4; // r10
-  unsigned int v7; // edx
+  unsigned int *MasterIrp; // r10
+  unsigned int Options; // edx
   unsigned int v8; // ecx
   unsigned __int16 *v9; // rsi
   const wchar_t *v10; // rdi
@@ -24,36 +24,36 @@ __int64 __fastcall VmProxyAddRemovePath(__int64 a1, __int64 a2, char a3, char a4
   USHORT v16; // di
   RECORDER_LOG Default; // rax
 
-  v4 = *(unsigned int **)(a2 + 24);
-  if ( !v4 )
+  MasterIrp = (unsigned int *)a2->AssociatedIrp.MasterIrp;
+  if ( !MasterIrp )
   {
     return (unsigned int)-1073741811;
   }
-  v7 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL);
+  Options = a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options;
   if ( a3 )
   {
-    if ( v7 >= 0x14 )
+    if ( Options >= 0x14 )
     {
-      v8 = v4[4];
-      v9 = (unsigned __int16 *)(v4 + 5);
-      v11 = *v4;
-      v10 = (const wchar_t *)(v4 + 1);
+      v8 = MasterIrp[4];
+      v9 = (unsigned __int16 *)(MasterIrp + 5);
+      v11 = *MasterIrp;
+      v10 = (const wchar_t *)(MasterIrp + 1);
       v12 = v8 + 20;
       goto LABEL_5;
     }
     return (unsigned int)-1073741811;
   }
-  if ( v7 < 4 )
+  if ( Options < 4 )
   {
     return (unsigned int)-1073741811;
   }
-  v8 = *v4;
-  v9 = (unsigned __int16 *)(v4 + 1);
+  v8 = *MasterIrp;
+  v9 = (unsigned __int16 *)(MasterIrp + 1);
   v10 = 0LL;
   v11 = 0;
-  v12 = *v4 + 4;
+  v12 = *MasterIrp + 4;
 LABEL_5:
-  if ( v7 < v12 )
+  if ( Options < v12 )
   {
     return (unsigned int)-1073741811;
   }

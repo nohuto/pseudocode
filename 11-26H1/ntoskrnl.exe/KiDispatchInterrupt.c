@@ -21,16 +21,16 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
 {
   __int16 v2; // r8
   unsigned __int64 v3; // rax
-  __int64 CurrentPrcb; // rsi
-  __int64 v5; // rbp
+  struct _KPRCB *CurrentPrcb; // rsi
+  __int64 CurrentThread; // rbp
   struct _KPRCB *v6; // rcx
   signed __int32 *SchedulerAssist; // r8
   struct _KTHREAD *v8; // rdx
   unsigned int v9; // edi
-  __int64 v10; // rbx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rcx
+  _KTHREAD *NextThread; // rbx
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdx
+  unsigned __int64 GroupSetMember; // rcx
+  _KSCHEDULING_GROUP *volatile SchedulingGroup; // rcx
   __int64 v14; // rdx
   char IsUserVaAccessAllowed; // di
   __int64 v16; // r8
@@ -39,8 +39,8 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
   __int64 i; // rcx
   __int64 v20; // rdx
   __int64 v21; // r9
-  __int64 v22; // rcx
-  _QWORD *v23; // r8
+  _LIST_ENTRY *p_ActiveScbList; // rcx
+  struct _LIST_ENTRY *Blink; // r8
   signed __int32 v24; // eax
   signed __int32 v25; // ett
   unsigned __int64 v26; // [rsp+48h] [rbp+10h] BYREF
@@ -64,12 +64,12 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
     }
   }
   _disable();
-  CurrentPrcb = (__int64)KeGetCurrentPrcb();
-  v5 = *(_QWORD *)(CurrentPrcb + 8);
-  *(_BYTE *)(v5 + 390) = a1;
-  if ( (*(_BYTE *)(CurrentPrcb + 14652) & 0xBF) != 0 )
+  CurrentPrcb = KeGetCurrentPrcb();
+  CurrentThread = (__int64)CurrentPrcb->CurrentThread;
+  *(_BYTE *)(CurrentThread + 390) = a1;
+  if ( (CurrentPrcb->DpcRequestSummary & 0xBF) != 0 )
   {
-    KiSwapStacksAndRetireDpcList((struct _KPRCB *)CurrentPrcb, *(_QWORD *)(CurrentPrcb + 14624));
+    KiSwapStacksAndRetireDpcList(CurrentPrcb, (__int64)CurrentPrcb->DpcStack);
   }
   v6 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v6->SchedulerAssist;
@@ -89,58 +89,58 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
     }
   }
   _enable();
-  if ( *(_BYTE *)(CurrentPrcb + 14649) )
+  if ( CurrentPrcb->QuantumEnd )
   {
-    *(_BYTE *)(CurrentPrcb + 14649) = 0;
+    CurrentPrcb->QuantumEnd = 0;
     KiQuantumEnd();
     return;
   }
-  if ( *(_QWORD *)(CurrentPrcb + 16)
-    && ((*(_BYTE *)(v5 + 2) & 4) == 0 || !KiDeferGroupSchedulingPreemption(v5, (struct _KPRCB *)CurrentPrcb)) )
+  if ( CurrentPrcb->NextThread
+    && ((*(_BYTE *)(CurrentThread + 2) & 4) == 0 || !KiDeferGroupSchedulingPreemption(CurrentThread, CurrentPrcb)) )
   {
-    KiCaptureTotalCyclesCurrentThread(CurrentPrcb, v5);
+    KiCaptureTotalCyclesCurrentThread(CurrentPrcb, CurrentThread);
     KiRcuCheckQuiescent(CurrentPrcb);
-    KiAbProcessPreContextSwitch((struct _KLOCK_ENTRY *)v5, v8);
-    v26 = CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
+    KiAbProcessPreContextSwitch((struct _KLOCK_ENTRY *)CurrentThread, v8);
+    v26 = (unsigned __int64)CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
     v9 = 0;
 LABEL_11:
-    if ( !_interlockedbittestandset64((volatile signed __int32 *)(CurrentPrcb + 48), 0LL) )
+    if ( !_interlockedbittestandset64((volatile signed __int32 *)&CurrentPrcb->PrcbLock, 0LL) )
     {
-      v10 = *(_QWORD *)(CurrentPrcb + 16);
-      *(_QWORD *)(CurrentPrcb + 16) = 0LL;
-      *(_QWORD *)(CurrentPrcb + 8) = v10;
-      if ( *(_BYTE *)(v10 + 388) == 1 )
+      NextThread = CurrentPrcb->NextThread;
+      CurrentPrcb->NextThread = 0LL;
+      CurrentPrcb->CurrentThread = NextThread;
+      if ( NextThread->WaitBlockFill6[68] == 1 )
       {
-        *(_DWORD *)(v10 + 132) += SharedUserData.TickCount.LowPart - *(_DWORD *)(v10 + 436);
+        NextThread->ReadyTime += SharedUserData.TickCount.LowPart - NextThread->WaitBlock[2].SpareLong;
       }
-      *(_BYTE *)(v10 + 388) = 2;
-      v11 = *(_QWORD *)(CurrentPrcb + 192);
-      v12 = *(_QWORD *)(CurrentPrcb + 200);
-      if ( (*(_QWORD *)(v11 + 400) & v12) != 0 )
+      NextThread->WaitBlockFill6[68] = 2;
+      SchedulerSubNode = CurrentPrcb->SchedulerSubNode;
+      GroupSetMember = CurrentPrcb->GroupSetMember;
+      if ( (SchedulerSubNode->StealableStandbyThreads & GroupSetMember) != 0 )
       {
-        _InterlockedAnd64((volatile signed __int64 *)(v11 + 400), ~v12);
+        _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->StealableStandbyThreads, ~GroupSetMember);
       }
-      v13 = *(_QWORD *)(v10 + 104);
-      if ( v13 )
+      SchedulingGroup = NextThread->SchedulingGroup;
+      if ( SchedulingGroup )
       {
-        v14 = v13 + *(unsigned int *)(CurrentPrcb + 216);
+        v14 = (__int64)SchedulingGroup + CurrentPrcb->ScbOffset;
         if ( v14 )
         {
           if ( (*(_WORD *)(v14 + 128) & 0x200) == 0 )
           {
-            v22 = CurrentPrcb + 35672;
+            p_ActiveScbList = &CurrentPrcb->ActiveScbList;
             while ( (*(_WORD *)(v14 + 128) & 0x200) == 0 )
             {
-              v23 = *(_QWORD **)(v22 + 8);
-              if ( *v23 != v22 )
+              Blink = p_ActiveScbList->Blink;
+              if ( Blink->Flink != p_ActiveScbList )
               {
                 __fastfail(3u);
               }
-              *(_QWORD *)(v14 + 88) = v22;
-              *(_QWORD *)(v14 + 96) = v23;
-              *v23 = v14 + 88;
-              *(_QWORD *)(v22 + 8) = v14 + 88;
-              v22 = v14 + 88;
+              *(_QWORD *)(v14 + 88) = p_ActiveScbList;
+              *(_QWORD *)(v14 + 96) = Blink;
+              Blink->Flink = (struct _LIST_ENTRY *)(v14 + 88);
+              p_ActiveScbList->Blink = (struct _LIST_ENTRY *)(v14 + 88);
+              p_ActiveScbList = (_LIST_ENTRY *)(v14 + 88);
               *(_WORD *)(v14 + 128) = *(_WORD *)(v14 + 128) & 0xF1FF | 0x200;
               v14 = *(_QWORD *)(v14 + 440);
               if ( !v14 )
@@ -152,20 +152,20 @@ LABEL_11:
           }
         }
       }
-      *(_BYTE *)(v5 + 643) = 31;
-      KiQueueReadyThread((struct _KPRCB *)CurrentPrcb, (__int64 *)&v26, (__int64 *)v5, 0);
+      *(_BYTE *)(CurrentThread + 643) = 31;
+      KiQueueReadyThread(CurrentPrcb, (__int64 *)&v26, (__int64 *)CurrentThread, 0);
       IsUserVaAccessAllowed = KeIsUserVaAccessAllowed(0LL);
       if ( KeSmapEnabled )
       {
         __asm { stac }
       }
       LOBYTE(v16) = 1;
-      ((void (__fastcall *)(__int64, __int64, __int64))KiSwapContext)(v5, v10, v16);
+      ((void (__fastcall *)(__int64, _KTHREAD *, __int64))KiSwapContext)(CurrentThread, NextThread, v16);
       if ( !IsUserVaAccessAllowed && KeSmapEnabled )
       {
         __asm { clac }
       }
-      KiAbProcessPostContextSwitch(v5, v17, v18);
+      KiAbProcessPostContextSwitch(CurrentThread, v17, v18);
       return;
     }
     while ( 1 )
@@ -193,7 +193,7 @@ LABEL_38:
       }
       _mm_pause();
 LABEL_14:
-      if ( !*(_QWORD *)(CurrentPrcb + 48) )
+      if ( !CurrentPrcb->PrcbLock )
       {
         goto LABEL_11;
       }

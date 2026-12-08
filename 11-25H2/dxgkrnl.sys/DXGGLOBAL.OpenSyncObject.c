@@ -26,7 +26,7 @@ __int64 __fastcall DXGGLOBAL::OpenSyncObject(
         struct DXGADAPTERSYNCOBJECT **a5)
 {
   __int64 v5; // rsi
-  unsigned __int64 Current; // rax
+  struct DXGPROCESS *Current; // rax
   int v10; // ecx
   struct DXGGLOBAL *Global; // rax
   DXGSYNCOBJECT *ObjectA; // rbx
@@ -68,8 +68,8 @@ __int64 __fastcall DXGGLOBAL::OpenSyncObject(
   }
   *a3 = 0LL;
   *a4 = 0;
-  Current = (unsigned __int64)DXGPROCESS::GetCurrent();
-  v10 = *(_DWORD *)(Current + 408);
+  Current = DXGPROCESS::GetCurrent();
+  v10 = *((_DWORD *)Current + 102);
   if ( (v10 & 0x180) == 0 )
   {
     DXGGLOBALSHAREMUTEX::DXGGLOBALSHAREMUTEX((DXGGLOBALSHAREMUTEX *)v19);
@@ -81,11 +81,11 @@ __int64 __fastcall DXGGLOBAL::OpenSyncObject(
   }
   if ( (v10 & 0x100) != 0 )
   {
-    v14 = *(_QWORD *)(Current + 592);
+    v14 = *((_QWORD *)Current + 74);
   }
   else
   {
-    v14 = Current & -(__int64)((v10 & 0x80u) != 0);
+    v14 = (unsigned __int64)Current & -(__int64)((v10 & 0x80u) != 0);
   }
   v15 = v14 + 248;
   DXGPUSHLOCK::AcquireShared((PULONG_PTR)(v14 + 248));

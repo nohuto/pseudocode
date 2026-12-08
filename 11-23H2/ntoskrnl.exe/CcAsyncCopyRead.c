@@ -122,7 +122,7 @@ BOOLEAN CcAsyncCopyRead(
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v36 + 768), &LockHandle);
   ++*((_DWORD *)SharedCacheMap + 1);
   ++*((_DWORD *)SharedCacheMap + 136);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

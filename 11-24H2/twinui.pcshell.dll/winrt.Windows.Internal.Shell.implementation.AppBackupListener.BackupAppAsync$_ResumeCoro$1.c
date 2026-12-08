@@ -26,7 +26,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   __int64 *v1; // r14
   __int64 v2; // rcx
   __int64 *v3; // rcx
-  void (__fastcall ***v4)(_QWORD, void *, char *); // rcx
+  void (__fastcall ***v4)(_QWORD, void *, __int64 *); // rcx
   __int64 v5; // rcx
   __int64 v6; // rbx
   __int64 v7; // rax
@@ -44,7 +44,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   __int64 v19; // rdx
   const unsigned __int16 *v20; // rax
   __int64 v21; // rdx
-  int v22; // ecx
+  __int64 v22; // rcx
   const winrt::hresult_error *v23; // [rsp+38h] [rbp-50h] BYREF
 
   v1 = a1;
@@ -70,17 +70,17 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         L"com.microsoft.windows.extension.applistbackup");
       try
       {
-        v4 = *(void (__fastcall ****)(_QWORD, void *, char *))winrt::WindowsUdk::ApplicationModel::AppExtensions::ExtensionFactory::GetFactory(
-                                                                (const struct winrt::param::hstring *)(v1 + 14),
-                                                                (const struct winrt::param::hstring *)(v1 + 10),
-                                                                v1 + 4);
+        v4 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))winrt::WindowsUdk::ApplicationModel::AppExtensions::ExtensionFactory::GetFactory(
+                                                                   (const struct winrt::param::hstring *)(v1 + 14),
+                                                                   (const struct winrt::param::hstring *)(v1 + 10),
+                                                                   v1 + 4);
         if ( v4 )
         {
           v1[36] = 0LL;
           (**v4)(
             v4,
             &winrt::impl::guid_v<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics2>,
-            (char *)v1 + 288);
+            v1 + 36);
           v5 = v1[36];
           v6 = v5;
           v7 = v5;
@@ -135,14 +135,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         *(_QWORD *)(v19 + 264) = v18;
         v20 = winrt::hstring::c_str((winrt::hstring *)(v19 + 313));
         *(_QWORD *)(v21 + 272) = v20;
-        v22 = *((_DWORD *)v23 + 3);
+        v22 = *((unsigned int *)v23 + 3);
         *(_DWORD *)(v21 + 280) = v22;
         CAppBackupListenerTelemetry::AppBackup_Error<unsigned short const (&)[43],int,unsigned short const *,unsigned short const *,unsigned short const *>(
           v22,
-          v21 + 280,
-          v21 + 272,
-          v21 + 264,
-          v21 + 256);
+          (_DWORD *)(v21 + 280),
+          (const WCHAR **)(v21 + 272),
+          (const WCHAR **)(v21 + 264),
+          (const WCHAR **)(v21 + 256));
         v1 = a1;
       }
       if ( v1[2] )

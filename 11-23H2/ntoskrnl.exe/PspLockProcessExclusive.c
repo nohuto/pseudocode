@@ -7,8 +7,8 @@
  *     ExAcquirePushLockExclusiveEx
  */
 
-void __fastcall PspLockProcessExclusive(__int64 a1, __int64 a2)
+void __fastcall PspLockProcessExclusive(__int64 a1, struct _KTHREAD *a2)
 {
-  --*(_WORD *)(a2 + 484);
+  --a2->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 1080), 0);
 }

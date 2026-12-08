@@ -61,7 +61,7 @@ NTSTATUS __stdcall NtSetVolumeInformationFile(
   _KEVENT *Pool2; // rax
   void *v30; // r8
   IRP *Irp; // r14
-  struct _IO_STATUS_BLOCK *v32; // rax
+  PIO_STATUS_BLOCK v32; // rax
   struct _KEVENT *v33; // rcx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   struct _IRP *v35; // rcx
@@ -224,7 +224,7 @@ LABEL_41:
       v28 = 0;
     }
     Lengtha[0] = v28;
-    IopResetEvent((__int64)v16);
+    IopResetEvent(v16);
     DeviceObject = IoGetRelatedDeviceObject(v16);
     Irp = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
     v54 = Irp;
@@ -250,7 +250,7 @@ LABEL_41:
     else
     {
       Irp->Flags = 4;
-      v32 = (struct _IO_STATUS_BLOCK *)&v58;
+      v32 = (PIO_STATUS_BLOCK)&v58;
       v33 = v27;
     }
     Irp->UserEvent = v33;

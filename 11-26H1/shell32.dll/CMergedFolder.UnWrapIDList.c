@@ -20,7 +20,7 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
         int *a7)
 {
   CMergedFolder *v11; // rax
-  int v12; // ebx
+  __int64 v12; // rbx
   int v13; // edi
   struct CMergedFldrNamespace *v14; // rbp
   struct IShellFolder *v15; // rcx
@@ -35,7 +35,7 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
     return 2147942487LL;
   }
   v11 = (CMergedFolder *)((char *)this - 16);
-  v12 = 0;
+  LODWORD(v12) = 0;
   pidl = 0LL;
   v13 = 0;
   v19 = 0LL;
@@ -56,32 +56,32 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
       }
       if ( a5 )
       {
-        v12 = SHILClone(*((const ITEMIDLIST **)v14 + 3), &a5[v13]);
+        LODWORD(v12) = SHILClone(*((const ITEMIDLIST **)v14 + 3), &a5[v13]);
       }
       if ( a6 )
       {
         v16 = &a6[v13];
         *v16 = 0LL;
-        if ( v12 >= 0 )
+        if ( (int)v12 >= 0 )
         {
-          v12 = SHILCloneFirst(pidl, v16);
+          LODWORD(v12) = SHILCloneFirst(pidl, v16);
         }
       }
       ILFree(pidl);
       v11 = v20;
       ++v13;
-      if ( v12 >= 0 )
+      if ( (int)v12 >= 0 )
       {
         continue;
       }
     }
-    if ( v12 < 0 )
+    if ( (int)v12 < 0 )
     {
       for ( i = 0; i < v13; ++i )
       {
         if ( a4 )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)&a4[i]);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&a4[i]);
         }
         if ( a5 )
         {

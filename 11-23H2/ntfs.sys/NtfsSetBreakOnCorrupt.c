@@ -22,7 +22,7 @@ __int64 __fastcall NtfsSetBreakOnCorrupt(_LIST_ENTRY *a1, _IRP *a2, char a3)
   v11 = 0LL;
   NtfsDecodeFileObject(
     (__int64)a1,
-    (__int64)CurrentStackLocation->FileObject,
+    CurrentStackLocation->FileObject,
     (__int64)&v11,
     &v9,
     (__int64)&v8,

@@ -32,17 +32,16 @@ void __fastcall DxgNotifyVSyncCB(__int64 a1, unsigned int a2)
   unsigned int i; // esi
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rbx
+  __int64 v22; // rbx
   _KPROCESS *ThreadProcess; // rax
-  __int64 v25; // rdx
+  __int64 v24; // rdx
   unsigned __int64 QpcTimeStamp; // [rsp+50h] [rbp-49h] BYREF
-  unsigned __int64 v27; // [rsp+58h] [rbp-41h] BYREF
+  unsigned __int64 v26; // [rsp+58h] [rbp-41h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+60h] [rbp-39h] BYREF
-  char v29; // [rsp+78h] [rbp-21h]
+  char v28; // [rsp+78h] [rbp-21h]
   _KAPC_STATE ApcState; // [rsp+80h] [rbp-19h] BYREF
 
-  v29 = 0;
+  v28 = 0;
   if ( (unsigned __int8)KeIsAttachedProcess() )
   {
     if ( KeGetCurrentIrql() < 2u )
@@ -53,14 +52,14 @@ void __fastcall DxgNotifyVSyncCB(__int64 a1, unsigned int a2)
         SessionData = DXGGLOBAL::GetSessionData(Global);
         if ( SessionData )
         {
-          v23 = *((_QWORD *)SessionData + 2357);
-          if ( v23 == PsGetCurrentProcess(v4, v22) )
+          v22 = *((_QWORD *)SessionData + 2357);
+          if ( v22 == PsGetCurrentProcess() )
           {
             ThreadProcess = PsGetThreadProcess(KeGetCurrentThread());
             if ( ThreadProcess )
             {
               KeStackAttachProcess(ThreadProcess, &ApcState);
-              v29 = 1;
+              v28 = 1;
             }
           }
         }
@@ -118,22 +117,22 @@ LABEL_7:
   QpcTimeStamp = 0LL;
   v13 = KeQueryInterruptTimePrecise(&QpcTimeStamp);
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v27 = v13 / 0xA;
+  v26 = v13 / 0xA;
   KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v7 + 4432), &LockHandle);
   v14 = (*(_DWORD *)(v7 + 3024) & 0x10) != 0 ? a2 : 0;
   if ( !*(_DWORD *)(*(_QWORD *)(v7 + 4352) + 4 * v14) )
   {
-    v25 = *(_QWORD *)(*(_QWORD *)(v7 + 4440) + 8 * v14);
-    if ( v25 )
+    v24 = *(_QWORD *)(*(_QWORD *)(v7 + 4440) + 8 * v14);
+    if ( v24 )
     {
-      _InterlockedExchange64((volatile __int64 *)(*(_QWORD *)(v7 + 4448) + 8 * v14), QpcTimeStamp - v25);
+      _InterlockedExchange64((volatile __int64 *)(*(_QWORD *)(v7 + 4448) + 8 * v14), QpcTimeStamp - v24);
     }
     *(_QWORD *)(*(_QWORD *)(v7 + 4440) + 8 * v14) = QpcTimeStamp;
   }
   v15 = *(ADAPTER_DISPLAY **)(v7 + 3168);
   if ( v15 )
   {
-    ADAPTER_DISPLAY::NotifyVSync(v15, a2, &v27);
+    ADAPTER_DISPLAY::NotifyVSync(v15, a2, &v26);
   }
   KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   for ( i = 0; i < *(_DWORD *)(v7 + 4480); ++i )
@@ -157,7 +156,7 @@ LABEL_7:
   {
     McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v8);
   }
-  if ( v29 )
+  if ( v28 )
   {
     KeUnstackDetachProcess(&ApcState);
   }

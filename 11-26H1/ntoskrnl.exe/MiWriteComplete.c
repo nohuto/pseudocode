@@ -49,7 +49,7 @@ void __fastcall MiWriteComplete(_QWORD *P, NTSTATUS *a2, int a3)
   unsigned int v4; // ebp
   _DWORD *v5; // r15
   int v6; // r12d
-  NTSTATUS v9; // edx
+  int v9; // edx
   __int64 v10; // r8
   unsigned __int64 v11; // rsi
   int v12; // edi
@@ -113,7 +113,7 @@ void __fastcall MiWriteComplete(_QWORD *P, NTSTATUS *a2, int a3)
   unsigned __int64 *v70; // [rsp+50h] [rbp-68h]
   unsigned __int64 v71; // [rsp+58h] [rbp-60h]
   __int64 v72; // [rsp+60h] [rbp-58h]
-  int v73; // [rsp+C0h] [rbp+8h]
+  NTSTATUS v73; // [rsp+C0h] [rbp+8h]
   unsigned __int64 QpcTimeStamp; // [rsp+C8h] [rbp+10h] BYREF
   int v75; // [rsp+D0h] [rbp+18h]
   signed int v76; // [rsp+D8h] [rbp+20h]
@@ -127,7 +127,7 @@ void __fastcall MiWriteComplete(_QWORD *P, NTSTATUS *a2, int a3)
   v76 = v6;
   if ( (v3->MdlFlags & 0x200) != 0 )
   {
-    MiRetardMdl((__int64)v3);
+    MiRetardMdl(v3);
   }
   if ( (v3->MdlFlags & 1) != 0 )
   {
@@ -169,7 +169,7 @@ void __fastcall MiWriteComplete(_QWORD *P, NTSTATUS *a2, int a3)
       CcNotifyOfMappedWriteComplete(*(_QWORD *)(v59 + 40), P[11], v76, v9);
     }
     FsRtlReleaseFileForModWrite((PFILE_OBJECT)v59, (PERESOURCE)v11);
-    ObFastDereferenceObjectDeferDelete((signed __int64 *)(v66 + 64), v59, 0x63536D4Du);
+    ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v66 + 64), v59, 0x63536D4Du);
     v15 = v73;
     v5 = v68;
     if ( v73 >= 0 )
@@ -490,7 +490,7 @@ LABEL_79:
     if ( (P[5] & 1) != 0 )
     {
       CurrentThread = KeGetCurrentThread();
-      MiLockPartitionMappedWriter(v31, (__int64)CurrentThread);
+      MiLockPartitionMappedWriter(v31, CurrentThread);
       v63 = *(_QWORD **)(v31 + 784);
       if ( *v63 != v31 + 776 )
       {
@@ -505,7 +505,7 @@ LABEL_79:
         *(_BYTE *)(v31 + 816) = 0;
         KeSetEvent((PRKEVENT)(v31 + 792), 0, 0);
       }
-      MiUnlockPartitionMappedWriter(v31, (__int64)CurrentThread);
+      MiUnlockPartitionMappedWriter(v31, CurrentThread);
     }
     else
     {
@@ -588,7 +588,7 @@ LABEL_178:
     }
     goto LABEL_97;
   }
-  if ( v73 == -1073741740 )
+  if ( v73 == STATUS_FILE_LOCK_CONFLICT )
   {
 LABEL_96:
     *(_BYTE *)(v31 + 1192) = 1;

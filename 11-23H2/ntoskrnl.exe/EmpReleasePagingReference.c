@@ -20,7 +20,7 @@ signed __int32 EmpReleasePagingReference()
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EmpPagingLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EmpPagingLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpPagingLock);
   }
   return KeAbPostRelease((ULONG_PTR)&EmpPagingLock);
 }

@@ -142,7 +142,7 @@ LABEL_11:
           result = RtlInitializeExtendedContext2((PCONTEXT)&v40, v18, &ContextEx, v24);
           if ( result >= 0 )
           {
-            result = RtlpReadExtendedContext(v25, 1, (__int64)ContextEx, v18, a1, 0LL);
+            result = RtlpReadExtendedContext(v25, 1, ContextEx, v18, a1, 0LL);
             if ( result >= 0 )
             {
               ContextEx = 0LL;

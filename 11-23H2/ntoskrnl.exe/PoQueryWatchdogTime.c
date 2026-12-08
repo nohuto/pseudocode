@@ -23,9 +23,9 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   _QWORD *v6; // rdx
   __int64 v7; // rdx
   __int64 v8; // rdx
-  __int64 v9; // rax
-  __int64 v10; // rcx
-  unsigned __int64 v11; // rbx
+  __int64 Next; // rax
+  __int64 Lock; // rcx
+  unsigned __int64 OldIrql; // rbx
   BOOLEAN result; // al
   _DWORD *SchedulerAssist; // r9
   __int64 v14; // r10
@@ -51,13 +51,11 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   BOOLEAN v34; // cl
   unsigned __int64 v35; // rdi
   signed __int32 v36[8]; // [rsp+0h] [rbp-68h] BYREF
-  __int128 v37; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v38; // [rsp+30h] [rbp-38h]
+  _KLOCK_QUEUE_HANDLE v37; // [rsp+20h] [rbp-48h] BYREF
   __int64 retaddr; // [rsp+68h] [rbp+0h]
 
-  v38 = 0LL;
   v2 = -1LL;
-  v37 = 0LL;
+  memset(&v37, 0, sizeof(v37));
   if ( Pdo )
   {
     DeviceNode = Pdo->DeviceObjectExtension->DeviceNode;
@@ -66,8 +64,8 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   {
     DeviceNode = 0LL;
   }
-  *(_QWORD *)&v37 = 0LL;
-  *((_QWORD *)&v37 + 1) = &PopIrpLock;
+  v37.LockQueue.Next = 0LL;
+  v37.LockQueue.Lock = &PopIrpLock;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -83,7 +81,7 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
     }
     SchedulerAssist[5] |= v14;
   }
-  LOBYTE(v38) = CurrentIrql;
+  v37.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     KiAcquireQueuedSpinLockInstrumented((__int64)&v37, (volatile __int64 *)&PopIrpLock);
@@ -93,7 +91,7 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
     v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&PopIrpLock, (__int64)&v37);
     if ( v6 )
     {
-      KxWaitForLockOwnerShip((__int64)&v37, v6);
+      KxWaitForLockOwnerShip(&v37, v6);
     }
   }
   v7 = DeviceNode[33];
@@ -164,43 +162,46 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   PopIrpLockThread = 0LL;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    KiReleaseQueuedSpinLockInstrumented((__int64 *)&v37, retaddr);
+    KiReleaseQueuedSpinLockInstrumented(&v37, retaddr);
     goto LABEL_12;
   }
   _m_prefetchw(&v37);
-  v9 = v37;
-  if ( !(_QWORD)v37 )
+  Next = (__int64)v37.LockQueue.Next;
+  if ( !v37.LockQueue.Next )
   {
-    v10 = (__int64)&v37;
-    if ( (__int128 *)_InterlockedCompareExchange64(*((volatile signed __int64 **)&v37 + 1), 0LL, (signed __int64)&v37) == &v37 )
+    Lock = (__int64)&v37;
+    if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                  (volatile signed __int64 *)v37.LockQueue.Lock,
+                                  0LL,
+                                  (signed __int64)&v37) == &v37 )
     {
       goto LABEL_12;
     }
-    v9 = KxWaitForLockChainValid((__int64 *)&v37);
+    Next = KxWaitForLockChainValid(&v37);
   }
-  *(_QWORD *)&v37 = 0LL;
-  v10 = *((_QWORD *)&v37 + 1);
-  if ( (((unsigned __int8)v10 ^ (unsigned __int8)_InterlockedExchange64(
-                                                   (volatile __int64 *)(v9 + 8),
-                                                   *((__int64 *)&v37 + 1))) & 4) != 0 )
+  v37.LockQueue.Next = 0LL;
+  Lock = (__int64)v37.LockQueue.Lock;
+  if ( (((unsigned __int8)Lock ^ (unsigned __int8)_InterlockedExchange64(
+                                                    (volatile __int64 *)(Next + 8),
+                                                    (__int64)v37.LockQueue.Lock)) & 4) != 0 )
   {
     _InterlockedOr(v36, 0);
-    KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v9 + 8) >> 5) & 0x7F], 0LL));
+    KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(Next + 8) >> 5) & 0x7F], 0LL));
   }
 LABEL_12:
-  v11 = (unsigned __int8)v38;
+  OldIrql = v37.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v10 = KeGetCurrentIrql();
+    Lock = KeGetCurrentIrql();
     if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
-      && (unsigned __int8)v10 <= 0xFu
-      && (unsigned __int8)v38 <= 0xFu
-      && (unsigned __int8)v10 >= 2u )
+      && (unsigned __int8)Lock <= 0xFu
+      && v37.OldIrql <= 0xFu
+      && (unsigned __int8)Lock >= 2u )
     {
       v30 = KeGetCurrentPrcb();
       v31 = v30->SchedulerAssist;
-      v10 = (unsigned int)(unsigned __int8)v38 + 1;
-      v32 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v38 + 1));
+      Lock = (unsigned int)v37.OldIrql + 1;
+      v32 = ~(unsigned __int16)(-1LL << (v37.OldIrql + 1));
       v22 = (v32 & v31[5]) == 0;
       v31[5] &= v32;
       if ( v22 )
@@ -209,13 +210,13 @@ LABEL_12:
       }
     }
   }
-  __writecr8(v11);
+  __writecr8(OldIrql);
   if ( v2 == -1LL )
   {
     return 0;
   }
-  LOBYTE(v10) = 1;
-  UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(v10);
+  LOBYTE(Lock) = 1;
+  UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(Lock);
   if ( UnbiasedInterruptTime <= v2 )
   {
     v35 = v2 - UnbiasedInterruptTime;

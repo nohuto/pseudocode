@@ -19,7 +19,7 @@ void __fastcall AcpiDiagTraceFanEvent(__int64 a1, const EVENT_DESCRIPTOR *a2, UL
   RtlInitUnicodeString(v10, 0LL);
   if ( AcpiDiagHandle
     && EtwEventEnabled(AcpiDiagHandle, a2)
-    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)v10, 1) >= 0 )
+    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), v10, 1) >= 0 )
   {
     v8 = v10[0].Length >> 1;
     v9 = v10[0].Length >> 1;

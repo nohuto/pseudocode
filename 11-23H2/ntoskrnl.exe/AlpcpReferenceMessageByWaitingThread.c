@@ -29,7 +29,7 @@ __int64 __fastcall AlpcpReferenceMessageByWaitingThread(__int64 a1, _QWORD *a2)
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&AlpcpPortListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&AlpcpPortListLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&AlpcpPortListLock);
       }
       KeAbPostRelease((ULONG_PTR)&AlpcpPortListLock);
       if ( v5 )
@@ -48,7 +48,7 @@ __int64 __fastcall AlpcpReferenceMessageByWaitingThread(__int64 a1, _QWORD *a2)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&AlpcpPortListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&AlpcpPortListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&AlpcpPortListLock);
   }
   KeAbPostRelease((ULONG_PTR)&AlpcpPortListLock);
 LABEL_14:

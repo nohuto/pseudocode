@@ -24,7 +24,7 @@
  *     PnpRequestDeviceAction
  */
 
-__int64 __fastcall IopAttachDeviceToDeviceStackSafe(__int64 a1, __int64 a2, __int64 *a3)
+__int64 __fastcall IopAttachDeviceToDeviceStackSafe(PDEVICE_OBJECT a1, __int64 a2, __int64 *a3)
 {
   bool v4; // r13
   bool v5; // r12
@@ -40,7 +40,7 @@ __int64 __fastcall IopAttachDeviceToDeviceStackSafe(__int64 a1, __int64 a2, __in
   __int64 v16; // rcx
   __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 v19; // rax
+  struct _DRIVER_OBJECT *v19; // rax
   _OBJECT_NAME_INFORMATION *p_ObjectNameInfo; // rsi
   __int64 *v21; // r12
   unsigned __int16 v22; // r13
@@ -48,19 +48,19 @@ __int64 __fastcall IopAttachDeviceToDeviceStackSafe(__int64 a1, __int64 a2, __in
   NTSTATUS v24; // edi
   _OBJECT_NAME_INFORMATION *v25; // rax
   unsigned __int16 v26; // di
-  __int64 v27; // rbx
+  struct _DRIVER_OBJECT *v27; // rbx
   const GUID *v28; // rax
   __int64 v29; // rcx
   __int64 *v30; // rdx
   _OBJECT_NAME_INFORMATION *v31; // rax
-  __int64 v32; // rax
+  struct _DRIVER_OBJECT *DriverObject; // rax
   __int64 *v33; // r12
   unsigned __int16 v34; // r13
   PDEVICE_OBJECT v35; // r13
   NTSTATUS v36; // edi
   _OBJECT_NAME_INFORMATION *Pool2; // rax
-  __int64 v38; // rbx
-  unsigned __int16 v39; // di
+  struct _DRIVER_OBJECT *v38; // rbx
+  __int64 v39; // rdi
   const GUID *ActivityIdThread; // rax
   __int64 v41; // rcx
   unsigned int v42; // eax
@@ -80,7 +80,7 @@ __int64 __fastcall IopAttachDeviceToDeviceStackSafe(__int64 a1, __int64 a2, __in
   _OBJECT_NAME_INFORMATION v57; // [rsp+B0h] [rbp-88h] BYREF
 
   v4 = 0;
-  DiskDeviceObject = *(PDEVICE_OBJECT *)(a1 + 312);
+  DiskDeviceObject = (PDEVICE_OBJECT)a1->DeviceObjectExtension;
   v5 = 0;
   v45 = 0;
   v46 = 0;
@@ -89,7 +89,7 @@ __int64 __fastcall IopAttachDeviceToDeviceStackSafe(__int64 a1, __int64 a2, __in
   OldIrql = KeAcquireQueuedSpinLock(0xAuLL);
   if ( (MmVerifierData & 0x10) != 0 )
   {
-    IovAttachDeviceToDeviceStack(a1, v7);
+    IovAttachDeviceToDeviceStack((__int64)a1, v7);
   }
   v8 = *(_QWORD *)(v7 + 24);
   v9 = v7;
@@ -125,7 +125,7 @@ __int64 __fastcall IopAttachDeviceToDeviceStackSafe(__int64 a1, __int64 a2, __in
       {
 LABEL_12:
         v10 = 1;
-        if ( IopIsKnownGoodLegacyFsFilter((const void **)(*(_QWORD *)(a1 + 8) + 56LL)) )
+        if ( IopIsKnownGoodLegacyFsFilter((const void **)&a1->DriverObject->DriverName) )
         {
           v10 = 0;
         }
@@ -155,25 +155,25 @@ LABEL_18:
     {
       *a3 = v9;
     }
-    *(_BYTE *)(a1 + 76) = *(_BYTE *)(v9 + 76) + 1;
-    *(_DWORD *)(a1 + 152) = *(_DWORD *)(v9 + 152);
-    *(_WORD *)(a1 + 304) = *(_WORD *)(v9 + 304);
+    a1->StackSize = *(_BYTE *)(v9 + 76) + 1;
+    a1->AlignmentRequirement = *(_DWORD *)(v9 + 152);
+    a1->SectorSize = *(_WORD *)(v9 + 304);
     if ( (*(_DWORD *)(*(_QWORD *)(v9 + 312) + 32LL) & 0x10) != 0 )
     {
-      *(_DWORD *)(*(_QWORD *)(a1 + 312) + 32LL) |= 0x10u;
+      a1->DeviceObjectExtension->ExtensionFlags |= 0x10u;
     }
     if ( (*(_DWORD *)(v9 + 48) & 0x8000000) != 0 )
     {
-      *(_DWORD *)(a1 + 48) |= 0x8000000u;
+      a1->Flags |= 0x8000000u;
     }
-    _InterlockedExchange64((volatile __int64 *)(v9 + 24), a1);
+    _InterlockedExchange64((volatile __int64 *)(v9 + 24), (__int64)a1);
     ++*(_WORD *)(v9 + 306);
     *(_QWORD *)&DiskDeviceObject->Flags = v9;
     v16 = *(_QWORD *)(v11[39] + 40LL);
     if ( v16 && *(int *)(v16 + 396) < 0 )
     {
       DiskDeviceObject = (PDEVICE_OBJECT)1;
-      PnpRequestDeviceAction(*(PVOID *)(v16 + 32), 0LL, 0LL, 0LL);
+      PnpRequestDeviceAction(*(PVOID *)(v16 + 32), 8, 0, &DiskDeviceObject, 0LL, 0LL, 0LL);
     }
   }
   KeReleaseQueuedSpinLock(0xAuLL, OldIrql);
@@ -187,8 +187,8 @@ LABEL_18:
           v18,
           v17,
           0LL,
-          *(_WORD *)(*(_QWORD *)(a1 + 8) + 56LL) >> 1,
-          *(_QWORD *)(*(_QWORD *)(a1 + 8) + 64LL));
+          a1->DriverObject->DriverName.Length >> 1,
+          (__int64)a1->DriverObject->DriverName.Buffer);
       }
       goto LABEL_76;
     }
@@ -200,11 +200,11 @@ LABEL_76:
         ObfDereferenceObject(Object);
         goto LABEL_77;
       }
-      v32 = *(_QWORD *)(a1 + 8);
+      DriverObject = a1->DriverObject;
       p_ObjectNameInfo = &v57;
       v54 = 1835034LL;
       v33 = &v54;
-      v34 = *(_WORD *)(v32 + 56) >> 1;
+      v34 = DriverObject->DriverName.Length >> 1;
       DiskDeviceObject = 0LL;
       *(_WORD *)OldIrqlb = v34;
       v55 = L"(Unavailable)";
@@ -235,7 +235,7 @@ LABEL_76:
       }
       if ( (Microsoft_Windows_Kernel_IOEnableBits & 4) != 0 )
       {
-        v38 = *(_QWORD *)(a1 + 8);
+        v38 = a1->DriverObject;
         v39 = *(_WORD *)v33 >> 1;
         ActivityIdThread = IoGetActivityIdThread();
         McTemplateK0hzr0hzr2_EtwWriteTransfer(
@@ -243,7 +243,7 @@ LABEL_76:
           (const EVENT_DESCRIPTOR *)IoMgr_LegacyFsFilterBlockedOnScm,
           ActivityIdThread,
           v34,
-          *(_QWORD *)(v38 + 64),
+          (__int64)v38->DriverName.Buffer,
           v39,
           v33[1]);
       }
@@ -265,11 +265,11 @@ LABEL_75:
     {
       goto LABEL_76;
     }
-    v19 = *(_QWORD *)(a1 + 8);
+    v19 = a1->DriverObject;
     p_ObjectNameInfo = &ObjectNameInfo;
     v54 = 1835034LL;
     v21 = &v54;
-    v22 = *(_WORD *)(v19 + 56) >> 1;
+    v22 = v19->DriverName.Length >> 1;
     DiskDeviceObject = 0LL;
     *(_WORD *)OldIrqla = v22;
     v55 = L"(Unavailable)";
@@ -305,7 +305,7 @@ LABEL_75:
       {
         goto LABEL_58;
       }
-      v27 = *(_QWORD *)(a1 + 8);
+      v27 = a1->DriverObject;
       v28 = IoGetActivityIdThread();
       v30 = IoMgr_LegacyFsFilterBlockedOnScm;
     }
@@ -321,7 +321,7 @@ LABEL_58:
         }
         goto LABEL_75;
       }
-      v27 = *(_QWORD *)(a1 + 8);
+      v27 = a1->DriverObject;
       v28 = IoGetActivityIdThread();
       v30 = IoMgr_LegacyFsFilterAttachDisallowed;
     }
@@ -330,7 +330,7 @@ LABEL_58:
       (const EVENT_DESCRIPTOR *)v30,
       v28,
       v22,
-      *(_QWORD *)(v27 + 64),
+      (__int64)v27->DriverName.Buffer,
       v26,
       v21[1]);
     goto LABEL_58;
@@ -344,7 +344,7 @@ LABEL_77:
     {
       if ( FltMgrCallbacks )
       {
-        (*(void (__fastcall **)(__int64, __int64))(FltMgrCallbacks + 40))(a1, v7);
+        (*(void (__fastcall **)(PDEVICE_OBJECT, __int64))(FltMgrCallbacks + 40))(a1, v7);
       }
     }
   }

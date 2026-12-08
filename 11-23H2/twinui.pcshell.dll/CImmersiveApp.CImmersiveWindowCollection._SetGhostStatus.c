@@ -16,10 +16,10 @@ ULONG __fastcall CImmersiveApp::CImmersiveWindowCollection::_SetGhostStatus(
   int v4; // edx
   int v6; // [rsp+20h] [rbp-18h]
 
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v6 = *((_DWORD *)a1 + 53);
-    WPP_SF_LL(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, &WPP_21483cb93caf3869011edf58ac3ef240_Traceguids, a2, v6);
+    WPP_SF_LL(WPP_GLOBAL_Control->Logger, 0x18u, &WPP_21483cb93caf3869011edf58ac3ef240_Traceguids, a2, v6);
   }
   v4 = *((_DWORD *)a1 + 53);
   *((_DWORD *)a1 + 53) = a2;

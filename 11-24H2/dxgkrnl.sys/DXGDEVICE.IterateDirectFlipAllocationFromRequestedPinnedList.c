@@ -15,7 +15,7 @@ struct DXGALLOCATION *__fastcall DXGDEVICE::IterateDirectFlipAllocationFromReque
         unsigned int *a3,
         unsigned __int8 *a4)
 {
-  DXGPUSHLOCK *v4; // rdi
+  struct _KTHREAD **v4; // rdi
   __int64 v5; // rbx
   __int64 v9; // rdx
   __int64 v10; // r8
@@ -27,7 +27,7 @@ struct DXGALLOCATION *__fastcall DXGDEVICE::IterateDirectFlipAllocationFromReque
   struct _KTHREAD *v17; // r9
   unsigned int v18; // r8d
 
-  v4 = (DXGPUSHLOCK *)(this + 46);
+  v4 = this + 46;
   v5 = a2;
   if ( this != (struct _KTHREAD **)-368LL && this[47] == KeGetCurrentThread() )
   {
@@ -47,10 +47,10 @@ struct DXGALLOCATION *__fastcall DXGDEVICE::IterateDirectFlipAllocationFromReque
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v4, 0) )
   {
-    DXGPUSHLOCK::LogEvent(v4, v9, v10);
+    DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)v4, v9, v10);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)v4, 0);
   }
-  *((_QWORD *)v4 + 1) = KeGetCurrentThread();
+  v4[1] = KeGetCurrentThread();
   if ( *a4 )
   {
     WdLogSingleEntry0(1LL);
@@ -144,7 +144,7 @@ struct DXGALLOCATION *__fastcall DXGDEVICE::IterateDirectFlipAllocationFromReque
     DxgkReferenceDxgAllocation((_EX_RUNDOWN_REF *)v15);
     DxgkReferenceDxgResource(*(_EX_RUNDOWN_REF **)(v15 + 40));
   }
-  *((_QWORD *)v4 + 1) = 0LL;
+  v4[1] = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)v4, 0);
   KeLeaveCriticalRegion();
   return (struct DXGALLOCATION *)v15;

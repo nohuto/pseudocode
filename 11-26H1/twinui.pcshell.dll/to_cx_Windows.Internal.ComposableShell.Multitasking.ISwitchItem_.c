@@ -13,9 +13,12 @@ __int64 __fastcall to_cx<Windows::Internal::ComposableShell::Multitasking::ISwit
         __int64 (__fastcall ****a1)(_QWORD, __int64, __int64 *))
 {
   __int64 v1; // rbx
-  __int64 v3; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v3; // [rsp+30h] [rbp+8h]
 
-  v3 = __abi_winrt_cast_to(0, *a1, (__int64)&_uuidof__AUISwitchItem_Multitasking_ComposableShell_Internal_Windows__);
+  v3 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            *a1,
+                            (__int64)&_uuidof__AUISwitchItem_Multitasking_ComposableShell_Internal_Windows__);
   v1 = __abi_winrt_ptr_ctor(v3);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   return v1;

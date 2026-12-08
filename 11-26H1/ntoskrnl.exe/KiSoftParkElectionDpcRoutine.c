@@ -74,7 +74,7 @@ void __fastcall KiSoftParkElectionDpcRoutine(__int64 a1, __int64 a2)
     }
     while ( v8 );
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v6 + 120));
-    KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     KiProcessDeferredReadyList(CurrentPrcb, v10, 2u);
   }
   else

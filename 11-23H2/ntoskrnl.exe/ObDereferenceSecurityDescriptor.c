@@ -33,8 +33,8 @@ void __fastcall ObDereferenceSecurityDescriptor(__int64 a1, unsigned int a2)
   signed __int64 v6; // rcx
   signed __int64 v7; // rtt
   struct _KTHREAD *CurrentThread; // r15
-  unsigned __int64 *v9; // rbp
-  volatile signed __int64 *v10; // r14
+  _EX_RUNDOWN_REF *v9; // rbp
+  _EX_RUNDOWN_REF *v10; // r14
   __int64 v11; // rax
   volatile signed __int64 *i; // rcx
 
@@ -51,16 +51,16 @@ LABEL_4:
       __fastfail(0xEu);
     }
     CurrentThread = KeGetCurrentThread();
-    v9 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v3 + 4));
+    v9 = (_EX_RUNDOWN_REF *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v3 + 4));
     --CurrentThread->KernelApcDisable;
-    v10 = (volatile signed __int64 *)(v9 + 1);
-    ExAcquirePushLockExclusiveEx(v9, 0);
+    v10 = v9 + 1;
+    ExAcquirePushLockExclusiveEx(&v9->Count, 0);
     v11 = _InterlockedExchangeAdd64(v3 + 1, -a2) - v5;
     if ( v11 > 0 )
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v9);
+        ExfTryToWakePushLock(v9);
       }
       KeAbPostRelease((ULONG_PTR)v9);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -71,14 +71,14 @@ LABEL_4:
       {
         __fastfail(0xEu);
       }
-      for ( i = (volatile signed __int64 *)*v10; i != v3; i = (volatile signed __int64 *)*i )
+      for ( i = (volatile signed __int64 *)v10->Count; i != v3; i = (volatile signed __int64 *)*i )
       {
-        v10 = i;
+        v10 = (_EX_RUNDOWN_REF *)i;
       }
-      *v10 = *v3;
+      v10->Count = *(unsigned __int64 *)v3;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v9);
+        ExfTryToWakePushLock(v9);
       }
       KeAbPostRelease((ULONG_PTR)v9);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);

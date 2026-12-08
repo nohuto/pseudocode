@@ -9,27 +9,28 @@
  *     RtlpFreeActivationContext
  */
 
-NTSTATUS __fastcall RtlpMoveActCtxToFreeList(__int64 a1)
+NTSTATUS __fastcall RtlpMoveActCtxToFreeList(PACTIVATION_CONTEXT a1)
 {
-  _QWORD *v2; // rbx
-  __int64 v3; // rdx
-  _QWORD *v4; // rax
+  PACTIVATION_CONTEXT_DATA *p_ActivationContextData; // rbx
+  PACTIVATION_CONTEXT_DATA ActivationContextData; // rdx
+  PACTIVATION_CONTEXT_NOTIFY_ROUTINE NotificationRoutine; // rax
   unsigned int i; // eax
   __int64 v6; // rcx
   __int64 v7; // rax
-  _QWORD *v8; // rcx
+  void (__cdecl *v8)(ULONG, PACTIVATION_CONTEXT, PACTIVATION_CONTEXT_DATA, PVOID, PVOID, PBOOLEAN); // rcx
 
   RtlpEnsureLiveDeadListsInitialized();
   RtlEnterCriticalSection(NtCurrentPeb()->FastPebLock);
-  v2 = (_QWORD *)(a1 + 8);
-  v3 = *(_QWORD *)(a1 + 8);
-  v4 = *(_QWORD **)(a1 + 16);
-  if ( *(_QWORD *)(v3 + 8) != a1 + 8 || (_QWORD *)*v4 != v2 )
+  p_ActivationContextData = &a1->ActivationContextData;
+  ActivationContextData = a1->ActivationContextData;
+  NotificationRoutine = a1->NotificationRoutine;
+  if ( *(PACTIVATION_CONTEXT *)&ActivationContextData->FormatVersion != (PACTIVATION_CONTEXT)&a1->ActivationContextData
+    || *(PACTIVATION_CONTEXT_DATA **)NotificationRoutine != p_ActivationContextData )
   {
     goto LABEL_14;
   }
-  *v4 = v3;
-  *(_QWORD *)(v3 + 8) = v4;
+  *(_QWORD *)NotificationRoutine = ActivationContextData;
+  *(_QWORD *)&ActivationContextData->FormatVersion = NotificationRoutine;
   for ( i = g_SxsCurrentDeadActivationContexts;
         i && i >= g_SxsMaxDeadActivationContexts;
         i = --g_SxsCurrentDeadActivationContexts )
@@ -47,19 +48,19 @@ NTSTATUS __fastcall RtlpMoveActCtxToFreeList(__int64 a1)
   }
   if ( !g_SxsMaxDeadActivationContexts )
   {
-    RtlpFreeActivationContext(a1);
+    RtlpFreeActivationContext((__int64)a1);
     return RtlLeaveCriticalSection(NtCurrentPeb()->FastPebLock);
   }
-  v8 = (_QWORD *)qword_180188440;
+  v8 = (void (__cdecl *)(ULONG, PACTIVATION_CONTEXT, PACTIVATION_CONTEXT_DATA, PVOID, PVOID, PBOOLEAN))qword_180188440;
   if ( *(__int64 **)qword_180188440 != &g_SxsFreeActivationContexts )
   {
 LABEL_14:
     __fastfail(3u);
   }
-  *v2 = &g_SxsFreeActivationContexts;
-  *(_QWORD *)(a1 + 16) = v8;
-  *v8 = v2;
-  qword_180188440 = a1 + 8;
+  *p_ActivationContextData = (PACTIVATION_CONTEXT_DATA)&g_SxsFreeActivationContexts;
+  a1->NotificationRoutine = v8;
+  *(_QWORD *)v8 = p_ActivationContextData;
+  qword_180188440 = (__int64)&a1->ActivationContextData;
   g_SxsCurrentDeadActivationContexts = i + 1;
   return RtlLeaveCriticalSection(NtCurrentPeb()->FastPebLock);
 }

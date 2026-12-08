@@ -23,7 +23,7 @@ __int64 __fastcall SmpKeyedStoreSetVaRanges(unsigned __int64 *BugCheckParameter2
   v4 = SmpKeyedStoreEntryGet((ULONG_PTR)BugCheckParameter2, &v6, 0, 1) != 0 ? 0xFFFFFE96 : 0;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
   KeLeaveCriticalRegion();

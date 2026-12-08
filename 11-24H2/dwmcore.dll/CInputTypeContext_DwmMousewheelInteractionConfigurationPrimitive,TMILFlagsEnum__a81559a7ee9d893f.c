@@ -11,7 +11,7 @@
 __int64 __fastcall CInputTypeContext<DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>,enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>::ProcessInput(
         _QWORD *a1,
         __int64 a2,
-        __int64 a3,
+        const struct tagPOINTER_INFO *a3,
         __int64 a4,
         __int64 a5)
 {
@@ -23,7 +23,7 @@ __int64 __fastcall CInputTypeContext<DwmMousewheelInteractionConfigurationPrimit
 
   if ( *a1 )
   {
-    if ( (*(_BYTE *)(a3 + 12) & 4) == 0 && (*(_DWORD *)(a3 + 12) & 0x180000) == 0
+    if ( (a3->pointerFlags & 4) == 0 && (a3->pointerFlags & 0x180000) == 0
       || (v9 = CInputTypeContext<DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>,enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>::ConfigureInteractionContextIfNecessary(
                  a1,
                  a2,
@@ -33,7 +33,7 @@ __int64 __fastcall CInputTypeContext<DwmMousewheelInteractionConfigurationPrimit
       v10 = *(_DWORD *)(a2 + 8);
       v11 = *a1;
       *((_DWORD *)a1 + 36) = v10;
-      v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, int))(*(_QWORD *)v11 + 24LL))(
+      v9 = (*(__int64 (__fastcall **)(__int64, const struct tagPOINTER_INFO *, __int64, __int64, int))(*(_QWORD *)v11 + 24LL))(
              v11,
              a3,
              a4,

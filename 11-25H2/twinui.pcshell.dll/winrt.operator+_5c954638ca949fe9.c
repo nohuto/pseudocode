@@ -10,12 +10,12 @@
 
 volatile signed __int32 *__fastcall winrt::operator+(volatile signed __int32 *a1, __int64 a2, _QWORD *a3)
 {
-  __int64 *v4; // r9
+  RTL_SRWLOCK *v4; // r9
   _QWORD v6[2]; // [rsp+28h] [rbp-30h] BYREF
   _QWORD v7[4]; // [rsp+38h] [rbp-20h] BYREF
 
   std::wstring::operator std::basic_string_view<unsigned short>(a3, v6);
-  winrt::hstring::operator std::basic_string_view<unsigned short>(v4, v7);
+  winrt::hstring::operator std::basic_string_view<unsigned short>(v4, (HSTRING_HEADER *)v7);
   winrt::impl::concat_hstring(a1, (__int64)v7, (__int64)v6);
   return a1;
 }

@@ -255,7 +255,7 @@ LABEL_38:
     CurrentThread = KeGetCurrentThread();
     if ( (CurrentThread->Header.LockNV & 0x10000) != 0 && (CurrentThread->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)CurrentThread);
+      KiCopyCounters(CurrentThread);
       CurrentThread = KeGetCurrentThread();
     }
     _mm_setcsr(v43);

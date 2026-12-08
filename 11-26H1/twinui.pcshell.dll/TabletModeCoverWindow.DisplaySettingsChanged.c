@@ -70,7 +70,7 @@ LABEL_15:
   if ( v5 >= 0 )
   {
     v13 = v15;
-    if ( !Geometry::operator==(&v13, (_DWORD *)(a1 + 124)) )
+    if ( !Geometry::operator==(&v13, (struct tagRECT *)(a1 + 124)) )
     {
       v8 = *(_QWORD *)((char *)&v15 + 4);
       v9 = HIDWORD(v15);

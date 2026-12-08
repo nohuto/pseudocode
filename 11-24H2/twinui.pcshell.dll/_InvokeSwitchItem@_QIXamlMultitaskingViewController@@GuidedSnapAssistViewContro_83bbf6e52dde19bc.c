@@ -16,18 +16,18 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__GuidedSnapA
         __int64 a1,
         __int64 a2)
 {
-  CWin32ApplicationView *v3; // r15
+  struct IUnknown *v3; // r15
   __int64 v4; // r9
-  CWin32ApplicationView *v5; // r12
+  struct IUnknown *v5; // r12
   volatile int *v6; // rbx
   int v7; // eax
   _QWORD v8[3]; // [rsp+20h] [rbp-30h] BYREF
-  CWin32ApplicationView *v9; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v10; // [rsp+40h] [rbp-10h]
-  __int64 v11; // [rsp+48h] [rbp-8h]
+  struct IUnknown *v9; // [rsp+38h] [rbp-18h] BYREF
+  struct IUnknown *v10; // [rsp+40h] [rbp-10h]
+  struct IUnknown *v11; // [rsp+48h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
 
-  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(a2);
+  v3 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a2);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
     1u,
@@ -36,12 +36,12 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__GuidedSnapA
   if ( !*(_BYTE *)(*(_QWORD *)(a1 + 384) + 176LL) )
   {
     *(_BYTE *)(a1 + 368) = 1;
-    v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(a1);
-    v9 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v5);
-    v10 = __abi_winrt_ptr_ctor((__int64)v3);
-    v11 = __abi_winrt_ptr_ctor(a1);
+    v5 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a1);
+    v9 = (struct IUnknown *)__abi_winrt_ptr_ctor(v5);
+    v10 = (struct IUnknown *)__abi_winrt_ptr_ctor(v3);
+    v11 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a1);
     v6 = *(volatile int **)(a1 + 88);
-    v8[0] = __abi_winrt_ptr_ctor((__int64)v9);
+    v8[0] = __abi_winrt_ptr_ctor(v9);
     v8[1] = __abi_winrt_ptr_ctor(v10);
     v8[2] = __abi_winrt_ptr_ctor(v11);
     v7 = CreationThreadDispatcher::RunAsync__lambda_6bd17a0f38fc15379b652e4a7dca1691___(v6, (volatile int *)v8);
@@ -54,8 +54,8 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__GuidedSnapA
         (const char *)(unsigned int)v7,
         v8[0]);
     }
-    lambda_6bd17a0f38fc15379b652e4a7dca1691_::__lambda_6bd17a0f38fc15379b652e4a7dca1691_(&v9);
-    __abi_winrt_ptr_dtor(v5);
+    lambda_6bd17a0f38fc15379b652e4a7dca1691_::__lambda_6bd17a0f38fc15379b652e4a7dca1691_((CWin32ApplicationView **)&v9);
+    __abi_winrt_ptr_dtor((CWin32ApplicationView *)v5);
   }
-  __abi_winrt_ptr_dtor(v3);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3);
 }

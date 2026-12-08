@@ -47,7 +47,7 @@ __int64 __fastcall CAnimatedTransitionVisual::SetVisual(
   float v17; // xmm1_4
   float v18; // xmm0_4
   float v19; // xmm1_4
-  __int64 v20; // rcx
+  struct CBaseImageProxy *v20; // rcx
   int v21; // eax
   int v22; // eax
   int updated; // eax
@@ -111,10 +111,10 @@ LABEL_8:
   right = (float)v31.right;
   bottom = (float)v31.bottom;
 LABEL_9:
-  v20 = (__int64)this[73];
+  v20 = this[73];
   v27 = (void *)*((_QWORD *)a2 + 2);
   v31 = 0LL;
-  v21 = CCachedVisualImageProxy::Update(v20, (__int64)&v28, (__int64)&v31, 0LL, 0LL, (__int64)v27, 0);
+  v21 = CCachedVisualImageProxy::Update((__int64)v20, (__int64)&v28, (__int64)&v31, 0LL, 0LL, (__int64)v27, 0);
   v9 = v21;
   if ( v21 < 0 )
   {

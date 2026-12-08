@@ -192,11 +192,11 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall __abi_winrt_ptr_ctor(__int64 a1)
+__int64 __fastcall __abi_winrt_ptr_ctor(struct IUnknown *a1)
 {
   if ( a1 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
+    ((void (__fastcall *)(struct IUnknown *))a1->lpVtbl->AddRef)(a1);
   }
-  return a1;
+  return (__int64)a1;
 }

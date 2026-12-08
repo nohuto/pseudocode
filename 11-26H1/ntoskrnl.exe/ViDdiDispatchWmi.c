@@ -55,7 +55,7 @@ LABEL_4:
   }
   else
   {
-    AllData = ViDdiDispatchWmiQueryAllData(a1, (__int64)a2);
+    AllData = ViDdiDispatchWmiQueryAllData(a1, a2);
   }
 LABEL_10:
   if ( AllData != -1073741637 )

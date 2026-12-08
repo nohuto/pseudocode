@@ -12,23 +12,23 @@ __int64 __fastcall ndisCoOidRequestToRequest(
         __int64 a2,
         __int64 a3,
         __int64 a4,
-        __int64 a5)
+        PNDIS_OID_REQUEST a5)
 {
   _DWORD *Pool2; // rax
   _DWORD *v10; // rbx
-  int v12; // ecx
-  int v13; // ecx
-  _DWORD *v14; // r13
-  _DWORD *v15; // rax
-  int *v16; // rdx
-  int *v17; // rcx
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  int v21; // r9d
+  NDIS_REQUEST_TYPE RequestType; // ecx
+  __int32 v13; // ecx
+  ULONG *v14; // r13
+  ULONG *p_BytesNeeded; // rax
+  ULONG *p_BytesWritten; // rdx
+  ULONG *v17; // rcx
+  ULONG v18; // edx
+  ULONG v19; // ecx
+  PVOID InformationBuffer; // r8
+  UINT InformationBufferLength; // r9d
   unsigned int v22; // edi
-  int v23; // edx
-  _DWORD *v24; // [rsp+68h] [rbp-30h]
+  ULONG v23; // edx
+  ULONG *v24; // [rsp+68h] [rbp-30h]
 
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0xB0uLL, 'erDN');
   v10 = Pool2;
@@ -36,20 +36,20 @@ __int64 __fastcall ndisCoOidRequestToRequest(
   {
     return 3221225626LL;
   }
-  v12 = *(_DWORD *)(a5 + 4);
+  RequestType = a5->RequestType;
   Pool2[6] |= 0x400u;
-  Pool2[8] = v12;
+  Pool2[8] = RequestType;
   *((_QWORD *)Pool2 + 1) = a5;
-  if ( !v12 )
+  if ( RequestType == NdisRequestQueryInformation )
   {
 LABEL_8:
-    v15 = (_DWORD *)(a5 + 56);
-    v16 = (int *)(a5 + 52);
-    v14 = (_DWORD *)(a5 + 52);
-    v17 = (int *)(a5 + 56);
+    p_BytesNeeded = &a5->DATA.QUERY_INFORMATION.BytesNeeded;
+    p_BytesWritten = &a5->DATA.QUERY_INFORMATION.BytesWritten;
+    v14 = &a5->DATA.QUERY_INFORMATION.BytesWritten;
+    v17 = &a5->DATA.QUERY_INFORMATION.BytesNeeded;
     goto LABEL_9;
   }
-  v13 = v12 - 1;
+  v13 = RequestType - 1;
   if ( v13 )
   {
     if ( v13 == 11 )
@@ -59,19 +59,19 @@ LABEL_8:
     }
     goto LABEL_8;
   }
-  v14 = (_DWORD *)(a5 + 52);
-  v15 = (_DWORD *)(a5 + 56);
-  v16 = (int *)(a5 + 52);
-  v17 = (int *)(a5 + 56);
+  v14 = &a5->DATA.QUERY_INFORMATION.BytesWritten;
+  p_BytesNeeded = &a5->DATA.QUERY_INFORMATION.BytesNeeded;
+  p_BytesWritten = &a5->DATA.QUERY_INFORMATION.BytesWritten;
+  v17 = &a5->DATA.QUERY_INFORMATION.BytesNeeded;
 LABEL_9:
-  v18 = *v16;
+  v18 = *p_BytesWritten;
   v19 = *v17;
-  v24 = v15;
-  v20 = *(_QWORD *)(a5 + 40);
-  v21 = *(_DWORD *)(a5 + 48);
-  v10[10] = *(_DWORD *)(a5 + 32);
-  *((_QWORD *)v10 + 6) = v20;
-  v10[14] = v21;
+  v24 = p_BytesNeeded;
+  InformationBuffer = a5->DATA.QUERY_INFORMATION.InformationBuffer;
+  InformationBufferLength = a5->DATA.QUERY_INFORMATION.InformationBufferLength;
+  v10[10] = a5->DATA.QUERY_INFORMATION.Oid;
+  *((_QWORD *)v10 + 6) = InformationBuffer;
+  v10[14] = InformationBufferLength;
   v10[15] = v18;
   v10[16] = v19;
   v22 = (*a1)(a2, a3, a4, v10);

@@ -18,7 +18,7 @@ __int64 __fastcall VirtualDesktopGestureWindow::SetDropShadowEffect(
 {
   int v4; // r15d
   int v5; // r12d
-  __int64 v6; // rax
+  struct IInspectable *v6; // rax
   __int64 *v7; // rdi
   int v8; // eax
   unsigned int v9; // ebx
@@ -55,7 +55,7 @@ __int64 __fastcall VirtualDesktopGestureWindow::SetDropShadowEffect(
 
   v4 = *((_DWORD *)a3 + 2) - *(_DWORD *)a3;
   v5 = *((_DWORD *)a3 + 3) - *((_DWORD *)a3 + 1);
-  v6 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 96LL))(*((_QWORD *)this + 5));
+  v6 = (struct IInspectable *)(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 96LL))(*((_QWORD *)this + 5));
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(&v37, v6);
   v36 = 0LL;
   v7 = v37;

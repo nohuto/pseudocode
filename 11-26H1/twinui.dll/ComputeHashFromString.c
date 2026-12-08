@@ -58,7 +58,7 @@ LABEL_10:
       (const char *)(unsigned int)v8);
     return (unsigned int)v8;
   }
-  v8 = _AllocString<CTCoAllocPolicy>(v7, v6, v12, a2);
+  v8 = _AllocString<CTCoAllocPolicy>(v7, v6, v12, (HSTRING_HEADER *)a2);
   if ( v8 < 0 )
   {
     v9 = 200LL;

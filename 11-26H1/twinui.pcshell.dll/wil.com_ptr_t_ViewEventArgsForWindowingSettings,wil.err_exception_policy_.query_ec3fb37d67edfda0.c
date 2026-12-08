@@ -21,7 +21,7 @@ __int64 *__fastcall wil::com_ptr_t<ViewEventArgsForWindowingSettings,wil::err_ex
   *a2 = 0LL;
   v4 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>>(
          v2,
-         (__int64)&GUID_96c11dea_68de_44ef_a7f7_3aa869663d57,
+         &GUID_96c11dea_68de_44ef_a7f7_3aa869663d57,
          a2);
   if ( v4 < 0 )
   {

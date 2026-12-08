@@ -79,7 +79,7 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
   int v63; // r11d
   int v64; // r9d
   int v65; // edx
-  LONG v66; // ecx
+  int v66; // ecx
   LONG v67; // r8d
   struct _UFIXPOINT_PIXEL *v68; // r8
   unsigned int v69; // eax
@@ -133,10 +133,10 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
   unsigned int v117; // [rsp+70h] [rbp-78h]
   struct tagRECT v118; // [rsp+78h] [rbp-70h]
   struct _UFIXPOINT_PIXEL *v119; // [rsp+78h] [rbp-70h]
-  LONG v120; // [rsp+88h] [rbp-60h]
+  int v120; // [rsp+88h] [rbp-60h]
   unsigned __int8 *v121; // [rsp+90h] [rbp-58h]
   unsigned __int8 *v122; // [rsp+90h] [rbp-58h]
-  LONG v123; // [rsp+90h] [rbp-58h]
+  int v123; // [rsp+90h] [rbp-58h]
   unsigned __int8 *v124; // [rsp+98h] [rbp-50h]
   struct _UFIXPOINT_PIXEL *v125; // [rsp+A0h] [rbp-48h]
   struct _UFIXPOINT_PIXEL *v126; // [rsp+A0h] [rbp-48h]

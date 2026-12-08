@@ -45,7 +45,7 @@ __int64 __fastcall NtfsRepairWriteEventWithLimit(
   v19 = 0;
   v6 = 0;
   v7 = 0;
-  NtfsRepairGetVolumeId(a1, *(_QWORD *)(a1 + 104), 0, (__int64)&UnicodeString, &v19);
+  NtfsRepairGetVolumeId(a1, *(_QWORD *)(a1 + 104), 0, &UnicodeString, &v19);
   KeAcquireGuardedMutex(&NtfsRepairEventCounterMutex);
   if ( ++NtfsRepairTotalEventCount == 1 )
   {

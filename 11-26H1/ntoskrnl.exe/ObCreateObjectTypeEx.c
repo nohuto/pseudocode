@@ -40,7 +40,7 @@ __int64 __fastcall ObCreateObjectTypeEx(PCUNICODE_STRING SourceString, _DWORD *S
   unsigned int i; // ecx
   __int16 v14; // ax
   unsigned int v16; // edi
-  _BYTE *v17; // rbx
+  struct _OBJECT_TYPE *v17; // rbx
   wchar_t *v18; // r15
   __int128 v19; // xmm0
   __int128 v20; // xmm1
@@ -153,12 +153,12 @@ LABEL_23:
   }
   DestinationString.MaximumLength = SourceString->MaximumLength;
   RtlCopyUnicodeString(&DestinationString, SourceString);
-  v17 = ObpTypeObjectType;
+  v17 = (struct _OBJECT_TYPE *)ObpTypeObjectType;
   v18 = DestinationString.Buffer;
   if ( !ObpTypeObjectType )
   {
     memset_0(v60, 0, 0xE0uLL);
-    v17 = v60;
+    v17 = (struct _OBJECT_TYPE *)v60;
     v19 = *(_OWORD *)Src;
     v61 = DestinationString.Length;
     v20 = *((_OWORD *)Src + 1);
@@ -184,9 +184,9 @@ LABEL_23:
   }
   memset_0(&v57, 0, 0x40uLL);
   LODWORD(v57) = 16;
-  *(_QWORD *)((char *)&v58 + 4) = *((_QWORD *)v17 + 13);
+  *(_QWORD *)((char *)&v58 + 4) = *(_QWORD *)&v17->TypeInfo.DefaultPagedPoolCharge;
   HIDWORD(v58) = 2048;
-  inited = ObpAllocateObject(&v57, 0, (__int64)v17, (__int128 *)&DestinationString, 224, &v51, 0LL);
+  inited = ObpAllocateObject(&v57, 0, v17, (__int128 *)&DestinationString, 224, &v51, 0LL);
   if ( inited < 0 )
   {
     ObpReleaseLookupContext((__int64)&v52);
@@ -293,7 +293,7 @@ LABEL_44:
   }
   if ( !*((_QWORD *)Src + 11) )
   {
-    v29[19] = &SeDefaultObjectMethod;
+    v29[19] = SeDefaultObjectMethod;
   }
   v29[23] = 0LL;
   v29[1] = v29;

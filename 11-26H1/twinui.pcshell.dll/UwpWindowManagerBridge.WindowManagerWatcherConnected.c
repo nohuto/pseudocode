@@ -49,7 +49,7 @@ __int64 __fastcall UwpWindowManagerBridge::WindowManagerWatcherConnected(__int64
     {
       LOBYTE(v15) = a2;
       v7 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v13,
+                         (struct tagRECT *)v13,
                          a1,
                          (__int64)&v15);
       v8 = GetCurrentThreadId();

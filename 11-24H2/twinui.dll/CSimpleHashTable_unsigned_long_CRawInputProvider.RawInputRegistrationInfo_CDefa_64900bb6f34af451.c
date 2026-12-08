@@ -13,8 +13,8 @@ __int64 __fastcall CSimpleHashTable_unsigned_long_CRawInputProvider::RawInputReg
         CEdgeUiInput *a2,
         __int64 a3)
 {
-  __int64 (__fastcall ***v4)(__int64, __int64, __int64 *); // rcx
-  __int64 (__fastcall *v5)(__int64, __int64, __int64 *); // rax
+  __int64 (__fastcall ***v4)(__int64, GUID *, __int64 *); // rcx
+  __int64 (__fastcall *v5)(__int64, GUID *, __int64 *); // rax
   int Interface; // eax
   struct tagPOINT **v7; // r10
   struct tagPOINT v8; // r9
@@ -26,19 +26,19 @@ __int64 __fastcall CSimpleHashTable_unsigned_long_CRawInputProvider::RawInputReg
   v13 = a2;
   if ( (*(_BYTE *)(a3 + 4) & 1) != 0 && **(_DWORD **)a1 - *(_DWORD *)(a3 + 16) > 0 )
   {
-    v4 = *(__int64 (__fastcall ****)(__int64, __int64, __int64 *))(a3 + 8);
+    v4 = *(__int64 (__fastcall ****)(__int64, GUID *, __int64 *))(a3 + 8);
     v13 = 0LL;
     v5 = **v4;
     if ( v5 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
                     (__int64)v4,
-                    (__int64)&GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309,
+                    &GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309,
                     (__int64 *)&v13);
     }
     else
     {
-      Interface = v5((__int64)v4, (__int64)&GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309, (__int64 *)&v13);
+      Interface = v5((__int64)v4, &GUID_e44d92a9_a358_4c1a_9718_b7b1a2c94309, (__int64 *)&v13);
     }
     if ( Interface >= 0 )
     {

@@ -115,7 +115,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionPe
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x88,
-        (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\remotesessionpersistencehelper.cpp",
+        (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionpersistencehelper.cpp",
         v25);
       LOBYTE(v66) = 1;
       v59 = *(unsigned int *)*a2;

@@ -53,7 +53,7 @@ __int64 __fastcall CTemplateDownloader::LoadTemplateContent(
   __int64 v30; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v31; // [rsp+48h] [rbp-B8h] BYREF
   unsigned __int64 v32; // [rsp+50h] [rbp-B0h] BYREF
-  PCWSTR v33[3]; // [rsp+58h] [rbp-A8h] BYREF
+  HSTRING_HEADER v33; // [rsp+58h] [rbp-A8h] BYREF
   RTL_SRWLOCK *v34[2]; // [rsp+70h] [rbp-90h] BYREF
   WCHAR pszPathOut[264]; // [rsp+80h] [rbp-80h] BYREF
 
@@ -102,9 +102,9 @@ __int64 __fastcall CTemplateDownloader::LoadTemplateContent(
     if ( !v4 )
     {
       v14 = pszMore;
-      memset(v33, 0, sizeof(v33));
+      memset(&v33, 0, sizeof(v33));
       FilePathForDownloadedLocalTemplate = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                                             v33,
+                                             &v33,
                                              L"!%s",
                                              pszMore);
       if ( FilePathForDownloadedLocalTemplate >= 0 )
@@ -121,7 +121,7 @@ __int64 __fastcall CTemplateDownloader::LoadTemplateContent(
         v27 = -1LL;
         v28 = -1LL;
         FilePathForDownloadedLocalTemplate = TemplateDownloadHelpers::GetFilePathForDownloadedLocalTemplate(
-                                               v33[0],
+                                               (PCWSTR)v33.Reserved.Reserved1,
                                                (unsigned __int16 *)&v26,
                                                v16);
         if ( FilePathForDownloadedLocalTemplate >= 0 )
@@ -162,7 +162,7 @@ __int64 __fastcall CTemplateDownloader::LoadTemplateContent(
                     v27 = -1LL;
                     v28 = -1LL;
                     FilePathForDownloadedLocalTemplate = TemplateDownloadHelpers::GetFilePathForDownloadedTemplate(
-                                                           v33[0],
+                                                           (PCWSTR)v33.Reserved.Reserved1,
                                                            (unsigned __int16 *)&v26,
                                                            v21);
                     if ( FilePathForDownloadedLocalTemplate >= 0 )
@@ -200,7 +200,7 @@ __int64 __fastcall CTemplateDownloader::LoadTemplateContent(
         }
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v26);
       }
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v33);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v33);
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v31);

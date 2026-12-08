@@ -21,7 +21,7 @@ NTSTATUS RtlDestroyAtomTable(PVOID AtomTableHandle)
   {
     return 0;
   }
-  if ( RtlpLockAtomTable((__int64)AtomTableHandle) )
+  if ( RtlpLockAtomTable((_RTL_SRWLOCK *)AtomTableHandle) )
   {
     v2 = 0;
     for ( i = (_QWORD **)((char *)AtomTableHandle + 72); v2 < *((_DWORD *)AtomTableHandle + 16); ++v2 )

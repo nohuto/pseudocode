@@ -19,94 +19,70 @@ NTSTATUS __fastcall TraceDxgkContext(
         unsigned int a10,
         __int64 a11)
 {
-  NTSTATUS result; // eax
+  __int64 v12; // rax
   int v13; // r10d
   const EVENT_DESCRIPTOR *v14; // rdx
-  int v15; // [rsp+58h] [rbp-30h]
-  __int64 v16; // [rsp+60h] [rbp-28h]
-  __int64 v17; // [rsp+68h] [rbp-20h]
-  __int64 v18; // [rsp+70h] [rbp-18h]
+  int v16; // [rsp+58h] [rbp-30h]
+  __int64 v17; // [rsp+60h] [rbp-28h]
+  __int64 v18; // [rsp+68h] [rbp-20h]
+  __int64 v19; // [rsp+70h] [rbp-18h]
 
-  result = a6 != 0;
-  v13 = result | (a7 != 0 ? 2 : 0);
+  v12 = a6 != 0;
+  v13 = v12 | (a7 != 0 ? 2 : 0);
   if ( a1 )
   {
     if ( a1 == 1 )
     {
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) == 0 )
       {
-        return result;
+        return v12;
       }
-      v18 = a11;
-      v17 = a10;
-      v16 = a9;
-      v15 = v13 | (a8 != 0 ? 4 : 0);
+      v19 = a11;
+      v18 = a10;
+      v17 = a9;
+      v16 = v13 | (a8 != 0 ? 4 : 0);
       v14 = &EventDestroyContext;
-      return McTemplateK0pqqqqqqqqppp_EtwWriteTransfer(
-               (__int64)a5,
-               v14,
-               a3,
-               a2,
-               a3,
-               a4,
-               *a5,
-               a5[1],
-               a5[2],
-               a5[3],
-               a5[4],
-               v15,
-               v16,
-               v17,
-               v18);
     }
-    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) != 0 )
+    else
     {
-      v18 = a11;
-      v17 = a10;
-      v16 = a9;
-      v15 = v13 | (a8 != 0 ? 4 : 0);
-      v14 = (const EVENT_DESCRIPTOR *)&EventReportContext;
-      return McTemplateK0pqqqqqqqqppp_EtwWriteTransfer(
-               (__int64)a5,
-               v14,
-               a3,
-               a2,
-               a3,
-               a4,
-               *a5,
-               a5[1],
-               a5[2],
-               a5[3],
-               a5[4],
-               v15,
-               v16,
-               v17,
-               v18);
+      if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) == 0 )
+      {
+        return v12;
+      }
+      v19 = a11;
+      v18 = a10;
+      v17 = a9;
+      v16 = v13 | (a8 != 0 ? 4 : 0);
+      v14 = &EventReportContext;
     }
   }
-  else if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) != 0 )
+  else
   {
-    v18 = a11;
-    v17 = a10;
-    v16 = a9;
-    v15 = v13 | (a8 != 0 ? 4 : 0);
+    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) == 0 )
+    {
+      return v12;
+    }
+    v19 = a11;
+    v18 = a10;
+    v17 = a9;
+    v16 = v13 | (a8 != 0 ? 4 : 0);
     v14 = &EventCreateContext;
-    return McTemplateK0pqqqqqqqqppp_EtwWriteTransfer(
-             (__int64)a5,
-             v14,
-             a3,
-             a2,
-             a3,
-             a4,
-             *a5,
-             a5[1],
-             a5[2],
-             a5[3],
-             a5[4],
-             v15,
-             v16,
-             v17,
-             v18);
   }
-  return result;
+  LODWORD(v12) = McTemplateK0pqqqqqqqqppp_EtwWriteTransfer(
+                   (__int64)a5,
+                   v14,
+                   a3,
+                   a2,
+                   a3,
+                   a4,
+                   *a5,
+                   a5[1],
+                   a5[2],
+                   a5[3],
+                   a5[4],
+                   v16,
+                   v17,
+                   v18,
+                   v19);
+  return v12;
 }

@@ -28,7 +28,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::RestoreDisplacedPrimaryProfileSt
   _RTL_CRITICAL_SECTION **v10; // r15
   CBtAudioResourceManagerBase *v11; // rcx
   bool v12; // al
-  volatile signed __int32 *v13; // rcx
+  _RTL_CRITICAL_SECTION *v13; // rcx
   const unsigned __int16 *v14; // rdx
   int v15; // eax
   struct CEndpointStore *v16; // rdi
@@ -84,12 +84,12 @@ LABEL_4:
       LeaveCriticalSection(lpCriticalSection);
     }
     v12 = CBtAudioResourceManagerBase::DoMicrophoneSaDevicesExist(v11, v9);
-    v13 = (volatile signed __int32 *)v9;
+    v13 = (_RTL_CRITICAL_SECTION *)v9;
     if ( v12 )
     {
       goto LABEL_32;
     }
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v9);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v9);
   }
   v14 = (const unsigned __int16 *)*((_QWORD *)this + 6);
   if ( !v14 )
@@ -141,7 +141,7 @@ LABEL_33:
     {
       LeaveCriticalSection(v22);
     }
-    v13 = (volatile signed __int32 *)v16;
+    v13 = (_RTL_CRITICAL_SECTION *)v16;
 LABEL_32:
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v13);
     goto LABEL_33;

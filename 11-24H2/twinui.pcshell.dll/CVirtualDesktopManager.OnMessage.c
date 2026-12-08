@@ -33,7 +33,7 @@ __int64 __fastcall CVirtualDesktopManager::OnMessage(CVirtualDesktopManager *thi
   wil::details::GetWeakReference<CVirtualDesktopManager>((__int64)this - 48, &v10);
   v11 = (char *)this - 48;
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-    v12,
+    (HSTRING_HEADER *)v12,
     &v10);
   v8 = Windows::Internal::ComTaskPool::QueueTask__lambda_3fd5a9359bd88b84e59fbdca2ad299ce____(v7, &v11);
   v9 = v8;

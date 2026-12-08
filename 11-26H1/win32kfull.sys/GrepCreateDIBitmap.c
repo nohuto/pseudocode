@@ -48,7 +48,7 @@ __int64 __fastcall GrepCreateDIBitmap(
   unsigned int v17; // r9d
   int v18; // edx
   int v19; // ecx
-  int v20; // r13d
+  unsigned int v20; // r13d
   int v21; // ecx
   unsigned int v22; // ebx
   unsigned int v23; // r14d
@@ -65,7 +65,7 @@ __int64 __fastcall GrepCreateDIBitmap(
   __int64 v34; // r8
   __int64 v35; // rdx
   __int64 v36; // rcx
-  __int64 v37; // rdx
+  _QWORD *v37; // rdx
   __int64 v38; // rbx
   Gre::Base *v39; // rcx
   struct Gre::Base::SESSION_GLOBALS *v40; // rax
@@ -423,7 +423,7 @@ LABEL_22:
   else if ( !v22 )
   {
 LABEL_35:
-    v37 = (__int64)a13;
+    v37 = a13;
     if ( a13 )
     {
       if ( v98 )
@@ -438,7 +438,7 @@ LABEL_35:
     *(_DWORD *)(v36 + 112) |= 0x4000000u;
     v77 |= 1u;
     v80 = 1;
-    if ( (a11 & 0x10) != 0 && OPTAPIDCOBJ::bValid(a2, v37, v34) )
+    if ( (a11 & 0x10) != 0 && OPTAPIDCOBJ::bValid(a2, (__int64)v37, v34) )
     {
       APIDCOBJ::APIDCOBJ((APIDCOBJ *)&v91, a2);
       CachedDpiScaleValue = DC::GetCachedDpiScaleValue(v91);

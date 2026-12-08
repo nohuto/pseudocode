@@ -12,7 +12,7 @@ __int64 __fastcall NtfsBypassIoDisable(__int64 a1, _QWORD *a2)
   __int64 v2; // rbp
   _DWORD *v4; // rbx
   __int64 v6; // rdi
-  __int64 v7; // rdx
+  _FILE_OBJECT *v7; // rdx
   __int64 result; // rax
 
   v2 = a2[23];
@@ -20,8 +20,8 @@ __int64 __fastcall NtfsBypassIoDisable(__int64 a1, _QWORD *a2)
   v6 = *(_QWORD *)(a1 + 104);
   memset(v4, 0, *(unsigned int *)(v2 + 8));
   *v4 = 2;
-  v7 = *(_QWORD *)(v2 + 48);
-  if ( (*(_DWORD *)(v7 + 80) & 0x800000) != 0 )
+  v7 = *(_FILE_OBJECT **)(v2 + 48);
+  if ( (v7->Flags & 0x800000) != 0 )
   {
     NtfsBypassIoDisableCore(a1, v7);
   }

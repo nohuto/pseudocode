@@ -31,11 +31,10 @@ __int64 __fastcall IopDecrementVpbRefCount(__int64 a1, char a2)
   bool v14; // di
   __int64 v15; // rcx
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v19; // eax
-  __int64 v20; // rdx
-  unsigned __int32 v21; // ett
-  signed __int32 v22[10]; // [rsp+0h] [rbp-28h] BYREF
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v19; // eax
+  signed __int32 v20; // ett
+  signed __int32 v21[10]; // [rsp+0h] [rbp-28h] BYREF
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
   if ( !a2 )
@@ -79,13 +78,13 @@ LABEL_11:
     v11 = (__int64)v9[1];
     if ( (((unsigned __int8)v11 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v10 + 8), v11)) & 4) != 0 )
     {
-      _InterlockedOr(v22, 0);
+      _InterlockedOr(v21, 0);
       v14 = KeDisableInterrupts();
       KiHaltOnAddressWakeEntireList(v15, _InterlockedExchange64((volatile __int64 *)(v13 + 8 * v12), 0LL));
       if ( v14 )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -93,14 +92,12 @@ LABEL_11:
           do
           {
             v20 = v19;
-            LODWORD(v20) = v19 & 0xFFDFFFFF;
-            v21 = v19;
-            v19 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v19 & 0xFFDFFFFF, v19);
+            v19 = _InterlockedCompareExchange(SchedulerAssist, v19 & 0xFFDFFFFF, v19);
           }
-          while ( v21 != v19 );
+          while ( v20 != v19 );
           if ( (v19 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb, v20, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();

@@ -24,8 +24,8 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   unsigned int v5; // ebp
   __int64 v6; // rsi
   char v7; // r15
-  __int64 v8; // r14
-  NTSTATUS v9; // edx
+  struct _IO_STATUS_BLOCK *v8; // r14
+  NTSTATUS Status; // edx
   char v10; // al
   __int64 *v11; // rbx
   __int64 v12; // r8
@@ -56,7 +56,7 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   v5 = *(_DWORD *)(a1 + 104);
   v6 = *(_QWORD *)(a1 + 16);
   v7 = *(_BYTE *)(a1 + 132);
-  v8 = *(_QWORD *)(a1 + 112);
+  v8 = *(struct _IO_STATUS_BLOCK **)(a1 + 112);
   v30 = *(_QWORD *)(a1 + 8);
   v32 = *(_BYTE *)(a1 + 133);
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -66,15 +66,15 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   {
     goto LABEL_8;
   }
-  v9 = *(_DWORD *)v8;
-  if ( *(int *)v8 < 0 )
+  Status = v8->Status;
+  if ( v8->Status < 0 )
   {
     v20 = *(_QWORD *)(a1 + 40);
     v26 = *(__int64 **)(a1 + 24);
     v21 = *(_DWORD *)(a1 + 48);
     v25 = v20;
     v33 = v21;
-    if ( !CcIsFatalWriteError(v6, v9) )
+    if ( !CcIsFatalWriteError(v6, Status) )
     {
       *(_DWORD *)(a1 + 64) = 1;
       goto LABEL_8;
@@ -88,13 +88,13 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
         CcPerfLogFlushSection(*(_QWORD *)(a1 + 176), v6, &v25, 0x1000u, *(_DWORD *)(a1 + 56));
       }
       v17 = v26;
-      *(_DWORD *)v8 = v7 != 0 ? 0x80000016 : 0;
-      v18 = MmFlushSection(v17, &v25, 4096LL, 0LL, (_DWORD *)v8, *(_DWORD *)(a1 + 56));
+      v8->Status = v7 != 0 ? 0x80000016 : 0;
+      v18 = MmFlushSection(v17, &v25, 4096LL, 0LL, v8, *(_DWORD *)(a1 + 56));
       if ( v18 >= 0 )
       {
         goto LABEL_40;
       }
-      v19 = *(_DWORD *)v8;
+      v19 = v8->Status;
       if ( v7 )
       {
         if ( v19 == STATUS_VERIFY_REQUIRED )
@@ -105,12 +105,12 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
       else if ( !v19 )
       {
 LABEL_39:
-        *(_DWORD *)v8 = v18;
+        v8->Status = v18;
       }
 LABEL_40:
-      if ( *(int *)v8 < 0 )
+      if ( v8->Status < 0 )
       {
-        v23 = CcIsFatalWriteError(v6, *(_DWORD *)v8);
+        v23 = CcIsFatalWriteError(v6, v8->Status);
         v24 = *(_DWORD *)(a1 + 128);
         if ( !v23 )
         {
@@ -118,7 +118,7 @@ LABEL_40:
         }
         if ( !v24 )
         {
-          *(_DWORD *)(a1 + 128) = *(_DWORD *)v8;
+          *(_DWORD *)(a1 + 128) = v8->Status;
         }
       }
       else
@@ -168,7 +168,7 @@ LABEL_8:
     *(_QWORD *)(a1 + 160) = *(_QWORD *)(a1 + 152) + v14;
     if ( (__int64)SharedUserData.TickCountQuad > *(_QWORD *)(a1 + 160) )
     {
-      *(_QWORD *)(v8 + 8) = 35422LL;
+      v8->Information = 35422LL;
       return 0;
     }
   }

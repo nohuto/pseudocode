@@ -59,7 +59,7 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
       MiSetPfnContainingFrame(v5, 0LL);
       if ( (HIWORD(*(_DWORD *)(v5 + 32)) & 0xC0) != 0x40 )
       {
-        MiChangePageAttribute(v5, 1LL, 3LL);
+        MiChangePageAttribute(v5, 1);
       }
       *(_QWORD *)(v5 + 8) = -8LL;
       v12 = *(_DWORD *)(v5 + 32);

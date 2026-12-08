@@ -149,7 +149,7 @@ LABEL_21:
     *(_QWORD *)v19 = (char *)this + 2096;
     wil::com_ptr_t<CFSIDLData,wil::err_returncode_policy>::com_ptr_t<CFSIDLData,wil::err_returncode_policy>(
       &v18,
-      (__int64)this);
+      (struct IUnknown *)this);
     v15 = lambda_8cde8eb3b18a26330130a5ff4fcb6925_::_lambda_8cde8eb3b18a26330130a5ff4fcb6925_(
             v21,
             (__int64 *)&v18,

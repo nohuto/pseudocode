@@ -75,11 +75,11 @@ __int64 __fastcall RIMAddInjectionDeviceOfType(
   const UNICODE_STRING *p_DestinationString; // [rsp+98h] [rbp-1F0h]
   UNICODE_STRING DestinationString; // [rsp+A0h] [rbp-1E8h] BYREF
   SIZE_T v49; // [rsp+B0h] [rbp-1D8h] BYREF
-  __int64 v50; // [rsp+B8h] [rbp-1D0h]
+  _QWORD *v50; // [rsp+B8h] [rbp-1D0h]
   _QWORD *v51; // [rsp+C0h] [rbp-1C8h]
   _QWORD *v52; // [rsp+C8h] [rbp-1C0h]
-  __int64 v53; // [rsp+D0h] [rbp-1B8h]
-  __int64 v54; // [rsp+D8h] [rbp-1B0h]
+  _QWORD *v53; // [rsp+D0h] [rbp-1B8h]
+  _QWORD *v54; // [rsp+D8h] [rbp-1B0h]
   UNICODE_STRING SourceString; // [rsp+E0h] [rbp-1A8h] BYREF
   _QWORD v56[4]; // [rsp+F0h] [rbp-198h] BYREF
   __m128i BackTrace[10]; // [rsp+110h] [rbp-178h] BYREF
@@ -87,10 +87,10 @@ __int64 __fastcall RIMAddInjectionDeviceOfType(
 
   v38 = a3;
   LODWORD(v40) = a3;
-  v50 = (__int64)a6;
-  v54 = (__int64)a6;
+  v50 = a6;
+  v54 = a6;
   v51 = a6;
-  v53 = (__int64)a6;
+  v53 = a6;
   Object = 0LL;
   memset(v58, 0, sizeof(v58));
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -183,7 +183,7 @@ LABEL_26:
           *(_OWORD *)&v58[12] = a4[6];
           *(_OWORD *)&v58[14] = a4[7];
           *(_OWORD *)&v58[16] = a4[8];
-          v13 = (_QWORD *)v50;
+          v13 = v50;
           v14 = v38;
 LABEL_14:
           if ( v10 >= 0 )
@@ -329,7 +329,7 @@ LABEL_79:
               v39 = -1073741801;
             }
             v11 = Object;
-            v13 = (_QWORD *)v50;
+            v13 = v50;
             v14 = v38;
             goto LABEL_14;
           }

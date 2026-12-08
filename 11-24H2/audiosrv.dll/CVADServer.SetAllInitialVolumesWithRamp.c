@@ -23,15 +23,11 @@ __int64 __fastcall CVADServer::SetAllInitialVolumesWithRamp(
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v15; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x13u,
-      (__int64)&WPP_e08c6671025a3ef1e00a63cc30ffb72d_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_e08c6671025a3ef1e00a63cc30ffb72d_Traceguids, this);
   }
   EnterCriticalSection(this + 5);
   OwningThread = (CAudioStream *)this[4].OwningThread;

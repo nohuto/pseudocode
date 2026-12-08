@@ -67,7 +67,13 @@ LABEL_12:
     {
       PnpCtxRegDeleteTree(a1, Handle, 0LL);
     }
-    PnpObjectRaisePropertyChangeEvent(a1, (_DWORD)a3, 1, 0, 0LL, (__int64)&DEVPKEY_Device_PanelId);
+    PnpObjectRaisePropertyChangeEvent(
+      a1,
+      (unsigned __int16 *)a3,
+      1LL,
+      0LL,
+      0LL,
+      (const DEVPROPKEY *)&DEVPKEY_Device_PanelId);
   }
 LABEL_14:
   if ( Handle )

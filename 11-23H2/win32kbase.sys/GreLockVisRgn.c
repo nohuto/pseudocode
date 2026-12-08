@@ -23,27 +23,29 @@
 int GreLockVisRgn()
 {
   __int64 *v0; // rbx
-  _ERESOURCE *v1; // rdi
+  __int64 v1; // rcx
   _ERESOURCE *v2; // rdi
+  _ERESOURCE *v3; // rdi
 
   v0 = *(__int64 **)(SGDGetSessionState() + 24);
-  if ( v0[10] )
-  {
-    ExEnterPriorityRegionAndAcquireResourceShared();
-  }
-  EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", v0[10]);
-  v1 = (_ERESOURCE *)v0[15];
+  v1 = v0[10];
   if ( v1 )
   {
-    PsEnterPriorityRegion();
-    ExEnterCriticalRegionAndAcquireResourceExclusive(v1);
+    ExEnterPriorityRegionAndAcquireResourceShared(v1);
   }
-  EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemGreLock", v0[15], 2);
-  v2 = (_ERESOURCE *)v0[11];
+  EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", v0[10]);
+  v2 = (_ERESOURCE *)v0[15];
   if ( v2 )
   {
     PsEnterPriorityRegion();
     ExEnterCriticalRegionAndAcquireResourceExclusive(v2);
+  }
+  EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemGreLock", v0[15], 2);
+  v3 = (_ERESOURCE *)v0[11];
+  if ( v3 )
+  {
+    PsEnterPriorityRegion();
+    ExEnterCriticalRegionAndAcquireResourceExclusive(v3);
   }
   return EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemDCVisRgn", v0[11], 3);
 }

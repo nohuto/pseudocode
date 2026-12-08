@@ -36,7 +36,7 @@ void __fastcall PopDiagTraceIrpFinishTelemetry(__int64 a1)
   __int64 v19; // [rsp+50h] [rbp-B8h] BYREF
   unsigned __int64 v20; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v21; // [rsp+60h] [rbp-A8h] BYREF
-  _BYTE v22[32]; // [rsp+68h] [rbp-A0h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v22[2]; // [rsp+68h] [rbp-A0h] BYREF
   int *v23; // [rsp+88h] [rbp-80h]
   __int64 v24; // [rsp+90h] [rbp-78h]
   __int64 *v25; // [rsp+98h] [rbp-70h]
@@ -72,7 +72,7 @@ void __fastcall PopDiagTraceIrpFinishTelemetry(__int64 a1)
   {
     if ( v14 < 0 && !*(_DWORD *)(v3 + 188) )
     {
-      DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a1);
+      DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((IRP *)a1);
       DriverName = PopDiagGetDriverName(DeviceThatFailedIrp, v40);
       v10 = v40;
       if ( DriverName < 0 )
@@ -109,7 +109,13 @@ void __fastcall PopDiagTraceIrpFinishTelemetry(__int64 a1)
       v37 = 4LL;
       v21 = 0x1000000LL;
       v39 = 8LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E07710, byte_14004BF21, 0LL, 0LL, 11, v22);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E07710,
+        (unsigned __int8 *)byte_14004BF21,
+        0LL,
+        0LL,
+        0xBu,
+        v22);
     }
   }
 }

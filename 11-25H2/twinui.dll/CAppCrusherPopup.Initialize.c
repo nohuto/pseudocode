@@ -30,7 +30,7 @@ __int64 __fastcall CAppCrusherPopup::Initialize(__int64 a1, __int64 a2, __int64 
   HWND hWnd[2]; // [rsp+50h] [rbp-30h] BYREF
   tagRECT Rect; // [rsp+60h] [rbp-20h] BYREF
 
-  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)(a1 + 32), (__int64)a3);
+  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)(a1 + 32), (struct IUnknown *)a3);
   ppv[0] = 0LL;
   *(_DWORD *)(a1 + 40) = a4;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)ppv);

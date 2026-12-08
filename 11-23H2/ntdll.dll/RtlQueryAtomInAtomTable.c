@@ -31,7 +31,7 @@ NTSTATUS RtlQueryAtomInAtomTable(
   wchar_t Buffer[16]; // [rsp+50h] [rbp-68h] BYREF
 
   v8 = Atom;
-  if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
+  if ( !RtlpLockAtomTable((_RTL_SRWLOCK *)AtomTableHandle) )
   {
     return STATUS_INVALID_PARAMETER;
   }

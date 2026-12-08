@@ -238,7 +238,7 @@ __int64 __fastcall AppCustomizedMenuMap::GetAggregateMenuItemsForView(
           v65 = wil::details::in1diag3::Return_CaughtException(
                   retaddr,
                   (void *)0x361,
-                  (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                  (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                   v14);
           goto LABEL_18;
         }
@@ -350,7 +350,7 @@ LABEL_35:
         v65 = wil::details::in1diag3::Return_CaughtException(
                 retaddr,
                 (void *)0x38A,
-                (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                 v29);
         std::vector<InputDialMenuItem>::_Tidy((__int64)&v88);
         std::vector<std::shared_ptr<ViewInfoAuto>>::~vector<std::shared_ptr<ViewInfoAuto>>((__int64)&v83);
@@ -437,7 +437,7 @@ LABEL_50:
     v31 = this + 35;
     v32 = (_QWORD *)AppCustomizedMenuMap::GetAppId(this, (__int64)&v90);
     v33 = std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Find<std::wstring>(
-            (__int64)&this[35],
+            this + 35,
             v32);
     std::wstring::_Tidy_deallocate((__int64)&v90);
     v34 = *((_QWORD *)&v75 + 1);
@@ -489,7 +489,7 @@ LABEL_50:
     v41 = this + 35;
     v42 = (_QWORD *)AppCustomizedMenuMap::GetAppId(this, (__int64)v92);
     v43 = std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Find<std::wstring>(
-            (__int64)&this[35],
+            this + 35,
             v42);
     std::wstring::_Tidy_deallocate((__int64)v92);
     v44 = *((_QWORD *)&v75 + 1);
@@ -575,7 +575,7 @@ LABEL_80:
           v65 = wil::details::in1diag3::Return_CaughtException(
                   retaddr,
                   (void *)0x3FB,
-                  (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                  (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                   v55);
           std::vector<InputDialMenuItem>::_Tidy((__int64)&v81);
           if ( (_QWORD)v73 )
@@ -648,7 +648,7 @@ LABEL_20:
         v65 = wil::details::in1diag3::Return_CaughtException(
                 retaddr,
                 (void *)0x416,
-                (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                 v62);
         std::vector<InputDialMenuItem>::_Tidy((__int64)&v90);
         goto LABEL_88;

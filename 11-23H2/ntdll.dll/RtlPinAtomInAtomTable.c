@@ -13,7 +13,7 @@ NTSTATUS RtlPinAtomInAtomTable(PVOID AtomTableHandle, RTL_ATOM Atom)
   NTSTATUS v5; // ebx
   _RTL_HANDLE_TABLE_ENTRY *v6; // rax
 
-  if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
+  if ( !RtlpLockAtomTable((_RTL_SRWLOCK *)AtomTableHandle) )
   {
     return STATUS_INVALID_PARAMETER;
   }

@@ -52,7 +52,7 @@ void __fastcall MiRemoveFromSystemSpace(ULONG_PTR BugCheckParameter1, int a2)
   unsigned __int8 v9; // al
   char *v10; // rbx
   unsigned __int8 v11; // di
-  unsigned __int64 v12; // r8
+  ULONG_PTR v12; // r8
   char *v13; // rsi
   void *v14; // r14
   __int64 v15; // rdi
@@ -60,39 +60,35 @@ void __fastcall MiRemoveFromSystemSpace(ULONG_PTR BugCheckParameter1, int a2)
   __int64 *v17; // rax
   __int64 v18; // rdx
   __int64 *v19; // rbp
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  bool v24; // zf
-  unsigned int v25; // edx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  char **v28; // rax
-  LONG *v29; // rdi
-  KIRQL v30; // al
-  unsigned __int8 v31; // r14
-  unsigned __int64 v32; // r8
-  char v33[152]; // [rsp+38h] [rbp-C0h] BYREF
+  bool v20; // zf
+  unsigned int v21; // edx
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  char **v24; // rax
+  LONG *v25; // rdi
+  KIRQL v26; // al
+  unsigned __int8 v27; // r14
+  ULONG_PTR v28; // r8
+  char v29[152]; // [rsp+38h] [rbp-C0h] BYREF
 
   v2 = a2;
-  memset_0(v33, 0, 0x90uLL);
+  memset_0(v29, 0, 0x90uLL);
   CurrentThread = KeGetCurrentThread();
   v5 = ((BugCheckParameter1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( (BugCheckParameter1 & 0x3FFFFFFF) != 0 )
   {
     goto LABEL_2;
   }
-  v29 = (LONG *)((char *)&unk_140E36300 + 16 * (unsigned __int8)(BugCheckParameter1 >> 30));
-  v30 = ExAcquireSpinLockExclusive(v29 + 3);
-  v10 = *(char **)v29;
-  v31 = v30;
+  v25 = (LONG *)((char *)&unk_140E36300 + 16 * (unsigned __int8)(BugCheckParameter1 >> 30));
+  v26 = ExAcquireSpinLockExclusive(v25 + 3);
+  v10 = *(char **)v25;
+  v27 = v26;
   while ( v10 )
   {
-    v32 = *((_QWORD *)v10 + 11) & 0xFFFFFFFFFFFFF000uLL;
-    if ( BugCheckParameter1 < v32 + *((_QWORD *)v10 + 4) )
+    v28 = *((_QWORD *)v10 + 11) & 0xFFFFFFFFFFFFF000uLL;
+    if ( BugCheckParameter1 < v28 + *((_QWORD *)v10 + 4) )
     {
-      if ( BugCheckParameter1 >= v32 )
+      if ( BugCheckParameter1 >= v28 )
       {
         break;
       }
@@ -105,10 +101,10 @@ void __fastcall MiRemoveFromSystemSpace(ULONG_PTR BugCheckParameter1, int a2)
   }
   if ( v10 )
   {
-    RtlAvlRemoveNode((unsigned __int64 *)v29, (__int64)v10);
-    --v29[2];
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)v25, (__int64)v10);
+    --v25[2];
   }
-  MiReleaseSpinLockExclusive(v29 + 3, v31);
+  MiReleaseSpinLockExclusive(v25 + 3, v27);
   if ( !v10 )
   {
 LABEL_2:
@@ -124,7 +120,7 @@ LABEL_2:
     {
       *((_BYTE *)v8 + 10) = 1;
     }
-    v9 = MiLockWorkingSetExclusive((__int64)&unk_140E38000);
+    v9 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)&unk_140E38000);
     v10 = (char *)P;
     v11 = v9;
     while ( v10 )
@@ -148,8 +144,8 @@ LABEL_2:
       KeBugCheckEx(0xD7u, BugCheckParameter1, 1uLL, 0LL, 0LL);
     }
     --dword_140E360D0;
-    RtlAvlRemoveNode((unsigned __int64 *)&P, (__int64)v10);
-    MiUnlockWorkingSetExclusive((__int64)&unk_140E38000, v11);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&P, (__int64)v10);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&unk_140E38000, v11);
     v13 = v10 + 72;
     v14 = (void *)*((_QWORD *)v10 + 8);
     v15 = **((_QWORD **)v10 + 6);
@@ -167,13 +163,13 @@ LABEL_2:
     }
     if ( (*(_DWORD *)(v15 + 56) & 0x400) == 0 )
     {
-      v27 = *(_QWORD *)v13;
-      if ( *(char **)(*(_QWORD *)v13 + 8LL) != v13 || (v28 = (char **)*((_QWORD *)v10 + 10), *v28 != v13) )
+      v23 = *(_QWORD *)v13;
+      if ( *(char **)(*(_QWORD *)v13 + 8LL) != v13 || (v24 = (char **)*((_QWORD *)v10 + 10), *v24 != v13) )
       {
         __fastfail(3u);
       }
-      *v28 = (char *)v27;
-      *(_QWORD *)(v27 + 8) = v28;
+      *v24 = (char *)v23;
+      *(_QWORD *)(v23 + 8) = v24;
     }
     MiUnlockControlAreaFileObjectExclusive(v15, v18);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E360C0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -181,10 +177,10 @@ LABEL_2:
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E360C0);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140E360C0);
-    v24 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v24 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v20 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v20 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v21, v20, v22, v23);
+      KiCheckForKernelApcDelivery();
     }
     v2 = a2;
   }
@@ -205,22 +201,22 @@ LABEL_2:
   {
     MiRemoveMappedPtes((__int64)v10, (__int64)&unk_140E38000);
   }
-  v25 = *((_DWORD *)v10 + 24);
-  if ( v25 != 0x7FFFF )
+  v21 = *((_DWORD *)v10 + 24);
+  if ( v21 != 0x7FFFF )
   {
-    MiDereferencePerSessionProtos((__int64 *)v15, v25);
+    MiDereferencePerSessionProtos((__int64 *)v15, v21);
   }
-  v26 = ((*((_QWORD *)v10 + 4) >> 12) + 15LL) & 0xFFFFFFF0LL;
+  v22 = ((*((_QWORD *)v10 + 4) >> 12) + 15LL) & 0xFFFFFFF0LL;
   if ( (v10[56] & 0x18) == 0x18 )
   {
-    MiReleasePtes((__int64)&unk_140E35EA0, v5, v26);
+    MiReleasePtes((__int64)&unk_140E35EA0, v5, v22);
   }
   else
   {
     MiReturnSystemVa(
       *((_QWORD *)v10 + 11) & 0xFFFFFFFFFFFFF000uLL,
-      (*((_QWORD *)v10 + 11) & 0xFFFFFFFFFFFFF000uLL) + (v26 << 12),
-      12LL);
+      (*((_QWORD *)v10 + 11) & 0xFFFFFFFFFFFFF000uLL) + (v22 << 12),
+      12);
   }
   ExFreePoolWithTag(v10, 0);
 }

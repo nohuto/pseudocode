@@ -145,7 +145,7 @@ LABEL_19:
     goto LABEL_21;
   }
   DeviceObject->Flags |= 0x1000u;
-  DeviceNode = PipAllocateDeviceNode((__int64)v9, (__int64)&v20);
+  DeviceNode = PipAllocateDeviceNode(v9, (__int64)&v20);
   v11 = v20;
   if ( !v20 )
   {
@@ -221,7 +221,7 @@ LABEL_43:
   PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v17, *(_QWORD *)(v16 + 48), 1);
   PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v18, *(_QWORD *)(v16 + 48), 14);
   PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v19, *((_QWORD *)IopRootDeviceNode + 6), 15);
-  PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, *(_QWORD **)(v11 + 32));
+  PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, *(_QWORD **)(v11 + 32));
 LABEL_22:
   PpDevNodeUnlockTree(1);
   if ( Handle )
@@ -234,7 +234,7 @@ LABEL_22:
   }
   if ( v22 )
   {
-    PnpUnicodeStringToWstrFree(v22, (__int64)SourceString);
+    PnpUnicodeStringToWstrFree(v22, (UNICODE_STRING *)SourceString);
   }
   if ( Pool2 )
   {

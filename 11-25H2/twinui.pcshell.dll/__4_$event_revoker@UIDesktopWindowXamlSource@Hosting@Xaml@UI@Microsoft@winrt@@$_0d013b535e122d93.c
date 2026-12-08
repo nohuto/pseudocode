@@ -18,18 +18,18 @@ __int64 *__fastcall __4__event_revoker_UIDesktopWindowXamlSource_Hosting_Xaml_UI
   __int64 v4; // rax
   __int64 v5; // rcx
   __int64 *v6; // rax
-  __int64 v8; // [rsp+20h] [rbp-20h] BYREF
+  RTL_SRWLOCK v8; // [rsp+20h] [rbp-20h] BYREF
   __int64 v9; // [rsp+28h] [rbp-18h]
   __int64 v10; // [rsp+30h] [rbp-10h] BYREF
 
-  v8 = 0LL;
+  v8.Ptr = 0LL;
   v3 = *a2;
   *a2 = 0LL;
   v4 = a2[1];
   v10 = v3;
   v9 = v4;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v8, a1);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v10);
   if ( v10 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v10);
@@ -37,15 +37,15 @@ __int64 *__fastcall __4__event_revoker_UIDesktopWindowXamlSource_Hosting_Xaml_UI
   v5 = a1[1];
   a1[1] = v9;
   v9 = v5;
-  if ( v8 )
+  if ( v8.Ptr )
   {
-    v6 = winrt::weak_ref<winrt::Microsoft::UI::Xaml::Hosting::IDesktopWindowXamlSource>::get(&v8, &v10);
+    v6 = winrt::weak_ref<winrt::Microsoft::UI::Xaml::Hosting::IDesktopWindowXamlSource>::get((__int64 *)&v8, &v10);
     _revoke_impl___event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BGI_AA_impl_winrt__AEAAXUIPackageCatalog_ApplicationModel_Windows_3__Z(
       (__int64)&v8,
       v6);
-    if ( v8 )
+    if ( v8.Ptr )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v8);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v8);
     }
   }
   return a1;

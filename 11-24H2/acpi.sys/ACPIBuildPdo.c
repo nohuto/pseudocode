@@ -17,7 +17,7 @@ NTSTATUS __fastcall ACPIBuildPdo(_DRIVER_OBJECT *a1, __int64 a2, _DEVICE_OBJECT 
   __int64 *v4; // r14
   PDEVICE_OBJECT AttachedDeviceReference; // rsi
   NTSTATUS result; // eax
-  int v10; // r14d
+  NTSTATUS v10; // r14d
   __int64 i; // rdi
   _BYTE **v12; // rbx
   KIRQL v13; // r14
@@ -172,7 +172,7 @@ LABEL_35:
   {
     goto LABEL_7;
   }
-  v10 = -1073741810;
+  v10 = STATUS_NO_SUCH_DEVICE;
 LABEL_17:
   IoDeleteDevice(DeviceObject);
   return v10;

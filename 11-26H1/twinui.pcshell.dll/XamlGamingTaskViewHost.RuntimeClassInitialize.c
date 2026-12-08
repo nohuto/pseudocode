@@ -46,7 +46,7 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
   __int64 *v15; // rcx
   __int64 v16; // rax
   int v17; // eax
-  __int64 *v18; // rax
+  struct IUnknown *v18; // rax
   int v20; // [rsp+20h] [rbp-29h]
   signed __int64 v21; // [rsp+40h] [rbp-9h] BYREF
   int v22; // [rsp+48h] [rbp-1h]
@@ -92,10 +92,10 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)this + 11, *((_QWORD *)a2 + 5));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 20,
-    *((_QWORD *)a2 + 3));
+    *((struct IUnknown **)a2 + 3));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 21,
-    *((_QWORD *)a2 + 4));
+    *((struct IUnknown **)a2 + 4));
   wil::com_ptr_t<IApplicationFrameWrapper,wil::err_exception_policy>::operator=(
     (__int64 *)this + 22,
     *((_QWORD *)a2 + 8));
@@ -118,7 +118,7 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
       (const char *)(unsigned int)Instance,
       (int)v13);
   }
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v13);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v13);
   v27 = 0LL;
   v15 = *v8;
   v16 = **v8;
@@ -136,9 +136,9 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
       (const char *)(unsigned int)v17,
       (int)v13);
   }
-  v18 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
-                     (winrt *)&v28,
-                     v27);
+  v18 = (struct IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
+                             (winrt *)&v28,
+                             v27);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 29, v18);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v28);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);

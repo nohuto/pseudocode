@@ -12,16 +12,16 @@
 
 __int64 __fastcall DxgkCreatePhysicalMemoryObjectCB(PHYSICAL_ADDRESS *a1)
 {
-  MEMORY_CACHING_TYPE HighPart; // edi
+  LONG HighPart; // edi
   unsigned __int64 v3; // rdx
-  __int64 QuadPart; // rcx
+  LONGLONG QuadPart; // rcx
   struct SYSMM_ADAPTER *SysMmAdapterFromDevice; // r10
   unsigned __int64 LowPart; // r8
   __int64 v8; // r9
   _MDL *v9; // [rsp+70h] [rbp+8h] BYREF
 
   HighPart = a1[3].HighPart;
-  if ( HighPart > MmWriteCombined )
+  if ( HighPart > 2 )
   {
     v3 = a1[3].HighPart;
 LABEL_3:
@@ -44,7 +44,7 @@ LABEL_3:
              a1[4],
              a1[5],
              a1[6],
-             HighPart,
+             (MEMORY_CACHING_TYPE)HighPart,
              a1[7].LowPart,
              v8,
              0,
@@ -60,7 +60,7 @@ LABEL_3:
              a1[4],
              a1[5],
              a1[6],
-             HighPart,
+             (MEMORY_CACHING_TYPE)HighPart,
              v8,
              0,
              (__int64)&a1[8],

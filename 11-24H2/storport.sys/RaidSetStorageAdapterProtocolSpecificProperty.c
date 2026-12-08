@@ -11,7 +11,7 @@
 __int64 __fastcall RaidSetStorageAdapterProtocolSpecificProperty(__int64 a1, _IRP *a2, _QWORD *a3)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  int *p_Type; // rsi
+  _IRP *MasterIrp; // rsi
   unsigned int *v7; // r14
   unsigned __int64 Options; // r10
   int v9; // r12d
@@ -20,10 +20,10 @@ __int64 __fastcall RaidSetStorageAdapterProtocolSpecificProperty(__int64 a1, _IR
   int v12; // edi
   char v13; // bl
   unsigned int v14; // eax
-  _DWORD *v15; // r15
+  _DWORD *p_Flags; // r15
   __int64 v16; // rdi
   __int64 v17; // rdx
-  unsigned int v18; // ecx
+  unsigned int SystemBuffer_high; // ecx
   unsigned int v19; // ebx
   int v20; // eax
   char v22[4]; // [rsp+40h] [rbp-28h] BYREF
@@ -32,14 +32,14 @@ __int64 __fastcall RaidSetStorageAdapterProtocolSpecificProperty(__int64 a1, _IR
   char v28; // [rsp+C8h] [rbp+60h] BYREF
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  p_Type = (int *)&a2->AssociatedIrp.MasterIrp->Type;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v24 = 0LL;
   v7 = 0LL;
   v23 = 0;
   Options = CurrentStackLocation->Parameters.Create.Options;
   v9 = 1;
   Length = CurrentStackLocation->Parameters.Read.Length;
-  v11 = *p_Type;
+  v11 = *(_DWORD *)&MasterIrp->Type;
   v22[0] = 0;
   v28 = 0;
   *a3 = 0LL;
@@ -63,23 +63,23 @@ __int64 __fastcall RaidSetStorageAdapterProtocolSpecificProperty(__int64 a1, _IR
   }
   if ( v13 )
   {
-    if ( p_Type[2] != 1 || p_Type[3] != 72 )
+    if ( LODWORD(MasterIrp->MdlAddress) != 1 || HIDWORD(MasterIrp->MdlAddress) != 72 )
     {
       return (unsigned int)-1073741585;
     }
-    v15 = p_Type + 4;
+    p_Flags = &MasterIrp->Flags;
   }
   else
   {
-    v15 = p_Type + 2;
+    p_Flags = &MasterIrp->MdlAddress;
   }
-  v16 = (unsigned int)v15[5];
-  v17 = (unsigned int)v15[4];
-  if ( Options < (unsigned __int64)v15 + v17 + v16 - (_QWORD)p_Type )
+  v16 = (unsigned int)p_Flags[5];
+  v17 = (unsigned int)p_Flags[4];
+  if ( Options < (unsigned __int64)p_Flags + v17 + v16 - (_QWORD)MasterIrp )
   {
     return (unsigned int)-1073741585;
   }
-  if ( *v15 && v15[1] && (!(_DWORD)v17 || (unsigned int)v17 >= 0x40 && (_DWORD)v16) )
+  if ( *p_Flags && p_Flags[1] && (!(_DWORD)v17 || (unsigned int)v17 >= 0x40 && (_DWORD)v16) )
   {
     if ( (unsigned int)Length >= 0x48 )
     {
@@ -106,26 +106,29 @@ __int64 __fastcall RaidSetStorageAdapterProtocolSpecificProperty(__int64 a1, _IR
         {
           if ( v13 )
           {
-            memmove(p_Type + 2, v15, 0x40uLL);
+            memmove(&MasterIrp->MdlAddress, p_Flags, 0x40uLL);
           }
           else
           {
             v9 = 72;
           }
-          *p_Type = v9;
-          v18 = p_Type[7];
-          p_Type[1] = 72;
-          p_Type[8] = v7[15];
-          if ( v18 )
+          *(_DWORD *)&MasterIrp->Type = v9;
+          SystemBuffer_high = HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer);
+          *(_DWORD *)(&MasterIrp->Size + 1) = 72;
+          LODWORD(MasterIrp->ThreadListEntry.Flink) = v7[15];
+          if ( SystemBuffer_high )
           {
-            if ( v18 >= v7[14] )
+            if ( SystemBuffer_high >= v7[14] )
             {
-              v18 = v7[14];
+              SystemBuffer_high = v7[14];
             }
-            v19 = v18;
-            memmove((char *)p_Type + (unsigned int)p_Type[6] + 8, (char *)v7 + v7[13] + 36, v18);
-            v20 = p_Type[6] + 8;
-            p_Type[7] = v19;
+            v19 = SystemBuffer_high;
+            memmove(
+              (char *)&MasterIrp->MdlAddress + (unsigned int)MasterIrp->AssociatedIrp.IrpCount,
+              (char *)v7 + v7[13] + 36,
+              SystemBuffer_high);
+            v20 = MasterIrp->AssociatedIrp.IrpCount + 8;
+            HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer) = v19;
             *a3 = v19 + v20;
           }
           else
@@ -141,9 +144,9 @@ __int64 __fastcall RaidSetStorageAdapterProtocolSpecificProperty(__int64 a1, _IR
       {
         return (unsigned int)-1073741789;
       }
-      *p_Type = v13 != 0 ? 1 : 72;
+      *(_DWORD *)&MasterIrp->Type = v13 != 0 ? 1 : 72;
       v12 = 0;
-      p_Type[1] = 72;
+      *(_DWORD *)(&MasterIrp->Size + 1) = 72;
       *a3 = 8LL;
     }
   }

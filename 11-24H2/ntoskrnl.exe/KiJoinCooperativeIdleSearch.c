@@ -8,9 +8,9 @@
  *     KxWaitForLockOwnerShip
  */
 
-char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall KiJoinCooperativeIdleSearch(struct _KPRCB *a1, __int64 a2, __int64 a3)
 {
-  _QWORD *v3; // r15
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r15
   __int16 v5; // ax
   __int64 v7; // rcx
   __int64 v8; // rdi
@@ -19,9 +19,9 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
   char v11; // r10
   unsigned int v12; // r9d
   __int64 v13; // r8
-  _QWORD *v14; // r11
-  __int64 v15; // rcx
-  __int64 v16; // rax
+  _KSCHEDULER_SUBNODE *v14; // r11
+  unsigned __int64 v15; // rcx
+  unsigned __int64 v16; // rax
   _QWORD *v17; // rdx
   unsigned int v18; // edx
   __int64 v19; // rcx
@@ -30,7 +30,7 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int8 v22; // dl
   __int128 v24; // [rsp+20h] [rbp-10h] BYREF
 
-  v3 = *(_QWORD **)(a1 + 192);
+  SchedulerSubNode = a1->SchedulerSubNode;
   v5 = *(_WORD *)(a2 + 1058);
   v7 = 32LL * *(unsigned __int16 *)(a2 + 1056);
   v8 = a3 + 16 * (*(unsigned __int16 *)(a3 + 8) + 1LL);
@@ -45,18 +45,18 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
     do
     {
       v13 = v8 + 16LL * v12;
-      v14 = *(_QWORD **)(KiSubNodes + 8LL * *(unsigned __int16 *)(v10 + 2LL * v12 + 1064));
+      v14 = *(_KSCHEDULER_SUBNODE **)(KiSubNodes + 8LL * *(unsigned __int16 *)(v10 + 2LL * v12 + 1064));
       *(_OWORD *)v13 = *(_OWORD *)(v9 + 16LL * v12 + 1064);
-      if ( v14 == v3 )
+      if ( v14 == SchedulerSubNode )
       {
-        *(_QWORD *)(v8 + 16LL * v12) &= ~*(_QWORD *)(a1 + 200);
-        *(_QWORD *)(v13 + 8) &= ~*(_QWORD *)(a1 + 36416);
+        *(_QWORD *)(v8 + 16LL * v12) &= ~a1->GroupSetMember;
+        *(_QWORD *)(v13 + 8) &= ~a1->SharedReadyQueueMask;
       }
-      v15 = v14[10] & ~v14[2];
+      v15 = v14->NonParkedSet & ~v14->IdleCpuSet;
       *(_QWORD *)(v13 + 8) &= v15;
       *(_QWORD *)(v8 + 16LL * v12) &= v15;
-      *(_QWORD *)(v8 + 16LL * v12) &= v14[48] | v14[50];
-      v16 = *(_QWORD *)(v13 + 8) & v14[49];
+      *(_QWORD *)(v8 + 16LL * v12) &= v14->StealableLocalReadyQueues | v14->StealableStandbyThreads;
+      v16 = *(_QWORD *)(v13 + 8) & v14->StealableSharedReadyQueues;
       *(_QWORD *)(v13 + 8) = v16;
       if ( *(_QWORD *)(v8 + 16LL * v12) || v16 )
       {
@@ -92,8 +92,8 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
         }
         while ( v18 < *(unsigned __int16 *)(a3 + 10) );
       }
-      *(_QWORD *)(a2 + 8LL * *(unsigned __int8 *)(a1 + 209) + 24) = *(_QWORD *)a3;
-      *(_QWORD *)(a2 + 8) |= *(_QWORD *)(a1 + 200);
+      *(_QWORD *)(a2 + 8LL * a1->GroupIndex + 24) = *(_QWORD *)a3;
+      *(_QWORD *)(a2 + 8) |= a1->GroupSetMember;
       _m_prefetchw(&v24);
       v21 = v24;
       if ( !(_QWORD)v24 )

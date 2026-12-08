@@ -48,7 +48,7 @@ __int64 __fastcall CmpCheckValueList(
   unsigned int v30; // r14d
   unsigned __int64 v32; // rax
   unsigned __int64 v33; // r15
-  __int64 v34; // rcx
+  ULONG_PTR v34; // rcx
   ULONG_PTR v35; // rdx
   ULONG_PTR v36; // rdx
   unsigned __int64 v37; // rax
@@ -65,7 +65,7 @@ __int64 __fastcall CmpCheckValueList(
   unsigned int v48; // r13d
   int v49; // eax
   int v50; // ecx
-  __int64 v51; // rcx
+  ULONG_PTR v51; // rcx
   unsigned int *v52; // rdx
   bool v53; // zf
   unsigned __int64 v54; // rcx
@@ -329,7 +329,7 @@ LABEL_181:
                 *((_QWORD *)&v71 + 1) = v17 + 20;
                 LOWORD(v71) = v44;
                 WORD1(v71) = v44;
-                v50 = CmpCompareUnicodeString((__int64)&CmSymbolicLinkValueName, (__int64)&v71, 0);
+                v50 = CmpCompareUnicodeString(&CmSymbolicLinkValueName, (__int64)&v71, 0);
               }
               if ( v50 )
               {

@@ -12,36 +12,36 @@
 
 void __fastcall CPrivacyUIController::Shutdown(CPrivacyUIController *this)
 {
-  PVOID *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   RTL_SRWLOCK *v3; // [rsp+30h] [rbp+8h] BYREF
 
   wil::AcquireSRWLockExclusive(&v3, (RTL_SRWLOCK *)this + 12);
-  v2 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  v2 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
-    v2 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+    v2 = WPP_GLOBAL_Control;
   }
   if ( *((_DWORD *)this + 38) )
   {
-    if ( v2 != &WPP_GLOBAL_Control && (*((_BYTE *)v2 + 28) & 1) != 0 && *((_BYTE *)v2 + 25) >= 3u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 1) != 0 && v2->Level >= 3u )
     {
-      WPP_SF_((__int64)v2[2], 0x13u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+      WPP_SF_(v2->Logger, 0x13u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
     }
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 20) + 32LL))(
       *((_QWORD *)this + 20),
       *((unsigned int *)this + 38));
     *((_DWORD *)this + 38) = 0;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 20);
-    v2 = (PVOID *)WPP_GLOBAL_Control;
+    v2 = WPP_GLOBAL_Control;
   }
   if ( *((_DWORD *)this + 44) )
   {
-    if ( v2 != &WPP_GLOBAL_Control && (*((_BYTE *)v2 + 28) & 1) != 0 && *((_BYTE *)v2 + 25) >= 3u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 1) != 0 && v2->Level >= 3u )
     {
-      WPP_SF_((__int64)v2[2], 0x14u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+      WPP_SF_(v2->Logger, 0x14u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
     }
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 23) + 40LL))(
       *((_QWORD *)this + 23),

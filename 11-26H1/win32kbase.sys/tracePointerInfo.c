@@ -25,7 +25,7 @@ void __fastcall tracePointerInfo(int *a1, __int64 a2, __int64 a3)
   {
     v7 = a1[9];
     v8 = a1[8];
-    UserSessionState = W32GetUserSessionState(a1, WPP_GLOBAL_Control, a3);
+    UserSessionState = W32GetUserSessionState(a1, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_DD(
       WPP_GLOBAL_Control->Logger,
       v5,

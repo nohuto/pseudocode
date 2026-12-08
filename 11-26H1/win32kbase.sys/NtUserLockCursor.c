@@ -68,7 +68,7 @@ __int64 __fastcall NtUserLockCursor(volatile void *Source, __int64 a2)
                                        *(__int64 *)&Destination.left,
                                        CurrentThreadDpiAwarenessContext,
                                        0LL);
-      LogicalToPhysicalDPIRect((__int64)&v20, &v20, CurrentThreadDpiAwarenessContext, (__int64 *)&Destination.left);
+      LogicalToPhysicalDPIRect(&v20, &v20, CurrentThreadDpiAwarenessContext, (__int64 *)&Destination.left);
       v16 = *(CCursorClip **)(W32GetUserSessionState(v15, v14) + 37408);
       Destination = v20;
       CCursorClip::LockCursor(v16, &Destination);

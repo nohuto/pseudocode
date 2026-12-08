@@ -262,7 +262,9 @@ LABEL_20:
     *((_DWORD *)v16 + 17) = 8;
     *((_DWORD *)v16 + 18) = 8;
     *(_QWORD *)(v16 + 76) = 8LL;
-    v20 = ConvertMonitorCapablitiesOrigin(HIBYTE(v10[(unsigned __int64)v45 / 2 + 28]), (_DWORD *)v16 + 21);
+    v20 = ConvertMonitorCapablitiesOrigin(
+            HIBYTE(v10[(unsigned __int64)v45 / 2 + 28]),
+            (struct _D3DKMDT_MONITOR_FREQUENCY_RANGE *)(v16 + 84));
     v44 = v20;
     if ( v20 < 0 )
     {

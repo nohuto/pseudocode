@@ -63,7 +63,7 @@ __int64 __fastcall TcpResolveConnectRequestToPathAndAf(__int64 a1, _QWORD *a2, c
   __int64 v41; // rcx
   __int64 v42; // r8
   __int64 v43; // rax
-  __int64 (__fastcall *v44)(__int64 *); // rax
+  __int64 (__fastcall *v44)(_SECURITY_SUBJECT_CONTEXT *); // rax
   int v45; // eax
   __int16 v46; // cx
   __int64 v48; // rcx
@@ -114,7 +114,7 @@ __int64 __fastcall TcpResolveConnectRequestToPathAndAf(__int64 a1, _QWORD *a2, c
   __int16 v93; // [rsp+82h] [rbp-7Eh] BYREF
   _WORD v94[2]; // [rsp+84h] [rbp-7Ch] BYREF
   __int64 v95; // [rsp+88h] [rbp-78h]
-  _BYTE a6[32]; // [rsp+90h] [rbp-70h] BYREF
+  _SECURITY_SUBJECT_CONTEXT a6; // [rsp+90h] [rbp-70h] BYREF
   __int64 v97; // [rsp+B0h] [rbp-50h]
   __int64 v98; // [rsp+B8h] [rbp-48h]
   __int64 v99; // [rsp+C0h] [rbp-40h]
@@ -127,7 +127,7 @@ __int64 __fastcall TcpResolveConnectRequestToPathAndAf(__int64 a1, _QWORD *a2, c
   v94[0] = 0;
   v4 = *(_QWORD *)(a1 + 680);
   v92[0] = 0;
-  memset(a6, 0, 28);
+  memset(&a6, 0, 28);
   v6 = *(_QWORD *)(v4 + 72);
   if ( v6 )
   {
@@ -151,10 +151,10 @@ __int64 __fastcall TcpResolveConnectRequestToPathAndAf(__int64 a1, _QWORD *a2, c
       {
         v85 = 188LL;
       }
-      IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)a6, (const IN_ADDR *)(v84 + v85), v66, *(_WORD *)(v84 + 186));
+      IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)&a6, (const IN_ADDR *)(v84 + v85), v66, *(_WORD *)(v84 + 186));
       v86 = *(_QWORD *)(a1 + 680);
-      v87 = *(_OWORD *)&a6[12];
-      *(_OWORD *)(v86 + 184) = *(_OWORD *)a6;
+      v87 = *(_OWORD *)(&a6.ImpersonationLevel + 1);
+      *(_OWORD *)(v86 + 184) = *(_OWORD *)&a6.ClientToken;
       *(_OWORD *)(v86 + 196) = v87;
       if ( v88 )
       {
@@ -173,10 +173,10 @@ __int64 __fastcall TcpResolveConnectRequestToPathAndAf(__int64 a1, _QWORD *a2, c
         {
           v70 = 160LL;
         }
-        IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)a6, (const IN_ADDR *)(v67 + v70), v69, *(_WORD *)(v67 + 158));
+        IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)&a6, (const IN_ADDR *)(v67 + v70), v69, *(_WORD *)(v67 + 158));
         v71 = *(_QWORD *)(a1 + 680);
-        v72 = *(_OWORD *)&a6[12];
-        *(_OWORD *)(v71 + 156) = *(_OWORD *)a6;
+        v72 = *(_OWORD *)(&a6.ImpersonationLevel + 1);
+        *(_OWORD *)(v71 + 156) = *(_OWORD *)&a6.ClientToken;
         *(_OWORD *)(v71 + 168) = v72;
         goto LABEL_111;
       }
@@ -381,10 +381,10 @@ LABEL_58:
   {
     v58 = 188LL;
   }
-  IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)a6, (const IN_ADDR *)(v10 + v58), v57, *(_WORD *)(v10 + 186));
+  IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)&a6, (const IN_ADDR *)(v10 + v58), v57, *(_WORD *)(v10 + 186));
   v59 = *(_QWORD *)(a1 + 680);
-  v60 = *(_OWORD *)&a6[12];
-  *(_OWORD *)(v59 + 184) = *(_OWORD *)a6;
+  v60 = *(_OWORD *)(&a6.ImpersonationLevel + 1);
+  *(_OWORD *)(v59 + 184) = *(_OWORD *)&a6.ClientToken;
   *(_OWORD *)(v59 + 196) = v60;
   if ( v61 )
   {
@@ -403,10 +403,10 @@ LABEL_58:
     {
       v50 = 160LL;
     }
-    IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)a6, (const IN_ADDR *)(v63 + v50), v49, *(_WORD *)(v63 + 158));
+    IN6ADDR_SETV4MAPPED((PSOCKADDR_IN6)&a6, (const IN_ADDR *)(v63 + v50), v49, *(_WORD *)(v63 + 158));
     v51 = *(_QWORD *)(a1 + 680);
-    v52 = *(_OWORD *)&a6[12];
-    *(_OWORD *)(v51 + 156) = *(_OWORD *)a6;
+    v52 = *(_OWORD *)(&a6.ImpersonationLevel + 1);
+    *(_OWORD *)(v51 + 156) = *(_OWORD *)&a6.ClientToken;
     *(_OWORD *)(v51 + 168) = v52;
     goto LABEL_58;
   }
@@ -616,18 +616,18 @@ LABEL_33:
     {
       v42 = 0LL;
     }
-    *(_QWORD *)a6 = *(_QWORD *)(v41 + 40);
+    a6.ClientToken = *(PACCESS_TOKEN *)(v41 + 40);
     v43 = *(_QWORD *)(v41 + 48);
-    *(_OWORD *)&a6[16] = 0LL;
-    *(_QWORD *)&a6[8] = v42;
-    v44 = *(__int64 (__fastcall **)(__int64 *))(v43 + 272);
+    *(_OWORD *)&a6.PrimaryToken = 0LL;
+    *(_QWORD *)&a6.ImpersonationLevel = v42;
+    v44 = *(__int64 (__fastcall **)(_SECURITY_SUBJECT_CONTEXT *))(v43 + 272);
     if ( v44 == IpNlpInheritSessionInfo )
     {
-      v45 = IpNlpInheritSessionInfo((__int64 *)a6);
+      v45 = IpNlpInheritSessionInfo(&a6);
     }
     else
     {
-      v45 = v44((__int64 *)a6);
+      v45 = v44(&a6);
     }
     if ( v45 < 0 )
     {
@@ -636,8 +636,8 @@ LABEL_33:
     }
     else
     {
-      LOBYTE(v46) = a6[24];
-      *(_QWORD *)(a1 + 912) = *(_QWORD *)&a6[16];
+      LOBYTE(v46) = a6.ProcessAuditId;
+      *(_QWORD *)(a1 + 912) = a6.PrimaryToken;
     }
     v46 = (unsigned __int8)v46;
     goto LABEL_48;

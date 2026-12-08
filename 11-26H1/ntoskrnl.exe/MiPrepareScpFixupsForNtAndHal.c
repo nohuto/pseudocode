@@ -24,7 +24,7 @@ int __fastcall MiPrepareScpFixupsForNtAndHal(__int64 a1)
   *(_DWORD *)&stru_140E2D510.WaitBlockFill11[72] = *(_DWORD *)(v2 + 3500) >> 12;
   v4 = *(char **)(v1 + 48);
   RtlImageNtHeaderEx(1u, v4, 0LL, &OutHeaders);
-  v5 = RtlLookupImageSectionByName((__int64)OutHeaders, "KSCP");
+  v5 = RtlLookupImageSectionByName(OutHeaders, "KSCP");
   v6 = ((*((_DWORD *)v5 + 2) & 0xFFF) != 0) + (*((_DWORD *)v5 + 2) >> 12);
   if ( v6 > *(_DWORD *)&stru_140E2D510.WaitBlockFill11[72] )
   {

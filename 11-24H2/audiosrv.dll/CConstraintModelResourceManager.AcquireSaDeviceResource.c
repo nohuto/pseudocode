@@ -52,15 +52,15 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
   unsigned int v23; // eax
   __int64 v24; // rcx
   int ResourceConsumptionInfoInGroup; // eax
-  struct _ResourceInfo *v26; // rbx
+  void *v26; // rbx
   int v27; // eax
   int v28; // eax
-  struct EndpointCharacteristicsDescriptor *v29; // rbx
+  EffectPack **v29; // rbx
   EffectPack *v30; // rcx
   struct _GUID *v31; // rax
-  __int64 v32; // rcx
+  EffectPack *v32; // rcx
   unsigned int v33; // eax
-  __int64 v34; // r8
+  EffectPack *v34; // r8
   __int64 v35; // r8
   _QWORD *v36; // rax
   __int64 v37; // rcx
@@ -68,8 +68,8 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
   enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v40; // [rsp+44h] [rbp-BCh]
   unsigned __int64 v41; // [rsp+48h] [rbp-B8h] BYREF
   struct IMMDevice *v42; // [rsp+50h] [rbp-B0h] BYREF
-  struct _ResourceInfo *v43[2]; // [rsp+58h] [rbp-A8h] BYREF
-  struct EndpointCharacteristicsDescriptor *v44; // [rsp+68h] [rbp-98h]
+  struct _GUID v43; // [rsp+58h] [rbp-A8h] BYREF
+  EffectPack **v44; // [rsp+68h] [rbp-98h]
   struct _GUID v45; // [rsp+70h] [rbp-90h] BYREF
   struct _GUID *v46; // [rsp+80h] [rbp-80h]
   unsigned __int64 *v47; // [rsp+88h] [rbp-78h]
@@ -93,7 +93,7 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
   __int128 v65; // [rsp+260h] [rbp+160h]
   __int64 v66; // [rsp+270h] [rbp+170h]
 
-  v44 = (struct EndpointCharacteristicsDescriptor *)a2;
+  v44 = a2;
   v7 = 0LL;
   v8 = (const unsigned __int16 **)*a2;
   EndpointInformationFromId = 0;
@@ -132,7 +132,7 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
   v66 = 0LL;
   v41 = 0LL;
   v39 = 0;
-  v43[0] = 0LL;
+  *(_QWORD *)&v43.Data1 = 0LL;
   v42 = 0LL;
   wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>::copy_to<CAudioSession>((__int64 *)v14 + 5, &v42);
   v15 = a2[1];
@@ -141,8 +141,14 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
   v17 = EffectPack::TranslateDeviceConnectorModeToStreamingConnectorMode(v15, &v49, (unsigned int)v10, &v45);
   v18 = v42;
   v45 = *v17;
-  StreamResourceConsumption = CConstraintModel::GetStreamResourceConsumption(v16, v42, &v45, v10, &v39, v43);
-  v21 = v43[0];
+  StreamResourceConsumption = CConstraintModel::GetStreamResourceConsumption(
+                                v16,
+                                v42,
+                                &v45,
+                                v10,
+                                &v39,
+                                (struct _ResourceInfo **)&v43);
+  v21 = *(struct _ResourceInfo **)&v43.Data1;
   EndpointInformationFromId = StreamResourceConsumption;
   if ( StreamResourceConsumption < 0 )
   {
@@ -159,7 +165,7 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
     {
       goto LABEL_24;
     }
-    v23 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)v44 + 56LL))(*(_QWORD *)v44);
+    v23 = (*(__int64 (__fastcall **)(EffectPack *))(*(_QWORD *)*v44 + 56LL))(*v44);
     EndpointInformationFromId = CConstraintModelResourceManager::InternalEnforceEndpointExclusivity(
                                   this,
                                   (const struct EndpointInfo *)&v56,
@@ -187,21 +193,21 @@ __int64 __fastcall CConstraintModelResourceManager::AcquireSaDeviceResource(
     if ( DWORD1(v65) )
     {
       v39 = 0;
-      v43[0] = 0LL;
+      *(_QWORD *)&v43.Data1 = 0LL;
       ResourceConsumptionInfoInGroup = CConstraintModelResourceManager::GetResourceConsumptionInfoInGroup(
                                          v24,
                                          SDWORD2(v65),
                                          (__int64)v21,
                                          v22,
                                          &v39,
-                                         v43);
-      v26 = v43[0];
+                                         &v43);
+      v26 = *(void **)&v43.Data1;
       EndpointInformationFromId = ResourceConsumptionInfoInGroup;
       if ( ResourceConsumptionInfoInGroup >= 0 )
       {
         v27 = CConstraintModelResourceManager::AcquireResourceHandle(
                 (_RTL_CRITICAL_SECTION *)this,
-                v43[0],
+                *(struct _ResourceInfo **)&v43.Data1,
                 v39,
                 a5,
                 0,
@@ -228,22 +234,22 @@ LABEL_24:
     else
     {
       ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-        (__int64)v43,
+        &v43,
         (_RTL_CRITICAL_SECTION *)this + 2);
       v29 = v44;
       v10 = v40;
-      v30 = (EffectPack *)*((_QWORD *)v44 + 1);
+      v30 = v44[1];
       v45 = *v46;
       v31 = EffectPack::TranslateDeviceConnectorModeToStreamingConnectorMode(v30, &v49, (unsigned int)v40, &v45);
-      v32 = *(_QWORD *)v29;
+      v32 = *v29;
       v53 = *v31;
-      v33 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v32 + 56LL))(v32);
-      v34 = *(_QWORD *)v29;
+      v33 = (*(__int64 (__fastcall **)(EffectPack *))(*(_QWORD *)v32 + 56LL))(v32);
+      v34 = *v29;
       v51 = 0;
       *(_QWORD *)&v54 = __PAIR64__(v10, v33);
       v50 = v7;
       LODWORD(v65) = a5;
-      EndpointInformationFromId = StringCchCopyW(v52, 128LL, *(char **)(v34 + 48));
+      EndpointInformationFromId = StringCchCopyW(v52, 128LL, *((char **)v34 + 6));
       if ( EndpointInformationFromId >= 0 )
       {
         v36 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::NewNode(
@@ -262,7 +268,7 @@ LABEL_24:
         }
         *((_QWORD *)this + 15) = v36;
       }
-      ATL::CCritSecLock::~CCritSecLock((LPCRITICAL_SECTION *)v43);
+      ATL::CCritSecLock::~CCritSecLock((LPCRITICAL_SECTION *)&v43);
       if ( EndpointInformationFromId >= 0 )
       {
         goto LABEL_20;
@@ -273,12 +279,12 @@ LABEL_25:
     {
       EndpointInformationFromId = -2005139370;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x17u,
         (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids,
         EndpointInformationFromId);
@@ -287,11 +293,11 @@ LABEL_25:
   }
 LABEL_20:
   *v47 = v7;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_dI(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, v20, a5, v7);
+    WPP_SF_dI(WPP_GLOBAL_Control->Logger, 0x16u, v20, a5, v7);
   }
 LABEL_32:
   if ( v21 )

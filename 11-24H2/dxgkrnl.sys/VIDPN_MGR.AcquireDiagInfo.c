@@ -66,7 +66,7 @@ __int64 __fastcall VIDPN_MGR::AcquireDiagInfo(VIDPN_MGR *a1, void *a2, size_t a3
   int v34; // eax
   unsigned __int8 *v35; // rdx
   DXGDIAGNOSTICS *v36; // rcx
-  unsigned __int64 v37; // rbx
+  size_t v37; // rbx
   int v38; // eax
   struct DXGADAPTER *v39; // rax
   const struct DMMVIDPN *ClientCommittedVidPnRef; // rax
@@ -102,7 +102,7 @@ __int64 __fastcall VIDPN_MGR::AcquireDiagInfo(VIDPN_MGR *a1, void *a2, size_t a3
   __int128 v70; // [rsp+80h] [rbp-21h]
   void **v71; // [rsp+90h] [rbp-11h]
   void *Src; // [rsp+98h] [rbp-9h]
-  unsigned __int64 v73; // [rsp+A0h] [rbp-1h]
+  size_t v73; // [rsp+A0h] [rbp-1h]
   __int64 v74; // [rsp+A8h] [rbp+7h]
   unsigned __int64 v75; // [rsp+B0h] [rbp+Fh] BYREF
   __int64 v76; // [rsp+B8h] [rbp+17h] BYREF

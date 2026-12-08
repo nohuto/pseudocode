@@ -31,7 +31,7 @@
 __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNames(unsigned __int8 *a1, __int64 *a2)
 {
   __int64 v4; // rcx
-  const unsigned __int8 *v5; // rdx
+  unsigned __int8 *v5; // rdx
   __int64 appended; // rax
   __int64 v7; // rcx
   __int64 v8; // rcx
@@ -92,12 +92,12 @@ __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNam
   v5 = a1;
   if ( *((_QWORD *)a1 + 3) >= 8uLL )
   {
-    v5 = *(const unsigned __int8 **)a1;
+    v5 = *(unsigned __int8 **)a1;
   }
   appended = std::_Fnv1a_append_bytes(v4, v5, 2LL * *((_QWORD *)a1 + 2));
   if ( !std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Equal_range<std::wstring>(
           v7,
-          (__int64 *)&hstringHeader,
+          &hstringHeader,
           (__int64 **)a1,
           appended)[2] )
   {

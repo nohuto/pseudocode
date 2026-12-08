@@ -44,18 +44,26 @@ __int64 __fastcall PciDeviceResetInterface_Constructor(
   *(_WORD *)a5 = v6;
   *(_WORD *)(a5 + 2) = a3;
   *(_QWORD *)(a5 + 8) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciInterface_Noop);
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 24), v8);
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 32), (__int64)PciDeviceResetInterface_DeviceReset);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16), (__int64)PciInterface_Noop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 24), v8);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 32),
+    (__int64)PciDeviceResetInterface_DeviceReset);
   *(_DWORD *)(a5 + 40) = PciQuerySupportedResetTypes(v9);
   if ( a3 >= 2u )
   {
-    PciGetDriverProxyEndpoint((_QWORD *)(a5 + 56), (__int64)PciDeviceResetInterface_QueryBusSpecificResetInfo);
-    PciGetDriverProxyEndpoint((_QWORD *)(a5 + 64), (__int64)PciDeviceResetInterface_DeviceBusSpecificReset);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 56),
+      (__int64)PciDeviceResetInterface_QueryBusSpecificResetInfo);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 64),
+      (__int64)PciDeviceResetInterface_DeviceBusSpecificReset);
   }
   if ( a3 >= 3u )
   {
-    PciGetDriverProxyEndpoint((_QWORD *)(a5 + 72), (__int64)PciDeviceResetInterface_GetDeviceResetStatus);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 72),
+      (__int64)PciDeviceResetInterface_GetDeviceResetStatus);
   }
   return 0LL;
 }

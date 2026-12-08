@@ -34,7 +34,7 @@ __int64 __fastcall MiResolveProtoCombine(unsigned __int64 a1, __int64 a2, __int6
   unsigned __int64 v11; // r15
   __int64 v12; // rsi
   __int64 v13; // rbx
-  ULONG_PTR v14; // rdi
+  unsigned __int64 v14; // rdi
   int v15; // ebx
   char v16; // al
   unsigned __int64 ValidPte; // rax
@@ -170,7 +170,7 @@ LABEL_5:
   {
     return 1LL;
   }
-  MiLockAndDecrementShareCount(48 * v11 - 0x220000000000LL, 0);
-  MiLockAndDecrementShareCount(v14, 0);
+  MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * v11 - 0x220000000000LL), 0);
+  MiLockAndDecrementShareCount((struct _KTHREAD *)v14, 0);
   return 0LL;
 }

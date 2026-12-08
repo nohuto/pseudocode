@@ -63,7 +63,7 @@ __int64 __fastcall EffectPack::DeriveDevicePipeFormatFromConnectorFormat(
   __int64 v36; // rbx
   IAudioMediaType *v37; // [rsp+30h] [rbp-51h] BYREF
   IAudioMediaType *ppIAudioMediaType; // [rsp+38h] [rbp-49h] BYREF
-  __int64 v39; // [rsp+40h] [rbp-41h] BYREF
+  struct IAudioMediaType *v39; // [rsp+40h] [rbp-41h] BYREF
   struct IAudioMediaType *v40; // [rsp+48h] [rbp-39h] BYREF
   int v41; // [rsp+50h] [rbp-31h] BYREF
   WAVEFORMATEX *v42; // [rsp+58h] [rbp-29h] BYREF
@@ -168,7 +168,7 @@ LABEL_18:
         v15 = v22;
         goto LABEL_51;
       }
-      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v37, (__int64)a4);
+      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v37, a4);
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v44);
     }
     else
@@ -209,7 +209,7 @@ LABEL_18:
           0LL);
         goto LABEL_18;
       }
-      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&ppIAudioMediaType, (__int64)v37);
+      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&ppIAudioMediaType, v37);
       wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         (void **)&v42,
         0LL);
@@ -224,8 +224,8 @@ LABEL_18:
       if ( v26 )
       {
         IsInputFormatSupported = lpVtbl->IsInputFormatSupported;
-        wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(&v39);
-        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, IAudioMediaType *, IAudioMediaType *, __int64 *))IsInputFormatSupported)(
+        wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v39);
+        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, IAudioMediaType *, IAudioMediaType *, struct IAudioMediaType **))IsInputFormatSupported)(
                v17,
                v37,
                ppIAudioMediaType,
@@ -239,12 +239,12 @@ LABEL_29:
             v29,
             (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
             (const char *)0x88890008LL);
-          wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v39);
+          wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v39);
 LABEL_30:
           v19 = (__int64 *)&v40;
           goto LABEL_15;
         }
-        if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v39 + 24LL))(v39, &v41) < 0 )
+        if ( ((int (__fastcall *)(struct IAudioMediaType *, int *))v39->lpVtbl->IsCompressedFormat)(v39, &v41) < 0 )
         {
           v29 = 7795LL;
           goto LABEL_29;
@@ -258,8 +258,8 @@ LABEL_30:
       else
       {
         v30 = lpVtbl->IsOutputFormatSupported;
-        wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(&v39);
-        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, IAudioMediaType *, IAudioMediaType *, __int64 *))v30)(
+        wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v39);
+        if ( ((int (__fastcall *)(struct IAudioProcessingObject *, IAudioMediaType *, IAudioMediaType *, struct IAudioMediaType **))v30)(
                v17,
                v37,
                ppIAudioMediaType,
@@ -268,7 +268,7 @@ LABEL_30:
           v29 = 7801LL;
           goto LABEL_29;
         }
-        if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v39 + 24LL))(v39, &v41) < 0 )
+        if ( ((int (__fastcall *)(struct IAudioMediaType *, int *))v39->lpVtbl->IsCompressedFormat)(v39, &v41) < 0 )
         {
           v29 = 7803LL;
           goto LABEL_29;
@@ -280,11 +280,11 @@ LABEL_30:
         }
       }
       wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v40, v39);
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v39);
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v39);
     }
     else
     {
-      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v40, (__int64)ppIAudioMediaType);
+      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v40, ppIAudioMediaType);
     }
     v31 = v40;
     v32 = ValidateAPOInputFormat(v40);

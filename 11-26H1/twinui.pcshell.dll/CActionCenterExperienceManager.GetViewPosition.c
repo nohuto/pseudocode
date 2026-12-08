@@ -35,7 +35,7 @@ __int64 __fastcall CActionCenterExperienceManager::GetViewPosition(CActionCenter
   __int64 v14; // rdx
   __int64 v15; // rbx
   __int64 (__fastcall *v16)(__int64, ExperienceManagerUtils *, SID *, GUID *, int *); // rdi
-  RECT rcMonitor; // xmm6
+  tagRECT rcMonitor; // xmm6
   __int64 v18; // r8
   __m128i v19; // xmm6
   LONG v20; // eax

@@ -22,7 +22,7 @@ __int64 __fastcall CDefView::SetItemPos(IShellFolder **this, const ITEMIDLIST *a
              this[159],
              &v7,
              a3);
-    SafeRelease<IViewSettings>((__int64 *)&v7);
+    SafeRelease<IViewSettings>((IUnknown *)&v7);
   }
   return (unsigned int)Item;
 }

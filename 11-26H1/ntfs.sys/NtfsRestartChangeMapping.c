@@ -29,7 +29,7 @@ __int64 __fastcall NtfsRestartChangeMapping(
   __int64 v13; // r15
   __int64 v14; // r14
   unsigned int v15; // ebx
-  const void *v16; // rdx
+  void *v16; // rdx
   void *v17; // rcx
   __int64 v18; // r9
   unsigned __int64 v19; // rsi

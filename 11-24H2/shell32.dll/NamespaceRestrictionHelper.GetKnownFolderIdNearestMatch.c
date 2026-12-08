@@ -32,7 +32,7 @@ __int64 __fastcall NamespaceRestrictionHelper::GetKnownFolderIdNearestMatch(
   char v17; // [rsp+40h] [rbp-30h]
   __int64 v18; // [rsp+48h] [rbp-28h] BYREF
   void *v19; // [rsp+50h] [rbp-20h] BYREF
-  int v20[2]; // [rsp+58h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+58h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
   *a3 = GUID_NULL;
@@ -40,23 +40,23 @@ __int64 __fastcall NamespaceRestrictionHelper::GetKnownFolderIdNearestMatch(
   v7 = v6;
   if ( v6 >= 0 )
   {
-    *(_QWORD *)v20 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
+    v20.Ptr = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
     Related = GetRelatedItem<IIdentityName>(
                 (__int64)a2,
                 0LL,
                 v8,
                 (__int64)&GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                v20);
+                &v20);
     v7 = Related;
     if ( Related >= 0 )
     {
       v19 = 0LL;
-      v10 = **(_QWORD **)v20;
+      v10 = *(_QWORD *)v20.Ptr;
       v15 = &v19;
       v16 = 0LL;
       v17 = 1;
-      v7 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64 *))(v10 + 40))(*(_QWORD *)v20, 2147647488LL, &v16);
+      v7 = (*(__int64 (__fastcall **)(ULONGLONG, __int64, __int64 *))(v10 + 40))(v20.Ptr, 2147647488LL, &v16);
       wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(&v15);
       if ( v7 >= 0 )
       {
@@ -103,7 +103,7 @@ __int64 __fastcall NamespaceRestrictionHelper::GetKnownFolderIdNearestMatch(
         (const char *)(unsigned int)Related);
     }
 LABEL_13:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
     return (unsigned int)v7;
   }
   wil::details::in1diag3::Return_Hr(

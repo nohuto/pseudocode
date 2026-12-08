@@ -50,7 +50,7 @@ LABEL_10:
       *a5 = DataBufferIfSafe;
       return 0;
     }
-    DataBufferIfSafe = NetioGetDataBufferIfSafe((__int64)NetBuffer, DataOffsetDelta, *(unsigned __int16 *)(a3 + 42));
+    DataBufferIfSafe = NetioGetDataBufferIfSafe(NetBuffer, DataOffsetDelta, *(unsigned __int16 *)(a3 + 42));
     if ( !DataBufferIfSafe )
     {
       return -1073741670;

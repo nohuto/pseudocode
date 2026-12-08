@@ -103,7 +103,7 @@ LABEL_7:
   *((_QWORD *)v12 + 11) = qword_140C67EB0 + 8 * v5;
   v12[26] = v15;
   KeInitializeGate((__int64)(v12 + 28), 0);
-  if ( (_UNKNOWN *)a1 == &MiSystemPartition )
+  if ( (unsigned __int16 *)a1 == MiSystemPartition )
   {
     v16 = 0LL;
   }

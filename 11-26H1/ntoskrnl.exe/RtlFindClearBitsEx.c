@@ -12,14 +12,14 @@
  *     <none>
  */
 
-unsigned __int64 __fastcall RtlFindClearBitsEx(unsigned __int64 *a1, unsigned __int64 a2, unsigned __int64 a3)
+unsigned __int64 __fastcall RtlFindClearBitsEx(_KTIMER *a1, unsigned __int64 a2, unsigned __int64 a3)
 {
   unsigned __int64 v3; // r11
   unsigned __int64 v4; // rax
   unsigned __int64 v8; // rdx
-  unsigned __int64 v9; // r12
+  struct _LIST_ENTRY *Flink; // r12
   unsigned __int64 v10; // r14
-  unsigned __int64 v11; // rsi
+  char *v11; // rsi
   unsigned __int64 *v12; // r8
   __int64 v13; // rbx
   unsigned __int64 v14; // rdx
@@ -32,7 +32,7 @@ unsigned __int64 __fastcall RtlFindClearBitsEx(unsigned __int64 *a1, unsigned __
   unsigned int v21; // ebp
   unsigned __int64 v22; // rdi
   unsigned __int64 *v23; // rdi
-  unsigned __int64 v24; // rdi
+  unsigned __int64 *v24; // rdi
   unsigned __int64 v25; // rcx
   unsigned int v26; // esi
   unsigned __int64 *v27; // rcx
@@ -45,9 +45,9 @@ unsigned __int64 __fastcall RtlFindClearBitsEx(unsigned __int64 *a1, unsigned __
   unsigned __int64 v34; // rcx
   __int64 v35; // rcx
 
-  v3 = *a1;
+  v3 = *(_QWORD *)&a1->Header.Lock;
   v4 = 0LL;
-  if ( a3 < *a1 )
+  if ( a3 < *(_QWORD *)&a1->Header.Lock )
   {
     v4 = a3;
   }
@@ -56,7 +56,7 @@ unsigned __int64 __fastcall RtlFindClearBitsEx(unsigned __int64 *a1, unsigned __
     return v4 & 0xFFFFFFFFFFFFFFF8uLL;
   }
   v8 = v3 - 1;
-  v9 = a1[1];
+  Flink = a1->Header.WaitListHead.Flink;
   while ( 1 )
   {
     if ( v8 - v4 + 1 < a2 )
@@ -66,15 +66,15 @@ LABEL_12:
       goto LABEL_13;
     }
     v10 = v8 - a2 + 1;
-    v11 = v9 + 8 * (v10 >> 6);
-    v12 = (unsigned __int64 *)(v9 + 8 * (v4 >> 6));
+    v11 = (char *)Flink + 8 * (v10 >> 6);
+    v12 = (unsigned __int64 *)Flink + (v4 >> 6);
     v13 = *v12 | ((1LL << v4) - 1);
     if ( a2 > 0x7F )
     {
-      v24 = v11 + 8;
+      v24 = (unsigned __int64 *)(v11 + 8);
       if ( (v10 & 0x3F) == 0 )
       {
-        v24 = v9 + 8 * ((v8 - a2 + 1) >> 6);
+        v24 = (unsigned __int64 *)Flink + ((v8 - a2 + 1) >> 6);
       }
       if ( v13 )
       {
@@ -91,7 +91,7 @@ LABEL_12:
       }
       while ( 1 )
       {
-        v14 = ((__int64)((__int64)v12 - v9) >> 3 << 6) - v26;
+        v14 = (((char *)v12 - (char *)Flink) >> 3 << 6) - v26;
         if ( v14 > v10 )
         {
           goto LABEL_12;
@@ -120,7 +120,7 @@ LABEL_12:
         do
         {
 LABEL_45:
-          if ( (unsigned __int64)v12 > v24 )
+          if ( v12 > v24 )
           {
             goto LABEL_12;
           }
@@ -151,7 +151,7 @@ LABEL_45:
             {
               break;
             }
-            if ( (unsigned __int64)++v12 > v11 )
+            if ( ++v12 > (unsigned __int64 *)v11 )
             {
               goto LABEL_12;
             }
@@ -166,7 +166,7 @@ LABEL_45:
           {
             v32 = 63 - v31;
           }
-          v14 = ((__int64)((__int64)v12 - v9) >> 3 << 6) - v32 + 64;
+          v14 = (((char *)v12 - (char *)Flink) >> 3 << 6) - v32 + 64;
           if ( v14 > v10 )
           {
             goto LABEL_12;
@@ -209,7 +209,7 @@ LABEL_66:
     if ( a2 > 1 )
     {
       v17 = 0;
-      v18 = (unsigned __int64 *)(v9 + 8 * (v8 >> 6));
+      v18 = (unsigned __int64 *)Flink + (v8 >> 6);
       while ( v13 != -1 )
       {
 LABEL_24:
@@ -258,7 +258,7 @@ LABEL_24:
       }
       while ( 1 )
       {
-        if ( (unsigned __int64)++v12 > v11 )
+        if ( ++v12 > (unsigned __int64 *)v11 )
         {
           goto LABEL_12;
         }
@@ -272,7 +272,7 @@ LABEL_24:
     }
     while ( v13 == -1 )
     {
-      if ( (unsigned __int64)++v12 > v11 )
+      if ( ++v12 > (unsigned __int64 *)v11 )
       {
         goto LABEL_12;
       }
@@ -280,7 +280,7 @@ LABEL_24:
     }
     _BitScanForward64((unsigned __int64 *)&v16, ~v13);
 LABEL_18:
-    v14 = ((__int64)((__int64)v12 - v9) >> 3 << 6) + v16;
+    v14 = (((char *)v12 - (char *)Flink) >> 3 << 6) + v16;
     if ( v14 > v10 )
     {
       v14 = -1LL;

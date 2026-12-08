@@ -26,37 +26,37 @@ __int64 __fastcall CEnumerableObjectCollection::GetAt(
         void **a4)
 {
   __int64 result; // rax
-  CWin32ApplicationView *v5; // rcx
-  __int64 (__fastcall *v6)(CWin32ApplicationView *, struct _GUID *, void **); // rax
+  struct IUnknown *v5; // rcx
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
 
   *a4 = 0LL;
   result = 2147942487LL;
   if ( a2 < *((_DWORD *)this + 12) )
   {
     _mm_lfence();
-    v5 = *(CWin32ApplicationView **)(*((_QWORD *)this + 5) + 8LL * a2);
-    v6 = **(__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v5;
-    if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IApplicationActivationHistory,IImmersiveWindowManager,IImmersiveMonitorNotification,IImmersiveWindowManagerInternal,IObjectProvider,IPresentedWindowOverride>>::QueryInterface )
+    v5 = *(struct IUnknown **)(*((_QWORD *)this + 5) + 8LL * a2);
+    QueryInterface = v5->lpVtbl->QueryInterface;
+    if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IApplicationActivationHistory,IImmersiveWindowManager,IImmersiveMonitorNotification,IImmersiveWindowManagerInternal,IObjectProvider,IPresentedWindowOverride>>::QueryInterface )
     {
       return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IApplicationActivationHistory,IImmersiveWindowManager,IImmersiveMonitorNotification,IImmersiveWindowManagerInternal,IObjectProvider,IPresentedWindowOverride>>::QueryInterface(
                (__int64)v5,
                a3,
                (__int64 *)a4);
     }
-    else if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IApplicationActivationHistory,IImmersiveWindowManager,IImmersiveMonitorNotification,IImmersiveWindowManagerInternal,IObjectProvider,IPresentedWindowOverride>>::QueryInterface )
+    else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IApplicationActivationHistory,IImmersiveWindowManager,IImmersiveMonitorNotification,IImmersiveWindowManagerInternal,IObjectProvider,IPresentedWindowOverride>>::QueryInterface )
     {
       return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IApplicationActivationHistory,IImmersiveWindowManager,IImmersiveMonitorNotification,IImmersiveWindowManagerInternal,IObjectProvider,IPresentedWindowOverride>>::QueryInterface(
-               (__int64)v5,
+               v5,
                a3,
                (__int64 *)a4);
     }
-    else if ( v6 == CWin32ApplicationView::QueryInterface )
+    else if ( (char *)QueryInterface == (char *)CWin32ApplicationView::QueryInterface )
     {
-      return CWin32ApplicationView::QueryInterface(v5, a3, a4);
+      return CWin32ApplicationView::QueryInterface((CWin32ApplicationView *)v5, a3, a4);
     }
     else
     {
-      return v6(v5, a3, a4);
+      return ((__int64 (__fastcall *)(struct IUnknown *, struct _GUID *, void **))QueryInterface)(v5, a3, a4);
     }
   }
   return result;

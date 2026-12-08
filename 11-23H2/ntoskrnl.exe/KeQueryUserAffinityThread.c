@@ -42,7 +42,7 @@ __int64 __fastcall KeQueryUserAffinityThread(__int64 a1, __int64 a2)
     }
     while ( *(_QWORD *)(a1 + 64) );
   }
-  KiCopyAffinityEx(a2, *(_WORD *)(a2 + 2), *(unsigned __int16 **)(a1 + 552));
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)a2, *(_WORD *)(a2 + 2), *(unsigned __int16 **)(a1 + 552));
   *(_QWORD *)(a1 + 64) = 0LL;
   if ( (_DWORD)KiIrqlFlags )
   {

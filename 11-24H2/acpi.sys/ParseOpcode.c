@@ -85,7 +85,7 @@ __int64 __fastcall ParseOpcode(__int64 a1, __int64 a2, __int64 a3)
   unsigned int v56; // ebx
   __int64 v57; // rdx
   __int64 v58; // rax
-  _QWORD *v59; // rcx
+  __int64 v59; // rcx
   _QWORD *n; // r8
   __int64 v61; // r14
   __int64 **v62; // r8
@@ -278,7 +278,7 @@ __int64 __fastcall ParseOpcode(__int64 a1, __int64 a2, __int64 a3)
     {
       if ( *(_DWORD *)v14 == -1072431103 )
       {
-        RtlStringCchPrintfA(&::pszDest, 0x100uLL, "AMLI_ERROR(%08x): %s", -1072431103, v14[1]);
+        RtlStringCchPrintfA(::pszDest, 0x100uLL, "AMLI_ERROR(%08x): %s", -1072431103, v14[1]);
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_SF_Ds(
@@ -1203,7 +1203,7 @@ LABEL_43:
     {
       if ( *(_DWORD *)v66 == -1072431102 )
       {
-        RtlStringCchPrintfA(&::pszDest, 0x100uLL, "AMLI_ERROR(%08x): %s", -1072431102, v66[1]);
+        RtlStringCchPrintfA(::pszDest, 0x100uLL, "AMLI_ERROR(%08x): %s", -1072431102, v66[1]);
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_SF_Ds(
@@ -1330,7 +1330,7 @@ LABEL_55:
     byte_140088F40 = KeAcquireSpinLockRaiseToDpc(&gmutHeap);
     v57 = (__int64)v45;
     v58 = (__int64)v45;
-    v59 = v45;
+    v59 = (__int64)v45;
     for ( n = v45; ; n = (_QWORD *)v57 )
     {
       v183 = v57;
@@ -1340,7 +1340,7 @@ LABEL_55:
       }
       v61 = n[5];
       v62 = (__int64 **)(n + 5);
-      v47 = v59;
+      v47 = (_QWORD *)v59;
       while ( 1 )
       {
         v46 = v61 - 16;
@@ -1469,7 +1469,7 @@ LABEL_79:
       }
       v57 = *(_QWORD *)(v57 + 24);
       v58 = v57;
-      v59 = (_QWORD *)v57;
+      v59 = v57;
     }
     if ( v45 == gpheapGlobal )
     {

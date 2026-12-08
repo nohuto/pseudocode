@@ -206,7 +206,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
           if ( a2[1] > (unsigned __int64)v60 )
           {
             LODWORD(v56.lpVtbl) = 4;
-            ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>((char *)&v56);
+            ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>(&v56);
             std::basic_ostringstream<unsigned short>::`vbase destructor'((__int64)v70);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v62);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
@@ -512,7 +512,7 @@ LABEL_55:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xDC,
-                           (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+                           (__int64)"shell\\shell32\\pinnedlist.cpp",
                            v12);
   }
   return result;

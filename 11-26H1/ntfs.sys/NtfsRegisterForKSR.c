@@ -86,7 +86,7 @@ LABEL_34:
                           0,
                           0LL,
                           DriverObject,
-                          NtfsPnpCallbackRoutineForKSR,
+                          (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)NtfsPnpCallbackRoutineForKSR,
                           Context,
                           NotificationEntry);
   if ( NtfsStatusDebugFlags

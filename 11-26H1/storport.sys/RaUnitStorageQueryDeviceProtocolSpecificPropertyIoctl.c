@@ -167,7 +167,11 @@ LABEL_41:
     {
       goto LABEL_7;
     }
-    v20 = RaBuildQueryProtocolSpecificPropertyBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &v62, (unsigned int *)&v61);
+    v20 = RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
+            *(_QWORD **)(a1 + 8),
+            (_IRP *)a2,
+            &v62,
+            (unsigned int *)&v61);
     v7 = v62;
     v11 = v20;
     if ( v20 >= 0 )

@@ -56,7 +56,7 @@ __int64 __fastcall IppDiscardReceivedPackets(__int64 a1, int a2, __int64 a3, __i
   int v37; // r9d
   int v38; // eax
   unsigned int *v39; // r9
-  __int64 v40; // rdx
+  NET_BUFFER_LIST *v40; // rdx
   _DWORD *v41; // rcx
   __int64 v42; // rax
   int v44; // [rsp+48h] [rbp-B8h]
@@ -350,7 +350,7 @@ LABEL_66:
     if ( a3 )
     {
       *((_QWORD *)&v15 + 1) = *(_QWORD *)(a3 + 256);
-      v40 = *(_QWORD *)(a3 + 8);
+      v40 = *(NET_BUFFER_LIST **)(a3 + 8);
       v41 = *(_DWORD **)(*(_QWORD *)(a3 + 216) + 8LL);
       v42 = *(_QWORD *)(a3 + 208);
       if ( v42 && *(_DWORD *)v42 == 1634496585 )
@@ -367,7 +367,7 @@ LABEL_66:
     else
     {
       v41 = *(_DWORD **)(v9 + 8);
-      v40 = a5;
+      v40 = (NET_BUFFER_LIST *)a5;
     }
     IppLogPacketDiscard(*(_WORD *)(v12 + 28), v20, *((unsigned int **)&v15 + 1), v39, a2, 1, 1, v40, v41, a6, a7);
   }

@@ -123,7 +123,7 @@ __int64 __fastcall CLibrariesFolderBase::_OnBindToObject(
   if ( IsEqualGUID(a5, &IID_ITransferMediumItem) )
   {
     v10 = -2147467263;
-    if ( (unsigned int)BindCtx_GetFileOperation((__int64)a4) != 3 )
+    if ( (unsigned int)BindCtx_GetFileOperation(a4) != 3 )
     {
       v10 = (*(__int64 (__fastcall **)(CLibrariesFolderBase *, GUID *, IShellFolder **))(*(_QWORD *)this + 88LL))(
               this,

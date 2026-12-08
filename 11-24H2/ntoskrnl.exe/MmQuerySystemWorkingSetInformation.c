@@ -47,7 +47,7 @@ unsigned __int64 __fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a
       v8 = (int *)a2 + 15;
     }
     v10 = *((_QWORD *)qword_140E30108 + *(unsigned __int16 *)(v7 + 174));
-    v17 = MiLockWorkingSetShared(v7);
+    v17 = MiLockWorkingSetShared((_KPROCESS *)v7);
     MiLockWorkingSetCoreExclusive(v7);
     *a2 = *(_QWORD *)(v7 + 128);
     a2[1] = *(_QWORD *)(v7 + 160);

@@ -68,7 +68,7 @@ LABEL_6:
   {
     if ( v4 )
     {
-      KsepStringFree((__int64)(v4 + 5));
+      KsepStringFree((UNICODE_STRING *)(v4 + 5));
       KsepPoolFreePaged(v4);
     }
   }

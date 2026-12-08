@@ -71,6 +71,6 @@ void ExWakeTimersResume()
   __writecr8(CurrentIrql);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpWakeTimerLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpWakeTimerLock);
   }
 }

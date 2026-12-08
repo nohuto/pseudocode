@@ -25,12 +25,12 @@ __int64 __fastcall KsepEngineGetShimsFromRegistry(__int64 a1, __int64 a2, _QWORD
   int v13; // eax
   __int64 v14; // rdi
   _DWORD *v15; // rax
-  _WORD **v16; // rsi
+  UNICODE_STRING *v16; // rsi
   __int64 i; // rbx
   _QWORD *v18; // rax
-  __int64 v19; // r15
+  UNICODE_STRING *v19; // r15
   __int64 v20; // rax
-  _WORD **v21; // [rsp+20h] [rbp-10h] BYREF
+  UNICODE_STRING *v21; // [rsp+20h] [rbp-10h] BYREF
   unsigned __int64 v22; // [rsp+28h] [rbp-8h] BYREF
   unsigned int v23; // [rsp+70h] [rbp+40h] BYREF
   _QWORD *v24; // [rsp+80h] [rbp+50h]
@@ -71,7 +71,7 @@ __int64 __fastcall KsepEngineGetShimsFromRegistry(__int64 a1, __int64 a2, _QWORD
       }
       for ( i = 0LL; (unsigned int)i < (unsigned int)v14; i = (unsigned int)(i + 1) )
       {
-        if ( (int)KsepStringDuplicate((__int64)&v4[20 * i + 4], v16[2 * (unsigned int)i + 1]) < 0 )
+        if ( (int)KsepStringDuplicate((__int64)&v4[20 * i + 4], v16[(unsigned int)i].Buffer) < 0 )
         {
           break;
         }
@@ -89,11 +89,10 @@ LABEL_14:
         {
           if ( (_DWORD)v14 )
           {
-            v19 = (__int64)v16;
+            v19 = v16;
             do
             {
-              KsepStringFree(v19);
-              v19 += 16LL;
+              KsepStringFree(v19++);
               --v14;
             }
             while ( v14 );

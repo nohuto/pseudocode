@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this, __int64 a2, __int64 a3, int *a4)
 {
-  char *v5; // r15
+  HWND *v5; // r15
   __int64 v6; // rdx
   __int64 v7; // r8
   int *v8; // r9
@@ -26,17 +26,17 @@ __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this, __int64 a2, _
   int v14; // ecx
   LSTATUS v15; // eax
   UINT v16; // r8d
-  __int64 pcbData; // [rsp+80h] [rbp+30h] BYREF
+  HWND pcbData; // [rsp+80h] [rbp+30h] BYREF
   UINT pvData; // [rsp+88h] [rbp+38h] BYREF
 
-  v5 = (char *)(this + 5);
+  v5 = this + 5;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::GetImpl'::`2'::impl,
     1u,
     a3,
     a4);
-  EnterCriticalSection((LPCRITICAL_SECTION)(v5 + 16));
-  if ( !*(_QWORD *)v5 )
+  EnterCriticalSection((LPCRITICAL_SECTION)(v5 + 2));
+  if ( !*v5 )
   {
     v9 = -2147418113;
     v10 = (char *)this + 114;
@@ -50,9 +50,9 @@ __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this, __int64 a2, _
     v10 = (char *)this + 114;
     if ( v9 >= 0 && !*((_BYTE *)this + 113) )
     {
-      pcbData = *(_QWORD *)v5;
-      v11 = pcbData;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&pcbData);
+      pcbData = *v5;
+      v11 = (__int64)pcbData;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&pcbData);
       v9 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 48LL))(v11);
       if ( v9 >= 0 )
       {
@@ -73,7 +73,7 @@ __int64 __fastcall CSplashScreenTimer::_ShowTimerFired(HWND *this, __int64 a2, _
         v9 = 0;
       }
 LABEL_13:
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&pcbData);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pcbData);
       v10 = (char *)this + 114;
     }
   }
@@ -113,9 +113,9 @@ LABEL_15:
       SetTimer(this[13], 3uLL, v16, 0LL);
     }
   }
-  if ( v5 != (char *)-16LL )
+  if ( v5 != (HWND *)-16LL )
   {
-    LeaveCriticalSection((LPCRITICAL_SECTION)(v5 + 16));
+    LeaveCriticalSection((LPCRITICAL_SECTION)(v5 + 2));
   }
   return (unsigned int)v9;
 }

@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall GlobalRudeWindowManager_CreateInstance(
         struct IRudeWindowWin32Functions *a1,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   int v5; // eax
@@ -36,7 +36,7 @@ __int64 __fastcall GlobalRudeWindowManager_CreateInstance(
   {
     v8 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,Microsoft::WRL::ChainInterfaces<IGlobalRudeWindowManagerPriv,IGlobalRudeWindowManager,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IImmersiveShellHookNotification,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>,IDesktopVisibilityChangesNotification>>(
            (__int64)v12,
-           a2,
+           (struct _GUID *)a2,
            a3);
     v6 = v8;
     if ( v8 < 0 )

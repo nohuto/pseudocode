@@ -71,15 +71,17 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(_LIST_ENTRY *a1, __int64 a2
     v4 = 1;
   }
   NtfsAcquireExclusiveFcb((__int64)a1, v5, 0LL, 0);
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(
-                           (_DWORD)a1,
-                           v5,
-                           (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
-                           0LL,
-                           0,
-                           0LL,
-                           0,
-                           (unsigned int)v20) )
+  if ( !NtfsLookupInFileRecord(
+          a1,
+          v5,
+          (UNICODE_STRING *)(v5 + 8),
+          (UNICODE_STRING *)0x80,
+          (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
+          0LL,
+          0,
+          0LL,
+          0,
+          (unsigned __int64)v20) )
   {
     if ( !v4 )
     {
@@ -123,14 +125,16 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(_LIST_ENTRY *a1, __int64 a2
         else
         {
           v15 = NtfsLookupInFileRecord(
-                  (_DWORD)a1,
+                  a1,
                   v5,
+                  0LL,
+                  (UNICODE_STRING *)0x80,
                   (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
                   0LL,
                   0,
                   0LL,
                   0,
-                  (unsigned int)v20);
+                  (unsigned __int64)v20);
         }
       }
       while ( v15 );

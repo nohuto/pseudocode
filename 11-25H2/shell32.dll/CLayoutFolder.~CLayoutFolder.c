@@ -25,13 +25,13 @@ void __fastcall CLayoutFolder::~CLayoutFolder(CLayoutFolder *this)
   *((_QWORD *)this + 10) = &CLayoutFolder::`vftable'{for `IPageInputParams'};
   ILFree(*((LPITEMIDLIST *)this + 13));
   ILFree(*((LPITEMIDLIST *)this + 357));
-  SafeRelease<IViewSettings>((__int64 *)this + 80);
-  SafeRelease<IViewSettings>((__int64 *)this + 90);
-  SafeRelease<IViewSettings>((__int64 *)this + 358);
+  SafeRelease<IViewSettings>((IUnknown *)this + 80);
+  SafeRelease<IViewSettings>((IUnknown *)this + 90);
+  SafeRelease<IViewSettings>((IUnknown *)this + 358);
   v2 = (struct _DPA *)*((_QWORD *)this + 12);
   if ( v2 )
   {
-    DPA_DestroyCallback(v2, DPA_DeleteCB<CLayoutFolderChild>, 0LL);
+    DPA_DestroyCallback(v2, (PFNDAENUMCALLBACK)DPA_DeleteCB<CLayoutFolderChild>, 0LL);
     *((_QWORD *)this + 12) = 0LL;
   }
   CoTaskMemFree(*((LPVOID *)this + 352));
@@ -43,5 +43,5 @@ void __fastcall CLayoutFolder::~CLayoutFolder(CLayoutFolder *this)
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)this + 12);
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>((_QWORD *)this + 2);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

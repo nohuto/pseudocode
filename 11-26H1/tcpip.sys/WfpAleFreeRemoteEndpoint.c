@@ -21,14 +21,14 @@
 
 void __fastcall WfpAleFreeRemoteEndpoint(__int64 SpinLock)
 {
-  KSPIN_LOCK v1; // rdi
+  __int64 v1; // rdi
   __int64 v3; // rcx
   void *v4; // rcx
   void *v5; // rsi
   char *v6; // rbp
   void *v7; // rbp
   char *v8; // rsi
-  KSPIN_LOCK v9; // rax
+  __int64 v9; // rax
   char *v10; // rsi
   __int64 v11; // rax
   __int16 v12; // r9

@@ -31,7 +31,7 @@ __int64 __fastcall MiAllocateSplitVads(__int64 a1)
   v6 = -(__int64)((*(_DWORD *)(v2 + 48) & 0x200000) != 0) & 0xFFFFFFFFFFFFFFB8uLL;
   for ( i = 0; i < v5; ++i )
   {
-    Pool = (unsigned __int64 *)MiAllocatePool(0x40uLL, v6 + 136);
+    Pool = (unsigned __int64 *)MiAllocatePool(0x40uLL, v6 + 136, 1180983638);
     v9 = (__int64)Pool;
     if ( !Pool )
     {

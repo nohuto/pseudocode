@@ -39,7 +39,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
   unsigned int *v14[2]; // [rsp+28h] [rbp-28h] BYREF
   __int64 v15[3]; // [rsp+38h] [rbp-18h] BYREF
   __int64 v16; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v17; // [rsp+88h] [rbp+38h] BYREF
+  struct IUnknown v17; // [rsp+88h] [rbp+38h] BYREF
 
   winrt::impl::root_implements<WindowDragInputProvider,winrt::Windows::Foundation::IInspectable>::get_weak<WindowDragInputProvider>(
     (volatile signed __int64 *)this + 4,
@@ -65,9 +65,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
       v14);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 13, &v17);
-  if ( v17 )
+  if ( v17.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v17);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v17);
   }
   v5 = lambda_0c278ba272db598cb3813ab71714e0df_::_lambda_0c278ba272db598cb3813ab71714e0df_(
          v14,
@@ -86,7 +86,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
     v7);
   if ( v15[0] )
   {
-    v8 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v15, &v17);
+    v8 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v15, (HSTRING_HEADER *)&v17);
     _revoke_impl___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__AEAAXUIShellViewCoordinator_Shell_UI_WindowsUdk_3__Z(
       (__int64)v15,
       v8);
@@ -116,7 +116,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
     v11);
   if ( v15[0] )
   {
-    v12 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v15, &v17);
+    v12 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v15, (HSTRING_HEADER *)&v17);
     _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
       (__int64)v15,
       v12);

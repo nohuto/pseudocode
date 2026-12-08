@@ -27,11 +27,15 @@ NTSTATUS __fastcall PciRcecProcessStartResources(__int64 a1, __int64 a2, __int64
       Parameters.FullySpecified.PhysicalDeviceObject = *(PDEVICE_OBJECT *)(a1 + 48);
       Parameters.Version = 3;
       Parameters.FullySpecified.InterruptObject = (PKINTERRUPT *)(a1 + 2216);
-      PciGetDriverProxyEndpoint(&Parameters.FullySpecified.ServiceRoutine, (__int64)PciRcecMessageServiceRoutine);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Parameters.MessageBased.MessageServiceRoutine,
+        (__int64)PciRcecMessageServiceRoutine);
       *(_WORD *)&Parameters.MessageBased.SynchronizeIrql = 0;
       Parameters.FullySpecified.ServiceContext = (PVOID)a1;
       Parameters.FullySpecified.SpinLock = v6;
-      PciGetDriverProxyEndpoint(&Parameters.MessageBased.FallBackServiceRoutine, (__int64)PciRcecInterruptRoutine);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Parameters.MessageBased.FallBackServiceRoutine,
+        (__int64)PciRcecInterruptRoutine);
       result = IoConnectInterruptEx(&Parameters);
       if ( result >= 0 )
       {

@@ -29,9 +29,9 @@ __int64 __fastcall CExplorerBrowser::Destroy(CExplorerBrowser *this)
   *((_DWORD *)this + 115) = 1;
   CExplorerBrowser::_CancelCurrentView((CExplorerBrowser *)((char *)this - 32));
   CFSNotifyHelper::_UnRegisterFSNotify(v1);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 69);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 71);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 69);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 69);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 71);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 69);
   v3 = *((_QWORD *)this + 147);
   if ( v3 )
   {
@@ -65,11 +65,11 @@ __int64 __fastcall CExplorerBrowser::Destroy(CExplorerBrowser *this)
     *((_DWORD *)this + 114) = 1;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 80LL))(v7);
     IUnknown_SetSite(*((IUnknown **)this + 33), 0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 33);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 33);
     *((_QWORD *)this + 39) = 0LL;
     *((_DWORD *)this + 114) = 0;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 41);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 41);
   v8 = (HWND)*((_QWORD *)this + 31);
   if ( v8 )
   {
@@ -84,19 +84,19 @@ __int64 __fastcall CExplorerBrowser::Destroy(CExplorerBrowser *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 37);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 60);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 61);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 62);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 37);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 60);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 61);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 62);
   v10 = (struct _DPA *)*((_QWORD *)this + 54);
   if ( v10 )
   {
-    DPA_DestroyCallback(v10, DPA_ReleaseCB<IChildId>, 0LL);
+    DPA_DestroyCallback(v10, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
     *((_QWORD *)this + 54) = 0LL;
   }
   LocalFree(*((HLOCAL *)this + 58));
   *((_QWORD *)this + 58) = 0LL;
   *((_DWORD *)this + 118) = 0;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 146);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 146);
   return 0LL;
 }

@@ -71,7 +71,7 @@ char __fastcall KeDisableTimer2(__int64 a1, char a2, char a3, __int64 *a4)
   memset(v41, 0, sizeof(v41));
   v31 = 0;
   v8 = 0LL;
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     v6 = *(_QWORD *)(a1 + 96);
     v9 = 1;
@@ -139,7 +139,7 @@ LABEL_14:
         v14 = v32;
         if ( v32 )
         {
-          EtwGetKernelTraceTimestamp(v41, 1073872896LL);
+          EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v41, 0x40020000u);
         }
         updated = KiUpdateTimer2Flags((volatile signed __int32 *)a1, v36, v13);
         if ( (_DWORD)KiIrqlFlags )
@@ -154,7 +154,7 @@ LABEL_14:
             v22[5] &= v23;
             if ( v24 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -191,7 +191,7 @@ LABEL_14:
       v27[5] &= v28;
       if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(v26);
+        KiRemoveSystemWorkPriorityKick((__int64)v26);
       }
     }
   }

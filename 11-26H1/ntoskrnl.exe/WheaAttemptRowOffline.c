@@ -60,7 +60,7 @@ void WheaAttemptRowOffline(PFN_NUMBER Page, PMEMORY_DEFECT MemDefect, ULONG Page
     }
     while ( v7 < PageCount );
   }
-  WheapCallInUsePageNotificationCallbacks(Page, 0, PageCount, (__int64)Context);
+  WheapCallInUsePageNotificationCallbacks(Page, 0, PageCount, Context);
   v10 = 0;
   if ( PageCount )
   {

@@ -54,11 +54,11 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
   v34 = a8;
   v33 = a12;
   pv[0] = a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_SSDDD(*((_QWORD *)WPP_GLOBAL_Control + 7), (__int64)a2, (__int64)a3, a3, a4, a5, a6, a7);
+    WPP_SF_SSDDD(WPP_GLOBAL_Control[1].Logger, (__int64)a2, (__int64)a3, a3, a4, a5, a6, a7);
     a2 = (struct IAutoPlayDeviceDataManager *)pv[0];
   }
   v17 = v34 == 0LL;
@@ -76,8 +76,8 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
           if ( (unsigned int)(v19 - 97) <= 0x19 || (unsigned int)(v19 - 65) <= 0x19 )
           {
             Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-              (__int64 *)this + 47,
-              (__int64)a2);
+              (RTL_SRWLOCK *)this + 47,
+              (struct IWICBitmapSource *)a2);
             *((_DWORD *)this + 82) = a7;
             *((_DWORD *)this + 96) = a10;
             EventW = CreateEventW(0LL, 1, 0, 0LL);
@@ -89,13 +89,13 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
               if ( v21 || (ContentTypeString = ResultFromLastError(), ContentTypeString >= 0) )
               {
                 if ( !v33
-                  || (ContentTypeString = _AllocString<CTCoAllocPolicy>(v23, v22, v33, (_QWORD *)this + 3),
+                  || (ContentTypeString = _AllocString<CTCoAllocPolicy>(v23, v22, v33, (HSTRING_HEADER *)this + 1),
                       ContentTypeString >= 0) )
                 {
-                  ContentTypeString = _AllocString<CTCoAllocPolicy>(v23, v22, a3, (_QWORD *)this + 2);
+                  ContentTypeString = _AllocString<CTCoAllocPolicy>(v23, v22, a3, (HSTRING_HEADER *)((char *)this + 16));
                   if ( ContentTypeString >= 0 )
                   {
-                    ContentTypeString = _AllocString<CTCoAllocPolicy>(v25, v24, a4, (_QWORD *)this + 42);
+                    ContentTypeString = _AllocString<CTCoAllocPolicy>(v25, v24, a4, (HSTRING_HEADER *)this + 14);
                     if ( ContentTypeString >= 0 )
                     {
                       if ( lpsz )
@@ -126,14 +126,22 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
                           if ( ContentTypeString >= 0 )
                           {
                             v34 = 0LL;
-                            ContentTypeString = SHFormatResMessageArgAlloc(&_ImageBase, 0x26FAu, (WCHAR *)&v34, v33);
+                            ContentTypeString = SHFormatResMessageArgAlloc(
+                                                  (HMODULE)&_ImageBase,
+                                                  0x26FAu,
+                                                  (WCHAR *)&v34,
+                                                  v33);
                             if ( ContentTypeString >= 0 )
                             {
                               ContentTypeString = CAutoPlayHandlerChooser::Init(this, v36, v34, v37);
                               if ( ContentTypeString >= 0 )
                               {
                                 pv[0] = 0LL;
-                                ContentTypeString = SHFormatResMessageArgAlloc(&_ImageBase, 0x2708u, (WCHAR *)pv, v33);
+                                ContentTypeString = SHFormatResMessageArgAlloc(
+                                                      (HMODULE)&_ImageBase,
+                                                      0x2708u,
+                                                      (WCHAR *)pv,
+                                                      v33);
                                 if ( ContentTypeString >= 0 )
                                 {
                                   ContentTypeString = CAutoPlayHandlerChooser::SetToastText(

@@ -21,7 +21,7 @@ NTSTATUS __fastcall ObInitServerSilo(_EJOB *Object)
   __int64 *v4; // r14
   _QWORD *v5; // rcx
   NTSTATUS result; // eax
-  int v7; // ebx
+  NTSTATUS v7; // ebx
   __int64 v8; // rbx
   PVOID v9; // rcx
   _DWORD v10[2]; // [rsp+40h] [rbp-30h] BYREF
@@ -68,7 +68,7 @@ NTSTATUS __fastcall ObInitServerSilo(_EJOB *Object)
       v12 = &ObpGlobalDirectoryName;
       v13 = 576;
       v15 = 0LL;
-      v7 = ObReferenceObjectByNameEx((__int64)v10, 0LL, 2, (__int64)ObpDirectoryObjectType, 0, 0LL, &Objecta);
+      v7 = ObReferenceObjectByNameEx((__int64)v10, 0LL, 2, ObpDirectoryObjectType, 0, 0LL, &Objecta);
       ZwClose(Handle);
       if ( v7 < 0 )
       {

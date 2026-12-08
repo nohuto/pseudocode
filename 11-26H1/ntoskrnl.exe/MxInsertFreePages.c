@@ -31,7 +31,7 @@ __int64 __fastcall MxInsertFreePages(ULONG_PTR BugCheckParameter2, ULONG_PTR a2,
   unsigned int v15; // r13d
   __int64 result; // rax
   _OWORD v17[7]; // [rsp+40h] [rbp-78h] BYREF
-  unsigned int v18; // [rsp+C0h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+C0h] [rbp+8h] BYREF
   __int64 v19; // [rsp+C8h] [rbp+10h]
   unsigned int v20; // [rsp+D0h] [rbp+18h]
   int v21; // [rsp+D8h] [rbp+20h]
@@ -99,7 +99,7 @@ __int64 __fastcall MxInsertFreePages(ULONG_PTR BugCheckParameter2, ULONG_PTR a2,
             MiInitializeAllResidentPageBasePfns((unsigned __int16 *)&MiSystemPartition, v6, v12, v11, 1, v14 == 0, 0);
             MiCreateInitialLargeLeafPfns(v6, v12, v11, 1, 0, 0);
           }
-          v18 = 0;
+          v18.Value = 0;
           while ( _interlockedbittestandset64(&v8[1].m128i_i32[2], 0x3FuLL) )
           {
             do

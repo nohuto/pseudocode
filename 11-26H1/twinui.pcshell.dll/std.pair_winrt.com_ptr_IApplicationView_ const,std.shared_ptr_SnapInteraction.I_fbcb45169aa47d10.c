@@ -18,5 +18,5 @@ __int64 __fastcall std::pair<winrt::com_ptr<IApplicationView> const,std::shared_
   {
     std::_Ref_count_base::_Decref(v2);
   }
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(a1);
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)a1);
 }

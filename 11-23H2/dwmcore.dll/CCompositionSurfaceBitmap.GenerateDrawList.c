@@ -31,7 +31,7 @@
 __int64 __fastcall CCompositionSurfaceBitmap::GenerateDrawList(
         CCompositionSurfaceBitmap *this,
         struct CDrawingContext *a2,
-        struct D2D_SIZE_F *a3,
+        const struct D2D_SIZE_F *a3,
         struct CDrawListCache *a4)
 {
   char v8; // r15
@@ -80,7 +80,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::GenerateDrawList(
 
   v37 = 0;
   v44 = 0LL;
-  v8 = CCompositionSurfaceBitmap::CalcImageTransform(this, a3, (CMILMatrix *)v34, &v44);
+  v8 = CCompositionSurfaceBitmap::CalcImageTransform(this, (struct D2D_SIZE_F *)a3, (CMILMatrix *)v34, &v44);
   if ( !TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsEmpty((float *)&v44) )
   {
     CBrushDrawListGenerator::CBrushDrawListGenerator((CBrushDrawListGenerator *)v45, a2);

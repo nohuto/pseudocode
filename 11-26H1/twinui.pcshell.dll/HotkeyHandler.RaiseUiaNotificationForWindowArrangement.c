@@ -46,7 +46,7 @@ void __fastcall HotkeyHandler::RaiseUiaNotificationForWindowArrangement(HotkeyHa
         memset(v12, 0, sizeof(v12));
         if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                     (__int64)v12,
-                    &_ImageBase,
+                    (HMODULE)&_ImageBase,
                     a3,
                     v9) >= 0 )
         {

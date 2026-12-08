@@ -19,11 +19,11 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall MiLockSectionControlArea(_QWORD *a1, int a2, KIRQL *a3)
+__int64 __fastcall MiLockSectionControlArea(PSECTION_OBJECT_POINTERS a1, int a2, KIRQL *a3)
 {
   KIRQL v6; // al
   unsigned __int64 v7; // rdi
-  __int64 v8; // rbx
+  LONG *v8; // rbx
   unsigned __int64 v10; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -40,15 +40,15 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, int a2, KIRQL *a3)
     v6 = ExAcquireSpinLockExclusive(&dword_140C65600);
     v7 = v6;
     *a3 = v6;
-    v8 = a2 ? *a1 : a1[2];
+    v8 = (LONG *)(a2 ? a1->DataSectionObject : a1->ImageSectionObject);
     if ( !v8 )
     {
       break;
     }
-    if ( ExTryAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v8 + 72)) )
+    if ( ExTryAcquireSpinLockExclusiveAtDpcLevel(v8 + 18) )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140C65600);
-      return v8;
+      return (__int64)v8;
     }
     v10 = *a3;
     ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140C65600);
@@ -67,7 +67,7 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, int a2, KIRQL *a3)
         SchedulerAssist[5] &= v14;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -86,7 +86,7 @@ __int64 __fastcall MiLockSectionControlArea(_QWORD *a1, int a2, KIRQL *a3)
       v19[5] &= v18;
       if ( v15 )
       {
-        KiRemoveSystemWorkPriorityKick(v17);
+        KiRemoveSystemWorkPriorityKick((__int64)v17);
       }
     }
   }

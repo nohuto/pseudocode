@@ -252,7 +252,7 @@ LABEL_16:
       v54 = 192LL;
     }
     CurrentThread->ThreadLock = 0LL;
-    KiCheckForThreadDispatch((__int64)KeGetCurrentPrcb(), v9);
+    KiCheckForThreadDispatch(KeGetCurrentPrcb(), v9);
     if ( v54 )
     {
       return (struct _KPRCB *)v54;
@@ -262,7 +262,7 @@ LABEL_17:
     Queue = (unsigned __int64)CurrentThread->Queue;
     if ( a1 != Queue )
     {
-      KiSwitchPriQueue((__int64)CurrentThread, a1, Queue);
+      KiSwitchPriQueue(CurrentThread, a1, Queue);
       v11 = 0;
     }
     CurrentThread->WaitBlock[0].WaitType = 3;
@@ -317,7 +317,7 @@ LABEL_17:
           CurrentThread->QueuePriority = (unsigned __int8)v23 | v37;
         }
         CurrentThread->Saturation = 0;
-        KiSetBasePriorityAndClearDecrement((__int64)CurrentThread, &v69, 0);
+        KiSetBasePriorityAndClearDecrement(CurrentThread, &v69, 0);
         KiAdjustRealtimePriorityFloor((ULONG_PTR)CurrentThread, v23);
         if ( v23 != CurrentThread->Priority )
         {
@@ -350,8 +350,8 @@ LABEL_17:
             v26->CycleTime += v32 - v26->StartCycles;
             if ( (CurrentThread->Header.Size & 0x20) != 0 )
             {
-              PoGetFrequencyBucket((__int64)v26);
-              ProcessorEfficiencyClass = KiGetProcessorEfficiencyClass((__int64)v26);
+              PoGetFrequencyBucket(v26);
+              ProcessorEfficiencyClass = KiGetProcessorEfficiencyClass(v26);
               v43 = &v26->Cycles[v42][ProcessorEfficiencyClass];
               *v43 += v44;
             }
@@ -366,7 +366,7 @@ LABEL_17:
             v26->StartCycles = v32;
             if ( (CurrentThread->Header.Size & 2) != 0 )
             {
-              KiBeginCounterAccumulation((__int64)CurrentThread, 0);
+              KiBeginCounterAccumulation(CurrentThread, 0);
             }
             v31 = v26->InterruptRequest == 0;
             v26->NestingLevel = 0;
@@ -418,7 +418,7 @@ LABEL_17:
     if ( v8 == 2 )
     {
       KiQueryUnbiasedInterruptTime(0LL);
-      DueTimeWithThreadTimerDelay = KiGetDueTimeWithThreadTimerDelay((__int64)CurrentThread, v55 + 2, v14, 0LL);
+      DueTimeWithThreadTimerDelay = KiGetDueTimeWithThreadTimerDelay(CurrentThread, v55 + 2, v14, 0LL);
     }
     else
     {
@@ -464,7 +464,7 @@ LABEL_24:
     v17->Flink = (struct _LIST_ENTRY *)v10;
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
     CurrentThread->WaitBlockCount = 1;
-    result = KiCommitThreadWait((ULONG_PTR)CurrentThread, (__int64 *)&CurrentThread->320, v8, v14, 0LL);
+    result = KiCommitThreadWait(CurrentThread, (__int64 *)&CurrentThread->320, v8, v14, 0LL);
     CurrentThread->WaitReason = 0;
     if ( result != (struct _KPRCB *)256 )
     {
@@ -519,6 +519,6 @@ LABEL_44:
   {
     KiProcessThreadWaitList(v25, 1, 0, 2);
   }
-  KiFastExitThreadWait(v25, (__int64)CurrentThread, 1);
+  KiFastExitThreadWait(v25, CurrentThread, 1);
   return (struct _KPRCB *)v22;
 }

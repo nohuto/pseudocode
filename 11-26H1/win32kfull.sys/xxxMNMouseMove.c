@@ -33,12 +33,12 @@ void __fastcall xxxMNMouseMove(__int64 **a1, __int64 a2, int a3)
   HWND *v8; // rbx
   int v9; // eax
   __int64 v10; // rcx
-  __int64 v11; // r15
+  unsigned __int64 v11; // r15
   __int64 v12; // r14
   __int64 v13; // rsi
   int v14; // eax
   __int64 v15; // rdx
-  struct tagWND *v16; // rbx
+  _SLIST_HEADER **v16; // rbx
   __int64 v17; // rdx
   int v18; // ebx
   struct tagITEM *v19; // rax
@@ -126,10 +126,10 @@ void __fastcall xxxMNMouseMove(__int64 **a1, __int64 a2, int a3)
           *(_QWORD *)&EventTrack.dwHoverTime = 0LL;
           TrackMouseEvent(&EventTrack);
           **(_DWORD **)v20[0] |= 0x100000u;
-          xxxSendMessage(v8, 32LL, *v8, 2LL);
+          xxxSendMessage((_SLIST_HEADER **)v8, 32LL, (unsigned __int64)*v8, (void **)2);
         }
-        if ( (xxxSendMessage(v8, 485LL, v11, 0LL) & 0x13) == 0x10
-          && !xxxSendMessage(v8, 496LL, 0LL, 0LL)
+        if ( (xxxSendMessage((_SLIST_HEADER **)v8, 485LL, v11, 0LL) & 0x13) == 0x10
+          && !xxxSendMessage((_SLIST_HEADER **)v8, 496LL, 0LL, 0LL)
           && *(_QWORD *)(v12 + 8) == *v20[0] )
         {
           goto LABEL_26;
@@ -140,10 +140,10 @@ void __fastcall xxxMNMouseMove(__int64 **a1, __int64 a2, int a3)
 LABEL_23:
     if ( *(_QWORD *)(*v20[0] + 56) )
     {
-      v16 = *(struct tagWND **)(*v20[0] + 56);
+      v16 = *(_SLIST_HEADER ***)(*v20[0] + 56);
       Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(&EventTrack, (__int64)v16);
-      xxxSendMessage(v16, 485LL, 0xFFFFFFFFLL, 0LL);
-      MNSetTimerToAutoDismiss((struct tagMENUSTATE *)a2, v16);
+      xxxSendMessage(v16, 485LL, 0xFFFFFFFFuLL, 0LL);
+      MNSetTimerToAutoDismiss((struct tagMENUSTATE *)a2, (struct tagWND *)v16);
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&EventTrack, v17);
     }
     else

@@ -15,7 +15,7 @@
 __int64 __fastcall NvmeNamespaceDsmDeallocate(__int64 a1)
 {
   unsigned int v2; // r15d
-  unsigned __int64 v3; // r13
+  _IRP *v3; // r13
   __int64 v4; // rcx
   _DWORD *v5; // r8
   _OWORD *v7; // r11
@@ -215,7 +215,7 @@ __int64 __fastcall NvmeNamespaceDsmDeallocate(__int64 a1)
       v33 = v29++;
       v46 = v29;
       v32 = *(_QWORD *)&v52[v33];
-      v3 = *((_QWORD *)&v52[v33] + 1);
+      v3 = (_IRP *)*((_QWORD *)&v52[v33] + 1);
       v53 = v32;
     }
     if ( v3 )
@@ -228,9 +228,9 @@ __int64 __fastcall NvmeNamespaceDsmDeallocate(__int64 a1)
           goto LABEL_59;
         }
         v34 = v11;
-        if ( v3 / *(unsigned int *)(a1 + 64) <= v11 )
+        if ( (unsigned __int64)v3 / *(unsigned int *)(a1 + 64) <= v11 )
         {
-          v34 = v3 / *(unsigned int *)(a1 + 64);
+          v34 = (unsigned __int64)v3 / *(unsigned int *)(a1 + 64);
         }
         if ( v34 + v31 > v24 )
         {
@@ -243,7 +243,7 @@ __int64 __fastcall NvmeNamespaceDsmDeallocate(__int64 a1)
         v35[2 * v36 + 1] = v34;
         v37 = v34 * *(unsigned int *)(a1 + 64);
         v32 += v37;
-        v3 -= v37;
+        v3 = (_IRP *)((char *)v3 - v37);
         v27 = 1;
         v53 = v32;
         ++v30;
@@ -323,7 +323,7 @@ LABEL_66:
   }
   v2 = 16 * v16;
 LABEL_77:
-  v3 = (unsigned __int64)ExtendedCommand;
+  v3 = (_IRP *)ExtendedCommand;
 LABEL_78:
   NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), v3);
   if ( (_QWORD)v50 )

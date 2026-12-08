@@ -58,7 +58,7 @@ void SymCryptMlDsaSelftest()
   {
     SymCryptFatal(1179209811LL, v5, v6, v7);
   }
-  if ( (unsigned int)SymCryptMlDsakeySetValue((unsigned int)rgbMlDsaKeyPrivateSeed, 32, 1, 256, v4) )
+  if ( (unsigned int)SymCryptMlDsakeySetValue(rgbMlDsaKeyPrivateSeed, 32LL, 1, 0x100u, v4) )
   {
     SymCryptFatal(1179209811LL, v9, v10, v11);
   }

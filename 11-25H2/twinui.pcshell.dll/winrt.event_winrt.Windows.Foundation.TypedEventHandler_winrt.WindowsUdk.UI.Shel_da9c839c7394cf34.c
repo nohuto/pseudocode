@@ -35,7 +35,7 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
   __int64 *v16; // rax
   __int64 v18; // [rsp+80h] [rbp+48h] BYREF
   PVOID *v19; // [rsp+88h] [rbp+50h] BYREF
-  PVOID v20; // [rsp+90h] [rbp+58h] BYREF
+  _QWORD *v20; // [rsp+90h] [rbp+58h] BYREF
   __int64 v21; // [rsp+98h] [rbp+60h] BYREF
 
   v20 = a3;
@@ -70,17 +70,19 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
       }
     }
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v8 + 8LL * *(unsigned int *)(v8 + 4)), a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+    (RTL_SRWLOCK *)(v8 + 8LL * *(unsigned int *)(v8 + 4)),
+    a3);
   token = winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
             v13,
-            &v20,
+            (PVOID *)&v20,
             (PVOID *)(v8 + 8LL * *(unsigned int *)(v8 + 4)));
   v15 = v19;
   *v19 = *token;
   _Platform_AcquireSRWLockExclusive(a1 + 1);
   v16 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::SearchAppActivatedEventArgs>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::SearchAppActivatedEventArgs>>>>(
           (__int64 *)&v19,
-          (__int64 *)a1,
+          a1,
           &v18);
   winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::SearchAppActivatedEventArgs>>>::operator=(
     &v21,

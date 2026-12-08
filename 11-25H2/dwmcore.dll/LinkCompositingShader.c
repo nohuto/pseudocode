@@ -39,7 +39,7 @@ __int64 __fastcall LinkCompositingShader(
   signed __int32 v14; // eax
   const struct CShaderLinkingGraphBuilder::SignatureParameter *v15; // rdx
   unsigned int i; // edi
-  __int16 v17; // si
+  __int64 v17; // rsi
   signed __int32 v18; // eax
   signed __int32 v19; // eax
   signed __int32 appended; // eax
@@ -139,7 +139,7 @@ __int64 __fastcall LinkCompositingShader(
           {
             for ( i = 0; i < *(_DWORD *)v5; ++i )
             {
-              v17 = i | 0x100;
+              v17 = (unsigned __int16)i | 0x100u;
               v18 = ((__int64 (__fastcall *)(struct ID3D11ModuleInstance *, _QWORD, _QWORD, __int64))v37->lpVtbl->BindResource)(
                       v37,
                       i,

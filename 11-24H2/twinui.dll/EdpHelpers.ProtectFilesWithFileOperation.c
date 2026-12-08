@@ -37,7 +37,7 @@ __int64 __fastcall EdpHelpers::ProtectFilesWithFileOperation(
   if ( a3 )
   {
     PropVariantClear(&pvar);
-    if ( (int)_AllocString<CTCoAllocPolicy>(v8, v7, a3, (LARGE_INTEGER *)&pvar.hVal.QuadPart) >= 0 )
+    if ( (int)_AllocString<CTCoAllocPolicy>(v8, v7, a3, (HSTRING_HEADER *)&pvar.decVal.8) >= 0 )
     {
       pvar.vt = 31;
     }

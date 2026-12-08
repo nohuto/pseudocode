@@ -25,7 +25,7 @@ _WORD *__fastcall NtfsCreatePrerestartScb(
         char a7)
 {
   __int64 Fcb; // r15
-  _WORD *PoolWithTag; // rdi
+  char *PoolWithTag; // rdi
   unsigned int v12; // eax
   unsigned __int16 v13; // r12
   __int16 v14; // bp
@@ -34,7 +34,7 @@ _WORD *__fastcall NtfsCreatePrerestartScb(
   __int64 v17; // rdx
   PVOID v18; // rax
   _KEVENT *v19; // rax
-  _QWORD *NextChildScb; // rax
+  char *NextChildScb; // rax
   bool v22; // zf
   int Length; // ebx
   __int16 v24; // ax
@@ -51,7 +51,7 @@ _WORD *__fastcall NtfsCreatePrerestartScb(
       {
         do
         {
-          NextChildScb = NtfsGetNextChildScb(Fcb, (__int64)PoolWithTag, 1);
+          NextChildScb = (char *)NtfsGetNextChildScb(Fcb, (__int64)PoolWithTag, 1);
           PoolWithTag = NextChildScb;
           if ( !NextChildScb )
           {
@@ -77,7 +77,7 @@ LABEL_39:
       }
       if ( a5->Length == *((_WORD *)NextChildScb + 132) )
       {
-        v22 = memcmp(a5->Buffer, (const void *)NextChildScb[34], a5->Length) == 0;
+        v22 = memcmp(a5->Buffer, *((const void **)NextChildScb + 34), a5->Length) == 0;
         goto LABEL_39;
       }
     }
@@ -99,14 +99,14 @@ LABEL_2:
     v14 = 1797;
     v13 = 640;
   }
-  PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)528, v13, 'tftN');
+  PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)528, v13, 'tftN');
   memset(PoolWithTag, 0, v13);
   *((_DWORD *)PoolWithTag + 128) |= 0x10u;
   v15 = (_QWORD *)(Fcb + 64);
-  *PoolWithTag = v14;
-  PoolWithTag[1] = v13;
+  *(_WORD *)PoolWithTag = v14;
+  *((_WORD *)PoolWithTag + 1) = v13;
   *((_QWORD *)PoolWithTag + 1) = *(_QWORD *)(Fcb + 104) + 64LL;
-  v16 = PoolWithTag + 84;
+  v16 = PoolWithTag + 168;
   v17 = *(_QWORD *)(Fcb + 64);
   if ( *(_QWORD *)(v17 + 8) != Fcb + 64 )
   {
@@ -118,21 +118,21 @@ LABEL_2:
   *v15 = v16;
   *((_QWORD *)PoolWithTag + 23) = Fcb;
   *((_QWORD *)PoolWithTag + 24) = a2;
-  *((_QWORD *)PoolWithTag + 61) = PoolWithTag + 240;
-  *((_QWORD *)PoolWithTag + 60) = PoolWithTag + 240;
+  *((_QWORD *)PoolWithTag + 61) = PoolWithTag + 480;
+  *((_QWORD *)PoolWithTag + 60) = PoolWithTag + 480;
   *((_DWORD *)PoolWithTag + 64) = a4;
   if ( (*(_DWORD *)(Fcb + 4) & 4) != 0 )
   {
-    *((_BYTE *)PoolWithTag + 4) |= 0x40u;
+    PoolWithTag[4] |= 0x40u;
   }
   else
   {
-    ExInitializeAutoExpandPushLock((__int64)(PoolWithTag + 280), 1LL);
-    *((_BYTE *)PoolWithTag + 4) |= 0x40u;
-    *((_BYTE *)PoolWithTag + 6) |= 2u;
-    *((_BYTE *)PoolWithTag + 7) = *((_BYTE *)PoolWithTag + 7) & 0xF | 0x50;
-    *((_QWORD *)PoolWithTag + 8) = PoolWithTag + 28;
-    *((_QWORD *)PoolWithTag + 7) = PoolWithTag + 28;
+    ExInitializeAutoExpandPushLock((__int64)(PoolWithTag + 560), 1LL);
+    PoolWithTag[4] |= 0x40u;
+    PoolWithTag[6] |= 2u;
+    PoolWithTag[7] = PoolWithTag[7] & 0xF | 0x50;
+    *((_QWORD *)PoolWithTag + 8) = PoolWithTag + 56;
+    *((_QWORD *)PoolWithTag + 7) = PoolWithTag + 56;
     *((_QWORD *)PoolWithTag + 9) = 0LL;
     *((_QWORD *)PoolWithTag + 10) = 0LL;
     *((_QWORD *)PoolWithTag + 11) = 0LL;
@@ -143,16 +143,16 @@ LABEL_2:
     {
       *((_QWORD *)PoolWithTag + 10) = Fcb + 336;
     }
-    if ( PoolWithTag != (_WORD *)-560LL )
+    if ( PoolWithTag != (char *)-560LL )
     {
-      *((_QWORD *)PoolWithTag + 12) = PoolWithTag + 280;
+      *((_QWORD *)PoolWithTag + 12) = PoolWithTag + 560;
     }
   }
-  FsRtlInitializeEofLock((__int64)(PoolWithTag + 60), (__int64)PoolWithTag);
+  FsRtlInitializeEofLock((__int64)(PoolWithTag + 120), (__int64)PoolWithTag);
   if ( (unsigned __int16)(v14 - 1795) <= 2u && (FsRtlInitializeOplock((POPLOCK)PoolWithTag + 11), v14 == 1797) )
   {
-    *((_QWORD *)PoolWithTag + 75) = PoolWithTag + 296;
-    *((_QWORD *)PoolWithTag + 74) = PoolWithTag + 296;
+    *((_QWORD *)PoolWithTag + 75) = PoolWithTag + 592;
+    *((_QWORD *)PoolWithTag + 74) = PoolWithTag + 592;
     if ( a5 && *(_QWORD *)(a2 + 1944) == *(_QWORD *)(Fcb + 8) && a5->Length == 4 && *(_DWORD *)a5->Buffer == 4849700 )
     {
       *((_DWORD *)PoolWithTag + 128) |= 1u;
@@ -160,15 +160,15 @@ LABEL_2:
   }
   else
   {
-    *((_QWORD *)PoolWithTag + 73) = PoolWithTag + 288;
-    *((_QWORD *)PoolWithTag + 72) = PoolWithTag + 288;
+    *((_QWORD *)PoolWithTag + 73) = PoolWithTag + 576;
+    *((_QWORD *)PoolWithTag + 72) = PoolWithTag + 576;
     if ( a4 == 160 )
     {
       *((_DWORD *)PoolWithTag + 184) = a6;
-      *((_QWORD *)PoolWithTag + 81) = PoolWithTag + 320;
-      *((_QWORD *)PoolWithTag + 80) = PoolWithTag + 320;
+      *((_QWORD *)PoolWithTag + 81) = PoolWithTag + 640;
+      *((_QWORD *)PoolWithTag + 80) = PoolWithTag + 640;
       if ( a5 == &NtfsFileNameIndex
-        || (v24 = PoolWithTag[132]) == 0
+        || (v24 = *((_WORD *)PoolWithTag + 132)) == 0
         || v24 == 8 && **((_QWORD **)PoolWithTag + 34) == 0x30003300490024LL )
       {
         FsLibInitializeGenericTableAvl((_QWORD *)PoolWithTag + 87);
@@ -197,7 +197,7 @@ LABEL_2:
   v19->Header.WaitListHead.Flink = 0LL;
   LODWORD(v19->Header.WaitListHead.Blink) = 0;
   KeInitializeEvent(v19 + 1, SynchronizationEvent, 0);
-  NtfsInitializeNtfsMcb((__int64)(PoolWithTag + 200), (__int64)PoolWithTag, (__int64)(PoolWithTag + 152), 512, 512);
+  NtfsInitializeNtfsMcb((__int64)(PoolWithTag + 400), (__int64)PoolWithTag, (__int64)(PoolWithTag + 304), 512, 512);
   if ( a5 )
   {
     Length = a5->Length;
@@ -205,12 +205,12 @@ LABEL_2:
     {
       if ( Length == 8 && !memcmp(a5->Buffer, L"$I30", 8uLL) )
       {
-        *(UNICODE_STRING *)(PoolWithTag + 132) = NtfsFileNameIndex;
+        *(UNICODE_STRING *)(PoolWithTag + 264) = NtfsFileNameIndex;
       }
       else
       {
-        PoolWithTag[132] = Length;
-        PoolWithTag[133] = a5->Length + 2;
+        *((_WORD *)PoolWithTag + 132) = Length;
+        *((_WORD *)PoolWithTag + 133) = a5->Length + 2;
         v26 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), a5->Length + 2LL, 'sFtN');
         *((_QWORD *)PoolWithTag + 34) = v26;
         memmove(v26, a5->Buffer, a5->Length);

@@ -30,7 +30,7 @@ NTSTATUS __fastcall CmSetDeviceMappedPropertyFromRegProp(
   int v21; // ecx
   int *v22; // rax
   ULONG v23; // ecx
-  _DWORD *v24; // [rsp+28h] [rbp-B0h]
+  int *v24; // [rsp+28h] [rbp-B0h]
   ULONG v25; // [rsp+30h] [rbp-A8h]
   int v26; // [rsp+40h] [rbp-98h] BYREF
   wchar_t v27[40]; // [rsp+50h] [rbp-88h] BYREF
@@ -129,14 +129,14 @@ NTSTATUS __fastcall CmSetDeviceMappedPropertyFromRegProp(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  result = PnpStringFromGuid(a6, v27);
+  result = PnpStringFromGuid((const GUID *)a6, v27);
   if ( result >= 0 )
   {
     v20 = v27;
     v21 = 78;
 LABEL_22:
     v25 = v21;
-    v24 = v20;
+    v24 = (int *)v20;
     return CmSetDeviceRegProp(a1, a2, a3, v16, v17, v24, v25, 0);
   }
   return result;

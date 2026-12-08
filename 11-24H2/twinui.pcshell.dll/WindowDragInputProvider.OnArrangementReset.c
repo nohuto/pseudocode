@@ -25,11 +25,11 @@ void __fastcall WindowDragInputProvider::OnArrangementReset(
   float v3; // xmm1_4
   __int64 v4; // rdx
   WindowDragInputProvider *v5; // rcx
-  __int64 *v6; // rax
+  struct IUnknown *v6; // rax
   unsigned __int8 v7; // dl
   __int64 v8; // [rsp+20h] [rbp-E0h] BYREF
   __int64 (__fastcall ***v9)(_QWORD, void *, __int64 *); // [rsp+28h] [rbp-D8h] BYREF
-  _QWORD v10[2]; // [rsp+30h] [rbp-D0h] BYREF
+  struct tagRECT v10; // [rsp+30h] [rbp-D0h] BYREF
   volatile signed __int32 *v11[42]; // [rsp+40h] [rbp-C0h] BYREF
 
   v3 = (float)*((__int16 *)a2 + 5);
@@ -52,9 +52,11 @@ void __fastcall WindowDragInputProvider::OnArrangementReset(
     (float *)&v8);
   if ( v9 )
   {
-    v6 = winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>(&v9, v10);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, v6);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v10);
+    v6 = (struct IUnknown *)winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>(
+                              &v9,
+                              &v10);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 7, v6);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
     WindowDragInputProviderTelemetry::OnArrangementReset::ReceivedHitTestResult(
       (WindowDragInputProviderTelemetry::OnArrangementReset *)v11,
       (WindowDragInputProvider *)((char *)this + 56));

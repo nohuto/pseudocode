@@ -38,7 +38,7 @@ void __fastcall ViewPresentationMediator::OnMoveSizeAttempted(
   {
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
       (__int64)&v12,
-      (__int64)v18);
+      v18);
     details::ObjectArrayAdapterImpl<IWindowManagementShowMoveSizeEvents,Microsoft::WRL::ComPtr<IWindowManagementShowMoveSizeEvents>>::Iterator::Iterator(
       (__int64)&v14,
       (__int64)&v12,

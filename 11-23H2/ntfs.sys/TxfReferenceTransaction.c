@@ -21,7 +21,7 @@ __int64 __fastcall TxfReferenceTransaction(
         GUID **a9)
 {
   __int64 result; // rax
-  GUID *v14; // [rsp+30h] [rbp-28h] BYREF
+  CLFS_WRITE_ENTRY v14; // [rsp+30h] [rbp-28h] BYREF
 
   while ( 1 )
   {
@@ -36,13 +36,13 @@ __int64 __fastcall TxfReferenceTransaction(
     {
       break;
     }
-    v14 = *a9;
-    ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)v14[1].Data4 + 80LL), 1u);
+    v14.Buffer = *a9;
+    ExAcquireResourceExclusiveLite((PERESOURCE)(*((_QWORD *)v14.Buffer + 3) + 80LL), 1u);
     ++*(_DWORD *)&(*a9)->Data2;
     ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(*a9)[1].Data4 + 80LL));
-    TxfDereferenceTransaction((__int64 *)&v14, 1);
+    TxfDereferenceTransaction(&v14, 1);
     KeWaitForSingleObject((PVOID)(*(_QWORD *)(*a9)[1].Data4 + 8LL), Executive, 0, 0, 0LL);
-    TxfDereferenceTransaction((__int64 *)a9, 0);
+    TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)a9, 0);
   }
   return result;
 }

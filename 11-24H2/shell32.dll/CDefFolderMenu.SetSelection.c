@@ -32,7 +32,7 @@ __int64 __fastcall CDefFolderMenu::SetSelection(CDefFolderMenu *this, struct ISh
   }
   if ( v13 <= 0x10 )
   {
-    SafeRelease<IViewSettings>((__int64 *)this + 10);
+    SafeRelease<IViewSettings>((IUnknown *)this + 10);
     EstimatedCount = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, const GUID *, GUID *, char *))a2->lpVtbl->BindToHandler)(
                        a2,
                        0LL,
@@ -78,7 +78,7 @@ LABEL_15:
         goto LABEL_13;
       }
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 10);
+    SafeRelease<IViewSettings>((IUnknown *)this + 10);
     EstimatedCount = SHCreateFileDataObject((__int64)&c_idlDesktop, 16LL, (__int64)v5, 0LL, (__int64)this + 80);
     *((_DWORD *)this + 24) = 1;
 LABEL_13:

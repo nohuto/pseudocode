@@ -116,95 +116,94 @@ void IppSendDatagramsCommon(__int64 a1, char a2, __int64 a3, __int64 a4, ...)
   int PacketCount; // eax
   __int64 v61; // r9
   int v62; // eax
-  __int64 v63; // rdx
-  __int16 v64; // r10
-  int v65; // r8d
-  int v66; // eax
-  __int64 v67; // rcx
-  __int64 v68; // r8
-  _QWORD *v69; // r13
-  int v70; // eax
-  _QWORD *v71; // rcx
-  __int64 v72; // rax
-  int v73; // eax
+  __int16 v63; // r10
+  int v64; // r8d
+  int v65; // eax
+  __int64 v66; // rcx
+  __int64 v67; // r8
+  _QWORD *v68; // r13
+  int v69; // eax
+  _QWORD *v70; // rcx
+  __int64 v71; // rax
+  int v72; // eax
   __int64 NextHopFromPath; // rax
-  __int64 v75; // rdx
-  __int64 v76; // r8
-  int v77; // r10d
-  char v78; // r10
-  __int64 v79; // rdx
+  __int64 v74; // rdx
+  __int64 v75; // r8
+  int v76; // r10d
+  char v77; // r10
+  __int64 v78; // rdx
+  __int64 v79; // r8
   __int64 v80; // r8
-  __int64 v81; // r8
-  __int64 v82; // rax
+  __int64 v81; // rax
   unsigned __int8 NetBufferListTrafficClass2; // al
-  unsigned int v84; // r9d
-  __int64 v85; // r8
+  unsigned int v83; // r9d
+  __int64 v84; // r8
+  __int64 v85; // rcx
   __int64 v86; // rcx
-  __int64 v87; // rcx
-  __int64 v88; // r8
-  __int64 v89; // rcx
-  __int64 v90; // r8
-  int v91; // r10d
-  __int64 v92; // rcx
-  __int64 v93; // r8
-  int v94; // r10d
-  __int64 v95; // r13
-  __int64 *v96; // rcx
-  unsigned int v97; // ebx
+  __int64 v87; // r8
+  __int64 v88; // rcx
+  __int64 v89; // r8
+  int v90; // r10d
+  __int64 v91; // rcx
+  __int64 v92; // r8
+  int v93; // r10d
+  __int64 v94; // r13
+  __int64 *v95; // rcx
+  unsigned int v96; // ebx
   _QWORD *Path; // rax
-  __int64 v99; // rax
-  _QWORD *v100; // rax
-  __int64 v101; // rax
-  __int64 v102; // rcx
-  __int64 v103; // r8
-  __int64 v104; // rax
-  int v105; // r10d
-  unsigned __int16 v106; // [rsp+80h] [rbp-80h]
-  char v107; // [rsp+82h] [rbp-7Eh]
-  unsigned int v108; // [rsp+84h] [rbp-7Ch]
+  __int64 v98; // rax
+  _QWORD *v99; // rax
+  __int64 v100; // rax
+  __int64 v101; // rcx
+  __int64 v102; // r8
+  __int64 v103; // rax
+  int v104; // r10d
+  unsigned __int16 v105; // [rsp+80h] [rbp-80h]
+  char v106; // [rsp+82h] [rbp-7Eh]
+  unsigned int v107; // [rsp+84h] [rbp-7Ch]
   int NextHopAndSource; // [rsp+88h] [rbp-78h]
-  __int64 v110; // [rsp+88h] [rbp-78h]
-  char v111; // [rsp+90h] [rbp-70h]
-  int v112; // [rsp+94h] [rbp-6Ch]
-  char *v113; // [rsp+98h] [rbp-68h]
-  __int64 v114; // [rsp+A0h] [rbp-60h]
-  KIRQL v115; // [rsp+A8h] [rbp-58h]
-  char v116; // [rsp+ACh] [rbp-54h]
-  __int16 v117; // [rsp+B0h] [rbp-50h]
-  __int64 v118; // [rsp+B8h] [rbp-48h]
-  __int64 v119[4]; // [rsp+C0h] [rbp-40h] BYREF
-  __int128 v120; // [rsp+E0h] [rbp-20h]
-  __int64 v121; // [rsp+F0h] [rbp-10h] BYREF
-  _QWORD v122[20]; // [rsp+100h] [rbp+0h] BYREF
-  char v123; // [rsp+1B0h] [rbp+B0h]
-  __int64 v126; // [rsp+1D0h] [rbp+D0h] BYREF
-  va_list va; // [rsp+1D0h] [rbp+D0h]
+  __int64 v109; // [rsp+88h] [rbp-78h]
+  char v110; // [rsp+90h] [rbp-70h]
+  int v111; // [rsp+94h] [rbp-6Ch]
+  char *v112; // [rsp+98h] [rbp-68h]
+  __int64 v113; // [rsp+A0h] [rbp-60h]
+  KIRQL v114; // [rsp+A8h] [rbp-58h]
+  char v115; // [rsp+ACh] [rbp-54h]
+  __int16 v116; // [rsp+B0h] [rbp-50h]
+  __int64 v117; // [rsp+B8h] [rbp-48h]
+  __int64 v118[4]; // [rsp+C0h] [rbp-40h] BYREF
+  __int128 v119; // [rsp+E0h] [rbp-20h]
+  __int64 v120; // [rsp+F0h] [rbp-10h] BYREF
+  _QWORD v121[20]; // [rsp+100h] [rbp+0h] BYREF
+  char v122; // [rsp+1B0h] [rbp+B0h]
+  __int64 v125; // [rsp+1D0h] [rbp+D0h] BYREF
   va_list va1; // [rsp+1D8h] [rbp+D8h] BYREF
+  va_list va; // [rsp+1D0h] [rbp+D0h]
 
   va_start(va1, a4);
   va_start(va, a4);
-  v126 = va_arg(va1, _QWORD);
-  v4 = v126;
+  v125 = va_arg(va1, _QWORD);
+  v4 = v125;
   v5 = a3;
   NextHopAndSource = 0;
   v7 = 0LL;
-  v113 = 0LL;
+  v112 = 0LL;
   v8 = 0;
-  v111 = 0;
-  v116 = 0;
-  v107 = 0;
-  memset(v122, 0, 0x68uLL);
-  v117 = *(_WORD *)(v126 + 48);
-  v114 = *(_QWORD *)v126;
-  v118 = 0LL;
-  v123 = 0;
-  memset(v119, 0, sizeof(v119));
-  LOBYTE(v126) = 0;
-  v120 = 0LL;
+  v110 = 0;
+  v115 = 0;
+  v106 = 0;
+  memset(v121, 0, 0x68uLL);
+  v116 = *(_WORD *)(v125 + 48);
+  v113 = *(_QWORD *)v125;
+  v117 = 0LL;
+  v122 = 0;
+  memset(v118, 0, sizeof(v118));
+  LOBYTE(v125) = 0;
+  v119 = 0LL;
   v9 = KfRaiseIrql(2u);
-  v115 = v9;
+  v114 = v9;
   LODWORD(v10) = HIDWORD(KeGetPcr()[1].LockArray);
-  v108 = v10;
+  v107 = v10;
   v11 = (int *)*((_QWORD *)SendPerProcessorState + v10);
   if ( *(_BYTE *)(v4 + 188) )
   {
@@ -212,9 +211,9 @@ void IppSendDatagramsCommon(__int64 a1, char a2, __int64 a3, __int64 a4, ...)
     v7 = IppSendBatchAllocatedRequest((int *)v5, v10);
     if ( v7 )
     {
-      v8 = v78;
+      v8 = v77;
     }
-    v116 = v8;
+    v115 = v8;
   }
   v12 = *v11;
   if ( (int)v12 < 3 )
@@ -225,10 +224,10 @@ void IppSendDatagramsCommon(__int64 a1, char a2, __int64 a3, __int64 a4, ...)
     }
     *v11 = v12 + 1;
     v13 = &v11[40 * v12 + 254];
-    v113 = (char *)v13;
+    v112 = (char *)v13;
 LABEL_6:
     memset(v7, 0, 0x150uLL);
-    IppInitializeOnStackControlForLocalSend((__int64)v7, a2, v114);
+    IppInitializeOnStackControlForLocalSend((__int64)v7, a2, v113);
     if ( (Feature_5988_5730__private_featureState & 0x10) != 0 )
     {
       IsEnabledDeviceUsageNoInline = Feature_5988_5730__private_featureState & 1;
@@ -239,39 +238,39 @@ LABEL_6:
     }
     if ( IsEnabledDeviceUsageNoInline )
     {
-      v119[3] = 0xFFFFFFFFFFLL;
-      memset(v119, 0, 24);
-      HIDWORD(v120) = 0;
-      LODWORD(v120) = -1;
-      *(_QWORD *)((char *)&v120 + 4) = (unsigned __int8)(2 * (a2 & 2));
+      v118[3] = 0xFFFFFFFFFFLL;
+      memset(v118, 0, 24);
+      HIDWORD(v119) = 0;
+      LODWORD(v119) = -1;
+      *(_QWORD *)((char *)&v119 + 4) = (unsigned __int8)(2 * (a2 & 2));
     }
     *((_BYTE *)v7 + 186) ^= (*((_BYTE *)v7 + 186) ^ (4 * *(_BYTE *)(v4 + 184))) & 4;
     v15 = *(unsigned __int16 *)(v5 + 28);
     v16 = *(int **)(v4 + 16);
-    v106 = *(_WORD *)(v5 + 28);
+    v105 = *(_WORD *)(v5 + 28);
     if ( !v16 )
     {
       NextHopAndSource = IppProcessRawData(v5, v4, (__int64)v7);
       v56 = NextHopAndSource;
       if ( NextHopAndSource < 0 )
       {
-        v59 = v114;
+        v59 = v113;
         v57 = 269;
-        v49 = v108;
+        v49 = v107;
         v58 = -536854175;
         goto LABEL_116;
       }
-      v123 = 1;
+      v122 = 1;
       if ( (unk_1402339C2 & 0x40) != 0 )
       {
         IppGetPacketCount(*(_QWORD *)v4);
         if ( v15 == 2 )
         {
-          McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(*(unsigned __int16 *)(v4 + 56), &TCPIP_SEND_SLOW_PATH, v68);
+          McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(*(unsigned __int16 *)(v4 + 56), &TCPIP_SEND_SLOW_PATH, v67);
         }
         else
         {
-          McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v67, &TCPIP_SEND_SLOW_PATH, v68);
+          McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v66, &TCPIP_SEND_SLOW_PATH, v67);
         }
       }
 LABEL_14:
@@ -301,25 +300,25 @@ LABEL_14:
                              *(_QWORD *)(v4 + 8),
                              *(_QWORD **)(v4 + 80),
                              (unsigned int)*v20,
-                             v114,
+                             v113,
                              1,
                              0,
-                             (__int64)v119,
+                             (__int64)v118,
                              (__int64 *)va);
         v56 = NextHopAndSource;
         if ( NextHopAndSource >= 0 )
         {
-          if ( (_BYTE)v126 )
+          if ( (_BYTE)v125 )
           {
-            v123 = 1;
+            v122 = 1;
             if ( (unk_1402339C2 & 0x40) != 0 )
             {
               IppGetPacketCount(*(_QWORD *)v4);
               if ( v15 == 2 )
               {
-                v87 = *(unsigned __int16 *)(v4 + 56);
+                v86 = *(unsigned __int16 *)(v4 + 56);
               }
-              McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v87, &TCPIP_SEND_SLOW_PATH, v88);
+              McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v86, &TCPIP_SEND_SLOW_PATH, v87);
             }
           }
           goto LABEL_20;
@@ -331,19 +330,19 @@ LABEL_14:
         {
           goto LABEL_20;
         }
-        v123 = 1;
+        v122 = 1;
         if ( (unk_1402339C2 & 0x40) != 0 )
         {
           IppGetPacketCount(*(_QWORD *)v4);
           if ( v15 == 2 )
           {
-            v86 = *(unsigned __int16 *)(v4 + 56);
+            v85 = *(unsigned __int16 *)(v4 + 56);
           }
           else
           {
-            v86 = v15;
+            v85 = v15;
           }
-          McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v86, &TCPIP_SEND_SLOW_PATH, v85);
+          McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v85, &TCPIP_SEND_SLOW_PATH, v84);
         }
         NextHopAndSource = IppProcessAncillaryData(a3, *(_QWORD **)(v4 + 80), (unsigned int)*v20, 1, (__int64)v7);
         v56 = NextHopAndSource;
@@ -365,9 +364,9 @@ LABEL_20:
             {
               goto LABEL_24;
             }
-            v118 = *v22;
+            v117 = *v22;
             v55 = (*(__int64 (__fastcall **)(int *))(a3 + 176))(v7 + 58);
-            v52 = IppParseSessionState(a3, *v22, v55, 0, (__int64)v119, 0LL);
+            v52 = IppParseSessionState(a3, *v22, v55, 0, (__int64)v118, 0LL);
           }
           else
           {
@@ -375,7 +374,7 @@ LABEL_20:
             {
               goto LABEL_24;
             }
-            v118 = *v22;
+            v117 = *v22;
             v52 = IppProcessSessionState(a3, *v22, (__int64)v7);
           }
           NextHopAndSource = v52;
@@ -386,10 +385,10 @@ LABEL_20:
             v58 = -536854173;
 LABEL_105:
             v5 = a3;
-            v13 = (int *)v113;
+            v13 = (int *)v112;
 LABEL_262:
-            v59 = v114;
-            v49 = v108;
+            v59 = v113;
+            v49 = v107;
 LABEL_116:
             if ( unk_1402339C6 < 0 || byte_14022EC10 )
             {
@@ -407,25 +406,24 @@ LABEL_116:
             }
             if ( v62 )
             {
-              IppCleanupParsedAncillaryData((__int64)v119);
+              IppCleanupParsedAncillaryData((__int64)v118);
             }
-            v113 = (char *)v13;
+            v112 = (char *)v13;
             IppCleanupSendState(v7);
-            LOBYTE(v63) = 1;
-            IppCompleteAndFreePacketList(v7, v63);
-            v48 = v116;
+            IppCompleteAndFreePacketList(v7, 1u);
+            v48 = v115;
 LABEL_78:
             v50 = (int *)a3;
 LABEL_79:
-            if ( v111 )
+            if ( v110 )
             {
               if ( !v48 )
               {
                 PplFreeToLookasideList((__int64)IppControlPool, v7);
               }
-              if ( v113 )
+              if ( v112 )
               {
-                PplFreeToLookasideList((__int64)IppJoinPathArgsPool, v113);
+                PplFreeToLookasideList((__int64)IppJoinPathArgsPool, v112);
               }
             }
             else
@@ -436,7 +434,7 @@ LABEL_79:
             {
               IppSendBatchReturnRequest(v50, v49);
             }
-            v51 = v115;
+            v51 = v114;
             goto LABEL_84;
           }
 LABEL_24:
@@ -459,25 +457,25 @@ LABEL_24:
                                  *(_QWORD *)(v4 + 8),
                                  *(_QWORD **)(v4 + 176),
                                  *(unsigned int *)(v4 + 168),
-                                 v114,
+                                 v113,
                                  0,
                                  0,
-                                 (__int64)v119,
+                                 (__int64)v118,
                                  (__int64 *)va);
             v56 = NextHopAndSource;
             if ( NextHopAndSource >= 0 )
             {
-              if ( (_BYTE)v126 )
+              if ( (_BYTE)v125 )
               {
-                v123 = 1;
+                v122 = 1;
                 if ( (unk_1402339C2 & 0x40) != 0 )
                 {
                   IppGetPacketCount(*(_QWORD *)v4);
-                  if ( v94 == 2 )
+                  if ( v93 == 2 )
                   {
-                    v92 = *(unsigned __int16 *)(v4 + 56);
+                    v91 = *(unsigned __int16 *)(v4 + 56);
                   }
-                  McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v92, &TCPIP_SEND_SLOW_PATH, v93);
+                  McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v91, &TCPIP_SEND_SLOW_PATH, v92);
                 }
               }
               goto LABEL_28;
@@ -490,15 +488,15 @@ LABEL_24:
             {
               goto LABEL_28;
             }
-            v123 = 1;
+            v122 = 1;
             if ( (unk_1402339C2 & 0x40) != 0 )
             {
               IppGetPacketCount(*(_QWORD *)v4);
-              if ( v91 == 2 )
+              if ( v90 == 2 )
               {
-                v89 = *(unsigned __int16 *)(v4 + 56);
+                v88 = *(unsigned __int16 *)(v4 + 56);
               }
-              McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v89, &TCPIP_SEND_SLOW_PATH, v90);
+              McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v88, &TCPIP_SEND_SLOW_PATH, v89);
             }
             NextHopAndSource = IppProcessAncillaryData(
                                  a3,
@@ -520,7 +518,7 @@ LABEL_28:
               }
               if ( v24 )
               {
-                IppMoveParsedDataToControl((__int64)v119, (__int64)v7);
+                IppMoveParsedDataToControl((__int64)v118, (__int64)v7);
               }
               v25 = (const IN6_ADDR *)*((_QWORD *)v7 + 31);
               if ( !v25 )
@@ -542,7 +540,7 @@ LABEL_28:
                   *((_QWORD *)v7 + 27) = v28;
 LABEL_37:
                   v5 = a3;
-                  v13 = (int *)v113;
+                  v13 = (int *)v112;
 LABEL_38:
                   if ( (*((_BYTE *)v7 + 185) & 0x10) != 0
                     && **(_DWORD **)v29 == 1701736521
@@ -556,9 +554,9 @@ LABEL_38:
                   }
                   if ( *((_WORD *)v7 + 25) || *((_WORD *)v7 + 24) )
                   {
-                    v75 = *(_QWORD *)(*(_QWORD *)v4 + 160LL);
-                    v76 = *(_QWORD *)(*(_QWORD *)v29 + 8LL);
-                    if ( (_DWORD)v75 && (v75 & 0x40000000) == 0 && (*(_DWORD *)(v76 + 836) & 0xC) != 4 )
+                    v74 = *(_QWORD *)(*(_QWORD *)v4 + 160LL);
+                    v75 = *(_QWORD *)(*(_QWORD *)v29 + 8LL);
+                    if ( (_DWORD)v74 && (v74 & 0x40000000) == 0 && (*(_DWORD *)(v75 + 836) & 0xC) != 4 )
                     {
                       v56 = -1073741637;
                       v57 = 266;
@@ -566,7 +564,7 @@ LABEL_38:
                       v58 = -536854162;
                       goto LABEL_262;
                     }
-                    if ( *(_DWORD *)(*(_QWORD *)v4 + 320LL) && (*(_DWORD *)(v76 + 892) & 3) != 1 )
+                    if ( *(_DWORD *)(*(_QWORD *)v4 + 320LL) && (*(_DWORD *)(v75 + 892) & 3) != 1 )
                     {
                       v56 = -1073741637;
                       v57 = 266;
@@ -585,7 +583,7 @@ LABEL_38:
                   if ( (v31 & 1) != 0 && *(_DWORD *)(*((_QWORD *)v7 + 1) + 320LL) )
                   {
                     IppFixupDatagramForUsoInjection(v5, (__int64)v7);
-                    v117 = -1;
+                    v116 = -1;
                   }
                   IppProcessDefaults(v32, *(_WORD *)(v4 + 64), *(_WORD *)(v4 + 56), (__int64)v7);
                   if ( *(_BYTE *)(v4 + 186) )
@@ -596,13 +594,13 @@ LABEL_51:
                       v36 = *((_QWORD *)v7 + 1);
                       if ( *(_QWORD *)(v36 + 168) )
                       {
-                        v82 = *((_QWORD *)v7 + 27);
-                        LOBYTE(v126) = 0;
+                        v81 = *((_QWORD *)v7 + 27);
+                        LOBYTE(v125) = 0;
                         NetBufferListTrafficClass2 = NetioQueryNetBufferListTrafficClass2(
                                                        v36,
-                                                       *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v82 + 8) + 48LL) + 56LL),
+                                                       *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v81 + 8) + 48LL) + 56LL),
                                                        (__int64)va);
-                        if ( !(_BYTE)v126 )
+                        if ( !(_BYTE)v125 )
                         {
                           *((_BYTE *)v7 + 186) |= 2u;
                           v7[10] = NetBufferListTrafficClass2;
@@ -613,27 +611,27 @@ LABEL_51:
                         goto LABEL_54;
                       }
                     }
-                    v123 = 1;
+                    v122 = 1;
                     if ( (unk_1402339C2 & 0x40) != 0 )
                     {
-                      v37 = v106;
+                      v37 = v105;
                       IppGetPacketCount(*(_QWORD *)v4);
-                      if ( v106 == 2 )
+                      if ( v105 == 2 )
                       {
                         McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(
                           *(unsigned __int16 *)(v4 + 56),
                           &TCPIP_SEND_SLOW_PATH,
-                          v103);
+                          v102);
                       }
                       else
                       {
-                        McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v102, &TCPIP_SEND_SLOW_PATH, v103);
+                        McTemplateK0pqqqqqbr5qbr7qqq_EtwWriteTransfer(v101, &TCPIP_SEND_SLOW_PATH, v102);
                       }
                     }
                     else
                     {
 LABEL_54:
-                      v37 = v106;
+                      v37 = v105;
                     }
                     if ( !*(_BYTE *)(v4 + 185) )
                     {
@@ -660,7 +658,7 @@ LABEL_54:
                       {
                         v40 = *(_QWORD *)(v38 + 8);
                         v41 = *(_DWORD *)(v38 + 24);
-                        v110 = v40;
+                        v109 = v40;
                         if ( *(_DWORD *)v38 == 1701736521 )
                         {
                           if ( v41 != 1 )
@@ -668,8 +666,8 @@ LABEL_54:
                             if ( v41 != 3
                               || *(_DWORD *)(v38 + 28) != 6
                               || *(int *)(a3 + 19696) < 1
-                              || (v104 = *(_QWORD *)(*(_QWORD *)v39 + 8LL), v40 != v104)
-                              || (*(_BYTE *)(v104 + 394) & 8) != 0
+                              || (v103 = *(_QWORD *)(*(_QWORD *)v39 + 8LL), v40 != v103)
+                              || (*(_BYTE *)(v103 + 394) & 8) != 0
                               || *(_DWORD *)(v40 + 40) > 1u
                               || !v7[9] )
                             {
@@ -678,7 +676,7 @@ LABEL_54:
                                 IppGetPacketCount(*(_QWORD *)v4);
                                 v44 = *(_QWORD *)v39;
                                 v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                if ( v106 == 2 )
+                                if ( v105 == 2 )
                                 {
                                   goto LABEL_73;
                                 }
@@ -703,7 +701,7 @@ LABEL_63:
                             }
                             if ( v42 )
                             {
-                              if ( !IsSessionStateFastPathCompatible(v118, v41) )
+                              if ( !IsSessionStateFastPathCompatible(v117, v41) )
                               {
                                 if ( (unk_1402339C2 & 0x40) == 0 )
                                 {
@@ -712,7 +710,7 @@ LABEL_63:
                                 IppGetPacketCount(*(_QWORD *)v4);
                                 v44 = *(_QWORD *)v39;
                                 v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                if ( v106 == 2 )
+                                if ( v105 == 2 )
                                 {
 LABEL_73:
                                   v47 = *v45;
@@ -723,14 +721,14 @@ LABEL_74:
                                 goto LABEL_110;
                               }
                             }
-                            else if ( !IsSessionStateFastPathCompatible_scrap(v118, v41, (__int64 *)va) )
+                            else if ( !IsSessionStateFastPathCompatible_scrap(v117, v41, (__int64 *)va) )
                             {
                               if ( (unk_1402339C2 & 0x40) != 0 )
                               {
                                 IppGetPacketCount(*(_QWORD *)v4);
                                 v44 = *(_QWORD *)v39;
                                 v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                if ( v106 == 2 )
+                                if ( v105 == 2 )
                                 {
                                   goto LABEL_73;
                                 }
@@ -738,14 +736,12 @@ LABEL_74:
                               }
                               goto LABEL_75;
                             }
-                            v126 = 18LL * (v106 & 1);
-                            if ( !(unsigned int)KfdIsLayerEmpty(*(unsigned __int16 *)((char *)&AddressFamilyInformation
-                                                                                    + v126
-                                                                                    + 10))
+                            v125 = 18LL * (v105 & 1);
+                            if ( !(unsigned int)KfdIsLayerEmpty(*(unsigned __int16 *)((char *)&AddressFamilyInformation[5]
+                                                                                    + v125))
                               || **(_DWORD **)(v4 + 40) == 1634496585
-                              && !(unsigned int)KfdIsLayerEmpty(*(unsigned __int16 *)((char *)&AddressFamilyInformation
-                                                                                    + v126
-                                                                                    + 8)) )
+                              && !(unsigned int)KfdIsLayerEmpty(*(unsigned __int16 *)((char *)&AddressFamilyInformation[4]
+                                                                                    + v125)) )
                             {
                               if ( (unk_1402339C2 & 0x40) == 0 )
                               {
@@ -754,15 +750,15 @@ LABEL_74:
                               IppGetPacketCount(*(_QWORD *)v4);
                               v44 = *(_QWORD *)v39;
                               v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                              if ( v106 == 2 )
+                              if ( v105 == 2 )
                               {
                                 goto LABEL_73;
                               }
                               goto LABEL_110;
                             }
-                            if ( !v107 )
+                            if ( !v106 )
                             {
-                              if ( *(_DWORD *)(*(_QWORD *)(v110 + 48) + 12LL) != 6 )
+                              if ( *(_DWORD *)(*(_QWORD *)(v109 + 48) + 12LL) != 6 )
                               {
                                 if ( (unk_1402339C2 & 0x40) == 0 )
                                 {
@@ -784,13 +780,13 @@ LABEL_110:
                               }
                               if ( *(_WORD *)(v4 + 56) == 6 )
                               {
-                                if ( (*(_BYTE *)(v110 + 128) & 0x20) == 0 )
+                                if ( (*(_BYTE *)(v109 + 128) & 0x20) == 0 )
                                 {
                                   if ( (unk_1402339C2 & 0x40) != 0 )
                                   {
                                     IppGetPacketCount(*(_QWORD *)v4);
                                     v47 = *(_QWORD *)v39;
-                                    if ( v106 == 2 )
+                                    if ( v105 == 2 )
                                     {
                                       v47 = **(_QWORD **)(*(_QWORD *)v39 + 16LL);
                                     }
@@ -799,13 +795,13 @@ LABEL_110:
                                   goto LABEL_75;
                                 }
                               }
-                              else if ( (*(_BYTE *)(v110 + 395) & 4) == 0 )
+                              else if ( (*(_BYTE *)(v109 + 395) & 4) == 0 )
                               {
                                 if ( (unk_1402339C2 & 0x40) != 0 )
                                 {
                                   IppGetPacketCount(*(_QWORD *)v4);
                                   v47 = *(_QWORD *)v39;
-                                  if ( v106 == 2 )
+                                  if ( v105 == 2 )
                                   {
                                     v47 = **(_QWORD **)(*(_QWORD *)v39 + 16LL);
                                   }
@@ -814,14 +810,14 @@ LABEL_110:
                                 goto LABEL_75;
                               }
                             }
-                            if ( *(_DWORD *)(v110 + 416) )
+                            if ( *(_DWORD *)(v109 + 416) )
                             {
                               if ( (unk_1402339C2 & 0x40) != 0 )
                               {
                                 IppGetPacketCount(*(_QWORD *)v4);
                                 v44 = *(_QWORD *)v39;
                                 v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                if ( v106 == 2 )
+                                if ( v105 == 2 )
                                 {
                                   goto LABEL_73;
                                 }
@@ -829,18 +825,18 @@ LABEL_110:
                               }
                               goto LABEL_75;
                             }
-                            if ( !v114
-                              || *(_QWORD *)v114
-                              || *(_QWORD *)(v114 + 112)
-                              || !*(_QWORD *)(v114 + 8)
-                              || *(_DWORD *)(v114 + 140) )
+                            if ( !v113
+                              || *(_QWORD *)v113
+                              || *(_QWORD *)(v113 + 112)
+                              || !*(_QWORD *)(v113 + 8)
+                              || *(_DWORD *)(v113 + 140) )
                             {
                               if ( (unk_1402339C2 & 0x40) != 0 )
                               {
                                 IppGetPacketCount(*(_QWORD *)v4);
                                 v44 = *(_QWORD *)v39;
                                 v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                if ( v106 == 2 )
+                                if ( v105 == 2 )
                                 {
                                   goto LABEL_73;
                                 }
@@ -848,44 +844,44 @@ LABEL_110:
                               }
                               goto LABEL_75;
                             }
-                            v64 = *(_WORD *)(a3 + 28);
-                            v65 = *((unsigned __int8 *)&AddressFamilyInformation + 18 * (v106 & 1) + 2);
-                            v112 = v65;
-                            LOWORD(v126) = v64;
-                            if ( v107 )
+                            v63 = *(_WORD *)(a3 + 28);
+                            v64 = LOBYTE(AddressFamilyInformation[9 * (v105 & 1) + 1]);
+                            v111 = v64;
+                            LOWORD(v125) = v63;
+                            if ( v106 )
                             {
                               if ( (unsigned int)WfpTlShimInspectFastLoopbackSendDatagram(
                                                    *(_QWORD *)(v4 + 8),
-                                                   v64,
-                                                   v114) )
+                                                   v63,
+                                                   v113) )
                               {
                                 if ( (unk_1402339C2 & 0x40) != 0 )
                                 {
                                   IppGetPacketCount(*(_QWORD *)v4);
                                   v44 = *(_QWORD *)v39;
                                   v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                  if ( v77 == 2 )
+                                  if ( v76 == 2 )
                                   {
                                     goto LABEL_73;
                                   }
                                   goto LABEL_110;
                                 }
 LABEL_75:
-                                v48 = v116;
+                                v48 = v115;
                                 v7[24] = *(_DWORD *)(v4 + 52);
-                                *((_WORD *)v7 + 46) = v117;
+                                *((_WORD *)v7 + 46) = v116;
                                 *((_WORD *)v7 + 52) = *(_WORD *)(v4 + 56);
                                 v7[25] = *(_DWORD *)(v4 + 68);
-                                if ( !v116
+                                if ( !v115
                                   || (int)IppBatchSendPacket(
                                             (__int64)v7,
                                             *(_BYTE *)(v4 + 189),
                                             *(_BYTE *)(v4 + 190),
                                             *(_BYTE *)(v4 + 191)) < 0 )
                                 {
-                                  IppPacketizeDatagrams((int)v7);
+                                  IppPacketizeDatagrams((__int64)v7, 0);
                                 }
-                                v49 = v108;
+                                v49 = v107;
                                 goto LABEL_78;
                               }
                             }
@@ -893,18 +889,18 @@ LABEL_75:
                             {
                               if ( *(_DWORD *)(v39 + 112) < *(_DWORD *)(*(_QWORD *)(v38 + 16) + 92LL) )
                               {
-                                if ( (int *)a3 != &Ipv4Global || (v84 = 240, (*(_BYTE *)(v39 + 40) & 8) != 0) )
+                                if ( (int *)a3 != &Ipv4Global || (v83 = 240, (*(_BYTE *)(v39 + 40) & 8) != 0) )
                                 {
-                                  v84 = *(_DWORD *)(v110 + 444);
+                                  v83 = *(_DWORD *)(v109 + 444);
                                 }
                                 if ( (unsigned int)(*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4)
-                                   - *(_DWORD *)(v39 + 116) >= v84 )
+                                   - *(_DWORD *)(v39 + 116) >= v83 )
                                 {
                                   goto LABEL_325;
                                 }
                               }
                               if ( *(_WORD *)(v4 + 56) == 17
-                                && IppIsFragNeededForNbl(v114, *(_DWORD *)(v39 + 112) - v65) )
+                                && IppIsFragNeededForNbl(v113, *(_DWORD *)(v39 + 112) - v64) )
                               {
 LABEL_325:
                                 if ( (unk_1402339C2 & 0x40) != 0 )
@@ -912,7 +908,7 @@ LABEL_325:
                                   IppGetPacketCount(*(_QWORD *)v4);
                                   v44 = *(_QWORD *)v39;
                                   v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                                  if ( v105 == 2 )
+                                  if ( v104 == 2 )
                                   {
                                     goto LABEL_73;
                                   }
@@ -921,72 +917,72 @@ LABEL_325:
                                 goto LABEL_75;
                               }
                             }
-                            if ( !v123 )
+                            if ( !v122 )
                             {
                               if ( (Feature_5988_5730__private_featureState & 0x10) != 0 )
                               {
-                                v66 = Feature_5988_5730__private_featureState & 1;
+                                v65 = Feature_5988_5730__private_featureState & 1;
                               }
                               else
                               {
-                                v66 = Feature_5988_5730__private_IsEnabledDeviceUsageNoInline();
+                                v65 = Feature_5988_5730__private_IsEnabledDeviceUsageNoInline();
                               }
-                              if ( v66 )
+                              if ( v65 )
                               {
-                                if ( LODWORD(v119[3]) == -1 )
+                                if ( LODWORD(v118[3]) == -1 )
                                 {
                                   if ( v41 == 3 )
                                   {
-                                    LODWORD(v119[3]) = 1;
+                                    LODWORD(v118[3]) = 1;
                                   }
-                                  else if ( *(_BYTE *)(v110 + 448) )
+                                  else if ( *(_BYTE *)(v109 + 448) )
                                   {
-                                    LODWORD(v119[3]) = *(unsigned __int8 *)(v110 + 448);
+                                    LODWORD(v118[3]) = *(unsigned __int8 *)(v109 + 448);
                                   }
                                   else
                                   {
-                                    LODWORD(v119[3]) = *(unsigned __int8 *)(*(_QWORD *)v110 + 65LL);
+                                    LODWORD(v118[3]) = *(unsigned __int8 *)(*(_QWORD *)v109 + 65LL);
                                   }
                                 }
-                                if ( HIDWORD(v119[3]) == 255 )
+                                if ( HIDWORD(v118[3]) == 255 )
                                 {
-                                  HIDWORD(v119[3]) = 0;
+                                  HIDWORD(v118[3]) = 0;
                                 }
                               }
                               v50 = (int *)a3;
-                              if ( v107 )
+                              if ( v106 )
                               {
                                 v7[24] = *(_DWORD *)(v4 + 52);
-                                *((_WORD *)v7 + 46) = v117;
+                                *((_WORD *)v7 + 46) = v116;
                                 IppPreparePacketChecksum(a3, (__int64)v7);
                                 IpNlpFastContinueSendLoopbackDatagrams(
                                   0LL,
-                                  v112,
-                                  v110,
+                                  v111,
+                                  v109,
                                   v4,
                                   a3,
                                   a2,
                                   v7[9],
                                   v11,
                                   v7,
-                                  (UINT8 *)v119);
+                                  (UINT8 *)v118);
                               }
                               else
                               {
                                 IpNlpFastContinueSendDatagrams(
                                   0LL,
-                                  v112,
-                                  v110,
+                                  v111,
+                                  v109,
                                   v4,
                                   a3,
                                   v38,
                                   a2,
                                   v7[9],
                                   0,
-                                  (__int64)v119);
+                                  (__int64)v118);
                               }
-                              v48 = v116;
-                              v49 = v108;
+                              v48 = v115;
+                              v49 = v107;
                               goto LABEL_79;
                             }
                             goto LABEL_75;
@@ -999,7 +995,7 @@ LABEL_325:
                         }
                         else
                         {
-                          v107 = 1;
+                          v106 = 1;
                           if ( v41 == 1 && *(_BYTE *)(v4 + 187) )
                           {
                             goto LABEL_63;
@@ -1012,7 +1008,7 @@ LABEL_325:
                         IppGetPacketCount(*(_QWORD *)v4);
                         v44 = *(_QWORD *)v39;
                         v45 = *(__int64 **)(*(_QWORD *)v39 + 16LL);
-                        if ( v106 == 2 )
+                        if ( v105 == 2 )
                         {
                           goto LABEL_73;
                         }
@@ -1033,11 +1029,11 @@ LABEL_325:
                     v47 = v37;
                     goto LABEL_74;
                   }
-                  v122[0] = *((_QWORD *)v7 + 28);
-                  v122[1] = v7 + 58;
-                  LODWORD(v122[2]) = v7[64];
-                  v122[3] = *((_QWORD *)v7 + 27);
-                  v122[4] = *(_QWORD *)(*((_QWORD *)v7 + 27) + 8LL);
+                  v121[0] = *((_QWORD *)v7 + 28);
+                  v121[1] = v7 + 58;
+                  LODWORD(v121[2]) = v7[64];
+                  v121[3] = *((_QWORD *)v7 + 27);
+                  v121[4] = *(_QWORD *)(*((_QWORD *)v7 + 27) + 8LL);
                   v33 = *((_QWORD *)v7 + 27);
                   if ( *(_DWORD *)v33 == 1701736521 )
                   {
@@ -1047,30 +1043,30 @@ LABEL_325:
                   {
                     v34 = 0;
                   }
-                  LODWORD(v122[5]) = v34;
+                  LODWORD(v121[5]) = v34;
                   if ( **((_DWORD **)v7 + 27) != 1634496585 )
                   {
                     goto LABEL_46;
                   }
-                  v73 = v7[64];
-                  if ( v73 == 3 )
+                  v72 = v7[64];
+                  if ( v72 == 3 )
                   {
                     if ( (*((_BYTE *)v7 + 186) & 0x10) == 0 )
                     {
 LABEL_46:
-                      BYTE4(v122[5]) = 0;
+                      BYTE4(v121[5]) = 0;
 LABEL_47:
-                      v122[7] = *((_QWORD *)v7 + 26);
-                      LODWORD(v122[8]) = *(_DWORD *)(v4 + 136);
-                      v122[9] = *(_QWORD *)(v4 + 80);
-                      LODWORD(v122[10]) = *(_DWORD *)(v4 + 72);
-                      v122[11] = *((_QWORD *)v7 + 8);
-                      LODWORD(v122[12]) = v7[11];
-                      BYTE4(v122[10]) = v7[8] == 6 && *(_QWORD *)(v4 + 16);
-                      v122[6] = *((_QWORD *)v7 + 1);
+                      v121[7] = *((_QWORD *)v7 + 26);
+                      LODWORD(v121[8]) = *(_DWORD *)(v4 + 136);
+                      v121[9] = *(_QWORD *)(v4 + 80);
+                      LODWORD(v121[10]) = *(_DWORD *)(v4 + 72);
+                      v121[11] = *((_QWORD *)v7 + 8);
+                      LODWORD(v121[12]) = v7[11];
+                      BYTE4(v121[10]) = v7[8] == 6 && *(_QWORD *)(v4 + 16);
+                      v121[6] = *((_QWORD *)v7 + 1);
                       v35 = IppInspectLocalDatagramsOut(
                               *(_DWORD *)(v5 + 24),
-                              (__int64)v122,
+                              (__int64)v121,
                               v7[8],
                               a4,
                               (__int16 *)v7 + 94,
@@ -1088,19 +1084,19 @@ LABEL_47:
                           v56 = NextHopAndSource;
                           v57 = 257;
                         }
-                        v59 = v114;
+                        v59 = v113;
                         v58 = -536854160;
-                        v49 = v108;
+                        v49 = v107;
                         goto LABEL_116;
                       }
                       goto LABEL_51;
                     }
                   }
-                  else if ( v73 == 4 && (*((_BYTE *)v7 + 186) & 0x20) == 0 )
+                  else if ( v72 == 4 && (*((_BYTE *)v7 + 186) & 0x20) == 0 )
                   {
                     goto LABEL_46;
                   }
-                  BYTE4(v122[5]) = 1;
+                  BYTE4(v121[5]) = 1;
                   goto LABEL_47;
                 }
                 if ( *(_DWORD *)(**(_QWORD **)(*(_QWORD *)v27 + 8LL) + 20LL) != *(_DWORD *)(*((_QWORD *)v7 + 26) + 24LL) )
@@ -1116,7 +1112,7 @@ LABEL_47:
                   goto LABEL_37;
                 }
                 v5 = a3;
-                v13 = (int *)v113;
+                v13 = (int *)v112;
                 NextHopAndSource = -1073741275;
               }
               else
@@ -1125,104 +1121,104 @@ LABEL_47:
                 {
                   v29 = (char *)(v7 + 54);
                   v5 = a3;
-                  v13 = (int *)v113;
+                  v13 = (int *)v112;
                   *((_QWORD *)v7 + 28) = *(_QWORD *)(v4 + 112);
                   *((_QWORD *)v7 + 27) = *(_QWORD *)(v4 + 40);
                   goto LABEL_38;
                 }
                 if ( v26 == 6 && !*v20 )
                 {
-                  v95 = *(_QWORD *)(v4 + 112);
-                  if ( v95 )
+                  v94 = *(_QWORD *)(v4 + 112);
+                  if ( v94 )
                   {
-                    v96 = *(__int64 **)(v95 + 8);
-                    LODWORD(v126) = *(_DWORD *)(v4 + 136);
-                    v121 = 0LL;
-                    if ( !IppCanonicalizeScopeId(*v96, v25, (int *)va) )
+                    v95 = *(__int64 **)(v94 + 8);
+                    LODWORD(v125) = *(_DWORD *)(v4 + 136);
+                    v120 = 0LL;
+                    if ( !IppCanonicalizeScopeId(*v95, v25, (int *)va) )
                     {
                       v5 = a3;
-                      v13 = (int *)v113;
+                      v13 = (int *)v112;
                       NextHopAndSource = -1073741305;
                       goto LABEL_114;
                     }
                     NextHopAndSource = IppValidateRouteLookup(
-                                         **(_QWORD **)(v95 + 8),
+                                         **(_QWORD **)(v94 + 8),
                                          *((IN_ADDR **)v7 + 31),
                                          (int *)va,
-                                         *(_QWORD *)(v95 + 8),
-                                         v95);
+                                         *(_QWORD *)(v94 + 8),
+                                         v94);
                     if ( NextHopAndSource < 0 )
                     {
                       v5 = a3;
-                      v13 = (int *)v113;
+                      v13 = (int *)v112;
                       goto LABEL_114;
                     }
-                    v97 = v126;
+                    v96 = v125;
                     Path = (_QWORD *)IppFindPath(
-                                       **(_QWORD **)(v95 + 8),
+                                       **(_QWORD **)(v94 + 8),
                                        0LL,
                                        *((const void **)v7 + 31),
-                                       v126,
-                                       *(_QWORD *)(v95 + 8),
-                                       v95);
+                                       v125,
+                                       *(_QWORD *)(v94 + 8),
+                                       v94);
                     *((_QWORD *)v7 + 26) = Path;
                     v29 = (char *)(v7 + 54);
                     if ( Path )
                     {
                       *((_BYTE *)v7 + 184) |= 0x20u;
-                      v99 = IppGetNextHopFromPath(Path);
-                      *(_QWORD *)v29 = v99;
-                      if ( !v99 )
+                      v98 = IppGetNextHopFromPath(Path);
+                      *(_QWORD *)v29 = v98;
+                      if ( !v98 )
                       {
                         v5 = a3;
-                        v13 = (int *)v113;
+                        v13 = (int *)v112;
                         NextHopAndSource = -1073741275;
                         goto LABEL_114;
                       }
-                      v100 = (_QWORD *)*((_QWORD *)v7 + 26);
+                      v99 = (_QWORD *)*((_QWORD *)v7 + 26);
                       *((_BYTE *)v7 + 184) |= 0x80u;
-                      *((_QWORD *)v7 + 28) = *v100;
+                      *((_QWORD *)v7 + 28) = *v99;
                     }
                     else
                     {
                       NextHopAndSource = IppFindNextHopAndSource(
-                                           **(_QWORD **)(v95 + 8),
-                                           *(_QWORD *)(v95 + 8),
-                                           *((_QWORD *)v7 + 31),
-                                           v97,
-                                           v95,
-                                           v7 + 54,
-                                           &v121,
+                                           **(_QWORD **)(v94 + 8),
+                                           *(_QWORD *)(v94 + 8),
+                                           *((UCHAR **)v7 + 31),
+                                           v96,
+                                           v94,
+                                           (volatile signed __int64 **)v7 + 27,
+                                           &v120,
                                            0LL,
                                            0LL);
                       if ( NextHopAndSource < 0 )
                       {
                         v5 = a3;
-                        v13 = (int *)v113;
+                        v13 = (int *)v112;
                         goto LABEL_114;
                       }
-                      v101 = v121;
+                      v100 = v120;
                       *((_BYTE *)v7 + 184) |= 0xC0u;
-                      *((_QWORD *)v7 + 28) = v101;
+                      *((_QWORD *)v7 + 28) = v100;
                     }
                     v5 = a3;
-                    v13 = (int *)v113;
+                    v13 = (int *)v112;
                     goto LABEL_38;
                   }
                 }
-                v69 = v113;
-                if ( !v113 )
+                v68 = v112;
+                if ( !v112 )
                 {
-                  v113 = (char *)PplAllocateFromLookasideList((__int64)IppJoinPathArgsPool);
-                  v69 = v113;
-                  if ( !v113 )
+                  v112 = (char *)PplAllocateFromLookasideList((__int64)IppJoinPathArgsPool);
+                  v68 = v112;
+                  if ( !v112 )
                   {
                     if ( unk_1402339C3 < 0 )
                     {
                       McTemplateK0z_EtwWriteTransfer(
                         MICROSOFT_TCPIP_PROVIDER_Context,
                         &TCPIP_MEMORY_FAILURES,
-                        v81,
+                        v80,
                         L"join path arguments (IPNG)");
                     }
                     v5 = a3;
@@ -1231,30 +1227,30 @@ LABEL_47:
                     goto LABEL_114;
                   }
                 }
-                memset(v69, 0, 0xA0uLL);
-                *(_OWORD *)v69 = *(_OWORD *)(v4 + 152);
-                v69[2] = *v22;
-                v70 = *v20;
-                v13 = (int *)v113;
+                memset(v68, 0, 0xA0uLL);
+                *(_OWORD *)v68 = *(_OWORD *)(v4 + 152);
+                v68[2] = *v22;
+                v69 = *v20;
+                v13 = (int *)v112;
                 v5 = a3;
-                *((_DWORD *)v113 + 6) = v70;
-                *((_QWORD *)v113 + 4) = *(_QWORD *)(v4 + 80);
-                *(_OWORD *)(v113 + 40) = *(_OWORD *)(v4 + 96);
-                *((_DWORD *)v113 + 14) = *(_DWORD *)(v4 + 136);
-                *((_QWORD *)v113 + 8) = *((_QWORD *)v7 + 31);
-                *(_OWORD *)(v113 + 72) = *(_OWORD *)(v4 + 112);
-                *((_QWORD *)v113 + 11) = *(_QWORD *)(v4 + 128);
-                NextHopAndSource = IppJoinPath(a3, (__int64)v113);
+                *((_DWORD *)v112 + 6) = v69;
+                *((_QWORD *)v112 + 4) = *(_QWORD *)(v4 + 80);
+                *(_OWORD *)(v112 + 40) = *(_OWORD *)(v4 + 96);
+                *((_DWORD *)v112 + 14) = *(_DWORD *)(v4 + 136);
+                *((_QWORD *)v112 + 8) = *((_QWORD *)v7 + 31);
+                *(_OWORD *)(v112 + 72) = *(_OWORD *)(v4 + 112);
+                *((_QWORD *)v112 + 11) = *(_QWORD *)(v4 + 128);
+                NextHopAndSource = IppJoinPath(a3, (__int64)v112);
                 if ( NextHopAndSource >= 0 )
                 {
-                  v71 = (_QWORD *)*((_QWORD *)v113 + 15);
+                  v70 = (_QWORD *)*((_QWORD *)v112 + 15);
                   *((_BYTE *)v7 + 184) |= 0x20u;
-                  *((_QWORD *)v7 + 26) = v71;
-                  *((_QWORD *)v7 + 28) = *v71;
-                  v72 = IppGetNextHopFromPath(v71);
+                  *((_QWORD *)v7 + 26) = v70;
+                  *((_QWORD *)v7 + 28) = *v70;
+                  v71 = IppGetNextHopFromPath(v70);
                   v29 = (char *)(v7 + 54);
-                  *((_QWORD *)v7 + 27) = v72;
-                  if ( v72 )
+                  *((_QWORD *)v7 + 27) = v71;
+                  if ( v71 )
                   {
                     *((_BYTE *)v7 + 184) |= 0x80u;
                     goto LABEL_38;
@@ -1263,9 +1259,9 @@ LABEL_47:
                 }
               }
 LABEL_114:
-              v49 = v108;
-              v59 = v114;
-              PacketCount = IppGetPacketCount(v114);
+              v49 = v107;
+              v59 = v113;
+              PacketCount = IppGetPacketCount(v113);
               *(_DWORD *)(v61 + 164) += PacketCount;
               v56 = NextHopAndSource;
               if ( v57 == 294 )
@@ -1312,20 +1308,20 @@ LABEL_13:
   if ( v8 || (v7 = (int *)PplAllocateFromLookasideList((__int64)IppControlPool)) != 0LL )
   {
     v13 = 0LL;
-    v111 = 1;
+    v110 = 1;
     goto LABEL_6;
   }
   if ( unk_1402339C3 < 0 )
   {
-    McTemplateK0z_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_MEMORY_FAILURES, v80, L"control (IPNG)");
+    McTemplateK0z_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_MEMORY_FAILURES, v79, L"control (IPNG)");
   }
-  *(_DWORD *)(v114 + 140) = -1073741670;
+  *(_DWORD *)(v113 + 140) = -1073741670;
   if ( unk_1402339C6 < 0 || byte_14022EC10 )
   {
-    IppLogSendDatagramsDiscard(v5, (_QWORD *)v4, 0LL, v114, 264, -536854176);
+    IppLogSendDatagramsDiscard(v5, (_QWORD *)v4, 0LL, v113, 264, -536854176);
   }
-  LOBYTE(v79) = 1;
-  NetioDereferenceNetBufferListChain(v114, v79);
+  LOBYTE(v78) = 1;
+  NetioDereferenceNetBufferListChain(v113, v78);
   v51 = v9;
 LABEL_84:
   KeLowerIrql(v51);

@@ -24,7 +24,7 @@ char __fastcall SystemSettings::Personalization::ThemeHelper::TryFindThemeWithFi
   WCHAR *v11; // rdx
   __int64 v13[2]; // [rsp+20h] [rbp-10h] BYREF
   int v14; // [rsp+70h] [rbp+40h] BYREF
-  int v15; // [rsp+80h] [rbp+50h] BYREF
+  signed int v15; // [rsp+80h] [rbp+50h] BYREF
   OLECHAR *v16; // [rsp+88h] [rbp+58h] BYREF
 
   *a3 = 0;
@@ -34,7 +34,7 @@ char __fastcall SystemSettings::Personalization::ThemeHelper::TryFindThemeWithFi
   {
     v14 = -1;
   }
-  if ( (*(int (__fastcall **)(_QWORD, int *))(**(_QWORD **)(a1 + 272) + 64LL))(*(_QWORD *)(a1 + 272), &v15) >= 0 )
+  if ( (*(int (__fastcall **)(_QWORD, signed int *))(**(_QWORD **)(a1 + 272) + 64LL))(*(_QWORD *)(a1 + 272), &v15) >= 0 )
   {
     for ( i = 0; (int)i < v15; ++i )
     {

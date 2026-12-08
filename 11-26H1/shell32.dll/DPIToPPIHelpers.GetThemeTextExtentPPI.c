@@ -20,11 +20,11 @@ __int64 __fastcall DPIToPPIHelpers::GetThemeTextExtentPPI(
         const WCHAR *a8,
         int a9,
         int a10,
-        __int64 a11,
+        DTTOPTS *a11,
         tagRECT *a12,
         tagRECT *a13)
 {
-  int v17; // eax
+  DWORD dwFlags; // eax
   __int64 result; // rax
   __int64 v19; // [rsp+28h] [rbp-F0h]
   DTTOPTS v20; // [rsp+60h] [rbp-B8h] BYREF
@@ -39,13 +39,13 @@ __int64 __fastcall DPIToPPIHelpers::GetThemeTextExtentPPI(
   v20.dwSize = 72;
   if ( a11 )
   {
-    v17 = *(_DWORD *)(a11 + 4);
+    dwFlags = a11->dwFlags;
   }
   else
   {
-    v17 = 0;
+    dwFlags = 0;
   }
-  v20.dwFlags = v17 | 0x200;
+  v20.dwFlags = dwFlags | 0x200;
   result = DPIToPPIHelpers::DrawThemeTextExPPI(a1, a2, a3, a4, a5, v19, a7, a8, a9, a10 | 0x400u, &v21, &v20);
   *a13 = v21;
   return result;

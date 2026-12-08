@@ -11,5 +11,5 @@ __int64 __fastcall CMultitaskingViewManager::ShowRequestedVirtualDesktopSwitcher
         __int64 a2)
 {
   *(_QWORD *)(a2 + 104) = *(_QWORD *)(a2 + 224) + 56LL;
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(__int64 **)(a2 + 104));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(RTL_SRWLOCK **)(a2 + 104));
 }

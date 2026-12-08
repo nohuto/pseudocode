@@ -37,7 +37,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(
   __int64 v10; // rsi
   int v11; // r15d
   unsigned __int64 v12; // rbx
-  unsigned __int64 *v13; // rbx
+  _MMSUPPORT_FULL *v13; // rbx
   LONG *SharedVm; // rbx
   __int64 v16; // r14
   __int64 v17; // rdx
@@ -51,7 +51,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(
   bool v25; // zf
   char v26; // si
   __int64 v27; // rbx
-  unsigned __int64 v28; // r11
+  __int64 *v28; // r11
   unsigned __int64 v29; // rax
   unsigned __int64 v30; // rbx
   unsigned __int8 v31; // al
@@ -63,10 +63,10 @@ __int64 __fastcall MiDuplicateCloneLeaf(
   int v37; // [rsp+28h] [rbp-40h]
   _BYTE *v38; // [rsp+30h] [rbp-38h]
   char PfnPriority; // [rsp+30h] [rbp-38h]
-  char *v40; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v40; // [rsp+38h] [rbp-30h] BYREF
 
   v8 = MI_READ_PTE_LOCK_FREE(a1);
-  v40 = (char *)v8;
+  v40 = v8;
   if ( (v8 & 1) != 0 )
   {
     v9 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v40) >> 12) & 0xFFFFFFFFFFLL;
@@ -92,14 +92,14 @@ __int64 __fastcall MiDuplicateCloneLeaf(
     v10 = 48 * v9 - 0x220000000000LL;
     if ( (*(_BYTE *)(v10 + 34) & 0x20) != 0 )
     {
-      v13 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
-      v40 = (char *)v13;
+      v13 = (_MMSUPPORT_FULL *)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+      v40 = (__int64)v13;
       _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      MiUnlockWorkingSetExclusive((__int64)v13, a4);
+      MiUnlockWorkingSetExclusive(v13, a4);
       v38 = (char *)&KeGetCurrentThread()[1].Queue + 6;
       ++*v38;
       --*v38;
-      SharedVm = (LONG *)MiGetSharedVm((__int64)v13);
+      SharedVm = (LONG *)MiGetSharedVm(v13);
       ExAcquireSpinLockExclusive(SharedVm);
       SharedVm[1] = 0;
       return 0LL;
@@ -146,9 +146,9 @@ __int64 __fastcall MiDuplicateCloneLeaf(
       }
     }
     __writecr8(a5);
-    updated = MiUpdateTransitionPteFrame((__int64)v40, a3);
+    updated = MiUpdateTransitionPteFrame(v40, a3);
   }
-  v40 = (char *)updated;
+  v40 = updated;
   v26 = updated;
   v35 = 0;
   v27 = updated;
@@ -171,13 +171,13 @@ LABEL_29:
       goto LABEL_29;
     }
   }
-  v28 = (unsigned __int64)a2;
+  v28 = a2;
   *a2 = v27;
   if ( v35 )
   {
     MiWritePteShadow((__int64)a2);
   }
-  v29 = MiVaToPfnEx(v28);
+  v29 = MiVaToPfnEx((unsigned __int64)v28);
   MiInitializePfnForOtherProcess(a3, a1, v29, 16);
   *(_QWORD *)(v18 + 16) = *(_QWORD *)(v18 + 16) & 0xFFFFFFFFFFFFFC1FuLL | (32LL * (unsigned int)v16);
   v30 = (unsigned __int8)MiLockPageInline(v18);

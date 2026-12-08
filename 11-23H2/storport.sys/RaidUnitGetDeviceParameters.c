@@ -37,7 +37,7 @@ int __fastcall RaidUnitGetDeviceParameters(__int64 a1)
   __int64 v23; // [rsp+F0h] [rbp-10h]
   int v24; // [rsp+F8h] [rbp-8h]
   int v25; // [rsp+108h] [rbp+8h]
-  const WCHAR *v26; // [rsp+110h] [rbp+10h]
+  const wchar_t *v26; // [rsp+110h] [rbp+10h]
   __int64 v27; // [rsp+118h] [rbp+18h]
   int v28; // [rsp+120h] [rbp+20h]
   __int64 v29; // [rsp+128h] [rbp+28h]

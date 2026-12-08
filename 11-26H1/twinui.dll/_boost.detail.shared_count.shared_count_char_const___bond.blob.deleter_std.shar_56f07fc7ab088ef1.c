@@ -18,6 +18,6 @@ void __fastcall __noreturn boost::detail::shared_count::shared_count_char_const_
   *(_OWORD *)(a2 + 32) = 0LL;
   v3 = (__int64 *)std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>((_QWORD *)(a2 + 32));
   std::shared_ptr<ViewInfoAuto>::swap(v3, *(__int64 **)(a2 + 80));
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(a2 + 32);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)(a2 + 32));
   throw;
 }

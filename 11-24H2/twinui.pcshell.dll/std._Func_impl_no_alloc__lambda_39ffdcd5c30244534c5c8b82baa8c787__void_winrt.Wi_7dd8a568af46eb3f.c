@@ -20,7 +20,7 @@ _QWORD *__fastcall std::_Func_impl_no_alloc__lambda_39ffdcd5c30244534c5c8b82baa8
   *v2 = &off_1807BF678;
   v2[1] = *(_QWORD *)(a1 + 8);
   v2[2] = *(_QWORD *)(a1 + 16);
-  std::wstring::wstring((__int64)(v2 + 3), a1 + 24);
+  std::wstring::wstring((__int64)(v2 + 3), (_RTL_CRITICAL_SECTION *)(a1 + 24));
   *((_BYTE *)v2 + 56) = *(_BYTE *)(a1 + 56);
   v4 = 0LL;
   std::_Global_new_std::_Func_impl_no_alloc__lambda_8a1a6f7e31ca71a276b23a1eaf1a2e5c__void___lambda_8a1a6f7e31ca71a276b23a1eaf1a2e5c____::_2_::_Guard_type::__Guard_type(&v4);

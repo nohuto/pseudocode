@@ -31,7 +31,7 @@ __int64 __fastcall WmipQueryWmiDataBlock(
   ULONG *v9; // r12
   ULONG v11; // r14d
   _DWORD *v12; // rbx
-  int v13; // eax
+  unsigned int v13; // eax
   _BYTE *v14; // rcx
   int SysIds; // esi
   int SMBiosEventlog; // eax

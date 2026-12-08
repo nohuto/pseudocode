@@ -16,9 +16,9 @@
 
 struct IUnknown *__fastcall winrt::Windows::Data::Json::JsonObject::JsonObject(struct IUnknown *this)
 {
-  void (__fastcall *v3)(__int64, __int64 *); // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (void (__fastcall *)(__int64, __int64 *))&qword_1804DF4E8;
+  v3 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_1804DF4E8;
   _InterlockedIncrement64(&qword_1804DF4E8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Data::Json::JsonObject,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -30,11 +30,11 @@ struct IUnknown *__fastcall winrt::Windows::Data::Json::JsonObject::JsonObject(s
   else
   {
     _InterlockedDecrement64(&qword_1804DF4E8);
-    v3 = (void (__fastcall *)(__int64, __int64 *))_lambda_63b666b759e740627ed77e2c1fafff5a_::_lambda_invoker_cdecl_;
+    v3 = _lambda_63b666b759e740627ed77e2c1fafff5a_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Data::Json::JsonObject,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Data::Json::JsonObject (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       this,
       (__int64)this,
-      &v3);
+      (void (__fastcall **)(__int64, __int64 *))&v3);
   }
   return this;
 }

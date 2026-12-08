@@ -51,9 +51,9 @@ __int64 __fastcall CreativeFramework::Actions::GetEntitlementForRecord(
   char v30[7]; // [rsp+41h] [rbp-137h] BYREF
   const WCHAR **v31; // [rsp+48h] [rbp-130h] BYREF
   const WCHAR *v32; // [rsp+50h] [rbp-128h] BYREF
-  const WCHAR **v33; // [rsp+58h] [rbp-120h]
-  const WCHAR **v34; // [rsp+60h] [rbp-118h]
-  __int64 *v35; // [rsp+68h] [rbp-110h]
+  __int64 *v33; // [rsp+58h] [rbp-120h]
+  __int64 *v34; // [rsp+60h] [rbp-118h]
+  HSTRING_HEADER *v35; // [rsp+68h] [rbp-110h]
   __int64 *v36; // [rsp+70h] [rbp-108h]
   __int64 *v37; // [rsp+78h] [rbp-100h]
   __int64 *v38; // [rsp+80h] [rbp-F8h]
@@ -66,10 +66,10 @@ __int64 __fastcall CreativeFramework::Actions::GetEntitlementForRecord(
   HSTRING_HEADER v45; // [rsp+110h] [rbp-68h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+178h] [rbp+0h]
 
-  v33 = (const WCHAR **)a3;
-  v34 = (const WCHAR **)a2;
+  v33 = a3;
+  v34 = a2;
   v7 = a1;
-  v35 = a1;
+  v35 = (HSTRING_HEADER *)a1;
   v38 = a1;
   v37 = a2;
   v36 = a3;
@@ -116,8 +116,8 @@ LABEL_7:
   v13 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v43, a5)[1].Reserved.Reserved1;
   v41 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, word_180106C64, 1u, 0);
-  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v44, v33);
-  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v45, v34);
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v44, (const WCHAR **)v33);
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v45, (const WCHAR **)v34);
   v28 = Reserved1;
   v27 = 0;
   *(_QWORD *)v26 = v13;
@@ -148,14 +148,14 @@ LABEL_7:
     v17 = 1;
     v29 = 1;
     v7 = v38;
-    v35 = v38;
-    v34 = (const WCHAR **)v37;
-    v33 = (const WCHAR **)v36;
+    v35 = (HSTRING_HEADER *)v38;
+    v34 = v37;
+    v33 = v36;
     v8 = v39;
     goto LABEL_13;
   }
   v17 = v29;
-  v7 = v35;
+  v7 = (__int64 *)v35;
   v8 = v31;
 LABEL_13:
   if ( v17 )
@@ -166,8 +166,8 @@ LABEL_14:
     v20 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v44, v8)[1].Reserved.Reserved1;
     v41 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, word_180106C64, 1u, 0);
-    Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v43, v33);
-    Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v42, v34);
+    Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v43, (const WCHAR **)v33);
+    Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v42, (const WCHAR **)v34);
     v28 = v19;
     v27 = v29;
     *(_QWORD *)v26 = v20;
@@ -199,8 +199,8 @@ LABEL_14:
   }
   LODWORD(v31) = 0;
   ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::ReportEntitlementAcquisitionState<wchar_t const * const &,wchar_t const * const &,bool &,unsigned int,wchar_t const * const &>(
-    (__int64 *)v34,
-    (__int64 *)v33,
+    v34,
+    v33,
     v30,
     (int *)&v31,
     (__int64 *)&v32);

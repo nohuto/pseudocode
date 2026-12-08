@@ -20,7 +20,7 @@ unsigned __int64 __fastcall detail::vector_facade<CGdiSpriteBitmap *,detail::poi
 {
   unsigned __int64 v6; // rdi
   unsigned __int64 v7; // r15
-  unsigned __int64 v8; // rbx
+  __int64 v8; // rbx
   unsigned __int64 result; // rax
   void *v10; // rdi
   __int64 v11; // rbx
@@ -55,7 +55,7 @@ unsigned __int64 __fastcall detail::vector_facade<CGdiSpriteBitmap *,detail::poi
       ModuleFailFastForHRESULT(0x8000FFFF, retaddr);
     }
   }
-  v8 = (unsigned __int64)a1;
+  v8 = (__int64)a1;
 LABEL_7:
   result = (unsigned __int64)stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v15, v8, v7);
   if ( v6 != v7 )

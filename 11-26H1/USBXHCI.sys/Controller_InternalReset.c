@@ -168,7 +168,7 @@ int __fastcall Controller_InternalReset(__int64 a1, __int64 a2, __int64 a3)
       "During controller reset recovery, controller stop timed out",
       0LL,
       0LL);
-    Controller_ReportFatalErrorEx(a1, 4LL, 4107LL, 0LL, v11, 0LL, 0LL, 0LL);
+    Controller_ReportFatalErrorEx(a1, 4u, 4107, 0LL, v11, 0LL, 0LL, 0LL);
 LABEL_45:
     Command_FailAllCommands(*(_QWORD *)(a1 + 144));
     result = ((__int64 (__fastcall *)(__int64, _QWORD))qword_140070D00)(UcxDriverGlobals, *(_QWORD *)(a1 + 8));
@@ -225,7 +225,7 @@ LABEL_45:
       "During controller reset recovery, controller reset timed out",
       0LL,
       0LL);
-    Controller_ReportFatalErrorEx(a1, 4LL, 4103LL, 0LL, v12, 0LL, 0LL, 0LL);
+    Controller_ReportFatalErrorEx(a1, 4u, 4103, 0LL, v12, 0LL, 0LL, 0LL);
     LODWORD(v11) = v12;
     goto LABEL_45;
   }
@@ -252,7 +252,7 @@ LABEL_45:
       "During controller reset recovery, controller start timed out",
       0LL,
       0LL);
-    Controller_ReportFatalErrorEx(a1, 4LL, 4104LL, 0LL, v11, 0LL, 0LL, 0LL);
+    Controller_ReportFatalErrorEx(a1, 4u, 4104, 0LL, v11, 0LL, 0LL, 0LL);
     goto LABEL_45;
   }
   result = Command_ControllerResetPostResetSuccess(*(_QWORD *)(a1 + 144));

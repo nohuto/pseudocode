@@ -124,7 +124,7 @@ __int64 __fastcall TxfActOnFile(__int64 a1, char *a2, int a3, int a4, int a5, CL
     }
     if ( a1 )
     {
-      NtfsPreRequestProcessingExtend(a1, (unsigned int)v9);
+      NtfsPreRequestProcessingExtend(a1, v9);
     }
 LABEL_7:
     v10 = 0;

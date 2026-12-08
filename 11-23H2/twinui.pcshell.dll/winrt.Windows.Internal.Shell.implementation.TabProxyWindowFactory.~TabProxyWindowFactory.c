@@ -27,7 +27,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindowF
   wil::details::SetEvent(*((wil::details **)this + 5), a2);
   if ( *((_QWORD *)this + 10) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 10);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 10);
   }
   if ( *((_QWORD *)this + 9) )
   {

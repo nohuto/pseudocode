@@ -37,14 +37,13 @@ __int64 __fastcall ItemStore_GetCachedProperty(
   int v21; // [rsp+80h] [rbp-51h] BYREF
   struct IPropertyStore *v22; // [rsp+88h] [rbp-49h] BYREF
   struct IPropertyKeyStore *v23; // [rsp+90h] [rbp-41h] BYREF
-  __int128 v24; // [rsp+98h] [rbp-39h] BYREF
-  BYTE *v25; // [rsp+A8h] [rbp-29h]
-  PROPVARIANT v26; // [rsp+B0h] [rbp-21h] BYREF
+  struct tagPROPVARIANT v24; // [rsp+98h] [rbp-39h] BYREF
+  PROPVARIANT v25; // [rsp+B0h] [rbp-21h] BYREF
 
   v21 = a3;
   *(_OWORD *)&a11->vt = 0LL;
   a11->bstrblobVal.pData = 0LL;
-  CachedProperty = _GetCachedProperty(a1, a2, a3, (int *)&v22, (__int64)a11);
+  CachedProperty = _GetCachedProperty((struct IShellItem2 *)a1, a2, a3, (int *)&v22, (__int64)a11);
   v13 = (int)v22;
   if ( CachedProperty < 0 || (_DWORD)v22 )
   {
@@ -61,14 +60,13 @@ __int64 __fastcall ItemStore_GetCachedProperty(
                &GUID_3017056d_9a91_4e90_937d_746c72abbf4f,
                &v20) >= 0 )
         {
-          if ( (int)_GetCachedProperty((__int64)v20, a2, v21, 0LL, (__int64)&v24) >= 0 )
+          if ( (int)_GetCachedProperty(v20, a2, v21, 0LL, (__int64)&v24) >= 0 )
           {
             CachedProperty = 0;
             v13 = 0;
-            (*(void (__fastcall **)(__int64, __int64, __int128 *))(*(_QWORD *)a1 + 48LL))(a1, a2, &v24);
+            (*(void (__fastcall **)(__int64, __int64, struct tagPROPVARIANT *))(*(_QWORD *)a1 + 48LL))(a1, a2, &v24);
             PropVariantClear(a11);
-            *(_OWORD *)&a11->vt = v24;
-            a11->bstrblobVal.pData = v25;
+            *a11 = v24;
           }
           ((void (__fastcall *)(struct IShellItem2 *))v20->lpVtbl->Release)(v20);
         }
@@ -149,11 +147,11 @@ LABEL_39:
       {
         for ( i = 0; i < v21; ++i )
         {
-          if ( (*(int (__fastcall **)(struct IPropertyKeyStore *, _QWORD, __int128 *))(*(_QWORD *)v23 + 32LL))(
+          if ( (*(int (__fastcall **)(struct IPropertyKeyStore *, _QWORD, struct tagPROPVARIANT *))(*(_QWORD *)v23 + 32LL))(
                  v23,
                  (unsigned int)i,
                  &v24) >= 0
-            && (*(_DWORD *)(a2 + 16) != (_DWORD)v25 || !IsEqualGUID((_QWORD *)a2, &v24))
+            && (*(_DWORD *)(a2 + 16) != *((_DWORD *)&v24.decVal + 4) || !IsEqualGUID((_QWORD *)a2, &v24))
             && (int)ItemStore_GetCachedPropertyWithNoBatching(
                       a1,
                       (__int64)&v24,
@@ -164,9 +162,9 @@ LABEL_39:
                       (__int64)psfParent,
                       (__int64)a9,
                       0LL,
-                      (__int64)&v26) >= 0 )
+                      (__int64)&v25) >= 0 )
           {
-            PropVariantClear(&v26);
+            PropVariantClear(&v25);
           }
         }
         CachedProperty = ItemStore_GetCachedPropertyWithNoBatching(

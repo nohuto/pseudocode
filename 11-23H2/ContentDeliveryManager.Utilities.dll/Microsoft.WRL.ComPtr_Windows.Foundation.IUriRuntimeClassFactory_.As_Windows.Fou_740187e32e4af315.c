@@ -18,6 +18,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<Windows::Foundation::IUriRuntimeClassF
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return v4(v3, &GUID_c1d432ba_c824_4452_a7fd_512bc3bbe9a1, a2);
 }

@@ -22,7 +22,7 @@ void __fastcall UwpWindowWrapperBase::SetFocusState(__int64 a1, int a2)
   v2 = a1 - 16;
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 - 16 + 280) + 224LL))(*(_QWORD *)(a1 - 16 + 280));
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v5,
+                     (struct tagRECT *)v5,
                      (__int64)&v7,
                      v2);
   v4 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_8032610bc69c7d33d4f231d1bb122a3b___(v3);

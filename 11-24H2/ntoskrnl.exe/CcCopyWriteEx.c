@@ -90,7 +90,7 @@ BOOLEAN CcCopyWriteEx(
           v24,
           Length,
           v16,
-          (__int64)FileObject,
+          FileObject,
           &v23,
           Wait,
           IoIssuerThread,

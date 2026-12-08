@@ -135,7 +135,7 @@ __int64 __fastcall MakeTileShareDataPackage(
             ApplicationURL = v12(v11, v53.Reserved.Reserved1);
             if ( ApplicationURL >= 0 )
             {
-              v13 = ShellConstructMessageStringW(&_ImageBase, (const WCHAR *)0x2573, pv);
+              v13 = ShellConstructMessageStringW((HINSTANCE)&_ImageBase, (const WCHAR *)0x2573, pv);
               LocalFree(0LL);
               v44 = v13;
               if ( v13 )
@@ -153,7 +153,7 @@ __int64 __fastcall MakeTileShareDataPackage(
               CMemString<CMemString_PolicyLocalMem>::~CMemString<CMemString_PolicyLocalMem>((HLOCAL *)&v44);
               if ( ApplicationURL >= 0 )
               {
-                v17 = ShellConstructMessageStringW(&_ImageBase, (const WCHAR *)0x2574, pv, v50);
+                v17 = ShellConstructMessageStringW((HINSTANCE)&_ImageBase, (const WCHAR *)0x2574, pv, v50);
                 LocalFree(0LL);
                 v44 = v17;
                 if ( v17 )
@@ -201,7 +201,7 @@ __int64 __fastcall MakeTileShareDataPackage(
                   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&string);
                   if ( ApplicationURL >= 0 )
                   {
-                    v25 = ShellConstructMessageStringW(&_ImageBase, (const WCHAR *)0x2575, v50, pv);
+                    v25 = ShellConstructMessageStringW((HINSTANCE)&_ImageBase, (const WCHAR *)0x2575, v50, pv);
                     LocalFree(0LL);
                     v49 = (__int64)v25;
                     if ( v25 && *v25 || (ApplicationURL = ResultFromKnownLastError(), ApplicationURL >= 0) )

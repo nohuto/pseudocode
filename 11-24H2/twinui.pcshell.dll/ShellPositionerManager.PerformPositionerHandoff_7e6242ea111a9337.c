@@ -10,7 +10,7 @@
 
 __int64 __fastcall ShellPositionerManager::PerformPositionerHandoff(
         __int64 a1,
-        __int64 a2,
+        struct IObjectArray *a2,
         IUnknown *a3,
         __int64 a4,
         __int64 a5,
@@ -24,7 +24,7 @@ __int64 __fastcall ShellPositionerManager::PerformPositionerHandoff(
   int v16; // [rsp+68h] [rbp+10h] BYREF
 
   v16 = 0;
-  if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 24LL))(a2, &v16) >= 0 && v16 )
+  if ( ((int (__fastcall *)(struct IObjectArray *, int *))a2->lpVtbl->GetCount)(a2, &v16) >= 0 && v16 )
   {
     v13 = a6;
     v14 = a7;
@@ -32,7 +32,7 @@ __int64 __fastcall ShellPositionerManager::PerformPositionerHandoff(
     v12 = a1;
     ShellPositionerManager::DoWorkForEachMonitor__lambda_4e585991c755ad804f765f25adfa64ba___(
       a1,
-      a2,
+      (__int64)a2,
       a3,
       a4,
       (__int64)&v12);

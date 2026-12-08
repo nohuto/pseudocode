@@ -32,7 +32,7 @@ __int64 __fastcall Pdcv2ActivationClientActivate(
         LARGE_INTEGER Timeout)
 {
   _DWORD *QuadPart; // r12
-  _DWORD *v12; // r15
+  __int64 v12; // r15
   _QWORD *v13; // rax
   const wchar_t *v14; // r14
   NTSTATUS v15; // ecx
@@ -95,7 +95,7 @@ LABEL_56:
     v29 = -1073741585;
     goto LABEL_29;
   }
-  v12 = (_DWORD *)a1;
+  v12 = a1;
   if ( *(_DWORD *)a1 != 843138128 )
   {
     v12 = 0LL;
@@ -218,7 +218,7 @@ LABEL_56:
       goto LABEL_31;
     }
 LABEL_29:
-    v30 = v12;
+    v30 = (_DWORD *)v12;
     v31 = 0LL;
     goto LABEL_30;
   }
@@ -275,7 +275,7 @@ LABEL_30:
 LABEL_31:
   if ( (_BYTE)v50 )
   {
-    PdcReleaseRwLockExclusive2((__int64)(v12 + 2), &v50);
+    PdcReleaseRwLockExclusive2(v12 + 8, &v50);
   }
   return (unsigned int)v29;
 }

@@ -13,7 +13,7 @@
 __int64 __fastcall MmSetCommitReleaseEligibility(__int64 a1, int a2)
 {
   int v2; // edi
-  __int64 v5; // rsi
+  _MMSUPPORT_FULL *v5; // rsi
   KIRQL v6; // al
   int v7; // edx
   unsigned int v8; // ebx
@@ -27,8 +27,8 @@ __int64 __fastcall MmSetCommitReleaseEligibility(__int64 a1, int a2)
     v2 = 1;
     KiStackAttachProcess((_KPROCESS *)a1, 0, (__int64)v11);
   }
-  v5 = a1 + 1024;
-  v6 = MiLockWorkingSetExclusive(a1 + 1024);
+  v5 = (_MMSUPPORT_FULL *)(a1 + 1024);
+  v6 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)(a1 + 1024));
   v7 = *(_DWORD *)(a1 + 1208);
   if ( (*(_DWORD *)(a1 + 500) & 0x20) != 0 )
   {

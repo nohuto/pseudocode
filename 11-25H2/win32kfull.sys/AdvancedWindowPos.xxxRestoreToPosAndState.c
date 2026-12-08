@@ -45,7 +45,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
   __int64 v12; // rsi
   struct tagTHREADINFO *v13; // rax
   WPP_TRACE_CONTROL_BLOCK *v14; // rdx
-  struct tagRECT v15; // xmm1
+  __m128i v15; // xmm1
   struct tagTHREADINFO *v16; // rax
   char v18; // bl
   char v19; // r12
@@ -98,7 +98,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
   CHECKPOINT *v66; // rax
   char v67; // di
   __int64 v68; // rax
-  struct tagRECT v69; // xmm6
+  __m128i v69; // xmm6
   __int64 v70; // rcx
   int WindowState; // esi
   const struct AdvancedWindowPos::WINDOWPOSANDSTATE *v72; // r8
@@ -135,7 +135,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
   struct tagRECT *v103; // [rsp+90h] [rbp-70h]
   int *v104; // [rsp+98h] [rbp-68h]
   __int64 v105; // [rsp+A0h] [rbp-60h]
-  struct tagRECT v106; // [rsp+B0h] [rbp-50h] BYREF
+  __m128i v106; // [rsp+B0h] [rbp-50h] BYREF
   __m128i v107; // [rsp+C0h] [rbp-40h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+D0h] [rbp-30h] BYREF
   RECT v109; // [rsp+E0h] [rbp-20h] BYREF
@@ -146,7 +146,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
   v7 = a5;
   v8 = a1;
   v9 = a2;
-  *(_QWORD *)&v106.left = a1;
+  v106.m128i_i64[0] = a1;
   *(_QWORD *)&v109.left = a2;
   v102 = a3;
   v103 = a5;
@@ -160,7 +160,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
   Win32HM_LockIntoThread<1>((__int64)v13, v12, (__int64 *)BugCheckParameter3);
   if ( (*(_DWORD *)(v8 + 384) & 0x10) != 0 )
   {
-    v15 = (struct tagRECT)*a4;
+    v15 = *a4;
     v109 = *a5;
     v106 = v15;
     WindowActions::xxxInterceptRestoreToPosAndState(
@@ -168,7 +168,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
       v12,
       (CMonitorTopology::MonitorData *)v9,
       v102,
-      &v106,
+      (struct tagRECT *)&v106,
       &v109,
       a6,
       a7);
@@ -211,7 +211,7 @@ char __fastcall AdvancedWindowPos::xxxRestoreToPosAndState(
       v22,
       v24 - v25,
       v22 - v23);
-    v8 = *(_QWORD *)&v106.left;
+    v8 = v106.m128i_i64[0];
     v18 = 0;
     v9 = *(_QWORD *)&v109.left;
     v12 = v105;
@@ -457,7 +457,7 @@ LABEL_36:
     {
       a4 = (__m128i *)v103;
     }
-    v69 = (struct tagRECT)*a4;
+    v69 = *a4;
     WindowState = AdvancedWindowPos::GetWindowState((const struct tagWND *)v8);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (v70 = WPP_GLOBAL_Control->Flags[0], (v70 & 8) == 0)
@@ -490,7 +490,7 @@ LABEL_36:
     v111[0].bottom = a6;
     v112 = *v104;
     *(_QWORD *)&v111[0].left = 0LL;
-    v111[1] = v69;
+    v111[1] = (struct tagRECT)v69;
     AdvancedWindowPos::xxxApplyWindowPos((AdvancedWindowPos *)v8, v111, v72);
     if ( WindowState == 3 )
     {
@@ -515,7 +515,7 @@ LABEL_36:
     v80 = v78[23];
     v81 = v78[24];
     v82 = v78[22];
-    v83 = AdvancedWindowPos::GetWindowState(*(const struct tagWND **)&v106.left);
+    v83 = AdvancedWindowPos::GetWindowState((const struct tagWND *)v106.m128i_i64[0]);
     v84 = AdvancedWindowPos::GetStateString(v83);
     v87 = W32GetUserSessionState(v86, v85);
     LODWORD(v94) = v79 - v80;

@@ -14,21 +14,21 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
 {
   unsigned int v3; // ebx
   __int64 *v4; // rax
-  __int64 v5; // rdi
+  void *v5; // rdi
   __int64 v6; // rcx
   __int64 v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v9; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = 0;
   *a2 = 0LL;
-  v9 = *(_QWORD *)(a1 + 56);
+  v9.Reserved.Reserved1 = *(PVOID *)(a1 + 56);
   v4 = Microsoft::WRL::Details::Make<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>::ChunkElementIterator,Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>::Chunk *>(
          &v8,
-         &v9);
-  v5 = *v4;
+         (__int64 *)&v9);
+  v5 = (void *)*v4;
   *v4 = 0LL;
   v6 = v8;
-  v9 = v5;
+  v9.Reserved.Reserved1 = v5;
   if ( v8 )
   {
     v8 = 0LL;
@@ -36,8 +36,8 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   }
   if ( v5 )
   {
-    v9 = 0LL;
-    *a2 = v5;
+    v9.Reserved.Reserved1 = 0LL;
+    *a2 = (__int64)v5;
   }
   else
   {

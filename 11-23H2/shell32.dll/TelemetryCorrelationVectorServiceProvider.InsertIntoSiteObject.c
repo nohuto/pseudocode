@@ -33,7 +33,7 @@ struct IUnknown **__fastcall TelemetryCorrelationVectorServiceProvider::InsertIn
     if ( IUnknown_SetSite(a3, a2 + 5) >= 0 )
     {
       *a1 = a2 + 5;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)a1);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
     }
     else
     {
@@ -44,7 +44,7 @@ struct IUnknown **__fastcall TelemetryCorrelationVectorServiceProvider::InsertIn
   else
   {
     *a1 = a4;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)a1);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
   }
   return a1;
 }

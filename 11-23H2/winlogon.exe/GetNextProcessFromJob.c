@@ -18,7 +18,7 @@ HANDLE __fastcall GetNextProcessFromJob(HANDLE hJob)
   HANDLE v3; // r13
   __int64 v4; // r8
   DWORD v5; // eax
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   DWORD v8; // esi
   _DWORD *v9; // rax
@@ -37,12 +37,12 @@ HANDLE __fastcall GetNextProcessFromJob(HANDLE hJob)
   v3 = 0LL;
   if ( QueryInformationJobObject(hJob, JobObjectBasicProcessIdList, v19, 0x10u, 0LL) || (v5 = GetLastError(), v5 == 234) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       LODWORD(lpReturnLength) = v19[0];
-      WPP_SF_ql(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, v4, hJob, lpReturnLength);
+      WPP_SF_ql(WPP_GLOBAL_Control->Logger, 0x10u, v4, hJob, lpReturnLength);
     }
     if ( LODWORD(v19[0]) )
     {
@@ -66,21 +66,21 @@ HANDLE __fastcall GetNextProcessFromJob(HANDLE hJob)
             v18 = v3;
             if ( v3 )
             {
-              if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+                && WPP_GLOBAL_Control->Level >= 5u )
               {
-                WPP_SF_lq(*((_QWORD *)WPP_GLOBAL_Control + 2), v11, v12, v2[2 * i + 2], hJob);
+                WPP_SF_lq(WPP_GLOBAL_Control->Logger, v11, v12, v2[2 * i + 2], hJob);
               }
               break;
             }
             LastError = GetLastError();
-            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
               WPP_SF_l(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x12u,
                 (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
                 LastError);
@@ -90,9 +90,9 @@ HANDLE __fastcall GetNextProcessFromJob(HANDLE hJob)
         else
         {
           v6 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v7 = 17;
             goto LABEL_7;
@@ -104,13 +104,13 @@ HANDLE __fastcall GetNextProcessFromJob(HANDLE hJob)
   else
   {
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v7 = 15;
 LABEL_7:
-      WPP_SF_l(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, v5);
+      WPP_SF_l(v6->Logger, v7, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, v5);
     }
   }
   if ( v2 )

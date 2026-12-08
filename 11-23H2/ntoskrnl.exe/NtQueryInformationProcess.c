@@ -191,7 +191,7 @@ NTSTATUS NtQueryInformationProcess(
   __int64 v106; // rax
   __int64 v107; // rcx
   ULONG v108; // eax
-  __int64 v109; // rbx
+  struct _KTHREAD *v109; // rbx
   _EX_RUNDOWN_REF *v110; // r14
   unsigned int *v111; // rax
   int v112; // edi
@@ -243,7 +243,7 @@ NTSTATUS NtQueryInformationProcess(
   NTSTATUS v158; // ebx
   _DWORD *v159; // r8
   _KPROCESS *v160; // r10
-  __int64 v161; // rbx
+  struct _KTHREAD *v161; // rbx
   _QWORD *v162; // rdi
   __int64 v163; // rcx
   int v164; // ecx
@@ -503,7 +503,7 @@ LABEL_26:
       *(_QWORD *)(v6.QuadPart + 8) = v28[1].Affinity.StaticBitmap[24];
       if ( (v28->SecureState.SecureHandle & 1) != 0 )
       {
-        VslGetSecurePebAddress((__int64)v28, (_QWORD *)(v6.QuadPart + 8));
+        VslGetSecurePebAddress(v28, (_QWORD *)(v6.QuadPart + 8));
       }
       if ( v27 < 0 )
       {
@@ -524,7 +524,7 @@ LABEL_26:
       }
       LODWORD(v254[0]) = 2097153;
       memset((char *)v254 + 4, 0, 0x104uLL);
-      KeQueryAffinityProcess((__int64)v28, (__int64)v254, &v179, 0LL, &v176);
+      KeQueryAffinityProcess(v28, (__int64)v254, &v179, 0LL, &v176);
       if ( v28 == *(_KPROCESS **)CurrentTime.QuadPart )
       {
         UserAffinityPrimaryGroup = v189->UserAffinityPrimaryGroup;
@@ -904,7 +904,7 @@ LABEL_65:
       }
       LODWORD(v254[0]) = 2097153;
       memset((char *)v254 + 4, 0, 0x104uLL);
-      KeQueryAffinityProcess((__int64)Object, (__int64)v254, &v179, 0LL, &v176);
+      KeQueryAffinityProcess((_KPROCESS *)Object, (__int64)v254, &v179, 0LL, &v176);
       v94 = v254[v176 + 1];
       if ( (_DWORD)v5 == 16 )
       {
@@ -1938,7 +1938,7 @@ LABEL_365:
       result = ObReferenceObjectByHandle(ProcessHandle, 0x400u, (POBJECT_TYPE)PsProcessType, PreviousMode, &P, 0LL);
       if ( result >= 0 )
       {
-        v109 = (__int64)v189;
+        v109 = v189;
         --v189->KernelApcDisable;
         v110 = (_EX_RUNDOWN_REF *)P;
         v111 = (unsigned int *)ObReferenceProcessHandleTable((_EX_RUNDOWN_REF *)P);
@@ -1955,7 +1955,7 @@ LABEL_365:
         {
           ProcessHandleInformation = STATUS_PROCESS_IS_TERMINATING;
         }
-        KeLeaveCriticalRegionThread(v109);
+        KeLeaveCriticalRegionThread((__int64)v109);
         v88 = v110;
 LABEL_396:
         ObfDereferenceObject(v88);
@@ -2653,7 +2653,7 @@ LABEL_628:
       {
         v139 = Object;
         DeviceMapInformation = PspAllocateAndQueryProcessNotificationChannel(
-                                 (__int64)v189,
+                                 v189,
                                  (unsigned __int64 *)Object,
                                  v6.QuadPart);
         if ( DeviceMapInformation >= 0 && ReturnLength )
@@ -2811,7 +2811,7 @@ LABEL_159:
       v210 = 0LL;
       v211 = 0LL;
       v213 = 0LL;
-      v161 = (__int64)v189;
+      v161 = v189;
       --v189->KernelApcDisable;
       v162 = Object;
       ExAcquirePushLockSharedEx((PULONG_PTR)Object + 135, 0);
@@ -2831,7 +2831,7 @@ LABEL_159:
         ExfReleasePushLockShared(v162 + 135);
       }
       KeAbPostRelease((ULONG_PTR)(v162 + 135));
-      KeLeaveCriticalRegionThread(v161);
+      KeLeaveCriticalRegionThread((__int64)v161);
       p_Lock = Object;
       PsGetProcessDeepFreezeStats((unsigned __int64 *)Object, &v228);
       v208 = v228;

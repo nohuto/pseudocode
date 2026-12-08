@@ -26,8 +26,8 @@ __int64 __fastcall CoverWindowAcc::RuntimeClassInitialize(
   unsigned int v9; // ebx
   LANGID ThreadUILanguage; // ax
   bool v12; // r12
-  const unsigned __int16 *v13; // r14
-  const unsigned __int16 *v14; // rdx
+  unsigned __int16 *v13; // r14
+  unsigned __int16 *v14; // rdx
   int Instance; // eax
   __int64 v16; // rdx
   HRESULT v17; // eax
@@ -73,8 +73,8 @@ __int64 __fastcall CoverWindowAcc::RuntimeClassInitialize(
     }
     Instance = CoverWindowAcc_CreateInstance(
                  0LL,
-                 v14,
-                 (struct IRawElementProviderFragment *)this + 1,
+                 (char *)v14,
+                 (IRawElementProviderSimple *)this + 1,
                  &GUID_d6dd68d1_86fd_4332_8666_9abedea2d24c,
                  (void **)&pProvider);
     v9 = Instance;
@@ -111,8 +111,8 @@ LABEL_27:
     Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease((__int64 *)&pProvider);
     Instance = CoverWindowAcc_CreateInstance(
                  0LL,
-                 L"TabletModeCoverWindow_EdgeTop",
-                 (struct IRawElementProviderFragment *)(((unsigned __int64)this + 8) & -(__int64)(this != 0LL)),
+                 (char *)L"TabletModeCoverWindow_EdgeTop",
+                 (IRawElementProviderSimple *)(((unsigned __int64)this + 8) & -(__int64)(this != 0LL)),
                  &GUID_d6dd68d1_86fd_4332_8666_9abedea2d24c,
                  (void **)&pProvider);
     v9 = Instance;
@@ -146,8 +146,8 @@ LABEL_27:
     }
     Instance = CoverWindowAcc_CreateInstance(
                  0LL,
-                 v13,
-                 (struct IRawElementProviderFragment *)this + 1,
+                 (char *)v13,
+                 (IRawElementProviderSimple *)this + 1,
                  &GUID_d6dd68d1_86fd_4332_8666_9abedea2d24c,
                  (void **)&pProvider);
     v9 = Instance;

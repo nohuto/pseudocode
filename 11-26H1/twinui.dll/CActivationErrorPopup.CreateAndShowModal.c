@@ -21,8 +21,8 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
         WCHAR *a2,
         enum ACTIVATIONERROR_DISMISS_METHOD *a3)
 {
-  const WCHAR *v3; // rbx
-  const WCHAR *FileNameW; // rax
+  WCHAR *v3; // rbx
+  WCHAR *FileNameW; // rax
   int *v8; // rdx
   int v9; // ecx
   unsigned __int16 **v10; // r8
@@ -35,8 +35,8 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
   __int64 v17; // rax
   int *v18; // rcx
   _OWORD v20[3]; // [rsp+30h] [rbp-38h] BYREF
-  const WCHAR *v21; // [rsp+70h] [rbp+8h] BYREF
-  const WCHAR *v22; // [rsp+78h] [rbp+10h] BYREF
+  WCHAR *v21; // [rsp+70h] [rbp+8h] BYREF
+  WCHAR *v22; // [rsp+78h] [rbp+10h] BYREF
 
   v3 = 0LL;
   *(_DWORD *)a3 = 0;
@@ -55,7 +55,10 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
   v8 = (int *)*((_QWORD *)this + 3);
   v22 = FileNameW;
   LODWORD(v21) = v8[29];
-  ActivationErrorTelemetry::ActivationErrorDialogLaunch<int,long const &,unsigned short const *>((int *)&v21, v8, &v22);
+  ActivationErrorTelemetry::ActivationErrorDialogLaunch<int,long const &,unsigned short const *>(
+    (int *)&v21,
+    v8,
+    (const WCHAR **)&v22);
   if ( a2 )
   {
     if ( IsCodeIntegrityError(**((_DWORD **)this + 3)) || IsNightsWatchDesktopError(v9) )
@@ -71,7 +74,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
         (LPVOID *)this + 4,
         (__int64)v11,
-        0xFFFFFFFFFFFFFFFFuLL);
+        (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( IsCodeIntegrityError(**((_DWORD **)this + 3)) && !IsNightsWatchUIEnabled() )
       {
         v12 = (unsigned int *)*((_QWORD *)this + 3);
@@ -93,7 +96,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
           (LPVOID *)this + 4,
           (__int64)L"GamingServices",
-          0xFFFFFFFFFFFFFFFFuLL);
+          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       }
     }
   }
@@ -138,6 +141,6 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
   ActivationErrorTelemetry::ActivationBlocked<long const &,enum ACTIVATIONERROR_DISMISS_METHOD &,unsigned short const *>(
     v18,
     (int *)a3,
-    &v21);
+    (const WCHAR **)&v21);
   return (unsigned int)v16;
 }

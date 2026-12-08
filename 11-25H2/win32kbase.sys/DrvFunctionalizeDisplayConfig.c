@@ -49,7 +49,7 @@ __int64 __fastcall DrvFunctionalizeDisplayConfig(unsigned int *a1, __int64 a2, _
   __int64 v33; // [rsp+48h] [rbp-29h] BYREF
   void **v34; // [rsp+50h] [rbp-21h] BYREF
   int v35; // [rsp+58h] [rbp-19h]
-  _QWORD v36[4]; // [rsp+60h] [rbp-11h] BYREF
+  PVOID v36[4]; // [rsp+60h] [rbp-11h] BYREF
   PVOID Object[8]; // [rsp+80h] [rbp+Fh] BYREF
   bool v39; // [rsp+E0h] [rbp+6Fh] BYREF
 

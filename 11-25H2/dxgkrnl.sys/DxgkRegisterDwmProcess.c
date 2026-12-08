@@ -20,7 +20,7 @@ __int64 DxgkRegisterDwmProcess()
   __int64 v3; // r8
   __int64 v4; // r9
   __int64 result; // rax
-  unsigned int CurrentProcessSessionId; // eax
+  __int64 CurrentProcessSessionId; // rdx
   DXGGLOBAL *Global; // rax
   DXGSESSIONDATA *SessionData; // rax
   __int64 v9; // rdi
@@ -32,7 +32,7 @@ __int64 DxgkRegisterDwmProcess()
   Current = DXGPROCESS::GetCurrent();
   if ( Current )
   {
-    CurrentProcessSessionId = PsGetCurrentProcessSessionId(v1, v0, v3, v4, v12, v13);
+    CurrentProcessSessionId = (unsigned int)PsGetCurrentProcessSessionId(v1, v0, v3, v4, v12, v13);
     DxgkLogCodePointPacketForSession(115, CurrentProcessSessionId, 0, 1u, 0, 0LL);
     *((_DWORD *)Current + 102) |= 4u;
     Global = DXGGLOBAL::GetGlobal();

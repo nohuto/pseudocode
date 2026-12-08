@@ -43,7 +43,7 @@ unsigned __int64 __fastcall MmInitializeImageViewExtensionCfg(char a1)
   __int64 v15; // rcx
   unsigned __int64 v16; // rcx
   int v18; // [rsp+20h] [rbp-A8h]
-  unsigned int v20; // [rsp+34h] [rbp-94h] BYREF
+  int v20; // [rsp+34h] [rbp-94h] BYREF
   __int64 v21; // [rsp+38h] [rbp-90h]
   unsigned __int64 v22; // [rsp+40h] [rbp-88h]
   __int128 v23; // [rsp+48h] [rbp-80h] BYREF
@@ -100,7 +100,7 @@ unsigned __int64 __fastcall MmInitializeImageViewExtensionCfg(char a1)
     {
       do
       {
-        KeYieldProcessorEx(&v20);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v20);
       }
       while ( *(__int64 *)(v12 + 24) < 0 );
     }

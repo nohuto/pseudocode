@@ -114,7 +114,7 @@ LABEL_34:
   }
   else
   {
-    RtlpHpSegPageRangeShrink(a1, DescriptorValidateSafe, 0LL, a3);
+    RtlpHpSegPageRangeShrink(a1, DescriptorValidateSafe, 0, a3);
     v10 = 1;
     v11 = NtCurrentPeb()->SharedData;
     if ( v11 && *v11 )

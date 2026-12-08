@@ -18,11 +18,11 @@ void __fastcall WLGeneric_Unlock_Checking_LastLogonPolicy_Enter(struct _StateMac
   int v5; // eax
   __int64 v6; // r9
 
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x86u, (__int64)&WPP_9f4c699c4d9d30a0994ae527a51f7fc4_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x86u, (__int64)&WPP_9f4c699c4d9d30a0994ae527a51f7fc4_Traceguids);
   }
   v2 = *((_QWORD *)a1 + 1);
   v3 = *(CUser **)(v2 + 32);
@@ -44,7 +44,9 @@ void __fastcall WLGeneric_Unlock_Checking_LastLogonPolicy_Enter(struct _StateMac
       WlStateMachineSetSignal(0, 0LL);
       return;
     }
-    if ( (CMachine **)v6 != &WPP_GLOBAL_Control && (*(_DWORD *)(v6 + 28) & 0x1000) != 0 && *(_BYTE *)(v6 + 25) >= 4u )
+    if ( (WPP_TRACE_CONTROL_BLOCK **)v6 != &WPP_GLOBAL_Control
+      && (*(_DWORD *)(v6 + 28) & 0x1000) != 0
+      && *(_BYTE *)(v6 + 25) >= 4u )
     {
       WPP_SF_(*(_QWORD *)(v6 + 16), 0x60u, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
     }

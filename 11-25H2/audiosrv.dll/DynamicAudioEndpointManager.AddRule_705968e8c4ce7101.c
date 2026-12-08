@@ -379,7 +379,7 @@ LABEL_47:
   v27 = std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_emplace<__int64 const &,>(
           &this[81].Ptr,
           (__int64)v43,
-          (__int64 *)&this[83]);
+          this + 83);
   v28 = *(_QWORD *)v27;
   if ( *(_QWORD *)(*(_QWORD *)v27 + 40LL) != v25 )
   {

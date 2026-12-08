@@ -60,9 +60,9 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluet
     }
     BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::CommonInitialize(
       (__int64)a1,
-      (__int64 *)v17);
+      v17);
     RealControl = BluetoothControls::BluetoothMute::MakeRealControl(v17, a1, v11);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)&a1[15], (__int64)RealControl);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(a1 + 15, (__int64)RealControl);
     wil::com_ptr_t<IControlChangeNotify,wil::err_exception_policy>::operator=((__int64 *)&a1[16], a4);
     wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v17);
     result = 0LL;
@@ -72,7 +72,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluet
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xDC,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
                            v13);
   }
   return result;

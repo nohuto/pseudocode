@@ -70,7 +70,7 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_GETPRESENTSTATS_Start,
       a3,
       1u,
@@ -193,7 +193,7 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_GETPRESENTSTATS_Stop,
       v8,
       1u,

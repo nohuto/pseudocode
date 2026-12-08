@@ -20,7 +20,7 @@ __int64 __fastcall std::_Default_allocator_traits<std::allocator<CLockedList_Uni
 
   ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
     (_QWORD *)a2,
-    *(_QWORD *)a3);
+    *(struct IAudioEndpointVolumeCallback **)a3);
   result = *(unsigned int *)(a3 + 8);
   *(_DWORD *)(a2 + 8) = result;
   return result;

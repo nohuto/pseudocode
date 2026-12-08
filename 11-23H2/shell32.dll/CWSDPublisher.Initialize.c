@@ -15,7 +15,7 @@ __int64 __fastcall CWSDPublisher::Initialize(CWSDPublisher *this)
 {
   int Error; // ebx
   char **v2; // rsi
-  _QWORD *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   WCHAR *v6; // rcx
   DWORD pcbBuffer; // [rsp+20h] [rbp-18h] BYREF
@@ -32,7 +32,8 @@ __int64 __fastcall CWSDPublisher::Initialize(CWSDPublisher *this)
       if ( Error < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
         {
           v5 = 87;
           goto LABEL_21;
@@ -47,8 +48,8 @@ __int64 __fastcall CWSDPublisher::Initialize(CWSDPublisher *this)
           if ( Error < 0 )
           {
             v4 = WPP_GLOBAL_Control;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
             {
               v5 = 85;
               goto LABEL_21;
@@ -62,7 +63,8 @@ __int64 __fastcall CWSDPublisher::Initialize(CWSDPublisher *this)
         else
         {
           v4 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
           {
             v5 = 86;
             goto LABEL_21;
@@ -73,11 +75,12 @@ __int64 __fastcall CWSDPublisher::Initialize(CWSDPublisher *this)
     else
     {
       v4 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
       {
         v5 = 88;
 LABEL_21:
-        WPP_SF_d(v4[12], v5, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids, Error);
+        WPP_SF_d(v4[2].Logger, v5, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids, Error);
       }
     }
   }

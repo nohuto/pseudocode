@@ -13,6 +13,7 @@
  *     TxfDereferenceTransaction
  */
 
+// local variable allocation has failed, the output may be wrong!
 void __fastcall NtfsPrePostIrpInternal(__int64 a1, _IRP *a2, char a3, char a4, char a5)
 {
   LOCK_OPERATION v9; // ebp
@@ -26,7 +27,7 @@ void __fastcall NtfsPrePostIrpInternal(__int64 a1, _IRP *a2, char a3, char a4, c
 
   if ( *(_DWORD *)(a1 + 24) )
   {
-    NtfsCleanupFailedTransaction();
+    NtfsCleanupFailedTransaction(a1, (__int64)a2, a3);
   }
   v9 = IoReadAccess;
   if ( !a4 && (*(_DWORD *)(a1 + 12) & 0x100000) != 0 )
@@ -43,10 +44,10 @@ void __fastcall NtfsPrePostIrpInternal(__int64 a1, _IRP *a2, char a3, char a4, c
   }
   if ( *(_QWORD *)(a1 + 392) )
   {
-    TxfDereferenceTransaction((__int64 *)(a1 + 392), 1);
+    TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(a1 + 392), 1);
   }
   *(_DWORD *)(a1 + 4) |= 0x400u;
-  NtfsCleanupIrpContext(a1, 0LL);
+  NtfsCleanupIrpContext(a1, 0);
   *(_QWORD *)(a1 + 104) = a2;
   if ( a2 && a2->Type == 6 )
   {

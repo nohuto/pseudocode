@@ -17,7 +17,7 @@ __int64 __fastcall VmpCheckUnpinAndDereference(
         _RTL_BALANCED_NODE *a7,
         _DWORD *a8)
 {
-  unsigned __int64 NextPinnedPageStateHelper; // rax
+  _RTL_BALANCED_NODE *NextPinnedPageStateHelper; // rax
 
   *a8 = 0;
   if ( (_RTL_BALANCED_NODE *)VmpFindNextPinnedPageStateHelper(a1, (unsigned __int64)a4, (unsigned __int64)a5, 1) != a4
@@ -27,12 +27,16 @@ __int64 __fastcall VmpCheckUnpinAndDereference(
   }
   if ( (a6 & 1) == 0 )
   {
-    NextPinnedPageStateHelper = VmpFindNextPinnedPageStateHelper(a1, (unsigned __int64)a4, (unsigned __int64)a5, 2);
-    if ( NextPinnedPageStateHelper == -1LL )
+    NextPinnedPageStateHelper = (_RTL_BALANCED_NODE *)VmpFindNextPinnedPageStateHelper(
+                                                        a1,
+                                                        (unsigned __int64)a4,
+                                                        (unsigned __int64)a5,
+                                                        2);
+    if ( NextPinnedPageStateHelper == (_RTL_BALANCED_NODE *)-1LL )
     {
       *a8 = 1;
     }
-    else if ( (_RTL_BALANCED_NODE *)NextPinnedPageStateHelper != a4
+    else if ( NextPinnedPageStateHelper != a4
            || VmpFindNextPinnedPageStateHelper(a1, (unsigned __int64)a4, (unsigned __int64)a5, 3) != -1LL )
     {
       return 3221226029LL;

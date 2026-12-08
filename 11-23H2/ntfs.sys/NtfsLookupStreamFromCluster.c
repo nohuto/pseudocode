@@ -55,7 +55,7 @@ __int64 __fastcall NtfsLookupStreamFromCluster(__int64 a1, _IRP *a2)
   v5 = 0LL;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v31,
                        v28,
                        (__int64)&v33,

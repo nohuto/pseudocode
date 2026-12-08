@@ -6,7 +6,7 @@
  *     VslKernelShadowStackAssist
  */
 
-void (__fastcall __noreturn *__fastcall KiProcessDeferredDpcWatchdogViolation(__int64 a1))()
+void (__fastcall __noreturn *__fastcall KiProcessDeferredDpcWatchdogViolation(_KTRAP_FRAME *a1))()
 {
   void (__fastcall __noreturn *result)(); // rax
 
@@ -14,20 +14,20 @@ void (__fastcall __noreturn *__fastcall KiProcessDeferredDpcWatchdogViolation(__
   KiInjectedMachineFrame = 0LL;
   xmmword_140F10C70 = 0LL;
   xmmword_140F10C80 = 0LL;
-  LOWORD(xmmword_140F10C80) = *(_WORD *)(a1 + 392);
-  *((_QWORD *)&xmmword_140F10C70 + 1) = *(_QWORD *)(a1 + 384);
-  LODWORD(xmmword_140F10C70) = *(_DWORD *)(a1 + 376);
-  WORD4(KiInjectedMachineFrame) = *(_WORD *)(a1 + 368);
-  *(_QWORD *)&KiInjectedMachineFrame = *(_QWORD *)(a1 + 360);
-  *((_QWORD *)&xmmword_140F10C80 + 1) = *(_QWORD *)(a1 + 56);
-  *(_QWORD *)(a1 + 56) = &KiInjectedMachineFrame;
+  LOWORD(xmmword_140F10C80) = a1->SegSs;
+  *((_QWORD *)&xmmword_140F10C70 + 1) = a1->Rsp;
+  LODWORD(xmmword_140F10C70) = a1->EFlags;
+  WORD4(KiInjectedMachineFrame) = a1->SegCs;
+  *(_QWORD *)&KiInjectedMachineFrame = a1->Rip;
+  *((_QWORD *)&xmmword_140F10C80 + 1) = a1->Rcx;
+  a1->Rcx = (unsigned __int64)&KiInjectedMachineFrame;
   result = KiDeferredDpcWatchdogViolation;
-  *(_QWORD *)(a1 + 360) = KiDeferredDpcWatchdogViolation;
+  a1->Rip = (unsigned __int64)KiDeferredDpcWatchdogViolation;
   if ( (_BYTE)KiKernelCetEnabled )
   {
     return (void (__fastcall __noreturn *)())VslKernelShadowStackAssist(
                                                3,
-                                               *(_QWORD *)(a1 + 216),
+                                               a1->Dr0,
                                                0LL,
                                                0LL,
                                                (__int64)KiDeferredDpcWatchdogViolation,

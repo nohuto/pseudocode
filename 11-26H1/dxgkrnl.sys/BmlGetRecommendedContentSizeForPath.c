@@ -132,7 +132,7 @@ LABEL_24:
     }
 LABEL_18:
     if ( BmlAreRawModesEnabled((__int64)a1, a2)
-      || (unsigned int)BmlGetModeCategoryForRegion((unsigned int *)NextMode + 19, v25, 0) != 1 )
+      || (unsigned int)BmlGetModeCategoryForRegion((struct _D3DKMDT_2DREGION *)((char *)NextMode + 76), v25, 0) != 1 )
     {
       if ( v18 )
       {

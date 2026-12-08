@@ -16,7 +16,7 @@ void __fastcall VolumeHardwareLogger::Initialize(char *pv, struct CVolumeHardwar
   EnterCriticalSection((LPCRITICAL_SECTION)pv);
   *((_QWORD *)pv + 8) = a2;
   QueryPerformanceFrequency((LARGE_INTEGER *)pv + 5);
-  *((_QWORD *)pv + 6) = CreateThreadpoolTimer(VolumeHardwareLogger::TimerCallback, pv, 0LL);
+  *((_QWORD *)pv + 6) = CreateThreadpoolTimer((PTP_TIMER_CALLBACK)VolumeHardwareLogger::TimerCallback, pv, 0LL);
   if ( a2 )
   {
     (*(void (__fastcall **)(struct CVolumeHardware *, __int64, char *, char *, char *))(*(_QWORD *)a2 + 160LL))(

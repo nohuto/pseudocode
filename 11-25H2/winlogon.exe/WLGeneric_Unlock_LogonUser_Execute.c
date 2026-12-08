@@ -42,7 +42,7 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
   __int64 v4; // rax
   unsigned __int16 **v5; // rdx
   int ComplexPassword; // ebx
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   unsigned __int16 v8; // dx
   int v9; // r9d
   int v10; // ecx
@@ -106,11 +106,11 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
   v2 = *v39 & 4;
   v3 = -1LL;
   v61 = -1;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x6Cu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x6Cu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
   }
   v63 = 0LL;
   v4 = wil::out_param<wistd::unique_ptr<unsigned short [0],wil::cotaskmem_secure_deleter>>((__int64)v59, (__int64)&v63);
@@ -124,9 +124,9 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
   if ( ComplexPassword )
   {
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_85;
     }
@@ -152,9 +152,9 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
   if ( ComplexPassword )
   {
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_85;
     }
@@ -171,9 +171,9 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
     v36 = ComplexPassword;
     MicrosoftTelemetryAssertTriggeredArgs((__int64)"winsta.dll", ComplexPassword, 0);
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_85;
     }
@@ -197,9 +197,9 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
   if ( ComplexPassword )
   {
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_85;
     }
@@ -217,9 +217,9 @@ __int64 __fastcall WLGeneric_Unlock_LogonUser_Execute(struct _StateMachineCallCo
   if ( ComplexPassword )
   {
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_85;
     }
@@ -231,11 +231,11 @@ LABEL_12:
   if ( !v62 )
   {
     MicrosoftTelemetryAssertTriggeredArgs((__int64)"lsasrv.dll", 0, 0);
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x72u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x72u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
     }
     ComplexPassword = 6;
     v36 = 6;
@@ -307,9 +307,9 @@ LABEL_12:
       if ( UserSwitchLogonInfoCollectedSyncEvent )
       {
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_85;
         }
@@ -336,9 +336,9 @@ LABEL_12:
           goto LABEL_85;
         }
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
 LABEL_85:
           if ( ComplexPassword )
@@ -353,13 +353,13 @@ LABEL_85:
                 {
                   LastError = GetLastError();
                   MicrosoftTelemetryAssertTriggeredArgs((__int64)"winsta.dll", LastError, 0);
-                  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-                    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-                    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+                    && WPP_GLOBAL_Control->Level >= 2u )
                   {
                     LODWORD(dwDesiredAccess) = LastError;
                     WPP_SF_dd(
-                      *((_QWORD *)WPP_GLOBAL_Control + 2),
+                      WPP_GLOBAL_Control->Logger,
                       0x77u,
                       (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids,
                       v61,
@@ -371,26 +371,23 @@ LABEL_85:
           }
           if ( !WTSDisconnectSession(0LL, 0xFFFFFFFF, 0) )
           {
-            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
               v29 = GetLastError();
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x78u,
                 (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids,
                 v29);
             }
             *(_DWORD *)(v1[1] + 92) = 0;
-            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
-              WPP_SF_(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0x79u,
-                (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+              WPP_SF_(WPP_GLOBAL_Control->Logger, 0x79u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
             }
           }
           v30 = (RTL_SRWLOCK *)*v1;
@@ -427,9 +424,9 @@ LABEL_85:
       ComplexPassword = UserSwitchLogonInfoCollectedSyncEvent;
       v36 = UserSwitchLogonInfoCollectedSyncEvent;
       v7 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_85;
       }
@@ -437,16 +434,16 @@ LABEL_85:
     }
     v9 = UserSwitchLogonInfoCollectedSyncEvent;
 LABEL_13:
-    WPP_SF_d(*((_QWORD *)v7 + 2), v8, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, v9);
+    WPP_SF_d(v7->Logger, v8, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, v9);
     goto LABEL_85;
   }
   v18 = GetLastError();
   v62 = v18;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x73u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, v18);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x73u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, v18);
   }
   wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v64);
   v20 = v63;

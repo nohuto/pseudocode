@@ -18,7 +18,7 @@ char IopErrorLogConnectSession()
     return 1;
   }
   RtlInitUnicodeString(&DestinationString, L"Eventlog-System");
-  if ( (int)EtwQueryTraceHandleByLoggerName((__int64)&DestinationString, &IopErrorLogSession) >= 0 )
+  if ( (int)EtwQueryTraceHandleByLoggerName(&DestinationString, &IopErrorLogSession) >= 0 )
   {
     ErrorLogSessionOpened = 1;
     return 1;

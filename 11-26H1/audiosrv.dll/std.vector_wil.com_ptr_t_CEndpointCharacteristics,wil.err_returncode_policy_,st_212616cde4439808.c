@@ -24,20 +24,20 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CEndpointCharacteristics,wil::err
         __int64 *a3)
 {
   __int64 *v3; // rbp
-  __int64 v6; // rax
+  signed __int64 v6; // rax
   __int64 v8; // r15
   __int64 v9; // r14
   unsigned __int64 size_of; // rax
   __int64 *v11; // rax
   __int64 v12; // rdx
   __int64 *v13; // rdi
-  __int64 *v14; // rbp
+  struct _GUID *v14; // rbp
   __int64 *v15; // rdx
   __int64 *v16; // r8
   __int64 *v17; // rcx
   _QWORD v19[3]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 *v20; // [rsp+38h] [rbp-40h]
-  _QWORD *v21; // [rsp+40h] [rbp-38h]
+  void *v20; // [rsp+38h] [rbp-40h]
+  unsigned __int8 *Data4; // [rsp+40h] [rbp-38h]
 
   v3 = *a1;
   v6 = a1[1] - *a1;
@@ -53,8 +53,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CEndpointCharacteristics,wil::err
   v19[0] = a1;
   v13 = v11;
   v19[2] = v9;
-  v14 = &v11[a2 - v3];
-  v21 = v14 + 1;
+  v14 = (struct _GUID *)&v11[a2 - v3];
+  Data4 = v14->Data4;
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
     v14,
     v12);
@@ -69,7 +69,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CEndpointCharacteristics,wil::err
       a2,
       v13);
     v15 = a1[1];
-    v16 = v14 + 1;
+    v16 = (__int64 *)v14->Data4;
     v17 = a2;
     v20 = v13;
   }
@@ -84,5 +84,5 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CEndpointCharacteristics,wil::err
     v8,
     v9);
   std::vector<wil::com_ptr_t<IUnknown,wil::err_returncode_policy>>::_Reallocation_guard::~_Reallocation_guard((__int64)v19);
-  return v14;
+  return (__int64 *)v14;
 }

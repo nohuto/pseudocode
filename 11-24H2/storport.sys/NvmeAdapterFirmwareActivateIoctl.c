@@ -88,7 +88,7 @@ LABEL_32:
     if ( ExtendedCommand )
     {
       _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&ExtendedCommand->Type + 4256LL), 3u);
-      NvmeControllerReclaimExtendedCommand(a2, (__int64)ExtendedCommand);
+      NvmeControllerReclaimExtendedCommand(a2, ExtendedCommand);
     }
     goto LABEL_34;
   }

@@ -27,7 +27,7 @@ __int64 __fastcall CCheckLocationIndexedTask::_CheckLocation(CCheckLocationIndex
   if ( v3 >= 0 )
   {
     if ( (unsigned int)CanIndexLocationCheckPolicy((struct IShellItem *)ppv, v1)
-      || (unsigned int)IsFastLocation((__int64)ppv, 0) )
+      || (unsigned int)IsFastLocation((struct IShellItem *)ppv, 0) )
     {
       v3 = 0;
     }

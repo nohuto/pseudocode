@@ -41,7 +41,7 @@ __int64 __fastcall IppValidateSetAllLocalAddressParameters(
   unsigned int v24; // ecx
   unsigned int v25; // r15d
   char v26; // [rsp+A0h] [rbp+8h]
-  int Buf2; // [rsp+B8h] [rbp+20h] BYREF
+  IN_ADDR Buf2; // [rsp+B8h] [rbp+20h] BYREF
 
   v3 = (unsigned __int8 *)&IpDefaultLocalUnicastAddressRw;
   v4 = *(_QWORD *)(a1 + 16);
@@ -123,7 +123,7 @@ LABEL_50:
     && (v16 = *(_QWORD *)(v9 + 16), *(_WORD *)(v16 + 4) == 2)
     && (v24 = v3[16], (_BYTE)v24 != 0xFF)
     && (v25 = *(unsigned __int16 *)(v16 + 6), v24 != 8 * v25)
-    && (CreateBroadcastAddress((char *)(v4 + 8), v24, 4u, *((_BYTE *)InterfaceForThread + 393) >> 7, (__int64)&Buf2),
+    && (CreateBroadcastAddress((char *)(v4 + 8), v24, 4u, *((_BYTE *)InterfaceForThread + 393) >> 7, &Buf2),
         !memcmp((const void *)(v4 + 8), &Buf2, v25))
     || (IppGetScopeId(InterfaceForThread, (IN_ADDR *)(v4 + 8)),
         INET_IS_ADDR_LOOPBACK(*(_WORD *)(*(_QWORD *)(*InterfaceForThread + 40) + 28LL), (const void *)(v4 + 8)))

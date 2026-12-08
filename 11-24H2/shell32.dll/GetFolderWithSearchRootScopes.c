@@ -15,12 +15,12 @@ __int64 __fastcall GetFolderWithSearchRootScopes(unsigned int a1, unsigned int a
   __int64 v9; // [rsp+30h] [rbp-38h] BYREF
   __int64 v10; // [rsp+38h] [rbp-30h] BYREF
   __int64 v11; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v12; // [rsp+48h] [rbp-20h] BYREF
+  IUnknown v12; // [rsp+48h] [rbp-20h] BYREF
 
   v5 = *a3;
   v11 = 0LL;
-  v12 = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64 *, __int64 *))(v5 + 24))(a3, a1, a2, &v11, &v12);
+  v12.lpVtbl = 0LL;
+  v7 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64 *, IUnknown *))(v5 + 24))(a3, a1, a2, &v11, &v12);
   if ( v7 >= 0 )
   {
     if ( v11 )

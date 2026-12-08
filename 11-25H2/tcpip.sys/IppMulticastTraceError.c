@@ -8,10 +8,10 @@
  *     McTemplateK0qqqqbr3qq_EtwWriteTransfer
  */
 
-int __fastcall IppMulticastTraceError(int a1, int *a2, __int64 a3, unsigned __int64 a4, char a5, char a6)
+int __fastcall IppMulticastTraceError(int a1, int *a2, __int64 a3, IN_ADDR *a4, char a5, char a6)
 {
   int *v6; // rax
-  int v8; // edx
+  ULONG S_addr; // edx
   int v9; // r10d
   __int64 v10; // rcx
 
@@ -22,11 +22,11 @@ int __fastcall IppMulticastTraceError(int a1, int *a2, __int64 a3, unsigned __in
     {
       if ( a4 )
       {
-        v8 = *(_DWORD *)a4;
+        S_addr = a4->S_un.S_addr;
       }
       else
       {
-        LOBYTE(v8) = 0;
+        LOBYTE(S_addr) = 0;
       }
       if ( a3 )
       {
@@ -42,7 +42,7 @@ int __fastcall IppMulticastTraceError(int a1, int *a2, __int64 a3, unsigned __in
                       a3,
                       a1,
                       v10,
-                      v8,
+                      S_addr,
                       0,
                       0LL,
                       a5,
@@ -60,14 +60,14 @@ int __fastcall IppMulticastTraceError(int a1, int *a2, __int64 a3, unsigned __in
       LOBYTE(v9) = 0;
     }
     LODWORD(v6) = McTemplateK0qqqqbr3qq_EtwWriteTransfer(
-                    a4 != 0 ? 0x10 : 0,
+                    a4 != 0LL ? 0x10 : 0,
                     &TCPIP_IP_MULTICAST_ERROR,
                     a3,
                     a1,
                     v9,
                     0,
-                    a4 != 0 ? 0x10 : 0,
-                    a4 & ((unsigned __int128)-(__int128)a4 >> 64),
+                    a4 != 0LL ? 0x10 : 0,
+                    (unsigned __int64)a4 & ((unsigned __int128)-(__int128)(unsigned __int64)a4 >> 64),
                     a5,
                     a6);
   }

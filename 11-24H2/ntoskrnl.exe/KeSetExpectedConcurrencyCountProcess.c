@@ -28,11 +28,11 @@ __int64 __fastcall KeSetExpectedConcurrencyCountProcess(struct _KPROCESS *BugChe
   v6 = 0;
   KiInitializeProcessConcurrencyCount(&v8, a2);
   IdealProcessorAssignmentBlock = BugCheckParameter1->IdealProcessorAssignmentBlock;
-  KiAcquireProcessLockExclusive((__int64)BugCheckParameter1, v7);
+  KiAcquireProcessLockExclusive(BugCheckParameter1, v7);
   KiSetProcessConcurrencyCount(BugCheckParameter1, v8, &v6);
   LOBYTE(v4) = v7[0];
   IdealProcessorAssignmentBlock->AssignmentFlags.AllFlags |= 1u;
-  result = KiReleaseProcessLockExclusive((__int64)BugCheckParameter1, v4);
+  result = KiReleaseProcessLockExclusive(BugCheckParameter1, v4);
   if ( v6 )
   {
     memset(v9, 0, sizeof(v9));

@@ -18,8 +18,8 @@ __int64 __fastcall CWRLObjectWithGITSite::GetSite(RTL_SRWLOCK *this, struct _GUI
 {
   RTL_SRWLOCK *v6; // rbx
   __int64 v7; // r9
-  __int64 (__fastcall ***Ptr)(CInputHostLayout *__hidden, const struct _GUID *, void **); // rcx
-  __int64 (__fastcall *v9)(CInputHostLayout *__hidden, const struct _GUID *, void **); // rax
+  __int64 (__fastcall ***Ptr)(CInputHostLayout *, const struct _GUID *, void **); // rcx
+  __int64 (__fastcall *v9)(CInputHostLayout *, const struct _GUID *, void **); // rax
   unsigned int Interface; // eax
   unsigned int v11; // edi
   __int64 result; // rax
@@ -28,7 +28,7 @@ __int64 __fastcall CWRLObjectWithGITSite::GetSite(RTL_SRWLOCK *this, struct _GUI
   *a3 = 0LL;
   v6 = this + 2;
   AcquireSRWLockShared(this + 2);
-  Ptr = (__int64 (__fastcall ***)(CInputHostLayout *__hidden, const struct _GUID *, void **))this[4].Ptr;
+  Ptr = (__int64 (__fastcall ***)(CInputHostLayout *, const struct _GUID *, void **))this[4].Ptr;
   if ( Ptr )
   {
     v9 = **Ptr;

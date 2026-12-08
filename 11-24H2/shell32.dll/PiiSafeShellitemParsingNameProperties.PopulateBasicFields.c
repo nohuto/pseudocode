@@ -337,7 +337,7 @@ LABEL_35:
             PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
               (void **)&v50,
               a2,
-              (__int64)&PKEY_FileExtension);
+              &PKEY_FileExtension);
             if ( v50 )
             {
               v35 = v50 + 1;
@@ -388,7 +388,7 @@ LABEL_35:
             PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
               (void **)&v50,
               a2,
-              (__int64)&PKEY_MsGraph_RecommendationReason);
+              &PKEY_MsGraph_RecommendationReason);
             if ( v50 )
             {
               ReasonMarkerType = PiiSafeShellitemParsingNameProperties::GetReasonMarkerType(v50);
@@ -397,10 +397,7 @@ LABEL_35:
                 *((_DWORD *)this + 21) = (int)ReasonMarkerType;
               }
             }
-            PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
-              &v49,
-              a2,
-              (__int64)&PKEY_Home_DriveType);
+            PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(&v49, a2, &PKEY_Home_DriveType);
             if ( v49 )
             {
               wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator=(
@@ -413,7 +410,7 @@ LABEL_35:
           PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
             (void **)&v53,
             a2,
-            (__int64)&PKEY_MsGraph_GraphFileType);
+            &PKEY_MsGraph_GraphFileType);
           if ( v53 )
           {
             v49 = 0LL;

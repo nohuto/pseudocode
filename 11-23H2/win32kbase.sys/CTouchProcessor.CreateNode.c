@@ -48,9 +48,9 @@ struct CInputPointerNode *__fastcall CTouchProcessor::CreateNode(
   WPP_TRACE_CONTROL_BLOCK *v24; // rcx
   char v25; // dl
   USHORT v26; // ax
-  __int64 *v27; // rax
+  struct _KTHREAD **v27; // rax
   struct _KTHREAD *v28; // rcx
-  struct _KTHREAD ***v29; // rax
+  struct _KTHREAD **v29; // rax
   struct _KTHREAD *v30; // rcx
   char v31; // dl
   char v33; // dl
@@ -356,14 +356,14 @@ LABEL_35:
     Tag = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 8666);
   }
-  v27 = (__int64 *)(this + 9);
+  v27 = this + 9;
   v28 = this[9];
   if ( *((struct _KTHREAD ***)v28 + 1) != this + 9
     || (*(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 8) = v27,
         *(_QWORD *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = v28,
         *((_QWORD *)v28 + 1) = UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-        *v27 = UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-        v29 = (struct _KTHREAD ***)(this + 11),
+        *v27 = (struct _KTHREAD *)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
+        v29 = this + 11,
         v30 = this[11],
         *((struct _KTHREAD ***)v30 + 1) != this + 11) )
   {
@@ -372,7 +372,7 @@ LABEL_35:
   *v21 = v30;
   *(_QWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 24) = v29;
   *((_QWORD *)v30 + 1) = v21;
-  *v29 = v21;
+  *v29 = (struct _KTHREAD *)v21;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
     || (v31 = 1, WPP_GLOBAL_Control->Level < 5u) )

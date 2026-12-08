@@ -57,7 +57,7 @@ __int64 __fastcall CDefView::_InvokeFilterOperation(unsigned __int64 a1, unsigne
           {
             LocalFree(*(HLOCAL *)(a1 + 1176));
             *(_QWORD *)(a1 + 1176) = 0LL;
-            SafeRelease<IUpdatableItemSet>((__int64 *)(a1 + 1224));
+            SafeRelease<IUpdatableItemSet>((IUnknown *)(a1 + 1224));
           }
           goto LABEL_17;
         }

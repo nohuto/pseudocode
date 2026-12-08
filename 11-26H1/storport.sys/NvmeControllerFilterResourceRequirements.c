@@ -19,7 +19,7 @@ __int64 __fastcall NvmeControllerFilterResourceRequirements(void *a1, unsigned i
   int v8; // r13d
   void *v9; // r15
   char v10; // r14
-  _BYTE *v11; // rdx
+  char *v11; // rdx
   _BYTE *v12; // rdx
   __int64 v13; // r8
   unsigned int v14; // ecx

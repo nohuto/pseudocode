@@ -14,9 +14,9 @@ void __fastcall DUI_SendSelectedItemChangedToUnknown(struct IUnknown *a1)
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int v3; // eax
   const struct _GUID *v4; // rcx
-  __int64 v5; // r8
+  TRACEHANDLE Logger; // r8
   const struct _GUID *v6; // rcx
-  __int64 v7; // r8
+  TRACEHANDLE v7; // r8
   void *ppv; // [rsp+30h] [rbp+8h] BYREF
 
   lpVtbl = a1->lpVtbl;
@@ -38,14 +38,14 @@ void __fastcall DUI_SendSelectedItemChangedToUnknown(struct IUnknown *a1)
   }
   if ( v3 >= 0 )
   {
-    v5 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v5 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      ShellPrivateTraceEvent(v4, 1, v5, 1);
+      ShellPrivateTraceEvent(v4, 1, Logger, 1);
     }
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 24LL))(ppv);
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
-    v7 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v7 = WPP_GLOBAL_Control[1].Logger;
     if ( v7 )
     {
       ShellPrivateTraceEvent(v6, 1, v7, 2);

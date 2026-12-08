@@ -36,11 +36,11 @@ void __fastcall SnapInteraction::InteractionTracker::~InteractionTracker(SnapInt
   }
   if ( *((_QWORD *)this + 7) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 7);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 7);
   }
   if ( *((_QWORD *)this + 5) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 5);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 5);
   }
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::DesktopTaskGroups::factory_implementation::DesktopTaskGroupsSwitchItemController,winrt::Windows::Foundation::IActivationFactory>::subtract_reference((__int64)this + 24);
   winrt::impl::atomic_ref_count::operator--(&`winrt::get_module_lock'::`2'::s_lock);

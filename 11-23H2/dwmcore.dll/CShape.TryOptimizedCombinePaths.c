@@ -108,7 +108,7 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   CRectanglesShape *v55; // rax
   int v56; // r8d
   __int64 v57; // rcx
-  CRectanglesShape *v58; // rax
+  struct CShape *v58; // rax
   struct CRectanglesShape *v59; // rcx
   __int64 v60; // rdx
   const struct tagRECT *v61; // rax
@@ -123,7 +123,7 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   CRectanglesShape *v70; // rax
   int v71; // r8d
   __int64 v72; // rcx
-  CRectanglesShape *v73; // rax
+  struct CShape *v73; // rax
   __int64 v74; // rdx
   const struct tagRECT *v75; // rax
   signed __int32 v76; // eax
@@ -159,16 +159,16 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   CRectanglesShape *v106; // rax
   int v107; // r8d
   __int64 v108; // rcx
-  CRectanglesShape *v109; // rax
+  struct CShape *v109; // rax
   struct CObjectCache *v110; // rdx
   CRectanglesShape *v111; // rax
   int v112; // r8d
   __int64 v113; // rcx
-  CRectanglesShape *v114; // rax
+  struct CShape *v114; // rax
   unsigned int v115; // [rsp+20h] [rbp-E0h]
   CRegionShape *v116[2]; // [rsp+30h] [rbp-D0h] BYREF
-  __int128 v117; // [rsp+40h] [rbp-C0h] BYREF
-  __int128 v118; // [rsp+50h] [rbp-B0h] BYREF
+  struct D2D_RECT_F v117; // [rsp+40h] [rbp-C0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v118; // [rsp+50h] [rbp-B0h] BYREF
   _DWORD *v119; // [rsp+60h] [rbp-A0h] BYREF
   _DWORD v120[18]; // [rsp+68h] [rbp-98h] BYREF
   void *v121[6]; // [rsp+B0h] [rbp-50h] BYREF
@@ -178,7 +178,7 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   v6 = 0LL;
   v10 = 0;
   *a6 = 0LL;
-  v11 = !a1 || (*(unsigned __int8 (__fastcall **)(struct CRectanglesShape *))(*(_QWORD *)a1 + 16LL))(a1);
+  v11 = !a1 || (*(unsigned __int8 (__fastcall **)(struct CRectanglesShape *, __int64))(*(_QWORD *)a1 + 16LL))(a1, a2);
   if ( !a3 || (v12 = (*(__int64 (__fastcall **)(CShape *))(*(_QWORD *)a3 + 16LL))(a3)) != 0 )
   {
     v12 = 1;
@@ -332,10 +332,10 @@ LABEL_219:
         }
         v103 = *(_QWORD *)a1;
         v117 = 0LL;
-        (*(void (__fastcall **)(struct CRectanglesShape *, __int128 *, __int64))(v103 + 80))(a1, &v117, 1LL);
+        (*(void (__fastcall **)(struct CRectanglesShape *, struct D2D_RECT_F *, __int64))(v103 + 80))(a1, &v117, 1LL);
         if ( (*(unsigned int (__fastcall **)(CShape *))(*(_QWORD *)a3 + 8LL))(a3) == 2 )
         {
-          v18 = CRegionShape::IntersectWithRect((__int64)a3, (float *)&v117, a6);
+          v18 = CRegionShape::IntersectWithRect((__int64)a3, &v117.left, a6);
           v10 = v18;
           if ( v18 >= 0 )
           {
@@ -345,7 +345,7 @@ LABEL_219:
         }
         else
         {
-          v18 = CRectanglesShape::IntersectWithRect(a3, (float *)&v117, a6);
+          v18 = CRectanglesShape::IntersectWithRect(a3, &v117.left, a6);
           v10 = v18;
           if ( v18 >= 0 )
           {
@@ -400,7 +400,7 @@ LABEL_219:
           {
             v52 = *(_QWORD *)a3;
             v116[0] = v6;
-            v18 = (*(__int64 (__fastcall **)(CShape *, __int128 *, __int64))(v52 + 48))(a3, &v117, a4);
+            v18 = (*(__int64 (__fastcall **)(CShape *, struct D2D_RECT_F *, __int64))(v52 + 48))(a3, &v117, a4);
             v10 = v18;
             if ( v18 < 0 )
             {
@@ -412,7 +412,10 @@ LABEL_219:
           {
             v32 = *(_QWORD *)a1;
             v116[0] = v31;
-            v18 = (*(__int64 (__fastcall **)(struct CRectanglesShape *, __int128 *, _QWORD))(v32 + 48))(a1, &v117, 0LL);
+            v18 = (*(__int64 (__fastcall **)(struct CRectanglesShape *, struct D2D_RECT_F *, _QWORD))(v32 + 48))(
+                    a1,
+                    &v117,
+                    0LL);
             v10 = v18;
             if ( v18 < 0 )
             {
@@ -439,9 +442,7 @@ LABEL_219:
           }
           if ( v45 || DefaultHeap::Alloc(0x48uLL) )
           {
-            BaseRect = (const struct MilRectF *)CRoundedRectangleGeometryData::GetBaseRect(
-                                                  (__int64)v121,
-                                                  (__int64)&v117);
+            BaseRect = (const struct MilRectF *)CRoundedRectangleGeometryData::GetBaseRect((__int64)v121, &v117);
             v49 = CRectanglesShape::CRectanglesShape(v48, BaseRect);
             *a6 = v49;
             if ( v49 )
@@ -681,7 +682,7 @@ LABEL_20:
     v115 = 666;
     goto LABEL_244;
   }
-  v18 = (*(__int64 (__fastcall **)(CShape *, __int128 *, __int64))(*(_QWORD *)a3 + 48LL))(a3, &v118, a4);
+  v18 = (*(__int64 (__fastcall **)(CShape *, _EVENT_DATA_DESCRIPTOR *, __int64))(*(_QWORD *)a3 + 48LL))(a3, &v118, a4);
   v10 = v18;
   if ( v18 < 0 )
   {
@@ -742,9 +743,9 @@ LABEL_20:
       {
         return v10;
       }
-      v61 = (const struct tagRECT *)PixelAlign((int *)&v117, (float *)v116);
+      v61 = (const struct tagRECT *)PixelAlign((int *)&v117, (_EVENT_DATA_DESCRIPTOR *)v116);
       FastRegion::CRegion::CRegion((FastRegion::CRegion *)&v119, v61);
-      v62 = (const struct tagRECT *)PixelAlign((int *)&v117, (float *)&v118);
+      v62 = (const struct tagRECT *)PixelAlign((int *)&v117, &v118);
       FastRegion::CRegion::CRegion((FastRegion::CRegion *)v121, v62);
       v63 = FastRegion::CRegion::Subtract(
               (const struct FastRegion::Internal::CRgnData **)&v119,
@@ -809,13 +810,13 @@ LABEL_137:
         }
         v120[0] = 0;
         v119 = v120;
-        v75 = (const struct tagRECT *)PixelAlign((int *)&v117, (float *)v116);
+        v75 = (const struct tagRECT *)PixelAlign((int *)&v117, (_EVENT_DATA_DESCRIPTOR *)v116);
         v76 = CRegion::TryAddRectangle((void **)&v119, v75);
         if ( v76 < 0 )
         {
           ModuleFailFastForHRESULT(v76, retaddr);
         }
-        v77 = (const struct tagRECT *)PixelAlign((int *)&v117, (float *)&v118);
+        v77 = (const struct tagRECT *)PixelAlign((int *)&v117, &v118);
         v78 = CRegion::TryAddRectangle((void **)&v119, v77);
         if ( v78 < 0 )
         {
@@ -862,28 +863,28 @@ LABEL_137:
     goto LABEL_244;
   }
   v20 = *(float *)v116;
-  if ( *(float *)&v118 > *(float *)v116 )
+  if ( *(float *)&v118.Ptr > *(float *)v116 )
   {
-    LODWORD(v116[0]) = v118;
-    v20 = *(float *)&v118;
+    LODWORD(v116[0]) = v118.Ptr;
+    v20 = *(float *)&v118.Ptr;
   }
   v21 = *((float *)v116 + 1);
-  if ( *((float *)&v118 + 1) > *((float *)v116 + 1) )
+  if ( *((float *)&v118.Ptr + 1) > *((float *)v116 + 1) )
   {
-    HIDWORD(v116[0]) = DWORD1(v118);
-    v21 = *((float *)&v118 + 1);
+    HIDWORD(v116[0]) = HIDWORD(v118.Ptr);
+    v21 = *((float *)&v118.Ptr + 1);
   }
   v22 = *(float *)&v116[1];
-  if ( *(float *)&v116[1] > *((float *)&v118 + 2) )
+  if ( *(float *)&v116[1] > *(float *)&v118.Size )
   {
-    LODWORD(v116[1]) = DWORD2(v118);
-    v22 = *((float *)&v118 + 2);
+    LODWORD(v116[1]) = v118.Size;
+    v22 = *(float *)&v118.Size;
   }
   v23 = *((float *)&v116[1] + 1);
-  if ( *((float *)&v116[1] + 1) > *((float *)&v118 + 3) )
+  if ( *((float *)&v116[1] + 1) > *(float *)&v118.Reserved )
   {
-    HIDWORD(v116[1]) = HIDWORD(v118);
-    v23 = *((float *)&v118 + 3);
+    HIDWORD(v116[1]) = v118.Reserved;
+    v23 = *(float *)&v118.Reserved;
   }
   if ( v22 <= v20 || v23 <= v21 )
   {
@@ -979,7 +980,7 @@ LABEL_94:
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
     v26[8] = 0LL;
   }
-  v117 = *(_OWORD *)v116;
+  v117 = *(struct D2D_RECT_F *)v116;
   DynArray<TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,0>::AddMultipleAndSet(
     (unsigned __int64)(v26 + 2),
     &v117,

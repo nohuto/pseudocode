@@ -16,11 +16,11 @@ void __fastcall AvailableMiracastDeviceEnumerator::Shutdown(AvailableMiracastDev
   __int64 v4; // rdi
   __int64 v5; // rcx
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xBu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
   }
   v2 = *((_QWORD *)this + 14);
   if ( v2 )
@@ -32,11 +32,11 @@ void __fastcall AvailableMiracastDeviceEnumerator::Shutdown(AvailableMiracastDev
     }
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 14) + 64LL))(*((_QWORD *)this + 14));
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 14);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xCu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xCu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
     }
   }
   v3 = 0LL;
@@ -56,11 +56,11 @@ void __fastcall AvailableMiracastDeviceEnumerator::Shutdown(AvailableMiracastDev
     while ( v3 < *((_QWORD *)this + 18) );
   }
   CTSimpleArray<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo,4294967294,CTPolicyLocalMem<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>,CSimpleArrayStandardCompareHelper<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>,CSimpleArrayStandardMergeHelper<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>>::RemoveAll((__int64)this + 136);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xDu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xDu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 13);
 }

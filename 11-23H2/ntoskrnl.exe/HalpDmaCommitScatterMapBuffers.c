@@ -11,9 +11,9 @@
  *     KxReleaseQueuedSpinLock
  */
 
-__int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int64 a3, int a4, _DWORD *a5)
+__int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int64 a3, int a4, PMDL a5)
 {
-  __int64 *v8; // r14
+  PMDL v8; // r14
   unsigned __int64 v9; // rbx
   __int64 result; // rax
   __int64 v11; // rbp
@@ -21,7 +21,7 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
   _QWORD *v13; // rcx
   __int64 v14; // r8
   __int64 v15; // rax
-  __int64 v16; // rax
+  struct _MDL *Next; // rax
   __int64 v17; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
@@ -34,8 +34,8 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( a5 )
   {
-    v8 = (__int64 *)(a5 + 12);
-    v9 = (((a5[8] + a5[11]) & 0xFFF) + (unsigned __int64)(unsigned int)a5[10] + 4095) >> 12;
+    v8 = a5 + 1;
+    v9 = (((LODWORD(a5->StartVa) + a5->ByteOffset) & 0xFFF) + (unsigned __int64)a5->ByteCount + 4095) >> 12;
   }
   else
   {
@@ -56,8 +56,9 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
         v15 = a3;
         if ( a5 )
         {
-          v16 = *v8++;
-          v15 = v16 << 12;
+          Next = v8->Next;
+          v8 = (PMDL)((char *)v8 + 8);
+          v15 = (_QWORD)Next << 12;
         }
         else
         {
@@ -83,7 +84,7 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
     {
       *(_DWORD *)(a1 + 216) += v9;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

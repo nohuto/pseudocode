@@ -29,7 +29,7 @@ __int64 __fastcall DxgkUpdateDpiInfoForNewOverride(
   __int64 v15; // rax
   int v16; // eax
   struct _UNICODE_STRING *v17; // r9
-  int v18; // eax
+  unsigned int v18; // eax
   _BYTE v20[8]; // [rsp+50h] [rbp-38h] BYREF
   _BYTE v21[40]; // [rsp+58h] [rbp-30h] BYREF
 

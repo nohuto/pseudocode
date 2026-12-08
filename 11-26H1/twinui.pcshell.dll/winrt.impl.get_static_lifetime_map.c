@@ -21,8 +21,8 @@
 // Hidden C++ exception states: #wind=2
 _QWORD *__fastcall winrt::impl::get_static_lifetime_map(_QWORD *a1)
 {
-  __int64 v2; // rsi
-  __int64 (__fastcall *v3)(__int64, void **); // rbx
+  _QWORD *v2; // rsi
+  __int64 (__fastcall *v3)(_QWORD *, void **); // rbx
   struct IUnknown *v4; // rdx
   void **v5; // rax
   signed int v6; // eax
@@ -44,11 +44,11 @@ _QWORD *__fastcall winrt::impl::get_static_lifetime_map(_QWORD *a1)
     (__int64)&winrt::impl::guid_v<winrt::impl::IStaticLifetime>,
     (__int64)&v12);
   winrt::check_hresult(&v8, v8, &v9);
-  v2 = (__int64)v12;
+  v2 = v12;
   v13 = 0LL;
   v9 = 0;
   v10 = 0LL;
-  v3 = *(__int64 (__fastcall **)(__int64, void **))(*v12 + 56LL);
+  v3 = *(__int64 (__fastcall **)(_QWORD *, void **))(*v12 + 56LL);
   v5 = winrt::put_abi((winrt *)&v13, v4);
   v6 = v3(v2, v5);
   winrt::check_hresult(&v8, v6, &v9);

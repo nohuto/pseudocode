@@ -27,7 +27,7 @@ __int64 __fastcall FsRtlAcquireFileForCcFlushEx(PFILE_OBJECT FileObject)
   signed int v2; // ebx
   char *v3; // rdi
   char v4; // r12
-  PDEVICE_OBJECT RelatedDeviceObject; // r14
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // r14
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // rbp
   __int64 v7; // r9
   struct _DRIVER_OBJECT *DriverObject; // rcx
@@ -89,7 +89,7 @@ LABEL_13:
     }
     goto LABEL_25;
   }
-  result = FsFilterCtrlInit((__int64)v23, 251, (__int64)RelatedDeviceObject, v7, (__int64)FileObject, 1);
+  result = FsFilterCtrlInit((__int64)v23, 251, RelatedDeviceObject, v7, (__int64)FileObject, 1);
   if ( (int)result < 0 )
   {
     return result;

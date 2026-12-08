@@ -20,13 +20,13 @@
  *     RtlRaiseException
  */
 
-void __fastcall RtlActivateActivationContextUnsafeFast(__int64 a1, __int64 a2)
+void __fastcall RtlActivateActivationContextUnsafeFast(PTP_CALLBACK_INSTANCE a1, __int64 a2)
 {
   _ACTIVATION_CONTEXT_STACK *ActivationContextStackPointer; // r9
   unsigned __int64 ActiveFrame; // r8
   bool v4; // cf
   EXCEPTION_RECORD ExceptionRecord; // [rsp+20h] [rbp-B8h] BYREF
-  _UNKNOWN *retaddr; // [rsp+D8h] [rbp+0h]
+  void *retaddr; // [rsp+D8h] [rbp+0h]
 
   ActivationContextStackPointer = NtCurrentTeb()->ActivationContextStackPointer;
   if ( ActivationContextStackPointer )
@@ -37,13 +37,13 @@ void __fastcall RtlActivateActivationContextUnsafeFast(__int64 a1, __int64 a2)
   {
     ActiveFrame = 0LL;
   }
-  v4 = *(_QWORD *)a1 < 0x48uLL;
+  v4 = a1->ActivationFrame.Size < 0x48;
   memset(&ExceptionRecord, 0, sizeof(ExceptionRecord));
   if ( !v4 )
   {
-    *(_QWORD *)(a1 + 40) = ~ActiveFrame;
-    *(_QWORD *)(a1 + 48) = ~a2;
-    *(_QWORD *)(a1 + 56) = retaddr;
+    a1->ActivationFrame.Extra1 = (void *)~ActiveFrame;
+    a1->ActivationFrame.Extra2 = (void *)~a2;
+    a1->ActivationFrame.Extra3 = retaddr;
   }
   if ( ActiveFrame && (*(_DWORD *)(ActiveFrame + 16) & 0x70) != 0x20 )
   {
@@ -57,9 +57,9 @@ void __fastcall RtlActivateActivationContextUnsafeFast(__int64 a1, __int64 a2)
     RtlRaiseException(&ExceptionRecord);
     return;
   }
-  *(_QWORD *)(a1 + 16) = ActiveFrame;
-  *(_QWORD *)(a1 + 24) = a2;
-  *(_DWORD *)(a1 + 32) = 32;
+  a1->ActivationFrame.Frame.Previous = (_RTL_ACTIVATION_CONTEXT_STACK_FRAME *)ActiveFrame;
+  a1->ActivationFrame.Frame.ActivationContext = (struct _ACTIVATION_CONTEXT *)a2;
+  a1->ActivationFrame.Frame.Flags = 32;
   if ( ActiveFrame )
   {
     if ( *(_QWORD *)(ActiveFrame + 8) == a2 )
@@ -70,8 +70,8 @@ void __fastcall RtlActivateActivationContextUnsafeFast(__int64 a1, __int64 a2)
   else if ( !a2 )
   {
 LABEL_8:
-    *(_DWORD *)(a1 + 32) = 48;
+    a1->ActivationFrame.Frame.Flags = 48;
     return;
   }
-  ActivationContextStackPointer->ActiveFrame = (_RTL_ACTIVATION_CONTEXT_STACK_FRAME *)(a1 + 16);
+  ActivationContextStackPointer->ActiveFrame = &a1->ActivationFrame.Frame;
 }

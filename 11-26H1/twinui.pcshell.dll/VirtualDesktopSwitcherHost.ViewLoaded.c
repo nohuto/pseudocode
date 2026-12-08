@@ -47,9 +47,9 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
   __int64 *v7; // rax
   __int64 v8; // r8
   __int64 *v9; // rax
-  __int64 (__fastcall ***v10)(_QWORD, void *, __int64 *); // r14
+  struct IUnknown *v10; // r14
   int v11; // ebx
-  __int64 (__fastcall ***v12)(_QWORD, __int64, __int64 *); // rdi
+  struct IUnknown *v12; // rdi
   char v13; // r15
   char IsEnabled; // al
   __int64 (__fastcall ***v15)(_QWORD, __int64, __int64 *); // rdx
@@ -82,7 +82,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
   __int64 (__fastcall ***v43)(_QWORD, GUID *, __int64 *); // [rsp+70h] [rbp+40h] BYREF
   void (__fastcall ***v44)(_QWORD, const char *, __int64 *); // [rsp+78h] [rbp+48h] BYREF
   __int64 v45; // [rsp+80h] [rbp+50h] BYREF
-  __int64 (__fastcall ***v46)(_QWORD, __int64, __int64 *); // [rsp+88h] [rbp+58h] BYREF
+  struct IUnknown *v46; // [rsp+88h] [rbp+58h] BYREF
 
   LODWORD(v43) = 0;
   v2 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))((char *)this - 136);
@@ -93,7 +93,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
   v3 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementPublicNonVirtuals::VirtualDesktopList::get(*((_QWORD *)this + 4));
   v43 = v3;
   from_cx<winrt::Windows::UI::Xaml::Controls::ListViewBase>((winrt *)&v44, (struct IUnknown *)v3);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v3);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v3);
   if ( v44 )
   {
     v43 = v2;
@@ -155,11 +155,10 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v43);
     }
-    v10 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))__abi_winrt_cast_to(
-                                                                 0,
-                                                                 *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
-                                                                 + 4),
-                                                                 (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+    v10 = (struct IUnknown *)__abi_winrt_cast_to(
+                               0,
+                               *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 4),
+                               (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
     *(_QWORD *)&v42 = v10;
     v11 = 1;
     LODWORD(v43) = 1;
@@ -169,11 +168,10 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
     }
     else
     {
-      v12 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_cast_to(
-                                                                    0,
-                                                                    *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
-                                                                    + 4),
-                                                                    (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+      v12 = (struct IUnknown *)__abi_winrt_cast_to(
+                                 0,
+                                 *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 4),
+                                 (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
       v46 = v12;
       v11 = 3;
       LODWORD(v43) = 3;
@@ -189,11 +187,11 @@ LABEL_14:
     {
       v11 &= ~2u;
       LODWORD(v43) = v11;
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v12);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v12);
     }
     if ( (v11 & 1) != 0 )
     {
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v10);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v10);
     }
     if ( !v13 )
     {
@@ -219,7 +217,7 @@ LABEL_14:
                 * _get__QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))v22)
                 / 96.0;
             o_ceil_0(v25, v24);
-            __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v22);
+            __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v22);
             LODWORD(v22) = MulDiv(12, *((_DWORD *)this + 81), 96);
             *((_DWORD *)this + 86) = *((_DWORD *)this + 88)
                                    - 2 * v22
@@ -234,7 +232,7 @@ LABEL_14:
                 * _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v18)
                 / 96.0;
             o_ceil_0(v21, v20);
-            __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v18);
+            __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v18);
             LODWORD(v18) = MulDiv(12, *((_DWORD *)this + 82), 96);
             *((_DWORD *)this + 87) = *((_DWORD *)this + 89)
                                    - 2 * v18
@@ -250,7 +248,7 @@ LABEL_14:
               * _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v26)
               / 96.0;
           o_ceil_0(v29, v28);
-          __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v26);
+          __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v26);
           LODWORD(v26) = MulDiv(12, *((_DWORD *)this + 82), 96);
           *((_DWORD *)this + 89) = MulDiv(24, *((_DWORD *)this + 82), 96) + (int)v27 + *((_DWORD *)this + 87) + 2 * v26;
         }
@@ -263,7 +261,7 @@ LABEL_14:
             * _get__QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))v30)
             / 96.0;
         o_ceil_0(v33, v32);
-        __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v30);
+        __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v30);
         LODWORD(v30) = MulDiv(12, *((_DWORD *)this + 81), 96);
         *((_DWORD *)this + 88) = MulDiv(24, *((_DWORD *)this + 81), 96) + (int)v31 + *((_DWORD *)this + 86) + 2 * v30;
       }
@@ -279,7 +277,7 @@ LABEL_14:
           * _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v34)
           / 96.0;
       o_ceil_0(v37, v36);
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v34);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v34);
       *((_DWORD *)this + 87) = *((_DWORD *)this + 89) - 2 * MulDiv(12, *((_DWORD *)this + 82), 96) - (int)v35;
     }
     v38 = *((_DWORD *)this + 86);

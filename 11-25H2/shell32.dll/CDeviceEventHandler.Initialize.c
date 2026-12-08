@@ -14,15 +14,19 @@ HRESULT __fastcall CDeviceEventHandler::Initialize(CDeviceEventHandler *this, co
 
   v4 = IsAutoplayDisabled();
   *((_DWORD *)this + 10) = v4;
-  if ( v4 && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( v4
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
   }
   v5 = SHWindowsPolicy((__int64)&POLID_NoAutoplayfornonVolume);
   *((_DWORD *)this + 11) = v5;
-  if ( v5 && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( v5
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
   }
   return SHStrDupW(a2, (LPWSTR *)this + 2);
 }

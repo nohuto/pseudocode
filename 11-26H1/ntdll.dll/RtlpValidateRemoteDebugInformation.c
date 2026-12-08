@@ -10,7 +10,7 @@
  */
 
 __int64 __fastcall RtlpValidateRemoteDebugInformation(
-        unsigned __int64 *a1,
+        PRTL_DEBUG_INFORMATION a1,
         __int16 a2,
         unsigned __int64 a3,
         __int64 a4)
@@ -18,23 +18,23 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
   unsigned int v4; // r13d
   unsigned int *Heap_0; // rax
   unsigned int *v10; // r14
-  unsigned __int64 v11; // r8
-  _WORD *v12; // rsi
-  unsigned int *v13; // r8
+  PVOID Heaps; // r8
+  PRTL_PROCESS_MODULES Modules; // rsi
+  PRTL_PROCESS_MODULES v13; // r8
   unsigned int v14; // ebx
-  __int64 v16; // rax
-  unsigned __int64 v17; // r8
-  unsigned int *v18; // r8
-  unsigned __int64 v19; // r8
-  unsigned __int64 v20; // r8
-  unsigned __int64 v21; // r8
-  unsigned int *v22; // r8
-  __int64 v23; // rax
+  __int64 NumberOfModules_low; // rax
+  PRTL_PROCESS_LOCKS Locks; // r8
+  PRTL_PROCESS_LOCKS v18; // r8
+  PRTL_PROCESS_BACKTRACES BackTraces; // r8
+  PRTL_PROCESS_BACKTRACES v20; // r8
+  PRTL_PROCESS_VERIFIER_OPTIONS VerifierOptions; // r8
+  PRTL_PROCESS_VERIFIER_OPTIONS v22; // r8
+  __int64 SizeStruct; // rax
   unsigned int *v24; // r8
   __int64 v25; // rax
   unsigned int *v26; // rcx
   __int64 v27; // rsi
-  unsigned __int64 v28; // r8
+  char *v28; // r8
   unsigned int v29; // eax
   __int64 v30; // rax
   unsigned __int64 v31; // kr00_8
@@ -44,7 +44,7 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
 
   v4 = 0;
   *(&v33.SizeOfBitMap + 1) = 0;
-  if ( !a1[14] && !a1[12] && !a1[15] && !a1[18] )
+  if ( !a1->Heaps && !a1->Modules && !a1->Locks && !a1->VerifierOptions )
   {
     return 0;
   }
@@ -59,16 +59,16 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
   v10 = Heap_0;
   if ( Heap_0 )
   {
-    v11 = a1[14];
+    Heaps = a1->Heaps;
     v33.SizeOfBitMap = a4;
     v33.Buffer = Heap_0;
-    if ( v11 )
+    if ( Heaps )
     {
-      if ( !RtlpValidateRange(a3, a4, v11, 8LL, &v33) )
+      if ( !RtlpValidateRange(a3, a4, (unsigned __int64)Heaps, 8LL, &v33) )
       {
         goto LABEL_10;
       }
-      v24 = (unsigned int *)a1[14];
+      v24 = (unsigned int *)a1->Heaps;
       pullResult = 0LL;
       v25 = 96LL * *v24;
       if ( !is_mul_ok(*v24, 0x60uLL) )
@@ -82,7 +82,7 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
       }
       while ( 1 )
       {
-        v26 = (unsigned int *)a1[14];
+        v26 = (unsigned int *)a1->Heaps;
         if ( v4 >= *v26 )
         {
           break;
@@ -90,12 +90,12 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
         v27 = 96LL * v4;
         if ( v26[(unsigned __int64)v27 / 4 + 11]
           && (RtlULongLongMult(v26[(unsigned __int64)v27 / 4 + 11], 0x20uLL, &pullResult) < 0
-           || !RtlpValidateRange(a3, a4, *(_QWORD *)(a1[14] + v27 + 88), pullResult, &v33)) )
+           || !RtlpValidateRange(a3, a4, *(_QWORD *)((char *)a1->Heaps + v27 + 88), pullResult, &v33)) )
         {
           goto LABEL_10;
         }
-        v28 = a1[14];
-        v29 = *(_DWORD *)(v28 + v27 + 40);
+        v28 = (char *)a1->Heaps;
+        v29 = *(_DWORD *)&v28[v27 + 40];
         if ( v29 )
         {
           pullResult = 0LL;
@@ -105,7 +105,7 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
           {
             goto LABEL_10;
           }
-          v32 = *(_QWORD *)(v28 + v27 + 80);
+          v32 = *(_QWORD *)&v28[v27 + 80];
           pullResult = v30;
           if ( !RtlpValidateRange(a3, a4, v32, v30, &v33) )
           {
@@ -115,50 +115,51 @@ __int64 __fastcall RtlpValidateRemoteDebugInformation(
         ++v4;
       }
     }
-    v12 = (_WORD *)a1[12];
-    if ( !v12 )
+    Modules = a1->Modules;
+    if ( !Modules )
     {
       goto LABEL_17;
     }
     if ( (a2 & 0x100) != 0 )
     {
-      while ( RtlpValidateRange(a3, a4, (unsigned __int64)v12, 2LL, &v33)
-           && (!*v12 || RtlpValidateRange(a3, a4, (unsigned __int64)(v12 + 1), 318LL, &v33)) )
+      while ( RtlpValidateRange(a3, a4, (unsigned __int64)Modules, 2LL, &v33)
+           && (!LOWORD(Modules->NumberOfModules)
+            || RtlpValidateRange(a3, a4, (unsigned __int64)&Modules->NumberOfModules + 2, 318LL, &v33)) )
       {
-        v16 = (unsigned __int16)*v12;
-        if ( !(_WORD)v16 )
+        NumberOfModules_low = LOWORD(Modules->NumberOfModules);
+        if ( !(_WORD)NumberOfModules_low )
         {
           goto LABEL_17;
         }
-        v12 = (_WORD *)((char *)v12 + v16);
+        Modules = (PRTL_PROCESS_MODULES)((char *)Modules + NumberOfModules_low);
       }
       goto LABEL_10;
     }
-    if ( RtlpValidateRange(a3, a4, a1[12], 8LL, &v33) )
+    if ( RtlpValidateRange(a3, a4, (unsigned __int64)a1->Modules, 8LL, &v33) )
     {
-      v13 = (unsigned int *)a1[12];
-      if ( is_mul_ok(*v13, 0x128uLL) )
+      v13 = a1->Modules;
+      if ( is_mul_ok(v13->NumberOfModules, 0x128uLL) )
       {
-        if ( RtlpValidateRange(a3, a4, (unsigned __int64)(v13 + 2), 296LL * *v13, &v33) )
+        if ( RtlpValidateRange(a3, a4, (unsigned __int64)v13->Modules, 296LL * v13->NumberOfModules, &v33) )
         {
 LABEL_17:
-          v17 = a1[15];
-          if ( !v17
-            || RtlpValidateRange(a3, a4, v17, 8LL, &v33)
-            && (v18 = (unsigned int *)a1[15], is_mul_ok(*v18, 0x30uLL))
-            && RtlpValidateRange(a3, a4, (unsigned __int64)(v18 + 2), 48LL * *v18, &v33) )
+          Locks = a1->Locks;
+          if ( !Locks
+            || RtlpValidateRange(a3, a4, (unsigned __int64)Locks, 8LL, &v33)
+            && (v18 = a1->Locks, is_mul_ok(v18->NumberOfLocks, 0x30uLL))
+            && RtlpValidateRange(a3, a4, (unsigned __int64)v18->Locks, 48LL * v18->NumberOfLocks, &v33) )
           {
-            v19 = a1[13];
-            if ( !v19
-              || RtlpValidateRange(a3, a4, v19, 24LL, &v33)
-              && (v20 = a1[13], is_mul_ok(*(unsigned int *)(v20 + 20), 0x110uLL))
-              && RtlpValidateRange(a3, a4, v20 + 24, 272LL * *(unsigned int *)(v20 + 20), &v33) )
+            BackTraces = a1->BackTraces;
+            if ( !BackTraces
+              || RtlpValidateRange(a3, a4, (unsigned __int64)BackTraces, 24LL, &v33)
+              && (v20 = a1->BackTraces, is_mul_ok(v20->NumberOfBackTraces, 0x110uLL))
+              && RtlpValidateRange(a3, a4, (unsigned __int64)v20->BackTraces, 272LL * v20->NumberOfBackTraces, &v33) )
             {
-              v21 = a1[18];
-              if ( !v21
-                || RtlpValidateRange(a3, a4, v21, 8LL, &v33)
-                && (v22 = (unsigned int *)a1[18], v23 = *v22, (unsigned int)v23 >= 8)
-                && RtlpValidateRange(a3, a4, (unsigned __int64)(v22 + 2), v23 - 8, &v33) )
+              VerifierOptions = a1->VerifierOptions;
+              if ( !VerifierOptions
+                || RtlpValidateRange(a3, a4, (unsigned __int64)VerifierOptions, 8LL, &v33)
+                && (v22 = a1->VerifierOptions, SizeStruct = v22->SizeStruct, (unsigned int)SizeStruct >= 8)
+                && RtlpValidateRange(a3, a4, (unsigned __int64)v22->OptionData, SizeStruct - 8, &v33) )
               {
                 v14 = 0;
                 goto LABEL_11;

@@ -60,10 +60,10 @@ __int64 __fastcall IopReadFile(
   __int64 v22; // rcx
   _KPROCESS *Process; // rcx
   __int16 v24; // ax
-  __int64 Status; // rcx
+  struct _IO_STATUS_BLOCK *Status; // rcx
   __int64 v26; // rax
   bool v27; // zf
-  unsigned __int64 v28; // rcx
+  struct _IRP *v28; // rcx
   unsigned __int64 v29; // rdx
   unsigned __int64 v30; // rdx
   unsigned int v31; // ecx
@@ -71,7 +71,7 @@ __int64 __fastcall IopReadFile(
   unsigned int v33; // eax
   PDEVICE_OBJECT v34; // rbx
   PFAST_IO_DISPATCH FastIoDispatch; // r12
-  int v36; // ebx
+  ULONG v36; // ebx
   struct _KTHREAD *v37; // rax
   ULONG_PTR v38; // r9
   __int64 v39; // r9
@@ -87,7 +87,7 @@ __int64 __fastcall IopReadFile(
   struct _IO_STACK_LOCATION *CurrentStackLocation; // r12
   ULONG Flags; // eax
   ULONG v52; // r13d
-  PVOID *p_UserBuffer; // rdx
+  _QWORD *p_UserBuffer; // rdx
   struct _IRP *Pool2; // rax
   struct _MDL *Mdl; // r9
   KPROCESSOR_MODE v56; // cl
@@ -120,7 +120,7 @@ __int64 __fastcall IopReadFile(
   {
     v19 = -1073741811;
     v20 = VirtualAddress;
-LABEL_152:
+LABEL_153:
     if ( a14 )
     {
       IopFreeCopyObjectsFromDataBuffer((__int64)v20, 1, RelatedDeviceObject);
@@ -142,7 +142,7 @@ LABEL_152:
     {
       v19 = -1073741811;
       v20 = VirtualAddress;
-      goto LABEL_152;
+      goto LABEL_153;
     }
   }
   else
@@ -188,9 +188,9 @@ LABEL_152:
       v24 = WORD2(Process[2].Affinity.StaticBitmap[20]);
       if ( (v24 == 332 || v24 == 452) && !v17 )
       {
-        Status = (unsigned int)a5->Status;
-        *(_DWORD *)Status = *(_DWORD *)Status;
-        a5 = (struct _IO_STATUS_BLOCK *)Status;
+        Status = (struct _IO_STATUS_BLOCK *)(unsigned int)a5->Status;
+        Status->Status = Status->Status;
+        a5 = Status;
         v73 |= 1uLL;
       }
     }
@@ -205,7 +205,7 @@ LABEL_152:
       v20 = VirtualAddress;
       if ( !v27 )
       {
-        v28 = (unsigned __int64)VirtualAddress;
+        v28 = VirtualAddress;
         v29 = (unsigned __int64)&VirtualAddress[-1].Tail.CompletionKey + v26 + 87;
         if ( (unsigned __int64)VirtualAddress > v29 || v29 >= 0x7FFFFFFF0000LL )
         {
@@ -214,17 +214,17 @@ LABEL_152:
         v30 = (v29 & 0xFFFFFFFFFFFFF000uLL) + 4096;
         do
         {
-          *(_BYTE *)v28 = *(_BYTE *)v28;
-          v28 = (v28 & 0xFFFFFFFFFFFFF000uLL) + 4096;
+          LOBYTE(v28->Type) = v28->Type;
+          v28 = (struct _IRP *)(((unsigned __int64)v28 & 0xFFFFFFFFFFFFF000uLL) + 4096);
         }
-        while ( v28 != v30 );
+        while ( v28 != (struct _IRP *)v30 );
       }
     }
     if ( Object->CompletionContext && (v73 & 0xFFFFFFFFFFFFFFFEuLL) != 0 )
     {
       *(_DWORD *)&v63[1] = -1073741811;
       v19 = -1073741811;
-      goto LABEL_152;
+      goto LABEL_153;
     }
     if ( a8 )
     {
@@ -256,7 +256,7 @@ LABEL_58:
         if ( a8 && (_WORD)v31 && (v32 & *(_DWORD *)&v63[3]) != 0 )
         {
           v19 = -1073741811;
-          goto LABEL_152;
+          goto LABEL_153;
         }
         goto LABEL_62;
       }
@@ -266,7 +266,7 @@ LABEL_58:
     {
 LABEL_56:
       v19 = -1073741811;
-      goto LABEL_152;
+      goto LABEL_153;
     }
     v32 = v31 - 1;
     goto LABEL_58;
@@ -281,7 +281,7 @@ LABEL_62:
     *(_DWORD *)&v63[1] = v19;
     if ( v19 < 0 )
     {
-      goto LABEL_152;
+      goto LABEL_153;
     }
     KeResetEvent((PRKEVENT)v70[0]);
   }
@@ -314,9 +314,9 @@ LABEL_62:
       {
         ObfDereferenceObject(v18);
       }
-      goto LABEL_151;
+      goto LABEL_152;
     }
-    if ( !a8 || *(_QWORD *)&v63[3] == -2LL )
+    if ( !a8 || *(_DWORD *)&v63[3] == -2 && *(_DWORD *)&v63[5] == -1 )
     {
       *(_QWORD *)&v63[3] = Object->CurrentByteOffset.QuadPart;
     }
@@ -332,7 +332,7 @@ LABEL_62:
         }
         IopReleaseFileObjectLock((volatile __int32 *)&Object->Type);
         v19 = -1073741811;
-        goto LABEL_151;
+        goto LABEL_152;
       }
       v41 = DeviceObject;
       if ( (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DeviceObject->DriverObject) )
@@ -370,7 +370,7 @@ LABEL_62:
         }
         IopReleaseFileObjectLock((volatile __int32 *)&Object->Type);
         v19 = v69;
-        goto LABEL_152;
+        goto LABEL_153;
       }
     }
     v34 = DeviceObject;
@@ -382,7 +382,7 @@ LABEL_62:
       ObfDereferenceObject(v18);
     }
     v19 = -1073741811;
-    goto LABEL_151;
+    goto LABEL_152;
   }
   if ( *(int *)&v63[5] < 0 )
   {
@@ -395,7 +395,7 @@ LABEL_62:
     {
       IopReleaseFileObjectLock((volatile __int32 *)&Object->Type);
       v19 = -1073741811;
-      goto LABEL_152;
+      goto LABEL_153;
     }
     goto LABEL_56;
   }
@@ -418,7 +418,7 @@ LABEL_62:
       IopReleaseFileObjectLock((volatile __int32 *)&Object->Type);
     }
     v19 = -1073741670;
-    goto LABEL_152;
+    goto LABEL_153;
   }
   Irp->Tail.Overlay.OriginalFileObject = Object;
   Irp->Tail.Overlay.Thread = CurrentThread;
@@ -471,7 +471,7 @@ LABEL_62:
       {
         v52 = NumberOfBytes;
       }
-      goto LABEL_141;
+      goto LABEL_142;
     }
     v52 = NumberOfBytes;
     if ( (_DWORD)NumberOfBytes )
@@ -488,15 +488,15 @@ LABEL_62:
       }
       MmProbeAndLockPages(Mdl, v56, IoWriteAccess);
     }
-LABEL_129:
+LABEL_130:
     p_UserBuffer = &v16->UserBuffer;
-    goto LABEL_141;
+    goto LABEL_142;
   }
   v52 = NumberOfBytes;
   if ( !(_DWORD)NumberOfBytes )
   {
     v16->Flags |= 0x50u;
-    goto LABEL_129;
+    goto LABEL_130;
   }
   if ( a14 )
   {
@@ -515,15 +515,15 @@ LABEL_129:
     if ( !Pool2 )
     {
       v19 = -1073741670;
-LABEL_151:
+LABEL_152:
       v17 = v61;
-      goto LABEL_152;
+      goto LABEL_153;
     }
     v16->Flags |= 0x70u;
     p_UserBuffer = &v16->UserBuffer;
     v16->UserBuffer = v20;
   }
-LABEL_141:
+LABEL_142:
   v57 = v16->Flags | 0x100;
   v16->Flags = v57;
   if ( (Object->Flags & 8) != 0 )
@@ -555,7 +555,7 @@ LABEL_141:
           }
         }
       }
-      goto LABEL_151;
+      goto LABEL_152;
     }
     v34 = DeviceObject;
   }

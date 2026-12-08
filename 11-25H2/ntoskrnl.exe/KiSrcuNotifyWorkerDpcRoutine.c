@@ -82,7 +82,7 @@ char __fastcall KiSrcuNotifyWorkerDpcRoutine(__int64 a1, __int64 a2, __int64 a3,
   }
   else
   {
-    KiSrcuNotifyGracePeriodStartedOnCpu(a2, (__int64)CurrentPrcb);
+    KiSrcuNotifyGracePeriodStartedOnCpu(a2, CurrentPrcb);
   }
   return KiSrcuNotifyWorkerSelectAndQueue((PVOID)a3, a4);
 }

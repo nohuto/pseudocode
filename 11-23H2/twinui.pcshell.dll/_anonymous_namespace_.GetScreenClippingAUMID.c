@@ -18,7 +18,7 @@
 volatile signed __int32 **__fastcall anonymous_namespace_::GetScreenClippingAUMID(volatile signed __int32 **this)
 {
   volatile signed __int32 **v2; // rax
-  winrt::hstring *AUMIDFromAppExtensionCatalog; // rax
+  volatile signed __int32 **AUMIDFromAppExtensionCatalog; // rax
   volatile signed __int32 *v4; // rbx
   __int64 v5; // rcx
   __int64 v6; // r9
@@ -33,11 +33,11 @@ volatile signed __int32 **__fastcall anonymous_namespace_::GetScreenClippingAUMI
     v2 = (volatile signed __int32 **)winrt::hstring::hstring(
                                        (winrt::hstring *)&v9,
                                        L"com.microsoft.windows.app.screenclip");
-    AUMIDFromAppExtensionCatalog = (winrt::hstring *)anonymous_namespace_::TryGetAUMIDFromAppExtensionCatalog(&v10, v2);
-    if ( this != (volatile signed __int32 **)AUMIDFromAppExtensionCatalog )
+    AUMIDFromAppExtensionCatalog = anonymous_namespace_::TryGetAUMIDFromAppExtensionCatalog(&v10, v2);
+    if ( this != AUMIDFromAppExtensionCatalog )
     {
-      v4 = *(volatile signed __int32 **)AUMIDFromAppExtensionCatalog;
-      *(_QWORD *)AUMIDFromAppExtensionCatalog = 0LL;
+      v4 = *AUMIDFromAppExtensionCatalog;
+      *AUMIDFromAppExtensionCatalog = 0LL;
       winrt::handle_type<winrt::impl::hstring_traits>::close(this);
       winrt::handle_type<winrt::impl::hstring_traits>::close(this);
       *this = v4;

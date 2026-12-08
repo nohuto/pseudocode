@@ -23,14 +23,9 @@ __int64 __fastcall CConflictDialogData::_ScheduleWorkItem(__int64 a1, int a2, in
   __int64 v11; // rcx
   int *v12; // rdx
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x5Bu,
-      (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-      a2,
-      a3);
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x5Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a2, a3);
   }
   v6 = 1;
   if ( a2 == 1 )
@@ -43,13 +38,10 @@ __int64 __fastcall CConflictDialogData::_ScheduleWorkItem(__int64 a1, int a2, in
           (_QWORD *)(a1 + 88),
           i);
         v6 = 0;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x5Cu,
-            (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-            a3);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x5Cu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a3);
           return 0;
         }
         break;
@@ -91,13 +83,9 @@ __int64 __fastcall CConflictDialogData::_ScheduleWorkItem(__int64 a1, int a2, in
         return (unsigned int)Error;
       }
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x5Du,
-        (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-        Error);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x5Du, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, Error);
     }
   }
   return (unsigned int)Error;

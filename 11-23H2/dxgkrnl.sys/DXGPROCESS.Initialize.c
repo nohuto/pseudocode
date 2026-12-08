@@ -217,7 +217,7 @@ LABEL_48:
     v28 = 0;
   }
   *((_DWORD *)this + 20) = v28;
-  v29 = &DXGGLOBAL::m_pDxgmmsExport;
+  v29 = DXGGLOBAL::m_pDxgmmsExport;
   v30 = 0;
   while ( 1 )
   {

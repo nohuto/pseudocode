@@ -13,7 +13,7 @@
 __int64 __fastcall EtwpInitializeRegEntry(ULONG_PTR a1, int a2, int a3, __int64 a4, __int64 a5, __int16 a6, __int64 a7)
 {
   _KPROCESS *Process; // rbx
-  _QWORD *v12; // rax
+  __int64 *v12; // rax
   __int64 v13; // rcx
   __int64 result; // rax
 
@@ -45,7 +45,7 @@ __int64 __fastcall EtwpInitializeRegEntry(ULONG_PTR a1, int a2, int a3, __int64 
       }
     }
   }
-  v12 = (_QWORD *)(a1 + 56);
+  v12 = (__int64 *)(a1 + 56);
   *(_QWORD *)(a7 + 32) = a1;
   v13 = *(_QWORD *)(a1 + 56);
   if ( *(_QWORD *)(v13 + 8) != a1 + 56 )

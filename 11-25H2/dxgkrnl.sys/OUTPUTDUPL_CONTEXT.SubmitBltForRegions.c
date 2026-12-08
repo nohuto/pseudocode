@@ -25,7 +25,7 @@ __int64 __fastcall OUTPUTDUPL_CONTEXT::SubmitBltForRegions(
   const struct tagRECT *pDirtyRects; // rbp
   __int64 v13; // rax
   DXGCONTEXT **v14; // r8
-  struct DXGHWQUEUE **v15; // rdx
+  struct _D3DKMT_PRESENT_RGNS **v15; // rdx
   unsigned int v16; // ebx
   struct _D3DKMT_PRESENT_RGNS **v18; // rax
   struct _D3DKMT_PRESENT_RGNS *v19; // rcx
@@ -89,7 +89,7 @@ __int64 __fastcall OUTPUTDUPL_CONTEXT::SubmitBltForRegions(
   v15 = 0LL;
   if ( v13 )
   {
-    v15 = *(struct DXGHWQUEUE ***)(v13 + 1504);
+    v15 = *(struct _D3DKMT_PRESENT_RGNS ***)(v13 + 1504);
   }
   else if ( (*((_DWORD *)*v14 + 98) & 0x10) != 0 )
   {
@@ -99,7 +99,7 @@ __int64 __fastcall OUTPUTDUPL_CONTEXT::SubmitBltForRegions(
     {
       v19 = *v18;
     }
-    v15 = (struct DXGHWQUEUE **)&a5;
+    v15 = &a5;
     a5 = v19;
     if ( *((_DWORD *)a2 + 8) )
     {
@@ -117,7 +117,7 @@ __int64 __fastcall OUTPUTDUPL_CONTEXT::SubmitBltForRegions(
           v11,
           pDirtyRects,
           0LL,
-          v15);
+          (struct DXGHWQUEUE **)v15);
 LABEL_7:
   if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
   {

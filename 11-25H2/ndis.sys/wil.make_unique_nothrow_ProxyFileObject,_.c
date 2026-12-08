@@ -6,7 +6,7 @@
  *     <none>
  */
 
-_QWORD *__fastcall wil::make_unique_nothrow<ProxyFileObject,>(_QWORD *a1)
+_QWORD *__fastcall wil::make_unique_nothrow<ProxyFileObject,>(struct _UNICODE_STRING *a1)
 {
   _QWORD *PoolWithTag; // rax
 
@@ -23,6 +23,6 @@ _QWORD *__fastcall wil::make_unique_nothrow<ProxyFileObject,>(_QWORD *a1)
   {
     PoolWithTag = 0LL;
   }
-  *a1 = PoolWithTag;
-  return a1;
+  *(_QWORD *)&a1->Length = PoolWithTag;
+  return &a1->Length;
 }

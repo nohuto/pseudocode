@@ -317,7 +317,7 @@ LABEL_27:
     {
       LOBYTE(word_140F4C304) = 0;
       KdpContext = 20;
-      KeInitializeDpc(&KdpTimeSlipDpc, KdpTimeSlipDpcRoutine, 0LL);
+      KeInitializeDpc(&KdpTimeSlipDpc, (PKDEFERRED_ROUTINE)KdpTimeSlipDpcRoutine, 0LL);
       KeInitializeTimerEx(&KdpTimeSlipTimer, NotificationTimer);
       KdpTimeSlipWorkItem.Parameter = 0LL;
       KdpTimeSlipWorkItem.WorkerRoutine = (void (__fastcall *)(void *))KdpTimeSlipWork;

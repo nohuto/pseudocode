@@ -115,9 +115,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
           v4,
           (winrt::impl::implements_delegate_base **)(a1 + 376));
         v9 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-               (__int64 *)(a1 + 376),
+               (RTL_SRWLOCK *)(a1 + 376),
                (_QWORD *)(a1 + 384));
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 360), v9);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 360), v9);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 384));
         strong = winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>::get_strong(
                    v4,
@@ -230,7 +230,7 @@ LABEL_23:
       v22 = *(_QWORD *)(a1 + 1249);
       Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)(a1 + 1136), (RTL_SRWLOCK *)(v22 + 112));
       if ( !*(_BYTE *)(v22 + 208)
-        || !winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((__int64 *)(v22 + 256)) )
+        || !winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((RTL_SRWLOCK *)(v22 + 256)) )
       {
         v2 = 0;
       }

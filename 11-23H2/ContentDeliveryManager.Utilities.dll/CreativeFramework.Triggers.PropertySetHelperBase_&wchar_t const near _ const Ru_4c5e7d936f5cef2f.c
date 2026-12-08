@@ -57,6 +57,6 @@ __int64 __fastcall CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t c
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\inc\\PropertySetHelper.h",
     (const char *)(unsigned int)v2);
 LABEL_7:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
   return v3;
 }

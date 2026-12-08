@@ -7,23 +7,23 @@
  *     IopGetFileObjectExtension
  */
 
-__int64 __fastcall IoChangeFileObjectFilterContext(__int64 a1)
+__int64 __fastcall IoChangeFileObjectFilterContext(PFILE_OBJECT a1, __int64 a2, __int64 a3)
 {
-  signed __int64 v1; // r10
-  char v2; // r11
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  signed __int64 v3; // r10
+  char v4; // r11
+  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = 0LL;
-  if ( !*(_QWORD *)(a1 + 208) )
+  v6 = 0LL;
+  if ( !a1->FileObjectExtension )
   {
     return 3221225485LL;
   }
-  IopGetFileObjectExtension(a1, 3, &v4);
-  if ( !v2 )
+  IopGetFileObjectExtension(a1, 3, &v6);
+  if ( !v4 )
   {
-    return v1 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 32), 0LL, v1) ? 0xC0000021 : 0;
+    return v3 != _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 32), 0LL, v3) ? 0xC0000021 : 0;
   }
-  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 32), v1, 0LL) )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 32), v3, 0LL) )
   {
     return 3221225505LL;
   }

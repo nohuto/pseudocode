@@ -75,7 +75,7 @@ void __fastcall wil::details::ReportUsageToService(
   void (__fastcall *v17)(_QWORD, _QWORD, _QWORD, _QWORD); // rax
   signed __int32 v18; // r8d
   signed __int32 v19; // eax
-  signed __int32 i; // ecx
+  volatile signed __int32 i; // ecx
   unsigned __int32 v21; // eax
   unsigned __int32 v22; // ett
   unsigned __int8 v23; // r10

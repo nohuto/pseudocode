@@ -130,7 +130,7 @@ LABEL_6:
     {
       a4 = 0LL;
     }
-    EtwTraceScheduleThread((__int64)NewThread, (__int64)Prcb, (__int64 *)a4);
+    EtwTraceScheduleThread((__int64)NewThread, Prcb, (__int64 *)a4);
   }
   if ( (a1->___u6[0] & 4) != 0 )
   {

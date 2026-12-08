@@ -25,7 +25,7 @@ void __fastcall ExpressRootPortDisableInterrupts(__int64 a1)
   if ( *(_WORD *)(a1 + 82)
     && ((*(_BYTE *)(*(_QWORD *)(**(_QWORD **)(a1 + 8) + 168LL) + 72LL) & 8) != 0
      || (PciSystemWideHackFlags & 0x80u) != 0LL
-     || (TestOscOverride & 8) != 0) )
+     || (TestOscOverride[0] & 8) != 0) )
   {
     *(_DWORD *)(a1 + 2584) &= ~4u;
     v4 = *(unsigned int **)(a1 + 8);
@@ -38,10 +38,10 @@ void __fastcall ExpressRootPortDisableInterrupts(__int64 a1)
         && *(_WORD *)(a1 + 84)
         && ((*(_BYTE *)(*(_QWORD *)(**(_QWORD **)(a1 + 8) + 168LL) + 72LL) & 8) != 0
          || (PciSystemWideHackFlags & 0x80u) != 0LL
-         || (TestOscOverride & 8) != 0)
+         || (TestOscOverride[0] & 8) != 0)
         && (*(_BYTE *)(*(_QWORD *)(**(_QWORD **)(a1 + 8) + 168LL) + 72LL) < 0
          || (PciSystemWideHackFlags & 0x80u) != 0LL
-         || (TestOscOverride & 0x80) != 0) )
+         || TestOscOverride[0] < 0) )
       {
         *(_DWORD *)(a1 + 2584) &= ~8u;
         ExpressBridgeDisablePcInterrupt(a1);

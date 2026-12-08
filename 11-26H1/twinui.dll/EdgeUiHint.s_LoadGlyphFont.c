@@ -25,11 +25,16 @@ HFONT __fastcall EdgeUiHint::s_LoadGlyphFont(enum DEVICE_SCALE_FACTOR a1)
   memset(v7, 0, 24);
   v6 = 0LL;
   v5 = 0;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x3391u, v2, (const unsigned __int16 **)&v6, &v5)
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x3391u,
+         v2,
+         (const unsigned __int16 **)&v6,
+         &v5)
     && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (LPVOID *)v7,
               (__int64)v6,
-              v5) >= 0 )
+              (IRawElementProviderSimple *)v5) >= 0 )
   {
     StringCchCopyW((char *)lf.lfFaceName, 32LL, (char *)v7[0]);
   }

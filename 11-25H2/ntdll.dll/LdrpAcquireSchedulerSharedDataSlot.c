@@ -11,13 +11,13 @@
  *     RtlReleaseSRWLockShared
  */
 
-void __fastcall LdrpAcquireSchedulerSharedDataSlot(__int64 a1)
+void __fastcall LdrpAcquireSchedulerSharedDataSlot(struct _TEB *a1)
 {
   __int64 v2; // rbx
   int ThreadInformation; // [rsp+20h] [rbp-28h] BYREF
   int v4; // [rsp+24h] [rbp-24h]
   __int64 v5; // [rsp+28h] [rbp-20h]
-  __int64 v6; // [rsp+30h] [rbp-18h]
+  void *v6; // [rsp+30h] [rbp-18h]
 
   v4 = 0;
   RtlAcquireSRWLockShared(&LdrpSchedulerSharedDataListHeadLock);
@@ -37,7 +37,7 @@ void __fastcall LdrpAcquireSchedulerSharedDataSlot(__int64 a1)
     v5 = *(_QWORD *)(v2 + 16);
     if ( NtSetInformationThread((HANDLE)0xFFFFFFFFFFFFFFFELL, ThreadSchedulerSharedDataSlot, &ThreadInformation, 0x18u) >= 0 )
     {
-      *(_QWORD *)(a1 + 6224) = v6;
+      a1->SchedulerSharedDataSlot = v6;
     }
   }
 }

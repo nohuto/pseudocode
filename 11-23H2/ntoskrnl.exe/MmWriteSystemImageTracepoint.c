@@ -21,7 +21,7 @@
 __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char a3)
 {
   char v3; // si
-  unsigned __int64 v4; // rdi
+  DWORD64 v4; // rdi
   struct _KTHREAD *Lock; // r13
   _QWORD *v6; // rax
   __int64 v7; // r15

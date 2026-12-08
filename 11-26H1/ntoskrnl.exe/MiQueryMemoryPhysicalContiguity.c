@@ -164,7 +164,7 @@ LABEL_7:
   PoolMm->ByteOffset = v18 & 0xFFF;
   PoolMm->ByteCount = v13;
   v40[0] = a4 & 1 | 2LL;
-  v7 = MiProbeAndLockPages((__int64)PoolMm, v40);
+  v7 = MiProbeAndLockPages(PoolMm, v40);
   v30 = v7;
   if ( v7 < 0 )
   {

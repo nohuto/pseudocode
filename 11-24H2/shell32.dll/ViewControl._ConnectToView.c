@@ -12,7 +12,7 @@ __int64 __fastcall ViewControl::_ConnectToView(ViewControl *this, BOOL a2)
 {
   IUnknown *v4; // rcx
   HRESULT v5; // ebp
-  __int64 *v6; // rbx
+  IUnknown *v6; // rbx
   _DWORD *v7; // rdi
   IUnknown *punkTarget; // [rsp+30h] [rbp-38h] BYREF
   void *ppvOut; // [rsp+38h] [rbp-30h] BYREF
@@ -50,7 +50,7 @@ __int64 __fastcall ViewControl::_ConnectToView(ViewControl *this, BOOL a2)
   }
   else
   {
-    v6 = (__int64 *)((char *)this + 248);
+    v6 = (IUnknown *)((char *)this + 248);
     v7 = (_DWORD *)((char *)this + 240);
     v5 = ConnectToConnectionPoint(
            (IUnknown *)(((unsigned __int64)this + 224) & -(__int64)(this != 0LL)),

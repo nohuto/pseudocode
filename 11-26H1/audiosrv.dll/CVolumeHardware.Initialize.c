@@ -25,7 +25,7 @@ __int64 __fastcall CVolumeHardware::Initialize(
         const unsigned __int16 *a3,
         struct IPartsList *a4)
 {
-  const wchar_t *v4; // rdi
+  const unsigned __int16 *v4; // rdi
   struct IPartsList *v6; // r8
   const wchar_t *v7; // rsi
   int v8; // r15d
@@ -50,7 +50,7 @@ __int64 __fastcall CVolumeHardware::Initialize(
   const unsigned __int16 *v28; // [rsp+58h] [rbp+8h] BYREF
   char *v29; // [rsp+60h] [rbp+10h] BYREF
   const wchar_t *v30; // [rsp+68h] [rbp+18h] BYREF
-  int *v31; // [rsp+70h] [rbp+20h] BYREF
+  CVolumeHardware *v31; // [rsp+70h] [rbp+20h] BYREF
   struct IMMDevice **v32; // [rsp+78h] [rbp+28h]
   char **v33; // [rsp+80h] [rbp+30h]
   const wchar_t *v34; // [rsp+88h] [rbp+38h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall CVolumeHardware::Initialize(
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl) )
   {
     v29 = 0LL;
-    v31 = (int *)this;
+    v31 = this;
     v32 = &v37;
     v33 = &v29;
     v8 = lambda_ebe2282181f4e2159926b1d117e17408_::operator()((__int64)&v31);
@@ -141,7 +141,7 @@ LABEL_15:
       {
         v35 = p_Memory;
         v36 = 16 * (unsigned __int16)Memory;
-        v31 = &Memory;
+        v31 = (CVolumeHardware *)&Memory;
         LODWORD(v32) = v19;
         if ( v29 )
         {

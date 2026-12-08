@@ -19,8 +19,8 @@ __int64 __fastcall CmpFindKcbInHashEntryByCompressedName(
   __int64 i; // rdi
   __int64 v10; // rcx
   int v11; // eax
-  __int16 v12; // ax
-  __int128 v14; // [rsp+20h] [rbp-28h] BYREF
+  unsigned __int16 v12; // ax
+  UNICODE_STRING v14; // [rsp+20h] [rbp-28h] BYREF
 
   v14 = 0LL;
   v7 = 0LL;
@@ -39,10 +39,10 @@ __int64 __fastcall CmpFindKcbInHashEntryByCompressedName(
       else
       {
         v12 = *(_WORD *)(v10 + 24);
-        *((_QWORD *)&v14 + 1) = v10 + 26;
-        LOWORD(v14) = v12;
-        WORD1(v14) = v12;
-        v11 = CmpCompareCompressedName((__int64)&v14, a4, a5, 1);
+        v14.Buffer = (wchar_t *)(v10 + 26);
+        v14.Length = v12;
+        v14.MaximumLength = v12;
+        v11 = CmpCompareCompressedName(&v14, a4, a5, 1);
       }
       if ( !v11 )
       {

@@ -38,7 +38,7 @@ __int64 __fastcall MiParseImageLoadConfig(_QWORD *a1, void *a2, __int64 a3, unsi
   unsigned int v17; // eax
   unsigned int *v18; // rdx
   unsigned int v19; // ecx
-  __int64 v20; // r13
+  _QWORD *v20; // r13
   __int64 v21; // rax
   __int64 v22; // rdx
   __int64 v23; // r8
@@ -61,7 +61,7 @@ __int64 __fastcall MiParseImageLoadConfig(_QWORD *a1, void *a2, __int64 a3, unsi
   unsigned int v43; // [rsp+90h] [rbp-378h]
   int v44; // [rsp+A0h] [rbp-368h] BYREF
   __int64 v45; // [rsp+A8h] [rbp-360h]
-  int v46; // [rsp+B0h] [rbp-358h]
+  unsigned int v46; // [rsp+B0h] [rbp-358h]
   unsigned int v47; // [rsp+B4h] [rbp-354h]
   __int64 v48; // [rsp+B8h] [rbp-350h]
   __int64 v49; // [rsp+C0h] [rbp-348h]
@@ -181,7 +181,7 @@ LABEL_7:
   *(_QWORD *)&v61[12] = v62;
   v61[14] = v14;
   v35 = a3;
-  v20 = (__int64)a1;
+  v20 = a1;
   RetpolineRelocationInformation = MiCaptureImageCfgContext(
                                      (__int64)a1,
                                      v38,
@@ -231,7 +231,7 @@ LABEL_7:
 LABEL_25:
           v9 = (unsigned __int64)v38;
 LABEL_26:
-          v20 = (__int64)a1;
+          v20 = a1;
           goto LABEL_27;
         }
       }
@@ -297,7 +297,7 @@ LABEL_27:
   }
   if ( v9 )
   {
-    MiDereferenceControlAreaFile(v20, v9);
+    MiDereferenceControlAreaFile((__int64)v20, v9);
   }
   MiFreeImageCfgContext((__int64)&v61[16]);
   MiFreeImageRetpolineContext(&v61[24]);

@@ -16,7 +16,7 @@ __int64 __fastcall LoadStringAlloc(__int64 a1, char **a2)
   WCHAR Buffer[256]; // [rsp+30h] [rbp-218h] BYREF
 
   *a2 = 0LL;
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x2535u, Buffer, 255) - 1) > 0xFE )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x2535u, Buffer, 255) - 1) > 0xFE )
   {
     return 2147942522LL;
   }

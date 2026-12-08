@@ -26,11 +26,11 @@ __int64 __fastcall WlAccessibilitypDeleteSATKey(unsigned int a1)
       v3 = 0;
     }
     else if ( v3
-           && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+           && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+           && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids, v3);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids, v3);
     }
     ProcessHeap = GetProcessHeap();
     HeapFree(ProcessHeap, 0, lpMem);

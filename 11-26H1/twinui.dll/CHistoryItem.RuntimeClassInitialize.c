@@ -29,5 +29,5 @@ __int64 __fastcall CHistoryItem::RuntimeClassInitialize(
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)this + 3,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
 }

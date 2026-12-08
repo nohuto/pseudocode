@@ -58,7 +58,7 @@ LABEL_14:
     goto LABEL_15;
   }
   memset_0(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
-  BootLunsToHwQueryBootLuns = RaTranslateMiniportQueryBootLunsToHwQueryBootLuns(a1, (__int64)a2, (__int64)v3);
+  BootLunsToHwQueryBootLuns = RaTranslateMiniportQueryBootLunsToHwQueryBootLuns(a1, a2, (__int64)v3);
   Length = CurrentStackLocation->Parameters.Read.Length;
   v8 = BootLunsToHwQueryBootLuns;
   if ( Length >= *(_DWORD *)(&MasterIrp->Size + 1) )

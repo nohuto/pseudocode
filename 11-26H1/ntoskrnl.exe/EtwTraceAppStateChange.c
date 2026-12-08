@@ -148,7 +148,7 @@ void __fastcall EtwTraceAppStateChange(PEPROCESS Process, __int64 a2)
       {
         if ( Process[1].ProcessListEntry.Blink && EtwpAppStateChangeSummaryShouldLogCommandLine((__int64)Process) )
         {
-          EtwpQueryProcessCommandLine((__int64)Process, (__int64)P);
+          EtwpQueryProcessCommandLine((__int64)Process, (UNICODE_STRING *)P);
         }
         EtwpQueryProcessOtherInfo((__int64)Process, (__int64)&v19);
       }

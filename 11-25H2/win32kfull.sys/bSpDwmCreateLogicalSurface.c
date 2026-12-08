@@ -130,7 +130,7 @@ LABEL_15:
           bFToL(v31, &a4->cy, v32);
         }
       }
-      SpCreateSurface((__int64)v38, (SIZEL)a1, (LONG *)a4);
+      SpCreateSurface((__int64)v38, (SIZEL)a1, a4);
       v20 = v39;
       if ( v39 )
       {

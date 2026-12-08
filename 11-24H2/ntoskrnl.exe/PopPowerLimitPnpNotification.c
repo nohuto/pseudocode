@@ -18,7 +18,7 @@ __int64 __fastcall PopPowerLimitPnpNotification(char *NotificationStructure, uns
   __int64 v3; // rax
   __int64 v4; // rax
   __int64 v6; // rax
-  _QWORD *v7; // rsi
+  unsigned __int64 *v7; // rsi
   __int64 i; // rdi
 
   v3 = *(_QWORD *)(NotificationStructure + 4) - *(_QWORD *)&GUID_TARGET_DEVICE_QUERY_REMOVE.Data1;
@@ -58,7 +58,7 @@ LABEL_9:
     *((_BYTE *)Context + 48) = 1;
     PopDiagTracePowerLimitExtension((__int64)Context, (const EVENT_DESCRIPTOR *)POP_ETW_EVENT_POWER_LIMIT_EXTENSION_ADD);
     v7 = Context + 2;
-    for ( i = Context[2]; (_QWORD *)i != v7; i = *(_QWORD *)i )
+    for ( i = Context[2]; (unsigned __int64 *)i != v7; i = *(_QWORD *)i )
     {
       if ( *(_BYTE *)(i + 16) != 1 )
       {
@@ -66,11 +66,11 @@ LABEL_9:
         PopDiagTracePowerLimitRequest(i, (const EVENT_DESCRIPTOR *)POP_ETW_EVENT_POWER_LIMIT_REQUEST_ADD);
       }
     }
-    if ( (_QWORD *)*v7 != v7 )
+    if ( (unsigned __int64 *)*v7 != v7 )
     {
       PopEvaluatePowerLimitChange((__int64)Context);
     }
-    PopReleaseRwLock((signed __int64 *)Context + 4);
+    PopReleaseRwLock((UNICODE_STRING *)Context + 2);
   }
   return 0LL;
 }

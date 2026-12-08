@@ -32,8 +32,8 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
   __int64 v10; // rbx
   int v11; // esi
   __int64 v12; // r12
-  __int64 v13; // r13
-  unsigned int v14; // eax
+  void *v13; // r13
+  unsigned int Ptr; // eax
   unsigned int v15; // r15d
   char v16; // si
   __int64 (__fastcall *v17)(__int64, _QWORD, struct SystemSettings::DataModel::IPackageInfo **); // rbx
@@ -44,21 +44,21 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
   __int128 *v22; // rax
   __int64 v23; // rax
   __int64 v24; // rbx
-  __int64 v25; // rbx
+  void *v25; // rbx
   HSTRING string; // [rsp+20h] [rbp-49h] BYREF
   struct SystemSettings::DataModel::IPackageInfo *v28; // [rsp+28h] [rbp-41h] BYREF
   __int64 v29; // [rsp+30h] [rbp-39h] BYREF
-  __int128 *v30; // [rsp+38h] [rbp-31h] BYREF
+  void *v30; // [rsp+38h] [rbp-31h] BYREF
   __int128 *v31; // [rsp+40h] [rbp-29h] BYREF
   __int128 v32; // [rsp+48h] [rbp-21h] BYREF
   __int64 v33; // [rsp+58h] [rbp-11h]
   __int64 v34; // [rsp+60h] [rbp-9h] BYREF
   __int128 **v35; // [rsp+68h] [rbp-1h] BYREF
   _RTL_CRITICAL_SECTION *v36; // [rsp+70h] [rbp+7h] BYREF
-  __int128 *v37; // [rsp+D0h] [rbp+67h] BYREF
+  RTL_SRWLOCK v37; // [rsp+D0h] [rbp+67h] BYREF
   int v38; // [rsp+D8h] [rbp+6Fh] BYREF
   char v39; // [rsp+E0h] [rbp+77h]
-  __int128 **v40; // [rsp+E8h] [rbp+7Fh] BYREF
+  RTL_SRWLOCK *v40; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v6 = (_RTL_CRITICAL_SECTION *)(a1 + 296);
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 296));
@@ -76,7 +76,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
   {
     v10 = *(_QWORD *)(a1 + 264);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
-    v9 = (*(__int64 (__fastcall **)(_QWORD, __int128 **))(**(_QWORD **)(v10 + 72) + 72LL))(*(_QWORD *)(v10 + 72), &v30);
+    v9 = (*(__int64 (__fastcall **)(_QWORD, void **))(**(_QWORD **)(v10 + 72) + 72LL))(*(_QWORD *)(v10 + 72), &v30);
   }
   v11 = 0;
   LODWORD(v40) = 0;
@@ -91,26 +91,26 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
           goto LABEL_33;
         }
         LOBYTE(v38) = 0;
-        v13 = (__int64)v30;
+        v13 = v30;
         v12 = *(_QWORD *)(a1 + 288);
       }
       else
       {
         LOBYTE(v38) = 1;
         v12 = v29;
-        v13 = *(_QWORD *)(a1 + 280);
+        v13 = *(void **)(a1 + 280);
       }
-      LODWORD(v37) = 0;
+      LODWORD(v37.Ptr) = 0;
       v32 = 0LL;
       v33 = 0LL;
-      v9 = (*(__int64 (__fastcall **)(__int64, __int128 **))(*(_QWORD *)v12 + 56LL))(v12, &v37);
+      v9 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v12 + 56LL))(v12, &v37);
       if ( v9 >= 0 )
       {
-        v14 = (unsigned int)v37;
-        LODWORD(v32) = (_DWORD)v37;
+        Ptr = (unsigned int)v37.Ptr;
+        LODWORD(v32) = v37.Ptr;
         v15 = 0;
         v16 = v38;
-        while ( v15 < v14 )
+        while ( v15 < Ptr )
         {
           v28 = 0LL;
           string = 0LL;
@@ -128,7 +128,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
             {
               v38 = 0;
               if ( v13
-                && (*(int (__fastcall **)(__int64, HSTRING, int *))(*(_QWORD *)v13 + 48LL))(v13, string, &v38) >= 0 )
+                && (*(int (__fastcall **)(void *, HSTRING, int *))(*(_QWORD *)v13 + 48LL))(v13, string, &v38) >= 0 )
               {
                 WindowsGetStringRawBuffer(string, 0LL);
                 v39 = 1;
@@ -198,7 +198,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
           {
             break;
           }
-          v14 = (unsigned int)v37;
+          Ptr = (unsigned int)v37.Ptr;
         }
         v11 = (int)v40;
       }
@@ -218,11 +218,11 @@ LABEL_33:
       v32 = 0LL;
       v33 = 0LL;
       DWORD1(v32) = 1;
-      v37 = &v32;
+      v37.Ptr = &v32;
       v40 = &v37;
       SystemSettings::DataModel::CSingletonHelper<SystemSettings::StorageSenseHandlers::AppEnumNotification *>::_Notify<_lambda_9f92fee3653201d4170fdcd481e78715_>(
         a1,
-        &v40);
+        (_QWORD **)&v40);
     }
     v24 = v29;
     if ( *(_QWORD *)(a1 + 288) != v29 )
@@ -231,16 +231,16 @@ LABEL_33:
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v29 + 8LL))(v29);
       }
-      v37 = *(__int128 **)(a1 + 288);
+      v37.Ptr = *(PVOID *)(a1 + 288);
       *(_QWORD *)(a1 + 288) = v24;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v37);
     }
-    v25 = (__int64)v30;
-    if ( *(__int128 **)(a1 + 280) != v30 )
+    v25 = v30;
+    if ( *(void **)(a1 + 280) != v30 )
     {
-      v37 = v30;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v37);
-      v37 = *(__int128 **)(a1 + 280);
+      v37.Ptr = v30;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v37);
+      v37.Ptr = *(PVOID *)(a1 + 280);
       *(_QWORD *)(a1 + 280) = v25;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v37);
     }

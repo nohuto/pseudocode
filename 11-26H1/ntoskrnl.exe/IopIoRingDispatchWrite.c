@@ -74,7 +74,7 @@ LABEL_14:
     if ( Buffer >= 0 )
     {
       v11 = (struct _FILE_OBJECT *)Object;
-      if ( IopFileObjectRevoked((__int64)Object) )
+      if ( IopFileObjectRevoked((struct _FILE_OBJECT *)Object) )
       {
         ObfDereferenceObject(v11);
         Buffer = -1073739504;

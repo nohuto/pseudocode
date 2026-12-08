@@ -51,7 +51,7 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
   __int64 v13; // rdx
   char v14; // r8
   int v15; // edi
-  __int64 *v16; // rbx
+  struct IUnknown *v16; // rbx
   int v17; // ebx
   __int64 v18; // rdx
   __int64 v19; // rcx
@@ -84,15 +84,15 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
   _BYTE v47[48]; // [rsp+70h] [rbp-19h] BYREF
   volatile signed __int32 *v48; // [rsp+A0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
-  volatile signed __int32 *v50; // [rsp+F0h] [rbp+67h] BYREF
+  struct IUnknown v50; // [rsp+F0h] [rbp+67h] BYREF
   __int64 v51; // [rsp+100h] [rbp+77h] BYREF
   struct IAppViewDataSourceAdapter *v52; // [rsp+108h] [rbp+7Fh] BYREF
 
-  v50 = 0LL;
+  v50.lpVtbl = 0LL;
   tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>>::start_and_watch_errors(
-    &v50,
+    (volatile signed __int32 **)&v50,
     (__int64)v46);
-  wil::com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>,wil::err_returncode_policy>(&v50);
+  wil::com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v50);
   v4 = (volatile signed __int32 *)*((_QWORD *)this + 64);
   v5 = v48;
   *((_QWORD *)this + 64) = v48;
@@ -131,8 +131,8 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
   }
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)this + 66, *((_QWORD *)a2 + 14));
   v9 = *((_QWORD *)a2 + 15);
-  LODWORD(v50) = 1;
-  v10 = (*(__int64 (__fastcall **)(__int64, __int64, volatile signed __int32 **))(*(_QWORD *)v9 + 32LL))(v9, 9LL, &v50);
+  LODWORD(v50.lpVtbl) = 1;
+  v10 = (*(__int64 (__fastcall **)(__int64, __int64, struct IUnknown *))(*(_QWORD *)v9 + 32LL))(v9, 9LL, &v50);
   if ( v10 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -142,12 +142,12 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
       (const char *)(unsigned int)v10,
       v40);
   }
-  v11 = (_DWORD)v50 != 0;
-  LOBYTE(v51) = (_DWORD)v50 != 0;
+  v11 = LODWORD(v50.lpVtbl) != 0;
+  LOBYTE(v51) = LODWORD(v50.lpVtbl) != 0;
   v12 = IsTaskGroupSettingEnabled(*((struct IImmersiveSettingsCache **)a2 + 15));
   v15 = v12;
-  LOBYTE(v50) = v12;
-  v16 = (__int64 *)XamlAltTabViewHost::s_cachedDataSource;
+  LOBYTE(v50.lpVtbl) = v12;
+  v16 = (struct IUnknown *)XamlAltTabViewHost::s_cachedDataSource;
   if ( !XamlAltTabViewHost::s_cachedDataSource
     || v11 != *((_BYTE *)XamlAltTabViewHost::s_cachedDataSource + 8)
     || v12 != *((_BYTE *)XamlAltTabViewHost::s_cachedDataSource + 9) )
@@ -175,7 +175,7 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
         (const char *)(unsigned int)Instance,
         (int)v22);
     }
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v22);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v22);
     v24 = (struct IUnknown *)*((_QWORD *)a2 + 10);
     if ( v24 )
     {
@@ -250,15 +250,15 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v42);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v52);
-    v16 = (__int64 *)XamlAltTabViewHost::s_cachedDataSource;
+    v16 = (struct IUnknown *)XamlAltTabViewHost::s_cachedDataSource;
   }
-  if ( v16[4] )
+  if ( v16[4].lpVtbl )
   {
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
       v16 + 4,
       v13);
   }
-  (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v16 + 64LL))(*v16, 0LL);
+  (*((void (__fastcall **)(IUnknownVtbl *, _QWORD))v16->lpVtbl->QueryInterface + 8))(v16->lpVtbl, 0LL);
   v36 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))*((_QWORD *)XamlAltTabViewHost::s_cachedDataSource + 4);
   if ( v36 )
   {
@@ -268,11 +268,11 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
   }
   else
   {
-    v50 = (volatile signed __int32 *)*((_QWORD *)XamlAltTabViewHost::s_cachedDataSource + 5);
+    v50.lpVtbl = (IUnknownVtbl *)*((_QWORD *)XamlAltTabViewHost::s_cachedDataSource + 5);
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v50);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, (__int64 *)&v50);
-  if ( v50 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, &v50);
+  if ( v50.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v50);
   }
@@ -282,19 +282,19 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v37 + 8LL))(v37);
   }
-  LODWORD(v50) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v37 + 72LL))(v37);
+  LODWORD(v50.lpVtbl) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v37 + 72LL))(v37);
   WindowTabHostTelemetry::WindowTabHostAltTabInvoked<unsigned int>((int *)&v50);
-  v50 = (volatile signed __int32 *)Platform::Details::Heap::Allocate(128LL, 360LL);
+  v50.lpVtbl = (IUnknownVtbl *)Platform::Details::Heap::Allocate(128LL, 360LL);
   v38 = XamlAltTabViewController::XamlAltTabViewController(
-          (__int64 *)v50,
+          (__int64 *)v50.lpVtbl,
           (__int64)this,
           v37,
           *((_QWORD *)a2 + 3),
           *((_QWORD *)a2 + 4),
           *((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 10));
-  v50 = (volatile signed __int32 *)v38;
+  v50.lpVtbl = (IUnknownVtbl *)v38;
   __abi_winrt_ptr_assign((_QWORD *)this + 17, (__int64)v38);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v38);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v38);
   (*(void (__fastcall **)(__int64))(*(_QWORD *)v37 + 16LL))(v37);
   return 0LL;
 }

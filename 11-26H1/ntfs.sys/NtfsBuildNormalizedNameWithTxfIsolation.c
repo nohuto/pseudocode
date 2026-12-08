@@ -32,7 +32,7 @@ _OWORD *__fastcall NtfsBuildNormalizedNameWithTxfIsolation(
         char a4,
         __int64 a5,
         __int64 a6,
-        _OWORD *a7)
+        UNICODE_STRING *a7)
 {
   __int64 v11; // rax
   _OWORD *result; // rax
@@ -53,14 +53,9 @@ _OWORD *__fastcall NtfsBuildNormalizedNameWithTxfIsolation(
     v13[6] = v11;
   }
   v13[5] = a6;
-  NtfsWalkUpTree(
-    a1,
-    a2,
-    (__int64 (__fastcall *)(__int64, __int64, __int64, _QWORD *, __int64))NtfsBuildRelativeName,
-    (__int64)v13,
-    0);
-  result = a7;
-  *a7 = *(_OWORD *)&v13[1];
+  NtfsWalkUpTree(a1, a2, NtfsBuildRelativeName, (__int64)v13, 0);
+  result = &a7->Length;
+  *a7 = *(UNICODE_STRING *)&v13[1];
   if ( a3 )
   {
     *(_DWORD *)(a3 + 672) = 0;

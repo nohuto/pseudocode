@@ -9,7 +9,7 @@
  *     PciGetLengthFromBar
  */
 
-__int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, __int64 a3, char *a4)
+__int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, _IO_RESOURCE_DESCRIPTOR *a3, char *a4)
 {
   __int64 v4; // rbp
   char v7; // si
@@ -20,7 +20,7 @@ __int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, __int64 a3, ch
   __int64 v13; // r11
   __int64 v14; // rdx
   __int64 v15; // rcx
-  __int16 v16; // ax
+  unsigned __int16 v16; // ax
 
   v4 = a2;
   v7 = 0;
@@ -30,21 +30,21 @@ __int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, __int64 a3, ch
   }
   if ( (a1 & 0xFFFFFFFE) == 0 )
   {
-    *(_WORD *)a3 = 0;
-    *(_WORD *)(a3 + 4) = 0;
+    *(_WORD *)&a3->Option = 0;
+    a3->Flags = 0;
     return 0LL;
   }
   if ( (a1 & 1) != 0 )
   {
-    *(_BYTE *)(a3 + 1) = 1;
+    a3->Type = 1;
     v16 = 305;
     v9 = 1;
 LABEL_18:
-    *(_WORD *)(a3 + 4) = v16;
+    a3->Flags = v16;
     goto LABEL_8;
   }
-  *(_BYTE *)(a3 + 1) = 3;
-  *(_WORD *)(a3 + 4) = 128;
+  a3->Type = 3;
+  a3->Flags = 128;
   v9 = 3;
   if ( (a1 & 8) != 0 )
   {
@@ -52,7 +52,7 @@ LABEL_18:
     goto LABEL_18;
   }
 LABEL_8:
-  *(_BYTE *)(a3 + 2) = 1;
+  a3->ShareDisposition = 1;
   if ( v9 != 3 || (v10 = a2, (a1 & 6) != 4) )
   {
     v10 = 0;

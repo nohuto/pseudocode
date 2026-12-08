@@ -654,7 +654,7 @@ LABEL_52:
                   0LL,
                   0LL,
                   0LL,
-                  (__int64)&TlShimNblEventNotifyFn,
+                  (__int64)TlShimNblEventNotifyFn,
                   v95);
           if ( v90 )
           {
@@ -835,7 +835,7 @@ LABEL_76:
                   0LL,
                   0LL,
                   0LL,
-                  (__int64)&TlShimNblEventNotifyFn,
+                  (__int64)TlShimNblEventNotifyFn,
                   v95);
           if ( v93 )
           {

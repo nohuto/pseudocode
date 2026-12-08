@@ -28,7 +28,7 @@ __int64 __fastcall NtfsSendTrimRequestToStorage(
   LARGE_INTEGER *v16; // rbx
   __int64 v17; // rsi
   LARGE_INTEGER PerformanceCounter; // rax
-  char *v19; // r8
+  void *v19; // r8
   signed int v20; // eax
   unsigned int v21; // ebx
   __int64 v23; // r8
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsSendTrimRequestToStorage(
   _InterlockedIncrement((volatile signed __int32 *)(a7 + 48));
   v16[1] = *a5;
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
-  v19 = (char *)a7;
+  v19 = (void *)a7;
   *v16 = PerformanceCounter;
   if ( Src )
   {

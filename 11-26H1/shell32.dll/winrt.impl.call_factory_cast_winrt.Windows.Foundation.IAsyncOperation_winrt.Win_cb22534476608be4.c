@@ -17,9 +17,9 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Foun
   __int64 *v5; // [rsp+28h] [rbp-40h]
   unsigned int v6; // [rsp+30h] [rbp-38h] BYREF
   __int128 v7; // [rsp+38h] [rbp-30h]
-  const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *(__fastcall *v8)(const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *, __int64 *); // [rsp+48h] [rbp-20h] BYREF
+  void (__fastcall *v8)(__int64, __int64 *); // [rsp+48h] [rbp-20h] BYREF
 
-  v8 = (const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *(__fastcall *)(const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *, __int64 *))a1;
+  v8 = a1;
   v5 = &qword_180728648;
   _InterlockedIncrement64(&qword_180728648);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::ViewManagement::Core::UISettingsController,winrt::Windows::UI::ViewManagement::Core::IUISettingsControllerStatics> )
@@ -38,11 +38,11 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Foun
   else
   {
     _InterlockedDecrement64(&qword_180728648);
-    v8 = _lambda_bb63c1a24b77accf0d831775b1dbb5b6_::_lambda_invoker_cdecl_;
+    v8 = (void (__fastcall *)(__int64, __int64 *))_lambda_bb63c1a24b77accf0d831775b1dbb5b6_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::ViewManagement::Core::UISettingsController,winrt::Windows::UI::ViewManagement::Core::IUISettingsControllerStatics>::call<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::UI::ViewManagement::Core::UISettingsController> (*)(winrt::Windows::UI::ViewManagement::Core::IUISettingsControllerStatics const &)>(
       0LL,
       (__int64)a1,
-      (void (__fastcall **)(__int64, __int64 *))&v8);
+      &v8);
   }
   return a1;
 }

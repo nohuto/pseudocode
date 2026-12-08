@@ -40,26 +40,27 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
   char v27[8]; // [rsp+20h] [rbp-98h]
   char v28[8]; // [rsp+20h] [rbp-98h]
   char v29[8]; // [rsp+20h] [rbp-98h]
-  char *v30; // [rsp+48h] [rbp-70h]
-  __int64 v31; // [rsp+50h] [rbp-68h]
-  unsigned int v32; // [rsp+50h] [rbp-68h]
-  __int64 v33; // [rsp+58h] [rbp-60h] BYREF
-  __int64 v34; // [rsp+60h] [rbp-58h]
-  unsigned __int8 *v35; // [rsp+68h] [rbp-50h]
-  unsigned __int16 *v36; // [rsp+70h] [rbp-48h]
-  char *v37; // [rsp+78h] [rbp-40h]
-  __int64 v39; // [rsp+D0h] [rbp+18h] BYREF
-  __int64 v40; // [rsp+D8h] [rbp+20h] BYREF
+  __int64 v30; // [rsp+40h] [rbp-78h]
+  char *v31; // [rsp+48h] [rbp-70h]
+  __int64 v32; // [rsp+50h] [rbp-68h]
+  unsigned int v33; // [rsp+50h] [rbp-68h]
+  __int64 v34; // [rsp+58h] [rbp-60h] BYREF
+  __int64 v35; // [rsp+60h] [rbp-58h]
+  unsigned __int8 *v36; // [rsp+68h] [rbp-50h]
+  unsigned __int16 *v37; // [rsp+70h] [rbp-48h]
+  char *v38; // [rsp+78h] [rbp-40h]
+  __int64 v40; // [rsp+D0h] [rbp+18h] BYREF
+  __int64 v41; // [rsp+D8h] [rbp+20h] BYREF
 
-  v33 = 0LL;
-  v40 = 0LL;
+  v34 = 0LL;
+  v41 = 0LL;
   v6 = 0LL;
-  v37 = 0LL;
-  LODWORD(v39) = 0;
+  v38 = 0LL;
+  LODWORD(v40) = 0;
   PoolWithTag = 0LL;
-  v35 = 0LL;
-  v8 = 0LL;
   v36 = 0LL;
+  v8 = 0LL;
+  v37 = 0LL;
   *a3 = 0;
   if ( (*(_DWORD *)(a2 + 4) & 1) == 0 )
   {
@@ -75,7 +76,7 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
                                      NonPagedPoolNx,
                                      (*(_DWORD *)(a2 + 364) + 4095) & 0xFFFFF000,
                                      'VFtN');
-  v35 = PoolWithTag;
+  v36 = PoolWithTag;
   if ( !PoolWithTag )
   {
     v9 = -1073741670;
@@ -123,7 +124,7 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
                              NonPagedPoolNxCacheAligned,
                              (*(_DWORD *)(a2 + 360) + 4095) & 0xFFFFF000,
                              'VFtN');
-  v36 = v8;
+  v37 = v8;
   if ( !v8 )
   {
     *a3 = 5;
@@ -135,9 +136,9 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
     v10 = 2294225;
     goto LABEL_104;
   }
-  v31 = (*(_QWORD *)(a2 + 408) << *(_BYTE *)(a2 + 488)) + (unsigned int)(3 * *(_DWORD *)(a2 + 360));
+  v32 = (*(_QWORD *)(a2 + 408) << *(_BYTE *)(a2 + 488)) + (unsigned int)(3 * *(_DWORD *)(a2 + 360));
   *(_DWORD *)v27 = *(_DWORD *)(a2 + 360);
-  v9 = NtfsPerformVerifyDiskRead(a1, a2, v8, v31, *(_QWORD *)v27);
+  v9 = NtfsPerformVerifyDiskRead(a1, a2, v8, v32, *(_QWORD *)v27);
   if ( v9 < 0 )
   {
     if ( NtfsStatusDebugFlags
@@ -152,10 +153,10 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
     *a3 = 2;
     goto LABEL_105;
   }
-  if ( !NtfsCheckFileRecord(a1, (__int64)v8, 0LL, 0LL, 0, (int *)&v39) )
+  if ( !NtfsCheckFileRecord(a1, (__int64)v8, 0LL, 0LL, 0, (int *)&v40) )
   {
     *(_DWORD *)v28 = *(_DWORD *)(a2 + 360);
-    v9 = NtfsPerformVerifyDiskRead(a1, a2, v8, v31, *(_QWORD *)v28);
+    v9 = NtfsPerformVerifyDiskRead(a1, a2, v8, v32, *(_QWORD *)v28);
     if ( v9 < 0 )
     {
       if ( NtfsStatusDebugFlags
@@ -170,7 +171,7 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
       *a3 = 3;
       goto LABEL_105;
     }
-    if ( !NtfsCheckFileRecord(a1, (__int64)v8, 0LL, 0LL, 0, (int *)&v39) )
+    if ( !NtfsCheckFileRecord(a1, (__int64)v8, 0LL, 0LL, 0, (int *)&v40) )
     {
       v9 = -1073741806;
       if ( !NtfsStatusDebugFlags )
@@ -208,6 +209,7 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
     goto LABEL_104;
   }
   v20 = NtfsDeviceIoControlAsync(a1, *(_DEVICE_OBJECT **)(a2 + 224), 0x70024u, 0LL, 0);
+  LODWORD(v30) = v20;
   if ( (v20 != -1073741662 || (*(_DWORD *)(a2 + 4) & 0x2000000) != 0)
     && (v20 == -1073741662 || (*(_DWORD *)(a2 + 4) & 0x2000000) == 0) )
   {
@@ -217,7 +219,7 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
     }
     v21 = (char *)ExAllocatePoolWithTag(NonPagedPoolNxCacheAligned, 0x2000uLL, 'VFtN');
     v6 = v21;
-    v37 = v21;
+    v38 = v21;
     if ( !v21 )
     {
       *a3 = 6;
@@ -230,23 +232,25 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
       goto LABEL_104;
     }
     v22 = 0x2000;
-    v30 = v21;
+    HIDWORD(v30) = 0x2000;
+    v31 = v21;
     v23 = 0LL;
-    v34 = 0LL;
+    v35 = 0LL;
     do
     {
-      NtfsLookupRealAllocationInternal(a1, *(_QWORD *)(a2 + 64), 0LL, v23, &v33, &v40, 0LL, 0LL);
+      NtfsLookupRealAllocationInternal(a1, *(_QWORD *)(a2 + 64), 0, v23, &v34, &v41, 0LL, 0LL, v30);
       v24 = *(_BYTE *)(a2 + 488);
-      v25 = v40 << v24;
-      v39 = v40 << v24;
-      if ( v40 << v24 > v22 )
+      v25 = v41 << v24;
+      v40 = v41 << v24;
+      if ( v41 << v24 > v22 )
       {
         v25 = v22;
       }
-      v32 = v25;
-      v39 = v25;
+      v33 = v25;
+      v40 = v25;
       *(_DWORD *)v29 = v25;
-      v9 = NtfsPerformVerifyDiskRead(a1, a2, v30, v33 << v24, *(_QWORD *)v29);
+      v9 = NtfsPerformVerifyDiskRead(a1, a2, v31, v34 << v24, *(_QWORD *)v29);
+      LODWORD(v30) = v9;
       if ( v9 < 0 )
       {
         if ( NtfsStatusDebugFlags
@@ -261,10 +265,11 @@ __int64 __fastcall NtfsPerformVerifyOperation(__int64 a1, __int64 a2, _DWORD *a3
         *a3 = 4;
         goto LABEL_105;
       }
-      v22 -= v32;
-      v30 += v32;
-      v23 = v40 + v34;
-      v34 += v40;
+      v22 -= v33;
+      HIDWORD(v30) = v22;
+      v31 += v33;
+      v23 = v41 + v35;
+      v35 += v41;
     }
     while ( v22 );
     if ( !NtfsVerifyAndRevertUsaBlock(a1, *(_QWORD *)(a2 + 64), 0LL, v6, 0, 0x2000u, 0LL) )

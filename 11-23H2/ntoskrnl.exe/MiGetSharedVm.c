@@ -86,14 +86,14 @@
  *     <none>
  */
 
-void *__fastcall MiGetSharedVm(__int64 a1)
+void *__fastcall MiGetSharedVm(_MMSUPPORT_FULL *a1)
 {
   void *result; // rax
 
   result = &unk_140C6A240;
-  if ( (*(_BYTE *)(a1 + 184) & 7) != 2 )
+  if ( (*(_BYTE *)&a1->Instance.Flags.0 & 7) != 2 )
   {
-    return (void *)(a1 + 192);
+    return &a1->Shared;
   }
   return result;
 }

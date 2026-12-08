@@ -21,8 +21,8 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluet
   struct IMMDeviceEnumeratorVtbl *lpVtbl; // rax
   __int64 (*GetDevice)(void); // rax
   int v10; // eax
-  struct IControlChangeNotifyVtbl *v11; // rsi
-  struct IMuteControlHandler *RealControl; // rax
+  struct IPartsList *v11; // rsi
+  struct IControlChangeNotify *RealControl; // rax
   const char *v13; // r9
   __int64 result; // rax
   int v15; // [rsp+20h] [rbp-18h]
@@ -46,7 +46,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluet
         (const char *)(unsigned int)v10,
         v15);
     }
-    v11 = (struct IControlChangeNotifyVtbl *)a1[13];
+    v11 = a1[13];
     a1[13] = (struct IPartsList *)a3;
     if ( a3 )
     {
@@ -54,14 +54,18 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluet
     }
     if ( v11 )
     {
-      (*((void (__fastcall **)(struct IControlChangeNotifyVtbl *))v11->QueryInterface + 2))(v11);
+      ((void (__fastcall *)(struct IPartsList *))v11->lpVtbl->Release)(v11);
     }
     BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::CommonInitialize(
       (__int64)a1,
-      (__int64 *)v17);
-    RealControl = BluetoothControls::BluetoothMute::MakeRealControl(v17, a2, a1);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)a1 + 15, (__int64)RealControl);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)a1 + 16, a4);
+      v17);
+    RealControl = (struct IControlChangeNotify *)BluetoothControls::BluetoothMute::MakeRealControl(v17, a2, a1);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+      (struct IControlChangeNotifyVtbl *)(a1 + 15),
+      RealControl);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+      (struct IControlChangeNotifyVtbl *)a1 + 4,
+      (struct IControlChangeNotify *)a4);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v17);
     result = 0LL;
   }
@@ -70,7 +74,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluet
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x11C,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
                            v13);
   }
   return result;

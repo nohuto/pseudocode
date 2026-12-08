@@ -22,7 +22,7 @@ __int64 __fastcall WindowWrapperBase::Consolidate(__int64 a1, int a2)
 
   v10 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v8,
+                     (struct tagRECT *)v8,
                      a1 - 8,
                      (__int64)&v10);
   CurrentThreadId = GetCurrentThreadId();

@@ -30,7 +30,7 @@ __int64 __fastcall RegRtlCreateKeyTransacted(
   __int64 v14; // rcx
   int inited; // ebx
   __int64 v16; // r9
-  int v17; // ecx
+  ULONG v17; // ecx
   int v19; // [rsp+28h] [rbp-51h]
   void *v20; // [rsp+48h] [rbp-31h] BYREF
   UNICODE_STRING DestinationString; // [rsp+50h] [rbp-29h] BYREF

@@ -17,7 +17,7 @@
 void __fastcall Platform::Collections::Details::IncrementCounter(_QWORD *a1)
 {
   _DWORD *v1; // rax
-  __int64 *v3; // rax
+  HSTRING_HEADER *v3; // rax
   __int64 v4; // [rsp+20h] [rbp-18h] BYREF
   std::_Ref_count_base *v5; // [rsp+28h] [rbp-10h]
   int v6; // [rsp+40h] [rbp+8h] BYREF
@@ -26,8 +26,8 @@ void __fastcall Platform::Collections::Details::IncrementCounter(_QWORD *a1)
   if ( ++*v1 == -1 )
   {
     v6 = 0;
-    v3 = std::make_shared<unsigned int,int>(&v4, &v6);
-    std::shared_ptr<KBViewInfo>::operator=(a1, v3);
+    v3 = (HSTRING_HEADER *)std::make_shared<unsigned int,int>(&v4, &v6);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)a1, v3);
     if ( v5 )
     {
       std::_Ref_count_base::_Decref(v5);

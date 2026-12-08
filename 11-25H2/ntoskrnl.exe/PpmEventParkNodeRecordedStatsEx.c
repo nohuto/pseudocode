@@ -82,7 +82,15 @@ LABEL_11:
       UserData->Ptr = (ULONGLONG)&v44;
       UserData->Size = 2;
       v24 = 1;
-      PpmEventAddAffinityMaskAsSubset(0LL, a2, (__int64)v25, (__int64)v43, (__int64)UserData, v27, &v26, &v24);
+      PpmEventAddAffinityMaskAsSubset(
+        0LL,
+        (struct _KAFFINITY_EX *)a2,
+        (__int64)v25,
+        (__int64)v43,
+        (__int64)UserData,
+        (GUID *)v27,
+        &v26,
+        &v24);
       v11 = v24;
       v12 = v24;
       UserData[v12].Ptr = (ULONGLONG)&v45;

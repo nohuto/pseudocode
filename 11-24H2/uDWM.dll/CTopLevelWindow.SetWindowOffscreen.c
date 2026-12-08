@@ -42,7 +42,7 @@ LABEL_8:
     }
     else if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
     {
-      v6 = (const EVENT_DESCRIPTOR *)&UdwmSystemAnimation_MoveOffscreen_Stop;
+      v6 = &UdwmSystemAnimation_MoveOffscreen_Stop;
       goto LABEL_8;
     }
   }

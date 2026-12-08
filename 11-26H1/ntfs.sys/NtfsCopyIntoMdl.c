@@ -12,7 +12,7 @@
  *     NtfsUserDataAccessExceptionFilter
  */
 
-char *__fastcall NtfsCopyIntoMdl(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, char *Src)
+char *__fastcall NtfsCopyIntoMdl(__int64 a1, PMDL a2, unsigned int a3, unsigned int a4, char *Src)
 {
   __int64 v5; // r12
   size_t v6; // r14
@@ -31,13 +31,13 @@ char *__fastcall NtfsCopyIntoMdl(__int64 a1, __int64 a2, unsigned int a3, unsign
   v8 = *(_QWORD *)(a1 + 104);
   v15 = v8;
   v9 = a3;
-  if ( (*(_BYTE *)(a2 + 10) & 5) != 0 )
+  if ( (a2->MdlFlags & 5) != 0 )
   {
-    result = *(char **)(a2 + 24);
+    result = (char *)a2->MappedSystemVa;
   }
   else
   {
-    result = (char *)MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0x40000010u);
+    result = (char *)MmMapLockedPagesSpecifyCache(a2, 0, MmCached, 0LL, 0, 0x40000010u);
     v8 = v15;
   }
   if ( result )
@@ -56,14 +56,14 @@ char *__fastcall NtfsCopyIntoMdl(__int64 a1, __int64 a2, unsigned int a3, unsign
       v11 = 4096;
     }
     v12 = v8 + 5384;
-    v13 = NtfsReservedMapBuffer(v8 + 5384, (_MDL *)a2, &v16, v6 + v5 - v9, v11);
+    v13 = NtfsReservedMapBuffer(v8 + 5384, a2, &v16, v6 + v5 - v9, v11);
     v14 = v9;
     if ( v9 > 0x1000 )
     {
       v14 = 4096LL;
     }
     memmove(v13, &Src[(unsigned int)v6 - v9], v14);
-    NtfsReservedUnmapBuffer(v12, (__int64)&v16);
+    NtfsReservedUnmapBuffer(v12, &v16);
     result = (char *)v9;
     v9 -= 4096;
     if ( (unsigned int)result < 0x1000 )

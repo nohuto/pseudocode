@@ -26,7 +26,7 @@ __int64 __fastcall DxgkEngBltViaGDIApiExt(
   int (*v18)(void); // rax
 
   v17 = 0;
-  v18 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 240LL);
+  v18 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 24) + 240LL);
   if ( v18 && v18() >= 0 )
   {
     return (unsigned int)DxgkEngBltViaGDI(

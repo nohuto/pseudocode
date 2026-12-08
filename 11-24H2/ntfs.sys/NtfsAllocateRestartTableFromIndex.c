@@ -134,8 +134,7 @@ LABEL_50:
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x16193Cu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, 0, 0, 1448252LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000032, 0LL, 0LL, 1448252LL);
     }
     memset(v12, 0, *v3);
     *v12 = -1;
@@ -151,8 +150,7 @@ LABEL_50:
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x161952u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, 0, 0, 1448274LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000032, 0LL, 0LL, 1448274LL);
     }
     v18 = v17 + 1;
     v3[2] = v18;

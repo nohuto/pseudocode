@@ -27,7 +27,7 @@ char __fastcall MiUnlockWorkingSetCoreExclusive(__int64 a1)
   {
     v2 = (_DWORD *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     result = PopHibernateInProgress;
     if ( !PopHibernateInProgress )

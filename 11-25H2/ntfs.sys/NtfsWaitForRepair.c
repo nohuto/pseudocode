@@ -37,14 +37,7 @@ __int64 __fastcall NtfsWaitForRepair(_LIST_ENTRY *a1, _IRP *a2)
     if ( MasterIrp )
     {
       Type = MasterIrp->Type;
-      if ( (unsigned int)NtfsDecodeFileObject(
-                           (__int64)a1,
-                           (__int64)CurrentStackLocation->FileObject,
-                           &v20,
-                           v17,
-                           &v16,
-                           &v15,
-                           0) == 1 )
+      if ( (unsigned int)NtfsDecodeFileObject((__int64)a1, CurrentStackLocation->FileObject, &v20, v17, &v16, &v15, 0) == 1 )
       {
         v5 = -1073741811;
         if ( NtfsStatusDebugFlags )

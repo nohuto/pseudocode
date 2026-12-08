@@ -106,12 +106,12 @@ __int64 __fastcall IopSynchronousServiceTail(
   CompletionContext = a3->CompletionContext;
   Flags = Irp->Flags;
   v45 = Flags & 0x200000;
-  if ( (Flags & 0x200) == 0 || !IopIrpHasExtensionType((__int64)Irp, 9u) )
+  if ( (Flags & 0x200) == 0 || !IopIrpHasExtensionType(Irp, 9u) )
   {
-    IopQueueIrpForServiceTail((__int64)Irp, (__int64)a3, a6);
+    IopQueueIrpForServiceTail(Irp, a3, a6);
     if ( (Irp->Flags & 0x100) != 0 )
     {
-      if ( IopIrpHasExtensionType((__int64)Irp, 9u) )
+      if ( IopIrpHasExtensionType(Irp, 9u) )
       {
         IopQueuePairedCopyWriteIrp(v13);
       }
@@ -164,8 +164,7 @@ __int64 __fastcall IopSynchronousServiceTail(
       || (FileObject->Vpb->Flags & 0x40) != 0
       || (FsContext = FileObject->FsContext) == 0LL
       || (FsContext[6] & 0x20) != 0
-      || (IopSetIrpPriorityHintFromFileObject((__int64)FileObject, (__int64)Irp),
-          IoGetIoPriorityHint(Irp) < IoPriorityNormal)
+      || (IopSetIrpPriorityHintFromFileObject(FileObject, (__int64)Irp), IoGetIoPriorityHint(Irp) < IoPriorityNormal)
       || (BYTE12(xmmword_140D1EAD0) & 4) != 0 )
     {
       if ( !a6 )

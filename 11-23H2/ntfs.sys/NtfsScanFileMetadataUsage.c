@@ -43,7 +43,12 @@ void __fastcall NtfsScanFileMetadataUsage(
   *a8 = 0;
   *a7 = 0;
   *v19 = 0;
-  RtlInitializeGenericTableAvl(&Table, NtfsFrsTableCompare, NtfsFrsTableAllocateEntry, TxfFreeTableSpace, 0LL);
+  RtlInitializeGenericTableAvl(
+    &Table,
+    (PRTL_AVL_COMPARE_ROUTINE)NtfsFrsTableCompare,
+    (PRTL_AVL_ALLOCATE_ROUTINE)NtfsFrsTableAllocateEntry,
+    (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
+    0LL);
   memset(v21, 0, 0x58uLL);
   v12 = NtfsLookupInFileRecord(a1, a2, (int *)(a2 + 8), 0LL, 0LL, 0LL, 0, 0LL, 0, (unsigned __int64)v21);
   while ( v12 )

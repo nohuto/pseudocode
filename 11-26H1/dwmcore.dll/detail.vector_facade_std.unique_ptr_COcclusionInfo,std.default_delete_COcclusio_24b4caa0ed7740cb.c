@@ -22,7 +22,7 @@ __int64 __fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
         __int64 *a2)
 {
   __int64 *v2; // rbx
-  _QWORD *v3; // rdx
+  __int64 v3; // rdx
   __int64 v4; // rsi
   unsigned __int64 v5; // r15
   __int64 v7; // r14
@@ -38,7 +38,7 @@ __int64 __fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
   __int64 result; // rax
   unsigned __int64 v18; // r8
   unsigned __int64 v19; // r14
-  _QWORD *v20; // rsi
+  LPVOID v20; // rsi
   __int64 *v21; // rbx
   __int64 *v22; // rdi
   __int64 v23; // rdx
@@ -53,10 +53,10 @@ __int64 __fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
   unsigned __int64 v32; // [rsp+A0h] [rbp+40h]
 
   v2 = (__int64 *)a1[1];
-  v3 = (_QWORD *)a1[2];
+  v3 = a1[2];
   v4 = *a1;
   v5 = ((__int64)v2 - *a1) >> 3;
-  if ( !(v3 - v2) )
+  if ( !((v3 - (__int64)v2) >> 3) )
   {
     v18 = v5 + 1;
     if ( v5 + 1 < v5 )
@@ -64,7 +64,7 @@ __int64 __fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
       std::_Xoverflow_error((__int64)"overflow");
       __debugbreak();
     }
-    v19 = detail::liberal_expansion_policy::expand((detail::liberal_expansion_policy *)a1, ((__int64)v3 - v4) >> 3, v18);
+    v19 = detail::liberal_expansion_policy::expand((detail::liberal_expansion_policy *)a1, (v3 - v4) >> 3, v18);
     v20 = operator new[](saturated_mul(v19, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v30, (__int64)v20, v5);
     v21 = (__int64 *)a1[1];

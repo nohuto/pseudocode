@@ -21,17 +21,16 @@
 void __fastcall KiClearSystemPriority(ULONG_PTR BugCheckParameter1, int *a2)
 {
   int v4; // ecx
-  __int64 v5; // r8
+  char v5; // al
   char v6; // al
-  char v7; // al
-  unsigned int v8; // eax
-  int v9; // eax
-  unsigned __int8 v10; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+48h] [rbp+10h] BYREF
+  unsigned int v7; // eax
+  int v8; // eax
+  unsigned __int8 v9; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v10; // [rsp+48h] [rbp+10h] BYREF
 
-  v11 = 0LL;
-  v10 = 0;
-  KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, &v10);
+  v10 = 0LL;
+  v9 = 0;
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, &v9);
   if ( a2 )
   {
     v4 = *a2;
@@ -41,28 +40,26 @@ void __fastcall KiClearSystemPriority(ULONG_PTR BugCheckParameter1, int *a2)
     v4 = *(char *)(BugCheckParameter1 + 795);
     *(_BYTE *)(BugCheckParameter1 + 795) = 32;
   }
-  v5 = v4;
-  v6 = *(_BYTE *)(v4 + BugCheckParameter1 + 824);
-  if ( !v6 )
+  v5 = *(_BYTE *)(v4 + BugCheckParameter1 + 824);
+  if ( !v5 )
   {
     KeBugCheckEx(0x157u, BugCheckParameter1, v4, 2uLL, 0LL);
   }
-  v7 = v6 - 1;
-  *(_BYTE *)(v4 + BugCheckParameter1 + 824) = v7;
-  if ( !v7 )
+  v6 = v5 - 1;
+  *(_BYTE *)(v4 + BugCheckParameter1 + 824) = v6;
+  if ( !v6 )
   {
-    v8 = *(_DWORD *)(BugCheckParameter1 + 856) ^ (1 << v4);
-    *(_DWORD *)(BugCheckParameter1 + 856) = v8;
-    if ( v8 < 1 << v4 && *(char *)(BugCheckParameter1 + 195) <= 31 )
+    v7 = *(_DWORD *)(BugCheckParameter1 + 856) ^ (1 << v4);
+    *(_DWORD *)(BugCheckParameter1 + 856) = v7;
+    if ( v7 < 1 << v4 && *(char *)(BugCheckParameter1 + 195) <= 31 )
     {
-      v9 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
-      if ( v9 < *(char *)(BugCheckParameter1 + 195) )
+      v8 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
+      if ( v8 < *(char *)(BugCheckParameter1 + 195) )
       {
-        KiSetPriorityThread(BugCheckParameter1, &v11, v9);
+        KiSetPriorityThread((PKTHREAD)BugCheckParameter1, &v10, v8);
       }
     }
   }
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-  LOBYTE(v5) = v10;
-  KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v11, v5);
+  KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v10, v9);
 }

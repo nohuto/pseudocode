@@ -17,19 +17,19 @@ __int64 __fastcall SurfaceHubPositioner::_CreateTitlebarConfiguration(
         SurfaceHubPositioner *this,
         struct IApplicationViewTitlebarConfiguration **a2)
 {
-  volatile int *v3; // r8
+  SurfaceHubPositioner *v3; // r8
   int v4; // ebx
   __int64 v5; // rdx
   _DWORD *v6; // rcx
   struct IApplicationViewTitlebarConfiguration *v7; // r8
-  _DWORD *v8; // r9
+  GUID *v8; // r9
   const struct _GUID *v9; // rdx
   __int64 v10; // r8
   int CanCastTo; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile int *v14; // [rsp+30h] [rbp+8h] BYREF
+  SurfaceHubPositioner *v14; // [rsp+30h] [rbp+8h] BYREF
 
-  v14 = (volatile int *)this;
+  v14 = this;
   *a2 = 0LL;
   Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((__int64 *)&v14);
   v3 = v14;
@@ -44,8 +44,8 @@ __int64 __fastcall SurfaceHubPositioner::_CreateTitlebarConfiguration(
   *((_DWORD *)v3 + 16) = 0;
   *((_DWORD *)v3 + 17) = 255;
   *((_DWORD *)v3 + 18) = 0;
-  *(_QWORD *)(v3 + 13) = 1LL;
-  *(_QWORD *)(v3 + 19) = 1LL;
+  *(_QWORD *)((char *)v3 + 52) = 1LL;
+  *(_QWORD *)((char *)v3 + 76) = 1LL;
   *((_BYTE *)v3 + 84) = 1;
   *((_DWORD *)v3 + 22) = 0;
   *a2 = 0LL;
@@ -76,7 +76,7 @@ __int64 __fastcall SurfaceHubPositioner::_CreateTitlebarConfiguration(
         goto LABEL_10;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+    (*(void (__fastcall **)(struct IApplicationViewTitlebarConfiguration *))(*(_QWORD *)*a2 + 8LL))(*a2);
   }
 LABEL_10:
   if ( v4 >= 0 )
@@ -92,6 +92,6 @@ LABEL_12:
     (__int64)"pcshell\\twinui\\shellpositioners\\lib\\surfacehubpositioner.cpp",
     (const char *)(unsigned int)v4);
 LABEL_14:
-  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease((volatile int **)&v14);
   return (unsigned int)v4;
 }

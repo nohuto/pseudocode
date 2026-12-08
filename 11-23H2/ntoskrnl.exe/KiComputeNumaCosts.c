@@ -230,7 +230,7 @@ LABEL_56:
           }
           v55 = (unsigned __int16)KeNumberNodes;
           v70[2 * v48] = 0LL;
-          qsort(Base, v55, 0x10uLL, MiNodeCostSort);
+          qsort(Base, v55, 0x10uLL, (int (__cdecl *)(const void *, const void *))MiNodeCostSort);
           v28 = (unsigned __int16)KeNumberNodes;
           v56 = 0;
           if ( KeNumberNodes )
@@ -312,7 +312,7 @@ LABEL_52:
             }
           }
           NodePrimarySubNode = KeGetNodePrimarySubNode(v5);
-          KiQuerySubNodeActiveAffinity(NodePrimarySubNode, (__int64)&Affinity_8, 0LL);
+          KiQuerySubNodeActiveAffinity(NodePrimarySubNode, &Affinity_8, 0LL);
           Affinity_8.Mask &= Affinity_8.Mask ^ (Affinity_8.Mask - 1);
           if ( v12 )
           {

@@ -16,7 +16,7 @@ __int64 __fastcall TcpSendTrackerAck(int *a1, int a2, int a3, unsigned int a4, c
   int v9; // r9d
   __int64 v10; // r8
   int v11; // r10d
-  __int64 v13; // rbx
+  unsigned __int64 v13; // rbx
   unsigned __int8 v14; // dl
   __int16 v15; // ax
   unsigned int v16; // r11d
@@ -34,7 +34,7 @@ __int64 __fastcall TcpSendTrackerAck(int *a1, int a2, int a3, unsigned int a4, c
   unsigned int v28; // edx
   unsigned __int8 v29; // cl
   int v30; // r9d
-  __int64 v31; // r14
+  int *v31; // r14
   int v32; // eax
   int v33; // ecx
   int v34; // ecx
@@ -46,7 +46,7 @@ __int64 __fastcall TcpSendTrackerAck(int *a1, int a2, int a3, unsigned int a4, c
   char v40; // cl
   int v41; // esi
   int v42; // edx
-  __int64 v43; // r15
+  int *v43; // r15
   unsigned int v44; // edx
   unsigned __int8 v45; // cl
   int v46; // r8d
@@ -214,7 +214,7 @@ __int64 __fastcall TcpSendTrackerAck(int *a1, int a2, int a3, unsigned int a4, c
           }
           if ( dword_14022C424 )
           {
-            v31 = (__int64)(a1 - 242);
+            v31 = a1 - 242;
             v75 = 0LL;
             if ( (unk_140236822 & 0x40) != 0 )
             {
@@ -245,7 +245,7 @@ __int64 __fastcall TcpSendTrackerAck(int *a1, int a2, int a3, unsigned int a4, c
         v22 = v65;
         v10 = a7;
       }
-      v31 = (__int64)(a1 - 242);
+      v31 = a1 - 242;
 LABEL_36:
       a1[20] -= (*(_DWORD *)(v13 - 8) >> 3) * (*(_DWORD *)(v13 - 12) - v18->m128i_i32[0]);
       v32 = *(_DWORD *)(v13 - 8) & 6;
@@ -384,11 +384,11 @@ LABEL_36:
       if ( !dword_14022C424 )
       {
 LABEL_61:
-        v43 = (__int64)(a1 - 242);
+        v43 = a1 - 242;
       }
       else
       {
-        v43 = (__int64)(a1 - 242);
+        v43 = a1 - 242;
         v75 = 0LL;
         if ( (unk_140236822 & 0x40) != 0 )
         {
@@ -536,7 +536,7 @@ LABEL_112:
     v10 = a7;
     v14 = v22 & 1 | v67;
     v16 = v69;
-    v13 = (__int64)i;
+    v13 = (unsigned __int64)i;
     v9 = a3;
     v67 = v14;
   }

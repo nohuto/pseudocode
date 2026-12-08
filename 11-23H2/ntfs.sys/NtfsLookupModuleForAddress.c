@@ -7,18 +7,18 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsLookupModuleForAddress(unsigned __int64 a1, __int64 a2, unsigned int a3, __int64 a4, _DWORD *a5)
+__int64 __fastcall NtfsLookupModuleForAddress(unsigned __int64 a1, __int64 a2, unsigned int a3, STRING *a4, _DWORD *a5)
 {
   int v7; // r15d
   unsigned int v8; // edx
   unsigned int v9; // r8d
-  unsigned __int16 v11; // bx
+  USHORT v11; // bx
   __int64 v12; // rbp
-  void *v13; // rcx
+  PCHAR Buffer; // rcx
   size_t v14; // r14
-  PVOID PoolWithTag; // rax
+  CHAR *PoolWithTag; // rax
 
-  *(_WORD *)a4 = 0;
+  a4->Length = 0;
   v7 = a1;
   v8 = 0;
   if ( a3 )
@@ -53,21 +53,21 @@ __int64 __fastcall NtfsLookupModuleForAddress(unsigned __int64 a1, __int64 a2, u
         }
       }
     }
-    if ( *(_WORD *)(a4 + 2) >= v11 )
+    if ( a4->MaximumLength >= v11 )
     {
       v14 = v11;
     }
     else
     {
-      v13 = *(void **)(a4 + 8);
-      if ( v13 )
+      Buffer = a4->Buffer;
+      if ( Buffer )
       {
-        ExFreePoolWithTag(v13, 0);
-        *(_OWORD *)a4 = 0LL;
+        ExFreePoolWithTag(Buffer, 0);
+        *a4 = 0LL;
       }
       v14 = v11;
-      PoolWithTag = ExAllocatePoolWithTag(PoolType, v11, 'cFtN');
-      *(_QWORD *)(a4 + 8) = PoolWithTag;
+      PoolWithTag = (CHAR *)ExAllocatePoolWithTag(PoolType, v11, 'cFtN');
+      a4->Buffer = PoolWithTag;
       if ( !PoolWithTag )
       {
         if ( NtfsStatusDebugFlags )
@@ -76,10 +76,10 @@ __int64 __fastcall NtfsLookupModuleForAddress(unsigned __int64 a1, __int64 a2, u
         }
         return 3221225626LL;
       }
-      *(_WORD *)(a4 + 2) = v11;
+      a4->MaximumLength = v11;
     }
-    memmove(*(void **)(a4 + 8), (const void *)(v12 + 14), v14);
-    *(_WORD *)a4 = v11;
+    memmove(a4->Buffer, (const void *)(v12 + 14), v14);
+    a4->Length = v11;
     *a5 = v7 - *(_DWORD *)a2;
     return 0LL;
   }

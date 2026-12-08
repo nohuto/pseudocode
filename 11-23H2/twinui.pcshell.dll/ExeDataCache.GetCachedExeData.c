@@ -17,7 +17,7 @@ ExeData *__fastcall ExeDataCache::GetCachedExeData(PSRWLOCK SRWLock, ExeData *th
   v9 = a3;
   AcquireSRWLockShared(SRWLock);
   std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
-    (__int64 *)&SRWLock[1],
+    SRWLock + 1,
     (__int64)v7,
     &v9);
   if ( *(_BYTE *)(v8 + 25) || a3 < *(_QWORD *)(v8 + 32) || (PVOID)v8 == SRWLock[1].Ptr )

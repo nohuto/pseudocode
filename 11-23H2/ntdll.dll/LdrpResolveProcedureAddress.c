@@ -22,15 +22,15 @@ __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3,
 {
   __int64 v6; // rbx
   char *v7; // rsi
-  PVOID v9; // rdi
-  int v10; // r13d
+  void *v9; // rdi
+  ULONG v10; // r13d
   unsigned int v11; // r15d
   char ShouldModuleImportBeRedirected; // al
   int ProcedureAddress; // eax
   int v14; // ebx
   char *v15; // rdi
   unsigned int v17; // eax
-  __int64 v18; // rax
+  char *v18; // rax
   char v19; // [rsp+30h] [rbp-D0h]
   ULONG v20; // [rsp+34h] [rbp-CCh] BYREF
   PVOID BaseAddress; // [rsp+38h] [rbp-C8h] BYREF
@@ -63,10 +63,10 @@ __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3,
     {
       if ( v7 )
       {
-        v18 = LdrpCheckRedirection(v23, (__int64)v9, v7);
-        if ( v18 != -4530927 )
+        v18 = (char *)LdrpCheckRedirection(v23, (__int64)v9, v7);
+        if ( v18 != (char *)-4530927LL )
         {
-          *a6 = (char *)v18;
+          *a6 = v18;
           return 0LL;
         }
       }
@@ -83,7 +83,7 @@ __int64 __fastcall LdrpResolveProcedureAddress(__int64 a1, _QWORD *a2, char *a3,
       v14 = -1073741701;
       goto LABEL_11;
     }
-    v14 = LdrpParseForwarderDescription(*a6, (__int64)&v25, &v22, &v20);
+    v14 = LdrpParseForwarderDescription(*a6, &v25, &v22, &v20);
     if ( v14 < 0 )
     {
       goto LABEL_11;

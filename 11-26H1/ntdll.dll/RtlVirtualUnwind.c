@@ -33,7 +33,7 @@ PEXCEPTION_ROUTINE __stdcall RtlVirtualUnwind(ULONG HandlerType, ULONG64 ImageBa
     HandlerType,
     ControlPc,
     (CDirectFnEnt *)v14,
-    (__int64)ContextRecord,
+    ContextRecord,
     0LL,
     HandlerData,
     (__int64 *)EstablisherFrame,

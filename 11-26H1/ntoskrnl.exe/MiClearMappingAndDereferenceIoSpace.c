@@ -25,8 +25,8 @@ void __fastcall MiClearMappingAndDereferenceIoSpace(unsigned __int64 a1, unsigne
   int v6; // eax
   int v7; // r12d
   unsigned int v8; // r14d
-  void *v9; // rbp
-  __int64 DemandZeroPte; // rbx
+  _KPROCESS *v9; // rbp
+  unsigned __int64 DemandZeroPte; // rbx
   unsigned __int64 v11; // rdx
   unsigned __int64 v12; // rtt
   unsigned int v13; // esi
@@ -70,7 +70,7 @@ void __fastcall MiClearMappingAndDereferenceIoSpace(unsigned __int64 a1, unsigne
   v9 = 0LL;
   if ( !MiVaIsUltra(a1) )
   {
-    v9 = &unk_140E37580;
+    v9 = (_KPROCESS *)&unk_140E37580;
   }
   DemandZeroPte = MiMakeDemandZeroPte(16);
   while ( 1 )
@@ -92,7 +92,7 @@ LABEL_7:
     }
     if ( KeGetCurrentIrql() != 2 )
     {
-      v15 = MiLockWorkingSetShared((__int64)v9);
+      v15 = MiLockWorkingSetShared(v9);
       v14 = 0LL;
       goto LABEL_7;
     }
@@ -127,7 +127,7 @@ LABEL_12:
           v17 = (*(_QWORD *)v4 >> 12) & 0xFFFFFFFFFFLL;
           if ( v7 >= 1 )
           {
-            MiRewritePteWithLockBit(v9, 0LL, v4, DemandZeroPte);
+            MiRewritePteWithLockBit((__int64)v9, 0, v4, DemandZeroPte);
             v18 = ++v27;
           }
           else

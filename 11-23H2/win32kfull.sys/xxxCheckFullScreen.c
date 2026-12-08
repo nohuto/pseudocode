@@ -21,9 +21,9 @@
  *     xxxSetTrayWindow
  */
 
-__int64 __fastcall xxxCheckFullScreen(struct tagWND *a1, struct tagSIZERECT *a2)
+__int64 __fastcall xxxCheckFullScreen(__int64 a1, __int64 a2)
 {
-  struct tagSIZERECT *v2; // rbx
+  const struct tagSIZERECT *v2; // rbx
   unsigned int v4; // r12d
   __int64 v5; // r15
   __int64 v6; // r14
@@ -67,18 +67,18 @@ __int64 __fastcall xxxCheckFullScreen(struct tagWND *a1, struct tagSIZERECT *a2)
   INT a[4]; // [rsp+40h] [rbp-61h] BYREF
   __int64 v46; // [rsp+50h] [rbp-51h]
   __int64 v47; // [rsp+58h] [rbp-49h]
-  struct tagSIZERECT *v48; // [rsp+60h] [rbp-41h]
+  __int64 v48; // [rsp+60h] [rbp-41h]
   __int128 v49; // [rsp+68h] [rbp-39h] BYREF
   __int64 v50; // [rsp+78h] [rbp-29h]
   RECT rcSrc1; // [rsp+88h] [rbp-19h] BYREF
 
   v48 = a2;
-  v2 = a2;
+  v2 = (const struct tagSIZERECT *)a2;
   v49 = 0LL;
   v50 = 0LL;
   rcSrc1 = 0LL;
   v4 = 0;
-  v5 = *(_QWORD *)(GetDispInfo() + 96);
+  v5 = *(_QWORD *)(GetDispInfo(a1, a2) + 96);
   *(_QWORD *)&v44.left = v5;
   if ( *(_DWORD *)*gpDispInfo <= 1u )
   {
@@ -86,7 +86,7 @@ __int64 __fastcall xxxCheckFullScreen(struct tagWND *a1, struct tagSIZERECT *a2)
 LABEL_3:
     v47 = v6;
     ThreadLockAlways(v6, (__int64)&v49);
-    v8 = *((_QWORD *)a1 + 2);
+    v8 = *(_QWORD *)(a1 + 16);
     v9 = 18;
     v10 = *(_QWORD *)(v8 + 464);
     if ( v10 )
@@ -94,7 +94,7 @@ LABEL_3:
       v8 = **(_QWORD **)(v10 + 8);
       if ( (*(_DWORD *)(v8 + 64) & 1) != 0 )
       {
-        v9 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL);
+        v9 = *(_DWORD *)(*(_QWORD *)(a1 + 40) + 288LL);
       }
     }
     v11 = v9 >> 8;
@@ -125,7 +125,7 @@ LABEL_3:
       v32 = EngMulDiv(_mm_cvtsi128_si32(_mm_srli_si128((__m128i)v13, 12)) - v29, v21, v27);
       v6 = v47;
       bottom = v30 + v32;
-      v2 = v48;
+      v2 = (const struct tagSIZERECT *)v48;
       v5 = *(_QWORD *)&v44.left;
       rcSrc1.bottom = bottom;
     }
@@ -141,14 +141,14 @@ LABEL_3:
       || *((_DWORD *)v2 + 2) < right - rcSrc1.left
       || *((_DWORD *)v2 + 3) < rcSrc1.bottom - rcSrc1.top )
     {
-      if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 1) != 0 )
+      if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 1) != 0 )
       {
-        SetOrClrWF(0, a1, 0x340u, 1);
+        SetOrClrWF(0, (struct tagWND *)a1, 0x340u, 1);
       }
-      v17 = (_QWORD *)*((_QWORD *)a1 + 3);
+      v17 = *(_QWORD **)(a1 + 24);
       if ( v17 )
       {
-        if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 20LL) & 0x40) != 0 )
+        if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 20LL) & 0x40) != 0 )
         {
           v8 = gpsi;
           if ( (*(_DWORD *)(gpsi + 2120LL) & 8) != 0 )
@@ -157,7 +157,7 @@ LABEL_3:
             v11 = (unsigned int)(*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(v8 + 16));
             if ( ((*(_WORD *)(gptiCurrent + 688LL) | *(_WORD *)(v8 + 16)) & 0x800) != 0 || *(_QWORD *)(v17[1] + 192LL) )
             {
-              SetOrClrWF(0, a1, 0x440u, 1);
+              SetOrClrWF(0, (struct tagWND *)a1, 0x440u, 1);
               v8 = gpDispInfo;
               v11 = *(unsigned __int16 *)(gpDispInfo + 160LL);
               *(_WORD *)(gpDispInfo + 160LL) = v11 - 1;
@@ -177,14 +177,14 @@ LABEL_3:
       }
       goto LABEL_15;
     }
-    v33 = (struct tagRECT)*GetMonitorRectForWindow((__m128i *)a, v6, a1);
-    v34 = *((_QWORD *)a1 + 5);
+    v33 = (struct tagRECT)*GetMonitorRectForWindow((__m128i *)a, v6, (const struct tagWND *)a1);
+    v34 = *(_QWORD *)(a1 + 40);
     v44 = v33;
     if ( (*(_BYTE *)(v34 + 31) & 1) != 0 )
     {
-      SetOrClrWF(1, a1, 0x340u, 1);
+      SetOrClrWF(1, (struct tagWND *)a1, 0x340u, 1);
     }
-    v35 = *((_QWORD *)a1 + 5);
+    v35 = *(_QWORD *)(a1 + 40);
     if ( (*(_BYTE *)(v35 + 31) & 1) != 0 && (((*(_BYTE *)(v35 + 30) & 0xC0) == 0xC0) & *(_BYTE *)(v35 + 30)) != 0 )
     {
       v36 = *(_DWORD *)(v35 + 288) & 0xF;
@@ -194,17 +194,17 @@ LABEL_3:
       }
       else if ( (*(_DWORD *)(v35 + 232) & 0x400) != 0 )
       {
-        WindowDpiLastNotify = GetWindowDpiLastNotify((__int64)a1);
+        WindowDpiLastNotify = GetWindowDpiLastNotify(a1);
       }
       else if ( !v36
-             && (v41 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL)) != 0
+             && (v41 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 464LL)) != 0
              && (*(_DWORD *)(**(_QWORD **)(v41 + 8) + 64LL) & 1) != 0 )
       {
         WindowDpiLastNotify = 96;
       }
       else
       {
-        WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 432LL) + 284LL);
+        WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 432LL) + 284LL);
       }
       DpiDependentMetric = GetDpiDependentMetric(2, WindowDpiLastNotify);
       v11 = *(unsigned int *)v2;
@@ -213,9 +213,9 @@ LABEL_3:
         || (v8 = *((unsigned int *)v2 + 1), (int)v8 + DpiDependentMetric > v44.top)
         || (v11 = (unsigned int)(v8 + *((_DWORD *)v2 + 3)), (int)v11 < v44.bottom) )
       {
-        if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 20LL) & 0x40) != 0 )
+        if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 20LL) & 0x40) != 0 )
         {
-          v4 = xxxRemoveFullScreen(a1);
+          v4 = xxxRemoveFullScreen((struct tagWND *)a1);
         }
         WindowBordersWithDpiAwareness = GetWindowBordersWithDpiAwareness((int **)a1, v11, 0LL, 0);
         *(_DWORD *)v2 = left - WindowBordersWithDpiAwareness;
@@ -224,7 +224,7 @@ LABEL_3:
         v11 = (unsigned int)(v43 + WindowBordersWithDpiAwareness - rcSrc1.top);
         *((_DWORD *)v2 + 1) = v8;
         *((_DWORD *)v2 + 2) = right + WindowBordersWithDpiAwareness - left;
-        if ( v6 == v5 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 21LL) & 2) == 0 )
+        if ( v6 == v5 && (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 21LL) & 2) == 0 )
         {
           v42 = *((_DWORD *)v2 + 3);
           if ( (int)v11 < v42 )
@@ -239,7 +239,7 @@ LABEL_3:
         }
         goto LABEL_15;
       }
-      if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 20LL) & 0x40) == 0 )
+      if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 20LL) & 0x40) == 0 )
       {
         goto LABEL_22;
       }
@@ -247,17 +247,17 @@ LABEL_3:
     else if ( IsMaxedRect(&v44, v2) )
     {
 LABEL_22:
-      v4 = xxxAddFullScreen(a1);
+      v4 = xxxAddFullScreen((struct tagWND *)a1);
     }
 LABEL_15:
     ThreadUnlock1(v8, v11, v7);
     return v4;
   }
-  *(__m128i *)a = *GetScreenRectForWindow((__m128i *)a, a1);
+  *(__m128i *)a = *GetScreenRectForWindow((__m128i *)a, (const struct tagWND *)a1);
   if ( !IsMaxedRect((struct tagRECT *)a, v2) )
   {
     RECTFromSIZERECT(&rcSrc1, v40);
-    v6 = MonitorFromRect(&rcSrc1, 1u, *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL));
+    v6 = MonitorFromRect(&rcSrc1, 1u, *(_DWORD *)(*(_QWORD *)(a1 + 40) + 288LL));
     goto LABEL_3;
   }
   return 0LL;

@@ -22,7 +22,7 @@ void __fastcall _revoke___event_revoker_UIFrameworkElement_Xaml_UI_Windows_winrt
   v4 = 0LL;
   *a1 = 0LL;
   v5 = v1;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v4);
   v3 = winrt::weak_ref<winrt::Windows::UI::Xaml::IFrameworkElement>::get(&v5, &v6);
   _revoke_impl___event_revoker_UIFrameworkElement_Xaml_UI_Windows_winrt___MP8type___abi_UIFrameworkElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BBHA_AA_impl_winrt__AEAAXUIFrameworkElement_Xaml_UI_Windows_3__Z(
     (__int64)a1,

@@ -31,12 +31,12 @@ __int64 __fastcall ExCpuSetResourceManagerAccessCheck(KPROCESSOR_MODE a1)
   SeAccessCheckWithHint(
     (__int64)ExpCpuSetSecurityDescriptor,
     7,
-    (__int64)&SubjectContext,
+    &SubjectContext,
     0,
     1,
     0,
     0LL,
-    &ExpRestrictedGenericMapping,
+    (PGENERIC_MAPPING)&ExpRestrictedGenericMapping,
     a1,
     &v6,
     (int *)&v5);

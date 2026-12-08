@@ -23,24 +23,23 @@ __int64 __fastcall KxFlushEntireTb(int a1)
   bool v1; // bl
   __int64 v2; // rdi
   unsigned __int8 CurrentIrql; // si
-  __int64 v4; // rdx
   struct _KPRCB *CurrentPrcb; // rbx
-  unsigned __int64 v6; // rcx
+  unsigned __int64 v5; // rcx
   __int64 result; // rax
-  struct _KPRCB *v8; // rbp
+  struct _KPRCB *v7; // rbp
   struct _KAFFINITY_EX *ActiveProcessors; // rbx
-  unsigned __int64 v10; // rcx
+  unsigned __int64 v9; // rcx
+  unsigned __int64 v10; // rax
   unsigned __int64 v11; // rax
-  unsigned __int64 v12; // rax
-  unsigned __int64 v13; // rcx
+  unsigned __int64 v12; // rcx
+  unsigned __int64 v13; // rax
   unsigned __int64 v14; // rax
   unsigned __int64 v15; // rax
   unsigned __int64 v16; // rax
-  unsigned __int64 v17; // rax
-  unsigned __int64 v18; // rcx
+  unsigned __int64 v17; // rcx
+  unsigned __int64 v18; // rax
   unsigned __int64 v19; // rax
-  unsigned __int64 v20; // rax
-  signed __int32 v21[8]; // [rsp+0h] [rbp-48h] BYREF
+  signed __int32 v20[8]; // [rsp+0h] [rbp-48h] BYREF
 
   v1 = 1;
   v2 = 3LL;
@@ -67,8 +66,8 @@ __int64 __fastcall KxFlushEntireTb(int a1)
       {
         if ( KiFlushPcid )
         {
-          v14 = __readcr3();
-          __writecr3(v14);
+          v13 = __readcr3();
+          __writecr3(v13);
           if ( !KeGetCurrentThread()->ApcState.Process->AddressPolicy )
           {
             KiSetUserTbFlushPending();
@@ -76,26 +75,26 @@ __int64 __fastcall KxFlushEntireTb(int a1)
         }
         else
         {
-          v13 = __readcr4();
-          if ( (v13 & 0x20080) != 0 )
+          v12 = __readcr4();
+          if ( (v12 & 0x20080) != 0 )
           {
-            __writecr4(v13 ^ 0x80);
-            __writecr4(v13);
+            __writecr4(v12 ^ 0x80);
+            __writecr4(v12);
           }
           else
           {
-            v17 = __readcr3();
-            __writecr3(v17);
+            v16 = __readcr3();
+            __writecr3(v16);
           }
         }
       }
       else
       {
-        KiIpiSendRequest((__int64)CurrentPrcb, 1, 0LL, 0LL, v2);
+        KiIpiSendRequest(CurrentPrcb, 1, 0LL, 0LL, v2);
         if ( KiFlushPcid )
         {
-          v11 = __readcr3();
-          __writecr3(v11);
+          v10 = __readcr3();
+          __writecr3(v10);
           if ( !KeGetCurrentThread()->ApcState.Process->AddressPolicy )
           {
             KiSetUserTbFlushPending();
@@ -103,41 +102,39 @@ __int64 __fastcall KxFlushEntireTb(int a1)
         }
         else
         {
-          v6 = __readcr4();
-          if ( (v6 & 0x20080) != 0 )
+          v5 = __readcr4();
+          if ( (v5 & 0x20080) != 0 )
           {
-            __writecr4(v6 ^ 0x80);
-            __writecr4(v6);
+            __writecr4(v5 ^ 0x80);
+            __writecr4(v5);
           }
           else
           {
-            v15 = __readcr3();
-            __writecr3(v15);
+            v14 = __readcr3();
+            __writecr3(v14);
           }
         }
-        KiIpiWaitForRequestBarrier((__int64)CurrentPrcb);
+        KiIpiWaitForRequestBarrier(CurrentPrcb);
       }
       _InterlockedAdd(&KiTbFlushTimeStamp, 1u);
     }
   }
   else
   {
-    _InterlockedOr(v21, 0);
-    v8 = KeGetCurrentPrcb();
-    ActiveProcessors = (struct _KAFFINITY_EX *)v8->CurrentThread->ApcState.Process->ActiveProcessors;
-    *(_QWORD *)&v8->StaticAffinity.KeFlushTbAffinity.Count = 2097153LL;
-    memset_0(&v8->StaticAffinity.KeRcuAffinity.8, 0, sizeof(v8->StaticAffinity.KeRcuAffinity.8));
-    KiCopyAffinityEx(&v8->StaticAffinity.KeFlushTbAffinity, v8->StaticAffinity.KeFlushTbAffinity.Size, ActiveProcessors);
-    KeRemoveProcessorAffinityEx(&v8->StaticAffinity.KeFlushTbAffinity.Count, v8->Number);
-    if ( (unsigned int)KiAffinityContainsProcessorsOtherThanSelf(
-                         (__int64)v8,
-                         &v8->StaticAffinity.KeFlushTbAffinity.Count) )
+    _InterlockedOr(v20, 0);
+    v7 = KeGetCurrentPrcb();
+    ActiveProcessors = (struct _KAFFINITY_EX *)v7->CurrentThread->ApcState.Process->ActiveProcessors;
+    *(_QWORD *)&v7->StaticAffinity.KeFlushTbAffinity.Count = 2097153LL;
+    memset_0(&v7->StaticAffinity.KeRcuAffinity.8, 0, sizeof(v7->StaticAffinity.KeRcuAffinity.8));
+    KiCopyAffinityEx(&v7->StaticAffinity.KeFlushTbAffinity, v7->StaticAffinity.KeFlushTbAffinity.Size, ActiveProcessors);
+    KeRemoveProcessorAffinityEx(&v7->StaticAffinity.KeFlushTbAffinity.Count, v7->Number);
+    if ( (unsigned int)KiAffinityContainsProcessorsOtherThanSelf(v7, &v7->StaticAffinity.KeFlushTbAffinity.Count) )
     {
-      KiIpiSendRequest((__int64)v8, 0, (char *)&v8->StaticAffinity, 0LL, v2);
+      KiIpiSendRequest(v7, 0, &v7->StaticAffinity, 0LL, v2);
       if ( KiFlushPcid )
       {
-        v12 = __readcr3();
-        __writecr3(v12);
+        v11 = __readcr3();
+        __writecr3(v11);
         if ( !KeGetCurrentThread()->ApcState.Process->AddressPolicy )
         {
           KiSetUserTbFlushPending();
@@ -145,24 +142,24 @@ __int64 __fastcall KxFlushEntireTb(int a1)
       }
       else
       {
-        v10 = __readcr4();
-        if ( (v10 & 0x20080) != 0 )
+        v9 = __readcr4();
+        if ( (v9 & 0x20080) != 0 )
         {
-          __writecr4(v10 ^ 0x80);
-          __writecr4(v10);
+          __writecr4(v9 ^ 0x80);
+          __writecr4(v9);
         }
         else
         {
-          v16 = __readcr3();
-          __writecr3(v16);
+          v15 = __readcr3();
+          __writecr3(v15);
         }
       }
-      KiIpiWaitForRequestBarrier((__int64)v8);
+      KiIpiWaitForRequestBarrier(v7);
     }
     else if ( KiFlushPcid )
     {
-      v19 = __readcr3();
-      __writecr3(v19);
+      v18 = __readcr3();
+      __writecr3(v18);
       if ( !KeGetCurrentThread()->ApcState.Process->AddressPolicy )
       {
         KiSetUserTbFlushPending();
@@ -170,23 +167,22 @@ __int64 __fastcall KxFlushEntireTb(int a1)
     }
     else
     {
-      v18 = __readcr4();
-      if ( (v18 & 0x20080) != 0 )
+      v17 = __readcr4();
+      if ( (v17 & 0x20080) != 0 )
       {
-        __writecr4(v18 ^ 0x80);
-        __writecr4(v18);
+        __writecr4(v17 ^ 0x80);
+        __writecr4(v17);
       }
       else
       {
-        v20 = __readcr3();
-        __writecr3(v20);
+        v19 = __readcr3();
+        __writecr3(v19);
       }
     }
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v4) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

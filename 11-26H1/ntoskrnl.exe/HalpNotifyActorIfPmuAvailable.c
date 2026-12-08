@@ -36,8 +36,8 @@ void __fastcall HalpNotifyActorIfPmuAvailable(PVOID *i, char a2, __int64 a3, str
   AutoBoost *v14; // rax
   void *v15; // rdx
   AutoBoost *v16; // rsi
-  _QWORD *v17; // rax
-  PVOID *v18; // rcx
+  PVOID *v17; // rax
+  PVOID **v18; // rcx
   _QWORD *v19; // rbx
   _QWORD *v20; // rcx
 
@@ -161,10 +161,10 @@ LABEL_38:
       v7 = 0;
       goto LABEL_40;
     }
-    v17 = *i;
+    v17 = (PVOID *)*i;
     if ( *((PVOID **)*i + 1) == i )
     {
-      v18 = (PVOID *)i[1];
+      v18 = (PVOID **)i[1];
       if ( *v18 == i )
       {
         *v18 = v17;

@@ -88,7 +88,7 @@ LABEL_17:
     v19 = _InterlockedExchangeAdd((volatile signed __int32 *)v8, 0xFFFF0000);
     if ( (v19 & 1) != 0 && (v19 & 0x7FFF0000) == 0x10000 )
     {
-      KeSignalGate(v8 + 16, 0);
+      KeSignalGate((_KGATE *)(v8 + 16), 0);
     }
     result = (volatile signed __int64 *)CurrentThread->WaitBlock[0].SparePtr;
     if ( result )
@@ -98,7 +98,7 @@ LABEL_17:
 LABEL_15:
     if ( !CurrentIrql )
     {
-      return KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      return KiLeaveCriticalRegionUnsafe(CurrentThread);
     }
   }
   return result;

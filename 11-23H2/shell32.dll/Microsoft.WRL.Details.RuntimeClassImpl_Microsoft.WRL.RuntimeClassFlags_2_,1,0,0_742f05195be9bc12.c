@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     && a2[1] == *(_DWORD *)&GUID_30b86da2_8355_4695_87e6_4f9bc0d069b0.Data2
     && a2[2] == *(_DWORD *)GUID_30b86da2_8355_4695_87e6_4f9bc0d069b0.Data4
     && a2[3] == *(_DWORD *)&GUID_30b86da2_8355_4695_87e6_4f9bc0d069b0.Data4[4]
-    || InlineIsEqualGUID(a2, &GUID_0c2816df_36a7_4e67_a2a8_4ca547d82e2f) )
+    || InlineIsEqualGUID((GUID *)a2, &GUID_0c2816df_36a7_4e67_a2a8_4ca547d82e2f) )
   {
     *a3 = v4;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);

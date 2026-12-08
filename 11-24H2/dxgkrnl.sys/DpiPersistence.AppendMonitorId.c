@@ -17,7 +17,7 @@ NTSTATUS __fastcall DpiPersistence::AppendMonitorId(
         unsigned __int16 *psz)
 {
   unsigned int v7; // ebx
-  int MonitorIdFromTargetId; // edi
+  NTSTATUS MonitorIdFromTargetId; // edi
   NTSTATUS result; // eax
   __int64 v10; // [rsp+38h] [rbp-30h]
   __int64 v11; // [rsp+40h] [rbp-28h]
@@ -60,7 +60,7 @@ NTSTATUS __fastcall DpiPersistence::AppendMonitorId(
     }
     else
     {
-      MonitorIdFromTargetId = -1073741811;
+      MonitorIdFromTargetId = STATUS_INVALID_PARAMETER;
     }
     pcchLength[0] = 0LL;
     WdLogSingleEntry5(1LL, MonitorIdFromTargetId, (__int64)psz, v7, (int)a2[1], *a2);

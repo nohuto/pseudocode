@@ -14,9 +14,9 @@
  *     NtfsUpdateStandardInformation
  */
 
-__int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, __int64 a2, PIRP a3, __int64 a4, __int64 a5)
 {
-  _DWORD *v7; // r15
+  _IRP *MasterIrp; // r15
   int v8; // ebx
   unsigned int v9; // r8d
   __int64 v10; // r14
@@ -38,7 +38,7 @@ __int64 __fastcall NtfsSetCaseSensitiveInfo(__int64 a1, __int64 a2, __int64 a3, 
   v22 = 0;
   v20 = 0;
   v21 = 0;
-  v7 = *(_DWORD **)(a3 + 24);
+  MasterIrp = a3->AssociatedIrp.MasterIrp;
   if ( *(_BYTE *)(a5 + 88) != 3 )
   {
     v8 = -1073741811;
@@ -61,7 +61,7 @@ LABEL_4:
     v9 = 990976;
     goto LABEL_4;
   }
-  v8 = NtfsCaseSensitiveInfoAccessCheck(a1, a3, *(_QWORD *)(a4 + 184), a5);
+  v8 = NtfsCaseSensitiveInfoAccessCheck(a1, (__int64)a3, *(_QWORD *)(a4 + 184), a5);
   if ( v8 < 0 )
   {
     goto LABEL_43;
@@ -69,7 +69,7 @@ LABEL_4:
   v10 = *(_QWORD *)(a4 + 184);
   v11 = *(_DWORD *)(v10 + 16);
   v22 = v11;
-  if ( (*v7 & 1) == 0 )
+  if ( (*(_DWORD *)&MasterIrp->Type & 1) == 0 )
   {
     if ( (unsigned __int16)(*(_WORD *)a4 - 1795) > 1u || (v11 & 0x400) == 0 )
     {

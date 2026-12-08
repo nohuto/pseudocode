@@ -23,8 +23,8 @@ void __fastcall UwpWindowEventDispatcher::EnsureDuplicateViewDestroyed(RTL_SRWLO
   int v6; // eax
   __int64 (__fastcall *v7)(__int64, HSTRING *); // rbx
   int v8; // eax
-  __int64 *Ptr; // rsi
-  __int64 *v10; // r15
+  char *Ptr; // rsi
+  char *v10; // r15
   int v11; // eax
   __int64 v12; // rbx
   __int64 (__fastcall *v13)(__int64, HSTRING *); // rdi
@@ -75,8 +75,8 @@ void __fastcall UwpWindowEventDispatcher::EnsureDuplicateViewDestroyed(RTL_SRWLO
   v25 = 0LL;
   v26 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v24, a1 + 61);
-  Ptr = (__int64 *)a1[48].Ptr;
-  v10 = (__int64 *)a1[49].Ptr;
+  Ptr = (char *)a1[48].Ptr;
+  v10 = (char *)a1[49].Ptr;
   while ( Ptr != v10 )
   {
     wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>(
@@ -119,20 +119,20 @@ void __fastcall UwpWindowEventDispatcher::EnsureDuplicateViewDestroyed(RTL_SRWLO
         std::vector<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>>::_Emplace_reallocate<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy> const &>(
           (__int64 **)&v25,
           *((__int64 **)&v25 + 1),
-          Ptr);
+          (__int64 *)Ptr);
       }
       else
       {
         wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-          *((__int64 **)&v25 + 1),
-          Ptr);
+          *((HSTRING_HEADER **)&v25 + 1),
+          (__int64 *)Ptr);
         *((_QWORD *)&v25 + 1) += 8LL;
       }
     }
     WindowsDeleteString(string);
     string = 0LL;
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
-    ++Ptr;
+    Ptr += 8;
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v24);
   v17 = (__int64 *)*((_QWORD *)&v25 + 1);

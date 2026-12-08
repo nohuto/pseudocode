@@ -11,7 +11,7 @@
 __int64 __fastcall MiConfigureDriverProxyState(__int64 a1)
 {
   unsigned int v2; // ecx
-  PIMAGE_NT_HEADERS v3; // rax
+  _IMAGE_NT_HEADERS64 *v3; // rax
   const char *v4; // rax
 
   if ( (dword_140E3693C & 2) == 0 || _bittest16((const signed __int16 *)(a1 + 110), 9u) )
@@ -21,7 +21,7 @@ __int64 __fastcall MiConfigureDriverProxyState(__int64 a1)
   else
   {
     v3 = RtlImageNtHeader(*(PVOID *)(a1 + 48));
-    v4 = RtlLookupImageSectionByName((__int64)v3, ".shsept");
+    v4 = RtlLookupImageSectionByName(v3, ".shsept");
     v2 = 0;
     if ( v4 )
     {

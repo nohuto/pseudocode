@@ -58,7 +58,7 @@ void MiEmptyAccessLogs()
   if ( dword_140C680A8 )
   {
     stru_140C68088.Parameter = 0LL;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -87,7 +87,7 @@ void MiEmptyAccessLogs()
     do
     {
       stru_140C68088.Parameter = (void *)2;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v1 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -115,7 +115,7 @@ void MiEmptyAccessLogs()
           break;
         }
         v5 = (__int64)(NextProcess + 208);
-        if ( *((_QWORD *)MiGetSharedVm((__int64)(NextProcess + 208)) + 5) )
+        if ( *((_QWORD *)MiGetSharedVm((_MMSUPPORT_FULL *)(NextProcess + 208)) + 5) )
         {
           KiStackAttachProcess(v4, 0, (__int64)v28);
           MiDrainSystemAccessLog(v5);
@@ -159,7 +159,7 @@ void MiEmptyAccessLogs()
       ListEntry = 0LL;
     }
     stru_140C68088.Parameter = 0LL;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v12 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

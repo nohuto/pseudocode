@@ -57,7 +57,7 @@ LABEL_7:
     Table->RestartKey = (_RTL_BALANCED_LINKS *)RealPredecessor(RightChild);
   }
   ++Table->DeleteCount;
-  DeleteNodeFromTree((__int64)Table, (__int64)RightChild);
+  DeleteNodeFromTree(Table, RightChild);
   --Table->NumberGenericTableElements;
   Table->WhichOrderedElement = 0;
   Table->OrderedPointer = 0LL;

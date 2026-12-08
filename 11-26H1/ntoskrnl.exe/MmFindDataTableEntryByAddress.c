@@ -25,16 +25,16 @@ __int64 *__fastcall MmFindDataTableEntryByAddress(unsigned __int64 a1)
 {
   unsigned __int64 v1; // r9
   struct _LIST_ENTRY *Flink; // rdx
-  struct _LIST_ENTRY *v3; // r8
+  unsigned __int64 v3; // r8
   __int64 v5; // r10
-  __int64 i; // r8
+  struct _KTHREAD *i; // r8
   __int64 *v7; // r8
 
   v1 = a1;
   if ( !PsLoadedModuleList )
   {
     v5 = KeLoaderBlock_0 + 16;
-    for ( i = *(_QWORD *)(KeLoaderBlock_0 + 16); i != v5; i = *v7 )
+    for ( i = *(struct _KTHREAD **)(KeLoaderBlock_0 + 16); i != (struct _KTHREAD *)v5; i = (struct _KTHREAD *)*v7 )
     {
       if ( MiImageContainsVa(i, v1) )
       {
@@ -50,14 +50,14 @@ __int64 *__fastcall MmFindDataTableEntryByAddress(unsigned __int64 a1)
   }
   do
   {
-    v3 = Flink[-10].Flink;
-    if ( a1 > (unsigned __int64)v3 + (unsigned int)(LODWORD(Flink[-9].Flink) - 1) )
+    v3 = (unsigned __int64)Flink[-10].Flink;
+    if ( a1 > v3 + (unsigned int)(LODWORD(Flink[-9].Flink) - 1) )
     {
       Flink = Flink->Blink;
     }
     else
     {
-      if ( a1 >= (unsigned __int64)v3 )
+      if ( a1 >= v3 )
       {
         break;
       }

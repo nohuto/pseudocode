@@ -53,7 +53,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 *a1, unsigned __int64 *a2, __int
   unsigned int v35; // [rsp+80h] [rbp+8h]
   int v36; // [rsp+80h] [rbp+8h]
   int v37; // [rsp+80h] [rbp+8h]
-  struct _LIST_ENTRY **p_Blink; // [rsp+80h] [rbp+8h]
+  _MMSUPPORT_FULL *p_Blink; // [rsp+80h] [rbp+8h]
 
   v6 = *a1;
   v7 = *a1;
@@ -81,13 +81,13 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 *a1, unsigned __int64 *a2, __int
     v9 = 48 * v8 - 0x220000000000LL;
     if ( (*(_BYTE *)(v9 + 34) & 0x20) != 0 )
     {
-      p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+      p_Blink = (_MMSUPPORT_FULL *)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
       _InterlockedAnd64((volatile signed __int64 *)(v9 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      MiUnlockWorkingSetExclusive((__int64)p_Blink, a5);
+      MiUnlockWorkingSetExclusive(p_Blink, a5);
       v34 = (char *)&KeGetCurrentThread()[1].Queue + 6;
       ++*v34;
       --*v34;
-      MiLockWorkingSetExclusive((__int64)p_Blink);
+      MiLockWorkingSetExclusive(p_Blink);
       return 0LL;
     }
     v10 = 0;

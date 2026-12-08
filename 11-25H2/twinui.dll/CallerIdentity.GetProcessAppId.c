@@ -59,7 +59,13 @@ __int64 __fastcall CallerIdentity::GetProcessAppId(
       {
         pv = 0LL;
         CoTaskMemFree(0LL);
-        v12 = _AllocStringWorker<CTCoAllocPolicy>(v11, v10, 0LL, (unsigned int)v20, v17, &pv);
+        v12 = _AllocStringWorker<CTCoAllocPolicy>(
+                v11,
+                v10,
+                0LL,
+                (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(unsigned int)v20,
+                v17,
+                &pv);
         v7 = v12;
         if ( v12 >= 0 )
         {

@@ -99,7 +99,7 @@ void __fastcall Win32AppStateManager::TerminateAppCorrelated(
     {
       v13 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
               &v23,
-              a1 - 8);
+              (struct IInspectable *)(a1 - 8));
       v25 = (_DWORD *)(a1 - 8);
       v14 = *v13;
       *v13 = 0LL;

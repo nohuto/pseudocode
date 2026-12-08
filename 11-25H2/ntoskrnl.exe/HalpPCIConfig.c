@@ -109,7 +109,7 @@ LABEL_6:
     {
       result = (unsigned __int8)v9 >> 5;
       v14 = 0;
-      if ( (__int64 (__fastcall *)(int, int, int, int, int, int, size_t, void *))qword_140FC20E8 == VslAccessPciDevice )
+      if ( (__int64 (__fastcall *)(char, int, int, int, int, int, size_t, char *))qword_140FC20E8 == VslAccessPciDevice )
       {
         v15 = a4;
         v53 = 0LL;
@@ -200,7 +200,7 @@ LABEL_6:
       {
         if ( _interlockedbittestandset64((volatile signed __int32 *)&HalpPCIConfigLock, 0LL) )
         {
-          KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&HalpPCIConfigLock);
+          KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&HalpPCIConfigLock);
         }
       }
       else

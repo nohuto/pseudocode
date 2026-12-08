@@ -75,7 +75,7 @@ __int64 __fastcall CToastCenterExperienceManager::PositionView(CToastCenterExper
   __int64 *v32; // [rsp+48h] [rbp-C0h] BYREF
   int v33; // [rsp+50h] [rbp-B8h] BYREF
   struct tagRECT v34; // [rsp+58h] [rbp-B0h] BYREF
-  RECT rcMonitor; // [rsp+68h] [rbp-A0h] BYREF
+  struct tagRECT rcMonitor; // [rsp+68h] [rbp-A0h] BYREF
   struct tagRECT v36; // [rsp+78h] [rbp-90h] BYREF
   tagMONITORINFO mi; // [rsp+88h] [rbp-80h] BYREF
   RECT rc; // [rsp+B0h] [rbp-58h] BYREF

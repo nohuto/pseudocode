@@ -27,7 +27,7 @@ void __fastcall std::_List_node<std::pair<winrt::hstring const,winrt::com_ptr<IV
       v3 = *(void **)v2;
       if ( *((_QWORD *)v2 + 3) )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v2 + 3);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v2 + 3);
       }
       winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v2 + 2);
       std::_Deallocate<16,0>(v2, 0x20uLL);

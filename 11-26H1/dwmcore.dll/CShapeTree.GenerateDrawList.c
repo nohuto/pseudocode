@@ -67,7 +67,7 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
   float v32; // xmm10_4
   float v33; // xmm9_4
   signed __int32 v34; // eax
-  unsigned __int64 v35; // rbx
+  struct D2D_VECTOR_2F v35; // rbx
   __int64 v36; // rcx
   CSurfaceDrawListBrush *v37; // rdx
   CSurfaceDrawListBrush *v38; // rax
@@ -169,7 +169,7 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
       CMatrixStack::Top((struct CDrawingContext *)((char *)a2 + 280), (struct CMILMatrix *)&v68);
       CMILMatrix::Get2DScaleDimensionsWithPerspective(
         (__int64)&v68,
-        (float *)&v55,
+        (struct D2D_VECTOR_2F *)&v55,
         (float *)&v55 + 1,
         (float *)v61.m128i_i32);
       v24 = *((_QWORD *)a2 + 3);
@@ -271,7 +271,7 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
           {
             if ( v23 || *((_BYTE *)a4 + 86) )
             {
-              v35 = v55;
+              v35 = (struct D2D_VECTOR_2F)v55;
               v60 = 0;
               *(_OWORD *)v59 = 0LL;
               wil::com_ptr_t<CDeviceTexture,wil::err_returncode_policy>::operator=(
@@ -310,11 +310,11 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
               {
                 CMILRefCountBaseT<IBitmapResource,CMilObjectDeleter>::InternalRelease(v53);
               }
-              v35 = v55;
+              v35 = (struct D2D_VECTOR_2F)v55;
             }
             if ( v35 )
             {
-              (*(void (__fastcall **)(unsigned __int64))(*(_QWORD *)v35 + 16LL))(v35);
+              (*(void (__fastcall **)(struct D2D_VECTOR_2F))(**(_QWORD **)&v35 + 16LL))(v35);
             }
             CBrushDrawListGenerator::CBrushDrawListGenerator((CBrushDrawListGenerator *)&v73, a2);
             v69 = 0;

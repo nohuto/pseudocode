@@ -39,7 +39,7 @@ __int64 __fastcall MiHandlePartitionCachedFault(__int64 a1, unsigned __int64 a2,
   unsigned int v14; // ebx
   unsigned int v15; // r13d
   __int64 Page; // rsi
-  __int64 v17; // r8
+  unsigned int v17; // r8d
   __int64 v18; // rax
   __int64 v19; // rcx
   __int64 v20; // rbx
@@ -47,7 +47,7 @@ __int64 __fastcall MiHandlePartitionCachedFault(__int64 a1, unsigned __int64 a2,
   __int64 v23; // rax
   unsigned __int64 DemandZeroPte; // rax
   __int128 v25; // [rsp+20h] [rbp-58h] BYREF
-  struct _LIST_ENTRY *v26; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v26; // [rsp+80h] [rbp+8h] BYREF
 
   v26 = 0LL;
   v4 = a4;
@@ -61,7 +61,7 @@ __int64 __fastcall MiHandlePartitionCachedFault(__int64 a1, unsigned __int64 a2,
   }
   if ( a1 )
   {
-    v10 = MiComputeFaultNode(a1, (struct _LIST_ENTRY *)v8, &v26);
+    v10 = MiComputeFaultNode(a1, (struct _LIST_ENTRY *)v8, (struct _LIST_ENTRY **)&v26);
     v11 = *(_QWORD *)(a1 + 56);
     v12 = v10;
   }
@@ -73,9 +73,9 @@ __int64 __fastcall MiHandlePartitionCachedFault(__int64 a1, unsigned __int64 a2,
   MiInitializePageColorBase(v11, 3, v12, (__int64)&v25);
   v13 = (unsigned __int8)_InterlockedExchangeAdd((volatile signed __int32 *)v25, 1u);
   v14 = v13 | DWORD2(v25) & 0xFFFFFF00;
-  LODWORD(v26) = MiGetSystemRegionType(a2);
+  v26.Value = MiGetSystemRegionType(a2);
   v15 = 131;
-  if ( (_DWORD)v26 != 11 )
+  if ( v26.Value != 11 )
   {
     v15 = 3;
   }
@@ -93,10 +93,10 @@ LABEL_12:
     return 0LL;
   }
   _InterlockedAnd64((volatile signed __int64 *)(v4 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  v17 = 129LL;
-  if ( (_DWORD)v26 != 11 )
+  v17 = 129;
+  if ( v26.Value != 11 )
   {
-    v17 = 1LL;
+    v17 = 1;
   }
   Page = MiGetPage(CachedMemoryPartitionSource, v14, v17);
   if ( Page == -1 )
@@ -130,12 +130,12 @@ LABEL_28:
       v19 = 48 * Page - 0x220000000000LL;
       goto LABEL_41;
     }
-    LODWORD(v26) = 0;
+    v26.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v22 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v26);
+        KeYieldProcessorEx(&v26);
       }
       while ( *(__int64 *)(v22 + 24) < 0 );
     }
@@ -159,18 +159,18 @@ LABEL_28:
     *(_QWORD *)(v4 + 16) = DemandZeroPte;
     MiReturnFreeZeroPage(v4, 0);
     _InterlockedAnd64((volatile signed __int64 *)(v4 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    MiInsertPageInList(v22, 4LL);
+    MiInsertPageInList(v22, 4u);
     return 48 * Page - 0x220000000000LL;
   }
   else
   {
     v20 = 48 * Page - 0x220000000000LL;
-    LODWORD(v26) = 0;
+    v26.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v20 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v26);
+        KeYieldProcessorEx(&v26);
       }
       while ( *(__int64 *)(v20 + 24) < 0 );
     }

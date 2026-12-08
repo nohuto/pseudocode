@@ -75,7 +75,7 @@ void __fastcall DisplayDiagnostics::Initialize(PVOID *Context)
   v6 = PoRegisterPowerSettingCallback(
          0LL,
          &GUID_LIDSWITCH_STATE_CHANGE,
-         DisplayDiagnostics::LidStateChangeCallback,
+         (PPOWER_SETTING_CALLBACK)DisplayDiagnostics::LidStateChangeCallback,
          Context,
          Context + 21);
   if ( v6 < 0 )
@@ -104,7 +104,7 @@ void __fastcall DisplayDiagnostics::Initialize(PVOID *Context)
   v8 = PoRegisterPowerSettingCallback(
          0LL,
          &GUID_LIDSWITCH_STATE_RELIABILITY,
-         DisplayDiagnostics::LidStateReliabilityChangeCallback,
+         (PPOWER_SETTING_CALLBACK)DisplayDiagnostics::LidStateReliabilityChangeCallback,
          Context,
          Context + 22);
   if ( v8 < 0 )

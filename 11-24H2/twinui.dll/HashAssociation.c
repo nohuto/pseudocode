@@ -23,17 +23,13 @@ __int64 __fastcall HashAssociation(
   int v8; // eax
   unsigned int v9; // ebx
   __int64 v10; // rdx
-  LPWSTR lpsz; // [rsp+20h] [rbp-20h] BYREF
-  DWORD cchLength[2]; // [rsp+28h] [rbp-18h]
-  __int64 v14; // [rsp+30h] [rbp-10h]
+  HSTRING_HEADER lpsz; // [rsp+20h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
 
-  lpsz = 0LL;
-  *(_QWORD *)cchLength = 0LL;
-  v14 = 0LL;
+  memset(&lpsz, 0, sizeof(lpsz));
   *a5 = 0LL;
   v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-         (LPVOID *)&lpsz,
+         &lpsz.Reserved.Reserved1,
          (__int64)a2,
          0xFFFFFFFFFFFFFFFFuLL);
   v9 = v8;
@@ -80,7 +76,7 @@ LABEL_13:
     goto LABEL_13;
   }
   Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(&lpsz);
-  CharLowerBuffW(lpsz, cchLength[0]);
+  CharLowerBuffW((LPWSTR)lpsz.Reserved.Reserved1, *(DWORD *)&lpsz.Reserved.Reserved2[8]);
   v8 = ComputeHashFromString(&lpsz, a5);
   v9 = v8;
   if ( v8 < 0 )

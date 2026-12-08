@@ -88,7 +88,7 @@ __int64 __fastcall CIncludeInLibrary::Show(CIncludeInLibrary *this, HWND a2)
         }
         (*(void (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v5 + 152LL))(*v5, 1LL);
       }
-      SafeRelease<IViewSettings>((__int64 *)this + 6);
+      SafeRelease<IViewSettings>((IUnknown *)this + 6);
     }
   }
   return (unsigned int)UsersLibraryFolderSet;

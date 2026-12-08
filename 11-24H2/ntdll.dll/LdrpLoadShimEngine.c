@@ -33,7 +33,7 @@ char __fastcall LdrpLoadShimEngine(wchar_t *String)
   size_t v8; // rax
   int v9; // eax
   char *v10; // rbx
-  PVOID v11; // rcx
+  _LDR_DATA_TABLE_ENTRY *v11; // rcx
   __int64 v12; // rcx
   int v13; // eax
   int v14; // edi
@@ -81,9 +81,9 @@ char __fastcall LdrpLoadShimEngine(wchar_t *String)
     else
     {
       v10 = (char *)BaseAddress[0];
-      v11 = BaseAddress[0];
+      v11 = (_LDR_DATA_TABLE_ENTRY *)BaseAddress[0];
       *((_DWORD *)BaseAddress[0] + 26) |= 0x100u;
-      LdrpPinModule((__int64)v11);
+      LdrpPinModule(v11);
       v12 = *((_QWORD *)v10 + 19);
       if ( *(_DWORD *)(v12 + 56) == 7 )
       {

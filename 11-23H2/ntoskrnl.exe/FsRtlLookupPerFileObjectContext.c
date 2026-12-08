@@ -72,7 +72,7 @@ PFSRTL_PER_FILEOBJECT_CONTEXT __stdcall FsRtlLookupPerFileObjectContext(
   v11 = 0LL;
   _disable();
   AbEntrySummary = v10->AbEntrySummary;
-  if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)FileObject, (__int64)v10)) != 0 )
+  if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)FileObject, v10)) != 0 )
   {
     _BitScanForward(&v13, AbEntrySummary);
     v30 = v13;

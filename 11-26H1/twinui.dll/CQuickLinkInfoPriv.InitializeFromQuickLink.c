@@ -20,7 +20,7 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
 {
   __int64 v2; // rax
   PCWSTR StringRawBuffer; // rax
-  unsigned __int64 v6; // r9
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v6; // r9
   const WCHAR *v7; // r8
   WCHAR i; // ax
   int ThumbnailFileName; // edi
@@ -33,7 +33,7 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
   _DWORD *v16; // r15
   __int64 v17; // rax
   __int64 (__fastcall *v18)(struct Windows::ApplicationModel::DataTransfer::ShareTarget::IQuickLink *, HSTRING *); // rbx
-  _QWORD *v19; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v19; // rcx
   unsigned __int16 v20; // dx
   int v22; // [rsp+20h] [rbp-10h]
   int v23; // [rsp+20h] [rbp-10h]
@@ -48,11 +48,11 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
     || WindowsIsStringEmpty(string) )
   {
     ThumbnailFileName = -2147024809;
-    OriginateErrorWithResourceString(0x80070057, &_ImageBase, 0xAF5u);
+    OriginateErrorWithResourceString(0x80070057, (HINSTANCE)&_ImageBase, 0xAF5u);
     v19 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 105) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control[2].Level < 2u )
     {
       goto LABEL_43;
     }
@@ -62,9 +62,9 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
   StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
   v6 = 0LL;
   v7 = StringRawBuffer;
-  for ( i = *StringRawBuffer; i != 10 && i != 13 && i; i = v7[v6] )
+  for ( i = *StringRawBuffer; i != 10 && i != 13 && i; i = v7[(_QWORD)v6] )
   {
-    ++v6;
+    v6 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)v6 + 1);
   }
   ThumbnailFileName = _AllocStringWorker<CTCoAllocPolicy>(13LL, 10LL, v7, v6, v22, (_QWORD *)this + 1);
   if ( ThumbnailFileName >= 0 )
@@ -77,13 +77,13 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
       || WindowsIsStringEmpty(v24) )
     {
       ThumbnailFileName = -2147024809;
-      OriginateErrorWithResourceString(0x80070057, &_ImageBase, 0xAF6u);
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+      OriginateErrorWithResourceString(0x80070057, (HINSTANCE)&_ImageBase, 0xAF6u);
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
+          WPP_GLOBAL_Control[2].Logger,
           0xBu,
           (__int64)&WPP_5687bbba03df3883d6f0e8ffe1495e35_Traceguids,
           -2147024809);
@@ -96,7 +96,7 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
                             (__int64)this + 32,
                             v12,
                             v11,
-                            0x400uLL,
+                            (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)0x400,
                             v23,
                             (_QWORD *)this + 4);
     }
@@ -148,13 +148,13 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
               if ( ThumbnailFileName >= 0 && !*v16 && !*((_DWORD *)this + 17) )
               {
                 ThumbnailFileName = -2147024809;
-                OriginateErrorWithResourceString(0x80070057, &_ImageBase, 0xAF7u);
-                if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-                  && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+                OriginateErrorWithResourceString(0x80070057, (HINSTANCE)&_ImageBase, 0xAF7u);
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+                  && WPP_GLOBAL_Control[2].Level >= 2u )
                 {
                   WPP_SF_d(
-                    *((_QWORD *)WPP_GLOBAL_Control + 12),
+                    WPP_GLOBAL_Control[2].Logger,
                     0xDu,
                     (__int64)&WPP_5687bbba03df3883d6f0e8ffe1495e35_Traceguids,
                     -2147024809);
@@ -167,17 +167,17 @@ __int64 __fastcall CQuickLinkInfoPriv::InitializeFromQuickLink(
         goto LABEL_43;
       }
       ThumbnailFileName = -2147024809;
-      OriginateErrorWithResourceString(0x80070057, &_ImageBase, 0xAF8u);
+      OriginateErrorWithResourceString(0x80070057, (HINSTANCE)&_ImageBase, 0xAF8u);
       v19 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 105) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control[2].Level < 2u )
       {
         goto LABEL_43;
       }
       v20 = 12;
 LABEL_42:
-      WPP_SF_d(v19[12], v20, (__int64)&WPP_5687bbba03df3883d6f0e8ffe1495e35_Traceguids, -2147024809);
+      WPP_SF_d(v19[2].Logger, v20, (__int64)&WPP_5687bbba03df3883d6f0e8ffe1495e35_Traceguids, -2147024809);
     }
   }
 LABEL_43:

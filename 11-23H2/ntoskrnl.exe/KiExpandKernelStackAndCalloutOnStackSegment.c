@@ -25,7 +25,7 @@ __int64 __fastcall KiExpandKernelStackAndCalloutOnStackSegment(
   unsigned __int8 v7; // di
   struct _KTHREAD *CurrentThread; // rsi
   LARGE_INTEGER *v9; // rbx
-  __int64 v10; // r14
+  unsigned __int64 v10; // r14
   unsigned __int8 CurrentIrql; // r12
   char v12; // r15
   char v13; // cl
@@ -106,7 +106,7 @@ __int64 __fastcall KiExpandKernelStackAndCalloutOnStackSegment(
     KernelStack = MmCreateKernelStack(
                     v12,
                     *(unsigned __int16 *)(*(_QWORD *)(KiProcessorBlock[CurrentThread->IdealProcessor] + 192) + 138LL),
-                    (unsigned __int64)CurrentThread);
+                    CurrentThread);
     if ( KernelStack )
     {
       goto LABEL_13;
@@ -204,7 +204,7 @@ LABEL_13:
   }
   else
   {
-    MmDeleteKernelStackEx(KernelStack, v34, (__int64)CurrentThread);
+    MmDeleteKernelStackEx(KernelStack, v34, CurrentThread);
   }
   if ( !v19 )
   {

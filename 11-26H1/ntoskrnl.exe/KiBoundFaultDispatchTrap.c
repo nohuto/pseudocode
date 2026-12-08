@@ -52,7 +52,11 @@ void __fastcall KiBoundFaultDispatchTrap(__int64 a1, __int64 a2, __int64 a3, __i
         28LL);
     }
   }
-  ((void (__fastcall *)(__int64, _QWORD, _QWORD))KiExceptionDispatch)(3221225612LL, 0LL, *(_QWORD *)(v5 + 232));
+  ((void (__fastcall *)(__int64, _QWORD, _QWORD, __int64))KiExceptionDispatch)(
+    3221225612LL,
+    0LL,
+    *(_QWORD *)(v5 + 232),
+    a4);
 LABEL_15:
   _disable();
   if ( (KiTrapFeatures & 2) != 0 )
@@ -107,7 +111,7 @@ LABEL_15:
     v8 = KeGetCurrentThread();
     if ( (v8->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v8);
+      KiCopyCounters(v8);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

@@ -39,7 +39,7 @@ __int64 __fastcall EtwQueryPerformanceTraceInformation(unsigned __int64 a1, unsi
   unsigned int v11; // edx
   char v12; // r8
   unsigned int *v13; // r9
-  __int64 v14; // r13
+  struct _ETW_SILODRIVERSTATE *v14; // r13
   unsigned int v15; // edx
   struct _KTHREAD *v16; // rax
   unsigned int *v17; // rax
@@ -53,7 +53,7 @@ __int64 __fastcall EtwQueryPerformanceTraceInformation(unsigned __int64 a1, unsi
   unsigned int *v25; // rbx
   __int64 v26; // rax
   ULONG v27; // ebx
-  unsigned int v28; // edx
+  unsigned int LoggerId; // edx
   struct _KTHREAD *CurrentThread; // rax
   unsigned int *v30; // rax
   RTL_BITMAP *v31; // rsi
@@ -90,7 +90,7 @@ __int64 __fastcall EtwQueryPerformanceTraceInformation(unsigned __int64 a1, unsi
   }
   v51 = *(_DWORD *)a1;
   v10 = v51;
-  v14 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+  v14 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
   if ( v51 > 18 )
   {
     if ( v51 != 25 )
@@ -142,14 +142,14 @@ __int64 __fastcall EtwQueryPerformanceTraceInformation(unsigned __int64 a1, unsi
         return 3221225476LL;
       }
       v53 = *(void **)(a1 + 8);
-      v28 = (unsigned __int16)v53;
+      LoggerId = (unsigned __int16)v53;
       if ( (unsigned __int16)v53 == 0xFFFF )
       {
-        v28 = *(unsigned __int8 *)(v14 + 4504);
+        LoggerId = v14->SystemLoggerSettings.EtwpSystemLogger[0].LoggerId;
       }
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v30 = EtwpAcquireLoggerContextByLoggerId(v14, v28, 1);
+      v30 = EtwpAcquireLoggerContextByLoggerId(v14, LoggerId, 1);
       v31 = (RTL_BITMAP *)v30;
       v53 = v30;
       if ( !v30 )
@@ -230,7 +230,7 @@ LABEL_41:
             v15 = (unsigned __int16)v53;
             if ( (unsigned __int16)v53 == 0xFFFF )
             {
-              v15 = *(unsigned __int8 *)(v14 + 4504);
+              v15 = v14->SystemLoggerSettings.EtwpSystemLogger[0].LoggerId;
             }
             v16 = KeGetCurrentThread();
             --v16->KernelApcDisable;
@@ -289,7 +289,7 @@ LABEL_68:
     v22 = (unsigned __int16)v53;
     if ( (unsigned __int16)v53 == 0xFFFF )
     {
-      v22 = *(unsigned __int8 *)(v14 + 4504);
+      v22 = v14->SystemLoggerSettings.EtwpSystemLogger[0].LoggerId;
     }
     v23 = KeGetCurrentThread();
     --v23->KernelApcDisable;
@@ -306,9 +306,9 @@ LABEL_68:
       KeLeaveCriticalRegion();
       return 3221225485LL;
     }
-    v26 = 32LL * *((unsigned __int8 *)v24 + 818);
-    *(_OWORD *)(a1 + 16) = *(_OWORD *)(v26 + v14 + 4556);
-    *(_OWORD *)(a1 + 32) = *(_OWORD *)(v26 + v14 + 4572);
+    v26 = *((unsigned __int8 *)v24 + 818);
+    *(_OWORD *)(a1 + 16) = *(_OWORD *)v14->SystemLoggerSettings.EtwpGroupMasks[v26].Masks;
+    *(_OWORD *)(a1 + 32) = *(_OWORD *)&v14->SystemLoggerSettings.EtwpGroupMasks[v26].Masks[4];
     EtwpMapEnableFlags(a1 + 16, 0);
 LABEL_71:
     p_SizeOfBitMap = v25;
@@ -371,7 +371,7 @@ LABEL_71:
         v37 = (unsigned __int16)ObjectsSecurityDescriptor;
         if ( (unsigned __int16)ObjectsSecurityDescriptor == 0xFFFF )
         {
-          v37 = *(unsigned __int8 *)(v14 + 4504);
+          v37 = v14->SystemLoggerSettings.EtwpSystemLogger[0].LoggerId;
         }
         v38 = KeGetCurrentThread();
         --v38->KernelApcDisable;

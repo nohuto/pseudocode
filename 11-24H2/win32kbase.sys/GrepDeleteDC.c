@@ -205,7 +205,7 @@ LABEL_6:
   {
 LABEL_37:
     EngSetLastError(0xAAu);
-    XDCOBJ::vUnlockNoNullSet((XDCOBJ *)&v55);
+    XDCOBJ::vUnlockNoNullSet(&v55);
     PopThreadGuardedObject(v60);
     return 0LL;
   }
@@ -353,7 +353,7 @@ LABEL_13:
       NEEDDYNAMICMODECHANGESHARELOCK::vUnlockIfNeeded(&v53, v49, v50);
     }
   }
-  XDCOBJ::vUnlockNoNullSet((XDCOBJ *)&v55);
+  XDCOBJ::vUnlockNoNullSet(&v55);
   PopThreadGuardedObject(v60);
   if ( !v11 )
   {

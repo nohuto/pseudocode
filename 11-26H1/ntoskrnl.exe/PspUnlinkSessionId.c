@@ -16,7 +16,7 @@ _QWORD *__fastcall PspUnlinkSessionId(__int64 a1)
   _QWORD *v5; // rcx
 
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   v3 = a1 + 80;
   v4 = *(_QWORD *)(a1 + 80);
   if ( v4 )
@@ -27,7 +27,7 @@ _QWORD *__fastcall PspUnlinkSessionId(__int64 a1)
     }
     *v5 = v4;
     *(_QWORD *)(v4 + 8) = v5;
-    RtlAvlRemoveNode(&PspSessionIdNodes, a1 + 96);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&PspSessionIdNodes, a1 + 96);
   }
-  return PspUnlockProcessListExclusive((__int64)CurrentThread);
+  return PspUnlockProcessListExclusive(CurrentThread);
 }

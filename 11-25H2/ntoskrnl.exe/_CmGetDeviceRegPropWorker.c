@@ -30,13 +30,13 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
   WCHAR *v10; // r10
   int inited; // edi
   ULONG v13; // edx
-  wchar_t *v14; // rsi
+  NTSTRSAFE_PWSTR v14; // rsi
   const WCHAR *v15; // r8
   __int64 (__fastcall *v16)(__int64, void *, const WCHAR *, int *, _WORD *, ULONG *, bool *); // rax
   HANDLE v17; // rdx
   int v18; // eax
   int v19; // ecx
-  int v21; // r8d
+  HANDLE v21; // r8
   int DeviceRegProp; // eax
   int InstallerClassRegProp; // eax
   unsigned int v24; // r12d
@@ -46,21 +46,20 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
   int *v28; // rdx
   unsigned int v29; // ecx
   __int64 v30; // rax
-  int v31; // r9d
+  HANDLE v31; // r9
   NTSTRSAFE_PWSTR *ppszDestEnd; // [rsp+20h] [rbp-E0h]
   NTSTRSAFE_PWSTR *ppszDestEnda; // [rsp+20h] [rbp-E0h]
   size_t *pcbRemaining; // [rsp+28h] [rbp-D8h]
   ULONG dwFlags[2]; // [rsp+30h] [rbp-D0h]
-  ULONG cbDest; // [rsp+60h] [rbp-A0h] BYREF
-  ULONG cbDest_4; // [rsp+64h] [rbp-9Ch] BYREF
+  int cbDest; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned int cbDest_4; // [rsp+64h] [rbp-9Ch] BYREF
   int v38; // [rsp+68h] [rbp-98h] BYREF
   int *v39; // [rsp+70h] [rbp-90h]
   HANDLE Handle; // [rsp+78h] [rbp-88h] BYREF
   STRSAFE_PCNZWCH pszSrc; // [rsp+80h] [rbp-80h]
   int v42; // [rsp+88h] [rbp-78h] BYREF
   UNICODE_STRING DestinationString; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v44[76]; // [rsp+A0h] [rbp-60h] BYREF
-  __int16 v45; // [rsp+ECh] [rbp-14h]
+  wchar_t v44[40]; // [rsp+A0h] [rbp-60h] BYREF
 
   v39 = a5;
   v10 = (WCHAR *)a2;
@@ -248,21 +247,13 @@ LABEL_14:
           return 3221226032LL;
       }
     case 8:
-      v21 = (int)Handle;
+      v21 = Handle;
       cbDest_4 = 78;
       if ( a3 )
       {
-        v21 = (int)a3;
+        v21 = a3;
       }
-      DeviceRegProp = CmGetDeviceRegProp(
-                        (_DWORD)a1,
-                        (_DWORD)v10,
-                        v21,
-                        9,
-                        (__int64)&v38,
-                        (__int64)v44,
-                        (__int64)&cbDest_4,
-                        0);
+      DeviceRegProp = CmGetDeviceRegProp(a1, v10, v21, 9, &v38, v44, (int *)&cbDest_4, 0);
       inited = DeviceRegProp;
       if ( DeviceRegProp == -1073741789 )
       {
@@ -270,7 +261,7 @@ LABEL_14:
       }
       else if ( !DeviceRegProp )
       {
-        v45 = 0;
+        v44[38] = 0;
         ppszDestEnda = (NTSTRSAFE_PWSTR *)v39;
         *a7 = cbDest;
         InstallerClassRegProp = CmGetInstallerClassRegProp((__int64)a1, (__int64)v44, 0LL, 8, ppszDestEnda, v14, a7);
@@ -303,20 +294,20 @@ LABEL_14:
       }
       break;
     case 36:
-      v31 = (int)Handle;
+      v31 = Handle;
       if ( a3 )
       {
-        v31 = (int)a3;
+        v31 = a3;
       }
       InstallerClassRegProp = PnpGetObjectProperty(
-                                (_DWORD)a1,
-                                (_DWORD)v10,
-                                1,
+                                a1,
+                                v10,
+                                1u,
                                 v31,
                                 0LL,
                                 (__int64)&DEVPKEY_Device_LocationPaths,
-                                (__int64)&v42,
-                                (__int64)v14,
+                                &v42,
+                                (GUID *)v14,
                                 v13,
                                 (__int64)a7,
                                 0);

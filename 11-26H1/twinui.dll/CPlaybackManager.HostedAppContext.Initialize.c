@@ -19,7 +19,7 @@ __int64 __fastcall CPlaybackManager::HostedAppContext::Initialize(void **this, c
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
     this,
     0LL);
-  v8 = _AllocString<CTCoAllocPolicy>(v7, v6, a2, this);
+  v8 = _AllocString<CTCoAllocPolicy>(v7, v6, a2, (HSTRING_HEADER *)this);
   v9 = v8;
   if ( v8 >= 0 )
   {

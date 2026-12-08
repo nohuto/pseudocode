@@ -44,7 +44,7 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
   signed __int32 v15; // eax
   signed __int32 v16; // ett
   char v17; // r11
-  __int64 p_DeferredDispatchInterrupts; // rsi
+  _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // rsi
   __int64 *RescheduleContextEntryForPrcb; // rax
   __int64 v20; // rdx
   __int64 v21; // rdx
@@ -81,13 +81,13 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 0xAu);
-  KiAbProcessContextSwitch(a1, 0);
+  KiAbProcessContextSwitch((_KTHREAD *)a1, 0);
   KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v35);
   if ( !CurrentPrcb->NextThread )
   {
     v34 = 0LL;
     KiStartRescheduleContext((__int64)v36, &v35, 0LL);
-    if ( KiIsThreadConstrainedBySchedulingGroup(a1) )
+    if ( KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a1) )
     {
       v5 = *(_QWORD *)(a1 + 104);
       if ( v5 )
@@ -132,12 +132,12 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
       if ( v17 )
       {
         KiCompleteRescheduleContext(v36, (__int64)CurrentPrcb);
-        p_DeferredDispatchInterrupts = (__int64)&CurrentPrcb->DeferredDispatchInterrupts;
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        p_DeferredDispatchInterrupts = &CurrentPrcb->DeferredDispatchInterrupts;
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
       else
       {
-        p_DeferredDispatchInterrupts = (__int64)&CurrentPrcb->DeferredDispatchInterrupts;
+        p_DeferredDispatchInterrupts = &CurrentPrcb->DeferredDispatchInterrupts;
       }
       if ( v8 )
       {
@@ -168,7 +168,7 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
   {
     CurrentPrcb->NextThread = 0LL;
     _disable();
-    KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0LL);
+    KiEndThreadCycleAccumulation(CurrentPrcb, a1, 0LL);
     v13 = KeGetCurrentPrcb();
     v14 = (signed __int32 *)v13->SchedulerAssist;
     if ( v14 )
@@ -201,7 +201,7 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
     }
     *(_BYTE *)(a1 + 643) = 38;
     *(_BYTE *)(a1 + 390) = 0;
-    KiQueueReadyThread(CurrentPrcb, &v35, a1);
+    KiQueueReadyThread(CurrentPrcb, &v35, (struct _KTHREAD *)a1);
     if ( (unsigned __int8)KiSwapContext(a1, NextThread, 0) )
     {
       if ( (_DWORD)KiIrqlFlags )

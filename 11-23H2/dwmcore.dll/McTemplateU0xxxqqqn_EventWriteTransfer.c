@@ -24,21 +24,21 @@ ULONG McTemplateU0xxxqqqn_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   __int64 v15; // [rsp+98h] [rbp-1h]
   __int64 v16; // [rsp+A0h] [rbp+7h]
   __int64 v17; // [rsp+A8h] [rbp+Fh]
-  va_list va; // [rsp+E0h] [rbp+47h]
-  __int64 v19; // [rsp+E0h] [rbp+47h] BYREF
-  __int64 v20; // [rsp+E8h] [rbp+4Fh] BYREF
-  va_list va1; // [rsp+E8h] [rbp+4Fh]
-  __int64 v22; // [rsp+F0h] [rbp+57h] BYREF
-  va_list va2; // [rsp+F0h] [rbp+57h]
-  __int64 v24; // [rsp+F8h] [rbp+5Fh] BYREF
-  va_list va3; // [rsp+F8h] [rbp+5Fh]
-  __int64 v26; // [rsp+100h] [rbp+67h] BYREF
-  va_list va4; // [rsp+100h] [rbp+67h]
-  __int64 v28; // [rsp+108h] [rbp+6Fh] BYREF
-  va_list va5; // [rsp+108h] [rbp+6Fh]
-  __int64 v30; // [rsp+110h] [rbp+77h]
-  __int64 v31; // [rsp+118h] [rbp+7Fh]
+  __int64 v18; // [rsp+E0h] [rbp+47h] BYREF
+  __int64 v19; // [rsp+E8h] [rbp+4Fh] BYREF
+  __int64 v20; // [rsp+F0h] [rbp+57h] BYREF
+  __int64 v21; // [rsp+F8h] [rbp+5Fh] BYREF
+  __int64 v22; // [rsp+100h] [rbp+67h] BYREF
+  __int64 v23; // [rsp+108h] [rbp+6Fh] BYREF
+  __int64 v24; // [rsp+110h] [rbp+77h]
+  __int64 v25; // [rsp+118h] [rbp+7Fh]
   va_list va6; // [rsp+120h] [rbp+87h] BYREF
+  va_list va; // [rsp+E0h] [rbp+47h]
+  va_list va1; // [rsp+E8h] [rbp+4Fh]
+  va_list va2; // [rsp+F0h] [rbp+57h]
+  va_list va3; // [rsp+F8h] [rbp+5Fh]
+  va_list va4; // [rsp+100h] [rbp+67h]
+  va_list va5; // [rsp+108h] [rbp+6Fh]
 
   va_start(va6, a2);
   va_start(va5, a2);
@@ -47,19 +47,19 @@ ULONG McTemplateU0xxxqqqn_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
-  v19 = va_arg(va1, _QWORD);
+  v18 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v20 = va_arg(va2, _QWORD);
+  v19 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v22 = va_arg(va3, _QWORD);
+  v20 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v24 = va_arg(va4, _QWORD);
+  v21 = va_arg(va4, _QWORD);
   va_copy(va5, va4);
-  v26 = va_arg(va5, _QWORD);
+  v22 = va_arg(va5, _QWORD);
   va_copy(va6, va5);
-  v28 = va_arg(va6, _QWORD);
-  v30 = va_arg(va6, _QWORD);
-  v31 = va_arg(va6, _QWORD);
+  v23 = va_arg(va6, _QWORD);
+  v24 = va_arg(va6, _QWORD);
+  v25 = va_arg(va6, _QWORD);
   v11 = 4LL;
   v5 = 8LL;
   va_copy(v4, va);
@@ -70,14 +70,14 @@ ULONG McTemplateU0xxxqqqn_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   va_copy(v10, va3);
   va_copy(v12, va4);
   va_copy(v14, va5);
-  v16 = v31;
+  v16 = v25;
   v13 = 4LL;
   v15 = 4LL;
   v17 = 16LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &Windowed_Dx_Blt_Consumed,
-           v19,
+           v18,
            8u,
            &v3);
 }

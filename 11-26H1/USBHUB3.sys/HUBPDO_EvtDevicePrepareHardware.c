@@ -114,11 +114,11 @@ __int64 __fastcall HUBPDO_EvtDevicePrepareHardware(__int64 a1)
   __int64 v80; // [rsp+1D8h] [rbp+30h]
   __int64 v81; // [rsp+1E0h] [rbp+38h]
   __int128 v82; // [rsp+1E8h] [rbp+40h]
-  int *v83; // [rsp+1F8h] [rbp+50h]
+  char *v83; // [rsp+1F8h] [rbp+50h]
   __int64 v84; // [rsp+200h] [rbp+58h]
   int *v85; // [rsp+208h] [rbp+60h]
   __int64 v86; // [rsp+210h] [rbp+68h]
-  int *v87; // [rsp+218h] [rbp+70h]
+  char *v87; // [rsp+218h] [rbp+70h]
   __int64 v88; // [rsp+220h] [rbp+78h]
   _QWORD *v89; // [rsp+228h] [rbp+80h]
   __int64 v90; // [rsp+230h] [rbp+88h]
@@ -345,11 +345,11 @@ LABEL_88:
           *(_QWORD *)&v82 = &v62;
           *(_WORD *)v56 = *(_WORD *)(v3 + 2004);
           v62 = 16779264LL;
-          v83 = (int *)v56;
+          v83 = v56;
           LOWORD(v57) = *(_WORD *)(v3 + 2006);
           v85 = &v57;
           LOWORD(v58) = 6;
-          v87 = &v58;
+          v87 = (char *)&v58;
           v89 = v95;
           v84 = 2LL;
           v86 = 2LL;
@@ -391,11 +391,11 @@ LABEL_88:
             *(_QWORD *)&v82 = &v62;
             LOWORD(v58) = *(_WORD *)(v3 + 2004);
             *((_QWORD *)&v82 + 1) = 8LL;
-            v83 = &v58;
+            v83 = (char *)&v58;
             LOWORD(v57) = *(_WORD *)(v3 + 2006);
             v85 = &v57;
             *(_WORD *)v56 = 6;
-            v87 = (int *)v56;
+            v87 = v56;
             v89 = v95;
             v62 = 16779264LL;
             v84 = 2LL;
@@ -422,11 +422,11 @@ LABEL_88:
             *(_QWORD *)&v82 = &v62;
             LOWORD(v58) = *(_WORD *)(v3 + 2004);
             v62 = 16779264LL;
-            v83 = &v58;
+            v83 = (char *)&v58;
             LOWORD(v57) = *(_WORD *)(v3 + 2006);
             v85 = &v57;
             *(_WORD *)v56 = 6;
-            v87 = (int *)v56;
+            v87 = v56;
             v89 = v95;
             *((_QWORD *)&v82 + 1) = 8LL;
             v84 = 2LL;

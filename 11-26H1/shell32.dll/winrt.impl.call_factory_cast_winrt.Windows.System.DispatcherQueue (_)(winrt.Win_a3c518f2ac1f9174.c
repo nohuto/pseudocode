@@ -19,9 +19,9 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Syst
   __int64 *v5; // [rsp+28h] [rbp-40h]
   unsigned int v6; // [rsp+30h] [rbp-38h] BYREF
   __int128 v7; // [rsp+38h] [rbp-30h]
-  __int64 (__fastcall *v8)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *); // [rsp+48h] [rbp-20h] BYREF
+  void (__fastcall *v8)(__int64, __int64 *); // [rsp+48h] [rbp-20h] BYREF
 
-  v8 = (__int64 (__fastcall *)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *))a1;
+  v8 = a1;
   v5 = &qword_180728DE8;
   _InterlockedIncrement64(&qword_180728DE8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics> )
@@ -29,7 +29,8 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Syst
     v8 = 0LL;
     v6 = 0;
     v7 = 0LL;
-    v2 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics> + 48LL))(
+    v2 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>
+                                                    + 48LL))(
            winrt::impl::factory_cache_entry_v<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>,
            &v8);
     winrt::check_hresult(&v4, v2, &v6);
@@ -39,11 +40,11 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Syst
   else
   {
     _InterlockedDecrement64(&qword_180728DE8);
-    v8 = _lambda_e9bebc7f8c018e57c97e4fe07c36625e_::_lambda_invoker_cdecl_;
+    v8 = (void (__fastcall *)(__int64, __int64 *))_lambda_e9bebc7f8c018e57c97e4fe07c36625e_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>::call<winrt::Windows::System::DispatcherQueue (*)(winrt::Windows::System::IDispatcherQueueStatics const &)>(
       0LL,
       (__int64)a1,
-      (void (__fastcall **)(__int64, __int64 *))&v8);
+      &v8);
   }
   return a1;
 }

@@ -40,7 +40,7 @@ __int64 __fastcall XMLSerializer::StringifyDocument(
     if ( v7 >= 0 )
     {
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      v7 = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, a2);
+      v7 = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, (HSTRING_HEADER *)a2);
     }
     WindowsDeleteString(string);
   }

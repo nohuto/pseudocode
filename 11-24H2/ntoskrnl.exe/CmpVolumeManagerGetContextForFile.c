@@ -71,7 +71,7 @@ LABEL_12:
     ContextForGuidUnsafe = CmpVolumeManagerGetContextForGuidUnsafe(v10, &Guid);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpVolumeManager, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&CmpVolumeManager);
+      ExfReleasePushLockShared((signed __int64 *)&CmpVolumeManager);
     }
     KeAbPostRelease((ULONG_PTR)&CmpVolumeManager);
     if ( ContextForGuidUnsafe )

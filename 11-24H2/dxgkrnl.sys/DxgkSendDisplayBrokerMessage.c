@@ -23,14 +23,10 @@ __int64 __fastcall DxgkSendDisplayBrokerMessage(
 {
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
   __int64 CurrentProcess; // rax
   unsigned int ProcessSessionId; // eax
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // rax
-  unsigned int v21; // eax
+  __int64 v16; // rax
+  unsigned int v17; // eax
 
   Global = DXGGLOBAL::GetGlobal();
   SessionData = DXGGLOBAL::GetSessionData(Global);
@@ -46,18 +42,18 @@ __int64 __fastcall DxgkSendDisplayBrokerMessage(
              a6,
              a7);
   }
-  CurrentProcess = PsGetCurrentProcess(v14, v13);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessSessionId = PsGetProcessSessionId(CurrentProcess);
   WdLogSingleEntry1(1LL, ProcessSessionId);
   WdLogGlobalForLineNumber = 101;
-  v20 = PsGetCurrentProcess(v19, v18);
-  v21 = PsGetProcessSessionId(v20);
+  v16 = PsGetCurrentProcess();
+  v17 = PsGetProcessSessionId(v16);
   DxgkLogInternalTriageEvent(
     0LL,
     262146LL,
     0xFFFFFFFFLL,
     L"Called DxgkSetKernelDisplayPolicy without session data in session 0x%I64x",
-    v21,
+    v17,
     0LL,
     0LL,
     0LL,

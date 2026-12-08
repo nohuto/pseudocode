@@ -16,14 +16,14 @@ __int64 __fastcall MiInitializeScrubPacket(__int64 a1)
   __int64 v5; // r9
   __int64 v6; // rsi
   PVOID PoolMm; // rax
-  __int128 v8; // [rsp+20h] [rbp-18h] BYREF
+  LIST_ENTRY v8; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = *(_DWORD *)(a1 + 8) + 1;
   v8 = 0LL;
   MiInitializePageColorBase(
     (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
     v2,
-    (__int64)&v8);
+    &v8);
   v3 = 0;
   if ( !(unsigned int)MiCreateUltraThreadContext(a1 + 48, (__int64)&v8, 15, 0) )
   {

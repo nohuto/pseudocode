@@ -31,6 +31,7 @@
  *     MiUnlockWorkingSetShared
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall MiProtectPrivateMemory(
         ULONG_PTR a1,
         unsigned __int64 a2,
@@ -42,17 +43,17 @@ __int64 __fastcall MiProtectPrivateMemory(
         _DWORD *a8)
 {
   __int64 v11; // r15
-  __int64 p_Blink; // r13
+  _KPROCESS *v12; // r13
   ULONG_PTR v13; // r12
   unsigned __int64 v14; // rbp
   unsigned int v15; // esi
   unsigned __int64 v16; // rdx
   __int64 v17; // rax
-  unsigned __int8 v18; // dl
+  char v18; // dl
   unsigned __int64 v19; // rbx
   __int64 v20; // rdi
   ULONG_PTR v21; // rbx
-  __int64 v22; // rsi
+  ULONG_PTR v22; // rsi
   unsigned __int64 v23; // r13
   int PageProtection; // eax
   __int64 v25; // rcx
@@ -67,13 +68,13 @@ __int64 __fastcall MiProtectPrivateMemory(
   unsigned __int64 v34; // rcx
   __int64 v35; // rax
   int v36; // eax
-  int v37; // eax
+  unsigned int v37; // eax
   unsigned __int64 DemandZeroPte; // rax
   int v39; // eax
   ULONG_PTR v40; // rax
   int v41; // eax
   int v42; // eax
-  int v43; // eax
+  unsigned int v43; // eax
   __int64 result; // rax
   __int64 *v45; // rax
   __int64 v46; // rdx
@@ -98,7 +99,7 @@ __int64 __fastcall MiProtectPrivateMemory(
   int v65; // [rsp+40h] [rbp-A8h]
   __int64 v66; // [rsp+48h] [rbp-A0h]
   __int64 v67; // [rsp+50h] [rbp-98h]
-  __int64 v68; // [rsp+58h] [rbp-90h]
+  __int64 p_Blink; // [rsp+58h] [rbp-90h]
   int v69; // [rsp+60h] [rbp-88h] BYREF
   int v70; // [rsp+64h] [rbp-84h]
   ULONG_PTR v71; // [rsp+68h] [rbp-80h]
@@ -118,8 +119,8 @@ __int64 __fastcall MiProtectPrivateMemory(
   v11 = 0LL;
   v66 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
+  v12 = (_KPROCESS *)((char *)Process + 1024);
   p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
-  v68 = (__int64)&Process[2].ReadyListHead.Blink;
   v13 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v14 = ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v70 = 0;
@@ -152,25 +153,25 @@ __int64 __fastcall MiProtectPrivateMemory(
   }
   v65 = 0;
   v76 = ((unsigned int)v16 >> 12) & 0x7F;
-  a6 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  a6 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   v17 = MiComputePageCommitment(a2, a3, a1, a6, 0, &v73, 0LL);
   v18 = a6;
   if ( v17 != ((__int64)(v14 - v13) >> 3) + 1 )
   {
-    MiUnlockWorkingSetShared(p_Blink, a6);
+    MiUnlockWorkingSetShared((__int64)v12, a6);
     return 3221225517LL;
   }
   v19 = v73;
-  v20 = p_Blink;
+  v20 = (__int64)v12;
   if ( v73 )
   {
-    MiUnlockWorkingSetShared(p_Blink, a6);
+    MiUnlockWorkingSetShared((__int64)v12, a6);
     result = MiChargeFullProcessCommitment((unsigned __int64)Process, v19);
     if ( (int)result < 0 )
     {
       return result;
     }
-    v18 = MiLockWorkingSetShared(p_Blink);
+    v18 = MiLockWorkingSetShared(v12);
     a6 = v18;
   }
   v21 = v13;
@@ -206,7 +207,7 @@ __int64 __fastcall MiProtectPrivateMemory(
     MiUnlockPageTable(v20, v23);
     MiUnlockWorkingSetShared(v20, a6);
     MiFaultInPagedPool(BugCheckParameter2);
-    MiLockWorkingSetShared(v20);
+    MiLockWorkingSetShared((_KPROCESS *)v20);
     v18 = a6;
   }
   v27 = MI_GET_GRAPHICS_PROTECTION_FROM_VAD(a1);
@@ -243,7 +244,7 @@ LABEL_10:
         || KeShouldYieldProcessor() )
       {
         MiUnlockWorkingSetShared(v20, a6);
-        MiLockWorkingSetShared(v20);
+        MiLockWorkingSetShared((_KPROCESS *)v20);
       }
       v23 = ((v21 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       MiMakeSystemAddressValid(v21, v76, a6, 0);
@@ -258,12 +259,12 @@ LABEL_10:
         v66 = (__int64)ProcessorFlushList;
         *((_DWORD *)ProcessorFlushList + 4) = 0;
         *((_DWORD *)ProcessorFlushList + 5) = 32;
-        *ProcessorFlushList = v68;
-        *((_BYTE *)ProcessorFlushList + 24) = (*(_DWORD *)(v68 + 184) & 0x800) != 0;
-        if ( (*(_DWORD *)(v68 + 184) & 0xF) != 0
-          || (struct _LIST_ENTRY **)v68 == &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink )
+        *ProcessorFlushList = p_Blink;
+        *((_BYTE *)ProcessorFlushList + 24) = (*(_DWORD *)(p_Blink + 184) & 0x800) != 0;
+        if ( (*(_DWORD *)(p_Blink + 184) & 0xF) != 0
+          || (struct _LIST_ENTRY **)p_Blink == &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink )
         {
-          v30 = (*(_DWORD *)(v68 + 184) & 0xF) == 0;
+          v30 = (*(_DWORD *)(p_Blink + 184) & 0xF) == 0;
         }
         else
         {
@@ -294,15 +295,15 @@ LABEL_10:
           MiFlushGraphicsPtes(v67, ((__int64)(v71 - v67) >> 3) + 1);
           v67 = 0LL;
         }
-        v20 = v68;
-        ProtoPrivate = MiMakeProtoPrivate(v68, a6, (volatile signed __int64 *)v21);
+        v20 = p_Blink;
+        ProtoPrivate = MiMakeProtoPrivate(p_Blink, a6, (volatile signed __int64 *)v21);
         if ( ProtoPrivate )
         {
           if ( ProtoPrivate != 1 )
           {
             v23 = 0LL;
             v65 = 1;
-            MiLockWorkingSetShared(v68);
+            MiLockWorkingSetShared((_KPROCESS *)p_Blink);
             goto LABEL_99;
           }
           --v73;
@@ -407,13 +408,13 @@ LABEL_35:
             v67 = v56;
             v71 = v21 + 8 * (v72 - 1);
           }
-          v20 = v68;
+          v20 = p_Blink;
           v13 += 8 * v74;
           v21 += 8 * v72;
         }
         else
         {
-          v20 = v68;
+          v20 = p_Blink;
           *(_DWORD *)(v66 + 20) |= 1u;
         }
       }
@@ -438,7 +439,7 @@ LABEL_35:
         v21 += 8LL;
       }
       v65 = 1;
-      v20 = v68;
+      v20 = p_Blink;
     }
     else if ( (v28 & 0x800) != 0 )
     {
@@ -450,7 +451,7 @@ LABEL_35:
         {
           goto LABEL_41;
         }
-        v20 = v68;
+        v20 = p_Blink;
       }
       else
       {
@@ -469,7 +470,7 @@ LABEL_35:
         {
           v58 = v72;
         }
-        v20 = v68;
+        v20 = p_Blink;
         v13 += 8 * v74;
         v21 += 8 * v58;
       }
@@ -546,7 +547,7 @@ LABEL_55:
         *(_QWORD *)v13 = MiMakeDemandZeroPte(a4);
       }
 LABEL_41:
-      v20 = v68;
+      v20 = p_Blink;
       v13 += 8LL;
       v21 += 8LL;
     }

@@ -49,7 +49,7 @@ __int64 __fastcall ExecuteItemCommandAsync(
   void *ppv; // [rsp+B8h] [rbp-9h] BYREF
   IUnknown *punka; // [rsp+C0h] [rbp-1h] BYREF
   void *ppvOut; // [rsp+C8h] [rbp+7h] BYREF
-  __int64 v30; // [rsp+D0h] [rbp+Fh] BYREF
+  struct IUnknown v30; // [rsp+D0h] [rbp+Fh] BYREF
 
   v21 = 68157440;
   SetICIKeyModifiers(&v21);
@@ -101,10 +101,10 @@ __int64 __fastcall ExecuteItemCommandAsync(
     }
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
   }
-  v30 = 0LL;
+  v30.lpVtbl = 0LL;
   LODWORD(ppv) = 2;
   v25 = punk;
-  Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v30);
+  Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v30);
   v13 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
           &v30,
           &GUID_00000000_0000_0000_c000_000000000046,
@@ -117,7 +117,7 @@ __int64 __fastcall ExecuteItemCommandAsync(
     v25 = a2;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&punka);
     v13 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-            (__int64 *)&punka,
+            (struct IUnknown *)&punka,
             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
             &v25,
             (int *)&ppv);
@@ -181,7 +181,7 @@ __int64 __fastcall ExecuteItemCommandAsync(
     }
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&punka);
   }
-  Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v30);
+  Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v30);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppvOut);
   return (unsigned int)v13;
 }

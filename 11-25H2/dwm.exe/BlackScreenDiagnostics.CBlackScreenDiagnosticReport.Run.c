@@ -27,7 +27,7 @@ void __fastcall BlackScreenDiagnostics::CBlackScreenDiagnosticReport::Run(
         char a3,
         struct _GUID *a4)
 {
-  UUID v7; // xmm0
+  struct _GUID v7; // xmm0
   DWORD CurrentProcessId; // eax
   NTSTATUS v9; // eax
   __int64 v10; // rcx
@@ -59,7 +59,7 @@ void __fastcall BlackScreenDiagnostics::CBlackScreenDiagnosticReport::Run(
   _WER_SUBMIT_RESULT pSubmitResult[2]; // [rsp+40h] [rbp-C0h] BYREF
   RPC_WSTR StringUuid; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v38; // [rsp+50h] [rbp-B0h] BYREF
-  UUID Buffer; // [rsp+58h] [rbp-A8h] BYREF
+  struct _GUID Buffer; // [rsp+58h] [rbp-A8h] BYREF
   DWORD pSessionId[2]; // [rsp+68h] [rbp-98h] BYREF
   unsigned __int16 *v41[2]; // [rsp+70h] [rbp-90h] BYREF
   __m128i si128; // [rsp+80h] [rbp-80h]

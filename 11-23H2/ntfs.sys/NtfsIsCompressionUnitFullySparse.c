@@ -53,8 +53,12 @@ char __fastcall NtfsIsCompressionUnitFullySparse(_LIST_ENTRY *a1, __int64 a2, un
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0xC0E0Bu);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 790027LL);
-        JUMPOUT(0x1C0041882LL);
+        NtfsRaiseStatusInternal(
+          a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+          *(_LIST_ENTRY **)(a2 + 176),
+          790027LL);
       }
       if ( v11 )
       {

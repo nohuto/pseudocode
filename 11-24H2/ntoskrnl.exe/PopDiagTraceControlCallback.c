@@ -77,7 +77,7 @@ void __fastcall PopDiagTraceControlCallback(
       {
         PopDiagTracePowerRequestCreate(1, (__int64)i);
       }
-      PopReleaseRwLock(&PopPowerRequestLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
       UserData.Size = 4;
       UserData.Reserved = 0;
       v16 = dword_140F0D06C == 0;
@@ -139,10 +139,10 @@ void __fastcall PopDiagTraceControlCallback(
       PopDiagTraceDeepSleepConstraintRundown();
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerEventLock);
       PopDiagTracePowerStateEventRundown();
-      PopReleaseRwLock(&PopPowerEventLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopPowerEventLock);
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemIdleLock);
       PopDiagTraceSystemIdleRundown();
-      PopReleaseRwLock(&PopSystemIdleLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
     }
   }
 }

@@ -9,44 +9,44 @@
  *     KiSrcuCheckQuiescent
  */
 
-void __fastcall KiSrcuNotifyGracePeriodStartedOnCpu(__int64 a1, __int64 a2)
+void __fastcall KiSrcuNotifyGracePeriodStartedOnCpu(__int64 a1, struct _KPRCB *a2)
 {
   int v3; // ebx
-  _QWORD *v4; // r8
+  _LIST_ENTRY *v4; // r8
   bool v5; // r9
-  __int64 v6; // rcx
-  _QWORD *v7; // rax
+  _LIST_ENTRY *AwaitingCompletion; // rcx
+  struct _LIST_ENTRY *Blink; // rax
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v10; // eax
   signed __int32 v11; // ett
 
-  if ( !*(_QWORD *)(*(_QWORD *)(a1 + 32) + ((unsigned __int64)*(unsigned int *)(a2 + 36) << 6) + 8) )
+  if ( !*(_QWORD *)(*(_QWORD *)(a1 + 32) + ((unsigned __int64)a2->Number << 6) + 8) )
   {
     v3 = 0;
     v5 = KeDisableInterrupts();
-    if ( !*v4 )
+    if ( !v4->Flink )
     {
-      v6 = *(_QWORD *)(a2 + 14584);
-      if ( v6 )
+      AwaitingCompletion = a2->RcuData.AwaitingCompletion;
+      if ( AwaitingCompletion )
       {
-        v7 = *(_QWORD **)(v6 + 8);
-        if ( *v7 != v6 )
+        Blink = AwaitingCompletion->Blink;
+        if ( Blink->Flink != AwaitingCompletion )
         {
           __fastfail(3u);
         }
-        *v4 = v6;
-        v4[1] = v7;
-        *v7 = v4;
-        *(_QWORD *)(v6 + 8) = v4;
+        v4->Flink = AwaitingCompletion;
+        v4->Blink = Blink;
+        Blink->Flink = v4;
+        AwaitingCompletion->Blink = v4;
       }
       else
       {
-        v4[1] = v4;
-        *v4 = v4;
-        *(_QWORD *)(a2 + 14584) = v4;
+        v4->Blink = v4;
+        v4->Flink = v4;
+        a2->RcuData.AwaitingCompletion = v4;
       }
-      if ( *(_BYTE *)(a2 + 14567) )
+      if ( a2->RcuData.IdleState )
       {
         v3 = 1;
       }
@@ -74,7 +74,7 @@ void __fastcall KiSrcuNotifyGracePeriodStartedOnCpu(__int64 a1, __int64 a2)
     }
     if ( v3 )
     {
-      KiSrcuCheckQuiescent(a2);
+      KiSrcuCheckQuiescent((__int64)a2);
     }
   }
 }

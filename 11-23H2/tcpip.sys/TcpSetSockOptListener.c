@@ -47,7 +47,7 @@ __int64 __fastcall TcpSetSockOptListener(
   __int64 *v24; // rsi
   __int64 v25; // rcx
   int v26; // eax
-  char v27; // al
+  int v27; // eax
   char v28; // cl
   char v29; // [rsp+20h] [rbp-120h]
   int v30; // [rsp+C0h] [rbp-80h]
@@ -117,7 +117,7 @@ LABEL_11:
       v14 = InetResolveSetSockOptSs(
               (_QWORD *)(a1 + 272),
               v13,
-              (__int64)&TcpInetTransport,
+              (__int64)TcpInetTransport,
               v12,
               v29,
               a4,

@@ -7,7 +7,10 @@
  *     PspCopyAttributeBufferAligned
  */
 
-__int64 __fastcall PspProcessIsolationConfigurationAttributeForProcessCreation(__int64 a1, char a2, __int64 a3)
+__int64 __fastcall PspProcessIsolationConfigurationAttributeForProcessCreation(
+        struct _PS_ATTRIBUTE *a1,
+        char a2,
+        __int64 a3)
 {
   __int64 result; // rax
   __int128 v6; // xmm1
@@ -16,11 +19,11 @@ __int64 __fastcall PspProcessIsolationConfigurationAttributeForProcessCreation(_
 
   memset(v8, 0, 28);
   Destination = 0LL;
-  if ( *(_QWORD *)(a1 + 8) != 16LL )
+  if ( a1->Size != 16 )
   {
     return 3221225485LL;
   }
-  result = PspCopyAttributeBufferAligned((char *)&Destination, *(unsigned __int16 **)(a1 + 16), 0x10uLL, 4, a2);
+  result = PspCopyAttributeBufferAligned((char *)&Destination, (unsigned __int16 *)a1->Value, 0x10uLL, 4, a2);
   if ( (int)result < 0 )
   {
     return result;

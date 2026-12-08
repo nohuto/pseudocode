@@ -18,7 +18,7 @@ __int64 __fastcall ReplaceString(const unsigned __int16 *a1, int a2, unsigned __
   int v7; // r15d
   __int64 v8; // rdx
   __int64 v9; // rcx
-  void *v10; // rcx
+  unsigned __int16 *v10; // rcx
   int v12; // [rsp+20h] [rbp-30h]
   unsigned __int16 *v13; // [rsp+30h] [rbp-20h] BYREF
   __int64 v14; // [rsp+38h] [rbp-18h]
@@ -41,7 +41,7 @@ __int64 __fastcall ReplaceString(const unsigned __int16 *a1, int a2, unsigned __
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
   v14 = -1LL;
   v15 = -1LL;
-  v4 = _AllocStringWorker<CTCoAllocPolicy>(v9, v8, a1, v7, v12, &v13);
+  v4 = _AllocStringWorker<CTCoAllocPolicy>(v9, v8, a1, (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v7, v12, &v13);
   if ( v4 >= 0 )
   {
     v3 = v13;

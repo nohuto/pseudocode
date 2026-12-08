@@ -200,7 +200,7 @@ LABEL_47:
            1u,
            &GUID_PRM_DEVICE,
            PnpDriverObject,
-           ExpPrmNotifyInterfaceChange,
+           (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)ExpPrmNotifyInterfaceChange,
            0LL,
            &qword_140EFAD90);
 }

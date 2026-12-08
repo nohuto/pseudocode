@@ -22,7 +22,7 @@ __int64 __fastcall TxfOpenByNameInParentWithHandleCache(
         _QWORD *a8,
         _QWORD *a9)
 {
-  __int64 v9; // r15
+  PRTL_AVL_TABLE *v9; // r15
   _QWORD *v11; // rsi
   int v12; // ebx
   char *CachedHandleInTree; // rax
@@ -46,7 +46,7 @@ __int64 __fastcall TxfOpenByNameInParentWithHandleCache(
 
   v25 = a4;
   v26 = a3;
-  v9 = (__int64)a2;
+  v9 = a2;
   v23 = a2;
   v29 = a2;
   v27 = a6;
@@ -67,7 +67,7 @@ __int64 __fastcall TxfOpenByNameInParentWithHandleCache(
     v16 = (HANDLE *)(CachedHandleInTree + 8);
     v12 = TxfOpenByNameInParentWithHandle(
             a1,
-            v9,
+            (__int64)v9,
             v26,
             v25,
             a5,
@@ -93,13 +93,13 @@ __int64 __fastcall TxfOpenByNameInParentWithHandleCache(
       if ( v12 >= 0 )
       {
         *((_WORD *)v14 + 12) = (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)v15 + 24LL) + 184LL) + 176LL) & 0x10000000) != 0;
-        v9 = (__int64)v23;
+        v9 = v23;
       }
       else
       {
         ZwClose(*v16);
         *v16 = 0LL;
-        v9 = (__int64)v23;
+        v9 = v23;
         if ( *(_QWORD *)v15 )
         {
           *(_QWORD *)v15 = 0LL;
@@ -108,7 +108,7 @@ __int64 __fastcall TxfOpenByNameInParentWithHandleCache(
     }
     if ( v12 < 0 && v14 != &v30 )
     {
-      RtlDeleteElementGenericTableAvl(*(PRTL_AVL_TABLE *)(v9 + 216), Buffer);
+      RtlDeleteElementGenericTableAvl(v9[27], Buffer);
     }
     v11 = v24;
   }

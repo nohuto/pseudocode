@@ -154,7 +154,7 @@ __int64 __fastcall NvmeNamespaceScsiUnmapRequest(__int64 a1, __int64 a2, __int64
                       0LL,
                       v32,
                       a5,
-                      (__int64)&NvmeNamespaceCompleteNvmRequest,
+                      (__int64)NvmeNamespaceCompleteNvmRequest,
                       (__int64)v6);
               if ( v17 >= 0 )
               {

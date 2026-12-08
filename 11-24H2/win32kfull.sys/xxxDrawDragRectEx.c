@@ -48,13 +48,13 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
   __int64 v9; // rcx
   int v10; // r13d
   unsigned int v11; // r12d
-  struct tagRECT *v12; // rax
-  BOOL v13; // edi
+  RECT *v12; // rax
+  _BOOL8 v13; // rdi
   WPP_TRACE_CONTROL_BLOCK *v14; // rcx
   char v15; // al
   __int64 UserSessionState; // rax
   const char *v17; // rcx
-  struct tagRECT v18; // xmm0
+  RECT v18; // xmm0
   char v19; // al
   ULONG_PTR v20; // r12
   __int64 *v21; // r11
@@ -72,7 +72,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
   _DWORD *v33; // rdx
   int IsEnabledDeviceUsageNoInline; // eax
   struct tagWND *v35; // rcx
-  int ResizeLayoutSynchronizationType; // esi
+  __int64 v36; // rsi
   Gre::Base **v37; // rcx
   Gre::Base *v38; // rbx
   __int64 v39; // rax
@@ -128,10 +128,10 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
   char v89; // [rsp+80h] [rbp-80h]
   char v90; // [rsp+81h] [rbp-7Fh]
   char v91; // [rsp+84h] [rbp-7Ch]
-  int v92; // [rsp+84h] [rbp-7Ch]
+  BOOL v92; // [rsp+84h] [rbp-7Ch]
   BOOL v93; // [rsp+88h] [rbp-78h]
   int v94; // [rsp+8Ch] [rbp-74h] BYREF
-  RECT *v95; // [rsp+90h] [rbp-70h] BYREF
+  struct tagRECT *v95; // [rsp+90h] [rbp-70h] BYREF
   unsigned int v96; // [rsp+98h] [rbp-68h] BYREF
   int v97; // [rsp+9Ch] [rbp-64h]
   int v98; // [rsp+A0h] [rbp-60h]
@@ -172,7 +172,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
   {
     v93 = 0;
     v12 = lprcSrc2;
-    v13 = 0;
+    LODWORD(v13) = 0;
     if ( !lprcSrc2 )
     {
       v12 = v4;
@@ -217,7 +217,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
         v111.right - v111.left,
         v111.bottom - v111.top);
       v4 = v95;
-      v13 = 0;
+      LODWORD(v13) = 0;
     }
     if ( v10 >= 0 && v11 == 3 && (unsigned int)xxxDetectNewMonitor(a1, &v111) )
     {
@@ -226,7 +226,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
       v19 = v14[3].ReservedFlags & 0xF;
       *v4 = v111;
       v13 = v19 != 2;
-      v93 = v13;
+      v93 = v19 != 2;
       if ( lprcSrc2 )
       {
         *lprcSrc2 = v18;
@@ -286,7 +286,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, RECT *lprcSrc2, int a
           v65 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v62) + 21056) + 4960LL);
           v66 = **((_QWORD **)a1 + 2);
           v68 = W32GetUserSessionState(v67);
-          bMoveDevPreviewRect(*(Gre::Base **)(*(_QWORD *)(v68 + 44480) + 48LL), (__int64)&v110, v64, v66, v65);
+          bMoveDevPreviewRect(*(Gre::Base **)(*(_QWORD *)(v68 + 44480) + 48LL), &v110, v64, v66, v65);
         }
         else
         {
@@ -451,23 +451,19 @@ LABEL_115:
       v35 = (struct tagWND *)*((_QWORD *)a1 + 2);
       if ( IsEnabledDeviceUsageNoInline )
       {
-        ResizeLayoutSynchronizationType = GetResizeLayoutSynchronizationType((__int64)v35);
+        LODWORD(v36) = GetResizeLayoutSynchronizationType((__int64)v35);
+        v92 = v36;
       }
       else
       {
         v98 = DoesRequireResizeLayoutSynchronization(v35);
-        ResizeLayoutSynchronizationType = v98 != 0;
+        v36 = v98 != 0;
+        v92 = v98 != 0;
       }
-      v92 = ResizeLayoutSynchronizationType;
       v37 = (Gre::Base **)*((_QWORD *)a1 + 2);
       v38 = *v37;
       v39 = W32GetUserSessionState(v37);
-      v40 = GreWindowResizeStarted(
-              *(_QWORD *)(*(_QWORD *)(v39 + 44480) + 48LL),
-              v38,
-              ResizeLayoutSynchronizationType,
-              &v94,
-              (int *)&v96);
+      v40 = GreWindowResizeStarted(*(_QWORD *)(*(_QWORD *)(v39 + 44480) + 48LL), v38, v36, &v94, (int *)&v96);
       v41 = v94;
       if ( v40 && v94 )
       {
@@ -498,7 +494,7 @@ LABEL_115:
               *lprcSrc2 = *(RECT *)(v42 + 88);
               v45 = *((_QWORD *)a1 + 2);
             }
-            *v95 = *(RECT *)(*(_QWORD *)(v45 + 40) + 88LL);
+            *v95 = *(struct tagRECT *)(*(_QWORD *)(v45 + 40) + 88LL);
             *(_OWORD *)((char *)a1 + 120) = *(_OWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 40LL) + 88LL);
           }
         }
@@ -547,7 +543,7 @@ LABEL_88:
       {
         if ( v41 )
         {
-          v54 = v92 == 0;
+          v54 = !v92;
           goto LABEL_85;
         }
       }

@@ -44,7 +44,7 @@ LABEL_8:
   }
   v5 = 1;
 LABEL_5:
-  RtlAvlInsertNodeEx(&qword_140E34F30, (unsigned __int64)v4, v5, a1);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140E34F30, (unsigned __int64)v4, v5, a1);
   if ( v6 == 17 )
   {
     ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E34F28);

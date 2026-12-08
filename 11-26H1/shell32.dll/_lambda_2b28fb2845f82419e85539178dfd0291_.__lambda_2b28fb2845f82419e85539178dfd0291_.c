@@ -12,7 +12,7 @@ void __fastcall lambda_2b28fb2845f82419e85539178dfd0291_::__lambda_2b28fb2845f82
 {
   std::_Ref_count_base *v2; // rcx
 
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)(a1 + 16));
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 16));
   v2 = *(std::_Ref_count_base **)(a1 + 8);
   if ( v2 )
   {

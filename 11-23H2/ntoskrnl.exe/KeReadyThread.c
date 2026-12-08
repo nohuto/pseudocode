@@ -9,14 +9,14 @@
 
 char __fastcall KeReadyThread(ULONG_PTR a1)
 {
-  __int64 v1; // r10
+  _KPROCESS *v1; // r10
   char result; // al
   unsigned __int8 CurrentIrql; // dl
   _DWORD *SchedulerAssist; // r11
   __int64 v6; // rax
 
-  v1 = *(_QWORD *)(a1 + 184);
-  if ( (*(_DWORD *)(v1 + 840) & 7) == 0 )
+  v1 = *(_KPROCESS **)(a1 + 184);
+  if ( (v1->StackCount.Value & 7) == 0 )
   {
     return KiFastReadyThread(a1);
   }
@@ -32,7 +32,7 @@ char __fastcall KeReadyThread(ULONG_PTR a1)
     }
     SchedulerAssist[5] |= v6;
   }
-  result = KiInSwapSingleProcess(a1, v1, CurrentIrql);
+  result = KiInSwapSingleProcess((struct _KTHREAD *)a1, v1, CurrentIrql);
   if ( !result )
   {
     return KiFastReadyThread(a1);

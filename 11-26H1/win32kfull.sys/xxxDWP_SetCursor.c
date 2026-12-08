@@ -19,10 +19,10 @@
 __int64 __fastcall xxxDWP_SetCursor(struct tagWND *a1, _QWORD *a2, int a3, int a4)
 {
   _QWORD *v6; // rbp
-  __int64 v8; // rax
+  _SLIST_HEADER **v8; // rax
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rbx
+  _SLIST_HEADER **v10; // r8
+  _SLIST_HEADER **v11; // rbx
   __int64 v12; // rdx
   __int64 v13; // rcx
   __int64 v14; // rdx
@@ -110,7 +110,7 @@ LABEL_37:
 LABEL_10:
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0xC0) == 0x40 )
   {
-    v8 = *((_QWORD *)a1 + 13);
+    v8 = (_SLIST_HEADER **)*((_QWORD *)a1 + 13);
   }
   else
   {
@@ -123,7 +123,7 @@ LABEL_10:
     a2 = *(_QWORD **)(v9 + 8);
     if ( a2 )
     {
-      v10 = a2[3];
+      v10 = (_SLIST_HEADER **)a2[3];
     }
   }
   v11 = 0LL;
@@ -217,9 +217,9 @@ LABEL_44:
   v23 = PtiCurrent();
   BugCheckParameter3[0] = *((_QWORD *)v23 + 56);
   *((_QWORD *)v23 + 56) = BugCheckParameter3;
-  BugCheckParameter3[1] = v11;
-  HMLockObject(v11);
-  if ( !xxxSendMessage(v11, 32LL, v6, (unsigned __int16)a3 | ((unsigned __int16)a4 << 16)) )
+  BugCheckParameter3[1] = (ULONG_PTR)v11;
+  HMLockObject((__int64)v11);
+  if ( !xxxSendMessage(v11, 32LL, (unsigned __int64)v6, (void **)((unsigned __int16)a3 | ((unsigned __int16)a4 << 16))) )
   {
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v24);
     goto LABEL_18;

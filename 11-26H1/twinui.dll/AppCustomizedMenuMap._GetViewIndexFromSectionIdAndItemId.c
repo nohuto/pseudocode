@@ -130,6 +130,6 @@ bool __fastcall AppCustomizedMenuMap::_GetViewIndexFromSectionIdAndItemId(
       *a5 = v25 + v24;
     }
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v32);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v32);
   return v11;
 }

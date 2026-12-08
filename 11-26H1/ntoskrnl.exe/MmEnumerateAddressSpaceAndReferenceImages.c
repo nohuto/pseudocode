@@ -24,74 +24,77 @@
 
 PVOID __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS, char a2)
 {
-  PVOID v4; // rdi
-  int v5; // ecx
-  int v6; // edx
+  struct _KLOCK_ENTRIES *v2; // r9
+  __int64 v3; // r8
+  void *v5; // rdi
+  int v6; // ecx
+  int v7; // edx
   struct _KTHREAD *CurrentThread; // r12
-  unsigned int v8; // ebp
+  unsigned int v9; // ebp
   struct _LIST_ENTRY *Blink; // rbx
   int CurrentProcessorColor; // eax
   PVOID PoolMm; // rax
-  _QWORD *v12; // rcx
-  __int64 v13; // rsi
-  _QWORD *v14; // rdi
-  _QWORD *v15; // rax
-  __int64 v16; // r14
-  _QWORD *v17; // rbx
-  _QWORD *v18; // rax
+  _QWORD *v13; // rcx
+  __int64 v14; // rsi
+  _QWORD *v15; // rdi
+  _QWORD *v16; // rax
+  __int64 v17; // r14
+  _QWORD *v18; // rbx
+  _QWORD *v19; // rax
   unsigned __int64 VadFlags; // r15
-  __int64 v20; // rcx
   __int64 v21; // rcx
-  int v22; // eax
-  __int64 v23; // r12
-  __int64 v24; // rcx
-  __int64 v25; // r9
-  __int64 v26; // rbp
+  __int64 v22; // rcx
+  int v23; // eax
+  __int64 v24; // r12
+  __int64 v25; // rcx
+  __int64 v26; // r9
+  __int64 v27; // rbp
   __int64 VadFlags2; // rbx
-  signed __int64 v28; // rax
-  unsigned __int64 v29; // r8
-  unsigned __int64 v30; // rax
-  unsigned __int64 v31; // rbp
-  unsigned __int64 v33; // rdx
-  int v34; // eax
-  unsigned __int64 v35; // rax
+  signed __int64 v29; // rax
+  unsigned __int64 v30; // r8
+  unsigned __int64 v31; // rax
+  unsigned __int64 v32; // rbp
+  unsigned __int64 v34; // rdx
+  int v35; // eax
+  unsigned __int64 v36; // rax
   unsigned __int64 LockedVadEvent; // rax
-  __int64 v37; // r9
-  int v38; // [rsp+20h] [rbp-A8h]
-  unsigned int v39; // [rsp+24h] [rbp-A4h]
-  int v40; // [rsp+28h] [rbp-A0h]
-  int v41; // [rsp+2Ch] [rbp-9Ch]
-  struct _KTHREAD *v42; // [rsp+30h] [rbp-98h]
-  PVOID v43; // [rsp+40h] [rbp-88h]
+  __int64 v38; // r9
+  int v39; // [rsp+20h] [rbp-A8h]
+  unsigned int v40; // [rsp+24h] [rbp-A4h]
+  int v41; // [rsp+28h] [rbp-A0h]
+  int v42; // [rsp+2Ch] [rbp-9Ch]
+  struct _KTHREAD *v43; // [rsp+30h] [rbp-98h]
+  PVOID v44; // [rsp+40h] [rbp-88h]
   _KAPC_STATE ApcState; // [rsp+48h] [rbp-80h] BYREF
 
-  v4 = 0LL;
-  v5 = a2 & 1;
+  v3 = (unsigned int)a2;
+  v5 = 0LL;
+  v6 = a2 & 1;
   memset(&ApcState, 0, 32);
-  v6 = v5 | 2;
-  if ( (a2 & 2) == 0 )
+  v7 = v6 | 2;
+  if ( (v3 & 2) == 0 )
   {
-    v6 = v5;
+    v7 = v6;
   }
   *(_OWORD *)&ApcState.Process = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v8 = v6 | 4;
-  v42 = CurrentThread;
-  if ( (a2 & 4) == 0 )
+  v9 = v7 | 4;
+  v43 = CurrentThread;
+  if ( (v3 & 4) == 0 )
   {
-    v8 = v6;
+    v9 = v7;
   }
-  v39 = v8;
+  v40 = v9;
   if ( CurrentThread->ApcState.Process == PROCESS )
   {
-    v40 = 0;
+    v41 = 0;
   }
   else
   {
     KeStackAttachProcess(PROCESS, &ApcState);
-    v40 = 1;
+    v41 = 1;
   }
-  LOCK_ADDRESS_SPACE_SHARED(CurrentThread, PROCESS);
+  LOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, (__int64)PROCESS, v3, v2);
   Blink = PROCESS[3].Header.WaitListHead.Blink;
   if ( Blink )
   {
@@ -99,56 +102,56 @@ PVOID __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS, c
     {
       CurrentProcessorColor = MmGetCurrentProcessorColor();
       PoolMm = ExAllocatePoolMm(256LL, 48LL * (_QWORD)Blink + 48, 808546381LL, CurrentProcessorColor | 0x80000000);
-      v43 = PoolMm;
-      v4 = PoolMm;
+      v44 = PoolMm;
+      v5 = PoolMm;
       if ( PoolMm )
       {
-        v12 = *(_QWORD **)&PROCESS[3].Header.Lock;
-        v13 = (__int64)PoolMm;
-        v14 = 0LL;
-        while ( v12 )
+        v13 = *(_QWORD **)&PROCESS[3].Header.Lock;
+        v14 = (__int64)PoolMm;
+        v15 = 0LL;
+        while ( v13 )
         {
-          v14 = v12;
-          v12 = (_QWORD *)*v12;
+          v15 = v13;
+          v13 = (_QWORD *)*v13;
         }
-        if ( v14 )
+        if ( v15 )
         {
-          v41 = v8 & 1;
-          v38 = v8 & 2;
+          v42 = v9 & 1;
+          v39 = v9 & 2;
           while ( 1 )
           {
-            v15 = (_QWORD *)v14[1];
-            v16 = (__int64)v14;
-            v17 = v14;
-            if ( v15 )
+            v16 = (_QWORD *)v15[1];
+            v17 = (__int64)v15;
+            v18 = v15;
+            if ( v16 )
             {
-              v14 = (_QWORD *)v14[1];
-              if ( *v15 )
+              v15 = (_QWORD *)v15[1];
+              if ( *v16 )
               {
                 do
                 {
-                  v14 = (_QWORD *)*v14;
+                  v15 = (_QWORD *)*v15;
                 }
-                while ( *v14 );
+                while ( *v15 );
               }
             }
             else
             {
               do
               {
-                v18 = v14;
-                v14 = (_QWORD *)(v14[2] & 0xFFFFFFFFFFFFFFFCuLL);
+                v19 = v15;
+                v15 = (_QWORD *)(v15[2] & 0xFFFFFFFFFFFFFFFCuLL);
               }
-              while ( v14 && (_QWORD *)*v14 != v18 );
+              while ( v15 && (_QWORD *)*v15 != v19 );
             }
-            MiLockVadShared((__int64)CurrentThread, v16);
-            VadFlags = (unsigned int)MiReadVadFlags(v16);
-            if ( (unsigned int)MiVadDeleted(v20) )
+            MiLockVadShared((__int64)CurrentThread, v17);
+            VadFlags = (unsigned int)MiReadVadFlags(v17);
+            if ( (unsigned int)MiVadDeleted(v21) )
             {
               goto LABEL_37;
             }
-            v22 = VadFlags & 0x1C;
-            if ( v22 == 4 )
+            v23 = VadFlags & 0x1C;
+            if ( v23 == 4 )
             {
               goto LABEL_37;
             }
@@ -156,90 +159,90 @@ PVOID __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS, c
             {
               break;
             }
-            if ( v22 == 8 && (VadFlags & 0x3E0) == 0xE0 && v41 )
+            if ( v23 == 8 && (VadFlags & 0x3E0) == 0xE0 && v42 )
             {
-              v23 = *(_QWORD *)v17[10];
-              if ( MiVadMapsLargeImage(v16) )
+              v24 = *(_QWORD *)v18[10];
+              if ( MiVadMapsLargeImage(v17) )
               {
-                LockedVadEvent = MiLocateLockedVadEvent(v24, 0x10u);
-                v26 = v37 + ((unsigned __int64)*(unsigned __int8 *)(LockedVadEvent + 24) << 16);
+                LockedVadEvent = MiLocateLockedVadEvent(v25, 0x10u);
+                v27 = v38 + ((unsigned __int64)*(unsigned __int8 *)(LockedVadEvent + 24) << 16);
               }
               else
               {
-                v26 = v25;
+                v27 = v26;
               }
-              VadFlags2 = (unsigned int)MiReadVadFlags2(v16);
-              v28 = _InterlockedCompareExchange64((volatile signed __int64 *)(*(_QWORD *)v23 + 24LL), -1LL, -1LL);
-              *(_QWORD *)(v13 + 24) = v29;
-              v30 = (v28 + 4095) & 0xFFFFFFFFFFFFF000uLL;
-              if ( v29 > v30 )
+              VadFlags2 = (unsigned int)MiReadVadFlags2(v17);
+              v29 = _InterlockedCompareExchange64((volatile signed __int64 *)(*(_QWORD *)v24 + 24LL), -1LL, -1LL);
+              *(_QWORD *)(v14 + 24) = v30;
+              v31 = (v29 + 4095) & 0xFFFFFFFFFFFFF000uLL;
+              if ( v30 > v31 )
               {
-                *(_QWORD *)(v13 + 24) = v30;
+                *(_QWORD *)(v14 + 24) = v31;
               }
-              *(_QWORD *)v13 = MiReferenceControlAreaFile(v23);
-              *(_QWORD *)(v13 + 8) = v26;
-              *(_QWORD *)(v13 + 16) = *(_QWORD *)(*(_QWORD *)v23 + 32LL);
-              *(_DWORD *)(v13 + 40) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v23 + 56LL) + 60LL);
+              *(_QWORD *)v14 = MiReferenceControlAreaFile(v24);
+              *(_QWORD *)(v14 + 8) = v27;
+              *(_QWORD *)(v14 + 16) = *(_QWORD *)(*(_QWORD *)v24 + 32LL);
+              *(_DWORD *)(v14 + 40) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v24 + 56LL) + 60LL);
               if ( (VadFlags2 & 8) != 0 )
               {
-                v31 = v26 & 0xFFFFFFFFFFFFE3FFuLL;
+                v32 = v27 & 0xFFFFFFFFFFFFE3FFuLL;
               }
               else
               {
-                v31 = ((unsigned __int64)(*(_BYTE *)(*(_QWORD *)v23 + 15LL) & 0xF0) << 6) ^ (((*(_BYTE *)(*(_QWORD *)v23 + 15LL) & 0xF0 ^ (unsigned __int64)*(unsigned __int8 *)(*(_QWORD *)v23 + 15LL)) << 6) ^ (*(_QWORD *)(v13 + 8) ^ ((unsigned __int64)*(unsigned __int8 *)(*(_QWORD *)v23 + 15LL) << 6)) & 0xFFFFFFFFFFFFFC3FuLL) & 0xFFFFFFFFFFFFE3FFuLL;
+                v32 = ((unsigned __int64)(*(_BYTE *)(*(_QWORD *)v24 + 15LL) & 0xF0) << 6) ^ (((*(_BYTE *)(*(_QWORD *)v24 + 15LL) & 0xF0 ^ (unsigned __int64)*(unsigned __int8 *)(*(_QWORD *)v24 + 15LL)) << 6) ^ (*(_QWORD *)(v14 + 8) ^ ((unsigned __int64)*(unsigned __int8 *)(*(_QWORD *)v24 + 15LL) << 6)) & 0xFFFFFFFFFFFFFC3FuLL) & 0xFFFFFFFFFFFFE3FFuLL;
               }
-              CurrentThread = v42;
-              *(_QWORD *)(v13 + 8) = v31;
-              if ( v38 )
+              CurrentThread = v43;
+              *(_QWORD *)(v14 + 8) = v32;
+              if ( v39 )
               {
-                *(_QWORD *)(v13 + 8) = (VadFlags >> 4) & 0xFFFFFFFFFFFFFFELL ^ (VadFlags2 ^ (v31 ^ VadFlags2) & 0xFFFFFFFFFFFFFFFEuLL ^ (VadFlags >> 4) & 0xFFFFFFFFFFFFFFELL) & 0xFFFFFFFFFFFFFFC1uLL;
-                *(_QWORD *)(v13 + 32) = (*(unsigned int *)(v16 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v16 + 34) << 32)) << 12;
+                *(_QWORD *)(v14 + 8) = (VadFlags >> 4) & 0xFFFFFFFFFFFFFFELL ^ (VadFlags2 ^ (v32 ^ VadFlags2) & 0xFFFFFFFFFFFFFFFEuLL ^ (VadFlags >> 4) & 0xFFFFFFFFFFFFFFELL) & 0xFFFFFFFFFFFFFFC1uLL;
+                *(_QWORD *)(v14 + 32) = (*(unsigned int *)(v17 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v17 + 34) << 32)) << 12;
               }
-              v8 = v39;
+              v9 = v40;
               goto LABEL_36;
             }
-            if ( !v38 )
+            if ( !v39 )
             {
               goto LABEL_37;
             }
-            MiFillMapFileInfo(v21, v13);
-            v35 = *(_QWORD *)v13 & 0xFFFFFFFFFFFFFFFCuLL | 1;
+            MiFillMapFileInfo(v22, v14);
+            v36 = *(_QWORD *)v14 & 0xFFFFFFFFFFFFFFFCuLL | 1;
 LABEL_55:
-            *(_QWORD *)v13 = v35;
+            *(_QWORD *)v14 = v36;
 LABEL_36:
-            v13 += 48LL;
+            v14 += 48LL;
 LABEL_37:
-            MiUnlockVadShared((__int64)CurrentThread, v16);
-            if ( !v14 )
+            MiUnlockVadShared((__int64)CurrentThread, v17);
+            if ( !v15 )
             {
               goto LABEL_38;
             }
           }
-          if ( v8 < 4 )
+          if ( v9 < 4 )
           {
             goto LABEL_37;
           }
-          *(_QWORD *)v13 = (*(unsigned int *)(v16 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v16 + 32) << 32)) << 12;
-          *(_QWORD *)(v13 + 8) = (((*((unsigned int *)v17 + 7) | ((unsigned __int64)*(unsigned __int8 *)(v16 + 33) << 32))
-                                 - (*(unsigned int *)(v16 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v16 + 32) << 32))) << 12)
+          *(_QWORD *)v14 = (*(unsigned int *)(v17 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v17 + 32) << 32)) << 12;
+          *(_QWORD *)(v14 + 8) = (((*((unsigned int *)v18 + 7) | ((unsigned __int64)*(unsigned __int8 *)(v17 + 33) << 32))
+                                 - (*(unsigned int *)(v17 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v17 + 32) << 32))) << 12)
                                + 4096;
-          if ( (*(unsigned int *)(v16 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v16 + 34) << 32)) >= 0x7FFFFFFFDLL )
+          if ( (*(unsigned int *)(v17 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v17 + 34) << 32)) >= 0x7FFFFFFFDLL )
           {
-            v33 = 0LL;
+            v34 = 0LL;
           }
           else
           {
-            v33 = (*(unsigned int *)(v16 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v16 + 34) << 32)) << 12;
+            v34 = (*(unsigned int *)(v17 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v17 + 34) << 32)) << 12;
           }
-          *(_QWORD *)(v13 + 24) = v33;
-          *(_DWORD *)(v13 + 16) = PROCESS[1].Header.WaitListHead.Flink;
-          *(_DWORD *)(v13 + 20) = 0x2000;
+          *(_QWORD *)(v14 + 24) = v34;
+          *(_DWORD *)(v14 + 16) = PROCESS[1].Header.WaitListHead.Flink;
+          *(_DWORD *)(v14 + 20) = 0x2000;
           if ( (((unsigned int)VadFlags >> 2) & 7) == 3 )
           {
             if ( (VadFlags & 0x800000) == 0 )
             {
-              *(_DWORD *)(v13 + 20) = 4202496;
-              v34 = 6299648;
+              *(_DWORD *)(v14 + 20) = 4202496;
+              v35 = 6299648;
               goto LABEL_50;
             }
           }
@@ -247,36 +250,36 @@ LABEL_37:
           {
             if ( (((unsigned int)VadFlags >> 2) & 7) == 4 )
             {
-              *(_DWORD *)(v13 + 20) = 8396800;
-              v34 = 10493952;
+              *(_DWORD *)(v14 + 20) = 8396800;
+              v35 = 10493952;
               goto LABEL_50;
             }
             if ( (VadFlags & 0x200000) != 0 || (VadFlags & 0x40000) != 0 )
             {
-              *(_DWORD *)(v13 + 20) = 536879104;
-              v34 = 538976256;
+              *(_DWORD *)(v14 + 20) = 536879104;
+              v35 = 538976256;
               goto LABEL_50;
             }
           }
-          v34 = 2105344;
+          v35 = 2105344;
 LABEL_50:
           if ( (VadFlags & 0x180000) == 0x180000 )
           {
-            *(_DWORD *)(v13 + 20) = v34;
+            *(_DWORD *)(v14 + 20) = v35;
           }
-          v35 = *(_QWORD *)v13 & 0xFFFFFFFFFFFFFFFCuLL | 2;
+          v36 = *(_QWORD *)v14 & 0xFFFFFFFFFFFFFFFCuLL | 2;
           goto LABEL_55;
         }
 LABEL_38:
-        v4 = v43;
-        *(_QWORD *)v13 = 0LL;
+        v5 = v44;
+        *(_QWORD *)v14 = 0LL;
       }
     }
   }
   UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, (__int64)PROCESS);
-  if ( v40 )
+  if ( v41 )
   {
     KiUnstackDetachProcess((__int64)&ApcState, 0);
   }
-  return v4;
+  return v5;
 }

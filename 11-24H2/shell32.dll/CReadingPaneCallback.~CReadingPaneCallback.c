@@ -12,5 +12,5 @@ void __fastcall CReadingPaneCallback::~CReadingPaneCallback(CReadingPaneCallback
 {
   wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>((volatile signed __int32 **)this + 6);
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
 }

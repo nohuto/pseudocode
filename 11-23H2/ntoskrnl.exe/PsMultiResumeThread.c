@@ -32,7 +32,7 @@ __int64 __fastcall PsMultiResumeThread(__int64 a1, unsigned int *a2, unsigned in
     }
     if ( (*(_DWORD *)(v9 + 2172) & 0x100000) != 0 )
     {
-      EtwTiLogSuspendResumeThread(0, (__int64)CurrentThread, a1, 0);
+      EtwTiLogSuspendResumeThread(0, CurrentThread, a1, 0);
     }
   }
   if ( a2 )

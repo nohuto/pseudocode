@@ -16,5 +16,5 @@ NTSTATUS __stdcall NtOpenProcess(
   char PreviousMode; // [rsp+20h] [rbp-18h]
 
   PreviousMode = KeGetCurrentThread()->PreviousMode;
-  return PsOpenProcess(ProcessHandle, DesiredAccess, (__int64)ObjectAttributes, ClientId, PreviousMode, PreviousMode);
+  return PsOpenProcess(ProcessHandle, DesiredAccess, ObjectAttributes, ClientId, PreviousMode, PreviousMode);
 }

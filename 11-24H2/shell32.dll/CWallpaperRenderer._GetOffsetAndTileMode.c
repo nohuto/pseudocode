@@ -9,8 +9,8 @@
 
 void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3,
+        RECT *a2,
+        RECT *a3,
         int a4,
         char a5,
         int *a6,
@@ -26,8 +26,8 @@ void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
   int v16; // r9d
   tagRECT v17; // [rsp+20h] [rbp-38h] BYREF
 
-  SystemMetrics = a2[2] - *a2;
-  v10 = a2[3] - a2[1];
+  SystemMetrics = a2->right - a2->left;
+  v10 = a2->bottom - a2->top;
   v11 = 2;
   v17 = 0LL;
   if ( a4 == 5 )
@@ -56,23 +56,23 @@ void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
     v16 = v15 - 2;
     if ( !v16 )
     {
-      *a6 = (SystemMetrics - *(_DWORD *)(a3 + 4)) / 2;
-      *a7 = (v10 - *(_DWORD *)(a3 + 8)) / 3;
+      *a6 = (SystemMetrics - a3->top) / 2;
+      *a7 = (v10 - a3->right) / 3;
       return;
     }
     if ( v16 != 1 )
     {
-      *a6 = (SystemMetrics - *(_DWORD *)(a3 + 4)) / 2;
-      *a7 = (v10 - *(_DWORD *)(a3 + 8)) / 2;
+      *a6 = (SystemMetrics - a3->top) / 2;
+      *a7 = (v10 - a3->right) / 2;
       return;
     }
   }
-  *a6 = (SystemMetrics - *(_DWORD *)(a3 + 4)) / 2;
+  *a6 = (SystemMetrics - a3->top) / 2;
   if ( a5 || *(_DWORD *)(a1 + 24) != 3 )
   {
     v11 = 3;
   }
-  *a7 = (v10 - *(_DWORD *)(a3 + 8)) / v11;
+  *a7 = (v10 - a3->right) / v11;
   if ( *(_DWORD *)(a1 + 24) == 3 && *(_QWORD *)(a1 + 16) )
   {
     *a6 += v17.left;

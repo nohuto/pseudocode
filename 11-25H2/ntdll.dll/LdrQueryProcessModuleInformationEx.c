@@ -21,7 +21,7 @@
 __int64 __fastcall LdrQueryProcessModuleInformationEx(
         __int64 *a1,
         __int64 a2,
-        _DWORD *a3,
+        PRTL_PROCESS_MODULES a3,
         unsigned int a4,
         unsigned int *a5)
 {
@@ -39,7 +39,7 @@ __int64 __fastcall LdrQueryProcessModuleInformationEx(
   unsigned int v17; // ecx
   int (__fastcall *v18)(__int64 *, __int64, char *, void *, char); // rax
   int ModuleInfoFromLdrEntry; // eax
-  __int64 v20; // rdx
+  RTL_PROCESS_MODULE_INFORMATION *v20; // rdx
   __int64 v21; // rcx
   __int64 (__fastcall *v22)(__int64, void *, void *); // rax
   int v23; // eax
@@ -49,12 +49,12 @@ __int64 __fastcall LdrQueryProcessModuleInformationEx(
   char *v28; // [rsp+40h] [rbp-88h] BYREF
   char *v29; // [rsp+48h] [rbp-80h] BYREF
   void *v30; // [rsp+50h] [rbp-78h] BYREF
-  _DWORD *v31; // [rsp+58h] [rbp-70h]
+  RTL_PROCESS_MODULE_INFORMATION *Modules; // [rsp+58h] [rbp-70h]
   int v32; // [rsp+60h] [rbp-68h]
   __int64 v33; // [rsp+68h] [rbp-60h]
   unsigned __int64 v34; // [rsp+70h] [rbp-58h]
   int v35; // [rsp+78h] [rbp-50h]
-  __int64 v36; // [rsp+80h] [rbp-48h]
+  RTL_PROCESS_MODULE_INFORMATION *v36; // [rsp+80h] [rbp-48h]
   __int64 *v37; // [rsp+D0h] [rbp+8h]
 
   v37 = a1;
@@ -64,14 +64,14 @@ __int64 __fastcall LdrQueryProcessModuleInformationEx(
   v30 = 0LL;
   if ( a4 >= 8 )
   {
-    *a3 = 0;
-    v31 = a3 + 2;
+    a3->NumberOfModules = 0;
+    Modules = a3->Modules;
     v27 = 0;
   }
   else
   {
     v27 = -1073741820;
-    v31 = 0LL;
+    Modules = 0LL;
   }
   if ( !a1 || (v7 = a2 & 2, (a2 & 2) != 0) )
   {
@@ -178,32 +178,32 @@ __int64 __fastcall LdrQueryProcessModuleInformationEx(
             v18 = (int (__fastcall *)(__int64 *, __int64, char *, void *, char))*(&funcs_1800A4FDC + 5 * i);
             if ( v18 == LdrQueryModuleInfoFromLdrEntry )
             {
-              ModuleInfoFromLdrEntry = LdrQueryModuleInfoFromLdrEntry(v37, (__int64)v31, v28, v30, a2);
+              ModuleInfoFromLdrEntry = LdrQueryModuleInfoFromLdrEntry(v37, (__int64)Modules, v28, v30, a2);
             }
             else
             {
-              ModuleInfoFromLdrEntry = v18(v37, (__int64)v31, v28, v30, a2);
+              ModuleInfoFromLdrEntry = v18(v37, (__int64)Modules, v28, v30, a2);
             }
             if ( ModuleInfoFromLdrEntry < 0 )
             {
               v27 = ModuleInfoFromLdrEntry;
               goto LABEL_48;
             }
-            v20 = (__int64)v31;
-            if ( !*((_QWORD *)v31 + 2) )
+            v20 = Modules;
+            if ( !Modules->ImageBase )
             {
               v10 = 0;
             }
             v32 = v10;
-            v21 = 296LL * v10;
-            v31 = (_DWORD *)((char *)v31 + v21);
-            v36 = v21 + v20;
+            v21 = v10;
+            Modules = (RTL_PROCESS_MODULE_INFORMATION *)((char *)Modules + v21 * 296);
+            v36 = &v20[v21];
             v16 = v28;
             v17 = a4;
           }
           if ( a3 && v17 >= 0x130 )
           {
-            *a3 += v10;
+            a3->NumberOfModules += v10;
           }
           v22 = (__int64 (__fastcall *)(__int64, void *, void *))*(&funcs_1800A4F35 + 5 * i);
           if ( v22 == LdrQueryNextListEntry )

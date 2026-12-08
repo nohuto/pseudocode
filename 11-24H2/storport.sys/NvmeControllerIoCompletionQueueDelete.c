@@ -11,13 +11,13 @@
 __int64 __fastcall NvmeControllerIoCompletionQueueDelete(_SLIST_HEADER *SystemArgument2, __int16 a2)
 {
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
-  __int64 v5; // rdi
+  _IRP *v5; // rdi
   _IRP *v7; // rdx
   __int64 QuadPart; // rax
   unsigned int v9; // ebx
 
   ExtendedCommand = NvmeControllerGetExtendedCommand(SystemArgument2);
-  v5 = (__int64)ExtendedCommand;
+  v5 = (_IRP *)ExtendedCommand;
   if ( !ExtendedCommand )
   {
     return 3221225626LL;

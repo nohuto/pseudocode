@@ -16,7 +16,7 @@
 char __fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
         __int64 *a1,
         _QWORD *a2,
-        _QWORD *a3)
+        struct IInspectableVtbl *a3)
 {
   __int64 v5; // rcx
   signed int v6; // eax
@@ -36,7 +36,11 @@ char __fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::
     v5 = v9;
   }
   v8 = v5;
-  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _BYTE *))(*(_QWORD *)v5 + 80LL))(v5, *a2, *a3, v10);
+  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), _BYTE *))(*(_QWORD *)v5 + 80LL))(
+         v5,
+         *a2,
+         a3->QueryInterface,
+         v10);
   if ( v6 < 0 )
   {
     winrt::throw_hresult(v6);

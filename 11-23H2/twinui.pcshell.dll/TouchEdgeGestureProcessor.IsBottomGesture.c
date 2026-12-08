@@ -78,7 +78,7 @@ bool __fastcall TouchEdgeGestureProcessor::IsBottomGesture(
   v14 = !v11 && !v12;
   if ( *(_QWORD *)v16 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v16);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v16);
   }
   return v14;
 }

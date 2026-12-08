@@ -27,16 +27,16 @@ __int64 __fastcall HalBuildMdlFromScatterGatherListV2(__int64 a1, unsigned int *
   struct _MDL *v21; // rax
   int v22; // eax
   struct _MDL *v23; // r9
-  int v24; // r11d
+  unsigned int v24; // r11d
   struct _MDL *v25; // r14
-  char v26; // cl
+  char j; // cl
   unsigned __int64 v27; // r10
   __int64 v28; // rsi
   struct _MDL *v29; // rdx
-  unsigned __int64 j; // r8
+  unsigned __int64 k; // r8
   struct _MDL *Mdl; // rax
   struct _MDL *Next; // rbx
-  int v33; // [rsp+30h] [rbp-48h]
+  unsigned int v33; // [rsp+30h] [rbp-48h]
   unsigned int v34; // [rsp+34h] [rbp-44h]
   unsigned int v35; // [rsp+38h] [rbp-40h]
   unsigned int v36; // [rsp+90h] [rbp+18h]
@@ -141,31 +141,25 @@ LABEL_31:
     v23 = v10 + 1;
     v24 = *a2;
     v25 = v10;
-    v26 = 1;
-    if ( *a2 )
+    for ( j = 1; v24; --v24 )
     {
-      do
+      v27 = *(_QWORD *)v8;
+      v28 = v8[2];
+      if ( !j && (v22 || (v27 & 0xFFF) != 0) )
       {
-        v27 = *(_QWORD *)v8;
-        v28 = v8[2];
-        if ( !v26 && (v22 || (v27 & 0xFFF) != 0) )
-        {
-          v25 = v25->Next;
-          v23 = v25 + 1;
-        }
-        v29 = (struct _MDL *)(v27 >> 12);
-        for ( j = ((*(_QWORD *)v8 & 0xFFFuLL) + v28 + 4095) >> 12; (_DWORD)j; LODWORD(j) = j - 1 )
-        {
-          v23->Next = v29;
-          v23 = (struct _MDL *)((char *)v23 + 8);
-          v29 = (struct _MDL *)((char *)v29 + 1);
-        }
-        v26 = 0;
-        v22 = (v27 + v28) & 0xFFF;
-        v8 += 6;
-        --v24;
+        v25 = v25->Next;
+        v23 = v25 + 1;
       }
-      while ( v24 );
+      v29 = (struct _MDL *)(v27 >> 12);
+      for ( k = ((*(_QWORD *)v8 & 0xFFFuLL) + v28 + 4095) >> 12; (_DWORD)k; LODWORD(k) = k - 1 )
+      {
+        v23->Next = v29;
+        v23 = (struct _MDL *)((char *)v23 + 8);
+        v29 = (struct _MDL *)((char *)v29 + 1);
+      }
+      j = 0;
+      v22 = (v27 + v28) & 0xFFF;
+      v8 += 6;
     }
     *a4 = v10;
     if ( v6 )

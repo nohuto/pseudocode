@@ -43,5 +43,5 @@ void __fastcall CRichPreviewBackgroundThreadData::~CRichPreviewBackgroundThreadD
   }
   *((_BYTE *)this + 136) = 0;
   DestroyWindow(*((HWND *)this + 7));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
 }

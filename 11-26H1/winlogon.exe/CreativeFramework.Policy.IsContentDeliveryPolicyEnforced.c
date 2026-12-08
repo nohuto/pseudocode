@@ -4168,7 +4168,7 @@ LABEL_1603:
     }
     dword_1400E0D60 = v75;
     v1257 = 0LL;
-    ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+    ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
     if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
     {
       goto LABEL_1231;

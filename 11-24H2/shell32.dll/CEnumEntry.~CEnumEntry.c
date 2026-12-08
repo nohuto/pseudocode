@@ -18,5 +18,5 @@ void __fastcall CEnumEntry::~CEnumEntry(CEnumEntry *this)
   {
     CTravelLog::Release(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
 }

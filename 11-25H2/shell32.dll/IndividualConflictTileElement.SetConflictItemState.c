@@ -16,10 +16,10 @@ __int64 __fastcall IndividualConflictTileElement::SetConflictItemState(__int64 a
   __int64 v9; // rbx
 
   v4 = a2;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x18u,
       (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
       *(_DWORD *)(a1 + 296),

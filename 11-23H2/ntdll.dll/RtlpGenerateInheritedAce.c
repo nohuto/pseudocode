@@ -98,7 +98,7 @@ __int64 __fastcall RtlpGenerateInheritedAce(
   v18 = v30;
   if ( !v27 && v30 )
   {
-    if ( RtlpIsDuplicateAce((__int64)Acl, v17) )
+    if ( RtlpIsDuplicateAce(Acl, v17) )
     {
       v16 = v30;
       v20 = (void *)v17;
@@ -154,7 +154,7 @@ LABEL_9:
       if ( a3 )
       {
         *(_BYTE *)(v31[0] + 1) |= 0x10u;
-        if ( RtlpIsDuplicateAce((__int64)Acl, v31[0]) )
+        if ( RtlpIsDuplicateAce(Acl, v31[0]) )
         {
           --Acl->AceCount;
           v26 = Src[1];

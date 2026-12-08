@@ -27,7 +27,7 @@ void __fastcall CServiceModule::_RemovePenProcessesWorker(CServiceModule *this, 
 {
   char v4; // bl
   char v6; // r12
-  struct _GUID *v7; // r10
+  WPP_TRACE_CONTROL_BLOCK *v7; // r10
   __int64 v8; // rcx
   char v9; // r15
   int v10; // r13d
@@ -46,7 +46,7 @@ void __fastcall CServiceModule::_RemovePenProcessesWorker(CServiceModule *this, 
   int v25; // [rsp+30h] [rbp-58h]
   char v26; // [rsp+34h] [rbp-54h]
   int v27; // [rsp+90h] [rbp+8h]
-  BOOL v28; // [rsp+98h] [rbp+10h] BYREF
+  int v28; // [rsp+98h] [rbp+10h] BYREF
   int v29; // [rsp+A0h] [rbp+18h]
   unsigned int v30; // [rsp+A8h] [rbp+20h]
 
@@ -55,10 +55,11 @@ void __fastcall CServiceModule::_RemovePenProcessesWorker(CServiceModule *this, 
   v4 = a3;
   v6 = a2;
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x33u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::_RemovePenProcessesWorker");
@@ -234,10 +235,10 @@ LABEL_58:
       }
     }
   }
-  if ( v7 != (struct _GUID *)&WPP_GLOBAL_Control && (v7[1].Data4[4] & 0x10) != 0 )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v7[1].Data1,
+      v7->Logger,
       0x34u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::_RemovePenProcessesWorker");

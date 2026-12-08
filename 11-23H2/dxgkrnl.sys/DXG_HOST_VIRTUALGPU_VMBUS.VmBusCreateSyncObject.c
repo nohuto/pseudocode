@@ -134,7 +134,7 @@ LABEL_18:
       DXG_SIGNAL_GUEST_CPU_EVENT::AcquireReference((struct DXG_SIGNAL_GUEST_CPU_EVENT *)Pool2);
     }
     SynchronizationObjectImpl = (int)DxgkCreateSynchronizationObjectImpl(
-                                       v8 + 24,
+                                       (struct _D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *)(v8 + 24),
                                        *(_DWORD *)(v8 + 120) | 0x80000000,
                                        0LL,
                                        v10,

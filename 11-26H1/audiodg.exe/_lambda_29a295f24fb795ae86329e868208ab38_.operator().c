@@ -55,11 +55,11 @@ __int64 __fastcall lambda_29a295f24fb795ae86329e868208ab38_::operator()(__int64 
   int v32; // [rsp+90h] [rbp+47h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+5Fh]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
   }
   Frequency.QuadPart = 0LL;
   QueryPerformanceFrequency(&Frequency);
@@ -133,11 +133,11 @@ LABEL_16:
     v24 = OpenSCManagerW(0LL, 0LL, 1u);
     v8 = OpenServiceW(v24, L"AUDIOSRV", 4u);
     v23 = v8;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
     }
     *(_OWORD *)Buffer = 0LL;
     v31 = 0LL;
@@ -155,12 +155,12 @@ LABEL_27:
     }
     if ( ((*(_DWORD *)&Buffer[4] - 1) & 0xFFFFFFFD) != 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xDu,
           (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids,
           SHIDWORD(v31));

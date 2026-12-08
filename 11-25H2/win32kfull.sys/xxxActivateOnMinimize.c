@@ -21,7 +21,7 @@ __int64 __fastcall xxxActivateOnMinimize(struct tagWND *a1)
   int v2; // r15d
   struct tagTHREADINFO *v3; // r14
   __int64 v4; // rdx
-  BOOL v5; // ebp
+  _BOOL8 v5; // rbp
   int v6; // r13d
   __int64 ThreadDesktopWindow; // rax
   struct tagWND *v8; // rbx
@@ -99,7 +99,7 @@ __int64 __fastcall xxxActivateOnMinimize(struct tagWND *a1)
         }
         if ( v5 )
         {
-          v5 = 0;
+          LODWORD(v5) = 0;
           v9 = v8;
         }
         else
@@ -185,7 +185,7 @@ LABEL_3:
       v20,
       v19);
   }
-  xxxSetForegroundWindowWithOptions(v9, v12, 0LL);
+  xxxSetForegroundWindowWithOptions((__int64)v9, v12, 0, 0);
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
   return 1LL;
 }

@@ -148,7 +148,7 @@ LABEL_6:
     }
     else
     {
-      KeyframeInterpolation::InterpolateSpherical(v20, a3, (__int64)a4, (__int64)a5, (__int64)a6);
+      KeyframeInterpolation::InterpolateSpherical(v20, a3, a4, a5, (__int64)a6);
     }
   }
 }

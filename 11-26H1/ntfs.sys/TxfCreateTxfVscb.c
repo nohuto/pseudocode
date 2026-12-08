@@ -22,7 +22,7 @@ _DWORD *__fastcall TxfCreateTxfVscb(__int64 a1, __int64 a2, int a3, char a4)
   __int64 *v14; // r14
   char v15; // dl
 
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(a2 + 184), 0LL, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a2 + 184), 0LL, 0);
   ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a2 + 184) + 328LL) + 136LL), 1u);
   TableContext = ExAllocateFromLookasideListEx(&TxfVscbLookasideList);
   memset(TableContext, 0, 0x138uLL);
@@ -35,9 +35,9 @@ _DWORD *__fastcall TxfCreateTxfVscb(__int64 a1, __int64 a2, int a3, char a4)
   }
   RtlInitializeGenericTableAvl(
     (PRTL_AVL_TABLE)(TableContext + 38),
-    TxfCompareChangeEntries,
-    TxfAllocateChangeEntry,
-    TxfFreeTableSpace,
+    (PRTL_AVL_COMPARE_ROUTINE)TxfCompareChangeEntries,
+    (PRTL_AVL_ALLOCATE_ROUTINE)TxfAllocateChangeEntry,
+    (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
     TableContext);
   v9 = *((_QWORD *)TableContext + 32);
   *(_DWORD *)v9 = 1;

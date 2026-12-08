@@ -24,9 +24,9 @@ __int64 __fastcall CConflictDialogData::s_CreateAndMarshalOnNewSTASyncProc(LPVOI
   int Error; // ebx
   struct IUnknown *v7; // [rsp+20h] [rbp-38h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x50u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x50u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
   }
   v2 = (struct IUnknown *)operator new(0x80uLL, (const struct std::nothrow_t *)&std::nothrow);
   v7 = v2;
@@ -74,14 +74,10 @@ LABEL_12:
   *((_QWORD *)lpThreadParameter + 1) = 0LL;
   *(_QWORD *)lpThreadParameter = 0LL;
   if ( Error < 0
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x51u,
-      (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-      Error);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x51u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, Error);
   }
   return 0LL;
 }

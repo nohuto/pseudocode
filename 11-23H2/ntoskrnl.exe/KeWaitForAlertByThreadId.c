@@ -17,8 +17,8 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, _QWORD *a2, void *a3)
   struct _KTHREAD *CurrentThread; // rdi
   char v6; // bp
   __int64 result; // rax
-  int v8; // ecx
-  int v9; // r9d
+  struct _KTHREAD *v8; // rcx
+  __int64 v9; // r9
   int v10; // r8d
   unsigned __int8 CurrentIrql; // dl
   unsigned int v12; // ebx
@@ -36,10 +36,10 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, _QWORD *a2, void *a3)
   }
   if ( !a2 || *a2 )
   {
-    v6 = KiCheckWaitNext((__int64)CurrentThread, (__int64)a2, 0, v15, &v16);
+    v6 = KiCheckWaitNext(CurrentThread, (__int64)a2, 0, v15, &v16);
     while ( 1 )
     {
-      result = KiBeginThreadWait((__int64)CurrentThread, a1, 37, 0);
+      result = KiBeginThreadWait(CurrentThread, a1, 37, 0);
       if ( (_DWORD)result )
       {
         return result;
@@ -48,7 +48,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, _QWORD *a2, void *a3)
       {
         break;
       }
-      if ( (unsigned int)KiCheckDueTimeExpired((__int64)CurrentThread, v16, v15[0]) )
+      if ( (unsigned int)KiCheckDueTimeExpired(CurrentThread, v16, v15[0]) )
       {
         v12 = 258;
         goto LABEL_18;
@@ -57,7 +57,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, _QWORD *a2, void *a3)
       CurrentThread->WaitBlock[0].Object = a3;
       CurrentThread->WaitBlockFill4[17] = 5;
       CurrentThread->WaitBlockCount = 1;
-      result = KiCommitThreadWait(v8, (int)CurrentThread + 320, v10, v9, 0LL);
+      result = (__int64)KiCommitThreadWait(v8, CurrentThread->WaitBlock, v10, v9, 0LL);
       CurrentThread->WaitReason = 0;
       if ( (_DWORD)result != 256 )
       {
@@ -84,7 +84,7 @@ __int64 __fastcall KeWaitForAlertByThreadId(char a1, _QWORD *a2, void *a3)
     v12 = 257;
 LABEL_18:
     CurrentThread->WaitReason = 0;
-    KiFastExitThreadWait(KeGetCurrentPrcb(), (__int64)CurrentThread, v6);
+    KiFastExitThreadWait(KeGetCurrentPrcb(), CurrentThread, v6);
     return v12;
   }
   return 258LL;

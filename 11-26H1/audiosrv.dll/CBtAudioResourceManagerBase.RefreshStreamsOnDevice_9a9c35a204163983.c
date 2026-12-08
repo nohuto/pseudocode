@@ -107,7 +107,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::RefreshStreamsOnDevice(__int64 a
         }
         wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::operator=((__int64 *)&v30, v22);
         CurrentEffectPack = CEndpointCharacteristics::GetCurrentEffectPack((_RTL_CRITICAL_SECTION *)v30);
-        std::shared_ptr<EffectPack>::operator=((_QWORD *)&v30 + 1, CurrentEffectPack);
+        std::shared_ptr<EffectPack>::operator=((_RTL_CRITICAL_SECTION *)((char *)&v30 + 8), CurrentEffectPack);
       }
     }
     v23 = 0LL;
@@ -140,7 +140,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::RefreshStreamsOnDevice(__int64 a
         }
         wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::operator=((__int64 *)&v28, v42);
         v9 = CEndpointCharacteristics::GetCurrentEffectPack((_RTL_CRITICAL_SECTION *)v28);
-        std::shared_ptr<EffectPack>::operator=((_QWORD *)&v28 + 1, v9);
+        std::shared_ptr<EffectPack>::operator=((_RTL_CRITICAL_SECTION *)((char *)&v28 + 8), v9);
       }
     }
     v37[1].QuadPart = (LONGLONG)&v41;

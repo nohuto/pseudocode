@@ -15,7 +15,7 @@ __int64 __fastcall CClientExtractIcon::InitNew(CClientExtractIcon *this)
   OLECHAR *v4; // rcx
   OLECHAR *v5; // rcx
 
-  SafeRelease<IContextMenu>((__int64 *)this + 5);
+  SafeRelease<IContextMenu>((IUnknown *)this + 5);
   SafeRelease<IAssociationElement>((__int64 *)this + 6);
   CoTaskMemFree(*((LPVOID *)this + 7));
   v2 = (HKEY)*((_QWORD *)this + 12);

@@ -43,7 +43,7 @@ __int64 __fastcall VIDPN_MGR::PopulatePublicGdiDisplayModeInfo(
   a8->dmPelsHeight = a2;
   a8->dmPelsWidth = v12;
   a8->dmDisplayOrientation = ConvertDMMRotationToGdiRotation(a6);
-  ConvertDMMScalingToGdiScaling(a7, &a8->dmDisplayFixedOutput);
+  ConvertDMMScalingToGdiScaling(a7, (struct _D3DDDI_RATIONAL *)&a8->dmDisplayFixedOutput);
   a8->dmDisplayFrequency = a4;
   if ( a5 == D3DDDI_VSSLO_PROGRESSIVE )
   {

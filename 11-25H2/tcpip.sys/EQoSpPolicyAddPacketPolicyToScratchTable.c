@@ -18,11 +18,11 @@
 __int64 __fastcall EQoSpPolicyAddPacketPolicyToScratchTable(int a1, __int64 a2, void **a3)
 {
   void *v3; // rdi
-  void ***v4; // rbx
+  void **v4; // rbx
   char v7; // r13
-  void **v8; // r14
-  void **v9; // rcx
-  void ***v10; // rax
+  void *v8; // r14
+  void *v9; // rcx
+  void **v10; // rax
   int v11; // r14d
   unsigned int v12; // r14d
   char *v13; // rax
@@ -34,26 +34,26 @@ __int64 __fastcall EQoSpPolicyAddPacketPolicyToScratchTable(int a1, __int64 a2, 
   __int64 v19; // xmm1_8
   __m128i v20; // xmm0
   _QWORD **v21; // r15
-  void **v22; // rax
+  _QWORD *v22; // rax
   char v23; // r13
-  void **v24; // r15
+  _QWORD *v24; // r15
   __int64 v25; // r8
-  void ***v26; // rax
+  _QWORD *v26; // rax
   void **v27; // rcx
   void ***v28; // rax
   __int64 v29; // rcx
-  void **v30; // rcx
+  void *v30; // rcx
   __int128 v32[3]; // [rsp+30h] [rbp-30h] BYREF
   bool v33; // [rsp+A0h] [rbp+40h] BYREF
   char v34; // [rsp+A8h] [rbp+48h]
 
   v3 = *(void **)(a2 + 176);
-  v4 = (void ***)*a3;
+  v4 = (void **)*a3;
   v34 = 0;
   v7 = 0;
   memset(v32, 0, sizeof(v32));
-  v8 = *(void ***)((char *)&EQoSWellKnownPolicyOwners + (a1 != 1 ? 8 : 0));
-  while ( v4 != (void ***)a3 )
+  v8 = *(void **)((char *)EQoSWellKnownPolicyOwners + (a1 != 1 ? 8 : 0));
+  while ( v4 != a3 )
   {
     v9 = v4[2];
     if ( v9 )
@@ -76,9 +76,9 @@ __int64 __fastcall EQoSpPolicyAddPacketPolicyToScratchTable(int a1, __int64 a2, 
       break;
     }
 LABEL_9:
-    v4 = (void ***)*v4;
+    v4 = (void **)*v4;
   }
-  v10 = (void ***)EQoSAllocatePoolWithTagPriority(POOL_FLAG_PAGED, 0x38uLL, 0x73505145u);
+  v10 = (void **)EQoSAllocatePoolWithTagPriority(POOL_FLAG_PAGED, 0x38uLL, 0x73505145u);
   v4 = v10;
   if ( !v10 )
   {
@@ -90,10 +90,10 @@ LABEL_9:
   v34 = 1;
   *((_OWORD *)v10 + 2) = 0LL;
   v10[6] = 0LL;
-  v10[6] = (void **)(v10 + 5);
-  v10[5] = (void **)(v10 + 5);
+  v10[6] = v10 + 5;
+  v10[5] = v10 + 5;
   v10[3] = v8;
-  v10[2] = *(void ***)(a2 + 176);
+  v10[2] = *(void **)(a2 + 176);
   *(_QWORD *)(a2 + 176) = 0LL;
 LABEL_14:
   v12 = *(unsigned __int16 *)(a2 + 32) + 160;
@@ -151,7 +151,7 @@ LABEL_14:
     v11 = EQoSCreateQoSProfile(v32, (_QWORD *)v14 + 19);
     if ( v11 >= 0 )
     {
-      v22 = (void **)(v4 + 5);
+      v22 = v4 + 5;
       v23 = 0;
       v24 = v4[5];
       while ( v24 != v22 )
@@ -159,12 +159,12 @@ LABEL_14:
         v33 = 0;
         if ( !(unsigned int)EQoSCompareNetPolicyPriority(0, (__int64)(v14 + 16), (__int64)(v24 + 2), &v33) )
         {
-          v26 = (void ***)v24[1];
-          if ( *v26 == v24 )
+          v26 = (_QWORD *)v24[1];
+          if ( (_QWORD *)*v26 == v24 )
           {
             *(_QWORD *)v14 = v24;
             *((_QWORD *)v14 + 1) = v26;
-            *v26 = (void **)v14;
+            *v26 = v14;
             v24[1] = v14;
             goto LABEL_33;
           }
@@ -184,10 +184,10 @@ LABEL_36:
               *(const wchar_t **)(a2 + 24));
           }
         }
-        v24 = (void **)*v24;
-        v22 = (void **)(v4 + 5);
+        v24 = (_QWORD *)*v24;
+        v22 = v4 + 5;
       }
-      v27 = v4[6];
+      v27 = (void **)v4[6];
       if ( *v27 != v4 + 5 )
       {
         goto LABEL_36;
@@ -195,7 +195,7 @@ LABEL_36:
       *((_QWORD *)v14 + 1) = v27;
       *(_QWORD *)v14 = v4 + 5;
       *v27 = v14;
-      v4[6] = (void **)v14;
+      v4[6] = v14;
 LABEL_33:
       ++*((_DWORD *)v4 + 9);
       *((_DWORD *)v4 + 8) += *(unsigned __int16 *)(a2 + 32);
@@ -207,8 +207,8 @@ LABEL_33:
           goto LABEL_36;
         }
         *v4 = a3;
-        v4[1] = (void **)v28;
-        *v28 = (void **)v4;
+        v4[1] = v28;
+        *v28 = v4;
         a3[1] = v4;
       }
       return (unsigned int)v11;

@@ -13,6 +13,6 @@ void __fastcall MiRemoveIoPageExclusion(__int64 a1)
   KIRQL v2; // bl
 
   v2 = MiLockIoPfnTree(2);
-  RtlAvlRemoveNode((__int64 *)&xmmword_140E36280 + 1, a1);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)((char *)&xmmword_140E36280 + 8), a1);
   MiUnlockIoPfnTree(v2, 2);
 }

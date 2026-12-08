@@ -41,25 +41,21 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
   __int64 v21; // rcx
   unsigned __int64 v22; // r15
   struct _KTHREAD *CurrentThread; // rsi
-  __int64 v24; // rax
-  __int64 v25; // r14
+  __int64 *v24; // rax
+  __int64 *v25; // r14
   int EmptyAddressRangeDownTree; // r14d
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  _QWORD *v29; // r10
-  bool v30; // r8
-  unsigned __int64 v31; // rcx
-  unsigned __int64 v32; // rdx
-  unsigned __int64 v33; // r9
-  unsigned __int64 v34; // rax
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // [rsp+20h] [rbp-58h]
+  _QWORD *v27; // r10
+  bool v28; // r8
+  unsigned __int64 v29; // rcx
+  unsigned __int64 v30; // rdx
+  unsigned __int64 v31; // r9
+  unsigned __int64 v32; // rax
+  __int64 v33; // [rsp+20h] [rbp-58h]
   PVOID Object; // [rsp+80h] [rbp+8h] BYREF
-  unsigned __int64 v39; // [rsp+88h] [rbp+10h] BYREF
+  unsigned __int64 v35; // [rsp+88h] [rbp+10h] BYREF
 
   v1 = *(__int64 **)(a1 + 64);
-  v39 = 0LL;
+  v35 = 0LL;
   Object = 0LL;
   v3 = *v1;
   *(_QWORD *)(a1 + 120) = v1;
@@ -145,7 +141,7 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
           MmSectionObjectType,
           *(_QWORD *)(a1 + 8),
           *(_BYTE *)(a1 + 72),
-          v37,
+          v33,
           64,
           v11,
           v10,
@@ -212,15 +208,15 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v24 = KeAbPreAcquire(&qword_140C65610, 0LL, 0LL);
+  v24 = (__int64 *)KeAbPreAcquire((__int64)&qword_140C65610, 0LL);
   v25 = v24;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C65610, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(&qword_140C65610, v24, &qword_140C65610);
+    ExfAcquirePushLockExclusiveEx(&qword_140C65610, v24, (__int64)&qword_140C65610);
   }
   if ( v25 )
   {
-    *(_BYTE *)(v25 + 18) = 1;
+    *((_BYTE *)v25 + 18) = 1;
   }
   EmptyAddressRangeDownTree = MiFindEmptyAddressRangeDownTree(
                                 &qword_140C65608,
@@ -229,61 +225,61 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
                                 0LL,
                                 0x10000uLL,
                                 qword_140C65628,
-                                &v39);
+                                &v35);
   if ( EmptyAddressRangeDownTree < 0 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65610, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65610);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65610);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C65610);
     v6 = CurrentThread->SpecialApcDisable++ == -1;
     if ( v6 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v28, v27);
+      KiCheckForKernelApcDelivery();
     }
     ObfDereferenceObject(Object);
     return (unsigned int)EmptyAddressRangeDownTree;
   }
-  v29 = Object;
-  v30 = 0;
-  v31 = v39 >> 12;
-  *((_QWORD *)v13 + 3) = v39 >> 12;
-  v29[4] = ((v22 + 4095) >> 12) + v31 - 1;
-  v32 = qword_140C65608;
-  v33 = *((_QWORD *)v13 + 3);
+  v27 = Object;
+  v28 = 0;
+  v29 = v35 >> 12;
+  *((_QWORD *)v13 + 3) = v35 >> 12;
+  v27[4] = ((v22 + 4095) >> 12) + v29 - 1;
+  v30 = qword_140C65608;
+  v31 = *((_QWORD *)v13 + 3);
   if ( !qword_140C65608 )
   {
     goto LABEL_62;
   }
-  while ( v33 <= (*(unsigned int *)(v32 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v32 + 33) << 32))
-       && v33 < (*(unsigned int *)(v32 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v32 + 32) << 32)) )
+  while ( v31 <= (*(unsigned int *)(v30 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v30 + 33) << 32))
+       && v31 < (*(unsigned int *)(v30 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v30 + 32) << 32)) )
   {
-    v34 = *(_QWORD *)v32;
-    if ( !*(_QWORD *)v32 )
+    v32 = *(_QWORD *)v30;
+    if ( !*(_QWORD *)v30 )
     {
       goto LABEL_62;
     }
 LABEL_70:
-    v32 = v34;
+    v30 = v32;
   }
-  v34 = *(_QWORD *)(v32 + 8);
-  if ( v34 )
+  v32 = *(_QWORD *)(v30 + 8);
+  if ( v32 )
   {
     goto LABEL_70;
   }
-  v30 = 1;
+  v28 = 1;
 LABEL_62:
-  RtlAvlInsertNodeEx((unsigned __int64 *)&qword_140C65608, v32, v30, (unsigned __int64)v29);
+  RtlAvlInsertNodeEx((unsigned __int64 *)&qword_140C65608, v30, v28, (unsigned __int64)v27);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65610, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65610);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65610);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C65610);
   v6 = CurrentThread->SpecialApcDisable++ == -1;
   if ( v6 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v36, v35);
+    KiCheckForKernelApcDelivery();
   }
   v13 = Object;
 LABEL_17:

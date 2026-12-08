@@ -43,26 +43,24 @@ PFFMEMOBJ *__fastcall PFFMEMOBJ::PFFMEMOBJ(
   unsigned int v26; // ecx
   unsigned int v27; // ecx
   __int64 v28; // rax
-  __int64 v29; // rdx
-  __int64 v30; // rdx
-  __int64 v31; // rcx
+  __int64 v29; // rcx
   __int64 SessionState; // rax
-  __int64 v33; // rcx
-  __int64 v34; // rbx
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rbx
+  __int64 v34; // rcx
   __int64 v35; // rcx
-  __int64 v36; // rdx
-  __int64 v37; // rcx
-  unsigned int v38; // edx
-  int v39; // ecx
-  _QWORD *v40; // rax
-  __int64 v41; // rax
-  unsigned int v43; // eax
-  unsigned int v44; // [rsp+58h] [rbp+10h]
+  unsigned int v36; // edx
+  int v37; // ecx
+  _QWORD *v38; // rax
+  __int64 v39; // rax
+  unsigned int v41; // eax
+  unsigned int v42; // [rsp+58h] [rbp+10h]
 
   v18 = 8LL * a2;
   v19 = -1;
   v20 = a4;
-  v44 = 0;
+  v42 = 0;
   v22 = 0;
   *(_QWORD *)this = 0LL;
   *((_WORD *)this + 8) = 0;
@@ -97,15 +95,15 @@ PFFMEMOBJ *__fastcall PFFMEMOBJ::PFFMEMOBJ(
     {
       return this;
     }
-    v43 = v23 + Size;
-    v44 = v23;
+    v41 = v23 + Size;
+    v42 = v23;
     v24 = 0;
     if ( v23 + Size >= v23 )
     {
       v19 = v23 + Size;
     }
     v23 = v19;
-    LOBYTE(v24) = v43 >= v27;
+    LOBYTE(v24) = v41 >= v27;
   }
   if ( v24 )
   {
@@ -123,75 +121,75 @@ PFFMEMOBJ *__fastcall PFFMEMOBJ::PFFMEMOBJ(
       *(_QWORD *)(*(_QWORD *)this + 136LL) = a11;
       *(_DWORD *)(*(_QWORD *)this + 36LL) = a5;
       *(_DWORD *)(*(_QWORD *)this + 32LL) = v20;
-      v31 = *(_QWORD *)(W32GetSessionState(a5, v29) + 96);
-      if ( a9 == *(HDEV *)(v31 + 24152) )
+      v29 = *(_QWORD *)(W32GetSessionState(a5) + 96);
+      if ( a9 == *(HDEV *)(v29 + 24152) )
       {
         *(_QWORD *)(a8 + 8) = *(_QWORD *)this;
       }
-      SessionState = W32GetSessionState(v31, v30);
-      v33 = *(_QWORD *)this;
-      v34 = *(_QWORD *)(SessionState + 96);
+      SessionState = W32GetSessionState(v29);
+      v32 = *(_QWORD *)this;
+      v33 = *(_QWORD *)(SessionState + 96);
       if ( (_DWORD)v20 )
       {
-        *(_QWORD *)(v33 + 24) = v33 + v22;
+        *(_QWORD *)(v32 + 24) = v32 + v22;
         memmove(*(void **)(*(_QWORD *)this + 24LL), a3, 2 * v20);
       }
       else
       {
-        *(_QWORD *)(v33 + 24) = 0LL;
+        *(_QWORD *)(v32 + 24) = 0LL;
       }
       *(_DWORD *)(*(_QWORD *)this + 48LL) = Size;
-      v35 = *(_QWORD *)this;
+      v34 = *(_QWORD *)this;
       if ( Size )
       {
-        *(_QWORD *)(v35 + 40) = v35 + v44;
+        *(_QWORD *)(v34 + 40) = v34 + v42;
         memmove(*(void **)(*(_QWORD *)this + 40LL), Src, Size);
       }
       else
       {
-        *(_QWORD *)(v35 + 40) = 0LL;
+        *(_QWORD *)(v34 + 40) = 0LL;
       }
-      if ( *(_DWORD *)(W32GetUserGdiSessionState() + 24)
-        && *(_BYTE *)(v34 + 13504)
-        && *(_BYTE *)(*(_QWORD *)(W32GetSessionState(v37, v36) + 96) + 19612LL) )
+      if ( *(_DWORD *)(W32GetUserGdiSessionState(v34, v31) + 24)
+        && *(_BYTE *)(v33 + 13504)
+        && *(_BYTE *)(*(_QWORD *)(W32GetSessionState(v35) + 96) + 19612LL) )
       {
-        v38 = a12;
+        v36 = a12;
       }
       else
       {
-        v38 = a12 | 0x200;
+        v36 = a12 | 0x200;
       }
-      v39 = v38 | 0x1000;
+      v37 = v36 | 0x1000;
       *(_QWORD *)(*(_QWORD *)this + 208LL) = a15;
       if ( !a17 )
       {
-        v39 = v38;
+        v37 = v36;
       }
       *(_DWORD *)(*(_QWORD *)this + 216LL) = 0;
       *(_DWORD *)(*(_QWORD *)this + 68LL) = 0;
-      *(_DWORD *)(*(_QWORD *)this + 52LL) = v39;
+      *(_DWORD *)(*(_QWORD *)this + 52LL) = v37;
       *(_QWORD *)(*(_QWORD *)this + 112LL) = 0LL;
       *(_QWORD *)(*(_QWORD *)this + 120LL) = 0LL;
       *(_QWORD *)(*(_QWORD *)this + 128LL) = 0LL;
-      v40 = (_QWORD *)(*(_QWORD *)this + 72LL);
-      v40[1] = v40;
-      *v40 = v40;
+      v38 = (_QWORD *)(*(_QWORD *)this + 72LL);
+      v38[1] = v38;
+      *v38 = v38;
       *(_QWORD *)(*(_QWORD *)this + 152LL) = 0LL;
-      v41 = *(_QWORD *)this;
+      v39 = *(_QWORD *)this;
       if ( (a13 & 0x1C) != 0 )
       {
-        *(_DWORD *)(v41 + 56) = 0;
+        *(_DWORD *)(v39 + 56) = 0;
         *(_DWORD *)(*(_QWORD *)this + 60LL) = 0;
         PFFOBJ::bAddPvtData(this, a13);
       }
       else if ( (a13 & 0x20) != 0 )
       {
-        *(_DWORD *)(v41 + 56) = 0;
+        *(_DWORD *)(v39 + 56) = 0;
         *(_DWORD *)(*(_QWORD *)this + 60LL) = 1;
       }
       else
       {
-        *(_DWORD *)(v41 + 56) = 1;
+        *(_DWORD *)(v39 + 56) = 1;
         *(_DWORD *)(*(_QWORD *)this + 60LL) = 0;
       }
       *(_QWORD *)(*(_QWORD *)this + 160LL) = 0LL;

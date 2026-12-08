@@ -48,7 +48,7 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   v4 = (const struct winrt::hstring *)std::optional<winrt::hstring>::value((__int64)v10);
   winrt::hstring::hstring((winrt::hstring *)&v12, v4);
   winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnFileOpenPickerActivated(
-    (__int64 *)this + 19,
+    (struct IUnknown *)this + 19,
     (__int64 *)a2);
   v11 = v12;
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>::TryLookup(

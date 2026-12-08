@@ -31,7 +31,7 @@ __int64 __fastcall MiInsertSlabEntry(__int64 a1, __int64 a2, __int64 a3, int a4)
   int v20; // r9d
   _RTL_BALANCED_NODE *v21; // rcx
   unsigned __int64 v22; // rax
-  _DWORD *v23; // rax
+  __int64 v23; // rax
   unsigned __int64 v24; // rbx
   _QWORD *v25; // rcx
   _QWORD *v26; // rdx
@@ -147,7 +147,7 @@ LABEL_7:
     {
       v16 = (_DWORD *)(a3 + 132);
       v14 = *(unsigned int *)(a3 + 132);
-      if ( *(_DWORD *)(v15 + 132) <= (unsigned int)v14 || (v23 = (_DWORD *)(a3 + 132), !(_DWORD)v14) )
+      if ( *(_DWORD *)(v15 + 132) <= (unsigned int)v14 || (v23 = a3 + 132, !(_DWORD)v14) )
       {
 LABEL_9:
         *(_QWORD *)(a2 + 48) += (unsigned int)*v16;
@@ -183,10 +183,10 @@ LABEL_9:
     }
     else
     {
-      v23 = (_DWORD *)(a3 + 132);
+      v23 = a3 + 132;
     }
     *(_QWORD *)(a2 + 32) = a3;
-    v16 = v23;
+    v16 = (_DWORD *)v23;
     goto LABEL_9;
   }
   while ( (*(_BYTE *)(v24 + 35) & 0x40) == 0 )
@@ -215,7 +215,7 @@ LABEL_17:
       SchedulerAssist[5] &= v31;
       if ( v32 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -25,13 +25,13 @@
 __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PTR a3, ULONG_PTR a4, int a5)
 {
   ULONG_PTR v5; // rdi
-  __int64 v6; // r15
+  unsigned __int64 v6; // r15
   __int64 v8; // rsi
   _KPROCESS *Process; // rbp
   __int64 v10; // rcx
   unsigned __int64 v11; // rax
   __int64 result; // rax
-  __int64 p_Blink; // rbp
+  _KPROCESS *v13; // rbp
   int v14; // r9d
   void *v15; // rcx
   int v16; // r13d
@@ -43,7 +43,7 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
   __int64 v22; // rax
   __int64 v23; // rax
   __int64 PageForEnclave; // r13
-  __int64 v25; // r12
+  unsigned __int64 v25; // r12
   int v26; // r15d
   _QWORD *v27; // r12
   __int64 v28; // rax
@@ -74,7 +74,7 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
   v35 = v10;
   if ( a2 <= v11 || (v8 = a2 - v11, result = MiReserveEnclavePages(a1, v10, a2 - v11), (int)result >= 0) )
   {
-    p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+    v13 = (_KPROCESS *)((char *)Process + 1024);
     v14 = *(_DWORD *)(a1 + 72);
     v15 = 0LL;
     v16 = 4;
@@ -103,7 +103,7 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
     v37 = (__int64)(*(_QWORD *)(a1 + 88) << 25) >> 16;
     v20 = (__int64)(v5 << 25) >> 16;
     v34 = v20;
-    v38 = MiLockWorkingSetShared(p_Blink);
+    v38 = MiLockWorkingSetShared(v13);
     v33 = v16 | 0x80000000;
     while ( 1 )
     {
@@ -111,12 +111,12 @@ __int64 __fastcall MiAddPagesToEnclave(__int64 a1, unsigned __int64 a2, ULONG_PT
       {
         if ( v19 )
         {
-          MiUnlockPageTableInternal(p_Blink, v19);
+          MiUnlockPageTableInternal((__int64)v13, v19);
         }
         v26 = 0;
 LABEL_32:
         LOBYTE(v21) = v38;
-        MiUnlockWorkingSetShared(p_Blink, v21);
+        MiUnlockWorkingSetShared((__int64)v13, v21);
         if ( v8 )
         {
           MiReturnReservedEnclavePages(a1, v8);
@@ -127,21 +127,21 @@ LABEL_32:
       {
         break;
       }
-      if ( MiWorkingSetIsContended(p_Blink, 0) || KeShouldYieldProcessor() )
+      if ( MiWorkingSetIsContended((__int64)v13, 0) || KeShouldYieldProcessor() )
       {
 LABEL_47:
         if ( v19 )
         {
-          MiUnlockPageTableInternal(p_Blink, v19);
+          MiUnlockPageTableInternal((__int64)v13, v19);
         }
         LOBYTE(v21) = v38;
-        MiUnlockWorkingSetShared(p_Blink, v21);
-        MiLockWorkingSetShared(p_Blink);
+        MiUnlockWorkingSetShared((__int64)v13, v21);
+        MiLockWorkingSetShared(v13);
         goto LABEL_16;
       }
       if ( v19 )
       {
-        if ( (unsigned int)MiPageTableLockIsContended(p_Blink, v19) )
+        if ( (unsigned int)MiPageTableLockIsContended((__int64)v13, v19) )
         {
           goto LABEL_47;
         }
@@ -150,7 +150,7 @@ LABEL_45:
         {
           goto LABEL_17;
         }
-        MiUnlockPageTableInternal(p_Blink, v19);
+        MiUnlockPageTableInternal((__int64)v13, v19);
       }
 LABEL_16:
       v19 = (((v5 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL;
@@ -170,9 +170,9 @@ LABEL_17:
         }
         v8 = v23;
         PageForEnclave = MiGetPageForEnclave(a1, v35);
-        v25 = MiMapPageInHyperSpaceWorker(PageForEnclave, 0LL, 0x80000000LL);
+        v25 = MiMapPageInHyperSpaceWorker(PageForEnclave, 0LL, 0x80000000);
         v26 = KeAddEnclavePage(v37, v36, v25, v34, v30, &v31);
-        v27 = (_QWORD *)((((v25 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
+        v27 = (_QWORD *)((((v25 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
         *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
         v28 = 1LL;
         do
@@ -190,7 +190,7 @@ LABEL_17:
           }
           if ( v19 )
           {
-            MiUnlockPageTableInternal(p_Blink, v19);
+            MiUnlockPageTableInternal((__int64)v13, v19);
           }
           goto LABEL_32;
         }

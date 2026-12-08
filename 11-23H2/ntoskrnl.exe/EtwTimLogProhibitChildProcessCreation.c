@@ -29,10 +29,10 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
   __int16 v18; // bx
   int v19; // eax
   int v20; // eax
-  ULONGLONG v21; // r10
+  wchar_t *v21; // r10
   int v22; // r8d
   unsigned int v23; // r8d
-  ULONGLONG v24; // r13
+  wchar_t *v24; // r13
   __int16 v25; // ax
   __int64 v26; // rax
   unsigned int v27; // r8d
@@ -70,7 +70,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
   __int64 v59; // [rsp+F0h] [rbp-18h] BYREF
   __int64 *v60; // [rsp+F8h] [rbp-10h]
   __int64 v61; // [rsp+100h] [rbp-8h] BYREF
-  unsigned __int64 *p_DestinationString; // [rsp+108h] [rbp+0h]
+  wchar_t *p_DestinationString; // [rsp+108h] [rbp+0h]
   __int64 v63; // [rsp+110h] [rbp+8h] BYREF
   int *v64; // [rsp+118h] [rbp+10h]
   __int64 v65; // [rsp+120h] [rbp+18h]
@@ -105,7 +105,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
   DestinationString_8 = 0LL;
   v49 = 0LL;
   v50 = 0LL;
-  EtwpQueryProcessCommandLine(a2, (__int64)&DestinationString_8);
+  EtwpQueryProcessCommandLine(a2, &DestinationString_8);
   Length = DestinationString_8.Length;
   if ( !DestinationString_8.Length )
   {
@@ -133,7 +133,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
     v56 = &v59;
     LODWORD(v59) = Length;
     v60 = &v63;
-    p_DestinationString = (unsigned __int64 *)a3->Buffer;
+    p_DestinationString = a3->Buffer;
     LODWORD(v63) = a3->Length;
     v64 = &v67;
     v66 = a4->Buffer;
@@ -196,7 +196,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
   v23 = v20 + v22;
   if ( a3 && a3->Length )
   {
-    v24 = (ULONGLONG)a3->Buffer;
+    v24 = a3->Buffer;
     v25 = a3->Length >> 1;
     v14 = a3->Length;
   }
@@ -213,13 +213,13 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
   *(ULONG *)((char *)&UserData.Size + v26) = 2;
   v29 = v27 + 1;
   *(ULONG *)((char *)&UserData.Reserved + v26) = 0;
-  *(ULONGLONG *)((char *)&UserData.Ptr + v28) = v24;
+  *(ULONGLONG *)((char *)&UserData.Ptr + v28) = (ULONGLONG)v24;
   *(ULONG *)((char *)&UserData.Size + v28) = v14;
   *(ULONG *)((char *)&UserData.Reserved + v28) = 0;
   v30 = (unsigned __int16 *)DestinationString;
   if ( a4 && a4->Length )
   {
-    v21 = (ULONGLONG)a4->Buffer;
+    v21 = a4->Buffer;
     v31 = a4->Length;
     v44 = a4->Length >> 1;
     v32 = 16LL * v29;
@@ -239,7 +239,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
   v37 = v33 + 1;
   *(ULONG *)((char *)&UserData.Size + v32) = 2;
   *(ULONG *)((char *)&UserData.Reserved + v32) = 0;
-  *(ULONGLONG *)((char *)&UserData.Ptr + v35) = v21;
+  *(ULONGLONG *)((char *)&UserData.Ptr + v35) = (ULONGLONG)v21;
   *(ULONG *)((char *)&UserData.Size + v35) = v31;
   *(ULONG *)((char *)&UserData.Reserved + v35) = 0;
   v38 = v45;
@@ -260,7 +260,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(int a1, __int64 a2, UNICOD
     v58 = (wchar_t *)&v61;
     v61 = DestinationString_8.Length;
     DestinationString = v48;
-    p_DestinationString = &DestinationString;
+    p_DestinationString = (wchar_t *)&DestinationString;
     v64 = &v67;
     v66 = a3->Buffer;
     v67 = a3->Length;

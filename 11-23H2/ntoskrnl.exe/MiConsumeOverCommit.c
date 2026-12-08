@@ -11,8 +11,8 @@
 __int64 __fastcall MiConsumeOverCommit(KSPIN_LOCK *a1, __int64 a2, __int64 a3)
 {
   unsigned int v6; // edi
-  KSPIN_LOCK v7; // rax
-  KSPIN_LOCK v8; // r8
+  unsigned __int64 v7; // rax
+  unsigned __int64 v8; // r8
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // rax
@@ -31,7 +31,7 @@ __int64 __fastcall MiConsumeOverCommit(KSPIN_LOCK *a1, __int64 a2, __int64 a3)
     a1[2055] += a2;
     v6 = 1;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v16);
+  KxReleaseQueuedSpinLock(&v16);
   OldIrql = v16.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -45,7 +45,7 @@ __int64 __fastcall MiConsumeOverCommit(KSPIN_LOCK *a1, __int64 a2, __int64 a3)
       SchedulerAssist[5] &= v13;
       if ( v14 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

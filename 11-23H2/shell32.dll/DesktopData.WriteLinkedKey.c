@@ -37,7 +37,7 @@ __int64 __fastcall DesktopData::WriteLinkedKey(DesktopData *this, struct IStream
     v7 = v6;
     if ( v6 == -2147024774 || v6 >= 0 )
     {
-      v6 = StreamHelper_WriteString((_QWORD *)this + 2, a3, (__int64)a2, (__int64)v13);
+      v6 = StreamHelper_WriteString((_QWORD *)this + 2, a3, a2, (__int64)v13);
       v7 = v6;
       if ( v6 >= 0 )
       {

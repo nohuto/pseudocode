@@ -109,7 +109,7 @@ __int64 __fastcall CmpGetSymbolicLinkTarget(
   const UNICODE_STRING *v64; // rax
   UNICODE_STRING *v65; // rbx
   void *v66; // rcx
-  __int16 v67; // r9
+  unsigned __int16 v67; // r9
   unsigned int v68; // ebx
   int v69; // ebx
   __int64 v70; // rbx
@@ -150,7 +150,7 @@ __int64 __fastcall CmpGetSymbolicLinkTarget(
   __int64 v105; // [rsp+D0h] [rbp-38h]
   __int64 v106; // [rsp+D8h] [rbp-30h]
   UNICODE_STRING SourceString; // [rsp+E0h] [rbp-28h] BYREF
-  __int128 v108; // [rsp+F0h] [rbp-18h] BYREF
+  UNICODE_STRING v108; // [rsp+F0h] [rbp-18h] BYREF
   __int64 v109; // [rsp+100h] [rbp-8h]
   ULONG_PTR *v110; // [rsp+108h] [rbp+0h]
   __int64 *v111; // [rsp+110h] [rbp+8h]
@@ -479,10 +479,10 @@ LABEL_55:
     if ( v87 )
     {
       v67 = 0;
-      *((_QWORD *)&v108 + 1) = DestinationString_8.Buffer;
+      v108.Buffer = DestinationString_8.Buffer;
       v99 = DestinationString_8;
-      LOWORD(v108) = 0;
-      WORD1(v108) = DestinationString_8.MaximumLength;
+      v108.Length = 0;
+      v108.MaximumLength = DestinationString_8.MaximumLength;
       if ( DestinationString_8.Length )
       {
         Buffer = v99.Buffer;
@@ -497,7 +497,7 @@ LABEL_55:
           v67 += 2;
           ++Buffer;
           MaximumLength -= 2;
-          LOWORD(v108) = v67;
+          v108.Length = v67;
           v82 -= 2;
         }
         while ( v82 );
@@ -515,7 +515,7 @@ LABEL_55:
             v67 += 2;
             ++Buffer;
             MaximumLength -= 2;
-            LOWORD(v108) = v67;
+            v108.Length = v67;
             v82 -= 2;
           }
           while ( v82 );
@@ -556,8 +556,8 @@ LABEL_55:
           }
         }
       }
-      if ( !(unsigned int)CmpCompareUnicodeString((__int64)&v108, (__int64)&CmRegistryRootName, 2)
-        && (int)CmpComputeComponentHashes((__int16 *)&v99, v91, (__int64)&v115) >= 0 )
+      if ( !(unsigned int)CmpCompareUnicodeString(&v108, &CmRegistryRootName, 2)
+        && (int)CmpComputeComponentHashes(&v99, v91, (__int64)&v115) >= 0 )
       {
         v68 = v91[0];
         if ( (int)CmpValidateComponents(v91[0], (__int64)&v115) >= 0 )
@@ -635,10 +635,7 @@ LABEL_55:
                       SourceString.Length = v94;
                       SourceString.MaximumLength = v94;
                       SourceString.Buffer = (wchar_t *)P;
-                      if ( !(unsigned int)CmpCompareUnicodeString(
-                                            (__int64)&DestinationString_8,
-                                            (__int64)&SourceString,
-                                            0) )
+                      if ( !(unsigned int)CmpCompareUnicodeString(&DestinationString_8, &SourceString, 0) )
                       {
                         v79 = v102;
                         CmpCleanUpKcbCachedSymlink(v102, v112);

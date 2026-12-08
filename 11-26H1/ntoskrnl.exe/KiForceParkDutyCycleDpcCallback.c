@@ -35,7 +35,7 @@ void __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, struct _KPRCB *a2)
 
   v13[0].Next = 0LL;
   v14 = 0LL;
-  KiAcquirePrcbLocksForIsolationUnit((__int64)a2, 1, &v14);
+  KiAcquirePrcbLocksForIsolationUnit(a2, 1, &v14);
   ForceParkDutyCycleData = a2->ForceParkDutyCycleData;
   DpcTransition = ForceParkDutyCycleData->DpcTransition;
   CurrentState = ForceParkDutyCycleData->CurrentState;
@@ -53,8 +53,8 @@ void __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, struct _KPRCB *a2)
     if ( DpcTransition == KiForceParkDutyCycleTransitionDisarm )
     {
       KiReleasePrcbLocksForIsolationUnit(&v14);
-      KeCancelTimer2((__int64)&ForceParkDutyCycleData->StartSingleDutyCycleTimer);
-      KeCancelTimer2((__int64)&ForceParkDutyCycleData->StopSingleDutyCycleTimer);
+      KeCancelTimer2(&ForceParkDutyCycleData->StartSingleDutyCycleTimer);
+      KeCancelTimer2(&ForceParkDutyCycleData->StopSingleDutyCycleTimer);
     }
     goto LABEL_20;
   }
@@ -70,7 +70,7 @@ void __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, struct _KPRCB *a2)
   StaticRescheduleContext = a2->StaticRescheduleContext;
   a2->IdleState = IdleState;
   memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-  KiStartRescheduleContext((__int64)StaticRescheduleContext, &v14, 0LL);
+  KiStartRescheduleContext(StaticRescheduleContext, &v14, 0LL);
   if ( DpcTransition == KiForceParkDutyCycleTransitionStop )
   {
     KiAdjustRescheduleContextForParking(StaticRescheduleContext, a2);
@@ -91,7 +91,7 @@ void __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, struct _KPRCB *a2)
         0LL,
         0LL);
     }
-    KiFlushSoftwareInterruptBatch((char *)&a2->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&a2->DeferredDispatchInterrupts);
   }
   KiProcessDeferredReadyList(a2, v13, 2u);
   if ( DpcTransition == KiForceParkDutyCycleTransitionStart )
@@ -109,6 +109,6 @@ LABEL_20:
   }
   if ( (WORD2(xmmword_140FC1C10) & 0x2000) != 0 )
   {
-    EtwTraceForceParkTransition((__int64)a2, CurrentState, DpcTransition);
+    EtwTraceForceParkTransition(a2, CurrentState, DpcTransition);
   }
 }

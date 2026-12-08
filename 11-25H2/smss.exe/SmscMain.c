@@ -184,7 +184,7 @@ char __fastcall SmscMain(unsigned int a1, __int64 a2, int a3)
     SubSystemsForMuSession = SmscpLoadSubSystemsForMuSession(v27, (v32 & 0x10) != 0);
     if ( SubSystemsForMuSession >= 0 )
     {
-      SubSystemsForMuSession = SmscpExecuteInitialCommand(v27, &v32, (__int64)&DestinationString);
+      SubSystemsForMuSession = SmscpExecuteInitialCommand(v27, &v32, &DestinationString);
       if ( SubSystemsForMuSession >= 0 )
       {
         return SubSystemsForMuSession;

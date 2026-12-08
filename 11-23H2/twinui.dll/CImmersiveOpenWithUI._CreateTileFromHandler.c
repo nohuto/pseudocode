@@ -70,7 +70,7 @@ LABEL_30:
       v21 = (CImmersiveOpenWithUI::ElementData *)CImmersiveOpenWithUI::ElementData::ElementData(
                                                    (__int64)v11,
                                                    (__int64)*a2,
-                                                   (__int64)v17,
+                                                   v17,
                                                    (int)v21);
       v14 = v21;
       if ( v21 )

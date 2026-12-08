@@ -43,7 +43,7 @@ __int64 __fastcall MmStoreProbeAndLockPages(ULONG_PTR BugCheckParameter4, int a2
   LOBYTE(BugCheckParameter4a) = 1;
   MiProbeAndLockPrepare(
     (__int64)v14,
-    BugCheckParameter4,
+    (PMDL)BugCheckParameter4,
     *(_QWORD *)(BugCheckParameter4 + 32) + *(unsigned int *)(BugCheckParameter4 + 44),
     *(unsigned int *)(BugCheckParameter4 + 40),
     BugCheckParameter4a,
@@ -96,7 +96,7 @@ __int64 __fastcall MmStoreProbeAndLockPages(ULONG_PTR BugCheckParameter4, int a2
   }
   else
   {
-    MiUnlockStoreLockedPages(BugCheckParameter4);
+    MiUnlockStoreLockedPages((PMDL)BugCheckParameter4);
   }
   *((_DWORD *)&CurrentThread[1].SwapListEntry + 3) &= 0xFFFFFFF3;
   return (unsigned int)v9;

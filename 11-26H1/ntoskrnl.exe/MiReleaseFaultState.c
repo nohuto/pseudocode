@@ -110,7 +110,7 @@ LABEL_8:
       v18 = (volatile signed __int32 *)(v17 + 4LL * (((unsigned int)v12 >> 3) & 0x1FF));
       if ( (*v18 & 0x3FFFFFFF) != 0 )
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _InterlockedAnd(v18, 0xBFFFFFFF);
           _InterlockedDecrement(v18);
@@ -126,7 +126,7 @@ LABEL_8:
         {
           KeBugCheckEx(0x10u, (ULONG_PTR)v18, 0x100uLL, 0LL, 0LL);
         }
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *v18 = 0;
         }
@@ -184,7 +184,7 @@ LABEL_16:
     v20 = (LONG **)(v5 + 192);
   }
   v21 = *(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 0x400000;
-  MiCheckProcessShadow(v5, 2LL);
+  MiCheckProcessShadow(v5, 2);
   v22 = *v20;
   for ( i = 1LL; i != 4; ++i )
   {
@@ -221,7 +221,7 @@ LABEL_16:
     }
     else
     {
-      MiLockWorkingSetShared(v5);
+      MiLockWorkingSetShared((_KPROCESS *)v5);
     }
 LABEL_19:
     MiUnlockWorkingSetShared(v5, a2);

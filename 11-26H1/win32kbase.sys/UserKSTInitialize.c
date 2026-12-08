@@ -227,7 +227,7 @@ __int64 __fastcall UserKSTInitialize(void *a1, void *a2)
         v34 = IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
                 *(IOCPDispatcher **)(v42 + 20392),
                 v40,
-                lambda_f1dbf5b859cb21575d425ff426ee0110_::_lambda_invoker_cdecl_,
+                (void (*)(void *))lambda_f1dbf5b859cb21575d425ff426ee0110_::_lambda_invoker_cdecl_,
                 0LL);
         if ( v34 >= 0 )
         {
@@ -237,7 +237,7 @@ __int64 __fastcall UserKSTInitialize(void *a1, void *a2)
           v34 = IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
                   *(IOCPDispatcher **)(v46 + 20392),
                   v44,
-                  lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
+                  (void (*)(void *))lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
                   0LL);
           if ( v34 >= 0 )
           {
@@ -247,7 +247,7 @@ __int64 __fastcall UserKSTInitialize(void *a1, void *a2)
             v34 = IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
                     *(IOCPDispatcher **)(v50 + 20392),
                     v48,
-                    lambda_c816b0a8aa1c5c628adcc94c90280257_::_lambda_invoker_cdecl_,
+                    (void (*)(void *))lambda_c816b0a8aa1c5c628adcc94c90280257_::_lambda_invoker_cdecl_,
                     0LL);
           }
         }
@@ -298,7 +298,7 @@ LABEL_49:
   IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
     *(IOCPDispatcher **)(v66 + 20392),
     v64,
-    lambda_f1dbf5b859cb21575d425ff426ee0110_::_lambda_invoker_cdecl_,
+    (void (*)(void *))lambda_f1dbf5b859cb21575d425ff426ee0110_::_lambda_invoker_cdecl_,
     0LL);
   v69 = *(_QWORD *)(W32GetUserSessionState(v68, v67) + 3096);
   v70 = *(void **)(v69 + 72);
@@ -306,7 +306,7 @@ LABEL_49:
   IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
     *(IOCPDispatcher **)(v72 + 20392),
     v70,
-    lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
+    (void (*)(void *))lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
     0LL);
   v75 = *(_QWORD *)(W32GetUserSessionState(v74, v73) + 3096);
   v76 = *(void **)(v75 + 80);
@@ -314,7 +314,7 @@ LABEL_49:
   IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
     *(IOCPDispatcher **)(v78 + 20392),
     v76,
-    lambda_c816b0a8aa1c5c628adcc94c90280257_::_lambda_invoker_cdecl_,
+    (void (*)(void *))lambda_c816b0a8aa1c5c628adcc94c90280257_::_lambda_invoker_cdecl_,
     0LL);
 LABEL_44:
   if ( (unsigned int)IsRemoteConnection(v22) )

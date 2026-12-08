@@ -383,7 +383,7 @@ LABEL_64:
       Object = v7->PrimaryToken;
     }
     v30 = *(_DWORD *)(a3 + 16) | *(_DWORD *)(a3 + 20);
-    TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)v7);
+    TokenTrustLevel = SepLocateTokenTrustLevel(v7);
     SeLogAccessFailure((char *)Object, 0LL, 0LL, (ULONGLONG)TokenTrustLevel, *(_QWORD *)(v32 + 8), v30, 0);
     if ( !a2 )
     {
@@ -559,7 +559,7 @@ LABEL_90:
     {
       goto LABEL_90;
     }
-    ScopedPolicySid = (void *)SepGetScopedPolicySid((__int64)v56);
+    ScopedPolicySid = (void *)SepGetScopedPolicySid(v56);
     if ( !ScopedPolicySid )
     {
       goto LABEL_90;
@@ -773,7 +773,7 @@ LABEL_236:
       {
         v145 = *(_DWORD *)(a3 + 16) | *(_DWORD *)(a3 + 20);
         v146 = **(_DWORD **)(a4 + 16) >= 0;
-        v147 = SepLocateTokenTrustLevel((__int64 *)v7);
+        v147 = SepLocateTokenTrustLevel(v7);
         SeLogAccessFailure(v142, 0LL, 0LL, (ULONGLONG)v147, *(_QWORD *)(v148 + 8), v145, v146);
         v143 = HIDWORD(v198[0]);
         v144 = v178;
@@ -942,7 +942,7 @@ LABEL_197:
       v87 = P;
       if ( !P )
       {
-        v88 = AuthzBasepInitializeResourceClaimsFromSacl(v180, &P);
+        v88 = AuthzBasepInitializeResourceClaimsFromSacl((ACL *)v180, &P);
         v87 = P;
         LODWORD(v76) = (unsigned __int8)v76;
         if ( v88 < 0 )

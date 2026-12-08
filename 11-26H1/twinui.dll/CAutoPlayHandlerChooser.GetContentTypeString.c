@@ -66,7 +66,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::GetContentTypeString(CAutoPlayHandle
     }
     if ( v7[2 * v3 - 1] == a2 )
     {
-      return (unsigned int)SHFormatResMessageArgAlloc(&_ImageBase, v7[2 * v3], a3);
+      return (unsigned int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v7[2 * v3], a3);
     }
     ++v3;
   }

@@ -45,7 +45,7 @@ LABEL_8:
       return (unsigned int)refreshed;
     }
     refreshed = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-                  (_QWORD *)this + 188,
+                  (PROPVARIANT *)((char *)this + 1504),
                   L"::ComboBox");
     if ( refreshed < 0 )
     {

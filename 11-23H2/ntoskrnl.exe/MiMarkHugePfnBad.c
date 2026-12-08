@@ -27,7 +27,7 @@
 __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
 {
   unsigned __int64 v2; // r14
-  unsigned __int64 v3; // rbp
+  ULONG_PTR v3; // rbp
   _QWORD *v4; // rax
   __int64 v5; // rcx
   struct _KTHREAD *CurrentThread; // r15
@@ -73,7 +73,7 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
   _QWORD *v46; // rax
   PVOID *v47; // rax
   unsigned __int64 v48; // rax
-  unsigned __int64 v49; // rdx
+  ULONG_PTR v49; // rdx
   signed __int64 *v50; // rax
   unsigned __int8 v51; // cl
   __int64 v52; // rax
@@ -102,7 +102,7 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
   v9 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v9->AbEntrySummary;
-  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v5, (__int64)v9)) != 0 )
+  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v5, v9)) != 0 )
   {
     _BitScanForward(&v11, AbEntrySummary);
     v68 = v11;
@@ -155,7 +155,7 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C67448);
       v31 = CurrentThread->SpecialApcDisable++ == -1;
@@ -172,7 +172,7 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
     v22 = 0LL;
     _disable();
     v23 = v21->AbEntrySummary;
-    if ( v21->AbEntrySummary || (v23 = KiAbTryReclaimOrphanedEntries(v19, (__int64)v21)) != 0 )
+    if ( v21->AbEntrySummary || (v23 = KiAbTryReclaimOrphanedEntries(v19, v21)) != 0 )
     {
       _BitScanForward(&v24, v23);
       v60 = v24;
@@ -221,7 +221,7 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v20);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v20);
     }
     KeAbPostRelease(v20);
     v17 = v66;
@@ -428,7 +428,7 @@ LABEL_88:
 LABEL_98:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v20);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v20);
   }
   KeAbPostRelease(v20);
   v31 = CurrentThread->SpecialApcDisable++ == -1;
@@ -438,7 +438,7 @@ LABEL_98:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C67448);
   v31 = CurrentThread->SpecialApcDisable++ == -1;

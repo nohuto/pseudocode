@@ -20,11 +20,11 @@ __int64 __fastcall CStreamGroup::DestroyExclusiveModeStream(CStreamGroup *this, 
 {
   unsigned int v4; // ebx
   const struct _tlgProvider_t *v5; // rax
-  struct IStreamInstanceInternal *Stream; // rax
-  __int64 v7; // rbx
+  struct IPropertyStore *Stream; // rax
+  struct IPropertyStore *v7; // rbx
   _QWORD *v8; // rbx
   __int64 v10; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-D8h] BYREF
+  struct IPropertyStore *v11; // [rsp+28h] [rbp-D8h] BYREF
   _RTL_CRITICAL_SECTION *v12; // [rsp+30h] [rbp-D0h] BYREF
   _RTL_CRITICAL_SECTION *v13; // [rsp+38h] [rbp-C8h] BYREF
   LARGE_INTEGER PerformanceCount; // [rsp+40h] [rbp-C0h] BYREF
@@ -36,10 +36,10 @@ __int64 __fastcall CStreamGroup::DestroyExclusiveModeStream(CStreamGroup *this, 
     CPerfTracker::CPerfTracker(&PerformanceCount, v5, "SrvSubmixImpl_DestroyStream", 0LL);
     EnterCriticalSection((LPCRITICAL_SECTION)this + 5);
     v13 = (_RTL_CRITICAL_SECTION *)((char *)this + 200);
-    Stream = CSubmixImpl::FindStream((CStreamGroup *)((char *)this + 24), a2);
+    Stream = (struct IPropertyStore *)CSubmixImpl::FindStream((CStreamGroup *)((char *)this + 24), a2);
     wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
       &v11,
-      (__int64)Stream);
+      Stream);
     v7 = v11;
     if ( v11 )
     {
@@ -67,7 +67,7 @@ __int64 __fastcall CStreamGroup::DestroyExclusiveModeStream(CStreamGroup *this, 
         (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\streamgroup.cpp",
         (const char *)0x887C001ALL);
     }
-    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v11);
+    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v11);
     CSAutoLock<1>::~CSAutoLock<1>(&v13);
     CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
   }

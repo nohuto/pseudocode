@@ -51,7 +51,7 @@ __int64 __fastcall RetailDemoExperienceManager::SubscribeToServices(
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
 
   wil::EnterCriticalSection(&lpCriticalSection, (_RTL_CRITICAL_SECTION *)((char *)this + 416));
-  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 22, (__int64)a2);
+  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 22, a2);
   v4 = *((_QWORD *)this + 22);
   v5 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, char *))(*(_QWORD *)v4 + 24LL);
   v6 = *((_QWORD *)this + 23);

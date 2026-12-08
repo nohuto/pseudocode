@@ -78,7 +78,7 @@ BOOLEAN __fastcall ExpDeleteTimer(PKTIMER a1, __int64 a2, __int64 a3, struct _KL
       ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     if ( v13 )
     {
       PoDestroyReasonContext(v13);

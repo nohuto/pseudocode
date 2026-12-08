@@ -36,7 +36,7 @@ __int64 __fastcall NtDxgkGetTrackedWorkloadStatistics(struct DXGDEVICE *a1)
   struct COREDEVICEACCESS *v14; // r8
   unsigned __int64 *v15; // rax
   struct DXGDEVICE *v16; // rdx
-  ULONG64 v17; // rdx
+  char *v17; // rdx
   _QWORD *v18; // rdx
   _DWORD *v19; // rdx
   struct DXGDEVICE *v20; // [rsp+50h] [rbp-348h] BYREF
@@ -100,14 +100,14 @@ __int64 __fastcall NtDxgkGetTrackedWorkloadStatistics(struct DXGDEVICE *a1)
           if ( (int)v10 >= 0 )
           {
             DXGTRACKEDWORKLOAD::ReportStats(v9);
-            v17 = (ULONG64)a1 + 536;
+            v17 = (char *)a1 + 536;
             if ( (unsigned __int64)a1 + 536 >= MmUserProbeAddress )
             {
-              v17 = MmUserProbeAddress;
+              v17 = (char *)MmUserProbeAddress;
             }
             *(_OWORD *)v17 = *(_OWORD *)&v24[536];
-            *(_OWORD *)(v17 + 16) = *(_OWORD *)&v24[552];
-            *(_QWORD *)(v17 + 32) = *(_QWORD *)&v24[568];
+            *((_OWORD *)v17 + 1) = *(_OWORD *)&v24[552];
+            *((_QWORD *)v17 + 4) = *(_QWORD *)&v24[568];
             v18 = (_QWORD *)((char *)a1 + 576);
             if ( (unsigned __int64)a1 + 576 >= MmUserProbeAddress )
             {

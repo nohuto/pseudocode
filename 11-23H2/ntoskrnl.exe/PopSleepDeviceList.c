@@ -114,7 +114,7 @@ void __fastcall PopSleepDeviceList(__int64 a1, __int64 a2)
       *v8 = a1 + 432;
       *v10 = v8;
       *(_QWORD *)(a1 + 440) = v8;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

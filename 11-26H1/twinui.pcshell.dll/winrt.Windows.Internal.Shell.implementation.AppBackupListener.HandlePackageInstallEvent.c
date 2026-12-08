@@ -39,7 +39,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   volatile signed __int32 *v17; // [rsp+30h] [rbp-48h] BYREF
   _BYTE v18[8]; // [rsp+38h] [rbp-40h] BYREF
   volatile signed __int32 **v19; // [rsp+40h] [rbp-38h]
-  __int64 v20; // [rsp+98h] [rbp+20h] BYREF
+  struct IUnknown v20; // [rsp+98h] [rbp+20h] BYREF
 
   v6 = std::_WChar_traits<wchar_t>::length((__int64)&pvData);
   v7 = v6;
@@ -64,7 +64,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
   }
   v10 = (volatile signed __int32 **)winrt::impl::consume_Windows_ApplicationModel_IPackageId<winrt::Windows::ApplicationModel::IPackageId>::FamilyName(
-                                      &v20,
+                                      (__int64 *)&v20,
                                       &v17);
   if ( &v15 != v10 )
   {
@@ -85,9 +85,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     v14 = winrt::hstring::hstring((winrt::hstring *)v18, (const struct winrt::hstring *)&v15);
     winrt::Windows::Internal::Shell::implementation::AppBackupListener::HandlePackageEventHelper(a1, v14, v13);
   }
-  if ( v20 )
+  if ( v20.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(a2);

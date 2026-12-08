@@ -79,7 +79,7 @@ LABEL_5:
     v4 = StringCchPrintfW((unsigned __int16 *)v14, v9, *v5, hMem);
     if ( v4 >= 0 )
     {
-      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 248);
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 248));
       v11 = v10;
       v10 = 0LL;
       v14 = 0LL;

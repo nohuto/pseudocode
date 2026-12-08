@@ -70,7 +70,7 @@ __int64 __fastcall EtwpCoverageEnsureUserModeView(__int64 a1)
     v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpCoverageLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v8 & 2) != 0 && (v8 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&EtwpCoverageLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EtwpCoverageLock);
     }
     KeAbPostRelease((ULONG_PTR)&EtwpCoverageLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -24,7 +24,7 @@ __int64 __fastcall IsPublisherSignatureValidForType(unsigned __int16 *a1, unsign
   __int64 v6; // rcx
   __int64 v7; // rcx
   __int64 v8; // rcx
-  BOOL v9; // edi
+  _BOOL8 v9; // rdi
   __int64 v10; // rdx
   _QWORD *v12[3]; // [rsp+20h] [rbp-C8h] BYREF
   char v13; // [rsp+38h] [rbp-B0h]
@@ -71,7 +71,7 @@ __int64 __fastcall IsPublisherSignatureValidForType(unsigned __int16 *a1, unsign
     }
     else
     {
-      v9 = 0;
+      LODWORD(v9) = 0;
     }
     *a3 = v9;
     *(_DWORD *)(*(_QWORD *)std::_Hash<std::_Umap_traits<std::pair<std::wstring const,std::wstring const> const,int,std::_Uhash_compare<std::pair<std::wstring const,std::wstring const> const,path_scheme_hash_t,path_scheme_equal_to_t>,std::allocator<std::pair<std::pair<std::wstring const,std::wstring const> const,int>>,0>>::_Try_emplace<std::pair<std::wstring const,std::wstring const> const &,>(

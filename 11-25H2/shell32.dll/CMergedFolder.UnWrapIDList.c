@@ -19,14 +19,14 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
         struct _ITEMID_CHILD **a6,
         int *a7)
 {
-  int v10; // edi
-  signed int v11; // ebx
+  __int64 v10; // rdi
+  int v11; // ebx
   struct _ITEMID_CHILD **v12; // r14
   struct CMergedFldrNamespace *v13; // r15
   struct _ITEMID_CHILD *v14; // rcx
   int v15; // r14d
   __int64 v16; // rbp
-  LPITEMIDLIST *v17; // rbx
+  struct _ITEMID_CHILD **v17; // rbx
   LPITEMIDLIST pidl; // [rsp+40h] [rbp-58h] BYREF
   struct CMergedFldrNamespace *v19; // [rsp+48h] [rbp-50h] BYREF
   signed __int64 v20; // [rsp+50h] [rbp-48h]
@@ -39,7 +39,7 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
   {
     return 2147942487LL;
   }
-  v10 = 0;
+  LODWORD(v10) = 0;
   pidl = 0LL;
   v11 = 0;
   v19 = 0LL;
@@ -68,14 +68,14 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
       }
       if ( a5 )
       {
-        v10 = SHILClone(*((const ITEMIDLIST **)v13 + 3), &a5[v11]);
+        LODWORD(v10) = SHILClone(*((const ITEMIDLIST **)v13 + 3), &a5[v11]);
       }
       if ( a6 )
       {
         *v12 = 0LL;
-        if ( v10 >= 0 )
+        if ( (int)v10 >= 0 )
         {
-          v10 = SHILCloneFirst(pidl, &a6[v11]);
+          LODWORD(v10) = SHILCloneFirst(pidl, &a6[v11]);
         }
       }
       ILFree(pidl);
@@ -83,23 +83,23 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
       ++v11;
       this = v21;
       ++v12;
-      if ( v10 >= 0 )
+      if ( (int)v10 >= 0 )
       {
         continue;
       }
     }
-    if ( v10 < 0 )
+    if ( (int)v10 < 0 )
     {
       v15 = 0;
       v16 = v11;
       if ( v11 > 0 )
       {
-        v17 = (LPITEMIDLIST *)a6;
+        v17 = a6;
         do
         {
           if ( a4 )
           {
-            SafeRelease<IViewSettings>((__int64 *)&a4[v15]);
+            SafeRelease<IViewSettings>((IUnknown *)&a4[v15]);
           }
           if ( a5 )
           {
@@ -107,7 +107,7 @@ __int64 __fastcall CMergedFolder::UnWrapIDList(
           }
           if ( a6 )
           {
-            ILFree(*v17);
+            ILFree((LPITEMIDLIST)*v17);
           }
           ++v15;
           ++v17;

@@ -25,7 +25,7 @@ void __fastcall PopFxIssueComponentPerfStateChanges(
 {
   __int64 v10; // rbx
   int v11; // r12d
-  __int64 v12; // r13
+  void *v12; // r13
   int v13; // eax
   int v14; // r15d
   unsigned int *v15; // r14
@@ -52,7 +52,7 @@ void __fastcall PopFxIssueComponentPerfStateChanges(
   {
     PopFxBugCheck(0x61DuLL, BugCheckParameter2, *(unsigned int *)(a2 + 16), *(_QWORD *)(v10 + 80));
   }
-  v12 = (__int64)Src;
+  v12 = Src;
   if ( *(_BYTE *)(v10 + 74) )
   {
     memmove(*(void **)(v10 + 48), Src, 16LL * a4);
@@ -62,7 +62,7 @@ void __fastcall PopFxIssueComponentPerfStateChanges(
   }
   *(_QWORD *)(v10 + 80) = a6;
   KeResetEvent((PRKEVENT)(v10 + 8));
-  PopDiagTraceFxPerfRequest((__int64 *)v10, a4, v12);
+  PopDiagTraceFxPerfRequest((__int64 *)v10, a4, (__int64)v12);
   v13 = a3 & 1;
   v14 = a3 & 2;
   v21 = v13;
@@ -85,7 +85,7 @@ void __fastcall PopFxIssueComponentPerfStateChanges(
   }
   v16 = *v15;
   v22 = 0;
-  v17 = PopPluginRequestComponentPerfState(BugCheckParameter2, v16, a4, v12, (char *)&v22);
+  v17 = PopPluginRequestComponentPerfState(BugCheckParameter2, v16, a4, (__int64)v12, (char *)&v22);
   v18 = v22;
   v19 = v17;
   if ( v17 )

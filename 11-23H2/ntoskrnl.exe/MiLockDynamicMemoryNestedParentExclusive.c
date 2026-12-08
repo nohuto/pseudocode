@@ -31,7 +31,7 @@ __int64 __fastcall MiLockDynamicMemoryNestedParentExclusive(__int64 a1)
   _disable();
   LODWORD(result) = CurrentThread->AbEntrySummary;
   if ( CurrentThread->AbEntrySummary
-    || (result = KiAbTryReclaimOrphanedEntries((__int64)v2, (__int64)CurrentThread), (_DWORD)result) )
+    || (result = KiAbTryReclaimOrphanedEntries((__int64)v2, CurrentThread), (_DWORD)result) )
   {
     _BitScanForward(&v6, result);
     v12 = v6;

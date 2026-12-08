@@ -136,7 +136,7 @@ __int64 __fastcall CLibrariesFolderBase::_OnBindToObject(
   if ( _(v15, &IID_ITransferMediumItem) )
   {
     v17 = -2147467263;
-    if ( (unsigned int)BindCtx_GetFileOperation((__int64)a4) != 3 )
+    if ( (unsigned int)BindCtx_GetFileOperation(a4) != 3 )
     {
       v18 = *(_QWORD *)this;
       pidl = 0LL;
@@ -209,7 +209,7 @@ LABEL_39:
     *a6 = 0LL;
     if ( a2 )
     {
-      Mode = BindCtx_GetMode((__int64 *)a4);
+      Mode = BindCtx_GetMode(a4);
       v17 = CLibrariesFolderBase::_WrapPropertyStore(v30, a2, (const ITEMIDLIST *)a3, v28, Mode, a5, a6);
     }
     else
@@ -225,7 +225,7 @@ LABEL_39:
               &pidl);
       if ( v17 >= 0 )
       {
-        v33 = BindCtx_GetMode((__int64 *)a4);
+        v33 = BindCtx_GetMode(a4);
         v31 = v40[0];
         v17 = CLibrariesFolderBase::_WrapPropertyStore(v34, ppv, pidl, (struct IUnknown *)v40[0], v33, a5, a6);
         ILFree(pidl);

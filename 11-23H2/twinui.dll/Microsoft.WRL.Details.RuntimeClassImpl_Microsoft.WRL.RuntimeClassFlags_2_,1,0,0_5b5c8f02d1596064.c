@@ -21,19 +21,19 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         struct IUnknown **a3)
 {
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   __int64 v5; // r8
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   struct IUnknown *v7; // r8
-  _DWORD *v8; // r11
+  struct _GUID *v8; // r11
   int CanCastTo; // ebx
-  _DWORD *v10; // r11
+  GUID *v10; // r11
   struct IUnknown *v11; // r8
   _DWORD *v12; // r11
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v5);
     *a3 = AsSite;

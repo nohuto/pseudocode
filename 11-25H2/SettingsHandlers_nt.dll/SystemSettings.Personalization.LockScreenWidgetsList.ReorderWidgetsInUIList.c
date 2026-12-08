@@ -70,7 +70,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
   int v12; // eax
   int v13; // eax
   volatile signed __int32 *v14; // r15
-  winrt::impl *v15; // rbx
+  PVOID Ptr; // rbx
   int v16; // eax
   _QWORD *v17; // rax
   __int64 j; // r12
@@ -90,7 +90,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
   __int64 *v32; // [rsp+40h] [rbp-128h] BYREF
   SystemSettings::Personalization::LockScreenWidgetsList *v33; // [rsp+48h] [rbp-120h] BYREF
   volatile signed __int32 *v34; // [rsp+50h] [rbp-118h] BYREF
-  winrt::impl *v35; // [rsp+58h] [rbp-110h] BYREF
+  RTL_SRWLOCK v35; // [rsp+58h] [rbp-110h] BYREF
   __int128 v36; // [rsp+60h] [rbp-108h] BYREF
   __int64 v37; // [rsp+70h] [rbp-F8h]
   __int64 *v38; // [rsp+78h] [rbp-F0h]
@@ -232,13 +232,13 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
             (unsigned int)j < (unsigned __int64)((__int64)(*((_QWORD *)&v36 + 1) - v36) >> 3);
             j = (unsigned int)(j + 1) )
       {
-        v35 = *(winrt::impl **)(v36 + 8 * j);
-        v15 = v35;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v35);
+        v35.Ptr = *(PVOID *)(v36 + 8 * j);
+        Ptr = v35.Ptr;
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v35);
         v16 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::SetAt(
                 *v38,
                 j,
-                (__int64)v15);
+                (__int64)Ptr);
         if ( v16 < 0 )
         {
           wil::details::in1diag3::Throw_Hr(
@@ -248,7 +248,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
             (const char *)(unsigned int)v16,
             v27);
         }
-        SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)v15, (__int64)v47);
+        SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)Ptr, (__int64)v47);
         winrt::param::hstring::hstring((winrt::param::hstring *)v44, (const unsigned __int16 *)v47);
         winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetCanvasExtension<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetCanvasExtension>::GetProperties(
           &v40,
@@ -266,7 +266,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
         std::wstring::_Tidy_deallocate(v46);
         winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v28);
         std::wstring::_Tidy_deallocate(v47);
-        if ( v15 )
+        if ( Ptr )
         {
           winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v35);
         }
@@ -308,7 +308,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::ReorderW
           v21 = *(_QWORD *)v21;
         }
         winrt::hstring::hstring((winrt::hstring *)&v35, (const unsigned __int16 *)v21);
-        SystemSettings::Personalization::LockScreenWidgetsSingleton::LockScreenWidgetsPinned(Instance, &v35);
+        SystemSettings::Personalization::LockScreenWidgetsSingleton::LockScreenWidgetsPinned(
+          Instance,
+          (winrt::impl **)&v35);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v35);
       }
       else

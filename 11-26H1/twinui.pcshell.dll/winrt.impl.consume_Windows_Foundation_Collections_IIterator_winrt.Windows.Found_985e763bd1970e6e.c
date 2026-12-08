@@ -16,18 +16,18 @@ __int64 *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterato
   signed int v3; // eax
   unsigned int v5; // [rsp+20h] [rbp-28h] BYREF
   __int128 v6; // [rsp+28h] [rbp-20h]
-  __int64 v7; // [rsp+50h] [rbp+8h] BYREF
+  struct IUnknown v7; // [rsp+50h] [rbp+8h] BYREF
   signed int v8; // [rsp+58h] [rbp+10h] BYREF
 
-  LOBYTE(v7) = 0;
+  LOBYTE(v7.lpVtbl) = 0;
   v2 = *a1;
   v5 = 0;
   v6 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 64LL))(v2, &v7);
+  v3 = (*(__int64 (__fastcall **)(__int64, struct IUnknown *))(*(_QWORD *)v2 + 64LL))(v2, &v7);
   winrt::check_hresult(&v8, v3, &v5);
-  if ( !(_BYTE)v7 )
+  if ( !LOBYTE(v7.lpVtbl) )
   {
-    v7 = 0LL;
+    v7.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
   }

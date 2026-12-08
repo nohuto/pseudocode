@@ -21,12 +21,14 @@ __int64 __fastcall AtmosCheck::GetCurrentEndpointsUnderLock(__int64 a1, __int64 
   _WORD *v7; // rax
   unsigned __int64 v8; // r8
   __int64 v9; // rcx
-  __int128 v10; // [rsp+28h] [rbp-40h] BYREF
-  __int64 v11; // [rsp+38h] [rbp-30h]
-  __int64 v12; // [rsp+40h] [rbp-28h]
+  _RTL_CRITICAL_SECTION *v10; // [rsp+20h] [rbp-48h]
+  __int128 v11; // [rsp+28h] [rbp-40h] BYREF
+  __int64 v12; // [rsp+38h] [rbp-30h]
+  __int64 v13; // [rsp+40h] [rbp-28h]
 
   v4 = (_RTL_CRITICAL_SECTION *)(a1 + 56);
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 56));
+  v10 = v4;
   v5 = *(_QWORD **)(a1 + 816);
   while ( 1 )
   {
@@ -36,27 +38,27 @@ __int64 __fastcall AtmosCheck::GetCurrentEndpointsUnderLock(__int64 a1, __int64 
       break;
     }
     v7 = (_WORD *)std::wstring::c_str((__int64)(v5 + 2));
-    v10 = 0LL;
     v11 = 0LL;
     v12 = 0LL;
+    v13 = 0LL;
     v8 = -1LL;
     do
     {
       ++v8;
     }
     while ( v7[v8] );
-    std::wstring::_Construct<1,unsigned short const *>((char **)&v10, v7, v8);
+    std::wstring::_Construct<1,unsigned short const *>((char **)&v11, v7, v8);
     v9 = a2[1];
     if ( v9 == a2[2] )
     {
-      std::vector<std::wstring>::_Emplace_reallocate<std::wstring>(a2, a2[1], (__int64)&v10);
+      std::vector<std::wstring>::_Emplace_reallocate<std::wstring>(a2, a2[1], (__int64)&v11);
     }
     else
     {
-      std::_Construct_in_place<std::wstring,std::wstring>(v9, (__int64)&v10);
+      std::_Construct_in_place<std::wstring,std::wstring>(v9, (__int64)&v11);
       a2[1] += 32LL;
     }
-    std::wstring::_Tidy_deallocate((__int64)&v10);
+    std::wstring::_Tidy_deallocate((__int64)&v11);
   }
   if ( v4 )
   {

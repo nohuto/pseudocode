@@ -7,7 +7,14 @@
  *     _tlgCreate1Sz_char
  */
 
-int __fastcall NtfsTelemetryUsnDelete(__int64 a1, __int64 a2, __int64 *a3, __int64 *a4, char a5, char a6, int a7)
+int __fastcall NtfsTelemetryUsnDelete(
+        __int64 a1,
+        __int64 a2,
+        UNICODE_STRING *a3,
+        __int64 *a4,
+        char a5,
+        char a6,
+        int a7)
 {
   _OWORD *v10; // rax
   __int128 *v11; // rax
@@ -23,7 +30,7 @@ int __fastcall NtfsTelemetryUsnDelete(__int64 a1, __int64 a2, __int64 *a3, __int
   char v21; // al
   int v22; // eax
   bool v23; // al
-  int v24; // ecx
+  int Buffer; // ecx
   ULONGLONG v25; // r9
   __int64 v26; // r11
   char v28; // [rsp+38h] [rbp-D0h] BYREF
@@ -202,9 +209,9 @@ int __fastcall NtfsTelemetryUsnDelete(__int64 a1, __int64 a2, __int64 *a3, __int
     v85 = &v29;
     v86 = 1LL;
     tlgCreate1Sz_char((__int64)v87, v17);
-    v24 = *((_DWORD *)a3 + 2);
+    Buffer = (int)a3->Buffer;
     v88 = &v35;
-    v38 = *a3;
+    v38 = *(_QWORD *)&a3->Length;
     v90 = &v38;
     v39 = a4[1];
     v92 = &v39;
@@ -220,7 +227,7 @@ int __fastcall NtfsTelemetryUsnDelete(__int64 a1, __int64 a2, __int64 *a3, __int
     v102 = v36;
     *(_DWORD *)&EventDescriptor.Level = 5;
     UserData.Ptr = (ULONGLONG)off_1400961C0;
-    v35 = v24;
+    v35 = Buffer;
     EventDescriptor.Keyword = v25;
     v89 = 4LL;
     v91 = 8LL;

@@ -55,7 +55,7 @@ LABEL_6:
     v13[2] = *(_QWORD *)a3;
     wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
       v13 + 3,
-      *a4);
+      (struct IPropertyStore *)*a4);
     v14 = *((_QWORD *)a1 + 2) + 1LL;
     if ( v14 < 0 )
     {

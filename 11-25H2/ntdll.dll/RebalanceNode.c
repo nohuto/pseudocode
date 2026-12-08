@@ -8,15 +8,15 @@
  *     PromoteNode
  */
 
-__int64 __fastcall RebalanceNode(__int64 a1)
+__int64 __fastcall RebalanceNode(_RTL_BALANCED_LINKS *a1)
 {
-  int v1; // r9d
-  __int64 v2; // r11
+  int Balance; // r9d
+  _RTL_BALANCED_LINKS *RightChild; // r11
   __int64 v3; // r11
   __int64 result; // rax
   __int64 v5; // r10
   int v6; // ebx
-  __int64 **v7; // rcx
+  __int64 **LeftChild; // rcx
   __int64 **v8; // rcx
   __int64 v9; // rcx
   char v10; // r9
@@ -25,36 +25,36 @@ __int64 __fastcall RebalanceNode(__int64 a1)
   char v13; // r9
   __int64 v14; // r11
 
-  v1 = *(char *)(a1 + 24);
-  if ( *(_BYTE *)(a1 + 24) == 1 )
+  Balance = a1->Balance;
+  if ( a1->Balance == 1 )
   {
-    v2 = *(_QWORD *)(a1 + 16);
+    RightChild = a1->RightChild;
   }
   else
   {
-    v2 = *(_QWORD *)(a1 + 8);
+    RightChild = a1->LeftChild;
   }
-  if ( *(_BYTE *)(v2 + 24) == (_BYTE)v1 )
+  if ( RightChild->Balance == (_BYTE)Balance )
   {
-    PromoteNode((__int64 **)v2);
+    PromoteNode((__int64 **)RightChild);
     *(_BYTE *)(v3 + 24) = 0;
     result = 0LL;
     *(_BYTE *)(v5 + 24) = 0;
   }
   else
   {
-    v6 = -v1;
-    if ( *(char *)(v2 + 24) == -v1 )
+    v6 = -Balance;
+    if ( RightChild->Balance == -Balance )
     {
-      if ( (_BYTE)v1 == 1 )
+      if ( (_BYTE)Balance == 1 )
       {
-        v7 = *(__int64 ***)(v2 + 8);
+        LeftChild = (__int64 **)RightChild->LeftChild;
       }
       else
       {
-        v7 = *(__int64 ***)(v2 + 16);
+        LeftChild = (__int64 **)RightChild->RightChild;
       }
-      PromoteNode(v7);
+      PromoteNode(LeftChild);
       PromoteNode(v8);
       *(_BYTE *)(v11 + 24) = 0;
       *(_BYTE *)(v12 + 24) = 0;
@@ -76,7 +76,7 @@ __int64 __fastcall RebalanceNode(__int64 a1)
     }
     else
     {
-      PromoteNode((__int64 **)v2);
+      PromoteNode((__int64 **)RightChild);
       result = 1LL;
       *(_BYTE *)(v14 + 24) = -v13;
     }

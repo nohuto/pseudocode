@@ -188,7 +188,7 @@ __int64 FxIFR(
   va_start(va1, MessageNumber);
   va_start(va, MessageNumber);
   v30 = va_arg(va1, const void *);
-  if ( unk_1400C8098 )
+  if ( FxLibraryGlobals.IfrDisabled )
   {
     return 0LL;
   }

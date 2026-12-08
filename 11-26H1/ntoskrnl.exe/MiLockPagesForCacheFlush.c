@@ -16,7 +16,7 @@ void __fastcall MiLockPagesForCacheFlush(__int64 *a1)
   __int64 v3; // rdi
   unsigned __int8 CurrentIrql; // si
   int v5; // eax
-  unsigned int v6; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+40h] [rbp+8h] BYREF
 
   a1[5] = 0LL;
   a1[6] = 0LL;
@@ -36,7 +36,7 @@ void __fastcall MiLockPagesForCacheFlush(__int64 *a1)
       }
       else if ( *((_DWORD *)a1 + 16) )
       {
-        v6 = 0;
+        v6.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
         {
           do
@@ -57,7 +57,7 @@ void __fastcall MiLockPagesForCacheFlush(__int64 *a1)
         {
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
         }
-        v6 = 0;
+        v6.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
         {
           do

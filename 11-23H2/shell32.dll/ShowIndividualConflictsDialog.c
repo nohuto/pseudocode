@@ -33,9 +33,9 @@ __int64 __fastcall ShowIndividualConflictsDialog(
 
   v10 = 0;
   *a7 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Du, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Du, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
   }
   v19 = 0LL;
   v11 = (**a5)(a5, &GUID_cd904a72_e610_47b1_af43_2e47adb17c70, &v19);
@@ -77,13 +77,9 @@ __int64 __fastcall ShowIndividualConflictsDialog(
   if ( v11 < 0 )
   {
 LABEL_16:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Eu,
-        (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
-        v11);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Eu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v11);
     }
   }
   ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v19);

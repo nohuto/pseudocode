@@ -42,11 +42,11 @@ NTSTATUS __stdcall IoVerifyVolume(PDEVICE_OBJECT DeviceObject, BOOLEAN AllowRawM
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   KeWaitForSingleObject(&DeviceObject->DeviceLock, Executive, 0, 0, 0LL);
-  if ( !IopReferenceVerifyVpb((__int64)DeviceObject, (ULONG_PTR *)&v16, &DeviceObjecta) )
+  if ( !IopReferenceVerifyVpb(DeviceObject, (ULONG_PTR *)&v16, &DeviceObjecta) )
   {
     v6 = 0;
 LABEL_11:
-    if ( (int)IopCreateVpb((__int64)DeviceObject) < 0
+    if ( (int)IopCreateVpb(DeviceObject) < 0
       || (PoVolumeDevice((__int64)DeviceObject),
           v16 = 0LL,
           (int)IopMountVolume((ULONG_PTR)DeviceObject, AllowRawMount, 1, 0, (ULONG_PTR *)&v16) < 0) )
@@ -90,7 +90,7 @@ LABEL_11:
   CurrentStackLocation[-1].Parameters.QueryDirectory.FileName = (PUNICODE_STRING)DeviceObjecta;
   *(_WORD *)&CurrentStackLocation[-1].MajorFunction = 525;
   CurrentStackLocation[-1].Parameters.WMI.ProviderId = v12;
-  IopQueueThreadIrp((__int64)Irp);
+  IopQueueThreadIrp(Irp);
   v6 = IofCallDriver(v7, v10);
   if ( v6 == STATUS_PENDING )
   {

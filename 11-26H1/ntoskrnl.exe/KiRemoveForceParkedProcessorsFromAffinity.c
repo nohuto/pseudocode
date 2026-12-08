@@ -7,7 +7,7 @@
  *     KeEnumerateNextNodeInSystem
  */
 
-__int64 __fastcall KiRemoveForceParkedProcessorsFromAffinity(_WORD *a1)
+__int64 __fastcall KiRemoveForceParkedProcessorsFromAffinity(struct _KAFFINITY_EX *a1)
 {
   __int64 v2; // r8
   unsigned int v3; // edx
@@ -54,9 +54,9 @@ LABEL_6:
       return result;
     }
     v7 = *(unsigned __int16 *)(v4 + 136);
-    if ( *a1 > (unsigned __int16)v7 )
+    if ( a1->Count > (unsigned __int16)v7 )
     {
-      *(_QWORD *)&a1[4 * v7 + 4] &= ~*(_QWORD *)(v4 + 104);
+      a1->Bitmap[v7] &= ~*(_QWORD *)(v4 + 104);
     }
   }
 }

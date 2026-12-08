@@ -36,7 +36,7 @@ __int64 __fastcall MiUnlinkSessionList(_QWORD *a1)
     *(_QWORD *)(v3 + 8) = v4;
     RtlAvlRemoveNode((unsigned __int64 *)&qword_140C65AB0, a1 + 17);
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall MiUnlinkSessionList(_QWORD *a1)
       SchedulerAssist[5] &= result;
       if ( v9 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -26,9 +26,9 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Remove
   unsigned __int32 v6; // eax
   unsigned int v7; // ebx
   __int64 *i; // r11
-  _WORD *v9; // r8
+  _QWORD *v9; // r8
   __int64 v10; // rcx
-  _WORD *v11; // r8
+  _QWORD *v11; // r8
   __int64 *v12; // rcx
   __int64 v13; // rcx
   int updated; // eax
@@ -68,7 +68,7 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Remove
         v9 = a2;
         if ( a2[3] >= 8uLL )
         {
-          v9 = (_WORD *)*a2;
+          v9 = (_QWORD *)*a2;
         }
         v10 = (__int64)i;
         if ( (unsigned __int64)i[3] >= 8 )
@@ -99,7 +99,7 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Remove
         v11 = a2;
         if ( a2[3] >= 8uLL )
         {
-          v11 = (_WORD *)*a2;
+          v11 = (_QWORD *)*a2;
         }
         v12 = &qword_180383690;
         if ( (unsigned __int64)qword_1803836A8 >= 8 )

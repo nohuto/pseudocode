@@ -10,7 +10,7 @@
  *     RtlWriteRegistryValue
  */
 
-__int64 __fastcall WmipSaveGuidSecurityDescriptor(__int64 a1, void *a2)
+__int64 __fastcall WmipSaveGuidSecurityDescriptor(UNICODE_STRING *a1, void *a2)
 {
   WCHAR *TargetPath; // rbx
   ULONG v5; // r14d
@@ -53,11 +53,11 @@ __int64 __fastcall WmipSaveGuidSecurityDescriptor(__int64 a1, void *a2)
   }
   if ( !PersistedStateLocation )
   {
-    v8 = RtlWriteRegistryValue(0, TargetPath, *(PCWSTR *)(a1 + 8), 3u, a2, v5);
+    v8 = RtlWriteRegistryValue(0, TargetPath, a1->Buffer, 3u, a2, v5);
   }
   if ( v8 == -1073741772 )
   {
-    v8 = RtlWriteRegistryValue(2u, L"WMI\\Security", *(PCWSTR *)(a1 + 8), 3u, a2, v5);
+    v8 = RtlWriteRegistryValue(2u, L"WMI\\Security", a1->Buffer, 3u, a2, v5);
   }
   if ( TargetPath )
   {

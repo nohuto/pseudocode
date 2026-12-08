@@ -11,7 +11,7 @@
  *     PsGetIoPriorityThread
  */
 
-char __fastcall CcForceWriteThrough(__int64 a1, unsigned int a2, __int64 a3, char a4)
+char __fastcall CcForceWriteThrough(PFILE_OBJECT a1, unsigned int a2, __int64 a3, char a4)
 {
   char v4; // r15
   __int64 *PrivateVolumeCacheMapFromFileObject; // r12
@@ -47,8 +47,8 @@ char __fastcall CcForceWriteThrough(__int64 a1, unsigned int a2, __int64 a3, cha
     if ( CcEnablePerVolumeLazyWriter )
     {
       KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
-      PrivateVolumeCacheMapFromFileObject = CcGetPrivateVolumeCacheMapFromFileObject((_QWORD *)a1, v9);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      PrivateVolumeCacheMapFromFileObject = CcGetPrivateVolumeCacheMapFromFileObject(a1, v9);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -74,9 +74,9 @@ char __fastcall CcForceWriteThrough(__int64 a1, unsigned int a2, __int64 a3, cha
       a2 = v24;
     }
   }
-  if ( (*(_DWORD *)(a1 + 80) & 0x1000000) != 0
-    && !CcCanIWriteStreamEx(v9, (__int64)PrivateVolumeCacheMapFromFileObject, a1, a2, 0, 0, 0LL)
-    || a4 && (int)PsGetIoPriorityThread((__int64)KeGetCurrentThread()) <= 0 && (*(_DWORD *)(a1 + 80) & 0x8000) == 0 )
+  if ( (a1->Flags & 0x1000000) != 0
+    && !CcCanIWriteStreamEx(v9, (__int64)PrivateVolumeCacheMapFromFileObject, (__int64)a1, a2, 0, 0, 0LL)
+    || a4 && (int)PsGetIoPriorityThread((__int64)KeGetCurrentThread()) <= 0 && (a1->Flags & 0x8000) == 0 )
   {
     v4 = 1;
     if ( a4 )
@@ -85,7 +85,7 @@ char __fastcall CcForceWriteThrough(__int64 a1, unsigned int a2, __int64 a3, cha
       {
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v9 + 768), &v23);
         *(_DWORD *)(a3 + 152) |= 0x400u;
-        KxReleaseQueuedSpinLock((signed __int64)&v23);
+        KxReleaseQueuedSpinLock(&v23);
         v17 = v23.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

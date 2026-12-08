@@ -63,7 +63,7 @@ __int64 __fastcall ndisQuerySupportedGuidToOidList(struct _NDIS_MINIPORT_BLOCK *
   unsigned __int16 v48; // r9
   unsigned __int16 v49; // r9
   struct _NDIS_FILTER_BLOCK *MessageGuid; // [rsp+20h] [rbp-E0h]
-  struct _NDIS_FILTER_BLOCK *v51; // [rsp+28h] [rbp-D8h]
+  struct _NDIS_MINIPORT_BLOCK *v51; // [rsp+28h] [rbp-D8h]
   __int64 Tag; // [rsp+30h] [rbp-D0h]
   unsigned __int16 v53; // [rsp+50h] [rbp-B0h] BYREF
   PVOID P; // [rsp+58h] [rbp-A8h] BYREF
@@ -81,7 +81,7 @@ __int64 __fastcall ndisQuerySupportedGuidToOidList(struct _NDIS_MINIPORT_BLOCK *
   memset(&v58[1], 0, 0xF7uLL);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v51 = (struct _NDIS_FILTER_BLOCK *)a1;
+    v51 = a1;
     WPP_RECORDER_SF_q(
       WPP_GLOBAL_Control->AutoLogContext,
       4u,
@@ -99,7 +99,17 @@ __int64 __fastcall ndisQuerySupportedGuidToOidList(struct _NDIS_MINIPORT_BLOCK *
   *(_DWORD *)&v58[8] = 0;
   *(_QWORD *)&v58[40] = 0LL;
   *(_DWORD *)&v58[48] = 0;
-  v5 = ndisQuerySetMiniportEx2(a1, v3, (struct _NDIS_OID_REQUEST *)v58, v4, MessageGuid, v51, '2wDN', &P, &v56, &v55);
+  v5 = ndisQuerySetMiniportEx2(
+         a1,
+         v3,
+         (struct _NDIS_OID_REQUEST *)v58,
+         v4,
+         MessageGuid,
+         (struct _NDIS_FILTER_BLOCK *)v51,
+         '2wDN',
+         &P,
+         &v56,
+         &v55);
   if ( v5 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

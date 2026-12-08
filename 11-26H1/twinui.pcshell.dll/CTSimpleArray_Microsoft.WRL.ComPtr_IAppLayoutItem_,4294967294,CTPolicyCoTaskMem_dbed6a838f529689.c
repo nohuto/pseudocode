@@ -15,13 +15,13 @@ __int64 __fastcall CTSimpleArray<Microsoft::WRL::ComPtr<IAppLayoutItem>,42949672
         __int64 *a2,
         unsigned __int64 a3)
 {
-  unsigned __int64 *v3; // r14
+  __int64 *v3; // r14
   int v4; // esi
   unsigned __int64 v5; // rax
   __int64 *v9; // r15
-  unsigned __int64 v10; // rbp
+  __int64 v10; // rbp
 
-  v3 = (unsigned __int64 *)(a1 + 1);
+  v3 = a1 + 1;
   v4 = 0;
   v5 = a1[1];
   v9 = a1 + 1;
@@ -45,7 +45,7 @@ __int64 __fastcall CTSimpleArray<Microsoft::WRL::ComPtr<IAppLayoutItem>,42949672
   if ( a3 < *v3 )
   {
     memmove_0((void *)(*a1 + 8 * a3 + 8), (const void *)(*a1 + 8 * a3), 8 * (*v3 - a3));
-    v3 = (unsigned __int64 *)v9;
+    v3 = v9;
   }
   *v3 = v10;
   CTSimpleArray<Microsoft::WRL::ComPtr<IAppLayoutItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IAppLayoutItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IAppLayoutItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IAppLayoutItem>>>::_InternalSetAtIndex<Microsoft::WRL::ComPtr<IAppLayoutItem> &&>(

@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         const struct IInspectable *a2,
         const struct IInspectable *a3)
 {
-  __int64 *v4; // rax
+  IUnknownVtbl *v4; // rax
   void (__fastcall ***v5)(_QWORD, const char *, __int64 *); // rbx
   char v6; // r8
   __int64 *v7; // rax
@@ -44,19 +44,19 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   __int64 *v13; // rax
   __int64 *v14; // rax
   __int64 *v15; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v16; // [rsp+28h] [rbp-28h] BYREF
+  struct IUnknown v16; // [rsp+28h] [rbp-28h] BYREF
   __int128 v17; // [rsp+30h] [rbp-20h] BYREF
   __int64 v18[2]; // [rsp+40h] [rbp-10h] BYREF
   void (__fastcall ***v19)(_QWORD, const char *, __int64 *); // [rsp+70h] [rbp+20h] BYREF
-  __int64 *v20; // [rsp+88h] [rbp+38h] BYREF
+  struct IUnknown v20; // [rsp+88h] [rbp+38h] BYREF
 
   SnapFlyoutTelemetry::SnapFlyoutInstance_ControlLoaded<unsigned int &>((int *)this + 80);
   if ( !*((_BYTE *)this + 340) )
   {
-    v4 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-           (__int64 **)this + 36,
-           &v16);
-    v20 = v4;
+    v4 = (IUnknownVtbl *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                           (__int64 **)this + 36,
+                           &v16);
+    v20.lpVtbl = v4;
     v15 = &qword_180931A08;
     _InterlockedIncrement64(&qword_180931A08);
     if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Controls::Primitives::FlyoutBase,winrt::Windows::UI::Xaml::Controls::Primitives::IFlyoutBaseStatics> )
@@ -64,7 +64,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       winrt::impl::consume_Windows_System_ILauncherStatics<winrt::Windows::System::ILauncherStatics>::LaunchUriAsync(
         (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Controls::Primitives::FlyoutBase,winrt::Windows::UI::Xaml::Controls::Primitives::IFlyoutBaseStatics>,
         &v19,
-        v4);
+        (__int64 *)v4);
       _InterlockedDecrement64(&qword_180931A08);
     }
     else
@@ -73,11 +73,11 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Controls::Primitives::FlyoutBase,winrt::Windows::UI::Xaml::Controls::Primitives::IFlyoutBaseStatics>::call<_lambda_31ba74b9cb16bf6a9b7d565f4d03ce46_ &>(
         &qword_180931A08,
         &v19,
-        &v20);
+        (__int64 **)&v20);
     }
-    if ( v16 )
+    if ( v16.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
     }
     v5 = v19;
     if ( v19 )
@@ -110,7 +110,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v18);
         }
       }
-      if ( v20 )
+      if ( v20.lpVtbl )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
       }
@@ -136,9 +136,9 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
           &v16);
         *(_QWORD *)&v17 = winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::OnPointerEntered;
         DWORD2(v17) = 0;
-        winrt::Windows::UI::Xaml::Input::PointerEventHandler::PointerEventHandler(&v15, &v16, &v17);
+        winrt::Windows::UI::Xaml::Input::PointerEventHandler::PointerEventHandler(&v15, (__int64 *)&v16, &v17);
         v10 = winrt::impl::consume_Windows_UI_Xaml_IUIElement<winrt::Windows::UI::Xaml::IUIElement>::PointerEntered(
-                (void (__fastcall ****)(_QWORD, const char *, __int64 *))&v20,
+                &v20,
                 v18,
                 v9,
                 (__int64 *)&v15);
@@ -160,9 +160,9 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
         }
-        if ( v16 )
+        if ( v16.lpVtbl )
         {
-          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
+          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
         }
         winrt::impl::root_implements<WindowDragInputProvider,winrt::Windows::Foundation::IInspectable>::get_weak<WindowDragInputProvider>(
           (volatile signed __int64 *)this,
@@ -171,10 +171,10 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         DWORD2(v17) = 0;
         winrt::Windows::UI::Xaml::Input::PointerEventHandler::PointerEventHandler(&v16, (__int64 *)&v15, &v17);
         v13 = winrt::impl::consume_Windows_UI_Xaml_IUIElement<winrt::Windows::UI::Xaml::IUIElement>::PointerExited(
-                (void (__fastcall ****)(_QWORD, const char *, __int64 *))&v20,
+                &v20,
                 v18,
                 v12,
-                &v16);
+                (__int64 *)&v16);
         __4__event_revoker_UIUIElement_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BCBA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
           (__int64 *)this + 32,
           v13);
@@ -189,15 +189,15 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
             winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v18);
           }
         }
-        if ( v16 )
+        if ( v16.lpVtbl )
         {
-          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
+          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
         }
         if ( v15 )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
         }
-        if ( v20 )
+        if ( v20.lpVtbl )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
         }

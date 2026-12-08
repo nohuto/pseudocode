@@ -186,7 +186,7 @@ __int64 __fastcall NtfsBuildCorruptionCtx_CallStack(
                       *((_QWORD *)PoolWithTag + *(unsigned __int16 *)(v20 + 8)),
                       (__int64)v8,
                       a5,
-                      (__int64)&v44,
+                      &v44,
                       &v37);
               v26 = v11 >= 0;
               v25 = v36;

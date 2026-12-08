@@ -22,7 +22,7 @@ int __fastcall ParkIcon(struct tagWND *a1, LONG *a2)
   LONG v10; // edi
   int v11; // r13d
   __int64 Prop; // rax
-  const struct tagWND *v13; // r14
+  struct tagWND *v13; // r14
   int v14; // r12d
   int v15; // esi
   int v16; // r15d
@@ -39,7 +39,7 @@ int __fastcall ParkIcon(struct tagWND *a1, LONG *a2)
   int v28; // [rsp+64h] [rbp-5h]
   int v29; // [rsp+68h] [rbp-1h]
   __int64 v30; // [rsp+70h] [rbp+7h]
-  const struct tagWND **v31; // [rsp+78h] [rbp+Fh]
+  struct tagWND **v31; // [rsp+78h] [rbp+Fh]
   int v34; // [rsp+E0h] [rbp+77h]
   int v35; // [rsp+E8h] [rbp+7Fh]
 
@@ -56,8 +56,8 @@ int __fastcall ParkIcon(struct tagWND *a1, LONG *a2)
     a2[1] = -32000;
     return Prop;
   }
-  v31 = (const struct tagWND **)*((_QWORD *)a1 + 13);
-  InternalGetRealClientRect((const struct tagWND *)v31, (__int64)&rcDst, 1, 0LL, 1);
+  v31 = (struct tagWND **)*((_QWORD *)a1 + 13);
+  InternalGetRealClientRect((const struct tagWND *)v31, &rcDst, 1, 0LL, 1);
   v6 = *(_DWORD *)(gpsi + 2120LL);
   if ( (v6 & 1) != 0 )
   {
@@ -129,7 +129,7 @@ int __fastcall ParkIcon(struct tagWND *a1, LONG *a2)
       }
       if ( (v17 & 0x20) != 0 )
       {
-        GetRect(v13, (__int64)&rcDst, 66);
+        GetRect(v13, &rcDst, 66);
       }
       else
       {
@@ -152,7 +152,7 @@ int __fastcall ParkIcon(struct tagWND *a1, LONG *a2)
         break;
       }
 LABEL_13:
-      v13 = (const struct tagWND *)*((_QWORD *)v13 + 11);
+      v13 = (struct tagWND *)*((_QWORD *)v13 + 11);
     }
     while ( v13 );
     v22 = v16;

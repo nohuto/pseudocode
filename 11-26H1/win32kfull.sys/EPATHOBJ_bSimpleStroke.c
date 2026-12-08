@@ -31,23 +31,23 @@ __int64 __fastcall EPATHOBJ_bSimpleStroke(
         struct _LINEATTRS *a9,
         unsigned int a10)
 {
-  struct _BRUSHOBJ *v11; // r12
+  BRUSHOBJ *v11; // r12
   int *v12; // rcx
-  unsigned int v14; // r14d
+  MIX v14; // r14d
   struct EPATHOBJ *v15; // r11
   SURFOBJ *v16; // rbx
   int v17; // eax
-  char *v19; // r12
+  signed __int64 v19; // r12
   FLONG fl; // ecx
-  unsigned __int64 v21; // r14
+  signed __int64 v21; // r14
   __int64 v22; // rax
   __int64 v23; // rax
   int v24; // eax
   int v25; // r12d
-  __int64 (__fastcall *v26)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, unsigned int); // rax
+  __int64 (__fastcall *v26)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, MIX); // rax
   __int64 (__fastcall *v27)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, unsigned int); // rax
   int v28; // r14d
-  __int64 (__fastcall *v29)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, MIX); // rax
+  __int64 (__fastcall *v29)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, MIX); // rax
   CLIPOBJ *pco; // [rsp+50h] [rbp-B0h] BYREF
   MIX mix; // [rsp+58h] [rbp-A8h]
   int v32; // [rsp+5Ch] [rbp-A4h] BYREF
@@ -147,7 +147,7 @@ __int64 __fastcall EPATHOBJ_bSimpleStroke(
       {
         PushThreadGuardedObject((__int64)v37, (__int64)a1, (__int64)vCleanupPathStackObj);
       }
-      v26 = *(__int64 (__fastcall **)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, unsigned int))&pco[116].rclBounds.top;
+      v26 = *(__int64 (__fastcall **)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, MIX))&pco[116].rclBounds.top;
       if ( v26 )
       {
         v25 = v26(a4 + 24, a1, v35, v34, pbo, pptlBrushOrg, a9, v14);
@@ -191,7 +191,7 @@ LABEL_4:
       }
       return 0LL;
     }
-    v19 = (char *)(a4 + 24);
+    v19 = a4 + 24;
     pco = v35;
     BOUNDCLIPRGNTOSURFACE::BOUNDCLIPRGNTOSURFACE((BOUNDCLIPRGNTOSURFACE *)v40, (struct _SURFOBJ *)(a4 + 24), &pco);
     if ( !v42 )
@@ -199,7 +199,7 @@ LABEL_4:
       goto LABEL_62;
     }
     fl = a1->fl;
-    v21 = a4 & -(__int64)(v19 != 0LL);
+    v21 = a4 & -(__int64)(v19 != 0);
     if ( (a9->fl & 1) != 0 )
     {
       if ( (fl & 0x10) == 0 && !pathwide::bWiden((pathwide *)a1, (struct EPATHOBJ *)a1, v34, a9) )
@@ -218,10 +218,10 @@ LABEL_4:
       {
         goto LABEL_62;
       }
-      v22 = *(_QWORD *)((a4 & -(__int64)(v19 != 0LL)) + 0x30);
-      if ( *(_WORD *)((a4 & -(__int64)(v19 != 0LL)) + 0x64) )
+      v22 = *(_QWORD *)((a4 & -(__int64)(v19 != 0)) + 0x30);
+      if ( *(_WORD *)((a4 & -(__int64)(v19 != 0)) + 0x64) )
       {
-        v29 = *(__int64 (__fastcall **)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, MIX))(v22 + 2792);
+        v29 = *(__int64 (__fastcall **)(signed __int64, struct _PATHOBJ *, CLIPOBJ *, struct EPATHOBJ *, BRUSHOBJ *, POINTL *, struct _LINEATTRS *, MIX))(v22 + 2792);
         if ( !v29 )
         {
 LABEL_62:
@@ -232,25 +232,25 @@ LABEL_62:
       }
       else
       {
-        v34 = *(struct EPATHOBJ **)((a4 & -(__int64)(v19 != 0LL)) + 0x30);
+        v34 = *(struct EPATHOBJ **)((a4 & -(__int64)(v19 != 0)) + 0x30);
         if ( v22 )
         {
           PDEVOBJ::vSync((__int64)&v34, a4 + 24, 0LL, 0LL);
         }
         if ( (_BYTE)mix == 13 && (!pco || pco->iDComplexity != 3) && !a9->pstyle && (a9->fl & 2) == 0 )
         {
-          v23 = *(_QWORD *)((a4 & -(__int64)(v19 != 0LL)) + 0x30);
-          if ( (*(_DWORD *)((a4 & -(__int64)(v19 != 0LL)) + 0x70) & 0x200) == 0
+          v23 = *(_QWORD *)((a4 & -(__int64)(v19 != 0)) + 0x30);
+          if ( (*(_DWORD *)((a4 & -(__int64)(v19 != 0)) + 0x70) & 0x200) == 0
             || v23 && (*(_DWORD *)(v23 + 40) & 0x8000) != 0 )
           {
-            vSolidLine((struct SURFACE *)(a4 & -(__int64)(v19 != 0LL)), a1, 0LL, pco, pbo->iSolidColor);
+            vSolidLine((struct SURFACE *)(a4 & -(__int64)(v19 != 0)), a1, 0LL, pco, pbo->iSolidColor);
             pco = v41;
             RGNOBJ::vDeleteRGNOBJ((__int64)&pco);
             LODWORD(v16) = 1;
             return (unsigned int)v16;
           }
         }
-        v24 = bStrokeCosmetic((struct SURFACE *)(a4 & -(__int64)(v19 != 0LL)), a1, pco, pbo, a9, mix);
+        v24 = bStrokeCosmetic((struct SURFACE *)(a4 & -(__int64)(v19 != 0)), a1, pco, pbo, a9, mix);
       }
     }
     LODWORD(v16) = v24;

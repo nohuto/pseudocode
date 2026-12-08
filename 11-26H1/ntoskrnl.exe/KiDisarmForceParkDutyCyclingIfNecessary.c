@@ -11,35 +11,37 @@
  *     KxWaitForLockOwnerShip
  */
 
-void __fastcall KiDisarmForceParkDutyCyclingIfNecessary(__int64 a1, char a2)
+void __fastcall KiDisarmForceParkDutyCyclingIfNecessary(struct _KPRCB *a1, char a2)
 {
-  ULONG_PTR v2; // rsi
-  _QWORD *v4; // rdx
+  _KFORCE_PARK_DUTY_CYCLE_DATA *ForceParkDutyCycleData; // rsi
+  struct _KLOCK_ENTRY *v4; // rdx
   bool v5; // zf
-  __int64 v6; // rcx
+  __int64 Next; // rcx
   volatile __int64 *v7; // rcx
-  unsigned __int8 v8; // al
-  __int64 v9; // rbx
-  __int128 v10; // [rsp+30h] [rbp-18h] BYREF
-  unsigned int v11; // [rsp+70h] [rbp+28h] BYREF
+  unsigned __int8 Lock; // al
+  _KSHARED_READY_QUEUE *SharedReadyQueue; // rbx
+  _KLOCK_QUEUE_HANDLE v10; // [rsp+30h] [rbp-18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+70h] [rbp+28h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 34672);
-  if ( *(_DWORD *)(v2 + 336) )
+  ForceParkDutyCycleData = a1->ForceParkDutyCycleData;
+  if ( ForceParkDutyCycleData->CurrentState )
   {
-    v9 = *(_QWORD *)(a1 + 36616);
+    SharedReadyQueue = a1->SharedReadyQueue;
     if ( a2
-      || !*(_DWORD *)(a1 + 33880)
-      && (!v9 || !KiShouldSearchSharedReadyQueue(a1, *(_QWORD *)(a1 + 36616)) || !*(_DWORD *)(v9 + 8)) )
+      || !a1->ReadySummary
+      && (!SharedReadyQueue
+       || !KiShouldSearchSharedReadyQueue(a1, a1->SharedReadyQueue)
+       || !SharedReadyQueue->ReadySummary) )
     {
-      *(_BYTE *)(a1 + 35) |= 0x20u;
-      if ( v9 )
+      a1->IdleState |= 0x20u;
+      if ( SharedReadyQueue )
       {
-        v10 = 0LL;
+        v10.LockQueue = 0LL;
         if ( (KiVelocityFlags & 0x200000) != 0 )
         {
-          *((_QWORD *)&v10 + 1) = v9;
-          *(_QWORD *)&v10 = 0LL;
-          v4 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&v10);
+          v10.LockQueue.Lock = &SharedReadyQueue->Lock;
+          v10.LockQueue.Next = 0LL;
+          v4 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)SharedReadyQueue, (__int64)&v10);
           if ( v4 )
           {
             KxWaitForLockOwnerShip((__int64)&v10, v4);
@@ -47,50 +49,50 @@ void __fastcall KiDisarmForceParkDutyCyclingIfNecessary(__int64 a1, char a2)
         }
         else
         {
-          v11 = 0;
-          while ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
+          v11.Value = 0;
+          while ( _interlockedbittestandset64((volatile signed __int32 *)SharedReadyQueue, 0LL) )
           {
             do
             {
               KeYieldProcessorEx(&v11);
             }
-            while ( *(_QWORD *)v9 );
+            while ( SharedReadyQueue->Lock );
           }
         }
         v5 = (KiVelocityFlags & 0x200000) == 0;
-        *(_QWORD *)(v9 + 1768) &= ~*(_QWORD *)(a1 + 200);
+        SharedReadyQueue->ForceParkDutyCyclingArmedMask &= ~a1->GroupSetMember;
         if ( v5 )
         {
-          _InterlockedAnd64((volatile signed __int64 *)v9, 0LL);
+          _InterlockedAnd64((volatile signed __int64 *)SharedReadyQueue, 0LL);
         }
         else
         {
           _m_prefetchw(&v10);
-          v6 = v10;
-          if ( (_QWORD)v10 )
+          Next = (__int64)v10.LockQueue.Next;
+          if ( v10.LockQueue.Next )
           {
             goto LABEL_11;
           }
-          if ( (__int128 *)_InterlockedCompareExchange64(
-                             *((volatile signed __int64 **)&v10 + 1),
-                             0LL,
-                             (signed __int64)&v10) != &v10 )
+          if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                        (volatile signed __int64 *)v10.LockQueue.Lock,
+                                        0LL,
+                                        (signed __int64)&v10) != &v10 )
           {
-            v6 = KxWaitForLockChainValid((__int64 *)&v10);
+            Next = KxWaitForLockChainValid(&v10);
 LABEL_11:
-            *(_QWORD *)&v10 = 0LL;
-            v7 = (volatile __int64 *)(v6 + 8);
-            v8 = BYTE8(v10);
-            if ( ((v8 ^ (unsigned __int8)_InterlockedExchange64(v7, *((__int64 *)&v10 + 1))) & 4) != 0 )
+            v10.LockQueue.Next = 0LL;
+            v7 = (volatile __int64 *)(Next + 8);
+            Lock = (unsigned __int8)v10.LockQueue.Lock;
+            if ( ((Lock ^ (unsigned __int8)_InterlockedExchange64(v7, (__int64)v10.LockQueue.Lock)) & 4) != 0 )
             {
               KeWakeAddressAll((unsigned __int64)v7);
             }
           }
         }
       }
-      *(_DWORD *)(v2 + 336) = 0;
-      *(_DWORD *)(v2 + 340) = 4;
-      KiInsertQueueDpc(v2, 0LL, 0LL, 0LL, 0);
+      ForceParkDutyCycleData->CurrentState = KiForceParkDutyCycleUnarmed;
+      ForceParkDutyCycleData->DpcTransition = KiForceParkDutyCycleTransitionDisarm;
+      KiInsertQueueDpc((ULONG_PTR)ForceParkDutyCycleData, 0LL, 0LL, 0LL, 0);
     }
   }
 }

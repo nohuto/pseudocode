@@ -34,13 +34,9 @@ __int64 __fastcall TranslateDriveLetterToDiskNumber(unsigned __int16 a1, unsigne
   {
     LastError = GetLastError();
     v4 = LastError;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xAu,
-        (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids, LastError);
     }
   }
   else
@@ -54,11 +50,12 @@ __int64 __fastcall TranslateDriveLetterToDiskNumber(unsigned __int16 a1, unsigne
       else
       {
         v4 = 87;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
         {
           dwCreationDisposition[0] = 87;
           WPP_SF_Dd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xCu,
             (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids,
             OutBuffer[0],
@@ -70,13 +67,10 @@ __int64 __fastcall TranslateDriveLetterToDiskNumber(unsigned __int16 a1, unsigne
     {
       v7 = GetLastError();
       v4 = v7;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xBu,
-          (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids,
-          v7);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids, v7);
       }
     }
     CloseHandle(FileW);

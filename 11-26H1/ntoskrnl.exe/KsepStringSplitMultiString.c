@@ -19,11 +19,11 @@ __int64 __fastcall KsepStringSplitMultiString(__int64 a1, unsigned __int64 a2, _
   unsigned int v11; // ecx
   __int64 v12; // rax
   unsigned int v13; // esi
-  PVOID Paged; // rbp
+  UNICODE_STRING *Paged; // rbp
   unsigned int v15; // ebx
   unsigned __int64 v16; // rbx
   unsigned int v17; // ecx
-  unsigned int v18; // r15d
+  int v18; // r15d
   unsigned int i; // edi
   __int64 v20; // rcx
 
@@ -75,7 +75,7 @@ __int64 __fastcall KsepStringSplitMultiString(__int64 a1, unsigned __int64 a2, _
       }
     }
     v13 = v9 - 1;
-    Paged = KsepPoolAllocatePaged(16LL * v13);
+    Paged = (UNICODE_STRING *)KsepPoolAllocatePaged(16LL * v13);
     if ( Paged )
     {
       v16 = v8 - 1;
@@ -85,12 +85,12 @@ __int64 __fastcall KsepStringSplitMultiString(__int64 a1, unsigned __int64 a2, _
       {
         if ( !*(_WORD *)(a1 + 2LL * v4) )
         {
-          if ( (int)KsepStringDuplicate((__int64)Paged + 16 * v18, (_WORD *)(a1 + 2LL * v17)) < 0 )
+          if ( (int)KsepStringDuplicate((__int64)&Paged[v18], (_WORD *)(a1 + 2LL * v17)) < 0 )
           {
             v15 = -1073741801;
             for ( i = 0; i < v13; ++i )
             {
-              KsepStringFree((__int64)Paged + 16 * i);
+              KsepStringFree(&Paged[i]);
             }
             KsepPoolFreePaged(Paged);
             return v15;

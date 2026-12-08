@@ -25,7 +25,7 @@ __int64 __fastcall CallWithTimeoutThreadProc(HANDLE *lpThreadParameter, __int64 
       1u,
       &v7);
   }
-  (*((void (__fastcall **)(HANDLE *))*lpThreadParameter + 2))(lpThreadParameter);
+  (*((void (__fastcall **)(HANDLE *, __int64, __int64))*lpThreadParameter + 2))(lpThreadParameter, a2, a3);
   if ( !SetEvent(lpThreadParameter[2]) )
   {
     ResultFromKnownLastError();

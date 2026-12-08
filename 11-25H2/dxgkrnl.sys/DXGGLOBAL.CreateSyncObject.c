@@ -58,7 +58,7 @@ __int64 __fastcall DXGGLOBAL::CreateSyncObject(
   struct DXGDEVICESYNCOBJECT *v34; // rcx
   struct _D3DDDI_SYNCHRONIZATIONOBJECT_FLAGS v35; // [rsp+50h] [rbp-68h]
 
-  if ( !a9 && !a10 )
+  if ( __PAIR128__((unsigned __int64)a10, (unsigned __int64)a9) == 0 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 3021;
@@ -81,7 +81,7 @@ __int64 __fastcall DXGGLOBAL::CreateSyncObject(
       WdLogSingleEntry1(2LL, -1073741811LL);
       v17 = L"Cannot create syncobject using both SyncObjectInfo and NativeFenceInfo, returning 0x%I64x";
       WdLogGlobalForLineNumber = 3026;
-      goto LABEL_5;
+      goto LABEL_6;
     }
   }
   else if ( !a13 )
@@ -90,7 +90,7 @@ __int64 __fastcall DXGGLOBAL::CreateSyncObject(
     WdLogSingleEntry1(2LL, -1073741811LL);
     v17 = L"Cannot create syncobject without specifying either SyncObjectInfo and NativeFenceInfo, returning 0x%I64x";
     WdLogGlobalForLineNumber = 3033;
-LABEL_5:
+LABEL_6:
     DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v17, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
     return v16;
   }
@@ -131,7 +131,7 @@ LABEL_5:
     }
     if ( !v21 )
     {
-      goto LABEL_21;
+      goto LABEL_20;
     }
   }
   else
@@ -140,7 +140,7 @@ LABEL_5:
     v21 = v30;
     if ( !v30 )
     {
-LABEL_21:
+LABEL_20:
       v16 = -1073741801;
       WdLogSingleEntry1(6LL, -1073741801LL);
       WdLogGlobalForLineNumber = 3071;
@@ -172,7 +172,7 @@ LABEL_21:
     if ( !a11 && (unsigned int)(*((_DWORD *)v21 + 101) - 5) > 2 )
     {
       DXGSYNCOBJECT::AddReference(v21);
-      goto LABEL_36;
+      goto LABEL_35;
     }
     v28 = *((_DWORD *)v21 + 101);
     if ( v28 == 7 )
@@ -199,7 +199,7 @@ LABEL_21:
         *(_QWORD *)(a13 + 24) = *((_QWORD *)*a10 + 7);
         *(_QWORD *)(a13 + 32) = *((_QWORD *)v34 + 6);
         *(_QWORD *)(a13 + 40) = *((_QWORD *)v34 + 15);
-        goto LABEL_36;
+        goto LABEL_35;
       }
     }
     else
@@ -246,7 +246,7 @@ LABEL_21:
       v27 = v29;
       if ( v29 >= 0 )
       {
-LABEL_36:
+LABEL_35:
         DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(a1 + 536));
         v32 = (DXGSYNCOBJECT **)(a1 + 584);
         v33 = *(_QWORD *)(a1 + 584);

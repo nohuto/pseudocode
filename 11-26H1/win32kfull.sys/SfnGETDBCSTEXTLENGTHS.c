@@ -44,7 +44,7 @@ ULONG_PTR __fastcall SfnGETDBCSTEXTLENGTHS(
   int v16; // edi
   __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 v19; // rdi
+  ULONG_PTR v19; // rdi
   int v21; // eax
   unsigned int v22; // edi
   struct tagTHREADINFO *v23; // rsi
@@ -136,7 +136,7 @@ ULONG_PTR __fastcall SfnGETDBCSTEXTLENGTHS(
   }
   Destination = 0LL;
   RtlCopyFromUser(&Destination, Source, 8uLL);
-  v19 = (__int64)Destination;
+  v19 = (ULONG_PTR)Destination;
   RegionSize = (ULONG_PTR)Destination;
   if ( a8 && (*(_DWORD *)(a8 + 84) & 5) != 0 || (a7 & 2) != 0 || (int)Destination <= 0 || v44 == v39 )
   {

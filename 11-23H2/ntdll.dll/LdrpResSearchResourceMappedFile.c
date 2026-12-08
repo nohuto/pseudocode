@@ -84,7 +84,7 @@ int __fastcall LdrpResSearchResourceMappedFile(
   PVOID BaseAddress; // [rsp+90h] [rbp-3B8h] BYREF
   SIZE_T Length; // [rsp+98h] [rbp-3B0h]
   unsigned __int64 *v61; // [rsp+A0h] [rbp-3A8h]
-  int v62; // [rsp+A8h] [rbp-3A0h]
+  ULONG v62; // [rsp+A8h] [rbp-3A0h]
   unsigned __int64 *v63; // [rsp+B0h] [rbp-398h]
   unsigned int *v64; // [rsp+B8h] [rbp-390h]
   PIMAGE_NT_HEADERS OutHeaders; // [rsp+C0h] [rbp-388h] BYREF

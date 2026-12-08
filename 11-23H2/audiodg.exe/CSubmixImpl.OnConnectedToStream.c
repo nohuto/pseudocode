@@ -95,7 +95,7 @@ __int64 __fastcall CSubmixImpl::OnConnectedToStream(CSubmixImpl *this, __int64 (
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x5B2,
-                           (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\submix.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\submix.cpp",
                            v9);
   }
   return result;

@@ -56,10 +56,10 @@ void __fastcall Win32AppStateManager::UpdateAppView(__int64 a1, CWin32Applicatio
     {
       v10 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
               &v19,
-              a1);
+              (struct IInspectable *)a1);
       v11 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
               &v18,
-              a4);
+              (struct IInspectable *)a4);
       v20[0] = a1;
       v12 = *v10;
       *v10 = 0LL;

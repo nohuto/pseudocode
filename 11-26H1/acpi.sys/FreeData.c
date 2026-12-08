@@ -30,7 +30,7 @@ __int64 __fastcall FreeData(__int64 a1, unsigned __int64 a2, void *a3)
     v5 = *(_QWORD *)(a1 + 8);
     if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v5 + 8), 0xFFFFFFFF) == 1 && (*(_BYTE *)v5 & 8) != 0 )
     {
-      FreeData();
+      FreeData(v5, a2, a3);
     }
   }
   else if ( *(_QWORD *)(a1 + 32) && *(int *)(a1 + 8) <= 0 )
@@ -66,13 +66,13 @@ __int64 __fastcall FreeData(__int64 a1, unsigned __int64 a2, void *a3)
           v10 = **(_QWORD **)(a1 + 32);
           if ( v10 )
           {
-            DereferenceObjectEx(v10, 0LL);
+            DereferenceObjectEx(v10);
           }
           v9 = *(_QWORD *)(*(_QWORD *)(a1 + 32) + 8LL);
 LABEL_17:
           if ( v9 )
           {
-            DereferenceObjectEx(v9, 0LL);
+            DereferenceObjectEx(v9);
           }
           break;
         default:

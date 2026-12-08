@@ -73,7 +73,7 @@ __int64 __fastcall SURFMEM::bCreateDIB(
   OBJECT *v36; // rdi
   bool v37; // cf
   int v38; // eax
-  __int64 v39; // rcx
+  OBJECT *v39; // rcx
   SURFACE *v40; // rdi
   unsigned __int64 CurrentProcessWin32Process; // rax
   unsigned int v42; // edi
@@ -86,7 +86,7 @@ __int64 __fastcall SURFMEM::bCreateDIB(
   unsigned __int64 v50; // rcx
   __int64 v51; // r15
   __int64 v52; // rax
-  __int64 v53; // rdi
+  OBJECT *v53; // rdi
   int v54; // eax
   int v55; // eax
   int v56; // eax
@@ -98,7 +98,7 @@ __int64 __fastcall SURFMEM::bCreateDIB(
   char *v62; // r8
   struct _GRETHREAD *v63; // rax
   unsigned int v64; // eax
-  _OWORD *v65; // rax
+  OBJECT *v65; // rax
   int v66; // [rsp+30h] [rbp-C1h]
   void *v67; // [rsp+38h] [rbp-B9h] BYREF
   char *v68; // [rsp+40h] [rbp-B1h] BYREF
@@ -481,15 +481,15 @@ LABEL_10:
       *((_DWORD *)this + 3) = a11;
       if ( v38 )
       {
-        v53 = *(_QWORD *)this;
+        v53 = *(OBJECT **)this;
         if ( *(_WORD *)(*(_QWORD *)this + 12LL) == 0xFFFF )
         {
           OBJECT::ReportOverflow(*(OBJECT **)this, 2);
         }
-        _InterlockedIncrement((volatile signed __int32 *)(v53 + 12));
+        _InterlockedIncrement((volatile signed __int32 *)v53 + 3);
       }
-      v39 = *(_QWORD *)this;
-      *(_QWORD *)(v39 + 32) = **(_QWORD **)this;
+      v39 = *(OBJECT **)this;
+      *((_QWORD *)v39 + 4) = **(_QWORD **)this;
       v40 = *(SURFACE **)this;
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v39);
       if ( CurrentProcessWin32Process )
@@ -521,10 +521,10 @@ LABEL_10:
       if ( (*(_WORD *)(*(_QWORD *)this + 102LL) & 0x800) != 0 && *((_QWORD *)&v80 + 1) )
       {
         *(_QWORD *)(*(_QWORD *)this + 248LL) = v67;
-        v65 = *(_OWORD **)this;
-        v65[17] = v78;
-        v65[18] = v79;
-        v65[19] = v80;
+        v65 = *(OBJECT **)this;
+        *((_OWORD *)v65 + 17) = v78;
+        *((_OWORD *)v65 + 18) = v79;
+        *((_OWORD *)v65 + 19) = v80;
         *(_QWORD *)(*(_QWORD *)this + 72LL) = 0LL;
         *(_QWORD *)(*(_QWORD *)this + 80LL) = 0LL;
         *(_DWORD *)(*(_QWORD *)this + 112LL) |= 0x200u;

@@ -72,7 +72,7 @@ LABEL_7:
       (const char *)(unsigned int)v10);
     goto LABEL_29;
   }
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)(a1 + 184), (__int64)a2);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)(a1 + 184), (__int64)a2);
   v30 = 0LL;
   v10 = ((__int64 (__fastcall *)(IUnknown *, __int128 *))a2->lpVtbl[3].Release)(a2, &v30);
   v11 = v10;

@@ -12,7 +12,7 @@ __int64 __fastcall MiCheckHoldFaultForHotPatch(__int64 a1, __int64 a2)
 {
   __int64 v2; // r14
   bool v3; // zf
-  __int64 v4; // r12
+  _MMSUPPORT_FULL *v4; // r12
   unsigned int v6; // esi
   _QWORD *v7; // rdi
   _QWORD *v8; // rax
@@ -25,7 +25,7 @@ __int64 __fastcall MiCheckHoldFaultForHotPatch(__int64 a1, __int64 a2)
 
   v2 = a2 + 56;
   v3 = (*(_BYTE *)(a2 + 8) & 2) == 0;
-  v4 = *(_QWORD *)(a2 + 56);
+  v4 = *(_MMSUPPORT_FULL **)(a2 + 56);
   v13 = 0LL;
   v15 = 0LL;
   Object = 0LL;

@@ -41,7 +41,7 @@ _BOOL8 __fastcall WfpAleFastUdpInspection(
         char a10)
 {
   __int64 v11; // rdi
-  KSPIN_LOCK Pool2; // r14
+  __int64 Pool2; // r14
   bool v13; // r15
   __int64 v14; // r13
   __int64 v15; // r12
@@ -72,7 +72,7 @@ _BOOL8 __fastcall WfpAleFastUdpInspection(
   const char *v40; // rcx
   _BYTE *v41; // rax
   char v42; // al
-  KSPIN_LOCK v43; // rcx
+  __int64 v43; // rcx
   __int64 v44; // rax
   char v45; // r9
   signed __int32 v46; // edx
@@ -88,13 +88,13 @@ _BOOL8 __fastcall WfpAleFastUdpInspection(
   _DWORD *v58; // [rsp+48h] [rbp-B8h]
   __int64 v59; // [rsp+50h] [rbp-B0h]
   __int64 v60; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v61; // [rsp+60h] [rbp-A0h]
+  NET_BUFFER_LIST *v61; // [rsp+60h] [rbp-A0h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-98h] BYREF
   _QWORD v63[79]; // [rsp+80h] [rbp-80h] BYREF
   _BYTE v64[16]; // [rsp+2F8h] [rbp+1F8h] BYREF
 
   v59 = a3;
-  v61 = a9;
+  v61 = (NET_BUFFER_LIST *)a9;
   v58 = a4;
   v11 = 0LL;
   memset(v63, 0, sizeof(v63));
@@ -172,7 +172,7 @@ LABEL_108:
       if ( gAleDebugEnabled )
       {
         v22 = 38LL;
-        Pool2 = (KSPIN_LOCK)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x26uLL, 'LelA');
+        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x26uLL, 'LelA');
         if ( Pool2 )
         {
           v23 = 0LL;
@@ -344,7 +344,7 @@ LABEL_69:
     }
     if ( (unsigned int)IsInboundTransportClassifyNeeded(v32, v61, v60)
       || !(unsigned int)KfdIsLayerEmpty(78LL)
-      || (*(_DWORD *)(v61 + 136) & 0x2000000) != 0 && (a10 & 8) != 0 )
+      || (v61->Flags & 0x2000000) != 0 && (a10 & 8) != 0 )
     {
       goto LABEL_108;
     }

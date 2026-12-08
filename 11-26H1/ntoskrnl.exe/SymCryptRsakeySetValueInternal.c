@@ -94,7 +94,7 @@ __int64 __fastcall SymCryptRsakeySetValueInternal(
   unsigned int v49; // eax
   unsigned int v50; // esi
   unsigned int *v51; // rbx
-  __int64 v52; // rax
+  __int64 v52; // rcx
   __int64 v53; // rdx
   _KTIMER *v54; // rax
   __int64 v55; // rsi
@@ -103,11 +103,11 @@ __int64 __fastcall SymCryptRsakeySetValueInternal(
   unsigned int v58; // r15d
   _DWORD *v59; // rdi
   __int64 v60; // rbp
-  __int64 v61; // rax
+  __int64 v61; // r9
   __int64 v62; // rax
   unsigned int *v63; // rsi
   unsigned int v64; // edi
-  __int64 v65; // rax
+  __int64 v65; // rcx
   int v66; // edi
   unsigned int v67; // eax
   __int64 v68; // rbx

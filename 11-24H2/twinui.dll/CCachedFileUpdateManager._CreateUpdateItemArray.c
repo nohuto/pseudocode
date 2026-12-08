@@ -18,7 +18,7 @@ __int64 __fastcall CCachedFileUpdateManager::_CreateUpdateItemArray(IUnknown **t
   __int64 v6; // rbx
   __int64 (__fastcall *v7)(__int64, GUID *, GUID *, __int64 *); // rdi
   __int64 *v8; // rax
-  __int64 v9; // rbx
+  IUnknown *v9; // rbx
   ULONG (__cdecl *AddRef)(IUnknown *); // rdi
   __int64 v11; // r8
   ITEMIDLIST *v12; // r9
@@ -43,10 +43,10 @@ __int64 __fastcall CCachedFileUpdateManager::_CreateUpdateItemArray(IUnknown **t
     if ( v5 >= 0 )
     {
       v15 = 0LL;
-      v9 = (__int64)v14;
+      v9 = v14;
       AddRef = v14->lpVtbl[1].AddRef;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
-      v5 = ((__int64 (__fastcall *)(__int64, _QWORD, GUID *, struct IShellItem **))AddRef)(
+      v5 = ((__int64 (__fastcall *)(IUnknown *, _QWORD, GUID *, struct IShellItem **))AddRef)(
              v9,
              0LL,
              &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,

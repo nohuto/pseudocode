@@ -24,7 +24,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::GetUrl(
   {
     Microsoft::WRL::Wrappers::SRWLock::LockShared(&v6, (RTL_SRWLOCK *)this + 4);
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 7,
+           (RTL_SRWLOCK *)this + 7,
            a2);
     Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v6);
   }

@@ -122,7 +122,7 @@ LABEL_60:
     v3 = -1073741637;
     return RaidCompleteRequestEx(a2, 0, v3);
   }
-  v3 = RaBuildDiagnosticBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, Length, &P, &v30);
+  v3 = RaBuildDiagnosticBufferForMiniport(*(_QWORD **)(a1 + 8), a2, Length, &P, &v30);
   if ( v3 >= 0 )
   {
     Srb = RaidAllocateSrb(*(void **)(a1 + 8), 2u, *(_BYTE *)(a1 + 442), 0);

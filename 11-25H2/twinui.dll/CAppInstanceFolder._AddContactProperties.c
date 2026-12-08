@@ -34,13 +34,13 @@ __int64 __fastcall CAppInstanceFolder::_AddContactProperties(
   unsigned __int16 v15[264]; // [rsp+80h] [rbp-80h] BYREF
   unsigned __int16 v16[264]; // [rsp+290h] [rbp+190h] BYREF
 
-  v6 = IPropertyStore_SetString((__int64 *)a2, (__int64)&PKEY_ItemId, (__int64)a3);
+  v6 = IPropertyStore_SetString(a2, (__int64)&PKEY_ItemId, (__int64)a3);
   if ( v6 >= 0 )
   {
-    v6 = IPropertyStore_SetUInt32((__int64 *)a2, (__int64)&PKEY_SFGAOFlags, 4456448);
+    v6 = IPropertyStore_SetUInt32(a2, (__int64)&PKEY_SFGAOFlags, 4456448);
     if ( v6 >= 0 )
     {
-      v6 = IPropertyStore_SetBool((__int64)a2, (__int64)&PKEY_IsFolder, 0);
+      v6 = IPropertyStore_SetBool(a2, (__int64)&PKEY_IsFolder, 0);
       if ( v6 >= 0 )
       {
         pftOut = 0LL;
@@ -76,7 +76,7 @@ __int64 __fastcall CAppInstanceFolder::_AddContactProperties(
           memset_0(v15, 0, 0x208uLL);
           if ( (int)GetCacheLocationForImage(v16, v15) >= 0 )
           {
-            IPropertyStore_SetString((__int64 *)a2, (__int64)&PKEY_ImageParsingName, (__int64)v15);
+            IPropertyStore_SetString(a2, (__int64)&PKEY_ImageParsingName, (__int64)v15);
           }
         }
         CoTaskMemFree(pv);
@@ -84,11 +84,11 @@ __int64 __fastcall CAppInstanceFolder::_AddContactProperties(
     }
   }
   IPropertyStore_SetString(
-    (__int64 *)a2,
+    a2,
     (__int64)&PKEY_PropList_ContentViewModeForBrowse,
     (__int64)L"prop:System.ItemNameDisplay;System.FileDescription");
   IPropertyStore_SetString(
-    (__int64 *)a2,
+    a2,
     (__int64)&PKEY_PropList_TileInfo,
     (__int64)L"prop:System.ItemNameDisplay;System.FileDescription");
   return (unsigned int)v6;

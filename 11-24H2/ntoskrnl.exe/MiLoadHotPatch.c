@@ -55,7 +55,7 @@ __int64 __fastcall MiLoadHotPatch(const UNICODE_STRING *a1, char a2, int *a3, un
   PCUNICODE_STRING SourceString; // [rsp+68h] [rbp-59h]
   struct _KTHREAD *Lock; // [rsp+70h] [rbp-51h]
   HANDLE Handle; // [rsp+78h] [rbp-49h] BYREF
-  unsigned int *v34; // [rsp+80h] [rbp-41h]
+  int *v34; // [rsp+80h] [rbp-41h]
   PVOID P; // [rsp+88h] [rbp-39h]
   PVOID v36; // [rsp+90h] [rbp-31h] BYREF
   __int64 v37[2]; // [rsp+98h] [rbp-29h] BYREF
@@ -74,7 +74,7 @@ __int64 __fastcall MiLoadHotPatch(const UNICODE_STRING *a1, char a2, int *a3, un
   v44 = 0;
   v38 = 0LL;
   v39 = 0;
-  v34 = (unsigned int *)a3;
+  v34 = a3;
   v27 = 0;
   SecureImageActivePatch = 0LL;
   v40 = 0LL;
@@ -167,7 +167,7 @@ LABEL_44:
   v12 = Object;
   if ( (v27 & 1) != 0 )
   {
-    v9 = ObpReferenceObjectByHandleWithTag((ULONG_PTR)Handle, 'pHmM', (__int64)&v36, 0LL, 0LL);
+    v9 = ObpReferenceObjectByHandleWithTag((ULONG_PTR)Handle, 1, (__int64)IoFileObjectType, 0, 'pHmM', &v36, 0LL, 0LL);
     if ( v9 < 0 )
     {
       goto LABEL_45;

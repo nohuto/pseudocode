@@ -23,7 +23,7 @@ void CmpUnLockFreezeQueue()
     || (v1 = CmpFreezeListLock,
         v1 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpFreezeListLock, v0, CmpFreezeListLock)) )
   {
-    ExfReleasePushLock(&CmpFreezeListLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpFreezeListLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpFreezeListLock);
 }

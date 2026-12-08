@@ -25,16 +25,15 @@ void __fastcall CListViewHost::SingleClickForSpotlight(
 {
   HWND v6; // rcx
   int v7; // eax
-  int v8; // ecx
+  LONG v8; // ecx
   bool v9; // [rsp+50h] [rbp-30h] BYREF
   char v10; // [rsp+51h] [rbp-2Fh] BYREF
   char v11; // [rsp+52h] [rbp-2Eh] BYREF
   char v12; // [rsp+53h] [rbp-2Dh] BYREF
   _BYTE v13[4]; // [rsp+54h] [rbp-2Ch] BYREF
-  int v14; // [rsp+58h] [rbp-28h] BYREF
-  int v15; // [rsp+5Ch] [rbp-24h] BYREF
-  int v16; // [rsp+60h] [rbp-20h] BYREF
-  struct IListControlHost *v17; // [rsp+68h] [rbp-18h] BYREF
+  tagPOINT v14; // [rsp+58h] [rbp-28h] BYREF
+  tagPOINT v15; // [rsp+60h] [rbp-20h] BYREF
+  struct IListControlHost *v16; // [rsp+68h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+8h]
 
   if ( (*((_BYTE *)this + 1032) & 0x20) == 0 )
@@ -48,8 +47,8 @@ void __fastcall CListViewHost::SingleClickForSpotlight(
     {
       SendMessageW(v6, 0x1Fu, 0LL, 0LL);
     }
-    v17 = 0LL;
-    if ( CListViewHost::_GetHost(this, &v17) >= 0
+    v16 = 0LL;
+    if ( CListViewHost::_GetHost(this, &v16) >= 0
       && ((int)IListView_GetSelectedCount(*((_QWORD *)this + 114)) <= 0
        || (unsigned int)IListView_GetItemState(*((_QWORD *)this + 114), (unsigned int)a2->iItem)) )
     {
@@ -62,7 +61,7 @@ void __fastcall CListViewHost::SingleClickForSpotlight(
       }
       else
       {
-        v16 = (*(__int64 (__fastcall **)(struct IListControlHost *, _QWORD))(*(_QWORD *)v17 + 24LL))(v17, 0LL);
+        v15.x = (*(__int64 (__fastcall **)(struct IListControlHost *, _QWORD))(*(_QWORD *)v16 + 24LL))(v16, 0LL);
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlightEmitIrisBeaconForIconSingleClick>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DesktopSpotlightEmitIrisBeaconForIconSingleClick>::GetImpl'::`2'::impl) )
         {
           v7 = SpotlightHotspotHandler_Action(L"OnSingleClick");
@@ -75,27 +74,27 @@ void __fastcall CListViewHost::SingleClickForSpotlight(
               (const char *)(unsigned int)v7);
           }
         }
-        v14 = -2;
+        v14.x = -2;
         v8 = *((_DWORD *)this + 258);
         v9 = (v8 & 0x8000000) != 0;
         v10 = 0;
-        v15 = v8;
+        v14.y = v8;
         v11 = 0;
         v12 = 1;
         v13[0] = 0;
         DesktopIconLayoutTelemetry::SpotlightLaunched<bool,bool,long,bool,bool &,bool &,unsigned int,bool,bool,unsigned int>(
           v13,
           &v12,
-          &v16,
+          &v15,
           &v11,
           (char *)this + 1144,
           (char *)this + 1145,
-          &v15,
+          &v14.y,
           &v10,
           (char *)&v9,
           &v14);
       }
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v16);
   }
 }

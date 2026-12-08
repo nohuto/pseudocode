@@ -12,7 +12,7 @@
 
 _OWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
         _QWORD *a1,
-        _OWORD *a2)
+        struct tagRECT *a2)
 {
   signed int v3; // eax
 
@@ -22,5 +22,5 @@ _OWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestRe
   {
     winrt::throw_hresult(v3);
   }
-  return a2;
+  return &a2->left;
 }

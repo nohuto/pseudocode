@@ -79,7 +79,7 @@ NTSTATUS __fastcall KePrepareClockTimerForIdle(__int64 *a1)
     {
       goto LABEL_21;
     }
-    KiSetClockTimerDeadlineNoWake((__int64)CurrentPrcb, 1);
+    KiSetClockTimerDeadlineNoWake(CurrentPrcb, 1);
     if ( (CurrentPrcb->ClockTimerState.ClockTimerEntries[2].TypeFlags & 1) == 0 )
     {
       goto LABEL_21;
@@ -117,14 +117,14 @@ NTSTATUS __fastcall KePrepareClockTimerForIdle(__int64 *a1)
   }
   if ( v6 > CurrentPrcb->ClockTimerState.ClockTimerEntries[1].DueTime )
   {
-    KiSetClockTimer((__int64)CurrentPrcb, v5, v6, KeMinimumIncrement, 1, 0, 0);
+    KiSetClockTimer(CurrentPrcb, v5, v6, KeMinimumIncrement, 1, 0, 0);
     goto LABEL_21;
   }
   if ( !(unsigned int)Feature_Servicing_Kernel_ClockTickIdleEstimateFix__private_IsEnabledNoReportingNoInline() )
   {
     v8 = 1;
 LABEL_7:
-    KiSetClockTimerDeadlineNoWake((__int64)CurrentPrcb, v8);
+    KiSetClockTimerDeadlineNoWake(CurrentPrcb, v8);
   }
 LABEL_21:
   v10 = 0LL;
@@ -156,7 +156,7 @@ LABEL_21:
       goto LABEL_35;
     }
   }
-  if ( KiShouldRearmClockTimer((__int64)CurrentPrcb, v5, 0) )
+  if ( KiShouldRearmClockTimer(CurrentPrcb, v5, 0) )
   {
     CurrentPrcb->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
     KiSetNextClockTickDueTime(v5, 0);

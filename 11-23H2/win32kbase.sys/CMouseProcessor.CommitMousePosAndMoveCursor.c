@@ -23,9 +23,9 @@ void __fastcall CMouseProcessor::CommitMousePosAndMoveCursor(
   __int64 *v8; // r15
   int v9; // eax
   __int64 v10; // rdx
-  BOOL v11; // esi
-  BOOL v12; // edi
-  BOOL v13; // ebx
+  _BOOL8 v11; // rsi
+  _BOOL8 v12; // rdi
+  _BOOL8 v13; // rbx
   bool v14; // al
   struct tagPOINT v15; // [rsp+68h] [rbp-11h] BYREF
   _WORD v16[4]; // [rsp+70h] [rbp-9h] BYREF

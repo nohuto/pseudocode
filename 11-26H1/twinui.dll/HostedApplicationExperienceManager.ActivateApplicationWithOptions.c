@@ -56,12 +56,11 @@ __int64 __fastcall HostedApplicationExperienceManager::ActivateApplicationWithOp
   __int64 v28; // [rsp+80h] [rbp-88h] BYREF
   __int64 v29; // [rsp+88h] [rbp-80h] BYREF
   unsigned int v30[2]; // [rsp+90h] [rbp-78h] BYREF
-  int v31[4]; // [rsp+98h] [rbp-70h] BYREF
-  __int64 v32[2]; // [rsp+A8h] [rbp-60h] BYREF
-  __int64 v33; // [rsp+B8h] [rbp-50h] BYREF
-  __int64 v34; // [rsp+C0h] [rbp-48h] BYREF
-  __int64 v35; // [rsp+C8h] [rbp-40h] BYREF
-  __int64 v36[13]; // [rsp+D0h] [rbp-38h] BYREF
+  HSTRING_HEADER v31; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v32; // [rsp+B8h] [rbp-50h] BYREF
+  __int64 v33; // [rsp+C0h] [rbp-48h] BYREF
+  __int64 v34; // [rsp+C8h] [rbp-40h] BYREF
+  __int64 v35[13]; // [rsp+D0h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+150h] [rbp+48h]
 
   *(_QWORD *)v30 = 0LL;
@@ -83,10 +82,10 @@ __int64 __fastcall HostedApplicationExperienceManager::ActivateApplicationWithOp
     0xFFFFFFFFFFFFFFFFuLL,
     v13);
   wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-    (__int64 *)v31,
+    (__int64 *)&v31,
     &hProcess);
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&hProcess);
-  if ( wil::operator==<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>(v31) )
+  if ( wil::operator==<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>(&v31) )
   {
     v14 = -2147024882;
     wil::details::in1diag3::Return_Hr(
@@ -95,7 +94,7 @@ __int64 __fastcall HostedApplicationExperienceManager::ActivateApplicationWithOp
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
       (const char *)0x8007000ELL);
 LABEL_5:
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v31);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v31);
     goto LABEL_31;
   }
   wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
@@ -104,10 +103,10 @@ LABEL_5:
     0xFFFFFFFFFFFFFFFFuLL,
     v16);
   wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-    v32,
+    (__int64 *)&v31.Reserved.Reserved2[16],
     &hProcess);
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&hProcess);
-  if ( wil::operator==<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>(v32) )
+  if ( wil::operator==<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>(&v31.Reserved.Reserved2[16]) )
   {
     v14 = -2147024882;
     wil::details::in1diag3::Return_Hr(
@@ -116,7 +115,7 @@ LABEL_5:
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
       (const char *)0x8007000ELL);
 LABEL_8:
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v32);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)&v31.Reserved.Reserved2[16]);
     goto LABEL_5;
   }
   v27 = 0LL;
@@ -186,25 +185,25 @@ LABEL_18:
   {
     v15 = *a8;
   }
-  v34 = v15;
-  v33 = a1;
-  Microsoft::WRL::ComPtr<HostedApplicationExperienceManager>::InternalAddRef(&v33);
-  v35 = *(_QWORD *)v30;
+  v33 = v15;
+  v32 = a1;
+  Microsoft::WRL::ComPtr<HostedApplicationExperienceManager>::InternalAddRef(&v32);
+  v34 = *(_QWORD *)v30;
   v22 = (__int64 *)lambda_b15c95413d7b5aaae1a7594b009b22a4_::_lambda_b15c95413d7b5aaae1a7594b009b22a4__0(
-                     (__int64)v36,
+                     (__int64)v35,
                      a1,
-                     &v33,
+                     &v32,
                      (__int64)&a6,
-                     v31,
-                     v32,
+                     &v31,
+                     &v31.Reserved.Reserved2[16],
                      &v27,
                      &v28,
                      &v29,
-                     &v35,
                      &v34,
+                     &v33,
                      &v25);
   v14 = Windows::Internal::ComTaskPool::QueueTask__lambda_b15c95413d7b5aaae1a7594b009b22a4___(v23, v22);
-  lambda_b15c95413d7b5aaae1a7594b009b22a4_::__lambda_b15c95413d7b5aaae1a7594b009b22a4_(v36);
+  lambda_b15c95413d7b5aaae1a7594b009b22a4_::__lambda_b15c95413d7b5aaae1a7594b009b22a4_(v35);
   if ( v14 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -228,8 +227,8 @@ LABEL_18:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v29);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v32);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v31);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)&v31.Reserved.Reserved2[16]);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v31);
   v14 = 0;
 LABEL_31:
   CAutoHandle<void *>::~CAutoHandle<void *>((void **)v30);

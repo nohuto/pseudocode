@@ -129,7 +129,7 @@ LABEL_3:
       {
         v33[4] = v4 + 188;
         _InterlockedIncrement((volatile signed __int32 *)(v4 + 188));
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -219,7 +219,7 @@ LABEL_3:
       }
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v20 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

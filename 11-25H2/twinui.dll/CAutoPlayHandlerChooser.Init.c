@@ -18,7 +18,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::Init(
   __int64 result; // rax
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rbx
-  const WCHAR *v10; // r9
+  const unsigned __int16 *v10; // r9
   __int64 v11; // rdx
   __int64 v12; // r10
   signed __int64 v13; // r9
@@ -32,7 +32,8 @@ __int64 __fastcall CAutoPlayHandlerChooser::Init(
   _WORD *v21; // rax
 
   if ( !a2
-    || (result = _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, a2, (_QWORD *)this + 31), (int)result >= 0) )
+    || (result = _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, a2, (HSTRING_HEADER *)((char *)this + 248)),
+        (int)result >= 0) )
   {
     v8 = -1LL;
     do
@@ -110,14 +111,14 @@ __int64 __fastcall CAutoPlayHandlerChooser::Init(
           memset_0(&v14[v18 + 1], 0, v20 - 2);
         }
       }
-      return _AllocString<CTCoAllocPolicy>((__int64)v16, v11, a4, (_QWORD *)this + 38);
+      return _AllocString<CTCoAllocPolicy>((__int64)v16, v11, a4, (HSTRING_HEADER *)((char *)this + 304));
     }
     if ( v8 != -1LL )
     {
 LABEL_23:
       *v21 = 0;
     }
-    return _AllocString<CTCoAllocPolicy>((__int64)v16, v11, a4, (_QWORD *)this + 38);
+    return _AllocString<CTCoAllocPolicy>((__int64)v16, v11, a4, (HSTRING_HEADER *)((char *)this + 304));
   }
   return result;
 }

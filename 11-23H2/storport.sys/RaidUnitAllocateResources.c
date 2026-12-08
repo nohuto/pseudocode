@@ -49,11 +49,11 @@ __int64 __fastcall RaidUnitAllocateResources(__int64 a1)
   *(_DWORD *)(a1 + 1744) = -1;
   *(_DWORD *)(a1 + 968) = 0x10000000;
   KeInitializeEvent((PRKEVENT)(a1 + 464), SynchronizationEvent, 0);
-  KeInitializeDpc((PRKDPC)(a1 + 1240), RaidUnitRestartQueueDpcRoutine, *(PVOID *)(a1 + 8));
-  KeInitializeDpc((PRKDPC)(a1 + 1048), RaidUnitPendingDpcRoutine, *(PVOID *)(a1 + 8));
+  KeInitializeDpc((PRKDPC)(a1 + 1240), (PKDEFERRED_ROUTINE)RaidUnitRestartQueueDpcRoutine, *(PVOID *)(a1 + 8));
+  KeInitializeDpc((PRKDPC)(a1 + 1048), (PKDEFERRED_ROUTINE)RaidUnitPendingDpcRoutine, *(PVOID *)(a1 + 8));
   KeInitializeTimer((PKTIMER)(a1 + 984));
   KeInitializeTimer((PKTIMER)(a1 + 1112));
-  KeInitializeDpc((PRKDPC)(a1 + 1176), RaidUnitPauseTimerDpcRoutine, *(PVOID *)(a1 + 8));
+  KeInitializeDpc((PRKDPC)(a1 + 1176), (PKDEFERRED_ROUTINE)RaidUnitPauseTimerDpcRoutine, *(PVOID *)(a1 + 8));
   KeSetCoalescableTimer((PKTIMER)(a1 + 984), (LARGE_INTEGER)-20000000LL, 0x7D0u, 0x12Cu, (PKDPC)(a1 + 1048));
   EventQueue = StorCreateEventQueue((_QWORD *)(a1 + 504));
   if ( EventQueue < 0 )

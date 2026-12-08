@@ -46,7 +46,7 @@ NTSTATUS NtAlpcQueryInformationMessage(
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
-  AlpcpCaptureIdMessage((__int64)PortMessage, &v22, &v23);
+  AlpcpCaptureIdMessage(PortMessage, &v22, &v23);
   if ( PreviousMode )
   {
     ProbeForWrite(MessageInformation, Length, 4u);

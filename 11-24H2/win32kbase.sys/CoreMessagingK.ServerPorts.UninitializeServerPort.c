@@ -24,7 +24,7 @@ void __fastcall CoreMessagingK::ServerPorts::UninitializeServerPort(
   __int64 v11; // r8
   void *v12; // rcx
 
-  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1, a2, a3);
+  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1);
   v5 = 0LL;
   for ( i = *(_QWORD *)(UserCoreMessagingSessionState + 56); i; i = *(_QWORD *)(i + 48) )
   {

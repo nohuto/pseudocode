@@ -21,7 +21,7 @@
 
 __int64 __fastcall NtfsCheckFileForDelete(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -99,7 +99,7 @@ __int64 __fastcall NtfsCheckFileForDelete(
   v74 = a3;
   v66 = 0LL;
   *(_QWORD *)&v65 = *(_QWORD *)(a3 + 184);
-  *(_QWORD *)&v69 = *(_QWORD *)(a2 + 184);
+  *(_QWORD *)&v69 = a2->Tail.Overlay.CurrentStackLocation;
   v73 = 1;
   v64 = 0;
   v58 = 0;

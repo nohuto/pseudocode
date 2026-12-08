@@ -29,11 +29,11 @@ __int64 __fastcall CPenProcess::GetDuplicateToken(CPenProcess *this, void *a2, v
 
   if ( !DuplicateTokenEx(a2, 0x18Bu, 0LL, SecurityImpersonation, TokenPrimary, a3) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       TokenType[0] = GetLastError();
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0xCu,
         (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
         "PENSERVICE_CPenProcess::GetDuplicateToken",
@@ -55,11 +55,11 @@ __int64 __fastcall CPenProcess::GetDuplicateToken(CPenProcess *this, void *a2, v
   }
   if ( a4 && !SetTokenInformation(*a3, TokenSessionId, (char *)this + 40, 4u) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       TokenType[0] = GetLastError();
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0xDu,
         (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
         "PENSERVICE_CPenProcess::GetDuplicateToken",
@@ -74,10 +74,11 @@ __int64 __fastcall CPenProcess::GetDuplicateToken(CPenProcess *this, void *a2, v
     v14 = (unsigned __int8 *)&unk_1800426C2;
     goto LABEL_29;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xEu,
       (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
       "PENSERVICE_CPenProcess::GetDuplicateToken");
@@ -92,11 +93,11 @@ __int64 __fastcall CPenProcess::GetDuplicateToken(CPenProcess *this, void *a2, v
   }
   if ( v15 )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       TokenType[0] = v15;
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0xFu,
         (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
         "PENSERVICE_CPenProcess::GetDuplicateToken",

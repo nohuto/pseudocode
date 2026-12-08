@@ -44,7 +44,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
   __int64 v8; // r15
   int v9; // eax
   unsigned int BestOutswapPagefile; // edi
-  __int64 Pool; // rsi
+  __int64 *Pool; // rsi
   int v12; // edi
   __int64 WorkingSetSwapSupport; // rax
   unsigned __int8 v15; // dl
@@ -66,9 +66,9 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
   int v31; // ecx
   unsigned __int64 *v32; // rdi
   unsigned __int64 *v33; // rdi
-  __int64 *v34; // r14
+  __int64 **v34; // r14
   _QWORD *v35; // r14
-  __int64 v37; // [rsp+40h] [rbp-C8h]
+  struct _KTHREAD *v37; // [rsp+40h] [rbp-C8h]
   __int64 v38; // [rsp+48h] [rbp-C0h] BYREF
   __int64 v39; // [rsp+50h] [rbp-B8h]
   PEX_SPIN_LOCK SpinLock; // [rsp+58h] [rbp-B0h]
@@ -88,7 +88,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
   v49 = 0LL;
   v48 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v37 = (__int64)CurrentThread;
+  v37 = CurrentThread;
   v6 = 0;
   v7 = 0LL;
   memset_0(v41, 0, 0x98uLL);
@@ -111,7 +111,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
   BestOutswapPagefile = MiFindBestOutswapPagefile(v8, (unsigned int *)&v38);
   if ( BestOutswapPagefile != 16 || v6 == 2 )
   {
-    Pool = MiAllocatePool(0x40uLL, 0x50uLL);
+    Pool = (__int64 *)MiAllocatePool(0x40uLL, 0x50uLL, 1129540941);
     if ( Pool )
     {
       v6 |= 1u;
@@ -175,7 +175,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
           BestOutswapPagefile = v28;
         }
         v19 = MiAllocateWorkingSetSwapSupport(v7);
-        *(_QWORD *)Pool = v19;
+        *Pool = (__int64)v19;
         if ( !v19 )
         {
           goto LABEL_46;
@@ -194,7 +194,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
         {
           v20 = (unsigned __int64)p_Blink[18];
         }
-        if ( v20 && (v29 = MiAllocateWorkingSetSwapSupport(v20), (*(_QWORD *)(Pool + 8) = v29) == 0LL) )
+        if ( v20 && (v29 = MiAllocateWorkingSetSwapSupport(v20), (Pool[1] = (__int64)v29) == 0) )
         {
 LABEL_46:
           v12 = -1073741670;
@@ -203,8 +203,8 @@ LABEL_46:
         {
 LABEL_22:
           v21 = Process[3].ProcessListEntry.Blink == 0LL;
-          v41[0] = *(_QWORD *)Pool;
-          v41[1] = *(_QWORD *)(Pool + 8);
+          v41[0] = *Pool;
+          v41[1] = Pool[1];
           v41[2] = p_Blink;
           if ( !v21 )
           {
@@ -216,15 +216,15 @@ LABEL_22:
             }
             v46 = v31;
           }
-          LOCK_ADDRESS_SPACE_SHARED(v37, (__int64)Process);
+          LOCK_ADDRESS_SPACE_SHARED((__int64)v37, (__int64)Process);
           if ( (Process[1].DirectoryTableBase & 0x2000000000LL) != 0 )
           {
-            UNLOCK_ADDRESS_SPACE_SHARED(v37, (__int64)Process);
+            UNLOCK_ADDRESS_SPACE_SHARED((__int64)v37, (__int64)Process);
             v12 = -1073741558;
           }
           else
           {
-            LOCK_PAGE_TABLE_COMMITMENT(v37, (__int64)Process);
+            LOCK_PAGE_TABLE_COMMITMENT((__int64)v37, (__int64)Process);
             for ( i = (__int64)MiGetFirstVad((__int64)Process); ; i = MiGetNextVad(v23) )
             {
               v23 = i;
@@ -242,18 +242,18 @@ LABEL_22:
                   (__int64)v41);
               }
             }
-            UNLOCK_PAGE_TABLE_COMMITMENT(v37, (__int64)Process);
-            UNLOCK_ADDRESS_SPACE_SHARED(v37, (__int64)Process);
-            if ( *(_QWORD *)(*(_QWORD *)Pool + 16LL) < v7 )
+            UNLOCK_PAGE_TABLE_COMMITMENT((__int64)v37, (__int64)Process);
+            UNLOCK_ADDRESS_SPACE_SHARED((__int64)v37, (__int64)Process);
+            if ( *(_QWORD *)(*Pool + 16) < v7 )
             {
-              v32 = MiReAllocateWorkingSetSwapSupport(*(_QWORD *)Pool);
+              v32 = MiReAllocateWorkingSetSwapSupport(*Pool);
               if ( v32 )
               {
-                ExFreePoolWithTag(*(PVOID *)Pool, 0);
-                *(_QWORD *)Pool = v32;
+                ExFreePoolWithTag((PVOID)*Pool, 0);
+                *Pool = (__int64)v32;
               }
             }
-            v25 = *(_QWORD *)(Pool + 8);
+            v25 = Pool[1];
             if ( v25 )
             {
               if ( *(_QWORD *)(v25 + 16) < v20 )
@@ -261,13 +261,13 @@ LABEL_22:
                 v33 = MiReAllocateWorkingSetSwapSupport(v25);
                 if ( v33 )
                 {
-                  ExFreePoolWithTag(*(PVOID *)(Pool + 8), 0);
-                  *(_QWORD *)(Pool + 8) = v33;
+                  ExFreePoolWithTag((PVOID)Pool[1], 0);
+                  Pool[1] = (__int64)v33;
                 }
               }
             }
-            v7 = *(_QWORD *)(*(_QWORD *)Pool + 24LL);
-            MiGetKernelStackSwapSupport(Pool, (__int64)Process);
+            v7 = *(_QWORD *)(*Pool + 24);
+            MiGetKernelStackSwapSupport((__int64)Pool, (__int64)Process);
             v6 |= 4u;
             v12 = 0;
           }
@@ -293,11 +293,11 @@ LABEL_33:
           {
             if ( ((_DWORD)p_Blink[23] & 0xF) == 1 )
             {
-              v34 = (__int64 *)&unk_140E389D8;
+              v34 = (__int64 **)&unk_140E389D8;
             }
             else
             {
-              v34 = (__int64 *)(p_Blink + 27);
+              v34 = (__int64 **)(p_Blink + 27);
             }
             *v34 = Pool;
             Pool = 0LL;
@@ -316,21 +316,21 @@ LABEL_33:
           goto LABEL_8;
         }
       }
-      MiFreeWorkingSetSwapContext(v8, Pool);
+      MiFreeWorkingSetSwapContext(v8, (__int64)Pool);
     }
     else
     {
       v12 = -1073741670;
     }
 LABEL_8:
-    CurrentThread = (struct _KTHREAD *)v37;
+    CurrentThread = v37;
     goto LABEL_9;
   }
   v12 = -1073741497;
 LABEL_9:
   if ( (v6 & 1) != 0 )
   {
-    MiUnlockWsSwapExclusive((__int64)CurrentThread, v8);
+    MiUnlockWsSwapExclusive(CurrentThread, v8);
   }
   *((_QWORD *)&v47 + 1) = v44;
   v48 = v45;

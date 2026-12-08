@@ -73,17 +73,17 @@
  *     <none>
  */
 
-__int16 __fastcall RaidDriverGetName(__int64 a1, __int64 a2)
+__int16 __fastcall RaidDriverGetName(__int64 a1, UNICODE_STRING *a2)
 {
-  _WORD *v2; // r8
+  wchar_t *v2; // r8
   unsigned int v4; // eax
   unsigned int v5; // edx
   __int64 v6; // rax
-  _WORD *v7; // r9
-  __int16 v8; // ax
+  wchar_t *v7; // r9
+  unsigned __int16 v8; // ax
   __int16 result; // ax
 
-  v2 = *(_WORD **)(a1 + 48);
+  v2 = *(wchar_t **)(a1 + 48);
   if ( v2 )
   {
     v4 = *(unsigned __int16 *)(a1 + 40);
@@ -115,9 +115,9 @@ __int16 __fastcall RaidDriverGetName(__int64 a1, __int64 a2)
   }
 LABEL_9:
   v8 = *(_WORD *)(a1 + 40) + *(_WORD *)(a1 + 48) - (_WORD)v2;
-  *(_WORD *)a2 = v8;
+  a2->Length = v8;
   result = v8 + 2;
-  *(_WORD *)(a2 + 2) = result;
-  *(_QWORD *)(a2 + 8) = v2;
+  a2->MaximumLength = result;
+  a2->Buffer = v2;
   return result;
 }

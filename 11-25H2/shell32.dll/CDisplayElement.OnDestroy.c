@@ -14,7 +14,7 @@ void __fastcall CDisplayElement::OnDestroy(CDisplayElement *this)
   CPropertyControlBase *v2; // rcx
   void (*v3)(void); // rax
 
-  SafeRelease<IViewSettings>((__int64 *)this + 26);
+  SafeRelease<IViewSettings>((IUnknown *)this + 26);
   v2 = (CPropertyControlBase *)*((_QWORD *)this + 28);
   if ( v2 )
   {
@@ -32,6 +32,6 @@ void __fastcall CDisplayElement::OnDestroy(CDisplayElement *this)
       v3();
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 28);
+  SafeRelease<IViewSettings>((IUnknown *)this + 28);
   DirectUI::Element::OnDestroy((__int64)this);
 }

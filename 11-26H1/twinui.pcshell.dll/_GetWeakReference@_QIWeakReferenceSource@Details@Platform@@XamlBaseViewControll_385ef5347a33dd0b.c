@@ -11,9 +11,9 @@ __int64 __fastcall _GetWeakReference__QIWeakReferenceSource_Details_Platform__Xa
         __int64 a1)
 {
   __int64 v1; // rbx
-  __int64 v3; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v3; // [rsp+30h] [rbp+8h]
 
-  v3 = __abi_winrt_ptr_ctor(*(_QWORD *)(a1 + 120));
+  v3 = (struct IUnknown *)__abi_winrt_ptr_ctor(*(struct IUnknown **)(a1 + 120));
   v1 = __abi_winrt_ptr_ctor(v3);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   return v1;

@@ -12,7 +12,7 @@ __int64 __fastcall Win81::AdjustScaleFactorForOverride(Win81 *this, int a2, __in
   _DWORD *v4; // rax
   unsigned int i; // edi
 
-  v4 = &unk_1C009F8A0;
+  v4 = dword_1C009F8A0;
   for ( i = 0; i < 5; ++i )
   {
     if ( (_DWORD)this == *v4 )

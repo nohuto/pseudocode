@@ -14,15 +14,15 @@ __int64 __fastcall _BindableSetAt__QIBindableVector_Interop_Xaml_UI_Windows____V
         unsigned int a2,
         __int64 (__fastcall ***a3)(_QWORD, __int64, __int64 *))
 {
-  _QWORD **v5; // rbx
+  struct IUnknown *v5; // rbx
 
-  v5 = (_QWORD **)__abi_winrt_cast_to(
-                    0,
-                    a3,
-                    (__int64)&_uuidof__AUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  v5 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            a3,
+                            (__int64)&_uuidof__AUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__);
   _SetAt__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___Collections_Foundation_Windows____Vector_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_2Platform__UE_AAAXIPE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___Z(
     a1,
     a2,
     v5);
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v5);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v5);
 }

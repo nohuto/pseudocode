@@ -28,7 +28,7 @@ void __fastcall CInputDialExperienceManager::~CInputDialExperienceManager(CInput
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 54);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 53);
   std::unique_ptr<CJsonSerializerHelper>::~unique_ptr<CJsonSerializerHelper>((Windows::ApplicationModel::Contacts::Internal::JsonDeserializer **)this + 51);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 392);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 392));
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 48);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 47);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 44);

@@ -32,7 +32,7 @@ __int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _
   unsigned int inserted; // edi
   _RTL_BALANCED_NODE **v16; // r14
   _RTL_BALANCED_NODE *i; // rsi
-  char *v18; // r12
+  PVOID v18; // r12
   _RTL_BALANCED_NODE *v19; // rcx
   _RTL_BALANCED_NODE *v20; // rax
   __int64 v21; // [rsp+28h] [rbp-69h]
@@ -101,7 +101,7 @@ LABEL_15:
           inserted = ObCreateObjectEx(0, EtwpSessionDemuxObjectType, (__int64)&v27, 1, v21, 32, 0, 0, &Object, 0LL);
           if ( !inserted )
           {
-            v18 = (char *)Object;
+            v18 = Object;
             v19 = (_RTL_BALANCED_NODE *)Object;
             *((_WORD *)Object + 8) = a2;
             WORD2(v19->ParentValue) = ++*(_WORD *)(a1 + 4104);
@@ -112,7 +112,7 @@ LABEL_15:
             v19->Children[1] = v20;
             v19->Children[0] = i;
             ObReferenceObjectByPointer(v19, 0, EtwpSessionDemuxObjectType, 0);
-            inserted = ObInsertObjectEx(v18, 0LL, 0, 0, 0, (PVOID *)&v25, &v24);
+            inserted = ObInsertObjectEx((char *)v18, 0LL, 0, 0, 0, (PVOID *)&v25, &v24);
             if ( !inserted )
             {
               *a3 = *((_WORD *)v18 + 10);

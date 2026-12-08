@@ -107,7 +107,7 @@ __int64 __fastcall NvmeControllerGetFeatureIdentifiersSupportedLog(_SLIST_HEADER
     }
     while ( v12 );
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x400u, v14, v15, *((__int64 *)&v15 + 1));
   return (unsigned int)DmaBuffer;
 }

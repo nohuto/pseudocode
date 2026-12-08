@@ -38,15 +38,11 @@ void __fastcall WaitForInactivityExecuteThread(struct _StateMachineCallContext *
     {
       WlStateMachine_Execute_SetContext(a1, 0LL);
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x27u,
-        (__int64)&WPP_9c18ab671221381626cab8868253e78d_Traceguids,
-        v1);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_9c18ab671221381626cab8868253e78d_Traceguids, v1);
     }
     TerminateJob(v1, 0);
     if ( v1 )
@@ -68,16 +64,12 @@ LABEL_12:
       goto LABEL_20;
     }
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     LastError = GetLastError();
-    WPP_SF_D(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x28u,
-      (__int64)&WPP_9c18ab671221381626cab8868253e78d_Traceguids,
-      LastError);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_9c18ab671221381626cab8868253e78d_Traceguids, LastError);
   }
 LABEL_20:
   if ( v1 )

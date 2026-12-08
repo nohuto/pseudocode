@@ -27,11 +27,11 @@ __int64 __fastcall NtfsCorruptLogDecideCorruptionBatch(
   unsigned __int64 v13; // r9
   unsigned __int64 v14; // r8
   unsigned __int64 v15; // rdx
-  BOOL v16; // eax
+  _BOOL8 v16; // rax
   unsigned __int64 v17; // rdx
   unsigned __int64 v18; // r8
   unsigned __int64 v19; // rcx
-  BOOL v20; // eax
+  _BOOL8 v20; // rax
   int v21; // eax
   unsigned int v22; // r8d
   char IsCorruptionRecordWellFormed; // al
@@ -68,7 +68,14 @@ __int64 __fastcall NtfsCorruptLogDecideCorruptionBatch(
   {
     v15 = HIWORD(v6) - HIWORD(v10);
   }
-  v16 = v15 <= (unsigned int)(*(_DWORD *)(a3 + 4) + 5) ? v14 < v13 : v14 > v13;
+  if ( v15 <= (unsigned int)(*(_DWORD *)(a3 + 4) + 5) )
+  {
+    LODWORD(v16) = v14 < v13;
+  }
+  else
+  {
+    v16 = v14 > v13;
+  }
   if ( v16 || v14 == v13 && (v6 & 0xFFFFFFFFFFFFLL) < (v10 & 0xFFFFFFFFFFFFLL) || v6 == v10 || !*(_DWORD *)(a3 + 32) )
   {
     return 0LL;
@@ -84,7 +91,7 @@ __int64 __fastcall NtfsCorruptLogDecideCorruptionBatch(
     }
     if ( v19 <= (unsigned int)(*(_DWORD *)(a3 + 4) + 5) )
     {
-      v20 = v17 < v18;
+      LODWORD(v20) = v17 < v18;
     }
     else
     {

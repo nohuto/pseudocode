@@ -6,34 +6,34 @@
  *     memset_0
  */
 
-__int64 __fastcall StorAdapterQueryAdapterObjectProperty(__int64 a1, __int64 a2, _QWORD *a3, _BYTE *a4)
+__int64 __fastcall StorAdapterQueryAdapterObjectProperty(__int64 a1, _IRP *a2, _QWORD *a3, _BYTE *a4)
 {
   unsigned int v4; // ebx
-  __int64 v8; // rax
-  unsigned int v9; // ebp
-  _DWORD *v10; // rsi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  unsigned int Length; // ebp
+  _IRP *MasterIrp; // rsi
 
   v4 = 0;
   *a3 = 0LL;
   *a4 = 0;
-  if ( *(_BYTE *)(a2 + 64) )
+  if ( a2->RequestorMode )
   {
     return (unsigned int)-1073741790;
   }
   else
   {
-    v8 = *(_QWORD *)(a2 + 184);
-    v9 = *(_DWORD *)(v8 + 8);
-    if ( v9 >= 8 )
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    Length = CurrentStackLocation->Parameters.Read.Length;
+    if ( Length >= 8 )
     {
-      v10 = *(_DWORD **)(a2 + 24);
-      memset_0(v10, 0, *(unsigned int *)(v8 + 8));
-      *v10 = 24;
-      v10[1] = 24;
-      if ( v9 >= 0x18 )
+      MasterIrp = a2->AssociatedIrp.MasterIrp;
+      memset_0(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
+      *(_DWORD *)&MasterIrp->Type = 24;
+      *(_DWORD *)(&MasterIrp->Size + 1) = 24;
+      if ( Length >= 0x18 )
       {
-        *((_QWORD *)v10 + 1) = *(_QWORD *)(a1 + 8);
-        *((_QWORD *)v10 + 2) = StorAdapterDereferenceDeviceObject;
+        MasterIrp->MdlAddress = *(_MDL **)(a1 + 8);
+        *(_QWORD *)&MasterIrp->Flags = StorAdapterDereferenceDeviceObject;
         *a3 = 24LL;
         *a4 = 1;
       }

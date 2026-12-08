@@ -28,7 +28,7 @@ __int64 __fastcall xxxSetScrollBar(__int64 a1, int a2, struct tagSCROLLINFO *a3,
   char v10; // al
   __int64 v11; // rcx
   void *v12; // r9
-  BOOL v13; // r13d
+  _BOOL8 v13; // r13
   unsigned __int16 v14; // r14
   char v15; // r12
   __int64 inited; // rcx
@@ -153,7 +153,7 @@ __int64 __fastcall xxxSetScrollBar(__int64 a1, int a2, struct tagSCROLLINFO *a3,
       }
       v17 = 1;
     }
-    if ( !(unsigned int)SBSetParms((struct tagSBDATA *)(16LL * v13 + 4 + inited), v5, (int *)&hWnd, &v51) && !v17 )
+    if ( !(unsigned int)SBSetParms((struct tagSBDATA *)(16 * v13 + 4 + inited), v5, (int *)&hWnd, &v51) && !v17 )
     {
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
@@ -259,7 +259,7 @@ LABEL_28:
           if ( !v24
             || v7 != *(HWND *)(v24 + 8)
             || ((*(_DWORD *)v24 >> 1) & 1) != v13
-            || *(void (__usercall **)(struct tagWND *@<rcx>, unsigned int@<edx>, unsigned __int64@<r8>, __int64@<r9>, struct tagSBCALC *))(v24 + 48) != xxxTrackThumb )
+            || *(void (__fastcall **)(struct tagWND *, int, __int64, unsigned __int64, struct tagSBCALC *))(v24 + 48) != xxxTrackThumb )
           {
             DrawThumb((struct tagWND *)v7, v23, v13);
           }

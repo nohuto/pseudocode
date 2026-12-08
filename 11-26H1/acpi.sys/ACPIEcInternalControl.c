@@ -21,7 +21,7 @@ __int64 __fastcall ACPIEcInternalControl(ULONG_PTR a1, _IRP *a2)
   v5 = *(_QWORD *)(ACPIInternalGetDeviceExtension(a1) + 184);
   if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 2228247 )
   {
-    v6 = ACPIEcConnectHandler(v5, (__int64)a2);
+    v6 = ACPIEcConnectHandler(v5, a2);
   }
   else
   {
@@ -32,7 +32,7 @@ LABEL_6:
       IofCompleteRequest(a2, 0);
       return v4;
     }
-    v6 = ACPIEcDisconnectHandler(v5, (__int64)a2);
+    v6 = ACPIEcDisconnectHandler(v5, a2);
   }
   v4 = v6;
   if ( v6 != 259 )

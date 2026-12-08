@@ -104,7 +104,7 @@ void __fastcall MiLogBadMapper(__int64 a1, __int64 a2, __int64 a3, EVENT_DESCRIP
     v20 = 121;
     v21 = 1;
     LODWORD(v13) = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-    if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(*(_QWORD *)&qword_140E369A0 + 40LL) == TlgAggregateInternalRegisteredProviderEtwCallback )
+    if ( *(void (__fastcall **)(const struct _GUID *, __int64, __int64, struct _KLOCK_ENTRIES *, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(*(_QWORD *)&qword_140E369A0 + 40LL) == TlgAggregateInternalRegisteredProviderEtwCallback )
     {
       AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&UserData);
       if ( AggregateFieldTypes )

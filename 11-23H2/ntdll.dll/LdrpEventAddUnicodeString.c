@@ -8,7 +8,7 @@
  *     RtlStringCchCopyExW
  */
 
-unsigned __int64 __fastcall LdrpEventAddUnicodeString(__int64 a1, _WORD *a2, unsigned int a3, int *a4)
+unsigned __int64 __fastcall LdrpEventAddUnicodeString(_UNICODE_STRING *a1, _WORD *a2, unsigned int a3, int *a4)
 {
   unsigned __int64 result; // rax
   int v7; // ecx
@@ -16,9 +16,9 @@ unsigned __int64 __fastcall LdrpEventAddUnicodeString(__int64 a1, _WORD *a2, uns
   __int64 v9; // [rsp+50h] [rbp+8h] BYREF
 
   result = (unsigned __int64)a2;
-  if ( a1 && *(_WORD *)a1 )
+  if ( a1 && a1->Length )
   {
-    RtlStringCchCopyExW(a2, (unsigned __int64)a3 >> 1, *(_QWORD *)(a1 + 8), v8, &v9);
+    RtlStringCchCopyExW(a2, (unsigned __int64)a3 >> 1, (__int64)a1->Buffer, v8, &v9);
     result = (unsigned int)(1 - v9);
     v7 = a3 + 2 * result;
   }

@@ -57,7 +57,7 @@ __int64 __fastcall CWindowNode::RenderImage(
   LONG top; // r15d
   __int64 v14; // rsi
   LONG *v15; // rax
-  __int64 (__fastcall *v16)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v16)(__int64, struct D2D_RECT_F *, __int64); // rax
   LONG left; // r11d
   LONG right; // ecx
   LONG v19; // edx
@@ -209,7 +209,7 @@ __int64 __fastcall CWindowNode::RenderImage(
   {
     v15 = *a5;
     v137 = 0LL;
-    v16 = (__int64 (__fastcall *)(__int64, __int64, __int64))*((_QWORD *)v15 + 6);
+    v16 = (__int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64))*((_QWORD *)v15 + 6);
     if ( v16 == CRegionShape::GetTightBounds )
     {
       rcDst = 0LL;
@@ -223,7 +223,7 @@ __int64 __fastcall CWindowNode::RenderImage(
     }
     else
     {
-      v112 = v16((__int64)a5, (__int64)&v137, 0LL);
+      v112 = v16((__int64)a5, (struct D2D_RECT_F *)&v137, 0LL);
       v26 = v112;
       if ( v112 < 0 )
       {

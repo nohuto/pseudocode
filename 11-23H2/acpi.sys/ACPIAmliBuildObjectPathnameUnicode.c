@@ -20,15 +20,15 @@
  *     ACPIAmliBuildObjectPathname
  */
 
-__int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, __int64 a2, char a3)
+__int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, UNICODE_STRING *a2, char a3)
 {
   unsigned __int16 v4; // r15
-  _WORD *Pool2; // rbx
+  wchar_t *Pool2; // rbx
   __int64 result; // rax
   char *v7; // r12
   int v8; // esi
   unsigned int v9; // edi
-  _WORD *v10; // r8
+  wchar_t *v10; // r8
   unsigned __int16 v11; // dx
   unsigned __int16 v12; // bp
   char *v13; // r9
@@ -55,7 +55,7 @@ __int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, __int64 a2, c
         v11 = v4;
         v12 = 0;
         v13 = v7;
-        v14 = Pool2;
+        v14 = (__int16 *)Pool2;
         v15 = 1;
         do
         {
@@ -120,7 +120,7 @@ __int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, __int64 a2, c
           }
           if ( !v8 )
           {
-            Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v12, 'SpcA');
+            Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v12, 'SpcA');
             if ( Pool2 )
             {
               v4 = v12;
@@ -138,7 +138,7 @@ LABEL_31:
           }
 LABEL_33:
           v10 = 0LL;
-          *(_OWORD *)a2 = 0LL;
+          *a2 = 0LL;
           v11 = 0;
           goto LABEL_34;
         }
@@ -150,10 +150,10 @@ LABEL_33:
       }
       break;
     }
-    *(_WORD *)a2 = v4 - 2;
+    a2->Length = v4 - 2;
 LABEL_34:
-    *(_WORD *)(a2 + 2) = v11;
-    *(_QWORD *)(a2 + 8) = v10;
+    a2->MaximumLength = v11;
+    a2->Buffer = v10;
     if ( v7 )
     {
       ExFreePoolWithTag(v7, 'SpcA');

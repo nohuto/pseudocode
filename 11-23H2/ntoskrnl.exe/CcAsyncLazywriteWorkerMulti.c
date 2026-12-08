@@ -220,7 +220,7 @@ LABEL_23:
   while ( *(_QWORD *)(v2 + 312) != v2 + 312 && v6 - 1 < v38 )
   {
     NextWorkQueueEntry = (_SLIST_ENTRY *)CcFindNextWorkQueueEntry(v12, v2, (_QWORD *)(v2 + 312));
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -287,7 +287,7 @@ LABEL_46:
 LABEL_35:
     KeAcquireInStackQueuedSpinLock(v11, &LockHandle);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v26 = LockHandle.OldIrql;
   v3 = v39;
   if ( (_DWORD)KiIrqlFlags )

@@ -38,7 +38,7 @@ __int64 __fastcall AccessibilityExperienceManager::_OnViewCreated(
   int (__fastcall *v16)(__int64, GUID *, GUID *, __int64 *); // rbx
   int v17; // eax
   int v18; // eax
-  __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-39h] BYREF
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v20; // [rsp+30h] [rbp-39h] BYREF
   __int64 v21; // [rsp+38h] [rbp-31h] BYREF
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v22; // [rsp+40h] [rbp-29h] BYREF
   __int64 v23; // [rsp+48h] [rbp-21h] BYREF
@@ -52,11 +52,11 @@ __int64 __fastcall AccessibilityExperienceManager::_OnViewCreated(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
   v22 = a2;
-  v20 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+  v20 = a2;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v20);
   v23 = 0LL;
   v4 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
-         &v20,
+         (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v20,
          &v23);
   v5 = v4;
   if ( v4 < 0 )
@@ -96,7 +96,7 @@ __int64 __fastcall AccessibilityExperienceManager::_OnViewCreated(
     }
     v24 = 0LL;
     v9 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<INtUserViewWrapper>(
-           &v20,
+           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v20,
            &v24);
     v5 = v9;
     if ( v9 < 0 )

@@ -49,13 +49,12 @@ void __fastcall MiPersistMdl(PMDL MemoryDescriptorList)
   unsigned __int64 v22; // rdx
   __int64 v23; // rdx
   int v24; // r8d
-  __int64 v25; // rdx
-  struct _KTHREAD *v26; // rcx
-  bool v27; // zf
-  unsigned int v28; // [rsp+30h] [rbp-108h]
-  _QWORD v29[24]; // [rsp+40h] [rbp-F8h] BYREF
+  struct _KTHREAD *v25; // rcx
+  bool v26; // zf
+  unsigned int v27; // [rsp+30h] [rbp-108h]
+  _QWORD v28[24]; // [rsp+40h] [rbp-F8h] BYREF
 
-  memset(v29, 0, 0xB8uLL);
+  memset(v28, 0, 0xB8uLL);
   if ( byte_140C65BA8 )
   {
     return;
@@ -88,8 +87,8 @@ void __fastcall MiPersistMdl(PMDL MemoryDescriptorList)
   }
   v6 = (__int64 *)qword_140C697A8;
   v7 = (__int64 *)&MemoryDescriptorList[1];
-  v29[3] = 0LL;
-  LODWORD(v29[1]) = 20;
+  v28[3] = 0LL;
+  LODWORD(v28[1]) = 20;
   CurrentThread = KeGetCurrentThread();
   v9 = qword_140C697A8 << 25 >> 16;
   --CurrentThread->SpecialApcDisable;
@@ -97,10 +96,10 @@ void __fastcall MiPersistMdl(PMDL MemoryDescriptorList)
   v11 = 0LL;
   _disable();
   AbEntrySummary = v10->AbEntrySummary;
-  if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v2, (__int64)v10)) != 0 )
+  if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v2, v10)) != 0 )
   {
     _BitScanForward(&v13, AbEntrySummary);
-    v28 = v13;
+    v27 = v13;
     v10->AbEntrySummary = AbEntrySummary & ~(1 << v13);
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
@@ -116,11 +115,11 @@ void __fastcall MiPersistMdl(PMDL MemoryDescriptorList)
       while ( v17 != v16 );
       if ( (v16 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
-    v11 = (__int64)(&v10[1].Process + 12 * v28);
+    v11 = (__int64)(&v10[1].Process + 12 * v27);
     if ( (unsigned __int64)&qword_140C65970 - qword_140C65AA8 >= 0x8000000000LL )
     {
       SessionId = -1;
@@ -134,7 +133,7 @@ void __fastcall MiPersistMdl(PMDL MemoryDescriptorList)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C65970, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(&qword_140C65970, v11, &qword_140C65970);
+    ExfAcquirePushLockExclusiveEx(&qword_140C65970, (__int64 *)v11, (__int64)&qword_140C65970);
   }
   if ( v11 )
   {
@@ -213,8 +212,8 @@ LABEL_47:
       {
         MiWritePteShadow((__int64)v6);
       }
-      MiInsertTbFlushEntry((__int64)v29, v9, 1LL, 0);
-      MiFlushTbList(v29);
+      MiInsertTbFlushEntry((__int64)v28, v9, 1LL, 0);
+      MiFlushTbList((__int64)v28);
       ++v7;
       --v3;
     }
@@ -222,13 +221,13 @@ LABEL_47:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65970, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65970);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65970);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C65970);
-  v26 = KeGetCurrentThread();
-  v27 = v26->SpecialApcDisable++ == -1;
-  if ( v27 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v26->ApcState.ApcListHead[0].Flink != &v26->152 )
+  v25 = KeGetCurrentThread();
+  v26 = v25->SpecialApcDisable++ == -1;
+  if ( v26 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v25->ApcState.ApcListHead[0].Flink != &v25->152 )
   {
-    KiCheckForKernelApcDelivery(v26, v25);
+    KiCheckForKernelApcDelivery();
   }
 }

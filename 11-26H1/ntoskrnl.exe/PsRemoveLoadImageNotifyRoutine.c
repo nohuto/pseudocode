@@ -31,7 +31,7 @@ NTSTATUS __stdcall PsRemoveLoadImageNotifyRoutine(PLOAD_IMAGE_NOTIFY_ROUTINE Not
       {
         _InterlockedAdd(&PspLoadImageNotifyRoutineCount, 0xFFFFFFFF);
         ExDereferenceCallBackBlock(&PspLoadImageNotifyRoutine[i], v5);
-        KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+        KiLeaveCriticalRegionUnsafe(CurrentThread);
         ExWaitForRundownProtectionRelease(v5);
         ExFreePoolWithTag(v5, 0);
         return 0;
@@ -39,6 +39,6 @@ NTSTATUS __stdcall PsRemoveLoadImageNotifyRoutine(PLOAD_IMAGE_NOTIFY_ROUTINE Not
       ExDereferenceCallBackBlock(&PspLoadImageNotifyRoutine[i], v5);
     }
   }
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   return STATUS_PROCEDURE_NOT_FOUND;
 }

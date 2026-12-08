@@ -15,21 +15,21 @@
  *     ObReferenceObjectByHandle
  */
 
-int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, struct _FILE_OBJECT *a4)
+int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, IRP *a2, __int64 a3, struct _FILE_OBJECT *a4)
 {
   PVOID v4; // r14
   bool v5; // zf
   ACCESS_MASK v6; // r15d
   int result; // eax
   void *v11; // rcx
-  __int64 v12; // r12
-  int v13; // eax
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // r12
+  ULONG v13; // eax
   bool v14; // cf
   unsigned int v15; // ecx
   _QWORD *FileObjectExtension; // rax
   _QWORD *v17; // rax
   _QWORD *v18; // rax
-  char v19; // si
+  UCHAR Flags; // si
   int v20; // edi
   int v21; // ebx
   unsigned __int8 v22; // si
@@ -96,7 +96,7 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
       v4 = *(PVOID *)(a3 + 8);
     }
   }
-  v12 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   LOWORD(v32) = *(_WORD *)(a3 + 16);
   WORD1(v32) = v32;
   *((_QWORD *)&v32 + 1) = a3 + 20;
@@ -104,7 +104,7 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
   v35[0] = 48;
   v14 = v13 != 0;
   *(_QWORD *)&v35[2] = v4;
-  LOBYTE(v13) = *(_BYTE *)(v12 - 70);
+  LOBYTE(v13) = CurrentStackLocation[-1].Flags;
   v31 = 1LL;
   v15 = (v14 ? 512 : 576) | (!(v13 & 1) << 10);
   v36.m256i_i64[0] = (__int64)&v32;
@@ -128,7 +128,7 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
     v18 = (_QWORD *)v18[1];
   }
   *((_QWORD *)&v30 + 1) = v18;
-  v19 = *(_BYTE *)(v12 - 70);
+  Flags = CurrentStackLocation[-1].Flags;
   v20 = (_QWORD)v30 != 0LL;
   if ( !BugCheckParameter4[1] )
   {
@@ -139,7 +139,7 @@ int __fastcall IopOpenLinkOrRenameTarget(HANDLE *a1, __int64 a2, __int64 a3, str
   {
     v18 = (_QWORD *)*((_QWORD *)&v30 + 1);
 LABEL_14:
-    v22 = v19 & 1;
+    v22 = Flags & 1;
     if ( v18 )
     {
       v20 |= 4u;
@@ -183,7 +183,7 @@ LABEL_14:
         {
           v25 = v34;
           v21 = 0;
-          *(_QWORD *)(v12 - 48) = v23;
+          CurrentStackLocation[-1].Parameters.Read.ByteOffset.QuadPart = (LONGLONG)v23;
           *v25 = Handle;
         }
         else

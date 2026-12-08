@@ -12,36 +12,36 @@
  *     KiSetAddressPolicy
  */
 
-void __fastcall KiAttachProcess(__int64 a1, __int64 a2, unsigned __int8 a3, char a4, __int64 a5)
+void __fastcall KiAttachProcess(struct _KTHREAD *a1, PRKPROCESS a2, unsigned __int8 a3, char a4, __int64 a5)
 {
-  _QWORD *v6; // rcx
+  $75CFF6FCE1ED24E07DB953F9BF118585 *v6; // rcx
   unsigned __int64 v7; // r14
-  _QWORD *v10; // rdx
-  __int64 v11; // r8
-  _QWORD *v12; // rdx
+  struct _LIST_ENTRY *Flink; // rdx
+  struct _KTHREAD *v11; // r8
+  struct _KTHREAD **v12; // rdx
   int v13; // ebp
   struct _KPRCB *CurrentPrcb; // rax
   __int64 v15; // r13
   unsigned __int64 GroupIndex; // r12
   __int64 Group; // r15
-  unsigned __int64 v18; // rdi
+  unsigned __int64 DirectoryTableBase; // rdi
   unsigned __int64 v19; // rax
-  _QWORD *v20; // rax
-  _QWORD *v21; // rax
+  struct _LIST_ENTRY *Blink; // rax
+  struct _LIST_ENTRY *v21; // rax
   unsigned __int64 v22; // rcx
   int v23; // edx
   unsigned __int8 CurrentIrql; // cl
   unsigned int v25; // r15d
   unsigned __int64 v26; // rax
 
-  v6 = (_QWORD *)(a1 + 152);
+  v6 = &a1->152;
   v7 = a3;
-  *(_QWORD *)(a5 + 32) = *(_QWORD *)(a1 + 184);
-  *(_BYTE *)(a5 + 40) = *(_BYTE *)(a1 + 192);
-  *(_BYTE *)(a5 + 41) = *(_BYTE *)(a1 + 193);
-  *(_BYTE *)(a5 + 42) = *(_BYTE *)(a1 + 194);
-  v10 = (_QWORD *)*v6;
-  if ( (_QWORD *)*v6 == v6 )
+  *(_QWORD *)(a5 + 32) = a1->ApcState.Process;
+  *(_BYTE *)(a5 + 40) = a1->ApcState.InProgressFlags;
+  *(_BYTE *)(a5 + 41) = a1->ApcState.KernelApcPending;
+  *(_BYTE *)(a5 + 42) = a1->ApcState.UserApcPendingAll;
+  Flink = v6->ApcState.ApcListHead[0].Flink;
+  if ( ($75CFF6FCE1ED24E07DB953F9BF118585 *)v6->ApcState.ApcListHead[0].Flink == v6 )
   {
     *(_QWORD *)(a5 + 8) = a5;
     *(_QWORD *)a5 = a5;
@@ -49,41 +49,41 @@ void __fastcall KiAttachProcess(__int64 a1, __int64 a2, unsigned __int8 a3, char
   }
   else
   {
-    v20 = *(_QWORD **)(a1 + 160);
-    *(_QWORD *)a5 = v10;
-    *(_QWORD *)(a5 + 8) = v20;
-    v10[1] = a5;
-    *v20 = a5;
+    Blink = a1->ApcState.ApcListHead[0].Blink;
+    *(_QWORD *)a5 = Flink;
+    *(_QWORD *)(a5 + 8) = Blink;
+    Flink->Blink = (struct _LIST_ENTRY *)a5;
+    Blink->Flink = (struct _LIST_ENTRY *)a5;
   }
-  v11 = *(_QWORD *)(a1 + 168);
-  v12 = (_QWORD *)(a5 + 16);
-  if ( v11 == a1 + 168 )
+  v11 = (struct _KTHREAD *)a1->ApcState.ApcListHead[1].Flink;
+  v12 = (struct _KTHREAD **)(a5 + 16);
+  if ( v11 == (struct _KTHREAD *)&a1->ApcStateFill[16] )
   {
     *(_QWORD *)(a5 + 24) = v12;
-    *v12 = v12;
+    *v12 = (struct _KTHREAD *)v12;
     *(_BYTE *)(a5 + 42) = 0;
   }
   else
   {
-    v21 = *(_QWORD **)(a1 + 176);
+    v21 = a1->ApcState.ApcListHead[1].Blink;
     *v12 = v11;
     *(_QWORD *)(a5 + 24) = v21;
-    *(_QWORD *)(v11 + 8) = v12;
-    *v21 = v12;
+    v11->Header.WaitListHead.Flink = (struct _LIST_ENTRY *)v12;
+    v21->Flink = (struct _LIST_ENTRY *)v12;
   }
-  *(_QWORD *)(a1 + 160) = v6;
-  *v6 = v6;
-  *(_QWORD *)(a1 + 176) = a1 + 168;
-  *(_QWORD *)(a1 + 168) = a1 + 168;
-  *(_WORD *)(a1 + 192) = 0;
-  *(_BYTE *)(a1 + 194) = 0;
-  if ( a5 == a1 + 600 )
+  a1->ApcState.ApcListHead[0].Blink = (struct _LIST_ENTRY *)v6;
+  v6->ApcState.ApcListHead[0].Flink = (struct _LIST_ENTRY *)v6;
+  a1->ApcState.ApcListHead[1].Blink = &a1->ApcState.ApcListHead[1];
+  a1->ApcState.ApcListHead[1].Flink = &a1->ApcState.ApcListHead[1];
+  *(_WORD *)&a1->ApcStateFill[40] = 0;
+  a1->ApcState.UserApcPendingAll = 0;
+  if ( ($4EE34C66A531187EEFAF0B42B79E8B53 *)a5 == &a1->600 )
   {
-    *(_BYTE *)(a1 + 586) = 1;
+    a1->ApcStateIndex = 1;
   }
-  if ( (a4 & 1) == 0 && (_InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 264), 8u) & 7) != 0 )
+  if ( (a4 & 1) == 0 && (_InterlockedExchangeAdd(&a2->StackCount.Value, 8u) & 7) != 0 )
   {
-    *(_QWORD *)(a1 + 64) = 0LL;
+    a1->ThreadLock = 0LL;
     KiInSwapSingleProcess(a1, a2, v7);
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
@@ -96,7 +96,7 @@ void __fastcall KiAttachProcess(__int64 a1, __int64 a2, unsigned __int8 a3, char
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v23);
     }
     v25 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
       do
       {
@@ -111,39 +111,39 @@ void __fastcall KiAttachProcess(__int64 a1, __int64 a2, unsigned __int8 a3, char
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(a1 + 64) );
+      while ( a1->ThreadLock );
     }
   }
-  *(_DWORD *)(a1 + 116) |= 0x800u;
-  *(_QWORD *)(a1 + 184) = a2;
+  a1->MiscFlags |= 0x800u;
+  a1->ApcState.Process = a2;
   v13 = a4 & 2;
   if ( !v13 )
   {
-    *(_QWORD *)(a1 + 64) = 0LL;
+    a1->ThreadLock = 0LL;
   }
   CurrentPrcb = KeGetCurrentPrcb();
   v15 = *(_QWORD *)(a5 + 32);
   GroupIndex = CurrentPrcb->GroupIndex;
   Group = CurrentPrcb->Group;
-  _interlockedbittestandset64((volatile signed __int32 *)(*(_QWORD *)(a2 + 128) + 8 * Group + 8), GroupIndex);
-  v18 = *(_QWORD *)(a2 + 40);
+  _interlockedbittestandset64((volatile signed __int32 *)&a2->ActiveProcessors->Bitmap[Group], GroupIndex);
+  DirectoryTableBase = a2->DirectoryTableBase;
   if ( KiKvaShadow )
   {
-    v19 = v18 | 0x8000000000000000uLL;
-    if ( (v18 & 2) == 0 )
+    v19 = DirectoryTableBase | 0x8000000000000000uLL;
+    if ( (DirectoryTableBase & 2) == 0 )
     {
-      v19 = *(_QWORD *)(a2 + 40);
+      v19 = a2->DirectoryTableBase;
     }
     __writegsqword(0xB000u, v19);
-    KiSetAddressPolicy(*(unsigned __int8 *)(a2 + 352));
+    KiSetAddressPolicy(a2->AddressPolicy);
   }
   if ( (HvlEnlightenments & 1) != 0 )
   {
-    HvlSwitchVirtualAddressSpace(v18);
+    HvlSwitchVirtualAddressSpace(DirectoryTableBase);
   }
   else
   {
-    __writecr3(v18);
+    __writecr3(DirectoryTableBase);
   }
   if ( KiKvaShadow && !KiFlushPcid )
   {
@@ -160,7 +160,7 @@ void __fastcall KiAttachProcess(__int64 a1, __int64 a2, unsigned __int8 a3, char
     }
   }
   _interlockedbittestandreset64((volatile signed __int32 *)(*(_QWORD *)(v15 + 128) + 8 * Group + 8), GroupIndex);
-  *(_DWORD *)(a1 + 116) &= ~0x800u;
+  a1->MiscFlags &= ~0x800u;
   if ( !v13 )
   {
     if ( KiIrqlFlags )

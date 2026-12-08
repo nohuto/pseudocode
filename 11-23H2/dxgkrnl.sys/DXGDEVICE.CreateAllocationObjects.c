@@ -31,7 +31,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocationObjects(
   DXGALLOCATION *v12; // rax
   __int64 v13; // rbx
   DXGADAPTERALLOCATION_VGPU *v14; // rcx
-  __int64 v15; // rbx
+  struct DXGALLOCATION *v15; // rbx
   void ***v16; // rdi
   __int64 v17; // rdx
   void **v18; // rsi
@@ -43,7 +43,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocationObjects(
   int IsEnabledDeviceUsage; // eax
   __int64 v26; // rdx
   __int64 v27; // rcx
-  __int64 v28; // rax
+  struct DXGALLOCATION *v28; // rax
   bool v29; // zf
   DXGADAPTERALLOCATION_VGPU *v30; // rax
   DXGADAPTERALLOCATION_VGPU *v31; // rax
@@ -175,11 +175,11 @@ __int64 __fastcall DXGDEVICE::CreateAllocationObjects(
           0LL);
       }
       *(_QWORD *)(v13 + 56) = 0LL;
-      v28 = (__int64)*a3;
+      v28 = *a3;
       *(_QWORD *)(v13 + 64) = *a3;
       if ( v28 )
       {
-        *(_QWORD *)(v28 + 56) = v13;
+        *((_QWORD *)v28 + 7) = v13;
       }
       *a3 = (struct DXGALLOCATION *)v13;
       if ( v33 )
@@ -238,23 +238,19 @@ LABEL_16:
       {
         if ( v9 < 0 )
         {
-          v15 = (__int64)*a3;
-          if ( *a3 )
+          v15 = *a3;
+          while ( v15 )
           {
-            do
+            v16 = (void ***)v15;
+            v15 = (struct DXGALLOCATION *)*((_QWORD *)v15 + 8);
+            ADAPTER_RENDER::FreeAllocationHandleAndWaitForZeroReferences(v14, (struct DXGALLOCATION *)v16, 0LL);
+            v18 = v16[6];
+            if ( v18 && (!a4 || (*((_DWORD *)a4 + 1) & 1) == 0) )
             {
-              v16 = (void ***)v15;
-              v15 = *(_QWORD *)(v15 + 64);
-              ADAPTER_RENDER::FreeAllocationHandleAndWaitForZeroReferences(v14, (struct DXGALLOCATION *)v16, 0LL);
-              v18 = v16[6];
-              if ( v18 && (!a4 || (*((_DWORD *)a4 + 1) & 1) == 0) )
-              {
-                DXGADAPTERALLOCATION::~DXGADAPTERALLOCATION(v16[6]);
-                operator delete(v18);
-              }
-              DXGALLOCATION::`scalar deleting destructor'((DXGALLOCATION *)v16, v17);
+              DXGADAPTERALLOCATION::~DXGADAPTERALLOCATION(v16[6]);
+              operator delete(v18);
             }
-            while ( v15 );
+            DXGALLOCATION::`scalar deleting destructor'((DXGALLOCATION *)v16, v17);
           }
           *a3 = 0LL;
         }

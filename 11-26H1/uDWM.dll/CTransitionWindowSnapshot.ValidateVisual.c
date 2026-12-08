@@ -17,7 +17,7 @@ __int64 __fastcall CTransitionWindowSnapshot::ValidateVisual(struct tagRECT *thi
   int v5; // eax
   unsigned int v6; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v8; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v8; // [rsp+30h] [rbp+8h] BYREF
 
   if ( (*___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v8) & this[2].left) != 0 )
   {

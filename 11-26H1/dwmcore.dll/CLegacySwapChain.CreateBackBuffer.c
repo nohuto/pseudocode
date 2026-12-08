@@ -23,7 +23,7 @@ __int64 __fastcall CLegacySwapChain::CreateBackBuffer(CLegacySwapChain *this, st
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)this + 37);
   DeviceTextureTarget = CD3DDevice::CreateDeviceTextureTarget(
                           v2,
-                          (__int64)a2,
+                          a2,
                           *((_DWORD *)this + 24),
                           *((_DWORD *)this + 25),
                           *((_DWORD *)this + 28),

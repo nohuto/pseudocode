@@ -29,7 +29,10 @@ __int64 __fastcall UwpWindowWrapperBase::Navigate(__int64 a1, int a2)
   APTTYPEQUALIFIER pAptQualifier; // [rsp+88h] [rbp+20h] BYREF
 
   v14 = a2;
-  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v11, (__int64)&v14, a1 - 8);
+  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v11,
+         (__int64)&v14,
+         a1 - 8);
   CurrentThreadId = GetCurrentThreadId();
   pAptType = APTTYPE_STA;
   pAptQualifier = APTTYPEQUALIFIER_NONE;
@@ -74,7 +77,7 @@ __int64 __fastcall UwpWindowWrapperBase::Navigate(__int64 a1, int a2)
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x368,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
                            v9);
   }
   return result;

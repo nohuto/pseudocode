@@ -11,7 +11,7 @@ __int64 __fastcall CVirtualDesktopHotkeyHandler::DelayInitialize(__int64 a1, __i
 {
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 80),
-    *a3);
+    (struct IUnknown *)*a3);
   Microsoft::WRL::ComPtr<IVirtualDesktopSwitchAnimator>::operator=((__int64 *)(a1 + 32), a2);
   return 0LL;
 }

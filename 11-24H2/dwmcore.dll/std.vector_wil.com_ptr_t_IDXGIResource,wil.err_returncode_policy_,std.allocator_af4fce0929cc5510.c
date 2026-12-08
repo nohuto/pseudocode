@@ -12,7 +12,7 @@ CDxHandleBitmapRealization **__fastcall std::vector<wil::com_ptr_t<IDXGIResource
         __int64 a1,
         __int64 *a2)
 {
-  __int64 v3; // rcx
+  CDxHandleBitmapRealization **v3; // rcx
 
   if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
   {
@@ -23,8 +23,8 @@ CDxHandleBitmapRealization **__fastcall std::vector<wil::com_ptr_t<IDXGIResource
   }
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     *(_QWORD **)(a1 + 8),
-    *a2);
-  v3 = *(_QWORD *)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = v3 + 8;
-  return (CDxHandleBitmapRealization **)v3;
+    (struct ID3D11Texture2D *)*a2);
+  v3 = *(CDxHandleBitmapRealization ***)(a1 + 8);
+  *(_QWORD *)(a1 + 8) = v3 + 1;
+  return v3;
 }

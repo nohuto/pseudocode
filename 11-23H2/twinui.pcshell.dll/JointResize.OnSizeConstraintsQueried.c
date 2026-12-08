@@ -32,9 +32,9 @@ void __fastcall JointResize::OnSizeConstraintsQueried(
       v11 = *(_QWORD *)(v4 + 16);
       JointResizeTelemetry::UpdateSizeConstraints<unsigned __int64,long &,long &,long &,long &>(
         &v11,
-        (int *)&v12,
+        &v12,
         &v12.cy,
-        (int *)&v13,
+        &v13,
         (unsigned int *)&v13.cy);
       v10 = *(_BYTE *)(v4 + 64) == 0;
       *(struct tagSIZE *)(v4 + 56) = a3;

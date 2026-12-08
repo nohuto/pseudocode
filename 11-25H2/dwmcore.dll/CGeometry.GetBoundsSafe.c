@@ -80,7 +80,7 @@ __int64 __fastcall CGeometry::GetBoundsSafe(CGeometry *a1, const struct D2D_SIZE
         }
         goto LABEL_6;
       }
-      if ( (char *)v8 == (char *)CRegionShape::GetTightBounds )
+      if ( v8 == CRegionShape::GetTightBounds )
       {
         v22 = 0LL;
         if ( FastRegion::CRegion::GetBoundingRect((LONG **)v20 + 2, &v22) )

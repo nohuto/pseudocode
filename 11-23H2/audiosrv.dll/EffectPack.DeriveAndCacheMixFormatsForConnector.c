@@ -320,7 +320,7 @@ LABEL_68:
         }
         if ( !v18 )
         {
-          wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v54, (__int64)v57);
+          wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v54, v57);
         }
         if ( v61 )
         {
@@ -410,13 +410,13 @@ LABEL_44:
   if ( *(int *)v55.Data4 <= 0 )
   {
 LABEL_43:
-    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)&v55);
+    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(&v55);
     goto LABEL_44;
   }
   while ( 1 )
   {
     v23 = v52;
-    v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)&v55, v22);
+    v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v22);
     if ( (unsigned int)EffectPack::IsConnectorModeSupported((__int64 *)this, v23, 0, &v67) )
     {
       goto LABEL_42;
@@ -432,7 +432,7 @@ LABEL_43:
     v60 = 0LL;
     v24 = v54;
     v25 = v52;
-    v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)&v55, v53);
+    v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
     v26 = EffectPack::DeriveMixFormatFromDevicePipeFormat((EffectPack *)this, &v67, v25, v24, &v60, v64);
     ConnectorFormatForProcessingMode = v26;
     if ( v26 < 0 )
@@ -445,9 +445,7 @@ LABEL_43:
       v45 = *(__int64 (__fastcall **)(void *, CEndpointCharacteristics *, _QWORD, struct _GUID *, struct IAudioMediaType **, struct _GUID *, struct IAudioMediaType **, struct IAudioMediaType **))(*(_QWORD *)v70 + 32LL);
       v46 = v52;
       v47 = this[161];
-      v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](
-                               (__int64)&v55,
-                               v53);
+      v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
       v62 = GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
       v26 = v45(v27, v47, (unsigned int)v46, &v62, &v54, &v67, v64, &v60);
       ConnectorFormatForProcessingMode = v26;
@@ -459,7 +457,7 @@ LABEL_43:
     }
     v28 = this[161];
     v29 = (const struct tWAVEFORMATEX *)((__int64 (__fastcall *)(struct IAudioMediaType *))v60->lpVtbl->GetAudioFormat)(v60);
-    v30 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)&v55, v53);
+    v30 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
     v31 = *v30 - *(_QWORD *)&v75.Data1;
     if ( *v30 == *(_QWORD *)&v75.Data1 )
     {
@@ -467,7 +465,7 @@ LABEL_43:
     }
     v32 = v31 == 0;
     v33 = v52;
-    v62 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)&v55, v53);
+    v62 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
     v26 = CEndpointCharacteristics::CacheMixFormat(v28, v33, &v62, v32, v29);
     ConnectorFormatForProcessingMode = v26;
     if ( v26 < 0 )
@@ -477,16 +475,14 @@ LABEL_43:
     }
     v34 = v60;
     v35 = v52;
-    v62 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)&v55, v53);
+    v62 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
     EffectPack::DeriveOverridingMixFormatInternal(this, v35, &v62, v34);
     if ( v64[0] )
     {
       v49 = this[161];
       v50 = (struct tWAVEFORMATEX *)((__int64 (__fastcall *)(struct IAudioMediaType *))v64[0]->lpVtbl->GetAudioFormat)(v64[0]);
       v51 = v52;
-      v62 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](
-                               (__int64)&v55,
-                               v53);
+      v62 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
       v26 = CEndpointCharacteristics::CacheStreamGroupFormat(v49, v51, &v62, v50);
       ConnectorFormatForProcessingMode = v26;
       if ( v26 < 0 )
@@ -497,7 +493,7 @@ LABEL_43:
     }
     v36 = (_WORD *)((__int64 (__fastcall *)(struct IAudioMediaType *))v60->lpVtbl->GetAudioFormat)(v60);
     v62 = GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
-    v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)&v55, v53);
+    v67 = *(struct _GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](&v55, v53);
     lambda_017b023becfb43e32b686f5364653b92_::operator()(v71, (__int64)&v67, (__int64)&v62, v36);
     v73 = 0;
     wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v60);
@@ -522,7 +518,7 @@ LABEL_79:
   wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)v64);
   wil::details::lambda_call__lambda_d0bbc5df9903ce20d8cc22f10d54c074___::_lambda_call__lambda_d0bbc5df9903ce20d8cc22f10d54c074___((__int64)v72);
 LABEL_70:
-  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)&v55);
+  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(&v55);
 LABEL_71:
   wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v54);
   wil::details::lambda_call__lambda_e396111eb4c478e6ba8d1be5074c3579___::_lambda_call__lambda_e396111eb4c478e6ba8d1be5074c3579___((__int64)&v65);

@@ -19,7 +19,7 @@ __int64 __fastcall CSpriteVisual::GetContentBounds(CSpriteVisual *this, float *a
   signed __int32 v2; // edi
   __int64 v5; // rcx
   struct D2D_SIZE_F *v6; // rdx
-  __int64 (__fastcall *v7)(__int64, struct D2D_SIZE_F *, __int64); // rax
+  __int64 (__fastcall *v7)(__int64, struct D2D_SIZE_F *, struct D2D_RECT_F *); // rax
   signed __int32 Bounds; // eax
   bool (__fastcall *v9)(CWindowNode *); // rax
   bool ShouldHitTest; // al
@@ -44,20 +44,20 @@ __int64 __fastcall CSpriteVisual::GetContentBounds(CSpriteVisual *this, float *a
   if ( v5 )
   {
     v6 = (struct D2D_SIZE_F *)((char *)this + 144);
-    v7 = *(__int64 (__fastcall **)(__int64, struct D2D_SIZE_F *, __int64))(*(_QWORD *)v5 + 184LL);
+    v7 = *(__int64 (__fastcall **)(__int64, struct D2D_SIZE_F *, struct D2D_RECT_F *))(*(_QWORD *)v5 + 184LL);
     if ( (char *)v7 == (char *)CBrush::GetBounds )
     {
       Bounds = CBrush::GetBounds(v5, v6, a2);
     }
     else if ( (char *)v7 == (char *)CShapeTree::GetBounds )
     {
-      Bounds = CShapeTree::GetBounds(v5, (float *)v6, a2);
+      Bounds = CShapeTree::GetBounds(v5, v6, a2);
     }
     else
     {
       Bounds = v7 == CNineGridBrush::GetBounds
-             ? CNineGridBrush::GetBounds(v5, v6, (__int64)a2)
-             : v7(v5, v6, (__int64)a2);
+             ? CNineGridBrush::GetBounds(v5, v6, (struct D2D_RECT_F *)a2)
+             : v7(v5, v6, (struct D2D_RECT_F *)a2);
     }
     v2 = Bounds;
     if ( Bounds < 0 )

@@ -53,7 +53,7 @@ void __fastcall PopPowerRequestDelete(__int64 a1)
   v7 = *(_DWORD *)(a1 + 36);
   --PopPowerRequestObjectCount;
   PopPowerRequestTableDeleteEntry(v7);
-  PopReleaseRwLock(&PopPowerRequestLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
   if ( v2 )
   {
     PsReleaseProcessWakeCounter(v2, a1);

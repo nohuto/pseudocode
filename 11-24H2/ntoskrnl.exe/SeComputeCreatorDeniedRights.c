@@ -13,13 +13,13 @@
 
 __int64 __fastcall SeComputeCreatorDeniedRights(
         struct _SECURITY_SUBJECT_CONTEXT *a1,
-        __int64 a2,
+        PACCESS_STATE a2,
         int a3,
         unsigned int *a4)
 {
   unsigned int *v5; // rbp
   __int16 v6; // r15
-  __int64 v7; // rcx
+  ACL *v7; // rcx
   __int64 v8; // rax
   char *v9; // rcx
   _WORD *SeOwnerRightsSid; // r14
@@ -34,7 +34,7 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v20; // rdx
   char *ClientToken; // rsi
   __int64 v22; // rax
-  unsigned __int8 *v23; // r14
+  _BYTE *v23; // r14
   unsigned int *v24; // rbp
   __int64 v25; // rax
   __int16 v26; // r9
@@ -78,7 +78,7 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
   {
     return 0LL;
   }
-  v5 = *(unsigned int **)(*(_QWORD *)(a2 + 72) + 48LL);
+  v5 = (unsigned int *)*((_QWORD *)a2->AuxData + 6);
   SecurityDescriptor = v5;
   if ( !v5 )
   {
@@ -86,7 +86,7 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
     v5 = a4;
     if ( !a4 )
     {
-      v5 = *(unsigned int **)(a2 + 64);
+      v5 = (unsigned int *)a2->SecurityDescriptor;
       SecurityDescriptor = v5;
       if ( !v5 )
       {
@@ -173,14 +173,14 @@ LABEL_6:
   {
     if ( v6 >= 0 )
     {
-      v7 = *((_QWORD *)v5 + 3);
+      v7 = (ACL *)*((_QWORD *)v5 + 3);
     }
     else
     {
       v51 = v5[3];
       if ( (_DWORD)v51 )
       {
-        v7 = (__int64)v5 + v51;
+        v7 = (ACL *)((char *)v5 + v51);
       }
       else
       {
@@ -224,14 +224,14 @@ LABEL_34:
   }
   if ( *((__int16 *)v5 + 1) >= 0 )
   {
-    v23 = (unsigned __int8 *)*((_QWORD *)v5 + 1);
+    v23 = (_BYTE *)*((_QWORD *)v5 + 1);
   }
   else
   {
     v22 = v5[1];
     if ( (_DWORD)v22 )
     {
-      v23 = (unsigned __int8 *)v5 + v22;
+      v23 = (char *)v5 + v22;
     }
     else
     {
@@ -243,11 +243,11 @@ LABEL_34:
   {
     return 0LL;
   }
-  v25 = v23[1];
+  v25 = (unsigned __int8)v23[1];
   v26 = *(_WORD *)v23;
   v52 = *(_WORD *)v23;
   v27 = (unsigned int)(4 * v25 + 8);
-  v28 = v23[4 * v25 + 4];
+  v28 = (unsigned __int8)v23[4 * v25 + 4];
   v54 = v27;
   v29 = *(_QWORD *)&v24[2 * (v28 & 0xF) + 4] & *(_QWORD *)&v24[2 * (v28 >> 4) + 36];
   v30 = 0;
@@ -283,13 +283,13 @@ LABEL_57:
             v41 = ClientToken + 504;
             if ( ClientToken != (char *)-504LL )
             {
-              v42 = v23[1];
+              v42 = (unsigned __int8)v23[1];
               v43 = *(_WORD *)v23;
               v53 = *(_WORD *)v23;
               v44 = 4 * v42 + 8;
               v55 = v44;
               v45 = *(_QWORD *)&v41[8 * (v23[4 * v42 + 4] & 0xF) + 16] & *(_QWORD *)&v41[8
-                                                                                       * ((unsigned __int64)v23[4 * v42 + 4] >> 4)
+                                                                                       * ((unsigned __int64)(unsigned __int8)v23[4 * v42 + 4] >> 4)
                                                                                        + 144];
               v46 = 0;
               while ( v45 )

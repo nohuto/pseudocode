@@ -13,7 +13,7 @@
 __int64 __fastcall CFilterControl::_ApplyFilters(CFilterControl *this)
 {
   int v1; // edi
-  __int64 v4; // [rsp+30h] [rbp-28h] BYREF
+  IUnknown v4; // [rsp+30h] [rbp-28h] BYREF
   struct IFilterCondition *v5; // [rsp+38h] [rbp-20h] BYREF
 
   v1 = 0;
@@ -21,9 +21,9 @@ __int64 __fastcall CFilterControl::_ApplyFilters(CFilterControl *this)
   {
     v5 = 0LL;
     CFilterControl::_GetFilterForCheckedItems(this, &v5);
-    v4 = 0LL;
+    v4.lpVtbl = 0LL;
     if ( !v5
-      || (v1 = (**(__int64 (__fastcall ***)(struct IFilterCondition *, GUID *, __int64 *))v5)(
+      || (v1 = (**(__int64 (__fastcall ***)(struct IFilterCondition *, GUID *, IUnknown *))v5)(
                  v5,
                  &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,
                  &v4),
@@ -35,7 +35,7 @@ __int64 __fastcall CFilterControl::_ApplyFilters(CFilterControl *this)
              (char *)this + 112);
     }
     SafeRelease<IUpdatableItemSet>(&v4);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v5);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v5);
   }
   return (unsigned int)v1;
 }

@@ -7,19 +7,19 @@
  *     <none>
  */
 
-__int64 __fastcall BcpConvertBugDataToString(unsigned __int64 a1, __int64 a2)
+__int64 __fastcall BcpConvertBugDataToString(unsigned __int64 a1, const UNICODE_STRING *a2)
 {
   unsigned int v2; // r8d
-  __int16 *v4; // r9
+  wchar_t *Buffer; // r9
   unsigned int v5; // edx
   char i; // r10
   __int16 v7; // cx
   unsigned __int8 v8; // al
 
-  v2 = *(unsigned __int16 *)(a2 + 2) >> 1;
-  v4 = *(__int16 **)(a2 + 8);
+  v2 = a2->MaximumLength >> 1;
+  Buffer = a2->Buffer;
   v5 = 0;
-  for ( i = 60; v5 < v2; ++v4 )
+  for ( i = 60; v5 < v2; ++Buffer )
   {
     if ( v5 )
     {
@@ -49,7 +49,7 @@ __int64 __fastcall BcpConvertBugDataToString(unsigned __int64 a1, __int64 a2)
     {
       v7 = 48;
     }
-    *v4 = v7;
+    *Buffer = v7;
     ++v5;
   }
   return 0LL;

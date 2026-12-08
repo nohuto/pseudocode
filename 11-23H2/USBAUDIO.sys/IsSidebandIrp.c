@@ -6,14 +6,14 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-__int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, __int64 a2)
+__int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, PIRP a2)
 {
-  char *v2; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   unsigned int v3; // edi
   PKSDEVICE DeviceForDeviceObject; // rax
   char *Context; // rsi
-  char v6; // al
-  __int64 v7; // rbp
+  UCHAR MajorFunction; // al
+  PFILE_OBJECT FileObject; // rbp
   KSPIN_LOCK *v8; // rbx
   KIRQL v9; // al
   _QWORD **v10; // rsi
@@ -21,7 +21,7 @@ __int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, __int64 a2)
   char v13; // dl
   __int64 v14; // [rsp+20h] [rbp-28h]
 
-  v2 = *(char **)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
   DeviceForDeviceObject = KsGetDeviceForDeviceObject(a1);
   if ( !DeviceForDeviceObject )
@@ -44,23 +44,23 @@ __int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, __int64 a2)
     return v3;
   }
   Context = (char *)DeviceForDeviceObject->Context;
-  v6 = *v2;
-  if ( *v2 == 15 )
+  MajorFunction = CurrentStackLocation->MajorFunction;
+  if ( CurrentStackLocation->MajorFunction == 15 )
   {
     goto LABEL_3;
   }
-  if ( v6 )
+  if ( MajorFunction )
   {
-    if ( v6 == 2 || v6 == 14 )
+    if ( MajorFunction == 2 || MajorFunction == 14 )
     {
 LABEL_3:
-      v7 = *((_QWORD *)v2 + 6);
+      FileObject = CurrentStackLocation->FileObject;
       v8 = (KSPIN_LOCK *)(Context + 952);
       v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)Context + 119);
       v10 = (_QWORD **)(Context + 936);
       for ( i = *v10; i != v10; i = (_QWORD *)*i )
       {
-        if ( *(i - 1) == v7 )
+        if ( (PFILE_OBJECT)*(i - 1) == FileObject )
         {
           v3 = 1;
           break;
@@ -70,6 +70,6 @@ LABEL_3:
     }
     return v3;
   }
-  LOBYTE(v3) = RtlCompareUnicodeString((PCUNICODE_STRING)(*((_QWORD *)v2 + 6) + 88LL), &String2, 1u) == 0;
+  LOBYTE(v3) = RtlCompareUnicodeString(&CurrentStackLocation->FileObject->FileName, &String2, 1u) == 0;
   return v3;
 }

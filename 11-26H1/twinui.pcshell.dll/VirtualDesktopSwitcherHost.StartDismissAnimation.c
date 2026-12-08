@@ -33,7 +33,7 @@
 void __fastcall VirtualDesktopSwitcherHost::StartDismissAnimation(VirtualDesktopSwitcherHost *this)
 {
   char v2; // r14
-  __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // r15
+  struct IUnknown *v3; // r15
   int v4; // ebx
   volatile signed __int32 *v5; // rsi
   int v6; // ecx
@@ -42,13 +42,13 @@ void __fastcall VirtualDesktopSwitcherHost::StartDismissAnimation(VirtualDesktop
   float QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ; // xmm6_4
   float QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ; // xmm6_4
   float v11; // xmm6_4
-  __int64 *CommitBatch; // rax
+  struct IUnknown *CommitBatch; // rax
   __int64 *v13; // rax
   __int64 v14; // rdx
   winrt *v15; // rbx
-  __int64 (__fastcall ***v16)(_QWORD, void *, __int64 *); // rbx
+  struct IUnknown *v16; // rbx
   float v17; // xmm1_4
-  __int64 *v18; // rax
+  struct IUnknown *v18; // rax
   __int64 *v19; // rax
   __int64 v20; // rdx
   winrt *v21; // rbx
@@ -69,11 +69,10 @@ void __fastcall VirtualDesktopSwitcherHost::StartDismissAnimation(VirtualDesktop
   v2 = 1;
   v28 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v27, 1);
   *((_DWORD *)this + 134) = 1;
-  v3 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))__abi_winrt_cast_to(
-                                                              0,
-                                                              *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
-                                                              + 21),
-                                                              (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+  v3 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 21),
+                            (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
   v31 = (__int64)v3;
   v4 = 1;
   LODWORD(v29) = 1;
@@ -101,11 +100,11 @@ LABEL_5:
   {
     v4 &= ~2u;
     LODWORD(v29) = v4;
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v5);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v5);
   }
   if ( (v4 & 1) != 0 )
   {
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v3);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   }
   if ( v2 )
   {
@@ -166,7 +165,7 @@ LABEL_5:
         v11 = _get__QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ(v8);
         LODWORD(QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ) = LODWORD(v11) ^ _xmm;
       }
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v8);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v8);
       *(float *)&v29 = QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ;
       v31 = 1500000LL;
       VirtualDesktopSwitcherHost::CreateAnimation(
@@ -183,10 +182,10 @@ LABEL_5:
         &v24,
         &v25);
       LODWORD(v29) = 1;
-      CommitBatch = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
-                      &v23,
-                      &v32,
-                      (unsigned int *)&v29);
+      CommitBatch = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
+                                         &v23,
+                                         &v32,
+                                         (unsigned int *)&v29);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, CommitBatch);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v32);
       v13 = wil::com_ptr_t<IApplicationFrame,wil::err_exception_policy>::com_ptr_t<IApplicationFrame,wil::err_exception_policy>(
@@ -225,11 +224,10 @@ LABEL_5:
     else
     {
       v30 = 1500000LL;
-      v16 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))__abi_winrt_cast_to(
-                                                                   0,
-                                                                   *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
-                                                                   + 21),
-                                                                   (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+      v16 = (struct IUnknown *)__abi_winrt_cast_to(
+                                 0,
+                                 *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 21),
+                                 (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
       v31 = (__int64)v16;
       v17 = _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ(v16);
       *(float *)&v29 = v17;
@@ -242,12 +240,12 @@ LABEL_5:
         (__int64)&unk_18081F3B0,
         (unsigned int *)"333?",
         (unsigned int *)&unk_18081F3E8);
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v16);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v16);
       LODWORD(v29) = 1;
-      v18 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
-              &v23,
-              &v31,
-              (unsigned int *)&v29);
+      v18 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
+                                 &v23,
+                                 &v31,
+                                 (unsigned int *)&v29);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, v18);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
       v19 = wil::com_ptr_t<IApplicationFrame,wil::err_exception_policy>::com_ptr_t<IApplicationFrame,wil::err_exception_policy>(

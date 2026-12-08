@@ -153,7 +153,13 @@ void __fastcall EtwTraceKernelEvent(__int64 a1, unsigned int a2, unsigned int a3
     {
       if ( ((unsigned int)v6 & *(_DWORD *)(v12 + 4 * (v6 >> 29)) & 0x1FFFFFFF) != 0 )
       {
-        EtwpLogKernelEvent(a1, EtwpHostSiloState, *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4232), a2, a4, a5);
+        EtwpLogKernelEvent(
+          (struct _EVENT_DATA_DESCRIPTOR *)a1,
+          EtwpHostSiloState,
+          *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4232),
+          a2,
+          a4,
+          a5);
       }
     }
   }

@@ -24,7 +24,7 @@
 __int64 __fastcall MiReservePageFileSpaceForPage(__int64 a1, __int64 *a2, char a3, unsigned __int64 *a4)
 {
   unsigned int v4; // r15d
-  unsigned __int64 v5; // rbx
+  __int64 *v5; // rbx
   int v7; // r12d
   unsigned __int64 v8; // rsi
   BOOL v9; // r13d
@@ -37,7 +37,7 @@ __int64 __fastcall MiReservePageFileSpaceForPage(__int64 a1, __int64 *a2, char a
   __int64 v17; // rax
   unsigned __int64 v18; // rax
   unsigned __int64 v19; // rax
-  unsigned __int64 v20; // rbx
+  __int64 v20; // rbx
   __int64 v21; // rcx
   __int64 v22; // rax
   __int16 v23; // r9
@@ -55,7 +55,7 @@ __int64 __fastcall MiReservePageFileSpaceForPage(__int64 a1, __int64 *a2, char a
   int v37; // [rsp+80h] [rbp+18h]
 
   v4 = 0;
-  v5 = (unsigned __int64)a2;
+  v5 = a2;
   v7 = a3 & 0x80;
   v8 = 0LL;
   v32 = 0;
@@ -72,7 +72,7 @@ __int64 __fastcall MiReservePageFileSpaceForPage(__int64 a1, __int64 *a2, char a
   {
     v10 = 0LL;
 LABEL_3:
-    v11 = MI_READ_PTE_LOCK_FREE(v5);
+    v11 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v5);
     v34 = v11;
     v12 = v11;
     if ( (v11 & 1) != 0 )
@@ -176,7 +176,7 @@ LABEL_70:
     {
       goto LABEL_64;
     }
-    v5 = (unsigned __int64)a2;
+    v5 = a2;
     v17 = MiLockTransitionLeafPageEx((ULONG_PTR)a2, 0LL, 0);
     v10 = v17;
     if ( v17 )

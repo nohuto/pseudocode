@@ -283,7 +283,7 @@ LABEL_51:
         v29[5] &= v30;
         if ( v31 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -323,7 +323,7 @@ LABEL_42:
         v35[5] &= v36;
         if ( v31 )
         {
-          KiRemoveSystemWorkPriorityKick(v34);
+          KiRemoveSystemWorkPriorityKick((__int64)v34);
         }
       }
     }
@@ -356,7 +356,7 @@ LABEL_55:
         v40[5] &= v41;
         if ( v31 )
         {
-          KiRemoveSystemWorkPriorityKick(v39);
+          KiRemoveSystemWorkPriorityKick((__int64)v39);
         }
       }
     }
@@ -503,7 +503,7 @@ LABEL_111:
               MiSetPfnBlink(48 * v26 - 0x220000000000LL, 0LL, 1);
               *(_BYTE *)(v32 + 34) = *(_BYTE *)(v32 + 34) & 0xF8 | 5;
               *(_QWORD *)(v32 + 16) = ZeroPte;
-              MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v32 + 16));
+              MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v32 + 16));
               *(_BYTE *)(v32 + 35) &= ~8u;
               MiSetPfnIdentity(48 * v26 - 0x220000000000LL, 0);
               *(_BYTE *)(v32 + 35) &= 0xF8u;
@@ -520,7 +520,7 @@ LABEL_111:
                   v75[5] &= v76;
                   if ( v31 )
                   {
-                    KiRemoveSystemWorkPriorityKick(v74);
+                    KiRemoveSystemWorkPriorityKick((__int64)v74);
                   }
                 }
               }
@@ -560,7 +560,7 @@ LABEL_111:
       v45[5] &= v46;
       if ( v31 )
       {
-        KiRemoveSystemWorkPriorityKick(v44);
+        KiRemoveSystemWorkPriorityKick((__int64)v44);
       }
     }
   }

@@ -57,7 +57,7 @@ __int64 __fastcall VmInitSystem(int a1)
     }
     return 0LL;
   }
-  result = VmInitializeProcessor((__int64)KeGetCurrentPrcb());
+  result = VmInitializeProcessor(KeGetCurrentPrcb());
   if ( (int)result >= 0 )
   {
     return 0LL;

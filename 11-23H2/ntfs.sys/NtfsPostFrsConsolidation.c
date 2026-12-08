@@ -33,7 +33,12 @@ __int128 *__fastcall NtfsPostFrsConsolidation(__int64 a1, __int64 a2)
     *(_OWORD *)(a1 + 120) = xmmword_1C0081F58;
     *(_QWORD *)(a1 + 112) = a1 + 120;
     *(_DWORD *)(a2 + 16) |= 8u;
-    NtfsPostSpecial(a1, *(_QWORD *)(a2 + 96), NtfsConsolidateAllFileRecords, (_QWORD *)(a2 + 8), 25);
+    NtfsPostSpecial(
+      a1,
+      *(_QWORD *)(a2 + 96),
+      (__int64 (__fastcall *)(int))NtfsConsolidateAllFileRecords,
+      (_QWORD *)(a2 + 8),
+      25);
     result = v6;
     if ( v6 )
     {

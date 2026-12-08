@@ -17,7 +17,7 @@ __int64 __fastcall CManageLibraryLocationBase::OnRemoveItem(CManageLibraryLocati
   __int64 v5; // r8
   __int64 v6; // rdx
   __int64 v7; // rdx
-  _QWORD *v8; // rax
+  __int64 v8; // rax
   int v10; // [rsp+30h] [rbp-28h] BYREF
 
   v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 43) + 40LL))(*((_QWORD *)this + 43));
@@ -33,7 +33,7 @@ __int64 __fastcall CManageLibraryLocationBase::OnRemoveItem(CManageLibraryLocati
            &v10) >= 0
       && !v10 )
     {
-      SafeRelease<IViewSettings>((__int64 *)this + 46);
+      SafeRelease<IViewSettings>((IUnknown *)this + 46);
     }
     v7 = *((_QWORD *)this + 47);
     if ( v7
@@ -44,7 +44,7 @@ __int64 __fastcall CManageLibraryLocationBase::OnRemoveItem(CManageLibraryLocati
            &v10) >= 0
       && !v10 )
     {
-      SafeRelease<IViewSettings>((__int64 *)this + 47);
+      SafeRelease<IViewSettings>((IUnknown *)this + 47);
     }
     if ( !*((_QWORD *)this + 46) )
     {
@@ -58,9 +58,9 @@ __int64 __fastcall CManageLibraryLocationBase::OnRemoveItem(CManageLibraryLocati
     {
       *((_DWORD *)this + (unsigned int)(*((_DWORD *)this + 79))++ + 46) = GetLocationType(a2, v7, v5);
     }
-    v8 = *(_QWORD **)this;
+    v8 = *(_QWORD *)this;
     *((_DWORD *)this + 10) = 1;
-    ((void (__fastcall *)(CManageLibraryLocationBase *))v8[6])(this);
+    (*(void (__fastcall **)(CManageLibraryLocationBase *))(v8 + 48))(this);
     (*(void (__fastcall **)(CManageLibraryLocationBase *, _QWORD))(*(_QWORD *)this + 64LL))(this, 0LL);
     (*(void (__fastcall **)(CManageLibraryLocationBase *))(*(_QWORD *)this + 88LL))(this);
   }

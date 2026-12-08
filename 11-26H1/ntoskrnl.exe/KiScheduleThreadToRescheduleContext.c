@@ -11,10 +11,10 @@
 
 __int64 __fastcall KiScheduleThreadToRescheduleContext(
         unsigned __int8 *a1,
-        __int64 a2,
+        _KTHREAD *a2,
         __int64 a3,
         char a4,
-        __int64 *a5)
+        struct _SINGLE_LIST_ENTRY *a5)
 {
   unsigned __int8 *v5; // r10
   unsigned __int8 *v6; // r13
@@ -30,7 +30,7 @@ __int64 __fastcall KiScheduleThreadToRescheduleContext(
   unsigned int v18; // r9d
   __int64 v19; // rbp
   __int64 v20; // r11
-  __int64 v21; // rcx
+  _KTHREAD *v21; // rcx
   __int64 v22; // r14
   unsigned __int64 v23; // rax
   __int64 v24; // rdi
@@ -43,15 +43,15 @@ __int64 __fastcall KiScheduleThreadToRescheduleContext(
   char v31; // al
   bool v32; // al
   __int64 result; // rax
-  __int64 *v34; // r8
+  struct _SINGLE_LIST_ENTRY *v34; // r8
   __int64 v35; // rbp
   __int64 v36; // r11
-  __int64 v37; // rcx
+  _KTHREAD *v37; // rcx
   __int64 v38; // rdi
   unsigned __int64 v39; // rax
   unsigned __int8 v40; // cl
   bool v41; // al
-  __int64 v42; // r14
+  _KTHREAD *v42; // r14
   unsigned __int8 v43; // cl
   bool v44; // dl
   char v45; // al
@@ -95,7 +95,7 @@ __int64 __fastcall KiScheduleThreadToRescheduleContext(
   v15 = (__int64)&v5[8 * v11 + 32];
   v14 = (__int64)&v5[8 * v11 + 49];
 LABEL_6:
-  v17 = *(_DWORD *)(a2 + 120);
+  v17 = *(&a2->MiscFlags + 1);
   v18 = (v17 >> 1) & 1;
   if ( v18 >= ((*(unsigned __int8 *)v13 >> 1) & 1u) )
   {
@@ -108,9 +108,9 @@ LABEL_6:
         do
         {
           v36 = 5 * v35;
-          v37 = *(_QWORD *)&v5[40 * v35 + 40];
+          v37 = *(_KTHREAD **)&v5[40 * v35 + 40];
           v38 = *(_QWORD *)&v5[40 * v35 + 16];
-          v39 = v37 - 1;
+          v39 = (unsigned __int64)&v37[-1].Padding[4] + 7;
           if ( v38 == a3 )
           {
             if ( v39 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v37) )
@@ -125,18 +125,18 @@ LABEL_6:
             v40 = v5[8 * v36 + 48];
             *(_QWORD *)&v5[8 * v36 + 32] = a2;
             v5[8 * v36 + 48] = v40 & 0xFE;
-            v41 = (*(_DWORD *)(a2 + 120) & 2) != 0;
+            v41 = (*((_DWORD *)&a2->0 + 1) & 2) != 0;
             *(_QWORD *)&v5[8 * v36 + 40] = a2;
             v5[8 * v36 + 48] = v40 & 0xC0 | (2 * v41) & 0xC3 | 4;
             v5[8 * v36 + 49] ^= (v5[8 * v36 + 49] ^ a4) & 1;
             if ( !KiIsPrcbThread(a2) )
             {
-              *(_DWORD *)(a2 + 536) = *(_DWORD *)(v38 + 36);
+              a2->NextProcessor = *(_DWORD *)(v38 + 36);
             }
           }
           else
           {
-            v42 = *(_QWORD *)(v38 + 36672);
+            v42 = *(_KTHREAD **)(v38 + 36672);
             if ( v39 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v37) )
             {
               if ( (v5[8 * v36 + 49] & 1) != 0 )
@@ -149,7 +149,7 @@ LABEL_6:
             v43 = v5[8 * v36 + 48];
             *(_QWORD *)&v5[8 * v36 + 32] = a2;
             v5[8 * v36 + 48] = v43 & 0xFE;
-            v44 = (*(_DWORD *)(a2 + 120) & 2) != 0;
+            v44 = (*((_DWORD *)&a2->0 + 1) & 2) != 0;
             *(_QWORD *)&v5[8 * v36 + 40] = v42;
             v45 = v43 & 0xFC | (2 * v44) | 4;
             v46 = v43 & 0xC4 | (2 * v44) & 0xC7 | 4;
@@ -162,7 +162,7 @@ LABEL_6:
             v5[8 * v36 + 48] = v47;
             if ( !KiIsPrcbThread(v42) )
             {
-              *(_DWORD *)(v42 + 536) = *(_DWORD *)(v38 + 36);
+              v42->NextProcessor = *(_DWORD *)(v38 + 36);
             }
           }
           v35 = (unsigned int)(v35 + 1);
@@ -184,20 +184,20 @@ LABEL_6:
         *(_BYTE *)(v28 + 565) = 1;
         KiEnterDeferredReadyState(v28);
         v34 += 27;
-        *v34 = *a5;
-        *a5 = (__int64)v34;
+        v34->Next = a5->Next;
+        a5->Next = v34;
       }
       v30 = *(_BYTE *)v13;
       v31 = *(_BYTE *)v13;
       *(_QWORD *)v15 = a2;
       *(_BYTE *)v13 = v31 & 0xFE;
-      v32 = (*(_DWORD *)(a2 + 120) & 2) != 0;
+      v32 = (*((_DWORD *)&a2->0 + 1) & 2) != 0;
       *(_QWORD *)v16 = a2;
       *(_BYTE *)v13 = v30 & 0xC0 | (2 * v32) & 0xC3 | 4;
       *(_BYTE *)v14 ^= (*(_BYTE *)v14 ^ a4) & 1;
-      if ( *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40 )
+      if ( a2->Process != (_KPROCESS *)&unk_140FCAF40 )
       {
-        *(_DWORD *)(a2 + 536) = *(_DWORD *)(v29 + 36);
+        a2->NextProcessor = *(_DWORD *)(v29 + 36);
       }
     }
   }
@@ -209,9 +209,9 @@ LABEL_6:
       do
       {
         v20 = 5 * v19;
-        v21 = *(_QWORD *)&v5[40 * v19 + 40];
+        v21 = *(_KTHREAD **)&v5[40 * v19 + 40];
         v22 = *(_QWORD *)&v5[40 * v19 + 16];
-        v23 = v21 - 1;
+        v23 = (unsigned __int64)&v21[-1].Padding[4] + 7;
         if ( v22 == a3 )
         {
           if ( v23 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v21) )
@@ -226,13 +226,13 @@ LABEL_6:
           v48 = v5[8 * v20 + 48];
           *(_QWORD *)&v5[8 * v20 + 32] = a2;
           v5[8 * v20 + 48] = v48 & 0xFE;
-          v49 = (*(_DWORD *)(a2 + 120) & 2) != 0;
+          v49 = (*((_DWORD *)&a2->0 + 1) & 2) != 0;
           *(_QWORD *)&v5[8 * v20 + 40] = a2;
           v5[8 * v20 + 48] = v48 & 0xC0 | (2 * v49) & 0xC3 | 4;
           v5[8 * v20 + 49] ^= (v5[8 * v20 + 49] ^ a4) & 1;
           if ( !KiIsPrcbThread(a2) )
           {
-            *(_DWORD *)(a2 + 536) = *(_DWORD *)(v22 + 36);
+            a2->NextProcessor = *(_DWORD *)(v22 + 36);
           }
         }
         else

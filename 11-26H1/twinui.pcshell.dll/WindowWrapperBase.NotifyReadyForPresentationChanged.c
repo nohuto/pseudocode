@@ -68,7 +68,7 @@ void __fastcall WindowWrapperBase::NotifyReadyForPresentationChanged(WindowWrapp
   }
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v20,
-    ((unsigned __int64)this + 40) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
+    (struct IInspectable *)(((unsigned __int64)this + 40) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));
   v9 = lambda_5fb34dca825284ea67ff945056291927_::_lambda_5fb34dca825284ea67ff945056291927_(
          (__int64)v15,
          (__int64)this,

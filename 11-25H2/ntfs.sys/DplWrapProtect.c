@@ -21,45 +21,47 @@ __int64 __fastcall DplWrapProtect(
         void *a5,
         unsigned int a6,
         __int64 a7,
-        unsigned int *a8)
+        unsigned int *a8,
+        __int64 a9,
+        __int64 a10)
 {
-  UCHAR *v9; // r13
-  ULONG v10; // esi
+  UCHAR *v11; // r13
+  ULONG v12; // esi
   UCHAR *Pool2; // r8
   signed int Property; // ebx
-  PUCHAR v13; // r12
-  __int64 v14; // rcx
-  int v15; // edx
-  unsigned int v16; // r8d
-  ULONG v17; // eax
-  unsigned int v18; // r8d
-  unsigned int v19; // r9d
-  unsigned int v20; // eax
+  PUCHAR v15; // r12
+  __int64 v16; // rcx
+  ULONG v17; // edx
+  ULONG v18; // r8d
+  ULONG v19; // eax
+  unsigned int v20; // r8d
   unsigned int v21; // r9d
-  unsigned int v22; // r10d
-  int v23; // eax
-  int v24; // eax
-  USHORT *v25; // rdi
-  NTSTATUS v26; // eax
-  NTSTATUS v27; // eax
+  unsigned int v22; // eax
+  unsigned int v23; // r9d
+  unsigned int v24; // r10d
+  int v25; // eax
+  int v26; // eax
+  USHORT *v27; // rdi
   NTSTATUS v28; // eax
-  USHORT *v29; // rdx
+  NTSTATUS v29; // eax
   NTSTATUS v30; // eax
-  NTSTATUS v31; // eax
-  UCHAR *v32; // rbx
-  ULONG v33; // r12d
-  PVOID v34; // rax
+  USHORT *v31; // rdx
+  NTSTATUS v32; // eax
+  NTSTATUS v33; // eax
+  UCHAR *v34; // rbx
+  ULONG v35; // r12d
+  PVOID v36; // rax
   ULONG cbOutput; // r8d
-  unsigned int v36; // eax
-  __int64 v37; // rdi
-  PVOID v38; // rax
-  unsigned int v39; // r8d
-  PVOID v40; // r8
-  PVOID v41; // r8
+  unsigned int v38; // eax
+  __int64 v39; // rdi
+  PVOID v40; // rax
+  unsigned int v41; // r8d
+  PVOID v42; // r8
+  PVOID v43; // r8
   UCHAR *pbSecret; // [rsp+58h] [rbp-E0h]
-  PUCHAR v44; // [rsp+60h] [rbp-D8h]
+  PUCHAR v46; // [rsp+60h] [rbp-D8h]
   ULONG cbInput; // [rsp+68h] [rbp-D0h] BYREF
-  int v46; // [rsp+6Ch] [rbp-CCh]
+  int v48; // [rsp+6Ch] [rbp-CCh]
   UCHAR pbOutput[4]; // [rsp+70h] [rbp-C8h] BYREF
   ULONG ulOperand; // [rsp+74h] [rbp-C4h]
   BCRYPT_HASH_HANDLE phHash; // [rsp+78h] [rbp-C0h] BYREF
@@ -67,56 +69,56 @@ __int64 __fastcall DplWrapProtect(
   unsigned int Size; // [rsp+88h] [rbp-B0h]
   ULONG Size_4; // [rsp+8Ch] [rbp-ACh]
   PVOID P; // [rsp+90h] [rbp-A8h]
-  PVOID v54; // [rsp+98h] [rbp-A0h]
+  PVOID v56; // [rsp+98h] [rbp-A0h]
   ULONG pcbResult; // [rsp+A0h] [rbp-98h] BYREF
-  unsigned int v56; // [rsp+A4h] [rbp-94h]
+  unsigned int v58; // [rsp+A4h] [rbp-94h]
   PUCHAR pbInput; // [rsp+A8h] [rbp-90h]
-  UCHAR *v58; // [rsp+B0h] [rbp-88h]
-  UCHAR *v59; // [rsp+B8h] [rbp-80h]
-  PUCHAR v60; // [rsp+C0h] [rbp-78h]
-  unsigned int *v61; // [rsp+C8h] [rbp-70h]
+  UCHAR *v60; // [rsp+B0h] [rbp-88h]
+  UCHAR *v61; // [rsp+B8h] [rbp-80h]
+  PUCHAR v62; // [rsp+C0h] [rbp-78h]
+  unsigned int *v63; // [rsp+C8h] [rbp-70h]
   void *Src; // [rsp+D0h] [rbp-68h]
-  void *v63; // [rsp+D8h] [rbp-60h]
-  PUCHAR v64; // [rsp+E0h] [rbp-58h]
+  void *v65; // [rsp+D8h] [rbp-60h]
+  PUCHAR v66; // [rsp+E0h] [rbp-58h]
   UCHAR pbIV[16]; // [rsp+E8h] [rbp-50h] BYREF
 
   ulOperand = a4;
   Src = a3;
   Size_4 = a2;
-  v60 = a1;
-  v63 = a5;
+  v62 = a1;
+  v65 = a5;
   Size = a6;
-  v61 = a8;
+  v63 = a8;
   *(_OWORD *)pbIV = 0LL;
   pbSecret = 0LL;
-  v9 = 0LL;
-  v58 = 0LL;
+  v11 = 0LL;
+  v60 = 0LL;
   phKey = 0LL;
   P = 0LL;
   cbInput = 0;
   phHash = 0LL;
-  v54 = 0LL;
-  v44 = 0LL;
-  v10 = 0;
-  v46 = 0;
+  v56 = 0LL;
+  v46 = 0LL;
+  v12 = 0;
+  v48 = 0;
   *(_DWORD *)pbOutput = 0;
   pcbResult = 0;
   if ( !a1 || !a2 )
   {
-    v39 = 497;
+    v41 = 497;
     goto LABEL_77;
   }
   if ( !a3 || !a4 )
   {
-    v39 = 504;
+    v41 = 504;
     goto LABEL_77;
   }
   if ( !a5 || !a6 || !a7 || !a8 )
   {
-    v39 = 513;
+    v41 = 513;
 LABEL_77:
     Property = -1073741811;
-    EfspTraceLogAssert((__int64)a8, 9, v39, 0xC000000D);
+    EfspTraceLogAssert((__int64)a8, 9, v41, 0xC000000D);
     goto LABEL_14;
   }
   Pool2 = (UCHAR *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20uLL, 'KsfE');
@@ -125,17 +127,17 @@ LABEL_77:
   {
     Property = -1073741670;
 LABEL_11:
-    v13 = v44;
+    v15 = v46;
     goto LABEL_81;
   }
-  v9 = (UCHAR *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20uLL, 'KsfE');
-  v58 = v9;
-  if ( !v9 )
+  v11 = (UCHAR *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20uLL, 'KsfE');
+  v60 = v11;
+  if ( !v11 )
   {
 LABEL_13:
     Property = -1073741670;
 LABEL_14:
-    v13 = v44;
+    v15 = v46;
     goto LABEL_80;
   }
   Property = BCryptGetProperty(hObject, L"HashDigestLength", pbOutput, 4u, &pcbResult, 0);
@@ -143,187 +145,187 @@ LABEL_14:
   {
     goto LABEL_14;
   }
-  v15 = a4 & 0xF;
-  v16 = a4 + (v15 != 0 ? 16 - v15 : 0);
-  if ( v16 < a4 )
+  v17 = a4 & 0xF;
+  v18 = a4 + (v17 != 0 ? 16 - v17 : 0);
+  if ( v18 < a4 )
   {
-    v16 = -1;
+    v18 = -1;
     cbInput = -1;
     Property = -1073741675;
-    v17 = -1;
+    v19 = -1;
   }
   else
   {
-    cbInput = a4 + (v15 != 0 ? 16 - v15 : 0);
+    cbInput = a4 + (v17 != 0 ? 16 - v17 : 0);
     Property = 0;
-    v17 = cbInput;
+    v19 = cbInput;
   }
   if ( Property < 0 )
   {
-    v18 = 576;
+    v20 = 576;
 LABEL_21:
-    v19 = Property;
+    v21 = Property;
 LABEL_22:
-    EfspTraceLogAssert(v14, 9, v18, v19);
+    EfspTraceLogAssert(v16, 9, v20, v21);
     goto LABEL_14;
   }
-  if ( ulOperand > v17 )
+  if ( ulOperand > v19 )
   {
-    v17 = ulOperand;
+    v19 = ulOperand;
   }
-  v20 = v17 + 32;
-  v21 = -1;
-  if ( v20 >= 0x20 )
+  v22 = v19 + 32;
+  v23 = -1;
+  if ( v22 >= 0x20 )
   {
-    v21 = v20;
+    v23 = v22;
   }
-  Property = v20 < 0x20 ? 0xC0000095 : 0;
-  if ( v20 < 0x20 )
+  Property = v22 < 0x20 ? 0xC0000095 : 0;
+  if ( v22 < 0x20 )
   {
-    v18 = 607;
+    v20 = 607;
     goto LABEL_21;
   }
-  v14 = v21 + *(_DWORD *)pbOutput;
-  v22 = -1;
-  if ( (unsigned int)v14 >= v21 )
+  v16 = v23 + *(_DWORD *)pbOutput;
+  v24 = -1;
+  if ( (unsigned int)v16 >= v23 )
   {
-    v22 = v21 + *(_DWORD *)pbOutput;
+    v24 = v23 + *(_DWORD *)pbOutput;
   }
-  v56 = v22;
-  Property = (unsigned int)v14 < v21 ? 0xC0000095 : 0;
-  if ( (unsigned int)v14 < v21 )
+  v58 = v24;
+  Property = (unsigned int)v16 < v23 ? 0xC0000095 : 0;
+  if ( (unsigned int)v16 < v23 )
   {
-    v18 = 614;
+    v20 = 614;
     goto LABEL_21;
   }
-  v10 = -1;
+  v12 = -1;
   if ( Size < 0xFFFFFFFC )
   {
-    v10 = Size + 4;
+    v12 = Size + 4;
   }
-  v46 = v10;
+  v48 = v12;
   Property = Size >= 0xFFFFFFFC ? 0xC0000095 : 0;
   if ( Size >= 0xFFFFFFFC )
   {
-    v18 = 635;
+    v20 = 635;
     goto LABEL_21;
   }
-  v23 = v10 + 16;
-  if ( v10 + 16 < v10 )
+  v25 = v12 + 16;
+  if ( v12 + 16 < v12 )
   {
-    v10 = -1;
-    v46 = -1;
+    v12 = -1;
+    v48 = -1;
     Property = -1073741675;
   }
   else
   {
-    v10 += 16;
-    v46 = v23;
+    v12 += 16;
+    v48 = v25;
     Property = 0;
   }
   if ( Property < 0 )
   {
-    v18 = 642;
+    v20 = 642;
     goto LABEL_21;
   }
-  v24 = v10 + v16;
-  if ( v10 + v16 < v10 )
+  v26 = v12 + v18;
+  if ( v12 + v18 < v12 )
   {
-    v10 = -1;
-    v46 = -1;
+    v12 = -1;
+    v48 = -1;
     Property = -1073741675;
   }
   else
   {
-    v10 += v16;
-    v46 = v24;
+    v12 += v18;
+    v48 = v26;
     Property = 0;
   }
   if ( Property < 0 )
   {
-    v18 = 649;
+    v20 = 649;
     goto LABEL_21;
   }
-  if ( v22 > *v61 )
+  if ( v24 > *v63 )
   {
-    if ( *v61 )
+    if ( *v63 )
     {
       Property = -1073741789;
     }
-    *v61 = v22;
+    *v63 = v24;
     goto LABEL_14;
   }
-  v44 = (PUCHAR)ExAllocatePool2(POOL_FLAG_NON_PAGED, v10, 'KsfE');
-  if ( !v44 )
+  v46 = (PUCHAR)ExAllocatePool2(POOL_FLAG_NON_PAGED, v12, 'KsfE');
+  if ( !v46 )
   {
     goto LABEL_13;
   }
   *(_DWORD *)a7 = 1048592;
   *(_WORD *)(a7 + 4) = 16;
-  v25 = (USHORT *)(a7 + 6);
-  v26 = RtlUShortAdd(0x10u, 0x10u, (USHORT *)(a7 + 6));
-  Property = v26;
-  if ( v26 < 0 )
-  {
-    v19 = v26;
-    v18 = 703;
-    goto LABEL_22;
-  }
-  v27 = RtlULongToUShort(ulOperand, (USHORT *)(a7 + 8));
-  Property = v27;
-  if ( v27 < 0 )
-  {
-    v19 = v27;
-    v18 = 710;
-    goto LABEL_22;
-  }
-  v28 = RtlULongToUShort(cbInput, (USHORT *)(a7 + 10));
+  v27 = (USHORT *)(a7 + 6);
+  v28 = RtlUShortAdd(0x10u, 0x10u, (USHORT *)(a7 + 6));
   Property = v28;
   if ( v28 < 0 )
   {
-    v19 = v28;
-    v18 = 717;
+    v21 = v28;
+    v20 = 703;
     goto LABEL_22;
   }
-  v30 = RtlUShortAdd(*v25, *v29, (USHORT *)(a7 + 12));
+  v29 = RtlULongToUShort(ulOperand, (USHORT *)(a7 + 8));
+  Property = v29;
+  if ( v29 < 0 )
+  {
+    v21 = v29;
+    v20 = 710;
+    goto LABEL_22;
+  }
+  v30 = RtlULongToUShort(cbInput, (USHORT *)(a7 + 10));
   Property = v30;
   if ( v30 < 0 )
   {
-    v19 = v30;
-    v18 = 724;
+    v21 = v30;
+    v20 = 717;
     goto LABEL_22;
   }
-  v31 = RtlULongToUShort(*(ULONG *)pbOutput, (USHORT *)(a7 + 14));
-  Property = v31;
-  if ( v31 < 0 )
+  v32 = RtlUShortAdd(*v27, *v31, (USHORT *)(a7 + 12));
+  Property = v32;
+  if ( v32 < 0 )
   {
-    v19 = v31;
-    v18 = 731;
+    v21 = v32;
+    v20 = 724;
     goto LABEL_22;
   }
-  v59 = (UCHAR *)(a7 + *(unsigned __int16 *)(a7 + 2));
-  v32 = v59;
-  pbInput = (PUCHAR)(a7 + *v25);
-  v64 = (PUCHAR)(a7 + *(unsigned __int16 *)(a7 + 12));
-  v33 = ulOperand;
+  v33 = RtlULongToUShort(*(ULONG *)pbOutput, (USHORT *)(a7 + 14));
+  Property = v33;
+  if ( v33 < 0 )
+  {
+    v21 = v33;
+    v20 = 731;
+    goto LABEL_22;
+  }
+  v61 = (UCHAR *)(a7 + *(unsigned __int16 *)(a7 + 2));
+  v34 = v61;
+  pbInput = (PUCHAR)(a7 + *v27);
+  v66 = (PUCHAR)(a7 + *(unsigned __int16 *)(a7 + 12));
+  v35 = ulOperand;
   memmove(pbInput, Src, ulOperand);
-  Property = BCryptGenRandom(0LL, v32, 0x10u, 2u);
+  Property = BCryptGenRandom(0LL, v34, 0x10u, 2u);
   if ( Property < 0 )
   {
     goto LABEL_14;
   }
-  Property = DplWrapDeriveKey(v60, Size_4, "DplWrap-Enc-AES-CBC", 0x14u, (__int64)pbSecret);
+  Property = DplWrapDeriveKey(v62, Size_4, "DplWrap-Enc-AES-CBC", 0x14u, (__int64)pbSecret);
   if ( Property < 0 )
   {
     goto LABEL_14;
   }
-  v34 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)NumberOfBytes, 'KsfE');
-  P = v34;
-  if ( !v34 )
+  v36 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)NumberOfBytes, 'KsfE');
+  P = v36;
+  if ( !v36 )
   {
     goto LABEL_13;
   }
-  Property = BCryptGenerateSymmetricKey(qword_140097F00, &phKey, (PUCHAR)v34, NumberOfBytes, pbSecret, 0x20u, 0);
+  Property = BCryptGenerateSymmetricKey(qword_140097F00, &phKey, (PUCHAR)v36, NumberOfBytes, pbSecret, 0x20u, 0);
   Pool2 = pbSecret;
   memset(pbSecret, 0, 0x20uLL);
   if ( Property < 0 )
@@ -331,40 +333,40 @@ LABEL_22:
     goto LABEL_11;
   }
   cbOutput = cbInput;
-  if ( cbInput > v33 )
+  if ( cbInput > v35 )
   {
-    memset(&pbInput[v33], 0, cbInput - v33);
+    memset(&pbInput[v35], 0, cbInput - v35);
     cbOutput = cbInput;
   }
-  *(_OWORD *)pbIV = *(_OWORD *)v59;
+  *(_OWORD *)pbIV = *(_OWORD *)v61;
   Property = BCryptEncrypt(phKey, pbInput, cbOutput, 0LL, pbIV, 0x10u, pbInput, cbOutput, &cbInput, 0);
-  v13 = v44;
+  v15 = v46;
   if ( Property >= 0 )
   {
-    v36 = Size;
-    *(_DWORD *)v44 = Size;
-    v37 = v36;
-    memmove(v44 + 4, v63, v36);
-    *(_OWORD *)&v44[v37 + 4] = *(_OWORD *)v59;
-    memmove(&v44[v37 + 20], pbInput, cbInput);
-    Property = DplWrapDeriveKey(v60, Size_4, "DplWrap-Auth-HMAC-SHA256", 0x19u, (__int64)v9);
+    v38 = Size;
+    *(_DWORD *)v46 = Size;
+    v39 = v38;
+    memmove(v46 + 4, v65, v38);
+    *(_OWORD *)&v46[v39 + 4] = *(_OWORD *)v61;
+    memmove(&v46[v39 + 20], pbInput, cbInput);
+    Property = DplWrapDeriveKey(v62, Size_4, "DplWrap-Auth-HMAC-SHA256", 0x19u, (__int64)v11);
     if ( Property >= 0 )
     {
-      v38 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)cbHashObject, 'KsfE');
-      v54 = v38;
-      if ( v38 )
+      v40 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)cbHashObject, 'KsfE');
+      v56 = v40;
+      if ( v40 )
       {
-        Property = BCryptCreateHash(hObject, &phHash, (PUCHAR)v38, cbHashObject, v9, 0x20u, 0);
+        Property = BCryptCreateHash(hObject, &phHash, (PUCHAR)v40, cbHashObject, v11, 0x20u, 0);
         if ( Property >= 0 )
         {
-          Property = BCryptHashData(phHash, v44, v10, 0);
+          Property = BCryptHashData(phHash, v46, v12, 0);
           if ( Property >= 0 )
           {
-            Property = BCryptFinishHash(phHash, v64, *(ULONG *)pbOutput, 0);
-            memset(v9, 0, 0x20uLL);
+            Property = BCryptFinishHash(phHash, v66, *(ULONG *)pbOutput, 0);
+            memset(v11, 0, 0x20uLL);
             if ( Property >= 0 )
             {
-              *v61 = v56;
+              *v63 = v58;
             }
           }
         }
@@ -383,37 +385,37 @@ LABEL_81:
     memset(Pool2, 0, 0x20uLL);
     ExFreePoolWithTag(Pool2, 'KsfE');
   }
-  if ( v9 )
+  if ( v11 )
   {
-    memset(v9, 0, 0x20uLL);
-    ExFreePoolWithTag(v9, 'KsfE');
+    memset(v11, 0, 0x20uLL);
+    ExFreePoolWithTag(v11, 'KsfE');
   }
   if ( phKey )
   {
     BCryptDestroyKey(phKey);
     phKey = 0LL;
   }
-  v40 = P;
+  v42 = P;
   if ( P )
   {
     memset(P, 0, (unsigned int)NumberOfBytes);
-    ExFreePoolWithTag(v40, 'KsfE');
+    ExFreePoolWithTag(v42, 'KsfE');
   }
   if ( phHash )
   {
     BCryptDestroyHash(phHash);
     phHash = 0LL;
   }
-  v41 = v54;
-  if ( v54 )
+  v43 = v56;
+  if ( v56 )
   {
-    memset(v54, 0, (unsigned int)cbHashObject);
-    ExFreePoolWithTag(v41, 'KsfE');
+    memset(v56, 0, (unsigned int)cbHashObject);
+    ExFreePoolWithTag(v43, 'KsfE');
   }
-  if ( v13 )
+  if ( v15 )
   {
-    memset(v13, 0, v10);
-    ExFreePoolWithTag(v13, 'KsfE');
+    memset(v15, 0, v12);
+    ExFreePoolWithTag(v15, 'KsfE');
   }
   return (unsigned int)Property;
 }

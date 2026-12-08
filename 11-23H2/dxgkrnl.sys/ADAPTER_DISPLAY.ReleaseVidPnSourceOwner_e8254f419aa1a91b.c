@@ -21,7 +21,7 @@ char __fastcall ADAPTER_DISPLAY::ReleaseVidPnSourceOwner(PERESOURCE **this, stru
   unsigned int v5; // esi
   PERESOURCE *v6; // rdx
   unsigned int v7; // esi
-  __int64 v8; // rbp
+  unsigned __int64 v8; // rbp
   PERESOURCE *v9; // rax
 
   if ( !DXGADAPTER::IsCoreResourceExclusiveOwner(*(PERESOURCE **)(*((_QWORD *)a2 + 2) + 16LL)) )

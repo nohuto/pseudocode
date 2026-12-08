@@ -32,7 +32,7 @@ char __fastcall PopCheckThermalPolicy(__int64 a1, __int64 a2, char *a3, int *a4)
   int v27; // eax
   int v28; // edx
   int v29; // ecx
-  int v30; // ecx
+  unsigned int v30; // edx
   bool v31; // cf
 
   DeviceAttachmentBaseRefWithTag = IoGetDeviceAttachmentBaseRefWithTag(*(_QWORD *)(a1 + 48), 0x6D546F50u);
@@ -138,9 +138,9 @@ char __fastcall PopCheckThermalPolicy(__int64 a1, __int64 a2, char *a3, int *a4)
         v29 = v28;
       }
       *(_DWORD *)(a1 + 76) = v29;
-      v30 = v29 + 5;
-      v31 = (unsigned int)(v30 / 10) < *(_DWORD *)(a1 + 196);
-      *(_DWORD *)(a1 + 216) = v30 / 10;
+      v30 = (v29 + 5) / 10;
+      v31 = v30 < *(_DWORD *)(a1 + 196);
+      *(_DWORD *)(a1 + 216) = v30;
       *(_BYTE *)(a1 + 224) = v31;
       result = 1;
       *(_DWORD *)(a1 + 108) = v20;

@@ -36,12 +36,12 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
   __int64 v4; // rsi
   RTL_SRWLOCK *v5; // rdi
   __int64 v6; // rcx
-  __int64 Ptr; // r8
+  RTL_SRWLOCK v7; // r8
   unsigned int v8; // r15d
   __int64 v9; // rbx
   bool v10; // r13
   __int64 *v11; // rax
-  __int64 v12; // rcx
+  __int64 Ptr; // rcx
   winrt::impl::atomic_ref_count *v13; // r12
   __int64 *v14; // rdi
   __int64 *v15; // rax
@@ -59,13 +59,13 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
   v5 = a1 + 2;
   v17 = a1 + 2;
   _Platform_AcquireSRWLockExclusive(a1 + 2);
-  Ptr = (__int64)v3->Ptr;
+  v7.Ptr = v3->Ptr;
   if ( !v3->Ptr )
   {
     ReleaseSRWLockExclusive_0(v5);
     return;
   }
-  v8 = *(_DWORD *)(Ptr + 4) - 1;
+  v8 = *((_DWORD *)v7.Ptr + 1) - 1;
   v9 = 0LL;
   v20 = 0LL;
   v10 = 0;
@@ -82,9 +82,9 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
       winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v16);
     }
     v9 = v20;
-    v12 = (__int64)v3->Ptr;
+    Ptr = (__int64)v3->Ptr;
     v13 = (winrt::impl::atomic_ref_count *)((char *)v3->Ptr + 8);
-    v16 = (winrt::impl::atomic_ref_count *)(v12 + 8 * (*(unsigned int *)(v12 + 4) + 1LL));
+    v16 = (winrt::impl::atomic_ref_count *)(Ptr + 8 * (*(unsigned int *)(Ptr + 4) + 1LL));
     if ( v13 == v16 )
     {
       goto LABEL_19;
@@ -94,7 +94,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     {
       if ( v10
         || a2 != *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
-                    v12,
+                    Ptr,
                     &v18,
                     (PVOID *)v13) )
       {
@@ -120,14 +120,14 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     v10 = *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
              v6,
              (PVOID *)&v19,
-             (PVOID *)(Ptr + 8)) == a2;
+             (PVOID *)v7.Ptr + 1) == a2;
   }
   if ( v10 )
   {
     _Platform_AcquireSRWLockExclusive(v3 + 1);
     v15 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,bool>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,bool>>>>(
             (__int64 *)&v19,
-            (__int64 *)v3,
+            v3,
             &v20);
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>>::operator=(
       &v21,

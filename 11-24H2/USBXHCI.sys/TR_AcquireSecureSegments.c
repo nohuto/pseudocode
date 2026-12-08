@@ -20,12 +20,12 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   __int64 v6; // rax
   unsigned int v8; // ebx
   __int64 v9; // r12
-  _QWORD *v10; // rax
-  _QWORD *v11; // rcx
+  __int64 *v10; // rax
+  __int64 *v11; // rcx
   int v12; // ebx
   __int64 v13; // rdx
   __int64 v14; // rax
-  int v15; // ecx
+  unsigned int v15; // ecx
   unsigned int v16; // edx
   unsigned int v17; // eax
   int v18; // ebx
@@ -39,12 +39,12 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   __int64 v26; // rcx
   char v28[4]; // [rsp+28h] [rbp-58h]
   _QWORD *v29; // [rsp+30h] [rbp-50h] BYREF
-  _QWORD **v30; // [rsp+38h] [rbp-48h]
+  __int64 *v30; // [rsp+38h] [rbp-48h]
   GUID v31; // [rsp+48h] [rbp-38h] BYREF
   __int128 v32; // [rsp+58h] [rbp-28h]
   __int128 v33; // [rsp+68h] [rbp-18h]
 
-  v30 = &v29;
+  v30 = (__int64 *)&v29;
   v3 = 0LL;
   v29 = &v29;
   v6 = *(_QWORD *)(a1 + 40);
@@ -55,22 +55,22 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   v9 = *(_QWORD *)(v6 + 120);
   while ( v8 < a2 )
   {
-    v10 = CommonBuffer_AcquireShadowBuffer(*(_DWORD *)(a1 + 20), a1, 828862034);
+    v10 = (__int64 *)CommonBuffer_AcquireShadowBuffer(*(_DWORD *)(a1 + 20), a1, 828862034);
     if ( !v10 )
     {
       goto LABEL_6;
     }
     v11 = v30;
-    if ( *v30 != &v29 )
+    if ( (_QWORD **)*v30 != &v29 )
     {
 LABEL_32:
       __fastfail(3u);
     }
-    v10[1] = v30;
-    *v10 = &v29;
+    v10[1] = (__int64)v30;
+    *v10 = (__int64)&v29;
     ++v8;
-    *v11 = v10;
-    v30 = (_QWORD **)v10;
+    *v11 = (__int64)v10;
+    v30 = v10;
   }
   v15 = -1;
   v16 = 8 * a2 + 8;
@@ -146,9 +146,9 @@ LABEL_29:
     {
       **(_QWORD **)(a3 + 8) = v29;
       v29[1] = *(_QWORD *)(a3 + 8);
-      *v30 = (_QWORD *)a3;
+      *v30 = a3;
       *(_QWORD *)(a3 + 8) = v30;
-      v30 = &v29;
+      v30 = (__int64 *)&v29;
       v29 = &v29;
     }
 LABEL_34:

@@ -44,7 +44,7 @@ void __fastcall VIDMM_PARTITION_SEGMENT::TransferToSystem(
   unsigned __int64 v18; // rax
   __int64 v19; // rdi
   char v20; // dl
-  __int64 (__fastcall *v21)(); // r13
+  __int64 (__fastcall *v21)(__int64, __int64, __int64 *); // r13
   __int64 v22; // rcx
   __int64 v23; // r8
   __int64 v24; // rcx

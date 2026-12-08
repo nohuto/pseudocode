@@ -126,7 +126,7 @@ LABEL_22:
     else
     {
 LABEL_18:
-      v19 = _AllocString<CTCoAllocPolicy>(v17, v16, v29, a2);
+      v19 = _AllocString<CTCoAllocPolicy>(v17, v16, v29, (IMMDevice *)a2);
       v11 = v19;
       if ( v19 < 0 )
       {
@@ -141,7 +141,7 @@ LABEL_18:
     v11 = 0;
     goto LABEL_22;
   }
-  v13 = _AllocString<CTCoAllocPolicy>(v7, v6, v29, a2);
+  v13 = _AllocString<CTCoAllocPolicy>(v7, v6, v29, (IMMDevice *)a2);
   v11 = v13;
   if ( v13 < 0 )
   {

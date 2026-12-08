@@ -54,7 +54,7 @@ __int64 __fastcall WfpAlepAuthorizeConnect(
         int *a21,
         _DWORD *a22)
 {
-  __int64 v23; // rcx
+  _DWORD *v23; // rcx
   __int64 v26; // r12
   __int64 v27; // rsi
   __int64 OriginalRedirectRecordInList; // r15
@@ -195,7 +195,7 @@ __int64 __fastcall WfpAlepAuthorizeConnect(
   __int128 v164; // [rsp+200h] [rbp+F8h]
   __int64 v165; // [rsp+210h] [rbp+108h]
 
-  v23 = (__int64)a20;
+  v23 = a20;
   v26 = *(_QWORD *)(a1 + 448);
   v135 = a9;
   v142 = a10;
@@ -263,7 +263,7 @@ LABEL_127:
   {
     v76 = -1073741670;
 LABEL_88:
-    v27 = WfpReportSysErrorAsNtStatus(v23, "WfpAlepAuthorizeConnect", v76);
+    v27 = WfpReportSysErrorAsNtStatus((__int64)v23, "WfpAlepAuthorizeConnect", v76);
     v30 = 0LL;
     goto LABEL_64;
   }
@@ -281,13 +281,13 @@ LABEL_88:
   }
   else
   {
-    v23 = *(_QWORD *)(a1 + 448);
+    v23 = *(_DWORD **)(a1 + 448);
     if ( !v23 )
     {
       *v134 = 4097;
       goto LABEL_127;
     }
-    OriginalRedirectRecordInList = AleFindOriginalRedirectRecordInList(v23);
+    OriginalRedirectRecordInList = AleFindOriginalRedirectRecordInList((__int64)v23);
     v121 = OriginalRedirectRecordInList;
     v82 = KfdAleAcquireEndpointContextFromFlow(*(_QWORD *)(OriginalRedirectRecordInList + 504));
     v29 = v82;

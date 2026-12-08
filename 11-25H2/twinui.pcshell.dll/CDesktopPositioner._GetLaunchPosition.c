@@ -47,8 +47,8 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPosition(
   BOOL v16; // r14d
   int (__fastcall *v17)(struct IApplicationView *, GUID *, __int64 *); // rbx
   __int64 *v18; // rax
-  __int64 v19; // rbx
-  int (__fastcall *v20)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  int (__fastcall *v20)(IUnknownVtbl *, __int64 *); // rdi
   int DefaultRect; // eax
   __int64 v22; // rdx
   char IsEnabled; // al
@@ -59,7 +59,7 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPosition(
   __int64 v29; // [rsp+38h] [rbp-C8h] BYREF
   int v30; // [rsp+40h] [rbp-C0h] BYREF
   struct IApplicationView *v31; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v32; // [rsp+50h] [rbp-B0h] BYREF
+  struct IUnknown v32; // [rsp+50h] [rbp-B0h] BYREF
   int (__fastcall ***v33)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp-A8h] BYREF
   DiagnosticsInfo v34; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v35; // [rsp+68h] [rbp-98h]
@@ -201,16 +201,16 @@ LABEL_42:
     goto LABEL_39;
   }
   v16 = 0;
-  v32 = 0LL;
+  v32.lpVtbl = 0LL;
   v17 = **(int (__fastcall ***)(struct IApplicationView *, GUID *, __int64 *))v31;
   v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v32);
   if ( v17(v31, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v18) >= 0 )
   {
     v29 = 0LL;
-    v19 = v32;
-    v20 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v32 + 24LL);
+    lpVtbl = v32.lpVtbl;
+    v20 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v32.lpVtbl->QueryInterface + 3);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
-    if ( v20(v19, &v29) >= 0 )
+    if ( v20(lpVtbl, &v29) >= 0 )
     {
       v16 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v29 + 328LL))(v29, 0LL) != 0;
     }
@@ -228,7 +228,7 @@ LABEL_15:
       v22,
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
       (const char *)(unsigned int)DefaultRect);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v32);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
 LABEL_41:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
     goto LABEL_42;
@@ -280,7 +280,7 @@ LABEL_20:
     goto LABEL_15;
   }
 LABEL_27:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v32);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
 LABEL_39:
   fixed = CDesktopPositioner::_FixPosition(this, v5, v33, v39);
   v11 = fixed;

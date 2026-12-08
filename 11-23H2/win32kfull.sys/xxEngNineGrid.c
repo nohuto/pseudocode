@@ -18,11 +18,11 @@ __int64 __fastcall xxEngNineGrid(
         _DWORD *a7,
         __int64 a8)
 {
-  unsigned int v10; // r11d
+  signed int v10; // r11d
   signed int v11; // r8d
   signed int v12; // edx
-  int v13; // ecx
-  unsigned int v14; // r9d
+  signed int v13; // ecx
+  signed int v14; // r9d
   char v15; // bl
   char v16; // al
   char v17; // r8
@@ -120,7 +120,7 @@ __int64 __fastcall xxEngNineGrid(
         LODWORD(v68[1]) = v44 + v12;
       }
     }
-    if ( (int)(v14 - v10) > v45 )
+    if ( v14 - v10 > v45 )
     {
       if ( v15 )
       {
@@ -135,7 +135,7 @@ __int64 __fastcall xxEngNineGrid(
   *(_OWORD *)v67 = *(_OWORD *)v68;
   if ( a3 && *(_BYTE *)(a3 + 20) )
   {
-    ERECTL::operator*=((int *)v67, (int *)(a3 + 4));
+    ERECTL::operator*=((int *)v67, (XLATEOBJ *)(a3 + 4));
   }
   if ( SLODWORD(v67[0]) < 0
     || v67[0] < 0

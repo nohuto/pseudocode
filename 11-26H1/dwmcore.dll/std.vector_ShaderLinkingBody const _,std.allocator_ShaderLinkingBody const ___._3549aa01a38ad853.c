@@ -14,25 +14,25 @@
 char *__fastcall std::vector<ShaderLinkingBody const *>::_Emplace_reallocate<ShaderLinkingBody const *>(
         void **a1,
         __int64 a2,
-        __int64 *a3)
+        _EVENT_DATA_DESCRIPTOR *a3)
 {
   unsigned __int64 v3; // rbx
   __int64 v5; // r15
-  __int64 v7; // rax
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
   SIZE_T size_of; // rax
   char *v13; // rax
-  __int64 v14; // rcx
+  ULONGLONG Ptr; // rcx
   __int64 v15; // rdi
   char *v16; // r8
   char *v17; // r15
-  __int64 v18; // rdx
+  void *v18; // rdx
   void *v19; // rcx
   _QWORD v21[3]; // [rsp+20h] [rbp-58h] BYREF
-  char *v22; // [rsp+38h] [rbp-40h]
-  _QWORD *v23; // [rsp+40h] [rbp-38h]
+  __int64 v22; // [rsp+38h] [rbp-40h]
+  char *v23; // [rsp+40h] [rbp-38h]
 
   v3 = 0x1FFFFFFFFFFFFFFFLL;
   v5 = (a2 - (__int64)*a1) >> 3;
@@ -54,26 +54,26 @@ char *__fastcall std::vector<ShaderLinkingBody const *>::_Emplace_reallocate<Sha
   }
   size_of = std::_Get_size_of_n<8>(v3);
   v13 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  v14 = *a3;
+  Ptr = a3->Ptr;
   v15 = (__int64)v13;
   v21[0] = a1;
   v16 = v13;
   v21[2] = v3;
   v17 = &v13[8 * v5];
-  *(_QWORD *)v17 = v14;
-  v18 = (__int64)a1[1];
+  *(_QWORD *)v17 = Ptr;
+  v18 = a1[1];
   v19 = *a1;
   v23 = v17 + 8;
-  v22 = v17;
-  if ( a2 != v18 )
+  v22 = (__int64)v17;
+  if ( (void *)a2 != v18 )
   {
     std::_Uninitialized_move<CPrimitiveColor * *>(v19, a2, v13);
-    v18 = (__int64)a1[1];
+    v18 = a1[1];
     v16 = v17 + 8;
     v19 = (void *)a2;
-    v22 = (char *)v15;
+    v22 = v15;
   }
-  std::_Uninitialized_move<CPrimitiveColor * *>(v19, v18, v16);
+  std::_Uninitialized_move<CPrimitiveColor * *>(v19, (__int64)v18, v16);
   v21[1] = 0LL;
   std::vector<ShaderLinkingBody const *>::_Change_array((__int64)a1, v15, v9, v3);
   std::vector<CColorGradientStop *>::_Reallocation_guard::~_Reallocation_guard((__int64)v21);

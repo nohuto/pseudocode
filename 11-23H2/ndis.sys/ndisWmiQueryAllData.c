@@ -30,7 +30,7 @@ __int64 __fastcall ndisWmiQueryAllData(
   struct _NDIS_MINIPORT_BLOCK *v7; // rsi
   struct _NDIS_GUID *v9; // r14
   unsigned int *v11; // r12
-  unsigned int v12; // r13d
+  ULONG v12; // r13d
   int GuidDataSize; // esi
   _NDIS_BIND_PATHS *BindPaths; // rcx
   int v15; // edx

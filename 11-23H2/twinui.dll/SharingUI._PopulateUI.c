@@ -141,13 +141,13 @@ __int64 __fastcall SharingUI::_PopulateUI(SharingUI *this, struct IUnknown *a2)
     }
   }
   SharingUI::_ConvertHResultIntoUserMessage((__int64)this, v5, (unsigned int)StringWithSourceTitle, 0LL, 0);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     LODWORD(v15) = *((_DWORD *)this + 82);
     LODWORD(v14) = StringWithSourceTitle;
-    WPP_SF_qdd(*((_QWORD *)WPP_GLOBAL_Control + 12), v11, v12, this, v14, v15);
+    WPP_SF_qdd(WPP_GLOBAL_Control[2].Logger, v11, v12, this, v14, v15);
   }
   ModernShareTelemetry::ModernShareFlow::PickerUIRendered((SharingUI *)((char *)this + 616));
   if ( ((StringWithSourceTitle + 2144927168) & 0xFFFFFFFA) == 0 && StringWithSourceTitle != -2144927163 )

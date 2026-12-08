@@ -43,7 +43,7 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
   BOOL v20; // ecx
   int v21; // ebx
   int v22; // ecx
-  __int64 v23; // rbp
+  _QWORD *v23; // rbp
   __int64 v24; // r14
   unsigned int v25; // ecx
   int v26; // r13d
@@ -51,7 +51,7 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
   unsigned int v28; // ecx
   _QWORD *v29; // rcx
   __int64 v31; // rax
-  __int64 v32; // rbp
+  _QWORD *v32; // rbp
   __int64 v33; // rsi
   _QWORD *v34; // r14
   __int64 v35; // rdi
@@ -63,7 +63,7 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
   _QWORD *v41; // rcx
   __int64 v42; // rdi
   int v43; // eax
-  __int64 v44; // rcx
+  _QWORD *v44; // rcx
   __int64 v45; // r14
   __int64 v46; // r9
   int v47; // ecx
@@ -74,8 +74,8 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
   int v52; // ecx
   int v53; // esi
   __int64 v54; // rbx
-  __int64 v55; // rax
-  __int64 v56; // rcx
+  _QWORD *v55; // rax
+  _QWORD *v56; // rcx
   unsigned int v57; // r13d
   KIRQL v58; // al
   _QWORD *v59; // rcx
@@ -83,7 +83,7 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
   _QWORD *v61; // rax
   __int64 v62; // r14
   int v63; // eax
-  __int64 v64; // rdx
+  _QWORD *v64; // rdx
   __int64 v65; // r9
   __int64 v66; // rax
   int v67; // ecx
@@ -108,9 +108,9 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
   _QWORD *v86; // [rsp+40h] [rbp-48h]
   __int64 v87; // [rsp+40h] [rbp-48h]
   __int64 v88; // [rsp+48h] [rbp-40h]
-  __int64 v89; // [rsp+98h] [rbp+10h] BYREF
+  _QWORD *v89; // [rsp+98h] [rbp+10h] BYREF
   unsigned int v90; // [rsp+A0h] [rbp+18h]
-  __int64 v91; // [rsp+A8h] [rbp+20h] BYREF
+  _QWORD *v91; // [rsp+A8h] [rbp+20h] BYREF
 
   v3 = (_DWORD *)(a2 + 16);
   v4 = (unsigned int)a3;
@@ -127,7 +127,7 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
       goto LABEL_4;
     }
     v31 = *(_QWORD *)(*(_QWORD *)v7 + 96LL);
-    v32 = (__int64)(a1 + 60);
+    v32 = a1 + 60;
     v33 = 0LL;
     v34 = a1 + 60;
     v4 = 0;
@@ -172,7 +172,7 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
         break;
       }
       v42 = v34[5];
-      v91 = (__int64)v41;
+      v91 = v41;
       while ( 1 )
       {
         v35 = v42 - 16;
@@ -210,19 +210,19 @@ __int64 __fastcall AccFieldUnit(_QWORD *a1, __int64 a2, void *a3)
           *(_QWORD *)(v77 + 8) = v32;
           *(_DWORD *)(v77 + 4) = v78;
           *(_DWORD *)(v35 + 4) = v39;
-          HeapInsertFreeList(v32, (unsigned int *)v77);
+          HeapInsertFreeList((__int64)v32, (unsigned int *)v77);
         }
         goto LABEL_56;
       }
 LABEL_49:
-      if ( v39 <= *(_DWORD *)(v32 + 8) - *(_DWORD *)(v32 + 32) )
+      if ( v39 <= *((_DWORD *)v32 + 2) - *((_DWORD *)v32 + 8) )
       {
         goto LABEL_55;
       }
-      v32 = *(_QWORD *)(v32 + 24);
-      v40 = (_QWORD *)v32;
-      v41 = (_QWORD *)v32;
-      v34 = (_QWORD *)v32;
+      v32 = (_QWORD *)v32[3];
+      v40 = v32;
+      v41 = v32;
+      v34 = v32;
     }
     if ( a1 + 60 == gpheapGlobal )
     {
@@ -251,12 +251,12 @@ LABEL_49:
     {
       v32 = v89;
       v44 = v91;
-      *(_QWORD *)(v89 + 16) = a1 + 60;
-      *(_QWORD *)(v44 + 24) = v32;
+      v89[2] = a1 + 60;
+      v44[3] = v32;
 LABEL_55:
-      v35 = *(_QWORD *)(v32 + 32);
+      v35 = v32[4];
       v45 = v39;
-      *(_QWORD *)(v32 + 32) = v35 + v39;
+      v32[4] = v35 + v39;
       *(_DWORD *)(v35 + 4) = v39;
 LABEL_56:
       *(_DWORD *)v35 = 1297237576;
@@ -421,7 +421,7 @@ LABEL_24:
             v4 = RawFieldAccess((__int64)a1, 0, v84, v16);
             goto LABEL_31;
           }
-          v23 = (__int64)(a1 + 60);
+          v23 = a1 + 60;
           v4 = 0;
           v24 = 0LL;
           v86 = 0LL;
@@ -489,8 +489,8 @@ LABEL_24:
                   *v80 = v79;
                   *(_QWORD *)(v79 + 8) = v80;
                   v81 = *(unsigned int *)(v24 + 4);
-                  v64 = v57;
-                  v91 = v57;
+                  v64 = (_QWORD *)v57;
+                  v91 = (_QWORD *)v57;
                   if ( v81 >= (unsigned __int64)v57 + 32 )
                   {
                     v82 = v24 + v57;
@@ -499,13 +499,13 @@ LABEL_24:
                     *(_QWORD *)(v82 + 8) = v23;
                     *(_DWORD *)(v82 + 4) = v83;
                     *(_DWORD *)(v24 + 4) = v57;
-                    HeapInsertFreeList(v23, (unsigned int *)v82);
+                    HeapInsertFreeList((__int64)v23, (unsigned int *)v82);
                     v64 = v91;
                   }
 LABEL_91:
                   *(_DWORD *)v24 = 1297237576;
                   *(_QWORD *)(v24 + 8) = v23;
-                  memset((void *)(v24 + 16), 0, v64 - 16);
+                  memset((void *)(v24 + 16), 0, (size_t)(v64 - 2));
 LABEL_92:
                   KeReleaseSpinLock(&gmutHeap, byte_140088F40);
                   v65 = v24 + 16;
@@ -558,14 +558,14 @@ LABEL_128:
               __fastfail(3u);
             }
 LABEL_84:
-            if ( v57 <= *(_DWORD *)(v23 + 8) - *(_DWORD *)(v23 + 32) )
+            if ( v57 <= *((_DWORD *)v23 + 2) - *((_DWORD *)v23 + 8) )
             {
               goto LABEL_90;
             }
-            v23 = *(_QWORD *)(v23 + 24);
-            v61 = (_QWORD *)v23;
-            v60 = (_QWORD *)v23;
-            v59 = (_QWORD *)v23;
+            v23 = (_QWORD *)v23[3];
+            v61 = v23;
+            v60 = v23;
+            v59 = v23;
           }
           if ( a1 + 60 == gpheapGlobal )
           {
@@ -595,12 +595,12 @@ LABEL_84:
             goto LABEL_92;
           }
           v23 = v91;
-          *(_QWORD *)(v91 + 16) = a1 + 60;
+          v91[2] = a1 + 60;
           v86[3] = v23;
 LABEL_90:
-          v24 = *(_QWORD *)(v23 + 32);
-          v64 = v57;
-          *(_QWORD *)(v23 + 32) = v24 + v57;
+          v24 = v23[4];
+          v64 = (_QWORD *)v57;
+          v23[4] = v24 + v57;
           *(_DWORD *)(v24 + 4) = v57;
           goto LABEL_91;
         }
@@ -665,7 +665,7 @@ LABEL_114:
       v53 = v51;
     }
 LABEL_74:
-    v89 = v54;
+    v89 = (_QWORD *)v54;
     goto LABEL_75;
   }
   v74 = v52 - 2;
@@ -685,7 +685,7 @@ LABEL_74:
     goto LABEL_74;
   }
   v53 = *(_DWORD *)(v16 + 24) - 1;
-  v89 = *(_QWORD *)(v16 + 32);
+  v89 = *(_QWORD **)(v16 + 32);
 LABEL_75:
   if ( SupportsOnlyRawAccess(v14) )
   {
@@ -697,12 +697,12 @@ LABEL_75:
     if ( !v4 )
     {
       v55 = v91;
-      *(_QWORD *)(v91 + 32) = v84;
+      v91[4] = v84;
       v56 = v89;
-      *(_QWORD *)(v55 + 40) = v15;
-      *(_QWORD *)(v55 + 48) = v56;
-      *(_DWORD *)(v55 + 56) = v53;
-      *(_DWORD *)(v55 + 60) = v51;
+      v55[5] = v15;
+      v55[6] = v56;
+      *((_DWORD *)v55 + 14) = v53;
+      *((_DWORD *)v55 + 15) = v51;
     }
   }
 LABEL_31:

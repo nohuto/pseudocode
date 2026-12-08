@@ -12,7 +12,7 @@ __int64 __fastcall lambda_79d83f236f2335f5412cfcc9ebf65d68_::_lambda_79d83f236f2
         _DWORD *a3)
 {
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    (_QWORD *)a1,
+    (struct _GUID *)a1,
     *a2);
   *(_DWORD *)(a1 + 8) = *a3;
   return a1;

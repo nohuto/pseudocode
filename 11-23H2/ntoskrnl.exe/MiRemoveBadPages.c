@@ -25,8 +25,8 @@ __int64 __fastcall MiRemoveBadPages(__int64 a1, unsigned __int64 a2, unsigned __
   struct _KTHREAD *CurrentThread; // r13
   unsigned __int64 v6; // r12
   unsigned int v7; // esi
-  __int64 v8; // r14
-  __int64 v9; // rdi
+  unsigned __int64 v8; // r14
+  unsigned __int64 v9; // rdi
   __int64 v10; // rbx
   struct _KTHREAD *v11; // rbp
   unsigned int AbEntrySummary; // eax
@@ -77,7 +77,7 @@ __int64 __fastcall MiRemoveBadPages(__int64 a1, unsigned __int64 a2, unsigned __
   v11 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v11->AbEntrySummary;
-  if ( v11->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(1LL, (__int64)v11)) != 0 )
+  if ( v11->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(1LL, v11)) != 0 )
   {
     _BitScanForward(&v13, AbEntrySummary);
     v44 = v13;

@@ -17,9 +17,7 @@ __int64 __fastcall CImpressionData::GetScope(RTL_SRWLOCK *this, unsigned __int16
   *a2 = 0LL;
   v3 = this;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v5, this + 2);
-  LODWORD(v3) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                  (__int64 *)&v3[37],
-                  a2);
+  LODWORD(v3) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(v3 + 37, a2);
   Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v5);
   return (unsigned int)v3;
 }

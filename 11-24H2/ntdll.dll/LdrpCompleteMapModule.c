@@ -14,7 +14,7 @@
  *     RtlImageNtHeaderEx
  */
 
-__int64 __fastcall LdrpCompleteMapModule(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall LdrpCompleteMapModule(__int64 a1, PIMAGE_NT_HEADERS a2, int a3)
 {
   __int64 v3; // r14
   int v4; // esi
@@ -31,11 +31,9 @@ __int64 __fastcall LdrpCompleteMapModule(__int64 a1, __int64 a2, int a3)
   _BYTE *v19; // rcx
   _BYTE *v20; // rbp
   __int64 v21; // rdi
-  int v22; // r9d
-  int v23; // ecx
-  int v24; // eax
-  int v25; // r9d
-  char *v26; // rcx
+  int v22; // ecx
+  int v23; // eax
+  char *v24; // rcx
   PIMAGE_NT_HEADERS OutHeaders; // [rsp+88h] [rbp+20h] BYREF
 
   v3 = *(_QWORD *)(a1 + 56);
@@ -53,9 +51,9 @@ __int64 __fastcall LdrpCompleteMapModule(__int64 a1, __int64 a2, int a3)
   if ( !OutHeaders )
   {
 LABEL_13:
-    if ( (*(_WORD *)(a2 + 22) & 0x2000) != 0 )
+    if ( (a2->FileHeader.Characteristics & 0x2000) != 0 )
     {
-      if ( *(char *)(a1 + 32) >= 0 || *(char *)(a2 + 94) < 0 )
+      if ( *(char *)(a1 + 32) >= 0 || SLOBYTE(a2->OptionalHeader.DllCharacteristics) < 0 )
       {
         if ( (*(_DWORD *)(v3 + 104) & 0x1000000) == 0 && (a3 == 1073741827 || a3 == 1073741878) )
         {
@@ -72,21 +70,24 @@ LABEL_13:
           v20 = (_BYTE *)(&SharedUserData + 901);
           if ( *v19 && (NtCurrentPeb()->TracingFlags & 4) != 0 )
           {
-            v26 = RtlGetCurrentServiceSessionId()
+            v24 = RtlGetCurrentServiceSessionId()
                 ? (char *)NtCurrentPeb()->SharedData + 555
                 : (_BYTE *)(&SharedUserData + 901);
-            if ( (*v26 & 0x20) != 0 )
+            if ( (*v24 & 0x20) != 0 )
             {
-              LOBYTE(v25) = -1;
-              LdrpLogEtwEvent(5264, v17, 255, v25, 0LL, 0LL);
+              LdrpLogEtwEvent(5264, v17, 255, 255, 0LL, 0LL);
             }
           }
           if ( a3 == 1073741827
-            && (v24 = LdrpRelocateImage(*(PVOID *)(v3 + 48), *(void **)(a1 + 168), a2, (const void **)(v3 + 72)),
-                v4 = v24,
-                v24 < 0) )
+            && (v23 = LdrpRelocateImage(
+                        *(PVOID *)(v3 + 48),
+                        *(void **)(a1 + 168),
+                        (__int64)a2,
+                        (const void **)(v3 + 72)),
+                v4 = v23,
+                v23 < 0) )
           {
-            LdrpLogError(v24, 144, 0, v3 + 72);
+            LdrpLogError(v23, 144, 0, v3 + 72);
           }
           else
           {
@@ -103,8 +104,7 @@ LABEL_13:
               }
               if ( (*v20 & 0x20) != 0 )
               {
-                LOBYTE(v22) = -1;
-                LdrpLogEtwEvent(5265, v21, 255, v22, 0LL, 0LL);
+                LdrpLogEtwEvent(5265, v21, 255, 255, 0LL, 0LL);
               }
             }
           }
@@ -185,13 +185,13 @@ LABEL_10:
   {
     return (unsigned int)-1073741701;
   }
-  v23 = *(_DWORD *)(v3 + 104) | 0x400000;
-  *(_DWORD *)(v3 + 104) = v23;
+  v22 = *(_DWORD *)(v3 + 104) | 0x400000;
+  *(_DWORD *)(v3 + 104) = v22;
   if ( (v14[16] & 1) == 0 )
   {
     goto LABEL_13;
   }
-  *(_DWORD *)(v3 + 104) = v23 | 0x1000000;
+  *(_DWORD *)(v3 + 104) = v22 | 0x1000000;
   v4 = LdrpCorValidateImage(*(void **)(v3 + 48));
   if ( v4 >= 0 )
   {

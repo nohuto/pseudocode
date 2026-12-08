@@ -67,7 +67,7 @@
 
 void __fastcall PsDispatchIumService(ULONGLONG a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  GUID *RelatedActivityId; // rsi
+  void (__fastcall *RelatedActivityId)(__int128 *, ULONG, UCHAR, ULONGLONG, ULONGLONG, PEVENT_FILTER_DESCRIPTOR, PVOID); // rsi
   unsigned int v6; // ecx
   unsigned int v7; // ecx
   unsigned int v8; // ecx
@@ -372,7 +372,7 @@ LABEL_106:
               SchedulerAssist[5] &= v64;
               if ( v65 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -477,7 +477,7 @@ LABEL_154:
             }
             if ( *(_QWORD *)(a1 + 48) || *(_QWORD *)(a1 + 56) )
             {
-              RelatedActivityId = (GUID *)(a1 + 48);
+              RelatedActivityId = (void (__fastcall *)(__int128 *, ULONG, UCHAR, ULONGLONG, ULONGLONG, PEVENT_FILTER_DESCRIPTOR, PVOID))(a1 + 48);
             }
             PartitionState = EtwWriteEx(
                                *(_QWORD *)(a1 + 8),
@@ -485,7 +485,7 @@ LABEL_154:
                                0LL,
                                0,
                                v39,
-                               RelatedActivityId,
+                               (LPCGUID)RelatedActivityId,
                                *(_DWORD *)(a1 + 64),
                                *(PEVENT_DATA_DESCRIPTOR *)(a1 + 72));
           }
@@ -511,7 +511,7 @@ LABEL_154:
       v33 = *(void **)(a1 + 24);
       if ( v33 )
       {
-        RelatedActivityId = (GUID *)VslIumEtwEnableCallback;
+        RelatedActivityId = VslIumEtwEnableCallback;
       }
       v34 = EtwRegister((LPCGUID)(a1 + 8), (PETWENABLECALLBACK)RelatedActivityId, v33, &RegHandle);
       *(_QWORD *)(a1 + 16) = RegHandle;
@@ -663,7 +663,7 @@ LABEL_154:
       }
       goto LABEL_162;
     }
-    LOBYTE(v12) = KeAlertThreadByThreadId(*(_QWORD *)(a1 + 8));
+    LOBYTE(v12) = KeAlertThreadByThreadId(*(PETHREAD *)(a1 + 8));
     goto LABEL_23;
   }
   if ( v6 == 6 )

@@ -9,26 +9,26 @@
 
 __int64 __fastcall MiZeroThreadContending(__int64 a1)
 {
-  __int64 v3; // rsi
+  unsigned __int64 Mask; // rsi
   _DWORD *v4; // rbx
   __int64 FirstSetRightGroupAffinity; // r9
   int v6; // r8d
-  __int64 v7; // rdx
+  unsigned __int64 v7; // rdx
   _QWORD *v8; // rax
   __int64 v9; // rcx
-  __int128 v10; // [rsp+20h] [rbp-18h] BYREF
+  _GROUP_AFFINITY v10; // [rsp+20h] [rbp-18h] BYREF
 
   if ( (*(_DWORD *)(a1 + 136) & 1) != 0 && (*(_DWORD *)(a1 + 136) & 2) == 0 )
   {
-    v10 = *(_OWORD *)(a1 + 120);
-    v3 = v10;
-    if ( (_QWORD)v10 )
+    v10 = *(_GROUP_AFFINITY *)(a1 + 120);
+    Mask = v10.Mask;
+    if ( v10.Mask )
     {
       v4 = *(_DWORD **)(a1 + 88);
-      FirstSetRightGroupAffinity = (unsigned int)KeFindFirstSetRightGroupAffinity((__int64)&v10);
+      FirstSetRightGroupAffinity = (unsigned int)KeFindFirstSetRightGroupAffinity(&v10);
       v6 = 0;
-      v7 = *(_QWORD *)(KiProcessorBlock[FirstSetRightGroupAffinity] + 200) | v3 & *(_QWORD *)(KiProcessorBlock[FirstSetRightGroupAffinity]
-                                                                                            + 34912);
+      v7 = *(_QWORD *)(KiProcessorBlock[FirstSetRightGroupAffinity] + 200) | Mask & *(_QWORD *)(KiProcessorBlock[FirstSetRightGroupAffinity]
+                                                                                              + 34912);
       if ( v7 )
       {
         do

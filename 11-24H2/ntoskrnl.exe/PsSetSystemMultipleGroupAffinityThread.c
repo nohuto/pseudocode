@@ -11,5 +11,5 @@ NTSTATUS PsSetSystemMultipleGroupAffinityThread(
         USHORT GroupCount,
         PAFFINITY_TOKEN AffinityToken)
 {
-  return KeSetSystemMultipleGroupAffinityThread((__int64)GroupAffinities, GroupCount, (__int64)AffinityToken);
+  return KeSetSystemMultipleGroupAffinityThread(GroupAffinities, GroupCount, (__int64)AffinityToken);
 }

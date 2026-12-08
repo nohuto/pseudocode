@@ -7,19 +7,19 @@
  *     ExReleaseFastMutex
  */
 
-__int64 __fastcall PiUEventHandleUnregisterClient(__int64 a1)
+__int64 __fastcall PiUEventHandleUnregisterClient(PFILE_OBJECT a1)
 {
-  __int64 v1; // rdi
+  PFAST_MUTEX *FsContext2; // rdi
   unsigned int v2; // ebx
   _FAST_MUTEX *v3; // rcx
 
-  v1 = *(_QWORD *)(a1 + 32);
+  FsContext2 = (PFAST_MUTEX *)a1->FsContext2;
   v2 = 0;
-  if ( v1 )
+  if ( FsContext2 )
   {
-    ExAcquireFastMutex(*(PFAST_MUTEX *)(v1 + 16));
-    v3 = *(_FAST_MUTEX **)(v1 + 16);
-    *(_BYTE *)(v1 + 140) = 0;
+    ExAcquireFastMutex(FsContext2[2]);
+    v3 = FsContext2[2];
+    *((_BYTE *)FsContext2 + 140) = 0;
     ExReleaseFastMutex(v3);
   }
   else

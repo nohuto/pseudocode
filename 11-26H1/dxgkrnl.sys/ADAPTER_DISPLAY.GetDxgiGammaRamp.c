@@ -24,10 +24,10 @@ __int64 __fastcall ADAPTER_DISPLAY::GetDxgiGammaRamp(
   __int64 v8; // rcx
   __int64 v9; // rax
   __int64 v10; // rsi
-  volatile signed __int32 *v11; // rbx
+  _WORD *v11; // rbx
   struct DXGK_GAMMA_ADJUSTMENT *v12; // r14
   __int64 v14; // rbp
-  volatile signed __int32 *v15; // rax
+  _WORD *v15; // rax
   int inited; // eax
   ADAPTER_DISPLAY *v17; // rcx
   __int64 v18; // [rsp+28h] [rbp-70h]
@@ -98,12 +98,12 @@ LABEL_15:
       }
     }
     v12 = *(struct DXGK_GAMMA_ADJUSTMENT **)(v10 + 8LL * v19 + 1704);
-    v11 = *(volatile signed __int32 **)(v10 + 8LL * v19 + 1576);
+    v11 = *(_WORD **)(v10 + 8LL * v19 + 1576);
     if ( !v12 )
     {
       if ( v11 )
       {
-        _InterlockedAdd(v11 + 2, 1u);
+        _InterlockedAdd((volatile signed __int32 *)v11 + 2, 1u);
       }
       goto LABEL_15;
     }
@@ -112,7 +112,7 @@ LABEL_15:
     {
       v14 = 0LL;
     }
-    v15 = (volatile signed __int32 *)operator new(0x30uLL, 0x4B677844u, POOL_FLAG_PAGED);
+    v15 = operator new(0x30uLL, 0x4B677844u, POOL_FLAG_PAGED);
     v11 = v15;
     if ( !v15 )
     {
@@ -130,7 +130,7 @@ LABEL_15:
         0LL);
       return (unsigned int)-1073741801;
     }
-    *((_WORD *)v15 + 20) = 0;
+    v15[20] = 0;
     *(_QWORD *)v15 = &rc_buffer<DispBroker::AlpcRequest<7>>::`vftable';
     *(_QWORD *)v15 = &DXGK_GAMMA_RAMP::`vftable';
     *((_DWORD *)v15 + 2) = 1;
@@ -154,7 +154,7 @@ LABEL_15:
       {
         goto LABEL_31;
       }
-      inited = ColorSpaceTransformInitIdentityTransform((__int64)(v11 + 4));
+      inited = ColorSpaceTransformInitIdentityTransform((struct _D3DKMDT_GAMMA_RAMP *)(v11 + 8));
     }
     SourceConnectedToTargetInClientVidPn = inited;
     if ( inited >= 0 )

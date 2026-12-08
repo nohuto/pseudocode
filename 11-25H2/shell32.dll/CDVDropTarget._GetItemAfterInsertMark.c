@@ -32,7 +32,7 @@ __int64 __fastcall CDVDropTarget::_GetItemAfterInsertMark(CDVDropTarget *this, s
     {
       v4 = -2147467259;
     }
-    SafeRelease<IViewSettings>((__int64 *)&v6);
+    SafeRelease<IViewSettings>((IUnknown *)&v6);
   }
   return (unsigned int)v4;
 }

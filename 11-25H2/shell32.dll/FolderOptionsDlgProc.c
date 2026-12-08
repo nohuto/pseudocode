@@ -92,7 +92,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
   HWND v25; // rcx
   HWND v26; // rax
   BOOL v27; // edx
-  BOOL v28; // ebx
+  _BOOL8 v28; // rbx
   HWND v29; // rax
   HWND v30; // rax
   HWND Parent; // rax
@@ -568,7 +568,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
       memset(lParam, 0, sizeof(lParam));
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                   (__int64)lParam,
-                  &_ImageBase,
+                  (HMODULE)&_ImageBase,
                   0xC8B2u) < 0 )
       {
         goto LABEL_93;
@@ -578,7 +578,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
       memset(v108, 0, sizeof(v108));
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                   (__int64)v108,
-                  &_ImageBase,
+                  (HMODULE)&_ImageBase,
                   0x2400u) >= 0 )
       {
         LODWORD(v106) = -1;
@@ -593,7 +593,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
           memset(v109, 0, sizeof(v109));
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                       (__int64)v109,
-                      &_ImageBase,
+                      (HMODULE)&_ImageBase,
                       0x5526u) >= 0 )
           {
             v46 = SendMessageW(v45, 0x143u, 0LL, v109[0]);

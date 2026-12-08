@@ -15,13 +15,13 @@
 void __fastcall CServiceModule::_CheckLicense(CServiceModule *this, unsigned int a2, __int64 a3, const char *a4)
 {
   unsigned int v4; // ebx
-  __int64 v6; // r8
+  TRACEHANDLE Logger; // r8
   char *v7; // rax
-  struct _GUID *v8; // r8
+  WPP_TRACE_CONTROL_BLOCK *v8; // r8
   const struct _GUID *v9; // rcx
   __int64 v10; // r8
   const struct _GUID *v11; // rcx
-  __int64 v12; // r8
+  TRACEHANDLE v12; // r8
   unsigned int v13; // ecx
   unsigned int v14; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
@@ -29,10 +29,10 @@ void __fastcall CServiceModule::_CheckLicense(CServiceModule *this, unsigned int
   v4 = a2;
   if ( a2 )
   {
-    v6 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-    if ( v6 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      PrivateTraceEvent((const struct _GUID *)this, 1557, v6, 1);
+      PrivateTraceEvent((const struct _GUID *)this, 1557, Logger, 1);
     }
     v7 = CPenProcessInfo::Path(*((CPenProcessInfo **)this + 72));
     v8 = WPP_GLOBAL_Control;
@@ -42,20 +42,20 @@ void __fastcall CServiceModule::_CheckLicense(CServiceModule *this, unsigned int
       v9 = (const struct _GUID *)v4;
     }
     v4 = (unsigned int)v9;
-    if ( *(_QWORD *)WPP_GLOBAL_Control[3].Data4 )
+    if ( WPP_GLOBAL_Control[1].Logger )
     {
-      PrivateTraceEvent(v9, 1557, *(_QWORD *)WPP_GLOBAL_Control[3].Data4, 2);
+      PrivateTraceEvent(v9, 1557, WPP_GLOBAL_Control[1].Logger, 2);
       v8 = WPP_GLOBAL_Control;
     }
     if ( v4 )
     {
-      v10 = *(_QWORD *)v8[3].Data4;
+      v10 = v8[1].Logger;
       if ( v10 )
       {
         PrivateTraceEvent(v9, 1556, v10, 1);
       }
       v4 = LicenseCheck();
-      v12 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
+      v12 = WPP_GLOBAL_Control[1].Logger;
       if ( v12 )
       {
         PrivateTraceEvent(v11, 1556, v12, 2);

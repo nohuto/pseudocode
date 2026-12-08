@@ -26,7 +26,7 @@ __int64 __fastcall KiConfigureAllSchedulingInformation(__int64 a1, char a2)
   v7 = 0LL;
   for ( i = 0LL; v2 < (unsigned int)KeNumberProcessors_0; ++v2 )
   {
-    KiConfigureSchedulingInformation(KiProcessorBlock[v2]);
+    KiConfigureSchedulingInformation((struct _KPRCB *)KiProcessorBlock[v2]);
   }
   for ( j = 0; j < (unsigned int)KeNumberProcessors_0; ++j )
   {

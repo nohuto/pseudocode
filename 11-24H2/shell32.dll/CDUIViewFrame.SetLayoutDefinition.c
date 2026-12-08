@@ -91,7 +91,7 @@ __int64 __fastcall CDUIViewFrame::SetLayoutDefinition(
     McGenEventWrite_EtwEventWriteTransfer((__int64)this, &ExplorerTemplates_ChangeNotify_Start, a3, 1u, &v51);
   }
   v5 = 0;
-  DisableAnimations();
+  DisableAnimations(this, a2, a3);
   SendMessageW(*((HWND *)this + 10), 0xBu, 0LL, 0LL);
   v49 = *((_QWORD *)this + 14);
   v50 = 0;
@@ -182,10 +182,7 @@ LABEL_18:
             0LL,
             0LL);
         }
-        DUI_WalkIUnknownElements(
-          *((struct DirectUI::Element **)this + 14),
-          (void (__fastcall *)(struct IUnknown *))DUI_SendInitializationToUnknown,
-          0LL);
+        DUI_WalkIUnknownElements(*((struct DirectUI::Element **)this + 14), DUI_SendInitializationToUnknown, 0LL);
         if ( ppvOut )
         {
           (*(void (__fastcall **)(void *, const wchar_t *, _QWORD, __int64))(*(_QWORD *)ppvOut + 24LL))(
@@ -249,7 +246,7 @@ LABEL_37:
     LOBYTE(v29) = 1;
     DirectUI::Element::DestroyAll(*((_QWORD *)this + 14), v29);
     *((_QWORD *)this + 17) = 0LL;
-    SafeRelease<IViewSettings>((__int64 *)this + 33);
+    SafeRelease<IViewSettings>((IUnknown *)this + 33);
     v30 = *((_QWORD *)this + 27);
     *((_QWORD *)this + 27) = 0LL;
     *((_QWORD *)this + 28) = v30;
@@ -381,10 +378,7 @@ LABEL_42:
       {
         McGenEventWrite_EtwEventWriteTransfer(v8, &Shell32_DUIFrame_SendFolderChanged_Info, v9, 1u, &v51);
       }
-      DUI_WalkIUnknownElements(
-        *((struct DirectUI::Element **)this + 14),
-        (void (__fastcall *)(struct IUnknown *))DUI_SendFolderChangedToUnknown,
-        0LL);
+      DUI_WalkIUnknownElements(*((struct DirectUI::Element **)this + 14), DUI_SendFolderChangedToUnknown, 0LL);
     }
   }
   *((_DWORD *)this + 72) = 0;

@@ -25,7 +25,7 @@
 
 __int64 __fastcall NtfsOpenNewAttr(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         __int16 a5,
@@ -39,7 +39,7 @@ __int64 __fastcall NtfsOpenNewAttr(
   unsigned __int8 *v15; // rdi
   __int16 *Scb; // rax
   char v17; // r11
-  __int64 v18; // rdx
+  PIO_APC_ROUTINE UserApcRoutine; // rdx
   __int64 v19; // r8
   __int16 v20; // ax
   __int64 v21; // rsi
@@ -80,8 +80,8 @@ __int64 __fastcall NtfsOpenNewAttr(
   char v57[2]; // [rsp+82h] [rbp-B6h] BYREF
   int v58; // [rsp+84h] [rbp-B4h]
   volatile signed __int32 *v59; // [rsp+88h] [rbp-B0h]
-  ULONGLONG v60; // [rsp+90h] [rbp-A8h] BYREF
-  __int64 v61; // [rsp+98h] [rbp-A0h]
+  CLFS_LSN v60; // [rsp+90h] [rbp-A8h] BYREF
+  PIO_APC_ROUTINE v61; // [rsp+98h] [rbp-A0h]
   char *v62; // [rsp+A0h] [rbp-98h]
   __int64 *v63; // [rsp+A8h] [rbp-90h]
   PVOID v64[11]; // [rsp+B0h] [rbp-88h] BYREF
@@ -128,8 +128,8 @@ __int64 __fastcall NtfsOpenNewAttr(
       {
 LABEL_9:
         v55 = 0;
-        v18 = *(_QWORD *)(a2 + 88);
-        v61 = v18;
+        UserApcRoutine = a2->Overlay.AsynchronousParameters.UserApcRoutine;
+        v61 = UserApcRoutine;
         v19 = *(_QWORD *)(a11 + 224);
         if ( v19 )
         {
@@ -148,11 +148,11 @@ LABEL_9:
           }
           if ( (v31 & 4) != 0 )
           {
-            if ( *(_QWORD *)(v19 + 16) > v18 )
+            if ( *(_QWORD *)(v19 + 16) > (__int64)UserApcRoutine )
             {
-              v18 = *(_QWORD *)(v19 + 16);
+              UserApcRoutine = *(PIO_APC_ROUTINE *)(v19 + 16);
             }
-            v61 = v18;
+            v61 = UserApcRoutine;
           }
         }
         if ( v55 )
@@ -164,7 +164,17 @@ LABEL_9:
           v20 = 0;
         }
         v21 = a11 + 176;
-        NtfsCreateAttribute(a1, *(_QWORD *)(a11 + 176), a4, *(_QWORD *)(a11 + 104), a3, v18, v15, 0, v20, 0LL);
+        NtfsCreateAttribute(
+          a1,
+          *(_QWORD *)(a11 + 176),
+          a4,
+          *(_QWORD *)(a11 + 104),
+          a3,
+          (__int64)UserApcRoutine,
+          v15,
+          0,
+          v20,
+          0LL);
         v22 = *(_QWORD *)(a11 + 224);
         if ( !v22 )
         {
@@ -244,17 +254,17 @@ LABEL_13:
             if ( *(_QWORD *)(a1 + 392) && (*(_DWORD *)(a1 + 428) & 2) == 0 )
             {
               v59 = 0LL;
-              v60 = 0LL;
-              v60 = TxfWriteAttributeLogRecord(
-                      a1,
-                      (_QWORD *)a4,
-                      *(_DWORD *)(*(_QWORD *)(a11 + 104) + 256LL),
-                      (unsigned __int16 *)(*(_QWORD *)(a11 + 104) + 264LL),
-                      0LL,
-                      0,
-                      1,
-                      1,
-                      17);
+              v60.Internal = 0LL;
+              v60.Internal = TxfWriteAttributeLogRecord(
+                               a1,
+                               (_QWORD *)a4,
+                               *(_DWORD *)(*(_QWORD *)(a11 + 104) + 256LL),
+                               (unsigned __int16 *)(*(_QWORD *)(a11 + 104) + 264LL),
+                               0LL,
+                               0,
+                               1,
+                               1,
+                               17);
               TxfUpdateTxfDataAttributeMembers(
                 (_LIST_ENTRY *)a1,
                 a4,
@@ -287,7 +297,7 @@ LABEL_13:
               NtfsCleanupTransaction(a1, 0, 1);
               NtfsCheckpointCurrentTransaction(a1);
             }
-            *(_QWORD *)(a2 + 56) = 2LL;
+            a2->IoStatus.Information = 2LL;
             v23 = v58;
           }
 LABEL_93:

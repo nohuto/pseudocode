@@ -15,7 +15,7 @@
 
 __int64 __fastcall DxgkEngOpenAdapterFromHdc(struct _D3DKMT_OPENADAPTERFROMHDC *a1)
 {
-  struct _D3DKMT_OPENADAPTERFROMHDC *v2; // rdx
+  const volatile void *v2; // rdx
   NTSTATUS DeviceObjectPointer; // r14d
   __int64 v4; // r8
   __int64 v5; // r9
@@ -61,7 +61,7 @@ __int64 __fastcall DxgkEngOpenAdapterFromHdc(struct _D3DKMT_OPENADAPTERFROMHDC *
   v2 = a1;
   if ( (unsigned __int64)a1 >= MmUserProbeAddress )
   {
-    v2 = (struct _D3DKMT_OPENADAPTERFROMHDC *)MmUserProbeAddress;
+    v2 = (const volatile void *)MmUserProbeAddress;
   }
   RtlCopyVolatileMemory(&Destination, v2, 0x18uLL);
   DeviceObjectPointer = STATUS_INVALID_PARAMETER;

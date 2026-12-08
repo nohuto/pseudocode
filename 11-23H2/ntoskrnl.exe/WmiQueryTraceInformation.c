@@ -492,7 +492,7 @@ LABEL_109:
     return STATUS_INFO_LENGTH_MISMATCH;
   }
   v52 = 0LL;
-  result = EtwQueryTraceHandleByLoggerName((__int64)Buffer, &v52);
+  result = EtwQueryTraceHandleByLoggerName((UNICODE_STRING *)Buffer, &v52);
   v49 = result;
   if ( result >= 0 )
   {

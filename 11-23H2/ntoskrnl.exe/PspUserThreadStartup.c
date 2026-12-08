@@ -56,7 +56,7 @@ void PspUserThreadStartup()
   {
     SessionLocaleId = MmGetSessionLocaleId();
     *(_DWORD *)(v3 + 264) = SessionLocaleId;
-    PspWriteTebIdealProcessor((__int64)CurrentThread, (__int64)CurrentThread);
+    PspWriteTebIdealProcessor(CurrentThread, (__int64)CurrentThread);
     PspNotifyThreadCreation(CurrentThread);
   }
   if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 1) != 0 )

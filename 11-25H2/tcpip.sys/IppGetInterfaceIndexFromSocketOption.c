@@ -28,7 +28,7 @@ __int64 __fastcall IppGetInterfaceIndexFromSocketOption(__int64 a1, unsigned int
     IppDereferenceLocalAddress((__int64)AddressInScope);
     return 0LL;
   }
-  if ( IppIsEphemeralAddressCandidate(*(int **)(a1 + 40), (int *)a2) )
+  if ( IppIsEphemeralAddressCandidate(*(int **)(a1 + 40), (IN_ADDR *)a2) )
   {
     *a3 = *(_DWORD *)(a1 + 28);
     return 0LL;

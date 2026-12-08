@@ -13,20 +13,20 @@ __int64 __fastcall CStringHashTable<NewMenuEntry *,CCaseInsensitiveStringHashPol
         _QWORD *a3)
 {
   int updated; // ebx
-  LPVOID pv; // [rsp+30h] [rbp-18h] BYREF
+  HSTRING_HEADER pv; // [rsp+30h] [rbp-18h] BYREF
 
-  pv = 0LL;
+  pv.Reserved.Reserved1 = 0LL;
   updated = SHStrDupW(*a2, (LPWSTR *)&pv);
   if ( updated >= 0 )
   {
     updated = CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::_AddUpdateItem(
                 a1,
                 1,
-                (__int64 *)&pv,
-                a3);
+                &pv,
+                (HSTRING_HEADER *)a3);
     if ( updated < 0 )
     {
-      CoTaskMemFree(pv);
+      CoTaskMemFree(pv.Reserved.Reserved1);
     }
   }
   return (unsigned int)updated;

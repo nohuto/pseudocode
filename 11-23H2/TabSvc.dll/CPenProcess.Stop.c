@@ -24,10 +24,11 @@ __int64 __fastcall CPenProcess::Stop(HANDLE *this)
   CPenProcess::ShutdownWatchDogThread((CPenProcess *)this);
   if ( this[139] && this[140] )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x13u,
         (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
         "PENSERVICE_CPenProcess::Stop");

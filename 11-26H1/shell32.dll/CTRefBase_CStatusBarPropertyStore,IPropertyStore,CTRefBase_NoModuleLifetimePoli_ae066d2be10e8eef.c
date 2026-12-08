@@ -7,9 +7,9 @@
  */
 
 __int64 __fastcall CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>::CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>(
-        __int64 a1)
+        struct _tagpropertykey *a1)
 {
-  *(_DWORD *)(a1 + 8) = 0;
-  *(_QWORD *)a1 = &CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>::`vftable';
-  return a1;
+  *(_DWORD *)a1->fmtid.Data4 = 0;
+  *(_QWORD *)&a1->fmtid.Data1 = &CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>::`vftable';
+  return (__int64)a1;
 }

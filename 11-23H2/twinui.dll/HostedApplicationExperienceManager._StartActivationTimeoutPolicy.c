@@ -23,7 +23,7 @@ __int64 __fastcall HostedApplicationExperienceManager::_StartActivationTimeoutPo
         unsigned int a2,
         struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *a3)
 {
-  unsigned __int64 v4; // rsi
+  void *v4; // rsi
   RTL_SRWLOCK *v6; // rdi
   __int64 v7; // rbx
   unsigned int LastError; // ebx
@@ -38,16 +38,16 @@ __int64 __fastcall HostedApplicationExperienceManager::_StartActivationTimeoutPo
   __int64 v18; // [rsp+60h] [rbp+20h] BYREF
   _FILETIME pftDueTime; // [rsp+78h] [rbp+38h] BYREF
 
-  v4 = a2;
+  v4 = (void *)a2;
   v6 = this + 26;
   AcquireSRWLockExclusive(this + 26);
-  HostedApplicationExperienceManager::GetContextForId((__int64)this, &v15, v4);
+  HostedApplicationExperienceManager::GetContextForId((__int64)this, &v15, (int)v4);
   v7 = v15;
   if ( v15 )
   {
     ThreadpoolTimer = CreateThreadpoolTimer(
                         (PTP_TIMER_CALLBACK)lambda_efba4ed1920bf466d8884b2adbb95df1_::_lambda_invoker_cdecl_,
-                        (PVOID)v4,
+                        v4,
                         0LL);
     wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
       (_TP_TIMER **)(v7 + 72),

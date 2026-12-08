@@ -561,7 +561,7 @@ LABEL_51:
   {
     v95 = RaidAdapterFindUnit(a1, v110);
     v96 = (__int64)v95;
-    if ( !v95 || (unsigned int)RaUnitAcquireRemoveLock((__int64)v95, a2, 1) )
+    if ( !v95 || (unsigned int)RaUnitAcquireRemoveLock((__int64)v95, (_IRP *)a2, 1) )
     {
       goto LABEL_51;
     }

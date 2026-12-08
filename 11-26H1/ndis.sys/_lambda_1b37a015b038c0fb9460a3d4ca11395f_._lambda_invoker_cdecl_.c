@@ -22,8 +22,12 @@ void __fastcall lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_
   KLockHolder::ReleaseShared(&v6);
   if ( v5 )
   {
-    Ndis::BindStack::CreateDynamicBinding(a1 + 5016, a2, a1, TapiProxy);
+    Ndis::BindStack::CreateDynamicBinding(
+      (Ndis::BindStack *)(a1 + 5016),
+      a2,
+      (struct _NDIS_MINIPORT_BLOCK *)a1,
+      TapiProxy);
   }
   KLockHolder::~KLockHolder(&v6);
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(a2);
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)a2);
 }

@@ -7,12 +7,12 @@
  *     <none>
  */
 
-_QWORD *__fastcall KiGetAllocatedXSaveArea(__int64 a1)
+_QWORD *__fastcall KiGetAllocatedXSaveArea(struct _KTHREAD *a1)
 {
   _QWORD *result; // rax
   _QWORD *v2; // rdx
 
-  result = *(_QWORD **)(a1 + 408);
+  result = a1->WaitBlock[1].SparePtr;
   if ( result )
   {
     v2 = (_QWORD *)*result;

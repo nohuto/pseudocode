@@ -12,11 +12,11 @@
 
 void __fastcall lambda_e144cef1f387178a308841941c02025f_::__lambda_e144cef1f387178a308841941c02025f_(__int64 a1)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
   std::_Ref_count_base *v3; // rcx
 
-  v2 = (__int64 *)(a1 + 48);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)(a1 + 48);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }

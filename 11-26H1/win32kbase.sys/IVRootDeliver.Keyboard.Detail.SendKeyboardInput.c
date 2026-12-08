@@ -17,7 +17,7 @@ __int64 __fastcall IVRootDeliver::Keyboard::Detail::SendKeyboardInput(
         const struct _KEYBOARD_INPUT_DATA *a3,
         void *a4)
 {
-  const struct _UNICODE_STRING *v4; // rdi
+  struct _UNICODE_STRING *v4; // rdi
   PVOID v6; // rbx
   __int64 v7; // rax
   __int64 result; // rax

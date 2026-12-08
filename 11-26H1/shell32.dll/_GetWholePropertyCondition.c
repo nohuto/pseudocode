@@ -18,7 +18,7 @@ __int64 __fastcall _GetWholePropertyCondition(
         void **a4)
 {
   int v8; // ebx
-  struct ICondition *v9; // rcx
+  void *v9; // rcx
   struct IConditionVtbl *lpVtbl; // rax
   void *v11; // rcx
   void *v13; // [rsp+60h] [rbp-59h] BYREF
@@ -70,9 +70,9 @@ __int64 __fastcall _GetWholePropertyCondition(
                    &v13);
             CoTaskMemFree(pv);
             CoTaskMemFree(v15);
-            SafeRelease<IUpdatableItemSet>((__int64 *)&v16);
-            SafeRelease<IUpdatableItemSet>((__int64 *)&v17);
-            SafeRelease<IUpdatableItemSet>((__int64 *)&v18);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)&v16);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)&v17);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)&v18);
           }
         }
         CoTaskMemFree(ppszOut);
@@ -81,7 +81,7 @@ __int64 __fastcall _GetWholePropertyCondition(
     PropVariantClear(&propvar);
     if ( v8 >= 0 )
     {
-      v9 = (struct ICondition *)v13;
+      v9 = v13;
       if ( v13 )
       {
         lpVtbl = *(struct IConditionVtbl **)v13;
@@ -91,10 +91,7 @@ __int64 __fastcall _GetWholePropertyCondition(
         lpVtbl = a1->lpVtbl;
         v9 = a1;
       }
-      v8 = ((__int64 (__fastcall *)(struct ICondition *, const struct _GUID *, void **))lpVtbl->QueryInterface)(
-             v9,
-             a3,
-             a4);
+      v8 = ((__int64 (__fastcall *)(void *, const struct _GUID *, void **))lpVtbl->QueryInterface)(v9, a3, a4);
     }
   }
   v11 = v13;

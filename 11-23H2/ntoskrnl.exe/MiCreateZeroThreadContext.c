@@ -35,7 +35,7 @@ _KEVENT *__fastcall MiCreateZeroThreadContext(struct _LIST_ENTRY *a1)
   if ( PoolMm )
   {
     MiInitializeColorTable(&PoolMm[14].Header.WaitListHead.Blink, Blink);
-    MiInitializePageColorBase(0LL, v5 + 1, (__int64)&v7[15].Header.WaitListHead);
+    MiInitializePageColorBase(0LL, v5 + 1, &v7[15].Header.WaitListHead);
     v8 = v5 << byte_140C65B4D;
     v9 = (__rdtsc() >> 4) & (unsigned __int16)((1 << byte_140C65B4E) - 1);
     *v10 = v7 + 16;

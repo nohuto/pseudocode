@@ -26,13 +26,13 @@ unsigned __int8 *__fastcall xxxClientLoadImage(
         unsigned int a5,
         unsigned int a6)
 {
-  unsigned int v7; // r15d
+  int v7; // r15d
   __int64 v9; // r8
   unsigned __int8 *v10; // rdi
-  unsigned __int16 v11; // ax
+  __int16 v11; // ax
   int v12; // ebx
-  __int64 *v13; // rbx
-  __int64 v14; // rbx
+  unsigned __int8 **v13; // rbx
+  unsigned __int8 *v14; // rbx
   unsigned __int8 *result; // rax
   _BYTE v16[4]; // [rsp+30h] [rbp-2D8h] BYREF
   int v17; // [rsp+34h] [rbp-2D4h] BYREF
@@ -42,7 +42,7 @@ unsigned __int8 *__fastcall xxxClientLoadImage(
   unsigned __int64 v21; // [rsp+50h] [rbp-2B8h] BYREF
   __int128 v22; // [rsp+58h] [rbp-2B0h] BYREF
   __int64 v23; // [rsp+68h] [rbp-2A0h]
-  __int64 v24; // [rsp+70h] [rbp-298h]
+  unsigned __int8 *v24; // [rsp+70h] [rbp-298h]
   _DWORD v25[24]; // [rsp+80h] [rbp-288h] BYREF
   unsigned __int8 v26[512]; // [rsp+E0h] [rbp-228h] BYREF
 
@@ -116,16 +116,16 @@ unsigned __int8 *__fastcall xxxClientLoadImage(
   LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v16);
   if ( v12 >= 0 && v17 == 24 )
   {
-    v13 = (__int64 *)v21;
+    v13 = (unsigned __int8 **)v21;
     if ( v21 + 8 < v21 || v21 + 8 > MmUserProbeAddress )
     {
-      v13 = (__int64 *)MmUserProbeAddress;
+      v13 = (unsigned __int8 **)MmUserProbeAddress;
     }
     v14 = *v13;
     v24 = v14;
     if ( v14 )
     {
-      v14 = HMValidateHandleNoRip(v14, 3);
+      v14 = (unsigned __int8 *)HMValidateHandleNoRip((__int64)v14, 3);
     }
     goto LABEL_14;
   }
@@ -141,5 +141,5 @@ LABEL_14:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v22);
   }
-  return (unsigned __int8 *)v14;
+  return v14;
 }

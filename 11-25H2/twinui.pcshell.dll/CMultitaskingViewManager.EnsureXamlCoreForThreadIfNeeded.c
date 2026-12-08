@@ -17,7 +17,7 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(
         __int64 a3,
         const char *a4)
 {
-  __int64 *v5; // rdi
+  RTL_SRWLOCK *v5; // rdi
   __int64 *v6; // rax
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
@@ -26,7 +26,7 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(
 
   try
   {
-    v5 = (__int64 *)((char *)this + 456);
+    v5 = (RTL_SRWLOCK *)((char *)this + 456);
     if ( !*((_QWORD *)this + 57) )
     {
       *((_BYTE *)this + 480) = 1;
@@ -50,7 +50,7 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x3E9,
-                           (unsigned int)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
+                           (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
                            a4);
   }
   return result;

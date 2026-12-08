@@ -84,7 +84,7 @@ __int64 __fastcall EtwQueryProcessTelemetryInfo(
     {
       KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v33);
       EtwpQueryProcessOtherInfo(BugCheckParameter1, (__int64)&v27);
-      EtwpQueryProcessCommandLine(BugCheckParameter1, (__int64)P);
+      EtwpQueryProcessCommandLine(BugCheckParameter1, (UNICODE_STRING *)P);
       KiUnstackDetachProcess((__int64 *)v33, 0);
       ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(BugCheckParameter1 + 1112));
       v8 = v27;

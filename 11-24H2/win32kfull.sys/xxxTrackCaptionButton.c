@@ -151,7 +151,7 @@ __int64 __fastcall xxxTrackCaptionButton(HWND hWnd, __int64 a2)
       _InterlockedAnd((volatile signed __int32 *)v6 + 134, 0xFFFF7FFF);
       v13 = v25[0];
     }
-    else if ( !(unsigned int)xxxSleepThread(4102LL, 0LL, 1LL) )
+    else if ( !(unsigned int)xxxSleepThread(4102LL, 0LL, 1, 0) )
     {
       break;
     }

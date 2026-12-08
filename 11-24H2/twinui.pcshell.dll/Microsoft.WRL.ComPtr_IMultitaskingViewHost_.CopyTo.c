@@ -21,11 +21,11 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IMultitaskingViewHost>::CopyTo(
   {
     return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CMultitaskingViewHostBase<ISnapAssistViewHost>,IXamlSnapAssistViewHostInternal,ABI::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost,IXamlSnapAssistViewHostInternal,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>>(
              (__int64)v3,
-             a2,
+             (GUID *)a2,
              a3);
   }
   else
   {
-    return v4();
+    return ((__int64 (__fastcall *)(__int64 (***)(void), _DWORD *, _QWORD *))v4)(v3, a2, a3);
   }
 }

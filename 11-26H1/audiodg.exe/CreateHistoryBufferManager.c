@@ -14,7 +14,7 @@ _BOOL8 __fastcall CreateHistoryBufferManager(PINIT_ONCE InitOnce, PVOID Paramete
 {
   _RTL_CRITICAL_SECTION *v3; // rax
   _RTL_CRITICAL_SECTION *v4; // rbx
-  BOOL v5; // ebx
+  _BOOL8 v5; // rbx
   _RTL_CRITICAL_SECTION *v7; // [rsp+48h] [rbp+20h] BYREF
 
   v7 = 0LL;

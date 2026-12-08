@@ -44,7 +44,7 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   }
   v3 = (char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160;
   v4 = (volatile __int64 *)*((_QWORD *)v3 + 1);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v5 = (_QWORD *)_InterlockedExchange64(v4, (__int64)v3);
     if ( v5 )
@@ -62,7 +62,7 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   }
   ObfReferenceObjectWithTag(DeviceObject, 'tlfD');
   v7 = (volatile signed __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(v7);
     v8 = (__int64)*v7;

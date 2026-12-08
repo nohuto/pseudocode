@@ -15,11 +15,11 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
   bool v2; // cf
   bool v3; // zf
   _NDIS_M_DRIVER_BLOCK *DriverHandle; // rdx
-  struct _NDIS_MINIPORT_BLOCK *MiniportAdapterContext; // rcx
+  void *MiniportAdapterContext; // rcx
   void (__fastcall *ReturnPacketHandler)(void *, _NDIS_PACKET *); // rax
   void (__fastcall *CancelSendPacketsHandler)(void *, void *); // rcx
   NDIS_NBL_TRACKER_HANDLE__ *NblTracker; // rax
-  struct _NDIS_MINIPORT_BLOCK *v9; // rdx
+  void *v9; // rdx
   void (__fastcall *ReturnNetBufferListsHandler)(void *, _NET_BUFFER_LIST *, unsigned int); // rax
   _NDIS_OPEN_BLOCK *i; // rdi
 
@@ -42,13 +42,13 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
   {
     v3 = a1->Ndis6ProtocolsBound == 1;
     DriverHandle = a1->DriverHandle;
-    MiniportAdapterContext = (struct _NDIS_MINIPORT_BLOCK *)a1->MiniportAdapterContext;
+    MiniportAdapterContext = a1->MiniportAdapterContext;
     a1->MiniportReturnPacketHandler = DriverHandle->MiniportCharacteristics.Ndis50Chars.ReturnPacketHandler;
     a1->MiniportReturnPacketContext = MiniportAdapterContext;
     if ( v3 || a1->HighestFilter )
     {
       MiniportAdapterContext = a1;
-      ReturnPacketHandler = ndisSynchReturnPacketsForTranslation;
+      ReturnPacketHandler = (void (__fastcall *)(void *, _NDIS_PACKET *))ndisSynchReturnPacketsForTranslation;
     }
     else
     {
@@ -76,9 +76,9 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
   else
   {
     a1->SynchronousReturnPacketContext = a1;
-    a1->SynchronousReturnPacketHandler = ndisSynchReturnPacketsForTranslation;
+    a1->SynchronousReturnPacketHandler = (void (__fastcall *)(void *, _NDIS_PACKET *))ndisSynchReturnPacketsForTranslation;
     a1->NoFilter.CancelSendContext = a1;
-    a1->NoFilter.CancelSendHandler = ndisMCancelSendNetBufferListsOnMiniport;
+    a1->NoFilter.CancelSendHandler = (void (__fastcall *)(void *, void *))ndisMCancelSendNetBufferListsOnMiniport;
     a1->NoFilter.SendNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int))ndisMSendNBLToMiniport;
     a1->NoFilter.SendNetBufferListsTracker = a1->NblTracker;
     a1->NoFilter.SendNetBufferListsContext = a1;
@@ -90,7 +90,7 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
     }
     else if ( (mem::ReadNoFence<unsigned long,void>(&a1->Flags) & 0x80u) == 0LL )
     {
-      v9 = (struct _NDIS_MINIPORT_BLOCK *)a1->MiniportAdapterContext;
+      v9 = a1->MiniportAdapterContext;
       ReturnNetBufferListsHandler = a1->DriverHandle->MiniportDriverCharacteristics.ReturnNetBufferListsHandler;
     }
     else

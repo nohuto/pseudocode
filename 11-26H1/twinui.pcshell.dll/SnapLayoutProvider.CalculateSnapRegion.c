@@ -54,12 +54,12 @@ __int64 __fastcall SnapLayoutProvider::CalculateSnapRegion(__int64 a1, __int64 a
   _BYTE v31[48]; // [rsp+38h] [rbp-48h] BYREF
   volatile signed __int32 *v32; // [rsp+68h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
-  __int64 (__fastcall ***v34)(_QWORD, __int64); // [rsp+B0h] [rbp+30h] BYREF
+  RTL_SRWLOCK v34; // [rsp+B0h] [rbp+30h] BYREF
 
   tip2::start_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>>>((struct wil::details::IFailureCallback *)v30);
   v6 = *(_QWORD *)(a3 + 16);
   v7 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedIncrement(v32 + 88);
@@ -84,7 +84,7 @@ __int64 __fastcall SnapLayoutProvider::CalculateSnapRegion(__int64 a1, __int64 a
     *(_DWORD *)(a1 + 24) = 1;
   }
   v9 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedAdd(v32 + 88, 1u);
@@ -96,7 +96,7 @@ __int64 __fastcall SnapLayoutProvider::CalculateSnapRegion(__int64 a1, __int64 a
   wil::com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v34);
   v10 = *(_OWORD *)(a1 + 56);
   v11 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedAdd(v32 + 88, 1u);
@@ -108,7 +108,7 @@ __int64 __fastcall SnapLayoutProvider::CalculateSnapRegion(__int64 a1, __int64 a
   wil::com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v34);
   v12 = *(_OWORD *)(a1 + 72);
   v13 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedAdd(v32 + 88, 1u);
@@ -134,11 +134,11 @@ __int64 __fastcall SnapLayoutProvider::CalculateSnapRegion(__int64 a1, __int64 a
       *(_DWORD *)(a1 + 24) = 2;
       if ( (*(_BYTE *)(a3 + 24) & 1) == 0 )
       {
-        *(_QWORD *)(a1 + 144) = *std::chrono::steady_clock::now((__int64 *)&v34);
+        *(_QWORD *)(a1 + 144) = *std::chrono::steady_clock::now(&v34);
 LABEL_18:
         SnapLayoutProvider::CreateInitialTopScrubbingResult(a1, a2, a3);
         v17 = v32;
-        v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+        v34.Ptr = (PVOID)v32;
         if ( v32 )
         {
           _InterlockedAdd(v32 + 88, 1u);
@@ -149,7 +149,7 @@ LABEL_18:
         wil::com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)&v34);
         wil::com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v34);
         v18 = v32;
-        v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+        v34.Ptr = (PVOID)v32;
         if ( v32 )
         {
           _InterlockedAdd(v32 + 88, 1u);
@@ -160,7 +160,7 @@ LABEL_18:
         wil::com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)&v34);
         wil::com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v34);
         v19 = v32;
-        v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+        v34.Ptr = (PVOID)v32;
         if ( v32 )
         {
           _InterlockedAdd(v32 + 88, 1u);
@@ -212,8 +212,7 @@ LABEL_18:
     {
       if ( *(_DWORD *)(a3 + 32) == 2 )
       {
-        if ( 1000000LL * *(_QWORD *)(a1 + 152) >= *std::chrono::steady_clock::now((__int64 *)&v34)
-                                                - *(_QWORD *)(a1 + 144) )
+        if ( 1000000LL * *(_QWORD *)(a1 + 152) >= *std::chrono::steady_clock::now(&v34) - *(_QWORD *)(a1 + 144) )
         {
           goto LABEL_18;
         }
@@ -252,7 +251,7 @@ LABEL_30:
     a3);
 LABEL_43:
   v26 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedAdd(v32 + 88, 1u);
@@ -261,7 +260,7 @@ LABEL_43:
   *((_BYTE *)v26 + 273) = 0;
   tip2::test_data_control<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>>((volatile signed __int32 **)&v34);
   v27 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedAdd(v32 + 88, 1u);
@@ -270,7 +269,7 @@ LABEL_43:
   *(_OWORD *)(v27 + 79) = *(_OWORD *)(a2 + 4);
   tip2::test_data_control<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>>((volatile signed __int32 **)&v34);
   v28 = v32;
-  v34 = (__int64 (__fastcall ***)(_QWORD, __int64))v32;
+  v34.Ptr = (PVOID)v32;
   if ( v32 )
   {
     _InterlockedAdd(v32 + 88, 1u);

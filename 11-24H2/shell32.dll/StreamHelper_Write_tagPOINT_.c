@@ -9,7 +9,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, __int64 *a3, __int64 a4, __int64 a5)
+__int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, struct IStream *a3, __int64 a4, __int64 a5)
 {
   int v5; // esi
   int v7; // eax
@@ -35,7 +35,7 @@ __int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, __int64 *
   signed __int64 v28; // rdx
   __int16 v29; // ax
   char *v30; // rax
-  __int64 v31; // rax
+  struct IStreamVtbl *lpVtbl; // rax
   int v32; // eax
   unsigned int v33; // edi
   int v34; // eax
@@ -49,9 +49,9 @@ __int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, __int64 *
   v37 = a1;
   if ( a3 )
   {
-    v31 = *a3;
+    lpVtbl = a3->lpVtbl;
     v36 = 0;
-    v32 = (*(__int64 (__fastcall **)(__int64 *, __int64 *, __int64, int *))(v31 + 32))(a3, &v37, 8LL, &v36);
+    v32 = ((__int64 (__fastcall *)(struct IStream *, __int64 *, __int64, int *))lpVtbl->Write)(a3, &v37, 8LL, &v36);
     v33 = v32;
     if ( v32 < 0 )
     {

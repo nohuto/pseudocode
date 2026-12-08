@@ -10,7 +10,7 @@
 
 char __fastcall SepIsNgenImage(unsigned __int16 *a1)
 {
-  PESILO CurrentServerSilo; // rax
+  _EJOB *CurrentServerSilo; // rax
   __int64 v3; // rbx
   unsigned __int16 v5; // cx
   unsigned __int16 v6; // ax
@@ -19,7 +19,7 @@ char __fastcall SepIsNgenImage(unsigned __int16 *a1)
 
   *(_DWORD *)(&String1.MaximumLength + 1) = 0;
   CurrentServerSilo = PsGetCurrentServerSilo();
-  v3 = *((_QWORD *)PsGetServerSiloGlobals((__int64)CurrentServerSilo) + 97);
+  v3 = *((_QWORD *)PsGetServerSiloGlobals(CurrentServerSilo) + 97);
   if ( v3 )
   {
     if ( *(_DWORD *)v3 )

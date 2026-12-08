@@ -27,8 +27,8 @@ void lambda_f6905a9ca7d137af961aa077b7ca39b8_::operator()(__int64 a1, __int64 a2
   __int64 v11; // [rsp+60h] [rbp+8h] BYREF
   __int64 v12; // [rsp+68h] [rbp+10h] BYREF
   volatile signed __int32 *v13; // [rsp+78h] [rbp+20h] BYREF
-  va_list va; // [rsp+78h] [rbp+20h]
   va_list va1; // [rsp+80h] [rbp+28h] BYREF
+  va_list va; // [rsp+78h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

@@ -16,7 +16,7 @@ __int64 __fastcall lambda_fb5b1e4de9eb955c56debf88d48f37ba_::_lambda_fb5b1e4de9e
 {
   __int64 v7; // rcx
 
-  std::wstring::wstring(a1, a2);
+  std::wstring::wstring(a1, (_RTL_CRITICAL_SECTION *)a2);
   *(_QWORD *)(a1 + 32) = *a3;
   v7 = *a4;
   *(_QWORD *)(a1 + 40) = *a4;

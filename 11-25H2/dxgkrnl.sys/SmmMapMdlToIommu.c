@@ -25,7 +25,7 @@ __int64 __fastcall SmmMapMdlToIommu(struct SYSMM_IOMMU *a1, __int64 a2, struct _
   }
   else
   {
-    v8 = SmmIommuMapReferenced((__int64)a1, (__int64)a3);
+    v8 = SmmIommuMapReferenced((__int64)a1, a3);
   }
   v9 = v8;
   if ( v8 < 0 )

@@ -18,7 +18,7 @@ __int64 __fastcall CWinRTApplicationView::RuntimeClassInitialize(CWinRTApplicati
   int ViewId; // ebx
   __int64 v3; // rdx
   __int128 v5; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v6; // [rsp+30h] [rbp-30h] BYREF
+  struct tagRECT v6; // [rsp+30h] [rbp-30h] BYREF
   LPVOID pv[4]; // [rsp+40h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
   volatile signed __int32 *v9; // [rsp+70h] [rbp+10h] BYREF

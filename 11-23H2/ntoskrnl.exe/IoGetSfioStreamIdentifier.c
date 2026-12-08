@@ -15,6 +15,6 @@ PVOID __stdcall IoGetSfioStreamIdentifier(PFILE_OBJECT FileObject, PVOID Signatu
   {
     return 0LL;
   }
-  IopGetSetStreamIdentifier((__int64)FileObject, 0, (__int64)Signature, &v3, 0);
+  IopGetSetStreamIdentifier(FileObject, 0, (__int64)Signature, &v3, 0);
   return v3;
 }

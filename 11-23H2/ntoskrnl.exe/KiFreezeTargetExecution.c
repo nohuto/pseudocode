@@ -86,7 +86,7 @@ void __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     }
     CurrentPrcb = KeGetCurrentPrcb();
     KeSaveSupervisorState((__int64)CurrentPrcb->ExtendedSupervisorState, KeEnabledSupervisorXStateFeatures | 0x100);
-    KiStartDebugAccumulation((__int64)CurrentPrcb);
+    KiStartDebugAccumulation(CurrentPrcb);
     CurrentPrcb->IpiFrozen = 2;
     LOBYTE(v9) = 1;
     ((void (__fastcall *)(__int64, _QWORD))off_140C01B48[0])(v9, 0LL);
@@ -97,7 +97,7 @@ void __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     else
     {
       RtlCaptureContext(CurrentPrcb->Context);
-      KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v16);
+      KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v16);
     }
     v10 = (volatile signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( v10 )
@@ -115,7 +115,7 @@ void __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
         v29[2] = CurrentPrcb->Context->Rip;
         if ( (unsigned __int8)KdpReportExceptionStateChange((char *)v29, (char *)CurrentPrcb->Context, 0) != 3 )
         {
-          KiSetDebuggerOwner(KiFreezeOwner);
+          KiSetDebuggerOwner((struct _KPRCB *)KiFreezeOwner);
         }
       }
       v11 = KiFreezeStallOwner;
@@ -148,7 +148,7 @@ void __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
     }
     else
     {
-      KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+      KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
     }
     v13 = __readcr4();
     if ( (v13 & 0x20080) != 0 )
@@ -162,7 +162,7 @@ void __fastcall KiFreezeTargetExecution(__int64 a1, __int64 a2)
       __writecr3(v18);
     }
     CurrentPrcb->IpiFrozen = 0;
-    KiEndDebugAccumulation((__int64)CurrentPrcb);
+    KiEndDebugAccumulation(CurrentPrcb);
     KeRestoreSupervisorState((__int64)CurrentPrcb->ExtendedSupervisorState, KeEnabledSupervisorXStateFeatures | 0x100);
     if ( (_DWORD)KiIrqlFlags )
     {

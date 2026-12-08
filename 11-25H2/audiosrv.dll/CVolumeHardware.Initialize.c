@@ -23,7 +23,7 @@ __int64 __fastcall CVolumeHardware::Initialize(
         const unsigned __int16 *a3,
         struct IPartsList *a4)
 {
-  const WCHAR *v4; // rdi
+  const unsigned __int16 *v4; // rdi
   const WCHAR *v6; // rsi
   int v7; // r15d
   size_t v8; // rcx
@@ -47,7 +47,7 @@ __int64 __fastcall CVolumeHardware::Initialize(
   const unsigned __int16 *v27; // [rsp+58h] [rbp+8h] BYREF
   char *v28; // [rsp+60h] [rbp+10h] BYREF
   const WCHAR *v29; // [rsp+68h] [rbp+18h] BYREF
-  int *v30; // [rsp+70h] [rbp+20h] BYREF
+  CVolumeHardware *v30; // [rsp+70h] [rbp+20h] BYREF
   struct IMMDevice **v31; // [rsp+78h] [rbp+28h]
   char **v32; // [rsp+80h] [rbp+30h]
   const WCHAR *v33; // [rsp+88h] [rbp+38h] BYREF
@@ -60,7 +60,7 @@ __int64 __fastcall CVolumeHardware::Initialize(
   v27 = a3;
   v6 = 0LL;
   v28 = 0LL;
-  v30 = (int *)this;
+  v30 = this;
   v31 = &v36;
   v32 = &v28;
   v7 = lambda_d6528be83d18080742e7080a2e67d1b4_::operator()((__int64)&v30);
@@ -136,7 +136,7 @@ LABEL_14:
     {
       v34 = p_Memory;
       v35 = 16 * (unsigned __int16)Memory;
-      v30 = &Memory;
+      v30 = (CVolumeHardware *)&Memory;
       LODWORD(v31) = v18;
       if ( v28 )
       {

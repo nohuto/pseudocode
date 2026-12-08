@@ -61,7 +61,7 @@ char __fastcall LdrpLogDllStateEx2(__int64 a1, const WCHAR *a2, const WCHAR *a3,
         {
           if ( (_BYTE)v7 )
           {
-            LOBYTE(v7) = LdrpLogEtwEvent(a4, 0, 0, 0, (__int64)&v12, (__int64)&DestinationString);
+            LOBYTE(v7) = LdrpLogEtwEvent(a4, 0LL, 0, 0, &v12, &DestinationString);
             if ( v12.Buffer )
             {
               LOBYTE(v7) = RtlpSysVolFree(v12.Buffer);

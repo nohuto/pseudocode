@@ -38,11 +38,11 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AppendTo
   int v12; // eax
   winrt::hstring *ConnectionCost; // rax
   __int64 v14; // [rsp+20h] [rbp-88h] BYREF
-  volatile signed __int32 *v15; // [rsp+28h] [rbp-80h] BYREF
-  const WCHAR *v16; // [rsp+30h] [rbp-78h] BYREF
+  struct IUnknown v15; // [rsp+28h] [rbp-80h] BYREF
+  struct IUnknown v16; // [rsp+30h] [rbp-78h] BYREF
   __int64 *v17; // [rsp+38h] [rbp-70h] BYREF
   __int64 v18; // [rsp+40h] [rbp-68h]
-  __int64 *v19; // [rsp+48h] [rbp-60h] BYREF
+  struct IUnknown v19; // [rsp+48h] [rbp-60h] BYREF
   _QWORD v20[4]; // [rsp+50h] [rbp-58h] BYREF
   _BYTE v21[32]; // [rsp+70h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
@@ -70,7 +70,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AppendTo
         &v19);
       _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v23);
       v7 = winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
-             &v19,
+             (__int64 **)&v19,
              &v15);
       winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>::get(
         v7,
@@ -102,9 +102,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AppendTo
             ConnectionCost = (winrt::hstring *)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetConnectionCost(
                                                  &v23,
                                                  &v15);
-            v16 = winrt::hstring::c_str(ConnectionCost);
-            PersonalizeSettingsTelemetry::LockScreenSettingsListNewWidgetAdded<unsigned short const *>(&v16);
-            winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
+            v16.lpVtbl = (IUnknownVtbl *)winrt::hstring::c_str(ConnectionCost);
+            PersonalizeSettingsTelemetry::LockScreenSettingsListNewWidgetAdded<unsigned short const *>((const WCHAR **)&v16);
+            winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v15);
           }
           else
           {

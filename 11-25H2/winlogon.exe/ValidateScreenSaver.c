@@ -13,7 +13,7 @@
  *     WPP_SF_SD
  */
 
-__int64 __fastcall ValidateScreenSaver(struct _WLSM_GLOBAL_CONTEXT *a1, struct SCREEN_SAVER_DATA *a2)
+__int64 __fastcall ValidateScreenSaver(WPP_TRACE_CONTROL_BLOCK *a1, struct SCREEN_SAVER_DATA *a2)
 {
   struct _WLSM_GLOBAL_CONTEXT *v3; // r13
   const char *v4; // rdi
@@ -31,7 +31,7 @@ __int64 __fastcall ValidateScreenSaver(struct _WLSM_GLOBAL_CONTEXT *a1, struct S
   WCHAR Buffer; // [rsp+90h] [rbp+18h] BYREF
   char *v18; // [rsp+98h] [rbp+20h] BYREF
 
-  v3 = a1;
+  v3 = (struct _WLSM_GLOBAL_CONTEXT *)a1;
   v4 = 0LL;
   v18 = 0LL;
   FilePart = 0LL;
@@ -82,15 +82,11 @@ LABEL_5:
       if ( v13 )
       {
         a1 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xAu,
-            (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids,
-            v13);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids, v13);
         }
         goto LABEL_5;
       }
@@ -98,13 +94,13 @@ LABEL_5:
     if ( !SearchPathW(0LL, (LPCWSTR)v4, 0LL, 2u, &Buffer, &FilePart) )
     {
       v5 = 0;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         LODWORD(lpBuffer) = GetLastError();
         WPP_SF_SD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xBu,
           (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids,
           v4,
@@ -115,7 +111,7 @@ LABEL_5:
 LABEL_25:
   if ( *((_QWORD *)v3 + 4) )
   {
-    CUser::StopImpersonating(a1);
+    CUser::StopImpersonating((CUser *)a1);
   }
   if ( v4 )
   {

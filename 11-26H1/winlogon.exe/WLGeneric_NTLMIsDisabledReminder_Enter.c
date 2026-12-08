@@ -20,20 +20,20 @@ void __fastcall WLGeneric_NTLMIsDisabledReminder_Enter(struct _StateMachineCallC
   __int64 v4; // [rsp+38h] [rbp-30h] BYREF
   GUID v5; // [rsp+40h] [rbp-28h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11Bu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x11Bu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
   }
   v1 = WlRemindersDisplay(13, 0LL, 0LL, 0);
   v2 = v1;
   if ( v1
-    && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11Cu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids, v1);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11Cu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids, v1);
   }
   v5 = 0LL;
   WLGetTSActivityId(&v5);

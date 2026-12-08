@@ -36,7 +36,11 @@ __int64 __fastcall DXGPROTECTEDSESSION::QueueSignal(_EX_RUNDOWN_REF *this)
     WdLogSingleEntry0(4LL);
     WdLogGlobalForLineNumber = 1218;
     DXGPROTECTEDSESSION::AddReference((DXGPROTECTEDSESSION *)this, 0);
-    IoQueueWorkItemEx(WorkItem, DXGPROTECTEDSESSION::SignalFenceWorkItemRoutine, DelayedWorkQueue, this);
+    IoQueueWorkItemEx(
+      WorkItem,
+      (PIO_WORKITEM_ROUTINE_EX)DXGPROTECTEDSESSION::SignalFenceWorkItemRoutine,
+      DelayedWorkQueue,
+      this);
   }
   else
   {

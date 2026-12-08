@@ -12,13 +12,13 @@
 
 __int64 __fastcall CISFBand::SetSite(CISFBand *this, struct IUnknown *a2)
 {
-  __int64 *v3; // rdi
+  IUnknown *v3; // rdi
   CISFBand *v5; // rcx
   __int64 v6; // rdx
   _QWORD *v7; // rdi
   __int64 v8; // rcx
 
-  v3 = (__int64 *)((char *)this + 504);
+  v3 = (IUnknown *)((char *)this + 504);
   if ( SHIsSameObject(*((struct IUnknown **)this + 63), *((struct IUnknown **)this + 62)) )
   {
     SafeRelease<IUpdatableItemSet>(v3);
@@ -49,7 +49,7 @@ __int64 __fastcall CISFBand::SetSite(CISFBand *this, struct IUnknown *a2)
   {
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v8 + 24LL))(v8, 0LL);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 68);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 68);
   *((_DWORD *)this + 128) &= ~0x400u;
   if ( this != (CISFBand *)-544LL )
   {

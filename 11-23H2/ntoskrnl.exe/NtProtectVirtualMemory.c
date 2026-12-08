@@ -139,7 +139,7 @@ NTSTATUS NtProtectVirtualMemory(
     }
     if ( (v21->SecureState.SecureHandle & 1) != 0 )
     {
-      v22 = VslDebugProtectSecureProcessMemory((__int64)v21, (__int64)Process, &v29, &v32, NewProtection, &v28);
+      v22 = VslDebugProtectSecureProcessMemory(v21, (__int64)Process, &v29, &v32, NewProtection, &v28);
     }
     else
     {

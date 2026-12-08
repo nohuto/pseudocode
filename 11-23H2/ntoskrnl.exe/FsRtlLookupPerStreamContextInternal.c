@@ -81,7 +81,7 @@ LABEL_37:
   v10 = 0LL;
   _disable();
   AbEntrySummary = v9->AbEntrySummary;
-  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)StreamContext, (__int64)v9)) != 0 )
+  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)StreamContext, v9)) != 0 )
   {
     _BitScanForward(&v12, AbEntrySummary);
     v33 = v12;

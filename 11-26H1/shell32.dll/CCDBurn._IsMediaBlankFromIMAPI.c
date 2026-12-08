@@ -39,11 +39,11 @@ __int64 __fastcall CCDBurn::_IsMediaBlankFromIMAPI(struct IDiscFormat2Data *a1, 
       *a3 = !v11;
     }
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v14 = *a3;
     v13 = *a2;
-    WPP_SF_Ddd(*((_QWORD *)WPP_GLOBAL_Control + 2), v7, v9, v8, v13, v14);
+    WPP_SF_Ddd(WPP_GLOBAL_Control->Logger, v7, v9, v8, v13, v14);
   }
   return (unsigned int)v8;
 }

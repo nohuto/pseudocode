@@ -12,7 +12,7 @@
 
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall Windows::Internal::ServiceModuleBase::Initialize<Windows::Internal::ServiceModuleBase::SecurityPolicyEveryoneLocal,2,Windows::Internal::DefaultServerDescriptor>(
-        Windows::Internal::ServiceModuleBase *this)
+        __int64 a1)
 {
   HRESULT v2; // eax
   unsigned __int32 v3; // edi
@@ -22,11 +22,11 @@ __int64 __fastcall Windows::Internal::ServiceModuleBase::Initialize<Windows::Int
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
   wil::details::unique_storage<wil::details::resource_policy<CO_MTA_USAGE_COOKIE__ *,long (*)(CO_MTA_USAGE_COOKIE__ *),&long CoDecrementMTAUsage(CO_MTA_USAGE_COOKIE__ *),wistd::integral_constant<unsigned __int64,0>,CO_MTA_USAGE_COOKIE__ *,CO_MTA_USAGE_COOKIE__ *,0,std::nullptr_t>>::reset(
-    (CO_MTA_USAGE_COOKIE *)this + 1,
+    (CO_MTA_USAGE_COOKIE *)(a1 + 8),
     0LL);
-  v2 = CoIncrementMTAUsage((CO_MTA_USAGE_COOKIE *)this + 1);
+  v2 = CoIncrementMTAUsage((CO_MTA_USAGE_COOKIE *)(a1 + 8));
   v3 = v2;
-  *((_DWORD *)this + 4) = v2;
+  *(_DWORD *)(a1 + 16) = v2;
   if ( v2 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -34,10 +34,10 @@ __int64 __fastcall Windows::Internal::ServiceModuleBase::Initialize<Windows::Int
       99LL,
       (__int64)"onecore\\internal\\com\\inc\\ComServiceHelper.h",
       (const char *)(unsigned int)v2);
-    Windows::Internal::ServiceModuleBase::Uninitialize(this);
+    Windows::Internal::ServiceModuleBase::Uninitialize((Windows::Internal::ServiceModuleBase *)a1);
     return v3;
   }
-  v5 = (*(__int64 (__fastcall **)(Windows::Internal::ServiceModuleBase *))(*(_QWORD *)this + 32LL))(this);
+  v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 32LL))(a1);
   v3 = v5;
   if ( v5 < 0 )
   {
@@ -46,18 +46,18 @@ __int64 __fastcall Windows::Internal::ServiceModuleBase::Initialize<Windows::Int
       123LL,
       (__int64)"onecore\\internal\\com\\inc\\ComServiceHelper.h",
       (const char *)(unsigned int)v5);
-    Windows::Internal::ServiceModuleBase::Uninitialize(this);
+    Windows::Internal::ServiceModuleBase::Uninitialize((Windows::Internal::ServiceModuleBase *)a1);
     return v3;
   }
-  (*(void (__fastcall **)(Windows::Internal::ServiceModuleBase *))(*(_QWORD *)this + 16LL))(this);
-  *((_BYTE *)this + 20) = 1;
-  Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)this + 3);
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 16LL))(a1);
+  *(_BYTE *)(a1 + 20) = 1;
+  Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)(a1 + 24));
   Instance = CoCreateInstance(
                &CLSID_ContextSwitcher,
                0LL,
                1u,
                &GUID_000001da_0000_0000_c000_000000000046,
-               (LPVOID *)this + 3);
+               (LPVOID *)(a1 + 24));
   v3 = Instance;
   if ( Instance < 0 )
   {
@@ -66,13 +66,13 @@ __int64 __fastcall Windows::Internal::ServiceModuleBase::Initialize<Windows::Int
       141LL,
       (__int64)"onecore\\internal\\com\\inc\\ComServiceHelper.h",
       (const char *)(unsigned int)Instance);
-    Windows::Internal::ServiceModuleBase::Uninitialize(this);
+    Windows::Internal::ServiceModuleBase::Uninitialize((Windows::Internal::ServiceModuleBase *)a1);
     return v3;
   }
-  v7 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall *)(struct tagComCallData *), Windows::Internal::ServiceModuleBase *, GUID *, int, _QWORD))(**((_QWORD **)this + 3) + 24LL))(
-         *((_QWORD *)this + 3),
+  v7 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall *)(struct tagComCallData *), __int64, GUID *, int, _QWORD))(**(_QWORD **)(a1 + 24) + 24LL))(
+         *(_QWORD *)(a1 + 24),
          Windows::Internal::ServiceModuleBase::ConnectCallbackThunk,
-         this,
+         a1,
          &IID_IContextCallback,
          5,
          0LL);
@@ -84,7 +84,7 @@ __int64 __fastcall Windows::Internal::ServiceModuleBase::Initialize<Windows::Int
       144LL,
       (__int64)"onecore\\internal\\com\\inc\\ComServiceHelper.h",
       (const char *)(unsigned int)v7);
-    Windows::Internal::ServiceModuleBase::Uninitialize(this);
+    Windows::Internal::ServiceModuleBase::Uninitialize((Windows::Internal::ServiceModuleBase *)a1);
     return v3;
   }
   return 0LL;

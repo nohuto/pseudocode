@@ -12,7 +12,7 @@ void __fastcall ST_STORE<SM_TRAITS>::StLazyWorkMgrResetIdle(__int64 a1)
 {
   __int64 v1; // rbx
   unsigned __int64 UnbiasedInterruptTime; // rax
-  __int64 v3; // r11
+  unsigned __int64 v3; // r11
 
   v1 = *(_QWORD *)(a1 + 184);
   *(_QWORD *)(a1 + 184) = 0LL;

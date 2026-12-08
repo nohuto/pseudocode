@@ -13,8 +13,8 @@ NTSTATUS __fastcall RaidAdapterQueryPowerIrp(__int64 a1, _IRP *a2, __int64 a3)
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int Options; // ebp
   const char *v7; // r14
-  int SystemPowerIrp; // eax
-  int v9; // edi
+  NTSTATUS SystemPowerIrp; // eax
+  NTSTATUS v9; // edi
   const char *v11; // rax
   _IO_STACK_LOCATION *v12; // rax
 
@@ -44,7 +44,7 @@ NTSTATUS __fastcall RaidAdapterQueryPowerIrp(__int64 a1, _IRP *a2, __int64 a3)
   }
   if ( !Options )
   {
-    SystemPowerIrp = RaidAdapterQuerySystemPowerIrp(a1, (__int64)a2);
+    SystemPowerIrp = RaidAdapterQuerySystemPowerIrp(a1, a2);
 LABEL_5:
     v9 = SystemPowerIrp;
     goto LABEL_6;
@@ -60,7 +60,7 @@ LABEL_5:
     SystemPowerIrp = PoCallDriver(*(PDEVICE_OBJECT *)(a1 + 24), a2);
     goto LABEL_5;
   }
-  v9 = -1073741823;
+  v9 = STATUS_UNSUCCESSFUL;
 LABEL_6:
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0

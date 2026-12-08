@@ -26,7 +26,7 @@
 
 void __fastcall TxfPrepareToMoveAttribute(_LIST_ENTRY *a1, __int64 a2, __int64 a3, int **a4, int a5)
 {
-  unsigned int *v9; // rsi
+  int *v9; // rsi
   __int16 *v10; // rax
   __int64 v11; // rdi
   __int64 *v12; // rsi
@@ -49,7 +49,7 @@ void __fastcall TxfPrepareToMoveAttribute(_LIST_ENTRY *a1, __int64 a2, __int64 a
 
   v22 = 0LL;
   v24 = *a4;
-  v9 = (unsigned int *)v24;
+  v9 = v24;
   memset(v28, 0, 0x58uLL);
   v22.Buffer = (PWCH)((char *)v9 + *((unsigned __int16 *)v9 + 5));
   v22.Length = 2 * *((unsigned __int8 *)v24 + 9);
@@ -83,23 +83,25 @@ void __fastcall TxfPrepareToMoveAttribute(_LIST_ENTRY *a1, __int64 a2, __int64 a
         NtfsRaiseStatusInternal((__int64)a1, 0xC000001B, 0LL, 0LL, 2644514LL);
       }
       _InterlockedDecrement((volatile signed __int32 *)(v11 + 212));
-      v9 = (unsigned int *)v24;
+      v9 = v24;
     }
   }
-  if ( NtfsLookupInFileRecord(a1, a3, (_DWORD *)(a3 + 8), *v9, &v22, 0LL, 0, 0LL, 0, (__int64)v28) )
+  if ( NtfsLookupInFileRecord(a1, a3, (_DWORD *)(a3 + 8), (unsigned int)*v9, &v22, 0LL, 0, 0LL, 0, (__int64)v28) )
   {
     v14 = v28[0];
     v26 = v28[0];
     v15 = *((_BYTE *)v9 + 8);
     v16 = *(_BYTE *)(v28[0] + 8);
     if ( (v15 == 0) != (v16 == 0)
-      || !v16 && v9[1] + *(_DWORD *)(v28[1] + 24) - *(_DWORD *)(v28[0] + 4) > *(_DWORD *)(*(_QWORD *)(a3 + 96) + 360LL) )
+      || !v16
+      && (unsigned int)(v9[1] + *(_DWORD *)(v28[1] + 24) - *(_DWORD *)(v28[0] + 4)) > *(_DWORD *)(*(_QWORD *)(a3 + 96)
+                                                                                                + 360LL) )
     {
       if ( !v15 )
       {
         NtfsConvertToNonresident((__int64)a1, a2, (__int64)v9, 1, a4);
-        v9 = (unsigned int *)*a4;
-        v24 = (int *)v9;
+        v9 = *a4;
+        v24 = v9;
         v22.Buffer = (PWCH)((char *)v9 + *((unsigned __int16 *)v9 + 5));
         v22.Length = 2 * *((unsigned __int8 *)v9 + 9);
         v22.MaximumLength = v22.Length;
@@ -133,7 +135,7 @@ void __fastcall TxfPrepareToMoveAttribute(_LIST_ENTRY *a1, __int64 a2, __int64 a
           NtfsRaiseStatusInternal((__int64)a1, 0xC000001B, 0LL, 0LL, 2644645LL);
         }
         _InterlockedDecrement((volatile signed __int32 *)v18 + 53);
-        v9 = (unsigned int *)v24;
+        v9 = v24;
         v18 = v25;
       }
     }

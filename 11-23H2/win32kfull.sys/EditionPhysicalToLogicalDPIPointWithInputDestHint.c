@@ -21,10 +21,7 @@ struct tagPOINT __fastcall EditionPhysicalToLogicalDPIPointWithInputDestHint(
   v8 = a2;
   if ( *(_DWORD *)(a4 + 92) == 2 && (v6 = *(const struct tagWND **)(a4 + 80)) != 0LL )
   {
-    if ( !(unsigned int)TransformVectorWithInputTargetPrecedence(
-                          *(const struct tagWND **)(a4 + 80),
-                          (int *)&v8,
-                          (int *)a3) )
+    if ( !(unsigned int)TransformVectorWithInputTargetPrecedence(*(const struct tagWND **)(a4 + 80), &v8, (int *)a3) )
     {
       PhysicalToLogicalDPIPointWithHitTest(&v8, &v8, a3, v6);
     }

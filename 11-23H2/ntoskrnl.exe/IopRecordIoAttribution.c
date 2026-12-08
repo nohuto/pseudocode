@@ -9,15 +9,15 @@
  *     KxReleaseQueuedSpinLock
  */
 
-__int64 __fastcall IopRecordIoAttribution(KSPIN_LOCK *a1, __int64 a2, char a3)
+__int64 __fastcall IopRecordIoAttribution(KSPIN_LOCK *a1, IO_ATTRIBUTION_INFORMATION *a2, char a3)
 {
   int v5; // r8d
-  int v6; // eax
-  _QWORD *v8; // rbx
-  KSPIN_LOCK v9; // rsi
-  KSPIN_LOCK v10; // r13
-  KSPIN_LOCK v11; // r15
-  KSPIN_LOCK v12; // rcx
+  ULONG AllFlags; // eax
+  KSPIN_LOCK *v8; // rbx
+  ULONGLONG CurrentTime; // rsi
+  ULONGLONG v10; // r13
+  ULONGLONG v11; // r15
+  ULONGLONG ServiceStartTime; // rcx
   KSPIN_LOCK v13; // rcx
   KSPIN_LOCK v14; // rax
   unsigned int v15; // ebx
@@ -31,12 +31,12 @@ __int64 __fastcall IopRecordIoAttribution(KSPIN_LOCK *a1, __int64 a2, char a3)
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   v5 = 0;
-  v6 = *(_DWORD *)(a2 + 4);
-  if ( (unsigned __int8)v6 == 3 )
+  AllFlags = a2->Flags.AllFlags;
+  if ( (unsigned __int8)AllFlags == 3 )
   {
     v8 = a1 + 10;
   }
-  else if ( (unsigned __int8)v6 == 4 )
+  else if ( (unsigned __int8)AllFlags == 4 )
   {
     v8 = a1 + 15;
   }
@@ -56,7 +56,7 @@ __int64 __fastcall IopRecordIoAttribution(KSPIN_LOCK *a1, __int64 a2, char a3)
       }
     }
   }
-  v9 = *(_QWORD *)(a2 + 24);
+  CurrentTime = a2->CurrentTime;
   v10 = 0LL;
   v11 = 0LL;
   if ( (a3 & 2) == 0 )
@@ -64,12 +64,12 @@ __int64 __fastcall IopRecordIoAttribution(KSPIN_LOCK *a1, __int64 a2, char a3)
     KeAcquireInStackQueuedSpinLock(a1 + 5, &LockHandle);
     v5 = 1;
   }
-  if ( (*(_DWORD *)(a2 + 4) & 0x100) != 0 )
+  if ( (a2->Flags.AllFlags & 0x100) != 0 )
   {
     v14 = a1[9];
-    if ( !v14 || v9 < a1[8] )
+    if ( !v14 || CurrentTime < a1[8] )
     {
-      a1[8] = v9;
+      a1[8] = CurrentTime;
     }
     a1[9] = v14 + 1;
     ++*v8;
@@ -81,42 +81,42 @@ __int64 __fastcall IopRecordIoAttribution(KSPIN_LOCK *a1, __int64 a2, char a3)
       --a1[9];
       --*v8;
     }
-    if ( !_bittest((const signed __int32 *)(a2 + 4), 9u) )
+    if ( !_bittest((const signed __int32 *)&a2->Flags, 9u) )
     {
-      v12 = a1[6];
-      if ( v12 <= *(_QWORD *)(a2 + 16) )
+      ServiceStartTime = a1[6];
+      if ( ServiceStartTime <= a2->ServiceStartTime )
       {
-        v12 = *(_QWORD *)(a2 + 16);
+        ServiceStartTime = a2->ServiceStartTime;
       }
-      if ( v9 >= v12 )
+      if ( CurrentTime >= ServiceStartTime )
       {
-        a1[6] = v9;
-        v10 = v9 - v12;
+        a1[6] = CurrentTime;
+        v10 = CurrentTime - ServiceStartTime;
       }
-      v9 = *(_QWORD *)(a2 + 16);
+      CurrentTime = a2->ServiceStartTime;
     }
     v13 = a1[7];
     if ( v13 <= a1[8] )
     {
       v13 = a1[8];
     }
-    if ( v9 >= v13 )
+    if ( CurrentTime >= v13 )
     {
-      a1[7] = v9;
-      v11 = v9 - v13;
+      a1[7] = CurrentTime;
+      v11 = CurrentTime - v13;
     }
     v8[1] += v11;
-    if ( !_bittest((const signed __int32 *)(a2 + 4), 9u) )
+    if ( !_bittest((const signed __int32 *)&a2->Flags, 9u) )
     {
       v8[2] += v10;
-      v8[3] += *(unsigned int *)(a2 + 8);
-      v8[4] += (IopDiskIoAttributionBaseIoSize + *(_DWORD *)(a2 + 8) - 1) / (unsigned int)IopDiskIoAttributionBaseIoSize;
+      v8[3] += a2->Length;
+      v8[4] += (IopDiskIoAttributionBaseIoSize + a2->Length - 1) / IopDiskIoAttributionBaseIoSize;
     }
   }
   v15 = 0;
   if ( v5 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

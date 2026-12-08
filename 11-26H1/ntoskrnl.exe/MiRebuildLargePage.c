@@ -38,7 +38,7 @@ unsigned __int64 __fastcall MiRebuildLargePage(
   ULONG_PTR v11; // r8
   unsigned __int64 v12; // r15
   _DWORD *v13; // rsi
-  __int64 v14; // r13
+  ULONG_PTR v14; // r13
   char *v15; // r9
   char *v16; // rdx
   __int64 v17; // r12
@@ -72,7 +72,7 @@ unsigned __int64 __fastcall MiRebuildLargePage(
   char v46; // r8
   unsigned __int8 v47; // [rsp+78h] [rbp-90h]
   unsigned __int64 v48; // [rsp+80h] [rbp-88h] BYREF
-  unsigned int v49; // [rsp+88h] [rbp-80h] BYREF
+  _KSCHEDULING_GROUP_POLICY v49; // [rsp+88h] [rbp-80h] BYREF
   _DWORD *v50; // [rsp+90h] [rbp-78h]
   unsigned __int64 v51; // [rsp+98h] [rbp-70h]
   unsigned int v52; // [rsp+A0h] [rbp-68h]
@@ -134,7 +134,7 @@ LABEL_8:
 LABEL_9:
     if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 1) == 0 )
     {
-      v49 = 0;
+      v49.Value = 0;
       memset_0(&v61, 0, 0x40uLL);
       LODWORD(v17) = *v13;
       v18 = (unsigned int)*v13;
@@ -259,7 +259,7 @@ LABEL_16:
               {
                 KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
               }
-              v49 = 0;
+              v49.Value = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(v42 + 24), 0x3FuLL) )
               {
                 do

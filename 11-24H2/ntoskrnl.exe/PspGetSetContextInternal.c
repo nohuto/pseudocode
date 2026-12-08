@@ -32,7 +32,7 @@ __int64 __fastcall PspGetSetContextInternal(__int64 a1, __int64 a2, _QWORD *a3)
   ULONG v9; // r12d
   _QWORD *i; // rdi
   __int64 TrapFrame; // rdi
-  DWORD64 Rip; // rbx
+  unsigned __int64 Rip; // rbx
   _IMAGE_RUNTIME_FUNCTION_ENTRY *v13; // rax
   int v14; // r12d
   int SetSecureContext; // eax
@@ -147,7 +147,7 @@ LABEL_37:
           }
           goto LABEL_36;
         }
-        v13 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)RtlpLookupFunctionEntryForStackWalks(Rip, ImageBase);
+        v13 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)RtlpLookupFunctionEntryForStackWalks(Rip, (__int64)ImageBase);
         if ( !ImageBase[1] )
         {
           goto LABEL_36;
@@ -216,7 +216,7 @@ LABEL_14:
     if ( CurrentThread[1].WaitBlock[3].Thread && *(_BYTE *)(a1 + 88) == 1 )
     {
       v21 = *(_CONTEXT **)(a1 + 120);
-      PspGetContext(TrapFrame, (__int64)ContextPointers, (__int64)v21);
+      PspGetContext(TrapFrame, ContextPointers, (__int64)v21);
       if ( (CurrentThread->Header.Reserved1 & 8) != 0 )
       {
         RtlCopyContext(v21, v21->ContextFlags, (PCONTEXT)CurrentThread[1].WaitBlock[3].Thread);
@@ -224,7 +224,7 @@ LABEL_14:
     }
     else
     {
-      PspGetContext(TrapFrame, (__int64)ContextPointers, *(_QWORD *)(a1 + 120));
+      PspGetContext(TrapFrame, ContextPointers, *(_QWORD *)(a1 + 120));
     }
     goto LABEL_18;
   }
@@ -280,7 +280,7 @@ LABEL_26:
     }
     else
     {
-      PspSetContext(TrapFrame, (__int64)ContextPointers, *(_QWORD *)(a1 + 120), v18);
+      PspSetContext(TrapFrame, ContextPointers, *(_QWORD *)(a1 + 120), v18);
     }
 LABEL_18:
     v3 = v23;

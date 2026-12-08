@@ -46,7 +46,7 @@ __int64 __fastcall TxfFsctlGetTransactedVersion(__int64 a1, __int64 a2, unsigned
     v10 = *(_QWORD *)(a2 + 24);
     v31 = v10;
     v11 = *(_QWORD *)(a2 + 32);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(v10 + 184), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v10 + 184), 0LL, 0);
     v12 = *(_QWORD *)(v11 + 80);
     if ( v12 && *(int *)(v11 + 4) >= 0 && *(_QWORD *)(v12 + 56) )
     {
@@ -62,7 +62,7 @@ __int64 __fastcall TxfFsctlGetTransactedVersion(__int64 a1, __int64 a2, unsigned
         }
         goto LABEL_43;
       }
-      v8 = TxfSetupTransactionContextFromCcb(a1, a2, 0, 0, 0LL);
+      v8 = TxfSetupTransactionContextFromCcb(a1, (PFILE_OBJECT)a2, 0, 0, 0LL);
       if ( v8 < 0 )
       {
 LABEL_43:

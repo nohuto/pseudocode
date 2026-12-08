@@ -32,7 +32,7 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
       qword_1804DBAB8 = (__int64)&WPP_ThisDir_CTLGUID_MTCUILIB;
       qword_1804DBAC0 = (__int64)&WPP_ThisDir_CTLGUID_BACKSTACKMUSICPLAYLIB;
       qword_1804DBAC8 = (__int64)&WPP_ThisDir_CTLGUID_NOWPLAYINGSESSIONMANAGER;
-      WPP_GLOBAL_Control = &WPP_MAIN_CB;
+      WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
       WppInitUm();
       McGenEventRegister_EventRegister(
         &MICROSOFT_TWINUI_PUBLISHER,

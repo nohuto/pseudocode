@@ -35,9 +35,7 @@ void __fastcall ApplicationFlyoutView::Hide__ResumeCoro_1(__int64 a1)
     case 5:
       goto LABEL_9;
     case 2:
-      *(_QWORD *)(a1 + 16) = Utils::FindWindowByPropertyName(
-                               (Utils *)L"MeetAndChatFlyout",
-                               (const unsigned __int16 *)&_ImageBase);
+      *(_QWORD *)(a1 + 16) = Utils::FindWindowByPropertyName((Utils *)L"MeetAndChatFlyout", &_ImageBase.e_magic);
       *(_BYTE *)(a1 + 24) = 0;
       *(_QWORD *)(a1 + 80) = a1 - 96;
       *(_QWORD *)(a1 + 64) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(

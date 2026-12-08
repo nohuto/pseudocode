@@ -68,7 +68,7 @@ __int64 __fastcall winrt::immersive_shell_component::ShutdownServices(RTL_SRWLOC
     {
       if ( *(_QWORD *)v9 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v7 - 2);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v7 - 2);
       }
       *(_QWORD *)v9 = 0LL;
     }

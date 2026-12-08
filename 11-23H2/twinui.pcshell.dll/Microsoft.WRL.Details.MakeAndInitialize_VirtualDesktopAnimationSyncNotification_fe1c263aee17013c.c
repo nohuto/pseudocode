@@ -23,7 +23,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopAnim
   int v10; // edi
   VirtualDesktopAnimationSyncNotificationInstance *v11; // rbx
   volatile int *v12; // rdx
-  _DWORD *v13; // rcx
+  GUID *v13; // rcx
 
   *a1 = 0LL;
   v9 = (VirtualDesktopAnimationSyncNotificationInstance *)operator new(

@@ -184,7 +184,7 @@ LABEL_20:
         wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v30);
         v17 = CD3DDevice::CreateRenderTargetBitmap(
                 (__int64)this,
-                (__int64 *)v31,
+                v31,
                 *((_DWORD *)a4 + 1),
                 *((_DWORD *)a4 + 2),
                 *((_DWORD *)a5 + 2),

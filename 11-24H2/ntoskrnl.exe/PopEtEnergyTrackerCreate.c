@@ -27,7 +27,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
   unsigned __int64 v10; // rcx
   unsigned __int64 UnbiasedInterruptTime; // rax
   unsigned __int64 *v12; // rcx
-  __int64 v13; // rcx
+  UNICODE_STRING *v13; // rcx
   _QWORD *v14; // rax
   int v15; // esi
   int v17; // [rsp+20h] [rbp-49h]
@@ -65,7 +65,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
       v23 = v6 ? 0 : 0x200;
       inserted = ObCreateObjectEx(
                    0,
-                   *(_DWORD **)(PopEtGlobals + 32),
+                   *(POBJECT_TYPE *)(PopEtGlobals + 32),
                    (__int64)v20,
                    KeGetCurrentThread()->PreviousMode,
                    v17,
@@ -110,7 +110,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
         *((_DWORD *)v9 + 151) = UnbiasedInterruptTime / 0x2710;
         *((_DWORD *)v9 + 152) = 1;
         PopAcquireRwLockExclusive(v12);
-        v13 = PopEtGlobals;
+        v13 = (UNICODE_STRING *)PopEtGlobals;
         v14 = *(_QWORD **)(PopEtGlobals + 8);
         if ( *v14 != PopEtGlobals )
         {
@@ -119,8 +119,8 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
         *v9 = PopEtGlobals;
         v9[1] = v14;
         *v14 = v9;
-        *(_QWORD *)(v13 + 8) = v9;
-        PopReleaseRwLock((signed __int64 *)(v13 + 16));
+        v13->Buffer = (wchar_t *)v9;
+        PopReleaseRwLock(v13 + 1);
         v18 = 1uLL;
         v19 = (unsigned __int64)v9;
         inserted = (unsigned int)PsEnumProcesses(PopEtProcessEnumSnapshotCallback, (__int64)&v18);
@@ -132,7 +132,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
           {
             *((_DWORD *)v9 + 161) &= ~1u;
           }
-          PopReleaseRwLock(v9 + 2);
+          PopReleaseRwLock((UNICODE_STRING *)v9 + 1);
           if ( v15 )
           {
             inserted = -1073741670;

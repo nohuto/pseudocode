@@ -737,7 +737,7 @@ RmgrSrv_RmReleaseResources	0x3AB20	.text	RmgrSrv_RmReleaseResources.c	b9a4453eaf
 ?RmpCommitValuesAdd@@YAJ_K0PEA_K@Z	0x3C560	.text	RmpCommitValuesAdd.c	68225c2193373e26
 ?RmpActivityHostQueryCommit@@YAJPEAU_RM_ACTIVITY_HOST@@PEA_K11@Z	0x3C590	.text	RmpActivityHostQueryCommit.c	69fef693fa267d34
 ?RmpActivityHostQueryCommitDebt@@YAJPEAU_RM_ACTIVITY_HOST@@PEA_K@Z	0x3C740	.text	RmpActivityHostQueryCommitDebt.c	bbfcc877927a1555
-?QueryCurrentMemoryUsage@ModernResourceEnforcer@@QEAAJPEBGPEAT_RM_SID@@KK_KKPEA_K3@Z	0x3C790	.text	ModernResourceEnforcer.QueryCurrentMemoryUsage.c	f8f315e80422c12c
+?QueryCurrentMemoryUsage@ModernResourceEnforcer@@QEAAJPEBGPEAT_RM_SID@@KK_KKPEA_K3@Z	0x3C790	.text	ModernResourceEnforcer.QueryCurrentMemoryUsage.c	874c6a2b65eb73be
 ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$03@@U1@U1@U1@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$03@@3333@Z	0x3C888	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_871985b85a93e29e.c	662c71fe0a8ad2ab
 ?HampDepGroupAddDependency@@YAJPEAU_RM_HAM_ACTIVITY_HOST@@0PEAU_HAM_ADD_DEPENDENCY_PARAMETERS@@PEAPEAU_HAM_HOST_DEPENDENCY@@PEAPEAU_HAM_DEPENDENCY_GROUP@@@Z	0x3C984	.text	HampDepGroupAddDependency.c	457343d24f51f882
 ?HampDepGroupFindDepLink@@YAPEAU_HAM_DEPENDENCY_LINK@@PEAU_HAM_DEPENDENCY_GROUP@@PEAU_HAM_DEPENDENCY_LINK_ID@@@Z	0x3CC30	.text	HampDepGroupFindDepLink.c	84d95905528aa28d
@@ -803,7 +803,7 @@ HamRpcSrvSessionStateLogoffSession	0x3EB40	.text	HamRpcSrvSessionStateLogoffSess
 ?HampHostIdStoreAcquireLockExclusive@@YAXPEAU_HAM_HOSTID_STORE@@@Z	0x3F0FC	.text	HampHostIdStoreAcquireLockExclusive.c	1fdba3009ae771f5
 ?HampHostSnapshotCleanup@@YAXPEAU_HAM_HOST_SNAPSHOT@@@Z	0x3F144	.text	HampHostSnapshotCleanup.c	d1fb9dca4553b071
 ?HampHostIdStoreEnumerateMatchingEntries@@YAXPEAU_HAM_HOSTID_STORE@@PEAKPEAT_RM_SID@@PEAU_RM_PSM_KEY@@P6AKPEAU_HAM_HOSTID_ENTRY@@PEAX@Z5@Z	0x3F1D4	.text	HampHostIdStoreEnumerateMatchingEntries.c	62572128f8c37cc4
-?HampHostSnapshotTerminate@@YAXPEAU_HAM_HOST_SNAPSHOT@@W4_HAM_TERMINATE_TYPE@@W4_HAM_TERMINATE_REASON@@PEAU_HAM_CLIENT_CONTEXT@@KK@Z	0x3F2DC	.text	HampHostSnapshotTerminate.c	971f99be9c705943
+?HampHostSnapshotTerminate@@YAXPEAU_HAM_HOST_SNAPSHOT@@W4_HAM_TERMINATE_TYPE@@W4_HAM_TERMINATE_REASON@@PEAU_HAM_CLIENT_CONTEXT@@KK@Z	0x3F2DC	.text	HampHostSnapshotTerminate.c	49594c83f9427468
 ?HampHostSnapshotGetNext@@YAPEAU_HAM_TERMINATION_HOST_BLOCK@@PEAU_HAM_HOST_SNAPSHOT@@@Z	0x3F51C	.text	HampHostSnapshotGetNext.c	c76e406ad4bdfef1
 CrmStateMonitorPostResumeUsageCallback	0x3F540	.text	CrmStateMonitorPostResumeUsageCallback.c	e6c6f894df70956b
 CemRcTableGetNext	0x3F6C0	.text	CemRcTableGetNext.c	6d717a29f15b1170
@@ -1282,7 +1282,7 @@ HamRpcSrvServicingQueryPackageStateEx	0x4D690	.text	HamRpcSrvServicingQueryPacka
 ?HampClientGetNext@@YAPEAU_HAM_CLIENT_CONTEXT@@PEAU1@@Z	0x4E0D0	.text	HampClientGetNext.c	b4a11b1aa2a5db14
 ?HampClientGetNextActivity@@YAPEAU_HAM_ACTIVITY@@PEAU1@K@Z	0x4E0DC	.text	HampClientGetNextActivity.c	9b87e62ae46868c0
 ?HampClientGetPid@@YAKPEAU_HAM_CLIENT_CONTEXT@@@Z	0x4E100	.text	HampClientGetPid.c	2acbd9c7599c2b31
-?HampClientInitialize@@YAXPEAU_HOST_ACTIVITY_MANAGER@@KW4_HAM_CLIENT_TYPE@@KPEAU_HAM_LOCAL_CALLBACKS@@PEAXPEAU_HAM_CLIENT_CONNECTION_PARAMETERS@@KKPEAU_HAM_CLIENT_CONTEXT@@@Z	0x4E134	.text	HampClientInitialize.c	28d6b91ee2ec62c9
+?HampClientInitialize@@YAXPEAU_HOST_ACTIVITY_MANAGER@@KW4_HAM_CLIENT_TYPE@@KPEAU_HAM_LOCAL_CALLBACKS@@PEAXPEAU_HAM_CLIENT_CONNECTION_PARAMETERS@@KKPEAU_HAM_CLIENT_CONTEXT@@@Z	0x4E134	.text	HampClientInitialize.c	7d6605c3fd951ac2
 ?HampClientIsActive@@YAKPEAU_HAM_CLIENT_CONTEXT@@@Z	0x4E280	.text	HampClientIsActive.c	a844241086f910af
 ?HampClientQueryReconnectTimeout@@YAKXZ	0x4E2BC	.text	HampClientQueryReconnectTimeout.c	da40baaa2f82d505
 ?HampClientReleaseLockShared@@YAXPEAU_HAM_CLIENT_CONTEXT@@@Z	0x4E350	.text	HampClientReleaseLockShared.c	ba23c67d5e845fc0

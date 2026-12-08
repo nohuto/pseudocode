@@ -280,7 +280,7 @@ LABEL_24:
 LABEL_60:
       if ( (v73 & 1) != 0 )
       {
-        v14 = NtfsHandlePagingFile(a1, (__int64)v78, (__int64)v11);
+        v14 = NtfsHandlePagingFile(a1, v78, (__int64)v11);
         v67 = v14;
         if ( v14 < 0 )
         {
@@ -473,12 +473,12 @@ LABEL_116:
         }
         else
         {
-          NtfsEncryptionCreateCallback(a1, (__int64)v56, v61, *(_QWORD *)(v10 + 112), 0LL, v10, 0);
+          NtfsEncryptionCreateCallback(a1, v56, v61, *(_QWORD *)(v10 + 112), 0LL, v10, 0);
         }
       }
       goto LABEL_152;
     }
-    v72 = NtfsEffectiveMode((__int64)v78);
+    v72 = NtfsEffectiveMode(v78);
     v87 = *(_QWORD *)(v10 + 176);
     v26 = *(_BYTE *)(v87 + 19);
     v71 = 0;

@@ -46,7 +46,7 @@ PVOID __fastcall VfHandlePoolAlloc(
   SIZE_T v15; // rdx
   unsigned __int64 v17; // r14
   __int64 v18; // r12
-  ULONG_PTR v19; // r13
+  __int64 v19; // r13
   EX_POOL_PRIORITY v20; // r14d
   PSLIST_ENTRY v21; // rsi
   PVOID PoolWithTagPriority; // rax

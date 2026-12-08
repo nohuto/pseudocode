@@ -88,13 +88,13 @@ __int64 __fastcall VirtualDesktopSwitcherHost::CreateXaml(
   __int64 v17; // rdx
   CWin32ApplicationView *v18; // rsi
   CWin32ApplicationView *v19; // rdi
-  __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64 *); // rbx
+  VirtualDesktopSwitcherHost *v20; // rbx
   __int64 *v21; // r12
   HSTRING v22; // rcx
   __int64 v23; // rdx
   __int64 v24; // rcx
   CWin32ApplicationView *v25; // rsi
-  __int64 (__fastcall ***v26)(_QWORD, GUID *, __int64 *); // rdi
+  VirtualDesktopSwitcherHost *v26; // rdi
   CWin32ApplicationView *v27; // rbx
   __int64 v28; // rdx
   __int64 v29; // rcx
@@ -119,7 +119,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::CreateXaml(
   __int64 v48; // rdx
   __int64 v49; // rcx
   CWin32ApplicationView *v50; // r14
-  __int64 (__fastcall ***v51)(_QWORD, GUID *, __int64 *); // rdi
+  VirtualDesktopSwitcherHost *v51; // rdi
   CWin32ApplicationView *v52; // rbx
   CWin32ApplicationView *v53; // rbx
   struct IUnknown **v54; // rdi
@@ -144,7 +144,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::CreateXaml(
   __int64 *v73; // rax
   __int64 v74; // r8
   __int64 *v75; // rax
-  __int64 (__fastcall ***v76)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-B0h] BYREF
+  VirtualDesktopSwitcherHost *v76; // [rsp+50h] [rbp-B0h] BYREF
   const wchar_t *v77; // [rsp+58h] [rbp-A8h] BYREF
   __int128 v78; // [rsp+60h] [rbp-A0h]
   void (__fastcall ***v79)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *), void *, __int64 (__fastcall ****)(__int64, const wchar_t *, __int64 *)); // [rsp+70h] [rbp-90h] BYREF
@@ -250,7 +250,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::CreateXaml(
             v87 = v34;
             v76 = 0LL;
             v37 = Platform::String::String(v35, (Platform::Details *)v86, v36);
-            v76 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v37;
+            v76 = (VirtualDesktopSwitcherHost *)v37;
             v38 = v90 != 0;
             v39 = v92 != 0;
             v40 = *v8;
@@ -304,9 +304,9 @@ LABEL_26:
                                            (__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this
                                          + 30);
           v87 = v50;
-          v51 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>(
-                                                                       (__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this
-                                                                     + 29);
+          v51 = (VirtualDesktopSwitcherHost *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>(
+                                                (__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this
+                                              + 29);
           v76 = v51;
           v84[0] = v85[0];
           v52 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::VirtualDesktopBarElementViewModel(
@@ -322,7 +322,7 @@ LABEL_26:
           v21 = (__int64 *)((char *)this + 176);
           __abi_winrt_ptr_assign((_QWORD *)this + 22, (__int64)v52);
           __abi_winrt_ptr_dtor(v52);
-          __abi_winrt_ptr_dtor((CWin32ApplicationView *)v51);
+          __abi_winrt_ptr_dtor(v51);
           __abi_winrt_ptr_dtor(v50);
           v22 = v45;
         }
@@ -341,9 +341,9 @@ LABEL_26:
                                              (__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this
                                            + 30);
             v87 = v25;
-            v26 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>(
-                                                                         (__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this
-                                                                       + 29);
+            v26 = (VirtualDesktopSwitcherHost *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>(
+                                                  (__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this
+                                                + 29);
             v76 = v26;
             v85[0] = v78;
             v27 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::VirtualDesktopBarElementViewModel(
@@ -356,7 +356,7 @@ LABEL_26:
             v21 = (__int64 *)((char *)this + 176);
             __abi_winrt_ptr_assign((_QWORD *)this + 22, (__int64)v27);
             __abi_winrt_ptr_dtor(v27);
-            __abi_winrt_ptr_dtor((CWin32ApplicationView *)v26);
+            __abi_winrt_ptr_dtor(v26);
             __abi_winrt_ptr_dtor(v25);
 LABEL_27:
             *(_QWORD *)&v78 = 0LL;
@@ -418,10 +418,12 @@ LABEL_27:
               v84);
             __abi_winrt_ptr_dtor(v62);
             from_cx<winrt::Windows::UI::Xaml::FrameworkElement>((winrt *)&v79, *v54);
-            v76 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this;
-            wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(&v81, &v76);
+            v76 = this;
+            wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(
+              &v81,
+              (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v76);
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)&v76,
+              (HSTRING_HEADER *)&v76,
               &v81);
             winrt::Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler__lambda_ca880a75b2c5520c482e457acf4bf272___(
               &v77,
@@ -440,7 +442,7 @@ LABEL_27:
               winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v77);
             }
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)&v76,
+              (HSTRING_HEADER *)&v76,
               &v81);
             winrt::Windows::UI::Xaml::Input::PointerEventHandler::PointerEventHandler__lambda_828944ce103634e2e050a423f7a4c10d___(
               &v77,
@@ -459,7 +461,7 @@ LABEL_27:
               winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v77);
             }
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)&v76,
+              (HSTRING_HEADER *)&v76,
               &v81);
             winrt::Windows::UI::Xaml::Input::PointerEventHandler::PointerEventHandler__lambda_070e192e9fba98d43315428c14debf7b___(
               &v77,
@@ -478,7 +480,7 @@ LABEL_27:
               winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v77);
             }
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)&v76,
+              (HSTRING_HEADER *)&v76,
               &v81);
             winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Xaml::UIElement_winrt::Windows::UI::Xaml::Input::ContextRequestedEventArgs_::TypedEventHandler_winrt::Windows::UI::Xaml::UIElement_winrt::Windows::UI::Xaml::Input::ContextRequestedEventArgs___lambda_28e2deb1c60008eafa8d487ea9ad6bb5___(
               &v77,
@@ -497,7 +499,7 @@ LABEL_27:
               winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v77);
             }
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)&v76,
+              (HSTRING_HEADER *)&v76,
               &v81);
             winrt::Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler__lambda_ec805711c79670d05ccf93f6b458b0f9___(
               &v77,
@@ -516,7 +518,7 @@ LABEL_27:
               winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v77);
             }
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)&v76,
+              (HSTRING_HEADER *)&v76,
               &v81);
             winrt::Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler__lambda_0448dd6b07ee8d154ed22029eec6a770___(
               &v77,
@@ -566,17 +568,17 @@ LABEL_27:
                                          + 29);
           v82 = v19;
           v85[0] = v78;
-          v20 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::VirtualDesktopBarElementViewModel(
-                                                                       *((__int64 *)&v78 + 1),
-                                                                       (__int64)v19,
-                                                                       (__int64)v18,
-                                                                       (void **)1,
-                                                                       (CWin32ApplicationView *)v85,
-                                                                       (__int64)v15);
+          v20 = (VirtualDesktopSwitcherHost *)WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::VirtualDesktopBarElementViewModel(
+                                                *((__int64 *)&v78 + 1),
+                                                (__int64)v19,
+                                                (__int64)v18,
+                                                (void **)1,
+                                                (CWin32ApplicationView *)v85,
+                                                (__int64)v15);
           v76 = v20;
           v21 = (__int64 *)((char *)this + 176);
           __abi_winrt_ptr_assign((_QWORD *)this + 22, (__int64)v20);
-          __abi_winrt_ptr_dtor((CWin32ApplicationView *)v20);
+          __abi_winrt_ptr_dtor(v20);
           __abi_winrt_ptr_dtor(v19);
           __abi_winrt_ptr_dtor(v18);
           v22 = (HSTRING)v15;

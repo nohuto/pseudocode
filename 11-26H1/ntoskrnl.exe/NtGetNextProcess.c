@@ -107,7 +107,7 @@ NTSTATUS NtGetNextProcess(
     {
       if ( (*(_DWORD *)(v15 + 500) & 0x4000000) == 0 )
       {
-        PspLockUnlockProcessExclusive(v15, (__int64)CurrentThread);
+        PspLockUnlockProcessExclusive(v15, CurrentThread);
         if ( (*(_DWORD *)(v15 + 500) & 0x4000000) == 0 )
         {
           goto LABEL_21;

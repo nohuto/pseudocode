@@ -86,7 +86,7 @@ char __fastcall Ipv6pAdvertiseRoute(
           v25[3] = v28 | v25[3] & 0xE7;
           v29 = IppTicksToSeconds(*(_DWORD *)(a5 + 112));
           *(_DWORD *)(v32 + 4) = _byteswap_ulong(v29);
-          CopyPrefix(v32 + 8, (char *)Address, v31, v30 - 8);
+          CopyPrefix(v32 + 8, (IN6_ADDR *)Address, v31, v30 - 8);
         }
       }
     }

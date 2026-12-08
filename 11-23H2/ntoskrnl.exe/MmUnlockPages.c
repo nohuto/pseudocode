@@ -79,7 +79,7 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   CSHORT MdlFlags; // r12
   unsigned __int64 *v2; // rbx
   unsigned __int64 v4; // r15
-  unsigned __int64 *v5; // r8
+  unsigned __int16 *v5; // r8
   int v6; // r13d
   __int64 v7; // rsi
   unsigned __int8 CurrentIrql; // r14
@@ -89,7 +89,7 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   PMDL v12; // rdi
   unsigned __int64 v13; // r15
   ULONG_PTR v14; // rbx
-  unsigned __int64 *v15; // r8
+  unsigned __int16 *v15; // r8
   unsigned __int64 v16; // rcx
   unsigned __int64 v17; // rcx
   _QWORD *v18; // rcx
@@ -130,7 +130,7 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   PMDL v53; // [rsp+A0h] [rbp+8h] BYREF
   int v54; // [rsp+A8h] [rbp+10h]
   int v55; // [rsp+B0h] [rbp+18h] BYREF
-  unsigned __int64 *v56; // [rsp+B8h] [rbp+20h]
+  unsigned __int16 *v56; // [rsp+B8h] [rbp+20h]
 
   v53 = MemoryDescriptorList;
   MdlFlags = MemoryDescriptorList->MdlFlags;
@@ -138,7 +138,7 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   Process = MemoryDescriptorList->Process;
   if ( (MdlFlags & 0x200) != 0 )
   {
-    MiRetardMdl((__int64)MemoryDescriptorList);
+    MiRetardMdl(MemoryDescriptorList);
   }
   v4 = (((LODWORD(MemoryDescriptorList->StartVa) + MemoryDescriptorList->ByteOffset) & 0xFFF)
       + (unsigned __int64)MemoryDescriptorList->ByteCount
@@ -152,7 +152,7 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   {
     MiFreeMdlTracker((ULONG_PTR)MemoryDescriptorList, v4);
   }
-  v5 = &v2[v4];
+  v5 = (unsigned __int16 *)&v2[v4];
   v6 = 1;
   v56 = v5;
   v55 = 1;
@@ -200,7 +200,7 @@ LABEL_80:
         v38 = v10;
         do
         {
-          if ( v37 == v5 )
+          if ( v37 == (unsigned __int64 *)v5 )
           {
             break;
           }
@@ -234,14 +234,14 @@ LABEL_13:
     if ( (v7 & 0x3F) != 0 || v48 >= 2u )
     {
       v5 = v56;
-      if ( v2 >= v56 )
+      if ( v2 >= (unsigned __int64 *)v56 )
       {
         break;
       }
     }
     else
     {
-      if ( v2 >= v56 )
+      if ( v2 >= (unsigned __int64 *)v56 )
       {
         break;
       }
@@ -261,7 +261,7 @@ LABEL_13:
             v42[5] &= v43;
             if ( v30 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -357,7 +357,7 @@ LABEL_78:
       }
       if ( !v15 )
       {
-        v56 = *(unsigned __int64 **)(qword_140C67488 + 8 * ((*(_QWORD *)(v14 + 40) >> 43) & 0x3FFLL));
+        v56 = *(unsigned __int16 **)(qword_140C67488 + 8 * ((*(_QWORD *)(v14 + 40) >> 43) & 0x3FFLL));
       }
       ++v20;
       if ( !v24 && (unsigned int)MiPfnShareCountIsZero(v14, 0LL) != 3 )
@@ -377,7 +377,7 @@ LABEL_34:
     v25 = (__int64)v56;
     if ( v20 )
     {
-      if ( v56 == (unsigned __int64 *)&MiSystemPartition )
+      if ( v56 == MiSystemPartition )
       {
         v28 = KeGetCurrentPrcb();
         CachedResidentAvailable = (int)v28->CachedResidentAvailable;
@@ -434,7 +434,7 @@ LABEL_35:
       v46[5] &= v47;
       if ( v30 )
       {
-        KiRemoveSystemWorkPriorityKick(v45);
+        KiRemoveSystemWorkPriorityKick((__int64)v45);
       }
     }
   }

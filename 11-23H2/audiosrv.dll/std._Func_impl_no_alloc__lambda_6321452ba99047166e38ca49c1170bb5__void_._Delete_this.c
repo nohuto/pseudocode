@@ -11,9 +11,9 @@ void __fastcall std::_Func_impl_no_alloc__lambda_6321452ba99047166e38ca49c1170bb
         _QWORD *a1,
         char a2)
 {
-  volatile signed __int32 *v4; // rcx
+  _RTL_CRITICAL_SECTION *v4; // rcx
 
-  v4 = (volatile signed __int32 *)a1[2];
+  v4 = (_RTL_CRITICAL_SECTION *)a1[2];
   if ( v4 )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v4);

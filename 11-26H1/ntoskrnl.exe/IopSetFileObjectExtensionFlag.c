@@ -11,19 +11,19 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall IopSetFileObjectExtensionFlag(__int64 a1, unsigned int a2)
+__int64 __fastcall IopSetFileObjectExtensionFlag(PFILE_OBJECT a1, unsigned int a2)
 {
-  volatile signed __int32 *Pool2; // r8
+  volatile signed __int32 *FileObjectExtension; // r8
   int v6; // esi
   __int64 *v7; // rax
 
-  Pool2 = *(volatile signed __int32 **)(a1 + 208);
-  if ( Pool2 )
+  FileObjectExtension = (volatile signed __int32 *)a1->FileObjectExtension;
+  if ( FileObjectExtension )
   {
-    if ( Pool2 != (volatile signed __int32 *)qword_140019F20 )
+    if ( FileObjectExtension != (volatile signed __int32 *)qword_140019F20 )
     {
 LABEL_3:
-      _InterlockedOr(Pool2, a2);
+      _InterlockedOr(FileObjectExtension, a2);
       return 0LL;
     }
     return (unsigned int)-1073741670;
@@ -31,8 +31,8 @@ LABEL_3:
   else
   {
     v6 = 0;
-    Pool2 = (volatile signed __int32 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x60uLL, 'EFoI');
-    if ( !Pool2 )
+    FileObjectExtension = (volatile signed __int32 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x60uLL, 'EFoI');
+    if ( !FileObjectExtension )
     {
       v7 = qword_140019F20;
       v6 = -1073741670;
@@ -40,18 +40,21 @@ LABEL_3:
       {
         v7 = 0LL;
       }
-      Pool2 = (volatile signed __int32 *)v7;
+      FileObjectExtension = (volatile signed __int32 *)v7;
     }
-    if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 208), (signed __int64)Pool2, 0LL) )
+    if ( _InterlockedCompareExchange64(
+           (volatile signed __int64 *)&a1->FileObjectExtension,
+           (signed __int64)FileObjectExtension,
+           0LL) )
     {
-      if ( Pool2 )
+      if ( FileObjectExtension )
       {
-        if ( Pool2 != (volatile signed __int32 *)qword_140019F20 )
+        if ( FileObjectExtension != (volatile signed __int32 *)qword_140019F20 )
         {
-          ExFreePoolWithTag((PVOID)Pool2, 0);
+          ExFreePoolWithTag((PVOID)FileObjectExtension, 0);
         }
       }
-      Pool2 = *(volatile signed __int32 **)(a1 + 208);
+      FileObjectExtension = (volatile signed __int32 *)a1->FileObjectExtension;
     }
     if ( v6 >= 0 )
     {

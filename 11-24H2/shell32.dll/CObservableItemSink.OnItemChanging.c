@@ -17,21 +17,21 @@ __int64 __fastcall CObservableItemSink::OnItemChanging(__int64 a1, int a2, __int
   __int64 v6; // rdi
   __int64 v7; // rbx
   unsigned int v8; // edi
-  __int64 v10; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+30h] [rbp-30h] BYREF
+  struct IShellItem v10; // [rsp+20h] [rbp-40h] BYREF
+  struct IShellItem v11; // [rsp+28h] [rbp-38h] BYREF
+  struct IShellItem v12; // [rsp+30h] [rbp-30h] BYREF
   int v13; // [rsp+38h] [rbp-28h]
-  __int64 v14; // [rsp+40h] [rbp-20h] BYREF
+  struct IShellItem v14; // [rsp+40h] [rbp-20h] BYREF
   __int64 v15; // [rsp+48h] [rbp-18h] BYREF
 
-  v11 = a1;
+  v11.lpVtbl = (struct IShellItemVtbl *)a1;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
-  v10 = a3;
+  v10.lpVtbl = (struct IShellItemVtbl *)a3;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
-  v12 = a1;
+  v12.lpVtbl = (struct IShellItemVtbl *)a1;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
   v13 = a2;
-  v14 = a3;
+  v14.lpVtbl = (struct IShellItemVtbl *)a3;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v14);
   v6 = *(_QWORD *)(a1 + 56);
   Microsoft::WRL::Details::Make_CDispatchNotification__lambda_7ef650f26fe411c1dbd48024cadbb3db_____lambda_7ef650f26fe411c1dbd48024cadbb3db__const___(
@@ -50,8 +50,8 @@ __int64 __fastcall CObservableItemSink::OnItemChanging(__int64 a1, int a2, __int
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
   }
-  lambda_7ef650f26fe411c1dbd48024cadbb3db_::__lambda_7ef650f26fe411c1dbd48024cadbb3db_(&v12);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  lambda_7ef650f26fe411c1dbd48024cadbb3db_::__lambda_7ef650f26fe411c1dbd48024cadbb3db_((__int64 *)&v12);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   return v8;
 }

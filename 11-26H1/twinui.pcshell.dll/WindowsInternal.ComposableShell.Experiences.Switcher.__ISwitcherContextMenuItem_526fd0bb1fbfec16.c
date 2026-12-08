@@ -11,14 +11,26 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitcherContextMenuItemFactory::CreateInstance(
-        __int64 a1)
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5)
 {
-  int v1; // eax
-  __int64 v2; // rbx
+  int v5; // eax
+  __int64 v6; // rbx
+  struct IUnknown *v8; // [rsp+50h] [rbp+8h] BYREF
 
-  v1 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 48LL))(a1);
-  __abi_ThrowIfFailed(v1);
-  v2 = __abi_winrt_ptr_ctor(0LL);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(0LL);
-  return v2;
+  v8 = 0LL;
+  v5 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, __int64, struct IUnknown **))(*(_QWORD *)a1 + 48LL))(
+         a1,
+         a2,
+         a3,
+         a4,
+         a5,
+         &v8);
+  __abi_ThrowIfFailed(v5);
+  v6 = __abi_winrt_ptr_ctor(v8);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
+  return v6;
 }

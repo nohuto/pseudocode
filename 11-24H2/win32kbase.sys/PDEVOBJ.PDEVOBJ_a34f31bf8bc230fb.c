@@ -52,133 +52,118 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(
 {
   __int64 v16; // rsi
   unsigned __int64 **v17; // rax
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rcx
-  __int64 v21; // rcx
-  __int64 v22; // rdx
-  struct _GDIINFO *v23; // rcx
-  int v24; // ecx
-  void *v25; // r14
-  int v26; // eax
-  unsigned __int64 v27; // rax
-  int *v28; // r8
-  int v29; // ecx
-  unsigned __int64 v30; // rcx
-  __int64 v31; // r8
-  int v32; // ecx
-  int v33; // eax
-  int v34; // edx
-  int v35; // ecx
-  signed __int32 *v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  __int64 v41; // rbx
-  __int64 v42; // rax
-  __int64 v43; // rcx
-  int (*v44)(void); // rax
-  __int64 v45; // rdx
-  __int64 v46; // rcx
-  unsigned int (__fastcall *v47)(PDEVOBJ *); // rax
-  unsigned int *v49; // rax
-  bool v50; // cc
-  int (*v51)(void); // rax
-  __int64 v52; // rdx
-  __int64 v53; // rcx
-  __int64 v54; // rdx
-  __int64 v55; // rdx
-  __int64 v56; // r8
-  __int64 v57; // rcx
-  int (*v58)(void); // rax
-  __int64 v59; // rdx
-  __int64 v60; // rcx
-  __int64 v61; // r8
-  __int64 v62; // r9
-  __int64 v63; // rdx
-  signed __int32 v64; // ett
-  __int64 v65; // r14
-  unsigned int v66; // ebx
+  HDEV v18; // rcx
+  HDEV v19; // rcx
+  __int64 v20; // rdx
+  struct _GDIINFO *v21; // rcx
+  int v22; // ecx
+  void *v23; // r14
+  int v24; // eax
+  unsigned __int64 v25; // rax
+  int *v26; // r8
+  int v27; // ecx
+  unsigned __int64 v28; // rcx
+  HDEV v29; // r8
+  int v30; // ecx
+  int v31; // eax
+  int v32; // edx
+  int v33; // ecx
+  signed __int32 *v34; // rax
+  __int64 v35; // rdx
+  unsigned __int64 v36; // rcx
+  __int64 v37; // rbx
+  HDEV v38; // rax
+  HDEV v39; // rcx
+  int (*v40)(void); // rax
+  __int64 v41; // rcx
+  unsigned int (__fastcall *v42)(PDEVOBJ *); // rax
+  unsigned int *v44; // rax
+  unsigned int v45; // r8d
+  bool v46; // cc
+  unsigned int v47; // r9d
+  int (*v48)(void); // rax
+  __int64 v49; // rcx
+  int v50; // edx
+  __int64 v51; // rdx
+  __int64 v52; // r8
+  HDEV v53; // rcx
+  int (*v54)(void); // rax
+  __int64 v55; // rcx
+  HDEV v56; // rdx
+  signed __int32 v57; // ett
+  HDEV v58; // r14
+  unsigned int v59; // ebx
+  __int64 v60; // rdx
+  __int64 v61; // rcx
+  __int64 v62; // r8
+  __int64 v63; // r9
+  __int64 v64; // rcx
+  __int64 v65; // r8
+  __int64 v66; // r9
   __int64 v67; // rdx
   __int64 v68; // rcx
-  __int64 v69; // r8
-  __int64 v70; // r9
-  __int64 v71; // rcx
-  __int64 v72; // r8
-  __int64 v73; // r9
-  __int64 v74; // rdx
-  __int64 v75; // rcx
-  __int64 v76; // rdx
-  __int64 v77; // rcx
-  __int64 v78; // r8
-  __int64 v79; // r9
-  __int64 v80; // rbx
-  void (__fastcall *v81)(_BYTE *, __int64); // rax
-  __int64 v82; // rdx
-  __int64 v83; // rcx
-  __int64 v84; // r8
-  __int64 v85; // r9
-  __int64 (__fastcall *v86)(_BYTE *, __int64); // rax
-  __int64 v87; // rdx
-  __int64 v88; // rcx
+  __int64 v69; // rdx
+  __int64 v70; // rcx
+  __int64 v71; // r8
+  __int64 v72; // r9
+  HDEV v73; // rbx
+  void (__fastcall *v74)(_BYTE *, HDEV); // rax
+  __int64 v75; // rdx
+  __int64 v76; // rcx
+  __int64 v77; // r8
+  __int64 v78; // r9
+  __int64 (__fastcall *v79)(_BYTE *, __int64); // rax
+  __int64 v80; // rdx
+  __int64 v81; // rcx
+  __int64 v82; // r8
+  __int64 v83; // r9
+  __int64 v84; // rcx
+  __int64 (__fastcall *v85)(_BYTE *, __int64); // rax
+  __int64 v86; // rcx
+  _QWORD *v87; // rax
+  __int64 v88; // rdx
   __int64 v89; // r8
-  __int64 v90; // r9
-  __int64 v91; // rdx
-  __int64 v92; // rcx
-  __int64 v93; // r8
-  __int64 v94; // r9
-  __int64 (__fastcall *v95)(_BYTE *, __int64); // rax
-  __int64 v96; // rcx
-  _QWORD *v97; // rax
-  __int64 v98; // rdx
-  __int64 v99; // r8
-  _QWORD *v100; // rax
-  __int64 (*v101)(void); // rax
-  __int64 v102; // rdx
-  __int64 v103; // r8
-  __int64 v104; // r9
-  _DWORD *v105; // rax
-  __int64 v106; // rcx
-  int (*v107)(void); // rax
-  __int64 v108; // rdx
-  __int64 v109; // rcx
-  __int64 v110; // r8
-  __int64 v111; // r9
-  unsigned int v112; // ebx
-  void (__fastcall *v113)(_QWORD); // rax
-  __int64 v114; // rcx
-  __int64 v115; // rdx
-  __int64 v116; // r8
-  int (*v117)(void); // rax
-  __int64 v118; // r8
-  __int64 v119; // r9
-  __int64 v120; // rdx
-  _OWORD *v121; // rax
-  __int128 v122; // xmm1
-  __int64 v123; // rdx
-  _OWORD *v125; // rcx
-  __int128 v126; // xmm1
-  __int64 v127; // rcx
-  int v128; // edx
-  unsigned int v129; // ecx
+  _QWORD *v90; // rax
+  __int64 (*v91)(void); // rax
+  _DWORD *v92; // rax
+  __int64 v93; // rcx
+  int (*v94)(void); // rax
+  __int64 v95; // rcx
+  unsigned int v96; // ebx
+  void (__fastcall *v97)(_QWORD); // rax
+  __int64 v98; // rcx
+  __int64 v99; // rdx
+  __int64 v100; // r8
+  int (*v101)(void); // rax
+  __int64 v102; // r8
+  __int64 v103; // r9
+  __int64 v104; // rdx
+  _OWORD *v105; // rax
+  __int128 v106; // xmm1
+  __int64 v107; // rdx
+  _OWORD *v109; // rcx
+  __int128 v110; // xmm1
+  HDEV v111; // rcx
+  int v112; // edx
+  unsigned int v113; // ecx
+  int v114; // edx
   __int64 (__fastcall *Public)(__int64, _QWORD); // rax
-  HSURF *v131; // [rsp+20h] [rbp-E0h]
-  unsigned int v132; // [rsp+28h] [rbp-D8h]
-  struct _GDIINFO *v133; // [rsp+30h] [rbp-D0h]
-  unsigned int v134; // [rsp+38h] [rbp-C8h]
-  struct tagDEVINFO *v135; // [rsp+40h] [rbp-C0h]
-  HDEV v136; // [rsp+48h] [rbp-B8h]
-  unsigned int v137; // [rsp+60h] [rbp-A0h] BYREF
-  void *v138; // [rsp+68h] [rbp-98h] BYREF
-  _ERESOURCE *v139; // [rsp+70h] [rbp-90h] BYREF
-  struct _DRVFN *v140; // [rsp+78h] [rbp-88h] BYREF
-  _ERESOURCE *v141; // [rsp+80h] [rbp-80h] BYREF
-  _QWORD v142[4]; // [rsp+88h] [rbp-78h] BYREF
-  int v143; // [rsp+A8h] [rbp-58h]
-  _BYTE v144[432]; // [rsp+B0h] [rbp-50h] BYREF
+  HSURF *v116; // [rsp+20h] [rbp-E0h]
+  unsigned int v117; // [rsp+28h] [rbp-D8h]
+  struct _GDIINFO *v118; // [rsp+30h] [rbp-D0h]
+  unsigned int v119; // [rsp+38h] [rbp-C8h]
+  struct tagDEVINFO *v120; // [rsp+40h] [rbp-C0h]
+  HDEV v121; // [rsp+48h] [rbp-B8h]
+  unsigned int v122; // [rsp+60h] [rbp-A0h] BYREF
+  void *v123; // [rsp+68h] [rbp-98h] BYREF
+  _ERESOURCE *v124; // [rsp+70h] [rbp-90h] BYREF
+  struct _DRVFN *v125; // [rsp+78h] [rbp-88h] BYREF
+  _ERESOURCE *v126; // [rsp+80h] [rbp-80h] BYREF
+  _QWORD v127[4]; // [rsp+88h] [rbp-78h] BYREF
+  int v128; // [rsp+A8h] [rbp-58h]
+  _BYTE v129[432]; // [rsp+B0h] [rbp-50h] BYREF
 
-  v138 = a7;
+  v123 = a7;
   v16 = *(_QWORD *)(W32GetSessionState(this) + 88);
   v17 = PDEV::Allocate(a10);
   *(_QWORD *)this = v17;
@@ -192,11 +177,11 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(
   *(_DWORD *)(*(_QWORD *)this + 2604LL) = a12;
   *(_DWORD *)(*(_QWORD *)this + 3544LL) = 0;
   *(_QWORD *)(*(_QWORD *)this + 24LL) = *(_QWORD *)this;
-  v20 = *(_QWORD *)this;
+  v18 = *(HDEV *)this;
   if ( *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 1776LL) + 32LL) != 6 )
   {
     *(_QWORD *)(*(_QWORD *)this + 48LL) = GreCreateSemaphoreInternal(0);
-    v20 = *(_QWORD *)this;
+    v18 = *(HDEV *)this;
     if ( !*(_QWORD *)(*(_QWORD *)this + 48LL) )
     {
       goto LABEL_44;
@@ -204,168 +189,168 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(
   }
   if ( (a11 & 1) != 0 )
   {
-    *(_DWORD *)(v20 + 2604) = 5;
+    *((_DWORD *)v18 + 651) = 5;
   }
-  v21 = *(_QWORD *)this;
-  v22 = *(_QWORD *)(*(_QWORD *)this + 1776LL);
-  if ( *(_DWORD *)(v22 + 32) == 1 && *(_DWORD *)(v21 + 2604) == 5 )
+  v19 = *(HDEV *)this;
+  v20 = *(_QWORD *)(*(_QWORD *)this + 1776LL);
+  if ( *(_DWORD *)(v20 + 32) == 1 && *((_DWORD *)v19 + 651) == 5 )
   {
-    v117 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v21, v22, v18, v19) + 24) + 1688LL);
-    if ( v117 && v117() >= 0 )
+    v101 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v19) + 24) + 1688LL);
+    if ( v101 && v101() >= 0 )
     {
-      v140 = 0LL;
-      v137 = 0;
-      PanningGetFunctionTable((__int64)&v140, (__int64)&v137, v118, v119);
-      bFillFunctionTable(v140, v137, (__int64 (**)(void))(*(_QWORD *)this + 2680LL));
+      v125 = 0LL;
+      v122 = 0;
+      PanningGetFunctionTable((__int64)&v125, (__int64)&v122, v102, v103);
+      bFillFunctionTable(v125, v122, (__int64 (**)(void))(*(_QWORD *)this + 2680LL));
     }
   }
   else
   {
-    memmove((void *)(v21 + 2680), (const void *)(v22 + 72), 0x340uLL);
+    memmove(v19 + 670, (const void *)(v20 + 72), 0x340uLL);
   }
   *(_QWORD *)(*(_QWORD *)this + 1504LL) = a5;
-  v23 = a8;
+  v21 = a8;
   if ( a8 )
   {
-    v120 = 2LL;
-    v121 = (_OWORD *)(*(_QWORD *)this + 2120LL);
+    v104 = 2LL;
+    v105 = (_OWORD *)(*(_QWORD *)this + 2120LL);
     do
     {
-      *v121 = *(_OWORD *)&v23->ulVersion;
-      v121[1] = *(_OWORD *)&v23->ulHorzRes;
-      v121[2] = *(_OWORD *)&v23->ulNumColors;
-      v121[3] = *(_OWORD *)&v23->flTextCaps;
-      v121[4] = *(_OWORD *)&v23->ulAspectX;
-      v121[5] = *(_OWORD *)&v23->yStyleStep;
-      v121[6] = *(_OWORD *)&v23->szlPhysSize.cx;
-      v121 += 8;
-      v122 = *(_OWORD *)&v23->ciDevice.Red.y;
-      v23 = (struct _GDIINFO *)((char *)v23 + 128);
-      *(v121 - 1) = v122;
-      --v120;
+      *v105 = *(_OWORD *)&v21->ulVersion;
+      v105[1] = *(_OWORD *)&v21->ulHorzRes;
+      v105[2] = *(_OWORD *)&v21->ulNumColors;
+      v105[3] = *(_OWORD *)&v21->flTextCaps;
+      v105[4] = *(_OWORD *)&v21->ulAspectX;
+      v105[5] = *(_OWORD *)&v21->yStyleStep;
+      v105[6] = *(_OWORD *)&v21->szlPhysSize.cx;
+      v105 += 8;
+      v106 = *(_OWORD *)&v21->ciDevice.Red.y;
+      v21 = (struct _GDIINFO *)((char *)v21 + 128);
+      *(v105 - 1) = v106;
+      --v104;
     }
-    while ( v120 );
-    v123 = 2LL;
-    *v121 = *(_OWORD *)&v23->ulVersion;
-    v121[1] = *(_OWORD *)&v23->ulHorzRes;
-    v121[2] = *(_OWORD *)&v23->ulNumColors;
-    v121[3] = *(_OWORD *)&v23->flTextCaps;
-    v125 = (_OWORD *)(*(_QWORD *)this + 1808LL);
+    while ( v104 );
+    v107 = 2LL;
+    *v105 = *(_OWORD *)&v21->ulVersion;
+    v105[1] = *(_OWORD *)&v21->ulHorzRes;
+    v105[2] = *(_OWORD *)&v21->ulNumColors;
+    v105[3] = *(_OWORD *)&v21->flTextCaps;
+    v109 = (_OWORD *)(*(_QWORD *)this + 1808LL);
     do
     {
-      *v125 = *(_OWORD *)a9;
-      v125[1] = *((_OWORD *)a9 + 1);
-      v125[2] = *((_OWORD *)a9 + 2);
-      v125[3] = *((_OWORD *)a9 + 3);
-      v125[4] = *((_OWORD *)a9 + 4);
-      v125[5] = *((_OWORD *)a9 + 5);
-      v125[6] = *((_OWORD *)a9 + 6);
-      v125 += 8;
-      v126 = *((_OWORD *)a9 + 7);
+      *v109 = *(_OWORD *)a9;
+      v109[1] = *((_OWORD *)a9 + 1);
+      v109[2] = *((_OWORD *)a9 + 2);
+      v109[3] = *((_OWORD *)a9 + 3);
+      v109[4] = *((_OWORD *)a9 + 4);
+      v109[5] = *((_OWORD *)a9 + 5);
+      v109[6] = *((_OWORD *)a9 + 6);
+      v109 += 8;
+      v110 = *((_OWORD *)a9 + 7);
       a9 = (struct tagDEVINFO *)((char *)a9 + 128);
-      *(v125 - 1) = v126;
-      --v123;
+      *(v109 - 1) = v110;
+      --v107;
     }
-    while ( v123 );
-    *v125 = *(_OWORD *)a9;
-    v125[1] = *((_OWORD *)a9 + 1);
-    v125[2] = *((_OWORD *)a9 + 2);
-    *((_QWORD *)v125 + 6) = *((_QWORD *)a9 + 6);
+    while ( v107 );
+    *v109 = *(_OWORD *)a9;
+    v109[1] = *((_OWORD *)a9 + 1);
+    v109[2] = *((_OWORD *)a9 + 2);
+    *((_QWORD *)v109 + 6) = *((_QWORD *)a9 + 6);
   }
   SETFLAG(a10, (volatile unsigned int *)(*(_QWORD *)this + 40LL), 0x8000);
-  if ( v24 )
+  if ( v22 )
   {
     *(_QWORD *)(*(_QWORD *)this + 1784LL) = *((_QWORD *)a2 + 6);
-    v139 = *(_ERESOURCE **)v16;
-    GreAcquireSemaphoreInternal(v139);
+    v124 = *(_ERESOURCE **)v16;
+    GreAcquireSemaphoreInternal(v124);
     GrepAcquireLockValidate<19>();
-    *(_QWORD *)(*(_QWORD *)this + 16LL) = GeneratePDEVUniqueUMPDHandle(v114);
+    *(_QWORD *)(*(_QWORD *)this + 16LL) = GeneratePDEVUniqueUMPDHandle(v98);
     **(_QWORD **)this = *(_QWORD *)(v16 + 3840);
     *(_QWORD *)(v16 + 3840) = *(_QWORD *)this;
-    SEMOBJ<19>::vUnlock(&v139, v115, v116);
+    SEMOBJ<19>::vUnlock(&v124, v99, v100);
   }
-  v143 = 0;
-  PushThreadGuardedObject(v142, (__int64)this, (__int64)PDEVOBJ::PDEVOBJ_::_2_::_lambda_1_::_lambda_invoker_cdecl_);
-  v25 = v138;
-  v136 = *(HDEV *)this;
-  v135 = (struct tagDEVINFO *)(*(_QWORD *)this + 1808LL);
-  v133 = (struct _GDIINFO *)(*(_QWORD *)this + 2120LL);
-  v131 = (HSURF *)(*(_QWORD *)this + 1456LL);
-  v143 = 1;
+  v128 = 0;
+  PushThreadGuardedObject(v127, (__int64)this, (__int64)PDEVOBJ::PDEVOBJ_::_2_::_lambda_1_::_lambda_invoker_cdecl_);
+  v23 = v123;
+  v121 = *(HDEV *)this;
+  v120 = (struct tagDEVINFO *)(*(_QWORD *)this + 1808LL);
+  v118 = (struct _GDIINFO *)(*(_QWORD *)this + 2120LL);
+  v116 = (HSURF *)(*(_QWORD *)this + 1456LL);
+  v128 = 1;
   *(_QWORD *)(*(_QWORD *)this + 1784LL) = PDEVOBJ::EnablePDEV(
                                             this,
                                             a3,
                                             a4,
-                                            (__int64)(v136 + 530),
-                                            v131,
-                                            v132,
-                                            v133,
-                                            v134,
-                                            v135,
-                                            v136,
+                                            (__int64)(v121 + 530),
+                                            v116,
+                                            v117,
+                                            v118,
+                                            v119,
+                                            v120,
+                                            v121,
                                             a6,
-                                            v138);
-  if ( v143 )
+                                            v123);
+  if ( v128 )
   {
-    PopThreadGuardedObject(v142);
-    v143 = 0;
+    PopThreadGuardedObject(v127);
+    v128 = 0;
   }
-  v20 = *(_QWORD *)this;
+  v18 = *(HDEV *)this;
   if ( !*(_QWORD *)(*(_QWORD *)this + 1784LL) )
   {
     goto LABEL_44;
   }
-  if ( *(_DWORD *)(*(_QWORD *)(v20 + 1776) + 32LL) != 6 )
+  if ( *(_DWORD *)(*((_QWORD *)v18 + 222) + 32LL) != 6 )
   {
-    v26 = *(_DWORD *)(v20 + 2128);
-    if ( v26 <= 0 )
+    v24 = *((_DWORD *)v18 + 532);
+    if ( v24 <= 0 )
     {
-      if ( v26 )
+      if ( v24 )
       {
-        LODWORD(v27) = -v26;
+        LODWORD(v25) = -v24;
       }
       else
       {
-        v27 = 25400 * (unsigned __int64)*(unsigned int *)(v20 + 2136) / 0x60;
+        v25 = 25400 * (unsigned __int64)*((unsigned int *)v18 + 534) / 0x60;
       }
     }
     else
     {
-      LODWORD(v27) = 1000 * v26;
+      LODWORD(v25) = 1000 * v24;
     }
-    *(_DWORD *)(v20 + 2128) = v27;
-    v28 = (int *)(*(_QWORD *)this + 2132LL);
-    v29 = *v28;
-    if ( *v28 <= 0 )
+    *((_DWORD *)v18 + 532) = v25;
+    v26 = (int *)(*(_QWORD *)this + 2132LL);
+    v27 = *v26;
+    if ( *v26 <= 0 )
     {
-      if ( v29 )
+      if ( v27 )
       {
-        LODWORD(v30) = -v29;
+        LODWORD(v28) = -v27;
       }
       else
       {
-        v30 = 25400 * (unsigned __int64)*(unsigned int *)(*(_QWORD *)this + 2140LL) / 0x60;
+        v28 = 25400 * (unsigned __int64)*(unsigned int *)(*(_QWORD *)this + 2140LL) / 0x60;
       }
     }
     else
     {
-      LODWORD(v30) = 1000 * v29;
+      LODWORD(v28) = 1000 * v27;
     }
-    *v28 = v30;
+    *v26 = v28;
     if ( !a10 )
     {
-      v127 = *(_QWORD *)this;
-      v128 = *(_DWORD *)(*(_QWORD *)this + 2164LL);
-      if ( *(_DWORD *)(*(_QWORD *)this + 2160LL) != v128 )
+      v111 = *(HDEV *)this;
+      v112 = *(_DWORD *)(*(_QWORD *)this + 2164LL);
+      if ( *(_DWORD *)(*(_QWORD *)this + 2160LL) != v112 )
       {
-        if ( (unsigned __int16)(*(_WORD *)(v127 + 2166) - 100) <= 0x190u )
+        if ( (unsigned __int16)(*((_WORD *)v111 + 1083) - 100) <= 0x190u )
         {
-          *(_DWORD *)(v127 + 3544) = v128;
+          *((_DWORD *)v111 + 886) = v112;
           *(_DWORD *)(*(_QWORD *)this + 2164LL) = *(_DWORD *)(*(_QWORD *)this + 2160LL);
         }
         else
         {
-          *(_DWORD *)(v127 + 2164) = 0;
+          *((_DWORD *)v111 + 541) = 0;
           *(_DWORD *)(*(_QWORD *)this + 2160LL) = 0;
         }
       }
@@ -384,40 +369,40 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(
       *(_DWORD *)(*(_QWORD *)this + 2200LL) = 1;
       *(_DWORD *)(*(_QWORD *)this + 2204LL) = 3;
     }
-    v31 = *(_QWORD *)this;
-    v32 = 17424;
-    v33 = *(_DWORD *)(*(_QWORD *)this + 2124LL);
-    if ( (v33 & 0xFFFFFFFB) != 0 )
+    v29 = *(HDEV *)this;
+    v30 = 17424;
+    v31 = *(_DWORD *)(*(_QWORD *)this + 2124LL);
+    if ( (v31 & 0xFFFFFFFB) != 0 )
     {
-      v32 = 28313;
+      v30 = 28313;
     }
-    v34 = v32 | 0x1000;
-    if ( v33 != 1 )
+    v32 = v30 | 0x1000;
+    if ( v31 != 1 )
     {
-      v34 = v32;
+      v32 = v30;
     }
-    v35 = v34 | 0x100;
-    if ( (*(_DWORD *)(v31 + 1808) & 0x80000) == 0 )
+    v33 = v32 | 0x100;
+    if ( ((_DWORD)v29[452] & 0x80000) == 0 )
     {
-      v35 = v34;
+      v33 = v32;
     }
-    *(_DWORD *)(v31 + 2156) = v35;
-    v36 = (signed __int32 *)HmgShareLockCheck(*(_QWORD *)(*(_QWORD *)this + 2104LL), 8);
-    v138 = v36;
-    v41 = (__int64)v36;
-    if ( !v36 )
-    {
-      goto LABEL_46;
-    }
-    if ( !_bittest(v36 + 6, 0x18u) )
-    {
-      MicrosoftTelemetryAssertTriggeredNoArgsKM(v38, v37);
-    }
-    if ( !_bittest((const signed __int32 *)(v41 + 24), 0x18u) )
+    *((_DWORD *)v29 + 539) = v33;
+    v34 = (signed __int32 *)HmgShareLockCheck(*(_QWORD *)(*(_QWORD *)this + 2104LL), 8);
+    v123 = v34;
+    v37 = (__int64)v34;
+    if ( !v34 )
     {
       goto LABEL_46;
     }
-    if ( *(_DWORD *)(v41 + 28) )
+    if ( !_bittest(v34 + 6, 0x18u) )
+    {
+      MicrosoftTelemetryAssertTriggeredNoArgsKM(v36, v35);
+    }
+    if ( !_bittest((const signed __int32 *)(v37 + 24), 0x18u) )
+    {
+      goto LABEL_46;
+    }
+    if ( *(_DWORD *)(v37 + 28) )
     {
 LABEL_36:
       if ( (*(_DWORD *)(*(_QWORD *)this + 2156LL) & 0x100) == 0 )
@@ -426,8 +411,8 @@ LABEL_36:
       }
       if ( a10 )
       {
-        MicrosoftTelemetryAssertTriggeredNoArgsKM(v38, v37);
-        if ( *(_DWORD *)(v41 + 28) != 256 )
+        MicrosoftTelemetryAssertTriggeredNoArgsKM(v36, v35);
+        if ( *(_DWORD *)(v37 + 28) != 256 )
         {
           *(_DWORD *)(*(_QWORD *)this + 1808LL) &= ~0x80000u;
           *(_DWORD *)(*(_QWORD *)this + 2156LL) &= ~0x100u;
@@ -435,8 +420,8 @@ LABEL_36:
         }
       }
       if ( (unsigned int)CreateSurfacePal(
-                           v41,
                            v37,
+                           v35,
                            *(_DWORD *)(*(_QWORD *)this + 2152LL),
                            *(_DWORD *)(*(_QWORD *)this + 2224LL)) )
       {
@@ -444,23 +429,23 @@ LABEL_37:
         if ( !a10 )
         {
 LABEL_38:
-          v42 = *(_QWORD *)this;
-          v138 = 0LL;
-          *(_QWORD *)(v42 + 1792) = v41;
-          v43 = *(_QWORD *)this;
+          v38 = *(HDEV *)this;
+          v123 = 0LL;
+          *((_QWORD *)v38 + 224) = v37;
+          v39 = *(HDEV *)this;
           if ( !*(_QWORD *)(*(_QWORD *)this + 1456LL)
-            || (v37 = *(unsigned int *)(*(_QWORD *)(v43 + 1776) + 32LL), (_DWORD)v37 == 1)
-            || (_DWORD)v37 == 4 )
+            || (v114 = *(_DWORD *)(*((_QWORD *)v39 + 222) + 32LL), v114 == 1)
+            || v114 == 4 )
           {
-            if ( *(_DWORD *)(*(_QWORD *)(v43 + 1776) + 32LL) == 2 )
+            if ( *(_DWORD *)(*((_QWORD *)v39 + 222) + 32LL) == 2 )
             {
-              v44 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v43, v37, v39, v40) + 24) + 1704LL);
-              if ( v44 && v44() >= 0 )
+              v40 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v39) + 24) + 1704LL);
+              if ( v40 && v40() >= 0 )
               {
-                v20 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v46, v45, v39, v40) + 24);
-                v47 = *(unsigned int (__fastcall **)(PDEVOBJ *))(v20 + 1712);
+                v18 = *(HDEV *)(W32GetWin32kBaseApiSetTable(v41) + 24);
+                v42 = (unsigned int (__fastcall *)(PDEVOBJ *))*((_QWORD *)v18 + 214);
 LABEL_43:
-                if ( !v47 || !v47(this) )
+                if ( !v42 || !v42(this) )
                 {
                   goto LABEL_44;
                 }
@@ -468,65 +453,59 @@ LABEL_43:
             }
             else
             {
-              v51 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v43, v37, v39, v40) + 24) + 1720LL);
-              if ( v51 && v51() >= 0 )
+              v48 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v39) + 24) + 1720LL);
+              if ( v48 && v48() >= 0 )
               {
-                v20 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v53, v52, v39, v40) + 24);
-                v47 = *(unsigned int (__fastcall **)(PDEVOBJ *))(v20 + 1728);
+                v18 = *(HDEV *)(W32GetWin32kBaseApiSetTable(v49) + 24);
+                v42 = (unsigned int (__fastcall *)(PDEVOBJ *))*((_QWORD *)v18 + 216);
                 goto LABEL_43;
               }
             }
           }
-          *(_QWORD *)(*(_QWORD *)this + 2552LL) = v25;
-          v54 = *(unsigned int *)(*(_QWORD *)(*(_QWORD *)this + 1776LL) + 32LL);
-          if ( (((_DWORD)v54 - 1) & 0xFFFFFFFC) == 0 && (_DWORD)v54 != 2 )
+          *(_QWORD *)(*(_QWORD *)this + 2552LL) = v23;
+          v50 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 1776LL) + 32LL);
+          if ( ((v50 - 1) & 0xFFFFFFFC) == 0 && v50 != 2 )
           {
             *(_QWORD *)(*(_QWORD *)this + 1720LL) = *(_QWORD *)(*(_QWORD *)this + 2920LL);
             *(_QWORD *)(*(_QWORD *)this + 1712LL) = *(_QWORD *)(*(_QWORD *)this + 2912LL);
-            v141 = *(_ERESOURCE **)v16;
-            GreAcquireSemaphoreInternal(v141);
+            v126 = *(_ERESOURCE **)v16;
+            GreAcquireSemaphoreInternal(v126);
             GrepAcquireLockValidate<19>();
             *(_QWORD *)(*(_QWORD *)this + 56LL) = GreCreateSemaphoreInternal(0);
             if ( !*(_QWORD *)(*(_QWORD *)this + 56LL) )
             {
-              SEMOBJ<19>::vUnlock(&v141, v55, v56);
+              SEMOBJ<19>::vUnlock(&v126, v51, v52);
               goto LABEL_44;
             }
             *(_DWORD *)(*(_QWORD *)this + 40LL) |= 1u;
-            SEMOBJ<19>::vUnlock(&v141, v55, v56);
+            SEMOBJ<19>::vUnlock(&v126, v51, v52);
           }
           *(_QWORD *)(*(_QWORD *)this + 1752LL) = *(_QWORD *)(*(_QWORD *)this + 2856LL);
           *(_QWORD *)(*(_QWORD *)this + 1736LL) = *(_QWORD *)(*(_QWORD *)this + 2984LL);
           *(_QWORD *)(*(_QWORD *)this + 1744LL) = *(_QWORD *)(*(_QWORD *)this + 3384LL);
-          v57 = *(_QWORD *)this;
-          *(_QWORD *)(v57 + 1760) = *(_QWORD *)(*(_QWORD *)this + 3376LL);
-          v58 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v57, v54, v39, v40) + 24) + 1736LL);
-          if ( v58 && v58() >= 0 )
+          v53 = *(HDEV *)this;
+          *((_QWORD *)v53 + 220) = *(_QWORD *)(*(_QWORD *)this + 3376LL);
+          v54 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v53) + 24) + 1736LL);
+          if ( v54 && v54() >= 0 )
           {
-            v101 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v60, v59, v61, v62) + 24) + 1744LL);
-            v105 = v101 ? (_DWORD *)v101() : 0LL;
-            *(_QWORD *)(v16 + 3832) = v105;
-            if ( *v105 )
+            v91 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v55) + 24) + 1744LL);
+            v92 = v91 ? (_DWORD *)v91() : 0LL;
+            *(_QWORD *)(v16 + 3832) = v92;
+            if ( *v92 )
             {
-              v106 = *(_QWORD *)(*(_QWORD *)this + 1776LL);
-              if ( *(_DWORD *)(v106 + 32) == 1 )
+              v93 = *(_QWORD *)(*(_QWORD *)this + 1776LL);
+              if ( *(_DWORD *)(v93 + 32) == 1 )
               {
-                v107 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v106, v102, v103, v104) + 24) + 1752LL);
-                if ( v107 )
+                v94 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v93) + 24) + 1752LL);
+                if ( v94 )
                 {
-                  if ( v107() >= 0 )
+                  if ( v94() >= 0 )
                   {
-                    v112 = *(_DWORD *)(*(_QWORD *)this + 2164LL);
-                    v113 = *(void (__fastcall **)(_QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
-                                                                         v109,
-                                                                         v108,
-                                                                         v110,
-                                                                         v111)
-                                                                     + 24)
-                                                         + 1760LL);
-                    if ( v113 )
+                    v96 = *(_DWORD *)(*(_QWORD *)this + 2164LL);
+                    v97 = *(void (__fastcall **)(_QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v95) + 24) + 1760LL);
+                    if ( v97 )
                     {
-                      v113(v112);
+                      v97(v96);
                     }
                   }
                 }
@@ -534,93 +513,83 @@ LABEL_43:
               }
             }
           }
-          v63 = *(_QWORD *)this;
+          v56 = *(HDEV *)this;
           _m_prefetchw((const void *)(*(_QWORD *)this + 40LL));
           do
           {
-            v64 = *(_DWORD *)(v63 + 40);
+            v57 = *((_DWORD *)v56 + 10);
           }
-          while ( v64 != _InterlockedCompareExchange((volatile signed __int32 *)(v63 + 40), v64 & 0xFFFFFFBF, v64) );
+          while ( v57 != _InterlockedCompareExchange((volatile signed __int32 *)v56 + 10, v57 & 0xFFFFFFBF, v57) );
           *(_DWORD *)(*(_QWORD *)this + 3548LL) = 0;
-          v65 = *(_QWORD *)this;
-          v66 = 12 * *(_DWORD *)(*(_QWORD *)this + 2164LL) / 0x48u;
-          memset(v144, 0, 0x1A4uLL);
-          if ( !*(_DWORD *)(v65 + 1812) )
+          v58 = *(HDEV *)this;
+          v59 = 12 * *(_DWORD *)(*(_QWORD *)this + 2164LL) / 0x48u;
+          memset(v129, 0, 0x1A4uLL);
+          if ( !*((_DWORD *)v58 + 453) )
           {
-            *(_DWORD *)(v65 + 1812) = v66;
+            *((_DWORD *)v58 + 453) = v59;
           }
           if ( !*(_DWORD *)(*(_QWORD *)this + 1904LL) )
           {
-            *(_DWORD *)(*(_QWORD *)this + 1904LL) = v66;
+            *(_DWORD *)(*(_QWORD *)this + 1904LL) = v59;
           }
           if ( !*(_DWORD *)(*(_QWORD *)this + 1996LL) )
           {
-            *(_DWORD *)(*(_QWORD *)this + 1996LL) = v66;
+            *(_DWORD *)(*(_QWORD *)this + 1996LL) = v59;
           }
-          if ( (int)IsvConvertLogFontWSupported(v68, v67, v69, v70) >= 0 )
+          if ( (int)IsvConvertLogFontWSupported(v61, v60, v62, v63) >= 0 )
           {
-            vConvertLogFontW((__int64)v144, *(_QWORD *)this + 1812LL, v72, v73);
+            vConvertLogFontW((__int64)v129, *(_QWORD *)this + 1812LL, v65, v66);
           }
-          v74 = *(_QWORD *)this;
+          v67 = *(_QWORD *)this;
           if ( *(_DWORD *)(*(_QWORD *)this + 2124LL) == 1 )
           {
-            v75 = *(_QWORD *)(*(_QWORD *)(v16 + 3008) + 104LL);
-            *(_QWORD *)(v74 + 1432) = v75;
+            v68 = *(_QWORD *)(*(_QWORD *)(v16 + 3008) + 104LL);
+            *(_QWORD *)(v67 + 1432) = v68;
           }
-          else if ( (int)IshfontCreatePublicSupported(v71, v74, v72, v73) >= 0 )
+          else if ( (int)IshfontCreatePublicSupported(v64, v67, v65, v66) >= 0 )
           {
-            Public = hfontCreatePublic((__int64)v144, 4LL, v72, v73);
-            v75 = *(_QWORD *)this;
+            Public = hfontCreatePublic((__int64)v129, 4LL, v65, v66);
+            v68 = *(_QWORD *)this;
             *(_QWORD *)(*(_QWORD *)this + 1432LL) = Public;
             if ( !Public )
             {
-              v75 = *(_QWORD *)this;
+              v68 = *(_QWORD *)this;
               *(_QWORD *)(*(_QWORD *)this + 1432LL) = *(_QWORD *)(*(_QWORD *)(v16 + 3008) + 104LL);
             }
           }
-          if ( (int)IsvConvertLogFontWSupported(v75, v74, v72, v73) >= 0 )
+          if ( (int)IsvConvertLogFontWSupported(v68, v67, v65, v66) >= 0 )
           {
-            v80 = *(_QWORD *)this;
-            v77 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v77, v76, v78, v79) + 24);
-            v81 = *(void (__fastcall **)(_BYTE *, __int64))(v77 + 1776);
-            if ( v81 )
+            v73 = *(HDEV *)this;
+            v70 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v70) + 24);
+            v74 = *(void (__fastcall **)(_BYTE *, HDEV))(v70 + 1776);
+            if ( v74 )
             {
-              v81(v144, v80 + 1904);
+              v74(v129, v73 + 476);
             }
           }
-          if ( (int)IshfontCreatePublicSupported(v77, v76, v78, v79) >= 0 )
+          if ( (int)IshfontCreatePublicSupported(v70, v69, v71, v72) >= 0 )
           {
-            v86 = *(__int64 (__fastcall **)(_BYTE *, __int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
-                                                                             v83,
-                                                                             v82,
-                                                                             v84,
-                                                                             v85)
-                                                                         + 24)
+            v79 = *(__int64 (__fastcall **)(_BYTE *, __int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v76) + 24)
                                                              + 1792LL);
-            v83 = v86 ? v86(v144, 5LL) : 0LL;
-            *(_QWORD *)(*(_QWORD *)this + 1440LL) = v83;
-            if ( !v83 )
+            v76 = v79 ? v79(v129, 5LL) : 0LL;
+            *(_QWORD *)(*(_QWORD *)this + 1440LL) = v76;
+            if ( !v76 )
             {
-              v83 = *(_QWORD *)this;
+              v76 = *(_QWORD *)this;
               *(_QWORD *)(*(_QWORD *)this + 1440LL) = *(_QWORD *)(*(_QWORD *)(v16 + 3008) + 104LL);
             }
           }
-          if ( (int)IsvConvertLogFontWSupported(v83, v82, v84, v85) >= 0 )
+          if ( (int)IsvConvertLogFontWSupported(v76, v75, v77, v78) >= 0 )
           {
-            vConvertLogFontW((__int64)v144, *(_QWORD *)this + 1996LL, v89, v90);
+            vConvertLogFontW((__int64)v129, *(_QWORD *)this + 1996LL, v82, v83);
           }
-          if ( (int)IshfontCreatePublicSupported(v88, v87, v89, v90) >= 0 )
+          if ( (int)IshfontCreatePublicSupported(v81, v80, v82, v83) >= 0 )
           {
-            v95 = *(__int64 (__fastcall **)(_BYTE *, __int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
-                                                                             v92,
-                                                                             v91,
-                                                                             v93,
-                                                                             v94)
-                                                                         + 24)
+            v85 = *(__int64 (__fastcall **)(_BYTE *, __int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v84) + 24)
                                                              + 1792LL);
-            v96 = v95 ? v95(v144, 6LL) : 0LL;
-            *(_QWORD *)(*(_QWORD *)this + 1448LL) = v96;
-            if ( !v96 )
+            v86 = v85 ? v85(v129, 6LL) : 0LL;
+            *(_QWORD *)(*(_QWORD *)this + 1448LL) = v86;
+            if ( !v86 )
             {
               *(_QWORD *)(*(_QWORD *)this + 1448LL) = *(_QWORD *)(*(_QWORD *)(v16 + 3008) + 128LL);
             }
@@ -628,38 +597,38 @@ LABEL_43:
           goto LABEL_89;
         }
 LABEL_134:
-        *(_WORD *)(v41 + 14) |= 0x40u;
+        *(_WORD *)(v37 + 14) |= 0x40u;
         goto LABEL_38;
       }
 LABEL_46:
-      EPALOBJ::~EPALOBJ((struct _BASEOBJECT **)&v138);
+      EPALOBJ::~EPALOBJ((struct _BASEOBJECT **)&v123);
 LABEL_44:
-      PDEVOBJ::PDEVOBJ_::_2_::_lambda_1_::operator()((_ERESOURCE *)v20, (HDEV *)this);
+      PDEVOBJ::PDEVOBJ_::_2_::_lambda_1_::operator()((_ERESOURCE *)v18, (HDEV *)this);
       return this;
     }
-    v49 = *(unsigned int **)(v41 + 112);
-    v39 = *v49;
-    v37 = v49[1];
-    v50 = (unsigned int)v37 <= (unsigned int)v39;
-    if ( (unsigned int)v37 < (unsigned int)v39 )
+    v44 = *(unsigned int **)(v37 + 112);
+    v45 = *v44;
+    v35 = v44[1];
+    v46 = (unsigned int)v35 <= *v44;
+    if ( (unsigned int)v35 < *v44 )
     {
-      v40 = v49[2];
-      if ( (unsigned int)v39 > (unsigned int)v40 )
+      v47 = v44[2];
+      if ( v45 > v47 )
       {
-        v38 = (unsigned int)v37 <= (unsigned int)v40;
+        v36 = (unsigned int)v35 <= v47;
 LABEL_50:
-        *(_DWORD *)(*(_QWORD *)this + 2352LL) = v38;
+        *(_DWORD *)(*(_QWORD *)this + 2352LL) = v36;
         goto LABEL_36;
       }
-      v50 = (unsigned int)v37 <= (unsigned int)v39;
+      v46 = (unsigned int)v35 <= v45;
     }
-    if ( v50 || (v129 = v49[2], (unsigned int)v37 <= v129) )
+    if ( v46 || (v113 = v44[2], (unsigned int)v35 <= v113) )
     {
-      v38 = *(_QWORD *)this;
-      *(_DWORD *)(*(_QWORD *)this + 2352LL) = ((unsigned int)v37 < (unsigned int)v39) + 4;
+      v36 = *(_QWORD *)this;
+      *(_DWORD *)(*(_QWORD *)this + 2352LL) = ((unsigned int)v35 < v45) + 4;
       goto LABEL_36;
     }
-    v38 = 3 - (unsigned int)(v129 < (unsigned int)v39);
+    v36 = 3 - (unsigned int)(v113 < v45);
     goto LABEL_50;
   }
 LABEL_89:
@@ -670,11 +639,11 @@ LABEL_89:
     PDEVOBJ::bDisabled(this, 1);
     vResetSurfacePalette(*(_QWORD **)this);
   }
-  v97 = (_QWORD *)(*(_QWORD *)this + 2616LL);
-  v97[1] = v97;
-  *v97 = v97;
-  v139 = *(_ERESOURCE **)v16;
-  GreAcquireSemaphoreInternal(v139);
+  v87 = (_QWORD *)(*(_QWORD *)this + 2616LL);
+  v87[1] = v87;
+  *v87 = v87;
+  v124 = *(_ERESOURCE **)v16;
+  GreAcquireSemaphoreInternal(v124);
   GrepAcquireLockValidate<19>();
   if ( a10 )
   {
@@ -682,10 +651,10 @@ LABEL_89:
   }
   **(_QWORD **)this = *(_QWORD *)(v16 + 3848);
   *(_QWORD *)(v16 + 3848) = *(_QWORD *)this;
-  SEMOBJ<19>::vUnlock(&v139, v98, v99);
+  SEMOBJ<19>::vUnlock(&v124, v88, v89);
   PDEVOBJ::CompletePDEV(this, *(struct DHPDEV__ **)(*(_QWORD *)this + 1784LL), *(HDEV *)this);
-  v100 = (_QWORD *)(*(_QWORD *)this + 3520LL);
-  v100[1] = v100;
-  *v100 = v100;
+  v90 = (_QWORD *)(*(_QWORD *)this + 3520LL);
+  v90[1] = v90;
+  *v90 = v90;
   return this;
 }

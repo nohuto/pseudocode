@@ -8,11 +8,11 @@
  *     RtlCompareMemory
  */
 
-__int64 __fastcall RtlpFindGuidInSection(__int64 a1, _DWORD *a2, unsigned int *a3)
+__int64 __fastcall RtlpFindGuidInSection(__int64 a1, PGUID a2, unsigned int *a3)
 {
   unsigned int v6; // r14d
   unsigned int v7; // ebx
-  __int128 v8; // xmm0
+  GUID v8; // xmm0
   const void *v9; // rdx
   _DWORD *i; // rdi
   __int64 v12; // rcx
@@ -22,7 +22,7 @@ __int64 __fastcall RtlpFindGuidInSection(__int64 a1, _DWORD *a2, unsigned int *a
   __int64 v16; // r13
   unsigned int *v17; // r15
   __int64 v18; // [rsp+30h] [rbp-68h]
-  __int128 Key; // [rsp+38h] [rbp-60h] BYREF
+  GUID Key; // [rsp+38h] [rbp-60h] BYREF
 
   if ( *(_DWORD *)a1 != 1682469703 )
   {
@@ -38,8 +38,8 @@ __int64 __fastcall RtlpFindGuidInSection(__int64 a1, _DWORD *a2, unsigned int *a
   {
     v13 = *(unsigned int *)(a1 + 28);
     v14 = 0;
-    v15 = (unsigned int)(*a2 % *(_DWORD *)(v13 + a1));
-    v16 = (unsigned int)(*a2 % *(_DWORD *)(v13 + a1));
+    v15 = a2->Data1 % *(_DWORD *)(v13 + a1);
+    v16 = a2->Data1 % *(_DWORD *)(v13 + a1);
     v18 = a1 + *(unsigned int *)(v13 + a1 + 4);
     v17 = (unsigned int *)(a1 + *(unsigned int *)(v18 + 8 * v15 + 4));
     if ( !*(_DWORD *)(v18 + 8LL * (unsigned int)v15) )
@@ -61,7 +61,7 @@ __int64 __fastcall RtlpFindGuidInSection(__int64 a1, _DWORD *a2, unsigned int *a
   }
   else if ( (*(_BYTE *)(a1 + 16) & 1) != 0 )
   {
-    v8 = *(_OWORD *)a2;
+    v8 = *a2;
     v9 = (const void *)(a1 + *(unsigned int *)(a1 + 24));
     Key = v8;
     i = bsearch(

@@ -34,7 +34,7 @@ void *__fastcall MiGetFileOnlyRanges(__int16 *a1, char a2, _QWORD *a3)
   PVOID PoolMm; // rax
   PVOID v24; // r15
   __int64 v25; // rcx
-  struct _LIST_ENTRY **v26; // [rsp+20h] [rbp-58h]
+  __int64 v26; // [rsp+20h] [rbp-58h]
   unsigned __int64 v27; // [rsp+28h] [rbp-50h] BYREF
   __int64 v28; // [rsp+30h] [rbp-48h]
   __int16 v29; // [rsp+90h] [rbp+18h]
@@ -52,11 +52,11 @@ void *__fastcall MiGetFileOnlyRanges(__int16 *a1, char a2, _QWORD *a3)
   v9 = 0LL;
   v10 = -1LL;
   v11 = MiSystemVaTypeToVm(3);
-  v26 = v11;
+  v26 = (__int64)v11;
   v12 = a2 & 2;
   v27 = 0LL;
 LABEL_4:
-  v13 = MiLockWorkingSetShared((__int64)v11);
+  v13 = MiLockWorkingSetShared((_KPROCESS *)v11);
   v30 = 0LL;
   v14 = v13;
   NextNonGapPfnPage = MiGetNextNonGapPfnPage(&v27, &v30, v13, 0);
@@ -73,7 +73,7 @@ LABEL_4:
     {
       if ( v18 >= v19 )
       {
-        v11 = v26;
+        v11 = (struct _LIST_ENTRY **)v26;
         goto LABEL_4;
       }
       if ( (*(_QWORD *)(v18 + 40) & 0x20000000000000LL) != 0 && (v12 || ((*(_QWORD *)(v18 + 40) >> 43) & 0x3FF) == v29) )

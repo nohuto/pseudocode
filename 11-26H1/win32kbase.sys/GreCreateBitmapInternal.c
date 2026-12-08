@@ -44,7 +44,7 @@ __int64 __fastcall GreCreateBitmapInternal(__int64 a1, int a2, unsigned int a3, 
   __int64 v31; // [rsp+88h] [rbp+Fh] BYREF
   __int64 *v32; // [rsp+90h] [rbp+17h]
   __int64 *v33; // [rsp+98h] [rbp+1Fh]
-  __int64 (__fastcall *v34)(); // [rsp+A0h] [rbp+27h]
+  void (__fastcall *v34)(__int64); // [rsp+A0h] [rbp+27h]
   int *v35; // [rsp+A8h] [rbp+2Fh]
   int v36; // [rsp+D8h] [rbp+5Fh] BYREF
 
@@ -95,7 +95,7 @@ __int64 __fastcall GreCreateBitmapInternal(__int64 a1, int a2, unsigned int a3, 
   if ( *(_QWORD *)v9 )
   {
     v36 = 0;
-    v8 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v8) + 24);
+    v8 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
     v19 = *(int (**)(void))(v8 + 2112);
     if ( v19 )
     {
@@ -105,7 +105,7 @@ __int64 __fastcall GreCreateBitmapInternal(__int64 a1, int a2, unsigned int a3, 
         v21 = v20 + *(_QWORD *)v9;
         v22 = *(_DWORD *)(v9 + 8) - v20;
         v23 = *((_QWORD *)v25 + 4);
-        v24 = *(void (__fastcall **)(__int64, _QWORD, __int64, int *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v20) + 24)
+        v24 = *(void (__fastcall **)(__int64, _QWORD, __int64, int *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24)
                                                                      + 2120LL);
         if ( v24 )
         {

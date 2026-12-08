@@ -11,30 +11,24 @@
 
 void __fastcall CMonitor::~CMonitor(CMonitor *this)
 {
-  CAudioSessionManager *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   CMonitor::CMonitorNotification *v3; // rcx
   CMonitor::CMonitorNotification *v4; // rcx
 
   *(_QWORD *)this = &CMonitor::`vftable';
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x17u,
-      (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
     v2 = WPP_GLOBAL_Control;
   }
   if ( *((_QWORD *)this + 22) )
   {
-    if ( v2 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v2 + 7) & 0x800000) != 0
-      && *((_BYTE *)v2 + 25) >= 4u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x800000) != 0 && v2->Level >= 4u )
     {
-      WPP_SF_qq(*((_QWORD *)v2 + 2), 0x18u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
+      WPP_SF_qq(v2->Logger, 0x18u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids);
     }
     CloseThreadpoolWork(*((PTP_WORK *)this + 22));
     *((_QWORD *)this + 22) = 0LL;

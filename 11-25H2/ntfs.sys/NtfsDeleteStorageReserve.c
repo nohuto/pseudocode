@@ -19,7 +19,7 @@
 __int64 __fastcall NtfsDeleteStorageReserve(_LIST_ENTRY *a1, _IRP *a2)
 {
   _IRP *v2; // r14
-  __int64 v3; // rdi
+  _LIST_ENTRY *v3; // rdi
   int v4; // r15d
   _IO_STACK_LOCATION *CurrentStackLocation; // r8
   int v6; // r12d
@@ -91,7 +91,7 @@ __int64 __fastcall NtfsDeleteStorageReserve(_LIST_ENTRY *a1, _IRP *a2)
   int v75; // [rsp+118h] [rbp-40h]
 
   v2 = a2;
-  v3 = (__int64)a1;
+  v3 = a1;
   v74 = 0LL;
   v75 = 0;
   v63 = 0;
@@ -137,7 +137,7 @@ __int64 __fastcall NtfsDeleteStorageReserve(_LIST_ENTRY *a1, _IRP *a2)
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x450569u);
     }
-    NtfsExtendedCompleteRequestInternal(v3, v2, -1073741811, v2 != 0LL, 0);
+    NtfsExtendedCompleteRequestInternal((__int64)v3, v2, -1073741811, v2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, 0x45056Au);
@@ -272,7 +272,7 @@ LABEL_149:
         {
 LABEL_171:
           LOBYTE(v4) = !v60;
-          NtfsExtendedCompleteRequestInternal(v3, v2, v65, v2 != 0LL, v4);
+          NtfsExtendedCompleteRequestInternal((__int64)v3, v2, v65, v2 != 0LL, v4);
           return (unsigned int)v65;
         }
         if ( v65 != 294
@@ -284,7 +284,7 @@ LABEL_171:
           && v65 != 259
           && v65 != -1073741608 )
         {
-          NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v3, v65, 0x4506F3u);
+          NtfsStatusTraceAndDebugInternal(v3, v65, 0x4506F3u);
         }
       }
       v60 = v65 < 0;
@@ -372,11 +372,11 @@ LABEL_148:
       v61 = 0;
       *(_QWORD *)&v70 = MasterIrp;
       DWORD2(v70) = v16;
-      v3 = (__int64)a1;
+      v3 = a1;
       v37 = NtfsIterateMft(
               (__int64)a1,
               v10,
-              (__int64 *)(v10 + 11528),
+              (_LIST_ENTRY *)(v10 + 11528),
               0,
               (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsDeleteStorageReserveWorker,
               (__int64)&v70);
@@ -425,7 +425,7 @@ LABEL_98:
                 }
               }
             }
-            v3 = (__int64)a1;
+            v3 = a1;
             v45 = v69 + 4 * v6;
           }
           else
@@ -433,20 +433,20 @@ LABEL_98:
             v45 = 0;
             PoolWithTag = 0LL;
           }
-          v46 = NtfsAddStructToRollbackList(v3, 1864, v10, 1);
+          v46 = NtfsAddStructToRollbackList((__int64)v3, 1864, v10, 1);
           if ( (*((_DWORD *)v46 + 1) & 1) == 0 )
           {
             *((_QWORD *)v46 + 5) = *(_QWORD *)(v10 + 10904);
             *(_QWORD *)(v10 + 10904) = 0LL;
             *((_DWORD *)v46 + 8) = *(_DWORD *)(v10 + 10900);
             *((_DWORD *)v46 + 1) |= 1u;
-            if ( (*(_DWORD *)(v3 + 4) & 0x20000) == 0 )
+            if ( (HIDWORD(v3->Flink) & 0x20000) == 0 )
             {
               ExAcquireResourceExclusiveLite((PERESOURCE)(v10 + 10688), 1u);
-              *(_DWORD *)(v3 + 4) |= 0x20000u;
+              HIDWORD(v3->Flink) |= 0x20000u;
             }
           }
-          *(_DWORD *)(v3 + 8) |= 1u;
+          LODWORD(v3->Blink) |= 1u;
           ExAcquireResourceExclusiveLite((PERESOURCE)(v10 + 10792), 1u);
           v62 = 1;
           if ( PoolWithTag )
@@ -530,7 +530,7 @@ LABEL_98:
             while ( v54 != v53 );
           }
           KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 720));
-          v3 = (__int64)a1;
+          v3 = a1;
           v2 = a2;
         }
         else
@@ -559,7 +559,7 @@ LABEL_36:
   {
     goto LABEL_21;
   }
-  if ( (!v3 || (*(_DWORD *)(v3 + 16) & 0x100000) == 0)
+  if ( (!v3 || ((__int64)v3[1].Flink & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x20) != 0 )
   {
     if ( FsContext2 )
@@ -597,14 +597,14 @@ LABEL_36:
       *v24 >> 1,
       *((_QWORD *)v24 + 1),
       v23);
-    v3 = (__int64)a1;
+    v3 = a1;
     v2 = a2;
   }
   if ( NtfsStatusDebugFlags )
   {
-    NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v3, 0xC0000022, 0x450586u);
+    NtfsStatusTraceAndDebugInternal(v3, 0xC0000022, 0x450586u);
   }
-  NtfsExtendedCompleteRequestInternal(v3, v2, -1073741790, v2 != 0LL, 0);
+  NtfsExtendedCompleteRequestInternal((__int64)v3, v2, -1073741790, v2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0x450587u);

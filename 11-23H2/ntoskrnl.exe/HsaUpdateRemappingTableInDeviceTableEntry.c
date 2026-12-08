@@ -73,7 +73,7 @@ __int64 __fastcall HsaUpdateRemappingTableInDeviceTableEntry(KSPIN_LOCK *a1, uns
     }
     while ( v14 );
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( (_DWORD)KiIrqlFlags )
   {
     v15 = KeGetCurrentIrql();

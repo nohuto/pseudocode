@@ -30,7 +30,7 @@ __int64 __fastcall KseRegisterShimEx(__int64 a1, __int64 a2, int a3, __int64 a4)
   unsigned int **v15; // r14
   __int64 v16; // rax
   _QWORD *v17; // rax
-  unsigned int **v18; // rdi
+  __int64 v18; // rdi
   __int64 v19; // rax
   unsigned __int64 retaddr; // [rsp+48h] [rbp+0h]
   unsigned int *v21; // [rsp+50h] [rbp+8h] BYREF
@@ -99,11 +99,11 @@ __int64 __fastcall KseRegisterShimEx(__int64 a1, __int64 a2, int a3, __int64 a4)
           Paged[1] = v17;
           *v17 = Paged;
           qword_140E66D28 = (__int64)Paged;
-          v18 = (unsigned int **)(a1 + 8);
+          v18 = a1 + 8;
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E66D40, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E66D40);
-            v18 = (unsigned int **)(a1 + 8);
+            v18 = a1 + 8;
           }
           KeAbPostRelease((ULONG_PTR)&qword_140E66D40);
           KeLeaveCriticalRegion();
@@ -115,7 +115,7 @@ __int64 __fastcall KseRegisterShimEx(__int64 a1, __int64 a2, int a3, __int64 a4)
           if ( (KsepDebugFlag & 1) != 0 )
           {
             KsepDebugPrint(2LL, (int)"KSE: Succeeded shim [0x%08X] registration\n", **v15);
-            v15 = v18;
+            v15 = (unsigned int **)v18;
           }
           KsepLogInfo(2, "KSE: Succeeded shim [0x%08X] registration\n", **v15);
         }

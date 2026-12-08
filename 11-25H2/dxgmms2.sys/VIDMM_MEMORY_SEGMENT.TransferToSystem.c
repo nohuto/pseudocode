@@ -112,7 +112,7 @@ void __fastcall VIDMM_MEMORY_SEGMENT::TransferToSystem(
   struct VIDMM_LOCAL_ALLOC *v65; // [rsp+68h] [rbp-140h]
   unsigned int v66; // [rsp+70h] [rbp-138h]
   struct VIDMM_LOCAL_ALLOC *v67; // [rsp+78h] [rbp-130h] BYREF
-  __int64 (__fastcall *v68)(struct _MDL *, struct _MDL *, void *); // [rsp+80h] [rbp-128h]
+  __int64 (__fastcall *v68)(struct _MDL *, struct _MDL *, char *); // [rsp+80h] [rbp-128h]
   union _LARGE_INTEGER v69; // [rsp+88h] [rbp-120h] BYREF
   void *v70; // [rsp+90h] [rbp-118h] BYREF
   struct VIDMM_GLOBAL_ALLOC *v71; // [rsp+98h] [rbp-110h] BYREF

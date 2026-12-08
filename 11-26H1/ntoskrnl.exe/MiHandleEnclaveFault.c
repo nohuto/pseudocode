@@ -10,13 +10,13 @@
 
 __int64 __fastcall MiHandleEnclaveFault(__int64 a1)
 {
-  __int64 v1; // rcx
+  ULONG_PTR v1; // rcx
   __int64 result; // rax
   ULONG_PTR v3; // rcx
   unsigned int v4; // [rsp+38h] [rbp+10h] BYREF
 
   v4 = 0;
-  v1 = MiObtainReferencedVadEx(a1, 2LL, &v4);
+  v1 = MiObtainReferencedVadEx(a1, 2, (int *)&v4);
   result = 3221225477LL;
   v4 = -1073741819;
   if ( v1 )

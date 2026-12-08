@@ -24,7 +24,7 @@
 __int64 __fastcall MiReserveUserMemoryInsertVad(__int64 *a1)
 {
   __int64 v1; // rbx
-  ULONG_PTR v2; // rsi
+  __int64 v2; // rsi
   unsigned __int64 *v4; // r12
   ULONG_PTR v5; // r15
   int v6; // r8d
@@ -38,20 +38,21 @@ __int64 __fastcall MiReserveUserMemoryInsertVad(__int64 *a1)
   __int64 result; // rax
   int VadFlags; // eax
   ULONG_PTR PlaceholderVadToReplace; // rax
-  AutoBoost *v17; // rax
-  void *v18; // rdx
-  AutoBoost *v19; // r15
-  __int64 v20; // rcx
-  unsigned __int64 v21; // [rsp+90h] [rbp+8h] BYREF
-  unsigned __int64 v22; // [rsp+98h] [rbp+10h] BYREF
-  unsigned __int64 *v23; // [rsp+A0h] [rbp+18h] BYREF
+  struct _KLOCK_ENTRIES *v17; // r9
+  AutoBoost *v18; // rax
+  void *v19; // rdx
+  AutoBoost *v20; // r15
+  __int64 v21; // rcx
+  unsigned __int64 v22; // [rsp+90h] [rbp+8h] BYREF
+  unsigned __int64 v23; // [rsp+98h] [rbp+10h] BYREF
+  unsigned __int64 *v24; // [rsp+A0h] [rbp+18h] BYREF
 
   v1 = *a1;
   v2 = a1[4];
-  LODWORD(v21) = 0;
+  LODWORD(v22) = 0;
   v4 = 0LL;
-  v22 = 0LL;
   v23 = 0LL;
+  v24 = 0LL;
   if ( (*(_DWORD *)(*(_QWORD *)(v1 + 88) + 500LL) & 0x20) != 0 )
   {
     return 3221225738LL;
@@ -65,11 +66,11 @@ __int64 __fastcall MiReserveUserMemoryInsertVad(__int64 *a1)
                                   *(_QWORD *)v1,
                                   *(_QWORD *)(v1 + 8),
                                   *(_BYTE *)(v1 + 53),
-                                  (int *)&v21);
+                                  (int *)&v22);
       v5 = PlaceholderVadToReplace;
       if ( !PlaceholderVadToReplace )
       {
-        return (unsigned int)v21;
+        return (unsigned int)v22;
       }
       a1[5] = PlaceholderVadToReplace;
     }
@@ -100,12 +101,12 @@ __int64 __fastcall MiReserveUserMemoryInsertVad(__int64 *a1)
          0LL,
          *((_DWORD *)a1 + 4),
          v6,
-         &v23,
-         &v22);
+         &v24,
+         &v23);
   if ( v7 >= 0 )
   {
-    v8 = v22;
-    v4 = v23;
+    v8 = v23;
+    v4 = v24;
 LABEL_6:
     a1[6] = v8;
     v9 = v8 >> 12;
@@ -114,7 +115,7 @@ LABEL_6:
     *(_DWORD *)(v2 + 28) = v11 >> 12;
     *(_BYTE *)(v2 + 33) = v11 >> 44;
     v13 = (*(_BYTE *)(v1 + 112) & 1) == 0;
-    v21 = v11 >> 12;
+    v22 = v11 >> 12;
     if ( !v13 )
     {
       return 3221225659LL;
@@ -126,24 +127,24 @@ LABEL_6:
       {
         *((_DWORD *)a1 + 5) |= 1u;
         MiPreparePlaceholderVadReplacement(v5, *(_QWORD *)(v1 + 88), a1[3]);
-        v17 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v2 + 40), 0LL);
-        v19 = v17;
+        v18 = (AutoBoost *)KeAbPreAcquire(v2 + 40, 0LL, 0LL, v17);
+        v20 = v18;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 40), 0LL) )
         {
-          ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v2 + 40), v17, (struct _KTHREAD *)(v2 + 40));
+          ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v2 + 40), v18, (struct _KTHREAD *)(v2 + 40));
         }
-        if ( v19 )
+        if ( v20 )
         {
           if ( (KiAbpGlobalState & 1) != 0 )
           {
-            AutoBoost::KiAbpPostAcquire(v19, v18);
+            AutoBoost::KiAbpPostAcquire(v20, v19);
           }
           else
           {
-            *((_BYTE *)v19 + 10) = 1;
+            *((_BYTE *)v20 + 10) = 1;
           }
         }
-        v12 = v21;
+        v12 = v22;
       }
       else
       {
@@ -170,7 +171,7 @@ LABEL_6:
     && **(_DWORD **)&qword_140E369A0
     && tlgKeywordOn(*(__int64 *)&qword_140E369A0, 0x400000002000LL) )
   {
-    MiLogReserveVaFailed(v20, *(_QWORD *)(v1 + 24), *(_QWORD *)(v1 + 16), *(_QWORD *)v1, *(_QWORD *)(v1 + 8));
+    MiLogReserveVaFailed(v21, *(_QWORD *)(v1 + 24), *(_QWORD *)(v1 + 16), *(_QWORD *)v1, *(_QWORD *)(v1 + 8));
   }
   return (unsigned int)v7;
 }

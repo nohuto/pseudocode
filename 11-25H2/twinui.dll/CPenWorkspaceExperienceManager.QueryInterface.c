@@ -10,6 +10,6 @@ __int64 __fastcall CPenWorkspaceExperienceManager::QueryInterface(__int64 a1, _D
 {
   return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IPenWorkspaceExperienceManager,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::QueryInterface(
            a1 - 8,
-           a2,
+           (GUID *)a2,
            a3);
 }

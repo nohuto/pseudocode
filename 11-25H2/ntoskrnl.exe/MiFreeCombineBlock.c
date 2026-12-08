@@ -45,7 +45,7 @@ __int64 __fastcall MiFreeCombineBlock(__int64 a1, int a2)
     {
       v13 = ExAcquireSpinLockExclusive(v12);
     }
-    RtlAvlRemoveNode((unsigned __int64 *)(v6 + v11 + 96), a1);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(v6 + v11 + 96), a1);
     MiReleaseSpinLockExclusive((_DWORD *)(v6 + v11 + 104), v13);
     *(_QWORD *)(a1 + 24) = 0LL;
   }

@@ -24,12 +24,12 @@ void __fastcall KiInitializeForegroundBoostThread(struct _KTHREAD *a1)
   memset(v6, 0, sizeof(v6));
   if ( (*(_DWORD *)&Process->0 & 0x2000) != 0 && (*((_DWORD *)&a1->0 + 1) & 8) == 0 && a1->Priority > 0 )
   {
-    KiSetForegroundBoost((__int64)a1);
+    KiSetForegroundBoost(a1);
     v3 = KiComputeThreadPriority(a1, 0, 0);
     if ( v3 > a1->Priority )
     {
       KiUpdateThreadPriority(0LL, v4, (__int64)a1, v3, 0);
-      KiUpdateSharedReadyQueueAffinityThread(0LL, (__int64)a1);
+      KiUpdateSharedReadyQueueAffinityThread(0LL, a1);
       KiReleaseThreadStateLock(v5, (__int64)v6);
     }
   }

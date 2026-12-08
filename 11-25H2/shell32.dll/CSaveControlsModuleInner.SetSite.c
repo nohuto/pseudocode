@@ -27,7 +27,7 @@ LABEL_5:
       CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(this);
       return 0LL;
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 25);
+    SafeRelease<IViewSettings>((IUnknown *)this + 25);
     *v2 = a2;
     ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
     if ( (int)CSaveControlsModuleInner::_CreateControls((IUnknown **)v4, v5, v6, v7) >= 0 )
@@ -38,7 +38,7 @@ LABEL_5:
   }
   else if ( *v2 )
   {
-    SafeRelease<IViewSettings>((__int64 *)this + 25);
+    SafeRelease<IViewSettings>((IUnknown *)this + 25);
   }
   return 0LL;
 }

@@ -14,7 +14,7 @@
 char *__fastcall std::vector<_tagpropertykey>::_Emplace_reallocate<_tagpropertykey const &>(
         void **a1,
         __int64 a2,
-        __int128 *a3)
+        struct _tagpropertykey *a3)
 {
   unsigned __int64 v4; // rbx
   __int64 v7; // r14
@@ -24,11 +24,11 @@ char *__fastcall std::vector<_tagpropertykey>::_Emplace_reallocate<_tagpropertyk
   unsigned __int64 v11; // rdx
   unsigned __int64 size_of; // rax
   char *v13; // rax
-  __int128 v14; // xmm0
+  GUID fmtid; // xmm0
   __int64 v15; // rdi
   char *v16; // r14
   char *v17; // r8
-  __int64 v18; // rdx
+  void *v18; // rdx
   void *v19; // rcx
   _QWORD v21[3]; // [rsp+20h] [rbp-58h] BYREF
   __int64 v22; // [rsp+38h] [rbp-40h]
@@ -54,27 +54,27 @@ char *__fastcall std::vector<_tagpropertykey>::_Emplace_reallocate<_tagpropertyk
   }
   size_of = std::_Get_size_of_n<20>(v4);
   v13 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  v14 = *a3;
+  fmtid = a3->fmtid;
   v21[0] = a1;
   v15 = (__int64)v13;
   v21[2] = v4;
   v16 = &v13[20 * v7];
   v17 = v13;
-  *(_OWORD *)v16 = v14;
-  *((_DWORD *)v16 + 4) = *((_DWORD *)a3 + 4);
-  v18 = (__int64)a1[1];
+  *(GUID *)v16 = fmtid;
+  *((_DWORD *)v16 + 4) = a3->pid;
+  v18 = a1[1];
   v19 = *a1;
   v23 = v16 + 20;
   v22 = (__int64)v16;
-  if ( a2 != v18 )
+  if ( (void *)a2 != v18 )
   {
     std::_Uninitialized_move<_tagpropertykey *>(v19, a2, v13);
-    v18 = (__int64)a1[1];
+    v18 = a1[1];
     v17 = v16 + 20;
     v19 = (void *)a2;
     v22 = v15;
   }
-  std::_Uninitialized_move<_tagpropertykey *>(v19, v18, v17);
+  std::_Uninitialized_move<_tagpropertykey *>(v19, (__int64)v18, v17);
   v21[1] = 0LL;
   std::vector<CProcessingModeParameters::AudioEffectState>::_Change_array((__int64)a1, v15, v9, v4);
   std::vector<CProcessingModeParameters::AudioEffectState>::_Reallocation_guard::~_Reallocation_guard((__int64)v21);

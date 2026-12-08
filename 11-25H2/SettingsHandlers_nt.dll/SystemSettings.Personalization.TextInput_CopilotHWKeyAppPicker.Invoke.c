@@ -89,7 +89,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
     }
     wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
       &v27,
-      *(_QWORD *)(*((_QWORD *)this + 27) + 8 * v6));
+      *(RTL_SRWLOCK **)(*((_QWORD *)this + 27) + 8 * v6));
     Aumid = (__int64 *)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid(v27, (winrt::hstring *)&v23);
     v8 = (const unsigned __int16 *)std::wstring::wstring(&v36, Aumid);
     v21.Ptr = (PVOID)SystemSettings::Personalization::GetAumidForTelemetry(v8);

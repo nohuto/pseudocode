@@ -73,7 +73,15 @@ void SymCryptEcDsaSelftest()
   {
     SymCryptFatal(1179209811LL, v14, v15, v16);
   }
-  if ( (unsigned int)SymCryptEckeySetValue((unsigned int)qword_140020640, 32, (unsigned int)eckey1, 64, 2, 2, 4352, v6) )
+  if ( (unsigned int)SymCryptEckeySetValue(
+                       (unsigned __int8 *)qword_140020640,
+                       32LL,
+                       (unsigned __int8 *)eckey1,
+                       0x40uLL,
+                       2,
+                       2,
+                       4352,
+                       v6) )
   {
     SymCryptFatal(1179209811LL, v17, v18, v19);
   }

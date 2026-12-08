@@ -12,7 +12,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromComposite(
         _QWORD *a1,
         unsigned __int16 *a2,
         void *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         int a7,
@@ -23,7 +23,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromComposite(
   __int64 v11; // r14
   unsigned int v14; // r10d
   ULONG v15; // ebp
-  unsigned int v16; // eax
+  unsigned int pid; // eax
   __int64 v17; // rcx
   __int64 v19; // rax
   __int64 v20; // rax
@@ -49,17 +49,17 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromComposite(
   {
     v15 = 0;
   }
-  v16 = *(_DWORD *)(a4 + 16);
-  if ( v16 < 2 )
+  pid = a4->pid;
+  if ( pid < 2 )
   {
     return (unsigned int)-1073741264;
   }
-  if ( v16 == 10 )
+  if ( pid == 10 )
   {
-    v20 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
-    if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
+    v20 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
     {
-      v20 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
+      v20 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
     }
     if ( !v20 )
     {
@@ -106,38 +106,38 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromComposite(
   }
   else
   {
-    if ( v16 != 4 )
+    if ( pid != 4 )
     {
-      if ( v16 == 20 )
+      if ( pid == 20 )
       {
-        v17 = *(_QWORD *)a4 - DEVPKEY_DeviceClass_CompoundUpperFilters;
-        if ( *(_QWORD *)a4 == DEVPKEY_DeviceClass_CompoundUpperFilters )
+        v17 = *(_QWORD *)&a4->fmtid.Data1 - DEVPKEY_DeviceClass_CompoundUpperFilters;
+        if ( *(_QWORD *)&a4->fmtid.Data1 == DEVPKEY_DeviceClass_CompoundUpperFilters )
         {
-          v17 = *(_QWORD *)(a4 + 8) - 0x4B88D2ECD9DBB9A9LL;
+          v17 = *(_QWORD *)a4->fmtid.Data4 - 0x4B88D2ECD9DBB9A9LL;
         }
         if ( !v17 )
         {
-          return (unsigned int)CmGetInstallerClassCompoundFilters(a1, a2, a3, a4, v8, (wchar_t *)v11, v15, v9);
+          return (unsigned int)CmGetInstallerClassCompoundFilters(a1, a2, a3, (__int64)a4, v8, (wchar_t *)v11, v15, v9);
         }
       }
-      if ( v16 == 21 )
+      if ( pid == 21 )
       {
-        v19 = *(_QWORD *)a4 - DEVPKEY_DeviceClass_CompoundLowerFilters;
-        if ( *(_QWORD *)a4 == DEVPKEY_DeviceClass_CompoundLowerFilters )
+        v19 = *(_QWORD *)&a4->fmtid.Data1 - DEVPKEY_DeviceClass_CompoundLowerFilters;
+        if ( *(_QWORD *)&a4->fmtid.Data1 == DEVPKEY_DeviceClass_CompoundLowerFilters )
         {
-          v19 = *(_QWORD *)(a4 + 8) - 0x4B88D2ECD9DBB9A9LL;
+          v19 = *(_QWORD *)a4->fmtid.Data4 - 0x4B88D2ECD9DBB9A9LL;
         }
         if ( !v19 )
         {
-          return (unsigned int)CmGetInstallerClassCompoundFilters(a1, a2, a3, a4, v8, (wchar_t *)v11, v15, v9);
+          return (unsigned int)CmGetInstallerClassCompoundFilters(a1, a2, a3, (__int64)a4, v8, (wchar_t *)v11, v15, v9);
         }
       }
       return v14;
     }
-    v22 = *(_QWORD *)a4 - DEVPKEY_DeviceClass_Configurable;
-    if ( *(_QWORD *)a4 == DEVPKEY_DeviceClass_Configurable )
+    v22 = *(_QWORD *)&a4->fmtid.Data1 - DEVPKEY_DeviceClass_Configurable;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == DEVPKEY_DeviceClass_Configurable )
     {
-      v22 = *(_QWORD *)(a4 + 8) - 0x4B88D2ECD9DBB9A9LL;
+      v22 = *(_QWORD *)a4->fmtid.Data4 - 0x4B88D2ECD9DBB9A9LL;
     }
     if ( !v22 )
     {

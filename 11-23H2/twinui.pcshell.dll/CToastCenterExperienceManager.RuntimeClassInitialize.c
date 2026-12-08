@@ -268,7 +268,7 @@ __int64 __fastcall CToastCenterExperienceManager::RuntimeClassInitialize(
                               v6 = ready;
                               if ( ready >= 0 )
                               {
-                                Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 84, (__int64)a2);
+                                Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 84, (__int64)a2);
                                 *((_BYTE *)this + 468) = IsShellLauncherEnabledForCurrentUser(v24);
                                 v7 = 0;
                                 v6 = 0;

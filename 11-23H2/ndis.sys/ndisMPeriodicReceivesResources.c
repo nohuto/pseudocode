@@ -7,7 +7,12 @@
  *     ndisFreePeriodicReceives
  */
 
-char __fastcall ndisMPeriodicReceivesResources(__int64 a1, __int64 a2, int a3, unsigned int a4, char a5)
+char __fastcall ndisMPeriodicReceivesResources(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        __int64 a2,
+        int a3,
+        unsigned int a4,
+        char a5)
 {
   KIRQL v5; // r13
   char v6; // r15
@@ -16,23 +21,23 @@ char __fastcall ndisMPeriodicReceivesResources(__int64 a1, __int64 a2, int a3, u
   __int64 v11; // rcx
   _NET_BUFFER_LIST *v12; // rdi
   unsigned int v13; // ebp
-  _QWORD *i; // r12
+  _NET_BUFFER_LIST *i; // r12
   PNET_BUFFER_LIST v15; // rax
-  KSPIN_LOCK *v16; // rcx
-  KSPIN_LOCK *v17; // rcx
+  unsigned __int64 *p_SpinLock; // rcx
+  unsigned __int64 *v17; // rcx
 
-  *(_DWORD *)(a1 + 3236) += a4;
+  a1->PeriodicReceiveQueue.TrackingResources += a4;
   v5 = 0;
   v6 = 0;
   v8 = (_QWORD *)a2;
-  if ( *(_DWORD *)(a1 + 3168) == 1 )
+  if ( a1->PeriodicReceiveQueue.State == PeriodicReceivesOn )
   {
-    v10 = ndisCopyPeriodicReceiveNbl(a1, a3, a2);
+    v10 = ndisCopyPeriodicReceiveNbl((__int64)a1, a3, a2);
     v12 = v10;
     if ( v10 )
     {
       v13 = 1;
-      for ( i = &v10->Link.Alignment; ; i = &v15->Link.Alignment )
+      for ( i = v10; ; i = v15 )
       {
         v8 = (_QWORD *)*v8;
         if ( !v8 )
@@ -45,41 +50,42 @@ char __fastcall ndisMPeriodicReceivesResources(__int64 a1, __int64 a2, int a3, u
           ndisFreePeriodicReceives(v12);
           return v6;
         }
-        *i = v15;
+        i->Link.Alignment = (unsigned __int64)v15;
         ++v13;
       }
-      v16 = (KSPIN_LOCK *)(a1 + 3176);
+      p_SpinLock = &a1->PeriodicReceiveQueue.SpinLock;
       if ( (a5 & 1) != 0 )
       {
-        KeAcquireSpinLockAtDpcLevel(v16);
+        KeAcquireSpinLockAtDpcLevel(p_SpinLock);
       }
       else
       {
-        v5 = KeAcquireSpinLockRaiseToDpc(v16);
+        v5 = KeAcquireSpinLockRaiseToDpc(p_SpinLock);
       }
-      *(_QWORD *)(a1 + 3184) = KeGetCurrentThread();
-      if ( *(_DWORD *)(a1 + 3168) == 1 && *(int *)(a1 + 3192) + (unsigned __int64)a4 < 0x3E8 )
+      a1->PeriodicReceiveQueue.LockThread = KeGetCurrentThread();
+      if ( a1->PeriodicReceiveQueue.State == PeriodicReceivesOn
+        && a1->PeriodicReceiveQueue.NumMQueuedNbls + (unsigned __int64)a4 < 0x3E8 )
       {
-        *(_DWORD *)(a1 + 3228) += v13;
-        _InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 3224), v13);
-        if ( *(_QWORD *)(a1 + 3200) )
+        a1->PeriodicReceiveQueue.TrackingQueued += v13;
+        _InterlockedExchangeAdd(&a1->PeriodicReceiveQueue.NblsAllocated, v13);
+        if ( a1->PeriodicReceiveQueue.QueuedHead )
         {
-          **(_QWORD **)(a1 + 3208) = v12;
+          a1->PeriodicReceiveQueue.QueuedTail->Next = v12;
         }
         else
         {
-          *(_QWORD *)(a1 + 3200) = v12;
+          a1->PeriodicReceiveQueue.QueuedHead = v12;
         }
-        *(_DWORD *)(a1 + 3192) += v13;
+        a1->PeriodicReceiveQueue.NumMQueuedNbls += v13;
         v6 = 1;
-        *(_QWORD *)(a1 + 3208) = i;
+        a1->PeriodicReceiveQueue.QueuedTail = i;
       }
       else
       {
         ndisFreePeriodicReceives(v12);
       }
-      *(_QWORD *)(a1 + 3184) = 0LL;
-      v17 = (KSPIN_LOCK *)(a1 + 3176);
+      a1->PeriodicReceiveQueue.LockThread = 0LL;
+      v17 = &a1->PeriodicReceiveQueue.SpinLock;
       if ( (a5 & 1) != 0 )
       {
         KeReleaseSpinLockFromDpcLevel(v17);

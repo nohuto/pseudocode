@@ -255,7 +255,8 @@ LABEL_221:
               *((_QWORD *)v38 + 5000) = 0LL;
               if ( (v89 & 1) == 0 )
               {
-                if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || (v39 = (__int64)(v38 + 40000), PopHibernateInProgress) )
+                if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0
+                  || (v39 = (__int64)(v38 + 40000), PopHibernateInProgress) )
                 {
                   v64 = (_QWORD *)_InterlockedExchange64(v37, v39);
                   if ( v64 )
@@ -559,7 +560,8 @@ LABEL_19:
             v20 = KxTryToAcquireQueuedSpinLock(v19, v17);
             goto LABEL_31;
           }
-          if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || (v19 = (signed __int64)(v18 + 40000), PopHibernateInProgress) )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0
+            || (v19 = (signed __int64)(v18 + 40000), PopHibernateInProgress) )
           {
             v48 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v17, v19);
             if ( v48 )

@@ -13,18 +13,18 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
         winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow *this)
 {
   __int64 *v1; // rbx
-  __int64 v2; // [rsp+30h] [rbp-48h] BYREF
+  struct IUnknown v2; // [rsp+30h] [rbp-48h] BYREF
   MSG Msg; // [rsp+38h] [rbp-40h] BYREF
 
   v1 = (__int64 *)((char *)this + 32);
   if ( *((_QWORD *)this + 4) )
   {
     winrt::impl::consume_Windows_Foundation_IClosable<winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource>::Close((__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4);
-    v2 = 0LL;
+    v2.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1, &v2);
-    if ( v2 )
+    if ( v2.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v2);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v2);
     }
     memset(&Msg, 0, sizeof(Msg));
     while ( PeekMessageW(&Msg, 0LL, 0, 0, 1u) )

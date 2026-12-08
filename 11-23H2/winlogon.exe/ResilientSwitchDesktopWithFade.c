@@ -37,13 +37,13 @@ __int64 __fastcall ResilientSwitchDesktopWithFade(HDESK hDesktop, int a2, unsign
       break;
     }
     LastError = GetLastError();
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LODWORD(v16) = a3;
       WPP_SF_ll(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         (__int64)&WPP_ff6d55ae757c3f850ad3aa9ae93a9c76_Traceguids,
         LastError,
@@ -76,15 +76,11 @@ LABEL_6:
     {
       MicrosoftTelemetryAssertTriggeredNoArgs();
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xCu,
-        (__int64)&WPP_ff6d55ae757c3f850ad3aa9ae93a9c76_Traceguids,
-        v14);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_ff6d55ae757c3f850ad3aa9ae93a9c76_Traceguids, v14);
     }
   }
   return LastError;

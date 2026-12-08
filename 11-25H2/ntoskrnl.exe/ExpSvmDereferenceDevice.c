@@ -26,14 +26,10 @@ __int64 __fastcall ExpSvmDereferenceDevice(PVOID P, __int64 a2)
   int v12; // eax
   _QWORD *v13; // rcx
   PVOID *v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  bool v19; // zf
-  int v21; // [rsp+60h] [rbp+18h] BYREF
+  bool v15; // zf
+  int v17; // [rsp+60h] [rbp+18h] BYREF
 
-  v21 = 0;
+  v17 = 0;
   CurrentThread = KeGetCurrentThread();
   v5 = 0;
   --CurrentThread->SpecialApcDisable;
@@ -57,18 +53,18 @@ __int64 __fastcall ExpSvmDereferenceDevice(PVOID P, __int64 a2)
     v11 = 0;
     if ( !v9 )
     {
-      v21 = 1;
+      v17 = 1;
       v11 = 1;
     }
     v12 = v11;
     if ( !v10 && !*((_BYTE *)P + 18) )
     {
       v12 = v11 | 6;
-      v21 = v11 | 6;
+      v17 = v11 | 6;
     }
     if ( v12 )
     {
-      v5 = guard_dispatch_icall_no_overrides(*((_QWORD *)P + 6), &v21);
+      v5 = guard_dispatch_icall_no_overrides(*((_QWORD *)P + 6), &v17);
     }
     if ( !*((_DWORD *)P + 9) )
     {
@@ -94,10 +90,10 @@ __int64 __fastcall ExpSvmDereferenceDevice(PVOID P, __int64 a2)
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpAtsSvmDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpAtsSvmDeviceListLock);
-  v19 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v19 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v15 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v15 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v16, v15, v17, v18);
+    KiCheckForKernelApcDelivery();
   }
   return v5;
 }

@@ -29,7 +29,7 @@ __int64 __fastcall GamingOverlayExperienceManager::GetWindow(
   __int64 result; // rax
   struct Windows::Internal::GamingOverlay::IGameBarWindowControl *v16; // rbx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  struct Windows::Internal::GamingOverlay::IGameBarWindowControl *v18; // [rsp+50h] [rbp+8h] BYREF
+  RTL_SRWLOCK v18; // [rsp+50h] [rbp+8h] BYREF
   RTL_SRWLOCK *v19; // [rsp+58h] [rbp+10h]
 
   v6 = this + 156;
@@ -77,15 +77,15 @@ __int64 __fastcall GamingOverlayExperienceManager::GetWindow(
       winrt::impl::as<Windows::Internal::GamingOverlay::IGameBarWindowControl,winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl,0>(
         &v18,
         (volatile signed __int64 *)*Ptr);
-      v16 = v18;
-      if ( v18 )
+      v16 = (struct Windows::Internal::GamingOverlay::IGameBarWindowControl *)v18.Ptr;
+      if ( v18.Ptr )
       {
-        (*(void (__fastcall **)(struct Windows::Internal::GamingOverlay::IGameBarWindowControl *))(*(_QWORD *)v18 + 8LL))(v18);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v18.Ptr + 8LL))(v18.Ptr);
       }
       *a3 = v16;
       if ( v16 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v18);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
       }
       if ( v6 )
       {

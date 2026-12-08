@@ -20,7 +20,7 @@ void __fastcall WlRemindersTerminateWorkerCallback(PTP_CALLBACK_INSTANCE Instanc
   void *v7; // rbp
   __int64 v8; // r8
   __int64 v9; // r8
-  CUser *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   __int64 v12; // r8
   __int64 v13; // [rsp+20h] [rbp-238h]
@@ -35,12 +35,12 @@ void __fastcall WlRemindersTerminateWorkerCallback(PTP_CALLBACK_INSTANCE Instanc
     ProcessId = GetProcessId(Context);
     if ( !ProcessId )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         LastError = GetLastError();
-        WPP_SF_qD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, v5, Context, LastError);
+        WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x14u, v5, Context, LastError);
       }
       goto LABEL_28;
     }
@@ -49,23 +49,23 @@ void __fastcall WlRemindersTerminateWorkerCallback(PTP_CALLBACK_INSTANCE Instanc
     v7 = v6;
     if ( !v6 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v15 = GetLastError();
-        WPP_SF_SqD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, v8, (const char *)Name, Context, v15);
+        WPP_SF_SqD(WPP_GLOBAL_Control->Logger, 0x15u, v8, (const char *)Name, Context, v15);
       }
       goto LABEL_28;
     }
     if ( !SetEvent(v6) )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v16 = GetLastError();
-        WPP_SF_SqD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, v9, (const char *)Name, Context, v16);
+        WPP_SF_SqD(WPP_GLOBAL_Control->Logger, 0x16u, v9, (const char *)Name, Context, v16);
       }
 LABEL_27:
       CloseHandle(v7);
@@ -78,32 +78,32 @@ LABEL_37:
 LABEL_28:
       if ( TerminateProcess(Context, 0x3E3u) )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x1Au,
             (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids,
             Context);
         }
       }
-      else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-             && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-             && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+             && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+             && WPP_GLOBAL_Control->Level >= 2u )
       {
         LODWORD(v13) = GetLastError();
-        WPP_SF_qD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, v12, Context, v13);
+        WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x19u, v12, Context, v13);
       }
       goto LABEL_37;
     }
     if ( WaitForSingleObject(Context, 0x1388u) )
     {
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_27;
       }
@@ -113,15 +113,15 @@ LABEL_28:
     {
       v3 = 0;
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+        || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_27;
       }
       v11 = 24;
     }
-    WPP_SF_qS(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids, Context, Name);
+    WPP_SF_qS(v10->Logger, v11, (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids, Context, Name);
     goto LABEL_27;
   }
 }

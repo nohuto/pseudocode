@@ -48,16 +48,16 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
   int v24; // ecx
   _RTL_CRITICAL_SECTION *v25; // r8
   _RTL_CRITICAL_SECTION *v26; // rcx
-  unsigned __int64 v27; // rdx
+  PRTL_CRITICAL_SECTION_DEBUG v27; // rdx
   _RTL_CRITICAL_SECTION *v28; // rdx
-  __int64 v29; // rcx
-  unsigned __int64 v30; // r8
+  HANDLE *v29; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG v30; // r8
   _RTL_CRITICAL_SECTION *v31; // r8
   _RTL_CRITICAL_SECTION *v32; // rcx
   PRTL_CRITICAL_SECTION_DEBUG v33; // r9
   unsigned int v34; // edx
   _RTL_CRITICAL_SECTION *v35; // r8
-  __int64 p_OwningThread; // rcx
+  HANDLE *p_OwningThread; // rcx
   PRTL_CRITICAL_SECTION_DEBUG v37; // r9
   unsigned int v38; // edx
   __int64 v40; // [rsp+0h] [rbp-40h] BYREF
@@ -78,9 +78,9 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+88h]
 
   v4 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v5 = (GUID **)a1[1];
     v6 = &GUID_00000000_0000_0000_0000_000000000000;
@@ -88,12 +88,7 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
     {
       v6 = *v5;
     }
-    WPP_SF_S_guid_(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      (__int64)WPP_GLOBAL_Control,
-      a3,
-      &(*a1)[18].DebugInfo->Type,
-      (__int64)v6);
+    WPP_SF_S_guid_(WPP_GLOBAL_Control->Logger, (__int64)WPP_GLOBAL_Control, a3, &(*a1)[18].DebugInfo->Type, (__int64)v6);
   }
   LOBYTE(v44) = 0;
   v45 = 1.0;
@@ -161,16 +156,11 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
     v20 = *a1 + 20;
     EnterCriticalSection(v20);
     v46 = (__int64)v20;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_Sg(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x40u,
-        v21,
-        &(*a1)[18].DebugInfo->Type,
-        *(float *)&(*a1)[21].DebugInfo);
+      WPP_SF_Sg(WPP_GLOBAL_Control->Logger, 0x40u, v21, &(*a1)[18].DebugInfo->Type, *(float *)&(*a1)[21].DebugInfo);
     }
     DebugInfo = (int)(*a1)[21].DebugInfo;
     DebugInfo_high = HIDWORD((*a1)[21].DebugInfo);
@@ -194,7 +184,7 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
           v32,
           (void (__fastcall ***)(_QWORD, __int64 *))&v47);
         v35 = *a1;
-        p_OwningThread = (__int64)&(*a1)[12].OwningThread;
+        p_OwningThread = &(*a1)[12].OwningThread;
         v37 = a1[1]->DebugInfo;
         v38 = (unsigned int)a1[4]->DebugInfo;
         v47 = &CAudioChannelVolumeChanged::`vftable'{for `CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::CListWorker'};
@@ -204,7 +194,7 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
         v51 = __PAIR64__(v38, SpinCount);
         v52 = v37;
         CLockedList_UniqueValuesOnly<CAudioSessionControlNotificationProcess,0>::ForEachEntry(
-          p_OwningThread,
+          (__int64)p_OwningThread,
           (void (__fastcall ***)(_QWORD, _QWORD))&v48);
       }
     }
@@ -212,35 +202,35 @@ __int64 __fastcall lambda_e8121956d31e1d24b8dd663b58e38340_::operator()(
     {
       v25 = *a1;
       v26 = (_RTL_CRITICAL_SECTION *)((char *)*a1 + 432);
-      v27 = (unsigned __int64)a1[1]->DebugInfo;
+      v27 = a1[1]->DebugInfo;
       v47 = &CAudioSessionVolumeChanged::`vftable'{for `CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::CListWorker'};
       v48 = &CAudioSessionVolumeChanged::`vftable'{for `CLockedList_UniqueValuesOnly<CAudioSessionControlNotificationProcess,0>::CListWorker'};
       v49 = v25;
       LODWORD(v50) = DebugInfo;
       BYTE4(v50) = DebugInfo_high != 0;
-      v51 = v27;
+      v51 = (unsigned __int64)v27;
       CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::ForEachEntry(
         v26,
         (void (__fastcall ***)(_QWORD, __int64 *))&v47);
       v28 = *a1;
-      v29 = (__int64)&(*a1)[12].OwningThread;
-      v30 = (unsigned __int64)a1[1]->DebugInfo;
+      v29 = &(*a1)[12].OwningThread;
+      v30 = a1[1]->DebugInfo;
       v47 = &CAudioSessionVolumeChanged::`vftable'{for `CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::CListWorker'};
       v48 = &CAudioSessionVolumeChanged::`vftable'{for `CLockedList_UniqueValuesOnly<CAudioSessionControlNotificationProcess,0>::CListWorker'};
       v49 = v28;
       LODWORD(v50) = DebugInfo;
       BYTE4(v50) = DebugInfo_high != 0;
-      v51 = v30;
+      v51 = (unsigned __int64)v30;
       CLockedList_UniqueValuesOnly<CAudioSessionControlNotificationProcess,0>::ForEachEntry(
-        v29,
+        (__int64)v29,
         (void (__fastcall ***)(_QWORD, _QWORD))&v48);
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x41u,
         (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids,
         &(*a1)[18].DebugInfo->Type);

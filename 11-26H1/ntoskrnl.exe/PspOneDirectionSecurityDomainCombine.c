@@ -50,7 +50,12 @@ char __fastcall PspOneDirectionSecurityDomainCombine(__int64 Object)
           v5 = (_DWORD *)PsProcessType + 19;
           memset(&SubjectContext, 0, sizeof(SubjectContext));
           SeCaptureSubjectContextEx(0LL, v4, &SubjectContext);
-          v3 = SepCreateAccessStateFromSubjectContext(&SubjectContext, &PassedAccessState, v13, 40, v5);
+          v3 = SepCreateAccessStateFromSubjectContext(
+                 &SubjectContext,
+                 &PassedAccessState,
+                 (struct _KLOCK_ENTRIES *)v13,
+                 40,
+                 v5);
           if ( v3 >= 0 )
           {
             if ( ObOpenObjectByPointer(

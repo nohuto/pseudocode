@@ -11,7 +11,10 @@
  *     <none>
  */
 
-_BOOL8 __fastcall InlineIsEqualGUID(_DWORD *a1, _DWORD *a2)
+_BOOL8 __fastcall InlineIsEqualGUID(struct _GUID *a1, GUID *a2)
 {
-  return *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3];
+  return a1->Data1 == a2->Data1
+      && *(_DWORD *)&a1->Data2 == *(_DWORD *)&a2->Data2
+      && *(_DWORD *)a1->Data4 == *(_DWORD *)a2->Data4
+      && *(_DWORD *)&a1->Data4[4] == *(_DWORD *)&a2->Data4[4];
 }

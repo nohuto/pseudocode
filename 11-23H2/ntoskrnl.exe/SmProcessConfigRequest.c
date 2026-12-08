@@ -14,7 +14,7 @@
 
 __int64 __fastcall SmProcessConfigRequest(unsigned __int64 a1, int a2, KPROCESSOR_MODE a3)
 {
-  __int64 v5; // rcx
+  unsigned __int64 v5; // rcx
   unsigned int v6; // eax
   unsigned int v7; // ecx
   __int64 ProcessPartition; // rdx

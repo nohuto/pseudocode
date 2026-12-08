@@ -32,7 +32,7 @@ __int64 __fastcall FacadeWindow::RuntimeClassInitialize(
   memset_0(&WndClass, 0, sizeof(WndClass));
   WndClass.cbWndExtra = 8;
   WndClass.lpfnWndProc = (WNDPROC)CWRLImpWndProc<FacadeWindow>::s_WndProcBase;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   WndClass.lpszClassName = L"FacadeWindow";
   RegisterClassW(&WndClass);

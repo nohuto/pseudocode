@@ -84,7 +84,7 @@ __int64 __fastcall PublishApoTelemetry(RTL_SRWLOCK *a1, struct _GUID *a2)
           std::_Ref_count_base::_Decref(v19[1]);
         }
       }
-      v12 = _AllocString<CTCoAllocPolicy>((__int64)v10, v9, (const wchar_t *)a1, (_QWORD *)v18);
+      v12 = _AllocString<CTCoAllocPolicy>((__int64)v10, v9, (const wchar_t *)a1, (IMMDevice *)v18);
       v13 = v12;
       if ( v12 < 0 )
       {

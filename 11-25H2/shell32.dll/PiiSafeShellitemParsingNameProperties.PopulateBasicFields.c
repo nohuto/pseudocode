@@ -184,7 +184,7 @@ void __fastcall PiiSafeShellitemParsingNameProperties::PopulateBasicFields(
             wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)ppidl);
             v46 = wil::details::static_lazy<PiiSafeFolderList>::get(
                     v45,
-                    (void (__cdecl *)())_lambda_8a5fbf835690efcf02570e7e9326c5fe_::_lambda_invoker_cdecl_);
+                    _lambda_8a5fbf835690efcf02570e7e9326c5fe_::_lambda_invoker_cdecl_);
             if ( v46 )
             {
               v47 = PiiSafeFolderList::ReturnMatchingRegistryFolder((__int64)v46, (LPCITEMIDLIST *)&pszPath);
@@ -353,7 +353,7 @@ LABEL_35:
             PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
               (void **)&v52,
               a2,
-              (__int64)&PKEY_FileExtension);
+              &PKEY_FileExtension);
             if ( v52 )
             {
               v35 = v52 + 1;
@@ -404,7 +404,7 @@ LABEL_35:
             PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
               (void **)&v52,
               a2,
-              (__int64)&PKEY_MsGraph_RecommendationReason);
+              &PKEY_MsGraph_RecommendationReason);
             if ( v52 )
             {
               ReasonMarkerType = PiiSafeShellitemParsingNameProperties::GetReasonMarkerType(v52);
@@ -413,10 +413,7 @@ LABEL_35:
                 *((_DWORD *)this + 21) = (int)ReasonMarkerType;
               }
             }
-            PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
-              &v51,
-              a2,
-              (__int64)&PKEY_Home_DriveType);
+            PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(&v51, a2, &PKEY_Home_DriveType);
             if ( v51 )
             {
               wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator=(
@@ -429,7 +426,7 @@ LABEL_35:
           PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
             (void **)&v55,
             a2,
-            (__int64)&PKEY_MsGraph_GraphFileType);
+            &PKEY_MsGraph_GraphFileType);
           if ( v55 )
           {
             v51 = 0LL;

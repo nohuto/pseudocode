@@ -7,29 +7,29 @@
  *     WheaSelLogErrorPkt
  */
 
-void __fastcall WheaSelLogEvent(_DWORD *Src)
+void __fastcall WheaSelLogEvent(PWHEA_EVENT_LOG_ENTRY Src)
 {
-  int v1; // edx
-  _DWORD *v3; // rcx
+  _WHEA_EVENT_LOG_ENTRY_FLAGS v1; // edx
+  unsigned int *p_OwnerTag; // rcx
   int v4; // r8d
-  int v5; // r8d
-  size_t v6; // rdx
-  char *v7; // rcx
-  int v8; // ecx
+  unsigned int v5; // r8d
+  size_t PayloadLength; // rdx
+  PWHEA_EVENT_LOG_ENTRY v7; // rcx
+  _WHEA_EVENT_LOG_ENTRY_ID Id; // ecx
   bool v9; // zf
 
-  v1 = Src[6];
-  if ( (v1 & 0x10) != 0 )
+  v1.0 = ($26E95845B33B84F42665E352BF23E268)Src->Header.Flags;
+  if ( (*(_BYTE *)&v1.0 & 0x10) != 0 )
   {
-    v3 = Src + 4;
-    if ( (v1 & 0x20) != 0 )
+    p_OwnerTag = &Src->Header.OwnerTag;
+    if ( (*(_BYTE *)&v1.0 & 0x20) != 0 )
     {
       v4 = 6;
     }
     else
     {
-      v5 = *v3 << 16;
-      if ( (v1 & 0x40) != 0 )
+      v5 = *p_OwnerTag << 16;
+      if ( (*(_BYTE *)&v1.0 & 0x40) != 0 )
       {
         v4 = v5 | 7;
       }
@@ -38,25 +38,25 @@ void __fastcall WheaSelLogEvent(_DWORD *Src)
         v4 = v5 | 1;
       }
     }
-    v6 = (unsigned int)Src[7];
-    *v3 = 1280201291;
-    v7 = (char *)(Src + 8);
+    PayloadLength = Src->Header.PayloadLength;
+    *p_OwnerTag = 1280201291;
+    v7 = Src + 1;
     goto LABEL_13;
   }
-  v8 = Src[5];
-  if ( v8 != -2147483643 )
+  Id = Src->Header.Id;
+  if ( Id != WheaEventLogEntryIdStartedReportHwError )
   {
-    v6 = (unsigned int)Src[7];
-    if ( v8 == -2147483606 )
+    PayloadLength = Src->Header.PayloadLength;
+    if ( Id == WheaEventLogEntryIdSELBugCheckRecovery )
     {
-      v7 = (char *)(Src + 8);
-      v4 = (Src[4] << 16) | 8;
+      v7 = Src + 1;
+      v4 = (Src->Header.OwnerTag << 16) | 8;
     }
     else
     {
-      v6 = (unsigned int)(v6 + 32);
-      v9 = v8 == -2147483601;
-      v7 = (char *)Src;
+      PayloadLength = (unsigned int)(PayloadLength + 32);
+      v9 = Id == WheaEventLogEntryIdSELBugCheckInfo;
+      v7 = Src;
       if ( v9 )
       {
         v4 = 9;
@@ -67,7 +67,7 @@ void __fastcall WheaSelLogEvent(_DWORD *Src)
       }
     }
 LABEL_13:
-    WheapLogIpmiSELEvent(v7, v6, v4);
+    WheapLogIpmiSELEvent(v7, PayloadLength, v4);
     return;
   }
   WheaSelLogErrorPkt((__int64)Src);

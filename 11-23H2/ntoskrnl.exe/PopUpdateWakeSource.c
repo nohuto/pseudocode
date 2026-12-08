@@ -46,7 +46,7 @@ __int64 __fastcall PopUpdateWakeSource(PVOID Object)
       qword_140C3E7C8 = (__int64)Pool2;
       Pool2 = 0LL;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

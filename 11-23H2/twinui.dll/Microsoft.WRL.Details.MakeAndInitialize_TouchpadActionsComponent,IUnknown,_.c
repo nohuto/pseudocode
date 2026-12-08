@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TouchpadActionsCom
   TouchpadActionsComponent *v2; // rax
   TouchpadActionsComponent *v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rdx
+  struct _GUID *v5; // rdx
   struct IUnknown *AsSite; // rax
   const struct _GUID *v8; // rdx
   void **v9; // r8

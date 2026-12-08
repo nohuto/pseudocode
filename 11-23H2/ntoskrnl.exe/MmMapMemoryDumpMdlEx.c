@@ -13,6 +13,6 @@ NTSTATUS MmMapMemoryDumpMdlEx(PVOID Va, PFN_NUMBER PageTotal, PMDL MemoryDumpMdl
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  MiMapMemoryDumpMdl((unsigned __int64)Va, PageTotal, (__int64)MemoryDumpMdl, Flags);
+  MiMapMemoryDumpMdl((unsigned __int64)Va, PageTotal, MemoryDumpMdl, Flags);
   return 0;
 }

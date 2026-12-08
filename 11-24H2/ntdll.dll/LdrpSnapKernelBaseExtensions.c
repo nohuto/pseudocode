@@ -178,7 +178,7 @@ const IMAGE_DELAYLOAD_DESCRIPTOR *LdrpSnapKernelBaseExtensions()
           : (_BYTE *)(&SharedUserData + 901);
       if ( (*v26 & 0x20) != 0 )
       {
-        LdrpLogEtwEvent(5328, 0LL, 0, 0, &DestinationString.Length, 0LL);
+        LdrpLogEtwEvent(5328, 0LL, 0, 0, &DestinationString, 0LL);
       }
     }
     if ( *(_BYTE *)ApiSetMap == 7 )

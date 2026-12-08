@@ -225,11 +225,11 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall winrt::com_ptr<ISnapComponent>::unconditional_release_ref(__int64 *a1)
+__int64 __fastcall winrt::com_ptr<ISnapComponent>::unconditional_release_ref(RTL_SRWLOCK *a1)
 {
-  __int64 v1; // rdx
+  PVOID Ptr; // rdx
 
-  v1 = *a1;
-  *a1 = 0LL;
-  return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  Ptr = a1->Ptr;
+  a1->Ptr = 0LL;
+  return (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
 }

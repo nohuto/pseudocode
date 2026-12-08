@@ -60,7 +60,7 @@ _DWORD *__fastcall RtlpComputePath(__int64 a1, unsigned int a2, __int64 a3, char
 
   v43 = a4;
   v42 = a1;
-  v5 = ((unsigned __int64)qword_1801E04F0 >> 60) & 3;
+  v5 = (LdrSystemDllInitBlock.MitigationOptionsMap.Map[0] >> 60) & 3;
   Src = 0LL;
   Size[0] = 0LL;
   Size[1] = 0LL;

@@ -8,12 +8,12 @@
  *     RtlpDeCommitQueryDebugInfo
  */
 
-__int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
+__int64 __fastcall RtlQueryProcessBackTraceInformation(PRTL_DEBUG_INFORMATION a1)
 {
   PRTL_SRWLOCK v2; // rbx
   char *DebugInfo; // rax
-  __int64 v5; // r14
-  int Ptr_high; // eax
+  _RTL_PROCESS_BACKTRACES *v5; // r14
+  ULONG Ptr_high; // eax
   char *v7; // r15
   int v8; // edi
   int v9; // esi
@@ -26,7 +26,7 @@ __int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
     return 0LL;
   }
   DebugInfo = RtlpCommitQueryDebugInfo(a1, 0x18u);
-  v5 = (__int64)DebugInfo;
+  v5 = (_RTL_PROCESS_BACKTRACES *)DebugInfo;
   if ( !DebugInfo )
   {
     return 3221225495LL;
@@ -36,7 +36,7 @@ __int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
   *((_QWORD *)DebugInfo + 1) = v2[23].Value - v2[17].Value;
   *((_DWORD *)DebugInfo + 4) = v2[22].0;
   Ptr_high = HIDWORD(v2[22].Ptr);
-  *(_DWORD *)(v5 + 20) = Ptr_high;
+  v5->NumberOfBackTraces = Ptr_high;
   v7 = RtlpCommitQueryDebugInfo(a1, 272 * Ptr_high);
   if ( v7 )
   {
@@ -57,12 +57,12 @@ __int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
   else
   {
     v8 = -1073741801;
-    RtlpDeCommitQueryDebugInfo((__int64)a1, v5, 0x18u);
+    RtlpDeCommitQueryDebugInfo(a1, (__int64)v5, 0x18u);
   }
   *((_BYTE *)&v2[16].0 + 1) = 0;
   if ( v8 >= 0 )
   {
-    a1[13] = v5;
+    a1->BackTraces = v5;
   }
   return (unsigned int)v8;
 }

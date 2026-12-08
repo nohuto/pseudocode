@@ -29,14 +29,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Get
   __int128 *Ptr; // rdi
   __int128 *i; // rbx
   _QWORD *v10; // rax
-  _OWORD *v11; // rdx
+  struct tagRECT *v11; // rdx
   _OWORD *v12; // rdx
-  __int64 v13; // [rsp+20h] [rbp-59h] BYREF
+  struct IUnknown v13; // [rsp+20h] [rbp-59h] BYREF
   __int64 v14; // [rsp+28h] [rbp-51h] BYREF
   _QWORD v15[2]; // [rsp+30h] [rbp-49h] BYREF
   _QWORD v16[8]; // [rsp+40h] [rbp-39h] BYREF
   _BYTE v17[16]; // [rsp+80h] [rbp+7h] BYREF
-  __int128 v18; // [rsp+90h] [rbp+17h] BYREF
+  struct tagRECT v18; // [rsp+90h] [rbp+17h] BYREF
 
   AcquireSRWLockExclusive(SRWLock);
   v15[1] = SRWLock;
@@ -45,11 +45,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Get
     (__int64 **)&SRWLock[2],
     &v13);
   v6 = 0;
-  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v13);
+  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v13);
   while ( v6 != NetworkConnectivityLevel )
   {
     winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::UI::Shell::WindowTabView>,winrt::Windows::Internal::UI::Shell::WindowTabView>::GetAt(
-      &v13,
+      (__int64 *)&v13,
       (winrt *)&v14,
       v6);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
@@ -60,10 +60,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Get
                    v15,
                    (__int64)&v18) == SRWLock[12].Ptr )
     {
-      v11 = *(_OWORD **)(a2 + 8);
-      if ( v11 == *(_OWORD **)(a2 + 16) )
+      v11 = *(struct tagRECT **)(a2 + 8);
+      if ( v11 == *(struct tagRECT **)(a2 + 16) )
       {
-        std::vector<winrt::guid>::_Emplace_reallocate<winrt::guid const &>((void **)a2, (__int64)v11, &v18);
+        std::vector<winrt::guid>::_Emplace_reallocate<winrt::guid const &>(
+          (void **)a2,
+          (__int64)v11,
+          (__int128 *)&v18.left);
       }
       else
       {
@@ -81,9 +84,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Get
     }
     ++v6;
   }
-  if ( v13 )
+  if ( v13.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
   }
   Ptr = (__int128 *)SRWLock[12].Ptr;
   for ( i = *(__int128 **)Ptr; i != Ptr; i = *(__int128 **)i )

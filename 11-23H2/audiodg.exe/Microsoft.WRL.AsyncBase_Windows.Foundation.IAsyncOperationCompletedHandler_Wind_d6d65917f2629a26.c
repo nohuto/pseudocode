@@ -23,7 +23,7 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
   __int64 *v4; // rdi
   unsigned int v5; // eax
   unsigned int v7; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v8; // [rsp+48h] [rbp+10h] BYREF
+  struct IUnknown v8; // [rsp+48h] [rbp+10h] BYREF
   __int64 (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+18h] BYREF
 
   v2 = 0;
@@ -35,23 +35,23 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
   {
     v9 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a1;
     Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef((__int64 *)&v9);
-    v8 = 0LL;
+    v8.lpVtbl = 0LL;
     Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceOperationComplete(a1);
     if ( (int)Microsoft::WRL::ComPtr<IAsyncInfo>::As<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>(
                 &v9,
-                &v8) >= 0 )
+                (__int64 *)&v8) >= 0 )
     {
       v7 = -2;
       _InterlockedCompareExchange((volatile signed __int32 *)&v7, *(_DWORD *)(a1 + 56), -2);
       Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceCompletionNotificationStart(a1);
-      v5 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)*v4 + 24LL))(*v4, v8, v7);
+      v5 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, _QWORD))(*(_QWORD *)*v4 + 24LL))(*v4, v8.lpVtbl, v7);
       v2 = Microsoft::WRL::ErrorPropagationPolicyTraits<-1>::FireCompletionErrorPropagationPolicyFilter(
              v5,
              *v4,
              *(_QWORD *)(a1 + 40));
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 32), 0xFFFFFFFF) == 1 )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)(a1 + 24));
+        Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)(a1 + 24));
       }
       Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceCompletionNotificationComplete();
     }

@@ -13,15 +13,17 @@ __int64 __fastcall CVirtualDesktopManager::UpdateCurrentDesktop(
         struct IUnknown *a2,
         struct IVirtualDesktop *a3)
 {
-  __int64 *v3; // rbx
+  IUnknown **v3; // rbx
 
-  v3 = (__int64 *)((char *)this + 184);
+  v3 = (IUnknown **)((char *)this + 184);
   if ( (unsigned int)SHIsSameObject(a2, *((struct IUnknown **)this + 23)) )
   {
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 24,
       *v3);
-    wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(v3, (__int64)a3);
+    wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
+      (__int64 *)v3,
+      (IUnknown *)a3);
   }
   return 0LL;
 }

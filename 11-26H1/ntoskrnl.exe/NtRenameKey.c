@@ -37,8 +37,8 @@ NTSTATUS NtRenameKey(HANDLE KeyHandle, PCUNICODE_STRING NewName)
   char v7; // si
   int v8; // ebx
   char v9; // r13
-  unsigned int v10; // ebx
-  _WORD *v11; // r12
+  unsigned int Length; // ebx
+  wchar_t *Buffer; // r12
   __int64 v12; // rcx
   __int64 v13; // r8
   struct _PRIVILEGE_SET *TransientPoolWithQuota; // rax
@@ -49,7 +49,7 @@ NTSTATUS NtRenameKey(HANDLE KeyHandle, PCUNICODE_STRING NewName)
   BOOLEAN v20; // [rsp+44h] [rbp-124h]
   PVOID Object; // [rsp+50h] [rbp-118h] BYREF
   int v22; // [rsp+58h] [rbp-110h] BYREF
-  __int128 v23; // [rsp+60h] [rbp-108h] BYREF
+  UNICODE_STRING v23; // [rsp+60h] [rbp-108h] BYREF
   __int128 v24; // [rsp+78h] [rbp-F0h] BYREF
   struct _PRIVILEGE_SET *v25; // [rsp+88h] [rbp-E0h]
   __int128 v26; // [rsp+90h] [rbp-D8h] BYREF
@@ -58,7 +58,7 @@ NTSTATUS NtRenameKey(HANDLE KeyHandle, PCUNICODE_STRING NewName)
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+B8h] [rbp-B0h] BYREF
   __int128 v30; // [rsp+D8h] [rbp-90h] BYREF
   __int64 v31; // [rsp+E8h] [rbp-80h]
-  __int128 v32; // [rsp+F0h] [rbp-78h] BYREF
+  UNICODE_STRING v32; // [rsp+F0h] [rbp-78h] BYREF
   _KAPC_STATE ApcState; // [rsp+100h] [rbp-68h] BYREF
 
   v30 = 0LL;
@@ -90,23 +90,23 @@ NTSTATUS NtRenameKey(HANDLE KeyHandle, PCUNICODE_STRING NewName)
     v9 = 0;
     goto LABEL_37;
   }
-  v8 = CmpCaptureUnicodeString((__int64)&v23, (unsigned int *)&NewName->Length, PreviousMode);
+  v8 = CmpCaptureUnicodeString(&v23, (unsigned int *)&NewName->Length, PreviousMode);
   if ( v8 < 0 )
   {
     v9 = 0;
     goto LABEL_37;
   }
-  v10 = (unsigned __int16)v23;
-  if ( (unsigned __int16)(v23 - 1) > 0x1FFu )
+  Length = v23.Length;
+  if ( (unsigned __int16)(v23.Length - 1) > 0x1FFu )
   {
     v8 = -1073741811;
     v9 = 0;
     goto LABEL_37;
   }
-  v11 = (_WORD *)*((_QWORD *)&v23 + 1);
-  if ( CmpDoesBufferRequireCapturing(PreviousMode, *((const void **)&v23 + 1)) )
+  Buffer = v23.Buffer;
+  if ( CmpDoesBufferRequireCapturing(PreviousMode, v23.Buffer) )
   {
-    TransientPoolWithQuota = (struct _PRIVILEGE_SET *)CmpAllocateTransientPoolWithQuota(v12, v10, 0x426E4D43u);
+    TransientPoolWithQuota = (struct _PRIVILEGE_SET *)CmpAllocateTransientPoolWithQuota(v12, Length, 0x426E4D43u);
     v5 = TransientPoolWithQuota;
     v25 = TransientPoolWithQuota;
     if ( !TransientPoolWithQuota )
@@ -116,20 +116,20 @@ NTSTATUS NtRenameKey(HANDLE KeyHandle, PCUNICODE_STRING NewName)
       v9 = 0;
       goto LABEL_37;
     }
-    CmpCaptureUnicodeStringBuffer((unsigned __int16 *)&v23, TransientPoolWithQuota, PreviousMode);
-    v11 = (_WORD *)*((_QWORD *)&v23 + 1);
-    LOWORD(v10) = v23;
+    CmpCaptureUnicodeStringBuffer(&v23.Length, TransientPoolWithQuota, PreviousMode);
+    Buffer = v23.Buffer;
+    LOWORD(Length) = v23.Length;
   }
-  if ( !*v11 )
+  if ( !*Buffer )
   {
     v8 = -1073741811;
     v4 = 0;
     v9 = 0;
     goto LABEL_37;
   }
-  for ( i = 0; i < (unsigned __int16)v10 >> 1; ++i )
+  for ( i = 0; i < (unsigned __int16)Length >> 1; ++i )
   {
-    if ( v11[i] == 92 )
+    if ( Buffer[i] == 92 )
     {
       v8 = -1073741811;
 LABEL_17:
@@ -203,7 +203,7 @@ LABEL_20:
   {
     CmpAttachToRegistryProcess(&ApcState);
     v32 = v23;
-    v8 = CmRenameKey((__int64)Object, (unsigned __int16 *)&v32, PreviousMode);
+    v8 = CmRenameKey((__int64)Object, &v32.Length, PreviousMode);
     CmpDetachFromRegistryProcess((__int64)&ApcState);
   }
 LABEL_37:

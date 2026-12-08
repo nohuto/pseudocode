@@ -6,17 +6,17 @@
  *     <none>
  */
 
-char __fastcall LdrpCheckKnownDllFullPath(__int64 a1, __int64 a2)
+char __fastcall LdrpCheckKnownDllFullPath(UNICODE_STRING *a1, UNICODE_STRING *a2)
 {
   unsigned __int16 i; // ax
-  __int16 v4; // dx
+  wchar_t v4; // dx
   __int64 v5; // rdx
   __int16 v6; // ax
-  __int64 v7; // r8
-  char *v8; // r10
+  wchar_t *v7; // r8
+  wchar_t *Buffer; // r10
   unsigned __int16 v9; // r8
-  char *v10; // r11
-  signed __int64 v11; // rbx
+  wchar_t *v10; // r11
+  char *v11; // rbx
   unsigned __int64 v12; // r8
   unsigned __int64 v13; // r9
 
@@ -24,9 +24,9 @@ char __fastcall LdrpCheckKnownDllFullPath(__int64 a1, __int64 a2)
   {
     return 0;
   }
-  for ( i = *(_WORD *)a1 >> 1; i; --i )
+  for ( i = a1->Length >> 1; i; --i )
   {
-    v4 = *(_WORD *)(*(_QWORD *)(a1 + 8) + 2LL * i - 2);
+    v4 = a1->Buffer[i - 1];
     if ( v4 == 92 )
     {
       break;
@@ -38,26 +38,26 @@ char __fastcall LdrpCheckKnownDllFullPath(__int64 a1, __int64 a2)
   }
   v5 = i;
   v6 = 2 * i;
-  v7 = *(_QWORD *)(a1 + 8) + 2 * v5;
-  *(_QWORD *)(a2 + 8) = v7;
-  *(_WORD *)a2 = *(_WORD *)a1 - v6;
-  *(_WORD *)(a2 + 2) = *(_WORD *)(a1 + 2) - v6;
-  v8 = *(char **)(a1 + 8);
-  v9 = v7 - (_WORD)v8 - 2;
+  v7 = &a1->Buffer[v5];
+  a2->Buffer = v7;
+  a2->Length = a1->Length - v6;
+  a2->MaximumLength = a1->MaximumLength - v6;
+  Buffer = a1->Buffer;
+  v9 = (_WORD)v7 - (_WORD)Buffer - 2;
   if ( v9 != LdrpKnownDllPath.Length )
   {
     return 0;
   }
-  v10 = &v8[v9];
-  v11 = (char *)LdrpKnownDllPath.Buffer - v8;
+  v10 = (wchar_t *)((char *)Buffer + v9);
+  v11 = (char *)((char *)LdrpKnownDllPath.Buffer - (char *)Buffer);
   while ( 1 )
   {
-    if ( v8 >= v10 )
+    if ( Buffer >= v10 )
     {
       return 1;
     }
-    v12 = *(unsigned __int16 *)v8;
-    v13 = *(unsigned __int16 *)&v8[v11];
+    v12 = *Buffer;
+    v13 = *(unsigned __int16 *)((char *)Buffer + (_QWORD)v11);
     if ( (_WORD)v12 != (_WORD)v13 )
     {
       if ( (unsigned int)v12 >= 0x61 )
@@ -112,7 +112,7 @@ char __fastcall LdrpCheckKnownDllFullPath(__int64 a1, __int64 a2)
         break;
       }
     }
-    v8 += 2;
+    ++Buffer;
   }
   return 0;
 }

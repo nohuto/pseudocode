@@ -50,7 +50,7 @@ unsigned __int64 __fastcall IpsLbProcessLoopbackPacketChain(
   __int64 *v38; // [rsp+98h] [rbp-39h]
   _OWORD v39[2]; // [rsp+A0h] [rbp-31h] BYREF
   __int128 v40; // [rsp+C0h] [rbp-11h]
-  unsigned __int64 v41; // [rsp+D0h] [rbp-1h] BYREF
+  __int64 v41; // [rsp+D0h] [rbp-1h] BYREF
   int v42; // [rsp+D8h] [rbp+7h]
   __int16 v43; // [rsp+DCh] [rbp+Bh]
   __int16 v44; // [rsp+DEh] [rbp+Dh]
@@ -80,7 +80,8 @@ unsigned __int64 __fastcall IpsLbProcessLoopbackPacketChain(
   v32 = 0LL;
   v33 = 0;
   v37 = 0LL;
-  v41 = __PAIR64__(a4, a3);
+  HIDWORD(v41) = a4;
+  LODWORD(v41) = a3;
   RtlAcquireReadLock((volatile signed __int32 *)&qword_140231E88, v16);
   v8 = a4 == DWORD1(xmmword_140231EA0);
   if ( a4 == DWORD1(xmmword_140231EB8) )
@@ -159,7 +160,7 @@ LABEL_18:
   if ( v37 )
   {
     _InterlockedAdd64(&qword_140231EC8, (unsigned int)v32);
-    return (*(__int64 (__fastcall **)(_QWORD, __int64, char *, __int64, unsigned __int64 *))(*((_QWORD *)a1 + 1) + 152LL))(
+    return (*(__int64 (__fastcall **)(_QWORD, __int64, char *, __int64, __int64 *))(*((_QWORD *)a1 + 1) + 152LL))(
              *((_QWORD *)a1 + 4),
              a2,
              &v33,

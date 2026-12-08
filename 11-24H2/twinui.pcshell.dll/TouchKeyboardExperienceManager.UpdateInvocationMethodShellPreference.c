@@ -43,7 +43,7 @@ void __fastcall TouchKeyboardExperienceManager::UpdateInvocationMethodShellPrefe
     IsManagedByOrganization);
   if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
   {
-    winrt::hstring::hstring((struct winrt::impl::shared_hstring_header **)&v8, (__int64)&hstringHeader);
+    winrt::hstring::hstring((struct winrt::impl::shared_hstring_header **)&v8, &hstringHeader);
     v6 = (KeyboardHosting::TabTipAdapter *)*((_QWORD *)this + 72);
     v10 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"InvocationMethod", 0x11u, 0x10u);

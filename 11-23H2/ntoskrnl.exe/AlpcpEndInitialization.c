@@ -19,7 +19,7 @@ signed __int32 __fastcall AlpcpEndInitialization(__int64 a1)
   v1 = a1 - 16;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 - 16));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 - 16));
   }
   return KeAbPostRelease(v1);
 }

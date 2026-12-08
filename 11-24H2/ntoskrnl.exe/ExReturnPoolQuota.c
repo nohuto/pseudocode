@@ -243,7 +243,7 @@ LABEL_10:
         {
           KeBugCheckEx(0x18u, 0LL, v8, 4uLL, v25);
         }
-        ObpDeferObjectDeletion(v8 - 48);
+        ObpDeferObjectDeletion((LIST_ENTRY *)(v8 - 48));
       }
     }
   }

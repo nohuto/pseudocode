@@ -43,7 +43,7 @@ bool __fastcall SeAccessCheckWithHint(
         unsigned int a5,
         unsigned int a6,
         LUID **a7,
-        _DWORD *a8,
+        const GENERIC_MAPPING *a8,
         char a9,
         unsigned int *a10,
         int *a11)
@@ -93,14 +93,14 @@ bool __fastcall SeAccessCheckWithHint(
   unsigned __int8 v56; // cl
   char *v57; // rcx
   unsigned __int64 v58; // rax
-  int v59; // edi
+  unsigned int v59; // edi
   char v60; // al
   unsigned int v61; // r12d
   unsigned int v62; // edi
   unsigned int v63; // eax
   int *v64; // r12
   PACCESS_TOKEN v65; // r9
-  PACCESS_TOKEN PrimaryToken; // r8
+  PACCESS_TOKEN v66; // r8
   char v67; // si
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v68; // r9
   _DWORD *v69; // r10
@@ -118,8 +118,8 @@ bool __fastcall SeAccessCheckWithHint(
   ULONGLONG v81; // rax
   _DWORD *v82; // rax
   int v83; // eax
-  __int64 *v84; // rdi
-  char *v85; // rbx
+  PSECURITY_SUBJECT_CONTEXT v84; // rdi
+  char *PrimaryToken; // rbx
   char v86; // r14
   ULONGLONG TokenTrustLevel; // rax
   unsigned int v88; // ecx
@@ -189,7 +189,7 @@ bool __fastcall SeAccessCheckWithHint(
   __int128 v152; // [rsp+110h] [rbp-10h] BYREF
   __int64 v153; // [rsp+120h] [rbp+0h]
   _QWORD *v154; // [rsp+128h] [rbp+8h]
-  _DWORD *v155; // [rsp+130h] [rbp+10h]
+  GENERIC_MAPPING *v155; // [rsp+130h] [rbp+10h]
   int v156; // [rsp+138h] [rbp+18h] BYREF
   __int64 v157; // [rsp+140h] [rbp+20h]
   int *v158; // [rsp+148h] [rbp+28h]
@@ -207,7 +207,7 @@ bool __fastcall SeAccessCheckWithHint(
   v129 = a4;
   v135 = a6;
   v159 = a7;
-  v155 = a8;
+  v155 = (GENERIC_MAPPING *)a8;
   v145 = a10;
   v158 = a11;
   v128 = 0;
@@ -233,7 +233,7 @@ bool __fastcall SeAccessCheckWithHint(
   {
     if ( (a5 & 0x2000000) != 0 )
     {
-      v13 = a8[3] | a5 & 0xFDFFFFFF;
+      v13 = a8->GenericAll | a5 & 0xFDFFFFFF;
     }
     result = 1;
     *a10 = a6 | v13;
@@ -366,24 +366,24 @@ LABEL_26:
   if ( (v15 & a5 & 0xFDFFFFFF) != (a5 & 0xFDFFFFFF) )
   {
     v78 = !v134;
-    v84 = (__int64 *)SubjectContext;
+    v84 = SubjectContext;
     *a11 = -1073741790;
     if ( v78 )
     {
-      v85 = (char *)*v84;
-      if ( !*v84 )
+      PrimaryToken = (char *)v84->ClientToken;
+      if ( !v84->ClientToken )
       {
-        v85 = (char *)v84[2];
+        PrimaryToken = (char *)v84->PrimaryToken;
       }
       v86 = v135 | a5;
       TokenTrustLevel = SepLocateTokenTrustLevel(v84);
-      SeLogAccessFailure(v85, 0LL, 0LL, TokenTrustLevel, a1, v86, 0);
+      SeLogAccessFailure(PrimaryToken, 0LL, 0LL, TokenTrustLevel, a1, v86, 0);
     }
     if ( v129 )
     {
       return 0;
     }
-    v127 = (struct _SECURITY_SUBJECT_CONTEXT *)v84;
+    v127 = v84;
 LABEL_294:
     SeUnlockSubjectContext(v127);
     return 0;
@@ -794,12 +794,12 @@ LABEL_86:
   v64 = v158;
   LODWORD(v162[0]) = v63;
   v65 = SubjectContext->ClientToken;
-  PrimaryToken = SubjectContext->PrimaryToken;
+  v66 = SubjectContext->PrimaryToken;
   memset((char *)v162 + 4, 0, 24);
   v67 = SepAccessCheck(
           v157,
           0LL,
-          (__int64)PrimaryToken,
+          (__int64)v66,
           (__int64)v65,
           v13,
           0LL,
@@ -843,7 +843,7 @@ LABEL_86:
       v102 = P;
       if ( !P )
       {
-        v103 = AuthzBasepInitializeResourceClaimsFromSacl((__int64)v151, (__int64)&P);
+        v103 = AuthzBasepInitializeResourceClaimsFromSacl(v151, (__int64)&P);
         v102 = P;
         v101 = v148;
         v104 = (unsigned __int8)v142;
@@ -1168,7 +1168,7 @@ LABEL_93:
     {
       v79 = *v64 >= 0;
       v80 = v71 | v13;
-      v81 = SepLocateTokenTrustLevel((__int64 *)SubjectContext);
+      v81 = SepLocateTokenTrustLevel(SubjectContext);
       SeLogAccessFailure((char *)v29, 0LL, 0LL, v81, v157, v80, v79);
       v68 = v144;
     }

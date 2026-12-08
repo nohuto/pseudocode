@@ -17,7 +17,7 @@
  *     ZwDuplicateObject
  */
 
-__int64 __fastcall RtlReportExceptionHelper(__int64 a1, _OWORD *a2, int a3, LARGE_INTEGER *a4)
+__int64 __fastcall RtlReportExceptionHelper(EXCEPTION_RECORD *a1, _OWORD *a2, int a3, LARGE_INTEGER *a4)
 {
   int v7; // ebx
   int v8; // r14d
@@ -118,16 +118,16 @@ __int64 __fastcall RtlReportExceptionHelper(__int64 a1, _OWORD *a2, int a3, LARG
     v14 = v13 + 416;
     *((_QWORD *)v13 + 31) = 1LL;
     *((_QWORD *)v13 + 32) = 1LL;
-    *(_OWORD *)(v13 + 264) = *(_OWORD *)a1;
-    *(_OWORD *)(v13 + 280) = *(_OWORD *)(a1 + 16);
-    *(_OWORD *)(v13 + 296) = *(_OWORD *)(a1 + 32);
-    *(_OWORD *)(v13 + 312) = *(_OWORD *)(a1 + 48);
-    *(_OWORD *)(v13 + 328) = *(_OWORD *)(a1 + 64);
-    *(_OWORD *)(v13 + 344) = *(_OWORD *)(a1 + 80);
-    *(_OWORD *)(v13 + 360) = *(_OWORD *)(a1 + 96);
-    *(_OWORD *)(v13 + 376) = *(_OWORD *)(a1 + 112);
-    *(_OWORD *)(v13 + 392) = *(_OWORD *)(a1 + 128);
-    *((_QWORD *)v13 + 51) = *(_QWORD *)(a1 + 144);
+    *(_OWORD *)(v13 + 264) = *(_OWORD *)&a1->ExceptionCode;
+    *(_OWORD *)(v13 + 280) = *(_OWORD *)&a1->ExceptionAddress;
+    *(_OWORD *)(v13 + 296) = *(_OWORD *)a1->ExceptionInformation;
+    *(_OWORD *)(v13 + 312) = *(_OWORD *)&a1->ExceptionInformation[2];
+    *(_OWORD *)(v13 + 328) = *(_OWORD *)&a1->ExceptionInformation[4];
+    *(_OWORD *)(v13 + 344) = *(_OWORD *)&a1->ExceptionInformation[6];
+    *(_OWORD *)(v13 + 360) = *(_OWORD *)&a1->ExceptionInformation[8];
+    *(_OWORD *)(v13 + 376) = *(_OWORD *)&a1->ExceptionInformation[10];
+    *(_OWORD *)(v13 + 392) = *(_OWORD *)&a1->ExceptionInformation[12];
+    *((_QWORD *)v13 + 51) = a1->ExceptionInformation[14];
     v15 = 9LL;
     do
     {

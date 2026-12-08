@@ -21,8 +21,8 @@ __int64 __fastcall PipFindDeviceOverrideEntry(_WORD *Src, __int64 a2, __int64 a3
   __int64 v6; // rbx
   __int64 v7; // rax
   unsigned int v8; // ebx
-  WCHAR *Pool2; // rax
-  WCHAR *v10; // rdi
+  wchar_t *Pool2; // rax
+  wchar_t *v10; // rdi
   const WCHAR *v11; // r15
   NTSTATUS i; // ebx
   NTSTATUS v13; // eax
@@ -31,7 +31,7 @@ __int64 __fastcall PipFindDeviceOverrideEntry(_WORD *Src, __int64 a2, __int64 a3
   const UNICODE_STRING *j; // r14
   __int64 v17; // rax
   HANDLE v19; // rax
-  __int128 v20; // [rsp+20h] [rbp-50h] BYREF
+  UNICODE_STRING v20; // [rsp+20h] [rbp-50h] BYREF
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
   HANDLE Handle; // [rsp+B0h] [rbp+40h] BYREF
@@ -62,15 +62,15 @@ __int64 __fastcall PipFindDeviceOverrideEntry(_WORD *Src, __int64 a2, __int64 a3
     }
     while ( *Src );
     v8 = v6 + 1;
-    Pool2 = (WCHAR *)ExAllocatePool2(POOL_FLAG_PAGED, 2LL * v8, 'nipP');
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 2LL * v8, 'nipP');
     v10 = Pool2;
     if ( Pool2 )
     {
       memmove(Pool2, v5, 2LL * v8);
-      *((_QWORD *)&v20 + 1) = v10;
-      LOWORD(v20) = 2 * v8;
-      WORD1(v20) = 2 * v8;
-      IopReplaceSeperatorWithPound((__int64)&v20, (__int64)&v20);
+      v20.Buffer = v10;
+      v20.Length = 2 * v8;
+      v20.MaximumLength = 2 * v8;
+      IopReplaceSeperatorWithPound(&v20, &v20);
       v11 = v10;
       for ( i = STATUS_OBJECT_NAME_NOT_FOUND; *v11; v11 += v17 + 1 )
       {
@@ -91,10 +91,10 @@ __int64 __fastcall PipFindDeviceOverrideEntry(_WORD *Src, __int64 a2, __int64 a3
             v19 = Handle;
             if ( !Handle )
             {
-              LODWORD(v20) = 8781956;
-              *((_QWORD *)&v20 + 1) = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\DeviceOverrides";
+              *(_DWORD *)&v20.Length = 8781956;
+              v20.Buffer = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\DeviceOverrides";
               *(_QWORD *)&ObjectAttributes.Length = 48LL;
-              ObjectAttributes.ObjectName = (PUNICODE_STRING)&v20;
+              ObjectAttributes.ObjectName = &v20;
               *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
               Handle = 0LL;
               ObjectAttributes.RootDirectory = 0LL;

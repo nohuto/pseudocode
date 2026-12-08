@@ -13,25 +13,25 @@
  *     <none>
  */
 
-__int64 __fastcall StorGetEventNotificationContext(__int64 a1)
+__int64 __fastcall StorGetEventNotificationContext(PDEVICE_OBJECT a1)
 {
   __int64 result; // rax
-  __int64 v2; // rcx
+  _QWORD *DeviceExtension; // rcx
 
   result = 0LL;
   if ( a1 )
   {
-    v2 = *(_QWORD *)(a1 + 64);
-    if ( *(_DWORD *)v2 == 1094997074 )
+    DeviceExtension = a1->DeviceExtension;
+    if ( *(_DWORD *)DeviceExtension == 1094997074 )
     {
-      if ( v2 )
+      if ( DeviceExtension )
       {
-        return *(_QWORD *)(v2 + 6208);
+        return DeviceExtension[776];
       }
     }
-    else if ( *(_DWORD *)v2 == 1314275652 && v2 )
+    else if ( *(_DWORD *)DeviceExtension == 1314275652 && DeviceExtension )
     {
-      return *(_QWORD *)(v2 + 1416);
+      return DeviceExtension[177];
     }
   }
   return result;

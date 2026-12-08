@@ -90,7 +90,7 @@ LABEL_15:
     v14 = v18;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(v4);
     v7 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-           v4,
+           (struct IUnknown *)v4,
            &GUID_8d7b2ba7_db05_46a8_823c_d2b6de08ee91,
            &v14,
            &v21);

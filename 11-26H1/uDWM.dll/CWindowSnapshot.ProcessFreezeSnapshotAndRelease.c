@@ -36,7 +36,7 @@
 __int64 __fastcall CWindowSnapshot::ProcessFreezeSnapshotAndRelease(CWindowSnapshot *this, struct CWindowData *a2)
 {
   __int64 v2; // rax
-  CBaseObject *v5; // rdi
+  struct CWindowData *v5; // rdi
   CSecondaryWindowRepresentation *v6; // r14
   signed __int32 v7; // eax
   CTopLevelWindow *v8; // r15
@@ -58,7 +58,7 @@ __int64 __fastcall CWindowSnapshot::ProcessFreezeSnapshotAndRelease(CWindowSnaps
   signed __int32 SharedVisualBrush; // eax
   signed __int32 v25; // eax
   signed __int32 v26; // eax
-  float v27; // xmm1_4
+  float v27; // xmm0_4
   signed __int32 v28; // eax
   CVisual **v29; // rdi
   signed __int32 v30; // eax

@@ -18,33 +18,33 @@ __int64 __fastcall AccessibilityHelpers::LookupListViewProxyFactory(
   HRESULT v3; // eax
   unsigned int v4; // ebx
   LPVOID v5; // rdi
-  __int64 (__fastcall *v6)(LPVOID, __int64 *); // rbx
+  __int64 (__fastcall *v6)(LPVOID, IUnknown *); // rbx
   int v7; // eax
   __int64 v8; // rdx
   OLECHAR *v9; // rcx
   char v10; // r14
   unsigned int i; // esi
-  __int64 v12; // rdi
-  int (__fastcall *v13)(__int64, _QWORD, __int64 *); // rbx
-  __int64 v14; // r15
-  int (__fastcall *v15)(__int64, BSTR *); // r12
+  struct IUnknownVtbl *lpVtbl; // rdi
+  int (__fastcall *v13)(struct IUnknownVtbl *, _QWORD, IUnknown *); // rbx
+  struct IUnknownVtbl *v14; // r15
+  int (__fastcall *v15)(struct IUnknownVtbl *, BSTR *); // r12
   OLECHAR *v16; // rdi
   DWORD LastError; // ebx
   int v18; // eax
   __int64 v19; // r9
   __int64 v20; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // rcx
+  struct IUnknownVtbl *v22; // rcx
+  struct IUnknownVtbl *v23; // rcx
   LPVOID v24; // rcx
-  __int64 v25; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v26; // [rsp+38h] [rbp-30h] BYREF
+  IUnknown v25; // [rsp+30h] [rbp-38h] BYREF
+  IUnknown v26; // [rsp+38h] [rbp-30h] BYREF
   BSTR bstrString; // [rsp+40h] [rbp-28h] BYREF
   LPVOID ppv; // [rsp+48h] [rbp-20h] BYREF
   unsigned int v29; // [rsp+50h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+40h]
 
   ppv = 0LL;
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&ppv);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)&ppv);
   v3 = CoCreateInstance(
          &GUID_e22ad333_b25f_460c_83d0_0581107395c9,
          0LL,
@@ -60,12 +60,12 @@ __int64 __fastcall AccessibilityHelpers::LookupListViewProxyFactory(
       (__int64)"shell\\inc\\AccessibilityHelpers.h",
       (const char *)(unsigned int)v3);
 LABEL_25:
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&ppv);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)&ppv);
     return v4;
   }
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   v5 = ppv;
-  v6 = *(__int64 (__fastcall **)(LPVOID, __int64 *))(*(_QWORD *)ppv + 384LL);
+  v6 = *(__int64 (__fastcall **)(LPVOID, IUnknown *))(*(_QWORD *)ppv + 384LL);
   Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v25);
   v7 = v6(v5, &v25);
   v4 = v7;
@@ -75,7 +75,9 @@ LABEL_25:
     goto LABEL_5;
   }
   v29 = 0;
-  v7 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v25 + 24LL))(v25, &v29);
+  v7 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, unsigned int *))v25.lpVtbl->QueryInterface + 3))(
+         v25.lpVtbl,
+         &v29);
   v4 = v7;
   if ( v7 < 0 )
   {
@@ -90,7 +92,7 @@ LABEL_24:
     Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v25);
     goto LABEL_25;
   }
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v9 = 0LL;
   bstrString = 0LL;
   v10 = 0;
@@ -100,13 +102,13 @@ LABEL_24:
     {
       goto LABEL_26;
     }
-    v12 = v25;
-    v13 = *(int (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v25 + 40LL);
+    lpVtbl = v25.lpVtbl;
+    v13 = (int (__fastcall *)(struct IUnknownVtbl *, _QWORD, IUnknown *))*((_QWORD *)v25.lpVtbl->QueryInterface + 5);
     Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v26);
-    if ( v13(v12, i, &v26) >= 0 )
+    if ( v13(lpVtbl, i, &v26) >= 0 )
     {
-      v14 = v26;
-      v15 = *(int (__fastcall **)(__int64, BSTR *))(*(_QWORD *)v26 + 32LL);
+      v14 = v26.lpVtbl;
+      v15 = (int (__fastcall *)(struct IUnknownVtbl *, BSTR *))*((_QWORD *)v26.lpVtbl->QueryInterface + 4);
       v16 = bstrString;
       if ( bstrString )
       {
@@ -125,7 +127,9 @@ LABEL_24:
         if ( !StrCmpW(bstrString, L"SysListView32") )
         {
           v10 = 1;
-          v18 = (*(__int64 (__fastcall **)(__int64, AccessibilityHelpers *))(*(_QWORD *)v26 + 24LL))(v26, this);
+          v18 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, AccessibilityHelpers *))v26.lpVtbl->QueryInterface + 3))(
+                  v26.lpVtbl,
+                  this);
           v4 = v18;
           if ( v18 < 0 )
           {
@@ -158,17 +162,17 @@ LABEL_26:
   {
     SysFreeString(v9);
   }
-  v22 = v26;
-  if ( v26 )
+  v22 = v26.lpVtbl;
+  if ( v26.lpVtbl )
   {
-    v26 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+    v26.lpVtbl = 0LL;
+    (*((void (__fastcall **)(struct IUnknownVtbl *))v22->QueryInterface + 2))(v22);
   }
-  v23 = v25;
-  if ( v25 )
+  v23 = v25.lpVtbl;
+  if ( v25.lpVtbl )
   {
-    v25 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
+    v25.lpVtbl = 0LL;
+    (*((void (__fastcall **)(struct IUnknownVtbl *))v23->QueryInterface + 2))(v23);
   }
   v24 = ppv;
   if ( ppv )

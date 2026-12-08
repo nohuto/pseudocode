@@ -8,17 +8,18 @@
  *     <none>
  */
 
-char *__fastcall RtlpLocateXStateChunk(_DWORD *a1)
+char *__fastcall RtlpLocateXStateChunk(PCONTEXT_EX a1)
 {
-  __int64 v1; // r9
+  __int64 Offset; // r9
 
-  v1 = (int)a1[4];
-  if ( *a1 > (int)v1 || a1[1] + *a1 < (int)v1 + a1[5] )
+  Offset = a1->XState.Offset;
+  if ( a1->All.Offset > (int)Offset
+    || (signed int)(a1->All.Length + a1->All.Offset) < (signed int)(Offset + a1->XState.Length) )
   {
     return 0LL;
   }
   else
   {
-    return (char *)a1 + v1;
+    return (char *)a1 + Offset;
   }
 }

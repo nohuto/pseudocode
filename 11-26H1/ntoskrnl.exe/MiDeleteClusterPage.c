@@ -38,7 +38,7 @@ __int64 __fastcall MiDeleteClusterPage(__int64 a1, ULONG_PTR a2, ULONG_PTR a3)
   __int64 v22; // rcx
   __int64 v23; // rbx
   __int64 v24; // rdx
-  unsigned int v25; // [rsp+20h] [rbp-68h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+20h] [rbp-68h] BYREF
   __int64 v26; // [rsp+28h] [rbp-60h]
   ULONG_PTR ContainingPageTable; // [rsp+30h] [rbp-58h]
   _OWORD v28[5]; // [rsp+38h] [rbp-50h]
@@ -62,7 +62,7 @@ __int64 __fastcall MiDeleteClusterPage(__int64 a1, ULONG_PTR a2, ULONG_PTR a3)
     }
     if ( v3 == a3 )
     {
-      v25 = 0;
+      v25.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
       {
         do
@@ -173,10 +173,10 @@ LABEL_7:
   }
   *(_QWORD *)(v6 + 24) &= 0xC000000000000000uLL;
   *(_DWORD *)(v6 + 32) &= 0xFFFF0000;
-  MiInsertPageInFreeOrZeroedList(a3, 2LL);
+  MiInsertPageInFreeOrZeroedList(a3, 2);
   _InterlockedAnd64((volatile signed __int64 *)(v6 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   v23 = 48 * ContainingPageTable - 0x220000000000LL;
-  v25 = 0;
+  v25.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
   {
     do

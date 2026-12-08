@@ -14,12 +14,12 @@ unsigned __int64 __fastcall MiAddSystemPageTableToList(__int64 a1, __int64 a2)
   __int64 v5; // rcx
   __int64 v6; // rbx
   unsigned __int64 result; // rax
-  unsigned int v8; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = *(_QWORD **)(a1 + 184);
   while ( 1 )
   {
-    v8 = 0;
+    v8.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 24), 0x3FuLL) )
     {
       do

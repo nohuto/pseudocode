@@ -19,7 +19,7 @@ void __fastcall KiUpdateThreadCpuSets(__int64 a1, __int64 *a2)
   char v6; // al
   int v7; // ebp
   char v8; // r14
-  _OWORD v9[2]; // [rsp+30h] [rbp-68h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v9[2]; // [rsp+30h] [rbp-68h] BYREF
   __int64 v10; // [rsp+50h] [rbp-48h]
 
   v3 = *(_DWORD *)(a1 + 588);
@@ -33,7 +33,7 @@ void __fastcall KiUpdateThreadCpuSets(__int64 a1, __int64 *a2)
   {
     memset(v9, 0, sizeof(v9));
     v10 = 0LL;
-    v5 = KiAcquireThreadStateLockForWrite(a1, (__int64 *)v9);
+    v5 = KiAcquireThreadStateLockForWrite(a1, v9);
     v6 = KiComputeThreadAffinity(a1);
     v7 = *(_DWORD *)(a1 + 588);
     v8 = v6;

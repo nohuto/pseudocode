@@ -7,10 +7,10 @@
  *     <none>
  */
 
-__int64 __fastcall KiSetStandardizedCacheInformation(__int64 a1, unsigned int a2)
+__int64 __fastcall KiSetStandardizedCacheInformation(struct _KPRCB *a1, unsigned int a2)
 {
   unsigned int v2; // esi
-  __int64 v3; // r9
+  _CACHE_DESCRIPTOR *Cache; // r9
   __int64 result; // rax
   int v11; // r11d
   int v12; // edx
@@ -21,23 +21,23 @@ __int64 __fastcall KiSetStandardizedCacheInformation(__int64 a1, unsigned int a2
   char v17; // cl
   unsigned int v18; // edx
   int v19; // ebx
-  __int64 v20; // r15
-  __int64 v21; // rbx
-  __int64 v22; // r10
-  __int64 v23; // rdx
+  unsigned __int64 v20; // r15
+  __int64 Group; // rbx
+  unsigned __int64 GroupSetMember; // r10
+  char *v23; // rdx
   int v24; // ecx
   int v25; // edi
-  int v26; // ebp
+  unsigned int v26; // ebp
   __int64 v27; // r11
   __int64 v28; // r10
   __int64 v29; // rcx
   __int64 v30; // rbx
   __int64 v31; // rbx
-  __int64 v32; // rcx
-  __int64 v33; // r14
+  unsigned __int64 v32; // rcx
+  unsigned __int64 v33; // r14
 
   v2 = 0;
-  v3 = a1 + 35864;
+  Cache = a1->Cache;
   do
   {
     _RAX = a2;
@@ -61,21 +61,21 @@ __int64 __fastcall KiSetStandardizedCacheInformation(__int64 a1, unsigned int a2
           {
             goto LABEL_32;
           }
-          *(_DWORD *)(v3 + 8) = 3;
+          Cache->Type = CacheTrace;
         }
         else
         {
-          *(_DWORD *)(v3 + 8) = 0;
+          Cache->Type = CacheUnified;
         }
       }
       else
       {
-        *(_DWORD *)(v3 + 8) = 1;
+        Cache->Type = CacheInstruction;
       }
     }
     else
     {
-      *(_DWORD *)(v3 + 8) = 2;
+      Cache->Type = CacheData;
     }
     v16 = (unsigned int)_RBX >> 22;
     if ( (result & 0x200) != 0 )
@@ -86,25 +86,25 @@ __int64 __fastcall KiSetStandardizedCacheInformation(__int64 a1, unsigned int a2
     {
       v17 = v16 + 1;
     }
-    *(_BYTE *)(v3 + 1) = v17;
+    Cache->Associativity = v17;
     v18 = (((unsigned int)_RBX >> 12) & 0x3FF) + 1;
-    *(_BYTE *)v3 = ((unsigned int)result >> 5) & 7;
+    Cache->Level = ((unsigned int)result >> 5) & 7;
     v19 = _RBX & 0xFFF;
-    *(_WORD *)(v3 + 2) = v19 + 1;
+    Cache->LineSize = v19 + 1;
     v20 = 264LL * v2;
-    *(_DWORD *)(v3 + 4) = (v11 + 1) * (v16 + 1) * (v19 + 1) * v18;
-    v21 = *(unsigned __int8 *)(a1 + 208);
-    v22 = *(_QWORD *)(a1 + 200);
-    v23 = v20 + a1;
-    if ( *(_WORD *)(v20 + a1 + 44800) <= (unsigned __int16)v21 )
+    Cache->Size = (v11 + 1) * (v16 + 1) * (v19 + 1) * v18;
+    Group = a1->Group;
+    GroupSetMember = a1->GroupSetMember;
+    v23 = (char *)a1 + v20;
+    if ( a1->CacheProcessorSet[v20 / 0x108].Count <= (unsigned __int16)Group )
     {
-      if ( *(_WORD *)(v23 + 44802) <= (unsigned __int16)v21 )
+      if ( *((_WORD *)v23 + 22401) <= (unsigned __int16)Group )
       {
         goto LABEL_18;
       }
-      *(_WORD *)(v23 + 44800) = v21 + 1;
+      *((_WORD *)v23 + 22400) = Group + 1;
     }
-    *(_QWORD *)(v23 + 8 * v21 + 44808) |= v22;
+    *(_QWORD *)&v23[8 * Group + 44808] |= GroupSetMember;
 LABEL_18:
     if ( (result & 0x3FFC000) != 0 )
     {
@@ -113,7 +113,7 @@ LABEL_18:
       if ( (_DWORD)KeNumberProcessors_0 )
       {
         v25 = -1 << v24;
-        v26 = (-1 << v24) & *(_DWORD *)(a1 + 212);
+        v26 = (-1 << v24) & a1->InitialApicId;
         v27 = 0LL;
         while ( 2 )
         {
@@ -124,19 +124,19 @@ LABEL_18:
           }
           v29 = *(unsigned __int8 *)(v28 + 208);
           v30 = *(_QWORD *)(v28 + 200);
-          if ( *(_WORD *)(v23 + 44800) > (unsigned __int16)v29 )
+          if ( *((_WORD *)v23 + 22400) > (unsigned __int16)v29 )
           {
 LABEL_25:
-            *(_QWORD *)(v23 + 8 * v29 + 44808) |= v30;
+            *(_QWORD *)&v23[8 * v29 + 44808] |= v30;
           }
-          else if ( *(_WORD *)(v23 + 44802) > (unsigned __int16)v29 )
+          else if ( *((_WORD *)v23 + 22401) > (unsigned __int16)v29 )
           {
-            *(_WORD *)(v23 + 44800) = v29 + 1;
+            *((_WORD *)v23 + 22400) = v29 + 1;
             goto LABEL_25;
           }
-          v31 = *(unsigned __int8 *)(a1 + 208);
+          v31 = a1->Group;
           v32 = v20 + v28;
-          v33 = *(_QWORD *)(a1 + 200);
+          v33 = a1->GroupSetMember;
           if ( *(_WORD *)(v20 + v28 + 44800) > (unsigned __int16)v31 )
           {
             goto LABEL_29;
@@ -158,11 +158,11 @@ LABEL_30:
         }
       }
     }
-    v3 += 12LL;
-    ++*(_DWORD *)(a1 + 35924);
+    ++Cache;
+    ++a1->CacheCount;
 LABEL_32:
     ++v2;
   }
-  while ( *(_DWORD *)(a1 + 35924) < 5u );
+  while ( a1->CacheCount < 5 );
   return result;
 }

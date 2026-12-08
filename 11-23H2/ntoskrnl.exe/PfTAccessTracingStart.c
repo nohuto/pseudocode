@@ -17,13 +17,13 @@
 void __fastcall PfTAccessTracingStart(__int64 a1, __int64 a2, int a3)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v4; // rbp
+  _EX_RUNDOWN_REF *v4; // rbp
   int v8; // esi
   bool v9; // zf
   int DefaultPagePriority; // eax
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (volatile signed __int64 *)(a1 + 16);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 16);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 16), 0);
   v8 = ~a3;
@@ -36,7 +36,7 @@ void __fastcall PfTAccessTracingStart(__int64 a1, __int64 a2, int a3)
     MmSetAccessLogging(1, DefaultPagePriority);
     MmEnablePeriodicAccessClearing(1);
   }
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

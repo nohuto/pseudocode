@@ -163,7 +163,7 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(const char *a1, int a2, 
   __int64 v152; // [rsp+3B0h] [rbp+1C8h]
   int *v153; // [rsp+3B8h] [rbp+1D0h]
   __int64 v154; // [rsp+3C0h] [rbp+1D8h]
-  void **v155; // [rsp+3C8h] [rbp+1E0h]
+  const char **v155; // [rsp+3C8h] [rbp+1E0h]
   __int64 v156; // [rsp+3D0h] [rbp+1E8h]
   int *v157; // [rsp+3D8h] [rbp+1F0h]
   __int64 v158; // [rsp+3E0h] [rbp+1F8h]
@@ -392,7 +392,7 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(const char *a1, int a2, 
           v162 = v40;
           v159 = &v64;
           v157 = &v79;
-          v155 = (void **)&v98;
+          v155 = &v98;
           v153 = &v78;
           v151 = &v97;
           v149 = &v96;

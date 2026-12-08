@@ -20,9 +20,9 @@
 NTSTATUS __fastcall PspLocateSystemDll(__int64 a1, char a2)
 {
   NTSTATUS result; // eax
-  int SpecialImageSection; // eax
+  int v5; // eax
   NTSTATUS v6; // eax
-  PVOID v7; // rdi
+  __int64 High; // rdi
   int SectionInformation; // eax
   __int64 *v9; // rcx
   int v10; // eax
@@ -37,14 +37,13 @@ NTSTATUS __fastcall PspLocateSystemDll(__int64 a1, char a2)
   _BYTE v19[64]; // [rsp+90h] [rbp-19h] BYREF
   int v20; // [rsp+D0h] [rbp+27h]
   HANDLE FileHandle; // [rsp+110h] [rbp+67h] BYREF
-  HANDLE Handle; // [rsp+120h] [rbp+77h] BYREF
-  PVOID Object; // [rsp+128h] [rbp+7Fh] BYREF
+  _M128A Handle; // [rsp+120h] [rbp+77h] BYREF
 
   v15 = 0LL;
   FileHandle = 0LL;
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
-  Handle = 0LL;
+  Handle.Low = 0LL;
   IoStatusBlock = 0LL;
   InputBuffer = 0LL;
   memset_0(v19, 0, 0x48uLL);
@@ -62,42 +61,36 @@ NTSTATUS __fastcall PspLocateSystemDll(__int64 a1, char a2)
   if ( result >= 0 )
   {
     ObjectAttributes.ObjectName = 0LL;
-    SpecialImageSection = MmCreateSpecialImageSection(
-                            (__int64 *)&Handle,
-                            (__int64)&ObjectAttributes,
-                            0LL,
-                            0xCu,
-                            (ULONG_PTR)FileHandle,
-                            a2 | 2u);
-    if ( SpecialImageSection < 0 )
+    v5 = MmCreateSpecialImageSection(&Handle, (__int64)&ObjectAttributes, 0LL, 0xCu, (ULONG_PTR)FileHandle, a2 | 2u);
+    if ( v5 < 0 )
     {
-      KeBugCheckEx(0x6Bu, SpecialImageSection, 3uLL, 0LL, 0LL);
+      KeBugCheckEx(0x6Bu, v5, 3uLL, 0LL, 0LL);
     }
     ObCloseHandle(FileHandle, 0);
-    Object = 0LL;
-    v6 = ObReferenceObjectByHandle(Handle, 0xF001Fu, MmSectionObjectType, 0, &Object, 0LL);
+    Handle.High = 0LL;
+    v6 = ObReferenceObjectByHandle((HANDLE)Handle.Low, 0xF001Fu, MmSectionObjectType, 0, (PVOID *)&Handle.High, 0LL);
     if ( v6 < 0 )
     {
       KeBugCheckEx(0x6Bu, v6, 4uLL, 0LL, 0LL);
     }
-    ObCloseHandle(Handle, 0);
-    v7 = Object;
-    SectionInformation = MmGetSectionInformation((__int64)Object, 2, (__int64)&v15);
+    ObCloseHandle((HANDLE)Handle.Low, 0);
+    High = Handle.High;
+    SectionInformation = MmGetSectionInformation(Handle.High, 2, (__int64)&v15);
     if ( SectionInformation < 0 )
     {
       KeBugCheckEx(0x6Bu, SectionInformation, 8uLL, 0LL, 0LL);
     }
     v9 = *(__int64 **)a1;
     *(_QWORD *)(a1 + 56) = v15;
-    ObInitializeFastReference(v9, (__int64)v7);
+    ObInitializeFastReference(v9, High);
     *(_QWORD *)(*(_QWORD *)a1 + 8LL) = 0LL;
     if ( (*(_DWORD *)(a1 + 8) & 0x21) != 0 )
     {
-      v10 = MmGetSectionInformation((__int64)v7, 4, (__int64)v19);
+      v10 = MmGetSectionInformation(High, 4, (__int64)v19);
       v11 = v10;
       if ( v10 < 0
         || (v20 & 0x200) == 0
-        || (v12 = MiSectionControlArea((__int64)v7), (*(_DWORD *)(v12 + 56) & 0x20) == 0)
+        || (v12 = MiSectionControlArea(High), (*(_DWORD *)(v12 + 56) & 0x20) == 0)
         || (LOBYTE(v13) = MiDoesImageContainFunctionOverrideFixups(v12), !v13) )
       {
         KeBugCheckEx(0x6Bu, v11, 9uLL, 0LL, 0LL);

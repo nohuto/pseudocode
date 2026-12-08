@@ -94,7 +94,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, unsigned __int64 a2, char
   _KLOCK_QUEUE_HANDLE *v16; // rcx
   __int64 v18; // rcx
   LONG *v19; // rcx
-  _QWORD *v20; // rax
+  struct _KLOCK_ENTRY *v20; // rax
   _KPROCESS *Process; // rdx
   unsigned __int64 KernelWaitTime; // r8
   __int64 v23; // rdx
@@ -108,7 +108,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, unsigned __int64 a2, char
   signed __int32 v31; // eax
   int v32; // ecx
   signed __int32 v33; // eax
-  unsigned int v34; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v34; // [rsp+58h] [rbp+10h] BYREF
 
   if ( a2 != 0xFFFFF6FB7DBEDF68uLL )
   {
@@ -133,7 +133,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, unsigned __int64 a2, char
     }
     if ( (*(_DWORD *)(a1 + 184) & 0xF) != 0 && a2 >= 0xFFFFF6FB7DBED000uLL && a2 <= 0xFFFFF6FB7DBEDFFFuLL )
     {
-      v34 = 0;
+      v34.Value = 0;
       v24 = a3 & 1;
       v25 = (unsigned __int64)(2 * (unsigned int)((__int64)(a2 + 0x90482413000LL) >> 3)) >> 5;
       v26 = (2 * ((__int64)(a2 + 0x90482413000LL) >> 3)) & 0x1F;
@@ -309,12 +309,12 @@ LABEL_15:
   v16->LockQueue.Next = 0LL;
   if ( (a3 & 1) == 0 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 && !PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 && !PopHibernateInProgress )
     {
       KiAcquireQueuedSpinLockInstrumented((__int64)v16, v14);
       return 1LL;
     }
-    v20 = (_QWORD *)_InterlockedExchange64(v14, (__int64)v16);
+    v20 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v14, (__int64)v16);
     if ( v20 )
     {
       KxWaitForLockOwnerShip((__int64)v16, v20);
@@ -322,7 +322,7 @@ LABEL_15:
     }
     return 1LL;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw((const void *)v14);
     if ( *v14 || _InterlockedCompareExchange64(v14, (signed __int64)v16, 0LL) )

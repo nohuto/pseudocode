@@ -31,7 +31,7 @@
 
 __int64 __fastcall HUBPDO_EvtDeviceWdmIrpPreprocess(__int64 a1, _IRP *a2)
 {
-  unsigned int Status; // ebx
+  int Status; // ebx
   __int64 v4; // rax
   __int64 v5; // r9
   _IO_STACK_LOCATION *CurrentStackLocation; // r14
@@ -88,7 +88,7 @@ __int64 __fastcall HUBPDO_EvtDeviceWdmIrpPreprocess(__int64 a1, _IRP *a2)
   unsigned int v59; // eax
   unsigned int v60; // eax
   unsigned int v61; // eax
-  unsigned int DeviceBusInfo; // eax
+  int DeviceBusInfo; // eax
   USHORT v63; // r9
   UCHAR v64; // dl
   __int64 v65; // rdx
@@ -363,7 +363,7 @@ LABEL_113:
                     MmCached,
                     0LL,
                     0,
-                    ExDefaultMdlProtection | 0x40000010u);
+                    ExDefaultMdlProtection | 0x40000010);
           }
           else
           {
@@ -424,7 +424,7 @@ LABEL_52:
             goto LABEL_76;
           }
           Status = HUBPDO_ValidateURB(v7, (unsigned __int16 *)v21, 4788299LL);
-          if ( (Status & 0x80000000) != 0 )
+          if ( Status < 0 )
           {
             goto LABEL_52;
           }
@@ -437,7 +437,7 @@ LABEL_52:
             }
             else
             {
-              v33 = MmMapLockedPagesSpecifyCache((PMDL)v32, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+              v33 = MmMapLockedPagesSpecifyCache((PMDL)v32, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
             }
           }
           else
@@ -546,7 +546,7 @@ LABEL_52:
         v71 = LowPart - 2228267;
         if ( !v71 )
         {
-          DeviceBusInfo = HUBPDO_RecordFailure(v7, (__int64)a2);
+          DeviceBusInfo = HUBPDO_RecordFailure(v7, a2);
           goto LABEL_135;
         }
         v72 = v71 - 1013;
@@ -679,7 +679,7 @@ LABEL_159:
                 Status = a2->IoStatus.Status;
 LABEL_279:
                 IofCompleteRequest(a2, 0);
-                return Status;
+                return (unsigned int)Status;
               }
               Status = -1073741811;
               if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -805,7 +805,7 @@ LABEL_256:
           {
             if ( v108 != 1 )
             {
-              return Status;
+              return (unsigned int)Status;
             }
             goto LABEL_261;
           }
@@ -915,7 +915,7 @@ LABEL_117:
       v82 = v81 - 12;
       if ( !v82 )
       {
-        DeviceBusInfo = HUBPDO_ReturnDeviceConfigInfo(v7, (__int64)a2);
+        DeviceBusInfo = HUBPDO_ReturnDeviceConfigInfo(v7, a2);
         goto LABEL_135;
       }
       v83 = v82 - 2916;

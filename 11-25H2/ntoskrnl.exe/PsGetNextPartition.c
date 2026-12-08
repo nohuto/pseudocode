@@ -23,12 +23,12 @@
 
 _QWORD *__fastcall PsGetNextPartition(_QWORD *a1)
 {
-  __int64 v1; // rbx
+  _QWORD *v1; // rbx
   _QWORD *v2; // rdi
   _UNKNOWN **NextPartitionUnsafe; // rax
   _QWORD *v5; // r8
 
-  v1 = (__int64)a1;
+  v1 = a1;
   v2 = 0LL;
   while ( 1 )
   {
@@ -46,7 +46,7 @@ _QWORD *__fastcall PsGetNextPartition(_QWORD *a1)
   }
   if ( v1 )
   {
-    PsDereferencePartition(v1);
+    PsDereferencePartition((__int64)v1);
   }
   return v2;
 }

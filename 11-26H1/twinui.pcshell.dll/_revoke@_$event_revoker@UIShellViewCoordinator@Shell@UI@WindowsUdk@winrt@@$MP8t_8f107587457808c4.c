@@ -23,7 +23,7 @@ void __fastcall _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsU
          &v5,
          a1,
          &v4);
-  v3 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v2, &v6);
+  v3 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v2, (HSTRING_HEADER *)&v6);
   _revoke_impl___event_revoker_UIConversation_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIConversation_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__AEAAXUIConversation_Shell_UI_WindowsUdk_3__Z(
     (__int64)a1,
     v3);

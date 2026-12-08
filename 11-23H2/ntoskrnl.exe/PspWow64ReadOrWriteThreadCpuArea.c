@@ -57,7 +57,7 @@ __int64 __fastcall PspWow64ReadOrWriteThreadCpuArea(
   --CurrentThread->KernelApcDisable;
   v12 = (signed __int64 *)(a2 + 1360);
   ExAcquirePushLockSharedEx((PULONG_PTR)(a2 + 1360), 0);
-  ThreadTeb = PsGetThreadTeb(a2);
+  ThreadTeb = PsGetThreadTeb((PETHREAD)a2);
   v28 = ThreadTeb;
   if ( ThreadTeb )
   {

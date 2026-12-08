@@ -15,27 +15,26 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
+__int64 __fastcall KeUpdatePendingQosRequest(struct _KPRCB *a1)
 {
   char v1; // bl
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // si
-  __int64 v5; // rdx
-  unsigned int v6; // ebp
+  unsigned int v5; // ebp
   ULONGLONG InterruptTimePrecise; // rax
   LARGE_INTEGER PerformanceCounter; // [rsp+58h] [rbp+10h] BYREF
 
   v1 = 0;
   if ( !KiClockTimerPerCpuTickScheduling )
   {
-    if ( (*(_DWORD *)(a1 + 236) & 0x100) != 0 )
+    if ( (a1->PrcbFlagsReserved & 0x100) != 0 )
     {
       result = (unsigned int)_InterlockedIncrement(&KiPendingVirtualHeteroRequest);
       if ( (_DWORD)result != 1 )
       {
         return result;
       }
-      if ( !*(_BYTE *)(a1 + 33) )
+      if ( !a1->ClockOwner )
       {
 LABEL_5:
         if ( !qword_140F232D8 )
@@ -52,7 +51,7 @@ LABEL_5:
       {
         return result;
       }
-      if ( !*(_BYTE *)(a1 + 33) )
+      if ( !a1->ClockOwner )
       {
         goto LABEL_5;
       }
@@ -61,18 +60,17 @@ LABEL_5:
     return KiSetVirtualHeteroClockIntervalRequest(v1);
   }
   CurrentIrql = KeGetCurrentIrql();
-  v5 = 15LL;
   __writecr8(0xFuLL);
   if ( KiIrqlFlags )
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
   }
-  if ( (*(_DWORD *)(a1 + 236) & 0x100) != 0 )
+  if ( (a1->PrcbFlagsReserved & 0x100) != 0 )
   {
-    v6 = KiQosHysteresisTimerPeriod;
-    if ( (KiVelocityFlags & 0x20000000) != 0 && *(_DWORD *)(a1 + 35460) == 3 )
+    v5 = KiQosHysteresisTimerPeriod;
+    if ( (KiVelocityFlags & 0x20000000) != 0 && a1->PowerState.LastQosAction == 3 )
     {
-      v6 = 2000;
+      v5 = 2000;
     }
     else if ( !KiQosHysteresisTimerPeriod )
     {
@@ -86,15 +84,14 @@ LABEL_5:
     {
       InterruptTimePrecise = 0LL;
     }
-    KiSetClockTimer(a1, InterruptTimePrecise, -(__int64)v6, 0, 6, 0, 1);
+    KiSetClockTimer(a1, InterruptTimePrecise, -(__int64)v5, 0, 6, 0, 1);
     goto LABEL_24;
   }
   KiCancelClockTimer(a1, 6, 0);
 LABEL_24:
   if ( KiIrqlFlags )
   {
-    LOBYTE(v5) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

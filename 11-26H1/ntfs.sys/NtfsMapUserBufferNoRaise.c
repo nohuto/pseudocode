@@ -15,28 +15,28 @@
  *     <none>
  */
 
-PVOID __fastcall NtfsMapUserBufferNoRaise(__int64 a1, int a2)
+PVOID __fastcall NtfsMapUserBufferNoRaise(_IRP *a1, int a2)
 {
-  int v2; // r8d
-  __int64 v4; // rcx
+  ULONG Flags; // r8d
+  PMDL MdlAddress; // rcx
   int v5; // r8d
   int v7; // eax
 
-  v2 = *(_DWORD *)(a1 + 16);
-  v4 = *(_QWORD *)(a1 + 8);
-  v5 = v2 & 2;
-  if ( !v4 )
+  Flags = a1->Flags;
+  MdlAddress = a1->MdlAddress;
+  v5 = Flags & 2;
+  if ( !MdlAddress )
   {
-    return *(PVOID *)(a1 + 112);
+    return a1->UserBuffer;
   }
-  if ( (*(_BYTE *)(v4 + 10) & 5) != 0 )
+  if ( (MdlAddress->MdlFlags & 5) != 0 )
   {
-    return *(PVOID *)(v4 + 24);
+    return MdlAddress->MappedSystemVa;
   }
   v7 = 32;
   if ( !v5 )
   {
     v7 = a2;
   }
-  return MmMapLockedPagesSpecifyCache((PMDL)v4, 0, MmCached, 0LL, 0, v7 | 0x40000000u);
+  return MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, v7 | 0x40000000u);
 }

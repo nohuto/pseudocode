@@ -67,8 +67,8 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
         int a7)
 {
   __int16 v10; // r12
-  _DWORD *v11; // rax
-  _DWORD *v12; // rdx
+  PVOID v11; // rax
+  __int64 v12; // rdx
   __int64 result; // rax
   VIDPN_MGR *v14; // r14
   ADAPTER_DISPLAY *v15; // rbx
@@ -240,7 +240,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   int v181; // [rsp+9Ch] [rbp-64h] BYREF
   unsigned int v182; // [rsp+A0h] [rbp-60h] BYREF
   int v183; // [rsp+A4h] [rbp-5Ch] BYREF
-  void *v184; // [rsp+A8h] [rbp-58h] BYREF
+  __int64 (__fastcall *v184)(__int64 *, __int64, __int64, __int16, __int16, int, int); // [rsp+A8h] [rbp-58h] BYREF
   struct DXGMONITOR *v185; // [rsp+B0h] [rbp-50h]
   DMMVIDPNTARGETMODESET *v186; // [rsp+B8h] [rbp-48h] BYREF
   struct _DXGK_MONITORLINKINFO v187; // [rsp+C0h] [rbp-40h] BYREF
@@ -263,7 +263,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   v10 = a4;
   v11 = operator new[](120LL * *(unsigned __int16 *)(a3 + 20) + 16, 0x63644356u, POOL_FLAG_PAGED);
   *a1 = (__int64)v11;
-  v12 = v11;
+  v12 = (__int64)v11;
   if ( !v11 )
   {
     WdLogSingleEntry2(6LL, a3, *(unsigned __int16 *)(a3 + 20));
@@ -276,7 +276,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   if ( !*((_QWORD *)v14 + 1) )
   {
     WdLogSingleEntry0(1LL, v11);
-    v12 = (_DWORD *)*a1;
+    v12 = *a1;
     WdLogGlobalForLineNumber = 68;
   }
   v15 = (ADAPTER_DISPLAY *)*((_QWORD *)v14 + 1);
@@ -291,7 +291,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   }
   if ( *((_QWORD *)v16 + 397) )
   {
-    v12[2] &= ~1u;
+    *(_DWORD *)(v12 + 8) &= ~1u;
     *(_DWORD *)(*a1 + 8) &= ~4u;
     *(_DWORD *)(*a1 + 8) &= ~8u;
   }
@@ -933,7 +933,7 @@ LABEL_104:
         goto LABEL_153;
       }
       v185 = 0LL;
-      v184 = &BmlPreparePathOrderAndVidPn;
+      v184 = BmlPreparePathOrderAndVidPn;
       MONITOR_REF_ACCESSOR::AddReference((MONITOR_REF_ACCESSOR *)&v184);
       MonitorInstance = MONITOR_MGR::_GetMonitorInstance(v93, v90, 1, (struct MONITOR_REF_ACCESSOR *)&v184);
       if ( MonitorInstance == -1073741275 )
@@ -1059,7 +1059,7 @@ LABEL_128:
             if ( v195 )
             {
               v181 = 0;
-              if ( (int)DpiIsFeatureEnabled(*((_QWORD *)v173 + 27), 0x2Eu, 0, &v181) < 0
+              if ( (int)DpiIsFeatureEnabled(*((struct _DEVICE_OBJECT **)v173 + 27), 0x2Eu, 0, &v181) < 0
                 || (v165 = 1, (v181 & 0x10000) == 0) )
               {
                 v165 = 0;

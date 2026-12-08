@@ -9,9 +9,9 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-BOOLEAN __fastcall NtfsCanAdministerVolume(__int64 a1, __int64 a2, __int64 a3, void *a4, ACCESS_MASK *a5)
+BOOLEAN __fastcall NtfsCanAdministerVolume(__int64 a1, _IRP *a2, __int64 a3, void *a4, ACCESS_MASK *a5)
 {
-  __int64 v7; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   __int64 v8; // rbx
   ACCESS_MASK v9; // r12d
   KPROCESSOR_MODE AccessMode; // r13
@@ -24,12 +24,12 @@ BOOLEAN __fastcall NtfsCanAdministerVolume(__int64 a1, __int64 a2, __int64 a3, v
   BOOLEAN v18; // [rsp+A0h] [rbp+8h]
   NTSTATUS AccessStatus; // [rsp+A8h] [rbp+10h] BYREF
 
-  v7 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   GrantedAccess = 0;
   AccessStatus = 0;
   Privileges[0] = 0LL;
   v16 = 0LL;
-  v8 = *(_QWORD *)(*(_QWORD *)(v7 + 8) + 8LL);
+  v8 = *(_QWORD *)(CurrentStackLocation->Parameters.WMI.ProviderId + 8);
   Privileges[1] = (PPRIVILEGE_SET)v8;
   v9 = *(_DWORD *)(v8 + 24);
   if ( a5 )

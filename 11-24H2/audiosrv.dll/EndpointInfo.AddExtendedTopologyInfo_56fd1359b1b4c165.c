@@ -29,13 +29,13 @@
 // Hidden C++ exception states: #wind=6
 __int64 __fastcall EndpointInfo::AddExtendedTopologyInfo(
         _TopologyInfo ***a1,
-        __int64 a2,
+        PROPVARIANT *a2,
         const PROPVARIANT *a3,
         const PROPVARIANT *a4)
 {
   int v5; // r13d
   __int64 v6; // rdi
-  unsigned int i; // r15d
+  unsigned __int32 i; // r15d
   __int64 v8; // rbx
   __int64 v9; // rax
   __int64 v10; // rdx
@@ -81,14 +81,14 @@ __int64 __fastcall EndpointInfo::AddExtendedTopologyInfo(
   v39 = a1;
   v5 = 0;
   LODWORD(v34) = 0;
-  if ( *(_WORD *)a2 != 4127 || !*(_DWORD *)(a2 + 8) )
+  if ( a2->vt != 4127 || !a2->lVal )
   {
     return 0LL;
   }
   v35 = 0LL;
   v6 = 0LL;
   v36 = 0LL;
-  for ( i = 0; i < *(_DWORD *)(a2 + 8); ++i )
+  for ( i = 0; i < a2->lVal; ++i )
   {
     std::make_unique<_ConnectorInfo,,0>(&v33);
     v8 = v33;
@@ -108,7 +108,7 @@ __int64 __fastcall EndpointInfo::AddExtendedTopologyInfo(
       }
       return 2147942414LL;
     }
-    std::wstring::wstring((__int64)&v44, *(_WORD **)(*(_QWORD *)(a2 + 16) + 8LL * i));
+    std::wstring::wstring((__int64)&v44, *(_WORD **)&a2->bstrblobVal.pData[8 * i]);
     std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
       v40,
       (__int64)&v44);

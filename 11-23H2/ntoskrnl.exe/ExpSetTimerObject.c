@@ -40,10 +40,10 @@ __int64 __fastcall ExpSetTimerObject(
   _KPROCESS *Process; // rbx
   unsigned __int8 CurrentIrql; // r12
   int v14; // r13d
-  ULONG v15; // r14d
+  unsigned int v15; // r14d
   char v16; // r9
   LARGE_INTEGER *v17; // r11
-  LARGE_INTEGER v18; // rbx
+  LONGLONG QuadPart; // rbx
   KSPIN_LOCK *v19; // r10
   KSPIN_LOCK v20; // rcx
   char v21; // cl
@@ -88,8 +88,8 @@ __int64 __fastcall ExpSetTimerObject(
   unsigned __int8 v61; // r8
   _DWORD *v62; // r10
   __int64 v63; // rdx
-  LARGE_INTEGER v64; // rcx
-  LARGE_INTEGER v65; // rcx
+  unsigned __int64 v64; // rcx
+  LONGLONG v65; // rcx
   unsigned int v66; // edx
   unsigned int v67; // eax
   unsigned __int8 v68; // cl
@@ -109,7 +109,7 @@ __int64 __fastcall ExpSetTimerObject(
   KSPIN_LOCK *Object; // [rsp+58h] [rbp-70h]
   struct _KTHREAD *CurrentThread; // [rsp+60h] [rbp-68h]
   struct _KDPC *Dpc; // [rsp+68h] [rbp-60h]
-  LARGE_INTEGER v85; // [rsp+70h] [rbp-58h]
+  LONGLONG v85; // [rsp+70h] [rbp-58h]
   char v89; // [rsp+F8h] [rbp+30h]
 
   v78 = 0;
@@ -141,7 +141,7 @@ __int64 __fastcall ExpSetTimerObject(
       v34 = 0LL;
       _disable();
       AbEntrySummary = v33->AbEntrySummary;
-      if ( v33->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v11, (__int64)v33)) != 0 )
+      if ( v33->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v11, v33)) != 0 )
       {
         _BitScanForward(&v36, AbEntrySummary);
         v79 = v36;
@@ -252,7 +252,7 @@ __int64 __fastcall ExpSetTimerObject(
     v53 = 0LL;
     _disable();
     v54 = v52->AbEntrySummary;
-    if ( v52->AbEntrySummary || (v54 = KiAbTryReclaimOrphanedEntries(v47, (__int64)v52)) != 0 )
+    if ( v52->AbEntrySummary || (v54 = KiAbTryReclaimOrphanedEntries(v47, v52)) != 0 )
     {
       _BitScanForward(&v55, v54);
       v80 = v55;
@@ -326,7 +326,7 @@ __int64 __fastcall ExpSetTimerObject(
   if ( a4 )
   {
     v28 = KeGetCurrentThread();
-    KeInitializeApc(BugCheckParameter2 + 72, (__int64)v28, 2, (__int64)ExpTimerApcRoutine, 0LL, a4, a2, a5);
+    KeInitializeApc(BugCheckParameter2 + 72, v28, 2, (__int64)ExpTimerApcRoutine, 0LL, a4, a2, a5);
     p_StackLimit = (volatile signed __int64 *)&v28[1].StackLimit;
     KxAcquireSpinLock((PKSPIN_LOCK)&v28[1].StackLimit);
     v30 = (char *)(BugCheckParameter2 + 224);
@@ -348,8 +348,8 @@ __int64 __fastcall ExpSetTimerObject(
   }
   v16 = 0;
   v17 = a3;
-  v18 = *a3;
-  v85 = *a3;
+  QuadPart = a3->QuadPart;
+  v85 = a3->QuadPart;
   v19 = Object;
   v20 = Object[162];
   if ( v89 )
@@ -375,29 +375,29 @@ __int64 __fastcall ExpSetTimerObject(
       v27 = *((unsigned int *)v19 + 17);
       if ( (_DWORD)v27 )
       {
-        v18 = *v17;
-        v64 = *v17;
+        QuadPart = v17->QuadPart;
+        v64 = v17->QuadPart;
         if ( v17->QuadPart >= 0 )
         {
-          if ( v64.QuadPart <= *(_QWORD *)&SharedUserData.SystemTime.LowPart )
+          if ( v64 <= *(_QWORD *)&SharedUserData.SystemTime.LowPart )
           {
-            v64 = *(LARGE_INTEGER *)&SharedUserData.SystemTime.LowPart;
+            v64 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
           }
-          v18.QuadPart = v27 + v64.QuadPart;
-          if ( v27 + v64.QuadPart < v17->QuadPart )
+          QuadPart = v27 + v64;
+          if ( (signed __int64)(v27 + v64) < v17->QuadPart )
           {
-            v18 = *v17;
+            QuadPart = v17->QuadPart;
           }
         }
         else
         {
-          v65.QuadPart = v64.QuadPart - v27;
-          if ( v65.QuadPart <= v18.QuadPart )
+          v65 = v64 - v27;
+          if ( v65 <= QuadPart )
           {
-            v18 = v65;
+            QuadPart = v65;
           }
         }
-        v85.HighPart = v18.HighPart;
+        HIDWORD(v85) = HIDWORD(QuadPart);
         v66 = (unsigned int)v27 / 0x2710;
         if ( v15 && v66 + v15 > v15 )
         {
@@ -420,9 +420,9 @@ LABEL_10:
   v21 = 2;
   if ( (*(_BYTE *)(BugCheckParameter2 + 304) & 2) != 0 )
   {
-    *(LARGE_INTEGER *)(BugCheckParameter2 + 312) = v18;
+    *(_QWORD *)(BugCheckParameter2 + 312) = QuadPart;
     v22 = v81;
-    if ( v85.HighPart >= 0 )
+    if ( v85 >= 0 )
     {
       *(_BYTE *)(BugCheckParameter2 + 248) = 1;
     }
@@ -437,7 +437,7 @@ LABEL_10:
   }
   else
   {
-    KeSetCoalescableTimer((PKTIMER)BugCheckParameter2, v18, v15, TolerableDelay, Dpc);
+    KeSetCoalescableTimer((PKTIMER)BugCheckParameter2, (LARGE_INTEGER)QuadPart, v15, TolerableDelay, Dpc);
     v22 = v81;
     if ( v81 )
     {
@@ -509,7 +509,7 @@ LABEL_48:
   v43 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpWakeTimerLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v43 & 2) != 0 && (v43 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpWakeTimerLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

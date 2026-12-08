@@ -41,7 +41,7 @@ void __fastcall std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWK
     {
       wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
         v10++,
-        *i);
+        (RTL_SRWLOCK *)*i);
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>>(
       v10,

@@ -11,7 +11,7 @@
 
 __int64 __fastcall CShellUrl::GetDisplayNameAlloc(LPWSTR *this, char **a2)
 {
-  const WCHAR **v2; // rsi
+  LPWSTR *v2; // rsi
   int Pidl; // ebx
   const WCHAR *v6; // rdx
   const WCHAR *v7; // r8
@@ -19,7 +19,7 @@ __int64 __fastcall CShellUrl::GetDisplayNameAlloc(LPWSTR *this, char **a2)
   int v10; // [rsp+20h] [rbp-28h]
   LPVOID pv; // [rsp+50h] [rbp+8h] BYREF
 
-  v2 = (const WCHAR **)(this + 3);
+  v2 = this + 3;
   if ( !this[3] )
   {
     if ( this[6] )

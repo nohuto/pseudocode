@@ -41,7 +41,7 @@ __int64 __fastcall DragViewTracker::BeginOperation(
       v13 = 0;
       v14 = 0LL;
       v11 = *a2;
-      Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(&v12, (__int64)a3);
+      Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(&v12, (struct IUnknown *)a3);
       wil::AcquireSRWLockExclusive(&v10, (RTL_SRWLOCK *)this + 9);
       try
       {

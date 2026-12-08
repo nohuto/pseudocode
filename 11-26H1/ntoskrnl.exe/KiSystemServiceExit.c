@@ -123,7 +123,7 @@ void __fastcall KiSystemServiceExit()
       v5 = KeGetCurrentThread();
       if ( (v5->Header.Size & 1) != 0 )
       {
-        KiCopyCounters((__int64)v5);
+        KiCopyCounters(v5);
       }
       *(_QWORD *)(v1 - 40) = 0LL;
       if ( *(_WORD *)(v1 + 128) )

@@ -179,8 +179,8 @@ LABEL_34:
           Irp,
           0x80u,
           Context,
-          NtfsOplockComplete,
-          NtfsOplockPrePostIrp,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+          (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp,
           (PACCESS_MASK)(*(_QWORD *)(*(_QWORD *)(*v13 + 8) + 8LL) + 20LL),
           (PUSHORT)(*v13 + 26));
   v26 = v25;

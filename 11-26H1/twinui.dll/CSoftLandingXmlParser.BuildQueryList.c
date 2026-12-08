@@ -44,7 +44,7 @@ __int64 __fastcall CSoftLandingXmlParser::BuildQueryList(
   unsigned int (*v16)(void); // rax
   __int64 v17; // rdx
   __int64 v18; // rcx
-  _QWORD *v19; // r9
+  HSTRING_HEADER *v19; // r9
   CSoftLandingXmlParser *v20; // rcx
   int v21; // eax
   __int64 v22; // rcx
@@ -323,11 +323,11 @@ LABEL_62:
       {
         if ( CompareStringOrdinal(L"Id", -1, v30, -1, 1) == 2 )
         {
-          v19 = v13 + 6;
+          v19 = (HSTRING_HEADER *)(v13 + 6);
         }
         else if ( CompareStringOrdinal(L"Class", -1, v30, -1, 1) == 2 )
         {
-          v19 = v13 + 5;
+          v19 = (HSTRING_HEADER *)(v13 + 5);
         }
         else
         {
@@ -390,7 +390,7 @@ LABEL_62:
             }
             goto LABEL_53;
           }
-          v19 = v13 + 4;
+          v19 = (HSTRING_HEADER *)(v13 + 4);
         }
         _AllocString<CTCoAllocPolicy>(v18, v17, v32, v19);
       }

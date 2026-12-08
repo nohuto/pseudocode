@@ -35,7 +35,7 @@ __int64 __fastcall HvlpSlowFlushListTbEx(
   _QWORD *p_Next; // rsi
   char v14; // r14
   __int64 Next; // rbx
-  __int64 v16; // r10
+  struct _KAFFINITY_EX *v16; // r10
   int v17; // r9d
   size_t v18; // r8
   char *v19; // r13
@@ -100,7 +100,7 @@ __int64 __fastcall HvlpSlowFlushListTbEx(
       Next = MmGetPhysicalAddress(p_Next).QuadPart;
       v31 = Next;
     }
-    v16 = v26;
+    v16 = (struct _KAFFINITY_EX *)v26;
     v17 = 0;
     v18 = 0LL;
   }
@@ -166,7 +166,7 @@ LABEL_21:
     {
       p_Next[1] |= 8uLL;
     }
-    LODWORD(v26) = ((v25 + 7) << 14) & 0x3FE0000 | 0x14;
+    v26 = ((v25 + 7) << 14) & 0x3FE0000 | 0x14LL;
     HIDWORD(v26) = a7 & 0xFFF;
     v7 = v26;
   }

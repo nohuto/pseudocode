@@ -20,7 +20,7 @@ __int64 __fastcall CServiceModule::Init(
         unsigned int a3,
         unsigned __int16 **a4)
 {
-  struct _GUID *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned int v7; // ebp
   __int64 v8; // rcx
   __int64 v9; // r8
@@ -28,13 +28,13 @@ __int64 __fastcall CServiceModule::Init(
   bool v11; // zf
   _OWORD *v12; // rsi
   int v13; // eax
-  char *v14; // rax
-  char *v15; // rax
-  char *v16; // rax
-  char *v17; // rax
-  char *v18; // rax
-  char *v19; // rax
-  struct _GUID *v20; // r10
+  unsigned __int16 *v14; // rax
+  unsigned __int16 *v15; // rax
+  unsigned __int16 *v16; // rax
+  unsigned __int16 *v17; // rax
+  unsigned __int16 *v18; // rax
+  unsigned __int16 *v19; // rax
+  WPP_TRACE_CONTROL_BLOCK *v20; // r10
   __int64 v21; // rbx
   __int64 v22; // rcx
   __int64 v23; // r8
@@ -45,20 +45,21 @@ __int64 __fastcall CServiceModule::Init(
   v27 = a4;
   v26 = (const char *)a2;
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x10u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::Init");
     v6 = WPP_GLOBAL_Control;
   }
   v7 = 1;
-  if ( v6 != (struct _GUID *)&WPP_GLOBAL_Control && (v6[1].Data4[4] & 0x10) != 0 )
+  if ( v6 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v6->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sS(
-      *(_QWORD *)&v6[1].Data1,
+      v6->Logger,
       0x11u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::Init",
@@ -112,14 +113,14 @@ __int64 __fastcall CServiceModule::Init(
   *v12 = 0LL;
   *((_OWORD *)this + 37) = 0LL;
   *((_OWORD *)this + 38) = 0LL;
-  v14 = (char *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v26 = v14;
+  v14 = (unsigned __int16 *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v26 = (const char *)v14;
   if ( v14 )
   {
     *((_QWORD *)v14 + 1) = 0LL;
     *((_QWORD *)v14 + 68) = L"TabTip";
     *((_DWORD *)v14 + 4) = 1;
-    *((_WORD *)v14 + 10) = 0;
+    v14[10] = 0;
     *(_QWORD *)v14 = &CTabTipProcessInfo::`vftable';
   }
   else
@@ -127,14 +128,14 @@ __int64 __fastcall CServiceModule::Init(
     v14 = 0LL;
   }
   *(_QWORD *)v12 = v14;
-  v15 = (char *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v26 = v15;
+  v15 = (unsigned __int16 *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v26 = (const char *)v15;
   if ( v15 )
   {
     *((_QWORD *)v15 + 1) = 1LL;
     *((_QWORD *)v15 + 68) = L"OobeTabtip";
     *((_DWORD *)v15 + 4) = 1;
-    *((_WORD *)v15 + 10) = 0;
+    v15[10] = 0;
     *(_QWORD *)v15 = &COobeTabTipProcessInfo::`vftable';
   }
   else
@@ -142,14 +143,14 @@ __int64 __fastcall CServiceModule::Init(
     v15 = 0LL;
   }
   *((_QWORD *)this + 73) = v15;
-  v16 = (char *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v26 = v16;
+  v16 = (unsigned __int16 *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v26 = (const char *)v16;
   if ( v16 )
   {
     *((_QWORD *)v16 + 1) = 2LL;
     *((_QWORD *)v16 + 68) = L"SystemTabtip";
     *((_DWORD *)v16 + 4) = 1;
-    *((_WORD *)v16 + 10) = 0;
+    v16[10] = 0;
     *(_QWORD *)v16 = &CSystemTabTipProcessInfo::`vftable';
   }
   else
@@ -157,14 +158,14 @@ __int64 __fastcall CServiceModule::Init(
     v16 = 0LL;
   }
   *((_QWORD *)this + 74) = v16;
-  v17 = (char *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v26 = v17;
+  v17 = (unsigned __int16 *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v26 = (const char *)v17;
   if ( v17 )
   {
     *((_QWORD *)v17 + 1) = 3LL;
     *((_QWORD *)v17 + 68) = L"Ctfmon";
     *((_DWORD *)v17 + 4) = 1;
-    *((_WORD *)v17 + 10) = 0;
+    v17[10] = 0;
     *(_QWORD *)v17 = &CCtfmonProcessInfo::`vftable';
   }
   else
@@ -172,14 +173,14 @@ __int64 __fastcall CServiceModule::Init(
     v17 = 0LL;
   }
   *((_QWORD *)this + 75) = v17;
-  v18 = (char *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v26 = v18;
+  v18 = (unsigned __int16 *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v26 = (const char *)v18;
   if ( v18 )
   {
     *((_QWORD *)v18 + 1) = 4LL;
     *((_QWORD *)v18 + 68) = L"SystemCtfmon";
     *((_DWORD *)v18 + 4) = 1;
-    *((_WORD *)v18 + 10) = 0;
+    v18[10] = 0;
     *(_QWORD *)v18 = &CSystemCtfmonProcessInfo::`vftable';
   }
   else
@@ -187,14 +188,14 @@ __int64 __fastcall CServiceModule::Init(
     v18 = 0LL;
   }
   *((_QWORD *)this + 76) = v18;
-  v19 = (char *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v26 = v19;
+  v19 = (unsigned __int16 *)operator new(0x228uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v26 = (const char *)v19;
   if ( v19 )
   {
     *((_QWORD *)v19 + 1) = 5LL;
     *((_QWORD *)v19 + 68) = L"OobeCtfmon";
     *((_DWORD *)v19 + 4) = 1;
-    *((_WORD *)v19 + 10) = 0;
+    v19[10] = 0;
     *(_QWORD *)v19 = &COobeCtfmonProcessInfo::`vftable';
   }
   else
@@ -209,10 +210,10 @@ __int64 __fastcall CServiceModule::Init(
     if ( !*(_QWORD *)v12 )
     {
       v7 = 0;
-      if ( v20 != (struct _GUID *)&WPP_GLOBAL_Control && (v20[1].Data4[4] & 4) != 0 )
+      if ( v20 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v20->Flags[0] & 4) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v20[1].Data1,
+          v20->Logger,
           0x12u,
           (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
           "PENSERVICE_CServiceModule::Init");
@@ -239,10 +240,11 @@ __int64 __fastcall CServiceModule::Init(
   {
     *((_DWORD *)this + 22) = 1;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x13u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::Init");

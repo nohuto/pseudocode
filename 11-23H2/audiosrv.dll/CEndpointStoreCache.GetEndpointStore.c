@@ -61,14 +61,14 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
   unsigned int v13; // ebx
   volatile int *v14; // rdx
   _QWORD *v15; // r11
-  volatile signed __int32 *v16; // r10
+  _RTL_CRITICAL_SECTION *v16; // r10
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  volatile signed __int32 *v18; // [rsp+70h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION *v18; // [rsp+70h] [rbp+8h] BYREF
   const unsigned __int16 *v19; // [rsp+78h] [rbp+10h] BYREF
   RTL_SRWLOCK *v20; // [rsp+80h] [rbp+18h]
 
   v19 = a2;
-  v18 = (volatile signed __int32 *)this;
+  v18 = (_RTL_CRITICAL_SECTION *)this;
   *a3 = 0LL;
   AcquireSRWLockShared(&stru_1801CFAD8);
   if ( g_endpointStoreCache )
@@ -133,7 +133,7 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
       }
       v18 = 0LL;
       v12 = Microsoft::WRL::Details::MakeAndInitialize<CEndpointStore,CEndpointStore,unsigned short const * &>(
-              &v18,
+              (volatile signed __int32 **)&v18,
               &v19);
       v13 = v12;
       if ( v12 < 0 )
@@ -157,7 +157,7 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
         v15[1] = v18;
         if ( v16 )
         {
-          Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v16 + 3), v14);
+          Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)&v16->RecursionCount, v14);
         }
         *v15 = qword_1801CFAE0;
         qword_1801CFAE0 = (__int64)v15;

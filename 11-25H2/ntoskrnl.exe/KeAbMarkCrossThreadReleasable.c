@@ -19,7 +19,7 @@
 unsigned __int8 __fastcall KeAbMarkCrossThreadReleasable(__int64 a1, _KLOCK_ENTRY *a2)
 {
   _KLOCK_ENTRY *v2; // rbx
-  volatile unsigned __int8 result; // al
+  unsigned __int8 result; // al
 
   v2 = a2;
   if ( ((unsigned __int8)a2 & 1) != 0 )

@@ -12,5 +12,5 @@
 // attributes: thunk
 void __fastcall ATL::CAtlList<CAPONode *,CAPONodeTraits>::~CAtlList<CAPONode *,CAPONodeTraits>(__int64 a1)
 {
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll(a1);
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)a1);
 }

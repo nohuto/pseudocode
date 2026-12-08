@@ -119,7 +119,7 @@ LABEL_48:
   }
   else if ( v8 )
   {
-    EXFORMOBJR::bXformRound((__int64)v8, a3, (unsigned int *)(v13 + 8 * (v12 + 3LL)), (unsigned int)v14);
+    EXFORMOBJR::bXformRound((__int64)v8, a3, (struct _POINTFIX *)(v13 + 8 * (v12 + 3LL)), (unsigned int)v14);
   }
   else
   {

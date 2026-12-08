@@ -50,7 +50,7 @@ __int64 __fastcall TxfMergeTopsDefaultSettingsWithSpecifiedSettings(__int64 a1, 
       v29 = 0;
       v28 = 0;
       v27[0] = 0;
-      NtfsAcquireSharedFcb(a1, v10, v9, 0);
+      NtfsAcquireSharedFcb((GUID *)a1, v10, v9, 0);
       TxfReadTopsMetadataStream(
         a1,
         *(_QWORD *)(a2 + 288),

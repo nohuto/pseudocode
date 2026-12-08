@@ -31,7 +31,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StWorkItemProcess(
         __int64 a3,
         struct _KLOCK_ENTRIES *a4)
 {
-  unsigned __int64 v4; // rdi
+  __int64 v4; // rdi
   int v6; // ebx
   unsigned int Stats; // eax
   unsigned int v8; // r14d

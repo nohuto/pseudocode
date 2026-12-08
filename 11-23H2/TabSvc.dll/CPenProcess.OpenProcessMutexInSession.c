@@ -19,13 +19,14 @@ HANDLE __fastcall CPenProcess::OpenProcessMutexInSession(CPenProcess *this)
   int v4; // ebx
   __int64 v5; // rax
   HANDLE v6; // rbx
-  struct _GUID *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   WCHAR SourceString[264]; // [rsp+30h] [rbp-238h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x23u,
       (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
       "PENSERVICE_CPenProcess::OpenProcessMutexInSession");
@@ -46,24 +47,24 @@ HANDLE __fastcall CPenProcess::OpenProcessMutexInSession(CPenProcess *this)
     goto LABEL_10;
   }
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return v6;
   }
-  if ( (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x24u,
       (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
       "PENSERVICE_CPenProcess::OpenProcessMutexInSession");
 LABEL_10:
     v7 = WPP_GLOBAL_Control;
   }
-  if ( v7 != (struct _GUID *)&WPP_GLOBAL_Control && (v7[1].Data4[4] & 0x10) != 0 )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v7[1].Data1,
+      v7->Logger,
       0x25u,
       (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
       "PENSERVICE_CPenProcess::OpenProcessMutexInSession");

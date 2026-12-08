@@ -68,7 +68,7 @@ __int64 __fastcall AlpcpInitializePort(__int64 a1, char a2, char a3)
   v5 = _InterlockedExchangeAdd64((volatile signed __int64 *)&AlpcpPortListLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v5 & 2) != 0 && (v5 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&AlpcpPortListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&AlpcpPortListLock);
   }
   KeAbPostRelease((ULONG_PTR)&AlpcpPortListLock);
   return 0LL;

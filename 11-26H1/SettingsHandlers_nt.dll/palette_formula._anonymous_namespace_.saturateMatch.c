@@ -9,32 +9,32 @@
  *     palette_formula::_anonymous_namespace_::rgbToHSL
  */
 
-__int64 __fastcall palette_formula::_anonymous_namespace_::saturateMatch(unsigned __int8 *a1)
+__int64 __fastcall palette_formula::_anonymous_namespace_::saturateMatch(unsigned __int8 *a1, __int64 a2)
 {
-  double *v1; // rax
-  __m128d v2; // xmm6
-  unsigned __int8 *v3; // r11
-  double *v4; // rax
-  double v5; // xmm6_8
-  __int64 v6; // xmm0_8
-  _BYTE *v7; // rax
-  _BYTE v9[4]; // [rsp+24h] [rbp-54h] BYREF
-  _BYTE v10[24]; // [rsp+28h] [rbp-50h] BYREF
-  __m128d v11; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+50h] [rbp-28h]
+  double *v2; // rax
+  __m128d v3; // xmm6
+  unsigned __int8 *v4; // r11
+  double *v5; // rax
+  double v6; // xmm6_8
+  __int64 v7; // xmm0_8
+  _BYTE *v8; // rax
+  _BYTE v10[4]; // [rsp+24h] [rbp-54h] BYREF
+  _BYTE v11[24]; // [rsp+28h] [rbp-50h] BYREF
+  __m128d v12; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+50h] [rbp-28h]
 
-  v1 = palette_formula::_anonymous_namespace_::rgbToHSL((__int64)&v11, a1);
-  v2 = *(__m128d *)v1;
-  v12 = *((_QWORD *)v1 + 2);
-  v4 = palette_formula::_anonymous_namespace_::rgbToHSL((__int64)v10, v3);
-  v5 = _mm_unpackhi_pd(v2, v2).m128d_f64[0];
-  v6 = *((_QWORD *)v4 + 2);
-  v11 = *(__m128d *)v4;
-  v12 = v6;
-  if ( v5 > _mm_unpackhi_pd(v11, v11).m128d_f64[0] )
+  v2 = palette_formula::_anonymous_namespace_::rgbToHSL((__int64)&v12, a1);
+  v3 = *(__m128d *)v2;
+  v13 = *((_QWORD *)v2 + 2);
+  v5 = palette_formula::_anonymous_namespace_::rgbToHSL((__int64)v11, v4);
+  v6 = _mm_unpackhi_pd(v3, v3).m128d_f64[0];
+  v7 = *((_QWORD *)v5 + 2);
+  v12 = *(__m128d *)v5;
+  v13 = v7;
+  if ( v6 > _mm_unpackhi_pd(v12, v12).m128d_f64[0] )
   {
-    v11.m128d_f64[1] = v5;
+    v12.m128d_f64[1] = v6;
   }
-  v7 = palette_formula::_anonymous_namespace_::hslToRGB(v9, v11.m128d_f64);
-  return (unsigned __int8)*(_WORD *)v7 | ((unsigned __int8)HIBYTE(*(_WORD *)v7) << 8) | ((unsigned __int8)v7[2] << 16);
+  v8 = palette_formula::_anonymous_namespace_::hslToRGB(v10, v12.m128d_f64);
+  return (unsigned __int8)*(_WORD *)v8 | ((unsigned __int8)HIBYTE(*(_WORD *)v8) << 8) | ((unsigned __int8)v8[2] << 16);
 }

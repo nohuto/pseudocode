@@ -23,7 +23,7 @@ __int64 __fastcall HostedApplicationExperienceManager::GetCoreApplicationForCont
   __int64 v7; // rdx
   __int64 v8; // rbx
   int v9; // eax
-  _QWORD v11[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v11; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   RTL_SRWLOCK *v13; // [rsp+50h] [rbp+18h] BYREF
   __int64 v14; // [rsp+58h] [rbp+20h] BYREF
@@ -32,20 +32,20 @@ __int64 __fastcall HostedApplicationExperienceManager::GetCoreApplicationForCont
   {
     v14 = 0LL;
     wil::AcquireSRWLockExclusive(&v13, this + 11);
-    HostedApplicationExperienceManager::GetContextForId((__int64)&this[-15], v11, a2);
-    if ( std::operator==<InputGlobalToolHandler>(v11) )
+    HostedApplicationExperienceManager::GetContextForId((__int64)&this[-15], &v11, a2);
+    if ( std::operator==<InputGlobalToolHandler>(&v11) )
     {
       v6 = -2147023728;
       v7 = 751LL;
     }
     else
     {
-      v8 = *(_QWORD *)(v11[0] + 48LL);
+      v8 = *((_QWORD *)v11.Reserved.Reserved1 + 6);
       if ( v8 )
       {
-        v14 = *(_QWORD *)(v11[0] + 48LL);
+        v14 = *((_QWORD *)v11.Reserved.Reserved1 + 6);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 8LL))(v8);
-        std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v11);
+        std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v11);
         CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
         v9 = (*(__int64 (__fastcall **)(__int64, GUID *, struct IInspectable **))(*(_QWORD *)v8 + 24LL))(
                v8,
@@ -74,7 +74,7 @@ __int64 __fastcall HostedApplicationExperienceManager::GetCoreApplicationForCont
       v7,
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
       (const char *)v6);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v11);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v11);
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
 LABEL_11:
     wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v14);

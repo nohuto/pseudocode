@@ -7,34 +7,34 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 GetRelatedItem<IIdentityName>(__int64 a1, __int64 a2, __int64 a3, ...)
+__int64 GetRelatedItem<IIdentityName>(struct IShellItem *a1, __int64 a2, __int64 a3, ...)
 {
   _QWORD *v3; // rsi
   int v5; // ebx
   __int64 v7; // [rsp+48h] [rbp+10h] BYREF
   __int64 v8; // [rsp+58h] [rbp+20h] BYREF
-  va_list va; // [rsp+58h] [rbp+20h]
-  _QWORD *v10; // [rsp+60h] [rbp+28h]
+  _QWORD *v9; // [rsp+60h] [rbp+28h]
   va_list va1; // [rsp+68h] [rbp+30h] BYREF
+  va_list va; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v8 = va_arg(va1, _QWORD);
-  v10 = va_arg(va1, _QWORD *);
-  v3 = v10;
+  v9 = va_arg(va1, _QWORD *);
+  v3 = v9;
   v7 = 0LL;
-  *v10 = 0LL;
-  if ( (*(int (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)a1 + 24LL))(
+  *v9 = 0LL;
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))a1->lpVtbl->BindToHandler)(
          a1,
          0LL,
          &BHID_SFObject,
          &GUID_7d903fca_d6f9_4810_8332_946c0177e247,
          &v7) < 0 )
   {
-    return (unsigned int)(**(__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))a1)(
-                           a1,
-                           &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                           v3);
+    return ((unsigned int (__fastcall *)(struct IShellItem *, GUID *, _QWORD *))a1->lpVtbl->QueryInterface)(
+             a1,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             v3);
   }
   v8 = 0LL;
   v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v7 + 32LL))(v7, (__int64 *)va);
@@ -46,10 +46,10 @@ __int64 GetRelatedItem<IIdentityName>(__int64 a1, __int64 a2, __int64 a3, ...)
   (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
   if ( v5 < 0 )
   {
-    return (unsigned int)(**(__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))a1)(
-                           a1,
-                           &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                           v3);
+    return ((unsigned int (__fastcall *)(struct IShellItem *, GUID *, _QWORD *))a1->lpVtbl->QueryInterface)(
+             a1,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             v3);
   }
   return (unsigned int)v5;
 }

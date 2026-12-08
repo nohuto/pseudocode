@@ -41,7 +41,7 @@
  */
 
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-        __int64 *a1,
+        struct IUnknown *a1,
         const IID *a2,
         struct IUnknown **a3,
         int *a4)
@@ -49,33 +49,33 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterfac
   void *v8; // rax
   CMarshaledInterface::CMarshalStream *v9; // rax
   int v10; // r9d
-  __int64 v11; // rbx
+  struct IUnknownVtbl *lpVtbl; // rbx
   struct IUnknown *v12; // r8
   HRESULT v13; // edi
   void *v15; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
+  struct IShellItem v16; // [rsp+40h] [rbp+8h] BYREF
 
-  *a1 = 0LL;
+  a1->lpVtbl = 0LL;
   v8 = operator new(0x30uLL, (const struct std::nothrow_t *)&std::nothrow);
   v15 = v8;
   if ( v8 )
   {
     v9 = CMarshaledInterface::CMarshalStream::CMarshalStream((CMarshaledInterface::CMarshalStream *)v8);
-    v16 = 0LL;
-    Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach(&v16, (__int64)v9);
+    v16.lpVtbl = 0LL;
+    Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach((__int64 *)&v16, (__int64)v9);
     v10 = *a4;
-    v11 = v16;
+    lpVtbl = (struct IUnknownVtbl *)v16.lpVtbl;
     v12 = *a3;
     v15 = 0LL;
-    v13 = CMarshaledInterface::CMarshalStream::RuntimeClassInitialize(v16, a2, v12, v10);
+    v13 = CMarshaledInterface::CMarshalStream::RuntimeClassInitialize((__int64)v16.lpVtbl, a2, v12, v10);
     if ( v13 >= 0 )
     {
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v16);
-      *a1 = v11;
-      Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v16);
+      a1->lpVtbl = lpVtbl;
+      Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v16);
       return 0LL;
     }
-    Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v16);
+    Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v16);
   }
   else
   {

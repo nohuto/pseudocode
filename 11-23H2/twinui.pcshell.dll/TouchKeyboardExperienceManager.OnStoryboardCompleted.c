@@ -18,13 +18,13 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeyboardExperienceManager *this)
 {
-  char v2; // al
+  __int64 v2; // rax
   KeyboardHosting::TabTipAdapter **v3; // rsi
   int *v4; // r14
   __int64 v5; // rcx
   signed int v6; // eax
   int v7; // eax
-  char v8; // al
+  __int64 v8; // rax
   __int64 v9; // [rsp+20h] [rbp-30h] BYREF
   std::_Ref_count_base *v10[2]; // [rsp+28h] [rbp-28h] BYREF
   struct tagRECT v11; // [rsp+40h] [rbp-10h] BYREF
@@ -34,9 +34,9 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
   char v15; // [rsp+90h] [rbp+40h] BYREF
   char v16; // [rsp+98h] [rbp+48h] BYREF
 
-  v2 = *((_BYTE *)this + 752);
+  v2 = *((unsigned __int8 *)this + 752);
   *((_BYTE *)this + 752) = 0;
-  if ( v2 )
+  if ( (_BYTE)v2 )
   {
     *(_OWORD *)v10 = 0LL;
     v3 = (KeyboardHosting::TabTipAdapter **)((char *)this - 184);
@@ -96,9 +96,9 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
       std::_Ref_count_base::_Decref(v10[1]);
     }
   }
-  v8 = *((_BYTE *)this + 753);
+  v8 = *((unsigned __int8 *)this + 753);
   *((_BYTE *)this + 753) = 0;
-  if ( v8 )
+  if ( (_BYTE)v8 )
   {
     v15 = 0;
     v16 = 0;

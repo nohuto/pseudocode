@@ -7,41 +7,41 @@
  *     <none>
  */
 
-_QWORD *__fastcall SwapSplayLinks(_QWORD *a1, _QWORD *a2)
+_QWORD *__fastcall SwapSplayLinks(PRTL_SPLAY_LINKS a1, PRTL_SPLAY_LINKS a2)
 {
-  _QWORD *v2; // r8
-  _QWORD *v3; // rcx
-  _QWORD *v4; // r9
-  _QWORD *v5; // r10
-  _QWORD *v6; // rax
-  _QWORD *v7; // r9
-  __int64 v8; // rcx
-  _QWORD **v9; // r11
-  _QWORD **v10; // rbx
-  _QWORD *v11; // r10
-  __int64 v12; // rax
-  __int64 v13; // rcx
+  PRTL_SPLAY_LINKS v2; // r8
+  _RTL_SPLAY_LINKS *Parent; // rcx
+  _RTL_SPLAY_LINKS *v4; // r9
+  _RTL_SPLAY_LINKS *v5; // r10
+  _RTL_SPLAY_LINKS *v6; // rax
+  _RTL_SPLAY_LINKS **p_LeftChild; // r9
+  _RTL_SPLAY_LINKS *LeftChild; // rcx
+  _RTL_SPLAY_LINKS **v9; // r11
+  _RTL_SPLAY_LINKS **p_RightChild; // rbx
+  _RTL_SPLAY_LINKS **v11; // r10
+  _RTL_SPLAY_LINKS *RightChild; // rax
+  _RTL_SPLAY_LINKS *v13; // rcx
   _QWORD *result; // rax
   __int64 v15; // rcx
-  __int64 v16; // rcx
-  __int64 v17; // rax
-  __int64 v18; // rcx
+  _RTL_SPLAY_LINKS *v16; // rcx
+  _RTL_SPLAY_LINKS *v17; // rax
+  _RTL_SPLAY_LINKS *v18; // rcx
   __int64 v19; // rcx
-  _QWORD *v20; // rax
+  _RTL_SPLAY_LINKS *v20; // rax
   __int64 v21; // rbx
-  _QWORD *v22; // rdi
-  __int64 v23; // rsi
-  __int64 v24; // rax
-  __int64 v25; // rcx
+  _RTL_SPLAY_LINKS *v22; // rdi
+  _RTL_SPLAY_LINKS *v23; // rsi
+  _RTL_SPLAY_LINKS *v24; // rax
+  _RTL_SPLAY_LINKS *v25; // rcx
 
   v2 = a1;
-  v3 = (_QWORD *)*a1;
-  if ( v3 == v2 || (v4 = (_QWORD *)*a2, v5 = v3, (_QWORD *)*a2 == v2) )
+  Parent = a1->Parent;
+  if ( Parent == v2 || (v4 = a2->Parent, v5 = Parent, a2->Parent == v2) )
   {
-    v5 = (_QWORD *)*a2;
+    v5 = a2->Parent;
     v20 = v2;
     v2 = a2;
-    v4 = v3;
+    v4 = Parent;
     a2 = v20;
   }
   if ( v5 == a2 )
@@ -52,29 +52,29 @@ _QWORD *__fastcall SwapSplayLinks(_QWORD *a1, _QWORD *a2)
     }
     else
     {
-      v19 = 1LL;
-      if ( (_QWORD *)v4[1] != a2 )
+      v19 = 8LL;
+      if ( v4->LeftChild != a2 )
       {
-        v19 = 2LL;
+        v19 = 16LL;
       }
-      v4[v19] = v2;
-      v6 = (_QWORD *)*a2;
+      *(_RTL_SPLAY_LINKS **)((char *)&v4->Parent + v19) = v2;
+      v6 = a2->Parent;
     }
-    *v2 = v6;
-    v7 = v2 + 1;
-    v8 = v2[1];
-    v9 = (_QWORD **)(a2 + 1);
-    v10 = (_QWORD **)(a2 + 2);
-    v2[1] = a2[1];
-    v11 = v2 + 2;
-    v12 = a2[2];
-    a2[1] = v8;
-    v13 = v2[2];
-    v2[2] = v12;
-    a2[2] = v13;
-    if ( (_QWORD *)v2[1] == v2 )
+    v2->Parent = v6;
+    p_LeftChild = &v2->LeftChild;
+    LeftChild = v2->LeftChild;
+    v9 = &a2->LeftChild;
+    p_RightChild = &a2->RightChild;
+    v2->LeftChild = a2->LeftChild;
+    v11 = &v2->RightChild;
+    RightChild = a2->RightChild;
+    a2->LeftChild = LeftChild;
+    v13 = v2->RightChild;
+    v2->RightChild = RightChild;
+    a2->RightChild = v13;
+    if ( v2->LeftChild == v2 )
     {
-      *v7 = a2;
+      *p_LeftChild = a2;
     }
     else
     {
@@ -83,67 +83,67 @@ _QWORD *__fastcall SwapSplayLinks(_QWORD *a1, _QWORD *a2)
   }
   else
   {
-    v15 = 1LL;
+    v15 = 8LL;
     if ( v4 == a2 )
     {
-      if ( (_QWORD *)v5[1] != v2 )
+      if ( v5->LeftChild != v2 )
       {
-        v15 = 2LL;
+        v15 = 16LL;
       }
-      v5[v15] = a2;
-      *a2 = *v2;
-      *v2 = v2;
+      *(_RTL_SPLAY_LINKS **)((char *)&v5->Parent + v15) = a2;
+      a2->Parent = v2->Parent;
+      v2->Parent = v2;
     }
     else
     {
-      v21 = 1LL;
-      v22 = (_QWORD *)v4[1];
-      if ( (_QWORD *)v5[1] != v2 )
+      v21 = 8LL;
+      v22 = v4->LeftChild;
+      if ( v5->LeftChild != v2 )
       {
-        v21 = 2LL;
+        v21 = 16LL;
       }
-      v23 = v4[1];
+      v23 = v4->LeftChild;
       if ( v22 != a2 )
       {
-        v23 = v4[2];
+        v23 = v4->RightChild;
       }
-      v24 = v5[v21];
+      v24 = *(_RTL_SPLAY_LINKS **)((char *)&v5->Parent + v21);
       if ( v22 != a2 )
       {
-        v15 = 2LL;
+        v15 = 16LL;
       }
-      v5[v21] = v23;
-      v4[v15] = v24;
-      v25 = *v2;
-      *v2 = *a2;
-      *a2 = v25;
+      *(_RTL_SPLAY_LINKS **)((char *)&v5->Parent + v21) = v23;
+      *(_RTL_SPLAY_LINKS **)((char *)&v4->Parent + v15) = v24;
+      v25 = v2->Parent;
+      v2->Parent = a2->Parent;
+      a2->Parent = v25;
     }
-    v9 = (_QWORD **)(a2 + 1);
-    v7 = v2 + 1;
-    v16 = v2[1];
-    v10 = (_QWORD **)(a2 + 2);
-    v2[1] = a2[1];
-    v11 = v2 + 2;
-    v17 = a2[2];
-    a2[1] = v16;
-    v18 = v2[2];
-    v2[2] = v17;
-    a2[2] = v18;
+    v9 = &a2->LeftChild;
+    p_LeftChild = &v2->LeftChild;
+    v16 = v2->LeftChild;
+    p_RightChild = &a2->RightChild;
+    v2->LeftChild = a2->LeftChild;
+    v11 = &v2->RightChild;
+    v17 = a2->RightChild;
+    a2->LeftChild = v16;
+    v18 = v2->RightChild;
+    v2->RightChild = v17;
+    a2->RightChild = v18;
   }
-  if ( *v7 )
+  if ( *p_LeftChild )
   {
-    *(_QWORD *)*v7 = v2;
+    (*p_LeftChild)->Parent = v2;
   }
   if ( *v11 )
   {
-    *(_QWORD *)*v11 = v2;
+    (*v11)->Parent = v2;
   }
   if ( *v9 )
   {
-    **v9 = a2;
+    (*v9)->Parent = a2;
   }
-  result = *v10;
-  if ( *v10 )
+  result = *p_RightChild;
+  if ( *p_RightChild )
   {
     *result = a2;
   }

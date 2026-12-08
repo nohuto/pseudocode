@@ -176,7 +176,7 @@ __int64 __fastcall CScopedClipStack::PushCpuClipToScope(
   __int128 X; // [rsp+128h] [rbp+20h] BYREF
   __int64 *v136; // [rsp+138h] [rbp+30h] BYREF
   struct CCpuClipAntialiasSinkContext *v137; // [rsp+140h] [rbp+38h] BYREF
-  float v138[4]; // [rsp+148h] [rbp+40h]
+  _QWORD v138[2]; // [rsp+148h] [rbp+40h]
   void *v139[2]; // [rsp+158h] [rbp+50h] BYREF
   __int64 v140; // [rsp+168h] [rbp+60h]
   __int128 v141; // [rsp+170h] [rbp+68h] BYREF
@@ -301,8 +301,8 @@ __int64 __fastcall CScopedClipStack::PushCpuClipToScope(
             *((float *)&v136 + 1),
             *(float *)&v137,
             *((float *)&v137 + 1),
-            v138[0],
-            v138[1]);
+            *(float *)v138,
+            *((float *)v138 + 1));
           *((float *)&v122 + 2) = v95 * *(float *)(v17 + 40);
           *((float *)&v123 + 2) = (float)(v96 * *(float *)(v17 + 40)) + *(float *)(v17 + 56);
         }
@@ -696,7 +696,7 @@ LABEL_48:
     v108 = *((_QWORD *)this + 234);
     v109 = *((_QWORD *)this + 233);
     v136 = v107;
-    *(_QWORD *)v138 = 0LL;
+    v138[0] = 0LL;
     v110 = v107;
     v137 = (struct CCpuClipAntialiasSinkContext *)v57;
     std::uninitialized_move<std::move_iterator<CScopedClipStack::CpuClipStackState *>,stdext::checked_array_iterator<CScopedClipStack::CpuClipStackState *>>(
@@ -756,7 +756,7 @@ LABEL_148:
       goto LABEL_148;
     }
     v137 = (struct CCpuClipAntialiasSinkContext *)v58;
-    *(_QWORD *)v138 = v58;
+    v138[0] = v58;
     v64 = 5 * v57;
     v136 = v56;
     std::move_backward<std::move_iterator<CScopedClipStack::CpuClipStackState *>,stdext::checked_array_iterator<CScopedClipStack::CpuClipStackState *>>(

@@ -18,7 +18,7 @@ char PopEsStartTelemetry()
 
   PopAcquireRwLockShared((volatile signed __int64 *)&xmmword_140F0C738);
   v4 = (__m128i)xmmword_140F0C748;
-  PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
   v0 = 0;
   PopEsLastStateChangeTimeStamp = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                                  * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;

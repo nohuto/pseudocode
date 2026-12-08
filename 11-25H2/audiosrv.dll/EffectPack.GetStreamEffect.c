@@ -30,7 +30,7 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   unsigned __int64 v7; // r12
   int v8; // r15d
   struct _GUID *v9; // r14
-  EffectPack *v10; // r13
+  unsigned __int64 v10; // r13
   unsigned int v11; // ebx
   __int64 v12; // rsi
   __int64 v13; // rdi
@@ -48,16 +48,16 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   std::_Ref_count_base *v26; // rsi
   struct _GUID v27; // [rsp+68h] [rbp-21h] BYREF
   struct _GUID v28; // [rsp+78h] [rbp-11h]
-  __int128 v29; // [rsp+88h] [rbp-1h] BYREF
-  __int128 *v30; // [rsp+E0h] [rbp+57h]
+  struct _GUID v29; // [rsp+88h] [rbp-1h] BYREF
+  struct _GUID *v30; // [rsp+E0h] [rbp+57h]
   unsigned int v31; // [rsp+E8h] [rbp+5Fh]
 
   v31 = (unsigned int)a3;
-  v30 = (__int128 *)a2;
+  v30 = a2;
   v7 = (int)j;
   v8 = (int)a3;
   v9 = a2;
-  v10 = (EffectPack *)this;
+  v10 = this;
   v11 = 0;
   if ( a5 )
   {
@@ -77,21 +77,21 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   }
   v12 = 96LL * (int)j;
   SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v12 + *(_QWORD *)(this + 1448)));
-  if ( v7 >= *((_QWORD *)v10 + 182) )
+  if ( v7 >= *(_QWORD *)(v10 + 1456) )
   {
     goto LABEL_73;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v12 + *((_QWORD *)v10 + 183)));
-  if ( v7 >= *((_QWORD *)v10 + 184) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v12 + *(_QWORD *)(v10 + 1464)));
+  if ( v7 >= *(_QWORD *)(v10 + 1472) )
   {
     goto LABEL_73;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v12 + *((_QWORD *)v10 + 185)));
-  if ( v7 >= *((_QWORD *)v10 + 202) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v12 + *(_QWORD *)(v10 + 1480)));
+  if ( v7 >= *(_QWORD *)(v10 + 1616) )
   {
     goto LABEL_73;
   }
-  if ( !*(_DWORD *)(*((_QWORD *)v10 + 203) + 4 * v7) )
+  if ( !*(_DWORD *)(*(_QWORD *)(v10 + 1624) + 4 * v7) )
   {
     return v11;
   }
@@ -99,12 +99,12 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   {
     goto LABEL_44;
   }
-  if ( v7 >= *((_QWORD *)v10 + 180) )
+  if ( v7 >= *(_QWORD *)(v10 + 1440) )
   {
     goto LABEL_73;
   }
-  v13 = v12 + *((_QWORD *)v10 + 181);
-  if ( CEndpointCharacteristics::AreEnhancementsEnabled(*((CEndpointCharacteristics **)v10 + 198)) || (_DWORD)v7 == 3 )
+  v13 = v12 + *(_QWORD *)(v10 + 1448);
+  if ( CEndpointCharacteristics::AreEnhancementsEnabled(*(CEndpointCharacteristics **)(v10 + 1584)) || (_DWORD)v7 == 3 )
   {
     v28 = *v9;
     v27 = v28;
@@ -143,11 +143,11 @@ __int64 __fastcall EffectPack::GetStreamEffect(
       {
         _InterlockedIncrement((volatile signed __int32 *)(v25 + 8));
       }
-      *(_QWORD *)&v29 = *v24;
+      *(_QWORD *)&v29.Data1 = *v24;
       v26 = (std::_Ref_count_base *)v24[1];
-      *((_QWORD *)&v29 + 1) = v26;
+      *(_QWORD *)v29.Data4 = v26;
       if ( (int)SystemEffectChainDescriptor::Resolve(
-                  (SystemEffectChainDescriptor *)v29,
+                  *(SystemEffectChainDescriptor **)&v29.Data1,
                   (struct SystemEffectDescriptor *)v13) < 0 )
       {
         if ( v26 )
@@ -260,16 +260,16 @@ LABEL_43:
   if ( !v20 )
   {
 LABEL_44:
-    if ( v7 < *((_QWORD *)v10 + 180) )
+    if ( v7 < *(_QWORD *)(v10 + 1440) )
     {
-      v21 = *((_QWORD *)v10 + 181) + 96 * v7;
+      v21 = *(_QWORD *)(v10 + 1448) + 96 * v7;
       v29 = *v30;
       return (unsigned int)EffectPack::GetInitializedSystemEffectInterface(
-                             (__int64)v10,
+                             v10,
                              v21,
                              1,
                              0,
-                             &v29,
+                             (__int128 *)&v29,
                              v31,
                              0,
                              v7,

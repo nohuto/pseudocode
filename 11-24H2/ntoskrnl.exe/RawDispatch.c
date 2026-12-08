@@ -21,10 +21,10 @@
 
 __int64 __fastcall RawDispatch(__int64 a1, IRP *a2)
 {
-  char *CurrentStackLocation; // rbx
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   struct _KTHREAD *CurrentThread; // rax
   __int64 v5; // r14
-  unsigned int v6; // edx
+  unsigned int MajorFunction; // edx
   unsigned int v7; // edx
   unsigned int v8; // edx
   unsigned int v9; // edx
@@ -38,26 +38,27 @@ __int64 __fastcall RawDispatch(__int64 a1, IRP *a2)
   char v18; // al
   unsigned int v19; // esi
 
-  CurrentStackLocation = (char *)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( *(_WORD *)(a1 + 2) != 336
-    || (v18 = *CurrentStackLocation, *CurrentStackLocation == 13) && CurrentStackLocation[1] == 1 )
+    || (v18 = CurrentStackLocation->MajorFunction, CurrentStackLocation->MajorFunction == 13)
+    && CurrentStackLocation->MinorFunction == 1 )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v5 = a1 + 336;
-    v6 = (unsigned __int8)*CurrentStackLocation;
-    if ( v6 <= 9 )
+    MajorFunction = CurrentStackLocation->MajorFunction;
+    if ( MajorFunction <= 9 )
     {
-      if ( v6 == 9 )
+      if ( MajorFunction == 9 )
       {
         goto LABEL_15;
       }
-      if ( !*CurrentStackLocation )
+      if ( !CurrentStackLocation->MajorFunction )
       {
         Information = RawCreate((PFSRTL_ADVANCED_FCB_HEADER)(a1 + 336), a2, (__int64)CurrentStackLocation);
         goto LABEL_8;
       }
-      v13 = v6 - 2;
+      v13 = MajorFunction - 2;
       if ( !v13 )
       {
         Information = RawClose((PFSRTL_ADVANCED_FCB_HEADER)(a1 + 336), a2, (__int64)CurrentStackLocation);
@@ -76,7 +77,7 @@ __int64 __fastcall RawDispatch(__int64 a1, IRP *a2)
       v16 = v15 - 1;
       if ( !v16 )
       {
-        Information = RawQueryInformation(a1 + 336, (__int64)a2, (__int64)CurrentStackLocation);
+        Information = RawQueryInformation(a1 + 336, a2, (__int64)CurrentStackLocation);
         goto LABEL_8;
       }
       if ( v16 == 1 )
@@ -87,7 +88,7 @@ __int64 __fastcall RawDispatch(__int64 a1, IRP *a2)
     }
     else
     {
-      v7 = v6 - 10;
+      v7 = MajorFunction - 10;
       if ( !v7 )
       {
         Information = RawQueryVolumeInformation(a1 + 336, a2, (__int64)CurrentStackLocation);
@@ -103,7 +104,7 @@ __int64 __fastcall RawDispatch(__int64 a1, IRP *a2)
       if ( !v9 )
       {
 LABEL_15:
-        Information = RawReadWriteDeviceControl((PFSRTL_ADVANCED_FCB_HEADER)v5, a2, CurrentStackLocation);
+        Information = RawReadWriteDeviceControl((PFSRTL_ADVANCED_FCB_HEADER)v5, a2, (char *)CurrentStackLocation);
         goto LABEL_8;
       }
       v10 = v9 - 4;
@@ -118,7 +119,7 @@ LABEL_30:
       }
       if ( v10 == 9 )
       {
-        if ( CurrentStackLocation[1] == 1 )
+        if ( CurrentStackLocation->MinorFunction == 1 )
         {
           v12 = -2147483631;
           a2->IoStatus.Status = STATUS_DEVICE_BUSY;

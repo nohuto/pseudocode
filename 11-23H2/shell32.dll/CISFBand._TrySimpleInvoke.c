@@ -24,7 +24,7 @@ __int64 __fastcall CISFBand::_TrySimpleInvoke(__int64 dwAttrb, const struct _ITE
   const WCHAR *v7; // rsi
   HWND WindowW; // rdi
   __int64 v9; // rdx
-  __int64 v11; // [rsp+40h] [rbp-40h] BYREF
+  struct IShellItem v11; // [rsp+40h] [rbp-40h] BYREF
   int v12; // [rsp+48h] [rbp-38h] BYREF
   int v13; // [rsp+4Ch] [rbp-34h] BYREF
   __int64 v14; // [rsp+50h] [rbp-30h] BYREF
@@ -46,7 +46,7 @@ __int64 __fastcall CISFBand::_TrySimpleInvoke(__int64 dwAttrb, const struct _ITE
     {
       SHTraceSQMCount(&ShellTraceId_Taskbar_Quicklaunch_Item_Launch, 603);
     }
-    v11 = v2;
+    v11.lpVtbl = (struct IShellItemVtbl *)v2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
     v7 = *(const WCHAR **)(v2 + 344);
     WindowW = FindWindowW(L"Shell_TrayWnd", 0LL);
@@ -69,14 +69,14 @@ __int64 __fastcall CISFBand::_TrySimpleInvoke(__int64 dwAttrb, const struct _ITE
         {
           v9 = 0LL;
         }
-        Microsoft::WRL::ComPtr<IUnknown>::operator=(&v11, v9);
-        LODWORD(v2) = v11;
+        Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)&v11, v9);
+        LODWORD(v2) = v11.lpVtbl;
       }
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v17);
     }
     SHInvokeCommandOnContextMenuEx(v7, v2);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
-    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v11);
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v11);
   }
   return 0LL;
 }

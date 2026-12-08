@@ -156,7 +156,7 @@ LABEL_3:
   {
     locked = MiMapLockedPagesInUserSpace(
                &v28,
-               (__int64)MemoryDescriptorList,
+               MemoryDescriptorList,
                (__int16)v8,
                CacheType,
                (unsigned __int64)RequestedAddress,
@@ -198,7 +198,7 @@ LABEL_3:
     {
       v11 = (((unsigned __int16)v8 & 0xFFF) + (unsigned __int64)MemoryDescriptorList->ByteCount + 4095) >> 12;
     }
-    v12 = MiReservePtes(&qword_140E369E8, v11);
+    v12 = MiReservePtes((__int64)&qword_140E369E8, v11);
     v13 = (_QWORD *)v12;
     if ( !v12 )
     {

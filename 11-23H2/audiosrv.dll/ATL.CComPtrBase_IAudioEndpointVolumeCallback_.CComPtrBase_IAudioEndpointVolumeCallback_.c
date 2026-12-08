@@ -12,12 +12,12 @@
 
 _QWORD *__fastcall ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(
         _QWORD *a1,
-        __int64 a2)
+        struct IAudioEndpointVolumeCallback *a2)
 {
   *a1 = a2;
   if ( a2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(struct IAudioEndpointVolumeCallback *))a2->lpVtbl->AddRef)(a2);
   }
   return a1;
 }

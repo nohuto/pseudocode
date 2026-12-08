@@ -25,8 +25,8 @@ __int64 __fastcall CSearchEverywhereTask::v_InvokeCmd(
   void *ppvOut; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v11; // [rsp+48h] [rbp-B8h] BYREF
   LPVOID pv; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v13; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v14; // [rsp+60h] [rbp-A0h] BYREF
+  IUnknown v13; // [rsp+58h] [rbp-A8h] BYREF
+  IUnknown v14; // [rsp+60h] [rbp-A0h] BYREF
   struct IUnknown *v15; // [rsp+68h] [rbp-98h] BYREF
   HWND phwnd; // [rsp+70h] [rbp-90h] BYREF
   SHELLEXECUTEINFOW pExecInfo; // [rsp+80h] [rbp-80h] BYREF
@@ -60,18 +60,21 @@ __int64 __fastcall CSearchEverywhereTask::v_InvokeCmd(
                        &ppv);
         if ( SearchText >= 0 )
         {
-          v13 = 0LL;
-          (*(void (__fastcall **)(void *, GUID *, __int64 *))(*(_QWORD *)v9 + 176LL))(
+          v13.lpVtbl = 0LL;
+          (*(void (__fastcall **)(void *, GUID *, IUnknown *))(*(_QWORD *)v9 + 176LL))(
             v9,
             &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
             &v13);
-          v14 = 0LL;
-          (*(void (__fastcall **)(void *, _QWORD, GUID *, __int64 *))(*(_QWORD *)v9 + 168LL))(
+          v14.lpVtbl = 0LL;
+          (*(void (__fastcall **)(void *, _QWORD, GUID *, IUnknown *))(*(_QWORD *)v9 + 168LL))(
             v9,
             0LL,
             &GUID_655d1685_2bfd_4f7f_ad22_5ab61c8d8798,
             &v14);
-          SearchText = (*(__int64 (__fastcall **)(LPVOID, __int64, __int64))(*(_QWORD *)ppv + 24LL))(ppv, v14, v13);
+          SearchText = (*(__int64 (__fastcall **)(LPVOID, struct IUnknownVtbl *, struct IUnknownVtbl *))(*(_QWORD *)ppv + 24LL))(
+                         ppv,
+                         v14.lpVtbl,
+                         v13.lpVtbl);
           if ( SearchText >= 0 )
           {
             v11 = 0LL;

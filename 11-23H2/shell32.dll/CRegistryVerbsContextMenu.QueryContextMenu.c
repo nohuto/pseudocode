@@ -83,7 +83,7 @@ __int64 __fastcall CRegistryVerbsContextMenu::QueryContextMenu(
   struct _DSA **v17; // r14
   int v18; // eax
   int v19; // edi
-  unsigned int v20; // eax
+  UINT v20; // eax
   unsigned int v21; // r13d
   struct IShellItemArray **v22; // r14
   HRESULT v23; // eax
@@ -128,8 +128,8 @@ __int64 __fastcall CRegistryVerbsContextMenu::QueryContextMenu(
   HKEY *v63; // rax
   LSTATUS v64; // eax
   bool v65; // sf
-  BOOL v66; // ebx
-  BOOL v67; // ebx
+  _BOOL8 v66; // rbx
+  _BOOL8 v67; // rbx
   _QWORD *v68; // rax
   struct _DSA *v69; // rcx
   _QWORD *v70; // rax
@@ -1844,7 +1844,7 @@ LABEL_465:
                    &GUID_76876e96_d981_4546_94f8_15d00ab4ce3c,
                    &GUID_3172bac3_b591_44d9_a889_d1cba78002af,
                    &v242) < 0
-              || (v66 = (*(__int64 (__fastcall **)(void *, CLSID *))(*(_QWORD *)v242 + 32LL))(v242, &pclsid) == 0,
+              || (v66 = (*(unsigned int (__fastcall **)(void *, CLSID *))(*(_QWORD *)v242 + 32LL))(v242, &pclsid) == 0,
                   (*(void (__fastcall **)(void *))(*(_QWORD *)v242 + 16LL))(v242),
                   v66) )
             {
@@ -1860,7 +1860,7 @@ LABEL_159:
           }
         }
       }
-      v67 = 1;
+      LODWORD(v67) = 1;
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_CentennialIExplorerCommand>::ReportUsage(
         &`wil::Feature<__WilFeatureTraits_Feature_CentennialIExplorerCommand>::GetImpl'::`2'::impl,
         1u);

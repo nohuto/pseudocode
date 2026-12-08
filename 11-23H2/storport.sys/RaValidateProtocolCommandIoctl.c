@@ -7,103 +7,113 @@
  *     <none>
  */
 
-__int64 __fastcall RaValidateProtocolCommandIoctl(__int64 a1, __int64 a2)
+__int64 __fastcall RaValidateProtocolCommandIoctl(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rbp
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbp
   unsigned int v3; // r8d
-  _DWORD *v4; // r9
-  unsigned __int64 v5; // rdi
-  __int64 v6; // r11
-  __int64 v7; // r10
-  unsigned __int64 v8; // rax
-  __int64 v10; // rbx
+  _IRP *MasterIrp; // r9
+  unsigned __int64 Options; // rdi
+  __int64 IrpCount; // r11
+  __int64 SystemBuffer_high; // r10
+  unsigned __int64 Blink_high; // rax
+  __int64 Flink_low; // rbx
   unsigned __int64 v11; // rsi
-  unsigned __int64 v12; // rax
-  __int64 v13; // r11
-  unsigned __int64 v14; // rax
-  int v15; // eax
-  int v16; // ecx
+  unsigned __int64 Status; // rax
+  __int64 Flink_high; // r11
+  unsigned __int64 Pointer_high; // rax
+  int Information; // eax
+  int UserEvent; // ecx
   bool v17; // cf
   bool v18; // zf
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
-  v4 = *(_DWORD **)(a2 + 24);
-  v5 = *(unsigned int *)(v2 + 16);
-  if ( (unsigned int)v5 >= 0x54 )
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( (unsigned int)Options >= 0x54 )
   {
-    if ( *v4 != 1 )
+    if ( *(_DWORD *)&MasterIrp->Type != 1 )
     {
       goto LABEL_13;
     }
-    if ( v4[1] != 84 )
+    if ( *(_DWORD *)(&MasterIrp->Size + 1) != 84 )
     {
       goto LABEL_13;
     }
-    if ( v4[2] != 3 )
+    if ( LODWORD(MasterIrp->MdlAddress) != 3 )
     {
       goto LABEL_13;
     }
-    v6 = 64LL;
-    if ( v4[6] != 64 )
+    IrpCount = 64LL;
+    if ( MasterIrp->AssociatedIrp.IrpCount != 64 )
     {
       goto LABEL_13;
     }
-    v7 = (unsigned int)v4[7];
-    if ( (_DWORD)v7 )
+    SystemBuffer_high = HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer);
+    if ( (_DWORD)SystemBuffer_high )
     {
-      v8 = (unsigned int)v4[11];
-      if ( v8 < 0x90 || (v8 & 7) != 0 || *(unsigned int *)(v2 + 8) < v8 + v7 )
+      Blink_high = HIDWORD(MasterIrp->ThreadListEntry.Blink);
+      if ( Blink_high < 0x90
+        || (Blink_high & 7) != 0
+        || CurrentStackLocation->Parameters.Read.Length < Blink_high + SystemBuffer_high )
       {
         goto LABEL_13;
       }
     }
     else
     {
-      v6 = (unsigned int)v4[6];
+      IrpCount = (unsigned int)MasterIrp->AssociatedIrp.IrpCount;
     }
-    v10 = (unsigned int)v4[8];
-    v11 = v6 + 80;
-    if ( (_DWORD)v10 )
+    Flink_low = LODWORD(MasterIrp->ThreadListEntry.Flink);
+    v11 = IrpCount + 80;
+    if ( (_DWORD)Flink_low )
     {
-      v12 = (unsigned int)v4[12];
-      if ( v12 < v11 || (v12 & 7) != 0 || v5 < v12 + v10 )
+      Status = (unsigned int)MasterIrp->IoStatus.Status;
+      if ( Status < v11 || (Status & 7) != 0 || Options < Status + Flink_low )
       {
         goto LABEL_13;
       }
     }
-    v13 = (unsigned int)v4[9];
-    if ( (_DWORD)v13 )
+    Flink_high = HIDWORD(MasterIrp->ThreadListEntry.Flink);
+    if ( (_DWORD)Flink_high )
     {
-      v14 = (unsigned int)v4[13];
-      if ( v14 < v11 || (v14 & 7) != 0 || *(unsigned int *)(v2 + 8) < v14 + v13 )
+      Pointer_high = HIDWORD(MasterIrp->IoStatus.Pointer);
+      if ( Pointer_high < v11
+        || (Pointer_high & 7) != 0
+        || CurrentStackLocation->Parameters.Read.Length < Pointer_high + Flink_high )
       {
         goto LABEL_13;
       }
     }
-    if ( (_DWORD)v10 && (_DWORD)v7 && (unsigned int)v4[12] < v7 + (unsigned __int64)(unsigned int)v4[11]
-      || (_DWORD)v13
-      && ((_DWORD)v7 && (unsigned int)v4[13] < v7 + (unsigned __int64)(unsigned int)v4[11]
-       || (_DWORD)v10 && (unsigned int)v4[13] < v10 + (unsigned __int64)(unsigned int)v4[12]) )
+    if ( (_DWORD)Flink_low
+      && (_DWORD)SystemBuffer_high
+      && (unsigned int)MasterIrp->IoStatus.Status < SystemBuffer_high
+                                                  + (unsigned __int64)HIDWORD(MasterIrp->ThreadListEntry.Blink)
+      || (_DWORD)Flink_high
+      && ((_DWORD)SystemBuffer_high
+       && HIDWORD(MasterIrp->IoStatus.Pointer) < SystemBuffer_high
+                                               + (unsigned __int64)HIDWORD(MasterIrp->ThreadListEntry.Blink)
+       || (_DWORD)Flink_low
+       && HIDWORD(MasterIrp->IoStatus.Pointer) < Flink_low + (unsigned __int64)(unsigned int)MasterIrp->IoStatus.Status) )
     {
       goto LABEL_13;
     }
-    v15 = v4[14];
-    if ( v15 == 1 )
+    Information = MasterIrp->IoStatus.Information;
+    if ( Information == 1 )
     {
-      v16 = v4[20];
-      v17 = (unsigned __int8)v16 < 0xC0u;
+      UserEvent = (int)MasterIrp->UserEvent;
+      v17 = (unsigned __int8)UserEvent < 0xC0u;
     }
     else
     {
-      if ( v15 != 2 )
+      if ( Information != 2 )
       {
 LABEL_13:
         v3 = -1073741811;
         goto LABEL_14;
       }
-      v16 = v4[20];
-      v17 = (unsigned __int8)v16 < 0x80u;
+      UserEvent = (int)MasterIrp->UserEvent;
+      v17 = (unsigned __int8)UserEvent < 0x80u;
     }
     if ( !v17 )
     {
@@ -111,26 +121,26 @@ LABEL_13:
     }
     if ( g_InWinPE == 1 )
     {
-      if ( (unsigned __int8)v16 == 2
-        || (unsigned __int8)v16 == 5
-        || (unsigned __int8)v16 == 13
-        || (unsigned __int8)v16 == 20
-        || (unsigned __int8)v16 == 21
-        || (unsigned __int8)v16 == 29
-        || (unsigned __int8)v16 == 30
-        || (unsigned __int8)v16 == 128 )
+      if ( (unsigned __int8)UserEvent == 2
+        || (unsigned __int8)UserEvent == 5
+        || (unsigned __int8)UserEvent == 13
+        || (unsigned __int8)UserEvent == 20
+        || (unsigned __int8)UserEvent == 21
+        || (unsigned __int8)UserEvent == 29
+        || (unsigned __int8)UserEvent == 30
+        || (unsigned __int8)UserEvent == 128 )
       {
         return v3;
       }
-      v18 = (unsigned __int8)v16 == 132;
+      v18 = (unsigned __int8)UserEvent == 132;
     }
     else
     {
-      if ( (unsigned __int8)v16 == 2 )
+      if ( (unsigned __int8)UserEvent == 2 )
       {
         return v3;
       }
-      v18 = (unsigned __int8)v16 == 20;
+      v18 = (unsigned __int8)UserEvent == 20;
     }
     if ( v18 )
     {
@@ -138,12 +148,12 @@ LABEL_13:
     }
     v3 = -1056964602;
 LABEL_14:
-    v4[4] = 3;
+    MasterIrp->Flags = 3;
     return v3;
   }
-  if ( (unsigned int)v5 >= 0x14 )
+  if ( (unsigned int)Options >= 0x14 )
   {
-    v4[4] = 3;
+    MasterIrp->Flags = 3;
   }
   return (unsigned int)-1073741820;
 }

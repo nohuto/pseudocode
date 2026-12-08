@@ -17,9 +17,21 @@ void __fastcall WPP_IFR_SF_qcq(
         char flags,
         const void *id)
 {
-  if ( (word_1400C7D74 & 0x1000) != 0 && unk_1400C7D71 >= 3u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x1000) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 3u )
   {
-    FxWmiTraceMessage(unk_1400C7D60, 43LL, WPP_FxIoQueue_cpp_Traceguids, 0x2Du, &level, 8LL, &flags, 1LL, &id, 8LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      WPP_FxIoQueue_cpp_Traceguids,
+      0x2Du,
+      &level,
+      8LL,
+      &flags,
+      1LL,
+      &id,
+      8LL,
+      0LL);
   }
   FxIFR(globals, 3u, 0xDu, WPP_FxIoQueue_cpp_Traceguids, 0x2Du, &level, 8LL, &flags, 1LL, &id, 8LL, 0LL);
 }

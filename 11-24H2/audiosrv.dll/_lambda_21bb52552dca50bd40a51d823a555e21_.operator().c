@@ -44,7 +44,7 @@ __int64 __fastcall lambda_21bb52552dca50bd40a51d823a555e21_::operator()(
   __int64 v24; // rcx
   int v25; // ebx
   __int64 v26; // rax
-  BOOL v27; // esi
+  _BOOL8 v27; // rsi
   __int64 v28; // rdx
   __int64 v29; // rdx
   __int64 v30; // rcx
@@ -122,7 +122,7 @@ LABEL_17:
                                    1u,
                                    (__int64)&unk_180188930,
                                    1u,
-                                   v27,
+                                   v25 != -1,
                                    v26);
       if ( DefaultEffectChainClsids < 0 )
       {

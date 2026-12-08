@@ -80,7 +80,7 @@ char __fastcall KiPreprocessFault(ULONG_PTR a1, ULONG_PTR a2, char a3)
       {
         return 0;
       }
-      if ( (int)KiEnableOptionalXStateFeatures((unsigned __int64)KeGetCurrentThread(), *(_QWORD *)(a1 + 32)) >= 0 )
+      if ( (int)KiEnableOptionalXStateFeatures(KeGetCurrentThread(), *(_QWORD *)(a1 + 32)) >= 0 )
       {
         return 1;
       }

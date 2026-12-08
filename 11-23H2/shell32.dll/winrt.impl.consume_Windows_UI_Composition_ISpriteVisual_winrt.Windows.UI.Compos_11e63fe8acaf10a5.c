@@ -11,18 +11,18 @@
  */
 
 _QWORD *__fastcall winrt::impl::consume_Windows_UI_Composition_ISpriteVisual<winrt::Windows::UI::Composition::ISpriteVisual>::Brush(
-        __int64 *a1,
+        struct IInspectable *a1,
         _QWORD *a2)
 {
-  __int64 v3; // rcx
+  struct IInspectableVtbl *lpVtbl; // rcx
   signed int v4; // eax
   _QWORD *result; // rax
   _QWORD *v6; // [rsp+28h] [rbp-20h] BYREF
 
   v6 = a2;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v6 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64, _QWORD **))(*(_QWORD *)v3 + 48LL))(v3, &v6);
+  v4 = (*((__int64 (__fastcall **)(struct IInspectableVtbl *, _QWORD **))lpVtbl->QueryInterface + 6))(lpVtbl, &v6);
   if ( v4 < 0 )
   {
     winrt::throw_hresult(v4);

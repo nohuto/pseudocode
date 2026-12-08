@@ -10,7 +10,7 @@
  *     KiUpdateSoftParkElectionStatisticsOnRemoval
  */
 
-void __fastcall KiFlushReadyLists(__int64 a1, unsigned int *a2, __int64 *a3, __int64 a4)
+void __fastcall KiFlushReadyLists(__int64 a1, unsigned int *a2, __int64 *a3, _KSHARED_READY_QUEUE *a4)
 {
   unsigned int v8; // edi
   unsigned int v9; // esi
@@ -24,7 +24,7 @@ void __fastcall KiFlushReadyLists(__int64 a1, unsigned int *a2, __int64 *a3, __i
   if ( a4 )
   {
     v8 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a4 + 768), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a4->SoftParkElectionLock, 0LL) )
     {
       do
       {
@@ -39,7 +39,7 @@ void __fastcall KiFlushReadyLists(__int64 a1, unsigned int *a2, __int64 *a3, __i
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(a4 + 768) );
+      while ( a4->SoftParkElectionLock );
     }
   }
   v9 = *a2;
@@ -64,12 +64,12 @@ void __fastcall KiFlushReadyLists(__int64 a1, unsigned int *a2, __int64 *a3, __i
       {
         if ( a4 )
         {
-          KiUpdateSoftParkElectionStatisticsOnRemoval(a4, (__int64)(v12 - 27), 1);
+          KiUpdateSoftParkElectionStatisticsOnRemoval((__int64)a4, (__int64)(v12 - 27), 1);
         }
         *((_DWORD *)v12 - 25) |= 2u;
         v15 = (__int64)(v12 - 27);
         v12 = (_QWORD *)*v12;
-        KiInsertDeferredReadyList(a3, v15);
+        KiInsertDeferredReadyList((struct _SINGLE_LIST_ENTRY *)a3, v15);
       }
       while ( v12 != v14 );
     }
@@ -78,6 +78,6 @@ void __fastcall KiFlushReadyLists(__int64 a1, unsigned int *a2, __int64 *a3, __i
   }
   if ( a4 )
   {
-    _InterlockedAnd64((volatile signed __int64 *)(a4 + 768), 0LL);
+    _InterlockedAnd64((volatile signed __int64 *)&a4->SoftParkElectionLock, 0LL);
   }
 }

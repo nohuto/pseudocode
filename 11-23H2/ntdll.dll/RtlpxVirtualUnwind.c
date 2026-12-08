@@ -23,7 +23,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
         __int64 a5,
         char *a6,
         _QWORD *a7,
-        __int64 *a8,
+        struct _KNONVOLATILE_CONTEXT_POINTERS *a8,
         __int64 *a9,
         __int64 a10,
         unsigned int a11)
@@ -37,7 +37,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
   _BYTE *v19; // rdx
   int v20; // r8d
   int v21; // r12d
-  __int64 v22; // rcx
+  struct _M128A *v22; // rcx
   char *v23; // rdx
   char v24; // cl
   char v25; // al
@@ -80,7 +80,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
   __int64 v62; // rax
   __int64 v63; // rax
   _QWORD *v64; // rdx
-  char **v65; // rdi
+  struct _M128A *v65; // rdi
   __int64 v66; // r8
   unsigned int i; // ecx
   __int64 v68; // rdx
@@ -92,7 +92,7 @@ __int64 __fastcall RtlpxVirtualUnwind(
   unsigned int v74; // [rsp+48h] [rbp-70h]
   __int64 v75; // [rsp+68h] [rbp-50h]
   _QWORD **v76; // [rsp+70h] [rbp-48h]
-  _DWORD *v78; // [rsp+D8h] [rbp+20h] BYREF
+  unsigned int *v78; // [rsp+D8h] [rbp+20h] BYREF
 
   v78 = a4;
   v13 = a2;
@@ -100,22 +100,22 @@ __int64 __fastcall RtlpxVirtualUnwind(
   if ( !a4 )
   {
     v64 = (_QWORD *)(a5 + 152);
-    v78 = (_DWORD *)(a5 + 152);
-    v65 = *(char ***)(a5 + 152);
+    v78 = (unsigned int *)(a5 + 152);
+    v65 = *(struct _M128A **)(a5 + 152);
     if ( *(_QWORD *)a10
       && ((unsigned __int64)v65 < **(_QWORD **)a10 || (unsigned __int64)v65 > **(_QWORD **)(a10 + 8) - 8LL) )
     {
       return 3221225512LL;
     }
     v66 = a5;
-    if ( a3 == *v65 )
+    if ( a3 == (char *)v65->Low )
     {
       return 3221225727LL;
     }
-    *(_QWORD *)(a5 + 248) = *v65;
+    *(_QWORD *)(a5 + 248) = v65->Low;
     *v64 += 8LL;
     RtlpVirtualPopShadowStack(v66);
-    *a8 = (__int64)v65;
+    a8->FloatingContext[0] = v65;
     if ( a6 )
     {
       *a6 = 0;
@@ -202,13 +202,13 @@ LABEL_45:
   }
   if ( !v73 )
   {
-    v22 = *(_QWORD *)(v14 + 152);
+    v22 = *(struct _M128A **)(v14 + 152);
     goto LABEL_8;
   }
 LABEL_48:
-  v22 = *(_QWORD *)(a5 + 8LL * (*(_BYTE *)(v17 + 3) & 0xF) + 120) - (*(_BYTE *)(v17 + 3) & 0xF0);
+  v22 = (struct _M128A *)(*(_QWORD *)(a5 + 8LL * (*(_BYTE *)(v17 + 3) & 0xF) + 120) - (*(_BYTE *)(v17 + 3) & 0xF0));
 LABEL_8:
-  *a8 = v22;
+  a8->FloatingContext[0] = v22;
   if ( v16 )
   {
     goto LABEL_27;
@@ -268,7 +268,7 @@ LABEL_29:
     {
       if ( v73 )
       {
-        *a8 = *(_QWORD *)(v28 + 152) - 8LL;
+        a8->FloatingContext[0] = (PM128A)(*(_QWORD *)(v28 + 152) - 8LL);
       }
     }
     return 0LL;
@@ -382,16 +382,15 @@ LABEL_67:
   {
 LABEL_27:
     v28 = a5;
-    result = RtlpUnwindPrologue(v13, (int)a3, *a8, a4, a5, a6, &v78, a10);
+    result = RtlpUnwindPrologue(v13, (int)a3, (__int64)a8->FloatingContext[0], a4, a5, a6, &v78, a10);
     if ( (int)result < 0 )
     {
       return result;
     }
     if ( v21 )
     {
-      v30 = (_BYTE *)(a2 + (unsigned int)v78[2]);
-      if ( (int)a3 - (int)a2 - *v78 >= (unsigned int)(unsigned __int8)v30[1]
-        && ((*v30 >> 3) & (unsigned __int8)v21) != 0 )
+      v30 = (_BYTE *)(a2 + v78[2]);
+      if ( (_DWORD)a3 - (_DWORD)a2 - *v78 >= (unsigned __int8)v30[1] && ((*v30 >> 3) & (unsigned __int8)v21) != 0 )
       {
         v31 = (unsigned __int8)v30[2];
         v32 = v31 + 1;

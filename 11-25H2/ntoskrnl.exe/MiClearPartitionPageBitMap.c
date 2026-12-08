@@ -35,7 +35,7 @@ void __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
   {
     v4 = i;
   }
-  MiLockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive(a1, CurrentThread);
   v7 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 200));
   while ( v4 )
   {
@@ -69,6 +69,6 @@ void __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
   {
     MiMakePartitionMemoryBlock(a1);
   }
-  MiUnlockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive(a1, CurrentThread);
   MiDeletePartitionPageNodes(v13);
 }

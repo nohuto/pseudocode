@@ -12,35 +12,35 @@
  *     KiSignalThread
  */
 
-char __fastcall KiWakeOtherQueueWaiters(__int64 a1, __int64 a2)
+char __fastcall KiWakeOtherQueueWaiters(__int64 a1, PRKQUEUE a2)
 {
-  __int64 v2; // rbx
-  _QWORD *v3; // r14
+  struct _LIST_ENTRY *Blink; // rbx
+  LIST_ENTRY *p_WaitListHead; // r14
   char result; // al
-  _QWORD *v6; // rsi
-  __int64 v7; // rax
+  LIST_ENTRY *v6; // rsi
+  struct _LIST_ENTRY *v7; // rax
   unsigned int v8; // ebp
   __int64 v9; // r15
   __int64 v10; // rdi
-  __int64 v11; // rax
+  struct _LIST_ENTRY *Flink; // rax
 
-  v2 = *(_QWORD *)(a2 + 16);
-  v3 = (_QWORD *)(a2 + 8);
+  Blink = a2->Header.WaitListHead.Blink;
+  p_WaitListHead = &a2->Header.WaitListHead;
   do
   {
-    result = *(_BYTE *)(v2 + 16);
-    v6 = *(_QWORD **)(v2 + 8);
+    result = (char)Blink[1].Flink;
+    v6 = Blink->Blink;
     if ( result == 2 )
     {
-      v11 = *(_QWORD *)v2;
-      if ( *(_QWORD *)(*(_QWORD *)v2 + 8LL) != v2 || *v6 != v2 )
+      Flink = Blink->Flink;
+      if ( Blink->Flink->Blink != Blink || v6->Flink != Blink )
       {
         goto LABEL_17;
       }
-      *v6 = v11;
-      *(_QWORD *)(v11 + 8) = v6;
-      *(_BYTE *)(v2 + 17) = 5;
-      result = KiInsertQueueInternal(*(_QWORD *)(v2 + 24), (_QWORD *)v2);
+      v6->Flink = Flink;
+      Flink->Blink = v6;
+      BYTE1(Blink[1].Flink) = 5;
+      result = KiInsertQueueInternal((__int64)Blink[1].Blink, Blink);
     }
     else
     {
@@ -48,17 +48,17 @@ char __fastcall KiWakeOtherQueueWaiters(__int64 a1, __int64 a2)
       {
         return result;
       }
-      v7 = *(_QWORD *)v2;
-      if ( *(_QWORD *)(*(_QWORD *)v2 + 8LL) != v2 || *v6 != v2 )
+      v7 = Blink->Flink;
+      if ( Blink->Flink->Blink != Blink || v6->Flink != Blink )
       {
 LABEL_17:
         __fastfail(3u);
       }
-      *v6 = v7;
+      v6->Flink = v7;
       v8 = 0;
-      *(_QWORD *)(v7 + 8) = v6;
-      v9 = *(unsigned __int16 *)(v2 + 18);
-      v10 = *(_QWORD *)(v2 + 24);
+      v7->Blink = v6;
+      v9 = WORD1(Blink[1].Flink);
+      v10 = (__int64)Blink[1].Blink;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 64), 0LL) )
       {
         do
@@ -78,14 +78,14 @@ LABEL_17:
       }
       if ( *(_BYTE *)(v10 + 388) == 5 )
       {
-        KiSignalThread(a1, v10, v9, v2);
+        KiSignalThread(a1, v10, v9, (__int64)Blink);
       }
       *(_QWORD *)(v10 + 64) = 0LL;
-      result = *(_BYTE *)(v2 + 17) + 1;
-      *(_BYTE *)(v2 + 17) = result;
+      result = BYTE1(Blink[1].Flink) + 1;
+      BYTE1(Blink[1].Flink) = result;
     }
-    v2 = (__int64)v6;
+    Blink = v6;
   }
-  while ( v6 != v3 );
+  while ( v6 != p_WaitListHead );
   return result;
 }

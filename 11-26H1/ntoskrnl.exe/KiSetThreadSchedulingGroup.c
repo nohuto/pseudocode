@@ -30,10 +30,10 @@ unsigned __int64 __fastcall KiSetThreadSchedulingGroup(struct _KTHREAD *a1, _KSC
   unsigned __int64 v10; // rcx
   signed __int32 v11; // eax
   signed __int32 v12; // ett
-  __int128 v13; // [rsp+20h] [rbp-30h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v13; // [rsp+20h] [rbp-30h] BYREF
   __int128 v14; // [rsp+30h] [rbp-20h]
   __int64 v15; // [rsp+40h] [rbp-10h]
-  unsigned int v16; // [rsp+80h] [rbp+30h] BYREF
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+80h] [rbp+30h] BYREF
   struct _SINGLE_LIST_ENTRY v17; // [rsp+88h] [rbp+38h] BYREF
 
   v17.Next = 0LL;
@@ -41,7 +41,7 @@ unsigned __int64 __fastcall KiSetThreadSchedulingGroup(struct _KTHREAD *a1, _KSC
   if ( a1 == CurrentPrcb->CurrentThread )
   {
     _disable();
-    KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)a1, 0LL);
+    KiUpdateTotalCyclesCurrentThread(CurrentPrcb, (__int64)a1, 0LL);
     v5 = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)v5->SchedulerAssist;
     if ( SchedulerAssist )
@@ -56,12 +56,12 @@ unsigned __int64 __fastcall KiSetThreadSchedulingGroup(struct _KTHREAD *a1, _KSC
       while ( v12 != v11 );
       if ( (v11 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v5);
+        KiRemoveSystemWorkPriorityKick((__int64)v5);
       }
     }
     _enable();
   }
-  v16 = 0;
+  v16.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
@@ -82,14 +82,14 @@ unsigned __int64 __fastcall KiSetThreadSchedulingGroup(struct _KTHREAD *a1, _KSC
     v13 = 0LL;
     v15 = 0LL;
     v14 = 0LL;
-    v9 = KiAcquireThreadStateLockForWrite((__int64)a1, (__int64 *)&v13);
+    v9 = KiAcquireThreadStateLockForWrite((__int64)a1, &v13);
     if ( v9 == 2 )
     {
-      KiActivateScb(v13, (__int64)a2 + *(unsigned int *)(v13 + 216));
+      KiActivateScb((struct _KPRCB *)v13.Ptr, (struct _KSCB *)((char *)a2 + *(unsigned int *)(v13.Ptr + 216)));
     }
     a1->SchedulingGroup = a2;
     _interlockedbittestandset(&a1->Header.Lock, 0x12u);
-    KiUpdateThreadSchedulingProperties((__int64)a1, v9, (__int64)&v13);
+    KiUpdateThreadSchedulingProperties(a1, v9, (__int64)&v13);
     if ( v9 == 1 )
     {
       v10 = v14;
@@ -98,7 +98,7 @@ unsigned __int64 __fastcall KiSetThreadSchedulingGroup(struct _KTHREAD *a1, _KSC
         if ( (*((_DWORD *)&a1->0 + 1) & 0x2000) == 0 )
         {
           KiRemoveThreadFromSharedReadyQueue(v14, (__int64)a1, a1->Priority);
-          KiInsertDeferredReadyList((__int64 *)&v17, (__int64)a1);
+          KiInsertDeferredReadyList(&v17, (__int64)a1);
         }
       }
     }

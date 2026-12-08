@@ -17,12 +17,12 @@ int __fastcall MiracastConnection::TransitionToErrorStateUnderLock(__int64 a1, i
   v2 = *(unsigned int *)(a1 + 144);
   *(_DWORD *)(a1 + 152) = v2;
   *(_DWORD *)(a1 + 148) = a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v6 = v2;
-    WPP_SF_qSDD(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Cu, v2, a1, *(_QWORD *)(a1 + 80), a2, v6);
+    WPP_SF_qSDD(WPP_GLOBAL_Control[2].Logger, 0x1Cu, v2, a1, *(_QWORD *)(a1 + 80), a2, v6);
   }
   return MiracastConnection::ChangeStateUnderLock(a1, 6, v2);
 }

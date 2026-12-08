@@ -85,8 +85,8 @@ LABEL_18:
       v11 = PpmParkNodes + 1264LL * v10;
       if ( (unsigned __int16)v4 < *(_WORD *)(v11 + 16) && *(_QWORD *)(v11 + 8 * v4 + 24) )
       {
-        RtlAndAffinityEx((unsigned __int16 *)(v11 + 16), (unsigned __int16 *)&v13, v11 + 280);
-        RtlAndAffinityEx((unsigned __int16 *)(v11 + 16), (unsigned __int16 *)&v15, v11 + 808);
+        RtlAndAffinityEx((unsigned __int16 *)(v11 + 16), (unsigned __int16 *)&v13, (struct _KAFFINITY_EX *)(v11 + 280));
+        RtlAndAffinityEx((unsigned __int16 *)(v11 + 16), (unsigned __int16 *)&v15, (struct _KAFFINITY_EX *)(v11 + 808));
         v9 = 1;
         *(_BYTE *)(v11 + 1152) |= 1u;
       }

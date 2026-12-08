@@ -10,18 +10,18 @@
 __int64 __fastcall ValidateAndLockCursor(struct tagCURSOR **a1, __int64 a2)
 {
   int v3; // edi
-  __int64 v4; // rcx
+  struct tagCURSOR *v4; // rcx
   __int64 v6; // rax
   _QWORD v7[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v3 = a2;
-  v4 = (__int64)*a1;
+  v4 = *a1;
   if ( !v4 )
   {
     return 1LL;
   }
   LOBYTE(a2) = 3;
-  v6 = HMValidateHandleNoSecure(v4, a2);
+  v6 = HMValidateHandleNoSecure((__int64)v4, a2);
   if ( v6 || !v3 )
   {
     *a1 = 0LL;

@@ -38,7 +38,7 @@ void __fastcall MultitaskingViewGestureHandler::TeardownThumbnailsAsync__ResumeC
           *(_QWORD *)(a1 + 16) = v1;
           Microsoft::WRL::Details::SafeUnknownIncrementReference(
             (Microsoft::WRL::Details *)(v1 + 28),
-            &_ImageBase.unused);
+            (volatile int *)&_ImageBase);
         }
         *(_QWORD *)(a1 + 24) = v1 + 280;
         *(_QWORD *)(a1 + 32) = 0LL;
@@ -64,7 +64,9 @@ LABEL_10:
                (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 40)) )
         {
           *(_QWORD *)(a1 + 48) = 0LL;
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v3 + 272), (__int64 *)(a1 + 48));
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+            (RTL_SRWLOCK *)(v3 + 272),
+            (struct IUnknown *)(a1 + 48));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 48));
           if ( *(_BYTE *)(v3 + 248) )
           {

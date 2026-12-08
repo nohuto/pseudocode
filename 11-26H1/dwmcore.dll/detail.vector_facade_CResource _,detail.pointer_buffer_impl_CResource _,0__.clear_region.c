@@ -21,7 +21,7 @@ unsigned __int64 __fastcall detail::vector_facade<CResource *,detail::pointer_bu
 {
   unsigned __int64 v6; // rdi
   unsigned __int64 v7; // r15
-  unsigned __int64 v8; // rbx
+  __int64 v8; // rbx
   unsigned __int64 result; // rax
   unsigned __int64 v10; // rax
   void *v11; // rdi
@@ -56,7 +56,7 @@ unsigned __int64 __fastcall detail::vector_facade<CResource *,detail::pointer_bu
       ModuleFailFastForHRESULT(0x8000FFFF, retaddr);
     }
 LABEL_21:
-    v8 = (unsigned __int64)a1;
+    v8 = (__int64)a1;
     goto LABEL_6;
   }
   v8 = 0LL;

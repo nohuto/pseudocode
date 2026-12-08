@@ -20,48 +20,54 @@ __int64 __fastcall WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::
   wchar_t *i; // rcx
   __int64 v6; // rcx
   wchar_t *v7; // rax
-  wchar_t *v9; // [rsp+20h] [rbp-30h] BYREF
-  std::_Ref_count_base *v10[2]; // [rsp+28h] [rbp-28h] BYREF
-  _QWORD v11[3]; // [rsp+38h] [rbp-18h] BYREF
+  __int64 result; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  wchar_t *v11; // [rsp+20h] [rbp-30h] BYREF
+  std::_Ref_count_base *v12[2]; // [rsp+28h] [rbp-28h] BYREF
+  _QWORD v13[3]; // [rsp+38h] [rbp-18h] BYREF
   wchar_t *Context; // [rsp+78h] [rbp+28h] BYREF
 
-  *(_OWORD *)v10 = 0LL;
-  if ( (int)WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetStringAttributeValue(a1, a2, v10) >= 0 )
+  *(_OWORD *)v12 = 0LL;
+  if ( (int)WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetStringAttributeValue(a1, a2, v12) >= 0 )
   {
-    memset(v11, 0, sizeof(v11));
-    v4 = (char *)v10[0];
-    if ( *((_QWORD *)v10[0] + 3) >= 8uLL )
+    memset(v13, 0, sizeof(v13));
+    v4 = (char *)v12[0];
+    if ( *((_QWORD *)v12[0] + 3) >= 8uLL )
     {
-      v4 = *(char **)v10[0];
+      v4 = *(char **)v12[0];
     }
     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                (__int64)v11,
+                (__int64)v13,
                 v4,
                 0xFFFFFFFFFFFFFFFFuLL) >= 0 )
     {
       Context = 0LL;
-      for ( i = (wchar_t *)v11[0]; ; i = 0LL )
+      for ( i = (wchar_t *)v13[0]; ; i = 0LL )
       {
         v7 = wcstok_s(i, L"|", &Context);
         if ( !v7 )
         {
           break;
         }
-        v9 = v7;
+        v11 = v7;
         v6 = *(_QWORD *)(a3 + 56);
         if ( !v6 )
         {
           std::_Xbad_function_call();
-          return WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetTokenizedStringAttributeValue_::_1_::dtor_0();
+          WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetTokenizedStringAttributeValue_::_1_::dtor_0(
+            v10,
+            v9);
+          return result;
         }
-        (*(void (__fastcall **)(__int64, wchar_t **))(*(_QWORD *)v6 + 16LL))(v6, &v9);
+        (*(void (__fastcall **)(__int64, wchar_t **))(*(_QWORD *)v6 + 16LL))(v6, &v11);
       }
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v11);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v13);
   }
-  if ( v10[1] )
+  if ( v12[1] )
   {
-    std::_Ref_count_base::_Decref(v10[1]);
+    std::_Ref_count_base::_Decref(v12[1]);
   }
   return 0LL;
 }

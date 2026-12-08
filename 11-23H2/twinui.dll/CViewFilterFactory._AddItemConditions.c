@@ -14,7 +14,11 @@
  */
 
 // Hidden C++ exception states: #wind=6
-__int64 __fastcall CViewFilterFactory::_AddItemConditions(LPVOID *a1, const struct _GUID *a2, __int16 a3, __int64 a4)
+__int64 __fastcall CViewFilterFactory::_AddItemConditions(
+        LPVOID *a1,
+        const struct _GUID *a2,
+        __int16 a3,
+        struct IObjectCollection *a4)
 {
   int v6; // esi
   int Instance; // ebx
@@ -64,7 +68,7 @@ __int64 __fastcall CViewFilterFactory::_AddItemConditions(LPVOID *a1, const stru
     {
 LABEL_32:
       if ( !CViewFilterFactory::_ShouldGenerateFilterLeafConditions((CViewFilterFactory *)a1)
-        || (Instance = CViewFilterFactory::_AttachFilterLeafConditions((__int64)a1, v6, (__int64)v17), Instance >= 0) )
+        || (Instance = CViewFilterFactory::_AttachFilterLeafConditions((__int64)a1, v6, v17), Instance >= 0) )
       {
         if ( (a3 & 0x400) != 0 )
         {
@@ -101,7 +105,9 @@ LABEL_14:
           Instance = CViewFilterFactory::_CreateAndOrCondition(a1, 0, v17, v9, (void **)&v18);
           if ( Instance >= 0 )
           {
-            Instance = (*(__int64 (__fastcall **)(__int64, struct IObjectCollection *))(*(_QWORD *)a4 + 40LL))(a4, v18);
+            Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, struct IObjectCollection *))a4->lpVtbl->AddObject)(
+                         a4,
+                         v18);
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
           if ( Instance >= 0 && v6 == 1 )
@@ -151,7 +157,9 @@ LABEL_14:
                       Instance = CViewFilterFactory::_CreateAndOrCondition(a1, 0, v18, v13, &v19);
                       if ( Instance >= 0 )
                       {
-                        Instance = (*(__int64 (__fastcall **)(__int64, void *))(*(_QWORD *)a4 + 40LL))(a4, v19);
+                        Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, void *))a4->lpVtbl->AddObject)(
+                                     a4,
+                                     v19);
                       }
                       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
                     }

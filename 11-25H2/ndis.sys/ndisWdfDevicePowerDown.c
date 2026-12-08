@@ -46,7 +46,7 @@ void __fastcall ndisWdfDevicePowerDown(struct _NDIS_MINIPORT_BLOCK *a1, enum _DE
       a1,
       a2);
   }
-  ndisWdfMiniportUpdatePowerState((__int64)a1, a2);
+  ndisWdfMiniportUpdatePowerState(a1, a2);
   if ( (byte_140123101 & 8) != 0 )
   {
     LODWORD(v14) = a2;

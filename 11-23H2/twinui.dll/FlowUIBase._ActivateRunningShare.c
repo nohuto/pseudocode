@@ -37,12 +37,12 @@ void __fastcall FlowUIBase::_ActivateRunningShare(FlowUIBase *this, const struct
   __int64 v19; // [rsp+80h] [rbp+50h] BYREF
   IUnknown *v20; // [rsp+88h] [rbp+58h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v4 = RsiRepA(a2);
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xCu, v5, v4);
+    WPP_SF_s(WPP_GLOBAL_Control[2].Logger, 0xCu, v5, v4);
   }
   v18 = 0LL;
   v6 = *((_QWORD *)this + 28);
@@ -84,7 +84,7 @@ void __fastcall FlowUIBase::_ActivateRunningShare(FlowUIBase *this, const struct
          v13,
          &GUID_4c747ac4_149c_46f6_b313_3f25e22ef67e,
          &v20,
-         (int *)&pUnk);
+         (_FILETIME *)&pUnk);
   if ( v8 >= 0 )
   {
     v15 = v19;
@@ -103,15 +103,11 @@ void __fastcall FlowUIBase::_ActivateRunningShare(FlowUIBase *this, const struct
   if ( v8 < 0 )
   {
 LABEL_17:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0xDu,
-        (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids,
-        v8);
+      WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0xDu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids, v8);
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v18);

@@ -10,5 +10,5 @@ void __fastcall CRemovePropertiesDropTarget::~CRemovePropertiesDropTarget(CRemov
 {
   *((_QWORD *)this + 2) = &CRemovePropertiesDropTarget::`vftable'{for `IDropTarget'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

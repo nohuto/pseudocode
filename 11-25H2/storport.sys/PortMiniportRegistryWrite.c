@@ -6,7 +6,7 @@
  *     memset_0
  */
 
-int __fastcall PortMiniportRegistryWrite(__int64 a1, __int64 a2, ULONG a3, __int64 a4)
+int __fastcall PortMiniportRegistryWrite(UNICODE_STRING *a1, UNICODE_STRING *a2, ULONG a3, __int64 a4)
 {
   int result; // eax
   unsigned int v9; // eax
@@ -20,8 +20,7 @@ int __fastcall PortMiniportRegistryWrite(__int64 a1, __int64 a2, ULONG a3, __int
   _WORD *v17; // rdx
   ULONG ValueLength; // eax
 
-  if ( RtlCheckRegistryKey(0, *(PWSTR *)(a1 + 8)) >= 0
-    || (result = RtlCreateRegistryKey(0, *(PWSTR *)(a1 + 8)), result >= 0) )
+  if ( RtlCheckRegistryKey(0, a1->Buffer) >= 0 || (result = RtlCreateRegistryKey(0, a1->Buffer), result >= 0) )
   {
     v9 = *(_DWORD *)(a4 + 52);
     ValueData = (_BYTE *)(*(_QWORD *)(a4 + 32) + v9);
@@ -81,7 +80,7 @@ int __fastcall PortMiniportRegistryWrite(__int64 a1, __int64 a2, ULONG a3, __int
         ValueLength = *(_DWORD *)(a4 + 44);
       }
     }
-    return RtlWriteRegistryValue(0, *(PCWSTR *)(a1 + 8), *(PCWSTR *)(a2 + 8), a3, ValueData, ValueLength);
+    return RtlWriteRegistryValue(0, a1->Buffer, a2->Buffer, a3, ValueData, ValueLength);
   }
   return result;
 }

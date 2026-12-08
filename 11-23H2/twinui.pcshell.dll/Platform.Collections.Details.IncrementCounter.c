@@ -27,7 +27,7 @@ void __fastcall Platform::Collections::Details::IncrementCounter(_QWORD *a1)
   {
     v6 = 0;
     v3 = std::make_shared<unsigned int,int>(&v4, &v6);
-    std::shared_ptr<KBViewInfo>::operator=(a1, v3);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, v3);
     if ( v5 )
     {
       std::_Ref_count_base::_Decref(v5);

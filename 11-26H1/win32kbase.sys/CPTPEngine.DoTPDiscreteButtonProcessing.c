@@ -14,19 +14,19 @@ void __fastcall CPTPEngine::DoTPDiscreteButtonProcessing(struct tagPOINT *this, 
   int v3; // esi
   int v4; // r9d
   int v5; // r10d
-  unsigned int x; // ecx
-  int v9; // r8d
+  LONG x; // ecx
+  _BOOL8 v9; // r8
   int v10; // ebp
-  int v11; // edx
+  _BOOL8 v11; // rdx
   LONG v12; // edx
-  int v13; // ecx
+  LONG v13; // ecx
   int v14; // edx
-  int v15; // ecx
+  LONG v15; // ecx
   LONG v16; // eax
   LONG v17; // r8d
-  int v18; // eax
+  LONG v18; // eax
   int v19; // edx
-  int v20; // eax
+  LONG v20; // eax
 
   y = this[389].y;
   v3 = 0;

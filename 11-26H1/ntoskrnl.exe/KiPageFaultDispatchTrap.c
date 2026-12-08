@@ -193,7 +193,7 @@ LABEL_34:
     v18 = KeGetCurrentThread();
     if ( (v18->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v18);
+      KiCopyCounters(v18);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

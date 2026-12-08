@@ -20,7 +20,7 @@ char __fastcall COcclusionContext::CanDiscardCornerRect(__int64 a1, struct D2D_R
   }
   else
   {
-    COcclusionContext::PageInPixelsRectToDeviceRect(a1, a2, (__int64)&v7);
+    COcclusionContext::PageInPixelsRectToDeviceRect(a1, a2, &v7);
   }
   return CArrayBasedCoverageSet::TrimCornerRect(a1 + 568, &v7, a3);
 }

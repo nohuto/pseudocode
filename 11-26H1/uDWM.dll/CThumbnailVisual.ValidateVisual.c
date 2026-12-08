@@ -62,7 +62,7 @@ __int64 __fastcall CThumbnailVisual::ValidateVisual(CBaseObject **this)
   int v30; // edx
   CSecondaryWindowRepresentation *v31; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+8h]
-  int v33; // [rsp+30h] [rbp+10h] BYREF
+  struct tagPOINT v33; // [rsp+30h] [rbp+10h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v33);
   if ( (v3 & *v2) != 0 )

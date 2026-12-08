@@ -17,7 +17,7 @@ char __fastcall MiTryAcquirePushLockUnordered(struct _KTHREAD *a1, __int64 a2, _
 
   v4 = 1;
   *a4 = 0;
-  v7 = KeAbPreAcquire(a1, 0LL);
+  v7 = KeAbPreAcquire((__int64)a1, 0LL, 1LL, (struct _KLOCK_ENTRIES *)a4);
   if ( !_InterlockedCompareExchange64((volatile signed __int64 *)&a1->Header.Lock, 17LL, 0LL)
     || ExfTryAcquirePushLockSharedEx((unsigned __int64 *)a1, 0) )
   {

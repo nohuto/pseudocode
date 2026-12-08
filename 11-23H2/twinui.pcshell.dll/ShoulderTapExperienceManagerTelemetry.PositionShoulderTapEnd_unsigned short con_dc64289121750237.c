@@ -12,9 +12,9 @@
 void __fastcall ShoulderTapExperienceManagerTelemetry::PositionShoulderTapEnd<unsigned short const *,int,long &,long &,long &,long &,long &,long &,long &,long &,long &,long &,long &,long &>(
         const unsigned __int16 **a1,
         int *a2,
-        int *a3,
+        POINT *a3,
         int *a4,
-        int *a5,
+        SIZE *a5,
         int *a6,
         int *a7,
         int *a8,
@@ -50,12 +50,12 @@ void __fastcall ShoulderTapExperienceManagerTelemetry::PositionShoulderTapEnd<un
       }
     }
     ShoulderTapExperienceManagerTelemetry::PositionShoulderTapEnd_(
-      (ShoulderTapExperienceManagerTelemetry *)(unsigned int)*a5,
+      (ShoulderTapExperienceManagerTelemetry *)(unsigned int)a5->cx,
       *a1,
       *a2,
-      *a3,
+      a3->x,
       *a4,
-      *a5,
+      a5->cx,
       *a6,
       *a7,
       *a8,

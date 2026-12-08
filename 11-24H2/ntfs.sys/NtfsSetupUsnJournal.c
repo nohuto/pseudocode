@@ -742,7 +742,7 @@ LABEL_62:
           if ( v194[5] )
           {
             LODWORD(v156) = 0;
-            v62 = NtfsLookupExternalAttribute(a1, v61, v60, (__int64)v59, 0LL, 0, 0LL, (size_t)v156, (__int64)v194);
+            v62 = NtfsLookupExternalAttribute(a1, v61, v60, v59, 0LL, 0, 0LL, (size_t)v156, (__int64)v194);
           }
           else
           {
@@ -982,7 +982,12 @@ LABEL_196:
     *(_DWORD *)(*(_QWORD *)(v53 + 184) + 4LL) |= 0x8000u;
     if ( !v57 )
     {
-      RtlInitializeGenericTableAvl(&Table, NtfsUsnTableCompare, NtfsUsnTableAllocate, TxfFreeTableSpace, 0LL);
+      RtlInitializeGenericTableAvl(
+        &Table,
+        (PRTL_AVL_COMPARE_ROUTINE)NtfsUsnTableCompare,
+        (PRTL_AVL_ALLOCATE_ROUTINE)NtfsUsnTableAllocate,
+        (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
+        0LL);
       v160 = 1;
     }
     v53 = v161;

@@ -209,7 +209,7 @@ LABEL_21:
       if ( (a8 & 2) != 0 )
       {
         v21 = *(unsigned __int16 *)(*(_QWORD *)(a9 + 176) + 24LL) | 0x20;
-        v22 = v21 & (NtfsEffectiveMode((__int64)Irp) != 0 ? 1708327 : 5902631);
+        v22 = v21 & (NtfsEffectiveMode(Irp) != 0 ? 1708327 : 5902631);
         v23 = *(_DWORD *)(v101 + 176);
         v24 = v22 | 0x4000;
         if ( (v23 & 0x4000) == 0 )
@@ -323,8 +323,8 @@ LABEL_56:
                     Irp,
                     0x80u,
                     Context,
-                    NtfsOplockComplete,
-                    NtfsOplockPrePostIrp,
+                    (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                    (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp,
                     (PACCESS_MASK)(*(_QWORD *)(*(_QWORD *)(v38 + 8) + 8LL) + 20LL),
                     (PUSHORT)(v38 + 26));
             if ( v39 == STATUS_PENDING )

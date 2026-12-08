@@ -24,7 +24,7 @@ LPVOID *__fastcall SystemSettings::Personalization::TextInput_PreviewControl::Te
   unsigned int v7; // r9d
   __int64 v8; // rdx
   SystemSettings::Personalization *v9; // rcx
-  int v10; // ebx
+  __int64 v10; // rbx
   __int64 v11; // r8
   unsigned int v12; // r9d
   bool IsAppLightTheme; // al
@@ -66,19 +66,19 @@ LPVOID *__fastcall SystemSettings::Personalization::TextInput_PreviewControl::Te
     (__int64)(this + 34));
   if ( byte_1803A9DEC )
   {
-    v10 = *(_DWORD *)std::optional<unsigned long>::value((__int64)&unk_1803A9DE8);
+    LODWORD(v10) = *(_DWORD *)std::optional<unsigned long>::value((__int64)&unk_1803A9DE8);
   }
   else
   {
     v10 = !SystemSettings::Personalization::IsAppLightTheme(v5, v4, v6, v7);
   }
   IsAppLightTheme = SystemSettings::Personalization::IsAppLightTheme(v9, v8, v11, v12);
-  v14 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight;
+  v14 = SystemSettings::Personalization::preBakedTextInputThemeListLight;
   if ( !IsAppLightTheme )
   {
-    v14 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark;
+    v14 = SystemSettings::Personalization::preBakedTextInputThemeListDark;
   }
-  v15 = &v14[144 * v10];
+  v15 = &v14[144 * (unsigned int)v10];
   *((_OWORD *)this + 19) = *(_OWORD *)v15;
   *((_OWORD *)this + 20) = *((_OWORD *)v15 + 1);
   *((_OWORD *)this + 21) = *((_OWORD *)v15 + 2);

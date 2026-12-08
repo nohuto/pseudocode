@@ -42,7 +42,7 @@ void __fastcall MiNodeZeroConductor(char *P)
   KeInitializeEvent((PRKEVENT)P + 8, SynchronizationEvent, 0);
   KeInitializeTimerEx((PKTIMER)(P + 88), SynchronizationTimer);
   v4 = v3[2] + 56320LL * *((unsigned int *)P + 14);
-  MiLockDynamicMemoryExclusive((__int64)v3, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive((__int64)v3, CurrentThread);
   if ( v3 != &MiSystemPartition )
   {
     MiLockDynamicMemoryNestedExclusive();
@@ -52,7 +52,7 @@ void __fastcall MiNodeZeroConductor(char *P)
   {
     MiUnlockDynamicMemoryNestedExclusive();
   }
-  MiUnlockDynamicMemoryExclusive((__int64)v3, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)v3, CurrentThread);
   *((_QWORD *)P + 5) = P + 32;
   *((_QWORD *)P + 4) = P + 32;
   PerformanceFrequency.QuadPart = 0LL;

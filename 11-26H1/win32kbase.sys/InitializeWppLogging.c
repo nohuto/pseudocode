@@ -17,13 +17,12 @@ __int64 __fastcall InitializeWppLogging(struct _DRIVER_OBJECT *a1)
   _DRIVER_OBJECT *v1; // rdi
   __int64 v2; // rdx
   __int64 v3; // rcx
-  __int64 v4; // r8
   __int64 UserSessionState; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  int v8; // ebx
-  __int64 v9; // r8
-  __int64 v10; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  int v7; // ebx
+  __int64 v8; // r8
+  __int64 v9; // rax
   UNICODE_STRING DestinationString; // [rsp+20h] [rbp-38h] BYREF
   RECORDER_CONFIGURE_PARAMS ConfigureParams; // [rsp+30h] [rbp-28h] BYREF
 
@@ -50,15 +49,15 @@ __int64 __fastcall InitializeWppLogging(struct _DRIVER_OBJECT *a1)
     *(_DWORD *)&ConfigureParams.CreateDefaultLog = 0;
     imp_WppRecorderConfigure(WPP_GLOBAL_Control, &ConfigureParams);
   }
-  UserSessionState = W32GetUserSessionState(v3, v2, v4);
-  v8 = InitializeWppRecorder((RECORDER_LOG *)(UserSessionState + 70512), "win32kbase");
-  if ( v8 < 0
-    || (v10 = W32GetUserSessionState(v7, v6, v9),
-        v8 = InitializeWppRecorder((RECORDER_LOG *)(v10 + 20504), "win32kbase_rim"),
-        v8 < 0)
-    || (v8 = ApiSetEditionInitializeWppLogging((__int64)v1, (__int64)&DestinationString), v8 < 0) )
+  UserSessionState = W32GetUserSessionState(v3, v2);
+  v7 = InitializeWppRecorder((RECORDER_LOG *)(UserSessionState + 70512), "win32kbase");
+  if ( v7 < 0
+    || (v9 = W32GetUserSessionState(v6, v5),
+        v7 = InitializeWppRecorder((RECORDER_LOG *)(v9 + 20504), "win32kbase_rim"),
+        v7 < 0)
+    || (v7 = ApiSetEditionInitializeWppLogging((__int64)v1, (__int64)&DestinationString), v7 < 0) )
   {
-    UninitializeBaseWppLog(v7, v6, v9);
+    UninitializeBaseWppLog(v6, v5, v8);
   }
-  return (unsigned int)v8;
+  return (unsigned int)v7;
 }

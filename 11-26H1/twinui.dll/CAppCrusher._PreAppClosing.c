@@ -57,20 +57,20 @@ __int64 CAppCrusher::_PreAppClosing(IUnknown **a1, struct IUnknown *a2, unsigned
   struct IUnknown *v43; // [rsp+130h] [rbp+67h] BYREF
   unsigned int v44; // [rsp+138h] [rbp+6Fh] BYREF
   _DWORD *v45; // [rsp+140h] [rbp+77h] BYREF
-  va_list va; // [rsp+140h] [rbp+77h]
-  _BYTE *v47; // [rsp+148h] [rbp+7Fh] BYREF
-  va_list va1; // [rsp+148h] [rbp+7Fh]
+  _BYTE *v46; // [rsp+148h] [rbp+7Fh] BYREF
   va_list va2; // [rsp+150h] [rbp+87h] BYREF
+  va_list va; // [rsp+140h] [rbp+77h]
+  va_list va1; // [rsp+148h] [rbp+7Fh]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v45 = va_arg(va1, _DWORD *);
   va_copy(va2, va1);
-  v47 = va_arg(va2, _BYTE *);
+  v46 = va_arg(va2, _BYTE *);
   v44 = a3;
   v43 = a2;
-  v3 = v47;
+  v3 = v46;
   *v45 = 1;
   ppvOut = 0LL;
   *v3 = 0;
@@ -112,7 +112,7 @@ __int64 CAppCrusher::_PreAppClosing(IUnknown **a1, struct IUnknown *a2, unsigned
            &v27) >= 0 )
     {
       v8 = v27;
-      v47 = 0LL;
+      v46 = 0LL;
       v30[0] = 0LL;
       v9 = **(int (__fastcall ***)(void *, GUID *, __int64 *))v27;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v30);
@@ -129,12 +129,12 @@ __int64 CAppCrusher::_PreAppClosing(IUnknown **a1, struct IUnknown *a2, unsigned
         {
           v44 = 0;
           v42 = 0LL;
-          if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v47 + 24LL))(v47, &v44) >= 0 )
+          if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v46 + 24LL))(v46, &v44) >= 0 )
           {
             if ( v44 > 1
               || v44 == 1
-              && (v18 = (__int64)v47,
-                  v19 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v47 + 32LL),
+              && (v18 = (__int64)v46,
+                  v19 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v46 + 32LL),
                   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v42),
                   v19(v18, 0LL, &GUID_8b14e88b_5663_4caf_b196_c31479262831, &v42) >= 0)
               && !(unsigned int)SHIsSameObject(v43, v42) )
@@ -151,12 +151,12 @@ __int64 CAppCrusher::_PreAppClosing(IUnknown **a1, struct IUnknown *a2, unsigned
       {
         v44 = 0;
         v42 = 0LL;
-        if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v47 + 24LL))(v47, &v44) >= 0 )
+        if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v46 + 24LL))(v46, &v44) >= 0 )
         {
           if ( v44 > 1
             || v44 == 1
-            && (v12 = (__int64)v47,
-                v13 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v47 + 32LL),
+            && (v12 = (__int64)v46,
+                v13 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v46 + 32LL),
                 Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v42),
                 v13(v12, 0LL, &GUID_b00297dd_eb90_48c8_99c0_f0b2d68213d3, &v42) >= 0)
             && !(unsigned int)SHIsSameObject(v43, v42) )
@@ -179,10 +179,10 @@ __int64 CAppCrusher::_PreAppClosing(IUnknown **a1, struct IUnknown *a2, unsigned
         v30[0] = 0LL;
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v21 + 16LL))(v21);
       }
-      v22 = (__int64)v47;
-      if ( v47 )
+      v22 = (__int64)v46;
+      if ( v46 )
       {
-        v47 = 0LL;
+        v46 = 0LL;
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
       }
     }

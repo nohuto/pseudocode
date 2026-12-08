@@ -15,7 +15,7 @@ __int64 __fastcall VirtualDesktopRegistryHelpers_CreateInstance(const struct _GU
 {
   int v3; // eax
   int v4; // ebx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   VirtualDesktopRegistryHelpers *v6; // rcx
   unsigned __int64 v8; // r9
   __int64 v9; // rdx

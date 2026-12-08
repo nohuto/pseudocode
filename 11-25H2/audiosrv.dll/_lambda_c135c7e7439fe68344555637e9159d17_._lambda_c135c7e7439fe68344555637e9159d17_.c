@@ -9,15 +9,15 @@
 __int64 __fastcall lambda_c135c7e7439fe68344555637e9159d17_::_lambda_c135c7e7439fe68344555637e9159d17_(
         __int64 a1,
         __int64 a2,
-        __int128 *a3,
+        struct _tagpropertykey *a3,
         __int64 a4,
         _OWORD *a5,
-        _DWORD *a6,
+        struct _GUID *a6,
         _OWORD *a7,
         _OWORD *a8)
 {
-  int v8; // eax
-  __int128 v9; // xmm0
+  DWORD pid; // eax
+  GUID fmtid; // xmm0
   __int128 v10; // xmm1
   int v11; // eax
   __int128 v12; // xmm0
@@ -26,12 +26,12 @@ __int64 __fastcall lambda_c135c7e7439fe68344555637e9159d17_::_lambda_c135c7e7439
   __int128 v15; // xmm1
   __int64 result; // rax
 
-  v8 = *((_DWORD *)a3 + 4);
-  v9 = *a3;
+  pid = a3->pid;
+  fmtid = a3->fmtid;
   *(_QWORD *)a1 = a2;
   v10 = *(_OWORD *)(a4 + 16);
-  *(_OWORD *)(a1 + 8) = v9;
-  *(_DWORD *)(a1 + 24) = v8;
+  *(GUID *)(a1 + 8) = fmtid;
+  *(_DWORD *)(a1 + 24) = pid;
   v11 = *(_DWORD *)(a4 + 64);
   *(_OWORD *)(a1 + 28) = *(_OWORD *)a4;
   v12 = *(_OWORD *)(a4 + 32);
@@ -41,7 +41,7 @@ __int64 __fastcall lambda_c135c7e7439fe68344555637e9159d17_::_lambda_c135c7e7439
   *(_OWORD *)(a1 + 76) = v13;
   *(_DWORD *)(a1 + 92) = v11;
   *(_OWORD *)(a1 + 96) = *a5;
-  *(_DWORD *)(a1 + 112) = *a6;
+  *(_DWORD *)(a1 + 112) = a6->Data1;
   v14 = a7[1];
   *(_OWORD *)(a1 + 120) = *a7;
   *(_OWORD *)(a1 + 136) = v14;

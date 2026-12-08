@@ -30,7 +30,7 @@ __int64 __fastcall StorInitializeEventNotificationResources(PDEVICE_OBJECT Devic
   v4 = *(_DWORD *)DeviceObject->DeviceExtension;
   if ( v4 == 1094997074 )
   {
-    RaidAdapter = GetRaidAdapter((__int64)DeviceObject);
+    RaidAdapter = GetRaidAdapter(DeviceObject);
     if ( RaidAdapter )
     {
       v3 = RaidAdapter + 1552;
@@ -40,7 +40,7 @@ __int64 __fastcall StorInitializeEventNotificationResources(PDEVICE_OBJECT Devic
   }
   if ( v4 == 1314275652 )
   {
-    NvmeAdapter = GetNvmeAdapter((__int64)DeviceObject);
+    NvmeAdapter = GetNvmeAdapter(DeviceObject);
     if ( !NvmeAdapter )
     {
       return (unsigned int)-1073741811;

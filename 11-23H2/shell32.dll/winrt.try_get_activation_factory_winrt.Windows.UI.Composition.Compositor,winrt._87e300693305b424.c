@@ -8,7 +8,7 @@
  */
 
 _QWORD *__fastcall winrt::try_get_activation_factory<winrt::Windows::UI::Composition::Compositor,winrt::Windows::Foundation::IActivationFactory>(
-        _QWORD *a1,
+        DispatcherQueueOptions *a1,
         __int64 a2)
 {
   _QWORD v5[2]; // [rsp+20h] [rbp-38h] BYREF
@@ -18,5 +18,5 @@ _QWORD *__fastcall winrt::try_get_activation_factory<winrt::Windows::UI::Composi
   v5[0] = L"Windows.UI.Composition.Compositor";
   winrt::param::hstring::hstring((winrt::param::hstring *)v6, (__int64)v5);
   winrt::impl::try_get_activation_factory<winrt::Windows::Foundation::IActivationFactory>(a1, v6, a2);
-  return a1;
+  return &a1->dwSize;
 }

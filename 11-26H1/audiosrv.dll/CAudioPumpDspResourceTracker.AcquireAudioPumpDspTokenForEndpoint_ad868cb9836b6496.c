@@ -54,11 +54,11 @@ __int64 __fastcall CAudioPumpDspResourceTracker::AcquireAudioPumpDspTokenForEndp
   __int64 *v31; // [rsp+58h] [rbp-31h] BYREF
   const unsigned __int16 *v32; // [rsp+60h] [rbp-29h]
   LPVOID ppv[2]; // [rsp+68h] [rbp-21h] BYREF
-  __int64 *v34; // [rsp+78h] [rbp-11h] BYREF
+  unsigned __int16 *v34; // [rsp+78h] [rbp-11h] BYREF
   unsigned __int8 *v35[4]; // [rsp+80h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
-  v34 = (__int64 *)a2;
+  v34 = a2;
   v7 = 0;
   *a4 = 0LL;
   v8 = 0;
@@ -176,7 +176,7 @@ LABEL_23:
   v22 = *(_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,TokenManager<CAudioPumpDspResourceTracker>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,TokenManager<CAudioPumpDspResourceTracker>>>,0>>::emplace<unsigned short const * &,CAudioPumpDspResourceTracker *>(
                      &dword_1801E96C8,
                      (__int64)v35,
-                     (_WORD **)&v34,
+                     &v34,
                      (__int64 *)&v31);
   v28 = 0;
   v23 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v27 + 24LL))(v27, &v28);
@@ -196,7 +196,7 @@ LABEL_25:
   }
   *(_DWORD *)(v22 + 80) = v28;
   v29 = 0LL;
-  v31 = v34;
+  v31 = (__int64 *)v34;
   v32 = a3;
   wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(&v29);
   v25 = TokenManager<CAudioPumpDspResourceTracker>::AcquireToken<CAudioPumpDspResourceTracker::AudioPumpDspTokenAcquisitionContext>(

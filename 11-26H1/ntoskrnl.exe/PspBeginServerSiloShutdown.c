@@ -13,7 +13,7 @@
 char __fastcall PspBeginServerSiloShutdown(__int64 a1, int a2)
 {
   _DWORD *ServerSiloGlobals; // rbp
-  __int64 v5; // rcx
+  _EJOB *v5; // rcx
   volatile signed __int32 *ServerSiloStatePointer; // rdi
   __int64 v7; // rdx
   __int64 v8; // rcx
@@ -23,7 +23,7 @@ char __fastcall PspBeginServerSiloShutdown(__int64 a1, int a2)
   signed __int32 v12; // ett
   char v13; // bl
 
-  ServerSiloGlobals = PsGetServerSiloGlobals(a1);
+  ServerSiloGlobals = PsGetServerSiloGlobals((_EJOB *)a1);
   ServerSiloStatePointer = (volatile signed __int32 *)PspGetServerSiloStatePointer(v5);
   PspAcquirePushLockShared(v8, v7, v9, v10);
   v11 = *ServerSiloStatePointer;
@@ -33,7 +33,7 @@ char __fastcall PspBeginServerSiloShutdown(__int64 a1, int a2)
     v11 = _InterlockedCompareExchange(ServerSiloStatePointer, 3, v11);
     if ( v12 == v11 )
     {
-      EtwTraceJobServerSiloStateChange(a1, 3);
+      EtwTraceJobServerSiloStateChange((_EJOB *)a1, 3);
       v13 = 1;
       goto LABEL_6;
     }

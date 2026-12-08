@@ -273,11 +273,7 @@ LABEL_28:
       for ( i = 1; v66; v66 = i )
       {
         i = 0;
-        Object = PiDmListEnumObjectsWithCallback(
-                   3,
-                   v68,
-                   (__int64 (__fastcall *)(__int64, __int64, _BYTE *))PiPnpRtlEnumDevicesCallback,
-                   (__int64)&DestinationString);
+        Object = PiDmListEnumObjectsWithCallback(3, v68, PiPnpRtlEnumDevicesCallback, (__int64)&DestinationString);
         if ( Object < 0 )
         {
           break;
@@ -306,11 +302,7 @@ LABEL_28:
       for ( i = 1; v66; v66 = i )
       {
         i = 0;
-        Object = PiDmListEnumObjectsWithCallback(
-                   5,
-                   v68,
-                   (__int64 (__fastcall *)(__int64, __int64, _BYTE *))PiPnpRtlEnumDevicesCallback,
-                   (__int64)&DestinationString);
+        Object = PiDmListEnumObjectsWithCallback(5, v68, PiPnpRtlEnumDevicesCallback, (__int64)&DestinationString);
         if ( Object < 0 )
         {
           break;

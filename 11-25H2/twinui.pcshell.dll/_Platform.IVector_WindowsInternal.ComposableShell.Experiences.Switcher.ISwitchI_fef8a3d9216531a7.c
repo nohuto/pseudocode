@@ -12,11 +12,11 @@ void __fastcall __noreturn Platform::IVector_WindowsInternal::ComposableShell::E
         __int64 a2)
 {
   __int64 Exception; // rax
-  __int64 v4; // rax
+  struct IUnknown *v4; // rax
 
   Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
   *(_QWORD *)(a2 + 64) = Exception;
-  v4 = Platform::FailureException::FailureException(Exception);
+  v4 = (struct IUnknown *)Platform::FailureException::FailureException(Exception);
   *(_QWORD *)(a2 + 64) = v4;
   *(_QWORD *)(a2 + 40) = __abi_winrt_ptr_ctor(v4);
   throw (Platform::FailureException **)(a2 + 40);

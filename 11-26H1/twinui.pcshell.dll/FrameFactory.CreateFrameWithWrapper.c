@@ -21,19 +21,18 @@ __int64 __fastcall FrameFactory::CreateFrameWithWrapper(FrameFactory *this, stru
   int v9; // eax
   struct IApplicationFrame *v10; // rcx
   struct IApplicationFrame *v12; // rcx
-  __int64 v13; // [rsp+20h] [rbp-40h] BYREF
-  __m128i v14; // [rsp+30h] [rbp-30h]
-  char v15; // [rsp+40h] [rbp-20h]
+  struct tagRECT v13[2]; // [rsp+20h] [rbp-40h] BYREF
+  char v14; // [rsp+40h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+28h]
-  struct IApplicationFrame *v17; // [rsp+90h] [rbp+30h] BYREF
-  struct IPrivilegedPresentationOperations *v18; // [rsp+A0h] [rbp+40h] BYREF
-  struct IApplicationFrame *v19; // [rsp+A8h] [rbp+48h] BYREF
+  struct IApplicationFrame *v16; // [rsp+90h] [rbp+30h] BYREF
+  struct IPrivilegedPresentationOperations *v17; // [rsp+A0h] [rbp+40h] BYREF
+  struct IApplicationFrame *v18; // [rsp+A8h] [rbp+48h] BYREF
 
-  v17 = 0LL;
+  v16 = 0LL;
   v4 = *((_QWORD *)this + 3);
   v5 = *(__int64 (__fastcall **)(__int64, struct IApplicationFrame **))(*(_QWORD *)v4 + 24LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
-  v6 = v5(v4, &v17);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+  v6 = v5(v4, &v16);
   v7 = v6;
   if ( v6 < 0 )
   {
@@ -42,26 +41,26 @@ __int64 __fastcall FrameFactory::CreateFrameWithWrapper(FrameFactory *this, stru
       347LL,
       (__int64)"pcshell\\twinui\\appmanager\\lib\\framefactory.cpp",
       (const char *)(unsigned int)v6);
-    v12 = v17;
-    if ( v17 )
+    v12 = v16;
+    if ( v16 )
     {
-      v17 = 0LL;
+      v16 = 0LL;
       (*(void (__fastcall **)(struct IApplicationFrame *))(*(_QWORD *)v12 + 16LL))(v12);
     }
     return v7;
   }
   v8 = *(__m128i *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     &v13,
+                     v13,
                      (__int64)this - 32,
-                     (__int64)&v17);
-  v14 = v8;
-  v15 = 1;
-  v18 = (struct IPrivilegedPresentationOperations *)*((_QWORD *)this + 2);
-  v19 = v17;
+                     (__int64)&v16);
+  v13[1] = (struct tagRECT)v8;
+  v14 = 1;
+  v17 = (struct IPrivilegedPresentationOperations *)*((_QWORD *)this + 2);
+  v18 = v16;
   v9 = Microsoft::WRL::Details::MakeAndInitialize<FrameWrapper,IApplicationFrameWrapper,IApplicationFrame *,IPrivilegedPresentationOperations *>(
          a2,
-         &v19,
-         &v18);
+         &v18,
+         &v17);
   v7 = v9;
   if ( v9 < 0 )
   {
@@ -73,14 +72,14 @@ __int64 __fastcall FrameFactory::CreateFrameWithWrapper(FrameFactory *this, stru
     (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v8.m128i_i64[0] + 56) + 40LL))(
       *(_QWORD *)(v8.m128i_i64[0] + 56),
       *(_QWORD *)_mm_srli_si128(v8, 8).m128i_i64[0]);
-    v10 = v17;
-    if ( v17 )
+    v10 = v16;
+    if ( v16 )
     {
-      v17 = 0LL;
+      v16 = 0LL;
       (*(void (__fastcall **)(struct IApplicationFrame *))(*(_QWORD *)v10 + 16LL))(v10);
     }
     return v7;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
   return 0LL;
 }

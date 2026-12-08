@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::vector
   __int64 v4; // rax
   __int64 v5; // rcx
   __int64 v6; // rax
-  _QWORD *v7; // rdx
+  RTL_SRWLOCK *v7; // rdx
   __int64 v8; // rax
   __int64 v9; // rax
   __int64 result; // rax
@@ -45,13 +45,13 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::vector
     {
       v6 = 40LL;
     }
-    v7 = *(_QWORD **)v6;
+    v7 = *(RTL_SRWLOCK **)v6;
     v8 = a1 + 32;
     if ( !a1 )
     {
       v8 = 48LL;
     }
-    if ( v7 == *(_QWORD **)v8 )
+    if ( v7 == *(RTL_SRWLOCK **)v8 )
     {
       winrt::hresult_out_of_bounds::hresult_out_of_bounds((winrt::hresult_out_of_bounds *)pExceptionObject);
       throw (winrt::hresult_out_of_bounds *)pExceptionObject;

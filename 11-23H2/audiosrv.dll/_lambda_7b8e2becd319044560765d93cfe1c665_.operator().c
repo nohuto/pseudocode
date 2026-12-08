@@ -18,12 +18,12 @@ __int64 __fastcall lambda_7b8e2becd319044560765d93cfe1c665_::operator()(_QWORD *
   v5 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 248LL))(*a2);
   result = v4(g_DeviceGraphManager, *a2, *a1, v5 == 0, 0LL);
   if ( (int)result < 0
-    && WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     return WPP_SF_d(
-             *((_QWORD *)WPP_GLOBAL_Control + 2),
+             WPP_GLOBAL_Control->Logger,
              0x22u,
              (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids,
              result);

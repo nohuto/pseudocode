@@ -53,7 +53,7 @@ __int64 __fastcall BTL_CDS_JOURNAL_TOPOLOGY_CONSTRUCTOR::AugmentTopology(
   struct DXGADAPTER *v21; // rax
   struct DXGADAPTER *v22; // r12
   __int64 v23; // rax
-  int v24; // eax
+  int ClientVidPn; // eax
   unsigned int v25; // r14d
   __int64 v26; // rax
   unsigned __int16 v27; // cx
@@ -80,13 +80,12 @@ __int64 __fastcall BTL_CDS_JOURNAL_TOPOLOGY_CONSTRUCTOR::AugmentTopology(
   char v48[4]; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int i; // [rsp+64h] [rbp-9Ch] BYREF
   struct DMMVIDPNTOPOLOGY *v50; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v51; // [rsp+70h] [rbp-90h] BYREF
-  char *v52; // [rsp+78h] [rbp-88h]
-  VIDPN_MGR *v53; // [rsp+80h] [rbp-80h]
-  __int64 v54; // [rsp+88h] [rbp-78h] BYREF
-  struct DXGADAPTER *v55; // [rsp+90h] [rbp-70h]
-  unsigned __int64 v56; // [rsp+98h] [rbp-68h] BYREF
-  _BYTE v57[144]; // [rsp+A0h] [rbp-60h] BYREF
+  _LIST_ENTRY v51; // [rsp+70h] [rbp-90h] BYREF
+  VIDPN_MGR *v52; // [rsp+80h] [rbp-80h]
+  __int64 v53; // [rsp+88h] [rbp-78h] BYREF
+  struct DXGADAPTER *v54; // [rsp+90h] [rbp-70h]
+  unsigned __int64 v55; // [rsp+98h] [rbp-68h] BYREF
+  _BYTE v56[144]; // [rsp+A0h] [rbp-60h] BYREF
 
   *((_DWORD *)a2 + 4) = -1;
   v3 = (const struct _LUID *)((char *)a2 + 4);
@@ -117,8 +116,8 @@ __int64 __fastcall BTL_CDS_JOURNAL_TOPOLOGY_CONSTRUCTOR::AugmentTopology(
         return 3223192377LL;
       }
       Global = DXGGLOBAL::GetGlobal();
-      v21 = DXGGLOBAL::ReferenceAdapterByLuid(Global, *v3, &v56);
-      v55 = v21;
+      v21 = DXGGLOBAL::ReferenceAdapterByLuid(Global, *v3, &v55);
+      v54 = v21;
       v22 = v21;
       if ( !v21 )
       {
@@ -126,16 +125,16 @@ __int64 __fastcall BTL_CDS_JOURNAL_TOPOLOGY_CONSTRUCTOR::AugmentTopology(
         LODWORD(v3) = -1073741810;
         return (unsigned int)v3;
       }
-      COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v57, v21, 0LL);
-      LODWORD(v3) = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v57, 0LL);
+      COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v56, v21, 0LL);
+      LODWORD(v3) = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v56, 0LL);
       if ( (int)v3 < 0 )
       {
 LABEL_67:
-        COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v57);
+        COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v56);
         DXGADAPTER::ReleaseReference(v22);
         return (unsigned int)v3;
       }
-      v52 = (char *)v22 + 2920;
+      v51.Blink = (_LIST_ENTRY *)((char *)v22 + 2920);
       v23 = *((_QWORD *)v22 + 365);
       if ( !v23 )
       {
@@ -143,27 +142,27 @@ LABEL_67:
         WdLogSingleEntry3(3LL, *((int *)a2 + 2), *((unsigned int *)a2 + 1), -1073741637LL);
         goto LABEL_67;
       }
-      v53 = *(VIDPN_MGR **)(v23 + 104);
-      EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v54, (__int64)v53);
-      v51 = 0LL;
-      v24 = VIDPN_MGR::CreateClientVidPn(v53, &v51);
-      LODWORD(v3) = v24;
-      if ( v24 < 0 )
+      v52 = *(VIDPN_MGR **)(v23 + 104);
+      EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v53, (__int64)v52);
+      v51.Flink = 0LL;
+      ClientVidPn = VIDPN_MGR::CreateClientVidPn(v52, (__int64 *)&v51);
+      LODWORD(v3) = ClientVidPn;
+      if ( ClientVidPn < 0 )
       {
         WdLogSingleEntry5(
           2LL,
-          v24,
+          ClientVidPn,
           *((int *)v22 + 102),
           *((unsigned int *)v22 + 101),
           (__int64)this,
           *((_QWORD *)this + 8));
 LABEL_49:
         auto_rc<DMMVIDPN>::reset(&v51, 0LL);
-        DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v54 + 40));
+        DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v53 + 40));
         goto LABEL_67;
       }
-      v50 = (struct DMMVIDPNTOPOLOGY *)(v51 + 96);
-      if ( v51 == -96 )
+      v50 = (struct DMMVIDPNTOPOLOGY *)&v51.Flink[6];
+      if ( v51.Flink == (_LIST_ENTRY *)-96LL )
       {
         WdLogSingleEntry5(
           2LL,
@@ -190,7 +189,7 @@ LABEL_49:
           && *((_DWORD *)PathDescriptor + 5) == *((_DWORD *)v22 + 102) )
         {
           v30 = VIDPN_MGR::AddPathToVidPnTopology(
-                  v53,
+                  v52,
                   v50,
                   *((_DWORD *)PathDescriptor + 6),
                   *((_DWORD *)PathDescriptor + 7),
@@ -219,17 +218,17 @@ LABEL_49:
       {
         goto LABEL_49;
       }
-      v31 = v53;
-      _InterlockedAdd((volatile signed __int32 *)(*((_QWORD *)v53 + 15) + 72LL), 1u);
+      v31 = v52;
+      _InterlockedAdd((volatile signed __int32 *)(*((_QWORD *)v52 + 15) + 72LL), 1u);
       v32 = *((_DWORD *)a2 + 4);
       v33 = *((_QWORD *)v31 + 15);
-      v22 = v55;
+      v22 = v54;
       if ( v32 == -1 )
       {
         goto LABEL_45;
       }
-      v52 = *(char **)v52;
-      if ( !v52 )
+      v51.Blink = v51.Blink->Flink;
+      if ( !v51.Blink )
       {
         WdLogSingleEntry1(2LL, 9701LL);
         DxgkLogInternalTriageEvent(
@@ -247,7 +246,7 @@ LABEL_45:
         goto LABEL_46;
       }
       v48[0] = 0;
-      IsMonitorVirtualModeDisabled = MonitorIsMonitorVirtualModeDisabled((__int64)v55, v32, v48);
+      IsMonitorVirtualModeDisabled = MonitorIsMonitorVirtualModeDisabled((__int64)v54, v32, v48);
       v3 = (const struct _LUID *)IsMonitorVirtualModeDisabled;
       if ( IsMonitorVirtualModeDisabled == -1073741632 )
       {
@@ -283,10 +282,10 @@ LABEL_58:
         v39 = 0;
         goto LABEL_61;
       }
-      v38 = v52[289];
+      v38 = BYTE1(v51.Blink[18].Flink);
       v36 = v38 == 0;
-      v37 = v52[290] == 0;
-      if ( !v38 || (*((_DWORD *)v52 + 6) & 0x20) == 0 )
+      v37 = BYTE2(v51.Blink[18].Flink) == 0;
+      if ( !v38 || ((__int64)v51.Blink[1].Blink & 0x20) == 0 )
       {
         goto LABEL_58;
       }

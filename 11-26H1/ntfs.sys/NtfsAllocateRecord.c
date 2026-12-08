@@ -72,7 +72,7 @@ __int64 __fastcall NtfsAllocateRecord(__int64 a1, __int64 a2, void *a3)
   __int64 v46; // rax
   __int64 *v47; // rcx
   __int64 v48; // rax
-  void *v49; // r10
+  PVOID *v49; // r10
   __int64 v50; // rdx
   signed __int64 v51; // rdx
   int v52; // r9d
@@ -295,14 +295,24 @@ __int64 __fastcall NtfsAllocateRecord(__int64 a1, __int64 a2, void *a3)
     }
     NtfsSnapshotScb((_QWORD *)a1, v8);
     LODWORD(Length) = v69;
-    NtfsChangeAttributeValue(a1, *(_QWORD *)(v8 + 184), v70, (int)VirtualAddress, Length, 1, 1, 0, 1, v98);
+    NtfsChangeAttributeValue(
+      (_DWORD *)a1,
+      *(LARGE_INTEGER **)(v8 + 184),
+      v70,
+      VirtualAddress,
+      Length,
+      1,
+      1,
+      0,
+      1,
+      (PVOID *)v98);
     v53 = v71;
     *(_DWORD *)(a2 + 16) += v71;
     *(_DWORD *)(a2 + 20) += v53;
     v15 = v69 + v70;
     v70 = v15;
     v85 = v15;
-    v49 = v98;
+    v49 = (PVOID *)v98;
     if ( !*(_BYTE *)(*(_QWORD *)v98 + 8LL) )
     {
 LABEL_128:
@@ -321,7 +331,17 @@ LABEL_128:
         }
         LOBYTE(v97) = BitMask[ClearBits & 7] | v97;
         LODWORD(Length) = 1;
-        NtfsChangeAttributeValue(a1, *(_QWORD *)(v8 + 184), ClearBits >> 3, (int)&v97, Length, 0, 0, 0, 0, v49);
+        NtfsChangeAttributeValue(
+          (_DWORD *)a1,
+          *(LARGE_INTEGER **)(v8 + 184),
+          ClearBits >> 3,
+          &v97,
+          Length,
+          0,
+          0,
+          0,
+          0,
+          v49);
         v15 = v70;
       }
       v16 = HintIndex;
@@ -338,7 +358,7 @@ LABEL_128:
     NtfsSnapshotScb((_QWORD *)a1, v13);
 LABEL_127:
     v15 = v70;
-    v49 = v98;
+    v49 = (PVOID *)v98;
     goto LABEL_128;
   }
 LABEL_8:
@@ -352,7 +372,7 @@ LABEL_8:
   }
   if ( !*(_QWORD *)(v13 + 280) )
   {
-    NtfsCreateInternalAttributeStream(a1, (__int64)L"$&", 0LL);
+    NtfsCreateInternalAttributeStream(a1, (_CC_FILE_SIZES *)v13, 0, 0, (__int64)L"$&", 0LL);
     v16 = HintIndex;
     v15 = v70;
   }
@@ -560,7 +580,7 @@ LABEL_16:
   {
     if ( v7 )
     {
-      NtfsFreeBitmapBuffer(a1, (__int64)&BitMapHeader);
+      NtfsFreeBitmapBuffer(a1, &BitMapHeader);
       v7 = 0;
     }
     if ( Bcb )
@@ -643,7 +663,20 @@ LABEL_42:
     BitMapHeader.Buffer = (PULONG)v82;
   }
   v87 = ClearBits | 0x100000000LL;
-  NtfsWriteLog(a1, v13, (_DWORD)Bcb, 21, (__int64)&v87, 8, 22, (__int64)&v87, 8, v17, 0, 0, v71);
+  NtfsWriteLog(
+    a1,
+    (_CC_FILE_SIZES *)v13,
+    Bcb,
+    21,
+    (unsigned __int64 *)&v87,
+    8,
+    22,
+    (unsigned __int64 *)&v87,
+    8,
+    v17,
+    0,
+    0,
+    v71);
   if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000LL) == 0)
     && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 4) != 0 )
   {

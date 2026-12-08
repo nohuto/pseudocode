@@ -23,7 +23,7 @@ __int64 __fastcall ViMapDoubleBuffer(
         char a5)
 {
   unsigned int v5; // esi
-  PMDL v9; // r9
+  ULONG_PTR v9; // r9
   ULONG_PTR v10; // r8
   ULONG_PTR v11; // rdx
   CHAR *v13; // rsi
@@ -68,7 +68,7 @@ __int64 __fastcall ViMapDoubleBuffer(
     v10 = a1;
     v11 = 33LL;
 LABEL_3:
-    VfReportIssueWithOptions(0xE6u, v11, v10, (ULONG_PTR)v9, *(ULONG_PTR *)BugCheckOnFailure, Priority);
+    VfReportIssueWithOptions(0xE6u, v11, v10, v9, *(ULONG_PTR *)BugCheckOnFailure, Priority);
     return 0LL;
   }
   if ( !*(_BYTE *)(a1 + 25) && a4 >= 4096 - (a3 & 0xFFF) )
@@ -101,7 +101,7 @@ LABEL_3:
     v10 = 2LL;
 LABEL_10:
     Priority = v13;
-    v9 = (PMDL)a3;
+    v9 = a3;
     *(_QWORD *)BugCheckOnFailure = MemoryDescriptorList;
 LABEL_11:
     v11 = 31LL;
@@ -180,7 +180,7 @@ LABEL_11:
           Priority = (CHAR *)&dword_140E0EBA8;
           *(_QWORD *)BugCheckOnFailure = v5;
 LABEL_44:
-          v9 = MemoryDescriptorList;
+          v9 = (ULONG_PTR)MemoryDescriptorList;
           v10 = 3LL;
           goto LABEL_11;
         }

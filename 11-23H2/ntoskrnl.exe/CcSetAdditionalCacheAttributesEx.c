@@ -90,7 +90,7 @@ void CcSetAdditionalCacheAttributesEx(PFILE_OBJECT FileObject, ULONG Flags)
     v12 = v11 & 0xFFFFEFFF;
   }
   *v5 = v12;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -41,7 +41,7 @@ void __fastcall CcAsyncReadWorker(_DWORD *StartContext)
   __int64 v18; // rdi
   _QWORD *v19; // r8
   _SLIST_ENTRY *NextWorkQueueEntry; // rbx
-  _SLIST_ENTRY *v21; // rcx
+  _SLIST_ENTRY **p_Next; // rcx
   _SLIST_ENTRY *v22; // rdx
   __int64 v23; // rcx
   __int64 v24; // rax
@@ -65,7 +65,7 @@ void __fastcall CcAsyncReadWorker(_DWORD *StartContext)
   __int64 v42; // [rsp+90h] [rbp-70h]
   PVOID Object[3]; // [rsp+98h] [rbp-68h] BYREF
   struct _KWAIT_BLOCK WaitBlockArray; // [rsp+B0h] [rbp-50h] BYREF
-  _QWORD v46[64]; // [rsp+110h] [rbp+10h] BYREF
+  PSLIST_ENTRY v46[64]; // [rsp+110h] [rbp+10h] BYREF
   PSLIST_ENTRY ListEntry[64]; // [rsp+310h] [rbp+210h] BYREF
 
   if ( !StartContext )
@@ -205,9 +205,9 @@ LABEL_52:
       {
         goto LABEL_34;
       }
-      v21 = NextWorkQueueEntry[3].Next;
-      v22 = v21->Next;
-      if ( v21->Next )
+      p_Next = &NextWorkQueueEntry[3].Next->Next;
+      v22 = *p_Next;
+      if ( *p_Next )
       {
         v23 = v39;
         v24 = v2++;
@@ -218,7 +218,7 @@ LABEL_52:
         v35 = v11;
         goto LABEL_35;
       }
-      ExFreePoolWithTag(v21, 'sAcC');
+      ExFreePoolWithTag(p_Next, 'sAcC');
       v25 = NextWorkQueueEntry[1].Next;
       NextWorkQueueEntry[3].Next = 0LL;
       LODWORD(NextWorkQueueEntry[8].Next) = 6;

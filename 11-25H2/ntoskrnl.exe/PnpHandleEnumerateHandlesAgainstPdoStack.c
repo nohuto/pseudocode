@@ -13,7 +13,7 @@
 
 __int64 __fastcall PnpHandleEnumerateHandlesAgainstPdoStack(PVOID Object, __int64 a2, __int64 a3)
 {
-  __int64 v4; // rdi
+  PVOID v4; // rdi
   unsigned int v5; // ebp
   KIRQL v6; // al
   __int64 v7; // rcx
@@ -21,20 +21,20 @@ __int64 __fastcall PnpHandleEnumerateHandlesAgainstPdoStack(PVOID Object, __int6
   KIRQL v9; // bl
   void *DeviceAttachmentBaseRefWithTag; // rbx
   KIRQL v11; // al
-  __int64 v12; // rbx
+  void *v12; // rbx
   KIRQL v13; // si
 
-  v4 = (__int64)Object;
+  v4 = Object;
   ObfReferenceObjectWithTag(Object, 'tlfD');
   while ( 1 )
   {
-    v5 = PnpHandleEnumerateHandlesAgainstDeviceObject(v4, (__int64)PnpCollectOpenHandlesCallBack, a3);
+    v5 = PnpHandleEnumerateHandlesAgainstDeviceObject((__int64)v4, (__int64)PnpCollectOpenHandlesCallBack, a3);
     if ( v5 )
     {
       break;
     }
     v6 = KeAcquireQueuedSpinLock(9uLL);
-    v7 = *(_QWORD *)(v4 + 56);
+    v7 = *((_QWORD *)v4 + 7);
     v8 = 0LL;
     v9 = v6;
     if ( v7 )
@@ -61,20 +61,20 @@ __int64 __fastcall PnpHandleEnumerateHandlesAgainstPdoStack(PVOID Object, __int6
       }
     }
     v11 = KeAcquireQueuedSpinLock(0xAuLL);
-    v12 = *(_QWORD *)(v4 + 24);
+    v12 = (void *)*((_QWORD *)v4 + 3);
     v13 = v11;
     if ( v12 )
     {
-      ObfReferenceObjectWithTag(*(PVOID *)(v4 + 24), 'tlfD');
+      ObfReferenceObjectWithTag(*((PVOID *)v4 + 3), 'tlfD');
     }
     KeReleaseQueuedSpinLock(0xAuLL, v13);
-    ObfDereferenceObjectWithTag((PVOID)v4, 'tlfD');
+    ObfDereferenceObjectWithTag(v4, 'tlfD');
     v4 = v12;
     if ( !v12 )
     {
       return v5;
     }
   }
-  ObfDereferenceObjectWithTag((PVOID)v4, 'tlfD');
+  ObfDereferenceObjectWithTag(v4, 'tlfD');
   return v5;
 }

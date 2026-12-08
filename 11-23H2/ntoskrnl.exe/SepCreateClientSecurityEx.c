@@ -34,8 +34,8 @@ __int64 __fastcall SepCreateClientSecurityEx(
         __int64 a11)
 {
   char v12; // dl
-  PESILO v14; // r14
-  unsigned int v15; // eax
+  _EJOB *v14; // r14
+  signed int v15; // eax
   __int64 v16; // rbx
   char v17; // al
   __int64 result; // rax
@@ -45,7 +45,7 @@ __int64 __fastcall SepCreateClientSecurityEx(
   __int64 Process; // rcx
   ULONG_PTR v23; // rax
   void *v24; // r14
-  __int64 v25; // rcx
+  _EJOB *v25; // rcx
   int AnonymousToken; // edi
   struct _LIST_ENTRY *Flink; // rdi
   __int64 v28; // r8
@@ -62,13 +62,13 @@ __int64 __fastcall SepCreateClientSecurityEx(
     return 3221225485LL;
   }
   v15 = *(_DWORD *)(a2 + 4);
-  if ( v15 > 3 )
+  if ( (unsigned int)v15 > 3 )
   {
     return 3221225637LL;
   }
   if ( a4 == 2 )
   {
-    if ( (int)v15 > (int)a6 )
+    if ( v15 > (int)a6 )
     {
       if ( !a7 )
       {
@@ -103,7 +103,7 @@ LABEL_29:
           v24 = (void *)v23;
           if ( (*(_DWORD *)(v23 + 200) & 0x4000) != 0 )
           {
-            v25 = v23;
+            v25 = (_EJOB *)v23;
           }
           else
           {
@@ -117,13 +117,13 @@ LABEL_36:
             return (unsigned int)AnonymousToken;
           }
           v14 = pServerSilo;
-          result = ObInsertObjectEx(pServerSilo, 0, 0LL, 0LL);
+          result = ObInsertObjectEx((char *)pServerSilo, 0LL, 0, 0, 0, 0LL, 0LL);
           if ( (int)result >= 0 )
           {
             if ( ObpTraceFlags )
             {
-              ObpPushStackInfo((_DWORD)v14 - 48);
-              ObpPushStackInfo((_DWORD)v14 - 48);
+              ObpPushStackInfo((_SINGLE_LIST_ENTRY *)&v14[-1].RundownWorkItem.Parameter, 0, 1, 1953261124);
+              ObpPushStackInfo((_SINGLE_LIST_ENTRY *)&v14[-1].RundownWorkItem.Parameter, 1, 1, 1665361235);
             }
             *(_QWORD *)v16 = 12LL;
             *(_BYTE *)(v16 + 8) = 0;
@@ -135,7 +135,7 @@ LABEL_36:
         }
         Token = 0LL;
       }
-      AnonymousToken = SepGetAnonymousToken((__int64)Token, (PVOID *)&pServerSilo);
+      AnonymousToken = SepGetAnonymousToken(Token, (PVOID *)&pServerSilo);
       goto LABEL_36;
     }
     if ( a7 )
@@ -153,7 +153,7 @@ LABEL_5:
     *(_BYTE *)(v16 + 24) = 1;
     if ( a3 )
     {
-      SeGetTokenControlInformation((__int64)Token, v16 + 28);
+      SeGetTokenControlInformation(Token, v16 + 28);
     }
 LABEL_8:
     *(_DWORD *)v16 = 12;
@@ -190,11 +190,11 @@ LABEL_9:
   }
   if ( (int)result >= 0 )
   {
-    v14 = (PESILO)v30[0];
+    v14 = (_EJOB *)v30[0];
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(LODWORD(v30[0]) - 48);
-      ObpPushStackInfo((_DWORD)v14 - 48);
+      ObpPushStackInfo((_SINGLE_LIST_ENTRY *)v30[0] - 6, 0, 1, 1953261124);
+      ObpPushStackInfo((_SINGLE_LIST_ENTRY *)&v14[-1].RundownWorkItem.Parameter, 1, 1, 1665361235);
     }
     goto LABEL_8;
   }

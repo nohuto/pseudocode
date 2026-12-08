@@ -20,7 +20,7 @@ void __fastcall IPSecDestroyOutboundSessionContextEx(_QWORD *Entry, int a2)
 {
   volatile signed __int32 *v2; // rax
   __int64 v4; // rsi
-  char *v5; // rdx
+  _QWORD *v5; // rdx
   __int64 v7; // rcx
   __int64 v8; // rcx
   unsigned int v9; // edx
@@ -33,7 +33,7 @@ void __fastcall IPSecDestroyOutboundSessionContextEx(_QWORD *Entry, int a2)
 
   v2 = (volatile signed __int32 *)Entry[11];
   v4 = Entry[12];
-  v5 = (char *)(Entry + 41);
+  v5 = Entry + 41;
   v13 = 0LL;
   v7 = Entry[44];
   v14 = v2;

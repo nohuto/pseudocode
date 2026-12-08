@@ -51,7 +51,7 @@ void __fastcall ndisPnPIrpSurpriseRemovalInner(struct _NDIS_MINIPORT_BLOCK *a1)
     {
       ndisReturnQueuedLowPowerNbls(a1, 1);
     }
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&a1->MiniportOwner);
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&a1->MiniportOwner);
     ndisIssueNetEventSetPowerEvent(a1, PowerDeviceD0, 1);
   }
   ndisInitializeNetPnPEvent(&v2, 0LL);

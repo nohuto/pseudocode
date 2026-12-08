@@ -36,7 +36,7 @@ __int64 __fastcall CIconicBitmapRegistry::RequestBitmap(CIconicBitmapRegistry *t
   HWND v13; // r14
   LPARAM v14; // r9
   UINT v15; // edx
-  WPARAM v16; // r8
+  HWND v16; // r8
   double GlobalTime; // xmm0_8
   unsigned int v18; // eax
   unsigned int v19; // edx
@@ -177,7 +177,7 @@ LABEL_38:
     v15 = 806;
     v16 = 0LL;
 LABEL_37:
-    PostMessageW(v13, v15, v16, v14);
+    PostMessageW(v13, v15, (WPARAM)v16, v14);
     goto LABEL_38;
   }
   if ( !v11 )
@@ -254,7 +254,7 @@ LABEL_44:
     v26 = LOWORD(v38.cy) | (LOWORD(v38.cx) << 16);
     if ( CWindowData::IsImmersiveWindow((CWindowData *)a2) )
     {
-      v16 = (WPARAM)a2[5];
+      v16 = a2[5];
     }
     else
     {

@@ -35,12 +35,12 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
   __int64 v4; // r8
   __int64 v5; // r9
   int Resident; // edi
-  __int64 v8; // r14
-  int v9; // r13d
-  unsigned int v10; // r12d
+  __int64 TotalPrivateDriverDataSize; // r14
+  UINT ResourcePrivateDriverDataSize; // r13d
+  UINT v10; // r12d
   SIZE_T v11; // rcx
   __int64 v12; // rdi
-  int v13; // edi
+  UINT NumAllocations; // edi
   _BYTE *Pool2; // rcx
   void *v15; // rax
   __int64 v16; // r9
@@ -72,16 +72,14 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
   unsigned __int64 v42; // [rsp+88h] [rbp-78h] BYREF
   struct _VIDSCH_SYNC_OBJECT *v43; // [rsp+90h] [rbp-70h] BYREF
   void *v44; // [rsp+98h] [rbp-68h]
-  __int128 v45; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v46; // [rsp+B0h] [rbp-50h]
-  __int64 v47; // [rsp+C0h] [rbp-40h]
-  _BYTE v48[16]; // [rsp+C8h] [rbp-38h] BYREF
-  _D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMCPU v49; // [rsp+D8h] [rbp-28h] BYREF
-  _QWORD v50[14]; // [rsp+100h] [rbp+0h] BYREF
-  struct D3DDDI_MAPGPUVIRTUALADDRESS v51; // [rsp+170h] [rbp+70h] BYREF
+  struct _D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE v45; // [rsp+A0h] [rbp-60h] BYREF
+  _BYTE v46[16]; // [rsp+C8h] [rbp-38h] BYREF
+  _D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMCPU v47; // [rsp+D8h] [rbp-28h] BYREF
+  _QWORD v48[14]; // [rsp+100h] [rbp+0h] BYREF
+  struct D3DDDI_MAPGPUVIRTUALADDRESS v49; // [rsp+170h] [rbp+70h] BYREF
   PVOID P; // [rsp+1E0h] [rbp+E0h]
-  _BYTE v53[320]; // [rsp+1E8h] [rbp+E8h] BYREF
-  int v54; // [rsp+328h] [rbp+228h]
+  _BYTE v51[320]; // [rsp+1E8h] [rbp+E8h] BYREF
+  UINT v52; // [rsp+328h] [rbp+228h]
 
   if ( !ADAPTER_RENDER::IsCoreResourceSharedOwner(*((ADAPTER_RENDER **)a2 + 2)) )
   {
@@ -99,9 +97,7 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
       0LL);
   }
   v5 = *(_QWORD *)this;
-  v47 = 0LL;
-  v45 = 0LL;
-  v46 = 0LL;
+  memset(&v45, 0, sizeof(v45));
   Resident = DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE>((__int64)a2, &v45, v4, v5);
   if ( Resident < 0 )
   {
@@ -109,10 +105,10 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
     WdLogGlobalForLineNumber = 241;
     return (unsigned int)Resident;
   }
-  v8 = HIDWORD(v46);
-  v9 = v47;
-  v10 = HIDWORD(v46) + v47;
-  if ( (unsigned int)(HIDWORD(v46) + v47) < HIDWORD(v46) )
+  TotalPrivateDriverDataSize = v45.TotalPrivateDriverDataSize;
+  ResourcePrivateDriverDataSize = v45.ResourcePrivateDriverDataSize;
+  v10 = v45.TotalPrivateDriverDataSize + v45.ResourcePrivateDriverDataSize;
+  if ( v45.TotalPrivateDriverDataSize + v45.ResourcePrivateDriverDataSize < v45.TotalPrivateDriverDataSize )
   {
     WdLogSingleEntry0(2LL);
     WdLogGlobalForLineNumber = 250;
@@ -129,7 +125,7 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
   }
   else
   {
-    v11 = v10 + DWORD2(v46);
+    v11 = v10 + v45.PrivateRuntimeDataSize;
     if ( (unsigned int)v11 >= v10 )
     {
       v12 = (unsigned int)v11;
@@ -150,56 +146,56 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
           0LL);
         return 3221225495LL;
       }
-      memset(v50, 0, 0x68uLL);
+      memset(v48, 0, 0x68uLL);
       P = 0LL;
-      v54 = 0;
-      v13 = HIDWORD(v47);
-      if ( HIDWORD(v47) <= 4 )
+      v52 = 0;
+      NumAllocations = v45.NumAllocations;
+      if ( v45.NumAllocations <= 4 )
       {
-        Pool2 = v53;
-        P = v53;
-        if ( HIDWORD(v47) )
+        Pool2 = v51;
+        P = v51;
+        if ( v45.NumAllocations )
         {
-          memset(v53, 0, 80LL * HIDWORD(v47));
+          memset(v51, 0, 80LL * v45.NumAllocations);
           Pool2 = P;
         }
       }
       else
       {
-        if ( 0xFFFFFFFFFFFFFFFFuLL / HIDWORD(v47) < 0x50 )
+        if ( 0xFFFFFFFFFFFFFFFFuLL / v45.NumAllocations < 0x50 )
         {
           goto LABEL_30;
         }
-        Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 80LL * HIDWORD(v47), 'KgxD');
+        Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 80LL * v45.NumAllocations, 'KgxD');
         P = Pool2;
       }
-      v54 = v13;
+      v52 = NumAllocations;
       if ( Pool2 )
       {
-        LODWORD(v50[0]) = *((_DWORD *)a2 + 117);
-        v15 = (void *)v50[9];
-        if ( (_DWORD)v8 )
+        LODWORD(v48[0]) = *((_DWORD *)a2 + 117);
+        v15 = (void *)v48[9];
+        if ( (_DWORD)TotalPrivateDriverDataSize )
         {
           v15 = v44;
         }
-        LODWORD(v50[2]) = v13;
-        v50[9] = v15;
-        v50[3] = Pool2;
-        LODWORD(v50[8]) = v8;
-        if ( v9 )
+        LODWORD(v48[2]) = NumAllocations;
+        v48[9] = v15;
+        v48[3] = Pool2;
+        LODWORD(v48[8]) = TotalPrivateDriverDataSize;
+        if ( ResourcePrivateDriverDataSize )
         {
-          v50[7] = (char *)v44 + v8;
+          v48[7] = (char *)v44 + TotalPrivateDriverDataSize;
         }
-        LODWORD(v50[6]) = v9;
-        if ( DWORD2(v46) )
+        LODWORD(v48[6]) = ResourcePrivateDriverDataSize;
+        if ( v45.PrivateRuntimeDataSize )
         {
-          v50[5] = (char *)v44 + v10;
+          v48[5] = (char *)v44 + v10;
         }
         v16 = *(_QWORD *)this;
-        LODWORD(v50[4]) = DWORD2(v46);
+        LODWORD(v48[4]) = v45.PrivateRuntimeDataSize;
         Resident = DXGDEVICE::OpenResource<_D3DKMT_OPENRESOURCEFROMNTHANDLE>(
                      a2,
-                     (__int64)v50,
+                     (__int64)v48,
                      0,
                      v16,
                      0,
@@ -214,7 +210,7 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::OpenSharedSurfForDevice(DXGDXGIKEYEDMUTEX 
           WdLogGlobalForLineNumber = 461;
 LABEL_64:
           DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v44);
-          if ( P != v53 )
+          if ( P != v51 )
           {
             if ( P )
             {
@@ -224,8 +220,8 @@ LABEL_64:
           return (unsigned int)Resident;
         }
         v17 = *((_QWORD *)this + 1);
-        v18 = v50[10];
-        *((_DWORD *)this + 22) = v50[10];
+        v18 = v48[10];
+        *((_DWORD *)this + 22) = v48[10];
         v19 = *(_QWORD *)(v17 + 40);
         DXGPUSHLOCK::AcquireShared((PULONG_PTR)(v19 + 248));
         v20 = (v18 >> 6) & 0xFFFFFF;
@@ -272,8 +268,8 @@ LABEL_64:
           Resident = -1073741811;
           goto LABEL_62;
         }
-        DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v48, (struct DXGFASTMUTEX *const)&v40[10], 0);
-        DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v48);
+        DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v46, (struct DXGFASTMUTEX *const)&v40[10], 0);
+        DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v46);
         v24 = v40;
         v25 = 0;
         *((_DWORD *)this + 23) = *(_DWORD *)(v40[3].Count + 16);
@@ -334,7 +330,7 @@ LABEL_64:
             WdLogSingleEntry1(3LL, Resident);
             WdLogGlobalForLineNumber = 379;
 LABEL_60:
-            DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v48);
+            DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v46);
 LABEL_62:
             DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE(&v40);
             goto LABEL_64;
@@ -348,11 +344,11 @@ LABEL_62:
         }
         if ( (*(_DWORD *)(*(_QWORD *)(*((_QWORD *)a2 + 2) + 16LL) + 2516LL) & 0x40) != 0 )
         {
-          memset(&v51, 0, sizeof(v51));
+          memset(&v49, 0, sizeof(v49));
           v31 = *(_QWORD *)(v26 + 16);
-          v51.Protection.Value = 1LL;
-          v51.MinimumAddress = *(_QWORD *)(v31 + 3000);
-          v51.MaximumAddress = *(_QWORD *)(v31 + 3008);
+          v49.Protection.Value = 1LL;
+          v49.MinimumAddress = *(_QWORD *)(v31 + 3000);
+          v49.MaximumAddress = *(_QWORD *)(v31 + 3008);
           if ( v30 )
           {
             v32 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendMapGpuVirtualAddress(
@@ -361,7 +357,7 @@ LABEL_62:
                     a2,
                     0,
                     *(_DWORD *)(Count + 16),
-                    &v51);
+                    &v49);
           }
           else
           {
@@ -370,7 +366,7 @@ LABEL_62:
                     *(struct VIDMM_GLOBAL **)(v26 + 768),
                     v37,
                     *(struct VIDMM_MULTI_ALLOC **)(Count + 24),
-                    &v51,
+                    &v49,
                     1,
                     0xFFFFFFFE);
           }
@@ -380,7 +376,7 @@ LABEL_62:
             if ( v32 == 259 )
             {
               Resident = 0;
-              PagingFenceValue = v51.PagingFenceValue;
+              PagingFenceValue = v49.PagingFenceValue;
               goto LABEL_55;
             }
           }
@@ -398,16 +394,16 @@ LABEL_55:
         if ( v30 )
         {
           v33 = *((_DWORD *)a2 + 118);
-          v49.ObjectHandleArray = 0LL;
-          v49.hDevice = v33;
-          *(_OWORD *)&v49.hAsyncEvent = 0LL;
-          v49.ObjectCount = 1;
-          v49.FenceValueArray = &PagingFenceValue;
+          v47.ObjectHandleArray = 0LL;
+          v47.hDevice = v33;
+          *(_OWORD *)&v47.hAsyncEvent = 0LL;
+          v47.ObjectCount = 1;
+          v47.FenceValueArray = &PagingFenceValue;
           Resident = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendWaitForSyncObjectFromCpu(
                        (struct DXGADAPTER **)(v38 + 4712),
                        v39,
                        v33,
-                       &v49,
+                       &v47,
                        1u);
         }
         else
@@ -433,7 +429,7 @@ LABEL_30:
         0LL,
         0LL,
         0LL);
-      if ( P != v53 && P )
+      if ( P != v51 && P )
       {
         ExFreePoolWithTag(P, 0);
       }

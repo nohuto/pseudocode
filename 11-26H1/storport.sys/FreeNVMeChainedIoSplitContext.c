@@ -14,21 +14,21 @@
  *     <none>
  */
 
-PSLIST_ENTRY __fastcall FreeNVMeChainedIoSplitContext(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
+PSLIST_ENTRY __fastcall FreeNVMeChainedIoSplitContext(__int64 a1, unsigned int a2, __int64 a3, _IRP *a4)
 {
-  __int64 v5; // r10
-  __int64 v6; // r9
+  _IO_STACK_LOCATION *CurrentStackLocation; // r10
+  _LARGE_INTEGER ByteOffset; // r9
   PSLIST_ENTRY result; // rax
   __int64 v8; // rdi
   __int64 v9; // rbx
 
   if ( a4 )
   {
-    v5 = *(_QWORD *)(a4 + 184);
-    v6 = *(_QWORD *)(v5 + 24);
-    *(_QWORD *)(v5 + 8) = *(_QWORD *)(v6 + 64);
-    result = *(PSLIST_ENTRY *)(v6 + 72);
-    *(_QWORD *)(v5 + 24) = result;
+    CurrentStackLocation = a4->Tail.Overlay.CurrentStackLocation;
+    ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+    CurrentStackLocation->Parameters.WMI.ProviderId = *(_QWORD *)(ByteOffset.QuadPart + 64);
+    result = *(PSLIST_ENTRY *)(ByteOffset.QuadPart + 72);
+    CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart = (__int64)result;
   }
   if ( a3 )
   {

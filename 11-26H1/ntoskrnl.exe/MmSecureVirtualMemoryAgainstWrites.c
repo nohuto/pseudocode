@@ -25,7 +25,7 @@ __int64 __fastcall MmSecureVirtualMemoryAgainstWrites(_KPROCESS *a1, unsigned __
   unsigned __int64 v3; // rbp
   __int64 v6; // rsi
   _KPROCESS *Process; // r15
-  __int64 v8; // rax
+  ULONG_PTR v8; // rax
   ULONG_PTR v9; // rdi
   unsigned __int64 v10; // r14
   ULONG_PTR v11; // rcx
@@ -53,7 +53,7 @@ __int64 __fastcall MmSecureVirtualMemoryAgainstWrites(_KPROCESS *a1, unsigned __
   {
     KeStackAttachProcess(a1, &ApcState);
   }
-  v8 = MiObtainReferencedVadEx(v3, 0LL, &OnlyOnSectionView);
+  v8 = MiObtainReferencedVadEx(v3, 0, &OnlyOnSectionView);
   v9 = v8;
   if ( v8 )
   {

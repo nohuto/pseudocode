@@ -35,7 +35,7 @@ void __fastcall KiLockServiceTable(__int64 a1, __int64 a2, unsigned int a3, int 
 
   if ( a4 )
   {
-    KeExitRetpoline();
+    KeExitRetpoline(a1, a2);
   }
   else
   {

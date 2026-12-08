@@ -52,7 +52,7 @@ void __fastcall UwpWindowWrapperBase::WindowDiscoveredFromShellHook(UwpWindowWra
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x619,
-      (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
+      (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
       v9);
   }
 }

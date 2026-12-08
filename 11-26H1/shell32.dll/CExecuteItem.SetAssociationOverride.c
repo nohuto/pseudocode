@@ -30,7 +30,7 @@ __int64 __fastcall CExecuteItem::SetAssociationOverride(CExecuteItem *this, __in
     if ( v5 >= 0 )
     {
       v6 = (void (__fastcall ***)(void *, GUID *, char *))ppv[0];
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 23);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 23);
       if ( v6 )
       {
         (**v6)(v6, &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57, (char *)this + 184);

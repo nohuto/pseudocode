@@ -19,16 +19,16 @@
  *     KiSrcuReportQuiescent
  */
 
-void __fastcall KiRcuCheckQuiescent(__int64 a1)
+void __fastcall KiRcuCheckQuiescent(struct _KPRCB *a1)
 {
   unsigned __int64 *v2; // rcx
   bool v3; // al
-  __int64 *v4; // rdi
+  _LIST_ENTRY *AwaitingCompletion; // rdi
   bool v5; // r8
-  __int64 *v6; // rax
-  __int64 *v7; // rcx
-  __int64 **v8; // rax
-  __int64 v9; // rax
+  _LIST_ENTRY *Flink; // rax
+  struct _LIST_ENTRY *v7; // rcx
+  struct _LIST_ENTRY *Blink; // rax
+  struct _LIST_ENTRY *v9; // rax
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   struct _KPRCB *v12; // rcx
@@ -44,43 +44,44 @@ void __fastcall KiRcuCheckQuiescent(__int64 a1)
   signed __int32 v22; // ett
   signed __int32 v23[10]; // [rsp+0h] [rbp-28h] BYREF
 
-  if ( *(_BYTE *)(a1 + 32) <= 1u )
+  if ( a1->NestingLevel <= 1u )
   {
-    if ( *(_QWORD *)(a1 + 14712) )
+    if ( a1->RcuData.AwaitingCompletion )
     {
       v3 = KeDisableInterrupts();
-      v4 = *(__int64 **)(a1 + 14712);
+      AwaitingCompletion = a1->RcuData.AwaitingCompletion;
       v5 = v3;
-      if ( v4 )
+      if ( AwaitingCompletion )
       {
-        v6 = (__int64 *)*v4;
-        if ( *(v4 - 1) )
+        Flink = AwaitingCompletion->Flink;
+        if ( AwaitingCompletion[-1].Blink )
         {
-          if ( v4 != v6 )
+          if ( AwaitingCompletion != Flink )
           {
-            *(_QWORD *)(a1 + 14712) = v6;
+            a1->RcuData.AwaitingCompletion = Flink;
           }
         }
         else
         {
-          if ( v6 == v4 )
+          if ( Flink == AwaitingCompletion )
           {
-            *(_QWORD *)(a1 + 14712) = 0LL;
+            a1->RcuData.AwaitingCompletion = 0LL;
           }
           else
           {
-            *(_QWORD *)(a1 + 14712) = v6;
-            v7 = (__int64 *)*v4;
-            if ( *(__int64 **)(*v4 + 8) != v4 || (v8 = (__int64 **)v4[1], *v8 != v4) )
+            a1->RcuData.AwaitingCompletion = Flink;
+            v7 = AwaitingCompletion->Flink;
+            if ( AwaitingCompletion->Flink->Blink != AwaitingCompletion
+              || (Blink = AwaitingCompletion->Blink, Blink->Flink != AwaitingCompletion) )
             {
               __fastfail(3u);
             }
-            *v8 = v7;
-            v7[1] = (__int64)v8;
+            Blink->Flink = v7;
+            v7->Blink = Blink;
           }
-          v9 = v4[6];
-          *v4 = 0LL;
-          v4[2] = *(_QWORD *)(v9 + 56);
+          v9 = AwaitingCompletion[3].Flink;
+          AwaitingCompletion->Flink = 0LL;
+          AwaitingCompletion[1].Flink = v9[3].Blink;
         }
         if ( v5 )
         {
@@ -98,14 +99,14 @@ void __fastcall KiRcuCheckQuiescent(__int64 a1)
             while ( v15 != v14 );
             if ( (v14 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
           _enable();
         }
-        if ( (unsigned int)KiSrcuReportQuiescent((__int64)(v4 - 1), a1) )
+        if ( (unsigned int)KiSrcuReportQuiescent((__int64)&AwaitingCompletion[-1].Blink, (__int64)a1) )
         {
-          KiSrcuFlushCompleted((__int64 *)v4[6], 0);
+          KiSrcuFlushCompleted((__int64 *)AwaitingCompletion[3].Flink, 0);
         }
       }
       else if ( v3 )
@@ -124,20 +125,20 @@ void __fastcall KiRcuCheckQuiescent(__int64 a1)
           while ( v20 != v19 );
           if ( (v19 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v12);
+            KiRemoveSystemWorkPriorityKick((__int64)v12);
           }
         }
         _enable();
       }
     }
-    if ( *(_BYTE *)(a1 + 14693) && !*(_DWORD *)(a1 + 14688) )
+    if ( a1->RcuData.GracePeriodNeeded && !a1->RcuData.NestingLevel )
     {
       v16 = KeDisableInterrupts();
-      if ( *(_BYTE *)(a1 + 14693) && !*(_DWORD *)(a1 + 14688) )
+      if ( a1->RcuData.GracePeriodNeeded && !a1->RcuData.NestingLevel )
       {
-        *(_BYTE *)(a1 + 14693) = 0;
+        a1->RcuData.GracePeriodNeeded = 0;
         _InterlockedOr(v23, 0);
-        *(_QWORD *)(a1 + 14696) = qword_140F16428;
+        a1->RcuData.GraceSequenceQuiescent = qword_140F16428;
       }
       if ( v16 )
       {
@@ -155,20 +156,20 @@ void __fastcall KiRcuCheckQuiescent(__int64 a1)
           while ( v22 != v21 );
           if ( (v21 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v17);
+            KiRemoveSystemWorkPriorityKick((__int64)v17);
           }
         }
         _enable();
       }
     }
-    if ( *(_QWORD *)(a1 + 14696) != *(_QWORD *)(a1 + 14704) )
+    if ( a1->RcuData.GraceSequenceQuiescent != a1->RcuData.GraceSequenceReported )
     {
-      v2 = (unsigned __int64 *)((char *)&KiRcuData + 32 * *(unsigned int *)(a1 + 36));
+      v2 = (unsigned __int64 *)((char *)&KiRcuData + 32 * a1->Number);
       if ( (*(_QWORD *)(v2[1] + 48) & *v2) == 0 )
       {
-        if ( (unsigned int)KiRcuReportQuiescentState(v2, *(_QWORD *)(a1 + 14696), 0) )
+        if ( (unsigned int)KiRcuReportQuiescentState(v2, a1->RcuData.GraceSequenceQuiescent, 0) )
         {
-          KiRcuFlushCompleted(*(unsigned __int8 *)(a1 + 14694));
+          KiRcuFlushCompleted(a1->RcuData.ExpediteReporting);
         }
       }
     }

@@ -16,7 +16,7 @@ __int64 __fastcall CcWaitForCurrentLazyWriterActivityOnNode(__int64 a1, __int64 
 {
   __int64 result; // rax
   PSLIST_ENTRY v7; // rbx
-  _SLIST_ENTRY *v8; // rdi
+  __int64 v8; // rdi
   PSLIST_ENTRY *v9; // rax
   volatile signed __int32 *v10; // rbx
   PSLIST_ENTRY *v11; // rcx
@@ -38,7 +38,7 @@ __int64 __fastcall CcWaitForCurrentLazyWriterActivityOnNode(__int64 a1, __int64 
   if ( (int)result >= 0 )
   {
     v7 = v20;
-    v8 = (_SLIST_ENTRY *)(a1 + 848);
+    v8 = a1 + 848;
     LODWORD(v20[8].Next) = 4;
     Object = 0;
     v16 = 0;
@@ -85,9 +85,9 @@ LABEL_10:
     else
     {
       v9 = *(PSLIST_ENTRY **)(a1 + 856);
-      if ( *v9 == v8 )
+      if ( *v9 == (PSLIST_ENTRY)v8 )
       {
-        v7->Next = v8;
+        v7->Next = (_SLIST_ENTRY *)v8;
         *((_QWORD *)&v7->Next + 1) = v9;
         *v9 = v7;
         *(_QWORD *)(a1 + 856) = v7;

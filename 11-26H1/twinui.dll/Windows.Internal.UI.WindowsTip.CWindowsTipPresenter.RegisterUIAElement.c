@@ -31,7 +31,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CWindowsTipPresenter::Regi
   int v16; // [rsp+60h] [rbp+20h] BYREF
 
   wil::AcquireSRWLockExclusive(&v14, (RTL_SRWLOCK *)this + 68);
-  Microsoft::WRL::ComPtr<IUIAutomation>::operator=((__int64 *)this + 60, (__int64)a3);
+  Microsoft::WRL::ComPtr<IUIAutomation>::operator=((__int64 *)this + 60, a3);
   v8 = Windows::Internal::UI::WindowsTip::CWindowsTipPresenter::RegisterForAutomationPropertyChanges(
          this,
          a3,

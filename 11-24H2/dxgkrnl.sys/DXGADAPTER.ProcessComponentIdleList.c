@@ -10,11 +10,11 @@
 
 void __fastcall DXGADAPTER::ProcessComponentIdleList(KSPIN_LOCK *this, __int64 a2, __int64 a3)
 {
-  _QWORD *v4; // r15
-  _QWORD *v5; // rax
-  _QWORD *v6; // rcx
-  _QWORD *v7; // r8
-  _QWORD *v8; // rdx
+  KSPIN_LOCK *v4; // r15
+  KSPIN_LOCK *v5; // rax
+  KSPIN_LOCK *v6; // rcx
+  KSPIN_LOCK *v7; // r8
+  KSPIN_LOCK **v8; // rdx
   _QWORD *v9; // rcx
   __int64 v10; // rdx
   POHANDLE v11; // rcx
@@ -39,7 +39,7 @@ void __fastcall DXGADAPTER::ProcessComponentIdleList(KSPIN_LOCK *this, __int64 a
     v19[1] = v19;
     v4 = this + 470;
     v19[0] = v19;
-    v5 = (_QWORD *)this[470];
+    v5 = (KSPIN_LOCK *)this[470];
     while ( 1 )
     {
       v6 = v5;
@@ -48,19 +48,19 @@ void __fastcall DXGADAPTER::ProcessComponentIdleList(KSPIN_LOCK *this, __int64 a
       {
         break;
       }
-      v5 = (_QWORD *)*v5;
-      if ( v7[6] > *(__int64 *)&SharedUserData.SystemTime.LowPart )
+      v5 = (KSPIN_LOCK *)*v5;
+      if ( (__int64)v7[6] > *(__int64 *)&SharedUserData.SystemTime.LowPart )
       {
         break;
       }
-      if ( (_QWORD *)v5[1] != v6
-        || (v8 = (_QWORD *)v6[1], (_QWORD *)*v8 != v6)
-        || (*v8 = v5, v5[1] = v8, *v6 = 0LL, v9 = v7 + 2, v10 = v19[0], *(_QWORD **)(v19[0] + 8LL) != v19) )
+      if ( (KSPIN_LOCK *)v5[1] != v6
+        || (v8 = (KSPIN_LOCK **)v6[1], *v8 != v6)
+        || (*v8 = v5, v5[1] = (KSPIN_LOCK)v8, *v6 = 0LL, v9 = v7 + 2, v10 = v19[0], *(_QWORD **)(v19[0] + 8LL) != v19) )
       {
         __fastfail(3u);
       }
       *v9 = v19[0];
-      v7[3] = v19;
+      v7[3] = (KSPIN_LOCK)v19;
       *(_QWORD *)(v10 + 8) = v9;
       v19[0] = v7 + 2;
     }
@@ -83,7 +83,7 @@ void __fastcall DXGADAPTER::ProcessComponentIdleList(KSPIN_LOCK *this, __int64 a
     KeAcquireInStackQueuedSpinLockAtDpcLevel(this + 476, &LockHandle);
     *((_BYTE *)this + 3709) = 0;
     v14 = (_QWORD *)*v4;
-    if ( (_QWORD *)*v4 != v4 )
+    if ( (KSPIN_LOCK *)*v4 != v4 )
     {
       if ( v14[5] > *(__int64 *)&SharedUserData.SystemTime.LowPart )
       {

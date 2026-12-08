@@ -12,7 +12,7 @@
 
 void __fastcall BlackScreenDiagnostics::CBlackScreenDiagnosticReport::DoDisplayModeReset(
         BlackScreenDiagnostics::CBlackScreenDiagnosticReport *this,
-        struct _GUID *a2)
+        const struct _GUID *a2)
 {
   NTSTATUS v3; // eax
   __int64 v4; // rcx
@@ -23,7 +23,7 @@ void __fastcall BlackScreenDiagnostics::CBlackScreenDiagnosticReport::DoDisplayM
   __int64 *v9; // [rsp+60h] [rbp+17h]
   int v10; // [rsp+68h] [rbp+1Fh]
   int v11; // [rsp+6Ch] [rbp+23h]
-  struct _GUID *v12; // [rsp+70h] [rbp+27h]
+  const struct _GUID *v12; // [rsp+70h] [rbp+27h]
   int v13; // [rsp+78h] [rbp+2Fh]
   int v14; // [rsp+7Ch] [rbp+33h]
   char *v15; // [rsp+80h] [rbp+37h]

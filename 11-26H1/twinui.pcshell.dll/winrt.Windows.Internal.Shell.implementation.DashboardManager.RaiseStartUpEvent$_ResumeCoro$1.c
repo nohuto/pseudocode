@@ -21,8 +21,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   __int64 *v4; // rcx
   __int64 *v5; // rsi
   int v6; // eax
-  char *v7; // r14
-  char *v8; // rdx
+  _QWORD *v7; // r14
+  _QWORD *v8; // rdx
 
   try
   {
@@ -42,7 +42,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
       case 4:
         v5 = a1 + 2;
         v6 = *((_DWORD *)a1 + 32);
-        v7 = (char *)(a1 + 4);
+        v7 = a1 + 4;
         a1[4] = off_18079CAB0;
         *((_DWORD *)a1 + 10) = v6;
         a1[11] = a1 + 4;
@@ -55,9 +55,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
           0x1F40u);
         if ( a1[11] )
         {
-          v8 = (char *)a1[11];
+          v8 = (_QWORD *)a1[11];
           LOBYTE(v8) = v8 != v7;
-          (*(void (__fastcall **)(_QWORD, char *))(*(_QWORD *)a1[11] + 32LL))(a1[11], v8);
+          (*(void (__fastcall **)(_QWORD, _QWORD *))(*(_QWORD *)a1[11] + 32LL))(a1[11], v8);
         }
         if ( *v5 )
         {
@@ -84,6 +84,6 @@ LABEL_11:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

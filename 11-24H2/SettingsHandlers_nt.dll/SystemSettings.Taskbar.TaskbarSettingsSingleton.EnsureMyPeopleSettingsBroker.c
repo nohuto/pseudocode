@@ -28,7 +28,7 @@ __int64 __fastcall SystemSettings::Taskbar::TaskbarSettingsSingleton::EnsureMyPe
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   SystemSettings::Taskbar::TaskbarSettingsSingleton *v10; // [rsp+50h] [rbp+20h] BYREF
   LPVOID ppv; // [rsp+58h] [rbp+28h] BYREF
-  SystemSettings::Taskbar::TaskbarSettingsSingleton *v12; // [rsp+60h] [rbp+30h] BYREF
+  RTL_SRWLOCK v12; // [rsp+60h] [rbp+30h] BYREF
 
   v10 = this;
   if ( !qword_1803FCCD0 )
@@ -68,9 +68,9 @@ LABEL_6:
     v8 = v10;
     if ( (SystemSettings::Taskbar::TaskbarSettingsSingleton *)qword_1803FCCD0 != v10 )
     {
-      v12 = v10;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v12);
-      v12 = (SystemSettings::Taskbar::TaskbarSettingsSingleton *)qword_1803FCCD0;
+      v12.Ptr = v10;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
+      v12.Ptr = (PVOID)qword_1803FCCD0;
       qword_1803FCCD0 = (__int64)v8;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
     }

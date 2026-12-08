@@ -10,9 +10,9 @@
 struct IUnknown *__fastcall winrt::Windows::Management::Deployment::Internal::PackageManagerInternal::PackageManagerInternal(
         struct IUnknown *this)
 {
-  void (__fastcall *v3)(__int64, __int64 *); // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (void (__fastcall *)(__int64, __int64 *))&qword_18092F5D8;
+  v3 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_18092F5D8;
   _InterlockedIncrement64(&qword_18092F5D8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Management::Deployment::Internal::PackageManagerInternal,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -24,11 +24,11 @@ struct IUnknown *__fastcall winrt::Windows::Management::Deployment::Internal::Pa
   else
   {
     _InterlockedDecrement64(&qword_18092F5D8);
-    v3 = (void (__fastcall *)(__int64, __int64 *))_lambda_3b774df9feaf32ce198fda5ed74d0bf7_::_lambda_invoker_cdecl_;
+    v3 = _lambda_3b774df9feaf32ce198fda5ed74d0bf7_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Management::Deployment::Internal::PackageManagerInternal,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Management::Deployment::Internal::PackageManagerInternal (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       this,
       (__int64)this,
-      &v3);
+      (void (__fastcall **)(__int64, __int64 *))&v3);
   }
   return this;
 }

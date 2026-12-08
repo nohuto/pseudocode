@@ -63,7 +63,7 @@ NTSTATUS NtQueryOpenSubKeys(POBJECT_ATTRIBUTES TargetKey, PULONG HandleCount)
            (__int64)TargetKey,
            0LL,
            131097,
-           (__int64)CmKeyObjectType,
+           (POBJECT_TYPE)CmKeyObjectType,
            PreviousMode,
            (__int64)v16,
            &Object);

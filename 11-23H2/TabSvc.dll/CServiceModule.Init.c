@@ -21,25 +21,25 @@ __int64 __fastcall CServiceModule::Init(
         unsigned int a3,
         unsigned __int16 **a4)
 {
-  struct _GUID *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned int v7; // esi
   __int64 v8; // rcx
   __int64 v9; // r8
   __int64 v10; // r9
-  char *v11; // rax
-  char *v12; // rax
-  char *v13; // rax
-  char *v14; // rax
-  char *v15; // rax
+  unsigned __int16 *v11; // rax
+  unsigned __int16 *v12; // rax
+  unsigned __int16 *v13; // rax
+  unsigned __int16 *v14; // rax
+  unsigned __int16 *v15; // rax
   __int64 v16; // rdx
-  char *v17; // rbx
+  unsigned __int16 *v17; // rbx
   __int64 v18; // r8
   int *v19; // r9
   bool v20; // cl
   const wchar_t *v21; // rax
   __int128 *v22; // rbx
   __int64 v23; // rdi
-  struct _GUID *v24; // r10
+  WPP_TRACE_CONTROL_BLOCK *v24; // r10
   __int64 v25; // rcx
   __int64 v26; // r8
   __int64 v27; // r9
@@ -49,20 +49,21 @@ __int64 __fastcall CServiceModule::Init(
 
   v31 = (const char *)a2;
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x10u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::Init");
     v6 = WPP_GLOBAL_Control;
   }
   v7 = 1;
-  if ( v6 != (struct _GUID *)&WPP_GLOBAL_Control && (v6[1].Data4[4] & 0x10) != 0 )
+  if ( v6 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v6->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sS(
-      *(_QWORD *)&v6[1].Data1,
+      v6->Logger,
       0x11u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::Init",
@@ -100,14 +101,14 @@ __int64 __fastcall CServiceModule::Init(
   xmmword_18003EDD0 = 0LL;
   xmmword_18003EDE0 = 0LL;
   xmmword_18003EDF0 = 0LL;
-  v11 = (char *)operator new(0x228uLL);
-  v31 = v11;
+  v11 = (unsigned __int16 *)operator new(0x228uLL);
+  v31 = (const char *)v11;
   if ( v11 )
   {
     *((_QWORD *)v11 + 1) = 0LL;
     *((_DWORD *)v11 + 4) = 1;
     *((_QWORD *)v11 + 68) = L"TabTip";
-    *((_WORD *)v11 + 10) = 0;
+    v11[10] = 0;
     *(_QWORD *)v11 = &CTabTipProcessInfo::`vftable';
   }
   else
@@ -115,14 +116,14 @@ __int64 __fastcall CServiceModule::Init(
     v11 = 0LL;
   }
   *(_QWORD *)&xmmword_18003EDD0 = v11;
-  v12 = (char *)operator new(0x228uLL);
-  v31 = v12;
+  v12 = (unsigned __int16 *)operator new(0x228uLL);
+  v31 = (const char *)v12;
   if ( v12 )
   {
     *((_QWORD *)v12 + 1) = 1LL;
     *((_DWORD *)v12 + 4) = 1;
     *((_QWORD *)v12 + 68) = L"OobeTabtip";
-    *((_WORD *)v12 + 10) = 0;
+    v12[10] = 0;
     *(_QWORD *)v12 = &COobeTabTipProcessInfo::`vftable';
   }
   else
@@ -130,14 +131,14 @@ __int64 __fastcall CServiceModule::Init(
     v12 = 0LL;
   }
   *((_QWORD *)&xmmword_18003EDD0 + 1) = v12;
-  v13 = (char *)operator new(0x228uLL);
-  v31 = v13;
+  v13 = (unsigned __int16 *)operator new(0x228uLL);
+  v31 = (const char *)v13;
   if ( v13 )
   {
     *((_QWORD *)v13 + 1) = 2LL;
     *((_DWORD *)v13 + 4) = 1;
     *((_QWORD *)v13 + 68) = L"SystemTabtip";
-    *((_WORD *)v13 + 10) = 0;
+    v13[10] = 0;
     *(_QWORD *)v13 = &CSystemTabTipProcessInfo::`vftable';
   }
   else
@@ -145,14 +146,14 @@ __int64 __fastcall CServiceModule::Init(
     v13 = 0LL;
   }
   *(_QWORD *)&xmmword_18003EDE0 = v13;
-  v14 = (char *)operator new(0x228uLL);
-  v31 = v14;
+  v14 = (unsigned __int16 *)operator new(0x228uLL);
+  v31 = (const char *)v14;
   if ( v14 )
   {
     *((_QWORD *)v14 + 1) = 3LL;
     *((_DWORD *)v14 + 4) = 1;
     *((_QWORD *)v14 + 68) = L"Ctfmon";
-    *((_WORD *)v14 + 10) = 0;
+    v14[10] = 0;
     *(_QWORD *)v14 = &CCtfmonProcessInfo::`vftable';
   }
   else
@@ -160,14 +161,14 @@ __int64 __fastcall CServiceModule::Init(
     v14 = 0LL;
   }
   *((_QWORD *)&xmmword_18003EDE0 + 1) = v14;
-  v15 = (char *)operator new(0x228uLL);
-  v31 = v15;
+  v15 = (unsigned __int16 *)operator new(0x228uLL);
+  v31 = (const char *)v15;
   if ( v15 )
   {
     *((_QWORD *)v15 + 1) = 4LL;
     *((_DWORD *)v15 + 4) = 1;
     *((_QWORD *)v15 + 68) = L"SystemCtfmon";
-    *((_WORD *)v15 + 10) = 0;
+    v15[10] = 0;
     *(_QWORD *)v15 = &CSystemCtfmonProcessInfo::`vftable';
   }
   else
@@ -175,8 +176,8 @@ __int64 __fastcall CServiceModule::Init(
     v15 = 0LL;
   }
   *(_QWORD *)&xmmword_18003EDF0 = v15;
-  v17 = (char *)operator new(0x228uLL);
-  v31 = v17;
+  v17 = (unsigned __int16 *)operator new(0x228uLL);
+  v31 = (const char *)v17;
   if ( v17 )
   {
     v20 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_TouchKeyboardBugfix>::__private_IsEnabled(
@@ -192,7 +193,7 @@ __int64 __fastcall CServiceModule::Init(
       v21 = L"SystemCtfmon";
     }
     *((_QWORD *)v17 + 68) = v21;
-    *((_WORD *)v17 + 10) = 0;
+    v17[10] = 0;
     *(_QWORD *)v17 = &COobeCtfmonProcessInfo::`vftable';
   }
   else
@@ -208,10 +209,10 @@ __int64 __fastcall CServiceModule::Init(
     if ( !*(_QWORD *)v22 )
     {
       v7 = 0;
-      if ( v24 != (struct _GUID *)&WPP_GLOBAL_Control && (v24[1].Data4[4] & 4) != 0 )
+      if ( v24 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v24->Flags[0] & 4) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v24[1].Data1,
+          v24->Logger,
           0x12u,
           (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
           "PENSERVICE_CServiceModule::Init");
@@ -244,10 +245,11 @@ __int64 __fastcall CServiceModule::Init(
     }
     LODWORD(qword_18003EBE8) = v29;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x13u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::Init");

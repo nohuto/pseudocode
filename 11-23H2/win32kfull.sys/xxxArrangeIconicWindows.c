@@ -23,8 +23,8 @@ __int64 __fastcall xxxArrangeIconicWindows(struct tagWND **a1)
   int v5; // r14d
   _QWORD *v6; // rdi
   __int64 v7; // rax
-  int v8; // r12d
-  int v9; // r15d
+  LONG bottom; // r12d
+  LONG right; // r15d
   __int64 v10; // r13
   __int64 v11; // rax
   __int64 v12; // rbx
@@ -76,7 +76,7 @@ __int64 __fastcall xxxArrangeIconicWindows(struct tagWND **a1)
   int v59; // [rsp+68h] [rbp-90h]
   __int64 *v60; // [rsp+70h] [rbp-88h]
   struct tagBWL *v61; // [rsp+78h] [rbp-80h]
-  __int128 v62; // [rsp+80h] [rbp-78h] BYREF
+  tagRECT v62; // [rsp+80h] [rbp-78h] BYREF
   __int64 v63; // [rsp+90h] [rbp-68h]
   __int128 v64; // [rsp+98h] [rbp-60h] BYREF
   __int64 v65; // [rsp+A8h] [rbp-50h]
@@ -104,7 +104,7 @@ __int64 __fastcall xxxArrangeIconicWindows(struct tagWND **a1)
   v58 = IsTrayWindow(a1[14], 1);
   v4 = *(_DWORD *)(gpsi + 2084LL);
   v5 = *(_DWORD *)(gpsi + 2088LL);
-  InternalGetRealClientRect((const struct tagWND *)a1, (__int64)&v62, 1, 0LL, 1);
+  InternalGetRealClientRect((const struct tagWND *)a1, &v62, 1, 0LL, 1);
   v63 = HMValidateHandleNoSecure(ghwndSwitch, 1);
   v60 = (__int64 *)((char *)v61 + 32);
   v6 = (_QWORD *)((char *)v61 + 32);
@@ -115,8 +115,8 @@ LABEL_116:
     FreeHwndList(v3);
     return 0LL;
   }
-  v8 = HIDWORD(v62);
-  v9 = DWORD2(v62);
+  bottom = v62.bottom;
+  right = v62.right;
   v10 = v63;
   do
   {
@@ -157,7 +157,7 @@ LABEL_10:
     ScreenToClient((__int64)a1, v15);
     if ( (*(_DWORD *)(gpsi + 2120LL) & 0xFFFFFFF7) < 2 )
     {
-      *(_DWORD *)(v20 + 36) = (v8 + v5 / 2 - *(_DWORD *)(v20 + 36)) % v5 - (v5 / 2 - *(_DWORD *)(v20 + 36));
+      *(_DWORD *)(v20 + 36) = (bottom + v5 / 2 - *(_DWORD *)(v20 + 36)) % v5 - (v5 / 2 - *(_DWORD *)(v20 + 36));
     }
     else if ( (*(_DWORD *)(gpsi + 2120LL) & 0xFFFFFFF7) == 2 || (*(_DWORD *)(gpsi + 2120LL) & 0xFFFFFFF7) == 3 )
     {
@@ -178,7 +178,7 @@ LABEL_10:
             goto LABEL_11;
           }
 LABEL_22:
-          *v21 = (v9 + v4 / 2 - *v21) % v4 - (v4 / 2 - *v21);
+          *v21 = (right + v4 / 2 - *v21) % v4 - (v4 / 2 - *v21);
           goto LABEL_11;
         }
       }
@@ -199,12 +199,12 @@ LABEL_11:
     v22 = *(_DWORD *)(gpsi + 2120LL);
     if ( (v22 & 1) != 0 )
     {
-      v16 = v9 - v4;
+      v16 = right - v4;
       v69 = -v4;
     }
     else
     {
-      v16 = v62 + *(_DWORD *)(gpsi + 2084LL) - *(_DWORD *)(gpsi + 2124LL);
+      v16 = v62.left + *(_DWORD *)(gpsi + 2084LL) - *(_DWORD *)(gpsi + 2124LL);
       v69 = v4;
     }
     LODWORD(v55) = v16;
@@ -213,26 +213,26 @@ LABEL_11:
     if ( (v22 & 2) != 0 )
     {
       v57 = v5;
-      v56 = DWORD1(v62) + *(_DWORD *)(gpsi + 2088LL) - *(_DWORD *)(gpsi + 2128LL);
+      v56 = v62.top + *(_DWORD *)(gpsi + 2088LL) - *(_DWORD *)(gpsi + 2128LL);
       v19 = v56;
       HIDWORD(v55) = v56;
     }
     else
     {
-      v56 = v8 - v5;
-      v19 = v8 - v5;
-      HIDWORD(v55) = v8 - v5;
+      v56 = bottom - v5;
+      v19 = bottom - v5;
+      HIDWORD(v55) = bottom - v5;
       v57 = -v5;
     }
     if ( (v22 & 4) != 0 )
     {
       v67 = 0;
-      v23 = v8 / v5;
+      v23 = bottom / v5;
     }
     else
     {
       v67 = 1;
-      v23 = v9 / v4;
+      v23 = right / v4;
     }
     v24 = (__int64 *)((char *)v61 + 32);
     v18 = v23;

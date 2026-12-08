@@ -17,10 +17,10 @@ __int64 __fastcall MiRevertPrivateZeroFault(__int64 a1)
   ULONG_PTR v4; // rdi
   __int64 v5; // rax
   __int64 v7[3]; // [rsp+20h] [rbp-18h] BYREF
-  unsigned int v8; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 40);
-  v8 = 0;
+  v8.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
   {
     do

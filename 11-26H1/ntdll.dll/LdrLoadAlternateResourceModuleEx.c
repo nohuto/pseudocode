@@ -89,7 +89,7 @@ NTSTATUS LdrLoadAlternateResourceModuleEx(
   __int64 v48; // rdx
   _DWORD *RcConfig; // rax
   NTSTATUS OverlayFilePathUsingChecksum; // eax
-  const wchar_t *v51; // rcx
+  wchar_t *v51; // rcx
   size_t v52; // rax
   _BYTE *v53; // rcx
   __int64 v54; // rdx
@@ -160,7 +160,7 @@ NTSTATUS LdrLoadAlternateResourceModuleEx(
   ULONG_PTR ReturnLength; // [rsp+E0h] [rbp-A58h] BYREF
   wchar_t *v120; // [rsp+E8h] [rbp-A50h] BYREF
   int v121; // [rsp+F0h] [rbp-A48h]
-  __int128 v122; // [rsp+F8h] [rbp-A40h] BYREF
+  _UNICODE_STRING v122; // [rsp+F8h] [rbp-A40h] BYREF
   wchar_t *v123; // [rsp+108h] [rbp-A30h]
   PVOID v124; // [rsp+110h] [rbp-A28h]
   PCUNICODE_STRING v125; // [rsp+118h] [rbp-A20h] BYREF
@@ -572,7 +572,7 @@ LABEL_185:
   }
   if ( v11 )
   {
-    RtlActivateActivationContextUnsafeFast((__int64)v131, v11);
+    RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v131, v11);
   }
   v40 = LdrpQuerySxSMUIFile(&StringToFind, v7, &v127, &v126, &v125);
   Stringc = v40;
@@ -751,13 +751,7 @@ LABEL_108:
       }
       LdrpTraceLoadMUIDll(&Destination.Length, *v84);
     }
-    v39 = LdrpMapResourceFile(
-            (__int64)DllHandle,
-            (__int128 *)&Destination,
-            v103,
-            &Handle,
-            &BaseAddressa,
-            (ULONG_PTR *)&Config);
+    v39 = LdrpMapResourceFile((__int64)DllHandle, &Destination, v103, &Handle, &BaseAddressa, (ULONG_PTR *)&Config);
     v87 = v39;
     if ( v39 >= 0 )
     {
@@ -835,7 +829,7 @@ LABEL_114:
           }
           v39 = LdrpMapResourceFile(
                   (__int64)DllHandle,
-                  (__int128 *)&Destination,
+                  &Destination,
                   v103,
                   &Handle,
                   &BaseAddressa,
@@ -890,7 +884,7 @@ LABEL_130:
   if ( OverlayFilePathUsingChecksum != STATUS_BUFFER_TOO_SMALL )
   {
 LABEL_87:
-    v51 = (const wchar_t *)v118;
+    v51 = (wchar_t *)v118;
     goto LABEL_88;
   }
   v79 = (wchar_t *)RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 8u, Sizea);
@@ -913,8 +907,8 @@ LABEL_88:
   {
     goto LABEL_108;
   }
-  *(_QWORD *)&v122 = 0LL;
-  *((_QWORD *)&v122 + 1) = v51;
+  *(_QWORD *)&v122.Length = 0LL;
+  v122.Buffer = v51;
   if ( v51 )
   {
     v52 = wcslen(v51);
@@ -922,8 +916,8 @@ LABEL_88:
     {
       goto LABEL_108;
     }
-    LOWORD(v122) = 2 * v52;
-    WORD1(v122) = 2 * v52 + 2;
+    v122.Length = 2 * v52;
+    v122.MaximumLength = 2 * v52 + 2;
   }
   Handle = 0LL;
   BaseAddressa = 0LL;
@@ -947,7 +941,7 @@ LABEL_88:
     {
       v85 = (_BYTE *)(&SharedUserData + 900);
     }
-    LdrpTraceLoadMUIDll((unsigned __int16 *)&v122, *v85);
+    LdrpTraceLoadMUIDll(&v122.Length, *v85);
   }
   v39 = LdrpMapResourceFile((__int64)DllHandle, &v122, v103, &Handle, &BaseAddressa, &v117);
   v87 = v39;
@@ -974,7 +968,7 @@ LABEL_106:
     NtClose(Handle);
     v39 = -1073020926;
 LABEL_107:
-    LdrpLogMapAndVerifyResourceFileFailure(v39, (unsigned __int16 *)&v122, v103, Flags, &LocaleName.Length);
+    LdrpLogMapAndVerifyResourceFileFailure(v39, &v122.Length, v103, Flags, &LocaleName.Length);
     goto LABEL_108;
   }
   v108 = (size_t)LdrpGetRcConfig((__int64)DllHandle, v54, 0, 1);
@@ -999,7 +993,7 @@ LABEL_100:
   v110 = v59 == 0;
   if ( v59 )
   {
-    LdrpLogVerifyAlternateResourceModuleWithServiceChecksumFailure((unsigned __int16 *)&v122, v58, v56 + 28);
+    LdrpLogVerifyAlternateResourceModuleWithServiceChecksumFailure(&v122.Length, v58, v56 + 28);
     v56 = (ULONG_PTR)Config;
     if ( !v110 )
     {

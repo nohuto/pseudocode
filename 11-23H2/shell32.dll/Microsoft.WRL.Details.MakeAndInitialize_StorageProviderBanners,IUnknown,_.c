@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<StorageProviderBan
   __int64 v4; // r8
   int *v5; // r9
   __int64 v6; // rbx
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
   volatile int *v9; // rdx
   void *v10; // [rsp+30h] [rbp+8h] BYREF
   __int64 v11; // [rsp+38h] [rbp+10h]

@@ -40,7 +40,7 @@ NTSTATUS TpAllocTimer(
                  (__int64)Heap,
                  0,
                  (__int64)Context,
-                 (__int64)CallbackEnviron,
+                 CallbackEnviron,
                  (__int64)TppTimerpCleanupGroupMemberVFuncs,
                  (__int64)&TppTimerpTaskVFuncs);
       if ( result >= 0 )

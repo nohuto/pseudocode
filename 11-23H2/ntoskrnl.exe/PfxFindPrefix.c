@@ -38,7 +38,7 @@ LABEL_12:
         goto LABEL_12;
       }
       p_LeftChild = (PREFIX_TABLE_ENTRY *)&j[-1].LeftChild;
-      v8 = CompareNamesCaseSensitive((unsigned __int16 *)j[1].Parent, &FullName->Length);
+      v8 = CompareNamesCaseSensitive(j[1].Parent, &FullName->Length);
       if ( v8 != 3 )
       {
         break;

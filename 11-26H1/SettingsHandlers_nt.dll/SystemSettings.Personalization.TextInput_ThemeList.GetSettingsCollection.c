@@ -43,10 +43,10 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_ThemeList::GetSett
   {
     v22 = 0LL;
     IsAppLightTheme = SystemSettings::Personalization::IsAppLightTheme(v3, v2, v4, v5);
-    v9 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight;
+    v9 = SystemSettings::Personalization::preBakedTextInputThemeListLight;
     if ( !IsAppLightTheme )
     {
-      v9 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark;
+      v9 = SystemSettings::Personalization::preBakedTextInputThemeListDark;
     }
     v19[0] = *(_OWORD *)&v9[i];
     v19[1] = *(_OWORD *)&v9[i + 16];

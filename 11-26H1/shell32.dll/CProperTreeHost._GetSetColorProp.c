@@ -27,7 +27,7 @@ void __fastcall CProperTreeHost::_GetSetColorProp(
   const char *v11; // [rsp+48h] [rbp-11h]
   const char *v12; // [rsp+50h] [rbp-9h]
   __int16 v13; // [rsp+58h] [rbp-1h]
-  _QWORD v14[4]; // [rsp+60h] [rbp+7h] BYREF
+  struct DiagnosticsInfo v14[4]; // [rsp+60h] [rbp+7h] BYREF
   struct DiagnosticsInfo v15; // [rsp+80h] [rbp+27h] BYREF
   enum VPCOLORFLAGS v16; // [rsp+88h] [rbp+2Fh] BYREF
   _UNKNOWN *retaddr; // [rsp+B8h] [rbp+5Fh]

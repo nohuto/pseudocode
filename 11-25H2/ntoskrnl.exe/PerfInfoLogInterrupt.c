@@ -10,7 +10,7 @@
  *     EtwpLogKernelEvent
  */
 
-void __fastcall PerfInfoLogInterrupt(__int64 a1, int a2, __int64 a3)
+void __fastcall PerfInfoLogInterrupt(struct _KINTERRUPT *a1, int a2, __int64 a3)
 {
   int v4; // r9d
   __int16 v5; // di
@@ -19,38 +19,38 @@ void __fastcall PerfInfoLogInterrupt(__int64 a1, int a2, __int64 a3)
   __int64 v8; // rcx
   __int64 v9; // rax
   __int64 v10; // rax
-  __int64 v11; // [rsp+30h] [rbp-48h] BYREF
+  void *MessageServiceRoutine; // [rsp+30h] [rbp-48h] BYREF
   int v12; // [rsp+38h] [rbp-40h]
-  int v13; // [rsp+3Ch] [rbp-3Ch]
+  unsigned int MessageIndex; // [rsp+3Ch] [rbp-3Ch]
   _QWORD v14[3]; // [rsp+48h] [rbp-30h] BYREF
   int v15; // [rsp+60h] [rbp-18h]
   int i; // [rsp+64h] [rbp-14h]
 
-  v13 = 0;
-  if ( *(_BYTE *)(a1 + 93) )
+  MessageIndex = 0;
+  if ( a1->SynchronizeIrql )
   {
-    if ( *(_QWORD *)(a1 + 32) )
+    if ( a1->MessageServiceRoutine )
     {
-      v11 = *(_QWORD *)(a1 + 32);
+      MessageServiceRoutine = a1->MessageServiceRoutine;
       v5 = 3890;
       v4 = 16;
-      v13 = *(_DWORD *)(a1 + 40);
+      MessageIndex = a1->MessageIndex;
     }
     else
     {
       v5 = 3907;
-      v11 = *(_QWORD *)(a1 + 24);
+      MessageServiceRoutine = a1->ServiceRoutine;
       v4 = 12;
     }
   }
   else
   {
     v4 = 12;
-    v11 = *(_QWORD *)(a1 + 24);
+    MessageServiceRoutine = a1->ServiceRoutine;
     v5 = 3935;
   }
   v12 = a2;
-  v14[2] = &v11;
+  v14[2] = &MessageServiceRoutine;
   v15 = v4;
   v6 = *(_DWORD *)(EtwpHostSiloState + 4520);
   v7 = !_BitScanForward((unsigned int *)&v8, v6);

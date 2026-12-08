@@ -40,7 +40,9 @@ NTSTATUS __fastcall PciDevice_Start(PVOID Tag, __int64 a2, __int64 a3)
     else
     {
       *(_BYTE *)(*((_QWORD *)Tag + 23) + 3LL) |= 1u;
-      PciGetDriverProxyEndpoint(&WorkerRoutine, (__int64)PciDeviceStartWorker);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&WorkerRoutine,
+        (__int64)PciDeviceStartWorker);
       IoQueueWorkItem(v7, WorkerRoutine, CriticalWorkQueue, (PVOID)(a3 + 96));
       return STATUS_PENDING;
     }

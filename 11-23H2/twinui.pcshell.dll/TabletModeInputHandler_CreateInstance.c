@@ -18,7 +18,7 @@ __int64 __fastcall TabletModeInputHandler_CreateInstance(int a1, __int64 a2, __i
   int v6; // ebx
   unsigned __int64 v7; // r9
   __int64 v8; // rdx
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   volatile int *v10; // rcx
   volatile int *v11; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]

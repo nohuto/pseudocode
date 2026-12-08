@@ -21,7 +21,7 @@ void __fastcall CViewGroup::~CViewGroup(CViewGroup *this)
   {
     CListViewHost::Release(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   v3 = *((_QWORD *)this + 7);
   *((_QWORD *)this + 7) = 0LL;
   if ( v3 )

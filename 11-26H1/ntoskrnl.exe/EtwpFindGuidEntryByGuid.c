@@ -18,73 +18,74 @@
  *     KeLeaveCriticalRegionThread
  */
 
-_QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, _DWORD *a2, unsigned int a3)
+_QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, GUID *a2, unsigned int a3)
 {
-  _QWORD *v3; // r14
-  __int64 v5; // rcx
+  struct _KLOCK_ENTRIES *v3; // r9
+  _QWORD *v4; // r14
+  __int64 v6; // rcx
   struct _KTHREAD *CurrentThread; // rax
-  _QWORD **v7; // rdi
-  volatile signed __int64 *v8; // rbp
-  void *v9; // rdx
-  AutoBoost *v10; // rsi
+  _QWORD **v8; // rdi
+  unsigned __int64 *v9; // rbp
+  void *v10; // rdx
+  AutoBoost *v11; // rsi
   _QWORD *i; // rdx
-  __int64 v12; // rax
+  __int64 v13; // rax
   signed __int64 j; // r8
-  signed __int64 v14; // rax
+  signed __int64 v15; // rax
 
-  v3 = 0LL;
-  v5 = 56LL * ((*a2 ^ a2[1] ^ a2[2] ^ a2[3]) & 0x3F) + a1;
+  v4 = 0LL;
+  v6 = 56LL * ((a2->Data1 ^ *(_DWORD *)&a2->Data2 ^ *(_DWORD *)a2->Data4 ^ *(_DWORD *)&a2->Data4[4]) & 0x3F) + a1;
   CurrentThread = KeGetCurrentThread();
-  v7 = (_QWORD **)(v5 + 16 * (a3 + 45LL));
+  v8 = (_QWORD **)(v6 + 16 * (a3 + 45LL));
   --CurrentThread->KernelApcDisable;
-  v8 = (volatile signed __int64 *)(v5 + 768);
-  v10 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v5 + 768), 0LL);
-  if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
+  v9 = (unsigned __int64 *)(v6 + 768);
+  v11 = (AutoBoost *)KeAbPreAcquire(v6 + 768, 0LL, 0LL, v3);
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v9, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v8, 0LL, v10, v8);
+    ExfAcquirePushLockSharedEx(v9, 0, v11, (struct _KLOCK_ENTRIES *)v9);
   }
-  if ( v10 )
+  if ( v11 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v10, v9);
+      AutoBoost::KiAbpPostAcquire(v11, v10);
     }
     else
     {
-      *((_BYTE *)v10 + 10) = 1;
+      *((_BYTE *)v11 + 10) = 1;
     }
   }
-  for ( i = *v7; i != v7; i = (_QWORD *)*i )
+  for ( i = *v8; i != v8; i = (_QWORD *)*i )
   {
-    v12 = *(_QWORD *)a2 - i[5];
-    if ( *(_QWORD *)a2 == i[5] )
+    v13 = *(_QWORD *)&a2->Data1 - i[5];
+    if ( *(_QWORD *)&a2->Data1 == i[5] )
     {
-      v12 = *((_QWORD *)a2 + 1) - i[6];
+      v13 = *(_QWORD *)a2->Data4 - i[6];
     }
-    if ( !v12 )
+    if ( !v13 )
     {
       _m_prefetchw(i + 4);
-      for ( j = i[4]; j; j = v14 )
+      for ( j = i[4]; j; j = v15 )
       {
-        v14 = _InterlockedCompareExchange64(i + 4, j + 1, j);
-        if ( j == v14 )
+        v15 = _InterlockedCompareExchange64(i + 4, j + 1, j);
+        if ( j == v15 )
         {
           if ( j < 0 )
           {
             KeBugCheckEx(0x11Du, 9uLL, (ULONG_PTR)i, 0LL, 0LL);
           }
-          v3 = i;
+          v4 = i;
           goto LABEL_18;
         }
       }
     }
   }
 LABEL_18:
-  if ( _InterlockedCompareExchange64(v8, 0LL, 17LL) != 17 )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v9, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v8);
+    ExfReleasePushLockShared(v9);
   }
-  KeAbPostRelease((ULONG_PTR)v8);
+  KeAbPostRelease((ULONG_PTR)v9);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-  return v3;
+  return v4;
 }

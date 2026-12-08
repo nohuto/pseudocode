@@ -31,7 +31,7 @@
 // Hidden C++ exception states: #wind=7 #try_helpers=1
 __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
         __int64 a1,
-        __int64 a2,
+        struct IPropertyStore *a2,
         struct IPropertyStore *a3,
         struct IPropertyStore *a4,
         int a5)
@@ -112,7 +112,7 @@ __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
   if ( (a5 & 1) != 0 )
   {
     memset(&pvar, 0, sizeof(pvar));
-    v8 = (*(__int64 (__fastcall **)(__int64, const PROPERTYKEY *, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(
+    v8 = ((__int64 (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))a2->lpVtbl->GetValue)(
            a2,
            &PKEY_ItemNameDisplay,
            &pvar);
@@ -152,7 +152,10 @@ __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
   if ( (a5 & 2) != 0 )
   {
     memset(&pvar, 0, sizeof(pvar));
-    v14 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(a2, &PKEY_FX_Author, &pvar);
+    v14 = ((__int64 (__fastcall *)(struct IPropertyStore *, void *, PROPVARIANT *))a2->lpVtbl->GetValue)(
+            a2,
+            &PKEY_FX_Author,
+            &pvar);
     v15 = v14;
     if ( v14 < 0 )
     {
@@ -184,7 +187,7 @@ __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
   if ( (a5 & 4) != 0 )
   {
     memset(&pvar, 0, sizeof(pvar));
-    v18 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(
+    v18 = ((__int64 (__fastcall *)(struct IPropertyStore *, void *, PROPVARIANT *))a2->lpVtbl->GetValue)(
             a2,
             &PKEY_FX_VersionMajor,
             &pvar);
@@ -205,7 +208,7 @@ __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
     }
     PropVariantClear(&pvar);
     memset(&pvar, 0, sizeof(pvar));
-    v20 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(
+    v20 = ((__int64 (__fastcall *)(struct IPropertyStore *, void *, PROPVARIANT *))a2->lpVtbl->GetValue)(
             a2,
             &PKEY_FX_VersionMinor,
             &pvar);
@@ -229,7 +232,7 @@ __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
   if ( (a5 & 8) != 0 )
   {
     memset(&pvar, 0, sizeof(pvar));
-    v22 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(
+    v22 = ((__int64 (__fastcall *)(struct IPropertyStore *, void *, PROPVARIANT *))a2->lpVtbl->GetValue)(
             a2,
             &PKEY_FX_SupportAppLauncher,
             &pvar);
@@ -264,7 +267,7 @@ __int64 __fastcall EffectPackConfiguration::ReadConfiguration(
   if ( (a5 & 0x10) != 0 )
   {
     memset(&pvar, 0, sizeof(pvar));
-    v26 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(
+    v26 = ((__int64 (__fastcall *)(struct IPropertyStore *, void *, PROPVARIANT *))a2->lpVtbl->GetValue)(
             a2,
             &PKEY_FX_Settings_UserInterfaceClsid,
             &pvar);

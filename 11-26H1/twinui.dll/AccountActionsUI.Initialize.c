@@ -40,14 +40,14 @@ __int64 __fastcall AccountActionsUI::Initialize(
   result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              (LPVOID *)(a1 + 224),
              (__int64)a6,
-             0xFFFFFFFFFFFFFFFFuLL);
+             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( (int)result >= 0 )
   {
     v13 = a7;
     result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                (LPVOID *)(a1 + 248),
                (__int64)a7,
-               0xFFFFFFFFFFFFFFFFuLL);
+               (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( (int)result >= 0 )
     {
       *(_DWORD *)(a1 + 288) = a5;
@@ -63,7 +63,7 @@ __int64 __fastcall AccountActionsUI::Initialize(
         if ( (_DWORD)result == -2147024875 )
         {
           result = CDUIResourceManager::InitThread(
-                     (__int64)&g_AccountActionsDUIResourceManager,
+                     (__int64)g_AccountActionsDUIResourceManager,
                      *(_DWORD *)(a1 + 212),
                      *(_BYTE *)(a1 + 216) & 2);
           *(_DWORD *)(a1 + 208) = result;
@@ -76,7 +76,7 @@ __int64 __fastcall AccountActionsUI::Initialize(
             result = DirectUI::Element::Initialize(a1, 0LL, 0LL, 0LL);
             if ( (int)result >= 0 )
             {
-              ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)&g_AccountActionsDUIResourceManager);
+              ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)g_AccountActionsDUIResourceManager);
               if ( ParserForThread )
               {
                 v19 = 0LL;

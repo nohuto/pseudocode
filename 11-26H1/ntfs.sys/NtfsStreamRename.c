@@ -310,7 +310,7 @@ LABEL_54:
                 NtfsRenameAttributePriv(a1, a4, v10, (_WORD)v31 == 0, *(_WORD *)(a4 + 460));
                 NtfsPostUsnChangeWithOverrideOption(a1, a3, 0x200000, 0, 0LL, 0LL, 0LL);
                 NtfsCheckpointCurrentTransaction(a1);
-                NtfsUpdateFileTimestampsForModification(a2, a3, a5);
+                NtfsUpdateFileTimestampsForModification((PFILE_OBJECT)a2, a3, a5);
                 if ( !(_WORD)v31 || !v21 )
                 {
                   NtfsUpdateDefaultDataScb(a4, v10);

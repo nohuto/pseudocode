@@ -90,7 +90,7 @@ __int64 __fastcall DrvUpdateGraphicsDeviceList(__int64 a1, __int64 a2, __int64 a
   _DEVICE_OBJECT *v53; // rcx
   __int64 v54; // rdx
   __int64 v55; // rcx
-  __int64 UserSessionState; // rax
+  __int64 v56; // rax
   __int64 v57; // rax
   _DEVICE_OBJECT *v58; // rbx
   __int64 v59; // r8
@@ -441,8 +441,8 @@ LABEL_43:
               WdLogSingleEntry0(1LL);
               WdLogGlobalForLineNumber = 9720;
             }
-            UserSessionState = W32GetUserSessionState(v55, v54);
-            if ( *(_QWORD *)(UserSessionState + 56272) == *((_QWORD *)&v110 + 1) )
+            v56 = *(_QWORD *)(W32GetUserSessionState(v55, v54) + 56272);
+            if ( v56 == *((_QWORD *)&v110 + 1) )
             {
               v57 = *((_QWORD *)&v109 + 1);
               if ( *((_QWORD *)&v109 + 1) )

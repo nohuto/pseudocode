@@ -20,7 +20,7 @@ __int64 __fastcall PspQueryJobHierarchyProcessIdList(_DWORD *Object, _DWORD *a2,
 
   v15 = 0;
   CurrentThread = KeGetCurrentThread();
-  PspLockJobShared((__int64)Object, (__int64)CurrentThread);
+  PspLockJobShared((_EJOB *)Object, CurrentThread);
   v11 = (__int64)(a2 + 2);
   v12 = a3 - 8;
   v13 = 0;
@@ -38,6 +38,6 @@ __int64 __fastcall PspQueryJobHierarchyProcessIdList(_DWORD *Object, _DWORD *a2,
     *a2 = Object[54];
     a2[1] = v13;
   }
-  PspUnlockJob((__int64)Object, (__int64)CurrentThread);
+  PspUnlockJob((__int64)Object, CurrentThread);
   return v9;
 }

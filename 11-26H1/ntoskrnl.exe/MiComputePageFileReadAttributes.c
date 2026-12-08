@@ -12,7 +12,7 @@
 __int64 __fastcall MiComputePageFileReadAttributes(__int64 a1, unsigned __int64 *a2)
 {
   unsigned int v2; // edi
-  __int64 v4; // r10
+  unsigned __int64 *v4; // r10
   __int64 v5; // r15
   unsigned __int64 v6; // rsi
   unsigned __int64 v7; // rcx
@@ -33,7 +33,7 @@ __int64 __fastcall MiComputePageFileReadAttributes(__int64 a1, unsigned __int64 
   *(_DWORD *)(a1 + 64) = 2;
   v2 = 16;
   *(_DWORD *)(a1 + 76) = 16;
-  v4 = (__int64)a2;
+  v4 = a2;
   *(_DWORD *)(a1 + 80) = 1;
   v5 = *(_QWORD *)(a1 + 32);
   v6 = *a2;
@@ -58,9 +58,9 @@ __int64 __fastcall MiComputePageFileReadAttributes(__int64 a1, unsigned __int64 
       *(_DWORD *)(a1 + 76) = 1;
     }
   }
-  v9 = (__int64 *)(v4 + 88);
+  v9 = (__int64 *)(v4 + 11);
   *(_DWORD *)(a1 + 72) = (v8 >> 5) & 0x1F;
-  *(_DWORD *)(a1 + 60) = MiComputeFaultNode(v4, 0LL, (struct _LIST_ENTRY **)(v4 + 88));
+  *(_DWORD *)(a1 + 60) = MiComputeFaultNode((__int64)v4, 0LL, (struct _LIST_ENTRY **)v4 + 11);
   if ( *v9 && (*(unsigned int *)(*v9 + 52) | ((unsigned __int64)*(unsigned __int8 *)(*v9 + 34) << 32)) == 0x7FFFFFFFELL )
   {
     *(_BYTE *)(a1 + 68) |= 0x80u;

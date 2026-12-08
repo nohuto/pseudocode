@@ -225,7 +225,7 @@ void __fastcall JsonGameMruManager::SerializeToJsonFile(__int64 a1, char a2)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xEF,
-      (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
+      (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
       v3);
   }
 }

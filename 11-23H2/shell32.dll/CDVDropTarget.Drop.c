@@ -139,7 +139,7 @@ __int64 __fastcall CDVDropTarget::Drop(
     (int *)&v18,
     (int *)a5,
     (int *)&v22,
-    (int *)&v23,
+    &v23,
     &v23.y,
     (__int64 *)this + 1);
   CDVDropTarget::DragLeave(this);

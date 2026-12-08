@@ -109,7 +109,7 @@ void __fastcall TxfInitializeRootDirScb(_DWORD *a1, __int64 a2, LARGE_INTEGER *a
       0,
       0LL,
       0LL,
-      (_OWORD *)(v10 + 656));
+      (UNICODE_STRING *)(v10 + 656));
   }
   if ( a1[7] )
   {

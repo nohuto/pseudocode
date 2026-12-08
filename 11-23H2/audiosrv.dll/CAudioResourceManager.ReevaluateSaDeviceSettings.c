@@ -92,16 +92,16 @@ void __fastcall CAudioResourceManager::ReevaluateSaDeviceSettings(
          0LL,
          0LL,
          &v42);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     if ( *((_QWORD *)v3 + 3) >= 8uLL )
     {
       v3 = *(char **)v3;
     }
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x17u,
       (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids,
       (const wchar_t *)v3);
@@ -117,11 +117,11 @@ void __fastcall CAudioResourceManager::ReevaluateSaDeviceSettings(
       v37 = 0LL;
       v38 = 0LL;
       v8 = (*(__int64 (__fastcall **)(_QWORD, __int128 *))(**((_QWORD **)a2 + 13) + 88LL))(*((_QWORD *)a2 + 13), &v37);
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, v7, (__int64)(*((_QWORD *)&v37 + 1) - v37) >> 3);
+        WPP_SF_P(WPP_GLOBAL_Control->Logger, 0x18u, v7, (__int64)(*((_QWORD *)&v37 + 1) - v37) >> 3);
       }
       if ( v8 < 0 )
       {

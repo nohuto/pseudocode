@@ -106,7 +106,7 @@ void __fastcall NtfsDeleteUsnSpecial(__int64 a1, __int64 a2)
     v23 = NtfsIterateMft(
             a1,
             *(_QWORD *)(a1 + 96),
-            (__int64 *)a2,
+            (_LIST_ENTRY *)a2,
             0,
             (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsDeleteUsnWorker,
             a2);

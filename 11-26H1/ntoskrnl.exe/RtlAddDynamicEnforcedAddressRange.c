@@ -31,7 +31,7 @@ __int64 __fastcall RtlAddDynamicEnforcedAddressRange(__int64 *a1, __int64 a2, __
   if ( !*a1 )
   {
 LABEL_7:
-    RtlAvlInsertNodeEx(a1, (unsigned __int64)v10, v9, v7);
+    RtlAvlInsertNodeEx((LIST_ENTRY *)a1, (unsigned __int64)v10, v9, v7);
     return 0LL;
   }
   while ( 1 )

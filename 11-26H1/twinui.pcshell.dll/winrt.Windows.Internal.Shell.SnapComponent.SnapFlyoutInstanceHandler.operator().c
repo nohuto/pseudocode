@@ -11,9 +11,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-signed int *__fastcall winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::operator()(
+signed int *winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::operator()(
         __int64 *a1,
-        __int64 *a2)
+        __int64 *a2,
+        ...)
 {
   __int64 v2; // rcx
   __int64 v3; // rdx

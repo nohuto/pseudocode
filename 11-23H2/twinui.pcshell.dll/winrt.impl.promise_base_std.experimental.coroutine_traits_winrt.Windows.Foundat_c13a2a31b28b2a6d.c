@@ -11,13 +11,13 @@ winrt::Windows::Foundation::IUnknown *__fastcall winrt::impl::promise_base<std::
         __int64 a1,
         winrt::Windows::Foundation::IUnknown *a2)
 {
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = a1 + 16;
+  v4.Ptr = (PVOID)(a1 + 16);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     a2,
     &v4);
-  v4 = 0LL;
+  v4.Ptr = 0LL;
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v4);
   return a2;
 }

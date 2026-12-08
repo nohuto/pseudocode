@@ -19,7 +19,7 @@ struct _NET_BUFFER_LIST *__fastcall ndisXlateReturnPacketToNetBufferList(struct 
   NdisPacketOobOffset = a1->Private.NdisPacketOobOffset;
   v3 = *(struct _NET_BUFFER_LIST **)((char *)&a1[1].Private.Head + NdisPacketOobOffset);
   *(_MDL **)((char *)&a1[1].Private.Head + NdisPacketOobOffset) = 0LL;
-  ndisCopyPacketInfoToNBL((__int64)a1, (__int64)v3, 3);
+  ndisCopyPacketInfoToNBL((__int64)a1, v3, 3);
   if ( (a1->Private.Flags & 0x4000) != 0 )
   {
     if ( *(int *)ndisNblTrackerMode >= 3 )

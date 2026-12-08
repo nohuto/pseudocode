@@ -34,93 +34,98 @@ __int64 __fastcall GreRealizePalette(__int64 a1)
   __int64 v6; // rcx
   __int64 v7; // rsi
   unsigned int v8; // ebx
+  __int64 v10; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  int v11; // eax
-  _DWORD *v12; // rdx
-  __int64 v13; // rax
-  __int64 v14; // rcx
-  _QWORD *v15; // rax
-  void *v16; // rcx
-  _DWORD *v17; // rcx
-  unsigned int v18; // eax
-  __int64 v19; // rcx
-  __int64 v20; // rax
-  __int64 v21; // rcx
-  __int64 v22; // rax
-  __int64 v23; // rbx
-  __int64 v24; // rdx
-  int v25; // eax
-  _DWORD *v26; // rdx
-  __int64 v27; // rax
-  __int64 v28; // rcx
-  _QWORD *v29; // r8
-  void *v30; // rcx
-  _DWORD *v31; // rcx
+  int v12; // eax
+  _DWORD *v13; // rdx
+  __int64 v14; // rax
+  __int64 v15; // rcx
+  _QWORD *v16; // rax
+  void *v17; // rcx
+  _DWORD *v18; // rcx
+  unsigned int v19; // eax
+  __int64 v20; // rcx
+  __int64 v21; // rax
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  __int64 v24; // rbx
+  __int64 v25; // rdx
+  int v26; // eax
+  _DWORD *v27; // rdx
+  __int64 v28; // rax
+  __int64 v29; // rcx
+  _QWORD *v30; // r8
+  void *v31; // rcx
+  _DWORD *v32; // rcx
   __int64 matched; // rax
-  void (__fastcall *v33)(_QWORD, __int64 *, _QWORD, _QWORD, _DWORD); // rax
-  _DWORD *v34; // r8
-  unsigned int v35; // r9d
-  __int64 v36; // [rsp+20h] [rbp-E0h]
-  __int64 v37; // [rsp+28h] [rbp-D8h]
-  __int64 v38; // [rsp+30h] [rbp-D0h]
-  __int64 v39; // [rsp+38h] [rbp-C8h]
-  __int64 v40; // [rsp+40h] [rbp-C0h]
-  __int64 *v41; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v42; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v43; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v44; // [rsp+68h] [rbp-98h] BYREF
-  int v45; // [rsp+70h] [rbp-90h]
-  __int64 v46; // [rsp+78h] [rbp-88h] BYREF
-  __int64 v47; // [rsp+80h] [rbp-80h] BYREF
-  _BYTE v48[8]; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v49; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v50[32]; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v51; // [rsp+C0h] [rbp-40h]
-  __int64 v52; // [rsp+C8h] [rbp-38h]
-  char v53; // [rsp+E0h] [rbp-20h]
-  struct DC *v54[14]; // [rsp+F0h] [rbp-10h] BYREF
-  _BYTE v55[192]; // [rsp+160h] [rbp+60h] BYREF
-  int v56; // [rsp+238h] [rbp+138h] BYREF
-  int v57; // [rsp+240h] [rbp+140h] BYREF
-  __int64 v58; // [rsp+248h] [rbp+148h] BYREF
+  void (__fastcall *v34)(_QWORD, __int64 *, _QWORD, _QWORD, _DWORD); // rax
+  _DWORD *v35; // r8
+  unsigned int v36; // r9d
+  __int64 v37; // [rsp+20h] [rbp-E0h]
+  __int64 v38; // [rsp+28h] [rbp-D8h]
+  __int64 v39; // [rsp+30h] [rbp-D0h]
+  __int64 v40; // [rsp+38h] [rbp-C8h]
+  __int64 v41; // [rsp+40h] [rbp-C0h]
+  __int64 *v42; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v43; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 v44; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v45; // [rsp+68h] [rbp-98h] BYREF
+  int v46; // [rsp+70h] [rbp-90h]
+  __int64 v47; // [rsp+78h] [rbp-88h] BYREF
+  __int64 v48; // [rsp+80h] [rbp-80h] BYREF
+  _BYTE v49[8]; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v50; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v51[32]; // [rsp+A0h] [rbp-60h] BYREF
+  __int64 v52; // [rsp+C0h] [rbp-40h]
+  __int64 v53; // [rsp+C8h] [rbp-38h]
+  char v54; // [rsp+E0h] [rbp-20h]
+  struct DC *v55[14]; // [rsp+F0h] [rbp-10h] BYREF
+  _BYTE v56[192]; // [rsp+160h] [rbp+60h] BYREF
+  int v57; // [rsp+238h] [rbp+138h] BYREF
+  int v58; // [rsp+240h] [rbp+140h] BYREF
+  __int64 v59; // [rsp+248h] [rbp+148h] BYREF
 
+  v58 = 0;
   v57 = 0;
-  v56 = 0;
-  APIDCOBJ::APIDCOBJ((APIDCOBJ *)v54, a1);
-  if ( !v54[0] )
+  APIDCOBJ::APIDCOBJ((APIDCOBJ *)v55, a1);
+  if ( !v55[0] )
   {
     goto LABEL_9;
   }
   v2 = Gre::Base::Globals(v1);
-  v43 = *((_QWORD *)v54[0] + 6);
-  v3 = Gre::Base::Globals(v54[0]);
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v49, v3);
-  NEEDGRELOCK::vLock((__int64)v48, (__int64)&v43);
-  v4 = *(_QWORD *)(*((_QWORD *)v54[0] + 6) + 56LL);
+  v44 = *((_QWORD *)v55[0] + 6);
+  v3 = Gre::Base::Globals(v55[0]);
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v50, v3);
+  NEEDGRELOCK::vLock((__int64)v49, (__int64)&v44);
+  v4 = *(_QWORD *)(*((_QWORD *)v55[0] + 6) + 56LL);
   if ( v4 )
   {
-    GreAcquireSemaphoreInternal(*(_QWORD *)(*((_QWORD *)v54[0] + 6) + 56LL));
+    GreAcquireSemaphoreInternal(*(_QWORD *)(*((_QWORD *)v55[0] + 6) + 56LL));
     GrepAcquireLockValidate<4>();
   }
-  DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v55, (struct PDEVOBJ *)&v43);
-  v5 = v43;
-  v6 = *(_QWORD *)(v43 + 1792);
-  v42 = v6;
-  v41 = (__int64 *)*((_QWORD *)v54[0] + 11);
-  v7 = *v41;
-  if ( (*(_DWORD *)(v43 + 2156) & 0x100) != 0 )
+  DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v56, (struct PDEVOBJ *)&v44);
+  v5 = v44;
+  v6 = *(_QWORD *)(v44 + 1792);
+  v43 = v6;
+  v42 = (__int64 *)*((_QWORD *)v55[0] + 11);
+  v7 = *v42;
+  if ( (*(_DWORD *)(v44 + 2156) & 0x100) != 0 )
   {
-    SEMOBJ<13>::SEMOBJ<13>(&v47, v2);
+    SEMOBJ<13>::SEMOBJ<13>(&v48, v2);
     if ( v7 == *((_QWORD *)v2 + 470) )
     {
       goto LABEL_80;
     }
-    if ( *(_DWORD *)(*((_QWORD *)v54[0] + 122) + 208LL) != 1
-      || ((unsigned __int16)v7 | ((unsigned int)v7 >> 8) & 0xFF0000) != ((unsigned __int16)*((_DWORD *)v2 + 940) | (*((_DWORD *)v2 + 940) >> 8) & 0xFF0000) )
+    if ( *(_DWORD *)(*((_QWORD *)v55[0] + 122) + 208LL) != 1 )
     {
       goto LABEL_81;
     }
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+    v10 = (unsigned __int16)*((_DWORD *)v2 + 940) | (*((_DWORD *)v2 + 940) >> 8) & 0xFF0000u;
+    if ( ((unsigned __int16)v7 | ((unsigned int)v7 >> 8) & 0xFF0000) != (_DWORD)v10 )
+    {
+      goto LABEL_81;
+    }
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v10);
     if ( CurrentProcessWin32Process )
     {
       CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
@@ -128,59 +133,59 @@ __int64 __fastcall GreRealizePalette(__int64 a1)
     if ( *((_QWORD *)v2 + 471) == CurrentProcessWin32Process )
     {
 LABEL_80:
-      if ( !(unsigned int)XEPALOBJ::bIsPalDefault((__int64)&v41) )
+      if ( !(unsigned int)XEPALOBJ::bIsPalDefault((__int64)&v42) )
       {
-        v24 = v41[9];
-        if ( !v24 || v24 != v41[10] || (v25 = XEPALOBJ::ulTime((XEPALOBJ *)&v42), *v26 != v25) )
+        v25 = v42[9];
+        if ( !v25 || v25 != v42[10] || (v26 = XEPALOBJ::ulTime((XEPALOBJ *)&v43), *v27 != v26) )
         {
-          SEMOBJ<20>::SEMOBJ<20>((Gre::Base *)&v58);
-          PALDCOBJs::PALDCOBJs((PALDCOBJs *)v50, v2, (HDC)v41[5], v54[0]);
-          if ( v53 )
+          SEMOBJ<20>::SEMOBJ<20>((Gre::Base *)&v59);
+          PALDCOBJs::PALDCOBJs((PALDCOBJs *)v51, v2, (HDC)v42[5], v55[0]);
+          if ( v54 )
           {
-            v27 = v51;
             v28 = v52;
-            while ( v27 != v28 )
+            v29 = v53;
+            while ( v28 != v29 )
             {
-              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v27 + 976LL) + 152LL) |= 0xFu;
-              v27 += 8LL;
+              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v28 + 976LL) + 152LL) |= 0xFu;
+              v28 += 8LL;
             }
-            v29 = v41;
-            v30 = (void *)v41[11];
-            if ( v30 )
+            v30 = v42;
+            v31 = (void *)v42[11];
+            if ( v31 )
             {
-              if ( v30 != (void *)v41[9] )
-              {
-                Win32FreePool(v30);
-                v29 = v41;
-              }
-              v29[11] = 0LL;
-              v29 = v41;
-            }
-            v31 = (_DWORD *)v29[9];
-            if ( v31 && !*v31 )
-            {
-              if ( (_DWORD *)v29[10] != v31 )
+              if ( v31 != (void *)v42[9] )
               {
                 Win32FreePool(v31);
-                v29 = v41;
+                v30 = v42;
               }
-              v29[9] = 0LL;
-              v29 = v41;
+              v30[11] = 0LL;
+              v30 = v42;
             }
-            if ( v29[9] )
+            v32 = (_DWORD *)v30[9];
+            if ( v32 && !*v32 )
             {
-              vMatchAPal((__int64)v54[0], v42, (__int64)v29, (__int64)&v56, (__int64)&v57);
+              if ( (_DWORD *)v30[10] != v32 )
+              {
+                Win32FreePool(v32);
+                v30 = v42;
+              }
+              v30[9] = 0LL;
+              v30 = v42;
+            }
+            if ( v30[9] )
+            {
+              vMatchAPal((__int64)v55[0], v43, (__int64)v30, (__int64)&v57, (__int64)&v58);
             }
             else
             {
-              matched = ptransMatchAPal((__int64)v31, v42, (__int64)v29, 1, &v56, &v57);
-              v41[9] = matched;
+              matched = ptransMatchAPal((__int64)v32, v43, (__int64)v30, 1, &v57, &v58);
+              v42[9] = matched;
             }
-            v41[11] = v41[10];
-            v41[10] = v41[9];
+            v42[11] = v42[10];
+            v42[10] = v42[9];
           }
-          PALDCOBJs::~PALDCOBJs((PALDCOBJs *)v50);
-          v23 = v58;
+          PALDCOBJs::~PALDCOBJs((PALDCOBJs *)v51);
+          v24 = v59;
           goto LABEL_65;
         }
       }
@@ -188,133 +193,133 @@ LABEL_80:
     else
     {
 LABEL_81:
-      if ( !(unsigned int)XEPALOBJ::bIsPalDefault((__int64)&v41) )
+      if ( !(unsigned int)XEPALOBJ::bIsPalDefault((__int64)&v42) )
       {
-        if ( !v41[10] || (v11 = XEPALOBJ::ulTime((XEPALOBJ *)&v42), *v12 != v11) )
+        if ( !v42[10] || (v12 = XEPALOBJ::ulTime((XEPALOBJ *)&v43), *v13 != v12) )
         {
-          SEMOBJ<20>::SEMOBJ<20>((Gre::Base *)&v46);
-          PALDCOBJs::PALDCOBJs((PALDCOBJs *)v50, v2, (HDC)v41[5], v54[0]);
-          if ( v53 )
+          SEMOBJ<20>::SEMOBJ<20>((Gre::Base *)&v47);
+          PALDCOBJs::PALDCOBJs((PALDCOBJs *)v51, v2, (HDC)v42[5], v55[0]);
+          if ( v54 )
           {
-            v13 = v51;
             v14 = v52;
-            while ( v13 != v14 )
+            v15 = v53;
+            while ( v14 != v15 )
             {
-              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v13 + 976LL) + 152LL) |= 0xFu;
-              v13 += 8LL;
+              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v14 + 976LL) + 152LL) |= 0xFu;
+              v14 += 8LL;
             }
-            v15 = v41;
-            v16 = (void *)v41[11];
-            if ( v16 )
+            v16 = v42;
+            v17 = (void *)v42[11];
+            if ( v17 )
             {
-              if ( v16 != (void *)v41[9] )
-              {
-                Win32FreePool(v16);
-                v15 = v41;
-              }
-              v15[11] = 0LL;
-              v15 = v41;
-            }
-            v17 = (_DWORD *)v15[9];
-            if ( v17 && !*v17 )
-            {
-              if ( (_DWORD *)v15[10] != v17 )
+              if ( v17 != (void *)v42[9] )
               {
                 Win32FreePool(v17);
-                v15 = v41;
+                v16 = v42;
               }
-              v15[9] = 0LL;
-              v15 = v41;
+              v16[11] = 0LL;
+              v16 = v42;
             }
-            if ( !v15[9] )
+            v18 = (_DWORD *)v16[9];
+            if ( v18 && !*v18 )
             {
-              LODWORD(v40) = 1;
-              LODWORD(v39) = 2048;
-              v45 = 0;
-              v44 = 0LL;
+              if ( (_DWORD *)v16[10] != v18 )
+              {
+                Win32FreePool(v18);
+                v16 = v42;
+              }
+              v16[9] = 0LL;
+              v16 = v42;
+            }
+            if ( !v16[9] )
+            {
+              LODWORD(v41) = 1;
+              LODWORD(v40) = 2048;
+              v46 = 0;
+              v45 = 0LL;
+              LODWORD(v39) = 0;
               LODWORD(v38) = 0;
               LODWORD(v37) = 0;
-              LODWORD(v36) = 0;
               if ( (unsigned int)PALMEMOBJ::bCreatePalette(
-                                   (__int64)&v44,
+                                   (__int64)&v45,
                                    1LL,
-                                   *(unsigned int *)(v42 + 28),
+                                   *(unsigned int *)(v43 + 28),
                                    0LL,
-                                   v36,
                                    v37,
                                    v38,
                                    v39,
-                                   v40) )
+                                   v40,
+                                   v41) )
               {
-                v18 = *(_DWORD *)(v42 + 28);
-                if ( v18 >= *(_DWORD *)(v44 + 28) )
+                v19 = *(_DWORD *)(v43 + 28);
+                if ( v19 >= *(_DWORD *)(v45 + 28) )
                 {
-                  v18 = *(_DWORD *)(v44 + 28);
+                  v19 = *(_DWORD *)(v45 + 28);
                 }
-                memmove(*(void **)(v44 + 112), *(const void **)(v42 + 112), 4LL * v18);
-                *(_DWORD *)(v44 + 60) = *(_DWORD *)(v42 + 60);
-                *(_DWORD *)(v44 + 24) = *(_DWORD *)(v42 + 24);
-                XEPALOBJ::vComputeCallTables((__int64)&v44);
-                v20 = ptransMatchAPal(v19, v44, (__int64)v41, 1, &v58, &v58);
-                v41[9] = v20;
+                memmove(*(void **)(v45 + 112), *(const void **)(v43 + 112), 4LL * v19);
+                *(_DWORD *)(v45 + 60) = *(_DWORD *)(v43 + 60);
+                *(_DWORD *)(v45 + 24) = *(_DWORD *)(v43 + 24);
+                XEPALOBJ::vComputeCallTables((__int64)&v45);
+                v21 = ptransMatchAPal(v20, v45, (__int64)v42, 1, &v59, &v59);
+                v42[9] = v21;
               }
-              PALMEMOBJ::~PALMEMOBJ((__int64)&v44);
-              v15 = v41;
+              PALMEMOBJ::~PALMEMOBJ((__int64)&v45);
+              v16 = v42;
             }
-            v21 = v15[10];
-            v15[11] = v21;
-            if ( v41[9] )
+            v22 = v16[10];
+            v16[11] = v22;
+            if ( v42[9] )
             {
-              v22 = ptransMatchAPal(v21, v42, (__int64)v41, 0, &v56, &v57);
-              v41[10] = v22;
-              if ( !v41[10] )
+              v23 = ptransMatchAPal(v22, v43, (__int64)v42, 0, &v57, &v58);
+              v42[10] = v23;
+              if ( !v42[10] )
               {
-                v41[10] = v41[9];
+                v42[10] = v42[9];
               }
             }
             else
             {
-              v41[10] = 0LL;
+              v42[10] = 0LL;
             }
           }
-          PALDCOBJs::~PALDCOBJs((PALDCOBJs *)v50);
-          v23 = v46;
+          PALDCOBJs::~PALDCOBJs((PALDCOBJs *)v51);
+          v24 = v47;
 LABEL_65:
-          if ( v23 )
+          if ( v24 )
           {
-            EtwTraceGreLockReleaseSemaphore((__int64)L"Hmgr", v23);
+            EtwTraceGreLockReleaseSemaphore((__int64)L"Hmgr", v24);
             GrepReleaseLockValidate<20>();
-            GreReleaseSemaphoreExclusiveInternal(v23);
+            GreReleaseSemaphoreExclusiveInternal(v24);
           }
         }
       }
     }
-    SEMOBJ<13>::vUnlock(&v47);
-    v5 = v43;
-    v6 = v42;
+    SEMOBJ<13>::vUnlock(&v48);
+    v5 = v44;
+    v6 = v43;
   }
-  if ( v56 )
+  if ( v57 )
   {
     if ( (*(_DWORD *)(v5 + 40) & 0x400) == 0 )
     {
-      v33 = *(void (__fastcall **)(_QWORD, __int64 *, _QWORD, _QWORD, _DWORD))(v5 + 1752);
-      if ( v33 )
+      v34 = *(void (__fastcall **)(_QWORD, __int64 *, _QWORD, _QWORD, _DWORD))(v5 + 1752);
+      if ( v34 )
       {
-        v33(*(_QWORD *)(*(_QWORD *)(v5 + 24) + 1784LL), &v42, 0LL, 0LL, *(_DWORD *)(v6 + 28));
-        v6 = v42;
+        v34(*(_QWORD *)(*(_QWORD *)(v5 + 24) + 1784LL), &v43, 0LL, 0LL, *(_DWORD *)(v6 + 28));
+        v6 = v43;
       }
     }
     if ( *(_DWORD *)(v6 + 28) == 256 )
     {
-      v34 = &aPalHalftone;
-      v35 = 0;
-      while ( ((*v34 ^ *(_DWORD *)((char *)v34 + *(_QWORD *)(v6 + 112) - (_QWORD)&aPalHalftone)) & 0xFFFFFF) == 0 )
+      v35 = &aPalHalftone;
+      v36 = 0;
+      while ( ((*v35 ^ *(_DWORD *)((char *)v35 + *(_QWORD *)(v6 + 112) - (_QWORD)&aPalHalftone)) & 0xFFFFFF) == 0 )
       {
+        ++v36;
         ++v35;
-        ++v34;
-        if ( v35 >= 0x100 )
+        if ( v36 >= 0x100 )
         {
-          if ( v35 == 256 )
+          if ( v36 == 256 )
           {
             *(_DWORD *)(v6 + 24) |= 0x100000u;
             goto LABEL_6;
@@ -326,15 +331,15 @@ LABEL_65:
     }
   }
 LABEL_6:
-  DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v55);
+  DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v56);
   if ( v4 )
   {
     GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v4);
   }
-  NEEDGRELOCK::vUnlock((__int64)v48);
-  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v49);
+  NEEDGRELOCK::vUnlock((__int64)v49);
+  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v50);
 LABEL_9:
-  v8 = v57 | (v56 << 16);
-  APIDCOBJ::~APIDCOBJ((APIDCOBJ *)v54);
+  v8 = v58 | (v57 << 16);
+  APIDCOBJ::~APIDCOBJ((APIDCOBJ *)v55);
   return v8;
 }

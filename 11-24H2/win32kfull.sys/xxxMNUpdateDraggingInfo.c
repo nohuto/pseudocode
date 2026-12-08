@@ -36,7 +36,7 @@ __int64 __fastcall xxxMNUpdateDraggingInfo(__int64 a1, __int64 a2, int a3)
   int v22; // ebx
   int v23; // edi
   unsigned int v24; // eax
-  BOOL v25; // eax
+  _BOOL8 v25; // rax
   bool v26; // zf
   __int64 v28[2]; // [rsp+20h] [rbp-48h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-38h] BYREF
@@ -103,7 +103,7 @@ LABEL_17:
       {
         goto LABEL_22;
       }
-      v25 = 1;
+      LODWORD(v25) = 1;
       goto LABEL_17;
     }
 LABEL_21:

@@ -11,7 +11,7 @@
 
 __int64 __fastcall CVisibilityChangedEventArgs::QueryInterface(
         CVisibilityChangedEventArgs *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx

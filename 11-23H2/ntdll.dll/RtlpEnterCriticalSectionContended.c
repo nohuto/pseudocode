@@ -8,13 +8,13 @@
  *     RtlpWaitOnCriticalSection
  */
 
-__int64 __fastcall RtlpEnterCriticalSectionContended(unsigned __int64 a1)
+__int64 __fastcall RtlpEnterCriticalSectionContended(_RTL_CRITICAL_SECTION *a1)
 {
   unsigned __int64 v2; // rdi
   char v3; // si
   char v4; // bp
-  signed __int32 v5; // eax
-  volatile signed __int32 *v6; // r12
+  signed __int32 LockCount; // eax
+  int *p_LockCount; // r12
   int v7; // r15d
   char v8; // r10
   unsigned __int64 v9; // rbx
@@ -40,23 +40,25 @@ __int64 __fastcall RtlpEnterCriticalSectionContended(unsigned __int64 a1)
   char v29; // [rsp+80h] [rbp+8h]
   bool v30; // [rsp+88h] [rbp+10h]
 
-  if ( (*(_DWORD *)(a1 + 32) & 0x4000000) != 0 && *(_QWORD *)a1 != -1LL && !*(_QWORD *)(*(_QWORD *)a1 + 16LL) )
+  if ( (a1->SpinCount & 0x4000000) != 0
+    && a1->DebugInfo != (_RTL_CRITICAL_SECTION_DEBUG *)-1LL
+    && !a1->DebugInfo->ProcessLocksList.Flink )
   {
-    RtlpInitializeStaticCriticalSection((_QWORD *)a1);
+    RtlpInitializeStaticCriticalSection(a1);
   }
   v2 = 0LL;
   v30 = 0;
   if ( SharedUserData.UnparkedProcessorCount > 1u )
   {
-    v2 = *(_QWORD *)(a1 + 32) & 0xFFFFFFLL;
-    v30 = (*(_QWORD *)(a1 + 32) & 0x2000000LL) != 0;
+    v2 = a1->SpinCount & 0xFFFFFF;
+    v30 = (a1->SpinCount & 0x2000000) != 0;
   }
   v3 = 0;
   v4 = 0;
   v29 = 0;
 LABEL_5:
-  v5 = *(_DWORD *)(a1 + 8);
-  v6 = (volatile signed __int32 *)(a1 + 8);
+  LockCount = a1->LockCount;
+  p_LockCount = &a1->LockCount;
   v7 = 3;
   if ( !v4 )
   {
@@ -64,11 +66,11 @@ LABEL_5:
   }
   v8 = v3;
   v9 = v2;
-  if ( (v5 & 1) != 0 )
+  if ( (LockCount & 1) != 0 )
   {
     v29 = v4;
     v10 = 0;
-    if ( v5 == _InterlockedCompareExchange(v6, v5 ^ v7, v5) )
+    if ( LockCount == _InterlockedCompareExchange(p_LockCount, LockCount ^ v7, LockCount) )
     {
       goto LABEL_19;
     }
@@ -82,7 +84,7 @@ LABEL_5:
   {
     goto LABEL_27;
   }
-  if ( a1 != -8LL && SharedUserData.ProcessorFeatures[35] )
+  if ( a1 != (_RTL_CRITICAL_SECTION *)-8LL && SharedUserData.ProcessorFeatures[35] )
   {
     v24 = __rdtsc();
     v25 = v24 + v11;
@@ -91,10 +93,10 @@ LABEL_5:
       v8 = v3;
       __asm { monitorx rax, rcx, rdx }
       v9 = v2;
-      if ( (*v6 & 1) != 0 )
+      if ( (*p_LockCount & 1) != 0 )
       {
-        v26 = *v6;
-        if ( v26 == _InterlockedCompareExchange(v6, v26 ^ v7, v26) )
+        v26 = *p_LockCount;
+        if ( v26 == _InterlockedCompareExchange(p_LockCount, v26 ^ v7, v26) )
         {
           goto LABEL_19;
         }
@@ -113,8 +115,8 @@ LABEL_5:
     {
 LABEL_27:
       v17 = 0;
-      _m_prefetchw((const void *)v6);
-      v18 = *v6;
+      _m_prefetchw(p_LockCount);
+      v18 = *p_LockCount;
       if ( v29 )
       {
         if ( (v18 & 2) != 0 )
@@ -159,7 +161,7 @@ LABEL_27:
       }
       v8 = v3;
       v9 = v2;
-      if ( v18 == _InterlockedCompareExchange(v6, v19, v18) )
+      if ( v18 == _InterlockedCompareExchange(p_LockCount, v19, v18) )
       {
         if ( v17 )
         {
@@ -170,7 +172,7 @@ LABEL_27:
 LABEL_35:
         v29 = v4;
 LABEL_36:
-        RtlpWaitOnCriticalSection(a1, v18);
+        RtlpWaitOnCriticalSection((unsigned __int64)a1, v18);
         v3 = 1;
         if ( v30 && v2 > 0x64 )
         {
@@ -208,7 +210,7 @@ LABEL_36:
         while ( v22 < v23 );
       }
 LABEL_52:
-      v6 = (volatile signed __int32 *)(a1 + 8);
+      p_LockCount = &a1->LockCount;
     }
   }
   if ( SharedUserData.CyclesPerYield == 142 )
@@ -223,11 +225,11 @@ LABEL_52:
   {
     v8 = v3;
     v9 = v2;
-    if ( (*v6 & 1) != 0 )
+    if ( (*p_LockCount & 1) != 0 )
     {
       v29 = v4;
-      v14 = *v6;
-      if ( v14 == _InterlockedCompareExchange(v6, v14 ^ v7, v14) )
+      v14 = *p_LockCount;
+      if ( v14 == _InterlockedCompareExchange(p_LockCount, v14 ^ v7, v14) )
       {
         break;
       }
@@ -245,15 +247,15 @@ LABEL_19:
     {
       LODWORD(v9) = v9 + 1;
     }
-    v15 = *(_DWORD *)(a1 + 32) ^ (*(_DWORD *)(a1 + 32) ^ v9) & 0xFFFFFF;
+    v15 = LODWORD(a1->SpinCount) ^ (LODWORD(a1->SpinCount) ^ v9) & 0xFFFFFF;
     if ( NtCurrentPeb()->NumberOfProcessors == 1 )
     {
       v15 &= 0xFF000000;
     }
-    *(_QWORD *)(a1 + 32) = v15;
+    a1->SpinCount = v15;
   }
   result = 0LL;
-  *(_QWORD *)(a1 + 16) = NtCurrentTeb()->ClientId.UniqueThread;
-  *(_DWORD *)(a1 + 12) = 1;
+  a1->OwningThread = NtCurrentTeb()->ClientId.UniqueThread;
+  a1->RecursionCount = 1;
   return result;
 }

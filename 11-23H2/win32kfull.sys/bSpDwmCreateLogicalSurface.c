@@ -113,7 +113,7 @@ LABEL_10:
       bFToL((float)a4->cx * *((float *)this + 33), (int *)a4, 6u);
       bFToL((float)cy * v21, &a4->cy, v23);
     }
-    SpCreateSurface((__int64)v36, (__int64)a1, (unsigned int *)a4);
+    SpCreateSurface((__int64)v36, (__int64)a1, a4);
     v24 = v37;
     if ( v37 )
     {

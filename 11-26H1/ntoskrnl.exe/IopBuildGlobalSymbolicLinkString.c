@@ -117,7 +117,7 @@ LABEL_14:
     }
     else
     {
-      DeviceInterfaceSymbolicLinkName = IopAllocateUnicodeString((__int64)a2, v11);
+      DeviceInterfaceSymbolicLinkName = IopAllocateUnicodeString(a2, v11);
       if ( DeviceInterfaceSymbolicLinkName < 0 )
       {
         goto LABEL_19;
@@ -137,7 +137,7 @@ LABEL_14:
     }
   }
 LABEL_19:
-  PnpUnicodeStringToWstrFree(v5, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v5, (PUNICODE_STRING)a1);
   if ( v9 )
   {
     ExFreePoolWithTag(v9, 0);

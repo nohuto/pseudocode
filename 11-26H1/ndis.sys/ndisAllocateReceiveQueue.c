@@ -22,7 +22,7 @@ char __fastcall ndisAllocateReceiveQueue(
 {
   struct _NDIS_OID_REQUEST *v3; // r13
   _QWORD *v4; // rsi
-  __int64 v5; // r12
+  struct _NDIS_OPEN_BLOCK *v5; // r12
   unsigned int v6; // r14d
   char *InformationBuffer; // r15
   char v10; // bp
@@ -31,7 +31,7 @@ char __fastcall ndisAllocateReceiveQueue(
   __int64 v13; // rdx
   char v14; // cl
   char v15; // al
-  _BYTE *OidSourceHandle; // rax
+  struct _NDIS_OPEN_BLOCK *OidSourceHandle; // rax
   _QWORD *Pool2; // rax
   size_t BytesRead; // r8
   void *v19; // rcx
@@ -54,9 +54,9 @@ char __fastcall ndisAllocateReceiveQueue(
   KIRQL v36; // dl
   _NDIS_MINIPORT_BLOCK *NextMiniport; // rcx
   __int64 v38; // rax
-  _QWORD *v39; // rcx
-  __int64 v40; // rdx
-  _QWORD *v41; // rax
+  _LIST_ENTRY *p_ReceiveQueueList; // rcx
+  _LIST_ENTRY *v40; // rdx
+  _LIST_ENTRY *v41; // rax
   KIRQL v42; // dl
   UINT v43; // eax
   char v45; // [rsp+40h] [rbp-58h]
@@ -119,10 +119,10 @@ LABEL_13:
     goto LABEL_58;
   }
   v45 = 1;
-  OidSourceHandle = ndisGetOidSourceHandle(v3);
-  if ( OidSourceHandle && *OidSourceHandle == 18 )
+  OidSourceHandle = (struct _NDIS_OPEN_BLOCK *)ndisGetOidSourceHandle(v3);
+  if ( OidSourceHandle && OidSourceHandle->Header.Type == 18 )
   {
-    v5 = (__int64)OidSourceHandle;
+    v5 = OidSourceHandle;
     if ( !(unsigned __int8)ndisReferenceOpenByHandle((__int64)OidSourceHandle, 0xAu) )
     {
       goto LABEL_13;
@@ -269,16 +269,16 @@ LABEL_57:
           v45 = 0;
           goto LABEL_58;
         }
-        v39 = (_QWORD *)(v5 + 736);
-        v40 = *(_QWORD *)(v5 + 736);
-        v41 = v4 + 2;
-        if ( *(_QWORD *)(v40 + 8) == v5 + 736 )
+        p_ReceiveQueueList = &v5->ReceiveQueueList;
+        v40 = v5->ReceiveQueueList.Flink;
+        v41 = (_LIST_ENTRY *)(v4 + 2);
+        if ( v40->Blink == &v5->ReceiveQueueList )
         {
-          *v41 = v40;
-          v4[3] = v39;
-          *(_QWORD *)(v40 + 8) = v41;
-          *v39 = v41;
-          ++*(_DWORD *)(v5 + 752);
+          v41->Flink = v40;
+          v4[3] = p_ReceiveQueueList;
+          v40->Blink = v41;
+          p_ReceiveQueueList->Flink = v41;
+          ++v5->NumReceiveQueues;
           goto LABEL_57;
         }
       }

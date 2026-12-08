@@ -144,7 +144,7 @@ char __fastcall CMouseProcessor::HandleCapture_MakeNoMouseOwner(
         }
         v50 = v28;
         v29 = CInputDest::GetDpiAwarenessContext((CInputDest *)v53);
-        PhysicalToLogicalDPIPoint((__int64)&v45, (__int64)&a5, v29, &v50);
+        PhysicalToLogicalDPIPoint((__int64)&v45, &a5, v29, &v50);
         a4 = (unsigned __int16)v45 | (WORD2(v45) << 16);
       }
     }

@@ -24,15 +24,14 @@ __int64 __fastcall CLinkedShader::GetShadersNoRef(
   DWORD v4; // r15d
   __int64 i; // rbx
   __int64 v10; // rcx
-  struct CD3DPixelShader *v11; // rbx
-  signed __int32 v13; // eax
+  struct ID3D11PixelShader **Ptr; // rbx
+  signed __int32 Resource; // eax
   CDeviceManager *v14; // rcx
   signed __int32 DefaultDevice; // eax
   signed __int32 v16; // eax
-  struct CD3DPixelShader *v17; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v18; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v19; // [rsp+40h] [rbp-38h] BYREF
-  struct CD3DDevice *v20; // [rsp+80h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v18; // [rsp+40h] [rbp-38h] BYREF
+  struct CD3DDevice *v19; // [rsp+80h] [rbp+8h] BYREF
 
   v4 = 0;
   for ( i = 0LL; ; i = (unsigned int)(i + 1) )
@@ -48,46 +47,46 @@ __int64 __fastcall CLinkedShader::GetShadersNoRef(
       break;
     }
   }
-  v11 = *(struct CD3DPixelShader **)(8 * i + *((_QWORD *)this + 6));
-  if ( v11 )
+  Ptr = *(struct ID3D11PixelShader ***)(8 * i + *((_QWORD *)this + 6));
+  if ( Ptr )
   {
 LABEL_6:
     *a3 = *((_DWORD *)this + 6);
-    *a4 = (struct ID3D11PixelShader *)*((_QWORD *)v11 + 15);
+    *a4 = Ptr[15];
     return v4;
   }
 LABEL_8:
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   if ( a2 )
   {
-    v13 = CLinkedShader::CreateResource(*((CLinkedShader **)this + 5), a2, &v17);
-    v4 = v13;
-    if ( v13 < 0 )
+    Resource = CLinkedShader::CreateResource(*((CLinkedShader **)this + 5), a2, (struct CD3DPixelShader **)&v17);
+    v4 = Resource;
+    if ( Resource < 0 )
     {
-      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v13, 0x52u, 0LL);
-      if ( v17 )
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, Resource, 0x52u, 0LL);
+      if ( v17.Ptr )
       {
-        (*(void (__fastcall **)(struct CD3DPixelShader *))(*(_QWORD *)v17 + 16LL))(v17);
+        (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v17.Ptr + 16LL))(v17.Ptr);
       }
       goto LABEL_12;
     }
 LABEL_17:
-    v11 = v17;
-    (*(void (__fastcall **)(struct CD3DPixelShader *, char *))(*(_QWORD *)v17 + 72LL))(v17, (char *)this + 32);
-    v17 = (struct CD3DPixelShader *)*((_QWORD *)this + 7);
-    v18 = 0LL;
-    v20 = v11;
+    Ptr = (struct ID3D11PixelShader **)v17.Ptr;
+    (*(void (__fastcall **)(ULONGLONG, char *))(*(_QWORD *)v17.Ptr + 72LL))(v17.Ptr, (char *)this + 32);
+    v17.Ptr = *((_QWORD *)this + 7);
+    *(_QWORD *)&v17.Size = 0LL;
+    v19 = (struct CD3DDevice *)Ptr;
     detail::vector_facade<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>,2,1,detail::liberal_expansion_policy>>::emplace<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>>(
       (__int64 *)this + 6,
-      &v19,
-      (__int64 *)&v17,
-      (__int64 *)&v20);
-    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v18);
+      &v18,
+      &v17,
+      (__int64 *)&v19);
+    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v17.Size);
     goto LABEL_6;
   }
-  v20 = 0LL;
-  wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::reset((__int64 *)&v20);
-  DefaultDevice = CDeviceManager::GetDefaultDevice(v14, &v20);
+  v19 = 0LL;
+  wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::reset((__int64 *)&v19);
+  DefaultDevice = CDeviceManager::GetDefaultDevice(v14, &v19);
   v4 = DefaultDevice;
   if ( DefaultDevice < 0 )
   {
@@ -95,16 +94,16 @@ LABEL_17:
   }
   else
   {
-    v16 = CLinkedShader::CreateResource(*((CLinkedShader **)this + 5), v20, &v17);
+    v16 = CLinkedShader::CreateResource(*((CLinkedShader **)this + 5), v19, (struct CD3DPixelShader **)&v17);
     v4 = v16;
     if ( v16 >= 0 )
     {
-      wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v20);
+      wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v19);
       goto LABEL_17;
     }
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v16, 0x4Eu, 0LL);
   }
-  wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v20);
+  wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v19);
   wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v17);
 LABEL_12:
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v4, 0x11u, 0LL);

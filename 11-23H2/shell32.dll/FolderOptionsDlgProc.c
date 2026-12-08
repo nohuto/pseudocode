@@ -89,7 +89,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
   HWND v22; // rcx
   HWND v23; // rax
   BOOL v24; // edx
-  BOOL v25; // ebx
+  _BOOL8 v25; // rbx
   HWND v26; // rax
   HWND v27; // rax
   HWND v28; // rax
@@ -354,10 +354,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
         v96 = SendMessageW(DlgItem, 0x147u, 0LL, 0LL);
         v97 = *(_QWORD *)(v9 + 16);
         LODWORD(v126.lpVtbl) = v96;
-        v98 = std::map<int,std::wstring>::_Try_emplace<int const &,>(
-                (__int64 *)(v97 + 56),
-                (__int64)wParam,
-                (int *)&v126);
+        v98 = std::map<int,std::wstring>::_Try_emplace<int const &,>((__int64 *)(v97 + 56), (__int64)wParam, &v126);
         v99 = (_QWORD *)(*(_QWORD *)v98 + 40LL);
         if ( *(_QWORD *)(*(_QWORD *)v98 + 64LL) >= 8uLL )
         {
@@ -394,7 +391,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
         v104 = IsDlgButtonChecked(a1, 30089);
         HomeFolderSettings::SetShowCloudFilesInQuickAccess(v104 != 0);
         v105 = IsDlgButtonChecked(a1, 30096) != 0;
-        std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(wParam, &v134);
+        std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)wParam, &v134);
         v106 = wParam[0];
         tip::details::test_common_data<0>::begin_update(wParam[0] + 8);
         v107 = v106 + 184;
@@ -406,7 +403,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
         if ( v106 )
         {
           tip::details::test_common_data<0>::end_update(v106 + 8);
-          std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(wParam);
+          std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)wParam);
         }
         if ( wParam[1] )
         {
@@ -415,7 +412,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
         HomeFolderSettings::SetShowRecommendations(v105);
         if ( HomeFolderSettings::ShouldShowRecommendations() != v105 )
         {
-          std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(wParam, &v134);
+          std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)wParam, &v134);
           v108 = wParam[0];
           tip::details::test_common_data<0>::begin_update(wParam[0] + 8);
           v109 = v108 + 185;
@@ -427,7 +424,7 @@ __int64 __fastcall FolderOptionsDlgProc(HWND a1, int a2, int a3, __int64 a4)
           if ( v108 )
           {
             tip::details::test_common_data<0>::end_update(v108 + 8);
-            std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(wParam);
+            std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)wParam);
           }
           if ( wParam[1] )
           {
@@ -570,7 +567,7 @@ LABEL_61:
       SendMessageW(v45, 0x14Bu, 0LL, 0LL);
       memset(&lParam, 0, 24);
       if ( !Windows::Internal::ResourceString::FindAndSize(
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               0xC8B2u,
               v46,
               (const unsigned __int16 **)&v125,
@@ -655,7 +652,7 @@ LABEL_95:
       SendMessageW(v45, 0x151u, wParam[0], 2LL);
       memset(&v130, 0, 24);
       if ( !Windows::Internal::ResourceString::FindAndSize(
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               0x2400u,
               v47,
               (const unsigned __int16 **)&v125,
@@ -679,7 +676,7 @@ LABEL_95:
       {
         memset(v131, 0, sizeof(v131));
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x5526u,
                v52,
                (const unsigned __int16 **)&v122,

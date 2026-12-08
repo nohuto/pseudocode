@@ -21,7 +21,7 @@ int __fastcall xxxMNDrawFullNC(struct tagWND *a1, __int64 a2, HDC **a3)
 {
   HDC *v3; // rax
   int v4; // ebx
-  HDC DCEx; // rsi
+  HWND DCEx; // rsi
   HDC *v9; // rax
   __int64 v10; // rdx
   __int64 v11; // rcx
@@ -49,11 +49,11 @@ int __fastcall xxxMNDrawFullNC(struct tagWND *a1, __int64 a2, HDC **a3)
   {
     if ( a2 )
     {
-      DCEx = (HDC)a2;
+      DCEx = (HWND)a2;
     }
     else
     {
-      DCEx = _GetDCEx((HWND)a1, 0LL, 0x10401u);
+      DCEx = (HWND)_GetDCEx((HWND)a1, 0LL, 0x10401u);
     }
     LODWORD(v3) = MNIsUAHMenu(*((_QWORD *)**a3 + 5));
     if ( (_DWORD)v3 )
@@ -74,8 +74,8 @@ int __fastcall xxxMNDrawFullNC(struct tagWND *a1, __int64 a2, HDC **a3)
     {
       if ( v4 )
       {
-        MNDrawArrow(DCEx, (__int64)a3, -3);
-        LODWORD(v3) = MNDrawArrow(DCEx, (__int64)a3, -4);
+        MNDrawArrow((HDC)DCEx, (__int64)a3, -3);
+        LODWORD(v3) = MNDrawArrow((HDC)DCEx, (__int64)a3, -4);
       }
       else
       {
@@ -91,7 +91,7 @@ int __fastcall xxxMNDrawFullNC(struct tagWND *a1, __int64 a2, HDC **a3)
         }
         else
         {
-          DrawEdge(DCEx, &qrc, 5u, 0x200Fu);
+          DrawEdge((HDC)DCEx, &qrc, 5u, 0x200Fu);
           DrawFrame((__int64)DCEx, &qrc.left, 1, 120);
           ++qrc.left;
           --qrc.right;
@@ -115,10 +115,10 @@ int __fastcall xxxMNDrawFullNC(struct tagWND *a1, __int64 a2, HDC **a3)
         v28 = v19;
         DPIMETRICS = GetDPIMETRICS(a1);
         NtGdiPatBlt((__int64)DCEx, qrc.left, qrc.top, v20, *((_DWORD *)DPIMETRICS + 7), 15728673);
-        MNDrawArrow(DCEx, (__int64)a3, -3);
+        MNDrawArrow((HDC)DCEx, (__int64)a3, -3);
         v22 = GetDPIMETRICS(a1);
         NtGdiPatBlt((__int64)DCEx, qrc.left, v16, v20, *((_DWORD *)v22 + 7), 15728673);
-        MNDrawArrow(DCEx, (__int64)a3, -4);
+        MNDrawArrow((HDC)DCEx, (__int64)a3, -4);
         GreSetBrushOrg((__int64)DCEx, v27, SHIDWORD(v27), 0LL);
         LODWORD(v3) = GreSelectBrush((__int64)DCEx, v28);
       }
@@ -130,7 +130,7 @@ int __fastcall xxxMNDrawFullNC(struct tagWND *a1, __int64 a2, HDC **a3)
     else if ( !a2 && DCEx )
     {
 LABEL_22:
-      LODWORD(v3) = _ReleaseDC((HWND)DCEx, v13);
+      LODWORD(v3) = _ReleaseDC(DCEx, v13);
     }
   }
   return (int)v3;

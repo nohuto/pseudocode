@@ -36,10 +36,10 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   Process = (__int64)CurrentThread->ApcState.Process;
   ProcessPartition = MiGetProcessPartition(Process);
-  AweInfoPartition = MiGetAweInfoPartition(a1);
+  AweInfoPartition = MiGetAweInfoPartition((_KPROCESS *)a1);
   v5 = AweInfoPartition;
-  MiLockAwePagesExclusive(a1, (__int64)CurrentThread);
-  v6 = MiPageChainCount(a1);
+  MiLockAwePagesExclusive(a1, CurrentThread);
+  v6 = MiPageChainCount((_KPROCESS *)a1);
   v7 = *(_DWORD *)(a1 + 8);
   v14 = v6;
   if ( (v7 & 1) == 0 || *(_QWORD *)(Process + 1392) )
@@ -62,6 +62,6 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
   {
     v8 = 0LL;
   }
-  MiUnlockAwePagesExclusive(a1, (__int64)CurrentThread);
+  MiUnlockAwePagesExclusive(a1, CurrentThread);
   return v8;
 }

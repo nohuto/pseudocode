@@ -78,7 +78,7 @@ __int64 __fastcall FsRtlpOplockFsctrlInternal(PFAST_MUTEX **Oplock, PIRP Irp, in
       v7 = FsRtlpAttachOplockKey(Irp);
       if ( !v7 )
       {
-        return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, (__int64)CurrentStackLocation, 0LL, 1, 0, 0xC8u, a5);
+        return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, CurrentStackLocation, 0LL, 1, 0, 0xC8u, a5);
       }
     }
     else if ( (Options & 0x10000) != 0 )
@@ -121,14 +121,7 @@ LABEL_51:
         && (Irp->Flags & 0x40) == 0
         && !_bittest((const signed __int32 *)&CurrentStackLocation->FileObject->Flags, 0xEu) )
       {
-        return (unsigned int)FsRtlpRequestExclusiveOplock(
-                               Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               1,
-                               0,
-                               v23,
-                               a5);
+        return (unsigned int)FsRtlpRequestExclusiveOplock(Oplock, CurrentStackLocation, Irp, 1, 0, v23, a5);
       }
 LABEL_57:
       v7 = -1073741598;
@@ -141,15 +134,7 @@ LABEL_72:
         && (Irp->Flags & 0x40) == 0
         && !_bittest((const signed __int32 *)&CurrentStackLocation->FileObject->Flags, 0xEu) )
       {
-        return (unsigned int)FsRtlpRequestShareableOplock(
-                               Oplock,
-                               (__int64)CurrentStackLocation,
-                               (__int64)Irp,
-                               16,
-                               0LL,
-                               1,
-                               0,
-                               a5);
+        return (unsigned int)FsRtlpRequestShareableOplock(Oplock, (__int64)CurrentStackLocation, Irp, 16, 0LL, 1, 0, a5);
       }
       v7 = -1073741598;
       Irp->IoStatus.Status = STATUS_OPLOCK_NOT_GRANTED;
@@ -162,27 +147,14 @@ LABEL_50:
       goto LABEL_51;
     case 0x9000Cu:
       v28 = 1;
-      return (unsigned int)FsRtlpAcknowledgeOplockBreak(
-                             (__int64)*Oplock,
-                             (__int64)CurrentStackLocation,
-                             (__int64)Irp,
-                             v28,
-                             a5);
+      return (unsigned int)FsRtlpAcknowledgeOplockBreak((__int64)*Oplock, CurrentStackLocation, Irp, v28, a5);
     case 0x90010u:
-      return (unsigned int)FsRtlpOpBatchBreakClosePending(
-                             (__int64)*Oplock,
-                             (__int64)Irp->Tail.Overlay.CurrentStackLocation,
-                             Irp);
+      return (unsigned int)FsRtlpOpBatchBreakClosePending((__int64)*Oplock, Irp->Tail.Overlay.CurrentStackLocation, Irp);
     case 0x90014u:
       return (unsigned int)FsRtlpOplockBreakNotify((__int64)*Oplock, (__int64)Irp, Irp);
     case 0x90050u:
       v28 = 0;
-      return (unsigned int)FsRtlpAcknowledgeOplockBreak(
-                             (__int64)*Oplock,
-                             (__int64)CurrentStackLocation,
-                             (__int64)Irp,
-                             v28,
-                             a5);
+      return (unsigned int)FsRtlpAcknowledgeOplockBreak((__int64)*Oplock, CurrentStackLocation, Irp, v28, a5);
     case 0x9005Cu:
       v9 = 4;
       goto LABEL_50;
@@ -233,7 +205,7 @@ LABEL_66:
           v7 = FsRtlpAcknowledgeOplockBreakByCacheFlags(
                  (__int64 *)*Oplock,
                  (__int64)CurrentStackLocation,
-                 (__int64)Irp,
+                 Irp,
                  ((v21 & 1) << 12) | ((unsigned __int8)(v21 & 6) << 12),
                  (__int64 *)((unsigned __int64)&P & -(__int64)(Pool2 != 0LL)),
                  a5);
@@ -278,7 +250,7 @@ LABEL_17:
         v7 = FsRtlpRequestShareableOplock(
                Oplock,
                (__int64)CurrentStackLocation,
-               (__int64)Irp,
+               Irp,
                ((v14 & 1) << 12) | ((unsigned __int8)(v14 & 6) << 12),
                (unsigned __int64)&P & -(__int64)(v13 != 0LL),
                1,
@@ -313,8 +285,8 @@ LABEL_71:
       LODWORD(v34) = -(int)v34;
       return (unsigned int)FsRtlpRequestExclusiveOplock(
                              Oplock,
-                             (__int64)CurrentStackLocation,
-                             (__int64)Irp,
+                             CurrentStackLocation,
+                             Irp,
                              v35,
                              v36,
                              v30 | v29 | (v18 ? 16448 : 64),

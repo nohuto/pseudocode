@@ -141,7 +141,7 @@ LABEL_27:
       {
         v16 = hdc;
         v17 = SelectObject(hdc, v14);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(v7);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)v7);
         Error = DPIToPPIHelpers::GetThemeTextExtentPPI(
                   (__int64)hwnd,
                   *((_DWORD *)v7 + 15),

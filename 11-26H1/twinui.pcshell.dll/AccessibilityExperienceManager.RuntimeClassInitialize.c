@@ -194,7 +194,7 @@ LABEL_32:
       (struct IWnfCallback *)(((unsigned __int64)this + 136) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));
   }
   v21 = lambda_383a1ad20d5032ad96979058c699feb6_::_lambda_383a1ad20d5032ad96979058c699feb6_(
-          (__int64 *)&hstringHeader,
+          &hstringHeader,
           (__int64 *)&v28);
   wistd::function_void___cdecl_unsigned_long_const____::function_void___cdecl_unsigned_long_const______lambda_383a1ad20d5032ad96979058c699feb6__void_(
     (__int64)v34,

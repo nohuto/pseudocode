@@ -23,7 +23,7 @@ void __fastcall IppSegmentedNblCompletionRoutine(PNET_BUFFER_LIST FragmentNetBuf
       v4 = Alignment;
       Alignment = (PNET_BUFFER_LIST)Alignment->Link.Alignment;
       v3->Alignment = 0LL;
-      NetioRestoreNetBufferList((__int64)v4);
+      NetioRestoreNetBufferList(v4);
       NdisFreeFragmentNetBufferList(v4, v2, 0);
     }
     while ( Alignment );

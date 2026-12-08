@@ -7,7 +7,7 @@
  *     RtlEqualSid
  */
 
-char __fastcall SeFastTraverseCheck(__int64 a1, __int64 a2, int a3)
+char __fastcall SeFastTraverseCheck(__int64 a1, struct _ACCESS_STATE *a2, int a3)
 {
   __int16 v4; // ax
   __int64 v5; // rax
@@ -39,7 +39,7 @@ char __fastcall SeFastTraverseCheck(__int64 a1, __int64 a2, int a3)
         v7 = *(unsigned __int16 *)(v6 + 4);
         if ( *(_WORD *)(v6 + 4) )
         {
-          if ( (*(_DWORD *)(a2 + 12) & 0x810) == 0 )
+          if ( (a2->Flags & 0x810) == 0 )
           {
             v8 = v6 + 8;
             v9 = 0;

@@ -18,22 +18,22 @@ void __fastcall PspDestroySyscallProvider(PVOID **P)
 {
   struct _KTHREAD *CurrentThread; // rax
   PVOID *v3; // rcx
-  PVOID *v4; // rax
+  PVOID ***v4; // rax
   _QWORD v5[14]; // [rsp+20h] [rbp-88h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx(&PspSyscallProviderRegistrationLock, 0);
   v3 = *P;
-  if ( (*P)[1] != P || (v4 = P[1], *v4 != P) )
+  if ( (*P)[1] != P || (v4 = (PVOID ***)P[1], *v4 != P) )
   {
     __fastfail(3u);
   }
-  *v4 = v3;
+  *v4 = (PVOID **)v3;
   v3[1] = v4;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PspSyscallProviderRegistrationLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspSyscallProviderRegistrationLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspSyscallProviderRegistrationLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspSyscallProviderRegistrationLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -12,8 +12,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<CAudioSessionInstanceId,wil::com
         __int64 a2,
         __int64 a3)
 {
-  _QWORD *v5; // r12
-  _QWORD *v6; // r15
+  __int64 *v5; // r12
+  __int64 *v6; // r15
   __int64 v7; // rbx
   __int64 v8; // rsi
   __int64 v9; // r14
@@ -21,18 +21,18 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<CAudioSessionInstanceId,wil::com
   __int64 v11; // r13
   bool v12; // bl
   _DWORD *v13; // rcx
-  _QWORD *v14; // rax
+  __int64 *v14; // rax
   __int64 v16; // rax
   __int64 v17; // r12
   __int64 v18; // [rsp+20h] [rbp-58h] BYREF
-  _QWORD *v19; // [rsp+28h] [rbp-50h]
+  __int64 *v19; // [rsp+28h] [rbp-50h]
   __int64 v20; // [rsp+30h] [rbp-48h]
   __int64 v22; // [rsp+88h] [rbp+10h]
 
   if ( a2 != a3 )
   {
-    v5 = *(_QWORD **)(a2 + 8);
-    v6 = *(_QWORD **)(a1 + 8);
+    v5 = *(__int64 **)(a2 + 8);
+    v6 = *(__int64 **)(a1 + 8);
     v7 = a2;
     v8 = *(_QWORD *)(a1 + 24);
     v20 = a2;

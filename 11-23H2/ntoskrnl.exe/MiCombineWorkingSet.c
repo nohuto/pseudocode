@@ -45,7 +45,7 @@ __int64 __fastcall MiCombineWorkingSet(__int64 a1)
   {
     v6 = 0LL;
   }
-  HIBYTE(v15[0]) = MiLockWorkingSetShared(v2);
+  HIBYTE(v15[0]) = MiLockWorkingSetShared((_KPROCESS *)v2);
   if ( !v6 || MiProcessSuitableForCombining(v6) )
   {
     v8 = *(_QWORD *)(v2 + 152);

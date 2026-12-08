@@ -36,7 +36,7 @@ void __fastcall MiFreeLargeInitializationCodePages(__int64 a1, __int64 a2, __int
       v8 = *(_BYTE *)(i + 34);
       *(_QWORD *)(i + 16) = 0LL;
       *(_BYTE *)(i + 34) = v8 & 0xF8 | 5;
-      MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(i + 16));
+      MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(i + 16));
       MiReturnFreeZeroPage(i);
       _InterlockedAnd64((volatile signed __int64 *)(i + 24), 0x7FFFFFFFFFFFFFFFuLL);
       if ( (_DWORD)KiIrqlFlags )
@@ -54,7 +54,7 @@ void __fastcall MiFreeLargeInitializationCodePages(__int64 a1, __int64 a2, __int
           SchedulerAssist[5] &= v12;
           if ( v13 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

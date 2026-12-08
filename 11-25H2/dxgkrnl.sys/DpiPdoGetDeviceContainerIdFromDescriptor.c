@@ -14,12 +14,12 @@
  *     DxgkReleaseAdapterDdiSync
  */
 
-__int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
+__int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(PDEVICE_OBJECT a1)
 {
   char v1; // r12
-  __int64 v2; // r15
+  char *DeviceExtension; // r15
   __int64 ChildContainerId; // rdi
-  __int64 v4; // r13
+  char *v4; // r13
   _QWORD *v5; // rbx
   __int64 v6; // r14
   __int64 v7; // rdx
@@ -45,22 +45,22 @@ __int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
   Guid = 0LL;
   Buffer = 0LL;
   v1 = 0;
-  v2 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   LODWORD(ChildContainerId) = -1073741637;
   v25 = 0;
   v26 = 0LL;
   v27 = 0LL;
-  v4 = v2 + 936;
-  v5 = *(_QWORD **)(*(_QWORD *)(v2 + 32) + 64LL);
+  v4 = DeviceExtension + 936;
+  v5 = *(_QWORD **)(*((_QWORD *)DeviceExtension + 4) + 64LL);
   v20 = v5;
   v6 = v5[5];
-  if ( *(_DWORD *)(v2 + 496) == 1 )
+  if ( *((_DWORD *)DeviceExtension + 124) == 1 )
   {
     if ( IsInternalVideoOutput(*(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)(*(_QWORD *)v4 + 4LL)) )
     {
       return (unsigned int)ChildContainerId;
     }
-    v9 = *(unsigned int *)(v2 + 504);
+    v9 = *((unsigned int *)DeviceExtension + 126);
     v10 = v20[504];
     v11 = WdLogNewEntry5_WdTrace(v8, v7);
     *(_QWORD *)(v11 + 24) = v9;
@@ -90,7 +90,7 @@ __int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
       goto LABEL_26;
     }
     v5 = v20;
-    LODWORD(ChildContainerId) = MonitorGetContainerIDFromDescriptor(v20[504], *(_DWORD *)(v2 + 504), &Guid);
+    LODWORD(ChildContainerId) = MonitorGetContainerIDFromDescriptor(v20[504], *((_DWORD *)DeviceExtension + 126), &Guid);
     if ( (int)ChildContainerId < 0 )
     {
       v15 = RtlGenerateClass5Guid(&GUID_DISPLAY_CONTAINER_ID_NAMESPACE, &Buffer, 0xCu, &Guid);
@@ -125,9 +125,9 @@ __int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
   KeReleaseMutex(*(PRKMUTEX *)(*(_QWORD *)v4 + 72LL), 0);
   if ( (_DWORD)ChildContainerId == -1071841279 )
   {
-    if ( *(_DWORD *)(v2 + 496) == 1 )
+    if ( *((_DWORD *)DeviceExtension + 124) == 1 )
     {
-      WdLogSingleEntry1(4LL, a1);
+      WdLogSingleEntry1(4LL, (__int64)a1);
       WdLogGlobalForLineNumber = 3525;
       LODWORD(ChildContainerId) = 0;
       v26 = Guid;
@@ -185,7 +185,7 @@ LABEL_27:
       {
         p_Guid = &Guid;
       }
-      v18 = RtlStringFromGUID(p_Guid, (PUNICODE_STRING)(v2 + 960));
+      v18 = RtlStringFromGUID(p_Guid, (PUNICODE_STRING)DeviceExtension + 60);
       LODWORD(ChildContainerId) = v18;
       if ( v18 < 0 )
       {

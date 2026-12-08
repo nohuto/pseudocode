@@ -43,15 +43,15 @@ void __fastcall wil::save<cereal::JSONOutputArchive>(__int64 a1, int *a2)
   _QWORD v28[4]; // [rsp+120h] [rbp+20h] BYREF
 
   v16 = a2[2];
-  v4 = (wchar_t *)&`DesktopSingleViewShellExperiencePersonality::GetTypeId'::`2'::unique;
-  v5 = (wchar_t *)&`DesktopSingleViewShellExperiencePersonality::GetTypeId'::`2'::unique;
+  v4 = `DesktopSingleViewShellExperiencePersonality::GetTypeId'::`2'::unique;
+  v5 = `DesktopSingleViewShellExperiencePersonality::GetTypeId'::`2'::unique;
   if ( *((_QWORD *)a2 + 7) )
   {
     v5 = (wchar_t *)*((_QWORD *)a2 + 7);
   }
   std::string::string((__int64)v26, v5);
   v12 = *((_WORD *)a2 + 32);
-  v6 = (wchar_t *)&`DesktopSingleViewShellExperiencePersonality::GetTypeId'::`2'::unique;
+  v6 = `DesktopSingleViewShellExperiencePersonality::GetTypeId'::`2'::unique;
   if ( *((_QWORD *)a2 + 16) )
   {
     v6 = (wchar_t *)*((_QWORD *)a2 + 16);

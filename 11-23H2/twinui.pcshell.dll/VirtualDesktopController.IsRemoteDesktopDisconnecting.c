@@ -28,7 +28,7 @@ __int64 __fastcall VirtualDesktopController::IsRemoteDesktopDisconnecting(
   __int64 *Ptr; // rcx
   __int64 v15; // rax
   int v17; // [rsp+20h] [rbp-60h] BYREF
-  __int64 v18; // [rsp+28h] [rbp-58h] BYREF
+  RTL_SRWLOCK v18; // [rsp+28h] [rbp-58h] BYREF
   __int64 v19; // [rsp+30h] [rbp-50h] BYREF
   __int64 v20[3]; // [rsp+38h] [rbp-48h] BYREF
   GUID v21; // [rsp+50h] [rbp-30h] BYREF
@@ -60,8 +60,8 @@ __int64 __fastcall VirtualDesktopController::IsRemoteDesktopDisconnecting(
   *v10 = 0LL;
   v20[0] = v11;
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v22);
-  v18 = 0LL;
-  v12 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v11)(
+  v18.Ptr = 0LL;
+  v12 = (**(__int64 (__fastcall ***)(__int64, GUID *, RTL_SRWLOCK *))v11)(
           v11,
           &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30,
           &v18);
@@ -69,7 +69,7 @@ __int64 __fastcall VirtualDesktopController::IsRemoteDesktopDisconnecting(
   if ( v12 >= 0 )
   {
     v17 = 0;
-    v12 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v18 + 56LL))(v18, &v17);
+    v12 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v18.Ptr + 56LL))(v18.Ptr, &v17);
     v9 = v12;
     if ( v12 >= 0 )
     {
@@ -114,7 +114,7 @@ LABEL_12:
     (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktopcontroller.cpp",
     (const char *)(unsigned int)v12);
 LABEL_15:
-  if ( v18 )
+  if ( v18.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
   }

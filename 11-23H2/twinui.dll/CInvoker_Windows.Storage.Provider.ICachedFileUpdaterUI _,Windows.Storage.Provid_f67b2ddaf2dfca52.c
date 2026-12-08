@@ -19,10 +19,10 @@ __int64 __fastcall CInvoker<Windows::Storage::Provider::ICachedFileUpdaterUI *,W
   __int64 v7; // [rsp+20h] [rbp-10h] BYREF
   __int64 v8; // [rsp+28h] [rbp-8h]
   IUnknown *v9; // [rsp+50h] [rbp+20h] BYREF
-  int v10; // [rsp+60h] [rbp+30h] BYREF
+  _FILETIME v10; // [rsp+60h] [rbp+30h] BYREF
   IUnknown *v11; // [rsp+68h] [rbp+38h] BYREF
 
-  v10 = a3;
+  v10.dwLowDateTime = a3;
   v3 = 0LL;
   *(_QWORD *)a1 = 0LL;
   *(_QWORD *)(a1 + 8) = 0LL;
@@ -36,7 +36,7 @@ __int64 __fastcall CInvoker<Windows::Storage::Provider::ICachedFileUpdaterUI *,W
   {
     v11 = v9;
     v7 = 0LL;
-    v10 = 2;
+    v10.dwLowDateTime = 2;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v7);
     Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
       &v7,

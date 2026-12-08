@@ -11,7 +11,7 @@
 
 unsigned __int8 KeDeepSleepProcessor()
 {
-  char v0; // bl
+  unsigned __int8 v0; // bl
   struct _KPRCB *CurrentPrcb; // rdi
   unsigned int Number; // edx
   unsigned __int64 v3; // rax
@@ -24,10 +24,10 @@ unsigned __int8 KeDeepSleepProcessor()
     CurrentPrcb = KeGetCurrentPrcb();
     Number = CurrentPrcb->Number;
     CurrentPrcb->DeepSleep = 1;
-    KeInterlockedSetProcessorAffinityEx((__int64)&KeSleepingProcessors, Number);
+    KeInterlockedSetProcessorAffinityEx(&KeSleepingProcessors, Number);
     if ( !CurrentPrcb->DeepSleep )
     {
-      KeInterlockedClearProcessorAffinityEx((__int64)&KeSleepingProcessors, CurrentPrcb->Number);
+      KeInterlockedClearProcessorAffinityEx(&KeSleepingProcessors, CurrentPrcb->Number);
       if ( KiFlushPcid )
       {
         v3 = __readcr3();

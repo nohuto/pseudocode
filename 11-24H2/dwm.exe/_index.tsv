@@ -93,7 +93,7 @@ __security_check_cookie	0x49A0	.text	__security_check_cookie.c	4917cd7ac77f520c
 __scrt_acquire_startup_lock	0x49C4	.text	__scrt_acquire_startup_lock.c	aded445845c5c3df
 __scrt_initialize_crt	0x4A04	.text	__scrt_initialize_crt.c	f832309e7cfb5615
 __scrt_initialize_onexit_tables	0x4A44	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x4AD8	.text	__scrt_is_nonwritable_in_current_image.c	b80b83a0096ac1c0
+__scrt_is_nonwritable_in_current_image	0x4AD8	.text	__scrt_is_nonwritable_in_current_image.c	ec668b753b138049
 __scrt_release_startup_lock	0x4B78	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x4BA4	.text	__scrt_uninitialize_crt.c	587967f792775359
 _onexit	0x4BD4	.text	_onexit.c	38489ac20a451a2a

@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Shell::Sy
   struct IShellItem *v10; // rdx
   __int64 v11; // rbx
   volatile int *v12; // rdx
-  _DWORD *v13; // rcx
+  GUID *v13; // rcx
   volatile int *v14; // rdx
   void *v16; // [rsp+40h] [rbp+8h] BYREF
   Windows::Shell::SyncStatus::CCacheEntry *v17; // [rsp+58h] [rbp+20h] BYREF

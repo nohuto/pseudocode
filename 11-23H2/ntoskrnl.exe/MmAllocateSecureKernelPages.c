@@ -33,7 +33,7 @@ void ***__fastcall MmAllocateSecureKernelPages(
   signed __int32 v8; // eax
   unsigned int v9; // r12d
   void ***result; // rax
-  __int64 v11; // rbp
+  void ***v11; // rbp
   struct _MDL *Pool; // rax
   PMDL PartitionNodePagesForMdl; // r15
   PMDL v14; // r13
@@ -66,7 +66,7 @@ void ***__fastcall MmAllocateSecureKernelPages(
   _QWORD *v41; // [rsp+50h] [rbp-78h] BYREF
   unsigned __int64 v42; // [rsp+58h] [rbp-70h]
   unsigned __int64 v43; // [rsp+60h] [rbp-68h]
-  __int128 v44; // [rsp+68h] [rbp-60h] BYREF
+  LIST_ENTRY v44; // [rsp+68h] [rbp-60h] BYREF
   unsigned __int8 v48; // [rsp+E8h] [rbp+20h]
 
   v41 = 0LL;
@@ -77,12 +77,12 @@ void ***__fastcall MmAllocateSecureKernelPages(
   v44 = 0LL;
   v7 = 0LL;
   *a5 = 0;
-  MiInitializePageColorBase(0LL, 0, (__int64)&v44);
-  v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v44, 1u);
-  v9 = DWORD2(v44) & v8 | HIDWORD(v44);
+  MiInitializePageColorBase(0LL, 0, &v44);
+  v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v44.Flink, 1u);
+  v9 = (__int64)v44.Blink & v8 | HIDWORD(v44.Blink);
   v40 = v9;
   result = MiPartitionObjectToPartition(PartitionObject, 0, v38);
-  v11 = (__int64)result;
+  v11 = result;
   if ( !result )
   {
     return result;
@@ -108,7 +108,7 @@ void ***__fastcall MmAllocateSecureKernelPages(
     v17 = a3;
     do
     {
-      SlabPage = MiGetSlabPage(v11, *((_DWORD *)MmSlabTypeToMiSlabType + v17), v40, 10, (__int64 *)&v41, 0);
+      SlabPage = MiGetSlabPage((__int64)v11, *((_DWORD *)MmSlabTypeToMiSlabType + v17), v40, 10, (__int64 *)&v41, 0);
       *v16 = SlabPage;
       if ( SlabPage == -1 )
       {
@@ -156,7 +156,7 @@ void ***__fastcall MmAllocateSecureKernelPages(
             SchedulerAssist[5] &= v26;
             if ( v27 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -192,8 +192,8 @@ LABEL_31:
     {
       goto LABEL_45;
     }
-    MiReturnCommit(v11, v7);
-    if ( (unsigned __int16 *)v11 != MiSystemPartition )
+    MiReturnCommit((__int64)v11, v7);
+    if ( v11 != (void ***)MiSystemPartition )
     {
       goto LABEL_43;
     }
@@ -231,7 +231,7 @@ LABEL_31:
     if ( v7 )
     {
 LABEL_43:
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(v11 + 17280), v7);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)v11 + 2160, v7);
     }
 LABEL_44:
     v7 = 0LL;
@@ -259,13 +259,13 @@ LABEL_47:
   PartitionNodePagesForMdl->MdlFlags = 2;
   v31 = v42;
   *(_QWORD *)&PartitionNodePagesForMdl->ByteCount = (unsigned int)v30;
-  _InterlockedExchangeAdd64((volatile signed __int64 *)(v11 + 17880), v31);
+  _InterlockedExchangeAdd64((volatile signed __int64 *)v11 + 2235, v31);
   *a5 = 1;
 LABEL_48:
   if ( v7 )
   {
-    MiReturnCommit(v11, v7);
-    if ( (unsigned __int16 *)v11 != MiSystemPartition )
+    MiReturnCommit((__int64)v11, v7);
+    if ( v11 != (void ***)MiSystemPartition )
     {
       goto LABEL_60;
     }
@@ -297,13 +297,13 @@ LABEL_48:
     if ( v7 )
     {
 LABEL_60:
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(v11 + 17280), v7);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)v11 + 2160, v7);
     }
   }
 LABEL_61:
   if ( v38[0] )
   {
-    PsDereferencePartition(*(_QWORD *)(v11 + 200));
+    PsDereferencePartition((__int64)v11[25]);
   }
   return (void ***)PartitionNodePagesForMdl;
 }

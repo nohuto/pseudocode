@@ -50,7 +50,7 @@ int __fastcall LdrpInitializeThread(__int64 a1)
   {
     *(_QWORD *)(a1 + 128) = __ROR8__(LdrpCorExeMainRoutine, 64 - (SharedUserData.Cookie & 0x3F)) ^ SharedUserData.Cookie;
   }
-  RtlpInitializeThreadActivationContextStack((__int64)v1);
+  RtlpInitializeThreadActivationContextStack(v1);
   if ( (NtCurrentTeb()->SameTebFlags & 8) == 0 || (v4 = NtCurrentTeb(), (v4->SameTebFlags & 0x20) != 0) )
   {
     LODWORD(v4) = 0x2000;

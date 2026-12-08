@@ -19,6 +19,6 @@ __int64 __fastcall PopEsInStandbyLowPowerEpochCallback(
 
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
   PopEsInStandbyEvaluate(v5, v4);
-  PopReleaseRwLock(&PopEsLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
   return 0LL;
 }

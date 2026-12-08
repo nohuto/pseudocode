@@ -43,7 +43,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnViewEvent(
   __int64 v19; // r9
   int v20; // eax
   PCWSTR StringRawBuffer; // [rsp+40h] [rbp-30h] BYREF
-  int v22[2]; // [rsp+48h] [rbp-28h] BYREF
+  struct tagRECT v22; // [rsp+48h] [rbp-28h] BYREF
   std::_Ref_count_base *v23[2]; // [rsp+58h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
   int v25; // [rsp+B0h] [rbp+40h] BYREF
@@ -62,7 +62,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnViewEvent(
       {
         *(_OWORD *)v23 = 0LL;
         AcquireSRWLockExclusive((PSRWLOCK)this + 52);
-        *(_QWORD *)v22 = (char *)this + 416;
+        *(_QWORD *)&v22.left = (char *)this + 416;
         v9 = (struct IUnknown ***)*((_QWORD *)this + 53);
         v10 = (struct IUnknown ***)*((_QWORD *)this + 54);
         while ( v9 != v10 && !SHIsSameObject(**v9, a2) )
@@ -74,7 +74,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnViewEvent(
         {
           std::shared_ptr<FlyoutView>::operator=(v23, v9);
           v11 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                  v22,
+                  &v22,
                   (__int64)this,
                   (__int64)&v26);
           v12 = wil::ResultFromException__lambda_c2b84dc65f1ba037143a467dc4ccf5a8___(v11);
@@ -100,13 +100,13 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnViewEvent(
           {
             LODWORD(v26) = *((_DWORD *)v13 + 26);
             StringRawBuffer = WindowsGetStringRawBuffer(*((HSTRING *)v13 + 14), 0LL);
-            *(_QWORD *)v22 = "viewInfo destroyed";
+            *(_QWORD *)&v22.left = "viewInfo destroyed";
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
               v17,
               byte_180853A26,
               v18,
               v19,
-              (const wchar_t **)v22,
+              (const wchar_t **)&v22,
               &StringRawBuffer,
               (__int64)&v26);
           }

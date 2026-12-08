@@ -15,10 +15,10 @@ ULONG __fastcall CImmersiveApp::CImmersiveWindowCollection::_AddGhostStatus(__in
 {
   int v4; // edx
 
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_LSdL(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x16u,
       *(_QWORD *)(a1 + 160),
       a2,

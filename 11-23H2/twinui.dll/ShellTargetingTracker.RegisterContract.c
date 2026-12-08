@@ -19,13 +19,13 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(__int64 a1, int a2, i
   int v10; // r9d
   int v11; // eax
   unsigned int v12; // ebx
-  __int64 v13; // rbx
+  _DWORD *v13; // rbx
   void *v14; // r8
   __int64 v15; // rdx
   int v16; // esi
   __int64 *v17; // rax
   int v18; // eax
-  __int64 v19; // rcx
+  _DWORD *v19; // rcx
   struct IUnknown *v20; // rbx
   int v21; // eax
   __int64 v23; // [rsp+20h] [rbp-20h]
@@ -53,7 +53,7 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(__int64 a1, int a2, i
   {
     AcquireSRWLockExclusive((PSRWLOCK)(a1 + 136));
     v24[0] = (RTL_SRWLOCK *)(a1 + 136);
-    v13 = (__int64)a5;
+    v13 = a5;
     v26 = a5;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v26);
     v15 = *(_QWORD *)(a1 + 160);
@@ -72,7 +72,7 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(__int64 a1, int a2, i
         if ( v17 != (__int64 *)&v26 )
         {
           v26 = 0LL;
-          *v17 = v13;
+          *v17 = (__int64)v13;
         }
       }
     }
@@ -90,9 +90,9 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(__int64 a1, int a2, i
     else
     {
       v18 = (*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)a5 + 40LL))(a5);
-      v19 = (__int64)a5;
+      v19 = a5;
       *v5 = v18;
-      if ( ((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v19 + 32LL))(v19) & 1) != 0 )
+      if ( ((*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)v19 + 32LL))(v19) & 1) != 0 )
       {
         v20 = *(struct IUnknown **)(a1 + 184);
         v21 = (*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)a5 + 24LL))(a5);

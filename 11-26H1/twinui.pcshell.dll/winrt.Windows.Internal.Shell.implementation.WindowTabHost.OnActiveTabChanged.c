@@ -35,16 +35,16 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 *v13; // rax
   void (__fastcall ***v14)(_QWORD, __int64 *, __int64 *); // [rsp+20h] [rbp-39h] BYREF
   void (__fastcall ***v15)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-31h] BYREF
-  __int64 v16; // [rsp+30h] [rbp-29h] BYREF
+  struct IUnknown v16; // [rsp+30h] [rbp-29h] BYREF
   __int64 v17; // [rsp+38h] [rbp-21h] BYREF
-  __int64 v18; // [rsp+40h] [rbp-19h] BYREF
+  struct IUnknown v18; // [rsp+40h] [rbp-19h] BYREF
   unsigned int v19; // [rsp+48h] [rbp-11h] BYREF
   __int128 v20; // [rsp+50h] [rbp-9h]
   __int128 v21; // [rsp+60h] [rbp+7h] BYREF
   __int128 v22; // [rsp+70h] [rbp+17h] BYREF
 
   LODWORD(v14) = 0;
-  v5 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((__int64 *)a2);
+  v5 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((RTL_SRWLOCK *)a2);
   v15 = 0LL;
   v6 = *a3;
   v19 = 0;
@@ -79,7 +79,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       LODWORD(v14) = 3;
       v10 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
               v11,
-              &v19);
+              (struct tagRECT *)&v19);
     }
     v21 = *v10;
     if ( (v8 & 1) != 0 )
@@ -89,7 +89,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
     v12 = (const struct winrt::guid *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
                                         (__int64 *)&v15,
-                                        &v19);
+                                        (struct tagRECT *)&v19);
     v13 = (__int64 *)winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs::ActiveTabChangedEventArgs(
                        (winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs *)&v16,
                        (const struct winrt::guid *)&v21,

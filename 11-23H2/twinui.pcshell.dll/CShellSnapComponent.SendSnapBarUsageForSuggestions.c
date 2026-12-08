@@ -25,7 +25,7 @@ void __fastcall CShellSnapComponent::SendSnapBarUsageForSuggestions(__int64 a1, 
   LONG v13; // ecx
   int v14; // edx
   struct tagRECT v15; // [rsp+20h] [rbp-E0h] BYREF
-  __int128 v16; // [rsp+30h] [rbp-D0h] BYREF
+  struct tagRECT v16; // [rsp+30h] [rbp-D0h] BYREF
   volatile signed __int32 *v17[40]; // [rsp+40h] [rbp-C0h] BYREF
 
   v7 = (__int64)(a4[1] - *a4) >> 3;

@@ -28,7 +28,7 @@ __int64 __fastcall _RecursiveAddCData(
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)v10,
            (__int64)a3,
-           ((char *)v6 - (char *)a3 + 4) >> 1);
+           (IRawElementProviderSimple *)(((char *)v6 - (char *)a3 + 4) >> 1));
     if ( v8 >= 0 )
     {
       v8 = _CreateAndAddCDataToNode(a1, a2, v10[0]);

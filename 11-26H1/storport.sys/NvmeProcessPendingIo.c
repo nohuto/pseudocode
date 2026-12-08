@@ -62,7 +62,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
   PIRP v39; // r14
   PVOID v40; // rdi
   __int64 v41; // r10
-  __int64 v42; // r8
+  _IRP *v42; // r8
   PIRP v43; // rbx
   unsigned int v44; // edx
   char *v45; // rax
@@ -75,7 +75,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
   __int64 v52; // rcx
   int v53; // eax
   __int64 v54; // rdx
-  _IRP *v55; // r11
+  unsigned __int64 UserApcContext; // r11
   unsigned __int64 v56; // r9
   unsigned __int64 v57; // r8
   unsigned __int64 v58; // rcx
@@ -108,11 +108,11 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
   __int64 v85; // rbx
   __int64 v86; // rax
   __int64 v87; // rcx
-  unsigned __int8 v88; // di
+  __int64 v88; // rdi
   __int64 v89; // rbx
   KIRQL v90; // al
   __int64 v91; // rcx
-  __int64 v92; // rdx
+  void (__fastcall *UserApcRoutine)(void *, _IO_STATUS_BLOCK *, unsigned int); // rdx
   PIRP v93; // rbx
   __int64 v94; // rcx
   _IRP *v95; // rcx
@@ -142,29 +142,29 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
   _IO_STACK_LOCATION *v119; // rcx
   unsigned int v120; // edx
   PIRP v121; // r8
-  __int64 v122; // rax
+  _IRP *v122; // rax
   unsigned __int64 ProviderId; // r10
-  char *v124; // r11
+  unsigned __int64 v124; // r11
   unsigned int v125; // r9d
   int v126; // eax
   char v127; // zf
   __int64 v128; // rax
-  __int64 v129; // rcx
+  _IRP *v129; // rcx
   __int64 v130; // rcx
   unsigned int v131; // r8d
-  unsigned __int8 v132; // di
+  __int64 v132; // rdi
   __int64 v133; // rbx
   KIRQL v134; // al
   __int64 v135; // rcx
-  void (__fastcall *UserApcRoutine)(void *, _IO_STATUS_BLOCK *, unsigned int); // rdx
+  void (__fastcall *v136)(void *, _IO_STATUS_BLOCK *, unsigned int); // rdx
   __int64 v137; // rcx
   _SLIST_HEADER *v138; // rax
   __int64 v139; // rax
   __int64 v140; // r13
   __int64 v141; // rcx
-  __int64 v142; // rdx
+  _IRP *v142; // rdx
   _SLIST_HEADER *v143; // rcx
-  unsigned __int64 UserApcContext; // rdi
+  unsigned __int64 v144; // rdi
   unsigned __int64 v145; // rdi
   __int64 v146; // rax
   __int64 v147; // r13
@@ -223,8 +223,8 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
   __int64 QuadPart; // [rsp+80h] [rbp-80h]
   __int64 v201; // [rsp+88h] [rbp-78h]
   unsigned int v202; // [rsp+90h] [rbp-70h]
-  char *v203; // [rsp+98h] [rbp-68h]
-  __int64 v204; // [rsp+A0h] [rbp-60h]
+  char *MasterIrp; // [rsp+98h] [rbp-68h]
+  _IRP *v204; // [rsp+A0h] [rbp-60h]
   unsigned int v205; // [rsp+A8h] [rbp-58h]
   _SLIST_HEADER *NVMePrpListBufferEntry; // [rsp+B0h] [rbp-50h]
   PIRP v207; // [rsp+B8h] [rbp-48h]
@@ -236,7 +236,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
   _SLIST_HEADER *v213; // [rsp+E0h] [rbp-20h]
   __int16 v214[2]; // [rsp+E8h] [rbp-18h] BYREF
   __int16 v215; // [rsp+ECh] [rbp-14h] BYREF
-  unsigned __int64 MasterIrp; // [rsp+F0h] [rbp-10h]
+  unsigned __int64 v216; // [rsp+F0h] [rbp-10h]
   _DWORD *v217; // [rsp+F8h] [rbp-8h]
   PVOID OpaqueHandle; // [rsp+100h] [rbp+0h] BYREF
   int v219; // [rsp+108h] [rbp+8h] BYREF
@@ -325,7 +325,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
               {
                 IoQueueWorkItem(
                   *(PIO_WORKITEM *)(v38 + 1032),
-                  NvmeControllerRefillShadowQueueRoutine,
+                  (PIO_WORKITEM_ROUTINE)NvmeControllerRefillShadowQueueRoutine,
                   DelayedWorkQueue,
                   *(PVOID *)(v11 + 24));
               }
@@ -340,7 +340,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
         if ( v12 )
         {
           v4 = v196;
-          v15 = NvmeNamespaceProcessRequest(*(_QWORD *)(v11 + 24), (__int64)Irp, v196);
+          v15 = NvmeNamespaceProcessRequest(*(_QWORD *)(v11 + 24), Irp, v196);
           goto LABEL_144;
         }
         v39 = Irp;
@@ -372,7 +372,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
         QuadPart = 0LL;
         v194 = 0;
         SecurityContext = CurrentStackLocation->Parameters.Create.SecurityContext;
-        v203 = v45;
+        MasterIrp = v45;
         v49 = (unsigned int)SecurityContext;
         v201 = v41;
         OpaqueHandle = CurrentStackLocation;
@@ -388,7 +388,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
         }
         else if ( SecurityContext == (_IO_SECURITY_CONTEXT *)0xFEDCBA9000000000LL )
         {
-          v42 = CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+          v42 = (_IRP *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
           v204 = v42;
           v198 = 0;
         }
@@ -409,7 +409,7 @@ char __fastcall NvmeProcessPendingIo(__int64 a1, _SLIST_HEADER *a2, unsigned int
         v127 = CurrentStackLocation->MajorFunction == 3;
         MajorFunction = CurrentStackLocation->MajorFunction;
         v193 = v127;
-        v202 = *(_DWORD *)(*((_QWORD *)v203 + 16) + 200LL);
+        v202 = *(_DWORD *)(*((_QWORD *)MasterIrp + 16) + 200LL);
         v51 = QuadPart;
         if ( QuadPart )
         {
@@ -516,15 +516,18 @@ LABEL_144:
 LABEL_151:
           if ( v42 )
           {
-            v203 = *(char **)(v42 + 24);
-            if ( v203 )
+            MasterIrp = (char *)v42->AssociatedIrp.MasterIrp;
+            if ( MasterIrp )
             {
-              v88 = *(_BYTE *)(v42 + 126) & 1;
+              v88 = BYTE6(v42->Tail.CompletionKey) & 1;
               v89 = *(_QWORD *)(*(_QWORD *)(v41 + 16) + 128LL);
               v90 = KfRaiseIrql(2u);
               v91 = *(_QWORD *)(v89 + 1160);
               LOBYTE(v194) = v90;
-              (*(void (__fastcall **)(__int64, char *, _QWORD))(*(_QWORD *)(v91 + 8) + 96LL))(v91, v203, v88 ^ 1u);
+              (*(void (__fastcall **)(__int64, char *, _QWORD))(*(_QWORD *)(v91 + 8) + 96LL))(
+                v91,
+                MasterIrp,
+                (unsigned __int8)v88 ^ 1u);
               if ( (unsigned __int8)v194 < 2u )
               {
                 KeLowerIrql(v194);
@@ -533,17 +536,17 @@ LABEL_151:
               v41 = v201;
               v4 = v196;
             }
-            v92 = *(_QWORD *)(v42 + 88);
+            UserApcRoutine = v42->Overlay.AsynchronousParameters.UserApcRoutine;
             v93 = v207;
-            if ( v92 )
+            if ( UserApcRoutine )
             {
               v94 = *(_QWORD *)(v41 + 16);
-              *(_QWORD *)(v92 + 88) = 0LL;
-              *(_DWORD *)(v92 + 108) = 0;
-              *(_DWORD *)(v92 + 104) = 0;
+              *((_QWORD *)UserApcRoutine + 11) = 0LL;
+              *((_DWORD *)UserApcRoutine + 27) = 0;
+              *((_DWORD *)UserApcRoutine + 26) = 0;
               ExpInterlockedPushEntrySList(
                 *(PSLIST_HEADER *)((char *)&v93->Type + *(_QWORD *)(v94 + 888)),
-                (PSLIST_ENTRY)v92);
+                (PSLIST_ENTRY)UserApcRoutine);
               v41 = v201;
             }
             FreeNVMeSGLBufferContext(*(_QWORD *)(v41 + 16), v204, 1);
@@ -559,7 +562,7 @@ LABEL_151:
               goto LABEL_144;
             }
             v97 = v201;
-            v203 = *(char **)(*(_QWORD *)(v201 + 16) + 128LL);
+            MasterIrp = *(char **)(*(_QWORD *)(v201 + 16) + 128LL);
             if ( NvmeNamespaceCheckAndAcquirePoFx(v201) )
             {
 LABEL_161:
@@ -567,7 +570,7 @@ LABEL_161:
               NvmeNamespaceReleasePoFx(v97);
             }
 LABEL_162:
-            v87 = *((_QWORD *)v203 + 20);
+            v87 = *((_QWORD *)MasterIrp + 20);
             if ( *(_BYTE *)v87 != 1 )
             {
               goto LABEL_144;
@@ -583,7 +586,7 @@ LABEL_143:
               goto LABEL_144;
             }
             FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD *)(v41 + 16), v51);
-            FreeNVMeChainedIoSplitContext(*(_QWORD *)(v201 + 16), v4, QuadPart, (__int64)v43);
+            FreeNVMeChainedIoSplitContext(*(_QWORD *)(v201 + 16), v4, QuadPart, v43);
             v43->IoStatus.Status = v15;
             IofCompleteRequest(v43, 0);
             v97 = v201;
@@ -595,7 +598,7 @@ LABEL_143:
             {
               goto LABEL_144;
             }
-            v203 = *(char **)(*(_QWORD *)(v97 + 16) + 128LL);
+            MasterIrp = *(char **)(*(_QWORD *)(v97 + 16) + 128LL);
             if ( NvmeNamespaceCheckAndAcquirePoFx(v97) )
             {
               goto LABEL_161;
@@ -614,13 +617,13 @@ LABEL_138:
           {
             goto LABEL_144;
           }
-          v203 = *(char **)(*(_QWORD *)(v85 + 16) + 128LL);
+          MasterIrp = *(char **)(*(_QWORD *)(v85 + 16) + 128LL);
           if ( NvmeNamespaceCheckAndAcquirePoFx(v85) )
           {
             PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v85 + 128) + 8LL), 0, 2u);
             NvmeNamespaceReleasePoFx(v85);
           }
-          v87 = *((_QWORD *)v203 + 20);
+          v87 = *((_QWORD *)MasterIrp + 20);
           if ( *(_BYTE *)v87 != 1 )
           {
             goto LABEL_144;
@@ -631,10 +634,10 @@ LABEL_138:
         {
           if ( v42 )
           {
-            v55 = *(_IRP **)(v42 + 96);
-            SecurityContext = (_IO_SECURITY_CONTEXT *)*(unsigned int *)(v42 + 116);
-            *(_QWORD *)(v42 + 72) = v213;
-            *(_QWORD *)(v42 + 64) = 0LL;
+            UserApcContext = (unsigned __int64)v42->Overlay.AsynchronousParameters.UserApcContext;
+            SecurityContext = (_IO_SECURITY_CONTEXT *)HIDWORD(v42->UserBuffer);
+            v42->UserIosb = (_IO_STATUS_BLOCK *)v213;
+            *(_QWORD *)&v42->RequestorMode = 0LL;
             goto LABEL_147;
           }
           v56 = CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
@@ -653,7 +656,7 @@ LABEL_138:
                 if ( v58 < v59 && v59 - v58 >= v49 / (unsigned int)v57 )
                 {
                   v60 = *(_QWORD *)(v41 + 16);
-                  v203 = (char *)v60;
+                  MasterIrp = (char *)v60;
                   if ( v49 <= v202 )
                   {
                     v61 = *(_DWORD *)(v41 + 420);
@@ -662,7 +665,7 @@ LABEL_138:
 LABEL_118:
                       v4 = v196;
                       NVMeSGLBufferContext = GetNVMeSGLBufferContext(v60, v196);
-                      v204 = (__int64)NVMeSGLBufferContext;
+                      v204 = (_IRP *)NVMeSGLBufferContext;
                       v65 = NVMeSGLBufferContext;
                       if ( NVMeSGLBufferContext )
                       {
@@ -687,8 +690,8 @@ LABEL_118:
                         v65[3].Next = v71;
                         v70[1] = 0xFEDCBA9000000000uLL;
                         Next = v65[1].Next;
-                        v203 = (char *)v43->MdlAddress->StartVa + v43->MdlAddress->ByteOffset;
-                        v65[5].Next = (_SLIST_ENTRY *)v203;
+                        MasterIrp = (char *)v43->MdlAddress->StartVa + v43->MdlAddress->ByteOffset;
+                        v65[5].Next = (_SLIST_ENTRY *)MasterIrp;
                         MdlAddress = v43->MdlAddress;
                         v74 = *((unsigned __int16 *)&v65[7].Next + 6);
                         v210 = MdlAddress;
@@ -698,18 +701,18 @@ LABEL_118:
                         v76 = v198;
                         Alignment = NVMePrpListBufferEntry[8].Alignment;
                         v184 = Next;
-                        v78 = v203;
+                        v78 = MasterIrp;
                         LOBYTE(v183) = MajorFunction != 3;
                         v79 = *(_QWORD *)(Alignment + 1160);
                         v80 = *(_QWORD *)(Alignment + 8);
                         v188 = v75;
                         v81 = *(_QWORD *)(v79 + 8);
                         LOBYTE(v194) = MajorFunction != 3;
-                        v15 = (*(__int64 (__fastcall **)(__int64, __int64, _MDL *, char *, int, __int64 (__fastcall *)(), _SLIST_ENTRY *, int, _SLIST_ENTRY *, int))(v81 + 112))(
+                        v15 = (*(__int64 (__fastcall **)(__int64, __int64, _MDL *, char *, int, void (__fastcall *)(__int64, __int64, __int64, __int64), _SLIST_ENTRY *, int, _SLIST_ENTRY *, int))(v81 + 112))(
                                 v79,
                                 v80,
                                 v210,
-                                v203,
+                                MasterIrp,
                                 v198,
                                 NvmeContinueScatterGatherProcessIO,
                                 v65,
@@ -719,7 +722,7 @@ LABEL_118:
                         if ( v15 == -1073741789 )
                         {
                           LOBYTE(v183) = v194;
-                          v15 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, char *, int, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(NVMePrpListBufferEntry[8].Alignment + 1160) + 8LL) + 88LL))(
+                          v15 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, char *, int, void (__fastcall *)(__int64, __int64, __int64, __int64), _IRP *, int))(*(_QWORD *)(*(_QWORD *)(NVMePrpListBufferEntry[8].Alignment + 1160) + 8LL) + 88LL))(
                                   *(_QWORD *)(NVMePrpListBufferEntry[8].Alignment + 1160),
                                   *(_QWORD *)(NVMePrpListBufferEntry[8].Alignment + 8),
                                   v210,
@@ -762,7 +765,7 @@ LABEL_118:
                       }
                       if ( v63 <= 1 )
                       {
-                        v60 = (__int64)v203;
+                        v60 = (__int64)MasterIrp;
                         goto LABEL_118;
                       }
                       v56 = (unsigned __int64)NVMePrpListBufferEntry;
@@ -784,13 +787,13 @@ LABEL_132:
           v4 = v196;
           goto LABEL_138;
         }
-        v55 = (_IRP *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
-        Irp = v55;
+        UserApcContext = CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+        Irp = (PIRP)UserApcContext;
         if ( MajorFunction != 3 )
         {
 LABEL_147:
           v210 = (_MDL *)SecurityContext;
-          Irp = v55;
+          Irp = (PIRP)UserApcContext;
         }
         if ( !(_DWORD)SecurityContext )
         {
@@ -801,7 +804,7 @@ LABEL_150:
         }
         v98 = *(unsigned int *)(v41 + 64);
         if ( (unsigned int)SecurityContext % (unsigned int)v98
-          || (v209 = (unsigned __int64)v55 / v98, v99 = (unsigned __int64)v55 / v98, (unsigned __int64)v55 % v98)
+          || (v209 = UserApcContext / v98, v99 = UserApcContext / v98, UserApcContext % v98)
           || (v100 = *(_QWORD *)(v41 + 424),
               LODWORD(v208) = (unsigned int)SecurityContext / (unsigned int)v98,
               v99 >= v100)
@@ -813,7 +816,7 @@ LABEL_150:
           goto LABEL_150;
         }
         v101 = *(_QWORD *)(v41 + 16);
-        v203 = (char *)v101;
+        MasterIrp = (char *)v101;
         if ( (unsigned int)SecurityContext <= *(_DWORD *)(*(_QWORD *)(v101 + 128) + 200LL) )
         {
           v102 = *(_DWORD *)(v41 + 420);
@@ -845,7 +848,7 @@ LABEL_176:
                 }
                 v41 = v106;
               }
-              v55 = Irp;
+              UserApcContext = (unsigned __int64)Irp;
               LODWORD(SecurityContext) = (_DWORD)v210;
             }
             v107 = *(_QWORD *)(v41 + 16);
@@ -868,7 +871,7 @@ LABEL_176:
                     v4,
                     v182,
                     (unsigned int)SecurityContext,
-                    (__int64)v55,
+                    UserApcContext,
                     v209,
                     v208,
                     v193,
@@ -885,7 +888,7 @@ LABEL_135:
             if ( v103 )
             {
               v104 = ((unsigned __int64)(unsigned int)SecurityContext >> v103)
-                   + ((((unsigned int)v55 & (v102 - 1))
+                   + ((((unsigned int)UserApcContext & (v102 - 1))
                      + v102
                      + (unsigned __int64)((unsigned int)SecurityContext & (v102 - 1))
                      - 1) >> v103);
@@ -893,12 +896,12 @@ LABEL_135:
             else
             {
               v104 = (unsigned int)SecurityContext / v102
-                   + ((unsigned int)SecurityContext % v102 - 1LL + v102 + (unsigned __int64)v55 % v102) / v102;
+                   + ((unsigned int)SecurityContext % v102 - 1LL + v102 + UserApcContext % v102) / v102;
               LODWORD(SecurityContext) = (_DWORD)v210;
             }
             if ( v104 <= 1 )
             {
-              v101 = (__int64)v203;
+              v101 = (__int64)MasterIrp;
               goto LABEL_176;
             }
           }
@@ -909,7 +912,7 @@ LABEL_135:
                 v43,
                 v193,
                 (unsigned int)SecurityContext,
-                (unsigned __int64)v55,
+                UserApcContext,
                 v202,
                 v196,
                 v213,
@@ -1070,7 +1073,7 @@ LABEL_25:
             {
               IoQueueWorkItem(
                 *(PIO_WORKITEM *)(v114 + 1032),
-                NvmeControllerRefillShadowQueueRoutine,
+                (PIO_WORKITEM_ROUTINE)NvmeControllerRefillShadowQueueRoutine,
                 DelayedWorkQueue,
                 *(PVOID *)(v24 + 24));
             }
@@ -1084,7 +1087,7 @@ LABEL_25:
       KeLowerIrql(v27);
       if ( v26 )
       {
-        v115 = NvmeNamespaceProcessRequest(*(_QWORD *)(v24 + 24), (__int64)v207, v197);
+        v115 = NvmeNamespaceProcessRequest(*(_QWORD *)(v24 + 24), v207, v197);
         goto LABEL_274;
       }
       v116 = v207;
@@ -1107,22 +1110,22 @@ LABEL_25:
       v121 = 0LL;
       LODWORD(v210) = 0;
       v209 = (__int64)v213;
-      v122 = *(_QWORD *)(v118 + 16);
+      v122 = *(_IRP **)(v118 + 16);
       MajorFunction = 0;
       ProviderId = v119->Parameters.WMI.ProviderId;
       v204 = v122;
-      v124 = (char *)HIDWORD(*(_QWORD *)(v122 + 136));
-      LOBYTE(v124) = (unsigned __int8)v124 & 1;
+      v124 = (unsigned __int64)v122->Tail.Overlay.DriverContext[2] >> 32;
+      LOBYTE(v124) = v124 & 1;
       Irp = 0LL;
       QuadPart = 0LL;
       v198 = 0;
       v212 = 0;
       v125 = ProviderId;
       v201 = v118;
-      MasterIrp = (unsigned __int64)v119;
+      v216 = (unsigned __int64)v119;
       LOBYTE(v194) = 0;
       v202 = 0;
-      v203 = v124;
+      MasterIrp = (char *)v124;
       v191 = 0;
       v207 = (PIRP)ProviderId;
       v205 = ProviderId;
@@ -1152,7 +1155,7 @@ LABEL_25:
       v127 = v119->MajorFunction == 3;
       v193 = v119->MajorFunction;
       v189 = v127;
-      LODWORD(v208) = *(_DWORD *)(*(_QWORD *)(v204 + 128) + 200LL);
+      LODWORD(v208) = v204->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink[12].Blink;
       v128 = QuadPart;
       if ( !QuadPart )
       {
@@ -1161,7 +1164,7 @@ LABEL_25:
           if ( v121 )
           {
             v143 = v213;
-            UserApcContext = (unsigned __int64)v121->Overlay.AsynchronousParameters.UserApcContext;
+            v144 = (unsigned __int64)v121->Overlay.AsynchronousParameters.UserApcContext;
             ProviderId = HIDWORD(v121->UserBuffer);
             *(_QWORD *)&v121->RequestorMode = 0LL;
             v121->UserIosb = (_IO_STATUS_BLOCK *)v143;
@@ -1184,7 +1187,7 @@ LABEL_25:
           else
           {
             v151 = *(_QWORD *)(v118 + 16);
-            v203 = (char *)v151;
+            MasterIrp = (char *)v151;
             if ( (unsigned int)ProviderId > (unsigned int)v208 )
             {
               goto LABEL_301;
@@ -1216,7 +1219,7 @@ LABEL_301:
               v128 = QuadPart;
               goto LABEL_247;
             }
-            v151 = (__int64)v203;
+            v151 = (__int64)MasterIrp;
 LABEL_292:
             v156 = GetNVMeSGLBufferContext(v151, v197);
             Irp = (PIRP)v156;
@@ -1234,8 +1237,8 @@ LABEL_292:
               v157[4].Next = 0LL;
               *((_QWORD *)&v157[4].Next + 1) = v213;
               *((_BYTE *)&v157[7].Next + 14) = v158 | v127;
-              v159 = (_IRP *)MasterIrp;
-              *((_QWORD *)&v157[3].Next + 1) = *(_QWORD *)(MasterIrp + 24);
+              v159 = (_IRP *)v216;
+              *((_QWORD *)&v157[3].Next + 1) = *(_QWORD *)(v216 + 24);
               v160 = (_SLIST_ENTRY *)v159->MdlAddress;
               v159->AssociatedIrp.MasterIrp = (_IRP *)v157;
               v157[3].Next = v160;
@@ -1245,17 +1248,17 @@ LABEL_292:
               v209 = (__int64)v116->MdlAddress->StartVa + v116->MdlAddress->ByteOffset;
               v157[5].Next = (_SLIST_ENTRY *)v209;
               v207 = (PIRP)v116->MdlAddress;
-              v203 = *(char **)(v201 + 16);
+              MasterIrp = *(char **)(v201 + 16);
               v163 = KfRaiseIrql(2u);
               v186 = v161;
               v164 = v205;
-              v165 = *((_QWORD *)v203 + 16);
+              v165 = *((_QWORD *)MasterIrp + 16);
               LOBYTE(v183) = v193 != 3;
               v190 = v163;
               v166 = *(_QWORD *)(v165 + 1160);
               v167 = *(_QWORD *)(v165 + 8);
               LOBYTE(v194) = v193 != 3;
-              v115 = (*(__int64 (__fastcall **)(__int64, __int64, PIRP, __int64, unsigned int, __int64 (__fastcall *)(), PIRP, int, _SLIST_ENTRY *, int))(*(_QWORD *)(v166 + 8) + 112LL))(
+              v115 = (*(__int64 (__fastcall **)(__int64, __int64, PIRP, __int64, unsigned int, void (__fastcall *)(__int64, __int64, __int64, __int64), PIRP, int, _SLIST_ENTRY *, int))(*(_QWORD *)(v166 + 8) + 112LL))(
                        v166,
                        v167,
                        v207,
@@ -1269,9 +1272,9 @@ LABEL_292:
               if ( v115 == -1073741789 )
               {
                 LOBYTE(v183) = v194;
-                v115 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, PIRP, __int64, unsigned int, __int64 (__fastcall *)(), PIRP, int))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v203 + 16) + 1160LL) + 8LL) + 88LL))(
-                         *(_QWORD *)(*((_QWORD *)v203 + 16) + 1160LL),
-                         *(_QWORD *)(*((_QWORD *)v203 + 16) + 8LL),
+                v115 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, PIRP, __int64, unsigned int, void (__fastcall *)(__int64, __int64, __int64, __int64), PIRP, int))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)MasterIrp + 16) + 1160LL) + 8LL) + 88LL))(
+                         *(_QWORD *)(*((_QWORD *)MasterIrp + 16) + 1160LL),
+                         *(_QWORD *)(*((_QWORD *)MasterIrp + 16) + 8LL),
                          v207,
                          v209,
                          v164,
@@ -1321,7 +1324,7 @@ LABEL_273:
           PoFxIdleComponent(**(POHANDLE **)(v141 + 8), 0, 2u);
           goto LABEL_274;
         }
-        UserApcContext = v119->Parameters.Read.ByteOffset.QuadPart;
+        v144 = v119->Parameters.Read.ByteOffset.QuadPart;
         if ( v193 != 3 )
         {
 LABEL_304:
@@ -1335,7 +1338,7 @@ LABEL_304:
         }
         v169 = *(unsigned int *)(v118 + 64);
         if ( (unsigned int)ProviderId % (unsigned int)v169
-          || (v209 = UserApcContext / v169, v170 = UserApcContext / v169, UserApcContext % v169)
+          || (v209 = v144 / v169, v170 = v144 / v169, v144 % v169)
           || (v171 = *(_QWORD *)(v118 + 424), v202 = (unsigned int)ProviderId / (unsigned int)v169, v170 >= v171)
           || v171 - v170 < (unsigned int)ProviderId / (unsigned int)v169 )
         {
@@ -1345,7 +1348,7 @@ LABEL_304:
           goto LABEL_249;
         }
         v172 = *(_QWORD *)(v118 + 16);
-        v203 = (char *)v172;
+        MasterIrp = (char *)v172;
         if ( (unsigned int)ProviderId > *(_DWORD *)(*(_QWORD *)(v172 + 128) + 200LL) )
         {
           goto LABEL_329;
@@ -1356,18 +1359,18 @@ LABEL_304:
           goto LABEL_319;
         }
         if ( (unsigned int)ProviderId > v173
-          || ((v174 = *(_BYTE *)(v118 + 419), MasterIrp = (unsigned int)ProviderId, !v174)
+          || ((v174 = *(_BYTE *)(v118 + 419), v216 = (unsigned int)ProviderId, !v174)
             ? (v175 = (unsigned int)ProviderId / v173
-                    + ((unsigned int)ProviderId % v173 - 1LL + v173 + UserApcContext % v173) / v173)
-            : (v175 = (MasterIrp >> v174)
-                    + ((((v173 - 1) & (unsigned int)UserApcContext)
+                    + ((unsigned int)ProviderId % v173 - 1LL + v173 + v144 % v173) / v173)
+            : (v175 = (v216 >> v174)
+                    + ((((v173 - 1) & (unsigned int)v144)
                       + v173
                       + (unsigned __int64)((v173 - 1) & (unsigned int)ProviderId)
                       - 1) >> v174)),
               v175 > 1) )
         {
 LABEL_329:
-          v179 = NvmeSplitIoParallel(v118, v116, v127, ProviderId, UserApcContext, v208, v197, v213, 0LL, &v191);
+          v179 = NvmeSplitIoParallel(v118, v116, v127, ProviderId, v144, v208, v197, v213, 0LL, &v191);
           v6 = v191;
           v115 = v179;
           v121 = Irp;
@@ -1375,7 +1378,7 @@ LABEL_329:
           v128 = QuadPart;
           goto LABEL_247;
         }
-        v172 = (__int64)v203;
+        v172 = (__int64)MasterIrp;
 LABEL_319:
         NewNVMePrpListBufferEntry = 0LL;
         if ( (((unsigned int)ProviderId
@@ -1417,7 +1420,7 @@ LABEL_328:
                  v197,
                  v182,
                  ProviderId,
-                 UserApcContext,
+                 v144,
                  v209,
                  v202,
                  v189,
@@ -1425,30 +1428,39 @@ LABEL_328:
         goto LABEL_328;
       }
 LABEL_227:
-      v204 = v128;
-      v129 = v128;
+      v204 = (_IRP *)v128;
+      v129 = (_IRP *)v128;
 LABEL_228:
       if ( v129 )
       {
         while ( 1 )
         {
-          if ( _InterlockedCompareExchange((volatile signed __int32 *)(v129 + 104), 4, 3) == 3 )
+          if ( _InterlockedCompareExchange((volatile signed __int32 *)&v129->CancelRoutine, 4, 3) == 3 )
           {
             goto LABEL_234;
           }
           if ( !(_BYTE)v124 )
           {
-            if ( *(_DWORD *)(v129 + 104) == 1 )
+            if ( LODWORD(v129->CancelRoutine) == 1 )
             {
               LOWORD(v120) = v120 + 1;
               v202 = v120;
             }
             goto LABEL_240;
           }
-          if ( _InterlockedCompareExchange((volatile signed __int32 *)(v129 + 104), 4, 1) == 1 )
+          if ( _InterlockedCompareExchange((volatile signed __int32 *)&v129->CancelRoutine, 4, 1) == 1 )
           {
 LABEL_234:
-            v115 = NvmeSendSplitIo(v129, v197, v209, 0LL, (bool *)&MajorFunction, &v222, (int *)&v210, &v215, v194);
+            v115 = NvmeSendSplitIo(
+                     (__int64)v129,
+                     v197,
+                     v209,
+                     0LL,
+                     (bool *)&MajorFunction,
+                     &v222,
+                     (int *)&v210,
+                     &v215,
+                     v194);
             v198 = v115;
             if ( v115 == 259 )
             {
@@ -1465,12 +1477,12 @@ LABEL_234:
               if ( v115 == -2147483631 )
               {
                 v142 = v204;
-                _InterlockedCompareExchange((volatile signed __int32 *)(v204 + 104), 3, 4);
-                NvmeNamespaceQueueIo(v118, *(_IRP **)(v142 + 24), v197);
+                _InterlockedCompareExchange((volatile signed __int32 *)&v204->CancelRoutine, 3, 4);
+                NvmeNamespaceQueueIo(v118, v142->AssociatedIrp.MasterIrp, v197);
                 goto LABEL_274;
               }
               v129 = v204;
-              if ( !*(_WORD *)(v204 + 34) )
+              if ( !WORD1(v204->ThreadListEntry.Flink) )
               {
                 MajorFunction = 1;
 LABEL_244:
@@ -1482,11 +1494,11 @@ LABEL_244:
                 goto LABEL_244;
               }
             }
-            LOBYTE(v124) = (_BYTE)v203;
+            LOBYTE(v124) = (_BYTE)MasterIrp;
             v120 = v202;
           }
 LABEL_240:
-          v129 = *(_QWORD *)(v129 + 96);
+          v129 = (_IRP *)v129->Overlay.AsynchronousParameters.UserApcContext;
           v128 = QuadPart;
           v204 = v129;
           if ( !(_WORD)v120 )
@@ -1512,8 +1524,8 @@ LABEL_247:
 LABEL_249:
       if ( v121 )
       {
-        MasterIrp = (unsigned __int64)v121->AssociatedIrp.MasterIrp;
-        if ( MasterIrp )
+        v216 = (unsigned __int64)v121->AssociatedIrp.MasterIrp;
+        if ( v216 )
         {
           v132 = BYTE6(v121->Tail.CompletionKey) & 1;
           v133 = *(_QWORD *)(*(_QWORD *)(v118 + 16) + 128LL);
@@ -1522,8 +1534,8 @@ LABEL_249:
           LOBYTE(v194) = v134;
           (*(void (__fastcall **)(__int64, unsigned __int64, _QWORD))(*(_QWORD *)(v135 + 8) + 96LL))(
             v135,
-            MasterIrp,
-            v132 ^ 1u);
+            v216,
+            (unsigned __int8)v132 ^ 1u);
           if ( (unsigned __int8)v194 < 2u )
           {
             KeLowerIrql(v194);
@@ -1532,19 +1544,19 @@ LABEL_249:
           v115 = v198;
           v118 = v201;
         }
-        UserApcRoutine = v121->Overlay.AsynchronousParameters.UserApcRoutine;
-        if ( UserApcRoutine )
+        v136 = v121->Overlay.AsynchronousParameters.UserApcRoutine;
+        if ( v136 )
         {
           v137 = *(_QWORD *)(v118 + 16);
           v138 = NVMePrpListBufferEntry;
-          *((_QWORD *)UserApcRoutine + 11) = 0LL;
-          *((_DWORD *)UserApcRoutine + 27) = 0;
-          *((_DWORD *)UserApcRoutine + 26) = 0;
+          *((_QWORD *)v136 + 11) = 0LL;
+          *((_DWORD *)v136 + 27) = 0;
+          *((_DWORD *)v136 + 26) = 0;
           ExpInterlockedPushEntrySList(
             *(PSLIST_HEADER *)((char *)&v138->Alignment + *(_QWORD *)(v137 + 888)),
-            (PSLIST_ENTRY)UserApcRoutine);
+            (PSLIST_ENTRY)v136);
         }
-        FreeNVMeSGLBufferContext(*(_QWORD *)(v118 + 16), (__int64)Irp, 1);
+        FreeNVMeSGLBufferContext(*(_QWORD *)(v118 + 16), Irp, 1);
         v116->IoStatus.Status = v115;
         IofCompleteRequest(v116, 0);
         v139 = *(_QWORD *)(v118 + 128);
@@ -1569,7 +1581,7 @@ LABEL_249:
       if ( MajorFunction )
       {
         FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD *)(v118 + 16), v128);
-        FreeNVMeChainedIoSplitContext(*(_QWORD *)(v118 + 16), v197, QuadPart, (__int64)v116);
+        FreeNVMeChainedIoSplitContext(*(_QWORD *)(v118 + 16), v197, QuadPart, v116);
         v116->IoStatus.Status = v115;
         IofCompleteRequest(v116, 0);
         v180 = *(_QWORD *)(v118 + 128);

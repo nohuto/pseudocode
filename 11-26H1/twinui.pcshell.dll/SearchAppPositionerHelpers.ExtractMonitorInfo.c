@@ -56,7 +56,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
   void (__fastcall ***v31)(_QWORD, __int64 *, __int64 *); // [rsp+58h] [rbp-110h] BYREF
   __int128 v32; // [rsp+60h] [rbp-108h]
   void (__fastcall ***v33)(_QWORD, __int64 *, __int64 *); // [rsp+70h] [rbp-F8h] BYREF
-  __int64 *v34; // [rsp+78h] [rbp-F0h]
+  __int64 **v34; // [rsp+78h] [rbp-F0h]
   unsigned int v35; // [rsp+80h] [rbp-E8h] BYREF
   __int128 v36; // [rsp+88h] [rbp-E0h]
   _BYTE v37[24]; // [rsp+98h] [rbp-D0h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
 
   v3 = (__int64 *)a3;
   v5 = a1;
-  v34 = (__int64 *)a3;
+  v34 = a3;
   LODWORD(v31) = 0;
   v32 = 0LL;
   v27 = *a3;
@@ -186,7 +186,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
     {
       v20 = (float *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
                        (__int64 *)&v33,
-                       &v31);
+                       (struct tagRECT *)&v31);
       v21 = v20[1];
       v22 = *v20 + v20[2];
       v23 = v21 + v20[3];
@@ -217,10 +217,10 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x5E,
-      (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\SearchAppPositionerHelpers.h",
+      (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\SearchAppPositionerHelpers.h",
       v24);
     v5 = a1;
-    v3 = v34;
+    v3 = (__int64 *)v34;
   }
   v41.m256i_i8[1] = 0;
   *(RECT *)v5 = rcMonitor;

@@ -38,6 +38,6 @@ winrt::Windows::Foundation::IUnknown *__fastcall winrt::vector_view_base<winrt::
   }
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     a2,
-    (_QWORD *)(*(_QWORD *)v6 + 8LL * a3));
+    (RTL_SRWLOCK *)(*(_QWORD *)v6 + 8LL * a3));
   return a2;
 }

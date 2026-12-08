@@ -36,7 +36,7 @@ __int64 __fastcall UwpAppPackageInfo::GetActiveViews(__int64 a1, __int64 a2)
       {
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           *(_QWORD **)(a2 + 8),
-          *v4);
+          (struct IInspectable *)*v4);
         *(_QWORD *)(a2 + 8) += 8LL;
       }
     }

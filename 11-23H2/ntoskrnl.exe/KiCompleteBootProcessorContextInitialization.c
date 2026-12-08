@@ -39,7 +39,7 @@ __int64 KiCompleteBootProcessorContextInitialization()
   {
     KiResetBootProcessorApicMask();
   }
-  result = KiInitializePrcbContext((__int64)CurrentPrcb, 0);
+  result = KiInitializePrcbContext(CurrentPrcb, 0);
   if ( (int)result >= 0 )
   {
     if ( MmAllocateIsrStack(&CurrentPrcb->IsrStack, 0) )
@@ -78,7 +78,7 @@ __int64 KiCompleteBootProcessorContextInitialization()
                 SchedulerAssist[5] |= v4;
               }
               v9 = v17;
-              KiStartPrcbThread(v17, (__int64)CurrentPrcb);
+              KiStartPrcbThread(v17, CurrentPrcb);
               CurrentPrcb->DpcDelegateThread = (_KTHREAD *)v9;
               if ( (_DWORD)KiIrqlFlags )
               {

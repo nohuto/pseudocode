@@ -364,7 +364,7 @@ LABEL_8:
   v111 = 1;
   if ( *(_QWORD *)&v7->FinalStatus || v7->RelatedFileObject )
   {
-    if ( !CmpIsKeyDeletedForKeyBody((__int64)v7, 0LL) )
+    if ( !CmpIsKeyDeletedForKeyBody(v7, 0LL) )
     {
       NameInListWithStatus = CmpTransSearchAddTransFromKeyBody((__int64)v7, &v131);
       if ( NameInListWithStatus >= 0 )
@@ -394,7 +394,7 @@ LABEL_25:
   {
 LABEL_26:
     v21 = v134;
-    if ( CmpIsKeyDeletedForKeyBody((__int64)v134, (__int64)v20) )
+    if ( CmpIsKeyDeletedForKeyBody(v134, (__int64)v20) )
     {
       v16 = 0;
       v97 = ((__int64)v21->PrivateCacheMap & 1) == 0;
@@ -1144,7 +1144,8 @@ LABEL_98:
   v60 = v129;
   if ( NameInListWithStatus >= 0 && a7 && v129 )
   {
-    *(_QWORD *)&v141 = __PAIR64__(a5, BugCheckParameter3_4);
+    LODWORD(v141) = BugCheckParameter3_4;
+    DWORD1(v141) = a5;
     *((_QWORD *)&v141 + 1) = Src;
     SeAdtRegistryValueChangedAuditAlarm(0LL, (__int64)v129, 0LL, &String2->Length, v134, v138, (__int64)&v140, v121);
   }

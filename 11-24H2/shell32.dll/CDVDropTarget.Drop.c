@@ -95,7 +95,7 @@ __int64 __fastcall CDVDropTarget::Drop(
     }
     SetForegroundWindow(*((HWND *)v5 + 89));
     *a5 = 0;
-    SafeRelease<IViewSettings>((__int64 *)&v20);
+    SafeRelease<IViewSettings>((IUnknown *)&v20);
   }
   else
   {
@@ -121,7 +121,7 @@ __int64 __fastcall CDVDropTarget::Drop(
           v10 = (const struct _ITEMID_CHILD *)(*(__int64 (__fastcall **)(struct IChildId *))(*(_QWORD *)v20 + 24LL))(v20);
         }
         CDVDropTarget::_PerformDrop(this, *((EdpHelpers **)v5 + 89), (struct IDropTarget *)v14, v19, v15, v9, v10, a5);
-        SafeRelease<IViewSettings>((__int64 *)&v20);
+        SafeRelease<IViewSettings>((IUnknown *)&v20);
       }
       else
       {
@@ -140,7 +140,7 @@ __int64 __fastcall CDVDropTarget::Drop(
     (int *)&v18,
     (int *)a5,
     (int *)&v22,
-    (int *)&v23,
+    &v23,
     (unsigned int *)&v23.y,
     (__int64 *)this + 1);
   CDVDropTarget::DragLeave(this);

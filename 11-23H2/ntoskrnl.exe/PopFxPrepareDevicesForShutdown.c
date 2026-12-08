@@ -20,7 +20,7 @@ _QWORD *PopFxPrepareDevicesForShutdown()
   PopFxEnableShutdownActiveBias = 1;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopFxDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopFxDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopFxDeviceListLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

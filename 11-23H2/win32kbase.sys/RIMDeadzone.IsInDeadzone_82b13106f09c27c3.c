@@ -184,21 +184,21 @@ LABEL_20:
       lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(
         *(unsigned int *)(v38 + 464),
         &v54,
-        (int *)&v55->ptHimetricLocation,
+        &v55->ptHimetricLocation,
         (__int64)a2 + 20,
         *(_DWORD *)(v38 + 464));
       v40 = SGDGetUserSessionState(v39);
       lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(
         *(unsigned int *)(v40 + 464),
         &v45,
-        (int *)p_ptPixelLocation,
+        p_ptPixelLocation,
         (__int64)a2 + 4,
         *(_DWORD *)(v40 + 464));
       v42 = SGDGetUserSessionState(v41);
       lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(
         *(unsigned int *)(v42 + 464),
-        v46,
-        (int *)v51,
+        (struct tagPOINT *)v46,
+        v51,
         (__int64)v56 + 4,
         *(_DWORD *)(v42 + 464));
       if ( v10 || *(_DWORD *)(SGDGetUserSessionState(v43) + 28) == 6 )

@@ -14,7 +14,9 @@ _QWORD *__fastcall lambda_28173a8c926c87e1969fb34dfb279c06_::_lambda_28173a8c926
         __int64 a4)
 {
   *a1 = a2;
-  wil::com_ptr_t<IUnknown,wil::err_exception_policy>::com_ptr_t<IUnknown,wil::err_exception_policy>(a1 + 1, *a3);
+  wil::com_ptr_t<IUnknown,wil::err_exception_policy>::com_ptr_t<IUnknown,wil::err_exception_policy>(
+    (GUID *)(a1 + 1),
+    (IAgileReference *)*a3);
   wil::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
     (__int64)(a1 + 2),
     a4);

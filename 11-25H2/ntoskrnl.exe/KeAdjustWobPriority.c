@@ -82,8 +82,8 @@ char __fastcall KeAdjustWobPriority(__int64 BugCheckParameter1, int a2)
     *(_BYTE *)(v3 + BugCheckParameter1 + 824) = v7 + 1;
     *(_DWORD *)(BugCheckParameter1 + 856) |= 1 << v3;
   }
-  v9 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
-  KiSetPriorityThread(BugCheckParameter1, &v13, v9);
+  v9 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
+  KiSetPriorityThread((PKTHREAD)BugCheckParameter1, &v13, v9);
   v10 = v13 == 0;
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   if ( !v10 )

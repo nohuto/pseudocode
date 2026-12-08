@@ -13,32 +13,32 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsQueryUsnJournal(__int64 a1, PIRP a2)
 {
-  _QWORD *v2; // r14
-  __int64 v4; // r13
+  _QWORD *p_Type; // r14
+  _IO_STACK_LOCATION *CurrentStackLocation; // r13
   int v6; // r12d
-  __int64 v7; // rcx
+  PMDL MdlAddress; // rcx
   unsigned int v9; // r8d
-  __int64 v10; // r15
-  __int64 v11; // rdx
+  PFILE_OBJECT FileObject; // r15
+  _QWORD *FsContext; // rdx
   __int64 v12; // rsi
-  __int64 v13; // r15
+  _BYTE *FsContext2; // r15
   __int64 v14; // r9
   int v15; // eax
   int v16; // eax
-  __int64 v17; // r15
+  ULONG_PTR v17; // r15
   __int64 v18; // r10
   unsigned __int16 v19; // cx
 
   *(_DWORD *)(a1 + 12) |= 1u;
-  v2 = (_QWORD *)a2[3];
-  v4 = a2[23];
+  p_Type = &a2->AssociatedIrp.MasterIrp->Type;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v6 = 1;
-  if ( !v2 )
+  if ( !p_Type )
   {
-    v7 = a2[1];
-    if ( !v7 )
+    MdlAddress = a2->MdlAddress;
+    if ( !MdlAddress )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -50,17 +50,17 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _QWORD *a2)
         return 3221225704LL;
       }
       v9 = 2823208;
-      goto LABEL_70;
+      goto LABEL_69;
     }
-    if ( (*(_BYTE *)(v7 + 10) & 5) != 0 )
+    if ( (MdlAddress->MdlFlags & 5) != 0 )
     {
-      v2 = *(_QWORD **)(v7 + 24);
+      p_Type = MdlAddress->MappedSystemVa;
     }
     else
     {
-      v2 = MmMapLockedPagesSpecifyCache((PMDL)v7, 0, MmCached, 0LL, 0, 0x40000010u);
+      p_Type = MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, 0x40000010u);
     }
-    if ( !v2 )
+    if ( !p_Type )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -74,7 +74,7 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _QWORD *a2)
       return 3221225626LL;
     }
   }
-  if ( *(_DWORD *)(v4 + 8) < 0x38u )
+  if ( CurrentStackLocation->Parameters.Read.Length < 0x38 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -86,30 +86,30 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _QWORD *a2)
       return 3221225704LL;
     }
     v9 = 2823218;
-LABEL_70:
+LABEL_69:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC00000E8, v9);
     return 3221225704LL;
   }
-  v10 = *(_QWORD *)(v4 + 48);
-  v11 = *(_QWORD *)(v10 + 24);
-  if ( v11 )
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v12 = *(_QWORD *)(v11 + 192);
-    v13 = *(_QWORD *)(v10 + 32);
-    v14 = *(_QWORD *)(v11 + 184);
+    v12 = FsContext[24];
+    FsContext2 = FileObject->FsContext2;
+    v14 = FsContext[23];
     v15 = *(_DWORD *)(v12 + 4);
     if ( (v15 & 1) == 0 )
     {
-      if ( !v13 || *(_BYTE *)(v13 + 88) != 4 || (v15 & 2) == 0 )
+      if ( !FsContext2 || FsContext2[88] != 4 || (v15 & 2) == 0 )
       {
         NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
       }
       goto LABEL_25;
     }
-    if ( v13 )
+    if ( FsContext2 )
     {
 LABEL_25:
-      NtfsAcquireSharedVcb(a1, *(_QWORD *)(v11 + 192), 1);
+      NtfsAcquireSharedVcb(a1, FsContext[24], 1);
       v16 = *(_DWORD *)(v12 + 4);
       if ( (v16 & 1) != 0 )
       {
@@ -129,38 +129,38 @@ LABEL_25:
         }
         else if ( (v16 & 0x80000) != 0 )
         {
-          NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v12 + 40) + 184LL), *(_QWORD *)(v12 + 40), 0);
+          NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v12 + 40) + 184LL), *(_QWORD *)(v12 + 40), 0);
           v17 = 56LL;
-          *v2 = *(_QWORD *)(v12 + 1912);
-          v2[1] = *(_QWORD *)(v12 + 1928);
-          v2[2] = *(_QWORD *)(*(_QWORD *)(v12 + 40) + 32LL);
-          v2[3] = *(_QWORD *)(v12 + 1920);
-          v2[4] = *(_QWORD *)(v12 + 7776);
-          v2[5] = *(_QWORD *)(v12 + 1896);
-          v2[6] = *(_QWORD *)(v12 + 1904);
-          if ( *(_DWORD *)(v4 + 8) >= 0x3Cu )
+          *p_Type = *(_QWORD *)(v12 + 1912);
+          p_Type[1] = *(_QWORD *)(v12 + 1928);
+          p_Type[2] = *(_QWORD *)(*(_QWORD *)(v12 + 40) + 32LL);
+          p_Type[3] = *(_QWORD *)(v12 + 1920);
+          p_Type[4] = *(_QWORD *)(v12 + 7776);
+          p_Type[5] = *(_QWORD *)(v12 + 1896);
+          p_Type[6] = *(_QWORD *)(v12 + 1904);
+          if ( CurrentStackLocation->Parameters.Read.Length >= 0x3C )
           {
-            *((_DWORD *)v2 + 14) = 262146;
-            if ( *(_DWORD *)(v4 + 8) < 0x40u )
+            *((_DWORD *)p_Type + 14) = 262146;
+            if ( CurrentStackLocation->Parameters.Read.Length < 0x40 )
             {
               v17 = 60LL;
             }
             else
             {
               v17 = 64LL;
-              *((_DWORD *)v2 + 15) = 0;
+              *((_DWORD *)p_Type + 15) = 0;
             }
-            if ( *(_DWORD *)(v4 + 8) >= 0x50u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x50 )
             {
-              *((_DWORD *)v2 + 15) = 0;
-              v2[8] = 0LL;
-              v2[9] = 0LL;
+              *((_DWORD *)p_Type + 15) = 0;
+              p_Type[8] = 0LL;
+              p_Type[9] = 0LL;
               ExAcquireResourceSharedLite((PERESOURCE)(v12 + 8032), 1u);
               if ( (*(_DWORD *)(v12 + 8008) & 1) != 0 )
               {
-                *((_DWORD *)v2 + 15) |= 1u;
-                v2[8] = *(_QWORD *)(v12 + 8016);
-                v2[9] = *(_QWORD *)(v12 + 8024);
+                *((_DWORD *)p_Type + 15) |= 1u;
+                p_Type[8] = *(_QWORD *)(v12 + 8016);
+                p_Type[9] = *(_QWORD *)(v12 + 8024);
               }
               ExReleaseResourceLite((PERESOURCE)(v12 + 8032));
               v17 = 80LL;
@@ -168,7 +168,7 @@ LABEL_25:
           }
           NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v12 + 40) + 184LL), 0);
           NtfsReleaseVcb(a1, v12);
-          a2[7] = v17;
+          a2->IoStatus.Information = v17;
           NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, 0, a2 != 0LL, 1);
           return 0LL;
         }
@@ -229,7 +229,7 @@ LABEL_25:
       v19 >> 1,
       v18 + 32,
       v14,
-      *(_QWORD *)(*(_QWORD *)(v11 + 184) + 8LL));
+      *(_QWORD *)(FsContext[23] + 8LL));
   }
   if ( NtfsStatusDebugFlags )
   {

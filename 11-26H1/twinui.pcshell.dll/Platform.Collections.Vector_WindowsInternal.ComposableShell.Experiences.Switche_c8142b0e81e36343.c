@@ -23,23 +23,23 @@ void __fastcall Platform::Collections::Vector<WindowsInternal::ComposableShell::
         int a3)
 {
   __int64 v6; // rax
-  __int64 v7; // rbx
-  __int64 v8; // rdi
-  __int64 v9; // rbx
-  __int64 v10; // [rsp+20h] [rbp-20h]
+  struct IUnknown *v7; // rbx
+  struct IUnknown *v8; // rdi
+  struct IUnknown *v9; // rbx
+  struct IUnknown *v10; // [rsp+20h] [rbp-20h]
   __int64 v11; // [rsp+30h] [rbp-10h] BYREF
   __int64 v12; // [rsp+38h] [rbp-8h]
-  __int64 v13; // [rsp+70h] [rbp+30h]
-  __int64 v14; // [rsp+88h] [rbp+48h]
+  struct IUnknown *v13; // [rsp+70h] [rbp+30h]
+  struct IUnknown *v14; // [rsp+88h] [rbp+48h]
 
   if ( *(_BYTE *)(a1 + 112) )
   {
     v6 = Platform::Details::Heap::Allocate(48LL, 64LL);
-    v7 = Platform::Collections::Details::VectorChangedEventArgs::VectorChangedEventArgs(v6, a2, a3);
-    v10 = __abi_winrt_ptr_ctor(v7);
+    v7 = (struct IUnknown *)Platform::Collections::Details::VectorChangedEventArgs::VectorChangedEventArgs(v6, a2, a3);
+    v10 = (struct IUnknown *)__abi_winrt_ptr_ctor(v7);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
-    v8 = __abi_winrt_ptr_ctor(a1);
-    v9 = __abi_winrt_ptr_ctor(v10);
+    v8 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a1);
+    v9 = (struct IUnknown *)__abi_winrt_ptr_ctor(v10);
     v11 = __abi_winrt_ptr_ctor(v8);
     v12 = __abi_winrt_ptr_ctor(v9);
     Platform::EventSource::DoInvokeVoid<Windows::Foundation::Collections::VectorChangedEventHandler<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>,_lambda_0185f2fcaf29182e01e5e20f55c595fb_>(
@@ -48,8 +48,8 @@ void __fastcall Platform::Collections::Vector<WindowsInternal::ComposableShell::
       (_lambda_fa30a613036bcec23797998bf71b5136_ *)&v11);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v9);
-    v13 = __abi_winrt_ptr_ctor((a1 + 32) & -(__int64)(a1 != 0));
-    v14 = __abi_winrt_ptr_ctor(v10);
+    v13 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)((a1 + 32) & -(__int64)(a1 != 0)));
+    v14 = (struct IUnknown *)__abi_winrt_ptr_ctor(v10);
     v11 = __abi_winrt_ptr_ctor(v13);
     v12 = __abi_winrt_ptr_ctor(v14);
     Platform::EventSource::DoInvokeVoid<Windows::UI::Xaml::Interop::BindableVectorChangedEventHandler,_lambda_fa30a613036bcec23797998bf71b5136_>(

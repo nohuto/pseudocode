@@ -12,7 +12,7 @@
 __int64 QueryRemoteSessionInitialApplication()
 {
   unsigned int v0; // edi
-  CUser *v1; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v1; // rcx
   unsigned __int16 v2; // dx
   __int64 *v3; // rbx
   __int64 *v4; // rax
@@ -45,9 +45,9 @@ __int64 QueryRemoteSessionInitialApplication()
     else
     {
       v1 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v2 = 12;
         goto LABEL_11;
@@ -57,13 +57,13 @@ __int64 QueryRemoteSessionInitialApplication()
   else
   {
     v1 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v2 = 11;
 LABEL_11:
-      WPP_SF_(*((_QWORD *)v1 + 2), v2, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+      WPP_SF_(v1->Logger, v2, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
     }
   }
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,unsigned char (*)(void *),&unsigned char WinStationFreeMemory(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,unsigned char (*)(void *),&unsigned char WinStationFreeMemory(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&v9);

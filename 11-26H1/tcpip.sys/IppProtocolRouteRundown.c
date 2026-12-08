@@ -20,7 +20,7 @@ _QWORD *__fastcall IppProtocolRouteRundown(__int64 a1)
   int v2; // r13d
   __int64 v3; // rdx
   _QWORD *result; // rax
-  void *v5; // r14
+  _QWORD *v5; // r14
   int v6; // edi
   int v7; // eax
   __int64 v8; // rsi
@@ -73,11 +73,11 @@ _QWORD *__fastcall IppProtocolRouteRundown(__int64 a1)
     v20 = 1;
     v31 = 0LL;
     v30 = 0LL;
-    RtlAcquireScalableReadLock((PKSPIN_LOCK)v5 + 32, &v23, v19);
+    RtlAcquireScalableReadLock(v5 + 32, &v23, v19);
     do
     {
       LOWORD(v18) = 0;
-      v7 = PtEnumOverTable(*((_QWORD *)v5 + 72), 0LL, 0LL, (__int64)&v30, 0LL, v18, (__int64)&v20, (__int64)&v25);
+      v7 = PtEnumOverTable(v5[72], 0LL, 0LL, (__int64)&v30, 0LL, v18, (__int64)&v20, (__int64)&v25);
       v24 = v7;
       if ( !v20 )
       {
@@ -172,7 +172,7 @@ LABEL_16:
       v7 = v24;
     }
     while ( v7 != -1073741197 );
-    RtlReleaseScalableReadLock((__int64)v5 + 256, v23, v19[0]);
+    RtlReleaseScalableReadLock((__int64)(v5 + 32), v23, v19[0]);
     IppDereferenceCompartment(v5);
     result = IppGetNextCompartment(v29, v6, 0LL);
     v26 = result;

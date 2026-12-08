@@ -69,7 +69,7 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
   ULONG_PTR v32; // rsi
   unsigned __int64 v33; // rax
   volatile signed __int32 *result; // rax
-  volatile signed __int32 *v35; // r12
+  __int64 v35; // r12
   unsigned int v36; // ebx
   __int64 v37; // rax
   int v38; // edx
@@ -77,67 +77,65 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
   int v40; // eax
   _QWORD *v41; // r15
   __int64 LargePage; // rax
-  __int64 v43; // rdx
-  volatile signed __int32 *v44; // rbx
+  __int64 v43; // rbx
   int ContiguousPages; // r14d
-  __int64 v46; // rdx
-  unsigned __int64 v47; // r15
-  ULONG_PTR v48; // rcx
-  __int64 v49; // r13
-  int v50; // r14d
-  bool v51; // bl
-  unsigned __int64 *v52; // rbx
-  unsigned __int8 v53[8]; // [rsp+70h] [rbp-90h] BYREF
-  unsigned __int64 v54; // [rsp+78h] [rbp-88h] BYREF
-  __int64 v55; // [rsp+80h] [rbp-80h] BYREF
-  _QWORD *v56; // [rsp+88h] [rbp-78h]
-  ULONG_PTR v57; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v58; // [rsp+98h] [rbp-68h]
-  __int64 v59; // [rsp+A0h] [rbp-60h] BYREF
-  unsigned __int64 v60; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 v61; // [rsp+B0h] [rbp-50h] BYREF
-  _BYTE *v62; // [rsp+B8h] [rbp-48h]
-  unsigned __int64 v63; // [rsp+C0h] [rbp-40h]
-  volatile signed __int32 *v64; // [rsp+C8h] [rbp-38h]
-  __int64 *v65; // [rsp+D0h] [rbp-30h]
-  unsigned __int64 *v66; // [rsp+D8h] [rbp-28h]
-  ULONG_PTR v67; // [rsp+E0h] [rbp-20h]
-  __int128 v68; // [rsp+E8h] [rbp-18h] BYREF
+  unsigned __int64 v45; // r15
+  ULONG_PTR v46; // rcx
+  __int64 v47; // r13
+  int v48; // r14d
+  bool v49; // bl
+  unsigned __int64 *v50; // rbx
+  unsigned __int8 v51[8]; // [rsp+70h] [rbp-90h] BYREF
+  unsigned __int64 v52; // [rsp+78h] [rbp-88h] BYREF
+  __int64 v53; // [rsp+80h] [rbp-80h] BYREF
+  _QWORD *v54; // [rsp+88h] [rbp-78h]
+  ULONG_PTR v55; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v56; // [rsp+98h] [rbp-68h]
+  __int64 v57; // [rsp+A0h] [rbp-60h] BYREF
+  unsigned __int64 v58; // [rsp+A8h] [rbp-58h] BYREF
+  __int64 v59; // [rsp+B0h] [rbp-50h] BYREF
+  _BYTE *v60; // [rsp+B8h] [rbp-48h]
+  unsigned __int64 v61; // [rsp+C0h] [rbp-40h]
+  volatile signed __int32 *v62; // [rsp+C8h] [rbp-38h]
+  __int64 *v63; // [rsp+D0h] [rbp-30h]
+  unsigned __int64 *v64; // [rsp+D8h] [rbp-28h]
+  ULONG_PTR v65; // [rsp+E0h] [rbp-20h]
+  __int128 v66; // [rsp+E8h] [rbp-18h] BYREF
   __int128 Buf1; // [rsp+F8h] [rbp-8h] BYREF
-  __int128 v70; // [rsp+108h] [rbp+8h]
-  __int128 v71; // [rsp+118h] [rbp+18h]
-  _OWORD v72[3]; // [rsp+128h] [rbp+28h] BYREF
-  _QWORD v73[16]; // [rsp+160h] [rbp+60h] BYREF
+  __int128 v68; // [rsp+108h] [rbp+8h]
+  __int128 v69; // [rsp+118h] [rbp+18h]
+  _OWORD v70[3]; // [rsp+128h] [rbp+28h] BYREF
+  _QWORD v71[16]; // [rsp+160h] [rbp+60h] BYREF
 
   v7 = a7;
   v8 = 0;
   v9 = a5;
   v10 = (volatile signed __int32 *)Buf2;
-  v58 = a2;
-  v55 = a1;
+  v56 = a2;
+  v53 = a1;
   v13 = *(_QWORD *)(a1 + 56);
-  v66 = (unsigned __int64 *)a3;
-  v60 = a4;
+  v64 = (unsigned __int64 *)a3;
+  v58 = a4;
   v15 = *(_DWORD *)(a1 + 80);
   v16 = *(_QWORD *)a1;
   v17 = v15 >> 8;
   *a7 = 0;
-  v64 = a5;
-  v65 = Buf2;
-  v62 = a7;
+  v62 = a5;
+  v63 = Buf2;
+  v60 = a7;
   v18 = ((v16 & 0xFFFFFFFFFFFFF000uLL) - (v16 & 0xFFFFFFFFFFFF0000uLL)) >> 12;
   v19 = (*(_DWORD *)(a2 + 48) & 0x200000) == 0;
-  v53[0] = 0;
-  v61 = 0LL;
-  v57 = 0LL;
-  memset(v72, 0, sizeof(v72));
-  v59 = v13;
-  v54 = v16 & 0xFFFFFFFFFFFF0000uLL;
-  v63 = v18;
+  v51[0] = 0;
+  v59 = 0LL;
+  v55 = 0LL;
+  memset(v70, 0, sizeof(v70));
+  v57 = v13;
+  v52 = v16 & 0xFFFFFFFFFFFF0000uLL;
+  v61 = v18;
   Buf1 = 0LL;
-  v70 = 0LL;
-  v71 = 0LL;
   v68 = 0LL;
+  v69 = 0LL;
+  v66 = 0LL;
   if ( !v19 )
   {
     v25 = *((_QWORD *)a5 + 1) | 0x8000000000000000uLL;
@@ -149,13 +147,13 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
     }
     return v9;
   }
-  ProtoPteAddress = MiGetProtoPteAddress(a2, v16 >> 12, 12, &v61);
-  if ( !ProtoPteAddress || !v61 || ProtoPteAddress != a3 )
+  ProtoPteAddress = MiGetProtoPteAddress(a2, v16 >> 12, 12, &v59);
+  if ( !ProtoPteAddress || !v59 || ProtoPteAddress != a3 )
   {
     return v9;
   }
-  v21 = *(_QWORD *)(v61 + 8);
-  v22 = v21 + 8 * (*(unsigned int *)(v61 + 44) - (unsigned __int64)(*(_DWORD *)(v61 + 52) & 0x3FFFFFFF));
+  v21 = *(_QWORD *)(v59 + 8);
+  v22 = v21 + 8 * (*(unsigned int *)(v59 + 44) - (unsigned __int64)(*(_DWORD *)(v59 + 52) & 0x3FFFFFFF));
   if ( (a3 & 0xFFFFFFFFFFFFF000uLL) > v21 )
   {
     v21 = a3 & 0xFFFFFFFFFFFFF000uLL;
@@ -173,14 +171,14 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
   {
     return v9;
   }
-  v7 = v62;
-  v24 = *(_WORD *)(*(_QWORD *)v61 + 60LL) & 0x3FF;
+  v7 = v60;
+  v24 = *(_WORD *)(*(_QWORD *)v59 + 60LL) & 0x3FF;
 LABEL_16:
   v26 = 16LL;
   v27 = (_QWORD *)*((_QWORD *)qword_140E30208 + v24);
-  v56 = v27;
-  v28 = a3 - v23 - (_QWORD)v73;
-  v29 = v73;
+  v54 = v27;
+  v28 = a3 - v23 - (_QWORD)v71;
+  v29 = v71;
   do
   {
     *v29 = *(_QWORD *)((char *)v29 + v28);
@@ -191,7 +189,7 @@ LABEL_16:
   v30 = 0;
   v31 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(a5 + 0x88000000000LL) >> 4);
   v32 = -1LL;
-  v67 = v31;
+  v65 = v31;
   while ( 1 )
   {
     if ( v30 >= 0x10 )
@@ -212,11 +210,11 @@ LABEL_31:
         return v9;
       }
       v8 = 1;
-      MiInitializePageColorBase(v59, 3, (*(_DWORD *)(v58 + 48) >> 12) & 0x7F, (__int64)&v68);
-      v36 = (DWORD2(v68) >> 9) & 0x3F;
+      MiInitializePageColorBase(v57, 3, (*(_DWORD *)(v56 + 48) >> 12) & 0x7F, (__int64)&v66);
+      v36 = (DWORD2(v66) >> 9) & 0x3F;
       goto LABEL_33;
     }
-    v33 = v73[v30];
+    v33 = v71[v30];
     if ( (v33 & 1) != 0 )
     {
       break;
@@ -234,24 +232,24 @@ LABEL_28:
   {
     return v9;
   }
-  v35 = (volatile signed __int32 *)(48 * v32 - 0x220000000000LL);
-  if ( v35 == a5 )
+  v35 = 48 * v32 - 0x220000000000LL;
+  if ( (volatile signed __int32 *)v35 == a5 )
   {
     goto LABEL_31;
   }
   v36 = MiPageToNode(v32);
 LABEL_33:
-  *(_BYTE *)(57216LL * v36 + v56[2] + 5187) = 1;
+  *(_BYTE *)(57216LL * v36 + v54[2] + 5187) = 1;
   *((_QWORD *)a5 + 3) &= 0xC000000000000000uLL;
   if ( !(unsigned int)MiAddLockedPageCharge((__int64)a5, 0) )
   {
     if ( v8 == 1 )
     {
-      MiReleaseNonPagedResources((__int64)v56, 1uLL);
+      MiReleaseNonPagedResources((__int64)v54, 1uLL);
     }
     return v9;
   }
-  MiCopyPfnEntryRaw((__int64)v72, (__int64 *)a5);
+  MiCopyPfnEntryRaw((__int64)v70, (__int64 *)a5);
   _InterlockedAnd64((volatile signed __int64 *)a5 + 3, 0x7FFFFFFFFFFFFFFFuLL);
   if ( Buf2 )
   {
@@ -259,9 +257,9 @@ LABEL_33:
     MiCopyPfnEntryRaw((__int64)&Buf1, Buf2);
     MiUnlockProtoPoolPage((ULONG_PTR)Buf2, 0x11u);
   }
-  v37 = MiReleaseFaultState(v55 + 56, 1u, v53);
+  v37 = MiReleaseFaultState(v53 + 56, 1u, v51);
   v38 = 1;
-  v58 = v37;
+  v56 = v37;
   if ( v8 == 1 )
   {
     CurrentIrql = KeGetCurrentIrql();
@@ -271,58 +269,56 @@ LABEL_33:
       LOBYTE(v38) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v38);
     }
-    v53[0] = CurrentIrql;
-    v40 = MiProtectionToCacheAttribute((v60 >> 5) & 0x1F);
-    v41 = v56;
-    LargePage = MiGetLargePage(v56, v54, 2u, v36, v40, 0x12u, *(ULONG64 **)(v55 + 96), 0LL);
-    v44 = (volatile signed __int32 *)LargePage;
+    v51[0] = CurrentIrql;
+    v40 = MiProtectionToCacheAttribute((v58 >> 5) & 0x1F);
+    v41 = v54;
+    LargePage = MiGetLargePage(v54, v52, 2u, v36, v40, 0x12u, *(ULONG64 **)(v53 + 96), 0LL);
+    v43 = LargePage;
     if ( LargePage )
     {
       MiConvertLargeActivePageToChain(LargePage);
-      v47 = v63;
-      v48 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v44 + 0x88000000000LL) >> 4);
-      v49 = 16LL;
-      v57 = v48;
+      v45 = v61;
+      v46 = 0xAAAAAAAAAAAAAAABuLL * ((v43 + 0x220000000000LL) >> 4);
+      v47 = 16LL;
+      v55 = v46;
       do
       {
         if ( (MiFlags & 0x80u) != 0LL && (++dword_140E303F0 & MmPageValidationFrequency) == 0 )
         {
-          MiArePageContentsZero(v48, 1uLL);
-          v48 = v57;
+          MiArePageContentsZero(v46, 1uLL);
+          v46 = v55;
         }
-        if ( (v48 & 0xF) == v47 )
+        if ( (v46 & 0xF) == v45 )
         {
-          v32 = v48;
-          v35 = v44;
+          v32 = v46;
+          v35 = v43;
         }
         else
         {
-          MiReleaseFreshPageAtDpc(v44);
-          v48 = v57;
+          MiReleaseFreshPageAtDpc(v43);
+          v46 = v55;
         }
-        ++v48;
-        v44 += 12;
-        v57 = v48;
-        --v49;
+        ++v46;
+        v43 += 48LL;
+        v55 = v46;
+        --v47;
       }
-      while ( v49 );
-      v10 = (volatile signed __int32 *)v65;
-      v9 = v64;
+      while ( v47 );
+      v10 = (volatile signed __int32 *)v63;
+      v9 = v62;
       if ( KiIrqlFlags )
       {
-        LOBYTE(v46) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v46);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
-      v41 = v56;
+      v41 = v54;
       ContiguousPages = 0;
     }
     else
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v43) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v43);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
       MiReleaseNonPagedResources((__int64)v41, 1uLL);
@@ -331,73 +327,73 @@ LABEL_33:
   }
   else
   {
-    v35 = (volatile signed __int32 *)(48 * v32 - 0x220000000000LL);
-    v50 = (((v17 & 1) == 0) + 8256) << 17;
+    v35 = 48 * v32 - 0x220000000000LL;
+    v48 = (((v17 & 1) == 0) + 8256) << 17;
     if ( KeGetCurrentThread() == *(struct _KTHREAD **)&KeSwapProcessOrStackThread )
     {
-      v50 |= 8u;
+      v48 |= 8u;
     }
-    v41 = v56;
+    v41 = v54;
     ContiguousPages = MiFindContiguousPagesEx(
-                        (_DWORD)v56,
+                        (__int64)v54,
                         v32,
                         v32,
-                        0,
+                        0LL,
                         0,
                         1LL,
                         (unsigned __int8)BYTE2(*((_DWORD *)a5 + 8)) >> 6,
                         v36,
                         255,
-                        v50,
+                        v48,
                         0,
                         0LL,
                         0LL,
-                        (__int64)&v57);
+                        &v55);
   }
-  v51 = 0;
-  MiRelockFaultState(v55 + 56, v58);
+  v49 = 0;
+  MiRelockFaultState(v53 + 56, v56);
   if ( v10 )
   {
-    *((_QWORD *)&v70 + 1) |= 0x8000000000000000uLL;
+    *((_QWORD *)&v68 + 1) |= 0x8000000000000000uLL;
     MiRelockProtoPoolPage((__int64)v10, 0LL);
-    LODWORD(v54) = 0;
+    LODWORD(v52) = 0;
     while ( _interlockedbittestandset64(v10 + 6, 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v54);
+        KeYieldProcessorEx(&v52);
       }
       while ( *((__int64 *)v10 + 3) < 0 );
     }
-    v51 = memcmp(&Buf1, (const void *)v10, 0x30uLL) != 0;
+    v49 = memcmp(&Buf1, (const void *)v10, 0x30uLL) != 0;
     _InterlockedAnd64((volatile signed __int64 *)v10 + 3, 0x7FFFFFFFFFFFFFFFuLL);
     MiReturnPfnReferenceCountAtDpc((__int64)v10);
   }
-  LODWORD(v59) = 0;
+  LODWORD(v57) = 0;
   while ( _interlockedbittestandset64(v9 + 6, 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v59);
+      KeYieldProcessorEx(&v57);
     }
     while ( *((__int64 *)v9 + 3) < 0 );
   }
-  if ( v51
-    || memcmp(v72, (const void *)v9, 0x30uLL)
+  if ( v49
+    || memcmp(v70, (const void *)v9, 0x30uLL)
     || (*((_QWORD *)v9 + 3) & 0x4000000000000000LL) != 0
-    || (v52 = v66, !(unsigned int)MiIsFaultPteIntact(v55, *(_QWORD *)v55, (__int64)v66, &v60)) )
+    || (v50 = v64, !(unsigned int)MiIsFaultPteIntact(v53, *(_QWORD *)v53, (__int64)v64, &v58)) )
   {
     if ( ContiguousPages >= 0 )
     {
       _InterlockedAnd64((volatile signed __int64 *)v9 + 3, 0x7FFFFFFFFFFFFFFFuLL);
       MiReleaseFreshPageAtDpc(v35);
       MiReleaseNonPagedResources((__int64)v41, 1uLL);
-      LODWORD(v55) = 0;
+      LODWORD(v53) = 0;
       while ( _interlockedbittestandset64(v9 + 6, 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v55);
+          KeYieldProcessorEx(&v53);
         }
         while ( *((__int64 *)v9 + 3) < 0 );
       }
@@ -412,14 +408,14 @@ LABEL_33:
       MiRemoveLockedPageCharge((__int64)v9);
       return v9;
     }
-    MiCopyPage(v32, v67, (v60 & 0x40) != 0 ? 20 : 12);
-    MiSwapHardFaultPage(v52, (__int64)v9, (__int64)v35);
-    WORD1(v54) = HIWORD(*((_DWORD *)v35 + 8));
-    LOWORD(v54) = 0;
-    *((_DWORD *)v35 + 8) = v54;
+    MiCopyPage(v32, v65, (v58 & 0x40) != 0 ? 20 : 12);
+    MiSwapHardFaultPage(v50, (__int64)v9, v35);
+    WORD1(v52) = HIWORD(*(_DWORD *)(v35 + 32));
+    LOWORD(v52) = 0;
+    *(_DWORD *)(v35 + 32) = v52;
     MiReturnResident((__int64)v41, 1uLL);
-    result = v35;
-    *v62 = 1;
+    result = (volatile signed __int32 *)v35;
+    *v60 = 1;
   }
   return result;
 }

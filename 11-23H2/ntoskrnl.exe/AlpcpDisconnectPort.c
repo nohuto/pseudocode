@@ -49,7 +49,7 @@ __int64 __fastcall AlpcpDisconnectPort(__int64 a1, char a2)
     *v6 |= 0x20u;
     if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 352));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 352));
     }
     KeAbPostRelease(a1 + 352);
     if ( (*v6 & 6) == 2 )
@@ -87,7 +87,7 @@ __int64 __fastcall AlpcpDisconnectPort(__int64 a1, char a2)
 LABEL_15:
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2 - 2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v2 - 2);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v2 - 2);
     }
     KeAbPostRelease((ULONG_PTR)(v2 - 2));
     if ( v7 )
@@ -156,12 +156,12 @@ LABEL_15:
   }
   if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 352));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 352));
   }
   KeAbPostRelease(a1 + 352);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2 - 2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v2 - 2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v2 - 2);
   }
   KeAbPostRelease((ULONG_PTR)(v2 - 2));
   return 3221225527LL;

@@ -24,7 +24,7 @@ _QWORD *__fastcall LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion
 {
   __int64 **v5; // rax
   __int64 v7; // [rsp+20h] [rbp-60h] BYREF
-  __int64 *v8; // [rsp+28h] [rbp-58h] BYREF
+  RTL_SRWLOCK v8; // [rsp+28h] [rbp-58h] BYREF
   __int64 v9; // [rsp+30h] [rbp-50h] BYREF
   __int64 v10[4]; // [rsp+38h] [rbp-48h] BYREF
   _QWORD v11[5]; // [rsp+58h] [rbp-28h] BYREF
@@ -43,7 +43,7 @@ _QWORD *__fastcall LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion
     v10);
   _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v13);
   winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
-    &v8,
+    (__int64 **)&v8,
     &v12);
   v7 = 0LL;
   while ( !winrt::Windows::Foundation::operator==(&v12, &v7) )
@@ -60,7 +60,7 @@ _QWORD *__fastcall LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion
       if ( v13.lpVtbl )
       {
         winrt::impl::consume_Windows_ApplicationModel_IPackageId<winrt::Windows::ApplicationModel::IPackageId>::Version(
-          (__int64 *)&v13,
+          &v13,
           a2);
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v13);
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v14);

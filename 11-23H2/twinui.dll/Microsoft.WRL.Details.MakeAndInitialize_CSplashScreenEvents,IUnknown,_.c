@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSplashScreenEvent
 {
   CSplashScreenEvents *v2; // rax
   CSplashScreenEvents *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // rcx
   int CanCastTo; // esi
   CSplashScreenEvents *v8; // [rsp+40h] [rbp+8h] BYREF

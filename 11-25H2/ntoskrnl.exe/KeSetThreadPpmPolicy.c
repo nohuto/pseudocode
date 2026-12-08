@@ -22,12 +22,12 @@ __int64 __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
   _BYTE *v10; // rax
   __int64 *v11; // rsi
   __int64 v12; // r14
-  __int64 v13; // rcx
+  _KPRCB *v13; // rcx
   int v15; // ecx
   _BYTE *v16; // rax
   __int64 *v17; // rsi
   __int64 v18; // r14
-  __int64 v19; // rcx
+  _KPRCB *v19; // rcx
   __int64 v20; // [rsp+30h] [rbp-20h] BYREF
   __int64 v21; // [rsp+38h] [rbp-18h] BYREF
   __int128 v22; // [rsp+40h] [rbp-10h] BYREF
@@ -39,7 +39,7 @@ __int64 __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
   v24 = 0;
   v23 = 0LL;
   v25 = 0LL;
-  KiAcquireThreadLockRaiseToDpc(a1, &v24);
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, &v24);
   *(_BYTE *)(a1 + 958) = a2;
   v4 = KiComputeThreadQos(a1);
   v5 = v4;
@@ -47,7 +47,7 @@ __int64 __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
   {
     v26 = 0LL;
     v22 = 0LL;
-    v6 = KiAcquireThreadStateLockForWrite(a1, &v23, &v26, &v25, (volatile signed __int64 **)&v22);
+    v6 = KiAcquireThreadStateLockForWrite((struct _KTHREAD *)a1, &v23, &v26, &v25, (volatile signed __int64 **)&v22);
     *(_BYTE *)(a1 + 516) = v5;
     v7 = v23;
     v8 = (unsigned int)v6 - 2;
@@ -80,7 +80,7 @@ __int64 __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
         v12 = (unsigned int)v8;
         do
         {
-          v13 = *v11;
+          v13 = (_KPRCB *)*v11;
           *(_BYTE *)(*(_QWORD *)(*v11 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v11 + 56) + 64LL)) & 7;
           KiUpdateThreadQosGroupingSummaries(v13);
           ++v11;
@@ -116,7 +116,7 @@ __int64 __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
       v18 = (unsigned int)v8;
       do
       {
-        v19 = *v17;
+        v19 = (_KPRCB *)*v17;
         *(_BYTE *)(*(_QWORD *)(*v17 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v17 + 56) + 64LL)) & 7;
         KiUpdateThreadQosGroupingSummaries(v19);
         ++v17;
@@ -127,5 +127,5 @@ __int64 __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
 LABEL_9:
     KiReleaseThreadStateLock(v8, v7, &v26, (__int64)v25, (volatile signed __int64 **)&v22);
   }
-  return KiReleaseThreadLockLowerIrql(a1, v24);
+  return KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v24);
 }

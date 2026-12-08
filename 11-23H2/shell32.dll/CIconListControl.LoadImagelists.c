@@ -193,12 +193,7 @@ LABEL_37:
           {
             ppv = 0LL;
             CoTaskMemFree(0LL);
-            IconResourceString = CIconListControl::_GetIconResourceString(
-                                   (__int64)this,
-                                   (__int64)v21,
-                                   (__int64)&pvar,
-                                   v18,
-                                   &ppv);
+            IconResourceString = CIconListControl::_GetIconResourceString((__int64)this, v21, (__int64)&pvar, v18, &ppv);
             PropertyDescriptionListFromStore = IconResourceString;
             if ( IconResourceString < 0 )
             {

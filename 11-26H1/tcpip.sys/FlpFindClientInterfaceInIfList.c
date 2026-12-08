@@ -13,7 +13,7 @@
 
 PRTL_DYNAMIC_HASH_TABLE_ENTRY __fastcall FlpFindClientInterfaceInIfList(volatile signed __int32 *a1, unsigned int a2)
 {
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY ClientInterfaceByIfIndex; // rsi
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *ClientInterfaceByIfIndex; // rsi
   volatile signed __int32 *i; // rax
   __int64 v6; // rbx
   __int64 v7; // rdi

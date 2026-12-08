@@ -38,7 +38,7 @@ PRTL_DYNAMIC_HASH_TABLE_ENTRY RtlEnumerateEntryHashTable(
     }
     else
     {
-      ChainHead = (_RTL_DYNAMIC_HASH_TABLE_ENTRY **)RtlpGetChainHead((__int64)v4, BucketIndex);
+      ChainHead = (_RTL_DYNAMIC_HASH_TABLE_ENTRY **)RtlpGetChainHead(v4, BucketIndex);
       v6 = ChainHead;
     }
     Flink = *v6;

@@ -16,7 +16,7 @@ void __fastcall DelayZonePalmRejection::LockTouchDeviceHandle(DelayZonePalmRejec
   {
     v3 = *((_QWORD *)this + 2);
     v5[0] = (char *)this + 24;
-    v5[1] = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(this, a2, a3) + 21000) + 40LL * (unsigned __int16)v3);
+    v5[1] = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(this, a2) + 21000) + 40LL * (unsigned __int16)v3);
     HMAssignmentLock((__int64)v5, 0LL, v4);
   }
 }

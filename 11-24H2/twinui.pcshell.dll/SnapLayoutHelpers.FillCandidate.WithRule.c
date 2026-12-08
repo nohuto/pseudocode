@@ -10,7 +10,7 @@ __int64 __fastcall SnapLayoutHelpers::FillCandidate::WithRule(__int64 a1, __int6
 {
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)a2,
-    *(_QWORD *)a1);
+    *(struct IInspectable **)a1);
   *(_DWORD *)(a2 + 8) = a3;
   *(_DWORD *)(a2 + 12) = *(_DWORD *)(a1 + 12);
   return a2;

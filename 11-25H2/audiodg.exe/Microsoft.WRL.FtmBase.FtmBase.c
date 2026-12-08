@@ -14,23 +14,23 @@
 // Hidden C++ exception states: #wind=1
 Microsoft::WRL::FtmBase *__fastcall Microsoft::WRL::FtmBase::FtmBase(Microsoft::WRL::FtmBase *this)
 {
-  __int64 *v2; // r14
+  struct IUnknown *v2; // r14
   LPUNKNOWN v3; // rbx
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rdi
   LPUNKNOWN v5; // rcx
   LPUNKNOWN ppunkMarshal; // [rsp+30h] [rbp+8h] BYREF
 
   *(_QWORD *)this = &Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>>,Microsoft::WRL::FtmBase>>'};
-  v2 = (__int64 *)((char *)this + 24);
+  v2 = (struct IUnknown *)((char *)this + 24);
   *((_QWORD *)this + 3) = 0LL;
   ppunkMarshal = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppunkMarshal);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&ppunkMarshal);
   if ( CoCreateFreeThreadedMarshaler(0LL, &ppunkMarshal) >= 0 )
   {
     v3 = ppunkMarshal;
     QueryInterface = ppunkMarshal->lpVtbl->QueryInterface;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v2);
-    ((void (__fastcall *)(LPUNKNOWN, GUID *, __int64 *))QueryInterface)(
+    ((void (__fastcall *)(LPUNKNOWN, GUID *, struct IUnknown *))QueryInterface)(
       v3,
       &GUID_00000003_0000_0000_c000_000000000046,
       v2);

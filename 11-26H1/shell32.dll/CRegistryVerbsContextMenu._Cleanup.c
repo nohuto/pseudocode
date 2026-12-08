@@ -28,8 +28,8 @@ void __fastcall CRegistryVerbsContextMenu::_Cleanup(CRegistryVerbsContextMenu *t
     RegCloseKey(v3);
     *((_QWORD *)this + 17) = 0LL;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 14);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 14);
   v4 = (void *)*((_QWORD *)this + 30);
   if ( v4 )
   {
@@ -45,5 +45,5 @@ void __fastcall CRegistryVerbsContextMenu::_Cleanup(CRegistryVerbsContextMenu *t
       this,
       0LL);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 31);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 31);
 }

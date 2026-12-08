@@ -38,7 +38,7 @@ __int64 __fastcall PipMergeDependencyTypes(__int64 a1, int a2)
       SchedulerAssist[5] &= result;
       if ( v10 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

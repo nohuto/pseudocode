@@ -35,8 +35,8 @@ __int64 __fastcall HalpAllocateCommonBufferDmaThin(
   struct _MDL *v12; // r15
   int CommonBufferEntry; // esi
   __int64 v14; // rax
-  PHYSICAL_ADDRESS v15; // rdi
-  PHYSICAL_ADDRESS v16; // r8
+  unsigned __int64 QuadPart; // rdi
+  unsigned __int64 v16; // r8
   MEMORY_CACHING_TYPE v17; // esi
   __int64 v18; // r9
   PHYSICAL_ADDRESS PhysicalAddress; // rdi
@@ -70,18 +70,17 @@ __int64 __fastcall HalpAllocateCommonBufferDmaThin(
   {
     *(_BYTE *)(v14 + 524) = 1;
   }
-  v15.QuadPart = 0LL;
+  QuadPart = 0LL;
   if ( a2 && a2->QuadPart )
   {
-    v15 = *a2;
+    QuadPart = a2->QuadPart;
   }
-  v16 = *(PHYSICAL_ADDRESS *)(a1 + 16);
-  if ( a3 && v16.QuadPart > (unsigned __int64)a3->QuadPart )
+  v16 = *(_QWORD *)(a1 + 16);
+  if ( a3 && v16 > a3->QuadPart )
   {
-    v16 = *a3;
+    v16 = a3->QuadPart;
   }
-  if ( v15.QuadPart > (unsigned __int64)v16.QuadPart
-    || (v17 = MmCached, a6) && (v17 = *a6, *a6 > (unsigned int)MmCached) )
+  if ( QuadPart > v16 || (v17 = MmCached, a6) && (v17 = *a6, *a6 > (unsigned int)MmCached) )
   {
     CommonBufferEntry = -1073741811;
   }
@@ -107,8 +106,8 @@ __int64 __fastcall HalpAllocateCommonBufferDmaThin(
     NumberOfBytes = v10;
     if ( MmAllocateContiguousMemoryEx(
            &NumberOfBytes,
-           v15,
-           v16,
+           (PHYSICAL_ADDRESS)QuadPart,
+           (PHYSICAL_ADDRESS)v16,
            (PHYSICAL_ADDRESS)v18,
            IdealNode,
            v17 != MmNonCached ? 4 : 516,
@@ -134,8 +133,8 @@ __int64 __fastcall HalpAllocateCommonBufferDmaThin(
     {
       v23 = *(PHYSICAL_ADDRESS *)(a1 + 16);
       v24 = IdealNode == 0x80000000
-          ? MmAllocatePagesForMdlEx(v15, v23, 0LL, v10, v17, v26)
-          : MmAllocatePartitionNodePagesForMdlEx(v15, v23, 0LL, v10, v17, IdealNode, v26, 0LL);
+          ? MmAllocatePagesForMdlEx((PHYSICAL_ADDRESS)QuadPart, v23, 0LL, v10, v17, v26)
+          : MmAllocatePartitionNodePagesForMdlEx((PHYSICAL_ADDRESS)QuadPart, v23, 0LL, v10, v17, IdealNode, v26, 0LL);
       v12 = v24;
       if ( v24 )
       {

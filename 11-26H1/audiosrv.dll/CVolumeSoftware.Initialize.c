@@ -40,11 +40,11 @@ __int64 __fastcall CVolumeSoftware::Initialize(CVolumeSoftware *this, struct IMM
   const wchar_t *v24; // [rsp+60h] [rbp+10h] BYREF
   struct IMMDevice **v25; // [rsp+68h] [rbp+18h] BYREF
   CVolumeSoftware *v26; // [rsp+70h] [rbp+20h]
-  const wchar_t **v27; // [rsp+78h] [rbp+28h]
+  const unsigned __int16 **v27; // [rsp+78h] [rbp+28h]
   wchar_t *v28; // [rsp+80h] [rbp+30h] BYREF
   int v29; // [rsp+88h] [rbp+38h]
   struct IMMDevice *v30; // [rsp+E8h] [rbp+98h] BYREF
-  const wchar_t *v31; // [rsp+F0h] [rbp+A0h] BYREF
+  const unsigned __int16 *v31; // [rsp+F0h] [rbp+A0h] BYREF
 
   v31 = a3;
   v30 = a2;

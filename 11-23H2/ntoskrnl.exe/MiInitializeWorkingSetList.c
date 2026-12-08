@@ -12,15 +12,15 @@
  *     MiUnlockWorkingSetShared
  */
 
-char __fastcall MiInitializeWorkingSetList(__int64 a1, __int64 a2, int a3, __int64 a4)
+char __fastcall MiInitializeWorkingSetList(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
 {
-  __int64 v5; // rax
-  unsigned __int8 v6; // bl
-  unsigned __int64 v7; // rax
+  __int64 v6; // rax
+  unsigned __int8 v7; // bl
+  unsigned __int64 v8; // rax
 
   *(_QWORD *)(a1 + 16) = a2;
-  LOBYTE(v5) = (*(_BYTE *)(a1 + 184) ^ a3) & 7;
-  *(_BYTE *)(a1 + 184) ^= v5;
+  LOBYTE(v6) = (*(_BYTE *)(a1 + 184) ^ a3) & 7;
+  *(_BYTE *)(a1 + 184) ^= v6;
   if ( a3 )
   {
     *(_QWORD *)(a1 + 128) = 0LL;
@@ -30,8 +30,8 @@ char __fastcall MiInitializeWorkingSetList(__int64 a1, __int64 a2, int a3, __int
     if ( a3 == 1 )
     {
       *(_BYTE *)(a1 + 184) |= 0x80u;
-      v5 = *(_QWORD *)(a1 + 112) + 6LL;
-      *(_QWORD *)(a1 + 120) = v5;
+      v6 = *(_QWORD *)(a1 + 112) + 6LL;
+      *(_QWORD *)(a1 + 120) = v6;
     }
     else
     {
@@ -41,19 +41,19 @@ char __fastcall MiInitializeWorkingSetList(__int64 a1, __int64 a2, int a3, __int
   else
   {
     *(_QWORD *)(a1 - 392) = 1LL;
-    v6 = MiLockWorkingSetShared(a1);
+    v7 = MiLockWorkingSetShared((_KPROCESS *)a1);
     MiLockPageTableInternal(a1, 0xFFFFF6FB7DBEDF68uLL, 0);
-    v7 = MI_READ_PTE_LOCK_FREE(0xFFFFF6FB7DBEDF68uLL);
+    v8 = MI_READ_PTE_LOCK_FREE(0xFFFFF6FB7DBEDF68uLL);
     MiAllocateWsle(
       a1,
       0xFFFFF6FB7DBEDF68uLL,
-      (_QWORD *)(48 * ((v7 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL),
+      (_QWORD *)(48 * ((v8 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL),
       0,
       ZeroPte,
       0,
       0LL);
     MiUnlockPageTableInternal(a1, 0xFFFFF6FB7DBEDF68uLL);
-    LOBYTE(v5) = MiUnlockWorkingSetShared(a1, v6);
+    LOBYTE(v6) = MiUnlockWorkingSetShared(a1, v7);
   }
-  return v5;
+  return v6;
 }

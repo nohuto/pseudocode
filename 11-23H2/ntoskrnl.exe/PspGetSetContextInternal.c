@@ -228,7 +228,7 @@ LABEL_23:
 LABEL_28:
       v17 = *(_QWORD *)(v5 + 120);
       *(_QWORD *)ContextLength = 0LL;
-      SetSecureContext = KeVerifyContextXStateCetU((__int64)CurrentThread, v17, ContextLength);
+      SetSecureContext = KeVerifyContextXStateCetU(CurrentThread, v17, ContextLength);
       if ( SetSecureContext < 0 )
       {
         a3 = v23;
@@ -276,7 +276,7 @@ LABEL_28:
     }
     else
     {
-      PspSetContext(TrapFrame, (__int64)ContextPointers, *(_QWORD *)(v5 + 120), v19);
+      PspSetContext(TrapFrame, ContextPointers, *(_QWORD *)(v5 + 120), v19);
       a3 = v23;
       SetSecureContext = 0;
       v3 = MachineFrameUnwound[0];
@@ -291,7 +291,7 @@ LABEL_28:
   if ( CurrentThread[1].WaitBlock[3].Thread && *(_BYTE *)(v5 + 88) == 1 )
   {
     v20 = *(_CONTEXT **)(v5 + 120);
-    PspGetContext(TrapFrame, (__int64)ContextPointers, (__int64)v20);
+    PspGetContext(TrapFrame, ContextPointers, (__int64)v20);
     if ( (CurrentThread->Header.Reserved1 & 8) != 0 )
     {
       RtlCopyContext(v20, v20->ContextFlags, (PCONTEXT)CurrentThread[1].WaitBlock[3].Thread);
@@ -304,7 +304,7 @@ LABEL_28:
   }
   else
   {
-    PspGetContext(TrapFrame, (__int64)ContextPointers, *(_QWORD *)(v5 + 120));
+    PspGetContext(TrapFrame, ContextPointers, *(_QWORD *)(v5 + 120));
   }
   v3 = 0;
   SetSecureContext = 0;

@@ -19,7 +19,7 @@ __int64 AlpcRegisterLogRoutine()
   __int64 *v4; // rax
   signed __int8 v5; // cf
   __int64 *v6; // rsi
-  __int64 (__fastcall **i)(); // rax
+  void (__fastcall **i)(__int64, int); // rax
   _QWORD *v8; // rax
 
   Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x18uLL, 'cLlA');
@@ -41,9 +41,9 @@ __int64 AlpcRegisterLogRoutine()
   {
     *((_BYTE *)v6 + 10) = 1;
   }
-  for ( i = (__int64 (__fastcall **)())AlpcpLogCallbackListHead;
-        i != (__int64 (__fastcall **)())&AlpcpLogCallbackListHead;
-        i = (__int64 (__fastcall **)())*i )
+  for ( i = (void (__fastcall **)(__int64, int))AlpcpLogCallbackListHead;
+        i != (void (__fastcall **)(__int64, int))&AlpcpLogCallbackListHead;
+        i = (void (__fastcall **)(__int64, int))*i )
   {
     if ( i[2] == EtwpTraceALPC )
     {

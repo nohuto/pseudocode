@@ -21,7 +21,7 @@ void __fastcall MiZeroPageMakeHot(__int64 a1, unsigned int a2, __int64 a3, __int
   struct _KTHREAD *CurrentThread; // rsi
   int v10; // ebp
   __int64 v11; // r13
-  ULONG_PTR v12; // rbx
+  __int64 v12; // rbx
   struct _KTHREAD *v13; // r14
   __int64 v14; // rdi
   unsigned int AbEntrySummary; // eax
@@ -58,7 +58,7 @@ void __fastcall MiZeroPageMakeHot(__int64 a1, unsigned int a2, __int64 a3, __int
     v14 = 0LL;
     _disable();
     AbEntrySummary = v13->AbEntrySummary;
-    if ( v13->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)v6, (__int64)v13)) != 0 )
+    if ( v13->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)v6, v13)) != 0 )
     {
       _BitScanForward(&v16, AbEntrySummary);
       v26 = v16;
@@ -82,7 +82,7 @@ void __fastcall MiZeroPageMakeHot(__int64 a1, unsigned int a2, __int64 a3, __int
       }
       _enable();
       v14 = (__int64)(&v13[1].Process + 12 * v26);
-      if ( v12 - qword_140C65AA8 < 0x8000000000LL )
+      if ( (unsigned __int64)(v12 - qword_140C65AA8) < 0x8000000000LL )
       {
         SessionId = MmGetSessionIdEx((__int64)v13->ApcState.Process);
       }

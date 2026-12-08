@@ -32,7 +32,7 @@ __int64 __fastcall DxgkCreateContextVirtualImpl(struct _D3DKMT_CREATECONTEXTVIRT
   __int64 v5; // rdx
   __int64 v6; // rcx
   struct _KTHREAD **Current; // r8
-  struct _D3DKMT_CREATECONTEXTVIRTUAL *v8; // rax
+  ULONG64 v8; // rax
   __int128 v9; // xmm1
   __int64 v10; // xmm0_8
   struct DXGDEVICE *v11; // r13
@@ -136,14 +136,14 @@ LABEL_79:
   }
   if ( a2 )
   {
-    v8 = a1;
+    v8 = (ULONG64)a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v8 = (struct _D3DKMT_CREATECONTEXTVIRTUAL *)MmUserProbeAddress;
+      v8 = MmUserProbeAddress;
     }
-    *(_OWORD *)v57 = *(_OWORD *)&v8->hDevice;
-    v9 = *(_OWORD *)&v8->pPrivateDriverData;
-    v10 = *(_QWORD *)&v8->hContext;
+    *(_OWORD *)v57 = *(_OWORD *)v8;
+    v9 = *(_OWORD *)(v8 + 16);
+    v10 = *(_QWORD *)(v8 + 32);
   }
   else
   {

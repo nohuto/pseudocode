@@ -9,7 +9,7 @@
  *     __security_check_cookie
  */
 
-_QWORD *__fastcall std::to_wstring(_QWORD *a1, unsigned int a2)
+_QWORD *__fastcall std::to_wstring(HSTRING_HEADER *a1, unsigned int a2)
 {
   _BYTE *v4; // r9
   _BYTE v6[6]; // [rsp+5Ah] [rbp-1Eh] BYREF
@@ -23,5 +23,5 @@ _QWORD *__fastcall std::to_wstring(_QWORD *a1, unsigned int a2)
   }
   while ( a2 );
   std::wstring::wstring(a1, v4, v6);
-  return a1;
+  return &a1->Reserved.Reserved1;
 }

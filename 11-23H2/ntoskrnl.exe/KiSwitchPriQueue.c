@@ -8,44 +8,44 @@
  *     KiActivateWaiterQueueWithNoLocks
  */
 
-__int64 __fastcall KiSwitchPriQueue(__int64 a1, __int64 a2, unsigned __int64 a3)
+__int64 __fastcall KiSwitchPriQueue(struct _KTHREAD *a1, __int64 a2, unsigned __int64 a3)
 {
-  _QWORD *v3; // rsi
-  __int64 v6; // rax
+  _LIST_ENTRY *p_QueueListEntry; // rsi
+  __int64 BasePriority; // rax
   __int64 result; // rax
-  _QWORD *v8; // rcx
+  struct _LIST_ENTRY *v8; // rcx
   int v9; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (_QWORD *)(a1 + 520);
+  p_QueueListEntry = &a1->QueueListEntry;
   if ( a3 )
   {
-    KiActivateWaiterQueueWithNoLocks(a1, a3, (_QWORD *)(a1 + 520));
+    KiActivateWaiterQueueWithNoLocks((__int64)a1, a3, &a1->QueueListEntry.Flink);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)a2);
   v9 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
       KeYieldProcessorEx(&v9);
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  *(_QWORD *)(a1 + 232) = a2;
-  v6 = *(char *)(a1 + 563);
-  *(_DWORD *)(a1 + 540) = v6;
-  _InterlockedIncrement((volatile signed __int32 *)(a2 + 4 * v6 + 536));
+  a1->Queue = (_DISPATCHER_HEADER *volatile)a2;
+  BasePriority = a1->BasePriority;
+  a1->QueuePriority = BasePriority;
+  _InterlockedIncrement((volatile signed __int32 *)(a2 + 4 * BasePriority + 536));
   result = a2 + 672;
-  *(_QWORD *)(a1 + 64) = 0LL;
-  v8 = *(_QWORD **)(a2 + 680);
-  if ( *v8 != a2 + 672 )
+  a1->ThreadLock = 0LL;
+  v8 = *(struct _LIST_ENTRY **)(a2 + 680);
+  if ( v8->Flink != (struct _LIST_ENTRY *)(a2 + 672) )
   {
     __fastfail(3u);
   }
-  *v3 = result;
-  v3[1] = v8;
-  *v8 = v3;
-  *(_QWORD *)(a2 + 680) = v3;
+  p_QueueListEntry->Flink = (struct _LIST_ENTRY *)result;
+  p_QueueListEntry->Blink = v8;
+  v8->Flink = p_QueueListEntry;
+  *(_QWORD *)(a2 + 680) = p_QueueListEntry;
   _InterlockedAnd((volatile signed __int32 *)a2, 0xFFFFFF7F);
   return result;
 }

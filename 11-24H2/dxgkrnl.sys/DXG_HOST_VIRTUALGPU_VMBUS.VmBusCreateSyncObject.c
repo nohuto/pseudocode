@@ -121,7 +121,7 @@ LABEL_5:
   {
 LABEL_25:
     SynchronizationObjectImpl = (int)DxgkCreateSynchronizationObjectImpl(
-                                       v7 + 24,
+                                       (struct _D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *)(v7 + 24),
                                        *(_DWORD *)(v7 + 120) | 0x80000000,
                                        0LL,
                                        v9,

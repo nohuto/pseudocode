@@ -53,13 +53,17 @@ void __fastcall CCursorState::EnsureCompositionResources(CCursorState *this)
         CCursorState::TryGetShape(this, (__int64)&v11, *(_DWORD *)(v1 + 12), DXGI_MODE_ROTATION_IDENTITY, 1);
         if ( v11 )
         {
-          wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=((__int64 *)&v14, *(_QWORD *)(v11 + 24));
+          wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=(
+            (__int64 *)&v14,
+            *(struct IWICBitmapSource **)(v11 + 24));
         }
         else
         {
           v6 = *((_QWORD *)this + 23);
           *((_BYTE *)this + 106) = 0;
-          wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=((__int64 *)&v14, *(_QWORD *)(v6 + 24));
+          wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=(
+            (__int64 *)&v14,
+            *(struct IWICBitmapSource **)(v6 + 24));
           *((_BYTE *)this + 105) = 0;
         }
         if ( v12 )
@@ -69,7 +73,9 @@ void __fastcall CCursorState::EnsureCompositionResources(CCursorState *this)
       }
       else
       {
-        wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=((__int64 *)&v14, *(_QWORD *)(v1 + 24));
+        wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=(
+          (__int64 *)&v14,
+          *(struct IWICBitmapSource **)(v1 + 24));
       }
       v7 = *v3;
       *v3 = 0LL;

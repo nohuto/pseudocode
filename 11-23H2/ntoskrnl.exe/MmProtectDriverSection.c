@@ -30,9 +30,9 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
   _QWORD *v8; // rax
   __int64 v9; // rdi
   PVOID v10; // rsi
-  unsigned __int64 v11; // r14
+  _KPROCESS *v11; // r14
   unsigned __int64 v12; // r15
-  PVOID v13; // rdx
+  _KPROCESS *v13; // rdx
   unsigned __int64 v14; // r14
   unsigned __int64 v15; // [rsp+30h] [rbp-D0h] BYREF
   __int128 v16; // [rsp+38h] [rbp-C8h] BYREF
@@ -41,7 +41,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
   ULONG Sizea; // [rsp+58h] [rbp-A8h] BYREF
   unsigned __int64 v20; // [rsp+60h] [rbp-A0h] BYREF
   struct _KTHREAD *Lock; // [rsp+68h] [rbp-98h]
-  __int64 v22[22]; // [rsp+70h] [rbp-90h] BYREF
+  _KPROCESS *v22[22]; // [rsp+70h] [rbp-90h] BYREF
   _QWORD v23[14]; // [rsp+120h] [rbp+20h] BYREF
 
   v6 = 0;
@@ -84,24 +84,24 @@ LABEL_30:
         v6 = STATUS_INVALID_ADDRESS;
         goto LABEL_30;
       }
-      v11 = ((__int64)(v20 << 25) >> 16) + 4095;
+      v11 = (_KPROCESS *)(((__int64)(v20 << 25) >> 16) + 4095);
       v12 = (__int64)(v15 << 25) >> 16;
-      v13 = RtlImageDirectoryEntryToData(*(PVOID *)(v9 + 48), 1u, 0xCu, &Sizea);
-      if ( !v13 || !Sizea || (unsigned __int64)v13 > v11 || (unsigned __int64)v13 + Sizea - 1 < v12 )
+      v13 = (_KPROCESS *)RtlImageDirectoryEntryToData(*(PVOID *)(v9 + 48), 1u, 0xCu, &Sizea);
+      if ( !v13 || !Sizea || v13 > v11 || (unsigned __int64)v13 + Sizea - 1 < v12 )
       {
         DWORD1(v16) = 0;
-        v22[19] = (__int64)MiProtectDriverSectionPte;
+        v22[19] = (_KPROCESS *)MiProtectDriverSectionPte;
         v17 = 0LL;
-        v22[21] = (__int64)&v16;
+        v22[21] = (_KPROCESS *)&v16;
         v18 = 0LL;
         *((_QWORD *)&v16 + 1) = v9;
-        v22[3] = (__int64)MiGetAnyMultiplexedVm(1);
-        v22[4] = v12;
+        v22[3] = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
+        v22[4] = (_KPROCESS *)v12;
         v22[5] = v11;
         LODWORD(v22[0]) = 39;
         HIBYTE(v22[0]) = MiLockWorkingSetShared(v22[3]);
         MiWalkPageTables((__int64)v22);
-        MiUnlockWorkingSetShared(v22[3], HIBYTE(v22[0]));
+        MiUnlockWorkingSetShared((__int64)v22[3], HIBYTE(v22[0]));
         v14 = v20;
         if ( v17 == (unsigned int)((__int64)(v20 - v15) >> 3) + 1 )
         {
@@ -122,7 +122,7 @@ LABEL_30:
           MiLockLoaderEntry(v9 + 160, 0);
           HIBYTE(v22[0]) = MiLockWorkingSetShared(v22[3]);
           MiWalkPageTables((__int64)v22);
-          MiUnlockWorkingSetShared(v22[3], HIBYTE(v22[0]));
+          MiUnlockWorkingSetShared((__int64)v22[3], HIBYTE(v22[0]));
           MiUnlockLoaderEntry(v9 + 160, 0);
           MiSetSystemCodeProtection(v9, v15, v14, 1u);
           if ( (dword_140C6B504 & 8) != 0 )
@@ -133,7 +133,7 @@ LABEL_30:
             *((_QWORD *)&v16 + 1) = v9;
             HIBYTE(v22[0]) = MiLockWorkingSetShared(v22[3]);
             MiWalkPageTables((__int64)v22);
-            MiUnlockWorkingSetShared(v22[3], HIBYTE(v22[0]));
+            MiUnlockWorkingSetShared((__int64)v22[3], HIBYTE(v22[0]));
           }
           *(_QWORD *)&v16 = 3LL;
           v17 = 0LL;
@@ -141,7 +141,7 @@ LABEL_30:
           *((_QWORD *)&v16 + 1) = v9;
           HIBYTE(v22[0]) = MiLockWorkingSetShared(v22[3]);
           MiWalkPageTables((__int64)v22);
-          MiUnlockWorkingSetShared(v22[3], HIBYTE(v22[0]));
+          MiUnlockWorkingSetShared((__int64)v22[3], HIBYTE(v22[0]));
           *(_DWORD *)(v9 + 196) |= 0x200u;
         }
         else if ( (v18 & 1) != 0 )

@@ -18,8 +18,7 @@ __int64 __fastcall CVisual::ProcessSetOffset(
   float v3; // xmm8_4
   float v5; // xmm6_4
   float v6; // xmm7_4
-  unsigned __int64 v8; // [rsp+20h] [rbp-58h] BYREF
-  float v9; // [rsp+28h] [rbp-50h]
+  struct D2D_VECTOR_3F v8; // [rsp+20h] [rbp-58h] BYREF
 
   v3 = *((float *)a3 + 2);
   v5 = *((float *)a3 + 4);
@@ -31,9 +30,10 @@ __int64 __fastcall CVisual::ProcessSetOffset(
     *((float *)this + 30) = v5;
     CVisual::PropagateFlags((__int64)this, 5u);
     CVisual::OnOuterTransformChanged(this);
-    v8 = __PAIR64__(LODWORD(v6), LODWORD(v3));
-    v9 = v5;
-    CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 0x1Cu, (__int64 *)&v8);
+    v8.x = v3;
+    v8.y = v6;
+    v8.z = v5;
+    CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 0x1Cu, &v8);
     if ( *((_QWORD *)this + 6) )
     {
       CResource::InvalidateConsumingAnimationsInternal((__int64)this, 0x1Cu);

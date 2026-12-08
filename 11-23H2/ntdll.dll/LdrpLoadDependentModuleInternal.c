@@ -105,47 +105,47 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   __int64 v60; // r14
   __int64 v61; // r15
   __int64 **v62; // rsi
-  signed __int64 v63; // rdx
-  __int64 *v64; // rcx
-  int v65; // eax
-  signed __int64 v66; // rax
-  int v67; // edi
-  __int64 **v68; // rax
-  __int64 v69; // r14
-  __int64 *v70; // rcx
-  _QWORD *v71; // r8
-  _DWORD *v72; // rcx
-  __int64 v73; // r12
-  __int64 v74; // rsi
-  __int64 v75; // r15
-  int v76; // edx
-  int v77; // eax
-  int v78; // ecx
-  __int64 v79; // rax
-  signed __int64 v80; // rax
-  __int64 **v81; // rbx
-  __int64 v82; // rdx
-  _QWORD *v83; // rcx
-  _QWORD *v84; // rbx
-  _QWORD *v85; // rdi
-  _ACTIVATION_CONTEXT *v86; // rcx
-  _QWORD *v87; // rdx
-  _QWORD *v88; // rax
+  __int64 *v63; // rcx
+  int v64; // eax
+  signed __int64 v65; // rax
+  int v66; // edi
+  __int64 **v67; // rax
+  __int64 v68; // r14
+  __int64 *v69; // rcx
+  _QWORD *v70; // r8
+  _DWORD *v71; // rcx
+  __int64 v72; // r12
+  __int64 v73; // rsi
+  __int64 v74; // r15
+  int v75; // edx
+  int v76; // eax
+  int v77; // ecx
+  __int64 v78; // rax
+  signed __int64 v79; // rax
+  __int64 **v80; // rbx
+  __int64 v81; // rdx
+  _QWORD *v82; // rcx
+  _QWORD *v83; // rbx
+  _QWORD *v84; // rdi
+  _ACTIVATION_CONTEXT *v85; // rcx
+  _QWORD *v86; // rdx
+  _QWORD *v87; // rax
+  _QWORD *v88; // rdx
   _QWORD *v89; // rdx
-  _QWORD *v90; // rdx
-  _QWORD *v91; // r8
-  bool v92; // zf
-  int v93; // eax
-  signed __int64 v94; // rcx
-  __int64 v95; // rdx
-  signed __int64 v96; // rdx
-  signed __int64 v97; // rtt
-  signed __int64 v98; // r8
-  __int64 v99; // rdx
-  signed __int64 v100; // rdx
-  signed __int64 v101; // rtt
-  signed __int64 v102; // rcx
-  __int64 v103; // rdx
+  _QWORD *v90; // r8
+  bool v91; // zf
+  int v92; // eax
+  signed __int64 v93; // rcx
+  __int64 v94; // rdx
+  signed __int64 v95; // rdx
+  signed __int64 v96; // rtt
+  signed __int64 v97; // r8
+  __int64 v98; // rdx
+  signed __int64 v99; // rdx
+  signed __int64 v100; // rtt
+  signed __int64 v101; // rcx
+  __int64 v102; // rdx
+  signed __int64 v103; // rdx
   signed __int64 v104; // rtt
   unsigned __int16 Length; // dx
   wchar_t *v106; // rcx
@@ -173,7 +173,7 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   PVOID v128; // r15
   unsigned __int16 *v129; // rcx
   char *v130; // rcx
-  __int64 *v131; // rbx
+  __int64 v131; // rbx
   _DWORD *v132; // rax
   PULONG NewFlags; // [rsp+30h] [rbp-408h]
   char v135[2]; // [rsp+52h] [rbp-3E6h] BYREF
@@ -198,7 +198,7 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   int v154; // [rsp+A8h] [rbp-390h]
   int v155; // [rsp+ACh] [rbp-38Ch]
   UNICODE_STRING *v156; // [rsp+B0h] [rbp-388h]
-  __int64 v157; // [rsp+B8h] [rbp-380h]
+  _QWORD *v157; // [rsp+B8h] [rbp-380h]
   int v158; // [rsp+C0h] [rbp-378h]
   int v159; // [rsp+C4h] [rbp-374h]
   int v160; // [rsp+C8h] [rbp-370h]
@@ -212,41 +212,40 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   _DWORD *v168; // [rsp+100h] [rbp-338h]
   __int64 v169; // [rsp+108h] [rbp-330h]
   char *v170; // [rsp+110h] [rbp-328h]
-  unsigned __int16 v171; // [rsp+118h] [rbp-320h] BYREF
-  void *Src; // [rsp+120h] [rbp-318h]
-  int v173; // [rsp+128h] [rbp-310h]
-  ULONG v174; // [rsp+12Ch] [rbp-30Ch]
-  char *v175; // [rsp+130h] [rbp-308h]
-  ULONG v176; // [rsp+138h] [rbp-300h]
-  PVOID v177; // [rsp+140h] [rbp-2F8h]
-  PVOID v178; // [rsp+148h] [rbp-2F0h]
-  PVOID v179; // [rsp+150h] [rbp-2E8h]
-  UNICODE_STRING *v180; // [rsp+158h] [rbp-2E0h]
-  wchar_t *v181; // [rsp+160h] [rbp-2D8h]
-  wchar_t *v182; // [rsp+168h] [rbp-2D0h]
-  wchar_t *v183; // [rsp+170h] [rbp-2C8h]
-  wchar_t *v184; // [rsp+178h] [rbp-2C0h]
-  wchar_t *v185; // [rsp+180h] [rbp-2B8h]
-  unsigned __int16 *v186; // [rsp+188h] [rbp-2B0h]
-  __int64 **v187; // [rsp+190h] [rbp-2A8h]
-  _DWORD *v188; // [rsp+198h] [rbp-2A0h]
-  __int64 **v189; // [rsp+1A0h] [rbp-298h]
-  __int64 v190; // [rsp+1B0h] [rbp-288h] BYREF
-  int v191; // [rsp+1B8h] [rbp-280h]
-  __int128 v192; // [rsp+1C0h] [rbp-278h] BYREF
-  __int128 v193; // [rsp+1D0h] [rbp-268h]
-  __int128 v194; // [rsp+1E0h] [rbp-258h]
-  __int64 v195; // [rsp+1F0h] [rbp-248h]
+  UNICODE_STRING v171; // [rsp+118h] [rbp-320h] BYREF
+  int v172; // [rsp+128h] [rbp-310h]
+  ULONG v173; // [rsp+12Ch] [rbp-30Ch]
+  char *v174; // [rsp+130h] [rbp-308h]
+  ULONG v175; // [rsp+138h] [rbp-300h]
+  PVOID v176; // [rsp+140h] [rbp-2F8h]
+  PVOID v177; // [rsp+148h] [rbp-2F0h]
+  PVOID v178; // [rsp+150h] [rbp-2E8h]
+  UNICODE_STRING *v179; // [rsp+158h] [rbp-2E0h]
+  wchar_t *v180; // [rsp+160h] [rbp-2D8h]
+  wchar_t *v181; // [rsp+168h] [rbp-2D0h]
+  wchar_t *v182; // [rsp+170h] [rbp-2C8h]
+  wchar_t *v183; // [rsp+178h] [rbp-2C0h]
+  wchar_t *v184; // [rsp+180h] [rbp-2B8h]
+  unsigned __int16 *v185; // [rsp+188h] [rbp-2B0h]
+  __int64 **v186; // [rsp+190h] [rbp-2A8h]
+  _DWORD *v187; // [rsp+198h] [rbp-2A0h]
+  __int64 **v188; // [rsp+1A0h] [rbp-298h]
+  __int64 v189; // [rsp+1B0h] [rbp-288h] BYREF
+  int v190; // [rsp+1B8h] [rbp-280h]
+  __int128 v191; // [rsp+1C0h] [rbp-278h] BYREF
+  __int128 v192; // [rsp+1D0h] [rbp-268h]
+  __int128 v193; // [rsp+1E0h] [rbp-258h]
+  __int64 v194; // [rsp+1F0h] [rbp-248h]
   UNICODE_STRING DynamicString; // [rsp+200h] [rbp-238h] BYREF
-  __int16 v197; // [rsp+210h] [rbp-228h]
-  __int16 v198; // [rsp+212h] [rbp-226h]
-  wchar_t *v199; // [rsp+218h] [rbp-220h]
-  struct _TEB *v200; // [rsp+220h] [rbp-218h]
-  __int64 *v201; // [rsp+228h] [rbp-210h]
-  __int128 v202; // [rsp+230h] [rbp-208h] BYREF
+  __int16 v196; // [rsp+210h] [rbp-228h]
+  __int16 v197; // [rsp+212h] [rbp-226h]
+  wchar_t *v198; // [rsp+218h] [rbp-220h]
+  struct _TEB *v199; // [rsp+220h] [rbp-218h]
+  __int64 v200; // [rsp+228h] [rbp-210h]
+  __int128 v201; // [rsp+230h] [rbp-208h] BYREF
   EXCEPTION_RECORD ExceptionRecord; // [rsp+240h] [rbp-1F8h] BYREF
   UNICODE_STRING String1; // [rsp+2E0h] [rbp-158h] BYREF
-  _WORD v205[128]; // [rsp+2F0h] [rbp-148h] BYREF
+  _WORD v204[128]; // [rsp+2F0h] [rbp-148h] BYREF
   _UNKNOWN *retaddr; // [rsp+438h] [rbp+0h]
 
   v6 = a4;
@@ -260,17 +259,17 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   v10 = a5;
   v165 = a5;
   v11 = a6;
-  v157 = (__int64)a6;
-  String1.Buffer = v205;
+  v157 = a6;
+  String1.Buffer = v204;
   FullPath = 0;
   *(_DWORD *)&String1.Length = 0x1000000;
-  v205[0] = 0;
-  v190 = 72LL;
-  v191 = 1;
+  v204[0] = 0;
+  v189 = 72LL;
+  v190 = 1;
+  v191 = 0LL;
   v192 = 0LL;
   v193 = 0LL;
   v194 = 0LL;
-  v195 = 0LL;
   v13 = *(_QWORD *)(a3 + 136);
   ActivationContextStackPointer = NtCurrentTeb()->ActivationContextStackPointer;
   if ( ActivationContextStackPointer )
@@ -281,9 +280,9 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   {
     ActiveFrame = 0LL;
   }
-  *((_QWORD *)&v193 + 1) = ~ActiveFrame;
-  *(_QWORD *)&v194 = ~v13;
-  *((_QWORD *)&v194 + 1) = retaddr;
+  *((_QWORD *)&v192 + 1) = ~ActiveFrame;
+  *(_QWORD *)&v193 = ~v13;
+  *((_QWORD *)&v193 + 1) = retaddr;
   if ( ActiveFrame && (*(_DWORD *)(ActiveFrame + 16) & 0x70) != 0x20 )
   {
     ExceptionRecord.ExceptionRecord = 0LL;
@@ -300,9 +299,9 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
     v6 = v155;
     goto LABEL_7;
   }
-  *(_QWORD *)&v192 = ActiveFrame;
-  *((_QWORD *)&v192 + 1) = v13;
-  LODWORD(v193) = 32;
+  *(_QWORD *)&v191 = ActiveFrame;
+  *((_QWORD *)&v191 + 1) = v13;
+  LODWORD(v192) = 32;
   if ( ActiveFrame )
   {
     if ( *(_QWORD *)(ActiveFrame + 8) == v13 )
@@ -313,10 +312,10 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   else if ( !v13 )
   {
 LABEL_6:
-    LODWORD(v193) = 48;
+    LODWORD(v192) = 48;
     goto LABEL_7;
   }
-  ActivationContextStackPointer->ActiveFrame = (_RTL_ACTIVATION_CONTEXT_STACK_FRAME *)&v192;
+  ActivationContextStackPointer->ActiveFrame = (_RTL_ACTIVATION_CONTEXT_STACK_FRAME *)&v191;
 LABEL_7:
   v16 = *(_DWORD *)(v8 + 32) & 0x1800800;
   v137 = v16;
@@ -330,15 +329,15 @@ LABEL_46:
       if ( FullPath >= 0 )
       {
         p_String1 = v9;
-        v180 = v9;
+        v179 = v9;
         if ( !String1.Length )
         {
           Buffer = v9->Buffer;
           v119 = (wchar_t *)((char *)Buffer + v9->Length);
-          v181 = v119;
+          v180 = v119;
           while ( 1 )
           {
-            v181 = --v119;
+            v180 = --v119;
             if ( v119 < Buffer )
             {
               break;
@@ -391,17 +390,17 @@ LABEL_225:
           v137 = v16;
         }
         p_String1 = &String1;
-        v180 = &String1;
+        v179 = &String1;
 LABEL_53:
         if ( FullPath >= 0 )
         {
           v43 = p_String1->Buffer;
           v44 = (wchar_t *)((char *)v43 + p_String1->Length);
-          v182 = v44;
+          v181 = v44;
           v139 = 0;
           while ( 1 )
           {
-            v182 = --v44;
+            v181 = --v44;
             if ( v44 < v43 )
             {
 LABEL_226:
@@ -423,10 +422,10 @@ LABEL_226:
           Length = String1.Length;
           v106 = String1.Buffer;
           v107 = (wchar_t *)((char *)String1.Buffer + String1.Length);
-          v183 = v107;
+          v182 = v107;
           while ( 1 )
           {
-            v183 = --v107;
+            v182 = --v107;
             if ( v107 < v106 || *v107 != 46 )
             {
               break;
@@ -452,7 +451,7 @@ LABEL_191:
           NewFlags);
       }
       v136 = FullPath;
-      v11 = (_QWORD *)v157;
+      v11 = v157;
       goto LABEL_194;
     }
     v18 = v9;
@@ -464,12 +463,12 @@ LABEL_191:
     v21 = v7 + 88;
     ApiSetMap = v19->ApiSetMap;
     LdrpLogDllState(0LL, &v9->Length, 5328);
-    FullPath = ApiSetResolveToHost(ApiSetMap, *(unsigned __int16 **)&v148[1], v21, v135, (__int64)&v171);
+    FullPath = ApiSetResolveToHost(ApiSetMap, *(unsigned __int16 **)&v148[1], v21, v135, &v171);
     v23 = v135[0];
     if ( FullPath >= 0 && v135[0] )
     {
-      v24 = v171;
-      if ( v171 )
+      v24 = v171.Length;
+      if ( v171.Length )
       {
         v25 = 5329;
       }
@@ -481,7 +480,7 @@ LABEL_191:
     else
     {
       v25 = 5331;
-      v24 = v171;
+      v24 = v171.Length;
     }
     LdrpLogDllState(0LL, &v18->Length, v25);
     v147 = FullPath;
@@ -495,7 +494,7 @@ LABEL_191:
       }
       String1.Length = 0;
       SharedData = (int *)NtCurrentPeb()->SharedData;
-      if ( !SharedData || (v173 = *SharedData, v27 = 1, !v173) )
+      if ( !SharedData || (v172 = *SharedData, v27 = 1, !v172) )
       {
         v27 = 0;
       }
@@ -507,7 +506,7 @@ LABEL_191:
       {
         v28 = (_BYTE *)(&SharedUserData + 48);
       }
-      v175 = v28;
+      v174 = v28;
       v169 = 0LL;
       v170 = v28;
       if ( v28 )
@@ -554,10 +553,10 @@ LABEL_191:
               v149 = 65534;
               v121 = 65534;
             }
-            if ( String1.Buffer == v205 )
+            if ( String1.Buffer == v204 )
             {
               StringRoutine = NtdllpAllocateStringRoutine(v121);
-              v177 = StringRoutine;
+              v176 = StringRoutine;
               if ( StringRoutine && String1.Length )
               {
                 memmove(StringRoutine, String1.Buffer, String1.Length);
@@ -566,7 +565,7 @@ LABEL_191:
             else
             {
               StringRoutine = NtdllpReallocateStringRoutine(v121, String1.Buffer);
-              v177 = StringRoutine;
+              v176 = StringRoutine;
             }
             if ( StringRoutine )
             {
@@ -614,10 +613,10 @@ LABEL_191:
             v151 = 65534;
             v124 = 65534;
           }
-          if ( String1.Buffer == v205 )
+          if ( String1.Buffer == v204 )
           {
             v125 = NtdllpAllocateStringRoutine(v124);
-            v178 = v125;
+            v177 = v125;
             if ( v125 && String1.Length )
             {
               memmove(v125, String1.Buffer, String1.Length);
@@ -626,7 +625,7 @@ LABEL_191:
           else
           {
             v125 = NtdllpReallocateStringRoutine(v124, String1.Buffer);
-            v178 = v125;
+            v177 = v125;
           }
           if ( v125 )
           {
@@ -655,8 +654,8 @@ LABEL_191:
         String1.Buffer[(unsigned __int64)String1.Length >> 1] = 0;
       }
       v159 = 0;
-      v37 = v171;
-      v38 = v171 + String1.Length + 2;
+      v37 = v171.Length;
+      v38 = v171.Length + String1.Length + 2;
       LODWORD(v146) = v38;
       FullPath = 0;
       v153 = 0;
@@ -673,10 +672,10 @@ LABEL_191:
             LODWORD(v146) = 65534;
             v127 = 65534;
           }
-          if ( String1.Buffer == v205 )
+          if ( String1.Buffer == v204 )
           {
             v128 = NtdllpAllocateStringRoutine(v127);
-            v179 = v128;
+            v178 = v128;
             if ( v128 && String1.Length )
             {
               memmove(v128, String1.Buffer, String1.Length);
@@ -685,7 +684,7 @@ LABEL_191:
           else
           {
             v128 = NtdllpReallocateStringRoutine(v127, String1.Buffer);
-            v179 = v128;
+            v178 = v128;
           }
           if ( v128 )
           {
@@ -709,7 +708,7 @@ LABEL_191:
       v159 = FullPath;
       if ( FullPath >= 0 )
       {
-        memmove((char *)String1.Buffer + String1.Length, Src, v37);
+        memmove((char *)String1.Buffer + String1.Length, v171.Buffer, v37);
         String1.Length += v37;
         String1.Buffer[(unsigned __int64)String1.Length >> 1] = 0;
       }
@@ -750,7 +749,7 @@ LABEL_43:
       {
         v17 = 1;
         LdrpGetFullPath(&DynamicString.Length, (__int64)&String1);
-        LdrpFreeUnicodeString((__int64)&DynamicString);
+        LdrpFreeUnicodeString(&DynamicString);
       }
       if ( v117 != STATUS_SXS_KEY_NOT_FOUND )
       {
@@ -789,7 +788,7 @@ LABEL_194:
   }
   if ( !*v11 )
   {
-    v174 = NtdllBaseTag + 2621440;
+    v173 = NtdllBaseTag + 2621440;
     Heap = RtlAllocateHeap(LdrpHeap, NtdllBaseTag + 2621440, 0x20uLL);
     *v11 = Heap;
     if ( !Heap )
@@ -828,12 +827,12 @@ LABEL_194:
   }
   v110 = i;
   v111 = &String1.Buffer[v110];
-  v199 = &String1.Buffer[v110];
-  v197 = String1.Length - v110 * 2;
-  v198 = String1.MaximumLength - v110 * 2;
+  v198 = &String1.Buffer[v110];
+  v196 = String1.Length - v110 * 2;
+  v197 = String1.MaximumLength - v110 * 2;
   v112 = 0;
   v161 = 0;
-  v184 = &String1.Buffer[v110];
+  v183 = &String1.Buffer[v110];
   v145 = 0;
   v113 = (unsigned __int16)(String1.Length - v110 * 2) >> 1;
   v160 = v113;
@@ -846,7 +845,7 @@ LABEL_194:
       break;
     }
     v115 = *v111++;
-    v184 = v111;
+    v183 = v111;
     if ( (unsigned int)v115 >= 0x61 )
     {
       if ( (unsigned int)v115 > 0x7A )
@@ -908,9 +907,9 @@ LABEL_76:
     goto LABEL_77;
   }
   v51 = String1.Buffer;
-  v185 = String1.Buffer;
+  v184 = String1.Buffer;
   v52 = (unsigned __int16 *)*((_QWORD *)v50 + 10);
-  v186 = v52;
+  v185 = v52;
   while ( v51 < (wchar_t *)((char *)String1.Buffer + String1.Length) )
   {
     v53 = *v51;
@@ -968,8 +967,8 @@ LABEL_76:
         goto LABEL_76;
       }
     }
-    v185 = ++v51;
-    v186 = ++v52;
+    v184 = ++v51;
+    v185 = ++v52;
   }
   v48 = 1;
   v55 = *((_QWORD *)v50 + 19);
@@ -999,20 +998,20 @@ LABEL_82:
   {
     do
     {
-      v94 = v57 & 6;
-      v95 = 3LL;
-      if ( v94 != 2 )
+      v93 = v57 & 6;
+      v94 = 3LL;
+      if ( v93 != 2 )
       {
-        v95 = -1LL;
+        v94 = -1LL;
       }
-      v96 = v57 + v95;
-      v97 = v57;
-      v57 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, v96, v57);
+      v95 = v57 + v94;
+      v96 = v57;
+      v57 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, v95, v57);
     }
-    while ( v97 != v57 );
-    if ( v94 == 2 )
+    while ( v96 != v57 );
+    if ( v93 == 2 )
     {
-      RtlpWakeSRWLock((volatile signed __int64 *)&LdrpModuleDatatableLock, v96, 0);
+      RtlpWakeSRWLock((volatile signed __int64 *)&LdrpModuleDatatableLock, v95, 0);
     }
   }
   if ( FullPath < 0 )
@@ -1050,7 +1049,7 @@ LABEL_93:
     v62 = *v10;
     if ( v148[0] < 0 )
     {
-      v202 = *(_OWORD *)(v62 + 9);
+      v201 = *(_OWORD *)(v62 + 9);
       LODWORD(NewFlags) = v148[0];
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrmap.c",
@@ -1058,7 +1057,7 @@ LABEL_93:
         "LdrpFindOrPrepareLoadingModule",
         0,
         "Found circular dependent DLL: \"%wZ\" that failed to load previously, ModuleState: %d\n",
-        &v202,
+        &v201,
         NewFlags);
       FullPath = -1073741595;
       v144 = -1073741595;
@@ -1069,20 +1068,20 @@ LABEL_93:
     {
       v162 = 0;
       RtlAcquireSRWLockExclusive(&LdrpModuleDatatableLock);
-      v64 = v62[19];
-      v65 = *((_DWORD *)v64 + 6);
-      if ( v65 != -1 )
+      v63 = v62[19];
+      v64 = *((_DWORD *)v63 + 6);
+      if ( v64 != -1 )
       {
-        if ( v65 )
+        if ( v64 )
         {
-          *((_DWORD *)v64 + 6) = v65 + 1;
+          *((_DWORD *)v63 + 6) = v64 + 1;
         }
         else
         {
-          v200 = NtCurrentTeb();
-          if ( (v200->SameTebFlags & 0x1000) != 0 )
+          v199 = NtCurrentTeb();
+          if ( (v199->SameTebFlags & 0x1000) != 0 )
           {
-            ++*((_DWORD *)v64 + 7);
+            ++*((_DWORD *)v63 + 7);
           }
           else
           {
@@ -1090,25 +1089,25 @@ LABEL_93:
           }
         }
       }
-      v66 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, 0LL, 1LL);
-      if ( v66 != 1 )
+      v65 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, 0LL, 1LL);
+      if ( v65 != 1 )
       {
         do
         {
-          v102 = v66 & 6;
-          v103 = 3LL;
-          if ( v102 != 2 )
+          v101 = v65 & 6;
+          v102 = 3LL;
+          if ( v101 != 2 )
           {
-            v103 = -1LL;
+            v102 = -1LL;
           }
-          v63 = v66 + v103;
-          v104 = v66;
-          v66 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, v63, v66);
+          v103 = v65 + v102;
+          v104 = v65;
+          v65 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, v103, v65);
         }
-        while ( v104 != v66 );
-        if ( v102 == 2 )
+        while ( v104 != v65 );
+        if ( v101 == 2 )
         {
-          RtlpWakeSRWLock((volatile signed __int64 *)&LdrpModuleDatatableLock, v63, 0);
+          RtlpWakeSRWLock((volatile signed __int64 *)&LdrpModuleDatatableLock, v103, 0);
         }
       }
       LOWORD(v16) = v137;
@@ -1127,133 +1126,132 @@ LABEL_98:
   v136 = FullPath;
   if ( *v10 )
   {
-    v67 = v16 & 0x400;
-    if ( v67 && FullPath == -1073741515 )
+    v66 = v16 & 0x400;
+    if ( v66 && FullPath == -1073741515 )
     {
-      v131 = (*v10)[22];
-      v201 = v131;
-      *((_DWORD *)v131 + 8) |= 0x4000000u;
-      LOBYTE(v63) = 1;
-      LdrpProcessWork(v131, v63);
-      FullPath = *(_DWORD *)v131[5];
+      v131 = (__int64)(*v10)[22];
+      v200 = v131;
+      *(_DWORD *)(v131 + 32) |= 0x4000000u;
+      LdrpProcessWork(v131, 1);
+      FullPath = **(_DWORD **)(v131 + 40);
       v136 = FullPath;
     }
     RtlAcquireSRWLockExclusive(&LdrpModuleDatatableLock);
-    v68 = *v10;
-    v69 = (__int64)v68;
-    v187 = *v10;
-    if ( v68 )
+    v67 = *v10;
+    v68 = (__int64)v67;
+    v186 = *v10;
+    if ( v67 )
     {
-      v70 = v68[22];
-      if ( v70 )
+      v69 = v67[22];
+      if ( v69 )
       {
-        if ( (v70[4] & 0x80000) == 0 && (__int64 **)v70[7] != v68 )
+        if ( (v69[4] & 0x80000) == 0 && (__int64 **)v69[7] != v67 )
         {
-          v69 = v70[7];
-          v187 = (__int64 **)v69;
-          v70[7] = (__int64)v68;
+          v68 = v69[7];
+          v186 = (__int64 **)v68;
+          v69[7] = (__int64)v67;
         }
       }
     }
-    v189 = (__int64 **)v69;
-    v71 = (_QWORD *)v157;
-    *(_DWORD *)(*(_QWORD *)v157 + 24LL) &= ~1u;
-    v72 = (_DWORD *)*v71;
-    v168 = (_DWORD *)*v71;
-    v73 = v167;
-    v74 = *(_QWORD *)(v69 + 152);
-    v75 = *(_QWORD *)(*(_QWORD *)(v167 + 56) + 152LL);
-    if ( v75 == v74
-      || *(_DWORD *)(v74 + 56) == 9 && (*(_DWORD *)(v74 + 24) == -1 || (*(_BYTE *)(*(_QWORD *)v74 - 56LL) & 0x20) != 0) )
+    v188 = (__int64 **)v68;
+    v70 = v157;
+    *(_DWORD *)(*v157 + 24LL) &= ~1u;
+    v71 = (_DWORD *)*v70;
+    v168 = (_DWORD *)*v70;
+    v72 = v167;
+    v73 = *(_QWORD *)(v68 + 152);
+    v74 = *(_QWORD *)(*(_QWORD *)(v167 + 56) + 152LL);
+    if ( v74 == v73
+      || *(_DWORD *)(v73 + 56) == 9 && (*(_DWORD *)(v73 + 24) == -1 || (*(_BYTE *)(*(_QWORD *)v73 - 56LL) & 0x20) != 0) )
     {
       goto LABEL_105;
     }
-    v87 = *(_QWORD **)(v75 + 40);
-    if ( v87 )
+    v86 = *(_QWORD **)(v74 + 40);
+    if ( v86 )
     {
-      v88 = *(_QWORD **)(v75 + 40);
+      v87 = *(_QWORD **)(v74 + 40);
       while ( 1 )
       {
-        v88 = (_QWORD *)*v88;
-        if ( v88[1] == v74 )
+        v87 = (_QWORD *)*v87;
+        if ( v87[1] == v73 )
         {
           break;
         }
-        if ( v88 == v87 )
+        if ( v87 == v86 )
         {
           goto LABEL_144;
         }
       }
 LABEL_105:
-      v76 = *(_DWORD *)(v74 + 24);
-      if ( (unsigned int)(v76 - 2) <= 0xFFFFFFFC )
+      v75 = *(_DWORD *)(v73 + 24);
+      if ( (unsigned int)(v75 - 2) <= 0xFFFFFFFC )
       {
-        *(_DWORD *)(v74 + 24) = v76 - 1;
+        *(_DWORD *)(v73 + 24) = v75 - 1;
       }
     }
     else
     {
 LABEL_144:
-      if ( !v72 )
+      if ( !v71 )
       {
-        v176 = NtdllBaseTag + 2359296;
+        v175 = NtdllBaseTag + 2359296;
         v132 = RtlAllocateHeap(LdrpHeap, NtdllBaseTag + 2359296, 0x20uLL);
-        v72 = v132;
+        v71 = v132;
         v168 = v132;
         if ( !v132 )
         {
           MEMORY[0] = -1073741801;
-          v72 = 0LL;
-          v71 = (_QWORD *)v157;
+          v71 = 0LL;
+          v70 = v157;
           goto LABEL_107;
         }
         v132[6] |= 1u;
       }
-      v89 = *(_QWORD **)(v75 + 40);
-      if ( v89 )
+      v88 = *(_QWORD **)(v74 + 40);
+      if ( v88 )
       {
-        *(_QWORD *)v72 = *v89;
-        *v89 = v72;
+        *(_QWORD *)v71 = *v88;
+        *v88 = v71;
       }
       else
       {
-        *(_QWORD *)v72 = v72;
+        *(_QWORD *)v71 = v71;
       }
-      *(_QWORD *)(v75 + 40) = v72;
-      *((_QWORD *)v72 + 1) = v74;
-      v90 = v72 + 4;
-      v91 = *(_QWORD **)(v74 + 48);
-      if ( v91 )
+      *(_QWORD *)(v74 + 40) = v71;
+      *((_QWORD *)v71 + 1) = v73;
+      v89 = v71 + 4;
+      v90 = *(_QWORD **)(v73 + 48);
+      if ( v90 )
       {
-        *v90 = *v91;
-        *v91 = v90;
+        *v89 = *v90;
+        *v90 = v89;
       }
       else
       {
-        *v90 = v90;
+        *v89 = v89;
       }
-      *(_QWORD *)(v74 + 48) = v90;
-      v92 = (v72[6] & 1) == 0;
-      v93 = v72[6] & 1;
-      *((_QWORD *)v72 + 3) = v75;
-      if ( !v92 )
+      *(_QWORD *)(v73 + 48) = v89;
+      v91 = (v71[6] & 1) == 0;
+      v92 = v71[6] & 1;
+      *((_QWORD *)v71 + 3) = v74;
+      if ( !v91 )
       {
-        v72[6] = v93 | v75 & 0xFFFFFFFE;
+        v71[6] = v92 | v74 & 0xFFFFFFFE;
       }
-      v72 = 0LL;
+      v71 = 0LL;
       v168 = 0LL;
-      v71 = (_QWORD *)v157;
+      v70 = v157;
     }
 LABEL_107:
-    v188 = v72;
-    *v71 = v72;
+    v187 = v71;
+    *v70 = v71;
     if ( FullPath == -1073741515 )
     {
-      if ( !v67 )
+      if ( !v66 )
       {
-        LdrpQueueWork(*(_QWORD *)(v69 + 176));
+        LdrpQueueWork(*(_QWORD *)(v68 + 176));
         v136 = 0;
-        v71 = (_QWORD *)v157;
+        v70 = v157;
         goto LABEL_110;
       }
 LABEL_109:
@@ -1261,7 +1259,7 @@ LABEL_109:
       {
         goto LABEL_110;
       }
-      v77 = 0;
+      v76 = 0;
     }
     else
     {
@@ -1271,95 +1269,95 @@ LABEL_109:
       }
       v136 = 0;
 LABEL_110:
-      v77 = 1;
+      v76 = 1;
     }
-    if ( v77 )
+    if ( v76 )
     {
-      v78 = *(_DWORD *)(v73 + 108);
-      if ( v78 )
+      v77 = *(_DWORD *)(v72 + 108);
+      if ( v77 )
       {
-        if ( *v71 || *(int *)(*(_QWORD *)(v69 + 152) + 56LL) >= 2 )
+        if ( *v70 || *(int *)(*(_QWORD *)(v68 + 152) + 56LL) >= 2 )
         {
-          *(_DWORD *)(v73 + 108) = v78 - 1;
+          *(_DWORD *)(v72 + 108) = v77 - 1;
         }
       }
-      else if ( *(int *)(*(_QWORD *)(v69 + 152) + 56LL) < 2 )
+      else if ( *(int *)(*(_QWORD *)(v68 + 152) + 56LL) < 2 )
       {
-        *(_QWORD *)(v73 + 80) = v69;
-        *(_DWORD *)(v73 + 108) = 1;
-        *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v73 + 56) + 152LL) + 56LL) = 3;
+        *(_QWORD *)(v72 + 80) = v68;
+        *(_DWORD *)(v72 + 108) = 1;
+        *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v72 + 56) + 152LL) + 56LL) = 3;
         v136 = 259;
       }
     }
-    v79 = *(_QWORD *)(v69 + 152);
-    if ( *(_DWORD *)(v79 + 24) != -1
-      && (*(_BYTE *)(*(_QWORD *)v79 - 56LL) & 0x20) == 0
-      && _InterlockedExchangeAdd((volatile signed __int32 *)(v69 + 276), 0xFFFFFFFF) == 1 )
+    v78 = *(_QWORD *)(v68 + 152);
+    if ( *(_DWORD *)(v78 + 24) != -1
+      && (*(_BYTE *)(*(_QWORD *)v78 - 56LL) & 0x20) == 0
+      && _InterlockedExchangeAdd((volatile signed __int32 *)(v68 + 276), 0xFFFFFFFF) == 1 )
     {
       RtlAcquireSRWLockExclusive(&LdrpModuleDatatableLock);
-      v82 = *(_QWORD *)(v69 + 160);
-      v83 = *(_QWORD **)(v69 + 168);
-      if ( *(_QWORD *)(v82 + 8) != v69 + 160 || *v83 != v69 + 160 )
+      v81 = *(_QWORD *)(v68 + 160);
+      v82 = *(_QWORD **)(v68 + 168);
+      if ( *(_QWORD *)(v81 + 8) != v68 + 160 || *v82 != v68 + 160 )
       {
         __fastfail(3u);
       }
-      *v83 = v82;
-      *(_QWORD *)(v82 + 8) = v83;
-      v84 = *(_QWORD **)(v69 + 152);
-      v85 = (_QWORD *)*v84;
+      *v82 = v81;
+      *(_QWORD *)(v81 + 8) = v82;
+      v83 = *(_QWORD **)(v68 + 152);
+      v84 = (_QWORD *)*v83;
       RtlReleaseSRWLockExclusive(&LdrpModuleDatatableLock);
-      if ( *(_WORD *)(v69 + 110) )
+      if ( *(_WORD *)(v68 + 110) )
       {
-        LdrpReleaseTlsEntry((void *)v69, 0LL);
+        LdrpReleaseTlsEntry((void *)v68, 0LL);
       }
-      LdrpUnmapModule(v69);
-      v86 = *(_ACTIVATION_CONTEXT **)(v69 + 136);
-      if ( (unsigned __int64)&v86[-1].InlineStorageMapEntries[31] + 7 <= 0xFFFFFFFFFFFFFFFDuLL )
+      LdrpUnmapModule(v68);
+      v85 = *(_ACTIVATION_CONTEXT **)(v68 + 136);
+      if ( (unsigned __int64)&v85[-1].InlineStorageMapEntries[31] + 7 <= 0xFFFFFFFFFFFFFFFDuLL )
       {
-        RtlReleaseActivationContext(v86);
+        RtlReleaseActivationContext(v85);
       }
-      if ( *(_QWORD *)(v69 + 80) )
+      if ( *(_QWORD *)(v68 + 80) )
       {
-        LdrpFreeUnicodeString(v69 + 72);
+        LdrpFreeUnicodeString((UNICODE_STRING *)(v68 + 72));
       }
-      RtlFreeHeap(LdrpHeap, 0, (PVOID)v69);
-      if ( v85 == v84 )
+      RtlFreeHeap(LdrpHeap, 0, (PVOID)v68);
+      if ( v84 == v83 )
       {
-        LdrpDestroyNode(v84);
+        LdrpDestroyNode(v83);
       }
     }
-    v80 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, 0LL, 1LL);
-    if ( v80 != 1 )
+    v79 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, 0LL, 1LL);
+    if ( v79 != 1 )
     {
       do
       {
-        v98 = v80 & 6;
-        v99 = 3LL;
-        if ( v98 != 2 )
+        v97 = v79 & 6;
+        v98 = 3LL;
+        if ( v97 != 2 )
         {
-          v99 = -1LL;
+          v98 = -1LL;
         }
-        v100 = v80 + v99;
-        v101 = v80;
-        v80 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, v100, v80);
+        v99 = v79 + v98;
+        v100 = v79;
+        v79 = _InterlockedCompareExchange64((volatile signed __int64 *)&LdrpModuleDatatableLock, v99, v79);
       }
-      while ( v101 != v80 );
-      if ( v98 == 2 )
+      while ( v100 != v79 );
+      if ( v97 == 2 )
       {
-        RtlpWakeSRWLock((volatile signed __int64 *)&LdrpModuleDatatableLock, v100, 0);
+        RtlpWakeSRWLock((volatile signed __int64 *)&LdrpModuleDatatableLock, v99, 0);
       }
     }
-    v81 = v189;
-    if ( v189 != *v10 )
+    v80 = v188;
+    if ( v188 != *v10 )
     {
       LdrpFreeReplacedModule(*v10);
-      *v10 = v81;
+      *v10 = v80;
     }
     FullPath = v136;
   }
 LABEL_310:
-  RtlDeactivateActivationContextUnsafeFast((__int64)&v190);
-  if ( v205 != String1.Buffer )
+  RtlDeactivateActivationContextUnsafeFast((__int64)&v189);
+  if ( v204 != String1.Buffer )
   {
     NtdllpFreeStringRoutine(String1.Buffer);
   }

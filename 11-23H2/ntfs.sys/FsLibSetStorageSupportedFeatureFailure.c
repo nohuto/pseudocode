@@ -23,6 +23,6 @@ void __fastcall FsLibSetStorageSupportedFeatureFailure(__int64 a1, UNICODE_STRIN
       ++v6;
     }
     while ( a4[v6] );
-    NtfsCopyUnicodeStringFromCountedString((__int64)a3, a4, 2 * v6, 0);
+    NtfsCopyUnicodeStringFromCountedString((UNICODE_STRING *)a3, a4, 2 * v6, 0);
   }
 }

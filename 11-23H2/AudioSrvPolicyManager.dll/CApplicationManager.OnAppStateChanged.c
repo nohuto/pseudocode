@@ -21,11 +21,11 @@ void __fastcall CApplicationManager::OnAppStateChanged(
 
   v11 = this;
   v5 = g_ApplicationManager;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, &WPP_4eb0c1de174a3401e682efc3753af671_Traceguids, a2, a4);
+    WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_4eb0c1de174a3401e682efc3753af671_Traceguids, a2, a4);
   }
   LODWORD(v11) = 0;
   v10 = 0LL;

@@ -155,7 +155,7 @@ __int64 __fastcall bSpBltScreenToScreen(
       return 1LL;
     }
     v92 = rclBounds;
-    ERECTL::operator*=(&v92.left, &a6->left);
+    ERECTL::operator*=(&v92.left, (XLATEOBJ *)a6);
     v12 = &v92;
   }
   hdev = a1->hdev;

@@ -34,8 +34,8 @@ __int64 __fastcall MiSetIdealProcessorThread(PGROUP_AFFINITY Affinity)
   v4 = KeQueryPriorityThread(CurrentThread) >= 16 ? -1 : KeSetPriorityThread(CurrentThread, 16);
   KeSetSystemGroupAffinityThread(Affinity, &PreviousAffinity);
   KeRevertToUserGroupAffinityThread(&PreviousAffinity);
-  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)Affinity);
-  v6 = KeSetIdealProcessorThreadEx((__int64)CurrentThread, FirstSetRightGroupAffinity, &v8);
+  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity(Affinity);
+  v6 = KeSetIdealProcessorThreadEx(CurrentThread, FirstSetRightGroupAffinity, &v8);
   if ( v4 != -1 )
   {
     KeSetPriorityThread(CurrentThread, v4);

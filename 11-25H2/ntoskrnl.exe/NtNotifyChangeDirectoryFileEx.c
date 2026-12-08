@@ -184,7 +184,7 @@ LABEL_34:
         v18 = *(struct _FILE_OBJECT **)&BugCheckParameter2[7];
       }
     }
-    IopResetEvent((__int64)v18);
+    IopResetEvent(v18);
     RelatedDeviceObject = IoGetRelatedDeviceObject(v18);
     Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, v39 ^ 1u);
     v26 = (IRP *)Irp;

@@ -45,7 +45,7 @@ void __fastcall MiPartitionDeleteMemoryNode(__int64 a1, __int64 a2, __int64 a3)
       while ( v5 );
     }
     v8 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 272));
-    RtlAvlRemoveNode((__int64 *)(a1 + 24), (__int64)v5);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(a1 + 24), (__int64)v5);
     MiUpdatePhysicalPages(a1, -a3, 0);
     v9 = (LONG *)(a1 + 272);
     if ( v8 == 17 )
@@ -56,7 +56,7 @@ void __fastcall MiPartitionDeleteMemoryNode(__int64 a1, __int64 a2, __int64 a3)
     {
       ExReleaseSpinLockExclusive(v9, v8);
     }
-    MiMakePartitionMemoryBlock(a1);
+    MiMakePartitionMemoryBlock((ULONG_PTR *)a1);
     MiDeletePartitionPageNode(v5);
   }
 }

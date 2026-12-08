@@ -42,7 +42,7 @@ __int64 __fastcall CDesktopPositioner::_GetRestorePosition(
   CDesktopPositioner *v14; // rcx
   __int64 v15; // rdi
   int (__fastcall *v16)(__int64, _QWORD, struct IApplicationView **); // rbx
-  int (__fastcall *v17)(struct IApplicationView *, __int64 *); // rbx
+  int (__fastcall *v17)(struct IApplicationView *, HSTRING_HEADER *); // rbx
   struct IApplicationView *v18; // rbx
   int (__fastcall *v19)(struct IApplicationView *, GUID *, __int64 *); // rdi
   __int64 *v20; // rax
@@ -52,7 +52,7 @@ __int64 __fastcall CDesktopPositioner::_GetRestorePosition(
   int v24; // eax
   struct IApplicationView *v25; // [rsp+20h] [rbp-69h] BYREF
   struct IApplicationView *v26; // [rsp+28h] [rbp-61h] BYREF
-  __int64 v27; // [rsp+30h] [rbp-59h] BYREF
+  struct IUnknown v27; // [rsp+30h] [rbp-59h] BYREF
   int v28; // [rsp+38h] [rbp-51h] BYREF
   int v29; // [rsp+3Ch] [rbp-4Dh] BYREF
   struct IApplicationViewPosition **v30; // [rsp+40h] [rbp-49h] BYREF
@@ -61,9 +61,7 @@ __int64 __fastcall CDesktopPositioner::_GetRestorePosition(
   __int64 v33; // [rsp+58h] [rbp-31h]
   __int64 v34; // [rsp+60h] [rbp-29h]
   __int16 v35; // [rsp+68h] [rbp-21h]
-  __int64 v36; // [rsp+70h] [rbp-19h] BYREF
-  __int64 v37; // [rsp+78h] [rbp-11h]
-  __int64 v38; // [rsp+80h] [rbp-9h]
+  HSTRING_HEADER v36; // [rsp+70h] [rbp-19h] BYREF
   RECT rc; // [rsp+88h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
@@ -165,30 +163,33 @@ LABEL_39:
         if ( v16(v15, *(_QWORD *)a3, &v26) >= 0 )
         {
           v28 = 0;
-          v36 = 0LL;
-          v37 = 0LL;
-          v38 = 0LL;
-          v17 = *(int (__fastcall **)(struct IApplicationView *, __int64 *))(*(_QWORD *)v25 + 136LL);
+          memset(&v36, 0, sizeof(v36));
+          v17 = *(int (__fastcall **)(struct IApplicationView *, HSTRING_HEADER *))(*(_QWORD *)v25 + 136LL);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v36);
-          v37 = -1LL;
-          v38 = -1LL;
+          *(_QWORD *)&v36.Reserved.Reserved2[8] = -1LL;
+          *(_QWORD *)&v36.Reserved.Reserved2[16] = -1LL;
           if ( v17(v25, &v36) >= 0 )
           {
-            (*(void (__fastcall **)(struct IApplicationView *, __int64, int *))(*(_QWORD *)v26 + 152LL))(v26, v36, &v28);
+            (*(void (__fastcall **)(struct IApplicationView *, PVOID, int *))(*(_QWORD *)v26 + 152LL))(
+              v26,
+              v36.Reserved.Reserved1,
+              &v28);
           }
           v29 = 0;
-          v27 = 0LL;
+          v27.lpVtbl = 0LL;
           if ( v28 )
           {
             v18 = v26;
             v19 = *(int (__fastcall **)(struct IApplicationView *, GUID *, __int64 *))(*(_QWORD *)v26 + 104LL);
             v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v27);
             if ( v19(v18, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, v20) >= 0
-              && (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v27 + 32LL))(v27, &v29) >= 0 )
+              && (*((int (__fastcall **)(IUnknownVtbl *, int *))v27.lpVtbl->QueryInterface + 4))(v27.lpVtbl, &v29) >= 0 )
             {
               if ( v29 == 2 )
               {
-                v21 = (*(__int64 (__fastcall **)(__int64, RECT *))(*(_QWORD *)v27 + 24LL))(v27, &rc);
+                v21 = (*((__int64 (__fastcall **)(IUnknownVtbl *, RECT *))v27.lpVtbl->QueryInterface + 3))(
+                        v27.lpVtbl,
+                        &rc);
                 if ( v21 < 0 )
                 {
                   wil::details::in1diag3::_Log_Hr(
@@ -220,7 +221,7 @@ LABEL_39:
               }
             }
           }
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v36);
         }
       }
@@ -233,7 +234,7 @@ LABEL_39:
       || (int)CDesktopPositioner::_GetOffsetPosition(this, &rc, v30) < 0 )
     {
 LABEL_36:
-      v27 = 0LL;
+      v27.lpVtbl = 0LL;
       if ( (int)CDesktopPositioner::_GetPreferredPosition(this, v25, &rc, v30) < 0 )
       {
         v24 = CDesktopPositioner::_GetLaunchPosition(this, v25, v30);
@@ -245,11 +246,11 @@ LABEL_36:
             1788LL,
             (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
             (const char *)(unsigned int)v24);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
           goto LABEL_39;
         }
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v32);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);

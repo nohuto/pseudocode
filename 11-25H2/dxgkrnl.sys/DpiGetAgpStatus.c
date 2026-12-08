@@ -6,14 +6,14 @@
  *     <none>
  */
 
-__int64 __fastcall DpiGetAgpStatus(__int64 a1)
+__int64 __fastcall DpiGetAgpStatus(PDEVICE_OBJECT a1)
 {
   __int64 v1; // rcx
   unsigned int v2; // ebx
   unsigned int v3; // eax
   unsigned __int16 v4; // ax
 
-  v1 = *(_QWORD *)(*(_QWORD *)(a1 + 64) + 1112LL);
+  v1 = *((_QWORD *)a1->DeviceExtension + 139);
   if ( (*(_BYTE *)(v1 + 6) & 0x10) != 0 )
   {
     v3 = *(unsigned __int8 *)(v1 + 52);

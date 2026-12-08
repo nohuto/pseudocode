@@ -31,7 +31,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, DXGADAPT
   unsigned int v5; // eax
   unsigned int v6; // ebx
   __int64 v7; // r14
-  struct ADAPTER_RENDER **v8; // rsi
+  DXGADAPTER ***v8; // rsi
   unsigned int v9; // esi
   bool v10; // r14
   DXGDODPRESENT *v11; // rcx
@@ -46,7 +46,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, DXGADAPT
   __int64 v20; // r8
   int v21; // eax
   __int64 v22; // rbx
-  __int64 v23; // [rsp+28h] [rbp-50h]
+  PERESOURCE *v23; // [rsp+28h] [rbp-50h]
 
   if ( !a2 )
   {
@@ -140,7 +140,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, DXGADAPT
           {
             v22 = v21;
             WdLogSingleEntry3(2LL, v21, (__int64)this[2], v9);
-            v23 = (__int64)this[2];
+            v23 = this[2];
             WdLogGlobalForLineNumber = 4074;
             DxgkLogInternalTriageEvent(
               0LL,
@@ -148,7 +148,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, DXGADAPT
               0xFFFFFFFFLL,
               L"NTSTATUS:0x%I64x ADAPTER_DISPLAY:0x%I64x SetVidPnSourceVisibility failed disabling VidPnSourceId 0x%I64x",
               v22,
-              v23,
+              (__int64)v23,
               v9,
               0LL,
               0LL);
@@ -274,10 +274,10 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, DXGADAPT
       do
       {
         v7 = 504LL * v6;
-        v8 = (struct ADAPTER_RENDER **)this[16][v7 + 91];
+        v8 = (DXGADAPTER ***)this[16][v7 + 91];
         if ( v8 )
         {
-          if ( a2 != (DXGADAPTER **)v8[2] )
+          if ( a2 != v8[2] )
           {
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 4128;
@@ -295,7 +295,7 @@ void __fastcall ADAPTER_DISPLAY::DisableAllPrimaries(PERESOURCE **this, DXGADAPT
           if ( LODWORD(this[16][v7 + 91][4].OwnerEntry.OwnerThread) )
           {
             DXGDEVICE::UnpinPrimaryAllocations((DXGDEVICE *)v8, v6);
-            if ( *(int *)(*((_QWORD *)v8[2] + 2) + 3052LL) < 2200 )
+            if ( *((int *)v8[2][2] + 763) < 2200 )
             {
               DXGDEVICE::UnpinAllDirectFlipAllocations((DXGDEVICE *)v8, v6, v12, v13);
             }

@@ -17,11 +17,11 @@
  *     IPSecRefOffloadParams
  */
 
-__int64 __fastcall IpSecOutboundPktTunnelProcessingCommon(int a1, int a2, __int64 a3, int a4)
+__int64 __fastcall IpSecOutboundPktTunnelProcessingCommon(int a1, int a2, NET_BUFFER_LIST *a3, int a4)
 {
   int v8; // esi
   __int64 SecurityContext; // rax
-  _NET_BUFFER *v10; // rcx
+  _NET_BUFFER *FirstNetBuffer; // rcx
   __int64 v11; // rbx
   ULONG v12; // edx
   __int128 v13; // xmm1
@@ -31,7 +31,7 @@ __int64 __fastcall IpSecOutboundPktTunnelProcessingCommon(int a1, int a2, __int6
   __int64 v17; // rdx
   _BYTE *v18; // r14
   __int64 v20; // [rsp+30h] [rbp-79h]
-  __int64 v21; // [rsp+50h] [rbp-59h] BYREF
+  volatile signed __int32 *v21; // [rsp+50h] [rbp-59h] BYREF
   _OWORD v22[4]; // [rsp+60h] [rbp-49h] BYREF
   _OWORD Storage[2]; // [rsp+A0h] [rbp-9h] BYREF
   __int64 v24; // [rsp+C0h] [rbp+17h]
@@ -39,8 +39,8 @@ __int64 __fastcall IpSecOutboundPktTunnelProcessingCommon(int a1, int a2, __int6
   memset(Storage, 0, sizeof(Storage));
   v24 = 0LL;
   v8 = 0;
-  SecurityContext = IpSecGetSecurityContext(a3);
-  v10 = *(_NET_BUFFER **)(a3 + 8);
+  SecurityContext = IpSecGetSecurityContext((__int64)a3);
+  FirstNetBuffer = a3->FirstNetBuffer;
   v11 = SecurityContext;
   v12 = 20;
   v13 = *(_OWORD *)(SecurityContext + 24);
@@ -53,17 +53,17 @@ __int64 __fastcall IpSecOutboundPktTunnelProcessingCommon(int a1, int a2, __int6
   {
     v12 = 40;
   }
-  DataBuffer = NdisGetDataBuffer(v10, v12, Storage, 4u, 0);
+  DataBuffer = NdisGetDataBuffer(FirstNetBuffer, v12, Storage, 4u, 0);
   v17 = *(_QWORD *)(v11 + 616);
   v18 = DataBuffer;
-  v21 = v17;
+  v21 = (volatile signed __int32 *)v17;
   if ( !v17 )
   {
     return 1LL;
   }
   if ( (*(_DWORD *)v11 & 0x4000000) != 0 && *(_QWORD *)(v11 + 624) == *(_QWORD *)(v17 + 336) )
   {
-    IPSecFireDiagEvent((int *)v22, 0LL, 0LL, 1, 0, -1073741811, a3);
+    IPSecFireDiagEvent((int *)v22, 0LL, 0LL, 1, 0, -1073741811, (__int64)a3);
     return 1LL;
   }
   else
@@ -73,14 +73,14 @@ __int64 __fastcall IpSecOutboundPktTunnelProcessingCommon(int a1, int a2, __int6
     {
       v8 = 1;
     }
-    IPSecCleanupOutboundPacketState(a3);
+    IPSecCleanupOutboundPacketState((__int64)a3);
     if ( a4 )
     {
-      *(_QWORD *)(a3 + 176) = 0LL;
+      a3->NetBufferListInfo[4] = 0LL;
     }
     if ( v18 )
     {
-      IPSecNlSendTunnelDatagram((__int64)&gIPSecNPIClientInfo, a3, v21, v22, v18, a1, v20, a2, v8);
+      IPSecNlSendTunnelDatagram((__int64)gIPSecNPIClientInfo, (__int64)a3, (__int64)v21, v22, v18, a1, v20, a2, v8);
     }
     IPSecDeRefSa(14LL, &v21);
     return 3LL;

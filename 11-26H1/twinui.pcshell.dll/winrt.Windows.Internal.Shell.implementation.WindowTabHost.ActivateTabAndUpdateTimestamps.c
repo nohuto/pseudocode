@@ -56,7 +56,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHo
   {
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
       a4,
-      &v19);
+      (struct tagRECT *)&v19);
     v16 = v19;
     if ( winrt::Windows::Internal::Shell::implementation::WindowTabHost::ActivateTab(a1, a3, &v16) )
     {

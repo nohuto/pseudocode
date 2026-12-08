@@ -33,7 +33,7 @@ __int64 __fastcall PublicShellFeedbackBroker::GetInstalledLegacyApps(
   int v11; // esi
   int v12; // r15d
   int v13; // eax
-  __int64 (__fastcall *v14)(CAgileEnumerableObjectCollection *, struct IUnknown *); // rax
+  __int64 (__fastcall *v14)(CAgileEnumerableObjectCollection *__hidden, struct IUnknown *); // rax
   struct IUnknown *v15; // rbx
   int v16; // eax
   unsigned int v17; // edi
@@ -203,7 +203,7 @@ LABEL_54:
       }
       return v5;
     }
-    v14 = *(__int64 (__fastcall **)(CAgileEnumerableObjectCollection *, struct IUnknown *))(*(_QWORD *)v34 + 40LL);
+    v14 = *(__int64 (__fastcall **)(CAgileEnumerableObjectCollection *__hidden, struct IUnknown *))(*(_QWORD *)v34 + 40LL);
     v15 = v37;
     if ( v14 == CAgileEnumerableObjectCollection::AddObject )
     {

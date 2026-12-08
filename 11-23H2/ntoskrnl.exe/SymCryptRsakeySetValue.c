@@ -62,7 +62,7 @@ __int64 __fastcall SymCryptRsakeySetValue(
   __int64 v38; // rax
   unsigned int v39; // ebp
   _DWORD *v40; // rbx
-  __int64 v41; // rax
+  __int64 v41; // rcx
   __int64 v42; // rdx
   _DWORD *v43; // rbp
   __int64 v44; // rdi

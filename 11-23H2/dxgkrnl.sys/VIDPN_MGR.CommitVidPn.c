@@ -119,7 +119,7 @@ __int64 __fastcall VIDPN_MGR::CommitVidPn(
         v19 = 2;
         goto LABEL_41;
       }
-      DmmLogCommitVidPnFailedPacket((__int64)&v25, v21, 3);
+      DmmLogCommitVidPnFailedPacket(&v25, v21, 3);
     }
     else if ( v17 < 0 )
     {
@@ -131,7 +131,7 @@ __int64 __fastcall VIDPN_MGR::CommitVidPn(
 LABEL_20:
       v19 = 4;
 LABEL_41:
-      DmmLogCommitVidPnFailedPacket((__int64)&v25, v18, v19);
+      DmmLogCommitVidPnFailedPacket(&v25, v18, v19);
       return (unsigned int)v18;
     }
   }

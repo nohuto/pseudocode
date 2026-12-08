@@ -56,7 +56,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR BugCheckParameter2
           SchedulerAssist[5] &= v7;
           if ( v8 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -76,7 +76,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR BugCheckParameter2
         v12[5] &= v13;
         if ( v8 )
         {
-          KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }
@@ -99,7 +99,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR BugCheckParameter2
         v17[5] &= v18;
         if ( v8 )
         {
-          KiRemoveSystemWorkPriorityKick(v16);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
     }
@@ -122,7 +122,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR BugCheckParameter2
         v23[5] &= v22;
         if ( v8 )
         {
-          KiRemoveSystemWorkPriorityKick(v21);
+          KiRemoveSystemWorkPriorityKick((__int64)v21);
         }
       }
     }

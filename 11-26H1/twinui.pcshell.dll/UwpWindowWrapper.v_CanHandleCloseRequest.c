@@ -26,7 +26,7 @@ char __fastcall UwpWindowWrapper::v_CanHandleCloseRequest(UwpWindowWrapper *this
   v2 = 0;
   v10 = 0;
   v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-         v8,
+         (struct tagRECT *)v8,
          (__int64)v1,
          (__int64)&v10);
   CurrentThreadId = GetCurrentThreadId();

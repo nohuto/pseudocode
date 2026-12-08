@@ -35,12 +35,12 @@
  *     KiEnterDeferredReadyState
  */
 
-char __fastcall KiWakeQueueWaiter(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall KiWakeQueueWaiter(struct _KPRCB *a1, PRKQUEUE a2, __int64 a3)
 {
-  _QWORD *v3; // r14
-  _QWORD *v4; // r15
-  _QWORD *v7; // rdi
-  _QWORD *v8; // rax
+  struct _LIST_ENTRY *Flink; // r14
+  LIST_ENTRY *p_WaitListHead; // r15
+  struct _LIST_ENTRY *v7; // rdi
+  struct _LIST_ENTRY *Blink; // rax
   char v9; // si
   __int64 v10; // rbx
   char v11; // cl
@@ -50,29 +50,29 @@ char __fastcall KiWakeQueueWaiter(__int64 a1, __int64 a2, __int64 a3)
   __int64 v15; // r8
   __int64 v16; // rcx
   _QWORD *v17; // rax
-  _QWORD *v18; // r8
+  struct _SINGLE_LIST_ENTRY *v18; // r8
   int v20; // [rsp+68h] [rbp+10h] BYREF
   int v21; // [rsp+78h] [rbp+20h] BYREF
 
-  v3 = *(_QWORD **)(a2 + 8);
-  v4 = (_QWORD *)(a2 + 8);
+  Flink = a2->Header.WaitListHead.Flink;
+  p_WaitListHead = &a2->Header.WaitListHead;
   do
   {
-    v7 = v3;
-    v3 = (_QWORD *)*v3;
-    if ( *((_BYTE *)v7 + 16) != 3 )
+    v7 = Flink;
+    Flink = Flink->Flink;
+    if ( LOBYTE(v7[1].Flink) != 3 )
     {
       break;
     }
-    if ( (_QWORD *)v3[1] != v7 || (v8 = (_QWORD *)v7[1], (_QWORD *)*v8 != v7) )
+    if ( Flink->Blink != v7 || (Blink = v7->Blink, Blink->Flink != v7) )
     {
 LABEL_40:
       __fastfail(3u);
     }
-    *v8 = v3;
+    Blink->Flink = Flink;
     v9 = 0;
-    v3[1] = v8;
-    v10 = v7[3];
+    Flink->Blink = Blink;
+    v10 = (__int64)v7[1].Blink;
     v20 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 64), 0LL) )
     {
@@ -133,8 +133,8 @@ LABEL_40:
           _InterlockedAnd64((volatile signed __int64 *)(v14 + 32464), 0LL);
         }
         KiEnterDeferredReadyState(v10);
-        *v18 = *(_QWORD *)(a1 + 11528);
-        *(_QWORD *)(a1 + 11528) = v18;
+        v18->Next = (struct _SINGLE_LIST_ENTRY *)a1->DeferredReadyListHead;
+        a1->DeferredReadyListHead.Next = v18;
         *(_QWORD *)(v10 + 200) = a3;
         *(_QWORD *)(v10 + 976) = 0LL;
         goto LABEL_21;
@@ -144,7 +144,7 @@ LABEL_40:
         *(_BYTE *)(v10 + 112) = v11 & 0xF8 | 2;
         *(_QWORD *)(v10 + 200) = a3;
         *(_QWORD *)(v10 + 976) = 0LL;
-        *((_BYTE *)v7 + 17) = 0;
+        BYTE1(v7[1].Flink) = 0;
 LABEL_21:
         v9 = 1;
         goto LABEL_22;
@@ -155,17 +155,17 @@ LABEL_21:
       }
       else if ( v12 == 3 )
       {
-        *((_BYTE *)v7 + 17) = 2;
+        BYTE1(v7[1].Flink) = 2;
       }
     }
 LABEL_22:
     *(_QWORD *)(v10 + 64) = 0LL;
-    ++*((_BYTE *)v7 + 17);
+    ++BYTE1(v7[1].Flink);
     if ( v9 )
     {
       return 1;
     }
   }
-  while ( v3 != v4 );
+  while ( Flink != p_WaitListHead );
   return 0;
 }

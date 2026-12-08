@@ -54,7 +54,7 @@ LABEL_6:
       case 5:
         wil::com_ptr_t<XamlGamingTaskViewHost,wil::err_exception_policy>::~com_ptr_t<XamlGamingTaskViewHost,wil::err_exception_policy>(
           (__int64 *)(a1 + 16),
-          &_ImageBase.unused);
+          (volatile int *)&_ImageBase);
 LABEL_7:
         if ( *(_WORD *)(a1 + 10) )
         {

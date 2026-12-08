@@ -53,7 +53,7 @@ char __fastcall RtlpHpAcquireLockExclusive(int *a1, int a2)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v4 = 0;
       if ( _interlockedbittestandset(a1, 0x1Fu) )

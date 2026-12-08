@@ -14,16 +14,16 @@
 
 void __fastcall DragTrayShellHostHandler::Initialize(DragTrayShellHostHandler *this, struct IDataObject *a2)
 {
-  _QWORD *v2; // rbx
+  tagRECT *v2; // rbx
   __int64 v4; // rcx
   _QWORD *v6; // rax
   __int64 *v7; // rax
-  __int128 v8; // [rsp+20h] [rbp-18h] BYREF
+  IID v8; // [rsp+20h] [rbp-18h] BYREF
   __int64 v9; // [rsp+48h] [rbp+10h] BYREF
 
   if ( a2 )
   {
-    v2 = (_QWORD *)((char *)this + 80);
+    v2 = (tagRECT *)((char *)this + 80);
     v4 = *((_QWORD *)this + 10);
     if ( v4 && tip::details::test_common_data<1>::has_ever_started(v4 + 8) )
     {

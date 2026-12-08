@@ -111,7 +111,7 @@ LABEL_11:
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
         v12 = lambda_69087fb770e945906c609f47b2396c0c_::_lambda_69087fb770e945906c609f47b2396c0c_(
                 (__int64)v23,
-                (volatile int *)&v24,
+                &v24,
                 (__int64)v21,
                 (__int64 *)&SystemTimeAsFileTime,
                 &v17,

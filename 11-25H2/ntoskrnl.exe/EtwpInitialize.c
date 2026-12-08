@@ -52,14 +52,14 @@ void __fastcall EtwpInitialize(int a1, int a2, __int64 a3)
 {
   char v5; // di
   unsigned int CurrentSiloMaxLoggers; // eax
-  _QWORD *v7; // rdi
+  __int64 v7; // rdi
   _QWORD *i; // rbx
   unsigned int v9; // ebp
   int v10; // eax
   __int64 v11; // rcx
   __int64 v12; // rdx
   unsigned int j; // edi
-  __int64 Prcb; // rax
+  struct _KPRCB *Prcb; // rax
   __int64 v15; // rsi
   int v16; // eax
   int v17; // eax
@@ -97,13 +97,13 @@ void __fastcall EtwpInitialize(int a1, int a2, __int64 a3)
       KeBugCheck(0x11Du);
     }
     EtwpHostSiloState = *((_QWORD *)PsGetServerSiloGlobals(0LL) + 104);
-    EtwInitializeProcessor((__int64)KeGetCurrentPrcb());
+    EtwInitializeProcessor(KeGetCurrentPrcb());
     qword_140E0EC88 = *(_QWORD *)(EtwpHostSiloState + 712);
     qword_140E0EC90 = EtwpHostSiloState;
     if ( a3 )
     {
-      v7 = (_QWORD *)(a3 + 8);
-      for ( i = *(_QWORD **)(a3 + 8); i != v7; i = (_QWORD *)*i )
+      v7 = a3 + 8;
+      for ( i = *(_QWORD **)(a3 + 8); i != (_QWORD *)v7; i = (_QWORD *)*i )
       {
         EtwpStartBootLogger((__int64)i);
       }
@@ -142,9 +142,9 @@ LABEL_35:
   while ( v12 );
   for ( j = 0; j < v9; ++j )
   {
-    Prcb = KeGetPrcb(j);
-    v15 = Prcb;
-    if ( !*(_QWORD *)(Prcb + 35752) )
+    Prcb = (struct _KPRCB *)KeGetPrcb(j);
+    v15 = (__int64)Prcb;
+    if ( !Prcb->EtwSupport )
     {
       v16 = EtwInitializeProcessor(Prcb);
       if ( v16 < 0 )
@@ -176,7 +176,7 @@ LABEL_35:
   word_140EFF762 = 0;
   KiInitializeTimer2((unsigned __int64)&EtwpMemInfoTimer, (__int64)EtwpLogMemInfoTimerCallback, 0LL, 8);
   EtwpInitializeProviderTraits();
-  if ( !ExRegisterCallback((PCALLBACK_OBJECT)ExCbPowerState, EtwpPowerStateCallback, 0LL) )
+  if ( !ExRegisterCallback((PCALLBACK_OBJECT)ExCbPowerState, (PCALLBACK_FUNCTION)EtwpPowerStateCallback, 0LL) )
   {
     goto LABEL_42;
   }
@@ -199,7 +199,11 @@ LABEL_42:
     (PKBUGCHECK_REASON_CALLBACK_ROUTINE)EtwpBugCheckMultiPartCallback,
     KbCallbackSecondaryMultiPartDumpData,
     (PUCHAR)&EtwpComponentName);
-  EtwRegister(&EventTracingProvGuid, EtwpTracingProvEnableCallback, 0LL, &EtwpEventTracingProvRegHandle);
+  EtwRegister(
+    &EventTracingProvGuid,
+    (PETWENABLECALLBACK)EtwpTracingProvEnableCallback,
+    0LL,
+    &EtwpEventTracingProvRegHandle);
   WdipSemInitialize();
   PerfDiagInitialize();
   EtwpInitializeCoverage();
@@ -212,19 +216,27 @@ LABEL_42:
   dword_140EFF470 = -849937013;
   EtwpTiQueryVadBloomFilter = 0x8000;
   qword_140EFF468 = (__int64)Pool2;
-  EtwRegister(&KernelProvGuid, EtwpKernelProvEnableCallback, 0LL, &EtwKernelProvRegHandle);
+  EtwRegister(&KernelProvGuid, (PETWENABLECALLBACK)EtwpKernelProvEnableCallback, 0LL, &EtwKernelProvRegHandle);
   TlgRegisterAggregateProvider((__int64)&dword_140E091E0);
-  EtwRegister(&PsProvGuid, EtwpCrimsonProvEnableCallback, (PVOID)1, &EtwpPsProvRegHandle);
+  EtwRegister(&PsProvGuid, (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback, (PVOID)1, &EtwpPsProvRegHandle);
   TlgRegisterAggregateProviderEx(
     (__int64)&dword_140E09218,
     (__int64)EtwpTraceLoggingProvEnableCallback,
     (__int64)PsProvTraceLoggingGuid);
   TraceLoggingRegisterEx_EtwRegister_EtwSetInformation((__int64)&dword_140E06F10, 0LL, 0LL);
-  EtwRegister(&NetProvGuid, EtwpCrimsonProvEnableCallback, (PVOID)0x10000, &EtwpNetProvRegHandle);
-  EtwRegister(&DiskProvGuid, EtwpCrimsonProvEnableCallback, (PVOID)0x100, &EtwpDiskProvRegHandle);
-  EtwRegister(&FileProvGuid, EtwpCrimsonProvEnableCallback, (PVOID)0x2000000, &EtwpFileProvRegHandle);
-  EtwRegister(&RegistryProvGuid, EtwpRegTraceEnableCallback, 0LL, &EtwpRegTraceHandle);
-  EtwRegister(&MemoryProvGuid, EtwpCrimsonProvEnableCallback, (PVOID)0x20000001, &EtwpMemoryProvRegHandle);
+  EtwRegister(&NetProvGuid, (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback, (PVOID)0x10000, &EtwpNetProvRegHandle);
+  EtwRegister(&DiskProvGuid, (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback, (PVOID)0x100, &EtwpDiskProvRegHandle);
+  EtwRegister(
+    &FileProvGuid,
+    (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback,
+    (PVOID)0x2000000,
+    &EtwpFileProvRegHandle);
+  EtwRegister(&RegistryProvGuid, (PETWENABLECALLBACK)EtwpRegTraceEnableCallback, 0LL, &EtwpRegTraceHandle);
+  EtwRegister(
+    &MemoryProvGuid,
+    (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback,
+    (PVOID)0x20000001,
+    &EtwpMemoryProvRegHandle);
   EtwRegister(&MS_Windows_Kernel_AppCompat_Provider, 0LL, 0LL, &EtwAppCompatProvRegHandle);
   EtwRegister(&KernelAuditApiCallsGuid, 0LL, 0LL, &EtwApiCallsProvRegHandle);
   EtwRegister(&CVEAuditProviderGuid, 0LL, 0LL, &EtwCVEAuditProvRegHandle);

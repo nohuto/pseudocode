@@ -11,7 +11,7 @@
 
 __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         int a1,
-        __int64 a2,
+        tagMENUITEMINFOW *a2,
         __int64 a3,
         POINT *a4,
         _QWORD *a5,
@@ -23,9 +23,9 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
   int *v13; // rbx
   struct tagPOINT *v14; // rdx
   int v15; // esi
-  void *v16; // rcx
+  HBITMAP hbmpItem; // rcx
   int DpiForMonitorFromPoint; // eax
-  int v18; // edx
+  UINT fType; // edx
   int *v19; // rax
   int v20; // ecx
 
@@ -56,17 +56,17 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
     {
       if ( a1 == 1 )
       {
-        v16 = *(void **)(a2 + 72);
-        v13[7] = v16 != 0LL ? 77 : -1;
-        DeleteObject(v16);
+        hbmpItem = a2->hbmpItem;
+        v13[7] = hbmpItem != 0LL ? 77 : -1;
+        DeleteObject(hbmpItem);
       }
       else
       {
-        *((_QWORD *)v13 + 4) = *(_QWORD *)(a2 + 72);
+        *((_QWORD *)v13 + 4) = a2->hbmpItem;
         v13[7] = -1;
       }
-      *((_QWORD *)v13 + 5) = *(_QWORD *)(a2 + 32);
-      *((_QWORD *)v13 + 6) = *(_QWORD *)(a2 + 40);
+      *((_QWORD *)v13 + 5) = a2->hbmpChecked;
+      *((_QWORD *)v13 + 6) = a2->hbmpUnchecked;
       if ( a6 )
       {
         DpiForMonitorFromPoint = *(_DWORD *)(a6 + 64);
@@ -80,14 +80,14 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         DpiForMonitorFromPoint = ImmersiveContextMenuHelper::_GetDpiForMonitorFromPoint(a4, v14);
       }
       v13[16] = DpiForMonitorFromPoint;
-      v18 = *(_DWORD *)(a2 + 8);
+      fType = a2->fType;
       v19 = v13 + 6;
-      if ( (v18 & 0x800) != 0 )
+      if ( (fType & 0x800) != 0 )
       {
         *v19 = 2048;
         v20 = 2560;
       }
-      else if ( *(_QWORD *)(a2 + 24) )
+      else if ( a2->hSubMenu )
       {
         *v19 = 16;
         v20 = 528;
@@ -97,7 +97,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         *v19 = 0;
         v20 = 512;
       }
-      if ( (v18 & 0x200) != 0 )
+      if ( (fType & 0x200) != 0 )
       {
         *v19 = v20;
       }

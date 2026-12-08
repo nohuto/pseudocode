@@ -25,14 +25,9 @@ __int64 __fastcall CDBurn_OnMediaChange(int a1, const unsigned __int16 *a2)
   int v8[4]; // [rsp+30h] [rbp-248h] BYREF
   unsigned __int16 v9[264]; // [rsp+40h] [rbp-238h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_DS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x2Bu,
-      (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
-      a1,
-      a2);
+    WPP_SF_DS(WPP_GLOBAL_Control->Logger, 0x2Bu, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, a1, a2);
   }
   CachedDriveInfoForDriveIndex = -2147467259;
   DriveNumberW = PathGetDriveNumberW(a2);
@@ -60,10 +55,10 @@ __int64 __fastcall CDBurn_OnMediaChange(int a1, const unsigned __int16 *a2)
       }
     }
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     WPP_SF_D(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x2Cu,
       (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
       CachedDriveInfoForDriveIndex);

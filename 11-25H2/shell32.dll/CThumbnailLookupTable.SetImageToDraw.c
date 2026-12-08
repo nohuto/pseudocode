@@ -25,10 +25,10 @@ __int64 __fastcall CThumbnailLookupTable::SetImageToDraw(
   CRefCountedCriticalSection *v8; // rcx
   void (*v11)(void); // rax
   int updated; // esi
-  __int64 *ItemPtr; // rax
-  __int64 *v14; // rdi
+  IUnknown *ItemPtr; // rax
+  IUnknown *v14; // rdi
   unsigned int v15; // r14d
-  unsigned int v16; // ebx
+  unsigned int lpVtbl; // ebx
   unsigned int v17; // eax
 
   v7 = a3;
@@ -43,32 +43,32 @@ __int64 __fastcall CThumbnailLookupTable::SetImageToDraw(
     v11();
   }
   updated = -2147024809;
-  ItemPtr = (__int64 *)DSA_GetItemPtr(*(HDSA *)(*((_QWORD *)a1 + 2) + 16LL), a2);
+  ItemPtr = (IUnknown *)DSA_GetItemPtr(*(HDSA *)(*((_QWORD *)a1 + 2) + 16LL), a2);
   v14 = ItemPtr;
   if ( ItemPtr )
   {
-    *((_BYTE *)ItemPtr + v7 + 96) = a5;
+    *((_BYTE *)&ItemPtr[12].lpVtbl + v7) = a5;
     if ( a6 )
     {
       SafeRelease<IViewSettings>(ItemPtr + 13);
-      (**a6)(a6, &GUID_def20f93_74e9_4beb_9b81_11002e93a2d3, (__int64)(v14 + 13));
+      (**a6)(a6, &GUID_def20f93_74e9_4beb_9b81_11002e93a2d3, (__int64)&v14[13]);
     }
-    if ( a4 || (v16 = *((_DWORD *)v14 + 2), v16 == -1) )
+    if ( a4 || (lpVtbl = (unsigned int)v14[1].lpVtbl, lpVtbl == -1) )
     {
       v15 = 1;
-      v16 = a2;
-      v17 = *((_DWORD *)v14 + 1) & 0xFFFFFEBF | 0x40;
+      lpVtbl = a2;
+      v17 = HIDWORD(v14->lpVtbl) & 0xFFFFFEBF | 0x40;
     }
     else
     {
       v15 = 0;
-      v17 = *((_DWORD *)v14 + 1) & 0xFFFFFEBF;
+      v17 = HIDWORD(v14->lpVtbl) & 0xFFFFFEBF;
     }
-    *((_DWORD *)v14 + 1) = v17;
-    updated = CThumbnailLookupTable::_ReplaceAggregated(a1, v7, a2, v15, v16);
+    HIDWORD(v14->lpVtbl) = v17;
+    updated = CThumbnailLookupTable::_ReplaceAggregated(a1, v7, a2, v15, lpVtbl);
     if ( updated >= 0 )
     {
-      updated = CThumbnailLookupTable::_UpdatePerfectImageIfNecessary((struct IGangImageList **)a1, a2, v7, v15, v16);
+      updated = CThumbnailLookupTable::_UpdatePerfectImageIfNecessary((struct IGangImageList **)a1, a2, v7, v15, lpVtbl);
     }
   }
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)a1 + 9) + 32LL))(*((_QWORD *)a1 + 9));

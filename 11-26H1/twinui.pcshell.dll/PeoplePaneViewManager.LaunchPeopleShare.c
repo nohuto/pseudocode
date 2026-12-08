@@ -76,7 +76,7 @@ __int64 __fastcall PeoplePaneViewManager::LaunchPeopleShare(
     std::_Ref_count_base::_Decref(v26[1]);
   }
   v6 = *(__m128i *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v26,
+                     (struct tagRECT *)v26,
                      (__int64)&this[-11],
                      (__int64)&v25);
   *(__m128i *)v26 = v6;

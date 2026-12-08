@@ -212,9 +212,9 @@ char __fastcall AdvancedWindowPos::xxxApplyWindowAction(__int64 a1, __int64 a2, 
   struct AdvancedWindowPos::WindowAction *v151; // r8
   char v152; // r9
   unsigned __int64 v153; // xmm0_8
-  unsigned __int64 v154; // r8
+  __int64 v154; // r8
   bool v155; // al
-  unsigned __int64 v156; // r8
+  __int64 v156; // r8
   __int64 v157; // rcx
   int v158; // esi
   int v159; // r14d
@@ -272,7 +272,7 @@ char __fastcall AdvancedWindowPos::xxxApplyWindowAction(__int64 a1, __int64 a2, 
   INT a; // [rsp+A4h] [rbp-5Ch]
   INT aa; // [rsp+A4h] [rbp-5Ch]
   struct tagRECT v213; // [rsp+A8h] [rbp-58h] BYREF
-  unsigned __int64 v214; // [rsp+B8h] [rbp-48h]
+  __int64 v214; // [rsp+B8h] [rbp-48h]
   _BYTE v215[48]; // [rsp+C0h] [rbp-40h] BYREF
   struct tagRECT v216; // [rsp+F0h] [rbp-10h] BYREF
   struct tagRECT v217; // [rsp+100h] [rbp+0h] BYREF
@@ -832,7 +832,7 @@ LABEL_127:
   if ( (*(_DWORD *)(v81 + 288) & 0xF) != 2 )
   {
     v218 = v80;
-    LogicalToPhysicalInPlaceRect(a1, (__int64)&v216);
+    LogicalToPhysicalInPlaceRect(a1, &v216);
     v82 = _mm_srli_si128((__m128i)v80, 8).m128i_u64[0];
     if ( *(_QWORD *)&v80.left != *(_QWORD *)&v216.left || v82 != *(_QWORD *)&v216.right )
     {

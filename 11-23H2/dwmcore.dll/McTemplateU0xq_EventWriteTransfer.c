@@ -22,7 +22,7 @@
  *     McGenEventWrite_EventWriteTransfer
  */
 
-ULONG __fastcall McTemplateU0xq_EventWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, __int64 a3, int a4)
+ULONG McTemplateU0xq_EventWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, __int64 a3, int a4, ...)
 {
   _EVENT_DATA_DESCRIPTOR v5; // [rsp+30h] [rbp-48h] BYREF
   __int64 *v6; // [rsp+40h] [rbp-38h]
@@ -42,5 +42,5 @@ ULONG __fastcall McTemplateU0xq_EventWriteTransfer(__int64 a1, const EVENT_DESCR
   v9 = &v13;
   v11 = 0;
   v10 = 4;
-  return McGenEventWrite_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, a2, a3, 3u, &v5);
+  return McGenEventWrite_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, a2, a3, 3u, &v5);
 }

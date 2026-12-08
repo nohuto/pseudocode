@@ -50,12 +50,12 @@ __int64 __fastcall GrepTransparentBlt(
         int a10,
         unsigned int a11)
 {
-  int left; // esi
-  int top; // r14d
+  LONG left; // esi
+  LONG top; // r14d
   __int64 v16; // rdx
   char v17; // al
-  LONG right; // edx
-  LONG bottom; // r8d
+  int right; // edx
+  int bottom; // r8d
   __int64 v20; // r15
   EPOINTFIX *v21; // rsi
   __int64 v22; // r14
@@ -95,8 +95,8 @@ __int64 __fastcall GrepTransparentBlt(
   BOOL (__stdcall *v58)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, RECTL *, ULONG, ULONG); // rax
   char *v59; // rdx
   ULONG v60; // ecx
-  __int32 v61; // eax
-  __int32 v62; // eax
+  int v61; // eax
+  int v62; // eax
   __int64 v63; // rbx
   struct BLTINFO *v64; // rdi
   __int32 *v65; // rcx

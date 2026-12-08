@@ -53,7 +53,7 @@ void __fastcall CCompositionWallpaperWindow::_UpdateRootVisual(CCompositionWallp
     &v10,
     &v13);
   winrt::impl::consume_Windows_UI_Composition_ISpriteVisual<winrt::Windows::UI::Composition::ISpriteVisual>::Brush(
-    (_QWORD *)this + 27,
+    (struct IInspectable *)this + 27,
     &v13);
   if ( v13 )
   {

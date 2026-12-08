@@ -32,21 +32,21 @@ __int64 __fastcall PostThreadMessageEx(
   __int64 v13; // rdx
   __int64 v14; // rcx
   _DWORD *v15; // rsi
-  __int64 v16; // rax
-  __int64 v17; // rcx
-  int v19; // ecx
-  __int64 v20; // rax
-  __int64 v21; // rdx
-  struct tagHIDDATA *v22; // rsi
-  __int64 v23; // rcx
-  _SLIST_HEADER *v24; // rax
+  __int64 v16; // rcx
+  int v18; // ecx
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  struct tagHIDDATA *v21; // rsi
+  __int64 v22; // rcx
+  _SLIST_HEADER *v23; // rax
+  unsigned int v24; // [rsp+58h] [rbp-30h]
 
   v8 = a1;
   if ( !a1
     || (_InterlockedCompareExchange((volatile signed __int32 *)a1 + 134, 0, 0) & 0x1000000) == 0
     || (_InterlockedCompareExchange((volatile signed __int32 *)a1 + 134, 0, 0) & 1) != 0 )
   {
-    v19 = 1444;
+    v18 = 1444;
     goto LABEL_24;
   }
   if ( a2 < 0x400 )
@@ -55,7 +55,7 @@ __int64 __fastcall PostThreadMessageEx(
     v9 = _bittest16(&MessageTable[a2], 9u) || a2 == 537 && (a3 & 0x8000) != 0;
     if ( v9 || a2 == 536 && (a3 & 0x8000) != 0 )
     {
-      v19 = 1159;
+      v18 = 1159;
       goto LABEL_24;
     }
   }
@@ -78,7 +78,7 @@ __int64 __fastcall PostThreadMessageEx(
     {
       goto LABEL_12;
     }
-    v19 = 5;
+    v18 = 5;
     goto LABEL_24;
   }
 LABEL_12:
@@ -90,23 +90,23 @@ LABEL_14:
   if ( IsPointerInputMessage(a2) )
   {
 LABEL_23:
-    v19 = 1002;
+    v18 = 1002;
 LABEL_24:
-    UserSetLastError(v19);
+    UserSetLastError(v18);
     return 0LL;
   }
   if ( a2 == 255 )
   {
     LOBYTE(v12) = 18;
-    v20 = HMValidateHandleNoSecure(a4, v12);
-    v22 = (struct tagHIDDATA *)v20;
-    if ( v20 )
+    v19 = HMValidateHandleNoSecure(a4, v12);
+    v21 = (struct tagHIDDATA *)v19;
+    if ( v19 )
     {
-      v23 = *(unsigned int *)(v20 + 48);
-      if ( (v23 & 1) != 0 )
+      v22 = *(unsigned int *)(v19 + 48);
+      if ( (v22 & 1) != 0 )
       {
-        v24 = (_SLIST_HEADER *)PtiCurrent(v23, v21);
-        TrySmuggleHidData(v24, (PETHREAD *)v8, v22);
+        v23 = (_SLIST_HEADER *)PtiCurrent(v22, v20);
+        TrySmuggleHidData(v23, (PETHREAD *)v8, v21);
       }
     }
   }
@@ -122,31 +122,17 @@ LABEL_24:
   {
     return 0LL;
   }
-  v16 = PtiKbdFromQ(*((_QWORD *)v8 + 59));
-  StoreQMessage(
-    (ULONG64)v15,
-    0LL,
-    a2,
-    a3,
-    a4,
-    0,
-    0LL,
-    0,
-    0LL,
-    0,
-    a5,
-    *(_DWORD *)(*(_QWORD *)(v16 + 464) + 268LL),
-    0LL,
-    0LL);
+  v24 = *(_DWORD *)(*(_QWORD *)(PtiKbdFromQ(*((_QWORD *)v8 + 59)) + 464) + 268LL);
+  StoreQMessage((ULONG64)v15, 0LL, a2, a3, a4, 0, 0LL, 0, 0LL, 0, a5, v24, 0LL, 0LL);
   SetWakeBit((__int64)v8, 0x108u);
   if ( a2 == 786 )
   {
     SetWakeBit((__int64)v8, 0x80u);
   }
-  v17 = *((_QWORD *)v8 + 59);
-  if ( v8 == *(struct tagTHREADINFO **)(v17 + 88) )
+  v16 = *((_QWORD *)v8 + 59);
+  if ( v8 == *(struct tagTHREADINFO **)(v16 + 88) )
   {
-    *(_QWORD *)(v17 + 96) = v15;
+    *(_QWORD *)(v16 + 96) = v15;
   }
   return 1LL;
 }

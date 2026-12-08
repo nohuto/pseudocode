@@ -45,7 +45,7 @@ __int64 __fastcall SeSubProcessToken(
         char *a11)
 {
   BOOLEAN v15; // r12
-  __int64 v16; // r12
+  unsigned __int64 v16; // r12
   int inserted; // ebx
   PVOID v18; // rcx
   PVOID v19; // r10
@@ -70,7 +70,7 @@ __int64 __fastcall SeSubProcessToken(
   int v39; // [rsp+54h] [rbp-ACh] BYREF
   int v40; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v41; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v42; // [rsp+68h] [rbp-98h]
+  void *v42; // [rsp+68h] [rbp-98h]
   _DWORD *v43; // [rsp+70h] [rbp-90h]
   PVOID *v44; // [rsp+78h] [rbp-88h]
   char *v45; // [rsp+80h] [rbp-80h]
@@ -87,7 +87,7 @@ __int64 __fastcall SeSubProcessToken(
   v43 = a8;
   v44 = a3;
   HIDWORD(v49) = 0;
-  v42 = (__int64)a2;
+  v42 = a2;
   *(_QWORD *)&v48 = 0LL;
   DWORD2(v48) = 0;
   v45 = a11;
@@ -108,7 +108,7 @@ __int64 __fastcall SeSubProcessToken(
   AuditOnly[0] = 0;
   SeTokenGetNoChildProcessRestricted(a2, &Enforced, &UnlessSecure, AuditOnly);
   v15 = Enforced;
-  if ( Enforced || AuditOnly[0] )
+  if ( __PAIR16__(Enforced, 0) != AuditOnly[0] )
   {
     v25 = -1073740643;
     if ( (*(_DWORD *)a6 & 2) != 0 )
@@ -156,25 +156,25 @@ __int64 __fastcall SeSubProcessToken(
         (UNICODE_STRING *)((*(_QWORD *)(a6 + 24) + 112LL) & -(__int64)(*(_QWORD *)(a6 + 24) != 0LL)));
       if ( v15 )
       {
-        goto LABEL_48;
+        goto LABEL_47;
       }
     }
   }
-  v16 = v42;
+  v16 = (unsigned __int64)v42;
   LODWORD(v46) = 48;
   *((_QWORD *)&v46 + 1) = 0LL;
   DWORD2(v47) = 0;
   *(_QWORD *)&v47 = 0LL;
   v48 = 0LL;
-  inserted = SepDuplicateToken(v42, (__int64)&v46, 0, 1, 0, 0, 1, (__int64 *)&Object);
+  inserted = SepDuplicateToken((__int64)v42, (__int64)&v46, 0, 1, 0, 0, 1, (__int64 *)&Object);
   if ( inserted < 0 )
   {
-LABEL_48:
+LABEL_47:
     v29 = 0LL;
     Object = 0LL;
-LABEL_59:
+LABEL_58:
     v20 = v32;
-    goto LABEL_60;
+    goto LABEL_59;
   }
   v18 = Object;
   if ( (*((_DWORD *)Object + 50) & 0x4000) != 0 )
@@ -190,7 +190,7 @@ LABEL_59:
       inserted = v30;
       if ( v30 < 0 )
       {
-        goto LABEL_58;
+        goto LABEL_57;
       }
       v18 = Object;
     }
@@ -209,45 +209,45 @@ LABEL_59:
   inserted = SepSetTokenBnoIsolation((__int64)Object, 0, 0LL, 0, 0LL);
   if ( inserted < 0 )
   {
-    goto LABEL_58;
+    goto LABEL_57;
   }
   inserted = SepDesktopAppxSubProcessToken((PERESOURCE *)Object, a1, *(_DWORD *)(a6 + 4), &v37, v38);
   if ( inserted < 0 )
   {
-    goto LABEL_58;
+    goto LABEL_57;
   }
   inserted = SepMandatorySubProcessToken((_DWORD *)(v16 & -(__int64)((a4 & 2) != 0)), (__int64)Object, a1, &v41);
   if ( inserted < 0 )
   {
-    goto LABEL_58;
+    goto LABEL_57;
   }
   inserted = SepSetTrustLevelForProcessToken((__int64)Object, a1, &v31);
   if ( inserted < 0 )
   {
-    goto LABEL_58;
+    goto LABEL_57;
   }
   if ( (SepTokenSingletonAttributesConfig & 3) == 3 )
   {
     inserted = SepSetProcessUniqueAttribute((__int64)Object);
     if ( inserted < 0 )
     {
-      goto LABEL_58;
+      goto LABEL_57;
     }
   }
   v19 = Object;
   if ( (*((_DWORD *)Object + 50) & 0x4000) == 0 || (a7 & 1) == 0 )
   {
-    goto LABEL_13;
+    goto LABEL_12;
   }
   inserted = SepSetTokenAllApplicationPackagesPolicy((__int64)Object, a7);
   if ( inserted < 0 )
   {
-LABEL_58:
+LABEL_57:
     v29 = Object;
-    goto LABEL_59;
+    goto LABEL_58;
   }
   v19 = Object;
-LABEL_13:
+LABEL_12:
   if ( v43 )
   {
     SepAddTokenOriginClaim(v43, a9, (__int64)v19, 0);
@@ -255,7 +255,7 @@ LABEL_13:
   }
   if ( !a10 )
   {
-    goto LABEL_16;
+    goto LABEL_15;
   }
   inserted = SepSetTokenBnoIsolation(
                (__int64)v19,
@@ -265,10 +265,10 @@ LABEL_13:
                *(HANDLE **)(a10 + 24));
   if ( inserted < 0 )
   {
-    goto LABEL_58;
+    goto LABEL_57;
   }
   v19 = Object;
-LABEL_16:
+LABEL_15:
   if ( (a4 & 2) == 0 || v41 )
   {
     v31 = 1;
@@ -297,7 +297,7 @@ LABEL_16:
     *v45 = v31;
     v22[1] = v37;
     v22[2] = v38[0];
-LABEL_22:
+LABEL_21:
     SepDeleteAccessState((__int64)&v52);
     if ( !v31 )
     {
@@ -307,14 +307,14 @@ LABEL_22:
   }
   v29 = 0LL;
   Object = 0LL;
-LABEL_60:
+LABEL_59:
   if ( v29 )
   {
     ObfDereferenceObject(v29);
   }
   if ( v20 )
   {
-    goto LABEL_22;
+    goto LABEL_21;
   }
   return (unsigned int)inserted;
 }

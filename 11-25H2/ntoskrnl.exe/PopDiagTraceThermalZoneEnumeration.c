@@ -16,7 +16,7 @@ _UNKNOWN **__fastcall PopDiagTraceThermalZoneEnumeration(__int64 a1)
 {
   _UNKNOWN **result; // rax
   unsigned __int16 *v3; // r13
-  void *v4; // rsi
+  _UNKNOWN **v4; // rsi
   __int64 v5; // rax
   __int64 v6; // r14
   unsigned int v7; // r15d

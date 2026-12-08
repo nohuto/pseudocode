@@ -19,7 +19,7 @@ __int64 __fastcall PnpDiagnosticCompletionRoutine(__int64 a1, __int64 a2, __int6
   v5 = (IRP *)a2;
   if ( v3 < 0 )
   {
-    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a2);
+    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((IRP *)a2);
     if ( DeviceThatFailedIrp )
     {
       *(_QWORD *)a3 = *(_QWORD *)(DeviceThatFailedIrp + 8);

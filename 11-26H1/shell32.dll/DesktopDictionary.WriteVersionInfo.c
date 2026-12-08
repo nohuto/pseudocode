@@ -16,7 +16,7 @@ __int64 __fastcall DesktopDictionary::WriteVersionInfo(
   unsigned int v4; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v3 = StreamHelper_Write<int>(0x10003u, a3, (__int64 *)a2, L"  Version: %08X");
+  v3 = StreamHelper_Write<int>(0x10003u, a3, a2, L"  Version: %08X");
   v4 = v3;
   if ( v3 >= 0 )
   {

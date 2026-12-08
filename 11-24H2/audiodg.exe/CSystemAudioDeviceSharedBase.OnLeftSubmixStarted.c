@@ -22,7 +22,7 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStarted(
   bool v7; // zf
   int v8; // ebx
   __int64 v9; // r8
-  _QWORD *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   int SpinCount; // r12d
   __int64 v13; // rdx
   GUID v14; // [rsp+30h] [rbp-50h]
@@ -37,15 +37,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStarted(
   v4 = this - 4;
   if ( !CSystemAudioDeviceSharedBase::SubmixInfluencesSaDeviceState((CSystemAudioDeviceSharedBase *)&this[-4], a2) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x19u,
-        (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids,
-        a2);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, a2);
     }
     goto LABEL_14;
   }
@@ -53,11 +49,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStarted(
   EnterCriticalSection(this - 3);
   v6 = HIDWORD(this[1].DebugInfo) + 1;
   HIDWORD(this[1].DebugInfo) = v6;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v6);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v6);
   }
   if ( HIDWORD(this[1].DebugInfo) != 1 )
   {
@@ -82,12 +78,22 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStarted(
     v10 = WPP_GLOBAL_Control;
     SpinCount = 2;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_DWORD *)v10 + 7) & 0x200) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 0x200) != 0 )
   {
     v13 = ((v8 >> 31) & 0xFFFFFFFE) + 4;
-    if ( *((unsigned __int8 *)v10 + 25) >= (int)v13 )
+    if ( v10->Level >= (int)v13 )
     {
-      WPP_SF_DDD(v10[2], v13, v9, v4[4].SpinCount, SpinCount, v8, v14, *(_QWORD *)&v15.Data1, *(_QWORD *)v15.Data4, v16);
+      WPP_SF_DDD(
+        v10->Logger,
+        v13,
+        v9,
+        v4[4].SpinCount,
+        SpinCount,
+        v8,
+        v14,
+        *(_QWORD *)&v15.Data1,
+        *(_QWORD *)v15.Data4,
+        v16);
     }
   }
   if ( v8 < 0 )

@@ -87,7 +87,7 @@ __int64 __fastcall CmpCheckLexicographicalOrder(
       v22 = CellFlat[36];
       String2.Length = *(_WORD *)(v7 + 72);
       String2.MaximumLength = String2.Length;
-      if ( (int)CmpCompareCompressedName((__int64)&String2, v10, v22, 0, v23) <= 0 )
+      if ( (int)CmpCompareCompressedName(&String2, v10, v22, 0, v23) <= 0 )
       {
         v18 = -1073741492;
         goto LABEL_19;
@@ -118,7 +118,7 @@ LABEL_18:
     String1.Length = v13;
     String1.MaximumLength = v13;
     if ( (int)CmpCompareCompressedName(
-                (__int64)&String1,
+                &String1,
                 (unsigned __int8 *)(v7 + 76),
                 v14,
                 0,

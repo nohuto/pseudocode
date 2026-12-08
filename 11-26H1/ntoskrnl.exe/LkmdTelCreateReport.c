@@ -43,15 +43,7 @@ PVOID __fastcall LkmdTelCreateReport(__int64 a1, __int64 a2, __int64 a3, __int64
         {
           *((_QWORD *)PoolWithTag + 12) = v16;
           RtlCaptureContext(&ContextRecord);
-          v14 = KeCapturePersistentThreadState(
-                  (__int64)&ContextRecord,
-                  0LL,
-                  292,
-                  a3,
-                  a4,
-                  a5,
-                  a6,
-                  *(_QWORD *)PoolWithTag);
+          v14 = KeCapturePersistentThreadState(&ContextRecord, 0LL, 292, a3, a4, a5, a6, *(_QWORD *)PoolWithTag);
           if ( v14 )
           {
             *((_DWORD *)PoolWithTag + 2) = v14;

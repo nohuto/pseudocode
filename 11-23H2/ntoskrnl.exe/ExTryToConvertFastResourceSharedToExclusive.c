@@ -85,8 +85,8 @@ char __fastcall ExTryToConvertFastResourceSharedToExclusive(ULONG_PTR BugCheckPa
     SchedulerAssist[5] |= v11;
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(BugCheckParameter2 + 96), &LockHandle);
-  v12 = ExpTryUpgradeResource(BugCheckParameter2);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  v12 = ExpTryUpgradeResource((_ERESOURCE *)BugCheckParameter2);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( v12 )
   {
     *(_BYTE *)(a2 + 17) |= 4u;

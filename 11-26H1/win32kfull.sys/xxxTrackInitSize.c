@@ -44,14 +44,14 @@ __int64 __fastcall xxxTrackInitSize(struct tagWND *a1, __int64 a2, __int64 a3, i
   __int64 v29; // rcx
   __int64 v30; // rax
   int v32; // eax
-  __int64 v33; // r8
+  unsigned __int64 v33; // r8
   __int64 v34; // rdx
   int v35; // esi
   int v36; // ebp
   char v37; // di
   char v38; // bl
   __int64 v39; // rax
-  __int64 v40; // r8
+  unsigned __int64 v40; // r8
   int v41; // ecx
   int v42; // eax
   int v43; // r14d
@@ -65,7 +65,7 @@ __int64 __fastcall xxxTrackInitSize(struct tagWND *a1, __int64 a2, __int64 a3, i
   __int64 v51; // rcx
   __int64 v52; // rax
   __int64 v53; // rdx
-  __int64 v54; // r8
+  unsigned __int64 v54; // r8
   char v55; // di
   char v56; // bl
   __int64 v57; // rax
@@ -108,7 +108,16 @@ __int64 __fastcall xxxTrackInitSize(struct tagWND *a1, __int64 a2, __int64 a3, i
   pt.x = (__int16)a4;
   pt.y = SHIWORD(a4);
   ClientToScreen((__int64)a1, &pt);
-  v14 = xxxSendTransformableMessageTimeout(a1, 0x84u, 0, 0, 0LL, 1, 0);
+  v14 = xxxSendTransformableMessageTimeout(
+          (_SLIST_HEADER **)a1,
+          132LL,
+          0LL,
+          (void **)(LOWORD(pt.x) | (LOWORD(pt.y) << 16)),
+          0,
+          0,
+          0LL,
+          1,
+          0);
   v15 = &WPP_GLOBAL_Control;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (v13 = WPP_GLOBAL_Control->Flags[0], (v13 & 1) == 0)
@@ -150,7 +159,7 @@ __int64 __fastcall xxxTrackInitSize(struct tagWND *a1, __int64 a2, __int64 a3, i
       {
         v54 = *(_QWORD *)a1;
       }
-      xxxSendMessage(a1, 32LL, v54, 0x2000000LL);
+      xxxSendMessage((_SLIST_HEADER **)a1, 32LL, v54, (void **)0x2000000);
     }
     if ( a3 == 13 || a3 == 27 || a3 == 37 || a3 == 38 || (unsigned __int64)(a3 - 39) <= 1 )
     {
@@ -191,7 +200,7 @@ __int64 __fastcall xxxTrackInitSize(struct tagWND *a1, __int64 a2, __int64 a3, i
       rc = *(RECT *)(*((_QWORD *)a1 + 5) + 88LL);
       if ( PtInRect(&rc, pt) && (unsigned int)(v14 - 10) <= 7 )
       {
-        xxxSendMessage(a1, 32LL, *(_QWORD *)a1, (unsigned __int16)v14 | 0x2000000LL);
+        xxxSendMessage((_SLIST_HEADER **)a1, 32LL, *(_QWORD *)a1, (void **)((unsigned __int16)v14 | 0x2000000LL));
       }
       else
       {
@@ -211,7 +220,7 @@ LABEL_44:
         {
           v33 = *(_QWORD *)a1;
         }
-        xxxSendMessage(a1, 32LL, v33, 0x2000000LL);
+        xxxSendMessage((_SLIST_HEADER **)a1, 32LL, v33, (void **)0x2000000);
         v35 = *((_DWORD *)a5 + 30) - x;
         v36 = *((_DWORD *)a5 + 31) - y;
         *((_DWORD *)a5 + 42) = v35;
@@ -255,7 +264,7 @@ LABEL_44:
       {
         v40 = *(_QWORD *)a1;
       }
-      xxxSendMessage(a1, 32LL, v40, (unsigned __int16)v14 | 0x2000000LL);
+      xxxSendMessage((_SLIST_HEADER **)a1, 32LL, v40, (void **)((unsigned __int16)v14 | 0x2000000LL));
       *((_DWORD *)a5 + 50) &= ~1u;
       v41 = dword_14036EBD4[v14];
       v42 = *(_DWORD *)&aRight[4 * v14];
@@ -345,7 +354,7 @@ LABEL_28:
   bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v27 + 58104) + 40LL), 0LL, 0LL, 0);
   if ( (_InterlockedCompareExchange((volatile signed __int32 *)v24 + 130, 0, 0) & 0x10) != 0 )
   {
-    xxxDrawDragRect(a5, 0LL, 2u);
+    xxxDrawDragRect(a5, 0LL, 2);
     _InterlockedAnd((volatile signed __int32 *)v24 + 130, 0xFFFFFFEF);
   }
   *((_DWORD *)a5 + 50) &= ~1u;

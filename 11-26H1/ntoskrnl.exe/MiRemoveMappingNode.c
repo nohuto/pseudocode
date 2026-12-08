@@ -49,7 +49,7 @@ _QWORD *__fastcall MiRemoveMappingNode(ULONG_PTR BugCheckParameter2, ULONG_PTR B
 LABEL_11:
     KeBugCheckEx(0xDAu, 0x106uLL, BugCheckParameter2, v3, 0LL);
   }
-  RtlAvlRemoveNode(&qword_140E34F30, (__int64)v5);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E34F30, (__int64)v5);
   if ( v7 == 17 )
   {
     ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E34F28);

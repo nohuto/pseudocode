@@ -22,7 +22,7 @@ void __fastcall KiRemoveThreadFromSchedulingGroup(struct _KTHREAD *a1, char a2, 
   *(_OWORD *)v9 = 0LL;
   v11 = 0LL;
   v10 = 0LL;
-  v6 = KiAcquireThreadStateLockForWrite((__int64)a1, (__int64 *)v9);
+  v6 = KiAcquireThreadStateLockForWrite((__int64)a1, (struct _EVENT_DATA_DESCRIPTOR *)v9);
   _interlockedbittestandreset(&a1->Header.Lock, 0x12u);
   a1->SchedulingGroup = 0LL;
   v8 = v6;
@@ -36,11 +36,11 @@ void __fastcall KiRemoveThreadFromSchedulingGroup(struct _KTHREAD *a1, char a2, 
     {
       _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 0xBu);
     }
-    KiUpdateThreadSchedulingProperties((__int64)a1, v6, (__int64)v9);
+    KiUpdateThreadSchedulingProperties(a1, v6, (__int64)v9);
     if ( v8 == 1 && (a1->MiscFlags & 0x2000) != 0 )
     {
       KiRemoveThreadFromScbQueue(v9[0], (__int64)a1->QueuedScb, (__int64)a1, a1->Priority);
-      KiInsertDeferredReadyList((__int64 *)a3, (__int64)a1);
+      KiInsertDeferredReadyList(a3, (__int64)a1);
     }
   }
   KiReleaseThreadStateLock(v7, (__int64)v9);

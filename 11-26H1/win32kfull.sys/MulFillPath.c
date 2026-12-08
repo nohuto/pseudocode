@@ -35,7 +35,7 @@ __int64 __fastcall MulFillPath(
   struct _DISPSURF *v19; // [rsp+B8h] [rbp-48h]
   SURFOBJ *v20; // [rsp+C0h] [rbp-40h]
   CLIPOBJ *v21; // [rsp+C8h] [rbp-38h]
-  int *v22; // [rsp+D0h] [rbp-30h]
+  struct _POINTL *v22; // [rsp+D0h] [rbp-30h]
   _BYTE v23[88]; // [rsp+E0h] [rbp-20h] BYREF
   SURFOBJ *pso; // [rsp+138h] [rbp+38h]
   struct _RECTFX prectfx; // [rsp+150h] [rbp+50h] BYREF

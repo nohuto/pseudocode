@@ -104,7 +104,7 @@ void PpmParkCalculateCoreParkingMask()
   int v75; // edi
   unsigned int v76; // eax
   __int64 v77; // rcx
-  int v78; // edx
+  _BOOL8 v78; // rdx
   char v79; // [rsp+70h] [rbp-90h]
   int v80; // [rsp+80h] [rbp-80h] BYREF
   char v81; // [rsp+84h] [rbp-7Ch]
@@ -268,7 +268,7 @@ LABEL_14:
       }
       RtlpCopyAffinityEx(v0, v0->Size, (struct _KAFFINITY_EX *)(v17 + v15 + 288));
 LABEL_28:
-      RtlAndAffinityEx(&v0->Count, &v0[6].Count, (__int64)v0);
+      RtlAndAffinityEx(&v0->Count, &v0[6].Count, v0);
       v24 = 0;
       if ( v0->Count )
       {
@@ -643,7 +643,7 @@ LABEL_125:
                 v71 = 0;
                 v72 = 0;
               }
-              RtlAndAffinityEx(&v0[6].Count, &v0[3].Count, (__int64)&v0[4]);
+              RtlAndAffinityEx(&v0[6].Count, &v0[3].Count, v0 + 4);
               v79 = v71;
               v73 = v84;
               PpmParkComputeUnparkMask(
@@ -668,13 +668,13 @@ LABEL_125:
               {
                 *(_DWORD *)(*(_QWORD *)(v10 + 1240) + 4LL) = v87;
               }
-              RtlSubtractAffinityEx(v0 + 6, v0 + 5, (__int64)&v0[8]);
-              RtlSubtractAffinityEx(v0 + 8, v0 + 7, (__int64)&v0[8]);
-              RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(v10 + 280), v0 + 6, v10 + 280);
-              RtlOrAffinityEx((struct _KAFFINITY_EX *)(v10 + 280), v0 + 5, v10 + 280);
-              RtlOrAffinityEx((struct _KAFFINITY_EX *)(v10 + 280), v0 + 7, v10 + 280);
-              RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(v10 + 808), v0 + 6, v10 + 808);
-              RtlOrAffinityEx((struct _KAFFINITY_EX *)(v10 + 808), v0 + 7, v10 + 808);
+              RtlSubtractAffinityEx(v0 + 6, v0 + 5, v0 + 8);
+              RtlSubtractAffinityEx(v0 + 8, v0 + 7, v0 + 8);
+              RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(v10 + 280), v0 + 6, (struct _KAFFINITY_EX *)(v10 + 280));
+              RtlOrAffinityEx((struct _KAFFINITY_EX *)(v10 + 280), v0 + 5, (struct _KAFFINITY_EX *)(v10 + 280));
+              RtlOrAffinityEx((struct _KAFFINITY_EX *)(v10 + 280), v0 + 7, (struct _KAFFINITY_EX *)(v10 + 280));
+              RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(v10 + 808), v0 + 6, (struct _KAFFINITY_EX *)(v10 + 808));
+              RtlOrAffinityEx((struct _KAFFINITY_EX *)(v10 + 808), v0 + 7, (struct _KAFFINITY_EX *)(v10 + 808));
               v74 = v56;
               v75 = v83;
               PpmEventTraceSoftCoreParkingSelection(

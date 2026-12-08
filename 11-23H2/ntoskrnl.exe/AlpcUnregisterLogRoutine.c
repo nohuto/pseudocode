@@ -12,13 +12,13 @@
 __int64 AlpcUnregisterLogRoutine()
 {
   unsigned int v0; // ebx
-  __int64 (__fastcall **v1)(); // rcx
-  __int64 (__fastcall *v2)(); // rax
+  void (__fastcall **v1)(__int64, int); // rcx
+  void (__fastcall *v2)(__int64, int); // rax
   PVOID *v4; // rdx
 
   v0 = -1073741275;
   ExAcquirePushLockExclusiveEx(&AlpcpLogLock, 0);
-  v1 = (__int64 (__fastcall **)())AlpcpLogCallbackListHead;
+  v1 = (void (__fastcall **)(__int64, int))AlpcpLogCallbackListHead;
   if ( AlpcpLogCallbackListHead != &AlpcpLogCallbackListHead )
   {
     while ( 1 )
@@ -28,13 +28,13 @@ __int64 AlpcUnregisterLogRoutine()
       {
         break;
       }
-      v1 = (__int64 (__fastcall **)())*v1;
+      v1 = (void (__fastcall **)(__int64, int))*v1;
       if ( (char *)v2 == (char *)&AlpcpLogCallbackListHead )
       {
         goto LABEL_4;
       }
     }
-    if ( *((__int64 (__fastcall ***)())v2 + 1) != v1 || (v4 = (PVOID *)v1[1], *v4 != v1) )
+    if ( *((void (__fastcall ***)(__int64, int))v2 + 1) != v1 || (v4 = (PVOID *)v1[1], *v4 != v1) )
     {
       __fastfail(3u);
     }
@@ -47,7 +47,7 @@ LABEL_4:
   AlpcpLogEnabled = AlpcpLogCallbackListHead != &AlpcpLogCallbackListHead;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&AlpcpLogLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&AlpcpLogLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&AlpcpLogLock);
   }
   KeAbPostRelease((ULONG_PTR)&AlpcpLogLock);
   return v0;

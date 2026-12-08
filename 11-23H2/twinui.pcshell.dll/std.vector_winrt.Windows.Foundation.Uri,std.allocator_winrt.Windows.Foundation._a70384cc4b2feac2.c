@@ -55,7 +55,7 @@ void __fastcall std::vector<winrt::Windows::Foundation::Uri>::_Assign_range<winr
       }
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
         i,
-        v9);
+        (RTL_SRWLOCK *)v9);
       v9 = (winrt::Windows::Foundation::IUnknown *)((char *)v9 + 8);
     }
     v12 = i;

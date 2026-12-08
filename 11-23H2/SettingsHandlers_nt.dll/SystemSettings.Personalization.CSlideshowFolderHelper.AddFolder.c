@@ -87,12 +87,12 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::AddF
   HKEY hKey; // [rsp+50h] [rbp-B0h] BYREF
   LPCITEMIDLIST *rgpidl; // [rsp+58h] [rbp-A8h]
   LPITEMIDLIST pidla; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v58; // [rsp+68h] [rbp-98h] BYREF
+  RTL_SRWLOCK v58; // [rsp+68h] [rbp-98h] BYREF
   struct SystemSettings::Personalization::ISlideshowSingleton *v59; // [rsp+70h] [rbp-90h] BYREF
   unsigned __int16 v60[264]; // [rsp+80h] [rbp-80h] BYREF
 
   v59 = a3;
-  v58 = 0LL;
+  v58.Ptr = 0LL;
   if ( a4 )
   {
     Folders = 0;
@@ -100,7 +100,7 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::AddF
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v58);
-    Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(this);
+    Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(this, a3, (__int64 *)&v58);
   }
   v50 = 0;
   LODWORD(ppsiItemArray) = 0;

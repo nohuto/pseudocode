@@ -32,7 +32,7 @@ void __fastcall PopEtEnergyTrackerCleanup(__int64 a1)
   }
   *v3 = v2;
   *(_QWORD *)(v2 + 8) = v3;
-  PopReleaseRwLock((signed __int64 *)(PopEtGlobals + 16));
+  PopReleaseRwLock((UNICODE_STRING *)(PopEtGlobals + 16));
   if ( *(_QWORD *)(a1 + 656) )
   {
     if ( *(int *)(PopEtGlobals + 1096) >= 0 )

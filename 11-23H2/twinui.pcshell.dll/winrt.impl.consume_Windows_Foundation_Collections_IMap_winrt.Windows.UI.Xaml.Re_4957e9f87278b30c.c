@@ -12,12 +12,12 @@
 winrt::Windows::Foundation::IUnknown *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
         void (__fastcall ****a1)(_QWORD, void *, __int64 *),
         winrt::Windows::Foundation::IUnknown *a2,
-        _QWORD *a3)
+        struct IInspectableVtbl *a3)
 {
   void (__fastcall ***v5)(_QWORD, void *, __int64 *); // rcx
   __int64 v6; // rbx
   __int64 v7; // rsi
-  __int64 (__fastcall *v8)(__int64, _QWORD, winrt::Windows::Foundation::IUnknown *); // rbp
+  __int64 (__fastcall *v8)(__int64, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), winrt::Windows::Foundation::IUnknown *); // rbp
   signed int v9; // eax
   __int64 v11; // [rsp+60h] [rbp+8h] BYREF
   winrt::Windows::Foundation::IUnknown *v12; // [rsp+68h] [rbp+10h]
@@ -42,12 +42,12 @@ winrt::Windows::Foundation::IUnknown *__fastcall winrt::impl::consume_Windows_Fo
     v7 = 0LL;
   }
   v13 = v6;
-  v8 = *(__int64 (__fastcall **)(__int64, _QWORD, winrt::Windows::Foundation::IUnknown *))(*(_QWORD *)v6 + 48LL);
+  v8 = *(__int64 (__fastcall **)(__int64, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), winrt::Windows::Foundation::IUnknown *))(*(_QWORD *)v6 + 48LL);
   if ( *(_QWORD *)a2 )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref(a2);
   }
-  v9 = v8(v6, *a3, a2);
+  v9 = v8(v6, a3->QueryInterface, a2);
   if ( v9 < 0 )
   {
     winrt::throw_hresult(v9);

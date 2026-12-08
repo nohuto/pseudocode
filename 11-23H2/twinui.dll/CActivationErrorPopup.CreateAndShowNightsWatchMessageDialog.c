@@ -115,7 +115,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowNightsWatchMessageDialog(
     v7 = -2147467259;
     v6 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             *(_DWORD *)(*((_QWORD *)this + 3) + 16LL),
             v5,
             (const unsigned __int16 **)v56,
@@ -150,7 +150,7 @@ LABEL_89:
       case 0x3558:
         ErrorMessage = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                          (__int64)v58,
-                         &_ImageBase,
+                         (HINSTANCE)&_ImageBase,
                          13683LL,
                          *((_QWORD *)this + 4));
         v6 = ErrorMessage;
@@ -163,7 +163,7 @@ LABEL_89:
       case 0x3561:
         ErrorMessage = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                          (__int64)v58,
-                         &_ImageBase,
+                         (HINSTANCE)&_ImageBase,
                          13684LL,
                          *((_QWORD *)this + 4));
         v6 = ErrorMessage;
@@ -176,7 +176,7 @@ LABEL_89:
       case 0x3571:
         ErrorMessage = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                          (__int64)v58,
-                         &_ImageBase,
+                         (HINSTANCE)&_ImageBase,
                          13685LL,
                          *((_QWORD *)this + 4));
         v6 = ErrorMessage;
@@ -277,7 +277,7 @@ LABEL_26:
       memset(&hstringHeader, 0, sizeof(hstringHeader));
       v6 = -2147467259;
       if ( !Windows::Internal::ResourceString::FindAndSize(
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               0x356Eu,
               v21,
               (const unsigned __int16 **)v56,
@@ -353,7 +353,7 @@ LABEL_43:
       memset(&hstringHeader, 0, sizeof(hstringHeader));
       v6 = -2147467259;
       if ( !Windows::Internal::ResourceString::FindAndSize(
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               0x356Fu,
               v31,
               (const unsigned __int16 **)v56,
@@ -395,7 +395,12 @@ LABEL_52:
     {
       memset(&hstringHeader, 0, sizeof(hstringHeader));
       v6 = -2147467259;
-      if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v36, v31, (const unsigned __int16 **)v56, &v51)
+      if ( !Windows::Internal::ResourceString::FindAndSize(
+              (HINSTANCE)&_ImageBase,
+              v36,
+              v31,
+              (const unsigned __int16 **)v56,
+              &v51)
         || (v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    (__int64)&hstringHeader,
                    (__int64)v56[0],
@@ -422,7 +427,7 @@ LABEL_52:
     }
     memset(&hstringHeader, 0, sizeof(hstringHeader));
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x356Cu,
             v31,
             (const unsigned __int16 **)v56,

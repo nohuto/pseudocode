@@ -24,20 +24,22 @@ void __fastcall zzzAnimateCursor(struct tagWND *a1, __int64 a2, __int64 a3)
   int v12; // ebx
   int v13; // ebx
   struct tagTHREADINFO *v14; // rax
-  __int64 v15; // r9
-  signed int v16; // esi
-  int v17; // r10d
-  int v18; // r8d
-  int v19; // eax
-  struct tagTHREADINFO *v20; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // r9
+  signed int v18; // esi
+  int v19; // r10d
+  int v20; // r8d
+  int v21; // eax
+  struct tagTHREADINFO *v22; // rax
   __int64 v23; // rdx
   __int64 v24; // rcx
-  __int64 v25; // rax
-  __int64 v26; // rbx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rax
+  __int64 v28; // rbx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
   UserSessionState = W32GetUserSessionState(a1, a2);
@@ -70,36 +72,36 @@ void __fastcall zzzAnimateCursor(struct tagWND *a1, __int64 a2, __int64 a3)
     Win32HM_LockIntoThread<0>((__int64)v14, v8, BugCheckParameter3);
     if ( a3 )
     {
-      zzzUpdateCursorImage();
+      zzzUpdateCursorImage(v16, v15);
     }
-    v15 = *(_QWORD *)(v8 + 112);
-    v16 = 100 * *(_DWORD *)(v15 + 4LL * v13) / 6u;
-    if ( v16 <= v11 )
+    v17 = *(_QWORD *)(v8 + 112);
+    v18 = 100 * *(_DWORD *)(v17 + 4LL * v13) / 6u;
+    if ( v18 <= v11 )
     {
-      v17 = *(_DWORD *)(v8 + 92);
-      v18 = *(_DWORD *)(v8 + 120);
+      v19 = *(_DWORD *)(v8 + 92);
+      v20 = *(_DWORD *)(v8 + 120);
       do
       {
-        v19 = v18 + 1;
-        v11 -= v16;
-        v18 = 0;
-        if ( v19 < v17 )
+        v21 = v20 + 1;
+        v11 -= v18;
+        v20 = 0;
+        if ( v21 < v19 )
         {
-          v18 = v19;
+          v20 = v21;
         }
-        *(_DWORD *)(v8 + 120) = v18;
-        v16 = 100 * *(_DWORD *)(v15 + 4LL * v18) / 6u;
+        *(_DWORD *)(v8 + 120) = v20;
+        v18 = 100 * *(_DWORD *)(v17 + 4LL * v20) / 6u;
       }
-      while ( v16 <= v11 );
+      while ( v18 <= v11 );
     }
-    v20 = PtiCurrent();
-    Win32HM_UnlockFromThread<0>((ULONG_PTR)v20, BugCheckParameter3);
-    *(_DWORD *)(W32GetUserSessionState(v22, v21) + 37528) = ((SharedUserData.TickCountQuad
+    v22 = PtiCurrent();
+    Win32HM_UnlockFromThread<0>((ULONG_PTR)v22, BugCheckParameter3);
+    *(_DWORD *)(W32GetUserSessionState(v24, v23) + 37528) = ((SharedUserData.TickCountQuad
                                                             * SharedUserData.TickCountMultiplier) >> 24)
                                                           - v11;
-    v25 = W32GetUserSessionState(v24, v23);
-    v26 = SetDeepDelayableVisRITTimer(*(_QWORD *)(v25 + 37456), (unsigned int)(v16 - v11));
-    *(_QWORD *)(W32GetUserSessionState(v28, v27) + 37456) = v26;
+    v27 = W32GetUserSessionState(v26, v25);
+    v28 = SetDeepDelayableVisRITTimer(*(_QWORD *)(v27 + 37456), (unsigned int)(v18 - v11));
+    *(_QWORD *)(W32GetUserSessionState(v30, v29) + 37456) = v28;
   }
   else
   {

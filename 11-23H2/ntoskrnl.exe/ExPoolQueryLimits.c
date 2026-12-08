@@ -20,7 +20,7 @@ __int64 __fastcall ExPoolQueryLimits(void *Src, size_t Size, void *a3, size_t a4
   NTSTATUS v10; // ebx
   _DWORD *Pool2; // rax
   int v12; // eax
-  ULONGLONG v13; // rax
+  size_t v13; // rax
   __int64 i; // r10
   __int64 v15; // r9
   __int64 v16; // rax
@@ -142,7 +142,7 @@ LABEL_24:
           }
           *(_QWORD *)&v9[v15 + 12] = v20;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

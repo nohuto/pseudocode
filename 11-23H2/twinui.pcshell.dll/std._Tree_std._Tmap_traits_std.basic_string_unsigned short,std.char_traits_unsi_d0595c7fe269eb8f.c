@@ -12,7 +12,7 @@
  */
 
 __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Emplace<std::wstring const &,std::wstring const &>(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 a2,
         char *a3,
         __int64 a4)
@@ -48,7 +48,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::l
     v12 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *>>>(
             v15,
             (__int64)a1,
-            *a1,
+            (__int64)a1->Ptr,
             (__int64)a3,
             a4);
     v13 = v12[1];

@@ -17,7 +17,7 @@ _QWORD *__fastcall ObpMarkDirectoryObjectsTemporary(_QWORD **Object, _QWORD *a2)
   _QWORD *v2; // rsi
   __int64 v4; // rax
   _QWORD **v5; // r14
-  _QWORD *v6; // rbp
+  _QWORD **v6; // rbp
   _QWORD *v7; // rbx
   _QWORD *v8; // rdi
   char v10; // r12

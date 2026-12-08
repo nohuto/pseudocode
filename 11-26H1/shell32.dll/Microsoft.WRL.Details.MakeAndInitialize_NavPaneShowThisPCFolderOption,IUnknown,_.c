@@ -16,10 +16,10 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<NavPaneShowThisPCF
   unsigned int v2; // edi
   void *v3; // rax
   __int64 v4; // rbx
-  _DWORD *v5; // rcx
-  _DWORD *v6; // rcx
+  GUID *v5; // rcx
+  GUID *v6; // rcx
   _QWORD *v7; // r8
-  _QWORD *v8; // rax
+  __int64 v8; // rax
   volatile int *v9; // rdx
   __int64 v10; // rax
   _QWORD *v11; // rcx
@@ -51,7 +51,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<NavPaneShowThisPCF
       if ( InlineIsEqualGUID(v5, &GUID_a9521922_0812_4d44_9ec3_7fd38c726f3d) )
       {
         v7 = (_QWORD *)v4;
-        v8 = (_QWORD *)v4;
+        v8 = v4;
       }
       else
       {
@@ -64,9 +64,9 @@ LABEL_12:
             v9);
           goto LABEL_13;
         }
-        v8 = v7;
+        v8 = (__int64)v7;
       }
-      *a1 = (__int64)v8;
+      *a1 = v8;
       v10 = *v7;
       v11 = v7;
     }

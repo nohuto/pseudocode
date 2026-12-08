@@ -115,7 +115,7 @@ void __fastcall CDefView::_SelectDelaySelectedItems(CDefView *this, int a2)
                   CDefView::_SelectAndPosition(this, (const struct tagLCITEM *)v22, *((_DWORD *)v15 + 2), v17);
                   ++v8;
                   CDefView::s_DSAFreeDelaySelectCB((LPITEMIDLIST *)v15, 0LL);
-                  SafeRelease<IViewSettings>((__int64 *)v22);
+                  SafeRelease<IViewSettings>((IUnknown *)v22);
                   LODWORD(v22[1]) = -1;
                 }
               }

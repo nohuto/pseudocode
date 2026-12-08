@@ -36,14 +36,14 @@
 __int64 __fastcall DxgkEvictInternal(struct _D3DKMT_EVICT *a1, int a2, const char *a3)
 {
   __int64 v6; // rdx
-  struct DXGPROCESS *Current; // r8
+  DXGPROCESS *Current; // r8
   struct _D3DKMT_EVICT *v8; // r15
   __int64 v9; // rcx
   __int64 v10; // rdx
   DXGDEVICE *v11; // r13
   __int64 v12; // rcx
   __int64 v13; // r8
-  struct _D3DKMT_EVICT *v15; // rdx
+  const volatile void *v15; // rdx
   __int64 v16; // r9
   int v17; // ebx
   __int64 NumAllocations; // rdx
@@ -150,7 +150,7 @@ LABEL_18:
     v15 = a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v15 = (struct _D3DKMT_EVICT *)MmUserProbeAddress;
+      v15 = (const volatile void *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(Destination, v15, 0x20uLL);
     v8 = (struct _D3DKMT_EVICT *)Destination;

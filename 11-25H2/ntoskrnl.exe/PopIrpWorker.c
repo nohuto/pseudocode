@@ -34,7 +34,7 @@ NTSTATUS __fastcall PopIrpWorker(_KSEMAPHORE **Entry)
   __int64 v10; // rax
   int v11; // ecx
   __int64 v12; // rdx
-  __int64 v13; // rdi
+  IRP *v13; // rdi
   _DWORD *v14; // rbx
   int v15; // edx
   __int64 v16; // r10
@@ -122,10 +122,10 @@ LABEL_8:
       }
       KeReleaseGuardedMutex(&PopIrpWorkerMutex);
       v12 = *(_QWORD *)(v9 + 16);
-      v13 = v9 - 168;
+      v13 = (IRP *)(v9 - 168);
       v14 = *(_DWORD **)(v12 + 40);
       PoDeviceAcquireIrp(v13, *(_BYTE *)(v12 + 1), (__int64)v14);
-      v16 = *(_QWORD *)(v13 + 72LL * *(char *)(v13 + 66) + 200);
+      v16 = *((_QWORD *)&v13->Tail.CompletionKey + 9 * v13->StackCount + 10);
       if ( *(_BYTE *)(v16 + 184) == 2 && *(_DWORD *)(v16 + 188) == 1 && *(_DWORD **)(v16 + 32) == v14 )
       {
         v17 = *(_QWORD *)(v16 + 24);
@@ -158,10 +158,10 @@ LABEL_8:
           }
         }
       }
-      v28.m256i_i64[1] = v13;
+      v28.m256i_i64[1] = (__int64)v13;
       v25 = 0;
       v28.m256i_i64[2] = (__int64)v14;
-      if ( (v14[12] & 0x2000) == 0 && v13 == PopInrushIrp )
+      if ( (v14[12] & 0x2000) == 0 && v13 == (IRP *)PopInrushIrp )
       {
         CurrentIrql = KeGetCurrentIrql();
         __writecr8(2uLL);
@@ -183,7 +183,7 @@ LABEL_8:
       }
       if ( KeGetCurrentThread()->WaitBlock[3].SpareLong )
       {
-        KeBugCheckEx(0xA0u, 0x901uLL, (ULONG_PTR)v14, v13, KeGetCurrentThread()->CombinedApcDisable);
+        KeBugCheckEx(0xA0u, 0x901uLL, (ULONG_PTR)v14, (ULONG_PTR)v13, KeGetCurrentThread()->CombinedApcDisable);
       }
       *(_OWORD *)&v28.m256i_u64[1] = 0LL;
       ObfDereferenceObjectWithTag(v14, 'rIoP');

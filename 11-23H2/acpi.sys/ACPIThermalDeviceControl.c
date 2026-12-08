@@ -90,12 +90,12 @@ LABEL_3:
     v42 = v9 - 3325980;
     if ( !v42 )
     {
-      return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+      return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
     }
     v43 = v42 - 4;
     if ( !v43 )
     {
-      return (unsigned int)ACPIIoctlEnumChildren(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+      return (unsigned int)ACPIIoctlEnumChildren(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
     }
     v44 = v43 - 28;
     if ( v44 )
@@ -106,7 +106,7 @@ LABEL_3:
         v46 = v45 - 4;
         if ( !v46 )
         {
-          return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+          return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
         }
         if ( v46 != 4 )
         {
@@ -115,13 +115,13 @@ LABEL_59:
           goto LABEL_60;
         }
       }
-      return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+      return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
     }
-    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   if ( v9 == 3325976 )
   {
-    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   v10 = v9 - 2703488;
   if ( v10 )
@@ -143,11 +143,11 @@ LABEL_59:
             {
               if ( v15 == 4 )
               {
-                return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+                return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
               }
               goto LABEL_59;
             }
-            return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+            return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
           }
           v17 = *(unsigned __int8 **)(a2 + 24);
           v18 = (const char *)&qword_1C00622D0;

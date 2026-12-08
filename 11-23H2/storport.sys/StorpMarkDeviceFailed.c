@@ -144,7 +144,7 @@ __int64 __fastcall StorpMarkDeviceFailed(
   v71 = 0LL;
   *(_OWORD *)v81 = 0LL;
   v82 = 0LL;
-  RaidDriverGetName(v10, (__int64)v78);
+  RaidDriverGetName(v10, (UNICODE_STRING *)v78);
   v14 = (char *)&dword_1C0082784;
   v79 = *(_OWORD *)(a1 + 5000);
   if ( v13 )

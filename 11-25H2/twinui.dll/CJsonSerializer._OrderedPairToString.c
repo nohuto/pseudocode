@@ -15,15 +15,11 @@ __int64 __fastcall CJsonSerializer::_OrderedPairToString(
         unsigned __int16 **a4)
 {
   int v5; // ebx
-  unsigned __int16 *v6; // rcx
-  unsigned __int16 *v8; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v9; // [rsp+28h] [rbp-20h]
-  __int64 v10; // [rsp+30h] [rbp-18h]
+  unsigned __int16 *Reserved1; // rcx
+  HSTRING_HEADER v8; // [rsp+20h] [rbp-28h] BYREF
 
   *a4 = 0LL;
-  v8 = 0LL;
-  v9 = 0LL;
-  v10 = 0LL;
+  memset(&v8, 0, sizeof(v8));
   v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
          &v8,
          L"%d,%d",
@@ -31,11 +27,9 @@ __int64 __fastcall CJsonSerializer::_OrderedPairToString(
          a3);
   if ( v5 >= 0 )
   {
-    v6 = v8;
-    v8 = 0LL;
-    v10 = 0LL;
-    v9 = 0LL;
-    *a4 = v6;
+    Reserved1 = (unsigned __int16 *)v8.Reserved.Reserved1;
+    memset(&v8, 0, sizeof(v8));
+    *a4 = Reserved1;
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v8);
   return (unsigned int)v5;

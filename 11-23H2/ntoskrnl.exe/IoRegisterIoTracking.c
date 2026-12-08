@@ -43,7 +43,7 @@ __int64 __fastcall IoRegisterIoTracking(__int64 a1, _QWORD *a2)
   qword_140C5DB78 = (__int64)v5;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&IopPerfIoTrackingLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&IopPerfIoTrackingLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IopPerfIoTrackingLock);
   }
   KeAbPostRelease((ULONG_PTR)&IopPerfIoTrackingLock);
   v9 = KeGetCurrentThread();

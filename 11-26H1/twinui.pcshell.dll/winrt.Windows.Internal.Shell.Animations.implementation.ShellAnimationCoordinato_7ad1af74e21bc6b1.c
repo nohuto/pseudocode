@@ -24,7 +24,7 @@ struct IUnknown *__fastcall winrt::Windows::Internal::Shell::Animations::impleme
         __int64 a4,
         struct winrt::WindowsUdk::UI::Input::GestureAnimationData *a5)
 {
-  struct IUnknown v8; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v9; // eax
   char v10; // dl
   const unsigned __int16 *v11; // rdx
@@ -44,12 +44,12 @@ struct IUnknown *__fastcall winrt::Windows::Internal::Shell::Animations::impleme
     a1,
     &v13);
   winrt::impl::consume_WindowsUdk_UI_StartScreen_ILogoLoadOptions<winrt::WindowsUdk::UI::StartScreen::ILogoLoadOptions>::PlatedSizeInRawPixels(
-    (__int64 *)a1,
+    a1,
     (unsigned int *)&v14);
-  v8.lpVtbl = a1->lpVtbl;
+  lpVtbl = a1->lpVtbl;
   LODWORD(v15) = 0;
   v16 = 0LL;
-  v9 = (*((__int64 (__fastcall **)(struct IUnknown, _QWORD))v8.lpVtbl->QueryInterface + 7))(v8, 0LL);
+  v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))lpVtbl->QueryInterface + 7))(lpVtbl, 0LL);
   winrt::check_hresult(&v17, v9, (unsigned int *)&v15);
   switch ( a2 )
   {
@@ -58,7 +58,7 @@ struct IUnknown *__fastcall winrt::Windows::Internal::Shell::Animations::impleme
 LABEL_8:
       winrt::param::hstring::hstring((winrt::param::hstring *)&v15, v11);
       winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions<winrt::WindowsUdk::UI::Shell::IShowShellViewOptions>::Context(
-        (__int64 *)a1,
+        a1,
         &v15);
       break;
     case 6:

@@ -12,9 +12,9 @@ __int64 __fastcall USBParseConvertMIDIJacksAndElements(__int64 a1)
 {
   int v1; // ebp
   __int64 v2; // r13
-  __int64 v3; // r14
+  struct _USB_CONFIGURATION_DESCRIPTOR *v3; // r14
   __int64 v4; // rsi
-  __int64 v5; // r12
+  __int64 bNumInterfaces; // r12
   __int64 v6; // rax
   __int64 v7; // r15
   PUSB_COMMON_DESCRIPTOR DescriptorInConfiguration; // rax
@@ -25,11 +25,11 @@ __int64 __fastcall USBParseConvertMIDIJacksAndElements(__int64 a1)
   v1 = 0;
   v2 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 72LL);
   v13 = v2;
-  v3 = *(_QWORD *)(v2 + 40);
-  if ( *(_BYTE *)(v3 + 4) )
+  v3 = *(struct _USB_CONFIGURATION_DESCRIPTOR **)(v2 + 40);
+  if ( v3->bNumInterfaces )
   {
     v4 = 0LL;
-    v5 = *(unsigned __int8 *)(v3 + 4);
+    bNumInterfaces = v3->bNumInterfaces;
     do
     {
       v6 = *(_QWORD *)(v2 + 16);
@@ -37,7 +37,7 @@ __int64 __fastcall USBParseConvertMIDIJacksAndElements(__int64 a1)
       if ( *(_BYTE *)(v7 + 6) == 3 )
       {
         DescriptorInConfiguration = USBParseFindDescriptorInConfiguration(
-                                      (unsigned __int16 *)v3,
+                                      (unsigned __int16 *)&v3->bLength,
                                       *(char **)(v4 + v6),
                                       36,
                                       7uLL);
@@ -76,9 +76,9 @@ __int64 __fastcall USBParseConvertMIDIJacksAndElements(__int64 a1)
         }
       }
       v4 += 16LL;
-      --v5;
+      --bNumInterfaces;
     }
-    while ( v5 );
+    while ( bNumInterfaces );
   }
   return (unsigned int)v1;
 }

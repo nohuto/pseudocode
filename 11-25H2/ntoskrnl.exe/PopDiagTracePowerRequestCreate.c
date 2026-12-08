@@ -46,7 +46,7 @@ void __fastcall PopDiagTracePowerRequestCreate(char a1, __int64 a2)
   __int64 v31; // [rsp+68h] [rbp-A0h] BYREF
   SIZE_T NumberOfBytes; // [rsp+70h] [rbp-98h] BYREF
   UNICODE_STRING v33; // [rsp+78h] [rbp-90h] BYREF
-  __int128 v34; // [rsp+88h] [rbp-80h] BYREF
+  UNICODE_STRING v34; // [rsp+88h] [rbp-80h] BYREF
   UNICODE_STRING v35; // [rsp+98h] [rbp-70h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+A8h] [rbp-60h] BYREF
   int *v37; // [rsp+B8h] [rbp-50h]
@@ -73,7 +73,7 @@ void __fastcall PopDiagTracePowerRequestCreate(char a1, __int64 a2)
   __int64 v58; // [rsp+160h] [rbp+58h]
   int *v59; // [rsp+168h] [rbp+60h]
   __int64 v60; // [rsp+170h] [rbp+68h]
-  __int64 v61; // [rsp+178h] [rbp+70h]
+  wchar_t *Buffer; // [rsp+178h] [rbp+70h]
   int v62; // [rsp+180h] [rbp+78h]
   int v63; // [rsp+184h] [rbp+7Ch]
   char v64; // [rsp+1F8h] [rbp+F0h] BYREF
@@ -113,7 +113,7 @@ void __fastcall PopDiagTracePowerRequestCreate(char a1, __int64 a2)
       {
         if ( (int)PoStoreRequester(*(_QWORD *)(v31 + 96), (__int64)Pool2, &NumberOfBytes, 0) >= 0 )
         {
-          PopGetCallerContextFromBuffer((__int64)v6, &v33, (__int64)&v34, &v35);
+          PopGetCallerContextFromBuffer((__int64)v6, &v33, &v34, &v35);
           v7 = v31;
           if ( v22 )
           {
@@ -165,7 +165,7 @@ void __fastcall PopDiagTracePowerRequestCreate(char a1, __int64 a2)
           v60 = 2LL;
           v9 = 13;
           v59 = &v21;
-          LOWORD(v20) = (unsigned __int16)v34 >> 1;
+          LOWORD(v20) = v34.Length >> 1;
           LOWORD(v21) = v35.Length >> 1;
           *(_QWORD *)&UserData.Size = 8LL;
           v38 = 4LL;
@@ -178,12 +178,12 @@ void __fastcall PopDiagTracePowerRequestCreate(char a1, __int64 a2)
           v52 = 4LL;
           v54 = 4LL;
           v56 = 4LL;
-          if ( (unsigned __int16)v34 >> 1 )
+          if ( v34.Length >> 1 )
           {
             v9 = 14;
-            v61 = *((_QWORD *)&v34 + 1);
+            Buffer = v34.Buffer;
             v63 = 0;
-            v62 = 2 * ((unsigned __int16)v34 >> 1);
+            v62 = 2 * (v34.Length >> 1);
           }
           if ( v8 )
           {

@@ -60,7 +60,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   unsigned __int64 v34; // rdx
   unsigned __int64 v35; // rdx
   __int64 PteShadow; // rax
-  unsigned int v37; // [rsp+30h] [rbp-49h] BYREF
+  _KSCHEDULING_GROUP_POLICY v37; // [rsp+30h] [rbp-49h] BYREF
   unsigned __int64 v38; // [rsp+38h] [rbp-41h] BYREF
   ULONG_PTR v39; // [rsp+40h] [rbp-39h]
   unsigned __int64 v40; // [rsp+48h] [rbp-31h]
@@ -133,7 +133,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   v14 = HIBYTE(v13);
   v15 = (a3 - 32) & 0xFFFFFFFFFFFFF000uLL;
   ContainingPageTable = MiGetContainingPageTable(v5);
-  v37 = 0;
+  v37.Value = 0;
   v41 = *(_QWORD *)(v15 + 16);
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
   {
@@ -150,7 +150,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   {
     return 0LL;
   }
-  v37 = 0;
+  v37.Value = 0;
   v18 = 30;
   if ( (v14 & 0xF) != 8 )
   {
@@ -162,9 +162,9 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   v22 = *(_QWORD *)v19;
   _InterlockedDecrement((volatile signed __int32 *)(v19 + 392));
   v23 = MiDecrementCloneBlock(v22, a1, v21, v18, &v37);
-  if ( v37 )
+  if ( v37.Value )
   {
-    if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       MiLogCombinedPteDelete(v20);
     }
@@ -174,9 +174,9 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   {
     return 0LL;
   }
-  v37 = 0;
+  v37.Value = 0;
   _InterlockedDecrement((volatile signed __int32 *)(v41 + 392));
-  v30 = DWORD1(PerfGlobalGroupMask) & 0x8000001;
+  v30 = DWORD1(PerfGlobalGroupMask[0]) & 0x8000001;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
   {
     do
@@ -252,7 +252,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
     MiLogCombinedPteDelete(v20);
     v47[1] = 24LL;
     v47[0] = (unsigned __int64)&v45;
-    EtwTraceKernelEvent((unsigned int)v47, 1, 671088641, 630, 290462468);
+    EtwTraceKernelEvent((__int64)v47, 1u, 0x28000001u, 630, 0x11501B04u);
   }
   return 1LL;
 }

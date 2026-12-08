@@ -38,72 +38,75 @@ __int64 __fastcall xxxSetWindowData(struct tagWND *a1, __int64 a2, __int64 a3, u
 {
   int v7; // ebx
   __int64 v8; // rdx
-  __int64 v9; // rbx
-  __int64 v10; // rax
-  __int64 v11; // rsi
-  __int64 v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // rbx
+  __int64 v11; // rax
+  __int64 v12; // rsi
+  __int64 v14; // rcx
+  __int64 v15; // rax
   __int64 v16; // rdx
-  __int64 v17; // rax
-  __int64 v18; // r12
+  __int64 v17; // rcx
+  __int64 v18; // rdx
   __int64 v19; // rax
+  __int64 v20; // r12
+  __int64 v21; // rax
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v21; // rcx
-  unsigned __int8 v22; // al
-  char v23; // al
-  __int64 v24; // rax
-  __int64 v25; // rbx
-  __int64 v26; // r12
-  __int64 v27; // rcx
-  __int64 v28; // r13
-  __int64 v29; // rsi
-  __int64 **v30; // rsi
-  __int64 v31; // r14
-  __int64 v32; // rdx
+  __int64 v23; // rcx
+  unsigned __int8 v24; // al
+  char v25; // al
+  __int64 v26; // rax
+  __int64 v27; // rbx
+  __int64 v28; // r12
+  __int64 v29; // rcx
+  __int64 v30; // r13
+  __int64 v31; // rsi
+  __int64 **v32; // rsi
   __int64 v33; // rcx
-  __int64 *v34; // rsi
-  struct tagWND *v35; // r15
-  int v36; // eax
-  struct tagWND *v37; // rcx
-  int v38; // eax
-  __int64 v39; // rdx
-  int v40; // ecx
-  __int64 v41; // rcx
-  __int64 v42; // rax
-  __int64 v43; // rax
-  __int64 v44; // rax
-  __int64 v45; // rcx
-  __int64 UserSessionState; // rax
-  __int64 v47; // rdx
+  __int64 v34; // r14
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 *v37; // rsi
+  struct tagWND *v38; // r15
+  int v39; // eax
+  struct tagWND *v40; // rcx
+  int v41; // eax
+  __int64 v42; // rdx
+  int v43; // ecx
+  __int64 v44; // rcx
+  __int64 v45; // rax
+  __int64 v46; // rax
+  __int64 v47; // rax
   __int64 v48; // rcx
-  __int64 v49; // rax
-  __int64 v50; // rax
-  __int64 v51; // rdx
+  __int64 UserSessionState; // rax
+  __int64 v50; // rdx
+  __int64 v51; // rcx
   __int64 v52; // rax
-  __int64 *v53; // rax
+  __int64 v53; // rax
   __int64 v54; // rdx
+  __int64 v55; // rax
+  __int64 *v56; // rax
+  __int64 v57; // rdx
   unsigned int WindowCloakStateComponentUIAware; // eax
-  __int64 v56; // rdx
+  __int64 v59; // rdx
   struct tagWND *TopLevelHostForComponent; // r15
-  __int64 v58; // rdx
+  __int64 v61; // rdx
   __int64 CPD; // rax
-  __int64 v60; // rax
-  __int64 v61; // rax
-  signed __int32 v62[8]; // [rsp+0h] [rbp-70h] BYREF
+  __int64 v63; // rax
+  __int64 v64; // rax
+  signed __int32 v65[8]; // [rsp+0h] [rbp-70h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-50h] BYREF
-  __int64 **v64; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v65; // [rsp+38h] [rbp-38h]
-  ULONG_PTR v66[2]; // [rsp+40h] [rbp-30h] BYREF
-  _QWORD *v67[4]; // [rsp+50h] [rbp-20h] BYREF
+  __int64 **v67; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v68; // [rsp+38h] [rbp-38h]
+  ULONG_PTR v69[2]; // [rsp+40h] [rbp-30h] BYREF
+  _QWORD *v70[4]; // [rsp+50h] [rbp-20h] BYREF
 
   v7 = a2;
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v67, a2);
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v70, a2);
   if ( v7 == -2 )
   {
-    v10 = *((_QWORD *)a1 + 5);
-    v11 = *(_QWORD *)(v10 + 240);
-    *(_QWORD *)(v10 + 240) = a3;
+    v11 = *((_QWORD *)a1 + 5);
+    v12 = *(_QWORD *)(v11 + 240);
+    *(_QWORD *)(v11 + 240) = a3;
     goto LABEL_12;
   }
   if ( v7 != -4 )
@@ -113,12 +116,12 @@ __int64 __fastcall xxxSetWindowData(struct tagWND *a1, __int64 a2, __int64 a3, u
       case -16:
         goto LABEL_29;
       case -21:
-        v19 = *((_QWORD *)a1 + 5);
-        v11 = *(_QWORD *)(v19 + 216);
-        *(_QWORD *)(v19 + 216) = a3;
+        v21 = *((_QWORD *)a1 + 5);
+        v12 = *(_QWORD *)(v21 + 216);
+        *(_QWORD *)(v21 + 216) = a3;
         goto LABEL_12;
       case -40:
-        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v9);
         if ( CurrentProcessWin32Process )
         {
           v8 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
@@ -126,35 +129,35 @@ __int64 __fastcall xxxSetWindowData(struct tagWND *a1, __int64 a2, __int64 a3, u
         }
         if ( CurrentProcessWin32Process == *(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) )
         {
-          v21 = *((_QWORD *)a1 + 5);
-          v22 = *(_BYTE *)(v21 + 232);
-          v11 = ((unsigned __int64)v22 >> 5) & 1;
+          v23 = *((_QWORD *)a1 + 5);
+          v24 = *(_BYTE *)(v23 + 232);
+          v12 = ((unsigned __int64)v24 >> 5) & 1;
           if ( a3 )
           {
-            v23 = v22 | 0x20;
+            v25 = v24 | 0x20;
           }
           else
           {
-            v23 = v22 & 0xDF;
+            v25 = v24 & 0xDF;
           }
-          *(_BYTE *)(v21 + 232) = v23;
+          *(_BYTE *)(v23 + 232) = v25;
           goto LABEL_12;
         }
         break;
       case -8:
-        v24 = *((_QWORD *)a1 + 3);
-        v25 = 0LL;
-        v26 = 0LL;
-        if ( v24 )
+        v26 = *((_QWORD *)a1 + 3);
+        v27 = 0LL;
+        v28 = 0LL;
+        if ( v26 )
         {
-          v27 = *(_QWORD *)(v24 + 8);
-          if ( v27 )
+          v29 = *(_QWORD *)(v26 + 8);
+          if ( v29 )
           {
-            v26 = *(_QWORD *)(v27 + 24);
+            v28 = *(_QWORD *)(v29 + 24);
           }
         }
-        v28 = *((_QWORD *)a1 + 13);
-        if ( v28 == v26 )
+        v30 = *((_QWORD *)a1 + 13);
+        if ( v30 == v28 )
         {
           BugCheckParameter3[0] = *((_QWORD *)a1 + 15);
         }
@@ -162,78 +165,78 @@ __int64 __fastcall xxxSetWindowData(struct tagWND *a1, __int64 a2, __int64 a3, u
         {
           BugCheckParameter3[0] = *((_QWORD *)a1 + 13);
         }
-        v29 = 120LL;
-        if ( v28 != v26 )
+        v31 = 120LL;
+        if ( v30 != v28 )
         {
-          v29 = 104LL;
+          v31 = 104LL;
         }
-        v30 = (__int64 **)((char *)a1 + v29);
-        v64 = v30;
-        v31 = ValidateHwnd(a3);
-        if ( !v31 && a3 )
+        v32 = (__int64 **)((char *)a1 + v31);
+        v67 = v32;
+        v34 = ValidateHwnd(a3);
+        if ( !v34 && a3 )
         {
           goto LABEL_70;
         }
-        if ( v28 == v26 )
+        if ( v30 == v28 )
         {
-          v44 = PsGetCurrentProcessWin32Process();
-          v45 = v44;
-          if ( v44 )
+          v47 = PsGetCurrentProcessWin32Process(v33);
+          v48 = v47;
+          if ( v47 )
           {
-            v45 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)v44 >> 64) & v44;
+            v48 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)v47 >> 64) & v47;
           }
-          if ( (unsigned int)ShouldSetNoOwner(v45, v31) )
+          if ( (unsigned int)ShouldSetNoOwner(v48, v34) )
           {
-            v31 = 0LL;
+            v34 = 0LL;
           }
         }
-        if ( !(unsigned int)IsParentBandValid((__int64)a1, v31) )
+        if ( !(unsigned int)IsParentBandValid((__int64)a1, v34) )
         {
 LABEL_70:
-          v40 = 87;
+          v43 = 87;
           goto LABEL_64;
         }
-        if ( !v31
-          || (UserSessionState = W32GetUserSessionState(v33, v32),
+        if ( !v34
+          || (UserSessionState = W32GetUserSessionState(v36, v35),
               !GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42538), 1u))
-          && (v28 != v26
-           || (v49 = W32GetUserSessionState(v48, v47), !GetProp(v31, *(unsigned __int16 *)(v49 + 42538), 1u)))
-          && (v50 = *(_QWORD *)(v31 + 40), *(char *)(v50 + 20) >= 0)
-          && *(char *)(v50 + 19) >= 0
-          && ((*(_DWORD *)(v31 + 384) & 0x10) != 0 || (*((_DWORD *)a1 + 96) & 0x10) == 0) )
+          && (v30 != v28
+           || (v52 = W32GetUserSessionState(v51, v50), !GetProp(v34, *(unsigned __int16 *)(v52 + 42538), 1u)))
+          && (v53 = *(_QWORD *)(v34 + 40), *(char *)(v53 + 20) >= 0)
+          && *(char *)(v53 + 19) >= 0
+          && ((*(_DWORD *)(v34 + 384) & 0x10) != 0 || (*((_DWORD *)a1 + 96) & 0x10) == 0) )
         {
-          v34 = *v30;
-          if ( v34 )
+          v37 = *v32;
+          if ( v37 )
           {
-            v11 = *v34;
+            v12 = *v37;
           }
           else
           {
-            v11 = 0LL;
+            v12 = 0LL;
           }
-          Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v66, v31);
-          if ( v28 != v26 )
+          Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v69, v34);
+          if ( v30 != v28 )
           {
-            v11 &= -(__int64)(xxxSetParentWorker((struct tagWND **)a1, (struct tagWND *)v31, 0LL, 0) != 0LL);
+            v12 &= -(__int64)(xxxSetParentWorker((struct tagWND **)a1, (struct tagWND *)v34, 0LL, 0) != 0LL);
             goto LABEL_87;
           }
-          v35 = (struct tagWND *)BugCheckParameter3[0];
+          v38 = (struct tagWND *)BugCheckParameter3[0];
           Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
             BugCheckParameter3,
             BugCheckParameter3[0]);
-          xxxHandleOwnerSwitch(a1, (struct tagWND *)v31, v35);
-          v36 = IsParentBandValid((__int64)a1, v31);
-          v37 = a1;
-          if ( !v36 || (v38 = ValidateOwnerDepth((__int64)a1, v31), v37 = a1, !v38) )
+          xxxHandleOwnerSwitch(a1, (struct tagWND *)v34, v38);
+          v39 = IsParentBandValid((__int64)a1, v34);
+          v40 = a1;
+          if ( !v39 || (v41 = ValidateOwnerDepth((__int64)a1, v34), v40 = a1, !v41) )
           {
-            xxxHandleOwnerSwitch(v37, v35, (struct tagWND *)v31);
+            xxxHandleOwnerSwitch(v40, v38, (struct tagWND *)v34);
             UserSetLastError(87);
 LABEL_85:
-            v11 = 0LL;
+            v12 = 0LL;
 LABEL_86:
-            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v39);
+            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v42);
 LABEL_87:
-            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v66, v51);
+            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v69, v54);
             goto LABEL_12;
           }
           if ( (*(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1) != 0 )
@@ -243,21 +246,21 @@ LABEL_58:
             {
               MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1246);
             }
-            if ( v31 && (*(_BYTE *)(_HMPheFromObject(v31) + 25) & 1) != 0 )
+            if ( v34 && (*(_BYTE *)(_HMPheFromObject(v34) + 25) & 1) != 0 )
             {
               MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1247);
             }
             goto LABEL_85;
           }
-          if ( v31 )
+          if ( v34 )
           {
-            if ( (*(_BYTE *)(_HMPheFromObject(v31) + 25) & 1) != 0 )
+            if ( (*(_BYTE *)(_HMPheFromObject(v34) + 25) & 1) != 0 )
             {
               goto LABEL_58;
             }
-            v65 = v31;
-            HMAssignmentLock((__int64)&v64, 0LL);
-            WindowCloakStateComponentUIAware = GetWindowCloakStateComponentUIAware((const struct tagWND *)v31, v54);
+            v68 = v34;
+            HMAssignmentLock((__int64)&v67, 0LL);
+            WindowCloakStateComponentUIAware = GetWindowCloakStateComponentUIAware((const struct tagWND *)v34, v57);
             if ( WindowCloakStateComponentUIAware )
             {
               zzzSetWindowCompositionCloak(a1, WindowCloakStateComponentUIAware);
@@ -265,9 +268,9 @@ LABEL_58:
             else
             {
               TopLevelHostForComponent = a1;
-              if ( (unsigned int)CoreWindowProp::IsComponent(a1, v56) )
+              if ( (unsigned int)CoreWindowProp::IsComponent(a1, v59) )
               {
-                TopLevelHostForComponent = CoreWindowProp::GetTopLevelHostForComponent(a1, v58);
+                TopLevelHostForComponent = CoreWindowProp::GetTopLevelHostForComponent(a1, v61);
               }
               if ( TopLevelHostForComponent
                 && (*(_BYTE *)(*((_QWORD *)TopLevelHostForComponent + 5) + 233LL) & 0x20) != 0 )
@@ -278,48 +281,48 @@ LABEL_58:
           }
           else
           {
-            HMAssignmentUnlock((__int64)v64);
+            HMAssignmentUnlock((__int64)v67);
           }
-          v52 = *((_QWORD *)a1 + 15);
-          if ( v52 )
+          v55 = *((_QWORD *)a1 + 15);
+          if ( v55 )
           {
-            v25 = *(_QWORD *)(v52 + 48);
+            v27 = *(_QWORD *)(v55 + 48);
           }
-          *(_QWORD *)(*((_QWORD *)a1 + 5) + 64LL) = v25;
-          v64 = (__int64 **)((char *)a1 + 120);
-          v65 = v52;
-          HMAssignmentLock((__int64)&v64, 0LL);
-          xxxInheritWindowMonitor(a1, (struct tagWND *)v31, 0);
+          *(_QWORD *)(*((_QWORD *)a1 + 5) + 64LL) = v27;
+          v67 = (__int64 **)((char *)a1 + 120);
+          v68 = v55;
+          HMAssignmentLock((__int64)&v67, 0LL);
+          xxxInheritWindowMonitor(a1, (struct tagWND *)v34, 0);
           goto LABEL_86;
         }
         break;
       case -12:
-        v41 = *((_QWORD *)a1 + 5);
-        if ( (*(_BYTE *)(v41 + 31) & 0xC0) == 0x40 )
+        v44 = *((_QWORD *)a1 + 5);
+        if ( (*(_BYTE *)(v44 + 31) & 0xC0) == 0x40 )
         {
-          v11 = *(_QWORD *)(v41 + 320);
-          *(_QWORD *)(v41 + 320) = a3;
+          v12 = *(_QWORD *)(v44 + 320);
+          *(_QWORD *)(v44 + 320) = a3;
         }
         else
         {
-          v53 = (__int64 *)*((_QWORD *)a1 + 21);
-          v11 = 0LL;
-          if ( v53 )
+          v56 = (__int64 *)*((_QWORD *)a1 + 21);
+          v12 = 0LL;
+          if ( v56 )
           {
-            v11 = *v53;
+            v12 = *v56;
           }
           if ( a3 )
           {
-            v61 = ValidateHmenu(a3, 1LL);
-            v67[2] = 0LL;
-            SmartObjStackRefBase<tagMENU>::operator=((__int64 *)v67, v61);
-            if ( SmartObjStackRef<tagMENU>::operator==((__int64)v67) )
+            v64 = ValidateHmenu(a3, 1LL);
+            v70[2] = 0LL;
+            SmartObjStackRefBase<tagMENU>::operator=((__int64 *)v70, v64);
+            if ( SmartObjStackRef<tagMENU>::operator==((__int64)v70) )
             {
-              v11 = 0LL;
+              v12 = 0LL;
             }
             else
             {
-              LockWndMenuWorker(a1, 0, v67);
+              LockWndMenuWorker(a1, 0, v70);
             }
           }
           else
@@ -330,89 +333,90 @@ LABEL_58:
         goto LABEL_12;
       case -20:
 LABEL_29:
-        v11 = (int)xxxSetWindowStyle(a1, v7, a3);
+        v12 = (int)xxxSetWindowStyle(a1, v7, a3);
         goto LABEL_12;
       case -6:
-        v60 = *((_QWORD *)a1 + 5);
-        v11 = *(_QWORD *)(v60 + 32);
-        *(_QWORD *)(v60 + 32) = a3;
+        v63 = *((_QWORD *)a1 + 5);
+        v12 = *(_QWORD *)(v63 + 32);
+        *(_QWORD *)(v63 + 32) = a3;
 LABEL_12:
-        v9 = v11;
+        v10 = v12;
         goto LABEL_13;
       default:
         UserSetLastError(1413);
-        v9 = 0LL;
+        v10 = 0LL;
 LABEL_13:
-        SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v67, v8);
-        return v9;
+        SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v70, v8);
+        return v10;
     }
 LABEL_63:
-    v40 = 5;
+    v43 = 5;
 LABEL_64:
-    UserSetLastError(v40);
+    UserSetLastError(v43);
     goto LABEL_40;
   }
-  if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*((_QWORD *)a1 + 2) + 520LL), 0, 0) & 1) != 0 )
+  v14 = *((_QWORD *)a1 + 2);
+  if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v14 + 520), 0, 0) & 1) != 0 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 986);
     goto LABEL_63;
   }
-  v13 = PsGetCurrentProcessWin32Process();
-  v14 = v13;
-  if ( v13 )
+  v15 = PsGetCurrentProcessWin32Process(v14);
+  v16 = v15;
+  if ( v15 )
   {
-    v14 = -(__int64)(*(_QWORD *)v13 != 0LL) & v13;
+    v16 = -(__int64)(*(_QWORD *)v15 != 0LL) & v15;
   }
-  if ( v14 != *(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) )
+  if ( v16 != *(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) )
   {
     goto LABEL_63;
   }
-  v15 = *((_QWORD *)a1 + 5);
-  v16 = *(unsigned __int16 *)(v15 + 42);
-  if ( (v16 & 0x8000u) != 0LL )
+  v17 = *((_QWORD *)a1 + 5);
+  v18 = *(unsigned __int16 *)(v17 + 42);
+  if ( (v18 & 0x8000u) != 0LL )
   {
     goto LABEL_63;
   }
-  v11 = *(_QWORD *)(v15 + 120);
-  if ( (*(_BYTE *)(v15 + 18) & 4) == 0 )
+  v12 = *(_QWORD *)(v17 + 120);
+  if ( (*(_BYTE *)(v17 + 18) & 4) == 0 )
   {
-    if ( (v16 & 0xFFFF2FFF) == 0x2A5
-      || (v17 = MapClientNeuterToClientPfn(*((_QWORD *)a1 + 17), v11, a4),
-          v15 = *((_QWORD *)a1 + 5),
-          v11 = v17,
-          v17 == *(_QWORD *)(v15 + 120)) )
+    if ( (v18 & 0xFFFF2FFF) == 0x2A5
+      || (v19 = MapClientNeuterToClientPfn(*((_QWORD *)a1 + 17), v12, a4),
+          v17 = *((_QWORD *)a1 + 5),
+          v12 = v19,
+          v19 == *(_QWORD *)(v17 + 120)) )
     {
-      if ( a4 != ((*(unsigned __int8 *)(v15 + 18) >> 3) & 1) )
+      if ( a4 != ((*(unsigned __int8 *)(v17 + 18) >> 3) & 1) )
       {
-        CPD = GetCPD((__int64)a1, 34 - (unsigned int)(a4 != 0), v11);
+        CPD = GetCPD((__int64)a1, 34 - (unsigned int)(a4 != 0), v12);
         if ( CPD )
         {
-          v11 = CPD;
+          v12 = CPD;
         }
       }
     }
     goto LABEL_23;
   }
-  v11 = MapServerToClientPfn(*(_QWORD *)(v15 + 120), a4);
-  if ( v11 )
+  v12 = MapServerToClientPfn(*(_QWORD *)(v17 + 120), a4);
+  if ( v12 )
   {
 LABEL_23:
     if ( (a3 & 0xFFFF0000) == 0xFFFF0000 )
     {
-      v42 = HMValidateHandleNoRip(a3, 7);
-      if ( v42 )
+      v45 = HMValidateHandleNoRip(a3, 7);
+      if ( v45 )
       {
-        v43 = *(_QWORD *)(v42 + 40);
-        a3 = *(_QWORD *)(v43 + 16);
-        a4 = *(_WORD *)(v43 + 24) & 2;
+        v46 = *(_QWORD *)(v45 + 40);
+        a3 = *(_QWORD *)(v46 + 16);
+        a4 = *(_WORD *)(v46 + 24) & 2;
       }
     }
-    v18 = MapClientToServerPfn(a3, v16);
-    if ( v18 )
+    v20 = MapClientToServerPfn(a3, v18);
+    if ( v20 )
     {
       SetOrClrWF(0, a1, 0x208u, 1);
       SetOrClrWF(1, a1, 0x204u, 1);
-      *(_QWORD *)(*((_QWORD *)a1 + 5) + 120LL) = v18;
+      *(_QWORD *)(*((_QWORD *)a1 + 5) + 120LL) = v20;
     }
     else
     {
@@ -423,10 +427,10 @@ LABEL_23:
       }
       *(_QWORD *)(*((_QWORD *)a1 + 5) + 120LL) = MapClientNeuterToClientPfn(*((_QWORD *)a1 + 17), a3, a4);
     }
-    _InterlockedOr(v62, 0);
+    _InterlockedOr(v65, 0);
     goto LABEL_12;
   }
 LABEL_40:
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v67, v16);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v70, v18);
   return 0LL;
 }

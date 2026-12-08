@@ -32,15 +32,11 @@ __int64 __fastcall CAudioSession::GetStreamSwitchId(const wchar_t **this, unsign
   char *v16; // [rsp+98h] [rbp+20h] BYREF
 
   v2 = (void **)a2;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xCu,
-      (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
-      this[82]);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids, this[82]);
   }
   v12 = (char *)(((__int64 (__fastcall *)(void ***))ATL::g_strmgr[3])(&ATL::g_strmgr) + 24);
   v11 = (char *)(((__int64 (__fastcall *)(void ***))ATL::g_strmgr[3])(&ATL::g_strmgr) + 24);

@@ -36,7 +36,7 @@ char __fastcall MmCleanProcessAddressSpace(ULONG_PTR a1)
 {
   __int64 v1; // rdx
   int v3; // ecx
-  unsigned __int32 v4; // eax
+  unsigned int v4; // eax
   struct _KTHREAD *CurrentThread; // rsi
   __int64 v6; // rax
   __int64 v7; // r14
@@ -46,14 +46,14 @@ char __fastcall MmCleanProcessAddressSpace(ULONG_PTR a1)
   void *v11; // rbx
   void *v12; // r12
   unsigned __int64 NextVad; // rax
-  BOOL v14; // ebx
+  _BOOL8 v14; // rbx
   __int64 v15; // rcx
   _QWORD *v16; // rcx
   ULONG_PTR v17; // rbx
   __int64 v18; // rdx
   bool v19; // zf
   __int64 ProcessPartition; // rax
-  unsigned __int32 v21; // ett
+  unsigned int v21; // ett
   __int64 v22; // rax
   _KEVENT Event; // [rsp+30h] [rbp-48h] BYREF
   int v25; // [rsp+80h] [rbp+8h]

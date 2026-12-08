@@ -21,23 +21,25 @@
  *     ?reset@?$unique_ptr@UKString@Rtl@@U?$default_delete@UKString@Rtl@@@wistd@@@wistd@@QEAAXPEAUKString@Rtl@@@Z
  */
 
-void __fastcall KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(__int64 *a1)
+void __fastcall KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(KRef<NDIS_BIND_PROTOCOL_DRIVER> *a1)
 {
-  __int64 v1; // rbx
-  __int64 v2; // rcx
-  _QWORD *v3; // rdx
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::KRefHolder *p; // rbx
+  _LIST_ENTRY *Flink; // rcx
+  _LIST_ENTRY *Blink; // rdx
 
-  v1 = *a1;
-  if ( *a1 && _InterlockedExchangeAdd((volatile signed __int32 *)(v1 + 64), 0xFFFFFFFF) == 1 )
+  p = a1->_p;
+  if ( a1->_p && _InterlockedExchangeAdd((volatile signed __int32 *)&p->RefCount, 0xFFFFFFFF) == 1 )
   {
-    wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>::reset((void **)(v1 + 24), 0LL);
-    v2 = *(_QWORD *)(v1 + 8);
-    if ( *(_QWORD *)(v2 + 8) != v1 + 8 || (v3 = *(_QWORD **)(v1 + 16), *v3 != v1 + 8) )
+    wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>::reset(
+      (void **)&p->_t.Name.__ptr_.__value_,
+      0LL);
+    Flink = p->_t.BindLinks.Flink;
+    if ( Flink->Blink != &p->_t.BindLinks || (Blink = p->_t.BindLinks.Blink, Blink->Flink != &p->_t.BindLinks) )
     {
       __fastfail(3u);
     }
-    *v3 = v2;
-    *(_QWORD *)(v2 + 8) = v3;
-    ExFreePoolWithTag((PVOID)v1, 'DtPB');
+    Blink->Flink = Flink;
+    Flink->Blink = Blink;
+    ExFreePoolWithTag(p, 'DtPB');
   }
 }

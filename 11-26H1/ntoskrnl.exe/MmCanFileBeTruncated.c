@@ -25,7 +25,7 @@ BOOLEAN __stdcall MmCanFileBeTruncated(PSECTION_OBJECT_POINTERS SectionPointer, 
     v7 = QuadPart;
   }
   CanFileBeTruncatedInternal = MiCanFileBeTruncatedInternal(
-                                 (__int64 *)SectionPointer,
+                                 SectionPointer,
                                  (unsigned __int64 *)&NewFileSize->QuadPart,
                                  0,
                                  0,

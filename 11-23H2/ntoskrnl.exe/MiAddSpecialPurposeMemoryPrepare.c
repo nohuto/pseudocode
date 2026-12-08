@@ -16,7 +16,7 @@
 __int64 __fastcall MiAddSpecialPurposeMemoryPrepare(__int64 a1, _OWORD *a2, _QWORD *a3, unsigned __int64 **a4)
 {
   struct _KTHREAD *CurrentThread; // rsi
-  unsigned __int64 *v5; // rbx
+  _EX_RUNDOWN_REF *v5; // rbx
   __int64 *v10; // rax
   __int64 *v11; // rdi
   int v12; // edi
@@ -25,7 +25,7 @@ __int64 __fastcall MiAddSpecialPurposeMemoryPrepare(__int64 a1, _OWORD *a2, _QWO
   bool v15; // zf
 
   CurrentThread = KeGetCurrentThread();
-  v5 = (unsigned __int64 *)(a1 + 16992);
+  v5 = (_EX_RUNDOWN_REF *)(a1 + 16992);
   *a3 = 0LL;
   *a4 = 0LL;
   --CurrentThread->SpecialApcDisable;
@@ -33,7 +33,7 @@ __int64 __fastcall MiAddSpecialPurposeMemoryPrepare(__int64 a1, _OWORD *a2, _QWO
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v5, v10, (__int64)v5);
+    ExfAcquirePushLockExclusiveEx(&v5->Count, v10, (__int64)v5);
   }
   if ( v11 )
   {
@@ -47,7 +47,7 @@ __int64 __fastcall MiAddSpecialPurposeMemoryPrepare(__int64 a1, _OWORD *a2, _QWO
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v5);
+        ExfTryToWakePushLock(v5);
       }
       KeAbPostRelease((ULONG_PTR)v5);
       v14 = v12;
@@ -68,7 +68,7 @@ __int64 __fastcall MiAddSpecialPurposeMemoryPrepare(__int64 a1, _OWORD *a2, _QWO
     {
       __fastfail(0xEu);
     }
-    *a4 = v5;
+    *a4 = &v5->Count;
     return 0;
   }
   return v14;

@@ -30,7 +30,7 @@ void __fastcall FlpNdisSendNbls(
   char v13; // cl
   char v14; // al
   __int64 i; // rsi
-  _QWORD *j; // rsi
+  _NET_BUFFER_LIST *j; // rsi
   _QWORD *v17; // rax
   __int128 v18; // [rsp+40h] [rbp-C0h] BYREF
   _OWORD v19[27]; // [rsp+50h] [rbp-B0h] BYREF
@@ -126,7 +126,7 @@ LABEL_19:
   }
   if ( (unk_140236829 & 0x20) != 0 )
   {
-    for ( j = (_QWORD *)v8; j; j = (_QWORD *)*j )
+    for ( j = (_NET_BUFFER_LIST *)v8; j; j = (_NET_BUFFER_LIST *)j->Link.Alignment )
     {
       NetioEtwTraceNblOobInfo(j, 0LL, v10);
     }

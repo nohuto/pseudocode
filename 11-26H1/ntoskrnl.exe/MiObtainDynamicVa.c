@@ -24,12 +24,12 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
   unsigned __int8 CurrentIrql; // r14
   LONG *v9; // r15
   unsigned __int64 v10; // r8
-  unsigned __int64 *v11; // rsi
+  _KTIMER *v11; // rsi
   unsigned __int64 ClearBits; // rax
   KIRQL v13; // r14
   int v14; // esi
   unsigned __int64 NextAlignedForwardRunClear; // rax
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   __int64 v18; // rcx
   __int128 v19; // [rsp+20h] [rbp-48h] BYREF
   unsigned __int8 v20; // [rsp+70h] [rbp+8h]
@@ -46,11 +46,11 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
     v10 = a1[3];
     if ( ((a3 - 10) & 0xFFFFFFFD) != 0 )
     {
-      v11 = (unsigned __int64 *)a1;
+      v11 = (_KTIMER *)a1;
     }
     else
     {
-      v11 = (unsigned __int64 *)&v19;
+      v11 = (_KTIMER *)&v19;
       v17 = a1[1] + 8 * ((unsigned __int64)a1[2] >> 6);
       v10 = a1[6];
       *(_QWORD *)&v19 = a1[5];
@@ -60,7 +60,7 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
         v6 = 512LL;
       }
     }
-    if ( *v11 )
+    if ( *(_QWORD *)&v11->Header.Lock )
     {
       if ( v6 == 1 )
       {
@@ -86,7 +86,7 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
       break;
     }
 LABEL_11:
-    v14 = MiExtendDynamicBitMap((__int64)a1, v11, 0LL, a3);
+    v14 = MiExtendDynamicBitMap((__int64)a1, (unsigned __int64 *)v11, 0LL, a3);
     if ( v13 == 17 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(v9);
@@ -115,7 +115,7 @@ LABEL_11:
     v3 = a2;
     goto LABEL_11;
   }
-  RtlSetBitsEx((__int64)v11, NextAlignedForwardRunClear, v3);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)v11, NextAlignedForwardRunClear, v3);
   if ( ((a3 - 10) & 0xFFFFFFFD) != 0 )
   {
     if ( a2 == 1 )
@@ -125,7 +125,7 @@ LABEL_11:
   }
   else
   {
-    v18 = 8 * (v11[1] - a1[1]);
+    v18 = 8 * ((__int64)v11->Header.WaitListHead.Flink - a1[1]);
     if ( a2 == 1 )
     {
       a1[6] = v7 + 1;

@@ -19,7 +19,7 @@ struct tagWND *__fastcall ChildWindowFromPointEx(struct tagWND *a1, struct tagPO
   struct tagPOINT v10; // rdx
   __int64 v11; // rcx
   __int64 v12; // rcx
-  tagWND *i; // rbx
+  struct tagWND *i; // rbx
   unsigned int v14; // r8d
   int v15; // edx
   int v16; // eax
@@ -77,7 +77,7 @@ struct tagWND *__fastcall ChildWindowFromPointEx(struct tagWND *a1, struct tagPO
   {
     return 0LL;
   }
-  for ( i = (tagWND *)*((_QWORD *)a1 + 14); i; i = (tagWND *)*((_QWORD *)i + 11) )
+  for ( i = (struct tagWND *)*((_QWORD *)a1 + 14); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
   {
     TransformPointBetweenCoordinateSpaces((__int64)&v20, (__int64)&v19, (__int64)i, (__int64)a1);
     if ( (a3 & 1) == 0 )

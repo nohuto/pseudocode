@@ -31,8 +31,8 @@ __int64 __fastcall DXGADAPTERSYNCOBJECT::InitializeAdapterObject(
   int v15; // r15d
   __int64 v16; // rbx
   DXGFASTMUTEX *v17; // rbp
-  __int64 *v18; // rbx
-  __int64 v19; // rax
+  DXGADAPTERSYNCOBJECT **v18; // rbx
+  DXGADAPTERSYNCOBJECT *v19; // rax
   __int64 v21; // rbp
   struct DXG_SIGNAL_GUEST_CPU_EVENT *v22; // rax
   __int64 v23; // r8
@@ -96,14 +96,14 @@ LABEL_10:
     v16 = *((_QWORD *)this + 2);
     v17 = (DXGFASTMUTEX *)(v16 + 192);
     DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(v16 + 192));
-    v18 = (__int64 *)(v16 + 240);
+    v18 = (DXGADAPTERSYNCOBJECT **)(v16 + 240);
     v19 = *v18;
-    if ( *(__int64 **)(*v18 + 8) == v18 )
+    if ( *((DXGADAPTERSYNCOBJECT ***)*v18 + 1) == v18 )
     {
       *(_QWORD *)this = v19;
       *((_QWORD *)this + 1) = v18;
-      *(_QWORD *)(v19 + 8) = this;
-      *v18 = (__int64)this;
+      *((_QWORD *)v19 + 1) = this;
+      *v18 = this;
       DXGFASTMUTEX::Release(v17);
       *((_BYTE *)this + 24) = 1;
       *((_BYTE *)this + 26) = (*((_DWORD *)a2 + 51) & 4) != 0;

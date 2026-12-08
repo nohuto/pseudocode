@@ -17,6 +17,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<Windows::UI::Composition::IComposition
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)a2);
   return v4(v3, &GUID_fd04e6e3_fe0c_4c3c_ab19_a07601a576ee, a2);
 }

@@ -9,12 +9,12 @@
 
 void __fastcall MiracastDeviceChallenge::Shutdown(MiracastDeviceChallenge *this)
 {
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0xAu,
       (__int64)&WPP_deaa9cc0248f35a3e3b683f89b85fd22_Traceguids,
       *((const wchar_t **)this + 6));

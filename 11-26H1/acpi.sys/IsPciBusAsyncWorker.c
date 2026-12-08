@@ -23,7 +23,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
   __int64 v9; // rax
   _BYTE *v10; // rax
   int v11; // eax
-  __int64 v12; // r14
+  _QWORD *v12; // r14
   __int64 *v13; // rbp
   const char *v14; // rcx
   int v15; // eax
@@ -36,11 +36,11 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
   int v23; // eax
   int v24; // eax
   int v25; // eax
-  __int64 *v26; // rcx
+  __int64 v26; // rcx
   __int64 v27; // rax
   volatile signed __int32 *v28; // rbp
   int v29; // ecx
-  __int64 *v30; // rdx
+  __int64 v30; // rdx
   __int64 v31; // rcx
   int v32; // eax
   int v33; // eax
@@ -72,7 +72,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
       v11 = *((_DWORD *)a4 + 2);
       if ( (v11 & 1) == 0 )
       {
-        v12 = (__int64)(a4 + 2);
+        v12 = a4 + 2;
         *((_DWORD *)a4 + 2) = v11 | 1;
         a4[2] = 0LL;
         v13 = AMLIGetNamedChild(v6, 1145653343);
@@ -86,7 +86,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
                  0,
                  (__int64)IsPciBusAsyncWorker,
                  (__int64)a4,
-                 v12,
+                 (__int64)v12,
                  0LL);
           AMLIDereferenceHandleEx((volatile signed __int32 *)v13);
           if ( v5 == 259 )
@@ -200,16 +200,16 @@ LABEL_43:
         {
           goto LABEL_57;
         }
-        v26 = (__int64 *)*a4;
+        v26 = *a4;
         *((_DWORD *)a4 + 2) = v25 | 0x20;
-        v27 = AMLIGetParent((__int64)v26);
+        v27 = AMLIGetParent(v26);
         v28 = (volatile signed __int32 *)v27;
         if ( !v27 )
         {
           v5 = -1073741661;
           goto LABEL_22;
         }
-        v5 = IsPciBusAsync(v27, IsPciBusAsyncWorker, a4, (char *)a4 + 36);
+        v5 = IsPciBusAsync(v27, (__int64)IsPciBusAsyncWorker, (__int64)a4, (_BYTE *)a4 + 36);
         AMLIDereferenceHandleEx(v28);
         if ( v5 != 259 )
         {
@@ -225,12 +225,12 @@ LABEL_57:
           v29 = *((_DWORD *)a4 + 2);
           if ( (v29 & 0x40) == 0 )
           {
-            v30 = (__int64 *)*a4;
+            v30 = *a4;
             v31 = v29 | 0x40u;
             *((_DWORD *)a4 + 2) = v31;
             v32 = PciConfigInternal(
                     v31,
-                    (__int64)v30,
+                    v30,
                     a3,
                     (__int64)a4,
                     (__int64)IsPciBusAsyncWorker,

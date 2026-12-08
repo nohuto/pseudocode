@@ -10,20 +10,20 @@
 
 __int64 __fastcall RaBuildSetProtocolSpecificPropertyBufferForMiniport(
         _QWORD *a1,
-        __int64 a2,
+        _IRP *a2,
         _QWORD *a3,
         unsigned int *a4,
         _BYTE *a5,
         _BYTE *a6)
 {
   __int64 v6; // r14
-  _DWORD *v8; // r10
+  _IRP *MasterIrp; // r10
   char *v9; // rsi
   unsigned int v10; // edi
   __int64 v11; // r12
   unsigned int v12; // ebx
   char v13; // bp
-  _DWORD *v14; // r15
+  char *p_MdlAddress; // r15
   _DWORD *v15; // r15
   __int64 v16; // r13
   unsigned int v17; // eax
@@ -35,7 +35,7 @@ __int64 __fastcall RaBuildSetProtocolSpecificPropertyBufferForMiniport(
   unsigned int Size; // [rsp+60h] [rbp+8h]
 
   v6 = a1[8];
-  v8 = *(_DWORD **)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v9 = 0LL;
   v10 = 0;
   *a5 = 0;
@@ -52,25 +52,25 @@ __int64 __fastcall RaBuildSetProtocolSpecificPropertyBufferForMiniport(
   {
     v6 = 0LL;
   }
-  if ( *v8 == 49 || *v8 == 50 )
+  if ( *(_DWORD *)&MasterIrp->Type == 49 || *(_DWORD *)&MasterIrp->Type == 50 )
   {
     v13 = 0;
   }
   else
   {
-    if ( (unsigned int)(*v8 - 67) >= 2 )
+    if ( (unsigned int)(*(_DWORD *)&MasterIrp->Type - 67) >= 2 )
     {
       v12 = -1073741585;
       goto LABEL_19;
     }
     v13 = 1;
   }
-  v14 = v8 + 2;
+  p_MdlAddress = (char *)&MasterIrp->MdlAddress;
   if ( !v13 )
   {
-    v14 = v8;
+    p_MdlAddress = (char *)MasterIrp;
   }
-  v15 = v14 + 2;
+  v15 = p_MdlAddress + 8;
   v16 = (unsigned int)v15[4];
   Size = v15[5];
   v17 = Size + 104;

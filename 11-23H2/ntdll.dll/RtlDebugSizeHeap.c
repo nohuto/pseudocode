@@ -21,7 +21,7 @@ SIZE_T __fastcall RtlDebugSizeHeap(_DWORD *HeapHandle, ULONG a2, char *a3)
 {
   char v6; // si
   ULONG v8; // edi
-  unsigned __int64 v9; // rdx
+  char *v9; // rdx
   _RTL_CRITICAL_SECTION *v10; // rbx
   signed __int32 LockCount; // esi
   HANDLE LockSemaphore; // rdi
@@ -50,13 +50,13 @@ SIZE_T __fastcall RtlDebugSizeHeap(_DWORD *HeapHandle, ULONG a2, char *a3)
       v6 = 1;
     }
     RtlpValidateHeap((__int64)HeapHandle, 0);
-    v9 = (unsigned __int64)(a3 - 16);
+    v9 = a3 - 16;
     _m_prefetchw(a3 - 16);
     if ( *(a3 - 1) == 5 )
     {
-      v9 -= 16LL * *(unsigned __int8 *)(v9 + 14);
+      v9 -= 16 * (unsigned __int8)v9[14];
     }
-    if ( RtlpValidateHeapEntry((unsigned __int64)HeapHandle, v9, "RtlSizeHeap") )
+    if ( RtlpValidateHeapEntry((unsigned __int64)HeapHandle, (unsigned __int64)v9, "RtlSizeHeap") )
     {
       v15 = RtlSizeHeap(HeapHandle, v8, a3);
     }
@@ -97,7 +97,7 @@ SIZE_T __fastcall RtlDebugSizeHeap(_DWORD *HeapHandle, ULONG a2, char *a3)
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v10, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(v10, LockSemaphore);
         }
       }
     }

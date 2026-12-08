@@ -13,7 +13,7 @@
 __int64 __fastcall PeoplePaneViewManager::RemovedApplicationView(RTL_SRWLOCK *this, struct IApplicationView *a2)
 {
   RTL_SRWLOCK *v4; // rbp
-  __int64 i; // rsi
+  char **i; // rsi
   PVOID Ptr; // rdi
   int (__fastcall *v7)(PVOID, struct IApplicationView **); // rbx
   char *v8; // r8
@@ -24,13 +24,11 @@ __int64 __fastcall PeoplePaneViewManager::RemovedApplicationView(RTL_SRWLOCK *th
   v4 = this + 16;
   AcquireSRWLockExclusive(this + 16);
   v12 = v4;
-  for ( i = (__int64)this[17].Ptr;
-        (PVOID)i != this[18].Ptr && *(struct IApplicationView **)(*(_QWORD *)i + 32LL) != a2;
-        i += 16LL )
+  for ( i = (char **)this[17].Ptr; i != this[18].Ptr && *((struct IApplicationView **)*i + 4) != a2; i += 2 )
   {
     ;
   }
-  if ( (PVOID)i != this[18].Ptr )
+  if ( i != this[18].Ptr )
   {
     v11 = 0LL;
     Ptr = this[43].Ptr;
@@ -38,20 +36,20 @@ __int64 __fastcall PeoplePaneViewManager::RemovedApplicationView(RTL_SRWLOCK *th
     Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease((__int64 *)&v11);
     if ( v7(Ptr, &v11) >= 0 && v11 == a2 )
     {
-      v8 = *(char **)i;
-      if ( *(_QWORD *)(*(_QWORD *)i + 24LL) >= 8uLL )
+      v8 = *i;
+      if ( *((_QWORD *)*i + 3) >= 8uLL )
       {
         v8 = *(char **)v8;
       }
-      PeoplePaneViewManager::NotifyListeners((__int64)this, 3, v8, *(_DWORD *)(*(_QWORD *)i + 40LL));
+      PeoplePaneViewManager::NotifyListeners((__int64)this, 3, v8, *((_DWORD *)*i + 10));
     }
-    v9 = *(char **)i;
-    if ( *(_QWORD *)(*(_QWORD *)i + 24LL) >= 8uLL )
+    v9 = *i;
+    if ( *((_QWORD *)*i + 3) >= 8uLL )
     {
       v9 = *(char **)v9;
     }
-    PeoplePaneViewManager::NotifyListeners((__int64)this, 1, v9, *(_DWORD *)(*(_QWORD *)i + 40LL));
-    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)&this[17], &v12, i);
+    PeoplePaneViewManager::NotifyListeners((__int64)this, 1, v9, *((_DWORD *)*i + 10));
+    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)&this[17], &v12, (__int64)i);
     Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease((__int64 *)&v11);
   }
   if ( v4 )

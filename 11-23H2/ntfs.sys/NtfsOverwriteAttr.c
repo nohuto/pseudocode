@@ -94,7 +94,7 @@ __int64 __fastcall NtfsOverwriteAttr(
   _QWORD *v54; // rax
   _WORK_QUEUE_ITEM *v55; // rbx
   int v56; // eax
-  _FILE_FULL_EA_INFORMATION *MasterIrp; // r15
+  _IRP *MasterIrp; // r15
   ULONG v58; // r12d
   __int64 *v59; // rbx
   __int64 v60; // r9
@@ -117,7 +117,7 @@ __int64 __fastcall NtfsOverwriteAttr(
   __int64 v77; // rcx
   char v78; // al
   __int16 v79; // bx
-  __int64 v80; // rdi
+  __int64 **v80; // rdi
   _DWORD *v81; // rax
   int v82; // edx
   unsigned int v83; // eax
@@ -130,7 +130,7 @@ __int64 __fastcall NtfsOverwriteAttr(
   int v90; // edx
   _QWORD *v91; // r9
   int v92; // eax
-  __int64 v93; // rdi
+  ULONG_PTR v93; // rdi
   _QWORD *v94; // rax
   _WORK_QUEUE_ITEM *v95; // rbx
   __int64 v96; // rbx
@@ -257,7 +257,7 @@ LABEL_24:
       if ( (a8 & 2) != 0 )
       {
         v26 = *(unsigned __int16 *)(*(_QWORD *)(a9 + 176) + 24LL) | 0x20;
-        v27 = NtfsEffectiveMode((__int64)a2);
+        v27 = NtfsEffectiveMode(a2);
         v28 = 1708327;
         if ( !v27 )
         {
@@ -378,8 +378,8 @@ LABEL_61:
                   a2,
                   0x80u,
                   Context,
-                  NtfsOplockComplete,
-                  NtfsOplockPrePostIrp,
+                  (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                  (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp,
                   (PACCESS_MASK)(*(_QWORD *)(*(_QWORD *)(v43 + 8) + 8LL) + 20LL),
                   (PUSHORT)(v43 + 26));
           if ( v44 == STATUS_PENDING )
@@ -494,10 +494,10 @@ LABEL_139:
               }
               v104 = v56;
             }
-            MasterIrp = (_FILE_FULL_EA_INFORMATION *)a2->AssociatedIrp.MasterIrp;
+            MasterIrp = a2->AssociatedIrp.MasterIrp;
             if ( !MasterIrp )
             {
-              MasterIrp = (_FILE_FULL_EA_INFORMATION *)v118;
+              MasterIrp = v118;
               v58 = v110;
               goto LABEL_151;
             }
@@ -687,7 +687,13 @@ LABEL_151:
                   }
                   NtfsRemoveReparsePoint(Context, v14);
                 }
-                NtfsAddEa((__int64)Context, *(_QWORD *)(v14 + 96), v14, MasterIrp, v58, (__int64)&a2->IoStatus);
+                NtfsAddEa(
+                  (__int64)Context,
+                  *(_QWORD *)(v14 + 96),
+                  v14,
+                  (_FILE_FULL_EA_INFORMATION *)MasterIrp,
+                  v58,
+                  &a2->IoStatus);
                 v69 = *(_DWORD *)(v14 + 176);
                 v70 = v103;
                 if ( (v69 & 0x10000000) != 0 )
@@ -748,7 +754,7 @@ LABEL_151:
                 }
                 v13 = a9;
                 v79 = a5;
-                v80 = (__int64)a3;
+                v80 = a3;
                 NtfsRemoveDataAttributes(
                   (__int64)Context,
                   a9,
@@ -762,7 +768,7 @@ LABEL_151:
               {
                 v79 = a5;
                 v13 = a9;
-                v80 = (__int64)a3;
+                v80 = a3;
               }
               v23 = (__int64 *)(v13 + 104);
               NtfsReplaceAttribute(
@@ -770,7 +776,7 @@ LABEL_151:
                 *(_QWORD *)(v13 + 176),
                 (_DWORD *)v14,
                 *(_QWORD *)(v13 + 104),
-                v80,
+                (__int64)v80,
                 (unsigned __int64)a2->Overlay.AsynchronousParameters.UserApcRoutine);
               NtfsPostUsnChangeWithOverrideOption((__int64)Context, *v23, 4, 0, 0LL, *(_QWORD *)(*v23 + 32), 0LL);
               if ( (a8 & 2) != 0 )
@@ -836,7 +842,7 @@ LABEL_151:
                        (__int64)Context,
                        *(_QWORD *)(v13 + 176),
                        *(_QWORD *)(v14 + 96),
-                       v80,
+                       (__int64)v80,
                        v14,
                        v79,
                        (const UNICODE_STRING *)Oplock,

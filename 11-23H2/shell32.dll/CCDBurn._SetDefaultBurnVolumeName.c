@@ -51,10 +51,11 @@ __int64 __fastcall CCDBurn::_SetDefaultBurnVolumeName(BYTE *a1, int a2)
       {
         DriveIndexForVolumeName = (unsigned __int16)v9 | 0x80070000;
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xCu,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"CD Recorder Drive");
@@ -67,10 +68,11 @@ __int64 __fastcall CCDBurn::_SetDefaultBurnVolumeName(BYTE *a1, int a2)
         {
           DriveIndexForVolumeName = (unsigned __int16)v10 | 0x80070000;
         }
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xDu,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"DriveIndex");
@@ -91,10 +93,11 @@ __int64 __fastcall CCDBurn::_SetDefaultBurnVolumeName(BYTE *a1, int a2)
       {
         DriveIndexForVolumeName = (unsigned __int16)v7 | 0x80070000;
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         WPP_SF_SS(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xAu,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"CD Recorder Drive",
@@ -111,11 +114,12 @@ __int64 __fastcall CCDBurn::_SetDefaultBurnVolumeName(BYTE *a1, int a2)
           {
             DriveIndexForVolumeName = (unsigned __int16)v8 | 0x80070000;
           }
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             LODWORD(dwOptions) = Data;
             WPP_SF_SD(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0xBu,
               (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
               L"DriveIndex",

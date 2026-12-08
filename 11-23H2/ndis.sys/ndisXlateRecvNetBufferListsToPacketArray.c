@@ -67,7 +67,7 @@ LABEL_11:
     *(unsigned int *)((char *)&v11->Private.Count + (*v9)->Private.NdisPacketOobOffset) = *((_DWORD *)a1 + 3);
     *(_DWORD *)((char *)&v11->Private.Tail + v11->Private.NdisPacketOobOffset) = 14;
     *(_QWORD *)&(*v9)->MacReserved[(*v9)->Private.NdisPacketOobOffset + 24] = 0LL;
-    ndisCopyNBLInfoToPacket((__int64)Alignment, (__int64)v11, 2);
+    ndisCopyNBLInfoToPacket(Alignment, (__int64)v11, 2);
     p_Flags = &v11->Private.Flags;
     if ( (Alignment->Flags & 0x80u) != 0 )
     {

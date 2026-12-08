@@ -18,6 +18,7 @@
  *     SeReleaseSubjectContext
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3, char a4, char **a5)
 {
   char *v5; // rbp
@@ -25,7 +26,7 @@ __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, unsig
   struct _KTHREAD *CurrentThread; // rax
   __int64 v11; // r8
   char **v12; // rsi
-  volatile signed __int64 *v13; // r14
+  unsigned __int64 *v13; // r14
   void *v14; // rdx
   AutoBoost *v15; // rbx
   char *i; // rbx
@@ -44,11 +45,11 @@ __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, unsig
   v11 = a1 + 56LL * ((*a2 ^ a2[1] ^ a2[2] ^ a2[3]) & 0x3F);
   v12 = (char **)(v11 + 16 * (v9 + 45));
   --CurrentThread->KernelApcDisable;
-  v13 = (volatile signed __int64 *)(v11 + 768);
-  v15 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v11 + 768), 0LL);
-  if ( _InterlockedCompareExchange64(v13, 17LL, 0LL) )
+  v13 = (unsigned __int64 *)(v11 + 768);
+  v15 = (AutoBoost *)KeAbPreAcquire(v11 + 768, 0LL, 0LL, (struct _KLOCK_ENTRIES *)a4);
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v13, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v13, 0LL, v15, v13);
+    ExfAcquirePushLockSharedEx(v13, 0, v15, (struct _KLOCK_ENTRIES *)v13);
   }
   if ( v15 )
   {
@@ -74,7 +75,7 @@ __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, unsig
       break;
     }
   }
-  if ( _InterlockedCompareExchange64(v13, 0LL, 17LL) != 17 )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v13, 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared(v13);
   }

@@ -56,7 +56,7 @@ char __fastcall PopPepIterateDeviceList(__int64 a1, __int64 a2, __int64 a3, __in
   {
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPepDeviceListLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&PopPepDeviceListLock);
+      ExfReleasePushLockShared((signed __int64 *)&PopPepDeviceListLock);
     }
     KeAbPostRelease((ULONG_PTR)&PopPepDeviceListLock);
     KeLeaveCriticalRegion();

@@ -124,7 +124,7 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   v32 = MdlFlags;
   if ( (MdlFlags & 0x200) != 0 )
   {
-    MiRetardMdl((__int64)MemoryDescriptorList);
+    MiRetardMdl(MemoryDescriptorList);
   }
   v3 = (unsigned __int64)MemoryDescriptorList->StartVa + MemoryDescriptorList->ByteOffset;
   v4 = (((LOWORD(MemoryDescriptorList->StartVa) + (unsigned __int16)MemoryDescriptorList->ByteOffset) & 0xFFF)
@@ -185,7 +185,7 @@ LABEL_15:
   }
   v7 = v10;
   MiValidateMdlTracker((ULONG_PTR)v10, 0);
-  RtlAvlRemoveNode((__int64 *)LockedPagesList, (__int64)v10);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)LockedPagesList, (__int64)v10);
   *((_QWORD *)LockedPagesList + 2) -= v4;
 LABEL_16:
   v11 = (LONG *)(LockedPagesList + 24);

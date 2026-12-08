@@ -33,7 +33,7 @@ void __stdcall KeQueryNodeActiveAffinity(USHORT NodeNumber, PGROUP_AFFINITY Affi
     NodePrimarySubNode = KeGetNodePrimarySubNode(*((_QWORD *)&KeNodeBlock + NodeNumber));
     if ( NodePrimarySubNode )
     {
-      KiQuerySubNodeActiveAffinity(NodePrimarySubNode, (__int64)Affinity, Count);
+      KiQuerySubNodeActiveAffinity(NodePrimarySubNode, Affinity, Count);
     }
   }
 }

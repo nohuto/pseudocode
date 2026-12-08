@@ -36,7 +36,7 @@ int __fastcall ExpWorkQueueManagerInitialize(__int64 a1, __int64 a2, __int64 a3)
         + ((((Mask - v7) & 0x3333333333333333LL) + (((Mask - v7) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 56;
   if ( (_BYTE)v8 )
   {
-    LODWORD(v8) = KeSelectIdealProcessor((__int64)&Affinity, (_WORD *)(a1 + 276), 0LL, 0);
+    LODWORD(v8) = KeSelectIdealProcessor(&Affinity, (_WORD *)(a1 + 276), 0LL, 0);
     *(_WORD *)(a1 + 276) = v8;
   }
   return v8;

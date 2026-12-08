@@ -34,17 +34,17 @@
  *     MiReturnCommit
  */
 
-__int64 __fastcall MiAcquireNonPagedResources(ULONG_PTR *a1, unsigned __int64 a2, __int64 a3, __int64 a4)
+__int64 MiAcquireNonPagedResources(ULONG_PTR *a1, unsigned __int64 a2, __int64 a3, __int64 a4, ...)
 {
-  int v7; // eax
-  unsigned int v8; // edi
+  __int64 v7; // rax
+  char v8; // di
   struct _KPRCB *CurrentPrcb; // rdx
   unsigned __int32 CachedResidentAvailable; // eax
   unsigned __int32 v11; // ett
 
   if ( (a4 & 1) != 0 )
   {
-    MiChargeCommit(a1, a2, 4LL, a4);
+    MiChargeCommit(a1, a2, 4);
     MiChargeResident(a1, a2, 0xFFFFFFFFLL);
     return 0LL;
   }
@@ -53,14 +53,14 @@ __int64 __fastcall MiAcquireNonPagedResources(ULONG_PTR *a1, unsigned __int64 a2
     v7 = (a4 & 2) != 0;
     if ( (a4 & 4) != 0 )
     {
-      v7 = ((a4 & 2) != 0) + 2;
+      LOBYTE(v7) = ((a4 & 2) != 0) + 2;
     }
     v8 = v7 | 0x10;
     if ( (a4 & 8) == 0 )
     {
       v8 = v7;
     }
-    if ( (unsigned int)MiChargeCommit(a1, a2, v8, a4) )
+    if ( (unsigned int)MiChargeCommit(a1, a2, v8) )
     {
       if ( a1 == &MiSystemPartition )
       {

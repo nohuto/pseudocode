@@ -18,7 +18,7 @@
 
 __int64 __fastcall ExpCovResetInformation(unsigned __int64 a1, unsigned int a2)
 {
-  __int64 v5; // rax
+  unsigned __int64 v5; // rax
   int v6; // esi
   struct _KTHREAD *CurrentThread; // rax
   const UNICODE_STRING *i; // rbx

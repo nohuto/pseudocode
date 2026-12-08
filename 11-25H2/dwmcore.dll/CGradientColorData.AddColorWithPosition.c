@@ -7,7 +7,10 @@
  *     ??$_Emplace_reallocate@AEBU_D3DCOLORVALUE@@@?$vector@U_D3DCOLORVALUE@@V?$allocator@U_D3DCOLORVALUE@@@std@@@std@@AEAAPEAU_D3DCOLORVALUE@@QEAU2@AEBU2@@Z
  */
 
-void __fastcall CGradientColorData::AddColorWithPosition(CGradientColorData *this, struct _D3DCOLORVALUE *a2, float a3)
+void __fastcall CGradientColorData::AddColorWithPosition(
+        CGradientColorData *this,
+        const struct _D3DCOLORVALUE *a2,
+        float a3)
 {
   char *v4; // rdx
   float *v6; // rdx
@@ -21,7 +24,7 @@ void __fastcall CGradientColorData::AddColorWithPosition(CGradientColorData *thi
   }
   else
   {
-    *(struct _D3DCOLORVALUE *)v4 = *(struct _D3DCOLORVALUE *)&a2->r;
+    *(struct _D3DCOLORVALUE *)v4 = *(const struct _D3DCOLORVALUE *)&a2->r;
     *((_QWORD *)this + 1) += 16LL;
   }
   v6 = (float *)*((_QWORD *)this + 4);

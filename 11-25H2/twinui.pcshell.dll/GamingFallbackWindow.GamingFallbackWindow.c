@@ -57,7 +57,7 @@ GamingFallbackWindow *__fastcall GamingFallbackWindow::GamingFallbackWindow(
   memset_0(&v17.style, 0, 0x4CuLL);
   v17.style = 512;
   v17.lpfnWndProc = (WNDPROC)GamingFallbackWindow::FallbackWndProc;
-  v17.hInstance = &_ImageBase;
+  v17.hInstance = (HINSTANCE)&_ImageBase;
   v17.lpszClassName = L"GamingFallbackWindow";
   v17.cbWndExtra = 8;
   if ( !RegisterClassExW(&v17) )

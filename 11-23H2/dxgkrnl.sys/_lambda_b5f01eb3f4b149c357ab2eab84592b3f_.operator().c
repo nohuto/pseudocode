@@ -25,7 +25,7 @@ __int64 __fastcall lambda_b5f01eb3f4b149c357ab2eab84592b3f_::operator()(unsigned
 {
   __int64 v2; // r12
   __int64 v4; // r14
-  _DWORD *v5; // rax
+  unsigned int *v5; // rax
   unsigned int *v6; // rbx
   __int64 v7; // rdx
   __int64 v8; // rdi

@@ -17,7 +17,7 @@
 LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
 {
   int *ServerSiloGlobals; // rdi
-  __int64 v3; // rcx
+  _EJOB *v3; // rcx
   _EJOB *v4; // rcx
   void *v5; // rcx
   void *v6; // rcx
@@ -53,11 +53,11 @@ LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
   }
   v8 = ServerSiloGlobals[327];
   CurrentThread = KeGetCurrentThread();
-  PspLockJobShared((__int64)Object, (__int64)CurrentThread);
+  PspLockJobShared(Object, CurrentThread);
   if ( Object->CompletionPort && (Object->CompletionFilter & 0x2000) != 0 )
   {
-    PspSendJobNotification((__int64)Object, 13LL, v8, 0);
+    PspSendJobNotification(Object, 13LL, v8, 0);
   }
-  PspUnlockJob((__int64)Object, (__int64)CurrentThread);
+  PspUnlockJob((__int64)Object, CurrentThread);
   return ObfDereferenceObject(Object);
 }

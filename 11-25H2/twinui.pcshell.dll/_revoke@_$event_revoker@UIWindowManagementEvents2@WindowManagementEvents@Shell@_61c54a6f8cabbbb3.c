@@ -22,7 +22,7 @@ void __fastcall _revoke___event_revoker_UIWindowManagementEvents2_WindowManageme
   v4 = 0LL;
   *a1 = 0LL;
   v5 = v1;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v4);
   v3 = winrt::weak_ref<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::get(&v5, &v6);
   _revoke_impl___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__AEAAXUIShellViewCoordinator_Shell_UI_WindowsUdk_3__Z(
     (__int64)a1,

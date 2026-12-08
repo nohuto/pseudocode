@@ -198,7 +198,7 @@ LABEL_46:
       if ( KiClockTimerPerCpuTickScheduling )
       {
         KiSetClockTimer(
-          (__int64)CurrentPrcb,
+          CurrentPrcb,
           *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart,
           -(__int64)(unsigned int)KeQuantumEndTimerIncrement,
           KeMinimumIncrement,
@@ -287,6 +287,6 @@ LABEL_11:
       KiDynamicTickDisableReason = 2;
     }
     KiSetupTimeIncrement(v20, v21);
-    KiInitializeProcessorCycleAccumulation((__int64)CurrentPrcb);
+    KiInitializeProcessorCycleAccumulation(CurrentPrcb);
   }
 }

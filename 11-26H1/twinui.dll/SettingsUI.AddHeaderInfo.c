@@ -53,7 +53,7 @@ void __fastcall SettingsUI::AddHeaderInfo(
         v18 = 0LL;
         v17 = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x15FAu,
                v15,
                (const unsigned __int16 **)&v18,
@@ -62,7 +62,7 @@ void __fastcall SettingsUI::AddHeaderInfo(
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                       (LPVOID *)&v19,
                       (__int64)v18,
-                      v17) >= 0 )
+                      (IRawElementProviderSimple *)v17) >= 0 )
           {
             DUI_SetElementTextAndAccName(v14, v19, (unsigned __int64)&_ImageBase);
             DirectUI::Element::SetLayoutPos((__int64)v14, 1LL);
@@ -83,7 +83,7 @@ void __fastcall SettingsUI::AddHeaderInfo(
       v21 = 0LL;
       v16 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
               (__int64)&v19,
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               5552LL,
               a3);
       if ( v16 >= 0 )

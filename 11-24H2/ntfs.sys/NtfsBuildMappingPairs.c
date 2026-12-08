@@ -18,7 +18,7 @@
 
 __int64 __fastcall NtfsBuildMappingPairs(_LIST_ENTRY *a1, LONGLONG a2, __int64 a3, LONGLONG *a4, _BYTE *a5)
 {
-  LONGLONG v6; // rdi
+  __int64 v6; // rdi
   __int64 v9; // r15
   unsigned __int8 v10; // r12
   char NextNtfsMcbEntry; // al
@@ -102,12 +102,11 @@ LABEL_5:
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x1159Eu);
       }
       NtfsRaiseStatusInternal(
-        (_DWORD)a1,
-        -1073741566,
-        *(_QWORD *)(*(_QWORD *)a2 + 184LL) + 8,
-        *(_QWORD *)(*(_QWORD *)a2 + 184LL),
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(*(_QWORD *)a2 + 184LL) + 8LL),
+        *(_LIST_ENTRY **)(*(_QWORD *)a2 + 184LL),
         71070LL);
-      JUMPOUT(0x1402DB826LL);
     }
     if ( v17 + v15 > v18 )
     {

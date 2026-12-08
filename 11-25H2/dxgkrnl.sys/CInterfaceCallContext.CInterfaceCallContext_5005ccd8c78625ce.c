@@ -47,6 +47,6 @@ CInterfaceCallContext *__fastcall CInterfaceCallContext::CInterfaceCallContext(
   *((_DWORD *)this + 9) = 0;
   *((_WORD *)this + 20) = 0;
   *((_BYTE *)this + 42) = 0;
-  CInterfaceCallContext::CommonConstructor((__int64)this, a2, (__int64)a3, 1, a4 != 0, a5, a6, 0);
+  CInterfaceCallContext::CommonConstructor((__int64)this, a2, a3, 1, a4 != 0, a5, a6, 0);
   return this;
 }

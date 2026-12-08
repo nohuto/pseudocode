@@ -53,19 +53,19 @@ __int64 __fastcall GroupedFGBoostProp::SetGroupedFGBoost(struct _KTHREAD ***a1, 
   GroupedFGBoostProp *v30; // [rsp+30h] [rbp-D8h] BYREF
   ULONG v31; // [rsp+38h] [rbp-D0h] BYREF
   unsigned __int64 v32; // [rsp+48h] [rbp-C0h] BYREF
-  struct tagWND **p_Tag; // [rsp+50h] [rbp-B8h]
+  struct _KTHREAD ****p_Tag; // [rsp+50h] [rbp-B8h]
   __int64 v34; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v35; // [rsp+60h] [rbp-A8h] BYREF
   __m128i BackTrace[10]; // [rsp+68h] [rbp-A0h] BYREF
   __m128i v37[14]; // [rsp+108h] [rbp+0h] BYREF
-  struct tagWND *Tag; // [rsp+1F8h] [rbp+F0h] BYREF
+  struct _KTHREAD ***Tag; // [rsp+1F8h] [rbp+F0h] BYREF
   unsigned int v39; // [rsp+200h] [rbp+F8h]
   void *Src; // [rsp+208h] [rbp+100h]
   PULONG_PTR PushLock; // [rsp+210h] [rbp+108h] BYREF
 
   Src = a3;
   v39 = a2;
-  Tag = (struct tagWND *)a1;
+  Tag = a1;
   v4 = a2;
   LockRefactorStagingAssertOwned(a1[18]);
   Window = 0;
@@ -141,7 +141,7 @@ LABEL_39:
     if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1734767445, &v32) )
     {
       v32 = (unsigned __int64)&v34;
-      p_Tag = (struct tagWND **)&v31;
+      p_Tag = (struct _KTHREAD ****)&v31;
       Pool2 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                          (__int64)v17,
                          (__int64)&v32,

@@ -20,7 +20,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightSessionContextPa
   int ActivationFactory; // eax
   unsigned int v3; // ebx
   __int64 v4; // rbx
-  __int64 (__fastcall *v5)(__int64, __int64, __int64 **); // rdi
+  __int64 (__fastcall *v5)(__int64, __int64, __int64 *); // rdi
   int v6; // eax
   __int64 v7; // rax
   int v8; // eax
@@ -52,11 +52,11 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightSessionContextPa
   {
     v15 = 0LL;
     v4 = v17;
-    v5 = *(__int64 (__fastcall **)(__int64, __int64, __int64 **))(*(_QWORD *)v17 + 56LL);
+    v5 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v17 + 56LL);
     v15 = 0LL;
     v20 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"LockScreen", 0xBu, 0xAu);
-    v6 = v5(v4, v20, &v15);
+    v6 = v5(v4, v20, (__int64 *)&v15);
     v3 = v6;
     if ( v6 >= 0 )
     {

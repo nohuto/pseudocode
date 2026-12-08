@@ -34,9 +34,9 @@ __int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, int *a3, int *a4)
   char v6; // r13
   UNICODE_STRING *SecureImageActivePatch; // r15
   int v8; // eax
-  unsigned int v9; // r12d
+  __int32 v9; // r12d
   signed int SectionStrongImageReference; // edi
-  int v11; // edx
+  __int32 v11; // edx
   PVOID v12; // rsi
   char v13; // bl
   UNICODE_STRING *v14; // r13
@@ -63,7 +63,7 @@ __int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, int *a3, int *a4)
   struct _KTHREAD *Lock; // [rsp+68h] [rbp-B0h]
   HANDLE Handle; // [rsp+70h] [rbp-A8h] BYREF
   __m128i v38[2]; // [rsp+78h] [rbp-A0h] BYREF
-  unsigned int *v39; // [rsp+98h] [rbp-80h]
+  int *v39; // [rsp+98h] [rbp-80h]
   PVOID P; // [rsp+A0h] [rbp-78h]
   PVOID v41; // [rsp+A8h] [rbp-70h] BYREF
   _OWORD v42[2]; // [rsp+B0h] [rbp-68h] BYREF
@@ -73,7 +73,7 @@ __int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, int *a3, int *a4)
   v31 = a2;
   v30 = 0;
   LODWORD(v34) = 0;
-  v39 = (unsigned int *)a4;
+  v39 = a4;
   Lock = 0LL;
   v6 = a2;
   memset(v42, 0, 28);
@@ -84,7 +84,7 @@ __int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, int *a3, int *a4)
   v41 = 0LL;
   Handle = 0LL;
   v8 = MiOpenHotPatchFile(a1, 1LL, 0LL, &Handle, &Object, 0LL, (__int64)v38, (int *)&v34);
-  v9 = v38[0].m128i_u32[1];
+  v9 = v38[0].m128i_i32[1];
   SectionStrongImageReference = v8;
   if ( v8 < 0 )
   {
@@ -140,7 +140,7 @@ LABEL_52:
       if ( (MiFlags & 0x10000) != 0 )
       {
         VslRegisterSecurePatch(v38, (struct _MDL **)v14);
-        v9 = v38[0].m128i_u32[1];
+        v9 = v38[0].m128i_i32[1];
       }
     }
   }

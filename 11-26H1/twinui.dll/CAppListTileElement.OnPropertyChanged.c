@@ -55,7 +55,7 @@ void __fastcall CAppListTileElement::OnPropertyChanged(
       v18 = 0LL;
       v17 = 0;
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              0x11FAu,
              v14,
              (const unsigned __int16 **)&v18,
@@ -63,7 +63,7 @@ void __fastcall CAppListTileElement::OnPropertyChanged(
         && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                   v20,
                   (__int64)v18,
-                  v17) >= 0 )
+                  (IRawElementProviderSimple *)v17) >= 0 )
       {
         DirectUI::Element::SetAccItemStatus((__int64)this, (__int64)v20[0]);
       }

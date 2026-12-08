@@ -28,24 +28,24 @@ char __fastcall CBandWorkArea::SetOuterWorkArea(RTL_SRWLOCK *this, struct tagREC
   BOOL v8; // eax
   char v9; // bl
   void *v10; // rax
-  _QWORD **v11; // rbx
+  __int64 (__fastcall ***v11)(__int64, GUID *, __int64 *); // rbx
   struct Microsoft::WRL::Details::ModuleBase *v12; // rcx
   unsigned __int64 Ptr; // rsi
   int v14; // edi
   unsigned __int64 v15; // r15
-  _QWORD *v16; // rax
-  _QWORD *v17; // rdi
+  __int64 (__fastcall **v16)(__int64, GUID *, __int64 *); // rax
+  __int64 (__fastcall **v17)(__int64, GUID *, __int64 *); // rdi
   unsigned __int64 v18; // rax
   RTL_SRWLOCK *v19; // rax
   RTL_SRWLOCK *v20; // r13
   RTL_SRWLOCK *v21; // rax
-  _QWORD *v22; // rsi
+  __int64 (__fastcall **v22)(__int64, GUID *, __int64 *); // rsi
   unsigned __int64 v23; // r8
   unsigned __int64 v24; // rsi
   unsigned __int64 v25; // rcx
   unsigned __int64 v26; // r15
   __int64 (__fastcall *v27)(volatile signed __int32 *); // rax
-  _QWORD *v28; // r12
+  __int64 (__fastcall **v28)(__int64, GUID *, __int64 *); // r12
   unsigned __int64 v29; // rdi
   __int64 (__fastcall *v30)(__int64, GUID *, __int64 *); // rax
   int v31; // eax
@@ -79,7 +79,7 @@ char __fastcall CBandWorkArea::SetOuterWorkArea(RTL_SRWLOCK *this, struct tagREC
   char *v60; // rax
   char *v61; // rdi
   unsigned __int64 v62; // rax
-  _QWORD *v63; // rax
+  __int64 (__fastcall **v63)(__int64, GUID *, __int64 *); // rax
   __int64 v64; // rcx
   PVOID *v65; // rdx
   PVOID v66; // rcx
@@ -150,7 +150,7 @@ char __fastcall CBandWorkArea::SetOuterWorkArea(RTL_SRWLOCK *this, struct tagREC
     v84 = 0LL;
     v10 = operator new(80LL, (const struct std::nothrow_t *)&std::nothrow);
     v90[0] = v10;
-    v11 = (_QWORD **)v10;
+    v11 = (__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v10;
     if ( !v10 )
     {
       Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>(v90);
@@ -160,15 +160,15 @@ char __fastcall CBandWorkArea::SetOuterWorkArea(RTL_SRWLOCK *this, struct tagREC
     Microsoft::WRL::FtmBase::FtmBase((Microsoft::WRL::FtmBase *)v10);
     v12 = Microsoft::WRL::Details::ModuleBase::module_;
     *((_DWORD *)v11 + 11) = 1;
-    *v11 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,IObjectArray>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
-    v11[4] = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,IObjectArray>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
+    *v11 = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))&Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,IObjectArray>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
+    v11[4] = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))&Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,IObjectArray>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
     if ( v12 )
     {
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)v12 + 8LL))(v12);
     }
     v90[0] = 0LL;
-    *v11 = &CGITCallbackArray::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
-    v11[4] = &CGITCallbackArray::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
+    *v11 = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))&CGITCallbackArray::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
+    v11[4] = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))&CGITCallbackArray::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IObjectArray>>'};
     v11[6] = 0LL;
     v11[7] = 0LL;
     v11[8] = 0LL;
@@ -188,7 +188,7 @@ char __fastcall CBandWorkArea::SetOuterWorkArea(RTL_SRWLOCK *this, struct tagREC
         v14 = -2147024362;
         goto LABEL_15;
       }
-      v16 = CoTaskMemRealloc(v11[6], 8 * Ptr);
+      v16 = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))CoTaskMemRealloc(v11[6], 8 * Ptr);
       v17 = v16;
       if ( !v16 )
       {
@@ -217,7 +217,7 @@ LABEL_33:
         memset_0(&v17[v15 / 8], 0, v18 - v15);
       }
       v19 = v87;
-      v11[9] = (_QWORD *)Ptr;
+      v11[9] = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))Ptr;
       v11[6] = v17;
       v20 = (RTL_SRWLOCK *)v4[13].Ptr;
       v21 = &v20[(__int64)v19[14].Ptr];
@@ -226,7 +226,7 @@ LABEL_33:
       {
         v22 = v11[7];
         v23 = (unsigned __int64)v11[9];
-        if ( v22 == (_QWORD *)v23 )
+        if ( v22 == (__int64 (__fastcall **)(__int64, GUID *, __int64 *))v23 )
         {
           v24 = (unsigned __int64)v22 + 1;
           v14 = -2147024774;
@@ -272,7 +272,7 @@ LABEL_32:
               v4 = v87;
               goto LABEL_33;
             }
-            v28 = CoTaskMemRealloc(v11[6], 8 * v24);
+            v28 = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))CoTaskMemRealloc(v11[6], 8 * v24);
             if ( !v28 )
             {
               v14 = -2147024882;
@@ -282,20 +282,22 @@ LABEL_32:
             v29 = 0LL;
             if ( CoGetMalloc(1u, &ppMalloc) >= 0 )
             {
-              v29 = ((__int64 (__fastcall *)(LPMALLOC, _QWORD *))ppMalloc->lpVtbl->GetSize)(ppMalloc, v28);
+              v29 = ((__int64 (__fastcall *)(LPMALLOC, __int64 (__fastcall **)(__int64, GUID *, __int64 *)))ppMalloc->lpVtbl->GetSize)(
+                      ppMalloc,
+                      v28);
               ((void (__fastcall *)(LPMALLOC))ppMalloc->lpVtbl->Release)(ppMalloc);
             }
             if ( v29 > v26 )
             {
               memset_0(&v28[v26 / 8], 0, v29 - v26);
             }
-            v11[9] = (_QWORD *)v24;
+            v11[9] = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))v24;
             v11[6] = v28;
           }
         }
         v63 = v11[6];
         v64 = (__int64)v11[7] + 1;
-        v11[7] = (_QWORD *)v64;
+        v11[7] = (__int64 (__fastcall **)(__int64, GUID *, __int64 *))v64;
         v65 = (PVOID *)&v63[v64 - 1];
         if ( v65 )
         {
@@ -311,8 +313,8 @@ LABEL_32:
       }
       v4 = v87;
     }
-    v30 = (__int64 (__fastcall *)(__int64, GUID *, __int64 *))**v11;
-    if ( (char *)v30 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface )
+    v30 = **v11;
+    if ( v30 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface )
     {
       v31 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface(
               (__int64)v11,
@@ -614,7 +616,7 @@ LABEL_84:
             v37 = SRWLock;
 LABEL_87:
             v54 = **(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v39;
-            if ( (char *)v54 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface )
+            if ( v54 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface )
             {
               Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface(
                             (__int64)v39,

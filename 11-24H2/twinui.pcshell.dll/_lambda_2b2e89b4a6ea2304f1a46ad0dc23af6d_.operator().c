@@ -128,7 +128,7 @@ __int64 __fastcall lambda_2b2e89b4a6ea2304f1a46ad0dc23af6d_::operator()(__int64 
         {
           wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
             a1[3],
-            (__int64)v17);
+            (IUnknown *)v17);
           GamingPosturePositionerTelemetryProvider::GainedControlOfGamingHomeAppView<HWND__ * &>((__int64 *)&v18);
         }
       }

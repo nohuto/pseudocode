@@ -24,7 +24,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatF
   v5 = *(_QWORD *)(a2 + 144);
   *(_QWORD *)(v5 + 72) = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-    (__int64 *)(*(_QWORD *)(v5 + 129) + 48LL),
+    (RTL_SRWLOCK *)(*(_QWORD *)(v5 + 129) + 48LL),
     (__int64 *)(v5 + 72));
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v5 + 72));
   return 0LL;

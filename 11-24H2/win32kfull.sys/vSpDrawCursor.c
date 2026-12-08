@@ -24,7 +24,7 @@ void __fastcall vSpDrawCursor(
   __int64 v12; // rax
   __int64 v13; // rbx
   int v14; // ecx
-  __int64 v15; // r15
+  struct _SURFOBJ *v15; // r15
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // rdx
@@ -45,9 +45,9 @@ void __fastcall vSpDrawCursor(
   __int64 v33; // rdx
   __int64 v34; // rcx
   struct _POINTL *v35; // r12
-  Gre::Base *v36; // r13
+  struct _XLATEOBJ *v36; // r13
   __int64 v37; // r15
-  char *v38; // r14
+  _DWORD *v38; // r14
   __int64 v39; // rbx
   int v40; // eax
   __int64 v41; // rdx
@@ -70,9 +70,9 @@ void __fastcall vSpDrawCursor(
   __int64 v58; // rdx
   __int64 v59; // rcx
   struct _RECTL *v60; // [rsp+48h] [rbp-31h]
-  Gre::Base *v61; // [rsp+78h] [rbp-1h] BYREF
+  struct _XLATEOBJ *v61; // [rsp+78h] [rbp-1h] BYREF
   _QWORD v62[9]; // [rsp+80h] [rbp+7h] BYREF
-  __int64 v63; // [rsp+D8h] [rbp+5Fh] BYREF
+  struct _POINTL v63; // [rsp+D8h] [rbp+5Fh] BYREF
   struct _POINTL *v64; // [rsp+E0h] [rbp+67h]
   struct _RECTL *v65; // [rsp+F0h] [rbp+77h]
 
@@ -98,7 +98,7 @@ void __fastcall vSpDrawCursor(
                           0) )
     {
 LABEL_58:
-      EXLATEOBJ::vAltUnlock(&v61);
+      EXLATEOBJ::vAltUnlock((Gre::Base **)&v61);
       return;
     }
     p_pvScan0 = 0LL;
@@ -123,7 +123,7 @@ LABEL_58:
         GreLockDisplayDevice(*(_QWORD *)(v12 - 24 + 48));
       }
     }
-    v15 = *((_QWORD *)a1 + 15);
+    v15 = (struct _SURFOBJ *)*((_QWORD *)a1 + 15);
     if ( a3->iType == 1 )
     {
       if ( bAllowShareAccess(a3)
@@ -160,25 +160,39 @@ LABEL_28:
     v35 = a5;
     v60 = a4;
     v36 = v61;
-    OffBitBlt(v26, v64, a3, v62, v15, 0LL, 0LL, v61, v60, a5, 0LL, 0LL, 0LL, 34952);
+    OffBitBlt(
+      (__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int))v26,
+      (int *)v64,
+      a3,
+      v62,
+      v15,
+      0LL,
+      0LL,
+      v61,
+      &v60->left,
+      a5,
+      0LL,
+      0LL,
+      0LL,
+      0x8888u);
     if ( v13 )
     {
       GreUnlockDisplayDevice(*(_QWORD *)(v13 + 48));
     }
     v37 = *((_QWORD *)a1 + 16);
-    LODWORD(v63) = v35->x;
+    v63.x = v35->x;
     if ( v37 )
     {
-      v38 = (char *)a1 + 136;
-      HIDWORD(v63) = v35->y;
+      v38 = (_DWORD *)((char *)a1 + 136);
+      v63.y = v35->y;
       v36 = 0LL;
       v39 = 0LL;
     }
     else
     {
       v37 = *((_QWORD *)a1 + 15);
-      v38 = (char *)v62;
-      HIDWORD(v63) = v35->y + (*(int *)(v37 + 36) >> 1);
+      v38 = v62;
+      v63.y = v35->y + (*(int *)(v37 + 36) >> 1);
       v39 = 0LL;
       if ( !v37 )
       {
@@ -197,7 +211,21 @@ LABEL_37:
           {
             v51 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4))(*((_QWORD *)GreGetCurrentThread(v50, v49) + 34) + 72LL);
 LABEL_54:
-            OffBitBlt(v51, v64, a3, v38, v37, 0LL, 0LL, v36, v65, &v63, 0LL, 0LL, 0LL, 26214);
+            OffBitBlt(
+              (__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int))v51,
+              (int *)v64,
+              a3,
+              v38,
+              (struct _SURFOBJ *)v37,
+              0LL,
+              0LL,
+              v36,
+              &v65->left,
+              &v63,
+              0LL,
+              0LL,
+              0LL,
+              0x6666u);
             if ( v39 )
             {
               GreUnlockDisplayDevice(*(_QWORD *)(v39 + 48));

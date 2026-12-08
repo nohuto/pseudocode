@@ -49,7 +49,7 @@ __int64 __fastcall MiWalkLeap(__int64 a1, unsigned __int64 a2, int a3)
     }
   }
   v8 = (_DWORD *)&KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[4].StaticBitmap[8] + 1;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(v8);
     v9 = *v8 & 0x7FFFFFFF;

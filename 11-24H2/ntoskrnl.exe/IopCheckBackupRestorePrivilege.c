@@ -11,24 +11,24 @@
  *     SepPrivilegeCheck
  */
 
-void __fastcall IopCheckBackupRestorePrivilege(__int64 a1, _DWORD *a2, char a3, int a4)
+void __fastcall IopCheckBackupRestorePrivilege(struct _ACCESS_STATE *a1, _DWORD *a2, char a3, int a4)
 {
   char v5; // dl
-  int v7; // ecx
+  ULONG Flags; // ecx
   char v8; // r14
-  int v9; // ebp
+  ACCESS_MASK RemainingDesiredAccess; // ebp
   unsigned int v10; // r15d
   unsigned int v11; // r10d
   unsigned int v12; // edi
   unsigned int v13; // edi
-  __int64 v14; // rcx
+  PACCESS_TOKEN ClientToken; // rcx
   char v15; // al
-  PVOID *v16; // r13
+  PVOID *AuxData; // r13
   _DWORD *v17; // r14
   int v18; // ecx
   __int64 v19; // rcx
   int v20; // edi
-  __int64 v21; // rcx
+  PACCESS_TOKEN PrimaryToken; // rcx
   PVOID *v22; // r14
   _DWORD *v23; // rsi
   int v24; // ecx
@@ -51,28 +51,28 @@ void __fastcall IopCheckBackupRestorePrivilege(__int64 a1, _DWORD *a2, char a3, 
 
   v36 = a3;
   v5 = 0;
-  v7 = *(_DWORD *)(a1 + 12);
+  Flags = a1->Flags;
   v8 = 0;
-  if ( (v7 & 0x100) != 0 || (*a2 & 0x4000) == 0 )
+  if ( (Flags & 0x100) != 0 || (*a2 & 0x4000) == 0 )
   {
     return;
   }
-  *(_DWORD *)(a1 + 12) = v7 | 0x100;
-  v9 = *(_DWORD *)(a1 + 16) | 0x11F01BF;
+  a1->Flags = Flags | 0x100;
+  RemainingDesiredAccess = a1->RemainingDesiredAccess | 0x11F01BF;
   v10 = 1;
-  if ( (*(_DWORD *)(a1 + 16) & 0x2000000) == 0 )
+  if ( (a1->RemainingDesiredAccess & 0x2000000) == 0 )
   {
-    v9 = *(_DWORD *)(a1 + 16);
+    RemainingDesiredAccess = a1->RemainingDesiredAccess;
   }
   v11 = 0;
   if ( ((a4 - 1) & 0xFFFFFFF9) != 0 || a4 == 7 )
   {
     v5 = 1;
-    v12 = v9;
+    v12 = RemainingDesiredAccess;
     goto LABEL_20;
   }
-  v12 = v9;
-  if ( (v9 & 0x11200A9) != 0 )
+  v12 = RemainingDesiredAccess;
+  if ( (RemainingDesiredAccess & 0x11200A9) != 0 )
   {
     v13 = 1;
     Src = SeBackupPrivilege;
@@ -81,31 +81,31 @@ void __fastcall IopCheckBackupRestorePrivilege(__int64 a1, _DWORD *a2, char a3, 
     v40 = 0;
     if ( a3 )
     {
-      v14 = *(_QWORD *)(a1 + 32);
-      if ( v14 )
+      ClientToken = a1->SubjectSecurityContext.ClientToken;
+      if ( ClientToken )
       {
-        if ( *(int *)(a1 + 40) < 2 )
+        if ( a1->SubjectSecurityContext.ImpersonationLevel < SecurityImpersonation )
         {
-          v12 = v9;
+          v12 = RemainingDesiredAccess;
           goto LABEL_20;
         }
       }
       else
       {
-        v14 = *(_QWORD *)(a1 + 48);
+        ClientToken = a1->SubjectSecurityContext.PrimaryToken;
       }
-      v15 = SepPrivilegeCheck(v14, (__int64)&Src, 1u, 1, a3);
+      v15 = SepPrivilegeCheck((__int64)ClientToken, (__int64)&Src, 1u, 1, a3);
       v11 = 0;
-      v12 = v9;
+      v12 = RemainingDesiredAccess;
       if ( !v15 )
       {
         goto LABEL_19;
       }
       v13 = v37;
     }
-    v16 = *(PVOID **)(a1 + 72);
-    v17 = *v16;
-    v18 = *(_DWORD *)*v16;
+    AuxData = (PVOID *)a1->AuxData;
+    v17 = *AuxData;
+    v18 = *(_DWORD *)*AuxData;
     if ( v18 + v13 > 3 )
     {
       if ( v17 )
@@ -126,8 +126,8 @@ void __fastcall IopCheckBackupRestorePrivilege(__int64 a1, _DWORD *a2, char a3, 
       Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v25 + 12 * v13 + 8, 'rPeS');
       if ( Pool2 )
       {
-        v27 = *v16;
-        if ( *v16 )
+        v27 = *AuxData;
+        if ( *AuxData )
         {
           if ( *v27 )
           {
@@ -144,12 +144,12 @@ void __fastcall IopCheckBackupRestorePrivilege(__int64 a1, _DWORD *a2, char a3, 
         }
         memmove(Pool2, v27, v28);
         SepConcatenatePrivileges(Pool2, v29, &v37);
-        if ( *(_BYTE *)(a1 + 11) )
+        if ( a1->PrivilegesAllocated )
         {
-          ExFreePoolWithTag(*v16, 0);
+          ExFreePoolWithTag(*AuxData, 0);
         }
-        *v16 = Pool2;
-        *(_BYTE *)(a1 + 11) = 1;
+        *AuxData = Pool2;
+        a1->PrivilegesAllocated = 1;
       }
     }
     else
@@ -172,10 +172,10 @@ void __fastcall IopCheckBackupRestorePrivilege(__int64 a1, _DWORD *a2, char a3, 
       memmove((char *)v17 + v19, &Src, 12 * v13);
       *v17 += v13;
     }
-    *(_DWORD *)(a1 + 20) |= v9 & 0x11200A9;
-    *(_DWORD *)(a1 + 16) &= 0xFEEDFF56;
-    v12 = v9 & 0xFEEDFF56;
-    *(_DWORD *)(a1 + 12) |= 2u;
+    a1->PreviouslyGrantedAccess |= RemainingDesiredAccess & 0x11200A9;
+    a1->RemainingDesiredAccess &= 0xFEEDFF56;
+    v12 = RemainingDesiredAccess & 0xFEEDFF56;
+    a1->Flags |= 2u;
     v8 = 1;
     v11 = 0;
 LABEL_19:
@@ -196,10 +196,10 @@ LABEL_20:
   {
     goto LABEL_30;
   }
-  v21 = *(_QWORD *)(a1 + 32);
-  if ( v21 )
+  PrimaryToken = a1->SubjectSecurityContext.ClientToken;
+  if ( PrimaryToken )
   {
-    if ( *(int *)(a1 + 40) < 2 )
+    if ( a1->SubjectSecurityContext.ImpersonationLevel < SecurityImpersonation )
     {
 LABEL_22:
       if ( !v8 )
@@ -211,16 +211,16 @@ LABEL_22:
   }
   else
   {
-    v21 = *(_QWORD *)(a1 + 48);
+    PrimaryToken = a1->SubjectSecurityContext.PrimaryToken;
   }
-  if ( !SepPrivilegeCheck(v21, (__int64)&Src, 1u, 1, a3) )
+  if ( !SepPrivilegeCheck((__int64)PrimaryToken, (__int64)&Src, 1u, 1, a3) )
   {
     goto LABEL_22;
   }
   v10 = v37;
   v11 = 0;
 LABEL_30:
-  v22 = *(PVOID **)(a1 + 72);
+  v22 = (PVOID *)a1->AuxData;
   v23 = *v22;
   v24 = *(_DWORD *)*v22;
   if ( v24 + v10 <= 3 )
@@ -267,9 +267,9 @@ LABEL_30:
   if ( !v32 )
   {
 LABEL_35:
-    *(_DWORD *)(a1 + 20) |= v20;
-    *(_DWORD *)(a1 + 16) &= 0xFEE0FEE9;
-    *(_DWORD *)(a1 + 12) |= 4u;
+    a1->PreviouslyGrantedAccess |= v20;
+    a1->RemainingDesiredAccess &= 0xFEE0FEE9;
+    a1->Flags |= 4u;
     return;
   }
   v33 = *v22;
@@ -290,13 +290,13 @@ LABEL_35:
   }
   memmove(v32, v33, v34);
   SepConcatenatePrivileges(v32, v35, &v37);
-  if ( *(_BYTE *)(a1 + 11) )
+  if ( a1->PrivilegesAllocated )
   {
     ExFreePoolWithTag(*v22, 0);
   }
   *v22 = v32;
-  *(_DWORD *)(a1 + 20) |= v20;
-  *(_DWORD *)(a1 + 16) &= 0xFEE0FEE9;
-  *(_DWORD *)(a1 + 12) |= 4u;
-  *(_BYTE *)(a1 + 11) = 1;
+  a1->PreviouslyGrantedAccess |= v20;
+  a1->RemainingDesiredAccess &= 0xFEE0FEE9;
+  a1->Flags |= 4u;
+  a1->PrivilegesAllocated = 1;
 }

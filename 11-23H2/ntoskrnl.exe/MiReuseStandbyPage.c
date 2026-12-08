@@ -28,7 +28,7 @@ _BOOL8 __fastcall MiReuseStandbyPage(ULONG_PTR BugCheckParameter2)
   *(_BYTE *)(BugCheckParameter2 + 34) = v5 & 0xC7;
   *(_BYTE *)(BugCheckParameter2 + 35) = v4 & 0xDF;
   *(_QWORD *)(BugCheckParameter2 + 16) = ZeroPte;
-  MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(BugCheckParameter2 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(BugCheckParameter2 + 16));
   *(_QWORD *)BugCheckParameter2 = 0LL;
   return (v2 & 3) == 0;
 }

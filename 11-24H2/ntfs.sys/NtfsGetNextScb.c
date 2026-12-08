@@ -14,7 +14,7 @@
 
 _QWORD *__fastcall NtfsGetNextScb(__int64 a1, __int64 a2, __int64 a3, char a4)
 {
-  __int64 v4; // rbx
+  _QWORD *v4; // rbx
   char v5; // si
   __int64 v7; // r14
   _QWORD *v8; // rdi
@@ -340,7 +340,7 @@ LABEL_76:
 LABEL_24:
       if ( v7 == a3 )
       {
-        return (_QWORD *)v4;
+        return v4;
       }
       NtfsAcquireResourceExclusive(v19, *(_QWORD *)(v7 + 184), 1u);
       v13 = *(_QWORD *)(v7 + 184);
@@ -357,5 +357,5 @@ LABEL_68:
       v15 = 0LL;
     }
   }
-  return (_QWORD *)v4;
+  return v4;
 }

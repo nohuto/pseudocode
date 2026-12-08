@@ -796,7 +796,7 @@ LABEL_138:
     }
     else
     {
-      *(_OWORD *)(v89 + 64) = NullGuid;
+      *(GUID *)(v89 + 64) = NullGuid;
     }
     v181 = (_QWORD *)(v89 + 16);
     *(_QWORD *)(v89 + 16) = v161;

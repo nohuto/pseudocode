@@ -33,9 +33,9 @@ __int64 __fastcall NtfsFinishBuffers(
         unsigned int a6,
         __int64 a7)
 {
-  __int64 WorkSpace; // rbx
+  __int64 v11; // rbx
   __int64 v12; // rcx
-  UCHAR *v13; // r15
+  UCHAR *PoolWithTag; // r15
   char v14; // r15
   _QWORD *v15; // rbx
   _QWORD *v16; // rax
@@ -73,7 +73,7 @@ __int64 __fastcall NtfsFinishBuffers(
   int v48; // ecx
   size_t v49; // r8
   size_t v50; // r8
-  PVOID PoolWithTag; // rax
+  PVOID v51; // rax
   unsigned int v52; // eax
   unsigned int v53; // eax
   ULONG v54; // ecx
@@ -97,70 +97,71 @@ __int64 __fastcall NtfsFinishBuffers(
   char v73; // [rsp+50h] [rbp-1B8h]
   char v74; // [rsp+51h] [rbp-1B7h]
   char v75; // [rsp+52h] [rbp-1B6h]
-  NTSTATUS v76; // [rsp+54h] [rbp-1B4h]
+  NTSTATUS CompressionWorkSpaceSize; // [rsp+54h] [rbp-1B4h]
   unsigned int v77; // [rsp+54h] [rbp-1B4h]
   unsigned int v78; // [rsp+54h] [rbp-1B4h]
   unsigned int v79; // [rsp+54h] [rbp-1B4h]
   ULONG UncompressedBufferSize; // [rsp+58h] [rbp-1B0h]
-  signed int CompressionWorkSpaceSize; // [rsp+5Ch] [rbp-1ACh]
+  signed int v81; // [rsp+5Ch] [rbp-1ACh]
   unsigned int v82; // [rsp+60h] [rbp-1A8h]
-  _DWORD *Src; // [rsp+68h] [rbp-1A0h]
-  UCHAR *v84; // [rsp+70h] [rbp-198h]
+  UCHAR *Srca; // [rsp+68h] [rbp-1A0h]
+  UCHAR *Srcb; // [rsp+68h] [rbp-1A0h]
+  _DWORD *Srcc; // [rsp+68h] [rbp-1A0h]
+  UCHAR *v87; // [rsp+70h] [rbp-198h]
   ULONG UncompressedFragmentSize; // [rsp+78h] [rbp-190h]
-  ULONG v86; // [rsp+7Ch] [rbp-18Ch]
-  unsigned int v87; // [rsp+80h] [rbp-188h]
+  ULONG v89; // [rsp+7Ch] [rbp-18Ch]
+  unsigned int v90; // [rsp+80h] [rbp-188h]
   ULONG FinalUncompressedSize[2]; // [rsp+88h] [rbp-180h] BYREF
   PMDL MemoryDescriptorList; // [rsp+90h] [rbp-178h]
-  void *v90; // [rsp+98h] [rbp-170h]
-  ULONG v91; // [rsp+A0h] [rbp-168h]
+  void *v93; // [rsp+98h] [rbp-170h]
+  ULONG v94; // [rsp+A0h] [rbp-168h]
   ULONG FragmentOffset; // [rsp+A4h] [rbp-164h]
-  ULONG v93; // [rsp+A8h] [rbp-160h] BYREF
+  ULONG v96; // [rsp+A8h] [rbp-160h] BYREF
   ULONG CompressFragmentWorkSpaceSize; // [rsp+ACh] [rbp-15Ch] BYREF
-  __int64 v95; // [rsp+B0h] [rbp-158h] BYREF
-  ULONG v96; // [rsp+B8h] [rbp-150h] BYREF
-  LONGLONG v97; // [rsp+C0h] [rbp-148h] BYREF
-  _WORD *v98; // [rsp+C8h] [rbp-140h]
-  __int64 v99; // [rsp+D0h] [rbp-138h]
-  __int64 v100; // [rsp+D8h] [rbp-130h]
-  ULONG v101; // [rsp+E0h] [rbp-128h] BYREF
+  __int64 v98; // [rsp+B0h] [rbp-158h] BYREF
+  ULONG v99; // [rsp+B8h] [rbp-150h] BYREF
+  LONGLONG v100; // [rsp+C0h] [rbp-148h] BYREF
+  _WORD *v101; // [rsp+C8h] [rbp-140h]
+  __int64 v102; // [rsp+D0h] [rbp-138h]
+  __int64 v103; // [rsp+D8h] [rbp-130h]
+  ULONG v104; // [rsp+E0h] [rbp-128h] BYREF
   ULONG CompressBufferWorkSpaceSize[3]; // [rsp+E4h] [rbp-124h] BYREF
-  LONGLONG v103; // [rsp+F0h] [rbp-118h]
-  __int64 v104; // [rsp+F8h] [rbp-110h] BYREF
-  _BYTE *v105; // [rsp+100h] [rbp-108h]
-  LONGLONG v106; // [rsp+108h] [rbp-100h]
-  _MDL *v107; // [rsp+110h] [rbp-F8h]
-  __int64 v108; // [rsp+118h] [rbp-F0h]
-  __int64 v109; // [rsp+120h] [rbp-E8h]
-  __int64 v110; // [rsp+128h] [rbp-E0h]
-  __int64 v111; // [rsp+130h] [rbp-D8h]
-  __int64 v112; // [rsp+138h] [rbp-D0h]
-  LONGLONG v113; // [rsp+140h] [rbp-C8h]
-  __int64 v114; // [rsp+148h] [rbp-C0h]
-  __int64 v115; // [rsp+150h] [rbp-B8h]
-  __int64 v116; // [rsp+158h] [rbp-B0h]
-  __int64 v117; // [rsp+160h] [rbp-A8h]
-  __int64 v118; // [rsp+168h] [rbp-A0h]
-  PMDL *v119; // [rsp+170h] [rbp-98h]
-  _BYTE v120[64]; // [rsp+180h] [rbp-88h] BYREF
+  LONGLONG v106; // [rsp+F0h] [rbp-118h]
+  __int64 v107; // [rsp+F8h] [rbp-110h] BYREF
+  _BYTE *v108; // [rsp+100h] [rbp-108h]
+  __int64 v109; // [rsp+108h] [rbp-100h]
+  _MDL *v110; // [rsp+110h] [rbp-F8h]
+  __int64 v111; // [rsp+118h] [rbp-F0h]
+  __int64 v112; // [rsp+120h] [rbp-E8h]
+  __int64 v113; // [rsp+128h] [rbp-E0h]
+  __int64 v114; // [rsp+130h] [rbp-D8h]
+  __int64 v115; // [rsp+138h] [rbp-D0h]
+  LONGLONG v116; // [rsp+140h] [rbp-C8h]
+  __int64 v117; // [rsp+148h] [rbp-C0h]
+  __int64 v118; // [rsp+150h] [rbp-B8h]
+  __int64 v119; // [rsp+158h] [rbp-B0h]
+  __int64 v120; // [rsp+160h] [rbp-A8h]
+  __int64 v121; // [rsp+168h] [rbp-A0h]
+  PMDL *v122; // [rsp+170h] [rbp-98h]
+  _BYTE v123[64]; // [rsp+180h] [rbp-88h] BYREF
 
-  Src = (_DWORD *)a2;
-  v116 = a1;
-  v117 = a2;
-  v118 = a3;
-  v108 = a7;
+  v119 = a1;
+  v120 = a2;
+  v121 = a3;
   v111 = a7;
-  WorkSpace = 0LL;
-  v97 = 0LL;
-  v104 = 0LL;
+  v114 = a7;
+  v11 = 0LL;
+  v100 = 0LL;
+  v107 = 0LL;
   *(_QWORD *)FinalUncompressedSize = 0LL;
-  v95 = 0LL;
-  CompressionWorkSpaceSize = 0;
+  v98 = 0LL;
+  v81 = 0;
   v12 = *(_QWORD *)(a3 + 192);
-  v100 = v12;
-  v114 = v12;
+  v103 = v12;
+  v117 = v12;
   v74 = 0;
-  v13 = 0LL;
-  v84 = 0LL;
+  PoolWithTag = 0LL;
+  v87 = 0LL;
   if ( *(_BYTE *)(a1 + 28) != 3 )
   {
     if ( !*(_BYTE *)(a7 + 105) )
@@ -181,90 +182,86 @@ __int64 __fastcall NtfsFinishBuffers(
     {
       if ( v71 <= v70 )
       {
-        goto LABEL_183;
+        goto LABEL_182;
       }
-      CompressionWorkSpaceSize = NtfsPersistDelayedAllocation(
-                                   (_LIST_ENTRY *)a1,
-                                   v70 >> *(_BYTE *)(v12 + 488),
-                                   (v71 >> *(_BYTE *)(v12 + 488)) - 1,
-                                   0,
-                                   *(LONGLONG *)CompressedBufferSize);
-      if ( CompressionWorkSpaceSize < 0 )
+      v81 = NtfsPersistDelayedAllocation(
+              (_LIST_ENTRY *)a1,
+              v70 >> *(_BYTE *)(v12 + 488),
+              (v71 >> *(_BYTE *)(v12 + 488)) - 1,
+              0,
+              *(LONGLONG *)CompressedBufferSize);
+      if ( v81 < 0 )
       {
         if ( NtfsStatusDebugFlags
-          && (unsigned int)CompressionWorkSpaceSize < 0xFFFFFFED
-          && CompressionWorkSpaceSize != -1073741802
-          && CompressionWorkSpaceSize != -1073741807
-          && (unsigned int)(CompressionWorkSpaceSize + 2147483643) > 1
-          && CompressionWorkSpaceSize != -1073741608 )
+          && (unsigned int)v81 < 0xFFFFFFED
+          && v81 != -1073741802
+          && v81 != -1073741807
+          && (unsigned int)(v81 + 2147483643) > 1
+          && v81 != -1073741608 )
         {
-          NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, CompressionWorkSpaceSize, 0xC2171u);
+          NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v81, 0xC2171u);
         }
-        NtfsRaiseStatusInternal(a1, CompressionWorkSpaceSize, 0, 0, 794993LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v81, 0LL, 0LL, 794993LL);
       }
       if ( *(_DWORD *)(a1 + 24) )
       {
         if ( *(_BYTE *)(a3 + 460) )
         {
-          if ( (*(_DWORD *)(v100 + 24) & 0x8000000) != 0 && !NtfsReserveClusters(a1, a3, a4, a5, 1) )
+          if ( (*(_DWORD *)(v103 + 24) & 0x8000000) != 0 && !NtfsReserveClusters(a1, a3, a4, a5, 1) )
           {
             NtfsAllocateDiskFullContext(a1, a5, 0x274000C218ALL);
             if ( NtfsStatusDebugFlags )
             {
               NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0xC218Bu);
             }
-            NtfsRaiseStatusInternal(a1, -1073741697, 0, 0, 795019LL);
-            __debugbreak();
+            NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000007F, 0LL, 0LL, 795019LL);
           }
-          WorkSpace = v71;
+          v11 = v71;
         }
         v67 = 1;
-        goto LABEL_183;
+        goto LABEL_182;
       }
     }
     else
     {
-      CompressionWorkSpaceSize = NtfsPersistDelayedAllocation(
-                                   (_LIST_ENTRY *)a1,
-                                   v70 >> *(_BYTE *)(v12 + 488),
-                                   ((v69 & (a5 + a4 + v68 - 1)) >> *(_BYTE *)(v12 + 488)) - 1,
-                                   0,
-                                   *(LONGLONG *)CompressedBufferSize);
-      if ( CompressionWorkSpaceSize < 0 )
+      v81 = NtfsPersistDelayedAllocation(
+              (_LIST_ENTRY *)a1,
+              v70 >> *(_BYTE *)(v12 + 488),
+              ((v69 & (a5 + a4 + v68 - 1)) >> *(_BYTE *)(v12 + 488)) - 1,
+              0,
+              *(LONGLONG *)CompressedBufferSize);
+      if ( v81 < 0 )
       {
         if ( NtfsStatusDebugFlags
-          && (unsigned int)CompressionWorkSpaceSize < 0xFFFFFFED
-          && CompressionWorkSpaceSize != -1073741802
-          && CompressionWorkSpaceSize != -1073741807
-          && (unsigned int)(CompressionWorkSpaceSize + 2147483643) > 1
-          && CompressionWorkSpaceSize != -1073741608 )
+          && (unsigned int)v81 < 0xFFFFFFED
+          && v81 != -1073741802
+          && v81 != -1073741807
+          && (unsigned int)(v81 + 2147483643) > 1
+          && v81 != -1073741608 )
         {
-          NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, CompressionWorkSpaceSize, 0xC2137u);
+          NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v81, 0xC2137u);
         }
-        NtfsRaiseStatusInternal(a1, CompressionWorkSpaceSize, 0, 0, 794935LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v81, 0LL, 0LL, 794935LL);
       }
       if ( *(_DWORD *)(a1 + 24) && *(_BYTE *)(a3 + 460) )
       {
-        if ( (*(_DWORD *)(v100 + 24) & 0x8000000) != 0 && !NtfsReserveClusters(a1, a3, a4, a5, 1) )
+        if ( (*(_DWORD *)(v103 + 24) & 0x8000000) != 0 && !NtfsReserveClusters(a1, a3, a4, a5, 1) )
         {
           NtfsAllocateDiskFullContext(a1, a5, 0x273000C2153LL);
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0xC2154u);
           }
-          NtfsRaiseStatusInternal(a1, -1073741697, 0, 0, 794964LL);
-          __debugbreak();
+          NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000007F, 0LL, 0LL, 794964LL);
         }
-        WorkSpace = a4 + a5;
+        v11 = a4 + a5;
       }
     }
     v67 = 0;
-LABEL_183:
-    if ( WorkSpace > *(_QWORD *)(a3 + 464) )
+LABEL_182:
+    if ( v11 > *(_QWORD *)(a3 + 464) )
     {
-      *(_QWORD *)(a3 + 464) = WorkSpace;
+      *(_QWORD *)(a3 + 464) = v11;
     }
     if ( v67 )
     {
@@ -319,544 +316,536 @@ LABEL_10:
           v17[1] = v18;
           v16[1] = v17;
           *v18 = v17;
-          NtfsDeallocateCompressionBuffer(a1, a2, a7, 1);
+          NtfsDeallocateCompressionBuffer(a1, (_IRP *)a2, a7, 1);
           NtfsReleaseFcbEx(a1, *(_QWORD *)(a3 + 184), 0);
           *(_BYTE *)(a7 + 107) = 0;
         }
       }
       *(_BYTE *)(a7 + 109) = 0;
     }
-    return (unsigned int)CompressionWorkSpaceSize;
+    return (unsigned int)v81;
   }
   if ( *(_QWORD *)(a3 + 504) && *(int *)(a3 + 200) >= 0 && *(_DWORD *)(a3 + 256) == 128 && qword_140099A00 )
   {
     NtfsDecryptBuffers(v12, a2, a3, a4, a6, a7);
-    v12 = v100;
+    v12 = v103;
   }
-  v98 = (_WORD *)(a3 + 460);
-  if ( !*(_BYTE *)(a3 + 460) )
+  v101 = (_WORD *)(a3 + 460);
+  if ( *(_BYTE *)(a3 + 460) )
   {
-    return 0LL;
-  }
-  if ( *(_DWORD *)(a7 + 68) )
-  {
-    goto LABEL_168;
-  }
-  v24 = *(_DWORD *)(a3 + 452);
-  v91 = v24;
-  CompressBufferWorkSpaceSize[2] = v24;
-  v25 = *(unsigned int *)(v12 + 480);
-  v105 = (_BYTE *)(v12 + 488);
-  v26 = *(_DWORD *)(v12 + 488);
-  v93 = ((unsigned int)v25 + v24) >> v26;
-  v87 = 0;
-  v82 = 0;
-  CompressionWorkSpaceSize = 0;
-  v119 = (PMDL *)(a7 + 48);
-  v27 = *(_MDL **)(a7 + 48);
-  MemoryDescriptorList = v27;
-  if ( !v27 )
-  {
-    v27 = *(_MDL **)(a2 + 8);
+    if ( *(_DWORD *)(a7 + 68) )
+    {
+LABEL_167:
+      KeFlushIoBuffers(*(PMDL *)(a7 + 48), 1u, 0);
+      return (unsigned int)v81;
+    }
+    v24 = *(_DWORD *)(a3 + 452);
+    v94 = v24;
+    CompressBufferWorkSpaceSize[2] = v24;
+    v25 = *(unsigned int *)(v12 + 480);
+    v108 = (_BYTE *)(v12 + 488);
+    v26 = *(_DWORD *)(v12 + 488);
+    v96 = ((unsigned int)v25 + v24) >> v26;
+    v90 = 0;
+    v82 = 0;
+    v81 = 0;
+    v122 = (PMDL *)(a7 + 48);
+    v27 = *(_MDL **)(a7 + 48);
     MemoryDescriptorList = v27;
-  }
-  v107 = v27;
-  CompressFragmentWorkSpaceSize = v24 - 1;
-  FragmentOffset = (v24 - 1) & a4;
-  v28 = (a4 + v25 - FragmentOffset) >> v26;
-  if ( (unsigned __int8)NtfsLookupAllocation(a1, a3, v28, &v97, &v95) )
-  {
-    v29 = v97;
-  }
-  else
-  {
-    v29 = -1LL;
-    v97 = -1LL;
-  }
-  v30 = v95;
-  if ( v95 >= 0x7FFFFFFFFFFFFFFFLL - v28 )
-  {
-    v75 = 0;
-    goto LABEL_188;
-  }
-  v75 = 1;
-  if ( v29 == -1 )
-  {
-LABEL_188:
-    v30 = 0LL;
-    v95 = 0LL;
-  }
-  v103 = v30 + v28;
-  v31 = a5;
-  v106 = (-v91 & (a5 + a4 + (int)CompressFragmentWorkSpaceSize)) >> *v105;
-  v109 = v93;
-  v110 = v93;
-  v99 = v93;
-  v32 = (__int64)Src;
-  while ( v31 )
-  {
-    v33 = (char *)NtfsMapCompressionContext(a7, v32);
-    v90 = v33;
-    v34 = v99;
-    if ( v33 )
+    if ( !v27 )
     {
-      v90 = &v33[*(unsigned int *)(a7 + 64)];
-      v34 = v109;
-      v99 = v109;
+      v27 = *(_MDL **)(a2 + 8);
+      MemoryDescriptorList = v27;
     }
-    v35 = v104;
-    v36 = v103;
-    v37 = v75;
-LABEL_29:
-    while ( v37 && v95 < v34 && v95 + v28 == v36 )
+    v110 = v27;
+    CompressFragmentWorkSpaceSize = v24 - 1;
+    FragmentOffset = (v24 - 1) & a4;
+    v28 = (a4 + v25 - FragmentOffset) >> v26;
+    if ( (unsigned __int8)NtfsLookupAllocation(a1, a3, v28, &v100, &v98) )
     {
-      v95 += v35;
-      while ( 1 )
-      {
-        v36 += v35;
-        v103 = v36;
-        if ( v36 >= v106 )
-        {
-          v37 = 1;
-          v75 = 1;
-LABEL_171:
-          v34 = v110;
-          v99 = v110;
-          goto LABEL_29;
-        }
-        if ( (unsigned __int8)NtfsLookupAllocation(a1, a3, v36, &v97, &v104) )
-        {
-          v38 = v97;
-        }
-        else
-        {
-          v38 = -1LL;
-          v97 = -1LL;
-        }
-        v36 = v103;
-        v35 = v104;
-        if ( v104 >= 0x7FFFFFFFFFFFFFFFLL - v103 )
-        {
-          break;
-        }
-        v37 = 1;
-        v75 = 1;
-        if ( v38 != -1 )
-        {
-          goto LABEL_171;
-        }
-      }
-      v37 = 0;
-      v75 = 0;
-      v34 = v110;
-      v99 = v110;
-    }
-    v115 = v34;
-    if ( v95 >= v34 )
-    {
-      v40 = v91;
-      v39 = v91;
-      v86 = v91;
-      v95 -= v34;
+      v29 = v100;
     }
     else
     {
-      v39 = (_DWORD)v95 << *(_DWORD *)v105;
-      v86 = v39;
-      v95 = WorkSpace;
-      v40 = v91;
+      v29 = -1LL;
+      v100 = -1LL;
     }
-    v28 += v34;
-    v113 = v28;
-    v41 = v40 - FragmentOffset;
-    if ( v40 - FragmentOffset > a5 )
+    v30 = v98;
+    if ( v98 >= 0x7FFFFFFFFFFFFFFFLL - v28 )
     {
-      v41 = a5;
+      v75 = 0;
     }
-    UncompressedBufferSize = v41;
-    v73 = 0;
-    if ( !v39 )
+    else
     {
-      NtfsFillMdl(a1, (__int64)MemoryDescriptorList, v41, *(_DWORD *)(a7 + 64) + v82, 0);
-      goto LABEL_161;
-    }
-    if ( v39 == v40 )
-    {
-      NtfsCopyIntoMdl(
-        a1,
-        (__int64)MemoryDescriptorList,
-        v41,
-        *(_DWORD *)(a7 + 64) + v82,
-        (char *)(*(_QWORD *)(a7 + 32) + v87 + FragmentOffset));
-      goto LABEL_161;
-    }
-    if ( !v90 )
-    {
-      memset(v120, 0, sizeof(v120));
-      UncompressedFragmentSize = UncompressedBufferSize;
-      v96 = WorkSpace;
-      *(_QWORD *)FinalUncompressedSize = WorkSpace;
-      *(_QWORD *)v120 = WorkSpace;
-      *(_DWORD *)&v120[8] = 64;
-      *(_QWORD *)&v120[32] = WorkSpace;
-      *(_QWORD *)&v120[40] = 0x2000LL;
-      if ( !*(_QWORD *)(a7 + 96) )
+      v75 = 1;
+      if ( v29 != -1 )
       {
-        v101 = WorkSpace;
-        v93 = WorkSpace;
-        CompressionWorkSpaceSize = RtlGetCompressionWorkSpaceSize((unsigned __int8)*v98 + 1, &v101, &v93);
-        v78 = CompressionWorkSpaceSize;
-        if ( CompressionWorkSpaceSize < 0 )
+        goto LABEL_24;
+      }
+    }
+    v30 = 0LL;
+    v98 = 0LL;
+LABEL_24:
+    v106 = v30 + v28;
+    v31 = a5;
+    v109 = (-v94 & (a5 + a4 + (int)CompressFragmentWorkSpaceSize)) >> *v108;
+    v112 = v96;
+    v113 = v96;
+    v102 = v96;
+    v32 = a2;
+    while ( v31 )
+    {
+      v33 = (char *)NtfsMapCompressionContext(a7, v32);
+      v93 = v33;
+      v34 = v102;
+      if ( v33 )
+      {
+        v93 = &v33[*(unsigned int *)(a7 + 64)];
+        v34 = v112;
+        v102 = v112;
+      }
+      v35 = v107;
+      v36 = v106;
+      v37 = v75;
+LABEL_29:
+      while ( v37 && v98 < v34 && v98 + v28 == v36 )
+      {
+        v98 += v35;
+        while ( 1 )
         {
-          WorkSpace = (unsigned int)CompressionWorkSpaceSize;
-          if ( NtfsStatusDebugFlags
-            && (unsigned int)CompressionWorkSpaceSize < 0xFFFFFFED
-            && CompressionWorkSpaceSize != -1073741802
-            && CompressionWorkSpaceSize != -1073741807
-            && (unsigned int)(CompressionWorkSpaceSize + 2147483643) > 1
-            && CompressionWorkSpaceSize != -1073741608 )
+          v36 += v35;
+          v106 = v36;
+          if ( v36 >= v109 )
           {
-            NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, CompressionWorkSpaceSize, 0xC1EFBu);
+            v37 = 1;
+            v75 = 1;
+LABEL_170:
+            v34 = v113;
+            v102 = v113;
+            goto LABEL_29;
           }
-          v47 = NtfsRaiseStatusInternal(a1, CompressionWorkSpaceSize, 0, 0, 794363LL);
-          while ( 1 )
+          if ( (unsigned __int8)NtfsLookupAllocation(a1, a3, v36, &v100, &v107) )
           {
-            if ( v73 )
+            v38 = v100;
+          }
+          else
+          {
+            v38 = -1LL;
+            v100 = -1LL;
+          }
+          v36 = v106;
+          v35 = v107;
+          if ( v107 >= 0x7FFFFFFFFFFFFFFFLL - v106 )
+          {
+            break;
+          }
+          v37 = 1;
+          v75 = 1;
+          if ( v38 != -1 )
+          {
+            goto LABEL_170;
+          }
+        }
+        v37 = 0;
+        v75 = 0;
+        v34 = v113;
+        v102 = v113;
+      }
+      v118 = v34;
+      if ( v98 >= v34 )
+      {
+        v40 = v94;
+        v39 = v94;
+        v89 = v94;
+        v98 -= v34;
+      }
+      else
+      {
+        v39 = (_DWORD)v98 << *(_DWORD *)v108;
+        v89 = v39;
+        v98 = 0LL;
+        v40 = v94;
+      }
+      v28 += v34;
+      v116 = v28;
+      v41 = v40 - FragmentOffset;
+      if ( v40 - FragmentOffset > a5 )
+      {
+        v41 = a5;
+      }
+      UncompressedBufferSize = v41;
+      v73 = 0;
+      if ( v39 )
+      {
+        if ( v39 == v40 )
+        {
+          NtfsCopyIntoMdl(
+            a1,
+            MemoryDescriptorList,
+            v41,
+            *(_DWORD *)(a7 + 64) + v82,
+            (char *)(*(_QWORD *)(a7 + 32) + v90 + FragmentOffset));
+        }
+        else if ( v93 )
+        {
+          if ( v41 >= v40 )
+          {
+            if ( MmMdlPageContentsState(MemoryDescriptorList, MmMdlPageContentsQuery) == MmMdlPageContentsInvariant )
             {
-              goto LABEL_95;
+              v42 = (UCHAR *)v93 + v82;
             }
-            while ( 1 )
+            else
             {
-              do
+              PoolWithTag = (UCHAR *)ExAllocatePoolWithTag(NonPagedPoolNx, UncompressedBufferSize, 'DFtN');
+              v87 = PoolWithTag;
+              if ( !PoolWithTag )
               {
-                if ( v48 >= 0 )
-                {
-                  goto LABEL_56;
-                }
-                if ( NtfsStatusDebugFlags
-                  && v78 < 0xFFFFFFED
-                  && v78 != -1073741802
-                  && v78 != -1073741807
-                  && v78 + 2147483643 > 1
-                  && v78 != -1073741608 )
-                {
-                  NtfsStatusTraceAndDebugInternal(0LL, v78, 0xC2019u);
-                }
-                CompressionWorkSpaceSize = WorkSpace;
-                if ( v73 )
-                {
-LABEL_73:
-                  v13 = v84;
-                  goto LABEL_161;
-                }
-                memset(Src, 223, UncompressedBufferSize);
-                v73 = 1;
-                v13 = v84;
-                v46 = (UCHAR *)Src;
-LABEL_69:
-                v47 = RtlDecompressFragmentEx(
-                        (unsigned __int8)*v98 + 1,
-                        v46,
-                        UncompressedBufferSize,
-                        (PUCHAR)(*(_QWORD *)(a7 + 32) + v87),
-                        v86,
-                        FragmentOffset,
-                        0x1000u,
-                        FinalUncompressedSize,
-                        *(PVOID *)(a7 + 96));
-                v48 = v47;
-                CompressionWorkSpaceSize = v47;
-                v78 = v47;
+                PoolWithTag = (UCHAR *)ExAllocatePoolWithTag(
+                                         (POOL_TYPE)(PoolType | 0x10),
+                                         UncompressedBufferSize,
+                                         'DFtN');
+                v87 = PoolWithTag;
               }
-              while ( !v13 );
-              if ( v47 < 0 )
+              v42 = PoolWithTag;
+            }
+            for ( Srca = v42; ; v42 = Srca )
+            {
+              v43 = RtlDecompressBufferEx2(
+                      (unsigned __int8)*v101 + 1,
+                      v42,
+                      UncompressedBufferSize,
+                      (PUCHAR)(*(_QWORD *)(a7 + 32) + v90),
+                      v89,
+                      0x1000u,
+                      FinalUncompressedSize,
+                      0LL);
+              v44 = v43;
+              v81 = v43;
+              v77 = v43;
+              if ( PoolWithTag && (v43 >= 0 || v73) )
+              {
+                v49 = UncompressedBufferSize;
+                if ( v43 >= 0 )
+                {
+                  v49 = FinalUncompressedSize[0];
+                }
+                memmove((char *)v93 + v82, Srca, v49);
+                v44 = v81;
+              }
+              if ( v44 >= 0 )
               {
                 break;
               }
-LABEL_95:
-              v50 = UncompressedBufferSize;
-              if ( v47 >= 0 )
+              if ( NtfsStatusDebugFlags
+                && v77 < 0xFFFFFFED
+                && v77 != -1073741802
+                && v77 != -1073741807
+                && v77 + 2147483643 > 1
+                && v77 != -1073741608 )
               {
-                v50 = FinalUncompressedSize[0];
+                NtfsStatusTraceAndDebugInternal(0LL, v77, 0xC20A4u);
               }
-              memmove((char *)v90 + v82, Src, v50);
-              v48 = CompressionWorkSpaceSize;
+              v81 = 0;
+              if ( v73 )
+              {
+LABEL_73:
+                PoolWithTag = v87;
+                goto LABEL_160;
+              }
+              memset(Srca, 219, UncompressedBufferSize);
+              v73 = 1;
+              PoolWithTag = v87;
             }
           }
-        }
-        if ( v93 )
-        {
-          PoolWithTag = ExAllocatePoolWithTag(PoolType, v93, 'DFtN');
-          *(_QWORD *)(a7 + 96) = PoolWithTag;
-          if ( !PoolWithTag )
+          else
           {
-            KeAcquireGuardedMutex(&stru_140099C00);
-            v74 = 1;
-            *(_QWORD *)(a7 + 96) = qword_140099C68;
+            if ( !*(_QWORD *)(a7 + 96) )
+            {
+              CompressBufferWorkSpaceSize[0] = 0;
+              CompressFragmentWorkSpaceSize = 0;
+              CompressionWorkSpaceSize = RtlGetCompressionWorkSpaceSize(
+                                           (unsigned __int8)*v101 + 1,
+                                           CompressBufferWorkSpaceSize,
+                                           &CompressFragmentWorkSpaceSize);
+              if ( CompressionWorkSpaceSize < 0 )
+              {
+                if ( NtfsStatusDebugFlags
+                  && (unsigned int)CompressionWorkSpaceSize < 0xFFFFFFED
+                  && CompressionWorkSpaceSize != STATUS_MORE_PROCESSING_REQUIRED
+                  && CompressionWorkSpaceSize != STATUS_END_OF_FILE
+                  && (unsigned int)(CompressionWorkSpaceSize + 2147483643) > 1
+                  && CompressionWorkSpaceSize != STATUS_CANT_WAIT )
+                {
+                  NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, CompressionWorkSpaceSize, 0xC1FACu);
+                }
+                NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, CompressionWorkSpaceSize, 0LL, 0LL, 794540LL);
+              }
+              if ( CompressFragmentWorkSpaceSize )
+              {
+                v45 = ExAllocatePoolWithTag(PoolType, CompressFragmentWorkSpaceSize, 'DFtN');
+                *(_QWORD *)(a7 + 96) = v45;
+                if ( !v45 )
+                {
+                  KeAcquireGuardedMutex(&stru_140099C00);
+                  v74 = 1;
+                  *(_QWORD *)(a7 + 96) = qword_140099C68;
+                }
+              }
+            }
+            if ( MmMdlPageContentsState(MemoryDescriptorList, MmMdlPageContentsQuery) == MmMdlPageContentsInvariant )
+            {
+              v46 = (UCHAR *)v93 + v82;
+            }
+            else
+            {
+              PoolWithTag = (UCHAR *)ExAllocatePoolWithTag(NonPagedPoolNx, UncompressedBufferSize, 'DFtN');
+              v87 = PoolWithTag;
+              if ( !PoolWithTag )
+              {
+                PoolWithTag = (UCHAR *)ExAllocatePoolWithTag(
+                                         (POOL_TYPE)(PoolType | 0x10),
+                                         UncompressedBufferSize,
+                                         'DFtN');
+                v87 = PoolWithTag;
+              }
+              v46 = PoolWithTag;
+            }
+            for ( Srcb = v46; ; v46 = Srcb )
+            {
+              v47 = RtlDecompressFragmentEx(
+                      (unsigned __int8)*v101 + 1,
+                      v46,
+                      UncompressedBufferSize,
+                      (PUCHAR)(*(_QWORD *)(a7 + 32) + v90),
+                      v89,
+                      FragmentOffset,
+                      0x1000u,
+                      FinalUncompressedSize,
+                      *(PVOID *)(a7 + 96));
+              v48 = v47;
+              v81 = v47;
+              v78 = v47;
+              if ( PoolWithTag && (v47 >= 0 || v73) )
+              {
+                v50 = UncompressedBufferSize;
+                if ( v47 >= 0 )
+                {
+                  v50 = FinalUncompressedSize[0];
+                }
+                memmove((char *)v93 + v82, Srcb, v50);
+                v48 = v81;
+              }
+              if ( v48 >= 0 )
+              {
+                break;
+              }
+              if ( NtfsStatusDebugFlags
+                && v78 < 0xFFFFFFED
+                && v78 != -1073741802
+                && v78 != -1073741807
+                && v78 + 2147483643 > 1
+                && v78 != -1073741608 )
+              {
+                NtfsStatusTraceAndDebugInternal(0LL, v78, 0xC2019u);
+              }
+              v81 = 0;
+              if ( v73 )
+              {
+                goto LABEL_73;
+              }
+              memset(Srcb, 223, UncompressedBufferSize);
+              v73 = 1;
+              PoolWithTag = v87;
+            }
           }
+          memset((char *)v93 + v82 + FinalUncompressedSize[0], 0, UncompressedBufferSize - FinalUncompressedSize[0]);
         }
-      }
-      if ( MmMdlPageContentsState(MemoryDescriptorList, MmMdlPageContentsQuery) != MmMdlPageContentsInvariant )
-      {
-        v52 = 4096;
-        if ( UncompressedBufferSize < 0x1000 )
+        else
         {
-          v52 = UncompressedBufferSize;
-        }
-        v13 = (UCHAR *)ExAllocatePoolWithTag(NonPagedPoolNx, v52, 'DFtN');
-        v84 = v13;
-        if ( !v13 )
-        {
-          v53 = 4096;
-          if ( UncompressedBufferSize < 0x1000 )
+          memset(v123, 0, sizeof(v123));
+          UncompressedFragmentSize = UncompressedBufferSize;
+          v99 = 0;
+          *(_QWORD *)FinalUncompressedSize = 0LL;
+          *(_QWORD *)v123 = 0LL;
+          *(_DWORD *)&v123[8] = 64;
+          *(_QWORD *)&v123[32] = 0LL;
+          *(_QWORD *)&v123[40] = 0x2000LL;
+          if ( !*(_QWORD *)(a7 + 96) )
           {
-            v53 = UncompressedBufferSize;
+            v104 = 0;
+            v96 = 0;
+            v81 = RtlGetCompressionWorkSpaceSize((unsigned __int8)*v101 + 1, &v104, &v96);
+            if ( v81 < 0 )
+            {
+              if ( NtfsStatusDebugFlags
+                && (unsigned int)v81 < 0xFFFFFFED
+                && v81 != -1073741802
+                && v81 != -1073741807
+                && (unsigned int)(v81 + 2147483643) > 1
+                && v81 != -1073741608 )
+              {
+                NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v81, 0xC1EFBu);
+              }
+              NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v81, 0LL, 0LL, 794363LL);
+            }
+            if ( v96 )
+            {
+              v51 = ExAllocatePoolWithTag(PoolType, v96, 'DFtN');
+              *(_QWORD *)(a7 + 96) = v51;
+              if ( !v51 )
+              {
+                KeAcquireGuardedMutex(&stru_140099C00);
+                v74 = 1;
+                *(_QWORD *)(a7 + 96) = qword_140099C68;
+              }
+            }
           }
-          v13 = (UCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v53, 'DFtN');
-          v84 = v13;
-        }
-      }
-      Src = (_DWORD *)(v111 + 64);
-      v54 = FinalUncompressedSize[0];
-      for ( i = UncompressedBufferSize; i; UncompressedFragmentSize = i )
-      {
-        v56 = 4096;
-        if ( i < 0x1000 )
-        {
-          v56 = i;
-        }
-        Src = (_DWORD *)(a7 + 64);
-        v112 = v100 + 5384;
-        v57 = NtfsReservedMapBuffer(
-                v100 + 5384,
+          if ( MmMdlPageContentsState(MemoryDescriptorList, MmMdlPageContentsQuery) != MmMdlPageContentsInvariant )
+          {
+            v52 = 4096;
+            if ( UncompressedBufferSize < 0x1000 )
+            {
+              v52 = UncompressedBufferSize;
+            }
+            PoolWithTag = (UCHAR *)ExAllocatePoolWithTag(NonPagedPoolNx, v52, 'DFtN');
+            v87 = PoolWithTag;
+            if ( !PoolWithTag )
+            {
+              v53 = 4096;
+              if ( UncompressedBufferSize < 0x1000 )
+              {
+                v53 = UncompressedBufferSize;
+              }
+              PoolWithTag = (UCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v53, 'DFtN');
+              v87 = PoolWithTag;
+            }
+          }
+          Srcc = (_DWORD *)(v114 + 64);
+          v54 = FinalUncompressedSize[0];
+          for ( i = UncompressedBufferSize; i; UncompressedFragmentSize = i )
+          {
+            v56 = 4096;
+            if ( i < 0x1000 )
+            {
+              v56 = i;
+            }
+            Srcc = (_DWORD *)(a7 + 64);
+            v115 = v103 + 5384;
+            v57 = NtfsReservedMapBuffer(
+                    v103 + 5384,
+                    MemoryDescriptorList,
+                    (_MDL *)v123,
+                    UncompressedBufferSize + v82 + *(_DWORD *)(a7 + 64) - i,
+                    v56);
+            v93 = v57;
+            v58 = 4096;
+            if ( UncompressedFragmentSize < 0x1000 )
+            {
+              v58 = UncompressedFragmentSize;
+            }
+            v59 = PoolWithTag;
+            if ( !PoolWithTag )
+            {
+              v59 = (UCHAR *)v57;
+            }
+            v60 = RtlDecompressFragmentEx(
+                    (unsigned __int8)*v101 + 1,
+                    v59,
+                    v58,
+                    (PUCHAR)(*(_QWORD *)(a7 + 32) + v90),
+                    v89,
+                    UncompressedBufferSize + FragmentOffset - UncompressedFragmentSize,
+                    0x1000u,
+                    &v99,
+                    *(PVOID *)(a7 + 96));
+            v81 = v60;
+            v79 = v60;
+            if ( PoolWithTag && v60 >= 0 )
+            {
+              memmove(v93, PoolWithTag, v99);
+            }
+            NtfsReservedUnmapBuffer(v115, (_MDL *)v123);
+            if ( v81 >= 0 )
+            {
+              v54 = v99 + FinalUncompressedSize[0];
+              *(_QWORD *)FinalUncompressedSize += v99;
+              v63 = UncompressedFragmentSize;
+            }
+            else
+            {
+              if ( NtfsStatusDebugFlags
+                && v79 < 0xFFFFFFED
+                && v79 != -1073741802
+                && v79 != -1073741807
+                && v79 + 2147483643 > 1
+                && v79 != -1073741608 )
+              {
+                NtfsStatusTraceAndDebugInternal(0LL, v79, 0xC1F5Du);
+              }
+              v81 = 0;
+              v61 = 4096;
+              if ( UncompressedFragmentSize < 0x1000 )
+              {
+                v61 = UncompressedFragmentSize;
+              }
+              NtfsFillMdl(
+                a1,
                 MemoryDescriptorList,
-                (_MDL *)v120,
-                UncompressedBufferSize + v82 + *(_DWORD *)(a7 + 64) - i,
-                v56);
-        v90 = v57;
-        v58 = 4096;
-        if ( UncompressedFragmentSize < 0x1000 )
-        {
-          v58 = UncompressedFragmentSize;
-        }
-        v59 = v13;
-        if ( !v13 )
-        {
-          v59 = (UCHAR *)v57;
-        }
-        v60 = RtlDecompressFragmentEx(
-                (unsigned __int8)*v98 + 1,
-                v59,
-                v58,
-                (PUCHAR)(*(_QWORD *)(a7 + 32) + v87),
-                v86,
-                UncompressedBufferSize + FragmentOffset - UncompressedFragmentSize,
-                0x1000u,
-                &v96,
-                *(PVOID *)(a7 + 96));
-        CompressionWorkSpaceSize = v60;
-        v79 = v60;
-        if ( v13 && v60 >= 0 )
-        {
-          memmove(v90, v13, v96);
-        }
-        NtfsReservedUnmapBuffer(v112, (__int64)v120);
-        if ( CompressionWorkSpaceSize >= 0 )
-        {
-          v54 = v96 + FinalUncompressedSize[0];
-          *(_QWORD *)FinalUncompressedSize += v96;
-          v63 = UncompressedFragmentSize;
-        }
-        else
-        {
-          if ( NtfsStatusDebugFlags
-            && v79 < 0xFFFFFFED
-            && v79 != -1073741802
-            && v79 != -1073741807
-            && v79 + 2147483643 > 1
-            && v79 != -1073741608 )
-          {
-            NtfsStatusTraceAndDebugInternal(0LL, v79, 0xC1F5Du);
+                v61,
+                UncompressedBufferSize + v82 + *Srcc - UncompressedFragmentSize,
+                0xDFu);
+              v62 = 4096LL;
+              v63 = UncompressedFragmentSize;
+              if ( UncompressedFragmentSize < 0x1000 )
+              {
+                v62 = UncompressedFragmentSize;
+              }
+              v54 = v62 + FinalUncompressedSize[0];
+              *(_QWORD *)FinalUncompressedSize += v62;
+              PoolWithTag = v87;
+            }
+            v64 = v63;
+            if ( v63 > 0x1000 )
+            {
+              v64 = 4096;
+            }
+            i = v63 - v64;
           }
-          CompressionWorkSpaceSize = WorkSpace;
-          v61 = 4096;
-          if ( UncompressedFragmentSize < 0x1000 )
+          if ( UncompressedBufferSize != v54 )
           {
-            v61 = UncompressedFragmentSize;
-          }
-          NtfsFillMdl(
-            a1,
-            (__int64)MemoryDescriptorList,
-            v61,
-            UncompressedBufferSize + v82 + *Src - UncompressedFragmentSize,
-            0xDFu);
-          v62 = 4096LL;
-          v63 = UncompressedFragmentSize;
-          if ( UncompressedFragmentSize < 0x1000 )
-          {
-            v62 = UncompressedFragmentSize;
-          }
-          v54 = v62 + FinalUncompressedSize[0];
-          *(_QWORD *)FinalUncompressedSize += v62;
-          v13 = v84;
-        }
-        v64 = v63;
-        if ( v63 > 0x1000 )
-        {
-          v64 = 4096;
-        }
-        i = v63 - v64;
-      }
-      if ( CompressionWorkSpaceSize >= 0 && UncompressedBufferSize != v54 )
-      {
-        NtfsFillMdl(a1, (__int64)MemoryDescriptorList, UncompressedBufferSize - v54, *Src + v54 + v82, 0);
-      }
-      goto LABEL_161;
-    }
-    if ( v41 < v40 )
-    {
-      if ( *(_QWORD *)(a7 + 96) )
-      {
-        goto LABEL_66;
-      }
-      CompressBufferWorkSpaceSize[0] = WorkSpace;
-      CompressFragmentWorkSpaceSize = WorkSpace;
-      v76 = RtlGetCompressionWorkSpaceSize(
-              (unsigned __int8)*v98 + 1,
-              CompressBufferWorkSpaceSize,
-              &CompressFragmentWorkSpaceSize);
-      if ( v76 >= 0 )
-      {
-        if ( CompressFragmentWorkSpaceSize )
-        {
-          v45 = ExAllocatePoolWithTag(PoolType, CompressFragmentWorkSpaceSize, 'DFtN');
-          *(_QWORD *)(a7 + 96) = v45;
-          if ( !v45 )
-          {
-            KeAcquireGuardedMutex(&stru_140099C00);
-            v74 = 1;
-            *(_QWORD *)(a7 + 96) = qword_140099C68;
+            NtfsFillMdl(a1, MemoryDescriptorList, UncompressedBufferSize - v54, *Srcc + v54 + v82, 0);
           }
         }
-LABEL_66:
-        if ( MmMdlPageContentsState(MemoryDescriptorList, MmMdlPageContentsQuery) == MmMdlPageContentsInvariant )
-        {
-          v46 = (UCHAR *)v90 + v82;
-        }
-        else
-        {
-          v13 = (UCHAR *)ExAllocatePoolWithTag(NonPagedPoolNx, UncompressedBufferSize, 'DFtN');
-          v84 = v13;
-          if ( !v13 )
-          {
-            v13 = (UCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), UncompressedBufferSize, 'DFtN');
-            v84 = v13;
-          }
-          v46 = v13;
-        }
-        Src = v46;
-        goto LABEL_69;
       }
-      WorkSpace = (unsigned int)v76;
-      if ( NtfsStatusDebugFlags
-        && (unsigned int)v76 < 0xFFFFFFED
-        && v76 != STATUS_MORE_PROCESSING_REQUIRED
-        && v76 != STATUS_END_OF_FILE
-        && (unsigned int)(v76 + 2147483643) > 1
-        && v76 != STATUS_CANT_WAIT )
+      else
       {
-        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v76, 0xC1FACu);
+        NtfsFillMdl(a1, MemoryDescriptorList, v41, *(_DWORD *)(a7 + 64) + v82, 0);
       }
-      NtfsRaiseStatusInternal(a1, v76, 0, 0, 794540LL);
-    }
-    if ( MmMdlPageContentsState(MemoryDescriptorList, MmMdlPageContentsQuery) == MmMdlPageContentsInvariant )
-    {
-      v42 = (UCHAR *)v90 + v82;
-    }
-    else
-    {
-      v13 = (UCHAR *)ExAllocatePoolWithTag(NonPagedPoolNx, UncompressedBufferSize, 'DFtN');
-      v84 = v13;
-      if ( !v13 )
+LABEL_160:
+      if ( PoolWithTag )
       {
-        v13 = (UCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), UncompressedBufferSize, 'DFtN');
-        v84 = v13;
+        ExFreePoolWithTag(PoolWithTag, 0);
+        PoolWithTag = 0LL;
+        v87 = 0LL;
       }
-      v42 = v13;
-    }
-    for ( Src = v42; ; v42 = (UCHAR *)Src )
-    {
-      v43 = RtlDecompressBufferEx2(
-              (unsigned __int8)*v98 + 1,
-              v42,
-              UncompressedBufferSize,
-              (PUCHAR)(*(_QWORD *)(a7 + 32) + v87),
-              v86,
-              0x1000u,
-              FinalUncompressedSize,
-              (PVOID)WorkSpace);
-      v44 = v43;
-      CompressionWorkSpaceSize = v43;
-      v77 = v43;
-      if ( v13 && (v43 >= 0 || v73) )
+      if ( v74 )
       {
-        v49 = UncompressedBufferSize;
-        if ( v43 >= 0 )
-        {
-          v49 = FinalUncompressedSize[0];
-        }
-        memmove((char *)v90 + v82, Src, v49);
-        v44 = CompressionWorkSpaceSize;
+        KeReleaseGuardedMutex(&stru_140099C00);
+        v74 = 0;
+        *(_QWORD *)(a7 + 96) = 0LL;
       }
-      if ( v44 >= 0 )
+      if ( v81 < 0 )
       {
         break;
       }
-      if ( NtfsStatusDebugFlags
-        && v77 < 0xFFFFFFED
-        && v77 != -1073741802
-        && v77 != -1073741807
-        && v77 + 2147483643 > 1
-        && v77 != -1073741608 )
-      {
-        NtfsStatusTraceAndDebugInternal(0LL, v77, 0xC20A4u);
-      }
-      CompressionWorkSpaceSize = WorkSpace;
-      if ( v73 )
-      {
-        goto LABEL_73;
-      }
-      memset(Src, 219, UncompressedBufferSize);
-      v73 = 1;
-      v13 = v84;
+      FragmentOffset = 0;
+      v82 += UncompressedBufferSize;
+      v90 += v89;
+      v31 = a5 - UncompressedBufferSize;
+      a5 -= UncompressedBufferSize;
     }
-LABEL_56:
-    memset((char *)v90 + v82 + FinalUncompressedSize[0], 0, UncompressedBufferSize - FinalUncompressedSize[0]);
-LABEL_161:
-    if ( v13 )
-    {
-      ExFreePoolWithTag(v13, 0);
-      v13 = (UCHAR *)WorkSpace;
-      v84 = (UCHAR *)WorkSpace;
-    }
-    if ( v74 )
-    {
-      KeReleaseGuardedMutex(&stru_140099C00);
-      v74 = 0;
-      *(_QWORD *)(a7 + 96) = WorkSpace;
-    }
-    if ( CompressionWorkSpaceSize < 0 )
-    {
-      break;
-    }
-    FragmentOffset = WorkSpace;
-    v82 += UncompressedBufferSize;
-    v87 += v86;
-    v31 = a5 - UncompressedBufferSize;
-    a5 -= UncompressedBufferSize;
+    KeFlushIoBuffers(*v122, 1u, 0);
+    goto LABEL_167;
   }
-  KeFlushIoBuffers(*v119, 1u, 0);
-LABEL_168:
-  KeFlushIoBuffers(*(PMDL *)(a7 + 48), 1u, 0);
-  return (unsigned int)CompressionWorkSpaceSize;
+  return 0LL;
 }

@@ -18,7 +18,7 @@ __int64 __fastcall std::_Destroy_range<std::allocator<winrt::com_ptr<IApplicatio
     v3 = a1;
     do
     {
-      result = winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(v3++);
+      result = winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)v3++);
     }
     while ( v3 != a2 );
   }

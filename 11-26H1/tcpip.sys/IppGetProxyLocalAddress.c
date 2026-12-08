@@ -43,7 +43,7 @@ _DWORD *__fastcall IppGetProxyLocalAddress(volatile signed __int64 *a1, _BYTE *a
     }
     v6 = *(unsigned __int8 *)(i + 16);
     v26 = (void *)(i + 24);
-    if ( HasPrefix(a2, (_BYTE *)(i + 24), v6) )
+    if ( HasPrefix(a2, (IN6_ADDR *)(i + 24), v6) )
     {
       break;
     }

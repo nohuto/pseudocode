@@ -6,20 +6,20 @@
  *     RtlpValidAttribute
  */
 
-char __fastcall RtlpValidAttributeInfo(__int64 a1)
+char __fastcall RtlpValidAttributeInfo(PCLAIM_SECURITY_ATTRIBUTES_INFORMATION a1)
 {
-  __int64 v2; // rsi
-  unsigned int v3; // edi
+  PCLAIM_SECURITY_ATTRIBUTE_V1 pAttributeV1; // rsi
+  DWORD v3; // edi
 
-  if ( a1 && *(_WORD *)a1 == 1 && !*(_WORD *)(a1 + 2) && *(_DWORD *)(a1 + 4) )
+  if ( a1 && a1->Version == 1 && !a1->Reserved && a1->AttributeCount )
   {
-    v2 = *(_QWORD *)(a1 + 8);
+    pAttributeV1 = a1->Attribute.pAttributeV1;
     v3 = 0;
-    while ( RtlpValidAttribute(v2) )
+    while ( RtlpValidAttribute((__int64)pAttributeV1) )
     {
       ++v3;
-      v2 += 32LL;
-      if ( v3 >= *(_DWORD *)(a1 + 4) )
+      ++pAttributeV1;
+      if ( v3 >= a1->AttributeCount )
       {
         return 1;
       }

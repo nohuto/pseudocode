@@ -32,9 +32,9 @@ __int64 __fastcall VfIrpDatabaseEntryReleaseLock(_QWORD *a1)
 {
   bool v1; // zf
   unsigned __int64 v3; // rdi
-  char *v4; // rcx
-  char *v5; // rax
-  char **v6; // rdx
+  _QWORD *v4; // rcx
+  __int64 v5; // rax
+  _QWORD *v6; // rdx
   _QWORD *v7; // rax
   unsigned __int64 v8; // rdi
   _QWORD *v9; // rbp
@@ -64,20 +64,20 @@ __int64 __fastcall VfIrpDatabaseEntryReleaseLock(_QWORD *a1)
     ViIrpDatabaseAcquireLockExclusive(&v13);
     if ( !*((_DWORD *)a1 + 5) )
     {
-      v4 = (char *)(a1 + 4);
-      v5 = (char *)a1[4];
-      v6 = (char **)a1[5];
-      if ( *((_QWORD **)v5 + 1) != a1 + 4 || *v6 != v4 )
+      v4 = a1 + 4;
+      v5 = a1[4];
+      v6 = (_QWORD *)a1[5];
+      if ( *(_QWORD **)(v5 + 8) != a1 + 4 || (_QWORD *)*v6 != v4 )
       {
         __fastfail(3u);
       }
       *v6 = v5;
-      *((_QWORD *)v5 + 1) = v6;
+      *(_QWORD *)(v5 + 8) = v6;
       a1[5] = a1 + 4;
-      *(_QWORD *)v4 = v4;
-      if ( *(char **)v5 == v5 )
+      *v4 = v4;
+      if ( *(_QWORD *)v5 == v5 )
       {
-        v7 = (_QWORD *)(ViIrpDatabaseAddressRanges + 16LL * (unsigned int)((v5 - (_BYTE *)ViIrpDatabase) >> 4));
+        v7 = (_QWORD *)(ViIrpDatabaseAddressRanges + 16LL * (unsigned int)((v5 - (__int64)ViIrpDatabase) >> 4));
         *v7 = 0LL;
         v7[1] = 0LL;
       }
@@ -102,7 +102,7 @@ __int64 __fastcall VfIrpDatabaseEntryReleaseLock(_QWORD *a1)
       SchedulerAssist[5] &= result;
       if ( v1 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

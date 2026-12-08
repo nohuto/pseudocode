@@ -172,7 +172,7 @@ NTSTATUS NtCopyFileChunk(
     {
       goto LABEL_26;
     }
-    if ( IopFileObjectRevoked((__int64)v40->IoStatus.Pointer) )
+    if ( IopFileObjectRevoked((struct _FILE_OBJECT *)v40->IoStatus.Pointer) )
     {
       File = STATUS_FILE_HANDLE_REVOKED;
     }
@@ -201,7 +201,7 @@ NTSTATUS NtCopyFileChunk(
              (__int64)v17,
              DestKey,
              SBYTE4(Object),
-             (__int64)&v40->ThreadListEntry);
+             &v40->ThreadListEntry);
     if ( File < 0 )
     {
       v40->IoStatus.Pointer = 0LL;

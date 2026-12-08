@@ -70,7 +70,7 @@ __int64 __fastcall anonymous_namespace_::TryGetFilePublisher(__int64 a1, LPCWSTR
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x232,
-      (unsigned int)"pcshell\\twinui\\pinmanager\\lib\\PinManager.cpp",
+      (__int64)"pcshell\\twinui\\pinmanager\\lib\\PinManager.cpp",
       v5);
     *(_OWORD *)a1 = 0LL;
     *(_QWORD *)(a1 + 16) = 0LL;

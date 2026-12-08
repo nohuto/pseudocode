@@ -49,7 +49,7 @@ __int64 __fastcall RetailDemoExperienceManagerFactory::CreateInstance(
     }
     v7 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IImmersiveLayoutChanges,Windows::Internal::RetailDemo::IRetailDemoExperienceManager,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>>(
            v12,
-           (__int64)a3,
+           a3,
            a4);
     if ( v7 < 0 )
     {

@@ -33,6 +33,6 @@ void __stdcall KeAttachProcess(PRKPROCESS Process)
         KeGetPcr()->Prcb.DpcRequestSummary & 0x10001);
     }
     KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, &v4);
-    KiAttachProcess((__int64)CurrentThread, (__int64)Process, v4, 0, (__int64)&CurrentThread->600);
+    KiAttachProcess(CurrentThread, Process, v4, 0, (__int64)&CurrentThread->600);
   }
 }

@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=4
 void __fastcall lambda_b0b710aa7dd78fb14938fbcb95e31413_::operator()(int *a1)
 {
-  __int64 v2[2]; // [rsp+20h] [rbp-68h] BYREF
+  _EVENT_DATA_DESCRIPTOR v2; // [rsp+20h] [rbp-68h] BYREF
   _BYTE v3[88]; // [rsp+30h] [rbp-58h] BYREF
   __int64 v4; // [rsp+90h] [rbp+8h] BYREF
 
@@ -27,7 +27,7 @@ void __fastcall lambda_b0b710aa7dd78fb14938fbcb95e31413_::operator()(int *a1)
     (__int64)v3);
   v4 = *(_QWORD *)(*(_QWORD *)a1 + 16LL);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v4);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v2, &v4, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v2, &v4, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v4);
   (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(**(_QWORD **)(*(_QWORD *)a1 + 40LL) + 448LL))(
     *(_QWORD *)(*(_QWORD *)a1 + 40LL),
@@ -36,6 +36,6 @@ void __fastcall lambda_b0b710aa7dd78fb14938fbcb95e31413_::operator()(int *a1)
   MultitaskingViewTelemetry::DragSwitchItem::Stop(
     (MultitaskingViewTelemetry::DragSwitchItem *)(*(_QWORD *)a1 + 184LL),
     a1[2]);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v2);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v2);
   wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)v3);
 }

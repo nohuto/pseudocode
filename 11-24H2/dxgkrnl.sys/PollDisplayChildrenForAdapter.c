@@ -24,65 +24,61 @@ __int64 __fastcall PollDisplayChildrenForAdapter(
         struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a3)
 {
   struct _KTHREAD **Current; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  struct _MONITOR_PENDING_EVENT *v7; // rsi
-  struct _KTHREAD **v8; // rbx
+  struct _MONITOR_PENDING_EVENT *v5; // rsi
+  struct _KTHREAD **v6; // rbx
   __int64 CurrentProcess; // rax
-  unsigned int v10; // ebx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rax
+  unsigned int v8; // ebx
+  __int64 v9; // rax
   D3DKMT_HANDLE hAdapter; // edx
-  struct DXGADAPTER *v15; // r13
-  __int64 v16; // r8
-  int v17; // r8d
-  __int64 v18; // rdi
-  PVOID v19; // rbx
-  int v20; // eax
-  int v21; // eax
-  __int64 v22; // rdx
-  __int64 v23; // rdx
+  struct DXGADAPTER *v11; // r13
+  __int64 v12; // r8
+  int v13; // r8d
+  __int64 v14; // rdi
+  PVOID v15; // rbx
+  int v16; // eax
+  int v17; // eax
+  __int64 v18; // rdx
+  __int64 v19; // rdx
   KPROCESSOR_MODE PreviousMode; // al
-  NTSTATUS v25; // eax
-  int v26; // eax
-  __int64 v27; // rsi
-  int v28; // eax
-  struct _MONITOR_PENDING_EVENT *v30; // [rsp+50h] [rbp-B0h] BYREF
-  unsigned int v31; // [rsp+58h] [rbp-A8h]
+  NTSTATUS v21; // eax
+  int v22; // eax
+  __int64 v23; // rsi
+  int v24; // eax
+  struct _MONITOR_PENDING_EVENT *v26; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned int v27; // [rsp+58h] [rbp-A8h]
   LARGE_INTEGER Timeout; // [rsp+60h] [rbp-A0h] BYREF
-  struct DXGADAPTER *v33; // [rsp+68h] [rbp-98h] BYREF
+  struct DXGADAPTER *v29; // [rsp+68h] [rbp-98h] BYREF
   PVOID Object; // [rsp+70h] [rbp-90h]
-  const struct _D3DKMT_POLLDISPLAYCHILDREN *v35; // [rsp+78h] [rbp-88h]
-  DXGADAPTER *v36[2]; // [rsp+80h] [rbp-80h] BYREF
-  _BYTE v37[144]; // [rsp+90h] [rbp-70h] BYREF
+  const struct _D3DKMT_POLLDISPLAYCHILDREN *v31; // [rsp+78h] [rbp-88h]
+  DXGADAPTER *v32[2]; // [rsp+80h] [rbp-80h] BYREF
+  _BYTE v33[144]; // [rsp+90h] [rbp-70h] BYREF
 
   Timeout.QuadPart = (LONGLONG)a3;
-  v31 = a2;
-  v35 = a1;
+  v27 = a2;
+  v31 = a1;
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
-  v7 = 0LL;
-  v8 = Current;
+  v5 = 0LL;
+  v6 = Current;
   if ( Current )
   {
     hAdapter = a1->hAdapter;
-    v33 = 0LL;
-    DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v36, hAdapter, Current, &v33, 1);
-    v15 = v33;
-    if ( v33 )
+    v29 = 0LL;
+    DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v32, hAdapter, Current, &v29, 1);
+    v11 = v29;
+    if ( v29 )
     {
-      COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v37, v33, 0LL);
-      LODWORD(v18) = COREADAPTERACCESS::AcquireExclusive((__int64)v37, v17 + 1, v17);
-      if ( (int)v18 >= 0 )
+      COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v33, v29, 0LL);
+      LODWORD(v14) = COREADAPTERACCESS::AcquireExclusive((__int64)v33, v13 + 1, v13);
+      if ( (int)v14 >= 0 )
       {
-        v19 = (PVOID)*((_QWORD *)v15 + 27);
-        v30 = 0LL;
-        Object = v19;
-        ObfReferenceObject(v19);
+        v15 = (PVOID)*((_QWORD *)v11 + 27);
+        v26 = 0LL;
+        Object = v15;
+        ObfReferenceObject(v15);
         if ( (*((_DWORD *)a1 + 1) & 2) != 0
-          && (v20 = MonitorAcquireMonitorPendingEvent(v15, &v30), v7 = v30, v18 = v20, v20 < 0) )
+          && (v16 = MonitorAcquireMonitorPendingEvent(v11, &v26), v5 = v26, v14 = v16, v16 < 0) )
         {
-          if ( v30 )
+          if ( v26 )
           {
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 1998;
@@ -97,54 +93,54 @@ __int64 __fastcall PollDisplayChildrenForAdapter(
               0LL,
               0LL);
           }
-          WdLogSingleEntry1(2LL, v18);
+          WdLogSingleEntry1(2LL, v14);
           WdLogGlobalForLineNumber = 2000;
           DxgkLogInternalTriageEvent(
             0LL,
             0x40000LL,
             0xFFFFFFFFLL,
             L"Failed in acquiring monitor pending event (Status == 0x%I64x)!",
-            v18,
+            v14,
             0LL,
             0LL,
             0LL,
             0LL);
-          v19 = Object;
+          v15 = Object;
         }
-        else if ( (*((_DWORD *)v35 + 1) & 4) != 0 )
+        else if ( (*((_DWORD *)v31 + 1) & 4) != 0 )
         {
-          v21 = DmmEnableModeResetOnMonitorEvent((PERESOURCE *)v15, 0);
-          v18 = v21;
-          if ( v21 < 0 )
+          v17 = DmmEnableModeResetOnMonitorEvent((PERESOURCE *)v11, 0);
+          v14 = v17;
+          if ( v17 < 0 )
           {
-            WdLogSingleEntry1(2LL, v21);
+            WdLogSingleEntry1(2LL, v17);
             WdLogGlobalForLineNumber = 2016;
             DxgkLogInternalTriageEvent(
               0LL,
               0x40000LL,
               0xFFFFFFFFLL,
               L"Failed in disabling mode reset on monitor event (Status == 0x%I64x)!",
-              v18,
+              v14,
               0LL,
               0LL,
               0LL,
               0LL);
           }
         }
-        COREADAPTERACCESS::Release((COREADAPTERACCESS *)v37);
-        if ( (int)v18 >= 0 )
+        COREADAPTERACCESS::Release((COREADAPTERACCESS *)v33);
+        if ( (int)v14 >= 0 )
         {
-          LODWORD(v18) = DpiPollDisplayChildren((__int64)v19, v31, (__int128 *)Timeout.QuadPart);
-          ObfDereferenceObject(v19);
-          if ( v7 )
+          LODWORD(v14) = DpiPollDisplayChildren((__int64)v15, v27, (__int128 *)Timeout.QuadPart);
+          ObfDereferenceObject(v15);
+          if ( v5 )
           {
-            if ( (int)v18 >= 0 )
+            if ( (int)v14 >= 0 )
             {
               Timeout.QuadPart = -10000000LL;
               PreviousMode = ExGetPreviousMode();
-              v25 = KeWaitForSingleObject((char *)v7 + 24, UserRequest, PreviousMode, 0, &Timeout);
-              v18 = v25;
-              if ( v25 == STATUS_TIMEOUT )
+              v21 = KeWaitForSingleObject((char *)v5 + 24, UserRequest, PreviousMode, 0, &Timeout);
+              v14 = v21;
+              if ( v21 == STATUS_TIMEOUT )
               {
                 WdLogSingleEntry0(2LL);
                 WdLogGlobalForLineNumber = 2063;
@@ -159,39 +155,39 @@ __int64 __fastcall PollDisplayChildrenForAdapter(
                   0LL,
                   0LL);
               }
-              else if ( v25 < 0 )
+              else if ( v21 < 0 )
               {
-                WdLogSingleEntry1(2LL, v25);
+                WdLogSingleEntry1(2LL, v21);
                 WdLogGlobalForLineNumber = 2068;
                 DxgkLogInternalTriageEvent(
                   0LL,
                   0x40000LL,
                   0xFFFFFFFFLL,
                   L"Failed in waiting for pending monitor event (Status == 0x%I64x)!",
-                  v18,
+                  v14,
                   0LL,
                   0LL,
                   0LL,
                   0LL);
               }
             }
-            MonitorReleaseMonitorPendingEvent(v7, v23);
-            v30 = 0LL;
+            MonitorReleaseMonitorPendingEvent(v5, v19);
+            v26 = 0LL;
           }
-          if ( (*((_DWORD *)v35 + 1) & 4) != 0 )
+          if ( (*((_DWORD *)v31 + 1) & 4) != 0 )
           {
-            v26 = COREADAPTERACCESS::AcquireExclusive((__int64)v37, 1, 0);
-            v27 = v26;
-            if ( v26 < 0 )
+            v22 = COREADAPTERACCESS::AcquireExclusive((__int64)v33, 1, 0);
+            v23 = v22;
+            if ( v22 < 0 )
             {
-              WdLogSingleEntry1(2LL, v26);
+              WdLogSingleEntry1(2LL, v22);
               WdLogGlobalForLineNumber = 2111;
               DxgkLogInternalTriageEvent(
                 0LL,
                 0x40000LL,
                 0xFFFFFFFFLL,
                 L"Failed in acquiring adapter core access lock, (Status == 0x%I64x)!",
-                v27,
+                v23,
                 0LL,
                 0LL,
                 0LL,
@@ -199,69 +195,69 @@ __int64 __fastcall PollDisplayChildrenForAdapter(
             }
             else
             {
-              v28 = DmmEnableModeResetOnMonitorEvent((PERESOURCE *)v15, 1);
-              v27 = v28;
-              if ( v28 < 0 )
+              v24 = DmmEnableModeResetOnMonitorEvent((PERESOURCE *)v11, 1);
+              v23 = v24;
+              if ( v24 < 0 )
               {
-                WdLogSingleEntry1(2LL, v28);
+                WdLogSingleEntry1(2LL, v24);
                 WdLogGlobalForLineNumber = 2103;
                 DxgkLogInternalTriageEvent(
                   0LL,
                   0x40000LL,
                   0xFFFFFFFFLL,
                   L"Failed in re-enabling mode reset on monitor event (Status == 0x%I64x)!",
-                  v27,
+                  v23,
                   0LL,
                   0LL,
                   0LL,
                   0LL);
               }
-              COREADAPTERACCESS::Release((COREADAPTERACCESS *)v37);
+              COREADAPTERACCESS::Release((COREADAPTERACCESS *)v33);
             }
-            if ( !(_DWORD)v18 )
+            if ( !(_DWORD)v14 )
             {
-              LODWORD(v18) = v27;
+              LODWORD(v14) = v23;
             }
           }
         }
         else
         {
-          ObfDereferenceObject(v19);
-          if ( v7 )
+          ObfDereferenceObject(v15);
+          if ( v5 )
           {
-            MonitorReleaseMonitorPendingEvent(v7, v22);
+            MonitorReleaseMonitorPendingEvent(v5, v18);
           }
         }
       }
-      COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v37);
-      v10 = v18;
+      COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v33);
+      v8 = v14;
     }
     else
     {
-      v16 = (__int64)v8;
-      v10 = -1073741811;
-      WdLogSingleEntry3(3LL, -1073741811LL, v16, a1->hAdapter);
+      v12 = (__int64)v6;
+      v8 = -1073741811;
+      WdLogSingleEntry3(3LL, -1073741811LL, v12, a1->hAdapter);
       WdLogGlobalForLineNumber = 1964;
     }
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v36);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v32);
   }
   else
   {
-    CurrentProcess = PsGetCurrentProcess(v6, v5);
-    v10 = -1073741811;
+    CurrentProcess = PsGetCurrentProcess();
+    v8 = -1073741811;
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 1952;
-    v13 = PsGetCurrentProcess(v12, v11);
+    v9 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"0x%I64x 0x%I64x encountered exception",
       -1073741811LL,
-      v13,
+      v9,
       0LL,
       0LL,
       0LL);
   }
-  return v10;
+  return v8;
 }

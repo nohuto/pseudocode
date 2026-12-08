@@ -114,7 +114,7 @@ LABEL_7:
   if ( !IPSecIsPacketTunnelSendInjected((__int64)a3)
     && (!IPsecIsFwdLayerId(*a1) || !a2 || (*(_DWORD *)a2 & 0x300000) == 0)
     && !IpSecGetSecurityContext((__int64)a3)
-    && ((_QWORD)v14 || !IPSecIsPacketPolicyExempt(a4, (__int64)a3))
+    && ((_QWORD)v14 || !IPSecIsPacketPolicyExempt(a4, a3))
     || !WfpReportSysErrorAsNtStatus(v18, "IPSecDoesSendPacketNeedTunnelClassification", -1073741823) )
   {
     IPsecCopyInFixedValuesTo5Tuple(a1, (__int64)v46);
@@ -202,7 +202,7 @@ LABEL_20:
           if ( (v33 & 0x800) == 0 )
           {
 LABEL_43:
-            TunnelEndpointsFromProviderContext = IpSecSetSecurityContext((__int64)a3, (__int64)v12);
+            TunnelEndpointsFromProviderContext = IpSecSetSecurityContext(a3, (__int64)v12);
             if ( !TunnelEndpointsFromProviderContext )
             {
               goto LABEL_20;
@@ -265,18 +265,7 @@ LABEL_46:
       *(_OWORD *)&v42[1] = 0LL;
       GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a1, &Entry, &v44, &v42[1], &v40, &a5);
       v37 = WfpErrorToNtStatus(TunnelEndpointsFromProviderContext);
-      IpsecReportPacketDropToPktMon(
-        (__int64)a3,
-        v37,
-        (int)Entry,
-        0,
-        0,
-        (__int64)&v44,
-        (__int64)&v42[1],
-        v40,
-        a5,
-        0,
-        -536838132);
+      IpsecReportPacketDropToPktMon(a3, v37, (int)Entry, 0, 0, (__int64)&v44, (__int64)&v42[1], v40, a5, 0, -536838132);
     }
     if ( a7 && *(_DWORD *)(a7 + 88) )
     {

@@ -11,14 +11,14 @@ __int64 __fastcall _FindShellHandwritingDelegationQMsgFromMsg(
         struct tagMSG *const a2,
         struct tagQMSG **a3)
 {
-  const signed __int32 *v3; // r9
+  signed __int32 *v3; // r9
   char v4; // cl
   int v6; // [rsp+20h] [rbp-48h]
   int v7; // [rsp+28h] [rbp-40h]
   int v8; // [rsp+30h] [rbp-38h]
   int v9; // [rsp+38h] [rbp-30h]
 
-  v3 = *(const signed __int32 **)(*((_QWORD *)a1 + 55) + 24LL);
+  v3 = *(signed __int32 **)(*((_QWORD *)a1 + 55) + 24LL);
   if ( v3 )
   {
     while ( v3[4] != (unsigned __int64)(unsigned int)a2->hwnd
@@ -31,7 +31,7 @@ __int64 __fastcall _FindShellHandwritingDelegationQMsgFromMsg(
     {
       if ( !_bittest(v3 + 25, 8u) )
       {
-        v3 = *(const signed __int32 **)v3;
+        v3 = *(signed __int32 **)v3;
         if ( v3 )
         {
           continue;
@@ -41,7 +41,7 @@ __int64 __fastcall _FindShellHandwritingDelegationQMsgFromMsg(
     }
     if ( !_bittest(v3 + 25, 8u) )
     {
-      v3 = *(const signed __int32 **)v3;
+      v3 = *(signed __int32 **)v3;
     }
     *a3 = (struct tagQMSG *)v3;
     return 1LL;

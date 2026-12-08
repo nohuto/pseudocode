@@ -27,7 +27,7 @@ char __fastcall PinHistory::IsPinOperationBlocked(PSRWLOCK SRWLock, _QWORD **a2)
   __int64 v14; // [rsp+20h] [rbp-40h] BYREF
   __int64 v15[2]; // [rsp+28h] [rbp-38h] BYREF
   _QWORD v16[2]; // [rsp+38h] [rbp-28h] BYREF
-  RTL_SRWLOCK *v17; // [rsp+48h] [rbp-18h] BYREF
+  PSRWLOCK v17; // [rsp+48h] [rbp-18h] BYREF
 
   AcquireSRWLockShared(SRWLock);
   v17 = SRWLock;

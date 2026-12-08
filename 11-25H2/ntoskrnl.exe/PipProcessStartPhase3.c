@@ -197,7 +197,7 @@ __int64 __fastcall PipProcessStartPhase3(__int64 a1, int a2, __int64 a3)
         PiUpdateDevicePanel(a1, Handle);
         ZwClose(Handle);
         PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v25, *(unsigned __int16 **)(a1 + 48), 1);
-        PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, *(_QWORD **)(a1 + 32));
+        PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, *(_QWORD **)(a1 + 32));
         v3 = a2;
         v8 = (_DWORD *)(a1 + 396);
       }
@@ -217,7 +217,7 @@ __int64 __fastcall PipProcessStartPhase3(__int64 a1, int a2, __int64 a3)
       *(_DWORD *)(a1 + 704) |= 0x20000u;
       v5 = DeviceState;
       PiUpdateDevicePanel(a1, 0LL);
-      PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ARRIVAL, *(_QWORD **)(a1 + 32));
+      PnpSetPlugPlayEvent(&GUID_DEVICE_ARRIVAL, *(_QWORD **)(a1 + 32));
       PnpSetDeviceInstanceStartedEvent(a1);
       if ( v5 >= 0 )
       {

@@ -11,7 +11,7 @@
 
 unsigned __int64 __fastcall RtlpHpLfhContextPrivateHeatMapCreate(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rdi
+  unsigned __int64 v3; // rdi
   void *v5; // rax
   unsigned __int64 v6; // rsi
 
@@ -28,7 +28,7 @@ unsigned __int64 __fastcall RtlpHpLfhContextPrivateHeatMapCreate(__int64 a1, __i
   memset_thunk_772440563353939046(v5, 0, 0x100uLL);
   *(_DWORD *)(v6 + 252) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart >> 20;
   WORD1(a2) = (v6 - a1) >> 6;
-  if ( (int)RtlpHpEnvTlsSetValue(*(unsigned int *)(a1 + 76), a2) >= 0 )
+  if ( (int)RtlpHpEnvTlsSetValue(*(_DWORD *)(a1 + 76), (void *)a2) >= 0 )
   {
     return v6;
   }

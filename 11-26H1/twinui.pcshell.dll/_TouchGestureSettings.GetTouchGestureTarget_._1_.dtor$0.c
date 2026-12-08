@@ -14,7 +14,7 @@ __int64 __fastcall TouchGestureSettings::GetTouchGestureTarget_::_1_::dtor_0(__i
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 32) &= ~1u;
-    return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(__int64 **)(a2 + 104));
+    return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(RTL_SRWLOCK **)(a2 + 104));
   }
   return result;
 }

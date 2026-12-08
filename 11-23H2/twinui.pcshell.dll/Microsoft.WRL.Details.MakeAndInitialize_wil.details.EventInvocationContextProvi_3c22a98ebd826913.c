@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<wil::details::Even
   _QWORD *v3; // rbx
   _DWORD *v4; // rcx
   _DWORD *v5; // rcx
-  _DWORD *v6; // r9
+  GUID *v6; // r9
   _DWORD *v7; // rdx
   int CanCastTo; // edi
 

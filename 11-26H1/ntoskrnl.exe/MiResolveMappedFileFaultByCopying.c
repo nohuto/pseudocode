@@ -30,7 +30,7 @@ __int64 __fastcall MiResolveMappedFileFaultByCopying(__int64 *a1, __int64 a2, __
   int v14; // ebx
   __int64 v15; // rdi
   bool v16; // zf
-  unsigned __int64 v17; // rbp
+  __int64 v17; // rbp
   __int64 v18; // r9
   __int64 v20; // rax
   int v21; // eax

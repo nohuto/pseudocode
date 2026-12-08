@@ -34,7 +34,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
   CWin32ApplicationView *v14; // [rsp+70h] [rbp+30h] BYREF
   __int64 v15; // [rsp+80h] [rbp+40h] BYREF
-  __int64 v16; // [rsp+88h] [rbp+48h] BYREF
+  struct IUnknown v16; // [rsp+88h] [rbp+48h] BYREF
 
   winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[1], &v11, (__int64 *)a2);
   v4 = v11;
@@ -79,7 +79,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
             - 1; i >= 0; --i )
     {
       winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetAt(
-        &v16,
+        (__int64 *)&v16,
         &v12,
         i);
       v14 = 0LL;

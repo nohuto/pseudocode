@@ -144,7 +144,7 @@ void __fastcall MiChangePagingFileMaximum(__int64 a1, __int64 a2, unsigned __int
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)&v29);
+                KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v29);
               }
               while ( *(__int64 *)(v22 + 24) < 0 );
             }

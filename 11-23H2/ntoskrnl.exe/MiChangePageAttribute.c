@@ -126,7 +126,7 @@ char __fastcall MiChangePageAttribute(__int64 a1, int a2, unsigned __int8 a3)
             v19[5] &= v20;
             if ( v21 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -141,7 +141,7 @@ char __fastcall MiChangePageAttribute(__int64 a1, int a2, unsigned __int8 a3)
     v11 = MiPageContentsRetainedAcrossAttributeChange(v7, v4);
     if ( !v11 )
     {
-      LOBYTE(v11) = MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(a1 + 16));
+      LOBYTE(v11) = MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a1 + 16));
     }
   }
   if ( v6 != 17 )
@@ -159,7 +159,7 @@ char __fastcall MiChangePageAttribute(__int64 a1, int a2, unsigned __int8 a3)
         v24[5] &= v25;
         if ( v21 )
         {
-          KiRemoveSystemWorkPriorityKick(v23);
+          KiRemoveSystemWorkPriorityKick((__int64)v23);
         }
       }
     }

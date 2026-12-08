@@ -11,21 +11,21 @@
 
 _QWORD *__fastcall winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt::Windows::ApplicationModel::AppInfo>::Package(
         __int64 (__fastcall ****a1)(_QWORD, void *, _QWORD **),
-        _QWORD *a2)
+        struct IUnknown *a2)
 {
-  __int64 (__fastcall ***v3)(_QWORD, void *, _QWORD **); // rcx
+  __int64 (__fastcall ***v3)(_QWORD, void *, struct IUnknown **); // rcx
   signed int v4; // eax
-  _QWORD *v5; // rbx
+  struct IUnknown *v5; // rbx
   signed int v6; // eax
   unsigned int v8; // [rsp+28h] [rbp-18h] BYREF
   __int128 v9; // [rsp+30h] [rbp-10h]
-  _QWORD *v10; // [rsp+60h] [rbp+20h] BYREF
-  _QWORD *v11; // [rsp+68h] [rbp+28h] BYREF
-  __int64 v12; // [rsp+70h] [rbp+30h] BYREF
+  struct IUnknown *v10; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown *v11; // [rsp+68h] [rbp+28h] BYREF
+  IUnknownVtbl *v12; // [rsp+70h] [rbp+30h] BYREF
 
   v11 = a2;
   v12 = 0LL;
-  v3 = *a1;
+  v3 = (__int64 (__fastcall ***)(_QWORD, void *, struct IUnknown **))*a1;
   if ( v3 )
   {
     v11 = 0LL;
@@ -44,9 +44,9 @@ _QWORD *__fastcall winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt
   winrt::check_hresult((signed int *)&v11, v4, &v8);
   v8 = 0;
   v9 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(_QWORD *, __int64 *))(*v5 + 48LL))(v5, &v12);
+  v6 = ((__int64 (__fastcall *)(struct IUnknown *, IUnknownVtbl **))v5->lpVtbl[2].QueryInterface)(v5, &v12);
   winrt::check_hresult((signed int *)&v11, v6, &v8);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
-  *a2 = v12;
-  return a2;
+  a2->lpVtbl = v12;
+  return &a2->lpVtbl;
 }

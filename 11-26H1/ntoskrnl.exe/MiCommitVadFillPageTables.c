@@ -36,7 +36,7 @@ __int64 __fastcall MiCommitVadFillPageTables(__int64 a1)
   unsigned int v8; // ebx
   __int64 v9; // rdi
   __int64 v10; // rax
-  __int64 v11; // r15
+  _KPROCESS *v11; // r15
   ULONG_PTR v12; // rsi
   __int64 v13; // rdx
   unsigned __int64 v14; // r11
@@ -123,7 +123,7 @@ __int64 __fastcall MiCommitVadFillPageTables(__int64 a1)
     v9 = PteShadow | 0x8000000;
   }
   v10 = 1LL;
-  v11 = *(_QWORD *)v6;
+  v11 = *(_KPROCESS **)v6;
   v12 = *(_QWORD *)(v6 + 16);
   v13 = *(_QWORD *)(v6 + 184);
   v14 = *(_QWORD *)(v6 + 32);
@@ -169,9 +169,9 @@ LABEL_5:
   *(_QWORD *)&v56 = 0LL;
   DWORD2(v55) = 0;
   if ( v53
-    || (v41 = MiComputePreferredNode(v11, v5),
+    || (v41 = MiComputePreferredNode((__int64)v11, v5),
         DWORD2(v55) = 1,
-        BYTE12(v55) = MiLockWorkingSetForLargeMapping(v11, v42, v41),
+        BYTE12(v55) = MiLockWorkingSetForLargeMapping((__int64)v11, v42, v41),
         BYTE12(v55) == 17) )
   {
     BYTE12(v55) = MiLockWorkingSetShared(v11);
@@ -185,7 +185,7 @@ LABEL_5:
     }
     else
     {
-      if ( MiWorkingSetIsContended(v11, DWORD2(v55) == 1)
+      if ( MiWorkingSetIsContended((__int64)v11, DWORD2(v55) == 1)
         || (ShouldYieldProcessor = KeShouldYieldProcessor(), v28 = 0, v29 = 1, ShouldYieldProcessor) )
       {
         v29 = v28;
@@ -194,7 +194,7 @@ LABEL_5:
       if ( !v29 )
       {
         v17 = v58;
-        v11 = v55;
+        v11 = (_KPROCESS *)v55;
         v5 = BugCheckParameter2;
         goto LABEL_5;
       }
@@ -215,7 +215,7 @@ LABEL_5:
       }
       v17 = v58;
       v22 = 1LL;
-      v11 = v55;
+      v11 = (_KPROCESS *)v55;
       v52 = 1;
     }
     v23 = v59;
@@ -252,16 +252,16 @@ LABEL_5:
             }
             if ( v18 )
             {
-              MiUnlockPageTableInternal(v11, v18);
+              MiUnlockPageTableInternal((__int64)v11, v18);
             }
             LOBYTE(v19) = BYTE12(v55);
             if ( DWORD2(v55) == 1 )
             {
-              MiUnlockWorkingSetExclusive(v11, BYTE12(v55));
+              MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)v11, BYTE12(v55));
             }
             else
             {
-              MiUnlockWorkingSetShared(v11, v19);
+              MiUnlockWorkingSetShared((__int64)v11, v19);
             }
             v5 = BugCheckParameter2;
             goto LABEL_5;
@@ -373,16 +373,16 @@ LABEL_22:
   }
   if ( v18 )
   {
-    MiUnlockPageTableInternal(v11, v18);
+    MiUnlockPageTableInternal((__int64)v11, v18);
   }
   LOBYTE(v19) = BYTE12(v55);
   if ( DWORD2(v55) == 1 )
   {
-    MiUnlockWorkingSetExclusive(v11, BYTE12(v55));
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)v11, BYTE12(v55));
   }
   else
   {
-    MiUnlockWorkingSetShared(v11, v19);
+    MiUnlockWorkingSetShared((__int64)v11, v19);
   }
   return v54;
 }

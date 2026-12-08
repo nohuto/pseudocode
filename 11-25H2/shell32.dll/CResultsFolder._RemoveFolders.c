@@ -15,14 +15,14 @@ void __fastcall CResultsFolder::_RemoveFolders(CResultsFolder *this)
   _DWORD *v2; // rbx
   int v3; // ebx
   INT_PTR v4; // rsi
-  __int64 *Ptr; // rax
-  __int64 *v6; // rbp
+  IUnknown *Ptr; // rax
+  IUnknown *v6; // rbp
   struct _DPA *v7; // rcx
 
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 112));
   ILFree(*((LPITEMIDLIST *)this + 34));
   *((_QWORD *)this + 34) = 0LL;
-  SafeRelease<IViewSettings>((__int64 *)this + 36);
+  SafeRelease<IViewSettings>((IUnknown *)this + 36);
   v2 = (_DWORD *)*((_QWORD *)this + 19);
   if ( v2 )
   {
@@ -32,7 +32,7 @@ void __fastcall CResultsFolder::_RemoveFolders(CResultsFolder *this)
       v4 = v3;
       do
       {
-        Ptr = (__int64 *)DPA_GetPtr(*((HDPA *)this + 19), v4);
+        Ptr = (IUnknown *)DPA_GetPtr(*((HDPA *)this + 19), v4);
         v6 = Ptr;
         if ( Ptr )
         {

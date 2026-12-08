@@ -95,7 +95,7 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(void **a1)
   __int64 v53; // rcx
   _QWORD *n; // rax
   _QWORD *v55; // rdi
-  _QWORD *v56; // rbx
+  _QWORD **v56; // rbx
   __int64 v57; // rcx
   __int64 v58; // rcx
   void *v59; // rdx
@@ -181,7 +181,7 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(void **a1)
   HKEY hKey; // [rsp+98h] [rbp-2C0h] BYREF
   HANDLE *lpHandles[2]; // [rsp+A0h] [rbp-2B8h] BYREF
   HANDLE *v141; // [rsp+B0h] [rbp-2A8h]
-  HANDLE *v142; // [rsp+B8h] [rbp-2A0h]
+  void **v142; // [rsp+B8h] [rbp-2A0h]
   __int64 v143; // [rsp+C0h] [rbp-298h] BYREF
   __int128 v144; // [rsp+D0h] [rbp-288h] BYREF
   void *v145; // [rsp+E0h] [rbp-278h]
@@ -329,7 +329,7 @@ LABEL_209:
         v56 = v14;
         while ( v55 != v56 )
         {
-          std::wstring::wstring((__int64)v192, (__int64)(v55 + 2));
+          std::wstring::wstring((__int64)v192, (_RTL_CRITICAL_SECTION *)(v55 + 2));
           *(_OWORD *)v133 = *(_OWORD *)std::_Tree<std::_Tmap_traits<std::wstring,STARTUPAPPINFO,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,STARTUPAPPINFO>>,0>>::_Eqrange<std::wstring>(
                                          v57,
                                          v146,
@@ -916,7 +916,7 @@ LABEL_65:
             v137 |= 1u;
             if ( std::filesystem::exists((std::filesystem *)v188, v110) )
             {
-              std::wstring::wstring((__int64)lpData, (__int64)v188);
+              std::wstring::wstring((__int64)lpData, (_RTL_CRITICAL_SECTION *)v188);
               v137 = v109 | 2;
               StartupNotification::GetFileDescription(&v190, lpData);
               std::wstring::_Tidy_deallocate((void **)lpData);
@@ -1224,7 +1224,7 @@ LABEL_83:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x147,
-      (unsigned int)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
+      (__int64)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
       v13);
   }
 }

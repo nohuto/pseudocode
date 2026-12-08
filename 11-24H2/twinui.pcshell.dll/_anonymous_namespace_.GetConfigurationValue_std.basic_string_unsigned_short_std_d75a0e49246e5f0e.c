@@ -32,7 +32,7 @@ const WCHAR *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_s
   const char *v10; // r9
   const WCHAR *v11; // r8
   __int64 v12; // rax
-  void **v13; // rdx
+  _RTL_CRITICAL_SECTION *v13; // rdx
   const WCHAR *v14; // rdx
   char v16; // [rsp+20h] [rbp-218h]
   __int128 v17; // [rsp+28h] [rbp-210h] BYREF
@@ -88,7 +88,7 @@ const WCHAR *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_s
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xB6,
-        (unsigned int)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
+        (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
         v10);
       v6 = v24;
       v7 = v21;
@@ -136,14 +136,14 @@ const WCHAR *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_s
   if ( v19 )
   {
 LABEL_19:
-    v13 = (void **)&v17;
+    v13 = (_RTL_CRITICAL_SECTION *)&v17;
   }
   else
   {
 LABEL_18:
-    v13 = v6;
+    v13 = (_RTL_CRITICAL_SECTION *)v6;
   }
-  std::wstring::wstring((__int64)v7, (__int64)v13);
+  std::wstring::wstring((__int64)v7, v13);
   v14 = v7;
   if ( *((_QWORD *)v7 + 3) > 7uLL )
   {

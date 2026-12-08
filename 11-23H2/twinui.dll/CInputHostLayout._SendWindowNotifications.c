@@ -62,7 +62,7 @@ __int64 __fastcall CInputHostLayout::_SendWindowNotifications(RTL_SRWLOCK *a1, H
   int v42; // [rsp+68h] [rbp-71h]
   __int64 v43; // [rsp+70h] [rbp-69h] BYREF
   RTL_SRWLOCK *v44; // [rsp+78h] [rbp-61h] BYREF
-  RTL_SRWLOCK *v45; // [rsp+80h] [rbp-59h] BYREF
+  HWND v45; // [rsp+80h] [rbp-59h] BYREF
   RTL_SRWLOCK *v46; // [rsp+88h] [rbp-51h]
   HANDLE Parameter[3]; // [rsp+90h] [rbp-49h] BYREF
   tagRECT v48; // [rsp+A8h] [rbp-31h] BYREF
@@ -74,7 +74,7 @@ __int64 __fastcall CInputHostLayout::_SendWindowNotifications(RTL_SRWLOCK *a1, H
 
   v3 = a1 + 32;
   v46 = a1;
-  v45 = a1 + 32;
+  v45 = (HWND)&a1[32];
   AcquireSRWLockExclusive(a1 + 32);
   v7 = a1 + 33;
   v39 = a2;
@@ -310,13 +310,13 @@ __int64 __fastcall CInputHostLayout::_SendWindowNotifications(RTL_SRWLOCK *a1, H
   while ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v8 + 48LL))(v8, &v49) >= 0 );
   v10 = v36;
   v7 = v44;
-  v3 = v45;
+  v3 = (RTL_SRWLOCK *)v45;
 LABEL_41:
   AcquireSRWLockExclusive(v3);
   if ( (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v8 + 56LL))(v8) )
   {
     *(_QWORD *)&v48.left = 0LL;
-    v45 = (RTL_SRWLOCK *)a2;
+    v45 = a2;
     v10 = CTSimpleFixedArray<Microsoft::WRL::ComPtr<IPerWindowNotificationQueue>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IPerWindowNotificationQueue>>>::FindEx<CPerWindowNotificationQueueFinder>(
             v7,
             &v45,

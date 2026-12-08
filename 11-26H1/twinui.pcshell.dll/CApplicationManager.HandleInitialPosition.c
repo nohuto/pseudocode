@@ -75,7 +75,7 @@ __int64 __fastcall CApplicationManager::HandleInitialPosition(
   punk = 0LL;
   LODWORD(v31) = 2;
   v13 = *(void (__fastcall **)(char *, GUID *, __int64 *))(*((_QWORD *)this - 24) + 32LL);
-  v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v13((char *)this - 192, &GUID_00000000_0000_0000_c000_000000000046, v14);
   v10 = IUnknown_QueryService(
           punk,

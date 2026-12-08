@@ -71,7 +71,7 @@
 void __fastcall UnderlayInstance::TryShowAsync__ResumeCoro_1(__int64 a1, __int64 a2, __int64 a3)
 {
   _WORD *v4; // r12
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rbx
   void *v7; // rdx
   char is_signaled; // di

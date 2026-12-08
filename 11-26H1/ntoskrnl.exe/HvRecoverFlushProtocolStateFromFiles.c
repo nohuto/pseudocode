@@ -36,10 +36,10 @@ __int64 __fastcall HvRecoverFlushProtocolStateFromFiles(__int64 a1, __int64 a2)
   __int64 v23; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v24; // [rsp+48h] [rbp-B8h] BYREF
   _DWORD v25[2]; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 (__fastcall *v26)(); // [rsp+58h] [rbp-A8h]
+  __int64 (__fastcall *v26)(__int64, unsigned int, unsigned int, _QWORD *); // [rsp+58h] [rbp-A8h]
   PPRIVILEGE_SET *v27; // [rsp+60h] [rbp-A0h]
   __int64 v28; // [rsp+68h] [rbp-98h]
-  __int64 (__fastcall *v29)(); // [rsp+70h] [rbp-90h]
+  __int64 (__fastcall *v29)(__int64, unsigned int, unsigned int, _QWORD *); // [rsp+70h] [rbp-90h]
   char *v30; // [rsp+78h] [rbp-88h]
   PPRIVILEGE_SET Privileges[2]; // [rsp+80h] [rbp-80h] BYREF
   __int128 v32; // [rsp+90h] [rbp-70h] BYREF

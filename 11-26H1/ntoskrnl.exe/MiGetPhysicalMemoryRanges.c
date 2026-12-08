@@ -44,12 +44,12 @@ _QWORD *__fastcall MiGetPhysicalMemoryRanges(ULONG_PTR *a1, char a2)
     v20 = 1;
     while ( 1 )
     {
-      MiLockDynamicMemoryShared((__int64)a1, (__int64)CurrentThread);
+      MiLockDynamicMemoryShared((__int64)a1, CurrentThread);
       if ( v4 == &MiSystemPartition || !v4[2786] || v4[10] )
       {
         break;
       }
-      MiUnlockDynamicMemoryShared((__int64)v4, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)v4, CurrentThread);
       if ( !MiRebuildPartitionMemoryBlock(v4) )
       {
         return 0LL;
@@ -100,7 +100,7 @@ _QWORD *__fastcall MiGetPhysicalMemoryRanges(ULONG_PTR *a1, char a2)
   }
   if ( v20 )
   {
-    MiUnlockDynamicMemoryShared((__int64)v4, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)v4, CurrentThread);
   }
   if ( v8 )
   {

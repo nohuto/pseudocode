@@ -77,7 +77,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_SetupAppList(
           if ( !*((_BYTE *)this + 88)
             || (result = CLockScreenApplicationFlyout::_ShowClearSelectionOption(this, a2), (int)result >= 0) )
           {
-            if ( (unsigned int)(LoadStringW(&_ImageBase, 0x28D7u, (LPWSTR)this + 45, 260) - 1) <= 0x103 )
+            if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x28D7u, (LPWSTR)this + 45, 260) - 1) <= 0x103 )
             {
               LOBYTE(v6) = *((_BYTE *)this + 88) != 0;
               return CSimpleAppList::InitializeElement((__int64)v7, *((_DWORD *)this + 153), v14, v6);

@@ -11,7 +11,7 @@
 
 __int64 __fastcall StorPortpInvokeAcpiMethod(
         __int64 a1,
-        __int64 a2,
+        _MDL *a2,
         __int64 a3,
         void *a4,
         ULONG InputBufferLength,
@@ -40,16 +40,16 @@ __int64 __fastcall StorPortpInvokeAcpiMethod(
   }
   if ( a2 )
   {
-    if ( *(_WORD *)a2 != 1 )
+    if ( LOWORD(a2->Next) != 1 )
     {
       return 3238002694LL;
     }
-    if ( *(_DWORD *)(a2 + 4) < 4u )
+    if ( HIDWORD(a2->Next) < 4 )
     {
       return 3238002694LL;
     }
-    LOWORD(v15) = *(_WORD *)(a2 + 8);
-    BYTE2(v15) = *(_BYTE *)(a2 + 10);
+    LOWORD(v15) = a2->Size;
+    BYTE2(v15) = a2->MdlFlags;
     Adapter = RaidAdapterFindUnit((__int64)Adapter, v15);
     if ( !Adapter )
     {

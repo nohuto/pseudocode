@@ -54,7 +54,7 @@ __int64 __fastcall CDesktopPositioner::_GetRectAndFlagsFromPresentationArgs(
   CDesktopPositioner *v29; // rcx
   __int64 v30; // rbx
   int ScaleFactorForRect; // eax
-  int (__fastcall *v32)(struct IPresentationRequestedArgs *, __int64 *); // rbx
+  int (__fastcall *v32)(struct IPresentationRequestedArgs *, struct IInspectable **); // rbx
   int v33; // eax
   __int64 v34; // rdx
   __int64 v35; // r9
@@ -80,7 +80,7 @@ __int64 __fastcall CDesktopPositioner::_GetRectAndFlagsFromPresentationArgs(
   struct IApplicationView *v55; // [rsp+48h] [rbp-B8h] BYREF
   struct tagRECT v56; // [rsp+50h] [rbp-B0h] BYREF
   struct IUnknown *v57; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v58; // [rsp+68h] [rbp-98h] BYREF
+  struct IInspectable *v58; // [rsp+68h] [rbp-98h] BYREF
   struct IUnknown *v59[2]; // [rsp+70h] [rbp-90h] BYREF
   struct tagRECT v60; // [rsp+80h] [rbp-80h] BYREF
   unsigned int v61; // [rsp+90h] [rbp-70h] BYREF
@@ -95,7 +95,7 @@ __int64 __fastcall CDesktopPositioner::_GetRectAndFlagsFromPresentationArgs(
   int v70; // [rsp+D8h] [rbp-28h] BYREF
   bool v71[8]; // [rsp+E0h] [rbp-20h] BYREF
   __int64 v72; // [rsp+E8h] [rbp-18h] BYREF
-  struct IUnknown **v73; // [rsp+F0h] [rbp-10h]
+  struct IImmersiveMonitor **v73; // [rsp+F0h] [rbp-10h]
   enum TRY_POSITION_VIEW_FLAGS *v74; // [rsp+F8h] [rbp-8h]
   struct tagRECT *v75; // [rsp+100h] [rbp+0h]
   struct tagRECT *v76[2]; // [rsp+108h] [rbp+8h] BYREF
@@ -109,7 +109,7 @@ __int64 __fastcall CDesktopPositioner::_GetRectAndFlagsFromPresentationArgs(
   v8 = this;
   *(_QWORD *)&v56.right = this;
   v74 = a5;
-  v73 = (struct IUnknown **)a6;
+  v73 = a6;
   *a4 = 0LL;
   *(_DWORD *)a5 = 0;
   *a6 = 0LL;
@@ -217,7 +217,7 @@ LABEL_22:
             v27 = SHIsSameObject(v62, v65);
             wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
               (__int64 *)v59,
-              (__int64)v62);
+              v62);
             if ( !v27 && !v53 )
             {
               v25 = CDesktopPositioner::_AdjustSizeForMonitorChange(
@@ -310,8 +310,8 @@ LABEL_22:
       }
     }
     v58 = 0LL;
-    v32 = *(int (__fastcall **)(struct IPresentationRequestedArgs *, __int64 *))(*(_QWORD *)a2 + 32LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v58);
+    v32 = *(int (__fastcall **)(struct IPresentationRequestedArgs *, struct IInspectable **))(*(_QWORD *)a2 + 32LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v58);
     if ( v32(a2, &v58) < 0 )
     {
       goto LABEL_72;
@@ -342,7 +342,7 @@ LABEL_43:
 LABEL_44:
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v56.right);
 LABEL_45:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v58);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v58);
       goto LABEL_22;
     }
     if ( !v61 )
@@ -353,7 +353,7 @@ LABEL_72:
       v48 = v59[0];
       if ( v59[0] )
       {
-        *v73 = v59[0];
+        *v73 = (struct IImmersiveMonitor *)v59[0];
         ((void (__fastcall *)(struct IUnknown *))v48->lpVtbl->AddRef)(v48);
       }
       else
@@ -364,7 +364,7 @@ LABEL_72:
       *v75 = (struct tagRECT)v11;
       if ( v10 )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v58);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v58);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v55);
         v13 = 0;
         goto LABEL_86;

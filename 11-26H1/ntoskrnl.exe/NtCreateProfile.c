@@ -24,7 +24,7 @@ NTSTATUS NtCreateProfile(
   __int128 v15; // [rsp+60h] [rbp-48h] BYREF
 
   v15 = 0LL;
-  PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
+  PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
   WORD4(v15) = PrimaryGroupThread;
   if ( Affinity == -1LL )
   {

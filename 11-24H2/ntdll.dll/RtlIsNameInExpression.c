@@ -14,17 +14,17 @@ BOOLEAN RtlIsNameInExpression(PCUNICODE_STRING Expression, PCUNICODE_STRING Name
 {
   NTSTATUS v6; // eax
   BOOLEAN IsNameInExpressionPrivate; // bl
-  __int128 v9; // [rsp+30h] [rbp-18h] BYREF
+  _UNICODE_STRING v9; // [rsp+30h] [rbp-18h] BYREF
 
   v9 = 0LL;
   if ( IgnoreCase && !UpcaseTable )
   {
-    v6 = RtlpUpcaseUnicodeStringPrivate((__int64)&v9, &Name->Length);
+    v6 = RtlpUpcaseUnicodeStringPrivate(&v9, &Name->Length);
     if ( v6 < 0 )
     {
       RtlRaiseStatus(v6);
     }
-    Name = (PCUNICODE_STRING)&v9;
+    Name = &v9;
     IgnoreCase = 0;
   }
   IsNameInExpressionPrivate = RtlpIsNameInExpressionPrivate(
@@ -33,9 +33,9 @@ BOOLEAN RtlIsNameInExpression(PCUNICODE_STRING Expression, PCUNICODE_STRING Name
                                 IgnoreCase,
                                 0,
                                 (__int64)UpcaseTable);
-  if ( *((_QWORD *)&v9 + 1) )
+  if ( v9.Buffer )
   {
-    RtlpSysVolFree(*((void **)&v9 + 1));
+    RtlpSysVolFree(v9.Buffer);
   }
   return IsNameInExpressionPrivate;
 }

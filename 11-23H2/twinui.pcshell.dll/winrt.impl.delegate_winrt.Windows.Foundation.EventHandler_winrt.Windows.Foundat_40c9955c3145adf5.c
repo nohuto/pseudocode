@@ -24,12 +24,12 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
   winrt::Windows::Internal::Shell::implementation::BootProviderActivator *v8; // [rsp+30h] [rbp-28h] BYREF
   std::_Ref_count_base *v9; // [rsp+38h] [rbp-20h]
   int v10; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v12; // [rsp+70h] [rbp+18h] BYREF
+  RTL_SRWLOCK v11; // [rsp+68h] [rbp+10h] BYREF
+  RTL_SRWLOCK v12; // [rsp+70h] [rbp+18h] BYREF
   char v13; // [rsp+78h] [rbp+20h] BYREF
 
-  v12 = a3;
-  v11 = a2;
+  v12.Ptr = (PVOID)a3;
+  v11.Ptr = (PVOID)a2;
   v3 = a1 + 8;
   v4 = winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
          (winrt::Windows::Foundation::IUnknown *)&v10,

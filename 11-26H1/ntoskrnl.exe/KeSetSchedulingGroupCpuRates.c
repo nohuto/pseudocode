@@ -195,6 +195,6 @@ LABEL_19:
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( (WORD2(xmmword_140FC1C10) & 0x4000) != 0 )
   {
-    EtwTraceSchedulingGroup((__int64 *)*a2, 1380);
+    EtwTraceSchedulingGroup(*a2, 1380);
   }
 }

@@ -21,7 +21,7 @@
 char __fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
         _QWORD *a2,
-        _QWORD *a3)
+        struct IInspectableVtbl *a3)
 {
   __int64 (__fastcall ***v5)(_QWORD, void *, __int64 *); // rcx
   signed int v6; // eax
@@ -54,7 +54,11 @@ char __fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::
   winrt::check_hresult(&v10, v6, &v12);
   v12 = 0;
   v13 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _BYTE *))(*(_QWORD *)v7 + 80LL))(v7, *a2, *a3, v15);
+  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), _BYTE *))(*(_QWORD *)v7 + 80LL))(
+         v7,
+         *a2,
+         a3->QueryInterface,
+         v15);
   winrt::check_hresult(&v10, v8, &v12);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
   return v15[0];

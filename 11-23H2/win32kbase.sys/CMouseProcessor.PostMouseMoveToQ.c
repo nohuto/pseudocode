@@ -15,7 +15,7 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
         struct tagQ *a2,
         const struct tagLOGICALPOINT *a3)
 {
-  unsigned int *v6; // rsi
+  LARGE_INTEGER *v6; // rsi
   char v7; // dl
   _QWORD *v8; // rbx
 
@@ -23,7 +23,7 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5600);
   }
-  v6 = (unsigned int *)&this[442];
+  v6 = this + 442;
   CMouseProcessor::MouseMoveTimes::EnsureMoveTime(this + 442);
   if ( qword_1C028D490
     && (unsigned int)qword_1C028D490(*((_QWORD *)a2 + 12))
@@ -55,7 +55,7 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
     ApiSetEditionPostMouseMoveToQ(
       (__int64)a2,
       *(unsigned __int16 *)a3 | (*((unsigned __int16 *)a3 + 2) << 16),
-      *v6,
+      v6->LowPart,
       this[443].QuadPart,
       this[432].QuadPart,
       (__int64)a2 + 420);
@@ -65,7 +65,7 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
   {
     *v8 = 0LL;
   }
-  *(_QWORD *)v6 = 0LL;
+  v6->QuadPart = 0LL;
   this[443].QuadPart = 0LL;
   this[444].QuadPart = 0LL;
 }

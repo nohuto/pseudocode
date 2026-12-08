@@ -53,7 +53,7 @@ char __fastcall TcpInspectListenerRedirect(
   USHORT v31; // [rsp+62h] [rbp-9Eh]
   volatile signed __int32 *v32; // [rsp+68h] [rbp-98h] BYREF
   int v33; // [rsp+70h] [rbp-90h]
-  __int64 v34; // [rsp+78h] [rbp-88h]
+  __int64 *v34; // [rsp+78h] [rbp-88h]
   IN6_ADDR *addr; // [rsp+80h] [rbp-80h]
   USHORT *v36; // [rsp+88h] [rbp-78h]
   NET_BUFFER_LIST *v37; // [rsp+90h] [rbp-70h]
@@ -71,7 +71,7 @@ char __fastcall TcpInspectListenerRedirect(
   v38 = a2;
   v40 = a1;
   *(_QWORD *)&v41.Data1 = a7;
-  v34 = (__int64)a5;
+  v34 = a5;
   memset(v42, 0, sizeof(v42));
   v10 = *a5;
   v11 = *a3;
@@ -128,18 +128,13 @@ char __fastcall TcpInspectListenerRedirect(
       v22 = 0;
       v23 = &v42[0].sa_data[2];
     }
-    v12 = InetFindAndReferenceLocalAddressAf(
-            a4,
-            **(_QWORD **)(*(_QWORD *)(*(_QWORD *)v34 + 32LL) + 8LL),
-            0,
-            (__int64)v23,
-            v22);
+    v12 = InetFindAndReferenceLocalAddressAf(a4, **(_QWORD **)(*(_QWORD *)(*v34 + 32) + 8LL), 0, (__int64)v23, v22);
     if ( v12 )
     {
       v24 = *(_WORD *)v42[0].sa_data;
       CompartmentContext = (__int64 *)InetGetCompartmentContext(
                                         (KSPIN_LOCK *)TcpCompartmentSet,
-                                        ***(_DWORD ***)(*(_QWORD *)(*(_QWORD *)v34 + 32LL) + 8LL));
+                                        ***(_DWORD ***)(*(_QWORD *)(*v34 + 32) + 8LL));
       v26 = InetLookupPortEndpoint(*CompartmentContext, v24, a4, v12, 2, 0);
       if ( v26 )
       {
@@ -191,7 +186,7 @@ LABEL_8:
   if ( (unk_1C022270F & 2) != 0 )
   {
     v28 = (SCOPE_ID **)v34;
-    InetFormatLocalSockAddrAtDispatchLevel(a4, 0, *(_QWORD *)(*(_QWORD *)v34 + 32LL), v36[1]);
+    InetFormatLocalSockAddrAtDispatchLevel(a4, 0, *(_QWORD *)(*v34 + 32), v36[1]);
     InetFormatSockAddrAtDispatchLevel(*(_WORD *)(a4 + 24), 0, 1, *(const IN_ADDR **)&(*v28)[6].0, (*v28)[5], *v36);
     if ( dword_1C021B774 )
     {

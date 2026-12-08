@@ -52,7 +52,7 @@ __int64 __fastcall MiProcessPatchImageCfg(__int64 a1, _DWORD *a2, unsigned int *
       }
       LODWORD(Base[0]) = 0;
       RtlEnumerateHotPatchPatches(a2, a3, (__int64)MiFillPatchCallTargets, (__int64)Base);
-      qsort(Base[1], LODWORD(Base[0]), 0x10uLL, MiPatchCfgCallTargetsSort);
+      qsort(Base[1], LODWORD(Base[0]), 0x10uLL, (int (__cdecl *)(const void *, const void *))MiPatchCfgCallTargetsSort);
     }
     MiLockVad((__int64)CurrentThread, a1);
     if ( (unsigned int)MiVadDeleted(a1) )

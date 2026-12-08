@@ -49,7 +49,7 @@ __int64 __fastcall SepCopyTokenLoggingInformation(
     LODWORD(v11) = *(_DWORD *)(v11 + 40);
   }
   *(_DWORD *)(a2 + 52) = v11;
-  SepCopyTokenIntegrity(a1, (__int64)Sid);
+  SepCopyTokenIntegrity(a1, (_SID_AND_ATTRIBUTES *)Sid);
   v12 = *RtlSubAuthorityCountSid(Sid[0]);
   if ( (_BYTE)v12 )
   {

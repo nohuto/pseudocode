@@ -40,7 +40,7 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
   __int64 v24; // [rsp+B0h] [rbp+8h] BYREF
   signed int v25; // [rsp+C0h] [rbp+18h] BYREF
-  void (__fastcall ***v26)(_QWORD, void *, __int64 *); // [rsp+C8h] [rbp+20h] BYREF
+  RTL_SRWLOCK v26; // [rsp+C8h] [rbp+20h] BYREF
 
   v4 = (__int64 *)((char *)this + 72);
   try
@@ -50,7 +50,7 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
     if ( v6 )
     {
       from_cx<winrt::Windows::UI::Xaml::UIElement>((winrt *)&v16, v6);
-      v26 = 0LL;
+      v26.Ptr = 0LL;
       v7 = v16;
       if ( a2 == 6 )
       {
@@ -86,7 +86,7 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
             &v12,
             &v17);
         }
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v26, &v12);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v26, &v12);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
         v8 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13;
       }
@@ -124,15 +124,18 @@ __int64 __fastcall TaskViewFrame::MoveFocus(TaskViewFrame *this, int a2)
             &v14,
             &v18);
         }
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v26, &v14);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v26, &v14);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
         v8 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15;
       }
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(v8);
-      if ( v26 )
+      if ( v26.Ptr )
       {
         v19 = 0LL;
-        (**v26)(v26, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Controls::IControl>, &v19);
+        (**(void (__fastcall ***)(PVOID, void *, __int64 *))v26.Ptr)(
+          v26.Ptr,
+          &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Controls::IControl>,
+          &v19);
         v9 = v19;
         v20[0] = v19;
       }

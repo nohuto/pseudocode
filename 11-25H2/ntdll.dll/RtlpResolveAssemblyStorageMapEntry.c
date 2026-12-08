@@ -314,7 +314,7 @@ LABEL_16:
                   &v49.Length,
                   0LL,
                   0LL,
-                  (__int64)&RelativeName) < 0 )
+                  &RelativeName) < 0 )
       {
         DbgPrintEx(
           0x33u,

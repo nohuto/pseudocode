@@ -55,8 +55,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         return;
       case 4:
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                          (__int64 *)(a1 + 121),
-                          (_QWORD *)a1 + 5);
+                          (RTL_SRWLOCK *)(a1 + 121),
+                          (RECT *)(a1 + 40));
         v6 = (winrt::hstring *)winrt::impl::consume_Windows_Foundation_IStringable<winrt::WindowsUdk::UI::StartScreen::TileId>::ToString(
                                  (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))InstanceAsync,
                                  (_QWORD *)a1 + 6,
@@ -79,8 +79,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
           *((_QWORD *)a1 + 9) = a1 + 64;
           v10 = winrt::hstring::hstring((winrt::hstring *)(a1 + 64), L"Change");
           v11 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                  (__int64 *)(a1 + 121),
-                  (_QWORD *)a1 + 10);
+                  (RTL_SRWLOCK *)(a1 + 121),
+                  (RECT *)a1 + 5);
           winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppLevelTileAsync(
             *(_QWORD *)(a1 + 113),
             v11,
@@ -90,14 +90,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)a1 + 3);
         }
-        goto LABEL_6;
+        goto LABEL_11;
       case 5:
         v3 = (__int64 *)(a1 + 24);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v3);
         }
-LABEL_6:
+LABEL_11:
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)a1 + 2);
 LABEL_12:
         winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileChanged_::_8_::_parameters_::__parameters_((__int64)(a1 + 113));
@@ -114,6 +114,6 @@ LABEL_12:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

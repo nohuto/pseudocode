@@ -241,7 +241,8 @@ LABEL_54:
     v25 = ObpIncrementHandleCountEx(2u, (__int64)&v39, a3, (__int64)v20, a8, v22, 0LL);
     goto LABEL_55;
   }
-  if ( (v17 & 8) != 0 || *(_UNKNOWN **)(v23 + 152) != &SeDefaultObjectMethod )
+  if ( (v17 & 8) != 0
+    || *(__int64 (__fastcall **)(__int64, int, ULONG *, struct _KLOCK_ENTRIES *, ULONG *, __int64 *, int, __int64))(v23 + 152) != SeDefaultObjectMethod )
   {
     v24 = 0LL;
     v42 = 10LL;

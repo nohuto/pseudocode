@@ -103,14 +103,7 @@ __int64 __fastcall NtfsRepairStorageReserve(__int64 a1, _IRP *a2)
   v56 = 0;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v66 = 0LL;
-  v7 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)v57,
-         &v64,
-         (__int64)&v63,
-         (__int64)&v62,
-         1);
+  v7 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)v57, &v64, (__int64)&v63, (__int64)&v62, 1);
   v8 = v7;
   if ( (unsigned int)(v7 - 2) > 2 && v7 != 6 )
   {
@@ -129,7 +122,7 @@ LABEL_7:
     }
     return v9;
   }
-  if ( !NtfsEffectiveMode((__int64)a2) || v62 && _bittest16((const signed __int16 *)(v62 + 104), 9u) )
+  if ( !NtfsEffectiveMode(a2) || v62 && _bittest16((const signed __int16 *)(v62 + 104), 9u) )
   {
     Options = CurrentStackLocation->Parameters.Create.Options;
     v60 = Options;

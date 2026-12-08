@@ -17,7 +17,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   int v2; // eax
   int v3; // eax
   int v4; // eax
-  bool v5; // bl
+  char v5; // bl
   int v7; // [rsp+20h] [rbp-20h] BYREF
   __int64 v8; // [rsp+28h] [rbp-18h] BYREF
   __int64 v9; // [rsp+30h] [rbp-10h] BYREF

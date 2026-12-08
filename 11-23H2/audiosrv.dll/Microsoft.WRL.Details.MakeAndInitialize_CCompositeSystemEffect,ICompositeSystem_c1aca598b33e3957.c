@@ -66,7 +66,7 @@ LABEL_5:
       return v19;
     }
     while ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                            (__int64)v12 + 88,
+                            (struct _GUID *)((char *)v12 + 88),
                             (_OWORD *)(v13 + 16LL * v18)) )
     {
       if ( ++v18 >= v14 )

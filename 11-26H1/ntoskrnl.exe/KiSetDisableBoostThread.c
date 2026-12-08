@@ -16,9 +16,9 @@ __int64 __fastcall KiSetDisableBoostThread(struct _KTHREAD *a1, int a2, struct _
   signed __int8 v6; // cf
   unsigned int v7; // edi
   int v9; // eax
-  unsigned int v10; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+58h] [rbp+10h] BYREF
 
-  v10 = 0;
+  v10.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
@@ -44,10 +44,10 @@ __int64 __fastcall KiSetDisableBoostThread(struct _KTHREAD *a1, int a2, struct _
     }
     else
     {
-      KiSetForegroundBoost((__int64)a1);
+      KiSetForegroundBoost(a1);
     }
     v9 = KiComputeThreadPriority(a1, 0, 0);
-    KiSetPriorityThread((unsigned __int64)a1, a3, v9);
+    KiSetPriorityThread(a1, a3, v9);
   }
   a1->ThreadLock = 0LL;
   return v7;

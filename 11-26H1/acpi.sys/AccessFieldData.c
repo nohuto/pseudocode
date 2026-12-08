@@ -22,7 +22,7 @@ __int64 __fastcall AccessFieldData(__int64 a1, __int64 a2, unsigned int *a3, __i
   __int64 v9; // rdi
   __int64 result; // rax
   unsigned int v11; // ebx
-  int v12; // ecx
+  unsigned int v12; // ecx
   unsigned int v13; // r12d
   unsigned int v14; // eax
   __int64 v15; // r8

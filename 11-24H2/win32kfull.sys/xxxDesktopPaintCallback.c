@@ -37,7 +37,7 @@ _BOOL8 __fastcall xxxDesktopPaintCallback(__int64 a1, Gre::Base *a2, const RECT 
   __int64 v27; // rdx
   __int64 v28; // rcx
   __int64 v29; // rcx
-  BOOL v30; // esi
+  _BOOL8 v30; // rsi
   __int64 v32; // rdx
   __int64 v33; // rcx
   __int64 v34; // rcx
@@ -128,7 +128,7 @@ _BOOL8 __fastcall xxxDesktopPaintCallback(__int64 a1, Gre::Base *a2, const RECT 
   }
   else if ( *(_DWORD *)(W32GetUserSessionState(v20) + 50344) )
   {
-    v30 = 0;
+    LODWORD(v30) = 0;
   }
   else
   {

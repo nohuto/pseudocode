@@ -85,10 +85,10 @@ __int64 __fastcall EngStretchBltOld(
   Gre::Base *v53; // rcx
   struct Gre::Base::SESSION_GLOBALS *v54; // r9
   BOOL (__stdcall *v55)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // r13
-  unsigned __int64 v56; // rax
+  struct _XLATEOBJ *v56; // rax
   int v57; // eax
   BOOL (__stdcall *v58)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rax
-  unsigned __int64 v59; // r9
+  struct _XLATEOBJ *v59; // r9
   stretch *v60; // r8
   int v61; // eax
   int v62; // ecx
@@ -112,7 +112,7 @@ __int64 __fastcall EngStretchBltOld(
   unsigned int v80; // ecx
   _DWORD *v81; // rax
   _DWORD *v82; // rcx
-  unsigned __int64 v83; // rdx
+  struct _XLATEOBJ *v83; // rdx
   unsigned int v84; // r8d
   unsigned int v85; // eax
   __int64 v86; // rcx
@@ -148,12 +148,12 @@ __int64 __fastcall EngStretchBltOld(
   __int64 v117; // [rsp+98h] [rbp-370h] BYREF
   struct _SURFOBJ *v118; // [rsp+A0h] [rbp-368h]
   unsigned __int64 v119; // [rsp+A8h] [rbp-360h]
-  unsigned __int64 v120; // [rsp+B0h] [rbp-358h]
+  struct _XLATEOBJ *v120; // [rsp+B0h] [rbp-358h]
   SIZEL sizl; // [rsp+B8h] [rbp-350h]
   struct tagCOLORADJUSTMENT *v122; // [rsp+C0h] [rbp-348h]
   struct REGION *v123; // [rsp+C8h] [rbp-340h] BYREF
   XCLIPOBJ *v124; // [rsp+D0h] [rbp-338h]
-  unsigned __int64 v125; // [rsp+D8h] [rbp-330h]
+  struct _XLATEOBJ *v125; // [rsp+D8h] [rbp-330h]
   BOOL (__stdcall *v126)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // [rsp+E0h] [rbp-328h]
   __int64 v127; // [rsp+E8h] [rbp-320h] BYREF
   char v128; // [rsp+F0h] [rbp-318h]
@@ -200,7 +200,7 @@ __int64 __fastcall EngStretchBltOld(
   int v169; // [rsp+268h] [rbp-1A0h]
   struct _RECTL v170; // [rsp+270h] [rbp-198h] BYREF
   _BYTE v171[160]; // [rsp+280h] [rbp-188h] BYREF
-  _BYTE v172[4]; // [rsp+320h] [rbp-E8h] BYREF
+  char v172[4]; // [rsp+320h] [rbp-E8h] BYREF
   char v173[156]; // [rsp+324h] [rbp-E4h] BYREF
 
   v124 = (XCLIPOBJ *)a4;
@@ -209,7 +209,7 @@ __int64 __fastcall EngStretchBltOld(
   v118 = a2;
   v14 = a1;
   *(_QWORD *)&v114[1] = a1;
-  v125 = (unsigned __int64)a5;
+  v125 = a5;
   v146 = a4;
   v122 = a6;
   v134 = (Gre::Base *)a7;
@@ -285,7 +285,7 @@ LABEL_215:
       v17 = a11;
       a4 = (struct _CLIPOBJ *)v124;
     }
-    if ( !v125 || (v25 = 1, (*(_DWORD *)(v125 + 4) & 8) == 0) )
+    if ( !v125 || (v25 = 1, (v125->flXlate & 8) == 0) )
     {
       v25 = 0;
     }
@@ -383,7 +383,7 @@ LABEL_41:
       v37 = *((_DWORD *)v130 + 28);
       if ( (v37 & 0x40000) == 0 )
       {
-        if ( v125 && (*(_DWORD *)(v125 + 4) & 1) == 0 )
+        if ( v125 && (v125->flXlate & 1) == 0 )
         {
           v38 = v118;
         }
@@ -425,10 +425,10 @@ LABEL_41:
                       if ( v46 )
                       {
                         v46->iUniq = 0;
-                        *((_QWORD *)&v166 + 1) = __PAIR64__(v120, v119);
+                        *((_QWORD *)&v166 + 1) = __PAIR64__((unsigned int)v120, v119);
                         if ( (*((_DWORD *)v19 + 28) & 0x400) != 0 )
                         {
-                          v47 = (*(__int64 (__fastcall **)(SURFOBJ *, struct _SURFOBJ *, _QWORD, unsigned __int64, __int128 *, struct _RECTL *))(v23 + 2832))(
+                          v47 = (*(__int64 (__fastcall **)(SURFOBJ *, struct _SURFOBJ *, _QWORD, struct _XLATEOBJ *, __int128 *, struct _RECTL *))(v23 + 2832))(
                                   v46,
                                   v118,
                                   0LL,
@@ -438,7 +438,7 @@ LABEL_41:
                         }
                         else
                         {
-                          v47 = ((__int64 (__fastcall *)(SURFOBJ *, struct _SURFOBJ *, _QWORD, unsigned __int64, __int128 *, struct _RECTL *))EngCopyBits)(
+                          v47 = ((__int64 (__fastcall *)(SURFOBJ *, struct _SURFOBJ *, _QWORD, struct _XLATEOBJ *, __int128 *, struct _RECTL *))EngCopyBits)(
                                   v46,
                                   v118,
                                   0LL,
@@ -495,7 +495,7 @@ LABEL_61:
       {
         v163 = *(__m128i *)a8;
         LODWORD(v120) = _mm_cvtsi128_si32(v163);
-        LODWORD(v161) = v120 - 1;
+        LODWORD(v161) = (_DWORD)v120 - 1;
         DWORD1(v161) = v163.m128i_i32[1] - 1;
         LODWORD(v116) = a8->right;
         DWORD2(v161) = (_DWORD)v116 + 1;
@@ -516,7 +516,7 @@ LABEL_61:
           && SDWORD1(v161) <= v16->bottom
           && SHIDWORD(v161) >= v16->top )
         {
-          v163.m128i_i32[0] = v120 - v161;
+          v163.m128i_i32[0] = (_DWORD)v120 - v161;
           v163.m128i_i32[1] -= DWORD1(v161);
           v163.m128i_i32[2] = (_DWORD)v116 - v161;
           v163.m128i_i32[3] -= DWORD1(v161);
@@ -660,7 +660,7 @@ LABEL_104:
               {
                 v59 = v125;
               }
-              ((void (__fastcall *)(unsigned __int64, char *, _QWORD, unsigned __int64, struct _RECTL *, struct _RECTL *))v58)(
+              ((void (__fastcall *)(unsigned __int64, char *, _QWORD, struct _XLATEOBJ *, struct _RECTL *, struct _RECTL *))v58)(
                 ((unsigned __int64)v131 + 24) & -(__int64)(v131 != 0LL),
                 v19 + 24,
                 0LL,
@@ -741,7 +741,7 @@ LABEL_214:
             {
               goto LABEL_213;
             }
-            if ( v109 == 3 && !v137 && (!v120 || (*(_DWORD *)(v120 + 4) & 1) != 0) )
+            if ( v109 == 3 && !v137 && (!v120 || (v120->flXlate & 1) != 0) )
             {
               v68 = *((_DWORD *)v19 + 24);
               if ( *(_DWORD *)(*(_QWORD *)&v114[1] + 96LL) == v68 && ((v68 - 3) & 0xFFFFFFFC) == 0 && v68 != 5 )
@@ -777,7 +777,7 @@ LABEL_214:
                         &v165,
                         (struct _RECTL *)&v168.top,
                         v108);
-                      ERECTL::operator+=((__int64)&v160, (__int64)&v165);
+                      ERECTL::operator+=(&v160, &v165);
                       v70 = (int)v116;
                     }
                   }
@@ -850,7 +850,7 @@ LABEL_214:
             v83 = v120;
             if ( v120 )
             {
-              if ( (*(_BYTE *)(v120 + 4) & 1) != 0 )
+              if ( (v120->flXlate & 1) != 0 )
               {
                 v83 = 0LL;
               }
@@ -939,7 +939,7 @@ LABEL_214:
                   v87[1] = v96;
                   if ( v96 )
                   {
-                    v97 = (*(__int64 (__fastcall **)(_DWORD *, _DWORD *, struct tagCOLORADJUSTMENT *, struct _SURFOBJ *, unsigned __int64, LONG, LONG, _DWORD))&sizl)(
+                    v97 = (*(__int64 (__fastcall **)(_DWORD *, _DWORD *, struct tagCOLORADJUSTMENT *, struct _SURFOBJ *, struct _XLATEOBJ *, LONG, LONG, _DWORD))&sizl)(
                             v92,
                             v87,
                             v88,
@@ -964,7 +964,7 @@ LABEL_214:
                   }
                   else if ( v111 )
                   {
-                    (*(void (__fastcall **)(_DWORD *, _DWORD *, struct tagCOLORADJUSTMENT *, _QWORD, unsigned __int64, LONG, LONG, _DWORD))&sizl)(
+                    (*(void (__fastcall **)(_DWORD *, _DWORD *, struct tagCOLORADJUSTMENT *, _QWORD, struct _XLATEOBJ *, LONG, LONG, _DWORD))&sizl)(
                       v92,
                       v87,
                       v88,
@@ -1048,11 +1048,11 @@ LABEL_198:
                     {
                       v126 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))(*(_QWORD *)&v22 + 2832LL);
                     }
-                    ((void (__fastcall *)(PVOID *, __int64, _BYTE *, unsigned __int64, __int128 *, __int64 *))v126)(
+                    ((void (__fastcall *)(PVOID *, __int64, char *, unsigned __int64, __int128 *, __int64 *))v126)(
                       v98 + 3,
                       (v127 + 24) & -(__int64)(v127 != 0),
                       v172,
-                      v125 & -(__int64)(v141 != 0),
+                      (unsigned __int64)v125 & -(__int64)(v141 != 0),
                       &v161,
                       &v115);
                   }

@@ -22,13 +22,13 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
   __int64 v14; // rax
   _QWORD *v15; // r9
   __int64 v16; // rdx
-  _QWORD *v18; // rdx
+  struct _KLOCK_ENTRY *v18; // rdx
   unsigned int v19; // edx
   __int64 v20; // rcx
-  __int64 v21; // rcx
+  __int64 Next; // rcx
   volatile __int64 *v22; // rcx
-  unsigned __int8 v23; // al
-  _OWORD v24[4]; // [rsp+20h] [rbp-48h] BYREF
+  unsigned __int8 Lock; // al
+  _KLOCK_QUEUE_HANDLE v24; // [rsp+20h] [rbp-48h] BYREF
 
   v4 = *(_QWORD **)(a1 + 192);
   v6 = *(_WORD *)(a2 + 1058);
@@ -39,7 +39,7 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
   *(_WORD *)(a3 + 10) = v6;
   v11 = a2 + v9;
   v12 = 0LL;
-  v24[0] = 0LL;
+  v24.LockQueue = 0LL;
   if ( !v6 )
   {
     return 0;
@@ -70,12 +70,12 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
   {
     return 0;
   }
-  *((_QWORD *)&v24[0] + 1) = a2;
-  *(_QWORD *)&v24[0] = 0LL;
-  v18 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)a2, (__int64)v24);
+  v24.LockQueue.Lock = (unsigned __int64 *volatile)a2;
+  v24.LockQueue.Next = 0LL;
+  v18 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)a2, (__int64)&v24);
   if ( v18 )
   {
-    KxWaitForLockOwnerShip((__int64)v24, v18);
+    KxWaitForLockOwnerShip((__int64)&v24, v18);
   }
   v19 = 0;
   *(_QWORD *)a3 = *(_QWORD *)(a2 + 16);
@@ -97,20 +97,23 @@ char __fastcall KiJoinCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 a3)
   }
   *(_QWORD *)(a2 + 8LL * *(unsigned __int8 *)(a1 + 209) + 24) = *(_QWORD *)a3;
   *(_QWORD *)(a2 + 8) |= *(_QWORD *)(a1 + 200);
-  _m_prefetchw(v24);
-  v21 = *(_QWORD *)&v24[0];
-  if ( *(_QWORD *)&v24[0] )
+  _m_prefetchw(&v24);
+  Next = (__int64)v24.LockQueue.Next;
+  if ( v24.LockQueue.Next )
   {
     goto LABEL_17;
   }
-  if ( (_OWORD *)_InterlockedCompareExchange64(*((volatile signed __int64 **)&v24[0] + 1), 0LL, (signed __int64)v24) != v24 )
+  if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                (volatile signed __int64 *)v24.LockQueue.Lock,
+                                0LL,
+                                (signed __int64)&v24) != &v24 )
   {
-    v21 = KxWaitForLockChainValid((__int64 *)v24);
+    Next = KxWaitForLockChainValid(&v24);
 LABEL_17:
-    *(_QWORD *)&v24[0] = 0LL;
-    v22 = (volatile __int64 *)(v21 + 8);
-    v23 = BYTE8(v24[0]);
-    if ( ((v23 ^ (unsigned __int8)_InterlockedExchange64(v22, *((__int64 *)&v24[0] + 1))) & 4) != 0 )
+    v24.LockQueue.Next = 0LL;
+    v22 = (volatile __int64 *)(Next + 8);
+    Lock = (unsigned __int8)v24.LockQueue.Lock;
+    if ( ((Lock ^ (unsigned __int8)_InterlockedExchange64(v22, (__int64)v24.LockQueue.Lock)) & 4) != 0 )
     {
       KeWakeAddressAll((unsigned __int64)v22);
     }

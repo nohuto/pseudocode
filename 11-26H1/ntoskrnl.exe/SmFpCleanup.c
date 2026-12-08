@@ -17,14 +17,14 @@
 void __fastcall SmFpCleanup(__int64 a1)
 {
   __int64 v2; // rbx
-  unsigned int **v3; // rdi
+  struct _MDL **v3; // rdi
 
   v2 = 0LL;
   do
   {
     while ( 1 )
     {
-      v3 = *(unsigned int ***)(a1 + 8 * v2 + 40);
+      v3 = *(struct _MDL ***)(a1 + 8 * v2 + 40);
       if ( !v3 )
       {
         break;

@@ -11,7 +11,7 @@ __int64 EditionMouseCaptureHitTest()
 {
   __int64 result; // rax
   int *v1; // r8
-  int *v2; // r9
+  struct tagPOINT *v2; // r9
   const struct tagWND *v3; // r10
 
   result = IsThreadDesktopComposed(gptiCurrent);

@@ -17,19 +17,19 @@
  *     NtfsTelemetryGuard
  */
 
-__int64 __fastcall NtfsManageBypassIo(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsManageBypassIo(__int64 a1, PIRP a2)
 {
-  __int64 v2; // rbx
-  int *v4; // r14
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  _IRP *MasterIrp; // r14
   unsigned int Info; // eax
   unsigned int v7; // ebx
   int v9; // eax
   unsigned int v10; // r8d
   unsigned int v11; // r8d
 
-  v2 = a2[23];
-  v4 = (int *)a2[3];
-  if ( *(_DWORD *)(v2 + 16) < 0x18u )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x18 )
   {
     v7 = -1073741789;
     if ( NtfsStatusDebugFlags )
@@ -47,12 +47,12 @@ LABEL_37:
     return v7;
   }
   if ( *(_QWORD *)(*(_QWORD *)(a1 + 104) + 11784LL)
-    || (v9 = *v4, *v4 != 1) && v9 != 3 && v9 != 8
+    || (v9 = *(_DWORD *)&MasterIrp->Type, *(_DWORD *)&MasterIrp->Type != 1) && v9 != 3 && v9 != 8
     || (NtfsBypassIoInit(a1), *(_QWORD *)(*(_QWORD *)(a1 + 104) + 11784LL)) )
   {
-    if ( *v4 == 1 )
+    if ( *(_DWORD *)&MasterIrp->Type == 1 )
     {
-      if ( *(_DWORD *)(v2 + 8) >= 0x160u )
+      if ( CurrentStackLocation->Parameters.Read.Length >= 0x160 )
       {
         v7 = NtfsBypassIoEnableAndQuery(a1, a2, 1);
         if ( (v7 & 0x80000000) == 0 && NtfsTelemetryGuard(0x1000u) )
@@ -70,12 +70,12 @@ LABEL_37:
     }
     else
     {
-      if ( *v4 != 2 )
+      if ( *(_DWORD *)&MasterIrp->Type != 2 )
       {
-        switch ( *v4 )
+        switch ( *(_DWORD *)&MasterIrp->Type )
         {
           case 3:
-            if ( *(_DWORD *)(v2 + 8) >= 0x160u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x160 )
             {
               Info = NtfsBypassIoEnableAndQuery(a1, a2, 0);
               goto LABEL_7;
@@ -88,7 +88,7 @@ LABEL_37:
             v11 = 4718862;
             break;
           case 4:
-            if ( *(_DWORD *)(v2 + 8) >= 0x18u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x18 )
             {
               Info = NtfsBypassIoVolumeStackPause(a1, a2);
               goto LABEL_7;
@@ -101,7 +101,7 @@ LABEL_37:
             v11 = 4718884;
             break;
           case 5:
-            if ( *(_DWORD *)(v2 + 8) >= 0x160u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x160 )
             {
               Info = NtfsBypassIoVolumeStackResume(a1, a2);
               goto LABEL_7;
@@ -114,7 +114,7 @@ LABEL_37:
             v11 = 4718895;
             break;
           case 6:
-            if ( *(_DWORD *)(v2 + 8) >= 0x18u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x18 )
             {
               Info = NtfsBypassIoStreamPause(a1, a2);
               goto LABEL_7;
@@ -127,7 +127,7 @@ LABEL_37:
             v11 = 4718906;
             break;
           case 7:
-            if ( *(_DWORD *)(v2 + 8) >= 0x160u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x160 )
             {
               Info = NtfsBypassIoStreamResume(a1, a2);
               goto LABEL_7;
@@ -140,7 +140,7 @@ LABEL_37:
             v11 = 4718917;
             break;
           case 8:
-            if ( *(_DWORD *)(v2 + 8) >= 0x60u )
+            if ( CurrentStackLocation->Parameters.Read.Length >= 0x60 )
             {
               Info = NtfsBypassIoGetInfo(a1, a2);
               goto LABEL_7;
@@ -165,7 +165,7 @@ LABEL_54:
         NtfsStatusTraceAndDebugInternal(0LL, v7, v11);
         goto LABEL_8;
       }
-      if ( *(_DWORD *)(v2 + 8) >= 0x18u )
+      if ( CurrentStackLocation->Parameters.Read.Length >= 0x18 )
       {
         Info = NtfsBypassIoDisable(a1, a2);
 LABEL_7:

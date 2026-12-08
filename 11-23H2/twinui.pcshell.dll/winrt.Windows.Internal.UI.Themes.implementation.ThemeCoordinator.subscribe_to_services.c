@@ -47,7 +47,7 @@ void __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCoord
   _BYTE v20[8]; // [rsp+70h] [rbp-49h] BYREF
   _QWORD v21[15]; // [rsp+78h] [rbp-41h] BYREF
 
-  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 11, (__int64)a2);
+  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 11, a2);
   v16[0] = 0LL;
   v3 = (int (__fastcall **)(char *, GUID *, __int64 *))*((_QWORD *)this - 4);
   v13 = 0LL;

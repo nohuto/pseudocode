@@ -34,7 +34,7 @@ __int64 __fastcall AppSwitchOperation::EvictApp(__int64 a1, __int64 a2, char a3)
   int v19; // [rsp+38h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+38h]
   __int64 v21; // [rsp+80h] [rbp+40h] BYREF
-  __int64 v22; // [rsp+98h] [rbp+58h] BYREF
+  struct IUnknown v22; // [rsp+98h] [rbp+58h] BYREF
 
   v6 = a1 - 176;
   v18 = (a1 + 16) & -(__int64)(a1 != 176);
@@ -86,7 +86,7 @@ __int64 __fastcall AppSwitchOperation::EvictApp(__int64 a1, __int64 a2, char a3)
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
         if ( v13(v12, 0LL, 1LL, &GUID_ab0cda95_cad6_4882_a8c7_7c2905752b98, &v21) >= 0 )
         {
-          v22 = 0LL;
+          v22.lpVtbl = 0LL;
           v14 = v21;
           v15 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v21 + 48LL);
           v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v22);
@@ -95,7 +95,7 @@ __int64 __fastcall AppSwitchOperation::EvictApp(__int64 a1, __int64 a2, char a3)
             Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)(a1 - 88), &v22);
             *(_DWORD *)(a1 - 72) |= 2u;
           }
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
       }

@@ -24,9 +24,9 @@ __int64 __fastcall KiInitializeTopologyStructures(__int64 BugCheckParameter1)
   unsigned __int16 *v11; // rsi
   unsigned int v12; // r13d
   __int64 v13; // r15
-  __int64 v14; // r14
+  struct _KPRCB *v14; // r14
   int v15; // r12d
-  int v16; // edx
+  unsigned int InitialApicId; // edx
   __int64 ProcessorNode; // rax
   __int64 v18; // rdx
   unsigned __int16 *v19; // rcx
@@ -42,7 +42,7 @@ __int64 __fastcall KiInitializeTopologyStructures(__int64 BugCheckParameter1)
   __int64 v29; // rdx
   __int64 k; // rcx
   __int64 v31; // rax
-  int v32; // [rsp+30h] [rbp-D0h]
+  unsigned int v32; // [rsp+30h] [rbp-D0h]
   int v33; // [rsp+34h] [rbp-CCh]
   unsigned int v34; // [rsp+38h] [rbp-C8h]
   _DWORD BugCheckParameter3[6]; // [rsp+40h] [rbp-C0h]
@@ -55,10 +55,10 @@ __int64 __fastcall KiInitializeTopologyStructures(__int64 BugCheckParameter1)
   __int128 v42; // [rsp+A0h] [rbp-60h]
   __int64 v43; // [rsp+B0h] [rbp-50h]
   __int128 v44; // [rsp+B8h] [rbp-48h]
-  __int64 v45; // [rsp+C8h] [rbp-38h]
-  __int64 v46; // [rsp+D0h] [rbp-30h]
-  __int64 v47; // [rsp+D8h] [rbp-28h]
-  __int64 v48; // [rsp+E0h] [rbp-20h]
+  _KAFFINITY_EX *p_ModuleProcessorSet; // [rsp+C8h] [rbp-38h]
+  _KAFFINITY_EX *p_DieProcessorSet; // [rsp+D0h] [rbp-30h]
+  _KAFFINITY_EX *p_PackageProcessorSet; // [rsp+D8h] [rbp-28h]
+  _KAFFINITY_EX *p_ComplexProcessorSet; // [rsp+E0h] [rbp-20h]
   _QWORD v49[3]; // [rsp+E8h] [rbp-18h]
   __int128 v50; // [rsp+100h] [rbp+0h]
   __int64 v51; // [rsp+110h] [rbp+10h]
@@ -121,25 +121,25 @@ __int64 __fastcall KiInitializeTopologyStructures(__int64 BugCheckParameter1)
   {
     v49[0] = 0LL;
     v51 = 0LL;
-    v14 = KiProcessorBlock[v13];
+    v14 = (struct _KPRCB *)KiProcessorBlock[v13];
     v15 = v3;
     v44 = 0LL;
     v50 = 0LL;
-    v16 = *(_DWORD *)(v14 + 212);
-    v45 = v14 + 40912;
-    v46 = v14 + 40320;
-    v47 = v14 + 36048;
-    v48 = v14 + 47424;
-    v49[1] = v14 + 36640;
-    v49[2] = v14 + 36664;
-    v32 = v16;
+    InitialApicId = v14->InitialApicId;
+    p_ModuleProcessorSet = &v14->ModuleProcessorSet;
+    p_DieProcessorSet = &v14->DieProcessorSet;
+    p_PackageProcessorSet = &v14->PackageProcessorSet;
+    p_ComplexProcessorSet = &v14->ComplexProcessorSet;
+    v49[1] = &v14->CoreProcessorSet;
+    v49[2] = &v14->GroupModuleProcessorSet;
+    v32 = InitialApicId;
     while ( v15 < 6 )
     {
-      if ( (v16 & v52[v15]) == (v33 & v52[v15]) )
+      if ( (InitialApicId & v52[v15]) == (v33 & v52[v15]) )
       {
         if ( !*((_QWORD *)v53 + v15) )
         {
-          KeGetProcessorNode(BugCheckParameter1);
+          KeGetProcessorNode((struct _KPRCB *)BugCheckParameter1);
           ProcessorNode = KeGetProcessorNode(v14);
           if ( ProcessorNode == v18 )
           {
@@ -155,17 +155,17 @@ __int64 __fastcall KiInitializeTopologyStructures(__int64 BugCheckParameter1)
           v21 = RtlCountSetBitsAffinityEx(v20);
           if ( v21 > BugCheckParameter3[v15] )
           {
-            KeBugCheckEx(0x3Eu, v14, v21, (unsigned int)BugCheckParameter3[v15], v15);
+            KeBugCheckEx(0x3Eu, (ULONG_PTR)v14, v21, (unsigned int)BugCheckParameter3[v15], v15);
           }
           v3 = 1;
         }
         v22 = (_QWORD *)v41[v15];
-        v16 = v32;
+        InitialApicId = v32;
         if ( v22 )
         {
-          if ( *(_QWORD *)(BugCheckParameter1 + 192) == *(_QWORD *)(v14 + 192) )
+          if ( *(_KSCHEDULER_SUBNODE **)(BugCheckParameter1 + 192) == v14->SchedulerSubNode )
           {
-            *v22 |= *(_QWORD *)(v14 + 200);
+            *v22 |= v14->GroupSetMember;
             *(_QWORD *)v49[v15] |= *(_QWORD *)(BugCheckParameter1 + 200);
           }
         }
@@ -193,7 +193,7 @@ __int64 __fastcall KiInitializeTopologyStructures(__int64 BugCheckParameter1)
       v3 = 1;
     }
   }
-  result = KeGetProcessorNode(BugCheckParameter1);
+  result = KeGetProcessorNode((struct _KPRCB *)BugCheckParameter1);
   v29 = result;
   for ( k = 0LL; k != 6; k += v28 )
   {

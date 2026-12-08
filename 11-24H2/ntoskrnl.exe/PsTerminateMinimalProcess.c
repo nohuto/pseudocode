@@ -28,7 +28,7 @@ char __fastcall PsTerminateMinimalProcess(PRKPROCESS PROCESS, int a2)
   memset(&ApcState, 0, sizeof(ApcState));
   v4 = 8;
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessExclusive((__int64)PROCESS, (__int64)CurrentThread);
+  PspLockProcessExclusive((__int64)PROCESS, CurrentThread);
   if ( !LODWORD(PROCESS[1].CpuPartitionList.Blink) )
   {
     v4 = 33554440;

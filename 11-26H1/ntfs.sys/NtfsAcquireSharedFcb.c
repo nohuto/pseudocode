@@ -94,7 +94,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-char __fastcall NtfsAcquireSharedFcb(__int64 a1, __int64 a2, __int64 a3, char a4)
+char __fastcall NtfsAcquireSharedFcb(GUID *a1, __int64 a2, __int64 a3, char a4)
 {
   unsigned int v8; // r15d
   int v9; // esi
@@ -114,7 +114,7 @@ char __fastcall NtfsAcquireSharedFcb(__int64 a1, __int64 a2, __int64 a3, char a4
   }
   else
   {
-    v10 = *(_BYTE *)(a1 + 12) & 1;
+    v10 = a1->Data4[4] & 1;
   }
   if ( *(_WORD *)a2 == 1794 )
   {
@@ -145,9 +145,9 @@ char __fastcall NtfsAcquireSharedFcb(__int64 a1, __int64 a2, __int64 a3, char a4
 LABEL_18:
       if ( NtfsStatusDebugFlags && v8 != -1073741608 )
       {
-        NtfsStatusTraceAndDebugInternal(a1, v8, 0x1D08FEu);
+        NtfsStatusTraceAndDebugInternal((__int64)a1, v8, 0x1D08FEu);
       }
-      NtfsRaiseStatusInternal(a1, v8, 0, 0, 1902846LL);
+      NtfsRaiseStatusInternal((__int64)a1, v8, 0, 0, 1902846LL);
     }
     if ( *(_QWORD *)(a2 + 80) )
     {

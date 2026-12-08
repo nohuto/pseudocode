@@ -20,56 +20,58 @@ __int64 __fastcall bond::DeserializeMapElements<bond::BuiltInProtocols,std::map<
         __int64 *a1,
         __int64 a2,
         __int64 a3,
-        int a4)
+        int a4,
+        __int64 a5,
+        __int64 a6)
 {
-  __int64 v8; // rdi
-  __int64 v9; // r15
-  bond::InputBuffer *v10; // rsi
-  _BYTE v12[4]; // [rsp+20h] [rbp-50h] BYREF
-  int v13; // [rsp+24h] [rbp-4Ch] BYREF
-  int v14; // [rsp+28h] [rbp-48h] BYREF
-  bond::InputBuffer *v15; // [rsp+30h] [rbp-40h] BYREF
-  char v16; // [rsp+38h] [rbp-38h]
-  _OWORD v17[2]; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v10; // rdi
+  __int64 v11; // r15
+  bond::InputBuffer *v12; // rsi
+  _BYTE v14[4]; // [rsp+20h] [rbp-50h] BYREF
+  int v15; // [rsp+24h] [rbp-4Ch] BYREF
+  int v16; // [rsp+28h] [rbp-48h] BYREF
+  bond::InputBuffer *v17; // [rsp+30h] [rbp-40h] BYREF
+  char v18; // [rsp+38h] [rbp-38h]
+  _OWORD v19[2]; // [rsp+40h] [rbp-30h] BYREF
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::clear(a1);
-  v17[0] = 0LL;
-  v17[1] = _mm_load_si128((const __m128i *)&_xmm);
-  LOWORD(v17[0]) = 0;
+  v19[0] = 0LL;
+  v19[1] = _mm_load_si128((const __m128i *)&_xmm);
+  LOWORD(v19[0]) = 0;
   if ( a4 )
   {
-    v8 = *((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index);
+    v10 = *((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index);
     do
     {
       --a4;
       *(_BYTE *)(a2 + 8) = 0;
-      bond::CompactBinaryReader<bond::InputBuffer>::Read<std::wstring>(*(bond::InputBuffer **)a2, (void **)v17);
-      v9 = bond::mapped_at<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>(
-             a1,
-             (__int64)v17);
+      bond::CompactBinaryReader<bond::InputBuffer>::Read<std::wstring>(*(bond::InputBuffer **)a2, (void **)v19);
+      v11 = bond::mapped_at<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>(
+              a1,
+              (__int64)v19);
       *(_BYTE *)(a3 + 8) = 0;
-      v15 = *(bond::InputBuffer **)a3;
-      v10 = v15;
-      v16 = 0;
-      v14 = 10;
-      v13 = 0;
-      bond::detail::RecursionGuard::RecursionGuard((bond::detail::RecursionGuard *)v12);
-      bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(v10, &v13, &v14);
-      if ( v14 == 10 )
+      v17 = *(bond::InputBuffer **)a3;
+      v12 = v17;
+      v18 = 0;
+      v16 = 10;
+      v15 = 0;
+      bond::detail::RecursionGuard::RecursionGuard((bond::detail::RecursionGuard *)v14);
+      bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(v12, &v15, &v16);
+      if ( v16 == 10 )
       {
         bond::DeserializeElements<bond::BuiltInProtocols,std::vector<Windows::Data::Input::RadialControllerTool>,bond::value<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &,void>>(
-          v9,
-          (__int64)&v15,
-          v13);
+          v11,
+          (__int64)&v17,
+          v15);
       }
       else
       {
-        bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(v14, v10, v13);
+        bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(v16, v12, v15);
       }
-      --*(_DWORD *)(v8 + 12);
-      bond::value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)&v15);
+      --*(_DWORD *)(v10 + 12);
+      bond::value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)&v17);
     }
     while ( a4 );
   }
-  return std::wstring::_Tidy_deallocate((__int64)v17);
+  return std::wstring::_Tidy_deallocate((__int64)v19);
 }

@@ -96,7 +96,7 @@ __int64 __fastcall CImmersiveOpenWithUI::_GetHeadText(CImmersiveOpenWithUI *this
   }
   if ( (char)*v6 >= 0 )
   {
-    return (unsigned int)SHFormatResMessageArgAlloc(&_ImageBase, v5, a2, *((_QWORD *)this + 43));
+    return (unsigned int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v5, a2, *((_QWORD *)this + 43));
   }
   v16 = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
@@ -114,14 +114,14 @@ __int64 __fastcall CImmersiveOpenWithUI::_GetHeadText(CImmersiveOpenWithUI *this
     v9 = v11(v10, 1507328LL, 0LL, &v13);
     if ( v9 >= 0 )
     {
-      v9 = SHFormatResMessageArgAlloc(&_ImageBase, v5, a2, v13);
+      v9 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v5, a2, v13);
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
   if ( (char)*v6 >= 0 || v9 < 0 )
   {
-    return (unsigned int)SHFormatResMessageArgAlloc(&_ImageBase, v5, a2, *((_QWORD *)this + 43));
+    return (unsigned int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v5, a2, *((_QWORD *)this + 43));
   }
   return (unsigned int)v9;
 }

@@ -36,7 +36,7 @@ __int64 __fastcall RIMDeviceIoControl(
   _FILE_OBJECT *v18; // r15
   void *v19; // rcx
   char v20; // dl
-  ULONG64 v22; // rcx
+  char *v22; // rcx
   _DEVICE_OBJECT *RelatedDeviceObject; // rsi
   PIRP v24; // rax
   _IRP *v25; // rsi
@@ -77,8 +77,8 @@ __int64 __fastcall RIMDeviceIoControl(
   {
     if ( InputBufferLength )
     {
-      v22 = (ULONG64)a4 + InputBufferLength;
-      if ( v22 > MmUserProbeAddress || v22 < (unsigned __int64)a4 )
+      v22 = (char *)a4 + InputBufferLength;
+      if ( (unsigned __int64)v22 > MmUserProbeAddress || v22 < a4 )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
       }

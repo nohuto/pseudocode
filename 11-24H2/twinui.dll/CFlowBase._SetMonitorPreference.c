@@ -33,7 +33,7 @@ __int64 __fastcall CFlowBase::_SetMonitorPreference(
   ScaleFactorForMonitor = -2147023728;
   if ( a3 )
   {
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(&v16, (__int64)a3);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(&v16, (IUnknown *)a3);
 LABEL_9:
     v10 = *a2;
     v13 = 0LL;

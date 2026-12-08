@@ -22,146 +22,153 @@
  *     SmHpChunkFree
  */
 
-__int64 __fastcall ST_STORE<SM_TRAITS>::StDmpSinglePageAdd(__int64 a1, __int64 a2, __int64 a3, int *a4)
+__int64 __fastcall ST_STORE<SM_TRAITS>::StDmpSinglePageAdd(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        int *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
 {
-  int v6; // edx
-  unsigned int v8; // edx
-  int v9; // eax
+  int v9; // edx
+  unsigned int v11; // edx
+  int v12; // eax
   int Space; // edi
-  __int64 v11; // rdi
+  __int64 v14; // rdi
   struct _KTHREAD *CurrentThread; // rcx
-  bool v13; // zf
-  int v14; // ecx
-  unsigned __int8 *v15; // r14
-  void *v16; // rsi
-  ULONG v17; // edx
-  int v18; // eax
-  int v19; // r13d
-  unsigned int v20; // r15d
-  size_t v21; // r8
-  UCHAR *v22; // rdx
-  UCHAR *v23; // rdi
-  unsigned int v24; // ecx
-  _WORD *v25; // rax
-  unsigned __int64 v26; // rsi
-  ULONG v27; // eax
-  int v28; // eax
-  __int64 v29; // rax
-  ULONG v30; // r9d
-  ULONG *v31; // rcx
-  __int64 v32; // rcx
-  ULONG32 v34; // eax
+  bool v16; // zf
+  int v17; // ecx
+  unsigned __int8 *v18; // r14
+  void *v19; // rsi
+  ULONG v20; // edx
+  int v21; // eax
+  int v22; // r13d
+  unsigned int v23; // r15d
+  size_t v24; // r8
+  UCHAR *v25; // rdx
+  UCHAR *v26; // rdi
+  unsigned int v27; // ecx
+  _WORD *v28; // rax
+  unsigned __int64 v29; // rsi
+  ULONG v30; // eax
+  int v31; // eax
+  __int64 v32; // rax
+  ULONG v33; // r9d
+  ULONG *v34; // rcx
+  __int64 v35; // rcx
+  ULONG32 v37; // eax
   ULONG UncompressedChunkSize; // [rsp+28h] [rbp-41h]
   PULONG FinalCompressedSize; // [rsp+30h] [rbp-39h]
   ULONG Length; // [rsp+40h] [rbp-29h] BYREF
-  int v38; // [rsp+44h] [rbp-25h] BYREF
-  unsigned __int8 v39[8]; // [rsp+48h] [rbp-21h] BYREF
-  ULONG32 *v40; // [rsp+50h] [rbp-19h]
-  _DWORD *v41; // [rsp+58h] [rbp-11h]
-  __int64 v42; // [rsp+60h] [rbp-9h]
-  __int64 v43; // [rsp+68h] [rbp-1h] BYREF
-  int v44; // [rsp+70h] [rbp+7h]
+  int v41; // [rsp+44h] [rbp-25h] BYREF
+  unsigned __int8 v42[8]; // [rsp+48h] [rbp-21h] BYREF
+  ULONG32 *v43; // [rsp+50h] [rbp-19h]
+  int *v44; // [rsp+58h] [rbp-11h]
+  __int64 v45; // [rsp+60h] [rbp-9h]
+  __int64 v46; // [rsp+68h] [rbp-1h] BYREF
+  int v47; // [rsp+70h] [rbp+7h]
 
-  *(_QWORD *)v39 = 0LL;
-  v38 = 0;
-  v43 = 0LL;
-  v6 = *(_DWORD *)a2;
-  v44 = 0;
-  v8 = v6 & 7;
-  v9 = *(_DWORD *)(a1 + 776);
-  v42 = a3;
-  v41 = a4;
-  if ( ((unsigned __int8)v9 == 0 ? 7 : 0) < v8 )
+  *(_QWORD *)v42 = 0LL;
+  v41 = 0;
+  v46 = 0LL;
+  v9 = *(_DWORD *)a2;
+  v47 = 0;
+  v11 = v9 & 7;
+  v12 = *(_DWORD *)(a1 + 776);
+  v45 = a3;
+  v44 = a4;
+  if ( ((unsigned __int8)v12 == 0 ? 7 : 0) < v11 )
   {
-    v8 = (unsigned __int8)v9 == 0 ? 7 : 0;
+    v11 = (unsigned __int8)v12 == 0 ? 7 : 0;
   }
-  Space = ST_STORE<SM_TRAITS>::StDmpSinglePageFindSpace(a1, v8, *a4, v39, &v38);
+  Space = ST_STORE<SM_TRAITS>::StDmpSinglePageFindSpace(a1, v11, *a4, v42, &v41);
   if ( Space >= 0 )
   {
-    v11 = *(_QWORD *)(a1 + 800);
-    if ( (*(_BYTE *)(v11 + 6021) & 4) != 0 )
+    v14 = *(_QWORD *)(a1 + 800);
+    if ( (*(_BYTE *)(v14 + 6021) & 4) != 0 )
     {
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v11 + 6024), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v14 + 6024), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v11 + 6024));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v14 + 6024));
       }
-      KeAbPostRelease(v11 + 6024);
+      KeAbPostRelease(v14 + 6024);
       CurrentThread = KeGetCurrentThread();
-      v13 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v13
+      v16 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v16
         && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
         KiCheckForKernelApcDelivery();
       }
     }
-    v14 = *(_DWORD *)a2;
-    v15 = (unsigned __int8 *)(*(_QWORD *)v39 + *(unsigned int *)(a1 + 824));
-    v16 = *(void **)(a2 + 8);
-    v40 = *(ULONG32 **)v39;
-    if ( v14 >= 0 )
+    v17 = *(_DWORD *)a2;
+    v18 = (unsigned __int8 *)(*(_QWORD *)v42 + *(unsigned int *)(a1 + 824));
+    v19 = *(void **)(a2 + 8);
+    v43 = *(ULONG32 **)v42;
+    if ( v17 >= 0 )
     {
-      v18 = *(_DWORD *)(a1 + 776);
-      if ( (v18 & 0x400) != 0 )
+      v21 = *(_DWORD *)(a1 + 776);
+      if ( (v21 & 0x400) != 0 )
       {
-        v17 = 4096;
+        v20 = 4096;
       }
       else
       {
-        if ( (v18 & 0x8000) != 0 )
+        if ( (v21 & 0x8000) != 0 )
         {
-          memmove((void *)(*(_QWORD *)(a1 + 1784) + 4096LL), v16, 0x1000uLL);
-          v14 = *(_DWORD *)a2;
-          v16 = (void *)(*(_QWORD *)(a1 + 1784) + 4096LL);
+          memmove((void *)(*(_QWORD *)(a1 + 1784) + 4096LL), v19, 0x1000uLL);
+          v17 = *(_DWORD *)a2;
+          v19 = (void *)(*(_QWORD *)(a1 + 1784) + 4096LL);
         }
-        v17 = 0;
+        v20 = 0;
       }
     }
     else
     {
-      v17 = *(_DWORD *)(*(_QWORD *)(a3 + 16) + 40LL);
+      v20 = *(_DWORD *)(*(_QWORD *)(a3 + 16) + 40LL);
     }
-    v19 = v38;
-    v20 = *(_DWORD *)(a1 + 816) - (v38 & *(_DWORD *)(a1 + 808));
-    Length = v17;
-    if ( v14 < 0 )
+    v22 = v41;
+    v23 = *(_DWORD *)(a1 + 816) - (v41 & *(_DWORD *)(a1 + 808));
+    Length = v20;
+    if ( v17 < 0 )
     {
-      v21 = v17;
-      v22 = (UCHAR *)v16;
+      v24 = v20;
+      v25 = (UCHAR *)v19;
       goto LABEL_35;
     }
-    if ( v20 >= *(_DWORD *)(a1 + 820) )
+    if ( v23 >= *(_DWORD *)(a1 + 820) )
     {
-      v23 = v15;
+      v26 = v18;
     }
     else
     {
-      v23 = *(UCHAR **)(a1 + 1784);
+      v26 = *(UCHAR **)(a1 + 1784);
     }
-    if ( !v17 )
+    if ( !v20 )
     {
       if ( RtlCompressBuffer(
              *(_WORD *)(a1 + 992),
-             (PUCHAR)v16,
+             (PUCHAR)v19,
              0x1000u,
-             v23,
+             v26,
              0x1000u,
              0x1000u,
              &Length,
              *(PVOID *)(a1 + 896)) >= 0 )
       {
-        v17 = Length;
+        v20 = Length;
       }
       else
       {
-        v17 = 4096;
+        v20 = 4096;
         Length = 4096;
       }
     }
-    if ( v23 != v15 )
+    if ( v26 != v18 )
     {
-      v24 = (v17 + *(_DWORD *)(a1 + 824) + 15) >> 4;
-      *v41 = v24;
-      if ( v24 > v20 )
+      v27 = (v20 + *(_DWORD *)(a1 + 824) + 15) >> 4;
+      *v44 = v27;
+      if ( v27 > v23 )
       {
         Space = -1073741267;
 LABEL_38:
@@ -169,18 +176,18 @@ LABEL_38:
         return (unsigned int)Space;
       }
     }
-    if ( v17 > 0xFF0 )
+    if ( v20 > 0xFF0 )
     {
       if ( (*(_DWORD *)(a1 + 776) & 0x200) != 0 )
       {
         Space = -1073740762;
         goto LABEL_38;
       }
-      v17 = 4096;
-      v23 = (UCHAR *)v16;
+      v20 = 4096;
+      v26 = (UCHAR *)v19;
       Length = 4096;
     }
-    if ( v23 == v15 )
+    if ( v26 == v18 )
     {
 LABEL_36:
       if ( !*(_QWORD *)(a1 + 760) )
@@ -192,69 +199,69 @@ LABEL_36:
         }
       }
       SMKM_STORE<SM_TRAITS>::SmStAcquireStoreLockExclusive(*(_QWORD *)(a1 + 800));
-      v25 = SmHpChunkAlloc((_DWORD *)(a1 + 192));
-      v26 = (unsigned __int64)v25;
-      if ( !v25 )
+      v28 = SmHpChunkAlloc((_DWORD *)(a1 + 192));
+      v29 = (unsigned __int64)v28;
+      if ( !v28 )
       {
         return (unsigned int)-1073741670;
       }
-      ST_STORE<SM_TRAITS>::StDmPageRecordUnprotect(a1, (__int64)v25);
-      *(_QWORD *)(v26 + 4) = 0LL;
-      *(_DWORD *)v26 = v19;
-      v27 = Length;
+      ST_STORE<SM_TRAITS>::StDmPageRecordUnprotect(a1, (__int64)v28);
+      *(_QWORD *)(v29 + 4) = 0LL;
+      *(_DWORD *)v29 = v22;
+      v30 = Length;
       if ( Length < 0x1000 )
       {
-        *(_DWORD *)(v26 + 4) ^= (*(_DWORD *)(v26 + 4) ^ Length) & 0xFFF;
-        v27 = Length;
+        *(_DWORD *)(v29 + 4) ^= (*(_DWORD *)(v29 + 4) ^ Length) & 0xFFF;
+        v30 = Length;
       }
       if ( *(int *)a2 >= 0 )
       {
-        *(_QWORD *)v39 = 0LL;
-        MetroHash64::Hash(v15, v27, v39);
-        v28 = *(_DWORD *)v39;
+        *(_QWORD *)v42 = 0LL;
+        MetroHash64::Hash(v18, v30, v42);
+        v31 = *(_DWORD *)v42;
       }
       else
       {
-        v28 = *(_DWORD *)(v42 + 96);
+        v31 = *(_DWORD *)(v45 + 96);
       }
-      *(_DWORD *)(v26 + 8) = v28;
-      v29 = *(_QWORD *)(a1 + 1016);
-      if ( *(_DWORD *)(v29 + 24) )
+      *(_DWORD *)(v29 + 8) = v31;
+      v32 = *(_QWORD *)(a1 + 1016);
+      if ( *(_DWORD *)(v32 + 24) )
       {
-        v30 = -*(_DWORD *)(v29 + 8) & (*(_DWORD *)(v29 + 8) + Length - 1);
+        v33 = -*(_DWORD *)(v32 + 8) & (*(_DWORD *)(v32 + 8) + Length - 1);
         ++*(_QWORD *)(a1 + 1024);
-        v31 = v40;
-        *(_DWORD *)(v26 + 12) = *(_DWORD *)(a1 + 1024);
-        *(_WORD *)(v26 + 6) = *(_WORD *)(a1 + 1028);
-        LODWORD(v43) = Length;
-        HIDWORD(v43) = *(_DWORD *)(v26 + 12);
-        FinalCompressedSize = v31;
-        v32 = *(_QWORD *)(a1 + 1016);
-        v44 = *(unsigned __int16 *)(v26 + 6);
-        if ( SmCrAuthEncrypt(v32, v15, v15, v30, (__int64)&v43, UncompressedChunkSize, (__int64)FinalCompressedSize) < 0 )
+        v34 = v43;
+        *(_DWORD *)(v29 + 12) = *(_DWORD *)(a1 + 1024);
+        *(_WORD *)(v29 + 6) = *(_WORD *)(a1 + 1028);
+        LODWORD(v46) = Length;
+        HIDWORD(v46) = *(_DWORD *)(v29 + 12);
+        FinalCompressedSize = v34;
+        v35 = *(_QWORD *)(a1 + 1016);
+        v47 = *(unsigned __int16 *)(v29 + 6);
+        if ( SmCrAuthEncrypt(v35, v18, v18, v33, (__int64)&v46, UncompressedChunkSize, (__int64)FinalCompressedSize) < 0 )
         {
           Space = -1073741174;
 LABEL_49:
-          SmHpChunkFree((_DWORD *)(a1 + 192), v26);
+          SmHpChunkFree((_DWORD *)(a1 + 192), v29);
           return (unsigned int)Space;
         }
       }
       else if ( *(_BYTE *)(a1 + 776) )
       {
-        v34 = RtlComputeCrc32(0, v15, Length);
-        *v40 = v34;
+        v37 = RtlComputeCrc32(0, v18, Length);
+        *v43 = v37;
       }
-      Space = ST_STORE<SM_TRAITS>::StDmpSinglePageInsert(a1, a2, v26);
+      Space = ST_STORE<SM_TRAITS>::StDmpSinglePageInsert(a1, a2, v29);
       if ( Space >= 0 )
       {
         return 0;
       }
       goto LABEL_49;
     }
-    v21 = v17;
-    v22 = v23;
+    v24 = v20;
+    v25 = v26;
 LABEL_35:
-    memmove(v15, v22, v21);
+    memmove(v18, v25, v24);
     goto LABEL_36;
   }
   return (unsigned int)Space;

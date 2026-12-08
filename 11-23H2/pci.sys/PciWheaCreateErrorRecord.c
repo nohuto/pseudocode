@@ -80,7 +80,7 @@ __int64 __fastcall PciWheaCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
     ++*(_WORD *)(a3 + 10);
     *(_DWORD *)(a3 + 272) = v18;
     *(_DWORD *)(a3 + 276) = 68;
-    *(_OWORD *)(a3 + 288) = WHEA_DPC_CAPABILITY_SECTION_GUID;
+    *(GUID *)(a3 + 288) = WHEA_DPC_CAPABILITY_SECTION_GUID;
     *(_WORD *)(a3 + 280) = 768;
     *(_DWORD *)(a3 + 320) = 3;
     v15 = a3 + 344;
@@ -94,7 +94,7 @@ __int64 __fastcall PciWheaCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
     *(_DWORD *)(a3 + 348) = 3;
     *(_WORD *)(a3 + 352) = 768;
     *(_DWORD *)(a3 + 392) = 3;
-    *(_OWORD *)(a3 + 360) = PCI_RECOVERY_SECTION_GUID;
+    *(GUID *)(a3 + 360) = PCI_RECOVERY_SECTION_GUID;
     *(_WORD *)(v18 + a3) = *(_WORD *)(a2 + 357);
     *(_BYTE *)(v18 + a3 + 2) = *(_BYTE *)(a2 + 359);
     LODWORD(v18) = v18 + 3;

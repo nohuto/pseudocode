@@ -44,7 +44,7 @@ void __fastcall IopFreeWaitCompletionPacket(ULONG_PTR BugCheckParameter2, ULONG_
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 96), 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(BugCheckParameter2 + 96));
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(BugCheckParameter2 + 96));
     }
   }
   else
@@ -90,7 +90,7 @@ void __fastcall IopFreeWaitCompletionPacket(ULONG_PTR BugCheckParameter2, ULONG_
     }
     if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
     {
-      ObpDeferObjectDeletion(v2 - 48);
+      ObpDeferObjectDeletion((LIST_ENTRY *)(v2 - 48));
     }
     else
     {
@@ -133,7 +133,7 @@ void __fastcall IopFreeWaitCompletionPacket(ULONG_PTR BugCheckParameter2, ULONG_
     }
     if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
     {
-      ObpDeferObjectDeletion(a2 - 48);
+      ObpDeferObjectDeletion((LIST_ENTRY *)(a2 - 48));
     }
     else
     {
@@ -176,7 +176,7 @@ void __fastcall IopFreeWaitCompletionPacket(ULONG_PTR BugCheckParameter2, ULONG_
     }
     if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
     {
-      ObpDeferObjectDeletion(BugCheckParameter2 - 48);
+      ObpDeferObjectDeletion((LIST_ENTRY *)(BugCheckParameter2 - 48));
     }
     else
     {

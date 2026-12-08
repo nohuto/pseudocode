@@ -26,7 +26,7 @@ void __fastcall MiSegmentDelete(__int64 a1)
   __int64 v1; // r15
   int v2; // ebx
   int v4; // edi
-  BOOL v5; // r12d
+  _BOOL8 v5; // r12
   __int64 *v6; // rbp
   unsigned __int64 v7; // rbp
   __int64 v8; // rcx
@@ -52,7 +52,7 @@ void __fastcall MiSegmentDelete(__int64 a1)
     }
     MiReleaseControlAreaWaiters(v6);
   }
-  else if ( (DWORD1(PerfGlobalGroupMask) & 0x400001) != 0 )
+  else if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x400001) != 0 )
   {
     MiLogSectionCreate((__int64 *)a1, 0);
   }

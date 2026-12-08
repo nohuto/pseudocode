@@ -70,7 +70,7 @@ LABEL_3:
     v9 = 100LL;
     goto LABEL_3;
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, uID, Buffer, 256) - 1) > 0xFF )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, uID, Buffer, 256) - 1) > 0xFF )
   {
     v8 = -2147024774;
     v9 = 103LL;
@@ -82,7 +82,7 @@ LABEL_3:
     v9 = 106LL;
     goto LABEL_3;
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x3474u, v16, 56) - 1) > 0x37 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x3474u, v16, 56) - 1) > 0x37 )
   {
     v8 = -2147024774;
     v9 = 109LL;
@@ -94,7 +94,7 @@ LABEL_3:
     v9 = 110LL;
     goto LABEL_3;
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, v7, v17, 56) - 1) > 0x37 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v7, v17, 56) - 1) > 0x37 )
   {
     v8 = -2147024774;
     v9 = 113LL;

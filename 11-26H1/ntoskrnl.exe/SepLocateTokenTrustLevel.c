@@ -13,24 +13,24 @@
  *     RtlIsValidProcessTrustLabelSid
  */
 
-_DWORD *__fastcall SepLocateTokenTrustLevel(__int64 *a1)
+_DWORD *__fastcall SepLocateTokenTrustLevel(SECURITY_SUBJECT_CONTEXT *a1)
 {
-  __int64 v1; // r9
-  __int64 v2; // r8
+  _QWORD *ClientToken; // r9
+  PACCESS_TOKEN PrimaryToken; // r8
   _DWORD *v4; // rcx
-  __int64 v5; // r10
+  _DWORD *v5; // r10
 
-  v1 = *a1;
-  v2 = a1[2];
-  if ( !*a1 )
+  ClientToken = a1->ClientToken;
+  PrimaryToken = a1->PrimaryToken;
+  if ( !a1->ClientToken )
   {
-    return *(_DWORD **)(v2 + 1104);
+    return (_DWORD *)*((_QWORD *)PrimaryToken + 138);
   }
-  if ( *(_QWORD *)(v2 + 1104) && !RtlIsValidProcessTrustLabelSid(*(PSID *)(v2 + 1104)) )
+  if ( *((_QWORD *)PrimaryToken + 138) && !RtlIsValidProcessTrustLabelSid(*((PSID *)PrimaryToken + 138)) )
   {
-    return (_DWORD *)v5;
+    return v5;
   }
-  v4 = *(_DWORD **)(v1 + 1104);
+  v4 = (_DWORD *)ClientToken[138];
   if ( !v4 )
   {
     return v4;
@@ -39,7 +39,7 @@ _DWORD *__fastcall SepLocateTokenTrustLevel(__int64 *a1)
   {
     if ( v5 )
     {
-      if ( *(_DWORD *)(v5 + 8) >= v4[2] && *(_DWORD *)(v5 + 12) >= v4[3] )
+      if ( v5[2] >= v4[2] && v5[3] >= v4[3] )
       {
         return v4;
       }
@@ -49,5 +49,5 @@ _DWORD *__fastcall SepLocateTokenTrustLevel(__int64 *a1)
       return v4;
     }
   }
-  return (_DWORD *)v5;
+  return v5;
 }

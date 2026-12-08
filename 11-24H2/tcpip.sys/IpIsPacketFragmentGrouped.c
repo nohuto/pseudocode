@@ -11,7 +11,7 @@
  *     _guard_dispatch_icall
  */
 
-char __fastcall IpIsPacketFragmentGrouped(int a1, __int64 a2)
+char __fastcall IpIsPacketFragmentGrouped(int a1, NET_BUFFER_LIST *a2)
 {
   __int64 *v2; // rbx
   PVOID DataBuffer; // rax
@@ -41,8 +41,8 @@ char __fastcall IpIsPacketFragmentGrouped(int a1, __int64 a2)
   {
     return 0;
   }
-  DataBuffer = NdisGetDataBuffer(*(PNET_BUFFER *)(a2 + 8), *((unsigned __int16 *)v2 + 20), Storage, 1u, 0);
-  return ((__int64 (__fastcall *)(__int64 *, __int64, PVOID, __int64 *, __int64 *, int *, int *, int *, int *))v2[27])(
+  DataBuffer = NdisGetDataBuffer(a2->FirstNetBuffer, *((unsigned __int16 *)v2 + 20), Storage, 1u, 0);
+  return ((__int64 (__fastcall *)(__int64 *, NET_BUFFER_LIST *, PVOID, __int64 *, __int64 *, int *, int *, int *, int *))v2[27])(
            v2,
            a2,
            DataBuffer,

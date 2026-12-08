@@ -108,10 +108,10 @@ __int64 __fastcall SepAppendAceToTokenObjectAcl(struct _FILE_OBJECT *SiloContext
   __int128 v77; // [rsp+88h] [rbp-11h] BYREF
   __int128 v78; // [rsp+98h] [rbp-1h]
   ACL *v79; // [rsp+A8h] [rbp+Fh]
-  __int64 *p_Type; // [rsp+B0h] [rbp+17h]
+  struct _FILE_OBJECT *v80; // [rsp+B0h] [rbp+17h]
   __int64 v81; // [rsp+B8h] [rbp+1Fh]
 
-  p_Type = (__int64 *)&SiloContext->Type;
+  v80 = SiloContext;
   v79 = 0LL;
   NumberOfBytes = 0;
   v3 = (unsigned __int64)&SiloContext[-1].Event.Header.WaitListHead.Blink >> 8;
@@ -144,20 +144,22 @@ __int64 __fastcall SepAppendAceToTokenObjectAcl(struct _FILE_OBJECT *SiloContext
     return (unsigned int)-1073741670;
   }
   v11 = *(__int64 (__fastcall **)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char))(v7 + 152);
+  LOBYTE(v68) = 0;
   v67 = (_DWORD *)(v7 + 76);
   v66 = *(_DWORD *)(v7 + 100);
   p_FileObjectExtension = &SiloContext[-1].FileObjectExtension;
   if ( (char *)v11 == (char *)CmpSecurityMethod )
   {
     SetSecurityObject = CmpSecurityMethod(
-                          (_DWORD)SiloContext,
+                          SiloContext,
                           1,
-                          (unsigned int)&v72,
-                          Pool2,
-                          (__int64)&NumberOfBytes,
-                          (__int64)p_FileObjectExtension,
+                          &v72,
+                          (void *)Pool2,
+                          &NumberOfBytes,
+                          (ULONG_PTR)p_FileObjectExtension,
                           v66,
-                          (__int64)v67);
+                          v67,
+                          v68);
   }
   else if ( v11 == IopGetSetSecurityObject )
   {
@@ -249,7 +251,7 @@ LABEL_11:
   }
   v14 = (char *)Pool2;
   v15 = v8;
-  if ( v21 && !RtlFindAceBySid((__int64)v21, v5, 0LL) )
+  if ( v21 && !RtlFindAceBySid(v21, v5, 0LL) )
   {
     AclRevision = v21->AclRevision;
     if ( (unsigned __int8)(v21->AclRevision - 2) > 2u )
@@ -456,24 +458,24 @@ LABEL_107:
                   v79 = v26;
                   NumberOfBytes_4 = 4;
                   WORD1(v77) = 4;
-                  v60 = ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ (unsigned __int8)v81 ^ (unsigned __int64)*((unsigned __int8 *)p_Type - 24)];
+                  v60 = ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ (unsigned __int8)v81 ^ (unsigned __int64)LOBYTE(v80[-1].IrpList.Flink)];
                   LOBYTE(v68) = KeGetCurrentThread()->PreviousMode;
                   if ( *(__int64 (__fastcall **)(__int64, int, unsigned int *, __int64, ULONG *, __int64 *, int, _DWORD *, __int64))(v60 + 152) == SeDefaultObjectMethod )
                   {
                     v61 = SeDefaultObjectMethod(
-                            (__int64)p_Type,
+                            (__int64)v80,
                             0,
                             &NumberOfBytes_4,
                             (__int64)&v77,
                             0LL,
-                            p_Type - 1,
+                            (__int64 *)&v80[-1].FileObjectExtension,
                             *(_DWORD *)(v60 + 100),
                             (_DWORD *)(v60 + 76),
                             v68);
                   }
                   else
                   {
-                    v61 = guard_dispatch_icall_no_overrides((__int64)p_Type, 0LL, &NumberOfBytes_4, &v77);
+                    v61 = guard_dispatch_icall_no_overrides((__int64)v80, 0LL, &NumberOfBytes_4, &v77);
                   }
                   v73 = v33;
                   v10 = v61;

@@ -47,7 +47,7 @@ __int64 __fastcall CSingleViewShellExperience::WaitForWindowReadyForPresentation
   void *v15; // rax
   __int64 v16; // rbx
   int v17; // eax
-  __int64 v19; // [rsp+48h] [rbp-C0h] BYREF
+  _FILETIME v19; // [rsp+48h] [rbp-C0h] BYREF
   unsigned int v20[2]; // [rsp+50h] [rbp-B8h] BYREF
   __int64 v21; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v22; // [rsp+60h] [rbp-A8h] BYREF
@@ -62,7 +62,7 @@ __int64 __fastcall CSingleViewShellExperience::WaitForWindowReadyForPresentation
   volatile signed __int32 *v31[40]; // [rsp+208h] [rbp+100h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+380h] [rbp+278h]
 
-  LODWORD(v19) = a2;
+  v19.dwLowDateTime = a2;
   v20[0] = -1;
   (*(void (__fastcall **)(_QWORD, unsigned int *))(**(_QWORD **)(a1 + 24) + 352LL))(*(_QWORD *)(a1 + 24), v20);
   v3 = *(_QWORD *)(a1 + 120) != 0LL;
@@ -137,10 +137,10 @@ LABEL_8:
       (__int64)"shell\\twinui\\experiencemanagers\\corelib\\singleviewexperience.cpp",
       (const char *)(unsigned int)v13);
   }
-  if ( (v19 & 1) == 0 )
+  if ( (v19.dwLowDateTime & 1) == 0 )
   {
     v11 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 80) + 72LL))(*(_QWORD *)(a1 + 80));
-    if ( v11 < 0 && (v19 & 4) != 0 )
+    if ( v11 < 0 && (v19.dwLowDateTime & 4) != 0 )
     {
       v14 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 88) + 72LL))(*(_QWORD *)(a1 + 88), a1);
       if ( v14 < 0 )
@@ -174,14 +174,14 @@ LABEL_8:
     v23 = *(_QWORD *)(a1 + 96);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v23);
     v21 = 0LL;
-    LODWORD(v19) = 2;
+    v19.dwLowDateTime = 2;
     *(_QWORD *)&v24 = v16;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v21);
     Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
       &v21,
       &GUID_8cecdf70_ced8_5bc7_84a7_d80615fedcdd,
       (IUnknown **)&v24,
-      (int *)&v19);
+      &v19);
     Microsoft::WRL::WeakRef::WeakRef((Microsoft::WRL::WeakRef *)v28, (const struct Microsoft::WRL::WeakRef *)&v23);
     v28[1] = a1;
     CMarshaledInterface::CMarshaledInterface((CMarshaledInterface *)v29, (const struct CMarshaledInterface *)&v21);
@@ -190,10 +190,10 @@ LABEL_8:
       (__int64)v31);
     v30 = &SingleViewExperienceTelemetry::WaitForWindowReadyForPresentation::`vftable';
     Microsoft::WRL::Callback_Windows::Foundation::ITypedEventHandler_Windows::Internal::Shell::ViewManagerInterop::IClientWindowState___Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs_____lambda_71ae74f74888d637c85562ef224bc48a___(
-      &v19,
+      (__int64 *)&v19,
       v28);
     lambda_71ae74f74888d637c85562ef224bc48a_::__lambda_71ae74f74888d637c85562ef224bc48a_(v28);
-    v17 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v22 + 80LL))(v22, v19, a1 + 120);
+    v17 = (*(__int64 (__fastcall **)(__int64, _FILETIME, __int64))(*(_QWORD *)v22 + 80LL))(v22, v19, a1 + 120);
     v11 = v17;
     if ( v17 < 0 )
     {
@@ -202,7 +202,7 @@ LABEL_8:
         884LL,
         (__int64)"shell\\twinui\\experiencemanagers\\corelib\\singleviewexperience.cpp",
         (const char *)(unsigned int)v17);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
       Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v21);
       Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease(&v23);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
@@ -210,7 +210,7 @@ LABEL_8:
       goto LABEL_22;
     }
     v9 = 0;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v21);
     Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease(&v23);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);

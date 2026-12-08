@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<MobilityExperienceManager,
         _QWORD *a4)
 {
   int v4; // ebx
-  __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v6; // [rsp+38h] [rbp+10h] BYREF
 
   *a4 = 0LL;
   if ( a2 )
@@ -25,8 +25,8 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<MobilityExperienceManager,
   }
   else
   {
-    v6 = 0LL;
-    v4 = Microsoft::WRL::Details::MakeAndInitialize<MobilityExperienceManager,IUnknown,>(&v6);
+    v6.Reserved.Reserved1 = 0LL;
+    v4 = Microsoft::WRL::Details::MakeAndInitialize<MobilityExperienceManager,IUnknown,>((__int64 *)&v6);
     if ( v4 >= 0 )
     {
       v4 = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(&v6);

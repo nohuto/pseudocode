@@ -25,7 +25,7 @@ __int64 __fastcall DxgkSetKernelDisplayPolicy(int a1, int a2)
   int v11; // ebx
   int v12; // ebx
   int v13; // ebx
-  bool v14; // bl
+  BOOL v14; // ebx
   __int64 CurrentProcess; // rax
   unsigned int ProcessSessionId; // eax
   __int64 v18; // rdx

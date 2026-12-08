@@ -54,7 +54,7 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::TransferToSegment(
   char *v9; // rdi
   SIZE_T QuadPart; // rcx
   struct _DXGKARG_SETVIDEOPROTECTEDREGION *v11; // rdi
-  __int64 (__fastcall *v12)(struct _MDL *, struct _MDL *, char *); // r12
+  void *v12; // r12
   LARGE_INTEGER v13; // rdx
   __int64 v14; // rcx
   __int64 v15; // r8
@@ -183,7 +183,7 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::TransferToSegment(
         *(_QWORD *)&v86.PhysicalAdapterIndex = v6;
         LODWORD(v86.CurrentSize) = 0;
         v11 = &v86;
-        v12 = (__int64 (__fastcall *)(struct _MDL *, struct _MDL *, char *))VIDMM_MEMORY_SEGMENT::RotateFrameBufferCopyCallback;
+        v12 = VIDMM_MEMORY_SEGMENT::RotateFrameBufferCopyCallback;
       }
       KeStackAttachProcess(*(PRKPROCESS *)(*((_QWORD *)v65 + 1) + 16LL), &ApcState);
       (*(void (__fastcall **)(_QWORD, LARGE_INTEGER *))(**((_QWORD **)this + 2) + 216LL))(*((_QWORD *)this + 2), v4);

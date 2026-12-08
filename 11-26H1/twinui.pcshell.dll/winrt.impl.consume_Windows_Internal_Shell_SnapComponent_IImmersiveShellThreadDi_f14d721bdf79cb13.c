@@ -26,8 +26,9 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-signed int *__fastcall winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run(
-        __int64 *a1)
+signed int *winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run(
+        __int64 *a1,
+        ...)
 {
   __int64 v1; // rcx
   signed int v2; // eax

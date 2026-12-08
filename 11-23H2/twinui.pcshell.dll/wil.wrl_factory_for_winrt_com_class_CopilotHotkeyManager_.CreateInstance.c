@@ -24,7 +24,7 @@ __int64 __fastcall wil::wrl_factory_for_winrt_com_class<CopilotHotkeyManager>::C
   unsigned int v11; // ebx
   const char *v12; // r9
   int v13; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-30h] BYREF
+  RTL_SRWLOCK v14; // [rsp+28h] [rbp-30h] BYREF
   int v15; // [rsp+30h] [rbp-28h] BYREF
   __int16 v16; // [rsp+34h] [rbp-24h]
   __int16 v17; // [rsp+36h] [rbp-22h]
@@ -68,7 +68,7 @@ __int64 __fastcall wil::wrl_factory_for_winrt_com_class<CopilotHotkeyManager>::C
       v24 = *((_BYTE *)a3 + 14);
       v25 = *((_BYTE *)a3 + 15);
       v11 = *winrt::com_ptr<IObjectWithSite>::as(v7, &v13, (__int64)&v15, (__int64)a4);
-      if ( v14 )
+      if ( v14.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v14);
       }

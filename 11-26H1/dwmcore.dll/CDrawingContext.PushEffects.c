@@ -62,7 +62,7 @@ __int64 __fastcall CDrawingContext::PushEffects(
   __int64 v35; // r9
   signed __int32 v36; // eax
   __int64 v37; // rcx
-  const struct CVisual *v38; // r10
+  struct CVisual *v38; // r10
   _DWORD *v39; // r8
   CEffectBrush *v40; // rax
   __int64 v41; // rdx
@@ -109,8 +109,8 @@ __int64 __fastcall CDrawingContext::PushEffects(
   bool v82; // al
   __int64 v83; // rax
   struct RenderTargetInfo *v84; // rax
-  signed __int32 v85; // eax
-  __int64 v86; // rbx
+  signed __int32 Bitmap; // eax
+  unsigned __int64 v86; // rbx
   signed __int32 v87; // r13d
   HANDLE ProcessHeap; // rax
   __int64 v89; // r9
@@ -120,7 +120,7 @@ __int64 __fastcall CDrawingContext::PushEffects(
   __int64 v94; // [rsp+40h] [rbp-C0h] BYREF
   __int128 v95; // [rsp+48h] [rbp-B8h] BYREF
   DXGI_COLOR_SPACE_TYPE v96[2]; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v97; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned __int64 v97; // [rsp+60h] [rbp-A0h] BYREF
   struct D2D_RECT_F *v98; // [rsp+68h] [rbp-98h] BYREF
   struct CVisual *v99; // [rsp+70h] [rbp-90h] BYREF
   CDrawingContext *v100; // [rsp+78h] [rbp-88h]
@@ -291,7 +291,7 @@ __int64 __fastcall CDrawingContext::PushEffects(
       v46 = v94;
       goto LABEL_47;
     }
-    v38 = *(const struct CVisual **)a2;
+    v38 = *(struct CVisual **)a2;
     LOBYTE(v94) = 0;
     v39 = (_DWORD *)*((_QWORD *)v38 + 28);
     if ( (*v39 & 0x1000000) == 0 )
@@ -399,7 +399,11 @@ LABEL_47:
         }
         LODWORD(v98) = 0;
         v96[0] = DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709;
-        CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)&si128, (float *)&v98, (float *)v96, 0LL);
+        CMILMatrix::Get2DScaleDimensionsWithPerspective(
+          (__int64)&si128,
+          (struct D2D_VECTOR_2F *)&v98,
+          (float *)v96,
+          0LL);
         if ( *(float *)&v98 <= 1.0 )
         {
           v61 = 1.0 - *(float *)&v98;
@@ -422,7 +426,7 @@ LABEL_47:
           v97 = __PAIR64__(v96[0], (unsigned int)v98);
           BYTE4(v99) = 0;
           *(_QWORD *)v96 = 0LL;
-          v66 = CResampleLayer::Create(v64, v63, (__int64)&v95, &v97, (__int64 *)&v99, (__int64 *)v96);
+          v66 = CResampleLayer::Create(v64, v63, (__int64)&v95, (__int64 *)&v97, (__int64 *)&v99, (__int64 *)v96);
           v12 = v66;
           if ( v66 < 0 )
           {
@@ -518,18 +522,18 @@ LABEL_47:
       v84 = (struct RenderTargetInfo *)(*(__int64 (__fastcall **)(__int64 *, _BYTE *))(v83 + 120))(v80, v112);
       v104 = 43;
       v103 = (__int64)"DWM Scratch Rendertarget (colorspace layer)";
-      v85 = CExternalLayer::CreateBitmap(
-              (struct CResourceTag *)&v103,
-              (UINT32 *)&v95,
-              (struct PixelFormatInfo *)&v101,
-              v84,
-              1,
-              &v97);
+      Bitmap = CExternalLayer::CreateBitmap(
+                 (struct CResourceTag *)&v103,
+                 (UINT32 *)&v95,
+                 (struct PixelFormatInfo *)&v101,
+                 v84,
+                 1,
+                 (__int64 *)&v97);
       v86 = v97;
-      v87 = v85;
-      if ( v85 < 0 )
+      v87 = Bitmap;
+      if ( Bitmap < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v85, 0x20u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, Bitmap, 0x20u, 0LL);
       }
       else
       {
@@ -543,7 +547,7 @@ LABEL_47:
         v81[1] = v86;
         if ( v86 )
         {
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v86 + 8LL))(v86);
+          (*(void (__fastcall **)(unsigned __int64))(*(_QWORD *)v86 + 8LL))(v86);
         }
         v90 = v95;
         *((_DWORD *)v81 + 8) = 0;
@@ -567,7 +571,7 @@ LABEL_47:
       }
       if ( v86 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v86 + 16LL))(v86);
+        (*(void (__fastcall **)(unsigned __int64))(*(_QWORD *)v86 + 16LL))(v86);
       }
       if ( v87 < 0 )
       {

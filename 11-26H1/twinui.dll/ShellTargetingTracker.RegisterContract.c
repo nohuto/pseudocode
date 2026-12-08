@@ -24,13 +24,13 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(
   int v11; // r9d
   int v12; // eax
   unsigned int v13; // ebx
-  __int64 v14; // rcx
-  __int64 v16; // rbx
+  _DWORD *v14; // rcx
+  _DWORD *v16; // rbx
   __int64 v17; // rdx
   char *v18; // rax
-  __int64 v19; // rcx
+  _DWORD *v19; // rcx
   int v20; // eax
-  __int64 v21; // rcx
+  _DWORD *v21; // rcx
   __int64 (__fastcall ***v22)(_QWORD, GUID *, __int64 *); // rbx
   int v23; // eax
   void *v24; // [rsp+20h] [rbp-20h]
@@ -50,7 +50,7 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(
   if ( v12 >= 0 )
   {
     AcquireSRWLockExclusive((PSRWLOCK)(a1 + 136));
-    v16 = (__int64)a5;
+    v16 = a5;
     v27 = (RTL_SRWLOCK *)(a1 + 136);
     if ( a5 )
     {
@@ -67,7 +67,7 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(
     {
       if ( v16 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+        (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)v16 + 16LL))(v16);
       }
     }
     else
@@ -77,9 +77,9 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(
     if ( v7 >= 0 )
     {
       v20 = (*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)a5 + 40LL))(a5);
-      v21 = (__int64)a5;
+      v21 = a5;
       *v5 = v20;
-      if ( ((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v21 + 32LL))(v21) & 1) != 0 )
+      if ( ((*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)v21 + 32LL))(v21) & 1) != 0 )
       {
         v22 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 184);
         v23 = (*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)a5 + 24LL))(a5);
@@ -100,11 +100,11 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(
       {
         ReleaseSRWLockExclusive((PSRWLOCK)(a1 + 136));
       }
-      v19 = (__int64)a5;
+      v19 = a5;
       if ( a5 )
       {
         a5 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
+        (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)v19 + 16LL))(v19);
       }
       return (unsigned int)v7;
     }
@@ -116,11 +116,11 @@ __int64 __fastcall ShellTargetingTracker::RegisterContract(
       137LL,
       (__int64)"shell\\twinui\\shelltargetingtracker\\lib\\shelltargetingtracker.cpp",
       (const char *)(unsigned int)v12);
-    v14 = (__int64)a5;
+    v14 = a5;
     if ( a5 )
     {
       a5 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+      (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)v14 + 16LL))(v14);
     }
     return v13;
   }

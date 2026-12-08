@@ -42,7 +42,7 @@ void *__fastcall PsGetSessionObjectById(unsigned int a1)
     v4 = SessionById[93];
     CurrentThread = KeGetCurrentThread();
     v1 = *(void **)(v4 + 32);
-    PspLockProcessListExclusive((__int64)CurrentThread);
+    PspLockProcessListExclusive(CurrentThread);
     if ( (*(_DWORD *)(v4 + 4) & 2) != 0 )
     {
       v1 = 0LL;
@@ -51,11 +51,11 @@ void *__fastcall PsGetSessionObjectById(unsigned int a1)
     {
       ObfReferenceObjectWithTag(v1, 'yQsP');
     }
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     v6 = (volatile signed __int64 *)(v3 - 48);
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v3 - 48, 0xFFFFFFFFLL, 2035381072LL);
+      ObpPushStackInfo(v3 - 48, -1, 0x79517350u);
     }
     BugCheckParameter4 = _InterlockedDecrement64(v6);
     if ( BugCheckParameter4 <= 0 )

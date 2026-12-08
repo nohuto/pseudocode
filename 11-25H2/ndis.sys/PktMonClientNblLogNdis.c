@@ -14,14 +14,14 @@
  *     _guard_dispatch_icall
  */
 
-void __fastcall PktMonClientNblLogNdis(__int64 a1, __int64 a2, __int64 a3, int a4)
+void __fastcall PktMonClientNblLogNdis(__int64 a1, struct _NET_BUFFER_LIST *a2, __int64 a3, int a4)
 {
   __int64 v5; // rax
   int v8; // ebp
   bool v9; // zf
   __int64 v10; // rdx
   _WORD v11[4]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+38h] [rbp-30h]
+  struct _NET_BUFFER_LIST *v12; // [rsp+38h] [rbp-30h]
   int v13; // [rsp+40h] [rbp-28h]
   int v14; // [rsp+44h] [rbp-24h]
   int v15; // [rsp+48h] [rbp-20h]
@@ -36,7 +36,7 @@ void __fastcall PktMonClientNblLogNdis(__int64 a1, __int64 a2, __int64 a3, int a
       if ( (*(_DWORD *)(v5 + 56) & 1) != 0 )
       {
         v8 = *(_DWORD *)(a1 + 32);
-        v9 = (*(_DWORD *)(a2 + 128) & 0x8000) == 0;
+        v9 = (a2->NblFlags & 0x8000) == 0;
         memset(&v11[1], 0, 6);
         v16 = 0;
         if ( v9 )

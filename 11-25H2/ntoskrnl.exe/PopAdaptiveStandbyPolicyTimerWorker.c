@@ -41,7 +41,7 @@ void PopAdaptiveStandbyPolicyTimerWorker()
   if ( byte_140F07FB0 )
   {
     byte_140F07FB0 = 0;
-    PopAdaptiveStandbyHandleBatteryUpdate((__int64)&PopAdaptiveStandbyContext, 0LL);
+    PopAdaptiveStandbyHandleBatteryUpdate((__int64)PopAdaptiveStandbyContext, 0LL);
   }
   PopReleaseRwLock(&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E08348 > 5 )

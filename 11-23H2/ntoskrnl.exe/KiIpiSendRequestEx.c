@@ -17,7 +17,7 @@
  */
 
 __int64 __fastcall KiIpiSendRequestEx(
-        __int64 a1,
+        struct _KPRCB *a1,
         int a2,
         unsigned __int16 *a3,
         _OWORD *a4,
@@ -25,7 +25,7 @@ __int64 __fastcall KiIpiSendRequestEx(
         void (__fastcall *a6)(__int64),
         __int64 a7)
 {
-  unsigned int v11; // ebx
+  int v11; // ebx
   __int64 result; // rax
 
   if ( a2 )
@@ -33,7 +33,7 @@ __int64 __fastcall KiIpiSendRequestEx(
     if ( (unsigned int)KeNumberProcessors_0 > 1 )
     {
 LABEL_3:
-      KiIpiSendRequest(a1, a2, a3, a4, a5);
+      KiIpiSendRequest((__int64)a1, a2, a3, a4, a5);
       if ( a6 )
       {
         a6(a7);
@@ -41,7 +41,7 @@ LABEL_3:
       v11 = 0;
       while ( 1 )
       {
-        result = *(unsigned int *)(a1 + 11648);
+        result = (unsigned int)a1->PacketBarrier;
         if ( !(_DWORD)result )
         {
           break;
@@ -50,7 +50,7 @@ LABEL_3:
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v11);
+          HvlNotifyLongSpinWait();
         }
         else
         {

@@ -25,7 +25,7 @@ NTSTATUS __fastcall SmpGetDumpDestination(
   NTSTATUS result; // eax
   unsigned __int64 v11; // r15
   __int64 v12; // rcx
-  NTSTATUS v13; // ebx
+  int v13; // ebx
   int v14; // esi
   __m128i v15; // xmm0
   WCHAR *v16; // xmm0_8
@@ -113,7 +113,7 @@ LABEL_12:
     }
     SmpEventWriteString(v12, &NtPathName.Length);
 LABEL_29:
-    v13 = STATUS_INSUFFICIENT_RESOURCES;
+    v13 = -1073741670;
     goto LABEL_30;
   }
   if ( v9 )
@@ -144,7 +144,7 @@ LABEL_29:
       if ( (unsigned int)++v14 >= 0x64 )
       {
 LABEL_22:
-        v13 = STATUS_UNSUCCESSFUL;
+        v13 = -1073741823;
         goto LABEL_30;
       }
     }

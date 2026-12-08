@@ -184,7 +184,7 @@ LABEL_28:
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&ppv);
     return v6;
   }
-  Microsoft::WRL::ComPtr<IPropertyStore>::operator=((__int64 *)this + 11, (__int64)a3);
+  Microsoft::WRL::ComPtr<IPropertyStore>::operator=((__int64 *)this + 11, a3);
   Microsoft::WRL::ComPtr<IPolicyConfig>::InternalRelease((__int64 *)this + 13);
   return v6;
 }

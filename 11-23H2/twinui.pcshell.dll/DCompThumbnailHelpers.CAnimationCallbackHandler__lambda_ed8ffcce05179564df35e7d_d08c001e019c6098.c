@@ -18,7 +18,7 @@ __int64 __fastcall DCompThumbnailHelpers::CAnimationCallbackHandler__lambda_ed8f
   *(_QWORD *)a1 = off_1807ED128;
   *(_OWORD *)(a1 + 16) = *a2;
   *(_QWORD *)(a1 + 32) = *a3;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)(a1 + 32));
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)(a1 + 32));
   *(_QWORD *)(a1 + 40) = a4;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)(a1 + 40));
   return a1;

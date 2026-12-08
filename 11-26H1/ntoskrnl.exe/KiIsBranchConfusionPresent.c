@@ -8,9 +8,9 @@
  *     HviIsAnyHypervisorPresent
  */
 
-_BOOL8 __fastcall KiIsBranchConfusionPresent(__int64 a1)
+_BOOL8 __fastcall KiIsBranchConfusionPresent(struct _KPRCB *a1)
 {
-  if ( *(_BYTE *)(a1 + 141) != 1 || (KeFeatureBits2 & 0x1000000) != 0 )
+  if ( a1->CpuVendor != 1 || (KeFeatureBits2 & 0x1000000) != 0 )
   {
     return 0LL;
   }
@@ -18,5 +18,5 @@ _BOOL8 __fastcall KiIsBranchConfusionPresent(__int64 a1)
   {
     return 1LL;
   }
-  return *(_BYTE *)(a1 + 64) != 25;
+  return a1->CpuType != 25;
 }

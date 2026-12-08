@@ -271,21 +271,7 @@ LABEL_8:
     {
       goto LABEL_59;
     }
-    v49 = RtlpGenerateInheritedAce(
-            v45,
-            a4,
-            v29,
-            a7,
-            a8,
-            a9,
-            a10,
-            (__int64)a11,
-            a13,
-            a14,
-            (int *)&v61,
-            (__int64)v18,
-            &v62,
-            &a5);
+    v49 = RtlpGenerateInheritedAce(v45, a4, v29, a7, a8, a9, a10, (__int64)a11, a13, a14, (int *)&v61, v18, &v62, &a5);
     if ( v49 == -1073741789 )
     {
       v47 = 1;

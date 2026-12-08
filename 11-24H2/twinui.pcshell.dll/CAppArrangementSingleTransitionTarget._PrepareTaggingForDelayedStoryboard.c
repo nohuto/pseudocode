@@ -30,13 +30,13 @@ void __fastcall CAppArrangementSingleTransitionTarget::_PrepareTaggingForDelayed
   int v15; // eax
   CAppTransitionTargetBase *v16; // rcx
   int v17; // eax
-  struct ITemporaryAppVisual *v18; // [rsp+60h] [rbp+18h] BYREF
+  struct IUnknown v18; // [rsp+60h] [rbp+18h] BYREF
 
-  v18 = a3;
+  v18.lpVtbl = (IUnknownVtbl *)a3;
   v3 = *(_QWORD *)a2;
-  v18 = 0LL;
+  v18.lpVtbl = 0LL;
   v6 = *(int (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(v3 + 32);
-  v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v18);
+  v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v18);
   if ( v6(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v7) >= 0 )
   {
     v8 = (!(*(unsigned int (__fastcall **)(struct IAppLayoutOperationItem *))(*(_QWORD *)a2 + 80LL))(a2)
@@ -86,14 +86,14 @@ void __fastcall CAppArrangementSingleTransitionTarget::_PrepareTaggingForDelayed
         (CAppArrangementSingleTransitionTarget *)((char *)this + 88),
         0LL,
         0LL);
-      if ( Geometry::operator==((_DWORD *)this + 43, (_DWORD *)this + 47)
+      if ( Geometry::operator==((_DWORD *)this + 43, (struct tagRECT *)((char *)this + 188))
         || (*(unsigned __int8 (__fastcall **)(CAppArrangementSingleTransitionTarget *, struct IAppLayoutOperationItem *))(*(_QWORD *)this + 80LL))(
              this,
              a2) )
       {
         v16 = (CAppTransitionTargetBase *)((unsigned __int8)Geometry::operator==(
                                                               (_DWORD *)this + 43,
-                                                              (_DWORD *)this + 47) << 21);
+                                                              (struct tagRECT *)((char *)this + 188)) << 21);
         v10 = (_DWORD)v16 + 159744000;
         *((_DWORD *)this + 10) = 28;
       }

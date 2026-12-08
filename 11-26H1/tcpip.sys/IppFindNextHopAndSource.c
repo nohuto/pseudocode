@@ -29,7 +29,7 @@ __int64 __fastcall IppFindNextHopAndSource(
 {
   __int64 v9; // rbx
   __int64 v11; // r12
-  void *v12; // r13
+  IN6_ADDR *v12; // r13
   char v13; // al
   int NextHopAtDpcHelper; // eax
   int *v15; // r14
@@ -58,7 +58,7 @@ __int64 __fastcall IppFindNextHopAndSource(
 
   v9 = a1;
   v11 = a2;
-  v12 = a3;
+  v12 = (IN6_ADDR *)a3;
   v34 = KfRaiseIrql(2u);
   v13 = 1;
   P = 0LL;
@@ -100,12 +100,12 @@ __int64 __fastcall IppFindNextHopAndSource(
     {
       if ( !v11 )
       {
-        BestSourceAddressOnHost = IppFindBestSourceAddressOnHost(*((__int64 **)P + 1), (int *)v12, (int *)P, 0);
+        BestSourceAddressOnHost = IppFindBestSourceAddressOnHost(*((__int64 **)P + 1), v12, (int *)P, 0);
 LABEL_19:
         v33 = 1;
         goto LABEL_20;
       }
-      BestSourceAddressOnInterface = IppFindBestSourceAddressOnInterface(v11, (unsigned __int8 *)v12, (__int64)P, 0);
+      BestSourceAddressOnInterface = IppFindBestSourceAddressOnInterface(v11, v12->u.Byte, (__int64)P, 0);
       v18 = BestSourceAddressOnInterface;
       if ( !BestSourceAddressOnInterface )
       {
@@ -113,7 +113,7 @@ LABEL_19:
         goto LABEL_19;
       }
     }
-    v23 = IppFindBestSourceAddressOnHost((__int64 *)v20, (int *)v12, v15, 1);
+    v23 = IppFindBestSourceAddressOnHost((__int64 *)v20, v12, v15, 1);
     if ( v23 == v18 )
     {
       if ( (_DWORD **)v11 != v20 )
@@ -195,7 +195,7 @@ LABEL_20:
     }
     v13 = v33;
     v11 = a2;
-    v12 = a3;
+    v12 = (IN6_ADDR *)a3;
     v9 = a1;
     v35 = 0;
   }

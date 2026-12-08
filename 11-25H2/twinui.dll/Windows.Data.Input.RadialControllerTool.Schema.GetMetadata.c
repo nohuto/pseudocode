@@ -22,7 +22,7 @@ void *Windows::Data::Input::RadialControllerTool::Schema::GetMetadata()
   _BYTE *v4; // rbx
   _QWORD *v5; // rbx
   __int128 v7; // [rsp+28h] [rbp-30h] BYREF
-  void *v8; // [rsp+40h] [rbp-18h]
+  __int64 *v8; // [rsp+40h] [rbp-18h]
 
   v8 = &Windows::Data::Input::RadialControllerTool::Schema::metadata;
   v7 = 0LL;
@@ -45,7 +45,7 @@ void *Windows::Data::Input::RadialControllerTool::Schema::GetMetadata()
   {
     v2 = Windows::Data::Input::RadialControllerTool::Schema::metadata;
     qword_1804CF740 = 20LL;
-    memmove_0(Windows::Data::Input::RadialControllerTool::Schema::metadata, "RadialControllerTool", 0x14uLL);
+    memmove_0((void *)Windows::Data::Input::RadialControllerTool::Schema::metadata, "RadialControllerTool", 0x14uLL);
     *(_BYTE *)(v2 + 20) = 0;
   }
   if ( (unsigned __int64)qword_1804CF768 < 0x27 )

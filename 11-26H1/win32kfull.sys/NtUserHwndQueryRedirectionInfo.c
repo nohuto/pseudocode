@@ -32,32 +32,31 @@ __int64 __fastcall NtUserHwndQueryRedirectionInfo(__int64 a1, int a2, volatile v
   unsigned int ULongFromUser; // r13d
   unsigned int v20; // r15d
   volatile void *v21; // r13
-  __int64 v22; // r8
-  int v23; // r12d
+  int v22; // r12d
   int HwndUpdateIds; // eax
-  __int64 v25; // rcx
-  unsigned int v26; // [rsp+30h] [rbp-A8h] BYREF
-  unsigned int v27; // [rsp+34h] [rbp-A4h] BYREF
-  __int64 v28; // [rsp+38h] [rbp-A0h] BYREF
+  __int64 v24; // rcx
+  unsigned int v25; // [rsp+30h] [rbp-A8h] BYREF
+  unsigned int v26; // [rsp+34h] [rbp-A4h] BYREF
+  __int64 v27; // [rsp+38h] [rbp-A0h] BYREF
   volatile void *Source; // [rsp+40h] [rbp-98h]
-  unsigned __int64 v30; // [rsp+48h] [rbp-90h] BYREF
-  _QWORD v31[2]; // [rsp+50h] [rbp-88h] BYREF
-  unsigned int v32; // [rsp+64h] [rbp-74h]
-  __int64 v33[4]; // [rsp+68h] [rbp-70h] BYREF
+  unsigned __int64 v29; // [rsp+48h] [rbp-90h] BYREF
+  _QWORD v30[2]; // [rsp+50h] [rbp-88h] BYREF
+  unsigned int v31; // [rsp+64h] [rbp-74h]
+  __int64 v32[4]; // [rsp+68h] [rbp-70h] BYREF
   __int128 Destination; // [rsp+88h] [rbp-50h] BYREF
-  __int128 v35; // [rsp+98h] [rbp-40h]
+  __int128 v34; // [rsp+98h] [rbp-40h]
 
   Source = a3;
   DxSharedSurface = -1073741811;
   Destination = 0LL;
-  v35 = 0LL;
+  v34 = 0LL;
   v9 = 0;
-  v30 = 0LL;
-  v31[0] = 0LL;
-  v28 = 0LL;
-  v27 = 0;
+  v29 = 0LL;
+  v30[0] = 0LL;
+  v27 = 0LL;
   v26 = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared(v33, 1LL);
+  v25 = 0;
+  EnterLeaveCritShared::EnterLeaveCritShared(v32, 1LL);
   v10 = ValidateHwnd(a1);
   v12 = v10;
   if ( !v10 )
@@ -98,7 +97,7 @@ LABEL_10:
     goto LABEL_11;
   }
   ULongFromUser = RtlReadULongFromUser(a4);
-  v32 = ULongFromUser;
+  v31 = ULongFromUser;
   if ( a2 )
   {
     v11 = (unsigned int)(a2 - 1);
@@ -164,7 +163,7 @@ LABEL_42:
   v20 = 32;
   v21 = Source;
   RtlCopyFromUser(&Destination, Source, 0x20uLL);
-  v26 = DWORD1(Destination);
+  v25 = DWORD1(Destination);
   if ( (DWORD1(Destination) & 0xFFFFFFFB) != 0 )
   {
     goto LABEL_25;
@@ -172,25 +171,25 @@ LABEL_42:
 LABEL_17:
   if ( !a2 )
   {
-    v28 = v35;
-    DxSharedSurface = GreGetDxSharedSurface(*(Gre::Base **)v13, v31, &v28, &v27, &v26, &v30);
+    v27 = v34;
+    DxSharedSurface = GreGetDxSharedSurface(*(Gre::Base **)v13, v30, &v27, &v26, &v25, &v29);
     if ( DxSharedSurface != -1071775484 )
     {
       goto LABEL_19;
     }
-    GreLockVisRgn(v11, v12, v22);
+    GreLockVisRgn(v11, v12);
     DxSharedSurface = RecreateRedirectionBitmap((struct _POINTL **)v13, 0, 0, 0, 1, 0LL);
-    GreUnlockVisRgn(v25);
+    GreUnlockVisRgn(v24);
     if ( DxSharedSurface >= 0 )
     {
-      DxSharedSurface = GreGetDxSharedSurface(*(Gre::Base **)v13, v31, &v28, &v27, &v26, &v30);
+      DxSharedSurface = GreGetDxSharedSurface(*(Gre::Base **)v13, v30, &v27, &v26, &v25, &v29);
 LABEL_19:
       if ( DxSharedSurface >= 0 )
       {
-        *(_QWORD *)&Destination = __PAIR64__(v26, v27);
-        *((_QWORD *)&Destination + 1) = v30;
-        *(_QWORD *)&v35 = v28;
-        *((_QWORD *)&v35 + 1) = v31[0];
+        *(_QWORD *)&Destination = __PAIR64__(v25, v26);
+        *((_QWORD *)&Destination + 1) = v29;
+        *(_QWORD *)&v34 = v27;
+        *((_QWORD *)&v34 + 1) = v30[0];
         goto LABEL_21;
       }
     }
@@ -198,20 +197,20 @@ LABEL_25:
     v15 = DxSharedSurface;
     goto LABEL_10;
   }
-  v23 = a2 - 1;
-  if ( v23 )
+  v22 = a2 - 1;
+  if ( v22 )
   {
-    if ( v23 != 1 )
+    if ( v22 != 1 )
     {
       goto LABEL_21;
     }
-    HwndUpdateIds = GreGetDxSharedSurface(*(Gre::Base **)v13, v31, &v28, &v27, &v26, &v30);
+    HwndUpdateIds = GreGetDxSharedSurface(*(Gre::Base **)v13, v30, &v27, &v26, &v25, &v29);
     DxSharedSurface = HwndUpdateIds;
     if ( HwndUpdateIds == -1073741822 )
     {
       DxSharedSurface = 0;
 LABEL_47:
-      LODWORD(Destination) = v26;
+      LODWORD(Destination) = v25;
       goto LABEL_21;
     }
     if ( HwndUpdateIds >= 0 )

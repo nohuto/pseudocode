@@ -41,7 +41,7 @@ void __fastcall ndisNotifyAfRegistration(_QWORD *P)
     }
     ExFreePoolWithTag(v2, 0);
     ndisDereferenceAfNotification(v3);
-    ndisMDereferenceOpenUnlocked((__int64)v3, 0xEu);
+    ndisMDereferenceOpenUnlocked(v3, 0xEu);
     v2 = v4;
   }
   while ( v4 );

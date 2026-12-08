@@ -9,73 +9,63 @@
  *     UserSessionSwitchLeaveCrit
  */
 
-/*
- * Hex-Rays decompilation failed for W32pLkmdDataCollectionCallback
- * Reason: call analysis failed
- * Fallback: raw IDA disassembly follows.
- *
- * mov     rax, rsp
- * mov     [rax+8], rbx
- * mov     [rax+10h], rbp
- * mov     [rax+18h], rsi
- * mov     [rax+20h], rdi
- * push    r14
- * sub     rsp, 50h
- * xorps   xmm0, xmm0
- * mov     rdi, r8
- * movups  xmmword ptr [rax-38h], xmm0
- * mov     rsi, rdx
- * mov     rbp, rcx
- * movups  xmmword ptr [rax-28h], xmm0
- * movups  xmmword ptr [rax-18h], xmm0
- * call    IsEtwUserCritEnabled
- * xor     r14d, r14d
- * test    eax, eax
- * jz      short loc_1C0146073
- * call    cs:__imp_PsGetCurrentThreadWin32Thread
- * nop     dword ptr [rax+rax+00h]
- * mov     rbx, rax
- * test    rax, rax
- * jz      short loc_1C0146073
- * xor     ecx, ecx; PerformanceFrequency
- * call    cs:__imp_KeQueryPerformanceCounter
- * nop     dword ptr [rax+rax+00h]
- * mov     [rbx+8], rax
- * call    cs:__imp_SGDGetUserSessionState
- * nop     dword ptr [rax+rax+00h]
- * mov     rcx, [rax+8]; Resource
- * call    cs:__imp_ExEnterCriticalRegionAndAcquireResourceShared
- * nop     dword ptr [rax+rax+00h]
- * call    EtwTraceAcquiredSharedUserCrit
- * mov     rcx, [rsp+58h+arg_20]
- * call    cs:__imp_PsGetProcessWin32Process
- * nop     dword ptr [rax+rax+00h]
- * test    rax, rax
- * jz      short loc_1C01460B2
- * cmp     [rax], r14
- * jz      short loc_1C01460BC
- * mov     [rsp+58h+var_38], rax
- * test    rax, rax
- * jnz     short loc_1C01460C3
- * mov     ebx, 0C000000Dh
- * jmp     short loc_1C01460E8
- * lea     rcx, [rsp+58h+var_38]; struct tagWIN32_TRIAGE_DATA *
- * mov     [rsp+58h+var_30], r14
- * mov     [rsp+58h+var_28], r14d
- * mov     [rsp+58h+var_20], rbp
- * mov     [rsp+58h+var_18], rsi
- * mov     [rsp+58h+var_10], rdi
- * call    ?_AddWin32TriageDataToDump@@YAJPEAUtagWIN32_TRIAGE_DATA@@@Z; _AddWin32TriageDataToDump(tagWIN32_TRIAGE_DATA *)
- * mov     ebx, eax
- * test    ebx, ebx
- * cmovns  ebx, r14d
- * call    UserSessionSwitchLeaveCrit
- * mov     rbp, [rsp+58h+arg_8]
- * mov     eax, ebx
- * mov     rbx, [rsp+58h+arg_0]
- * mov     rsi, [rsp+58h+arg_10]
- * mov     rdi, [rsp+58h+arg_18]
- * add     rsp, 50h
- * pop     r14
- * retn
- */
+__int64 __fastcall W32pLkmdDataCollectionCallback(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+{
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  LARGE_INTEGER *CurrentThreadWin32Thread; // rbx
+  __int64 v13; // rax
+  _QWORD *ProcessWin32Process; // rax
+  __int64 v15; // rcx
+  int v16; // ebx
+  __int128 v18; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v19; // [rsp+30h] [rbp-28h]
+  __int128 v20; // [rsp+40h] [rbp-18h]
+
+  v18 = 0LL;
+  v19 = 0LL;
+  v20 = 0LL;
+  if ( IsEtwUserCritEnabled() )
+  {
+    CurrentThreadWin32Thread = (LARGE_INTEGER *)PsGetCurrentThreadWin32Thread(
+                                                  v9,
+                                                  v8,
+                                                  v10,
+                                                  v11,
+                                                  v18,
+                                                  *((_QWORD *)&v18 + 1),
+                                                  v19,
+                                                  *((_QWORD *)&v19 + 1),
+                                                  v20,
+                                                  DWORD2(v20));
+    if ( CurrentThreadWin32Thread )
+    {
+      CurrentThreadWin32Thread[1] = KeQueryPerformanceCounter(0LL);
+    }
+  }
+  v13 = SGDGetUserSessionState(v9);
+  ExEnterCriticalRegionAndAcquireResourceShared(*(PERESOURCE *)(v13 + 8));
+  EtwTraceAcquiredSharedUserCrit();
+  ProcessWin32Process = (_QWORD *)PsGetProcessWin32Process(a5);
+  if ( (!ProcessWin32Process || *ProcessWin32Process) && (*(_QWORD *)&v18 = ProcessWin32Process) != 0LL )
+  {
+    *((_QWORD *)&v18 + 1) = 0LL;
+    LODWORD(v19) = 0;
+    *((_QWORD *)&v19 + 1) = a1;
+    *(_QWORD *)&v20 = a2;
+    *((_QWORD *)&v20 + 1) = a3;
+    v16 = _AddWin32TriageDataToDump((struct tagWIN32_TRIAGE_DATA *)&v18);
+  }
+  else
+  {
+    v16 = -1073741811;
+  }
+  if ( v16 >= 0 )
+  {
+    v16 = 0;
+  }
+  UserSessionSwitchLeaveCrit(v15);
+  return (unsigned int)v16;
+}

@@ -6,63 +6,63 @@
  *     McTemplateK0wwwuuqqq_EtwWriteTransfer
  */
 
-int __fastcall ndisEtwWriteMiniportDriverRundown(__int64 a1)
+int __fastcall ndisEtwWriteMiniportDriverRundown(struct _NDIS_M_DRIVER_BLOCK *a1)
 {
-  const wchar_t *v2; // rbx
+  wchar_t *Buffer; // rbx
   __int16 v3; // r9
-  int v4; // r10d
-  const wchar_t *v5; // rsi
+  unsigned int Flags; // r10d
+  wchar_t *v5; // rsi
   unsigned __int16 v6; // dx
-  const wchar_t *v7; // rdi
+  wchar_t *v7; // rdi
   unsigned __int16 v8; // cx
-  __int64 v9; // rax
-  char v10; // r11
+  wchar_t *v9; // rax
+  char MajorNdisVersion; // r11
 
-  v2 = L"NULL";
+  Buffer = L"NULL";
   v3 = 4;
-  LOBYTE(v4) = 0;
+  LOBYTE(Flags) = 0;
   v5 = L"NULL";
   v6 = 4;
   v7 = L"NULL";
   v8 = 4;
-  if ( *(_QWORD *)(a1 + 496) )
+  if ( a1->ServiceName.Buffer )
   {
-    v2 = *(const wchar_t **)(a1 + 496);
-    v3 = *(_WORD *)(a1 + 488) >> 1;
+    Buffer = a1->ServiceName.Buffer;
+    v3 = a1->ServiceName.Length >> 1;
   }
-  if ( *(_QWORD *)(a1 + 880) )
+  if ( a1->ImageName.Buffer )
   {
-    v5 = *(const wchar_t **)(a1 + 880);
-    v6 = *(_WORD *)(a1 + 872) >> 1;
+    v5 = a1->ImageName.Buffer;
+    v6 = a1->ImageName.Length >> 1;
   }
-  v9 = *(_QWORD *)(a1 + 56);
+  v9 = a1->ServiceRegPath.Buffer;
   if ( v9 )
   {
-    v7 = *(const wchar_t **)(a1 + 56);
-    v8 = *(_WORD *)(a1 + 48) >> 1;
+    v7 = a1->ServiceRegPath.Buffer;
+    v8 = a1->ServiceRegPath.Length >> 1;
   }
-  v10 = *(_BYTE *)(a1 + 24);
-  if ( (unsigned __int8)v10 >= 6u )
+  MajorNdisVersion = a1->MajorNdisVersion;
+  if ( (unsigned __int8)MajorNdisVersion >= 6u )
   {
-    v4 = *(_DWORD *)(a1 + 120);
+    Flags = a1->MiniportDriverCharacteristics.Flags;
   }
   if ( (byte_140120106 & 8) != 0 )
   {
     LODWORD(v9) = McTemplateK0wwwuuqqq_EtwWriteTransfer(
                     v8,
                     v6,
-                    a1,
+                    (__int64)a1,
                     v3,
-                    (__int64)v2,
+                    (__int64)Buffer,
                     v6,
                     (__int64)v5,
                     v8,
                     (__int64)v7,
-                    v10,
-                    *(_BYTE *)(a1 + 25),
-                    *(_DWORD *)(a1 + 480),
-                    *(_WORD *)(a1 + 26),
-                    v4);
+                    MajorNdisVersion,
+                    a1->MinorNdisVersion,
+                    a1->DriverVersion,
+                    a1->Flags,
+                    Flags);
   }
-  return v9;
+  return (int)v9;
 }

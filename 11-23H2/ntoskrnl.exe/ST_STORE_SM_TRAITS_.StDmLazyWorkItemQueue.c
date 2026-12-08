@@ -28,7 +28,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmLazyWorkItemQueue(__int64 a1, __int6
     while ( v4 != v3 );
     if ( (v3 & 1) == 0 )
     {
-      SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(*(_QWORD *)(a1 + 800), a2, 2);
+      SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(*(_QWORD *)(a1 + 800), (struct _IO_STATUS_BLOCK *)a2, 2);
       return 1;
     }
   }

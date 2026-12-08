@@ -240,7 +240,13 @@ char __fastcall PpmHvSnapPerformanceAccumulation(__int64 a1, char a2, unsigned _
     v76 = 8LL;
     v78 = 16LL;
     v80 = 16LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E07550, byte_140052A13, 0LL, 0LL, 14, v56);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E07550,
+      (unsigned __int8 *)byte_140052A13,
+      0LL,
+      0LL,
+      0xEu,
+      (PEVENT_DATA_DESCRIPTOR)v56);
     v27 = ReferenceTime;
     v20 = 0LL;
   }

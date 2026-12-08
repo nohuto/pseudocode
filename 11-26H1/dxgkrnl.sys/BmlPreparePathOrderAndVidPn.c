@@ -61,9 +61,9 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
 {
   __int64 v9; // rdi
   __int16 v10; // r12
-  _DWORD *v11; // rax
+  PVOID v11; // rax
   __int64 v12; // rdx
-  _DWORD *v13; // r8
+  __int64 v13; // r8
   __int64 result; // rax
   VIDPN_MGR *v15; // rsi
   ADAPTER_DISPLAY *v16; // r15
@@ -232,7 +232,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   v10 = a4;
   v11 = operator new[](120LL * *(unsigned __int16 *)(a3 + 20) + 16, 0x63644356u, POOL_FLAG_PAGED);
   *a1 = (__int64)v11;
-  v13 = v11;
+  v13 = (__int64)v11;
   if ( !v11 )
   {
     WdLogSingleEntry2(6LL, a3, *(unsigned __int16 *)(a3 + 20));
@@ -245,7 +245,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   if ( !*((_QWORD *)v15 + 1) )
   {
     WdLogSingleEntry0(1LL, v12, v11);
-    v13 = (_DWORD *)*a1;
+    v13 = *a1;
     WdLogGlobalForLineNumber = 68;
   }
   v16 = (ADAPTER_DISPLAY *)*((_QWORD *)v15 + 1);
@@ -262,7 +262,7 @@ __int64 __fastcall BmlPreparePathOrderAndVidPn(
   }
   if ( *((_QWORD *)v17 + 405) )
   {
-    v13[2] &= ~1u;
+    *(_DWORD *)(v13 + 8) &= ~1u;
     *(_DWORD *)(*a1 + 8) &= ~4u;
     *(_DWORD *)(*a1 + 8) &= ~8u;
   }
@@ -598,7 +598,7 @@ LABEL_82:
         LOBYTE(v173) = 0;
         v158 = 0;
         v165 = 0LL;
-        if ( (int)MonitorGetMonitorHandle(v159, v85, v82, &BmlPreparePathOrderAndVidPn, &v165) < 0 )
+        if ( (int)MonitorGetMonitorHandle(v159, v85, v82, BmlPreparePathOrderAndVidPn, &v165) < 0 )
         {
           goto LABEL_121;
         }
@@ -673,7 +673,7 @@ LABEL_82:
             if ( v169[0] )
             {
               v160 = 0;
-              if ( (int)DpiIsFeatureEnabled(*((_QWORD *)v159 + 27), 0x2Eu, 0, &v160) < 0
+              if ( (int)DpiIsFeatureEnabled(*((struct _DEVICE_OBJECT **)v159 + 27), 0x2Eu, 0, &v160) < 0
                 || (v156 = 1, (v160 & 0x10000) == 0) )
               {
                 v156 = 0;

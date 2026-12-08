@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatIris
         __int64 a3)
 {
   _WORD *v4; // r12
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **v6; // rbx
   __int64 v7; // rax
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v8; // rbx
@@ -45,11 +45,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatIris
   __int64 v15; // rcx
   _QWORD *v16; // r14
   __int64 v17; // rbx
-  __int64 *v18; // rax
+  struct IUnknown *v18; // rax
   __int64 v19; // rdx
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v20; // rcx
   const struct winrt::impl::slim_source_location *v21; // rax
-  __int64 *v22; // rax
+  struct IUnknown *v22; // rax
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v23; // rcx
   _BYTE pExceptionObject[136]; // [rsp+60h] [rbp-88h] BYREF
   __int64 *v25; // [rsp+F8h] [rbp+10h]
@@ -148,10 +148,10 @@ LABEL_13:
           winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 104));
           v15 = *(_QWORD *)(a1 + 88) + 8LL;
         }
-        v22 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
-                (__int64 *)(a1 + 40),
-                (_QWORD *)(a1 + 136));
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v17 + 104), v22);
+        v22 = (struct IUnknown *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
+                                   (__int64 *)(a1 + 40),
+                                   (_QWORD *)(a1 + 136));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v17 + 104), v22);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 136));
         v23 = *(winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **)(a1 + 48);
         if ( v23 )
@@ -171,10 +171,10 @@ LABEL_13:
       else
       {
         v17 = a1 - 112;
-        v18 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
-                (__int64 *)(a1 + 40),
-                (_QWORD *)(a1 + 144));
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 - 112 + 104), v18);
+        v18 = (struct IUnknown *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
+                                   (__int64 *)(a1 + 40),
+                                   (_QWORD *)(a1 + 144));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 - 112 + 104), v18);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 144));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 40));
       }

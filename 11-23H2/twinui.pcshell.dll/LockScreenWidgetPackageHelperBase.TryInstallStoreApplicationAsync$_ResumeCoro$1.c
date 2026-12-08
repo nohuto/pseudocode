@@ -56,7 +56,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::TryInstallStoreApplicationAsy
   __int64 *IsAppAllowedToInstallAsync; // rax
   _DWORD *v8; // rbx
   char v9; // r15
-  __int64 *v10; // r14
+  IUnknown *v10; // r14
   volatile signed __int32 **v11; // rcx
   _WORD *v12; // rcx
   __int64 *started; // rax
@@ -118,7 +118,7 @@ LABEL_5:
              (const struct winrt::hstring *)(*(_QWORD *)(a1 + 624) + 640LL),
              (const struct winrt::Windows::ApplicationModel::PackageVersion *)(*(_QWORD *)(a1 + 608) + 640LL)) )
       {
-        v10 = (__int64 *)(a1 + 16);
+        v10 = (IUnknown *)(a1 + 16);
         tip2::tip_test<tip2::details::merged_data<_tip_SettingsStoreAppInstallerTest,_tip_SettingsStoreAppInstallerTest>>::operator->(
           (volatile signed __int32 **)(a1 + 16),
           (__int64 *)(a1 + 544));
@@ -162,7 +162,7 @@ LABEL_11:
       {
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 88));
       }
-      v10 = (__int64 *)(a1 + 16);
+      v10 = (IUnknown *)(a1 + 16);
       v11 = (volatile signed __int32 **)(a1 + 16);
       if ( v9 )
       {

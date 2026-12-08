@@ -13,7 +13,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
         volatile signed __int64 **BugCheckParameter2,
         ULONG_PTR BugCheckParameter1)
 {
-  unsigned __int64 v3; // rbp
+  volatile signed __int64 **v3; // rbp
   volatile signed __int64 **v4; // rbx
   __int64 *v5; // rsi
   volatile signed __int64 *v6; // rcx
@@ -22,7 +22,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
   {
     KeBugCheckEx(0x152u, (unsigned int)BugCheckParameter1, (ULONG_PTR)BugCheckParameter2, 0LL, 0LL);
   }
-  v3 = (unsigned __int64)(BugCheckParameter2 + 32);
+  v3 = BugCheckParameter2 + 32;
   v4 = BugCheckParameter2;
   if ( (BugCheckParameter1 & 2) != 0 )
   {
@@ -32,7 +32,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
   {
     v5 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   }
-  while ( (unsigned __int64)v4 < v3 )
+  while ( v4 < v3 )
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)*v4, 0LL) )
     {

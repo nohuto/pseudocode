@@ -15,7 +15,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   volatile int *v2; // rdx
   __int64 v3; // rcx
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 12);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1 + 4);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorView<ContentManagement::AppInstallInfoRecord *,Windows::Foundation::Collections::Internal::Vector<ContentManagement::AppInstallInfoRecord *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<ContentManagement::AppInstallInfoRecord *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<ContentManagement::AppInstallInfoRecord *>,Windows::Foundation::Collections::Internal::VectorOptions<ContentManagement::AppInstallInfoRecord *,0,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<ContentManagement::AppInstallInfoRecord *>,XWinRT::IntVersionTag,1>>::InternalRelease(a1 + 11);
   v3 = a1[10];
   if ( v3 )

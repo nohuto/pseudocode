@@ -12,7 +12,7 @@
 
 void __fastcall CISFBand::~CISFBand(CISFBand *this)
 {
-  __int64 *v2; // rsi
+  IUnknown *v2; // rsi
   __int64 v3; // rcx
 
   *(_QWORD *)this = &CISFBand::`vftable'{for `CObjectWithSite'};
@@ -33,7 +33,7 @@ void __fastcall CISFBand::~CISFBand(CISFBand *this)
   *((_QWORD *)this + 36) = &CISFBand::`vftable'{for `CNotifySubclassWndProc'};
   *((_QWORD *)this + 60) = &CISFBand::`vftable'{for `IDeskBandInfo'};
   *((_QWORD *)this + 61) = &CISFBand::`vftable'{for `IFolderBandPriv'};
-  v2 = (__int64 *)((char *)this + 544);
+  v2 = (IUnknown *)((char *)this + 544);
   v3 = *((_QWORD *)this + 68);
   if ( v3 && (*((_DWORD *)this + 128) & 0x400) != 0 )
   {

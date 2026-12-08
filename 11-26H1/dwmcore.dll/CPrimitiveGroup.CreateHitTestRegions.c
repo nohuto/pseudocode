@@ -48,10 +48,10 @@ __int64 __fastcall CPrimitiveGroup::CreateHitTestRegions(CPrimitiveGroup *this, 
   const struct D2D_RECT_F *v26; // rdx
   MILMatrix3x2 *v27; // rcx
   __int64 v28; // rdx
-  int v29; // r9d
-  int v30; // r8d
-  int v31; // edx
-  int v32; // ecx
+  LONG v29; // r9d
+  LONG v30; // r8d
+  LONG v31; // edx
+  LONG v32; // ecx
   unsigned int v33; // edx
   signed __int32 D2DGeometry; // eax
   DWORD v35; // r9d
@@ -85,7 +85,7 @@ __int64 __fastcall CPrimitiveGroup::CreateHitTestRegions(CPrimitiveGroup *this, 
   __m128 v64; // xmm1
   int v65; // ecx
   __m128 v66; // xmm1
-  struct D2D_RECT_F v67; // xmm0
+  struct tagRECT v67; // xmm0
   __int64 v68; // rcx
   int v69; // eax
   DWORD v70; // r9d
@@ -101,16 +101,16 @@ __int64 __fastcall CPrimitiveGroup::CreateHitTestRegions(CPrimitiveGroup *this, 
   __int64 v80; // r10
   int v81; // r11d
   __m128i v82; // xmm0
-  int v83; // r10d
+  LONG v83; // r10d
   __m128 v84; // xmm1
   __m128i v85; // xmm0
-  int v86; // r8d
+  LONG v86; // r8d
   __m128 v87; // xmm1
   __m128i v88; // xmm0
-  int v89; // edx
+  LONG v89; // edx
   __m128 v90; // xmm1
   __m128i v91; // xmm0
-  int v92; // ecx
+  LONG v92; // ecx
   __m128 v93; // xmm1
   int v94; // eax
   DWORD v95; // r9d
@@ -227,7 +227,8 @@ LABEL_2:
           v109 = *(float *)v91.m128i_i32 + 6291456.25;
           v92 = (int)(LODWORD(v109) << 10) >> 11;
         }
-        *(_QWORD *)&v125.top = __PAIR64__(v86, v89);
+        v125.right = v86;
+        v125.top = v89;
         v125.left = v92;
         v125.bottom = v83;
         v5 = v131 + 1;
@@ -246,7 +247,7 @@ LABEL_45:
         }
         if ( (unsigned int)v5 <= v130 )
         {
-          v67 = (struct D2D_RECT_F)v125;
+          v67 = v125;
           v68 = v131;
           goto LABEL_83;
         }
@@ -347,10 +348,10 @@ LABEL_86:
         {
           if ( (unsigned int)v5 <= v130 )
           {
-            v67 = v124;
+            v67 = (struct tagRECT)v124;
             v68 = v131;
 LABEL_83:
-            v129[0][v68] = (const struct tagRECT)v67;
+            v129[0][v68] = v67;
             v131 = v5;
             goto LABEL_86;
           }
@@ -408,7 +409,7 @@ LABEL_109:
 LABEL_110:
     if ( !v118 )
     {
-      v50 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(*g_DeviceManager + 80LL))(g_DeviceManager, &v118);
+      v50 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)g_DeviceManager + 80LL))(g_DeviceManager, &v118);
       v4 = v50;
       if ( v50 < 0 )
       {
@@ -528,9 +529,11 @@ LABEL_36:
               v101 = v124.left + 6291456.25;
               v32 = (int)(LODWORD(v101) << 10) >> 11;
             }
-            *(_QWORD *)&v125.left = __PAIR64__(v31, v32);
-            *(_QWORD *)&v125.right = __PAIR64__(v29, v30);
+            v125.top = v31;
+            v125.left = v32;
+            v125.right = v30;
             v33 = v131 + 1;
+            v125.bottom = v29;
             if ( v131 + 1 < v131 )
             {
               v8 = -2147024362;
@@ -605,7 +608,9 @@ LABEL_29:
       }
       if ( !v118 )
       {
-        v50 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(*g_DeviceManager + 80LL))(g_DeviceManager, &v118);
+        v50 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)g_DeviceManager + 80LL))(
+                g_DeviceManager,
+                &v118);
         v4 = v50;
         if ( v50 < 0 )
         {

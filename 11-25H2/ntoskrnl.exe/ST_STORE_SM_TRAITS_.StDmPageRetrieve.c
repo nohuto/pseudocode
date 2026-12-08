@@ -31,10 +31,10 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRetrieve(
 {
   int v4; // ebx
   int v5; // eax
-  ULONG_PTR v6; // r10
+  __int64 v6; // r10
   __int64 v7; // r12
   __int128 v8; // xmm0
-  __int64 v9; // r13
+  unsigned __int64 v9; // r13
   __int64 v10; // xmm1_8
   __int64 v11; // r15
   _DWORD *v12; // rdx
@@ -89,31 +89,31 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRetrieve(
   __int64 v61; // rax
   struct _KTHREAD *v62; // rdx
   unsigned int v63; // eax
-  $782CF2A81CAEA01CE164638178FA3227 *v65; // rcx
+  bool v64; // zf
   int BugCheckOnFailure; // [rsp+20h] [rbp-79h]
-  unsigned int v68; // [rsp+30h] [rbp-69h]
-  int v70; // [rsp+40h] [rbp-59h]
-  int v71; // [rsp+44h] [rbp-55h]
-  _QWORD *v72; // [rsp+48h] [rbp-51h] BYREF
-  __int64 *v73; // [rsp+50h] [rbp-49h]
-  __int64 v74; // [rsp+58h] [rbp-41h]
-  ULONG_PTR v75; // [rsp+60h] [rbp-39h]
-  unsigned __int64 v76; // [rsp+68h] [rbp-31h]
-  __int128 v77; // [rsp+70h] [rbp-29h] BYREF
-  __int64 v78; // [rsp+80h] [rbp-19h]
-  __int64 v79; // [rsp+88h] [rbp-11h]
+  unsigned int v67; // [rsp+30h] [rbp-69h]
+  int v69; // [rsp+40h] [rbp-59h]
+  int v70; // [rsp+44h] [rbp-55h]
+  _QWORD *v71; // [rsp+48h] [rbp-51h] BYREF
+  __int64 *v72; // [rsp+50h] [rbp-49h]
+  __int64 v73; // [rsp+58h] [rbp-41h]
+  ULONG_PTR v74; // [rsp+60h] [rbp-39h]
+  unsigned __int64 v75; // [rsp+68h] [rbp-31h]
+  __int128 v76; // [rsp+70h] [rbp-29h] BYREF
+  __int64 v77; // [rsp+80h] [rbp-19h]
+  __int64 v78; // [rsp+88h] [rbp-11h]
   struct _KTHREAD *CurrentThread; // [rsp+90h] [rbp-9h]
-  __int64 v81; // [rsp+98h] [rbp-1h] BYREF
-  char *v82; // [rsp+A0h] [rbp+7h]
+  __int64 v80; // [rsp+98h] [rbp-1h] BYREF
+  __int64 v81; // [rsp+A0h] [rbp+7h]
   __int64 retaddr; // [rsp+F8h] [rbp+5Fh]
-  int v84; // [rsp+100h] [rbp+67h]
-  int v85; // [rsp+108h] [rbp+6Fh]
-  int v86; // [rsp+110h] [rbp+77h]
-  int v87; // [rsp+118h] [rbp+7Fh]
+  int v83; // [rsp+100h] [rbp+67h]
+  int v84; // [rsp+108h] [rbp+6Fh]
+  int v85; // [rsp+110h] [rbp+77h]
+  int v86; // [rsp+118h] [rbp+7Fh]
 
-  v79 = a1;
+  v78 = a1;
   v4 = 0;
-  v73 = (__int64 *)&v72;
+  v72 = (__int64 *)&v71;
   v5 = *(_DWORD *)(a3 + 8);
   v6 = a2 + 24;
   *(_BYTE *)(a3 + 8) = 0;
@@ -123,15 +123,15 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRetrieve(
   v10 = *(_QWORD *)(a3 + 24);
   v11 = a2;
   CurrentThread = 0LL;
-  v72 = 0LL;
-  v77 = v8;
-  v76 = a3;
-  v71 = 8;
-  v87 = 0;
-  v85 = (unsigned __int8)v5;
-  v78 = v10;
-  v82 = (char *)(a2 + 24);
-  v74 = a2 + 408;
+  v71 = 0LL;
+  v76 = v8;
+  v75 = a3;
+  v70 = 8;
+  v86 = 0;
+  v84 = (unsigned __int8)v5;
+  v77 = v10;
+  v81 = a2 + 24;
+  v73 = a2 + 408;
   if ( *(_QWORD *)(a2 + 448) )
   {
     *(_DWORD *)(a3 + 8) |= 0x8000000u;
@@ -159,13 +159,13 @@ LABEL_11:
   if ( (*(_DWORD *)(a1 + 776) & 0x20000) != 0 )
   {
     CurrentThread = KeGetCurrentThread();
-    v71 = PsSetSystemPagePriorityThread((__int64)CurrentThread, 0, a3, a4);
+    v70 = PsSetSystemPagePriorityThread((__int64)CurrentThread, 0, a3, a4);
     v6 = v11 + 24;
   }
-  v75 = v6;
-  *(_QWORD *)(v11 + 408) = &v77;
+  v74 = v6;
+  *(_QWORD *)(v11 + 408) = &v76;
   v13 = v6;
-  v84 = 0;
+  v83 = 0;
   while ( 1 )
   {
     while ( 1 )
@@ -180,10 +180,10 @@ LABEL_11:
       if ( v14 == -1073741552 )
       {
 LABEL_27:
-        v17 = v74;
+        v17 = v73;
         *(_QWORD *)(v11 + 432) = *(_QWORD *)(*(_QWORD *)(v7 + 800) + 6864LL) - 1LL;
 LABEL_28:
-        v19 = v84;
+        v19 = v83;
         goto LABEL_29;
       }
       if ( v14 == -2147483634 )
@@ -194,31 +194,31 @@ LABEL_28:
       {
         goto LABEL_26;
       }
-      v16 = v77 + 1;
-      LODWORD(v77) = v77 & 0xFFFFFF00 | (unsigned __int8)(v77 + 1);
+      v16 = v76 + 1;
+      LODWORD(v76) = v76 & 0xFFFFFF00 | (unsigned __int8)(v76 + 1);
       if ( v14 == 259 )
       {
         if ( *(_QWORD *)(v13 + 8) )
         {
           v4 |= 2u;
-          v87 = v4;
+          v86 = v4;
         }
-        v17 = v74;
+        v17 = v73;
         v13 += 24LL;
-        v75 = v13;
-        if ( v13 == v74 )
+        v74 = v13;
+        if ( v13 == v73 )
         {
           goto LABEL_28;
         }
       }
-      v18 = v85;
-      if ( v16 == v85 )
+      v18 = v84;
+      if ( v16 == v84 )
       {
-        v19 = v84;
-        v17 = v74;
+        v19 = v83;
+        v17 = v73;
         goto LABEL_30;
       }
-      LODWORD(v78) = v78 + 1;
+      LODWORD(v77) = v77 + 1;
     }
     if ( (v4 & 2) != 0 )
     {
@@ -226,23 +226,23 @@ LABEL_28:
     }
 LABEL_26:
     v19 = v14;
-    v84 = v14;
-    v17 = v74;
+    v83 = v14;
+    v17 = v73;
 LABEL_29:
-    v18 = v85;
+    v18 = v84;
 LABEL_30:
     v20 = (char *)(v11 + 24);
     if ( v13 != v11 + 24 && v17 )
     {
-      if ( (unsigned __int8)v77 == v18 || v19 < 0 )
+      if ( (unsigned __int8)v76 == v18 || v19 < 0 )
       {
         v4 |= 1u;
-        v87 = v4;
+        v86 = v4;
       }
       v21 = v13 - 24;
-      v81 = 0LL;
+      v80 = 0LL;
       v22 = v4 & 1;
-      v68 = 0;
+      v67 = 0;
       v23 = 0LL;
       v24 = 0;
       if ( (unsigned __int64)v20 <= v21 )
@@ -280,25 +280,25 @@ LABEL_30:
             ++v24;
             if ( !v22 )
             {
-              v23 = &v81;
+              v23 = &v80;
             }
           }
           v25 += 24;
         }
         while ( (unsigned __int64)(v25 - 8) <= v21 );
-        v20 = v82;
-        v68 = v24;
+        v20 = (char *)v81;
+        v67 = v24;
       }
-      v70 = 0;
+      v69 = 0;
       v28 = (ULONG_PTR)&v20[24 * v24 - 24];
       if ( v28 >= (unsigned __int64)v20 )
       {
         v29 = a2;
-        v30 = v76;
+        v30 = v75;
         while ( 1 )
         {
           v31 = 0;
-          v86 = 0;
+          v85 = 0;
           *(_DWORD *)(*(_QWORD *)(v29 + 408) + 16LL) = *(_DWORD *)(v30 + 24);
           *(_DWORD *)(*(_QWORD *)(v29 + 408) + 16LL) += *(unsigned __int16 *)(v28 + 6);
           if ( (*(_DWORD *)(v7 + 776) & 0x20000) != 0
@@ -323,7 +323,7 @@ LABEL_69:
                     v40,
                     (LARGE_INTEGER)v28,
                     (_QWORD *)v29);
-            v86 = v31;
+            v85 = v31;
           }
           v41 = *(_DWORD *)(v28 + 20) & 0xC;
           if ( v41 )
@@ -336,7 +336,7 @@ LABEL_69:
             {
               v31 = -1073740574;
             }
-            v86 = ST_STORE<SM_TRAITS>::StDmPageError(v7, v34, (__m128i *)v38, v28, v29, v31);
+            v85 = ST_STORE<SM_TRAITS>::StDmPageError(v7, v34, (__m128i *)v38, v28, v29, v31);
           }
           if ( (*(_DWORD *)(v28 + 20) & 1) != 0 )
           {
@@ -398,7 +398,7 @@ LABEL_87:
                 }
                 if ( KiIrqlFlags )
                 {
-                  KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v51);
+                  KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v51);
                 }
                 __writecr8(v51);
                 if ( v53 )
@@ -420,29 +420,29 @@ LABEL_98:
             }
           }
           *(_QWORD *)(v28 + 8) = 0LL;
-          if ( v86 >= 0 )
+          if ( v85 >= 0 )
           {
-            v54 = v70;
+            v54 = v69;
           }
           else
           {
-            v54 = v86;
-            v70 = v86;
+            v54 = v85;
+            v69 = v85;
             **(_BYTE **)(v29 + 408) = *(_BYTE *)(v28 + 6);
           }
-          v7 = v79;
+          v7 = v78;
           v20 = (char *)(v29 + 24);
           v28 -= 24LL;
           if ( v28 < v29 + 24 )
           {
-            v55 = v84;
-            v4 = v87;
-            v24 = v68;
+            v55 = v83;
+            v4 = v86;
+            v24 = v67;
             if ( v54 < 0 )
             {
               v55 = v54;
             }
-            v84 = v55;
+            v83 = v55;
             goto LABEL_107;
           }
         }
@@ -495,9 +495,9 @@ LABEL_65:
         goto LABEL_69;
       }
 LABEL_107:
-      v56 = -1431655765 * ((__int64)(v75 - (_QWORD)v20) >> 3);
-      v13 = -24LL * v24 + v75;
-      v75 = v13;
+      v56 = -1431655765 * ((__int64)(v74 - (_QWORD)v20) >> 3);
+      v13 = -24LL * v24 + v74;
+      v74 = v13;
       v57 = v56 - v24;
       if ( v57 )
       {
@@ -506,45 +506,45 @@ LABEL_107:
       else
       {
         v4 &= ~2u;
-        v87 = v4;
+        v86 = v4;
       }
-      v18 = v85;
-      v9 = v76;
+      v18 = v84;
+      v9 = v75;
       v11 = a2;
     }
-    if ( (unsigned __int8)v77 == v18 )
+    if ( (unsigned __int8)v76 == v18 )
     {
       break;
     }
-    v58 = v84;
-    if ( v84 < 0 )
+    v58 = v83;
+    if ( v83 < 0 )
     {
       goto LABEL_115;
     }
-    LODWORD(v78) = (unsigned __int8)v77 + *(_DWORD *)(v9 + 24);
+    LODWORD(v77) = (unsigned __int8)v76 + *(_DWORD *)(v9 + 24);
   }
   v58 = 0;
 LABEL_115:
-  if ( (unsigned __int8)*(_DWORD *)(v9 + 8) != (unsigned __int8)v77 )
+  if ( (unsigned __int8)*(_DWORD *)(v9 + 8) != (unsigned __int8)v76 )
   {
-    *(_BYTE *)(v9 + 8) = v77;
+    *(_BYTE *)(v9 + 8) = v76;
   }
-  v59 = v73;
-  if ( v73 != (__int64 *)&v72 )
+  v59 = v72;
+  if ( v72 != (__int64 *)&v71 )
   {
     while ( 1 )
     {
-      if ( v59 == (__int64 *)&v72 )
+      if ( v59 == (__int64 *)&v71 )
       {
         v58 = 259;
         break;
       }
-      v60 = (__int64)v72;
-      v72 = (_QWORD *)(*v72 & 0xFFFFFFFFFFFFFFF8uLL);
+      v60 = (__int64)v71;
+      v71 = (_QWORD *)(*v71 & 0xFFFFFFFFFFFFFFF8uLL);
       if ( (__int64 *)v60 == v59 )
       {
-        v72 = 0LL;
-        v73 = (__int64 *)&v72;
+        v71 = 0LL;
+        v72 = (__int64 *)&v71;
       }
       else
       {
@@ -558,16 +558,16 @@ LABEL_115:
         {
           *(_DWORD *)(v61 + 4) = v58;
           ST_STORE<SM_TRAITS>::StDmDeviceIoCompletion(v7, v60);
-          v59 = v73;
+          v59 = v72;
           continue;
         }
         *(_DWORD *)(v60 + 8) = v58;
       }
       ST_STORE<SM_TRAITS>::StDmDeviceIoCompletion(v7, v60);
-      v59 = v73;
+      v59 = v72;
     }
   }
-  if ( v71 != 8 )
+  if ( v70 != 8 )
   {
     v62 = CurrentThread;
     if ( !CurrentThread )
@@ -575,22 +575,19 @@ LABEL_115:
       v62 = KeGetCurrentThread();
     }
     --v62->SpecialApcDisable;
-    if ( v71 == -1 )
+    if ( v70 == -1 )
     {
       v63 = (__int64)v62[1].Queue & 0xFFFFF0FF;
     }
     else
     {
-      v63 = (v71 << 9) | (__int64)v62[1].Queue & 0xFFFFF1FF;
+      v63 = (v70 << 9) | (__int64)v62[1].Queue & 0xFFFFF1FF;
     }
     LODWORD(v62[1].Queue) = v63;
-    if ( v62->SpecialApcDisable++ == -1 )
+    v64 = v62->SpecialApcDisable++ == -1;
+    if ( v64 && ($782CF2A81CAEA01CE164638178FA3227 *)v62->ApcState.ApcListHead[0].Flink != &v62->152 )
     {
-      v65 = &v62->152;
-      if ( ($782CF2A81CAEA01CE164638178FA3227 *)v65->ApcState.ApcListHead[0].Flink != v65 )
-      {
-        KiCheckForKernelApcDelivery(v65, v62, v59, v15);
-      }
+      KiCheckForKernelApcDelivery();
     }
   }
   return v58;

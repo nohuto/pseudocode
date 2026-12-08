@@ -17,9 +17,9 @@
  *     WPP_SF_
  */
 
-void __fastcall RaidAdapterReleaseResources(__int64 a1, __int64 a2, char a3)
+void __fastcall RaidAdapterReleaseResources(__int64 a1, _IRP *a2, char a3)
 {
-  int v4; // edx
+  int MinorFunction; // edx
   _IO_WORKITEM *v5; // rcx
   void *v6; // rcx
   void *v7; // rcx
@@ -30,10 +30,10 @@ void __fastcall RaidAdapterReleaseResources(__int64 a1, __int64 a2, char a3)
   __int64 v12; // rdx
   LARGE_INTEGER Interval; // [rsp+40h] [rbp+8h] BYREF
 
-  v4 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) + 1LL);
+  MinorFunction = a2->Tail.Overlay.CurrentStackLocation->MinorFunction;
   if ( *(_QWORD *)(a1 + 336) && (*(_BYTE *)(a1 + 108) & 0x40) != 0 )
   {
-    RaidPnPPassToMiniPort(*(_QWORD *)(a1 + 8), v4, a3, 0LL, 0);
+    RaidPnPPassToMiniPort(*(_QWORD *)(a1 + 8), MinorFunction, a3, 0LL, 0);
   }
   v5 = *(_IO_WORKITEM **)(a1 + 5600);
   if ( v5 )

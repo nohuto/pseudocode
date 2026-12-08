@@ -20,7 +20,7 @@ __int64 __fastcall CMessageNotificationHolder::OnMessage(
 {
   unsigned __int64 i; // rax
   RTL_SRWLOCK *v6; // rbx
-  int (*v7)(CImmersiveShellHookService *__hidden, unsigned int, unsigned __int64, __int64); // rax
+  void (__fastcall *v7)(RTL_SRWLOCK *, __int64, HWND, unsigned __int16 *); // rax
   unsigned __int16 *v9; // [rsp+30h] [rbp-18h] BYREF
   unsigned __int64 v10; // [rsp+50h] [rbp+8h] BYREF
 
@@ -36,8 +36,8 @@ __int64 __fastcall CMessageNotificationHolder::OnMessage(
     }
   }
   v6 = (RTL_SRWLOCK *)*((_QWORD *)this + 6);
-  v7 = (int (*)(CImmersiveShellHookService *__hidden, unsigned int, unsigned __int64, __int64))*((_QWORD *)v6->Ptr + 3);
-  if ( v7 == CImmersiveShellHookService::OnMessage )
+  v7 = (void (__fastcall *)(RTL_SRWLOCK *, __int64, HWND, unsigned __int16 *))*((_QWORD *)v6->Ptr + 3);
+  if ( (char *)v7 == (char *)CImmersiveShellHookService::OnMessage )
   {
     v10 = (unsigned __int64)a3;
     if ( (_DWORD)a2 == LODWORD(v6[12].Ptr) )
@@ -77,7 +77,7 @@ __int64 __fastcall CMessageNotificationHolder::OnMessage(
   {
     if ( (char *)v7 != (char *)CImmersiveSessionIdleDetector::OnMessage )
     {
-      ((void (__fastcall *)(RTL_SRWLOCK *, __int64, HWND, unsigned __int16 *))v7)(v6, a2, a3, a4);
+      v7(v6, a2, a3, a4);
       return 0LL;
     }
     CImmersiveSessionIdleDetector::OnMessage((CImmersiveSessionIdleDetector *)v6, a2, (__int64)a3, (__int64)a4);

@@ -25,7 +25,7 @@ __int64 __fastcall CachedFileUpdateActivator::CreateBrowserParentWindow(
   memset_0(&v13, 0, sizeof(v13));
   v13.cbSize = 80;
   v13.lpfnWndProc = (WNDPROC)CImpWndProc::s_WndProc;
-  v13.hInstance = &_ImageBase;
+  v13.hInstance = (HINSTANCE)&_ImageBase;
   v13.style = 3;
   v13.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v13.lpszClassName = L"ParentCFUActivatorWindow";

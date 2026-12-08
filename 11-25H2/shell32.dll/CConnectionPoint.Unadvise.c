@@ -35,7 +35,7 @@ __int64 __fastcall CConnectionPoint::Unadvise(CConnectionPoint *this, unsigned i
           v2);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
       }
-      SafeRelease<IViewSettings>((__int64 *)(v4 + *((_QWORD *)this + 1)));
+      SafeRelease<IViewSettings>((IUnknown *)(v4 + *((_QWORD *)this + 1)));
       *(_QWORD *)(*((_QWORD *)this + 1) + v4 + 8) = 0LL;
       --*((_DWORD *)this + 4);
       return 0LL;

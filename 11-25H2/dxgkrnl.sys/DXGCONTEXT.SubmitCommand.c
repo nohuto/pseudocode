@@ -30,7 +30,7 @@ __int64 __fastcall DXGCONTEXT::SubmitCommand(
         char a8)
 {
   __int64 Flags; // rdx
-  int v11; // r14d
+  unsigned int v11; // r14d
   __int64 BroadcastContextCount; // r12
   __int64 v13; // rcx
   __int64 v14; // r13
@@ -89,7 +89,7 @@ __int64 __fastcall DXGCONTEXT::SubmitCommand(
   v56 = this;
   Flags = (unsigned int)a2->Flags;
   v11 = (Flags & 1 | 0x1000) << 15;
-  LODWORD(v52) = v11;
+  v52 = v11;
   HIDWORD(v52) = 32 * (Flags & 4);
   BroadcastContextCount = (int)a2->BroadcastContextCount;
   v13 = *((unsigned int *)this + 52);

@@ -33,10 +33,10 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   __int64 v14; // rdx
   char v15; // cl
   __int64 v16; // rcx
-  _BYTE *v17; // rcx
+  _IO_STACK_LOCATION *v17; // rcx
   __int64 v18; // rdx
   __int64 v19; // r8
-  __int64 v20; // rcx
+  _IO_STACK_LOCATION *v20; // rcx
   LARGE_INTEGER v21; // rsi
   int v22; // eax
   _IO_STACK_LOCATION *v23; // rcx
@@ -48,7 +48,7 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   ULONG64 v29; // rdx
   ULONG64 v30; // rcx
   PVOID PoolWithTag; // rax
-  __int64 v32; // r9
+  __int64 QuadPart; // r9
   unsigned __int64 v33; // rdx
   PVOID v34; // rsi
   _MDL *Mdl; // rax
@@ -58,7 +58,7 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   __int64 v39; // r8
   const EVENT_DESCRIPTOR *v40; // rdx
   PVOID v41; // rbx
-  __int64 v42; // rbx
+  _MDL *v42; // rbx
   __int64 v43; // rbx
   _IO_STACK_LOCATION *v44; // rax
   _IO_STACK_LOCATION *v45; // rax
@@ -89,8 +89,8 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   __int64 v70; // r8
   const EVENT_DESCRIPTOR *v71; // rdx
   __int64 v72; // rcx
-  NTSTATUS Status; // ecx
-  int v74; // ecx
+  int Status; // ecx
+  NTSTATUS v74; // ecx
   _IRP *v75; // r8
   __int64 v76; // rax
   _IRP *v77; // rbx
@@ -117,15 +117,15 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   ULONG_PTR v98; // [rsp+E8h] [rbp-40h]
   _IO_STACK_LOCATION *Length; // [rsp+130h] [rbp+8h] BYREF
   _MDL *v100; // [rsp+138h] [rbp+10h] BYREF
-  __int64 v101; // [rsp+140h] [rbp+18h]
-  __int64 QuadPart; // [rsp+148h] [rbp+20h] BYREF
+  _IO_STACK_LOCATION *v101; // [rsp+140h] [rbp+18h]
+  LARGE_INTEGER ByteOffset; // [rsp+148h] [rbp+20h] BYREF
 
   v4 = 0;
   v90 = 0LL;
   *(_QWORD *)v84 = 0LL;
   *(_QWORD *)v87 = 0LL;
-  v101 = *(_QWORD *)(a2 + 184);
-  v5 = v101;
+  v101 = *(_IO_STACK_LOCATION **)(a2 + 184);
+  v5 = (__int64)v101;
   v6 = 0LL;
   v100 = 0LL;
   MdlAddress = a1->MdlAddress;
@@ -135,10 +135,10 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   memset(&Event, 0, sizeof(Event));
   v93 = 0LL;
   P = 0LL;
-  *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v101 + 248) + 16LL) + 48LL) &= ~2u;
+  *(_DWORD *)(*(_QWORD *)&v101[3].Parameters.CreatePipe.Parameters->InboundQuota + 48LL) &= ~2u;
   CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
   Length = CurrentStackLocation;
-  QuadPart = CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
   v9 = CurrentStackLocation->Parameters.Read.Length;
   if ( !(_DWORD)v9 )
   {
@@ -166,18 +166,18 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
     PsUpdateDiskCounters(ThreadProcess, v12, v11, v4, (ULONG)v6, 0);
     v6 = v100;
     v7 = v86;
-    v5 = v101;
+    v5 = (__int64)v101;
     v4 = 0;
   }
   v14 = *(unsigned int *)(v5 + 480);
-  LODWORD(Length) = QuadPart & *(_DWORD *)(v5 + 480);
+  LODWORD(Length) = ByteOffset.LowPart & *(_DWORD *)(v5 + 480);
   v97 = v9;
   v15 = *(_BYTE *)(v5 + 488);
-  v96 = (QuadPart + v9 + v14) >> v15;
-  BugCheckParameter2 = QuadPart >> v15;
+  v96 = (ByteOffset.QuadPart + v9 + v14) >> v15;
+  BugCheckParameter2 = ByteOffset.QuadPart >> v15;
   if ( !NtfsLookupNtfsMcbEntryWithSyncFlag(
           a2 + 384,
-          QuadPart >> v15,
+          ByteOffset.QuadPart >> v15,
           (LONGLONG *)v87,
           (LONGLONG *)v84,
           0LL,
@@ -194,7 +194,7 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   v88.QuadPart = (unsigned int)Length + (*(_QWORD *)v87 << *(_BYTE *)(v5 + 488));
   a1->IoStatus.Status = 0;
   a1->IoStatus.Information = v9;
-  v101 = (__int64)a1->Tail.Overlay.CurrentStackLocation;
+  v101 = a1->Tail.Overlay.CurrentStackLocation;
   if ( IoGetTopLevelIrp() && *(_QWORD *)&IoGetTopLevelIrp()->Flags )
   {
     v7 = 2LL;
@@ -203,40 +203,40 @@ void __fastcall NtfsPagingFileIo(_IRP *a1, unsigned __int64 a2)
   {
     KeInitializeEvent(&Event, SynchronizationEvent, 0);
     LODWORD(v93) = v7;
-    v17 = (_BYTE *)v101;
-    if ( *(_BYTE *)v101 == 4 )
+    v17 = v101;
+    if ( v101->MajorFunction == 4 )
     {
       PoolWithTag = ExAllocatePoolWithTag(NonPagedPoolNx, v9, 'DFtN');
       P = PoolWithTag;
-      v32 = QuadPart;
+      QuadPart = ByteOffset.QuadPart;
       v33 = a2;
       if ( !PoolWithTag )
       {
         goto LABEL_42;
       }
-      NtfsEncryptPagingFileBuffer(v5, a2, (__int64)a1, QuadPart, 0, v9, 0, (__int64)PoolWithTag);
-      v17 = (_BYTE *)v101;
+      NtfsEncryptPagingFileBuffer(v5, a2, (__int64)a1, ByteOffset.QuadPart, 0, v9, 0, (__int64)PoolWithTag);
+      v17 = v101;
     }
   }
   else
   {
-    v17 = (_BYTE *)v101;
+    v17 = v101;
   }
   v18 = *(_QWORD *)v84;
   v19 = v96;
   if ( (__int64)(*(_QWORD *)v84 + BugCheckParameter2) >= v96 )
   {
-    if ( !*(_QWORD *)(a2 + 488) || *v17 != 4 || *(int *)(a2 + 192) < 0 )
+    if ( !*(_QWORD *)(a2 + 488) || v17->MajorFunction != 4 || *(int *)(a2 + 192) < 0 )
     {
 LABEL_14:
       v20 = v101;
       v21 = v88;
-      *(LARGE_INTEGER *)(v101 + 24) = v88;
-      *(_DWORD *)(v20 + 16) = QuadPart;
+      v101->Parameters.Read.ByteOffset = v88;
+      v20->Parameters.Create.Options = ByteOffset.LowPart;
       if ( *(_QWORD *)(a2 + 488) && *(int *)(a2 + 192) >= 0 )
       {
         v36 = a1->Tail.Overlay.CurrentStackLocation;
-        v36[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSyncPagingFileCompletionRoutine;
+        v36[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSyncPagingFileCompletionRoutine;
         v36[-1].Context = &Event;
         v36[-1].Control = -32;
       }
@@ -249,7 +249,7 @@ LABEL_14:
         }
         v22 = *(_DWORD *)(v5 + 4);
         v23 = a1->Tail.Overlay.CurrentStackLocation;
-        v23[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsPagingFileCompletionRoutine;
+        v23[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsPagingFileCompletionRoutine;
         v23[-1].Context = (PVOID)v7;
         v24 = (v22 & 0x40) == 0;
         v25 = 0;
@@ -280,8 +280,8 @@ LABEL_14:
         goto LABEL_21;
       }
       if ( (v28 & 0x6000000) != 0
-        && ((v28 & 0x2000000) == 0 || *(_QWORD *)(a2 + 616) <= QuadPart)
-        && ((v28 & 0x4000000) == 0 || *(_QWORD *)(a2 + 616) > QuadPart) )
+        && ((v28 & 0x2000000) == 0 || *(_QWORD *)(a2 + 616) <= ByteOffset.QuadPart)
+        && ((v28 & 0x4000000) == 0 || *(_QWORD *)(a2 + 616) > ByteOffset.QuadPart) )
       {
         goto LABEL_21;
       }
@@ -289,7 +289,7 @@ LABEL_14:
       {
         goto LABEL_21;
       }
-      qword_1C00A8260(&QuadPart, *(unsigned int *)(*(_QWORD *)(*(_QWORD *)(a2 + 176) + 96LL) + 364LL), v37, a1);
+      qword_1C00A8260(&ByteOffset, *(unsigned int *)(*(_QWORD *)(*(_QWORD *)(a2 + 176) + 96LL) + 364LL), v37, a1);
       if ( v26[-1].MajorFunction == 4 )
       {
         if ( (Microsoft_Windows_NtfsEnableBits & 0x2000000) != 0 )
@@ -334,14 +334,14 @@ LABEL_21:
         {
           IoFreeMdl(v6);
           ExFreePoolWithTag(v41, 0);
-          v42 = (__int64)MdlAddress;
+          v42 = MdlAddress;
         }
         else
         {
-          v42 = (__int64)MdlAddress;
-          NtfsDecryptPagingFileBuffer(v5, a2, (__int64)MdlAddress, QuadPart, v9);
+          v42 = MdlAddress;
+          NtfsDecryptPagingFileBuffer(v5, a2, MdlAddress, ByteOffset.QuadPart, v9);
         }
-        a1->MdlAddress = (PMDL)v42;
+        a1->MdlAddress = v42;
         IofCompleteRequest(a1, 1);
       }
       return;
@@ -356,11 +356,11 @@ LABEL_21:
       goto LABEL_14;
     }
     ExFreePoolWithTag(v34, 0);
-    v32 = QuadPart;
+    QuadPart = ByteOffset.QuadPart;
     v33 = a2;
 LABEL_42:
     WriteOperationCount[0] = v9;
-    NtfsPagingFileIoWithNoAllocation(a1, v33, (__int64)OriginatingProcessId, v32, *(SIZE_T *)WriteOperationCount);
+    NtfsPagingFileIoWithNoAllocation(a1, v33, (__int64)OriginatingProcessId, QuadPart, *(SIZE_T *)WriteOperationCount);
     return;
   }
   LODWORD(v100) = (_DWORD)OriginatingProcessId;
@@ -379,7 +379,7 @@ LABEL_42:
     v44[-1].FileObject = v44->FileObject;
     v44[-1].Control = 0;
     v45 = a1->Tail.Overlay.CurrentStackLocation;
-    v45[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v45[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v45[-1].Context = &Event;
     v45[-1].Control = 0;
     v45[-1].Control = 64;
@@ -419,7 +419,7 @@ LABEL_141:
     p_ListEntry->ListEntry.Blink = (_LIST_ENTRY *)v50;
     *v50 = p_ListEntry;
     *((_QWORD *)&v81 + 1) = p_ListEntry;
-    if ( *(_QWORD *)(a2 + 488) && *(_BYTE *)v101 == 4 && *(int *)(a2 + 192) >= 0 )
+    if ( *(_QWORD *)(a2 + 488) && v101->MajorFunction == 4 && *(int *)(a2 + 192) >= 0 )
     {
       v51 = IoAllocateMdl((char *)P + v4, (ULONG)Length, 0, 0, v48);
       if ( !v51 )
@@ -468,7 +468,7 @@ LABEL_141:
     }
     v62 = v86;
     v63 = *(_QWORD *)(v86 + 184);
-    *(_QWORD *)(v63 - 16) = &NtfsPagingFileCompletionRoutine;
+    *(_QWORD *)(v63 - 16) = NtfsPagingFileCompletionRoutine;
     *(_QWORD *)(v63 - 8) = v60;
     *(_BYTE *)(v63 - 69) = 0;
     v64 = 0;
@@ -481,7 +481,7 @@ LABEL_141:
     *(_BYTE *)(v63 - 69) = v65;
     *(_BYTE *)(v63 - 69) = v65 | 0x20;
     v66 = *(_QWORD *)(v62 + 184) - 72LL;
-    v101 = v66;
+    v101 = (_IO_STACK_LOCATION *)v66;
     *(_BYTE *)v66 = a1->Tail.Overlay.CurrentStackLocation->MajorFunction;
     *(_DWORD *)(v66 + 8) = (_DWORD)Length;
     *(LARGE_INTEGER *)(v66 + 24) = v88;
@@ -493,13 +493,13 @@ LABEL_141:
       if ( v68 )
       {
         if ( (v67 & 0x6000000) == 0
-          || (v67 & 0x2000000) != 0 && *(_QWORD *)(a2 + 616) > QuadPart
-          || (v67 & 0x4000000) != 0 && *(_QWORD *)(a2 + 616) <= QuadPart )
+          || (v67 & 0x2000000) != 0 && *(_QWORD *)(a2 + 616) > ByteOffset.QuadPart
+          || (v67 & 0x4000000) != 0 && *(_QWORD *)(a2 + 616) <= ByteOffset.QuadPart )
         {
           if ( qword_1C00A8260 )
           {
             qword_1C00A8260(&v90, *(unsigned int *)(*(_QWORD *)(*(_QWORD *)(a2 + 176) + 96LL) + 364LL), v68, v62);
-            if ( *(_BYTE *)v101 == 4 )
+            if ( v101->MajorFunction == 4 )
             {
               if ( (Microsoft_Windows_NtfsEnableBits & 0x2000000) == 0 )
               {
@@ -553,7 +553,12 @@ LABEL_83:
   if ( v4 != (_DWORD)v9 )
   {
     WriteOperationCount[0] = v9;
-    NtfsPagingFileIoWithNoAllocation(a1, a2, (__int64)OriginatingProcessId, QuadPart, *(SIZE_T *)WriteOperationCount);
+    NtfsPagingFileIoWithNoAllocation(
+      a1,
+      a2,
+      (__int64)OriginatingProcessId,
+      ByteOffset.QuadPart,
+      *(SIZE_T *)WriteOperationCount);
     goto LABEL_137;
   }
   a1->Tail.Overlay.CurrentStackLocation->Control |= 1u;
@@ -600,13 +605,13 @@ LABEL_83:
     }
     else
     {
-      NtfsDecryptPagingFileBuffer(v5, a2, (__int64)MdlAddress, QuadPart, v9);
+      NtfsDecryptPagingFileBuffer(v5, a2, MdlAddress, ByteOffset.QuadPart, v9);
     }
     Status = a1->IoStatus.Status;
     if ( (Status <= -1 || (unsigned int)(Status - 1073741834) <= 1) && !FsRtlIsTotalDeviceFailure(Status) )
     {
       v74 = a1->IoStatus.Status;
-      if ( v74 != -2147483626 && v74 != -1073741608 && a1->CurrentLocation <= a1->StackCount )
+      if ( v74 != STATUS_VERIFY_REQUIRED && v74 != STATUS_CANT_WAIT && a1->CurrentLocation <= a1->StackCount )
       {
         NtfsIoFailurePostFileObjectError(v5, a1, (__int64)OriginatingProcessId, 0LL, v97, v74);
       }

@@ -43,7 +43,7 @@ __int64 __fastcall SepCreateClientSecurityEx(
 {
   bool v12; // cf
   _QWORD *v14; // r15
-  unsigned int v15; // eax
+  signed int v15; // eax
   __int64 result; // rax
   __int64 v17; // rbx
   char v18; // al
@@ -86,7 +86,7 @@ __int64 __fastcall SepCreateClientSecurityEx(
     return 3221225485LL;
   }
   v15 = *(_DWORD *)(a2 + 4);
-  if ( v15 > 3 )
+  if ( (unsigned int)v15 > 3 )
   {
     return 3221225637LL;
   }
@@ -97,7 +97,7 @@ __int64 __fastcall SepCreateClientSecurityEx(
     goto LABEL_7;
   }
   v19 = 0;
-  if ( (int)v15 > (int)a6 )
+  if ( v15 > (int)a6 )
   {
     if ( !a7 )
     {
@@ -190,8 +190,8 @@ LABEL_24:
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v14 - 6, 1LL, 1665361235LL);
-          ObpPushStackInfo(v14 - 6, 0xFFFFFFFFLL, 1953261124LL);
+          ObpPushStackInfo((__int64)(v14 - 6), 1, 0x63436553u);
+          ObpPushStackInfo((__int64)(v14 - 6), -1, 0x746C6644u);
         }
         goto LABEL_10;
       }
@@ -273,8 +273,8 @@ LABEL_40:
   {
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v14 - 6, 1LL, 1665361235LL);
-      ObpPushStackInfo(v14 - 6, 0xFFFFFFFFLL, 1953261124LL);
+      ObpPushStackInfo((__int64)(v14 - 6), 1, 0x63436553u);
+      ObpPushStackInfo((__int64)(v14 - 6), -1, 0x746C6644u);
     }
     *(_QWORD *)v17 = 12LL;
     *(_BYTE *)(v17 + 8) = 0;

@@ -20,20 +20,22 @@
 
 __int64 __fastcall HmgSafeNextObjt(unsigned int a1, char a2, __int64 **a3)
 {
+  unsigned int v5; // ebx
   __int64 v6; // rbp
   __int64 *v7; // rax
   unsigned __int64 v8; // r10
   __int64 v10; // [rsp+58h] [rbp+20h] BYREF
 
-  v6 = *(_QWORD *)(W32GetSessionState() + 88);
+  v5 = a1;
+  v6 = *(_QWORD *)(W32GetSessionState(a1) + 88);
   v10 = 0LL;
   while ( 1 )
   {
-    a1 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 *))(**(_QWORD **)(v6 + 8) + 32LL))(
+    v5 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 *))(**(_QWORD **)(v6 + 8) + 32LL))(
            *(_QWORD *)(v6 + 8),
-           a1,
+           v5,
            &v10);
-    if ( !a1 )
+    if ( !v5 )
     {
       break;
     }
@@ -41,14 +43,14 @@ __int64 __fastcall HmgSafeNextObjt(unsigned int a1, char a2, __int64 **a3)
     {
       v7 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v6 + 8) + 96LL))(
                         *(_QWORD *)(v6 + 8),
-                        a1);
-      v8 = (unsigned __int16)a1 | (unsigned __int64)(*(unsigned __int16 *)(v10 + 12) << 16);
+                        v5);
+      v8 = (unsigned __int16)v5 | (unsigned __int64)(*(unsigned __int16 *)(v10 + 12) << 16);
       if ( (_DWORD)v8 == (unsigned int)*v7 )
       {
         if ( v8 )
         {
           *a3 = v7;
-          return a1;
+          return v5;
         }
       }
       else

@@ -13,14 +13,14 @@
 void __fastcall winrt::Udwm::Transitions::TransitionManager::StopRotation(
         winrt::Udwm::Transitions::TransitionManager *this)
 {
-  __int64 v1; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v1; // [rsp+38h] [rbp+10h] BYREF
 
   winrt::Udwm::Transitions::TransitionManager::GetHandler(this, &v1, 1);
-  if ( v1 )
+  if ( v1.lpVtbl )
   {
-    winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::Cancel(&v1);
+    winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::Cancel((__int64 *)&v1);
   }
-  if ( v1 )
+  if ( v1.lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v1);
   }

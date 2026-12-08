@@ -28,9 +28,9 @@
 char *__fastcall RtlDebugReAllocateHeap(_DWORD *Src, ULONG a2, char *a3, SIZE_T a4)
 {
   ULONG v9; // esi
-  __int64 v10; // rax
-  unsigned __int64 v11; // rax
-  unsigned __int64 v12; // rsi
+  SIZE_T v10; // rax
+  SIZE_T v11; // rax
+  char *v12; // rsi
   struct _PEB *v13; // rax
   unsigned __int16 v14; // cx
   _BYTE *v15; // rsi
@@ -49,7 +49,7 @@ char *__fastcall RtlDebugReAllocateHeap(_DWORD *Src, ULONG a2, char *a3, SIZE_T 
   char v29; // [rsp+30h] [rbp-88h]
   unsigned __int16 v30; // [rsp+34h] [rbp-84h]
   char *v31; // [rsp+38h] [rbp-80h]
-  _BYTE *v32; // [rsp+40h] [rbp-78h]
+  char *v32; // [rsp+40h] [rbp-78h]
   _DWORD *v33; // [rsp+C0h] [rbp+8h] BYREF
   ULONG Flags; // [rsp+C8h] [rbp+10h]
 
@@ -96,14 +96,14 @@ LABEL_67:
     Flags = v9 | 1;
   }
   RtlpValidateHeap((__int64)Src, 0);
-  v12 = (unsigned __int64)(a3 - 16);
+  v12 = a3 - 16;
   _m_prefetchw(a3 - 16);
   if ( *(a3 - 1) == 5 )
   {
-    v12 -= 16LL * *(unsigned __int8 *)(v12 + 14);
+    v12 -= 16 * (unsigned __int8)v12[14];
   }
-  v32 = (_BYTE *)v12;
-  if ( RtlpValidateHeapEntry((unsigned __int64)Src, v12, "RtlReAllocateHeap") )
+  v32 = v12;
+  if ( RtlpValidateHeapEntry((unsigned __int64)Src, (unsigned __int64)v12, "RtlReAllocateHeap") )
   {
     v13 = NtCurrentPeb();
     if ( a3 == (char *)qword_180185FB0 )
@@ -126,20 +126,20 @@ LABEL_67:
       }
       if ( Src[31] )
       {
-        *(_DWORD *)(v12 + 8) ^= Src[34];
-        if ( *(_BYTE *)(v12 + 11) != (*(_BYTE *)(v12 + 8) ^ (unsigned __int8)(*(_BYTE *)(v12 + 9) ^ *(_BYTE *)(v12 + 10))) )
+        *((_DWORD *)v12 + 2) ^= Src[34];
+        if ( v12[11] != ((unsigned __int8)v12[8] ^ (unsigned __int8)(v12[9] ^ v12[10])) )
         {
-          RtlpAnalyzeHeapFailure((__int64)Src, v12);
+          RtlpAnalyzeHeapFailure((__int64)Src, (unsigned __int64)v12);
         }
       }
-      if ( (*(_BYTE *)(v12 + 10) & 2) != 0 )
+      if ( (v12[10] & 2) != 0 )
       {
-        v14 = *(_WORD *)(RtlpGetExtraStuffPointer(v12) + 2);
-        v15 = (_BYTE *)(v12 + 11);
+        v14 = *(_WORD *)(RtlpGetExtraStuffPointer((__int64)v12) + 2);
+        v15 = v12 + 11;
       }
       else
       {
-        v15 = (_BYTE *)(v12 + 11);
+        v15 = v12 + 11;
         v14 = (unsigned __int8)v32[11];
       }
       v30 = v14;
@@ -278,7 +278,7 @@ LABEL_68:
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v24, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(v24, LockSemaphore);
         }
       }
     }

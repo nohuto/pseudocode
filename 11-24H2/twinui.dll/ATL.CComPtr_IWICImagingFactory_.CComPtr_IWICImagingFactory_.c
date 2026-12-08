@@ -6,12 +6,14 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-_QWORD *__fastcall ATL::CComPtr<IWICImagingFactory>::CComPtr<IWICImagingFactory>(_QWORD *a1, __int64 a2)
+_QWORD *__fastcall ATL::CComPtr<IWICImagingFactory>::CComPtr<IWICImagingFactory>(
+        _QWORD *a1,
+        struct IWICImagingFactory *a2)
 {
   *a1 = a2;
   if ( a2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(struct IWICImagingFactory *))a2->lpVtbl->AddRef)(a2);
   }
   return a1;
 }

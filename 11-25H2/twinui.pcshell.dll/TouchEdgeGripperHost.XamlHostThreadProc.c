@@ -29,7 +29,7 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
   DWORD v9; // ebx
   void *v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // [rsp+30h] [rbp-38h] BYREF
+  RTL_SRWLOCK v13; // [rsp+30h] [rbp-38h] BYREF
   __int64 v14; // [rsp+38h] [rbp-30h] BYREF
   __int64 v15; // [rsp+40h] [rbp-28h] BYREF
   const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall *v16)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *); // [rsp+48h] [rbp-20h] BYREF
@@ -37,8 +37,8 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
   HANDLE pHandles[2]; // [rsp+58h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   DWORD dwindex; // [rsp+78h] [rbp+10h] BYREF
-  __int64 v22; // [rsp+80h] [rbp+18h] BYREF
-  __int64 v23; // [rsp+88h] [rbp+20h] BYREF
+  RTL_SRWLOCK v22; // [rsp+80h] [rbp+18h] BYREF
+  RTL_SRWLOCK v23; // [rsp+88h] [rbp+20h] BYREF
 
   TouchEdgeGestureTelemetry::XamlHostThreadStarted((__int64)this);
   CurrentThread = GetCurrentThread();
@@ -52,9 +52,9 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
       (const char *)(unsigned int)v3);
   }
   dwindex = 0;
-  v13 = 0LL;
-  v23 = 0LL;
-  v22 = 0LL;
+  v13.Ptr = 0LL;
+  v23.Ptr = 0LL;
+  v22.Ptr = 0LL;
   try
   {
     v4 = winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v14);
@@ -67,8 +67,8 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v22, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
     wil::AcquireSRWLockExclusive(&v17, (RTL_SRWLOCK *)this + 29);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 10, &v23);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 9, &v22);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 10, (__int64 *)&v23);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 9, (__int64 *)&v22);
     pHandles[0] = *((HANDLE *)this + 5);
     wil::details::SetEvent(*((wil::details **)this + 4), v7);
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v17);

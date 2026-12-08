@@ -43,18 +43,17 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
   SystemSettings::DataModel::CSettingBase *v14; // r12
   _RTL_RUN_ONCE *DesktopWallpaperHelper; // rax
   const unsigned __int16 *v16; // rdx
-  unsigned int v17; // r9d
-  __int64 *v18; // rax
-  _WORD *v21; // [rsp+30h] [rbp-98h]
-  __int64 v22; // [rsp+38h] [rbp-90h]
-  __int64 *v23; // [rsp+40h] [rbp-88h]
-  __int64 v25; // [rsp+48h] [rbp-80h]
-  winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *v27; // [rsp+50h] [rbp-78h]
-  __int64 *v29; // [rsp+58h] [rbp-70h]
+  __int64 *v17; // rax
+  _WORD *v20; // [rsp+30h] [rbp-98h]
+  __int64 v21; // [rsp+38h] [rbp-90h]
+  __int64 v22; // [rsp+40h] [rbp-88h]
+  __int64 v24; // [rsp+48h] [rbp-80h]
+  winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *v26; // [rsp+50h] [rbp-78h]
+  __int64 v28; // [rsp+58h] [rbp-70h]
   _BYTE pExceptionObject[48]; // [rsp+68h] [rbp-60h] BYREF
 
   v1 = a1;
-  v21 = (_WORD *)(a1 + 8);
+  v20 = (_WORD *)(a1 + 8);
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -74,26 +73,26 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
         winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v3);
         throw (winrt::hresult_canceled *)pExceptionObject;
       }
-      *v21 = 4;
+      *v20 = 4;
       `winrt::resume_background'::`2'::awaitable::await_suspend(4LL, (void (*)(void *, void *))v1, v2);
       return;
     case 4:
-      v22 = a1 + 40;
+      v21 = a1 + 40;
       *(_QWORD *)(a1 + 40) = *(_QWORD *)(a1 + 720);
       v4 = (__int64 *)(a1 + 48);
-      v29 = (__int64 *)(a1 + 48);
+      v28 = a1 + 48;
       v5 = (__int64 *)(a1 + 24);
-      v23 = (__int64 *)(a1 + 24);
+      v22 = a1 + 24;
       wil::com_ptr_t<IWeakReference,wil::err_failfast_policy>::try_query<IUnknown>(
         (__int64 *)(a1 + 24),
         (_QWORD *)(a1 + 48));
       if ( *(_QWORD *)(v1 + 48) )
       {
         v8 = (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(v1 + 56);
-        v27 = (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(v1 + 56);
+        v26 = (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(v1 + 56);
         *(_QWORD *)(v1 + 56) = 0LL;
         v9 = v1 + 64;
-        v25 = v1 + 64;
+        v24 = v1 + 64;
         *(_BYTE *)(v1 + 64) = 0;
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_PreviewFallbackToTranscodedFile>::__private_IsEnabled(
                (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_PreviewFallbackToTranscodedFile>::GetImpl'::`2'::impl,
@@ -119,25 +118,24 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
           catch ( ... )
           {
             DesktopWallpaperHelper = SystemSettings::Personalization::PersonalizePreview::GetDesktopWallpaperHelper(*(_RTL_RUN_ONCE **)(a1 + 737));
-            if ( SystemSettings::Personalization::DesktopWallpaperHelper::GetTranscodedWallpaperPath(
-                   (SystemSettings::Personalization::DesktopWallpaperHelper *)DesktopWallpaperHelper,
-                   v16,
-                   (unsigned __int16 *)(a1 + 96),
-                   v17) >= 0
+            if ( (int)SystemSettings::Personalization::DesktopWallpaperHelper::GetTranscodedWallpaperPath(
+                        (SystemSettings::Personalization::DesktopWallpaperHelper *)DesktopWallpaperHelper,
+                        v16,
+                        (unsigned __int16 *)(a1 + 96)) >= 0
               && PathFileExistsW((LPCWSTR)(a1 + 96)) )
             {
-              v18 = anonymous_namespace_::LoadPreviewThumbnail(
+              v17 = anonymous_namespace_::LoadPreviewThumbnail(
                       (SystemSettings::Personalization *)(a1 + 624),
                       (const WCHAR *)(a1 + 96),
                       *(_QWORD *)(a1 + 777));
-              winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 56), v18);
+              winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 56), v17);
               winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(a1 + 624));
               *(_BYTE *)(a1 + 64) = 1;
               v1 = a1;
-              v5 = v23;
-              v9 = v25;
-              v8 = v27;
-              v4 = v29;
+              v5 = (__int64 *)v22;
+              v9 = v24;
+              v8 = v26;
+              v4 = (__int64 *)v28;
               goto LABEL_13;
             }
             throw;
@@ -162,7 +160,7 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
 LABEL_13:
         v14 = *(SystemSettings::DataModel::CSettingBase **)(v1 + 737);
         *(_QWORD *)(v1 + 648) = v14;
-        *(_QWORD *)(v1 + 656) = v22;
+        *(_QWORD *)(v1 + 656) = v21;
         *(_QWORD *)(v1 + 664) = v8;
         *(_QWORD *)(v1 + 672) = v9;
         if ( lambda_293c2385fd278731afa2f49593fd6e2c_::operator()(v1 + 648) )
@@ -175,7 +173,7 @@ LABEL_13:
       wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(v5);
       *(_QWORD *)(v1 + 720) = v1 - 112;
       *(_QWORD *)(v1 + 680) = v1 - 112;
-      *v21 = 0;
+      *v20 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
               (__int64 *)(v1 + 680),
               0LL) )

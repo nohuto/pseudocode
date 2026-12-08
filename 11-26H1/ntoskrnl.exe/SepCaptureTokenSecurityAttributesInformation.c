@@ -19,7 +19,7 @@
  */
 
 __int64 __fastcall SepCaptureTokenSecurityAttributesInformation(
-        __int64 a1,
+        PTOKEN_SECURITY_ATTRIBUTES_INFORMATION a1,
         unsigned int *a2,
         int a3,
         char a4,
@@ -97,16 +97,16 @@ __int64 __fastcall SepCaptureTokenSecurityAttributesInformation(
   {
     v37 = 1;
   }
-  *v10 = RtlReadUShortFromUser((unsigned __int16 *)a1);
-  v10[1] = RtlReadUShortFromUser((unsigned __int16 *)(a1 + 2));
-  v15 = RtlReadULongFromUser((unsigned int *)(a1 + 4));
+  *v10 = RtlReadUShortFromUser(&a1->Version);
+  v10[1] = RtlReadUShortFromUser(&a1->Reserved);
+  v15 = RtlReadULongFromUser(&a1->AttributeCount);
   *((_DWORD *)v10 + 1) = v15;
   if ( !v15 )
   {
     *a6 = v10;
     return 0LL;
   }
-  *((_QWORD *)v10 + 1) = RtlReadULong64FromUser(a1 + 8);
+  *((_QWORD *)v10 + 1) = RtlReadULong64FromUser((__int64)&a1->AttributeV1);
   v16 = 40LL * *((unsigned int *)v10 + 1);
   v17 = 40 * *((_DWORD *)v10 + 1);
   if ( v16 > 0xFFFFFFFF )

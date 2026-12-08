@@ -13,7 +13,7 @@
 void __fastcall EtwpStackTraceDispatcher(unsigned int *a1, _SLIST_ENTRY **a2, struct _KTHREAD *a3, unsigned int a4)
 {
   unsigned int v5; // ebx
-  _KTHREAD *CurrentThread; // r8
+  struct _KTHREAD *CurrentThread; // r8
   unsigned __int8 CurrentIrql; // r14
   char v10; // al
   _BYTE v11[40]; // [rsp+30h] [rbp-28h] BYREF
@@ -45,7 +45,7 @@ void __fastcall EtwpStackTraceDispatcher(unsigned int *a1, _SLIST_ENTRY **a2, st
           if ( v10 )
           {
             v5 &= ~0x1000u;
-            EtwpQueueStackWalkApc((__int64)a3, CurrentIrql, a1, 0, a2);
+            EtwpQueueStackWalkApc(a3, CurrentIrql, a1, 0, a2);
           }
         }
         else

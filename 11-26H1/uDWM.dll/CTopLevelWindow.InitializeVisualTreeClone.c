@@ -71,7 +71,7 @@ __int64 __fastcall CTopLevelWindow::InitializeVisualTreeClone(__int64 a1, __int6
   signed __int32 v46; // eax
   unsigned int v47; // [rsp+20h] [rbp-38h]
   __int64 v48; // [rsp+60h] [rbp+8h] BYREF
-  int v49; // [rsp+70h] [rbp+18h] BYREF
+  struct tagPOINT v49; // [rsp+70h] [rbp+18h] BYREF
 
   *(_BYTE *)(a1 + 184) &= ~0x10u;
   *(_BYTE *)(a1 + 184) |= 8 * (a3 & 2);

@@ -14,7 +14,7 @@
 __int64 __fastcall NtUserGetCursorFrameInfo(__int64 a1, int a2, unsigned int *a3, unsigned int *a4)
 {
   __int64 v4; // r14
-  int v6; // esi
+  unsigned int v6; // esi
   struct tagCURSOR *v7; // rax
   __int64 v8; // rdx
   __int64 v9; // rcx

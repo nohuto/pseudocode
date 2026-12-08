@@ -38,7 +38,7 @@ __int64 __fastcall CApplicationManager::_CreatePerMonitorComponents(
   __int64 (__fastcall *v20)(__int64, _QWORD, _QWORD, GUID *, __int64 *); // rdi
   __int64 *v21; // rax
   __int64 v23; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v24; // [rsp+38h] [rbp-28h] BYREF
+  struct IUnknown v24; // [rsp+38h] [rbp-28h] BYREF
   void *v25; // [rsp+40h] [rbp-20h] BYREF
   signed __int64 v26; // [rsp+48h] [rbp-18h] BYREF
   int v27; // [rsp+50h] [rbp-10h]
@@ -125,7 +125,7 @@ LABEL_15:
         {
           goto LABEL_49;
         }
-        v24 = 0LL;
+        v24.lpVtbl = 0LL;
         if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl) )
         {
           break;
@@ -177,7 +177,7 @@ LABEL_32:
           }
         }
 LABEL_48:
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
       }
       v19 = v23;
       v20 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, GUID *, __int64 *))(*(_QWORD *)v23 + 80LL);
@@ -206,7 +206,9 @@ LABEL_46:
         }
       }
 LABEL_47:
-      v28 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, __int64))(*(_QWORD *)a3 + 32LL))(a3, v24);
+      v28 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, IUnknownVtbl *))(*(_QWORD *)a3 + 32LL))(
+              a3,
+              v24.lpVtbl);
       v8 = v28;
       goto LABEL_48;
     }

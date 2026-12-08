@@ -86,8 +86,8 @@ LABEL_11:
         {
           v7 = -2147024882;
         }
-        SafeRelease<IViewSettings>((__int64 *)&v11);
-        SafeRelease<IViewSettings>((__int64 *)&v12);
+        SafeRelease<IViewSettings>((IUnknown *)&v11);
+        SafeRelease<IViewSettings>((IUnknown *)&v12);
         if ( v7 >= 0 && *((_BYTE *)this + 72) )
         {
           return (unsigned int)CAppletAndTaskEnum::_FilterAndSortAppletsAndTasks(this);

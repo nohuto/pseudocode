@@ -20,11 +20,11 @@
 
 __int64 __fastcall PspUpdateContainerImpersonation(struct _KTHREAD *a1, char *Object)
 {
-  char *v2; // rsi
+  LIST_ENTRY *v2; // rsi
   unsigned __int64 v5; // rbp
   __int64 v6; // rcx
   __int64 v7; // rdx
-  char *v8; // rbx
+  LIST_ENTRY *v8; // rbx
   signed __int64 v9; // rax
   bool v10; // cc
   signed __int64 BugCheckParameter4; // rax
@@ -32,7 +32,7 @@ __int64 __fastcall PspUpdateContainerImpersonation(struct _KTHREAD *a1, char *Ob
   signed __int32 v14; // ett
   __int64 retaddr; // [rsp+38h] [rbp+0h]
 
-  v2 = (char *)a1[1].WaitBlock[1].Object;
+  v2 = (LIST_ENTRY *)a1[1].WaitBlock[1].Object;
   if ( v2 )
   {
     if ( !Object )
@@ -48,7 +48,7 @@ LABEL_22:
       while ( v14 != v13 );
       if ( (v13 & 0x1000000) != 0 )
       {
-        KeSetThreadChargeOnlySchedulingGroup((__int64)a1, 0LL);
+        KeSetThreadChargeOnlySchedulingGroup(a1, 0LL);
       }
       goto LABEL_4;
     }
@@ -68,7 +68,7 @@ LABEL_4:
   if ( Object )
   {
     KeAdjustWobPriority(a1, Object[195]);
-    KeApplyWobBamQos((__int64)KeGetCurrentPrcb(), (__int64)a1, (__int64)Object);
+    KeApplyWobBamQos(KeGetCurrentPrcb(), a1, (_ETHREAD *)Object);
   }
   else if ( (KeGetCurrentThread()->MiscFlags & 4) != 0 )
   {
@@ -99,40 +99,40 @@ LABEL_4:
       v7 = *(_QWORD *)(v6 + 1248);
       if ( v7 )
       {
-        if ( KeSetThreadChargeOnlySchedulingGroup((__int64)a1, v7) )
+        if ( KeSetThreadChargeOnlySchedulingGroup(a1, v7) )
         {
           _InterlockedOr((volatile signed __int32 *)&a1[1].SwapListEntry + 2, 0x1000000u);
         }
       }
     }
   }
-  EtwTraceThreadWorkOnBehalfUpdate((__int64)v2, (__int64)Object);
+  EtwTraceThreadWorkOnBehalfUpdate((__int64)v2, (_ETHREAD *)Object);
   if ( v2 )
   {
-    v8 = v2 - 48;
+    v8 = v2 - 3;
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo((__int64)(v2 - 48), 0, 1u, 0x746E6F43u);
+      ObpPushStackInfo((__int64)&v2[-3], 0, 1u, 0x746E6F43u);
     }
     v9 = _InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL);
     v10 = v9 <= 1;
     BugCheckParameter4 = v9 - 1;
     if ( v10 )
     {
-      if ( *((_QWORD *)v8 + 1) )
+      if ( v8->Blink )
       {
         KeBugCheckEx(
           0x18u,
-          ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ (unsigned __int8)v8[24] ^ (unsigned __int64)BYTE1(v8)],
+          ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ LOBYTE(v8[1].Blink) ^ (unsigned __int64)BYTE1(v8)],
           (ULONG_PTR)v2,
           3uLL,
-          *((_QWORD *)v8 + 1));
+          (ULONG_PTR)v8->Blink);
       }
       if ( BugCheckParameter4 < 0 )
       {
         KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)v2, 4uLL, BugCheckParameter4);
       }
-      ObpDeferObjectDeletion((signed __int64)(v2 - 48));
+      ObpDeferObjectDeletion(v2 - 3);
     }
   }
   return 0LL;

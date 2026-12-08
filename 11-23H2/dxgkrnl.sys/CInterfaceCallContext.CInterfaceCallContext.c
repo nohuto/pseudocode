@@ -72,7 +72,7 @@ CInterfaceCallContext *__fastcall CInterfaceCallContext::CInterfaceCallContext(
   }
   if ( a4 )
   {
-    v12 = DpiAcquireCoreSyncAccessSafe(*(_QWORD *)this, 0);
+    v12 = DpiAcquireCoreSyncAccessSafe(*(struct _DEVICE_OBJECT **)this, 0);
     *((_DWORD *)this + 4) = v12;
     if ( v12 < 0 )
     {

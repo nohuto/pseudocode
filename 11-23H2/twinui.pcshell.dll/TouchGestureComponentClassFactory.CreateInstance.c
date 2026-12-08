@@ -22,7 +22,7 @@ __int64 __fastcall TouchGestureComponentClassFactory::CreateInstance(
   unsigned int v10; // ebx
   __int64 result; // rax
   int v12; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v13; // [rsp+28h] [rbp-30h] BYREF
+  RTL_SRWLOCK v13; // [rsp+28h] [rbp-30h] BYREF
   unsigned int Data1; // [rsp+30h] [rbp-28h] BYREF
   unsigned __int16 v15; // [rsp+34h] [rbp-24h]
   unsigned __int16 v16; // [rsp+36h] [rbp-22h]
@@ -61,7 +61,7 @@ __int64 __fastcall TouchGestureComponentClassFactory::CreateInstance(
       v23 = a3->Data4[6];
       v24 = a3->Data4[7];
       v10 = *winrt::com_ptr<IObjectWithSite>::as(v6, &v12, (__int64)&Data1, (__int64)a4);
-      if ( v13 )
+      if ( v13.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v13);
       }
@@ -73,7 +73,7 @@ __int64 __fastcall TouchGestureComponentClassFactory::CreateInstance(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x51,
-                           (unsigned int)"pcshell\\twinui\\touchgestures\\lib\\touchgesturecomponent.cpp",
+                           (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturecomponent.cpp",
                            (const char *)a4);
   }
   return result;

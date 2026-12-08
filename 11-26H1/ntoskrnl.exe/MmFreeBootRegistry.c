@@ -28,7 +28,7 @@ void MmFreeBootRegistry()
   {
     v2 = *v0;
     v3 = v0 + 1;
-    qsort(v0 + 1, *v0, 8uLL, MiRegistryVaSort);
+    qsort(v0 + 1, *v0, 8uLL, (int (__cdecl *)(const void *, const void *))MiRegistryVaSort);
     v4 = 0LL;
     for ( i = 0LL; i < v2; ++i )
     {

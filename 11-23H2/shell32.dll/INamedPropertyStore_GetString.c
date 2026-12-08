@@ -20,16 +20,19 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall INamedPropertyStore_GetString(__int64 *a1, __int64 a2, PWSTR *a3)
+__int64 __fastcall INamedPropertyStore_GetString(struct INamedPropertyStore *a1, __int64 a2, PWSTR *a3)
 {
-  __int64 v3; // rax
+  struct INamedPropertyStoreVtbl *lpVtbl; // rax
   HRESULT v5; // ebx
   PROPVARIANT propvar; // [rsp+20h] [rbp-28h] BYREF
 
   *a3 = 0LL;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   memset(&propvar, 0, sizeof(propvar));
-  v5 = (*(__int64 (__fastcall **)(__int64 *, __int64, PROPVARIANT *))(v3 + 24))(a1, a2, &propvar);
+  v5 = ((__int64 (__fastcall *)(struct INamedPropertyStore *, __int64, PROPVARIANT *))lpVtbl->GetNamedValue)(
+         a1,
+         a2,
+         &propvar);
   if ( v5 >= 0 )
   {
     v5 = PropVariantToStringAlloc(&propvar, a3);

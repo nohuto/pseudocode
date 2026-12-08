@@ -24,12 +24,12 @@ void __fastcall winrt::Udwm::Transitions::implementation::UserResizeVisual::Upda
   __int64 v12; // r8
   int v13; // eax
   __int64 v14; // r8
-  __int128 v15; // [rsp+20h] [rbp-20h] BYREF
+  struct tagRECT v15; // [rsp+20h] [rbp-20h] BYREF
   int v16[4]; // [rsp+30h] [rbp-10h] BYREF
   struct tagPOINT v17; // [rsp+50h] [rbp+10h] BYREF
 
-  v15 = *(_OWORD *)((char *)this + 92);
-  v2 = (__m128i *)winrt::Udwm::Transitions::Private::Utils::WFRectToDpiScaledMarginRect(v16, (__int64)&v15);
+  v15 = *(struct tagRECT *)((char *)this + 92);
+  v2 = (__m128i *)winrt::Udwm::Transitions::Private::Utils::WFRectToDpiScaledMarginRect(v16, &v15);
   v3 = 0;
   v4 = *v2;
   v8 = v2->m128i_i64[0];

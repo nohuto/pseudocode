@@ -15,6 +15,6 @@ void __fastcall CProjectionContext::SetTargetViewApplication(
   RTL_SRWLOCK *v4; // [rsp+30h] [rbp+8h] BYREF
 
   CAutoSRWExclusiveLock::CAutoSRWExclusiveLock((CAutoSRWExclusiveLock *)&v4, (RTL_SRWLOCK *)this + 6);
-  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)this + 13, (__int64)a2);
+  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)this + 13, (struct IUnknown *)a2);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v4);
 }

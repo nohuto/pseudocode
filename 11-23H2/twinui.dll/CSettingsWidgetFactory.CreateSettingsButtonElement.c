@@ -28,7 +28,12 @@ __int64 __fastcall CSettingsWidgetFactory::CreateSettingsButtonElement(
   v3 = 0LL;
   memset(v10, 0, 24);
   v5 = -2147467259;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x15FBu, (__int64)a3, &v12, (unsigned __int16 *)&v11) )
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x15FBu,
+         (__int64)a3,
+         &v12,
+         (unsigned __int16 *)&v11) )
   {
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (__int64)v10,

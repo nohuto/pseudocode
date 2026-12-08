@@ -58,7 +58,7 @@ char __fastcall CCheckDiskDialog::_Callback(__int64 a1, int a2, int a3, bool *a4
       {
         SHAnsiToUnicodeCP(1LL, v26, (__int64)v30, 256LL);
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-          (_QWORD *)(a1 + 96),
+          (PROPVARIANT *)(a1 + 96),
           v30);
       }
       return v4;

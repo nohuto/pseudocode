@@ -55,7 +55,7 @@ __int64 __fastcall TxfOpenFileCheckIdNoncached(
   {
     if ( v10 )
     {
-      TxfOpenFileCheckId((_DWORD)a1, (_DWORD)a2, 0, (unsigned int)&v22, 0LL, 2, a5, 0LL, (__int64)v21, 0LL);
+      TxfOpenFileCheckId(a1, (PRTL_AVL_TABLE *)a2, 0LL, (unsigned __int64 *)&v22, 0LL, 2, a5, 0LL, v21, 0LL);
       v13 = TxfOpenByNameInParentWithHandle((__int64)a1, (__int64)a2, v21[0], v12, v11 >> 1, HandleInformationa, a6, a7);
     }
     else

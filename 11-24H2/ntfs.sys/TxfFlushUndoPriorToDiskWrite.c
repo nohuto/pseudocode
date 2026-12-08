@@ -17,9 +17,9 @@
  *     TxfTryEnterFlushSyncRegion
  */
 
-void __fastcall TxfFlushUndoPriorToDiskWrite(__int64 a1, __int64 a2, unsigned __int64 a3, unsigned __int64 a4)
+void __fastcall TxfFlushUndoPriorToDiskWrite(__int64 a1, PFILE_OBJECT a2, unsigned __int64 a3, unsigned __int64 a4)
 {
-  __int64 v7; // rax
+  _QWORD *FsContext; // rax
   BOOLEAN v8; // r12
   __int64 v9; // rax
   __int64 v10; // r8
@@ -42,7 +42,7 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(__int64 a1, __int64 a2, unsigned __
   NTSTATUS v27; // ecx
   NTSTATUS v28; // eax
   int v29; // [rsp+4Ch] [rbp-ECh]
-  __int64 v30; // [rsp+50h] [rbp-E8h]
+  _QWORD *v30; // [rsp+50h] [rbp-E8h]
   int v31; // [rsp+50h] [rbp-E8h]
   _IO_STATUS_BLOCK IoStatus; // [rsp+58h] [rbp-E0h] BYREF
   ULONG NextFlag; // [rsp+68h] [rbp-D0h]
@@ -61,8 +61,8 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(__int64 a1, __int64 a2, unsigned __
   int v46; // [rsp+E8h] [rbp-50h]
 
   v42[1] = (PVOID)a1;
-  v7 = *(_QWORD *)(a2 + 24);
-  v30 = v7;
+  FsContext = a2->FsContext;
+  v30 = FsContext;
   MatchData = 0LL;
   v44 = 0LL;
   v45 = 0LL;
@@ -79,20 +79,20 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(__int64 a1, __int64 a2, unsigned __
   v42[0] = 0LL;
   v8 = 0;
   v37 = 0LL;
-  v9 = TxfCurrentWritableVersion(*(_QWORD *)(v7 + 528), 0, 1);
+  v9 = TxfCurrentWritableVersion(FsContext[66], 0, 1);
   v11 = v9;
   v39 = v9;
   if ( v9 && (*(_DWORD *)(v9 + 8) & 1) == 0 )
   {
-    v12 = *(_QWORD *)(*(_QWORD *)(v30 + 184) + 320LL);
+    v12 = *(_QWORD *)(v30[23] + 320LL);
     v38 = v12;
     v13 = (__int64 *)(v12 + 280);
     v37 = v12 + 280;
     LfsFlushToLsn(*(_QWORD *)(*(_QWORD *)(v12 + 16) + 232LL), *(_QWORD *)(v12 + 360));
-    if ( *(_BYTE *)(v30 + 460) )
+    if ( *((_BYTE *)v30 + 460) )
     {
       v14 = a3;
-      v15 = *(_DWORD *)(v30 + 452);
+      v15 = *((_DWORD *)v30 + 113);
       v16 = -v15;
       a3 &= v16;
       a4 = (v16 & (v14 + v15 - 1 + a4)) - a3;
@@ -104,7 +104,7 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(__int64 a1, __int64 a2, unsigned __
     {
       v18 = (const CLFS_LSN *)RtlEnumerateGenericTableLikeADirectory(
                                 (PRTL_AVL_TABLE)(v11 + 152),
-                                TxfMatchPageRange,
+                                (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                                 &MatchData,
                                 i,
                                 &RestartKey,

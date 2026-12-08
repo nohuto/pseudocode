@@ -41,7 +41,7 @@ void __fastcall TouchKeyboardExperienceManager::UpdateShellPreferencesBasedOnThe
   HSTRING_HEADER *v23; // rax
   int v24; // eax
   KeyboardHosting::TabTipAdapter *v25; // rdi
-  void **v26; // rax
+  HSTRING_HEADER *v26; // rax
   HSTRING v27; // rbx
   void **v28; // rax
   HSTRING_HEADER *v29; // rax
@@ -76,8 +76,9 @@ void __fastcall TouchKeyboardExperienceManager::UpdateShellPreferencesBasedOnThe
   void *v58[3]; // [rsp+90h] [rbp-70h] BYREF
   unsigned __int64 v59; // [rsp+A8h] [rbp-58h]
   HSTRING_HEADER v60; // [rsp+B0h] [rbp-50h] BYREF
-  void *v61[4]; // [rsp+D0h] [rbp-30h] BYREF
-  HSTRING_HEADER v62; // [rsp+F0h] [rbp-10h] BYREF
+  HSTRING_HEADER v61; // [rsp+D0h] [rbp-30h] BYREF
+  unsigned __int64 v62; // [rsp+E8h] [rbp-18h]
+  HSTRING_HEADER v63; // [rsp+F0h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+48h]
 
   pvData = 0;
@@ -85,9 +86,9 @@ void __fastcall TouchKeyboardExperienceManager::UpdateShellPreferencesBasedOnThe
   v9 = std::wstring::wstring((char **)&hstringHeader, a2);
   std::operator+<unsigned short>((__int64)v58, (char *)L"KeyboardTheme_Dark_", (__int64)v9, v10);
   std::wstring::_Tidy_deallocate(&hstringHeader.Reserved.Reserved1);
-  v11 = std::wstring::wstring((char **)&v62, a2);
+  v11 = std::wstring::wstring((char **)&v63, a2);
   std::operator+<unsigned short>((__int64)v56, (char *)L"KeyboardTheme_Light_", (__int64)v11, v12);
-  std::wstring::_Tidy_deallocate(&v62.Reserved.Reserved1);
+  std::wstring::_Tidy_deallocate(&v63.Reserved.Reserved1);
   pcbData[0] = 4;
   ValueW = RegGetValueW(
              HKEY_CURRENT_USER,
@@ -239,7 +240,7 @@ LABEL_49:
     goto LABEL_50;
   }
   std::to_wstring(&hstringHeader, pvData);
-  std::to_wstring(v61, v52);
+  std::to_wstring(&v61, v52);
   v19 = (KeyboardHosting::TabTipAdapter *)*((_QWORD *)this + 72);
   p_hstringHeader = &hstringHeader;
   if ( (unsigned __int64)v55 > 7 )
@@ -247,7 +248,7 @@ LABEL_49:
     p_hstringHeader = hstringHeader.Reserved.Reserved1;
   }
   *(_QWORD *)pcbData = p_hstringHeader;
-  Reserved1 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v62, (const WCHAR **)pcbData)[1].Reserved.Reserved1;
+  Reserved1 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v63, (const WCHAR **)pcbData)[1].Reserved.Reserved1;
   v22 = v58;
   if ( v59 > 7 )
   {
@@ -265,10 +266,10 @@ LABEL_49:
       (const char *)(unsigned int)v24);
   }
   v25 = (KeyboardHosting::TabTipAdapter *)*((_QWORD *)this + 72);
-  v26 = v61;
-  if ( v61[3] > (void *)7 )
+  v26 = &v61;
+  if ( v62 > 7 )
   {
-    v26 = (void **)v61[0];
+    v26 = (HSTRING_HEADER *)v61.Reserved.Reserved1;
   }
   *(_QWORD *)pcbData = v26;
   v27 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v60, (const WCHAR **)pcbData)[1].Reserved.Reserved1;
@@ -278,7 +279,7 @@ LABEL_49:
     v28 = (void **)v56[0];
   }
   *(_QWORD *)pcbData = v28;
-  v29 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v62, (const WCHAR **)pcbData);
+  v29 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v63, (const WCHAR **)pcbData);
   v30 = KeyboardHosting::TabTipAdapter::SetShellPreference(v25, (HSTRING)v29[1].Reserved.Reserved1, v27);
   if ( v30 < 0 )
   {
@@ -291,7 +292,7 @@ LABEL_49:
   *a6 = pvData;
   *a7 = v52;
   *a5 = 1;
-  std::wstring::_Tidy_deallocate(v61);
+  std::wstring::_Tidy_deallocate(&v61.Reserved.Reserved1);
   std::wstring::_Tidy_deallocate(&hstringHeader.Reserved.Reserved1);
 LABEL_50:
   std::wstring::_Tidy_deallocate(v56);

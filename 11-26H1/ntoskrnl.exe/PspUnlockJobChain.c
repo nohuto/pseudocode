@@ -12,26 +12,26 @@
  *     PspUnlockJobExclusive
  */
 
-void __fastcall PspUnlockJobChain(_QWORD *a1, __int64 a2)
+void __fastcall PspUnlockJobChain(PESILO a1, __int64 a2)
 {
-  unsigned __int64 v4; // rdi
+  unsigned __int64 AncestorCount; // rdi
   unsigned __int64 i; // rdi
 
-  if ( a1[167] > 1uLL )
+  if ( a1->AncestorCount > 1 )
   {
-    ExReleaseFastResourceExclusive(a1[164] + 56LL);
+    ExReleaseFastResourceExclusive((ULONG_PTR)&a1->RootJob->JobLock);
   }
-  v4 = a1[167];
-  if ( v4 > 2 )
+  AncestorCount = a1->AncestorCount;
+  if ( AncestorCount > 2 )
   {
-    for ( i = v4 - 2; i; --i )
+    for ( i = AncestorCount - 2; i; --i )
     {
-      ExReleaseFastResourceExclusive(*(_QWORD *)(a1[168] + 8 * i - 8) + 56LL);
+      ExReleaseFastResourceExclusive((ULONG_PTR)&a1->Ancestors[i - 1]->JobLock);
     }
   }
-  if ( a1[167] )
+  if ( a1->AncestorCount )
   {
-    ExReleaseFastResourceExclusive(a1[163] + 56LL);
+    ExReleaseFastResourceExclusive((ULONG_PTR)&a1->ParentJob->JobLock);
   }
-  PspUnlockJobExclusive((__int64)a1, a2);
+  PspUnlockJobExclusive((__int64)a1, (struct _KTHREAD *)a2);
 }

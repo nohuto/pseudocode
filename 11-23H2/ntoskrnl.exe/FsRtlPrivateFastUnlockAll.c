@@ -22,15 +22,15 @@
  */
 
 __int64 __fastcall FsRtlPrivateFastUnlockAll(
-        __int64 a1,
+        PFILE_LOCK a1,
         _RTL_SPLAY_LINKS *a2,
         struct _KPROCESS *a3,
         int a4,
         char a5,
         __int64 a6)
 {
-  __int64 *v6; // r13
-  unsigned __int64 v7; // rdi
+  __int64 *LockInformation; // r13
+  _RTL_SPLAY_LINKS *v7; // rdi
   __int64 v8; // rsi
   KIRQL v9; // al
   RTL_SPLAY_LINKS *v10; // r15
@@ -41,13 +41,13 @@ __int64 __fastcall FsRtlPrivateFastUnlockAll(
   _RTL_SPLAY_LINKS *Parent; // r14
   _RTL_SPLAY_LINKS *v16; // rbx
   PRTL_SPLAY_LINKS v17; // r13
-  _RTL_SPLAY_LINKS *v18; // r10
-  RTL_SPLAY_LINKS *v19; // rdx
+  _RTL_SPLAY_LINKS *RightChild; // r10
+  _RTL_SPLAY_LINKS *v19; // rdx
   PRTL_SPLAY_LINKS v20; // rbx
   void *v21; // rdi
   void **v22; // r15
   unsigned int v23; // ebx
-  unsigned __int64 v25; // rax
+  _RTL_SPLAY_LINKS *v25; // rax
   _RTL_SPLAY_LINKS *v26; // rax
   _RTL_SPLAY_LINKS *k; // rax
   PRTL_SPLAY_LINKS v28; // rdi
@@ -60,7 +60,7 @@ __int64 __fastcall FsRtlPrivateFastUnlockAll(
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
   int v37; // eax
-  PVOID v38; // rbx
+  _RTL_SPLAY_LINKS *LeftChild; // rbx
   _RTL_SPLAY_LINKS *j; // rax
   unsigned __int8 v40; // cl
   struct _KPRCB *v41; // r10
@@ -83,24 +83,22 @@ __int64 __fastcall FsRtlPrivateFastUnlockAll(
   __int64 *v58; // [rsp+38h] [rbp-80h]
   RTL_SPLAY_LINKS *v59; // [rsp+40h] [rbp-78h]
   _RTL_SPLAY_LINKS *v60; // [rsp+48h] [rbp-70h] BYREF
-  unsigned __int64 v61; // [rsp+50h] [rbp-68h] BYREF
-  PVOID Entry; // [rsp+58h] [rbp-60h]
-  _RTL_SPLAY_LINKS *v63; // [rsp+60h] [rbp-58h]
-  char v64; // [rsp+C0h] [rbp+8h]
+  _RTL_SPLAY_LINKS v61; // [rsp+50h] [rbp-68h] BYREF
+  char v62; // [rsp+C0h] [rbp+8h]
 
-  v6 = *(__int64 **)(a1 + 24);
+  LockInformation = (__int64 *)a1->LockInformation;
   v7 = 0LL;
   v57 = 0;
-  Entry = 0LL;
-  v58 = v6;
-  if ( !v6 )
+  v61.LeftChild = 0LL;
+  v58 = LockInformation;
+  if ( !LockInformation )
   {
     return 3221225598LL;
   }
-  v8 = (__int64)(v6 + 3);
+  v8 = (__int64)(LockInformation + 3);
   a2[5].Parent = 0LL;
-  v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v6 + 3);
-  v10 = (RTL_SPLAY_LINKS *)v6[4];
+  v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)LockInformation + 3);
+  v10 = (RTL_SPLAY_LINKS *)LockInformation[4];
   v11 = v9;
   if ( v10 )
   {
@@ -108,18 +106,18 @@ __int64 __fastcall FsRtlPrivateFastUnlockAll(
     {
       v10 = i;
     }
-    v64 = 0;
+    v62 = 0;
     while ( 1 )
     {
       v13 = RtlRealSuccessor(v10);
       v14 = v10 - 1;
-      v61 = 0LL;
+      v61.Parent = 0LL;
       Parent = v10[-1].Parent;
       v16 = 0LL;
       v60 = 0LL;
       v17 = v13;
       v59 = v10 - 1;
-      v18 = 0LL;
+      RightChild = 0LL;
       v19 = v10 - 1;
       if ( !Parent )
       {
@@ -128,7 +126,7 @@ __int64 __fastcall FsRtlPrivateFastUnlockAll(
       }
       while ( 1 )
       {
-        Entry = Parent;
+        v61.LeftChild = Parent;
         if ( Parent[1].LeftChild == a2
           && (struct _KPROCESS *)Parent[1].RightChild == a3
           && (!a5 || HIDWORD(Parent[1].Parent) == a4) )
@@ -138,7 +136,7 @@ __int64 __fastcall FsRtlPrivateFastUnlockAll(
         v19 = Parent;
         v59 = Parent;
 LABEL_9:
-        if ( !v18 )
+        if ( !RightChild )
         {
           if ( Parent[2].Parent > v16 )
           {
@@ -152,18 +150,18 @@ LABEL_9:
           goto LABEL_14;
         }
       }
-      v25 = (unsigned __int64)Parent[2].Parent;
-      if ( !v18 )
+      v25 = Parent[2].Parent;
+      if ( !RightChild )
       {
-        v18 = v19;
+        RightChild = v19;
       }
-      v63 = v18;
+      v61.RightChild = RightChild;
       if ( v25 > v7 )
       {
         v7 = v25;
       }
       v26 = v14[2].Parent;
-      v61 = v7;
+      v61.Parent = v7;
       if ( v19->Parent == v26 )
       {
         v14[2].Parent = v19;
@@ -173,14 +171,14 @@ LABEL_9:
       {
         break;
       }
-      v64 = 1;
+      v62 = 1;
 LABEL_14:
       v7 = 0LL;
-      if ( v18 )
+      if ( RightChild )
       {
         if ( v14->Parent )
         {
-          FsRtlSplitLocks((__int64)v14, v18, &v61, &v60);
+          FsRtlSplitLocks(v14, RightChild, &v61, &v60);
         }
         else
         {
@@ -189,7 +187,7 @@ LABEL_14:
         }
       }
 LABEL_15:
-      if ( v64 )
+      if ( v62 )
       {
         KxReleaseSpinLock((volatile signed __int64 *)v8);
         if ( (_DWORD)KiIrqlFlags )
@@ -209,12 +207,12 @@ LABEL_15:
           }
         }
         __writecr8(v11);
-        v38 = Entry;
-        ((void (__fastcall *)(__int64, char *))v58[2])(a6, (char *)Entry + 8);
+        LeftChild = v61.LeftChild;
+        ((void (__fastcall *)(__int64, _RTL_SPLAY_LINKS **))v58[2])(a6, &v61.LeftChild->LeftChild);
         v11 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v8);
-        ExFreeToNPagedLookasideList(&FsRtlSharedLockLookasideList, v38);
+        ExFreeToNPagedLookasideList(&FsRtlSharedLockLookasideList, LeftChild);
         v17 = *(PRTL_SPLAY_LINKS *)(v8 + 8);
-        v64 = 0;
+        v62 = 0;
         if ( v17 )
         {
           for ( j = v17->LeftChild; j; j = j->LeftChild )
@@ -226,17 +224,17 @@ LABEL_15:
       v10 = v17;
       if ( !v17 )
       {
-        v6 = v58;
+        LockInformation = v58;
         goto LABEL_18;
       }
     }
     ExFreeToNPagedLookasideList(&FsRtlSharedLockLookasideList, Parent);
     v19 = v59;
     v14 = v10 - 1;
-    v18 = v63;
+    RightChild = v61.RightChild;
     goto LABEL_9;
   }
-  if ( v6[5] )
+  if ( LockInformation[5] )
   {
 LABEL_18:
     v20 = *(PRTL_SPLAY_LINKS *)(v8 + 16);
@@ -254,7 +252,7 @@ LABEL_18:
           && (!a5 || HIDWORD(v20[1].RightChild) == a4) )
         {
           *(_QWORD *)(v8 + 16) = RtlDelete(v20);
-          if ( v6[2] )
+          if ( LockInformation[2] )
           {
             KxReleaseSpinLock((volatile signed __int64 *)v8);
             if ( (_DWORD)KiIrqlFlags )
@@ -274,7 +272,7 @@ LABEL_18:
               }
             }
             __writecr8(v11);
-            ((void (__fastcall *)(__int64, RTL_SPLAY_LINKS *))v6[2])(a6, &v20[1]);
+            ((void (__fastcall *)(__int64, RTL_SPLAY_LINKS *))LockInformation[2])(a6, &v20[1]);
             v44 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v8);
             v28 = *(PRTL_SPLAY_LINKS *)(v8 + 16);
             v11 = v44;
@@ -383,7 +381,7 @@ LABEL_102:
   }
   else
   {
-    KxReleaseSpinLock(v6 + 3);
+    KxReleaseSpinLock(LockInformation + 3);
     if ( (_DWORD)KiIrqlFlags )
     {
       v29 = KeGetCurrentIrql();

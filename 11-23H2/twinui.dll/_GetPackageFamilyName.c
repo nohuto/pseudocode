@@ -25,7 +25,7 @@ __int64 __fastcall _GetPackageFamilyName(IUnknown *a1, unsigned __int16 **a2)
   v5 = FastPropertyStore;
   if ( FastPropertyStore >= 0 )
   {
-    FastPropertyStore = IPropertyStore_GetString((__int64)v9, (__int64)&PKEY_AppUserModel_PackageFamilyName, a2);
+    FastPropertyStore = IPropertyStore_GetString(v9, (__int64)&PKEY_AppUserModel_PackageFamilyName, a2);
     v5 = FastPropertyStore;
     if ( FastPropertyStore >= 0 )
     {

@@ -28,18 +28,17 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
   int v8; // edx
   int v9; // ebx
   unsigned __int8 CurrentIrql; // bl
-  __int64 v11; // rdx
-  __int128 v12; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v13; // [rsp+30h] [rbp-38h]
-  unsigned int v14; // [rsp+78h] [rbp+10h] BYREF
+  __int128 v11; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v12; // [rsp+30h] [rbp-38h]
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+78h] [rbp+10h] BYREF
 
   if ( a2 )
   {
     v2 = a2;
     DemandZeroPte = MiMakeDemandZeroPte(4);
     v5 = 48 * v3 - 0x220000000000LL;
+    v11 = 0LL;
     v12 = 0LL;
-    v13 = 0LL;
     v6 = -1;
     v7 = (unsigned int *)(v5 + 32);
     do
@@ -47,7 +46,7 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
       v9 = MiPageToNode((v5 + 0x220000000000LL) / 48);
       if ( v6 != v9 )
       {
-        MiReturnPhysicalPoolPages(0LL, (__int64)&v12);
+        MiReturnPhysicalPoolPages(0LL, (__int64)&v11);
         v6 = v9;
       }
       CurrentIrql = KeGetCurrentIrql();
@@ -60,12 +59,12 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
         LOBYTE(v8) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v8);
       }
-      v14 = 0;
+      v13.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v14);
+          KeYieldProcessorEx(&v13);
         }
         while ( *(__int64 *)(v5 + 24) < 0 );
       }
@@ -87,17 +86,16 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v11) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }
-      MiInsertPageChainHead((__int64 *)&v12, (__int64 *)v5);
+      MiInsertPageChainHead((__int64 *)&v11, (__int64 *)v5);
       v5 += 48LL;
       v7 += 12;
       --v2;
     }
     while ( v2 );
-    MiReturnPhysicalPoolPages(0LL, (__int64)&v12);
+    MiReturnPhysicalPoolPages(0LL, (__int64)&v11);
   }
 }

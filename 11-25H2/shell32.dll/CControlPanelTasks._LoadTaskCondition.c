@@ -99,7 +99,7 @@ __int64 __fastcall CControlPanelTasks::_LoadTaskCondition(
             }
             (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 16LL))(ppv);
           }
-          SafeRelease<IViewSettings>((__int64 *)&v17);
+          SafeRelease<IViewSettings>((IUnknown *)&v17);
         }
         CoTaskMemFree(pv);
       }

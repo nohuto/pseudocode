@@ -46,7 +46,7 @@ void __fastcall std::_Variant_raw_visit1<1>::_Visit<std::_Variant_assign_visitor
     }
     else if ( *((_BYTE *)v5 + 8) == 1 )
     {
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v7, (__int64 *)a3);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v7, (__int64 *)a3);
     }
     else
     {

@@ -103,14 +103,14 @@ LABEL_3:
     {
       if ( (v13 & 1) != 0 )
       {
-        KeYieldProcessorEx((unsigned int *)&v53);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v53);
         goto LABEL_3;
       }
       v14 = v13;
       v13 = _InterlockedCompareExchange64((volatile signed __int64 *)(SystemArgument1 + 40), v13 | 1, v13);
     }
     while ( v14 != v13 );
-    if ( (BYTE4(PerfGlobalGroupMask) & 0x20) != 0 )
+    if ( (BYTE4(PerfGlobalGroupMask[0]) & 0x20) != 0 )
     {
       v18 = 0LL;
       result = 0LL;

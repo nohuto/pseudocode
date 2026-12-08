@@ -13,12 +13,12 @@
 winrt *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
         winrt *a2,
-        _QWORD *a3)
+        struct IInspectableVtbl *a3)
 {
   __int64 (__fastcall ***v5)(_QWORD, void *, __int64 *); // rcx
   signed int v6; // eax
   __int64 v7; // rsi
-  __int64 (__fastcall *v8)(__int64, _QWORD, void **); // rbx
+  __int64 (__fastcall *v8)(__int64, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), void **); // rbx
   struct IUnknown *v9; // rdx
   void **v10; // rax
   signed int v11; // eax
@@ -53,9 +53,9 @@ winrt *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt
   winrt::check_hresult(&v15, v6, &v13);
   v13 = 0;
   v14 = 0LL;
-  v8 = *(__int64 (__fastcall **)(__int64, _QWORD, void **))(*(_QWORD *)v7 + 48LL);
+  v8 = *(__int64 (__fastcall **)(__int64, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), void **))(*(_QWORD *)v7 + 48LL);
   v10 = winrt::put_abi(a2, v9);
-  v11 = v8(v7, *a3, v10);
+  v11 = v8(v7, a3->QueryInterface, v10);
   winrt::check_hresult(&v15, v11, &v13);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   return a2;

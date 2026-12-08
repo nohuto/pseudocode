@@ -9,26 +9,26 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KiUpdateLocalReadyQueueStatisticsOnRemoval(__int64 a1, __int64 a2)
+__int64 __fastcall KiUpdateLocalReadyQueueStatisticsOnRemoval(struct _KPRCB *a1, __int64 a2)
 {
   bool v2; // zf
-  __int64 v4; // rbx
+  _KSHARED_READY_QUEUE *SharedReadyQueue; // rbx
   __int64 result; // rax
   unsigned int v6; // esi
   __int64 v7; // rcx
 
-  v2 = (*(_DWORD *)(a1 + 34548))-- == 1;
-  if ( v2 && !*(_QWORD *)(a1 + 33968) )
+  v2 = a1->ReadyThreadCount-- == 1;
+  if ( v2 && !a1->ScbQueue.Root )
   {
-    _InterlockedAnd64((volatile signed __int64 *)(*(_QWORD *)(a1 + 192) + 384LL), ~*(_QWORD *)(a1 + 200));
+    _InterlockedAnd64((volatile signed __int64 *)&a1->SchedulerSubNode->StealableLocalReadyQueues, ~a1->GroupSetMember);
   }
-  *(_QWORD *)(a1 + 34552) -= *(unsigned int *)(a2 + 1784);
-  v4 = *(_QWORD *)(a1 + 36616);
-  result = *(_QWORD *)(v4 + 776);
+  a1->ReadyQueueExpectedRunTime -= *(unsigned int *)(a2 + 1784);
+  SharedReadyQueue = a1->SharedReadyQueue;
+  result = SharedReadyQueue->SoftParkElectionGeneration;
   if ( *(_QWORD *)(a2 + 1792) == result )
   {
     v6 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 768), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&SharedReadyQueue->SoftParkElectionLock, 0LL) )
     {
       do
       {
@@ -43,23 +43,23 @@ __int64 __fastcall KiUpdateLocalReadyQueueStatisticsOnRemoval(__int64 a1, __int6
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(v4 + 768) );
+      while ( SharedReadyQueue->SoftParkElectionLock );
     }
-    result = *(_QWORD *)(v4 + 776);
+    result = SharedReadyQueue->SoftParkElectionGeneration;
     if ( *(_QWORD *)(a2 + 1792) == result )
     {
-      --*(_DWORD *)(v4 + 784);
-      *(_QWORD *)(v4 + 792) -= *(unsigned int *)(a2 + 1788);
-      if ( !*(_DWORD *)(v4 + 784) )
+      --SharedReadyQueue->SoftParkElectionThreadCount;
+      SharedReadyQueue->SoftParkElectionRunTime -= *(unsigned int *)(a2 + 1788);
+      if ( !SharedReadyQueue->SoftParkElectionThreadCount )
       {
-        *(_QWORD *)(v4 + 1760) = 0LL;
+        SharedReadyQueue->SoftParkElectionAffinityStats.AffinitySummary = 0LL;
       }
       v7 = *(unsigned __int8 *)(a2 + 1829)
          + 8 * (*(unsigned __int8 *)(a2 + 1830) + 2LL * *(unsigned __int8 *)(a2 + 1828));
       result = *(unsigned int *)(a2 + 1788);
-      *(_QWORD *)(v4 + 8 * v7 + 864) -= result;
+      SharedReadyQueue->SoftParkElectionHeteroStats.ExpectedRuntimeByClass[0][0][v7] -= result;
     }
-    _InterlockedAnd64((volatile signed __int64 *)(v4 + 768), 0LL);
+    _InterlockedAnd64((volatile signed __int64 *)&SharedReadyQueue->SoftParkElectionLock, 0LL);
   }
   return result;
 }

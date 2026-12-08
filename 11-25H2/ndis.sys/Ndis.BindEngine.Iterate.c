@@ -153,7 +153,7 @@ char __fastcall Ndis::BindEngine::Iterate(Ndis::BindEngine *this, const struct _
     {
       if ( v3 >= m_miniport->Bindings.Protocols.m_numElements )
       {
-LABEL_85:
+LABEL_84:
         __fastfail(5u);
       }
       value = (__int64)m_miniport->Bindings.Protocols._p[v3].__ptr_.__value_;
@@ -194,7 +194,7 @@ LABEL_67:
       }
       if ( i >= v15->Bindings.Filters.m_numElements )
       {
-        goto LABEL_85;
+        goto LABEL_84;
       }
       p = v15->Bindings.Filters._p;
       v17 = p[i].__ptr_.__value_;
@@ -216,7 +216,7 @@ LABEL_67:
         Ndis::BindEngine::ApplyRules(this, v19);
         if ( this->m_isDirty )
         {
-LABEL_77:
+LABEL_76:
           BindingMetrics::Filter::~Filter(v84);
           goto LABEL_66;
         }
@@ -261,7 +261,7 @@ LABEL_66:
       }
       if ( v21 >= *p_m_numElements )
       {
-        goto LABEL_85;
+        goto LABEL_84;
       }
       v27 = v20->Bindings.Protocols._p;
       p_BindState = &v27[v21].__ptr_.__value_->BindState;
@@ -301,7 +301,7 @@ LABEL_66:
           Ndis::BindEngine::ApplyRules(this, v72);
           if ( this->m_isDirty )
           {
-LABEL_75:
+LABEL_74:
             BindingMetrics::Protocol::~Protocol(v84);
             goto LABEL_66;
           }
@@ -319,7 +319,7 @@ LABEL_75:
     {
       if ( v33 >= this->m_miniport->Bindings.Filters.m_numElements )
       {
-        goto LABEL_85;
+        goto LABEL_84;
       }
       v34 = this->m_miniport->Bindings.Filters._p;
       v35 = v34[v33].__ptr_.__value_;
@@ -342,7 +342,7 @@ LABEL_75:
           Ndis::BindEngine::ApplyRules(this, v73);
           if ( this->m_isDirty )
           {
-            goto LABEL_77;
+            goto LABEL_76;
           }
           BindingMetrics::Filter::~Filter(v84);
         }
@@ -378,7 +378,7 @@ LABEL_75:
           Ndis::BindEngine::ApplyRules(this, v75);
           if ( this->m_isDirty )
           {
-LABEL_90:
+LABEL_89:
             BindingMetrics::Filter::~Filter(v84);
             KLockHolder::~KLockHolder(&v82);
             NDIS_RESTART_INFORMATION::~NDIS_RESTART_INFORMATION(&v85);
@@ -393,7 +393,7 @@ LABEL_90:
     {
       if ( k >= v39->Bindings.Protocols.m_numElements )
       {
-        goto LABEL_85;
+        goto LABEL_84;
       }
       v45 = v39->Bindings.Protocols._p;
       v46 = v45[k].__ptr_.__value_;
@@ -471,7 +471,7 @@ LABEL_90:
         Ndis::BindEngine::ApplyRules(this, v53);
         if ( this->m_isDirty )
         {
-          goto LABEL_90;
+          goto LABEL_89;
         }
         BindingMetrics::Filter::~Filter(v84);
       }
@@ -484,7 +484,7 @@ LABEL_90:
     {
       if ( v55 >= v54->Bindings.Protocols.m_numElements )
       {
-        goto LABEL_85;
+        goto LABEL_84;
       }
       v57 = v54->Bindings.Protocols._p;
       v58 = (__int64)v57[v55].__ptr_.__value_;
@@ -505,7 +505,7 @@ LABEL_90:
         Ndis::BindEngine::ApplyRules(this, v63);
         if ( this->m_isDirty )
         {
-          goto LABEL_75;
+          goto LABEL_74;
         }
         BindingMetrics::Protocol::~Protocol(v84);
         v61 = 0LL;
@@ -515,7 +515,7 @@ LABEL_90:
     }
     ndisPostProcessRestartParametersAfterProtocols(this->m_miniport, &v85);
     ndisMRecalculateMiniportStackAfterBinding(this->m_miniport);
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&this->m_miniport->MiniportOwner);
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&this->m_miniport->MiniportOwner);
     Ndis::BindStack::GarbageCollectDeadBindings(&this->m_miniport->Bindings);
     ExReleasePushLockExclusiveEx((PULONG_PTR)p_m_lock, 0);
     KeLeaveCriticalRegion();

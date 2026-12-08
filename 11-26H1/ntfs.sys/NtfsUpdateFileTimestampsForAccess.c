@@ -10,7 +10,7 @@
  *     <none>
  */
 
-int __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __int64 a3)
+int __fastcall NtfsUpdateFileTimestampsForAccess(_FILE_OBJECT *a1, __int64 a2, __int64 a3)
 {
   __int64 v3; // r9
   __int16 v5; // r10
@@ -80,7 +80,7 @@ int __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __int64
       _InterlockedAnd16((volatile signed __int16 *)(v7 + 4), 0xFFF8u);
     }
   }
-  result = *(_DWORD *)(a1 + 80) | 0x80000;
-  *(_DWORD *)(a1 + 80) = result;
+  result = a1->Flags | 0x80000;
+  a1->Flags = result;
   return result;
 }

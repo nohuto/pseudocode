@@ -85,7 +85,7 @@ LABEL_4:
           SchedulerAssist[5] &= v18;
           if ( v19 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -109,7 +109,7 @@ LABEL_35:
     }
     v21 = 1;
   }
-  v22 = PopGetDope((__int64)DeviceObject);
+  v22 = PopGetDope(DeviceObject);
   if ( !v22 )
   {
     return v4;
@@ -146,7 +146,7 @@ LABEL_35:
       v28[5] &= v29;
       if ( v19 )
       {
-        KiRemoveSystemWorkPriorityKick(v27);
+        KiRemoveSystemWorkPriorityKick((__int64)v27);
       }
     }
   }

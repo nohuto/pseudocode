@@ -14,7 +14,7 @@ void __fastcall CJumpViewExperienceManager::StartMouseHoverHook(CJumpViewExperie
     *((_QWORD *)this + 65) = SetWindowsHookExW(
                                14,
                                (HOOKPROC)CJumpViewExperienceManager::LowLevelMouseHookProc,
-                               &_ImageBase,
+                               (HINSTANCE)&_ImageBase,
                                0);
   }
 }

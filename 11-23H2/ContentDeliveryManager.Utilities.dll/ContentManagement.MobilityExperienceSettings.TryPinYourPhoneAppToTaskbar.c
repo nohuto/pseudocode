@@ -14,21 +14,23 @@ __int64 __fastcall ContentManagement::MobilityExperienceSettings::TryPinYourPhon
         const struct _GUID *this,
         const struct _GUID *a2)
 {
-  int v3; // eax
+  int OOBEUserObject; // eax
   unsigned int v4; // ebx
   __int64 v5; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  void *v8; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v8; // [rsp+38h] [rbp+10h] BYREF
 
   LOBYTE(a2->Data1) = 0;
-  v8 = 0LL;
-  v3 = CloudExperienceHostCreateOOBEUserObject(this, a2, &v8);
-  v4 = v3;
-  if ( v3 >= 0 )
+  v8.Reserved.Reserved1 = 0LL;
+  OOBEUserObject = CloudExperienceHostCreateOOBEUserObject(this, a2, &v8.Reserved.Reserved1);
+  v4 = OOBEUserObject;
+  if ( OOBEUserObject >= 0 )
   {
-    v3 = (*(__int64 (__fastcall **)(void *, const struct _GUID *))(*(_QWORD *)v8 + 96LL))(v8, a2);
-    v4 = v3;
-    if ( v3 >= 0 )
+    OOBEUserObject = (*(__int64 (__fastcall **)(PVOID, const struct _GUID *))(*(_QWORD *)v8.Reserved.Reserved1 + 96LL))(
+                       v8.Reserved.Reserved1,
+                       a2);
+    v4 = OOBEUserObject;
+    if ( OOBEUserObject >= 0 )
     {
       v4 = 0;
       goto LABEL_7;
@@ -43,8 +45,8 @@ __int64 __fastcall ContentManagement::MobilityExperienceSettings::TryPinYourPhon
     retaddr,
     v5,
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
-    (const char *)(unsigned int)v3);
+    (const char *)(unsigned int)OOBEUserObject);
 LABEL_7:
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v8);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v8);
   return v4;
 }

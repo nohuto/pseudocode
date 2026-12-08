@@ -18,7 +18,7 @@ __int64 __fastcall CPipeInstance::ConfigureAPOInterfaces(CPipeInstance *this, st
   __int64 v2; // rsi
   _QWORD *v3; // r14
   CPipeInstance *v5; // rbp
-  __int64 Prev; // rax
+  CPipeInstance **Prev; // rax
   __int64 v7; // rax
   _QWORD *v8; // rax
   __int64 v9; // rcx
@@ -40,10 +40,11 @@ __int64 __fastcall CPipeInstance::ConfigureAPOInterfaces(CPipeInstance *this, st
   {
     do
     {
-      Prev = ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetPrev((__int64)this, &v15);
-      this = *(CPipeInstance **)Prev;
-      if ( *(_DWORD *)(*(_QWORD *)Prev + 40LL) == 2
-        && ((unsigned int)(*((_DWORD *)v5 + 28) - 2) <= 1 || !**((_DWORD **)this + 4)) )
+      Prev = (CPipeInstance **)ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetPrev(
+                                 (__int64)this,
+                                 &v15);
+      this = *Prev;
+      if ( *((_DWORD *)*Prev + 10) == 2 && ((unsigned int)(*((_DWORD *)v5 + 28) - 2) <= 1 || !**((_DWORD **)this + 4)) )
       {
         v2 = (unsigned int)(v2 + 1);
       }
@@ -62,15 +63,11 @@ __int64 __fastcall CPipeInstance::ConfigureAPOInterfaces(CPipeInstance *this, st
       {
         v12 = -2147024882;
 LABEL_33:
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x37u,
-            (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids,
-            v12);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x37u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids, v12);
         }
         AudDGTraceLoggingErrorHelper("CPipeInstance::ConfigureAPOInterfaces", 4441, v12);
         return (unsigned int)v12;

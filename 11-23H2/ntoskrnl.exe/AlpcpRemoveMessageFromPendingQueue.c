@@ -14,11 +14,11 @@
 signed __int32 __fastcall AlpcpRemoveMessageFromPendingQueue(__int64 a1)
 {
   __int64 v1; // rbx
-  volatile signed __int64 *v3; // rsi
+  _EX_RUNDOWN_REF *v3; // rsi
   signed __int32 result; // eax
 
   v1 = *(_QWORD *)(a1 + 16);
-  v3 = (volatile signed __int64 *)(v1 + 176);
+  v3 = (_EX_RUNDOWN_REF *)(v1 + 176);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(v1 + 176), 0);
   --*(_DWORD *)(v1 + 456);
   *(_DWORD *)(a1 + 40) &= 0xFFFFFFF8;

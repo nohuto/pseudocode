@@ -227,7 +227,7 @@ winrt::Windows::Internal::Shell::implementation::LaunchUriData **__fastcall winr
           wil::details::in1diag3::Log_CaughtException(
             retaddr,
             (void *)0x83,
-            (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\launchuridata.cpp",
+            (__int64)"pcshell\\twinui\\cloudpc\\lib\\launchuridata.cpp",
             v22);
           v3 = v38;
         }
@@ -301,7 +301,7 @@ winrt::Windows::Internal::Shell::implementation::LaunchUriData **__fastcall winr
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xB6,
-        (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\launchuridata.cpp",
+        (__int64)"pcshell\\twinui\\cloudpc\\lib\\launchuridata.cpp",
         v26);
       *v38 = 0LL;
       winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);

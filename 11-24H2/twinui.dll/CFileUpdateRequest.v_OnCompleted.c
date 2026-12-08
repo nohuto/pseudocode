@@ -50,7 +50,10 @@ LABEL_8:
       }
       v2 = v7;
     }
-    v3 = (*(__int64 (__fastcall **)(__int64, char *, __int64))(*(_QWORD *)v8 + 128LL))(v8, (char *)this - 24, v2);
+    v3 = (*(__int64 (__fastcall **)(__int64, Microsoft::WRL::Details::WeakReferenceImpl **, __int64))(*(_QWORD *)v8 + 128LL))(
+           v8,
+           this - 3,
+           v2);
     goto LABEL_8;
   }
 LABEL_9:

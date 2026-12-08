@@ -22,7 +22,7 @@
 
 __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a1, char a2, __int64 a3)
 {
-  const struct _D3DKMT_DESTROYCONTEXT *v4; // rbx
+  _DWORD *p_hContext; // rbx
   struct DXGPROCESS *Current; // rdi
   __int64 v6; // rdx
   unsigned int v7; // eax
@@ -42,9 +42,9 @@ __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a
   char v22; // [rsp+70h] [rbp-48h]
   _BYTE v23[24]; // [rsp+78h] [rbp-40h] BYREF
   _BYTE v24[32]; // [rsp+90h] [rbp-28h] BYREF
-  D3DKMT_HANDLE Destination; // [rsp+D0h] [rbp+18h] BYREF
+  unsigned int Destination; // [rsp+D0h] [rbp+18h] BYREF
 
-  v4 = a1;
+  p_hContext = &a1->hContext;
   v20 = -1;
   v21 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
@@ -81,15 +81,15 @@ __int64 __fastcall DxgkDestroyContextImpl(const struct _D3DKMT_DESTROYCONTEXT *a
   Destination = 0;
   if ( a2 )
   {
-    if ( (unsigned __int64)v4 >= MmUserProbeAddress )
+    if ( (unsigned __int64)p_hContext >= MmUserProbeAddress )
     {
-      v4 = (const struct _D3DKMT_DESTROYCONTEXT *)MmUserProbeAddress;
+      p_hContext = (_DWORD *)MmUserProbeAddress;
     }
-    RtlCopyVolatileMemory(&Destination, v4, 4uLL);
+    RtlCopyVolatileMemory(&Destination, p_hContext, 4uLL);
   }
   else
   {
-    Destination = v4->hContext;
+    Destination = *p_hContext;
   }
   DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE(
     (DXGHANDLETABLELOCKEXCLUSIVE *)v23,

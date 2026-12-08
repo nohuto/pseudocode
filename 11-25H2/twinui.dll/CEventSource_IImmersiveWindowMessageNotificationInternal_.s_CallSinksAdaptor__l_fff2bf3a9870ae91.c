@@ -21,7 +21,7 @@ void __fastcall CEventSource_IImmersiveWindowMessageNotificationInternal_::s_Cal
   unsigned __int16 *v3; // rdi
   HWND v4; // rsi
   __int64 v5; // rdx
-  int (*v6)(CImmersiveShellHookService *__hidden, unsigned int, unsigned __int64, __int64); // rax
+  void (__fastcall *v6)(_QWORD *, __int64, HWND, unsigned __int16 *); // rax
   __int64 v7; // r8
   __int64 v8; // rbx
   unsigned __int16 *v9; // r9
@@ -35,13 +35,13 @@ void __fastcall CEventSource_IImmersiveWindowMessageNotificationInternal_::s_Cal
   v3 = (unsigned __int16 *)*((_QWORD *)a2 + 2);
   v4 = (HWND)*((_QWORD *)a2 + 1);
   v5 = *a2;
-  v6 = *(int (**)(CImmersiveShellHookService *__hidden, unsigned int, unsigned __int64, __int64))(*a1 + 24LL);
-  if ( v6 != CMessageNotificationHolder::OnMessage )
+  v6 = *(void (__fastcall **)(_QWORD *, __int64, HWND, unsigned __int16 *))(*a1 + 24LL);
+  if ( (char *)v6 != (char *)CMessageNotificationHolder::OnMessage )
   {
     v9 = v3;
     v10 = v4;
 LABEL_15:
-    ((void (__fastcall *)(_QWORD *, __int64, HWND, unsigned __int16 *))v6)(a1, v5, v10, v9);
+    v6(a1, v5, v10, v9);
     return;
   }
   v11 = v5;
@@ -51,8 +51,8 @@ LABEL_15:
     return;
   }
   v8 = v2[6];
-  v6 = *(int (**)(CImmersiveShellHookService *__hidden, unsigned int, unsigned __int64, __int64))(*(_QWORD *)v8 + 24LL);
-  if ( v6 != CImmersiveShellHookService::OnMessage )
+  v6 = *(void (__fastcall **)(_QWORD *, __int64, HWND, unsigned __int16 *))(*(_QWORD *)v8 + 24LL);
+  if ( (char *)v6 != (char *)CImmersiveShellHookService::OnMessage )
   {
     v5 = v11;
     v9 = v3;

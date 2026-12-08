@@ -44,20 +44,17 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
   __int64 *v21; // rsi
   __int64 v22; // rax
   __int64 v23; // rdi
-  __int64 v24; // rdx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  BOOL v27; // [rsp+20h] [rbp-68h]
+  BOOL v24; // [rsp+20h] [rbp-68h]
   ULONG_PTR BugCheckParameter2; // [rsp+28h] [rbp-60h] BYREF
-  __int64 *v29; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v30; // [rsp+38h] [rbp-50h]
-  unsigned __int8 v31; // [rsp+90h] [rbp+8h]
-  int v33; // [rsp+A0h] [rbp+18h]
-  int v34; // [rsp+A8h] [rbp+20h]
+  __int64 *v26; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v27; // [rsp+38h] [rbp-50h]
+  unsigned __int8 v28; // [rsp+90h] [rbp+8h]
+  int v30; // [rsp+A0h] [rbp+18h]
+  int v31; // [rsp+A8h] [rbp+20h]
 
   v2 = a2;
   CurrentThread = 0LL;
-  v34 = 0;
+  v31 = 0;
   v5 = **(_QWORD **)(a1 + 72);
   v6 = MiControlAreaRequiresCharge(v5, 0);
   if ( !v6 )
@@ -65,7 +62,7 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
     return 3221227019LL;
   }
   v8 = *(_QWORD *)(v5 + 64);
-  v27 = v8 != 0;
+  v24 = v8 != 0;
   v9 = *(_DWORD *)(a1 + 48) & 0xF80;
   if ( (v9 == 512 || v9 == 768) && v8 && (*(_DWORD *)(v5 + 56) & 0x20) == 0 )
   {
@@ -77,15 +74,15 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
     {
       _InterlockedAdd((volatile signed __int32 *)(v5 + 92), 0xFFFFFFFF);
     }
-    v34 = 1;
+    v31 = 1;
   }
   v10 = (*(_DWORD *)(v5 + 56) & 0x400) == 0;
   active = 0;
-  v33 = 0;
+  v30 = 0;
   v12 = 0LL;
   v13 = 0LL;
   BugCheckParameter2 = 0LL;
-  v29 = 0LL;
+  v26 = 0LL;
   if ( v10 )
   {
     v14 = *(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32);
@@ -102,7 +99,7 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
     }
     if ( v13 )
     {
-      v33 = 1;
+      v30 = 1;
     }
     else
     {
@@ -111,13 +108,13 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
   }
   if ( *(_QWORD *)(v5 + 64) )
   {
-    v30 = 0LL;
+    v27 = 0LL;
   }
   else
   {
     CurrentThread = KeGetCurrentThread();
-    v30 = *(_QWORD *)v5;
-    v15 = v30;
+    v27 = *(_QWORD *)v5;
+    v15 = v27;
     --CurrentThread->SpecialApcDisable;
     v16 = (unsigned __int64 *)(v15 + 40);
     v17 = KeAbPreAcquire(v15 + 40, 0LL);
@@ -134,7 +131,7 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
     v2 = a2;
   }
   v19 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v5 + 72));
-  v31 = v19;
+  v28 = v19;
   *(__m128i *)(v5 + 40) = _mm_add_epi64(
                             _mm_load_si128((const __m128i *)&_xmm),
                             _mm_loadu_si128((const __m128i *)(v5 + 40)));
@@ -146,14 +143,14 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
         a1,
         *(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32),
         1,
-        (__int64 *)&v29);
+        (__int64 *)&v26);
       v20 = 0LL;
       v21 = v13;
       while ( 1 )
       {
         if ( a2 )
         {
-          active = MiReferenceActiveSubsection(v21, 8, v31);
+          active = MiReferenceActiveSubsection(v21, 8, v28);
           if ( active < 0 )
           {
             if ( v20 )
@@ -168,7 +165,7 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
           v12 += MiDecrementSubsections((ULONG_PTR)v21, (__int64)v21, 8);
         }
         v20 = (__int64)v21;
-        if ( v21 != v29 )
+        if ( v21 != v26 )
         {
           v21 = (__int64 *)v21[2];
           if ( v21 )
@@ -199,15 +196,15 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
     v12 = v22;
   }
 LABEL_45:
-  MiReleaseSpinLockExclusive((_DWORD *)(v5 + 72), v31);
+  MiReleaseSpinLockExclusive((_DWORD *)(v5 + 72), v28);
   if ( v12 )
   {
-    MiReturnCrossPartitionSectionCharges(*((_QWORD *)qword_140E30208 + (*(_WORD *)(v5 + 60) & 0x3FF)), v27, v12);
+    MiReturnCrossPartitionSectionCharges(*((_QWORD *)qword_140E30208 + (*(_WORD *)(v5 + 60) & 0x3FF)), v24, v12);
   }
   if ( !*(_QWORD *)(v5 + 64) )
   {
-    v23 = v30;
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v30 + 40), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    v23 = v27;
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v27 + 40), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)(v23 + 40));
     }
@@ -215,16 +212,16 @@ LABEL_45:
     v10 = CurrentThread->SpecialApcDisable++ == -1;
     if ( v10 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(1LL, v24, v25, v26);
+      KiCheckForKernelApcDelivery();
     }
   }
-  if ( v33 )
+  if ( v30 )
   {
     MiUnlockNestedVad(a1);
   }
   if ( active < 0 )
   {
-    if ( v34 )
+    if ( v31 )
     {
       _InterlockedDecrement((volatile signed __int32 *)(v5 + 92));
     }

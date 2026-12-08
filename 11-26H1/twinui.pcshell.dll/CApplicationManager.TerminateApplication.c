@@ -40,7 +40,7 @@ __int64 __fastcall CApplicationManager::TerminateApplication(__int64 a1, __int64
   punk = 0LL;
   LODWORD(v24) = 2;
   v8 = *(void (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)(a1 - 288) + 32LL);
-  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v8(a1 - 288, &GUID_00000000_0000_0000_c000_000000000046, v9);
   v10 = IUnknown_QueryService(
           punk,

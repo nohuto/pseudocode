@@ -101,7 +101,7 @@ __int64 __fastcall CmEnumerateValueFromLayeredKey(
   {
     CmpLockKcbStackShared((__int64)v41);
     v9 = 1;
-    if ( CmpIsKeyDeletedForKeyBody(a1, 0LL) )
+    if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) )
     {
       started = (*(_BYTE *)(a1 + 48) & 1) != 0 ? -1073740763 : -1073741444;
       goto LABEL_28;

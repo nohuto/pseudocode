@@ -47,10 +47,10 @@ NTSTATUS __fastcall RcFrameConsolidation(
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h] BYREF
 
   a31 = (void *)(*(__int64 (**)(void))(a1 + 32))();
-  if ( (*(&qword_1801E04F0 + 1) & 0x1000000000000000LL) != 0
+  if ( (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] & 0x1000000000000000LL) != 0
     || (RtlGuardCheckExceptionHandler(a31, 0, 0LL), (a6 & 0x100040) == 0x100040)
     && (*(unsigned __int64 *)((char *)&STACK[0x4D8] + SLODWORD(STACK[0x4E0])) & 0x800) != 0
-    || (*(&qword_1801E04F0 + 1) & 0x1000) != 0 )
+    || (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] & 0x1000) != 0 )
   {
     RtlpGuardSynchronizeRestorePc((__int64)&a31);
     return RcContinueExit((struct _CONTEXT *)&retaddr);

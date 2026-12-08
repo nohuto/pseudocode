@@ -19,18 +19,21 @@ __int64 __fastcall CreateInstance_AppManager(
   __int64 v5; // rdx
   void *v7; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 (__fastcall ***v9)(_QWORD, GUID *, struct ContentManagement::IAppManager **); // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v9; // [rsp+40h] [rbp+8h] BYREF
 
   v7 = 0LL;
-  v9 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+  v9.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
   v3 = Microsoft::WRL::Details::MakeAndInitialize<ContentManagement::AppManager,ContentManagement::IAppManager,Windows::System::IUser * &>(
          &v9,
          &v7);
   v4 = v3;
   if ( v3 >= 0 )
   {
-    v3 = (**v9)(v9, &GUID_2565aa54_0e11_4804_812f_cf610f71362c, a2);
+    v3 = (**(__int64 (__fastcall ***)(PVOID, GUID *, struct ContentManagement::IAppManager **))v9.Reserved.Reserved1)(
+           v9.Reserved.Reserved1,
+           &GUID_2565aa54_0e11_4804_812f_cf610f71362c,
+           a2);
     v4 = v3;
     if ( v3 >= 0 )
     {
@@ -49,6 +52,6 @@ __int64 __fastcall CreateInstance_AppManager(
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
     (const char *)(unsigned int)v3);
 LABEL_7:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
   return v4;
 }

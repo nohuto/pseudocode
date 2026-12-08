@@ -52,7 +52,7 @@ char __fastcall DXG_HOST_VIRTUALGPU_VMBUS::VmBusWaitForSyncObjectFromGpu(struct 
   _DWORD v29[2]; // [rsp+50h] [rbp-69h] BYREF
   __int64 v30; // [rsp+58h] [rbp-61h]
   __int64 v31; // [rsp+60h] [rbp-59h]
-  _BYTE v32[16]; // [rsp+68h] [rbp-51h] BYREF
+  char v32[16]; // [rsp+68h] [rbp-51h] BYREF
   char v33[8]; // [rsp+78h] [rbp-41h] BYREF
   PULONG_PTR PushLock; // [rsp+80h] [rbp-39h]
   int v35; // [rsp+88h] [rbp-31h]

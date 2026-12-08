@@ -20,7 +20,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
         winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager *this)
 {
   __int64 *v2; // rdi
-  __int64 *AllAsync; // rax
+  struct IUnknown *AllAsync; // rax
   __int64 v4; // rcx
   signed int v5; // eax
   const char *v6; // r9
@@ -42,9 +42,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
        "ryType.Boolean#True)");
     try
     {
-      AllAsync = (__int64 *)winrt::Windows::Devices::Enumeration::DeviceInformation::FindAllAsync(
-                              (const struct winrt::param::hstring *)&v10,
-                              &v7);
+      AllAsync = (struct IUnknown *)winrt::Windows::Devices::Enumeration::DeviceInformation::FindAllAsync(
+                                      (const struct winrt::param::hstring *)&v10,
+                                      &v7);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, AllAsync);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
       winrt::Windows::Foundation::AsyncOperationCompletedHandler_winrt::Windows::Devices::Enumeration::DeviceInformationCollection_::AsyncOperationCompletedHandler_winrt::Windows::Devices::Enumeration::DeviceInformationCollection___lambda_aa297103944b40500ac49b04ee807ad8___(

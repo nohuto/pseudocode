@@ -18,7 +18,7 @@
 __int64 *__fastcall GamingPosturePositioner::GetSecondaryView(RTL_SRWLOCK *this, __int64 *a2, struct IUnknown *a3)
 {
   HWND v6; // rax
-  __int64 v7; // rdi
+  signed __int64 v7; // rdi
   __int64 (__fastcall ****Ptr)(ApplicationViewHelpers *, GUID *, __int64 *); // rdi
   __int64 (__fastcall ****v9)(ApplicationViewHelpers *, GUID *, __int64 *); // r15
   struct IApplicationView *v10; // rdx
@@ -72,7 +72,7 @@ __int64 *__fastcall GamingPosturePositioner::GetSecondaryView(RTL_SRWLOCK *this,
       ++Ptr;
     }
     wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-      a2,
+      (HSTRING_HEADER *)a2,
       (__int64 *)Ptr);
 LABEL_16:
     std::vector<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>>::_Tidy((__int64)v15);

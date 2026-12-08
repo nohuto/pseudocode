@@ -17,9 +17,9 @@ __int64 __fastcall PsRootSiloInformation(unsigned int *a1, unsigned int a2, unsi
   unsigned int v9; // esi
   int v10; // ebx
   __int64 *i; // rcx
-  __int64 *NextSilo; // r14
-  int v13; // edx
-  int *v14; // rcx
+  _EJOB *NextSilo; // r14
+  int JobId; // edx
+  unsigned int *v14; // rcx
   PESILO CurrentSilo; // [rsp+38h] [rbp-40h]
 
   v5 = a2;
@@ -31,14 +31,14 @@ __int64 __fastcall PsRootSiloInformation(unsigned int *a1, unsigned int a2, unsi
   CurrentSilo = PsGetCurrentSilo();
   v9 = 0;
   v10 = 0;
-  for ( i = 0LL; ; i = NextSilo )
+  for ( i = 0LL; ; i = (__int64 *)&NextSilo->Event.Header.Lock )
   {
-    NextSilo = PspGetNextSilo(i, 0);
+    NextSilo = (_EJOB *)PspGetNextSilo(i, 0);
     if ( !NextSilo )
     {
       break;
     }
-    if ( NextSilo != (__int64 *)CurrentSilo && PspIsSiloInSilo((__int64)NextSilo, (__int64)CurrentSilo) )
+    if ( NextSilo != CurrentSilo && PspIsSiloInSilo(NextSilo, (__int64)CurrentSilo) )
     {
       if ( (unsigned __int64)v8 + 4 > v5 )
       {
@@ -46,15 +46,15 @@ __int64 __fastcall PsRootSiloInformation(unsigned int *a1, unsigned int a2, unsi
         ObfDereferenceObjectWithTag(NextSilo, 'nEsP');
         break;
       }
-      v13 = *((_DWORD *)NextSilo + 367);
-      v14 = (int *)&a1[v9 + 1];
+      JobId = NextSilo->JobId;
+      v14 = &a1[v9 + 1];
       if ( a4 )
       {
-        RtlWriteULongToUser(v14, v13);
+        RtlWriteULongToUser(v14, JobId);
       }
       else
       {
-        *v14 = v13;
+        *v14 = JobId;
       }
       v8 += 4;
       ++v9;

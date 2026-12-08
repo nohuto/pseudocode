@@ -136,7 +136,7 @@ __int64 __fastcall MiDefragmentSlabWorker(_DWORD *a1)
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)v22);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)v22);
             }
             while ( *(__int64 *)(v16 + 24) < 0 );
           }

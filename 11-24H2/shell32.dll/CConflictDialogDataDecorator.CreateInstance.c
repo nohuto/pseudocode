@@ -22,22 +22,18 @@ __int64 __fastcall CConflictDialogDataDecorator::CreateInstance(
   HRESULT v9; // edi
 
   *ppv = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
   }
   v8 = operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
   if ( !v8 )
   {
     v9 = -2147024882;
 LABEL_10:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x4Cu,
-        (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-        v9);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x4Cu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v9);
     }
     return (unsigned int)v9;
   }

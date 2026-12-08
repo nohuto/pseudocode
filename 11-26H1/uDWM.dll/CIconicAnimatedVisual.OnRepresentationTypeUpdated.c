@@ -15,7 +15,7 @@ void __fastcall CIconicAnimatedVisual::OnRepresentationTypeUpdated(CBaseObject *
 {
   int *v2; // rax
   CBaseObject *v3; // rcx
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v4);
   CVisual::SetDirtyFlags((CVisual *)this, *v2);

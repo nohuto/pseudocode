@@ -51,7 +51,7 @@ __int64 __fastcall RtlpHpLargeAlloc(char *BaseAddress, __int16 a2, unsigned __in
   unsigned __int64 v33; // [rsp+50h] [rbp-41h] BYREF
   __m128i v34; // [rsp+58h] [rbp-39h] BYREF
   int v35; // [rsp+68h] [rbp-29h] BYREF
-  _QWORD *v36; // [rsp+70h] [rbp-21h] BYREF
+  char **v36; // [rsp+70h] [rbp-21h] BYREF
   __int64 v37; // [rsp+78h] [rbp-19h]
   __int128 v38; // [rsp+88h] [rbp-9h] BYREF
   __int64 v39[2]; // [rsp+98h] [rbp+7h] BYREF

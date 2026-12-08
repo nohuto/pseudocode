@@ -39,7 +39,7 @@ __int64 __fastcall PopPowerRequestUnrevokeRequests(int a1)
     }
     PopQueueWorkItem((__int64)&PopPowerRequestUpdateWorkItem, CriticalWorkQueue);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   result = (unsigned int)KiIrqlFlags;
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
@@ -57,7 +57,7 @@ __int64 __fastcall PopPowerRequestUnrevokeRequests(int a1)
       SchedulerAssist[5] &= result;
       if ( v10 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

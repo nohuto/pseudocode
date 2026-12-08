@@ -25,7 +25,7 @@ void __fastcall Ndis::BindStack::~BindStack(Ndis::BindStack *this)
   {
     for ( i = this->Filters.m_numElements;
           i;
-          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'((__int64 *)&this->Filters._p[i]) )
+          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(&this->Filters._p[i]) )
     {
       --i;
     }
@@ -37,7 +37,7 @@ void __fastcall Ndis::BindStack::~BindStack(Ndis::BindStack *this)
   {
     for ( j = this->Protocols.m_numElements;
           j;
-          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((__int64 *)&this->Protocols._p[j]) )
+          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'(&this->Protocols._p[j]) )
     {
       --j;
     }

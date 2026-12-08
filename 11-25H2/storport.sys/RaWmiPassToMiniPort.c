@@ -35,7 +35,7 @@ __int64 __fastcall RaWmiPassToMiniPort(__int64 a1, char a2, __int64 a3)
   _BYTE *v7; // r14
   __int64 v8; // rax
   int v9; // ecx
-  _DWORD *v10; // r13
+  __int64 v10; // r13
   ULONG v11; // ebp
   __int64 v12; // rax
   __int64 v13; // r12
@@ -79,7 +79,7 @@ __int64 __fastcall RaWmiPassToMiniPort(__int64 a1, char a2, __int64 a3)
   __int64 v52; // [rsp+28h] [rbp-80h]
   ULONG v53; // [rsp+34h] [rbp-74h]
   __int64 v54; // [rsp+38h] [rbp-70h]
-  _DWORD *v55; // [rsp+40h] [rbp-68h]
+  __int64 v55; // [rsp+40h] [rbp-68h]
   _WORD *v56; // [rsp+48h] [rbp-60h]
   __int64 v57; // [rsp+50h] [rbp-58h]
   char v61; // [rsp+C8h] [rbp+20h] BYREF
@@ -113,10 +113,10 @@ __int64 __fastcall RaWmiPassToMiniPort(__int64 a1, char a2, __int64 a3)
     v4 = *(_QWORD *)(v8 + 24);
     v5 = v8;
   }
-  v10 = (_DWORD *)(a3 + 16);
+  v10 = a3 + 16;
   v11 = *(_DWORD *)(a3 + 16);
   v53 = v11;
-  v55 = (_DWORD *)(a3 + 16);
+  v55 = a3 + 16;
   if ( a2 == 9 && *(_DWORD *)(a3 + 16) <= **(_DWORD **)(a3 + 24) )
   {
     v11 = **(_DWORD **)(a3 + 24);
@@ -141,7 +141,7 @@ __int64 __fastcall RaWmiPassToMiniPort(__int64 a1, char a2, __int64 a3)
   if ( !Srb )
   {
     v21 = -1073741801;
-    v33 = v10;
+    v33 = (_DWORD *)v10;
     goto LABEL_63;
   }
   v15 = 316LL;
@@ -157,7 +157,7 @@ __int64 __fastcall RaWmiPassToMiniPort(__int64 a1, char a2, __int64 a3)
   v57 = (__int64)ContiguousIoResources;
   if ( !ContiguousIoResources )
   {
-    v33 = v55;
+    v33 = (_DWORD *)v55;
     v21 = -1073741801;
     goto LABEL_63;
   }
@@ -166,7 +166,7 @@ __int64 __fastcall RaWmiPassToMiniPort(__int64 a1, char a2, __int64 a3)
   *(_QWORD *)(v6 + 176) = *((_QWORD *)Srb + 6);
   *(_QWORD *)(v6 + 168) = Srb;
   v19 = RaidBuildMdlAndLockPagesForXrb(v6, *(void **)(a3 + 24), v11);
-  v20 = v55;
+  v20 = (_DWORD *)v55;
   v21 = v19;
   if ( v19 >= 0 )
   {
@@ -383,7 +383,7 @@ LABEL_102:
           if ( !*v30 )
           {
 LABEL_37:
-            v20 = v55;
+            v20 = (_DWORD *)v55;
             if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
               && WPP_GLOBAL_Control->Level >= 4u )
@@ -395,7 +395,7 @@ LABEL_37:
                 (__int64)&WPP_a308b383eb68399a6972abfba8c43d0a_Traceguids,
                 v6,
                 v51);
-              v20 = v55;
+              v20 = (_DWORD *)v55;
             }
             goto LABEL_39;
           }

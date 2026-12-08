@@ -15,7 +15,7 @@
  *     NtfsWriteLog
  */
 
-__int64 __fastcall NtfsExtendBitmap(__int64 a1, __int64 a2, __int64 a3, __int64 a4, unsigned int *a5, PVOID *a6)
+__int64 __fastcall NtfsExtendBitmap(__int64 a1, __int64 a2, __int64 a3, RTL_BITMAP *a4, unsigned int *a5, PVOID *a6)
 {
   unsigned int v6; // esi
   __int64 v7; // r15
@@ -42,7 +42,7 @@ __int64 __fastcall NtfsExtendBitmap(__int64 a1, __int64 a2, __int64 a3, __int64 
   __int64 result; // rax
   int v32; // [rsp+28h] [rbp-90h]
   char v33; // [rsp+30h] [rbp-88h]
-  _BYTE *v34; // [rsp+70h] [rbp-48h] BYREF
+  ULONG *v34; // [rsp+70h] [rbp-48h] BYREF
   int v35; // [rsp+C8h] [rbp+10h]
   unsigned int v36; // [rsp+D0h] [rbp+18h]
 
@@ -100,7 +100,7 @@ __int64 __fastcall NtfsExtendBitmap(__int64 a1, __int64 a2, __int64 a3, __int64 
   v18 = v14 - *(_DWORD *)(a2 + 32);
   if ( !*(_DWORD *)(a1 + 24) )
   {
-    NtfsWriteLog(a1, a2, 0, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, 0);
+    NtfsWriteLog((_LIST_ENTRY *)a1, (_CC_FILE_SIZES *)a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, 0);
   }
   v19 = (_DWORD *)(a2 + 200);
   if ( (*(_DWORD *)(a2 + 200) & 0x20000) != 0 )
@@ -157,12 +157,12 @@ LABEL_27:
     {
       v28 = v27 + v35;
       v27 += 4096;
-      *(_DWORD *)&v34[v28] = *(_DWORD *)&v34[v28];
+      *(ULONG *)((char *)v34 + v28) = *(ULONG *)((char *)v34 + v28);
     }
     while ( v27 < v18 );
     v19 = (_DWORD *)(a2 + 200);
   }
-  v34[v18 - 1 + v35] = v34[v18 - 1 + v35];
+  *((_BYTE *)v34 + v18 + v35 - 1) = *((_BYTE *)v34 + v18 + v35 - 1);
   CcSetDirtyPinnedData(*a6, 0LL);
   *(_DWORD *)(a2 + 200) = *(_DWORD *)(a2 + 200);
   if ( (*v19 & 0x20000) != 0 )
@@ -191,8 +191,8 @@ LABEL_37:
 LABEL_38:
   *(_QWORD *)(a2 + 40) = (unsigned int)v14;
   NtfsWriteFileSizes(a1, a2, 0LL, 1, 1, 1);
-  *(_DWORD *)a4 = 8 * v24;
-  *(_QWORD *)(a4 + 8) = v34;
+  a4->SizeOfBitMap = 8 * v24;
+  a4->Buffer = v34;
   result = v36;
   *a5 = v26;
   return result;

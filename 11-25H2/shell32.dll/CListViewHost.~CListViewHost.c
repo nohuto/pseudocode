@@ -34,17 +34,17 @@ void __fastcall CListViewHost::~CListViewHost(CListViewHost *this)
   *((_QWORD *)this + 15) = &CListViewHost::`vftable'{for `IInputObject'};
   *((_QWORD *)this + 16) = &CListViewHost::`vftable'{for `IImageServicesSink'};
   *((_QWORD *)this + 17) = &CListViewHost::`vftable'{for `IListViewHost'};
-  SafeRelease<IViewSettings>((__int64 *)this + 131);
+  SafeRelease<IViewSettings>((IUnknown *)this + 131);
   v2 = (CSelectionManager *)*((_QWORD *)this + 112);
   *((_QWORD *)this + 112) = 0LL;
   if ( v2 )
   {
     CSelectionManager::Release(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 105);
-  SafeRelease<IViewSettings>((__int64 *)this + 106);
-  SafeRelease<IViewSettings>((__int64 *)this + 107);
-  SafeRelease<IViewSettings>((__int64 *)this + 134);
+  SafeRelease<IViewSettings>((IUnknown *)this + 105);
+  SafeRelease<IViewSettings>((IUnknown *)this + 106);
+  SafeRelease<IViewSettings>((IUnknown *)this + 107);
+  SafeRelease<IViewSettings>((IUnknown *)this + 134);
   CoTaskMemFree(*((LPVOID *)this + 135));
   v3 = *((_QWORD *)this + 114);
   *((_QWORD *)this + 114) = 0LL;
@@ -57,5 +57,5 @@ void __fastcall CListViewHost::~CListViewHost(CListViewHost *this)
   IconLayoutEngine::~IconLayoutEngine((CListViewHost *)((char *)this + 216));
   CLegacyViewState::~CLegacyViewState((CListViewHost *)((char *)this + 192));
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

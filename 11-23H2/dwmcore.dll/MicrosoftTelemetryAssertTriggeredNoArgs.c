@@ -14,7 +14,7 @@ int MicrosoftTelemetryAssertTriggeredNoArgs()
 {
   FARPROC ProcAddress; // rax
   int v2; // [rsp+20h] [rbp-40h] BYREF
-  __int16 *v3; // [rsp+28h] [rbp-38h]
+  IMAGE_DOS_HEADER *v3; // [rsp+28h] [rbp-38h]
   void *v4; // [rsp+30h] [rbp-30h]
   char v5; // [rsp+38h] [rbp-28h]
   __int64 v6; // [rsp+40h] [rbp-20h]
@@ -34,7 +34,7 @@ int MicrosoftTelemetryAssertTriggeredNoArgs()
       if ( ProcAddress )
       {
         v2 = 11;
-        v3 = _ImageBase;
+        v3 = &_ImageBase;
         v6 = 0LL;
         v4 = retaddr;
         v7 = -1;

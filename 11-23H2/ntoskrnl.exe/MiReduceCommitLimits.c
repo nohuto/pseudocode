@@ -33,7 +33,7 @@ __int64 __fastcall MiReduceCommitLimits(_QWORD *a1, __int64 a2, __int64 a3)
     a1[2227] -= a2;
   }
   MiComputeCommitThresholds(a1);
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v11);
+  result = (__int64)KxReleaseQueuedSpinLock(&v11);
   OldIrql = v11.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -50,7 +50,7 @@ __int64 __fastcall MiReduceCommitLimits(_QWORD *a1, __int64 a2, __int64 a3)
       SchedulerAssist[5] &= result;
       if ( v10 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

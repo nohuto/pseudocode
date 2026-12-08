@@ -28,7 +28,7 @@ PIRP IoAllocateIrpEx(PDEVICE_OBJECT DeviceObject, CCHAR StackSize, BOOLEAN Charg
   v4 = StackSize;
   if ( !IopDispatchAllocateIrp )
   {
-    return (PIRP)IopAllocateIrpPrivate((__int64)DeviceObject, StackSize, ChargeQuota);
+    return (PIRP)IopAllocateIrpPrivate(DeviceObject, StackSize, ChargeQuota);
   }
   if ( IopDispatchAllocateIrp == 2 )
   {

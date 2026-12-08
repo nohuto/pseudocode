@@ -17,11 +17,11 @@
 void __fastcall CAudioRenderEndpointChangeDelegator::OnActiveRenderEndpointChanged(_RTL_CRITICAL_SECTION *this)
 {
   _RTL_CRITICAL_SECTION *v2; // rsi
-  _QWORD *i; // rdi
+  PRTL_CRITICAL_SECTION_DEBUG i; // rdi
   __int64 v4; // rcx
   __int64 v5; // r8
   __int64 v6; // r9
-  const CHAR *v7; // rbx
+  const CHAR *CriticalSection; // rbx
   struct CSerialWorkQueue *SerialWorkQueue; // r14
   int v9; // eax
   __int64 v10[7]; // [rsp+30h] [rbp-40h] BYREF
@@ -34,19 +34,19 @@ void __fastcall CAudioRenderEndpointChangeDelegator::OnActiveRenderEndpointChang
   v2 = this + 1;
   EnterCriticalSection(this + 1);
   v14 = v2;
-  for ( i = &this[2].DebugInfo->Type; i; i = (_QWORD *)*i )
+  for ( i = this[2].DebugInfo; i; i = *(PRTL_CRITICAL_SECTION_DEBUG *)&i->Type )
   {
-    v7 = (const CHAR *)i[1];
-    v15 = v7;
-    if ( v7 )
+    CriticalSection = (const CHAR *)i->CriticalSection;
+    v15 = CriticalSection;
+    if ( CriticalSection )
     {
-      (*(void (__fastcall **)(const CHAR *))(*(_QWORD *)v7 + 8LL))(v7);
+      (*(void (__fastcall **)(const CHAR *))(*(_QWORD *)CriticalSection + 8LL))(CriticalSection);
     }
     SerialWorkQueue = GetSerialWorkQueue();
-    v13 = v7;
-    if ( v7 )
+    v13 = CriticalSection;
+    if ( CriticalSection )
     {
-      (*(void (__fastcall **)(const CHAR *))(*(_QWORD *)v7 + 8LL))(v7);
+      (*(void (__fastcall **)(const CHAR *))(*(_QWORD *)CriticalSection + 8LL))(CriticalSection);
     }
     v11 = 0LL;
     v11 = std::_Func_impl_no_alloc__lambda_6df2cf51e0961803ba69b59cc0e43997__void_::_Func_impl_no_alloc__lambda_6df2cf51e0961803ba69b59cc0e43997__void___lambda_6df2cf51e0961803ba69b59cc0e43997__0_(
@@ -62,9 +62,9 @@ void __fastcall CAudioRenderEndpointChangeDelegator::OnActiveRenderEndpointChang
         (const char *)(unsigned int)v9);
     }
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v13);
-    if ( v7 )
+    if ( CriticalSection )
     {
-      (*(void (__fastcall **)(const CHAR *))(*(_QWORD *)v7 + 16LL))(v7);
+      (*(void (__fastcall **)(const CHAR *))(*(_QWORD *)CriticalSection + 16LL))(CriticalSection);
     }
   }
   v4 = *((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);

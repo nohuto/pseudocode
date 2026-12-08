@@ -48,7 +48,7 @@ __int64 __fastcall KiLockExtendedServiceTable(ULONG_PTR BugCheckParameter1, ULON
   __int64 v33; // r8
   _QWORD *v34; // r9
   __int64 v35; // r8
-  unsigned __int64 v36; // rcx
+  ULONG_PTR v36; // rcx
   char v37; // al
   unsigned int v38; // ebx
   ULONG_PTR v39; // rbx
@@ -112,9 +112,9 @@ __int64 __fastcall KiLockExtendedServiceTable(ULONG_PTR BugCheckParameter1, ULON
   __int64 *v97; // rcx
   unsigned __int64 v98; // r14
   unsigned __int64 v99; // r13
-  __int64 v100; // rbx
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v100; // rbx
   unsigned __int64 v101; // rdx
-  __int64 v102; // rcx
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v102; // rcx
   __int64 v103; // rax
   char v104; // r11
   __int64 v105; // rcx
@@ -123,7 +123,7 @@ __int64 __fastcall KiLockExtendedServiceTable(ULONG_PTR BugCheckParameter1, ULON
   unsigned __int64 v108; // rcx
   _QWORD *v109; // r10
   const char *v110; // rax
-  __int64 *v111; // r8
+  unsigned __int64 v111; // r8
   unsigned int v112; // r15d
   __int64 v113; // rax
   unsigned __int64 v114; // r8
@@ -147,9 +147,9 @@ __int64 __fastcall KiLockExtendedServiceTable(ULONG_PTR BugCheckParameter1, ULON
   unsigned int *v133; // [rsp+70h] [rbp-71h] BYREF
   __int128 v134; // [rsp+78h] [rbp-69h]
   __int128 v135; // [rsp+88h] [rbp-59h]
-  __int64 v136; // [rsp+A0h] [rbp-41h] BYREF
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v136; // [rsp+A0h] [rbp-41h] BYREF
   unsigned __int64 v137; // [rsp+B0h] [rbp-31h]
-  __int64 v138; // [rsp+B8h] [rbp-29h]
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v138; // [rsp+B8h] [rbp-29h]
   __int64 *v139; // [rsp+C0h] [rbp-21h]
   __int64 v140; // [rsp+E8h] [rbp+7h]
   __int64 v141; // [rsp+F0h] [rbp+Fh]
@@ -629,7 +629,7 @@ LABEL_48:
   v101 = 0x140000000uLL;
   LODWORD(v127) = (unsigned int)v127 / 0xC;
   v137 = 0x140000000uLL;
-  v102 = v136 + 12LL * (unsigned int)v127;
+  v102 = &v136[(unsigned int)v127];
   v138 = v102;
   v139 = (__int64 *)&v133;
   while ( v100 && v100 != v102 )
@@ -637,8 +637,7 @@ LABEL_48:
     v103 = RtlpConvertFunctionEntry(v100, v101);
     v104 = v99;
     *v139 = v103;
-    v100 = v136 + 12;
-    v136 += 12LL;
+    v100 = ++v136;
     v105 = *v133;
     v106 = v133[1] - v105;
     v107 = (_QWORD *)(0x140000000LL + v105);
@@ -654,7 +653,7 @@ LABEL_48:
       }
       while ( (unsigned __int64)v110 < v108 );
     }
-    v111 = (__int64 *)v98;
+    v111 = v98;
     v112 = v106 >> 7;
     if ( v106 >> 7 )
     {
@@ -663,11 +662,11 @@ LABEL_48:
         v113 = 8LL;
         do
         {
-          v114 = *v109 ^ (unsigned __int64)v111;
+          v114 = *v109 ^ v111;
           v115 = v109 + 1;
           v116 = *v115 ^ __ROL8__(v114, v104);
           v109 = v115 + 1;
-          v111 = (__int64 *)__ROL8__(v116, v104);
+          v111 = __ROL8__(v116, v104);
           --v113;
         }
         while ( v113 );
@@ -690,7 +689,7 @@ LABEL_48:
       v121 = (unsigned __int64)v120 >> 3;
       do
       {
-        v111 = (__int64 *)__ROL8__(*v109++ ^ (unsigned __int64)v111, v104);
+        v111 = __ROL8__(*v109++ ^ v111, v104);
         v120 -= 8;
         --v121;
       }
@@ -700,11 +699,11 @@ LABEL_48:
     {
       v122 = *(unsigned __int8 *)v109;
       v109 = (_QWORD *)((char *)v109 + 1);
-      v111 = (__int64 *)__ROL8__(v122 ^ (unsigned __int64)v111, v104);
+      v111 = __ROL8__(v122 ^ v111, v104);
     }
     v102 = v138;
     v101 = v137;
-    v98 = (unsigned __int64)v111;
+    v98 = v111;
   }
   qword_140C0E050 = v98;
   if ( qword_140C0E040 )

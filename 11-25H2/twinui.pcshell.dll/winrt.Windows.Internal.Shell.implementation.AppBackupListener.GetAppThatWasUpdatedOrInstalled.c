@@ -90,7 +90,7 @@ _FILETIME __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupL
   __int64 v50; // rbx
   struct winrt::impl::hstring_header *v51; // rdx
   unsigned __int16 *v52; // rdx
-  void **v53; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rcx
   __int64 v54; // rax
   __int64 v55; // rax
   __int64 v56; // r8
@@ -125,11 +125,8 @@ _FILETIME __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupL
   unsigned __int64 v85; // [rsp+188h] [rbp+88h]
   __int64 v86; // [rsp+190h] [rbp+90h]
   void *v87[4]; // [rsp+1A0h] [rbp+A0h] BYREF
-  void *v88[2]; // [rsp+1C0h] [rbp+C0h] BYREF
-  __int64 v89; // [rsp+1D0h] [rbp+D0h]
-  unsigned __int64 v90; // [rsp+1D8h] [rbp+D8h]
-  void *v91[4]; // [rsp+1E0h] [rbp+E0h] BYREF
-  void *v92[4]; // [rsp+200h] [rbp+100h] BYREF
+  _RTL_CRITICAL_SECTION v88; // [rsp+1C0h] [rbp+C0h] BYREF
+  void *v89[4]; // [rsp+200h] [rbp+100h] BYREF
   WCHAR Name[256]; // [rsp+220h] [rbp+120h] BYREF
 
   v7 = a1;
@@ -142,10 +139,10 @@ _FILETIME __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupL
   {
     v8 = L"HKCU";
   }
-  std::wstring::wstring((char **)v91, v8);
-  v9 = std::operator+<unsigned short>((char *)v92, v91, L"\\");
+  std::wstring::wstring((char **)&v88.SpinCount, v8);
+  v9 = std::operator+<unsigned short>((char *)v89, &v88.SpinCount, L"\\");
   std::operator+<unsigned short>((__int64)v87, v9, a4);
-  std::wstring::_Tidy_deallocate(v92);
+  std::wstring::_Tidy_deallocate(v89);
   phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
   i = RegOpenKeyExW(a3, a4, 0, 0x20019u, phkResult);
   if ( i )
@@ -217,7 +214,7 @@ _FILETIME __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupL
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v60);
     winrt::Windows::Internal::Shell::implementation::AppBackupListener::TryGetWin32Version(
       v21,
-      (char **)v88,
+      (char **)&v88,
       &hKey,
       v22,
       Name);
@@ -314,7 +311,7 @@ LABEL_73:
                          (__int64)v83,
                          v87);
       *(_QWORD *)&v84 = winrt::impl::duplicate_hstring(v61, v51);
-      std::wstring::wstring((__int64)&v84 + 8, (__int64)v88);
+      std::wstring::wstring((__int64)&v84 + 8, &v88);
       std::_Hash<std::_Umap_traits<winrt::hstring,std::wstring,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,std::wstring>>,0>>::emplace<std::pair<winrt::hstring const,std::wstring>>(
         (_QWORD *)(v50 + 48),
         (__int64)v75,
@@ -394,12 +391,16 @@ LABEL_73:
       {
         v52 = (unsigned __int16 *)v46;
       }
-      v53 = v88;
-      if ( v90 > 7 )
+      DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)&v88;
+      if ( v88.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
       {
-        v53 = (void **)v88[0];
+        DebugInfo = v88.DebugInfo;
       }
-      if ( v89 == v44 && !(unsigned int)std::_WChar_traits<unsigned short>::compare((__int64)v53, v52, v89) )
+      if ( v88.OwningThread == (HANDLE)v44
+        && !(unsigned int)std::_WChar_traits<unsigned short>::compare(
+                            (__int64)DebugInfo,
+                            v52,
+                            (__int64)v88.OwningThread) )
       {
 LABEL_55:
         v7 = v64;
@@ -415,7 +416,7 @@ LABEL_55:
                 (_QWORD *)(*(_QWORD *)v54 + 48LL),
                 (__int64)v82,
                 (const struct winrt::hstring *)&v61);
-        std::wstring::operator=((char *)(*(_QWORD *)v55 + 24LL), (char *)v88, v56);
+        std::wstring::operator=((char *)(*(_QWORD *)v55 + 24LL), (char *)&v88, v56);
         winrt::hstring::operator=(&v60, L"Update");
         v23 = v60;
       }
@@ -432,7 +433,7 @@ LABEL_55:
       winrt::Windows::UI::Xaml::Markup::XmlnsDefinition::~XmlnsDefinition(&v71);
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v60);
-    std::wstring::_Tidy_deallocate(v88);
+    std::wstring::_Tidy_deallocate((void **)&v88.DebugInfo);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v61);
 LABEL_21:
     ++v12;
@@ -467,11 +468,11 @@ LABEL_21:
     winrt::Windows::UI::Xaml::Markup::XmlnsDefinition::~XmlnsDefinition(&v71);
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v60);
-  std::wstring::_Tidy_deallocate(v88);
+  std::wstring::_Tidy_deallocate((void **)&v88.DebugInfo);
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v61);
 LABEL_27:
   std::wstring::_Tidy_deallocate(v87);
-  std::wstring::_Tidy_deallocate(v91);
+  std::wstring::_Tidy_deallocate((void **)&v88.SpinCount);
   if ( hKey )
   {
     RegCloseKey(hKey);

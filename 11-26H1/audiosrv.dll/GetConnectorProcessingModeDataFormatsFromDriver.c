@@ -18,7 +18,7 @@
 
 // Hidden C++ exception states: #wind=11 #try_helpers=1
 __int64 __fastcall GetConnectorProcessingModeDataFormatsFromDriver(
-        __int64 a1,
+        struct IMMDeviceEnumerator *a1,
         __int64 a2,
         _OWORD *a3,
         int a4,
@@ -28,7 +28,7 @@ __int64 __fastcall GetConnectorProcessingModeDataFormatsFromDriver(
   unsigned int v9; // ebx
   int v11; // eax
   unsigned int v12; // ebx
-  __int64 (__fastcall *v13)(__int64, LARGE_INTEGER, __int64 **); // rbx
+  HRESULT (__stdcall *GetDevice)(IMMDeviceEnumerator *, LPCWSTR, IMMDevice **); // rbx
   int v14; // eax
   unsigned int v15; // ebx
   __int64 v16; // rax
@@ -105,9 +105,9 @@ __int64 __fastcall GetConnectorProcessingModeDataFormatsFromDriver(
       if ( v11 >= 0 )
       {
         v41 = 0LL;
-        v13 = *(__int64 (__fastcall **)(__int64, LARGE_INTEGER, __int64 **))(*(_QWORD *)a1 + 40LL);
+        GetDevice = a1->lpVtbl->GetDevice;
         wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v41);
-        v14 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))v13)(a1, (LARGE_INTEGER)pvar.hVal.QuadPart, &v41);
+        v14 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))GetDevice)(a1, (LARGE_INTEGER)pvar.hVal.QuadPart, &v41);
         v15 = v14;
         if ( v14 >= 0 )
         {

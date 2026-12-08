@@ -11,7 +11,7 @@
 __int64 __fastcall PathMapUNCToLocal(WCHAR *a1, unsigned __int16 **a2)
 {
   HRESULT v4; // ebx
-  const unsigned __int16 *v5; // rax
+  WCHAR *v5; // rax
   const WCHAR *v6; // r8
   __int64 v7; // rdx
   __int64 v8; // rcx

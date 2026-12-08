@@ -152,7 +152,7 @@ LABEL_33:
   }
   if ( !*(_DWORD *)(*(_QWORD *)(a2 + 288) + 4LL) )
   {
-    NtfsWriteLog(a1, a2, 0, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
+    NtfsWriteLog(a1, (_CC_FILE_SIZES *)a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
   }
   v25 = *(_QWORD *)(a2 + 184);
   if ( *(_QWORD *)(a4 + 48) )
@@ -165,10 +165,10 @@ LABEL_33:
   }
   result = NtfsWriteLog(
              a1,
-             *(_QWORD *)(v29 + 48),
-             *(_QWORD *)(a4 + 16),
+             *(_CC_FILE_SIZES **)(v29 + 48),
+             *(void **)(a4 + 16),
              12,
-             (__int64)v9,
+             (unsigned __int64 *)v9,
              v9[4],
              13,
              0LL,
@@ -176,7 +176,7 @@ LABEL_33:
              v26 << *(_BYTE *)(*(_QWORD *)(v25 + 96) + 492LL),
              (unsigned __int16)v8 - (unsigned __int16)v28,
              (unsigned __int16)v9 - (unsigned __int16)v8,
-             *(_DWORD *)(v29 + 360));
+             *(_DWORD *)(v29 + 360)).QuadPart;
   *(_QWORD *)(v28 + 8) = result;
   return result;
 }

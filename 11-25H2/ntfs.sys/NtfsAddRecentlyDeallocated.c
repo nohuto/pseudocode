@@ -38,8 +38,7 @@ __int64 __fastcall NtfsAddRecentlyDeallocated(__int64 a1, __int64 a2, signed __i
         v14 = *(_QWORD *)(a1 + 136);
       }
       *(_DWORD *)(v14 + 16) |= 0x20000u;
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 3738522LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 3738522LL);
     }
   }
   v8 = 0;

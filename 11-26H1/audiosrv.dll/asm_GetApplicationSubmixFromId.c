@@ -39,8 +39,8 @@ __int64 __fastcall asm_GetApplicationSubmixFromId(__int64 a1, __int64 a2, _QWORD
   const char *v19; // r9
   __int64 result; // rax
   __int64 v21; // rdi
-  _QWORD *v22; // rax
-  _QWORD *v23; // rbx
+  struct _GUID *v22; // rax
+  struct _GUID *v23; // rbx
   void *v24; // [rsp+30h] [rbp-38h] BYREF
   void *v25; // [rsp+38h] [rbp-30h] BYREF
   __int64 *v26; // [rsp+40h] [rbp-28h] BYREF
@@ -101,7 +101,7 @@ __int64 __fastcall asm_GetApplicationSubmixFromId(__int64 a1, __int64 a2, _QWORD
     if ( v17 >= 0 )
     {
       v21 = v28;
-      v22 = operator new(8uLL);
+      v22 = (struct _GUID *)operator new(8uLL);
       v23 = v22;
       if ( v22 )
       {

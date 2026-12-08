@@ -18,12 +18,12 @@ __int64 __fastcall WindowsInternal::UI::ConfigureProjectedShadowScene(
   __int64 v7; // rdx
   __int64 v8; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+8h]
-  __int64 v11; // [rsp+30h] [rbp+10h] BYREF
+  RTL_SRWLOCK v11; // [rsp+30h] [rbp+10h] BYREF
 
-  v11 = 0LL;
+  v11.Ptr = 0LL;
   v4 = **a1;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
-  v5 = v4(a1, &GUID_e47220ba_196b_5514_98d5_a6b286fb3264, &v11);
+  v5 = v4(a1, &GUID_e47220ba_196b_5514_98d5_a6b286fb3264, (__int64 *)&v11);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -34,21 +34,21 @@ LABEL_20:
   }
   if ( !a2 )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 72LL))(v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 72LL))(v11.Ptr);
     v6 = v5;
     if ( v5 < 0 )
     {
       v7 = 24LL;
       goto LABEL_20;
     }
-    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 56LL))(v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 56LL))(v11.Ptr);
     v6 = v5;
     if ( v5 < 0 )
     {
       v7 = 25LL;
       goto LABEL_20;
     }
-    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 88LL))(v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 88LL))(v11.Ptr);
     v6 = v5;
     if ( v5 < 0 )
     {
@@ -80,21 +80,21 @@ LABEL_20:
   }
   if ( a2 == 1 )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 72LL))(v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 72LL))(v11.Ptr);
     v6 = v5;
     if ( v5 < 0 )
     {
       v7 = 33LL;
       goto LABEL_20;
     }
-    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 56LL))(v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 56LL))(v11.Ptr);
     v6 = v5;
     if ( v5 < 0 )
     {
       v7 = 34LL;
       goto LABEL_20;
     }
-    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 88LL))(v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 88LL))(v11.Ptr);
     v6 = v5;
     if ( v5 < 0 )
     {

@@ -10,9 +10,5 @@ NTSTATUS __stdcall FsRtlInsertPerFileContext(PVOID *PerFileContextPointer, PFSRT
 {
   struct _KLOCK_ENTRIES *v2; // r9
 
-  return FsRtlInsertPerFileContextWithReserve(
-           (volatile signed __int64 *)PerFileContextPointer,
-           (signed __int64 *)Ptr,
-           0LL,
-           v2);
+  return FsRtlInsertPerFileContextWithReserve((volatile signed __int64 *)PerFileContextPointer, Ptr, 0LL, v2);
 }

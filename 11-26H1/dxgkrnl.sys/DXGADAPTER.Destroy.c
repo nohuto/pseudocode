@@ -40,14 +40,14 @@ void __fastcall DXGADAPTER::Destroy(DXGADAPTER *this, struct _DXGK_DISPLAY_SCENA
   DXGGLOBAL *Global; // rax
   ADAPTER_DISPLAY **v9; // rcx
   ADAPTER_RENDER *v10; // rcx
-  void (__fastcall *v11)(_QWORD); // rax
-  void (__fastcall *v12)(_QWORD); // rax
+  void (__fastcall *v11)(_QWORD, struct _DXGK_DISPLAY_SCENARIO_CONTEXT *, __int64); // rax
+  void (__fastcall *v12)(_QWORD, struct _DXGK_DISPLAY_SCENARIO_CONTEXT *, __int64); // rax
   NTSTATUS updated; // eax
   __int64 v14; // rbx
   int v15; // edx
   unsigned int v16; // edx
   DXGSESSIONDATA *SessionDataForSpecifiedSession; // rax
-  __int64 v18; // rcx
+  _DEVICE_OBJECT *v18; // rcx
   unsigned int v19; // edx
   __int64 v20; // r8
   __int64 v21; // rcx
@@ -83,16 +83,16 @@ void __fastcall DXGADAPTER::Destroy(DXGADAPTER *this, struct _DXGK_DISPLAY_SCENA
   {
     ADAPTER_RENDER::Destroy(v10);
   }
-  v11 = (void (__fastcall *)(_QWORD))*((_QWORD *)this + 279);
+  v11 = (void (__fastcall *)(_QWORD, struct _DXGK_DISPLAY_SCENARIO_CONTEXT *, __int64))*((_QWORD *)this + 279);
   if ( v11 )
   {
-    v11(*((_QWORD *)this + 277));
+    v11(*((_QWORD *)this + 277), Buffer, a3);
     memset((char *)this + 2208, 0, 0xB8uLL);
   }
-  v12 = (void (__fastcall *)(_QWORD))*((_QWORD *)this + 303);
+  v12 = (void (__fastcall *)(_QWORD, struct _DXGK_DISPLAY_SCENARIO_CONTEXT *, __int64))*((_QWORD *)this + 303);
   if ( v12 )
   {
-    v12(*((_QWORD *)this + 301));
+    v12(*((_QWORD *)this + 301), Buffer, a3);
     memset((char *)this + 2400, 0, 0x70uLL);
   }
   if ( *((_BYTE *)this + 4920) )
@@ -160,7 +160,7 @@ void __fastcall DXGADAPTER::Destroy(DXGADAPTER *this, struct _DXGK_DISPLAY_SCENA
       *((_DWORD *)this + 61) = -1;
     }
   }
-  v18 = *((_QWORD *)this + 27);
+  v18 = (_DEVICE_OBJECT *)*((_QWORD *)this + 27);
   if ( v18 )
   {
     DpiReportAdapter(v18, (__int64)this);

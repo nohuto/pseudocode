@@ -12,22 +12,22 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
         __int64 **a1,
-        _QWORD *a2)
+        struct IUnknown *a2)
 {
-  _QWORD *v4; // [rsp+48h] [rbp+10h] BYREF
+  struct IUnknown v4; // [rsp+48h] [rbp+10h] BYREF
 
-  v4 = a2;
+  v4.lpVtbl = (IUnknownVtbl *)a2;
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
     a1,
     &v4);
   if ( winrt::impl::consume_Windows_Internal_Shell_TouchKeyboard_ITapInvokeSetting<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>::IsManagedByOrganization((__int64 *)&v4) )
   {
-    *a2 = v4;
+    a2->lpVtbl = v4.lpVtbl;
   }
   else
   {
-    *a2 = 0LL;
+    a2->lpVtbl = 0LL;
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   }
-  return a2;
+  return &a2->lpVtbl;
 }

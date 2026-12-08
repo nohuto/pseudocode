@@ -66,7 +66,7 @@ void __fastcall KiDeliverApc(char a1, __int64 a2, __int64 a3)
   unsigned __int8 v23; // cl
   unsigned __int8 UserApcPendingAll; // si
   struct _LIST_ENTRY *v25; // rcx
-  __int64 (__fastcall *v26)(int, int, int, int, __int64); // rdx
+  __int64 (__fastcall *v26)(__int64, __int64 *, __int64 *, __int64 *, __int64 *); // rdx
   int v27; // r8d
   struct _LIST_ENTRY *v28; // rdx
   struct _LIST_ENTRY *v29; // rax
@@ -341,7 +341,7 @@ LABEL_15:
         {
           v22 = v25 - 1;
           _m_prefetchw(&v25[-1]);
-          v26 = (__int64 (__fastcall *)(int, int, int, int, __int64))v25[1].Flink;
+          v26 = (__int64 (__fastcall *)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))v25[1].Flink;
           if ( v26 == KeSpecialUserApcKernelRoutine )
           {
             break;
@@ -392,7 +392,7 @@ LABEL_95:
           v49 = CurrentThread->ApcState.ApcListHead[1].Flink;
           if ( v49 != (struct _LIST_ENTRY *)&CurrentThread->ApcStateFill[16] )
           {
-            while ( (__int64 (__fastcall *)(int, int, int, int, __int64))v49[1].Flink != KeSpecialUserApcKernelRoutine )
+            while ( (__int64 (__fastcall *)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))v49[1].Flink != KeSpecialUserApcKernelRoutine )
             {
               v49 = v49->Flink;
               if ( v49 == (struct _LIST_ENTRY *)&CurrentThread->ApcStateFill[16] )

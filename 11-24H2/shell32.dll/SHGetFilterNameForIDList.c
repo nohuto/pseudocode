@@ -12,9 +12,9 @@ __int64 __fastcall SHGetFilterNameForIDList(const ITEMIDLIST *a1, _QWORD *a2)
 {
   int v3; // ebp
   __int64 v4; // rbx
-  __int64 *v5; // rdi
+  IUnknown *v5; // rdi
   __int64 v7; // rcx
-  __int64 *v8; // rsi
+  IUnknown *v8; // rsi
   unsigned int v9; // [rsp+48h] [rbp+10h] BYREF
   LPVOID pv; // [rsp+50h] [rbp+18h] BYREF
 
@@ -25,7 +25,7 @@ __int64 __fastcall SHGetFilterNameForIDList(const ITEMIDLIST *a1, _QWORD *a2)
   if ( v3 >= 0 )
   {
     v4 = v9;
-    v5 = (__int64 *)pv;
+    v5 = (IUnknown *)pv;
     if ( v9 )
     {
       v7 = *((_QWORD *)pv + v9 - 1);

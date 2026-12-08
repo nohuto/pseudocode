@@ -20,7 +20,7 @@
  *     ?_Myptr@?$_String_val@U?$_Simple_types@G@std@@@std@@QEBAPEBGXZ
  */
 
-_QWORD *__fastcall std::wstring::wstring(_QWORD *a1)
+_QWORD *__fastcall std::wstring::wstring(RTL_SRWLOCK *a1)
 {
   _QWORD *v2; // rdx
   _QWORD *v3; // rax
@@ -29,5 +29,5 @@ _QWORD *__fastcall std::wstring::wstring(_QWORD *a1)
   std::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>((__int64)a1);
   v3 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v2);
   std::wstring::_Construct<2,unsigned short const *>(a1, v3, *(_QWORD *)(v4 + 16));
-  return a1;
+  return &a1->Ptr;
 }

@@ -521,10 +521,7 @@ LABEL_72:
   {
     goto LABEL_117;
   }
-  anonymous_namespace_::FitRectToWorkArea(
-    &rcSrc1.left,
-    (unsigned int *)&rcSrc2,
-    (*(_BYTE *)(*(_QWORD *)&v8[2].right + 30LL) & 4) != 0);
+  anonymous_namespace_::FitRectToWorkArea(&rcSrc1.left, &rcSrc2, (*(_BYTE *)(*(_QWORD *)&v8[2].right + 30LL) & 4) != 0);
 LABEL_117:
   v69 = *WindowMargins::ExtendRect(&rcDst, v8, (const struct tagWND *)&rcSrc1, (const struct tagRECT *)v83);
   if ( (*(_BYTE *)(*(_QWORD *)&v8[2].right + 30LL) & 4) != 0 )

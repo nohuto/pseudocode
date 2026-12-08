@@ -16,7 +16,7 @@ BOOLEAN __stdcall KeInsertDeviceQueue(PKDEVICE_QUEUE DeviceQueue, PKDEVICE_QUEUE
 {
   BOOLEAN v3; // si
   KSPIN_LOCK *p_Lock; // rcx
-  _QWORD *v6; // rdx
+  struct _KLOCK_ENTRY *v6; // rdx
   BOOLEAN Busy; // al
   struct _LIST_ENTRY *Blink; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
@@ -34,7 +34,7 @@ BOOLEAN __stdcall KeInsertDeviceQueue(PKDEVICE_QUEUE DeviceQueue, PKDEVICE_QUEUE
     LockHandle.LockQueue.Next = 0LL;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_Lock, (__int64)&LockHandle);
+      v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)p_Lock, (__int64)&LockHandle);
       if ( v6 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v6);

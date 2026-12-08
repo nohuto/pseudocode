@@ -31,7 +31,7 @@ __int64 __fastcall MiStoreModifiedWriteComplete(PSLIST_ENTRY ListEntry)
   int v13; // r10d
   __int64 v14; // rax
   _DWORD *SubsectionFromPte; // rax
-  unsigned int v16; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+70h] [rbp+8h] BYREF
 
   Next = ListEntry->Next;
   v3 = *((_DWORD *)&ListEntry->Next + 2);
@@ -56,7 +56,7 @@ __int64 __fastcall MiStoreModifiedWriteComplete(PSLIST_ENTRY ListEntry)
       LOBYTE(v3) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v3);
     }
-    v16 = 0;
+    v16.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
     {
       do

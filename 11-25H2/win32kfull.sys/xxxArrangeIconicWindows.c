@@ -136,7 +136,7 @@ __int64 __fastcall xxxArrangeIconicWindows(const struct tagWND *a1)
   v6 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 21056);
   v7 = *(_DWORD *)(v6 + 2084);
   v9 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v6, v8) + 21056) + 2088LL);
-  InternalGetRealClientRect(a1, (__int64)BugCheckParameter3, 1, 0LL, 1);
+  InternalGetRealClientRect(a1, (tagRECT *)BugCheckParameter3, 1, 0LL, 1);
   v92 = (__int64 *)((char *)v3 + 32);
   v11 = (_QWORD *)((char *)v3 + 32);
   v12 = *((_QWORD *)v3 + 4);
@@ -601,7 +601,7 @@ LABEL_116:
           {
             v75 = W32GetUserSessionState(v73, v72);
             v76 = (int *)GetProp(v74, *(unsigned __int16 *)(v75 + 42534), 1u);
-            Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v74);
+            Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>((RECT *)BugCheckParameter3, v74);
             v79 = *(_QWORD *)(W32GetUserSessionState(v78, v77) + 21056);
             v80 = *(_DWORD *)(v79 + 2128);
             v82 = W32GetUserSessionState(v79, v81);

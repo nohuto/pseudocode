@@ -44,7 +44,7 @@ void __fastcall CImmersiveMonitorManager::_RaiseRotationUiaNotification(CImmersi
       if ( v13 == 1 || v13 == 4 )
       {
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x364Du,
                v3,
                (const unsigned __int16 **)&v15,
@@ -65,7 +65,7 @@ void __fastcall CImmersiveMonitorManager::_RaiseRotationUiaNotification(CImmersi
         }
       }
       else if ( Windows::Internal::ResourceString::FindAndSize(
-                  &_ImageBase,
+                  (HINSTANCE)&_ImageBase,
                   0x364Eu,
                   v3,
                   (const unsigned __int16 **)&v15,

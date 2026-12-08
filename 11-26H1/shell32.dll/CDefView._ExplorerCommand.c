@@ -107,7 +107,7 @@ LABEL_16:
           goto LABEL_16;
         }
         if ( *(_DWORD *)((char *)&unk_1805E5B00 + v5 + 4) != 2
-          || (unsigned int)IListControl_GetItemCount((__int64)punkSite[162].lpVtbl, 1LL) )
+          || (unsigned int)IListControl_GetItemCount(punkSite[162].lpVtbl, 1LL) )
         {
           goto LABEL_14;
         }

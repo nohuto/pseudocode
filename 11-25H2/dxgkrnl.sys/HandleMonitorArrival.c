@@ -93,7 +93,7 @@ __int64 __fastcall HandleMonitorArrival(
   unsigned __int16 v55; // di
   int v56; // eax
   __int64 v57; // r12
-  unsigned int v58; // ebx
+  __int64 v58; // rbx
   char v59; // al
   const struct D3DKMT_PATHMODALITY_DESCRIPTOR *v60; // rax
   __int64 v61; // rdx
@@ -665,7 +665,7 @@ LABEL_95:
           v55 = v54 + 1;
           if ( (unsigned __int16)CCD_TOPOLOGY::Reserve((CCD_TOPOLOGY *)&v126[1], v55) >= v55 )
           {
-            v58 = v55 - 1;
+            LODWORD(v58) = v55 - 1;
             if ( !(_BYTE)v114 )
             {
               v59 = LaptopSpecialCaseFlags;
@@ -693,7 +693,7 @@ LABEL_95:
                 }
                 else
                 {
-                  v58 = ((unsigned __int8)~v59 >> 3) & 1;
+                  LODWORD(v58) = ((unsigned __int8)~v59 >> 3) & 1;
                 }
                 if ( *((_QWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)&v126[1], 0) + 31) )
                 {
@@ -772,7 +772,7 @@ LABEL_95:
                 *(_OWORD *)v73 = v83;
                 *((_OWORD *)v73 + 1) = v84;
                 *((_QWORD *)v73 + 4) = v85;
-                *(_QWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)&v126[1], 1 - v58) = 0xCF00000000000LL;
+                *(_QWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)&v126[1], 1 - (int)v58) = 0xCF00000000000LL;
               }
             }
             v86 = CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)&v126[1], v58);

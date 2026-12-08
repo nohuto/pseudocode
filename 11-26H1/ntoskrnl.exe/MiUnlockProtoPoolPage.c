@@ -83,13 +83,13 @@ __int64 __fastcall MiUnlockProtoPoolPage(__int64 a1, unsigned __int8 a2)
   unsigned __int64 v9; // rdx
   __int64 v10; // rax
   _QWORD *v11; // rax
-  unsigned int v12; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = a2;
   v3 = 0LL;
   if ( a2 == 18 )
   {
-    v12 = 0;
+    v12.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
@@ -174,7 +174,7 @@ __int64 __fastcall MiUnlockProtoPoolPage(__int64 a1, unsigned __int8 a2)
   {
     if ( KiIrqlFlags )
     {
-      result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
     }
     __writecr8(v2);
   }

@@ -17,7 +17,7 @@ __int64 __fastcall winrt::com_ptr<IApplicationViewCollection>::copy_ref(__int64 
   {
     if ( *a1 )
     {
-      result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+      result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
     }
     *a1 = a2;
     if ( a2 )

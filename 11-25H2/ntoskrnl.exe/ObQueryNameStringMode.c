@@ -57,7 +57,7 @@ __int64 __fastcall ObQueryNameStringMode(
   char *v11; // rbx
   __int64 (__fastcall *v12)(struct _FILE_OBJECT *, __int64, UNICODE_STRING *, unsigned int, ULONG *, unsigned __int8); // rax
   int KeyName; // eax
-  PESILO CurrentSilo; // rax
+  _EJOB *CurrentSilo; // rax
   struct _FILE_OBJECT *v16; // rax
   __int64 *v17; // rcx
   void **v18; // rax
@@ -65,7 +65,7 @@ __int64 __fastcall ObQueryNameStringMode(
   unsigned int v20; // edx
   struct _FILE_OBJECT *v21; // rcx
   __int64 *v22; // rcx
-  volatile signed __int64 *v23; // r10
+  signed __int64 *v23; // r10
   char *v24; // rcx
   ULONG_PTR v25; // rcx
   char *v26; // r9
@@ -80,8 +80,8 @@ __int64 __fastcall ObQueryNameStringMode(
   size_t v35; // r8
   char *v36; // rcx
   int v37; // ebx
-  char *v38; // r8
-  char *v39; // rdx
+  __int64 v38; // r8
+  __int64 v39; // rdx
   __int64 v40; // [rsp+28h] [rbp-130h]
   char v41; // [rsp+40h] [rbp-118h]
   char v42; // [rsp+41h] [rbp-117h]
@@ -91,7 +91,7 @@ __int64 __fastcall ObQueryNameStringMode(
   char *v46; // [rsp+50h] [rbp-108h]
   struct _FILE_OBJECT *Object; // [rsp+58h] [rbp-100h]
   signed __int64 *BugCheckParameter2; // [rsp+60h] [rbp-F8h]
-  volatile signed __int64 *BugCheckParameter2a; // [rsp+60h] [rbp-F8h]
+  signed __int64 *BugCheckParameter2a; // [rsp+60h] [rbp-F8h]
   unsigned int v50; // [rsp+68h] [rbp-F0h]
   __int64 *v51; // [rsp+70h] [rbp-E8h]
   __int64 *v52; // [rsp+70h] [rbp-E8h]
@@ -102,7 +102,7 @@ __int64 __fastcall ObQueryNameStringMode(
   struct _FILE_OBJECT *v57; // [rsp+80h] [rbp-D8h]
   struct _FILE_OBJECT *v58; // [rsp+88h] [rbp-D0h]
   struct _LIST_ENTRY **v59; // [rsp+90h] [rbp-C8h]
-  volatile signed __int64 *v60; // [rsp+90h] [rbp-C8h]
+  struct _LIST_ENTRY **v60; // [rsp+90h] [rbp-C8h]
   void **v61; // [rsp+98h] [rbp-C0h]
   struct _KTHREAD *CurrentThread; // [rsp+C8h] [rbp-90h]
   struct _KTHREAD *v63; // [rsp+D8h] [rbp-80h]
@@ -160,7 +160,7 @@ LABEL_10:
     return (unsigned int)v43;
   }
   CurrentSilo = PsGetCurrentSilo();
-  v16 = (struct _FILE_OBJECT *)OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO((__int64)CurrentSilo);
+  v16 = (struct _FILE_OBJECT *)OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(CurrentSilo);
   v58 = v16;
   while ( v11 )
   {
@@ -346,7 +346,7 @@ LABEL_50:
           }
           v46 = v45 - 2;
           *(_WORD *)v46 = 92;
-          v60 = (volatile signed __int64 *)&v57[-1].Event.Header.WaitListHead.Blink;
+          v60 = &v57[-1].Event.Header.WaitListHead.Blink;
           if ( (BYTE2(v57[-1].IrpList.Flink) & 2) != 0 )
           {
             v32 = (__int64)&v57[-1].Event.Header.WaitListHead.Blink
@@ -358,11 +358,11 @@ LABEL_50:
           }
           v65 = KeGetCurrentThread();
           --v65->KernelApcDisable;
-          BugCheckParameter2a = v60 + 2;
+          BugCheckParameter2a = (signed __int64 *)(v60 + 2);
           v33 = KeAbPreAcquire((__int64)(v60 + 2), 0LL);
           v54 = v33;
           v34 = (signed __int64 *)(v60 + 2);
-          if ( _InterlockedCompareExchange64(v60 + 2, 17LL, 0LL) )
+          if ( _InterlockedCompareExchange64((volatile signed __int64 *)v60 + 2, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx(v34, 0, v33, (__int64)v34);
             v33 = v54;
@@ -410,20 +410,20 @@ LABEL_50:
         KeAbPostRelease((ULONG_PTR)v34);
         KeLeaveCriticalRegionThread();
         v27 = v46 - 6;
-        v38 = v46 - 6;
-        v39 = v46 - 6;
+        v38 = (__int64)(v46 - 6);
+        v39 = (__int64)(v46 - 6);
         v26 = (char *)(a2 + 16);
         if ( (unsigned __int64)(v46 - 6) < a2 + 16 )
         {
           v27 = (char *)(a2 + 16);
-          v38 = (char *)(a2 + 16);
-          v39 = (char *)(a2 + 16);
+          v38 = a2 + 16;
+          v39 = a2 + 16;
         }
         *(_DWORD *)v27 = *(_DWORD *)L"...";
         *((_WORD *)v27 + 2) = asc_140B07680[2];
-        if ( v38 == v26 )
+        if ( (char *)v38 == v26 )
         {
-          v27 = v39 + 2;
+          v27 = (char *)(v39 + 2);
         }
       }
 LABEL_89:

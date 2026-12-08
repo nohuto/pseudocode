@@ -16,7 +16,7 @@ char __fastcall KiClearPriorityFloor(__int64 BugCheckParameter1, __int64 *a2, in
   ULONG_PTR v4; // rbp
   unsigned int v8; // edi
   char v9; // al
-  int v10; // eax
+  unsigned int v10; // eax
 
   v4 = a3;
   if ( !a4 )
@@ -51,12 +51,12 @@ char __fastcall KiClearPriorityFloor(__int64 BugCheckParameter1, __int64 *a2, in
   {
     v10 = *(_DWORD *)(BugCheckParameter1 + 856) ^ (1 << v4);
     *(_DWORD *)(BugCheckParameter1 + 856) = v10;
-    if ( v10 < (unsigned int)(1 << v4) && *(char *)(BugCheckParameter1 + 195) <= 31 )
+    if ( v10 < 1 << v4 && *(char *)(BugCheckParameter1 + 195) <= 31 )
     {
-      v10 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
-      if ( v10 < *(char *)(BugCheckParameter1 + 195) )
+      v10 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
+      if ( (int)v10 < *(char *)(BugCheckParameter1 + 195) )
       {
-        LOBYTE(v10) = KiSetPriorityThread(BugCheckParameter1, a2, v10);
+        LOBYTE(v10) = KiSetPriorityThread((PKTHREAD)BugCheckParameter1, a2, v10);
       }
     }
   }

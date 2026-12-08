@@ -30,7 +30,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   int v10; // r14d
   int v11; // r15d
   const char *v12; // r9
-  __int64 *v13; // rax
+  struct IUnknown *v13; // rax
   __int64 v14; // rbx
   signed int v15; // eax
   _QWORD *v16; // rax
@@ -122,7 +122,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   SetWindowCompositionAttribute(*((_QWORD *)this + 5), (__int64)v32);
   SetPropW(*((HWND *)this + 5), L"NonRudeHWND", HANDLE_FLAG_INHERIT);
   SetPropW(*((HWND *)this + 5), L"UIA_WindowPatternEnabled", HANDLE_FLAG_INHERIT);
-  v13 = (__int64 *)winrt::Microsoft::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Microsoft::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v31);
+  v13 = (struct IUnknown *)winrt::Microsoft::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Microsoft::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v31);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v8, v13);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
   v14 = *((_QWORD *)this + 5);
@@ -133,7 +133,9 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   v15 = winrt::Microsoft::UI::s_impl(v14, &v31);
   winrt::check_hresult(&v25, v15, &v27);
   v26 = v31;
-  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(v8, &v26);
+  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(
+    (struct IUnknown *)v8,
+    &v26);
   v16 = winrt::impl::consume_Windows_UI_Internal_Input_IInputSiteStatics<winrt::Windows::UI::Internal::Input::IInputSiteStatics>::GetForCurrentProcess(
           v8,
           &v26);

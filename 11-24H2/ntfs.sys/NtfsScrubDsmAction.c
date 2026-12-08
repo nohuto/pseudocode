@@ -26,7 +26,7 @@ __int64 __fastcall NtfsScrubDsmAction(
   __int64 v17; // rcx
   int v18; // r9d
   const EVENT_DESCRIPTOR *v19; // rdx
-  int Status; // edi
+  NTSTATUS Status; // edi
   unsigned int Information; // r8d
   unsigned int v22; // r8d
   _IRP *v23; // rdx
@@ -69,7 +69,7 @@ __int64 __fastcall NtfsScrubDsmAction(
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
     CurrentStackLocation[-1].MajorFunction = 14;
     v15 = a2->Tail.Overlay.CurrentStackLocation;
-    v15[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v15[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v15[-1].Context = (PVOID)a4;
     v15[-1].Control = 0;
     v15[-1].Control = 64;

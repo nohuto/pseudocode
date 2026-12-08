@@ -36,14 +36,14 @@ __int64 __fastcall XamlLauncher::PublishServices(
   const char *v8; // r9
   __int64 result; // rax
   volatile signed __int32 *v10; // rbx
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   volatile int *v12; // rdx
   __int64 v13; // r8
   __int64 *v14; // rax
   volatile int *v15; // rdx
   __int64 v16; // r8
   __int64 *v17; // rax
-  __int64 *v18; // rax
+  struct IUnknown *v18; // rax
   volatile int *v19; // rdx
   _DWORD *v20; // rax
   __int64 v21; // r8
@@ -52,7 +52,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
   volatile int *v24; // rdx
   __int64 v25; // r8
   __int64 *v26; // rax
-  __int64 *v27; // rax
+  struct IUnknown *v27; // rax
   volatile signed __int32 *v28; // [rsp+30h] [rbp-38h] BYREF
   volatile signed __int32 *v29; // [rsp+38h] [rbp-30h] BYREF
   __int64 v30[5]; // [rsp+40h] [rbp-28h] BYREF
@@ -77,9 +77,9 @@ __int64 __fastcall XamlLauncher::PublishServices(
         Microsoft::WRL::ComPtr<CLauncherTipContextMenu>::InternalAddRef((__int64 *)&v33, v6);
       }
       LODWORD(v32) = 2;
-      v11 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v34,
-                         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v32);
+      v11 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                 (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v34,
+                                 (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v32);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 41, v11);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v34);
       v28 = v4;
@@ -96,7 +96,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
       __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
         (__int64 *)this + 42,
         v14);
-      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v30);
+      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v30);
       if ( v32 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
@@ -115,15 +115,15 @@ __int64 __fastcall XamlLauncher::PublishServices(
       __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
         (__int64 *)this + 44,
         v17);
-      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v30);
+      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v30);
       if ( v32 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
       }
       LODWORD(v32) = 1;
-      v18 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v34,
-                         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v32);
+      v18 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                 (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v34,
+                                 (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v32);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 46, v18);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v34);
       v28 = v4;
@@ -151,7 +151,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
       __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
         (__int64 *)this + 47,
         v23);
-      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v30);
+      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v30);
       if ( v32 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
@@ -170,15 +170,15 @@ __int64 __fastcall XamlLauncher::PublishServices(
       __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
         (__int64 *)this + 49,
         v26);
-      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v30);
+      __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v30);
       if ( v32 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
       }
       LODWORD(v32) = 25;
-      v27 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v34,
-                         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v32);
+      v27 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                 (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v34,
+                                 (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v32);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 51, v27);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v34);
       if ( v10 )

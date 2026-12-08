@@ -14,7 +14,7 @@ __int64 __fastcall DDAMetaData::ProcessDirtyRectAgainstMoveList(DDAMetaData *thi
   unsigned int v3; // r15d
   unsigned int v6; // ebp
   __int64 v7; // rdi
-  int *v8; // rbx
+  struct _D3DKMT_PRESENT_RGNS *v8; // rbx
   struct tagRECT *v9; // rdx
   __int64 v10; // r8
   __int64 v11; // rcx
@@ -27,13 +27,13 @@ __int64 __fastcall DDAMetaData::ProcessDirtyRectAgainstMoveList(DDAMetaData *thi
   {
     return v6;
   }
-  v8 = (int *)(v7 + 8);
+  v8 = (struct _D3DKMT_PRESENT_RGNS *)(v7 + 8);
   while ( 1 )
   {
     if ( !(unsigned int)RectsOverlap(&a2->left, v8, 0LL) )
     {
       v7 += 24LL;
-      v8 += 6;
+      v8 = (struct _D3DKMT_PRESENT_RGNS *)((char *)v8 + 24);
       goto LABEL_7;
     }
     v6 = DDAMetaData::AddToDirtyList(this, v9);

@@ -51,7 +51,7 @@ void __fastcall MiTrimUnusedPageFileRegionsWorker(__int64 a1)
   __int64 v24; // [rsp+B8h] [rbp-48h]
   void (*v25)(__int64, __int64, __int64, __int64, __int64); // [rsp+D0h] [rbp-30h]
   __int64 v26; // [rsp+D8h] [rbp-28h]
-  __int64 (__fastcall *v27)(PRKEVENT); // [rsp+E0h] [rbp-20h]
+  LONG (__fastcall *v27)(PRKEVENT); // [rsp+E0h] [rbp-20h]
   __int128 *p_Object; // [rsp+E8h] [rbp-18h]
   __int16 v29; // [rsp+100h] [rbp+0h]
   char v30; // [rsp+102h] [rbp+2h]
@@ -70,7 +70,7 @@ void __fastcall MiTrimUnusedPageFileRegionsWorker(__int64 a1)
   PageFilePte = MiMakePageFilePte(0);
   if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(a1 + 1096)) )
   {
-    MiLockWsSwapExclusive((__int64)CurrentThread, a1);
+    MiLockWsSwapExclusive(CurrentThread, a1);
     v4 = CurrentThread->SpecialApcDisable++ == -1;
     if ( v4 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
@@ -118,7 +118,7 @@ void __fastcall MiTrimUnusedPageFileRegionsWorker(__int64 a1)
               Status = ZwFsControlFile(
                          *(HANDLE *)(v7 + 192),
                          0LL,
-                         MiIrpCompletionApcRoutine,
+                         (PIO_APC_ROUTINE)MiIrpCompletionApcRoutine,
                          &Object,
                          &IoStatusBlock,
                          0x98208u,
@@ -171,7 +171,7 @@ void __fastcall MiTrimUnusedPageFileRegionsWorker(__int64 a1)
       CurrentThread = (struct _KTHREAD *)QpcTimeStamp;
     }
     --CurrentThread->SpecialApcDisable;
-    MiUnlockWsSwapExclusive((__int64)CurrentThread, a1);
+    MiUnlockWsSwapExclusive(CurrentThread, a1);
     MiContractWsSwapPageFile(a1);
     ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(a1 + 1096));
     *(_QWORD *)(a1 + 1240) = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);

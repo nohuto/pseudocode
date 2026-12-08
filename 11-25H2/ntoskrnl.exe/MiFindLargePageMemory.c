@@ -106,7 +106,7 @@ __int64 __fastcall MiFindLargePageMemory(int *a1, unsigned __int64 *a2)
           }
           if ( !Pool )
           {
-            Pool = (_DWORD *)MiAllocatePool(0x40uLL, 0x28uLL);
+            Pool = MiAllocatePool(0x40uLL, 0x28uLL, 1816948045);
             if ( !Pool )
             {
               goto LABEL_36;

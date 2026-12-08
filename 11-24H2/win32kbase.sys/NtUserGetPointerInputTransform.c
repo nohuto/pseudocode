@@ -14,46 +14,47 @@
 __int64 __fastcall NtUserGetPointerInputTransform(int a1, unsigned int a2, struct tagINPUT_TRANSFORM *a3)
 {
   __int64 v4; // r14
-  int v6; // ebx
+  __int64 v6; // rcx
+  int v7; // ebx
   __int64 CurrentProcessWow64Process; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
   int MiPInputTransform; // eax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
   __int64 UserSessionState; // rax
-  struct tagTHREADINFO *v18; // [rsp+78h] [rbp+20h] BYREF
+  struct tagTHREADINFO *v19; // [rsp+78h] [rbp+20h] BYREF
 
   v4 = a2;
-  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v18, 1LL, (__int64)a3);
-  v6 = 0;
+  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v19, 1LL, (__int64)a3);
+  v7 = 0;
   if ( a1 && !HIWORD(a1) && (unsigned int)(v4 - 1) <= 0x63 && a3 && (a1 != 1 || (_DWORD)v4 == 1) )
   {
-    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
+    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(v6);
     ProbeForWrite(a3, v4 << 6, CurrentProcessWow64Process != 0 ? 1 : 4);
     if ( a1 == 1 )
     {
-      MiPInputTransform = ApiSetGetMiPInputTransform((__int64)v18, (__int64)a3, v10, v11);
+      MiPInputTransform = ApiSetGetMiPInputTransform((__int64)v19, (__int64)a3, v11, v12);
     }
     else
     {
-      UserSessionState = W32GetUserSessionState(v9, v8);
+      UserSessionState = W32GetUserSessionState(v10, v9);
       MiPInputTransform = CTouchProcessor::GetPointerTransform(
                             *(CTouchProcessor **)(UserSessionState + 3256),
-                            v18,
+                            v19,
                             a1,
                             v4,
                             a3);
     }
-    v6 = MiPInputTransform;
+    v7 = MiPInputTransform;
   }
   else
   {
     UserSetLastError(87);
   }
-  UserSessionSwitchLeaveCritWithNonPaged(v14, v13, v15);
-  return v6;
+  UserSessionSwitchLeaveCritWithNonPaged(v15, v14, v16);
+  return v7;
 }

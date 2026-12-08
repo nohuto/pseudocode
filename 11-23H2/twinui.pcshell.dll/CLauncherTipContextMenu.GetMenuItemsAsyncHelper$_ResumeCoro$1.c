@@ -289,7 +289,7 @@ LABEL_10:
                     *(_QWORD *)(v1 + 568) = 0LL;
                     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                                 v1 + 552,
-                                &_ImageBase,
+                                (HINSTANCE)&_ImageBase,
                                 10930LL,
                                 v25) >= 0 )
                     {

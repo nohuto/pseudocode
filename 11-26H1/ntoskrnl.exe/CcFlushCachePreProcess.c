@@ -27,7 +27,7 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
 {
   __int64 *v2; // rax
   char v3; // r15
-  int *v4; // r14
+  struct _IO_STATUS_BLOCK *v4; // r14
   __int64 v5; // r13
   __int64 v6; // rsi
   __int64 v7; // r12
@@ -36,9 +36,9 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
   int v10; // ecx
   int v11; // edx
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v13; // rdx
+  struct _KLOCK_ENTRY *v13; // rdx
   __int64 v14; // rdi
-  _QWORD *v15; // rdx
+  struct _KLOCK_ENTRY *v15; // rdx
   _QWORD *v16; // rcx
   __int64 v17; // rdx
   char v18; // cl
@@ -50,7 +50,7 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
   char v24; // al
   int v26; // eax
   void *v27; // rax
-  int v28; // ecx
+  NTSTATUS Status; // ecx
   _KLOCK_QUEUE_HANDLE v29; // [rsp+40h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-20h] BYREF
   __int64 *v31; // [rsp+C0h] [rbp+48h]
@@ -70,7 +70,7 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
   }
   v2 = *(__int64 **)(a1 + 24);
   v3 = 0;
-  v4 = *(int **)(a1 + 112);
+  v4 = *(struct _IO_STATUS_BLOCK **)(a1 + 112);
   v5 = 0LL;
   v6 = *(unsigned int *)(a1 + 104);
   v7 = 0LL;
@@ -81,13 +81,13 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
   {
     CcSetTelemetryPeriodicTimer(DueTime);
   }
-  *v4 = 0;
+  v4->Status = 0;
   v9 = *(void **)(a1 + 96);
   *(_QWORD *)(a1 + 152) = 0LL;
   if ( v9 == &CcNoDelay )
   {
-    *(_QWORD *)(a1 + 176) = *((_QWORD *)v4 + 1);
-    *v4 = -2147483626;
+    *(_QWORD *)(a1 + 176) = v4->Information;
+    v4->Status = STATUS_VERIFY_REQUIRED;
     *(_BYTE *)(a1 + 132) = 1;
 LABEL_13:
     *(_QWORD *)(a1 + 96) = 0LL;
@@ -105,7 +105,7 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_14:
-  *((_QWORD *)v4 + 1) = 0LL;
+  v4->Information = 0LL;
   KeRcuReadLock();
   v29.LockQueue.Next = 0LL;
   v29.LockQueue.Lock = &CcMasterLock;
@@ -122,7 +122,7 @@ LABEL_14:
   v29.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v29);
+    v13 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v29);
     if ( v13 )
     {
       KxWaitForLockOwnerShip((__int64)&v29, v13);
@@ -144,7 +144,7 @@ LABEL_14:
     LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(v5 + 768);
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v15 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v5 + 768), (__int64)&LockHandle);
+      v15 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v5 + 768), (__int64)&LockHandle);
       if ( v15 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v15);
@@ -215,7 +215,7 @@ LABEL_109:
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
       KeReleaseInStackQueuedSpinLock(&v29);
       KeRcuReadUnlock();
-      *v4 = -1073741740;
+      v4->Status = STATUS_FILE_LOCK_CONFLICT;
       return 0;
     }
     ++*(_DWORD *)(v14 + 4);
@@ -287,24 +287,24 @@ LABEL_93:
     {
       goto LABEL_98;
     }
-    v28 = *v4;
+    Status = v4->Status;
     if ( *(_BYTE *)(a1 + 132) )
     {
-      if ( v28 != -2147483626 )
+      if ( Status != STATUS_VERIFY_REQUIRED )
       {
 LABEL_98:
-        if ( *v4 < 0 )
+        if ( v4->Status < 0 )
         {
-          *(_DWORD *)(a1 + 128) = *v4;
+          *(_DWORD *)(a1 + 128) = v4->Status;
         }
         goto LABEL_49;
       }
     }
-    else if ( v28 )
+    else if ( Status )
     {
       goto LABEL_98;
     }
-    *v4 = v26;
+    v4->Status = v26;
     goto LABEL_98;
   }
 LABEL_49:

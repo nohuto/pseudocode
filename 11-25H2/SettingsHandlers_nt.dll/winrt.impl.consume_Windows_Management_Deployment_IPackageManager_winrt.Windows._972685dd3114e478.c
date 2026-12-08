@@ -15,7 +15,7 @@
 _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
         __int64 **a1,
         _QWORD *a2,
-        _QWORD *a3,
+        RTL_SRWLOCK *a3,
         __int64 *a4)
 {
   __int64 *v4; // rcx
@@ -34,7 +34,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageMa
   v7 = *v4;
   v8 = *a4;
   v12 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, __int64 *))(v7 + 160))(v4, *a3, v8, &v13);
+  v9 = (*(__int64 (__fastcall **)(__int64 *, PVOID, __int64, __int64 *))(v7 + 160))(v4, a3->Ptr, v8, &v13);
   winrt::check_hresult((signed int *)&v14, v9, &v11);
   *a2 = v13;
   return a2;

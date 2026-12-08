@@ -72,8 +72,8 @@ __int64 __fastcall DXGCONTEXT::BltFromVm(
   struct COREDEVICEACCESS *v50; // rbx
   int v51; // eax
   __int64 v52; // rdx
-  RECT v53; // xmm0
-  RECT v54; // xmm1
+  struct tagRECT v53; // xmm0
+  struct tagRECT v54; // xmm1
   struct VIDSCH_SUBMIT_DATA_BASE *v55; // r8
   int v56; // edx
   struct DXGHWQUEUE *v57; // rcx

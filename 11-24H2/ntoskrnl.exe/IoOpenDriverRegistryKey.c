@@ -133,7 +133,7 @@ NTSTATUS IoOpenDriverRegistryKey(
   {
     if ( v18 == 1 )
     {
-      ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v29);
+      ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v29);
       if ( ServiceNameInfo < 0 )
       {
         goto LABEL_22;
@@ -151,7 +151,7 @@ LABEL_21:
     ServiceNameInfo = STATUS_INVALID_PARAMETER;
     goto LABEL_22;
   }
-  ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v29);
+  ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v29);
   if ( ServiceNameInfo < 0 )
   {
     goto LABEL_22;

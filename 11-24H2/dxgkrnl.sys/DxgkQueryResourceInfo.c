@@ -45,9 +45,8 @@ __int64 __fastcall DxgkQueryResourceInfo(_OWORD *a1, __int64 a2, __int64 a3)
   struct DXGDEVICE *v24; // [rsp+70h] [rbp-108h] BYREF
   struct DXGDEVICE *v25; // [rsp+78h] [rbp-100h] BYREF
   char v26; // [rsp+80h] [rbp-F8h]
-  __int128 Destination; // [rsp+88h] [rbp-F0h] BYREF
-  __int128 v28; // [rsp+98h] [rbp-E0h]
-  _BYTE v29[160]; // [rsp+B0h] [rbp-C8h] BYREF
+  struct _D3DKMT_QUERYRESOURCEINFO Destination; // [rsp+88h] [rbp-F0h] BYREF
+  _BYTE v28[160]; // [rsp+B0h] [rbp-C8h] BYREF
 
   v21 = -1;
   v22 = 0LL;
@@ -68,8 +67,7 @@ __int64 __fastcall DxgkQueryResourceInfo(_OWORD *a1, __int64 a2, __int64 a3)
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
   if ( Current )
   {
-    Destination = 0LL;
-    v28 = 0LL;
+    memset(&Destination, 0, sizeof(Destination));
     v5 = a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
@@ -77,21 +75,21 @@ __int64 __fastcall DxgkQueryResourceInfo(_OWORD *a1, __int64 a2, __int64 a3)
     }
     RtlCopyVolatileMemory(&Destination, v5, 0x20uLL);
     v24 = 0LL;
-    DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v20, Destination, Current, &v24);
+    DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v20, Destination.hDevice, Current, &v24);
     v6 = v24;
     if ( v24 )
     {
       v25 = v24;
       v26 = 0;
       DXGDEVICEACCESSLOCKSHARED::Acquire((DXGDEVICEACCESSLOCKSHARED *)&v25);
-      COREDEVICEACCESS::COREDEVICEACCESS((__int64)v29, (__int64)v6, 0, v7, 0);
-      v8 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v29, 0LL);
+      COREDEVICEACCESS::COREDEVICEACCESS((__int64)v28, (__int64)v6, 0, v7, 0);
+      v8 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v28, 0LL);
       v9 = v8;
       if ( v8 < 0 )
       {
         WdLogSingleEntry2(3LL, (__int64)v6, v8);
         WdLogGlobalForLineNumber = 11157;
-        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v29);
+        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v28);
         if ( v25 && v26 )
         {
           ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
@@ -110,10 +108,13 @@ __int64 __fastcall DxgkQueryResourceInfo(_OWORD *a1, __int64 a2, __int64 a3)
       }
       else
       {
-        v10 = DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>((__int64)v6, &Destination, DWORD1(Destination));
+        v10 = DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(
+                (__int64)v6,
+                &Destination,
+                Destination.hGlobalShare);
         if ( v10 < 0 )
         {
-          COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v29);
+          COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v28);
           if ( v25 && v26 )
           {
             ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
@@ -136,9 +137,8 @@ __int64 __fastcall DxgkQueryResourceInfo(_OWORD *a1, __int64 a2, __int64 a3)
           {
             *(_BYTE *)MmUserProbeAddress = 0;
           }
-          *a1 = Destination;
-          a1[1] = v28;
-          COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v29);
+          *(struct _D3DKMT_QUERYRESOURCEINFO *)a1 = Destination;
+          COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v28);
           if ( v25 && v26 )
           {
             ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
@@ -160,14 +160,14 @@ __int64 __fastcall DxgkQueryResourceInfo(_OWORD *a1, __int64 a2, __int64 a3)
         }
       }
     }
-    WdLogSingleEntry2(2LL, (unsigned int)Destination, -1073741811LL);
+    WdLogSingleEntry2(2LL, Destination.hDevice, -1073741811LL);
     WdLogGlobalForLineNumber = 11143;
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Invalid hDevice (0x%I64x) specified, returning 0x%I64x",
-      (unsigned int)Destination,
+      Destination.hDevice,
       -1073741811LL,
       0LL,
       0LL,

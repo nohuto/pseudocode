@@ -11,10 +11,10 @@
 
 void __fastcall CExplorerBrowserHost::Destroy(CExplorerBrowserHost *this)
 {
-  __int64 *v1; // rbx
+  IUnknown *v1; // rbx
   __int64 v2; // rcx
 
-  v1 = (__int64 *)((char *)this + 320);
+  v1 = (IUnknown *)((char *)this + 320);
   v2 = *((_QWORD *)this + 40);
   if ( v2 )
   {

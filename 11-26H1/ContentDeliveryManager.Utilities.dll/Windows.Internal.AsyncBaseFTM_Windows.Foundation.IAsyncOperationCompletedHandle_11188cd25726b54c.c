@@ -34,7 +34,7 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
     v6 = (IAgileReference **)v5;
     if ( a2 )
     {
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v5);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)v5);
       AgileReference = RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_b79a741f_7fb5_50ae_9e99_911201ec3d41, a2, v6);
       if ( AgileReference < 0 )
       {
@@ -46,8 +46,8 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
       v10 = (__int64 *)*v5;
       v11 = 0LL;
       *v5 = 0LL;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v10);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v10);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v11);
       AgileReference = 0;
     }
     Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<HSTRING__ *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceDelegateAssigned(a1);

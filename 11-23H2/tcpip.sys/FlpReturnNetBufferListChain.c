@@ -17,9 +17,9 @@ void __fastcall FlpReturnNetBufferListChain(PNET_BUFFER_LIST NetBufferLists, ULO
   MDL *v12; // rcx
   ULONG v13; // eax
   __int64 v14; // rdx
-  PNET_BUFFER_LIST v15; // rax
+  _NET_BUFFER_LIST *v15; // rax
   MDL *MdlChain; // rcx
-  PNET_BUFFER_LIST *v17; // [rsp+60h] [rbp+8h] BYREF
+  _NET_BUFFER_LIST **v17; // [rsp+60h] [rbp+8h] BYREF
   int v18; // [rsp+70h] [rbp+18h] BYREF
 
   v3 = NetBufferLists->ProtocolReserved[3];
@@ -65,7 +65,7 @@ void __fastcall FlpReturnNetBufferListChain(PNET_BUFFER_LIST NetBufferLists, ULO
     v17 = 0LL;
     do
     {
-      RscLibExUncoalesceNBL((__int64 *)v15, v14, &v17, &v18);
+      RscLibExUncoalesceNBL(v15, v14, &v17, &v18);
       v15 = *v17;
     }
     while ( *v17 );

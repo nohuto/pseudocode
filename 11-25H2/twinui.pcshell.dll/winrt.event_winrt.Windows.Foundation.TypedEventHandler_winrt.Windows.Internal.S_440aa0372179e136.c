@@ -29,39 +29,39 @@
 
 // Hidden C++ exception states: #wind=3
 void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::SnapLayoutEventArgs>>::remove(
-        __int64 a1,
+        RTL_SRWLOCK *a1,
         PVOID a2)
 {
   __int64 v4; // rsi
   RTL_SRWLOCK *v5; // rdi
   __int64 v6; // rcx
-  __int64 v7; // r8
+  PVOID Ptr; // r8
   unsigned int v8; // r15d
   __int64 v9; // rbx
   char v10; // al
   __int64 *v11; // rax
-  __int64 v12; // rcx
+  PVOID v12; // rcx
   PVOID *v13; // r12
   winrt::Windows::Foundation::IUnknown *v14; // rdi
   __int64 *v15; // rax
   PVOID *v16; // [rsp+20h] [rbp-10h] BYREF
-  PVOID v17; // [rsp+28h] [rbp-8h] BYREF
+  RTL_SRWLOCK *v17; // [rsp+28h] [rbp-8h] BYREF
   PVOID v18; // [rsp+70h] [rbp+40h] BYREF
   __int64 v19; // [rsp+80h] [rbp+50h] BYREF
   __int64 v20; // [rsp+88h] [rbp+58h] BYREF
 
   v4 = 0LL;
   v20 = 0LL;
-  v5 = (RTL_SRWLOCK *)(a1 + 16);
-  v17 = (PVOID)(a1 + 16);
-  _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 16));
-  v7 = *(_QWORD *)a1;
-  if ( !*(_QWORD *)a1 )
+  v5 = a1 + 2;
+  v17 = a1 + 2;
+  _Platform_AcquireSRWLockExclusive(a1 + 2);
+  Ptr = a1->Ptr;
+  if ( !a1->Ptr )
   {
     ReleaseSRWLockExclusive_0(v5);
     return;
   }
-  v8 = *(_DWORD *)(v7 + 4) - 1;
+  v8 = *((_DWORD *)Ptr + 1) - 1;
   v9 = 0LL;
   v19 = 0LL;
   LOBYTE(v18) = 0;
@@ -70,14 +70,14 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     v10 = *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
              v6,
              &v18,
-             (PVOID *)(v7 + 8)) == a2;
+             (PVOID *)Ptr + 1) == a2;
 LABEL_16:
     if ( v10 )
     {
-      _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
+      _Platform_AcquireSRWLockExclusive(a1 + 1);
       v15 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,unsigned __int64>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,unsigned __int64>>>>(
               (__int64 *)&v18,
-              (__int64 *)a1,
+              a1,
               &v19);
       winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>>::operator=(
         &v20,
@@ -86,7 +86,7 @@ LABEL_16:
       {
         winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v18);
       }
-      ReleaseSRWLockExclusive_0((PSRWLOCK)(a1 + 8));
+      ReleaseSRWLockExclusive_0(a1 + 1);
       v4 = v20;
       v9 = v19;
     }
@@ -103,9 +103,9 @@ LABEL_16:
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v16);
   }
   v9 = v19;
-  v12 = *(_QWORD *)a1;
-  v13 = (PVOID *)(*(_QWORD *)a1 + 8LL);
-  v16 = (PVOID *)(*(_QWORD *)a1 + 8 * (*(unsigned int *)(*(_QWORD *)a1 + 4LL) + 1LL));
+  v12 = a1->Ptr;
+  v13 = (PVOID *)((char *)a1->Ptr + 8);
+  v16 = (PVOID *)((char *)a1->Ptr + 8 * *((unsigned int *)a1->Ptr + 1) + 8);
   if ( v13 != v16 )
   {
     v10 = (char)v18;
@@ -117,8 +117,8 @@ LABEL_16:
         goto LABEL_12;
       }
       if ( a2 != *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
-                    v12,
-                    &v17,
+                    (__int64)v12,
+                    (PVOID *)&v17,
                     v13) )
       {
         break;
@@ -129,7 +129,7 @@ LABEL_14:
       if ( ++v13 == v16 )
       {
 LABEL_15:
-        v5 = (RTL_SRWLOCK *)(a1 + 16);
+        v5 = a1 + 2;
         goto LABEL_16;
       }
     }

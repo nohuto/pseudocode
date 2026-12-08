@@ -20,7 +20,7 @@ const wchar_t **__fastcall KeyboardHosting::InvocationMethodTracker::RememberInp
   const wchar_t *v8; // rax
   char *v10; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  RTL_SRWLOCK *v12; // [rsp+40h] [rbp+8h] BYREF
+  PSRWLOCK v12; // [rsp+40h] [rbp+8h] BYREF
 
   v7 = KeyboardHosting::InvocationMethodTracker::RememberInputAppRequestedShowInternal((__int64)SRWLock, a3, a4, a5);
   AcquireSRWLockExclusive(SRWLock);

@@ -27,7 +27,7 @@ void __fastcall CComposition::RemoveVisualTree(CComposition *this, const struct 
                (__int64)(*((_QWORD *)this + 75) - *((_QWORD *)this + 74)) >> 3);
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           v6,
-          (__int64)a2);
+          (struct ID3D11Texture2D *)a2);
       }
       else
       {

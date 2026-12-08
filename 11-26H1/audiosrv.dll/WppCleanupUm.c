@@ -8,24 +8,24 @@
 
 __int64 WppCleanupUm()
 {
-  _QWORD *v0; // rbx
-  __int64 v1; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v0; // rbx
+  __int64 UmRegistrationHandle; // rcx
   __int64 result; // rax
 
   v0 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     while ( v0 )
     {
-      v1 = v0[1];
-      if ( v1 )
+      UmRegistrationHandle = v0->UmRegistrationHandle;
+      if ( UmRegistrationHandle )
       {
-        result = EtwUnregisterTraceGuids(v1);
-        v0[1] = 0LL;
+        result = EtwUnregisterTraceGuids(UmRegistrationHandle);
+        v0->UmRegistrationHandle = 0LL;
       }
-      v0 = (_QWORD *)*v0;
+      v0 = v0->Next;
     }
-    WPP_GLOBAL_Control = &WPP_GLOBAL_Control;
+    WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control;
   }
   return result;
 }

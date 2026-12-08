@@ -292,7 +292,7 @@ LABEL_44:
       {
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v10 + 352), 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v10 + 352);
+          ExfReleasePushLockShared((signed __int64 *)(v10 + 352));
         }
         KeAbPostRelease(v10 + 352);
       }

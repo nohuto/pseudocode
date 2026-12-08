@@ -140,26 +140,18 @@ LABEL_12:
               v10 = 0LL;
               v24[1] = 0LL;
               CImmersiveMode::_HandleDesktopVisibilityChange(this, a2, v20 != 0, 1);
-              if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0 )
+              if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
               {
                 LODWORD(v24[0]) = 0;
                 v25 = 0LL;
                 if ( ((int (__fastcall *)(IUnknown *, __int128 *))a2->lpVtbl[3].QueryInterface)(a2, &v25) >= 0
                   && ((int (__fastcall *)(IUnknown *, _QWORD *))a2->lpVtbl[1].QueryInterface)(a2, v24) >= 0
-                  && (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-                  && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+                  && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+                  && WPP_GLOBAL_Control->Level >= 4u )
                 {
                   LODWORD(v19) = DWORD2(v25);
                   LODWORD(v18) = DWORD1(v25);
-                  WPP_SF_ddddd(
-                    *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-                    v13,
-                    v14,
-                    v25,
-                    v18,
-                    v19,
-                    HIDWORD(v25),
-                    LODWORD(v24[0]));
+                  WPP_SF_ddddd(WPP_GLOBAL_Control->Logger, v13, v14, v25, v18, v19, HIDWORD(v25), LODWORD(v24[0]));
                 }
               }
             }

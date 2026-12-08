@@ -7,29 +7,29 @@
  *     IopQueueIrpToFileObject
  */
 
-char __fastcall IopIsIosbInLockedRange(__int64 a1, __int64 a2)
+char __fastcall IopIsIosbInLockedRange(struct _FILE_OBJECT *a1, PIRP a2)
 {
-  __int64 v2; // rbx
+  _QWORD *FileObjectExtension; // rbx
   __int64 v5; // rbx
   char result; // al
-  unsigned __int64 v7; // rax
+  PIO_STATUS_BLOCK UserIosb; // rax
 
-  v2 = *(_QWORD *)(a1 + 208);
-  if ( v2 )
+  FileObjectExtension = a1->FileObjectExtension;
+  if ( FileObjectExtension )
   {
-    v5 = *(_QWORD *)(v2 + 24);
+    v5 = FileObjectExtension[3];
     if ( v5 )
     {
       while ( v5 )
       {
-        v7 = *(_QWORD *)(a2 + 72);
-        if ( v7 >= *(_QWORD *)v5
-          && v7 + 16 <= *(_QWORD *)(v5 + 8)
+        UserIosb = a2->UserIosb;
+        if ( (unsigned __int64)UserIosb >= *(_QWORD *)v5
+          && (unsigned __int64)&UserIosb[1] <= *(_QWORD *)(v5 + 8)
           && *(_KPROCESS **)(v5 + 32) == KeGetCurrentThread()->ApcState.Process
           && IopQueueIrpToFileObject(a2, a1, 0) )
         {
           result = 1;
-          *(_QWORD *)(a2 + 72) += *(_QWORD *)(v5 + 24) - *(_QWORD *)v5;
+          a2->UserIosb = (PIO_STATUS_BLOCK)((char *)a2->UserIosb + *(_QWORD *)(v5 + 24) - *(_QWORD *)v5);
           return result;
         }
         v5 = *(_QWORD *)(v5 + 40);

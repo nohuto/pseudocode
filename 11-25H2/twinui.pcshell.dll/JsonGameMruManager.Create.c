@@ -26,7 +26,7 @@ __int64 *__fastcall JsonGameMruManager::Create(__int64 *a1, _QWORD *a2)
 {
   __int64 v3; // rcx
   const unsigned __int16 *v4; // r8
-  _QWORD *v5; // rdx
+  _RTL_CRITICAL_SECTION *v5; // rdx
   __int64 *v6; // rcx
   __int64 v7; // rdx
   __int64 v8; // r8
@@ -51,17 +51,16 @@ __int64 *__fastcall JsonGameMruManager::Create(__int64 *a1, _QWORD *a2)
   void *v28[2]; // [rsp+B0h] [rbp-98h] BYREF
   unsigned int v29; // [rsp+C0h] [rbp-88h]
   unsigned __int64 v30; // [rsp+C8h] [rbp-80h]
-  void *v31[4]; // [rsp+D0h] [rbp-78h] BYREF
-  void *v32[4]; // [rsp+F0h] [rbp-58h] BYREF
-  void *v33[4]; // [rsp+110h] [rbp-38h] BYREF
+  _RTL_CRITICAL_SECTION v31; // [rsp+D0h] [rbp-78h] BYREF
+  void *v32[4]; // [rsp+110h] [rbp-38h] BYREF
 
   v23 = a1;
   v3 = a2[1];
   *(_QWORD *)&v19 = *a2;
   *((_QWORD *)&v19 + 1) = v3;
   std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>(v27, &v19);
-  v5 = std::filesystem::path::parent_path((std::filesystem *)v27, v33, v4);
-  std::wstring::wstring((__int64)v28, (__int64)v5);
+  v5 = (_RTL_CRITICAL_SECTION *)std::filesystem::path::parent_path((std::filesystem *)v27, v32, v4);
+  std::wstring::wstring((__int64)v28, v5);
   v6 = (__int64 *)v28;
   if ( v30 > 7 )
   {
@@ -118,7 +117,7 @@ __int64 *__fastcall JsonGameMruManager::Create(__int64 *a1, _QWORD *a2)
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v18);
   }
   std::wstring::_Tidy_deallocate(v28);
-  std::wstring::_Tidy_deallocate(v33);
+  std::wstring::_Tidy_deallocate(v32);
   v12 = (std::filesystem *)v27;
   if ( v27[3] > (std::filesystem *)7 )
   {
@@ -127,14 +126,14 @@ __int64 *__fastcall JsonGameMruManager::Create(__int64 *a1, _QWORD *a2)
   *(_QWORD *)&v22 = std::filesystem::_Find_filename(v12, (char *)v12 + 2 * (__int64)v27[2], v11);
   *((_QWORD *)&v22 + 1) = (v13 - (__int64)v22) >> 1;
   v19 = v22;
-  std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>(v31, &v19);
-  std::wstring::wstring((__int64)v32, (__int64)v31);
-  std::wstring::_Tidy_deallocate(v31);
+  std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>(&v31, &v19);
+  std::wstring::wstring((__int64)&v31.SpinCount, &v31);
+  std::wstring::_Tidy_deallocate((void **)&v31.DebugInfo);
   v14 = operator new(80LL, (const struct std::nothrow_t *)&std::nothrow);
   *(_QWORD *)&v22 = v14;
   if ( v14 )
   {
-    v15 = (void **)std::wstring::wstring((__int64)v31, (__int64)v32);
+    v15 = (void **)std::wstring::wstring((__int64)&v31, (_RTL_CRITICAL_SECTION *)&v31.SpinCount);
     *(_QWORD *)&v19 = v20;
     winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)&v19);
     v16 = JsonGameMruManager::JsonGameMruManager(
@@ -147,7 +146,7 @@ __int64 *__fastcall JsonGameMruManager::Create(__int64 *a1, _QWORD *a2)
     v16 = 0LL;
   }
   *a1 = v16;
-  std::wstring::_Tidy_deallocate(v32);
+  std::wstring::_Tidy_deallocate((void **)&v31.SpinCount);
   if ( v20 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);

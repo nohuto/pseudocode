@@ -75,10 +75,10 @@ void __fastcall IppSendError(char a1, __int64 a2, __int64 a3, char a4, char a5, 
   __int64 v48; // r8
   char v49; // al
   int InterfaceScopeZoneInline; // eax
-  int v51; // ebx
-  volatile signed __int64 v52; // rdi
+  unsigned __int8 *v51; // rbx
+  _QWORD *v52; // rdi
   int v53; // r8d
-  int v54; // r14d
+  unsigned int v54; // r14d
   KIRQL v55; // si
   int NextHopAndSourceAtDpc; // ebx
   int v57; // esi
@@ -412,20 +412,20 @@ LABEL_116:
     v94 = 0;
     v49 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(*v14 + 40) + 168LL))(v105[18]);
     InterfaceScopeZoneInline = IppGetInterfaceScopeZoneInline((unsigned int *)v14, v49 & 0xF);
-    v51 = v105[18];
-    v52 = *v14;
+    v51 = (unsigned __int8 *)v105[18];
+    v52 = (_QWORD *)*v14;
     v54 = v53 | InterfaceScopeZoneInline & 0xFFFFFFF;
     v55 = KfRaiseIrql(2u);
     NextHopAndSourceAtDpc = IppFindNextHopAndSourceAtDpc(
                               v52,
-                              (_DWORD)v14,
+                              (__int64)v14,
                               v51,
                               v54,
                               v96,
-                              (__int64)&v99,
+                              &v99,
                               (__int64)&v100,
                               0LL,
-                              (__int64)&v94);
+                              &v94);
     KeLowerIrql(v55);
     if ( NextHopAndSourceAtDpc < 0 )
     {

@@ -91,9 +91,9 @@ BOOLEAN RtlDispatchException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT Context
   if ( (NtCurrentPeb()->NtGlobalFlag & 0x800000) != 0 )
   {
     BYTE1(v37) = 1;
-    RtlpLogExceptionDispatch((__int64)ExceptionRecord, ContextRecord);
+    RtlpLogExceptionDispatch(ExceptionRecord, ContextRecord);
   }
-  if ( (unsigned __int8)RtlpCallVectoredHandlers((__int64)ExceptionRecord, (__int128 *)ContextRecord, 0) )
+  if ( (unsigned __int8)RtlpCallVectoredHandlers(ExceptionRecord, (__int128 *)ContextRecord, 0) )
   {
     LOBYTE(v2) = 1;
   }
@@ -105,7 +105,7 @@ BOOLEAN RtlDispatchException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT Context
     if ( RtlpGetStackLimits(&v42, (void **)&v43) )
     {
       RtlpSanitizeContext(ContextRecord);
-      v7 = ((unsigned __int64)qword_1801E04F8 >> 60) & 3;
+      v7 = (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3;
       if ( v7 == 1 )
       {
         v2 = 2048LL;
@@ -206,7 +206,7 @@ LABEL_30:
         v52 = v24;
         if ( BYTE1(v37) )
         {
-          v33 = RtlpLogExceptionHandler((__int64)ExceptionRecord, &v37, Rip, (__int64)v22);
+          v33 = RtlpLogExceptionHandler(ExceptionRecord, &v37, Rip, (__int64)v22);
           v21 = EstablisherFrame;
           v26 = v33;
         }
@@ -252,7 +252,7 @@ LABEL_30:
         v21 = v47;
         v40 = v32;
         EstablisherFrame = v47;
-        if ( (((unsigned __int64)qword_1801E04F8 >> 12) & 3) == 1 )
+        if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 12) & 3) == 1 )
         {
           v34 = RtlLookupFunctionEntry(Rip, &ImageBase, *((PUNWIND_HISTORY_TABLE *)&v37 + 1));
           v20 = v34;
@@ -289,6 +289,6 @@ LABEL_36:
       ExceptionRecord->ExceptionFlags = v6;
     }
   }
-  RtlpCallVectoredHandlers((__int64)ExceptionRecord, (__int128 *)ContextRecord, 1u);
+  RtlpCallVectoredHandlers(ExceptionRecord, (__int128 *)ContextRecord, 1u);
   return v2;
 }

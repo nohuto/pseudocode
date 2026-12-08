@@ -21,7 +21,7 @@ NTSTATUS __fastcall xxxSetCsrssThreadDesktop(_DWORD *Object, PVOID *a2)
   void *v7; // rcx
   HANDLE *v8; // rsi
   int v9; // eax
-  int v10; // ebx
+  NTSTATUS v10; // ebx
   _DWORD *v11; // rax
   struct tagMSG v12; // [rsp+40h] [rbp-38h] BYREF
 

@@ -19,7 +19,7 @@
 
 __int64 __fastcall WindowsInternal::TextInputSettings::SettingsManager::CreateAppContainerAccessibleRegistryKey(
         LPCWSTR lpSubKey,
-        wchar_t *a2,
+        const wchar_t *a2,
         HKEY *a3)
 {
   HKEY *v5; // rax

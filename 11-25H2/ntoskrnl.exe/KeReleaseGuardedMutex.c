@@ -246,11 +246,10 @@ void __stdcall KeReleaseGuardedMutex(PKGUARDED_MUTEX Mutex)
   char v20; // cl
   struct _SINGLE_LIST_ENTRY *Next; // rcx
   struct _KPRCB *v22; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v24; // eax
-  __int64 v25; // rdx
-  unsigned __int32 v26; // ett
-  __int64 v27; // [rsp+78h] [rbp+10h] BYREF
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v24; // eax
+  signed __int32 v25; // ett
+  __int64 v26; // [rsp+78h] [rbp+10h] BYREF
 
   OldIrql_low = LOBYTE(Mutex->OldIrql);
   Mutex->Owner = 0LL;
@@ -259,7 +258,7 @@ void __stdcall KeReleaseGuardedMutex(PKGUARDED_MUTEX Mutex)
   {
     goto LABEL_17;
   }
-  v27 = 0LL;
+  v26 = 0LL;
   do
   {
     v4 = -1;
@@ -303,7 +302,7 @@ void __stdcall KeReleaseGuardedMutex(PKGUARDED_MUTEX Mutex)
     switch ( v20 )
     {
       case 1:
-        if ( (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v12, *(unsigned __int16 *)(v12 + 18), &v27) )
+        if ( (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v12, *(unsigned __int16 *)(v12 + 18), &v26) )
         {
           goto LABEL_14;
         }
@@ -323,7 +322,7 @@ LABEL_14:
         KeInsertQueueDpc(*(PRKDPC *)(v12 + 24), &Mutex->Event, (PVOID)v12);
         break;
       default:
-        KiTryUnwaitThread((__int64)CurrentPrcb, v12, 256LL, 0LL);
+        KiTryUnwaitThread(CurrentPrcb, v12, 256LL, 0LL);
         break;
     }
   }
@@ -337,11 +336,11 @@ LABEL_15:
       KeAbPreWakeupThread((__int64)&Next[-27], (__int64)Mutex);
     }
   }
-  KiExitDispatcher(CurrentPrcb, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 1, CurrentIrql);
 LABEL_17:
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)OldIrql_low);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), OldIrql_low);
   }
   __writecr8(OldIrql_low);
   CurrentThread = KeGetCurrentThread();
@@ -354,7 +353,7 @@ LABEL_17:
     if ( (v19 & 0x7FFFFFFFFFFFFFFCLL) == ((unsigned __int64)Mutex & 0x7FFFFFFFFFFFFFFCLL) && v18[26] && (v19 & 1) == 0 )
     {
       v18[26] = 0;
-      KiAbEntryFreeAndEnableInterrupts(v18 + 16, CurrentThread, Mutex, 1LL, 0LL);
+      KiAbEntryFreeAndEnableInterrupts((__int64)(v18 + 16), (__int64)CurrentThread, (__int64)Mutex, 1, 0LL);
       return;
     }
   }
@@ -363,7 +362,7 @@ LABEL_17:
     KeBugCheckEx(0x162u, (ULONG_PTR)CurrentThread, (ULONG_PTR)Mutex, 0LL, 0LL);
   }
   v22 = KeGetCurrentPrcb();
-  SchedulerAssist = (unsigned __int32 *)v22->SchedulerAssist;
+  SchedulerAssist = (signed __int32 *)v22->SchedulerAssist;
   if ( SchedulerAssist )
   {
     _m_prefetchw(SchedulerAssist);
@@ -371,14 +370,12 @@ LABEL_17:
     do
     {
       v25 = v24;
-      LODWORD(v25) = v24 & 0xFFDFFFFF;
-      v26 = v24;
-      v24 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v24 & 0xFFDFFFFF, v24);
+      v24 = _InterlockedCompareExchange(SchedulerAssist, v24 & 0xFFDFFFFF, v24);
     }
-    while ( v26 != v24 );
+    while ( v25 != v24 );
     if ( (v24 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v22, v25, SchedulerAssist);
+      KiRemoveSystemWorkPriorityKick((__int64)v22);
     }
   }
   _enable();

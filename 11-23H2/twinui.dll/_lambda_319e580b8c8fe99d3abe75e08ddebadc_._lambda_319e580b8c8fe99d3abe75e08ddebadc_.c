@@ -14,7 +14,7 @@ __int64 __fastcall _lambda_319e580b8c8fe99d3abe75e08ddebadc_::_lambda_319e580b8c
         __int64 a1,
         __int64 a2,
         _QWORD *a3,
-        _QWORD *a4)
+        _EVENT_DATA_DESCRIPTOR *a4)
 {
   *(_QWORD *)a1 = *(_QWORD *)a2;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)a1);
@@ -22,6 +22,6 @@ __int64 __fastcall _lambda_319e580b8c8fe99d3abe75e08ddebadc_::_lambda_319e580b8c
   *(_DWORD *)(a1 + 16) = *(_DWORD *)(a2 + 16);
   *(_QWORD *)(a1 + 24) = *a3;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 24));
-  *(_QWORD *)(a1 + 32) = *a4;
+  *(_QWORD *)(a1 + 32) = a4->Ptr;
   return a1;
 }

@@ -20,8 +20,8 @@ __int64 __fastcall GetViewId(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 
   __int64 *v5; // rax
   int v6; // eax
   unsigned int v7; // ebx
-  __int64 v8; // rbx
-  __int64 (__fastcall *v9)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v9)(IUnknownVtbl *, __int64 *); // rdi
   int v10; // eax
   __int64 v11; // rbx
   __int64 (__fastcall *v12)(__int64, void **); // rdi
@@ -31,10 +31,10 @@ __int64 __fastcall GetViewId(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
   __int64 v18; // [rsp+40h] [rbp+20h] BYREF
   void *v19; // [rsp+48h] [rbp+28h] BYREF
-  __int64 v20; // [rsp+50h] [rbp+30h] BYREF
+  struct IUnknown v20; // [rsp+50h] [rbp+30h] BYREF
 
   *a2 = 0LL;
-  v20 = 0LL;
+  v20.lpVtbl = 0LL;
   v4 = **a1;
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v20);
   v6 = v4(a1, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v5);
@@ -42,10 +42,10 @@ __int64 __fastcall GetViewId(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 
   if ( v6 >= 0 )
   {
     v18 = 0LL;
-    v8 = v20;
-    v9 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v20 + 24LL);
+    lpVtbl = v20.lpVtbl;
+    v9 = (__int64 (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v20.lpVtbl->QueryInterface + 3);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
-    v10 = v9(v8, &v18);
+    v10 = v9(lpVtbl, &v18);
     v7 = v10;
     if ( v10 >= 0 )
     {
@@ -91,6 +91,6 @@ __int64 __fastcall GetViewId(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 
       (const char *)(unsigned int)v6);
   }
 LABEL_9:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
   return v7;
 }

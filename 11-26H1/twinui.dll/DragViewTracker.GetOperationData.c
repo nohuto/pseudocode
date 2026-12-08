@@ -17,7 +17,7 @@ __int64 __fastcall DragViewTracker::GetOperationData(
         struct _GUID *a2,
         struct IImmersiveApplication **a3)
 {
-  DragViewTracker *v4; // rbx
+  RTL_SRWLOCK *v4; // rbx
   unsigned int v5; // esi
   _QWORD *v7; // rcx
   _QWORD *v8; // rax
@@ -30,11 +30,11 @@ __int64 __fastcall DragViewTracker::GetOperationData(
   RTL_SRWLOCK *v16; // [rsp+60h] [rbp+18h] BYREF
   __int64 v17; // [rsp+68h] [rbp+20h] BYREF
 
-  v4 = (DragViewTracker *)this;
+  v4 = this;
   v5 = 0;
   *a3 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v16, this + 9);
-  v4 = (DragViewTracker *)((char *)v4 + 48);
+  v4 += 6;
   std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
     (__int64)v4,
     &v17);

@@ -12,7 +12,7 @@
 __int64 __fastcall SmcProcessStoreCreateRequest(unsigned __int64 a1, int a2, char a3)
 {
   int v4; // ebx
-  __int64 v5; // rcx
+  unsigned __int64 v5; // rcx
   __int64 v7; // [rsp+30h] [rbp-48h]
   __int128 v8; // [rsp+38h] [rbp-40h] BYREF
   __int128 v9; // [rsp+48h] [rbp-30h]

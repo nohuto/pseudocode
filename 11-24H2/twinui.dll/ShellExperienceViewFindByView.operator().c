@@ -17,11 +17,11 @@ char __fastcall ShellExperienceViewFindByView::operator()(
 {
   __int64 (__fastcall ***v2)(__int64, GUID *, __int64 *); // rdi
   char v3; // bl
-  __int64 (__fastcall ***v4)(__int64, GUID *, __int64 *); // rcx
-  __int64 (__fastcall **v5)(__int64, GUID *, __int64 *); // rax
-  __int64 (__fastcall *v6)(__int64, GUID *, __int64 *); // rax
+  struct IUnknown *v4; // rcx
+  __int64 (__fastcall **lpVtbl)(struct IUnknown *, GUID *, __int64 *); // rax
+  __int64 (__fastcall *v6)(struct IUnknown *, GUID *, __int64 *); // rax
   int v7; // eax
-  __int64 (__fastcall *v8)(__int64, GUID *, __int64 *); // rax
+  __int64 (__fastcall *v8)(struct IUnknown *, GUID *, __int64 *); // rax
   int v9; // eax
   int v10; // edi
   __int64 v12; // [rsp+40h] [rbp+20h] BYREF
@@ -29,17 +29,17 @@ char __fastcall ShellExperienceViewFindByView::operator()(
 
   v2 = *a1;
   v3 = 0;
-  v4 = *a2;
+  v4 = (struct IUnknown *)*a2;
   if ( *a2 && v2 )
   {
-    if ( v4 == v2 )
+    if ( v4 == (struct IUnknown *)v2 )
     {
       return 1;
     }
-    v5 = *v4;
+    lpVtbl = (__int64 (__fastcall **)(struct IUnknown *, GUID *, __int64 *))v4->lpVtbl;
     v13 = 0LL;
     v12 = 0LL;
-    v6 = *v5;
+    v6 = *lpVtbl;
     if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
     {
       v7 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -49,16 +49,16 @@ char __fastcall ShellExperienceViewFindByView::operator()(
     }
     else
     {
-      v7 = (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
+      v7 = v6 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
          ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-             (__int64)v4,
+             v4,
              &GUID_00000000_0000_0000_c000_000000000046,
              &v13)
-         : v6((__int64)v4, &GUID_00000000_0000_0000_c000_000000000046, &v13);
+         : v6(v4, &GUID_00000000_0000_0000_c000_000000000046, &v13);
     }
     if ( v7 >= 0 )
     {
-      v8 = **v2;
+      v8 = (__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))**v2;
       if ( (char *)v8 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
       {
         v9 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -68,12 +68,12 @@ char __fastcall ShellExperienceViewFindByView::operator()(
       }
       else
       {
-        v9 = (char *)v8 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
+        v9 = v8 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
            ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-               (__int64)v2,
+               (struct IUnknown *)v2,
                &GUID_00000000_0000_0000_c000_000000000046,
                &v12)
-           : v8((__int64)v2, &GUID_00000000_0000_0000_c000_000000000046, &v12);
+           : v8((struct IUnknown *)v2, &GUID_00000000_0000_0000_c000_000000000046, &v12);
       }
       v10 = v9;
       if ( v9 >= 0 )

@@ -182,7 +182,7 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::PageInAllocation(
       {
         if ( !i )
         {
-          VIDMM_GLOBAL::FlushPagingBufferInternal(v20, *(unsigned __int16 *)(a1 + 56), 0, 0LL, 0LL, 0, 0);
+          VIDMM_GLOBAL::FlushPagingBufferInternal(v20, *(unsigned __int16 *)(a1 + 56), 0LL, 0LL, 0LL, 0, 0);
         }
         v21 = *(_QWORD **)(a1 + 1704);
         while ( 1 )
@@ -377,7 +377,7 @@ LABEL_40:
     i = v56;
     goto LABEL_40;
   }
-  VIDMM_GLOBAL::FlushPagingBufferInternal(*(VIDMM_GLOBAL **)(a1 + 48), v11[3] & 0x3F, 0, 0LL, 0LL, 0, 0);
+  VIDMM_GLOBAL::FlushPagingBufferInternal(*(VIDMM_GLOBAL **)(a1 + 48), v11[3] & 0x3F, 0LL, 0LL, 0LL, 0, 0);
   v11[42] = 0LL;
   LODWORD(v25) = 0;
   ExReleasePushLockExclusiveEx((PULONG_PTR)v11 + 41, 0);

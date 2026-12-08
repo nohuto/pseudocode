@@ -38,7 +38,7 @@ void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, int a2)
     *((_DWORD *)a1 + 172) &= ~(1 << (a2 + 1));
     if ( *((_QWORD *)a1 + 61) )
     {
-      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process((unsigned int)(a2 + 1));
       if ( CurrentProcessWin32Process )
       {
         CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);

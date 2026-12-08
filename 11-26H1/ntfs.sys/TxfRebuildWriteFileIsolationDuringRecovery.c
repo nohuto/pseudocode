@@ -90,7 +90,7 @@ __int64 __fastcall TxfRebuildWriteFileIsolationDuringRecovery(_QWORD *a1, __int6
   {
     v11 = (__m128i *)RtlEnumerateGenericTableLikeADirectory(
                        (PRTL_AVL_TABLE)(v9 + 152),
-                       TxfMatchPageRange,
+                       (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                        a4,
                        i,
                        &RestartKey,

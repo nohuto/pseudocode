@@ -26,7 +26,7 @@ __int64 __fastcall CUndoManager::DiscardFrom(CUndoManager *this, struct IOleUndo
   }
   if ( a2 )
   {
-    SafeRelease<IViewSettings>((__int64 *)this + 27);
+    SafeRelease<IViewSettings>((IUnknown *)this + 27);
     if ( v3 == -2147024809 )
     {
       v3 = CCommonParentUndoUnit::DiscardFrom((int **)this + 2, a2);
@@ -40,7 +40,7 @@ __int64 __fastcall CUndoManager::DiscardFrom(CUndoManager *this, struct IOleUndo
   {
     if ( *((_QWORD *)this + 25) )
     {
-      SafeRelease<IViewSettings>((__int64 *)this + 27);
+      SafeRelease<IViewSettings>((IUnknown *)this + 27);
     }
     CCommonParentUndoUnit::DiscardFrom((int **)this + 2, 0LL);
     CCommonParentUndoUnit::DiscardFrom((int **)this + 13, 0LL);

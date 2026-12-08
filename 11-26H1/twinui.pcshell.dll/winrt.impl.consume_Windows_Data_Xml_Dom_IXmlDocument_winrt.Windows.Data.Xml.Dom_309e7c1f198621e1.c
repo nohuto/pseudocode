@@ -10,11 +10,11 @@
  */
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-        __int64 *a1,
+        struct IUnknown *a1,
         _QWORD *a2,
         _QWORD *a3)
 {
-  __int64 v3; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v5; // eax
   _QWORD *result; // rax
   signed int v7; // [rsp+24h] [rbp-34h] BYREF
@@ -23,11 +23,11 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt:
   _QWORD *v10; // [rsp+40h] [rbp-18h] BYREF
 
   v10 = a2;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v10 = 0LL;
   v8 = 0;
   v9 = 0LL;
-  v5 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD **))(*(_QWORD *)v3 + 72LL))(v3, *a3, &v10);
+  v5 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD, _QWORD **))lpVtbl->QueryInterface + 9))(lpVtbl, *a3, &v10);
   winrt::check_hresult(&v7, v5, &v8);
   result = a2;
   *a2 = v10;

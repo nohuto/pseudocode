@@ -45,7 +45,7 @@ __int64 __fastcall CVirtualDesktopBarElement::RuntimeClassInitialize(
   __int64 v22; // rdx
   struct ISwitchThumbnailFactory *v23; // rdi
   struct IObservableObjectArray *v24; // rbx
-  __int64 (__fastcall *v25)(struct ISwitchThumbnailFactory *, __int64, __int64, GUID *, char *); // rsi
+  __int64 (__fastcall *v25)(struct IVirtualDesktopElementFactory *, __int64, __int64, GUID *, char *); // rsi
   int v26; // eax
   unsigned int v27; // esi
   int v28; // eax
@@ -59,7 +59,7 @@ __int64 __fastcall CVirtualDesktopBarElement::RuntimeClassInitialize(
   __int64 v36; // [rsp+38h] [rbp-81h]
   __int64 v37; // [rsp+50h] [rbp-69h] BYREF
   __int64 (__fastcall ***v38)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp-61h] BYREF
-  struct ISwitchThumbnailFactory *v39; // [rsp+60h] [rbp-59h] BYREF
+  struct IVirtualDesktopElementFactory *v39; // [rsp+60h] [rbp-59h] BYREF
   struct ISwitchThumbnailFactory *v40; // [rsp+68h] [rbp-51h] BYREF
   int v41[2]; // [rsp+70h] [rbp-49h] BYREF
   struct IObservableObjectArray *v42[2]; // [rsp+78h] [rbp-41h] BYREF
@@ -176,7 +176,7 @@ LABEL_5:
                                             (__int64)this);
   v42[1] = v24;
   v43 = 1;
-  v25 = *(__int64 (__fastcall **)(struct ISwitchThumbnailFactory *, __int64, __int64, GUID *, char *))(*(_QWORD *)v39 + 40LL);
+  v25 = *(__int64 (__fastcall **)(struct IVirtualDesktopElementFactory *, __int64, __int64, GUID *, char *))(*(_QWORD *)v39 + 40LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 94);
   v26 = v25(v39, *v10, 1LL, &GUID_0bb549a1_eae6_47ed_b29e_ca24ee64ad8d, (char *)this + 752);
   v27 = v26;

@@ -14,13 +14,13 @@
  *     MonitorGetContainerIDFromDescriptor
  */
 
-__int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
+__int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(PDEVICE_OBJECT a1)
 {
   char v1; // r14
-  __int64 v2; // r15
+  char *DeviceExtension; // r15
   __int64 ChildContainerId; // rbx
   bool v4; // zf
-  __int64 v5; // r12
+  char *v5; // r12
   _QWORD *v6; // r13
   __int64 v7; // rsi
   __int64 v8; // rcx
@@ -47,14 +47,14 @@ __int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
   Guid = 0LL;
   Buffer = 0LL;
   v1 = 0;
-  v2 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   LODWORD(ChildContainerId) = -1073741637;
   v24 = 0;
   v25 = 0LL;
   v26 = 0LL;
-  v4 = *(_DWORD *)(v2 + 496) == 1;
-  v5 = v2 + 936;
-  v6 = *(_QWORD **)(*(_QWORD *)(v2 + 32) + 64LL);
+  v4 = *((_DWORD *)DeviceExtension + 124) == 1;
+  v5 = DeviceExtension + 936;
+  v6 = *(_QWORD **)(*((_QWORD *)DeviceExtension + 4) + 64LL);
   v21 = v6;
   v7 = v6[5];
   if ( !v4 )
@@ -65,7 +65,7 @@ __int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
   {
     return (unsigned int)ChildContainerId;
   }
-  v9 = *(unsigned int *)(v2 + 504);
+  v9 = *((unsigned int *)DeviceExtension + 126);
   v10 = v6[489];
   v11 = WdLogNewEntry5_WdTrace(v8);
   *(_QWORD *)(v11 + 24) = v9;
@@ -91,7 +91,10 @@ __int64 __fastcall DpiPdoGetDeviceContainerIdFromDescriptor(__int64 a1)
   if ( MonitorEldInformation >= 0 )
   {
     v6 = v21;
-    LODWORD(ChildContainerId) = MonitorGetContainerIDFromDescriptor(v21[489], *(_DWORD *)(v2 + 504), (__int64)&Guid);
+    LODWORD(ChildContainerId) = MonitorGetContainerIDFromDescriptor(
+                                  v21[489],
+                                  *((_DWORD *)DeviceExtension + 126),
+                                  (__int64)&Guid);
     if ( (int)ChildContainerId >= 0 )
     {
       v1 = 1;
@@ -130,7 +133,7 @@ LABEL_29:
         WdLogSingleEntry2(2LL, *(_QWORD *)(v7 + 768), ChildContainerId);
         goto LABEL_15;
       }
-      if ( *(_DWORD *)(v2 + 496) != 1 )
+      if ( *((_DWORD *)DeviceExtension + 124) != 1 )
       {
         goto LABEL_29;
       }
@@ -181,7 +184,7 @@ LABEL_15:
   {
     p_Guid = &Guid;
   }
-  v16 = RtlStringFromGUID(p_Guid, (PUNICODE_STRING)(v2 + 960));
+  v16 = RtlStringFromGUID(p_Guid, (PUNICODE_STRING)DeviceExtension + 60);
   ChildContainerId = v16;
   if ( v16 < 0 )
   {

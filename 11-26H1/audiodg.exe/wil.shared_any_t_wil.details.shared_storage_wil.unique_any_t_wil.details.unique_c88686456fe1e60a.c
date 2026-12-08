@@ -16,13 +16,13 @@
  */
 
 void __fastcall wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>(
-        __int64 a1)
+        PROPVARIANT *a1)
 {
-  std::_Ref_count_base *v1; // rcx
+  std::_Ref_count_base *QuadPart; // rcx
 
-  v1 = *(std::_Ref_count_base **)(a1 + 8);
-  if ( v1 )
+  QuadPart = (std::_Ref_count_base *)a1->hVal.QuadPart;
+  if ( QuadPart )
   {
-    std::_Ref_count_base::_Decref(v1);
+    std::_Ref_count_base::_Decref(QuadPart);
   }
 }

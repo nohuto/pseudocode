@@ -11,7 +11,7 @@ __int64 __fastcall CTasksFolder::BindToObject(
         CTasksFolder *this,
         const struct _ITEMIDLIST_RELATIVE *a2,
         struct IBindCtx *a3,
-        struct _GUID *a4,
+        const struct _GUID *a4,
         void **a5)
 {
   _QWORD *v5; // r8

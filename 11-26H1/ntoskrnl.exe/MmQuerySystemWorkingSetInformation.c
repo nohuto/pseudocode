@@ -11,7 +11,7 @@
  *     MiUnlockWorkingSetShared
  */
 
-void __fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a2)
+void __fastcall MmQuerySystemWorkingSetInformation(int a1, _SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX *a2)
 {
   __int64 v3; // rbp
   __int64 v4; // rsi
@@ -28,7 +28,7 @@ void __fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a2)
   unsigned __int64 v15; // rcx
 
   v3 = (unsigned int)(a1 - 1);
-  *((_DWORD *)a2 + 15) = 0;
+  *((_DWORD *)&a2->SharedComputeUnit + 13) = 0;
   if ( (unsigned int)v3 <= 3 )
   {
     v4 = (__int64)MiMapWorkingSetTypeToVm(a1);
@@ -41,23 +41,23 @@ void __fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a2)
     else
     {
       v7 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(v4 + 174));
-      v8 = MiLockWorkingSetShared(v4);
+      v8 = MiLockWorkingSetShared((_KPROCESS *)v4);
       MiLockWorkingSetCoreExclusive(v4);
-      *a2 = *(_QWORD *)(v4 + 136);
-      a2[1] = *(_QWORD *)(v4 + 8);
-      *((_DWORD *)a2 + 4) = *(_DWORD *)(v4 + 4);
-      a2[3] = *(_QWORD *)(v4 + 120);
-      a2[4] = *(_QWORD *)(v4 + 128);
+      *(_QWORD *)&a2->Relationship = *(_QWORD *)(v4 + 136);
+      *(_QWORD *)&a2->Processor.Flags = *(_QWORD *)(v4 + 8);
+      a2->Cache.Type = *(_DWORD *)(v4 + 4);
+      *(_QWORD *)&a2->SharedComputeUnit.Reserved[8] = *(_QWORD *)(v4 + 120);
+      a2->Processor.GroupMask[0].Mask = *(_QWORD *)(v4 + 128);
       v9 = *(_DWORD *)(v4 + 184);
-      a2[6] = *(_QWORD *)(v7 + 8 * v3 + 7624);
+      *((_QWORD *)&a2->SharedComputeUnit + 5) = *(_QWORD *)(v7 + 8 * v3 + 7624);
       MiUnlockWorkingSetCoreExclusive(v4);
       if ( (v9 & 0x20) != 0 )
       {
-        *((_DWORD *)a2 + 15) |= 4u;
+        *((_DWORD *)&a2->SharedComputeUnit + 13) |= 4u;
       }
       if ( (v9 & 0x10) != 0 )
       {
-        *((_DWORD *)a2 + 15) |= 1u;
+        *((_DWORD *)&a2->SharedComputeUnit + 13) |= 1u;
       }
       LOBYTE(v10) = v8;
       MiUnlockWorkingSetShared(v4, v10);
@@ -66,17 +66,17 @@ void __fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a2)
       {
         v11 += *(_DWORD *)(v7 + 4 * i + 7584);
       }
-      *((_DWORD *)a2 + 14) = v11;
-      v13 = *a2;
-      v14 = a2[6];
-      v15 = *a2 + *(_QWORD *)(v7 + 7616);
-      a2[5] = v15;
+      *((_DWORD *)&a2->SharedComputeUnit + 12) = v11;
+      v13 = *(_QWORD *)&a2->Relationship;
+      v14 = *((_QWORD *)&a2->SharedComputeUnit + 5);
+      v15 = *(_QWORD *)&a2->Relationship + *(_QWORD *)(v7 + 7616);
+      a2->Cache.GroupMask.Mask = v15;
       if ( v15 > v14 )
       {
-        a2[5] = v14;
+        a2->Cache.GroupMask.Mask = v14;
       }
-      a2[1] <<= 12;
-      *a2 = v13 << 12;
+      *(_QWORD *)&a2->Processor.Flags <<= 12;
+      *(_QWORD *)&a2->Relationship = v13 << 12;
     }
   }
 }

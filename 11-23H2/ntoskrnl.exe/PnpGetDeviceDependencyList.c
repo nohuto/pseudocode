@@ -22,7 +22,7 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
   int v7; // ebx
   int v8; // r13d
   size_t v9; // rdi
-  wchar_t *v10; // r14
+  NTSTRSAFE_PWSTR v10; // r14
   __int64 *DependentList; // rax
   __int64 *v12; // r15
   __int64 *v13; // r12
@@ -31,16 +31,16 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
   __int64 v16; // rax
   __int64 v17; // r11
   __int64 v18; // r11
-  _QWORD *v19; // r13
-  _QWORD *v20; // r12
-  unsigned __int16 *v21; // r12
+  UNICODE_STRING *v19; // r13
+  UNICODE_STRING *v20; // r12
+  UNICODE_STRING *v21; // r12
   wchar_t *v22; // r15
   __int64 v23; // rax
   NTSTRSAFE_PWSTR ppszDestEnd; // [rsp+30h] [rbp-38h] BYREF
   size_t pcchRemaining; // [rsp+38h] [rbp-30h] BYREF
   STRSAFE_PCNZWCH psz; // [rsp+40h] [rbp-28h] BYREF
   __int64 *v28; // [rsp+48h] [rbp-20h]
-  _QWORD *v29; // [rsp+50h] [rbp-18h]
+  UNICODE_STRING *v29; // [rsp+50h] [rbp-18h]
   __int64 *v30; // [rsp+58h] [rbp-10h]
   size_t pcchLength; // [rsp+B0h] [rbp+48h] BYREF
   int v32; // [rsp+B8h] [rbp+50h]
@@ -116,16 +116,16 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
       }
       else
       {
-        v19 = *(_QWORD **)(v15 + 56);
-        v29 = (_QWORD *)(v15 + 56);
-        if ( v19 != (_QWORD *)(v15 + 56) )
+        v19 = *(UNICODE_STRING **)(v15 + 56);
+        v29 = (UNICODE_STRING *)(v15 + 56);
+        if ( v19 != (UNICODE_STRING *)(v15 + 56) )
         {
           while ( 1 )
           {
             v20 = v19;
-            v19 = (_QWORD *)*v19;
-            v21 = (unsigned __int16 *)(v20 + 2);
-            v7 = PnpUnicodeStringToWstr(&psz, 0LL, v21);
+            v19 = *(UNICODE_STRING **)&v19->Length;
+            v21 = v20 + 1;
+            v7 = PnpUnicodeStringToWstr(&psz, 0LL, &v21->Length);
             if ( v7 < 0 )
             {
               goto LABEL_34;
@@ -143,7 +143,7 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
               if ( v7 < 0 )
               {
 LABEL_29:
-                PnpUnicodeStringToWstrFree(v22, (__int64)v21);
+                PnpUnicodeStringToWstrFree(v22, v21);
                 goto LABEL_34;
               }
               v10 = ppszDestEnd + 1;
@@ -151,7 +151,7 @@ LABEL_29:
               ++ppszDestEnd;
               --pcchRemaining;
             }
-            PnpUnicodeStringToWstrFree(v22, (__int64)v21);
+            PnpUnicodeStringToWstrFree(v22, v21);
             if ( v19 == v29 )
             {
               v12 = v30;

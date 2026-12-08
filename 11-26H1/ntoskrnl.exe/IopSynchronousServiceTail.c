@@ -62,7 +62,7 @@ __int64 __fastcall IopSynchronousServiceTail(
   __int64 v17; // rdx
   void *v18; // r8
   unsigned int v19; // ecx
-  int v20; // esi
+  unsigned int v20; // esi
   struct _KTHREAD *v21; // rcx
   unsigned int v22; // eax
   struct _KTHREAD *CurrentThread; // rcx
@@ -118,7 +118,7 @@ __int64 __fastcall IopSynchronousServiceTail(
         {
           goto LABEL_27;
         }
-        IsIosbInLockedRange = IopIsIosbInLockedRange((__int64)BugCheckParameter2, (__int64)Irp);
+        IsIosbInLockedRange = IopIsIosbInLockedRange(BugCheckParameter2, Irp);
 LABEL_23:
         if ( IsIosbInLockedRange )
         {
@@ -130,19 +130,19 @@ LABEL_27:
       }
       v15 = 1;
     }
-    IsIosbInLockedRange = IopQueueIrpToFileObject((__int64)Irp, (__int64)BugCheckParameter2, v15);
+    IsIosbInLockedRange = IopQueueIrpToFileObject(Irp, BugCheckParameter2, v15);
     goto LABEL_23;
   }
-  if ( (Irp->Flags & 0x200) == 0 || !IopIrpHasExtensionType((__int64)Irp, 9u) )
+  if ( (Irp->Flags & 0x200) == 0 || !IopIrpHasExtensionType(Irp, 9u) )
   {
-    IopQueueIrpForServiceTail((__int64)Irp, (__int64)BugCheckParameter2, v14);
-    if ( (Irp->Flags & 0x100) != 0 && IopIrpHasExtensionType((__int64)Irp, 9u) )
+    IopQueueIrpForServiceTail(Irp, BugCheckParameter2, v14);
+    if ( (Irp->Flags & 0x100) != 0 && IopIrpHasExtensionType(Irp, 9u) )
     {
-      IopQueuePairedCopyWriteIrp((__int64)Irp);
+      IopQueuePairedCopyWriteIrp(Irp);
     }
   }
 LABEL_28:
-  if ( !IopFileObjectRevoked((__int64)BugCheckParameter2) )
+  if ( !IopFileObjectRevoked(BugCheckParameter2) )
   {
     v20 = a7;
     if ( a7 <= 1 )
@@ -178,8 +178,7 @@ LABEL_28:
       || (BugCheckParameter2->Vpb->Flags & 0x40) != 0
       || (FsContext = BugCheckParameter2->FsContext) == 0LL
       || (FsContext[6] & 0x20) != 0
-      || (IopSetIrpPriorityHintFromFileObject((__int64)BugCheckParameter2, (__int64)Irp),
-          IoGetIoPriorityHint(Irp) < IoPriorityNormal)
+      || (IopSetIrpPriorityHintFromFileObject(BugCheckParameter2, Irp), IoGetIoPriorityHint(Irp) < IoPriorityNormal)
       || (BYTE12(xmmword_140FC1C10) & 4) != 0 )
     {
       v28 = IopCallDriverReference(DeviceObject, Irp, v14, BugCheckParameter2, v20);
@@ -252,7 +251,7 @@ LABEL_54:
   {
     if ( v19 == 259 )
     {
-      v33 = IopWaitForSynchronousIo(Irp, (unsigned int *)BugCheckParameter2, a5);
+      v33 = IopWaitForSynchronousIo(Irp, BugCheckParameter2, a5);
     }
     IopReleaseFileObjectLock((ULONG_PTR)BugCheckParameter2, v17, v18);
     return v33;

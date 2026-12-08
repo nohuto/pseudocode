@@ -180,7 +180,7 @@ NTSTATUS NtCreatePrivateNamespace(
                              v26,
                              v25)) )
               {
-                ExfReleasePushLock(CurrentServerSiloGlobals + 90);
+                ExfReleasePushLock((struct _LIST_ENTRY *)CurrentServerSiloGlobals + 45);
               }
               KeAbPostRelease((ULONG_PTR)(CurrentServerSiloGlobals + 90));
               KeLeaveCriticalRegion();

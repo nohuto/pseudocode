@@ -25,7 +25,7 @@ __int64 __fastcall BadgeWindow::SetEnterpriseId(HWND *this, const unsigned __int
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            v4,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v6 = v5;
     if ( v5 < 0 )
     {

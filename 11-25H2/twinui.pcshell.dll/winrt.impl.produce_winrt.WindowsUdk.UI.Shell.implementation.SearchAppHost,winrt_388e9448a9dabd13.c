@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::produce<winrt::WindowsUdk::UI::Shell::implementa
     v2 = 128LL;
   }
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::SnapLayoutEventArgs>>::remove(
-    v2,
+    (RTL_SRWLOCK *)v2,
     a2);
   return 0LL;
 }

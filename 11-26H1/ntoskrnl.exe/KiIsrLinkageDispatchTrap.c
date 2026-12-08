@@ -20,6 +20,7 @@
  *     sub_1407433E6
  */
 
+// local variable allocation has failed, the output may be wrong!
 // positive sp value has been detected, the output may be wrong!
 void __fastcall KiIsrLinkageDispatchTrap(__int64 a1, char a2, __int64 a3, __int64 a4, char a5)
 {
@@ -59,7 +60,7 @@ void __fastcall KiIsrLinkageDispatchTrap(__int64 a1, char a2, __int64 a3, __int6
   }
   if ( v8 )
   {
-    guard_dispatch_icall_no_overrides(a1);
+    guard_dispatch_icall_no_overrides(a1, a2, a3, a4);
   }
   else
   {
@@ -74,7 +75,7 @@ void __fastcall KiIsrLinkageDispatchTrap(__int64 a1, char a2, __int64 a3, __int6
       __writecr8(v9);
     }
     *(_BYTE *)(v5 - 87) = CurrentIrql;
-    KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 0);
+    KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 0);
     _enable();
     if ( (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0 )
     {
@@ -91,7 +92,7 @@ void __fastcall KiIsrLinkageDispatchTrap(__int64 a1, char a2, __int64 a3, __int6
     }
     _disable();
     HalPerformEndOfInterrupt(0LL);
-    if ( KiEndInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
+    if ( KiEndInterruptCycleAccumulation(KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
     {
       KiDpcInterruptBypass();
     }
@@ -157,7 +158,7 @@ void __fastcall KiIsrLinkageDispatchTrap(__int64 a1, char a2, __int64 a3, __int6
       v13 = KeGetCurrentThread();
       if ( (v13->Header.Size & 1) != 0 )
       {
-        KiCopyCounters((__int64)v13);
+        KiCopyCounters(v13);
       }
       if ( *(_WORD *)(v5 + 128) )
       {

@@ -61,7 +61,7 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRect(__int64 a1, float *a2)
     }
     if ( v12 > *(float *)v8.m128i_i32 && v14 > v10 )
     {
-      CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (__int64)&v15, v5, v6);
+      CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (D2D_RECT_F *)&v15, v5, v6);
       if ( *(_QWORD *)(a1 + 464) )
       {
         (*(void (__fastcall **)(__int64, __m128i *))(*(_QWORD *)a1 + 8LL))(a1, &v15);

@@ -6,10 +6,10 @@
  *     towlower
  */
 
-__int64 __fastcall ExpTranslateHexStringToULONG(wint_t *a1, int *a2)
+__int64 __fastcall ExpTranslateHexStringToULONG(wint_t *a1, GUID *a2)
 {
   __int64 v2; // rdi
-  int v4; // ebx
+  unsigned int v4; // ebx
   wint_t *v5; // r14
   unsigned int i; // esi
   wint_t v7; // ax
@@ -45,6 +45,6 @@ __int64 __fastcall ExpTranslateHexStringToULONG(wint_t *a1, int *a2)
     v4 = v7 + v8;
     ++i;
   }
-  *a2 = v4;
+  a2->Data1 = v4;
   return 0LL;
 }

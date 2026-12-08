@@ -7,47 +7,47 @@
  *     DpiEnableD3Requests
  */
 
-__int64 __fastcall DpiLdaLinkDeviceToChain(__int64 a1)
+__int64 __fastcall DpiLdaLinkDeviceToChain(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rdi
+  _QWORD *DeviceExtension; // rdi
   unsigned int v2; // esi
   __int64 v3; // r15
   __int64 v4; // rbx
   __int64 v5; // rax
   __int64 v6; // rax
   __int64 v7; // rax
-  __int64 v8; // rbp
-  __int64 v9; // r14
+  _QWORD *v8; // rbp
+  _QWORD *v9; // r14
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v2 = 0;
-  v3 = *(_QWORD *)(v1 + 40);
+  v3 = DeviceExtension[5];
   v4 = *(_QWORD *)(v3 + 56);
   if ( *(_QWORD *)v4 != v4 )
   {
     do
     {
       if ( *(_DWORD *)(v4 + 16) == 1953656900 && *(_DWORD *)(v4 + 20) == 4
-        || *(_DWORD *)(v4 + 500) != *(_DWORD *)(v1 + 500) )
+        || *(_DWORD *)(v4 + 500) != *((_DWORD *)DeviceExtension + 125) )
       {
         goto LABEL_20;
       }
-      if ( !*(_QWORD *)(v1 + 168) )
+      if ( !DeviceExtension[21] )
       {
         v5 = *(_QWORD *)(v4 + 168);
-        *(_QWORD *)(v1 + 168) = v5;
+        DeviceExtension[21] = v5;
         ++*(_DWORD *)(v5 + 104);
         v6 = *(_QWORD *)(v4 + 1456);
-        *(_QWORD *)(v1 + 1456) = v6;
+        DeviceExtension[182] = v6;
         ++*(_DWORD *)(v6 + 8);
         v7 = *(_QWORD *)(v4 + 1464);
-        *(_QWORD *)(v1 + 1464) = v7;
+        DeviceExtension[183] = v7;
         ++*(_DWORD *)(v7 + 8);
       }
-      if ( *(_BYTE *)(v1 + 508) == 1 )
+      if ( *((_BYTE *)DeviceExtension + 508) == 1 )
       {
-        v8 = v1;
-        v9 = v4;
+        v8 = DeviceExtension;
+        v9 = (_QWORD *)v4;
       }
       else
       {
@@ -55,10 +55,10 @@ __int64 __fastcall DpiLdaLinkDeviceToChain(__int64 a1)
         {
           goto LABEL_20;
         }
-        v8 = v4;
-        v9 = v1;
+        v8 = (_QWORD *)v4;
+        v9 = DeviceExtension;
       }
-      if ( *(_BYTE *)(v9 + 508) == 1 || *(_DWORD *)(v8 + 2736) >= *(_DWORD *)(v8 + 504) )
+      if ( *((_BYTE *)v9 + 508) == 1 || *((_DWORD *)v8 + 684) >= *((_DWORD *)v8 + 126) )
       {
         v2 = -1071774666;
         WdLogSingleEntry1(2LL, -1071774666LL);
@@ -70,12 +70,12 @@ __int64 __fastcall DpiLdaLinkDeviceToChain(__int64 a1)
         DpiCheckForOutstandingD3Requests(v4);
       }
       ExAcquireResourceSharedLite(*(PERESOURCE *)(v4 + 168), 1u);
-      *(_QWORD *)(v9 + 2728) = *(_QWORD *)(v8 + 24);
-      *(_DWORD *)(v9 + 2736) = *(_DWORD *)(v8 + 2736);
-      *(_QWORD *)(*(_QWORD *)(v8 + 2728) + 8LL * (unsigned int)(*(_DWORD *)(v8 + 2736))++) = *(_QWORD *)(v9 + 24);
-      if ( *(_BYTE *)(v9 + 1152) )
+      v9[341] = v8[3];
+      *((_DWORD *)v9 + 684) = *((_DWORD *)v8 + 684);
+      *(_QWORD *)(v8[341] + 8LL * (unsigned int)(*((_DWORD *)v8 + 684))++) = v9[3];
+      if ( *((_BYTE *)v9 + 1152) )
       {
-        *(_BYTE *)(*(_QWORD *)(v1 + 168) + 108LL) = 1;
+        *(_BYTE *)(DeviceExtension[21] + 108LL) = 1;
       }
       if ( *(_BYTE *)(v4 + 484) )
       {

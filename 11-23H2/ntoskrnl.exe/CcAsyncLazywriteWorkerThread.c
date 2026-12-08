@@ -65,7 +65,7 @@ __int64 __fastcall CcAsyncLazywriteWorkerThread(__int64 a1)
     *v8 = a1;
     *(_QWORD *)(v1 + 296) = a1;
     --*(_DWORD *)(v1 + 304);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -93,7 +93,7 @@ __int64 __fastcall CcAsyncLazywriteWorkerThread(__int64 a1)
     {
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v4 + 768), &v20);
       CcNotifyWriteBehindVolume(v5, 32);
-      KxReleaseQueuedSpinLock((signed __int64)&v20);
+      KxReleaseQueuedSpinLock(&v20);
       v14 = v20.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

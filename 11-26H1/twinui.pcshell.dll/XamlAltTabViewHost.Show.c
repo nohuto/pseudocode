@@ -67,16 +67,16 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
   DWORD v13; // edx
   __int64 v15; // rcx
   __int64 *HostWindow; // rax
-  __int64 AltTabControl; // rdi
+  struct IUnknown *AltTabControl; // rdi
   __int64 *v18; // rbx
-  __int64 ItemForView; // r14
+  struct IUnknown *ItemForView; // r14
   volatile signed __int32 *v20; // rdi
   __int64 v21; // rdx
   __int64 v22; // rcx
   __int64 *v23; // r12
-  __int64 (__fastcall ***v24)(_QWORD, _QWORD, _QWORD); // rax
-  __int64 v25; // r15
-  const char *v26; // rdi
+  struct IUnknown *v24; // rax
+  struct IUnknown *v25; // r15
+  IUnknownVtbl *lpVtbl; // rdi
   int v27; // eax
   __int64 (__fastcall ***v28)(_QWORD, void *, volatile signed __int32 **); // rcx
   volatile signed __int32 *v29; // r14
@@ -90,35 +90,35 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
   __int64 (__fastcall ***v37)(_QWORD, void *, volatile signed __int32 **); // rcx
   volatile signed __int32 *v38; // rbx
   int v39; // eax
-  __int64 QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ; // rdi
-  __int64 v41; // r14
+  struct IUnknown *QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ; // rdi
+  struct IUnknown *v41; // r14
   __int64 v42; // rdx
   __int64 v43; // rcx
   __int64 v44; // r8
   void **v45; // r9
-  __int64 v46; // rbx
-  __int64 v47; // rdi
-  __int64 Instance; // rbx
+  struct IUnknown *v46; // rbx
+  struct IUnknown *v47; // rdi
+  struct IUnknown *Instance; // rbx
   struct IImmersiveMonitor *v49; // rbx
   float RawPixelsPerViewPixelForMonitor; // xmm0_4
   __m128 v51; // xmm6
   __m128 v52; // xmm7
-  __int64 HostInformationForRoot; // rbx
+  struct IUnknown *HostInformationForRoot; // rbx
   int v54; // eax
   volatile signed __int32 *v55; // [rsp+20h] [rbp-388h] BYREF
-  const char *v56; // [rsp+28h] [rbp-380h] BYREF
+  struct IUnknown v56; // [rsp+28h] [rbp-380h] BYREF
   int v57; // [rsp+30h] [rbp-378h]
-  __int64 v58; // [rsp+38h] [rbp-370h]
+  void *v58; // [rsp+38h] [rbp-370h]
   int v59; // [rsp+40h] [rbp-368h]
-  __int64 (__fastcall ***v60)(_QWORD, _QWORD, _QWORD); // [rsp+48h] [rbp-360h]
-  __int64 v61; // [rsp+50h] [rbp-358h]
+  struct IUnknown *v60; // [rsp+48h] [rbp-360h]
+  void *v61; // [rsp+50h] [rbp-358h]
   struct IImmersiveMonitor *v62; // [rsp+58h] [rbp-350h]
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+60h] [rbp-348h]
   LPCRITICAL_SECTION v64; // [rsp+68h] [rbp-340h] BYREF
   int v65; // [rsp+70h] [rbp-338h]
   __int128 v66; // [rsp+78h] [rbp-330h]
   char v67; // [rsp+88h] [rbp-320h]
-  __int64 v68; // [rsp+90h] [rbp-318h] BYREF
+  struct tagRECT v68; // [rsp+90h] [rbp-318h] BYREF
   void **v69; // [rsp+A0h] [rbp-308h] BYREF
   _BYTE v70[272]; // [rsp+A8h] [rbp-300h] BYREF
   volatile signed __int32 *v71; // [rsp+1B8h] [rbp-1F0h] BYREF
@@ -148,7 +148,7 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
          (__int64 **)(a1 + 152),
          &v56);
   NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v9);
-  if ( v56 )
+  if ( v56.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v56);
   }
@@ -162,7 +162,7 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
     NetworkConnectivityLevel,
     v11);
   v12 = *tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>>::ensure_data((volatile signed __int32 **)(a1 + 512));
-  v56 = (const char *)v12;
+  v56.lpVtbl = (IUnknownVtbl *)v12;
   if ( v12 )
   {
     _InterlockedIncrement(v12 + 70);
@@ -190,16 +190,18 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
   LOBYTE(v15) = v5 & 1;
   *(_BYTE *)(*(_QWORD *)(a1 + 136) + 168LL) = v5 & 1;
   HostWindow = XamlAltTabViewHost::GetHostWindow(v15, (__int64 *)&v56, (__int64)a2);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 168), HostWindow);
-  if ( v56 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 168), (struct IUnknown *)HostWindow);
+  if ( v56.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v56);
   }
-  AltTabControl = XamlAltTabViewHost::CreateAltTabControl(a1);
+  AltTabControl = (struct IUnknown *)XamlAltTabViewHost::CreateAltTabControl(a1);
   v18 = (__int64 *)(a1 + 160);
-  __abi_winrt_ptr_assign((_QWORD *)(a1 + 160), AltTabControl);
+  __abi_winrt_ptr_assign((_QWORD *)(a1 + 160), (__int64)AltTabControl);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(AltTabControl);
-  ItemForView = CachedDataSource::GetItemForView((__int64 **)XamlAltTabViewHost::s_cachedDataSource, a4);
+  ItemForView = (struct IUnknown *)CachedDataSource::GetItemForView(
+                                     (__int64 **)XamlAltTabViewHost::s_cachedDataSource,
+                                     a4);
   v20 = (volatile signed __int32 *)__abi_winrt_ptr_ctor(ItemForView);
   v55 = v20;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(ItemForView);
@@ -224,20 +226,23 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
   {
     WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabPublicNonVirtuals::Navigate(v22, 0LL);
   }
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v20);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v20);
   v23 = *(__int64 **)(a1 + 136);
-  v24 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(*v18);
-  v25 = (__int64)v24;
+  v24 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(*v18);
+  v25 = v24;
   v60 = v24;
-  v26 = 0LL;
-  v56 = 0LL;
+  lpVtbl = 0LL;
+  v56.lpVtbl = 0LL;
   if ( v24 )
   {
-    v27 = (**v24)(v24, &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__, &v56);
+    v27 = ((__int64 (__fastcall *)(struct IUnknown *, void *, struct IUnknown *))v24->lpVtbl->QueryInterface)(
+            v24,
+            &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__,
+            &v56);
     __abi_ThrowIfFailed(v27);
-    v26 = v56;
+    lpVtbl = v56.lpVtbl;
   }
-  v61 = (__int64)v26;
+  v61 = lpVtbl;
   v28 = (__int64 (__fastcall ***)(_QWORD, void *, volatile signed __int32 **))*v18;
   v29 = 0LL;
   v55 = 0LL;
@@ -247,14 +252,14 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
     __abi_ThrowIfFailed(v30);
     v29 = v55;
   }
-  v58 = (__int64)v29;
+  v58 = (void *)v29;
   _RegisterForEvents__QXamlBaseViewController__XamlAltTabViewController__UE_AAAXAEBUXamlExplorerHostWindow_XamlExplorerHost_Shell_Internal_Windows_winrt__PE_AAVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__PE_AAUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal___Z(
     v23,
     (void (__fastcall ****)(_QWORD, const char *, __int64 *))(a1 + 168),
     (__int64 (__fastcall ***)(_QWORD, void *, _QWORD **))v29,
-    v26);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v29);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v26);
+    (const char *)lpVtbl);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v29);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)lpVtbl);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v25);
   v31 = v59;
   if ( ((v59 & 4) == 0
@@ -279,9 +284,9 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
       __abi_ThrowIfFailed(v36);
       v35 = (struct IUnknown *)v55;
     }
-    v58 = (__int64)v35;
+    v58 = v35;
     ApplyTheme(v35);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v35);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v35);
     v37 = (__int64 (__fastcall ***)(_QWORD, void *, volatile signed __int32 **))*v18;
     v38 = 0LL;
     v55 = 0LL;
@@ -291,23 +296,27 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
       __abi_ThrowIfFailed(v39);
       v38 = v55;
     }
-    v58 = (__int64)v38;
-    QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ = _get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v38);
+    v58 = (void *)v38;
+    QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ = (struct IUnknown *)_get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v38);
     v61 = QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ;
-    v41 = __abi_winrt_ptr_ctor(QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
+    v41 = (struct IUnknown *)__abi_winrt_ptr_ctor(QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
     v61 = v41;
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v38);
-    v46 = WindowsInternal::ComposableShell::Experiences::Switcher::HostInformationRegistrar::Current(v43, v42, v44, v45);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v38);
+    v46 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::HostInformationRegistrar::Current(
+                               v43,
+                               v42,
+                               v44,
+                               v45);
     v58 = v46;
-    v47 = __abi_winrt_ptr_ctor(v46);
+    v47 = (struct IUnknown *)__abi_winrt_ptr_ctor(v46);
     v58 = v47;
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v46);
-    Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
-                 v47,
-                 v41);
-    v60 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))Instance;
-    __abi_winrt_ptr_assign((_QWORD *)(a1 + 520), Instance);
+    Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
+                                    (__int64)v47,
+                                    (__int64)v41);
+    v60 = Instance;
+    __abi_winrt_ptr_assign((_QWORD *)(a1 + 520), (__int64)Instance);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(Instance);
     v49 = v62;
     GetWorkAreaSize((float *)&v55, (__int64 *)v62);
@@ -321,11 +330,11 @@ __int64 __fastcall XamlAltTabViewHost::Show(__int64 a1, struct IImmersiveMonitor
       __abi_WinRTraiseInvalidArgumentException();
       return (unsigned int)v57;
     }
-    HostInformationForRoot = WindowsInternal::ComposableShell::Experiences::Switcher::__IHostInformationRegistrarPublicNonVirtuals::GetHostInformationForRoot(
-                               v47,
-                               v41);
-    v60 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))HostInformationForRoot;
-    v54 = (*(__int64 (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)HostInformationForRoot + 56LL))(
+    HostInformationForRoot = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IHostInformationRegistrarPublicNonVirtuals::GetHostInformationForRoot(
+                                                  (__int64)v47,
+                                                  (__int64)v41);
+    v60 = HostInformationForRoot;
+    v54 = ((__int64 (__fastcall *)(struct IUnknown *, unsigned __int64))HostInformationForRoot->lpVtbl[2].AddRef)(
             HostInformationForRoot,
             _mm_unpacklo_ps(v52, v51).m128_u64[0]);
     __abi_ThrowIfFailed(v54);

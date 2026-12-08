@@ -9,17 +9,18 @@
  *     KiCheckForKernelApcDelivery
  */
 
-void __fastcall PspUnlockJobListExclusive(__int64 a1)
+void __fastcall PspUnlockJobListExclusive(struct _KTHREAD *a1)
 {
   char v2; // al
 
   v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)&PspJobListLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v2 & 2) != 0 && (v2 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspJobListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspJobListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspJobListLock);
-  if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF && *(_QWORD *)(a1 + 152) != a1 + 152 )
+  if ( a1->SpecialApcDisable++ == -1
+    && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)a1->ApcState.ApcListHead[0].Flink != &a1->152 )
   {
     KiCheckForKernelApcDelivery();
   }

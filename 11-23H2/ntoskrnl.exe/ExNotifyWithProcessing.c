@@ -19,7 +19,7 @@
  *     KxReleaseSpinLock
  */
 
-void __fastcall ExNotifyWithProcessing(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void ExNotifyWithProcessing(__int64 a1, __int64 a2, __int64 a3, __int64 a4, ...)
 {
   _QWORD *v5; // rbx
   volatile signed __int64 *v8; // r15
@@ -75,7 +75,7 @@ void __fastcall ExNotifyWithProcessing(__int64 a1, __int64 a2, __int64 a3, __int
                 SchedulerAssist[5] &= v16;
                 if ( v17 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }
@@ -106,7 +106,7 @@ void __fastcall ExNotifyWithProcessing(__int64 a1, __int64 a2, __int64 a3, __int
           v20[5] &= v21;
           if ( v17 )
           {
-            KiRemoveSystemWorkPriorityKick(v19);
+            KiRemoveSystemWorkPriorityKick((__int64)v19);
           }
         }
       }

@@ -17,10 +17,10 @@ RTL_SRWLOCK *__fastcall GamingApplicationViewCollection::GetLastViews(
         unsigned int a3)
 {
   unsigned __int64 v6; // rbp
-  __int64 *Ptr; // rbx
+  IUnknown **Ptr; // rbx
   unsigned __int64 v8; // rax
   __int64 *v9; // rdi
-  __int64 *v10; // rbp
+  IUnknown **v10; // rbp
   RTL_SRWLOCK *v12; // [rsp+48h] [rbp+10h] BYREF
 
   v12 = a2;
@@ -30,7 +30,7 @@ RTL_SRWLOCK *__fastcall GamingApplicationViewCollection::GetLastViews(
   a2[2].Ptr = 0LL;
   v6 = a3;
   std::vector<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>>::_Construct_n<>(a2, a3);
-  Ptr = (__int64 *)a1[1].Ptr;
+  Ptr = (IUnknown **)a1[1].Ptr;
   v8 = ((char *)Ptr - (char *)a1->Ptr) >> 3;
   if ( v8 )
   {

@@ -102,7 +102,7 @@ __int64 __fastcall DmmCanAddPresentPathToClientVidPn(
       v12 = 0;
     }
 LABEL_11:
-    auto_rc<DMMVIDPN>::reset(&v17, 0LL);
+    auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)&v17, 0LL);
     DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v16 + 40));
     return v12;
   }

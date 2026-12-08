@@ -14,19 +14,19 @@
 
 __int64 __fastcall CACLIShellFolder::_SetLocation(CACLIShellFolder *this, const ITEMIDLIST *a2)
 {
-  __int64 *v2; // r15
+  IUnknown *v2; // r15
   char *v5; // rsi
   HRESULT v6; // edi
   const ITEMIDLIST *v7; // rcx
   __int64 v8; // rdi
-  __int64 (__fastcall *v9)(__int64, _QWORD, _QWORD, __int64 *); // rbx
+  __int64 (__fastcall *v9)(__int64, _QWORD, _QWORD, IUnknown *); // rbx
   unsigned int EnumerationFlagsForItem; // eax
   void *ppv; // [rsp+30h] [rbp-38h] BYREF
 
-  v2 = (__int64 *)((char *)this + 64);
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
+  v2 = (IUnknown *)((char *)this + 64);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
   v5 = (char *)this + 72;
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   v6 = -2147024882;
   Pidl_Set((volatile __int64 *)this + 10, a2);
   v7 = (const ITEMIDLIST *)*((_QWORD *)this + 10);
@@ -49,7 +49,7 @@ __int64 __fastcall CACLIShellFolder::_SetLocation(CACLIShellFolder *this, const 
   if ( v6 >= 0 )
   {
     v8 = *(_QWORD *)v5;
-    v9 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64 *))(**(_QWORD **)v5 + 32LL);
+    v9 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, IUnknown *))(**(_QWORD **)v5 + 32LL);
     EnumerationFlagsForItem = CACLIShellFolder::_GetEnumerationFlagsForItem(this, (struct IShellItem *)ppv);
     v6 = v9(v8, 0LL, EnumerationFlagsForItem, v2);
     if ( v6 )
@@ -62,7 +62,7 @@ __int64 __fastcall CACLIShellFolder::_SetLocation(CACLIShellFolder *this, const 
   {
 LABEL_7:
     SafeRelease<IViewSettings>(v2);
-    SafeRelease<IViewSettings>((__int64 *)this + 9);
+    SafeRelease<IViewSettings>((IUnknown *)this + 9);
     Pidl_Set((volatile __int64 *)this + 10, 0LL);
   }
   return (unsigned int)v6;

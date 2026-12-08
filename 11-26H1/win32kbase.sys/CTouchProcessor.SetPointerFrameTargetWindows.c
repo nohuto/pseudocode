@@ -108,7 +108,7 @@ __int64 __fastcall CTouchProcessor::SetPointerFrameTargetWindows(
   unsigned int v51; // r12d
   CTouchProcessor *v52; // rcx
   int IsTouchpad; // eax
-  struct CInputDest *Queue; // rax
+  CInputDest *Queue; // rax
   struct tagTHREADINFO *ThreadInfo; // rax
   struct tagTHREADINFO *v56; // rax
   char v57; // r8
@@ -149,7 +149,7 @@ __int64 __fastcall CTouchProcessor::SetPointerFrameTargetWindows(
   __int64 v92; // r8
   __int64 v93; // rdx
   CPointerInfoNode *v94; // rcx
-  __int64 v95; // r8
+  int v95; // r8d
   char v96; // al
   _UNKNOWN **v97; // rcx
   __int64 UserSessionState; // rax
@@ -804,7 +804,7 @@ LABEL_101:
             if ( v96 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
               LOBYTE(v97) = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-              UserSessionState = W32GetUserSessionState(v97, v93, v95);
+              UserSessionState = W32GetUserSessionState(v97, v93);
               WPP_RECORDER_AND_TRACE_SF_(
                 WPP_GLOBAL_Control->Logger,
                 v102,
@@ -814,7 +814,7 @@ LABEL_101:
                 4u,
                 0x60u,
                 (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
-              LODWORD(v95) = 0;
+              v95 = 0;
             }
             CTouchProcessor::SetPointerInfoNodeTarget(
               (CTouchProcessor *)this,

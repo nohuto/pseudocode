@@ -24,7 +24,7 @@ void __fastcall MiHandleBootImage(__int64 a1, __int64 a2)
   unsigned __int64 updated; // rax
   __int64 v11; // rdi
   __int64 v12; // r9
-  PIMAGE_NT_HEADERS v13; // r14
+  _IMAGE_NT_HEADERS64 *v13; // r14
   volatile unsigned __int64 *v14; // rsi
   unsigned int v15; // edi
   __int64 v16; // r8
@@ -76,7 +76,7 @@ void __fastcall MiHandleBootImage(__int64 a1, __int64 a2)
       {
         if ( (unsigned int)MiGetPfnSlabType(48 * ((*v8 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL) == 9 )
         {
-          BootImagePageProtection = MiGetBootImagePageProtection(v15, (__int64)v13, v16, &OutHeaders);
+          BootImagePageProtection = MiGetBootImagePageProtection(v15, v13, v16, &OutHeaders);
           DriverPage = MiAllocateDriverPage((__int64)&MiSystemPartition, BootImagePageProtection, 1);
           if ( DriverPage != -1LL )
           {

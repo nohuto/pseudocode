@@ -56,7 +56,7 @@ NTSTATUS NtAssignProcessToJobObject(HANDLE JobHandle, HANDLE ProcessHandle)
 LABEL_6:
   if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
   {
-    EtwTraceJobAssignProcess((__int64)Object, (__int64)v2, v5);
+    EtwTraceJobAssignProcess((_EJOB *)Object, (__int64)v2, v5);
   }
   if ( v2 )
   {

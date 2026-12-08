@@ -51,7 +51,7 @@ void __fastcall xxxDestroyWindow_Phase1(struct tagTHREADINFO **a1, struct tagTHR
 
   if ( IsInsideUserApiHook((__int64)a1, (__int64)a2) )
   {
-    xxxSendTransformableMessageTimeout((struct tagWND *)a1, 0x90u, 0, 0, 0LL, 1, 1);
+    xxxSendTransformableMessageTimeout(a1, 144LL, 0LL, 0LL, 0, 0, 0LL, 1, 1);
   }
   v6 = *((_QWORD *)a1[2] + 82);
   if ( v6 )
@@ -106,10 +106,10 @@ void __fastcall xxxDestroyWindow_Phase1(struct tagTHREADINFO **a1, struct tagTHR
       {
         Win32HM_LockIntoThread<0>((__int64)a2, (__int64)v9, BugCheckParameter3);
         xxxSendTransformableMessage(
-          (unsigned int)a1[13],
-          528,
-          (*((unsigned __int16 *)a1[5] + 160) << 16) | 2,
-          (unsigned int)*a1,
+          (const struct tagTHREADINFO **)a1[13],
+          528LL,
+          (HDC)((*((unsigned __int16 *)a1[5] + 160) << 16) | 2),
+          (ULONG_PTR *)*a1,
           0);
         Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v19);
       }
@@ -144,7 +144,7 @@ void __fastcall xxxDestroyWindow_Phase1(struct tagTHREADINFO **a1, struct tagTHR
     }
     else
     {
-      xxxSetWindowPos((struct tagWND *)a1, 0, 0, a3 != 0 ? 8343 : 151);
+      xxxSetWindowPos((struct tagWND *)a1, 0LL, 0, 0, 0, 0, a3 != 0 ? 8343 : 151);
     }
     if ( (*((_BYTE *)a1[5] + 31) & 0x10) != 0 )
     {

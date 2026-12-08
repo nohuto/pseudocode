@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
         struct IUnknown *a2)
 {
   RTL_SRWLOCK *v2; // rsi
-  __int64 v4; // rbx
+  PVOID v4; // rbx
   volatile int *v6; // rdx
   _QWORD *Ptr; // rax
   struct IUnknown **v8; // rcx
@@ -30,12 +30,12 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   struct IUnknown **v14; // r15
   void **v15; // rsi
   Microsoft::WRL::Details::EventTargetArray *v16; // [rsp+60h] [rbp+40h] BYREF
-  __int64 v17; // [rsp+70h] [rbp+50h] BYREF
+  RTL_SRWLOCK v17; // [rsp+70h] [rbp+50h] BYREF
   __int64 v18; // [rsp+78h] [rbp+58h] BYREF
 
   v2 = a1 + 2;
   v4 = 0LL;
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   AcquireSRWLockExclusive(a1 + 2);
   Ptr = a1->Ptr;
   if ( !a1->Ptr )
@@ -78,7 +78,9 @@ LABEL_25:
       }
       if ( v4 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v4, v6);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+          (__int64)v4,
+          v6);
       }
       return 0LL;
     }
@@ -106,13 +108,13 @@ LABEL_21:
     if ( v9 )
     {
       AcquireSRWLockExclusive(a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v17, (volatile int *)a1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)a1, (volatile int *)&v16);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v17, a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(a1, (RTL_SRWLOCK *)&v16);
       if ( a1 != (RTL_SRWLOCK *)-8LL )
       {
         ReleaseSRWLockExclusive(a1 + 1);
       }
-      v4 = v17;
+      v4 = v17.Ptr;
     }
     goto LABEL_25;
   }

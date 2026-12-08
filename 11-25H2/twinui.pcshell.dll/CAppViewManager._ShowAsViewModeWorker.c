@@ -97,13 +97,13 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   __int64 *v53; // rcx
   __int64 *v54; // rax
   HRESULT v55; // eax
-  __int64 v56; // rbx
-  __int64 (__fastcall *v57)(__int64, HWND, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v57)(IUnknownVtbl *, HWND, __int64 *); // rdi
   int v58; // eax
   __int64 v59; // rbx
   __int64 (__fastcall *v60)(__int64, HSTRING_HEADER *); // rdi
   int v61; // eax
-  BOOL v62; // edi
+  _BOOL8 v62; // rdi
   struct wil::details::IFailureCallback *v63; // rax
   HRESULT v64; // eax
   __int64 v65; // rdx
@@ -147,7 +147,7 @@ __int64 __fastcall CAppViewManager::_ShowAsViewModeWorker(
   HSTRING string; // [rsp+80h] [rbp-80h] BYREF
   __int64 v105; // [rsp+88h] [rbp-78h] BYREF
   unsigned int v106; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v107; // [rsp+98h] [rbp-68h] BYREF
+  struct IUnknown v107; // [rsp+98h] [rbp-68h] BYREF
   HWND v108; // [rsp+A0h] [rbp-60h] BYREF
   LPVOID v109; // [rsp+A8h] [rbp-58h] BYREF
   HWND v110; // [rsp+B0h] [rbp-50h] BYREF
@@ -441,7 +441,7 @@ LABEL_51:
       if ( v37 == 2 )
       {
         v103 = 0LL;
-        v39 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v103);
+        v39 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v103);
         Service = IUnknown_QueryService(
                     this[15],
                     &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -482,7 +482,7 @@ LABEL_63:
         v110 = 0LL;
         v45 = v116;
         v46 = **(int (__fastcall ***)(FullScreenPositionerHelpers *, GUID *, __int64 *))v116;
-        v47 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v110);
+        v47 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v110);
         if ( v46(v45, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v47) < 0
           || FullScreenPositionerHelpers::IsFullScreenModeDisabledForView(v116, v48) )
         {
@@ -595,7 +595,7 @@ LABEL_108:
         }
         goto LABEL_105;
       }
-      v107 = 0LL;
+      v107.lpVtbl = 0LL;
       v54 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v107);
       v55 = IUnknown_QueryService(
               this[15],
@@ -611,14 +611,14 @@ LABEL_108:
           (__int64)"pcshell\\twinui\\appmanager\\lib\\appviewmanager.cpp",
           (const char *)(unsigned int)v55);
 LABEL_76:
-        v41 = &v107;
+        v41 = (__int64 *)&v107;
         goto LABEL_62;
       }
       v105 = 0LL;
-      v56 = v107;
-      v57 = *(__int64 (__fastcall **)(__int64, HWND, __int64 *))(*(_QWORD *)v107 + 48LL);
+      lpVtbl = v107.lpVtbl;
+      v57 = (__int64 (__fastcall *)(IUnknownVtbl *, HWND, __int64 *))*((_QWORD *)v107.lpVtbl->QueryInterface + 6);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v105);
-      v58 = v57(v56, v38, &v105);
+      v58 = v57(lpVtbl, v38, &v105);
       v9 = v58;
       if ( v58 < 0 )
       {
@@ -680,7 +680,7 @@ LABEL_85:
         goto LABEL_82;
       }
       LODWORD(v98) = 0;
-      v64 = (*(__int64 (__fastcall **)(void *, __int64, BOOL, __int64 *))(*(_QWORD *)ppvOut + 96LL))(
+      v64 = (*(__int64 (__fastcall **)(void *, __int64, _BOOL8, __int64 *))(*(_QWORD *)ppvOut + 96LL))(
               ppvOut,
               v105,
               v62,
@@ -709,7 +709,7 @@ LABEL_91:
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v122);
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v105);
-          v52 = &v107;
+          v52 = (__int64 *)&v107;
           goto LABEL_70;
         }
         v51 = ViewModePreferencesHelpers::SetSizeHintWidth((ViewModePreferencesHelpers *)&v96, v66, v3);
@@ -728,7 +728,7 @@ LABEL_91:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v122);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v105);
-      v53 = &v107;
+      v53 = (__int64 *)&v107;
       goto LABEL_97;
     }
     v103 = 0LL;

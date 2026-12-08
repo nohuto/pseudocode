@@ -10,13 +10,13 @@
 
 __int64 __fastcall PropertySetTopologyNodeEnable(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
 {
-  __int64 *FilterFromIrp; // rax
-  __int64 *v7; // r8
+  PKSDEVICE *FilterFromIrp; // rax
+  PKSDEVICE *v7; // r8
   int v8; // r10d
-  __int64 v9; // r11
+  PKSDEVICE v9; // r11
   __int64 v11; // rbx
 
-  FilterFromIrp = (__int64 *)KsGetFilterFromIrp(Irp);
+  FilterFromIrp = (PKSDEVICE *)KsGetFilterFromIrp(Irp);
   v7 = FilterFromIrp;
   v8 = -1073741811;
   if ( !FilterFromIrp )
@@ -24,9 +24,9 @@ __int64 __fastcall PropertySetTopologyNodeEnable(PIRP Irp, __int64 a2, _LIST_ENT
     return (unsigned int)v8;
   }
   v9 = FilterFromIrp[2];
-  if ( *(_DWORD *)(*(_QWORD *)(v9 + 16) + 536LL) == 1 )
+  if ( *((_DWORD *)v9->Context + 134) == 1 )
   {
-    v11 = *(_QWORD *)(*FilterFromIrp + 72) + 168LL * *(unsigned int *)(a2 + 24);
+    v11 = (__int64)(*FilterFromIrp)[1].Bag + 168 * *(unsigned int *)(a2 + 24);
     Irp->IoStatus.Information = 1LL;
     if ( *(_BYTE *)(v11 + 72) )
     {
@@ -37,7 +37,7 @@ __int64 __fastcall PropertySetTopologyNodeEnable(PIRP Irp, __int64 a2, _LIST_ENT
       else
       {
         LOBYTE(v7) = 1;
-        v8 = (*(__int64 (__fastcall **)(__int64, __int64, __int64 *, _LIST_ENTRY *))(v11 + 144))(v9, v11, v7, a3);
+        v8 = (*(__int64 (__fastcall **)(PKSDEVICE, __int64, PKSDEVICE *, _LIST_ENTRY *))(v11 + 144))(v9, v11, v7, a3);
         if ( v8 >= 0 )
         {
           *(_BYTE *)(v11 + 73) = a3->Flink;

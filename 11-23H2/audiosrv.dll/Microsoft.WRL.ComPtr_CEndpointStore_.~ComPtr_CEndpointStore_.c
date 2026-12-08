@@ -16,7 +16,7 @@ volatile signed __int32 *__fastcall Microsoft::WRL::ComPtr<CEndpointStore>::~Com
   if ( *a1 )
   {
     *a1 = 0LL;
-    return (volatile signed __int32 *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(result);
+    return (volatile signed __int32 *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)result);
   }
   return result;
 }

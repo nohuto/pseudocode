@@ -117,7 +117,7 @@ LABEL_5:
             {
               v14 = (_QWORD *)std::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>::_Try_emplace<std::wstring const &,>(
                                 a2,
-                                (__int64)&hstringHeader,
+                                &hstringHeader,
                                 (__int64)v23);
               SystemSettings::RadialControllerSettings::RadialControllerAppListInfo::operator=(
                 *v14 + 64LL,

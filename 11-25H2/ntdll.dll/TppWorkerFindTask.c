@@ -97,7 +97,7 @@ __int64 __fastcall TppWorkerFindTask(__int64 a1, __int64 a2, _QWORD *a3)
   if ( *(_DWORD *)(a1 + 424) != ActiveProcessorCount )
   {
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-    TppAdjustRunningThreadGoalWithLock(a1);
+    TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
   }
   v9 = 0;

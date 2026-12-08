@@ -61,7 +61,7 @@
 __int64 __fastcall CmDeleteKey(_QWORD *a1)
 {
   char v2; // di
-  char *v3; // r14
+  struct _KLOCK_ENTRIES *v3; // r14
   _QWORD *UnitOfWork; // r12
   __int64 v5; // rbx
   _QWORD *v6; // r13
@@ -117,7 +117,7 @@ __int64 __fastcall CmDeleteKey(_QWORD *a1)
   __int128 v57; // [rsp+D0h] [rbp-30h] BYREF
   __int128 v58; // [rsp+E0h] [rbp-20h] BYREF
   __int128 v59; // [rsp+F0h] [rbp-10h]
-  char *v60; // [rsp+100h] [rbp+0h] BYREF
+  struct _KLOCK_ENTRIES *v60; // [rsp+100h] [rbp+0h] BYREF
   __int64 v61; // [rsp+108h] [rbp+8h]
   _QWORD *v62; // [rsp+110h] [rbp+10h]
   _KAPC_STATE ApcState; // [rsp+120h] [rbp+20h] BYREF
@@ -241,7 +241,7 @@ __int64 __fastcall CmDeleteKey(_QWORD *a1)
     }
     if ( a1[7] || a1[8] )
     {
-      started = CmpTransSearchAddTransFromKeyBody((__int64)a1, &v60);
+      started = CmpTransSearchAddTransFromKeyBody((__int64)a1, (char **)&v60);
       if ( started < 0 )
       {
         goto LABEL_87;
@@ -279,9 +279,9 @@ LABEL_21:
         if ( UnitOfWork && (v6 = CmpAllocateUnitOfWork()) != 0LL )
         {
           CmpTransEnlistUowInKcb(UnitOfWork, *(_QWORD *)(v7 + 72));
-          started = CmpTransEnlistUowInCmTrans(UnitOfWork, (__int64)v3);
+          started = CmpTransEnlistUowInCmTrans(UnitOfWork, v3);
           if ( started < 0
-            || (CmpTransEnlistUowInKcb(v6, v7), started = CmpTransEnlistUowInCmTrans(v6, (__int64)v3), started < 0) )
+            || (CmpTransEnlistUowInKcb(v6, v7), started = CmpTransEnlistUowInCmTrans(v6, v3), started < 0) )
           {
             v21 = 0LL;
             goto LABEL_47;

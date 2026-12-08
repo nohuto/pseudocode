@@ -33,7 +33,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(RTL_S
   int v18; // [rsp+20h] [rbp-78h]
   __int64 (__fastcall ***v19)(__int64, int *, __int64); // [rsp+30h] [rbp-68h] BYREF
   __int64 v20; // [rsp+38h] [rbp-60h] BYREF
-  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v21; // [rsp+40h] [rbp-58h] BYREF
+  RTL_SRWLOCK *v21; // [rsp+40h] [rbp-58h] BYREF
   __int64 *v22; // [rsp+48h] [rbp-50h] BYREF
   std::_Ref_count_base *v23; // [rsp+50h] [rbp-48h]
   __int128 v24; // [rsp+58h] [rbp-40h]
@@ -72,7 +72,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(RTL_S
     v24 = 0LL;
     v7 = this + 59;
     AcquireSRWLockShared(this + 59);
-    v21 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)&this[59];
+    v21 = this + 59;
     v8 = this - 2;
     CachedView = UwpWindowEventDispatcher::GetCachedView((__int64)&this[-2], &v27, v26);
     v11 = (__int64 (__fastcall ***)(__int64, int *, __int64))*CachedView;
@@ -120,7 +120,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(RTL_S
         v15 = v27;
       }
       v22 = &v27;
-      v16 = v21;
+      v16 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)v21;
       v20 = v15;
       if ( v15 )
       {
@@ -130,7 +130,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(RTL_S
       Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>(&v27);
       if ( v21 )
       {
-        (*(void (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *))(*(_QWORD *)v21 + 16LL))(v21);
+        (*((void (__fastcall **)(RTL_SRWLOCK *))v21->Ptr + 2))(v21);
       }
     }
     if ( v14 )
@@ -152,7 +152,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(RTL_S
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x748,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
                            v10);
   }
   return result;

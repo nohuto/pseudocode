@@ -31,7 +31,7 @@ __int64 __fastcall CSidebandDevice::CreateKsPin(
   char v20; // dl
   struct _KSPIN *ObjectFromFileObject; // rax
   char v22; // dl
-  __int64 v23; // rdx
+  struct _KSPIN *v23; // rdx
   char v24; // dl
   PVOID *Object; // [rsp+20h] [rbp-58h]
   USHORT v27; // [rsp+30h] [rbp-48h]
@@ -133,9 +133,9 @@ __int64 __fastcall CSidebandDevice::CreateKsPin(
           if ( ObjectFromFileObject )
           {
             KsAddItemToObjectBag(ObjectFromFileObject->Bag, v4, ExFreePool);
-            v23 = (__int64)*a4;
-            *(_BYTE *)(*(_QWORD *)(v23 + 16) + 47LL) = 1;
-            *(_QWORD *)(*(_QWORD *)(v23 + 16) + 48LL) = v29;
+            v23 = *a4;
+            *((_BYTE *)v23->Context + 47) = 1;
+            *((_QWORD *)v23->Context + 6) = v29;
           }
           else
           {

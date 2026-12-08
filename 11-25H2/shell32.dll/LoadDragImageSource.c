@@ -17,7 +17,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall LoadDragImageSource(__int64 a1, void **a2, _BYTE *a3)
+__int64 __fastcall LoadDragImageSource(struct IDataObject *a1, void **a2, _BYTE *a3)
 {
   int v6; // eax
   unsigned int LastError; // ebx
@@ -55,7 +55,7 @@ __int64 __fastcall LoadDragImageSource(__int64 a1, void **a2, _BYTE *a3)
   v28 = -1;
   v29 = 1LL;
   memset(&hMem, 0, sizeof(hMem));
-  v6 = (*(__int64 (__fastcall **)(__int64, __int16 *, STGMEDIUM *))(*(_QWORD *)a1 + 24LL))(
+  v6 = ((__int64 (__fastcall *)(struct IDataObject *, __int16 *, STGMEDIUM *))a1->lpVtbl->GetData)(
          a1,
          &ExtractedDragImageSourceCF,
          &hMem);

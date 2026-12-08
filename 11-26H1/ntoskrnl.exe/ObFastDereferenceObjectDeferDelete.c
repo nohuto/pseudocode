@@ -28,9 +28,9 @@
  *     ObpPushStackInfo
  */
 
-void __fastcall ObFastDereferenceObjectDeferDelete(signed __int64 *a1, ULONG_PTR a2, unsigned int a3)
+void __fastcall ObFastDereferenceObjectDeferDelete(_SLIST_ENTRY *a1, ULONG_PTR a2, unsigned int a3)
 {
-  signed __int64 v4; // rax
+  signed __int64 Next; // rax
   signed __int64 v5; // rtt
   volatile signed __int64 *v6; // rsi
   signed __int64 v7; // rdi
@@ -38,16 +38,16 @@ void __fastcall ObFastDereferenceObjectDeferDelete(signed __int64 *a1, ULONG_PTR
   signed __int64 BugCheckParameter4; // rdi
 
   _m_prefetchw(a1);
-  v4 = *a1;
-  while ( (a2 ^ v4) < 0xF )
+  Next = (signed __int64)a1->Next;
+  while ( (a2 ^ Next) < 0xF )
   {
-    v5 = v4;
-    v4 = _InterlockedCompareExchange64(a1, v4 + 1, v4);
-    if ( v5 == v4 )
+    v5 = Next;
+    Next = _InterlockedCompareExchange64((volatile signed __int64 *)a1, Next + 1, Next);
+    if ( v5 == Next )
     {
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(a2 - 48, -1LL, a3);
+        ObpPushStackInfo(a2 - 48, -1, a3);
       }
       return;
     }
@@ -55,7 +55,7 @@ void __fastcall ObFastDereferenceObjectDeferDelete(signed __int64 *a1, ULONG_PTR
   v6 = (volatile signed __int64 *)(a2 - 48);
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v6, 0xFFFFFFFFLL, a3);
+    ObpPushStackInfo((__int64)v6, -1, a3);
   }
   v7 = _InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL);
   v8 = v7 <= 1;

@@ -271,7 +271,7 @@ LABEL_59:
         AcquireSRWLockExclusive((PSRWLOCK)(a1 + 56));
         v53.m128i_i64[0] = a1 + 56;
         std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-          (__int64 *)(a1 + 64),
+          (RTL_SRWLOCK *)(a1 + 64),
           (__int64)dwProcessId,
           (char *)v48);
         v32 = v39;
@@ -330,7 +330,7 @@ LABEL_59:
     AcquireSRWLockExclusive((PSRWLOCK)(a1 + 56));
     v46 = a1 + 56;
     std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-      (__int64 *)(a1 + 64),
+      (RTL_SRWLOCK *)(a1 + 64),
       (__int64)&v53,
       (char *)v48);
     v10 = v54;

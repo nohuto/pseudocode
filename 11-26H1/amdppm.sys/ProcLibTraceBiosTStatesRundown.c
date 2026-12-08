@@ -23,7 +23,7 @@ char __fastcall ProcLibTraceBiosTStatesRundown(__int64 a1)
   __int64 v12; // rax
   __int64 v13; // rcx
   __int64 v14; // rax
-  int v15; // eax
+  __int64 v15; // rax
   unsigned int v17; // [rsp+30h] [rbp-79h] BYREF
   int v18; // [rsp+34h] [rbp-75h] BYREF
   int v19; // [rsp+38h] [rbp-71h] BYREF
@@ -104,7 +104,7 @@ LABEL_13:
       v14 = *(_QWORD *)(a1 + 280);
       if ( (v14 & 0x3000000) != 0 )
       {
-        v15 = 3;
+        LODWORD(v15) = 3;
       }
       else
       {

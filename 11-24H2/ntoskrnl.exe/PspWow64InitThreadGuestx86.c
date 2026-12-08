@@ -7,14 +7,14 @@
  *     memset_0
  */
 
-void *__fastcall PspWow64InitThreadGuestx86(__int64 a1, __int64 a2, int a3, int a4, int a5, int a6)
+void *__fastcall PspWow64InitThreadGuestx86(__int64 a1, PCONTEXT_EX a2, int a3, int a4, int a5, int a6)
 {
   _DWORD *v7; // rbp
   int v10; // edx
   bool v11; // zf
   void *result; // rax
 
-  v7 = (_DWORD *)(a2 + *(int *)(a2 + 8));
+  v7 = (_DWORD *)((char *)&a2->All + a2->Legacy.Offset);
   v10 = a4 - 4 * (ExGenRandom(1) & 0x1FF);
   v11 = (*(_BYTE *)(a1 + 1872) & 0x40) == 0;
   v7[44] = a5;

@@ -15,15 +15,15 @@
 
 __int64 __fastcall OffBitBlt(
         __int64 (__fastcall *a1)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int),
-        int *a2,
+        struct _POINTL *a2,
         __int64 a3,
-        _DWORD *a4,
+        struct _POINTL *a4,
         __int64 a5,
         __int64 a6,
         __int64 a7,
         __int64 a8,
-        _DWORD *a9,
-        __int64 *a10,
+        struct _RECTL *a9,
+        struct _POINTL *a10,
         __int64 a11,
         __int64 a12,
         __int64 *a13,
@@ -33,16 +33,16 @@ __int64 __fastcall OffBitBlt(
   __int64 v16; // r9
   __int64 (__fastcall *v17)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int); // r10
   __int64 *v18; // r14
-  __int64 *v19; // r15
-  int v20; // esi
-  int v21; // edi
+  struct _POINTL *v19; // r15
+  LONG x; // esi
+  LONG y; // edi
   __int64 v22; // r8
   int v23; // ecx
   int v24; // edi
   int v25; // esi
   unsigned int v26; // r14d
-  int v28; // [rsp+60h] [rbp-71h] BYREF
-  int v29; // [rsp+64h] [rbp-6Dh]
+  LONG v28; // [rsp+60h] [rbp-71h] BYREF
+  LONG v29; // [rsp+64h] [rbp-6Dh]
   __int64 v30; // [rsp+68h] [rbp-69h] BYREF
   __int64 v31; // [rsp+70h] [rbp-61h] BYREF
   __int64 (__fastcall *v32)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int); // [rsp+78h] [rbp-59h]
@@ -59,8 +59,8 @@ __int64 __fastcall OffBitBlt(
   v17 = a1;
   v18 = a13;
   v19 = a10;
-  v20 = *a2;
-  v21 = a2[1];
+  x = a2->x;
+  y = a2->y;
   v38 = a5;
   v37 = a11;
   v33 = a3;
@@ -69,16 +69,16 @@ __int64 __fastcall OffBitBlt(
   v32 = a1;
   v34 = a6;
   v35 = a8;
-  if ( a7 && (v20 || v21) )
+  if ( a7 && (x || y) )
   {
-    *(_DWORD *)(a7 + 4) += v20;
-    *(_DWORD *)(a7 + 12) += v20;
-    *(_DWORD *)(a7 + 8) += v21;
-    *(_DWORD *)(a7 + 16) += v21;
+    *(_DWORD *)(a7 + 4) += x;
+    *(_DWORD *)(a7 + 12) += x;
+    *(_DWORD *)(a7 + 8) += y;
+    *(_DWORD *)(a7 + 16) += y;
     if ( *(_BYTE *)(a7 + 20) )
     {
-      v28 = v20;
-      v29 = v21;
+      v28 = x;
+      v29 = y;
       RGNOBJ::bOffset(a7 + 56, (__int64)&v28);
       v17 = v32;
       v15 = v33;
@@ -86,28 +86,28 @@ __int64 __fastcall OffBitBlt(
       v16 = v35;
     }
   }
-  v23 = v20 + *a9;
+  v23 = x + a9->left;
   v30 = 0LL;
   v39[0] = v23;
-  v39[2] = v20 + a9[2];
-  v39[1] = v21 + a9[1];
-  v39[3] = v21 + a9[3];
+  v39[2] = x + a9->right;
+  v39[1] = y + a9->top;
+  v39[3] = y + a9->bottom;
   if ( a10 )
   {
-    LODWORD(v30) = *a4 + *(_DWORD *)a10;
-    v19 = &v30;
-    HIDWORD(v30) = a4[1] + *((_DWORD *)a10 + 1);
+    LODWORD(v30) = a4->x + a10->x;
+    v19 = (struct _POINTL *)&v30;
+    HIDWORD(v30) = a4->y + a10->y;
   }
   v31 = 0LL;
   if ( a13 )
   {
-    LODWORD(v31) = v20 + *(_DWORD *)a13;
+    LODWORD(v31) = x + *(_DWORD *)a13;
     v18 = &v31;
-    HIDWORD(v31) = v21 + *((_DWORD *)a13 + 1);
+    HIDWORD(v31) = y + *((_DWORD *)a13 + 1);
   }
-  v24 = -v21;
-  v25 = -v20;
-  v26 = v17(v15, v38, v22, a7, v16, v39, v19, v37, v36, v18, a14);
+  v24 = -y;
+  v25 = -x;
+  v26 = v17(v15, v38, v22, a7, v16, v39, (__int64 *)v19, v37, v36, v18, a14);
   if ( a7 && (v25 || v24) )
   {
     *(_DWORD *)(a7 + 4) += v25;

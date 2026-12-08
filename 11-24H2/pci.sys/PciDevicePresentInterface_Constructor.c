@@ -26,16 +26,24 @@ __int64 __fastcall PciDevicePresentInterface_Constructor(
   }
   *(_QWORD *)(a5 + 8) = a1;
   *(_WORD *)(a5 + 2) = 1;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciDevicePresentInterface_Reference);
-  PciGetDriverProxyEndpoint((_QWORD *)(v6 + 24), (__int64)PciDevicePresentInterface_Dereference);
-  PciGetDriverProxyEndpoint((_QWORD *)(v7 + 32), (__int64)PciDevicePresentInterface_DevicePresent);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciDevicePresentInterface_Reference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v6 + 24),
+    (__int64)PciDevicePresentInterface_Dereference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v7 + 32),
+    (__int64)PciDevicePresentInterface_DevicePresent);
   if ( v10 < 0x30u )
   {
     v11 = v9;
   }
   else
   {
-    PciGetDriverProxyEndpoint((_QWORD *)(v8 + 40), (__int64)PciDevicePresentInterface_DevicePresentEx);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v8 + 40),
+      (__int64)PciDevicePresentInterface_DevicePresentEx);
   }
   *(_WORD *)v8 = v11;
   return 0LL;

@@ -43,7 +43,7 @@ __int64 __fastcall ExpUpdateTimerResolution(char a1, unsigned int a2, unsigned _
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpKernelResolutionLock, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&ExpKernelResolutionLock);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&ExpKernelResolutionLock);
       }
     }
     else

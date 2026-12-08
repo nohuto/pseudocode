@@ -38,7 +38,7 @@ __int64 __fastcall KeSetAffinityProcess(struct _KPROCESS *a1, char a2, struct _K
   unsigned __int16 Count; // ax
   unsigned __int16 v19; // r14
   __int64 *v20; // r15
-  signed __int64 v21; // r13
+  char *v21; // r13
   char v22; // r12
   __int64 v23; // r8
   bool v24; // zf
@@ -96,7 +96,7 @@ __int64 __fastcall KeSetAffinityProcess(struct _KPROCESS *a1, char a2, struct _K
   if ( v8 && (*(_DWORD *)&v5->0 & 0x1000) != 0 )
   {
     LOBYTE(v12) = CurrentIrql;
-    KiReleaseProcessLockExclusive((__int64)v5, v12);
+    KiReleaseProcessLockExclusive(v5, v12);
     return 3221225485LL;
   }
   v13 = v25;
@@ -128,7 +128,7 @@ LABEL_17:
     {
       if ( a3->Bitmap[v15] )
       {
-        KiSetIdealNodeProcessByGroup((__int64)v5, 0LL, v15);
+        KiSetIdealNodeProcessByGroup(v5, 0LL, v15);
         if ( !v6 )
         {
           v6 = 1;
@@ -149,16 +149,16 @@ LABEL_16:
   if ( Affinity->Count )
   {
     v20 = (__int64 *)&Affinity->8;
-    v21 = (char *)a3 - (char *)Affinity;
+    v21 = (char *)((char *)a3 - (char *)Affinity);
     v22 = 0;
     do
     {
       v23 = *v20;
       if ( *v20 )
       {
-        if ( v19 < a3->Count && (*(__int64 *)((char *)v20 + v21) | v23) != v23 )
+        if ( v19 < a3->Count && (*(_QWORD *)&v21[(_QWORD)v20] | v23) != v23 )
         {
-          v23 |= *(__int64 *)((char *)v20 + v21);
+          v23 |= *(_QWORD *)&v21[(_QWORD)v20];
           v22 = 1;
         }
         KeAddGroupAffinityEx(&v33.Count, v19, v23);
@@ -185,8 +185,8 @@ LABEL_22:
   KiProcessDeferredReadyList(CurrentPrcb, &v29, CurrentIrql);
   if ( v7 )
   {
-    KiUpdateProcessAvailableCpuState((__int64)v5, 0);
-    KiNotifyAvailableCpusChangeProcess((__int64)v5);
+    KiUpdateProcessAvailableCpuState(v5, 0);
+    KiNotifyAvailableCpusChangeProcess(v5);
   }
   return 0LL;
 }

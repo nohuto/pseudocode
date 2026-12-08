@@ -20,9 +20,9 @@
 struct DXGSESSIONDATA *__fastcall DXGGLOBAL::GetSessionData(DXGGLOBAL *this)
 {
   __int64 v1; // rbx
-  __int64 v2; // rdi
+  struct DXGSESSIONDATA *v2; // rdi
   __int64 CurrentProcessSessionId; // rsi
-  __int64 v4; // rbx
+  struct DXGSESSIONDATA *v4; // rbx
   DXGFASTMUTEX *v6; // [rsp+50h] [rbp-18h] BYREF
   char v7; // [rsp+58h] [rbp-10h]
 
@@ -31,7 +31,7 @@ struct DXGSESSIONDATA *__fastcall DXGGLOBAL::GetSessionData(DXGGLOBAL *this)
   if ( v1 )
   {
     v7 = 0;
-    CurrentProcessSessionId = (unsigned int)PsGetCurrentProcessSessionId();
+    CurrentProcessSessionId = (unsigned int)PsGetCurrentProcessSessionId(this);
     v6 = (DXGFASTMUTEX *)(v1 + 88);
     if ( v1 == -88 )
     {
@@ -51,11 +51,11 @@ struct DXGSESSIONDATA *__fastcall DXGGLOBAL::GetSessionData(DXGGLOBAL *this)
     }
     else
     {
-      v4 = *(_QWORD *)(*(_QWORD *)(v1 + 48) + 8 * CurrentProcessSessionId);
+      v4 = *(struct DXGSESSIONDATA **)(*(_QWORD *)(v1 + 48) + 8 * CurrentProcessSessionId);
       v7 = 0;
       DXGFASTMUTEX::Release(v6);
-      return (struct DXGSESSIONDATA *)v4;
+      return v4;
     }
   }
-  return (struct DXGSESSIONDATA *)v2;
+  return v2;
 }

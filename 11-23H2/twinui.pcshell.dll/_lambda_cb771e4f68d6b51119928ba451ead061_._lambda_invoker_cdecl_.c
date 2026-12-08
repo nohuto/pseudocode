@@ -12,6 +12,6 @@ const struct winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplication
 {
   winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlApplicationStatics<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>::Current(
     a2,
-    a1);
+    (__m128d *)a1);
   return a1;
 }

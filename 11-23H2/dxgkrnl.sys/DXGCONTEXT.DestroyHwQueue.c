@@ -21,8 +21,8 @@
 void __fastcall DXGCONTEXT::DestroyHwQueue(DXGCONTEXT *this, struct DXGHWQUEUE *P, PERESOURCE **a3)
 {
   __int64 v6; // rcx
-  _QWORD *v7; // rcx
-  PVOID *v8; // rax
+  struct DXGHWQUEUE *v7; // rcx
+  struct DXGHWQUEUE **v8; // rax
 
   if ( !P )
   {
@@ -68,12 +68,12 @@ void __fastcall DXGCONTEXT::DestroyHwQueue(DXGCONTEXT *this, struct DXGHWQUEUE *
     DXGCONTEXT::DestroyHwQueueOnHost(this, P);
   }
   DXGHWQUEUE::DestroyCoreState(P, a3);
-  v7 = *(_QWORD **)P;
-  if ( *(struct DXGHWQUEUE **)(*(_QWORD *)P + 8LL) != P || (v8 = (PVOID *)*((_QWORD *)P + 1), *v8 != P) )
+  v7 = *(struct DXGHWQUEUE **)P;
+  if ( *(struct DXGHWQUEUE **)(*(_QWORD *)P + 8LL) != P || (v8 = (struct DXGHWQUEUE **)*((_QWORD *)P + 1), *v8 != P) )
   {
     __fastfail(3u);
   }
   *v8 = v7;
-  v7[1] = v8;
+  *((_QWORD *)v7 + 1) = v8;
   DXGHWQUEUE::`scalar deleting destructor'(P);
 }

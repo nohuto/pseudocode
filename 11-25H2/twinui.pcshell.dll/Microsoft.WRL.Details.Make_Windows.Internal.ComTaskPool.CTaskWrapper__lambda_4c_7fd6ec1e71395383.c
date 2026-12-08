@@ -29,7 +29,7 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
-    std::wstring::wstring((__int64)(v5 + 2), a2);
+    std::wstring::wstring((__int64)(v5 + 2), (_RTL_CRITICAL_SECTION *)a2);
     *((_DWORD *)v5 + 12) = *(_DWORD *)(a2 + 32);
     *((_BYTE *)v5 + 52) = *(_BYTE *)(a2 + 36);
     v6 = (_QWORD *)(a2 + 40);

@@ -30,10 +30,10 @@ __int64 __fastcall CAppTransitionManager::PrepareAppLayoutOperationForTransition
   __int64 v18; // [rsp+20h] [rbp-28h] BYREF
   int v19; // [rsp+28h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v21; // [rsp+58h] [rbp+10h] BYREF
+  struct IUnknown v21; // [rsp+58h] [rbp+10h] BYREF
 
   v4 = *(_QWORD *)a2;
-  v21 = 0LL;
+  v21.lpVtbl = 0LL;
   v9 = *(int (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(v4 + 32);
   v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v21);
   if ( v9(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v10) < 0 )
@@ -88,6 +88,6 @@ LABEL_14:
     (const char *)(unsigned int)v14);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
 LABEL_15:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
   return (unsigned int)v14;
 }

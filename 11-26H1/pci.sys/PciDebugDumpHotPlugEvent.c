@@ -20,8 +20,8 @@ void PciDebugDumpHotPlugEvent(__int64 a1, size_t a2, const char *a3, ...)
   int v9; // [rsp+20h] [rbp-458h]
   char pszDest[1024]; // [rsp+50h] [rbp-428h] BYREF
   __int64 argList; // [rsp+498h] [rbp+20h] BYREF
-  va_list argLista; // [rsp+498h] [rbp+20h]
   va_list va1; // [rsp+4A0h] [rbp+28h] BYREF
+  va_list argLista; // [rsp+498h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(argLista, a3);

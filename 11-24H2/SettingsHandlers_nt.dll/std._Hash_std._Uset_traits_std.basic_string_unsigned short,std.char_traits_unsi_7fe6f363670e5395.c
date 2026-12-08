@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::insert(
         float *a1,
-        __int64 a2,
+        HSTRING_HEADER *a2,
         _QWORD *a3)
 {
   __int64 v6; // r10
@@ -169,7 +169,7 @@ LABEL_16:
   }
   v19 = 0;
 LABEL_37:
-  *(_QWORD *)a2 = v12;
-  *(_BYTE *)(a2 + 8) = v19;
-  return a2;
+  a2->Reserved.Reserved1 = v12;
+  a2->Reserved.Reserved2[8] = v19;
+  return (__int64)a2;
 }

@@ -38,32 +38,31 @@ __int64 __fastcall CReadingPaneUpdateWorkItem::Dispatch(CReadingPaneUpdateWorkIt
   char v8; // di
   __int64 v10; // rcx
   int v11; // esi
-  int v12; // esi
-  int v13; // edi
-  __int64 v14; // rax
-  unsigned __int64 v15; // r12
-  volatile signed __int32 *v16; // r15
-  CReadingPaneModuleInner *v17; // rdi
-  volatile signed __int32 **v18; // rax
-  volatile signed __int32 *v19; // r15
-  unsigned __int64 v20; // r8
-  const char *v21; // r9
+  int v12; // edi
+  __int64 v13; // rax
+  unsigned __int64 v14; // r12
+  volatile signed __int32 *v15; // r15
+  CReadingPaneModuleInner *v16; // rdi
+  volatile signed __int32 **v17; // rax
+  volatile signed __int32 *v18; // r15
+  unsigned __int64 v19; // r8
+  const char *v20; // r9
   int PreviewerName; // eax
-  char *v23; // rdx
-  int v24; // [rsp+40h] [rbp-278h] BYREF
-  CReadingPaneModuleInner **v25; // [rsp+48h] [rbp-270h] BYREF
-  volatile signed __int32 *v26; // [rsp+50h] [rbp-268h] BYREF
-  HRESULT v27; // [rsp+58h] [rbp-260h]
-  _WORD *v28; // [rsp+60h] [rbp-258h]
+  char *v22; // rdx
+  int v23; // [rsp+40h] [rbp-278h] BYREF
+  CReadingPaneModuleInner **v24; // [rsp+48h] [rbp-270h] BYREF
+  volatile signed __int32 *v25; // [rsp+50h] [rbp-268h] BYREF
+  HRESULT v26; // [rsp+58h] [rbp-260h]
+  _WORD *v27; // [rsp+60h] [rbp-258h]
   LPVOID ppv; // [rsp+68h] [rbp-250h] BYREF
-  __int64 v30; // [rsp+70h] [rbp-248h] BYREF
+  __int64 v29; // [rsp+70h] [rbp-248h] BYREF
   LPVOID pv; // [rsp+78h] [rbp-240h] BYREF
   IID rclsid; // [rsp+80h] [rbp-238h] BYREF
-  int v33; // [rsp+90h] [rbp-228h] BYREF
+  int v32; // [rsp+90h] [rbp-228h] BYREF
   LPOLESTR lpsz; // [rsp+98h] [rbp-220h] BYREF
-  _BYTE v35[80]; // [rsp+A0h] [rbp-218h] BYREF
-  unsigned __int16 v36; // [rsp+F0h] [rbp-1C8h] BYREF
-  _BYTE v37[398]; // [rsp+F2h] [rbp-1C6h] BYREF
+  _BYTE v34[80]; // [rsp+A0h] [rbp-218h] BYREF
+  unsigned __int16 v35; // [rsp+F0h] [rbp-1C8h] BYREF
+  _BYTE v36[398]; // [rsp+F2h] [rbp-1C6h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2B8h] [rbp+0h]
 
   v2 = 0LL;
@@ -105,7 +104,7 @@ __int64 __fastcall CReadingPaneUpdateWorkItem::Dispatch(CReadingPaneUpdateWorkIt
       InterfaceAndReleaseStream = CoGetInterfaceAndReleaseStream(v5, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, &ppv);
     }
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
-    v27 = InterfaceAndReleaseStream;
+    v26 = InterfaceAndReleaseStream;
     if ( InterfaceAndReleaseStream < 0 )
     {
 LABEL_11:
@@ -113,7 +112,7 @@ LABEL_11:
       goto LABEL_12;
     }
     v6 = (CReadingPaneModuleInner **)((char *)this + 128);
-    v25 = (CReadingPaneModuleInner **)((char *)this + 128);
+    v24 = (CReadingPaneModuleInner **)((char *)this + 128);
     CReadingPaneModuleInner::_CollectSqmData(*((LPVOID **)this + 16), (struct IShellItem *)ppv);
     if ( !(unsigned int)IsReadingPaneEnabled()
       || (v7 = 1, !(unsigned int)IsReadingPaneVisible(*((struct IUnknown **)*v6 + 27))) )
@@ -124,7 +123,7 @@ LABEL_11:
     rclsid = GUID_NULL;
     if ( v7 )
     {
-      LODWORD(v30) = 0;
+      LODWORD(v29) = 0;
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60997921>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60997921>::GetImpl'::`2'::impl) )
       {
         if ( *((int *)this + 24) >= 0 )
@@ -136,7 +135,7 @@ LABEL_11:
         v8 = 0;
         goto LABEL_58;
       }
-      if ( (int)GetPreviewerCLSID((struct IShellItem *)ppv, &rclsid, (enum HANDLERFLAGS *)&v30) < 0 )
+      if ( (int)GetPreviewerCLSID((struct IShellItem *)ppv, &rclsid, (enum HANDLERFLAGS *)&v29) < 0 )
       {
 LABEL_58:
         v7 = 0;
@@ -152,172 +151,172 @@ LABEL_58:
       }
     }
 LABEL_66:
-    v33 = 39;
+    v32 = 39;
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60997921>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60997921>::GetImpl'::`2'::impl) )
     {
-      v11 = *((unsigned __int8 *)this + 92);
+      LODWORD(this) = *((unsigned __int8 *)this + 92);
     }
     else
     {
-      v11 = 0;
-      v30 = 0LL;
+      LODWORD(this) = 0;
+      v29 = 0LL;
       if ( (*(int (__fastcall **)(LPVOID, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)ppv + 24LL))(
              ppv,
              0LL,
              &BHID_AssociationArray,
              &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57,
-             &v30) >= 0 )
+             &v29) >= 0 )
       {
-        v11 = (*(int (__fastcall **)(__int64, __int64, __int64, const wchar_t *, _BYTE *, int *))(*(_QWORD *)v30 + 32LL))(
-                v30,
-                16LL,
-                16LL,
-                L"{e357fccd-a995-4576-b01f-234630154e96}",
-                v35,
-                &v33) >= 0;
+        this = (CReadingPaneUpdateWorkItem *)((*(int (__fastcall **)(__int64, __int64, __int64, const wchar_t *, _BYTE *, int *))(*(_QWORD *)v29 + 32LL))(
+                                                v29,
+                                                16LL,
+                                                16LL,
+                                                L"{e357fccd-a995-4576-b01f-234630154e96}",
+                                                v34,
+                                                &v32) >= 0);
       }
-      if ( v30 )
+      if ( v29 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v30 + 16LL))(v30);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v29 + 16LL))(v29);
       }
     }
     if ( v7 )
     {
       if ( !v8 )
       {
-        v13 = 0;
-        LODWORD(v30) = 0;
+        v12 = 0;
+        LODWORD(v29) = 0;
         CReadingPaneModuleInner::_SetCurrentCLSID(*v6, &rclsid);
-        v12 = 4;
+        v11 = 4;
         goto LABEL_30;
       }
-      v13 = -2147217659;
-      v12 = 2;
+      v12 = -2147217659;
+      v11 = 2;
     }
     else
     {
-      if ( v11 )
+      if ( (_DWORD)this )
       {
-        v12 = 5;
-        v24 = 5;
-        v17 = *v6;
+        v11 = 5;
+        v23 = 5;
+        v16 = *v6;
         if ( EtwEventEnabled(Microsoft_Windows_Shell_Core_Provider_Context, &PreviewPane_PreviewStatus) )
         {
-          *(_OWORD *)((char *)v17 + 344) = xmmword_180646EF8;
+          *(_OWORD *)((char *)v16 + 344) = xmmword_180646EF8;
         }
-        v13 = 0;
-        LODWORD(v30) = 0;
+        v12 = 0;
+        LODWORD(v29) = 0;
         rclsid = (IID)xmmword_180646EF8;
         goto LABEL_31;
       }
-      v12 = 1;
-      v13 = -2147217660;
+      v11 = 1;
+      v12 = -2147217660;
     }
-    LODWORD(v30) = v13;
+    LODWORD(v29) = v12;
 LABEL_30:
-    v24 = v12;
+    v23 = v11;
 LABEL_31:
     pv = 0LL;
-    v14 = *(_QWORD *)ppv;
+    v13 = *(_QWORD *)ppv;
     pv = 0LL;
-    if ( (*(int (__fastcall **)(LPVOID, const PROPERTYKEY *, LPVOID *))(v14 + 136))(ppv, &PKEY_FileExtension, &pv) >= 0 )
+    if ( (*(int (__fastcall **)(LPVOID, const PROPERTYKEY *, LPVOID *))(v13 + 136))(ppv, &PKEY_FileExtension, &pv) >= 0 )
     {
-      v28 = pv;
-      v18 = tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::ensure_data((volatile signed __int32 **)(*((_QWORD *)*v6 + 33) + 320LL));
+      v27 = pv;
+      v17 = tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::ensure_data((volatile signed __int32 **)(*((_QWORD *)*v6 + 33) + 320LL));
       try
       {
-        v19 = *v18;
-        v26 = v19;
-        if ( v19 )
+        v18 = *v17;
+        v25 = v18;
+        if ( v18 )
         {
-          _InterlockedIncrement(v19 + 90);
+          _InterlockedIncrement(v18 + 90);
         }
-        tip2::details::shared_data<1,0,0>::begin_update((__int64)(v19 + 2));
-        v15 = -1LL;
-        v20 = -1LL;
+        tip2::details::shared_data<1,0,0>::begin_update((__int64)(v18 + 2));
+        v14 = -1LL;
+        v19 = -1LL;
         do
         {
-          ++v20;
+          ++v19;
         }
-        while ( v28[v20] );
-        std::wstring::_Assign<unsigned short>((char *)v19 + 320, v28, v20);
-        if ( v19 )
+        while ( v27[v19] );
+        std::wstring::_Assign<unsigned short>((char *)v18 + 320, v27, v19);
+        if ( v18 )
         {
-          tip2::details::shared_data<1,0,0>::end_update((__int64)(v19 + 2));
-          wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::reset(&v26);
+          tip2::details::shared_data<1,0,0>::end_update((__int64)(v18 + 2));
+          wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::reset(&v25);
         }
-        wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>(&v26);
+        wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>(&v25);
       }
       catch ( ... )
       {
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x560,
-          (unsigned int)"shell\\shell32\\readingpanemodule.cpp",
-          v21);
-        v12 = v24;
-        v13 = v30;
-        InterfaceAndReleaseStream = v27;
-        v6 = v25;
+          (__int64)"shell\\shell32\\readingpanemodule.cpp",
+          v20);
+        v11 = v23;
+        v12 = v29;
+        InterfaceAndReleaseStream = v26;
+        v6 = v24;
         goto LABEL_32;
       }
     }
     else
     {
 LABEL_32:
-      v15 = -1LL;
+      v14 = -1LL;
     }
     lpsz = 0LL;
     if ( StringFromCLSID(&rclsid, &lpsz) >= 0 )
     {
-      v25 = (CReadingPaneModuleInner **)lpsz;
-      v16 = *tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::ensure_data((volatile signed __int32 **)(*((_QWORD *)*v6 + 33) + 320LL));
-      v26 = v16;
-      if ( v16 )
+      v24 = (CReadingPaneModuleInner **)lpsz;
+      v15 = *tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::ensure_data((volatile signed __int32 **)(*((_QWORD *)*v6 + 33) + 320LL));
+      v25 = v15;
+      if ( v15 )
       {
-        _InterlockedIncrement(v16 + 90);
+        _InterlockedIncrement(v15 + 90);
       }
-      tip2::details::shared_data<1,0,0>::begin_update((__int64)(v16 + 2));
+      tip2::details::shared_data<1,0,0>::begin_update((__int64)(v15 + 2));
       do
       {
-        ++v15;
+        ++v14;
       }
-      while ( *((_WORD *)v25 + v15) );
-      std::wstring::_Assign<unsigned short>((char *)v16 + 288, v25, v15);
-      if ( v16 )
+      while ( *((_WORD *)v24 + v14) );
+      std::wstring::_Assign<unsigned short>((char *)v15 + 288, v24, v14);
+      if ( v15 )
       {
-        tip2::details::shared_data<1,0,0>::end_update((__int64)(v16 + 2));
-        wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::reset(&v26);
+        tip2::details::shared_data<1,0,0>::end_update((__int64)(v15 + 2));
+        wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::reset(&v25);
       }
-      wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>(&v26);
+      wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>(&v25);
     }
-    if ( (unsigned int)(v12 - 3) <= 2 )
+    if ( (unsigned int)(v11 - 3) <= 2 )
     {
-      v36 = 0;
-      memset_0(v37, 0, sizeof(v37));
-      PreviewerName = _GetPreviewerName(&rclsid, &v36);
-      v23 = (char *)*v6 + 328;
-      v25 = (CReadingPaneModuleInner **)pv;
+      v35 = 0;
+      memset_0(v36, 0, sizeof(v36));
+      PreviewerName = _GetPreviewerName(&rclsid, &v35);
+      v22 = (char *)*v6 + 328;
+      v24 = (CReadingPaneModuleInner **)pv;
       if ( PreviewerName < 0 )
       {
         PreviewPaneTelemetry::PreviewRequested<enum CReadingPaneModuleInner::COVER_SHEET_STATE &,unsigned short const (&)[1],_GUID &,unsigned short *,bool &>(
-          &v24,
-          (__int64)v23,
+          &v23,
+          (__int64)v22,
           (__int64)&rclsid,
-          (__int64 *)&v25,
-          v23);
+          (__int64 *)&v24,
+          v22);
       }
       else
       {
         PreviewPaneTelemetry::PreviewRequested<enum CReadingPaneModuleInner::COVER_SHEET_STATE &,unsigned short (&)[200],_GUID &,unsigned short *,bool &>(
-          &v24,
-          (__int64)&v36,
+          &v23,
+          (__int64)&v35,
           (__int64)&rclsid,
-          (__int64 *)&v25,
-          v23);
+          (__int64 *)&v24,
+          v22);
       }
     }
-    CReadingPaneModuleInner::_UpdateCoverSheets((__int64)*v6, v12, 0LL, v13);
+    CReadingPaneModuleInner::_UpdateCoverSheets((__int64)*v6, v11, 0LL, v12);
     if ( lpsz )
     {
       CoTaskMemFree(lpsz);

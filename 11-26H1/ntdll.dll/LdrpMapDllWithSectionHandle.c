@@ -139,7 +139,7 @@ LABEL_4:
       }
       else
       {
-        v5 = LdrpCompleteMapModule(a1, (__int64)v12, v9);
+        v5 = LdrpCompleteMapModule(a1, v12, v9);
         if ( v5 >= 0 )
         {
           v5 = LdrpProcessMappedModule(v7, *(_DWORD *)(a1 + 32), 1);

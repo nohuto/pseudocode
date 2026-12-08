@@ -21,7 +21,7 @@
 void __fastcall xxxDrawSB2(struct tagWND *a1, __m128i *a2, HDC a3, int a4, char a5)
 {
   __int64 v6; // kr00_8
-  int v9; // r15d
+  __int32 v9; // r15d
   int v11; // esi
   UINT DpiForSystem; // eax
   int DpiDependentMetric; // r14d
@@ -44,7 +44,7 @@ void __fastcall xxxDrawSB2(struct tagWND *a1, __m128i *a2, HDC a3, int a4, char 
   tagRECT v30; // xmm6
   __int64 v31; // rax
   HBRUSH v32; // r9
-  struct tagSBCALC *v33; // rdx
+  __m128i *v33; // rdx
   tagRECT *v34; // rdx
   tagRECT *v35; // rcx
   UINT v36; // eax
@@ -122,7 +122,7 @@ LABEL_16:
 LABEL_19:
             v31 = GreSelectBrush((__int64)a3, v47);
             v32 = (HBRUSH)ColorObjects;
-            v33 = (struct tagSBCALC *)&v52;
+            v33 = &v52;
 LABEL_36:
             v44 = v31;
             DrawThumb2((__int64)a1, v33, a3, v32, a4, v23);
@@ -200,7 +200,7 @@ LABEL_32:
 LABEL_35:
           v31 = GreSelectBrush((__int64)a3, v48);
           v32 = (HBRUSH)v50;
-          v33 = (struct tagSBCALC *)a2;
+          v33 = a2;
           goto LABEL_36;
         }
       }

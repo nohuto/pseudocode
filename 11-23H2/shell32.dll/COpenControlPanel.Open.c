@@ -41,7 +41,7 @@ __int64 __fastcall COpenControlPanel::Open(IUnknown **this, WCHAR *a2, char *a3,
   __int64 v20; // rdx
   WCHAR *v21; // rax
   HWND v22; // r13
-  const unsigned __int16 *v23; // r8
+  unsigned __int16 *v23; // r8
   signed int LastError; // eax
   bool v25; // r14
   __int64 v26; // rdx
@@ -55,7 +55,7 @@ __int64 __fastcall COpenControlPanel::Open(IUnknown **this, WCHAR *a2, char *a3,
   WCHAR *v34; // rax
   const WCHAR *ArgsW; // rax
   const WCHAR *v36; // rax
-  const WCHAR *v37; // rcx
+  char *v37; // rcx
   int fuStyle; // [rsp+20h] [rbp-E0h]
   bool v39; // [rsp+40h] [rbp-C0h] BYREF
   bool v40; // [rsp+41h] [rbp-BFh] BYREF
@@ -221,7 +221,7 @@ __int64 __fastcall COpenControlPanel::Open(IUnknown **this, WCHAR *a2, char *a3,
       else
       {
         v36 = &pszStart;
-        v37 = (const WCHAR *)a3;
+        v37 = a3;
         if ( a3 )
         {
           if ( *(_WORD *)a3 )
@@ -231,7 +231,7 @@ __int64 __fastcall COpenControlPanel::Open(IUnknown **this, WCHAR *a2, char *a3,
         }
         else
         {
-          v37 = &pszStart;
+          v37 = (char *)&pszStart;
         }
         Error = StringCchPrintfW(pszPath, 780LL, L"%s%s%s", v45, v36, v37);
         if ( Error < 0 )
@@ -291,7 +291,7 @@ LABEL_36:
         }
         v23 = L"DesktopBackground";
       }
-      return (unsigned int)COpenControlPanel::Open((COpenControlPanel *)this, L"Microsoft.Display", v23, a4);
+      return (unsigned int)COpenControlPanel::Open(this, (WCHAR *)L"Microsoft.Display", (char *)v23, a4);
     }
     if ( a3 && *(_WORD *)a3 )
     {

@@ -15,7 +15,7 @@ __int64 __fastcall LoggingUtil::AppIdCensorUtility::CensorAppIdBuffer(WCHAR *a1,
 {
   const unsigned __int16 *v4; // rcx
   const char *v5; // r9
-  LPWSTR FileNameW; // rax
+  char *FileNameW; // rax
   unsigned __int16 *v8; // [rsp+40h] [rbp+8h] BYREF
 
   *a2 = 0LL;
@@ -25,15 +25,15 @@ __int64 __fastcall LoggingUtil::AppIdCensorUtility::CensorAppIdBuffer(WCHAR *a1,
     {
       if ( PathIsFileSpecW(a1) )
       {
-        FileNameW = a1;
+        FileNameW = (char *)a1;
       }
       else
       {
-        FileNameW = PathFindFileNameW(a1);
+        FileNameW = (char *)PathFindFileNameW(a1);
       }
       wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
         &v8,
-        (char *)FileNameW,
+        FileNameW,
         0xFFFFFFFFFFFFFFFFuLL,
         v5);
       *a2 = v8;

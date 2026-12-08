@@ -116,10 +116,10 @@ __int64 __fastcall lambda_4edb015cfe9b61f9f6a23a5771f981be_::operator()(__int64 
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v24);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v24,
-      *(_QWORD *)(a1 + 8));
+      *(struct IInspectable **)(a1 + 8));
     v18 = *(_QWORD *)(a1 + 8);
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      v19,
+      (HSTRING_HEADER *)v19,
       (__int64 *)&v24);
     v9 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::Foundation::IAsyncOperationCompletedHandler_impl_Windows::Foundation::Internal::AggregateType_bool_unsigned_char___::___Windows::Foundation::IAsyncOperation_bool____enum_ABI::Windows::Foundation::AsyncStatus__::DelegateInvokeHelper_Windows::Foundation::IAsyncOperationCompletedHandler_bool___lambda_b87bffec138a6adcdc30da192408acc3___1_Windows::Foundation::IAsyncOperation_bool____enum_ABI::Windows::Foundation::AsyncStatus___lambda_b87bffec138a6adcdc30da192408acc3___(
            (__int64 *)&ppAgileReference,

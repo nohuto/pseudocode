@@ -200,7 +200,7 @@ __int64 __fastcall CSurfaceBrush::ComputeLayout(
   v111 = 0LL;
   memset(&v129, 0, sizeof(v129));
   v10 = *(__int64 (__fastcall **)(CSwapchainRenderStrategy *, const struct CSurfaceBrush *, const struct D2D_SIZE_F *, struct D2D_SIZE_F *, struct D2D_RECT_F *, struct D2D_MATRIX_3X2_F *))(*(_QWORD *)v9 + 72LL);
-  if ( (char *)v10 == (char *)CVisualSurfaceRenderStrategy::GetLayoutParameters )
+  if ( v10 == CVisualSurfaceRenderStrategy::GetLayoutParameters )
   {
     Surface = CSurfaceBrush::GetSurface(this, (__int64)CVisualSurfaceRenderStrategy::GetLayoutParameters, (__int64)a3);
     SourceSize = CVisualSurface::GetSourceSize(Surface);

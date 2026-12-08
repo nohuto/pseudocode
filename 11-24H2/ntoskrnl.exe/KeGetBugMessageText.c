@@ -7,14 +7,14 @@
  *     <none>
  */
 
-char __fastcall KeGetBugMessageText(unsigned int a1, __int64 a2)
+char __fastcall KeGetBugMessageText(unsigned int a1, STRING *a2)
 {
   char v4; // r8
   _DWORD *v5; // rax
   __int64 i; // rcx
   unsigned __int16 *v7; // rcx
   __int64 j; // rdx
-  unsigned __int16 *v9; // rcx
+  char *v9; // rcx
   __int64 v10; // rax
 
   v4 = 0;
@@ -30,16 +30,16 @@ char __fastcall KeGetBugMessageText(unsigned int a1, __int64 a2)
         {
           v7 = (unsigned __int16 *)((char *)v7 + *v7);
         }
-        v9 = v7 + 2;
+        v9 = (char *)(v7 + 2);
         v10 = -1LL;
         do
         {
           ++v10;
         }
-        while ( *((_BYTE *)v9 + v10) );
-        *(_QWORD *)(a2 + 8) = v9;
-        *(_WORD *)a2 = v10;
-        *(_WORD *)(a2 + 2) = v10;
+        while ( v9[v10] );
+        a2->Buffer = v9;
+        a2->Length = v10;
+        a2->MaximumLength = v10;
         return 1;
       }
       v5 += 3;

@@ -26,7 +26,7 @@
 
 __int64 __fastcall NtfsFinishBuffers(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         unsigned int a5,
@@ -43,7 +43,7 @@ __int64 __fastcall NtfsFinishBuffers(
   ULONG v18; // r10d
   int v19; // edx
   __int64 v20; // r8
-  _MDL *v21; // rax
+  _MDL *MdlAddress; // rax
   LONGLONG v22; // r8
   __int64 v23; // rcx
   unsigned int v24; // edx
@@ -133,7 +133,7 @@ __int64 __fastcall NtfsFinishBuffers(
   LONGLONG v108; // [rsp+150h] [rbp-B8h]
   __int64 v109; // [rsp+158h] [rbp-B0h]
   __int64 v110; // [rsp+160h] [rbp-A8h]
-  __int64 v111; // [rsp+168h] [rbp-A0h]
+  PIRP v111; // [rsp+168h] [rbp-A0h]
   __int64 v112; // [rsp+170h] [rbp-98h]
   _BYTE v113[64]; // [rsp+180h] [rbp-88h] BYREF
 
@@ -262,7 +262,7 @@ LABEL_202:
       NtfsCheckpointCurrentTransaction(a1);
     }
 LABEL_3:
-    if ( a2 == *(_QWORD *)(a1 + 112) && !*(_DWORD *)(a7 + 68) )
+    if ( a2 == *(PIRP *)(a1 + 112) && !*(_DWORD *)(a7 + 68) )
     {
       if ( *(_BYTE *)(a7 + 107) )
       {
@@ -319,7 +319,7 @@ LABEL_166:
   }
   if ( *(_QWORD *)(a3 + 504) && *(int *)(a3 + 200) >= 0 && *(_DWORD *)(a3 + 256) == 128 && qword_140099940 )
   {
-    NtfsDecryptBuffers(v12, a2, a3, a4, a6, a7);
+    NtfsDecryptBuffers(v12, (__int64)a2, a3, a4, a6, a7);
     a4 = (__int64)Src;
     v12 = v94;
   }
@@ -342,14 +342,14 @@ LABEL_166:
   v79 = 0;
   v72 = 0;
   v99 = a7 + 48;
-  v21 = *(_MDL **)(a7 + 48);
-  MemoryDescriptorList = v21;
-  if ( !v21 )
+  MdlAddress = *(_MDL **)(a7 + 48);
+  MemoryDescriptorList = MdlAddress;
+  if ( !MdlAddress )
   {
-    v21 = *(_MDL **)(a2 + 8);
-    MemoryDescriptorList = v21;
+    MdlAddress = a2->MdlAddress;
+    MemoryDescriptorList = MdlAddress;
   }
-  v103 = v21;
+  v103 = MdlAddress;
   FragmentOffset = (v18 - 1) & a4;
   v91 = (a4 + v20 - FragmentOffset) >> v19;
   if ( (unsigned __int8)NtfsLookupAllocation(a1, a3, v91, &v90, &v87) )
@@ -451,7 +451,7 @@ LABEL_25:
     v68 = 0;
     if ( !v29 )
     {
-      NtfsFillMdl(a1, (__int64)MemoryDescriptorList, v30, *(_DWORD *)(a7 + 64) + v72, 0);
+      NtfsFillMdl(a1, MemoryDescriptorList, v30, *(_DWORD *)(a7 + 64) + v72, 0);
 LABEL_40:
       v33 = UncompressedBufferSize;
       goto LABEL_146;
@@ -460,7 +460,7 @@ LABEL_40:
     {
       NtfsCopyIntoMdl(
         a1,
-        (__int64)MemoryDescriptorList,
+        MemoryDescriptorList,
         v30,
         *(_DWORD *)(a7 + 64) + v72,
         (char *)(*(_QWORD *)(a7 + 32) + FragmentOffset + v79));
@@ -733,7 +733,7 @@ LABEL_40:
         {
           memmove(v106, PoolWithTag, v88);
         }
-        NtfsReservedUnmapBuffer(v107, (__int64)v113);
+        NtfsReservedUnmapBuffer(v107, (_MDL *)v113);
         if ( v11 >= 0 )
         {
           v50 = v88;
@@ -756,7 +756,7 @@ LABEL_40:
           {
             v49 = NumberOfBytes;
           }
-          NtfsFillMdl(a1, (__int64)MemoryDescriptorList, v49, (_DWORD)v82 + UncompressedBufferSize + *Srcc, 0xDFu);
+          NtfsFillMdl(a1, MemoryDescriptorList, v49, (_DWORD)v82 + UncompressedBufferSize + *Srcc, 0xDFu);
           v50 = 4096LL;
           v51 = NumberOfBytes;
           if ( NumberOfBytes < 0x1000 )
@@ -776,7 +776,7 @@ LABEL_40:
       v33 = UncompressedBufferSize;
       if ( UncompressedBufferSize != v42 )
       {
-        NtfsFillMdl(a1, (__int64)MemoryDescriptorList, UncompressedBufferSize - v42, v72 + v42 + *Srcc, 0);
+        NtfsFillMdl(a1, MemoryDescriptorList, UncompressedBufferSize - v42, v72 + v42 + *Srcc, 0);
         goto LABEL_40;
       }
     }

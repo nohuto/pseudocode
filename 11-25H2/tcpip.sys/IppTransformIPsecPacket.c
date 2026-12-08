@@ -146,7 +146,7 @@ __int64 __fastcall IppTransformIPsecPacket(
         {
           break;
         }
-        result = IPsecInsertIPHeader(v27, (__int64)Alignment, v32, v25, v26, a7, v31);
+        result = IPsecInsertIPHeader(v27, Alignment, v32, v25, v26, a7, v31);
         if ( (int)result < 0 )
         {
           break;

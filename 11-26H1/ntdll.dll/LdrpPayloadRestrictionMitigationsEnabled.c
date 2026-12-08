@@ -14,18 +14,18 @@ char LdrpPayloadRestrictionMitigationsEnabled()
   bool v2; // al
 
   v0 = 1;
-  v1 = (((unsigned __int64)qword_1801E04F8 >> 20) & 3) == 1
-    || (BYTE2(qword_1801E04F8) & 3) == 1
-    || (BYTE3(qword_1801E04F8) & 3) == 1
-    || (((unsigned __int64)qword_1801E04F8 >> 28) & 3) == 1
-    || (BYTE4(qword_1801E04F8) & 3) == 1
-    || (BYTE5(qword_1801E04F8) & 3) == 1;
-  v2 = (((unsigned __int64)qword_1801E0530 >> 20) & 3) == 1
-    || (BYTE2(qword_1801E0530) & 3) == 1
-    || (BYTE3(qword_1801E0530) & 3) == 1
-    || (((unsigned __int64)qword_1801E0530 >> 28) & 3) == 1
-    || (BYTE4(qword_1801E0530) & 3) == 1
-    || (BYTE5(qword_1801E0530) & 3) == 1;
+  v1 = ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 20) & 3) == 1
+    || (BYTE2(LdrSystemDllInitBlock.MitigationOptionsMap.Map[1]) & 3) == 1
+    || (BYTE3(LdrSystemDllInitBlock.MitigationOptionsMap.Map[1]) & 3) == 1
+    || ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 28) & 3) == 1
+    || (BYTE4(LdrSystemDllInitBlock.MitigationOptionsMap.Map[1]) & 3) == 1
+    || (BYTE5(LdrSystemDllInitBlock.MitigationOptionsMap.Map[1]) & 3) == 1;
+  v2 = ((LdrSystemDllInitBlock.MitigationAuditOptionsMap.Map[1] >> 20) & 3) == 1
+    || (BYTE2(LdrSystemDllInitBlock.MitigationAuditOptionsMap.Map[1]) & 3) == 1
+    || (BYTE3(LdrSystemDllInitBlock.MitigationAuditOptionsMap.Map[1]) & 3) == 1
+    || ((LdrSystemDllInitBlock.MitigationAuditOptionsMap.Map[1] >> 28) & 3) == 1
+    || (BYTE4(LdrSystemDllInitBlock.MitigationAuditOptionsMap.Map[1]) & 3) == 1
+    || (BYTE5(LdrSystemDllInitBlock.MitigationAuditOptionsMap.Map[1]) & 3) == 1;
   if ( !v1 && !v2 )
   {
     return 0;

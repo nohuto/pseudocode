@@ -1248,7 +1248,7 @@ LABEL_287:
     {
       goto LABEL_355;
     }
-    v147 = (const EVENT_DESCRIPTOR *)&EventNonReadWriteRequestComplete;
+    v147 = &EventNonReadWriteRequestComplete;
     goto LABEL_354;
   }
   if ( *(_BYTE *)v145 != 15 )
@@ -1276,7 +1276,7 @@ LABEL_287:
     {
       goto LABEL_355;
     }
-    v147 = (const EVENT_DESCRIPTOR *)&EventPnpRequestComplete;
+    v147 = &EventPnpRequestComplete;
 LABEL_354:
     LODWORD(BugCheckParameter4) = *(_DWORD *)(a2 + 48);
     McTemplateK0pd_EtwWriteTransfer(v144, v147, &v190, a2, BugCheckParameter4);

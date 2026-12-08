@@ -63,7 +63,7 @@ void *__fastcall KeSynchronizeAddressPolicy(__int64 a1)
     if ( v7 )
     {
       KiIpiSendPacket(0, (char *)&v11, (__int64)KiSynchronizeAddressPolicyTarget, 1LL, 0LL, 0LL);
-      KiIpiStallOnPacketTargetsPrcb(v10, (__int64)CurrentPrcb);
+      KiIpiStallOnPacketTargetsPrcb(v10, CurrentPrcb);
     }
     if ( KiIrqlFlags )
     {

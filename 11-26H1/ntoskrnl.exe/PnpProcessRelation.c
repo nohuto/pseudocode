@@ -28,19 +28,18 @@
 
 __int64 __fastcall PnpProcessRelation(__int64 a1, int a2, signed int a3, __int64 a4, __int64 *BugCheckParameter3)
 {
-  int v5; // r15d
   int v9; // eax
   __int64 v10; // r8
   SIZE_T v11; // r9
   ULONG_PTR BugCheckParameter4; // rbx
   __int64 result; // rax
   int v14; // ecx
-  _QWORD *v15; // rdi
+  struct _DEVICE_OBJECT *v15; // rdi
   int v16; // ebx
   int v17; // edi
   __int64 v18; // r8
   SIZE_T v19; // r9
-  _QWORD *v20; // rdi
+  struct _DEVICE_OBJECT *v20; // rdi
   int v21; // ebx
   int v22; // edi
   __int64 v23; // r8
@@ -159,7 +158,6 @@ __int64 __fastcall PnpProcessRelation(__int64 a1, int a2, signed int a3, __int64
   _GROUP_AFFINITY PreviousAffinity; // [rsp+88h] [rbp-9h] BYREF
 
   v133 = a3;
-  v5 = a4;
   P = 0LL;
   if ( (a2 & 0xFFFFFFFB) != 0 )
   {
@@ -193,7 +191,7 @@ LABEL_3:
   {
     if ( v9 == -1073741771 )
     {
-      LODWORD(BugCheckParameter4) = PnpProcessBusRelations(a1, a2, a3, v5, (ULONG_PTR)BugCheckParameter3);
+      LODWORD(BugCheckParameter4) = PnpProcessBusRelations(a1, a2, a3, a4, (ULONG_PTR)BugCheckParameter3);
     }
     else if ( v9 != -1073741670 )
     {
@@ -455,7 +453,7 @@ LABEL_3:
     }
     return 3221225473LL;
   }
-  result = PnpProcessBusRelations(a1, a2, a3, v5, (ULONG_PTR)BugCheckParameter3);
+  result = PnpProcessBusRelations(a1, a2, a3, a4, (ULONG_PTR)BugCheckParameter3);
   if ( (int)result >= 0 )
   {
     v14 = *(_DWORD *)(a1 + 300);
@@ -465,12 +463,12 @@ LABEL_3:
     }
     if ( (unsigned int)(v14 - 777) <= 1 || (unsigned int)(v14 - 780) <= 1 )
     {
-      v15 = *(_QWORD **)(a1 + 32);
+      v15 = *(struct _DEVICE_OBJECT **)(a1 + 32);
       memset_0(&v134, 0, 0x48uLL);
       v134 = 1819;
       v135 = 3;
       PreviousAffinity = 0LL;
-      v16 = PnpSetDeviceAffinityThread((__int64)v15, &PreviousAffinity);
+      v16 = PnpSetDeviceAffinityThread(v15, &PreviousAffinity);
       v17 = IopSynchronousCall(v15, (__int64)&v134, STATUS_NOT_SUPPORTED, 0LL, &P);
       if ( v16 )
       {
@@ -542,7 +540,7 @@ LABEL_3:
               }
               KeBugCheckEx(0xCAu, 0xBuLL, BugCheckParameter4, 3uLL, 0LL);
             }
-            v132 = PnpProcessRelation(v30, a2, 0, v5, (ULONG_PTR)BugCheckParameter3);
+            v132 = PnpProcessRelation(v30, a2, 0, a4, BugCheckParameter3);
             ObfDereferenceObject((PVOID)BugCheckParameter4);
             LODWORD(BugCheckParameter4) = v132;
             v25 = (unsigned int *)P;
@@ -560,12 +558,12 @@ LABEL_43:
 LABEL_12:
     if ( a2 && (unsigned int)(a2 - 5) > 1 )
     {
-      v20 = *(_QWORD **)(a1 + 32);
+      v20 = *(struct _DEVICE_OBJECT **)(a1 + 32);
       memset_0(&v134, 0, 0x48uLL);
       v134 = 1819;
       v135 = 1;
       PreviousAffinity = 0LL;
-      v21 = PnpSetDeviceAffinityThread((__int64)v20, &PreviousAffinity);
+      v21 = PnpSetDeviceAffinityThread(v20, &PreviousAffinity);
       v22 = IopSynchronousCall(v20, (__int64)&v134, STATUS_NOT_SUPPORTED, 0LL, &P);
       if ( v21 )
       {
@@ -635,7 +633,7 @@ LABEL_12:
               }
               KeBugCheckEx(0xCAu, 0xBuLL, BugCheckParameter4, 1uLL, 0LL);
             }
-            v132 = PnpProcessRelation(v52, a2, 0, v5, (ULONG_PTR)BugCheckParameter3);
+            v132 = PnpProcessRelation(v52, a2, 0, a4, BugCheckParameter3);
             ObfDereferenceObject((PVOID)BugCheckParameter4);
             LODWORD(BugCheckParameter4) = v132;
             v25 = (unsigned int *)P;
@@ -648,7 +646,7 @@ LABEL_12:
         }
       }
     }
-    result = PnpProcessDependencyRelations(a1, a2, v133 != 0, v5, (ULONG_PTR)BugCheckParameter3);
+    result = PnpProcessDependencyRelations(a1, a2, v133 != 0, a4, (ULONG_PTR)BugCheckParameter3);
     if ( (int)result >= 0 )
     {
       LODWORD(BugCheckParameter4) = 0;

@@ -45,7 +45,7 @@ __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
     {
       if ( (gDebugger & 0xD0) != 0 )
       {
-        ConPrintf("Zero");
+        ConPrintf("Zero", v8, a3, a4);
       }
       return v4;
     }
@@ -54,7 +54,7 @@ __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
       *(_QWORD *)(a3 + 16) = 1LL;
       if ( (gDebugger & 0xD0) != 0 )
       {
-        ConPrintf("One");
+        ConPrintf("One", v8 - 1, a3, a4);
       }
       return v4;
     }

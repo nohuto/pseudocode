@@ -42,7 +42,7 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, char a2, 
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheapInUsePageOfflineNotifyLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapInUsePageOfflineNotifyLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapInUsePageOfflineNotifyLock);
   }
   KeAbPostRelease((ULONG_PTR)&WheapInUsePageOfflineNotifyLock);
   return 0LL;

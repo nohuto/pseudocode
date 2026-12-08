@@ -19,29 +19,31 @@ __int64 __fastcall CConfirmationInterrupt::_SetAppUsageFromInfo(
   int v3; // edi
   int InfoForFileInUse; // ebx
   __int64 v6; // r8
-  __int64 (__fastcall *v7)(__int64, LPVOID *); // rbx
+  __int64 (__fastcall *v7)(struct IUnknownVtbl *, LPVOID *); // rbx
   unsigned int v8; // edx
   int v10; // [rsp+20h] [rbp-40h]
-  __int64 v11; // [rsp+30h] [rbp-30h] BYREF
+  IUnknown v11; // [rsp+30h] [rbp-30h] BYREF
   LPCWSTR psz; // [rsp+38h] [rbp-28h] BYREF
   int v13; // [rsp+40h] [rbp-20h] BYREF
   LPVOID pv; // [rsp+48h] [rbp-18h] BYREF
 
   v3 = a3;
   *a2 = 0LL;
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   psz = 0LL;
   InfoForFileInUse = GetInfoForFileInUse(*((_QWORD *)this + 10), (__int64)&v11);
   if ( InfoForFileInUse >= 0 )
   {
     pv = 0LL;
-    v7 = *(__int64 (__fastcall **)(__int64, LPVOID *))(*(_QWORD *)v11 + 24LL);
+    v7 = (__int64 (__fastcall *)(struct IUnknownVtbl *, LPVOID *))*((_QWORD *)v11.lpVtbl->QueryInterface + 3);
     CoTaskMemFree(0LL);
-    InfoForFileInUse = v7(v11, &pv);
+    InfoForFileInUse = v7(v11.lpVtbl, &pv);
     if ( InfoForFileInUse >= 0 )
     {
       v13 = 0;
-      InfoForFileInUse = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v11 + 32LL))(v11, &v13);
+      InfoForFileInUse = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, int *))v11.lpVtbl->QueryInterface + 4))(
+                           v11.lpVtbl,
+                           &v13);
       if ( InfoForFileInUse >= 0 )
       {
         if ( v13 )

@@ -13,10 +13,10 @@
  *     PiSwProcessRemove
  */
 
-void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
+void __fastcall PiSwProcessParentRemoveIrp(PDEVICE_OBJECT a1)
 {
   char *v1; // rbp
-  __int64 v3; // rdx
+  PVOID DeviceNode; // rdx
   __int64 v4; // rbx
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v6; // rsi
@@ -26,7 +26,7 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
   char *v10; // r8
   struct _DEVICE_OBJECT *v11; // r14
   __int64 *DeviceExtension; // r15
-  char *DeviceNode; // rcx
+  char *v13; // rcx
   __int64 v14; // rdx
   int v15; // r11d
   const wchar_t *v16; // r10
@@ -37,13 +37,13 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
   v1 = 0LL;
   if ( a1 )
   {
-    v3 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+    DeviceNode = a1->DeviceObjectExtension->DeviceNode;
   }
   else
   {
-    v3 = 0LL;
+    DeviceNode = 0LL;
   }
-  v4 = (v3 + 40) & -(__int64)(v3 != 0);
+  v4 = ((unsigned __int64)DeviceNode + 40) & -(__int64)(DeviceNode != 0LL);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquireResourceExclusiveLite(&PiSwLockObj, 1u);
@@ -53,14 +53,14 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
     v9 = v6;
     v10 = v1;
     v6 = (__int64 *)*v6;
-    if ( v9[2] == a1 )
+    if ( (PDEVICE_OBJECT)v9[2] == a1 )
     {
       v11 = (struct _DEVICE_OBJECT *)v9[3];
       DeviceExtension = (__int64 *)v11->DeviceExtension;
-      DeviceNode = (char *)v11->DeviceObjectExtension->DeviceNode;
+      v13 = (char *)v11->DeviceObjectExtension->DeviceNode;
       v14 = *DeviceExtension;
-      v1 = DeviceNode + 40;
-      if ( !DeviceNode )
+      v1 = v13 + 40;
+      if ( !v13 )
       {
         v1 = v10;
       }
@@ -113,7 +113,7 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
       }
       if ( (DeviceExtension[1] & 0x20) == 0 )
       {
-        PiSwProcessRemove((__int64)v11, 0);
+        PiSwProcessRemove(v11, 0);
       }
       PiSwDestroyDeviceObject(v11);
     }

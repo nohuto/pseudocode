@@ -30,10 +30,8 @@ __int64 __fastcall CPenWorkspaceExperienceManager::Show(HSTRING *this, char *a2)
   __int64 v12; // rdx
   HSTRING_HEADER *v13; // rax
   clock_t v15; // eax
-  int v16[2]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v17; // [rsp+28h] [rbp-50h]
-  __int64 v18; // [rsp+30h] [rbp-48h]
-  HSTRING_HEADER v19; // [rsp+38h] [rbp-40h] BYREF
+  HSTRING_HEADER v16; // [rsp+20h] [rbp-58h] BYREF
+  HSTRING_HEADER v17; // [rsp+38h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
   v4 = SingleViewExperienceLogging::Provider((__int64)this);
@@ -58,11 +56,9 @@ __int64 __fastcall CPenWorkspaceExperienceManager::Show(HSTRING *this, char *a2)
   }
   if ( a2 && *(_WORD *)a2 )
   {
-    *(_QWORD *)v16 = 0LL;
-    v17 = 0LL;
-    v18 = 0LL;
+    memset(&v16, 0, sizeof(v16));
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-            v16,
+            &v16,
             (char *)L"Windows.Internal.ShellExperience.PenWorkspace",
             0x2DuLL);
     v11 = v10;
@@ -75,11 +71,11 @@ LABEL_16:
         v12,
         (__int64)"shell\\twinui\\experiencemanagers\\lib\\penworkspaceexperiencemanager.cpp",
         (const char *)(unsigned int)v10);
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v16);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
       return v11;
     }
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-            v16,
+            &v16,
             (char *)L" ",
             1uLL);
     v11 = v10;
@@ -88,14 +84,14 @@ LABEL_16:
       v12 = 1559LL;
       goto LABEL_16;
     }
-    v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(v16, a2);
+    v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v16, a2);
     v11 = v10;
     if ( v10 < 0 )
     {
       v12 = 1560LL;
       goto LABEL_16;
     }
-    v13 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v19, (const WCHAR **)v16);
+    v13 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v17, (const WCHAR **)&v16);
     v10 = CSingleViewShellExperience::SetArgs(this + 18, (HSTRING)v13[1].Reserved.Reserved1);
     v11 = v10;
     if ( v10 < 0 )
@@ -103,7 +99,7 @@ LABEL_16:
       v12 = 1562LL;
       goto LABEL_16;
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v16);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
   }
   v15 = clock();
   *((_DWORD *)this + 151) = 1;

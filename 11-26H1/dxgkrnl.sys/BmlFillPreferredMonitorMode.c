@@ -131,7 +131,7 @@ LABEL_51:
       ActiveSize = v31->VideoSignalInfo.ActiveSize;
       ++v10;
     }
-    MonitorModePreference = BmlGetMonitorModePreference((__int64)v31, v36, a3);
+    MonitorModePreference = BmlGetMonitorModePreference(v31, v36, a3);
     v18 = (unsigned __int8)v35;
     if ( MonitorModePreference == 11 )
     {

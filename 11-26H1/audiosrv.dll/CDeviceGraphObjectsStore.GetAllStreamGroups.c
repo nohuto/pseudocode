@@ -85,7 +85,7 @@ __int64 __fastcall CDeviceGraphObjectsStore::GetAllStreamGroups(__int64 a1, __in
       return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                              retaddr,
                              (void *)0x273,
-                             (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphstore.cpp",
+                             (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphstore.cpp",
                              v9);
     }
   }

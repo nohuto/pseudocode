@@ -15,14 +15,14 @@ __int64 __fastcall MiDeleteLargeUserPde(__int64 a1, unsigned __int64 *a2, int a3
   __int64 *v5; // r8
   unsigned __int64 v8; // rdi
   int v9; // r12d
-  __int64 v10; // r14
+  unsigned __int64 v10; // r14
   unsigned __int64 v11; // rbx
   unsigned __int64 i; // rax
   __int64 *v13; // rsi
-  __int64 v14; // rdx
+  unsigned __int64 *v14; // rdx
   __int64 v15; // rbx
   __int64 *v17; // [rsp+60h] [rbp+8h]
-  unsigned int v18; // [rsp+70h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+70h] [rbp+18h] BYREF
 
   v3 = *a2;
   v5 = *(__int64 **)(a1 + 184);
@@ -60,9 +60,9 @@ LABEL_11:
       goto LABEL_13;
     }
 LABEL_17:
-    v14 = (__int64)a2;
+    v14 = a2;
     v13 = v17;
-    MiDecommitAddTbFlushEntries(*v17, v14, a3, v8);
+    MiDecommitAddTbFlushEntries(*v17, (__int64)v14, a3, v8);
 LABEL_13:
     if ( (v9 & 0x10) != 0 )
     {
@@ -86,7 +86,7 @@ LABEL_19:
   v15 = 48 * (v11 & 0xFFFFFFFFFFLL) - 0x220000000000LL;
   if ( *(__int64 *)(v15 + 40) >= 0 )
   {
-    v18 = 0;
+    v18.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v15 + 24), 0x3FuLL) )
     {
       do

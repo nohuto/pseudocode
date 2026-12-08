@@ -37,7 +37,7 @@ __int64 __fastcall NtfsGetBootAreaInfo(__int64 a1, _IRP *a2)
   MasterIrp = a2->AssociatedIrp.MasterIrp;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v17,
                        v15,
                        (__int64)&v18,

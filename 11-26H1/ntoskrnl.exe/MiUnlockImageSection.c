@@ -43,7 +43,7 @@ __int64 __fastcall MiUnlockImageSection(__int64 a1, volatile signed __int32 *a2,
     result = *(_QWORD *)&stru_140E2D510.SuspendEvent.Header.Lock;
     if ( *(_QWORD *)&stru_140E2D510.SuspendEvent.Header.Lock )
     {
-      result = ExpUnblockPushLock(&stru_140E2D510.SuspendEvent, 0LL, 0LL);
+      LODWORD(result) = ExpUnblockPushLock((volatile __int64 *)&stru_140E2D510.SuspendEvent.Header.Lock, 0LL, 0);
     }
   }
   if ( !CurrentIrql )

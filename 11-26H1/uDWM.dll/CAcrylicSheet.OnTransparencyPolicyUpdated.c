@@ -12,7 +12,7 @@
 __int64 __fastcall CAcrylicSheet::OnTransparencyPolicyUpdated(CAcrylicSheet *this)
 {
   int *v2; // rax
-  int v4; // [rsp+20h] [rbp-18h] BYREF
+  struct tagPOINT v4; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v4);
   CVisual::SetDirtyFlags(this, *v2);

@@ -11,8 +11,8 @@
 
 char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rsi
-  unsigned __int64 *v4; // rcx
+  _RTL_BITMAP_EX *v3; // rsi
+  __int64 v4; // rcx
   unsigned __int64 *v5; // r14
   unsigned __int64 v6; // rax
   __int64 *v7; // rdx
@@ -39,9 +39,9 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
   __int64 v28; // r8
   unsigned __int64 v29; // rax
   unsigned __int64 v30; // r8
-  __int64 v31; // r15
+  unsigned __int64 *v31; // r15
   unsigned __int64 v32; // r13
-  _QWORD *v33; // r9
+  unsigned __int64 *v33; // r9
   __int64 m; // r8
   unsigned __int64 v35; // r8
   __int64 v36; // rcx
@@ -53,7 +53,7 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
   unsigned __int64 v42; // rax
   int v43; // eax
   __int64 v44; // rax
-  __int128 v46; // [rsp+20h] [rbp-58h] BYREF
+  _RTL_BITMAP_EX v46; // [rsp+20h] [rbp-58h] BYREF
   unsigned __int64 v47; // [rsp+88h] [rbp+10h]
   __int64 MillisecondCounter; // [rsp+90h] [rbp+18h]
   __int64 v49; // [rsp+98h] [rbp+20h] BYREF
@@ -65,10 +65,10 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
   {
     MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);
   }
-  v3 = a1 + 544;
+  v3 = (_RTL_BITMAP_EX *)(a1 + 544);
   v47 = *(_QWORD *)(a1 + 544);
   IopLiveDumpRemoveSystemCacheFromDump(a1, a2, &v49);
-  v4 = (unsigned __int64 *)(a1 + 656);
+  v4 = a1 + 656;
   v5 = (unsigned __int64 *)(a1 + 600);
   while ( v5 )
   {
@@ -145,7 +145,7 @@ LABEL_26:
             }
 LABEL_29:
             v14 = v47;
-            v3 = a1 + 544;
+            v3 = (_RTL_BITMAP_EX *)(a1 + 544);
           }
           else
           {
@@ -164,17 +164,17 @@ LABEL_29:
           }
           else
           {
-            v31 = *(_QWORD *)(a1 + 552);
-            *(_QWORD *)&v46 = v17;
-            *((_QWORD *)&v46 + 1) = v31;
-            v32 = v31 + 8 * ((v17 - 1) >> 6);
+            v31 = *(unsigned __int64 **)(a1 + 552);
+            v46.SizeOfBitMap = v17;
+            v46.Buffer = v31;
+            v32 = (unsigned __int64)&v31[(v17 - 1) >> 6];
             do
             {
               if ( v17 <= v13 )
               {
                 break;
               }
-              v33 = (_QWORD *)(v31 + 8 * (v13 >> 6));
+              v33 = &v31[v13 >> 6];
               for ( m = *v33 | ((1LL << (v13 & 0x3F)) - 1); ; m = *v33 )
               {
                 v35 = ~m;
@@ -188,7 +188,7 @@ LABEL_29:
                 }
               }
               _BitScanForward64((unsigned __int64 *)&v36, v35);
-              v37 = (unsigned int)v36 + (((__int64)v33 - v31) >> 3 << 6);
+              v37 = (unsigned int)v36 + ((v33 - v31) << 6);
               if ( v37 > v17 )
               {
                 break;
@@ -205,7 +205,7 @@ LABEL_29:
               }
               _BitScanForward64(&n, n);
 LABEL_47:
-              v40 = (((__int64)v33 - v31) >> 3 << 6) + (unsigned int)n;
+              v40 = ((v33 - v31) << 6) + (unsigned int)n;
               if ( v40 > v17 )
               {
                 v40 = v17;
@@ -223,7 +223,7 @@ LABEL_47:
               }
               if ( v41 )
               {
-                RtlSetBitsEx((__int64)&v46, v37, v41);
+                RtlSetBitsEx(&v46, v37, v41);
                 *(_QWORD *)(a1 + 688) -= v41;
               }
               v43 = *(_DWORD *)(a1 + 80);
@@ -238,16 +238,16 @@ LABEL_47:
 LABEL_56:
           v14 = v47;
           v13 = v17 + v16;
-          v3 = a1 + 544;
+          v3 = (_RTL_BITMAP_EX *)(a1 + 544);
         }
         while ( v17 + v16 < v47 );
       }
 LABEL_57:
-      v4 = (unsigned __int64 *)(a1 + 656);
+      v4 = a1 + 656;
     }
     if ( v5 == (unsigned __int64 *)(a1 + 600) && (*(_DWORD *)(a1 + 40) & 4) != 0 )
     {
-      v5 = v4;
+      v5 = (unsigned __int64 *)v4;
     }
     else
     {

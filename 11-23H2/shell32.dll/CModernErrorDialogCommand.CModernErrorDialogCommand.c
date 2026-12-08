@@ -22,7 +22,7 @@ CModernErrorDialogCommand *__fastcall CModernErrorDialogCommand::CModernErrorDia
   }
   *(_QWORD *)this = &CModernErrorDialogCommand::`vftable';
   *((_QWORD *)this + 2) = a3;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 2);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 2);
   *((_DWORD *)this + 6) = a2;
   return this;
 }

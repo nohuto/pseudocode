@@ -20,7 +20,7 @@ __int64 __fastcall CAudioDGModule::InitializeSecurity(CAudioDGModule *this)
   DWORD v8; // edx
   HLOCAL v9; // rax
   DWORD v10; // r8d
-  _QWORD *v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
   unsigned __int16 v13; // dx
   HLOCAL v14; // rax
   DWORD dwAbsoluteSecurityDescriptorSize; // [rsp+68h] [rbp-9h] BYREF
@@ -137,15 +137,11 @@ LABEL_32:
     }
     goto LABEL_17;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x14u,
-      (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids,
-      12320);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids, 12320);
   }
   v7 = CoInitializeSecurity(v1, -1, 0LL, 0LL, 4u, 2u, 0LL, 0x3020u, 0LL);
   if ( v7 >= 0 )
@@ -163,9 +159,9 @@ LABEL_32:
     else
     {
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v13 = 22;
         goto LABEL_45;
@@ -175,13 +171,13 @@ LABEL_32:
   else
   {
     v12 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v13 = 21;
 LABEL_45:
-      WPP_SF_d(v12[2], v13, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids, v7);
+      WPP_SF_d(v12->Logger, v13, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids, v7);
     }
   }
 LABEL_17:
@@ -193,15 +189,11 @@ LABEL_17:
   LocalFree(pPrimaryGroup);
   if ( v7 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x17u,
-        (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids,
-        v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids, v7);
     }
     AudDGTraceLoggingErrorHelper("CAudioDGModule::InitializeSecurity", 656, v7);
   }

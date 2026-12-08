@@ -6,15 +6,15 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 *__fastcall wil::com_ptr_t<IPrivateEnumFlags,wil::err_exception_policy>::operator&(__int64 *a1)
+__int64 *__fastcall wil::com_ptr_t<IPrivateEnumFlags,wil::err_exception_policy>::operator&(_EVENT_DATA_DESCRIPTOR *a1)
 {
-  __int64 v2; // rcx
+  ULONGLONG Ptr; // rcx
 
-  v2 = *a1;
-  *a1 = 0LL;
-  if ( v2 )
+  Ptr = a1->Ptr;
+  a1->Ptr = 0LL;
+  if ( Ptr )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)Ptr + 16LL))(Ptr);
   }
-  return a1;
+  return (__int64 *)a1;
 }

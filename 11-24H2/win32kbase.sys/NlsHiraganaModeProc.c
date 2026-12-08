@@ -59,7 +59,7 @@ __int64 __fastcall NlsHiraganaModeProc(struct tagKE *a1, __int64 a2, __int64 a3)
       -1LL);
   }
   *((_WORD *)a1 + 1) |= 0xF2u;
-  if ( !*(_DWORD *)(W32GetUserSessionState(v7, v6, v8) + 15300) && !(unsigned int)NlsTestKeyStateToggle(0x15u, v15, v16) )
+  if ( !*(_DWORD *)(W32GetUserSessionState(v7, v6) + 15300) && !(unsigned int)NlsTestKeyStateToggle(0x15u, v15, v16) )
   {
     NlsKbdSendIMEProc(0LL, 0LL, v17);
   }

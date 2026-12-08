@@ -23,7 +23,7 @@ void __fastcall CAppThumbnailWindow::DirectionChangeTriggerFiredHandler(
         const struct winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartnerFiredEventArgs *a3)
 {
   _QWORD *v4; // rax
-  __int64 *PackagesForUser; // rax
+  struct IUnknown *PackagesForUser; // rax
   __int64 v6; // [rsp+20h] [rbp-20h] BYREF
   __int64 v7[3]; // [rsp+28h] [rbp-18h] BYREF
   __int64 v8; // [rsp+50h] [rbp+10h] BYREF
@@ -39,11 +39,11 @@ void __fastcall CAppThumbnailWindow::DirectionChangeTriggerFiredHandler(
     (__int64)v7,
     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 66);
   v4 = CAppThumbnailWindow::CreateTriggerConditionForDirectionChangeThreshold((__int64)this, &v6);
-  PackagesForUser = winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-                      &v9,
-                      &v8,
-                      v4,
-                      v7);
+  PackagesForUser = (struct IUnknown *)winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
+                                         &v9,
+                                         &v8,
+                                         v4,
+                                         (HSTRING_HEADER *)v7);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 65, PackagesForUser);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);

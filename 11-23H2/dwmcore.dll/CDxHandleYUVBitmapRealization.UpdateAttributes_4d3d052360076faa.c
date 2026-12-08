@@ -14,7 +14,7 @@ void __fastcall CDxHandleYUVBitmapRealization::UpdateAttributes(
         const struct CSM_BUFFER_ATTRIBUTES *a2)
 {
   int v2; // r11d
-  _DWORD *v3; // rsi
+  struct tagRECT *v3; // rsi
   char v4; // di
   const struct CSM_BUFFER_ATTRIBUTES *v5; // r9
   CDxHandleYUVBitmapRealization *v6; // r10
@@ -28,15 +28,15 @@ void __fastcall CDxHandleYUVBitmapRealization::UpdateAttributes(
   int v14; // eax
   _OWORD *v15; // rax
   __int64 v16; // r10
-  __int128 v17; // [rsp+20h] [rbp-18h] BYREF
+  struct tagRECT v17; // [rsp+20h] [rbp-18h] BYREF
   int v18; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = *((_DWORD *)this - 56);
-  v3 = (_DWORD *)((char *)this - 356);
+  v3 = (struct tagRECT *)((char *)this - 356);
   v4 = 0;
   v5 = a2;
   v6 = this;
-  v17 = *(_OWORD *)((char *)this - 356);
+  v17 = *(struct tagRECT *)((char *)this - 356);
   v7 = v2 != DisplayId::None && v2 != DisplayId::All;
   v8 = *((_DWORD *)a2 + 34) & 1;
   if ( v8 != (*((_DWORD *)v6 - 68) & 1) || *((_QWORD *)a2 + 1) != *((_QWORD *)v6 - 50) )

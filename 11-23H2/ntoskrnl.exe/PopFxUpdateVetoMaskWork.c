@@ -44,7 +44,7 @@ signed __int32 __fastcall PopFxUpdateVetoMaskWork(__int64 P)
             (volatile signed __int64 *)&PopFxUpdateDripsConstraintContext,
             0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PopFxUpdateDripsConstraintContext);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxUpdateDripsConstraintContext);
     }
     KeAbPostRelease((ULONG_PTR)&PopFxUpdateDripsConstraintContext);
     v4 = *(_QWORD *)(*(_QWORD *)(v1 + 48) + 32LL);
@@ -62,7 +62,7 @@ signed __int32 __fastcall PopFxUpdateVetoMaskWork(__int64 P)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopFxUpdateDripsConstraintContext, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopFxUpdateDripsConstraintContext);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxUpdateDripsConstraintContext);
   }
   return KeAbPostRelease((ULONG_PTR)&PopFxUpdateDripsConstraintContext);
 }

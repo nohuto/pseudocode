@@ -11,7 +11,7 @@
 __int64 __fastcall utl::_HashTable<unsigned long,utl::pair<unsigned long const,CTrackedProcess *>,utl::hash<unsigned long>,utl::equal_to<unsigned long>,utl::allocator<utl::pair<unsigned long const,CTrackedProcess *>>,0>::_InsertImpl<utl::pair<unsigned long,CTrackedProcess *>>(
         __int64 a1,
         __int64 a2,
-        __int64 a3)
+        EVENT_DESCRIPTOR *a3)
 {
   _DWORD *v6; // rax
   __int64 v8[2]; // [rsp+20h] [rbp-28h] BYREF
@@ -23,7 +23,7 @@ __int64 __fastcall utl::_HashTable<unsigned long,utl::pair<unsigned long const,C
   utl::_HashTable<unsigned long,utl::pair<unsigned long const,CTrackedProcess *>,utl::hash<unsigned long>,utl::equal_to<unsigned long>,utl::allocator<utl::pair<unsigned long const,CTrackedProcess *>>,0>::_FindInsertPos(
     a1,
     (__int64)v8,
-    (unsigned int *)a3);
+    (unsigned int *)&a3->Id);
   if ( v9 )
   {
     *(_QWORD *)a2 = v8[0];
@@ -37,8 +37,8 @@ LABEL_7:
     *(_BYTE *)(a2 + 8) = 0;
     return a2;
   }
-  v6[6] = *(_DWORD *)a3;
-  *((_QWORD *)v6 + 4) = *(_QWORD *)(a3 + 8);
+  v6[6] = *(_DWORD *)&a3->Id;
+  *((_QWORD *)v6 + 4) = a3->Keyword;
   *(_QWORD *)a2 = *utl::_HashTable<unsigned long,utl::pair<unsigned long const,CTrackedProcess *>,utl::hash<unsigned long>,utl::equal_to<unsigned long>,utl::allocator<utl::pair<unsigned long const,CTrackedProcess *>>,0>::_InsertAt(
                      a1,
                      &v10,

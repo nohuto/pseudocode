@@ -56,7 +56,7 @@ LABEL_14:
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     v10 = InetResolveLocalAddressAndSockAddrToPathAndAf(
             0LL,
-            (__int64)&RawInetTransport,
+            (__int64)RawInetTransport,
             *(_WORD *)(a3 + 104),
             *(int **)(a3 + 96),
             *(_QWORD *)(a3 + 120),

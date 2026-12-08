@@ -71,7 +71,7 @@ __int64 __fastcall CStorageLibraryUI::_ShowDialog(
     memset(v27, 0, 24);
     v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)v27,
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             996LL);
     if ( v11 >= 0 )
     {
@@ -103,7 +103,7 @@ __int64 __fastcall CStorageLibraryUI::_ShowDialog(
             memset(v26, 0, sizeof(v26));
             v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                     (__int64)v26,
-                    &_ImageBase,
+                    (HINSTANCE)&_ImageBase,
                     1000LL,
                     v22,
                     v19);

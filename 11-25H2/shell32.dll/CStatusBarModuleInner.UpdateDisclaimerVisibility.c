@@ -33,7 +33,7 @@ LABEL_3:
     v8 = 0;
     StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
       (char *)&v8,
-      &v9);
+      (_EVENT_DATA_DESCRIPTOR *)&v9);
     return;
   }
   v8 = 0;

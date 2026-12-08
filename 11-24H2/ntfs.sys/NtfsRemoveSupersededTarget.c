@@ -523,7 +523,7 @@ LABEL_85:
       return v42;
     }
   }
-  v44 = NtfsCheckFileForDelete(a1, (__int64)Irp, v170, a8, *(_QWORD *)(v15 + 16), v35, v157 & 1, (__int64)a4, v41, a10);
+  v44 = NtfsCheckFileForDelete(a1, Irp, v170, a8, *(_QWORD *)(v15 + 16), v35, v157 & 1, (__int64)a4, v41, a10);
   IsPosixRenameAllowed = v44;
   if ( v44 < 0 || *(_DWORD *)(*(_QWORD *)(v15 + 16) + 20LL) )
   {
@@ -579,7 +579,12 @@ LABEL_127:
         && *(_WORD *)v76 == 1797
         && (FsRtlCurrentBatchOplock(v76 + 11) || FsRtlCurrentOplockH(v76 + 11)) )
       {
-        v101 = FsRtlCheckOplock(v76 + 11, Irp, PoolWithTag, NtfsRenameOplockComplete, NtfsRenameOplockPrePostIrp);
+        v101 = FsRtlCheckOplock(
+                 v76 + 11,
+                 Irp,
+                 PoolWithTag,
+                 (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsRenameOplockComplete,
+                 (POPLOCK_FS_PREPOST_IRP)NtfsRenameOplockPrePostIrp);
         v42 = v101;
         if ( v101 )
         {

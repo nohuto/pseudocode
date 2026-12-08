@@ -25,7 +25,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   void *v8; // rcx
   DWORD v9; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v11; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v11; // [rsp+30h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_WidgetsOSState>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_WidgetsOSState>::GetImpl'::`2'::impl,
@@ -79,10 +79,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   DashboardTaskbarSettings::UnsubscribeFromDaSettingChanged(
     (void (__fastcall ****)(_QWORD, void *, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))this + 37,
     *((_QWORD *)this + 38));
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 37, &v11);
-  if ( v11 )
+  if ( v11.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v11);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v11);
   }
 }

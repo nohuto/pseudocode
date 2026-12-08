@@ -25,7 +25,7 @@ __int64 __fastcall CDelegatingTransfer::Advise(
   else
   {
     v5 = 0;
-    Microsoft::WRL::ComPtr<ITransferAdviseSink>::operator=(v3, (__int64)a2);
+    Microsoft::WRL::ComPtr<ITransferAdviseSink>::operator=(v3, a2);
     *a3 = 489438027;
   }
   return v5;

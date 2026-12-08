@@ -134,7 +134,7 @@ NTSTATUS NtFreeUserPhysicalPages(HANDLE ProcessHandle, PULONG_PTR NumberOfPages,
     v35 = 0LL;
     if ( v12 || (v12 = *(_KPROCESS **)(*((_QWORD *)v11 + 130) + 1296LL), (v34 = v12) != 0LL) )
     {
-      v15 = MiPageChainCount((__int64)v12);
+      v15 = MiPageChainCount(v12);
       v39 = v15;
       p_Mdl = 0LL;
       if ( v8 <= 0x200 )
@@ -210,7 +210,7 @@ NTSTATUS NtFreeUserPhysicalPages(HANDLE ProcessHandle, PULONG_PTR NumberOfPages,
             break;
           }
         }
-        v14 = MiBuildPhysicalPageFreeChain((__int64)v12, (__int64)p_Mdl, (__int64)&v42);
+        v14 = MiBuildPhysicalPageFreeChain(v12, (__int64)p_Mdl, (__int64)&v42);
         ByteOffset = p_Mdl->ByteOffset;
         v38 = ByteOffset;
         if ( ByteOffset )
@@ -235,7 +235,7 @@ NTSTATUS NtFreeUserPhysicalPages(HANDLE ProcessHandle, PULONG_PTR NumberOfPages,
             p_Mdl->ByteCount = ByteCount << 12;
             MiPreparePhysicalPagesMdlForFree((__int64)p_Mdl, 1uLL);
             MiFreePagesFromMdl((ULONG_PTR)p_Mdl, 0, 0, v34);
-            AweInfoPartition = MiGetAweInfoPartition((__int64)v34);
+            AweInfoPartition = MiGetAweInfoPartition(v34);
             v23 = -v40;
             _InterlockedAdd64((volatile signed __int64 *)(AweInfoPartition + 23464), -v40);
             if ( !v33 )

@@ -594,7 +594,7 @@ LABEL_94:
   }
   if ( (_DWORD)v12 == 1 )
   {
-    v13 = RaUnitCheckRemoveStateForDisabled(v12, a2);
+    v13 = RaUnitCheckRemoveStateForDisabled(v12, (PIRP)a2);
     if ( v13 < 0 )
     {
 LABEL_95:

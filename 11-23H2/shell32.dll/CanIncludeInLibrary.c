@@ -23,12 +23,12 @@ __int64 __fastcall CanIncludeInLibrary(struct IShellItem *a1)
   {
     return 0;
   }
-  if ( ItemIsSystemDrive((__int64)a1) )
+  if ( ItemIsSystemDrive(a1) )
   {
     return 0;
   }
   v2 = 1;
-  if ( !(unsigned int)CanIndexLocation(a1, 0LL) && !(unsigned int)IsFastLocation((__int64)a1, 1u) )
+  if ( !(unsigned int)CanIndexLocation(a1, 0LL) && !(unsigned int)IsFastLocation(a1, 1u) )
   {
     return 0;
   }

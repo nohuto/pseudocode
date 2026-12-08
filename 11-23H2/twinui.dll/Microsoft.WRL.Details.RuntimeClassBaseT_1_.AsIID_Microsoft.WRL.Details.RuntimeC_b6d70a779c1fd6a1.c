@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
         _DWORD *a2,
         struct IUnknown **a3)
 {
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   __int64 v5; // r10
   _DWORD *v6; // r9
   int CanCastTo; // ebx
@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v5);

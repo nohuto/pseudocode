@@ -171,7 +171,7 @@ LABEL_37:
 LABEL_25:
         if ( hdpa )
         {
-          DPA_DestroyCallback(hdpa, DPA_ReleaseCB<IChildId>, 0LL);
+          DPA_DestroyCallback(hdpa, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
           hdpa = 0LL;
           DPA_Destroy(0LL);
         }

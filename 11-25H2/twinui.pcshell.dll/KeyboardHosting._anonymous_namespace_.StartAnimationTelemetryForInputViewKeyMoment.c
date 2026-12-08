@@ -41,7 +41,7 @@ __int64 *__fastcall KeyboardHosting::_anonymous_namespace_::StartAnimationTeleme
   v4 = (__int64 *)winrt::WindowsUdk::UI::Composition::AnimationLastFrameTelemetry::GetForScenario(
                     (const struct winrt::guid *)v6,
                     &v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v6);
 LABEL_6:
   if ( *a1 )

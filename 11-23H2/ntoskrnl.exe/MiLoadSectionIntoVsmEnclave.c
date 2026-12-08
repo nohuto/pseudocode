@@ -38,7 +38,7 @@ __int64 __fastcall MiLoadSectionIntoVsmEnclave(
   __int64 v20; // r14
   __int64 v21; // r12
   int v22; // eax
-  _QWORD *v23; // rcx
+  _QWORD **v23; // rcx
   _WORD v24[2]; // [rsp+60h] [rbp-20h] BYREF
   int v25; // [rsp+64h] [rbp-1Ch] BYREF
   unsigned __int64 v26; // [rsp+68h] [rbp-18h] BYREF
@@ -130,8 +130,8 @@ LABEL_23:
     {
       Pool[8] = 2;
       *((_QWORD *)Pool + 2) = v18;
-      v23 = (_QWORD *)a2[11];
-      if ( (_QWORD *)*v23 != a2 + 10 )
+      v23 = (_QWORD **)a2[11];
+      if ( *v23 != a2 + 10 )
       {
         __fastfail(3u);
       }

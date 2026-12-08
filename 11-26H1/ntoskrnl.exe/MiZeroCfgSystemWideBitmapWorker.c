@@ -52,7 +52,7 @@ void __fastcall MiZeroCfgSystemWideBitmapWorker(unsigned int *a1, unsigned __int
   ULONG_PTR v25; // rsi
   unsigned __int64 v26; // rdi
   unsigned __int64 v27; // rbx
-  __int64 v28; // r14
+  ULONG_PTR v28; // r14
   unsigned __int64 v29; // r8
   char v30; // r9
   unsigned __int64 v31; // r8
@@ -76,14 +76,14 @@ void __fastcall MiZeroCfgSystemWideBitmapWorker(unsigned int *a1, unsigned __int
   __int64 v49; // rax
   __int64 PteShadow; // rax
   __int64 v51; // r13
-  __int64 v52; // rax
-  __int64 v53; // r14
+  unsigned __int64 v52; // rax
+  unsigned __int64 v53; // r14
   size_t v54; // r8
   void *v55; // rcx
   _QWORD *v56; // r14
   __int64 v57; // rax
   unsigned __int64 v58; // r8
-  unsigned int v59; // [rsp+20h] [rbp-49h] BYREF
+  _KSCHEDULING_GROUP_POLICY v59; // [rsp+20h] [rbp-49h] BYREF
   __int64 v60; // [rsp+28h] [rbp-41h]
   __int64 v61; // [rsp+30h] [rbp-39h]
   unsigned __int64 v62; // [rsp+38h] [rbp-31h] BYREF
@@ -236,7 +236,7 @@ LABEL_10:
                 v33 = MiTransferSoftwarePte(*(_QWORD *)(v25 + 16), v32, v31, v30);
                 v34 = 48 * (*(_QWORD *)(v25 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
                 *(_QWORD *)v17 = v33;
-                v59 = 0;
+                v59.Value = 0;
                 while ( _interlockedbittestandset64((volatile signed __int32 *)(v34 + 24), 0x3FuLL) )
                 {
                   do
@@ -257,7 +257,7 @@ LABEL_10:
                   MiPfnShareCountIsZero(v34, 0LL);
                 }
                 _InterlockedAnd64((volatile signed __int64 *)(v34 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-                MiInsertPageInFreeOrZeroedList(v28, 2LL);
+                MiInsertPageInFreeOrZeroedList(v28, 2);
                 goto LABEL_38;
               }
               v48 = v25;
@@ -271,7 +271,7 @@ LABEL_41:
             }
             if ( (*(_BYTE *)(v23 + 34) & 0x10) != 0 )
             {
-              v59 = 0;
+              v59.Value = 0;
               v51 = MiDetermineModifiedPageListHead(v23, v64, 0);
               ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(v51 + 32));
             }
@@ -283,11 +283,11 @@ LABEL_41:
               {
                 goto LABEL_60;
               }
-              v59 = 1;
+              v59.Value = 1;
               v26 = MiCaptureDirtyBitToPfn(v25);
               v51 = 0LL;
             }
-            v52 = MiMapPageInHyperSpaceWorker(v27 & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+            v52 = MiMapPageInHyperSpaceWorker(v27 & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
             v53 = v52;
             if ( v17 == v66 )
             {
@@ -300,7 +300,7 @@ LABEL_41:
               v55 = (void *)v52;
             }
             memset_0(v55, 0, v54);
-            v56 = (_QWORD *)((((v53 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
+            v56 = (_QWORD *)((((v53 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
             v57 = 1LL;
             *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
             do
@@ -321,9 +321,9 @@ LABEL_41:
             {
               ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(v51 + 32));
             }
-            if ( v59 )
+            if ( v59.Value )
             {
-              MiInsertPageInList(v25, 8LL);
+              MiInsertPageInList(v25, 8u);
             }
             v7 = v68;
 LABEL_38:
@@ -373,7 +373,7 @@ LABEL_42:
         v21 = v65;
         goto LABEL_43;
       }
-      v40 = (char *)MiMapPageInHyperSpaceWorker((v24 >> 12) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+      v40 = (char *)MiMapPageInHyperSpaceWorker((v24 >> 12) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
       v41 = (unsigned __int64)v40;
       if ( v17 == v66 )
       {

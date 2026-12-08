@@ -49,7 +49,7 @@ void __fastcall TxfShutdownVolume(__int64 a1, __int64 a2, char a3, __int64 a4, _
   v15 = 0;
   if ( (*(_DWORD *)(a2 + 6436) & 2) != 0 )
   {
-    NtfsAcquireExclusiveVcb(a1, a2, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
     v15 = 1;
     ExAcquireFastMutexUnsafe((PFAST_MUTEX)(a2 + 6256));
     *(_DWORD *)(a2 + 6436) |= 1u;
@@ -81,7 +81,7 @@ void __fastcall TxfShutdownVolume(__int64 a1, __int64 a2, char a3, __int64 a4, _
     KeWaitForSingleObject((PVOID)(a2 + 6440), Executive, 0, 0, 0LL);
     ExAcquireFastMutexUnsafe((PFAST_MUTEX)(a2 + 6256));
     ExReleaseFastMutexUnsafe((PFAST_MUTEX)(a2 + 6256));
-    NtfsAcquireExclusiveVcb(a1, a2, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
     v15 = 1;
     ExAcquireFastMutexUnsafe((PFAST_MUTEX)(a2 + 6256));
     v18 = *(_QWORD *)(a2 + 6240);

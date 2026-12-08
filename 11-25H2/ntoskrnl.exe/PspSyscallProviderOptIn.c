@@ -65,7 +65,7 @@ __int64 __fastcall PspSyscallProviderOptIn(__int64 a1, __int64 a2)
                   v4 >= 0) )
             {
               CurrentThread = KeGetCurrentThread();
-              PspLockProcessExclusive(a1, (__int64)CurrentThread);
+              PspLockProcessExclusive(a1, CurrentThread);
               PspAttachProcessToSyscallProvider((_QWORD *)a1, (__int64)v14, *(unsigned __int8 *)(a2 + 16));
               for ( i = *(volatile signed __int32 **)(a1 + 880);
                     i != (volatile signed __int32 *)(a1 + 880);

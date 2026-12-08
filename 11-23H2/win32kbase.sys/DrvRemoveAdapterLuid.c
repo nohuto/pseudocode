@@ -26,7 +26,7 @@ __int64 __fastcall DrvRemoveAdapterLuid(struct _LUID a1)
   v12 = a1;
   v1 = 0;
   v2 = 0LL;
-  v3 = *(_QWORD **)(((__int64 (__fastcall *)(_QWORD))SGDGetSessionState)(a1) + 24);
+  v3 = *(_QWORD **)(SGDGetSessionState() + 24);
   v4 = (_DWORD *)(v3[241] + 1573024LL);
   if ( *(_DWORD *)(v3[241] + 1573028LL) )
   {

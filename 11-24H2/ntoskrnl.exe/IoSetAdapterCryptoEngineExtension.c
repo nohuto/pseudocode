@@ -9,10 +9,10 @@
 
 __int64 __fastcall IoSetAdapterCryptoEngineExtension(__int64 a1, _OWORD *a2)
 {
-  __int64 v3; // r11
+  IRP *v3; // r11
   _WORD *IrpExtension; // rax
 
-  if ( !IopIrpHasValidCombinationOfExtensionTypes(a1, 7) )
+  if ( !IopIrpHasValidCombinationOfExtensionTypes((IRP *)a1, 7) )
   {
     return 3221225659LL;
   }

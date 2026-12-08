@@ -47,7 +47,7 @@ __int64 __fastcall RIMCmAllocPointerDeviceContacts(__int64 a1, unsigned int a2)
   _QWORD *v27; // rax
   unsigned int v28; // r14d
   _QWORD *v29; // rdx
-  unsigned int v30; // r9d
+  __int64 v30; // r9
   __int64 v31; // r11
   __int64 v32; // r10
   __int64 *v33; // r8
@@ -299,23 +299,23 @@ LABEL_60:
   *(_QWORD *)(a1 + 976) = a1 + 976;
   *(_QWORD *)(a1 + 984) = a1 + 976;
   v30 = *(_DWORD *)(a1 + 24) == 7;
-  if ( v30 < v28 )
+  if ( (unsigned int)v30 < v28 )
   {
     v31 = a1 + 976;
     v32 = a1 + 976;
     while ( 1 )
     {
-      v33 = (__int64 *)(2864LL * v30 + *(_QWORD *)(a1 + 968) + 16LL);
+      v33 = (__int64 *)(2864LL * (unsigned int)v30 + *(_QWORD *)(a1 + 968) + 16LL);
       if ( v32 != v31 )
       {
         __fastfail(3u);
       }
       *v33 = v31;
-      ++v30;
+      LODWORD(v30) = v30 + 1;
       v33[1] = (__int64)v29;
       *v29 = v33;
       *(_QWORD *)(a1 + 984) = v33;
-      if ( v30 >= v28 )
+      if ( (unsigned int)v30 >= v28 )
       {
         break;
       }

@@ -179,7 +179,7 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
   LegacyAutoBoost *v7; // r13
   int v8; // r14d
   unsigned __int8 v9; // si
-  _QWORD *v10; // rdx
+  struct _KLOCK_ENTRY *v10; // rdx
   signed __int8 v11; // al
   BOOLEAN v12; // di
   unsigned __int8 CurrentIrql; // cl
@@ -233,7 +233,7 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
   v24 = 0LL;
   v25 = 0LL;
   v7 = (LegacyAutoBoost *)KeGetCurrentThread();
-  v8 = DWORD1(PerfGlobalGroupMask) & 0x20000;
+  v8 = DWORD1(PerfGlobalGroupMask[0]) & 0x20000;
   __incgsdword(0x9138u);
   LockHandle.LockQueue.Lock = &Resource->SpinLock;
   LockHandle.LockQueue.Next = 0LL;
@@ -247,9 +247,9 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
     KiRaiseIrqlProcessIrqlFlags(v9, 2);
   }
   LockHandle.OldIrql = v9;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v10 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
+    v10 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
     if ( v10 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v10);
@@ -334,9 +334,9 @@ LABEL_46:
   {
     PerfLogExecutiveResourceWait(0x10024u, (__int64)Resource, 0);
   }
-  ExpApplyPrewaitBoost((__int64)Resource);
+  ExpApplyPrewaitBoost(Resource);
   ExpWaitForResource(Resource, (__int64)&v22, 0x10224u);
-  ExpBoostIoAfterAcquire((__int64)Resource, v7, 0);
+  ExpBoostIoAfterAcquire(Resource, v7, 0);
   __incgsdword(0x913Cu);
   __incgsdword(0x9124u);
   if ( v8 )

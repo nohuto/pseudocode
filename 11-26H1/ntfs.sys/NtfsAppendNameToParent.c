@@ -11,7 +11,7 @@
 
 void *__fastcall NtfsAppendNameToParent(unsigned __int16 *a1, unsigned __int16 *a2, const void **a3)
 {
-  _WORD *v3; // rbx
+  unsigned __int16 *v3; // rbx
   unsigned __int16 *v6; // rsi
   __int16 v7; // r12
   unsigned int v8; // ebp
@@ -36,7 +36,7 @@ void *__fastcall NtfsAppendNameToParent(unsigned __int16 *a1, unsigned __int16 *
     }
     ExRaiseStatus(STATUS_NAME_TOO_LONG);
   }
-  if ( (unsigned __int16)*v3 < v8 )
+  if ( *v3 < v8 )
   {
     PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v8, '0ftN');
     memmove(PoolWithTag, *((const void **)v6 + 1), *v6);

@@ -41,7 +41,7 @@ __int64 __fastcall PpmQueryPlatformStateResidency(unsigned int a1)
           {
             v1 = v5[2 * v2 + 1];
           }
-          PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+          PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
           ExFreePoolWithTag(v5, 'iMPP');
         }
       }

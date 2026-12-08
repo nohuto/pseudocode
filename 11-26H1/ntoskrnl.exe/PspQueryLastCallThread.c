@@ -8,12 +8,12 @@
  *     RtlWriteUShortToUser
  */
 
-__int64 __fastcall PspQueryLastCallThread(__int64 a1, __int64 a2, int a3, _DWORD *a4, char a5)
+__int64 __fastcall PspQueryLastCallThread(PETHREAD a1, __int64 a2, int a3, _DWORD *a4, char a5)
 {
-  int v8; // r8d
-  __int64 v9; // rdx
-  __int16 v10; // r13
-  int v11; // r9d
+  LONG SpareLong; // r8d
+  void *FirstArgument; // rdx
+  __int16 SystemCallNumber; // r13
+  LONG v11; // r9d
   __int64 v12; // r15
   int v13; // edx
   signed __int32 v15[26]; // [rsp+0h] [rbp-68h] BYREF
@@ -22,36 +22,36 @@ __int64 __fastcall PspQueryLastCallThread(__int64 a1, __int64 a2, int a3, _DWORD
   {
     return 3221225476LL;
   }
-  if ( (struct _KTHREAD *)a1 == KeGetCurrentThread() )
+  if ( a1 == KeGetCurrentThread() )
   {
     return 3221225485LL;
   }
-  v8 = *(_DWORD *)(a1 + 340);
+  SpareLong = a1->WaitBlock[0].SpareLong;
   _InterlockedOr(v15, 0);
-  if ( *(_BYTE *)(a1 + 388) == 5 && *(_BYTE *)(a1 + 562) == 1 )
+  if ( a1->WaitBlockFill6[68] == 5 && a1->PreviousMode == 1 )
   {
-    v9 = *(_QWORD *)(a1 + 136);
-    v10 = *(_WORD *)(a1 + 128);
-    v11 = *(_DWORD *)(a1 + 436);
+    FirstArgument = a1->FirstArgument;
+    SystemCallNumber = a1->SystemCallNumber;
+    v11 = a1->WaitBlock[2].SpareLong;
     _InterlockedOr(v15, 0);
-    if ( v8 == *(_DWORD *)(a1 + 340) )
+    if ( SpareLong == a1->WaitBlock[0].SpareLong )
     {
       v12 = KeMaximumIncrement * (unsigned __int64)(SharedUserData.TickCount.LowPart - v11);
       if ( a5 )
       {
-        RtlWriteULong64ToUser((_QWORD *)a2, v9);
+        RtlWriteULong64ToUser((_QWORD *)a2, (__int64)FirstArgument);
       }
       else
       {
-        *(_QWORD *)a2 = v9;
+        *(_QWORD *)a2 = FirstArgument;
       }
       if ( a5 )
       {
-        RtlWriteUShortToUser((_WORD *)(a2 + 8), v10);
+        RtlWriteUShortToUser((_WORD *)(a2 + 8), SystemCallNumber);
       }
       else
       {
-        *(_WORD *)(a2 + 8) = v10;
+        *(_WORD *)(a2 + 8) = SystemCallNumber;
       }
       if ( a3 != 16 )
       {

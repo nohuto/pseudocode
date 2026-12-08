@@ -44,7 +44,7 @@ char __fastcall RaAttemptHighWaterMarkIncrease(unsigned int *Context)
       {
         IoQueueWorkItem(
           *((PIO_WORKITEM *)Context + 36),
-          RaAttemptHighWaterMarkIncreasePassive,
+          (PIO_WORKITEM_ROUTINE)RaAttemptHighWaterMarkIncreasePassive,
           CriticalWorkQueue,
           Context);
       }

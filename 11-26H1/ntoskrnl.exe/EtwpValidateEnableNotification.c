@@ -51,10 +51,10 @@ LABEL_30:
   {
     return 3221225506LL;
   }
-  v12 = PrivateLoggerNotificationGuid - *(_QWORD *)(a2 + 40);
-  if ( (_QWORD)PrivateLoggerNotificationGuid == *(_QWORD *)(a2 + 40) )
+  v12 = *(_QWORD *)&PrivateLoggerNotificationGuid.Data1 - *(_QWORD *)(a2 + 40);
+  if ( *(_QWORD *)&PrivateLoggerNotificationGuid.Data1 == *(_QWORD *)(a2 + 40) )
   {
-    v12 = *((_QWORD *)&PrivateLoggerNotificationGuid + 1) - *(_QWORD *)(a2 + 48);
+    v12 = *(_QWORD *)PrivateLoggerNotificationGuid.Data4 - *(_QWORD *)(a2 + 48);
   }
   if ( !v12 )
   {

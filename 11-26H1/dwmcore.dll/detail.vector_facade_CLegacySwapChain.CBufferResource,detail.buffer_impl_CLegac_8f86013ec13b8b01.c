@@ -32,7 +32,7 @@ void __fastcall detail::vector_facade<CLegacySwapChain::CBufferResource,detail::
   v6 = (a1[1] - *a1) >> 4;
   if ( a3 > v6 )
   {
-    std::_Xoverflow_error((__int64)"overflow");
+    std::_Xoverflow_error((__int64)"overflow", a2);
     __debugbreak();
   }
   v7 = (CD2DFactory *)(v3 + 16 * v6);

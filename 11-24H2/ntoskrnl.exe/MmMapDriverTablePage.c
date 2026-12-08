@@ -40,19 +40,18 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
   ULONG_PTR ValidPte; // rax
   __int64 v20; // rcx
   ULONG_PTR v21; // rbx
-  __int64 v22; // rdx
   __int64 result; // rax
-  int v24; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v25; // [rsp+70h] [rbp+18h] BYREF
-  int v26; // [rsp+78h] [rbp+20h]
+  int v23; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v24; // [rsp+70h] [rbp+18h] BYREF
+  int v25; // [rsp+78h] [rbp+20h]
 
-  v25 = a3;
+  v24 = a3;
   v5 = 1;
   if ( a4 != 2 )
   {
     v5 = 3;
   }
-  v26 = v5;
+  v25 = v5;
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
   v9 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   CurrentIrql = KeGetCurrentIrql();
@@ -65,12 +64,12 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
   MiLockNestedPageTable((__int64)AnyMultiplexedVm, ((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v11 = MI_READ_PTE_LOCK_FREE(v9);
   v12 = 48 * a2 - 0x220000000000LL;
-  LODWORD(v25) = 0;
+  LODWORD(v24) = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v25);
+      KeYieldProcessorEx(&v24);
     }
     while ( *(__int64 *)(v12 + 24) < 0 );
   }
@@ -79,24 +78,24 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
   ContainingPageTable = MiGetContainingPageTable(v9);
   MiSetPfnContainingFrame(48 * a2 - 0x220000000000LL, ContainingPageTable);
   v14 = 48 * ContainingPageTable - 0x220000000000LL;
-  v24 = 0;
+  v23 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v24);
+      KeYieldProcessorEx(&v23);
     }
     while ( *(__int64 *)(v14 + 24) < 0 );
   }
   *(_QWORD *)(v14 + 24) = (*(_QWORD *)(v14 + 24) + 1LL) ^ (*(_QWORD *)(v14 + 24) ^ (*(_QWORD *)(v14 + 24) + 1LL)) & 0xC000000000000000uLL;
   _InterlockedAnd64((volatile signed __int64 *)(v14 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  DemandZeroPte = MiMakeDemandZeroPte(v26);
+  DemandZeroPte = MiMakeDemandZeroPte(v25);
   *(_QWORD *)(v12 + 16) = DemandZeroPte;
   *(_QWORD *)(v12 + 16) = MiUpdatePageFileHighInPte(DemandZeroPte, HIDWORD(v16));
   *(_QWORD *)(v12 + 8) = v9;
-  v26 = *(_DWORD *)(v12 + 32);
-  LOWORD(v26) = v26 + 1;
-  *(_DWORD *)(v12 + 32) = v26;
+  v25 = *(_DWORD *)(v12 + 32);
+  LOWORD(v25) = v25 + 1;
+  *(_DWORD *)(v12 + 32) = v25;
   _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), v17);
   ValidPte = MiMakeValidPte(v9, a2, v18 | 0x20000000u);
   v21 = ValidPte;
@@ -120,8 +119,7 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
   MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, 0x11u);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v22) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v22);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

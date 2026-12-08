@@ -14,13 +14,13 @@ void __fastcall CBrowseForFolder::~CBrowseForFolder(CBrowseForFolder *this)
   *(_QWORD *)this = &CBrowseForFolder::`vftable'{for `IFolderFilter'};
   *((_QWORD *)this + 1) = &CBrowseForFolder::`vftable'{for `IFolderFilterSite'};
   *((_QWORD *)this + 2) = &CBrowseForFolder::`vftable'{for `INameSpaceTreeControlEvents'};
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   v2 = *((_QWORD *)this + 5);
   *((_QWORD *)this + 5) = 0LL;
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
 }

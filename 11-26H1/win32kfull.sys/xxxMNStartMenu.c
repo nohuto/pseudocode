@@ -29,14 +29,14 @@
 _BOOL8 __fastcall xxxMNStartMenu(__int64 a1, __int64 a2, int a3)
 {
   __int64 v6; // rdx
-  struct tagWND *v7; // rsi
+  _SLIST_HEADER **v7; // rsi
   unsigned int v8; // ecx
   struct tagMENU *InitMenuParam; // rax
   __int64 v10; // rdx
   int v12; // r8d
   __int64 SysMenu; // rax
   struct tagMENU *v14; // rax
-  __int64 v15; // r8
+  unsigned __int64 v15; // r8
   __int64 v16; // rax
   _QWORD *v17; // rdx
   __int64 v18; // r8
@@ -59,18 +59,18 @@ _BOOL8 __fastcall xxxMNStartMenu(__int64 a1, __int64 a2, int a3)
   {
     goto LABEL_6;
   }
-  v7 = *(struct tagWND **)(**(_QWORD **)a1 + 8LL);
+  v7 = *(_SLIST_HEADER ***)(**(_QWORD **)a1 + 8LL);
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v7);
   *(_DWORD *)(a2 + 8) |= 1u;
   *(_DWORD *)(a2 + 20) = a3;
   v8 = ((unsigned __int16)_GetKeyState(1) >> 9) & 0x7FFFC0 | *(_DWORD *)(a2 + 8) & 0xFFFFFFBF;
   *(_DWORD *)(a2 + 8) = v8 ^ ((unsigned __int8)v8 ^ (unsigned __int8)(v8 >> 3)) & 8;
   xxxMNSetCapture(a1, a2);
-  xxxSendMessage(v7, 32LL, *(_QWORD *)v7, 2LL);
+  xxxSendMessage(v7, 32LL, (unsigned __int64)*v7, (void **)2);
   if ( (***(_DWORD ***)a1 & 1) != 0 )
   {
     v31 = 0;
-    InitMenuParam = xxxGetInitMenuParam(v7, &v31);
+    InitMenuParam = xxxGetInitMenuParam((struct tagWND *)v7, &v31);
     v29 = 0LL;
     SmartObjStackRefBase<tagMENU>::operator=(v28, (__int64)InitMenuParam);
     if ( SmartObjStackRef<tagMENU>::operator==((__int64)v28) )
@@ -87,7 +87,7 @@ LABEL_6:
     ***(_DWORD ***)a1 = (v31 != 0 ? 4 : 0) | ***(_DWORD ***)a1 & 0xFFFFFFFB;
     if ( !v12 )
     {
-      SysMenu = xxxGetSysMenu(v7, 0LL);
+      SysMenu = xxxGetSysMenu((struct tagWND *)v7, 0LL);
       v29 = 0LL;
       SmartObjStackRefBase<tagMENU>::operator=(v28, SysMenu);
       LockPopupMenu(a1, (__int64 *)(**(_QWORD **)a1 + 48LL), (__int64)v28);
@@ -98,7 +98,7 @@ LABEL_6:
   {
     if ( (***(_DWORD ***)a1 & 8) != 0 && (***(_DWORD ***)a1 & 4) != 0 )
     {
-      v14 = xxxGetInitMenuParam(v7, 0LL);
+      v14 = xxxGetInitMenuParam((struct tagWND *)v7, 0LL);
     }
     else
     {

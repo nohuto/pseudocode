@@ -24,65 +24,65 @@ void __fastcall LogPagingOperation(
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        __int64 a4,
+        struct _DXGKARG_BUILDPAGINGBUFFER *a4,
         unsigned __int8 a5,
         unsigned __int8 a6,
         _DWORD *a7)
 {
   char v7; // r10
-  int v8; // eax
+  DXGK_BUILDPAGINGBUFFER_OPERATION Operation; // eax
   __int64 v9; // rdx
-  int v10; // ebx
-  __int64 v11; // r8
+  UINT FillPattern; // ebx
+  SIZE_T OffsetInPages; // r8
 
   v7 = a2;
   if ( (byte_140082241 & 0x10) != 0 )
   {
-    v8 = *(_DWORD *)(a4 + 28);
-    if ( v8 == 11 )
+    Operation = a4->Operation;
+    if ( Operation == DXGK_OPERATION_UPDATE_PAGE_TABLE )
     {
-      v9 = *(unsigned int *)(a4 + 120);
-      LOBYTE(v10) = 0;
+      v9 = a4->Reserved.Reserved[20];
+      LOBYTE(FillPattern) = 0;
       if ( (unsigned int)v9 > 1 )
       {
         if ( (_DWORD)v9 == 2 )
         {
-          v11 = *(_QWORD *)(a4 + 64);
-          v10 = *(_DWORD *)(a4 + 56);
+          OffsetInPages = a4->MapApertureSegment.OffsetInPages;
+          FillPattern = a4->Fill.FillPattern;
         }
         else
         {
-          v11 = 0LL;
+          OffsetInPages = 0LL;
         }
       }
       else
       {
-        v11 = *(_QWORD *)(a4 + 56);
+        OffsetInPages = a4->Transfer.TransferSize;
       }
       McTemplateK0pptpqxqqppqqxxpqxp_EtwWriteTransfer(
         a5,
         v9,
-        v11,
+        OffsetInPages,
         a1,
         v7,
         a5,
-        *(_QWORD *)(a4 + 48),
-        *(_DWORD *)(a4 + 40),
-        v11,
-        v10,
-        *(_DWORD *)(a4 + 84),
-        *(_QWORD *)(a4 + 72),
-        *(_QWORD *)(a4 + 128),
-        *(_DWORD *)(a4 + 80),
-        *(_DWORD *)(a4 + 92),
-        *(_QWORD *)(a4 + 96),
-        *(_QWORD *)(a4 + 104),
-        *(_QWORD *)(a4 + 112),
+        a4->Fill.FillSize,
+        a4->ReadPhysical.SegmentId,
+        OffsetInPages,
+        FillPattern,
+        a4->UnmapApertureSegment.DummyPage.HighPart,
+        a4->Transfer.Source.SegmentAddress.QuadPart,
+        (char)a4->UpdatePageTable.pPageTableEntries64KB,
+        a4->Transfer.Destination.SegmentId,
+        a4->Transfer.Destination.SegmentAddress.HighPart,
+        a4->TransferVirtual.DestinationPageTable,
+        a4->UpdatePageTable.AllocationOffsetInBytes,
+        (char)a4->UpdatePageTable.hProcess,
         v9,
-        *(_QWORD *)(a4 + 136),
+        a4->UpdatePageTable.FirstPteVirtualAddress,
         (char)a7);
     }
-    else if ( v8 == 12 )
+    else if ( Operation == DXGK_OPERATION_FLUSH_TLB )
     {
       McTemplateK0pptpqxpxx_EtwWriteTransfer(
         a5,
@@ -92,17 +92,17 @@ void __fastcall LogPagingOperation(
         a2,
         a5,
         a3,
-        *(_DWORD *)(a4 + 40),
-        *(_QWORD *)(a4 + 48),
-        *(_QWORD *)(a4 + 56),
-        *(_QWORD *)(a4 + 64),
-        *(_QWORD *)(a4 + 72));
+        a4->ReadPhysical.SegmentId,
+        a4->Fill.FillSize,
+        a4->Transfer.TransferSize,
+        a4->MapApertureSegment.OffsetInPages,
+        a4->Transfer.Source.SegmentAddress.QuadPart);
     }
     else
     {
-      switch ( v8 )
+      switch ( Operation )
       {
-        case 0:
+        case DXGK_OPERATION_TRANSFER:
           McTemplateK0pptpqxqxqxq_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -111,15 +111,15 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
-            *(_DWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72),
-            *(_DWORD *)(a4 + 80),
-            *(_QWORD *)(a4 + 88),
-            *(_DWORD *)(a4 + 96));
+            a4->Transfer.TransferOffset,
+            a4->Transfer.TransferSize,
+            a4->Transfer.Source.SegmentId,
+            a4->Transfer.Source.SegmentAddress.QuadPart,
+            a4->Transfer.Destination.SegmentId,
+            a4->Transfer.Destination.SegmentAddress.QuadPart,
+            a4->Transfer.Flags.Value);
           break;
-        case 1:
+        case DXGK_OPERATION_FILL:
           McTemplateK0pptpxqqx_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -128,12 +128,12 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_QWORD *)(a4 + 48),
-            *(_DWORD *)(a4 + 56),
-            *(_DWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72));
+            a4->Fill.FillSize,
+            a4->Fill.FillPattern,
+            a4->Transfer.Source.SegmentId,
+            a4->Transfer.Source.SegmentAddress.QuadPart);
           break;
-        case 2:
+        case DXGK_OPERATION_DISCARD_CONTENT:
           McTemplateK0pptpqqx_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -142,11 +142,11 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 48),
-            *(_DWORD *)(a4 + 52),
-            *(_QWORD *)(a4 + 56));
+            a4->Transfer.TransferOffset,
+            a4->DiscardContent.SegmentId,
+            a4->Transfer.TransferSize);
           break;
-        case 3:
+        case DXGK_OPERATION_READ_PHYSICAL:
           McTemplateK0pptqx_EtwWriteTransfer(
             a5,
             &EventPagingOpReadPhysical,
@@ -154,10 +154,10 @@ void __fastcall LogPagingOperation(
             a1,
             a2,
             a5,
-            *(_DWORD *)(a4 + 40),
-            *(_QWORD *)(a4 + 48));
+            a4->ReadPhysical.SegmentId,
+            a4->Fill.FillSize);
           break;
-        case 4:
+        case DXGK_OPERATION_WRITE_PHYSICAL:
           McTemplateK0pptqx_EtwWriteTransfer(
             a5,
             &EventPagingOpWritePhysical,
@@ -165,10 +165,10 @@ void __fastcall LogPagingOperation(
             a1,
             a2,
             a5,
-            *(_DWORD *)(a4 + 40),
-            *(_QWORD *)(a4 + 48));
+            a4->ReadPhysical.SegmentId,
+            a4->Fill.FillSize);
           break;
-        case 5:
+        case DXGK_OPERATION_MAP_APERTURE_SEGMENT:
           McTemplateK0pptpqxxqt_EtwWriteTransfer(
             a5,
             (const EVENT_DESCRIPTOR *)":",
@@ -177,13 +177,13 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 56),
-            *(_QWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72),
-            *(_DWORD *)(a4 + 88),
+            a4->Fill.FillPattern,
+            a4->MapApertureSegment.OffsetInPages,
+            a4->Transfer.Source.SegmentAddress.QuadPart,
+            a4->Transfer.Destination.SegmentAddress.LowPart,
             a6);
           break;
-        case 6:
+        case DXGK_OPERATION_UNMAP_APERTURE_SEGMENT:
           McTemplateK0pptpqxxt_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -192,12 +192,12 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 56),
-            *(_QWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72),
+            a4->Fill.FillPattern,
+            a4->MapApertureSegment.OffsetInPages,
+            a4->Transfer.Source.SegmentAddress.QuadPart,
             a6);
           break;
-        case 7:
+        case DXGK_OPERATION_SPECIAL_LOCK_TRANSFER:
           McTemplateK0pptpqxqxqxqqq_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -206,17 +206,17 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
-            *(_DWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72),
-            *(_DWORD *)(a4 + 80),
-            *(_QWORD *)(a4 + 88),
-            *(_DWORD *)(a4 + 96),
-            *(_DWORD *)(a4 + 100),
-            *(_DWORD *)(a4 + 104));
+            a4->Transfer.TransferOffset,
+            a4->Transfer.TransferSize,
+            a4->Transfer.Source.SegmentId,
+            a4->Transfer.Source.SegmentAddress.QuadPart,
+            a4->Transfer.Destination.SegmentId,
+            a4->Transfer.Destination.SegmentAddress.QuadPart,
+            a4->Transfer.Flags.Value,
+            a4->Transfer.MdlOffset,
+            a4->SpecialLockTransfer.SwizzlingRangeData);
           break;
-        case 8:
+        case DXGK_OPERATION_VIRTUAL_TRANSFER:
           McTemplateK0pptpxxqqxxxqqxxx_EtwWriteTransfer(
             (__int64)a7,
             a5,
@@ -225,20 +225,20 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_QWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
+            a4->Fill.FillSize,
+            a4->Transfer.TransferSize,
             *a7,
             a7[1],
-            *(_QWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72),
-            *(_QWORD *)(a4 + 80),
-            *(_DWORD *)(a4 + 88),
-            *(_DWORD *)(a4 + 92),
-            *(_QWORD *)(a4 + 96),
+            a4->MapApertureSegment.OffsetInPages,
+            a4->Transfer.Source.SegmentAddress.QuadPart,
+            a4->UnmapApertureSegment.DummyPage.QuadPart,
+            a4->Transfer.Destination.SegmentAddress.LowPart,
+            a4->Transfer.Destination.SegmentAddress.HighPart,
+            a4->TransferVirtual.DestinationPageTable,
             *((_QWORD *)a7 + 1),
             *((_QWORD *)a7 + 2));
           break;
-        case 9:
+        case DXGK_OPERATION_VIRTUAL_FILL:
           McTemplateK0pptpxxqqxx_EtwWriteTransfer(
             (__int64)a7,
             a5,
@@ -247,14 +247,14 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_QWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
-            *(_DWORD *)(a4 + 64),
+            a4->Fill.FillSize,
+            a4->Transfer.TransferSize,
+            a4->Transfer.Source.SegmentId,
             *a7,
-            *(_QWORD *)(a4 + 72),
+            a4->Transfer.Source.SegmentAddress.QuadPart,
             *((_QWORD *)a7 + 1));
           break;
-        case 10:
+        case DXGK_OPERATION_INIT_CONTEXT_RESOURCE:
           McTemplateK0pptpqxpx_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -263,12 +263,12 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
-            *(_QWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72));
+            a4->Transfer.TransferOffset,
+            a4->Transfer.TransferSize,
+            a4->MapApertureSegment.OffsetInPages,
+            a4->Transfer.Source.SegmentAddress.QuadPart);
           break;
-        case 13:
+        case DXGK_OPERATION_UPDATE_CONTEXT_ALLOCATION:
           McTemplateK0pptpxxpq_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -277,12 +277,12 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_QWORD *)(a4 + 40),
-            *(_QWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
-            *(_DWORD *)(a4 + 64));
+            a4->UpdateContextAllocation.ContextAllocation,
+            a4->Fill.FillSize,
+            a4->Transfer.TransferSize,
+            a4->Transfer.Source.SegmentId);
           break;
-        case 15:
+        case DXGK_OPERATION_NOTIFY_RESIDENCY:
           McTemplateK0pptpqxq_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -291,11 +291,11 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 48),
-            *(_QWORD *)(a4 + 56),
-            *(_DWORD *)(a4 + 64));
+            a4->Transfer.TransferOffset,
+            a4->Transfer.TransferSize,
+            a4->Transfer.Source.SegmentId);
           break;
-        case 16:
+        case DXGK_OPERATION_SIGNAL_MONITORED_FENCE:
           McTemplateK0pptpxx_EtwWriteTransfer(
             a5,
             0x140000000LL,
@@ -304,10 +304,10 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_QWORD *)(a4 + 40),
-            *(_QWORD *)(a4 + 48));
+            a4->UpdateContextAllocation.ContextAllocation,
+            a4->Fill.FillSize);
           break;
-        case 17:
+        case DXGK_OPERATION_SIGNAL_MONITORED_FENCE|DXGK_OPERATION_FILL:
           McTemplateK0pptpqxxqt_EtwWriteTransfer(
             a5,
             &EventPagingOpMapApertureSegment2,
@@ -316,10 +316,10 @@ void __fastcall LogPagingOperation(
             a2,
             a5,
             a3,
-            *(_DWORD *)(a4 + 56),
-            *(_QWORD *)(a4 + 64),
-            *(_QWORD *)(a4 + 72),
-            *(_DWORD *)(a4 + 96),
+            a4->Fill.FillPattern,
+            a4->MapApertureSegment.OffsetInPages,
+            a4->Transfer.Source.SegmentAddress.QuadPart,
+            a4->Transfer.Flags.Value,
             a6);
           break;
         default:

@@ -15,9 +15,9 @@
  *     ZwSetValueKey
  */
 
-char __fastcall IopIsReportedAlready(__int64 a1, void *a2, const UNICODE_STRING *a3, _DWORD *a4, _DWORD *a5)
+char __fastcall IopIsReportedAlready(UNICODE_STRING *a1, void *a2, const UNICODE_STRING *a3, _DWORD *a4, _DWORD *a5)
 {
-  const wchar_t *v7; // rdx
+  wchar_t *Buffer; // rdx
   void *v10; // rbx
   PVOID v11; // rsi
   NTSTATUS RegistryValue; // ebx
@@ -38,7 +38,7 @@ char __fastcall IopIsReportedAlready(__int64 a1, void *a2, const UNICODE_STRING 
 
   v21 = 512;
   *a5 = 0;
-  v7 = *(const wchar_t **)(a1 + 8);
+  Buffer = a1->Buffer;
   P = 0LL;
   v10 = 0LL;
   Handle = 0LL;
@@ -48,21 +48,13 @@ char __fastcall IopIsReportedAlready(__int64 a1, void *a2, const UNICODE_STRING 
   KeyHandle = 0LL;
   Data = 0;
   v20 = 0;
-  if ( (int)CmGetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, v7, a2, 5, &v20, SourceString, &v21, 0) >= 0
+  if ( (int)CmGetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, Buffer, a2, 5, &v20, SourceString, &v21, 0) >= 0
     && v20 == 1
     && v21
     && RtlInitUnicodeStringEx(&DestinationString, SourceString) >= 0
     && RtlEqualUnicodeString(a3, &DestinationString, 1u) )
   {
-    if ( (int)CmOpenDeviceRegKey(
-                *(_QWORD **)&PiPnpRtlCtx,
-                *(const wchar_t **)(a1 + 8),
-                20,
-                0,
-                131097,
-                0,
-                (__int64)&Handle,
-                0LL) >= 0
+    if ( (int)CmOpenDeviceRegKey(*(_QWORD **)&PiPnpRtlCtx, a1->Buffer, 20, 0, 131097, 0, (__int64)&Handle, 0LL) >= 0
       && (RegistryValue = IopGetRegistryValue(Handle, L"BootConfig", 0, &v24),
           ZwClose(Handle),
           v13 = RegistryValue < 0,
@@ -98,15 +90,7 @@ LABEL_16:
     goto LABEL_16;
   }
 LABEL_17:
-  if ( (int)CmOpenDeviceRegKey(
-              *(_QWORD **)&PiPnpRtlCtx,
-              *(const wchar_t **)(a1 + 8),
-              19,
-              0,
-              983103,
-              0,
-              (__int64)&KeyHandle,
-              0LL) >= 0 )
+  if ( (int)CmOpenDeviceRegKey(*(_QWORD **)&PiPnpRtlCtx, a1->Buffer, 19, 0, 983103, 0, (__int64)&KeyHandle, 0LL) >= 0 )
   {
     v15 = IopGetRegistryValue(KeyHandle, L"DeviceReported", 0, &P);
     v11 = P;
@@ -122,15 +106,7 @@ LABEL_17:
     v17 = KeyHandle;
     if ( !KeyHandle )
     {
-      if ( (int)CmOpenDeviceRegKey(
-                  *(_QWORD **)&PiPnpRtlCtx,
-                  *(const wchar_t **)(a1 + 8),
-                  19,
-                  0,
-                  983103,
-                  1,
-                  (__int64)&KeyHandle,
-                  0LL) < 0 )
+      if ( (int)CmOpenDeviceRegKey(*(_QWORD **)&PiPnpRtlCtx, a1->Buffer, 19, 0, 983103, 1, (__int64)&KeyHandle, 0LL) < 0 )
       {
         goto LABEL_26;
       }

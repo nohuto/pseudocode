@@ -67,7 +67,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::HideInputView(
   __int64 (__fastcall *v28)(__int64, __int64); // rax
   char v29; // [rsp+20h] [rbp-60h] BYREF
   char v30[7]; // [rsp+21h] [rbp-5Fh] BYREF
-  __int64 v31; // [rsp+28h] [rbp-58h] BYREF
+  struct IUnknown v31; // [rsp+28h] [rbp-58h] BYREF
   HWND v32; // [rsp+30h] [rbp-50h] BYREF
   KeyboardHosting::TextUIViewInfo *v33[2]; // [rsp+38h] [rbp-48h] BYREF
   _RTL_CRITICAL_SECTION *v34; // [rsp+48h] [rbp-38h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::HideInputView(
   __int128 v36; // [rsp+60h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+38h]
 
-  LODWORD(v31) = a2;
+  LODWORD(v31.lpVtbl) = a2;
   *(_OWORD *)v33 = 0LL;
   ViewInfo = KeyboardHosting::TextUIViewRegistry::FindViewInfo(*((RTL_SRWLOCK **)this + 12), a2, (__int64 *)v33);
   if ( ViewInfo < 0 )
@@ -170,7 +170,7 @@ LABEL_20:
       {
         KeyboardHosting::AnimationCoordinationHelper::ComputePrimaryViewAnimationDurations(&v32, 0, v15, &v35);
         v19 = (unsigned int)v32;
-        LODWORD(v31) = (_DWORD)v32;
+        LODWORD(v31.lpVtbl) = (_DWORD)v32;
         v29 = 0;
         TouchKeyboardExperienceTelemetryLogger::PrimaryViewAnimationStarting<bool,unsigned int const &>(
           &v29,
@@ -191,7 +191,7 @@ LABEL_20:
       if ( *((_BYTE *)this + 548) )
       {
         *((_BYTE *)this + 548) = 0;
-        v31 = 0LL;
+        v31.lpVtbl = 0LL;
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, &v31);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
         v29 = 1;
@@ -218,15 +218,15 @@ LABEL_20:
       }
       goto LABEL_46;
     }
-    v31 = 0LL;
+    v31.lpVtbl = 0LL;
     v21 = (__int64 *)*((_QWORD *)v9 + 8);
     v22 = *v21;
-    v31 = 0LL;
-    ViewInfo = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v22 + 32))(v21, &v31);
+    v31.lpVtbl = 0LL;
+    ViewInfo = (*(__int64 (__fastcall **)(__int64 *, struct IUnknown *))(v22 + 32))(v21, &v31);
     if ( ViewInfo >= 0 )
     {
       v32 = 0LL;
-      ViewInfo = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v31 + 24LL))(v31, &v32);
+      ViewInfo = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v31.lpVtbl->QueryInterface + 3))(v31.lpVtbl, &v32);
       if ( ViewInfo >= 0 )
       {
         v24 = KeyboardHosting::TextUIController::AnimateInputView(this, v9, v32, 0);
@@ -238,7 +238,7 @@ LABEL_20:
             (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\textuicontroller.cpp",
             (const char *)(unsigned int)v24);
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v31);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v31);
 LABEL_46:
         KeyboardHosting::TextUIController::FireInputPaneHidingEvent(this, a2, 0);
         *((_OWORD *)v9 + 6) = 0LL;
@@ -293,7 +293,7 @@ LABEL_46:
       v23,
       (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\textuicontroller.cpp",
       (const char *)(unsigned int)ViewInfo);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v31);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v31);
     goto LABEL_4;
   }
   KeyboardHosting::TextUIController::SetViewInfoCloakAndReportVisibilityChanged(this, v33[0], 1u);

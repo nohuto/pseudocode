@@ -70,7 +70,7 @@ LABEL_3:
     v7 = 201LL;
     goto LABEL_3;
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 11, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 11, a2);
   QueryService = a2->lpVtbl->QueryService;
   v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IApplicationFrameFactory>>((__int64 *)this + 83);
   v6 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(

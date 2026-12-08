@@ -21,7 +21,7 @@ __int64 __fastcall HamSrvQueryTaskCompletionsForTerminateGraph(_RTL_SRWLOCK *a1,
 {
   struct _RM_HAM_ACTIVITY_HOST *v5; // rbx
   unsigned __int64 v6; // r13
-  __int64 TransitiveAppliedTaskCompletions; // r14
+  unsigned __int64 TransitiveAppliedTaskCompletions; // r14
   int v8; // eax
   struct _RM_HAM_ACTIVITY_HOST *v9; // rsi
   unsigned int v10; // edi
@@ -34,7 +34,7 @@ __int64 __fastcall HamSrvQueryTaskCompletionsForTerminateGraph(_RTL_SRWLOCK *a1,
   struct _RM_HAM_ACTIVITY_HOST *v18; // [rsp+40h] [rbp-C0h] BYREF
   unsigned __int64 v19; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v20; // [rsp+50h] [rbp-B0h]
-  __int64 v21; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned __int64 v21; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v22; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE v23[144]; // [rsp+70h] [rbp-90h] BYREF
   _EVENT_DATA_DESCRIPTOR v24; // [rsp+100h] [rbp+0h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall HamSrvQueryTaskCompletionsForTerminateGraph(_RTL_SRWLOCK *a1,
   __int64 v26; // [rsp+128h] [rbp+28h]
   __int64 *v27; // [rsp+130h] [rbp+30h]
   __int64 v28; // [rsp+138h] [rbp+38h]
-  __int64 *v29; // [rsp+140h] [rbp+40h]
+  unsigned __int64 *v29; // [rsp+140h] [rbp+40h]
   __int64 v30; // [rsp+148h] [rbp+48h]
   unsigned __int64 *v31; // [rsp+150h] [rbp+50h]
   __int64 v32; // [rsp+158h] [rbp+58h]

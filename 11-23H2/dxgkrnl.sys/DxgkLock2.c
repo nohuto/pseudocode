@@ -94,7 +94,7 @@ __int64 __fastcall DxgkLock2(struct DXGALLOCATION *a1)
   char v63; // [rsp+170h] [rbp-48h]
 
   v46 = a1;
-  v3 = (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1;
+  v3 = (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) == 1;
   v39 = v3;
   v41 = -1;
   v42 = 0LL;

@@ -52,14 +52,14 @@ __int64 __fastcall CConnectedSearchShellService::GetUILanguage(
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
           v14,
           (__int64)pwszLanguagesBuffer,
-          0xFFFFFFFFFFFFFFFFuLL);
+          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         WindowsDeleteString(string);
         v5 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v15, (const WCHAR **)v14);
         Error = Bcp47Normalize((__int64)v5[1].Reserved.Reserved1);
         if ( Error >= 0 )
         {
           StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-          Error = _AllocString<CTCoAllocPolicy>(v8, v7, StringRawBuffer, a2);
+          Error = _AllocString<CTCoAllocPolicy>(v8, v7, StringRawBuffer, (HSTRING_HEADER *)a2);
         }
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v14);
         WindowsDeleteString(string);

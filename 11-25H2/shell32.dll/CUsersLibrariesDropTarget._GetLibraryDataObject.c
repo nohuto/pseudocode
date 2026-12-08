@@ -18,15 +18,17 @@ __int64 __fastcall CUsersLibrariesDropTarget::_GetLibraryDataObject(
   __int64 v8; // r8
   int Related; // ebx
   __int64 v11; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+38h] [rbp-30h] BYREF
-  int v13; // [rsp+40h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+38h] [rbp-30h] BYREF
 
   *a4 = 0LL;
   lpVtbl = a2->lpVtbl;
-  v13 = 0;
-  if ( ((unsigned int (__fastcall *)(struct IShellItem *, __int64, int *))lpVtbl->GetAttributes)(a2, 0x400000LL, &v13) )
+  v12.Size = 0;
+  if ( ((unsigned int (__fastcall *)(struct IShellItem *, __int64, ULONG *))lpVtbl->GetAttributes)(
+         a2,
+         0x400000LL,
+         &v12.Size) )
   {
-    v12 = 0LL;
+    v12.Ptr = 0LL;
     Related = GetRelatedItem<IIdentityName>(
                 (__int64)a2,
                 0LL,
@@ -36,8 +38,8 @@ __int64 __fastcall CUsersLibrariesDropTarget::_GetLibraryDataObject(
     if ( Related >= 0 )
     {
       v11 = 0LL;
-      Related = (*(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)v12 + 24LL))(
-                  v12,
+      Related = (*(__int64 (__fastcall **)(ULONGLONG, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)v12.Ptr + 24LL))(
+                  v12.Ptr,
                   0LL,
                   &BHID_DataObject,
                   &GUID_0000010e_0000_0000_c000_000000000046,
@@ -50,7 +52,7 @@ __int64 __fastcall CUsersLibrariesDropTarget::_GetLibraryDataObject(
                     a4);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
       }
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+      (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v12.Ptr + 16LL))(v12.Ptr);
     }
   }
   else

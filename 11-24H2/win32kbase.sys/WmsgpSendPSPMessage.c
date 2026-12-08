@@ -8,16 +8,16 @@
  *     memset
  */
 
-RPC_STATUS __fastcall WmsgpSendPSPMessage(__int64 a1, int a2, __int128 *a3, RPC_STATUS *a4)
+RPC_STATUS __fastcall WmsgpSendPSPMessage(__int64 a1, int a2, __int128 *a3, RPC_STATUS *a4, __int64 a5)
 {
-  __int128 v7; // xmm6
+  __int128 v8; // xmm6
   RPC_STATUS result; // eax
-  NTSTATUS v9; // eax
+  NTSTATUS v10; // eax
   _KEVENT Event; // [rsp+38h] [rbp-D0h] BYREF
-  __int128 v11; // [rsp+50h] [rbp-B8h] BYREF
+  __int128 v12; // [rsp+50h] [rbp-B8h] BYREF
   _RPC_ASYNC_STATE pAsync; // [rsp+60h] [rbp-A8h] BYREF
 
-  v7 = *a3;
+  v8 = *a3;
   memset(&pAsync, 0, sizeof(pAsync));
   memset(&Event, 0, sizeof(Event));
   result = RpcAsyncInitializeHandle(&pAsync, 0x58u);
@@ -27,14 +27,14 @@ RPC_STATUS __fastcall WmsgpSendPSPMessage(__int64 a1, int a2, __int128 *a3, RPC_
     pAsync.UserInfo = 0LL;
     pAsync.NotificationType = RpcNotificationTypeEvent;
     pAsync.u.Event = &Event;
-    v11 = v7;
-    ClientI_WMsgkSendPSPMessage((__int64)&pAsync, a1, a2, &v11);
+    v12 = v8;
+    ClientI_WMsgkSendPSPMessage((__int64)&pAsync, a1, a2, &v12);
     if ( KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL) )
     {
       if ( !RpcAsyncCancelCall(&pAsync, 1) )
       {
-        v9 = KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
-        RtlNtStatusToDosError(v9);
+        v10 = KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+        RtlNtStatusToDosError(v10);
       }
     }
     result = RpcAsyncCompleteCall(&pAsync, 0LL);

@@ -10,18 +10,18 @@
 
 __int64 __fastcall IUnknown::QueryInterface<IAgileObject>(_QWORD **a1, _QWORD *a2)
 {
-  __int64 (__fastcall *v2)(__int64, GUID *, _QWORD *); // rax
+  __int64 (__fastcall *v2)(struct IUnknown *, GUID *, _QWORD *); // rax
 
-  v2 = (__int64 (__fastcall *)(__int64, GUID *, _QWORD *))**a1;
-  if ( (char *)v2 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
+  v2 = (__int64 (__fastcall *)(struct IUnknown *, GUID *, _QWORD *))**a1;
+  if ( v2 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface(
-             (__int64)a1,
+             (struct IUnknown *)a1,
              &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
              a2);
   }
   else
   {
-    return v2((__int64)a1, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, a2);
+    return v2((struct IUnknown *)a1, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, a2);
   }
 }

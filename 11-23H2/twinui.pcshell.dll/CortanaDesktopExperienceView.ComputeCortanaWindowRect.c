@@ -12,17 +12,17 @@ int *__fastcall CortanaDesktopExperienceView::ComputeCortanaWindowRect(
         int a3,
         int a4,
         int a5,
-        _DWORD *a6,
+        struct tagRECT *a6,
         char a7)
 {
   int v9; // r8d
   __m128 v10; // xmm1
   int v11; // ebx
   LANGID ThreadUILanguage; // ax
-  int v13; // ebx
-  int v14; // ecx
-  int v15; // ecx
-  _DWORD *v16; // rax
+  LONG right; // ebx
+  LONG bottom; // ecx
+  LONG top; // ecx
+  struct tagRECT *v16; // rax
   __m128 v17; // xmm1
   int v18; // ebx
   LANGID v19; // ax
@@ -30,7 +30,7 @@ int *__fastcall CortanaDesktopExperienceView::ComputeCortanaWindowRect(
   if ( !a3 )
   {
     v16 = a6;
-    v13 = a6[2];
+    right = a6->right;
     goto LABEL_17;
   }
   v9 = a3 - 1;
@@ -43,29 +43,29 @@ int *__fastcall CortanaDesktopExperienceView::ComputeCortanaWindowRect(
       ThreadUILanguage = GetThreadUILanguage();
       if ( (unsigned int)IsBiDiLocale(ThreadUILanguage) )
       {
-        v13 = v11 - a4;
+        right = v11 - a4;
       }
       else
       {
-        v13 = (int)v10.m128_f32[0];
+        right = (int)v10.m128_f32[0];
       }
-      *a2 = v13;
+      *a2 = right;
       if ( a7 )
       {
-        v14 = a6[3];
+        bottom = a6->bottom;
       }
       else
       {
-        v14 = a6[1];
+        bottom = a6->top;
       }
-      v15 = v14 - a5;
+      top = bottom - a5;
       goto LABEL_18;
     }
     v16 = a6;
-    v13 = *a6 - a4;
+    right = a6->left - a4;
 LABEL_17:
-    v15 = v16[1];
-    *a2 = v13;
+    top = v16->top;
+    *a2 = right;
     goto LABEL_18;
   }
   v17 = (__m128)_mm_loadu_si128((const __m128i *)(a1 + 196));
@@ -73,17 +73,17 @@ LABEL_17:
   v19 = GetThreadUILanguage();
   if ( (unsigned int)IsBiDiLocale(v19) )
   {
-    v13 = v18 - a4;
+    right = v18 - a4;
   }
   else
   {
-    v13 = (int)v17.m128_f32[0];
+    right = (int)v17.m128_f32[0];
   }
-  *a2 = v13;
-  v15 = a6[3];
+  *a2 = right;
+  top = a6->bottom;
 LABEL_18:
-  a2[1] = v15;
-  a2[2] = v13 + a4;
-  a2[3] = v15 + a5;
+  a2[1] = top;
+  a2[2] = right + a4;
+  a2[3] = top + a5;
   return a2;
 }

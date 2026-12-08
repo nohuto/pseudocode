@@ -62,7 +62,7 @@ void __stdcall MmProbeAndLockSelectedPages(
   memmove(Pool, SegmentArray, v10 * 8);
   v13 = AccessMode;
   LOBYTE(v20) = AccessMode;
-  v14 = MiProbeAndLockPrepare((__int64)v23, (__int64)MemoryDescriptorList, *Pool, 1uLL, v20, v8, 1);
+  v14 = MiProbeAndLockPrepare((__int64)v23, MemoryDescriptorList, *Pool, 1uLL, v20, v8, 1);
   if ( v14 >= 0 )
   {
     v15 = Pool;

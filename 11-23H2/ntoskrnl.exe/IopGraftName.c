@@ -24,7 +24,7 @@
 
 void __fastcall IopGraftName(IRP *a1, __int64 a2, int *a3)
 {
-  void *v3; // r12
+  struct _FILE_OBJECT *v3; // r12
   unsigned int v5; // esi
   IRP *v6; // r15
   NTSTATUS IrpExtraCreateParameter; // edi
@@ -50,7 +50,7 @@ void __fastcall IopGraftName(IRP *a1, __int64 a2, int *a3)
   __int64 RelatedMountPoint; // rax
   unsigned __int16 v28; // r11
   wchar_t *Buffer; // rcx
-  PVOID v30; // r15
+  struct _FILE_OBJECT *v30; // r15
   unsigned int v31; // r10d
   __int64 v32; // rax
   unsigned int v33; // r12d
@@ -82,7 +82,7 @@ void __fastcall IopGraftName(IRP *a1, __int64 a2, int *a3)
   PVOID v61; // [rsp+100h] [rbp+77h] BYREF
   unsigned __int16 v62; // [rsp+108h] [rbp+7Fh]
 
-  v3 = *(void **)(a2 + 64);
+  v3 = *(struct _FILE_OBJECT **)(a2 + 64);
   Object = v3;
   v5 = 0;
   LODWORD(v50) = 0;
@@ -163,7 +163,7 @@ LABEL_21:
       v17 = 256;
       if ( v3 )
       {
-        FileObjectExtension = IopGetFileObjectExtension((__int64)v3, 5, 0LL);
+        FileObjectExtension = IopGetFileObjectExtension(v3, 5, 0LL);
         LOBYTE(v12) = 0;
         if ( !FileObjectExtension )
         {
@@ -251,7 +251,7 @@ LABEL_45:
     goto LABEL_85;
   }
 LABEL_46:
-  RelatedMountPoint = IopSymlinkGetRelatedMountPoint((__int64)v8, v15);
+  RelatedMountPoint = IopSymlinkGetRelatedMountPoint(v8, v15);
   if ( !RelatedMountPoint )
   {
     RelatedMountPoint = (__int64)v8;
@@ -266,11 +266,11 @@ LABEL_46:
       while ( Buffer );
     }
   }
-  v30 = Object;
+  v30 = (struct _FILE_OBJECT *)Object;
   v31 = *(unsigned __int16 *)(RelatedMountPoint + 16);
   if ( (_BYTE)v61 != (_BYTE)v12 )
   {
-    if ( !Object || (v32 = IopGetFileObjectExtension((__int64)Object, 5, 0LL), LOBYTE(v12) = 0, v32) )
+    if ( !Object || (v32 = IopGetFileObjectExtension((PFILE_OBJECT)Object, 5, 0LL), LOBYTE(v12) = 0, v32) )
     {
       if ( v5 <= v31 )
       {
@@ -329,7 +329,7 @@ LABEL_87:
   if ( (_BYTE)v61 )
   {
     v61 = 0LL;
-    if ( v30 && !IopGetFileObjectExtension((__int64)v30, 5, 0LL) )
+    if ( v30 && !IopGetFileObjectExtension(v30, 5, 0LL) )
     {
       v38 = (unsigned __int16 *)Pool2;
       memmove(v36, Pool2[1], *(unsigned __int16 *)Pool2);
@@ -373,7 +373,7 @@ LABEL_69:
         *((_QWORD *)v43 + 1));
       FsRtlFreeExtraCreateParameter(v43);
     }
-    v46 = IopSymlinkGetRelatedMountPoint((__int64)v8, *((_WORD *)a3 + 3));
+    v46 = IopSymlinkGetRelatedMountPoint(v8, *((_WORD *)a3 + 3));
     if ( !v46 )
     {
       v46 = (__int64)v8;
@@ -397,7 +397,7 @@ LABEL_69:
     v6 = a1;
     if ( *a3 == -1610612733 )
     {
-      updated = IopSymlinkRememberJunction(*((_WORD *)a3 + 3), a2, (__int64)a1, v8);
+      updated = IopSymlinkRememberJunction(*((_WORD *)a3 + 3), a2, a1, v8);
     }
     else
     {

@@ -37,9 +37,9 @@ __int64 __fastcall TabletModePositioner::ControlGainedForActivation(
   IUnknownVtbl *lpVtbl; // rbx
   __int64 (__fastcall *v21)(IUnknownVtbl *, GUID *, __int64 *); // rdi
   int v22; // eax
-  __int64 v23; // r15
+  struct IUnknown *v23; // r15
   __int64 v24; // rdi
-  int (__fastcall *v25)(__int64, __int64, struct IUnknown *); // rbx
+  int (__fastcall *v25)(__int64, struct IUnknown *, struct IUnknown *); // rbx
   int v26; // eax
   __int64 v27; // rdx
   __int64 v28; // [rsp+30h] [rbp-20h] BYREF
@@ -172,10 +172,10 @@ LABEL_38:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
       return (unsigned int)DetailsForActivation;
     }
-    v23 = (__int64)v29;
+    v23 = v29;
     if ( v29
       && (v24 = *(_QWORD *)(a1 + 208),
-          v25 = *(int (__fastcall **)(__int64, __int64, struct IUnknown *))(*(_QWORD *)v24 + 48LL),
+          v25 = *(int (__fastcall **)(__int64, struct IUnknown *, struct IUnknown *))(*(_QWORD *)v24 + 48LL),
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v33),
           v25(v24, v23, &v33) >= 0) )
     {

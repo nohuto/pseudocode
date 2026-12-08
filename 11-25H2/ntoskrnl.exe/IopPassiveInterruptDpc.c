@@ -37,7 +37,7 @@ void __fastcall IopPassiveInterruptDpc(
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)v4, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe(&PassiveInterruptRealtimeWorkQueue.Header.Lock);
@@ -67,5 +67,5 @@ void __fastcall IopPassiveInterruptDpc(
     v4->Flink = 0LL;
   }
   _InterlockedAnd((volatile signed __int32 *)&PassiveInterruptRealtimeWorkQueue, 0xFFFFFF7F);
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
 }

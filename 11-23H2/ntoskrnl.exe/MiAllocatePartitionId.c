@@ -45,7 +45,7 @@ __int64 __fastcall MiAllocatePartitionId(__int64 a1)
       *(_QWORD *)(qword_140C67488 + 8LL * (unsigned __int16)ClearBitsAndSet) = a1;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C67448);
       v8 = CurrentThread->SpecialApcDisable++ == -1;
@@ -60,7 +60,7 @@ __int64 __fastcall MiAllocatePartitionId(__int64 a1)
   while ( (unsigned int)MiExpandPartitionIds() );
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C67448);
   v8 = CurrentThread->SpecialApcDisable++ == -1;

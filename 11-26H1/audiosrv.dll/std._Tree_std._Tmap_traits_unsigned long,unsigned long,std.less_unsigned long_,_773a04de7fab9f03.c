@@ -12,30 +12,34 @@
 __int64 **__fastcall std::_Tree<std::_Tmap_traits<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,unsigned long>>,0>>::erase<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,unsigned long>>>>,0>(
         _QWORD *a1,
         __int64 **a2,
-        __int64 *a3)
+        PRTL_CRITICAL_SECTION_DEBUG a3)
 {
   _QWORD *v3; // r9
-  __int64 v5; // rcx
-  __int64 *v6; // rax
-  __int64 *i; // rbx
+  _LIST_ENTRY *Flink; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG v6; // rax
+  _RTL_CRITICAL_SECTION *i; // rbx
   __int64 *v8; // rax
 
   v3 = a1;
-  v5 = a3[2];
+  Flink = a3->ProcessLocksList.Flink;
   v6 = a3;
-  if ( *(_BYTE *)(v5 + 25) )
+  if ( BYTE1(Flink[1].Blink) )
   {
-    for ( i = (__int64 *)a3[1]; !*((_BYTE *)i + 25) && v6 == (__int64 *)i[2]; i = (__int64 *)i[1] )
+    for ( i = a3->CriticalSection;
+          !BYTE1(i->LockSemaphore) && v6 == i->OwningThread;
+          i = *(_RTL_CRITICAL_SECTION **)&i->LockCount )
     {
-      v6 = i;
+      v6 = (PRTL_CRITICAL_SECTION_DEBUG)i;
     }
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<_GUID const,HmdInfo>>>::_Min((_QWORD *)v5);
+    i = (_RTL_CRITICAL_SECTION *)std::_Tree_val<std::_Tree_simple_types<std::pair<_GUID const,HmdInfo>>>::_Min(Flink);
   }
-  v8 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,unsigned long>>>::_Extract(v3, a3);
+  v8 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,unsigned long>>>::_Extract(
+         v3,
+         (__int64 *)a3);
   operator delete(v8, (const struct std::nothrow_t *)0x28);
-  *a2 = i;
+  *a2 = (__int64 *)i;
   return a2;
 }

@@ -179,7 +179,7 @@ LABEL_28:
         *(_QWORD *)(*(_QWORD *)(a1 + 32) + 72LL) = 0LL;
         IoQueueWorkItem(
           *(PIO_WORKITEM *)(*(_QWORD *)(a1 + 32) + 64LL),
-          RaAcquirePowerRefWorkRoutine,
+          (PIO_WORKITEM_ROUTINE)RaAcquirePowerRefWorkRoutine,
           CriticalWorkQueue,
           (PVOID)(*(_QWORD *)(a1 + 32) + 64LL));
       }

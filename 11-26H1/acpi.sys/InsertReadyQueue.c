@@ -43,9 +43,9 @@ __int64 __fastcall InsertReadyQueue(_KTIMER *Entry, char a2)
   __int64 v30; // rdx
   __int64 v31; // rcx
   _LIST_ENTRY *v32; // rax
-  __int64 v33; // r9
+  _LIST_ENTRY *v33; // r9
   _LIST_ENTRY *v34; // rax
-  __int64 v35; // r9
+  _LIST_ENTRY *v35; // r9
   volatile int v36; // r8d
 
   LODWORD(v2) = 0;
@@ -112,13 +112,13 @@ LABEL_41:
       v34 = Entry[1].TimerListEntry.Blink;
       if ( v34 )
       {
-        v35 = (__int64)v34[2].Flink;
+        v35 = v34[2].Flink;
       }
       else
       {
-        v35 = (__int64)Entry[1].Header.WaitListHead.Flink;
+        v35 = Entry[1].Header.WaitListHead.Flink;
       }
-      LogSchedEvent(1363367000, (__int64)Entry, (__int64)Entry, v35, *(_QWORD *)&Entry[1].Processor);
+      LogSchedEvent(1363367000, (__int64)Entry, (__int64)Entry, (__int64)v35, *(_QWORD *)&Entry[1].Processor);
       v36 = Entry[1].Header.Lock;
       if ( (v36 & 0x40) != 0 )
       {
@@ -138,13 +138,13 @@ LABEL_41:
         v32 = Entry[1].TimerListEntry.Blink;
         if ( v32 )
         {
-          v33 = (__int64)v32[2].Flink;
+          v33 = v32[2].Flink;
         }
         else
         {
-          v33 = (__int64)Entry[1].Header.WaitListHead.Flink;
+          v33 = Entry[1].Header.WaitListHead.Flink;
         }
-        LogSchedEvent(1313166164, (__int64)Entry, (__int64)Entry, v33, *(_QWORD *)&Entry[1].Processor);
+        LogSchedEvent(1313166164, (__int64)Entry, (__int64)Entry, (__int64)v33, *(_QWORD *)&Entry[1].Processor);
         goto LABEL_41;
       }
       if ( (__int64 *)RunningContextListHead == &RunningContextListHead && (gReadyQueue & 8) == 0 )

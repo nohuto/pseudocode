@@ -92,12 +92,7 @@ NTSTATUS NtAlpcSendWaitReceivePort(
 LABEL_6:
         if ( ReceiveMessage )
         {
-          v15 = AlpcpReceiveMessage(
-                  (__int64)v22,
-                  (unsigned __int64)ReceiveMessage,
-                  BufferLength,
-                  (int *)ReceiveMessageAttributes,
-                  Timeout);
+          v15 = AlpcpReceiveMessage((__int64)v22, ReceiveMessage, BufferLength, ReceiveMessageAttributes, Timeout);
         }
         if ( _bittestandreset((signed __int32 *)&v22[6], 2u) )
         {

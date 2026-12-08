@@ -25,7 +25,7 @@ void ViDmaInit()
   if ( !ViHalWaitBlockLookasideInitialized )
   {
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViHalWaitBlockLookaside,
+      &ViHalWaitBlockLookaside,
       0LL,
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,
@@ -39,7 +39,7 @@ void ViDmaInit()
   if ( (unsigned int)HalPrivateDispatchTable >= 0x3D )
   {
     VfRealHalAllocateMapRegisters = (__int64)off_140E00850[0];
-    off_140E00850[0] = VfHalAllocateMapRegisters;
+    off_140E00850[0] = (__int64 (__fastcall *)())VfHalAllocateMapRegisters;
   }
   ViDoubleBufferDma = 1;
 }

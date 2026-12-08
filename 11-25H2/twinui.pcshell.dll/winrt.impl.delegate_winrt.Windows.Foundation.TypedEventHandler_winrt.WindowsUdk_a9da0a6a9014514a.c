@@ -20,15 +20,15 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
         __int64 a3)
 {
   Microsoft::WRL::Details::WeakReferenceImpl *v4; // rcx
-  __int64 (__fastcall *v5)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **); // rax
+  __int64 (__fastcall *v5)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **); // rax
   int v6; // eax
   struct IInspectable *v7; // rcx
   __int64 result; // rax
   __int64 v9; // rbx
   struct IInspectable *v10; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v11; // [rsp+40h] [rbp+18h] BYREF
 
-  v11 = a3;
+  v11.lpVtbl = (IUnknownVtbl *)a3;
   v10 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
   try
@@ -37,7 +37,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
     v4 = *(Microsoft::WRL::Details::WeakReferenceImpl **)(a1 + 16);
     if ( v4 )
     {
-      v5 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **))(*(_QWORD *)v4 + 24LL);
+      v5 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **))(*(_QWORD *)v4 + 24LL);
       if ( v5 == Microsoft::WRL::Details::WeakReferenceImpl::Resolve )
       {
         v6 = Microsoft::WRL::Details::WeakReferenceImpl::Resolve(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, &v10);
@@ -56,7 +56,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
       if ( v10 )
       {
         v9 = *(_QWORD *)(a1 + 24);
-        if ( (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View(&v11) == 1
+        if ( (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View((__int64 *)&v11) == 1
           && !(unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v11) )
         {
           SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_SearchAppVisibilityChanged<enum SearchAppState &>((int *)(v9 + 736));
@@ -79,7 +79,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
   }
   catch ( ... )
   {
-    return *(unsigned int *)winrt::to_hresult(&v10);
+    return (unsigned int)*winrt::to_hresult(&v10);
   }
   return result;
 }

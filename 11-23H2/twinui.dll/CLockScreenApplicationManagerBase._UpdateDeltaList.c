@@ -33,7 +33,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_UpdateDeltaList(
   __int64 v20; // [rsp+20h] [rbp-48h]
   __int128 v21; // [rsp+30h] [rbp-38h] BYREF
   int v22; // [rsp+40h] [rbp-28h]
-  CLockScreenApplicationManagerBase *v23; // [rsp+70h] [rbp+8h] BYREF
+  void *v23; // [rsp+70h] [rbp+8h] BYREF
   char *v24; // [rsp+78h] [rbp+10h] BYREF
 
   v23 = this;
@@ -60,7 +60,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_UpdateDeltaList(
       if ( a6 )
       {
         lpVtbl = a6->lpVtbl;
-        v23 = (CLockScreenApplicationManagerBase *)a6;
+        v23 = a6;
         ((void (*)(void))lpVtbl->AddRef)();
         v22 = 21;
         v21 = PKEY_AppUserModel_PackageFullName;

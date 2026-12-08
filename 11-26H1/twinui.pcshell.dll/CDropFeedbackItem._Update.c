@@ -56,7 +56,10 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   if ( !v5 )
   {
     v29[0] = 0;
-    _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v34, a1, (__int64)v29);
+    _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+      (struct tagRECT *)v34,
+      a1,
+      (__int64)v29);
     if ( a2 == 6 )
     {
       v30 = 0LL;

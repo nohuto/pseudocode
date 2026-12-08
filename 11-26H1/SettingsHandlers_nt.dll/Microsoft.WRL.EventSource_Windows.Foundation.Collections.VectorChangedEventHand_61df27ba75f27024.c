@@ -17,16 +17,16 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::Collections:
         struct IUnknown *a2)
 {
   unsigned int v4; // esi
-  __int64 v5; // rdi
+  PVOID v5; // rdi
   volatile int *v6; // rdx
-  RTL_SRWLOCK v7; // rax
+  _QWORD *Ptr; // rax
   struct IUnknown **v8; // rcx
   __int64 **v9; // rbx
   bool v10; // r12
   __int64 v11; // r13
   RTL_SRWLOCK *v12; // r13
   int v13; // ebx
-  RTL_SRWLOCK v15; // rax
+  struct IUnknown ***v15; // rax
   struct IUnknown **v16; // r15
   RTL_SRWLOCK *v17; // rcx
   struct IUnknown *v18; // rdi
@@ -34,25 +34,25 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::Collections:
   RTL_SRWLOCK *v20[3]; // [rsp+20h] [rbp-18h] BYREF
   Microsoft::WRL::Details::EventTargetArray *v21; // [rsp+80h] [rbp+48h] BYREF
   struct IUnknown *v22; // [rsp+88h] [rbp+50h]
-  __int64 v23; // [rsp+90h] [rbp+58h] BYREF
+  RTL_SRWLOCK v23; // [rsp+90h] [rbp+58h] BYREF
   RTL_SRWLOCK *v24; // [rsp+98h] [rbp+60h] BYREF
 
   v22 = a2;
   v4 = 0;
-  v23 = 0LL;
+  v23.Ptr = 0LL;
   v5 = 0LL;
   wil::AcquireSRWLockExclusive(v20, a1 + 2);
-  v7.Ptr = a1->Ptr;
+  Ptr = a1->Ptr;
   if ( !a1->Ptr )
   {
 LABEL_8:
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v20);
     return v4;
   }
-  v8 = (struct IUnknown **)*((_QWORD *)v7.Ptr + 2);
+  v8 = (struct IUnknown **)Ptr[2];
   v9 = 0LL;
   v10 = 0;
-  v11 = *((_QWORD *)v7.Ptr + 3) - (_QWORD)v8;
+  v11 = Ptr[3] - (_QWORD)v8;
   v21 = 0LL;
   v12 = (RTL_SRWLOCK *)((v11 >> 3) - 1);
   v24 = v12;
@@ -63,10 +63,10 @@ LABEL_18:
     if ( v10 )
     {
       wil::AcquireSRWLockExclusive(&v24, a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v23, (volatile int *)a1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)a1, (volatile int *)&v21);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v23, a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(a1, (RTL_SRWLOCK *)&v21);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v24);
-      v5 = v23;
+      v5 = v23.Ptr;
       v9 = (__int64 **)v21;
     }
     goto LABEL_20;
@@ -85,12 +85,12 @@ LABEL_18:
     v4 = v13;
     goto LABEL_8;
   }
-  v15.Ptr = a1->Ptr;
+  v15 = (struct IUnknown ***)a1->Ptr;
   v9 = (__int64 **)v21;
   v16 = (struct IUnknown **)*((_QWORD *)a1->Ptr + 2);
   v17 = (RTL_SRWLOCK *)*((_QWORD *)a1->Ptr + 4);
   v24 = v17;
-  if ( v16 != *((struct IUnknown ***)v15.Ptr + 3) )
+  if ( v16 != v15[3] )
   {
     v18 = v22;
     do
@@ -112,7 +112,7 @@ LABEL_18:
       ++v16;
     }
     while ( v16 != *((struct IUnknown ***)a1->Ptr + 3) );
-    v5 = v23;
+    v5 = v23.Ptr;
     goto LABEL_18;
   }
 LABEL_20:
@@ -125,7 +125,9 @@ LABEL_20:
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v20);
   if ( v5 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v5, v19);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+      (__int64)v5,
+      v19);
   }
   return 0LL;
 }

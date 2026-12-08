@@ -44,7 +44,7 @@ __int64 __fastcall LookupAnchorPosition(
   __int64 (__fastcall *v22)(__int64, struct IUIAutomation *, __int64, HWND **, HWND *); // rdi
   HWND v23; // rcx
   __int64 v24; // rdx
-  struct IUIAutomationElement *v25; // rax
+  HWND *v25; // rax
   __int64 v26; // [rsp+30h] [rbp-20h] BYREF
   __int64 v27; // [rsp+38h] [rbp-18h] BYREF
   unsigned __int64 v28[2]; // [rsp+40h] [rbp-10h] BYREF
@@ -159,9 +159,9 @@ LABEL_26:
     }
     if ( IsUiaElementOnScreen(v23, (struct IUIAutomationElement *)a5) )
     {
-      v25 = (struct IUIAutomationElement *)a5;
+      v25 = a5;
       a5 = 0LL;
-      *a4 = v25;
+      *a4 = (struct IUIAutomationElement *)v25;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&a5);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v31);

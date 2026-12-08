@@ -88,7 +88,7 @@ __int64 __fastcall CAppLayout::_CommitGutters(CAppLayout *this, __int64 a2, enum
   v22 = 0LL;
   (*(void (__fastcall **)(_QWORD, _QWORD, __int128 *))(*(_QWORD *)*v12 + 56LL))(*v12, 0LL, &v22);
   *(_OWORD *)v20 = v22;
-  if ( !Geometry::operator==(v20, v17) )
+  if ( !Geometry::operator==(v20, (struct tagRECT *)v17) )
   {
     v13 = (_QWORD *)*((_QWORD *)this + 13);
     *(_OWORD *)v20 = 0LL;
@@ -116,7 +116,7 @@ LABEL_11:
     if ( v14 >= 0 )
     {
       v20[0] = (ImmersiveApplicationLayout *)v17[0];
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)v20);
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)v20);
       v14 = CTSimpleArray<Microsoft::WRL::ComPtr<IAppLayoutItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IAppLayoutItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IAppLayoutItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IAppLayoutItem>>>::_InsertAt<Microsoft::WRL::ComPtr<IAppLayoutItem> &&>(
               (_QWORD *)this + 13,
               v20,

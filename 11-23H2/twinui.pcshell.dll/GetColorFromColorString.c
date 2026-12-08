@@ -140,7 +140,7 @@ LABEL_18:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x1621,
-      (unsigned int)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
+      (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
       v22);
     goto LABEL_32;
   }

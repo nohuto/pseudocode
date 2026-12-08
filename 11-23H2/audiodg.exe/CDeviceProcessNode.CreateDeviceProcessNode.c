@@ -24,7 +24,7 @@ __int64 __fastcall CDeviceProcessNode::CreateDeviceProcessNode(
   void (__fastcall ***v7)(_QWORD, __int64); // rsi
   HRESULT AudioMediaType; // edi
   struct IUnknown **v9; // r14
-  _UNKNOWN **v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   struct CEndpointInstance *v12; // [rsp+60h] [rbp+18h] BYREF
   void *v13; // [rsp+68h] [rbp+20h]
 
@@ -42,11 +42,11 @@ __int64 __fastcall CDeviceProcessNode::CreateDeviceProcessNode(
     *((_DWORD *)v4 + 10) = 1;
     *v4 = &CDeviceProcessNode::`vftable';
     v4[6] = 0LL;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_62a3f78b253e347743ca076fbdb7a17c_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_62a3f78b253e347743ca076fbdb7a17c_Traceguids);
     }
     AudioMediaType = CEndpointInstance::CreateDeviceEndpointInstance(a1, &v12);
     if ( AudioMediaType >= 0 )
@@ -77,26 +77,26 @@ __int64 __fastcall CDeviceProcessNode::CreateDeviceProcessNode(
     v7 = 0LL;
     AudioMediaType = -2147024882;
   }
-  v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v11 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_D(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xEu,
       (__int64)&WPP_62a3f78b253e347743ca076fbdb7a17c_Traceguids,
       AudioMediaType);
-    v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v11 = WPP_GLOBAL_Control;
   }
   if ( v7 )
   {
     (**v7)(v7, 1LL);
-    v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v11 = WPP_GLOBAL_Control;
   }
-  if ( v11 != &WPP_GLOBAL_Control && (*((_DWORD *)v11 + 7) & 0x20000) != 0 && *((_BYTE *)v11 + 25) >= 2u )
+  if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 0x20000) != 0 && v11->Level >= 2u )
   {
-    WPP_SF_d((__int64)v11[2], 0xFu, (__int64)&WPP_62a3f78b253e347743ca076fbdb7a17c_Traceguids, AudioMediaType);
+    WPP_SF_d(v11->Logger, 0xFu, (__int64)&WPP_62a3f78b253e347743ca076fbdb7a17c_Traceguids, AudioMediaType);
   }
   AudDGTraceLoggingErrorHelper("CDeviceProcessNode::CreateDeviceProcessNode", 363, AudioMediaType);
   return (unsigned int)AudioMediaType;

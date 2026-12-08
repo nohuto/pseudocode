@@ -40,7 +40,7 @@ __int64 __fastcall ContentManagement::AppManager::GetIsApplicable(
   if ( (int)result >= 0 )
   {
     v21 = 0LL;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v21);
     AppInstallManager = ContentManagement::AppManager::GetAppInstallManager((RTL_SRWLOCK *)this - 6, &v21);
     v10 = AppInstallManager;
     if ( AppInstallManager < 0 )
@@ -51,7 +51,7 @@ __int64 __fastcall ContentManagement::AppManager::GetIsApplicable(
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
         (const char *)(unsigned int)AppInstallManager);
 LABEL_18:
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v21);
       return v10;
     }
     v23 = 0LL;
@@ -59,7 +59,7 @@ LABEL_18:
     {
       v11 = v21;
       v12 = *(__int64 (__fastcall **)(struct Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager *, __int64, bool *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v21 + 144LL);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v23);
       v13 = v12(v11, a2, a3, &v23);
       v10 = v13;
       if ( v13 < 0 )
@@ -72,7 +72,7 @@ LABEL_7:
           (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
           (const char *)(unsigned int)v13);
 LABEL_8:
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v23);
         goto LABEL_18;
       }
 LABEL_15:
@@ -83,7 +83,7 @@ LABEL_15:
       v10 = v13;
       if ( v13 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v23);
         v10 = 0;
         goto LABEL_18;
       }
@@ -99,12 +99,12 @@ LABEL_15:
     {
       v18 = v20;
       v19 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, bool *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v20 + 96LL);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v23);
       v16 = v19(v18, *((_QWORD *)this + 4), a2, a3, &v23);
       v10 = v16;
       if ( v16 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v20);
         goto LABEL_15;
       }
       v17 = 133LL;
@@ -118,7 +118,7 @@ LABEL_15:
       v17,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
       (const char *)(unsigned int)v16);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v20);
     goto LABEL_8;
   }
   return result;

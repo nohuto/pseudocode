@@ -19,7 +19,7 @@ void __fastcall CTypeAheadLocalSettings::Destroy(LPVOID *a1)
   CoTaskMemFree(a1[2]);
   for ( j = 0LL; (unsigned int)j < *((_DWORD *)a1 + 6); j = (unsigned int)(j + 1) )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)a1[4] + j);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)a1[4] + j);
   }
   CoTaskMemFree(a1[4]);
   *(_OWORD *)a1 = 0LL;

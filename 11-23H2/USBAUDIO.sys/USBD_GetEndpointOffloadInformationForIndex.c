@@ -6,25 +6,25 @@
  *     <none>
  */
 
-unsigned int *__fastcall USBD_GetEndpointOffloadInformationForIndex(__int64 a1, unsigned int a2)
+unsigned int *__fastcall USBD_GetEndpointOffloadInformationForIndex(PURB a1, unsigned int a2)
 {
-  unsigned int *v3; // rcx
+  unsigned int *InterfaceHandle; // rcx
   unsigned int i; // edx
   __int64 v5; // rax
 
-  if ( a2 >= *(_DWORD *)(a1 + 32) )
+  if ( a2 >= a1->UrbPipeRequest.Reserved )
   {
     return 0LL;
   }
-  v3 = *(unsigned int **)(a1 + 40);
+  InterfaceHandle = (unsigned int *)a1->UrbSelectInterface.Interface.InterfaceHandle;
   for ( i = 1; i <= a2; ++i )
   {
-    v5 = *v3;
+    v5 = *InterfaceHandle;
     if ( !(_DWORD)v5 )
     {
       return 0LL;
     }
-    v3 = (unsigned int *)((char *)v3 + v5);
+    InterfaceHandle = (unsigned int *)((char *)InterfaceHandle + v5);
   }
-  return v3;
+  return InterfaceHandle;
 }

@@ -9,13 +9,13 @@
  *     RtlInitializeSid
  */
 
-char __fastcall RtlpOwnerAcesPresent(unsigned __int8 a1, __int64 a2)
+char __fastcall RtlpOwnerAcesPresent(unsigned __int8 a1, PACL a2)
 {
-  unsigned __int8 *v4; // rbx
+  PACL v4; // rbx
   unsigned int v5; // esi
-  unsigned int v6; // edi
-  unsigned __int8 v7; // cl
-  char *v8; // rcx
+  unsigned int AceCount; // edi
+  unsigned __int8 AclRevision; // cl
+  unsigned __int16 *p_AceCount; // rcx
   _SID_IDENTIFIER_AUTHORITY v10; // [rsp+20h] [rbp-28h] BYREF
   _BYTE Sid2[8]; // [rsp+28h] [rbp-20h] BYREF
   int v12; // [rsp+30h] [rbp-18h]
@@ -31,60 +31,61 @@ char __fastcall RtlpOwnerAcesPresent(unsigned __int8 a1, __int64 a2)
   {
     return 0;
   }
-  v4 = (unsigned __int8 *)(a2 + 8);
+  v4 = a2 + 1;
   v5 = 0;
-  v6 = *(unsigned __int16 *)(a2 + 4);
-  if ( !v6 )
+  AceCount = a2->AceCount;
+  if ( !AceCount )
   {
     return 0;
   }
   while ( 1 )
   {
-    if ( (v4[1] & 8) != 0 )
+    if ( (v4->Sbz1 & 8) != 0 )
     {
       goto LABEL_13;
     }
-    v7 = *v4;
-    if ( (unsigned __int8)(*v4 - 5) <= 3u || (unsigned __int8)(v7 - 11) <= 1u )
+    AclRevision = v4->AclRevision;
+    if ( (unsigned __int8)(v4->AclRevision - 5) <= 3u || (unsigned __int8)(AclRevision - 11) <= 1u )
     {
       break;
     }
-    if ( v7 >= 0xFu )
+    if ( AclRevision >= 0xFu )
     {
-      if ( v7 <= 0x10u )
+      if ( AclRevision <= 0x10u )
       {
         break;
       }
     }
     else
     {
-      if ( v7 == 4 )
+      if ( AclRevision == 4 )
       {
-        v8 = (char *)(v4 + 12);
+        p_AceCount = &v4[1].AceCount;
         goto LABEL_11;
       }
-      if ( v7 < 0xBu )
+      if ( AclRevision < 0xBu )
       {
         goto LABEL_10;
       }
     }
-    if ( (unsigned __int8)(v7 - 13) <= 1u )
+    if ( (unsigned __int8)(AclRevision - 13) <= 1u )
     {
 LABEL_10:
-      v8 = (char *)(v4 + 8);
+      p_AceCount = (unsigned __int16 *)&v4[1];
       goto LABEL_11;
     }
 LABEL_13:
     ++v5;
-    v4 += *((unsigned __int16 *)v4 + 1);
-    if ( v5 >= v6 )
+    v4 = (PACL)((char *)v4 + v4->AclSize);
+    if ( v5 >= AceCount )
     {
       return 0;
     }
   }
-  v8 = (char *)&v4[16 * (*((_DWORD *)v4 + 2) & 1) + ((8LL * (*((_DWORD *)v4 + 2) & 2)) | 0xC)];
+  p_AceCount = (unsigned __int16 *)((char *)&v4[2 * (*(_DWORD *)&v4[1].AclRevision & 1)]
+                                  + ((8LL * (*(_DWORD *)&v4[1].AclRevision & 2)) | 0xC));
 LABEL_11:
-  if ( !v8 || !RtlEqualSid(v8, Sid2) || a1 && (a1 & v4[1]) == 0 )
+  if ( !p_AceCount || !RtlEqualSid(p_AceCount, Sid2) || a1 && (a1 & v4->Sbz1) == 0 )
   {
     goto LABEL_13;
   }

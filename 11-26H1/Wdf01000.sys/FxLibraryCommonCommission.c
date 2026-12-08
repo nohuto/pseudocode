@@ -33,16 +33,17 @@ __int64 __fastcall FxLibraryCommonCommission()
       InitializeTelemetryAssertsKMWorkerInternal(&v5);
     }
     TraceLoggingRegisterEx_EtwRegister_EtwSetInformation(&Tlgg_TelemetryProviderProv, v0, v2);
-    unk_1400C8D70 = 0LL;
-    unk_1400C8D68 = &WPP_ThisDir_CTLGUID_KmdfTraceGuid;
-    unk_1400C8D98 = 257;
-    unk_1400C8D80 = L"KmdfTraceGuid";
-    unk_1400C8D88 = L" TRACINGFULL TRACINGERROR TRACINGDBGPRINT TRACINGFRAMEWORKS TRACINGAPI TRACINGAPIERROR TRACINGRESOUR"
-                     "CES TRACINGLOCKING TRACINGCONTEXT TRACINGPOOL TRACINGHANDLE TRACINGPNP TRACINGIO TRACINGIOTARGET TR"
-                     "ACINGDMA TRACINGREQUEST TRACINGDRIVER TRACINGDEVICE TRACINGUSEROBJECT TRACINGOBJECT TRACINGPNPPOWER"
-                     "STATES TRACINGIFRCAPTURE";
-    *(_QWORD *)&WPP_GLOBAL_WDF_Control.Type = WppTraceCallbackWdf;
-    IoWMIRegistrationControl(&WPP_GLOBAL_WDF_Control, 0x80000001);
+    WPP_GLOBAL_WDF_Control[0].Registration.Next = 0LL;
+    WPP_GLOBAL_WDF_Control[0].Registration.ControlGuid = &WPP_ThisDir_CTLGUID_KmdfTraceGuid;
+    *(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[56] = 257;
+    WPP_GLOBAL_WDF_Control[0].Control.Logger = (unsigned __int64)L"KmdfTraceGuid";
+    WPP_GLOBAL_WDF_Control[0].Registration.BitNames = L" TRACINGFULL TRACINGERROR TRACINGDBGPRINT TRACINGFRAMEWORKS TRACIN"
+                                                       "GAPI TRACINGAPIERROR TRACINGRESOURCES TRACINGLOCKING TRACINGCONTE"
+                                                       "XT TRACINGPOOL TRACINGHANDLE TRACINGPNP TRACINGIO TRACINGIOTARGET"
+                                                       " TRACINGDMA TRACINGREQUEST TRACINGDRIVER TRACINGDEVICE TRACINGUSE"
+                                                       "ROBJECT TRACINGOBJECT TRACINGPNPPOWERSTATES TRACINGIFRCAPTURE";
+    WPP_GLOBAL_WDF_Control[0].Registration.Callback = WppTraceCallbackWdf;
+    IoWMIRegistrationControl((PDEVICE_OBJECT)WPP_GLOBAL_WDF_Control, 0x80000001);
     FxLibraryGlobals.InternalTracingInitialized = 1;
     gOsVersion.dwOSVersionInfoSize = 276;
     RtlGetVersion(&gOsVersion);

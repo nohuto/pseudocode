@@ -73,11 +73,11 @@ void __fastcall CUser::UserPresenceCallback(PTP_CALLBACK_INSTANCE Instance, RTL_
   v21 = v4;
   if ( !v6 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBEu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBEu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v21);
     return;
@@ -105,15 +105,11 @@ void __fastcall CUser::UserPresenceCallback(PTP_CALLBACK_INSTANCE Instance, RTL_
     {
       LastError = GetLastError();
     }
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xBFu,
-        (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBFu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
     }
     goto LABEL_44;
   }
@@ -126,12 +122,12 @@ void __fastcall CUser::UserPresenceCallback(PTP_CALLBACK_INSTANCE Instance, RTL_
       LastError = RtlQueryWnfStateData(&ChangeStamp, WNF_NASV_USER_PRESENT, UserPresenceWNFCallback, Context, 0LL);
       if ( LastError < 0 )
       {
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xC1u,
             (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
             LastError);
@@ -154,12 +150,12 @@ void __fastcall CUser::UserPresenceCallback(PTP_CALLBACK_INSTANCE Instance, RTL_
         {
           LastError = v15;
         }
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xC2u,
             (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
             LastError);
@@ -179,11 +175,11 @@ void __fastcall CUser::UserPresenceCallback(PTP_CALLBACK_INSTANCE Instance, RTL_
   }
   else
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_I(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xC0u, v12, Ptr);
+      WPP_SF_I(WPP_GLOBAL_Control->Logger, 0xC0u, v12, Ptr);
     }
     LODWORD(Context[71].Ptr) = 0;
     v14 = Ptr - (_QWORD)v21;

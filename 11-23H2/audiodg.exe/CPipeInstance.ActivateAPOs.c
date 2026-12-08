@@ -16,7 +16,7 @@
 __int64 __fastcall CPipeInstance::ActivateAPOs(CPipeInstance *this, __int64 a2)
 {
   CPipeInstance *v2; // rdi
-  __int64 Prev; // rax
+  CPipeInstance **Prev; // rax
   int v4; // eax
   int v5; // ebx
   int v6; // eax
@@ -40,9 +40,11 @@ __int64 __fastcall CPipeInstance::ActivateAPOs(CPipeInstance *this, __int64 a2)
   }
   while ( 1 )
   {
-    Prev = ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetPrev((__int64)this, &v17);
-    this = *(CPipeInstance **)Prev;
-    if ( *(_DWORD *)(*(_QWORD *)Prev + 40LL) != 2 )
+    Prev = (CPipeInstance **)ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetPrev(
+                               (__int64)this,
+                               &v17);
+    this = *Prev;
+    if ( *((_DWORD *)*Prev + 10) != 2 )
     {
       goto LABEL_7;
     }

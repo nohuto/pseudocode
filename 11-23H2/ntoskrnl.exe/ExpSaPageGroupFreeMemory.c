@@ -14,7 +14,7 @@
 
 bool __fastcall ExpSaPageGroupFreeMemory(__int64 a1, unsigned __int64 a2, unsigned int a3)
 {
-  ULONG_PTR v3; // rdi
+  __int64 v3; // rdi
   struct _KTHREAD *CurrentThread; // rbp
   __int64 v5; // rsi
   unsigned __int64 v6; // r15
@@ -34,8 +34,7 @@ bool __fastcall ExpSaPageGroupFreeMemory(__int64 a1, unsigned __int64 a2, unsign
   v6 = a3;
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
   {
     _BitScanForward(&v10, AbEntrySummary);
     v18 = v10;
@@ -54,12 +53,12 @@ bool __fastcall ExpSaPageGroupFreeMemory(__int64 a1, unsigned __int64 a2, unsign
       while ( v17 != v16 );
       if ( (v16 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
     v5 = (__int64)(&CurrentThread[1].Process + 12 * v18);
-    if ( v3 - qword_140C65AA8 < 0x8000000000LL )
+    if ( (unsigned __int64)(v3 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)CurrentThread->ApcState.Process);
     }
@@ -72,18 +71,18 @@ bool __fastcall ExpSaPageGroupFreeMemory(__int64 a1, unsigned __int64 a2, unsign
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v5, v3);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v3, (__int64 *)v5, v3);
   }
   if ( v5 )
   {
     *(_BYTE *)(v5 + 18) = 1;
   }
-  RtlClearBitsEx(a1 + 48, (a2 >> 4) & 0x1FF, v6);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)(a1 + 48), (a2 >> 4) & 0x1FF, v6);
   *(_DWORD *)(a1 + 36) += v6;
   v14 = *(_DWORD *)(a1 + 36) == 512;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v3);
   }
   KeAbPostRelease(v3);
   return v14;

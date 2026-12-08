@@ -24,5 +24,5 @@ void __fastcall CSharePointView::~CSharePointView(CSharePointView *this)
   CSharePointView::DestroyViewWindow(this);
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)this + 238);
   *((_QWORD *)this + 9) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
 }

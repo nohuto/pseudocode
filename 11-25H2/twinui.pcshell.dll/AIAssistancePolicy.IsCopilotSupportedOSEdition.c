@@ -4762,7 +4762,7 @@ LABEL_353:
   }
   g_WarbirdNotificationInformation = v105;
   v1778 = 0LL;
-  ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+  ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
   v314 = 0;
   if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
   {

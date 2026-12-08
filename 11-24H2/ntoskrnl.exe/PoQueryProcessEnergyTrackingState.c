@@ -31,7 +31,7 @@ void *__fastcall PoQueryProcessEnergyTrackingState(__int64 a1, __int64 a2)
         (STRSAFE_PCNZWCH)(v6 + 32),
         (*(_QWORD *)(v6 + 24) >> 17) & 0x1FFFFFFFLL);
     }
-    return (void *)PopReleaseRwLock((signed __int64 *)(v5 + 440));
+    return (void *)PopReleaseRwLock((UNICODE_STRING *)(v5 + 440));
   }
   return result;
 }

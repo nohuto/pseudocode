@@ -12,6 +12,6 @@ __int64 __fastcall Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<
         __int64 a1,
         __int64 *a2)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return Windows::Foundation::ActivateInstance<Windows::Management::Deployment::IPackageManager>(a1, a2);
 }

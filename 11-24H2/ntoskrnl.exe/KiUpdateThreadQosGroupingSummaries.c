@@ -18,32 +18,32 @@
  *     KiInterlockedIncrementRankListMembersNoFence
  */
 
-void __fastcall KiUpdateThreadQosGroupingSummaries(__int64 a1)
+void __fastcall KiUpdateThreadQosGroupingSummaries(struct _KPRCB *a1)
 {
-  __int64 v1; // rdx
-  unsigned __int64 v3; // r8
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdx
+  unsigned __int64 GroupSetMember; // r8
   bool v4; // al
-  __int64 v5; // rcx
-  __int64 v6; // rdi
+  __int64 p_ThreadQosGroupingCoreShareCounts; // rcx
+  __int64 p_ThreadQosGroupingModuleShareCounts; // rdi
 
-  v1 = *(_QWORD *)(a1 + 192);
-  v3 = *(_QWORD *)(a1 + 200);
-  v4 = (*(_BYTE *)(a1 + 35) & 1) != 0 && (((*(_BYTE *)(*(_QWORD *)(a1 + 56) + 64LL) & 7) - 1) & 0xFFFFFFFA) == 0;
-  if ( ((*(_QWORD *)(v1 + 32) & v3) != 0) != v4 )
+  SchedulerSubNode = a1->SchedulerSubNode;
+  GroupSetMember = a1->GroupSetMember;
+  v4 = (a1->IdleState & 1) != 0 && (((a1->PriorityState[64].AllFields & 7) - 1) & 0xFFFFFFFA) == 0;
+  if ( ((SchedulerSubNode->ThreadQosGroupingSet & GroupSetMember) != 0) != v4 )
   {
-    v5 = v1 + 640;
-    v6 = v1 + 704;
+    p_ThreadQosGroupingCoreShareCounts = (__int64)&SchedulerSubNode->ThreadQosGroupingCoreShareCounts;
+    p_ThreadQosGroupingModuleShareCounts = (__int64)&SchedulerSubNode->ThreadQosGroupingModuleShareCounts;
     if ( v4 )
     {
-      _InterlockedOr64((volatile signed __int64 *)(v1 + 32), v3);
-      KiInterlockedIncrementRankListMembersNoFence(v5, *(_QWORD *)(a1 + 36448));
-      KiInterlockedIncrementRankListMembersNoFence(v6, *(_QWORD *)(a1 + 36472));
+      _InterlockedOr64((volatile signed __int64 *)&SchedulerSubNode->ThreadQosGroupingSet, GroupSetMember);
+      KiInterlockedIncrementRankListMembersNoFence(p_ThreadQosGroupingCoreShareCounts, a1->CoreProcessorSet);
+      KiInterlockedIncrementRankListMembersNoFence(p_ThreadQosGroupingModuleShareCounts, a1->GroupModuleProcessorSet);
     }
     else
     {
-      _InterlockedAnd64((volatile signed __int64 *)(v1 + 32), ~v3);
-      KiInterlockedDecrementRankListMembersNoFence(v5, *(_QWORD *)(a1 + 36448));
-      KiInterlockedDecrementRankListMembersNoFence(v6, *(_QWORD *)(a1 + 36472));
+      _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->ThreadQosGroupingSet, ~GroupSetMember);
+      KiInterlockedDecrementRankListMembersNoFence(p_ThreadQosGroupingCoreShareCounts, a1->CoreProcessorSet);
+      KiInterlockedDecrementRankListMembersNoFence(p_ThreadQosGroupingModuleShareCounts, a1->GroupModuleProcessorSet);
     }
   }
 }

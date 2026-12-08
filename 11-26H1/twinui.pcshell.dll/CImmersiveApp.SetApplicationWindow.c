@@ -45,16 +45,9 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
   CImmersiveAppTelemetry::SetApplicationWindow::StartActivity(
     (CImmersiveAppTelemetry::SetApplicationWindow *)v18,
     *(const unsigned __int16 **)(a1 + 464));
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sdq(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-      0xAu,
-      v7,
-      *(const wchar_t **)(a1 + 464),
-      *(_DWORD *)(a1 + 472),
-      a2);
+    WPP_SF_Sdq(WPP_GLOBAL_Control->Logger, 0xAu, v7, *(const wchar_t **)(a1 + 464), *(_DWORD *)(a1 + 472), a2);
   }
   if ( *(_BYTE *)(a1 - 112 + 720) )
   {
@@ -66,12 +59,11 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
   if ( a2 != ApplicationWindow
     || CImmersiveApp::CImmersiveWindowCollection::IsApplicationWindowGhost((CImmersiveApp::CImmersiveWindowCollection *)(a1 + 176)) )
   {
-    if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-      && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v16) = *(_DWORD *)(a1 + 472);
       WPP_SF_Sd(
-        *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
         *(const wchar_t **)(a1 + 464),
@@ -98,13 +90,12 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
     }
     if ( !a3 && a2 == ApplicationWindow && (*(_BYTE *)(a1 + 380) & 0x20) != 0 )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v14 = *(_QWORD *)(a1 + 328);
         LODWORD(v16) = *(_DWORD *)(v14 + 584);
         WPP_SF_Sd(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+          WPP_GLOBAL_Control->Logger,
           0x1Bu,
           &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
           *(const wchar_t **)(v14 + 576),

@@ -46,7 +46,7 @@ char __fastcall CcPostWorkQueueAsyncRead(_SLIST_ENTRY *P, __int64 a2)
   unsigned __int64 v27; // rtt
   __int64 *v28; // rax
   __int64 *v29; // rbp
-  _SLIST_ENTRY *v30; // r8
+  __int64 v30; // r8
   _SLIST_ENTRY **v31; // rax
   signed __int64 v32; // rax
   signed __int64 v33; // rdx
@@ -152,20 +152,20 @@ LABEL_24:
   {
     *((_BYTE *)v29 + 10) = 1;
   }
-  v30 = (_SLIST_ENTRY *)(16 * Next_high + *(_QWORD *)(v6 + 264));
-  if ( v30->Next != v30
+  v30 = 16 * Next_high + *(_QWORD *)(v6 + 264);
+  if ( *(_QWORD *)v30 != v30
     || *(_DWORD *)(*(_QWORD *)(v6 + 248) + 4 * Next_high) >= (unsigned int)CcMaxNumberCompleteAsyncReadExWorkItems )
   {
-    v31 = (_SLIST_ENTRY **)*((_QWORD *)&v30->Next + 1);
-    if ( *v31 != v30 )
+    v31 = *(_SLIST_ENTRY ***)(v30 + 8);
+    if ( *v31 != (_SLIST_ENTRY *)v30 )
     {
       goto LABEL_11;
     }
-    P->Next = v30;
+    P->Next = (_SLIST_ENTRY *)v30;
     v4 = 1;
     *((_QWORD *)&P->Next + 1) = v31;
     *v31 = P;
-    *((_QWORD *)&v30->Next + 1) = P;
+    *(_QWORD *)(v30 + 8) = P;
   }
   _m_prefetchw(v8);
   v32 = *v8;

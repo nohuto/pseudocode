@@ -60,7 +60,7 @@ __int64 __fastcall PsQueryProcessExceptionFlags(ULONG_PTR BugCheckParameter1, in
   --CurrentThread->KernelApcDisable;
   if ( !ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(BugCheckParameter1 + 488)) )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     return 3221225738LL;
   }
 LABEL_13:
@@ -97,7 +97,7 @@ LABEL_24:
   if ( v8 >= 2 )
   {
     ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(BugCheckParameter1 + 488));
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   *a3 = 0;
   if ( (ULongFromUser & 4) != 0 )

@@ -14,7 +14,7 @@ __int64 **__fastcall MiVadSupportsCombine(__int64 a1, unsigned __int64 a2)
 {
   __int64 **Address; // rbx
   BOOL v4; // eax
-  __int64 v5; // rcx
+  __int64 **v5; // rcx
 
   ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[28]
                                                   + 284));
@@ -31,5 +31,5 @@ __int64 **__fastcall MiVadSupportsCombine(__int64 a1, unsigned __int64 a2)
   {
     return Address;
   }
-  return (__int64 **)v5;
+  return v5;
 }

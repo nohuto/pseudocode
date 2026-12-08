@@ -19,7 +19,7 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
   unsigned __int64 NumAvailable64KPages; // rax
   __int64 v5; // rcx
   __int64 v6; // r8
-  unsigned __int64 v7; // rbx
+  _LIST_ENTRY *v7; // rbx
   NTSTATUS v8; // edi
   unsigned __int64 v9; // rax
   __int64 v10; // rdx
@@ -32,7 +32,7 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
   v1 = *a1;
   v3 = (__int64)(*a1)[1863].Header.WaitListHead.Flink * (__int64)(*a1)[1865].Header.WaitListHead.Blink;
   NumAvailable64KPages = GetNumAvailable64KPages();
-  v7 = NumAvailable64KPages;
+  v7 = (_LIST_ENTRY *)NumAvailable64KPages;
   if ( (byte_14008C2C1 & 1) != 0 )
   {
     McTemplateK0pp_EtwWriteTransfer(
@@ -42,7 +42,7 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
       v1[1863].Header.WaitListHead.Flink,
       NumAvailable64KPages);
   }
-  if ( v3 > v7 )
+  if ( v3 > (unsigned __int64)v7 )
   {
     while ( 1 )
     {
@@ -52,11 +52,11 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
       }
       PartitionInformation[0] = 0LL;
       v16 = 0LL;
-      v15 = v3 - v7;
+      v15 = v3 - (_QWORD)v7;
       PartitionInformation[1] = 0x10000LL;
       if ( (byte_14008C2C1 & 1) != 0 )
       {
-        McTemplateK0x_EtwWriteTransfer(v5, &VidMmUpgradeAskMmForPages, v6, v3 - v7);
+        McTemplateK0x_EtwWriteTransfer(v5, &VidMmUpgradeAskMmForPages, v6, v3 - (_QWORD)v7);
       }
       v8 = ZwManagePartition(
              (HANDLE)0xFFFFFFFFFFFFFFFELL,
@@ -72,7 +72,7 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
         v16 = 0LL;
       }
       v9 = GetNumAvailable64KPages();
-      v7 = v9;
+      v7 = (_LIST_ENTRY *)v9;
       if ( (byte_14008C2C1 & 1) != 0 )
       {
         McTemplateK0qxx_EtwWriteTransfer(v5, v10, v6, v8, v16, v9);
@@ -82,7 +82,7 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
           McTemplateK0dq_EtwWriteTransfer(v5, &LargePageUpgrade_CreatePagesEnd, v6, v15, PartitionInformationLength);
         }
       }
-      if ( v3 <= v7 )
+      if ( v3 <= (unsigned __int64)v7 )
       {
         break;
       }
@@ -94,7 +94,7 @@ LONG __fastcall Upgrade64KBWork(PRKEVENT *a1)
   {
     McTemplateK0x_EtwWriteTransfer(v5, &VidMmUpgradeAllocationPagesCreated, v6, v7);
   }
-  v1[1863].Header.WaitListHead.Blink = (_LIST_ENTRY *)v7;
+  v1[1863].Header.WaitListHead.Blink = v7;
   v1[1863].Header.Type = 0;
   return KeSetEvent(a1[3], 0, 0);
 }

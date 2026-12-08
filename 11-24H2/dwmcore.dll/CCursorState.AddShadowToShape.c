@@ -54,7 +54,7 @@ _QWORD *__fastcall CCursorState::AddShadowToShape(__int64 a1, _QWORD *a2, _QWORD
   signed int v23; // r13d
   int (__fastcall **v24)(char *, __int128 *); // rax
   CSystemMemoryBitmap *v25; // rax
-  CSystemMemoryBitmap *v26; // rax
+  struct ID3D11Texture2D *v26; // rax
   unsigned __int64 v27; // rbx
   unsigned __int64 v28; // rbx
   CD2DEffect *v30; // [rsp+40h] [rbp-89h] BYREF
@@ -261,7 +261,7 @@ LABEL_23:
           v25 = (CSystemMemoryBitmap *)operator new(0x98uLL);
           if ( v25 )
           {
-            v26 = CSystemMemoryBitmap::CSystemMemoryBitmap(v25);
+            v26 = (struct ID3D11Texture2D *)CSystemMemoryBitmap::CSystemMemoryBitmap(v25);
           }
           else
           {
@@ -269,7 +269,7 @@ LABEL_23:
           }
           wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
             &v41,
-            (__int64)v26);
+            v26);
           v27 = v41.m128_u64[0];
           if ( (int)CSystemMemoryBitmap::HrInit(
                       (void **)v41.m128_u64[0],

@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CExecuteVerbOnProp
   _QWORD *v2; // rax
   _QWORD *v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // rcx
   volatile int *v7; // rdx
   void *v9; // [rsp+30h] [rbp+8h] BYREF

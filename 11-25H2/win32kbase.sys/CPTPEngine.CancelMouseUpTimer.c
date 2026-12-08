@@ -15,9 +15,9 @@
 
 void __fastcall CPTPEngine::CancelMouseUpTimer(struct tagPOINT *this, int a2, __int64 a3, __int64 a4)
 {
-  unsigned int *v4; // rdi
+  struct tagPOINT *v4; // rdi
 
-  v4 = (unsigned int *)&this[419];
+  v4 = this + 419;
   if ( this[419].x )
   {
     if ( this[418].x )
@@ -27,7 +27,7 @@ void __fastcall CPTPEngine::CancelMouseUpTimer(struct tagPOINT *this, int a2, __
     }
     if ( a2 )
     {
-      CPTPEngine::SendMouseUpIfPending(this, v4, a3, a4);
+      CPTPEngine::SendMouseUpIfPending(this, (unsigned int *)v4, a3, a4);
     }
   }
 }

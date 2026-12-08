@@ -81,6 +81,6 @@ LABEL_18:
     return CurrentThread->WaitBlock[2].SparePtr;
   }
 LABEL_20:
-  ExpAcquireResourceSharedLite((__int64)BugCheckParameter2, 1);
+  ExpAcquireResourceSharedLite((PERESOURCE)BugCheckParameter2, 1);
   return CurrentThread->WaitBlock[2].SparePtr;
 }

@@ -36,15 +36,15 @@
  *     NtfsFillVcbVolumeName
  */
 
-void __fastcall NtfsRepairGetVolumeId(__int64 a1, __int64 a2, char a3, __int64 a4, _BYTE *a5)
+void __fastcall NtfsRepairGetVolumeId(__int64 a1, __int64 a2, char a3, UNICODE_STRING *a4, _BYTE *a5)
 {
   __int64 v8; // rax
   USHORT v9; // dx
   UNICODE_STRING StringOut; // [rsp+20h] [rbp-20h] BYREF
   UNICODE_STRING StringIn; // [rsp+30h] [rbp-10h] BYREF
 
-  *(_QWORD *)(a4 + 8) = 0LL;
-  *(_DWORD *)a4 = 0;
+  a4->Buffer = 0LL;
+  *(_DWORD *)&a4->Length = 0;
   *a5 = 0;
   StringOut = 0LL;
   NtfsFillVcbVolumeName(a1, a2, 0);
@@ -57,7 +57,7 @@ void __fastcall NtfsRepairGetVolumeId(__int64 a1, __int64 a2, char a3, __int64 a
     }
     else
     {
-      *(UNICODE_STRING *)a4 = StringOut;
+      *a4 = StringOut;
       *a5 = 1;
     }
   }
@@ -76,7 +76,7 @@ void __fastcall NtfsRepairGetVolumeId(__int64 a1, __int64 a2, char a3, __int64 a
         StringIn.Buffer = (PWCH)(v8 + 32);
         if ( RtlDuplicateUnicodeString(3u, &StringIn, &StringOut) >= 0 )
         {
-          *(UNICODE_STRING *)a4 = StringOut;
+          *a4 = StringOut;
           *a5 = 1;
         }
       }

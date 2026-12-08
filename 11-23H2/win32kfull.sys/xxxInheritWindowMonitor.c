@@ -44,7 +44,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
   __int64 v4; // rcx
   struct tagRECT v7; // xmm0
   __int64 v8; // rcx
-  __int64 v9; // rbx
+  __int64 *v9; // rbx
   __int64 i; // rbp
   unsigned __int16 v11; // r15
   __int64 *v12; // rdx
@@ -52,7 +52,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
   __int64 v14; // rdi
   __int64 v15; // rdx
   __int64 v16; // rcx
-  _DWORD *v17; // r8
+  RECT *v17; // r8
   __int64 v18; // rbx
   struct tagBWL *v19; // rdi
   __int64 v20; // rax
@@ -126,10 +126,10 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
   v7 = *(struct tagRECT *)(v4 + 88);
   v8 = *(_QWORD *)(v4 + 256);
   v77 = v7;
-  v9 = (__int64)a2;
-  for ( i = ValidateHmonitorNoRip(v8); v9; v9 = *(_QWORD *)(v9 + 104) )
+  v9 = a2;
+  for ( i = ValidateHmonitorNoRip(v8); v9; v9 = (__int64 *)v9[13] )
   {
-    if ( IsTopLevelWindow(v9) )
+    if ( IsTopLevelWindow((__int64)v9) )
     {
       break;
     }
@@ -163,7 +163,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
   v81 = 0LL;
   v80 = 0LL;
   if ( !v12
-    || v9 && (*(_BYTE *)(*(_QWORD *)(v9 + 40) + 20LL) & 0x20) != 0
+    || v9 && (*(_BYTE *)(v9[5] + 20) & 0x20) != 0
     || (v13 = ValidateHmonitorNoRip(*(_QWORD *)(v12[5] + 256)), NewMonitor = (__int64 *)v13, (v14 = v13) == 0) )
   {
     NewMonitor = (__int64 *)GetNewMonitor(this, 0LL, &v77);
@@ -171,7 +171,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
     v15 = *(unsigned __int16 *)(NewMonitor[5] + 60);
     if ( (_WORD)v15 != v11 )
     {
-      xxxAppAdjustDpiCandidateRect(this, v15, (_DWORD *)(*((_QWORD *)this + 5) + 88LL), &v77);
+      xxxAppAdjustDpiCandidateRect(this, v15, (RECT *)(*((_QWORD *)this + 5) + 88LL), &v77);
     }
   }
   else
@@ -186,7 +186,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
       {
         if ( i )
         {
-          v17 = (_DWORD *)(v15 + 88);
+          v17 = (RECT *)(v15 + 88);
           v18 = *(_QWORD *)(v15 + 88);
           v15 = *(unsigned __int16 *)(*(_QWORD *)(v14 + 40) + 60LL);
           if ( (_WORD)v15 != v11 && !(unsigned int)xxxAppAdjustDpiCandidateRect(this, v15, v17, &v77) )
@@ -286,7 +286,7 @@ LABEL_37:
       PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
       if ( (unsigned __int64)(unsigned __int16)v32 < *(_QWORD *)(gpsi + 8LL) )
       {
-        v35 = *((_QWORD *)&gSharedInfo + 1) + *((_DWORD *)&gSharedInfo + 4) * (unsigned int)(unsigned __int16)v32;
+        v35 = gSharedInfo[1] + LODWORD(gSharedInfo[2]) * (unsigned int)(unsigned __int16)v32;
         v36 = (struct tagWND **)HMPkheFromPhe(v35);
         LOWORD(v32) = WORD1(v32) & 0x7FFF;
         if ( ((WORD1(v32) & 0x7FFF) == *(_WORD *)(v35 + 26)
@@ -368,7 +368,7 @@ LABEL_37:
       PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
       if ( (unsigned __int64)(unsigned __int16)v49 < *(_QWORD *)(gpsi + 8LL) )
       {
-        v50 = *((_QWORD *)&gSharedInfo + 1) + *((_DWORD *)&gSharedInfo + 4) * (unsigned int)(unsigned __int16)v49;
+        v50 = gSharedInfo[1] + LODWORD(gSharedInfo[2]) * (unsigned int)(unsigned __int16)v49;
         v51 = (struct tagWND **)HMPkheFromPhe(v50);
         LOWORD(v49) = WORD1(v49) & 0x7FFF;
         if ( ((WORD1(v49) & 0x7FFF) == *(_WORD *)(v50 + 26)

@@ -36,13 +36,9 @@ __int64 __fastcall CAppViewManager::StealForegroundActivateGlom(
     CIAMGlobals::AcquireExclusive(v5, &v12);
     if ( (*(unsigned __int8 (__fastcall **)(struct IImmersiveApplicationInternal *))(*(_QWORD *)v10 + 416LL))(v10) )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-          0x22u,
-          &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x22u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
       }
     }
     else
@@ -56,13 +52,9 @@ __int64 __fastcall CAppViewManager::StealForegroundActivateGlom(
       }
       else
       {
-        if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-          && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_(
-            *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-            0x21u,
-            &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0x21u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
         }
         AnotherGlom = -2147024891;
       }
@@ -71,13 +63,9 @@ __int64 __fastcall CAppViewManager::StealForegroundActivateGlom(
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
     if ( v7 )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-          0x23u,
-          &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x23u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
       }
       (*(void (__fastcall **)(PVOID))(*(_QWORD *)CApplicationManagerUtility::g_pIAMGlobals[21].Ptr + 24LL))(CApplicationManagerUtility::g_pIAMGlobals[21].Ptr);
       AnotherGlom = CAppViewManager::_TrySwitchToApplication(

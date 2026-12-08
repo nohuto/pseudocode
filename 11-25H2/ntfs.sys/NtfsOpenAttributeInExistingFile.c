@@ -47,7 +47,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
         int a7,
         __int64 a8)
 {
-  int v9; // r15d
+  unsigned int v9; // r15d
   unsigned int v10; // ebx
   __int64 v11; // rsi
   __int64 v12; // rcx
@@ -60,7 +60,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
   __int16 v19; // ax
   __int16 v20; // cx
   __int64 result; // rax
-  wchar_t *Buffer; // rcx
+  PWCH Buffer; // rcx
   char v23; // r15
   unsigned __int16 v24; // cx
   __int64 v25; // r9
@@ -72,7 +72,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
   __int64 v31; // rcx
   _DWORD *v32; // rbx
   char v33; // r15
-  wchar_t *v34; // rcx
+  PWCH v34; // rcx
   __int64 v35; // rcx
   _DWORD *TxfScb; // rax
   __int64 v37; // rdx
@@ -537,7 +537,7 @@ LABEL_106:
               if ( (v10 & 0x80000000) == 0 )
               {
                 NtfsPostUsnChangeWithOverrideOption(a1, v11, 0x200000, 0, 0LL, 0LL, 0LL);
-                v10 = NtfsOpenNewAttr(a1, (__int64)a2, a3, v11, a4, a5, 128, 0, a7, 0LL, a8);
+                v10 = NtfsOpenNewAttr(a1, a2, a3, v11, a4, a5, 128, 0, a7, 0LL, a8);
               }
             }
           }
@@ -610,7 +610,10 @@ LABEL_106:
     {
       if ( v42 >= 0 )
       {
-        NtfsUpdateFileTimestampsForModification(*(_QWORD *)(*(_QWORD *)(a8 + 176) + 48LL), v11, *(_QWORD *)(a8 + 112));
+        NtfsUpdateFileTimestampsForModification(
+          *(PFILE_OBJECT *)(*(_QWORD *)(a8 + 176) + 48LL),
+          v11,
+          *(_QWORD *)(a8 + 112));
       }
 LABEL_122:
       *(_DWORD *)(a1 + 4) |= 4u;

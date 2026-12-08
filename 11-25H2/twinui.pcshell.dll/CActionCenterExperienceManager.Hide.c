@@ -65,7 +65,7 @@ __int64 __fastcall CActionCenterExperienceManager::Hide(CActionCenterExperienceM
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v14);
       v9 = this;
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        &v10,
+        (HSTRING_HEADER *)&v10,
         &v12);
       v7 = Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_c1a8a92f8f8f89c040eaa04a105f8019___(
              v5,

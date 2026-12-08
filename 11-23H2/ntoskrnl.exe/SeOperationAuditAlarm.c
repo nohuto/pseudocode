@@ -28,7 +28,7 @@ void __fastcall SeOperationAuditAlarm(
         int a6,
         void *a7)
 {
-  PVOID v7; // rbx
+  void *v7; // rbx
   int v11; // r14d
   _KPROCESS *CurrentThreadProcess; // rax
   struct _LIST_ENTRY *Flink; // r13

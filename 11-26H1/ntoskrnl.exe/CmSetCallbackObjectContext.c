@@ -131,7 +131,7 @@ NTSTATUS __stdcall CmSetCallbackObjectContext(PVOID Object, PLARGE_INTEGER Cooki
                      v25,
                      CmpContextListLock)) )
       {
-        ExfReleasePushLock(&CmpContextListLock);
+        ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
       }
       KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -209,7 +209,7 @@ LABEL_46:
       || (v35 = CmpContextListLock,
           v35 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, v34, CmpContextListLock)) )
     {
-      ExfReleasePushLock(&CmpContextListLock);
+      ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
     }
     KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -226,7 +226,7 @@ LABEL_46:
                    v36,
                    CmpCallbackListLock)) )
     {
-      ExfReleasePushLock(&CmpCallbackListLock);
+      ExfReleasePushLock((struct _LIST_ENTRY *)&CmpCallbackListLock);
     }
     KeAbPostRelease((ULONG_PTR)&CmpCallbackListLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -15,10 +15,10 @@ __int64 __fastcall MiLockAndIncrementShareCount(__int64 a1)
   __int64 v3; // rcx
   unsigned __int64 v4; // rdx
   __int64 result; // rax
-  unsigned int v6; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = 48 * a1 - 0x220000000000LL;
-  v6 = 0;
+  v6.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 24), 0x3FuLL) )
   {
     do

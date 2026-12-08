@@ -38,5 +38,5 @@ __int64 PopPowerRequestNotificationsBegin()
     }
     v0 = (PVOID *)*v0;
   }
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

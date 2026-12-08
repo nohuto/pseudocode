@@ -85,7 +85,7 @@ __int64 __fastcall NvmeControllerCreatePendingIoQueueContext(_QWORD *DeferredCon
         {
           goto LABEL_16;
         }
-        KeInitializeDpc(v11, NvmePendingIoDpcRoutine, DeferredContext);
+        KeInitializeDpc(v11, (PKDEFERRED_ROUTINE)NvmePendingIoDpcRoutine, DeferredContext);
         KeSetImportanceDpc(*(PRKDPC *)(*(_QWORD *)(DeferredContext[138] + 8LL * i) + 8LL), MediumHighImportance);
         KeSetTargetProcessorDpcEx(*(PKDPC *)(*(_QWORD *)(DeferredContext[138] + 8LL * i) + 8LL), &ProcNumber);
         InitializeSListHead((PSLIST_HEADER)(*(_QWORD *)(DeferredContext[138] + 8LL * i) + 192LL));
@@ -100,7 +100,7 @@ __int64 __fastcall NvmeControllerCreatePendingIoQueueContext(_QWORD *DeferredCon
         {
           goto LABEL_16;
         }
-        KeInitializeDpc(v12, NvmeIoCompletionRedirectDpcRoutine, DeferredContext);
+        KeInitializeDpc(v12, (PKDEFERRED_ROUTINE)NvmeIoCompletionRedirectDpcRoutine, DeferredContext);
         KeSetImportanceDpc(*(PRKDPC *)(*(_QWORD *)(DeferredContext[138] + 8LL * i) + 24LL), MediumHighImportance);
         KeSetTargetProcessorDpcEx(*(PKDPC *)(*(_QWORD *)(DeferredContext[138] + 8LL * i) + 24LL), &ProcNumber);
       }

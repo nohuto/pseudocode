@@ -38,7 +38,7 @@ __int64 Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsig
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            v9,
            (__int64)v8,
-           v7);
+           (IRawElementProviderSimple *)v7);
     v4 = (const wchar_t *)v9[0];
   }
   if ( v5 >= 0 )

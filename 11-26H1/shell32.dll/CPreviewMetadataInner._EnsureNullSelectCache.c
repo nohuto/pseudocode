@@ -58,7 +58,7 @@ __int64 __fastcall CPreviewMetadataInner::_EnsureNullSelectCache(
         }
         if ( *((_DWORD *)this + 87) != v10 )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)this + 44);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)this + 44);
         }
         if ( *((_QWORD *)this + 44) )
         {
@@ -82,7 +82,7 @@ LABEL_12:
   if ( v5 )
   {
 LABEL_19:
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 44);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 44);
   }
   return v3;
 }

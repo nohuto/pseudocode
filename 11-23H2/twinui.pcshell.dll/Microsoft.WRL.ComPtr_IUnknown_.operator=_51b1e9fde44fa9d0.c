@@ -31,19 +31,19 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 *__fastcall Microsoft::WRL::ComPtr<IUnknown>::operator=(__int64 *a1, __int64 a2)
+__int64 *__fastcall Microsoft::WRL::ComPtr<IUnknown>::operator=(IUnknown *a1, IUnknown *a2)
 {
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  IUnknownVtbl *lpVtbl; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( *a1 != a2 )
+  if ( (IUnknown *)a1->lpVtbl != a2 )
   {
     if ( a2 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+      ((void (__fastcall *)(IUnknown *))a2->lpVtbl->AddRef)(a2);
     }
-    v5 = *a1;
-    *a1 = a2;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v5);
+    lpVtbl = a1->lpVtbl;
+    a1->lpVtbl = (IUnknownVtbl *)a2;
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&lpVtbl);
   }
-  return a1;
+  return (__int64 *)a1;
 }

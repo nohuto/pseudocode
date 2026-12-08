@@ -15,14 +15,14 @@ PRTL_SPLAY_LINKS RtlDelete(PRTL_SPLAY_LINKS Links)
   PRTL_SPLAY_LINKS result; // rax
   _RTL_SPLAY_LINKS *Parent; // rcx
   _RTL_SPLAY_LINKS *v4; // rcx
-  __int64 *v5; // rax
+  _RTL_SPLAY_LINKS *v5; // rax
   __int64 v6; // rdx
   __int64 v7; // rdx
 
   if ( Links->LeftChild && Links->RightChild )
   {
-    v5 = (__int64 *)RtlSubtreePredecessor(Links);
-    SwapSplayLinks(v5, (__int64 *)Links);
+    v5 = RtlSubtreePredecessor(Links);
+    SwapSplayLinks(v5, Links);
   }
   result = Links->LeftChild;
   if ( result || (result = Links->RightChild) != 0LL )

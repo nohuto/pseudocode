@@ -30,7 +30,7 @@ signed __int32 EmpRuleUpdateWorkerThread()
     v1 = _InterlockedExchangeAdd64((volatile signed __int64 *)&EmpEvaluationQueueLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v1 & 2) != 0 && (v1 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&EmpEvaluationQueueLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpEvaluationQueueLock);
     }
     KeAbPostRelease((ULONG_PTR)&EmpEvaluationQueueLock);
     ExAcquirePushLockExclusiveEx(&EmpDatabaseLock, 0);
@@ -38,7 +38,7 @@ signed __int32 EmpRuleUpdateWorkerThread()
     v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)&EmpDatabaseLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v2 & 2) != 0 && (v2 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&EmpDatabaseLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpDatabaseLock);
     }
     KeAbPostRelease((ULONG_PTR)&EmpDatabaseLock);
     ExFreePoolWithTag((PVOID)(v0 - 8), 'uqME');
@@ -47,7 +47,7 @@ signed __int32 EmpRuleUpdateWorkerThread()
   v3 = _InterlockedExchangeAdd64((volatile signed __int64 *)&EmpEvaluationQueueLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v3 & 2) != 0 && (v3 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EmpEvaluationQueueLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpEvaluationQueueLock);
   }
   result = KeAbPostRelease((ULONG_PTR)&EmpEvaluationQueueLock);
   _InterlockedExchange(&EmpWorkerBusy, 0);

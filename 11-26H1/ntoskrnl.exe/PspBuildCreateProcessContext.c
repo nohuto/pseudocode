@@ -66,36 +66,36 @@ __int64 __fastcall PspBuildCreateProcessContext(char *Source, char a2, int a3, _
   int v27; // r9d
   SIZE_T v28; // rdx
   SIZE_T v29; // rdx
-  char *v30; // rax
+  _PROCESSOR_NUMBER *v30; // rax
   SIZE_T v31; // rdx
-  char *v32; // rcx
+  _PROCESSOR_NUMBER *v32; // rcx
   SIZE_T v33; // r8
   _QWORD *v34; // rdx
   SIZE_T v35; // rdx
-  char *v36; // rax
-  char *v37; // rax
+  _PROCESSOR_NUMBER *v36; // rax
+  _PROCESSOR_NUMBER *v37; // rax
   _DWORD *v38; // rcx
   bool v39; // cf
   SIZE_T v40; // rdx
-  char *v41; // rax
+  _PROCESSOR_NUMBER *v41; // rax
   __int64 v42; // r14
   SIZE_T v43; // rax
   __int64 v44; // rsi
   PVOID *v45; // rcx
   SIZE_T v46; // rdx
-  char *v47; // rax
+  _PROCESSOR_NUMBER *v47; // rax
   __int64 v48; // rdx
   bool AttributeWellFormed; // al
   bool v50; // zf
   size_t v51; // r8
-  char *v52; // rax
+  _PROCESSOR_NUMBER *v52; // rax
   ULONG ProcessorIndexFromNumber; // eax
   int v54; // eax
   size_t v55; // r8
-  char *v56; // r14
+  _PROCESSOR_NUMBER *v56; // r14
   int IsEnabledDeviceUsageNoInline; // eax
   SIZE_T v58; // rdx
-  char *Pool2; // rax
+  _PROCESSOR_NUMBER *Pool2; // rax
   _QWORD *v60; // rax
   __int64 v61; // r12
   volatile void *v62; // r14
@@ -105,7 +105,7 @@ __int64 __fastcall PspBuildCreateProcessContext(char *Source, char a2, int a3, _
   __int64 v66; // r15
   __int64 v67; // r13
   __int64 v68; // rax
-  char *v69; // rsi
+  _PROCESSOR_NUMBER *v69; // rsi
   unsigned int v70; // eax
   int v71; // r14d
   int IsAttributeRemoved; // eax
@@ -388,7 +388,7 @@ LABEL_273:
                   v58 = NumberOfBytes[v17];
                   if ( IsEnabledDeviceUsageNoInline )
                   {
-                    Pool2 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v58, 'pBnP');
+                    Pool2 = (_PROCESSOR_NUMBER *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v58, 'pBnP');
                     v56 = Pool2;
                     if ( !Pool2 )
                     {
@@ -417,7 +417,7 @@ LABEL_184:
                   v60[1] = 0LL;
                   *(_QWORD *)(*(_QWORD *)(v4 + 408) + 24LL) = 0LL;
                   v8 = PspCopyAttributeBuffer(
-                         *(char **)(v4 + 408),
+                         *(_PROCESSOR_NUMBER **)(v4 + 408),
                          (unsigned __int16 *)NumberOfBytes[v17 + 1],
                          NumberOfBytes[v17],
                          v5);
@@ -470,7 +470,10 @@ LABEL_205:
                         v68 = *(unsigned __int16 *)(v61 + 2);
                         if ( (_WORD)v68 || (v69 = 0LL, (_DWORD)v66) )
                         {
-                          v69 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v68 + 8 * v66, 'pBnP');
+                          v69 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                                       POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                                       v68 + 8 * v66,
+                                                       'pBnP');
                           if ( (unsigned int)Feature_518678841__private_IsEnabledDeviceUsageNoInline() )
                           {
                             if ( !v69 )
@@ -491,7 +494,7 @@ LABEL_218:
                           if ( v50
                             || (*(_QWORD *)(*(_QWORD *)(v90 + 408) + 24LL) = v69,
                                 v8 = PspCopyAttributeBuffer(
-                                       *(char **)(*(_QWORD *)(v4 + 408) + 24LL),
+                                       *(_PROCESSOR_NUMBER **)(*(_QWORD *)(v4 + 408) + 24LL),
                                        (unsigned __int16 *)Object,
                                        8 * v67,
                                        a2),
@@ -508,7 +511,7 @@ LABEL_218:
                         v56 = 0LL;
                         if ( v8 >= 0 )
                         {
-                          v69 += *(unsigned __int16 *)(v61 + 2);
+                          v69 = (_PROCESSOR_NUMBER *)((char *)v69 + *(unsigned __int16 *)(v61 + 2));
                           goto LABEL_218;
                         }
                       }
@@ -554,11 +557,7 @@ LABEL_52:
                   {
                     goto LABEL_122;
                   }
-                  v8 = PspCopyAttributeBuffer(
-                         (char *)ProcNumber,
-                         (unsigned __int16 *)NumberOfBytes[4 * v14 + 1],
-                         v55,
-                         v5);
+                  v8 = PspCopyAttributeBuffer(ProcNumber, (unsigned __int16 *)NumberOfBytes[4 * v14 + 1], v55, v5);
                   if ( v8 < 0 )
                   {
                     goto LABEL_281;
@@ -603,7 +602,7 @@ LABEL_52:
                     goto LABEL_122;
                   }
                   v24 = v86;
-                  v54 = PspProcessContainmentConfigurationAttributeForProcessCreation((__int64)v86, v5, v4);
+                  v54 = PspProcessContainmentConfigurationAttributeForProcessCreation(v86, v5, v4);
                   goto LABEL_163;
                 case 0x20024uLL:
                   if ( !(unsigned int)Feature_OutsideInProtection__private_IsEnabledDeviceUsageNoInline() )
@@ -611,7 +610,7 @@ LABEL_52:
                     goto LABEL_122;
                   }
                   v24 = v86;
-                  v54 = PspProcessIsolationConfigurationAttributeForProcessCreation((__int64)v86, v5, v4);
+                  v54 = PspProcessIsolationConfigurationAttributeForProcessCreation(v86, v5, v4);
 LABEL_163:
                   v8 = v54;
                   if ( v54 < 0 )
@@ -693,7 +692,10 @@ LABEL_121:
               {
                 goto LABEL_48;
               }
-              v52 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes[v17], 'cOsP');
+              v52 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                           POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                           NumberOfBytes[v17],
+                                           'cOsP');
               *(_QWORD *)(v4 + 400) = v52;
               if ( !v52 )
               {
@@ -749,11 +751,7 @@ LABEL_121:
                   {
                     goto LABEL_122;
                   }
-                  v8 = PspCopyAttributeBuffer(
-                         (char *)ProcNumber,
-                         (unsigned __int16 *)NumberOfBytes[4 * v14 + 1],
-                         v51,
-                         v5);
+                  v8 = PspCopyAttributeBuffer(ProcNumber, (unsigned __int16 *)NumberOfBytes[4 * v14 + 1], v51, v5);
                   if ( v8 < 0 )
                   {
                     goto LABEL_281;
@@ -779,7 +777,10 @@ LABEL_121:
                   {
                     goto LABEL_281;
                   }
-                  v47 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes[v17], 'aTsP');
+                  v47 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                               POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                               NumberOfBytes[v17],
+                                               'aTsP');
                   *(_QWORD *)(v4 + 360) = v47;
                   if ( !v47 )
                   {
@@ -804,7 +805,10 @@ LABEL_121:
                     {
                       goto LABEL_48;
                     }
-                    v41 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes[v17], 'lJsP');
+                    v41 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                                 POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                                 NumberOfBytes[v17],
+                                                 'lJsP');
                     *(_QWORD *)(v4 + 368) = v41;
                     if ( v41 )
                     {
@@ -883,7 +887,10 @@ LABEL_44:
                   {
                     goto LABEL_48;
                   }
-                  v37 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes[v17], 'wscP');
+                  v37 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                               POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                               NumberOfBytes[v17],
+                                               'wscP');
                   *(_QWORD *)(v4 + 432) = v37;
                   if ( !v37 )
                   {
@@ -918,7 +925,10 @@ LABEL_97:
                     {
                       goto LABEL_48;
                     }
-                    v36 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes[v17], 'lHsP');
+                    v36 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                                 POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                                 NumberOfBytes[v17],
+                                                 'lHsP');
                     *(_QWORD *)(v4 + 296) = v36;
                     if ( v36 )
                     {
@@ -941,7 +951,7 @@ LABEL_97:
                   v33 = 64LL;
                   v34 = (_QWORD *)(v4 + 40);
 LABEL_73:
-                  v8 = PspProcessReturnAttributeForProcessCreation((__int64)v18, v34, v33, 4LL, v5);
+                  v8 = PspProcessReturnAttributeForProcessCreation(v18, v34, v33, 4LL, v5);
                   if ( v8 < 0 )
                   {
                     goto LABEL_281;
@@ -964,7 +974,10 @@ LABEL_73:
                     {
                       goto LABEL_48;
                     }
-                    v32 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes[v17], 'nFsP');
+                    v32 = (_PROCESSOR_NUMBER *)ExAllocatePool2(
+                                                 POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED,
+                                                 NumberOfBytes[v17],
+                                                 'nFsP');
                     if ( v32 )
                     {
                       *(_OWORD *)(v4 + 240) = 0LL;
@@ -997,7 +1010,7 @@ LABEL_73:
                     v29 = NumberOfBytes[v17];
                     if ( v29 > 0x10 )
                     {
-                      v30 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v29, 'lRsP');
+                      v30 = (_PROCESSOR_NUMBER *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, v29, 'lRsP');
                       if ( !v30 )
                       {
                         goto LABEL_64;
@@ -1005,7 +1018,7 @@ LABEL_73:
                     }
                     else
                     {
-                      v30 = (char *)(v4 + 264);
+                      v30 = (_PROCESSOR_NUMBER *)(v4 + 264);
                     }
                     *(_QWORD *)(v4 + 280) = v30;
                     v8 = PspCopyAttributeBuffer(v30, (unsigned __int16 *)NumberOfBytes[v17 + 1], NumberOfBytes[v17], v5);
@@ -1134,7 +1147,11 @@ LABEL_281:
     }
     if ( (*(_DWORD *)(v4 + 8) & 0x800LL) != 0 )
     {
-      qsort(*(void **)(v4 + 296), *(unsigned int *)(v4 + 292), 8uLL, PspSortHandleList);
+      qsort(
+        *(void **)(v4 + 296),
+        *(unsigned int *)(v4 + 292),
+        8uLL,
+        (int (__cdecl *)(const void *, const void *))PspSortHandleList);
       *(_BYTE *)(v4 + 16) = (v91 != 0) | *(_BYTE *)(v4 + 16) & 0xFE;
     }
     return 0;

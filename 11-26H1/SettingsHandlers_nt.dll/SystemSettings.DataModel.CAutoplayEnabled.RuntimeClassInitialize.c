@@ -21,7 +21,7 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayEnabled::RuntimeClassInit
   __int64 v4; // r9
   __int64 *registry_watcher; // rax
   __int64 (__fastcall ***v7[2])(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-A8h] BYREF
-  __int64 v8; // [rsp+40h] [rbp-98h] BYREF
+  MenuItem v8; // [rsp+40h] [rbp-98h] BYREF
   __int64 v9; // [rsp+48h] [rbp-90h] BYREF
   _BYTE v10[8]; // [rsp+50h] [rbp-88h] BYREF
   _QWORD v11[14]; // [rsp+58h] [rbp-80h] BYREF
@@ -48,6 +48,6 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayEnabled::RuntimeClassInit
     registry_watcher);
   wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>(&v9);
   wistd::function<bool (unsigned short const *)>::~function<bool (unsigned short const *)>((__int64)v10);
-  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v8);
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v8);
   return 0LL;
 }

@@ -6,7 +6,12 @@
  *     HasLighting
  */
 
-__int64 __fastcall GetExpectedVertexShaderDesc(__int64 *a1, _QWORD *a2, __int64 a3, unsigned int a4, char a5)
+__int64 __fastcall GetExpectedVertexShaderDesc(
+        __int64 *a1,
+        _EVENT_DATA_DESCRIPTOR *a2,
+        __int64 a3,
+        unsigned int a4,
+        char a5)
 {
   __int64 **v7; // rbx
   __int64 **v8; // rsi
@@ -21,8 +26,8 @@ __int64 __fastcall GetExpectedVertexShaderDesc(__int64 *a1, _QWORD *a2, __int64 
   {
     goto LABEL_4;
   }
-  v7 = (__int64 **)a2[1];
-  v8 = &v7[*a2];
+  v7 = *(__int64 ***)&a2->Size;
+  v8 = &v7[a2->Ptr];
   while ( v7 != v8 )
   {
     if ( HasLighting(*v7) )

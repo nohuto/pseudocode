@@ -108,7 +108,7 @@ __int64 __fastcall CDrawListEntryBuilder::PartitionPrimitive(__int64 a1, int a2,
       {
         return 0LL;
       }
-LABEL_17:
+LABEL_16:
       v21 = *(_QWORD *)(a1 + 16);
       v22 = 0;
       v49 = 0;
@@ -219,16 +219,14 @@ LABEL_17:
       }
       return v22;
     }
-LABEL_25:
-    if ( CShapePtr::IsAxisAlignedRectangle(v17) )
-    {
-      return 0LL;
-    }
-    goto LABEL_17;
   }
-  if ( *v17 )
+  else if ( !*v17 )
   {
-    goto LABEL_25;
+    return 0LL;
+  }
+  if ( !CShapePtr::IsAxisAlignedRectangle(v17) )
+  {
+    goto LABEL_16;
   }
   return 0LL;
 }

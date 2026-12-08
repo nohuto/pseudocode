@@ -129,7 +129,7 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
   int v37; // eax
   unsigned __int16 v38; // si
   struct _DEVICE_OBJECT *v39; // rsi
-  PDEVICE_OBJECT v40; // rcx
+  struct _DEVICE_OBJECT *v40; // rcx
   PDEVICE_OBJECT v41; // rbx
   int v42; // ebx
   NTSTATUS v43; // eax
@@ -193,7 +193,11 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
     {
       v42 = v43;
     }
-    result = EtwRegister(&MS_KernelPnP_Rundown_Provider, PnpDiagRundownRegisterCallback, 0LL, &PnpRundownEtwHandle);
+    result = EtwRegister(
+               &MS_KernelPnP_Rundown_Provider,
+               (PETWENABLECALLBACK)PnpDiagRundownRegisterCallback,
+               0LL,
+               &PnpRundownEtwHandle);
     if ( result >= 0 )
     {
       result = v42;
@@ -334,7 +338,7 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
       }
       while ( v6 != 18 );
       IopInitializeResourceMap(a1);
-      IopAllocateBootResourcesRoutine = (__int64)&IopReportBootResources;
+      IopAllocateBootResourcesRoutine = (__int64)IopReportBootResources;
       IopInitReservedResourceList = 0LL;
       PnpDefaultInterfaceType = 1;
       ArbInitializeOsInaccessibleRange(dword_140E2DAB8);
@@ -720,7 +724,7 @@ LABEL_45:
           v39 = DeviceObject;
           v40 = DeviceObject;
           DeviceObject->Flags |= 0x1000u;
-          CachedContextBaseKey = PipAllocateDeviceNode((__int64)v40, (__int64)&IopRootDeviceNode);
+          CachedContextBaseKey = PipAllocateDeviceNode(v40, (__int64)&IopRootDeviceNode);
           if ( IopRootDeviceNode )
           {
             PipSetDevNodeFlags((__int64)IopRootDeviceNode, 0x131u);

@@ -31,7 +31,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *this, struct tagRECT *a2, s
   HWND *i; // rbx
   int v20; // eax
   HWND *j; // rbx
-  struct tagRECT v22; // [rsp+38h] [rbp-30h] BYREF
+  RECT v22; // [rsp+38h] [rbp-30h] BYREF
   struct tagRECT v23; // [rsp+48h] [rbp-20h] BYREF
 
   v5 = *((_QWORD *)this + 5);
@@ -60,7 +60,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *this, struct tagRECT *a2, s
     v15 = 1;
     if ( (*(_BYTE *)(v13 + 31) & 1) != 0 )
     {
-      GetRect(v12, (__int64)&v23, 66);
+      GetRect(v12, &v23, 66);
     }
     else if ( v14 )
     {
@@ -68,7 +68,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *this, struct tagRECT *a2, s
     }
     else
     {
-      GetRect(v12, (__int64)&v23, 66);
+      GetRect(v12, &v23, 66);
       if ( a4 )
       {
         v16 = *(unsigned __int16 *)(*((_QWORD *)this + 5) + 284LL);

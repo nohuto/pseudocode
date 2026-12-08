@@ -32,13 +32,12 @@ __int64 __fastcall PDEVOBJ::UpdateDisplayMode(PDEVOBJ *this, struct _devicemodeW
   struct SURFACE *v12; // rax
   int v13; // ecx
   unsigned int v14; // ecx
-  __int64 v15; // rcx
-  __int64 v16; // rax
-  HSURF v18; // [rsp+40h] [rbp-C0h] BYREF
-  DC *v19; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v20; // [rsp+50h] [rbp-B0h] BYREF
-  _BYTE v21[40]; // [rsp+58h] [rbp-A8h] BYREF
-  _DWORD v22[80]; // [rsp+80h] [rbp-80h] BYREF
+  __int64 v15; // rax
+  HSURF v17; // [rsp+40h] [rbp-C0h] BYREF
+  DC *v18; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v19; // [rsp+50h] [rbp-B0h] BYREF
+  _BYTE v20[40]; // [rsp+58h] [rbp-A8h] BYREF
+  _DWORD v21[80]; // [rsp+80h] [rbp-80h] BYREF
 
   v3 = 0;
   v4 = *(_QWORD *)this;
@@ -49,29 +48,29 @@ __int64 __fastcall PDEVOBJ::UpdateDisplayMode(PDEVOBJ *this, struct _devicemodeW
     {
       qword_1C028C818(v4, 1LL);
     }
-    memset(v22, 0, sizeof(v22));
+    memset(v21, 0, sizeof(v21));
     v7 = *(_QWORD *)this;
-    v18 = 0LL;
-    if ( v6(*(_QWORD *)(v7 + 1768), *(_QWORD *)(v7 + 2568), Src, v7 + 2104, v22, &v18) )
+    v17 = 0LL;
+    if ( v6(*(_QWORD *)(v7 + 1768), *(_QWORD *)(v7 + 2568), Src, v7 + 2104, v21, &v17) )
     {
-      *(_DWORD *)(*(_QWORD *)this + 2120LL) = v22[4];
-      *(_DWORD *)(*(_QWORD *)this + 2124LL) = v22[5];
-      *(_DWORD *)(*(_QWORD *)this + 2112LL) = v22[2];
-      *(_DWORD *)(*(_QWORD *)this + 2116LL) = v22[3];
-      *(_DWORD *)(*(_QWORD *)this + 2144LL) = v22[10];
-      *(_DWORD *)(*(_QWORD *)this + 2148LL) = v22[11];
-      *(_DWORD *)(*(_QWORD *)this + 2360LL) = v22[64];
-      *(_DWORD *)(*(_QWORD *)this + 2364LL) = v22[65];
-      *(_DWORD *)(*(_QWORD *)this + 2168LL) = v22[16];
-      *(_DWORD *)(*(_QWORD *)this + 2172LL) = v22[17];
+      *(_DWORD *)(*(_QWORD *)this + 2120LL) = v21[4];
+      *(_DWORD *)(*(_QWORD *)this + 2124LL) = v21[5];
+      *(_DWORD *)(*(_QWORD *)this + 2112LL) = v21[2];
+      *(_DWORD *)(*(_QWORD *)this + 2116LL) = v21[3];
+      *(_DWORD *)(*(_QWORD *)this + 2144LL) = v21[10];
+      *(_DWORD *)(*(_QWORD *)this + 2148LL) = v21[11];
+      *(_DWORD *)(*(_QWORD *)this + 2360LL) = v21[64];
+      *(_DWORD *)(*(_QWORD *)this + 2364LL) = v21[65];
+      *(_DWORD *)(*(_QWORD *)this + 2168LL) = v21[16];
+      *(_DWORD *)(*(_QWORD *)this + 2172LL) = v21[17];
       *(_DWORD *)(*(_QWORD *)this + 2516LL) = (((Src->dmDisplayOrientation - 1) & 0xFFFFFFFD) == 0 ? 0x80 : 0) | *(_DWORD *)(*(_QWORD *)this + 2516LL) & 0xFFFFFF7F;
       v8 = *(struct SURFACE **)(*(_QWORD *)this + 2528LL);
       PDEVOBJ::vDisableSurface(this, 0);
-      SURFREF::SURFREF((SURFREF *)v21, v8);
+      SURFREF::SURFREF((SURFREF *)v20, v8);
       HmgDecrementShareReferenceCountEx((__int64)v8, 0LL);
-      SURFREF::bDeleteSurface((SURFREF *)v21);
-      SURFREF::~SURFREF((SURFREF *)v21);
-      PDEVOBJ::bMakeSurface(this, (struct HOBJ__ *)v18);
+      SURFREF::bDeleteSurface((SURFREF *)v20);
+      SURFREF::~SURFREF((SURFREF *)v20);
+      PDEVOBJ::bMakeSurface(this, (struct HOBJ__ *)v17);
       dmSize = *(_WORD *)(*(_QWORD *)(*(_QWORD *)this + 2568LL) + 68LL);
       if ( dmSize >= Src->dmSize )
       {
@@ -79,22 +78,22 @@ __int64 __fastcall PDEVOBJ::UpdateDisplayMode(PDEVOBJ *this, struct _devicemodeW
       }
       memmove(*(void **)(*(_QWORD *)this + 2568LL), Src, dmSize);
       v10 = 0;
-      v19 = 0LL;
+      v18 = 0LL;
       while ( 1 )
       {
-        v10 = HmgSafeNextObjt(v10, 1, &v19);
+        v10 = HmgSafeNextObjt(v10, 1, &v18);
         if ( !v10 )
         {
           break;
         }
-        v11 = v19;
-        if ( (*((_DWORD *)v19 + 9) & 0x2000) == 0 )
+        v11 = v18;
+        if ( (*((_DWORD *)v18 + 9) & 0x2000) == 0 )
         {
-          v12 = (struct SURFACE *)*((_QWORD *)v19 + 62);
+          v12 = (struct SURFACE *)*((_QWORD *)v18 + 62);
           if ( v12 == v8 )
           {
-            DC::pSurface(v19, *(struct SURFACE **)(*(_QWORD *)this + 2528LL));
-            *((_QWORD *)v11 + 64) = **(_QWORD **)&PDEVOBJ::sizl(this, &v20);
+            DC::pSurface(v18, *(struct SURFACE **)(*(_QWORD *)this + 2528LL));
+            *((_QWORD *)v11 + 64) = **(_QWORD **)&PDEVOBJ::sizl(this, &v19);
             *((_DWORD *)v11 + 79) |= 0xFu;
             v12 = (struct SURFACE *)*((_QWORD *)v11 + 62);
           }
@@ -111,9 +110,9 @@ __int64 __fastcall PDEVOBJ::UpdateDisplayMode(PDEVOBJ *this, struct _devicemodeW
         }
       }
       vResetSurfacePalette(*(_QWORD **)this);
-      v16 = SGDGetSessionState(v15);
+      v15 = SGDGetSessionState();
       v3 = 1;
-      ++*(_DWORD *)(*(_QWORD *)(v16 + 24) + 3816LL);
+      ++*(_DWORD *)(*(_QWORD *)(v15 + 24) + 3816LL);
     }
     else
     {

@@ -8,6 +8,7 @@
  *     ZwClose
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall CmSetDeviceMappedPropertyFromInstanceKeyRegValue(
         __int64 a1,
         int a2,
@@ -18,11 +19,12 @@ __int64 __fastcall CmSetDeviceMappedPropertyFromInstanceKeyRegValue(
         ULONG a7)
 {
   int v7; // r11d
+  WCHAR *v8; // r14
   HANDLE v9; // rdx
   int v10; // ebx
   unsigned int v12; // r10d
   DEVPROPKEY **v14; // r9
-  int v15; // r15d
+  _QWORD *v15; // r15
   DEVPROPKEY *v16; // r8
   DEVPROPKEY **v17; // rdi
   const WCHAR *v18; // r8
@@ -34,13 +36,14 @@ __int64 __fastcall CmSetDeviceMappedPropertyFromInstanceKeyRegValue(
   HANDLE Handle; // [rsp+48h] [rbp-20h] BYREF
 
   v7 = *(_DWORD *)(a4 + 16);
+  v8 = *(WCHAR **)&a2;
   v9 = 0LL;
   v10 = 0;
   v24 = 0;
   v12 = 0;
   Handle = 0LL;
   v14 = &off_140B51010;
-  v15 = a1;
+  v15 = (_QWORD *)a1;
   do
   {
     v16 = *v14;
@@ -72,7 +75,7 @@ __int64 __fastcall CmSetDeviceMappedPropertyFromInstanceKeyRegValue(
   }
   if ( !a3 )
   {
-    v10 = CmOpenDeviceRegKey(v15, a2, 16, 0, 2, 0, (__int64)&Handle, 0LL);
+    v10 = CmOpenDeviceRegKey(v15, v8, 16, 0, 2, 0, (__int64)&Handle, 0LL);
     if ( v10 < 0 )
     {
       goto LABEL_31;

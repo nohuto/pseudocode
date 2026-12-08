@@ -39,10 +39,10 @@ CachedDataSource *__fastcall CachedDataSource::CachedDataSource(
   __int64 *v10; // rcx
   __int64 v11; // rax
   int v12; // eax
-  __int64 *v13; // rax
+  struct IUnknown *v13; // rax
   DWORD v14; // edx
-  __int64 *TaskGroupsDataSourceAdapter; // rax
-  __int64 *View; // rax
+  struct IUnknown *TaskGroupsDataSourceAdapter; // rax
+  struct IUnknown *View; // rax
   __int64 v17; // rsi
   __int64 v18; // rdi
   __int64 v19; // rbx
@@ -63,7 +63,7 @@ CachedDataSource *__fastcall CachedDataSource::CachedDataSource(
   v31[2] = (__int64)this;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     this,
-    (__int64)a4);
+    (struct IInspectable *)a4);
   if ( !a2 || !*(_QWORD *)a5 || (v9 = 1, !*(_QWORD *)a6) )
   {
     v9 = 0;
@@ -97,22 +97,22 @@ CachedDataSource *__fastcall CachedDataSource::CachedDataSource(
       (const char *)(unsigned int)v12,
       v23);
   }
-  v13 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
-                     (winrt *)&v23,
-                     v24);
+  v13 = (struct IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
+                             (winrt *)&v23,
+                             v24);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 5, v13);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   if ( *((_BYTE *)this + 9) )
   {
-    TaskGroupsDataSourceAdapter = (__int64 *)TryGetTaskGroupsDataSourceAdapter((winrt *)&v23, *(__int64 **)this);
+    TaskGroupsDataSourceAdapter = (struct IUnknown *)TryGetTaskGroupsDataSourceAdapter((winrt *)&v23, *(__int64 **)this);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, TaskGroupsDataSourceAdapter);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   }
   if ( *((_BYTE *)this + 8) )
   {
-    View = winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
-             (__int64 **)this + 5,
-             &v23);
+    View = (struct IUnknown *)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
+                                (__int64 **)this + 5,
+                                &v23);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 4, View);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     v28 = *(_QWORD *)a5;

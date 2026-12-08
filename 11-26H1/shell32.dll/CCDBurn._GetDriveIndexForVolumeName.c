@@ -125,9 +125,9 @@ __int64 __fastcall CCDBurn::_GetDriveIndexForVolumeName(const unsigned __int16 *
       v5 = v10;
     }
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, a1);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, a1);
   }
   return v5;
 }

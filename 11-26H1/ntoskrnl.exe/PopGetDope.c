@@ -16,18 +16,18 @@
  *     KeReleaseSpinLock
  */
 
-__int64 __fastcall PopGetDope(__int64 a1)
+__int64 __fastcall PopGetDope(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rdi
+  struct _DEVOBJ_EXTENSION *DeviceObjectExtension; // rdi
   _QWORD *Pool2; // rax
-  void *v4; // rbx
+  struct _DEVICE_OBJECT_POWER_EXTENSION *v4; // rbx
   KIRQL v5; // al
 
-  v1 = *(_QWORD *)(a1 + 312);
-  if ( !*(_QWORD *)(v1 + 24) )
+  DeviceObjectExtension = a1->DeviceObjectExtension;
+  if ( !DeviceObjectExtension->Dope )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x68uLL, 'EPOD');
-    v4 = Pool2;
+    v4 = (struct _DEVICE_OBJECT_POWER_EXTENSION *)Pool2;
     if ( Pool2 )
     {
       Pool2[3] = a1;
@@ -35,9 +35,9 @@ __int64 __fastcall PopGetDope(__int64 a1)
       Pool2[5] = Pool2 + 4;
       Pool2[4] = Pool2 + 4;
       v5 = KeAcquireSpinLockRaiseToDpc(&PopDopeGlobalLock);
-      if ( !*(_QWORD *)(v1 + 24) )
+      if ( !DeviceObjectExtension->Dope )
       {
-        *(_QWORD *)(v1 + 24) = v4;
+        DeviceObjectExtension->Dope = v4;
         v4 = 0LL;
       }
       KeReleaseSpinLock(&PopDopeGlobalLock, v5);
@@ -47,5 +47,5 @@ __int64 __fastcall PopGetDope(__int64 a1)
       }
     }
   }
-  return *(_QWORD *)(v1 + 24);
+  return (__int64)DeviceObjectExtension->Dope;
 }

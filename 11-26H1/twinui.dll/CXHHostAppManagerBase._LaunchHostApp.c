@@ -156,9 +156,9 @@ LABEL_8:
   {
     CloudExperienceHostCoreTelemetry::CoreEvent1<char const (&)[26],unsigned short const (&)[26]>(v13, v12);
     wil::details::ResetEvent(*((wil::details **)this + 4), v14);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_2d54a6c807f73a35ff061093f10a537e_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_2d54a6c807f73a35ff061093f10a537e_Traceguids);
     }
   }
   wil::AcquireSRWLockExclusive(&v24, (RTL_SRWLOCK *)this + 2);

@@ -29,17 +29,17 @@ void __fastcall FxpBugCheckCallback(
       {
         if ( FxpBugCheckCallbackFilter((_FX_DRIVER_GLOBALS *)&Record[-8].Component) )
         {
-          unk_1C009FF10 = p_Component;
+          FxLibraryGlobals.BestDriverForDumpLog = p_Component;
 LABEL_9:
           *(_QWORD *)&ReasonSpecificData[2].Data1 = p_Component->WdfLogHeader;
           *(_DWORD *)ReasonSpecificData[2].Data4 = v8;
           ReasonSpecificData[1] = WdfDumpGuid;
           return;
         }
-        if ( !unk_1C009FF10
+        if ( !FxLibraryGlobals.BestDriverForDumpLog
           && p_Component->FxTrackDriverForMiniDumpLog
-          && *(_FX_DRIVER_GLOBALS **)((char *)&stru_1C009FEF8.m_DriverUsage->FxDriverGlobals
-                                    + stru_1C009FEF8.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) == p_Component )
+          && *(_FX_DRIVER_GLOBALS **)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) == p_Component )
         {
           goto LABEL_9;
         }

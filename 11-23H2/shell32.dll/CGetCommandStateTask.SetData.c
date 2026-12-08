@@ -23,22 +23,22 @@ __int64 __fastcall CGetCommandStateTask::SetData(
         HWND a8,
         unsigned int a9)
 {
-  __int128 v12; // xmm0
+  struct _GUID v12; // xmm0
   int v13; // ebx
   void *ppvOut; // [rsp+20h] [rbp-20h] BYREF
-  struct IUnknown *v16; // [rsp+28h] [rbp-18h] BYREF
+  struct IShellItemArray *v16; // [rsp+28h] [rbp-18h] BYREF
   int v17; // [rsp+30h] [rbp-10h] BYREF
 
-  v12 = (__int128)*a7;
+  v12 = *a7;
   *((_QWORD *)this + 15) = a8;
   *((_DWORD *)this + 36) = a9;
-  *(_OWORD *)((char *)this + 104) = v12;
+  *(struct _GUID *)((char *)this + 104) = v12;
   if ( !punk
     || (v17 = 1,
         ppvOut = punk,
         Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 12),
         v13 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                (__int64 *)this + 12,
+                (struct IUnknown *)this + 12,
                 &GUID_00000000_0000_0000_c000_000000000046,
                 (struct IUnknown **)&ppvOut,
                 &v17),
@@ -68,12 +68,12 @@ __int64 __fastcall CGetCommandStateTask::SetData(
             if ( a5 )
             {
               v17 = 1;
-              v16 = (struct IUnknown *)a5;
+              v16 = a5;
               Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 11);
               v13 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                      (__int64 *)this + 11,
+                      (struct IUnknown *)this + 11,
                       &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
-                      &v16,
+                      (struct IUnknown **)&v16,
                       &v17);
             }
           }

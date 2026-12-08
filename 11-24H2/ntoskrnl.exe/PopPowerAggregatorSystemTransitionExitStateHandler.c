@@ -22,7 +22,7 @@ __int64 __fastcall PopPowerAggregatorSystemTransitionExitStateHandler(_KEVENT *a
   memset(v3, 0, sizeof(v3));
   LODWORD(v3[0]) = 3;
   PopPowerAggregatorSetCurrentState((__int64)a1, (__int64)v3);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   PopSleepstudyStartNextSession(1, 0x14u);
   if ( PopIdleScanInterval )
   {

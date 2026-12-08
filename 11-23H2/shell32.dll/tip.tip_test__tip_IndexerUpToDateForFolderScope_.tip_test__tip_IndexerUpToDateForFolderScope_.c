@@ -14,6 +14,6 @@ _QWORD *__fastcall tip::tip_test<_tip_IndexerUpToDateForFolderScope>::tip_test<_
   _QWORD *v3; // rax
 
   v3 = tip::tip_test<_tip_IndexerUpToDateForFolderScope>::ensure_data(a2);
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(a1, v3);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)a1, v3);
   return a1;
 }

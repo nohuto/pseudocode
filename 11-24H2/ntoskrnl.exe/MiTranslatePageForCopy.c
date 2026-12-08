@@ -54,7 +54,7 @@ __int64 __fastcall MiTranslatePageForCopy(
   int v21; // ebx
   unsigned int v22; // r14d
   unsigned __int64 v23; // xmm1_8
-  struct _LIST_ENTRY **p_Blink; // rbx
+  _KPROCESS *v25; // rbx
   char v26; // al
   unsigned __int64 v27; // r15
   unsigned __int64 v28; // rax
@@ -174,12 +174,12 @@ __int64 __fastcall MiTranslatePageForCopy(
   }
   else
   {
-    p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-    *(_QWORD *)&v56 = p_Blink;
-    v26 = MiLockWorkingSetShared((__int64)p_Blink);
+    v25 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+    *(_QWORD *)&v56 = v25;
+    v26 = MiLockWorkingSetShared(v25);
     v27 = BugCheckParameter2[0];
     BYTE12(v56) = v26;
-    valid = MiLockLowestValidPageTableEx((__int64)p_Blink, BugCheckParameter2[0], (ULONG_PTR *)&v52, 0);
+    valid = MiLockLowestValidPageTableEx((__int64)v25, BugCheckParameter2[0], (ULONG_PTR *)&v52, 0);
     if ( valid != ((a1 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL )
     {
       v21 = *v52 != 0LL ? -1073741608 : -1073741819;

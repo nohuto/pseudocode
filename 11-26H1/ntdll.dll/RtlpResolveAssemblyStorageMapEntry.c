@@ -312,7 +312,7 @@ LABEL_11:
                     (unsigned __int16 *)&v40,
                     0LL,
                     0LL,
-                    (__int64)&RelativeName) < 0 )
+                    &RelativeName) < 0 )
         {
           DbgPrintEx(
             0x33u,

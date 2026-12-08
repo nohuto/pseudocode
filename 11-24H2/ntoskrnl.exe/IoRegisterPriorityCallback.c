@@ -32,7 +32,7 @@ __int64 __fastcall IoRegisterPriorityCallback(unsigned __int64 a1, unsigned __in
   Pool2[4].Count = a1;
   while ( (unsigned int)v7 < 8 )
   {
-    if ( ExCompareExchangeCallBack(&IopUpdatePriorityCallbackRoutine[v7], v6, 0LL) )
+    if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&IopUpdatePriorityCallbackRoutine[v7], v6, 0LL) )
     {
       _InterlockedIncrement(&IopUpdatePriorityCallbackRoutineCount);
       *(_DWORD *)(a1 + 16) |= 0x200u;

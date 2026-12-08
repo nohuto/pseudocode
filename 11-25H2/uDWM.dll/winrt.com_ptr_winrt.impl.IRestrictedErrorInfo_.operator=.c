@@ -15,7 +15,7 @@ __int64 *__fastcall winrt::com_ptr<winrt::impl::IRestrictedErrorInfo>::operator=
   {
     if ( *a1 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(a1);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)a1);
     }
     v4 = *a2;
     *a2 = 0LL;

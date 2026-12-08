@@ -15,11 +15,11 @@ void __fastcall NexusPolicyManager::~NexusPolicyManager(NexusPolicyManager *this
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v1; // rbx
   __int64 v3; // rcx
   std::_Ref_count_base *v4; // rcx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
   __int64 v6; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = (NexusPolicyManager *)((char *)this + 40);
-  v5 = 0LL;
+  v5.lpVtbl = 0LL;
   *(_QWORD *)this = &NexusPolicyManager::`vftable';
   v6 = *((_QWORD *)this + 5);
   *((_QWORD *)this + 5) = 0LL;

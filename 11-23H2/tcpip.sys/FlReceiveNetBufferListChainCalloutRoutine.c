@@ -24,7 +24,7 @@ void __fastcall FlReceiveNetBufferListChainCalloutRoutine(__int64 *Parameter)
   int v5; // esi
   __int64 v6; // r8
   unsigned __int8 v7; // r12
-  SLIST_HEADER *Alignment; // rdi
+  _NET_BUFFER_LIST *Alignment; // rdi
   int v9; // eax
   ULONG v10; // eax
   int v11; // edi
@@ -70,13 +70,13 @@ void __fastcall FlReceiveNetBufferListChainCalloutRoutine(__int64 *Parameter)
   Count = 0;
   v32 = 0LL;
   v7 = KeGetCurrentIrql() >= 2u;
-  Alignment = (SLIST_HEADER *)v31;
+  Alignment = v31;
   if ( (unk_1C0222709 & 0x10) != 0 && v31 )
   {
     do
     {
       NetioEtwTraceNblOobInfo(Alignment, 1LL, v6);
-      Alignment = (SLIST_HEADER *)Alignment->Alignment;
+      Alignment = (_NET_BUFFER_LIST *)Alignment->Link.Alignment;
     }
     while ( Alignment );
   }

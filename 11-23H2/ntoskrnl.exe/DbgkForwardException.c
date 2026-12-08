@@ -59,7 +59,7 @@ bool __fastcall DbgkForwardException(__int64 a1, char a2, char a3)
   }
   if ( v9 || !a2 )
   {
-    KeCopyExceptionRecord(&v14[3], a1);
+    KeCopyExceptionRecord(&v14[3], (PEXCEPTION_RECORD)a1);
     DWORD2(v14[12]) = a3 == 0;
     if ( v6 )
     {

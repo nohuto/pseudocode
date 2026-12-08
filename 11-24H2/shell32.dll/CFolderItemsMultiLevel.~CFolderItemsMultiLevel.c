@@ -27,7 +27,7 @@ void __fastcall CFolderItemsMultiLevel::~CFolderItemsMultiLevel(CFolderItemsMult
   }
   *((_DWORD *)this + 26) = 0;
   *((_DWORD *)this + 30) = 0;
-  SafeRelease<IViewSettings>((__int64 *)this + 14);
+  SafeRelease<IViewSettings>((IUnknown *)this + 14);
   v3 = (CFolder *)*((_QWORD *)this + 11);
   if ( v3 )
   {
@@ -35,7 +35,7 @@ void __fastcall CFolderItemsMultiLevel::~CFolderItemsMultiLevel(CFolderItemsMult
     *((_QWORD *)this + 11) = 0LL;
   }
   *((_QWORD *)this + 5) = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   *((_QWORD *)this + 2) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
 }

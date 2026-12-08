@@ -127,7 +127,7 @@ LABEL_17:
                        *(_QWORD *)(a1 + 248),
                        v11,
                        (_QWORD *)v11,
-                       (__int64)&HUBHTX_ClearTtBufferControlTransferComplete,
+                       (__int64)HUBHTX_ClearTtBufferControlTransferComplete,
                        0LL,
                        0,
                        0,

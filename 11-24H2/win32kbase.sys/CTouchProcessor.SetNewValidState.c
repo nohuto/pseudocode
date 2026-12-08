@@ -17,9 +17,9 @@ _BOOL8 __fastcall CTouchProcessor::SetNewValidState(PERESOURCE *this, unsigned i
 {
   unsigned int v4; // ebx
   __int64 v5; // rdx
-  __int64 v6; // r8
-  char v7; // bp
-  BOOL v8; // esi
+  char v6; // bp
+  char v7; // r8
+  _BOOL8 v8; // rsi
   int v9; // r14d
   char v10; // di
   char v11; // r14
@@ -45,7 +45,7 @@ _BOOL8 __fastcall CTouchProcessor::SetNewValidState(PERESOURCE *this, unsigned i
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1673);
   }
-  v7 = 1;
+  v6 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
     || (LOBYTE(v5) = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -53,16 +53,16 @@ _BOOL8 __fastcall CTouchProcessor::SetNewValidState(PERESOURCE *this, unsigned i
     LOBYTE(v5) = 0;
   }
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
-    || (LOBYTE(v6) = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (v7 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    LOBYTE(v6) = 0;
+    v7 = 0;
   }
-  if ( (_BYTE)v5 || (_BYTE)v6 )
+  if ( (_BYTE)v5 || v7 )
   {
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v5,
-      v6,
+      v7,
       WPP_GLOBAL_Control->AutoLogContext,
       5u,
       4u,
@@ -79,7 +79,7 @@ _BOOL8 __fastcall CTouchProcessor::SetNewValidState(PERESOURCE *this, unsigned i
     v21 = *((_DWORD *)a3 + 14) == 1;
     v9 = 3;
 LABEL_62:
-    v8 = v21;
+    LODWORD(v8) = v21;
     goto LABEL_15;
   }
   if ( (v4 & 0x70006) != 0x20002 )
@@ -107,7 +107,7 @@ LABEL_14:
         v19 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
         if ( v18 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5, v6);
+          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
           WPP_RECORDER_AND_TRACE_SF_L(
             WPP_GLOBAL_Control->Logger,
             v18,
@@ -118,7 +118,7 @@ LABEL_14:
             0x3Au,
             (GUID *)&WPP_0f2fe7aaab9e3c4442c88aafe8c1f443_Traceguids);
         }
-        v8 = 0;
+        LODWORD(v8) = 0;
         goto LABEL_16;
     }
     v21 = *((_DWORD *)a3 + 14) == 2;
@@ -135,7 +135,7 @@ LABEL_15:
   {
     if ( (v4 & 0x1F0) == 0 )
     {
-      v8 = 0;
+      LODWORD(v8) = 0;
 LABEL_16:
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -146,12 +146,12 @@ LABEL_16:
       v11 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v10 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v12 = W32GetUserSessionState(WPP_GLOBAL_Control, v5, v6);
+        v12 = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
         WPP_RECORDER_AND_TRACE_SF_LL(WPP_GLOBAL_Control->Logger, v10, v11, *(void **)(v12 + 56728), 2u, v26, 0x3Bu, v28);
       }
       goto LABEL_35;
     }
-    v8 = 1;
+    LODWORD(v8) = 1;
   }
   if ( (*((_DWORD *)a3 + 75) & 8) != 0 )
   {
@@ -171,7 +171,7 @@ LABEL_16:
   v14 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v13 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v5, v6);
+    v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
     WPP_RECORDER_AND_TRACE_SF_HLL(WPP_GLOBAL_Control->Logger, v13, v14, *(void **)(v15 + 56728), v25, v26, v27, v28);
     v4 = a2;
   }
@@ -202,14 +202,14 @@ LABEL_35:
   }
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
-    v7 = 0;
+    v6 = 0;
   }
-  if ( v16 || v7 )
+  if ( v16 || v6 )
   {
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v16,
-      v7,
+      v6,
       WPP_GLOBAL_Control->AutoLogContext,
       5u,
       4u,

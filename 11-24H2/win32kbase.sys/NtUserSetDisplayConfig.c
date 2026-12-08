@@ -52,49 +52,47 @@ __int64 __fastcall NtUserSetDisplayConfig(unsigned int a1, __int64 *a2, unsigned
   __int64 *v24; // rdx
   __int64 v25; // rcx
   __int64 v26; // r8
-  __int64 v27; // r9
-  unsigned int v28; // r12d
-  unsigned int v29; // esi
-  __int64 v30; // rcx
-  ULONG_PTR v31; // r13
+  unsigned int v27; // r12d
+  unsigned int v28; // esi
+  __int64 v29; // rcx
+  ULONG_PTR v30; // r13
   struct tagTHREADINFO *BugCheckParameter4; // rax
-  struct tagTHREADINFO *v33; // rax
-  __int64 *v34; // r13
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // r8
-  int v38; // eax
-  __int64 v39; // r9
-  __int64 (*v40)(void); // rax
-  int v41; // eax
-  void (*v42)(void); // rax
-  int v45; // [rsp+64h] [rbp-114h]
-  ULONG64 v46; // [rsp+68h] [rbp-110h]
+  struct tagTHREADINFO *v32; // rax
+  __int64 *v33; // r13
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  __int64 v36; // r8
+  int v37; // eax
+  __int64 (*v38)(void); // rax
+  int v39; // eax
+  void (*v40)(void); // rax
+  int v43; // [rsp+64h] [rbp-114h]
+  ULONG64 v44; // [rsp+68h] [rbp-110h]
   struct DISPLAYCONFIG_PATH_INFO_INTERNAL *Destination; // [rsp+78h] [rbp-100h]
-  unsigned int v48; // [rsp+84h] [rbp-F4h]
+  unsigned int v46; // [rsp+84h] [rbp-F4h]
   ULONG_PTR BugCheckParameter2[2]; // [rsp+B8h] [rbp-C0h] BYREF
-  void (__fastcall *v51)(char *); // [rsp+C8h] [rbp-B0h]
-  _DWORD v52[6]; // [rsp+D0h] [rbp-A8h] BYREF
-  __int64 v53; // [rsp+E8h] [rbp-90h]
-  __int64 v54; // [rsp+F0h] [rbp-88h]
-  _BYTE v55[8]; // [rsp+F8h] [rbp-80h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v56; // [rsp+100h] [rbp-78h]
+  void (__fastcall *v49)(char *); // [rsp+C8h] [rbp-B0h]
+  _DWORD v50[6]; // [rsp+D0h] [rbp-A8h] BYREF
+  __int64 v51; // [rsp+E8h] [rbp-90h]
+  __int64 v52; // [rsp+F0h] [rbp-88h]
+  _BYTE v53[8]; // [rsp+F8h] [rbp-80h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v54; // [rsp+100h] [rbp-78h]
   ULONG64 TickCountQuad; // [rsp+108h] [rbp-70h]
-  struct _GUID v58; // [rsp+118h] [rbp-60h] BYREF
-  __int64 v59; // [rsp+128h] [rbp-50h]
-  int v60; // [rsp+130h] [rbp-48h]
+  struct _GUID v56; // [rsp+118h] [rbp-60h] BYREF
+  __int64 v57; // [rsp+128h] [rbp-50h]
+  int v58; // [rsp+130h] [rbp-48h]
 
   v7 = a1;
-  v54 = a4;
-  v53 = a5;
+  v52 = a4;
+  v51 = a5;
   Destination = 0LL;
   Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2);
-  v48 = 0;
-  v58 = 0LL;
-  v59 = 0LL;
-  v60 = 0;
+  v46 = 0;
+  v56 = 0LL;
+  v57 = 0LL;
+  v58 = 0;
   TickCountQuad = SharedUserData.TickCountQuad;
-  v46 = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
+  v44 = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
   v8 = -1073741811;
   UserSessionState = W32GetUserSessionState(v10, v9);
   v12 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
@@ -122,12 +120,12 @@ __int64 __fastcall NtUserSetDisplayConfig(unsigned int a1, __int64 *a2, unsigned
     }
     else
     {
-      v52[0] = 0x2000;
-      v52[1] = -1;
-      v52[2] = 0;
+      v50[0] = 0x2000;
+      v50[1] = -1;
+      v50[2] = 0;
       v22 = UIPrivilegeIsolation::CheckAccess(
               (const struct tagUIPI_INFO *)(v21 + 296),
-              (const struct tagUIPI_INFO *)v52,
+              (const struct tagUIPI_INFO *)v50,
               0);
     }
     v23 = v22;
@@ -138,90 +136,90 @@ __int64 __fastcall NtUserSetDisplayConfig(unsigned int a1, __int64 *a2, unsigned
         v16 = -2147483646;
         goto LABEL_6;
       }
-      v28 = 0;
+      v27 = 0;
       if ( (_DWORD)v7 )
       {
         if ( 216 * v7 && ((PsGetCurrentProcessWow64Process(v25) == 0 ? 3 : 0) & (unsigned __int8)a2) != 0 )
         {
           ExRaiseDatatypeMisalignment();
         }
-        v29 = 0;
-        v30 = 0LL;
+        v28 = 0;
+        v29 = 0LL;
         v24 = a2;
         v26 = 216LL;
-        while ( (unsigned int)v30 < (unsigned int)v7 )
+        while ( (unsigned int)v29 < (unsigned int)v7 )
         {
           if ( *v24 < 0 )
           {
-            ++v29;
+            ++v28;
           }
-          v30 = (unsigned int)(v30 + 1);
+          v29 = (unsigned int)(v29 + 1);
           v24 += 27;
         }
-        if ( v29 )
+        if ( v28 )
         {
-          v31 = Win32AllocPoolWithQuotaZInitImpl(v30, 216LL * v29, 1665430357LL);
-          Destination = (struct DISPLAYCONFIG_PATH_INFO_INTERNAL *)v31;
-          if ( !v31 )
+          v30 = Win32AllocPoolWithQuotaZInitImpl(v29, 216LL * v28, 1665430357LL);
+          Destination = (struct DISPLAYCONFIG_PATH_INFO_INTERNAL *)v30;
+          if ( !v30 )
           {
             ExRaiseStatus(STATUS_NO_MEMORY);
           }
-          if ( v51 != (void (__fastcall *)(char *))-1LL )
+          if ( v49 != (void (__fastcall *)(char *))-1LL )
           {
             BugCheckParameter4 = PtiCurrent();
-            KeBugCheckEx(0x164u, 0x12uLL, (ULONG_PTR)BugCheckParameter2, v31, (ULONG_PTR)BugCheckParameter4);
+            KeBugCheckEx(0x164u, 0x12uLL, (ULONG_PTR)BugCheckParameter2, v30, (ULONG_PTR)BugCheckParameter4);
           }
-          v33 = PtiCurrent();
-          BugCheckParameter2[0] = *((_QWORD *)v33 + 48);
-          *((_QWORD *)v33 + 48) = BugCheckParameter2;
-          BugCheckParameter2[1] = v31;
-          v51 = GreDeleteFastMutex;
+          v32 = PtiCurrent();
+          BugCheckParameter2[0] = *((_QWORD *)v32 + 48);
+          *((_QWORD *)v32 + 48) = BugCheckParameter2;
+          BugCheckParameter2[1] = v30;
+          v49 = GreDeleteFastMutex;
           v26 = 216LL;
         }
-        v34 = (__int64 *)Destination;
+        v33 = (__int64 *)Destination;
         v25 = 0LL;
         while ( 1 )
         {
-          v45 = v25;
+          v43 = v25;
           if ( (unsigned int)v25 >= a1 )
           {
             break;
           }
           if ( *a2 < 0 )
           {
-            if ( v28 >= v29 )
+            if ( v27 >= v28 )
             {
               v16 = -2147483645;
               v17 = a3;
-              v18 = v46;
+              v18 = v44;
               goto LABEL_62;
             }
-            RtlCopyVolatileMemory(v34, a2, 0xD8uLL);
-            if ( *v34 >= 0 )
+            RtlCopyVolatileMemory(v33, a2, 0xD8uLL);
+            if ( *v33 >= 0 )
             {
               v8 = -1073741790;
               v16 = -2147483644;
               v17 = a3;
-              v18 = v46;
+              v18 = v44;
               goto LABEL_62;
             }
-            ++v28;
+            ++v27;
             v26 = 216LL;
-            v34 += 27;
-            LODWORD(v25) = v45;
+            v33 += 27;
+            LODWORD(v25) = v43;
           }
           v25 = (unsigned int)(v25 + 1);
           a2 += 27;
         }
-        if ( v28 != v29 )
+        if ( v27 != v28 )
         {
           v16 = -2147483645;
           v17 = a3;
-          v18 = v46;
+          v18 = v44;
           goto LABEL_62;
         }
       }
-      v48 = v28;
+      v46 = v27;
       if ( a4 )
       {
         if ( ((PsGetCurrentProcessWow64Process(v25) == 0 ? 3 : 0) & (unsigned __int8)a4) != 0 )
@@ -229,55 +227,55 @@ __int64 __fastcall NtUserSetDisplayConfig(unsigned int a1, __int64 *a2, unsigned
           ExRaiseDatatypeMisalignment();
         }
         v25 = a4 + 28;
-        v58 = *(struct _GUID *)a4;
-        v59 = *(_QWORD *)(a4 + 16);
-        v60 = *(_DWORD *)(a4 + 24);
+        v56 = *(struct _GUID *)a4;
+        v57 = *(_QWORD *)(a4 + 16);
+        v58 = *(_DWORD *)(a4 + 24);
       }
       if ( *(_DWORD *)(W32GetUserGdiSessionState(v25) + 36) )
       {
         v16 = -2147483643;
         goto LABEL_5;
       }
-      if ( !(unsigned int)UserIsWddmConnectedSession(v36, v35, v37) )
+      if ( !(unsigned int)UserIsWddmConnectedSession(v35, v34, v36) )
       {
         v8 = -1073741790;
         v16 = -2147483642;
         goto LABEL_6;
       }
-      if ( a4 && (unsigned int)DrvNeedDisplayStateCheck(&v58) && !(unsigned int)DrvIsDisplayStateCurrent(1LL, &v58) )
+      if ( a4 && (unsigned int)DrvNeedDisplayStateCheck(&v56) && !(unsigned int)DrvIsDisplayStateCurrent(1LL, &v56) )
       {
         v8 = -1071774921;
         v16 = -2147483641;
         v17 = a3;
-        v18 = v46;
+        v18 = v44;
         goto LABEL_63;
       }
-      v55[0] = 0;
+      v53[0] = 0;
       CDisplayScenarioContextScope::ContextScopeConstructor(
-        (CDisplayScenarioContextScope *)v55,
-        (const struct _GUID *)&v58.Data4[4],
+        (CDisplayScenarioContextScope *)v53,
+        (const struct _GUID *)&v56.Data4[4],
         0x1Du,
         0);
       v16 = 18;
       v17 = a3;
-      v38 = xxxUserSetDisplayConfig(v28, Destination, a3, 0, 0LL, 1, v53, 0LL, 0LL, v56, 0LL);
-      v8 = v38;
-      if ( v38 == -2147483643 )
+      v37 = xxxUserSetDisplayConfig(v27, Destination, a3, 0, 0LL, 1, v51, 0LL, 0LL, v54, 0LL);
+      v8 = v37;
+      if ( v37 == -2147483643 )
       {
         v8 = -1073741789;
       }
-      else if ( v38 != -1073741789 && (a3 & 0x10000) == 0 )
+      else if ( v37 != -1073741789 && (a3 & 0x10000) == 0 )
       {
-        if ( v38 == -1071774970 )
+        if ( v37 == -1071774970 )
         {
           v8 = -2147023286;
         }
         else
         {
-          v8 = QdcSdcTranslateStatusDefault(v38);
+          v8 = QdcSdcTranslateStatusDefault(v37);
         }
       }
-      CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v55);
+      CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v53);
     }
     else
     {
@@ -285,7 +283,7 @@ __int64 __fastcall NtUserSetDisplayConfig(unsigned int a1, __int64 *a2, unsigned
       v16 = -2147483647;
       v17 = a3;
     }
-    v18 = v46;
+    v18 = v44;
 LABEL_62:
     if ( v16 == 18 )
     {
@@ -298,36 +296,36 @@ LABEL_5:
   v8 = -1073741823;
 LABEL_6:
   v17 = a3;
-  v18 = v46;
+  v18 = v44;
 LABEL_63:
-  LogDiagSDC(v48, (__int64)Destination, v17, v8, 0, v16, v18, 0, 0LL);
+  LogDiagSDC(v46, (__int64)Destination, v17, v8, 0, v16, v18, 0, 0LL);
 LABEL_64:
   if ( v8 < 0 )
   {
-    if ( a4 && (unsigned int)DrvNeedDisplayStateCheck(&v58) && !(unsigned int)DrvIsDisplayStateCurrent(0LL, &v58) )
+    if ( a4 && (unsigned int)DrvNeedDisplayStateCheck(&v56) && !(unsigned int)DrvIsDisplayStateCurrent(0LL, &v56) )
     {
       v8 = -1071774921;
     }
   }
   else
   {
-    v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v25, v24, v26, v27) + 48);
-    v40 = *(__int64 (**)(void))(v25 + 3976);
-    if ( v40 )
+    v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v25) + 48);
+    v38 = *(__int64 (**)(void))(v25 + 3976);
+    if ( v38 )
     {
-      v41 = v40();
+      v39 = v38();
     }
     else
     {
-      v41 = -1073741637;
+      v39 = -1073741637;
     }
-    if ( v41 >= 0 )
+    if ( v39 >= 0 )
     {
-      v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v25, v24, v26, v39) + 48);
-      v42 = *(void (**)(void))(v25 + 3984);
-      if ( v42 )
+      v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v25) + 48);
+      v40 = *(void (**)(void))(v25 + 3984);
+      if ( v40 )
       {
-        v42();
+        v40();
       }
     }
   }

@@ -48,7 +48,7 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
     size_of = std::_Get_size_of_n<48>(1uLL);
     v8 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     v11 = v8;
-    std::wstring::wstring((__int64)(v8 + 16), (__int64)a3);
+    std::wstring::wstring((__int64)(v8 + 16), (_RTL_CRITICAL_SECTION *)a3);
     if ( std::_Hash<std::_Umap_traits<winrt::hstring,std::wstring,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,std::wstring>>,0>>::_Check_rehash_required_1((__int64)a1) )
     {
       std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Rehash_for_1(a1);

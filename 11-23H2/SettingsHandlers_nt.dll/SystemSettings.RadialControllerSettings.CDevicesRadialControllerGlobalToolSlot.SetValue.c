@@ -42,9 +42,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   struct SystemSettings::RadialControllerSettings::RadialControllerSingleton *v20; // rax
   struct SystemSettings::RadialControllerSettings::RadialControllerSingleton *v21; // rax
   int v22; // [rsp+20h] [rbp-60h] BYREF
-  int *v23; // [rsp+28h] [rbp-58h] BYREF
+  void *v23; // [rsp+28h] [rbp-58h] BYREF
   __int64 v24; // [rsp+30h] [rbp-50h] BYREF
-  int *v25; // [rsp+38h] [rbp-48h] BYREF
+  RTL_SRWLOCK v25; // [rsp+38h] [rbp-48h] BYREF
   int v26; // [rsp+40h] [rbp-40h] BYREF
   __int128 v27; // [rsp+48h] [rbp-38h]
   __int128 v28; // [rsp+58h] [rbp-28h]
@@ -105,8 +105,8 @@ LABEL_15:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
       goto LABEL_16;
     }
-    v25 = v23;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v25);
+    v25.Ptr = v23;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v25);
     ToolIdFromSettingItem = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::GetToolIdFromSettingItem(
                               (__int64 *)&v25,
                               &v22);
@@ -151,7 +151,7 @@ LABEL_15:
     v30 = 0;
     v31 = 0;
     v26 = 7;
-    v25 = &v26;
+    v25.Ptr = &v26;
     SystemSettings::DataModel::CSingletonHelper<SystemSettings::RadialControllerSettings::RadialControllerNotificationItem &>::_Notify<_lambda_eb60a5267e0a38d0fcece130b831a0e1_>(
       (__int64)v20,
       &v25);
@@ -162,7 +162,7 @@ LABEL_15:
     v30 = 0;
     v31 = 0;
     v26 = 6;
-    v25 = &v26;
+    v25.Ptr = &v26;
     SystemSettings::DataModel::CSingletonHelper<SystemSettings::RadialControllerSettings::RadialControllerNotificationItem &>::_Notify<_lambda_eb60a5267e0a38d0fcece130b831a0e1_>(
       (__int64)v21,
       &v25);

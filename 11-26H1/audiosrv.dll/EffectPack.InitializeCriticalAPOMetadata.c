@@ -50,7 +50,7 @@ LABEL_2:
   {
     v18 = 0LL;
     v19 = 0LL;
-    v4 = (int *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 180, v3);
+    v4 = (int *)gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)this + 36, v3);
     SupportedProcessingModes = SystemEffectDescriptor::GetSupportedProcessingModes(v4, (__int64)&v18, 1);
     v6 = SupportedProcessingModes;
     if ( SupportedProcessingModes < 0 )
@@ -89,7 +89,7 @@ LABEL_13:
   {
     v18 = 0LL;
     v19 = 0LL;
-    v10 = (int *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 182, v9);
+    v10 = (int *)gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)((char *)this + 1456), v9);
     v11 = SystemEffectDescriptor::GetSupportedProcessingModes(v10, (__int64)&v18, 1);
     v6 = v11;
     if ( v11 >= 0 )

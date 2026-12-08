@@ -118,7 +118,7 @@ __int64 __fastcall CVisual::ConvertInnerToOuterBounds(
   struct D2D_RECT_F *v77; // rcx
   unsigned __int64 v78; // rsi
   __int64 v79; // rcx
-  __int64 (__fastcall *v80)(); // rax
+  bool (__fastcall *v80)(__int64, int); // rax
   signed __int32 v81; // eax
   char v82; // r10
   char v83; // r11
@@ -128,7 +128,7 @@ __int64 __fastcall CVisual::ConvertInnerToOuterBounds(
   __int64 v87; // rcx
   __int64 *v88; // r8
   __int64 v89; // rcx
-  __int64 (__fastcall *v90)(); // rax
+  bool (__fastcall *v90)(__int64, int); // rax
   float v91; // edx
   float *v92; // rcx
   float v93; // xmm5_4
@@ -143,7 +143,7 @@ __int64 __fastcall CVisual::ConvertInnerToOuterBounds(
   _BYTE *v102; // rax
   float **v103; // rdi
   float *v104; // rdi
-  __int64 (__fastcall *v105)(); // rax
+  bool (__fastcall *v105)(__int64, int); // rax
   float v106; // xmm15_4
   float v107; // xmm13_4
   float v108; // xmm11_4
@@ -195,7 +195,7 @@ __int64 __fastcall CVisual::ConvertInnerToOuterBounds(
   __int64 *TreeEffect; // rax
   signed __int32 Bounds; // eax
   unsigned __int64 v156; // rcx
-  __int64 (__fastcall *v157)(); // rax
+  bool (__fastcall *v157)(__int64, int); // rax
   const struct CMILMatrix *Matrix; // rax
   __int64 v159; // rdi
   __m128 v160; // [rsp+38h] [rbp-D0h] BYREF
@@ -210,7 +210,7 @@ __int64 __fastcall CVisual::ConvertInnerToOuterBounds(
   __m128 v169; // [rsp+D8h] [rbp-30h]
   int v170; // [rsp+E8h] [rbp-20h]
   __m128 v171; // [rsp+F8h] [rbp-10h]
-  float v172[4]; // [rsp+108h] [rbp+0h] BYREF
+  _QWORD v172[2]; // [rsp+108h] [rbp+0h] BYREF
   __m128 v173; // [rsp+118h] [rbp+10h] BYREF
   __m128 v174; // [rsp+128h] [rbp+20h]
   __m128 v175; // [rsp+138h] [rbp+30h]
@@ -291,12 +291,12 @@ LABEL_9:
     v103 = (float **)((char *)v12 + v101 + 8LL * (unsigned int)i - (((_BYTE)v101 + 15) & 7) + 15);
   }
   v104 = *v103;
-  v105 = *(__int64 (__fastcall **)())(*(_QWORD *)v104 + 64LL);
+  v105 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v104 + 64LL);
   if ( v105 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     goto LABEL_159;
   }
-  if ( (char *)v105 == (char *)CMatrixTransform3D::IsOfType )
+  if ( v105 == CMatrixTransform3D::IsOfType )
   {
     if ( !CTransform3DGeneratedT<CTransform3D,CEffect>::IsOfType((__int64)v104, 56) )
     {
@@ -306,7 +306,7 @@ LABEL_159:
     v13 = v104[20];
     goto LABEL_10;
   }
-  if ( ((unsigned __int8 (__fastcall *)(float *, __int64, __int64, __int64 (__fastcall *)()))v105)(
+  if ( ((unsigned __int8 (__fastcall *)(float *, __int64, __int64, bool (__fastcall *)(__int64, int)))v105)(
          v104,
          56LL,
          i,
@@ -378,10 +378,10 @@ LABEL_29:
     if ( v28 )
     {
       v164 = *((_BYTE *)this + 704);
-      *(_QWORD *)v172 = 0LL;
-      if ( (CVisual::GetEffectiveSize(this, v172, &v172[1]) || v164)
+      v172[0] = 0LL;
+      if ( (CVisual::GetEffectiveSize(this, (float *)v172, (float *)v172 + 1) || v164)
         && ((v152 = *(_QWORD *)this,
-             v173.m128_u64[0] = *(_QWORD *)v172,
+             v173.m128_u64[0] = v172[0],
              v153 = *(struct CTreeEffect *(__fastcall **)(CLayerVisual *))(v152 + 224),
              v153 != CLayerVisual::GetTreeEffect)
           ? (TreeEffect = (__int64 *)v153(this))
@@ -424,7 +424,7 @@ LABEL_29:
     v19 = (const __m128i *)((char *)this + 176);
     goto LABEL_29;
   }
-  v80 = *(__int64 (__fastcall **)())(*(_QWORD *)v27 + 64LL);
+  v80 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v27 + 64LL);
   if ( v80 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     if ( !CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType(v27, 59) )
@@ -432,7 +432,7 @@ LABEL_29:
       goto LABEL_30;
     }
   }
-  else if ( !((unsigned __int8 (__fastcall *)(__int64, __int64))v80)(v27, 59LL) )
+  else if ( !v80(v27, 59) )
   {
     goto LABEL_30;
   }
@@ -474,7 +474,7 @@ LABEL_30:
   }
   v89 = *v88;
   v171.m128_u64[0] = v89;
-  v90 = *(__int64 (__fastcall **)())(*(_QWORD *)v89 + 64LL);
+  v90 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v89 + 64LL);
   if ( v90 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     if ( CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType(v89, 171) )
@@ -484,17 +484,17 @@ LABEL_140:
       goto LABEL_31;
     }
   }
-  else if ( ((unsigned __int8 (__fastcall *)(__int64, __int64))v90)(v89, 171LL) )
+  else if ( v90(v89, 171) )
   {
     goto LABEL_140;
   }
   v156 = v171.m128_u64[0];
-  v157 = *(__int64 (__fastcall **)())(*(_QWORD *)v171.m128_u64[0] + 64LL);
+  v157 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v171.m128_u64[0] + 64LL);
   if ( v157 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     goto LABEL_282;
   }
-  if ( ((unsigned __int8 (__fastcall *)(unsigned __int64, __int64))v157)(v171.m128_u64[0], 56LL) )
+  if ( v157(v171.m128_u64[0], 56) )
   {
     v156 = v171.m128_u64[0];
 LABEL_282:
@@ -568,7 +568,7 @@ LABEL_185:
       }
       goto LABEL_99;
     }
-    if ( (char *)v76 == (char *)CRegionShape::GetTightBounds )
+    if ( v76 == CRegionShape::GetTightBounds )
     {
       v183 = 0LL;
       if ( FastRegion::CRegion::GetBoundingRect((LONG **)v165[0] + 2, &v183) )

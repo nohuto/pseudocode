@@ -19,7 +19,7 @@ COpenWithExplorerCommandEnumerator *__fastcall COpenWithExplorerCommandEnumerato
   *((_DWORD *)this + 6) = 0;
   *((_DWORD *)this + 7) = 0;
   *((_DWORD *)this + 8) = 0;
-  ATL::CComPtr<IShellItem>::CComPtr<IShellItem>((_QWORD *)this + 5, (__int64)a3);
+  ATL::CComPtr<IShellItem>::CComPtr<IShellItem>((_QWORD *)this + 5, a3);
   *((_QWORD *)this + 6) = 0LL;
   *((_QWORD *)this + 7) = 0LL;
   *((_QWORD *)this + 8) = 0LL;

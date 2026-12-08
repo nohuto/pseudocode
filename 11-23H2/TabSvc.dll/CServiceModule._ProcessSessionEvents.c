@@ -84,11 +84,11 @@ LABEL_13:
         switch ( *((_DWORD *)&Handles[10] + v7) )
         {
           case 0:
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x98u,
                 (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -100,11 +100,11 @@ LABEL_13:
             CServiceModule::OnTabtipRequest(this, a2, v8, v9);
             continue;
           case 2:
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x99u,
                 (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -112,11 +112,11 @@ LABEL_13:
             CServiceModule::OnSystemTextInputProcessRequest(this, a2, v8, v9);
             continue;
           case 3:
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x9Au,
                 (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -124,11 +124,11 @@ LABEL_13:
             CServiceModule::OnSystemTabtipRequest(this, a2, v8, v9);
             continue;
           case 4:
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x9Bu,
                 (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -136,11 +136,11 @@ LABEL_13:
             CServiceModule::OnUserDesktopSwitch(this, a2, v8, v9);
             continue;
           case 5:
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x9Cu,
                 (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -168,11 +168,11 @@ LABEL_13:
             }
             continue;
           case 8:
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x9Du,
                 (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");

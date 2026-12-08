@@ -64,7 +64,7 @@ LABEL_11:
     if ( *((struct Windows::Foundation::IUriRuntimeClass **)this + 34) != a2 )
     {
       string = (HSTRING)a2;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&string);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&string);
       string = (HSTRING)*((_QWORD *)this + 34);
       *((_QWORD *)this + 34) = a2;
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&string);

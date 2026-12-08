@@ -14,15 +14,15 @@
 __int64 *__fastcall std::_Global_new_std::_Func_impl_no_alloc__lambda_67f0fced1d981ef80ea3a06f45134b83__void___lambda_67f0fced1d981ef80ea3a06f45134b83__const___(
         __int64 a1)
 {
-  __int64 *v2; // rsi
-  __int64 *v4; // [rsp+30h] [rbp+8h] BYREF
+  _QWORD *v2; // rsi
+  void *v4; // [rsp+30h] [rbp+8h] BYREF
   _QWORD *v5; // [rsp+38h] [rbp+10h]
 
-  v2 = (__int64 *)operator new(64LL);
+  v2 = operator new(64LL);
   v4 = v2;
-  *v2 = (__int64)&off_1807A1D70;
+  *v2 = &off_1807A1D70;
   v5 = v2 + 1;
-  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>(v2 + 1, (_QWORD *)a1);
+  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((IID *)(v2 + 1), (_QWORD *)a1);
   v2[3] = *(_QWORD *)(a1 + 16);
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::TaskFlow::DataEngine::ITaskDataArbiter>::InternalAddRef(v2 + 3);
   v2[4] = *(_QWORD *)(a1 + 24);
@@ -32,6 +32,6 @@ __int64 *__fastcall std::_Global_new_std::_Func_impl_no_alloc__lambda_67f0fced1d
   *((_DWORD *)v2 + 14) = *(_DWORD *)(a1 + 48);
   *((_BYTE *)v2 + 60) = *(_BYTE *)(a1 + 52);
   v4 = 0LL;
-  std::_Global_new_std::_Func_impl_no_alloc__lambda_8a1a6f7e31ca71a276b23a1eaf1a2e5c__void___lambda_8a1a6f7e31ca71a276b23a1eaf1a2e5c____::_2_::_Guard_type::__Guard_type((void **)&v4);
+  std::_Global_new_std::_Func_impl_no_alloc__lambda_8a1a6f7e31ca71a276b23a1eaf1a2e5c__void___lambda_8a1a6f7e31ca71a276b23a1eaf1a2e5c____::_2_::_Guard_type::__Guard_type(&v4);
   return v2;
 }

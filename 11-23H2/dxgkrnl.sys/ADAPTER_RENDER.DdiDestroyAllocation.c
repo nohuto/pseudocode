@@ -43,37 +43,38 @@ __int64 __fastcall ADAPTER_RENDER::DdiDestroyAllocation(
   __int64 v18; // r12
   struct DXGTHREAD *v19; // rdi
   __int64 v20; // r14
-  _QWORD *v21; // rax
-  const HANDLE *v22; // rcx
-  HANDLE v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
+  __int64 v21; // rcx
+  _QWORD *v22; // rax
+  const HANDLE *v23; // rcx
+  HANDLE v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // r8
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  int v30; // r9d
-  __int64 v31; // rcx
-  MOCKDRIVERSTATE *v32; // rcx
-  KIRQL v33; // al
-  int v34; // [rsp+58h] [rbp-B0h]
+  int v31; // r9d
+  __int64 v32; // rcx
+  MOCKDRIVERSTATE *v33; // rcx
+  KIRQL v34; // al
+  int v35; // [rsp+58h] [rbp-B0h]
   struct DXGTHREAD *DxgThread; // [rsp+60h] [rbp-A8h] BYREF
   PVOID BackTrace; // [rsp+68h] [rbp-A0h] BYREF
-  _QWORD v37[2]; // [rsp+70h] [rbp-98h] BYREF
-  char v38; // [rsp+80h] [rbp-88h]
-  _DWORD v39[2]; // [rsp+88h] [rbp-80h] BYREF
+  _QWORD v38[2]; // [rsp+70h] [rbp-98h] BYREF
+  char v39; // [rsp+80h] [rbp-88h]
+  _DWORD v40[2]; // [rsp+88h] [rbp-80h] BYREF
   const HANDLE *pAllocationList; // [rsp+90h] [rbp-78h]
-  char v41; // [rsp+98h] [rbp-70h]
-  int v42; // [rsp+99h] [rbp-6Fh]
-  __int16 v43; // [rsp+9Dh] [rbp-6Bh]
-  char v44; // [rsp+9Fh] [rbp-69h]
-  __int64 v45; // [rsp+A0h] [rbp-68h]
-  __int128 v46; // [rsp+A8h] [rbp-60h]
-  PVOID v47; // [rsp+B8h] [rbp-50h]
-  char v48; // [rsp+C0h] [rbp-48h]
-  int v49; // [rsp+C1h] [rbp-47h]
-  __int16 v50; // [rsp+C5h] [rbp-43h]
-  char v51; // [rsp+C7h] [rbp-41h]
-  _BYTE v52[8]; // [rsp+C8h] [rbp-40h] BYREF
+  char v42; // [rsp+98h] [rbp-70h]
+  int v43; // [rsp+99h] [rbp-6Fh]
+  __int16 v44; // [rsp+9Dh] [rbp-6Bh]
+  char v45; // [rsp+9Fh] [rbp-69h]
+  __int64 v46; // [rsp+A0h] [rbp-68h]
+  __int128 v47; // [rsp+A8h] [rbp-60h]
+  PVOID v48; // [rsp+B8h] [rbp-50h]
+  char v49; // [rsp+C0h] [rbp-48h]
+  int v50; // [rsp+C1h] [rbp-47h]
+  __int16 v51; // [rsp+C5h] [rbp-43h]
+  char v52; // [rsp+C7h] [rbp-41h]
+  _BYTE v53[8]; // [rsp+C8h] [rbp-40h] BYREF
   _KAPC_STATE ApcState; // [rsp+D0h] [rbp-38h] BYREF
 
   v3 = a3;
@@ -82,12 +83,12 @@ __int64 __fastcall ADAPTER_RENDER::DdiDestroyAllocation(
     return 0LL;
   }
   v6 = 0;
-  LODWORD(v37[0]) = -1;
-  v37[1] = 0LL;
+  LODWORD(v38[0]) = -1;
+  v38[1] = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
   {
-    v38 = 1;
-    LODWORD(v37[0]) = 5005;
+    v39 = 1;
+    LODWORD(v38[0]) = 5005;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, a3, 5005);
@@ -95,9 +96,9 @@ __int64 __fastcall ADAPTER_RENDER::DdiDestroyAllocation(
   }
   else
   {
-    v38 = 0;
+    v39 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)v37, 5005);
+  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)v38, 5005);
   CurrentProcess = PsGetCurrentProcess(v8, v7);
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v11 = (struct DXGPROCESS *)ProcessDxgProcess;
@@ -153,10 +154,10 @@ LABEL_7:
     {
       if ( bTracingEnabled )
       {
-        v30 = *((_DWORD *)v13 + 6);
-        if ( v30 != -1 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+        v31 = *((_DWORD *)v13 + 6);
+        if ( v31 != -1 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
         {
-          McTemplateK0q_EtwWriteTransfer(v14, &EventBlockThread, v15, v30);
+          McTemplateK0q_EtwWriteTransfer(v14, &EventBlockThread, v15, v31);
         }
       }
       ExAcquirePushLockExclusiveEx((PULONG_PTR)v13, 0);
@@ -172,26 +173,26 @@ LABEL_7:
     {
       if ( *(_DWORD *)(v16 + 288) == 1 )
       {
-        v39[1] = 0;
-        v42 = 0;
+        v40[1] = 0;
         v43 = 0;
         v44 = 0;
-        v45 = 0LL;
+        v45 = 0;
         v46 = 0LL;
-        v49 = 0;
+        v47 = 0LL;
         v50 = 0;
         v51 = 0;
+        v52 = 0;
         BackTrace = 0LL;
         RtlCaptureStackBackTrace(2u, 1u, &BackTrace, 0LL);
-        v31 = *((_QWORD *)this + 2);
-        v39[0] = a2->NumAllocations;
+        v32 = *((_QWORD *)this + 2);
+        v40[0] = a2->NumAllocations;
         pAllocationList = a2->pAllocationList;
-        v32 = *(MOCKDRIVERSTATE **)(v31 + 4728);
-        v47 = BackTrace;
-        v41 = 0;
-        DWORD2(v46) = 1;
-        v48 = 1;
-        MOCKDRIVERSTATE::ValidateMockDriverState(v32, 0, (struct _MOCKDRIVERSTATE_VALIDATE_FBR *)v39);
+        v33 = *(MOCKDRIVERSTATE **)(v32 + 4728);
+        v48 = BackTrace;
+        v42 = 0;
+        DWORD2(v47) = 1;
+        v49 = 1;
+        MOCKDRIVERSTATE::ValidateMockDriverState(v33, 0, (struct _MOCKDRIVERSTATE_VALIDATE_FBR *)v40);
       }
     }
   }
@@ -203,47 +204,51 @@ LABEL_7:
     && (DxgThread = 0LL, (int)PsTlsGetValue(g_DxgkThreadTlsId, (__int64)&DxgThread) >= 0)
     && ((v19 = DxgThread) != 0LL || (DxgThread = DxgkThreadObjectCreateDxgThread(1), (v19 = DxgThread) != 0LL)) )
   {
-    v34 = *((_DWORD *)v19 + 12);
+    v35 = *((_DWORD *)v19 + 12);
   }
   else
   {
-    v34 = 0;
+    v35 = 0;
   }
   DXGVALIDATIONPROCESSATTACH::DXGVALIDATIONPROCESSATTACH(
-    (DXGVALIDATIONPROCESSATTACH *)v52,
+    (DXGVALIDATIONPROCESSATTACH *)v53,
     *((struct DXGADAPTER **)this + 2));
   v20 = (*(int (__fastcall **)(_QWORD, const struct _DXGKARG_DESTROYALLOCATION *))(*((_QWORD *)this + 2) + 472LL))(
           *(_QWORD *)(*((_QWORD *)this + 2) + 280LL),
           a2);
-  if ( v52[0] )
+  if ( v53[0] )
   {
     KeUnstackDetachProcess(&ApcState);
   }
   if ( (_BYTE)v18 != KeGetCurrentIrql() )
   {
-    v33 = KeGetCurrentIrql();
-    WdLogSingleEntry5(0LL, 275LL, 16LL, (__int64)this, v18, v33);
+    v34 = KeGetCurrentIrql();
+    WdLogSingleEntry5(0LL, 275LL, 16LL, (__int64)this, v18, v34);
   }
-  if ( v19 && *((_DWORD *)v19 + 12) != v34 )
+  if ( v19 )
   {
-    WdLogSingleEntry5(0LL, 275LL, 38LL, *((int *)v19 + 12), v34, 0LL);
+    v21 = *((int *)v19 + 12);
+    if ( (_DWORD)v21 != v35 )
+    {
+      WdLogSingleEntry5(0LL, 275LL, 38LL, *((int *)v19 + 12), v35, 0LL);
+    }
   }
   _InterlockedDecrement((volatile signed __int32 *)(*((_QWORD *)this + 2) + 4612LL));
-  v21 = (_QWORD *)WdLogNewEntry5_WdTrace();
-  v21[3] = v20;
-  v21[4] = a2->Flags.Value;
-  v21[5] = a2->hResource;
-  v21[6] = a2->NumAllocations;
-  v22 = a2->pAllocationList;
-  if ( v22 )
+  v22 = (_QWORD *)WdLogNewEntry5_WdTrace(v21);
+  v22[3] = v20;
+  v22[4] = a2->Flags.Value;
+  v22[5] = a2->hResource;
+  v22[6] = a2->NumAllocations;
+  v23 = a2->pAllocationList;
+  if ( v23 )
   {
-    v23 = *v22;
+    v24 = *v23;
   }
   else
   {
-    v23 = 0LL;
+    v24 = 0LL;
   }
-  v21[7] = v23;
+  v22[7] = v24;
   if ( (_DWORD)v20 )
   {
     WdLogSingleEntry1(2LL, v20);
@@ -265,12 +270,12 @@ LABEL_7:
     ExReleasePushLockExclusiveEx((PULONG_PTR)v13, 0);
     KeLeaveCriticalRegion();
   }
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)v37);
-  if ( v38 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)v38);
+  if ( v39 )
   {
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v24, &EventProfilerExit, v25, v37[0]);
+      McTemplateK0q_EtwWriteTransfer(v25, &EventProfilerExit, v26, v38[0]);
     }
   }
   return (unsigned int)v20;

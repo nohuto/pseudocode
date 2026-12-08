@@ -611,7 +611,7 @@ LABEL_131:
     v56 = (volatile signed __int32 *)(v2 + 260);
     _InterlockedDecrement((volatile signed __int32 *)(v2 + 260));
     v53 = *(_QWORD *)v61;
-    NtfsReleaseVcbCheckDelete(*(PVOID *)v61);
+    NtfsReleaseVcbCheckDelete(*(_LIST_ENTRY **)v61, (_ERESOURCE *)v2);
   }
   else
   {
@@ -630,7 +630,7 @@ LABEL_131:
     _InterlockedDecrement(v55);
     _InterlockedDecrement(v56);
     v53 = *(_QWORD *)v61;
-    NtfsReleaseVcbCheckDelete(*(PVOID *)v61);
+    NtfsReleaseVcbCheckDelete(*(_LIST_ENTRY **)v61, (_ERESOURCE *)v2);
   }
   *(_DWORD *)(v53 + 12) &= ~0x10000u;
   NtfsCleanupIrpContext(v53, 0);

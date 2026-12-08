@@ -23,12 +23,12 @@
 
 unsigned __int64 __fastcall MiObtainSystemCacheView(_BYTE *p3)
 {
-  char *v1; // rsi
+  _BYTE *v1; // rsi
   unsigned __int64 v2; // r15
   int v4; // edi
   unsigned __int8 CurrentIrql; // dl
   _QWORD *v6; // rdx
-  __int64 *v7; // rbx
+  _QWORD *v7; // rbx
   __int64 v8; // rax
   __int64 v9; // rdx
   unsigned __int64 v10; // rsi
@@ -92,12 +92,12 @@ unsigned __int64 __fastcall MiObtainSystemCacheView(_BYTE *p3)
     v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)qword_140C67170, (__int64)&LockHandle);
     if ( v6 )
     {
-      KxWaitForLockOwnerShip((__int64)&LockHandle, v6);
+      KxWaitForLockOwnerShip(&LockHandle, v6);
     }
   }
   if ( !p3[17052] )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -126,9 +126,9 @@ unsigned __int64 __fastcall MiObtainSystemCacheView(_BYTE *p3)
   MiRebalanceSystemCacheFreedViews((__int64)p3, KiTbFlushTimeStamp, 0);
   if ( *((_QWORD *)v1 + 2) )
   {
-    v7 = *(__int64 **)v1;
+    v7 = *(_QWORD **)v1;
     v8 = **(_QWORD **)v1;
-    if ( *(char **)(*(_QWORD *)v1 + 8LL) != v1 || *(__int64 **)(v8 + 8) != v7 )
+    if ( *(_BYTE **)(*(_QWORD *)v1 + 8LL) != v1 || *(_QWORD **)(v8 + 8) != v7 )
     {
       __fastfail(3u);
     }
@@ -141,7 +141,7 @@ unsigned __int64 __fastcall MiObtainSystemCacheView(_BYTE *p3)
     --*((_QWORD *)v1 + 2);
 LABEL_10:
     MiGetSystemCacheRegionsToFree((__int64)p3, v32);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v10 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -167,7 +167,7 @@ LABEL_10:
     }
     goto LABEL_12;
   }
-  v7 = (__int64 *)MiConsumeSystemCachePde(p3);
+  v7 = MiConsumeSystemCachePde(p3);
   if ( v7 )
   {
     goto LABEL_10;
@@ -177,7 +177,7 @@ LABEL_10:
   {
     goto LABEL_10;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v14 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

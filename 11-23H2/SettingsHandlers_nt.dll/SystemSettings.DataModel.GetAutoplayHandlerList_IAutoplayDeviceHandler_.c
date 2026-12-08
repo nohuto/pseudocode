@@ -16,35 +16,35 @@
 __int64 __fastcall SystemSettings::DataModel::GetAutoplayHandlerList<IAutoplayDeviceHandler>(__int64 a1, __int64 *a2)
 {
   void *v4; // rax
-  __int64 v5; // rbx
+  void *v5; // rbx
   int v6; // ebx
   __int64 (__fastcall *v7)(__int64, __int64 *); // rbx
   unsigned int i; // esi
   __int64 v9; // rbx
   int (__fastcall *v10)(__int64, _QWORD, SystemSettings::DataModel **); // rdi
   struct IInspectable **v11; // r8
-  __int64 v12; // rax
+  PVOID Ptr; // rax
   SystemSettings::DataModel *v14[2]; // [rsp+20h] [rbp-10h] BYREF
-  __int64 v15; // [rsp+68h] [rbp+38h] BYREF
+  RTL_SRWLOCK v15; // [rsp+68h] [rbp+38h] BYREF
   __int64 v16; // [rsp+70h] [rbp+40h] BYREF
   __int64 v17; // [rsp+78h] [rbp+48h] BYREF
 
   *a2 = 0LL;
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v15);
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   v4 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v17 = (__int64)v4;
   v5 = 0LL;
   if ( v4 )
   {
-    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v5 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
     v17 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v17);
   if ( v5 )
   {
-    v15 = v5;
+    v15.Ptr = v5;
     v6 = 0;
   }
   else
@@ -74,16 +74,16 @@ __int64 __fastcall SystemSettings::DataModel::GetAutoplayHandlerList<IAutoplayDe
         if ( (int)SystemSettings::DataModel::GetAutoplayHandlerId(v14[0], (struct IInspectable **)&v17, v11) >= 0 )
         {
           Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            v15,
+            (__int64)v15.Ptr,
             0,
             v17,
             1);
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
       }
-      v12 = v15;
-      v15 = 0LL;
-      *a2 = v12;
+      Ptr = v15.Ptr;
+      v15.Ptr = 0LL;
+      *a2 = (__int64)Ptr;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v14);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
       v6 = 0;

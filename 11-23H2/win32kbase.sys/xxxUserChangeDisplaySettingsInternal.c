@@ -57,13 +57,13 @@ __int64 __fastcall xxxUserChangeDisplaySettingsInternal(
   _DWORD *v29; // rax
   int v30; // r15d
   char v31; // dl
-  int v32; // ebx
+  _BOOL8 v32; // rbx
   int v33; // r13d
   enum _MODE v34; // r12d
   __int64 v35; // rdx
   ULONG TimeIncrement; // eax
   int v37; // r8d
-  const UNICODE_STRING *v38; // r14
+  struct _UNICODE_STRING *v38; // r14
   __int64 v39; // rdi
   HSEMAPHORE v40; // r9
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v41; // rdi
@@ -77,7 +77,7 @@ __int64 __fastcall xxxUserChangeDisplaySettingsInternal(
   int v50; // [rsp+8Ch] [rbp-4Dh]
   int v51; // [rsp+90h] [rbp-49h]
   int v52; // [rsp+94h] [rbp-45h] BYREF
-  int v53; // [rsp+98h] [rbp-41h]
+  BOOL v53; // [rsp+98h] [rbp-41h]
   int v54; // [rsp+9Ch] [rbp-3Dh]
   int v55; // [rsp+A0h] [rbp-39h]
   char *v56; // [rsp+A8h] [rbp-31h] BYREF
@@ -450,7 +450,7 @@ LABEL_156:
   v11 = (WPP_TRACE_CONTROL_BLOCK *)((char *)DispBroker::DispBrokerClient::s_pSessionBroker + 4);
   v32 = (a4 & 0x10000002) == 0;
   v33 = a4 & 0x80;
-  v53 = v32;
+  v53 = (a4 & 0x10000002) == 0;
   if ( !v31 )
   {
     v11 = (WPP_TRACE_CONTROL_BLOCK *)DispBroker::DispBrokerClient::s_pSessionBroker;
@@ -649,7 +649,7 @@ LABEL_226:
   }
   if ( !v52 )
   {
-    v32 = v53;
+    LODWORD(v32) = v53;
     goto LABEL_171;
   }
   TimeIncrement = KeQueryTimeIncrement();

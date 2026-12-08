@@ -17,7 +17,7 @@ __int64 __fastcall CMockHistoryProvider::SetResults(
   _QWORD *v6; // rdx
   __int64 v7; // rcx
   int v8; // esi
-  const WCHAR *v9; // r8
+  const unsigned __int16 *v9; // r8
   unsigned __int64 v10; // r9
   __int64 v11; // rdx
   int v13; // [rsp+20h] [rbp-28h]

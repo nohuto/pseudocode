@@ -35,85 +35,86 @@ __int64 __fastcall CEnumTask::RemoveDuplicateItems(
         struct IItemStore *a3,
         HDSA *a4,
         float *a5,
-        __int64 a6)
+        __int64 a6,
+        __int64 a7)
 {
-  struct IItemStore *v6; // r12
-  IShellFolder *v7; // r15
-  __int64 *v8; // r13
-  int v9; // r14d
+  struct IItemStore *v7; // r12
+  IShellFolder *v8; // r15
+  __int64 *v9; // r13
+  int v10; // r14d
   __int64 result; // rax
-  int v11; // edi
-  DWORD v12; // edi
-  int v13; // edx
+  int v12; // edi
+  DWORD v13; // edi
+  int v14; // edx
   struct tagITEMKEY *ItemPtr; // rsi
   int BooleanProperty; // eax
-  void **v16; // rax
-  const char *v17; // r9
-  _WORD *v18; // rdx
-  __int64 v19; // rax
-  struct tagITEMKEY *v20; // rax
-  struct tagITEMKEY *v21; // r13
-  __int16 v22; // cx
-  __int64 v23; // rax
-  float *v24; // r13
-  _QWORD *v25; // rax
+  void **v17; // rax
+  const char *v18; // r9
+  _WORD *v19; // rdx
+  __int64 v20; // rax
+  struct tagITEMKEY *v21; // rax
+  struct tagITEMKEY *v22; // r13
+  __int16 v23; // cx
+  __int64 v24; // rax
+  float *v25; // r13
   _QWORD *v26; // rax
-  __int64 v27; // r13
-  const char *v28; // r9
-  bool v29[4]; // [rsp+40h] [rbp-128h] BYREF
-  int v30; // [rsp+44h] [rbp-124h]
-  __int64 v31; // [rsp+48h] [rbp-120h]
-  int v32[2]; // [rsp+50h] [rbp-118h]
-  HDSA *v33; // [rsp+58h] [rbp-110h]
-  struct tagITEMKEY *v34; // [rsp+60h] [rbp-108h]
-  float *v35; // [rsp+70h] [rbp-F8h]
-  HDSA *v36; // [rsp+80h] [rbp-E8h]
-  IShellFolder *v37; // [rsp+88h] [rbp-E0h]
-  struct IItemStore *v38; // [rsp+90h] [rbp-D8h]
-  _OWORD v39[2]; // [rsp+98h] [rbp-D0h] BYREF
-  DWORD v40; // [rsp+B8h] [rbp-B0h]
-  struct tagITEMKEY *v41; // [rsp+C0h] [rbp-A8h]
-  DWORD v42; // [rsp+C8h] [rbp-A0h] BYREF
-  const wchar_t *v43; // [rsp+D0h] [rbp-98h]
-  _QWORD v44[4]; // [rsp+D8h] [rbp-90h] BYREF
-  char v45[16]; // [rsp+F8h] [rbp-70h] BYREF
-  DWORD v46; // [rsp+108h] [rbp-60h]
-  _WORD *v47; // [rsp+110h] [rbp-58h] BYREF
-  __int64 v48; // [rsp+118h] [rbp-50h] BYREF
+  _QWORD *v27; // rax
+  __int64 v28; // r13
+  const char *v29; // r9
+  bool v30[4]; // [rsp+40h] [rbp-128h] BYREF
+  int v31; // [rsp+44h] [rbp-124h]
+  __int64 v32; // [rsp+48h] [rbp-120h]
+  int v33[2]; // [rsp+50h] [rbp-118h]
+  HDSA *v34; // [rsp+58h] [rbp-110h]
+  struct tagITEMKEY *v35; // [rsp+60h] [rbp-108h]
+  float *v36; // [rsp+70h] [rbp-F8h]
+  HDSA *v37; // [rsp+80h] [rbp-E8h]
+  IShellFolder *v38; // [rsp+88h] [rbp-E0h]
+  struct IItemStore *v39; // [rsp+90h] [rbp-D8h]
+  _OWORD v40[2]; // [rsp+98h] [rbp-D0h] BYREF
+  DWORD v41; // [rsp+B8h] [rbp-B0h]
+  struct tagITEMKEY *v42; // [rsp+C0h] [rbp-A8h]
+  DWORD v43; // [rsp+C8h] [rbp-A0h] BYREF
+  const wchar_t *v44; // [rsp+D0h] [rbp-98h]
+  _QWORD v45[4]; // [rsp+D8h] [rbp-90h] BYREF
+  char v46[16]; // [rsp+F8h] [rbp-70h] BYREF
+  DWORD v47; // [rsp+108h] [rbp-60h]
+  _WORD *v48; // [rsp+110h] [rbp-58h] BYREF
+  __int64 v49; // [rsp+118h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+0h]
 
-  v33 = a4;
-  v6 = a3;
-  v7 = a2;
-  v37 = a2;
-  v38 = a3;
-  v36 = a4;
-  v35 = a5;
-  v8 = (__int64 *)a6;
-  v31 = a6;
-  v9 = 0;
-  v30 = 0;
+  v34 = a4;
+  v7 = a3;
+  v8 = a2;
+  v38 = a2;
+  v39 = a3;
+  v37 = a4;
+  v36 = a5;
+  v9 = (__int64 *)a6;
+  v32 = a6;
+  v10 = 0;
+  v31 = 0;
   result = 0LL;
   if ( *a4 )
   {
-    v11 = *(_DWORD *)*a4;
+    v12 = *(_DWORD *)*a4;
   }
   else
   {
-    v11 = 0;
+    v12 = 0;
   }
-  v12 = v11 - 1;
-  v46 = v12;
-  v13 = v12;
-  while ( v13 >= 0 && (int)result >= 0 )
+  v13 = v12 - 1;
+  v47 = v13;
+  v14 = v13;
+  while ( v14 >= 0 && (int)result >= 0 )
   {
-    ItemPtr = (struct tagITEMKEY *)DSA_GetItemPtr(*a4, v12);
-    v41 = ItemPtr;
-    v47 = 0LL;
-    if ( !IsFolder(v6, ItemPtr, v7) )
+    ItemPtr = (struct tagITEMKEY *)DSA_GetItemPtr(*a4, v13);
+    v42 = ItemPtr;
+    v48 = 0LL;
+    if ( !IsFolder(v7, ItemPtr, v8) )
     {
-      v29[0] = 0;
-      BooleanProperty = GetBooleanProperty(v6, ItemPtr, v7, &PKEY_Home_Recommended, v29);
+      v30[0] = 0;
+      BooleanProperty = GetBooleanProperty(v7, ItemPtr, v8, &PKEY_Home_Recommended, v30);
       if ( BooleanProperty < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -122,33 +123,33 @@ __int64 __fastcall CEnumTask::RemoveDuplicateItems(
           (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
           (const char *)(unsigned int)BooleanProperty);
       }
-      if ( !v29[0] )
+      if ( !v30[0] )
       {
-        v16 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v47);
-        if ( (int)GetStringProperty(v6, ItemPtr, v7, &PKEY_StorageProviderFileIdentifier, (unsigned __int16 **)v16) >= 0 )
+        v17 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v48);
+        if ( (int)GetStringProperty(v7, ItemPtr, v8, &PKEY_StorageProviderFileIdentifier, (unsigned __int16 **)v17) >= 0 )
         {
-          v18 = v47;
-          v19 = -1LL;
+          v19 = v48;
+          v20 = -1LL;
           do
           {
-            ++v19;
+            ++v20;
           }
-          while ( v47[v19] );
-          v20 = (struct tagITEMKEY *)&v47[v19];
-          v34 = v20;
-          v21 = (struct tagITEMKEY *)v47;
-          *(_QWORD *)v32 = v47;
+          while ( v48[v20] );
+          v21 = (struct tagITEMKEY *)&v48[v20];
+          v35 = v21;
+          v22 = (struct tagITEMKEY *)v48;
+          *(_QWORD *)v33 = v48;
           try
           {
-            while ( v21 != v20 )
+            while ( v22 != v21 )
             {
-              v22 = _o_towlower(*(unsigned __int16 *)v21);
-              v23 = *(_QWORD *)v32;
-              **(_WORD **)v32 = v22;
-              v21 = (struct tagITEMKEY *)((char *)v21 + 2);
-              *(_QWORD *)v32 = v23 + 2;
-              v18 = v47;
-              v20 = v34;
+              v23 = _o_towlower(*(unsigned __int16 *)v22);
+              v24 = *(_QWORD *)v33;
+              **(_WORD **)v33 = v23;
+              v22 = (struct tagITEMKEY *)((char *)v22 + 2);
+              *(_QWORD *)v33 = v24 + 2;
+              v19 = v48;
+              v21 = v35;
             }
           }
           catch ( ... )
@@ -157,55 +158,55 @@ __int64 __fastcall CEnumTask::RemoveDuplicateItems(
               retaddr,
               (void *)0x53C,
               (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
-              v17);
-            v12 = v46;
-            ItemPtr = v41;
-            v18 = v47;
-            v9 = v30;
-            v33 = v36;
-            v7 = v37;
-            v6 = v38;
+              v18);
+            v13 = v47;
+            ItemPtr = v42;
+            v19 = v48;
+            v10 = v31;
+            v34 = v37;
+            v8 = v38;
+            v7 = v39;
           }
-          v24 = v35;
-          v25 = std::wstring::wstring(v44, v18);
+          v25 = v36;
+          v26 = std::wstring::wstring(v45, v19);
           std::_Hash<std::_Umap_traits<std::wstring,int,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,int>>,0>>::find<void>(
-            v24,
-            &v48,
-            (__int64)v25);
-          std::wstring::_Tidy_deallocate((__int64)v44);
-          if ( v48 == *((_QWORD *)v24 + 1) )
+            v25,
+            &v49,
+            (__int64)v26);
+          std::wstring::_Tidy_deallocate((__int64)v45);
+          if ( v49 == *((_QWORD *)v25 + 1) )
           {
-            v26 = std::wstring::wstring(v44, v47);
-            v39[0] = *(_OWORD *)v26;
-            v39[1] = *((_OWORD *)v26 + 1);
-            v26[2] = 0LL;
-            v26[3] = 7LL;
-            *(_WORD *)v26 = 0;
-            v40 = v12;
+            v27 = std::wstring::wstring(v45, v48);
+            v40[0] = *(_OWORD *)v27;
+            v40[1] = *((_OWORD *)v27 + 1);
+            v27[2] = 0LL;
+            v27[3] = 7LL;
+            *(_WORD *)v27 = 0;
+            v41 = v13;
             std::_Hash<std::_Umap_traits<std::wstring,int,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,int>>,0>>::emplace<std::pair<std::wstring,int>>(
-              v24,
-              (__int64)v45,
-              (const unsigned __int8 *)v39);
-            std::wstring::_Tidy_deallocate((__int64)v39);
-            std::wstring::_Tidy_deallocate((__int64)v44);
+              v25,
+              (__int64)v46,
+              (const unsigned __int8 *)v40);
+            std::wstring::_Tidy_deallocate((__int64)v40);
+            std::wstring::_Tidy_deallocate((__int64)v45);
 LABEL_27:
-            v8 = (__int64 *)v31;
+            v9 = (__int64 *)v32;
             goto LABEL_29;
           }
-          v27 = v48 + 16;
-          v32[0] = *(_DWORD *)(v48 + 48);
-          v34 = (struct tagITEMKEY *)DSA_GetItemPtr(*v33, v32[0]);
-          if ( !(unsigned int)CompareItems(v7, v6, ItemPtr, v34) )
+          v28 = v49 + 16;
+          v33[0] = *(_DWORD *)(v49 + 48);
+          v35 = (struct tagITEMKEY *)DSA_GetItemPtr(*v34, v33[0]);
+          if ( !(unsigned int)CompareItems(v8, v7, ItemPtr, v35) )
           {
-            v8 = (__int64 *)v31;
+            v9 = (__int64 *)v32;
             goto LABEL_29;
           }
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_FE_SharedBackend>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FE_SharedBackend>::GetImpl'::`2'::impl) )
           {
             try
             {
-              v8 = (__int64 *)v31;
-              RemoveDuplicateIfNecessary(v7, v6, v12, (struct _tagpropertykey *)ItemPtr, v32[0], v34, (__int64 *)v31);
+              v9 = (__int64 *)v32;
+              RemoveDuplicateIfNecessary(v8, v7, v13, (struct _tagpropertykey *)ItemPtr, v33[0], v35, (__int64 *)v32);
             }
             catch ( ... )
             {
@@ -213,56 +214,56 @@ LABEL_27:
                 retaddr,
                 (void *)0x54F,
                 (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
-                v28);
-              v12 = v46;
-              v9 = v30;
-              v33 = v36;
-              v7 = v37;
-              v8 = (__int64 *)v31;
-              v6 = v38;
+                v29);
+              v13 = v47;
+              v10 = v31;
+              v34 = v37;
+              v8 = v38;
+              v9 = (__int64 *)v32;
+              v7 = v39;
             }
           }
           else
           {
-            if ( ShouldRemoveLocalItem(v7, v6, ItemPtr, (struct _tagpropertykey *)v34) )
+            if ( ShouldRemoveLocalItem(v8, v7, ItemPtr, (struct _tagpropertykey *)v35) )
             {
-              LODWORD(v39[0]) = v32[0];
-              std::wstring::wstring((_QWORD *)v39 + 1, v27);
-              v9 |= 1u;
-              v30 = v9;
+              LODWORD(v40[0]) = v33[0];
+              std::wstring::wstring((_QWORD *)v40 + 1, v28);
+              v10 |= 1u;
+              v31 = v10;
               std::vector<std::pair<int,std::wstring>>::emplace_back<std::pair<int,std::wstring>>(
-                (__int64 *)v31,
-                (__int64)v39);
-              std::wstring::_Tidy_deallocate((__int64)v39 + 8);
-              *(_DWORD *)(v27 + 32) = v12;
+                (__int64 *)v32,
+                (__int64)v40);
+              std::wstring::_Tidy_deallocate((__int64)v40 + 8);
+              *(_DWORD *)(v28 + 32) = v13;
               goto LABEL_27;
             }
-            LODWORD(v39[0]) = v12;
-            std::wstring::wstring((_QWORD *)v39 + 1, v27);
-            v9 |= 2u;
-            v30 = v9;
-            v8 = (__int64 *)v31;
+            LODWORD(v40[0]) = v13;
+            std::wstring::wstring((_QWORD *)v40 + 1, v28);
+            v10 |= 2u;
+            v31 = v10;
+            v9 = (__int64 *)v32;
             std::vector<std::pair<int,std::wstring>>::emplace_back<std::pair<int,std::wstring>>(
-              (__int64 *)v31,
-              (__int64)v39);
-            std::wstring::_Tidy_deallocate((__int64)v39 + 8);
+              (__int64 *)v32,
+              (__int64)v40);
+            std::wstring::_Tidy_deallocate((__int64)v40 + 8);
           }
         }
-        else if ( IsGraphFile(v6, ItemPtr, v7, (const struct _tagpropertykey *)v17) || IsOneDriveFile(v6, ItemPtr, v7) )
+        else if ( IsGraphFile(v7, ItemPtr, v8, (const struct _tagpropertykey *)v18) || IsOneDriveFile(v7, ItemPtr, v8) )
         {
-          v42 = v12;
-          v43 = L"unused";
+          v43 = v13;
+          v44 = L"unused";
           std::vector<std::pair<int,std::wstring>>::emplace_back<std::pair<int,unsigned short const *>>(
-            v8,
-            (__int64)&v42);
+            v9,
+            (__int64)&v43);
         }
       }
     }
 LABEL_29:
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v47);
-    v46 = --v12;
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v48);
+    v47 = --v13;
     result = CEnumTask::_ShouldQuit(a1);
-    a4 = v33;
+    a4 = v34;
   }
   return result;
 }

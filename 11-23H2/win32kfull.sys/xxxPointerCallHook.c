@@ -22,24 +22,27 @@ __int64 __fastcall xxxPointerCallHook(int a1, unsigned __int64 a2, __int64 a3, i
   _LIST_ENTRY *ThreadPointerData; // rbp
   unsigned int *v11; // r14
   struct _LIST_ENTRY *v12; // r15
-  __int64 v13; // rax
-  unsigned int *v14; // rcx
-  __int64 *v15; // r8
-  void **v16; // rdx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  __int64 v16; // rax
+  unsigned int *v17; // rcx
+  __int64 *v18; // r8
+  void **v19; // rdx
   struct tagHOOK *Valid; // rax
-  __int128 v19; // xmm1
-  __int128 v20; // xmm0
-  __int128 v21; // [rsp+30h] [rbp-68h] BYREF
-  __int128 v22; // [rsp+40h] [rbp-58h]
-  __int128 v23; // [rsp+50h] [rbp-48h]
-  int v25; // [rsp+B8h] [rbp+20h] BYREF
+  __int128 v22; // xmm1
+  __int128 v23; // xmm0
+  __int128 v24; // [rsp+30h] [rbp-68h] BYREF
+  __int128 v25; // [rsp+40h] [rbp-58h]
+  __int128 v26; // [rsp+50h] [rbp-48h]
+  int v28; // [rsp+B8h] [rbp+20h] BYREF
 
   v5 = a5;
-  v25 = 0;
-  v21 = 0LL;
+  v28 = 0;
+  v24 = 0LL;
   v7 = (__int128 *)a3;
-  v22 = 0LL;
-  v23 = 0LL;
+  v25 = 0LL;
+  v26 = 0LL;
   v9 = (__int16 *)(a3 + 16);
   ThreadPointerData = 0LL;
   v11 = (unsigned int *)(a3 + 8);
@@ -71,12 +74,12 @@ __int64 __fastcall xxxPointerCallHook(int a1, unsigned __int64 a2, __int64 a3, i
   }
   if ( ThreadPointerData )
   {
-    v13 = SGDGetUserSessionState();
+    v16 = SGDGetUserSessionState(v14, v13, v15);
     if ( !(unsigned int)CTouchProcessor::IsPointerMsgRedirected(
-                          *(_QWORD *)(v13 + 3432),
+                          *(_QWORD *)(v16 + 3432),
                           (__int64)ThreadPointerData,
-                          (__int64)&v25)
-      || v25 )
+                          (__int64)&v28)
+      || v28 )
     {
       if ( a4 == 3 )
       {
@@ -84,27 +87,27 @@ __int64 __fastcall xxxPointerCallHook(int a1, unsigned __int64 a2, __int64 a3, i
         {
           return v5;
         }
-        v19 = v7[1];
-        v21 = *v7;
-        v20 = v7[2];
-        v7 = &v21;
-        v22 = v19;
-        v23 = v20;
+        v22 = v7[1];
+        v24 = *v7;
+        v23 = v7[2];
+        v7 = &v24;
+        v25 = v22;
+        v26 = v23;
         goto LABEL_18;
       }
       if ( a4 == 4 )
       {
-        v15 = (__int64 *)v7;
-        v16 = (void **)v7 + 1;
-        v14 = (unsigned int *)(v7 + 1);
+        v18 = (__int64 *)v7;
+        v19 = (void **)v7 + 1;
+        v17 = (unsigned int *)(v7 + 1);
       }
       else
       {
-        v14 = (unsigned int *)v7 + 6;
-        v15 = (__int64 *)v7 + 1;
-        v16 = (void **)(v7 + 1);
+        v17 = (unsigned int *)v7 + 6;
+        v18 = (__int64 *)v7 + 1;
+        v19 = (void **)(v7 + 1);
       }
-      if ( (unsigned int)PrepareSentPointerMessageForClient(v14, v16, v15, 1) )
+      if ( (unsigned int)PrepareSentPointerMessageForClient(v17, v19, v18, 1) )
       {
 LABEL_18:
         Valid = (struct tagHOOK *)PhkFirstValid((__int64)v12, a4);

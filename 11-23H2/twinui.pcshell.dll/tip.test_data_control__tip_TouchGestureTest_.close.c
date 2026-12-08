@@ -24,6 +24,6 @@ void __fastcall tip::test_data_control<_tip_TouchGestureTest>::close(__int64 *a1
   if ( v2 )
   {
     tip::details::test_common_data<1>::end_update(v2 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a1);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a1);
   }
 }

@@ -351,7 +351,7 @@ LABEL_33:
     {
       goto LABEL_33;
     }
-    NtfsRepairGetVolumeId(0LL, v3, 1, (__int64)&UnicodeString, &v37);
+    NtfsRepairGetVolumeId(0LL, v3, 1, &UnicodeString, &v37);
     if ( a1 )
     {
       LOWORD(SourceStringa) = 255;

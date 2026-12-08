@@ -113,7 +113,7 @@ KIRQL __stdcall KeAcquireQueuedSpinLock(KSPIN_LOCK_QUEUE_NUMBER Number)
   }
   v3 = (char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 16 * Number;
   v4 = (volatile __int64 *)*((_QWORD *)v3 + 1);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v5 = (_QWORD *)_InterlockedExchange64(v4, (__int64)v3);
     if ( v5 )

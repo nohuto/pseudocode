@@ -13,22 +13,22 @@
 __int64 __fastcall xxxSendGDIScaledDpiChangedMessage(__int64 a1, __int64 a2)
 {
   __int64 result; // rax
-  struct tagWND *v3; // rbx
+  __int64 v3; // rbx
   __int64 v4; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+50h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
 
   LOBYTE(a2) = 1;
   result = HMValidateHandleNoSecure(a1, a2);
-  v3 = (struct tagWND *)result;
+  v3 = result;
   if ( result )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, result);
-    if ( (*((_DWORD *)v3 + 95) & 0x100000) != 0 )
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, result);
+    if ( (*(_DWORD *)(v3 + 380) & 0x100000) != 0 )
     {
-      xxxSendTransformableMessageTimeout(v3, 0x2E5u, 0, 0, 0LL, 1, 1);
+      xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)v3, 741LL, 0LL, 0LL, 0, 0, 0LL, 1u, 1);
     }
-    xxxSetWindowPos(v3, 0, 0, 32823);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v4);
+    xxxSetWindowPos((struct tagWND *)v3, 0LL, 0, 0, 0, 0, 32823);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v4);
     return 1LL;
   }
   return result;

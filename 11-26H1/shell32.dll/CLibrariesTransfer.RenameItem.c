@@ -25,10 +25,10 @@ __int64 __fastcall CLibrariesTransfer::RenameItem(
   const struct _GUID *v13; // r9
   struct IShellItem *v15; // [rsp+30h] [rbp-D0h] BYREF
   struct IShellItem *v16; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v17; // [rsp+40h] [rbp-C0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+40h] [rbp-C0h] BYREF
   WCHAR pszPath[264]; // [rsp+50h] [rbp-B0h] BYREF
 
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   *a5 = 0LL;
   Related = GetRelatedItem<IIdentityName>(
               (__int64)a2,
@@ -47,9 +47,9 @@ __int64 __fastcall CLibrariesTransfer::RenameItem(
       {
         v10 = *((_QWORD *)this + 2);
         v16 = 0LL;
-        Related = (*(__int64 (__fastcall **)(__int64, __int64, WCHAR *, _QWORD, struct IShellItem **))(*(_QWORD *)v10 + 80LL))(
+        Related = (*(__int64 (__fastcall **)(__int64, ULONGLONG, WCHAR *, _QWORD, struct IShellItem **))(*(_QWORD *)v10 + 80LL))(
                     v10,
-                    v17,
+                    v17.Ptr,
                     pszPath,
                     a4,
                     &v16);
@@ -67,7 +67,7 @@ __int64 __fastcall CLibrariesTransfer::RenameItem(
         }
       }
     }
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v17 + 16LL))(v17);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v17.Ptr + 16LL))(v17.Ptr);
   }
   return (unsigned int)Related;
 }

@@ -8,9 +8,9 @@
  *     ?Lock@?$CComCritSecLock@VCComCriticalSection@ATL@@@ATL@@QEAAJXZ
  */
 
-__int16 *__fastcall ATL::CAtlBaseModule::GetHInstanceAt(ATL::CAtlBaseModule *this, int a2)
+IMAGE_DOS_HEADER *__fastcall ATL::CAtlBaseModule::GetHInstanceAt(ATL::CAtlBaseModule *this, int a2)
 {
-  __int16 *v3; // rbx
+  IMAGE_DOS_HEADER *v3; // rbx
   _RTL_CRITICAL_SECTION *v5; // [rsp+20h] [rbp-18h] BYREF
   char v6; // [rsp+28h] [rbp-10h]
 
@@ -29,9 +29,9 @@ __int16 *__fastcall ATL::CAtlBaseModule::GetHInstanceAt(ATL::CAtlBaseModule *thi
     }
     else
     {
-      v3 = *(__int16 **)ATL::CSimpleArray<HINSTANCE__ *,ATL::CSimpleArrayEqualHelper<HINSTANCE__ *>>::operator[](
-                          (__int64)&qword_180419F40,
-                          a2);
+      v3 = *(IMAGE_DOS_HEADER **)ATL::CSimpleArray<HINSTANCE__ *,ATL::CSimpleArrayEqualHelper<HINSTANCE__ *>>::operator[](
+                                   (__int64)&qword_180419F40,
+                                   a2);
     }
     ATL::CComCritSecLock<ATL::CComCriticalSection>::~CComCritSecLock<ATL::CComCriticalSection>((__int64)&v5);
     return v3;

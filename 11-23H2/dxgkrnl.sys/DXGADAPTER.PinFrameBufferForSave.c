@@ -97,7 +97,7 @@ LABEL_3:
       v6 = 1;
       PhysicalObjectForExistingMdl = SysMmCreatePhysicalObjectForExistingMdl(
                                        *((struct SYSMM_ADAPTER **)this + 28),
-                                       (__int64)v11,
+                                       v11,
                                        (__int64)this,
                                        8,
                                        (ULONG_PTR **)&v23,

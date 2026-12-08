@@ -41,7 +41,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 v17; // r8
   __int64 v18; // r9
   int v19; // eax
-  __int64 *v20; // rax
+  struct IUnknown *v20; // rax
   __int64 v21; // rax
   HRESULT (__cdecl *v22)(IServiceProvider *, const GUID *const, const IID *const, void **); // r12
   __int64 *v23; // rbx
@@ -161,9 +161,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     if ( !*((_QWORD *)v4 + 49) )
     {
       v41 = 0LL;
-      v20 = (__int64 *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
-                         (winrt::Windows::Internal::Tiles::TileStore *)&v42,
-                         (const struct winrt::Windows::System::User *)&v41);
+      v20 = (struct IUnknown *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
+                                 (winrt::Windows::Internal::Tiles::TileStore *)&v42,
+                                 (const struct winrt::Windows::System::User *)&v41);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 48, v20);
       if ( v42 )
       {
@@ -244,7 +244,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
             (__int64 *)&v41,
             (__int64)a2,
             a3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 12, v28);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 12, (struct IUnknown *)v28);
     if ( v41 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v41);
@@ -257,7 +257,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x4F,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v29);
     v30 = (char *)this + 825;
     v4 = this;

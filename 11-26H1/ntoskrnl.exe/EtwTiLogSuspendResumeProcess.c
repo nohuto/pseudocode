@@ -14,12 +14,12 @@
  *     EtwWrite
  */
 
-void __fastcall EtwTiLogSuspendResumeProcess(int a1, __int64 a2, __int64 a3, int a4)
+void __fastcall EtwTiLogSuspendResumeProcess(int a1, struct _KTHREAD *a2, __int64 a3, int a4)
 {
   int v7; // ebx
   int v8; // ebx
   __int64 *v9; // rbx
-  __int64 v10; // rsi
+  _KPROCESS *Process; // rsi
   int v11; // eax
   int v12; // eax
   int v13; // r10d
@@ -66,13 +66,13 @@ void __fastcall EtwTiLogSuspendResumeProcess(int a1, __int64 a2, __int64 a3, int
         {
           v9 = THREATINT_SUSPEND_PROCESS;
         }
-        v10 = *(_QWORD *)(a2 + 544);
+        Process = a2->Process;
         if ( EtwEventEnabled(EtwThreatIntProvRegHandle, (PCEVENT_DESCRIPTOR)v9) )
         {
           *(_QWORD *)&UserData.Size = 4LL;
           UserData.Ptr = (ULONGLONG)&v20;
-          v11 = EtwpTiFillProcessIdentity(v19, v10, &v16);
-          v12 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v11 + 1), a2);
+          v11 = EtwpTiFillProcessIdentity(v19, (__int64)Process, &v16);
+          v12 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v11 + 1), (__int64)a2);
           v14 = EtwpTiFillProcessIdentity(&UserData.Ptr + 2 * (unsigned int)(v12 + v13 + 1), a3, &v17);
           EtwWrite(EtwThreatIntProvRegHandle, (PCEVENT_DESCRIPTOR)v9, 0LL, v14 + v15 + 1, &UserData);
         }

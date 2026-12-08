@@ -80,7 +80,7 @@ void PsUnregisterSiloMonitor(PSILO_MONITOR Monitor)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PspSiloMonitorLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspSiloMonitorLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspSiloMonitorLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspSiloMonitorLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

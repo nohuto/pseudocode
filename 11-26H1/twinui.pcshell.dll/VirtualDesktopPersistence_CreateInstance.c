@@ -20,7 +20,7 @@ __int64 __fastcall VirtualDesktopPersistence_CreateInstance(
   int v4; // eax
   int v5; // ebx
   volatile int *v6; // rdx
-  VirtualDesktopPersistence *v7; // rcx
+  struct _GUID *v7; // rcx
   const struct _GUID *v8; // rcx
   VirtualDesktopPersistence *v9; // rcx
   VirtualDesktopPersistence *v10; // rcx
@@ -74,12 +74,12 @@ __int64 __fastcall VirtualDesktopPersistence_CreateInstance(
       317LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktoppersistence.cpp",
       (const char *)(unsigned int)v4);
-    v7 = v14;
+    v7 = (struct _GUID *)v14;
     if ( v14 )
     {
       v14 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IVirtualDesktopPersistence>::Release(
-        (__int64)v7,
+        v7,
         v6);
     }
   }

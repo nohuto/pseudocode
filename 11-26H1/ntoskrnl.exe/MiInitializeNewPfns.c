@@ -25,15 +25,15 @@ void __fastcall MiInitializeNewPfns(
         unsigned __int64 a2,
         const __m128i *a3,
         __int64 a4,
-        int a5,
+        _KSCHEDULING_GROUP_POLICY a5,
         __int64 **a6,
         unsigned __int64 *BugCheckParameter4)
 {
   unsigned __int64 v8; // rdi
   __m128i *v9; // rsi
-  int v10; // edx
+  int Value; // edx
   __int64 v11; // rbx
-  __int64 v12; // r13
+  __int64 **v12; // r13
   __int64 v13; // r11
   __int64 v14; // r8
   __int64 v15; // rdx
@@ -64,20 +64,26 @@ void __fastcall MiInitializeNewPfns(
 
   v8 = a2;
   v9 = a1;
-  v10 = a5;
+  Value = a5.Value;
   v11 = (__int64)a1[0x22000000000LL].m128i_i64 / 48;
-  if ( (a5 & 0x1800) != 0 )
+  if ( (a5.Weight & 0x1800) != 0 )
   {
-    MiCreateInitialLargeLeafPfns((__int64)a1[0x22000000000LL].m128i_i64 / 48, v8, (a5 & 0x800) != 0, 1, *(_WORD *)a4, 0);
+    MiCreateInitialLargeLeafPfns(
+      (__int64)a1[0x22000000000LL].m128i_i64 / 48,
+      v8,
+      (a5.Weight & 0x800) != 0,
+      1,
+      *(_WORD *)a4,
+      0);
   }
   else
   {
-    if ( (a5 & 1) == 0 && (a5 & 0x800040) != 0 )
+    if ( (a5.Value & 1) == 0 && (a5.Value & 0x800040) != 0 )
     {
       _InterlockedAdd64((volatile signed __int64 *)(a4 + 23488), v8);
-      if ( (v10 & 0x80u) == 0 )
+      if ( (Value & 0x80u) == 0 )
       {
-        if ( (v10 & 0x800000) != 0 )
+        if ( (Value & 0x800000) != 0 )
         {
           _InterlockedAdd64(&qword_140E2DB70, v8);
         }
@@ -87,14 +93,14 @@ void __fastcall MiInitializeNewPfns(
         _InterlockedAdd64(&qword_140E2DB68, v8);
       }
     }
-    if ( (v10 & 2) != 0 )
+    if ( (Value & 2) != 0 )
     {
-      v12 = (__int64)a6;
+      v12 = a6;
       v39 = **a6;
       v13 = MiSwizzleInvalidPte((16 * ((*a6)[4] & 0x3E | 0x40)) | ((((_QWORD)*a6 - qword_140E37F50) << 9) + 4096) & 0x3FFFFFFFFFF000LL);
       v33 = v13;
-      a5 = *(_BYTE *)(v14 + 34) & 7;
-      if ( a5 == 2 && (unsigned int)MiDetermineNewPfnHeatState(0, 1u, 0LL) )
+      a5.Value = *(_BYTE *)(v14 + 34) & 7;
+      if ( a5.Value == 2 && (unsigned int)MiDetermineNewPfnHeatState(0, 1u, 0LL) )
       {
         v15 = v33;
         if ( (unsigned __int64)&v33 >= 0xFFFFF6FB7DBED000uLL
@@ -127,11 +133,11 @@ void __fastcall MiInitializeNewPfns(
       v20 = BugCheckParameter4;
       a3[1].m128i_i64[0] = v13;
       a3[2].m128i_i64[1] |= 0x8000000000000000uLL;
-      v21 = (*(_DWORD *)(*(_QWORD *)v12 + 32LL) >> 1) & 0x1F;
+      v21 = (*((_DWORD *)*v12 + 8) >> 1) & 0x1F;
       ContainingPageTable = MiGetContainingPageTable((ULONG_PTR)v20);
       v22 = ContainingPageTable;
       MiSetPfnContainingFrame((__int64)a3, ContainingPageTable);
-      if ( a5 == 6 )
+      if ( a5.Value == 6 )
       {
         ValidPte = MiMakeValidPte((unsigned __int64)v20, v11, v21);
       }
@@ -187,21 +193,21 @@ LABEL_33:
         while ( v9 != v34 );
         v8 = a2;
         v22 = ContainingPageTable;
-        v12 = (__int64)a6;
+        v12 = a6;
       }
       if ( v25 != v8 )
       {
-        if ( *(_QWORD *)(v12 + 24) )
+        if ( v12[3] )
         {
-          MiReferenceControlAreaPfn(**(_QWORD **)v12, *(_QWORD *)v12, v8 - v25);
+          MiReferenceControlAreaPfn(**v12, (__int64)*v12, v8 - v25);
         }
         v32 = 48 * v22 - 0x220000000000LL;
-        a5 = 0;
+        a5.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v32 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&a5);
+            KeYieldProcessorEx(&a5);
           }
           while ( *(__int64 *)(v32 + 24) < 0 );
         }

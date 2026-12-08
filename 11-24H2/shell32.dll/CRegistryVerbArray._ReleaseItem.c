@@ -28,10 +28,10 @@ __int64 __fastcall CRegistryVerbArray::_ReleaseItem(void *p, void *pData)
     *((_QWORD *)p + 19) = 0LL;
   }
   IUnknown_SetSite(*((IUnknown **)p + 18), 0LL);
-  SafeRelease<IViewSettings>((__int64 *)p + 18);
+  SafeRelease<IViewSettings>((IUnknown *)p + 18);
   IUnknown_SetSite(*((IUnknown **)p + 22), 0LL);
-  SafeRelease<IViewSettings>((__int64 *)p);
-  SafeRelease<IViewSettings>((__int64 *)p + 22);
-  SafeRelease<IViewSettings>((__int64 *)p + 23);
+  SafeRelease<IViewSettings>((IUnknown *)p);
+  SafeRelease<IViewSettings>((IUnknown *)p + 22);
+  SafeRelease<IViewSettings>((IUnknown *)p + 23);
   return 1LL;
 }

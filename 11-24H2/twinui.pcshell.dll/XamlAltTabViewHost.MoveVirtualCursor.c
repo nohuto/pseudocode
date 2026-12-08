@@ -37,7 +37,7 @@ __int64 __fastcall XamlAltTabViewHost::MoveVirtualCursor(XamlAltTabViewHost *thi
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1D9,
-                           (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlalttabviewhost.cpp",
+                           (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlalttabviewhost.cpp",
                            v6);
   }
   return result;

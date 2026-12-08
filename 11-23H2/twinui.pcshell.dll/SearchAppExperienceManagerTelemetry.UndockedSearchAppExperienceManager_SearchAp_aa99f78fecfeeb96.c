@@ -9,11 +9,11 @@
  */
 
 int __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_SearchAppVisibilityChanged<enum SearchAppState &>(
-        int *a1)
+        struct IUnknown *a1)
 {
   __int64 *v2; // rax
   _DWORD *v3; // rcx
-  int v4; // eax
+  int lpVtbl; // eax
   int v6; // [rsp+30h] [rbp-48h] BYREF
   _EVENT_DATA_DESCRIPTOR v7; // [rsp+38h] [rbp-40h] BYREF
   int *v8; // [rsp+58h] [rbp-20h]
@@ -26,9 +26,9 @@ int __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceM
   v3 = (_DWORD *)v2[1];
   if ( *v3 > 5u )
   {
-    v4 = *a1;
+    lpVtbl = (int)a1->lpVtbl;
     v10 = 0;
-    v6 = v4;
+    v6 = lpVtbl;
     v9 = 4;
     v8 = &v6;
     LODWORD(v2) = tlgWriteTransfer_EventWriteTransfer(

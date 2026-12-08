@@ -22,7 +22,7 @@ __int64 __fastcall NtUserGetInteractiveCtrlSupportedWaveforms(unsigned __int16 a
   int ULongFromUser; // eax
   __int64 v10; // rdx
   SIZE_T v11; // r14
-  __int64 v12; // rcx
+  volatile void *v12; // rcx
   __int64 CurrentProcessWow64Process; // rax
   InteractiveControlManager *v14; // rax
   int v15; // esi
@@ -46,13 +46,13 @@ LABEL_3:
   }
   ULongFromUser = RtlReadULongFromUser(a3);
   v11 = ULongFromUser;
-  v12 = (__int64)a2;
+  v12 = a2;
   if ( a2 && ULongFromUser > 0 )
   {
     CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(a2);
     ProbeForWrite(a2, v11, CurrentProcessWow64Process != 0 ? 1 : 4);
   }
-  v14 = InteractiveControlManager::Instance(v12, v10);
+  v14 = InteractiveControlManager::Instance((__int64)v12, v10);
   if ( (int)InteractiveControlManager::GetDeviceSupportedWaveforms(v14, a1, (struct _WAVEFORM_INFO **)&Src, (int *)&v18) >= 0 )
   {
     if ( (unsigned __int64)(int)v18 >= 0xFFFFFFF )

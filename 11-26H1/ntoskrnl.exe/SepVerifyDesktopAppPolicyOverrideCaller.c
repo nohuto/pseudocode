@@ -15,7 +15,7 @@
 char __fastcall SepVerifyDesktopAppPolicyOverrideCaller(HANDLE TokenHandle)
 {
   KPROCESSOR_MODE PreviousMode; // dl
-  bool v3; // di
+  char v3; // di
   void *v5; // rsi
   bool v6; // [rsp+40h] [rbp-C0h] BYREF
   int v7; // [rsp+44h] [rbp-BCh] BYREF

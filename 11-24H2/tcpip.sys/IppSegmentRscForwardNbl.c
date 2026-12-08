@@ -140,8 +140,8 @@ __int64 __fastcall IppSegmentRscForwardNbl(__int64 a1, __int64 a2, unsigned int 
                                                     * ((v35 != &Ipv4Global) | (8 * ((v35 == &Ipv4Global) | (v6 << 12))) | 2));
     }
     MultiNbNblClone = SegLibCreateMultiNbNblClone(
-                        (__int64)&IppSegLibContext,
-                        v3,
+                        (__int64)IppSegLibContext,
+                        (_NET_BUFFER_LIST *)v3,
                         v9,
                         0,
                         0LL,

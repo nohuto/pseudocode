@@ -25,7 +25,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)this + 9);
   if ( *((_QWORD *)this + 7) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 7);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 7);
   }
   __1__event_revoker_UIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_winrt___MP8type___abi_UIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ((__int64 *)this + 5);
   if ( *((_QWORD *)this + 4) )

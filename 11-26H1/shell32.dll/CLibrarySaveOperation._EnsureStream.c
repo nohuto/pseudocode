@@ -10,14 +10,14 @@
 
 __int64 __fastcall CLibrarySaveOperation::_EnsureStream(__int64 a1, char a2)
 {
-  __int64 *v2; // rsi
+  IUnknown *v2; // rsi
   int v5; // ebx
   _QWORD *v6; // r14
   __int64 v7; // rcx
   int v8; // eax
   LPVOID pv; // [rsp+40h] [rbp-28h] BYREF
 
-  v2 = (__int64 *)(a1 + 56);
+  v2 = (IUnknown *)(a1 + 56);
   if ( *(_QWORD *)(a1 + 56) )
   {
     return 0;
@@ -39,7 +39,7 @@ __int64 __fastcall CLibrarySaveOperation::_EnsureStream(__int64 a1, char a2)
       v5 = (*(__int64 (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v7 + 40LL))(v7, 2147581953LL, &pv);
       if ( v5 >= 0 )
       {
-        v8 = (*(__int64 (__fastcall **)(_QWORD, LPVOID, _QWORD, __int64, _DWORD, __int64 *))(*(_QWORD *)*v6 + 32LL))(
+        v8 = (*(__int64 (__fastcall **)(_QWORD, LPVOID, _QWORD, __int64, _DWORD, IUnknown *))(*(_QWORD *)*v6 + 32LL))(
                *v6,
                pv,
                0LL,
@@ -51,7 +51,7 @@ __int64 __fastcall CLibrarySaveOperation::_EnsureStream(__int64 a1, char a2)
         {
           if ( v8 == -2147287038 )
           {
-            v5 = (*(__int64 (__fastcall **)(_QWORD, LPVOID, __int64, _QWORD, _DWORD, __int64 *))(*(_QWORD *)*v6 + 24LL))(
+            v5 = (*(__int64 (__fastcall **)(_QWORD, LPVOID, __int64, _QWORD, _DWORD, IUnknown *))(*(_QWORD *)*v6 + 24LL))(
                    *v6,
                    pv,
                    65537LL,

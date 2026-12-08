@@ -61,7 +61,7 @@ __int64 __fastcall SystemSettings::DataModel::AdaptiveColorAndNightLightWarning:
   *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = this;
   v7 = wil::details::RunWhenComplete_Microsoft::WRL::FtmBase_Windows::Foundation::IAsyncOperation_Windows::Devices::Enumeration::DeviceInformationCollection_______lambda_44350336d3cf35e0df3acc0561231358___(
          v9,
-         (__int64 *)&hstringHeader);
+         &hstringHeader);
   if ( v7 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(

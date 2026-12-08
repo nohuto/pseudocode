@@ -31,76 +31,76 @@
  *     PpmResetPerfEngineForProcessor
  */
 
-void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
+void __fastcall PopHandleNextState(__int64 a1, __int64 a2, __int64 a3)
 {
   struct _KPRCB *CurrentPrcb; // rbp
-  unsigned int v5; // ebx
-  int v6; // eax
-  unsigned __int64 v7; // rbx
-  struct _KPRCB *v8; // rcx
+  unsigned int v6; // ebx
+  int v7; // eax
+  unsigned __int64 v8; // rbx
+  struct _KPRCB *v9; // rcx
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v10; // eax
-  signed __int32 v11; // ett
-  int v12; // r14d
-  _QWORD *v13; // rdx
+  signed __int32 v11; // eax
+  signed __int32 v12; // ett
+  int v13; // r14d
+  _QWORD *v14; // rdx
   unsigned __int8 CurrentIrql; // bl
-  __int64 v15; // rcx
+  __int64 v16; // rcx
 
   CurrentPrcb = KeGetCurrentPrcb();
-  v5 = 0;
+  v6 = 0;
   while ( *(_DWORD *)(a1 + 56) == *(_DWORD *)a2 )
   {
-    if ( (++v5 & HvlLongSpinCountMask) == 0
+    if ( (++v6 & HvlLongSpinCountMask) == 0
       && (HvlEnlightenments & 0x40) != 0
       && KiCheckVpBackingLongSpinWaitHypercall() )
     {
-      HvlNotifyLongSpinWait(v5);
+      HvlNotifyLongSpinWait(v6);
     }
     else
     {
       _mm_pause();
     }
   }
-  v6 = *(_DWORD *)(a1 + 56);
-  *(_DWORD *)a2 = v6;
-  if ( v6 == 13 )
+  v7 = *(_DWORD *)(a1 + 56);
+  *(_DWORD *)a2 = v7;
+  if ( v7 == 13 )
   {
     KeResumeClockTimer(a1);
-    PpmResetPerfEngineForProcessor((__int64)CurrentPrcb, 0);
+    PpmResetPerfEngineForProcessor(CurrentPrcb, 0);
     if ( *(_BYTE *)(a2 + 4) )
     {
-      v8 = KeGetCurrentPrcb();
-      SchedulerAssist = (signed __int32 *)v8->SchedulerAssist;
+      v9 = KeGetCurrentPrcb();
+      SchedulerAssist = (signed __int32 *)v9->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
-        v10 = *SchedulerAssist;
+        v11 = *SchedulerAssist;
         do
         {
-          v11 = v10;
-          v10 = _InterlockedCompareExchange(SchedulerAssist, v10 & 0xFFDFFFFF, v10);
+          v12 = v11;
+          v11 = _InterlockedCompareExchange(SchedulerAssist, v11 & 0xFFDFFFFF, v11);
         }
-        while ( v11 != v10 );
-        if ( (v10 & 0x200000) != 0 )
+        while ( v12 != v11 );
+        if ( (v11 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v8);
+          KiRemoveSystemWorkPriorityKick((__int64)v9);
         }
       }
       _enable();
     }
-    v7 = *(unsigned __int8 *)(a2 + 7);
+    v8 = *(unsigned __int8 *)(a2 + 7);
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
     }
-    __writecr8(v7);
+    __writecr8(v8);
   }
   else
   {
-    switch ( v6 )
+    switch ( v7 )
     {
       case 2:
-        PopFxNotifySystemStateTransition((__int64)CurrentPrcb, 1, dword_140F0C36C);
+        PopFxNotifySystemStateTransition(CurrentPrcb, 1, dword_140F0C36C);
         break;
       case 3:
         KeSaveIptStateBeforeProcessorGoesOffline();
@@ -123,7 +123,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
         }
         *(_BYTE *)(a2 + 7) = CurrentIrql;
         *(_BYTE *)(a2 + 4) = KeDisableInterrupts();
-        KeSuspendClockTimer(v15);
+        KeSuspendClockTimer(v16);
         break;
       case 5:
         if ( KeGetCurrentThread()->ApcState.Process != PsInitialSystemProcess )
@@ -144,7 +144,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
           {
             KdPowerTransition(4);
           }
-          v12 = guard_dispatch_icall_no_overrides(
+          v13 = guard_dispatch_icall_no_overrides(
                   *(_QWORD *)(*(_QWORD *)a1 + 16LL),
                   *(_QWORD *)(a1 + 8),
                   *(_QWORD *)(a1 + 16),
@@ -165,7 +165,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
               }
             }
           }
-          *(_DWORD *)(a2 + 120) = v12;
+          *(_DWORD *)(a2 + 120) = v13;
         }
         break;
       case 7:
@@ -189,14 +189,14 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
         }
         break;
       case 12:
-        v13 = *(_QWORD **)(a1 + 32);
-        if ( *v13 )
+        v14 = *(_QWORD **)(a1 + 32);
+        if ( *v14 )
         {
-          guard_dispatch_icall_no_overrides(*(unsigned int *)(a1 + 40), v13[1], *(unsigned __int8 *)(a1 + 44));
+          guard_dispatch_icall_no_overrides(*(unsigned int *)(a1 + 40), v14[1], *(unsigned __int8 *)(a1 + 44));
         }
         break;
       case 14:
-        PopFxNotifySystemStateTransition((__int64)CurrentPrcb, 0, dword_140F0C36C);
+        PopFxNotifySystemStateTransition(CurrentPrcb, 0, dword_140F0C36C);
         break;
       case 15:
         if ( *(_BYTE *)(a2 + 5) )
@@ -204,7 +204,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
           KeRestoreExtendedAndSupervisorState(a2 + 8);
         }
         KeRestoreIptStateAfterProcessorComesOnline();
-        PpmResetPerfEngineForProcessor((__int64)CurrentPrcb, 1);
+        PpmResetPerfEngineForProcessor(CurrentPrcb, 1);
         break;
       default:
         break;

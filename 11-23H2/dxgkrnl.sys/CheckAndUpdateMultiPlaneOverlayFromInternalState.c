@@ -34,8 +34,8 @@ char __fastcall CheckAndUpdateMultiPlaneOverlayFromInternalState(
   __int128 v14; // xmm6
   __int64 v15; // rax
   enum D3DDDI_COLOR_SPACE_TYPE v16; // edi
-  const struct tagRECT *v17; // r14
-  const struct tagRECT *v18; // r8
+  struct tagRECT *v17; // r14
+  struct tagRECT *v18; // r8
   char v19; // di
   unsigned int v20[28]; // [rsp+78h] [rbp-61h] BYREF
   int v21; // [rsp+128h] [rbp+4Fh] BYREF

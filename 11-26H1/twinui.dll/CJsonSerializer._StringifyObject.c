@@ -56,7 +56,7 @@ __int64 __fastcall CJsonSerializer::_StringifyObject(
     if ( v7 >= 0 )
     {
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      v7 = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, a3);
+      v7 = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, (HSTRING_HEADER *)a3);
     }
     WindowsDeleteString(string);
   }

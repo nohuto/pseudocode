@@ -50,7 +50,7 @@ void __fastcall MULTIPANSURFLOCK::vLockShadowW(MULTIPANSURFLOCK *this, struct _R
   __int64 v40; // rcx
   struct _PANDEV *v41; // rcx
   __int64 v42; // rcx
-  __int128 v43; // [rsp+20h] [rbp-20h] BYREF
+  struct _RECTL v43; // [rsp+20h] [rbp-20h] BYREF
   __int64 v44; // [rsp+30h] [rbp-10h] BYREF
   int v45; // [rsp+38h] [rbp-8h]
   int v46; // [rsp+3Ch] [rbp-4h]
@@ -68,31 +68,31 @@ void __fastcall MULTIPANSURFLOCK::vLockShadowW(MULTIPANSURFLOCK *this, struct _R
     {
       v7 = left;
     }
-    LODWORD(v43) = v7;
+    v43.left = v7;
     v8 = a2->top;
     if ( top > v8 )
     {
       v8 = top;
     }
     right = a3->rclBounds.right;
-    DWORD1(v43) = v8;
+    v43.top = v8;
     v10 = a2->right;
     if ( right < v10 )
     {
       v10 = right;
     }
     bottom = a3->rclBounds.bottom;
-    DWORD2(v43) = v10;
+    v43.right = v10;
     v12 = a2->bottom;
     if ( bottom < v12 )
     {
       v12 = bottom;
     }
-    HIDWORD(v43) = v12;
+    v43.bottom = v12;
   }
   else
   {
-    v43 = (__int128)*a2;
+    v43 = *a2;
   }
   ERECTL::vOrder((ERECTL *)&v43);
   v13 = *((_QWORD *)this + 4);
@@ -111,7 +111,7 @@ void __fastcall MULTIPANSURFLOCK::vLockShadowW(MULTIPANSURFLOCK *this, struct _R
   v46 = v15;
   v44 = 0LL;
   v45 = *(_DWORD *)(v17 + 32);
-  ERECTL::operator*=((int *)&v43, (int *)&v44);
+  ERECTL::operator*=(&v43.left, (int *)&v44);
   if ( !ERECTL::bEmpty((ERECTL *)&v43) )
   {
     v18 = v13;
@@ -119,26 +119,26 @@ void __fastcall MULTIPANSURFLOCK::vLockShadowW(MULTIPANSURFLOCK *this, struct _R
     {
       v18 = *((_QWORD *)this + 5);
     }
-    v19 = (unsigned int)v43 / *(_DWORD *)(v18 + 768);
+    v19 = v43.left / *(_DWORD *)(v18 + 768);
     v20 = v13;
     v21 = v19;
     if ( !v13 )
     {
       v20 = *((_QWORD *)this + 5);
     }
-    v22 = DWORD2(v43) / *(_DWORD *)(v20 + 768);
+    v22 = v43.right / *(_DWORD *)(v20 + 768);
     v23 = v13;
     v24 = v22;
     if ( !v13 )
     {
       v23 = *((_QWORD *)this + 5);
     }
-    v25 = DWORD1(v43) / *(_DWORD *)(v23 + 772);
+    v25 = v43.top / *(_DWORD *)(v23 + 772);
     if ( !v13 )
     {
       v13 = *((_QWORD *)this + 5);
     }
-    v26 = HIDWORD(v43) / *(_DWORD *)(v13 + 772);
+    v26 = v43.bottom / *(_DWORD *)(v13 + 772);
     *((_BYTE *)this + 49) = 1;
     v27 = v26;
     memset_0((char *)this + 131, 0, 0x51uLL);

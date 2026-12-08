@@ -44,7 +44,7 @@ __int64 __fastcall CJsonSerializer::StringifyJsonArray(
     if ( v7 >= 0 )
     {
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      v7 = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, a3);
+      v7 = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, (HSTRING_HEADER *)a3);
       if ( v7 >= 0 && (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
       {
         McTemplateU0z_EventWriteTransfer(

@@ -26,7 +26,16 @@
  *     SeReleaseSubjectContext
  */
 
-__int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int a5, int a6, int a7, int a8, _QWORD *a9)
+__int64 __fastcall ObCreateObject(
+        char a1,
+        POBJECT_TYPE a2,
+        __int64 a3,
+        char a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        _QWORD *a9)
 {
   struct _KPRCB *CurrentPrcb; // rsi
   _GENERAL_LOOKASIDE *P; // rbx
@@ -34,8 +43,8 @@ __int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int 
   _GENERAL_LOOKASIDE *L; // rbx
   __int64 Type; // rcx
   int Information; // ebx
-  int v19; // ecx
-  int v20; // eax
+  unsigned int DefaultPagedPoolCharge; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // eax
   struct _KPRCB *v21; // rdx
   _GENERAL_LOOKASIDE *v22; // rcx
   _SLIST_ENTRY *Next; // rcx
@@ -49,7 +58,7 @@ __int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int 
   _QWORD **PrimaryToken; // rcx
   void *v33; // r12
   struct _KPRCB *v34; // rdx
-  __int64 v35; // rdi
+  LIST_ENTRY *v35; // rdi
   int v36; // r11d
   LUID *v37; // rdx
   __int64 v38; // r9
@@ -60,7 +69,7 @@ __int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int 
   LUID **v43; // rdx
   LUID *v44; // rax
   PSLIST_ENTRY ListEntry[2]; // [rsp+40h] [rbp-69h] BYREF
-  __int64 v46; // [rsp+50h] [rbp-59h] BYREF
+  LIST_ENTRY *v46; // [rsp+50h] [rbp-59h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+58h] [rbp-51h] BYREF
   PSE_EXPORTS v48; // [rsp+78h] [rbp-31h]
   _QWORD *v49; // [rsp+80h] [rbp-29h]
@@ -118,7 +127,7 @@ LABEL_23:
       RtlpInterlockedPushEntrySList(&v25->ListHead, v15);
       return (unsigned int)Information;
     }
-    if ( ((__int64)v15->Next & a2[18]) != 0 )
+    if ( ((__int64)v15->Next & a2->TypeInfo.InvalidAttributes) != 0 )
     {
       Information = -1073741811;
       goto LABEL_14;
@@ -126,28 +135,28 @@ LABEL_23:
     if ( ((__int64)v15->Next & 0x10) == 0 )
     {
 LABEL_9:
-      v19 = a7;
+      DefaultPagedPoolCharge = a7;
       if ( !a7 )
       {
-        v19 = a2[26];
+        DefaultPagedPoolCharge = a2->TypeInfo.DefaultPagedPoolCharge;
       }
-      v20 = a8;
+      DefaultNonPagedPoolCharge = a8;
       if ( !a8 )
       {
-        v20 = a2[27];
+        DefaultNonPagedPoolCharge = a2->TypeInfo.DefaultNonPagedPoolCharge;
       }
-      *((_DWORD *)&v15[1].Next + 2) = v20;
-      HIDWORD(v15[1].Next) = v19;
-      Information = ObpAllocateObject(v15, a4, (__int64)a2, ListEntry, a6, &v46, 0LL);
+      *((_DWORD *)&v15[1].Next + 2) = DefaultNonPagedPoolCharge;
+      HIDWORD(v15[1].Next) = DefaultPagedPoolCharge;
+      Information = ObpAllocateObject(v15, a4, a2, (UNICODE_STRING *)ListEntry, a6, &v46, 0LL);
       if ( Information >= 0 )
       {
         v35 = v46;
         if ( ObpTraceFlags )
         {
-          ObpRegisterObject(v46);
-          ObpPushStackInfo(v35);
+          ObpRegisterObject((__int64)v46);
+          ObpPushStackInfo(v35, 1, 1u, 0x746C6644u);
         }
-        *v49 = v35 + 48;
+        *v49 = v35 + 3;
         return (unsigned int)Information;
       }
 LABEL_14:

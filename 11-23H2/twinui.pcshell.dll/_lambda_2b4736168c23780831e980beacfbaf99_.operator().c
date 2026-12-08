@@ -42,7 +42,7 @@ _QWORD *__fastcall lambda_2b4736168c23780831e980beacfbaf99_::operator()(
   v16 = 0uLL;
   v8 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          a4,
          (__int64)a3,
          (const unsigned __int16 **)&v13,

@@ -15,7 +15,7 @@ _QWORD *__fastcall IppProtocolFlushPaths(__int64 a1, char a2)
   int v4; // edx
   int v5; // ebx
   _QWORD *result; // rax
-  void *v7; // rdi
+  _QWORD *v7; // rdi
 
   v3 = a1;
   v4 = 0;

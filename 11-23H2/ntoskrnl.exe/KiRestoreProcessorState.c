@@ -29,5 +29,5 @@ __int64 __fastcall KiRestoreProcessorState(__int64 a1, __int64 a2)
   }
   LOBYTE(v9) = v7;
   KeContextToKframes(a1, a2, Context, v6, v9);
-  return KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+  return KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
 }

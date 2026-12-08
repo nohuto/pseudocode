@@ -131,7 +131,7 @@ LABEL_16:
     || (v23 = WdipSemPushLock,
         v23 != _InterlockedCompareExchange64((volatile signed __int64 *)&WdipSemPushLock, v22, WdipSemPushLock)) )
   {
-    ExfReleasePushLock(&WdipSemPushLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&WdipSemPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&WdipSemPushLock);
   KeLeaveCriticalRegion();
@@ -171,7 +171,7 @@ LABEL_16:
       || (v32 = WdipSemPushLock,
           v32 != _InterlockedCompareExchange64((volatile signed __int64 *)&WdipSemPushLock, v31, WdipSemPushLock)) )
     {
-      ExfReleasePushLock(&WdipSemPushLock);
+      ExfReleasePushLock((struct _LIST_ENTRY *)&WdipSemPushLock);
     }
     KeAbPostRelease((ULONG_PTR)&WdipSemPushLock);
     KeLeaveCriticalRegion();

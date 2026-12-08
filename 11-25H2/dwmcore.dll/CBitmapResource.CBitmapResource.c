@@ -24,7 +24,7 @@ CBitmapResource *__fastcall CBitmapResource::CBitmapResource(
   *((_QWORD *)this + 9) = &CBitmapResource::`vftable'{for `IBitmapResource'};
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)this + 10,
-    (__int64)a3);
+    (struct ID3D11Texture2D *)a3);
   *((_QWORD *)this + 11) = 0LL;
   result = this;
   *((_QWORD *)this + 12) = 0LL;

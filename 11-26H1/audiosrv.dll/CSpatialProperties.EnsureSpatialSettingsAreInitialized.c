@@ -32,7 +32,7 @@ void __fastcall CSpatialProperties::EnsureSpatialSettingsAreInitialized(LPCRITIC
   int v15; // [rsp+68h] [rbp+17h] BYREF
   GUID *v16; // [rsp+70h] [rbp+1Fh] BYREF
   const wchar_t *v17; // [rsp+78h] [rbp+27h] BYREF
-  _RTL_CRITICAL_SECTION *v18; // [rsp+80h] [rbp+2Fh] BYREF
+  LPCRITICAL_SECTION v18; // [rsp+80h] [rbp+2Fh] BYREF
   GUID v19; // [rsp+88h] [rbp+37h] BYREF
 
   v11 = 0;

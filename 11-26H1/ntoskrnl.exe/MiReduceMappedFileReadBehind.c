@@ -26,7 +26,7 @@ __int64 __fastcall MiReduceMappedFileReadBehind(unsigned __int64 *a1, unsigned _
   unsigned __int64 v21; // rbx
 
   v4 = 0LL;
-  RtlSetBitsEx((__int64)a1, a2, 1uLL);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)a1, a2, 1uLL);
   v7 = 0LL;
   if ( a2 )
   {
@@ -89,7 +89,7 @@ LABEL_14:
       {
         v21 = v20;
       }
-      RtlSetBitsEx((__int64)a1, v15, v21);
+      RtlSetBitsEx((_RTL_BITMAP_EX *)a1, v15, v21);
       v4 += v21;
       if ( v4 == a3 )
       {
@@ -100,6 +100,6 @@ LABEL_14:
     while ( v21 + v15 < a2 );
   }
 LABEL_6:
-  RtlClearBitsEx((__int64)a1, a2, 1uLL);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)a1, a2, 1uLL);
   return v4;
 }

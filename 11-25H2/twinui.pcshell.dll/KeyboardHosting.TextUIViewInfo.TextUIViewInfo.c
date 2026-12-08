@@ -40,7 +40,7 @@ KeyboardHosting::TextUIViewInfo *__fastcall KeyboardHosting::TextUIViewInfo::Tex
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_TouchKeyboardExperienceManagerRefactoring>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TouchKeyboardExperienceManagerRefactoring>::GetImpl'::`2'::impl);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 7,
-    (__int64)a2);
+    (IUnknown *)a2);
   *((_QWORD *)this + 6) = GetTickCount64();
   return this;
 }

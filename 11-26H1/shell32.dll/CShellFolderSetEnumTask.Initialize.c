@@ -70,7 +70,7 @@ __int64 __fastcall CShellFolderSetEnumTask::Initialize(
       v19 = 0LL;
       if ( (**v15)(v15, &GUID_dfd74723_75db_40b9_b7fa_f04285fdd0b5, &v19) >= 0 )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)this + 16);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)this + 16);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
       }
     }

@@ -38,19 +38,19 @@ NTSTATUS McTemplateK0ppqQR2QR2QR2QR2QR2QR2QR2_EtwWriteTransfer(__int64 a1, __int
   int v30; // [rsp+D8h] [rbp-9h]
   int v31; // [rsp+DCh] [rbp-5h]
   __int64 v32; // [rsp+118h] [rbp+37h] BYREF
-  va_list va; // [rsp+118h] [rbp+37h]
-  __int64 v34; // [rsp+120h] [rbp+3Fh] BYREF
-  va_list va1; // [rsp+120h] [rbp+3Fh]
-  __int64 v36; // [rsp+128h] [rbp+47h] BYREF
-  va_list va2; // [rsp+128h] [rbp+47h]
-  __int64 v38; // [rsp+130h] [rbp+4Fh]
-  __int64 v39; // [rsp+138h] [rbp+57h]
-  __int64 v40; // [rsp+140h] [rbp+5Fh]
-  __int64 v41; // [rsp+148h] [rbp+67h]
-  __int64 v42; // [rsp+150h] [rbp+6Fh]
-  __int64 v43; // [rsp+158h] [rbp+77h]
-  __int64 v44; // [rsp+160h] [rbp+7Fh]
+  __int64 v33; // [rsp+120h] [rbp+3Fh] BYREF
+  __int64 v34; // [rsp+128h] [rbp+47h] BYREF
+  __int64 v35; // [rsp+130h] [rbp+4Fh]
+  __int64 v36; // [rsp+138h] [rbp+57h]
+  __int64 v37; // [rsp+140h] [rbp+5Fh]
+  __int64 v38; // [rsp+148h] [rbp+67h]
+  __int64 v39; // [rsp+150h] [rbp+6Fh]
+  __int64 v40; // [rsp+158h] [rbp+77h]
+  __int64 v41; // [rsp+160h] [rbp+7Fh]
   va_list va3; // [rsp+168h] [rbp+87h] BYREF
+  va_list va; // [rsp+118h] [rbp+37h]
+  va_list va1; // [rsp+120h] [rbp+3Fh]
+  va_list va2; // [rsp+128h] [rbp+47h]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -58,40 +58,40 @@ NTSTATUS McTemplateK0ppqQR2QR2QR2QR2QR2QR2QR2_EtwWriteTransfer(__int64 a1, __int
   va_start(va, a3);
   v32 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v34 = va_arg(va2, _QWORD);
+  v33 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
+  v34 = va_arg(va3, _QWORD);
+  v35 = va_arg(va3, _QWORD);
   v36 = va_arg(va3, _QWORD);
+  v37 = va_arg(va3, _QWORD);
   v38 = va_arg(va3, _QWORD);
   v39 = va_arg(va3, _QWORD);
   v40 = va_arg(va3, _QWORD);
   v41 = va_arg(va3, _QWORD);
-  v42 = va_arg(va3, _QWORD);
-  v43 = va_arg(va3, _QWORD);
-  v44 = va_arg(va3, _QWORD);
   v6 = 8LL;
   v13 = 0;
   va_copy(v5, va);
   va_copy(v7, va1);
   va_copy(v9, va2);
-  v11 = v38;
+  v11 = v35;
   v16 = 0;
   v19 = 0;
   v22 = 0;
   v25 = 0;
-  v14 = v39;
-  v17 = v40;
-  v20 = v41;
-  v23 = v42;
-  v26 = v43;
-  v29 = v44;
-  v12 = 4 * v36;
-  v15 = 4 * v36;
-  v18 = 4 * v36;
-  v21 = 4 * v36;
-  v24 = 4 * v36;
-  v27 = 4 * v36;
+  v14 = v36;
+  v17 = v37;
+  v20 = v38;
+  v23 = v39;
+  v26 = v40;
+  v29 = v41;
+  v12 = 4 * v34;
+  v15 = 4 * v34;
+  v18 = 4 * v34;
+  v21 = 4 * v34;
+  v24 = 4 * v34;
+  v27 = 4 * v34;
   v28 = 0;
-  v30 = 4 * v36;
+  v30 = 4 * v34;
   v31 = 0;
   v8 = 8LL;
   v10 = 4LL;

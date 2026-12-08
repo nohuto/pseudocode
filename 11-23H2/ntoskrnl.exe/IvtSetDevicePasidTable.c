@@ -55,7 +55,7 @@ __int64 __fastcall IvtSetDevicePasidTable(__int64 a1, unsigned int a2, __int64 a
   v19 = 0;
   v18 = a2;
   IvtUpdateScalableModeContextEntry(a1, &v18, v5, 0, 1, v15, v16, 0);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( (_DWORD)KiIrqlFlags )
   {
     v9 = KeGetCurrentIrql();

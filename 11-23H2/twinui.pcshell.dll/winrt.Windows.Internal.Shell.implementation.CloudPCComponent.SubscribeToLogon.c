@@ -75,7 +75,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xFD,
-      (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\cloudpccomponent.cpp",
+      (__int64)"pcshell\\twinui\\cloudpc\\lib\\cloudpccomponent.cpp",
       v9);
   }
 }

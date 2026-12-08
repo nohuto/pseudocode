@@ -19,12 +19,12 @@ void __fastcall AppViewDataSourceAdapter::HandleTaskGroupSwitchItemAdded(
         const struct winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem *a2)
 {
   __int64 v3; // rcx
-  __int64 v4; // rdi
+  PVOID Ptr; // rdi
   int v5; // eax
   int v6; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   __int64 (__fastcall ***v8)(_QWORD, void *, __int64 *); // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v9; // [rsp+38h] [rbp+10h] BYREF
 
   winrt::impl::as<winrt::Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v8,
@@ -36,8 +36,8 @@ void __fastcall AppViewDataSourceAdapter::HandleTaskGroupSwitchItemAdded(
     &v9,
     v8);
   v3 = *((_QWORD *)this + 4);
-  v4 = v9;
-  v5 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 56LL))(v3, v9);
+  Ptr = v9.Ptr;
+  v5 = (*(__int64 (__fastcall **)(__int64, PVOID))(*(_QWORD *)v3 + 56LL))(v3, v9.Ptr);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -47,7 +47,7 @@ void __fastcall AppViewDataSourceAdapter::HandleTaskGroupSwitchItemAdded(
       (const char *)(unsigned int)v5,
       v6);
   }
-  if ( v4 )
+  if ( Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
   }

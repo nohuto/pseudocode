@@ -37,7 +37,7 @@ __int64 __fastcall MiPreparePfnDatabasePageForFree(_QWORD *a1, int a2, int a3)
   *(_QWORD *)(v5 + 16) = CLFS_LSN_NULL_EXT;
   if ( a2 )
   {
-    MiSetOriginalPtePfnFromFreeList((__int64 *)(v5 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v5 + 16));
   }
   result = 0x7FFFFFFFFFFFFFFFLL;
   _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);

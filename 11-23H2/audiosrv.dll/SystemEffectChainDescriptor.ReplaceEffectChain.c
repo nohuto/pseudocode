@@ -120,7 +120,9 @@ LABEL_32:
   {
     return 0LL;
   }
-  while ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)v10, &a5[v21].Data1) )
+  while ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+                          (struct _GUID *)v10,
+                          &a5[v21].Data1) )
   {
     if ( ++v21 >= a4 )
     {

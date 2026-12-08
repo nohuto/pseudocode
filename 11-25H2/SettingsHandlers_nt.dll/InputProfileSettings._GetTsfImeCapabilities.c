@@ -41,7 +41,7 @@ bool __fastcall InputProfileSettings::_GetTsfImeCapabilities(
   struct CMyRegKey *v26; // [rsp+30h] [rbp-D0h] BYREF
   HKEY v27[2]; // [rsp+38h] [rbp-C8h] BYREF
   unsigned int (__fastcall **v28[2])(input_profile_settings *, int *, const wchar_t *); // [rsp+48h] [rbp-B8h] BYREF
-  GUID v29; // [rsp+58h] [rbp-A8h] BYREF
+  struct _GUID v29; // [rsp+58h] [rbp-A8h] BYREF
   DWORD v30[20]; // [rsp+70h] [rbp-90h] BYREF
   unsigned __int16 v31[40]; // [rsp+C0h] [rbp-40h] BYREF
   wchar_t Buffer[264]; // [rsp+110h] [rbp+10h] BYREF

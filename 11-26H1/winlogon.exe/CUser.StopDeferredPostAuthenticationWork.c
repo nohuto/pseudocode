@@ -21,31 +21,31 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
 
   if ( this[60] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x91u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x91u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteTimer(this + 60);
   }
   if ( this[40] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x92u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x92u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 40);
   }
   if ( this[42] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x93u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x93u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 42);
   }
@@ -63,21 +63,21 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[44] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x94u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x94u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 44);
   }
   if ( this[46] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x95u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x95u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 46);
   }
@@ -95,21 +95,21 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[48] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x96u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x96u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 48);
   }
   if ( this[50] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x97u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x97u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 50);
   }
@@ -127,21 +127,21 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[52] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x98u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x98u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 52);
   }
   if ( this[54] )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x99u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x99u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     WaitForAndDeleteWait(this + 54);
   }

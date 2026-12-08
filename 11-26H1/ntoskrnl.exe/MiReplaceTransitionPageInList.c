@@ -72,7 +72,7 @@ void __fastcall MiReplaceTransitionPageInList(__int64 a1)
   char v47; // [rsp+A8h] [rbp-60h]
   __int64 v48; // [rsp+B8h] [rbp-50h]
   char v49; // [rsp+C0h] [rbp-48h]
-  void *retaddr; // [rsp+108h] [rbp+0h]
+  __int64 retaddr; // [rsp+108h] [rbp+0h]
 
   v2 = *(_QWORD *)(a1 + 8);
   v3 = *(_QWORD *)(a1 + 16);
@@ -288,14 +288,14 @@ LABEL_29:
     {
       _InterlockedAnd64((volatile signed __int64 *)(v48 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd((volatile signed __int32 *)(v2 + 32), 0xBFFFFFFF);
       _InterlockedDecrement((volatile signed __int32 *)(v2 + 32));
     }
     else
     {
-      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v2 + 32, retaddr);
+      ExpReleaseSpinLockSharedFromDpcLevelInstrumented((volatile signed __int32 *)(v2 + 32), retaddr);
     }
   }
   else

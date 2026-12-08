@@ -38,7 +38,7 @@ char __fastcall CmpIsLoadType(
   ULONG_PTR v19; // rax
   _DWORD *v20; // r14
   char v21; // al
-  __int64 v22; // rcx
+  ULONG_PTR v22; // rcx
   _DWORD *v23; // r14
   bool v24; // zf
   const WCHAR *NodeName; // rax

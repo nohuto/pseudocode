@@ -38,7 +38,7 @@ __int64 __fastcall PiDcResetChildDeviceContainers(__int64 a1, const WCHAR *a2)
       *(__int64 *)&PiPnpRtlCtx,
       (__int64)a2,
       0LL,
-      &PiDcResetChildDeviceContainerCallback,
+      PiDcResetChildDeviceContainerCallback,
       v11);
     v4 = (wchar_t *)P[0];
     if ( P[0] == P )

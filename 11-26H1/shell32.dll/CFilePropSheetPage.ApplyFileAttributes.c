@@ -17,6 +17,6 @@ _BOOL8 __fastcall CFilePropSheetPage::ApplyFileAttributes(
   BOOL v5; // ebx
 
   v5 = CFilePropSheetPage::_ApplyFileAttributesRetainElevatedHelper(this, a2, a3, a4);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 178);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 178);
   return v5;
 }

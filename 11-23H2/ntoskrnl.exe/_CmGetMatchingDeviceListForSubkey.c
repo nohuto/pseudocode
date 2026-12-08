@@ -25,7 +25,7 @@ __int64 __fastcall CmGetMatchingDeviceListForSubkey(
         _DWORD *a8)
 {
   int CachedContextBaseKey; // ebx
-  const wchar_t *v11; // rax
+  const WCHAR *v11; // rax
   int v12; // r14d
   __int64 v13; // rcx
   int v14; // eax
@@ -99,11 +99,7 @@ LABEL_5:
           *((_QWORD *)Pool2 + 53) = a6;
           *((_DWORD *)Pool2 + 108) = a7;
           *((_DWORD *)Pool2 + 109) = 0;
-          CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(
-                                   a1,
-                                   Handle,
-                                   (__int64)&CmEnumSubkeyCallback,
-                                   (__int64)Pool2);
+          CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(a1, Handle, (__int64)CmEnumSubkeyCallback, (__int64)Pool2);
           if ( CachedContextBaseKey >= 0 )
           {
             v16 = *((unsigned int *)Pool2 + 109);

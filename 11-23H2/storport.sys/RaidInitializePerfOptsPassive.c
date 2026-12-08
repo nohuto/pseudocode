@@ -300,7 +300,7 @@ __int64 __fastcall RaidInitializePerfOptsPassive(__int64 a1)
             v23 = (_QWORD)&v22[v21] << 7;
             KeInitializeDpc(
               (PRKDPC)((char *)g_RaidPerProcessorState + v23),
-              RaidpAdapterRedirectDpcRoutine,
+              (PKDEFERRED_ROUTINE)RaidpAdapterRedirectDpcRoutine,
               (char *)g_RaidPerProcessorState + v23);
             KeSetImportanceDpc((PRKDPC)((char *)g_RaidPerProcessorState + v23), MediumHighImportance);
             KeSetTargetProcessorDpcEx((PKDPC)((char *)g_RaidPerProcessorState + v23), &ProcNumber);

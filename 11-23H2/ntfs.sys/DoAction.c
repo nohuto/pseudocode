@@ -63,7 +63,7 @@ void __fastcall DoAction(
   unsigned int v27; // r9d
   unsigned int v28; // edx
   unsigned int v29; // r8d
-  BOOL v30; // ecx
+  _BOOL8 v30; // rcx
   PVOID v31; // r8
   __int64 v32; // rdx
   _DWORD *v33; // rcx
@@ -105,7 +105,7 @@ void __fastcall DoAction(
   unsigned int v69; // esi
   bool v70; // zf
   __int64 v71; // r11
-  const void **v72; // r9
+  unsigned int *v72; // r9
   __int64 v73; // r8
   PVOID v74; // r10
   __int64 v75; // rdx
@@ -133,7 +133,7 @@ void __fastcall DoAction(
   unsigned int v97; // r11d
   bool v98; // zf
   __int64 v99; // rcx
-  const void **v100; // rdx
+  unsigned int *v100; // rdx
   __int64 v101; // r9
   char *v102; // rdx
   __int64 v103; // r8
@@ -153,7 +153,7 @@ void __fastcall DoAction(
   __int64 v117; // rdx
   unsigned int v118; // r9d
   unsigned __int16 *v119; // r10
-  unsigned __int64 v120; // rcx
+  PVOID *v120; // rcx
   __int64 v121; // rdx
   int v122; // eax
   int v123; // eax
@@ -172,7 +172,7 @@ void __fastcall DoAction(
   int v136; // r9d
   int v137; // r9d
   int v138; // r9d
-  ULONG *v139; // r15
+  unsigned int *v139; // r15
   unsigned int v140; // r8d
   __int64 v141; // rcx
   signed __int64 v142; // rcx
@@ -241,7 +241,7 @@ void __fastcall DoAction(
   unsigned int v205; // r10d
   bool v206; // zf
   __int64 v207; // r11
-  ULONG *v208; // r15
+  unsigned int *v208; // r15
   unsigned int v209; // r8d
   __int64 v210; // rcx
   signed __int64 v211; // rdx
@@ -1526,7 +1526,7 @@ LABEL_578:
                 }
                 if ( v70 )
                 {
-                  v72 = (const void **)Src;
+                  v72 = Src;
                   v73 = *((unsigned __int16 *)Src + 4);
                   if ( (unsigned __int64)Src + v73 > a3 + (unsigned __int64)a7
                     || (unsigned int)v73 > *((_DWORD *)v269 + 8) - *((_DWORD *)v269 + 7) )
@@ -1543,7 +1543,10 @@ LABEL_578:
                     if ( *((__int16 *)Src + 6) >= 0 )
                     {
                       *(_QWORD *)v15 = v269 + 1;
-                      NtfsRestartInsertSimpleAllocation(v72, (__int64)v65, &v65[*(unsigned __int16 *)(a3 + 18)]);
+                      NtfsRestartInsertSimpleAllocation(
+                        (const void **)v72,
+                        (__int64)v65,
+                        &v65[*(unsigned __int16 *)(a3 + 18)]);
                       return;
                     }
                     if ( *v14 )
@@ -1756,7 +1759,7 @@ LABEL_578:
                 }
                 if ( v98 )
                 {
-                  v100 = (const void **)Src;
+                  v100 = Src;
                   v101 = *((unsigned __int16 *)Src + 4);
                   if ( (unsigned __int64)Src + v101 > a3 + (unsigned __int64)a7
                     || (unsigned int)v101 > *((_DWORD *)v268 + 7) - *((_DWORD *)v268 + 6) )
@@ -1773,7 +1776,7 @@ LABEL_578:
                     *(_QWORD *)v15 = (char *)v268 + 8;
                     if ( NtfsRestartInsertSimpleRoot(
                            (_LIST_ENTRY *)a1,
-                           v100,
+                           (const void **)v100,
                            (__int64)v87,
                            (unsigned __int64)v92,
                            &v92[*(unsigned __int16 *)(a3 + 18)]) )
@@ -2008,7 +2011,7 @@ LABEL_578:
     v119 = a9;
     if ( a9 )
     {
-      v120 = *(_QWORD *)(*((_QWORD *)a9 + 22) + 8LL);
+      v120 = *(PVOID **)(*((_QWORD *)a9 + 22) + 8LL);
     }
     else
     {
@@ -2020,24 +2023,24 @@ LABEL_578:
         v117 = v121 >> 32;
         WORD2(a10) = v117;
         HIWORD(a10) = v109[8];
-        v120 = (unsigned __int64)a10;
+        v120 = a10;
         goto LABEL_339;
       }
-      v120 = *((_QWORD *)v109 + 4);
+      v120 = (PVOID *)*((_QWORD *)v109 + 4);
     }
-    a10 = (PVOID *)v120;
+    a10 = v120;
 LABEL_339:
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 2) != 0 )
     {
       McTemplateU0pddii_EtwWriteTransfer(
-        v120 & 0xFFFFFFFFFFFFLL,
+        (unsigned __int64)v120 & 0xFFFFFFFFFFFFLL,
         v117,
         a1,
         v109[21],
         *((_DWORD *)v109 + 11),
         *((_BYTE *)v109 + 32),
-        v120);
+        (char)v120);
       v119 = a9;
       v109 = (unsigned __int16 *)v268;
     }
@@ -2311,9 +2314,9 @@ LABEL_751:
             {
               v30 = v28 > v29;
             }
-            else if ( v28 <= v29 || (v30 = 1, v28 - v29 <= *((_DWORD *)v268 + 7) - *((_DWORD *)v268 + 6)) )
+            else if ( v28 <= v29 || (LODWORD(v30) = 1, v28 - v29 <= *((_DWORD *)v268 + 7) - *((_DWORD *)v268 + 6)) )
             {
-              v30 = 0;
+              LODWORD(v30) = 0;
             }
             if ( !v30 )
             {

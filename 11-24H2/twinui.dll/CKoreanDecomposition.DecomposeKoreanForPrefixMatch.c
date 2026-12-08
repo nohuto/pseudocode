@@ -43,7 +43,7 @@ __int64 __fastcall CKoreanDecomposition::DecomposeKoreanForPrefixMatch(
       {
         pData = (const WCHAR *)pBag.prgResultRanges->pData;
       }
-      v6 = _AllocString<CTCoAllocPolicy>(v9, v8, pData, a3);
+      v6 = _AllocString<CTCoAllocPolicy>(v9, v8, pData, (HSTRING_HEADER *)a3);
       MappingFreePropertyBag(&pBag);
     }
   }

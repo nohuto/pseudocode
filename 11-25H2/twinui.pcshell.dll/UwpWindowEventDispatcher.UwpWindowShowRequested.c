@@ -396,7 +396,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowShowRequested(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x5D0,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
                            v35);
   }
   return result;

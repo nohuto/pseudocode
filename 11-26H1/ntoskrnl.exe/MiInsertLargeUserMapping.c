@@ -20,7 +20,7 @@ __int64 __fastcall MiInsertLargeUserMapping(
         unsigned int a5)
 {
   __int64 v5; // rdi
-  __int64 v7; // r15
+  unsigned __int64 v7; // r15
   __int64 v8; // r13
   unsigned __int64 LeafVa; // r14
   __int64 v10; // r10
@@ -37,7 +37,7 @@ __int64 __fastcall MiInsertLargeUserMapping(
   _KPROCESS *Process; // [rsp+20h] [rbp-58h]
   unsigned __int64 v22; // [rsp+28h] [rbp-50h]
   unsigned __int64 v23; // [rsp+30h] [rbp-48h]
-  int v26; // [rsp+A0h] [rbp+28h]
+  unsigned int v26; // [rsp+A0h] [rbp+28h]
 
   v5 = a4;
   v7 = a2;

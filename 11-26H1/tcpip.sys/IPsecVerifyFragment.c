@@ -129,7 +129,7 @@ LABEL_35:
   *a1 = v12;
   if ( v12 )
   {
-    v13 = IpSecSetSecurityContext(a2, 0LL);
+    v13 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, 0LL);
     v6 = v13;
     if ( v13 )
     {

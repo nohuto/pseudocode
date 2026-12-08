@@ -23,7 +23,7 @@
  *     UserSetFont
  */
 
-__int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
+__int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, struct tagNONCLIENTMETRICSW *a2)
 {
   __int64 v4; // rdx
   __int64 v5; // rcx
@@ -36,8 +36,8 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   __int64 v12; // r13
   __int64 SessionDpiMetrics; // r14
   __int64 v14; // rsi
-  _OWORD *v15; // r12
-  _OWORD *v16; // rax
+  LOGFONTW *p_lfSmCaptionFont; // r12
+  LOGFONTW *p_lfMenuFont; // rax
   Gre::Base **v17; // r12
   __int64 v18; // rdx
   __int64 v19; // rcx
@@ -58,7 +58,7 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   struct HLFONT__ *v34; // rcx
   int v35; // eax
   __int64 FontIndirectW; // rax
-  _OWORD *v37; // rdx
+  LOGFONTW *p_lfStatusFont; // rdx
   __int64 v38; // rdx
   __int64 v39; // rcx
   int v40; // ebx
@@ -77,8 +77,8 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   __int64 v53; // rdx
   __int64 v54; // rcx
   struct _UNICODE_STRING *v57; // [rsp+20h] [rbp-E0h]
-  _OWORD *v58; // [rsp+28h] [rbp-D8h]
-  _OWORD *v59; // [rsp+28h] [rbp-D8h]
+  LOGFONTW *v58; // [rsp+28h] [rbp-D8h]
+  LOGFONTW *v59; // [rsp+28h] [rbp-D8h]
   __int128 v60; // [rsp+28h] [rbp-D8h]
   __int128 v61; // [rsp+28h] [rbp-D8h]
   __int64 v62; // [rsp+38h] [rbp-C8h]
@@ -115,7 +115,7 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   v12 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 21040);
   SessionDpiMetrics = GetSessionDpiMetrics();
   v14 = Get96DpiMetrics();
-  v58 = (_OWORD *)((a2 + 24) & -(__int64)(a2 != 0));
+  v58 = (LOGFONTW *)((unsigned __int64)&a2->lfCaptionFont & -(__int64)(a2 != 0LL));
   if ( !(unsigned int)UserSetFont(a1, v58, 0x8Bu, (__int64 *)(v9 + 5104))
     || !(unsigned int)UserSetAltScaleFont(*(Gre::Base **)(v9 + 5104), (__int64 *)(v12 + 5208)) )
   {
@@ -125,12 +125,12 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   *(_DWORD *)(v9 + 5112) = GetCharDimensions((__int64)v7, 0LL, (_DWORD *)(v9 + 5116));
   GreSelectFont(v7, *(_QWORD *)(v12 + 5208));
   *(_DWORD *)(v12 + 5216) = GetCharDimensions((__int64)v7, 0LL, (_DWORD *)(v12 + 5220));
-  v15 = (_OWORD *)(a2 + 124);
+  p_lfSmCaptionFont = &a2->lfSmCaptionFont;
   if ( !a2 )
   {
-    v15 = v58;
+    p_lfSmCaptionFont = v58;
   }
-  if ( !(unsigned int)UserSetFont(a1, v15, 0x8Eu, (__int64 *)(SessionDpiMetrics + 40))
+  if ( !(unsigned int)UserSetFont(a1, p_lfSmCaptionFont, 0x8Eu, (__int64 *)(SessionDpiMetrics + 40))
     || !(unsigned int)UserSetAltScaleFont(*(Gre::Base **)(SessionDpiMetrics + 40), (__int64 *)(v14 + 40)) )
   {
     return 0LL;
@@ -139,14 +139,14 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   *(_DWORD *)(SessionDpiMetrics + 48) = GetCharDimensions((__int64)v7, 0LL, (_DWORD *)(SessionDpiMetrics + 52));
   GreSelectFont(v7, *(_QWORD *)(v14 + 40));
   *(_DWORD *)(v14 + 48) = GetCharDimensions((__int64)v7, 0LL, (_DWORD *)(v14 + 52));
-  v16 = (_OWORD *)(a2 + 224);
+  p_lfMenuFont = &a2->lfMenuFont;
   if ( !a2 )
   {
-    v16 = v15;
+    p_lfMenuFont = p_lfSmCaptionFont;
   }
   v17 = (Gre::Base **)(SessionDpiMetrics + 8);
-  v59 = v16;
-  if ( !(unsigned int)UserSetFont(a1, v16, 0x91u, (__int64 *)(SessionDpiMetrics + 8))
+  v59 = p_lfMenuFont;
+  if ( !(unsigned int)UserSetFont(a1, p_lfMenuFont, 0x91u, (__int64 *)(SessionDpiMetrics + 8))
     || !(unsigned int)UserSetAltScaleFont(*v17, (__int64 *)(v14 + 8)) )
   {
     return 0LL;
@@ -238,26 +238,26 @@ __int64 __fastcall xxxSetNCFonts(struct _UNICODE_STRING *a1, __int64 a2)
   *(_DWORD *)&v68.lfFaceName[30] = v85;
   v69 = 257;
   FontIndirectW = GreCreateFontIndirectW((__int128 *)&v68.lfHeight);
-  v37 = (_OWORD *)(a2 + 316);
+  p_lfStatusFont = &a2->lfStatusFont;
   *(_QWORD *)(v14 + 56) = FontIndirectW;
   if ( !a2 )
   {
-    v37 = v59;
+    p_lfStatusFont = v59;
   }
-  if ( !(unsigned int)UserSetFont(a1, v37, 0x9Cu, (__int64 *)(SessionDpiMetrics + 64))
+  if ( !(unsigned int)UserSetFont(a1, p_lfStatusFont, 0x9Cu, (__int64 *)(SessionDpiMetrics + 64))
     || !(unsigned int)UserSetAltScaleFont(*(Gre::Base **)(SessionDpiMetrics + 64), (__int64 *)(v14 + 64)) )
   {
     return 0LL;
   }
   if ( a2 )
   {
-    v40 = *(_DWORD *)(a2 + 496);
-    v66 = *(_OWORD *)(a2 + 408);
-    v63 = *(_OWORD *)(a2 + 424);
-    v60 = *(_OWORD *)(a2 + 440);
-    v70 = *(_OWORD *)(a2 + 456);
-    v71 = *(_OWORD *)(a2 + 472);
-    v57 = *(struct _UNICODE_STRING **)(a2 + 488);
+    v40 = *(_DWORD *)&a2->lfMessageFont.lfFaceName[30];
+    v66 = *(_OWORD *)&a2->lfMessageFont.lfHeight;
+    v63 = *(_OWORD *)&a2->lfMessageFont.lfWeight;
+    v60 = *(_OWORD *)&a2->lfMessageFont.lfFaceName[2];
+    v70 = *(_OWORD *)&a2->lfMessageFont.lfFaceName[10];
+    v71 = *(_OWORD *)&a2->lfMessageFont.lfFaceName[18];
+    v57 = *(struct _UNICODE_STRING **)&a2->lfMessageFont.lfFaceName[26];
     v41 = *(_QWORD *)(W32GetUserSessionState(v39, v38) + 21040);
     *(_OWORD *)(v41 + 5004) = v66;
     *(_OWORD *)(v41 + 5020) = v63;

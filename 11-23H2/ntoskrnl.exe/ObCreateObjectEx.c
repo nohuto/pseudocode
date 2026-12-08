@@ -64,7 +64,7 @@
 
 __int64 __fastcall ObCreateObjectEx(
         char a1,
-        _DWORD *a2,
+        POBJECT_TYPE a2,
         __int64 a3,
         char a4,
         __int64 a5,
@@ -78,10 +78,10 @@ __int64 __fastcall ObCreateObjectEx(
   _GENERAL_LOOKASIDE *P; // rbp
   PSLIST_ENTRY v16; // rbx
   int v17; // esi
-  int v18; // eax
-  int v19; // ecx
+  unsigned int DefaultPagedPoolCharge; // eax
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   int v20; // edi
-  __int64 v21; // rbx
+  _SINGLE_LIST_ENTRY *v21; // rbx
   _GENERAL_LOOKASIDE *L; // rbp
   __int64 Size; // rdx
   void *(__fastcall *AllocateEx)(_POOL_TYPE, unsigned __int64, unsigned int, _LOOKASIDE_LIST_EX *); // rax
@@ -93,7 +93,7 @@ __int64 __fastcall ObCreateObjectEx(
   struct _KPRCB *v31; // rax
   _GENERAL_LOOKASIDE *v32; // r8
   _BYTE *v33; // [rsp+30h] [rbp-48h]
-  __int128 v34; // [rsp+40h] [rbp-38h] BYREF
+  UNICODE_STRING v34; // [rsp+40h] [rbp-38h] BYREF
 
   CurrentPrcb = KeGetCurrentPrcb();
   a5 = 0LL;
@@ -127,35 +127,35 @@ LABEL_2:
   v17 = ObpCaptureObjectCreateInformation(a1, a4, a3, &v34, (__int64)v16, 0);
   if ( v17 >= 0 )
   {
-    if ( ((__int64)v16->Next & a2[18]) != 0 )
+    if ( ((__int64)v16->Next & a2->TypeInfo.InvalidAttributes) != 0 )
     {
       v20 = -1073741811;
     }
     else if ( ((__int64)v16->Next & 0x10) == 0 || SeSinglePrivilegeCheck(SeCreatePermanentPrivilege, a1) )
     {
-      v18 = a7;
+      DefaultPagedPoolCharge = a7;
       if ( !a7 )
       {
-        v18 = a2[26];
+        DefaultPagedPoolCharge = a2->TypeInfo.DefaultPagedPoolCharge;
       }
-      v19 = a8;
+      DefaultNonPagedPoolCharge = a8;
       if ( !a8 )
       {
-        v19 = a2[27];
+        DefaultNonPagedPoolCharge = a2->TypeInfo.DefaultNonPagedPoolCharge;
       }
-      HIDWORD(v16[1].Next) = v18;
+      HIDWORD(v16[1].Next) = DefaultPagedPoolCharge;
       v33 = a10;
-      *((_DWORD *)&v16[1].Next + 2) = v19;
+      *((_DWORD *)&v16[1].Next + 2) = DefaultNonPagedPoolCharge;
       v20 = ObpAllocateObject(v16, a4, (__int64)a2, &v34, a6, &a5, v33);
       if ( v20 >= 0 )
       {
-        v21 = a5;
+        v21 = (_SINGLE_LIST_ENTRY *)a5;
         if ( ObpTraceFlags )
         {
           ObpRegisterObject(a5);
-          ObpPushStackInfo(v21);
+          ObpPushStackInfo(v21, 1, 1, 1953261124);
         }
-        *a9 = v21 + 48;
+        *a9 = v21 + 6;
         return (unsigned int)v20;
       }
     }
@@ -163,7 +163,7 @@ LABEL_2:
     {
       v20 = -1073741727;
     }
-    if ( *((_QWORD *)&v34 + 1) )
+    if ( v34.Buffer )
     {
       ObpFreeObjectNameBuffer((__int64)&v34);
     }

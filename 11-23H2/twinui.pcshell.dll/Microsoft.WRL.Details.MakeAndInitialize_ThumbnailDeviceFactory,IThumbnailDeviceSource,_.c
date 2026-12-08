@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ThumbnailDeviceFac
   ThumbnailDeviceFactory *v2; // rax
   ThumbnailDeviceFactory *v3; // rdi
   _DWORD *v4; // rcx
-  _DWORD *v5; // r9
+  GUID *v5; // r9
   const struct _GUID *v6; // rdx
   unsigned int v7; // ebx
   volatile int *v8; // rdx
@@ -45,7 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ThumbnailDeviceFac
       *a1 = v3;
       v7 = 0;
 LABEL_5:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a1 + 8LL))(*a1);
       goto LABEL_6;
     }
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((ThumbnailDeviceFactory *)((char *)v3 + 8), v6, a1);

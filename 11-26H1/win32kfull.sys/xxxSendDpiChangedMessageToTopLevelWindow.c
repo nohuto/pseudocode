@@ -23,8 +23,8 @@ __int64 __fastcall xxxSendDpiChangedMessageToTopLevelWindow(struct tagWND *a1, s
   {
     v5 = *(_WORD *)(v4 + 284);
   }
-  xxxSendMessage(a1, 736LL, v5 | (unsigned __int64)(v5 << 16), a2);
-  xxxSetWindowPos(a1, 0, 0, 16777271);
+  xxxSendMessage((_SLIST_HEADER **)a1, 736LL, v5 | (unsigned __int64)(v5 << 16), (void **)a2);
+  xxxSetWindowPos(a1, 0LL, 0, 0, 0, 0, 16777271);
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v6);
   return 1LL;
 }

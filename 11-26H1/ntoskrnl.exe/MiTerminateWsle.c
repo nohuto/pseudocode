@@ -21,7 +21,7 @@
 __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, unsigned int a4, int *a5)
 {
   int v5; // r13d
-  char v6; // r12
+  char Value; // r12
   unsigned __int64 v7; // r10
   unsigned __int64 v9; // r14
   unsigned __int64 v10; // rax
@@ -65,7 +65,7 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, unsi
   volatile __int64 *v48; // rcx
   __int64 v49; // rdi
   _KLOCK_QUEUE_HANDLE *v50; // r8
-  _QWORD *v51; // rdx
+  struct _KLOCK_ENTRY *v51; // rdx
   _KPROCESS *v52; // rax
   unsigned __int64 v53; // rcx
   __int64 v54; // rdx
@@ -91,15 +91,15 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, unsi
   signed __int64 v74; // rax
   int v75; // ecx
   signed __int32 v76; // eax
-  unsigned int v77; // [rsp+30h] [rbp-68h] BYREF
+  _KSCHEDULING_GROUP_POLICY v77; // [rsp+30h] [rbp-68h] BYREF
   __int64 v78; // [rsp+38h] [rbp-60h]
   __int64 v79; // [rsp+40h] [rbp-58h]
-  unsigned int v83; // [rsp+B8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v83; // [rsp+B8h] [rbp+20h] BYREF
 
-  v83 = a4;
+  v83.Value = a4;
   v5 = 0;
-  v6 = a4;
-  v77 = 0;
+  Value = a4;
+  v77.Value = 0;
   v7 = ((a2 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL;
   v9 = v7 - 0x98000000000LL;
   v10 = *(_QWORD *)(v7 - 0x98000000000LL);
@@ -163,13 +163,13 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, unsi
         }
       }
     }
-    v15 = v6 & 1;
+    v15 = Value & 1;
     LOBYTE(v79) = HIBYTE(v14) & 0xF | (16 * ((v14 >> 60) & 7));
-    v16 = !(v6 & 1) + 9;
+    v16 = !(Value & 1) + 9;
     if ( (HIBYTE(v14) & 0xF) == 8 )
     {
-      v77 = 1;
-      v5 = MiUnlockWsle(a1, a2, v11, !(v6 & 1));
+      v77.Value = 1;
+      v5 = MiUnlockWsle(a1, a2, v11, !(Value & 1));
     }
   }
   else
@@ -190,7 +190,7 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, unsi
   if ( v12 )
   {
     v17 = 0;
-    if ( (v6 & 4) != 0 && v13 )
+    if ( (Value & 4) != 0 && v13 )
     {
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 24), 0x3FuLL) )
       {
@@ -213,7 +213,7 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, unsi
       *(_QWORD *)(v11 + 24) |= 0x4000000000000000uLL;
     }
     v18 = 0x7FFFFFFFFFFFFFFFLL;
-    if ( v77 )
+    if ( v77.Value )
     {
       goto LABEL_26;
     }
@@ -365,9 +365,9 @@ LABEL_26:
     CurrentPrcb->SelfmapLockHandle[v49].LockQueue.Lock = (unsigned __int64 *volatile)v48;
     v50 = &CurrentPrcb->SelfmapLockHandle[v49];
     v50->LockQueue.Next = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v51 = (_QWORD *)_InterlockedExchange64(v48, (__int64)v50);
+      v51 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v48, (__int64)v50);
       if ( v51 )
       {
         KxWaitForLockOwnerShip((__int64)v50, v51);
@@ -389,7 +389,7 @@ LABEL_135:
     if ( (*(_DWORD *)(a1 + 184) & 0xF) == 0 || v9 < v42 || v9 > 0xFFFFF6FB7DBEDFFFuLL )
     {
       v44 = *(_QWORD *)v9;
-      v83 = 0;
+      v83.Value = 0;
       if ( v9 >= v42 && v9 <= v43 && (v44 & 1) != 0 && ((v44 & 0x20) == 0 || (v44 & 0x42) == 0) )
       {
         v56 = MiPteHasShadow();
@@ -459,7 +459,7 @@ LABEL_135:
       }
       goto LABEL_136;
     }
-    v77 = 0;
+    v77.Value = 0;
     v59 = (unsigned __int64)(2 * (unsigned int)((__int64)(v9 - v42) >> 3)) >> 5;
     v60 = dword_140E2E02C[v59];
     v61 = &dword_140E2E02C[v59];
@@ -498,7 +498,7 @@ LABEL_135:
       v60 = v66;
     }
     while ( !v65 );
-    v6 = v83;
+    Value = v83.Value;
     goto LABEL_135;
   }
   ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v55 + 4 * ((v9 >> 3) & 0x1FF)));
@@ -555,10 +555,10 @@ LABEL_160:
       return 0LL;
     }
   }
-  MiUnlockNestedPageTableWritePte(v29, v9, 0LL, 0LL);
+  MiUnlockNestedPageTableWritePte(v29, v9, 0LL, 0);
   v5 = 1;
 LABEL_28:
-  if ( (v6 & 2) == 0 )
+  if ( (Value & 2) == 0 )
   {
     MiRemoveWsle(v29, a2, v79, v16, v13);
   }

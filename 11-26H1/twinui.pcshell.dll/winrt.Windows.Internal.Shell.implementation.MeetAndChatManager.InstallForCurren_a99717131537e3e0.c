@@ -58,7 +58,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
   __int64 v4; // r15
   __int64 v5; // r13
   void *v6; // rdx
-  __int64 *v7; // rax
+  struct IUnknown *v7; // rax
   __int64 *strong; // rax
   __int64 v9; // rcx
   signed int v10; // eax
@@ -106,9 +106,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
         winrt::Windows::Internal::Shell::implementation::MeetAndChatManager::EnsureInstallManager(
           v4,
           (__int64 *)(a1 + 376));
-        v7 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-               (__int64 **)(a1 + 376),
-               (_QWORD *)(a1 + 384));
+        v7 = (struct IUnknown *)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
+                                  (__int64 **)(a1 + 376),
+                                  (_QWORD *)(a1 + 384));
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 360), v7);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 384));
         strong = winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>::get_strong(
@@ -217,7 +217,7 @@ LABEL_23:
       Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)(a1 + 1136), (RTL_SRWLOCK *)(v18 + 112));
       v19 = (__int64 *)(v18 + 256);
       if ( !*(_BYTE *)(v18 + 208)
-        || !winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((__int64 *)(v18 + 256)) )
+        || !winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((RTL_SRWLOCK *)(v18 + 256)) )
       {
         v2 = 0;
       }

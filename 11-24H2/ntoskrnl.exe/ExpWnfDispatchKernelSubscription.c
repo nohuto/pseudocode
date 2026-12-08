@@ -146,7 +146,7 @@ LABEL_27:
         ExpWnfValidateKernelCallbackEnvironment(v6);
         if ( (_DWORD)v11 && _InterlockedExchangeAdd((volatile signed __int32 *)(v14 + 164), 0xFFFFFFFF) == 1 )
         {
-          ExpWnfNotifyNameSubscribers(v14, 8LL, 0LL, 0LL);
+          ExpWnfNotifyNameSubscribers(v14, 8, 0, 0);
         }
         if ( v14 )
         {

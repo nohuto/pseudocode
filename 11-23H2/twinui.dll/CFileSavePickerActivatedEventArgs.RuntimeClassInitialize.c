@@ -32,12 +32,12 @@ __int64 CFileSavePickerActivatedEventArgs::RuntimeClassInitialize(__int64 a1, __
   __int64 v16; // [rsp+28h] [rbp-18h] BYREF
   IUnknown *v17[2]; // [rsp+30h] [rbp-10h] BYREF
   const unsigned __int16 *v18; // [rsp+70h] [rbp+30h] BYREF
-  va_list va; // [rsp+70h] [rbp+30h]
-  HSTRING v20; // [rsp+78h] [rbp+38h] BYREF
-  va_list va1; // [rsp+78h] [rbp+38h]
-  __int64 v22; // [rsp+80h] [rbp+40h] BYREF
-  va_list va2; // [rsp+80h] [rbp+40h]
+  HSTRING v19; // [rsp+78h] [rbp+38h] BYREF
+  _FILETIME v20; // [rsp+80h] [rbp+40h] BYREF
   va_list va3; // [rsp+88h] [rbp+48h] BYREF
+  va_list va; // [rsp+70h] [rbp+30h]
+  va_list va1; // [rsp+78h] [rbp+38h]
+  va_list va2; // [rsp+80h] [rbp+40h]
 
   va_start(va3, a2);
   va_start(va2, a2);
@@ -45,11 +45,11 @@ __int64 CFileSavePickerActivatedEventArgs::RuntimeClassInitialize(__int64 a1, __
   va_start(va, a2);
   v18 = va_arg(va1, const unsigned __int16 *);
   va_copy(va2, va1);
-  v20 = va_arg(va2, HSTRING);
+  v19 = va_arg(va2, HSTRING);
   va_copy(va3, va2);
-  v22 = va_arg(va3, _QWORD);
+  v20 = va_arg(va3, _FILETIME);
   v15 = 0LL;
-  if ( (_DWORD)v22 == 1 )
+  if ( v20.dwLowDateTime == 1 )
   {
     v4 = Microsoft::WRL::Details::Make<CFileSavePickerUIInternal,Microsoft::WRL::WeakRef &>(&v16, a2);
     v6 = -*v4;
@@ -90,14 +90,14 @@ __int64 CFileSavePickerActivatedEventArgs::RuntimeClassInitialize(__int64 a1, __
   }
   if ( v15 )
   {
-    LODWORD(v22) = 2;
+    v20.dwLowDateTime = 2;
     v17[0] = v15;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)(a1 + 240));
     v13 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
             (__int64 *)(a1 + 240),
             &GUID_9656c1e7_3e56_43cc_8a39_33c73d9d542b,
             v17,
-            (int *)va2);
+            (_FILETIME *)va2);
     if ( v13 >= 0 )
     {
       v13 = Microsoft::WRL::Wrappers::HString::Set<unsigned short const *>(

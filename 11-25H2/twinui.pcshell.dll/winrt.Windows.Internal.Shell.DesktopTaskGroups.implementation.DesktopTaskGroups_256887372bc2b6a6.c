@@ -101,7 +101,7 @@ winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskG
   {
     v17 = 0LL;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v17);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, &v17);
   if ( v17 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v17);

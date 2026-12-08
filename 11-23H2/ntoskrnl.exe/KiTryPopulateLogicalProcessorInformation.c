@@ -12,25 +12,25 @@ __int64 __fastcall KiTryPopulateLogicalProcessorInformation(
         unsigned __int16 *a2,
         char a3,
         int a4,
-        __int64 a5,
+        PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX a5,
         unsigned int a6,
         int a7,
         unsigned int *a8,
         unsigned int *a9)
 {
   unsigned int v13; // edi
-  unsigned int v14; // esi
+  ULONG v14; // esi
   unsigned int v15; // r15d
   int v16; // eax
   __int64 result; // rax
   unsigned __int16 v18; // r9
-  unsigned __int16 v19; // dx
-  _QWORD *v20; // r8
+  USHORT v19; // dx
+  unsigned __int16 *v20; // r8
   __int64 v21; // r9
   bool v22; // zf
-  unsigned __int16 v23; // cx
+  USHORT v23; // cx
   unsigned __int16 v24; // cx
-  __int64 v25; // rdx
+  GROUP_AFFINITY *GroupMask; // rdx
 
   v13 = 0;
   v14 = 0;
@@ -51,9 +51,9 @@ __int64 __fastcall KiTryPopulateLogicalProcessorInformation(
       v21 = *a1;
       do
       {
-        v22 = *v20 == 0LL;
+        v22 = *(_QWORD *)v20 == 0LL;
         v23 = v19 + 1;
-        ++v20;
+        v20 += 4;
         if ( v22 )
         {
           v23 = v19;
@@ -67,20 +67,20 @@ __int64 __fastcall KiTryPopulateLogicalProcessorInformation(
     if ( v14 + a7 <= a6 )
     {
       v24 = 0;
-      *(_WORD *)(a5 + 30) = v19;
-      v25 = a5 + 32;
-      *(_DWORD *)a5 = a4;
-      *(_DWORD *)(a5 + 4) = v14;
-      *(_WORD *)(a5 + 8) = 0;
-      *(_OWORD *)(a5 + 10) = 0LL;
-      for ( *(_DWORD *)(a5 + 26) = 0; v24 < *a1; ++v24 )
+      a5->Processor.GroupCount = v19;
+      GroupMask = a5->Processor.GroupMask;
+      a5->Relationship = a4;
+      a5->Size = v14;
+      a5->Group.MaximumGroupCount = 0;
+      *(_OWORD *)((char *)&a5->NumaNode.NodeNumber + 2) = 0LL;
+      for ( *(_DWORD *)&a5->SharedComputeUnit.Reserved[10] = 0; v24 < *a1; ++v24 )
       {
         if ( *(_QWORD *)&a1[4 * v24 + 4] )
         {
-          *(_OWORD *)v25 = 0LL;
-          *(_WORD *)(v25 + 8) = v24;
-          *(_QWORD *)v25 = *(_QWORD *)&a1[4 * v24 + 4];
-          v25 += 16LL;
+          *GroupMask = 0LL;
+          GroupMask->Group = v24;
+          GroupMask->Mask = *(_QWORD *)&a1[4 * v24 + 4];
+          ++GroupMask;
         }
       }
       v15 = v14;

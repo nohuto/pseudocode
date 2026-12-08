@@ -76,7 +76,7 @@ void __stdcall NdisMCoRequestComplete(NDIS_STATUS Status, NDIS_HANDLE MiniportAd
           v7,
           Status);
       }
-      ndisMDereferenceOpenUnlocked(v9, 6u);
+      ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)v9, 6u);
     }
   }
   else if ( (v8 & 8) != 0 )

@@ -68,8 +68,8 @@ __int64 __fastcall DXGDEVICE::Lock(DXGDEVICE *this, struct _D3DKMT_LOCK *a2, str
   int v43; // edx
   int v44; // eax
   char *v45; // rdx
-  __int64 v46; // r8
-  _EX_RUNDOWN_REF *v47; // rdx
+  DXGDEVICE *v46; // r8
+  DXGDEVICE *v47; // rdx
   struct DXGTHREAD *DxgThread; // rax
   struct DXGTHREAD *v49; // [rsp+50h] [rbp-68h] BYREF
   __int64 v50; // [rsp+58h] [rbp-60h]
@@ -194,19 +194,19 @@ LABEL_30:
     }
     if ( !v54[3].Count )
     {
-      v46 = a2->hAllocation;
+      v46 = (DXGDEVICE *)a2->hAllocation;
       Count = (DXGDEVICE *)v54;
-      v47 = (_EX_RUNDOWN_REF *)this;
+      v47 = this;
       goto LABEL_63;
     }
     Count = (DXGDEVICE *)v54[1].Count;
     if ( Count != this )
     {
-      v46 = (__int64)this;
-      v47 = v54;
+      v46 = this;
+      v47 = (DXGDEVICE *)v54;
 LABEL_63:
       v31 = -1073741811;
-      WdLogSingleEntry4(3LL, (__int64)v47, v46, (__int64)Count, -1073741811LL);
+      WdLogSingleEntry4(3LL, (__int64)v47, (__int64)v46, (__int64)Count, -1073741811LL);
       goto LABEL_66;
     }
     v26 = 0;

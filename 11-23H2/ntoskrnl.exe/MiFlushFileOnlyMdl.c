@@ -11,34 +11,34 @@
 
 __int64 __fastcall MiFlushFileOnlyMdl(
         __int64 a1,
-        ULONG_PTR a2,
+        struct _MDL *a2,
         ULONG_PTR a3,
         __int64 a4,
         ULONG_PTR BugCheckParameter2,
-        __int64 a6)
+        struct _IO_STATUS_BLOCK *a6)
 {
-  int v8; // edi
-  int v9; // ebx
-  __int64 v10; // rsi
+  ULONG ByteOffset; // edi
+  int StartVa; // ebx
+  __int64 ByteCount; // rsi
 
   if ( (*(_BYTE *)(*(_QWORD *)BugCheckParameter2 + 62LL) & 0xC) == 8 )
   {
-    MiTransferFileExtent((PMDL)a2, BugCheckParameter2, a3, 1, a6);
-    if ( *(_DWORD *)a6 || *(_QWORD *)(a6 + 8) != *(_DWORD *)(a2 + 40) )
+    MiTransferFileExtent(a2, BugCheckParameter2, a3, 1, (__int64)a6);
+    if ( a6->Status || a6->Information != a2->ByteCount )
     {
-      KeBugCheckEx(0x1Au, 0x14001uLL, BugCheckParameter2, a3, a2);
+      KeBugCheckEx(0x1Au, 0x14001uLL, BugCheckParameter2, a3, (ULONG_PTR)a2);
     }
   }
   else
   {
-    v8 = *(_DWORD *)(a2 + 44);
-    v9 = *(_DWORD *)(a2 + 32);
-    v10 = *(unsigned int *)(a2 + 40);
-    *(_QWORD *)(a6 + 8) = 0LL;
-    *(_DWORD *)a6 = 0;
-    MiPersistMdl((PMDL)a2);
-    *(_DWORD *)a6 = 0;
-    *(_QWORD *)(a6 + 8) = (v10 + 4095 + (((_WORD)v8 + (_WORD)v9) & 0xFFF)) & 0xFFFFFFFFFFFFF000uLL;
+    ByteOffset = a2->ByteOffset;
+    StartVa = (int)a2->StartVa;
+    ByteCount = a2->ByteCount;
+    a6->Information = 0LL;
+    a6->Status = 0;
+    MiPersistMdl(a2);
+    a6->Status = 0;
+    a6->Information = (ByteCount + 4095 + (((_WORD)ByteOffset + (_WORD)StartVa) & 0xFFF)) & 0xFFFFFFFFFFFFF000uLL;
   }
   return 0LL;
 }

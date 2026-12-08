@@ -16,7 +16,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall wil::details::weak_query_policy::query(struct IWeakReference *a1, struct _GUID *a2, void **a3)
+__int64 __fastcall wil::details::weak_query_policy::query(struct IWeakReference *a1, const struct _GUID *a2, void **a3)
 {
   struct IWeakReferenceVtbl *lpVtbl; // rax
   HRESULT (__stdcall *Resolve)(IWeakReference *, const IID *const, IInspectable **); // rax
@@ -57,12 +57,15 @@ __int64 __fastcall wil::details::weak_query_policy::query(struct IWeakReference 
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)v13,
-                    a2,
+                    (GUID *)a2,
                     a3);
     }
     else
     {
-      Interface = ((__int64 (__fastcall *)(struct IInspectable *, struct _GUID *, void **))QueryInterface)(v13, a2, a3);
+      Interface = ((__int64 (__fastcall *)(struct IInspectable *, const struct _GUID *, void **))QueryInterface)(
+                    v13,
+                    a2,
+                    a3);
     }
     v8 = Interface;
     Release = (void (*)(void))v13->lpVtbl->Release;

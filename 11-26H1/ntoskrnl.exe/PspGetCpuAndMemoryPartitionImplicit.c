@@ -21,7 +21,7 @@ __int64 __fastcall PspGetCpuAndMemoryPartitionImplicit(PESILO Silo, __int16 a2, 
   *a3 = 0LL;
   *a4 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  PspLockJobChain(Silo, (__int64)CurrentThread, 0);
+  PspLockJobChain(Silo, CurrentThread, 0);
   if ( (a2 & 0x400) != 0 )
   {
     EffectiveServerSilo = PsGetEffectiveServerSilo(Silo);

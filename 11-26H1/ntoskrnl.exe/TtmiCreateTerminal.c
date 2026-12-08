@@ -21,112 +21,114 @@
 __int64 __fastcall TtmiCreateTerminal(__int64 a1, __int64 a2, char a3, _QWORD *a4, _DWORD *SiloContext, _QWORD *a6)
 {
   _DWORD *v6; // r15
+  int v8; // r13d
   ULONG ClearBitsAndSet; // eax
-  unsigned __int64 v11; // rsi
-  unsigned int v12; // edi
-  int v13; // r9d
-  int v14; // r8d
-  int v15; // edx
-  int v16; // eax
-  _QWORD *v17; // rbx
-  _QWORD *v18; // rax
+  unsigned __int64 v12; // rsi
+  unsigned int v13; // edi
+  int v14; // r9d
+  int v15; // r8d
+  int v16; // edx
+  int v17; // eax
+  _DWORD *v18; // rbx
+  _QWORD *v19; // rax
   int inserted; // eax
-  _QWORD *v20; // rax
-  int v22; // [rsp+20h] [rbp-59h]
-  __int128 v23; // [rsp+50h] [rbp-29h] BYREF
-  _OWORD v24[2]; // [rsp+60h] [rbp-19h] BYREF
+  _QWORD *v21; // rax
+  int v23; // [rsp+20h] [rbp-59h]
+  __int128 v24; // [rsp+50h] [rbp-29h] BYREF
+  _OWORD v25[2]; // [rsp+60h] [rbp-19h] BYREF
 
   v6 = SiloContext;
   *a4 = 0LL;
+  v8 = a2;
   SiloContext = 0LL;
   *v6 = -1;
-  memset(v24, 0, 28);
-  v23 = 0LL;
+  memset(v25, 0, 28);
+  v24 = 0LL;
   ClearBitsAndSet = RtlFindClearBitsAndSet((PRTL_BITMAP)(a1 + 56), 1u, 0);
-  v11 = ClearBitsAndSet;
+  v12 = ClearBitsAndSet;
   if ( ClearBitsAndSet == -1 )
   {
-    v12 = -1073741756;
-    TtmiLogError("TtmiAcquireTerminalId", 1597, -1, -1073741756);
     v13 = -1073741756;
+    TtmiLogError("TtmiAcquireTerminalId", 1597, -1, -1073741756);
     v14 = -1073741756;
-    v15 = 718;
+    v15 = -1073741756;
+    v16 = 718;
 LABEL_3:
-    TtmiLogError("TtmiCreateTerminal", v15, v14, v13);
-    return v12;
+    TtmiLogError("TtmiCreateTerminal", v16, v15, v14);
+    return v13;
   }
-  memset(v24, 0, sizeof(v24));
-  DWORD2(v24[0]) = a3 == 0 ? 0x200 : 0;
-  v23 = 0LL;
-  LODWORD(v23) = 48;
-  v16 = ObCreateObjectEx(0, TtmpTerminalObjectType, &v23, a3, v22, 288, 0, 0, &SiloContext, 0LL);
-  v12 = v16;
-  if ( v16 < 0 )
+  memset(v25, 0, sizeof(v25));
+  DWORD2(v25[0]) = a3 == 0 ? 0x200 : 0;
+  v24 = 0LL;
+  LODWORD(v24) = 48;
+  v17 = ObCreateObjectEx(0, TtmpTerminalObjectType, &v24, a3, v23, 288, 0, 0, &SiloContext, 0LL);
+  v13 = v17;
+  if ( v17 < 0 )
   {
-    v13 = v16;
-    *(_BYTE *)((v11 >> 3) + *(_QWORD *)(a1 + 64)) &= ~(1 << (v11 & 7));
-    v14 = v16;
-    v15 = 751;
+    v14 = v17;
+    *(_BYTE *)((v12 >> 3) + *(_QWORD *)(a1 + 64)) &= ~(1 << (v12 & 7));
+    v15 = v17;
+    v16 = 751;
     goto LABEL_3;
   }
-  v17 = SiloContext;
+  v18 = SiloContext;
   PsReferenceSiloContext(SiloContext);
-  memset_0(v17, 0, 0x120uLL);
-  *((_DWORD *)v17 + 6) = 1416459348;
-  *((_DWORD *)v17 + 7) = v11;
-  if ( (_DWORD)v11 )
+  memset_0(v18, 0, 0x120uLL);
+  v18[6] = 1416459348;
+  v18[7] = v12;
+  if ( (_DWORD)v12 )
   {
-    *((_DWORD *)v17 + 10) = 1;
-    *((_DWORD *)v17 + 69) = 1;
-    *((_DWORD *)v17 + 12) = 2;
-    v17[9] = 300000000LL;
+    v18[10] = 1;
+    v18[69] = 1;
+    v18[12] = 2;
+    *((_QWORD *)v18 + 9) = 300000000LL;
   }
   else
   {
-    *((_DWORD *)v17 + 10) = 3;
-    *((_DWORD *)v17 + 69) = 3;
-    *((_DWORD *)v17 + 12) = 0;
-    *((_DWORD *)v17 + 9) |= 0x10u;
-    v17[10] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+    v18[10] = 3;
+    v18[69] = 3;
+    v18[12] = 0;
+    v18[9] |= 0x10u;
+    *((_QWORD *)v18 + 10) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
     TtmiUpdateActiveTerminalCount((_DWORD *)a1, 1, 26);
   }
-  KeInitializeTimer((PKTIMER)(v17 + 11));
-  KeInitializeDpc((PRKDPC)(v17 + 19), TtmpScheduledEvaluationDpc, v17);
-  v17[30] = v17;
-  v17[29] = TtmpScheduledEvaluationWorker;
-  v17[27] = 0LL;
+  KeInitializeTimer((PKTIMER)(v18 + 22));
+  KeInitializeDpc((PRKDPC)(v18 + 38), (PKDEFERRED_ROUTINE)TtmpScheduledEvaluationDpc, v18);
+  *((_QWORD *)v18 + 30) = v18;
+  *((_QWORD *)v18 + 29) = TtmpScheduledEvaluationWorker;
+  *((_QWORD *)v18 + 27) = 0LL;
   _InterlockedIncrement((volatile signed __int32 *)(a1 + 8));
-  v17[2] = a1;
-  v18 = *(_QWORD **)(a1 + 48);
-  if ( *v18 != a1 + 40 )
+  *((_QWORD *)v18 + 2) = a1;
+  v19 = *(_QWORD **)(a1 + 48);
+  if ( *v19 != a1 + 40 )
   {
     __fastfail(3u);
   }
-  *v17 = a1 + 40;
-  v17[1] = v18;
-  *v18 = v17;
-  *(_QWORD *)(a1 + 48) = v17;
-  TtmiLogTerminalCreated((__int64)v17, v11);
-  inserted = ObInsertObjectEx(v17, 0LL, 0, 0LL, (__int64)a4);
-  v12 = inserted;
+  *(_QWORD *)v18 = a1 + 40;
+  *((_QWORD *)v18 + 1) = v19;
+  *v19 = v18;
+  *(_QWORD *)(a1 + 48) = v18;
+  TtmiLogTerminalCreated((__int64)v18, v12);
+  inserted = ObInsertObjectEx(v18, 0LL, v8, 1, 0, 0LL, a4);
+  v13 = inserted;
   if ( inserted >= 0 )
   {
-    v20 = a6;
-    *v6 = v11;
-    if ( v20 )
+    v21 = a6;
+    *v6 = v12;
+    if ( v21 )
     {
-      *v20 = v17;
+      *v21 = v18;
     }
     else
     {
-      ObfDereferenceObject(v17);
+      ObfDereferenceObject(v18);
     }
     return 0;
   }
   else
   {
     TtmiLogError("TtmiCreateTerminal", 841, inserted, inserted);
-    TtmpSetTerminalPendingCleanup(a1, (__int64)v17);
+    TtmpSetTerminalPendingCleanup(a1, (__int64)v18);
   }
-  return v12;
+  return v13;
 }

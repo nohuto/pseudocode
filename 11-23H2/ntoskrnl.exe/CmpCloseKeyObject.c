@@ -34,7 +34,7 @@ __int64 __fastcall CmpCloseKeyObject(__int64 a1, __int64 a2, __int64 a3, unsigne
   __int64 v13; // r8
   __int64 *v14; // rbp
   __int64 v15; // rcx
-  __int64 v16; // rdi
+  _EX_RUNDOWN_REF *v16; // rdi
   __int128 v17; // [rsp+40h] [rbp-68h] BYREF
   __int128 v18; // [rsp+50h] [rbp-58h] BYREF
   __int128 v19; // [rsp+60h] [rbp-48h] BYREF
@@ -87,12 +87,12 @@ __int64 __fastcall CmpCloseKeyObject(__int64 a1, __int64 a2, __int64 a3, unsigne
       {
         CmpPostNotify(v15, v12, v13, 0x10Bu, 0, (void **)&v17, &v18);
       }
-      v16 = *(_QWORD *)(*(_QWORD *)(a2 + 8) + 32LL);
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v16 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      v16 = *(_EX_RUNDOWN_REF **)(*(_QWORD *)(a2 + 8) + 32LL);
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v16[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v16 + 1680));
+        ExfTryToWakePushLock(v16 + 210);
       }
-      KeAbPostRelease(v16 + 1680);
+      KeAbPostRelease((ULONG_PTR)&v16[210]);
       CmpUnlockKcb(*(_QWORD *)(a2 + 8));
       CmpUnlockRegistry();
       CmpDelayedDerefKeys((void **)&v17);

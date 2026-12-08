@@ -24,11 +24,11 @@ void __fastcall SharingUI::_ActivateShortcut(SharingUI *this, struct DirectUI::E
               (const unsigned __int16 **)(*(_QWORD *)a2 + 432LL),
               (struct SHARING_ACTIVATION_INFO *)v3) < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 2u )
     {
-      WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x13u, &WPP_e348d75a4c093b12ecc14f51be287213_Traceguids, this);
+      WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0x13u, &WPP_e348d75a4c093b12ecc14f51be287213_Traceguids, this);
     }
   }
   else

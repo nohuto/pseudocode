@@ -20,7 +20,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
         struct VIDMM_RECYCLE_RANGE *a2,
         struct VIDMM_RECYCLE_RANGE *a3)
 {
-  VIDMM_RECYCLE_MULTIRANGE *v5; // rdx
+  VIDMM_RECYCLE_BLOCK **v5; // rdx
   __int64 v6; // r13
   int v7; // esi
   __int64 v8; // r12
@@ -55,7 +55,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
   __int64 v37; // rcx
   int v38; // esi
   int v39; // esi
-  __int64 v40; // rdx
+  VIDMM_RECYCLE_BLOCK *v40; // rdx
   __int64 v41; // rcx
   __int64 v42; // rax
   __int64 v43; // rdx
@@ -81,7 +81,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
 
   v61 = 0;
   v48 = 0;
-  v5 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+  v5 = this;
   v6 = *((_QWORD *)a2 + 17);
   v7 = *((_DWORD *)a2 + 16);
   v54 = *((_QWORD *)a2 + 4);
@@ -177,7 +177,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
                           v23)) >= 0)
           || !g_IsInternalRelease )
         {
-          v5 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+          v5 = this;
           goto LABEL_12;
         }
         g_DxgMmsBugcheckExportIndex = 1;
@@ -187,20 +187,20 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
       VIDMM_RECYCLE_HEAP_MGR::UpdateOutstandingDecommit(
         *((_QWORD *)a2 + 4) - *((_QWORD *)a2 + 5),
         (struct VIDMM_RECYCLE_BLOCK *)v19);
-      v5 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+      v5 = this;
       v12 = 1LL;
     }
 LABEL_12:
     if ( v11 )
     {
       VIDMM_RECYCLE_RANGE::AccumulateZeroingState(a2, (enum VIDMM_RECYCLE_RANGE_ZEROING_STATE *)&v52);
-      v5 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+      v5 = this;
     }
     else
     {
       v47 = 1;
     }
-    v15 = *(_QWORD *)(*((_QWORD *)v5 + 10) + 32LL);
+    v15 = *((_QWORD *)v5[10] + 4);
     v16 = *(_QWORD *)(v15 + 8);
     if ( (byte_14008C2C2 & 0x40) != 0 )
     {
@@ -224,7 +224,7 @@ LABEL_12:
     }
     v11 = v47;
     a2 = v14;
-    v5 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+    v5 = this;
   }
   v24 = this[10];
   v25 = *(_QWORD *)(*((_QWORD *)v24 + 4) + 8LL);
@@ -356,16 +356,16 @@ LABEL_12:
   }
   if ( (byte_14008C2C2 & 0x40) != 0 )
   {
-    v40 = (__int64)this[10];
-    v41 = *(_QWORD *)(v40 + 32);
+    v40 = this[10];
+    v41 = *((_QWORD *)v40 + 4);
     McTemplateK0pppppppqq_EtwWriteTransfer(
       v41,
-      v40,
+      (__int64)v40,
       (__int64)v17,
       *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v41 + 8) + 8LL) + 16LL),
       v28,
       v40,
-      *(_QWORD *)(v40 + 56),
+      *((_QWORD *)v40 + 7),
       v41,
       v28[4],
       v28[5],

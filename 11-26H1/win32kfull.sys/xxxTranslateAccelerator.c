@@ -37,7 +37,7 @@ __int64 __fastcall xxxTranslateAccelerator(struct tagWND *a1, __int64 a2, __int6
   unsigned __int8 v20; // dl
   char v21; // di
   unsigned int v23; // r15d
-  BOOL v24; // r12d
+  _BOOL8 v24; // r12
   int v25; // ebx
   __int64 v26; // rax
   __int64 v27; // rdx
@@ -128,7 +128,7 @@ LABEL_6:
       && (((unsigned __int8)v21 ^ v20) & 0x10) == 0 )
     {
       v23 = *(unsigned __int16 *)(v8 + 4);
-      v24 = 0;
+      LODWORD(v24) = 0;
       v25 = 0;
       v46 = v23;
       if ( (_WORD)v23 )

@@ -53,7 +53,7 @@ __int64 __fastcall NtfsGetStatisticsEx(_LIST_ENTRY *a1, _IRP *a2)
     }
     if ( (unsigned int)NtfsDecodeFileObject(
                          (__int64)a1,
-                         (__int64)CurrentStackLocation->FileObject,
+                         CurrentStackLocation->FileObject,
                          (__int64)&v19,
                          v17,
                          (__int64)v16,

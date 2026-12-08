@@ -14,7 +14,7 @@
 __int64 __fastcall CMuteControlBase::SetMute(CMuteControlBase *this, __int64 a2, const struct _GUID *a3, int *a4)
 {
   unsigned int v6; // edi
-  CAudioSessionManager *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   int v9; // r14d
   int v10; // ebx
   _DWORD *v11; // rcx
@@ -33,12 +33,12 @@ __int64 __fastcall CMuteControlBase::SetMute(CMuteControlBase *this, __int64 a2,
 
   v6 = a2;
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v21 = a2;
-    WPP_SF_qd_guid_(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, (__int64)a3, this, v21, a3);
+    WPP_SF_qd_guid_(WPP_GLOBAL_Control->Logger, a2, (__int64)a3, this, v21, a3);
   }
   v9 = *((_DWORD *)this + 6);
   v10 = 0;

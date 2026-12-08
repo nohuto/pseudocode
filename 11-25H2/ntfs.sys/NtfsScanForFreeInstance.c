@@ -28,7 +28,7 @@ __int64 __fastcall NtfsScanForFreeInstance(_LIST_ENTRY *a1, __int64 a2, unsigned
   unsigned __int16 v18; // cx
   unsigned __int16 v19; // r10
   __int64 v20; // rcx
-  _DWORD *v21; // rbp
+  __int64 *v21; // rbp
   _WORD v22[128]; // [rsp+40h] [rbp-138h] BYREF
 
   v3 = 0;
@@ -49,23 +49,21 @@ __int64 __fastcall NtfsScanForFreeInstance(_LIST_ENTRY *a1, __int64 a2, unsigned
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x366BAu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, a2, 222906LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 222906LL);
     }
     v9 = v7++;
     v22[v9] = *(_WORD *)(v4 + 14);
     v4 += *(unsigned int *)(v4 + 4);
     if ( v4 < a3 || v4 >= a3 + *(unsigned int *)(*(_QWORD *)(a2 + 96) + 360LL) )
     {
-      v21 = (_DWORD *)(a2 + 8);
+      v21 = (__int64 *)(a2 + 8);
       NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0xA8000366C2LL, v4, v21, 0LL, 0);
       NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0xA8000366C2LL);
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x366C2u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, (_DWORD)v21, 0, 222914LL);
-      JUMPOUT(0x14014277FLL);
+      NtfsRaiseStatusInternal(a1, 0xC0000102, v21, 0LL, 222914LL);
     }
   }
   while ( *(_DWORD *)v4 != -1 );

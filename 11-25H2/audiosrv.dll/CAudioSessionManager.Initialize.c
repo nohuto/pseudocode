@@ -155,7 +155,7 @@ __int64 __fastcall CAudioSessionManager::Initialize(CAudioSessionManager *this, 
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x3FF,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
                            v9);
   }
   return result;

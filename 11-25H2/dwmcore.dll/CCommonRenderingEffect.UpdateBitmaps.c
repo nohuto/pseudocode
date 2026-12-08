@@ -44,7 +44,7 @@ __int64 __fastcall CCommonRenderingEffect::UpdateBitmaps(CCommonRenderingEffect 
   CCachedImageProducer **v21; // r14
   __int64 v22; // rcx
   __int64 v23; // rax
-  __int64 (__fastcall *v24)(CCachedVisualImage *__hidden, struct IBitmapRealization **); // rbp
+  __int64 (__fastcall *v24)(CCachedVisualImage *, struct IBitmapRealization **); // rbp
   DWORD v25; // edi
   CGlobalCompositionSurfaceInfo *v26; // rsi
   struct IBitmapRealization *(__fastcall *v27)(CGlobalCompositionSurfaceInfo *); // rax
@@ -102,7 +102,7 @@ __int64 __fastcall CCommonRenderingEffect::UpdateBitmaps(CCommonRenderingEffect 
     v16 = v15
         ? (CMILMatrix *)(*((_QWORD *)a2 + 36) + 68LL * (unsigned int)(v15 - 1))
         : (CMILMatrix *)&CMILMatrix::Identity;
-    if ( (char *)v9 == (char *)&CCompositionSurfaceBitmap::SetCompositionMode )
+    if ( v9 == CCompositionSurfaceBitmap::SetCompositionMode )
     {
       if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v7 + 3) )
       {
@@ -113,7 +113,7 @@ __int64 __fastcall CCommonRenderingEffect::UpdateBitmaps(CCommonRenderingEffect 
       v18 = v16;
       v41 = v14;
       v19 = *(void (__fastcall **)(__int64, unsigned __int8, unsigned int, CMILMatrix *, int, __int64))(*(_QWORD *)v17 + 224LL);
-      if ( (char *)v19 == (char *)&CGlobalCompositionSurfaceInfo::SetCompositionMode )
+      if ( v19 == CGlobalCompositionSurfaceInfo::SetCompositionMode )
       {
         CGlobalCompositionSurfaceInfo::CBindInfo::SetCompositionMode(v17 + 112, v8, 0, v16, v14, v10);
         goto LABEL_20;
@@ -146,7 +146,7 @@ LABEL_20:
     v22 = *((_QWORD *)v5 + 3);
     v23 = *(_QWORD *)v20;
     *((_QWORD *)v5 + 3) = 0LL;
-    v24 = *(__int64 (__fastcall **)(CCachedVisualImage *__hidden, struct IBitmapRealization **))(v23 + 64);
+    v24 = *(__int64 (__fastcall **)(CCachedVisualImage *, struct IBitmapRealization **))(v23 + 64);
     if ( v22 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);

@@ -26,7 +26,7 @@ __int64 __fastcall SnapInteraction::InteractionTracker::SubscribeToServices(
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   signed int v14; // [rsp+50h] [rbp+8h] BYREF
 
-  winrt::com_ptr<IUnknown>::copy_ref((__int64 *)this + 5, (__int64)a3);
+  winrt::com_ptr<IUnknown>::copy_ref((__int64 *)this + 5, (struct IUnknown *)a3);
   v11 = 0;
   v12 = 0LL;
   try

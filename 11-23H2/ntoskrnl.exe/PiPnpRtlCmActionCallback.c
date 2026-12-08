@@ -252,11 +252,7 @@ LABEL_31:
       do
       {
         v76 = 0;
-        Object = PiDmListEnumObjectsWithCallback(
-                   4,
-                   v65,
-                   (__int64 (__fastcall *)(_QWORD, __int64, char *))PiPnpRtlEnumDevicesCallback,
-                   (__int64)&DestinationString);
+        Object = PiDmListEnumObjectsWithCallback(4, v65, PiPnpRtlEnumDevicesCallback, (__int64)&DestinationString);
       }
       while ( Object >= 0 && v76 );
     }
@@ -282,11 +278,7 @@ LABEL_31:
       do
       {
         v76 = 0;
-        Object = PiDmListEnumObjectsWithCallback(
-                   6,
-                   v65,
-                   (__int64 (__fastcall *)(_QWORD, __int64, char *))PiPnpRtlEnumDevicesCallback,
-                   (__int64)&DestinationString);
+        Object = PiDmListEnumObjectsWithCallback(6, v65, PiPnpRtlEnumDevicesCallback, (__int64)&DestinationString);
       }
       while ( Object >= 0 && v76 );
     }

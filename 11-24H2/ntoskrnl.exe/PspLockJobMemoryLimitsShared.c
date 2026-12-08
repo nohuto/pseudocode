@@ -11,7 +11,7 @@
  *     KeAbPreAcquire
  */
 
-signed __int64 __fastcall PspLockJobMemoryLimitsShared(__int64 a1, __int64 a2)
+signed __int64 __fastcall PspLockJobMemoryLimitsShared(__int64 a1, struct _KTHREAD *a2)
 {
   volatile signed __int64 *v2; // rdi
   __int64 *v3; // rbx
@@ -19,7 +19,7 @@ signed __int64 __fastcall PspLockJobMemoryLimitsShared(__int64 a1, __int64 a2)
 
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   v2 = (volatile signed __int64 *)(a1 + 1264);
   v3 = KeAbPreAcquire(a1 + 1264, 0LL);

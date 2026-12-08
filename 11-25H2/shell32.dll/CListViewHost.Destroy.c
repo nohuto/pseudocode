@@ -55,7 +55,7 @@ __int64 __fastcall CListViewHost::Destroy(CListViewHost *this)
         0LL,
         &PROPID_ACC_NAME,
         1);
-      SafeRelease<IViewSettings>((__int64 *)this + 132);
+      SafeRelease<IViewSettings>((IUnknown *)this + 132);
     }
     if ( *v6 )
     {

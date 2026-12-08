@@ -34,25 +34,28 @@ void __fastcall xxxProcessMousePromotionQueue(__int64 a1, __int64 a2)
   __int64 v14; // rcx
   __int64 v15; // rax
   __int64 v16; // rax
-  char v17; // di
-  unsigned __int8 v18; // si
-  __int64 v19; // rax
-  __int64 v20; // xmm0_8
-  struct tagTHREADINFO *v21; // rax
-  int v22; // r14d
-  __int64 v23; // r8
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  char v19; // di
+  unsigned __int8 v20; // si
+  __int64 v21; // rax
+  __int64 v22; // xmm0_8
+  struct tagTHREADINFO *v23; // rax
   __int64 v24; // rdx
-  __int64 v25; // rcx
-  struct tagMOUSE_PROMOTION_ENTRY *v26; // rbx
+  int v25; // r14d
+  __int64 v26; // r8
   __int64 v27; // rdx
   __int64 v28; // rcx
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // [rsp+38h] [rbp-29h] BYREF
-  int v32; // [rsp+40h] [rbp-21h]
-  _QWORD v33[3]; // [rsp+48h] [rbp-19h] BYREF
-  __int128 v34; // [rsp+60h] [rbp-1h] BYREF
-  _BYTE v35[24]; // [rsp+70h] [rbp+Fh] BYREF
+  struct tagMOUSE_PROMOTION_ENTRY *v29; // rbx
+  __int64 v30; // rdx
+  __int64 v31; // rcx
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // [rsp+38h] [rbp-29h] BYREF
+  int v35; // [rsp+40h] [rbp-21h]
+  _QWORD v36[3]; // [rsp+48h] [rbp-19h] BYREF
+  __int128 v37; // [rsp+60h] [rbp-1h] BYREF
+  _BYTE v38[24]; // [rsp+70h] [rbp+Fh] BYREF
 
   if ( !*(_QWORD *)(W32GetUserSessionState(a1, a2) + 17704) )
   {
@@ -65,7 +68,7 @@ void __fastcall xxxProcessMousePromotionQueue(__int64 a1, __int64 a2)
       *(_DWORD *)(v8 + 17712) &= ~1u;
       *(_QWORD *)(v8 + 17704) = v9;
       v10 = 0LL;
-      v34 = 0LL;
+      v37 = 0LL;
       if ( (unsigned int)Feature_PromotionUIPI__private_IsEnabledDeviceUsageNoInline() )
       {
         if ( !(unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() )
@@ -74,90 +77,90 @@ void __fastcall xxxProcessMousePromotionQueue(__int64 a1, __int64 a2)
           if ( v13 )
           {
             v14 = *(_QWORD *)(v13 + 16);
-            v10 = &v34;
+            v10 = &v37;
             v15 = *(_QWORD *)(v14 + 456);
-            *(_QWORD *)&v34 = *(_QWORD *)(v15 + 304);
-            DWORD2(v34) = *(_DWORD *)(v15 + 312);
+            *(_QWORD *)&v37 = *(_QWORD *)(v15 + 304);
+            DWORD2(v37) = *(_DWORD *)(v15 + 312);
             v16 = *(_QWORD *)(v14 + 456);
             v12 = *(int *)(v16 + 12) < 0;
-            HIDWORD(v34) = *(int *)(v16 + 12) < 0;
+            HIDWORD(v37) = *(int *)(v16 + 12) < 0;
           }
         }
       }
-      if ( !*(_DWORD *)(W32GetUserSessionState(v12, v11) + 19936) || (v17 = 1, (unsigned __int8)IsInputThread()) )
+      if ( !*(_DWORD *)(W32GetUserSessionState(v12, v11) + 19936) || (v19 = 1, (unsigned __int8)IsInputThread(v18, v17)) )
       {
-        v17 = 0;
+        v19 = 0;
       }
       while ( 1 )
       {
-        v26 = DequeueMousePromotionEntry(v7);
-        if ( !v26 )
+        v29 = DequeueMousePromotionEntry(v7);
+        if ( !v29 )
         {
           break;
         }
-        v18 = 0;
+        v20 = 0;
         if ( !(unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline()
-          && (*((_DWORD *)v26 + 16) & 0x20) != 0 )
+          && (*((_DWORD *)v29 + 16) & 0x20) != 0 )
         {
           if ( (unsigned __int8)HasCapture() )
           {
-            v19 = *((_QWORD *)PtiCurrent() + 57);
-            v20 = *(_QWORD *)(v19 + 304);
-            LODWORD(v19) = *(_DWORD *)(v19 + 312);
-            v31 = v20;
-            v32 = v19;
-            if ( !(unsigned int)CheckIntegrityAccessToCapture(&v31) )
+            v21 = *((_QWORD *)PtiCurrent() + 57);
+            v22 = *(_QWORD *)(v21 + 304);
+            LODWORD(v21) = *(_DWORD *)(v21 + 312);
+            v34 = v22;
+            v35 = v21;
+            if ( !(unsigned int)CheckIntegrityAccessToCapture(&v34) )
             {
-              v18 = 1;
-              v17 = 1;
+              v20 = 1;
+              v19 = 1;
             }
           }
         }
-        v21 = PtiCurrent();
-        v33[0] = *((_QWORD *)v21 + 47);
-        *((_QWORD *)v21 + 47) = v33;
-        v33[2] = FreePointerDeviceCalibrationInfo;
-        v33[1] = v26;
-        UserSessionSwitchLeaveCrit();
-        v22 = v18 | 0x100;
-        if ( !v17 )
+        v23 = PtiCurrent();
+        v36[0] = *((_QWORD *)v23 + 47);
+        *((_QWORD *)v23 + 47) = v36;
+        v36[2] = FreePointerDeviceCalibrationInfo;
+        v36[1] = v29;
+        UserSessionSwitchLeaveCrit(v36, v24);
+        v25 = v20 | 0x100;
+        if ( !v19 )
         {
-          v22 = v18;
+          v25 = v20;
         }
         if ( (unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() )
         {
-          UIPrivilegeIsolation::SourceSecurityIdentityStorage::Deserialize((__int64)v26 + 44, (__int64)v35);
-          v23 = 0LL;
+          UIPrivilegeIsolation::SourceSecurityIdentityStorage::Deserialize((__int64)v29 + 44, (__int64)v38);
+          v26 = 0LL;
         }
         else
         {
-          v23 = (__int64)v10;
-          if ( v18 )
+          v26 = (__int64)v10;
+          if ( v20 )
           {
-            v23 = 0LL;
+            v26 = 0LL;
           }
         }
-        xxxSendMousePromotion((__int64)v26, v22, v23);
+        xxxSendMousePromotion((__int64)v29, v25, v26);
         EnterCrit(1LL, 0LL);
-        *((_QWORD *)PtiCurrent() + 47) = v33[0];
-        Win32FreePool(v26);
+        *((_QWORD *)PtiCurrent() + 47) = v36[0];
+        Win32FreePool(v29);
       }
-      if ( v17 )
+      if ( v19 )
       {
-        if ( *(_DWORD *)(W32GetUserSessionState(v25, v24) + 19936) )
+        if ( *(_DWORD *)(W32GetUserSessionState(v28, v27) + 19936) )
         {
-          if ( (unsigned __int8)IsInputThread() )
+          if ( (unsigned __int8)IsInputThread(v31, v30) )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1758);
           }
-          xxxWaitForDITMouseInjectionFlush(v30, v29);
+          xxxWaitForDITMouseInjectionFlush(v33, v32);
         }
       }
       else
       {
         xxxProcessMouseEvent();
       }
-      *(_QWORD *)(W32GetUserSessionState(v28, v27) + 17704) = 0LL;
+      *(_QWORD *)(W32GetUserSessionState(v31, v30) + 17704) = 0LL;
     }
   }
 }

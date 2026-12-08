@@ -61,7 +61,7 @@ __int64 __fastcall TabletModePositioner::SubscribeToServices(TabletModePositione
   v40 = 0LL;
   v39 = 0LL;
   QueryService = a2->lpVtbl->QueryService;
-  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 39);
+  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 39);
   v6 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
          a2,
          &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

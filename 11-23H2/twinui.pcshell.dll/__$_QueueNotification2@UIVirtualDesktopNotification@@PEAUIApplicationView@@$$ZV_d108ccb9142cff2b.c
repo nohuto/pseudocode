@@ -26,7 +26,7 @@ __int64 __fastcall ____QueueNotification2_UIVirtualDesktopNotification__PEAUIApp
   __int64 v9; // rbx
   volatile signed __int32 *v10; // rcx
   int v11; // esi
-  __int64 (__fastcall *v13)(); // [rsp+30h] [rbp-20h] BYREF
+  __int64 (__fastcall *v13)(__int64); // [rsp+30h] [rbp-20h] BYREF
   struct IObjectArray *v14; // [rsp+38h] [rbp-18h] BYREF
   __int64 v15[2]; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]

@@ -40,7 +40,7 @@ __int64 __fastcall DxgkQueryStatisticsInternal(ULONG64 a1, char a2, __int64 a3)
   _OWORD *v9; // rcx
   __int64 v10; // rdx
   DXGGLOBAL *Global; // rax
-  struct DXGADAPTER *v12; // r14
+  DXGADAPTER *v12; // r14
   struct DXGPROCESS *v13; // r13
   __int64 v14; // rdx
   __int64 v15; // rcx
@@ -49,7 +49,7 @@ __int64 __fastcall DxgkQueryStatisticsInternal(ULONG64 a1, char a2, __int64 a3)
   DXGADAPTER *v18; // r14
   DXGADAPTER *v19; // rbx
   int Statistics; // eax
-  BOOL v21; // ecx
+  _BOOL8 v21; // rcx
   int ProcessStatistics; // eax
   int v23; // eax
   unsigned int v24; // ecx

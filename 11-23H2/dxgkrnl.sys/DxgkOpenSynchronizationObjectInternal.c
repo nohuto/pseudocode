@@ -40,7 +40,7 @@ __int64 __fastcall DxgkOpenSynchronizationObjectInternal(
   unsigned __int64 v19; // rdi
   __int64 v20; // rcx
   __int64 v21; // r8
-  struct _D3DKMT_OPENSYNCHRONIZATIONOBJECT *v22; // rax
+  D3DKMT_HANDLE *p_hSharedHandle; // rax
   _DWORD *p_hSyncObject; // rdx
   PERESOURCE *v24; // rax
   struct DXGADAPTERSYNCOBJECT *v25[2]; // [rsp+50h] [rbp-58h] BYREF
@@ -73,12 +73,12 @@ __int64 __fastcall DxgkOpenSynchronizationObjectInternal(
   {
     if ( a2 )
     {
-      v22 = a1;
+      p_hSharedHandle = &a1->hSharedHandle;
       if ( (unsigned __int64)a1 >= MmUserProbeAddress )
       {
-        v22 = (struct _D3DKMT_OPENSYNCHRONIZATIONOBJECT *)MmUserProbeAddress;
+        p_hSharedHandle = (D3DKMT_HANDLE *)MmUserProbeAddress;
       }
-      hSharedHandle = v22->hSharedHandle;
+      hSharedHandle = *p_hSharedHandle;
     }
     else
     {

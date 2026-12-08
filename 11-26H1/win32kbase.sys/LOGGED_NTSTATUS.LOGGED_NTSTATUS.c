@@ -9,17 +9,17 @@
  *     EngBugCheckEx
  */
 
-int *__fastcall LOGGED_NTSTATUS::LOGGED_NTSTATUS(int *a1, int a2, int a3)
+int *__fastcall LOGGED_NTSTATUS::LOGGED_NTSTATUS(LUID *a1, int a2, int a3)
 {
   ULONG_PTR v3; // rdi
   ULONG_PTR v5; // rsi
 
   v3 = a2;
-  *a1 = a2;
+  a1->LowPart = a2;
   v5 = a3;
   if ( a2 < 0 && a3 && !(unsigned int)PsGetCurrentProcessSessionId() )
   {
     EngBugCheckEx(0x164u, 0x3DuLL, v5, v3, 0LL);
   }
-  return a1;
+  return (int *)a1;
 }

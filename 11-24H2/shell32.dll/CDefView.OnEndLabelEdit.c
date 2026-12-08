@@ -32,7 +32,7 @@ __int64 __fastcall CDefView::OnEndLabelEdit(__int64 a1, struct IItem *a2, const 
   char IsEnabled; // al
   CDefView *v15; // rcx
   _BYTE v17[32]; // [rsp+30h] [rbp-49h] BYREF
-  _QWORD v18[3]; // [rsp+50h] [rbp-29h] BYREF
+  LPCITEMIDLIST v18[3]; // [rsp+50h] [rbp-29h] BYREF
   LPCITEMIDLIST pidl; // [rsp+68h] [rbp-11h] BYREF
   int v20; // [rsp+70h] [rbp-9h] BYREF
   __int64 v21; // [rsp+78h] [rbp-1h] BYREF
@@ -108,7 +108,7 @@ __int64 __fastcall CDefView::OnEndLabelEdit(__int64 a1, struct IItem *a2, const 
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
   }
-  SafeRelease<IViewSettings>((__int64 *)(a1 + 328));
+  SafeRelease<IViewSettings>((IUnknown *)(a1 + 328));
   if ( v13 >= 0 && !a4 )
   {
     CDefView::_AddToRecentDocs((CDefView *)(a1 - 344), pidl);

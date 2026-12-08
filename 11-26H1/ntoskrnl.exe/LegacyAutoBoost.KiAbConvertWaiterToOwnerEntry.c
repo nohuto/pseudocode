@@ -46,7 +46,7 @@ void __fastcall LegacyAutoBoost::KiAbConvertWaiterToOwnerEntry(
   __int64 v15; // rdi
   unsigned __int64 v16; // rax
   __int64 v17; // rax
-  _QWORD *v18; // rdx
+  struct _KLOCK_ENTRY *v18; // rdx
   __int64 v19; // r12
   int v20; // r14d
   struct _KPRCB *v21; // rdx
@@ -70,7 +70,7 @@ void __fastcall LegacyAutoBoost::KiAbConvertWaiterToOwnerEntry(
   struct _SINGLE_LIST_ENTRY v40; // [rsp+20h] [rbp-30h] BYREF
   __int64 v41; // [rsp+28h] [rbp-28h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
-  unsigned int v43; // [rsp+98h] [rbp+48h] BYREF
+  _KSCHEDULING_GROUP_POLICY v43; // [rsp+98h] [rbp+48h] BYREF
   int v44; // [rsp+A0h] [rbp+50h]
   unsigned __int64 v45; // [rsp+A8h] [rbp+58h]
 
@@ -90,8 +90,8 @@ void __fastcall LegacyAutoBoost::KiAbConvertWaiterToOwnerEntry(
   if ( SLOBYTE(this->Header.WaitListHead.Flink) >= 0 )
   {
     v26 = ((v8 >> 4) & 0x3FF) << 6;
-    v12 = (LONG *)((char *)&unk_140E165C0 + v26 + 16);
-    v11 = (__int64)&unk_140E165C0 + v26;
+    v12 = (LONG *)((char *)&qword_140E165C0[2] + v26);
+    v11 = (__int64)qword_140E165C0 + v26;
   }
   else
   {
@@ -159,9 +159,9 @@ LABEL_74:
   }
   LockHandle.LockQueue.Next = 0LL;
   LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(v15 + 56);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v18 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v15 + 56), (__int64)&LockHandle);
+    v18 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v15 + 56), (__int64)&LockHandle);
     if ( v18 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v18);
@@ -209,7 +209,7 @@ LABEL_74:
       if ( (CurrentRunTime & 0x40000000) != 0 )
       {
         _InterlockedDecrement((volatile signed __int32 *)(BugCheckParameter1 + 860));
-        PsBoostThreadIo((LegacyAutoBoost *)BugCheckParameter1);
+        PsBoostThreadIo((LegacyAutoBoost *)BugCheckParameter1, 1, v29, v30);
       }
       if ( CurrentRunTime < 0 )
       {
@@ -222,7 +222,7 @@ LABEL_74:
       v32 = CurrentRunTime & 0x3FFFFFFF;
       if ( (CurrentRunTime & 0x3FFFFFFF) != 0 )
       {
-        v43 = 0;
+        v43.Value = 0;
         _BitScanForward((unsigned int *)&v33, v32);
         do
         {
@@ -299,7 +299,7 @@ LABEL_69:
   CurrentPrcb = KeGetCurrentPrcb();
   v23 = (struct _SINGLE_LIST_ENTRY *)(BugCheckParameter1 + 816);
   v24 = 0;
-  v43 = 0;
+  v43.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
   {
     do
@@ -334,8 +334,7 @@ LABEL_40:
   v25 = v41;
   if ( KiIrqlFlags )
   {
-    LOBYTE(v21) = v41;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v21);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v41);
   }
   __writecr8(v25);
 LABEL_43:

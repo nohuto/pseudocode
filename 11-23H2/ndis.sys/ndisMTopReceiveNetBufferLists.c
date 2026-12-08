@@ -107,7 +107,7 @@ void __fastcall ndisMTopReceiveNetBufferLists(
   int v78; // [rsp+44h] [rbp-94h]
   unsigned int v79; // [rsp+48h] [rbp-90h]
   __int64 v80; // [rsp+50h] [rbp-88h]
-  void (__fastcall *v81)(_QWORD, _QWORD); // [rsp+58h] [rbp-80h] BYREF
+  __int64 v81; // [rsp+58h] [rbp-80h] BYREF
   __int64 v82; // [rsp+60h] [rbp-78h]
   int v83; // [rsp+68h] [rbp-70h]
   __int64 v84; // [rsp+70h] [rbp-68h]
@@ -326,10 +326,10 @@ LABEL_32:
   {
     LODWORD(v82) = v38;
     HIDWORD(v82) = v8[20];
-    v81 = (void (__fastcall *)(_QWORD, _QWORD))*((_QWORD *)v8 + 5);
+    v81 = *((_QWORD *)v8 + 5);
     if ( !v81 )
     {
-      v81 = (void (__fastcall *)(_QWORD, _QWORD))*((_QWORD *)v8 + 5);
+      v81 = *((_QWORD *)v8 + 5);
     }
   }
   v39 = v7;

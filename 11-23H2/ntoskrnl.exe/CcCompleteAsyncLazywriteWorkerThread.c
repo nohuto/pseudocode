@@ -47,7 +47,7 @@ char __fastcall CcCompleteAsyncLazywriteWorkerThread(__int64 a1)
     *v8 = a1;
     *(_QWORD *)(v1 + 408) = a1;
     --*(_DWORD *)(v1 + 416);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

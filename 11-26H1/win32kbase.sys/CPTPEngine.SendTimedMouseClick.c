@@ -13,7 +13,7 @@
 void __fastcall CPTPEngine::SendTimedMouseClick(struct tagPOINT *this, int a2, struct tagPOINT a3, LONG a4)
 {
   LONG y; // eax
-  int v9; // r8d
+  LONG v9; // r8d
   __int128 v10; // [rsp+20h] [rbp-48h]
   __int128 v11; // [rsp+40h] [rbp-28h] BYREF
   __int64 v12; // [rsp+50h] [rbp-18h]

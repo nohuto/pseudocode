@@ -17,26 +17,26 @@ __int64 __fastcall IsPciDeviceWorker(__int64 a1, int a2, __int64 a3, _QWORD *a4)
 {
   char v5; // r15
   int v6; // esi
-  __int64 *v7; // rcx
+  _QWORD *v7; // rcx
   _BYTE *v8; // rax
   __int64 v9; // rdi
   int v10; // eax
-  __int64 v11; // r14
+  _QWORD *v11; // r14
   __int64 *v12; // rbp
   const char *v13; // rcx
   int v14; // eax
-  __int64 *v15; // rcx
+  _QWORD *v15; // rcx
   __int64 *v16; // rbp
   _BYTE *v17; // rax
   __int64 v18; // rcx
   int v19; // eax
   int v20; // eax
   int v21; // eax
-  __int64 *v22; // rcx
-  __int64 v23; // rax
+  __int64 v22; // rcx
+  volatile signed __int32 *v23; // rax
   volatile signed __int32 *v24; // rbp
   int v25; // eax
-  __int64 *v26; // rdx
+  __int64 v26; // rdx
   int v27; // eax
   volatile signed __int32 *v29; // rax
   __int64 v30; // rbp
@@ -47,12 +47,12 @@ __int64 __fastcall IsPciDeviceWorker(__int64 a1, int a2, __int64 a3, _QWORD *a4)
   v5 = 0;
   v6 = a2;
   _InterlockedIncrement((volatile signed __int32 *)a4 + 9);
-  v7 = (__int64 *)*a4;
+  v7 = (_QWORD *)*a4;
   if ( *a4 )
   {
-    if ( *(_WORD *)(*v7 + 66) == 6 && a2 >= 0 )
+    if ( *(_WORD *)(*v7 + 66LL) == 6 && a2 >= 0 )
     {
-      v9 = *(_QWORD *)(*v7 + 104);
+      v9 = *(_QWORD *)(*v7 + 104LL);
       if ( v9 )
       {
         if ( (*(_QWORD *)(v9 + 8) & 0x102000000LL) != 0 )
@@ -63,7 +63,7 @@ __int64 __fastcall IsPciDeviceWorker(__int64 a1, int a2, __int64 a3, _QWORD *a4)
         v10 = *((_DWORD *)a4 + 2);
         if ( (v10 & 1) == 0 )
         {
-          v11 = (__int64)(a4 + 2);
+          v11 = a4 + 2;
           *((_DWORD *)a4 + 2) = v10 | 1;
           a4[2] = 0LL;
           v12 = AMLIGetNamedChild(v7, 1145653343);
@@ -75,9 +75,9 @@ __int64 __fastcall IsPciDeviceWorker(__int64 a1, int a2, __int64 a3, _QWORD *a4)
                    738722310,
                    0LL,
                    0,
-                   (__int64)&IsPciDeviceWorker,
+                   (__int64)IsPciDeviceWorker,
                    (__int64)a4,
-                   v11,
+                   (__int64)v11,
                    0LL);
             AMLIDereferenceHandleEx((volatile signed __int32 *)v12);
             if ( v6 == 259 )
@@ -116,7 +116,7 @@ LABEL_67:
         v14 = *((_DWORD *)a4 + 2);
         if ( (v14 & 0x80u) == 0 )
         {
-          v15 = (__int64 *)*a4;
+          v15 = (_QWORD *)*a4;
           a4[3] = 0LL;
           *((_DWORD *)a4 + 2) = v14 | 0x80;
           v16 = AMLIGetNamedChild(v15, 1145652063);
@@ -128,7 +128,7 @@ LABEL_67:
                    738722055,
                    0LL,
                    0,
-                   (__int64)&IsPciDeviceWorker,
+                   (__int64)IsPciDeviceWorker,
                    (__int64)a4,
                    (__int64)(a4 + 3),
                    0LL);
@@ -166,7 +166,7 @@ LABEL_30:
                       -1543240702,
                       0LL,
                       0,
-                      (__int64)&IsPciDeviceWorker,
+                      (__int64)IsPciDeviceWorker,
                       (__int64)a4,
                       (__int64)a4 + 12,
                       0LL);
@@ -195,16 +195,16 @@ LABEL_30:
           {
             goto LABEL_44;
           }
-          v22 = (__int64 *)*a4;
+          v22 = *a4;
           *((_DWORD *)a4 + 2) = v21 | 0x20;
-          v23 = AMLIGetParent((__int64)v22);
-          v24 = (volatile signed __int32 *)v23;
+          v23 = (volatile signed __int32 *)AMLIGetParent(v22);
+          v24 = v23;
           if ( !v23 )
           {
             v6 = -1073741661;
             goto LABEL_12;
           }
-          v6 = IsPciBusAsync(v23, &IsPciDeviceWorker, a4, a4 + 4);
+          v6 = IsPciBusAsync(v23, (__int64)IsPciDeviceWorker, (__int64)a4, (_BYTE *)a4 + 32);
           AMLIDereferenceHandleEx(v24);
           if ( v6 != 259 )
           {
@@ -220,16 +220,9 @@ LABEL_44:
             v25 = *((_DWORD *)a4 + 2);
             if ( (v25 & 0x40) == 0 )
             {
-              v26 = (__int64 *)*a4;
+              v26 = *a4;
               *((_DWORD *)a4 + 2) = v25 | 0x40;
-              v27 = PciConfigInternal(
-                      0,
-                      (_DWORD)v26,
-                      0,
-                      15,
-                      (__int64)&IsPciDeviceWorker,
-                      (__int64)a4,
-                      (__int64)(a4 + 8));
+              v27 = PciConfigInternal(0LL, v26, 0LL, 15LL, (__int64)IsPciDeviceWorker, (__int64)a4, (__int64)(a4 + 8));
               v6 = v27;
               if ( v27 == 259 )
               {

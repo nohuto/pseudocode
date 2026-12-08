@@ -79,14 +79,7 @@ __int64 __fastcall NtfsReadFromPlex(__int64 a1, _IRP *a2)
   v34 = 0LL;
   v37 = 0LL;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v5 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)&v41,
-         v47,
-         (__int64)&v34,
-         (__int64)&v37,
-         0);
+  v5 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v41, v47, (__int64)&v34, (__int64)&v37, 0);
   if ( ((v5 - 2) & 0xFFFFFFFD) != 0 )
   {
     v6 = -1073741811;
@@ -327,7 +320,7 @@ LABEL_70:
             DWORD2(v50) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v48[10] + 16LL * v22 + 8) + 184LL) - 64LL);
             HIDWORD(v50) = HIDWORD(v36->MdlAddress);
             v37 = 0LL;
-            v25 = (char *)NtfsMapUserBuffer((__int64)a2, 16);
+            v25 = (char *)NtfsMapUserBuffer(a2, 16);
             v12 = NtfsDeviceIoControl(
                     a1,
                     *(_DEVICE_OBJECT **)(v41 + 224),
@@ -390,7 +383,7 @@ LABEL_81:
   *(_QWORD *)&v50 = v10;
   DWORD2(v50) = MdlAddress_low;
   HIDWORD(v50) = HIDWORD(MasterIrp->MdlAddress);
-  v14 = NtfsMapUserBuffer((__int64)a2, 16);
+  v14 = NtfsMapUserBuffer(a2, 16);
   p_Information = &a2->IoStatus.Information;
   v12 = NtfsDeviceIoControl(
           a1,
@@ -420,7 +413,7 @@ LABEL_83:
     {
       v28 = v35;
       v29 = v33 - v35;
-      v30 = (char *)NtfsMapUserBuffer((__int64)a2, 16);
+      v30 = (char *)NtfsMapUserBuffer(a2, 16);
       memset(&v30[v28], 0, v29);
       *p_Information = v28;
     }

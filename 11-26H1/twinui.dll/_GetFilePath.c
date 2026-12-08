@@ -36,7 +36,7 @@ __int64 __fastcall _GetFilePath(PCWSTR pszMore, unsigned __int16 **a2)
       v4 = StringCchCatW(pszPathOut, 260LL, L".lnk");
       if ( v4 >= 0 )
       {
-        v4 = _AllocString<CTCoAllocPolicy>(v6, v5, pszPathOut, a2);
+        v4 = _AllocString<CTCoAllocPolicy>(v6, v5, pszPathOut, (HSTRING_HEADER *)a2);
       }
     }
   }

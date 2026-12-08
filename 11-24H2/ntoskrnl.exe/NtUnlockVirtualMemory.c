@@ -37,7 +37,7 @@
 NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T RegionSize, ULONG MapType)
 {
   NTSTATUS result; // eax
-  char *v6; // rsi
+  _KPROCESS *v6; // rsi
   unsigned __int64 v7; // r12
   ULONG_PTR v8; // r15
   int v9; // ebx
@@ -96,7 +96,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
   {
     return result;
   }
-  v6 = (char *)Object + 1024;
+  v6 = (_KPROCESS *)((char *)Object + 1024);
   v7 = 0LL;
   v39 = 0LL;
   v8 = 0LL;
@@ -120,7 +120,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
     goto LABEL_87;
   }
   v14 = 0LL;
-  v29 = MiLockWorkingSetShared((__int64)v6);
+  v29 = MiLockWorkingSetShared(v6);
   if ( v12 <= v11 )
   {
     v15 = 0xFFFFF68000000000uLL;
@@ -147,7 +147,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
             v14 = 0LL;
           }
           MiUnlockWorkingSetShared((__int64)v6, v29);
-          MiLockWorkingSetShared((__int64)v6);
+          MiLockWorkingSetShared(v6);
         }
         v15 = 0xFFFFF68000000000uLL;
       }
@@ -341,7 +341,7 @@ LABEL_87:
         MiUnlockPageTable((__int64)v6, v14);
         v14 = 0LL;
         MiUnlockWorkingSetShared((__int64)v6, v29);
-        MiLockWorkingSetShared((__int64)v6);
+        MiLockWorkingSetShared(v6);
       }
       v11 = v41;
     }

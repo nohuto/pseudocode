@@ -221,7 +221,7 @@ LABEL_175:
     CmpUnlockKcb(v9);
     goto LABEL_177;
   }
-  if ( CmpIsKeyDeletedForKeyBody((__int64)a1, 0LL) )
+  if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) )
   {
     v11 = -1073741535;
     goto LABEL_175;
@@ -340,7 +340,7 @@ LABEL_166:
         v11 = -1073741431;
         goto LABEL_65;
       }
-      if ( CmpIsKeyDeletedForKeyBody((__int64)a1, 0LL) )
+      if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) )
       {
         goto LABEL_69;
       }

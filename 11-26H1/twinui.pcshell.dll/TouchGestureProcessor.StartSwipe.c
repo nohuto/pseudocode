@@ -49,12 +49,12 @@ void __fastcall TouchGestureProcessor::StartSwipe(
   __int128 v25; // [rsp+48h] [rbp-18h]
   int v26; // [rsp+58h] [rbp-8h]
   int v27; // [rsp+A8h] [rbp+48h] BYREF
-  volatile signed __int32 *v28; // [rsp+B0h] [rbp+50h] BYREF
+  RTL_SRWLOCK v28; // [rsp+B0h] [rbp+50h] BYREF
   volatile signed __int32 *v29; // [rsp+B8h] [rbp+58h] BYREF
 
   v27 = a2;
   SwipeType = TouchGestureProcessor::GetSwipeType((__int64)this, *(float *)a3, *((float *)a3 + 1));
-  LODWORD(v28) = SwipeType;
+  LODWORD(v28.Ptr) = SwipeType;
   TouchGestureTelemetry::TouchSwipeStarted<unsigned int &,enum TouchGestureType &>(&v27, (int *)&v28);
   if ( SwipeType )
   {
@@ -66,36 +66,40 @@ void __fastcall TouchGestureProcessor::StartSwipe(
     {
       v8 = a2;
     }
-    tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>>(&v28, v7);
+    tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>>(
+      (volatile signed __int32 **)&v28,
+      v7);
     if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)&v28) )
     {
       v9 = tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::operator->(
-             &v28,
+             (volatile signed __int32 **)&v28,
              (__int64 *)&v29);
       *(_DWORD *)(*v9 + 272) |= SwipeType;
       tip2::test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>(&v29);
       *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::operator->(
-                     &v28,
+                     (volatile signed __int32 **)&v28,
                      (__int64 *)&v29)
                 + 276) = v8;
       tip2::test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>(&v29);
     }
-    wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>(&v28);
+    wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v28);
     TouchGestureSettings::GetTouchGestureTarget(*((_QWORD *)this + 2), (__int64 *)&v22, v8, SwipeType);
     if ( v22 )
     {
-      tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>>(&v28, v10);
+      tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>>(
+        (volatile signed __int32 **)&v28,
+        v10);
       if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)&v28) )
       {
         *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::operator->(
-                      &v28,
+                      (volatile signed __int32 **)&v28,
                       (__int64 *)&v29)
                  + 280) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>(&v29);
       }
-      wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>(&v28);
+      wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v28);
       TouchGestureProcessor::FinishPreviousGestureIfNeeded((__int64)this, &v22);
-      v11 = std::chrono::steady_clock::now((__int64 *)&v28);
+      v11 = std::chrono::steady_clock::now(&v28);
       v12 = *v11;
       *((_QWORD *)this + 14) = *v11;
       v25 = 0LL;
@@ -131,16 +135,18 @@ void __fastcall TouchGestureProcessor::StartSwipe(
         }
       }
       v16 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _DWORD *))(*v22 + 24))(v22, *((unsigned int *)i + 7), v24);
-      tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>>(&v28, v17);
+      tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>>(
+        (volatile signed __int32 **)&v28,
+        v17);
       if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)&v28) )
       {
         *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::operator->(
-                       &v28,
+                       (volatile signed __int32 **)&v28,
                        (__int64 *)&v29)
                   + 288) = v16;
         tip2::test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>>(&v29);
       }
-      wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>(&v28);
+      wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v28);
       *((_DWORD *)this + 27) = v8;
       v18 = v22;
       if ( *(__int64 **)this != v22 )
@@ -157,15 +163,17 @@ void __fastcall TouchGestureProcessor::StartSwipe(
       }
       *((_WORD *)this + 146) = 0;
       *((_DWORD *)this + 72) = 0;
-      v28 = 0LL;
-      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 1, (__int64 *)&v28);
-      if ( v28 )
+      v28.Ptr = 0LL;
+      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
+        (IUnknownVtbl *)((char *)this + 8),
+        (__int64 *)&v28);
+      if ( v28.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v28);
       }
       v23 = *(_QWORD *)(*((_QWORD *)this + 2) + 24LL);
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v23);
-      LOBYTE(v28) = *((_QWORD *)this + 1) != 0LL;
+      LOBYTE(v28.Ptr) = *((_QWORD *)this + 1) != 0LL;
       v19 = (__int64 *)*((_QWORD *)this + 18);
       if ( *((_BYTE *)v19 + 25) )
       {

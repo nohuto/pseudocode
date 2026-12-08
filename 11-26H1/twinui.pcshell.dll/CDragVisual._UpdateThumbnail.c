@@ -34,7 +34,7 @@ void __fastcall CDragVisual::_UpdateThumbnail(__int64 a1, unsigned int a2, char 
   int v20; // [rsp+28h] [rbp-58h]
   __int64 v21; // [rsp+40h] [rbp-40h] BYREF
   __int64 v22; // [rsp+48h] [rbp-38h] BYREF
-  __int64 v23[2]; // [rsp+50h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+50h] [rbp-30h] BYREF
   tagRECT rc; // [rsp+60h] [rbp-20h] BYREF
 
   if ( !*(_QWORD *)(a1 + 112) )
@@ -43,7 +43,7 @@ void __fastcall CDragVisual::_UpdateThumbnail(__int64 a1, unsigned int a2, char 
   }
   v21 = *(_QWORD *)(a1 + 72);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v21);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v23, &v21, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v23, &v21, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
   if ( (a3 & 5) != 0 )
   {
@@ -134,5 +134,5 @@ LABEL_13:
       0LL);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v23);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v23);
 }

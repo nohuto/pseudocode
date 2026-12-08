@@ -37,7 +37,7 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPositionForPeoplePane(
   __int64 v19; // rdx
   int v20; // eax
   struct IApplicationViewPosition *v21; // rax
-  __int64 v22; // [rsp+30h] [rbp-39h] BYREF
+  struct IUnknown v22; // [rsp+30h] [rbp-39h] BYREF
   void *v23; // [rsp+38h] [rbp-31h] BYREF
   struct IApplicationViewPosition *v24; // [rsp+40h] [rbp-29h] BYREF
   __int64 v25; // [rsp+48h] [rbp-21h] BYREF
@@ -59,7 +59,7 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPositionForPeoplePane(
   v9 = ApplicationFromView;
   if ( ApplicationFromView >= 0 )
   {
-    v22 = 0LL;
+    v22.lpVtbl = 0LL;
     v10 = v25;
     v11 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v25 + 24LL);
     v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v22);
@@ -73,13 +73,13 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPositionForPeoplePane(
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
         (const char *)(unsigned int)v13);
 LABEL_7:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
       goto LABEL_26;
     }
     v26 = 0LL;
     v14 = 0;
     v23 = 0LL;
-    if ( (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v22 + 32LL))(v22, &v26) < 0
+    if ( (*((int (__fastcall **)(IUnknownVtbl *, __int64 *))v22.lpVtbl->QueryInterface + 4))(v22.lpVtbl, &v26) < 0
       || (v14 = ~(_DWORD)v26,
           v15 = *((_QWORD *)this + 41),
           v16 = *(__int64 (__fastcall **)(__int64, _QWORD, void **))(*(_QWORD *)v15 + 96LL),
@@ -140,7 +140,7 @@ LABEL_7:
             *a3 = v21;
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
             wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v23);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
             v9 = 0;
             goto LABEL_26;
           }

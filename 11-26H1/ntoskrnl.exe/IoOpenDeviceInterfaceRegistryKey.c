@@ -86,6 +86,6 @@ LABEL_12:
   ExReleaseResourceLite(&PnpRegistryDeviceResource);
   KeLeaveCriticalRegion();
 LABEL_14:
-  PnpUnicodeStringToWstrFree(v6, (__int64)SymbolicLinkName);
+  PnpUnicodeStringToWstrFree(v6, SymbolicLinkName);
   return v14;
 }

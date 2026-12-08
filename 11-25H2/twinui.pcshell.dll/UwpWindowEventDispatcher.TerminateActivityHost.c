@@ -30,7 +30,7 @@ __int64 __fastcall UwpWindowEventDispatcher::TerminateActivityHost(__int64 a1, u
   const char *v15; // r9
   __int64 result; // rax
   __int64 v17; // [rsp+20h] [rbp-48h] BYREF
-  __int64 (__fastcall ***v18)(__int64, int *, __int64); // [rsp+28h] [rbp-40h] BYREF
+  RTL_SRWLOCK v18; // [rsp+28h] [rbp-40h] BYREF
   PCWSTR StringRawBuffer; // [rsp+30h] [rbp-38h] BYREF
   RTL_SRWLOCK *v20[6]; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
@@ -41,16 +41,16 @@ __int64 __fastcall UwpWindowEventDispatcher::TerminateActivityHost(__int64 a1, u
   v23 = a2;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(v20, (RTL_SRWLOCK *)(a1 + 264));
   string = 0LL;
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   try
   {
     CachedView = UwpWindowEventDispatcher::GetCachedView(a1 - 224, &v22, a2);
-    v7 = *wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)&v18, CachedView);
+    v7 = *wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(&v18, CachedView);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v22);
     if ( v7 )
     {
       wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>(
-        &v18,
+        (__int64 (__fastcall ****)(__int64, int *, __int64))&v18,
         &v22);
       v8 = v22;
       v9 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v22 + 56LL);

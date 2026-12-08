@@ -60,8 +60,8 @@ void __fastcall ndisDevicePowerDown(const GUID *a1)
   struct _NDIS_MINIPORT_BLOCK *v19; // rdx
   unsigned __int8 v20; // al
   KIRQL v21; // dl
-  signed __int32 v22; // eax
-  signed __int32 v23; // ett
+  unsigned int v22; // eax
+  unsigned int v23; // ett
   __int64 v24; // rax
   __int64 v25; // [rsp+38h] [rbp-D0h]
   __int64 v26; // [rsp+40h] [rbp-C8h]
@@ -226,7 +226,7 @@ void __fastcall ndisDevicePowerDown(const GUID *a1)
   {
     SetMiniportDeviceState = ndisPmInitializeMiniport(Data4);
   }
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)a1[-12].Data4);
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *)a1[-12].Data4);
   if ( SetMiniportDeviceState )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )

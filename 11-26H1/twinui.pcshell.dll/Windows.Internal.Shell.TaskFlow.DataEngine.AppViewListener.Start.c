@@ -32,7 +32,7 @@ __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListen
   {
     v5 = ppv;
     v6 = *(__int64 (__fastcall **)(LPVOID, GUID *, GUID *, __int64 *))(*(_QWORD *)ppv + 24LL);
-    v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 12);
+    v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 12);
     v2 = v6(v5, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, v7);
     v3 = v2;
     if ( v2 >= 0 )
@@ -45,7 +45,7 @@ __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListen
       if ( v2 >= 0 )
       {
         _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-          v9,
+          (struct tagRECT *)v9,
           (__int64)&ppv,
           (__int64)this);
         v2 = (*(__int64 (__fastcall **)(_QWORD, Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener *))(**((_QWORD **)this + 11) + 48LL))(

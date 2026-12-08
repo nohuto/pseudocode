@@ -23,7 +23,7 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
   __int64 v8; // r14
   __int64 v9; // rcx
   __int64 v10; // r8
-  __int64 v12; // r15
+  __int64 *v12; // r15
   __int64 v13; // rbp
   __int64 v14; // rbp
   __int64 v15; // rcx
@@ -116,10 +116,10 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
     ExReleasePushLockExclusiveEx((PULONG_PTR)(v8 + 304), 0);
   }
   KeLeaveCriticalRegion();
-  v12 = (__int64)a2[1];
+  v12 = a2[1];
   a2[26] = (__int64 *)a5;
-  v13 = *(_QWORD *)v12;
-  *(_BYTE *)(v12 + 56) = 1;
+  v13 = *v12;
+  *((_BYTE *)v12 + 56) = 1;
   v14 = v13 + 44512;
   if ( v14 && *(struct _KTHREAD **)(v14 + 8) == KeGetCurrentThread() )
   {
@@ -140,10 +140,10 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
     ExAcquirePushLockExclusiveEx((PULONG_PTR)v14, 0);
   }
   *(_QWORD *)(v14 + 8) = KeGetCurrentThread();
-  if ( (*(_DWORD *)(v12 + 60) & 7) == 4 )
+  if ( (*((_DWORD *)v12 + 15) & 7) == 4 )
   {
-    VIDMM_DEVICE::MoveToPenaltyBoxBandNoLock(v12, 3);
-    KeSetEvent(*(PRKEVENT *)(**(_QWORD **)v12 + 176LL), 0, 0);
+    VIDMM_DEVICE::MoveToPenaltyBoxBandNoLock((__int64)v12, 3);
+    KeSetEvent(*(PRKEVENT *)(*(_QWORD *)*v12 + 176LL), 0, 0);
   }
   *(_QWORD *)(v14 + 8) = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)v14, 0);

@@ -19,6 +19,6 @@ __int64 *__fastcall std::exchange<winrt::weak_ref<winrt::Windows::ApplicationMod
   v3 = *a2;
   *a2 = 0LL;
   *a1 = v3;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, a3);
   return a1;
 }

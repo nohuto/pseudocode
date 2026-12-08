@@ -12,10 +12,10 @@
  *     FreeDataBuffs
  */
 
-__int64 __fastcall ACPIIoctlGetDeviceSpecificDataNonPaged(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlGetDeviceSpecificDataNonPaged(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v3; // eax
-  int v5; // edx
+  unsigned int Options; // eax
+  unsigned int Length; // edx
   int v6; // ebx
   _IRP *MasterIrp; // r14
   __int64 DeviceExtension; // rax
@@ -32,16 +32,16 @@ __int64 __fastcall ACPIIoctlGetDeviceSpecificDataNonPaged(ULONG_PTR a1, _IRP *a2
   unsigned int v20; // eax
   HANDLE hHeap; // [rsp+58h] [rbp+10h] BYREF
 
-  v3 = *(_DWORD *)(a3 + 16);
-  v5 = *(_DWORD *)(a3 + 8);
+  Options = a3->Parameters.Create.Options;
+  Length = a3->Parameters.Read.Length;
   hHeap = 0LL;
   a2->IoStatus.Information = 0LL;
-  if ( v3 < 0x1C )
+  if ( Options < 0x1C )
   {
     v6 = -1073741820;
     goto LABEL_27;
   }
-  if ( (unsigned int)(v5 - 1) <= 0x12 )
+  if ( Length - 1 <= 0x12 )
   {
     v6 = -1073741789;
     goto LABEL_27;
@@ -147,7 +147,7 @@ LABEL_21:
       v6 = -1073741275;
 LABEL_22:
       dword_14008BD48 = 0;
-      pszDest = 0;
+      pszDest[0] = 0;
       FreeDataBuffs(v10, 1uLL);
     }
   }

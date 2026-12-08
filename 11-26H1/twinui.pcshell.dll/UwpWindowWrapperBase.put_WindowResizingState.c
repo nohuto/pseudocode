@@ -20,7 +20,7 @@ __int64 __fastcall UwpWindowWrapperBase::put_WindowResizingState(__int64 a1, int
 
   v8 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v6,
+                     (struct tagRECT *)v6,
                      a1 - 8,
                      (__int64)&v8);
   v3 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_3bc8458981c1f89b7e30203ff9c56e4f___(v2);

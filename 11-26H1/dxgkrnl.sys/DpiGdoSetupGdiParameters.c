@@ -10,9 +10,9 @@
  *     DpiGdoCreateServiceEntry
  */
 
-__int64 __fastcall DpiGdoSetupGdiParameters(__int64 a1, __int64 a2, unsigned int a3)
+__int64 __fastcall DpiGdoSetupGdiParameters(PDEVICE_OBJECT a1, UNICODE_STRING *a2, unsigned int a3)
 {
-  __int64 v3; // rsi
+  unsigned __int16 *DeviceExtension; // rsi
   __int64 v6; // rdi
   __int64 v7; // rbx
   int appended; // eax
@@ -43,7 +43,7 @@ __int64 __fastcall DpiGdoSetupGdiParameters(__int64 a1, __int64 a2, unsigned int
   int v34; // [rsp+118h] [rbp+18h]
   __int16 v35; // [rsp+11Ch] [rbp+1Ch]
 
-  v3 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (unsigned __int16 *)a1->DeviceExtension;
   memset(&ObjectAttributes, 0, sizeof(ObjectAttributes));
   KeyHandle = 0LL;
   *(_QWORD *)SourceString = 0LL;
@@ -57,7 +57,7 @@ __int64 __fastcall DpiGdoSetupGdiParameters(__int64 a1, __int64 a2, unsigned int
   Handle = 0LL;
   Destination = 0LL;
   memset(&v32, 0, sizeof(v32));
-  v6 = *(_QWORD *)(*(_QWORD *)(v3 + 32) + 64LL);
+  v6 = *(_QWORD *)(*((_QWORD *)DeviceExtension + 4) + 64LL);
   if ( *(_BYTE *)(v6 + 2847) )
   {
     LODWORD(v7) = 0;
@@ -142,7 +142,7 @@ LABEL_16:
         LODWORD(v7) = DpiAppendStringToString(Source.Buffer, SourceString, (PUNICODE_STRING)ValueData);
         if ( (int)v7 >= 0 )
         {
-          v12 = RtlWriteRegistryValue(4u, L"VIDEO", *(PCWSTR *)(a2 + 8), 1u, ValueData[1], WORD1(ValueData[0]));
+          v12 = RtlWriteRegistryValue(4u, L"VIDEO", a2->Buffer, 1u, ValueData[1], WORD1(ValueData[0]));
           v7 = v12;
           if ( v12 >= 0 )
           {
@@ -180,8 +180,8 @@ LABEL_16:
                               Destination.Buffer,
                               L"{5b45201d-f2f2-4f3b-85bb-30ff1f953599}",
                               3u,
-                              *(PVOID *)(v3 + 168),
-                              *(unsigned __int16 *)(v3 + 160));
+                              *((PVOID *)DeviceExtension + 21),
+                              DeviceExtension[80]);
                       LODWORD(v7) = v20;
                       if ( v20 < 0 )
                       {

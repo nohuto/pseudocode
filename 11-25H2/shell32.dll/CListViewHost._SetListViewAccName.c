@@ -10,25 +10,30 @@
 
 void __fastcall CListViewHost::_SetListViewAccName(CListViewHost *this)
 {
-  __int64 *ppv; // rbx
-  _QWORD *v3; // rcx
-  __int64 v4; // rax
+  IUnknown *ppv; // rbx
+  struct IUnknownVtbl *lpVtbl; // rcx
+  HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   __int64 v5; // rdx
   GUID v6; // [rsp+40h] [rbp-238h] BYREF
   WCHAR Buffer[264]; // [rsp+50h] [rbp-228h] BYREF
 
-  ppv = (__int64 *)((char *)this + 1128);
+  ppv = (IUnknown *)((char *)this + 1128);
   if ( !*((_QWORD *)this + 141)
     && (*((_BYTE *)this + 1032) & 0x20) == 0
     && LoadStringW(g_hinst, 0x195Fu, Buffer, 260) >= 0
-    && CoCreateInstance(&CLSID_AccPropServices, 0LL, 0x15u, &GUID_6e26e776_04f0_495d_80e4_3330352e3169, (LPVOID *)ppv) >= 0 )
+    && CoCreateInstance(
+         &CLSID_AccPropServices,
+         0LL,
+         0x15u,
+         &GUID_6e26e776_04f0_495d_80e4_3330352e3169,
+         (LPVOID *)&ppv->lpVtbl) >= 0 )
   {
-    v3 = (_QWORD *)*ppv;
-    v4 = *(_QWORD *)*ppv;
+    lpVtbl = ppv->lpVtbl;
+    QueryInterface = ppv->lpVtbl->QueryInterface;
     v5 = *((_QWORD *)this + 109);
     v6 = PROPID_ACC_NAME;
-    if ( (*(int (__fastcall **)(_QWORD *, __int64, __int64, _QWORD, GUID *, WCHAR *))(v4 + 56))(
-           v3,
+    if ( (*((int (__fastcall **)(struct IUnknownVtbl *, __int64, __int64, _QWORD, GUID *, WCHAR *))QueryInterface + 7))(
+           lpVtbl,
            v5,
            4294967292LL,
            0LL,

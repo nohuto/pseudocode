@@ -87,7 +87,7 @@ __int64 __fastcall CPreviewTitleAreaInner::_QueueUpExtractionWorkItem(
         ServiceObject = -2147024882;
       }
       *((_DWORD *)this + 74) = -1;
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 38);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 38);
     }
 LABEL_13:
     (*(void (__fastcall **)(_QWORD))(**(_QWORD **)pv.Data4 + 16LL))(*(_QWORD *)pv.Data4);

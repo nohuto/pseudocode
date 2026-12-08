@@ -84,7 +84,7 @@ __int64 __fastcall CConnectedSearchShellService::LogWebLayoutChange(__int64 a1, 
              (__int64)v23,
              (volatile int *)&SystemTimeAsFileTime,
              (__int64)v19,
-             (__int64 *)&v24,
+             &v24,
              (__int64)&v15,
              &v14);
       PropertiesFromItem = Windows::Internal::ComTaskPool::QueueTask__lambda_38f607472c04bd923cb6ce614d3e8351___(

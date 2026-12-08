@@ -52,7 +52,7 @@ __int64 __fastcall CDefView::GetSelectionState(IShellFolder **this, const ITEMID
     {
       Item = -2147467259;
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v10);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v10);
   }
   return (unsigned int)Item;
 }

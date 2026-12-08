@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<OOBEExperienceMana
   OOBEExperienceManager *v2; // rax
   OOBEExperienceManager *v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v7; // r9
   OOBEExperienceManager *v8; // [rsp+30h] [rbp+8h] BYREF
   OOBEExperienceManager *v9; // [rsp+38h] [rbp+10h] BYREF

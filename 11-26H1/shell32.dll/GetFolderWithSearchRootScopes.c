@@ -11,17 +11,17 @@
 __int64 __fastcall GetFolderWithSearchRootScopes(unsigned int a1, unsigned int a2, __int64 *a3, __int64 a4, _DWORD *a5)
 {
   __int64 v5; // rax
-  __int64 (__fastcall *v7)(__int64 *, _QWORD, _QWORD, __int64 *, __int64 *); // rax
+  __int64 (__fastcall *v7)(__int64 *, _QWORD, _QWORD, __int64 *, IUnknown *); // rax
   int v8; // ebx
   __int64 v10; // [rsp+30h] [rbp-38h] BYREF
   __int64 v11; // [rsp+38h] [rbp-30h] BYREF
   __int64 v12; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+48h] [rbp-20h] BYREF
+  IUnknown v13; // [rsp+48h] [rbp-20h] BYREF
 
   v5 = *a3;
   v12 = 0LL;
-  v7 = *(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64 *, __int64 *))(v5 + 24);
-  v13 = 0LL;
+  v7 = *(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64 *, IUnknown *))(v5 + 24);
+  v13.lpVtbl = 0LL;
   v8 = v7(a3, a1, a2, &v12, &v13);
   if ( v8 >= 0 )
   {

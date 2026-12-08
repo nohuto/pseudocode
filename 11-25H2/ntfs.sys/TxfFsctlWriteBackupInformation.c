@@ -18,7 +18,7 @@
  *     TxfUpdateTxfDataAttributeMembers
  */
 
-__int64 __fastcall TxfFsctlWriteBackupInformation(__int64 a1, __int64 a2, unsigned int a3, unsigned __int16 *a4)
+__int64 __fastcall TxfFsctlWriteBackupInformation(__int64 a1, PFILE_OBJECT a2, unsigned int a3, unsigned __int16 *a4)
 {
   __int64 v8; // rdi
   __int64 v9; // r14
@@ -41,7 +41,7 @@ __int64 __fastcall TxfFsctlWriteBackupInformation(__int64 a1, __int64 a2, unsign
   char v27; // [rsp+71h] [rbp-B7h]
   _QWORD v28[19]; // [rsp+90h] [rbp-98h] BYREF
 
-  v8 = *(_QWORD *)(*(_QWORD *)(a2 + 24) + 184LL);
+  v8 = *((_QWORD *)a2->FsContext + 23);
   v9 = *(_QWORD *)(v8 + 320);
   v27 = 0;
   memset(v28, 0, 0x58uLL);
@@ -156,8 +156,8 @@ LABEL_37:
         v24,
         *((_DWORD *)a4 + 3) & 3,
         0,
-        (_QWORD *)a4 + 3,
-        (_QWORD *)a4 + 4,
+        (CLFS_LSN *)a4 + 3,
+        (CLFS_LSN *)a4 + 4,
         (_QWORD *)a4 + 5,
         0LL,
         0LL,

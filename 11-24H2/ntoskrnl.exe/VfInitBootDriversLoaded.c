@@ -56,7 +56,7 @@ void VfInitBootDriversLoaded()
   VfDifThunksBitMapHeader.Buffer = (unsigned int *)&VfDifThunksBitMap;
   RtlSetAllBits(&VfDifThunksBitMapHeader);
   ExInitializeNPagedLookasideListInternal(
-    (__int64)&ViAvlNodeLookaside,
+    &ViAvlNodeLookaside,
     0LL,
     (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
     512,
@@ -85,9 +85,9 @@ void VfInitBootDriversLoaded()
   {
     VfObjectContextInit();
   }
-  ViThunkFindAllExportAddresses(&VfRegularThunks, v0, (__int64)&VfRegularThunksBitMapHeader);
-  ViThunkFindAllExportAddresses(&VfPoolThunks, v1, (__int64)&VfPoolThunksBitMapHeader);
-  ViThunkFindAllExportAddresses(&VfDifThunks, v2, (__int64)&VfDifThunksBitMapHeader);
+  ViThunkFindAllExportAddresses(&VfRegularThunks, v0, &VfRegularThunksBitMapHeader);
+  ViThunkFindAllExportAddresses(&VfPoolThunks, v1, &VfPoolThunksBitMapHeader);
+  ViThunkFindAllExportAddresses(&VfDifThunks, v2, &VfDifThunksBitMapHeader);
   if ( (_QWORD)ViVerifierDriverAddedThunkListHead )
   {
     NtSetDebugFilterState(0x5Du, 0, 1u);

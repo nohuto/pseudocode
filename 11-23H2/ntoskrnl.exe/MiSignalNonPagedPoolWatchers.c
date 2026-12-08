@@ -53,7 +53,7 @@ __int64 MiSignalNonPagedPoolWatchers()
       KeResetEvent(qword_140C6B620);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -70,7 +70,7 @@ __int64 MiSignalNonPagedPoolWatchers()
       SchedulerAssist[5] &= v7;
       if ( v8 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

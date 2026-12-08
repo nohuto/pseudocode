@@ -32,7 +32,7 @@ void __fastcall FsRtlNotifyFilterReportChangeLiteEx(
         char a9,
         __int64 a10)
 {
-  _QWORD **v10; // rsi
+  _QWORD *v10; // rsi
   struct _KTHREAD *CurrentThread; // rbx
   _QWORD *v13; // rbx
   __int64 v14; // rsi
@@ -73,7 +73,7 @@ void __fastcall FsRtlNotifyFilterReportChangeLiteEx(
   _BYTE *v49; // [rsp+B0h] [rbp-58h]
   _QWORD *v50; // [rsp+B8h] [rbp-50h]
 
-  v10 = (_QWORD **)a2;
+  v10 = a2;
   puResult[1] = 0;
   puResult[0] = 0;
   if ( (_QWORD *)*a2 == a2 || a10 && *(_DWORD *)a10 < 0x58u )
@@ -96,7 +96,7 @@ void __fastcall FsRtlNotifyFilterReportChangeLiteEx(
     *(_QWORD *)(*a1 + 56) = CurrentThread;
   }
   ++*(_DWORD *)(*a1 + 64);
-  v13 = *v10;
+  v13 = (_QWORD *)*v10;
   while ( 1 )
   {
     v44 = v13;
@@ -305,7 +305,7 @@ LABEL_55:
       }
     }
     v13 = (_QWORD *)*v13;
-    v10 = (_QWORD **)a2;
+    v10 = a2;
   }
   if ( !--*(_DWORD *)(*a1 + 64) )
   {

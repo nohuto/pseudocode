@@ -140,7 +140,7 @@ LABEL_7:
         goto LABEL_16;
       }
     }
-    LdrpFreeUnicodeString(v3 + 72);
+    LdrpFreeUnicodeString((UNICODE_STRING *)(v3 + 72));
     v14 = String1;
     *(UNICODE_STRING *)(v3 + 72) = v18;
     *(UNICODE_STRING *)(v3 + 88) = v14;

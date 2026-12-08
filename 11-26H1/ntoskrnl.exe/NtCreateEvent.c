@@ -33,7 +33,7 @@ NTSTATUS NtCreateEvent(
         BOOLEAN InitialState)
 {
   char PreviousMode; // si
-  POBJECT_TYPE *v9; // r15
+  struct _OBJECT_TYPE *v9; // r15
   struct _KPRCB *CurrentPrcb; // r14
   _GENERAL_LOOKASIDE *P; // rdi
   __int64 v12; // rbx
@@ -43,7 +43,7 @@ NTSTATUS NtCreateEvent(
   _GENERAL_LOOKASIDE *v16; // r8
   _KEVENT *v17; // rbx
   __int64 ULong64FromUser; // rax
-  int v20; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   char *v21; // rbx
   struct _KPRCB *v22; // rcx
   _GENERAL_LOOKASIDE *L; // rdi
@@ -62,7 +62,7 @@ NTSTATUS NtCreateEvent(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v9 = ExEventObjectType;
+  v9 = (struct _OBJECT_TYPE *)ExEventObjectType;
   v26 = 0LL;
   v24 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
@@ -105,16 +105,16 @@ NTSTATUS NtCreateEvent(
     }
     else
     {
-      if ( (*(_DWORD *)v12 & (_DWORD)v9[9]) != 0 )
+      if ( (*(_DWORD *)v12 & v9->TypeInfo.InvalidAttributes) != 0 )
       {
         inserted = STATUS_INVALID_PARAMETER;
       }
       else if ( (*(_DWORD *)v12 & 0x10) == 0 || SeSinglePrivilegeCheck(SeCreatePermanentPrivilege, PreviousMode) )
       {
-        v20 = *((_DWORD *)v9 + 27);
-        *(_DWORD *)(v12 + 20) = *((_DWORD *)v9 + 26);
-        *(_DWORD *)(v12 + 24) = v20;
-        inserted = ObpAllocateObject((_DWORD *)v12, PreviousMode, (__int64)v9, &v26, 24, &v24, 0LL);
+        DefaultNonPagedPoolCharge = v9->TypeInfo.DefaultNonPagedPoolCharge;
+        *(_DWORD *)(v12 + 20) = v9->TypeInfo.DefaultPagedPoolCharge;
+        *(_DWORD *)(v12 + 24) = DefaultNonPagedPoolCharge;
+        inserted = ObpAllocateObject((_DWORD *)v12, PreviousMode, v9, &v26, 24, &v24, 0LL);
         if ( inserted >= 0 )
         {
           v21 = v24;

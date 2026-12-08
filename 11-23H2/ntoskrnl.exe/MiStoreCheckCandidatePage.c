@@ -25,7 +25,7 @@ __int64 __fastcall MiStoreCheckCandidatePage(
   char PfnPriority; // al
   char v15; // cl
   int v16; // r9d
-  _QWORD *v17; // r8
+  __int64 *v17; // r8
   __int128 v19; // [rsp+20h] [rbp-10h]
   __int64 v20; // [rsp+60h] [rbp+30h]
 

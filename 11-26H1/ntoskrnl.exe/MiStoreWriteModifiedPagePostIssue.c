@@ -52,7 +52,7 @@ __int64 __fastcall MiStoreWriteModifiedPagePostIssue(__int64 a1)
   char v35; // r9
   __int64 v36; // rcx
   _QWORD v37[9]; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v38; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v38; // [rsp+80h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 32);
   v2 = *(_QWORD *)a1;
@@ -91,7 +91,7 @@ __int64 __fastcall MiStoreWriteModifiedPagePostIssue(__int64 a1)
   else
   {
     v7 = 48LL * *(_QWORD *)(*(_QWORD *)(a1 + 24) + 8 * v5 + 48) - 0x220000000000LL;
-    v38 = 0;
+    v38.Value = 0;
     v8 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 72LL);
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
     {

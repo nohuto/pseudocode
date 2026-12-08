@@ -11,7 +11,11 @@
  *     RtlpHpLfhContextEnable
  */
 
-__int64 __fastcall LdrpInitializeProcessHeap(__int64 a1, __int64 a2, __int64 a3, PVOID **a4)
+__int64 __fastcall LdrpInitializeProcessHeap(
+        __int64 a1,
+        PIMAGE_NT_HEADERS a2,
+        PRTL_USER_PROCESS_PARAMETERS a3,
+        PVOID **a4)
 {
   unsigned int v8; // ebx
   int v9; // eax
@@ -19,13 +23,13 @@ __int64 __fastcall LdrpInitializeProcessHeap(__int64 a1, __int64 a2, __int64 a3,
   __int64 v11; // rax
   __int64 v12; // rax
   __int64 v13; // rax
-  __int64 v14; // r8
-  unsigned __int64 v15; // r9
+  unsigned __int64 SizeOfHeapReserve; // r8
+  unsigned __int64 SizeOfHeapCommit; // r9
   int *v16; // rax
   PVOID *Heap; // rax
   PVOID *v18; // rbx
   int v19; // edi
-  int v21; // edi
+  unsigned int v21; // edi
   unsigned int v22; // eax
   HANDLE PartitionHandle; // [rsp+40h] [rbp-C0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+48h] [rbp-B8h] BYREF
@@ -104,16 +108,16 @@ LABEL_4:
 LABEL_19:
   if ( a2 )
   {
-    v14 = *(_QWORD *)(a2 + 112);
-    v15 = *(_QWORD *)(a2 + 120);
+    SizeOfHeapReserve = a2->OptionalHeader.SizeOfHeapReserve;
+    SizeOfHeapCommit = a2->OptionalHeader.SizeOfHeapCommit;
   }
   else
   {
-    v15 = 0LL;
-    v14 = 0LL;
+    SizeOfHeapCommit = 0LL;
+    SizeOfHeapReserve = 0LL;
   }
   if ( qword_1801C89B8
-    || (LdrpHeapPartitionName = *(_OWORD *)(a3 + 1056), _mm_srli_si128(LdrpHeapPartitionName, 8).m128i_u64[0]) )
+    || (LdrpHeapPartitionName = a3->HeapPartitionName, _mm_srli_si128(LdrpHeapPartitionName, 8).m128i_u64[0]) )
   {
     ObjectAttributes.Length = 48;
     ObjectAttributes.ObjectName = (PCUNICODE_STRING)&LdrpHeapPartitionName;
@@ -131,9 +135,9 @@ LABEL_19:
         "Cannot open partition.");
       return (unsigned int)v19;
     }
-    if ( *(_DWORD *)(a3 + 1088) )
+    if ( a3->HeapMemoryTypeMask )
     {
-      v21 = *(_DWORD *)(a3 + 1088) & 0x1C;
+      v21 = a3->HeapMemoryTypeMask & 0x1C;
       if ( !v21 )
       {
         LdrpLogInternal(
@@ -151,9 +155,9 @@ LABEL_19:
     }
     v8 = 258;
     memset_thunk_772440563353939046(&v25, 0, 0x50uLL);
-    v14 = 0LL;
+    SizeOfHeapReserve = 0LL;
     v29 = PartitionHandle;
-    v15 = 0LL;
+    SizeOfHeapCommit = 0LL;
     v26 = 2;
     v27 = v21;
   }
@@ -172,16 +176,16 @@ LABEL_19:
   v28 = -1;
   v25 = 5242883;
 LABEL_26:
-  if ( UseWOW64 || *(_WORD *)(a2 + 24) == 267 )
+  if ( UseWOW64 || a2->OptionalHeader.Magic == 267 )
   {
-    v14 = 0LL;
-    v15 = 0LL;
+    SizeOfHeapReserve = 0LL;
+    SizeOfHeapCommit = 0LL;
   }
-  else if ( *(_WORD *)(a2 + 72) <= 3u && *(_WORD *)(a2 + 74) < 0x33u )
+  else if ( a2->OptionalHeader.MajorSubsystemVersion <= 3u && a2->OptionalHeader.MinorSubsystemVersion < 0x33u )
   {
     v8 |= 0x10000u;
   }
-  Heap = RtlpCreateHeap(v8, 0LL, v14, v15, 0LL, (__int64)v16, 0);
+  Heap = RtlpCreateHeap(v8, 0LL, SizeOfHeapReserve, SizeOfHeapCommit, 0LL, (__int64)v16, 0);
   v18 = Heap;
   if ( !Heap )
   {

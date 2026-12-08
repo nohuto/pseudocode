@@ -65,11 +65,11 @@ __int64 __fastcall CAutoplayDeviceDataManager::AddDeviceData(
                 v8 = -2147024713;
                 _InterlockedIncrement((volatile signed __int32 *)(v14 + 8));
                 *a4 = (struct CAutoplayDeviceData *)v14;
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
                 {
                   WPP_SF_S(
-                    *((_QWORD *)WPP_GLOBAL_Control + 2),
+                    WPP_GLOBAL_Control->Logger,
                     0xBu,
                     (__int64)&WPP_d5c129001d7e3d03ddfee87467b7878d_Traceguids,
                     (const wchar_t *)(v14 + 12));
@@ -99,7 +99,8 @@ LABEL_14:
           _InterlockedIncrement(v10 + 2);
           _InterlockedIncrement(v10 + 2);
           *a4 = (struct CAutoplayDeviceData *)v10;
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             if ( hdpa )
             {
@@ -107,7 +108,7 @@ LABEL_14:
             }
             v16 = v4;
             WPP_SF_Sd(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0xCu,
               (__int64)&WPP_d5c129001d7e3d03ddfee87467b7878d_Traceguids,
               (const wchar_t *)v7,

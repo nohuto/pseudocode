@@ -27,14 +27,14 @@ void __fastcall WindowDragInputProviderTelemetry::OnArrangementReset::ReceivedHi
   int v13; // [rsp+94h] [rbp-6Ch] BYREF
   int v14; // [rsp+98h] [rbp-68h] BYREF
   __int64 v15; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v16; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v17; // [rsp+B8h] [rbp-48h] BYREF
-  __int128 v18; // [rsp+C8h] [rbp-38h] BYREF
-  __int128 v19; // [rsp+D8h] [rbp-28h] BYREF
-  __int128 v20; // [rsp+E8h] [rbp-18h] BYREF
-  __int128 v21; // [rsp+F8h] [rbp-8h] BYREF
-  __int128 v22; // [rsp+108h] [rbp+8h] BYREF
-  __int128 v23; // [rsp+118h] [rbp+18h] BYREF
+  struct tagRECT v16; // [rsp+A8h] [rbp-58h] BYREF
+  struct tagRECT v17; // [rsp+B8h] [rbp-48h] BYREF
+  struct tagRECT v18; // [rsp+C8h] [rbp-38h] BYREF
+  struct tagRECT v19; // [rsp+D8h] [rbp-28h] BYREF
+  struct tagRECT v20; // [rsp+E8h] [rbp-18h] BYREF
+  struct tagRECT v21; // [rsp+F8h] [rbp-8h] BYREF
+  struct tagRECT v22; // [rsp+108h] [rbp+8h] BYREF
+  struct tagRECT v23; // [rsp+118h] [rbp+18h] BYREF
   int IsActive; // [rsp+150h] [rbp+50h] BYREF
   int v25; // [rsp+160h] [rbp+60h] BYREF
   int v26; // [rsp+168h] [rbp+68h] BYREF

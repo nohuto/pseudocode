@@ -26,8 +26,8 @@ __int64 __fastcall SHGetThreadUndoManager(void **ppv, int a2)
   int Instance; // ebx
   DWORD v5; // ecx
   void *Value; // rax
-  struct IThreadUndoManager *v7; // rdx
-  struct IThreadUndoManager *v9; // [rsp+30h] [rbp-10h] BYREF
+  struct IThreadUndoManager *Ptr; // rdx
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+30h] [rbp-10h] BYREF
 
   *ppv = 0LL;
   Instance = -2147467259;
@@ -54,7 +54,7 @@ __int64 __fastcall SHGetThreadUndoManager(void **ppv, int a2)
   {
     if ( a2 )
     {
-      v9 = 0LL;
+      v9.Ptr = 0LL;
       Instance = SHCreateLocalServer(
                    &CLSID_DesktopUndoManager,
                    0,
@@ -63,24 +63,24 @@ __int64 __fastcall SHGetThreadUndoManager(void **ppv, int a2)
       if ( Instance < 0 )
       {
 LABEL_19:
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&v9);
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v9);
         return (unsigned int)Instance;
       }
-      v7 = v9;
+      Ptr = (struct IThreadUndoManager *)v9.Ptr;
 LABEL_18:
-      Instance = SHCreateThreadUndoManager(ppv, v7);
+      Instance = SHCreateThreadUndoManager(ppv, Ptr);
       goto LABEL_19;
     }
     if ( !IsLowMICProcess() )
     {
-      v9 = 0LL;
+      v9.Ptr = 0LL;
       Instance = TryAcquireDesktopUndoManagerFromROT(&v9);
       if ( Instance < 0 )
       {
         goto LABEL_19;
       }
-      v7 = v9;
-      if ( !v9 )
+      Ptr = (struct IThreadUndoManager *)v9.Ptr;
+      if ( !v9.Ptr )
       {
         goto LABEL_19;
       }
@@ -88,7 +88,7 @@ LABEL_18:
     }
     return (unsigned int)-2147024891;
   }
-  v9 = 0LL;
+  v9.Ptr = 0LL;
   if ( IsLowMICProcess() )
   {
     return (unsigned int)-2147024891;
@@ -102,8 +102,8 @@ LABEL_18:
                (LPVOID *)&v9);
   if ( Instance >= 0 )
   {
-    Instance = SHCreateThreadUndoManager(ppv, v9);
-    (*(void (__fastcall **)(struct IThreadUndoManager *))(*(_QWORD *)v9 + 16LL))(v9);
+    Instance = SHCreateThreadUndoManager(ppv, (struct IThreadUndoManager *)v9.Ptr);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v9.Ptr + 16LL))(v9.Ptr);
   }
   return (unsigned int)Instance;
 }

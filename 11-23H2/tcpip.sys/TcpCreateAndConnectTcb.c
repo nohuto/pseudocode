@@ -70,7 +70,7 @@ __int64 __fastcall TcpCreateAndConnectTcb(__int64 a1, __int64 a2, __int64 a3)
   __int64 v38; // rsi
   __int64 v39; // r8
   const wchar_t *v40; // r9
-  __int16 v41; // ax
+  __int64 v41; // rax
   PVOID Pool2; // rax
   __int64 v43; // rcx
   __int64 v44; // r9
@@ -263,7 +263,7 @@ LABEL_62:
       *(_DWORD *)(v38 + 120) &= 0xFFF3FFFF;
       *(_QWORD *)(v38 + 1056) = v38 + 1048;
       *(_QWORD *)(v38 + 1048) = v38 + 1048;
-      v41 = (_WORD)TcpBatchOptimizationEnabled << 11;
+      v41 = (unsigned __int16)((_WORD)TcpBatchOptimizationEnabled << 11);
       *(_WORD *)(v38 + 1004) = 1;
       *(_WORD *)(v38 + 814) = *(_WORD *)(v38 + 814) ^ (*(_WORD *)(v38 + 814) ^ v41) & 0x800 | 0x80;
       Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x170uLL, 'RCcT');

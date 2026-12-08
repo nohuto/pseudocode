@@ -11,21 +11,21 @@
 
 char __fastcall ShouldDisconnectOnLock(CSession **a1)
 {
-  CMachine *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   unsigned __int16 v3; // dx
 
   if ( CSession::IsRemoteLuidLogon(a1[2]) )
   {
     v2 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       return 1;
     }
     v3 = 142;
 LABEL_13:
-    WPP_SF_(*((_QWORD *)v2 + 2), v3, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+    WPP_SF_(v2->Logger, v3, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
     return 1;
   }
   if ( CandidateAccountManagerPolicy::IsSequentialLogonEnforced()
@@ -33,20 +33,20 @@ LABEL_13:
     && *((_DWORD *)a1[2] + 96) != 2 )
   {
     v2 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       return 1;
     }
     v3 = 143;
     goto LABEL_13;
   }
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x90u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x90u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
   }
   return 0;
 }

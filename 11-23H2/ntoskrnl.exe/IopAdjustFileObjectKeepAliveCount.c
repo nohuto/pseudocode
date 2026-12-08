@@ -13,7 +13,7 @@
  *     KxReleaseSpinLock
  */
 
-__int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int a3, _DWORD *a4, _QWORD *a5)
+__int64 __fastcall IopAdjustFileObjectKeepAliveCount(PFILE_OBJECT a1, __int64 a2, int a3, _DWORD *a4, _QWORD *a5)
 {
   _QWORD *Pool2; // rbx
   _QWORD *v6; // rsi
@@ -34,7 +34,7 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
   int v24; // eax
   bool v25; // zf
   __int64 FileObjectExtension; // [rsp+30h] [rbp-38h] BYREF
-  volatile signed __int64 *v27; // [rsp+38h] [rbp-30h]
+  KSPIN_LOCK *p_IrpListLock; // [rsp+38h] [rbp-30h]
   KIRQL v28; // [rsp+80h] [rbp+18h]
 
   FileObjectExtension = 0LL;
@@ -42,7 +42,7 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
   v6 = 0LL;
   if ( a3 )
   {
-    result = IopGetSetSpecificExtension(a1, 1u, 0x20u, 1, &FileObjectExtension, 0LL);
+    result = IopGetSetSpecificExtension((__int64)a1, 1u, 0x20u, 1, &FileObjectExtension, 0LL);
     v11 = result;
     if ( (int)result < 0 )
     {
@@ -70,8 +70,8 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
       return 3221225485LL;
     }
   }
-  v27 = (volatile signed __int64 *)(a1 + 184);
-  v13 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 184));
+  p_IrpListLock = &a1->IrpListLock;
+  v13 = KeAcquireSpinLockRaiseToDpc(&a1->IrpListLock);
   v14 = *(_QWORD *)(v12 + 24);
   v28 = v13;
   if ( v14 )
@@ -113,9 +113,9 @@ LABEL_11:
         v6[3] = a2;
         v6[5] = a1;
         v17 = 0;
-        if ( (*(_DWORD *)(a1 + 80) & 0x20000000) != 0 )
+        if ( (a1->Flags & 0x20000000) != 0 )
         {
-          v16 = *(_DWORD **)(a1 + 208);
+          v16 = a1->FileObjectExtension;
           if ( !v16 || (*v16 & 8) == 0 )
           {
             v17 = 1;
@@ -137,7 +137,7 @@ LABEL_11:
       v11 = -1073741811;
     }
   }
-  KxReleaseSpinLock(v27);
+  KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
   if ( (_DWORD)KiIrqlFlags
     && (CurrentIrql = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) != 0)
     && CurrentIrql <= 0xFu )

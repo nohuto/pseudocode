@@ -18,7 +18,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityOnReadyQueueInsertion(__int64 a1)
   if ( (*(_DWORD *)(a1 + 120) & 0x400000) != 0 )
   {
     v2 = 0;
-    if ( (unsigned int)KiReadGuestSchedulerAssistPriority(a1, 0LL) != *(_DWORD *)(a1 + 1024) )
+    if ( (unsigned int)KiReadGuestSchedulerAssistPriority((struct _KTHREAD *)a1, 0LL) != *(_DWORD *)(a1 + 1024) )
     {
       KxAcquireSpinLock(&KiUpdateVpThreadPriorityLock);
       v3 = (_QWORD *)(a1 + 1008);

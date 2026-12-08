@@ -24,7 +24,7 @@ __int64 __fastcall FsRtlAcquireFileExclusiveCommon(PFILE_OBJECT FileObject, int 
   int v8; // ebx
   char *v9; // r12
   char v10; // r13
-  PDEVICE_OBJECT RelatedDeviceObject; // rsi
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rsi
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // rax
   __int64 v13; // r9
   PDEVICE_OBJECT DeviceAttachmentBaseRef; // r15
@@ -88,7 +88,7 @@ __int64 __fastcall FsRtlAcquireFileExclusiveCommon(PFILE_OBJECT FileObject, int 
   {
     LOBYTE(v8) = 1;
   }
-  result = FsFilterCtrlInit((__int64)v32, 255, (__int64)RelatedDeviceObject, v13, (__int64)FileObject, v8);
+  result = FsFilterCtrlInit((__int64)v32, 255, RelatedDeviceObject, v13, (__int64)FileObject, v8);
   if ( (int)result >= 0 )
   {
     v36 = v28;

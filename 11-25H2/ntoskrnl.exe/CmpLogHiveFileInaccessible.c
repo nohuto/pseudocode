@@ -126,7 +126,13 @@ void __fastcall CmpLogHiveFileInaccessible(UNICODE_STRING *a1, int a2, ULONG a3,
         v43 = 4 * Id_high + 8;
         p_P = &P;
         v46 = 8;
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, &word_14005722E, 0LL, 0LL, 6, v35);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140E09FD8,
+          (unsigned __int8 *)&word_14005722E,
+          0LL,
+          0LL,
+          6u,
+          v35);
       }
     }
     if ( v9 )

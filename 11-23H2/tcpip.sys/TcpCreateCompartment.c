@@ -71,7 +71,7 @@ __int64 __fastcall TcpCreateCompartment(_ERESOURCE ***a1, int a2)
     v13 = 0LL;
   }
   PortPool = InetCreatePortPool(
-               (__int64)&TcpInetTransport,
+               (__int64)TcpInetTransport,
                (__int64)TcpPortPoolQueryLocalAddressFunction,
                (__int64)TcpPortPoolQuerySecurityFunction,
                (__int64)TcpPortPoolReferenceFunction,

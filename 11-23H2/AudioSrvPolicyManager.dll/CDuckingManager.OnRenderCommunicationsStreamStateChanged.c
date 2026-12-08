@@ -89,7 +89,7 @@ __int64 __fastcall CDuckingManager::OnRenderCommunicationsStreamStateChanged(
     v30 = v6;
     wil::com_ptr_t<IDuckingController,wil::err_returncode_policy>::com_ptr_t<IDuckingController,wil::err_returncode_policy>(
       v31,
-      (__int64)v22);
+      v22);
     v24 = off_18004E448;
     v20 = v29;
     v29 = 0LL;
@@ -127,7 +127,7 @@ __int64 __fastcall CDuckingManager::OnRenderCommunicationsStreamStateChanged(
     v30 = v6;
     wil::com_ptr_t<IDuckingController,wil::err_returncode_policy>::com_ptr_t<IDuckingController,wil::err_returncode_policy>(
       v31,
-      (__int64)v22);
+      v22);
     v24 = off_18004E478;
     v13 = v29;
     v29 = 0LL;

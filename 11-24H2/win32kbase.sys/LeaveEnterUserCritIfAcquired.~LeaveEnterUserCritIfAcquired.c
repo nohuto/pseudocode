@@ -34,7 +34,7 @@ void __fastcall LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired(
     }
     else
     {
-      UserSessionState = W32GetUserSessionState(this, a2, a3);
+      UserSessionState = W32GetUserSessionState(this, a2);
       v5 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
              (struct _FAST_ERESOURCE **)UserSessionState,
              0,

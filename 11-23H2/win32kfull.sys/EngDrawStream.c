@@ -15,20 +15,20 @@ __int64 __fastcall EngDrawStream(
         __int64 a3,
         __int64 a4,
         int a5,
-        int *a6,
+        struct _POINTL *a6,
         unsigned int a7,
         _DWORD *a8,
         _QWORD *a9)
 {
   unsigned int v10; // esi
   unsigned int v12; // r8d
-  __int64 v13; // r14
+  unsigned __int64 v13; // r14
   __int64 i; // rbx
-  __int64 v15; // r11
+  __int64 x; // r11
   __int64 v16; // r9
   __int64 v17; // rcx
   __int64 v18; // r8
-  __int64 v19; // r10
+  __int64 y; // r10
   int v20; // edx
   int v21; // ecx
   __int64 v22; // rax
@@ -58,7 +58,7 @@ __int64 __fastcall EngDrawStream(
     {
       return v12;
     }
-    v15 = *a6;
+    x = a6->x;
     v32 = a8[1];
     v16 = (int)a8[2];
     v33 = a8[2];
@@ -66,19 +66,19 @@ __int64 __fastcall EngDrawStream(
     v34 = a8[3];
     v18 = (int)a8[4];
     v35 = a8[4];
-    if ( (unsigned __int64)(v15 + v32 + 0x80000000LL) <= 0xFFFFFFFF
-      && (unsigned __int64)(v15 + v17 + 0x80000000LL) <= 0xFFFFFFFF )
+    if ( (unsigned __int64)(x + v32 + 0x80000000LL) <= 0xFFFFFFFF
+      && (unsigned __int64)(x + v17 + 0x80000000LL) <= 0xFFFFFFFF )
     {
-      v19 = a6[1];
-      if ( (unsigned __int64)(v19 + v16 + 0x80000000LL) <= 0xFFFFFFFF
-        && (unsigned __int64)(v19 + v18 + 0x80000000LL) <= 0xFFFFFFFF )
+      y = a6->y;
+      if ( (unsigned __int64)(y + v16 + 0x80000000LL) <= 0xFFFFFFFF
+        && (unsigned __int64)(y + v18 + 0x80000000LL) <= 0xFFFFFFFF )
       {
-        v20 = v15 + v32;
-        v21 = v15 + v17;
+        v20 = x + v32;
+        v21 = x + v17;
         v32 = v20;
         v34 = v21;
-        v33 = v19 + v16;
-        v35 = v19 + v18;
+        v33 = y + v16;
+        v35 = y + v18;
         if ( v20 >= v21 )
         {
           if ( v20 - v21 >= 0 )

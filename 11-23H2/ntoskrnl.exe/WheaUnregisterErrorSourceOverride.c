@@ -40,7 +40,7 @@ void WheaUnregisterErrorSourceOverride(WHEA_ERROR_SOURCE_TYPE Type, ULONG32 Over
     v7 = 0LL;
     _disable();
     AbEntrySummary = v6->AbEntrySummary;
-    if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(*(__int64 *)&Type, (__int64)v6)) != 0 )
+    if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(*(__int64 *)&Type, v6)) != 0 )
     {
       _BitScanForward(&v9, AbEntrySummary);
       v15 = v9;
@@ -97,7 +97,7 @@ void WheaUnregisterErrorSourceOverride(WHEA_ERROR_SOURCE_TYPE Type, ULONG32 Over
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v4);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v4);
     }
     KeAbPostRelease(v4);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

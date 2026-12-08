@@ -18,7 +18,7 @@ bool __fastcall CopilotHotkeyManager::IsTargetAppPackageInstalled(CopilotHotkeyM
   __int64 **PackagesForUser; // rax
   __int64 v4[4]; // [rsp+20h] [rbp-40h] BYREF
   _QWORD v5[4]; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v6; // [rsp+70h] [rbp+10h] BYREF
+  struct IUnknown v6; // [rsp+70h] [rbp+10h] BYREF
   struct IUnknown v7; // [rsp+78h] [rbp+18h] BYREF
   __int64 v8; // [rsp+80h] [rbp+20h] BYREF
 
@@ -29,12 +29,12 @@ bool __fastcall CopilotHotkeyManager::IsTargetAppPackageInstalled(CopilotHotkeyM
                                   (__int64 **)&v7,
                                   &v8,
                                   v5,
-                                  v4);
+                                  (HSTRING_HEADER *)v4);
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
     PackagesForUser,
     &v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
-  LOBYTE(this) = winrt::impl::consume_Windows_Internal_Shell_TouchKeyboard_ITapInvokeSetting<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>::IsManagedByOrganization(&v6);
+  LOBYTE(this) = winrt::impl::consume_Windows_Internal_Shell_TouchKeyboard_ITapInvokeSetting<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>::IsManagedByOrganization((__int64 *)&v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
   return (char)this;

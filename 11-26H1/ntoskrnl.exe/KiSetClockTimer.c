@@ -18,18 +18,18 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4, int a5, char a6, char a7)
+__int64 __fastcall KiSetClockTimer(struct _KPRCB *a1, ULONGLONG a2, __int64 a3, int a4, int a5, char a6, char a7)
 {
   ULONGLONG InterruptTimePrecise; // r8
-  LARGE_INTEGER v11; // r14
+  __int64 v11; // r14
   __int64 result; // rax
   LARGE_INTEGER v13; // r14
   unsigned __int64 v14; // rdx
   int v15; // r8d
-  ULONGLONG v16; // rdi
-  __int64 v17; // r9
+  unsigned __int64 NextTickDueTime; // rdi
+  __int64 TolerableDelay; // r9
   unsigned __int64 v18; // rsi
-  unsigned __int64 v19; // rdx
+  unsigned __int64 DueTime; // rdx
   char v20; // [rsp+30h] [rbp-D0h] BYREF
   _BYTE v21[3]; // [rsp+31h] [rbp-CFh] BYREF
   int v22; // [rsp+34h] [rbp-CCh] BYREF
@@ -39,7 +39,7 @@ __int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4,
   ULONGLONG v26; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v27; // [rsp+58h] [rbp-A8h] BYREF
   _QWORD v28[2]; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v29[32]; // [rsp+70h] [rbp-90h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v29[2]; // [rsp+70h] [rbp-90h] BYREF
   LARGE_INTEGER *v30; // [rsp+90h] [rbp-70h]
   __int64 v31; // [rsp+98h] [rbp-68h]
   int *v32; // [rsp+A0h] [rbp-60h]
@@ -50,7 +50,7 @@ __int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4,
   __int64 v37; // [rsp+C8h] [rbp-38h]
   LARGE_INTEGER *p_PerformanceCounter; // [rsp+D0h] [rbp-30h]
   __int64 v39; // [rsp+D8h] [rbp-28h]
-  _QWORD *v40; // [rsp+E0h] [rbp-20h]
+  int *v40; // [rsp+E0h] [rbp-20h]
   __int64 v41; // [rsp+E8h] [rbp-18h]
   char *v42; // [rsp+F0h] [rbp-10h]
   __int64 v43; // [rsp+F8h] [rbp-8h]
@@ -64,10 +64,10 @@ __int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4,
     InterruptTimePrecise = RtlGetInterruptTimePrecise(&PerformanceCounter);
     v23 = InterruptTimePrecise;
   }
-  v11.QuadPart = InterruptTimePrecise - a3;
+  v11 = InterruptTimePrecise - a3;
   if ( a3 > 0 )
   {
-    v11.QuadPart = a3;
+    v11 = a3;
   }
   if ( (unsigned int)dword_140E06F48 > 5 )
   {
@@ -79,7 +79,7 @@ __int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4,
     v34 = &v27;
     v33 = 4LL;
     v27 = a3;
-    v28[0] = v11.QuadPart - InterruptTimePrecise;
+    v28[0] = v11 - InterruptTimePrecise;
     v35 = 8LL;
     v36 = (int *)v28;
     p_PerformanceCounter = &PerformanceCounter;
@@ -88,24 +88,24 @@ __int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4,
     v21[0] = a7;
     v44 = v21;
     v37 = 8LL;
-    PerformanceCounter = v11;
+    PerformanceCounter.QuadPart = v11;
     v39 = 8LL;
     v22 = a4;
     v41 = 4LL;
     v20 = a6;
     v43 = 1LL;
     v45 = 1LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E06F48, byte_14004A750, 0LL, 0LL, 10, v29);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E06F48, (unsigned __int8 *)byte_14004A750, 0LL, 0LL, 0xAu, v29);
     InterruptTimePrecise = v23;
   }
-  result = *(unsigned __int8 *)(a1 + 16LL * a5 + 38500);
+  result = a1->ClockTimerState.ClockTimerEntries[a5].TypeFlags;
   LOBYTE(result) = result | 1;
-  *(LARGE_INTEGER *)(a1 + 16LL * a5 + 38488) = v11;
-  *(_DWORD *)(a1 + 16LL * a5 + 38496) = a4;
-  *(_BYTE *)(a1 + 16LL * a5 + 38500) = result ^ (result ^ (2 * a6)) & 2;
+  a1->ClockTimerState.ClockTimerEntries[a5].DueTime = v11;
+  a1->ClockTimerState.ClockTimerEntries[a5].TolerableDelay = a4;
+  a1->ClockTimerState.ClockTimerEntries[a5].TypeFlags = result ^ (result ^ (2 * a6)) & 2;
   if ( a7 )
   {
-    if ( *(_BYTE *)(a1 + 38600) )
+    if ( a1->ClockTimerState.ClockActive )
     {
       if ( KiClockTimerReducePreciseTimeQueries )
       {
@@ -117,74 +117,75 @@ __int64 __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4,
       }
       v14 = -1LL;
       v15 = 7;
-      v16 = *(_QWORD *)(a1 + 38464);
-      v17 = (unsigned int)KeMinimumIncrement;
+      NextTickDueTime = a1->ClockTimerState.NextTickDueTime;
+      TolerableDelay = (unsigned int)KeMinimumIncrement;
       v18 = (unsigned int)KeMinimumIncrement + v13.QuadPart;
-      if ( (*(_BYTE *)(a1 + 38500) & 1) != 0 && *(_QWORD *)(a1 + 38488) + *(unsigned int *)(a1 + 38496) != -1LL )
+      if ( (a1->ClockTimerState.ClockTimerEntries[0].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[0].DueTime + a1->ClockTimerState.ClockTimerEntries[0].TolerableDelay != -1LL )
       {
-        v14 = *(_QWORD *)(a1 + 38488) + *(unsigned int *)(a1 + 38496);
+        v14 = a1->ClockTimerState.ClockTimerEntries[0].DueTime + a1->ClockTimerState.ClockTimerEntries[0].TolerableDelay;
         v15 = 0;
       }
-      if ( (*(_BYTE *)(a1 + 38516) & 1) != 0
-        && *(_QWORD *)(a1 + 38504) + (unsigned __int64)*(unsigned int *)(a1 + 38512) < v14 )
+      if ( (a1->ClockTimerState.ClockTimerEntries[1].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[1].DueTime + a1->ClockTimerState.ClockTimerEntries[1].TolerableDelay < v14 )
       {
-        v14 = *(_QWORD *)(a1 + 38504) + *(unsigned int *)(a1 + 38512);
+        v14 = a1->ClockTimerState.ClockTimerEntries[1].DueTime + a1->ClockTimerState.ClockTimerEntries[1].TolerableDelay;
         v15 = 1;
       }
-      if ( (*(_BYTE *)(a1 + 38532) & 1) != 0
-        && *(_QWORD *)(a1 + 38520) + (unsigned __int64)*(unsigned int *)(a1 + 38528) < v14 )
+      if ( (a1->ClockTimerState.ClockTimerEntries[2].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[2].DueTime + a1->ClockTimerState.ClockTimerEntries[2].TolerableDelay < v14 )
       {
-        v14 = *(_QWORD *)(a1 + 38520) + *(unsigned int *)(a1 + 38528);
+        v14 = a1->ClockTimerState.ClockTimerEntries[2].DueTime + a1->ClockTimerState.ClockTimerEntries[2].TolerableDelay;
         v15 = 2;
       }
-      if ( (*(_BYTE *)(a1 + 38548) & 1) != 0
-        && *(_QWORD *)(a1 + 38536) + (unsigned __int64)*(unsigned int *)(a1 + 38544) < v14 )
+      if ( (a1->ClockTimerState.ClockTimerEntries[3].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[3].DueTime + a1->ClockTimerState.ClockTimerEntries[3].TolerableDelay < v14 )
       {
-        v14 = *(_QWORD *)(a1 + 38536) + *(unsigned int *)(a1 + 38544);
+        v14 = a1->ClockTimerState.ClockTimerEntries[3].DueTime + a1->ClockTimerState.ClockTimerEntries[3].TolerableDelay;
         v15 = 3;
       }
-      if ( (*(_BYTE *)(a1 + 38564) & 1) != 0
-        && *(_QWORD *)(a1 + 38552) + (unsigned __int64)*(unsigned int *)(a1 + 38560) < v14 )
+      if ( (a1->ClockTimerState.ClockTimerEntries[4].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[4].DueTime + a1->ClockTimerState.ClockTimerEntries[4].TolerableDelay < v14 )
       {
-        v14 = *(_QWORD *)(a1 + 38552) + *(unsigned int *)(a1 + 38560);
+        v14 = a1->ClockTimerState.ClockTimerEntries[4].DueTime + a1->ClockTimerState.ClockTimerEntries[4].TolerableDelay;
         v15 = 4;
       }
-      if ( (*(_BYTE *)(a1 + 38580) & 1) != 0
-        && *(_QWORD *)(a1 + 38568) + (unsigned __int64)*(unsigned int *)(a1 + 38576) < v14 )
+      if ( (a1->ClockTimerState.ClockTimerEntries[5].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[5].DueTime + a1->ClockTimerState.ClockTimerEntries[5].TolerableDelay < v14 )
       {
-        v14 = *(_QWORD *)(a1 + 38568) + *(unsigned int *)(a1 + 38576);
+        v14 = a1->ClockTimerState.ClockTimerEntries[5].DueTime + a1->ClockTimerState.ClockTimerEntries[5].TolerableDelay;
         v15 = 5;
       }
-      if ( (*(_BYTE *)(a1 + 38596) & 1) != 0
-        && *(_QWORD *)(a1 + 38584) + (unsigned __int64)*(unsigned int *)(a1 + 38592) < v14 )
+      if ( (a1->ClockTimerState.ClockTimerEntries[6].TypeFlags & 1) != 0
+        && a1->ClockTimerState.ClockTimerEntries[6].DueTime + a1->ClockTimerState.ClockTimerEntries[6].TolerableDelay < v14 )
       {
         v15 = 6;
       }
       result = 2LL * v15;
-      v19 = *(_QWORD *)(a1 + 16LL * v15 + 38488);
-      if ( *(_DWORD *)(a1 + 16LL * v15 + 38496) >= (unsigned int)KeMinimumIncrement )
+      DueTime = a1->ClockTimerState.ClockTimerEntries[v15].DueTime;
+      if ( a1->ClockTimerState.ClockTimerEntries[v15].TolerableDelay >= KeMinimumIncrement )
       {
-        v17 = *(unsigned int *)(a1 + 16LL * v15 + 38496);
+        TolerableDelay = a1->ClockTimerState.ClockTimerEntries[v15].TolerableDelay;
       }
-      if ( v18 > v19 + v17 )
+      if ( v18 > DueTime + TolerableDelay )
       {
-        if ( v16 <= v18 )
+        if ( NextTickDueTime <= v18 )
         {
 LABEL_24:
           if ( (unsigned int)dword_140E06F48 > 5 )
           {
             v22 = v15;
             v30 = &PerformanceCounter;
-            v21[0] = *(_BYTE *)(a1 + 33);
+            v21[0] = a1->ClockOwner;
             v32 = (int *)v21;
             v34 = v28;
             v36 = &v22;
             p_PerformanceCounter = (LARGE_INTEGER *)&v27;
-            v40 = &v26;
+            v40 = (int *)&v26;
             v42 = (char *)&v23;
             v44 = &v20;
-            v27 = v19;
-            v26 = v19 + v17;
+            v27 = DueTime;
+            v26 = DueTime + TolerableDelay;
             PerformanceCounter = v13;
             v31 = 8LL;
             v33 = 1LL;
@@ -193,22 +194,28 @@ LABEL_24:
             v37 = 4LL;
             v39 = 8LL;
             v41 = 8LL;
-            v23 = v16;
+            v23 = NextTickDueTime;
             v43 = 8LL;
             v20 = 1;
             v45 = 1LL;
-            return tlgWriteTransfer_EtwWriteTransfer(&dword_140E06F48, &byte_14004A217, 0LL, 0LL, 10, v29);
+            LODWORD(result) = tlgWriteTransfer_EtwWriteTransfer(
+                                (__int64)&dword_140E06F48,
+                                (unsigned __int8 *)&byte_14004A217,
+                                0LL,
+                                0LL,
+                                0xAu,
+                                v29);
           }
           return result;
         }
       }
-      else if ( v16 >= v19 && v16 <= v19 + v17 )
+      else if ( NextTickDueTime >= DueTime && NextTickDueTime <= DueTime + TolerableDelay )
       {
         goto LABEL_24;
       }
       InterruptTimePrecise = v23;
     }
-    *(_DWORD *)(a1 + 38480) = 2;
+    a1->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
     return KiSetNextClockTickDueTime(InterruptTimePrecise, 1);
   }
   return result;

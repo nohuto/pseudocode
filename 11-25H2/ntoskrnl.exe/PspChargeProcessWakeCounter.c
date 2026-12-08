@@ -37,7 +37,7 @@ unsigned __int64 __fastcall PspChargeProcessWakeCounter(
   bool v11; // r14
   char v12; // r13
   volatile signed __int32 *v13; // rcx
-  int v14; // ecx
+  signed __int32 v14; // ecx
   int v15; // edx
   bool v16; // bl
   int v17; // esi

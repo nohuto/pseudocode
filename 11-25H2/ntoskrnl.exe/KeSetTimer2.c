@@ -78,7 +78,7 @@ __int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   int v15; // r15d
   char v16; // al
   char v17; // dl
-  volatile signed __int32 v18; // edx
+  signed __int32 v18; // edx
   signed __int32 v19; // eax
   signed __int32 v20; // edx
   char v22; // al
@@ -202,7 +202,7 @@ LABEL_21:
           {
             if ( _interlockedbittestandset64((volatile signed __int32 *)&KiTimer2CollectionLock, 0LL) )
             {
-              KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&KiTimer2CollectionLock);
+              KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&KiTimer2CollectionLock);
             }
           }
           else
@@ -246,8 +246,8 @@ LABEL_21:
         if ( v28 )
         {
           KiHvEnlightenedGuestPriorityKick(
-            (__int64)KeGetCurrentPrcb(),
-            *((_QWORD *)&KiProcessorBlock + (unsigned int)KiClockTimerOwner),
+            KeGetCurrentPrcb(),
+            *((struct _KPRCB **)&KiProcessorBlock + (unsigned int)KiClockTimerOwner),
             KiVpThreadSystemWorkPriority);
         }
         if ( KiForceIdleDisabled || KiForceIdleState != 4 )

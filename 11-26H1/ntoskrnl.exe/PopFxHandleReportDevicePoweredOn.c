@@ -49,7 +49,7 @@ char __fastcall PopFxHandleReportDevicePoweredOn(POHANDLE BugCheckParameter2)
     while ( v4 != v3 );
     if ( (v3 & 2) != 0 )
     {
-      return PopFxQueueWorkItem((__int64)&PopFxSystemWorkPool, (__int64 *)BugCheckParameter2 + 156);
+      return PopFxQueueWorkItem((__int64)PopFxSystemWorkPool, (__int64 *)BugCheckParameter2 + 156);
     }
   }
   _m_prefetchw(BugCheckParameter2 + 8);

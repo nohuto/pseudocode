@@ -15,22 +15,18 @@
 
 LARGE_INTEGER __fastcall InsertSimpleRoot(_LIST_ENTRY *a1, __int64 a2, const void **a3, __int64 a4)
 {
-  __int64 v4; // rsi
-  __int64 v7; // r13
+  LARGE_INTEGER *v7; // r13
   unsigned __int64 v8; // r14
   unsigned __int64 *v9; // r15
   __int64 v10; // rax
   __int64 v11; // r8
-  char restarted; // al
-  void *v13; // r8
-  __int64 v14; // rax
-  __int64 v15; // rdx
+  __int64 v12; // rax
+  __int64 v13; // rdx
   LARGE_INTEGER result; // rax
-  __int64 v17; // [rsp+D8h] [rbp-48h]
+  __int64 v15; // [rsp+D8h] [rbp-48h]
 
-  v4 = a4;
-  v17 = *(_QWORD *)(a2 + 184);
-  v7 = *(_QWORD *)(a4 + 8);
+  v15 = *(_QWORD *)(a2 + 184);
+  v7 = *(LARGE_INTEGER **)(a4 + 8);
   v8 = *(_QWORD *)a4;
   v9 = *(unsigned __int64 **)(*(_QWORD *)(a4 + 96) + 24LL);
   v10 = *(_QWORD *)(a2 + 176);
@@ -48,18 +44,8 @@ LARGE_INTEGER __fastcall InsertSimpleRoot(_LIST_ENTRY *a1, __int64 a2, const voi
     (LARGE_INTEGER)(v11 << *(_BYTE *)(*(_QWORD *)(v10 + 96) + 492LL)),
     *(unsigned int *)(*(_QWORD *)(v10 + 96) + 360LL),
     (PVOID *)(a4 + 16));
-  restarted = NtfsRestartInsertSimpleRoot(a1, a3, v7, v8, v9);
-  v13 = 0LL;
-  if ( restarted )
+  if ( !NtfsRestartInsertSimpleRoot(a1, a3, (__int64)v7, v8, v9) )
   {
-    if ( *(_DWORD *)(*(_QWORD *)(a2 + 280) + 4LL) )
-    {
-      goto LABEL_5;
-    }
-  }
-  else
-  {
-    v4 = 0x12F00141EBCLL;
     NtfsAttachCorruption_IndexAttribute(
       (__int64)a1,
       *(_QWORD *)(a2 + 176) + 8LL,
@@ -75,46 +61,40 @@ LARGE_INTEGER __fastcall InsertSimpleRoot(_LIST_ENTRY *a1, __int64 a2, const voi
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141EBCu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 1318588LL);
+    NtfsRaiseStatusInternal(
+      a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 176),
+      1318588LL);
   }
-  NtfsWriteLog(
-    (__int64)a1,
-    a2,
-    v13,
-    0,
-    (unsigned __int64 *)v13,
-    (int)v13,
-    (int)v13,
-    (unsigned __int64 *)v13,
-    (int)v13,
-    (__int64)v13,
-    (__int16)v13,
-    (__int16)v13,
-    *(_DWORD *)(a2 + 720));
-LABEL_5:
-  v14 = *(_QWORD *)(a2 + 176);
-  if ( *(_QWORD *)(v4 + 48) )
+  if ( !*(_DWORD *)(*(_QWORD *)(a2 + 280) + 4LL) )
   {
-    v15 = *(unsigned int *)(*(_QWORD *)(v4 + 32) + 16LL);
+    NtfsWriteLog((__int64)a1, a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 720));
+  }
+  v12 = *(_QWORD *)(a2 + 176);
+  if ( *(_QWORD *)(a4 + 48) )
+  {
+    v13 = *(unsigned int *)(*(_QWORD *)(a4 + 32) + 16LL);
   }
   else
   {
-    v15 = *(unsigned int *)(v14 + 8);
+    v13 = *(unsigned int *)(v12 + 8);
   }
   result = NtfsWriteLog(
              (__int64)a1,
-             *(_QWORD *)(v17 + 48),
-             *(void **)(v4 + 16),
+             *(_QWORD *)(v15 + 48),
+             *(void **)(a4 + 16),
              12,
              v9,
              *((unsigned __int16 *)v9 + 4),
              13,
              0LL,
              0,
-             v15 << *(_BYTE *)(*(_QWORD *)(v14 + 96) + 492LL),
+             v13 << *(_BYTE *)(*(_QWORD *)(v12 + 96) + 492LL),
              (unsigned __int16)v8 - (unsigned __int16)v7,
              (unsigned __int16)v9 - (unsigned __int16)v8,
-             *(_DWORD *)(v17 + 360));
-  *(LARGE_INTEGER *)(v7 + 8) = result;
+             *(_DWORD *)(v15 + 360));
+  v7[1] = result;
   return result;
 }

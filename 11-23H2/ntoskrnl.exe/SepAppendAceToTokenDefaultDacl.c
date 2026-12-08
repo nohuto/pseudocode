@@ -36,7 +36,7 @@ __int64 __fastcall SepAppendAceToTokenDefaultDacl(__int64 a1, unsigned __int8 *a
   v3 = *(ACL **)(a1 + 184);
   v14 = 0LL;
   v15 = 0;
-  if ( !v3 || RtlFindAceBySid((__int64)v3, a2, 0LL) )
+  if ( !v3 || RtlFindAceBySid(v3, a2, 0LL) )
   {
     return 0;
   }
@@ -73,7 +73,7 @@ __int64 __fastcall SepAppendAceToTokenDefaultDacl(__int64 a1, unsigned __int8 *a
                   if ( Acl >= 0 )
                   {
                     SepFreeDefaultDacl(a1);
-                    SepAppendDefaultDacl(a1, (unsigned __int16 *)v9);
+                    SepAppendDefaultDacl(a1, v9);
                   }
                 }
               }

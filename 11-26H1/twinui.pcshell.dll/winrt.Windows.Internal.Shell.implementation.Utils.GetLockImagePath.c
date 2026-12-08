@@ -32,7 +32,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::Utils::GetLo
     {
       winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
         &v4,
-        a1);
+        (struct IUnknown *)a1);
     }
     v2 = &v4;
   }
@@ -41,7 +41,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::Utils::GetLo
     winrt::Windows::System::UserProfile::LockScreen::OriginalImageFile(&v5);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       &v5,
-      a1);
+      (struct IUnknown *)a1);
     v2 = &v5;
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v2);

@@ -14,9 +14,9 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2)
 {
   _DWORD *v4; // rcx
-  _QWORD *v5; // r8
+  __int64 *v5; // r8
   __int64 v6; // rbx
-  _QWORD *v7; // r8
+  __int64 *v7; // r8
   unsigned int CanCastTo; // r9d
 
   if ( InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )

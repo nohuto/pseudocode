@@ -19,7 +19,7 @@ __int64 __fastcall CmSetInterfaceClassMappedPropertyFromRegValue(
         ULONG a7)
 {
   bool v7; // zf
-  HANDLE v8; // r10
+  void *v8; // r10
   __int64 v10; // rax
   int v11; // ebx
   __int64 v12; // rax

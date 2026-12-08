@@ -44,7 +44,7 @@ __int64 __fastcall CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::
 LABEL_6:
       v8 = 1;
       std::vector<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry,std::allocator<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry>>::emplace_back<ATL::CComPtr<IAudioEndpointVolumeCallback> &,int>(
-        (__int64)&lpCriticalSection[1],
+        lpCriticalSection + 1,
         a2,
         (int *)&v8);
     }

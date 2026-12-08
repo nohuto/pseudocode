@@ -44,7 +44,7 @@ int __fastcall XamlLauncherState::HideStartAndCortana(__int64 a1, __int64 a2)
   _DWORD v19[2]; // [rsp+28h] [rbp-D8h] BYREF
   int *v20; // [rsp+30h] [rbp-D0h]
   char v21; // [rsp+38h] [rbp-C8h]
-  __int64 v22; // [rsp+40h] [rbp-C0h] BYREF
+  RTL_SRWLOCK v22; // [rsp+40h] [rbp-C0h] BYREF
   volatile signed __int32 *v23[42]; // [rsp+50h] [rbp-B0h] BYREF
   volatile signed __int32 *v24[42]; // [rsp+1A0h] [rbp+A0h] BYREF
 
@@ -53,7 +53,7 @@ int __fastcall XamlLauncherState::HideStartAndCortana(__int64 a1, __int64 a2)
   *(_DWORD *)(a1 - 24 + 304) = a2;
   v5 = *(_DWORD *)(a1 + 40);
   v19[0] = v5;
-  v19[1] = HIDWORD(v22);
+  v19[1] = HIDWORD(v22.Ptr);
   v20 = v4;
   v21 = 1;
   if ( v5 > 11 )
@@ -165,7 +165,7 @@ LABEL_20:
                       &v18)
         + 290) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>(&v18);
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 976));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 976));
       }
       *(_DWORD *)(a1 + 40) = 0;
       (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 64) + 96LL))(*(_QWORD *)(a1 + 64));

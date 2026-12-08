@@ -16,7 +16,7 @@ struct tagDDECONV *__fastcall UnlinkConv(struct tagDDECONV *a1)
   __int64 v4; // rcx
   __int64 *v5; // rbx
   __int64 v6; // rcx
-  __int64 v7; // rbx
+  struct tagDDECONV *v7; // rbx
   _QWORD v9[3]; // [rsp+20h] [rbp-18h] BYREF
 
   *((_DWORD *)a1 + 20) |= 0x1000u;
@@ -59,7 +59,7 @@ struct tagDDECONV *__fastcall UnlinkConv(struct tagDDECONV *a1)
       InternalRemoveProp(v6, (unsigned __int16)atomDDETrack, 1u);
     }
   }
-  v7 = HMAssignmentUnlock((__int64)a1 + 24);
+  v7 = (struct tagDDECONV *)HMAssignmentUnlock((__int64)a1 + 24);
   HMUnlockObject((__int64)a1);
-  return (struct tagDDECONV *)v7;
+  return v7;
 }

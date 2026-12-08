@@ -38,7 +38,7 @@ __int64 __fastcall ACPIEcStartDevice(ULONG_PTR a1, __int64 a2)
       v11 = (__int64)*v8;
       *((_QWORD *)EcData + 7) = *v8;
       dword_1C006F938 = 0;
-      pszDest = 0;
+      pszDest[0] = 0;
       if ( (gdwfAMLI & 4) != 0 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v11 + 8));
@@ -50,7 +50,7 @@ __int64 __fastcall ACPIEcStartDevice(ULONG_PTR a1, __int64 a2)
   result = ACPIInitStartDevice(
              a1,
              v5,
-             (void (__fastcall *)(__int64, __int64, __int64))&ACPIEcStartDeviceCompletion,
+             (void (__fastcall *)(__int64, __int64, __int64))ACPIEcStartDeviceCompletion,
              a2,
              a2);
   if ( (int)result >= 0 )

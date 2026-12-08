@@ -18,7 +18,7 @@ void __fastcall EtwpTraceFileName(
         unsigned int a5,
         __int16 a6)
 {
-  PESILO CurrentServerSilo; // rdi
+  _EJOB *CurrentServerSilo; // rdi
   unsigned int v10; // ecx
   unsigned int v11; // ebx
   bool v12; // zf
@@ -44,7 +44,7 @@ void __fastcall EtwpTraceFileName(
   v22 = 0;
   if ( a1 )
   {
-    CurrentServerSilo = *(PESILO *)(a1 + 1520);
+    CurrentServerSilo = *(_EJOB **)(a1 + 1520);
   }
   else
   {
@@ -110,7 +110,7 @@ LABEL_8:
     }
     if ( CurrentServerSilo )
     {
-      v18 = *((_QWORD *)PsGetServerSiloGlobals((__int64)CurrentServerSilo) + 104);
+      v18 = *((_QWORD *)PsGetServerSiloGlobals(CurrentServerSilo) + 104);
       if ( v18 )
       {
         v19 = *(_DWORD *)(v18 + 4520);
@@ -132,9 +132,9 @@ LABEL_8:
     }
     return;
   }
-  if ( !a4 || (PESILO)a4 == CurrentServerSilo )
+  if ( !a4 || (_EJOB *)a4 == CurrentServerSilo )
   {
-    v16 = *((_QWORD *)PsGetServerSiloGlobals(a4) + 104);
+    v16 = *((_QWORD *)PsGetServerSiloGlobals((_EJOB *)a4) + 104);
     if ( v16 )
     {
       EtwpLogKernelEvent((char *)&UserData, v16, a5, 3u, v17, 5249026);

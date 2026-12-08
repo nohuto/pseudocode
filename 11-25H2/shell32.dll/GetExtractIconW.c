@@ -59,7 +59,7 @@ __int64 __fastcall GetExtractIconW(IShellFolder *psfParent, LPCITEMIDLIST pidl, 
         v9 = ((__int64 (__fastcall *)(LPBC, _DWORD *))ppbc->lpVtbl->SetBindOptions)(ppbc, v20);
         if ( v9 < 0 )
         {
-          SafeRelease<IViewSettings>((__int64 *)&ppbc);
+          SafeRelease<IViewSettings>((IUnknown *)&ppbc);
           goto LABEL_9;
         }
       }
@@ -67,7 +67,7 @@ __int64 __fastcall GetExtractIconW(IShellFolder *psfParent, LPCITEMIDLIST pidl, 
       {
         goto LABEL_9;
       }
-      v9 = BindCtx_AddObjectParam_6((__int64)ppbc, v8, v10);
+      v9 = BindCtx_AddObjectParam_6(ppbc, v8, v10);
       if ( v9 < 0 )
       {
         goto LABEL_9;

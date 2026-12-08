@@ -48,7 +48,7 @@ LABEL_21:
              (POPLOCK)(v11 + 88),
              Irp,
              Context,
-             NtfsOplockComplete,
+             (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
              (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
       if ( !v8 )
       {

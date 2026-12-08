@@ -43,22 +43,23 @@ __int64 __fastcall DEVLOCKOBJ_bPrepareTrgDcoWrap(__int64 a1, __int64 *a2)
   __int64 v31; // rax
   struct _KTHREAD *CurrentThread; // r14
   __int64 v33; // rdi
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  __int64 v37; // r9
+  __int64 v34; // rcx
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 v37; // r8
+  __int64 v38; // r9
   __int64 *ThreadWin32Thread; // rax
-  __int64 v39; // rdx
-  __int64 v40; // rax
+  __int64 v40; // rdx
   __int64 v41; // rax
-  unsigned int v42; // eax
-  __int64 v43; // rsi
-  unsigned int v44; // edi
-  __int64 v45; // r14
-  __int64 v46; // rax
-  int v47; // r8d
+  __int64 v42; // rax
+  unsigned int v43; // eax
+  __int64 v44; // rsi
+  unsigned int v45; // edi
+  __int64 v46; // r14
+  __int64 v47; // rax
+  int v48; // r8d
   unsigned __int64 i; // rcx
-  int v49; // eax
+  int v50; // eax
   __int64 CurrentProcess; // rax
   int ProcessSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
@@ -195,17 +196,17 @@ LABEL_2:
               v25 = *v24;
               if ( (*v24 & 0xFFFFFFDFFFFFFFF8uLL) != 0 && (*v24 & 8) == 0 )
               {
-                v47 = 38;
+                v48 = 38;
                 for ( i = 0LL; i < 0x40; ++i )
                 {
-                  v49 = i;
+                  v50 = i;
                   if ( ((1LL << i) & 0xFFFFFFDFFFFFFFFFuLL & v25) == 0 )
                   {
-                    v49 = v47;
+                    v50 = v48;
                   }
-                  v47 = v49;
+                  v48 = v50;
                 }
-                if ( v49 > 3 && v49 != 38 )
+                if ( v50 > 3 && v50 != 38 )
                 {
                   MicrosoftTelemetryAssertTriggeredNoArgsKM(i, v25);
                 }
@@ -242,8 +243,8 @@ LABEL_2:
             EtwTraceGreLockReleaseSemaphore((__int64)L"DCVisRgn", v23);
             CurrentThread = KeGetCurrentThread();
             v33 = 0LL;
-            if ( !(unsigned __int8)KeIsAttachedProcess()
-              || (CurrentProcess = PsGetCurrentProcess(v35, v34, v36, v37),
+            if ( !(unsigned __int8)KeIsAttachedProcess(v34)
+              || (CurrentProcess = PsGetCurrentProcess(v36, v35, v37, v38),
                   ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess),
                   CurrentThreadProcess = PsGetCurrentThreadProcess(),
                   ProcessSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )
@@ -253,19 +254,19 @@ LABEL_2:
               {
                 v33 = *ThreadWin32Thread;
               }
-              v39 = 0LL;
+              v40 = 0LL;
               if ( v33 )
               {
-                v39 = v33 + 8;
+                v40 = v33 + 8;
               }
-              if ( v39 )
+              if ( v40 )
               {
-                v30 = (*(_BYTE *)(v39 + 11))-- == 1;
+                v30 = (*(_BYTE *)(v40 + 11))-- == 1;
                 if ( v30 )
                 {
-                  *(_QWORD *)v39 &= ~8uLL;
+                  *(_QWORD *)v40 &= ~8uLL;
                 }
-                if ( !*(_QWORD *)v39 )
+                if ( !*(_QWORD *)v40 )
                 {
                   GrepOnAllLocksReleased();
                 }
@@ -273,38 +274,38 @@ LABEL_2:
             }
             GreReleaseSemaphoreSharedInternal(v23);
           }
-          v40 = *(_QWORD *)(a1 + 32);
-          if ( v40 && *(_BYTE *)(a1 + 128) )
+          v41 = *(_QWORD *)(a1 + 32);
+          if ( v41 && *(_BYTE *)(a1 + 128) )
           {
-            *(_DWORD *)(v40 + 40) &= ~2u;
+            *(_DWORD *)(v41 + 40) &= ~2u;
             *(_BYTE *)(a1 + 128) = 0;
           }
-          v41 = *(_QWORD *)(a1 + 32);
-          if ( v41 )
+          v42 = *(_QWORD *)(a1 + 32);
+          if ( v42 )
           {
-            if ( *(_DWORD *)(a1 + 40) && (*(_DWORD *)(v41 + 44) & 2) != 0 )
+            if ( *(_DWORD *)(a1 + 40) && (*(_DWORD *)(v42 + 44) & 2) != 0 )
             {
-              v42 = (unsigned int)PsGetCurrentProcessId();
-              v43 = *(_QWORD *)(a1 + 32);
-              v44 = v42 & 0xFFFFFFFC;
-              if ( *(_QWORD *)v43 )
+              v43 = (unsigned int)PsGetCurrentProcessId();
+              v44 = *(_QWORD *)(a1 + 32);
+              v45 = v43 & 0xFFFFFFFC;
+              if ( *(_QWORD *)v44 )
               {
-                v45 = HmgPentryFromPobj(*(_QWORD *)(a1 + 48), *(_QWORD *)(a1 + 32));
+                v46 = HmgPentryFromPobj(*(_QWORD *)(a1 + 48), *(_QWORD *)(a1 + 32));
               }
               else
               {
-                v45 = v43 + 2152;
-                *(_OWORD *)(v43 + 2152) = 0LL;
-                *(_QWORD *)(v43 + 2168) = 0LL;
-                *(_DWORD *)(v43 + 2160) = -2147483630;
-                *(_QWORD *)(v43 + 2168) = GreEncodeUserModePointer(0LL);
+                v46 = v44 + 2152;
+                *(_OWORD *)(v44 + 2152) = 0LL;
+                *(_QWORD *)(v44 + 2168) = 0LL;
+                *(_DWORD *)(v44 + 2160) = -2147483630;
+                *(_QWORD *)(v44 + 2168) = GreEncodeUserModePointer(0LL);
               }
-              if ( v44 == (*(_DWORD *)(v45 + 8) & 0xFFFFFFFE) )
+              if ( v45 == (*(_DWORD *)(v46 + 8) & 0xFFFFFFFE) )
               {
-                v46 = DCOBJ::GetUserAttr(a1 + 32);
-                if ( v46 )
+                v47 = DCOBJ::GetUserAttr(a1 + 32);
+                if ( v47 )
                 {
-                  DC::RestoreAttributes(*(_QWORD *)(a1 + 32), v46);
+                  DC::RestoreAttributes(*(_QWORD *)(a1 + 32), v47);
                 }
               }
               *(_DWORD *)(*(_QWORD *)(a1 + 32) + 44LL) &= ~2u;

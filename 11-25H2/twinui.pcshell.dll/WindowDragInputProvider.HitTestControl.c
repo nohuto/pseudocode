@@ -40,7 +40,7 @@ int __fastcall WindowDragInputProvider::HitTestControl(__int64 *a1, __int64 a2)
     v4 = (**v7)(v7, &winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>, &v11);
     winrt::check_hresult((signed int *)&v10, v4, &v8);
     v10 = v11;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 7, &v10);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1 + 7, &v10);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
     LOBYTE(v10) = 1;
   }

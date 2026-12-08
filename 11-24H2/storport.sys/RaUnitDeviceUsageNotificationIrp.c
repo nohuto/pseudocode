@@ -201,7 +201,7 @@ LABEL_18:
   Irp = v16;
   if ( v16 )
   {
-    Status = RaUnitAcquireRemoveLock(a1, (__int64)v16, 1);
+    Status = RaUnitAcquireRemoveLock(a1, v16, 1);
     v18 = v8;
     if ( Status < 0 )
     {

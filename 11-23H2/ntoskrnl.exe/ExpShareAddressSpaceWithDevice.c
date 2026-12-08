@@ -66,9 +66,9 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   signed __int32 *v37; // r8
   signed __int32 v38; // eax
   signed __int32 v39; // ett
-  __int64 *v41; // rax
-  __int64 *v42; // rsi
-  __int64 *v43; // rdi
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v41; // rax
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v42; // rsi
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v43; // rdi
   unsigned __int64 *Pool2; // rax
   char v45; // si
   unsigned __int8 v46; // di
@@ -91,7 +91,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   struct _KPRCB *v63; // r10
   _DWORD *v64; // r9
   int v65; // eax
-  volatile signed __int64 *v66; // rdi
+  _EX_RUNDOWN_REF *v66; // rdi
   struct _KTHREAD *v67; // rdx
   __int64 Count; // [rsp+48h] [rbp-C0h] BYREF
   PVOID Object; // [rsp+50h] [rbp-B8h]
@@ -147,7 +147,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   v15 = 0LL;
   _disable();
   AbEntrySummary = v14->AbEntrySummary;
-  if ( v14->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v11, (__int64)v14)) != 0 )
+  if ( v14->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v11, v14)) != 0 )
   {
     _BitScanForward(&v18, AbEntrySummary);
     v81 = v18;
@@ -242,7 +242,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
     {
       Process[273].Count = Count;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock);
+    KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)&LockHandle.LockQueue.Lock);
     if ( (_DWORD)KiIrqlFlags )
     {
       v17 = KeGetCurrentIrql();
@@ -274,7 +274,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   v33 = 0LL;
   _disable();
   v34 = v32->AbEntrySummary;
-  if ( v32->AbEntrySummary || (v34 = KiAbTryReclaimOrphanedEntries(v17, (__int64)v32)) != 0 )
+  if ( v32->AbEntrySummary || (v34 = KiAbTryReclaimOrphanedEntries(v17, v32)) != 0 )
   {
     _BitScanForward(&v35, v34);
     LODWORD(v71) = v35;
@@ -313,7 +313,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   {
     *(_BYTE *)(v33 + 18) = 1;
   }
-  v41 = (__int64 *)ExpAtsSvmDevices;
+  v41 = (struct _NAMED_PIPE_CREATE_PARAMETERS **)ExpAtsSvmDevices;
   if ( (__int64 *)ExpAtsSvmDevices == &ExpAtsSvmDevices )
   {
     goto LABEL_68;
@@ -323,14 +323,14 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
     v42 = v41;
     v43 = v41;
     P = v41;
-    if ( (struct _NAMED_PIPE_CREATE_PARAMETERS *)v41[3] == a1 )
+    if ( v41[3] == a1 )
     {
       break;
     }
-    v41 = (__int64 *)*v41;
+    v41 = (struct _NAMED_PIPE_CREATE_PARAMETERS **)*v41;
   }
-  while ( v41 != &ExpAtsSvmDevices );
-  if ( (struct _NAMED_PIPE_CREATE_PARAMETERS *)v42[3] != a1 )
+  while ( v41 != (struct _NAMED_PIPE_CREATE_PARAMETERS **)&ExpAtsSvmDevices );
+  if ( v42[3] != a1 )
   {
     P = 0LL;
     goto LABEL_68;
@@ -346,7 +346,7 @@ LABEL_68:
 LABEL_76:
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpAtsSvmDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpAtsSvmDeviceListLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpAtsSvmDeviceListLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpAtsSvmDeviceListLock);
     goto LABEL_79;
@@ -370,7 +370,7 @@ LABEL_76:
 LABEL_69:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpAtsSvmDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpAtsSvmDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpAtsSvmDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpAtsSvmDeviceListLock);
   Pool2 = (unsigned __int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x18uLL, 'dPxE');
@@ -420,7 +420,7 @@ LABEL_79:
   *(_QWORD *)(v52 + 8) = v6;
   v50->Count = (unsigned __int64)v6;
 LABEL_97:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock);
+  KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)&LockHandle.LockQueue.Lock);
   if ( (_DWORD)KiIrqlFlags )
   {
     v53 = KeGetCurrentIrql();
@@ -464,7 +464,7 @@ LABEL_108:
   if ( Interface >= 0 )
   {
     *a3 = v24;
-    v66 = (volatile signed __int64 *)v72;
+    v66 = (_EX_RUNDOWN_REF *)v72;
     goto LABEL_133;
   }
   if ( P )
@@ -495,7 +495,7 @@ LABEL_108:
     {
       *v61 = (unsigned __int64 *)v60;
       *(_QWORD *)(v60 + 8) = v61;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock);
+      KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)&LockHandle.LockQueue.Lock);
       if ( (_DWORD)KiIrqlFlags )
       {
         v62 = KeGetCurrentIrql();
@@ -520,9 +520,9 @@ LABEL_140:
     __fastfail(3u);
   }
 LABEL_132:
-  v66 = (volatile signed __int64 *)&Process[274];
+  v66 = Process + 274;
 LABEL_133:
-  if ( (_InterlockedExchangeAdd64(v66, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v66, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v66);
   }

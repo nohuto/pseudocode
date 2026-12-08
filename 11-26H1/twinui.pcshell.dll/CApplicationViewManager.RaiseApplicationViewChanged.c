@@ -39,7 +39,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
         __int64 a1,
         void (__fastcall ***a2)(_QWORD, GUID *, __int64 **),
         unsigned int a3,
-        __int64 a4)
+        struct IUnknown *a4)
 {
   int CallbackArray; // eax
   int v9; // esi
@@ -57,7 +57,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
   void **v21; // r12
   __int64 v22; // rax
   struct IObjectArray *v23; // rcx
-  __int64 v24; // rcx
+  struct IUnknown *v24; // rcx
   void (__fastcall ***v25)(_QWORD, GUID *, __int64 **); // rcx
   __int64 v26; // rdi
   unsigned __int64 v27; // r8
@@ -66,7 +66,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
   unsigned __int64 v30; // r14
   struct IObjectArray *v31; // rcx
   struct IObjectArray *v32; // rcx
-  __int64 v33; // rcx
+  struct IUnknown *v33; // rcx
   void (__fastcall ***v34)(_QWORD, GUID *, __int64 **); // rcx
   struct IObjectArray *v35; // rcx
   unsigned __int64 v37; // rsi
@@ -77,7 +77,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
   HANDLE v42; // rax
   void *v43; // rdi
   HANDLE v44; // rax
-  int (__fastcall *v45)(_QWORD, GUID *, LPMALLOC *); // rbx
+  void (__fastcall *v45)(_QWORD, GUID *, __int64 **); // rbx
   int v46; // eax
   LPMALLOC v47; // rcx
   __int64 v48; // rcx
@@ -91,7 +91,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
   char v56; // [rsp+48h] [rbp-B8h] BYREF
   void (__fastcall ***v57)(_QWORD, GUID *, __int64 **); // [rsp+50h] [rbp-B0h] BYREF
   unsigned int v58; // [rsp+58h] [rbp-A8h]
-  __int64 v59; // [rsp+60h] [rbp-A0h] BYREF
+  struct IUnknown *v59; // [rsp+60h] [rbp-A0h] BYREF
   struct IObjectArray *v60; // [rsp+68h] [rbp-98h] BYREF
   void **v61; // [rsp+70h] [rbp-90h] BYREF
   int v62; // [rsp+78h] [rbp-88h] BYREF
@@ -123,7 +123,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
   char v88; // [rsp+1B8h] [rbp+B8h]
   void (__fastcall ***v89)(_QWORD, GUID *, __int64 **); // [rsp+1C0h] [rbp+C0h]
   unsigned int v90; // [rsp+1C8h] [rbp+C8h]
-  __int64 v91; // [rsp+1D0h] [rbp+D0h]
+  struct IUnknown *v91; // [rsp+1D0h] [rbp+D0h]
   struct IObjectArray *v92; // [rsp+1D8h] [rbp+D8h]
   void **v93; // [rsp+1E0h] [rbp+E0h] BYREF
   int v94; // [rsp+1E8h] [rbp+E8h] BYREF
@@ -192,7 +192,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
     (__int64)&v114,
     a2,
     a3,
-    a4);
+    (__int64)a4);
   v52 = 0LL;
   CallbackArray = AgileRegistrationList::GetCallbackArray((RTL_SRWLOCK *)(a1 + 88), &v52);
   v9 = CallbackArray;
@@ -201,9 +201,12 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
     if ( a3 == 7 )
     {
       ppMalloc = 0LL;
-      v45 = (int (__fastcall *)(_QWORD, GUID *, LPMALLOC *))**a2;
+      v45 = **a2;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppMalloc);
-      if ( v45(a2, &GUID_1c9f7515_0917_4bde_9997_aa2108d4c4c0, &ppMalloc) >= 0 )
+      if ( ((int (__fastcall *)(_QWORD, GUID *, LPMALLOC *))v45)(
+             a2,
+             &GUID_1c9f7515_0917_4bde_9997_aa2108d4c4c0,
+             &ppMalloc) >= 0 )
       {
         v46 = ((__int64 (__fastcall *)(LPMALLOC, _QWORD))ppMalloc->lpVtbl->Free)(ppMalloc, 0LL);
         if ( v46 < 0 )
@@ -230,7 +233,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
     }
     if ( a4 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a4 + 8LL))(a4);
+      ((void (__fastcall *)(struct IUnknown *))a4->lpVtbl->AddRef)(a4);
     }
     v89 = a2;
     v90 = a3;
@@ -429,7 +432,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
       }
       *(_DWORD *)(v18 + 56) = v58;
       *(_QWORD *)(v18 + 64) = 0LL;
-      if ( (__int64 *)(v18 + 64) != &v59 )
+      if ( (struct IUnknown **)(v18 + 64) != &v59 )
       {
         *(_QWORD *)(v18 + 64) = v59;
         v59 = 0LL;
@@ -527,7 +530,7 @@ __int64 __fastcall CApplicationViewManager::RaiseApplicationViewChanged(
     if ( v59 )
     {
       v59 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 16LL))(v24);
+      ((void (__fastcall *)(struct IUnknown *))v24->lpVtbl->Release)(v24);
     }
     v25 = v57;
     if ( v57 )
@@ -555,7 +558,7 @@ LABEL_68:
       if ( v91 )
       {
         v91 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v33 + 16LL))(v33);
+        ((void (__fastcall *)(struct IUnknown *))v33->lpVtbl->Release)(v33);
       }
       v34 = v89;
       if ( v89 )

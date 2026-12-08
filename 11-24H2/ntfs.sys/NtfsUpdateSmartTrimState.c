@@ -54,8 +54,8 @@ void __fastcall NtfsUpdateSmartTrimState(__int64 a1, __int64 *a2, __int64 *a3, _
   __int64 v41; // rcx
   __int64 *v42; // rax
   __int64 **v43; // rax
-  __int64 *v44; // rdx
-  __int64 *v45; // r8
+  __int64 **v44; // rdx
+  __int64 **v45; // r8
   __int64 v46; // [rsp+28h] [rbp-B0h]
   __int64 v47; // [rsp+30h] [rbp-A8h]
   char v48; // [rsp+40h] [rbp-98h]
@@ -416,17 +416,17 @@ LABEL_92:
     a1 = *a2;
     if ( (__int64 *)*a2 != a2 )
     {
-      v44 = (__int64 *)a2[1];
+      v44 = (__int64 **)a2[1];
       if ( *(__int64 **)(a1 + 8) != a2
-        || (__int64 *)*v44 != a2
-        || (*v44 = a1, *(_QWORD *)(a1 + 8) = v44, v45 = (__int64 *)a3[1], *(__int64 **)(*a3 + 8) != a3)
-        || (__int64 *)*v45 != a3
+        || *v44 != a2
+        || (*v44 = (__int64 *)a1, *(_QWORD *)(a1 + 8) = v44, v45 = (__int64 **)a3[1], *(__int64 **)(*a3 + 8) != a3)
+        || *v45 != a3
         || *(_QWORD *)(*(_QWORD *)a1 + 8LL) != a1
-        || *v44 != a1 )
+        || *v44 != (__int64 *)a1 )
       {
         __fastfail(3u);
       }
-      *v45 = a1;
+      *v45 = (__int64 *)a1;
       a3[1] = *(_QWORD *)(a1 + 8);
       **(_QWORD **)(a1 + 8) = a3;
       *(_QWORD *)(a1 + 8) = v45;

@@ -16,7 +16,7 @@ __int64 __fastcall VidSchiCompletePendingFlipOnPlane(__int64 a1, __int64 a2, uns
 {
   __int64 v9; // rdx
   __int64 v10; // r8
-  int v11; // ecx
+  unsigned int v11; // ecx
   int v12; // edx
   int v14; // eax
   __int64 v15; // r9
@@ -53,7 +53,7 @@ __int64 __fastcall VidSchiCompletePendingFlipOnPlane(__int64 a1, __int64 a2, uns
       v11 = 0;
       v12 = 63;
     }
-    VidSchiCompleteFlipEntry(a1, a2, a3, a4, v11, v12, a5, 0LL);
+    VidSchiCompleteFlipEntry((struct HwQueueStagingList *)a1, a2, a3, a4, v11, v12, a5, 0LL);
   }
   return 0LL;
 }

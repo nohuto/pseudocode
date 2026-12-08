@@ -17,7 +17,7 @@ __int64 __fastcall CActivatedEventArgsBase::get_ActivationValueSetReference(
 
   wil::AcquireSRWLockShared(&v5, (RTL_SRWLOCK *)this + 15);
   *a2 = 0LL;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 7);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 7);
   *a2 = (struct IInspectable *)*((_QWORD *)this + 7);
   if ( v5 )
   {

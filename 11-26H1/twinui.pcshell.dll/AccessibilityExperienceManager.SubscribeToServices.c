@@ -46,7 +46,7 @@ __int64 __fastcall AccessibilityExperienceManager::SubscribeToServices(
   __int64 v27; // [rsp+30h] [rbp-50h] BYREF
   wchar_t *v28; // [rsp+38h] [rbp-48h] BYREF
   int v29[2]; // [rsp+40h] [rbp-40h] BYREF
-  __int64 (__fastcall *v30)(AccessibilityExperienceManager *__hidden, struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *); // [rsp+48h] [rbp-38h]
+  __int64 (__fastcall *v30)(AccessibilityExperienceManager *, struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *); // [rsp+48h] [rbp-38h]
   int v31; // [rsp+50h] [rbp-30h]
   int v32; // [rsp+54h] [rbp-2Ch]
   HSTRING_HEADER v33; // [rsp+58h] [rbp-28h] BYREF

@@ -56,8 +56,7 @@ __int64 __fastcall CAutoPlayParams::Init(CAutoPlayParams *this, struct CMountPoi
   CAutoPlayParams *v25; // rcx
   unsigned int v27; // [rsp+30h] [rbp-D0h]
   PCWSTR psz1; // [rsp+40h] [rbp-C0h] BYREF
-  DWORD pcbData[2]; // [rsp+48h] [rbp-B8h] BYREF
-  CAutoplayDeviceData *v31; // [rsp+50h] [rbp-B0h] BYREF
+  _EVENT_DATA_DESCRIPTOR pcbData; // [rsp+48h] [rbp-B8h] BYREF
   DWORD pdwType[2]; // [rsp+58h] [rbp-A8h] BYREF
   struct IShellFolder *ppv; // [rsp+60h] [rbp-A0h] BYREF
   CLSID pclsid; // [rsp+68h] [rbp-98h] BYREF
@@ -132,31 +131,32 @@ LABEL_9:
     v27 = 0;
     v21 = 0;
     psz1 = 0LL;
-    v31 = 0LL;
-    DisplayName = CAutoplayDeviceDataManager::GetOrAddDeviceData(v22, (WCHAR *)*v8, &GUID_NULL, &v31);
+    *(_QWORD *)&pcbData.Size = 0LL;
+    DisplayName = CAutoplayDeviceDataManager::GetOrAddDeviceData(
+                    v22,
+                    (WCHAR *)*v8,
+                    &GUID_NULL,
+                    (struct CAutoplayDeviceData **)&pcbData.Size);
     if ( DisplayName >= 0 )
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl) )
       {
-        v23 = v31;
-        if ( v31 )
+        v23 = *(CAutoplayDeviceData **)&pcbData.Size;
+        if ( *(_QWORD *)&pcbData.Size )
         {
-          *(_QWORD *)pcbData = 0LL;
-          CAutoplayDeviceData::GetAutoPlayExtension((__int64)v31, pdwType);
-          *(_QWORD *)pcbData = 0LL;
-          if ( (int)CAutoplayDeviceData::GetUI(v23, (struct IAutoPlayUI **)pcbData) >= 0
+          pcbData.Ptr = 0LL;
+          CAutoplayDeviceData::GetAutoPlayExtension(*(__int64 *)&pcbData.Size, pdwType);
+          pcbData.Ptr = 0LL;
+          if ( (int)CAutoplayDeviceData::GetUI(v23, (struct IAutoPlayUI **)&pcbData) >= 0
             || *(_QWORD *)pdwType
             || (wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl),
                 *((_BYTE *)v23 + 552)) )
           {
             v20 = 1;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
             {
-              WPP_SF_S(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0xAu,
-                (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-                *v8);
+              WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, *v8);
             }
           }
           else
@@ -165,39 +165,36 @@ LABEL_9:
             *((_BYTE *)v23 + 552) = 1;
           }
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)pdwType);
-          wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)pcbData);
+          wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&pcbData);
         }
         else
         {
           DisplayName = -2147418113;
         }
-        wil::com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>::~com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>(&v31);
+        wil::com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>::~com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>((CAutoplayDeviceData **)&pcbData.Size);
         v13 = 0;
       }
-      else if ( (int)CAutoplayDeviceData::GetUI(v31, (struct IAutoPlayUI **)&psz1) >= 0 )
+      else if ( (int)CAutoplayDeviceData::GetUI(*(CAutoplayDeviceData **)&pcbData.Size, (struct IAutoPlayUI **)&psz1) >= 0 )
       {
         v20 = 1;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xBu,
-            (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-            *v8);
+          WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, *v8);
         }
       }
       else
       {
         memset_0(psz, 0, 0x208uLL);
         pdwType[0] = 0;
-        pcbData[0] = 520;
+        LODWORD(pcbData.Ptr) = 520;
         DisplayName = SHGetValueW(
                         HKEY_LOCAL_MACHINE,
                         L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayExtensions\\ShellUI",
                         0LL,
                         pdwType,
                         psz,
-                        pcbData);
+                        (DWORD *)&pcbData);
         v13 = 0;
         if ( DisplayName >= 0 )
         {
@@ -206,7 +203,7 @@ LABEL_9:
           DisplayName = CoCreateInstance(&pclsid, 0LL, 1u, &GUID_4d0bbc56_877f_463a_8252_8853f813470f, (LPVOID *)&psz1);
           if ( DisplayName >= 0 )
           {
-            DisplayName = CAutoplayDeviceData::SetUI(v31, (struct IAutoPlayUI *)psz1);
+            DisplayName = CAutoplayDeviceData::SetUI(*(CAutoplayDeviceData **)&pcbData.Size, (struct IAutoPlayUI *)psz1);
           }
           v20 = 0;
         }
@@ -225,9 +222,9 @@ LABEL_9:
       }
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl) )
       {
-        LODWORD(v31) = 2;
-        DisplayName = CAutoPlayParams::_ShowCorruptVolumeTaskDialog((const wchar_t **)this, a2, (int *)&v31);
-        if ( DisplayName >= 0 && (_DWORD)v31 == 1 )
+        pcbData.Size = 2;
+        DisplayName = CAutoPlayParams::_ShowCorruptVolumeTaskDialog((const wchar_t **)this, a2, (int *)&pcbData.Size);
+        if ( DisplayName >= 0 && pcbData.Size == 1 )
         {
           v27 = SHChkDskDriveEx(0LL, pszName);
         }
@@ -237,33 +234,32 @@ LABEL_9:
         }
         v21 = 4;
         CCritSecDelayInitBase::Enter((_RTL_RUN_ONCE *)&g_csAutoplayDeviceDataManager);
-        *(_QWORD *)pcbData = 0LL;
+        pcbData.Ptr = 0LL;
         if ( (int)CAutoplayDeviceDataManager::GetDeviceData(
                     (CAutoplayDeviceDataManager *)&g_AutoplayDeviceDataManager,
                     *v8,
-                    (struct CAutoplayDeviceData **)pcbData) >= 0 )
+                    (struct CAutoplayDeviceData **)&pcbData) >= 0 )
         {
           wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl);
-          *(_BYTE *)(*(_QWORD *)pcbData + 552LL) = 0;
+          *(_BYTE *)(pcbData.Ptr + 552) = 0;
         }
-        wil::com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>::~com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>((CAutoplayDeviceData **)pcbData);
+        wil::com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>::~com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>((CAutoplayDeviceData **)&pcbData);
         LeaveCriticalSection(&g_csAutoplayDeviceDataManager);
       }
       else
       {
-        LODWORD(v31) = 0;
-        pcbData[0] = 0;
-        DisplayName = (*(__int64 (__fastcall **)(PCWSTR, WCHAR *, CAutoplayDeviceData **, DWORD *))(*(_QWORD *)psz1
-                                                                                                  + 48LL))(
+        pcbData.Size = 0;
+        LODWORD(pcbData.Ptr) = 0;
+        DisplayName = (*(__int64 (__fastcall **)(PCWSTR, WCHAR *, ULONG *, _EVENT_DATA_DESCRIPTOR *))(*(_QWORD *)psz1 + 48LL))(
                         psz1,
                         psz,
-                        &v31,
-                        pcbData);
+                        &pcbData.Size,
+                        &pcbData);
         if ( DisplayName < 0 )
         {
           v13 = 1;
         }
-        else if ( (_DWORD)v31 )
+        else if ( pcbData.Size )
         {
           pdwType[0] = 2;
           v21 = 1;
@@ -280,7 +276,7 @@ LABEL_9:
         else
         {
           v13 = 1;
-          if ( pcbData[0] )
+          if ( LODWORD(pcbData.Ptr) )
           {
             v21 = 3;
           }

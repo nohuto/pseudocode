@@ -95,7 +95,7 @@ LABEL_21:
           v10 = RectForRegion;
           if ( RectForRegion >= 0 )
           {
-            SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)&v27, v12 + 8, (int *)&v29);
+            SnapLayoutHelpers::DetermineDefaultSnapRegionRect(&v27, v12 + 8, (int *)&v29);
             RectForRegion = SnapLayoutHelpers::GetRectForRegion(&v27, 0, v24, (volatile signed __int32 *)v26, &v28, 0LL);
             v10 = RectForRegion;
             if ( RectForRegion >= 0 )

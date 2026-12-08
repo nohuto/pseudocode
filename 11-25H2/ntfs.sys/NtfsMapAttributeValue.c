@@ -100,13 +100,16 @@ PVOID *__fastcall NtfsMapAttributeValue(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x5051Cu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(v14 + 184) + 8, *(_QWORD *)(v14 + 184), 328988LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(v14 + 184) + 8LL),
+        *(_LIST_ENTRY **)(v14 + 184),
+        328988LL);
     }
     if ( !CcMapData(*(PFILE_OBJECT *)(v14 + 280), &FileOffset, v16, 1u, Bcb, a3) )
     {
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741608, 0, 0, 329015LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC00000D8, 0LL, 0LL, 329015LL);
     }
     result = (PVOID *)*(unsigned int *)(v10 + 48);
     *a4 = (_DWORD)result;

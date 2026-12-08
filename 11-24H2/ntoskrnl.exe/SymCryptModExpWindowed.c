@@ -92,7 +92,7 @@ void *__fastcall SymCryptModExpWindowed(
   {
     do
     {
-      SymCryptModMul(a1, (__int64)v20);
+      SymCryptModMul((PRKSEMAPHORE)a1, (__int64)v20);
       SymCryptScsTableStore((__int64)v33, v21++, v20);
     }
     while ( v21 < 1 << v11 );
@@ -118,7 +118,7 @@ void *__fastcall SymCryptModExpWindowed(
       v23 -= v11;
       v26 = SymCryptIntGetBits(v8, v23, v11);
       SymCryptScsTableLoad((__int64)v33, v26, v31);
-      SymCryptModMul(a1, (__int64)v20);
+      SymCryptModMul((PRKSEMAPHORE)a1, (__int64)v20);
       --v30;
     }
     while ( v30 );

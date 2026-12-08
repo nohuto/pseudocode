@@ -25,11 +25,11 @@ int __fastcall RtlpWaitOnCriticalSection(unsigned __int64 a1, int a2)
   LARGE_INTEGER *v5; // r14
   int v6; // r13d
   void *v7; // r12
-  const void **v8; // rsi
+  unsigned __int64 v8; // rsi
   const void **i; // rbx
   _BYTE *v10; // rcx
   PVOID *v11; // r9
-  unsigned __int64 v12; // r12
+  int *v12; // r12
   struct _TEB *v13; // rcx
   __int64 WaitOnAddressHashTable; // r13
   volatile signed __int64 *v15; // r8
@@ -142,7 +142,7 @@ LABEL_63:
     ++*(_DWORD *)(*(_QWORD *)a1 + 36LL);
   }
   v7 = *(void **)(a1 + 24);
-  v8 = (const void **)(a1 + 16);
+  v8 = a1 + 16;
   v60 = v7;
   for ( i = (const void **)(a1 + 16); ; i = v53 )
   {
@@ -153,9 +153,9 @@ LABEL_63:
     }
     else
     {
-      i = v8;
+      i = (const void **)v8;
       v10 = (_BYTE *)(&SharedUserData + 898);
-      v53 = v8;
+      v53 = (const void **)v8;
     }
     if ( *v10 && (NtCurrentPeb()->TracingFlags & 2) != 0 )
     {
@@ -178,7 +178,7 @@ LABEL_63:
     if ( v7 == (void *)-1LL )
     {
       v11 = Address;
-      v12 = a1 + 8;
+      v12 = (int *)(a1 + 8);
       for ( j = Address; ; v11 = j )
       {
         Address[0] = (PVOID)(a1 + 8);
@@ -189,7 +189,7 @@ LABEL_63:
         v13 = NtCurrentTeb();
         Address[1] = v13->ClientId.UniqueThread;
         WaitOnAddressHashTable = (__int64)v13->ProcessEnvironmentBlock->WaitOnAddressHashTable;
-        v15 = (volatile signed __int64 *)(WaitOnAddressHashTable + 8 * ((v12 >> 5) & 0x7F));
+        v15 = (volatile signed __int64 *)(WaitOnAddressHashTable + 8 * (((unsigned __int64)v12 >> 5) & 0x7F));
         for ( k = *v15; ; k = v19 )
         {
           v17 = Address;
@@ -256,7 +256,7 @@ LABEL_63:
             }
           }
         }
-        if ( *(_DWORD *)v12 != a2 )
+        if ( *v12 != a2 )
         {
           LODWORD(v20) = RtlpWaitOnAddressRemoveWaitBlock(WaitOnAddressHashTable, (__int64)Address);
           v22 = 0;
@@ -303,13 +303,13 @@ LABEL_32:
         if ( v22 == STATUS_TIMEOUT )
         {
           v7 = v60;
-          v8 = (const void **)(a1 + 16);
+          v8 = a1 + 16;
           v6 = v52;
           goto LABEL_83;
         }
 LABEL_33:
-        a2 = *(_DWORD *)v12;
-        if ( (*(_DWORD *)v12 & 2) == 0 )
+        a2 = *v12;
+        if ( (*v12 & 2) == 0 )
         {
           goto LABEL_34;
         }

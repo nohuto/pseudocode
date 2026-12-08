@@ -15,7 +15,7 @@
 __int64 __fastcall NtUserSetCursor(unsigned __int64 a1)
 {
   __int64 v2; // rdx
-  __int64 v3; // rcx
+  unsigned __int64 v3; // rcx
   __int64 v4; // rdi
   unsigned __int64 v5; // rsi
   __int64 v6; // rdx
@@ -106,7 +106,7 @@ __int64 __fastcall NtUserSetCursor(unsigned __int64 a1)
       v5 &= v3;
       if ( *(char *)(v13 + 25) < 0 )
       {
-        CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(v3);
+        CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process();
         v35 = CurrentProcessWin32Process;
         if ( CurrentProcessWin32Process )
         {

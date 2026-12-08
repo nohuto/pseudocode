@@ -637,10 +637,7 @@ LABEL_68:
         && !CheckForMdmFaultOrDelayInjection(11, 1040, (__int64)this + 92) )
       {
         if ( v81
-          || (AdapterAndAcquire = DpiSetIntegratedEdidSizeForDisplayMuxTarget(
-                                    (__int64)v101,
-                                    *((_DWORD *)this + 22),
-                                    v108),
+          || (AdapterAndAcquire = DpiSetIntegratedEdidSizeForDisplayMuxTarget(v101, *((_DWORD *)this + 22), v108),
               !CheckFailed(v103, 1050, (__int64)this + 92, 0x3EEu)) )
         {
           if ( !CheckForMdmFaultOrDelayInjection(12, 1041, (__int64)this + 92) )
@@ -657,7 +654,7 @@ LABEL_68:
               v106 = &v101;
               v105 = this;
               v107 = 1;
-              AdapterAndAcquire = DpiQueryIntegratedDescriptorWrapper((__int64)v101);
+              AdapterAndAcquire = DpiQueryIntegratedDescriptorWrapper(v101);
               if ( CheckFailed(AdapterAndAcquire, 1040, (__int64)this + 92, 0x41Au)
                 || CheckForMdmFaultOrDelayInjection(13, 1042, (__int64)this + 92) )
               {

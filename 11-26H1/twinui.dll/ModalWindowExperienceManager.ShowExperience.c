@@ -29,9 +29,9 @@ __int64 __fastcall ModalWindowExperienceManager::ShowExperience(
   int ViewInfoByToken; // eax
   __int64 v9; // r9
   __int64 v10; // rdx
-  ModalExperienceManagerTelemetry **v11; // rbx
+  ModalExperienceManagerTelemetry **Reserved1; // rbx
   int v12; // eax
-  struct ViewInfo *v14[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v14; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v16; // [rsp+40h] [rbp+8h] BYREF
   __int64 value; // [rsp+48h] [rbp+10h] BYREF
@@ -51,25 +51,27 @@ __int64 __fastcall ModalWindowExperienceManager::ShowExperience(
           (ModalWindowExperienceManager *)((char *)this - 120),
           a2) )
   {
-    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v14);
+    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v14);
     wil::EnterCriticalSection(&v16, (_RTL_CRITICAL_SECTION *)((char *)this + 216));
     ViewInfoByToken = ModalWindowExperienceManager::_FindViewInfoByToken(
                         (__int64)this - 120,
                         (const unsigned __int8 *)&value,
-                        (__int64 *)v14);
+                        (__int64 *)&v14);
     v7 = ViewInfoByToken;
     if ( ViewInfoByToken >= 0 )
     {
-      v11 = (ModalExperienceManagerTelemetry **)v14[0];
-      if ( *((_BYTE *)v14[0] + 81) )
+      Reserved1 = (ModalExperienceManagerTelemetry **)v14.Reserved.Reserved1;
+      if ( *((_BYTE *)v14.Reserved.Reserved1 + 81) )
       {
-        if ( *((int *)v14[0] + 21) >= 2 )
+        if ( *((int *)v14.Reserved.Reserved1 + 21) >= 2 )
         {
-          if ( *((_DWORD *)v14[0] + 21) != 3 )
+          if ( *((_DWORD *)v14.Reserved.Reserved1 + 21) != 3 )
           {
-            *((_DWORD *)v14[0] + 21) = 3;
+            *((_DWORD *)v14.Reserved.Reserved1 + 21) = 3;
             wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v16);
-            v12 = ModalWindowExperienceManager::_ShowView((ModalWindowExperienceManager *)((char *)this - 120), v11);
+            v12 = ModalWindowExperienceManager::_ShowView(
+                    (ModalWindowExperienceManager *)((char *)this - 120),
+                    Reserved1);
             v7 = v12;
             if ( v12 >= 0 )
             {
@@ -88,13 +90,13 @@ __int64 __fastcall ModalWindowExperienceManager::ShowExperience(
         }
         else
         {
-          *((_DWORD *)v14[0] + 21) = 1;
+          *((_DWORD *)v14.Reserved.Reserved1 + 21) = 1;
         }
         v7 = 0;
 LABEL_15:
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v16);
 LABEL_19:
-        std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v14);
+        std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v14);
         return v7;
       }
       v7 = -2147418113;

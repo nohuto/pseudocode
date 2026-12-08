@@ -15,26 +15,26 @@
  *     memmove
  */
 
-char __fastcall PnpDuplicateUnicodeString(__int64 a1, __int64 a2)
+char __fastcall PnpDuplicateUnicodeString(UNICODE_STRING *a1, UNICODE_STRING *a2)
 {
-  PVOID StringRoutine; // rax
+  wchar_t *StringRoutine; // rax
 
-  if ( *(_QWORD *)(a2 + 8) )
+  if ( a2->Buffer )
   {
-    StringRoutine = ExpAllocateStringRoutine(*(unsigned __int16 *)(a2 + 2));
-    *(_QWORD *)(a1 + 8) = StringRoutine;
+    StringRoutine = (wchar_t *)ExpAllocateStringRoutine(a2->MaximumLength);
+    a1->Buffer = StringRoutine;
     if ( !StringRoutine )
     {
       return (char)StringRoutine;
     }
-    memmove(StringRoutine, *(const void **)(a2 + 8), *(unsigned __int16 *)(a2 + 2));
+    memmove(StringRoutine, a2->Buffer, a2->MaximumLength);
   }
   else
   {
-    *(_QWORD *)(a1 + 8) = 0LL;
+    a1->Buffer = 0LL;
   }
-  *(_WORD *)a1 = *(_WORD *)a2;
-  *(_WORD *)(a1 + 2) = *(_WORD *)(a2 + 2);
+  a1->Length = a2->Length;
+  a1->MaximumLength = a2->MaximumLength;
   LOBYTE(StringRoutine) = 1;
   return (char)StringRoutine;
 }

@@ -36,11 +36,11 @@ RECT *__fastcall xxxTargetingHitTest(
         int a8)
 {
   int v8; // r14d
-  tagRECT *v9; // r11
+  RECT *v9; // r11
   int v11; // r10d
   unsigned int v13; // r13d
   __int64 v14; // rsi
-  __int64 v15; // r15
+  RECT *v15; // r15
   bool v16; // zf
   tagRECT v17; // xmm0
   int v18; // ecx
@@ -138,7 +138,7 @@ RECT *__fastcall xxxTargetingHitTest(
       {
         if ( (*(_BYTE *)(*(_QWORD *)(v14 + 40) + 31LL) & 0xC0) == 0x40 )
         {
-          return (RECT *)v15;
+          return v15;
         }
         v24 = 1LL;
         v56 = 1;
@@ -279,7 +279,7 @@ LABEL_32:
           {
             v52 = xxxWindowHitTest(*(_QWORD *)(v14 + 112), v59, (int *)(a4 + 32), *(_DWORD *)(a4 + 36));
           }
-          v15 = v52;
+          v15 = (RECT *)v52;
           if ( v52 )
           {
             v53 = ValidateHwnd(v52);
@@ -307,7 +307,7 @@ LABEL_17:
           v23 = 0LL;
           if ( v15 )
           {
-            return (RECT *)v15;
+            return v15;
           }
           goto LABEL_26;
         }
@@ -334,7 +334,7 @@ LABEL_17:
           {
             v44 = xxxWindowHitTest(*(_QWORD *)(v14 + 112), pt, (int *)(a4 + 32), *(_DWORD *)(a4 + 36));
           }
-          v15 = v44;
+          v15 = (RECT *)v44;
           if ( v44 )
           {
             v45 = (struct tagWND *)ValidateHwnd(v44);
@@ -379,14 +379,9 @@ LABEL_17:
             *(_QWORD *)(v14 + 112));
           v30 = *(_QWORD *)(v14 + 112);
           rcSrc2 = rcDst;
-          v31 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD))xxxWindowHitTestWithTargeting)(
-                  v30,
-                  v59,
-                  a4,
-                  &rcSrc2,
-                  (unsigned __int16)a7);
+          v31 = xxxWindowHitTestWithTargeting(v30, v59, a4, &rcSrc2, (unsigned __int16)a7);
           --*(_DWORD *)(a4 + 88);
-          v15 = v31;
+          v15 = (RECT *)v31;
 LABEL_16:
           p_rcSrc2 = (__int64 *)BugCheckParameter3;
           goto LABEL_17;
@@ -428,11 +423,11 @@ LABEL_26:
               v55 == -1) )
         {
           *v63 = 0;
-          return (RECT *)v15;
+          return v15;
         }
       }
       goto LABEL_31;
     }
   }
-  return (RECT *)v15;
+  return v15;
 }

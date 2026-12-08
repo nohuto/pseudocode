@@ -20,7 +20,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<EffectPack>>::_Emplace_reallocate
         _QWORD *a3)
 {
   char *v3; // rbp
-  __int64 v6; // rax
+  signed __int64 v6; // rax
   __int64 v8; // r15
   __int64 v9; // r14
   unsigned __int64 size_of; // rax

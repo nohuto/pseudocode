@@ -15,7 +15,7 @@ __int64 __fastcall StateMachineThreadContext_InitializeContextPool(char *a1)
   PTP_WORK *v4; // r14
   PTP_WORK ThreadpoolWork; // rax
   _TP_WORK *EventW; // rax
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   unsigned __int16 v8; // dx
 
   LastError = 0;
@@ -39,24 +39,24 @@ __int64 __fastcall StateMachineThreadContext_InitializeContextPool(char *a1)
     {
       LastError = GetLastError();
       v7 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_15;
       }
       v8 = 15;
 LABEL_11:
-      WPP_SF_D(*((_QWORD *)v7 + 2), v8, (__int64)&WPP_3a199ac4e79f3515431425cc83caa3dd_Traceguids, LastError);
+      WPP_SF_D(v7->Logger, v8, (__int64)&WPP_3a199ac4e79f3515431425cc83caa3dd_Traceguids, LastError);
       goto LABEL_15;
     }
     v4[8] = EventW;
   }
   LastError = GetLastError();
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v8 = 14;
     goto LABEL_11;

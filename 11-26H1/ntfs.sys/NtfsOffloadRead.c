@@ -39,7 +39,7 @@ __int64 __fastcall NtfsOffloadRead(_BYTE *Context, PIRP Irp)
   unsigned int v11; // r8d
   BOOLEAN v12; // r8
   __int64 v13; // rdx
-  __int64 v14; // rcx
+  _BYTE *v14; // rcx
   __int64 v15; // rdx
   __int64 v16; // rcx
   __int64 v17; // rcx
@@ -124,7 +124,7 @@ __int64 __fastcall NtfsOffloadRead(_BYTE *Context, PIRP Irp)
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   Irp->IoStatus.Information = 0LL;
   FileObject = CurrentStackLocation->FileObject;
-  if ( !NtfsDecodeFileObjectForRead((__int64)FileObject) )
+  if ( !NtfsDecodeFileObjectForRead(FileObject) )
   {
     v10 = -1073741811;
     if ( NtfsStatusDebugFlags )
@@ -358,7 +358,7 @@ LABEL_186:
       }
       v12 = v63;
       v13 = v6;
-      v14 = (__int64)Context;
+      v14 = Context;
       if ( !*(_QWORD *)(*(_QWORD *)(v6 + 288) + 16LL) )
       {
         LOBYTE(v16) = NtfsAcquirePagingShared((__int64)Context, v6, v63, 0LL);
@@ -490,7 +490,7 @@ LABEL_21:
                           (POPLOCK)(v6 + 88),
                           v2,
                           Context,
-                          NtfsOplockComplete,
+                          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
                           (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
                   if ( v10 )
                   {
@@ -896,7 +896,7 @@ LABEL_171:
                               --v58;
                             }
                             while ( v58 );
-                            NtfsUpdateFileTimestampsForAccess((__int64)FileObject, (__int64)v78, v74);
+                            NtfsUpdateFileTimestampsForAccess(FileObject, (__int64)v78, v74);
                           }
                           if ( NtfsStatusDebugFlags
                             && v10 != 294
@@ -945,9 +945,9 @@ LABEL_66:
         NtfsReleasePagingResourcePriv(v16, v6);
         v12 = v86;
         v13 = v6;
-        v14 = (__int64)Context;
+        v14 = Context;
       }
-      v85 = NtfsAcquirePagingResourceExclusive(v14, v13, v12);
+      v85 = NtfsAcquirePagingResourceExclusive((__int64)v14, v13, v12);
       LOBYTE(v16) = v85;
       goto LABEL_21;
     }

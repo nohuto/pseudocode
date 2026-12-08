@@ -309,7 +309,7 @@ LABEL_177:
         AlpcpUnlockMessage(v4);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v118 - 16), 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v118 - 16);
+          ExfReleasePushLockShared((signed __int64 *)(v118 - 16));
         }
         KeAbPostRelease(v118 - 16);
         if ( (_InterlockedExchangeAdd64(v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -319,7 +319,7 @@ LABEL_177:
         KeAbPostRelease(v2 + 224);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v2 + 352), 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v2 + 352);
+          ExfReleasePushLockShared((signed __int64 *)(v2 + 352));
         }
         KeAbPostRelease(v2 + 352);
         result = ObfDereferenceObject((PVOID)v2);
@@ -742,14 +742,14 @@ LABEL_80:
                   AlpcpUnlockMessage(v4);
                   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v118 - 16), 0LL, 17LL) != 17 )
                   {
-                    ExfReleasePushLockShared(v118 - 16);
+                    ExfReleasePushLockShared((signed __int64 *)(v118 - 16));
                   }
                   result = KeAbPostRelease(v118 - 16);
                   if ( v112 )
                   {
                     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v2 + 352), 0LL, 17LL) != 17 )
                     {
-                      ExfReleasePushLockShared(v2 + 352);
+                      ExfReleasePushLockShared((signed __int64 *)(v2 + 352));
                     }
                     result = KeAbPostRelease(v2 + 352);
                     if ( v106 || v123 )
@@ -779,7 +779,7 @@ LABEL_80:
                     v88 = *(void **)(v2 + 368);
                     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v2 + 352), 0LL, 17LL) != 17 )
                     {
-                      ExfReleasePushLockShared(v2 + 352);
+                      ExfReleasePushLockShared((signed __int64 *)(v2 + 352));
                     }
                     KeAbPostRelease(v2 + 352);
                     if ( v88 )
@@ -891,12 +891,12 @@ LABEL_193:
   AlpcpUnlockMessage(v4);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v118 - 16), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v118 - 16);
+    ExfReleasePushLockShared((signed __int64 *)(v118 - 16));
   }
   KeAbPostRelease(v118 - 16);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v2 + 352), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v2 + 352);
+    ExfReleasePushLockShared((signed __int64 *)(v2 + 352));
   }
   KeAbPostRelease(v2 + 352);
   result = ObfDereferenceObject((PVOID)v2);

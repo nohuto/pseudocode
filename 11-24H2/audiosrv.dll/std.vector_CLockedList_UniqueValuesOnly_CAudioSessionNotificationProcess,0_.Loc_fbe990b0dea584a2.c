@@ -12,12 +12,12 @@
  */
 
 __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry>>::_Emplace_reallocate<CAudioSessionNotificationProcess &,int>(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 *a2,
         __int64 *a3,
         int *a4)
 {
-  unsigned __int64 v6; // r15
+  signed __int64 v6; // r15
   __int64 v7; // rsi
   unsigned __int64 v8; // rsi
   __int64 v9; // r14
@@ -28,7 +28,7 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<CAudioSessionNotific
   __int64 v14; // r13
   __int64 *v15; // r15
   __int64 *v16; // rdx
-  __int64 *v17; // rcx
+  __int64 *DebugInfo; // rcx
   __int64 result; // rax
   __int64 *v19; // [rsp+20h] [rbp-48h]
   char *v20; // [rsp+28h] [rbp-40h]
@@ -39,15 +39,15 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<CAudioSessionNotific
 
   v24 = a4;
   v23 = a3;
-  v6 = (unsigned __int64)a2 - *(_QWORD *)a1;
-  v7 = (__int64)(*(_QWORD *)(a1 + 8) - *(_QWORD *)a1) >> 4;
+  v6 = (char *)a2 - (char *)a1->DebugInfo;
+  v7 = (__int64)(*(_QWORD *)&a1->LockCount - (unsigned __int64)a1->DebugInfo) >> 4;
   if ( v7 == 0xFFFFFFFFFFFFFFFLL )
   {
     std::_Xlength_error((__int64)"vector too long");
   }
   v8 = v7 + 1;
   v9 = std::vector<std::_Tgt_state_t<unsigned short const *>::_Grp_t,std::allocator<std::_Tgt_state_t<unsigned short const *>::_Grp_t>>::_Calculate_growth(
-         (_QWORD *)a1,
+         a1,
          v8);
   v22 = v9;
   v11 = (__int64 *)std::_Allocate_at_least_helper<std::allocator<std::shared_ptr<CXvmPowerReferenceManager>>>(
@@ -66,8 +66,8 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<CAudioSessionNotific
       v14 + 16,
       (__int64)v11);
     v21 = (__int64 *)v14;
-    v16 = *(__int64 **)(a1 + 8);
-    v17 = *(__int64 **)a1;
+    v16 = *(__int64 **)&a1->LockCount;
+    DebugInfo = (__int64 *)a1->DebugInfo;
     if ( a2 == v16 )
     {
       v15 = v13;
@@ -75,31 +75,31 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<CAudioSessionNotific
     else
     {
       std::_Uninitialized_move<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry *,std::allocator<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry>>(
-        v17,
+        DebugInfo,
         a2,
         v13,
-        a1);
+        (__int64)a1);
       v21 = v13;
-      v17 = a2;
-      v16 = *(__int64 **)(a1 + 8);
+      DebugInfo = a2;
+      v16 = *(__int64 **)&a1->LockCount;
     }
     std::_Uninitialized_move<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry *,std::allocator<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry>>(
-      v17,
+      DebugInfo,
       v16,
       v15,
-      a1);
-    if ( *(_QWORD *)a1 )
+      (__int64)a1);
+    if ( a1->DebugInfo )
     {
       std::_Destroy_range<std::allocator<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry>>(
-        *(__int64 **)a1,
-        *(__int64 **)(a1 + 8));
+        (__int64 *)a1->DebugInfo,
+        *(__int64 **)&a1->LockCount);
       std::_Deallocate<16,0>(
-        *(char **)a1,
-        (const struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF0uLL));
+        (char *)a1->DebugInfo,
+        (const struct std::nothrow_t *)(((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) & 0xFFFFFFFFFFFFFFF0uLL));
     }
-    *(_QWORD *)a1 = v13;
-    *(_QWORD *)(a1 + 8) = &v13[2 * v8];
-    *(_QWORD *)(a1 + 16) = &v13[2 * v9];
+    a1->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)v13;
+    *(_QWORD *)&a1->LockCount = &v13[2 * v8];
+    a1->OwningThread = &v13[2 * v9];
     result = v14;
   }
   catch ( ... )

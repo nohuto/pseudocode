@@ -119,7 +119,7 @@ __int64 __fastcall input_s(FILE *Stream, unsigned __int8 *a2, __int64 a3)
       while ( 1 )
       {
         HIDWORD(v57) = ++v12;
-        v13 = inc_0((__int64)v6);
+        v13 = inc_0(v6);
         if ( v13 == -1 )
         {
           break;
@@ -147,7 +147,7 @@ LABEL_9:
       ++v5;
 LABEL_189:
       HIDWORD(v57) = ++v12;
-      v4 = inc_0((__int64)v6);
+      v4 = inc_0(v6);
       v58 = v4;
       v52 = *v5++;
       v51 = v5;
@@ -377,7 +377,7 @@ LABEL_75:
               goto LABEL_120;
             }
             HIDWORD(v57) = ++v12;
-            v4 = inc_0((__int64)Stream);
+            v4 = inc_0(Stream);
             v58 = v4;
             goto LABEL_109;
           case 'c':
@@ -438,7 +438,7 @@ LABEL_94:
               }
               v33 = Stream;
               HIDWORD(v57) = ++v12;
-              v4 = inc_0((__int64)Stream);
+              v4 = inc_0(Stream);
               v58 = v4;
             }
             else
@@ -455,7 +455,7 @@ LABEL_97:
               goto LABEL_109;
             }
             HIDWORD(v57) = ++v12;
-            v4 = inc_0((__int64)v33);
+            v4 = inc_0(v33);
             v58 = v4;
             if ( (((_BYTE)v4 - 88) & 0xDF) != 0 )
             {
@@ -489,7 +489,7 @@ LABEL_119:
               goto LABEL_120;
             }
             HIDWORD(v57) = ++v12;
-            v35 = inc_0((__int64)v33);
+            v35 = inc_0(v33);
             v29 = v61;
             v34 = v59;
             v4 = v35;
@@ -570,7 +570,7 @@ LABEL_138:
                     }
                   }
                   HIDWORD(v57) = ++v12;
-                  v40 = inc_0((__int64)Stream);
+                  v40 = inc_0(Stream);
                   v29 = v61;
                   v4 = v40;
                   v58 = v40;
@@ -664,7 +664,7 @@ LABEL_161:
                     }
                   }
                   HIDWORD(v57) = ++v12;
-                  v46 = inc_0((__int64)Stream);
+                  v46 = inc_0(Stream);
                   v29 = v61;
                   v4 = v46;
                   v58 = v46;
@@ -757,7 +757,7 @@ LABEL_201:
   if ( v28 == 99 || v28 == 123 )
   {
     HIDWORD(v57) = ++v12;
-    v4 = inc_0((__int64)Stream);
+    v4 = inc_0(Stream);
     v58 = v4;
   }
   else
@@ -765,7 +765,7 @@ LABEL_201:
     do
     {
       ++v12;
-      v4 = inc_0((__int64)Stream);
+      v4 = inc_0(Stream);
     }
     while ( v4 != -1 && (pctype[(unsigned __int8)v4] & 8) != 0 );
     v28 = v69;

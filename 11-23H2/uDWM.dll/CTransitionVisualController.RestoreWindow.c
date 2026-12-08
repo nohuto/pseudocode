@@ -39,7 +39,7 @@ void __fastcall CTransitionVisualController::RestoreWindow(
   int *v17; // r9
   CVisual *v18; // rcx
   int v19; // eax
-  _RTL_CRITICAL_SECTION *v20; // [rsp+48h] [rbp+10h] BYREF
+  CTransitionVisualController *v20; // [rsp+48h] [rbp+10h] BYREF
 
   if ( *((_QWORD *)a2 + 3) )
   {
@@ -48,7 +48,7 @@ void __fastcall CTransitionVisualController::RestoreWindow(
     {
       *(_BYTE *)(v6 + 248) &= ~0x80u;
     }
-    v20 = &CDesktopManager::s_csDwmInstance;
+    v20 = (CTransitionVisualController *)&CDesktopManager::s_csDwmInstance;
     LeaveCriticalSection(&CDesktopManager::s_csDwmInstance);
     v7 = CWindowList::SyncWindowData(
            *((CWindowList **)CDesktopManager::s_pDesktopManagerInstance + 54),
@@ -120,11 +120,8 @@ LABEL_13:
     }
     if ( a3 )
     {
-      v20 = (_RTL_CRITICAL_SECTION *)this;
-      CTransitionVisualController::ForEachOwnedWindow__lambda_c41abd0b3c99427b9cbe9a707708bfad___(
-        (__int64)a2,
-        (CTransitionVisualController **)&v20,
-        1);
+      v20 = this;
+      CTransitionVisualController::ForEachOwnedWindow__lambda_c41abd0b3c99427b9cbe9a707708bfad___((__int64)a2, &v20, 1);
     }
   }
 }

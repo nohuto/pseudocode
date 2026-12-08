@@ -20,9 +20,9 @@ __int64 __fastcall NtfsCleanIndexRoot(_LIST_ENTRY *a1, __int64 a2, __int64 a3, _
   __int64 result; // rax
   unsigned __int64 v14; // rcx
   __int64 v15; // rdx
-  __int64 v16; // rcx
+  unsigned __int64 v16; // rcx
   unsigned __int64 i; // rax
-  __int64 v18; // r14
+  unsigned __int64 v18; // r14
 
   v8 = 0;
   if ( *(_BYTE *)(a3 + 8) )

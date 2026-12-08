@@ -12,11 +12,13 @@
 void **__fastcall std::_Uninitialized_copy<std::wstring const *,std::wstring const *,std::allocator<std::wstring>>(
         __int64 a1,
         __int64 a2,
-        void **a3)
+        void **a3,
+        __int64 a4,
+        __int64 a5)
 {
-  __int64 i; // rdi
+  _RTL_CRITICAL_SECTION *i; // rdi
 
-  for ( i = a1; i != a2; i += 32LL )
+  for ( i = (_RTL_CRITICAL_SECTION *)a1; i != (_RTL_CRITICAL_SECTION *)a2; i = (_RTL_CRITICAL_SECTION *)((char *)i + 32) )
   {
     std::wstring::wstring((__int64)a3, i);
     a3 += 4;

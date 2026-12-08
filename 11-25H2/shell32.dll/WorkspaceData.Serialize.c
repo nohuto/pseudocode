@@ -91,7 +91,7 @@ __int64 __fastcall WorkspaceData::Serialize(WorkspaceData *this, struct IStream 
   struct IStreamVtbl *v77; // rax
   int v78; // eax
   GridWorkspaceWorker *v79; // rcx
-  __int64 (__fastcall *v80)(GridWorkspaceWorker *, struct IStream *, unsigned __int16 *); // rax
+  __int64 (__fastcall *v80)(GridWorkspaceWorker *__hidden, struct IStream *, unsigned __int16 *); // rax
   int v81; // eax
   unsigned int v82; // ebx
   char *v83; // rcx
@@ -141,7 +141,7 @@ __int64 __fastcall WorkspaceData::Serialize(WorkspaceData *this, struct IStream 
   unsigned __int64 i; // rdi
   __int64 v128; // rcx
   __int64 v129; // rsi
-  __int64 (__fastcall *v130)(IconGridItemWorker *__hidden, struct IStream *, unsigned __int16 *); // rax
+  __int64 (__fastcall *v130)(IconGridItemWorker *, struct IStream *, unsigned __int16 *); // rax
   __int16 Index; // ax
   __int64 v132; // r14
   int v133; // eax
@@ -788,7 +788,7 @@ LABEL_127:
     }
   }
   v79 = (WorkspaceData *)((char *)this + 16);
-  v80 = (__int64 (__fastcall *)(GridWorkspaceWorker *, struct IStream *, unsigned __int16 *))**((_QWORD **)this + 2);
+  v80 = (__int64 (__fastcall *)(GridWorkspaceWorker *__hidden, struct IStream *, unsigned __int16 *))**((_QWORD **)this + 2);
   if ( v80 == GridWorkspaceWorker::Serialize )
   {
     v81 = GridWorkspaceWorker::Serialize(v79, a2, v4);
@@ -1061,7 +1061,7 @@ LABEL_216:
     v128 = *((_QWORD *)this + 1);
     v129 = *(_QWORD *)(*((_QWORD *)this + 8) + 8 * i);
     *(_QWORD *)(v129 + 40) = v128;
-    v130 = **(__int64 (__fastcall ***)(IconGridItemWorker *__hidden, struct IStream *, unsigned __int16 *))v129;
+    v130 = **(__int64 (__fastcall ***)(IconGridItemWorker *, struct IStream *, unsigned __int16 *))v129;
     if ( v130 != IconGridItemWorker::Serialize )
     {
       v113 = v130((IconGridItemWorker *)v129, a2, v4);
@@ -1088,7 +1088,7 @@ LABEL_216:
     v113 = StreamHelper_Write<tagPOINTF>(
              _mm_unpacklo_ps((__m128)*(unsigned int *)(v129 + 8), (__m128)*(unsigned int *)(v129 + 12)).m128_i64[0],
              a3,
-             (__int64 *)a2,
+             a2,
              v152,
              *v134);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v150);
@@ -1103,7 +1103,7 @@ LABEL_238:
       v120 = 93LL;
       goto LABEL_217;
     }
-    v135 = StreamHelper_Write<short>(v132, 0LL, (__int64 *)a2);
+    v135 = StreamHelper_Write<short>(v132, 0LL, a2);
     v113 = v135;
     if ( v135 < 0 )
     {

@@ -24,10 +24,10 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::OnChildTileUpdatedCheck
   __int64 v13[5]; // [rsp+30h] [rbp-28h] BYREF
 
   v6 = a3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v12 = a3;
-    WPP_SF_DDD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Cu, a3, a2, a4, v12);
+    WPP_SF_DDD(WPP_GLOBAL_Control->Logger, 0x3Cu, a3, a2, a4, v12);
   }
   CollectedConflictTelemetry::UpdateIndividualResponse(*(__int64 **)(a1 + 488), a2, v6, a4, a5);
   ATL::CComPtr<IContextMenu>::CComPtr<IContextMenu>(

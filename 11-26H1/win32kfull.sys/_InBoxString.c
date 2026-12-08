@@ -62,9 +62,7 @@ __int64 __fastcall _InBoxString(
       goto LABEL_8;
     }
     v18 = (a7 + 6) & 0x1F;
-    if ( *(__int64 (__fastcall **)(int, int, int, int, volatile void *))(W32GetUserSessionState(v15, v14)
-                                                                       + 8 * v18
-                                                                       + 72184) != xxxSendMessageFF
+    if ( *(unsigned __int64 (__fastcall **)(__int64, __int64, unsigned __int64, void **, __int64 *))(W32GetUserSessionState(v15, v14) + 8 * v18 + 72184) != xxxSendMessageFF
       && *(__int64 (__fastcall **)(struct tagWND *, unsigned int, unsigned __int64, __int64, volatile void *))(W32GetUserSessionState(xxxSendMessageFF, v19) + 8 * v18 + 72184) != xxxWrapSendMessageBSM )
     {
       *((_DWORD *)v12 + 415) = 1;

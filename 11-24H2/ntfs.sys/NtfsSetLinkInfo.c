@@ -434,7 +434,7 @@ LABEL_349:
     return 3221225485LL;
   }
   v15 = Irp;
-  if ( byte_140099DD2 || NtfsEffectiveMode((__int64)Irp) != 1 || (*(_WORD *)(a5 + 104) & 0x310) != 0 )
+  if ( byte_140099DD2 || NtfsEffectiveMode(Irp) != 1 || (*(_WORD *)(a5 + 104) & 0x310) != 0 )
   {
     v16 = v163;
   }
@@ -731,7 +731,7 @@ LABEL_349:
     if ( *(int *)(v39 + 176) < 0 )
     {
       if ( _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v39 + 320) + 132LL), 4, 4)
-        || (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)Src, 0LL) < 0 )
+        || (int)TxfConvertMungedNameToTxfFileId(0LL, (UNICODE_STRING *)Src, 0LL) < 0 )
       {
         if ( (!v6 || (*(_DWORD *)(v6 + 16) & 0x100000) == 0)
           && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x20) != 0 )
@@ -1110,12 +1110,7 @@ LABEL_88:
                 Bcb[1] = 0LL;
               }
               v57 = CurrentThread;
-              NtfsCheckIndexForAddOrDelete(
-                (__int64)v56,
-                (__int64)Irp,
-                *(_QWORD *)(*(_QWORD *)v160 + 184LL),
-                2u,
-                CurrentThread);
+              NtfsCheckIndexForAddOrDelete((__int64)v56, Irp, *(_QWORD *)(*(_QWORD *)v160 + 184LL), 2u, CurrentThread);
               v176 = 0x400000;
               v58 = *(_QWORD *)(v163 + 184);
               v168 = 0LL;

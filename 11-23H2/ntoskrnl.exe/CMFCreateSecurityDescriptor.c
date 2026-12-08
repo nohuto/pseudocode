@@ -18,7 +18,7 @@
  *     RtlValidSecurityDescriptor
  */
 
-__int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
+__int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, GENERIC_MAPPING *a2)
 {
   unsigned __int8 *v3; // r12
   unsigned __int8 *Src; // r13
@@ -36,14 +36,14 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
   ULONG v16; // ebx
   ACL *v17; // rax
   ACL *v18; // r14
-  int v19; // r9d
-  int v20; // r9d
+  ACCESS_MASK v19; // r9d
+  ACCESS_MASK v20; // r9d
   unsigned int v21; // edi
   unsigned int v22; // r9d
-  unsigned int v23; // r9d
+  ACCESS_MASK v23; // r9d
   unsigned int v24; // r9d
-  unsigned int v25; // r9d
-  unsigned int v26; // edi
+  ACCESS_MASK v25; // r9d
+  ACCESS_MASK v26; // edi
   PVOID v27; // rax
   _SID_IDENTIFIER_AUTHORITY v29; // [rsp+30h] [rbp-40h] BYREF
   void *v30; // [rsp+38h] [rbp-38h]
@@ -153,7 +153,7 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
             v19 = 0x10000000;
             if ( a2 )
             {
-              v19 = a2[3] & 0xFFFFFFF;
+              v19 = a2->GenericAll & 0xFFFFFFF;
             }
             Acl = RtlpAddKnownAce(v18, 2u, 3, v19, Src, 0);
             if ( (Acl & 0xC0000000) != 0xC0000000 )
@@ -161,7 +161,7 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
               v20 = 0x10000000;
               if ( a2 )
               {
-                v20 = a2[3] & 0xFFFFFFF;
+                v20 = a2->GenericAll & 0xFFFFFFF;
               }
               Acl = RtlpAddKnownAce(v18, 2u, 3, v20, v3, 0);
               if ( (Acl & 0xC0000000) != 0xC0000000 )
@@ -170,18 +170,18 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                 v22 = 0x80000000;
                 if ( a2 )
                 {
-                  v23 = *a2 | 0x80000000;
-                  if ( (*a2 & 0x40000000) != 0 )
+                  v23 = a2->GenericRead | 0x80000000;
+                  if ( (a2->GenericRead & 0x40000000) != 0 )
                   {
-                    v23 |= a2[1];
+                    v23 |= a2->GenericWrite;
                   }
                   if ( (v23 & 0x20000000) != 0 )
                   {
-                    v23 |= a2[2];
+                    v23 |= a2->GenericExecute;
                   }
                   if ( (v23 & 0x10000000) != 0 )
                   {
-                    v23 |= a2[3];
+                    v23 |= a2->GenericAll;
                   }
                   v22 = v23 & 0xFFFFFFF;
                 }
@@ -191,18 +191,18 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                   v24 = 0x80000000;
                   if ( a2 )
                   {
-                    v25 = *a2 | 0x80000000;
-                    if ( (*a2 & 0x40000000) != 0 )
+                    v25 = a2->GenericRead | 0x80000000;
+                    if ( (a2->GenericRead & 0x40000000) != 0 )
                     {
-                      v25 |= a2[1];
+                      v25 |= a2->GenericWrite;
                     }
                     if ( (v25 & 0x20000000) != 0 )
                     {
-                      v25 |= a2[2];
+                      v25 |= a2->GenericExecute;
                     }
                     if ( (v25 & 0x10000000) != 0 )
                     {
-                      v25 |= a2[3];
+                      v25 |= a2->GenericAll;
                     }
                     v24 = v25 & 0xFFFFFFF;
                   }
@@ -211,18 +211,18 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                   {
                     if ( a2 )
                     {
-                      v26 = *a2 | 0x80000000;
-                      if ( (*a2 & 0x40000000) != 0 )
+                      v26 = a2->GenericRead | 0x80000000;
+                      if ( (a2->GenericRead & 0x40000000) != 0 )
                       {
-                        v26 |= a2[1];
+                        v26 |= a2->GenericWrite;
                       }
                       if ( (v26 & 0x20000000) != 0 )
                       {
-                        v26 |= a2[2];
+                        v26 |= a2->GenericExecute;
                       }
                       if ( (v26 & 0x10000000) != 0 )
                       {
-                        v26 |= a2[3];
+                        v26 |= a2->GenericAll;
                       }
                       v21 = v26 & 0xFFFFFFF;
                     }

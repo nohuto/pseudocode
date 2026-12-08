@@ -48,7 +48,7 @@ LABEL_6:
   if ( v4 )
   {
     v9 = *(void (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v4 + 48LL);
-    v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(a2);
+    v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)a2);
     v9(v4, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v10);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);

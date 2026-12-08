@@ -316,7 +316,7 @@ LABEL_86:
               if ( (MmVerifierData & 0x10) != 0
                 && (Entry = v14->DriverObject, MmIsDriverVerifying((struct _DRIVER_OBJECT *)Entry)) )
               {
-                v54 = VfFastIoSnapState((__int64)Entry);
+                v54 = VfFastIoSnapState((struct _DRIVER_OBJECT *)Entry);
               }
               else
               {
@@ -353,7 +353,7 @@ LABEL_86:
           KeInitializeEvent(&Event, SynchronizationEvent, 0);
           v22 = 0;
         }
-        IopResetEvent((__int64)v11);
+        IopResetEvent(v11);
         Irp = IopAllocateIrpExReturn((__int64)v14, v14->StackSize, 0);
         v24 = (__int64)Irp;
         v90 = Irp;
@@ -418,7 +418,7 @@ LABEL_86:
             NumaNodeInformation = 0;
             if ( v8 == FileModeInformation )
             {
-              ModeInformation = IopGetModeInformation((__int64)FileObject);
+              ModeInformation = IopGetModeInformation(FileObject);
               *v66 = ModeInformation;
               *(_QWORD *)(v25 + 56) = 4LL;
               goto LABEL_135;
@@ -526,7 +526,7 @@ LABEL_42:
                 }
                 goto LABEL_42;
               }
-              NumaNodeInformation = IopGetNumaNodeInformation((__int64)FileObject, *(USHORT **)(v25 + 24));
+              NumaNodeInformation = IopGetNumaNodeInformation(FileObject, *(USHORT **)(v25 + 24));
               v32 = 1;
               v39 = (unsigned int *)v91;
               if ( NumaNodeInformation >= 0 )

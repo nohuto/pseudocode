@@ -213,7 +213,7 @@ void __fastcall MiProbeUnlockPage(__int64 a1, __int16 a2, __int64 *a3, int *a4)
       }
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v25 + 16424), &LockHandle);
       v36 = MiRestockOverCommit(v25, 1uLL);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -230,7 +230,7 @@ void __fastcall MiProbeUnlockPage(__int64 a1, __int16 a2, __int64 *a3, int *a4)
           SchedulerAssist[5] &= v48;
           if ( v19 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -239,7 +239,7 @@ void __fastcall MiProbeUnlockPage(__int64 a1, __int16 a2, __int64 *a3, int *a4)
       if ( v36 )
       {
 LABEL_123:
-        if ( (_UNKNOWN *)v25 == &MiSystemPartition )
+        if ( (unsigned __int16 *)v25 == MiSystemPartition )
         {
           v37 = KeGetCurrentPrcb();
           _m_prefetchw((const void *)&v37->CachedCommit);
@@ -329,7 +329,7 @@ LABEL_72:
       }
     }
     v26 = 1LL;
-    if ( (_UNKNOWN *)v25 != &MiSystemPartition )
+    if ( (unsigned __int16 *)v25 != MiSystemPartition )
     {
       goto LABEL_71;
     }
@@ -367,7 +367,7 @@ LABEL_31:
   {
     MiDereferenceControlAreaProbe(v12, 1);
   }
-  if ( (_UNKNOWN *)v15 != &MiSystemPartition )
+  if ( (unsigned __int16 *)v15 != MiSystemPartition )
   {
     ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v15 + 2432));
   }

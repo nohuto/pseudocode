@@ -25,33 +25,33 @@ __int64 __fastcall ContentManagement::AppManager::GetAppInstallManager(
         RTL_SRWLOCK *this,
         struct Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager **a2)
 {
-  __int64 *v3; // rsi
+  HSTRING_HEADER *v3; // rsi
   RTL_SRWLOCK *v4; // rdi
-  __int64 v5; // rbx
+  PVOID Reserved1; // rbx
   __int64 v6; // rbx
   int v7; // ebx
   __int64 v8; // rdx
   __int64 (__fastcall ***v10)(_QWORD, _QWORD, _QWORD); // rbx
-  __int64 (__fastcall *v11)(_QWORD, GUID *, __int64 *); // rdi
-  __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-40h] BYREF
+  __int64 (__fastcall *v11)(_QWORD, GUID *, HSTRING_HEADER *); // rdi
+  __int64 (__fastcall ***v12)(_QWORD, GUID *, HSTRING_HEADER *); // [rsp+20h] [rbp-40h] BYREF
   PSRWLOCK SRWLock; // [rsp+28h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-30h] BYREF
   __int64 v15; // [rsp+48h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
 
-  v3 = (__int64 *)&this[9];
+  v3 = (HSTRING_HEADER *)&this[9];
   *a2 = 0LL;
   v4 = this + 11;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&SRWLock, this + 11);
-  v5 = *v3;
+  Reserved1 = v3->Reserved.Reserved1;
   if ( SRWLock )
   {
     ReleaseSRWLockShared(SRWLock);
   }
-  if ( !v5 )
+  if ( !Reserved1 )
   {
     Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&SRWLock, v4);
-    if ( !*v3 )
+    if ( !v3->Reserved.Reserved1 )
     {
       v12 = 0LL;
       v15 = 0LL;
@@ -61,7 +61,7 @@ __int64 __fastcall ContentManagement::AppManager::GetAppInstallManager(
         0x48u,
         0x47u);
       v6 = v15;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
       v7 = Windows::Foundation::ActivateInstance<Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager>(
              v6,
              &v12);
@@ -74,7 +74,7 @@ LABEL_7:
           v8,
           (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
           (const char *)(unsigned int)v7);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
         if ( SRWLock )
         {
           ReleaseSRWLockExclusive(SRWLock);
@@ -90,17 +90,17 @@ LABEL_7:
         v8 = 521LL;
         goto LABEL_7;
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
     }
     if ( SRWLock )
     {
       ReleaseSRWLockExclusive(SRWLock);
     }
   }
-  if ( *v3 )
+  if ( v3->Reserved.Reserved1 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)*v3 + 8LL))(*v3);
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v3->Reserved.Reserved1 + 8LL))(v3->Reserved.Reserved1);
   }
-  *a2 = (struct Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager *)*v3;
+  *a2 = (struct Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager *)v3->Reserved.Reserved1;
   return 0LL;
 }

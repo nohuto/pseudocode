@@ -47,7 +47,7 @@ void __fastcall TouchGestureProcessor::HandleRecognizerException(TouchGesturePro
     }
     wil::com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_TouchGestureTest,_tip_TouchGestureTest>,wil::err_returncode_policy>(&v8);
     v8 = 0LL;
-    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this, (__int64 *)&v8);
+    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this, (__int64 *)&v8);
     if ( v8 )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v8);

@@ -77,7 +77,7 @@ LABEL_18:
         BindCtx = (*(__int64 (__fastcall **)(LPVOID, _QWORD *))(*(_QWORD *)pv + 48LL))(pv, v10);
         if ( BindCtx < 0 )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)&pv);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&pv);
           return (unsigned int)BindCtx;
         }
         v7 = a2->lpVtbl;

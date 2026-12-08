@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CFileRemovedEventA
 {
   void *v4; // rax
   __int64 v5; // rbx
-  HRESULT Interface; // edi
+  int Interface; // edi
   void *v8; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;

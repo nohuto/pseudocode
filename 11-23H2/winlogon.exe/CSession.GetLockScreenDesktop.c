@@ -21,7 +21,7 @@ __int64 __fastcall CSession::GetLockScreenDesktop(__int64 a1, struct _WLSM_GLOBA
   bool IsContentDeliveryPolicyEnforced; // al
   BOOL v8; // esi
   CMachine *v9; // rcx
-  CUser *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   __int64 v13; // [rsp+40h] [rbp+8h] BYREF
   unsigned int v14; // [rsp+48h] [rbp+10h] BYREF
@@ -49,9 +49,9 @@ __int64 __fastcall CSession::GetLockScreenDesktop(__int64 a1, struct _WLSM_GLOBA
   if ( v14 )
   {
     v11 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x4000) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       return 0LL;
     }
@@ -63,13 +63,13 @@ __int64 __fastcall CSession::GetLockScreenDesktop(__int64 a1, struct _WLSM_GLOBA
     return 2LL;
   }
   v11 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v12 = 83;
 LABEL_14:
-    WPP_SF_(*((_QWORD *)v11 + 2), v12, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids);
+    WPP_SF_(v11->Logger, v12, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids);
   }
   return 0LL;
 }

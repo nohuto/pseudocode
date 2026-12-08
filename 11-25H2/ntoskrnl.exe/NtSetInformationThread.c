@@ -112,7 +112,7 @@ NTSTATUS __stdcall NtSetInformationThread(
   __int64 v44; // rdx
   unsigned __int16 v45; // bx
   _WORD *Pool2; // rax
-  __int64 v47; // r12
+  struct _KTHREAD *v47; // r12
   PVOID v48; // rbx
   __int64 v49; // rbx
   PVOID v50; // r14
@@ -146,7 +146,7 @@ NTSTATUS __stdcall NtSetInformationThread(
   __int64 v78; // r14
   unsigned __int16 v79; // bx
   __int64 v80; // rsi
-  __int64 v81; // r12
+  struct _KTHREAD *v81; // r12
   char *v82; // rbx
   unsigned __int16 j; // cx
   PVOID v84; // rbx
@@ -951,7 +951,7 @@ LABEL_203:
             v148.Bitmap[v79] |= v78;
           }
           v80 = *((_QWORD *)Object + 68);
-          v81 = (__int64)v113;
+          v81 = v113;
           PspLockProcessShared(v80, (__int64)v113);
           v82 = *(char **)(v80 + 672);
           v121 = v82;
@@ -963,7 +963,7 @@ LABEL_203:
           }
           else
           {
-            KeSetUserAffinityThread((__int64)Object, &v148);
+            KeSetUserAffinityThread((struct _KTHREAD *)Object, &v148);
             KeQueryPrimaryGroupProcess(v80, &v114);
             for ( j = 0; ; ++j )
             {
@@ -988,7 +988,7 @@ LABEL_219:
           {
             ExReleaseResourceLite((PERESOURCE)(v82 + 56));
           }
-          PspUnlockProcessShared(v80, v81);
+          PspUnlockProcessShared(v80, (__int64)v81);
           goto LABEL_32;
         case ThreadCounterProfiling:
           if ( (_DWORD)v4 != 24 )
@@ -1098,7 +1098,7 @@ LABEL_219:
               ObfDereferenceObjectWithTag(v127, 'yQsP');
               return STATUS_INVALID_SESSION;
             }
-            if ( !KeSetThreadChargeOnlySchedulingGroup((__int64)v113, v94) )
+            if ( !KeSetThreadChargeOnlySchedulingGroup(v113, v94) )
             {
               ObfDereferenceObjectWithTag(v93, 'yQsP');
               return STATUS_THREAD_ALREADY_IN_SESSION;
@@ -1108,7 +1108,7 @@ LABEL_219:
           }
           if ( CurrentThread[1].ApcState.ApcListHead[1].Flink )
           {
-            KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, 0LL);
+            KeSetThreadChargeOnlySchedulingGroup(CurrentThread, 0LL);
             ObfDereferenceObject(v113[1].ApcState.ApcListHead[1].Flink);
             v113[1].ApcState.ApcListHead[1].Flink = 0LL;
             return 0;
@@ -1173,9 +1173,9 @@ LABEL_219:
                   *Pool2 = v45;
                   Pool2[1] = v45;
                   memmove(Pool2 + 8, Src[1], v45);
-                  v47 = (__int64)v113;
+                  v47 = v113;
                   v48 = Object;
-                  PspLockThreadSecurityExclusive((__int64)Object, (__int64)v113);
+                  PspLockThreadSecurityExclusive((__int64)Object, v113);
                   v110 = 1;
                   P = (PVOID)*((_QWORD *)v48 + 212);
                   *((_QWORD *)v48 + 212) = v42;
@@ -1187,12 +1187,12 @@ LABEL_219:
                 {
                   v21 = STATUS_INSUFFICIENT_RESOURCES;
                   v108 = STATUS_INSUFFICIENT_RESOURCES;
-                  v47 = (__int64)v113;
+                  v47 = v113;
                 }
 LABEL_106:
                 if ( v110 )
                 {
-                  PspUnlockThreadSecurityExclusive((__int64)Object, v47);
+                  PspUnlockThreadSecurityExclusive((__int64)Object, (__int64)v47);
                 }
                 if ( v111 )
                 {
@@ -1212,12 +1212,12 @@ LABEL_106:
               v21 = STATUS_INVALID_PARAMETER;
               v108 = STATUS_INVALID_PARAMETER;
             }
-            v47 = (__int64)v113;
+            v47 = v113;
             goto LABEL_106;
           }
           v21 = STATUS_INFO_LENGTH_MISMATCH;
           v108 = STATUS_INFO_LENGTH_MISMATCH;
-          v47 = (__int64)v113;
+          v47 = v113;
           goto LABEL_106;
         case ThreadSuspendCount|ThreadAffinityMask:
           if ( (v4 & 7) != 0 || (unsigned int)v4 > 0x100 )
@@ -1391,7 +1391,7 @@ LABEL_229:
             }
             v98 = IoThreadToProcess((PETHREAD)Object);
             ProcessSilo = PsGetProcessSilo((__int64)v98);
-            IsSiloInSilo = PspIsSiloInSilo((__int64)v97, ProcessSilo);
+            IsSiloInSilo = PspIsSiloInSilo(v97, ProcessSilo);
             v101 = v97;
             if ( IsSiloInSilo )
             {

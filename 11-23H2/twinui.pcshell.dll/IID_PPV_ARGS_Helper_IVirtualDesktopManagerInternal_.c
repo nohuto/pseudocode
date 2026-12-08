@@ -10,7 +10,7 @@ __int64 *__fastcall IID_PPV_ARGS_Helper<IVirtualDesktopManagerInternal>(__int64 
 {
   if ( *a1 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
   }
   return a1;
 }

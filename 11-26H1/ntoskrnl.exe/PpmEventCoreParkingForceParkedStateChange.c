@@ -8,21 +8,21 @@
  *     EtwWriteEx
  */
 
-BOOLEAN __fastcall PpmEventCoreParkingForceParkedStateChange(__int64 a1, char a2)
+BOOLEAN __fastcall PpmEventCoreParkingForceParkedStateChange(struct _KPRCB *a1, char a2)
 {
   BOOLEAN result; // al
-  __int16 v5; // [rsp+40h] [rbp-9h] BYREF
+  __int16 Group; // [rsp+40h] [rbp-9h] BYREF
   BOOL v6; // [rsp+44h] [rbp-5h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+50h] [rbp+7h] BYREF
-  __int16 *v8; // [rsp+60h] [rbp+17h]
+  __int16 *p_Group; // [rsp+60h] [rbp+17h]
   __int64 v9; // [rsp+68h] [rbp+1Fh]
-  __int64 v10; // [rsp+70h] [rbp+27h]
+  unsigned __int8 *p_GroupIndex; // [rsp+70h] [rbp+27h]
   __int64 v11; // [rsp+78h] [rbp+2Fh]
   BOOL *v12; // [rsp+80h] [rbp+37h]
   __int64 v13; // [rsp+88h] [rbp+3Fh]
 
   result = 0;
-  v5 = 0;
+  Group = 0;
   v6 = 0;
   if ( PpmEtwRegistered )
   {
@@ -31,9 +31,9 @@ BOOLEAN __fastcall PpmEventCoreParkingForceParkedStateChange(__int64 a1, char a2
     {
       *(_QWORD *)&UserData.Size = 8LL;
       UserData.Ptr = (ULONGLONG)&PpmCheckTime;
-      v5 = *(unsigned __int8 *)(a1 + 208);
-      v8 = &v5;
-      v10 = a1 + 209;
+      Group = a1->Group;
+      p_Group = &Group;
+      p_GroupIndex = &a1->GroupIndex;
       v13 = 4LL;
       v9 = 2LL;
       v11 = 1LL;

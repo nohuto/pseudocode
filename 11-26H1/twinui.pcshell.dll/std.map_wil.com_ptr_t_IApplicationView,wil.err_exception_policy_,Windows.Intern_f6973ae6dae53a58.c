@@ -8,17 +8,17 @@
 
 __int64 __fastcall std::map<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::ApplicationViewComparator,std::allocator<std::pair<wil::com_ptr_t<IApplicationView,wil::err_exception_policy> const,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue>>>::try_emplace<>(
         _QWORD *a1,
-        __int64 a2,
+        HSTRING_HEADER *a2,
         __int64 *a3)
 {
-  __int64 v5; // [rsp+20h] [rbp-18h] BYREF
+  void *v5; // [rsp+20h] [rbp-18h] BYREF
   char v6; // [rsp+28h] [rbp-10h]
 
   std::map<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::ApplicationViewComparator,std::allocator<std::pair<wil::com_ptr_t<IApplicationView,wil::err_exception_policy> const,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue>>>::_Try_emplace<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>,>(
     a1,
     (__int64)&v5,
     a3);
-  *(_QWORD *)a2 = v5;
-  *(_BYTE *)(a2 + 8) = v6;
-  return a2;
+  a2->Reserved.Reserved1 = v5;
+  a2->Reserved.Reserved2[8] = v6;
+  return (__int64)a2;
 }

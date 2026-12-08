@@ -13,13 +13,13 @@
 __int64 __fastcall CLauncherUIOptions::put_SelectionRect(RTL_SRWLOCK *a1, __int64 a2)
 {
   PVOID Ptr; // rcx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IShellItem v6; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v7; // [rsp+38h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v7, a1 + 18);
   if ( a1[11].Ptr != (PVOID)a2 )
   {
-    v6 = a2;
+    v6.lpVtbl = (struct IShellItemVtbl *)a2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v6);
     Ptr = a1[11].Ptr;
     a1[11].Ptr = (PVOID)a2;

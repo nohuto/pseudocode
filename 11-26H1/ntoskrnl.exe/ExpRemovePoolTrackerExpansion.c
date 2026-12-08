@@ -21,7 +21,7 @@ void __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, __int16 a3)
 {
   __int64 v4; // rbp
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v7; // rdx
+  struct _KLOCK_ENTRY *v7; // rdx
   unsigned int i; // edx
   ULONG_PTR v9; // r8
   __int64 v10; // rax
@@ -63,7 +63,7 @@ void __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, __int16 a3)
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v7 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)&LockHandle);
+    v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)&LockHandle);
     if ( v7 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v7);

@@ -16,7 +16,7 @@ __int64 __fastcall MiLockControlAreaSectionExtend(ULONG_PTR BugCheckParameter2, 
   struct _KTHREAD *CurrentThread; // rax
   LONG *v5; // r14
   _QWORD *v6; // r15
-  ULONG_PTR v7; // rbp
+  _KLOCK_ENTRY *v7; // rbp
   KIRQL v8; // al
   __int64 *v9; // rcx
   unsigned __int8 v10; // r13
@@ -58,7 +58,7 @@ __int64 __fastcall MiLockControlAreaSectionExtend(ULONG_PTR BugCheckParameter2, 
         }
       }
       v14 = KeAbPreAcquire(BugCheckParameter2, 0LL);
-      v7 = (ULONG_PTR)v14;
+      v7 = (_KLOCK_ENTRY *)v14;
       v9 = v13;
       if ( v14 )
       {
@@ -79,11 +79,11 @@ LABEL_5:
       break;
     }
     MiReleaseSpinLockExclusive(v5, v10);
-    KeWaitForGate(a2 + 16, 18LL);
+    KeWaitForGate(a2 + 16, 18, 0);
     if ( v7 )
     {
       KeAbPreAcquire(BugCheckParameter2, v7);
-      KeAbPostReleaseEx(BugCheckParameter2, v7);
+      KeAbPostReleaseEx(BugCheckParameter2, (ULONG_PTR)v7);
     }
   }
   v11 = KeAbPreAcquire(BugCheckParameter2, 0LL);

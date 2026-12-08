@@ -136,7 +136,7 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
         xxxDispatchMessage(&v24);
         _InterlockedAnd((volatile signed __int32 *)v23 + 130, 0xFFFF7FFF);
       }
-      else if ( !(unsigned int)xxxSleepThread(4102LL, 0LL, 1LL) )
+      else if ( !(unsigned int)xxxSleepThread(0x1006u, 0, 1, 0) )
       {
         break;
       }

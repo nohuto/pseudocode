@@ -48,5 +48,5 @@ NTSTATUS RtlCreateUserProcessEx(
   {
     v10 = v9;
   }
-  return RtlpCreateUserProcess(v6, v7, v10, (__int64)v7, v12, (__int64)ProcessInformation);
+  return RtlpCreateUserProcess(v6, v7, v10, (__int64)v7, v12, ProcessInformation);
 }

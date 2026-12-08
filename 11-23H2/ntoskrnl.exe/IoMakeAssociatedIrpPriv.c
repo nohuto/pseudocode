@@ -15,11 +15,11 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-_SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(__int64 a1, __int64 a2, char a3)
+_SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(PIRP a1, __int64 a2, char a3)
 {
   char IsActivityTracingEnabled; // al
   unsigned int v6; // r10d
-  __int64 v7; // rcx
+  IRP *v7; // rcx
   __int64 v8; // r9
   struct _KPRCB *CurrentPrcb; // r13
   unsigned __int16 v10; // di
@@ -130,9 +130,9 @@ LABEL_17:
   *((_QWORD *)&v15[11].Next + 1) = v18;
   WORD2(v15->Next) = CurrentPrcb->Number;
   LODWORD(v15[1].Next) = v17;
-  LODWORD(v15[1].Next) = v17 | *(_DWORD *)(a1 + 16) & 0xE0002;
+  LODWORD(v15[1].Next) = v17 | a1->Flags & 0xE0002;
   HIBYTE(v15[4].Next) |= v20;
-  *((_QWORD *)&v15[9].Next + 1) = *(_QWORD *)(a1 + 152);
+  *((_QWORD *)&v15[9].Next + 1) = a1->Tail.Overlay.Thread;
   *((_QWORD *)&v15[1].Next + 1) = a1;
   if ( v21 )
   {
@@ -143,19 +143,19 @@ LABEL_17:
   }
   if ( IopIsActivityTracingEnabled() && IopIrpHasExtensionType(a1, 0) )
   {
-    IoSetActivityIdIrp((PIRP)v15, (LPCGUID)(*(_QWORD *)(a1 + 200) + 24LL));
+    IoSetActivityIdIrp((PIRP)v15, (LPCGUID)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 24LL));
   }
   if ( IopIrpHasExtensionType(a1, 6u) )
   {
     IopSetDiskIoAttributionExtension(
       (__int64)v15,
-      *(_QWORD *)(*(_QWORD *)(a1 + 200) + 16LL),
+      *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 16LL),
       *((_QWORD *)&v15[9].Next + 1),
       1);
   }
   if ( IopIrpHasExtensionType(a1, 8u) )
   {
-    IopSetDriverFlagsExtension((__int64)v15, *(_QWORD *)(*(_QWORD *)(a1 + 200) + 56LL));
+    IopSetDriverFlagsExtension((__int64)v15, *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 56LL));
   }
   return v15;
 }

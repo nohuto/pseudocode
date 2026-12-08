@@ -42,7 +42,7 @@ void __fastcall CVisual::NotifyMidManipulationPropertyChange(CVisual *this, cons
             v12 = &v10;
             v13 = 8LL;
             McGenEventWrite_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &MIDMANIPULATION_UPDATE_VISUAL_PROP,
               v8,
               2u,

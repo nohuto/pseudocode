@@ -1033,7 +1033,7 @@ LABEL_4:
   v49 = PoRegisterPowerSettingCallback(
           0LL,
           &GUID_ADVANCED_COLOR_QUALITY_BIAS,
-          DXGGLOBAL::AdvancedColorPowerSettingsCallback,
+          (PPOWER_SETTING_CALLBACK)DXGGLOBAL::AdvancedColorPowerSettingsCallback,
           (PVOID)v1,
           0LL);
   v7 = v49;
@@ -1046,7 +1046,12 @@ LABEL_112:
     DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v50, v7, 0LL, 0LL, 0LL, 0LL);
     return (unsigned int)v7;
   }
-  v51 = PoRegisterPowerSettingCallback(0LL, &GUID_ACDC_POWER_SOURCE, DXGGLOBAL::AcDcPowerSourceCallback, (PVOID)v1, 0LL);
+  v51 = PoRegisterPowerSettingCallback(
+          0LL,
+          &GUID_ACDC_POWER_SOURCE,
+          (PPOWER_SETTING_CALLBACK)DXGGLOBAL::AcDcPowerSourceCallback,
+          (PVOID)v1,
+          0LL);
   v7 = v51;
   if ( v51 < 0 )
   {
@@ -1059,7 +1064,7 @@ LABEL_112:
   {
     v52 = PoRegisterForEffectivePowerModeNotifications(
             2u,
-            DXGGLOBAL::EffectivePowerModeChangeCallback,
+            (PPO_EFFECTIVE_POWER_MODE_CALLBACK)DXGGLOBAL::EffectivePowerModeChangeCallback,
             0LL,
             (PO_EPM_HANDLE *)(v1 + 305224),
             0LL);

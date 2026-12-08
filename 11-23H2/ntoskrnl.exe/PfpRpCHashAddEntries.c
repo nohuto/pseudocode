@@ -17,7 +17,7 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __m128i *a2, unsigned __int6
   unsigned int v5; // r13d
   __int32 v6; // ecx
   __int64 *v7; // rsi
-  unsigned __int64 v8; // rbp
+  __int64 *v8; // rbp
   unsigned int v9; // r12d
   struct _KTHREAD *CurrentThread; // rax
   __int64 v13; // r15
@@ -40,7 +40,7 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __m128i *a2, unsigned __int6
   v6 = a2->m128i_i32[2];
   P = 0LL;
   v7 = a4;
-  v8 = (unsigned __int64)a4 + ((unsigned __int64)a5 << v6);
+  v8 = (__int64 *)((char *)a4 + ((unsigned __int64)a5 << v6));
   v9 = 1 << v6;
   if ( a5 )
   {
@@ -48,7 +48,7 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __m128i *a2, unsigned __int6
     --CurrentThread->KernelApcDisable;
     ExAcquirePushLockExclusiveEx(a3, 0);
   }
-  if ( (unsigned __int64)v7 < v8 )
+  if ( v7 < v8 )
   {
     v13 = v9;
     do
@@ -57,7 +57,7 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __m128i *a2, unsigned __int6
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)a3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)a3);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a3);
         }
         KeAbPostRelease((ULONG_PTR)a3);
         KeLeaveCriticalRegion();
@@ -127,13 +127,13 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __m128i *a2, unsigned __int6
 LABEL_9:
       v7 = (__int64 *)((char *)v7 + v13);
     }
-    while ( (unsigned __int64)v7 < v8 );
+    while ( v7 < v8 );
   }
   if ( v5 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)a3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)a3);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a3);
     }
     KeAbPostRelease((ULONG_PTR)a3);
     KeLeaveCriticalRegion();

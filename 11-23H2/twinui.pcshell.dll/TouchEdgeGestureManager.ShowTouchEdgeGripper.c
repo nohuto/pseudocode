@@ -22,7 +22,7 @@ __int64 __fastcall TouchEdgeGestureManager::ShowTouchEdgeGripper(
   __int64 v9; // r8
   __int64 v10; // r9
   _DWORD *v11; // rcx
-  _QWORD *v12; // rsi
+  struct ITouchEdgeGripperEventHandler **v12; // rsi
   int v13; // edi
   int v14; // ebx
   const char *v15; // r9
@@ -53,12 +53,12 @@ __int64 __fastcall TouchEdgeGestureManager::ShowTouchEdgeGripper(
   }
   try
   {
-    v12 = (_QWORD *)((char *)this + 72);
+    v12 = (struct ITouchEdgeGripperEventHandler **)((char *)this + 72);
     if ( *((struct ITouchEdgeGripperEventHandler **)this + 9) != a4 )
     {
       if ( *v12 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 9);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 9);
       }
       *v12 = a4;
       if ( a4 )

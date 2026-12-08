@@ -82,7 +82,7 @@ LABEL_32:
           pidl = 0LL;
           if ( (int)CFolderItemsMultiLevel::_EnsureItem(this, i, (struct _ITEMIDLIST_RELATIVE **)&pidl) >= 0
             && !(unsigned int)ILCompareRelIDs(
-                                *((__int64 **)this[11] + 13),
+                                *((struct IShellFolder2 **)this[11] + 13),
                                 (unsigned __int16 *)v22,
                                 &pidl->mkid.cb,
                                 0LL) )

@@ -130,7 +130,7 @@ LABEL_4:
   *(_OWORD *)(SecurityContext + 256) = 0LL;
   *(_QWORD *)(SecurityContext + 272) = 0LL;
   memset((void *)(SecurityContext + 32), 0, 0xD8uLL);
-  result = IpSecSetSecurityContext(a2, (__int64)v6);
+  result = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, (__int64)v6);
   v5 = result;
   if ( !result )
   {

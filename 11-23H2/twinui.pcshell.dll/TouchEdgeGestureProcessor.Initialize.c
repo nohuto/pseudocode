@@ -41,7 +41,7 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
   __int64 v15; // [rsp+30h] [rbp-D0h] BYREF
   __int64 *v16; // [rsp+38h] [rbp-C8h] BYREF
   __int64 *v17; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 (__fastcall *v18)(const struct winrt::Windows::UI::Internal::Input::IInputSiteStatics *); // [rsp+48h] [rbp-B8h] BYREF
+  const struct winrt::Windows::UI::Internal::Input::IInputSiteStatics *(__fastcall *v18)(const struct winrt::Windows::UI::Internal::Input::IInputSiteStatics *, __int64 *); // [rsp+48h] [rbp-B8h] BYREF
   wil::details *v19; // [rsp+50h] [rbp-B0h] BYREF
   __int64 *v20; // [rsp+58h] [rbp-A8h]
   __int64 *v21; // [rsp+60h] [rbp-A0h]
@@ -59,7 +59,7 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
   {
     if ( *(_QWORD *)a1 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
     }
     *(_QWORD *)a1 = a2;
     if ( a2 )

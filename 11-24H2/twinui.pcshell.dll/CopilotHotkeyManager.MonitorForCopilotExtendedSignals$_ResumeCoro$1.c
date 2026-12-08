@@ -153,7 +153,7 @@ void __fastcall CopilotHotkeyManager::MonitorForCopilotExtendedSignals__ResumeCo
           *(_DWORD *)(v2 + 668) = 1;
         }
         CopilotHotkeyManager::TryInvokeCopilotOrCustomAppFromHardwareKeyAsync(v2, a1 + 32, *(_DWORD *)(a1 + 121));
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v2 + 568));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v2 + 568));
         wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)(v2 + 568));
         *((_QWORD *)a1 + 5) = 0LL;
         wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::operator=(

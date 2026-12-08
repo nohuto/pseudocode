@@ -18,7 +18,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetPinButton::~Loc
 {
   __int64 *v2; // rbp
   __int64 v3; // rcx
-  __int64 v4; // rdi
+  RTL_SRWLOCK *v4; // rdi
   void *v5; // rbx
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
@@ -38,10 +38,10 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetPinButton::~Loc
     if ( v3 )
     {
       SystemSettings::Personalization::LockScreenWidgetSetting::RecommendedStatusChanged(v3, *((void **)this + 37));
-      v4 = *((_QWORD *)this + 40);
+      v4 = (RTL_SRWLOCK *)*((_QWORD *)this + 40);
       v5 = (void *)*((_QWORD *)this + 38);
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl);
-      winrt::event<winrt::delegate<bool>>::remove(v4 + 496, v5);
+      winrt::event<winrt::delegate<bool>>::remove(v4 + 62, v5);
     }
   }
   wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v6);

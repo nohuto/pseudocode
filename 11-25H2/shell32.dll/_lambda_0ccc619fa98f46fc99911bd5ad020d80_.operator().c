@@ -18,7 +18,7 @@ char __fastcall lambda_0ccc619fa98f46fc99911bd5ad020d80_::operator()(__int64 a1)
   char result; // al
   void (__fastcall ****v4)(_QWORD, GUID *, _QWORD *); // rdx
   int v5; // eax
-  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v6; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   if ( **(int **)a1 >= 0 )
@@ -36,9 +36,9 @@ char __fastcall lambda_0ccc619fa98f46fc99911bd5ad020d80_::operator()(__int64 a1)
     if ( *v4 )
     {
       wil::try_com_query_nothrow<ICustomCollection3,IItemCollection * &>(&v6, v4);
-      if ( v6 )
+      if ( v6.Ptr )
       {
-        v5 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 24LL))(v6, 0LL);
+        v5 = (*(__int64 (__fastcall **)(ULONGLONG, _QWORD))(*(_QWORD *)v6.Ptr + 24LL))(v6.Ptr, 0LL);
         if ( v5 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(

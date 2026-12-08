@@ -25,8 +25,8 @@ _QWORD *__fastcall NtfsCreateMdlAndBuffer(
 {
   __int64 *ReservedBuffer; // rbx
   PVOID PoolWithTag; // rdi
-  struct _KTHREAD **v11; // rsi
-  unsigned int v12; // r8d
+  char *v11; // rsi
+  ULONG v12; // r8d
   _MDL *Mdl; // rax
   _MDL *v14; // rbp
   _QWORD *result; // rax
@@ -36,19 +36,19 @@ _QWORD *__fastcall NtfsCreateMdlAndBuffer(
   PoolWithTag = 0LL;
   if ( a3 == 1 )
   {
-    v11 = *(struct _KTHREAD ***)(*(_QWORD *)(a1 + 104) + 5512LL);
+    v11 = *(char **)(*(_QWORD *)(a1 + 104) + 5512LL);
   }
   else
   {
-    v11 = (struct _KTHREAD **)&unk_140099AB8;
+    v11 = byte_140099AB8;
   }
-  if ( v11[1] != KeGetCurrentThread()
-    && (*((_BYTE *)v11 + 120)
+  if ( *((struct _KTHREAD **)v11 + 1) != KeGetCurrentThread()
+    && (v11[120]
      || (v12 = *a5, *a5 < 0x8000)
      || v12 > *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 104) + 5512LL) + 144LL) && (v12 > dword_140099B88 || a3 == 1)) )
   {
     PoolWithTag = ExAllocatePoolWithTag(a4, *a5, '9ftN');
-    if ( !PoolWithTag && !*((_BYTE *)v11 + 120) )
+    if ( !PoolWithTag && !v11[120] )
     {
       ReservedBuffer = NtfsGetReservedBuffer(a1, a3);
     }

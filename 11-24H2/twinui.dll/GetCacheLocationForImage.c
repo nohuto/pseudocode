@@ -16,7 +16,7 @@ __int64 __fastcall GetCacheLocationForImage(WCHAR *a1, unsigned __int16 *a2)
   WCHAR *v4; // rdi
   WCHAR i; // ax
   DWORD pcchUnescaped; // [rsp+30h] [rbp-D0h] BYREF
-  LPCWSTR lpszUrlName[3]; // [rsp+38h] [rbp-C8h] BYREF
+  HSTRING_HEADER lpszUrlName; // [rsp+38h] [rbp-C8h] BYREF
   WCHAR pszUnescaped[264]; // [rsp+50h] [rbp-B0h] BYREF
 
   pcchUnescaped = 260;
@@ -35,16 +35,16 @@ __int64 __fastcall GetCacheLocationForImage(WCHAR *a1, unsigned __int16 *a2)
   }
   if ( Error >= 0 )
   {
-    memset(lpszUrlName, 0, sizeof(lpszUrlName));
+    memset(&lpszUrlName, 0, sizeof(lpszUrlName));
     Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-              lpszUrlName,
+              &lpszUrlName,
               L"%s%s%s",
               L"temp:",
               pszUnescaped,
               L"\\thumb");
     if ( Error >= 0 )
     {
-      if ( CreateUrlCacheEntryW(lpszUrlName[0], 0, L"png", a2, 0) )
+      if ( CreateUrlCacheEntryW((LPCWSTR)lpszUrlName.Reserved.Reserved1, 0, L"png", a2, 0) )
       {
         Error = 0;
       }
@@ -53,7 +53,7 @@ __int64 __fastcall GetCacheLocationForImage(WCHAR *a1, unsigned __int16 *a2)
         Error = ResultFromKnownLastError();
       }
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)lpszUrlName);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpszUrlName);
   }
   return (unsigned int)Error;
 }

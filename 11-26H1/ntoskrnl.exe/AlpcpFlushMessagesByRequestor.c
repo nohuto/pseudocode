@@ -21,7 +21,7 @@ void __fastcall AlpcpFlushMessagesByRequestor(
         struct _KLOCK_ENTRIES *a4)
 {
   int v4; // r14d
-  unsigned __int64 *v7; // rdi
+  volatile signed __int64 *v7; // rdi
   AutoBoost *v8; // rax
   void *v9; // rdx
   AutoBoost *v10; // rbx
@@ -32,32 +32,32 @@ void __fastcall AlpcpFlushMessagesByRequestor(
   volatile signed __int64 *v15; // r12
   int v16; // r14d
   int v17; // r14d
-  ULONG_PTR v18; // rcx
+  volatile signed __int64 *v18; // rcx
   __int64 v19; // rax
   struct _KLOCK_ENTRIES *v20; // r9
   void *v21; // rdx
   AutoBoost *v22; // rdi
-  struct _KTHREAD *v23; // r8
-  unsigned __int64 *v24; // rcx
+  volatile signed __int64 *v23; // r8
+  volatile signed __int64 *v24; // rcx
 
   v4 = (int)a4;
   if ( (_DWORD)a4 == 1 || (_DWORD)a4 == 2 )
   {
-    v7 = (unsigned __int64 *)(a2 + 17);
+    v7 = a2 + 17;
   }
   else if ( (_DWORD)a4 == 3 )
   {
-    v7 = (unsigned __int64 *)(a2 + 22);
+    v7 = a2 + 22;
   }
   else
   {
-    v7 = (unsigned __int64 *)(a2 + 25);
+    v7 = a2 + 25;
   }
   v8 = (AutoBoost *)KeAbPreAcquire((__int64)v7, 0LL, 0LL, a4);
   v10 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v7, v8, (struct _KTHREAD *)v7);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v7, v8, (struct _KTHREAD *)v7);
   }
   if ( v10 )
   {
@@ -143,8 +143,8 @@ LABEL_41:
         v14 = a1;
         goto LABEL_14;
       }
-      v23 = (struct _KTHREAD *)(a2 + 17);
-      v24 = (unsigned __int64 *)(a2 + 17);
+      v23 = a2 + 17;
+      v24 = a2 + 17;
     }
     else if ( v4 == 3 )
     {
@@ -153,8 +153,8 @@ LABEL_41:
       {
         goto LABEL_41;
       }
-      v23 = (struct _KTHREAD *)(a2 + 22);
-      v24 = (unsigned __int64 *)(a2 + 22);
+      v23 = a2 + 22;
+      v24 = a2 + 22;
     }
     else
     {
@@ -163,10 +163,10 @@ LABEL_41:
       {
         goto LABEL_41;
       }
-      v23 = (struct _KTHREAD *)(a2 + 25);
-      v24 = (unsigned __int64 *)(a2 + 25);
+      v23 = a2 + 25;
+      v24 = a2 + 25;
     }
-    ExfAcquirePushLockExclusiveEx(v24, v22, v23);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v24, v22, (struct _KTHREAD *)v23);
     goto LABEL_41;
   }
 LABEL_15:
@@ -179,7 +179,7 @@ LABEL_15:
       {
         ExfTryToWakePushLock(a2 + 22);
       }
-      v18 = (ULONG_PTR)(a2 + 22);
+      v18 = a2 + 22;
     }
     else
     {
@@ -187,7 +187,7 @@ LABEL_15:
       {
         ExfTryToWakePushLock(a2 + 25);
       }
-      v18 = (ULONG_PTR)(a2 + 25);
+      v18 = a2 + 25;
     }
   }
   else
@@ -196,7 +196,7 @@ LABEL_15:
     {
       ExfTryToWakePushLock(a2 + 17);
     }
-    v18 = (ULONG_PTR)(a2 + 17);
+    v18 = a2 + 17;
   }
-  KeAbPostRelease(v18);
+  KeAbPostRelease((ULONG_PTR)v18);
 }

@@ -22,7 +22,7 @@ void __fastcall winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordina
   v2 = *(_QWORD *)a1;
   *(_QWORD *)a1 = 0LL;
   v4 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a1, &v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v3);
   winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::get(&v4, &v5);
   if ( v2 )
   {

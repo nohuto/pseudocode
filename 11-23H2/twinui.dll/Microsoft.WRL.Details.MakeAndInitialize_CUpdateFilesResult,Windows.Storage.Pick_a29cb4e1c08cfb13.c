@@ -24,7 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CUpdateFilesResult
   int v7; // ebx
   CUpdateFilesResult *v8; // rbp
   char *v10; // rbx
-  _DWORD *v11; // rcx
+  GUID *v11; // rcx
   _DWORD *v12; // rcx
   int CanCastTo; // esi
   CUpdateFilesResult *v14; // [rsp+50h] [rbp+8h] BYREF

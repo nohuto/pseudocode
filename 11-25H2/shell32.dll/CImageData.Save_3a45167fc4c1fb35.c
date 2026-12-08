@@ -94,7 +94,7 @@ LABEL_25:
   *((_DWORD *)this + 19) = 0;
   if ( *(_WORD *)(v10 + 40) )
   {
-    SafeRelease<IViewSettings>((__int64 *)(v10 + 8));
+    SafeRelease<IViewSettings>((IUnknown *)(v10 + 8));
     if ( *(_DWORD *)(v10 + 560) )
     {
       *(_QWORD *)(v10 + 32) = 0LL;

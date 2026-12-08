@@ -8,7 +8,7 @@
  *     NtfsSystemFileName
  */
 
-char __fastcall NtfsBuildInternalAttributeStreamName(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
+char __fastcall NtfsBuildInternalAttributeStreamName(_LIST_ENTRY *a1, __int64 a2, UNICODE_STRING *a3)
 {
   const UNICODE_STRING *v6; // rbx
   __int64 v7; // r8
@@ -46,8 +46,7 @@ char __fastcall NtfsBuildInternalAttributeStreamName(_LIST_ENTRY *a1, __int64 a2
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC00000E5, 0x50202u);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741595, 0, *(_QWORD *)(a2 + 176), 328194LL);
-        JUMPOUT(0x1C01EABA2LL);
+        NtfsRaiseStatusInternal(a1, 0xC00000E5, 0LL, *(_LIST_ENTRY **)(a2 + 176), 328194LL);
       }
       v14 = -1LL;
       do
@@ -65,9 +64,9 @@ char __fastcall NtfsBuildInternalAttributeStreamName(_LIST_ENTRY *a1, __int64 a2
         RtlAppendUnicodeStringToString(&DestinationString, (PCUNICODE_STRING)(a2 + 256));
         RtlAppendUnicodeStringToString(&DestinationString, &NtfsColonString);
         RtlAppendUnicodeToString(&DestinationString, (PCWSTR)v13);
-        *(_WORD *)(a3 + 2) = DestinationString.MaximumLength;
-        *(_WORD *)a3 = DestinationString.Length;
-        *(_QWORD *)(a3 + 8) = DestinationString.Buffer;
+        a3->MaximumLength = DestinationString.MaximumLength;
+        a3->Length = DestinationString.Length;
+        a3->Buffer = DestinationString.Buffer;
         return 1;
       }
     }

@@ -55,7 +55,7 @@ __int64 __fastcall MiDecommitLargePte(__int64 a1)
     v10 = &v3[i];
     if ( v4 )
     {
-      MiRewritePteWithLockBit(*(_QWORD *)(a1 + 32), 0LL, v10, v5);
+      MiRewritePteWithLockBit(*(_QWORD *)(a1 + 32), 0, (unsigned __int64)v10, v5);
     }
     else
     {
@@ -81,7 +81,7 @@ __int64 __fastcall MiDecommitLargePte(__int64 a1)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v16);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v16);
       }
       while ( *(__int64 *)(v11 + 24) < 0 );
     }

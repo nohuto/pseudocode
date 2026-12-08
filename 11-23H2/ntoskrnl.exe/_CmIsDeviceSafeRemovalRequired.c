@@ -18,7 +18,7 @@ bool __fastcall CmIsDeviceSafeRemovalRequired(size_t a1, const wchar_t *a2, void
   int DeviceRegProp; // eax
   int v9; // ecx
   char v10; // si
-  wchar_t *i; // r8
+  const wchar_t *i; // r8
   int v13; // eax
   int v14; // esi
   unsigned int v15; // [rsp+30h] [rbp-D0h]
@@ -77,7 +77,7 @@ bool __fastcall CmIsDeviceSafeRemovalRequired(size_t a1, const wchar_t *a2, void
       if ( !v10 && v6 )
       {
         v6 = 0;
-        for ( i = (wchar_t *)a2; RtlStringCchCopyExW(pszDest, 0xC8uLL, i, 0LL, 0LL, 0x800u) >= 0; i = pszSrc )
+        for ( i = a2; RtlStringCchCopyExW(pszDest, 0xC8uLL, i, 0LL, 0LL, 0x800u) >= 0; i = pszSrc )
         {
           v23[0] = 200;
           if ( CmGetDeviceParent(a1, pszDest, pszSrc, v23) < 0 )

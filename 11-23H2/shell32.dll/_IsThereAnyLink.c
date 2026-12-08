@@ -11,7 +11,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-bool __fastcall _IsThereAnyLink(__int64 a1, int a2)
+bool __fastcall _IsThereAnyLink(struct IShellItemArray *a1, int a2)
 {
   bool IsLink; // bl
   int ItemCountWithOption; // esi
@@ -20,7 +20,7 @@ bool __fastcall _IsThereAnyLink(__int64 a1, int a2)
   struct IShellItem *v8; // [rsp+28h] [rbp-30h] BYREF
 
   IsLink = 0;
-  ItemCountWithOption = _GetItemCountWithOption(a1, a2, &v7);
+  ItemCountWithOption = _GetItemCountWithOption((__int64)a1, a2, &v7);
   if ( ItemCountWithOption >= 0 )
   {
     for ( i = 0; i < v7; ++i )
@@ -30,7 +30,7 @@ bool __fastcall _IsThereAnyLink(__int64 a1, int a2)
         break;
       }
       v8 = 0LL;
-      ItemCountWithOption = (*(__int64 (__fastcall **)(__int64, _QWORD, struct IShellItem **))(*(_QWORD *)a1 + 64LL))(
+      ItemCountWithOption = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, struct IShellItem **))a1->lpVtbl->GetItemAt)(
                               a1,
                               i,
                               &v8);

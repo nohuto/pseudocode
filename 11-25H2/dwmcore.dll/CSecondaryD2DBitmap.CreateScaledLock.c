@@ -14,12 +14,12 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CSecondaryD2DBitmap::CreateScaledLock(__int64 a1, int *a2, __int64 *a3, _QWORD *a4)
+__int64 __fastcall CSecondaryD2DBitmap::CreateScaledLock(__int64 a1, struct D2D_RECT_F *a2, __int64 *a3, _QWORD *a4)
 {
   __int64 v5; // rax
   void (__fastcall *v9)(__int64 *, _DWORD *); // rax
-  int v10; // edx
-  int v11; // r8d
+  FLOAT left; // edx
+  FLOAT top; // r8d
   int v12; // eax
   int v13; // eax
   __int64 v14; // rax
@@ -70,18 +70,18 @@ __int64 __fastcall CSecondaryD2DBitmap::CreateScaledLock(__int64 a1, int *a2, __
   v40 = 0LL;
   v39 = 0LL;
   v9(a3, v44);
-  v10 = *a2;
-  v11 = a2[1];
+  left = a2->left;
+  top = a2->top;
   v47 = v44[0];
   v48 = v44[1];
-  v12 = a2[2] - v10;
+  v12 = LODWORD(a2->right) - LODWORD(left);
   v46 = 0LL;
   v49[2] = v12;
-  v13 = a2[3] - v11;
-  v49[0] = v10;
+  v13 = LODWORD(a2->bottom) - LODWORD(top);
+  *(FLOAT *)v49 = left;
   v49[3] = v13;
   v14 = *a3;
-  v49[1] = v11;
+  *(FLOAT *)&v49[1] = top;
   v15 = *(__int64 (__fastcall **)(__int64 *, __int64 *, __int64 *))(v14 + 72);
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(&v35);
   v16 = v15(a3, &v46, &v35);

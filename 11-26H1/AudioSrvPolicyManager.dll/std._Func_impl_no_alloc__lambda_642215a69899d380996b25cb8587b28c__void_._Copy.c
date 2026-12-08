@@ -21,6 +21,6 @@ _QWORD *__fastcall std::_Func_impl_no_alloc__lambda_642215a69899d380996b25cb8587
   a2[2] = *(_QWORD *)(v3 + 8);
   wil::com_ptr_t<IDuckingController,wil::err_returncode_policy>::com_ptr_t<IDuckingController,wil::err_returncode_policy>(
     a2 + 3,
-    *(_QWORD *)(v3 + 16));
+    *(_RTL_CRITICAL_SECTION **)(v3 + 16));
   return a2;
 }

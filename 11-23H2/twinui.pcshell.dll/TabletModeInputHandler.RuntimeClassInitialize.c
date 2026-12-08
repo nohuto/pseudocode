@@ -23,7 +23,7 @@ __int64 __fastcall TabletModeInputHandler::RuntimeClassInitialize(__int64 a1, in
   memset_0(&v7.style, 0, 0x4CuLL);
   v7.cbWndExtra = 8;
   v7.lpfnWndProc = (WNDPROC)CWRLImpWndProc<TabletModeInputHandler>::s_WndProcBase;
-  v7.hInstance = &_ImageBase;
+  v7.hInstance = (HINSTANCE)&_ImageBase;
   v7.lpszClassName = L"TabletModeInputHandler";
   RegisterClassExW(&v7);
   CreateWindowExW(
@@ -37,7 +37,7 @@ __int64 __fastcall TabletModeInputHandler::RuntimeClassInitialize(__int64 a1, in
     0,
     HWND_MESSAGE,
     0LL,
-    &_ImageBase,
+    (HINSTANCE)&_ImageBase,
     (LPVOID)a1);
   if ( !*(_QWORD *)(a1 + 24) )
   {

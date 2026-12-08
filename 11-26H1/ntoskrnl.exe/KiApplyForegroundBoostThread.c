@@ -38,12 +38,12 @@ char __fastcall KiApplyForegroundBoostThread(struct _KTHREAD *a1, __int64 *a2)
   *(_OWORD *)v19 = 0LL;
   v20 = 0LL;
   v21 = 0LL;
-  v4 = KiAcquireThreadStateLockForWrite((__int64)a1, (__int64 *)v19);
+  v4 = KiAcquireThreadStateLockForWrite((__int64)a1, (struct _EVENT_DATA_DESCRIPTOR *)v19);
   v5 = 0;
   if ( (*(_DWORD *)&a1->Process->0 & 0x2000) == 0
     || (*((_DWORD *)&a1->0 + 1) & 8) != 0
     || a1->Priority <= 0
-    || (KiSetForegroundBoost((__int64)a1),
+    || (KiSetForegroundBoost(a1),
         v6 = KiComputeThreadPriority(a1, 0, 0),
         Priority = a1->Priority,
         v9 = v6,
@@ -67,11 +67,11 @@ char __fastcall KiApplyForegroundBoostThread(struct _KTHREAD *a1, __int64 *a2)
         KiUpdateThreadPriority(0LL, v7, (__int64)a1, v6, 0);
         goto LABEL_15;
       }
-      KiUpdateThreadPriority((__int64)v19[0], v7, (__int64)a1, v6, 1);
+      KiUpdateThreadPriority(v19[0], v7, (__int64)a1, v6, 1);
       goto LABEL_10;
     }
     NextThread = v19[0]->NextThread;
-    KiUpdateThreadPriority((__int64)v19[0], v7, (__int64)a1, v6, NextThread == 0LL);
+    KiUpdateThreadPriority(v19[0], v7, (__int64)a1, v6, NextThread == 0LL);
     if ( !NextThread && a1->WaitBlockFill6[68] == 2 )
     {
 LABEL_10:
@@ -82,14 +82,14 @@ LABEL_10:
   {
     KiRemoveThreadFromAnyReadyQueue(v19[0], v20, (__int64)a1, Priority);
     KiUpdateThreadPriority(0LL, v16, (__int64)a1, v9, 0);
-    KiPrepareReadyThreadForRescheduling((__int64)a1, v9, a2);
+    KiPrepareReadyThreadForRescheduling(a1, v9, (struct _SINGLE_LIST_ENTRY *)a2);
   }
 LABEL_15:
-  KiUpdateSharedReadyQueueAffinityThread(0LL, (__int64)a1);
+  KiUpdateSharedReadyQueueAffinityThread(0LL, a1);
   KiReleaseThreadStateLock(v17, (__int64)v19);
   if ( v11 > 0 )
   {
-    KiHvEnlightenedGuestPriorityKick((__int64)CurrentPrcb, (__int64)v12, v11);
+    KiHvEnlightenedGuestPriorityKick(CurrentPrcb, v12, v11);
   }
   return v5;
 }

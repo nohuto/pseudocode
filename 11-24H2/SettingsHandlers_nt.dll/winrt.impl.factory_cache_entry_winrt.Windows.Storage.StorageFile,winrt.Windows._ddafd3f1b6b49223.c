@@ -23,7 +23,7 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Storage::Sto
   __int64 *v6; // [rsp+20h] [rbp-39h] BYREF
   signed int v7; // [rsp+28h] [rbp-31h] BYREF
   __int64 *v8; // [rsp+30h] [rbp-29h] BYREF
-  _QWORD *v9; // [rsp+38h] [rbp-21h] BYREF
+  __int64 v9; // [rsp+38h] [rbp-21h] BYREF
   signed int v10; // [rsp+44h] [rbp-15h] BYREF
   __int64 v11[3]; // [rsp+48h] [rbp-11h] BYREF
   unsigned int v12; // [rsp+60h] [rbp+7h] BYREF
@@ -31,7 +31,7 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Storage::Sto
   __int64 v14[4]; // [rsp+78h] [rbp+1Fh] BYREF
   __int64 v15; // [rsp+98h] [rbp+3Fh] BYREF
 
-  v9 = a2;
+  v9 = (__int64)a2;
   v11[0] = (__int64)L"Windows.Storage.StorageFile";
   v11[1] = 27LL;
   winrt::param::hstring::hstring((__int64)v14, v11);
@@ -51,9 +51,9 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Storage::Sto
           v8,
           &winrt::impl::guid_v<winrt::impl::IAgileObject>,
           &v15),
-        (v9 = (_QWORD *)v15) != 0LL) )
+        (v9 = v15) != 0) )
   {
-    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v9);
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v9);
     v11[2] = (__int64)&qword_180408DE8;
     _InterlockedIncrement64(&qword_180408DE8);
     if ( !_InterlockedCompareExchange64(

@@ -22,7 +22,7 @@ __int64 __fastcall DpiPdoDispatchPnp(struct _DEVICE_OBJECT *a1, _IRP *Tag)
 {
   char *DeviceExtension; // rbx
   _IO_STACK_LOCATION *CurrentStackLocation; // r15
-  int Status; // edi
+  NTSTATUS Status; // edi
   __int64 MinorFunction; // rcx
   __int64 v8; // r13
   __int64 (__fastcall *v9)(struct _DEVICE_OBJECT *); // rax
@@ -60,7 +60,7 @@ __int64 __fastcall DpiPdoDispatchPnp(struct _DEVICE_OBJECT *a1, _IRP *Tag)
 
   DeviceExtension = (char *)a1->DeviceExtension;
   CurrentStackLocation = Tag->Tail.Overlay.CurrentStackLocation;
-  Status = -1073741637;
+  Status = STATUS_NOT_SUPPORTED;
   MinorFunction = CurrentStackLocation->MinorFunction;
   v8 = *(_QWORD *)(*((_QWORD *)DeviceExtension + 4) + 64LL);
   if ( (unsigned __int8)MinorFunction < 0x18u )
@@ -89,14 +89,14 @@ __int64 __fastcall DpiPdoDispatchPnp(struct _DEVICE_OBJECT *a1, _IRP *Tag)
       v39 = *((_DWORD *)DeviceExtension + 126);
       v36 = 0;
       v40 = 0;
-      if ( !*(_QWORD *)(v12 + 256) || (int)DpiAcquireCoreSyncAccessSafe((__int64)a1, 1) < 0 )
+      if ( !*(_QWORD *)(v12 + 256) || (int)DpiAcquireCoreSyncAccessSafe(a1, 1) < 0 )
       {
         goto LABEL_13;
       }
       DxgkAcquireAdapterDdiSync(*(_QWORD *)(v8 + 4032), 1);
       Status = DpiDxgkDdiQueryInterface(v12, *((_QWORD *)DeviceExtension + 6), &SecurityContext);
       DxgkReleaseAdapterDdiSync(*(DXGADAPTER **)(v8 + 4032));
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v17);
+      DpiReleaseCoreSyncAccessSafe(a1, 1, v17);
       if ( Status >= 0 )
       {
         CurrentStackLocation->Parameters.WMI.ProviderId = (ULONG_PTR)SecurityContext;
@@ -128,7 +128,7 @@ __int64 __fastcall DpiPdoDispatchPnp(struct _DEVICE_OBJECT *a1, _IRP *Tag)
     {
       if ( *((_DWORD *)DeviceExtension + 60) == 2 )
       {
-        DpiPdoHandleStopDevice((__int64)a1);
+        DpiPdoHandleStopDevice(a1);
       }
       v25 = (_IO_REMOVE_LOCK *)(DeviceExtension + 64);
       if ( DeviceExtension[509] )
@@ -231,7 +231,7 @@ LABEL_50:
   v14 = v13 - 11;
   if ( !v14 )
   {
-    Status = -1073741823;
+    Status = STATUS_UNSUCCESSFUL;
     goto LABEL_5;
   }
   v15 = v14 - 1;
@@ -282,7 +282,7 @@ LABEL_50:
       8u,
       (PVOID)(*(_QWORD *)(*((_QWORD *)DeviceExtension + 4) + 64LL) + 2696LL));
 LABEL_4:
-    if ( Status != -1073741637 )
+    if ( Status != STATUS_NOT_SUPPORTED )
     {
       goto LABEL_5;
     }
@@ -290,7 +290,7 @@ LABEL_13:
     Status = Tag->IoStatus.Status;
     goto LABEL_5;
   }
-  Status = DpiAcquireCoreSyncAccessSafe((__int64)a1, 1);
+  Status = DpiAcquireCoreSyncAccessSafe(a1, 1);
   if ( Status < 0 )
   {
     goto LABEL_4;
@@ -303,7 +303,7 @@ LABEL_13:
   }
   MonitorNotifyDeviceNodeReady(*(PERESOURCE **)(v8 + 4032), *((_DWORD *)DeviceExtension + 126), a1);
   DeviceExtension[944] = 1;
-  DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v31);
+  DpiReleaseCoreSyncAccessSafe(a1, 1, v31);
   if ( IsInternalVideoOutput(*(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)(*((_QWORD *)DeviceExtension + 117) + 4LL)) )
   {
     DpiPdoEnableDisableConnectSound(a1, v32);

@@ -52,7 +52,7 @@ __int64 __fastcall MiSynchronizeSystemVa(__int64 a1, unsigned __int64 a2, int a3
     if ( a4 )
     {
       *(_BYTE *)(a5 + 37) = v9 | 1;
-      *(_BYTE *)(a5 + 36) = MiLockWorkingSetExclusive(a1);
+      *(_BYTE *)(a5 + 36) = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
       MiFillPteHierarchy(a2, (unsigned __int64 *)v28);
       v20 = 4LL;
       v21 = 4;
@@ -85,7 +85,7 @@ __int64 __fastcall MiSynchronizeSystemVa(__int64 a1, unsigned __int64 a2, int a3
     else
     {
       *(_BYTE *)(a5 + 37) = v9 & 0xFE;
-      *(_BYTE *)(a5 + 36) = MiLockWorkingSetShared(a1);
+      *(_BYTE *)(a5 + 36) = MiLockWorkingSetShared((_KPROCESS *)a1);
       v10 = 0LL;
       v27 = 0LL;
       v11 = 0LL;

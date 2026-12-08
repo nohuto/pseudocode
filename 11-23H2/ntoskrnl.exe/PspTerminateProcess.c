@@ -31,7 +31,7 @@ __int64 __fastcall PspTerminateProcess(ULONG_PTR BugCheckParameter1, ULONG_PTR a
   }
   else
   {
-    if ( (PerfGlobalGroupMask & 1) != 0 )
+    if ( (PerfGlobalGroupMask[0] & 1) != 0 )
     {
       EtwTraceProcessTerminate(BugCheckParameter1);
     }
@@ -48,13 +48,13 @@ __int64 __fastcall PspTerminateProcess(ULONG_PTR BugCheckParameter1, ULONG_PTR a
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter1 + 1080), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter1 + 1080));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter1 + 1080));
     }
     KeAbPostRelease(BugCheckParameter1 + 1080);
   }
   if ( (*(_DWORD *)(BugCheckParameter1 + 1120) & 0x400) == 0 )
   {
-    v11 = PspTerminateAllThreads(BugCheckParameter1, a2, a3, v10);
+    v11 = PspTerminateAllThreads(BugCheckParameter1, (struct _KTHREAD *)a2, a3, v10);
 LABEL_14:
     v12 = v11;
     goto LABEL_15;

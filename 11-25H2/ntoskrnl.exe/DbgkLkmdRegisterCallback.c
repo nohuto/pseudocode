@@ -43,7 +43,7 @@ __int64 __fastcall DbgkLkmdRegisterCallback(__int64 a1, __int64 a2, int a3)
   }
   for ( j = 0; j < 8; ++j )
   {
-    if ( ExCompareExchangeCallBack((signed __int64 *)&stru_140E3EE60 + 2 * j, v10, 0LL) )
+    if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&stru_140E3EE60 + 2 * j, v10, 0LL) )
     {
       *((_DWORD *)&stru_140E3EE60 + 4 * j + 2) = a3;
       return 0LL;

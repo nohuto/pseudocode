@@ -73,7 +73,7 @@ __int64 __fastcall ReadString_0(
     }
     v18 = Stream;
     ++*a4;
-    v19 = inc_0((__int64)v18);
+    v19 = inc_0(v18);
     *a3 = v19;
     v20 = v19;
     if ( v19 == -1 )

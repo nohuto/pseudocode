@@ -1864,7 +1864,7 @@ __int64 __fastcall CDesktopPositioner::SubscribeToServices(CDesktopPositioner *t
     v12 = v3->lpVtbl->QueryService;
     v13 = (_QWORD *)((char *)v4 + 248);
     v1588 = (_QWORD *)((char *)v4 + 248);
-    v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v4 + 31);
+    v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v4 + 31);
     v7 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v12)(
            v3,
            &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -3543,7 +3543,7 @@ LABEL_1649:
                                                             v1618 = 0LL;
                                                             g_WarbirdNotificationInformation = v109;
                                                             ModuleFileNameW = GetModuleFileNameW(
-                                                                                &_ImageBase,
+                                                                                (HMODULE)&_ImageBase,
                                                                                 Filename,
                                                                                 0x104u);
                                                             if ( !ModuleFileNameW

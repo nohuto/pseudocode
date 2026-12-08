@@ -39,7 +39,7 @@ void __fastcall ViewPresentationMediator::OnShellTrackedWindowPosChanged(
   {
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
       (__int64)v13,
-      (__int64)v19);
+      v19);
     details::ObjectArrayAdapterImpl<IWindowManagementShowMoveSizeEvents,Microsoft::WRL::ComPtr<IWindowManagementShowMoveSizeEvents>>::begin(
       (__int64)v13,
       (__int64)&v15);

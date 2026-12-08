@@ -12,25 +12,25 @@
  *     ObfReferenceObjectWithTag
  */
 
-void *__fastcall IoGetLowerDeviceObjectWithTag(__int64 a1, ULONG a2)
+void *__fastcall IoGetLowerDeviceObjectWithTag(PDEVICE_OBJECT a1, ULONG a2)
 {
   KIRQL v4; // di
-  __int64 v5; // rax
-  void *v6; // rbx
-  int v7; // ecx
-  void *v9; // rax
+  struct _DEVOBJ_EXTENSION *DeviceObjectExtension; // rax
+  PDEVICE_OBJECT v6; // rbx
+  ULONG ExtensionFlags; // ecx
+  PDEVICE_OBJECT AttachedTo; // rax
 
   v4 = KeAcquireQueuedSpinLock(0xAuLL);
-  v5 = *(_QWORD *)(a1 + 312);
+  DeviceObjectExtension = a1->DeviceObjectExtension;
   v6 = 0LL;
-  v7 = *(_DWORD *)(v5 + 32);
-  if ( (v7 & 0xF) == 0 || (v7 & 0xE) == 0 && *(_QWORD *)(v5 + 48) )
+  ExtensionFlags = DeviceObjectExtension->ExtensionFlags;
+  if ( (ExtensionFlags & 0xF) == 0 || (ExtensionFlags & 0xE) == 0 && DeviceObjectExtension->AttachedTo )
   {
-    v9 = *(void **)(v5 + 48);
-    if ( v9 )
+    AttachedTo = DeviceObjectExtension->AttachedTo;
+    if ( AttachedTo )
     {
-      v6 = v9;
-      ObfReferenceObjectWithTag(v9, a2);
+      v6 = AttachedTo;
+      ObfReferenceObjectWithTag(AttachedTo, a2);
     }
   }
   KeReleaseQueuedSpinLock(0xAuLL, v4);

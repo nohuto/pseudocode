@@ -14,7 +14,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CAppInstanceFolder_CreateInstance(struct _GUID *a1, void **a2)
+__int64 __fastcall CAppInstanceFolder_CreateInstance(const struct _GUID *a1, void **a2)
 {
   void *v4; // rbx
   CAppInstanceFolder *v5; // rax
@@ -38,7 +38,7 @@ __int64 __fastcall CAppInstanceFolder_CreateInstance(struct _GUID *a1, void **a2
   if ( v4 )
   {
     *a2 = 0LL;
-    if ( InlineIsEqualGUID(a1, &GUID_00000000_0000_0000_c000_000000000046) )
+    if ( InlineIsEqualGUID((GUID *)a1, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *a2 = v4;
       (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 8LL))(v4);
@@ -48,11 +48,11 @@ __int64 __fastcall CAppInstanceFolder_CreateInstance(struct _GUID *a1, void **a2
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>::CanCastTo(
                     (__int64)v4,
-                    a1,
+                    (struct _GUID *)a1,
                     a2);
       if ( CanCastTo >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)*a2 + 8LL))(*a2);
       }
     }
   }

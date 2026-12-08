@@ -17,7 +17,7 @@
 char __fastcall lambda_1512901166db3f4f3570d462d137268a_::operator()(__int64 a1)
 {
   BadgeWindowController *v2; // rax
-  _DWORD *v3; // rax
+  tagRECT *v3; // rax
   int updated; // eax
   __int64 v5; // rcx
   __int64 v6; // rcx
@@ -31,10 +31,10 @@ char __fastcall lambda_1512901166db3f4f3570d462d137268a_::operator()(__int64 a1)
     LOBYTE(v2) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 24) + 40LL))(*(_QWORD *)(a1 + 24));
     if ( (_BYTE)v2 )
     {
-      v3 = (_DWORD *)(*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)(a1 + 24) + 88LL))(
-                       *(_QWORD *)(a1 + 24),
-                       v9);
-      LOBYTE(v2) = Geometry::operator==(v3, (_DWORD *)(a1 + 8));
+      v3 = (tagRECT *)(*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)(a1 + 24) + 88LL))(
+                        *(_QWORD *)(a1 + 24),
+                        v9);
+      LOBYTE(v2) = Geometry::operator==(v3, (RECT *)(a1 + 8));
       if ( (_BYTE)v2 )
       {
         LODWORD(v2) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 24) + 64LL))(*(_QWORD *)(a1 + 24));

@@ -24,7 +24,7 @@
 
 __int64 __fastcall EtwpEventWriteFull(
         __int64 a1,
-        __int64 a2,
+        EVENT_DESCRIPTOR *a2,
         __int64 a3,
         int a4,
         __int16 a5,
@@ -69,11 +69,11 @@ __int64 __fastcall EtwpEventWriteFull(
   memset(v34, 0, sizeof(v34));
   if ( a2 )
   {
-    DWORD2(v27) = *(_DWORD *)a2;
-    BYTE12(v27) = *(_BYTE *)(a2 + 4);
-    *(_WORD *)((char *)&v27 + 13) = *(_WORD *)(a2 + 5);
-    HIBYTE(v27) = *(_BYTE *)(a2 + 7);
-    *(_QWORD *)&v28 = *(_QWORD *)(a2 + 8);
+    DWORD2(v27) = *(_DWORD *)&a2->Id;
+    BYTE12(v27) = a2->Level;
+    *(_WORD *)((char *)&v27 + 13) = *(_WORD *)&a2->Opcode;
+    HIBYTE(v27) = HIBYTE(a2->Task);
+    *(_QWORD *)&v28 = a2->Keyword;
     v10 = ((unsigned int)a1 >> 1) & 7;
     v11 = qword_1801C42B0[v10];
     if ( (((unsigned int)a1 >> 4 < dword_1801962F8[v10] && v11 != 0) & (unsigned __int8)a1) == 0 )
@@ -93,7 +93,7 @@ __int64 __fastcall EtwpEventWriteFull(
        && ((unsigned __int64)v28 & *(_QWORD *)(v13 + 216)) == *(_QWORD *)(v13 + 216)) )
     {
       v16 = 1;
-      v14 = EtwpWriteToPrivateBuffers((_BYTE *)v13, (_OWORD *)a2, a5, WORD2(a3), 0, a6, a7, a8, a9, (__int64)&v33);
+      v14 = EtwpWriteToPrivateBuffers((_BYTE *)v13, a2, a5, WORD2(a3), 0, a6, a7, a8, a9, (__int64)&v33);
       if ( v14 )
       {
 LABEL_27:

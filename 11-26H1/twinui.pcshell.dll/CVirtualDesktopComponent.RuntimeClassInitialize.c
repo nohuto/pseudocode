@@ -168,7 +168,7 @@ __int64 __fastcall CVirtualDesktopComponent::RuntimeClassInitialize(CVirtualDesk
 LABEL_9:
     UniqueContext = SHTaskPoolGetUniqueContext(v5, v4);
     v70 = 0LL;
-    v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v70);
+    v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v70);
     Instance = CVirtualDesktopNotifications_CreateInstance(
                  UniqueContext,
                  (struct IVirtualDesktopLock *)*v2,

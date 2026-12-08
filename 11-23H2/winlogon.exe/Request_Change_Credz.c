@@ -26,7 +26,7 @@
 __int64 __fastcall Request_Change_Credz(struct _StateMachineCallContext *a1, int a2)
 {
   __int64 v3; // rdi
-  BOOL v4; // esi
+  _BOOL8 v4; // rsi
   BOOL v5; // ebx
   BOOL IsBoundToConsole; // eax
   int v7; // ecx
@@ -46,7 +46,7 @@ __int64 __fastcall Request_Change_Credz(struct _StateMachineCallContext *a1, int
   int v22; // [rsp+F8h] [rbp+20h] BYREF
 
   v3 = *((_QWORD *)a1 + 1);
-  v4 = 0;
+  LODWORD(v4) = 0;
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v14);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v13);
   v15 = 0LL;
@@ -103,11 +103,11 @@ __int64 __fastcall Request_Change_Credz(struct _StateMachineCallContext *a1, int
       goto LABEL_27;
     }
     if ( v9 != 1223
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_0a9ea5020cbc3085d27ae183b93e4148_Traceguids, v9);
+      WPP_SF_l(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_0a9ea5020cbc3085d27ae183b93e4148_Traceguids, v9);
     }
     v10 = WlStateMachineSetSignal(0x26u, 0LL);
     v4 = a2 != 0;

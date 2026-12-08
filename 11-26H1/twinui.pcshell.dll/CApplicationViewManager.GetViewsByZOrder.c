@@ -57,7 +57,7 @@ __int64 __fastcall CApplicationViewManager::GetViewsByZOrder(RTL_SRWLOCK *this, 
     AcquireSRWLockShared(this + 49);
     LODWORD(v16) = 0;
     v8 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-           v14,
+           (HSTRING_HEADER *)v14,
            (__int64)&v16,
            (__int64)&this[-17],
            (__int64)&v17);

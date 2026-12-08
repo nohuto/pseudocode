@@ -46,7 +46,7 @@ __int64 __fastcall IopFilterResourceRequirementsCall(struct _DEVICE_OBJECT *a1, 
     v7->UserIosb = (PIO_STATUS_BLOCK)&v11;
     v7->UserEvent = &Event;
     v7->Tail.Overlay.Thread = KeGetCurrentThread();
-    IopQueueThreadIrp((__int64)v7);
+    IopQueueThreadIrp(v7);
     CurrentStackLocation = v7->Tail.Overlay.CurrentStackLocation;
     *(_WORD *)&CurrentStackLocation[-1].MajorFunction = 3355;
     CurrentStackLocation[-1].Parameters.WMI.ProviderId = a2;

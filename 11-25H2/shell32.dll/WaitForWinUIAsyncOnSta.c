@@ -134,7 +134,7 @@ __int64 __fastcall WaitForWinUIAsyncOnSta(__int64 (__fastcall ****a1)(_QWORD, __
       v23 = wil::details::in1diag3::Return_CaughtException(
               retaddr,
               (void *)0x8B,
-              (unsigned int)"shell\\shell32\\autoplay.cpp",
+              (__int64)"shell\\shell32\\autoplay.cpp",
               v16);
       __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
         &v24,

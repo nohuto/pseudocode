@@ -247,7 +247,7 @@ LABEL_30:
             }
           }
           *((_DWORD *)this + 8) = v5;
-          SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
           FixedImageList = (**(__int64 (__fastcall ***)(_QWORD, GUID *, char *))v28[0])(
                              v28[0],
                              &GUID_192b9d83_50fc_457b_90a0_2b82a8b5dae1,
@@ -275,7 +275,7 @@ LABEL_48:
 LABEL_17:
   for ( k = 0LL; k != 8; ++k )
   {
-    SafeRelease<IUpdatableItemSet>(&v28[k]);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v28[k]);
   }
   if ( v24 )
   {

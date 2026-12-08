@@ -151,7 +151,7 @@ __int64 __fastcall DXGADAPTER::Initialize(DXGADAPTER *this, PDEVICE_OBJECT Devic
   char v102; // r8
   unsigned int v103; // ecx
   unsigned int v104; // edx
-  unsigned int v105; // edi
+  _BOOL8 v105; // rdi
   DXGGLOBAL *v106; // rax
   int v107; // eax
   __int64 v108; // r8
@@ -323,7 +323,7 @@ LABEL_8:
   else
   {
     AdapterInfo = DpiGetAdapterInfo(
-                    (__int64)DeviceObject,
+                    DeviceObject,
                     (__int64)this + 1568,
                     (_QWORD *)this + 35,
                     (DXGADAPTER *)((char *)this + 2104));

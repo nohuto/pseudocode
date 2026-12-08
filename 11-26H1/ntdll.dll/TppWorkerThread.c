@@ -232,7 +232,7 @@ LABEL_8:
   if ( *(_DWORD *)(a1 + 424) != ActiveProcessorCount )
   {
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-    TppAdjustRunningThreadGoalWithLock(a1);
+    TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
   }
   for ( i = 0; ; ++i )
@@ -322,7 +322,7 @@ LABEL_25:
       if ( *v67 != v18 )
       {
         RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-        TppAdjustRunningThreadGoalWithLock(a1);
+        TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
         RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
       }
       if ( (unsigned __int8)TppPrepareDirectParams((__int64)&v74, (__int64)v16, v58, v15, a1, &v49) )
@@ -537,7 +537,7 @@ LABEL_42:
           if ( *v67 != v26 )
           {
             RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-            TppAdjustRunningThreadGoalWithLock(a1);
+            TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
             RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
           }
           v65 = 0LL;

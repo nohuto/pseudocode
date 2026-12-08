@@ -92,7 +92,7 @@ __int64 __fastcall EtwpQueueApc(
             }
             else
             {
-              inserted = KeInsertQueueApc(v20, a7, a8, 0LL);
+              inserted = KeInsertQueueApc(v20, a7, a8);
             }
             if ( *(_DWORD *)(*(_QWORD *)SystemArgument1 + 320LL) )
             {

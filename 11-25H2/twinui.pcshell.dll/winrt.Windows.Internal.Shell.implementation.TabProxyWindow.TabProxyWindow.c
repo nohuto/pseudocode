@@ -84,7 +84,7 @@ winrt::Windows::Internal::Shell::implementation::TabProxyWindow *__fastcall winr
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *(_QWORD *)v12 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabView,winrt::Windows::Internal::UI::Shell::WindowTabViewPropertyChangedEventArgs>,_lambda_183baf27b090b4cfecd741efea205505_>::`vftable';
   a5 = (const struct winrt::Windows::Internal::UI::Shell::WindowTabDataModel *)v12;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 18, (__int64 *)&a5);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 18, (__int64 *)&a5);
   if ( a5 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&a5);

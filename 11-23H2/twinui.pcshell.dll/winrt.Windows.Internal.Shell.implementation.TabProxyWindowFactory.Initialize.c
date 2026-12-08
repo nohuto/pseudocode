@@ -194,12 +194,12 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
   if ( this )
   {
     v30 = this;
-    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v30);
+    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v30);
   }
   Thread = (wil::details *)CreateThread(
                              0LL,
                              0LL,
-                             lambda_e637c9f76490f66fe2e1ec9f853f38ce_::_lambda_invoker_cdecl_,
+                             (LPTHREAD_START_ROUTINE)lambda_e637c9f76490f66fe2e1ec9f853f38ce_::_lambda_invoker_cdecl_,
                              this,
                              0,
                              0LL);

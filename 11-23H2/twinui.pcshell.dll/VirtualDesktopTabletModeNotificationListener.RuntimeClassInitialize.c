@@ -26,6 +26,6 @@ __int64 __fastcall VirtualDesktopTabletModeNotificationListener::RuntimeClassIni
     *((_QWORD *)this + 2) = a2;
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v7);
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 3, (__int64)a3);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 3, (__int64)a3);
   return 0LL;
 }

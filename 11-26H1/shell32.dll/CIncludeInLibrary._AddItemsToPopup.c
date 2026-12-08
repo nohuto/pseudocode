@@ -93,7 +93,7 @@ __int64 __fastcall CIncludeInLibrary::_AddItemsToPopup(CIncludeInLibrary *this)
         }
         for ( j = 0LL; (unsigned int)j < (unsigned int)v14; j = (unsigned int)(j + 1) )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)v13 + j);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)v13 + j);
         }
         CoTaskMemFree(v13);
       }

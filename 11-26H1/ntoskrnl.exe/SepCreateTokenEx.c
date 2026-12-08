@@ -66,11 +66,11 @@ __int64 __fastcall SepCreateTokenEx(
         _DWORD *a23,
         char a24)
 {
-  unsigned int v26; // r15d
+  ULONG v26; // r15d
   __int64 result; // rax
   PSID Sid; // r14
-  unsigned int v29; // ebx
-  unsigned int v30; // esi
+  ULONG v29; // ebx
+  ULONG v30; // esi
   __int64 v31; // rax
   PSID_AND_ATTRIBUTES v32; // r14
   PSID v33; // rdi
@@ -102,7 +102,7 @@ __int64 __fastcall SepCreateTokenEx(
   void *v59; // rsi
   PVOID v60; // r13
   void *v61; // rcx
-  _QWORD *v62; // rbx
+  _ERESOURCE *v62; // rbx
   int v63; // edi
   ULONG v64; // edi
   unsigned __int8 *v65; // rax
@@ -110,7 +110,7 @@ __int64 __fastcall SepCreateTokenEx(
   unsigned int v67; // r12d
   int v68; // r14d
   int v69; // edi
-  __int64 v70; // rax
+  ULONG_PTR v70; // rax
   KSPIN_LOCK *v71; // rdi
   unsigned __int16 v72; // r14
   unsigned __int16 *v73; // rax
@@ -191,7 +191,7 @@ __int64 __fastcall SepCreateTokenEx(
   memset_0(v127, 0, sizeof(v127));
   v114 = 0LL;
   v99 = 0;
-  result = SeCaptureObjectAttributeSecurityDescriptorPresent((__int64)a4, a2, &v99);
+  result = SeCaptureObjectAttributeSecurityDescriptorPresent((POBJECT_ATTRIBUTES)a4, a2, &v99);
   if ( (int)result < 0 )
   {
     return result;
@@ -426,7 +426,7 @@ LABEL_37:
     }
   }
   v114 = _InterlockedIncrement64(&ExpLuid);
-  v62 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x68uLL, 'lTeS');
+  v62 = (_ERESOURCE *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x68uLL, 'lTeS');
   if ( !v62 )
   {
     ExFreePoolWithTag(v59, 0);
@@ -476,13 +476,13 @@ LABEL_73:
     {
       ExpTraceLogBadResourceAddress((__int64)v62, retaddr);
     }
-    memset_0(v62, 0, 0x68uLL);
+    memset_0(v62, 0, sizeof(_ERESOURCE));
     v70 = 0LL;
-    v62[1] = v62;
-    *v62 = v62;
-    v62[4] = 0LL;
-    v62[5] = 0LL;
-    v62[12] = 0LL;
+    v62->SystemResourcesList.Blink = &v62->SystemResourcesList;
+    v62->SystemResourcesList.Flink = &v62->SystemResourcesList;
+    v62->SharedWaiters = 0LL;
+    v62->ExclusiveWaiters = 0LL;
+    v62->SpinLock = 0LL;
     if ( (NtGlobalFlag & 0x2000) != 0 )
     {
       v71 = RtlpStackTraceDatabase;
@@ -512,8 +512,8 @@ LABEL_73:
       v70 = v72;
       v68 = (int)SidArea;
     }
-    v62[11] = v70;
-    *((_DWORD *)v62 + 21) = -1;
+    v62->CreatorBackTraceIndex = v70;
+    HIDWORD(v62->Reserved2) = -1;
     ExpAddResourceToSystemResourceList(v62);
     __incgsdword(0x9118u);
     if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )

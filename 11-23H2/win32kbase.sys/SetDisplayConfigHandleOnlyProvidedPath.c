@@ -40,7 +40,7 @@ __int64 __fastcall SetDisplayConfigHandleOnlyProvidedPath(
   for ( i = *((unsigned __int16 *)*a2 + 10); v11 < *((unsigned __int16 *)*a2 + 10); ++v11 )
   {
     v13 = (char *)v9 + 296 * v11;
-    if ( operator==((_DWORD *)v13 + 18, (_DWORD *)a1 + 4)
+    if ( operator==((struct _LUID *)v13 + 9, (_DWORD *)a1 + 4)
       && *((_DWORD *)v13 + 20) == *((_DWORD *)a1 + 6)
       && *((_DWORD *)v13 + 21) == *((_DWORD *)a1 + 7) )
     {

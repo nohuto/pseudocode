@@ -166,7 +166,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::Dispatch(CReadingPaneHostUpda
                         SafeRelease<CRichPreviewThreadData>((CRichPreviewThreadData **)this + 22);
                       }
                     }
-                    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)value);
+                    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)value);
                   }
                 }
               }

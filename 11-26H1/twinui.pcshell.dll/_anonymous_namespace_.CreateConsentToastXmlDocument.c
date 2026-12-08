@@ -25,26 +25,26 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
         const unsigned __int16 *a4)
 {
   int v8; // eax
-  void (__fastcall ***v9)(_QWORD, void *, __int64 **); // rcx
-  void (__fastcall ***v10)(_QWORD, void *, __int64 **); // rcx
+  void (__fastcall ***v9)(_QWORD, void *, struct IUnknown *); // rcx
+  void (__fastcall ***v10)(_QWORD, void *, struct IUnknown *); // rcx
   __int64 v11; // rcx
   __int64 *v12; // rcx
   __int64 v13; // rcx
   __int64 *v14; // rcx
-  __int64 *v16; // [rsp+38h] [rbp-89h] BYREF
-  __int64 *v17; // [rsp+40h] [rbp-81h] BYREF
+  struct IUnknown v16; // [rsp+38h] [rbp-89h] BYREF
+  struct IUnknown v17; // [rsp+40h] [rbp-81h] BYREF
   __int64 *v18; // [rsp+48h] [rbp-79h] BYREF
-  __int64 *v19; // [rsp+50h] [rbp-71h] BYREF
-  void (__fastcall ***v20)(__int64 *, void *, __int64 **); // [rsp+58h] [rbp-69h] BYREF
-  void (__fastcall ***v21)(__int64 *, void *, __int64 **); // [rsp+60h] [rbp-61h] BYREF
-  __int64 (__fastcall *v22)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+68h] [rbp-59h] BYREF
-  void (__fastcall ***v23)(__int64 *, void *, __int64 **); // [rsp+70h] [rbp-51h] BYREF
+  struct IUnknown v19; // [rsp+50h] [rbp-71h] BYREF
+  void (__fastcall ***v20)(__int64 *, void *, struct IUnknown *); // [rsp+58h] [rbp-69h] BYREF
+  void (__fastcall ***v21)(__int64 *, void *, struct IUnknown *); // [rsp+60h] [rbp-61h] BYREF
+  struct IUnknown *(__fastcall *v22)(struct IUnknown *, __int64 *); // [rsp+68h] [rbp-59h] BYREF
+  void (__fastcall ***v23)(__int64 *, void *, struct IUnknown *); // [rsp+70h] [rbp-51h] BYREF
   int v24; // [rsp+78h] [rbp-49h]
   __int64 *v25; // [rsp+80h] [rbp-41h] BYREF
   __int64 v26[4]; // [rsp+88h] [rbp-39h] BYREF
   __int64 v27[4]; // [rsp+A8h] [rbp-19h] BYREF
   __int64 v28[5]; // [rsp+C8h] [rbp+7h] BYREF
-  __int64 *lpVtbl; // [rsp+F0h] [rbp+2Fh] BYREF
+  struct IUnknown v29; // [rsp+F0h] [rbp+2Fh] BYREF
   struct IUnknown v30; // [rsp+F8h] [rbp+37h] BYREF
 
   v28[4] = (__int64)a1;
@@ -72,7 +72,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   v24 = v8 | 1;
   winrt::param::hstring::hstring((winrt::param::hstring *)v28, L"toast");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v21,
     v28);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"systemDialog");
@@ -83,12 +83,12 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
     v26);
   winrt::param::hstring::hstring((winrt::param::hstring *)v27, L"visual");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v22,
     v27);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"binding");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v20,
     v26);
   winrt::param::hstring::hstring((winrt::param::hstring *)v27, L"ToastGeneric");
@@ -99,7 +99,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
     v27);
   winrt::param::hstring::hstring((winrt::param::hstring *)v27, L"image");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v23,
     v27);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"appLogoOverride");
@@ -116,185 +116,185 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
     v26);
   if ( v23 )
   {
-    lpVtbl = 0LL;
-    (**v23)((__int64 *)v23, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &lpVtbl);
-    v19 = lpVtbl;
+    v29.lpVtbl = 0LL;
+    (**v23)((__int64 *)v23, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v29);
+    v19.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v19 = 0LL;
+    v19.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v20,
-    &lpVtbl,
+    &v29,
     &v19);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v19);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"text");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v19,
     v26);
   winrt::param::hstring::hstring((winrt::param::hstring *)v27, L"header");
   winrt::param::hstring::hstring((winrt::param::hstring *)v28, L"hint-style");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlElement<winrt::Windows::Data::Xml::Dom::IXmlElement>::SetAttribute(
-    &v19,
+    (__int64 **)&v19,
     v28,
     v27);
   winrt::param::hstring::hstring((winrt::param::hstring *)v27, a2);
-  v9 = (void (__fastcall ***)(_QWORD, void *, __int64 **))*winrt::impl::consume_Windows_Gaming_Input_IRawGameControllerStatics<winrt::Windows::Gaming::Input::IRawGameControllerStatics>::FromGameController(
-                                                             (__int64 *)a1,
-                                                             &v30,
-                                                             v27);
+  v9 = (void (__fastcall ***)(_QWORD, void *, struct IUnknown *))*winrt::impl::consume_Windows_Gaming_Input_IRawGameControllerStatics<winrt::Windows::Gaming::Input::IRawGameControllerStatics>::FromGameController(
+                                                                    a1,
+                                                                    &v30,
+                                                                    v27);
   if ( v9 )
   {
-    lpVtbl = 0LL;
-    (**v9)(v9, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &lpVtbl);
-    v17 = lpVtbl;
+    v29.lpVtbl = 0LL;
+    (**v9)(v9, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v29);
+    v17.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v17 = 0LL;
+    v17.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
-    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v19,
-    &lpVtbl,
+    &v19,
+    &v29,
     &v17);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
-  if ( v19 )
+  if ( v19.lpVtbl )
   {
-    lpVtbl = 0LL;
-    (*(void (__fastcall **)(__int64 *, void *, __int64 **))*v19)(
-      v19,
+    v29.lpVtbl = 0LL;
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, struct IUnknown *))v19.lpVtbl->QueryInterface)(
+      v19.lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
-      &lpVtbl);
-    v17 = lpVtbl;
+      &v29);
+    v17.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v17 = 0LL;
+    v17.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v20,
-    &lpVtbl,
+    &v29,
     &v17);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
   winrt::param::hstring::hstring((winrt::param::hstring *)v27, L"text");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v17,
     v27);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"body");
   winrt::param::hstring::hstring((winrt::param::hstring *)v28, L"hint-style");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlElement<winrt::Windows::Data::Xml::Dom::IXmlElement>::SetAttribute(
-    &v17,
+    (__int64 **)&v17,
     v28,
     v26);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, a3);
-  v10 = (void (__fastcall ***)(_QWORD, void *, __int64 **))*winrt::impl::consume_Windows_Gaming_Input_IRawGameControllerStatics<winrt::Windows::Gaming::Input::IRawGameControllerStatics>::FromGameController(
-                                                              (__int64 *)a1,
-                                                              &v30,
-                                                              v26);
+  v10 = (void (__fastcall ***)(_QWORD, void *, struct IUnknown *))*winrt::impl::consume_Windows_Gaming_Input_IRawGameControllerStatics<winrt::Windows::Gaming::Input::IRawGameControllerStatics>::FromGameController(
+                                                                     a1,
+                                                                     &v30,
+                                                                     v26);
   if ( v10 )
   {
-    lpVtbl = 0LL;
-    (**v10)(v10, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &lpVtbl);
-    v16 = lpVtbl;
+    v29.lpVtbl = 0LL;
+    (**v10)(v10, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v29);
+    v16.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v16 = 0LL;
+    v16.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
-    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v17,
-    &lpVtbl,
+    &v17,
+    &v29,
     &v16);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
-  if ( v17 )
+  if ( v17.lpVtbl )
   {
-    lpVtbl = 0LL;
-    (*(void (__fastcall **)(__int64 *, void *, __int64 **))*v17)(
-      v17,
+    v29.lpVtbl = 0LL;
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, struct IUnknown *))v17.lpVtbl->QueryInterface)(
+      v17.lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
-      &lpVtbl);
-    v16 = lpVtbl;
+      &v29);
+    v16.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v16 = 0LL;
+    v16.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v20,
-    &lpVtbl,
+    &v29,
     &v16);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   if ( v20 )
   {
-    lpVtbl = 0LL;
-    (**v20)((__int64 *)v20, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &lpVtbl);
-    v16 = lpVtbl;
+    v29.lpVtbl = 0LL;
+    (**v20)((__int64 *)v20, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v29);
+    v16.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v16 = 0LL;
+    v16.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v22,
-    &lpVtbl,
+    &v29,
     &v16);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   if ( v22 )
   {
-    lpVtbl = 0LL;
-    (**(void (__fastcall ***)(__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *), void *, __int64 **))v22)(
+    v29.lpVtbl = 0LL;
+    (**(void (__fastcall ***)(struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *), void *, struct IUnknown *))v22)(
       v22,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
-      &lpVtbl);
-    v16 = lpVtbl;
+      &v29);
+    v16.lpVtbl = v29.lpVtbl;
   }
   else
   {
-    v16 = 0LL;
+    v16.lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v21,
-    &lpVtbl,
+    &v29,
     &v16);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"actions");
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlDocument<winrt::Windows::Data::Xml::Dom::IXmlDocument>::CreateElement(
-    (__int64 *)a1,
+    a1,
     &v16,
     v26);
   v30.lpVtbl = a1->lpVtbl;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v30);
   v12 = *lambda_2b4736168c23780831e980beacfbaf99_::operator()(v11, &v18, (__int64 *)&v30, 0x38A5u, L"allow");
-  lpVtbl = 0LL;
+  v29.lpVtbl = 0LL;
   if ( v12 )
   {
-    (*(void (__fastcall **)(__int64 *, void *, __int64 **))*v12)(
+    (*(void (__fastcall **)(__int64 *, void *, struct IUnknown *))*v12)(
       v12,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
-      &lpVtbl);
+      &v29);
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
-    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v16,
+    &v16,
     &v25,
-    &lpVtbl);
+    &v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
-  lpVtbl = (__int64 *)a1->lpVtbl;
-  Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&lpVtbl);
-  v14 = *lambda_2b4736168c23780831e980beacfbaf99_::operator()(v13, &v25, (__int64 *)&lpVtbl, 0x38A6u, L"deny");
+  v29.lpVtbl = a1->lpVtbl;
+  Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v29);
+  v14 = *lambda_2b4736168c23780831e980beacfbaf99_::operator()(v13, &v25, (__int64 *)&v29, 0x38A6u, L"deny");
   v30.lpVtbl = 0LL;
   if ( v14 )
   {
@@ -304,37 +304,37 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
       &v30);
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
-    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v16,
+    &v16,
     &v18,
     &v30);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
-  lpVtbl = 0LL;
-  if ( v16 )
+  v29.lpVtbl = 0LL;
+  if ( v16.lpVtbl )
   {
-    (*(void (__fastcall **)(__int64 *, void *, __int64 **))*v16)(
-      v16,
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, struct IUnknown *))v16.lpVtbl->QueryInterface)(
+      v16.lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
-      &lpVtbl);
+      &v29);
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v21,
     &v18,
-    &lpVtbl);
+    &v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
-  lpVtbl = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
+  v29.lpVtbl = 0LL;
   if ( v21 )
   {
-    (**v21)((__int64 *)v21, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &lpVtbl);
+    (**v21)((__int64 *)v21, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v29);
   }
   winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
     a1,
     &v18,
-    &lpVtbl);
+    &v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v19);

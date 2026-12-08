@@ -16,7 +16,7 @@ __int64 __fastcall CPolicyConfig::IsProcessingModeSupportedOnHostConnector(
         struct _GUID *a3)
 {
   unsigned int v4; // ebx
-  GUID v6; // [rsp+20h] [rbp-30h] BYREF
+  struct _GUID v6; // [rsp+20h] [rbp-30h] BYREF
   __int128 v7; // [rsp+30h] [rbp-20h] BYREF
   __int64 v8; // [rsp+40h] [rbp-10h]
 

@@ -59,7 +59,7 @@ char __fastcall KeSetSchedulingGroupRankBias(__int64 a1, __int16 a2)
       v7 = a1 + 440LL * v5 + 128;
       if ( v6 )
       {
-        KiAcquirePrcbLocksForIsolationUnit(*((_QWORD *)&KiProcessorBlock + v5), 0, (unsigned __int64 *)&v20);
+        KiAcquirePrcbLocksForIsolationUnit(*((struct _KPRCB **)&KiProcessorBlock + v5), 0, (unsigned __int64 *)&v20);
       }
       v8 = (union _KISOLATION_UNIT_LOCK_HANDLE *)*(unsigned __int16 *)(v7 + 112);
       v9 = *(_DWORD *)(v7 + 124);

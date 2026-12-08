@@ -46,11 +46,11 @@ __int64 __fastcall WLGeneric_Start_Execute(struct _StateMachineCallContext *a1)
   v3 = 0;
   v18 = 0;
   v20 = 0LL;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
   }
   started = CGlobalStore::StartGlobalTraceLoggingActivity(*(RTL_SRWLOCK **)v2, 3);
   if ( started < 0 )
@@ -70,11 +70,11 @@ __int64 __fastcall WLGeneric_Start_Execute(struct _StateMachineCallContext *a1)
         (unsigned __int8)WinStationQueryInformationW(0LL, 0xFFFFFFFFLL, 8LL, (__int64)v6, v13, (__int64)&v18))
     && *v6 == 4 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
     }
     v3 = 19;
   }
@@ -86,12 +86,12 @@ __int64 __fastcall WLGeneric_Start_Execute(struct _StateMachineCallContext *a1)
     }
     if ( IsSessionPermitted )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         WPP_SF_D(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xCu,
           (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids,
           IsSessionPermitted);

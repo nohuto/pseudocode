@@ -6,7 +6,7 @@
  *     <none>
  */
 
-void __fastcall NtfsUpdateReadWriteDiskCounters(__int64 a1, __int64 a2, unsigned int a3)
+void __fastcall NtfsUpdateReadWriteDiskCounters(__int64 a1, PIRP a2, unsigned int a3)
 {
   char v3; // al
   ULONG v4; // r14d
@@ -16,7 +16,7 @@ void __fastcall NtfsUpdateReadWriteDiskCounters(__int64 a1, __int64 a2, unsigned
   _KTHREAD *v10; // rcx
   _KTHREAD *CurrentThread; // rcx
   _KPROCESS *ThreadProcess; // rax
-  _KTHREAD *v13; // rcx
+  _KTHREAD *Thread; // rcx
   BOOLEAN IsSystemThread; // al
 
   v3 = *(_BYTE *)(a1 + 32);
@@ -40,14 +40,14 @@ void __fastcall NtfsUpdateReadWriteDiskCounters(__int64 a1, __int64 a2, unsigned
       }
       goto LABEL_11;
     }
-    v13 = *(_KTHREAD **)(a2 + 152);
-    if ( !v13 || IoIsSystemThread(v13) )
+    Thread = a2->Tail.Overlay.Thread;
+    if ( !Thread || IoIsSystemThread(Thread) )
     {
 LABEL_11:
       CurrentThread = KeGetCurrentThread();
       goto LABEL_5;
     }
-    CurrentThread = *(_KTHREAD **)(a2 + 152);
+    CurrentThread = a2->Tail.Overlay.Thread;
 LABEL_5:
     if ( CurrentThread )
     {
@@ -56,12 +56,12 @@ LABEL_5:
     }
     return;
   }
-  v10 = *(_KTHREAD **)(a2 + 152);
+  v10 = a2->Tail.Overlay.Thread;
   v4 = 1;
   v6 = a3;
   if ( v10 && !IoIsSystemThread(v10) )
   {
-    CurrentThread = *(_KTHREAD **)(a2 + 152);
+    CurrentThread = a2->Tail.Overlay.Thread;
     goto LABEL_5;
   }
   IsSystemThread = IoIsSystemThread(KeGetCurrentThread());

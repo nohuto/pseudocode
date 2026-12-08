@@ -44,7 +44,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::SetPreferredMinSize(
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          v16 + 1,
          (__int64)a2,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v7 = v9;
   if ( v9 < 0 )
   {

@@ -46,6 +46,8 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
   _OBJECT_NAME_INFORMATION *v3; // rdi
   PIO_TIMER Timer; // rdi
   KIRQL v6; // al
+  __int64 v7; // r8
+  SIZE_T v8; // r9
   _OBJECT_NAME_INFORMATION *Pool2; // rax
   const void *retaddr; // [rsp+28h] [rbp+0h]
   ULONG ReturnLength; // [rsp+30h] [rbp+8h] BYREF
@@ -82,7 +84,7 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
   Timer = DeviceObject->Timer;
   if ( Timer )
   {
-    IopRemoveTimerFromTimerList((__int64)DeviceObject->Timer);
+    IopRemoveTimerFromTimerList(DeviceObject->Timer);
     ExFreePoolWithTag(Timer, 0);
   }
   if ( (DeviceObject->Flags & 0x40) != 0 )
@@ -90,7 +92,7 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
     ObMakeTemporaryObject(DeviceObject);
   }
   PoRunDownDeviceObject(DeviceObject);
-  PnpFreeInterruptInformation((__int64)DeviceObject);
+  PnpFreeInterruptInformation(DeviceObject);
   v6 = KeAcquireQueuedSpinLock(0xAuLL);
   DeviceObject->DeviceObjectExtension->ExtensionFlags |= 2u;
   if ( DeviceObject->ReferenceCount )
@@ -99,6 +101,7 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
   }
   else
   {
-    IopCompleteUnloadOrDelete(DeviceObject);
+    LOBYTE(v7) = v6;
+    IopCompleteUnloadOrDelete(DeviceObject, 0, v7, v8);
   }
 }

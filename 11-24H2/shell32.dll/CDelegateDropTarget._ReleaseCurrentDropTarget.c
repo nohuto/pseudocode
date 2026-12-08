@@ -10,10 +10,10 @@
 
 void __fastcall CDelegateDropTarget::_ReleaseCurrentDropTarget(CDelegateDropTarget *this)
 {
-  __int64 *v1; // rbx
+  IUnknown *v1; // rbx
   __int64 v2; // rcx
 
-  v1 = (__int64 *)((char *)this + 24);
+  v1 = (IUnknown *)((char *)this + 24);
   v2 = *((_QWORD *)this + 3);
   if ( v2 )
   {

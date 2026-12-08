@@ -28,7 +28,7 @@ __int64 __fastcall CHolographicInteropTexture::EnsureRenderBuffers(
   int Ptr; // edx
   unsigned int Ptr_high; // ecx
   char *v9; // rax
-  char *v10; // r14
+  void *v10; // r14
   unsigned int v11; // r14d
   struct D3D11_SUBRESOURCE_DATA *v12; // r8
   signed __int32 v13; // eax
@@ -93,11 +93,7 @@ LABEL_34:
     {
       *(_QWORD *)v9 = 1LL;
       v10 = v9 + 8;
-      `vector constructor iterator'(
-        v9 + 8,
-        96LL,
-        1LL,
-        (CDirtyRegionAnnotation *(__fastcall *)(CDirtyRegionAnnotation *))CHolographicInteropTexture::RenderBuffer::RenderBuffer);
+      `vector constructor iterator'(v9 + 8, 96LL, 1LL, CHolographicInteropTexture::RenderBuffer::RenderBuffer);
     }
     else
     {
@@ -126,12 +122,12 @@ LABEL_34:
         goto LABEL_27;
       }
       v15 = 96LL * v11;
-      v16 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, _QWORD, __int64))(*(_QWORD *)v27 + 104LL))(
+      v16 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, _QWORD, char *))(*(_QWORD *)v27 + 104LL))(
               v27,
               0LL,
               0x80000000LL,
               0LL,
-              (__int64)this[261].Ptr + v15 + 8);
+              (char *)this[261].Ptr + v15 + 8);
       v6 = v16;
       if ( v16 < 0 )
       {
@@ -158,7 +154,7 @@ LABEL_34:
       {
         v22 = -6;
       }
-      RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)a2, (__int64 *)v26, 1u, v19, v22, v20, v18);
+      RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)a2, v26, 1u, v19, v22, v20, v18);
       v6 = RenderTargetBitmap;
       if ( RenderTargetBitmap < 0 )
       {

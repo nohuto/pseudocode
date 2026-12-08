@@ -19,13 +19,13 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-void __fastcall KiAcquireProcessLockExclusive(__int64 a1, unsigned __int8 *a2)
+void __fastcall KiAcquireProcessLockExclusive(struct _KPROCESS *a1, unsigned __int8 *a2)
 {
   unsigned __int8 *v2; // rdi
   unsigned __int8 CurrentIrql; // bl
   bool v5; // zf
   unsigned int v6; // edi
-  int i; // edx
+  unsigned int i; // edx
 
   v2 = a2;
   CurrentIrql = KeGetCurrentIrql();
@@ -38,20 +38,20 @@ void __fastcall KiAcquireProcessLockExclusive(__int64 a1, unsigned __int8 *a2)
     LOBYTE(a2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)a2);
   }
-  v5 = (BYTE6(PerfGlobalGroupMask) & 0x21) == 0;
+  v5 = (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0;
   *v2 = CurrentIrql;
   if ( v5 || PopHibernateInProgress )
   {
     v6 = 0;
-    if ( _interlockedbittestandset((volatile signed __int32 *)(a1 + 64), 0x1Fu) )
+    if ( _interlockedbittestandset((volatile signed __int32 *)&a1->ProcessLock, 0x1Fu) )
     {
-      v6 = ExpWaitForSpinLockExclusiveAndAcquire((int *)(a1 + 64), 0xFFu);
+      v6 = ExpWaitForSpinLockExclusiveAndAcquire((int *)&a1->ProcessLock, 0xFFu);
     }
-    for ( i = *(_DWORD *)(a1 + 64); (i & 0xBFFFFFFF) != 0x80000000; i = *(_DWORD *)(a1 + 64) )
+    for ( i = a1->ProcessLock; (i & 0xBFFFFFFF) != 0x80000000; i = a1->ProcessLock )
     {
       if ( (i & 0x40000000) == 0 )
       {
-        _InterlockedOr((volatile signed __int32 *)(a1 + 64), 0x40000000u);
+        _InterlockedOr((volatile signed __int32 *)&a1->ProcessLock, 0x40000000u);
       }
       if ( (++v6 & HvlLongSpinCountMask) == 0
         && (HvlEnlightenments & 0x40) != 0
@@ -67,6 +67,6 @@ void __fastcall KiAcquireProcessLockExclusive(__int64 a1, unsigned __int8 *a2)
   }
   else
   {
-    ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented((int *)(a1 + 64), 0xFFu);
+    ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented((int *)&a1->ProcessLock, 0xFFu);
   }
 }

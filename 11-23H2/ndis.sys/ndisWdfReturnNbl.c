@@ -22,7 +22,7 @@ void __fastcall ndisWdfReturnNbl(struct _NDIS_MINIPORT_BLOCK *a1, struct _NET_BU
     {
       i = (struct _NET_BUFFER_LIST *)i->Link.Alignment;
     }
-    busy = ndisSetBusyAsync((__int64)a1, v4, 0x36u, (__int64)a2, 0);
+    busy = ndisSetBusyAsync(a1, v4, 0x36u, (__int64)a2, 0);
   }
   a1->DriverHandle->MiniportDriverCharacteristics.ReturnNetBufferListsHandler(a1->MiniportAdapterContext, a2, a3);
   if ( busy )

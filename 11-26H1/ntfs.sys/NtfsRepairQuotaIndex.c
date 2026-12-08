@@ -46,7 +46,7 @@ void __fastcall NtfsRepairQuotaIndex(__int64 a1)
     }
     NtfsRaiseStatusInternal(a1, -1073741662, 0, 0, 2756503LL);
   }
-  NtfsAcquireExclusiveVcb(a1, v2, 1);
+  NtfsAcquireExclusiveVcb((GUID *)a1, v2, 1);
   if ( (*(_DWORD *)(v2 + 4) & 0x8000823) != 1 )
   {
     if ( NtfsStatusDebugFlags )
@@ -175,7 +175,7 @@ LABEL_48:
         *v7 |= 0x400u;
         KeReleaseGuardedMutex(v10);
       }
-      NtfsAcquireExclusiveVcb(a1, v2, 1);
+      NtfsAcquireExclusiveVcb((GUID *)a1, v2, 1);
       KeAcquireGuardedMutex((PKGUARDED_MUTEX)(v2 + 4624));
       *v7 &= 0xFFFFF8FF;
       *v7 |= 0x1500u;

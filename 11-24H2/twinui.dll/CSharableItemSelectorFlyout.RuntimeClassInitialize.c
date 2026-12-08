@@ -23,8 +23,8 @@ __int64 __fastcall CSharableItemSelectorFlyout::RuntimeClassInitialize(
 
   *((_QWORD *)this + 3) = a2;
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 4,
-    (__int64)a3);
+    (RTL_SRWLOCK *)this + 4,
+    (struct IWICBitmapSource *)a3);
   if ( *((struct IShellTaskScheduler **)this + 5) != a4 )
   {
     v11 = a4;

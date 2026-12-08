@@ -13,7 +13,7 @@ __int64 __fastcall std::filesystem::_Dir_enum_impl::_Creator::_Creator(__int64 a
   DWORD v5; // eax
   __int64 v7; // [rsp+30h] [rbp+10h]
 
-  std::wstring::wstring(a1, a2);
+  std::wstring::wstring(a1, (_RTL_CRITICAL_SECTION *)a2);
   *(_QWORD *)(a1 + 32) = -1LL;
   v5 = std::filesystem::_Dir_enum_impl::_Open_dir(
          (std::filesystem *)a1,

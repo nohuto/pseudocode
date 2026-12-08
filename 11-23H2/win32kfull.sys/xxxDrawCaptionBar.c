@@ -113,7 +113,7 @@ char __fastcall xxxDrawCaptionBar(const struct tagWND *a1, Gre::Base *a2, __int1
       return ThreadWin32Thread;
     }
   }
-  GetRect(a1, (__int64)&qrc, 34);
+  GetRect(a1, &qrc, 34);
   if ( !gbDisableAlpha && ((unsigned int)gpdwCPUserPreferencesMask & 0x80000010) == 0x80000010 )
   {
     v7 = v3 & 1;

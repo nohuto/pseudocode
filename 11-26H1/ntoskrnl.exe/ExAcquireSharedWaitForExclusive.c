@@ -22,7 +22,7 @@
 
 BOOLEAN __stdcall ExAcquireSharedWaitForExclusive(PERESOURCE Resource, BOOLEAN Wait)
 {
-  LegacyAutoBoost *CurrentThread; // r14
+  struct _KTHREAD *CurrentThread; // r14
   int v5; // r15d
   unsigned int v6; // eax
   unsigned __int64 v7; // rax
@@ -50,14 +50,14 @@ BOOLEAN __stdcall ExAcquireSharedWaitForExclusive(PERESOURCE Resource, BOOLEAN W
   {
     KeBugCheckEx(0x1C6u, 0xEuLL, (ULONG_PTR)Resource, 0LL, 0LL);
   }
-  CurrentThread = (LegacyAutoBoost *)KeGetCurrentThread();
+  CurrentThread = KeGetCurrentThread();
   v5 = DWORD1(PerfGlobalGroupMask[0]) & 0x20000;
   __incgsdword(0x917Cu);
   KeAcquireInStackQueuedSpinLock(&Resource->SpinLock, &LockHandle);
   while ( Resource->ActiveEntries )
   {
     if ( (Resource->ReservedLowFlags & 0x80u) != 0
-      && (LegacyAutoBoost *)Resource->OwnerEntry.OwnerThread == CurrentThread )
+      && (struct _KTHREAD *)Resource->OwnerEntry.OwnerThread == CurrentThread )
     {
       v11 = Resource->OwnerEntry.TableSize & 7 | ((Resource->OwnerEntry.TableSize & 0xFFFFFFF8) + 8);
       Resource->OwnerEntry.TableSize = v11;
@@ -100,22 +100,22 @@ LABEL_26:
         {
           PerfLogExecutiveResourceWait(0x10044u, (__int64)Resource, 0);
         }
-        ExpApplyPrewaitBoost((__int64)Resource);
+        ExpApplyPrewaitBoost(Resource);
         ExpWaitForResource(Resource, (__int64)v23, 0x10244u);
         if ( !v10 )
         {
           KeAcquireInStackQueuedSpinLock(&Resource->SpinLock, &LockHandle);
           do
           {
-            v18 = ExpFindCurrentThread((__int64)Resource, (__int64)CurrentThread, &LockHandle, 1, 1, 0);
+            v18 = ExpFindCurrentThread(Resource, (__int64)CurrentThread, &LockHandle, 1, 1, 0);
           }
           while ( !v18 );
           *(_QWORD *)v18 = CurrentThread;
           *(_DWORD *)(v18 + 8) = *(_DWORD *)(v18 + 8) & 7 | 8;
           KeReleaseInStackQueuedSpinLock(&LockHandle);
         }
-        ThreadResourceHint = ExpGetThreadResourceHint((__int64)CurrentThread);
-        ExpBoostIoAfterAcquire((__int64)Resource, CurrentThread, ThreadResourceHint);
+        ThreadResourceHint = ExpGetThreadResourceHint(CurrentThread);
+        ExpBoostIoAfterAcquire(Resource, (LegacyAutoBoost *)CurrentThread, ThreadResourceHint);
         __incgsdword(0x9184u);
         __incgsdword(0x9124u);
         if ( !v5 )
@@ -128,7 +128,7 @@ LABEL_18:
         PerfLogExecutiveResourceAcquire(v12, (__int64)Resource, v13, Resource->ContentionCount);
         return 1;
       }
-      EmptyEntry = ExpFindEmptyEntry((__int64)Resource, &LockHandle);
+      EmptyEntry = ExpFindEmptyEntry(Resource, &LockHandle);
       v10 = EmptyEntry;
       if ( EmptyEntry )
       {
@@ -139,8 +139,8 @@ LABEL_18:
     }
     else
     {
-      v6 = ExpGetThreadResourceHint((__int64)CurrentThread);
-      v7 = ExpFindCurrentThread((__int64)Resource, (__int64)CurrentThread, &LockHandle, 1, 1, v6);
+      v6 = ExpGetThreadResourceHint(CurrentThread);
+      v7 = ExpFindCurrentThread(Resource, (__int64)CurrentThread, &LockHandle, 1, 1, v6);
       if ( v7 )
       {
         if ( *(_QWORD *)v7 )
@@ -154,7 +154,7 @@ LABEL_18:
           *(_QWORD *)v7 = CurrentThread;
           v8 = 1;
           *(_DWORD *)(v7 + 8) = *(_DWORD *)(v7 + 8) & 7 | 8;
-          ExpTryAcquireResourceShared((__int64)Resource);
+          ExpTryAcquireResourceShared(Resource);
         }
         KeReleaseInStackQueuedSpinLock(&LockHandle);
         v15 = 37256;
@@ -176,7 +176,7 @@ LABEL_18:
       }
     }
   }
-  v20 = ExpTryAcquireResourceShared((__int64)Resource);
+  v20 = ExpTryAcquireResourceShared(Resource);
   Resource->OwnerEntry.OwnerThread = (ERESOURCE_THREAD)CurrentThread;
   v14 = v20;
   Resource->OwnerEntry.TableSize = Resource->OwnerEntry.TableSize & 7 | 8;

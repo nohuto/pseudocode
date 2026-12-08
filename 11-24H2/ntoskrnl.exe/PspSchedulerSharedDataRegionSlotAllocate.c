@@ -30,11 +30,11 @@ __int64 __fastcall PspSchedulerSharedDataRegionSlotAllocate(struct _KTHREAD *a1,
   unsigned __int64 v14; // r15
   unsigned __int64 v15; // r14
   __int64 v16; // rax
-  __int64 v17; // rcx
+  _KSWAPPABLE_PAGE *v17; // rcx
   __int64 LockedAddress; // rax
   struct _KTHREAD *v19; // rax
   char *v20; // r14
-  _DWORD *v21; // rax
+  __int64 v21; // rax
   _DWORD *v22; // r8
   PVOID BaseAddress; // [rsp+30h] [rbp-48h] BYREF
   ULONG_PTR RegionSize; // [rsp+98h] [rbp+20h] BYREF
@@ -96,10 +96,10 @@ __int64 __fastcall PspSchedulerSharedDataRegionSlotAllocate(struct _KTHREAD *a1,
         _interlockedbittestandset((volatile signed __int32 *)(a2 + 192), v15);
 LABEL_16:
         memset_0((void *)((v14 << 6) + *(_QWORD *)(a2 + 176)), 0, 0x40uLL);
-        v17 = a2 + 80 * v15;
+        v17 = (_KSWAPPABLE_PAGE *)(a2 + 80 * v15);
         a1->SchedulerSharedOffset = (v14 & 0x3F) << 6;
-        a1->SchedulerSharedSwappablePage = (_KSWAPPABLE_PAGE *)v17;
-        KeSwappablePageReference(v17);
+        a1->SchedulerSharedSwappablePage = v17;
+        KeSwappablePageReference((__int64)v17);
         LockedAddress = KeSwappablePageGetLockedAddress(&a1->SchedulerSharedSwappablePage->RegionStart);
         if ( LockedAddress )
         {
@@ -115,17 +115,17 @@ LABEL_16:
       v19 = KeGetCurrentThread();
       --v19->KernelApcDisable;
       v20 = (char *)KeAbPreAcquire(a2 + 200, 0LL);
-      v21 = v12;
+      v21 = (__int64)v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 200), 0LL) )
       {
         ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a2 + 200), v20, a2 + 200);
-        v21 = (_DWORD *)(a2 + 224);
+        v21 = a2 + 224;
       }
       v22 = v12;
       if ( v20 )
       {
         v20[10] = 1;
-        v22 = v21;
+        v22 = (_DWORD *)v21;
       }
       *(_BYTE *)(*(_QWORD *)(a2 + 216) + (v14 >> 3)) &= ~(1 << (v14 & 7));
       if ( *v12 > (unsigned int)v14 )

@@ -36,7 +36,7 @@ char __fastcall NtfsAreClustersDangling(__int64 a1, __int64 a2)
                   0LL,
                   &v11) < 0 )
       {
-        if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000LL) == 0)
+        if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
           && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x1000) != 0 )
         {
           v8 = (const EVENT_DESCRIPTOR *)&verfysup_c1251;
@@ -63,7 +63,7 @@ LABEL_21:
         return 1;
       }
     }
-    if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000LL) == 0)
+    if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x1000) != 0 )
     {
       McTemplateU0p_EtwWriteTransfer(v6, &verfysup_c1232, a2);

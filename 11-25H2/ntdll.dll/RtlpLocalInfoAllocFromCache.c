@@ -41,7 +41,7 @@ unsigned __int64 __fastcall RtlpLocalInfoAllocFromCache(__int64 a1, char a2)
   __int64 v22; // rcx
   int v23; // r14d
   signed __int64 v24; // rbx
-  _QWORD *v25; // r15
+  _SLIST_ENTRY *v25; // r15
   _SLIST_HEADER *v26; // rbp
   PSLIST_ENTRY v27; // rsi
   signed __int32 v28; // eax
@@ -186,7 +186,7 @@ LABEL_2:
       if ( v56 >= 0x40 )
       {
         v68 = (_QWORD *)(v58 + 8 * ((v56 - 1) >> 6));
-        v59 = (_QWORD *)(v58 + 8 * ((unsigned __int64)(unsigned int)(v8 >> 16) >> 6));
+        v59 = (_QWORD *)(v58 + 8 * ((unsigned __int64)(unsigned int)SHIWORD(v8) >> 6));
         do
         {
           if ( *v59 != -1LL )
@@ -199,7 +199,7 @@ LABEL_2:
             v59 = *(_QWORD **)(v51 + 40);
           }
         }
-        while ( v59 != (_QWORD *)(v58 + 8 * ((unsigned __int64)(unsigned int)(v8 >> 16) >> 6)) );
+        while ( v59 != (_QWORD *)(v58 + 8 * ((unsigned __int64)(unsigned int)SHIWORD(v8) >> 6)) );
         if ( v59 == v68 && (v56 & 0x3F) != 0 && (*(_QWORD *)(v51 + 32) & 0x3FuLL) < v54 )
         {
           LODWORD(v54) = v56 & 0x3F;
@@ -415,7 +415,7 @@ LABEL_183:
         v24 = (signed __int64)v27;
         if ( !v23 )
         {
-          v25 = &v27->Next;
+          v25 = v27;
         }
         ++v23;
 LABEL_177:

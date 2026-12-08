@@ -77,7 +77,7 @@ LABEL_6:
           v7 = -2147467259;
           goto LABEL_58;
         }
-        RemoveAvoidAsDefaultProperty((__int64)v21, v26, a3);
+        RemoveAvoidAsDefaultProperty(v21, v26, a3);
         v7 = (*(__int64 (__fastcall **)(LPVOID, _QWORD, __int64, struct IUnknown **))(*(_QWORD *)ppv + 24LL))(
                ppv,
                v26,
@@ -145,7 +145,7 @@ LABEL_6:
                     }
                     if ( !(unsigned int)IsNeverSetAsDefault((__int64)v17, v26, a3) )
                     {
-                      if ( (unsigned int)IsAvoidAsDefault((__int64)v17, v26, a3) )
+                      if ( (unsigned int)IsAvoidAsDefault(v17, v26, a3) )
                       {
                         v7 = SetEndpointLevels((__int64)v17, a3, 0LL);
                         if ( v7 < 0 )

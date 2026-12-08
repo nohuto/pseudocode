@@ -71,7 +71,7 @@ __int64 __fastcall AudioServerInitialize_Internal(
   IID *v44; // [rsp+88h] [rbp-49h] BYREF
   const struct tWAVEFORMATEX *v45; // [rsp+90h] [rbp-41h] BYREF
   unsigned __int16 *v46; // [rsp+98h] [rbp-39h] BYREF
-  IID v47; // [rsp+A0h] [rbp-31h]
+  GUID v47; // [rsp+A0h] [rbp-31h]
   GUID ActivityId; // [rsp+B0h] [rbp-21h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+47h]
   enum _AUDCLNT_SHAREMODE v50; // [rsp+130h] [rbp+5Fh] BYREF

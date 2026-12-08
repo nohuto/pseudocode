@@ -100,7 +100,7 @@ LABEL_5:
       if ( v5 )
       {
         v6 = (_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)(a1 + 32);
-        winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (__int64 *)(a1 + 32));
+        winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (struct MenuItem *)(a1 + 32));
         goto LABEL_28;
       }
       winrt::impl::consume_Windows_Management_Deployment_IPackageManager3<winrt::Windows::Management::Deployment::PackageManager>::FindPackageVolumes(
@@ -191,7 +191,7 @@ LABEL_9:
     if ( v11 )
     {
       *(_BYTE *)(a1 + 96) = 1;
-      winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (__int64 *)(a1 + 120));
+      winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (struct MenuItem *)(a1 + 120));
       _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)(a1 + 120));
       v7 = (__int64 *)(a1 + 104);
       break;

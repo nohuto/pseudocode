@@ -20,7 +20,7 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
   char v5; // al
   unsigned int v6; // edx
   unsigned __int8 v8; // di
-  __int64 v9; // rsi
+  __int64 *v9; // rsi
   struct _NDIS_MINIPORT_BLOCK *v10; // rcx
   __int64 v11; // r12
   int v12; // r13d
@@ -41,7 +41,7 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
   unsigned __int8 v28; // cl
   unsigned __int8 v29; // al
   unsigned __int64 v30; // r9
-  __int64 v31; // rax
+  __int64 *v31; // rax
   signed __int32 v32; // eax
   signed __int32 v33; // eax
   __int64 v34; // [rsp+30h] [rbp-68h]
@@ -58,7 +58,7 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
   v5 = a2;
   v6 = *((_DWORD *)a1 + 2);
   v8 = 1;
-  v9 = *((_QWORD *)a1 + 2);
+  v9 = (__int64 *)*((_QWORD *)a1 + 2);
   v10 = (struct _NDIS_MINIPORT_BLOCK *)*((_QWORD *)a1 + 5);
   v11 = 0LL;
   v12 = 0;
@@ -77,7 +77,7 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
     {
       if ( v5 && (v10->SendFlags & 2) == 0 )
       {
-        v15 = *(_QWORD **)(v9 + 8);
+        v15 = (_QWORD *)v9[1];
         v12 = 0;
         if ( v15 )
         {
@@ -104,9 +104,9 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
           while ( v15 );
           if ( v12 )
           {
-            v31 = *(_QWORD *)v9;
-            *(_QWORD *)v9 = 0LL;
-            *(_DWORD *)(v9 + 140) = v12;
+            v31 = (__int64 *)*v9;
+            *v9 = 0LL;
+            *((_DWORD *)v9 + 35) = v12;
             if ( v36 )
             {
               *v37 = v9;
@@ -115,7 +115,7 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
             {
               v36 = (struct _NET_BUFFER_LIST *)v9;
             }
-            v37 = (_QWORD *)v9;
+            v37 = v9;
             v9 = v31;
             goto LABEL_52;
           }
@@ -125,22 +125,22 @@ __int64 __fastcall ndisXlateSendNetBufferListsToPacketArray(struct _NDIS_NBLS_TO
         }
         v14 = v38;
       }
-      if ( (*(_DWORD *)(v9 + 136) & 0x10) != 0 && (*(_DWORD *)(v9 + 128) & 1) != 0 )
+      if ( (v9[17] & 0x10) != 0 && (v9[16] & 1) != 0 )
       {
         if ( (unsigned int)v11 >= v6 )
         {
           goto LABEL_13;
         }
-        v30 = *(_QWORD *)(v9 + 48);
+        v30 = v9[6];
         *(_QWORD *)(v2 + 8 * v11) = v30;
         v11 = (unsigned int)(v11 + 1);
         *(_DWORD *)(v30 + 36) |= 0x4000u;
         *(_QWORD *)(*(unsigned __int16 *)(v30 + 42) + v30 + 112) = v9;
-        *(_DWORD *)(v9 + 140) = 0;
-        v9 = *(_QWORD *)v9;
+        *((_DWORD *)v9 + 35) = 0;
+        v9 = (__int64 *)*v9;
         if ( v9 )
         {
-          v4 = *(struct _NET_BUFFER **)(v9 + 8);
+          v4 = (struct _NET_BUFFER *)v9[1];
           v41 = v4;
         }
         if ( *(int *)ndisNblTrackerMode >= 3 )
@@ -161,16 +161,16 @@ LABEL_52:
       }
       else
       {
-        Alignment = *(struct _NET_BUFFER **)(v9 + 8);
+        Alignment = (struct _NET_BUFFER *)v9[1];
         if ( v4 == Alignment )
         {
-          *(_DWORD *)(v9 + 96) = 0;
+          *((_DWORD *)v9 + 24) = 0;
           if ( Alignment )
           {
             v20 = 0;
             do
             {
-              *(_DWORD *)(v9 + 96) = ++v20;
+              *((_DWORD *)v9 + 24) = ++v20;
               Alignment = (struct _NET_BUFFER *)Alignment->Link.Alignment;
             }
             while ( Alignment );
@@ -189,7 +189,7 @@ LABEL_52:
             goto LABEL_13;
           }
           v22 = *v21;
-          ndisCopyNBLInfoToPacket(v9, (__int64)v22, 0);
+          ndisCopyNBLInfoToPacket((struct _NET_BUFFER_LIST *)v9, (__int64)v22, 0);
           v23 = v22->Private.Flags & 0xFFFFFFF0;
           v22->Private.Flags = v23;
           v22->Private.Flags = v23 | NdisGetNetBufferListProtocolId((PNET_BUFFER_LIST)v9);
@@ -207,7 +207,7 @@ LABEL_52:
             v25 = (__int64)v22 + 48 * (v24 - ndisPacketStackSize);
           }
           v2 = v34;
-          *(_QWORD *)v25 = *(_QWORD *)(v9 + 120);
+          *(_QWORD *)v25 = v9[15];
           v6 = v40;
           v14 |= (*((_DWORD *)a1 + 9) & 2) != 0;
           v38 = v14;
@@ -220,16 +220,16 @@ LABEL_52:
           NdisPacketFlags = v22->Private.NdisPacketFlags;
           v28 = NdisPacketFlags | 0x20;
           v29 = NdisPacketFlags & 0xDF;
-          if ( (*(_DWORD *)(v9 + 136) & 0x800) == 0 )
+          if ( (v9[17] & 0x800) == 0 )
           {
             v28 = v29;
           }
           v11 = (unsigned int)(v11 + 1);
           v22->Private.NdisPacketFlags = v28;
           *(_MDL **)((char *)&v22[1].Private.Head + v22->Private.NdisPacketOobOffset) = (_MDL *)j;
-          j->MiniportReserved[0] = (void *)v9;
+          j->MiniportReserved[0] = v9;
         }
-        if ( v12 || (*(_DWORD *)(v9 + 140) = 0, (v9 = *(_QWORD *)v9) == 0) )
+        if ( v12 || (*((_DWORD *)v9 + 35) = 0, (v9 = (__int64 *)*v9) == 0LL) )
         {
 LABEL_13:
           v3 = v36;
@@ -238,7 +238,7 @@ LABEL_13:
           v10 = v35;
           break;
         }
-        v4 = *(struct _NET_BUFFER **)(v9 + 8);
+        v4 = (struct _NET_BUFFER *)v9[1];
         v5 = a2;
         v10 = v35;
         v41 = v4;
@@ -264,18 +264,18 @@ LABEL_13:
     v8 = 0;
     if ( v9 )
     {
-      if ( j && j != *(struct _NET_BUFFER **)(v9 + 8) )
+      if ( j && j != (struct _NET_BUFFER *)v9[1] )
       {
         do
         {
-          v32 = _InterlockedExchangeAdd((volatile signed __int32 *)(v9 + 96), 0xFFFFFFFF);
+          v32 = _InterlockedExchangeAdd((volatile signed __int32 *)v9 + 24, 0xFFFFFFFF);
           j = (struct _NET_BUFFER *)j->Link.Alignment;
           v33 = v32 - 1;
         }
         while ( j );
         if ( !v33 )
         {
-          *((_QWORD *)a1 + 3) = *(_QWORD *)(v9 + 8);
+          *((_QWORD *)a1 + 3) = v9[1];
         }
       }
       NdisSetStatusInNblChain((struct _NET_BUFFER_LIST *)v9, -1073741670);

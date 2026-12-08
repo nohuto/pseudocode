@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDevicePickerExper
 {
   CDevicePickerExperienceManager *v4; // rax
   __int64 *v6; // rbx
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   _DWORD *v8; // rdx
   int CanCastTo; // esi
   CDevicePickerExperienceManager *v10; // [rsp+30h] [rbp+8h] BYREF
@@ -31,7 +31,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDevicePickerExper
   if ( v4 )
   {
     v6 = (__int64 *)CDevicePickerExperienceManager::CDevicePickerExperienceManager(v4);
-    Microsoft::WRL::ComPtr<IServiceProvider>::operator=(v6 + 8, *a2);
+    Microsoft::WRL::ComPtr<IServiceProvider>::operator=(v6 + 8, (struct IServiceProvider *)*a2);
     *a1 = 0LL;
     if ( InlineIsEqualGUID(&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, &GUID_00000000_0000_0000_c000_000000000046)
       || InlineIsEqualGUID(v7, v7) )

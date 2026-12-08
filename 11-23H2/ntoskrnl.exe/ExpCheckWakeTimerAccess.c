@@ -31,7 +31,7 @@ __int64 __fastcall ExpCheckWakeTimerAccess(char a1)
     1u,
     0,
     0LL,
-    &ExTimerObjectType->TypeInfo.GenericMapping.GenericRead,
+    &ExTimerObjectType->TypeInfo.GenericMapping,
     1,
     &v4,
     (int *)&v3);

@@ -518,7 +518,7 @@ LABEL_21:
     {
       goto LABEL_35;
     }
-    NtfsAcquireSharedFcb(a1, (__int64)v124, FsContext, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, (__int64)v124, FsContext, 0);
     goto LABEL_34;
   }
   if ( !v6 )
@@ -568,7 +568,7 @@ LABEL_35:
   {
     if ( *(int *)(FsContext2 + 4) >= 0 )
     {
-      v33 = TxfSetupTransactionContextFromCcb(a1, *(__int64 *)v122, 0, 0, 0LL);
+      v33 = TxfSetupTransactionContextFromCcb(a1, *(PFILE_OBJECT *)v122, 0, 0, 0LL);
       SfioReservation = v33;
       v115 = v33;
       if ( v33 )
@@ -755,7 +755,7 @@ LABEL_126:
       goto LABEL_100;
     case 46:
       v43 = a2;
-      SfioReservation = NtfsQueryLinksInfo(a1, (__int64)a2, (__int64)v37, (unsigned int *)&v136, FsContext2);
+      SfioReservation = NtfsQueryLinksInfo(a1, a2, (__int64)v37, (unsigned int *)&v136, FsContext2);
       v115 = SfioReservation;
       goto LABEL_101;
     case 54:

@@ -49,7 +49,7 @@ __int64 __fastcall PiDrvDbOverlayCopyKeys(
   __int64 v26; // rdx
   __int16 v27; // ax
   __int64 v28; // rax
-  HANDLE v29; // rdx
+  char *v29; // rdx
   int v30; // eax
   unsigned int v31; // r12d
   SIZE_T v32; // r14
@@ -288,7 +288,7 @@ LABEL_74:
         if ( v41 )
         {
 LABEL_47:
-          v29 = Handle;
+          v29 = (char *)Handle;
         }
         else
         {
@@ -297,14 +297,14 @@ LABEL_47:
           Handle = 0LL;
         }
         v30 = PiDrvDbOverlayCopyKeys(
-                (_DWORD)KeyHandle,
-                (_DWORD)Pool2,
-                (_DWORD)v44,
-                (_DWORD)Pool2,
+                (char *)KeyHandle,
+                (const WCHAR *)Pool2,
+                (__int64)v44,
+                (const WCHAR *)Pool2,
                 0,
                 (unsigned __int64)P & -(__int64)(v23 != 0),
                 v23,
-                (__int64)v29);
+                v29);
         v14 = v30;
         if ( v30 == -2147483603 )
         {

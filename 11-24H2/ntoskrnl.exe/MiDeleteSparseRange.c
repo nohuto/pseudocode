@@ -26,7 +26,7 @@ void __fastcall MiDeleteSparseRange(unsigned __int64 a1, unsigned int a2)
     PteAddress = MiGetPteAddress(a1);
     MiCaptureSparsePages(PteAddress, v4, (__int64 *)&v6);
     MiReleasePtes((__int64)&qword_140E376E8, PteAddress, a2);
-    if ( MiPageChainCount((__int64)&v6) )
+    if ( MiPageChainCount((_KPROCESS *)&v6) )
     {
       v5 = MiReturnPfnList((__int64)&v6);
       MiReturnSystemCharges((__int64)&MiSystemPartition, v5, v5, 8);

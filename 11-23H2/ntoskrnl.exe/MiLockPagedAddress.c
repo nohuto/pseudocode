@@ -27,26 +27,23 @@ __int64 __fastcall MiLockPagedAddress(ULONG_PTR BugCheckParameter1)
   ULONG_PTR v2; // rbp
   unsigned __int64 v3; // rbx
   unsigned __int64 v4; // r15
-  char *AnyMultiplexedVm; // rsi
+  _KPROCESS *AnyMultiplexedVm; // rsi
   unsigned __int8 v6; // r12
   unsigned int v7; // r14d
   __int64 v8; // rax
   __int64 v9; // rdi
   char v10; // al
-  __int64 v11; // rdx
-  int v13; // edi
-  __int64 v14; // rdx
-  __int64 v15; // rdx
-  int v16; // eax
-  ULONG_PTR v17; // rdi
-  int v18; // [rsp+70h] [rbp+8h] BYREF
-  __int64 v19; // [rsp+78h] [rbp+10h] BYREF
+  int v12; // edi
+  int v13; // eax
+  ULONG_PTR v14; // rdi
+  int v15; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v16; // [rsp+78h] [rbp+10h] BYREF
 
   v2 = ((BugCheckParameter1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v3 = 0LL;
   v4 = ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(2);
-  v6 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(2);
+  v6 = MiLockWorkingSetShared(AnyMultiplexedVm);
   v7 = 1;
   while ( 1 )
   {
@@ -54,46 +51,44 @@ __int64 __fastcall MiLockPagedAddress(ULONG_PTR BugCheckParameter1)
     {
       MiMakeSystemAddressValid(v2, 0LL, 0, v6, 4);
       v8 = MI_READ_PTE_LOCK_FREE(v2);
-      v19 = v8;
+      v16 = v8;
       if ( (v8 & 1) != 0 )
       {
         break;
       }
       MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v4);
-      LOBYTE(v15) = v6;
-      MiUnlockWorkingSetShared(AnyMultiplexedVm, v15);
-      v16 = MmAccessFault(0LL, BugCheckParameter1);
-      v17 = v16;
-      if ( v16 < 0 )
+      MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v6);
+      v13 = MmAccessFault(0LL, BugCheckParameter1, 0, 0LL);
+      v14 = v13;
+      if ( v13 < 0 )
       {
         MiFlushAllFilesystemPages(1LL);
-        KeBugCheckEx(0x7Au, 2uLL, v17, 0LL, BugCheckParameter1);
+        KeBugCheckEx(0x7Au, 2uLL, v14, 0LL, BugCheckParameter1);
       }
 LABEL_16:
-      MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+      MiLockWorkingSetShared(AnyMultiplexedVm);
     }
     if ( (v8 & 0x200) == 0 )
     {
       break;
     }
-    v13 = MiCopyOnWrite((__int64)(v2 << 25) >> 16, v2, 0xFFFFFFFFFFFFFFFFuLL, 0);
+    v12 = MiCopyOnWrite((__int64)(v2 << 25) >> 16, v2, 0xFFFFFFFFFFFFFFFFuLL, 0);
     MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v4);
-    if ( v13 < 0 )
+    if ( v12 < 0 )
     {
-      LOBYTE(v14) = v6;
-      MiUnlockWorkingSetShared(AnyMultiplexedVm, v14);
-      MiCopyOnWriteCheckConditions((__int64)AnyMultiplexedVm, v13);
+      MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v6);
+      MiCopyOnWriteCheckConditions((__int64)AnyMultiplexedVm, v12);
       goto LABEL_16;
     }
   }
-  v9 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v19) >> 12) & 0xFFFFFFFFFFLL)
+  v9 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v16) >> 12) & 0xFFFFFFFFFFLL)
      - 0x220000000000LL;
-  v18 = 0;
+  v15 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v18);
+      KeYieldProcessorEx(&v15);
     }
     while ( *(__int64 *)(v9 + 24) < 0 );
   }
@@ -123,7 +118,6 @@ LABEL_16:
     }
   }
   MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v4);
-  LOBYTE(v11) = v6;
-  MiUnlockWorkingSetShared(AnyMultiplexedVm, v11);
+  MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v6);
   return v7;
 }

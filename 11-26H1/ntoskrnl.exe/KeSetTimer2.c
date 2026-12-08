@@ -64,7 +64,7 @@
  *     RtlGetSystemTimePrecise
  */
 
-__int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, PEXT_SET_PARAMETERS a4, ...)
 {
   int v4; // r15d
   __int64 v6; // r12
@@ -80,15 +80,15 @@ __int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   char v18; // dl
   char v19; // si
   int v20; // r8d
-  volatile signed __int32 v21; // edx
+  signed __int32 v21; // edx
   signed __int32 v22; // eax
   signed __int32 v23; // edx
-  __int64 v25; // rax
+  __int64 NoWakeTolerance; // rax
   char v26; // al
   char v27; // r8
   char v28; // dl
   bool v29; // zf
-  signed __int64 v30; // r8
+  __int64 v30; // r8
   __int64 v31; // rax
   ULONGLONG SystemTimePrecise; // rax
   __int64 retaddr; // [rsp+68h] [rbp+0h]
@@ -152,15 +152,15 @@ __int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   v13 = v12;
   if ( a4 && *(_BYTE *)(a1 + 130) != 23 )
   {
-    v25 = *(_QWORD *)(a4 + 8);
-    if ( v25 == -1 )
+    NoWakeTolerance = a4->NoWakeTolerance;
+    if ( NoWakeTolerance == -1 )
     {
       v13 = -1LL;
     }
     else
     {
-      v13 = v25 + v12;
-      if ( v25 + v12 < v12 || v13 == -1 )
+      v13 = NoWakeTolerance + v12;
+      if ( NoWakeTolerance + v12 < v12 || v13 == -1 )
       {
         v13 = -2LL;
       }
@@ -176,7 +176,7 @@ __int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
     if ( KiAcquireTimer2CollectionLockIfInserted(a1) )
     {
       KiRemoveTimer2(a1);
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         _InterlockedAnd64((volatile signed __int64 *)&KiTimer2CollectionLock, 0LL);
       }
@@ -212,7 +212,7 @@ LABEL_20:
             v35 = 0;
             if ( v15 == 1 )
             {
-              if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+              if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
               {
                 if ( _interlockedbittestandset64((volatile signed __int32 *)&KiTimer2CollectionLock, 0LL) )
                 {
@@ -228,7 +228,7 @@ LABEL_20:
               LowPart = PerformanceCounter.LowPart;
             }
             v20 = v15;
-            if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+            if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
             {
               LOBYTE(v4) = v37;
               KiTraceSetTimer2(a1, v37, v20);
@@ -251,7 +251,7 @@ LABEL_20:
               }
               if ( v15 == 1 )
               {
-                if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+                if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
                 {
                   _InterlockedAnd64((volatile signed __int64 *)&KiTimer2CollectionLock, 0LL);
                 }
@@ -265,8 +265,8 @@ LABEL_20:
             if ( v19 )
             {
               KiHvEnlightenedGuestPriorityKick(
-                (__int64)KeGetCurrentPrcb(),
-                KiProcessorBlock[(unsigned int)KiClockTimerOwner],
+                KeGetCurrentPrcb(),
+                (struct _KPRCB *)KiProcessorBlock[(unsigned int)KiClockTimerOwner],
                 KiVpThreadSystemWorkPriority);
             }
             if ( KiForceIdleDisabled || KiForceIdleState != 4 )

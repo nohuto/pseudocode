@@ -33,18 +33,15 @@ __int64 __fastcall CCachedTexture::Update(CCachedTexture *this)
   FastRegion::Internal::CRgnData *v17; // rcx
   int v18; // eax
   unsigned int v19; // ebx
-  unsigned int v20; // [rsp+50h] [rbp-9h] BYREF
-  int v21; // [rsp+54h] [rbp-5h]
-  int v22; // [rsp+58h] [rbp-1h]
-  int v23; // [rsp+5Ch] [rbp+3h]
-  _BYTE v24[8]; // [rsp+60h] [rbp+7h] BYREF
-  unsigned __int64 v25; // [rsp+68h] [rbp+Fh]
-  int *v26; // [rsp+70h] [rbp+17h]
-  __int64 v27; // [rsp+78h] [rbp+1Fh]
-  int v28; // [rsp+80h] [rbp+27h]
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+50h] [rbp-9h] BYREF
+  _BYTE v21[8]; // [rsp+60h] [rbp+7h] BYREF
+  unsigned __int64 v22; // [rsp+68h] [rbp+Fh]
+  _DWORD *v23; // [rsp+70h] [rbp+17h]
+  __int64 v24; // [rsp+78h] [rbp+1Fh]
+  int v25; // [rsp+80h] [rbp+27h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
-  unsigned int v30; // [rsp+C8h] [rbp+6Fh] BYREF
-  int v31; // [rsp+D0h] [rbp+77h] BYREF
+  unsigned int v27; // [rsp+C8h] [rbp+6Fh] BYREF
+  int v28; // [rsp+D0h] [rbp+77h] BYREF
 
   if ( !CCachedTexture::TrackInvalidRegions(this) )
   {
@@ -72,25 +69,25 @@ __int64 __fastcall CCachedTexture::Update(CCachedTexture *this)
     }
   }
   v9 = *((_BYTE *)this + 160) == 0;
-  v31 = 0;
+  v28 = 0;
   v10 = v9 ? *((_QWORD *)this + 16) : *((_QWORD *)this + 17);
-  v11 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v10 + 120LL))(v10, &v31);
+  v11 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v10 + 120LL))(v10, &v28);
   v9 = *((_BYTE *)this + 160) == 0;
   v12 = v11;
-  v30 = 0;
+  v27 = 0;
   v13 = v9 ? *((_QWORD *)this + 17) : *((_QWORD *)this + 16);
-  v14 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v13 + 120LL))(v13, &v30);
-  FastRegion::CRegion::BeginIterator(v3, (__int64)v24);
-  while ( (unsigned __int64)v26 < v25 )
+  v14 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v13 + 120LL))(v13, &v27);
+  FastRegion::CRegion::BeginIterator(v3, (__int64)v21);
+  while ( (unsigned __int64)v23 < v22 )
   {
-    v15 = 2 * v28;
-    v21 = *v26;
-    v16 = *(_DWORD *)(v27 + 4 * v15);
-    v22 = *(_DWORD *)(v27 + 4 * v15 + 4);
-    v23 = v26[2];
-    v20 = v16;
-    CD3DDevice::CopySubresourceRegion((__int64)v5, v12, v31, (int *)&v20, v14, v30, v16, v21, 0);
-    FastRegion::Internal::CRgnData::StepIterator(v17, (struct FastRegion::CRegion::Iterator *)v24);
+    v15 = 2 * v25;
+    HIDWORD(v20.Ptr) = *v23;
+    v16 = *(_DWORD *)(v24 + 4 * v15);
+    v20.Size = *(_DWORD *)(v24 + 4 * v15 + 4);
+    v20.Reserved = v23[2];
+    LODWORD(v20.Ptr) = v16;
+    CD3DDevice::CopySubresourceRegion((__int64)v5, v12, v28, &v20, v14, v27, v16, SHIDWORD(v20.Ptr), 0);
+    FastRegion::Internal::CRgnData::StepIterator(v17, (struct FastRegion::CRegion::Iterator *)v21);
   }
   **v3 = 0;
   if ( *((_QWORD *)this + 15) )

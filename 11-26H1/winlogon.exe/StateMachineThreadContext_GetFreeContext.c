@@ -32,11 +32,11 @@ LABEL_2:
     if ( (unsigned int)++v6 >= 5 )
     {
       Sleep(0x64u);
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids);
       }
       goto LABEL_2;
     }

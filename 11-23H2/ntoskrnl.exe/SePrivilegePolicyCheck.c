@@ -9,7 +9,13 @@
  *     SepPrivilegeCheck
  */
 
-__int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall SePrivilegePolicyCheck(
+        _DWORD *a1,
+        _DWORD *a2,
+        struct _SECURITY_SUBJECT_CONTEXT *a3,
+        __int64 ClientToken,
+        __int64 a5,
+        char a6)
 {
   char v6; // r13
   unsigned int v7; // r15d
@@ -31,10 +37,10 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   v8 = 0;
   if ( a3 )
   {
-    a4 = *a3;
-    if ( !*a3 )
+    ClientToken = (__int64)a3->ClientToken;
+    if ( !a3->ClientToken )
     {
-      a4 = a3[2];
+      ClientToken = (__int64)a3->PrimaryToken;
     }
   }
   v12 = 1;
@@ -42,7 +48,7 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   {
     v23 = 0;
     v22 = (__int64)SeSecurityPrivilege;
-    if ( !SepPrivilegeCheck(a4, (__int64)&v22, 1u, 1, a6) )
+    if ( !SepPrivilegeCheck(ClientToken, (__int64)&v22, 1u, 1, a6) )
     {
       return 3221225569LL;
     }
@@ -57,7 +63,7 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   }
   v23 = 0;
   v22 = SeTakeOwnershipPrivilege;
-  if ( SepPrivilegeCheck(a4, (__int64)&v22, v12, v12, a6) )
+  if ( SepPrivilegeCheck(ClientToken, (__int64)&v22, v12, v12, a6) )
   {
     *a1 &= ~0x80000u;
     v8 += v16;
@@ -68,7 +74,7 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   }
   v23 = 0;
   v22 = SeRelabelPrivilege;
-  if ( SepPrivilegeCheck(a4, (__int64)&v22, v16, v16, a6) )
+  if ( SepPrivilegeCheck(ClientToken, (__int64)&v22, v16, v16, a6) )
   {
     *a1 &= ~0x80000u;
     v8 += v17;

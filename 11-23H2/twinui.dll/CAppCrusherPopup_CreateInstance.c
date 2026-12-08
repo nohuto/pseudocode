@@ -15,7 +15,7 @@ __int64 __fastcall CAppCrusherPopup_CreateInstance(
         unsigned int a3,
         __int64 a4,
         __int64 a5,
-        _QWORD *a6)
+        IUnknown *a6)
 {
   CAppCrusherPopup *v9; // rax
   CAppCrusherPopup *v10; // rbx
@@ -23,7 +23,7 @@ __int64 __fastcall CAppCrusherPopup_CreateInstance(
   CAppCrusherPopup *v12; // rbx
   int v13; // edi
 
-  *a6 = 0LL;
+  a6->lpVtbl = 0LL;
   v9 = (CAppCrusherPopup *)operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
   v10 = v9;
   if ( v9 && (memset_0(v9, 0, 0x58uLL), v11 = CAppCrusherPopup::CAppCrusherPopup(v10), (v12 = v11) != 0LL) )
@@ -36,7 +36,7 @@ __int64 __fastcall CAppCrusherPopup_CreateInstance(
             a4);
     if ( v13 >= 0 )
     {
-      v13 = (**(__int64 (__fastcall ***)(CAppCrusherPopup *, GUID *, _QWORD *))v12)(
+      v13 = (**(__int64 (__fastcall ***)(CAppCrusherPopup *, GUID *, IUnknown *))v12)(
               v12,
               &GUID_efb51c16_e408_473b_9f7f_ee0ffe8a9888,
               a6);

@@ -10,27 +10,29 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::ChainInterfaces<IServiceProviderWrapper,IServiceProvider,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IAudioProcessingObjectLoggingService,IAudioProcessingObjectRTQueueService>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
+        struct _GUID *a2,
         _QWORD *a3)
 {
   bool v4; // zf
   __int64 v5; // rax
 
-  if ( *a2 == 970609541 )
+  if ( a2->Data1 == 970609541 )
   {
-    if ( a2[1] != 1133279571 || a2[2] != 580283010 )
+    if ( *(_DWORD *)&a2->Data2 != 1133279571 || *(_DWORD *)a2->Data4 != 580283010 )
     {
       return 2147500034LL;
     }
-    v4 = a2[3] == -1196198878;
+    v4 = *(_DWORD *)&a2->Data4[4] == -1196198878;
   }
   else
   {
-    if ( *a2 != 1834041537 )
+    if ( a2->Data1 != 1834041537 )
     {
-      if ( *a2 == 1770979591 )
+      if ( a2->Data1 == 1770979591 )
       {
-        if ( a2[1] == 1191712581 && a2[2] == 1155048853 && a2[3] == 1697293944 )
+        if ( *(_DWORD *)&a2->Data2 == 1191712581
+          && *(_DWORD *)a2->Data4 == 1155048853
+          && *(_DWORD *)&a2->Data4[4] == 1697293944 )
         {
           v5 = a1 + 8;
 LABEL_16:
@@ -38,18 +40,21 @@ LABEL_16:
           return 0LL;
         }
       }
-      else if ( *a2 == -1395237329 && a2[1] == 1264031067 && a2[2] == 699187129 && a2[3] == -917325957 )
+      else if ( a2->Data1 == -1395237329
+             && *(_DWORD *)&a2->Data2 == 1264031067
+             && *(_DWORD *)a2->Data4 == 699187129
+             && *(_DWORD *)&a2->Data4[4] == -917325957 )
       {
         v5 = a1 + 16;
         goto LABEL_16;
       }
       return 2147500034LL;
     }
-    if ( a2[1] != 298742838 || a2[2] != -1442827136 )
+    if ( *(_DWORD *)&a2->Data2 != 298742838 || *(_DWORD *)a2->Data4 != -1442827136 )
     {
       return 2147500034LL;
     }
-    v4 = a2[3] == -100048896;
+    v4 = *(_DWORD *)&a2->Data4[4] == -100048896;
   }
   if ( !v4 )
   {

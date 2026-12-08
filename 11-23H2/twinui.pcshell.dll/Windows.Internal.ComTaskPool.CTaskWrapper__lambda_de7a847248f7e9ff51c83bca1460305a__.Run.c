@@ -14,7 +14,7 @@ __int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_de7a8472
         __int64 a1)
 {
   RTL_SRWLOCK *v1; // rdx
-  volatile int *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   RTL_SRWLOCK *v3; // rbx
   _QWORD v5[2]; // [rsp+20h] [rbp-10h] BYREF
   volatile signed __int32 *v6; // [rsp+50h] [rbp+20h] BYREF
@@ -23,7 +23,7 @@ __int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_de7a8472
   __int64 v9; // [rsp+68h] [rbp+38h] BYREF
 
   v1 = *(RTL_SRWLOCK **)(a1 + 16);
-  v2 = (volatile int *)&v1[2];
+  v2 = v1 + 2;
   v9 = *(_QWORD *)(a1 + 32);
   v8 = v1;
   v6 = 0LL;
@@ -39,7 +39,7 @@ __int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_de7a8472
     Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_992899f37bde9c4ccf5aeca340241f6d_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithVisibility *,Windows::Internal::Shell::Desktop::ViewManagerInterop::IVisibilityChangedEventArgs *>>(
       v5,
       v6,
-      (RTL_SRWLOCK *)v2);
+      v2);
   }
   return Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v6);
 }

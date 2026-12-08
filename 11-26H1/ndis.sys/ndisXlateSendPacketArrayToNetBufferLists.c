@@ -97,7 +97,7 @@ LABEL_9:
     v15->SourceHandle = *(void **)a1;
     p_Alignment = &v15->Link.Alignment;
     v15->NdisReserved[0] = *v10;
-    ndisCopyPacketInfoToNBL((__int64)*v10, (__int64)v15, 0);
+    ndisCopyPacketInfoToNBL((__int64)*v10, v15, 0);
     LOBYTE(v4->NetBufferListInfo[7]) = (*v10)->Private.Flags & 0xF;
     v4->NetBufferListInfo[5] = *(void **)((char *)&(*v10)[1].Private.PhysicalCount + (*v10)->Private.NdisPacketOobOffset);
     v15->Flags |= 0x10u;

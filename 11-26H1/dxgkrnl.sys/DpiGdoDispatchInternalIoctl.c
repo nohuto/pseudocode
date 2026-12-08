@@ -65,13 +65,13 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
   size_t Size; // [rsp+38h] [rbp-30h]
   _DWORD *v45; // [rsp+40h] [rbp-28h]
   _QWORD v46[4]; // [rsp+48h] [rbp-20h] BYREF
-  __int64 v47; // [rsp+B0h] [rbp+48h] BYREF
+  PDEVICE_OBJECT v47; // [rsp+B0h] [rbp+48h] BYREF
   PIRP Irp; // [rsp+B8h] [rbp+50h]
   enum _D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING v49; // [rsp+C0h] [rbp+58h] BYREF
   unsigned int v50; // [rsp+C8h] [rbp+60h] BYREF
 
   Irp = a2;
-  v47 = a1;
+  v47 = (PDEVICE_OBJECT)a1;
   v2 = *(_QWORD *)(a1 + 64);
   v5 = 0;
   CurrentIntegerVSyncFromClientVidPnSource = STATUS_NOT_SUPPORTED;
@@ -93,7 +93,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
       0x46u,
       0);
     v39 = DxgkPowerOnOffMonitor(
-            *(_QWORD *)(v13 + 24),
+            *(struct _DEVICE_OBJECT **)(v13 + 24),
             1u,
             (unsigned int *)&v47,
             (int *)Parameters,
@@ -153,7 +153,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
       {
         LODWORD(v47) = 0;
         v49 = D3DDDI_VSSLO_UNINITIALIZED;
-        CurrentIntegerVSyncFromClientVidPnSource = DpiAcquireCoreSyncAccessSafe(a1, 1);
+        CurrentIntegerVSyncFromClientVidPnSource = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 1);
         if ( CurrentIntegerVSyncFromClientVidPnSource >= 0 )
         {
           CurrentIntegerVSyncFromClientVidPnSource = DmmGetCurrentIntegerVSyncFromClientVidPnSource(
@@ -161,7 +161,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
                                                        *(_DWORD *)(v2 + 156),
                                                        (unsigned int *)&v47,
                                                        &v49);
-          DpiReleaseCoreSyncAccessSafe(a1, 1, v14);
+          DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 1, v14);
           if ( CurrentIntegerVSyncFromClientVidPnSource < 0 )
           {
             WdLogSingleEntry1(3LL, *(unsigned int *)(v2 + 156));
@@ -170,7 +170,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
           else
           {
             v15 = v49 == D3DDDI_VSSLO_PROGRESSIVE;
-            *UserBuffer = v47;
+            *UserBuffer = (_DWORD)v47;
             *((_BYTE *)UserBuffer + 4) = v15;
           }
         }

@@ -14,13 +14,17 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall CortanaDesktopExperienceView::RuntimeClassInitialize(__int64 a1, __int64 a2, __int64 a3, void **a4)
+__int64 __fastcall CortanaDesktopExperienceView::RuntimeClassInitialize(
+        __int64 a1,
+        struct IServiceProvider *a2,
+        __int64 a3,
+        void **a4)
 {
-  __int64 (__fastcall *v7)(__int64, GUID *, GUID *, __int64 *); // rbx
+  HRESULT (__cdecl *QueryService)(IServiceProvider *, const GUID *const, const IID *const, void **); // rbx
   int v8; // eax
   unsigned int v9; // ebx
   __int64 v10; // rdx
-  __int64 (__fastcall *v11)(__int64, GUID *, GUID *, __int64 *); // rbx
+  HRESULT (__cdecl *v11)(IServiceProvider *, const GUID *const, const IID *const, void **); // rbx
   int v12; // eax
   __int64 v13; // rdx
   int v14; // eax
@@ -38,9 +42,13 @@ __int64 __fastcall CortanaDesktopExperienceView::RuntimeClassInitialize(__int64 
   *(_DWORD *)(a1 + 212) = 1134559232;
   *(_DWORD *)(a1 + 216) = 1143209984;
   v16[0] = 0LL;
-  v7 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64 *))(*(_QWORD *)a2 + 24LL);
+  QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
-  v8 = v7(a2, &IID_IImmersiveWindowMessageService, &GUID_fc62ce95_8396_401a_b74f_88df0d75e112, v16);
+  v8 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
+         a2,
+         &IID_IImmersiveWindowMessageService,
+         &GUID_fc62ce95_8396_401a_b74f_88df0d75e112,
+         v16);
   v9 = v8;
   if ( v8 < 0 )
   {
@@ -76,9 +84,13 @@ LABEL_5:
     goto LABEL_5;
   }
   v19 = 0LL;
-  v11 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64 *))(*(_QWORD *)a2 + 24LL);
+  v11 = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
-  v12 = v11(a2, &IID_IImmersiveSessionIdleDetector, &GUID_a340ae45_86bf_4c9c_b6c8_6109ca1e2f29, &v19);
+  v12 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v11)(
+          a2,
+          &IID_IImmersiveSessionIdleDetector,
+          &GUID_a340ae45_86bf_4c9c_b6c8_6109ca1e2f29,
+          &v19);
   v9 = v12;
   if ( v12 >= 0 )
   {
@@ -100,7 +112,7 @@ LABEL_5:
           (const char *)(unsigned int)v14);
       }
       *(_BYTE *)(a1 + 246) = v18 != 0;
-      Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 120), a2);
+      Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 120), (__int64)a2);
       v12 = (***(__int64 (__fastcall ****)(_QWORD, __int64, _QWORD))(a1 + 104))(
               *(_QWORD *)(a1 + 104),
               (a1 + 72) & -(__int64)(a1 != 0),

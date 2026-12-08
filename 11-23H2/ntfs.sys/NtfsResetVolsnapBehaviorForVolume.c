@@ -71,7 +71,7 @@ LABEL_48:
     v8 = 1;
     if ( (unsigned int)NtfsDecodeFileObject(
                          a1,
-                         (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+                         a2->Tail.Overlay.CurrentStackLocation->FileObject,
                          (__int64)&v21,
                          &v18,
                          (__int64)&v17,
@@ -111,7 +111,7 @@ LABEL_48:
         {
           NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v9 + 72) + 176LL), 0);
         }
-        NtfsReleaseVcbCheckDelete((PVOID)a1);
+        NtfsReleaseVcbCheckDelete((_LIST_ENTRY *)a1, (_ERESOURCE *)v9);
         if ( NtfsStatusDebugFlags && v20 )
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v20, 0x126B0Eu);

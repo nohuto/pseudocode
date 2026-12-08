@@ -46,7 +46,7 @@ ULONG_PTR __fastcall MiHandleSpecialPurposeMemoryCachedFault(
   __int64 v22; // rcx
   __int64 v23; // rbx
   __int64 v25; // rbx
-  __int128 v26; // [rsp+20h] [rbp-38h] BYREF
+  LIST_ENTRY v26; // [rsp+20h] [rbp-38h] BYREF
   __int64 **v27; // [rsp+60h] [rbp+8h] BYREF
 
   v27 = 0LL;
@@ -76,9 +76,9 @@ ULONG_PTR __fastcall MiHandleSpecialPurposeMemoryCachedFault(
     v13 = (*(_DWORD *)(v6 + 56) >> 20) & 0x7F;
     v12 = 0LL;
   }
-  MiInitializePageColorBase(v12, v13, (__int64)&v26);
-  v14 = _InterlockedExchangeAdd((volatile signed __int32 *)v26, 1u);
-  v15 = HIDWORD(v26) | v14 & DWORD2(v26);
+  MiInitializePageColorBase(v12, v13, &v26);
+  v14 = _InterlockedExchangeAdd((volatile signed __int32 *)v26.Flink, 1u);
+  v15 = HIDWORD(v26.Blink) | v14 & (__int64)v26.Blink;
   v16 = 9;
   if ( (unsigned int)MiGetSystemRegionType(a2) != 12 )
   {
@@ -134,7 +134,7 @@ LABEL_26:
       MiLockNestedPageAtDpcInline(v25);
       MiReplaceTransitionPage(a4, v25, 6);
       *(_QWORD *)(a4 + 16) = ZeroPte;
-      MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(a4 + 16));
+      MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a4 + 16));
       MiReturnFreeZeroPage(a4);
       _InterlockedAnd64((volatile signed __int64 *)(a4 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       MiInsertPageInList(v25, 4);

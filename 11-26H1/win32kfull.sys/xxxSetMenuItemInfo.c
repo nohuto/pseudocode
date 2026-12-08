@@ -26,7 +26,7 @@ __int64 __fastcall xxxSetMenuItemInfo(__int64 **a1, unsigned int a2, int a3, __i
   unsigned int v14; // ebx
   __int64 v15; // rdx
   __int64 v16; // rdx
-  __int64 v18; // rcx
+  __int64 *v18; // rcx
   __int64 v19; // [rsp+30h] [rbp-30h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+38h] [rbp-28h] BYREF
   __int64 *v21; // [rsp+48h] [rbp-18h] BYREF
@@ -68,12 +68,12 @@ __int64 __fastcall xxxSetMenuItemInfo(__int64 **a1, unsigned int a2, int a3, __i
     {
       if ( (*(_DWORD *)(a4 + 8) & 0x2000) != 0 || (v14 = 0, (*(_DWORD *)(*(_QWORD *)(**a1 + 40) + 40LL) & 0x20) != 0) )
       {
-        v18 = (__int64)a1[2];
+        v18 = a1[2];
         if ( !v18 )
         {
-          v18 = **a1;
+          v18 = (__int64 *)**a1;
         }
-        MakeMenuRtoL(v18, v14);
+        MakeMenuRtoL((__int64)v18, v14);
       }
     }
     v15 = v23;

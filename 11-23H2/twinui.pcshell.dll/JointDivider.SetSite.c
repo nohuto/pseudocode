@@ -13,6 +13,6 @@ __int64 __fastcall JointDivider::SetSite(JointDivider *this, struct IUnknown *a2
     DestroyWindow(*((HWND *)this + 6));
     *((_QWORD *)this + 6) = 0LL;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 2, a2);
   return 0LL;
 }

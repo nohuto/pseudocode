@@ -34,7 +34,7 @@ __int64 *__fastcall PspGetNextJob(_QWORD *Object)
     }
     v4 = (__int64 *)*v4;
   }
-  PspUnlockJobListShared((__int64)CurrentThread);
+  PspUnlockJobListShared(CurrentThread);
   if ( Object )
   {
     ObfDereferenceObjectWithTag(Object, 'nEsP');

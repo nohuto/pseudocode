@@ -50,7 +50,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IVolumeControlHandler,Blu
   {
     BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::CommonInitialize(
       (__int64)a1,
-      (__int64 *)a2);
+      a2);
     memset(&pvar, 0, sizeof(pvar));
     lpVtbl = a2->lpVtbl;
     v26 = 0LL;
@@ -123,7 +123,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IVolumeControlHandler,Blu
     LOBYTE(v18[0]) = 1;
     RealControl = BluetoothControls::BluetoothVolume::MakeRealControl(a2, (struct IControlChangeNotify *)a1, v9);
     wil::com_ptr_t<IVolumeControlHandler,wil::err_exception_policy>::operator=(
-      (__int64 *)&a1[3].OnNotify,
+      (struct IControlChangeNotify *)&a1[3].OnNotify,
       (__int64)RealControl);
     wil::com_ptr_t<IControlChangeNotify,wil::err_exception_policy>::operator=((__int64 *)&a1[4], a3);
     PropVariantClear(&pvar);
@@ -135,7 +135,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IVolumeControlHandler,Blu
     LODWORD(v24) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xCC,
-                     (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+                     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
                      v15);
     return (unsigned int)v24;
   }

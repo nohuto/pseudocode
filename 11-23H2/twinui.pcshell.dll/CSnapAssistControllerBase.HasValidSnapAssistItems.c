@@ -27,7 +27,7 @@ char __fastcall CSnapAssistControllerBase::HasValidSnapAssistItems(
   unsigned int v11; // [rsp+48h] [rbp-18h] BYREF
   __int64 v12; // [rsp+50h] [rbp-10h] BYREF
   __int64 *v13; // [rsp+58h] [rbp-8h]
-  ApplicationViewHelpers *v14; // [rsp+70h] [rbp+10h] BYREF
+  CSnapAssistControllerBase *v14; // [rsp+70h] [rbp+10h] BYREF
 
   v14 = this;
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(

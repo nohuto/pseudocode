@@ -31,7 +31,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
   HRESULT v9; // eax
   int v10; // eax
   const char *v11; // r9
-  __int64 *v12; // rax
+  struct IUnknown *v12; // rax
   wil::details *Thread; // rax
   const char *v14; // r9
   __int64 result; // rax
@@ -132,14 +132,14 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x1F,
-        (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindowfactory.cpp",
+        (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindowfactory.cpp",
         v11);
       v1 = this;
     }
     v22 = 0LL;
-    v12 = (__int64 *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
-                       (winrt::Windows::Internal::Tiles::TileStore *)&v23,
-                       (const struct winrt::Windows::System::User *)&v22);
+    v12 = (struct IUnknown *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
+                               (winrt::Windows::Internal::Tiles::TileStore *)&v23,
+                               (const struct winrt::Windows::System::User *)&v22);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1 + 9, v12);
     if ( v23 )
     {
@@ -159,7 +159,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
     Thread = (wil::details *)CreateThread(
                                0LL,
                                0LL,
-                               lambda_e637c9f76490f66fe2e1ec9f853f38ce_::_lambda_invoker_cdecl_,
+                               (LPTHREAD_START_ROUTINE)lambda_e637c9f76490f66fe2e1ec9f853f38ce_::_lambda_invoker_cdecl_,
                                v1,
                                0,
                                0LL);

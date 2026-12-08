@@ -71,7 +71,7 @@
 
 __int64 __fastcall ObCreateObjectEx(
         char a1,
-        _DWORD *a2,
+        POBJECT_TYPE a2,
         __int64 a3,
         char a4,
         int a5,
@@ -88,8 +88,8 @@ __int64 __fastcall ObCreateObjectEx(
   _GENERAL_LOOKASIDE *L; // rbx
   __int64 Type; // rcx
   int Information; // ebx
-  int v20; // eax
-  int v21; // ecx
+  unsigned int DefaultPagedPoolCharge; // eax
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   struct _KPRCB *v22; // rdx
   _GENERAL_LOOKASIDE *v23; // rcx
   _SLIST_ENTRY *Next; // rcx
@@ -106,13 +106,13 @@ __int64 __fastcall ObCreateObjectEx(
   char v36; // bl
   _QWORD *v37; // rcx
   void *v38; // r12
-  unsigned __int64 v39; // r8
+  PACCESS_TOKEN v39; // r8
   _KPROCESS *v40; // rdx
   signed __int64 ActiveProcessors; // rax
   signed __int64 v42; // rtt
   struct _KPRCB *v43; // rax
   _GENERAL_LOOKASIDE *v44; // r8
-  __int64 v45; // rdi
+  LIST_ENTRY *v45; // rdi
   int v46; // r10d
   LUID *v47; // rdx
   __int64 v48; // r9
@@ -126,7 +126,7 @@ __int64 __fastcall ObCreateObjectEx(
   struct _SECURITY_SUBJECT_CONTEXT Object; // [rsp+48h] [rbp-61h] BYREF
   PSE_EXPORTS v58; // [rsp+68h] [rbp-41h]
   PSLIST_ENTRY ListEntry[2]; // [rsp+70h] [rbp-39h] BYREF
-  __int64 v60; // [rsp+80h] [rbp-29h] BYREF
+  LIST_ENTRY *v60; // [rsp+80h] [rbp-29h] BYREF
   _QWORD *v61; // [rsp+88h] [rbp-21h]
   unsigned int v62[2]; // [rsp+90h] [rbp-19h] BYREF
   LUID v63; // [rsp+98h] [rbp-11h] BYREF
@@ -183,7 +183,7 @@ LABEL_78:
       RtlpInterlockedPushEntrySList(&v44->ListHead, v16);
       return (unsigned int)Information;
     }
-    if ( ((__int64)v16->Next & a2[18]) != 0 )
+    if ( ((__int64)v16->Next & a2->TypeInfo.InvalidAttributes) != 0 )
     {
       Information = -1073741811;
       goto LABEL_14;
@@ -277,15 +277,15 @@ LABEL_36:
           }
         }
       }
-      v39 = (unsigned __int64)Object.PrimaryToken;
+      v39 = Object.PrimaryToken;
       v40 = KeGetCurrentThread()->ApcState.Process;
       _m_prefetchw(&v40[1].ActiveProcessors);
       ActiveProcessors = (signed __int64)v40[1].ActiveProcessors;
       do
       {
-        if ( (v39 ^ ActiveProcessors) >= 0xF )
+        if ( ((unsigned __int64)v39 ^ ActiveProcessors) >= 0xF )
         {
-          ObfDereferenceObjectWithTag((PVOID)v39, 'uSeS');
+          ObfDereferenceObjectWithTag(v39, 'uSeS');
           goto LABEL_42;
         }
         v42 = ActiveProcessors;
@@ -297,7 +297,7 @@ LABEL_36:
       while ( v42 != ActiveProcessors );
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v39 - 48);
+        ObpPushStackInfo((LIST_ENTRY *)v39 - 3, 0, 1u, 0x75536553u);
       }
 LABEL_42:
       Object.PrimaryToken = 0LL;
@@ -309,28 +309,28 @@ LABEL_42:
       {
         v12 = a4;
 LABEL_9:
-        v20 = a7;
+        DefaultPagedPoolCharge = a7;
         if ( !a7 )
         {
-          v20 = a2[26];
+          DefaultPagedPoolCharge = a2->TypeInfo.DefaultPagedPoolCharge;
         }
-        v21 = a8;
+        DefaultNonPagedPoolCharge = a8;
         if ( !a8 )
         {
-          v21 = a2[27];
+          DefaultNonPagedPoolCharge = a2->TypeInfo.DefaultNonPagedPoolCharge;
         }
-        HIDWORD(v16[1].Next) = v20;
-        *((_DWORD *)&v16[1].Next + 2) = v21;
-        Information = ObpAllocateObject(v16, v12, (__int64)a2, ListEntry, a6, &v60, a10);
+        HIDWORD(v16[1].Next) = DefaultPagedPoolCharge;
+        *((_DWORD *)&v16[1].Next + 2) = DefaultNonPagedPoolCharge;
+        Information = ObpAllocateObject(v16, v12, a2, (UNICODE_STRING *)ListEntry, a6, &v60, a10);
         if ( Information >= 0 )
         {
           v45 = v60;
           if ( ObpTraceFlags )
           {
-            ObpRegisterObject(v60);
-            ObpPushStackInfo(v45);
+            ObpRegisterObject((__int64)v60);
+            ObpPushStackInfo(v45, 1, 1u, 0x746C6644u);
           }
-          *v61 = v45 + 48;
+          *v61 = v45 + 3;
           return (unsigned int)Information;
         }
         goto LABEL_14;

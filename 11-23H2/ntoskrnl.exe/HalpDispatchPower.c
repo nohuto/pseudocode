@@ -13,7 +13,7 @@ __int64 __fastcall HalpDispatchPower(__int64 a1, IRP *a2)
   struct _IO_STACK_LOCATION *CurrentStackLocation; // r8
   unsigned int Status; // ebx
   int MinorFunction; // edx
-  int v7; // eax
+  NTSTATUS v7; // eax
   unsigned int v8; // esi
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
@@ -25,7 +25,7 @@ __int64 __fastcall HalpDispatchPower(__int64 a1, IRP *a2)
     {
       if ( !CurrentStackLocation->Parameters.Create.Options )
       {
-        v7 = HalpDispatchSystemStateTransition((__int64)a2);
+        v7 = HalpDispatchSystemStateTransition(a2);
         v8 = v7;
         if ( v7 < 0 )
         {

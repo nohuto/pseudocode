@@ -33,5 +33,5 @@ void __fastcall KiAddCpuToSystemCpuPartition(__int64 a1)
   RtlWriteAcquireTickLock((signed __int64 *)&KiSystemAvailableCpusSequence);
   KeAddProcessorAffinityEx(&KiSystemAvailableCpus.Count, *(_DWORD *)(a1 + 36));
   RtlWriteReleaseTickLock((__int64 *)&KiSystemAvailableCpusSequence);
-  KiNotifyAvailableCpusChangeCpuPartition(KiSystemCpuPartition);
+  KiNotifyAvailableCpusChangeCpuPartition((_KCPU_PARTITION *volatile)KiSystemCpuPartition);
 }

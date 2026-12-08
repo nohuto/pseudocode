@@ -19,7 +19,7 @@ __int64 __fastcall lambda_b6e4afa68249b0204a2fcfbf47c2ea5d_::_lambda_b6e4afa6824
 
   *(_QWORD *)a1 = a2;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    (__int64 *)(a1 + 8),
+    (HSTRING_HEADER *)(a1 + 8),
     a3);
   *(_QWORD *)(a1 + 16) = *a4;
   result = a1;

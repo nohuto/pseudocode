@@ -47,7 +47,7 @@ __int64 __fastcall NtfsWriteUsnCloseRecord(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v20,
                        v19,
                        (__int64)&v21,
@@ -98,7 +98,7 @@ __int64 __fastcall NtfsWriteUsnCloseRecord(__int64 a1, _IRP *a2)
   }
   if ( !v22 || (*(_DWORD *)(v22 + 4) & 0x2000) == 0 )
   {
-    v6 = NtfsMapUserBuffer((__int64)a2, 16);
+    v6 = NtfsMapUserBuffer(a2, 16);
     *(_DWORD *)(a1 + 4) |= 0x10000u;
     v7 = v21;
     NtfsAcquireFcbWithPaging(a1, *(_QWORD *)(v21 + 176), v21, 0);

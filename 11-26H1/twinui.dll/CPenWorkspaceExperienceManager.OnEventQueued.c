@@ -154,7 +154,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::OnEventQueued(
   unsigned __int16 *v104; // r14
   HSTRING_HEADER *v105; // rax
   HSTRING v106; // r8
-  const wchar_t *v107; // r15
+  wchar_t *v107; // r15
   int v108; // eax
   int v109; // eax
   HSTRING_HEADER *v110; // rax
@@ -166,23 +166,22 @@ __int64 __fastcall CPenWorkspaceExperienceManager::OnEventQueued(
   bool v116; // [rsp+30h] [rbp-49h] BYREF
   HSTRING v117; // [rsp+38h] [rbp-41h] BYREF
   HSTRING string; // [rsp+40h] [rbp-39h] BYREF
-  HWND hWnd[2]; // [rsp+48h] [rbp-31h] BYREF
-  _QWORD v120[2]; // [rsp+58h] [rbp-21h] BYREF
+  HSTRING_HEADER hWnd; // [rsp+48h] [rbp-31h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v122; // [rsp+80h] [rbp+7h]
-  HSTRING_HEADER v123; // [rsp+88h] [rbp+Fh] BYREF
+  __int64 v121; // [rsp+80h] [rbp+7h]
+  HSTRING_HEADER v122; // [rsp+88h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
   v7 = SingleViewExperienceLogging::Provider((__int64)this);
   if ( *(_DWORD *)v7 > 5u )
   {
-    hWnd[0] = (HWND)WindowsGetStringRawBuffer((HSTRING)a3, 0LL);
+    hWnd.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer((HSTRING)a3, 0LL);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
       (__int64)v7,
       byte_1804702E6,
       0LL,
       v8,
-      (const WCHAR **)hWnd);
+      (const WCHAR **)&hWnd);
   }
   ViewWindow = 0;
   v10 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, (const WCHAR **)off_18040AF58);
@@ -208,14 +207,14 @@ __int64 __fastcall CPenWorkspaceExperienceManager::OnEventQueued(
                          0LL,
                          v14) )
     {
-      hWnd[0] = 0LL;
+      hWnd.Reserved.Reserved1 = 0LL;
       ViewWindow = CPenWorkspaceExperienceManager::GetViewWindow(
                      (CPenWorkspaceExperienceManager *)((char *)this - 104),
-                     hWnd);
+                     (HWND *)&hWnd);
       if ( (ViewWindow & 0x80000000) == 0 )
       {
         StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-        SetWindowTextW(hWnd[0], StringRawBuffer);
+        SetWindowTextW((HWND)hWnd.Reserved.Reserved1, StringRawBuffer);
       }
     }
     WindowsDeleteString(string);
@@ -566,7 +565,7 @@ LABEL_70:
                          (HSTRING)v77[1].Reserved.Reserved1,
                          v78) )
     {
-      v80 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v123, (const WCHAR **)off_18040AE80);
+      v80 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v122, (const WCHAR **)off_18040AE80);
       if ( (unsigned int)Microsoft::WRL::Wrappers::Details::CompareStringOrdinal(
                            a3,
                            (HSTRING)v80[1].Reserved.Reserved1,
@@ -580,7 +579,7 @@ LABEL_70:
                              (HSTRING)v82[1].Reserved.Reserved1,
                              v83) )
         {
-          v85 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v123, (const WCHAR **)off_18040AE50);
+          v85 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v122, (const WCHAR **)off_18040AE50);
           if ( (unsigned int)Microsoft::WRL::Wrappers::Details::CompareStringOrdinal(
                                a3,
                                (HSTRING)v85[1].Reserved.Reserved1,
@@ -642,24 +641,26 @@ LABEL_70:
           return 0LL;
         }
         v117 = 0LL;
-        hWnd[0] = (HWND)&v117;
-        v97 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)hWnd);
+        hWnd.Reserved.Reserved1 = &v117;
+        v97 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&hWnd);
         v98 = Microsoft::WRL::AsWeak<CPenWorkspaceExperienceManager>((__int64)v95, v97);
         v25 = v98;
         if ( v98 >= 0 )
         {
-          v99 = CPenWorkspaceExperienceManager::InstallApp(v95, &v123, (__int64)v91, (__int64)v94);
-          v100 = (Concurrency::details::_Task_impl_base **)Concurrency::create_task<void>(v120, v99);
+          v99 = CPenWorkspaceExperienceManager::InstallApp(v95, &v122, (__int64)v91, (__int64)v94);
+          v100 = (Concurrency::details::_Task_impl_base **)Concurrency::create_task<void>(
+                                                             &hWnd.Reserved.Reserved2[16],
+                                                             v99);
           v101 = lambda_4ad9b64675b680e7ce0c253ed5e31955_::_lambda_4ad9b64675b680e7ce0c253ed5e31955_(
                    &hstringHeader,
                    (__int64)v95,
                    (__int64 *)&v117,
                    &string);
-          Concurrency::task_bool_::then__lambda_4ad9b64675b680e7ce0c253ed5e31955___(v100, (__int64)hWnd, v101);
-          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)hWnd);
+          Concurrency::task_bool_::then__lambda_4ad9b64675b680e7ce0c253ed5e31955___(v100, (__int64)&hWnd, v101);
+          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&hWnd);
           wistd::__function::__func<_lambda_4c276c4b99c48eaf33935b610f47434b_,long (unsigned long)>::destroy((__int64)&hstringHeader);
-          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v120);
-          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)&v123);
+          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)&hWnd.Reserved.Reserved2[16]);
+          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v122);
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v117);
           return ViewWindow;
         }
@@ -694,16 +695,16 @@ LABEL_70:
     {
       v107 = L"WhiteboardInstallStatusChanged";
     }
-    hWnd[0] = (HWND)v107;
+    hWnd.Reserved.Reserved1 = v107;
     v117 = 0LL;
-    v122 = 0LL;
+    v121 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"Windows.Foundation.Collections.ValueSet",
       0x28u,
       0x27u);
     v108 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPropertySet>>(
-             v122,
+             v121,
              (__int64 *)&v117);
     v25 = v108;
     if ( v108 < 0 )
@@ -760,7 +761,7 @@ LABEL_70:
       }
     }
     v114 = (struct Windows::Foundation::Collections::IPropertySet *)v117;
-    v115 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, (const WCHAR **)hWnd);
+    v115 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, (const WCHAR **)&hWnd);
     v112 = CSingleViewShellExperience::Reactivate(
              (CPenWorkspaceExperienceManager *)((char *)this + 40),
              (HSTRING)v115[1].Reserved.Reserved1,

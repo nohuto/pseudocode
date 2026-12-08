@@ -10,15 +10,15 @@
 
 void __fastcall CSceneMeshRendererComponent::ApplyMeshToSpectreResources(CSceneMeshRendererComponent *this)
 {
-  __int64 v2; // rdx
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  ULONGLONG Ptr; // rdx
+  _EVENT_DATA_DESCRIPTOR v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = **((_QWORD **)this + 9);
-  v3 = v2;
-  while ( !*(_BYTE *)(v2 + 25) )
+  Ptr = **((_QWORD **)this + 9);
+  v3.Ptr = Ptr;
+  while ( !*(_BYTE *)(Ptr + 25) )
   {
-    CSceneMeshRendererComponent::ApplyMeshToMeshComponent(this, *(struct ISpectreMeshComponent **)(v2 + 40));
+    CSceneMeshRendererComponent::ApplyMeshToMeshComponent(this, *(struct ISpectreMeshComponent **)(Ptr + 40));
     std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v3);
-    v2 = v3;
+    Ptr = v3.Ptr;
   }
 }

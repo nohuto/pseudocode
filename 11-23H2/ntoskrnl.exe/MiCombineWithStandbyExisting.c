@@ -93,7 +93,7 @@ __int64 __fastcall MiCombineWithStandbyExisting(__int64 a1, __int64 a2, __int64 
                 *(_QWORD *)(v5 + 24) |= 0x4000000000000000uLL;
                 MiPfnReferenceCountIsZero(v5, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v5 + 0x220000000000LL) >> 4));
                 _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-                MiLockAndDecrementShareCount(48 * (v17 & 0xFFFFFFFFFFLL) - 0x220000000000LL, 0);
+                MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * (v17 & 0xFFFFFFFFFFLL) - 0x220000000000LL), 0);
                 ++**(_QWORD **)(a1 + 104);
                 return 0LL;
               }

@@ -34,16 +34,17 @@
  *     KiTryUnwaitThread
  */
 
-__int64 __fastcall KeSignalGate(__int64 a1, int a2)
+__int64 __fastcall KeSignalGate(_KGATE *a1, int a2)
 {
-  int v2; // r15d
+  unsigned int v2; // r15d
   unsigned __int8 CurrentIrql; // di
   struct _KPRCB *CurrentPrcb; // rbp
-  _QWORD *i; // rax
-  _QWORD *v7; // rsi
-  _QWORD *v8; // rcx
+  LIST_ENTRY *i; // rax
+  struct _LIST_ENTRY *Flink; // rsi
+  struct _LIST_ENTRY *Blink; // rcx
   char v9; // cl
-  int v10; // eax
+  LONG v10; // eax
+  __int64 result; // rax
 
   v2 = a2;
   CurrentIrql = KeGetCurrentIrql();
@@ -57,23 +58,23 @@ __int64 __fastcall KeSignalGate(__int64 a1, int a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
-  if ( !*(_DWORD *)(a1 + 4) )
+  KiAcquireKobjectLockSafe(&a1->Header.Lock);
+  if ( !a1->Header.SignalState )
   {
-    *(_DWORD *)(a1 + 4) = 1;
-    for ( i = *(_QWORD **)(a1 + 8); i != (_QWORD *)(a1 + 8); i = v7 )
+    a1->Header.SignalState = 1;
+    for ( i = a1->Header.WaitListHead.Flink; i != &a1->Header.WaitListHead; i = Flink )
     {
-      v7 = (_QWORD *)*i;
-      if ( *(_QWORD **)(*i + 8LL) != i || (v8 = (_QWORD *)i[1], (_QWORD *)*v8 != i) )
+      Flink = i->Flink;
+      if ( i->Flink->Blink != i || (Blink = i->Blink, Blink->Flink != i) )
       {
         __fastfail(3u);
       }
-      *v8 = v7;
-      v7[1] = v8;
-      v9 = *((_BYTE *)i + 16);
+      Blink->Flink = Flink;
+      Flink->Blink = Blink;
+      v9 = (char)i[1].Flink;
       if ( v9 == 1 )
       {
-        if ( !KiTryUnwaitThread((__int64)CurrentPrcb, (__int64)i, *((unsigned __int16 *)i + 9), 0LL) )
+        if ( !KiTryUnwaitThread((__int64)CurrentPrcb, (__int64)i, WORD1(i[1].Flink), 0LL) )
         {
           continue;
         }
@@ -84,9 +85,9 @@ __int64 __fastcall KeSignalGate(__int64 a1, int a2)
         {
           if ( v9 == 4 )
           {
-            *((_BYTE *)i + 17) = 5;
-            *(_DWORD *)(a1 + 4) = 0;
-            KiInsertQueueDpc(i[3], a1, (__int64)i, 0LL, 0);
+            BYTE1(i[1].Flink) = 5;
+            a1->Header.SignalState = 0;
+            KiInsertQueueDpc((ULONG_PTR)i[1].Blink, (__int64)a1, (__int64)i, 0LL, 0);
           }
           else
           {
@@ -94,17 +95,18 @@ __int64 __fastcall KeSignalGate(__int64 a1, int a2)
           }
           continue;
         }
-        *((_BYTE *)i + 17) = 5;
-        KiInsertQueueInternal(i[3], i);
+        BYTE1(i[1].Flink) = 5;
+        KiInsertQueueInternal((__int64)i[1].Blink, i);
       }
-      v10 = *(_DWORD *)(a1 + 4) - 1;
-      *(_DWORD *)(a1 + 4) = v10;
+      v10 = a1->Header.SignalState - 1;
+      a1->Header.SignalState = v10;
       if ( !v10 )
       {
         break;
       }
     }
   }
-  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  return KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, v2, CurrentIrql);
+  _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, v2, CurrentIrql);
+  return result;
 }

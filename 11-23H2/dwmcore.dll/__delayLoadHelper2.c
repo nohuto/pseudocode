@@ -34,5 +34,5 @@ __int64 __fastcall _delayLoadHelper2(__int64 a1, __int64 a2)
   __int64 v3; // [rsp+28h] [rbp-10h]
 
   LODWORD(v3) = _ResolveDelayLoadedAPIFlags;
-  return ResolveDelayLoadedAPI((__int64)_ImageBase, a1, _pfnDefaultDliFailureHook2, DelayLoadFailureHook, a2, v3);
+  return ResolveDelayLoadedAPI((__int64)&_ImageBase, a1, _pfnDefaultDliFailureHook2, DelayLoadFailureHook, a2, v3);
 }

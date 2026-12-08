@@ -18,10 +18,10 @@ __int64 *__fastcall CMultitaskingViewElementBase::GetElementFromPoint(_QWORD *a1
   char *v8; // rax
   __int64 v10; // [rsp+28h] [rbp-8h] BYREF
   __int64 v11; // [rsp+50h] [rbp+20h] BYREF
-  _QWORD *v12; // [rsp+58h] [rbp+28h] BYREF
+  __int64 v12; // [rsp+58h] [rbp+28h] BYREF
   __int64 v13; // [rsp+68h] [rbp+38h] BYREF
 
-  v12 = a2;
+  v12 = (__int64)a2;
   *a2 = 0LL;
   if ( (*(unsigned __int8 (__fastcall **)(_QWORD *, __int64 *))(*a1 + 112LL))(a1, a3) )
   {
@@ -39,11 +39,11 @@ __int64 *__fastcall CMultitaskingViewElementBase::GetElementFromPoint(_QWORD *a1
     }
     if ( !*a2 )
     {
-      v12 = a1;
-      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v12);
-      v12 = (_QWORD *)*a2;
+      v12 = (__int64)a1;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v12);
+      v12 = *a2;
       *a2 = (__int64)a1;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
   }

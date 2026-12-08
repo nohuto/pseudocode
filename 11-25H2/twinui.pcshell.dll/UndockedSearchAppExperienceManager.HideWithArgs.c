@@ -41,7 +41,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::HideWithArgs(
   __int64 v6; // rdi
   __int64 v7; // rcx
   __int64 v8; // rax
-  char *v9; // rcx
+  volatile signed __int32 **v9; // rcx
   int v10; // eax
   unsigned int v11; // edi
   volatile signed __int32 *v12; // [rsp+20h] [rbp-D8h] BYREF
@@ -102,10 +102,10 @@ __int64 __fastcall UndockedSearchAppExperienceManager::HideWithArgs(
     v14 = 1;
     *((_DWORD *)pv + 184) = 9;
     UndockedSearchAppExperienceManager::UnregisterViewCoordinatorEvents((UndockedSearchAppExperienceManager *)pv);
-    v9 = (char *)(pv + 61);
+    v9 = pv + 61;
     if ( *((_DWORD *)pv + 36) != 1 )
     {
-      v9 = (char *)(pv + 64);
+      v9 = pv + 64;
     }
     Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<2>>::InvokeAll<UndockedSearchAppExperienceManager *,std::nullptr_t>(
       (__int64)v9,

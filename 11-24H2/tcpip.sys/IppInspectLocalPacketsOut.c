@@ -146,7 +146,7 @@ LABEL_9:
   v35 = *(_QWORD *)(v26 + 504);
   if ( v35 )
   {
-    IPSecUnPendPacket(0LL, v35, 0LL);
+    IPSecUnPendPacket(0, v35, 0LL);
     *(_QWORD *)(v26 + 504) = 0LL;
   }
   if ( !(unsigned int)IPSecIsInboundContextTunnel((_DWORD *)v26) || v18 )
@@ -171,7 +171,7 @@ LABEL_34:
   }
   if ( !(unsigned int)IPsecIsOutPktGoingToBeFragmented(a14, a10, a11) )
   {
-    v18 = IpSecOutboundPktTunnelProcessingCommon(a1, a11, a14, 0);
+    v18 = IpSecOutboundPktTunnelProcessingCommon(a1, a11, (NET_BUFFER_LIST *)a14, 0);
   }
 LABEL_12:
   if ( a14 )

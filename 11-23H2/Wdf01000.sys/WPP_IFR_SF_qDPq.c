@@ -18,10 +18,11 @@ void __fastcall WPP_IFR_SF_qDPq(
         unsigned __int64 flags,
         const void *id)
 {
-  if ( (word_1C009FD34 & 0x4000) != 0 && unk_1C009FD31 >= 4u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x4000) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 4u )
   {
     FxWmiTraceMessage(
-      unk_1C009FD20,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       WPP_FxDmaTransactionBase_cpp_Traceguids,
       0x14u,

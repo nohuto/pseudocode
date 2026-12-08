@@ -42,7 +42,9 @@ LABEL_7:
       (const char *)(unsigned int)v5);
     return (unsigned int)v5;
   }
-  v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(a2, v9);
+  v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
+         (PROPVARIANT *)a2,
+         v9);
   if ( v5 < 0 )
   {
     v6 = 192LL;

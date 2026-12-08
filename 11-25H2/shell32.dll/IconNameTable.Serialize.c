@@ -98,7 +98,7 @@ __int64 __fastcall IconNameTable::Serialize(LPVOID *this, struct IStream *a2, un
       goto LABEL_4;
     }
   }
-  v7 = StreamHelper_Write<int>(0x10001u, a3, (__int64 *)a2, L"    Version: %08X");
+  v7 = StreamHelper_Write<int>(0x10001u, a3, a2, L"    Version: %08X");
   v8 = v7;
   if ( v7 < 0 )
   {

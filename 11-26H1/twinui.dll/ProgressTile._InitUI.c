@@ -83,7 +83,7 @@ LABEL_8:
         memset(v13, 0, 24);
         v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                (__int64)v13,
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                2721LL,
                pv,
                ppv);

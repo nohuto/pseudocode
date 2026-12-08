@@ -13,14 +13,14 @@
  *     IopSymlinkRemoveECP
  */
 
-__int64 __fastcall IopSymlinkPropagateToExtensionIfNeeded(__int64 a1, _ECP_LIST *a2, const void **a3)
+__int64 __fastcall IopSymlinkPropagateToExtensionIfNeeded(PFILE_OBJECT a1, _ECP_LIST *a2, const void **a3)
 {
-  _WORD *v5; // rdi
-  __int64 v6; // rax
-  int FileObjectExtension; // esi
-  _QWORD *v8; // rcx
-  _QWORD *v10; // rbx
-  __int64 v11; // rcx
+  UNICODE_STRING *v5; // rdi
+  struct _FILE_OBJECT *RelatedFileObject; // rax
+  int v7; // esi
+  wchar_t *Buffer; // rcx
+  wchar_t *v10; // rbx
+  _QWORD *FileObjectExtension; // rcx
   __int64 v12; // rbp
   unsigned int v13; // edi
   __int16 v14; // dx
@@ -31,7 +31,7 @@ __int64 __fastcall IopSymlinkPropagateToExtensionIfNeeded(__int64 a1, _ECP_LIST 
   if ( a2 )
   {
     IopSymlinkRemoveECP(a2, &EcpContext);
-    v5 = EcpContext;
+    v5 = (UNICODE_STRING *)EcpContext;
     if ( EcpContext )
     {
       if ( (*((_BYTE *)EcpContext + 2) & 1) == 0 )
@@ -41,40 +41,40 @@ __int64 __fastcall IopSymlinkPropagateToExtensionIfNeeded(__int64 a1, _ECP_LIST 
       goto LABEL_15;
     }
   }
-  v6 = *(_QWORD *)(a1 + 64);
-  if ( !v6 )
+  RelatedFileObject = a1->RelatedFileObject;
+  if ( !RelatedFileObject )
   {
 LABEL_4:
-    FileObjectExtension = 0;
+    v7 = 0;
     goto LABEL_5;
   }
-  v11 = *(_QWORD *)(v6 + 208);
-  if ( !v11 || (v12 = *(_QWORD *)(v11 + 48)) == 0 )
+  FileObjectExtension = RelatedFileObject->FileObjectExtension;
+  if ( !FileObjectExtension || (v12 = FileObjectExtension[6]) == 0 )
   {
-    v5 = EcpContext;
+    v5 = (UNICODE_STRING *)EcpContext;
     goto LABEL_4;
   }
   v13 = *(unsigned __int16 *)(v12 + 16) + *(unsigned __int16 *)a3 + 2;
   if ( v13 >= 0xFFFF )
   {
-    FileObjectExtension = -1073741562;
+    v7 = -1073741562;
     goto LABEL_22;
   }
-  FileObjectExtension = FsRtlAllocateExtraCreateParameterFromLookasideList(
-                          &IopSymlinkECPGuid,
-                          (unsigned __int16)v13 + 32,
-                          0,
-                          IopSymlinkCleanupECP,
-                          &IopSymlinkInfoLookasideList,
-                          &EcpContext);
-  if ( FileObjectExtension < 0 )
+  v7 = FsRtlAllocateExtraCreateParameterFromLookasideList(
+         &IopSymlinkECPGuid,
+         (unsigned __int16)v13 + 32,
+         0,
+         (PFSRTL_EXTRA_CREATE_PARAMETER_CLEANUP_CALLBACK)IopSymlinkCleanupECP,
+         &IopSymlinkInfoLookasideList,
+         &EcpContext);
+  if ( v7 < 0 )
   {
 LABEL_22:
-    v5 = EcpContext;
+    v5 = (UNICODE_STRING *)EcpContext;
     goto LABEL_5;
   }
   v14 = v13 + 32;
-  v5 = EcpContext;
+  v5 = (UNICODE_STRING *)EcpContext;
   IopSymlinkInitializeSymlinkInfo(
     (__int64)EcpContext,
     v14,
@@ -86,35 +86,35 @@ LABEL_22:
     *(_WORD *)(v12 + 4),
     *(_WORD *)(v12 + 2),
     0LL);
-  *v5 = *(_WORD *)v12 + v5[8] - *(_WORD *)(v12 + 16);
+  v5->Length = *(_WORD *)v12 + v5[1].Length - *(_WORD *)(v12 + 16);
 LABEL_15:
   EcpContext = 0LL;
-  FileObjectExtension = IopAllocateFileObjectExtension(a1, (__int64 **)&EcpContext, 0);
-  if ( FileObjectExtension >= 0 )
+  v7 = IopAllocateFileObjectExtension(a1, (__int64 **)&EcpContext, 0);
+  if ( v7 >= 0 )
   {
-    FileObjectExtension = IopSetTypeSpecificFoExtension((__int64)EcpContext, 5u, (signed __int64)v5);
-    if ( FileObjectExtension >= 0 )
+    v7 = IopSetTypeSpecificFoExtension((__int64)EcpContext, 5u, (signed __int64)v5);
+    if ( v7 >= 0 )
     {
-      IopSymlinkFreeRelatedMountPointChain((__int64)v5);
-      return (unsigned int)FileObjectExtension;
+      IopSymlinkFreeRelatedMountPointChain(v5);
+      return (unsigned int)v7;
     }
   }
 LABEL_5:
   if ( v5 )
   {
-    v8 = (_QWORD *)*((_QWORD *)v5 + 1);
-    if ( v8 )
+    Buffer = v5->Buffer;
+    if ( Buffer )
     {
       do
       {
-        v10 = (_QWORD *)v8[1];
-        ExFreePoolWithTag(v8, 'iSoI');
-        v8 = v10;
+        v10 = (wchar_t *)*((_QWORD *)Buffer + 1);
+        ExFreePoolWithTag(Buffer, 'iSoI');
+        Buffer = v10;
       }
       while ( v10 );
     }
-    *((_QWORD *)v5 + 1) = 0LL;
+    v5->Buffer = 0LL;
     FsRtlFreeExtraCreateParameter(v5);
   }
-  return (unsigned int)FileObjectExtension;
+  return (unsigned int)v7;
 }

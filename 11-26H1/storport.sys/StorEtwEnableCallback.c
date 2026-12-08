@@ -14,7 +14,7 @@
  *     StorEnableAdapterOperationalEvents
  */
 
-void __fastcall StorEtwEnableCallback(__int64 a1, int a2, __int64 a3, int a4, int a5, __int64 a6)
+void __fastcall StorEtwEnableCallback(__int64 a1, int a2, __int64 a3, int a4, int a5, PEVENT_FILTER_DESCRIPTOR a6)
 {
   __int64 *v6; // rbp
   char v7; // r14
@@ -44,9 +44,9 @@ void __fastcall StorEtwEnableCallback(__int64 a1, int a2, __int64 a3, int a4, in
   StorRequestThresholdTime = 0LL;
   v7 = a2;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( (*(_QWORD *)&a4 & 0x100000LL) != 0 && a6 && *(_DWORD *)(a6 + 8) == 8 )
+  if ( (*(_QWORD *)&a4 & 0x100000LL) != 0 && a6 && a6->Size == 8 )
   {
-    StorRequestThresholdTime = **(_QWORD **)a6;
+    StorRequestThresholdTime = *(_QWORD *)a6->Ptr;
   }
   v8 = (byte_1401784B4 & 0x10) != 0 || (byte_1401784B5 & 4) != 0 || byte_1401784B4 < 0;
   StorMiniportOperationalEventsEnabled = v8;

@@ -38,7 +38,7 @@ LABEL_23:
 LABEL_24:
       if ( v8 )
       {
-        DereferenceObjectEx(v8, 0LL);
+        DereferenceObjectEx(v8);
       }
       goto LABEL_26;
     }
@@ -50,7 +50,7 @@ LABEL_17:
     v7 = **(_QWORD **)(a1 + 32);
     if ( v7 )
     {
-      DereferenceObjectEx(v7, 0LL);
+      DereferenceObjectEx(v7);
     }
     v8 = *(_QWORD *)(*(_QWORD *)(a1 + 32) + 8LL);
     goto LABEL_24;

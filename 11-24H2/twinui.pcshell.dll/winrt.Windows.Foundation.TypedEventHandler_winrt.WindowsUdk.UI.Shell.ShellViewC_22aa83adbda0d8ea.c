@@ -10,17 +10,17 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs___lambda_8ce5553f322d0698bc47a5a547d85e4a___(
         _QWORD *a1,
-        _QWORD *a2)
+        HSTRING_HEADER *a2)
 {
   _DWORD *v4; // r8
   __int64 *v5; // rcx
 
   v4 = operator new(32LL);
   v4[2] = 1;
-  *((_QWORD *)v4 + 2) = *a2;
-  v5 = a2 + 1;
+  *((_QWORD *)v4 + 2) = a2->Reserved.Reserved1;
+  v5 = (__int64 *)&a2->Reserved.Reserved2[8];
   *((_QWORD *)v4 + 3) = 0LL;
-  if ( v4 + 6 != (_DWORD *)(a2 + 1) )
+  if ( v4 + 6 != (_DWORD *)&a2->Reserved.Reserved2[8] )
   {
     *((_QWORD *)v4 + 3) = *v5;
     *v5 = 0LL;

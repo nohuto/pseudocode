@@ -31,7 +31,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
   _QWORD *result; // rax
   _QWORD *v2; // rsi
   __int64 v3; // rcx
-  unsigned __int64 v4; // r15
+  _QWORD *v4; // r15
   __int64 v5; // rdx
   __int64 *v6; // rdx
   __int64 v7; // rcx
@@ -128,7 +128,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
   {
     v2 = result;
     v3 = *(result - 11);
-    v4 = (unsigned __int64)(result - 19);
+    v4 = result - 19;
     v92 = (_QWORD *)*result;
     if ( v3 )
     {
@@ -189,7 +189,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
             ProcessId = (unsigned int)PsGetProcessId(*v12);
             v41 = *v12;
             v42 = ProcessId;
-            v94 = v4;
+            v94 = (unsigned __int64)v4;
             ProcessStartKey = PsGetProcessStartKey(v41);
             *(_DWORD *)v85 = *(unsigned __int16 *)(*v11 + 24LL);
             LODWORD(v84) = v38;
@@ -239,7 +239,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
     else
     {
       Endpoint = InetInspectCreateEndpoint(
-                   v4,
+                   (unsigned __int64)v4,
                    0LL,
                    *(_WORD *)(*v13 + 24LL),
                    1,
@@ -247,7 +247,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
                    *v14,
                    *v15,
                    (KSPIN_LOCK)(v2 + 16),
-                   v4,
+                   (KSPIN_LOCK)v4,
                    (PKSPIN_LOCK *)v2 - 8);
       if ( Endpoint < 0 )
       {
@@ -262,7 +262,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
             v45 = (unsigned int)PsGetProcessId(*v9);
             v46 = *v9;
             v47 = v45;
-            v93 = v4;
+            v93 = (unsigned __int64)v4;
             *(_QWORD *)v86 = PsGetProcessStartKey(v46);
             *(_DWORD *)v85 = *(unsigned __int16 *)(*(_QWORD *)v90 + 24LL);
             LODWORD(v84) = 0;
@@ -325,7 +325,7 @@ LABEL_15:
             *(_QWORD *)v82 = v2[3];
             LODWORD(v80) = 0;
             LOWORD(a) = __ROR2__(*((_WORD *)v2 - 15), 8);
-            v93 = v4;
+            v93 = (unsigned __int64)v4;
             McTemplateK0phqp_EtwWriteTransfer(
               MICROSOFT_TCPIP_PROVIDER_Context,
               &TCP_REPLACE_PORT,
@@ -400,7 +400,7 @@ LABEL_15:
             if ( (unk_1402339C4 & 0x40) != 0 )
             {
               v56 = *(v2 - 13);
-              v93 = v4;
+              v93 = (unsigned __int64)v4;
               *(_DWORD *)v85 = 0;
               LODWORD(v84) = 0;
               LODWORD(v83) = 0;
@@ -430,7 +430,7 @@ LABEL_15:
             {
               LODWORD(v80) = 0;
               LOWORD(a) = __ROR2__(*((_WORD *)v2 - 15), 8);
-              v93 = v4;
+              v93 = (unsigned __int64)v4;
               McTemplateK0phqp_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_ACQUIRE_PORT,
@@ -515,7 +515,7 @@ LABEL_15:
         v51 = *v11;
         v52 = v50;
         v53 = *v12;
-        v93 = v4;
+        v93 = (unsigned __int64)v4;
         v54 = *(unsigned __int16 *)(v51 + 24);
         PsGetProcessStartKey(v53);
         *(_DWORD *)v85 = v54;
@@ -545,7 +545,7 @@ LABEL_21:
     }
     if ( Endpoint >= 0
       && (v33 = *(v2 - 8)) != 0
-      && (Endpoint = InetInspectListen(v4, v29, v4, v33, *(v2 - 6), *((_WORD *)v2 - 15)), Endpoint < 0) )
+      && (Endpoint = InetInspectListen((__int64)v4, v29, (__int64)v4, v33, *(v2 - 6), *((_WORD *)v2 - 15)), Endpoint < 0) )
     {
       v36 = KfRaiseIrql(2u);
       if ( (*(_DWORD *)(v2 - 15) & 8) != 0 )
@@ -569,7 +569,7 @@ LABEL_21:
           LODWORD(v83) = 0;
           *(_DWORD *)v81 = Endpoint;
           LODWORD(a) = v77;
-          v93 = v4;
+          v93 = (unsigned __int64)v4;
           McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
             &TCP_LISTENER_ACTIVATION_FAILED_INSPECTION2_V1,
@@ -590,7 +590,7 @@ LABEL_21:
     {
       goto LABEL_28;
     }
-    TcpCreateListenerInspectComplete(v4, Endpoint);
+    TcpCreateListenerInspectComplete((__int64)v4, Endpoint);
 LABEL_28:
     result = v92;
   }

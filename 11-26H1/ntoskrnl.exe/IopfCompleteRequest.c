@@ -38,7 +38,7 @@
 
 void __fastcall IopfCompleteRequest(IRP *BugCheckParameter1, unsigned __int8 a2)
 {
-  PIRP v2; // rsi
+  IRP *v2; // rsi
   CHAR StackCount; // cl
   PCHAR AuxiliaryBuffer; // r14
   char CurrentLocation; // dl
@@ -76,34 +76,33 @@ void __fastcall IopfCompleteRequest(IRP *BugCheckParameter1, unsigned __int8 a2)
   KIRQL v38; // al
   int v39; // edx
   unsigned __int8 CurrentIrql; // bl
-  __int64 v41; // rdx
-  KIRQL v42; // bl
-  __int64 v43; // rdx
-  PETHREAD v44; // r10
-  __int64 *v45; // r8
-  __int64 **v46; // rax
-  __int64 v47[3]; // [rsp+40h] [rbp-18h] BYREF
+  KIRQL v41; // bl
+  __int64 v42; // rdx
+  PETHREAD v43; // r10
+  __int64 *v44; // r8
+  __int64 **v45; // rax
+  __int64 v46[3]; // [rsp+40h] [rbp-18h] BYREF
   PIRP Irp; // [rsp+A0h] [rbp+48h] BYREF
-  int v49; // [rsp+A8h] [rbp+50h]
-  struct _KTHREAD *v50; // [rsp+B0h] [rbp+58h] BYREF
-  CHAR *v51; // [rsp+B8h] [rbp+60h] BYREF
+  int v48; // [rsp+A8h] [rbp+50h]
+  struct _KTHREAD *v49; // [rsp+B0h] [rbp+58h] BYREF
+  CHAR *v50; // [rsp+B8h] [rbp+60h] BYREF
 
   Irp = BugCheckParameter1;
   v2 = BugCheckParameter1;
   StackCount = BugCheckParameter1->StackCount;
   AuxiliaryBuffer = 0LL;
-  v51 = 0LL;
+  v50 = 0LL;
   CurrentLocation = v2->CurrentLocation;
   if ( CurrentLocation > (char)(StackCount + 1) || v2->Type != 6 )
   {
     KeBugCheckEx(0x44u, (ULONG_PTR)v2, 0x133AuLL, 0LL, 0LL);
   }
   CurrentStackLocation = v2->Tail.Overlay.CurrentStackLocation;
-  v50 = 0LL;
+  v49 = 0LL;
   if ( CurrentLocation <= StackCount && CurrentStackLocation->MajorFunction == 22 )
   {
     v8 = 1;
-    PoDeviceReleaseIrp((__int64)v2, CurrentStackLocation->MinorFunction, (__int64)CurrentStackLocation->DeviceObject);
+    PoDeviceReleaseIrp(v2, CurrentStackLocation->MinorFunction, (__int64)CurrentStackLocation->DeviceObject);
     v2 = Irp;
   }
   else
@@ -119,7 +118,7 @@ void __fastcall IopfCompleteRequest(IRP *BugCheckParameter1, unsigned __int8 a2)
     Flink = 0;
   }
   ++v2->CurrentLocation;
-  v49 = Flink;
+  v48 = Flink;
   while ( 1 )
   {
     ++Irp->Tail.Overlay.CurrentStackLocation;
@@ -138,7 +137,7 @@ void __fastcall IopfCompleteRequest(IRP *BugCheckParameter1, unsigned __int8 a2)
       HIBYTE(v2[1].Size) |= 2u;
       v2[1].ThreadListEntry.Flink = Status;
       v10 = Irp;
-      v49 = (int)Status;
+      v48 = (int)Status;
     }
     Control = CurrentStackLocation->Control;
     if ( v10->IoStatus.Status < 0 )
@@ -185,7 +184,7 @@ LABEL_16:
     }
     if ( v8 )
     {
-      PoDeviceAcquireIrp((__int64)Irp, MinorFunction, (__int64)DeviceObject);
+      PoDeviceAcquireIrp(Irp, MinorFunction, (__int64)DeviceObject);
       v14 = Irp;
     }
     if ( (unsigned int)guard_dispatch_icall_no_overrides((__int64)DeviceObject, v14, CurrentStackLocation->Context) == -1073741802 )
@@ -194,9 +193,9 @@ LABEL_16:
     }
     if ( v8 )
     {
-      PoDeviceReleaseIrp((__int64)Irp, MinorFunction, (__int64)DeviceObject);
+      PoDeviceReleaseIrp(Irp, MinorFunction, (__int64)DeviceObject);
     }
-    Flink = v49;
+    Flink = v48;
 LABEL_32:
     ++CurrentStackLocation;
     ++Irp->CurrentLocation;
@@ -233,7 +232,7 @@ LABEL_39:
       if ( Information - 2684354563u <= 0x16 && _bittest64(&v21, Information - 2684354563u) )
       {
         AuxiliaryBuffer = Irp->Tail.Overlay.AuxiliaryBuffer;
-        v51 = AuxiliaryBuffer;
+        v50 = AuxiliaryBuffer;
         Irp->Tail.Overlay.AuxiliaryBuffer = 0LL;
       }
       else
@@ -274,7 +273,7 @@ LABEL_39:
     && (unsigned __int8)guard_dispatch_icall_no_overrides((__int64)&Irp, Irp->Tail.Overlay.OriginalFileObject, a2) )
   {
 LABEL_63:
-    Thread = v50;
+    Thread = v49;
     goto LABEL_64;
   }
   v26 = Irp;
@@ -340,7 +339,7 @@ LABEL_63:
   else
   {
 LABEL_80:
-    Thread = v50;
+    Thread = v49;
   }
   v31 = v26->Flags;
   if ( (v31 & 0x800) != 0 && !v26->PendingReturned )
@@ -362,7 +361,7 @@ LABEL_80:
   }
   v34 = (ULONG_PTR)v26->Tail.Overlay.OriginalFileObject;
   v35 = v26->Tail.Overlay.Thread;
-  v50 = (struct _KTHREAD *)v34;
+  v49 = (struct _KTHREAD *)v34;
   if ( (v31 & 0x200000) == 0 )
   {
     if ( (v31 & 0x2000) == 0 )
@@ -381,7 +380,7 @@ LABEL_80:
   {
     if ( _bittest((const signed __int32 *)&Irp->Flags, 0xDu) )
     {
-      v37 = !IopDoesCompletionNeedsApc((__int64)Irp);
+      v37 = !IopDoesCompletionNeedsApc(Irp);
       goto LABEL_101;
     }
     if ( Irp->Cancel )
@@ -404,7 +403,7 @@ LABEL_106:
     v26 = Irp;
     goto LABEL_107;
   }
-  if ( IopDoesCompletionNeedsApc((__int64)Irp) )
+  if ( IopDoesCompletionNeedsApc(Irp) )
   {
     goto LABEL_106;
   }
@@ -422,17 +421,17 @@ LABEL_107:
   }
   if ( v26->Cancel )
   {
-    v42 = KeAcquireQueuedSpinLock(0xBuLL);
-    v43 = IopDeadIrps;
-    v44 = Irp->Tail.Overlay.Thread;
+    v41 = KeAcquireQueuedSpinLock(0xBuLL);
+    v42 = IopDeadIrps;
+    v43 = Irp->Tail.Overlay.Thread;
     if ( (__int64 *)IopDeadIrps == &IopDeadIrps )
     {
 LABEL_124:
-      if ( v44 )
+      if ( v43 )
       {
         KeInitializeApc(
           (__int64)&Irp->Tail,
-          (__int64)v44,
+          (__int64)v43,
           Irp->ApcEnvironment,
           (__int64)IopCompleteRequest,
           (__int64)IopAbortRequest,
@@ -441,7 +440,7 @@ LABEL_124:
           0LL);
         KeInsertQueueApc((__int64)&Irp->Tail, v34, (__int64)AuxiliaryBuffer, a2);
         AuxiliaryBuffer = 0LL;
-        KeReleaseQueuedSpinLock(0xBuLL, v42);
+        KeReleaseQueuedSpinLock(0xBuLL, v41);
         goto LABEL_64;
       }
     }
@@ -449,28 +448,28 @@ LABEL_124:
     {
       while ( 1 )
       {
-        v45 = *(__int64 **)v43;
-        if ( (PIRP)(v43 - 32) == Irp )
+        v44 = *(__int64 **)v42;
+        if ( (PIRP)(v42 - 32) == Irp )
         {
           break;
         }
-        v43 = *(_QWORD *)v43;
-        if ( v45 == &IopDeadIrps )
+        v42 = *(_QWORD *)v42;
+        if ( v44 == &IopDeadIrps )
         {
           goto LABEL_124;
         }
       }
-      if ( v45[1] != v43 || (v46 = *(__int64 ***)(v43 + 8), *v46 != (__int64 *)v43) )
+      if ( v44[1] != v42 || (v45 = *(__int64 ***)(v42 + 8), *v45 != (__int64 *)v42) )
       {
         __fastfail(3u);
       }
-      *v46 = v45;
-      v45[1] = (__int64)v46;
-      *(_QWORD *)(v43 + 8) = v43;
-      *(_QWORD *)v43 = v43;
-      ObfDereferenceObjectWithTag(v44, 'tlfD');
+      *v45 = v44;
+      v44[1] = (__int64)v45;
+      *(_QWORD *)(v42 + 8) = v42;
+      *(_QWORD *)v42 = v42;
+      ObfDereferenceObjectWithTag(v43, 'tlfD');
     }
-    KeReleaseQueuedSpinLock(0xBuLL, v42);
+    KeReleaseQueuedSpinLock(0xBuLL, v41);
     IopDropIrp(Irp, v34);
     goto LABEL_64;
   }
@@ -491,7 +490,7 @@ LABEL_87:
   }
   else
   {
-    v47[0] = 1LL;
+    v46[0] = 1LL;
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 1 )
     {
@@ -502,14 +501,13 @@ LABEL_87:
       LOBYTE(v39) = 1;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v39);
     }
-    IopCompleteRequest((__int64)&Irp->Tail, 0LL, v47, (ULONG_PTR *)&v50, &v51);
+    IopCompleteRequest((__int64)&Irp->Tail, 0LL, v46, (ULONG_PTR *)&v49, &v50);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v41) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v41);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
-    AuxiliaryBuffer = v51;
+    AuxiliaryBuffer = v50;
   }
 LABEL_64:
   if ( (unsigned int)Feature_2988939579__private_IsEnabledDeviceUsageNoInline() && Thread )

@@ -7,7 +7,7 @@
  */
 
 _QWORD *__fastcall winrt::try_capture<IGamingPosturePositioner,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,_GUID const &>(
-        _QWORD *a1,
+        GUID *a1,
         void (__fastcall *a2)(_QWORD, GUID *, __int64 *, __int64 *),
         _QWORD *a3)
 {
@@ -15,6 +15,6 @@ _QWORD *__fastcall winrt::try_capture<IGamingPosturePositioner,long (&)(IUnknown
 
   v5 = 0LL;
   a2(*a3, &GUID_e0e78cc4_82f7_4d70_bd5c_217e39804a26, &winrt::impl::guid_v<IGamingPosturePositioner>, &v5);
-  *a1 = v5;
-  return a1;
+  *(_QWORD *)&a1->Data1 = v5;
+  return &a1->Data1;
 }

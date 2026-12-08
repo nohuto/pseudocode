@@ -15,7 +15,7 @@ void __fastcall std::_List_node_insert_op2<std::allocator<std::_List_node<std::w
         _QWORD *a3)
 {
   _QWORD *v4; // rbx
-  _QWORD *v6; // r15
+  __int64 *v6; // r15
   _QWORD *v7; // rsi
   __int64 v8; // [rsp+20h] [rbp-18h] BYREF
   _QWORD *v9; // [rsp+28h] [rbp-10h]
@@ -37,7 +37,7 @@ void __fastcall std::_List_node_insert_op2<std::allocator<std::_List_node<std::w
     while ( 1 )
     {
       v9 = 0LL;
-      *v6 = v7;
+      *v6 = (__int64)v7;
       ++a1[1];
       v4 = (_QWORD *)*v4;
 LABEL_5:

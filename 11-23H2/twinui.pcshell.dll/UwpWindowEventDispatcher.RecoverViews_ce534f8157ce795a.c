@@ -31,7 +31,7 @@ __int64 __fastcall UwpWindowEventDispatcher::RecoverViews(
   char v8; // al
   int v9; // eax
   RTL_SRWLOCK *v10; // r12
-  __int64 v11; // r15
+  signed __int64 v11; // r15
   int v12; // eax
   __int64 v14; // rcx
   const WCHAR *v15; // rax
@@ -54,12 +54,12 @@ __int64 __fastcall UwpWindowEventDispatcher::RecoverViews(
   __int64 v32; // [rsp+A8h] [rbp-40h] BYREF
   _QWORD v33[7]; // [rsp+B0h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
-  PCWSTR StringRawBuffer; // [rsp+F0h] [rbp+8h] BYREF
-  _QWORD *v36; // [rsp+100h] [rbp+18h]
+  void *StringRawBuffer; // [rsp+F0h] [rbp+8h] BYREF
+  struct IObjectArray **v36; // [rsp+100h] [rbp+18h]
   int v37; // [rsp+108h] [rbp+20h] BYREF
 
   v36 = a3;
-  StringRawBuffer = (PCWSTR)this;
+  StringRawBuffer = this;
   v26 = this;
   *a3 = 0LL;
   v5 = this + 57;
@@ -179,7 +179,7 @@ LABEL_7:
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
       (const char *)(unsigned int)v12);
   }
-  StringRawBuffer = WindowsGetStringRawBuffer(v7[1], 0LL);
+  StringRawBuffer = (void *)WindowsGetStringRawBuffer(v7[1], 0LL);
   v23 = WindowsGetStringRawBuffer(*v7, 0LL);
   ViewManagerInteropTraceLogging::WindowEventDispatcher_RecoveringViews<unsigned int &,unsigned short const *,unsigned short const *>(
     &v37,

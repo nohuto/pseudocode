@@ -12,7 +12,7 @@ NTSTATUS IoSetFsZeroingOffset(PIRP Irp, ULONG ZeroingOffset)
   int v3; // r10d
   NTSTATUS v4; // r8d
 
-  if ( !IopIrpHasExtensionType((__int64)Irp, 4u) )
+  if ( !IopIrpHasExtensionType(Irp, 4u) )
   {
     return STATUS_NOT_FOUND;
   }

@@ -20,6 +20,7 @@ __int64 __fastcall TR_SetClientAddressesForOffload(
   __int64 v9; // rbp
   _QWORD *v10; // r14
   unsigned int v11; // ebx
+  _QWORD **v12; // rdx
 
   v8 = 0LL;
   v9 = *(_QWORD *)(*(_QWORD *)(a1 + 40) + 120LL);
@@ -29,9 +30,10 @@ __int64 __fastcall TR_SetClientAddressesForOffload(
     v11 = 0;
     TR_ReleaseSegment(a1, *(_QWORD **)(a1 + 176));
     *(_QWORD *)(a1 + 176) = 0LL;
-    if ( *(_QWORD *)(a1 + 208) != a1 + 208 )
+    v12 = (_QWORD **)(a1 + 208);
+    if ( *v12 != v12 )
     {
-      XilCoreCommonBuffer_ReleaseBuffers(v9 + 88);
+      XilCoreCommonBuffer_ReleaseBuffers(v9 + 88, v12);
     }
     *(_DWORD *)(a1 + 20) = a3;
     *(_QWORD *)(a1 + 176) = v10;

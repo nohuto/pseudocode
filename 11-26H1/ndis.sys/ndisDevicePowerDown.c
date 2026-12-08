@@ -240,7 +240,7 @@ LABEL_44:
   {
     SetMiniportDeviceState = ndisPmInitializeMiniport(v3);
   }
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&v3->MiniportOwner);
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&v3->MiniportOwner);
   if ( SetMiniportDeviceState )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

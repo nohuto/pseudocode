@@ -24,7 +24,7 @@ __int64 __fastcall ProcessResetEvent(
         __int64 a3,
         __int64 a4,
         CObservableItemCollectionSink *a5,
-        __int64 a6,
+        struct IObjectCollection *a6,
         Microsoft::WRL::WeakRef *a7)
 {
   bool v8; // bl
@@ -33,7 +33,7 @@ __int64 __fastcall ProcessResetEvent(
   signed int v11; // edi
   unsigned int v12; // r14d
   _QWORD *v13; // r15
-  int (__fastcall *v14)(__int64, _QWORD, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *GetAt)(IObjectCollection *, UINT, const IID *const, void **); // rbx
   __int64 v15; // rdi
   __int64 (__fastcall *v16)(__int64, _QWORD, _QWORD, GUID *, __int64 *); // rbx
   unsigned __int64 v17; // r8
@@ -53,7 +53,7 @@ __int64 __fastcall ProcessResetEvent(
   CObservableItemCollectionSink *v31; // rbx
   __int64 v33; // [rsp+20h] [rbp-91h]
   _QWORD *v35; // [rsp+38h] [rbp-79h] BYREF
-  __int64 v36; // [rsp+40h] [rbp-71h]
+  struct IObjectCollection *v36; // [rsp+40h] [rbp-71h]
   __int64 v37; // [rsp+48h] [rbp-69h]
   unsigned int v38; // [rsp+50h] [rbp-61h] BYREF
   unsigned int v39; // [rsp+54h] [rbp-5Dh]
@@ -76,12 +76,12 @@ __int64 __fastcall ProcessResetEvent(
   v52 = a5;
   v36 = a6;
   v46 = a7;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, a3, a4, a1);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x17u, a3, a4, a1);
   }
   v48 = 0;
-  if ( (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a6 + 24LL))(a6, &v48) >= 0 )
+  if ( ((int (__fastcall *)(struct IObjectCollection *, unsigned int *))a6->lpVtbl->GetCount)(a6, &v48) >= 0 )
   {
     v8 = CObservableItemCollectionSink::ContinueAsyncResetOperation((RTL_SRWLOCK *)a5);
     v9 = operator new(0x30uLL, (const struct std::nothrow_t *)&std::nothrow);
@@ -113,9 +113,13 @@ __int64 __fastcall ProcessResetEvent(
           goto LABEL_38;
         }
         v50 = 0LL;
-        v14 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v36 + 32LL);
+        GetAt = v36->lpVtbl->GetAt;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v50);
-        if ( v14(v36, v12, &GUID_aecc1438_059c_44ad_a2b4_e87f4d3a4987, &v50) >= 0 )
+        if ( ((int (__fastcall *)(struct IObjectCollection *, _QWORD, GUID *, __int64 *))GetAt)(
+               v36,
+               v12,
+               &GUID_aecc1438_059c_44ad_a2b4_e87f4d3a4987,
+               &v50) >= 0 )
         {
           v47 = 0LL;
           v15 = v37;
@@ -243,10 +247,10 @@ LABEL_38:
       }
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       LODWORD(v33) = v11;
-      WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, v30, v37, v33);
+      WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x18u, v30, v37, v33);
     }
     v11 = -2147467259;
     goto LABEL_38;

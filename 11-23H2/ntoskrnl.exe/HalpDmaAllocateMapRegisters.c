@@ -32,7 +32,7 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, unsigned int a2, __in
 {
   __int64 v4; // r15
   unsigned int v5; // ebx
-  unsigned __int64 v8; // rdi
+  __int64 v8; // rdi
   __int64 result; // rax
   __int64 v10; // rdx
   __int64 v11; // rcx
@@ -55,7 +55,7 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, unsigned int a2, __in
   __int64 TranslationEntries; // rax
   __int64 *v29; // r14
   __int64 v30; // r14
-  unsigned __int64 v31; // rbx
+  __int64 v31; // rbx
   __int64 v32; // r15
   _QWORD *v33; // rdi
   PVOID *v34; // rbx
@@ -281,7 +281,7 @@ LABEL_34:
   }
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 160) + 128LL), &LockHandle);
   *(_DWORD *)(*(_QWORD *)(a1 + 160) + 216LL) += v21;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v38 = (unsigned int)KiIrqlFlags;
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )

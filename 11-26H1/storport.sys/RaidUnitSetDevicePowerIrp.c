@@ -48,7 +48,7 @@ __int64 __fastcall RaidUnitSetDevicePowerIrp(__int64 a1, __int64 a2)
 LABEL_14:
       *(_BYTE *)(a1 + 2041) = 1;
       *(_QWORD *)(a1 + 2048) = a2;
-      RaUnitAcquireRemoveLock(a1, a2, 1);
+      RaUnitAcquireRemoveLock(a1, (_IRP *)a2, 1);
       *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
       ExpInterlockedPushEntrySList((PSLIST_HEADER)(v2 + 5008), (PSLIST_ENTRY)(a1 + 2064));
       KeReleaseInStackQueuedSpinLock(&LockHandle);

@@ -16,11 +16,16 @@
  *     <none>
  */
 
-__int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _QWORD *a5)
+__int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        _EVENT_DATA_DESCRIPTOR *a5)
 {
   int v5; // eax
-  _QWORD *v8; // rax
-  _QWORD *v10; // rax
+  _EVENT_DATA_DESCRIPTOR *v8; // rax
+  _EVENT_DATA_DESCRIPTOR *v10; // rax
   _PROCESSOR_NUMBER ProcNumber; // [rsp+30h] [rbp+8h] BYREF
 
   v5 = *(_DWORD *)(a1 + 80);
@@ -29,8 +34,8 @@ __int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(__int64 a1, __int64 a
   {
     *(_DWORD *)a4 = *(_DWORD *)(a1 + 72);
     v10 = a5;
-    *a5 = a4;
-    v10[1] = 4LL;
+    a5->Ptr = a4;
+    *(_QWORD *)&v10->Size = 4LL;
   }
   else if ( v5 == 2 || KeGetProcessorNumberFromIndex(*(ULONG *)(a1 + 56), &ProcNumber) < 0 )
   {
@@ -42,8 +47,8 @@ __int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(__int64 a1, __int64 a
     *(_WORD *)a4 = ProcNumber.Group;
     *(_BYTE *)(a4 + 2) = ProcNumber.Number;
     v8 = a5;
-    *a5 = a4;
-    v8[1] = 3LL;
+    a5->Ptr = a4;
+    *(_QWORD *)&v8->Size = 3LL;
   }
   return a3;
 }

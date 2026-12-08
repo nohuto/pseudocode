@@ -40,7 +40,7 @@ char __fastcall NtfsVerifyAndFixFileNameInIndex(
   __int64 v22; // rdx
   __int64 v23; // rcx
   __int64 *v24; // rax
-  __int64 v25; // r13
+  _LIST_ENTRY *v25; // r13
   char v27; // [rsp+40h] [rbp-208h]
   char v28; // [rsp+41h] [rbp-207h]
   __int64 v32[46]; // [rsp+80h] [rbp-1C8h] BYREF
@@ -163,7 +163,7 @@ LABEL_21:
     {
       v24 = 0LL;
     }
-    v25 = (__int64)a1;
+    v25 = a1;
     NtfsAddIndexEntry((__int64)a1, a4, (__int64)v10, *(_DWORD *)(a3 + 16), v17, v24, (__int64)&v33);
     NtfsUpdateFileNameInParent((__int64)a1, (_QWORD *)a2, &v33, a4, (__int64)v10, 1, 1);
     *(_DWORD *)(a5 + 12) |= 1u;
@@ -172,11 +172,11 @@ LABEL_21:
   }
   else
   {
-    v25 = (__int64)a1;
+    v25 = a1;
   }
   if ( v27 )
   {
-    NtfsCleanupIndexContext(v25, (__int64)v32);
+    NtfsCleanupIndexContext((__int64)v25, (__int64)v32);
   }
   if ( v13 && v13 != L"?" )
   {

@@ -38,9 +38,9 @@ __int64 __fastcall CRoundedRectangleShape::CreateNonIntersectedD2DGeometry(
   __int64 v22; // rcx
   struct ID2D1GeometrySink *v23; // rcx
   struct ID2D1GeometrySink *v24; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v25; // [rsp+38h] [rbp-38h] BYREF
-  __int128 v26; // [rsp+48h] [rbp-28h] BYREF
-  _BYTE v27[16]; // [rsp+58h] [rbp-18h] BYREF
+  struct D2D_RECT_F v25; // [rsp+38h] [rbp-38h] BYREF
+  struct D2D_RECT_F v26; // [rsp+48h] [rbp-28h] BYREF
+  struct D2D_RECT_F v27; // [rsp+58h] [rbp-18h] BYREF
 
   v2 = *((_QWORD *)this + 2);
   v5 = 0;
@@ -51,10 +51,10 @@ __int64 __fastcall CRoundedRectangleShape::CreateNonIntersectedD2DGeometry(
   if ( !CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(v2 + 16)) )
   {
     v24 = 0LL;
-    v26 = *(_OWORD *)CRoundedRectangleGeometryData::GetBaseRect((__int64)v6, (__int64)v27);
+    v26 = *(struct D2D_RECT_F *)CRoundedRectangleGeometryData::GetBaseRect((__int64)v6, &v27);
     v20 = *g_DeviceManager;
     v25 = v26;
-    v21 = (*(__int64 (__fastcall **)(_QWORD, __int128 *, struct ID2D1GeometrySink **))(v20 + 40))(
+    v21 = (*(__int64 (__fastcall **)(_QWORD, struct D2D_RECT_F *, struct ID2D1GeometrySink **))(v20 + 40))(
             g_DeviceManager,
             &v26,
             &v24);
@@ -68,9 +68,9 @@ __int64 __fastcall CRoundedRectangleShape::CreateNonIntersectedD2DGeometry(
 LABEL_4:
     if ( !*a2 )
     {
-      *(_QWORD *)&v25 = 0LL;
+      *(_QWORD *)&v25.left = 0LL;
       Microsoft::WRL::ComPtr<ID2D1PathGeometry>::InternalRelease((__int64 *)&v25);
-      v8 = (*(__int64 (__fastcall **)(_QWORD, __int128 *))(*g_DeviceManager + 80LL))(g_DeviceManager, &v25);
+      v8 = (*(__int64 (__fastcall **)(_QWORD, struct D2D_RECT_F *))(*g_DeviceManager + 80LL))(g_DeviceManager, &v25);
       v5 = v8;
       if ( v8 < 0 )
       {
@@ -78,9 +78,9 @@ LABEL_4:
       }
       else
       {
-        v10 = v25;
+        v10 = *(_QWORD *)&v25.left;
         v24 = 0LL;
-        v11 = *(__int64 (__fastcall **)(__int64, struct ID2D1GeometrySink **))(*(_QWORD *)v25 + 136LL);
+        v11 = *(__int64 (__fastcall **)(__int64, struct ID2D1GeometrySink **))(**(_QWORD **)&v25.left + 136LL);
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
         v12 = v11(v10, &v24);
         v5 = v12;
@@ -99,8 +99,8 @@ LABEL_4:
           }
           else
           {
-            *a2 = (struct ID2D1Geometry *)v25;
-            *(_QWORD *)&v25 = 0LL;
+            *a2 = *(struct ID2D1Geometry **)&v25.left;
+            *(_QWORD *)&v25.left = 0LL;
           }
         }
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
@@ -113,12 +113,12 @@ LABEL_4:
   {
     goto LABEL_4;
   }
-  CRoundedRectangleGeometryData::GetBaseRect(v7, (__int64)&v25);
-  *((float *)&v26 + 1) = (float)(*((float *)&v25 + 1) + *((float *)&v25 + 3)) * 0.5;
-  *(float *)&v26 = (float)(*(float *)&v25 + *((float *)&v25 + 2)) * 0.5;
-  *((_QWORD *)&v26 + 1) = *(_QWORD *)(v17 + 32);
+  CRoundedRectangleGeometryData::GetBaseRect(v7, &v25);
+  v26.top = (float)(v25.top + v25.bottom) * 0.5;
+  v26.left = (float)(v25.left + v25.right) * 0.5;
+  *(_QWORD *)&v26.right = *(_QWORD *)(v17 + 32);
   v24 = 0LL;
-  v18 = (*(__int64 (__fastcall **)(_QWORD, __int128 *, struct ID2D1GeometrySink **))(*g_DeviceManager + 56LL))(
+  v18 = (*(__int64 (__fastcall **)(_QWORD, struct D2D_RECT_F *, struct ID2D1GeometrySink **))(*g_DeviceManager + 56LL))(
           g_DeviceManager,
           &v26,
           &v24);

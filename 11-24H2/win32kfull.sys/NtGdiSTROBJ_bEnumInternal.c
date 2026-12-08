@@ -18,7 +18,7 @@
 
 __int64 __fastcall NtGdiSTROBJ_bEnumInternal(struct _STROBJ *a1, unsigned int *a2, struct _GLYPHPOS **a3, int a4)
 {
-  unsigned int *v6; // r15
+  _DWORD *v6; // r15
   struct _GRETHREAD *CurrentThread; // rax
   UMPDOBJ *v9; // rsi
   STROBJ *v10; // rax
@@ -77,7 +77,7 @@ __int64 __fastcall NtGdiSTROBJ_bEnumInternal(struct _STROBJ *a1, unsigned int *a
     RtlCopyVolatileMemory(a3, &Source, 8uLL);
     if ( (unsigned __int64)v6 >= MmUserProbeAddress )
     {
-      v6 = (unsigned int *)MmUserProbeAddress;
+      v6 = (_DWORD *)MmUserProbeAddress;
     }
     *v6 = v13;
     if ( !(unsigned int)Feature_3364588858__private_IsEnabledDeviceUsageNoInline() && (_DWORD)v13 )

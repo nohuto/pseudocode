@@ -19,7 +19,7 @@ __int64 __fastcall Platform::Collections::Details::VectorGetMany<WindowsInternal
   unsigned int v6; // edi
   __int64 v7; // rbx
   __int64 v8; // rax
-  __int64 v9; // rsi
+  struct IUnknown *v9; // rsi
   __int64 v10; // rcx
 
   v6 = *(_DWORD *)(a3 + 40);
@@ -33,7 +33,7 @@ __int64 __fastcall Platform::Collections::Details::VectorGetMany<WindowsInternal
     while ( 1 )
     {
       v8 = Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(*a1 + 32LL * (unsigned int)(v7 + a2));
-      v9 = v8;
+      v9 = (struct IUnknown *)v8;
       v10 = *(_QWORD *)(a3 + 48);
       if ( !v10 )
       {

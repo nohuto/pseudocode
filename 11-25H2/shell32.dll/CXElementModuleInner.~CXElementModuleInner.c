@@ -24,7 +24,7 @@ void __fastcall CXElementModuleInner::~CXElementModuleInner(CXElementModuleInner
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 33);
+  SafeRelease<IViewSettings>((IUnknown *)this + 33);
   *(_QWORD *)this = &CElementWithSite::`vftable'{for `DirectUI::Element'};
   *((_QWORD *)this + 25) = &CControlPanelPage::`vftable'{for `IUnknown'};
   *((_QWORD *)this + 26) = &CPreviewBackground::`vftable';

@@ -17,10 +17,10 @@
 
 void __fastcall CmpUnlockHashEntry(char *P, unsigned int a2)
 {
-  __int64 *v3; // rdi
-  signed __int64 v4; // rax
+  struct _LIST_ENTRY *v3; // rdi
+  signed __int64 Flink; // rax
   signed __int64 v5; // r8
-  __int64 v6; // rtt
+  struct _LIST_ENTRY *v6; // rtt
   char *v7; // rdi
   __int64 v8; // rax
   char **v9; // rcx
@@ -29,18 +29,20 @@ void __fastcall CmpUnlockHashEntry(char *P, unsigned int a2)
   void *v12; // rcx
   void *v13; // rcx
 
-  v3 = (__int64 *)(*((_QWORD *)P + 206)
-                 + 24LL
-                 * (((101027 * (a2 ^ (a2 >> 9))) ^ ((101027 * (a2 ^ (a2 >> 9))) >> 9)) & (*((_DWORD *)P + 414) - 1)));
-  v3[1] = 0LL;
+  v3 = (struct _LIST_ENTRY *)(*((_QWORD *)P + 206)
+                            + 24LL
+                            * (((101027 * (a2 ^ (a2 >> 9))) ^ ((101027 * (a2 ^ (a2 >> 9))) >> 9)) & (*((_DWORD *)P + 414) - 1)));
+  v3->Blink = 0LL;
   _m_prefetchw(v3);
-  v4 = *v3;
-  v5 = *v3 - 16;
-  if ( (unsigned __int64)*v3 >> 4 <= 1 )
+  Flink = (signed __int64)v3->Flink;
+  v5 = (signed __int64)&v3->Flink[-1];
+  if ( (unsigned __int64)v3->Flink >> 4 <= 1 )
   {
     v5 = 0LL;
   }
-  if ( (v4 & 2) != 0 || (v6 = *v3, v6 != _InterlockedCompareExchange64(v3, v5, v4)) )
+  if ( (Flink & 2) != 0
+    || (v6 = v3->Flink,
+        v6 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v3, v5, Flink)) )
   {
     ExfReleasePushLock(v3);
   }

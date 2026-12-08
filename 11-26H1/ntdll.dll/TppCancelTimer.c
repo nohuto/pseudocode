@@ -24,18 +24,18 @@ char __fastcall TppCancelTimer(__int64 a1, _RTL_SRWLOCK *a2, char a3)
   _DWORD *SharedData; // rdx
   char v10; // r15
   unsigned __int8 *v11; // rcx
-  __int64 v12; // r13
+  _RTL_SRWLOCK *v12; // r13
   _BYTE *v13; // rdx
   __int64 v14; // r12
   _DWORD *v15; // rdx
-  _QWORD *v16; // rcx
+  _QWORD *Value; // rcx
   __int64 v17; // r8
-  __int64 *v18; // r8
+  _RTL_SRWLOCK *v18; // r8
   __int64 v19; // rax
   _QWORD *v20; // rdx
   _QWORD *v21; // rdx
   __int64 v22; // r9
-  _QWORD *Value; // r11
+  _QWORD *v23; // r11
   _RTL_SRWLOCK *v24; // r8
   __int64 v25; // rax
   _QWORD *v26; // rcx
@@ -49,7 +49,7 @@ char __fastcall TppCancelTimer(__int64 a1, _RTL_SRWLOCK *a2, char a3)
   _DWORD Fields[2]; // [rsp+30h] [rbp-78h] BYREF
   __int128 v35; // [rsp+38h] [rbp-70h]
   __int64 v36; // [rsp+48h] [rbp-60h]
-  __int64 v37; // [rsp+50h] [rbp-58h]
+  _RTL_SRWLOCK *v37; // [rsp+50h] [rbp-58h]
   __int64 v38; // [rsp+58h] [rbp-50h]
 
   v3 = *(_BYTE *)(a1 + 354);
@@ -71,7 +71,7 @@ char __fastcall TppCancelTimer(__int64 a1, _RTL_SRWLOCK *a2, char a3)
     v8 = 16LL;
   }
   v11 = (_BYTE *)(&SharedUserData + 902);
-  v12 = (__int64)&a2[v8];
+  v12 = &a2[v8];
   if ( SharedData && *SharedData )
   {
     v13 = (char *)NtCurrentPeb()->SharedData + 556;
@@ -99,69 +99,69 @@ char __fastcall TppCancelTimer(__int64 a1, _RTL_SRWLOCK *a2, char a3)
   RtlAcquireSRWLockExclusive(a2);
   if ( *(_BYTE *)(a1 + 352) )
   {
-    v16 = (_QWORD *)(a1 + 248);
+    Value = (_QWORD *)(a1 + 248);
     v17 = 3LL;
     if ( !v10 )
     {
       v17 = 18LL;
     }
-    v18 = (__int64 *)&a2[v17];
-    if ( v16 == (_QWORD *)*v18 )
+    v18 = &a2[v17];
+    if ( Value == (_QWORD *)v18->Value )
     {
-      v16 = (_QWORD *)*v18;
+      Value = (_QWORD *)v18->Value;
     }
     else
     {
-      v19 = *v16;
-      if ( *(_QWORD **)(*v16 + 8LL) != v16
-        || (v20 = *(_QWORD **)(a1 + 256), (_QWORD *)*v20 != v16)
+      v19 = *Value;
+      if ( *(_QWORD **)(*Value + 8LL) != Value
+        || (v20 = *(_QWORD **)(a1 + 256), (_QWORD *)*v20 != Value)
         || (*v20 = v19,
             *(_QWORD *)(v19 + 8) = v20,
             v21 = (_QWORD *)(a1 + 264),
-            *(_QWORD *)(a1 + 256) = v16,
-            *v16 = v16,
+            *(_QWORD *)(a1 + 256) = Value,
+            *Value = Value,
             v22 = *(_QWORD *)(a1 + 264),
             *(_QWORD *)(v22 + 8) != a1 + 264) )
       {
 LABEL_19:
         __fastfail(3u);
       }
-      v30 = (_QWORD *)*v18;
+      v30 = (_QWORD *)v18->Value;
       *v30 = v22;
       v30[1] = v21;
       *(_QWORD *)(v22 + 8) = v30;
       *v21 = v30;
-      *v18 = (__int64)v16;
+      v18->Value = (unsigned __int64)Value;
     }
-    v16[4] = 0LL;
+    Value[4] = 0LL;
     TppPHExtractMin(v18);
-    Value = (_QWORD *)(a1 + 288);
+    v23 = (_QWORD *)(a1 + 288);
     if ( !v10 )
     {
       v14 = 17LL;
     }
     v24 = &a2[v14];
-    if ( Value == (_QWORD *)a2[v14].Value )
+    if ( v23 == (_QWORD *)a2[v14].Value )
     {
-      Value = (_QWORD *)a2[v14].Value;
+      v23 = (_QWORD *)a2[v14].Value;
     }
     else
     {
-      v25 = *Value;
-      if ( *(_QWORD **)(*Value + 8LL) != Value )
+      v25 = *v23;
+      if ( *(_QWORD **)(*v23 + 8LL) != v23 )
       {
         goto LABEL_19;
       }
       v26 = *(_QWORD **)(a1 + 296);
-      if ( (_QWORD *)*v26 != Value )
+      if ( (_QWORD *)*v26 != v23 )
       {
         goto LABEL_19;
       }
       *v26 = v25;
       *(_QWORD *)(v25 + 8) = v26;
       v27 = (_QWORD *)(a1 + 304);
-      *(_QWORD *)(a1 + 296) = Value;
-      *Value = Value;
+      *(_QWORD *)(a1 + 296) = v23;
+      *v23 = v23;
       v28 = *(_QWORD *)(a1 + 304);
       if ( *(_QWORD *)(v28 + 8) != a1 + 304 )
       {
@@ -172,11 +172,11 @@ LABEL_19:
       v29[1] = v27;
       *(_QWORD *)(v28 + 8) = v29;
       *v27 = v29;
-      v24->Value = (unsigned __int64)Value;
+      v24->Value = (unsigned __int64)v23;
     }
-    Value[4] = 0LL;
-    TppPHExtractMin((__int64 *)&a2[v14]);
-    TppUpdateSubQueueTimer(v12, (v3 & 2) != 0);
+    v23[4] = 0LL;
+    TppPHExtractMin(&a2[v14]);
+    TppUpdateSubQueueTimer((__int64)v12, (v3 & 2) != 0);
     *(_BYTE *)(a1 + 352) = 0;
     RtlReleaseSRWLockExclusive(a2);
     *(_DWORD *)(a1 + 348) = 0;

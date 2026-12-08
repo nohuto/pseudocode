@@ -221,9 +221,9 @@ void __fastcall PiDevCfgLogDeviceStarted(__int64 a1)
     {
       if ( (byte_140EF466A & 0x40) != 0 )
       {
-        PnpGetLogString((__int64)&DestinationString);
-        PnpGetLogString((__int64)v27);
-        LogString = PnpGetLogString((__int64)v30);
+        PnpGetLogString(&DestinationString);
+        PnpGetLogString((UNICODE_STRING *)v27);
+        LogString = PnpGetLogString((UNICODE_STRING *)v30);
         v26 = v18;
         LOBYTE(v25) = 14;
         v24 = (const wchar_t *)v16;
@@ -246,9 +246,9 @@ LABEL_58:
     }
     else if ( ((unsigned __int8)v3 & (unsigned __int8)byte_140EF466A) != 0 )
     {
-      PnpGetLogString((__int64)&DestinationString);
-      PnpGetLogString((__int64)v27);
-      LogString = PnpGetLogString((__int64)v30);
+      PnpGetLogString(&DestinationString);
+      PnpGetLogString((UNICODE_STRING *)v27);
+      LogString = PnpGetLogString((UNICODE_STRING *)v30);
       v15 = *(unsigned int *)(a1 + 404);
       v26 = v21;
       v25 = *(_DWORD *)(a1 + 404);

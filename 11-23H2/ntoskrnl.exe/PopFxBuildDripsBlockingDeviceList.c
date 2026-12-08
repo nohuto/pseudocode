@@ -25,8 +25,8 @@ __int64 __fastcall PopFxBuildDripsBlockingDeviceList(unsigned __int64 a1, _QWORD
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR i; // rsi
   _QWORD *v7; // r14
-  _QWORD *v8; // rax
-  _QWORD *v9; // r13
+  _QWORD **v8; // rax
+  __int64 *v9; // r13
   __int64 *v10; // rsi
   __int64 v11; // rax
   __int64 *v12; // rax
@@ -110,8 +110,8 @@ __int64 __fastcall PopFxBuildDripsBlockingDeviceList(unsigned __int64 a1, _QWORD
     if ( *(_QWORD *)(i + 48) && PopFxIsDripsBlockingDevice(i, a1, (unsigned int *)(i + 888)) )
     {
       PopFxAddRefDevice(i);
-      v8 = (_QWORD *)a2[1];
-      if ( (_QWORD *)*v8 != a2 )
+      v8 = (_QWORD **)a2[1];
+      if ( *v8 != a2 )
       {
         __fastfail(3u);
       }
@@ -123,10 +123,10 @@ __int64 __fastcall PopFxBuildDripsBlockingDeviceList(unsigned __int64 a1, _QWORD
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopFxDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopFxDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopFxDeviceListLock);
-  v9 = (_QWORD *)*a2;
+  v9 = (__int64 *)*a2;
   if ( (_QWORD *)*a2 != a2 )
   {
     while ( 1 )
@@ -181,7 +181,7 @@ LABEL_62:
         break;
       }
 LABEL_63:
-      v9 = (_QWORD *)*v9;
+      v9 = (__int64 *)*v9;
       if ( v9 == a2 )
       {
         return (unsigned int)DevicePropertyData;
@@ -327,7 +327,7 @@ LABEL_58:
                   &v51);
               }
             }
-            v9[3] = Pool2;
+            v9[3] = (__int64)Pool2;
             *((_DWORD *)v9 + 8) = v20;
             goto LABEL_63;
           }

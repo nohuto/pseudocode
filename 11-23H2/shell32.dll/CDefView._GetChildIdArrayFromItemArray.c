@@ -14,13 +14,13 @@
 
 __int64 __fastcall CDefView::_GetChildIdArrayFromItemArray(
         __int64 a1,
-        __int64 a2,
+        struct IObjectCollection *a2,
         HDPA *a3,
         unsigned int *a4,
         _QWORD *a5)
 {
   int v8; // ebx
-  HDPA v9; // rax
+  struct _DPA *v9; // rax
   void *v10; // rcx
   unsigned int v11; // r9d
   _QWORD *v12; // rsi
@@ -33,7 +33,7 @@ __int64 __fastcall CDefView::_GetChildIdArrayFromItemArray(
 
   *a5 = 0LL;
   *a4 = 0;
-  v8 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 24LL))(a2, &cItemGrow);
+  v8 = ((__int64 (__fastcall *)(struct IObjectCollection *, int *))a2->lpVtbl->GetCount)(a2, &cItemGrow);
   if ( v8 >= 0 && cItemGrow )
   {
     v9 = DPA_Create(cItemGrow);
@@ -60,7 +60,7 @@ __int64 __fastcall CDefView::_GetChildIdArrayFromItemArray(
         {
           goto LABEL_23;
         }
-        v15 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL))(
+        v15 = ((__int64 (__fastcall *)(struct IObjectCollection *, _QWORD, GUID *, __int64 *))a2->lpVtbl->GetAt)(
                 a2,
                 (unsigned int)i,
                 &GUID_aecc1438_059c_44ad_a2b4_e87f4d3a4987,

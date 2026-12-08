@@ -30,7 +30,7 @@ __int64 __fastcall CSurfaceBrush::SetSurface(
   float *v11; // rdx
   const struct D2D_RECT_F *v12; // r10
   unsigned int v13; // edx
-  const struct CResource *v15; // rdi
+  struct CResource *v15; // rdi
   void **CommonRenderStrategy; // r13
   signed __int32 v17; // eax
   _QWORD v18[5]; // [rsp+40h] [rbp-31h] BYREF
@@ -51,7 +51,7 @@ __int64 __fastcall CSurfaceBrush::SetSurface(
       && a2
       && (*(unsigned __int8 (__fastcall **)(struct CResource *, __int64))(*(_QWORD *)a2 + 64LL))(a2, 34LL) )
     {
-      v15 = (const struct CResource *)*((_QWORD *)a2 + 9);
+      v15 = (struct CResource *)*((_QWORD *)a2 + 9);
     }
     CommonRenderStrategy = a5;
     if ( !a5 )

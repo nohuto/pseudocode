@@ -10,7 +10,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall WrapSinkAndAdviseCollection(__int64 a1, struct ICollectionEventSink *a2, HWND a3, _DWORD *a4)
+__int64 __fastcall WrapSinkAndAdviseCollection(IUnknown *a1, struct ICollectionEventSink *a2, HWND a3, _DWORD *a4)
 {
   unsigned int v8; // ebx
   CCollectionSink *v9; // rax
@@ -24,7 +24,7 @@ __int64 __fastcall WrapSinkAndAdviseCollection(__int64 a1, struct ICollectionEve
     v10 = CCollectionSink::CCollectionSink(v9, a2, a3);
     if ( v10 )
     {
-      v8 = (*(__int64 (__fastcall **)(__int64, CCollectionSink *, _DWORD *))(*(_QWORD *)a1 + 112LL))(a1, v10, a4);
+      v8 = ((__int64 (__fastcall *)(IUnknown *, CCollectionSink *, _DWORD *))a1->lpVtbl[4].Release)(a1, v10, a4);
       CCollectionSink::Release(v10);
     }
   }

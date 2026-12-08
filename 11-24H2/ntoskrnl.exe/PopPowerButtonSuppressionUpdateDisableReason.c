@@ -30,7 +30,7 @@ __int64 __fastcall PopPowerButtonSuppressionUpdateDisableReason(char a1, char a2
   byte_140F096A1 = v6 == 0;
   if ( v4 == v6 )
   {
-    return PopReleaseRwLock(&PopPowerButtonSuppressionLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopPowerButtonSuppressionLock);
   }
   else
   {

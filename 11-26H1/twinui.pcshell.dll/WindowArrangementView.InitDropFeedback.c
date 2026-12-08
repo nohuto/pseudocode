@@ -52,7 +52,7 @@ __int64 __fastcall WindowArrangementView::InitDropFeedback(WindowArrangementView
   if ( Instance >= 0 )
   {
     v8 = *(__m128i *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       &v19,
+                       (struct tagRECT *)&v19,
                        (__int64)v17,
                        (__int64)this);
     v19 = v8;

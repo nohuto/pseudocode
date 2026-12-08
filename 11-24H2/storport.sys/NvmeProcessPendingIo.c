@@ -342,7 +342,7 @@ LABEL_2:
             {
               IoQueueWorkItem(
                 *(PIO_WORKITEM *)(v23 + 1032),
-                NvmeControllerRefillShadowQueueRoutine,
+                (PIO_WORKITEM_ROUTINE)NvmeControllerRefillShadowQueueRoutine,
                 DelayedWorkQueue,
                 *(PVOID *)(v11 + 24));
             }
@@ -356,7 +356,7 @@ LABEL_2:
       KeLowerIrql(v14);
       if ( v13 )
       {
-        v24 = NvmeNamespaceProcessRequest(*(_QWORD *)(v11 + 24), v17, v206);
+        v24 = NvmeNamespaceProcessRequest(*(_QWORD *)(v11 + 24), (_IRP *)v17, v206);
         v25 = v206;
         v26 = v24;
         goto LABEL_163;
@@ -655,7 +655,7 @@ LABEL_129:
                   if ( v208 )
                   {
                     FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v28 + 16), v35);
-                    FreeNVMeChainedIoSplitContext(*(_QWORD *)(v28 + 16), v25, v210, v17);
+                    FreeNVMeChainedIoSplitContext(*(_QWORD *)(v28 + 16), v25, v210, (_IRP *)v17);
                     if ( FeatureFixFUAForReadIoPerf )
                     {
                       IoPriorityHint = IoGetIoPriorityHint((PIRP)v17);
@@ -856,7 +856,7 @@ LABEL_83:
             v205 = v65;
             v198 = v197 != 3;
             LOBYTE(v192) = v198;
-            v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(Alignment + 1144) + 8LL) + 112LL))(
+            v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(Alignment + 1144) + 8LL) + 112LL))(
                     *(_QWORD *)(Alignment + 1144),
                     *(_QWORD *)(Alignment + 8),
                     v223,
@@ -870,7 +870,7 @@ LABEL_83:
             if ( v26 == -1073741789 )
             {
               LOBYTE(v192) = v198;
-              v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(v218[8].Alignment + 1144) + 8LL) + 88LL))(
+              v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, int))(*(_QWORD *)(*(_QWORD *)(v218[8].Alignment + 1144) + 8LL) + 88LL))(
                       *(_QWORD *)(v218[8].Alignment + 1144),
                       *(_QWORD *)(v218[8].Alignment + 8),
                       v66,
@@ -1024,7 +1024,7 @@ LABEL_185:
               {
                 IoQueueWorkItem(
                   *(PIO_WORKITEM *)(v116 + 1032),
-                  NvmeControllerRefillShadowQueueRoutine,
+                  (PIO_WORKITEM_ROUTINE)NvmeControllerRefillShadowQueueRoutine,
                   DelayedWorkQueue,
                   *(PVOID *)(v104 + 24));
               }
@@ -1038,7 +1038,7 @@ LABEL_185:
         KeLowerIrql(v107);
         if ( v106 )
         {
-          v117 = NvmeNamespaceProcessRequest(*(_QWORD *)(v104 + 24), v110, v99);
+          v117 = NvmeNamespaceProcessRequest(*(_QWORD *)(v104 + 24), (_IRP *)v110, v99);
           goto LABEL_331;
         }
         if ( IoGetIoAttributionHandle((PIRP)v110, &OpaqueHandle) >= 0 )
@@ -1332,7 +1332,7 @@ LABEL_314:
                   if ( v209 )
                   {
                     FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v119 + 16), v126);
-                    FreeNVMeChainedIoSplitContext(*(_QWORD *)(v119 + 16), v99, v210, v110);
+                    FreeNVMeChainedIoSplitContext(*(_QWORD *)(v119 + 16), v99, v210, (_IRP *)v110);
                     if ( FeatureFixFUAForReadIoPerf )
                     {
                       v183 = IoGetIoPriorityHint((PIRP)v110);
@@ -1543,7 +1543,7 @@ LABEL_266:
               LOBYTE(v192) = v205 != 3;
               v204 = v157;
               v201 = v205 != 3;
-              v117 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v159 + 1144) + 8LL) + 112LL))(
+              v117 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v159 + 1144) + 8LL) + 112LL))(
                        *(_QWORD *)(v159 + 1144),
                        *(_QWORD *)(v159 + 8),
                        v222,
@@ -1557,7 +1557,7 @@ LABEL_266:
               if ( v117 == -1073741789 )
               {
                 LOBYTE(v192) = v201;
-                v117 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(v218[8].Alignment + 1144) + 8LL) + 88LL))(
+                v117 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, int))(*(_QWORD *)(*(_QWORD *)(v218[8].Alignment + 1144) + 8LL) + 88LL))(
                          *(_QWORD *)(v218[8].Alignment + 1144),
                          *(_QWORD *)(v218[8].Alignment + 8),
                          v158,

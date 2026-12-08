@@ -12,26 +12,26 @@
 
 __int64 __fastcall ACPIDeviceIrpWarmEjectRequest(
         _QWORD *a1,
-        __int64 a2,
+        _IRP *a2,
         void (__fastcall *a3)(__int64, __int64, __int64),
         char a4)
 {
-  __int64 v4; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   char v7; // r10
   const char *v8; // rdx
   const char *v11; // r8
-  unsigned int v12; // ecx
+  unsigned int Length; // ecx
   __int64 v13; // rbp
   __int64 v14; // rax
   int v15; // eax
-  int v16; // esi
+  int Status; // esi
 
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v7 = 0;
   v8 = byte_140073290;
   v11 = byte_140073290;
-  v12 = *(_DWORD *)(v4 + 8);
-  v13 = (v12 >> 8) & 0xF;
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  v13 = (Length >> 8) & 0xF;
   if ( a1 )
   {
     v14 = a1[1];
@@ -47,7 +47,7 @@ __int64 __fastcall ACPIDeviceIrpWarmEjectRequest(
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    if ( (v12 & 0xF00) < 0x700 )
+    if ( (Length & 0xF00) < 0x700 )
     {
       v15 = AcpiSystemStateTranslation[v13];
     }
@@ -61,21 +61,21 @@ __int64 __fastcall ACPIDeviceIrpWarmEjectRequest(
       0xAu,
       0x24u,
       (LPGUID)&WPP_2c64a3eb75823feba16c7995e2df05b8_Traceguids,
-      a2,
+      (char)a2,
       v15,
       v7,
       v8,
       v11);
   }
-  if ( *(_BYTE *)(a2 + 65) )
+  if ( a2->PendingReturned )
   {
-    *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
-  v16 = *(_DWORD *)(a2 + 48);
-  if ( v16 >= 0 )
+  Status = a2->IoStatus.Status;
+  if ( Status >= 0 )
   {
-    return ACPIDeviceInitializePowerRequest((__int64)a1, v13, 0LL, a3, a2, 0, 3, a4 != 0 ? 0x80 : 0);
+    return ACPIDeviceInitializePowerRequest((__int64)a1, v13, 0LL, a3, (__int64)a2, 0, 3, a4 != 0 ? 0x80 : 0);
   }
-  a3((__int64)a1, a2, (unsigned int)v16);
-  return (unsigned int)v16;
+  a3((__int64)a1, (__int64)a2, (unsigned int)Status);
+  return (unsigned int)Status;
 }

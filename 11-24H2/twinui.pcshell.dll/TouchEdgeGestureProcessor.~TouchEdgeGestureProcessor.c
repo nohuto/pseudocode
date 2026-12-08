@@ -23,7 +23,7 @@ void __fastcall TouchEdgeGestureProcessor::~TouchEdgeGestureProcessor(
   __int64 v6; // r9
   __int64 v7; // rdx
   Concurrency::details::_RefCounter *v8; // rcx
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_InputDrivenEdgeAnimations>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_InputDrivenEdgeAnimations>::GetImpl'::`2'::impl,
@@ -33,8 +33,8 @@ void __fastcall TouchEdgeGestureProcessor::~TouchEdgeGestureProcessor(
   if ( *((_QWORD *)this + 13) )
   {
     TouchEdgeGestureProcessor::UpdateTouchEdgeGestureRegistration((__int64)this, 0, v5, v6);
-    v9 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 13, &v9);
+    v9.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 13, &v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((TouchEdgeGestureProcessor *)((char *)this + 112));

@@ -63,7 +63,7 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(
            (__int64 **)this + 48,
            &v23);
     v7 = (char *)this + 400;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 50, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"ThumbnailScale");
     winrt::impl::consume_Windows_UI_Composition_ICompositionPropertySet<winrt::Windows::UI::Composition::ICompositionPropertySet>::InsertScalar(
@@ -94,7 +94,7 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(
            &v23,
            v21);
     v10 = (char *)this + 536;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 67, v9);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 67, v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     v11 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))v7;
     if ( *(_QWORD *)v7 )

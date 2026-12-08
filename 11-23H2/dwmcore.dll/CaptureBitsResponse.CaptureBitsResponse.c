@@ -58,7 +58,7 @@ CaptureBitsResponse *__fastcall CaptureBitsResponse::CaptureBitsResponse(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_RTCAPTURE_Start,
       v12,
       1u,

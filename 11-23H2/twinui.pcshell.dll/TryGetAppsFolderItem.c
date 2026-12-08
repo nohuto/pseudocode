@@ -60,7 +60,7 @@ _QWORD *__fastcall TryGetAppsFolderItem(_QWORD *a1, SecondaryTileIdentifierHelpe
     *a1 = 0LL;
     if ( v12 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v12);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v12);
     }
   }
   else

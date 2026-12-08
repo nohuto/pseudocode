@@ -16,7 +16,7 @@ __int64 __fastcall CTasksFolder::_GetAppletNameFromTaskIDList(
         unsigned __int16 **a3)
 {
   int PropertyStorageFromIDList; // ebx
-  __int64 *v6; // [rsp+20h] [rbp-18h] BYREF
+  struct IPropertyStore *v6; // [rsp+20h] [rbp-18h] BYREF
 
   *a3 = 0LL;
   v6 = 0LL;

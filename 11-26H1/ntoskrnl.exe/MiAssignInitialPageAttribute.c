@@ -14,10 +14,10 @@
 
 __int64 __fastcall MiAssignInitialPageAttribute(__int64 a1, int a2)
 {
-  __int64 v4; // rdx
+  int v4; // edx
   unsigned __int8 CurrentIrql; // bl
   __int64 result; // rax
-  unsigned int v7; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+50h] [rbp+8h] BYREF
 
   if ( MiMirrorInSingleProcessorMode() )
   {
@@ -35,7 +35,7 @@ __int64 __fastcall MiAssignInitialPageAttribute(__int64 a1, int a2)
       LOBYTE(v4) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4);
     }
-    v7 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
@@ -59,8 +59,7 @@ __int64 __fastcall MiAssignInitialPageAttribute(__int64 a1, int a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v4) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       result = CurrentIrql;
       __writecr8(CurrentIrql);

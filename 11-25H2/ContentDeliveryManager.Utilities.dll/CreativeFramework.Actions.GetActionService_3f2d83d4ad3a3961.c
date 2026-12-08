@@ -16,7 +16,7 @@ __int64 __fastcall CreativeFramework::Actions::GetActionService(__int64 a1, int 
 {
   __int64 *v8; // rbx
   __int64 *v9; // rax
-  _QWORD *v10; // rax
+  __int64 *v10; // rax
   _WORD *v11; // rcx
   _QWORD *v12; // rax
   __int64 v13; // r8
@@ -34,13 +34,13 @@ __int64 __fastcall CreativeFramework::Actions::GetActionService(__int64 a1, int 
   {
     v10 = v9 + 4;
     v11 = v10 + 4;
-    if ( v10[7] >= 8uLL )
+    if ( (unsigned __int64)v10[7] >= 8 )
     {
       v11 = *(_WORD **)v11;
     }
-    if ( v10[3] >= 8uLL )
+    if ( (unsigned __int64)v10[3] >= 8 )
     {
-      v10 = (_QWORD *)*v10;
+      v10 = (__int64 *)*v10;
     }
     v16[0] = v10;
     v16[1] = v11;

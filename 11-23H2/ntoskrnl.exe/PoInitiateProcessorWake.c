@@ -51,7 +51,7 @@ char __fastcall PoInitiateProcessorWake(unsigned int a1)
         {
           v13[0] = 2097153;
           memset(&v13[1], 0, 0x104uLL);
-          KiCopyAffinityEx((__int64)v13, 0x20u, (unsigned __int16 *)(v3 + 80));
+          KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v13, 0x20u, (unsigned __int16 *)(v3 + 80));
           if ( !(unsigned int)KeIsEmptyAffinityEx(v13) )
           {
             HalRequestIpi(0, v13);

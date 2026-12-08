@@ -36,7 +36,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   __int64 v11; // rax
   int v12; // r13d
   int v13; // r12d
-  int v14; // esi
+  __int64 v14; // rsi
   int v15; // eax
   unsigned int v16; // ebx
   int v17; // eax
@@ -47,7 +47,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   CEndpointStoreCache *v22; // rcx
   unsigned int v23; // edi
   int EndpointStore; // eax
-  struct CEndpointStore *v25; // rbx
+  _RTL_CRITICAL_SECTION *v25; // rbx
   void (__fastcall *v26)(struct IAudioDuckingManager *, _QWORD); // rdi
   unsigned int v27; // eax
   __int64 v28; // rax
@@ -100,16 +100,16 @@ __int64 __fastcall CVADServer::InitializePolicy(
   }
   if ( (v10 & 0xA0000) == 0 )
   {
-    v14 = (v13 != 0) + 2;
+    LODWORD(v14) = (v13 != 0) + 2;
   }
   if ( !(*(unsigned int (__fastcall **)(struct CEndpointCharacteristics *))(*(_QWORD *)a3 + 56LL))(a3) )
   {
-    v14 |= 8u;
+    LODWORD(v14) = v14 | 8;
     *((_BYTE *)this + 240) = 0;
   }
   if ( (*(unsigned int (__fastcall **)(struct CEndpointCharacteristics *))(*(_QWORD *)a3 + 56LL))(a3) == 1 )
   {
-    v14 &= ~2u;
+    LODWORD(v14) = v14 & 0xFFFFFFFD;
     if ( !*((_BYTE *)a3 + 8236) )
     {
       *((_BYTE *)this + 240) = 0;
@@ -117,7 +117,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   }
   if ( !(*(unsigned int (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)a2 + 96LL))(a2) && (v10 & 0x2000000) != 0 )
   {
-    v14 |= 0x20u;
+    LODWORD(v14) = v14 | 0x20;
   }
   *((_DWORD *)this + 59) = v10;
   v15 = CAudioSessionInstanceId::Initialize(
@@ -172,7 +172,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
           }
           else
           {
-            v25 = v36;
+            v25 = (_RTL_CRITICAL_SECTION *)v36;
             *((_QWORD *)this + 16) = *((_QWORD *)v36 + 12);
             if ( g_DuckingManager )
             {
@@ -189,7 +189,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
               }
               if ( !v28 )
               {
-                v14 |= 4u;
+                LODWORD(v14) = v14 | 4;
               }
             }
             v29 = (*(__int64 (__fastcall **)(struct IAudioPolicyManager *))(*(_QWORD *)g_PolicyManager + 208LL))(g_PolicyManager);
@@ -202,12 +202,12 @@ __int64 __fastcall CVADServer::InitializePolicy(
             {
               CPolicyConfig::DisconnectAllRenderEndpoints(v30);
             }
-            if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
               WPP_SF_q(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0xCu,
                 (__int64)&WPP_09ae8f41bb453bc35d3b802f4338d8f9_Traceguids,
                 this);
@@ -223,7 +223,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
             v23 = EndpointStore;
             if ( EndpointStore >= 0 )
             {
-              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v25);
+              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v25);
               v23 = 0;
 LABEL_37:
               ATL::CStringData::Release(v41);
@@ -238,7 +238,7 @@ LABEL_37:
             (const char *)(unsigned int)EndpointStore);
           wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v36);
         }
-        wil::details::lambda_call__lambda_bc7259ce5c15dd8eb87bc846ef8d4aa0___::_lambda_call__lambda_bc7259ce5c15dd8eb87bc846ef8d4aa0___((__int64)&v42);
+        wil::details::lambda_call__lambda_bc7259ce5c15dd8eb87bc846ef8d4aa0___::_lambda_call__lambda_bc7259ce5c15dd8eb87bc846ef8d4aa0___(&v42);
         goto LABEL_37;
       }
       v23 = -2147024882;

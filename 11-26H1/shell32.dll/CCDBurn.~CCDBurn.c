@@ -41,5 +41,5 @@ void __fastcall CCDBurn::~CCDBurn(CCDBurn *this)
     CloseHandle(v3);
   }
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

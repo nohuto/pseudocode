@@ -44,11 +44,11 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   __int64 v4; // r14
   __int64 v5; // r12
   unsigned int v9; // r13d
-  struct Gre::Base::SESSION_GLOBALS *v10; // rsi
-  int v11; // ecx
+  __int64 v10; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v11; // rsi
+  int v12; // ecx
   LONG x; // edx
   LONG y; // r8d
-  LONG v14; // ecx
   int v15; // ebx
   __int64 v16; // r8
   int v17; // eax
@@ -131,18 +131,18 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   v77 = a2;
   v9 = 1;
   v79 = Gre::Base::Globals(a1);
-  v10 = v79;
+  v11 = v79;
   if ( a2 )
   {
-    v11 = *((_DWORD *)a1 + 26) - *((_DWORD *)a1 + 24);
+    v12 = *((_DWORD *)a1 + 26) - *((_DWORD *)a1 + 24);
     *((_DWORD *)a1 + 28) = a2->x;
     *((_DWORD *)a1 + 29) = a2->y;
     x = a2->x;
     y = a2->y;
-    si128.right = a2->x + v11;
-    v14 = y + *((_DWORD *)a1 + 27) - *((_DWORD *)a1 + 25);
+    si128.right = a2->x + v12;
+    v10 = (unsigned int)(y + *((_DWORD *)a1 + 27) - *((_DWORD *)a1 + 25));
     si128.left = x;
-    si128.bottom = v14;
+    si128.bottom = v10;
     si128.top = y;
   }
   else
@@ -158,7 +158,7 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   {
     v15 = 32;
   }
-  v16 = *(_QWORD *)(W32GetSessionState() + 96);
+  v16 = *(_QWORD *)(W32GetSessionState(v10) + 96);
   v17 = *(_DWORD *)a1;
   v18 = *(_DWORD *)a1 & 0x20;
   v75 = v16;
@@ -227,7 +227,7 @@ LABEL_50:
     vSpDirectDriverAccess((struct _SPRITESTATE *)v5, 0);
     v76[0] = 0LL;
     v20 = *(_QWORD *)(v5 + 32);
-    v21 = *((_QWORD *)v10 + 471);
+    v21 = *((_QWORD *)v11 + 471);
     v22 = 0LL;
     v23 = *((_QWORD *)a1 + 18);
     v24 = *(_QWORD *)(v20 + 104);

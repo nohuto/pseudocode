@@ -53,7 +53,7 @@ void __fastcall _UpdateLinkDlg(struct LINKPROP_DATA *a1)
   HWND v25; // rbx
   signed int v26; // eax
   unsigned int v27; // ecx
-  _DWORD *v28; // rax
+  unsigned int *v28; // rax
   signed int v29; // eax
   UINT v30; // edi
   struct IBindCtx *v31; // r8
@@ -269,7 +269,7 @@ LABEL_35:
   while ( v26 <= 4169 );
   (*(void (__fastcall **)(_QWORD, __int64 *))(**((_QWORD **)a1 + 1) + 112LL))(*((_QWORD *)a1 + 1), &v39);
   v27 = 0;
-  v28 = &unk_180694E08;
+  v28 = dword_180694E08;
   do
   {
     if ( *v28 == (_DWORD)v39 )

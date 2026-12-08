@@ -47,7 +47,7 @@ _QWORD *__fastcall xxxMNChar(__int64 **a1, __int64 a2, unsigned int a3)
   __int64 v21; // rdx
   __int64 v22; // rdx
   int v23; // esi
-  __int64 v24; // r9
+  void **v24; // r9
   __int64 v25; // rdx
   __int64 v26; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-50h] BYREF
@@ -178,14 +178,14 @@ LABEL_49:
       Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v30, *(_QWORD *)(**a1 + 8));
       if ( *(_QWORD *)(**a1 + 40) )
       {
-        v24 = **(_QWORD **)(**a1 + 40);
+        v24 = **(void ****)(**a1 + 40);
       }
       else
       {
         v24 = 0LL;
       }
       v7 = xxxSendMessage(
-             *(_QWORD *)(**a1 + 8),
+             *(_SLIST_HEADER ***)(**a1 + 8),
              288LL,
              (unsigned __int16)a3 | (unsigned __int64)(unsigned int)(v23 << 16),
              v24);

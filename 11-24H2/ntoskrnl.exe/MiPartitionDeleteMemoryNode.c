@@ -42,7 +42,7 @@ void __fastcall MiPartitionDeleteMemoryNode(__int64 a1, __int64 a2, __int64 a3)
       while ( v5 );
     }
     v8 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 200));
-    RtlAvlRemoveNode((unsigned __int64 *)(a1 + 24), (__int64)v5);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(a1 + 24), (__int64)v5);
     *(_QWORD *)(a1 + 18512) -= a3;
     *(_BYTE *)(a1 + 12) = 1;
     MiReleaseSpinLockExclusive((_DWORD *)(a1 + 200), v8);

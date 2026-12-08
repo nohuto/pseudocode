@@ -62,7 +62,7 @@ __int64 __fastcall ObCloseHandleTableEntry(
   int v15; // edx
   _QWORD *HandleExtraInfo; // rax
   unsigned int Number; // eax
-  ULONG_PTR v18; // rbx
+  unsigned __int64 v18; // rbx
   __int64 *v19; // rax
   __int64 *v20; // r15
   __int64 v21; // rax

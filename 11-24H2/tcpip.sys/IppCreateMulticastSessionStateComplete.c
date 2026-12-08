@@ -22,15 +22,15 @@ __int64 __fastcall IppCreateMulticastSessionStateComplete(__int64 a1, __int64 a2
   __int64 *v10; // r14
   unsigned int v11; // r12d
   int v12; // r13d
-  unsigned __int64 *v13; // rax
-  _QWORD *v14; // rcx
+  IN_ADDR **v13; // rax
+  __int64 *v14; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-48h] BYREF
 
   v3 = *(_QWORD *)(a1 + 8);
   v4 = a3;
   if ( a3 < 0 )
   {
-    IppMulticastTraceError(2, *(int **)(*(_QWORD *)v3 + 40LL), v3, **(_QWORD **)(a1 + 16), 0, a3);
+    IppMulticastTraceError(2, *(int **)(*(_QWORD *)v3 + 40LL), v3, **(IN_ADDR ***)(a1 + 16), 0, a3);
 LABEL_9:
     IppDereferenceLocalMulticastAddress((_QWORD *)a1);
     IppDestroyMulticastSessionState((char *)a2);
@@ -55,15 +55,15 @@ LABEL_9:
   }
   v4 = IppModifyMulticastGroupUnderLock(a1, 0, 0, 0LL, v12, v11, 0LL, v10);
   KeReleaseInStackQueuedSpinLock(&LockHandle);
-  v13 = *(unsigned __int64 **)(a1 + 16);
+  v13 = *(IN_ADDR ***)(a1 + 16);
   if ( v4 < 0 )
   {
     IppMulticastTraceError(1, *(int **)(*(_QWORD *)v3 + 40LL), v3, *v13, 0, v4);
     goto LABEL_9;
   }
-  IppMulticastTraceInfo(1, (_DWORD *)v3, *v13, 0);
+  IppMulticastTraceInfo(1, (_DWORD *)v3, (__int64)*v13, 0);
   *(_QWORD *)(a2 + 56) = a1;
-  v14 = *(_QWORD **)(v8 + 96);
+  v14 = *(__int64 **)(v8 + 96);
   if ( *v14 != v8 + 88 )
   {
     __fastfail(3u);

@@ -43,7 +43,7 @@ char __fastcall PropertySetHelper::Lookup<Windows::Foundation::Collections::IMap
     {
       v15 = 0LL;
       v8 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)a1 + 48LL);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
       v9 = v8(a1, a2, &v15);
       if ( v9 < 0 )
       {
@@ -61,7 +61,7 @@ char __fastcall PropertySetHelper::Lookup<Windows::Foundation::Collections::IMap
         v10 = v15;
       }
       *a3 = v10;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
       if ( v14 )
       {
         return 1;

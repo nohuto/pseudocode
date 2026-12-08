@@ -27,15 +27,15 @@ __int64 __fastcall PspAttachSession(unsigned int a1, __int64 a2, _KPROCESS **a3)
   }
   CurrentThread = KeGetCurrentThread();
   v9 = SessionById[93];
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   if ( (*(_DWORD *)(v9 + 4) & 2) != 0 )
   {
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     ObfDereferenceObjectWithTag(v6, 'yQsP');
     return 3221225738LL;
   }
   ++*(_DWORD *)(v9 + 52);
-  PspUnlockProcessListExclusive((__int64)CurrentThread);
+  PspUnlockProcessListExclusive(CurrentThread);
   KiStackAttachProcess(v6, 0, a2);
   result = 0LL;
   *a3 = v6;

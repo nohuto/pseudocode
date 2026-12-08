@@ -50,7 +50,7 @@ bool __fastcall RtlpFindDynamicEHContinuationTarget(unsigned __int64 a1)
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&Process[4].ReadyListHead, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&Process[4].ReadyListHead);
+    ExfReleasePushLockShared((signed __int64 *)&Process[4].ReadyListHead);
   }
   KeAbPostRelease((ULONG_PTR)&Process[4].ReadyListHead);
   KeLeaveCriticalRegion();

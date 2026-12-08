@@ -181,9 +181,9 @@ LABEL_10:
         }
         if ( (a4->PnPFlags & 0x100) == 0 )
         {
-          Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&a4->MiniportOwner);
+          Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&a4->MiniportOwner);
           ndisPmHaltMiniport(a4);
-          Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire((__int64)&a4->MiniportOwner, 1);
+          Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(&a4->MiniportOwner, 1);
         }
       }
       goto LABEL_22;
@@ -238,7 +238,7 @@ LABEL_10:
         1,
         0);
     }
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&a4->MiniportOwner);
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&a4->MiniportOwner);
     _m_prefetchw(&a4->InterlockedFlags);
     InterlockedFlags = a4->InterlockedFlags;
     do

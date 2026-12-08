@@ -41,18 +41,18 @@ __int64 __fastcall lambda_cafd355bc8518bdbec11f1f0c823a855_::operator()(
   unsigned __int64 v20; // rdi
   __int64 *v21; // rax
   int v22; // eax
-  struct EffectPack *v23; // rbx
+  __int64 v23; // rbx
   __int64 *v24; // rax
-  __int64 v25; // rax
+  struct _GUID *v25; // rax
   __int64 *v26; // rax
-  struct EffectPack *v27; // rbx
+  __int64 v27; // rbx
   unsigned __int64 *v28; // rdi
   __int64 *v29; // rax
-  __int64 v30; // rax
+  struct _GUID *v30; // rax
   __int64 *v31; // rax
   int v32; // eax
   struct _GUID *v33; // rax
-  struct EffectPack *v34; // rbx
+  __int64 v34; // rbx
   enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v35; // edi
   struct _GUID v36; // xmm0
   int v37[2]; // [rsp+30h] [rbp-50h] BYREF
@@ -160,13 +160,15 @@ LABEL_6:
           {
             goto LABEL_6;
           }
-          v23 = (struct EffectPack *)*a1;
+          v23 = *a1;
           v24 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
                              (unsigned __int64 *)(*a1 + 1616),
                              v20);
           if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v24, a1 + 12) != -1 )
           {
-            v25 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](*(unsigned __int64 **)v37, v20);
+            v25 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                    *(unsigned __int64 **)v37,
+                                    v20);
             if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v25, (_OWORD *)a1 + 6) )
             {
 LABEL_24:
@@ -174,7 +176,7 @@ LABEL_24:
               goto LABEL_36;
             }
             v26 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
-                               (unsigned __int64 *)v23 + 202,
+                               (unsigned __int64 *)(v23 + 1616),
                                v20);
             ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Remove(v26, a1 + 12);
           }
@@ -197,12 +199,14 @@ LABEL_35:
     {
       goto LABEL_6;
     }
-    v27 = (struct EffectPack *)*a1;
+    v27 = *a1;
     v28 = (unsigned __int64 *)(*a1 + 1392);
     v29 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v28, a2[12]);
     if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v29, a1 + 12) != -1 )
     {
-      v30 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)v27 + 202, *((int *)a1 + 28));
+      v30 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                              (unsigned __int64 *)(v27 + 1616),
+                              *((int *)a1 + 28));
       if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v30, (_OWORD *)a1 + 6) )
       {
         goto LABEL_24;
@@ -212,29 +216,29 @@ LABEL_35:
     }
     if ( *((_DWORD *)pData + 16) == 8 )
     {
-      v32 = *((_DWORD *)v27 + 436);
+      v32 = *(_DWORD *)(v27 + 1744);
       if ( v32 )
       {
-        *((_DWORD *)v27 + 436) = v32 - 1;
+        *(_DWORD *)(v27 + 1744) = v32 - 1;
         *((_DWORD *)v38 + 4) = 1;
       }
     }
   }
 LABEL_33:
   v33 = lambda_b5d2e7512e0cec9d80c41e9eebd2b3f7_::operator()((__int64)(a1 + 19), &v40);
-  v34 = (struct EffectPack *)*a1;
+  v34 = *a1;
   v35 = *((_DWORD *)a1 + 28);
   v36 = *v33;
   v40 = (struct _GUID)*((_OWORD *)a1 + 6);
   *(struct _GUID *)(pData + 44) = v36;
   LogAecEffectPolicyInsertion(
-    *((const struct _tlgProvider_t **)v34 + 219),
+    *(const struct _tlgProvider_t **)(v34 + 1752),
     (const struct _AEC_POLICY_RESULTS *)pData,
-    *(const unsigned __int16 **)(*((_QWORD *)v34 + 161) + 48LL),
+    *(const unsigned __int16 **)(*(_QWORD *)(v34 + 1288) + 48LL),
     &v40,
     v35);
   DelayedAECInsertionPolicy = CEndpointCharacteristics::PersistAECPolicy(
-                                *((CEndpointCharacteristics **)v34 + 161),
+                                *(CEndpointCharacteristics **)(v34 + 1288),
                                 v35,
                                 (const struct _tagpropertykey *)(a1 + 1),
                                 (const struct _AEC_POLICY_RESULTS *)pData);

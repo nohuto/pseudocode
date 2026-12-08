@@ -39,7 +39,7 @@ void __fastcall ADAPTER_RENDER::FreeAllocationHandleAndWaitForZeroReferences(
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
 
-  CurrentProcess = PsGetCurrentProcess(this, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v7 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( ProcessDxgProcess && (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) == 0 )

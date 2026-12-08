@@ -32,5 +32,5 @@ void __fastcall CCommandFolder::~CCommandFolder(CCommandFolder *this)
   *((_QWORD *)this + 12) = 0LL;
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>((_QWORD *)this + 5);
   *((_QWORD *)this + 3) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
 }

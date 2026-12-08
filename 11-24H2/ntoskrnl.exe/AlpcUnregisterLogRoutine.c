@@ -16,9 +16,9 @@ __int64 AlpcUnregisterLogRoutine()
   __int64 *v1; // rax
   signed __int8 v2; // cf
   __int64 *v3; // rbx
-  __int64 (__fastcall **i)(); // rcx
-  __int64 (__fastcall *v5)(); // rax
-  __int64 (__fastcall ***v6)(); // rdx
+  void (__fastcall **i)(__int64, int); // rcx
+  void (__fastcall *v5)(__int64, int); // rax
+  void (__fastcall ***v6)(__int64, int); // rdx
 
   v0 = -1073741275;
   v1 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL);
@@ -32,18 +32,19 @@ __int64 AlpcUnregisterLogRoutine()
   {
     *((_BYTE *)v3 + 10) = 1;
   }
-  for ( i = (__int64 (__fastcall **)())AlpcpLogCallbackListHead;
-        i != (__int64 (__fastcall **)())&AlpcpLogCallbackListHead;
-        i = (__int64 (__fastcall **)())*i )
+  for ( i = (void (__fastcall **)(__int64, int))AlpcpLogCallbackListHead;
+        i != (void (__fastcall **)(__int64, int))&AlpcpLogCallbackListHead;
+        i = (void (__fastcall **)(__int64, int))*i )
   {
     v5 = *i;
     if ( i[2] == EtwpTraceALPC )
     {
-      if ( *((__int64 (__fastcall ***)())v5 + 1) != i || (v6 = (__int64 (__fastcall ***)())i[1], *v6 != i) )
+      if ( *((void (__fastcall ***)(__int64, int))v5 + 1) != i
+        || (v6 = (void (__fastcall ***)(__int64, int))i[1], *v6 != i) )
       {
         __fastfail(3u);
       }
-      *v6 = (__int64 (__fastcall **)())v5;
+      *v6 = (void (__fastcall **)(__int64, int))v5;
       *((_QWORD *)v5 + 1) = v6;
       ExFreePoolWithTag(i, 0);
       v0 = 0;

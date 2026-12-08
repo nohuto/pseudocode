@@ -25,7 +25,7 @@ __int64 __fastcall CDeviceGraphManager::CreateStreamGroup(
         struct IStreamGroupProxy **a7)
 {
   struct IStreamGroupProxy **v9; // r13
-  struct MODE_PARAMS **v10; // r14
+  struct MODE_PARAMS *v10; // r14
   char *v11; // rsi
   unsigned int v12; // r15d
   char *v13; // rax
@@ -66,7 +66,7 @@ __int64 __fastcall CDeviceGraphManager::CreateStreamGroup(
     a3,
     lpCriticalSection);
   v30 = 0LL;
-  v10 = (struct MODE_PARAMS **)a6;
+  v10 = a6;
   v11 = (char *)a6 + 8;
   if ( a6 )
   {
@@ -151,7 +151,7 @@ __int64 __fastcall CDeviceGraphManager::CreateStreamGroup(
     {
       if ( v10 )
       {
-        v22 = *v10;
+        v22 = *(struct MODE_PARAMS **)v10;
       }
       else
       {

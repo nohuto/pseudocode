@@ -23,7 +23,7 @@ __int64 __fastcall CVolumeStrip::DeleteVolumeInternalNotification(
   __int64 v10; // [rsp+68h] [rbp+20h] BYREF
 
   v2 = (char *)this + 80;
-  ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(&v9, (__int64)a2);
+  ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(&v9, a2);
   EnterCriticalSection((LPCRITICAL_SECTION)v2);
   v3 = (struct IUnknown **)*((_QWORD *)v2 + 6);
   v4 = *((_QWORD *)v2 + 5);

@@ -19,7 +19,7 @@ void __stdcall SeDeleteObjectAuditAlarmWithTransaction(PVOID Object, HANDLE Hand
   SepAdtDeleteObjectAuditAlarm(
     (unsigned __int16 *)&SeSubsystemName,
     (unsigned __int64)Handle,
-    (__int64 *)&SubjectContext,
+    &SubjectContext,
     (__int64)Object,
     (__int128 *)TransactionId,
     1);

@@ -19,7 +19,7 @@ char __fastcall PnpDeviceRaisePropertyChangeEventWorker(
         const wchar_t *a2,
         void *a3,
         __int64 a4,
-        __int64 a5,
+        const DEVPROPKEY *a5,
         __int64 a6)
 {
   char v10; // si
@@ -38,7 +38,7 @@ char __fastcall PnpDeviceRaisePropertyChangeEventWorker(
   int MatchingFilteredDeviceInterfaceList; // eax
   __int64 v24; // rcx
   __int64 v25; // rcx
-  int v26; // ecx
+  unsigned int pid; // ecx
   __int64 v27; // rax
   __int64 m; // rdi
   __int64 n; // rdx
@@ -63,13 +63,13 @@ char __fastcall PnpDeviceRaisePropertyChangeEventWorker(
   {
     goto LABEL_2;
   }
-  v26 = *(_DWORD *)(a5 + 16);
-  if ( v26 == 6 )
+  pid = a5->pid;
+  if ( pid == 6 )
   {
-    v27 = *(_QWORD *)a5 - *(_QWORD *)&DEVPKEY_Device_SessionId.fmtid.Data1;
-    if ( *(_QWORD *)a5 == *(_QWORD *)&DEVPKEY_Device_SessionId.fmtid.Data1 )
+    v27 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_SessionId.fmtid.Data1;
+    if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_SessionId.fmtid.Data1 )
     {
-      v27 = *(_QWORD *)(a5 + 8) - *(_QWORD *)DEVPKEY_Device_SessionId.fmtid.Data4;
+      v27 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_SessionId.fmtid.Data4;
     }
 LABEL_69:
     if ( !v27 )
@@ -82,24 +82,24 @@ LABEL_70:
     }
     goto LABEL_2;
   }
-  if ( v26 == 100 )
+  if ( pid == 100 )
   {
-    v32 = *(_QWORD *)a5 - DEVPKEY_Device_RestrictedSD;
-    if ( *(_QWORD *)a5 == DEVPKEY_Device_RestrictedSD )
+    v32 = *(_QWORD *)&a5->fmtid.Data1 - DEVPKEY_Device_RestrictedSD;
+    if ( *(_QWORD *)&a5->fmtid.Data1 == DEVPKEY_Device_RestrictedSD )
     {
-      v32 = *(_QWORD *)(a5 + 8) - 0x57C1C6A499921E96LL;
+      v32 = *(_QWORD *)a5->fmtid.Data4 - 0x57C1C6A499921E96LL;
     }
     if ( !v32 )
     {
       goto LABEL_70;
     }
   }
-  if ( v26 == 101 )
+  if ( pid == 101 )
   {
-    v27 = *(_QWORD *)a5 - DEVPKEY_Device_InheritedRestrictedSD;
-    if ( *(_QWORD *)a5 == DEVPKEY_Device_InheritedRestrictedSD )
+    v27 = *(_QWORD *)&a5->fmtid.Data1 - DEVPKEY_Device_InheritedRestrictedSD;
+    if ( *(_QWORD *)&a5->fmtid.Data1 == DEVPKEY_Device_InheritedRestrictedSD )
     {
-      v27 = *(_QWORD *)(a5 + 8) - 0x57C1C6A499921E96LL;
+      v27 = *(_QWORD *)a5->fmtid.Data4 - 0x57C1C6A499921E96LL;
     }
     goto LABEL_69;
   }
@@ -115,12 +115,12 @@ LABEL_3:
     for ( j = 0LL; (unsigned int)j < dword_140010468[6 * i]; j = (unsigned int)(j + 1) )
     {
       v13 = (&off_140010460)[3 * i][j];
-      if ( *(_DWORD *)(a5 + 16) == v13->pid )
+      if ( a5->pid == v13->pid )
       {
-        v14 = *(_QWORD *)a5 - *(_QWORD *)&v13->fmtid.Data1;
-        if ( *(_QWORD *)a5 == *(_QWORD *)&v13->fmtid.Data1 )
+        v14 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)&v13->fmtid.Data1;
+        if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)&v13->fmtid.Data1 )
         {
-          v14 = *(_QWORD *)(a5 + 8) - *(_QWORD *)v13->fmtid.Data4;
+          v14 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)v13->fmtid.Data4;
         }
         if ( !v14 )
         {
@@ -147,12 +147,12 @@ LABEL_14:
         goto LABEL_14;
       }
       v17 = (&off_140010410)[3 * v15][k];
-      if ( *(_DWORD *)(a5 + 16) == v17->pid )
+      if ( a5->pid == v17->pid )
       {
-        v24 = *(_QWORD *)a5 - *(_QWORD *)&v17->fmtid.Data1;
-        if ( *(_QWORD *)a5 == *(_QWORD *)&v17->fmtid.Data1 )
+        v24 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)&v17->fmtid.Data1;
+        if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)&v17->fmtid.Data1 )
         {
-          v24 = *(_QWORD *)(a5 + 8) - *(_QWORD *)v17->fmtid.Data4;
+          v24 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)v17->fmtid.Data4;
         }
         if ( !v24 )
         {
@@ -186,7 +186,7 @@ LABEL_14:
       {
         goto LABEL_23;
       }
-      if ( PnpStringFromGuid(Source2, v40) < 0 )
+      if ( PnpStringFromGuid((const GUID *)Source2, v40) < 0 )
       {
 LABEL_71:
         *(_QWORD *)v35 = 0LL;
@@ -206,12 +206,12 @@ LABEL_71:
           for ( n = 0LL; (unsigned int)n < dword_140010418[6 * m]; n = (unsigned int)(n + 1) )
           {
             v30 = (&off_140010410)[3 * m][n];
-            if ( *(_DWORD *)(a5 + 16) == v30->pid )
+            if ( a5->pid == v30->pid )
             {
-              v31 = *(_QWORD *)a5 - *(_QWORD *)&v30->fmtid.Data1;
-              if ( *(_QWORD *)a5 == *(_QWORD *)&v30->fmtid.Data1 )
+              v31 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)&v30->fmtid.Data1;
+              if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)&v30->fmtid.Data1 )
               {
-                v31 = *(_QWORD *)(a5 + 8) - *(_QWORD *)v30->fmtid.Data4;
+                v31 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)v30->fmtid.Data4;
               }
               if ( !v31 )
               {
@@ -242,12 +242,12 @@ LABEL_24:
         goto LABEL_24;
       }
       v22 = (&off_1400025F0)[3 * v20][ii];
-      if ( *(_DWORD *)(a5 + 16) == v22->pid )
+      if ( a5->pid == v22->pid )
       {
-        v25 = *(_QWORD *)a5 - *(_QWORD *)&v22->fmtid.Data1;
-        if ( *(_QWORD *)a5 == *(_QWORD *)&v22->fmtid.Data1 )
+        v25 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)&v22->fmtid.Data1;
+        if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)&v22->fmtid.Data1 )
         {
-          v25 = *(_QWORD *)(a5 + 8) - *(_QWORD *)v22->fmtid.Data4;
+          v25 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)v22->fmtid.Data4;
         }
         if ( !v25 )
         {

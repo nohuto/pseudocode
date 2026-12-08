@@ -42,8 +42,8 @@ __int64 __fastcall InsertProcRequest(
   __int64 v22; // r14
   __int64 v23; // rsi
   __int64 v24; // rax
-  __int64 v25; // rax
-  __int64 v26; // rcx
+  const struct tagRAWINPUTDEVICE **v25; // rax
+  const struct tagRAWINPUTDEVICE *v26; // rcx
   __int64 v27; // rax
   __int64 v28; // rax
   __int64 v29; // rdx
@@ -98,7 +98,7 @@ __int64 __fastcall InsertProcRequest(
         v34 = a6;
         HMAssignmentLock((__int64)&v33, 0LL);
       }
-      v25 = *((_QWORD *)a1 + 103) + 16LL;
+      v25 = (const struct tagRAWINPUTDEVICE **)(*((_QWORD *)a1 + 103) + 16LL);
       goto LABEL_24;
     case 2:
       v10 = SearchHidPageOnlyRequest(*((unsigned __int16 *)a3 + 8), (__int64)a2);
@@ -116,16 +116,16 @@ __int64 __fastcall InsertProcRequest(
       v33 = (char *)a3 + 32;
       v34 = a6;
       HMAssignmentLock((__int64)&v33, 0LL);
-      v25 = *((_QWORD *)a1 + 103) + 32LL;
+      v25 = (const struct tagRAWINPUTDEVICE **)(*((_QWORD *)a1 + 103) + 32LL);
 LABEL_24:
-      v26 = *(_QWORD *)v25;
-      if ( *(_QWORD *)(*(_QWORD *)v25 + 8LL) == v25 )
+      v26 = *v25;
+      if ( (const struct tagRAWINPUTDEVICE **)(*v25)->hwndTarget == v25 )
       {
         *(_QWORD *)a3 = v26;
         *((_QWORD *)a3 + 1) = v25;
-        *(_QWORD *)(v26 + 8) = a3;
+        v26->hwndTarget = (HWND)a3;
 LABEL_26:
-        *(_QWORD *)v25 = a3;
+        *v25 = (const struct tagRAWINPUTDEVICE *)a3;
         break;
       }
       goto LABEL_34;
@@ -151,9 +151,9 @@ LABEL_26:
         ++*(_DWORD *)(v28 + 36);
         RIMLOCKExclusiveIfNeeded::~RIMLOCKExclusiveIfNeeded((RIMLOCKExclusiveIfNeeded *)&v33);
       }
-      v25 = *((_QWORD *)a1 + 103) + 48LL;
-      a2 = *(const struct tagRAWINPUTDEVICE **)v25;
-      if ( *(_QWORD *)(*(_QWORD *)v25 + 8LL) == v25 )
+      v25 = (const struct tagRAWINPUTDEVICE **)(*((_QWORD *)a1 + 103) + 48LL);
+      a2 = *v25;
+      if ( (const struct tagRAWINPUTDEVICE **)(*v25)->hwndTarget == v25 )
       {
         *(_QWORD *)a3 = a2;
         *((_QWORD *)a3 + 1) = v25;

@@ -77,7 +77,7 @@ __int64 __fastcall ObpRemoveNamespaceFromTable(volatile signed __int32 *Object)
   if ( (v12 & 2) != 0
     || v12 != _InterlockedCompareExchange64((volatile signed __int64 *)CurrentServerSiloGlobals + 90, v13, v12) )
   {
-    ExfReleasePushLock(CurrentServerSiloGlobals + 90);
+    ExfReleasePushLock((struct _LIST_ENTRY *)CurrentServerSiloGlobals + 45);
   }
   KeAbPostRelease((ULONG_PTR)(CurrentServerSiloGlobals + 90));
   KeLeaveCriticalRegion();

@@ -121,7 +121,7 @@ NTSTATUS NtContinue(PCONTEXT ContextRecord, BOOLEAN TestAlert)
       v13 = KeGetCurrentThread();
       if ( (v13->Header.Size & 1) != 0 )
       {
-        KiCopyCounters((__int64)v13);
+        KiCopyCounters(v13);
       }
       if ( *(_WORD *)(v2 + 128) )
       {

@@ -104,7 +104,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnViewCreated(
     try
     {
       v11 = std::make_shared<KBViewInfo,Windows::Internal::Shell::ViewManagerInterop::IViewWrapper * &>(&v28, &v24);
-      std::shared_ptr<KBViewInfo>::operator=(v22, v11);
+      std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v22, v11);
       if ( v29 )
       {
         std::_Ref_count_base::_Decref(v29);

@@ -54,12 +54,12 @@ __int64 __fastcall ACPIProcessorDeviceControl(ULONG_PTR a1, __int64 a2)
     v21 = v9 - 3325984;
     if ( !v21 )
     {
-      return (unsigned int)ACPIIoctlEnumChildren(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+      return (unsigned int)ACPIIoctlEnumChildren(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
     }
     v22 = v21 - 28;
     if ( !v22 )
     {
-      return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+      return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
     }
     v23 = v22 - 4;
     if ( v23 )
@@ -67,18 +67,18 @@ __int64 __fastcall ACPIProcessorDeviceControl(ULONG_PTR a1, __int64 a2)
       v24 = v23 - 4;
       if ( !v24 )
       {
-        return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+        return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
       }
       if ( v24 != 4 )
       {
         goto LABEL_28;
       }
     }
-    return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   if ( v9 == 3325980 )
   {
-    return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   v10 = v9 - 2703744;
   if ( v10 )
@@ -94,14 +94,14 @@ __int64 __fastcall ACPIProcessorDeviceControl(ULONG_PTR a1, __int64 a2)
       v13 = v12 - 4;
       if ( !v13 || v13 == 20 )
       {
-        return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+        return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
       }
 LABEL_28:
       v15 = -1073741637;
       *(_DWORD *)(a2 + 48) = -1073741637;
       goto LABEL_22;
     }
-    return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_QWORD *)(a2 + 184));
+    return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, *(_IO_STACK_LOCATION **)(a2 + 184));
   }
   if ( *(_DWORD *)(v6 + 8) >= 0xCu )
   {

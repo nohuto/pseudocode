@@ -12,12 +12,12 @@
 
 __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
 {
-  __int64 *v1; // rdi
+  IUnknown *v1; // rdi
   __int64 v3; // rcx
   __int64 v4; // r8
   _EVENT_DATA_DESCRIPTOR v6; // [rsp+30h] [rbp-28h] BYREF
 
-  v1 = (__int64 *)((char *)this + 48);
+  v1 = (IUnknown *)((char *)this + 48);
   if ( *((_QWORD *)this + 6) )
   {
     if ( !*((_DWORD *)this + 31)
@@ -29,17 +29,21 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
       {
         McGenEventWrite_EtwEventWriteTransfer(v3, &FilterControl_ApplyingFilter_Info, v4, 1u, &v6);
       }
-      (*(void (__fastcall **)(__int64, _QWORD, char *, _QWORD))(*(_QWORD *)*v1 + 32LL))(
-        *v1,
+      (*((void (__fastcall **)(struct IUnknownVtbl *, _QWORD, char *, _QWORD))v1->lpVtbl->QueryInterface + 4))(
+        v1->lpVtbl,
         *((unsigned int *)this + 9),
         (char *)this + 104,
         *((unsigned int *)this + 40));
     }
     else
     {
-      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v1 + 40LL))(*v1, *((unsigned int *)this + 9));
+      (*((void (__fastcall **)(struct IUnknownVtbl *, _QWORD))v1->lpVtbl->QueryInterface + 5))(
+        v1->lpVtbl,
+        *((unsigned int *)this + 9));
     }
-    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v1 + 56LL))(*v1, *((unsigned int *)this + 9));
+    (*((void (__fastcall **)(struct IUnknownVtbl *, _QWORD))v1->lpVtbl->QueryInterface + 7))(
+      v1->lpVtbl,
+      *((unsigned int *)this + 9));
     SafeRelease<IUpdatableItemSet>(v1);
   }
   return 0LL;

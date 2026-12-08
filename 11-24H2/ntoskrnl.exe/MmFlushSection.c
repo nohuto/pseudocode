@@ -24,10 +24,16 @@
  *     ObFastDereferenceObjectDeferDelete
  */
 
-__int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3, _KEVENT *a4, _DWORD *a5, int a6)
+__int64 __fastcall MmFlushSection(
+        __int64 *a1,
+        unsigned __int64 *a2,
+        __int64 a3,
+        _KEVENT *a4,
+        PIO_STATUS_BLOCK a5,
+        int a6)
 {
   unsigned __int64 *v8; // r15
-  _DWORD *v9; // rdi
+  PIO_STATUS_BLOCK v9; // rdi
   int v10; // r12d
   int v11; // r14d
   PVOID Pool; // rbx
@@ -63,8 +69,8 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
   v9 = a5;
   v10 = a6;
   v11 = a6 & 1;
-  *a5 = 0;
-  *((_QWORD *)v9 + 1) = 0LL;
+  a5->Status = 0;
+  v9->Information = 0LL;
   if ( !a4 )
   {
     Pool = 0LL;
@@ -82,7 +88,7 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
     KeSetEvent(a4, 0, 0);
     result = 3221225626LL;
 LABEL_32:
-    *v9 = result;
+    v9->Status = result;
     return result;
   }
 LABEL_5:
@@ -140,13 +146,13 @@ LABEL_5:
       v19 = (__int64 *)*((_QWORD *)&v27 + 1);
       v21 = MiFlushSection(*((ULONG_PTR *)&v26 + 1), v27, *((__int64 **)&v27 + 1), v28, (__int64)Pool, v23, 0LL, v9);
     }
-    if ( v21 < 0 || *((_QWORD *)v9 + 1) )
+    if ( v21 < 0 || v9->Information )
     {
-      *((_QWORD *)v9 + 1) += (unsigned int)(DWORD2(v28) << 12);
+      v9->Information += (unsigned int)(DWORD2(v28) << 12);
     }
     else
     {
-      *((_QWORD *)v9 + 1) = a3;
+      v9->Information = a3;
     }
     BYTE4(CurrentThread[1].Queue) = (_BYTE)a5;
     if ( Pool )

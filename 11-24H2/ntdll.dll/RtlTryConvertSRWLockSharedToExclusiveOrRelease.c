@@ -9,8 +9,8 @@
 
 char __fastcall RtlTryConvertSRWLockSharedToExclusiveOrRelease(volatile signed __int64 *a1)
 {
-  signed __int64 v1; // rax
-  signed __int64 v3; // rtt
+  volatile signed __int64 v1; // rax
+  volatile signed __int64 v3; // rtt
   _QWORD *i; // rax
   __int64 v5; // rcx
 

@@ -106,7 +106,7 @@ __int64 __fastcall GetUnavailableCloudFileItems(
   }
   v9 = 0;
   v10 = 0;
-  v7 = ((__int64 (__fastcall *)(struct IShellItemArray *, unsigned int *))v5->lpVtbl->GetCount)(v5, &v46);
+  v7 = ((__int64 (__fastcall *)(struct IShellItemArray *, unsigned int *, __int64))v5->lpVtbl->GetCount)(v5, &v46, a3);
   v8 = v7;
   if ( v7 < 0 )
   {

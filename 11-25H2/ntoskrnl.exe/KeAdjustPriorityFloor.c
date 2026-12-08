@@ -25,13 +25,11 @@ __int64 __fastcall KeAdjustPriorityFloor(__int64 BugCheckParameter1, int a2, int
   char v9; // al
   char v10; // al
   int v11; // eax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  bool v14; // zf
+  bool v12; // zf
   __int64 result; // rax
-  __int64 v16; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
 
-  v16 = 0LL;
+  v14 = 0LL;
   v4 = a3;
   v5 = a2;
   CurrentIrql = KeGetCurrentIrql();
@@ -83,24 +81,22 @@ __int64 __fastcall KeAdjustPriorityFloor(__int64 BugCheckParameter1, int a2, int
       *(_DWORD *)(BugCheckParameter1 + 856) ^= 1 << v5;
     }
   }
-  v11 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
-  KiSetPriorityThread(BugCheckParameter1, &v16, v11);
-  v14 = v16 == 0;
+  v11 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
+  KiSetPriorityThread((PKTHREAD)BugCheckParameter1, &v14, v11);
+  v12 = v14 == 0;
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-  if ( v14 )
+  if ( v12 )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v12) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);
   }
   else
   {
-    LOBYTE(v13) = CurrentIrql;
-    return KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v16, v13);
+    LOBYTE(result) = KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v14, CurrentIrql);
   }
   return result;
 }

@@ -18,7 +18,7 @@ __int64 __fastcall COpenPowershellAsAdmin::Initialize(
         struct IPropertyBag *a3)
 {
   int v4; // ebx
-  _QWORD *v5; // rdi
+  PROPVARIANT *v5; // rdi
   void *v7[4]; // [rsp+20h] [rbp-248h] BYREF
   WCHAR pszPath[264]; // [rsp+40h] [rbp-228h] BYREF
 
@@ -51,7 +51,7 @@ LABEL_12:
     }
     if ( v4 != -2147024894 )
     {
-      v5 = (_QWORD *)((char *)this + 8);
+      v5 = (PROPVARIANT *)((char *)this + 8);
 LABEL_10:
       if ( v4 >= 0 )
       {
@@ -62,7 +62,7 @@ LABEL_10:
       goto LABEL_12;
     }
 LABEL_8:
-    v5 = (_QWORD *)((char *)this + 8);
+    v5 = (PROPVARIANT *)((char *)this + 8);
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (__int64)v5,
            L"powershell",

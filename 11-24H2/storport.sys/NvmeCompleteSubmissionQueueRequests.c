@@ -330,7 +330,7 @@ LABEL_143:
           }
           v50 = v113;
           *(_QWORD *)(v30 + 56) = v49;
-          FreeNVMeChainedIoSplitContext(v4, v50, v37, v30);
+          FreeNVMeChainedIoSplitContext(v4, v50, v37, (_IRP *)v30);
           v14 = v114;
 LABEL_59:
           if ( v104 && !v109 && Namespace )

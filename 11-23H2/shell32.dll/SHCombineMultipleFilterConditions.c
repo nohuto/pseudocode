@@ -31,7 +31,7 @@ __int64 __fastcall SHCombineMultipleFilterConditions(
   {
     if ( a4 == 1 )
     {
-      return (unsigned int)(**(__int64 (__fastcall ***)(_QWORD, GUID *, void **))*a5)(
+      return (unsigned int)(**(__int64 (__fastcall ***)(struct IFilterCondition *, GUID *, void **))*a5)(
                              *a5,
                              &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,
                              a7);

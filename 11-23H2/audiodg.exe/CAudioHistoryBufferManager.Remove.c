@@ -19,7 +19,7 @@ __int64 __fastcall CAudioHistoryBufferManager::Remove(LPCRITICAL_SECTION lpCriti
   EnterCriticalSection(lpCriticalSection);
   v8 = 0LL;
   Node = ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-           (__int64)&lpCriticalSection[1],
+           lpCriticalSection + 1,
            a2,
            &v7,
            &v6,

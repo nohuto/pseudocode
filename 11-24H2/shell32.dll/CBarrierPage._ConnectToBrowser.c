@@ -62,7 +62,7 @@ __int64 __fastcall CBarrierPage::_ConnectToBrowser(CBarrierPage *this)
                 *v3,
                 (DWORD *)this + 64,
                 0LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 33);
+    SafeRelease<IViewSettings>((IUnknown *)this + 33);
     CoTaskMemFree(*((LPVOID *)this + 31));
     *((_QWORD *)this + 31) = 0LL;
   }

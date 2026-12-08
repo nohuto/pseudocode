@@ -869,7 +869,7 @@ LABEL_51:
             wil::details::in1diag3::Log_CaughtException(
               retaddr,
               (void *)0x21C,
-              (unsigned int)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
+              (__int64)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
               v72);
             v10 = (unsigned int)v77;
           }

@@ -60,7 +60,7 @@ void __fastcall MiUnlockVadTree(char a1, KIRQL a2)
   {
     if ( (a1 & 1) != 0 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         *v3 = 0;
       }
@@ -80,7 +80,7 @@ void __fastcall MiUnlockVadTree(char a1, KIRQL a2)
   }
   else if ( (a1 & 1) != 0 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd(v3, 0xBFFFFFFF);
       _InterlockedDecrement(v3);
@@ -95,7 +95,7 @@ void __fastcall MiUnlockVadTree(char a1, KIRQL a2)
     ExReleaseSpinLockSharedFromDpcLevel(v3);
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
     }
     __writecr8(v2);
   }

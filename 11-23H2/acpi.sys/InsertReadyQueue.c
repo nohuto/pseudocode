@@ -17,15 +17,15 @@ __int64 __fastcall InsertReadyQueue(_KTIMER *Entry, char a2)
 {
   __int64 v2; // rdi
   _LIST_ENTRY *Blink; // rax
-  __int64 Flink; // r9
+  _LIST_ENTRY *Flink; // r9
   volatile int Lock; // eax
   volatile int v8; // ecx
   _LIST_ENTRY *v9; // rax
-  __int64 v10; // r9
+  _LIST_ENTRY *v10; // r9
   _LIST_ENTRY *v11; // rax
-  __int64 v12; // r9
+  _LIST_ENTRY *v12; // r9
   _LIST_ENTRY *v13; // rax
-  __int64 v14; // r9
+  _LIST_ENTRY *v14; // r9
   volatile int v15; // eax
   _LIST_ENTRY *p_TimerListEntry; // rcx
   _LIST_ENTRY *v17; // rdx
@@ -40,13 +40,13 @@ __int64 __fastcall InsertReadyQueue(_KTIMER *Entry, char a2)
   Blink = Entry[1].TimerListEntry.Blink;
   if ( Blink )
   {
-    Flink = (__int64)Blink[2].Flink;
+    Flink = Blink[2].Flink;
   }
   else
   {
-    Flink = (__int64)Entry[1].Header.WaitListHead.Flink;
+    Flink = Entry[1].Header.WaitListHead.Flink;
   }
-  LogSchedEvent(1229869905, (__int64)Entry, (__int64)Entry, Flink, *(_QWORD *)&Entry[1].Processor);
+  LogSchedEvent(1229869905, (__int64)Entry, (__int64)Entry, (__int64)Flink, *(_QWORD *)&Entry[1].Processor);
   Lock = Entry[1].Header.Lock;
   if ( (Lock & 1) != 0 )
   {
@@ -83,13 +83,13 @@ LABEL_37:
         v9 = Entry[1].TimerListEntry.Blink;
         if ( v9 )
         {
-          v10 = (__int64)v9[2].Flink;
+          v10 = v9[2].Flink;
         }
         else
         {
-          v10 = (__int64)Entry[1].Header.WaitListHead.Flink;
+          v10 = Entry[1].Header.WaitListHead.Flink;
         }
-        LogSchedEvent(1313166164, (__int64)Entry, (__int64)Entry, v10, *(_QWORD *)&Entry[1].Processor);
+        LogSchedEvent(1313166164, (__int64)Entry, (__int64)Entry, (__int64)v10, *(_QWORD *)&Entry[1].Processor);
         goto LABEL_37;
       }
       if ( (__int64 *)RunningContextListHead == &RunningContextListHead && (gReadyQueue & 8) == 0 )
@@ -97,13 +97,13 @@ LABEL_37:
         v11 = Entry[1].TimerListEntry.Blink;
         if ( v11 )
         {
-          v12 = (__int64)v11[2].Flink;
+          v12 = v11[2].Flink;
         }
         else
         {
-          v12 = (__int64)Entry[1].Header.WaitListHead.Flink;
+          v12 = Entry[1].Header.WaitListHead.Flink;
         }
-        LogSchedEvent(1163280716, (__int64)Entry, (__int64)Entry, v12, *(_QWORD *)&Entry[1].Processor);
+        LogSchedEvent(1163280716, (__int64)Entry, (__int64)Entry, (__int64)v12, *(_QWORD *)&Entry[1].Processor);
         v2 = (int)RunContext(Entry);
         if ( (__int64 *)qword_1C0070038 != &qword_1C0070038 && (gReadyQueue & 2) == 0 )
         {
@@ -117,13 +117,13 @@ LABEL_37:
     v13 = Entry[1].TimerListEntry.Blink;
     if ( v13 )
     {
-      v14 = (__int64)v13[2].Flink;
+      v14 = v13[2].Flink;
     }
     else
     {
-      v14 = (__int64)Entry[1].Header.WaitListHead.Flink;
+      v14 = Entry[1].Header.WaitListHead.Flink;
     }
-    LogSchedEvent(1363367000, (__int64)Entry, (__int64)Entry, v14, *(_QWORD *)&Entry[1].Processor);
+    LogSchedEvent(1363367000, (__int64)Entry, (__int64)Entry, (__int64)v14, *(_QWORD *)&Entry[1].Processor);
     v15 = Entry[1].Header.Lock;
     if ( (v15 & 0x40) == 0 )
     {

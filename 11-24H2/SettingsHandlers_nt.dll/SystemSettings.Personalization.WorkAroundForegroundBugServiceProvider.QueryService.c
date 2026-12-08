@@ -11,16 +11,16 @@
 __int64 __fastcall SystemSettings::Personalization::WorkAroundForegroundBugServiceProvider::QueryService(
         SystemSettings::Personalization::WorkAroundForegroundBugServiceProvider *this,
         const struct _GUID *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   unsigned int v4; // ebx
   __int64 v5; // rax
-  _DWORD *v6; // rcx
+  struct _GUID *v6; // rcx
   _QWORD *v7; // r9
   __int64 v8; // r10
   _QWORD *v9; // r9
-  _DWORD *v10; // r11
+  struct _GUID *v10; // r11
   __int64 v11; // r8
 
   v4 = 0;
@@ -34,7 +34,7 @@ __int64 __fastcall SystemSettings::Personalization::WorkAroundForegroundBugServi
   {
     return (unsigned int)-2147467263;
   }
-  if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((struct _GUID *)a3, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v7 = v8;
     goto LABEL_12;

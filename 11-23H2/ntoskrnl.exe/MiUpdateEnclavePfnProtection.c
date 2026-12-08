@@ -34,7 +34,7 @@ __int64 __fastcall MiUpdateEnclavePfnProtection(__int64 a1, int a2)
       SchedulerAssist[5] &= result;
       if ( v8 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

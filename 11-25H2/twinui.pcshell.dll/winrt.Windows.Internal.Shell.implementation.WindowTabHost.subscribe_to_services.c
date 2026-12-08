@@ -204,7 +204,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       if ( !*((_QWORD *)v3 + 53) )
       {
         Current = winrt::Windows::Internal::StateRepository::User::GetCurrent(&v51);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v3 + 51, Current);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v3 + 51, Current);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v51);
         winrt::Windows::Internal::StateRepository::SecondaryTileUserNotificationChannel::CreateForUser(
           (const struct winrt::Windows::Internal::StateRepository::User *)&v47,
@@ -287,7 +287,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       v33 = (__int64 *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
                          (winrt::Windows::Internal::Tiles::TileStore *)v50,
                          (const struct winrt::Windows::System::User *)&v44);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v3 + 48, v33);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v3 + 48, v33);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v50);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
       *(_QWORD *)&v51.m128d_f64[0] = winrt::Windows::Internal::Shell::implementation::WindowTabHost::TileStoreChanged;
@@ -368,7 +368,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
         (winrt::impl::implements_delegate_base **)&v47,
         v19);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v3 + 12, (__int64 *)&v47);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v3 + 12, (__int64 *)&v47);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v47);
     v42 = (char *)v3 + 865;
     *((_BYTE *)v3 + 865) = 1;
@@ -378,7 +378,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x6E,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v41);
     v42 = (char *)v52 + 865;
     v3 = v53;

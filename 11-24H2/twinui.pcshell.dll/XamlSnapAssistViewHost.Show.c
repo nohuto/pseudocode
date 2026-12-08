@@ -274,7 +274,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, RECT *a2, int a3)
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 288), v19);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v74);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v66);
-  if ( !LoadStringW(&_ImageBase, 0x32D6u, Buffer, 260) )
+  if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x32D6u, Buffer, 260) )
   {
     wil::details::in1diag3::_Throw_GetLastError(
       retaddr,

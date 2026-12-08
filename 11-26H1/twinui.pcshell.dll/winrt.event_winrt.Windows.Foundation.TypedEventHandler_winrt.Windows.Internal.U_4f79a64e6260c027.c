@@ -20,15 +20,15 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
         RTL_SRWLOCK *a1,
         PVOID a2)
 {
-  __int64 v3; // r12
+  RTL_SRWLOCK *v3; // r12
   __int64 v4; // rsi
   RTL_SRWLOCK *v5; // rdi
-  __int64 v6; // rcx
+  RTL_SRWLOCK v6; // rcx
   unsigned int v7; // r15d
   __int64 v8; // rbx
   bool v9; // r13
   __int64 *v10; // rax
-  __int64 v11; // rcx
+  __int64 Ptr; // rcx
   winrt::impl::atomic_ref_count *v12; // r12
   __int64 *v13; // rdi
   __int64 *v14; // rax
@@ -40,19 +40,19 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
   __int64 v20; // [rsp+98h] [rbp+58h] BYREF
 
   v18 = a1;
-  v3 = (__int64)a1;
+  v3 = a1;
   v4 = 0LL;
   v20 = 0LL;
   v5 = a1 + 2;
   v16 = a1 + 2;
   _Platform_AcquireSRWLockExclusive(a1 + 2);
-  v6 = *(_QWORD *)v3;
-  if ( !*(_QWORD *)v3 )
+  v6.Ptr = v3->Ptr;
+  if ( !v3->Ptr )
   {
     ReleaseSRWLockExclusive_0(v5);
     return;
   }
-  v7 = *(_DWORD *)(v6 + 4) - 1;
+  v7 = *((_DWORD *)v6.Ptr + 1) - 1;
   v8 = 0LL;
   v19 = 0LL;
   v9 = 0;
@@ -69,9 +69,9 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
       winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>::unconditional_release_ref((__int64 *)&v15);
     }
     v8 = v19;
-    v11 = *(_QWORD *)v3;
-    v12 = (winrt::impl::atomic_ref_count *)(*(_QWORD *)v3 + 8LL);
-    v15 = (winrt::impl::atomic_ref_count *)(v11 + 8 * (*(unsigned int *)(v11 + 4) + 1LL));
+    Ptr = (__int64)v3->Ptr;
+    v12 = (winrt::impl::atomic_ref_count *)((char *)v3->Ptr + 8);
+    v15 = (winrt::impl::atomic_ref_count *)(Ptr + 8 * (*(unsigned int *)(Ptr + 4) + 1LL));
     if ( v12 == v15 )
     {
       goto LABEL_7;
@@ -81,7 +81,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     {
       if ( v9
         || a2 != *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
-                    v11,
+                    Ptr,
                     &v17,
                     (PVOID *)v12) )
       {
@@ -100,18 +100,18 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     }
     while ( v12 != v15 );
     v5 = v16;
-    v3 = (__int64)v18;
+    v3 = v18;
   }
   else
   {
-    v9 = WINRT_IMPL_EncodePointer(*(PVOID *)(v6 + 8)) == a2;
+    v9 = WINRT_IMPL_EncodePointer(*((PVOID *)v6.Ptr + 1)) == a2;
   }
   if ( v9 )
   {
-    _Platform_AcquireSRWLockExclusive((PSRWLOCK)(v3 + 8));
+    _Platform_AcquireSRWLockExclusive(v3 + 1);
     v14 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>>(
             (__int64 *)&v18,
-            (__int64 *)v3,
+            v3,
             &v19);
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::WindowStateChangedEventArgs>>>::operator=(
       &v20,
@@ -120,7 +120,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     {
       winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>::unconditional_release_ref((__int64 *)&v18);
     }
-    ReleaseSRWLockExclusive_0((PSRWLOCK)(v3 + 8));
+    ReleaseSRWLockExclusive_0(v3 + 1);
     v4 = v20;
     v8 = v19;
   }

@@ -52,7 +52,7 @@ void __fastcall MiFinishChildPartitionHotAdd(ULONG_PTR *a1, __int64 *a2)
       }
       while ( v5 && (_QWORD *)*v5 != v8 );
     }
-    RtlAvlRemoveNode(a2, v7);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)a2, v7);
     v9 = RtlNumberOfSetBitsEx((__int64 *)(v7 + 32));
     if ( (unsigned int)MiMergePageNodes((__int64)a1, (_QWORD *)v7, 0LL, v9) )
     {

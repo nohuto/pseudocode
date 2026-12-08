@@ -23,7 +23,10 @@ bool __fastcall winrt::vector_view_base<winrt::impl::vector_impl<winrt::Windows:
   __int64 v11; // rdx
   _QWORD v13[3]; // [rsp+30h] [rbp-18h] BYREF
 
-  v4 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v13, a2, a1);
+  v4 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v13,
+         a2,
+         a1);
   v6 = v5 + 8;
   v7 = v5 + 16;
   if ( !v5 )

@@ -514,6 +514,7 @@ LABEL_84:
         v59 = *v117;
         if ( v104.Operation == DXGK_OPERATION_UPDATE_PAGE_TABLE )
         {
+          v57 = (_DWORD *)v104.Reserved.Reserved[20];
           FillPattern = 0;
           if ( v104.Reserved.Reserved[20] > 1 )
           {
@@ -925,7 +926,8 @@ LABEL_84:
         v84[2] = *(_OWORD *)&v83->MultipassOffset;
         v84[3] = *(_OWORD *)&v83->SpecialLockTransfer.TransferOffset;
         *(_DWORD *)(360LL * *((unsigned int *)this + 1972) + *((_QWORD *)this + 985) + 344) = v52;
-        *(_QWORD *)(360LL * (unsigned int)(*((_DWORD *)this + 1972))++ + *((_QWORD *)this + 985) + 352) = v99;
+        v57 = (_DWORD *)*((_QWORD *)this + 985);
+        *(_QWORD *)&v57[90 * (*((_DWORD *)this + 1972))++ + 88] = v99;
         if ( *((_DWORD *)this + 1972) >= *((_DWORD *)this + 1968) )
         {
           ++*((_DWORD *)this + 1973);
@@ -945,7 +947,7 @@ LABEL_84:
       }
       if ( g_IsInternalReleaseOrDbg )
       {
-        WdLogNewEntry5_WdTrace();
+        WdLogNewEntry5_WdTrace(v57);
       }
       VIDMM_GLOBAL::FlushPagingBufferInternal(this, v22, 1u, 0LL, 0LL, 1u, 0);
       v26 = v107;

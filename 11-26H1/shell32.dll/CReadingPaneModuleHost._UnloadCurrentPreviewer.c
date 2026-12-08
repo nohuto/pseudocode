@@ -11,7 +11,7 @@
 
 void __fastcall CReadingPaneModuleHost::_UnloadCurrentPreviewer(CReadingPaneModuleHost *this, struct IPropertyBag *a2)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 45);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 45);
   PSPropertyBag_WriteInt(a2, L"PreviewHandlerRendering", 0);
   PSPropertyBag_WriteInt(a2, L"PreviewHandlerRunning", 0);
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 41) + 32LL))(*((_QWORD *)this + 41));

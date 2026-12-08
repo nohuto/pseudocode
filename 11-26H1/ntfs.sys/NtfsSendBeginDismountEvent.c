@@ -71,7 +71,7 @@ void __fastcall NtfsSendBeginDismountEvent(__int64 a1, __int64 a2, __int64 a3, i
       }
     }
     NtfsFillVcbVolumeGuid(a1);
-    NtfsRepairGetVolumeId(a1, *(_QWORD *)(a1 + 104), 1, (__int64)&UnicodeString, v22);
+    NtfsRepairGetVolumeId(a1, *(_QWORD *)(a1 + 104), 1, &UnicodeString, v22);
     if ( PsLookupProcessByProcessId(*(HANDLE *)(a1 + 512), &Process) >= 0 )
     {
       ProcessImageFileName = (const char *)PsGetProcessImageFileName((__int64)Process);

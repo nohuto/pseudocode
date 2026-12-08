@@ -10,12 +10,12 @@
 
 _QWORD *__fastcall ATL::CComQIPtr<IObjectArray,&__s_GUID const _GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9>::CComQIPtr<IObjectArray,&__s_GUID const _GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9>(
         _QWORD *a1,
-        __int64 a2)
+        struct IObjectCollection *a2)
 {
   *a1 = a2;
   if ( a2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(struct IObjectCollection *))a2->lpVtbl->AddRef)(a2);
   }
   return a1;
 }

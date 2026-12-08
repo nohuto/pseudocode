@@ -25,7 +25,7 @@ __int64 __fastcall RtlpHpTagFreeHeap(char *Src, unsigned __int64 a2, int a3)
 {
   unsigned __int16 v4; // si
   __int64 v5; // r13
-  unsigned int v6; // r12d
+  __int64 v6; // r12
   unsigned int *v8; // r14
   int v9; // eax
   unsigned __int64 v10; // r10
@@ -47,7 +47,7 @@ __int64 __fastcall RtlpHpTagFreeHeap(char *Src, unsigned __int64 a2, int a3)
   unsigned int v26; // ecx
   __int64 v27; // rdi
   int v28; // eax
-  __int64 v29; // rcx
+  unsigned __int64 v29; // rcx
   unsigned __int16 *v30; // rcx
   int v31; // edi
   __int64 v32; // rsi
@@ -74,7 +74,7 @@ __int64 __fastcall RtlpHpTagFreeHeap(char *Src, unsigned __int64 a2, int a3)
   __int64 v54; // r9
   _WORD *v55; // rdx
   __int64 v56; // rdi
-  __int64 v57; // r15
+  unsigned __int64 v57; // r15
   char v58; // r8
   unsigned __int64 v59; // rdx
   char v60; // r8
@@ -107,7 +107,7 @@ __int64 __fastcall RtlpHpTagFreeHeap(char *Src, unsigned __int64 a2, int a3)
   __int64 v87; // r9
   void **TlsExpansionSlots; // rdx
   struct _TEB *v89; // rbx
-  __int64 v90; // rdx
+  unsigned __int64 v90; // rdx
   unsigned __int64 v91; // rcx
   int v92; // ecx
   unsigned __int64 v93; // rcx
@@ -124,7 +124,7 @@ __int64 __fastcall RtlpHpTagFreeHeap(char *Src, unsigned __int64 a2, int a3)
   v100 = a3;
   v4 = 0;
   v5 = 0LL;
-  v6 = 1;
+  LODWORD(v6) = 1;
   v99 = 0;
   if ( *((_DWORD *)Src + 4) != -571548178
     || Src == (char *)qword_1801D71E8[2 * (unsigned int)dword_180184D08[BYTE1(RtlpHpEnvHandle)]] )
@@ -341,7 +341,7 @@ LABEL_26:
 LABEL_27:
   if ( *((_DWORD *)Src + 4) != -571548178 )
   {
-    v6 = RtlpFreeNTHeapInternal(Src, a2, a3);
+    LODWORD(v6) = RtlpFreeNTHeapInternal(Src, a2, a3);
     goto LABEL_55;
   }
   __writegsqword(0x1858u, (unsigned __int64)v8);
@@ -352,7 +352,7 @@ LABEL_27:
     {
       RtlpHpEnvAcquireGlobalLockSharedContended(v8, v31);
     }
-    v6 = RtlpHpFreeHeapSlow((__int64)Src, a2, v31);
+    LODWORD(v6) = RtlpHpFreeHeapSlow((__int64)Src, a2, v31);
     goto LABEL_53;
   }
   if ( (_WORD)a2 )
@@ -407,7 +407,7 @@ LABEL_35:
             goto LABEL_68;
           }
           v90 = v57;
-          v91 = (RtlpHpHeapGlobals ^ *(_QWORD *)v57 ^ (unsigned __int64)v57) >> 32;
+          v91 = (RtlpHpHeapGlobals ^ *(_QWORD *)v57 ^ v57) >> 32;
           if ( (v91 & 0xFF0000) != 0 )
           {
             v92 = (unsigned __int8)(RtlpHpHeapGlobals ^ *(_BYTE *)(v57 + 8) ^ v57);
@@ -470,13 +470,13 @@ LABEL_60:
             v54 = 0LL;
 LABEL_61:
             RtlpLogHeapFailure(v52, v51, v53, v54, 0LL, 0LL);
-            v6 = 0;
+            LODWORD(v6) = 0;
             goto LABEL_52;
           }
           if ( (_WORD)v91 )
           {
             v90 = v57 - 16LL * (unsigned __int16)v91;
-            v93 = (RtlpHpHeapGlobals ^ *(_QWORD *)v90 ^ (unsigned __int64)v90) >> 32;
+            v93 = (RtlpHpHeapGlobals ^ *(_QWORD *)v90 ^ v90) >> 32;
             if ( (v93 & 0xFF0000) != 0 )
             {
               v92 = (unsigned __int8)(RtlpHpHeapGlobals ^ *(_BYTE *)(v90 + 8) ^ v90);
@@ -512,7 +512,7 @@ LABEL_59:
      - (((unsigned int)qword_1801D2F48 ^ *(_DWORD *)(v39 + 40) ^ (unsigned int)(v39 >> 12)) >> 16)
      - (_DWORD)v39 != (_DWORD)v41 * (unsigned __int16)(qword_1801D2F48 ^ *(_WORD *)(v39 + 40) ^ (v39 >> 12)) )
   {
-    v6 = 0;
+    LODWORD(v6) = 0;
     goto LABEL_52;
   }
   v42 = *(unsigned __int16 *)(v40 + 76);
@@ -546,7 +546,7 @@ LABEL_129:
     }
 LABEL_74:
     RtlpLogHeapFailure(17, *(_QWORD *)v40, a2, v39, v44, 0LL);
-    v6 = 0;
+    LODWORD(v6) = 0;
     goto LABEL_52;
   }
   v44 = v41;
@@ -619,16 +619,16 @@ LABEL_52:
   v4 = v99;
 LABEL_53:
   __writegsqword(0x1858u, 0LL);
-  if ( !v6 )
+  if ( !(_DWORD)v6 )
   {
     v89 = NtCurrentTeb();
     v89->LastStatusValue = -1073741811;
     v89->LastErrorValue = RtlNtStatusToDosErrorNoTeb(STATUS_INVALID_PARAMETER);
   }
 LABEL_55:
-  if ( v6 && v4 )
+  if ( (_DWORD)v6 && v4 )
   {
     _InterlockedAdd64((volatile signed __int64 *)(*(_QWORD *)(qword_1801D8C58 + 8LL * v4 - 8) + 32LL), -v5);
   }
-  return v6;
+  return (unsigned int)v6;
 }

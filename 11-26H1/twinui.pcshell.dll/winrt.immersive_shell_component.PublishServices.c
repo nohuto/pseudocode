@@ -38,7 +38,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
   __int64 result; // rax
   int v20; // [rsp+20h] [rbp-68h]
   __int64 v21; // [rsp+30h] [rbp-58h] BYREF
-  __int128 v22; // [rsp+38h] [rbp-50h] BYREF
+  struct tagRECT v22; // [rsp+38h] [rbp-50h] BYREF
   char v23; // [rsp+48h] [rbp-40h]
   __int128 v24; // [rsp+50h] [rbp-38h] BYREF
   PVOID Ptr; // [rsp+60h] [rbp-28h]
@@ -83,10 +83,10 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
     {
       ReleaseSRWLockExclusive(this + 8);
     }
-    v22 = *(_OWORD *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       &v22,
-                       (__int64)v5,
-                       (__int64)&v24);
+    v22 = *(struct tagRECT *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+                               &v22,
+                               (__int64)v5,
+                               (__int64)&v24);
     v23 = 1;
     v13 = *((_QWORD *)&v24 + 1);
     v12 = v24;
@@ -106,7 +106,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
         (**v16)(v16, &winrt::impl::guid_v<IServiceProvider>, &v27);
         if ( v27 )
         {
-          winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(&v28, (__int64 *)&v27);
+          winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((IUnknownVtbl *)&v28, (__int64 *)&v27);
           v15 = v28;
           if ( v27 )
           {

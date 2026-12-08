@@ -56,7 +56,7 @@ __int64 __fastcall ACPIInitStopDevice(__int64 a1, char a2)
         if ( (unsigned int)ACPIDeviceInternalDeviceRequest(
                              (_QWORD *)a1,
                              4LL,
-                             (void (__fastcall *)(__int64, __int64, __int64))&ACPIInitPowerRequestCompletion,
+                             (void (__fastcall *)(__int64, __int64, __int64))ACPIInitPowerRequestCompletion,
                              (__int64)&Event,
                              a2 != 0 ? 8 : 0) == 259 )
         {

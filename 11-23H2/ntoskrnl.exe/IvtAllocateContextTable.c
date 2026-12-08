@@ -95,7 +95,7 @@ __int64 __fastcall IvtAllocateContextTable(__int64 a1, unsigned __int64 a2)
     KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v3 + 208), &LockHandle);
     if ( *v8 )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v14 = (unsigned int)KiIrqlFlags;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -121,7 +121,7 @@ __int64 __fastcall IvtAllocateContextTable(__int64 a1, unsigned __int64 a2)
     {
       *v8 = v25;
       *v9 = ((v26.QuadPart / 4096) << 12) | 1;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       if ( (_DWORD)KiIrqlFlags )
       {
         v20 = KeGetCurrentIrql();

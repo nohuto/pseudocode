@@ -23,7 +23,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
   int v7; // ebx
   bool v8; // zf
   unsigned int *v9; // rsi
-  unsigned int *v10; // r15
+  __int64 v10; // r15
   unsigned int v11; // r9d
   int v12; // ecx
   int v13; // edx
@@ -58,11 +58,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
     }
     if ( a2 <= *v9 )
     {
-      v10 = (unsigned int *)(a1 + 80);
+      v10 = a1 + 80;
       if ( *v9 >= 0x7FFFFFFF )
       {
         v7 = -2147024882;
-        v10 = (unsigned int *)(a1 + 80);
+        v10 = a1 + 80;
       }
       if ( v7 < 0 )
       {
@@ -83,7 +83,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
                a1,
                v11 + v13);
         v12 = v7;
-        v9 = v10;
+        v9 = (unsigned int *)v10;
       }
       if ( v12 < 0 )
       {

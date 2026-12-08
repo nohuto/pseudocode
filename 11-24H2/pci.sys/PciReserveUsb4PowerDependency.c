@@ -16,14 +16,14 @@ __int64 __fastcall PciReserveUsb4PowerDependency(char *Context)
   int v2; // edi
   int v3; // ecx
   char v5; // r14
-  unsigned __int16 v6; // di
+  __int64 v6; // rdi
   wchar_t *v7; // rax
   wchar_t *i; // rax
   const wchar_t *j; // rcx
   wchar_t *v10; // rax
   const wchar_t *k; // rcx
   wchar_t *v12; // rax
-  unsigned __int16 v13; // di
+  __int64 v13; // rdi
   wchar_t *Pool2; // rax
   __int64 v15; // r8
   int CallbackRoutine; // [rsp+20h] [rbp-40h]
@@ -49,8 +49,8 @@ __int64 __fastcall PciReserveUsb4PowerDependency(char *Context)
     {
       goto LABEL_36;
     }
-    v13 = *((_WORD *)Context + 1100) + 12;
-    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v13, 'BicP');
+    v13 = (unsigned __int16)(*((_WORD *)Context + 1100) + 12);
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned __int16)v13, 'BicP');
     if ( !Pool2 )
     {
       goto LABEL_6;
@@ -85,7 +85,9 @@ LABEL_28:
       if ( !*((_QWORD *)Context + 280) )
       {
         v20 = 0LL;
-        PciGetDriverProxyEndpoint(&v20, (__int64)PciUsb4NhiDriverNotificationCallback);
+        PciGetDriverProxyEndpoint(
+          (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v20,
+          (__int64)PciUsb4NhiDriverNotificationCallback);
         v2 = IoRegisterPlugPlayNotification(
                EventCategoryDeviceInterfaceChange,
                1u,
@@ -118,8 +120,8 @@ LABEL_28:
     _InterlockedOr64((volatile signed __int64 *)Context + 211, 0x400000000000000uLL);
     goto LABEL_36;
   }
-  v6 = *((_WORD *)Context + 1101) + 12;
-  v7 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v6, 'BicP');
+  v6 = (unsigned __int16)(*((_WORD *)Context + 1101) + 12);
+  v7 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned __int16)v6, 'BicP');
   if ( v7 )
   {
     DestinationString.MaximumLength = v6;

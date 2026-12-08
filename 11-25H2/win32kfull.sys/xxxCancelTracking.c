@@ -43,7 +43,7 @@ void xxxCancelTracking()
   _QWORD *v20; // rsi
   struct tagTHREADINFO *v21; // rcx
   _QWORD v22[12]; // [rsp+20h] [rbp-278h] BYREF
-  _QWORD v23[24]; // [rsp+80h] [rbp-218h] BYREF
+  _OWORD v23[12]; // [rsp+80h] [rbp-218h] BYREF
   _QWORD v24[36]; // [rsp+140h] [rbp-158h] BYREF
   __int64 v25; // [rsp+260h] [rbp-38h] BYREF
 
@@ -79,7 +79,7 @@ void xxxCancelTracking()
       {
         v17 = v5;
         Win32RawLockedW32Thread::ManualLock(&v24[3 * v5], (ULONG_PTR)(i - 98));
-        Win32HM_LockIntoThread<0>((__int64)v6, *(_QWORD *)(v12[90] + 16LL), &v23[2 * v5++]);
+        Win32HM_LockIntoThread<0>((__int64)v6, *(_QWORD *)(v12[90] + 16LL), &v23[v5++]);
         v22[v17] = v12;
       }
     }
@@ -88,7 +88,7 @@ void xxxCancelTracking()
   if ( (int)(v5 - 1) >= 0 )
   {
     v18 = (struct tagTHREADINFO **)&v22[v13];
-    v19 = &v23[2 * v13];
+    v19 = &v23[v13];
     v20 = &v24[3 * v13];
     do
     {

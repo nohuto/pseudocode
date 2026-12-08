@@ -16,7 +16,7 @@
 __int64 __fastcall NtfsQueryRetrievalPointers(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  LONGLONG *Parameters; // r15
+  _QWORD *p_NamedPipeType; // r15
   PFILE_OBJECT FileObject; // rcx
   _QWORD *FsContext; // r14
   _BYTE *FsContext2; // rcx
@@ -63,7 +63,7 @@ __int64 __fastcall NtfsQueryRetrievalPointers(__int64 a1, _IRP *a2)
     goto LABEL_31;
   }
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  Parameters = (LONGLONG *)CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
   UserBuffer = a2->UserBuffer;
   FileObject = CurrentStackLocation->FileObject;
   FsContext = FileObject->FsContext;
@@ -125,8 +125,8 @@ LABEL_31:
     return 3221225485LL;
   }
   NtfsAcquireExclusiveScbEx((_QWORD *)a1, (__int64)FsContext, 0);
-  v13 = *Parameters;
-  if ( *Parameters > FsContext[4] )
+  v13 = *p_NamedPipeType;
+  if ( *p_NamedPipeType > FsContext[4] )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -151,7 +151,7 @@ LABEL_31:
     PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)528, 16LL * (unsigned int)(v13 + 2), 'fFtN');
     v16 = UserBuffer;
     *UserBuffer = PoolWithTag;
-    v17 = *Parameters;
+    v17 = *p_NamedPipeType;
     v26 = v17;
     v18 = 0;
     if ( v17 )

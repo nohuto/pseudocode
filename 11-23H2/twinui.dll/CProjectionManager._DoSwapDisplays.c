@@ -177,8 +177,8 @@ LABEL_48:
                 v31,
                 L"CProjectionManager::_DoSwapDisplays - target was foreground; now give foreground to anchor after swapping");
             }
-            (*(void (__fastcall **)(_QWORD *, struct IImmersiveApplication *))(**((_QWORD **)a1 + 35) + 24LL))(
-              *((_QWORD **)a1 + 35),
+            (*(void (__fastcall **)(_QWORD, struct IImmersiveApplication *))(**((_QWORD **)a1 + 35) + 24LL))(
+              *((_QWORD *)a1 + 35),
               a3);
           }
         }

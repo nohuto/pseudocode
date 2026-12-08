@@ -21,6 +21,6 @@ void __fastcall CAppSuggestedLocationsFolder::~CAppSuggestedLocationsFolder(CApp
   ILFree(*((LPITEMIDLIST *)this + 13));
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>((_QWORD *)this + 10);
   *((_QWORD *)this + 8) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 9);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 9);
   *(_QWORD *)this = &CAggregatedUnknown::`vftable';
 }

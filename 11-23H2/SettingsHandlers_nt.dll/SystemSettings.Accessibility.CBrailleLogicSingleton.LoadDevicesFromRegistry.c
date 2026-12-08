@@ -35,7 +35,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::LoadDevic
   void *v15; // [rsp+60h] [rbp-A8h] BYREF
   _BYTE v16[32]; // [rsp+68h] [rbp-A0h] BYREF
   _BYTE v17[32]; // [rsp+88h] [rbp-80h] BYREF
-  _WORD pvData[128]; // [rsp+A8h] [rbp-60h] BYREF
+  WCHAR pvData[128]; // [rsp+A8h] [rbp-60h] BYREF
   WCHAR pwzName[1000]; // [rsp+1A8h] [rbp+A0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+990h] [rbp+888h]
 

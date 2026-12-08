@@ -26,7 +26,7 @@
  *     KiCheckForKernelApcDelivery
  */
 
-_QWORD *__fastcall PspUnlockProcessListExclusive(__int64 a1)
+_QWORD *__fastcall PspUnlockProcessListExclusive(struct _KTHREAD *a1)
 {
   _QWORD *result; // rax
 
@@ -34,10 +34,10 @@ _QWORD *__fastcall PspUnlockProcessListExclusive(__int64 a1)
   {
     ExfTryToWakePushLock((volatile signed __int64 *)&PspActiveProcessLock);
   }
-  result = (_QWORD *)KeAbPostRelease((ULONG_PTR)&PspActiveProcessLock);
-  if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF )
+  KeAbPostRelease((ULONG_PTR)&PspActiveProcessLock);
+  if ( a1->SpecialApcDisable++ == -1 )
   {
-    result = (_QWORD *)(a1 + 152);
+    result = &a1->152;
     if ( (_QWORD *)*result != result )
     {
       return (_QWORD *)KiCheckForKernelApcDelivery();

@@ -188,7 +188,7 @@ LABEL_7:
           }
           NextActivationContextSection = RtlpFindActivationContextSection_FillOutReturnedData(
                                            Flags,
-                                           (__int64)ReturnedData,
+                                           ReturnedData,
                                            (_ACTIVATION_CONTEXT *)v15,
                                            (__int64)&v25,
                                            (__int64)v12,

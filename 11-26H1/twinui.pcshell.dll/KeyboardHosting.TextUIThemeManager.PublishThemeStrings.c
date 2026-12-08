@@ -19,8 +19,8 @@ void __fastcall KeyboardHosting::TextUIThemeManager::PublishThemeStrings(
         const struct KeyboardHosting::TextUIThemeManager::Snapshot::StringPair *a3,
         const struct KeyboardHosting::TextUIThemeManager::Snapshot::StringPair *a4)
 {
-  const wchar_t *v8; // r8
-  const wchar_t *v9; // rcx
+  const struct KeyboardHosting::TextUIThemeManager::Snapshot::StringPair *v8; // r8
+  const struct KeyboardHosting::TextUIThemeManager::Snapshot::StringPair *v9; // rcx
   const wchar_t *v10; // r8
   const wchar_t *v11; // rcx
   __int64 v12; // rax
@@ -35,17 +35,21 @@ void __fastcall KeyboardHosting::TextUIThemeManager::PublishThemeStrings(
   _BYTE v21[32]; // [rsp+80h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
-  v8 = (const wchar_t *)a4;
+  v8 = a4;
   if ( *((_QWORD *)a4 + 3) > 7uLL )
   {
-    v8 = *(const wchar_t **)a4;
+    v8 = *(const struct KeyboardHosting::TextUIThemeManager::Snapshot::StringPair **)a4;
   }
-  v9 = (const wchar_t *)a3;
+  v9 = a3;
   if ( *((_QWORD *)a3 + 3) > 7uLL )
   {
-    v9 = *(const wchar_t **)a3;
+    v9 = *(const struct KeyboardHosting::TextUIThemeManager::Snapshot::StringPair **)a3;
   }
-  if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v9, *((_QWORD *)a3 + 2), v8, *((_QWORD *)a4 + 2)) )
+  if ( !std::_Traits_equal<std::char_traits<unsigned short>>(
+          (const wchar_t *)v9,
+          *((_QWORD *)a3 + 2),
+          (const wchar_t *)v8,
+          *((_QWORD *)a4 + 2)) )
   {
     goto LABEL_11;
   }

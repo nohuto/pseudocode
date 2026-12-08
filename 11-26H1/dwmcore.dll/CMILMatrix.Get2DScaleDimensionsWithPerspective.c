@@ -13,7 +13,11 @@
  *     sqrtf_0
  */
 
-char __fastcall CMILMatrix::Get2DScaleDimensionsWithPerspective(__int64 a1, float *a2, float *a3, float *a4)
+char __fastcall CMILMatrix::Get2DScaleDimensionsWithPerspective(
+        __int64 a1,
+        struct D2D_VECTOR_2F *a2,
+        float *a3,
+        float *a4)
 {
   char v4; // r10
   char v7; // dl
@@ -87,7 +91,7 @@ LABEL_6:
     {
       v15 = fsqrt(v14);
     }
-    *a2 = v13;
+    a2->x = v13;
     result = 1;
     *a3 = v15;
   }
@@ -106,7 +110,7 @@ LABEL_6:
     *(float *)&v22[3] = v10;
     *(float *)&v22[4] = v11;
     v22[8] = v20;
-    return Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v22, a2, a3, a4);
+    return Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v22, (struct D2D_SIZE_F *)a2, a3, a4);
   }
   return result;
 }

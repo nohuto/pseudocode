@@ -20,10 +20,22 @@ __int64 __fastcall DragInputHandler::RuntimeClassInitialize(DragInputHandler *th
   memset_0(&v7.style, 0, 0x4CuLL);
   v7.cbWndExtra = 8;
   v7.lpfnWndProc = (WNDPROC)CWRLImpWndProc<DragInputHandler>::s_WndProcBase;
-  v7.hInstance = &_ImageBase;
+  v7.hInstance = (HINSTANCE)&_ImageBase;
   v7.lpszClassName = L"MTVDragInputHandler";
   RegisterClassExW(&v7);
-  CreateWindowExW(0x8200000u, L"MTVDragInputHandler", 0LL, 0x80000000, 0, 0, 0, 0, HWND_MESSAGE, 0LL, &_ImageBase, this);
+  CreateWindowExW(
+    0x8200000u,
+    L"MTVDragInputHandler",
+    0LL,
+    0x80000000,
+    0,
+    0,
+    0,
+    0,
+    HWND_MESSAGE,
+    0LL,
+    (HINSTANCE)&_ImageBase,
+    this);
   v5 = (HWND)*((_QWORD *)this + 3);
   if ( !v5 )
   {

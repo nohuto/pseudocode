@@ -26,7 +26,7 @@ __int64 __fastcall FlattenHSTRINGVectorIntoExtensionList(__int64 a1, _QWORD *a2)
   unsigned __int64 v12; // r8
   __int64 v13; // rdx
   HSTRING string2; // [rsp+20h] [rbp-20h] BYREF
-  _QWORD v16[3]; // [rsp+28h] [rbp-18h] BYREF
+  HSTRING_HEADER v16; // [rsp+28h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+38h]
   unsigned int v18; // [rsp+88h] [rbp+48h] BYREF
   HSTRING string; // [rsp+90h] [rbp+50h] BYREF
@@ -59,7 +59,7 @@ LABEL_28:
     Windows::Internal::String::~String(&string2);
     return v6;
   }
-  memset(v16, 0, sizeof(v16));
+  memset(&v16, 0, sizeof(v16));
   v8 = 0;
   v9 = string2;
   while ( v8 < v18 )
@@ -76,7 +76,7 @@ LABEL_28:
     if ( (_DWORD)string )
     {
       v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-              v16,
+              &v16,
               (char *)L"*",
               1uLL);
       if ( v10 < 0 )
@@ -89,7 +89,7 @@ LABEL_27:
           (__int64)"shell\\twinui\\picker\\filepickercontroller.cpp",
           (const char *)(unsigned int)v10);
         Windows::Internal::String::~String(&string1);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v16);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
         v6 = v10;
         goto LABEL_28;
       }
@@ -109,7 +109,7 @@ LABEL_27:
       v12 = 0LL;
     }
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-            v16,
+            &v16,
             StringRawBuffer,
             v12);
     if ( v10 < 0 )
@@ -122,7 +122,7 @@ LABEL_27:
       if ( v8 != v18 - 1 )
       {
         v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-                v16,
+                &v16,
                 (char *)L";",
                 1uLL);
         if ( v10 < 0 )
@@ -138,7 +138,7 @@ LABEL_27:
     }
     ++v8;
   }
-  *a2 = v16[0];
+  *a2 = v16.Reserved.Reserved1;
   if ( v9 )
   {
     WindowsDeleteString(v9);

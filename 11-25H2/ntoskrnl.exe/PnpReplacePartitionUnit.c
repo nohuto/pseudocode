@@ -582,11 +582,13 @@ LABEL_140:
       }
       else
       {
-        FirstSetLeftAffinity = KeFindFirstSetLeftAffinityEx((__int16 *)&v86);
+        FirstSetLeftAffinity = KeFindFirstSetLeftAffinityEx(&v86);
       }
       *((_DWORD *)v11 + 45) = FirstSetLeftAffinity;
       v73 = *((_DWORD *)KiGlobalState + FirstSetLeftAffinity);
-      *(_QWORD *)&P_8.Group = (unsigned __int16)(v73 >> 6);
+      P_8.Reserved[1] = 0;
+      P_8.Reserved[2] = 0;
+      *(_DWORD *)&P_8.Group = (unsigned __int16)(v73 >> 6);
       P_8.Mask = 1LL << (v73 & 0x3F);
       KeSetSystemGroupAffinityThread(&P_8, &PreviousAffinity_8);
       PluginDriver = PnprInitiateReplaceOperation();

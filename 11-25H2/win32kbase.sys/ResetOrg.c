@@ -36,11 +36,11 @@
 void __fastcall ResetOrg(HRGN a1, _ERESOURCE *a2, __int64 a3, __int64 a4)
 {
   __int64 v4; // rax
-  int *p_OwnerEntry; // rsi
+  OWNER_ENTRY *p_OwnerEntry; // rsi
   int v7; // r15d
   _ERESOURCE *v8; // r14
   __int64 v9; // rcx
-  int v10; // eax
+  int OwnerThread; // eax
   __m128i v11; // xmm6
   int v12; // edi
   int v13; // ebx
@@ -48,7 +48,7 @@ void __fastcall ResetOrg(HRGN a1, _ERESOURCE *a2, __int64 a3, __int64 a4)
   LONG top; // r12d
   int (*v16)(void); // rax
   __int64 v17; // r14
-  __int64 (__fastcall *OwnerThread)(__int64); // rax
+  __int64 (__fastcall *v18)(__int64); // rax
   __int64 v19; // r14
   int (*v20)(void); // rax
   __int64 (__fastcall *v21)(__int64); // rax
@@ -144,7 +144,7 @@ void __fastcall ResetOrg(HRGN a1, _ERESOURCE *a2, __int64 a3, __int64 a4)
   struct _RECTL v111; // [rsp+108h] [rbp+0h] BYREF
 
   v4 = *(_QWORD *)&a2->MiscFlags;
-  p_OwnerEntry = (int *)&a2->OwnerEntry;
+  p_OwnerEntry = &a2->OwnerEntry;
   LODWORD(v99) = a3;
   v100 = a2;
   v7 = a3;
@@ -158,13 +158,13 @@ void __fastcall ResetOrg(HRGN a1, _ERESOURCE *a2, __int64 a3, __int64 a4)
     v12 = *(_QWORD *)(*(_QWORD *)v42 + 32LL) - v43;
     v13 = HIDWORD(*(_QWORD *)(*(_QWORD *)v42 + 32LL)) - HIDWORD(v43);
     v98.m128i_i64[1] = __PAIR64__(v13, v12);
-    v10 = *p_OwnerEntry;
+    OwnerThread = p_OwnerEntry->OwnerThread;
     v11 = v98;
   }
   else
   {
-    v10 = *p_OwnerEntry;
-    if ( (*p_OwnerEntry & 1) != 0 )
+    OwnerThread = p_OwnerEntry->OwnerThread;
+    if ( (p_OwnerEntry->OwnerThread & 1) != 0 )
     {
       v11 = *(__m128i *)(v9 + 88);
       v12 = *(_DWORD *)(v9 + 96);
@@ -178,7 +178,7 @@ void __fastcall ResetOrg(HRGN a1, _ERESOURCE *a2, __int64 a3, __int64 a4)
     v98 = v11;
   }
   v14 = *(_QWORD *)&v8->NumberOfSharedWaiters;
-  if ( !v14 || (v10 & 0x4000) != 0 )
+  if ( !v14 || (OwnerThread & 0x4000) != 0 )
   {
     v97[0] = _mm_cvtsi128_si32(v11);
     top = _mm_cvtsi128_si32(_mm_srli_si128(v11, 4));
@@ -201,19 +201,19 @@ void __fastcall ResetOrg(HRGN a1, _ERESOURCE *a2, __int64 a3, __int64 a4)
     }
     v11 = v98;
   }
-  if ( (*p_OwnerEntry & 0x4000000) != 0 )
+  if ( (p_OwnerEntry->OwnerThread & 0x4000000) != 0 )
   {
     goto LABEL_27;
   }
-  v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, a2, a3, a4) + 48);
+  v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, a2) + 48);
   v16 = *(int (**)(void))(v14 + 2536);
   if ( !v16
     || v16() < 0
     || ((v17 = *(_QWORD *)&v8->MiscFlags,
-         a2 = *(_ERESOURCE **)(W32GetWin32kBaseApiSetTable(v14, a2, a3, a4) + 48),
-         (OwnerThread = (__int64 (__fastcall *)(__int64))a2[24].OwnerEntry.OwnerThread) == 0LL)
+         a2 = *(_ERESOURCE **)(W32GetWin32kBaseApiSetTable(v14, a2) + 48),
+         (v18 = (__int64 (__fastcall *)(__int64))a2[24].OwnerEntry.OwnerThread) == 0LL)
       ? (v19 = 0LL)
-      : (v19 = OwnerThread(v17)),
+      : (v19 = v18(v17)),
         !v19) )
   {
 LABEL_36:
@@ -221,10 +221,9 @@ LABEL_36:
     goto LABEL_37;
   }
   if ( (*(_DWORD *)(*(_QWORD *)(v19 + 40) + 24LL) & 0x20000000) == 0
-    || (v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, a2, a3, a4) + 48),
-        (v20 = *(int (**)(void))(v14 + 2552)) == 0LL)
+    || (v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, a2) + 48), (v20 = *(int (**)(void))(v14 + 2552)) == 0LL)
     || v20() < 0
-    || (v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, a2, a3, a4) + 48),
+    || (v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, a2) + 48),
         (v21 = *(__int64 (__fastcall **)(__int64))(v14 + 2560)) == 0LL)
     || !v21(v19) )
   {
@@ -258,7 +257,7 @@ LABEL_27:
   v25 = *(_QWORD *)&v100->NumberOfSharedWaiters;
   if ( v25 )
   {
-    v90 = *p_OwnerEntry < 0;
+    v90 = SLODWORD(p_OwnerEntry->OwnerThread) < 0;
     left = v97[0];
     if ( v90 )
     {

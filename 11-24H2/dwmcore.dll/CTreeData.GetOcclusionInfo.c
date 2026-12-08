@@ -20,17 +20,17 @@
 
 struct COcclusionInfo *__fastcall CTreeData::GetOcclusionInfo(CTreeData *this, unsigned int a2, char a3)
 {
-  __int64 v3; // rax
+  struct COcclusionInfo **v3; // rax
   CWindowOcclusionInfo *(__fastcall ***v4)(CWindowOcclusionInfo *, char); // r11
   CTreeData *v6; // r13
-  void *v7; // r8
+  struct COcclusionInfo *v7; // r8
   __int64 v8; // r15
   __int64 v10; // rcx
-  __int64 (__fastcall *v11)(); // rax
+  _QWORD *(__fastcall *v11)(__int64, void **, int); // rax
   void **v12; // rax
   void *v13; // rcx
   __int64 v14; // r14
-  void *v15; // r10
+  struct COcclusionInfo *v15; // r10
   __int64 v16; // rcx
   __int64 v17; // r8
   unsigned __int64 v18; // rcx
@@ -76,31 +76,31 @@ struct COcclusionInfo *__fastcall CTreeData::GetOcclusionInfo(CTreeData *this, u
   __int64 v58; // rax
   void *v59; // [rsp+20h] [rbp-39h] BYREF
   __int64 v60; // [rsp+28h] [rbp-31h] BYREF
-  __int64 (__fastcall ***v61[2])(_QWORD, __int64); // [rsp+30h] [rbp-29h] BYREF
+  struct tagRECT v61; // [rsp+30h] [rbp-29h] BYREF
   __int128 v62; // [rsp+40h] [rbp-19h] BYREF
   __int64 v63; // [rsp+50h] [rbp-9h]
   __int128 v64; // [rsp+60h] [rbp+7h] BYREF
   __int64 v65; // [rsp+70h] [rbp+17h]
-  void *v67; // [rsp+D8h] [rbp+7Fh] BYREF
+  struct COcclusionInfo *v67; // [rsp+D8h] [rbp+7Fh] BYREF
 
-  v3 = *((_QWORD *)this + 22);
+  v3 = (struct COcclusionInfo **)*((_QWORD *)this + 22);
   v4 = 0LL;
   v6 = this;
   v7 = 0LL;
   while ( 1 )
   {
-    if ( v3 == *((_QWORD *)this + 23) )
+    if ( v3 == *((struct COcclusionInfo ***)this + 23) )
     {
       goto LABEL_9;
     }
-    if ( *(_DWORD *)(*(_QWORD *)v3 + 32LL) == a2 )
+    if ( *((_DWORD *)*v3 + 8) == a2 )
     {
       break;
     }
-    v3 += 8LL;
+    ++v3;
   }
-  v7 = *(void **)v3;
-  if ( *(_QWORD *)v3 )
+  v7 = *v3;
+  if ( *v3 )
   {
     goto LABEL_5;
   }
@@ -110,17 +110,17 @@ LABEL_9:
     goto LABEL_5;
   }
   v10 = *((_QWORD *)this + 31);
-  v11 = *(__int64 (__fastcall **)())(*(_QWORD *)v10 + 360LL);
-  if ( v11 == CVisual::AllocateOcclusionInfo )
+  v11 = *(_QWORD *(__fastcall **)(__int64, void **, int))(*(_QWORD *)v10 + 360LL);
+  if ( (char *)v11 == (char *)CVisual::AllocateOcclusionInfo )
   {
     LODWORD(v67) = a2;
     v60 = v10;
-    v12 = (void **)std::make_unique<CVisualOcclusionInfo,CVisual *,unsigned int &,0>(v61, &v60, (int *)&v67);
+    v12 = (void **)std::make_unique<CVisualOcclusionInfo,CVisual *,unsigned int &,0>(&v61, &v60, (int *)&v67);
     v8 = 0LL;
     v13 = *v12;
     *v12 = 0LL;
     v59 = v13;
-    std::unique_ptr<CVisualOcclusionInfo>::~unique_ptr<CVisualOcclusionInfo>(v61);
+    std::unique_ptr<CVisualOcclusionInfo>::~unique_ptr<CVisualOcclusionInfo>(&v61);
   }
   else
   {
@@ -130,14 +130,14 @@ LABEL_9:
     }
     else
     {
-      ((void (__fastcall *)(__int64, void **, _QWORD))v11)(v10, &v59, a2);
+      v11(v10, &v59, a2);
     }
     v8 = 0LL;
   }
   v21 = (__int64 *)*((_QWORD *)v6 + 23);
   v22 = *((_QWORD *)v6 + 24);
   v14 = *((_QWORD *)v6 + 22);
-  v67 = v59;
+  v67 = (struct COcclusionInfo *)v59;
   v23 = ((__int64)v21 - v14) >> 3;
   if ( !((v22 - (__int64)v21) >> 3) )
   {
@@ -287,7 +287,7 @@ LABEL_58:
     {
       v42((CWindowOcclusionInfo *)v59, 1);
     }
-    return (struct COcclusionInfo *)v67;
+    return v67;
   }
   v7 = v67;
 LABEL_5:
@@ -305,9 +305,9 @@ LABEL_5:
           v15 = v7;
           if ( v14 == *((_QWORD *)v6 + 23) )
           {
-            return (struct COcclusionInfo *)v7;
+            return v7;
           }
-          if ( *(void **)v14 != v7 )
+          if ( *(struct COcclusionInfo **)v14 != v7 )
           {
             v16 = *(_QWORD *)(*(_QWORD *)v14 + 16LL);
             if ( v16 )
@@ -408,5 +408,5 @@ LABEL_33:
       }
     }
   }
-  return (struct COcclusionInfo *)v7;
+  return v7;
 }

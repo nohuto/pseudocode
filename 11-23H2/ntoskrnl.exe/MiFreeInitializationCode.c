@@ -27,8 +27,8 @@
 
 __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __int64 a3, int a4)
 {
-  PVOID v6; // rdi
-  __int64 v7; // rsi
+  _QWORD *v6; // rdi
+  _QWORD *v7; // rsi
   _QWORD *v8; // r14
   __int64 v9; // r15
   unsigned __int64 v10; // rbx
@@ -37,7 +37,7 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   __int64 *v13; // rdx
   __int64 v14; // rcx
   unsigned __int64 v15; // rax
-  void *ControlAreaPartition; // rbp
+  unsigned __int16 *ControlAreaPartition; // rbp
   char *AnyMultiplexedVm; // rax
   char v18; // dl
   __int64 v19; // r10
@@ -64,8 +64,8 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   }
   else
   {
-    v6 = (PVOID)a1[6];
-    v7 = (__int64)(a1 + 20);
+    v6 = (_QWORD *)a1[6];
+    v7 = a1 + 20;
     v8 = a1;
   }
   v9 = (__int64)(a2 << 25) >> 16;
@@ -74,13 +74,13 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   v11 = (__int64)(a2 - MiGetPteAddress((unsigned __int64)v6)) >> 3;
   if ( !a4 )
   {
-    MiLockLoaderEntry(v7, 0);
-    RtlClearBits(*(PRTL_BITMAP *)(v7 + 112), v11, v10);
-    MiUnlockLoaderEntry(v7, 0);
+    MiLockLoaderEntry((__int64)v7, 0);
+    RtlClearBits((PRTL_BITMAP)v7[14], v11, v10);
+    MiUnlockLoaderEntry((__int64)v7, 0);
   }
   v12 = 0LL;
   v13 = &qword_140C659D8;
-  while ( *(PVOID *)(*v13 + 48) != v6 )
+  while ( *(_QWORD **)(*v13 + 48) != v6 )
   {
     v12 = (unsigned int)(v12 + 1);
     ++v13;
@@ -89,7 +89,7 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
       goto LABEL_8;
     }
   }
-  RtlSetBitsEx((__int64)&unk_140C659E0 + 16 * v12, (unsigned int)v11, v10);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)&unk_140C659E0 + v12, (unsigned int)v11, v10);
 LABEL_8:
   if ( (unsigned int)MI_IS_PHYSICAL_ADDRESS((__int64)(a2 << 25) >> 16) )
   {
@@ -123,12 +123,12 @@ LABEL_8:
       }
       while ( v10 );
     }
-    ControlAreaPartition = &MiSystemPartition;
+    ControlAreaPartition = MiSystemPartition;
   }
   else if ( a4 )
   {
     MiFreeBootDriverPages(v6, a2, v10, 1, 0LL);
-    ControlAreaPartition = &MiSystemPartition;
+    ControlAreaPartition = MiSystemPartition;
     if ( v6 == PsNtosImageBase )
     {
       MxKernelFreedGapCharges += v10;
@@ -144,11 +144,11 @@ LABEL_8:
     if ( v14 )
     {
       v15 = MiSectionControlArea(v14);
-      ControlAreaPartition = (void *)MiGetControlAreaPartition(v15);
+      ControlAreaPartition = (unsigned __int16 *)MiGetControlAreaPartition(v15);
     }
     else
     {
-      ControlAreaPartition = &MiSystemPartition;
+      ControlAreaPartition = MiSystemPartition;
     }
     AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
     MiDeleteSystemPagableVm((__int64)AnyMultiplexedVm, v19, a2, v10, v18, (__int64)v27);
@@ -156,8 +156,8 @@ LABEL_8:
   v20 = v28;
   if ( (_QWORD)v28 )
   {
-    *(_QWORD *)(v7 + 40) -= v28;
-    *(_QWORD *)(v7 + 48) -= v20;
+    v7[5] -= v28;
+    v7[6] -= v20;
     if ( v6 == PsHalImageBase || v6 == PsNtosImageBase )
     {
       qword_140C69A68 -= v28;

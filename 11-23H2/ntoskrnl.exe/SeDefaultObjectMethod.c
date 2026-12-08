@@ -36,8 +36,8 @@ __int64 __fastcall SeDefaultObjectMethod(
   int v14; // ebp
   __int64 v16; // rdi
   unsigned int v17; // ebx
-  _QWORD *v18; // rdi
-  signed __int64 v19; // rax
+  _EX_RUNDOWN_REF *v18; // rdi
+  signed __int64 Count; // rax
   signed __int64 v20; // rcx
   bool i; // zf
   signed __int64 v22; // rtt
@@ -53,10 +53,10 @@ __int64 __fastcall SeDefaultObjectMethod(
   __int64 v32; // r13
   char *v33; // rcx
   struct _KTHREAD *v34; // r15
-  unsigned __int64 *v35; // rbp
-  _QWORD **v36; // r14
+  _EX_RUNDOWN_REF *v35; // rbp
+  _EX_RUNDOWN_REF *v36; // r14
   signed __int64 v37; // rax
-  _QWORD *j; // rcx
+  _EX_RUNDOWN_REF *j; // rcx
   PVOID P; // [rsp+40h] [rbp-48h] BYREF
   __int64 v40; // [rsp+48h] [rbp-40h] BYREF
   _QWORD v41[7]; // [rsp+50h] [rbp-38h] BYREF
@@ -183,35 +183,35 @@ LABEL_22:
   v16 = *a6;
   *a6 = 0LL;
   v17 = (v16 & 0xF) + 1;
-  v18 = (_QWORD *)((v16 & 0xFFFFFFFFFFFFFFF0uLL) - 32);
-  _m_prefetchw(v18 + 1);
-  v19 = v18[1];
-  v20 = v19 - v17;
-  for ( i = v19 == v17; v20 > 0; i = v19 == v17 )
+  v18 = (_EX_RUNDOWN_REF *)((v16 & 0xFFFFFFFFFFFFFFF0uLL) - 32);
+  _m_prefetchw(&v18[1]);
+  Count = v18[1].Count;
+  v20 = Count - v17;
+  for ( i = Count == v17; v20 > 0; i = Count == v17 )
   {
-    v22 = v19;
-    v19 = _InterlockedCompareExchange64(v18 + 1, v20, v19);
-    if ( v22 == v19 )
+    v22 = Count;
+    Count = _InterlockedCompareExchange64((volatile signed __int64 *)&v18[1], v20, Count);
+    if ( v22 == Count )
     {
       return 0LL;
     }
-    v20 = v19 - v17;
+    v20 = Count - v17;
   }
   if ( !i )
   {
     __fastfail(0xEu);
   }
   v34 = KeGetCurrentThread();
-  v35 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v18 + 4));
+  v35 = (_EX_RUNDOWN_REF *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)LODWORD(v18[2].Count));
   --v34->KernelApcDisable;
-  v36 = (_QWORD **)(v35 + 1);
-  ExAcquirePushLockExclusiveEx(v35, 0);
-  v37 = _InterlockedExchangeAdd64(v18 + 1, -v17) - v17;
+  v36 = v35 + 1;
+  ExAcquirePushLockExclusiveEx(&v35->Count, 0);
+  v37 = _InterlockedExchangeAdd64((volatile signed __int64 *)&v18[1], -v17) - v17;
   if ( v37 > 0 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v35, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v35);
+      ExfTryToWakePushLock(v35);
     }
     KeAbPostRelease((ULONG_PTR)v35);
     KeLeaveCriticalRegionThread((__int64)v34);
@@ -221,14 +221,14 @@ LABEL_22:
   {
     __fastfail(0xEu);
   }
-  for ( j = *v36; j != v18; j = (_QWORD *)*j )
+  for ( j = (_EX_RUNDOWN_REF *)v36->Count; j != v18; j = (_EX_RUNDOWN_REF *)j->Count )
   {
-    v36 = (_QWORD **)j;
+    v36 = j;
   }
-  *v36 = (_QWORD *)*v18;
+  v36->Count = v18->Count;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v35, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v35);
+    ExfTryToWakePushLock(v35);
   }
   KeAbPostRelease((ULONG_PTR)v35);
   KeLeaveCriticalRegionThread((__int64)v34);

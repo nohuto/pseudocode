@@ -39,7 +39,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   v15 = 0LL;
   if ( a2 )
   {
-    String = INamedPropertyStore_GetString(*((__int64 **)this + 3), (__int64)L"un", (PWSTR *)&v18);
+    String = INamedPropertyStore_GetString(*((struct INamedPropertyStore **)this + 3), (__int64)L"un", (PWSTR *)&v18);
     if ( String < 0 )
     {
       goto LABEL_15;
@@ -47,7 +47,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   }
   if ( a3 )
   {
-    String = INamedPropertyStore_GetString(*((__int64 **)this + 3), (__int64)L"a", (PWSTR *)&v19);
+    String = INamedPropertyStore_GetString(*((struct INamedPropertyStore **)this + 3), (__int64)L"a", (PWSTR *)&v19);
     if ( String < 0 )
     {
       goto LABEL_15;
@@ -55,7 +55,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   }
   if ( a4 )
   {
-    String = INamedPropertyStore_GetString(*((__int64 **)this + 3), (__int64)L"s", (PWSTR *)&v20);
+    String = INamedPropertyStore_GetString(*((struct INamedPropertyStore **)this + 3), (__int64)L"s", (PWSTR *)&v20);
     if ( String < 0 )
     {
       goto LABEL_15;
@@ -63,7 +63,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   }
   if ( a5 )
   {
-    String = INamedPropertyStore_GetString(*((__int64 **)this + 3), (__int64)L"cs", (PWSTR *)&pv);
+    String = INamedPropertyStore_GetString(*((struct INamedPropertyStore **)this + 3), (__int64)L"cs", (PWSTR *)&pv);
     if ( String < 0 )
     {
       goto LABEL_15;

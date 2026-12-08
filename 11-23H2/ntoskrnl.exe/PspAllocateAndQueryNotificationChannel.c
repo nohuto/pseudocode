@@ -29,7 +29,7 @@
  *     ZwDeleteWnfStateName
  */
 
-__int64 __fastcall PspAllocateAndQueryNotificationChannel(__int64 a1, __int64 a2, _OWORD *a3)
+__int64 __fastcall PspAllocateAndQueryNotificationChannel(__int64 a1, PEJOB a2, _OWORD *a3)
 {
   bool v3; // zf
   ACL *v7; // r14
@@ -48,7 +48,7 @@ __int64 __fastcall PspAllocateAndQueryNotificationChannel(__int64 a1, __int64 a2
   char v21; // [rsp+41h] [rbp-58h] BYREF
   BOOLEAN OwnerDefaulted; // [rsp+42h] [rbp-57h] BYREF
   bool v23; // [rsp+43h] [rbp-56h] BYREF
-  __int64 v24; // [rsp+48h] [rbp-51h] BYREF
+  _EJOB *v24; // [rsp+48h] [rbp-51h] BYREF
   int v25; // [rsp+50h] [rbp-49h] BYREF
   PSECURITY_DESCRIPTOR SecurityDescriptor; // [rsp+58h] [rbp-41h] BYREF
   PVOID TokenInformation; // [rsp+60h] [rbp-39h] BYREF
@@ -61,7 +61,7 @@ __int64 __fastcall PspAllocateAndQueryNotificationChannel(__int64 a1, __int64 a2
   __int64 v34; // [rsp+A8h] [rbp+Fh]
   _WNF_STATE_NAME StateName; // [rsp+B0h] [rbp+17h] BYREF
 
-  v3 = (*(_DWORD *)(a2 + 1536) & 0x800) == 0;
+  v3 = (a2->JobFlags & 0x800) == 0;
   v31 = 0LL;
   Owner = 0LL;
   v24 = 0LL;
@@ -79,30 +79,30 @@ __int64 __fastcall PspAllocateAndQueryNotificationChannel(__int64 a1, __int64 a2
   if ( !v3 )
   {
     v14 = 1;
-    PspLockRootJobExclusive(a2, a1, &v24);
-    v17 = v24;
+    PspLockRootJobExclusive((__int64)a2, (PETHREAD)a1, &v24);
+    v17 = (__int64)v24;
     if ( a2 != v24 )
     {
-      ExConvertExclusiveToSharedLite((PERESOURCE)(v24 + 56));
-      ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 56), 1u);
+      ExConvertExclusiveToSharedLite(&v24->JobLock);
+      ExAcquireResourceExclusiveLite(&a2->JobLock, 1u);
     }
 LABEL_13:
-    *a3 = *(_OWORD *)(a2 + 1096);
-    a3[1] = *(_OWORD *)(a2 + 1112);
-    a3[2] = *(_OWORD *)(a2 + 1128);
-    a3[3] = *(_OWORD *)(a2 + 1144);
+    *a3 = *(_OWORD *)a2->WakeChannel.Data;
+    a3[1] = *(_OWORD *)&a2->WakeInfo.WakeCounters[1];
+    a3[2] = *(_OWORD *)&a2->WakeInfo.WakeCounters[3];
+    a3[3] = *(_OWORD *)&a2->WakeInfo.WakeCounters[5];
     if ( v14 )
     {
-      PspUnlockJobConditionally(a2, &v24);
+      PspUnlockJobConditionally((__int64)a2, &v24);
     }
-    PspUnlockJob(v17, a1);
+    PspUnlockJob(v17, (struct _KTHREAD *)a1);
     if ( v20 )
     {
       ZwDeleteWnfStateName(&StateName);
     }
     else if ( !v14 )
     {
-      PspDispatchWakeNotification((PVOID)a2, v32, (__int64)a3);
+      PspDispatchWakeNotification(a2, v32, (__int64)a3);
     }
     OwnerSecurityDescriptor = 0;
     if ( v7 )
@@ -111,7 +111,7 @@ LABEL_13:
     }
     goto LABEL_20;
   }
-  ObjectSecurity = ObpGetObjectSecurity(a2, &SecurityDescriptor, &v21, 0);
+  ObjectSecurity = ObpGetObjectSecurity((__int64)a2, &SecurityDescriptor, &v21, 0);
   v8 = SecurityDescriptor;
   OwnerSecurityDescriptor = ObjectSecurity;
   if ( ObjectSecurity < 0 )
@@ -164,16 +164,16 @@ LABEL_19:
           ExFreePoolWithTag(v7, 'fWsP');
           goto LABEL_20;
         }
-        PspLockRootJobExclusive(a2, a1, &v24);
-        if ( (*(_DWORD *)(a2 + 1536) & 0x800) != 0 )
+        PspLockRootJobExclusive((__int64)a2, (PETHREAD)a1, &v24);
+        if ( (a2->JobFlags & 0x800) != 0 )
         {
           v20 = 1;
         }
         else
         {
-          *(_WNF_STATE_NAME *)(a2 + 1096) = StateName;
+          a2->WakeChannel = StateName;
           v32 = &v31;
-          PspComputeReportWakeFilter((_DWORD *)a2, &v31, (__int64 *)(a2 + 1168), 0);
+          PspComputeReportWakeFilter(a2, &v31, (__int64 *)&a2->WakeFilter, 0);
           PspEnumJobsAndProcessesInJobHierarchy(
             v16,
             0LL,
@@ -181,11 +181,11 @@ LABEL_19:
             (__int64 (__fastcall *)(_QWORD *, __int64))PspEnableProcessWakeCounters,
             v15 & (unsigned __int64)TypeId,
             2);
-          _interlockedbittestandset((volatile signed __int32 *)(a2 + 1536), 0xBu);
+          _interlockedbittestandset((volatile signed __int32 *)&a2->1536, 0xBu);
           _InterlockedIncrement64(&PspJobTimeLimitsRequest);
           v8 = SecurityDescriptor;
         }
-        v17 = v24;
+        v17 = (__int64)v24;
         goto LABEL_13;
       }
     }
@@ -197,7 +197,7 @@ LABEL_20:
   }
   if ( v8 )
   {
-    ObReleaseObjectSecurityEx(v8, v21, a2);
+    ObReleaseObjectSecurityEx(v8, v21, (__int64)a2);
   }
   return (unsigned int)OwnerSecurityDescriptor;
 }

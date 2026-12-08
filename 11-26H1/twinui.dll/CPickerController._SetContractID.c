@@ -11,7 +11,7 @@ __int64 __fastcall CPickerController::_SetContractID(CPickerController *this)
   const WCHAR *v1; // rdi
   int v2; // r8d
   int v3; // r8d
-  _QWORD *v4; // rbx
+  HSTRING_HEADER *v4; // rbx
   __int64 v5; // rdx
   __int64 v6; // rcx
 
@@ -36,7 +36,7 @@ __int64 __fastcall CPickerController::_SetContractID(CPickerController *this)
   {
     v1 = L"Windows.FileOpenPicker";
   }
-  v4 = (_QWORD *)((char *)this + 240);
+  v4 = (HSTRING_HEADER *)((char *)this + 240);
   CoTaskMemFree(*((LPVOID *)this + 30));
   return _AllocString<CTCoAllocPolicy>(v6, v5, v1, v4);
 }

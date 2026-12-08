@@ -437,7 +437,7 @@ LABEL_21:
     xxxDeferredDesktopRotation();
   }
   xxxFW_DestroyAllChildren(a1);
-  xxxSendMessage(a1, 130LL, 0LL);
+  xxxSendMessage((unsigned __int64 *)a1, 0x82u, 0LL, 0LL);
   xxxRemoveFullScreen(a1);
   if ( ((unsigned __int16)tagWND::RedirectedFieldfnid<unsigned short>::operator unsigned short((__int64)a1 + 87) & 0x2FFFu) >= 0x29A
     && (tagWND::RedirectedFieldfnid<unsigned short>::operator unsigned short((__int64)a1 + 87) & 0x4000) == 0 )
@@ -592,7 +592,7 @@ LABEL_21:
   }
   else
   {
-    xxxRemoveShadow(a1);
+    xxxRemoveShadow((__int64)a1);
   }
   DestroyWindowSmIcon(a1);
   v181 = 0LL;

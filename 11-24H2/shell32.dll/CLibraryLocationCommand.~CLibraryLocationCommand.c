@@ -11,9 +11,9 @@ void __fastcall CLibraryLocationCommand::~CLibraryLocationCommand(CLibraryLocati
 {
   *(_QWORD *)this = &CLibraryLocationCommand::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CLibraryLocationCommand::`vftable'{for `IExplorerCommand'};
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
   *((_QWORD *)this + 2) = &CLibraryBaseRibbonCommand::`vftable'{for `IExplorerCommand'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

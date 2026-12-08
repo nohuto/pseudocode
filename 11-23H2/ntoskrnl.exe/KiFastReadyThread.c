@@ -31,7 +31,7 @@ char __fastcall KiFastReadyThread(__int64 a1)
     }
     SchedulerAssist[5] |= v6;
   }
-  if ( (WORD2(PerfGlobalGroupMask) & 0x200) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
   {
     EtwTraceReadyThread(a1, *(_BYTE *)(a1 + 566), *(_BYTE *)(a1 + 567), 0);
   }
@@ -47,6 +47,6 @@ char __fastcall KiFastReadyThread(__int64 a1)
   }
   KiEnterDeferredReadyState(a1);
   *(_QWORD *)(a1 + 64) = 0LL;
-  KiDeferredReadyThread((__int64)CurrentPrcb, a1);
-  return KiCheckForThreadDispatch((__int64)CurrentPrcb, CurrentIrql);
+  KiDeferredReadyThread(CurrentPrcb, a1);
+  return KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
 }

@@ -62,11 +62,11 @@ __int64 __fastcall CGlobalStore::CopySwitchUserLogonInfoIntoContiguousBuffer(
   v15 = v14;
   if ( !v14 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids);
     }
     return 8LL;
   }

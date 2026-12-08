@@ -73,7 +73,7 @@ __int64 __fastcall NtUserReportInertia(
   bool IsCompositionInput; // al
   struct tagTHREADINFO *v42; // r15
   int v43; // r14d
-  ULONG64 v44; // rcx
+  unsigned __int64 v44; // rcx
   __int128 *v45; // rcx
   CInertiaManager *v46; // rcx
   char v47; // dl

@@ -17,6 +17,7 @@
 
 __int64 __fastcall DxgkDestroyProtectedSession(unsigned int *a1)
 {
+  unsigned int *v1; // rbx
   __int64 v2; // rcx
   __int64 v3; // r8
   __int64 v4; // rdx
@@ -39,7 +40,8 @@ __int64 __fastcall DxgkDestroyProtectedSession(unsigned int *a1)
   char v22; // [rsp+70h] [rbp-28h]
   unsigned int v23; // [rsp+A8h] [rbp+10h]
 
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() != 1 )
+  v1 = a1;
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) != 1 )
   {
     WdLogSingleEntry1(1LL, 399LL);
     DxgkLogInternalTriageEvent(
@@ -91,11 +93,11 @@ __int64 __fastcall DxgkDestroyProtectedSession(unsigned int *a1)
     }
     return 3221225485LL;
   }
-  if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+  if ( (unsigned __int64)v1 >= MmUserProbeAddress )
   {
-    a1 = (unsigned int *)MmUserProbeAddress;
+    v1 = (unsigned int *)MmUserProbeAddress;
   }
-  v10 = *a1;
+  v10 = *v1;
   v23 = v10;
   Global = DXGGLOBAL::GetGlobal();
   DXGPROTECTEDSESSIONMUTEX::DXGPROTECTEDSESSIONMUTEX((DXGPROTECTEDSESSIONMUTEX *)v19, Global);

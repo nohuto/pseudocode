@@ -333,7 +333,7 @@ LABEL_42:
         goto LABEL_87;
       }
       Error = 0;
-      SafeRelease<IViewSettings>((__int64 *)&ppv);
+      SafeRelease<IViewSettings>((IUnknown *)&ppv);
       if ( !*((_QWORD *)this + 178) )
       {
         Error = CFilePropSheetPage::_ShowElevationDialog(v26, v8);

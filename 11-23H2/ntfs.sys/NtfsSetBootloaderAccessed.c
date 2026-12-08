@@ -28,7 +28,7 @@ __int64 __fastcall NtfsSetBootloaderAccessed(__int64 a1, _IRP *a2)
   v9 = 0LL;
   v4 = NtfsDecodeFileObject(
          a1,
-         (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+         a2->Tail.Overlay.CurrentStackLocation->FileObject,
          (__int64)&v11,
          &v12,
          (__int64)&v10,

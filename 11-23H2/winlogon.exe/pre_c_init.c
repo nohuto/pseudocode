@@ -14,20 +14,20 @@ __int64 pre_c_init()
   bool v1; // zf
   _crt_app_type image_app_type; // eax
 
-  if ( LOWORD(_ImageBase.unused) != 23117 || *(int *)((char *)&_ImageBase.unused + (int)off_14000003C) != 17744 )
+  if ( _ImageBase.e_magic != 23117 || *(_DWORD *)((char *)&_ImageBase.e_magic + _ImageBase.e_lfanew) != 17744 )
   {
     goto LABEL_2;
   }
-  if ( *(__int16 *)((char *)&word_140000018 + (int)off_14000003C) != 267 )
+  if ( *(WORD *)((char *)&_ImageBase.e_lfarlc + _ImageBase.e_lfanew) != 267 )
   {
-    if ( *(__int16 *)((char *)&word_140000018 + (int)off_14000003C) == 523 )
+    if ( *(WORD *)((char *)&_ImageBase.e_lfarlc + _ImageBase.e_lfanew) == 523 )
     {
       v0 = 0;
-      if ( *(_DWORD *)&byte_140000040[(int)off_14000003C + 68] <= 0xEu )
+      if ( *(_DWORD *)&byte_140000040[_ImageBase.e_lfanew + 68] <= 0xEu )
       {
         goto LABEL_11;
       }
-      v1 = *(int *)((char *)&dword_1400000F8 + (int)off_14000003C) == 0;
+      v1 = *(int *)((char *)&dword_1400000F8 + _ImageBase.e_lfanew) == 0;
       goto LABEL_10;
     }
 LABEL_2:
@@ -35,11 +35,11 @@ LABEL_2:
     goto LABEL_11;
   }
   v0 = 0;
-  if ( *(_DWORD *)&byte_140000040[(int)off_14000003C + 52] <= 0xEu )
+  if ( *(_DWORD *)&byte_140000040[_ImageBase.e_lfanew + 52] <= 0xEu )
   {
     goto LABEL_11;
   }
-  v1 = *(int *)((char *)&dword_1400000E8 + (int)off_14000003C) == 0;
+  v1 = *(int *)((char *)&dword_1400000E8 + _ImageBase.e_lfanew) == 0;
 LABEL_10:
   LOBYTE(v0) = !v1;
 LABEL_11:

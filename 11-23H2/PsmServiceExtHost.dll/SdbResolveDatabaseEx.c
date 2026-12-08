@@ -80,7 +80,7 @@ __int64 __fastcall SdbResolveDatabaseEx(__int64 a1, __int64 a2, int *a3, int *a4
   if ( !v17 )
   {
 LABEL_20:
-    v23 = AslGuidToString_UStr((__int64)&Source, (unsigned int *)a2);
+    v23 = AslGuidToString_UStr(&Source, (unsigned int *)a2);
     if ( v23 >= 0 )
     {
       v24 = Source.Length + 184;
@@ -193,7 +193,7 @@ LABEL_38:
     }
     if ( Source.Buffer )
     {
-      AslUnicodeStringFree((__int64)&Source);
+      AslUnicodeStringFree(&Source);
     }
     return (unsigned int)v11;
   }

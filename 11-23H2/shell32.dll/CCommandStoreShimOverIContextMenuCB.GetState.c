@@ -23,7 +23,7 @@ __int64 __fastcall CCommandStoreShimOverIContextMenuCB::GetState(
   if ( *((_DWORD *)this + 24) )
   {
     v8 = 0LL;
-    DataObjectFromShellItemArray = CreateDataObjectFromShellItemArray((__int64)a2, (__int64)a2, (void **)&v8);
+    DataObjectFromShellItemArray = CreateDataObjectFromShellItemArray(a2, (__int64)a2, (void **)&v8);
     if ( DataObjectFromShellItemArray >= 0
       && (int)CCommandStoreShimOverIContextMenuCB::_ValidateOrInvokeVerb(
                 (CCommandStoreShimOverIContextMenuCB *)((char *)this - 16),

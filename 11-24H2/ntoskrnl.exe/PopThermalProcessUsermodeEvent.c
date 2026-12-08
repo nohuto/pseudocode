@@ -17,7 +17,7 @@ __int64 __fastcall PopThermalProcessUsermodeEvent(__int64 a1)
 {
   unsigned __int16 v2; // bx
   int v3; // edi
-  __int16 v4; // ax
+  __int64 v4; // rax
   _WORD v6[2]; // [rsp+30h] [rbp-18h] BYREF
   int v7; // [rsp+34h] [rbp-14h]
   __int64 v8; // [rsp+38h] [rbp-10h]
@@ -38,7 +38,7 @@ __int64 __fastcall PopThermalProcessUsermodeEvent(__int64 a1)
         0);
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopThermalStateTransitionContext);
       byte_140F0BE52 = 1;
-      PopReleaseRwLock(&PopThermalStateTransitionContext);
+      PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
     }
   }
   else
@@ -53,7 +53,7 @@ __int64 __fastcall PopThermalProcessUsermodeEvent(__int64 a1)
       *(unsigned int *)(a1 + 8),
       *(unsigned int *)(a1 + 4),
       1);
-    v4 = 2 * *(_WORD *)(a1 + 12);
+    v4 = (unsigned __int16)(2 * *(_WORD *)(a1 + 12));
     v8 = a1 + 14;
     v6[0] = v4;
     v6[1] = v4;

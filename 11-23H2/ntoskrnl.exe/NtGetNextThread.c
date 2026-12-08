@@ -109,7 +109,7 @@ NTSTATUS NtGetNextThread(
       do
       {
         if ( (NextProcessThread[344] & 2) != 0
-          || (PsSynchronizeWithThreadInsertion((__int64)NextProcessThread, (__int64)CurrentThread),
+          || (PsSynchronizeWithThreadInsertion((__int64)NextProcessThread, CurrentThread),
               (NextProcessThread[344] & 2) != 0) )
         {
           v12 = SeCreateAccessState(&PassedAccessState, v26, v19, (_DWORD *)PsProcessType + 19);

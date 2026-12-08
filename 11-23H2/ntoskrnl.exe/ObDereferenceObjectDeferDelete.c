@@ -32,7 +32,7 @@ void __stdcall ObDereferenceObjectDeferDelete(PVOID Object)
 
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)Object - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)Object - 6, 0, 1, 1953261124);
   }
   v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)Object - 6, 0xFFFFFFFFFFFFFFFFuLL);
   v3 = v2 <= 1;

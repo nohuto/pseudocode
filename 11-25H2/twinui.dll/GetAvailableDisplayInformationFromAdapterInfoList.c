@@ -29,7 +29,7 @@ HLOCAL __fastcall GetAvailableDisplayInformationFromAdapterInfoList(
   LONG DeviceInfo; // eax
   bool v18; // sf
   struct _DSA **v22; // [rsp+38h] [rbp-39h]
-  _QWORD v23[3]; // [rsp+40h] [rbp-31h] BYREF
+  HSTRING_HEADER v23; // [rsp+40h] [rbp-31h] BYREF
   DISPLAYCONFIG_DEVICE_INFO_HEADER requestPacket; // [rsp+58h] [rbp-19h] BYREF
   int v25; // [rsp+6Ch] [rbp-5h]
 
@@ -39,14 +39,14 @@ HLOCAL __fastcall GetAvailableDisplayInformationFromAdapterInfoList(
   *a4 = 0;
   *a5 = 0;
   v22 = a1;
-  memset(v23, 0, sizeof(v23));
+  memset(&v23, 0, sizeof(v23));
   while ( 1 )
   {
     v7 = *a1;
     v8 = v7 ? *(_DWORD *)v7 : 0;
     if ( v6 >= v8 )
     {
-      return Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v23);
+      return Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v23);
     }
     v9 = 0;
     v10 = 0;

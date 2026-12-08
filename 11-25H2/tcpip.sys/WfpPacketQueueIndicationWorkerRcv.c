@@ -35,7 +35,7 @@ int __fastcall WfpPacketQueueIndicationWorkerRcv(__int64 a1, __int64 a2)
                   *(_DWORD *)(a2 + 28),
                   *(_DWORD *)(a2 + 32),
                   *(NET_BUFFER_LIST **)(a2 + 16),
-                  WfpQueueInjectionComplete,
+                  (FWPS_INJECT_COMPLETE0)WfpQueueInjectionComplete,
                   (HANDLE)a2);
   if ( (_DWORD)v3 )
   {

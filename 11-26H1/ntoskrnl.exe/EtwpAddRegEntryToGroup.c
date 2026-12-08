@@ -47,90 +47,94 @@ __int64 __fastcall EtwpAddRegEntryToGroup(
   __int64 v9; // rcx
   bool v10; // zf
   int GuidEntry; // eax
-  ULONG_PTR v12; // r13
-  int v13; // edi
+  struct _KLOCK_ENTRIES *v12; // r9
+  ULONG_PTR v13; // r13
+  int v14; // edi
   struct _KTHREAD *CurrentThread; // rax
-  AutoBoost *v15; // rax
-  void *v16; // rdx
-  AutoBoost *v17; // rsi
-  struct _KTHREAD *v18; // rax
-  struct _KTHREAD *v19; // rsi
-  AutoBoost *v20; // rax
-  void *v21; // rdx
-  AutoBoost *v22; // rdi
+  AutoBoost *v16; // rax
+  void *v17; // rdx
+  struct _KLOCK_ENTRIES *v18; // r9
+  AutoBoost *v19; // rsi
+  struct _KTHREAD *v20; // rax
+  unsigned __int64 *v21; // rsi
+  AutoBoost *v22; // rax
+  void *v23; // rdx
+  AutoBoost *v24; // rdi
   int SchematizedFilterSize; // eax
-  _QWORD *v24; // rcx
-  __int64 v25; // rdx
-  __int64 v26; // rax
-  unsigned __int8 i; // r15
+  _QWORD *v26; // rcx
+  __int64 v27; // rdx
   __int64 v28; // rax
-  unsigned int *v29; // r14
-  void *v30; // rdx
-  AutoBoost *v31; // rsi
-  _TOKEN_ACCESS_INFORMATION *v32; // r8
-  int v33; // esi
-  __int16 v34; // ax
-  __int16 v35; // r12
-  __int64 v36; // r13
+  unsigned __int8 i; // r15
+  __int64 v30; // rax
+  unsigned int *v31; // r14
+  struct _KLOCK_ENTRIES *v32; // r9
+  void *v33; // rdx
+  AutoBoost *v34; // rsi
+  _TOKEN_ACCESS_INFORMATION *v35; // r8
+  int v36; // esi
+  __int16 v37; // ax
+  __int16 v38; // r12
+  __int64 v39; // r13
   unsigned __int8 j; // r15
-  __int64 v38; // rax
-  unsigned int *v39; // r14
-  void *v40; // rdx
-  AutoBoost *v41; // rdi
-  _TOKEN_ACCESS_INFORMATION *v42; // r8
-  int v43; // edi
-  __int64 v44; // r13
+  __int64 v41; // rax
+  unsigned int *v42; // r14
+  struct _KLOCK_ENTRIES *v43; // r9
+  void *v44; // rdx
+  AutoBoost *v45; // rdi
+  _TOKEN_ACCESS_INFORMATION *v46; // r8
+  int v47; // edi
+  __int64 v48; // r13
   unsigned __int8 k; // di
-  int v46; // eax
-  unsigned int *v47; // rsi
-  __int16 v48; // ax
-  _KPROCESS *v49; // rcx
+  int v50; // eax
+  unsigned int *v51; // rsi
+  __int16 v52; // ax
+  _KPROCESS *v53; // rcx
   unsigned __int8 m; // di
-  int v51; // eax
-  unsigned int *v52; // rsi
-  __int16 v53; // ax
-  _KPROCESS *v54; // rcx
+  int v55; // eax
+  unsigned int *v56; // rsi
+  __int16 v57; // ax
+  _KPROCESS *v58; // rcx
   struct _EVENT_DATA_DESCRIPTOR *p_UserData; // r14
-  __int64 v56; // r8
-  ULONG v57; // r15d
+  __int64 v60; // r8
+  ULONG v61; // r15d
   char *Pool2; // rax
-  char *v59; // rdi
-  unsigned __int16 v60; // r8
-  __int64 v61; // rdx
+  char *v63; // rdi
+  unsigned __int16 v64; // r8
+  __int64 v65; // rdx
   ULONGLONG Ptr; // rdi
-  int v63; // eax
-  _DWORD *v64; // r11
-  signed __int64 *v65; // rsi
-  signed __int64 v66; // rax
-  signed __int64 v67; // r8
-  signed __int64 v68; // rtt
-  unsigned __int64 v69; // rax
-  signed __int64 v70; // r8
-  __int64 v71; // rtt
-  __int64 v72; // rax
-  __int16 v74; // [rsp+40h] [rbp-71h] BYREF
+  int v67; // eax
+  _DWORD *v68; // r11
+  struct _LIST_ENTRY *v69; // rsi
+  signed __int64 Flink; // rax
+  signed __int64 v71; // r8
+  struct _LIST_ENTRY *v72; // rtt
+  unsigned __int64 v73; // rax
+  signed __int64 v74; // r8
+  __int64 v75; // rtt
+  __int64 v76; // rax
+  __int16 v78; // [rsp+40h] [rbp-71h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+48h] [rbp-69h] BYREF
   SIZE_T NumberOfBytes; // [rsp+50h] [rbp-61h]
-  __int64 v77; // [rsp+58h] [rbp-59h]
-  unsigned int *v78; // [rsp+60h] [rbp-51h]
-  __int128 v79; // [rsp+70h] [rbp-41h] BYREF
-  __int128 v80; // [rsp+80h] [rbp-31h]
-  __int128 v81; // [rsp+90h] [rbp-21h]
+  __int64 v81; // [rsp+58h] [rbp-59h]
+  unsigned int *v82; // [rsp+60h] [rbp-51h]
+  __int128 v83; // [rsp+70h] [rbp-41h] BYREF
+  __int128 v84; // [rsp+80h] [rbp-31h]
+  __int128 v85; // [rsp+90h] [rbp-21h]
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+A0h] [rbp-11h] BYREF
-  __int64 v83; // [rsp+B0h] [rbp-1h]
-  __int64 v84; // [rsp+B8h] [rbp+7h]
+  __int64 v87; // [rsp+B0h] [rbp-1h]
+  __int64 v88; // [rsp+B8h] [rbp+7h]
 
   v5 = *(_QWORD *)(a1 + 32);
   v7 = 0;
   UserData.Ptr = a3;
-  v78 = a5;
+  v82 = a5;
   v9 = *(_QWORD *)(v5 + 648);
   v10 = (*(_BYTE *)(a1 + 98) & 2) == 0;
   BugCheckParameter2 = 0LL;
-  v77 = v9;
+  v81 = v9;
   GuidEntry = EtwpFindOrCreateGuidEntry(v9, a2, 2u, !v10, (char **)&BugCheckParameter2);
-  v12 = BugCheckParameter2;
-  v13 = GuidEntry;
+  v13 = BugCheckParameter2;
+  v14 = GuidEntry;
   if ( GuidEntry )
   {
     goto LABEL_114;
@@ -138,42 +142,42 @@ __int64 __fastcall EtwpAddRegEntryToGroup(
   *a5 = 120;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v15 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v12 + 664), 0LL);
-  v17 = v15;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 664), 0LL) )
+  v16 = (AutoBoost *)KeAbPreAcquire(v13 + 664, 0LL, 0LL, v12);
+  v19 = v16;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 664), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v12 + 664), v15, (struct _KTHREAD *)(v12 + 664));
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v13 + 664), v16, (struct _KTHREAD *)(v13 + 664));
   }
-  if ( v17 )
+  if ( v19 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v17, v16);
+      AutoBoost::KiAbpPostAcquire(v19, v17);
     }
     else
     {
-      *((_BYTE *)v17 + 10) = 1;
+      *((_BYTE *)v19 + 10) = 1;
     }
   }
-  *(_QWORD *)(v12 + 672) = KeGetCurrentThread();
-  v18 = KeGetCurrentThread();
-  --v18->KernelApcDisable;
-  v19 = (struct _KTHREAD *)(*(_QWORD *)(a1 + 32) + 664LL);
-  v20 = (AutoBoost *)KeAbPreAcquire(v19, 0LL);
-  v22 = v20;
-  if ( _interlockedbittestandset64(&v19->Header.Lock, 0LL) )
+  *(_QWORD *)(v13 + 672) = KeGetCurrentThread();
+  v20 = KeGetCurrentThread();
+  --v20->KernelApcDisable;
+  v21 = (unsigned __int64 *)(*(_QWORD *)(a1 + 32) + 664LL);
+  v22 = (AutoBoost *)KeAbPreAcquire((__int64)v21, 0LL, 0LL, v18);
+  v24 = v22;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v21, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v19, v20, v19);
+    ExfAcquirePushLockExclusiveEx(v21, v22, (struct _KTHREAD *)v21);
   }
-  if ( v22 )
+  if ( v24 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v22, v21);
+      AutoBoost::KiAbpPostAcquire(v24, v23);
     }
     else
     {
-      *((_BYTE *)v22 + 10) = 1;
+      *((_BYTE *)v24 + 10) = 1;
     }
   }
   *(_QWORD *)(*(_QWORD *)(a1 + 32) + 672LL) = KeGetCurrentThread();
@@ -189,166 +193,166 @@ __int64 __fastcall EtwpAddRegEntryToGroup(
   }
   if ( (*(_BYTE *)(a1 + 98) & 2) == 0 || *a5 <= a4 )
   {
-    EtwpReferenceGuidEntry(v12);
-    v24 = (_QWORD *)(v12 + 56);
-    *(_QWORD *)(a1 + 40) = v12;
-    v25 = *(_QWORD *)(v12 + 56);
-    if ( *(_QWORD *)(v25 + 8) != v12 + 56 )
+    EtwpReferenceGuidEntry(v13);
+    v26 = (_QWORD *)(v13 + 56);
+    *(_QWORD *)(a1 + 40) = v13;
+    v27 = *(_QWORD *)(v13 + 56);
+    if ( *(_QWORD *)(v27 + 8) != v13 + 56 )
     {
       __fastfail(3u);
     }
-    *(_QWORD *)(a1 + 24) = v24;
-    *(_QWORD *)(a1 + 16) = v25;
-    *(_QWORD *)(v25 + 8) = a1 + 16;
-    *v24 = a1 + 16;
-    if ( !*(_DWORD *)(v12 + 96) )
+    *(_QWORD *)(a1 + 24) = v26;
+    *(_QWORD *)(a1 + 16) = v27;
+    *(_QWORD *)(v27 + 8) = a1 + 16;
+    *v26 = a1 + 16;
+    if ( !*(_DWORD *)(v13 + 96) )
     {
-      v26 = *(_QWORD *)(v12 + 656);
-      if ( !v26 || !*(_DWORD *)(v26 + 96) )
+      v28 = *(_QWORD *)(v13 + 656);
+      if ( !v28 || !*(_DWORD *)(v28 + 96) )
       {
         *a5 = 0;
 LABEL_102:
-        v13 = 0;
+        v14 = 0;
         goto LABEL_103;
       }
     }
     for ( i = 0; i < 0x10u; ++i )
     {
-      v28 = 32LL * i;
-      if ( *(_DWORD *)(v28 + v12 + 128) )
+      v30 = 32LL * i;
+      if ( *(_DWORD *)(v30 + v13 + 128) )
       {
-        v29 = EtwpAcquireLoggerContextByLoggerId(v77, *(unsigned __int16 *)(v28 + v12 + 134), 0);
-        if ( EtwpIsGuidAllowed((__int64)v29, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
+        v31 = EtwpAcquireLoggerContextByLoggerId(v81, *(unsigned __int16 *)(v30 + v13 + 134), 0);
+        if ( EtwpIsGuidAllowed((__int64)v31, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
         {
-          v31 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v29 + 172), 0LL);
-          if ( _InterlockedCompareExchange64((volatile signed __int64 *)v29 + 86, 17LL, 0LL) )
+          v34 = (AutoBoost *)KeAbPreAcquire((__int64)(v31 + 172), 0LL, 0LL, v32);
+          if ( _InterlockedCompareExchange64((volatile signed __int64 *)v31 + 86, 17LL, 0LL) )
           {
-            ExfAcquirePushLockSharedEx(v29 + 172, 0LL, v31, v29 + 172);
+            ExfAcquirePushLockSharedEx((unsigned __int64 *)v31 + 86, 0, v34, (struct _KLOCK_ENTRIES *)(v31 + 172));
           }
-          if ( v31 )
+          if ( v34 )
           {
             if ( (KiAbpGlobalState & 1) != 0 )
             {
-              AutoBoost::KiAbpPostAcquire(v31, v30);
+              AutoBoost::KiAbpPostAcquire(v34, v33);
             }
             else
             {
-              *((_BYTE *)v31 + 10) = 1;
+              *((_BYTE *)v34 + 10) = 1;
             }
           }
-          v32 = (_TOKEN_ACCESS_INFORMATION *)*((_QWORD *)v29 + 97);
-          if ( v32 )
+          v35 = (_TOKEN_ACCESS_INFORMATION *)*((_QWORD *)v31 + 97);
+          if ( v35 )
           {
-            v33 = EtwpAccessCheckFromState((unsigned int *)(*(_QWORD *)(a1 + 32) + 40LL), (__int64)v30, v32);
+            v36 = EtwpAccessCheckFromState((unsigned int *)(*(_QWORD *)(a1 + 32) + 40LL), (__int64)v33, v35);
           }
           else
           {
-            v33 = -1073741790;
+            v36 = -1073741790;
           }
-          if ( _InterlockedCompareExchange64((volatile signed __int64 *)v29 + 86, 0LL, 17LL) != 17 )
+          if ( _InterlockedCompareExchange64((volatile signed __int64 *)v31 + 86, 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v29 + 172);
+            ExfReleasePushLockShared((unsigned __int64 *)v31 + 86);
           }
-          KeAbPostRelease((ULONG_PTR)(v29 + 172));
-          if ( v33 >= 0 )
+          KeAbPostRelease((ULONG_PTR)(v31 + 172));
+          if ( v36 >= 0 )
           {
             v7 += 1 << i;
           }
         }
-        EtwpReleaseLoggerContext(v29, 0);
+        EtwpReleaseLoggerContext(v31, 0);
       }
     }
-    v74 = v7;
-    EtwpApplyScopeFilters(a1, 0, 2, 0, &v74);
-    v34 = v7 & v74;
-    v35 = 0;
-    *(_WORD *)(a1 + 102) = v34;
-    if ( *(_QWORD *)(v12 + 656) )
+    v78 = v7;
+    EtwpApplyScopeFilters(a1, 0, 2, 0, &v78);
+    v37 = v7 & v78;
+    v38 = 0;
+    *(_WORD *)(a1 + 102) = v37;
+    if ( *(_QWORD *)(v13 + 656) )
     {
-      v36 = *(_QWORD *)(v12 + 656);
+      v39 = *(_QWORD *)(v13 + 656);
       for ( j = 0; j < 0x10u; ++j )
       {
-        v38 = 32LL * j;
-        if ( *(_DWORD *)(v38 + v36 + 128) )
+        v41 = 32LL * j;
+        if ( *(_DWORD *)(v41 + v39 + 128) )
         {
-          v39 = EtwpAcquireLoggerContextByLoggerId(EtwpHostSiloState, *(unsigned __int16 *)(v38 + v36 + 134), 0);
-          if ( EtwpIsGuidAllowed((__int64)v39, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
+          v42 = EtwpAcquireLoggerContextByLoggerId(EtwpHostSiloState, *(unsigned __int16 *)(v41 + v39 + 134), 0);
+          if ( EtwpIsGuidAllowed((__int64)v42, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
           {
-            v41 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v39 + 172), 0LL);
-            if ( _InterlockedCompareExchange64((volatile signed __int64 *)v39 + 86, 17LL, 0LL) )
+            v45 = (AutoBoost *)KeAbPreAcquire((__int64)(v42 + 172), 0LL, 0LL, v43);
+            if ( _InterlockedCompareExchange64((volatile signed __int64 *)v42 + 86, 17LL, 0LL) )
             {
-              ExfAcquirePushLockSharedEx(v39 + 172, 0LL, v41, v39 + 172);
+              ExfAcquirePushLockSharedEx((unsigned __int64 *)v42 + 86, 0, v45, (struct _KLOCK_ENTRIES *)(v42 + 172));
             }
-            if ( v41 )
+            if ( v45 )
             {
               if ( (KiAbpGlobalState & 1) != 0 )
               {
-                AutoBoost::KiAbpPostAcquire(v41, v40);
+                AutoBoost::KiAbpPostAcquire(v45, v44);
               }
               else
               {
-                *((_BYTE *)v41 + 10) = 1;
+                *((_BYTE *)v45 + 10) = 1;
               }
             }
-            v42 = (_TOKEN_ACCESS_INFORMATION *)*((_QWORD *)v39 + 97);
-            if ( v42 )
+            v46 = (_TOKEN_ACCESS_INFORMATION *)*((_QWORD *)v42 + 97);
+            if ( v46 )
             {
-              v43 = EtwpAccessCheckFromState((unsigned int *)(*(_QWORD *)(a1 + 32) + 40LL), (__int64)v40, v42);
+              v47 = EtwpAccessCheckFromState((unsigned int *)(*(_QWORD *)(a1 + 32) + 40LL), (__int64)v44, v46);
             }
             else
             {
-              v43 = -1073741790;
+              v47 = -1073741790;
             }
-            if ( _InterlockedCompareExchange64((volatile signed __int64 *)v39 + 86, 0LL, 17LL) != 17 )
+            if ( _InterlockedCompareExchange64((volatile signed __int64 *)v42 + 86, 0LL, 17LL) != 17 )
             {
-              ExfReleasePushLockShared(v39 + 172);
+              ExfReleasePushLockShared((unsigned __int64 *)v42 + 86);
             }
-            KeAbPostRelease((ULONG_PTR)(v39 + 172));
-            if ( v43 >= 0 )
+            KeAbPostRelease((ULONG_PTR)(v42 + 172));
+            if ( v47 >= 0 )
             {
-              v35 += 1 << j;
+              v38 += 1 << j;
             }
           }
-          EtwpReleaseLoggerContext(v39, 0);
+          EtwpReleaseLoggerContext(v42, 0);
         }
       }
-      v74 = v35;
-      EtwpApplyScopeFilters(a1, 0, 2, 1, &v74);
-      v12 = BugCheckParameter2;
-      *(_WORD *)(a1 + 106) = v35 & v74;
+      v78 = v38;
+      EtwpApplyScopeFilters(a1, 0, 2, 1, &v78);
+      v13 = BugCheckParameter2;
+      *(_WORD *)(a1 + 106) = v38 & v78;
     }
     if ( *(_WORD *)(a1 + 102) )
     {
-      v44 = v77;
+      v48 = v81;
       for ( k = 0; k < 0x10u; ++k )
       {
-        v46 = *(unsigned __int16 *)(a1 + 102);
-        if ( _bittest(&v46, k) )
+        v50 = *(unsigned __int16 *)(a1 + 102);
+        if ( _bittest(&v50, k) )
         {
-          v47 = EtwpAcquireLoggerContextByLoggerId(v44, *(unsigned __int16 *)(*(_QWORD *)(a1 + 40) + 32LL * k + 134), 0);
-          v48 = *(_WORD *)(a1 + 98);
-          if ( (v48 & 0x10) != 0 || (v48 & 0x400) != 0 || _bittest((const signed __int32 *)v47 + 204, 0x19u) )
+          v51 = EtwpAcquireLoggerContextByLoggerId(v48, *(unsigned __int16 *)(*(_QWORD *)(a1 + 40) + 32LL * k + 134), 0);
+          v52 = *(_WORD *)(a1 + 98);
+          if ( (v52 & 0x10) != 0 || (v52 & 0x400) != 0 || _bittest((const signed __int32 *)v51 + 204, 0x19u) )
           {
-            if ( (v48 & 1) != 0 )
+            if ( (v52 & 1) != 0 )
             {
-              EtwpProviderArrivalCallback((__int64)v47, 0, a1);
+              EtwpProviderArrivalCallback((__int64)v51, 0, a1);
             }
             else if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(*(_QWORD *)(a1 + 80) + 488LL)) )
             {
-              v49 = *(_KPROCESS **)(a1 + 80);
-              v79 = 0LL;
-              v80 = 0LL;
-              v81 = 0LL;
-              KiStackAttachProcess(v49, 0, (__int64)&v79);
-              EtwpProviderArrivalCallback((__int64)v47, 1, a1);
-              KiUnstackDetachProcess((__int64)&v79, 0);
+              v53 = *(_KPROCESS **)(a1 + 80);
+              v83 = 0LL;
+              v84 = 0LL;
+              v85 = 0LL;
+              KiStackAttachProcess(v53, 0, (__int64)&v83);
+              EtwpProviderArrivalCallback((__int64)v51, 1, a1);
+              KiUnstackDetachProcess((__int64)&v83, 0);
               ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(*(_QWORD *)(a1 + 80) + 488LL));
             }
           }
-          EtwpReleaseLoggerContext(v47, 0);
+          EtwpReleaseLoggerContext(v51, 0);
         }
       }
-      v12 = BugCheckParameter2;
+      v13 = BugCheckParameter2;
       if ( !*(_WORD *)(a1 + 106) )
       {
         goto LABEL_91;
@@ -356,41 +360,41 @@ LABEL_102:
     }
     else if ( !*(_WORD *)(a1 + 106) )
     {
-      *v78 = 0;
+      *v82 = 0;
       goto LABEL_102;
     }
     for ( m = 0; m < 0x10u; ++m )
     {
-      v51 = *(unsigned __int16 *)(a1 + 106);
-      if ( _bittest(&v51, m) )
+      v55 = *(unsigned __int16 *)(a1 + 106);
+      if ( _bittest(&v55, m) )
       {
-        v52 = EtwpAcquireLoggerContextByLoggerId(
+        v56 = EtwpAcquireLoggerContextByLoggerId(
                 EtwpHostSiloState,
                 *(unsigned __int16 *)(32LL * m + *(_QWORD *)(*(_QWORD *)(a1 + 40) + 656LL) + 134),
                 0);
-        v53 = *(_WORD *)(a1 + 98);
-        if ( (v53 & 0x10) != 0 || (v53 & 0x400) != 0 || _bittest((const signed __int32 *)v52 + 204, 0x19u) )
+        v57 = *(_WORD *)(a1 + 98);
+        if ( (v57 & 0x10) != 0 || (v57 & 0x400) != 0 || _bittest((const signed __int32 *)v56 + 204, 0x19u) )
         {
-          if ( (v53 & 1) != 0 )
+          if ( (v57 & 1) != 0 )
           {
-            EtwpProviderArrivalCallback((__int64)v52, 0, a1);
+            EtwpProviderArrivalCallback((__int64)v56, 0, a1);
           }
           else if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(*(_QWORD *)(a1 + 80) + 488LL)) )
           {
-            v54 = *(_KPROCESS **)(a1 + 80);
-            v79 = 0LL;
-            v80 = 0LL;
-            v81 = 0LL;
-            KiStackAttachProcess(v54, 0, (__int64)&v79);
-            EtwpProviderArrivalCallback((__int64)v52, 1, a1);
-            KiUnstackDetachProcess((__int64)&v79, 0);
+            v58 = *(_KPROCESS **)(a1 + 80);
+            v83 = 0LL;
+            v84 = 0LL;
+            v85 = 0LL;
+            KiStackAttachProcess(v58, 0, (__int64)&v83);
+            EtwpProviderArrivalCallback((__int64)v56, 1, a1);
+            KiUnstackDetachProcess((__int64)&v83, 0);
             ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(*(_QWORD *)(a1 + 80) + 488LL));
           }
         }
-        EtwpReleaseLoggerContext(v52, 0);
+        EtwpReleaseLoggerContext(v56, 0);
       }
     }
-    v12 = BugCheckParameter2;
+    v13 = BugCheckParameter2;
 LABEL_91:
     if ( (*(_BYTE *)(a1 + 98) & 1) != 0 )
     {
@@ -398,34 +402,34 @@ LABEL_91:
       {
         UserData = 0LL;
         p_UserData = 0LL;
-        v79 = 0LL;
-        v80 = 0LL;
-        EtwpComputeRegEntryEnableInfo(a1, (__int64)&v79);
-        v57 = NumberOfBytes;
+        v83 = 0LL;
+        v84 = 0LL;
+        EtwpComputeRegEntryEnableInfo(a1, (__int64)&v83);
+        v61 = NumberOfBytes;
         if ( (_DWORD)NumberOfBytes )
         {
           Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'FwtE');
-          v59 = Pool2;
+          v63 = Pool2;
           if ( Pool2 )
           {
-            v60 = *(_WORD *)(a1 + 100);
+            v64 = *(_WORD *)(a1 + 100);
             p_UserData = &UserData;
-            v61 = *(_QWORD *)(a1 + 32);
+            v65 = *(_QWORD *)(a1 + 32);
             UserData.Ptr = (ULONGLONG)Pool2;
-            UserData.Size = v57;
+            UserData.Size = v61;
             UserData.Reserved = 0x80000000;
-            EtwpCopySchematizedFilters(Pool2, v61, v60);
+            EtwpCopySchematizedFilters(Pool2, v65, v64);
           }
         }
         else
         {
-          v59 = 0LL;
+          v63 = 0LL;
         }
-        LOBYTE(v56) = BYTE4(v79);
-        guard_dispatch_icall_no_overrides((__int64)&NullGuid, 1LL, v56, v80, p_UserData, *(_QWORD *)(a1 + 80));
-        if ( v59 )
+        LOBYTE(v60) = BYTE4(v83);
+        guard_dispatch_icall_no_overrides((__int64)&NullGuid, 1LL, v60, v84, p_UserData, *(_QWORD *)(a1 + 80));
+        if ( v63 )
         {
-          ExFreePoolWithTag(v59, 0);
+          ExFreePoolWithTag(v63, 0);
         }
       }
     }
@@ -433,13 +437,13 @@ LABEL_91:
     {
       Ptr = UserData.Ptr;
       EtwpComputeRegEntryEnableInfo(a1, UserData.Ptr + 72);
-      *v78 = 120;
-      v63 = EtwpGetSchematizedFilterSize(*(_QWORD *)(a1 + 32), *(_WORD *)(a1 + 100));
-      if ( v63 )
+      *v82 = 120;
+      v67 = EtwpGetSchematizedFilterSize(*(_QWORD *)(a1 + 32), *(_WORD *)(a1 + 100));
+      if ( v67 )
       {
-        *v64 = v63 + 136;
+        *v68 = v67 + 136;
         *(_DWORD *)(Ptr + 132) = 0x80000000;
-        *(_DWORD *)(Ptr + 128) = v63;
+        *(_DWORD *)(Ptr + 128) = v67;
         *(_QWORD *)(Ptr + 120) = 136LL;
         EtwpCopySchematizedFilters((char *)(Ptr + 136), *(_QWORD *)(a1 + 32), *(_WORD *)(a1 + 100));
         *(_DWORD *)(Ptr + 116) = 1;
@@ -451,52 +455,54 @@ LABEL_91:
     }
     goto LABEL_102;
   }
-  v13 = -1073741789;
+  v14 = -1073741789;
 LABEL_103:
   *(_QWORD *)(*(_QWORD *)(a1 + 32) + 672LL) = 0LL;
-  v65 = (signed __int64 *)(*(_QWORD *)(a1 + 32) + 664LL);
-  _m_prefetchw(v65);
-  v66 = *v65;
-  v67 = *v65 - 16;
-  if ( (unsigned __int64)*v65 >> 4 <= 1 )
+  v69 = (struct _LIST_ENTRY *)(*(_QWORD *)(a1 + 32) + 664LL);
+  _m_prefetchw(v69);
+  Flink = (signed __int64)v69->Flink;
+  v71 = (signed __int64)&v69->Flink[-1];
+  if ( (unsigned __int64)v69->Flink >> 4 <= 1 )
   {
-    v67 = 0LL;
+    v71 = 0LL;
   }
-  if ( (v66 & 2) != 0 || (v68 = *v65, v68 != _InterlockedCompareExchange64(v65, v67, v66)) )
+  if ( (Flink & 2) != 0
+    || (v72 = v69->Flink,
+        v72 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v69, v71, Flink)) )
   {
-    ExfReleasePushLock(v65);
+    ExfReleasePushLock(v69);
   }
-  KeAbPostRelease((ULONG_PTR)v65);
+  KeAbPostRelease((ULONG_PTR)v69);
   KeLeaveCriticalRegion();
-  *(_QWORD *)(v12 + 672) = 0LL;
-  _m_prefetchw((const void *)(v12 + 664));
-  v69 = *(_QWORD *)(v12 + 664);
-  v70 = v69 - 16;
-  if ( v69 >> 4 <= 1 )
+  *(_QWORD *)(v13 + 672) = 0LL;
+  _m_prefetchw((const void *)(v13 + 664));
+  v73 = *(_QWORD *)(v13 + 664);
+  v74 = v73 - 16;
+  if ( v73 >> 4 <= 1 )
   {
-    v70 = 0LL;
+    v74 = 0LL;
   }
-  if ( (v69 & 2) != 0
-    || (v71 = *(_QWORD *)(v12 + 664),
-        v71 != _InterlockedCompareExchange64((volatile signed __int64 *)(v12 + 664), v70, v69)) )
+  if ( (v73 & 2) != 0
+    || (v75 = *(_QWORD *)(v13 + 664),
+        v75 != _InterlockedCompareExchange64((volatile signed __int64 *)(v13 + 664), v74, v73)) )
   {
-    ExfReleasePushLock((_QWORD *)(v12 + 664));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(v13 + 664));
   }
-  KeAbPostRelease(v12 + 664);
+  KeAbPostRelease(v13 + 664);
   KeLeaveCriticalRegion();
 LABEL_114:
-  if ( v12 )
+  if ( v13 )
   {
-    EtwpUnreferenceGuidEntry((_QWORD *)v12);
+    EtwpUnreferenceGuidEntry((_QWORD *)v13);
   }
-  if ( v13 >= 0 && EtwEventEnabled(EtwpEventTracingProvRegHandle, &ETW_EVENT_GROUP_JOIN) )
+  if ( v14 >= 0 && EtwEventEnabled(EtwpEventTracingProvRegHandle, &ETW_EVENT_GROUP_JOIN) )
   {
     UserData.Ptr = *(_QWORD *)(a1 + 32) + 40LL;
-    v72 = *(_QWORD *)(a1 + 40);
+    v76 = *(_QWORD *)(a1 + 40);
     *(_QWORD *)&UserData.Size = 16LL;
-    v83 = v72 + 40;
-    v84 = 16LL;
+    v87 = v76 + 40;
+    v88 = 16LL;
     EtwWrite(EtwpEventTracingProvRegHandle, &ETW_EVENT_GROUP_JOIN, 0LL, 2u, &UserData);
   }
-  return (unsigned int)v13;
+  return (unsigned int)v14;
 }

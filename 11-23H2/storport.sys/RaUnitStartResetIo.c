@@ -76,7 +76,7 @@ __int64 __fastcall RaUnitStartResetIo(__int64 a1, _IRP *a2, __int64 a3)
   v6 = 0;
   v30 = *(_QWORD *)(v3 + 24);
   SecurityContext = a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.SecurityContext;
-  v8 = RaUnitCheckRemoveState(v3, (__int64)a2);
+  v8 = RaUnitCheckRemoveState(v3, a2);
   if ( v8 < 0 )
   {
     goto LABEL_38;
@@ -106,7 +106,7 @@ LABEL_38:
         a2,
         v26);
     }
-    RaidUnitEndDeviceBusy(v3, (__int64)a2);
+    RaidUnitEndDeviceBusy(v3, a2);
     return RaidCompleteRequestEx(a2, 0, v8);
   }
   v9 = (__int64)a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.SecurityContext;

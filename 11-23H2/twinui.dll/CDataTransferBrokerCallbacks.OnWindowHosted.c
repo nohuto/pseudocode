@@ -162,12 +162,12 @@ void __fastcall CDataTransferBrokerCallbacks::OnWindowHosted(CDataTransferBroker
       }
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v25);
     }
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
       v19 = GuidRepA((const struct _GUID *)((char *)this + 184));
-      WPP_SF_qqs(*((_QWORD *)WPP_GLOBAL_Control + 12), v20, v21, (char *)this - 56, a2, v19);
+      WPP_SF_qqs(WPP_GLOBAL_Control[2].Logger, v20, v21, (char *)this - 56, a2, v19);
     }
     *(GUID *)((char *)this + 184) = GUID_NULL;
     AgileGitPtr::Revoke((CDataTransferBrokerCallbacks *)((char *)this + 200));

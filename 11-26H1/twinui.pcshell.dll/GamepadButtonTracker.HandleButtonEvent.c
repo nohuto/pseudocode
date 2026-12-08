@@ -26,7 +26,7 @@ void __fastcall GamepadButtonTracker::HandleButtonEvent(GamepadButtonTracker *th
   char v10; // di
   _QWORD *v11; // rax
   __int64 *v12; // rax
-  __int64 v13; // [rsp+20h] [rbp-20h] BYREF
+  struct IUnknown v13; // [rsp+20h] [rbp-20h] BYREF
   RTL_SRWLOCK *v14; // [rsp+28h] [rbp-18h] BYREF
   __int64 v15; // [rsp+30h] [rbp-10h] BYREF
   __int64 v16; // [rsp+38h] [rbp-8h] BYREF
@@ -50,14 +50,14 @@ void __fastcall GamepadButtonTracker::HandleButtonEvent(GamepadButtonTracker *th
     if ( *((_QWORD *)this + 2) )
     {
       winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 2);
-      v13 = 0LL;
+      v13.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, &v13);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
     }
     if ( *((_QWORD *)this + 1) )
     {
       winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 1);
-      v13 = 0LL;
+      v13.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, &v13);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
     }
@@ -69,11 +69,11 @@ void __fastcall GamepadButtonTracker::HandleButtonEvent(GamepadButtonTracker *th
              (__int64)this,
              (__int64)GamepadButtonTracker::OnDoublePressTimerElapsed);
       v9 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(&v16, v8, &v15);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, v9);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, (struct IUnknown *)v9);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
-      if ( v13 )
+      if ( v13.lpVtbl )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
       }
       v10 = 1;
       *((_BYTE *)this + 25) = 1;
@@ -83,11 +83,11 @@ void __fastcall GamepadButtonTracker::HandleButtonEvent(GamepadButtonTracker *th
               (__int64)this,
               (__int64)GamepadButtonTracker::OnLongPressTimerElapsed);
       v12 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(&v15, v11, &v16);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, v12);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, (struct IUnknown *)v12);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
-      if ( v13 )
+      if ( v13.lpVtbl )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
       }
       goto LABEL_20;
     }
@@ -104,7 +104,7 @@ void __fastcall GamepadButtonTracker::HandleButtonEvent(GamepadButtonTracker *th
     if ( *((_QWORD *)this + 1) )
     {
       winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 1);
-      v13 = 0LL;
+      v13.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, &v13);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
     }

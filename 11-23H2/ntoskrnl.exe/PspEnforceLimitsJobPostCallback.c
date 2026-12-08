@@ -46,7 +46,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
   __int64 v23; // rcx
   unsigned __int64 v24; // rdx
   __int64 v25; // rcx
-  __int64 v26; // rcx
+  char *v26; // rcx
   __int128 v28; // xmm1
   __int128 v29; // xmm0
   __int128 v30; // xmm1
@@ -79,7 +79,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
   v4 = 0;
   v42 = 0LL;
   v41 = 0LL;
-  PspLockJobShared((__int64)Object, (__int64)CurrentThread);
+  PspLockJobShared((_EJOB *)Object, CurrentThread);
   v6 = *((_QWORD *)Object + 150);
   if ( v6 )
   {
@@ -125,7 +125,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
     v40 = 0LL;
   }
   PspGetEffectiveNoWakeCharge((__int64)Object, &v42, &v41);
-  PspUnlockJob(v15, (__int64)CurrentThread);
+  PspUnlockJob(v15, CurrentThread);
   if ( *(_QWORD *)&v54[0] && (unsigned __int64)(v8 + v51) > *(_QWORD *)&v54[0] )
   {
     v4 = 0x10000;
@@ -142,13 +142,13 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
   }
   if ( *(_OWORD *)((char *)&v54[1] + 8) != 0LL )
   {
-    PspLockJobMemoryLimitsShared((__int64)Object, (__int64)CurrentThread);
+    PspLockJobMemoryLimitsShared((PEJOB)Object, CurrentThread);
     v4 |= PspGetJobMemoryUsageNotificationViolations(
             (__int64)Object,
             *((_QWORD *)Object + 149),
             *((_QWORD *)Object + 149) + *((_QWORD *)Object + 194),
             33280);
-    PspUnlockJobMemoryLimitsShared((__int64)Object, (__int64)CurrentThread);
+    PspUnlockJobMemoryLimitsShared((PEJOB)Object, CurrentThread);
     v17 = *(_QWORD *)&v54[1];
     v16 = *((_QWORD *)&v54[0] + 1);
   }
@@ -169,7 +169,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
   while ( v18 < 3 );
   if ( v4 )
   {
-    PspLockJobExclusive((__int64)Object, (__int64)CurrentThread);
+    PspLockJobExclusive((__int64)Object, CurrentThread);
     v31 = *((_QWORD *)Object + 150);
     if ( v31 )
     {
@@ -208,7 +208,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
     {
       PspSendReliableJobNotification((__int64)Object, 0xBuLL);
     }
-    PspUnlockJob((__int64)Object, (__int64)CurrentThread);
+    PspUnlockJob((__int64)Object, CurrentThread);
   }
   v23 = *(_QWORD *)(a2 + 16);
   if ( v23 )
@@ -232,14 +232,14 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
       {
         goto LABEL_16;
       }
-      PspLockJobShared((__int64)Object, (__int64)CurrentThread);
+      PspLockJobShared((_EJOB *)Object, CurrentThread);
       if ( !*((_QWORD *)Object + 69) || (*((_DWORD *)Object + 272) & 2) == 0 )
       {
-        PspUnlockJob((__int64)Object, (__int64)CurrentThread);
+        PspUnlockJob((__int64)Object, CurrentThread);
         PspTerminateAllProcessesInJobHierarchy((PRKEVENT)Object, 0xC0000044, 1);
         goto LABEL_16;
       }
-      if ( (int)PspSendJobNotification((__int64)Object, 1LL, 0LL, 0) >= 0 )
+      if ( (int)PspSendJobNotification((_EJOB *)Object, 1LL, 0LL, 0) >= 0 )
       {
         *((_DWORD *)Object + 64) &= ~4u;
         *((_QWORD *)Object + 29) = 0LL;
@@ -251,13 +251,13 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(char *Object, __int64 a2)
       {
         goto LABEL_16;
       }
-      PspLockJobExclusive((__int64)Object, (__int64)CurrentThread);
+      PspLockJobExclusive((__int64)Object, CurrentThread);
       if ( !*((_DWORD *)Object + 54) && *((_QWORD *)Object + 69) && (*((_DWORD *)Object + 272) & 2) != 0 )
       {
-        PspSendJobNotification((__int64)Object, 1LL, 0LL, 0);
+        PspSendJobNotification((_EJOB *)Object, 1LL, 0LL, 0);
       }
     }
-    PspUnlockJob((__int64)Object, (__int64)CurrentThread);
+    PspUnlockJob((__int64)Object, CurrentThread);
   }
 LABEL_16:
   v24 = *(_QWORD *)(a2 + 24) + v41;
@@ -277,19 +277,19 @@ LABEL_16:
   v25 = *((_QWORD *)Object + 161);
   if ( v25 )
   {
-    PspLockJobExclusive(v25, (__int64)CurrentThread);
-    PspLockJobExclusive((__int64)Object, (__int64)CurrentThread);
+    PspLockJobExclusive(v25, CurrentThread);
+    PspLockJobExclusive((__int64)Object, CurrentThread);
     PspAddAccountingValues((_QWORD *)(*((_QWORD *)Object + 161) + 1336LL), Object + 1336);
     memset(Object + 1336, 0, 0x68uLL);
-    PspUnlockJob((__int64)Object, (__int64)CurrentThread);
-    v26 = *((_QWORD *)Object + 161);
+    PspUnlockJob((__int64)Object, CurrentThread);
+    v26 = (char *)*((_QWORD *)Object + 161);
   }
   else
   {
-    PspLockJobExclusive((__int64)Object, (__int64)CurrentThread);
+    PspLockJobExclusive((__int64)Object, CurrentThread);
     memset(Object + 1336, 0, 0x68uLL);
-    v26 = (__int64)Object;
+    v26 = Object;
   }
-  PspUnlockJob(v26, (__int64)CurrentThread);
+  PspUnlockJob((__int64)v26, CurrentThread);
   return 0LL;
 }

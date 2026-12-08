@@ -33,7 +33,7 @@ void __fastcall RaFlushDFxQueue(_DEVICE_OBJECT *a1)
     v4 = *DeviceExtension;
     if ( *DeviceExtension == 1094997074 )
     {
-      v5 = GetRaidAdapter((__int64)a1) + 1436;
+      v5 = GetRaidAdapter(a1) + 1436;
 LABEL_6:
       v6 = *v5 == (_QWORD)v5;
       goto LABEL_11;
@@ -44,7 +44,7 @@ LABEL_6:
         v5 = DeviceExtension + 872;
         goto LABEL_6;
       case 1314275652:
-        v7 = *((_QWORD *)GetNvmeAdapter((__int64)a1) + 20);
+        v7 = *((_QWORD *)GetNvmeAdapter(a1) + 20);
         if ( !v7 )
         {
           return;
@@ -52,7 +52,7 @@ LABEL_6:
         v8 = (_QWORD *)(v7 + 144);
         goto LABEL_10;
       case 1314278989:
-        v9 = *((_QWORD *)GetNvmeNamespace((__int64)a1) + 16);
+        v9 = *((_QWORD *)GetNvmeNamespace(a1) + 16);
         if ( v9 )
         {
           v8 = (_QWORD *)(v9 + 104);
@@ -61,7 +61,7 @@ LABEL_10:
 LABEL_11:
           if ( !v6 )
           {
-            IoQueueWorkItem(WorkItem, RaProcessDFxQueuedRequests, CriticalWorkQueue, WorkItem);
+            IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)RaProcessDFxQueuedRequests, CriticalWorkQueue, WorkItem);
           }
         }
         break;

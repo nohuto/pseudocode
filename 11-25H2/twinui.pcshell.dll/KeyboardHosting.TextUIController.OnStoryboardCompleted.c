@@ -47,10 +47,10 @@ void __fastcall KeyboardHosting::TextUIController::OnStoryboardCompleted(Keyboar
     if ( *((_QWORD *)this + 61) )
     {
       winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-        (__int64 *)this + 61,
+        (struct IUnknown *)this + 61,
         v2);
       v7 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 61, &v7);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 61, &v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     }
     v5 = (struct tagRECT)*((_OWORD *)v4[0] + 6);

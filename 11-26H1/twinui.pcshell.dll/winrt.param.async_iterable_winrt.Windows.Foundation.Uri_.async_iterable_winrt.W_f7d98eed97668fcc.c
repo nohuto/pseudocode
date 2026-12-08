@@ -13,18 +13,18 @@ __int64 __fastcall winrt::param::async_iterable<winrt::Windows::Foundation::Uri>
         void (__fastcall ****a2)(_QWORD, __int64 *, __int64 *))
 {
   void (__fastcall ***v3)(_QWORD, __int64 *, __int64 *); // rcx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
   *(_BYTE *)(a1 + 8) = 1;
   *(_QWORD *)a1 = 0LL;
   v3 = *a2;
-  v5 = 0LL;
+  v5.lpVtbl = 0LL;
   if ( v3 )
   {
     (**v3)(
       v3,
       &winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Foundation::Uri>>,
-      &v5);
+      (__int64 *)&v5);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a1, &v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);

@@ -77,8 +77,8 @@ __int64 __fastcall SeTokenCanImpersonate(_DWORD *Token, _DWORD *a2, int a3, _BYT
       return 0;
     }
     SepAcquireOrderedReadLocks((unsigned __int64)Token, (unsigned __int64)a2);
-    SepCopyTokenIntegrity((__int64)Token, (__int64)Sid1);
-    SepCopyTokenIntegrity((__int64)a2, (__int64)Sid2);
+    SepCopyTokenIntegrity((__int64)Token, (_SID_AND_ATTRIBUTES *)Sid1);
+    SepCopyTokenIntegrity((__int64)a2, (_SID_AND_ATTRIBUTES *)Sid2);
     IsElevated = RtlSidDominates(Sid1[0], Sid2[0], &Dominates);
     if ( IsElevated < 0 )
     {

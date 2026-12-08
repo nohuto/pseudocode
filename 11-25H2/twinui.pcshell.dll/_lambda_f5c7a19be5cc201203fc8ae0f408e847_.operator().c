@@ -37,7 +37,7 @@ void __fastcall lambda_f5c7a19be5cc201203fc8ae0f408e847_::operator()(__int64 a1)
   winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::XamlApplication_WASDK((volatile signed __int32 **)v4);
   *v4 = &winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::`vftable';
   v6 = v4 + 3;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a1 + 40LL), (__int64 *)&v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(*(_QWORD *)a1 + 40LL), (__int64 *)&v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   if ( dword_180960BE8 > *(_DWORD *)(*((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index)
                                    + 16LL) )
@@ -45,7 +45,13 @@ void __fastcall lambda_f5c7a19be5cc201203fc8ae0f408e847_::operator()(__int64 a1)
     Init_thread_header(&dword_180960BE8);
     if ( dword_180960BE8 == -1 )
     {
-      qword_180960BF0 = (__int64)CreateThread(0LL, 0LL, WindowsXamlManagerThread::ThreadProc, &qword_180960BF0, 0, 0LL);
+      qword_180960BF0 = (__int64)CreateThread(
+                                   0LL,
+                                   0LL,
+                                   (LPTHREAD_START_ROUTINE)WindowsXamlManagerThread::ThreadProc,
+                                   &qword_180960BF0,
+                                   0,
+                                   0LL);
       Init_thread_footer(&dword_180960BE8);
     }
   }

@@ -57,7 +57,7 @@
 // Hidden C++ exception states: #wind=41
 void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
 {
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   _QWORD *v5; // r14
   _QWORD *v6; // rax
   struct IInspectable v7; // rax
@@ -83,63 +83,63 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
   volatile signed __int32 **v27; // rax
   __int64 v28; // r8
   __int64 v29; // r9
-  __int64 *v30; // rax
+  struct IUnknown *v30; // rax
   volatile signed __int32 **v31; // rax
   __int64 v32; // r8
   __int64 v33; // r9
-  __int64 *v34; // rax
+  struct IUnknown *v34; // rax
   __m128i v35; // xmm0
   __m128i v36; // xmm1
   volatile signed __int32 **v37; // rax
   __int64 v38; // r8
   __int64 v39; // r9
-  __int64 *v40; // rax
+  struct IUnknown *v40; // rax
   volatile signed __int32 **v41; // rax
   __int64 v42; // r8
   __int64 v43; // r9
-  __int64 *v44; // rax
+  struct IUnknown *v44; // rax
   volatile signed __int32 **v45; // rax
   __int64 v46; // r8
   __int64 v47; // r9
-  __int64 *v48; // rax
+  struct IUnknown *v48; // rax
   volatile signed __int32 **v49; // rax
   __int64 v50; // r8
   __int64 v51; // r9
-  __int64 *v52; // rax
+  struct IUnknown *v52; // rax
   volatile signed __int32 **v53; // rax
   __int64 v54; // r8
   __int64 v55; // r9
-  __int64 *v56; // rax
+  struct IUnknown *v56; // rax
   volatile signed __int32 **v57; // rax
   __int64 v58; // r8
   __int64 v59; // r9
-  __int64 *v60; // rax
+  struct IUnknown *v60; // rax
   __int64 *v61; // rax
   __int64 *v62; // rax
   __int64 v63; // [rsp+38h] [rbp-D0h] BYREF
   struct IUnknown v64; // [rsp+40h] [rbp-C8h] BYREF
   __int64 (__fastcall ***v65)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-C0h] BYREF
   __int64 v66; // [rsp+50h] [rbp-B8h]
-  __int64 (__fastcall ***v67)(_QWORD, void *, __int64 *); // [rsp+58h] [rbp-B0h] BYREF
+  IUnknownVtbl *v67; // [rsp+58h] [rbp-B0h] BYREF
   struct IUnknown v68; // [rsp+60h] [rbp-A8h] BYREF
-  __int64 (__fastcall ***v69)(_QWORD, void *, __int64 *); // [rsp+68h] [rbp-A0h] BYREF
+  IUnknownVtbl *v69; // [rsp+68h] [rbp-A0h] BYREF
   struct IUnknown v70; // [rsp+70h] [rbp-98h] BYREF
   __int64 v71; // [rsp+78h] [rbp-90h] BYREF
   __int64 (__fastcall ***v72)(_QWORD, void *, __int64 *); // [rsp+80h] [rbp-88h] BYREF
   __int64 v73; // [rsp+88h] [rbp-80h] BYREF
   __m128i v74; // [rsp+90h] [rbp-78h] BYREF
   __m128i si128; // [rsp+A0h] [rbp-68h]
-  __int64 *v76; // [rsp+B0h] [rbp-58h] BYREF
+  void (__fastcall ***v76)(__int64 *, void *, IUnknownVtbl **); // [rsp+B0h] [rbp-58h] BYREF
   _BYTE v77[32]; // [rsp+B8h] [rbp-50h] BYREF
   __int64 v78; // [rsp+D8h] [rbp-30h] BYREF
-  __int64 (__fastcall ***v79)(_QWORD, void *, __int64 *); // [rsp+E0h] [rbp-28h] BYREF
-  __int64 (__fastcall ***v80)(_QWORD, void *, __int64 *); // [rsp+E8h] [rbp-20h] BYREF
+  IUnknownVtbl *lpVtbl; // [rsp+E0h] [rbp-28h] BYREF
+  struct IUnknown v80; // [rsp+E8h] [rbp-20h] BYREF
 
   if ( !a1[12] )
   {
     return;
   }
-  v4 = (__int64 *)winrt::Windows::UI::Xaml::Controls::Grid::Grid((winrt::Windows::UI::Xaml::Controls::Grid *)&v80);
+  v4 = (struct IUnknown *)winrt::Windows::UI::Xaml::Controls::Grid::Grid((winrt::Windows::UI::Xaml::Controls::Grid *)&v80);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 15, v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v80);
   winrt::Windows::UI::Xaml::Controls::Border::Border(&v68);
@@ -149,24 +149,21 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
   v69 = 0LL;
   if ( v76 )
   {
-    (*(void (__fastcall **)(__int64 *, void *, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))*v76)(
-      v76,
-      &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IShadow>,
-      &v69);
+    (**v76)((__int64 *)v76, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IShadow>, &v69);
   }
   winrt::impl::consume_Windows_UI_Xaml_IUIElement10<winrt::Windows::UI::Xaml::Controls::Border>::Shadow(&v64, &v69);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v69);
   v5 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-         &v76,
+         (__int64 **)&v76,
          &v80);
   if ( v68.lpVtbl )
   {
-    v79 = 0LL;
-    (*(void (__fastcall **)(IUnknownVtbl *, void *, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))v68.lpVtbl->QueryInterface)(
+    lpVtbl = 0LL;
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, IUnknownVtbl **))v68.lpVtbl->QueryInterface)(
       v68.lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>,
-      &v79);
-    v69 = v79;
+      &lpVtbl);
+    v69 = lpVtbl;
   }
   else
   {
@@ -189,10 +186,10 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v80);
   winrt::param::hstring::hstring((winrt::param::hstring *)&v74, L"ControlStrongFillColorDefault");
   v7.lpVtbl = winrt::box_value((winrt *)&v78, (const struct winrt::param::hstring *)&v74).lpVtbl;
-  v80 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                 &v72,
-                                                                 (winrt *)&v73,
-                                                                 v7.lpVtbl);
+  v80.lpVtbl = *(IUnknownVtbl **)winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                   &v72,
+                                   (winrt *)&v73,
+                                   v7.lpVtbl);
   LODWORD(v63) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v80);
   winrt::Windows::UI::Xaml::Media::SolidColorBrush::SolidColorBrush(
     (winrt::Windows::UI::Xaml::Media::SolidColorBrush *)&v69,
@@ -205,70 +202,75 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v78);
   }
-  winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(&v69, v8);
+  winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
+    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v69,
+    v8);
   if ( winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::IsSystemProvided(a1 + 16) )
   {
     winrt::param::hstring::hstring((winrt::param::hstring *)v77, L"SystemColorWindowTextColor");
     v9.lpVtbl = winrt::box_value((winrt *)&v67, (const struct winrt::param::hstring *)v77).lpVtbl;
-    v80 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                   &v72,
-                                                                   (winrt *)&v79,
-                                                                   v9.lpVtbl);
+    v80.lpVtbl = *(IUnknownVtbl **)winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                     &v72,
+                                     (winrt *)&lpVtbl,
+                                     v9.lpVtbl);
     LODWORD(v71) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v80);
     winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataView<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataView>::DefaultEvaluationState(
       (__int64 *)&v69,
       (unsigned int *)&v71);
-    if ( v79 )
+    if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v79);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&lpVtbl);
     }
     if ( v67 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v67);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-      &v69,
+      (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v69,
       v10);
     winrt::param::hstring::hstring((winrt::param::hstring *)v77, L"SystemColorWindowColor");
     v11.lpVtbl = winrt::box_value((winrt *)&v80, (const struct winrt::param::hstring *)v77).lpVtbl;
-    v67 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                   &v72,
-                                                                   (winrt *)&v79,
-                                                                   v11.lpVtbl);
-    LODWORD(v71) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v67);
+    v67 = *(IUnknownVtbl **)winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                              &v72,
+                              (winrt *)&lpVtbl,
+                              v11.lpVtbl);
+    LODWORD(v71) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v67);
     winrt::Windows::UI::Xaml::Media::SolidColorBrush::SolidColorBrush(
       (winrt::Windows::UI::Xaml::Media::SolidColorBrush *)&v67,
       (const struct winrt::Windows::UI::Color *)&v71);
-    if ( v79 )
+    if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v79);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&lpVtbl);
     }
-    if ( v80 )
+    if ( v80.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v80);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-      &v67,
+      (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v67,
       v12);
     if ( v67 )
     {
-      v80 = 0LL;
-      (**v67)(v67, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, (__int64 *)&v80);
-      v79 = v80;
+      v80.lpVtbl = 0LL;
+      (*(void (__fastcall **)(IUnknownVtbl *, void *, struct IUnknown *))v67->QueryInterface)(
+        v67,
+        &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>,
+        &v80);
+      lpVtbl = v80.lpVtbl;
     }
     else
     {
-      v79 = 0LL;
+      lpVtbl = 0LL;
     }
     winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnFileOpenPickerActivated(
-      (__int64 *)&v64,
-      (__int64 *)&v79);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v79);
+      &v64,
+      (__int64 *)&lpVtbl);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v67);
   }
   else
   {
-    winrt::Windows::UI::Xaml::Media::AcrylicBrush::AcrylicBrush((winrt::Windows::UI::Xaml::Media::AcrylicBrush *)&v79);
+    winrt::Windows::UI::Xaml::Media::AcrylicBrush::AcrylicBrush((winrt::Windows::UI::Xaml::Media::AcrylicBrush *)&lpVtbl);
     winrt::param::hstring::hstring((winrt::param::hstring *)v77, L"SolidBackgroundFillColorBase");
     v13.lpVtbl = winrt::box_value((winrt *)&v67, (const struct winrt::param::hstring *)v77).lpVtbl;
     v65 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
@@ -276,7 +278,7 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
                                                                    (winrt *)&v80,
                                                                    v13.lpVtbl);
     LODWORD(v71) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v65);
-    if ( v80 )
+    if ( v80.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v80);
     }
@@ -285,48 +287,54 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v67);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintColor(
-      (__int64 *)&v79,
+      (__int64 *)&lpVtbl,
       (unsigned int *)&v71);
     winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintOpacity(
-      (__int64 *)&v79,
+      (__int64 *)&lpVtbl,
       v14);
     winrt::impl::consume_Windows_UI_Xaml_Media_IXamlCompositionBrushBase<winrt::Windows::UI::Xaml::Media::AcrylicBrush>::FallbackColor(
-      &v79,
+      (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&lpVtbl,
       (unsigned int *)&v71);
     LODWORD(v67) = 1;
     winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataView<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataView>::DefaultEvaluationState(
-      (__int64 *)&v79,
+      (__int64 *)&lpVtbl,
       (unsigned int *)&v67);
-    if ( v79 )
+    if ( lpVtbl )
     {
-      v80 = 0LL;
-      (**v79)(v79, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, (__int64 *)&v80);
-      v67 = v80;
+      v80.lpVtbl = 0LL;
+      (*(void (__fastcall **)(IUnknownVtbl *, void *, struct IUnknown *))lpVtbl->QueryInterface)(
+        lpVtbl,
+        &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>,
+        &v80);
+      v67 = v80.lpVtbl;
     }
     else
     {
       v67 = 0LL;
     }
     winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnFileOpenPickerActivated(
-      (__int64 *)&v64,
+      &v64,
       (__int64 *)&v67);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v67);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v79);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
   }
   if ( v69 )
   {
-    v80 = 0LL;
-    (**v69)(v69, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, (__int64 *)&v80);
-    v79 = v80;
+    v80.lpVtbl = 0LL;
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, struct IUnknown *))v69->QueryInterface)(
+      v69,
+      &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>,
+      &v80);
+    lpVtbl = v80.lpVtbl;
   }
   else
   {
-    v79 = 0LL;
+    lpVtbl = 0LL;
   }
   winrt::impl::consume_Windows_UI_Xaml_Hosting_IDesktopWindowXamlSource<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::Content(
-    (__int64 *)&v64,
-    (__int64 *)&v79);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v79);
+    &v64,
+    (__int64 *)&lpVtbl);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
   winrt::param::hstring::hstring((winrt::param::hstring *)v77, L"ControlStrongFillColorDefault");
   v15.lpVtbl = winrt::box_value((winrt *)&v71, (const struct winrt::param::hstring *)v77).lpVtbl;
   v65 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
@@ -335,9 +343,9 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
                                                                  v15.lpVtbl);
   LODWORD(v67) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v65);
   winrt::Windows::UI::Xaml::Media::SolidColorBrush::SolidColorBrush(
-    (winrt::Windows::UI::Xaml::Media::SolidColorBrush *)&v79,
+    (winrt::Windows::UI::Xaml::Media::SolidColorBrush *)&lpVtbl,
     (const struct winrt::Windows::UI::Color *)&v67);
-  if ( v80 )
+  if ( v80.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v80);
   }
@@ -346,7 +354,7 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v71);
   }
   winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-    &v79,
+    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&lpVtbl,
     v16);
   if ( winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::IsSystemProvided(a1 + 16) )
   {
@@ -358,7 +366,7 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
                                                                    v17.lpVtbl);
     LODWORD(v63) = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v65);
     winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataView<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataView>::DefaultEvaluationState(
-      (__int64 *)&v79,
+      (__int64 *)&lpVtbl,
       (unsigned int *)&v63);
     if ( v78 )
     {
@@ -369,13 +377,16 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v73);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-      &v79,
+      (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&lpVtbl,
       v18);
   }
-  if ( v79 )
+  if ( lpVtbl )
   {
     v78 = 0LL;
-    (**v79)(v79, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v78);
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, __int64 *))lpVtbl->QueryInterface)(
+      lpVtbl,
+      &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>,
+      &v78);
     v63 = v78;
   }
   else
@@ -389,10 +400,10 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
     &v70,
     (unsigned int *)&v63);
   winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-    (__int64 *)&v70,
+    &v70,
     v19);
   winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-    (__int64 *)&v70,
+    &v70,
     v20);
   if ( v70.lpVtbl )
   {
@@ -407,9 +418,7 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
   {
     v63 = 0LL;
   }
-  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(
-    (__int64 *)&v64,
-    &v63);
+  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(&v64, &v63);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v63);
   v21 = winrt::impl::consume_Windows_UI_Xaml_Controls_IPanel<winrt::Windows::UI::Xaml::Controls::Grid>::Children(
           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a1 + 15,
@@ -483,14 +492,14 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
     v74 = 0LL;
     si128 = _mm_load_si128((const __m128i *)&_xmm);
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 *)&v64,
+      &v64,
       (__int128 *)v74.m128i_i8);
     v53 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.Y");
-    v56 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v54, v55, v53, 333);
+    v56 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v54, v55, v53, 333);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 17, v56);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     v57 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.Y");
-    v60 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v58, v59, v57, 167);
+    v60 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v58, v59, v57, 167);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 18, v60);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a1 + 15);
@@ -538,14 +547,14 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
     v74 = _mm_load_si128((const __m128i *)&_xmm);
     si128 = _mm_load_si128((const __m128i *)&_xmm);
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 *)&v64,
+      &v64,
       (__int128 *)v74.m128i_i8);
     v45 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.X");
-    v48 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v46, v47, v45, 333);
+    v48 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v46, v47, v45, 333);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 17, v48);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     v49 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.X");
-    v52 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v50, v51, v49, 167);
+    v52 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v50, v51, v49, 167);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 18, v52);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a1 + 15);
@@ -588,14 +597,14 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
     v74 = _mm_load_si128((const __m128i *)&_xmm);
     si128 = _mm_load_si128((const __m128i *)&_xmm);
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 *)&v64,
+      &v64,
       (__int128 *)v74.m128i_i8);
     v37 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.X");
-    v40 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v38, v39, v37, 333);
+    v40 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v38, v39, v37, 333);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 17, v40);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     v41 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v73, L"Translation.X");
-    v44 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v65, v42, v43, v41, 167);
+    v44 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v65, v42, v43, v41, 167);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 18, v44);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v65);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a1 + 15);
@@ -638,14 +647,14 @@ LABEL_62:
     v74 = _mm_load_si128((const __m128i *)&_xmm);
     si128 = 0LL;
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 *)&v64,
+      &v64,
       (__int128 *)v74.m128i_i8);
     v27 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.Y");
-    v30 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v28, v29, v27, 333);
+    v30 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v28, v29, v27, 333);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 17, v30);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     v31 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v65, L"Translation.Y");
-    v34 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v32, v33, v31, 167);
+    v34 = (struct IUnknown *)TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v78, v32, v33, v31, 167);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 18, v34);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a1 + 15);
@@ -660,7 +669,7 @@ LABEL_66:
     v74 = v35;
     si128 = v36;
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::BorderThickness(
-      (__int64 *)&v64,
+      &v64,
       (__int128 *)v74.m128i_i8);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(&v70);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(&v70);
@@ -696,7 +705,7 @@ LABEL_66:
   winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnSearchActivated(
     a1 + 12,
     a1 + 15);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v79);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&lpVtbl);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v69);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v72);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v76);

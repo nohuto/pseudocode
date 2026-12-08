@@ -35,7 +35,7 @@ __int64 __fastcall rimExtractPointerDeviceUsages(
   int v13; // r14d
   int v14; // r15d
   __int64 v15; // rbp
-  __int64 v16; // r10
+  unsigned __int8 *v16; // r10
   char v18; // dl
   _DWORD *v19; // r12
   _DWORD *v20; // rax
@@ -43,7 +43,7 @@ __int64 __fastcall rimExtractPointerDeviceUsages(
   int v22; // eax
   unsigned __int16 v23; // r9
   unsigned __int16 v24; // r8
-  BOOL v25; // r15d
+  _BOOL8 v25; // r15
   int DigitizerPageButtonUsages; // esi
   _DWORD *v27; // r14
   __int16 v28; // ax
@@ -55,7 +55,7 @@ __int64 __fastcall rimExtractPointerDeviceUsages(
   int v34; // ecx
   char v35; // dl
   int v36; // edx
-  __int64 v37; // rdi
+  unsigned __int8 *v37; // rdi
   __int64 v38; // rcx
   int v39; // eax
   unsigned __int16 v40; // r8
@@ -74,7 +74,7 @@ __int64 __fastcall rimExtractPointerDeviceUsages(
   v14 = a4;
   v15 = a7;
   v45 = v11;
-  v16 = (__int64)a3;
+  v16 = a3;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
     || (v18 = 1, WPP_GLOBAL_Control->Level < 4u) )
@@ -92,7 +92,7 @@ __int64 __fastcall rimExtractPointerDeviceUsages(
       1u,
       0x3Cu,
       (GUID *)&WPP_acebe0338cf732913f05b3829fd55bbc_Traceguids);
-    v16 = (__int64)v47;
+    v16 = v47;
     v11 = v45;
   }
   v19 = a8;
@@ -151,7 +151,7 @@ LABEL_57:
     }
     rimExtractTouchInfo(a1, a6, (_DWORD *)v15);
 LABEL_72:
-    v37 = (__int64)v47;
+    v37 = v47;
     DigitizerPageButtonUsages = rimExtractDigitizerPageButtonUsages(a1, a2, (__int64)v47, v14, v15);
     if ( DigitizerPageButtonUsages >= 0 )
     {
@@ -161,7 +161,7 @@ LABEL_72:
         v40 = *(_WORD *)(v15 + 58);
         LOWORD(v47) = 0;
         LODWORD(a9) = 1;
-        if ( (int)rimHidP_GetUsages(v38, 0xFF00u, v40, (__int64)&v47, (__int64)&a9, a2, v37, v14) >= 0
+        if ( (int)rimHidP_GetUsages(v38, 0xFF00u, v40, (__int64)&v47, (__int64)&a9, a2, (__int64)v37, v14) >= 0
           && (_DWORD)a9 == 1
           && (_WORD)v47 == 207 )
         {
@@ -189,7 +189,7 @@ LABEL_72:
     }
     if ( (*(_DWORD *)(a1 + 360) & 0x200) != 0 && *(_WORD *)v12 == 1 && (unsigned __int16)(v23 - 48) <= 1u )
     {
-      DigitizerPageButtonUsages = rimHidP_GetUsageValueArray(0LL, 1u, v24, v23, (__int64)v44, 8, a2, v16, v48);
+      DigitizerPageButtonUsages = rimHidP_GetUsageValueArray(0LL, 1u, v24, v23, (__int64)v44, 8, a2, (__int64)v16, v48);
       if ( DigitizerPageButtonUsages < 0 )
       {
         v30 = WPP_GLOBAL_Control;
@@ -224,7 +224,7 @@ LABEL_48:
       goto LABEL_22;
     }
     v27 = (_DWORD *)(v12 + 52);
-    DigitizerPageButtonUsages = rimHidP_GetUsageValue(0LL, *(_WORD *)v12, v24, v23, v12 + 52, a2, v16, v48);
+    DigitizerPageButtonUsages = rimHidP_GetUsageValue(0LL, *(_WORD *)v12, v24, v23, v12 + 52, a2, (__int64)v16, v48);
     if ( DigitizerPageButtonUsages < 0 )
     {
       break;
@@ -275,7 +275,7 @@ LABEL_27:
       v14 = v48;
       goto LABEL_57;
     }
-    v16 = (__int64)v47;
+    v16 = v47;
     v11 = v45;
   }
   v30 = WPP_GLOBAL_Control;

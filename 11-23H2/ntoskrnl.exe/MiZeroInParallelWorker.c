@@ -87,7 +87,7 @@ void __fastcall MiZeroInParallelWorker(__int64 a1)
   unsigned __int64 v61; // [rsp+70h] [rbp-E8h]
   volatile signed __int32 *v62; // [rsp+78h] [rbp-E0h]
   __m128i *v63; // [rsp+88h] [rbp-D0h]
-  __int128 v64; // [rsp+90h] [rbp-C8h] BYREF
+  LIST_ENTRY v64; // [rsp+90h] [rbp-C8h] BYREF
   unsigned __int64 v65[16]; // [rsp+A0h] [rbp-B8h] BYREF
 
   v1 = a1;
@@ -97,7 +97,7 @@ void __fastcall MiZeroInParallelWorker(__int64 a1)
   v3 = *(_DWORD *)(v1 + 20);
   v56 = v2;
   v53 = v3;
-  MiInitializePageColorBase(0LL, *(_DWORD *)(v1 + 64) + 1, (__int64)&v64);
+  MiInitializePageColorBase(0LL, *(_DWORD *)(v1 + 64) + 1, &v64);
   v4 = 15;
   v51 = 15;
   if ( !(unsigned int)MiCreateUltraThreadContext((__int64)v65, (__int64)&v64, 15, 0) )

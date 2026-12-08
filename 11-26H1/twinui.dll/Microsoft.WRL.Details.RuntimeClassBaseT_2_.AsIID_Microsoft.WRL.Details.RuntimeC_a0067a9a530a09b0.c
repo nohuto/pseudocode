@@ -38,7 +38,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, _DWORD *))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a2);
     return 0LL;
   }
-  if ( !InlineIsEqualGUID(a2, &GUID_6cde4e33_661a_4801_8f97_e9ff66c2443a) )
+  if ( !InlineIsEqualGUID((struct _GUID *)a2, &GUID_6cde4e33_661a_4801_8f97_e9ff66c2443a) )
   {
     return (unsigned int)-2147467262;
   }

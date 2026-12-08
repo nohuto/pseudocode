@@ -47,7 +47,7 @@ __int64 __fastcall ImeNotificationExperienceManager::RuntimeClassInitialize(
   if ( v5 >= 0 )
   {
     *((_DWORD *)this + 27) = 4;
-    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 32, (__int64)this);
+    Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 32, (IUnknown *)this);
     return 0LL;
   }
   else

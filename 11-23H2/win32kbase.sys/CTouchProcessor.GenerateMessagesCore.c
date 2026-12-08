@@ -66,7 +66,7 @@ __int64 __fastcall CTouchProcessor::GenerateMessagesCore(
   const struct CPointerInfoNode *v15; // rsi
   unsigned int i; // edi
   int v17; // edi
-  BOOL v18; // esi
+  _BOOL8 v18; // rsi
   LARGE_INTEGER PerformanceCounter; // r14
   __int64 v20; // rcx
   bool v21; // al

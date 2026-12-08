@@ -106,7 +106,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
   unsigned int v82; // [rsp+38h] [rbp-28h]
   unsigned __int64 updated; // [rsp+40h] [rbp-20h] BYREF
   _QWORD *v84; // [rsp+48h] [rbp-18h]
-  __int128 v85; // [rsp+50h] [rbp-10h] BYREF
+  LIST_ENTRY v85; // [rsp+50h] [rbp-10h] BYREF
   int v88; // [rsp+B8h] [rbp+58h]
 
   v88 = a4;
@@ -117,7 +117,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
   if ( !v23 )
   {
     AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);
-    MiInitializePageColorBase((__int64)AnyMultiplexedVm, 0, (__int64)&v85);
+    MiInitializePageColorBase((__int64)AnyMultiplexedVm, 0, &v85);
     if ( (*(_BYTE *)(a2 + 10) & 5) == 0 )
     {
       MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0xC0000010);
@@ -219,8 +219,8 @@ LABEL_17:
         }
       }
       __writecr8(v13);
-      v32 = _InterlockedExchangeAdd((volatile signed __int32 *)v85, 1u);
-      FileHashPage = MiGetFileHashPage(v8, DWORD2(v85) & (unsigned int)v32 | HIDWORD(v85));
+      v32 = _InterlockedExchangeAdd((volatile signed __int32 *)v85.Flink, 1u);
+      FileHashPage = MiGetFileHashPage(v8, (__int64)v85.Blink & v32 | HIDWORD(v85.Blink));
       v34 = FileHashPage;
       if ( FileHashPage == -1 )
       {

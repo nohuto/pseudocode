@@ -31,7 +31,7 @@ __int64 __fastcall PfLockSharedTryAcquire(ULONG_PTR BugCheckParameter2)
   v4 = 0LL;
   _disable();
   AbEntrySummary = v3->AbEntrySummary;
-  if ( v3->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)v3)) != 0 )
+  if ( v3->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, v3)) != 0 )
   {
     _BitScanForward(&v6, AbEntrySummary);
     v13 = v6;
@@ -50,7 +50,7 @@ __int64 __fastcall PfLockSharedTryAcquire(ULONG_PTR BugCheckParameter2)
       while ( v12 != v11 );
       if ( (v11 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

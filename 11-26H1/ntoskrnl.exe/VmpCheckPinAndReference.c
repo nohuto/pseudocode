@@ -16,7 +16,7 @@ __int64 __fastcall VmpCheckPinAndReference(
         _DWORD *a6)
 {
   BOOL v9; // eax
-  unsigned __int64 NextPinnedPageStateHelper; // rax
+  _RTL_BALANCED_NODE *NextPinnedPageStateHelper; // rax
 
   v9 = !(*(_BYTE *)(a2 + 72) & 1);
   *a6 = 0;
@@ -24,8 +24,12 @@ __int64 __fastcall VmpCheckPinAndReference(
   {
     return 3221225541LL;
   }
-  NextPinnedPageStateHelper = VmpFindNextPinnedPageStateHelper(a1, (unsigned __int64)a3, (unsigned __int64)a4, 1);
-  if ( (_RTL_BALANCED_NODE *)NextPinnedPageStateHelper == a3 )
+  NextPinnedPageStateHelper = (_RTL_BALANCED_NODE *)VmpFindNextPinnedPageStateHelper(
+                                                      a1,
+                                                      (unsigned __int64)a3,
+                                                      (unsigned __int64)a4,
+                                                      1);
+  if ( NextPinnedPageStateHelper == a3 )
   {
     if ( VmpFindNextPinnedPageStateHelper(a1, (unsigned __int64)a3, (unsigned __int64)a4, 0) == -1LL )
     {
@@ -38,7 +42,7 @@ __int64 __fastcall VmpCheckPinAndReference(
       return 0LL;
     }
   }
-  else if ( NextPinnedPageStateHelper == -1LL )
+  else if ( NextPinnedPageStateHelper == (_RTL_BALANCED_NODE *)-1LL )
   {
     return 0LL;
   }

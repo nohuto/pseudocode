@@ -47,7 +47,7 @@ __int64 __fastcall NtfsRenameToPrivateDir(
   __int64 v12; // r12
   int v13; // esi
   int v14; // eax
-  USHORT v15; // bx
+  __int64 v15; // rbx
   char v16; // r14
   signed __int64 v17; // r9
   PWCH Buffer; // rbx
@@ -111,7 +111,7 @@ __int64 __fastcall NtfsRenameToPrivateDir(
   unsigned int v77; // [rsp+8Ch] [rbp-2DCh]
   __int64 v78; // [rsp+90h] [rbp-2D8h]
   UNICODE_STRING Source; // [rsp+98h] [rbp-2D0h] BYREF
-  USHORT v80; // [rsp+A8h] [rbp-2C0h]
+  __int16 v80; // [rsp+A8h] [rbp-2C0h]
   int v81; // [rsp+ACh] [rbp-2BCh]
   unsigned int v82; // [rsp+B0h] [rbp-2B8h]
   unsigned int v83; // [rsp+B4h] [rbp-2B4h]
@@ -138,7 +138,7 @@ __int64 __fastcall NtfsRenameToPrivateDir(
   PVOID P[2]; // [rsp+160h] [rbp-208h] BYREF
   int v105; // [rsp+170h] [rbp-1F8h]
   char *v106; // [rsp+178h] [rbp-1F0h]
-  USHORT v107; // [rsp+180h] [rbp-1E8h]
+  __int16 v107; // [rsp+180h] [rbp-1E8h]
   PWCH v108; // [rsp+188h] [rbp-1E0h]
   __int64 v109; // [rsp+190h] [rbp-1D8h]
   _WORD *v110; // [rsp+198h] [rbp-1D0h]
@@ -215,11 +215,12 @@ __int64 __fastcall NtfsRenameToPrivateDir(
   }
   v77 = v14;
   BYTE1(Bcb[1]) = v14;
-  v15 = *((_WORD *)&NtfsSystemFilesEx + 8 * *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v10 + 200) + 184LL) + 34LL))
-      + 50;
+  v15 = (unsigned __int16)(*((_WORD *)&NtfsSystemFilesEx
+                           + 8 * *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v10 + 200) + 184LL) + 34LL))
+                         + 50);
   v80 = v15;
   v107 = v15;
-  PoolWithTag = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v15, '0ftN');
+  PoolWithTag = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v15, '0ftN');
   Destination.Buffer = PoolWithTag;
   v116 = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x30uLL, '0ftN');
   Source.Buffer = v116;
@@ -446,7 +447,7 @@ LABEL_52:
       NtfsReleaseExclusiveScbIfOwned(a1, *(_QWORD *)(v78 + 48));
     }
     v13 = v74;
-    v15 = v80;
+    LOWORD(v15) = v80;
   }
   while ( (v16 & 0x20) != 0 );
   if ( (*(_BYTE *)(*(_QWORD *)(a6 + 192) + 65LL) & 3) == 2 )

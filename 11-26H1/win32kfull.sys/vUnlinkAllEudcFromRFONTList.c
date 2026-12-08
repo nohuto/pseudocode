@@ -20,7 +20,7 @@ void __fastcall vUnlinkAllEudcFromRFONTList(__int64 a1, __int64 a2)
   __int64 v7; // [rsp+30h] [rbp+8h] BYREF
   __int64 v8; // [rsp+38h] [rbp+10h] BYREF
 
-  v2 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96);
+  v2 = *(_QWORD *)(W32GetSessionState(a1) + 96);
   v8 = *(_QWORD *)(v2 + 20320);
   GreAcquireSemaphoreCommon<17,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v8);
   v7 = *(_QWORD *)(v2 + 20328);

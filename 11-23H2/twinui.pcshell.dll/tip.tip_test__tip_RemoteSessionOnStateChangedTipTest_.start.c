@@ -17,7 +17,7 @@ _OWORD *__fastcall tip::tip_test<_tip_RemoteSessionOnStateChangedTipTest>::start
   v4 = *a1;
   if ( v4 && tip::details::test_common_data<1>::has_ever_started(v4 + 8) )
   {
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a1);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a1);
   }
   v5 = tip::tip_test<_tip_RemoteSessionOnStateChangedTipTest>::ensure_data(a1);
   tip::details::test_common_data<1>::start(*v5 + 8LL, a2);

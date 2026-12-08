@@ -28,6 +28,6 @@ __int64 *__fastcall std::shared_ptr<ViewInfoAuto>::operator=(__int64 *a1)
     v4,
     v2);
   std::shared_ptr<ViewInfoAuto>::swap(v4, a1);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v4);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v4);
   return a1;
 }

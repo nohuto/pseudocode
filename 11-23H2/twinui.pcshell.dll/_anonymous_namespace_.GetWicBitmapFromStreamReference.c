@@ -38,7 +38,7 @@ __int64 *__fastcall anonymous_namespace_::GetWicBitmapFromStreamReference(
   __int64 v15; // r9
   __int64 v16; // rax
   int ppv; // [rsp+20h] [rbp-39h]
-  __int64 v19; // [rsp+30h] [rbp-29h] BYREF
+  RTL_SRWLOCK v19; // [rsp+30h] [rbp-29h] BYREF
   _QWORD v20[3]; // [rsp+38h] [rbp-21h] BYREF
   _BYTE pExceptionObject[24]; // [rsp+50h] [rbp-9h] BYREF
   __int64 v22; // [rsp+68h] [rbp+Fh] BYREF
@@ -67,8 +67,8 @@ __int64 *__fastcall anonymous_namespace_::GetWicBitmapFromStreamReference(
   {
     winrt::throw_hresult(v5);
   }
-  v19 = v20[0];
-  v6 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>>::Status(&v19);
+  v19.Ptr = (PVOID)v20[0];
+  v6 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>>::Status((__int64 *)&v19);
   if ( !v6 )
   {
     v6 = winrt::impl::wait_for_completed<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>>(&v19);
@@ -81,7 +81,7 @@ __int64 *__fastcall anonymous_namespace_::GetWicBitmapFromStreamReference(
   winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>,winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>::GetResults(
     &v19,
     &v25);
-  if ( v19 )
+  if ( v19.Ptr )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v19);
   }
@@ -95,11 +95,11 @@ __int64 *__fastcall anonymous_namespace_::GetWicBitmapFromStreamReference(
       winrt::throw_hresult(v8);
     }
     v7 = v20[0];
-    v19 = v20[0];
+    v19.Ptr = (PVOID)v20[0];
   }
   else
   {
-    v19 = 0LL;
+    v19.Ptr = 0LL;
     v7 = 0LL;
   }
   StreamOverRandomAccessStream = CreateStreamOverRandomAccessStream(

@@ -51,7 +51,7 @@ struct _KTHREAD *__fastcall PopPowerAggregatorEnterScreenOff(_OWORD *a1)
     DWORD1(v8) = DWORD1(v10);
   }
   PopPowerAggregatorSetCurrentState((__int64)a1, (__int64)&v7);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   if ( v3 == 1 )
   {
     PopSleepstudySnapModernStandbySessionData();

@@ -32,12 +32,12 @@ __int64 __fastcall DXG_HOST_REMOTEOBJECTCHANNEL::ProcessChannelMessage(
 {
   unsigned int v5; // ebx
   __int64 v7; // rcx
-  __int64 v8; // rdx
+  unsigned int v8; // edx
   __int64 v9; // rbx
   _KPROCESS *v10; // rdx
   int *v11; // rdx
   __int64 v12; // rbx
-  int v13; // eax
+  unsigned int v13; // eax
   unsigned int v14; // eax
   unsigned int v15; // eax
   unsigned __int64 v16; // r14
@@ -54,7 +54,7 @@ __int64 __fastcall DXG_HOST_REMOTEOBJECTCHANNEL::ProcessChannelMessage(
   int v27; // edx
   DXGSHAREDVMOBJECT *v28; // rcx
   __int64 v29; // rax
-  int v30; // eax
+  unsigned int v30; // eax
   __int64 v31; // rcx
   unsigned int j; // ebx
   DXGSHAREDVMOBJECT *v33; // rcx
@@ -85,7 +85,7 @@ __int64 __fastcall DXG_HOST_REMOTEOBJECTCHANNEL::ProcessChannelMessage(
   }
   v7 = (int)a2[2];
   v8 = a2[2] - 1;
-  if ( !(_DWORD)v8 )
+  if ( !v8 )
   {
     if ( a3 != 88 )
     {
@@ -95,7 +95,7 @@ __int64 __fastcall DXG_HOST_REMOTEOBJECTCHANNEL::ProcessChannelMessage(
       return v5;
     }
     v12 = *((_QWORD *)this + 3);
-    if ( PsGetCurrentProcess(v7, v8) != v12 && (unsigned __int8)PsGetProcessExitProcessCalled(v12) )
+    if ( PsGetCurrentProcess() != v12 && (unsigned __int8)PsGetProcessExitProcessCalled(v12) )
     {
       v5 = -1073741558;
       WdLogSingleEntry3(3LL, (int)a2[2], *((_QWORD *)this + 3), -1073741558LL);
@@ -277,7 +277,7 @@ LABEL_30:
     v21 = 0LL;
     goto LABEL_29;
   }
-  if ( (_DWORD)v8 != 2 )
+  if ( v8 != 2 )
   {
     v5 = -1073741811;
     WdLogSingleEntry2(3LL, v7, -1073741811LL);
@@ -292,7 +292,7 @@ LABEL_30:
     return v5;
   }
   v9 = *((_QWORD *)this + 3);
-  if ( PsGetCurrentProcess(v7, v8) != v9 && (unsigned __int8)PsGetProcessExitProcessCalled(v9) )
+  if ( PsGetCurrentProcess() != v9 && (unsigned __int8)PsGetProcessExitProcessCalled(v9) )
   {
     v5 = -1073741558;
     WdLogSingleEntry3(3LL, (int)a2[2], *((_QWORD *)this + 3), -1073741558LL);

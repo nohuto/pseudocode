@@ -28,10 +28,10 @@ __int64 __fastcall CSettingsWidgetFactory::GetApplicationCommands(
   void *v10; // rcx
   int v11; // edi
   int v12; // eax
-  __int64 v13; // rcx
+  const unsigned __int16 *v13; // rcx
   int v14; // ebx
   unsigned int i; // esi
-  __int64 v16; // rcx
+  const unsigned __int16 *v16; // rcx
   int v17; // edx
   const wchar_t **v19; // [rsp+30h] [rbp-50h] BYREF
   __int64 v20; // [rsp+38h] [rbp-48h] BYREF
@@ -64,10 +64,10 @@ __int64 __fastcall CSettingsWidgetFactory::GetApplicationCommands(
     if ( *((_DWORD *)a1 + 4) == 1 )
     {
       CImmersiveDebuggerAwareRPCTimeout::CImmersiveDebuggerAwareRPCTimeout(Parameter, a1[22], 0x1770u);
-      v13 = (__int64)a1[3];
+      v13 = a1[3];
       v20 = 0LL;
       if ( (int)CoreQueryWindowService(
-                  v13,
+                  (__int64)v13,
                   (__int64)&IID_IImmersiveSettings,
                   (__int64)&GUID_7665c60a_c9a7_4306_ae31_bf520214fa71,
                   (__int64)&v20) >= 0 )
@@ -103,13 +103,13 @@ __int64 __fastcall CSettingsWidgetFactory::GetApplicationCommands(
                   &Settings_GetAppCommands_Info,
                   v19[2 * i]);
               }
-              v16 = (__int64)a1[3];
+              v16 = a1[3];
               v22[2] = (const unsigned __int16 *)-1LL;
               v22[1] = (const unsigned __int16 *)-1LL;
               v17 = (int)v19[2 * i + 1];
               v22[0] = v19[2 * i];
               v21 = 0LL;
-              if ( (int)CSettingItemActionWidget::Create(v16, v17, v22[0], &v21) >= 0 )
+              if ( (int)CSettingItemActionWidget::Create((__int64)v16, v17, v22[0], &v21) >= 0 )
               {
                 v9[v8] = v21;
                 v8 = (unsigned int)(v8 + 1);

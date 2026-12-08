@@ -20,7 +20,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
 {
   struct IUnknown *v6; // rbx
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rdi
-  int v8; // eax
+  int Interface; // eax
   __int64 v9; // rbx
   unsigned __int64 j; // rcx
   __int64 v11; // rcx
@@ -32,39 +32,39 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
   __int64 v17; // rbx
   __int64 v18; // rdi
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
-  __int64 v21; // [rsp+50h] [rbp+30h] BYREF
-  __int64 v22; // [rsp+58h] [rbp+38h]
+  struct IUnknown *v21; // [rsp+50h] [rbp+30h] BYREF
+  struct IUnknown *v22; // [rsp+58h] [rbp+38h]
 
   v6 = *a3;
   v21 = 0LL;
   if ( v6 )
   {
     QueryInterface = v6->lpVtbl->QueryInterface;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
     if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface )
     {
-      v8 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
-             (__int64)v6,
-             &GUID_00000000_0000_0000_c000_000000000046,
-             &v21);
+      Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
+                    v6,
+                    &GUID_00000000_0000_0000_c000_000000000046,
+                    (__int64 *)&v21);
     }
     else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface )
     {
-      v8 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
-             (__int64)v6,
-             &GUID_00000000_0000_0000_c000_000000000046,
-             &v21);
+      Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
+                    (__int64)v6,
+                    &GUID_00000000_0000_0000_c000_000000000046,
+                    (__int64 *)&v21);
     }
     else
     {
-      v8 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))QueryInterface)(
-             v6,
-             &GUID_00000000_0000_0000_c000_000000000046,
-             &v21);
+      Interface = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IUnknown **))QueryInterface)(
+                    v6,
+                    &GUID_00000000_0000_0000_c000_000000000046,
+                    &v21);
     }
-    if ( v8 >= 0 )
+    if ( Interface >= 0 )
     {
-      v13 = v21;
+      v13 = (__int64)v21;
       v22 = v21;
       v9 = 0xCBF29CE484222325uLL;
       for ( i = 0LL; i < 8; ++i )
@@ -83,14 +83,14 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IVirtualD
         retaddr,
         23LL,
         (__int64)"desktop\\internal\\shell\\inc\\private\\WrlStlInterop.h",
-        (const char *)(unsigned int)v8);
-      v22 = (__int64)*a3;
+        (const char *)(unsigned int)Interface);
+      v22 = *a3;
       v9 = 0xCBF29CE484222325uLL;
       for ( j = 0LL; j < 8; ++j )
       {
         v9 = 0x100000001B3LL * (*((unsigned __int8 *)&v22 + j) ^ (unsigned __int64)v9);
       }
-      v11 = v21;
+      v11 = (__int64)v21;
       if ( v21 )
       {
         v21 = 0LL;

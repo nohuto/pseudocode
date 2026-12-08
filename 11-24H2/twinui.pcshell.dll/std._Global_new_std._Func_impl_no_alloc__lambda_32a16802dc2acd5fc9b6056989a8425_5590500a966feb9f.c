@@ -19,7 +19,7 @@ _QWORD *__fastcall std::_Global_new<std::_Func_impl_no_alloc<_lambda_32a16802dc2
   v2 = operator new(104LL);
   v4 = v2;
   *v2 = &std::_Func_impl_no_alloc<_lambda_32a16802dc2acd5fc9b6056989a84251_,std::optional<AssistantAppExtension>,std::vector<AssistantAppExtension> const &>::`vftable';
-  std::wstring::wstring((__int64)(v2 + 1), a1);
+  std::wstring::wstring((__int64)(v2 + 1), (_RTL_CRITICAL_SECTION *)a1);
   v2[12] = 0LL;
   std::_Func_class<void,unsigned int,winrt::Windows::Foundation::Point const &>::_Reset_move((__int64)(v2 + 5), a1 + 32);
   v4 = 0LL;

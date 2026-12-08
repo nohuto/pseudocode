@@ -97,7 +97,7 @@ _QWORD *__fastcall MiDrainZeroLookasides(__int64 a1, unsigned __int64 a2, __int6
                   SchedulerAssist[5] &= v18;
                   if ( v19 )
                   {
-                    KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                    KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
                 }
               }

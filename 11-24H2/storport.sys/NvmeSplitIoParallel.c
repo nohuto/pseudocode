@@ -53,14 +53,14 @@ __int64 __fastcall NvmeSplitIoParallel(
   int v33; // esi
   _IRP *v34; // rbx
   int v35; // ebp
-  __int64 v36; // rcx
+  unsigned __int64 v36; // rcx
   unsigned __int64 v37; // rdx
   unsigned __int64 v38; // rax
   int v39; // edx
   int v40; // eax
   char v41; // cl
   _IRP *v42; // r8
-  unsigned int v43; // r14d
+  ULONG v43; // r14d
   __int64 v44; // rdi
   unsigned int v45; // ebp
   _SLIST_ENTRY *NVMeSGLBufferContext; // rax
@@ -90,7 +90,7 @@ __int64 __fastcall NvmeSplitIoParallel(
   __int16 v70; // [rsp+78h] [rbp-90h] BYREF
   _MDL *ByteOffset; // [rsp+80h] [rbp-88h]
   __int64 v72; // [rsp+88h] [rbp-80h]
-  __int64 v73; // [rsp+90h] [rbp-78h]
+  unsigned __int64 v73; // [rsp+90h] [rbp-78h]
   char *v74; // [rsp+98h] [rbp-70h]
   int v75; // [rsp+A0h] [rbp-68h] BYREF
   _IO_STACK_LOCATION *v76; // [rsp+A8h] [rbp-60h]
@@ -331,7 +331,7 @@ LABEL_71:
         v59 = *(_QWORD *)(v73 + 128);
         LOBYTE(v62) = v81 == 0;
         LOBYTE(v82) = v81 == 0;
-        v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, char *, int, __int64 (__fastcall *)(), _IO_STACK_LOCATION *, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v59 + 1144) + 8LL) + 112LL))(
+        v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, char *, int, void (__fastcall *)(__int64, __int64, __int64, __int64), _IO_STACK_LOCATION *, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v59 + 1144) + 8LL) + 112LL))(
                 *(_QWORD *)(v59 + 1144),
                 *(_QWORD *)(v59 + 8),
                 ByteOffset,
@@ -345,7 +345,7 @@ LABEL_71:
         if ( v13 == -1073741789 )
         {
           LOBYTE(v62) = v82;
-          v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, char *, int, __int64 (__fastcall *)(), _IO_STACK_LOCATION *, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v73 + 128) + 1144LL) + 8LL) + 88LL))(
+          v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, char *, int, void (__fastcall *)(__int64, __int64, __int64, __int64), _IO_STACK_LOCATION *, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v73 + 128) + 1144LL) + 8LL) + 88LL))(
                   *(_QWORD *)(*(_QWORD *)(v73 + 128) + 1144LL),
                   *(_QWORD *)(*(_QWORD *)(v73 + 128) + 8LL),
                   ByteOffset,
@@ -441,7 +441,7 @@ LABEL_73:
   {
 LABEL_41:
     FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(a1 + 16), v25);
-    FreeNVMeChainedIoSplitContext(*(_QWORD *)(a1 + 16), a7, v25, (__int64)v80);
+    FreeNVMeChainedIoSplitContext(*(_QWORD *)(a1 + 16), a7, v25, v80);
     v41 = v69;
   }
   if ( !v41 && v13 == 259 && v50 )

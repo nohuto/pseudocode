@@ -14,6 +14,6 @@ NDIS_STATUS __stdcall NdisGetHypervisorInfo(PNDIS_HYPERVISOR_INFO HypervisorInfo
   {
     return -1073676266;
   }
-  ndisInitHypervisorInfo((__int64)HypervisorInfo);
+  ndisInitHypervisorInfo(HypervisorInfo);
   return v1;
 }

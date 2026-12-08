@@ -262,17 +262,14 @@ int __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   __int128 v156; // [rsp+220h] [rbp-218h]
   __int128 v157; // [rsp+230h] [rbp-208h]
   __int64 v158; // [rsp+240h] [rbp-1F8h]
-  __int128 v159; // [rsp+250h] [rbp-1E8h]
-  __int64 v160; // [rsp+260h] [rbp-1D8h]
-  __int128 v161; // [rsp+270h] [rbp-1C8h]
-  __int64 v162; // [rsp+280h] [rbp-1B8h]
-  __int128 v163; // [rsp+290h] [rbp-1A8h]
-  __int64 v164; // [rsp+2A0h] [rbp-198h]
-  __m128i v165; // [rsp+2B0h] [rbp-188h] BYREF
-  _BYTE *v166; // [rsp+2C0h] [rbp-178h]
-  int v167; // [rsp+2D0h] [rbp-168h]
-  int *v168; // [rsp+2D8h] [rbp-160h]
-  _BYTE v169[128]; // [rsp+380h] [rbp-B8h] BYREF
+  PS_MITIGATION_OPTIONS_MAP_V3 MitigationOptionsMap; // [rsp+250h] [rbp-1E8h]
+  PS_MITIGATION_OPTIONS_MAP_V3 v160; // [rsp+270h] [rbp-1C8h]
+  PS_MITIGATION_OPTIONS_MAP_V3 v161; // [rsp+290h] [rbp-1A8h]
+  __m128i v162; // [rsp+2B0h] [rbp-188h] BYREF
+  _BYTE *v163; // [rsp+2C0h] [rbp-178h]
+  int v164; // [rsp+2D0h] [rbp-168h]
+  int *v165; // [rsp+2D8h] [rbp-160h]
+  _BYTE v166[128]; // [rsp+380h] [rbp-B8h] BYREF
 
   BaseOfImage = a2;
   v130 = a1;
@@ -295,9 +292,9 @@ int __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   v146 = 0LL;
   v118 = 0LL;
   v143 = 0LL;
-  memset_thunk_772440563353939046(&v165, 0, 0xD0uLL);
+  memset_thunk_772440563353939046(&v162, 0, 0xD0uLL);
   v119 = 0LL;
-  memset_thunk_772440563353939046(v169, 0, 0x80uLL);
+  memset_thunk_772440563353939046(v166, 0, 0x80uLL);
   SystemInformation = 0LL;
   RtlpUnhandledExceptionFilter = RtlEncodePointer(0LL);
   v4 = NtCurrentTeb();
@@ -413,11 +410,10 @@ int __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     {
       LdrpSuppressedExportOverrideListPtr = (__int64)&LdrpSuppressedExportOverrideList;
     }
-    v159 = xmmword_1801F04F0;
-    v160 = qword_1801F0500;
-    v19 = (_mm_srli_si128((__m128i)xmmword_1801F04F0, 8).m128i_u64[0] >> 4) & 3;
+    MitigationOptionsMap = LdrSystemDllInitBlock.MitigationOptionsMap;
+    v19 = (_mm_srli_si128(*(__m128i *)LdrSystemDllInitBlock.MitigationOptionsMap.Map, 8).m128i_u64[0] >> 4) & 3;
     LdrpEnforceIntegrityContinuity = (_BYTE)v19 == 1;
-    if ( (_BYTE)v19 == 1 || (v161 = xmmword_1801F04F0, v162 = qword_1801F0500, v20 = (_BYTE)v19 == 3, v21 = 0, v20) )
+    if ( (_BYTE)v19 == 1 || (v160 = LdrSystemDllInitBlock.MitigationOptionsMap, v20 = (_BYTE)v19 == 3, v21 = 0, v20) )
     {
       v21 = 1;
     }
@@ -625,9 +621,8 @@ LABEL_29:
       {
         return result;
       }
-      v163 = xmmword_1801F04F0;
-      v164 = qword_1801F0500;
-      if ( (((unsigned __int64)xmmword_1801F04F0 >> 12) & 3) == 1 )
+      v161 = LdrSystemDllInitBlock.MitigationOptionsMap;
+      if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[0] >> 12) & 3) == 1 )
       {
         RtlSetHeapInformation(0LL, HeapEnableTerminationOnCorruption, 0LL, 0LL);
       }
@@ -956,12 +951,12 @@ LABEL_175:
                       return v112;
                     }
                     LdrpDrainWorkQueue(0);
-                    LdrpInitializeDllPath(0LL, 0LL, (__int64)v169);
-                    v166 = v169;
-                    v167 = 512;
-                    v165 = ImagePathName;
-                    v168 = &v112;
-                    ModuleEntry = LdrpAllocateModuleEntry((__int64)&v165);
+                    LdrpInitializeDllPath(0LL, 0LL, (__int64)v166);
+                    v163 = v166;
+                    v164 = 512;
+                    v162 = ImagePathName;
+                    v165 = &v112;
+                    ModuleEntry = LdrpAllocateModuleEntry((__int64)&v162);
                     if ( !ModuleEntry )
                     {
                       v33 = "Allocating a data table entry for the executable failed\n";
@@ -1329,7 +1324,7 @@ LABEL_229:
                     LdrpEnableParallelLoading(*(_DWORD *)(v85 + 1036));
                     LdrInitState = 1;
                     *(_DWORD *)(*(_QWORD *)(LdrpImageEntry + 152) + 56LL) = 2;
-                    *v168 = 0;
+                    *v165 = 0;
                     if ( v71 )
                     {
                       v86 = LdrpCorProcessImports(LdrpImageEntry);
@@ -1337,8 +1332,8 @@ LABEL_229:
                     else
                     {
                       LdrpThreadTokenSetMainThreadToken();
-                      v167 |= 1u;
-                      LdrpMapAndSnapDependency((__int64)&v165);
+                      v164 |= 1u;
+                      LdrpMapAndSnapDependency((__int64)&v162);
                       LdrpDrainWorkQueue(1);
                       if ( LdrpMainThreadToken )
                       {
@@ -1384,12 +1379,12 @@ LABEL_256:
                             LdrpDrainWorkQueue(0);
                             LdrpAcquireLoaderLock();
                             v115[0] = 0;
-                            v112 = LdrpInitializeGraphRecurse(*(_QWORD *)(LdrpImageEntry + 152), (__int64)v168, v115);
+                            v112 = LdrpInitializeGraphRecurse(*(_QWORD *)(LdrpImageEntry + 152), (__int64)v165, v115);
                             LdrpReleaseLoaderLock(v88, 9u, v112);
-                            LdrpFreeLoadContextOfNode(*(_QWORD ***)(LdrpImageEntry + 152), (__int64)v168);
+                            LdrpFreeLoadContextOfNode(*(_QWORD ***)(LdrpImageEntry + 152), (__int64)v165);
                             LdrpDropLastInProgressCount();
                             LdrpProcessInitContextRecord = 0LL;
-                            LdrpReleaseDllPath((__int64)v169, v89);
+                            LdrpReleaseDllPath((__int64)v166, v89);
                             if ( v112 < 0 )
                             {
                               LdrpLogInternal(
@@ -1436,7 +1431,7 @@ LABEL_256:
                         }
                         return result;
                       }
-                      v86 = LdrpPrepareModuleForExecution(LdrpImageEntry, (__int64)v168);
+                      v86 = LdrpPrepareModuleForExecution(LdrpImageEntry, (__int64)v165);
                     }
                     v112 = v86;
                     v87 = v86;

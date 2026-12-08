@@ -14,7 +14,7 @@
 PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
 {
   __int64 v2; // rax
-  __int64 (__fastcall *v4)(); // rax
+  char (__fastcall *v4)(__int64); // rax
   __int64 v5; // rcx
   char v6; // al
   PVOID *v8; // r8
@@ -32,7 +32,7 @@ PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
   v13 = 0LL;
   v14 = (PVOID *)a2;
   v15 = 0LL;
-  v4 = *(__int64 (__fastcall **)())(v2 + 160);
+  v4 = *(char (__fastcall **)(__int64))(v2 + 160);
   if ( v4 == IpNlpValidateLocalAddress )
   {
     if ( (*(_BYTE *)(a2 + 56) & 0x20) != 0 )
@@ -80,7 +80,7 @@ PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
   }
   else
   {
-    v6 = ((__int64 (__fastcall *)(_QWORD **))v4)(&v12);
+    v6 = v4((__int64)&v12);
   }
   if ( v6 )
   {

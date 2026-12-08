@@ -16,7 +16,7 @@
  */
 
 __int64 __fastcall MmCreateSpecialImageSection(
-        __int64 *a1,
+        _M128A *a1,
         __int64 a2,
         __int64 a3,
         unsigned __int8 a4,
@@ -76,7 +76,7 @@ __int64 __fastcall MmCreateSpecialImageSection(
   result = ObInsertObjectEx(Object, 0LL, 983071, 0, 0, 0LL, v16);
   if ( (int)result >= 0 )
   {
-    *a1 = v16[0];
+    a1->Low = v16[0];
   }
   return result;
 }

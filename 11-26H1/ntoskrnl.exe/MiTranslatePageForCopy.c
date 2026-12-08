@@ -49,7 +49,7 @@ __int64 __fastcall MiTranslatePageForCopy(
   ULONG_PTR v19; // rsi
   unsigned __int64 v20; // r9
   unsigned __int64 PteShadow; // rax
-  __int64 v23; // rbx
+  _KPROCESS *v23; // rbx
   __int64 v24; // rdx
   int v25; // r8d
   unsigned __int64 i; // rcx
@@ -75,7 +75,7 @@ __int64 __fastcall MiTranslatePageForCopy(
   unsigned __int64 *v46; // [rsp+48h] [rbp-B8h]
   unsigned __int64 v47[3]; // [rsp+50h] [rbp-B0h] BYREF
   ULONG_PTR BugCheckParameter2[4]; // [rsp+68h] [rbp-98h]
-  struct _LIST_ENTRY **p_Blink; // [rsp+88h] [rbp-78h]
+  _KPROCESS *v49; // [rsp+88h] [rbp-78h]
   int v50; // [rsp+90h] [rbp-70h]
   char v51; // [rsp+94h] [rbp-6Ch]
   __int16 v52; // [rsp+95h] [rbp-6Bh]
@@ -118,7 +118,7 @@ __int64 __fastcall MiTranslatePageForCopy(
     {
       return 3221225632LL;
     }
-    p_Blink = (struct _LIST_ENTRY **)*((_QWORD *)a2 + 3);
+    v49 = (_KPROCESS *)*((_QWORD *)a2 + 3);
     v50 = *((_DWORD *)a2 + 8);
     v51 = a2[36];
     v52 = *(_WORD *)(a2 + 37);
@@ -149,7 +149,7 @@ __int64 __fastcall MiTranslatePageForCopy(
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v44);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v44);
             }
             while ( *(__int64 *)(v29 - 0x21FFFFFFFFE8LL) < 0 );
           }
@@ -163,10 +163,10 @@ LABEL_17:
   }
   else
   {
-    p_Blink = &CurrentThread->ApcState.Process[2].ReadyListHead.Blink;
-    v23 = (__int64)p_Blink;
-    v51 = MiLockWorkingSetShared((__int64)p_Blink);
-    v54 = MiLockLowestValidPageTableEx(v23, (unsigned __int64)v11, (unsigned __int64 *)&v44, 0);
+    v49 = (_KPROCESS *)((char *)CurrentThread->ApcState.Process + 1024);
+    v23 = v49;
+    v51 = MiLockWorkingSetShared(v49);
+    v54 = MiLockLowestValidPageTableEx((__int64)v23, (unsigned __int64)v11, (unsigned __int64 *)&v44, 0);
     if ( v54 != (volatile signed __int64 *)((((a1 & 0xFFFFFFFFFFFFLL) >> 18) & 0x3FFFFFFFFFF8LL) - 0x904C0000000LL) )
     {
       v17 = *v44 != 0LL ? -1073741608 : -1073741819;
@@ -195,7 +195,7 @@ LABEL_17:
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v44);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v44);
             }
             while ( *(__int64 *)(v18 - 0x21FFFFFFFFE8LL) < 0 );
           }
@@ -348,7 +348,7 @@ LABEL_43:
   }
   v9 = (v35 + 0x220000000000LL) / 48;
 LABEL_26:
-  *((_QWORD *)a2 + 3) = p_Blink;
+  *((_QWORD *)a2 + 3) = v49;
   *((_DWORD *)a2 + 8) = v50;
   a2[36] = v51;
   *(_WORD *)(a2 + 37) = v52;

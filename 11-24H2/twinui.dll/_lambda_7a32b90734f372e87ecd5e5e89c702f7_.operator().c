@@ -17,24 +17,24 @@ __int64 __fastcall lambda_7a32b90734f372e87ecd5e5e89c702f7_::operator()(__int64 
   HKEY v4; // rbx
   LSTATUS v5; // eax
   LSTATUS v6; // eax
-  WCHAR *v8; // rcx
-  LPCWSTR lpSubKey[4]; // [rsp+60h] [rbp-20h] BYREF
+  PVOID Reserved1; // rcx
+  HSTRING_HEADER lpSubKey; // [rsp+60h] [rbp-20h] BYREF
   DWORD cSubKeys; // [rsp+A0h] [rbp+20h] BYREF
   HKEY hKey; // [rsp+A8h] [rbp+28h] BYREF
   char v12; // [rsp+B0h] [rbp+30h] BYREF
 
   v1 = *a1;
   hKey = 0LL;
-  memset(lpSubKey, 0, 24);
+  memset(&lpSubKey, 0, sizeof(lpSubKey));
   v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-         lpSubKey,
+         &lpSubKey,
          L"%s\\%s",
          *(_QWORD *)(v1 + 8),
          L"GroupConfigs");
   if ( v3 < 0 )
   {
-    v8 = (WCHAR *)lpSubKey[0];
-    if ( !lpSubKey[0] )
+    Reserved1 = lpSubKey.Reserved.Reserved1;
+    if ( !lpSubKey.Reserved.Reserved1 )
     {
 LABEL_16:
       if ( hKey )
@@ -44,7 +44,7 @@ LABEL_16:
       return (unsigned int)v3;
     }
 LABEL_15:
-    CoTaskMemFree(v8);
+    CoTaskMemFree(Reserved1);
     goto LABEL_16;
   }
   v4 = hKey;
@@ -55,7 +55,7 @@ LABEL_15:
     wil::last_error_context::~last_error_context((wil::last_error_context *)&v12);
   }
   hKey = 0LL;
-  v5 = RegOpenKeyExW(HKEY_LOCAL_MACHINE, lpSubKey[0], 0, 0x20019u, &hKey);
+  v5 = RegOpenKeyExW(HKEY_LOCAL_MACHINE, (LPCWSTR)lpSubKey.Reserved.Reserved1, 0, 0x20019u, &hKey);
   v3 = v5;
   if ( v5 )
   {
@@ -63,11 +63,11 @@ LABEL_15:
     {
       v3 = (unsigned __int16)v5 | 0x80070000;
     }
-    if ( !lpSubKey[0] )
+    if ( !lpSubKey.Reserved.Reserved1 )
     {
       goto LABEL_16;
     }
-    v8 = (WCHAR *)lpSubKey[0];
+    Reserved1 = lpSubKey.Reserved.Reserved1;
     goto LABEL_15;
   }
   cSubKeys = 0;
@@ -79,14 +79,14 @@ LABEL_15:
     {
       v3 = (unsigned __int16)v6 | 0x80070000;
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)lpSubKey);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpSubKey);
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
     return (unsigned int)v3;
   }
   *(_BYTE *)a1[1] = cSubKeys != 0;
-  if ( lpSubKey[0] )
+  if ( lpSubKey.Reserved.Reserved1 )
   {
-    CoTaskMemFree((LPVOID)lpSubKey[0]);
+    CoTaskMemFree(lpSubKey.Reserved.Reserved1);
   }
   if ( hKey )
   {

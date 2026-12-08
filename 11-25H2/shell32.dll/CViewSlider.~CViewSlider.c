@@ -11,7 +11,7 @@
 
 void __fastcall CViewSlider::~CViewSlider(CViewSlider *this)
 {
-  __int64 *v2; // rdi
+  IUnknown *v2; // rdi
   __int64 v3; // rcx
   void *v4; // rcx
   HIMAGELIST *v5; // rdi
@@ -19,7 +19,7 @@ void __fastcall CViewSlider::~CViewSlider(CViewSlider *this)
   GUID v7; // [rsp+40h] [rbp-28h] BYREF
 
   *(_QWORD *)this = &CViewSlider::`vftable';
-  v2 = (__int64 *)((char *)this + 272);
+  v2 = (IUnknown *)((char *)this + 272);
   v3 = *((_QWORD *)this + 34);
   if ( v3 )
   {
@@ -51,5 +51,5 @@ void __fastcall CViewSlider::~CViewSlider(CViewSlider *this)
     --v6;
   }
   while ( v6 );
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
 }

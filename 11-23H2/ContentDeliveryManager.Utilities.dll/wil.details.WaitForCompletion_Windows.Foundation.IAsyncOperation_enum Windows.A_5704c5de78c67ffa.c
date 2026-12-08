@@ -28,7 +28,7 @@ __int64 __fastcall wil::details::WaitForCompletion<Windows::Foundation::IAsyncOp
   v13 = a3;
   dwindex = a2;
   v14 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
   v4 = ___MakeAndInitialize_VCompletionDelegate__1____WaitForCompletion_PEAU__IAsyncOperation_W4ExtendedExecutionResult_ExtendedExecution_ApplicationModel_Windows___Foundation_Windows___details_wil__YAJPEAU__IAsyncOperation_W4ExtendedExecutionResult_ExtendedExecution_ApplicationModel_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__KPEA_N_Z_V1_1____WaitForCompletion_PEAU__IAsyncOperation_W4ExtendedExecutionResult_ExtendedExecution_ApplicationModel_Windows___Foundation_Windows___23_YAJ01K2_Z___V_Details_WRL_Microsoft__YAJPEAPEAVCompletionDelegate__1____WaitForCompletion_PEAU__IAsyncOperation_W4ExtendedExecutionResult_ExtendedExecution_ApplicationModel_Windows___Foundation_Windows___details_wil__YAJPEAU__IAsyncOperation_W4ExtendedExecutionResult_ExtendedExecution_ApplicationModel_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__KPEA_N_Z__Z(&v14);
   v5 = v4;
   if ( v4 < 0 )
@@ -65,7 +65,7 @@ LABEL_5:
   {
     v9 = 0LL;
     v7 = **a1;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
     v5 = v7(a1, &GUID_00000036_0000_0000_c000_000000000046, &v9);
     if ( v5 >= 0 )
     {
@@ -76,9 +76,9 @@ LABEL_5:
         v5 = v13;
       }
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
   }
 LABEL_14:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
   return (unsigned int)v5;
 }

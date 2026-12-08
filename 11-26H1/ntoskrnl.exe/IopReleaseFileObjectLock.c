@@ -68,7 +68,7 @@ _QWORD *__fastcall IopReleaseFileObjectLock(ULONG_PTR BugCheckParameter2, __int6
   __int64 v25; // rax
   char Priority; // [rsp+88h] [rbp+10h]
   unsigned __int16 v27; // [rsp+90h] [rbp+18h]
-  __int64 v28; // [rsp+98h] [rbp+20h]
+  struct _KPRCB *v28; // [rsp+98h] [rbp+20h]
 
   Priority = KeGetCurrentThread()->Priority;
   _InterlockedExchange((volatile __int32 *)(BugCheckParameter2 + 116), 0);
@@ -88,7 +88,7 @@ _QWORD *__fastcall IopReleaseFileObjectLock(ULONG_PTR BugCheckParameter2, __int6
   }
   CurrentPrcb = KeGetCurrentPrcb();
   v7 = 0;
-  v28 = (__int64)CurrentPrcb;
+  v28 = CurrentPrcb;
   if ( _interlockedbittestandset(&v4->Header.Lock, 7u) )
   {
     do
@@ -143,13 +143,13 @@ _QWORD *__fastcall IopReleaseFileObjectLock(ULONG_PTR BugCheckParameter2, __int6
         }
         if ( *(_BYTE *)(v13 + 388) == 5 )
         {
-          v14 = KiSignalThread(v28, v13, v27, v8);
+          v14 = KiSignalThread((__int64)v28, v13, v27, v8);
           if ( v14 )
           {
             v21 = *(int **)(v8 + 32);
             if ( (*(_BYTE *)v21 & 0x7F) == 2 )
             {
-              KiWaitSatisfyMutant(v21, v13, v28);
+              KiWaitSatisfyMutant(v21, (struct _KTHREAD *)v13, v28);
             }
           }
         }
@@ -158,7 +158,7 @@ _QWORD *__fastcall IopReleaseFileObjectLock(ULONG_PTR BugCheckParameter2, __int6
           v14 = 0;
         }
         *(_QWORD *)(v13 + 64) = 0LL;
-        CurrentPrcb = (struct _KPRCB *)v28;
+        CurrentPrcb = v28;
         ++*(_BYTE *)(v8 + 17);
         if ( !v14 )
         {
@@ -167,7 +167,7 @@ _QWORD *__fastcall IopReleaseFileObjectLock(ULONG_PTR BugCheckParameter2, __int6
         goto LABEL_24;
       case 2:
         *(_BYTE *)(v8 + 17) = 5;
-        KiInsertQueueInternal(*(_QWORD *)(v8 + 24), (_QWORD *)v8);
+        KiInsertQueueInternal(*(_QWORD *)(v8 + 24), (LIST_ENTRY *)v8);
 LABEL_24:
         v15 = *(_DWORD *)(BugCheckParameter2 + 132) - 1;
         *(_DWORD *)(BugCheckParameter2 + 132) = v15;
@@ -199,13 +199,13 @@ LABEL_25:
       KeAbPreWakeupThread((AutoBoost *)&Next[-27], v4, a3);
     }
   }
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
 LABEL_27:
   KeAbPostRelease(BugCheckParameter2 + 128);
   v16 = (volatile signed __int64 *)(BugCheckParameter2 - 48);
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(BugCheckParameter2 - 48, 0xFFFFFFFFLL, 1953261124LL);
+    ObpPushStackInfo(BugCheckParameter2 - 48, -1, 0x746C6644u);
   }
   v17 = _InterlockedExchangeAdd64(v16, 0xFFFFFFFFFFFFFFFFuLL);
   v18 = v17 <= 1;

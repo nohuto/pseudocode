@@ -43,24 +43,24 @@ __int64 __fastcall RtlpHpSegReAlloc(__int64 a1, unsigned int a2, const void *a3,
   unsigned __int8 v21; // al
   size_t v22; // r8
   int v23; // ecx
-  int v24; // edi
+  unsigned int v24; // edi
   int v25; // eax
   __int64 v26; // rax
-  unsigned __int64 v27; // rbp
-  __int64 v29; // rdx
+  __int64 v27; // rbp
+  char *v29; // rdx
   unsigned __int8 *v30; // rdx
   __int64 v31; // rcx
   __int64 v32; // rax
-  __int64 v33; // r11
-  __int64 v34; // rcx
+  char *v33; // r11
+  char *v34; // rcx
   __int64 v35; // rcx
   unsigned int v36; // r8d
-  __int64 v37; // rdx
+  char *v37; // rdx
   unsigned __int8 *v38; // rdx
-  __int64 v39; // rcx
+  char *v39; // rcx
   unsigned __int64 v40; // rax
   char v41; // cl
-  BOOL v42; // edi
+  _BOOL8 v42; // rdi
   _BYTE *v43; // rcx
   __int64 v44; // [rsp+30h] [rbp-38h]
 
@@ -92,20 +92,20 @@ __int64 __fastcall RtlpHpSegReAlloc(__int64 a1, unsigned int a2, const void *a3,
       {
         if ( *(_DWORD *)(a4 + 16) )
         {
-          v33 = (__int64)a3 + *(_QWORD *)a4 + 16;
+          v33 = (char *)a3 + *(_QWORD *)a4 + 16;
           if ( (a2 & 0x10000000) == 0 )
           {
-            v33 = (__int64)a3 + *(_QWORD *)a4;
+            v33 = (char *)a3 + *(_QWORD *)a4;
           }
-          v34 = (__int64)a3 + *(_QWORD *)(a4 + 24) + 16;
+          v34 = (char *)a3 + *(_QWORD *)(a4 + 24) + 16;
           if ( (a2 & 0x10000000) == 0 )
           {
-            v34 = (__int64)a3 + *(_QWORD *)(a4 + 24);
+            v34 = (char *)a3 + *(_QWORD *)(a4 + 24);
           }
           memmove(
-            (void *)((v34 + 15) & 0xFFFFFFFFFFFFFFF0uLL),
-            (const void *)((v33 + 15) & 0xFFFFFFFFFFFFFFF0uLL),
-            16 * (*(unsigned __int8 *)(((v33 + 15) & 0xFFFFFFFFFFFFFFF0uLL) + 3) + 1LL));
+            (void *)((unsigned __int64)(v34 + 15) & 0xFFFFFFFFFFFFFFF0uLL),
+            (const void *)((unsigned __int64)(v33 + 15) & 0xFFFFFFFFFFFFFFF0uLL),
+            16 * (*(unsigned __int8 *)(((unsigned __int64)(v33 + 15) & 0xFFFFFFFFFFFFFFF0uLL) + 3) + 1LL));
           RtlpHpExtrasSetPresent(*(_QWORD *)(a1 + 56), v27, a2);
         }
         return v27;
@@ -185,12 +185,12 @@ LABEL_35:
     memmove(v8, a3, v22);
     if ( *(_DWORD *)(a4 + 16) )
     {
-      v29 = (__int64)a3 + *(_QWORD *)a4 + 16;
+      v29 = (char *)a3 + *(_QWORD *)a4 + 16;
       if ( (a2 & 0x10000000) == 0 )
       {
-        v29 = (__int64)a3 + *(_QWORD *)a4;
+        v29 = (char *)a3 + *(_QWORD *)a4;
       }
-      v30 = (unsigned __int8 *)((v29 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
+      v30 = (unsigned __int8 *)((unsigned __int64)(v29 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
       v31 = (__int64)v8 + *(_QWORD *)(a4 + 24) + 16;
       if ( (a2 & 0x10000000) == 0 )
       {
@@ -233,7 +233,7 @@ LABEL_35:
       }
       else
       {
-        v26 = RtlCSparseBitmapBitmaskRead((__int64)&BaseAddress, 2 * (((unsigned __int64)a3 - qword_180188A88) >> 20));
+        v26 = RtlCSparseBitmapBitmaskRead((__int64)BaseAddress, 2 * (((unsigned __int64)a3 - qword_180188A88) >> 20));
         if ( !v26 || (v25 = v26 - 1, v25 == 2) )
         {
           v42 = RtlpHpLargeFree(v14, (unsigned __int64)a3, v24) != 0;
@@ -267,18 +267,18 @@ LABEL_35:
   }
   if ( *(_DWORD *)(a4 + 16) )
   {
-    v37 = (__int64)a3 + *(_QWORD *)a4 + 16;
+    v37 = (char *)a3 + *(_QWORD *)a4 + 16;
     if ( (a2 & 0x10000000) == 0 )
     {
-      v37 = (__int64)a3 + *(_QWORD *)a4;
+      v37 = (char *)a3 + *(_QWORD *)a4;
     }
-    v38 = (unsigned __int8 *)((v37 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
-    v39 = (__int64)a3 + *(_QWORD *)(a4 + 24) + 16;
+    v38 = (unsigned __int8 *)((unsigned __int64)(v37 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
+    v39 = (char *)a3 + *(_QWORD *)(a4 + 24) + 16;
     if ( (a2 & 0x10000000) == 0 )
     {
-      v39 = (__int64)a3 + *(_QWORD *)(a4 + 24);
+      v39 = (char *)a3 + *(_QWORD *)(a4 + 24);
     }
-    memmove((void *)((v39 + 15) & 0xFFFFFFFFFFFFFFF0uLL), v38, 16 * (v38[3] + 1LL));
+    memmove((void *)((unsigned __int64)(v39 + 15) & 0xFFFFFFFFFFFFFFF0uLL), v38, 16 * (v38[3] + 1LL));
   }
   if ( v13 < *(unsigned __int8 *)(v9 + 31) )
   {

@@ -20,9 +20,9 @@ __int64 __fastcall PopWin32kActivatorCallback(__int64 a1, int a2, __int64 a3, un
   if ( a2 == 100 )
   {
     v11 = 0;
-    PopAcquireRwLockExclusive((unsigned __int64 *)&PopWin32kPowerRequestStatus);
-    v6 = *((_DWORD *)&PopWin32kPowerRequestStatus + a4 + 6);
-    result = PopReleaseRwLock(&PopWin32kPowerRequestStatus);
+    PopAcquireRwLockExclusive((unsigned __int64 *)PopWin32kPowerRequestStatus);
+    v6 = *((_DWORD *)&PopWin32kPowerRequestStatus[3] + a4);
+    result = PopReleaseRwLock(PopWin32kPowerRequestStatus);
     if ( v6 )
     {
       v8[0] = 1;

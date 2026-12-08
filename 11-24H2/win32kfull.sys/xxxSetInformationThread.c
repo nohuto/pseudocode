@@ -24,7 +24,7 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
   unsigned __int64 v7; // r14
   NTSTATUS result; // eax
   _KTHREAD *v9; // r12
-  NTSTATUS v10; // ebx
+  int v10; // ebx
   __int64 ThreadWin32Thread; // rax
   int v12; // edi
   int v13; // edi
@@ -33,7 +33,7 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
   int v16; // edi
   __int64 *v17; // rdi
   unsigned int v18; // esi
-  NTSTATUS v19; // eax
+  int v19; // eax
   __int64 v20; // rcx
   __int64 v21; // rax
   __int64 v22; // rcx
@@ -59,7 +59,7 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
   __int64 v42; // rbx
   __int64 v43; // rcx
   __int64 v44; // rcx
-  int v45; // eax
+  unsigned int v45; // eax
   __int64 UserSessionState; // rax
   __int64 v47; // rcx
   __int64 v48; // rax
@@ -113,7 +113,7 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
         v22 = (unsigned int)(a2 - 13);
         if ( a2 == 13 )
         {
-          v10 = STATUS_ACCESS_DENIED;
+          v10 = -1073741790;
           v55 = 0LL;
           for ( i = 0; i < 10000; i += 100 )
           {
@@ -157,13 +157,13 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
               {
                 v58 = 0LL;
                 *(_OWORD *)v57 = 0LL;
-                v10 = xxxSetInformationThread(-2LL, 7LL, v57, 24LL);
+                v10 = xxxSetInformationThread((void *)0xFFFFFFFFFFFFFFFELL, 7, v57, 24);
                 if ( v10 < 0 )
                 {
                   goto LABEL_15;
                 }
                 PostShellHookMessagesEx((LastWokenThread *)0x37, 0);
-                v19 = xxxSetInformationThread(-2LL, 9LL, v57, 24LL);
+                v19 = xxxSetInformationThread((void *)0xFFFFFFFFFFFFFFFELL, 9, v57, 24);
                 goto LABEL_14;
               }
               goto LABEL_79;
@@ -246,7 +246,7 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
           }
           else
           {
-            v10 = STATUS_INVALID_PARAMETER;
+            v10 = -1073741811;
           }
           goto LABEL_15;
         }
@@ -281,7 +281,7 @@ NTSTATUS __fastcall xxxSetInformationThread(void *a1, int a2, unsigned int *a3, 
               }
               else
               {
-                v10 = STATUS_INVALID_HANDLE;
+                v10 = -1073741816;
               }
               ObfDereferenceObject(v31);
             }
@@ -335,11 +335,11 @@ LABEL_15:
               goto LABEL_13;
             }
 LABEL_45:
-            v10 = STATUS_UNSUCCESSFUL;
+            v10 = -1073741823;
             goto LABEL_15;
           }
 LABEL_79:
-          v10 = STATUS_INVALID_INFO_CLASS;
+          v10 = -1073741821;
           goto LABEL_15;
         }
         if ( *(_QWORD *)(W32GetUserSessionState(ThreadWin32Thread) + 20328) )
@@ -349,7 +349,7 @@ LABEL_79:
           goto LABEL_14;
         }
 LABEL_19:
-        v10 = STATUS_INVALID_HANDLE;
+        v10 = -1073741816;
         goto LABEL_15;
       }
       EndShutdown(*a3);

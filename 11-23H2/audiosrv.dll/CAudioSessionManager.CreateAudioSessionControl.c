@@ -29,11 +29,11 @@ __int64 __fastcall CAudioSessionManager::CreateAudioSessionControl(
   CAudioSessionManager *v13; // [rsp+50h] [rbp+8h] BYREF
 
   v13 = this;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL);
   }
   v8 = (CServerAudioSessionControl *)operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
   v13 = v8;
@@ -63,16 +63,11 @@ LABEL_15:
     AudSrvTraceLoggingErrorHelper("CAudioSessionManager::CreateAudioSessionControl", 382, v11);
     goto LABEL_10;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xCu,
-      (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
-      v10,
-      0LL);
+    WPP_SF_qS(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, v10, 0LL);
   }
   CServerAudioSessionControl::AddClientReference(v10);
   *a5 = v10;

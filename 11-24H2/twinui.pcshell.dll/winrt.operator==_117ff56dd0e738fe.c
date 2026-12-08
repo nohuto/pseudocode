@@ -12,13 +12,13 @@
 char __fastcall winrt::operator==(__int64 a1, _QWORD *a2)
 {
   __m128i v2; // xmm1
-  __int64 *v3; // r8
+  RTL_SRWLOCK *v3; // r8
   __int64 *v4; // rax
   __int64 v6; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v7[3]; // [rsp+30h] [rbp-18h] BYREF
+  HSTRING_HEADER v7; // [rsp+30h] [rbp-18h] BYREF
 
   v2 = *(__m128i *)std::wstring::operator std::basic_string_view<unsigned short>(a2, &v6);
-  v4 = winrt::hstring::operator std::basic_string_view<unsigned short>(v3, v7);
+  v4 = winrt::hstring::operator std::basic_string_view<unsigned short>(v3, &v7);
   return std::_Traits_equal<std::char_traits<unsigned short>>(
            *v4,
            v4[1],

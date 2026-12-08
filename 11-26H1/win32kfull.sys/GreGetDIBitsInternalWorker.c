@@ -53,7 +53,7 @@ __int64 __fastcall GreGetDIBitsInternalWorker(
   __int64 v23; // r8
   unsigned int v24; // edi
   bool v25; // zf
-  int v26; // r11d
+  unsigned int v26; // r11d
   int v27; // eax
   int v28; // ecx
   unsigned int v29; // edi
@@ -105,7 +105,7 @@ __int64 __fastcall GreGetDIBitsInternalWorker(
   unsigned int v76; // [rsp+94h] [rbp-114h]
   __int64 v77; // [rsp+98h] [rbp-110h] BYREF
   unsigned int v78; // [rsp+A0h] [rbp-108h]
-  int v79; // [rsp+A8h] [rbp-100h]
+  unsigned int v79; // [rsp+A8h] [rbp-100h]
   __int64 *v80; // [rsp+B0h] [rbp-F8h]
   __int64 v81; // [rsp+B8h] [rbp-F0h] BYREF
   char v82; // [rsp+C0h] [rbp-E8h]
@@ -121,7 +121,7 @@ __int64 __fastcall GreGetDIBitsInternalWorker(
   __int64 v92; // [rsp+F8h] [rbp-B0h]
   __int64 v93; // [rsp+100h] [rbp-A8h]
   __int64 *v94; // [rsp+108h] [rbp-A0h]
-  __int64 v95; // [rsp+110h] [rbp-98h] BYREF
+  __int64 *v95; // [rsp+110h] [rbp-98h] BYREF
   int v96; // [rsp+118h] [rbp-90h]
   int v97; // [rsp+11Ch] [rbp-8Ch]
   __int64 v98; // [rsp+120h] [rbp-88h] BYREF
@@ -145,7 +145,7 @@ __int64 __fastcall GreGetDIBitsInternalWorker(
   v103 = a4;
   v75 = a6;
   v14 = a7;
-  v95 = (__int64)a8;
+  v95 = a8;
   v98 = 0LL;
   if ( !(unsigned int)bIsCompatible(
                         (__int64)&v98,

@@ -23,7 +23,7 @@ __int64 __fastcall Windows::ApplicationModel::Actions::ActionToProtocolMapping(
   {
     if ( CompareStringOrdinal(*v5, -1, lpString2, -1, 1) == 2 )
     {
-      return (unsigned int)_AllocString<CTCoAllocPolicy>(v8, v7, v5[1], a2);
+      return (unsigned int)_AllocString<CTCoAllocPolicy>(v8, v7, v5[1], (HSTRING_HEADER *)a2);
     }
     v5 += 4;
   }

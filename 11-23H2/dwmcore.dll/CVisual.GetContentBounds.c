@@ -18,14 +18,14 @@ __int64 __fastcall CVisual::GetContentBounds(char *a1, __int64 a2)
   __int64 v6; // rax
   __m128 v7; // xmm0
   float v8; // xmm2_4
-  float v9; // xmm1_4
-  float v10; // xmm3_4
+  ULONG v9; // xmm1_4
+  ULONG v10; // xmm3_4
   __int64 (__fastcall ***v12)(_QWORD, char *, __int64); // rcx
   signed __int32 v13; // eax
   __int64 v14; // rcx
   int v15; // edx
   int *v16; // rcx
-  float v17[4]; // [rsp+30h] [rbp-38h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+30h] [rbp-38h] BYREF
 
   *(_QWORD *)(a2 + 8) = 0LL;
   *(_QWORD *)a2 = 0LL;
@@ -59,23 +59,22 @@ __int64 __fastcall CVisual::GetContentBounds(char *a1, __int64 a2)
       }
       v7 = *(__m128 *)(v16 + 1);
       LODWORD(v8) = _mm_shuffle_ps(v7, v7, 85).m128_u32[0];
-      LODWORD(v9) = _mm_shuffle_ps(v7, v7, 170).m128_u32[0];
-      LODWORD(v10) = _mm_shuffle_ps(v7, v7, 255).m128_u32[0];
+      v9 = _mm_shuffle_ps(v7, v7, 170).m128_u32[0];
+      v10 = _mm_shuffle_ps(v7, v7, 255).m128_u32[0];
     }
     else
     {
       v7.m128_i32[0] = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
       v8 = *((float *)&TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty + 1);
-      v9 = *((float *)&TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty + 2);
-      v10 = *((float *)&TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty + 3);
+      v9 = DWORD2(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
+      v10 = HIDWORD(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
     }
-    v17[3] = v10;
-    v17[2] = v9;
-    v17[1] = v8;
-    v17[0] = v7.m128_f32[0];
-    if ( v9 > v7.m128_f32[0] && v10 > v8 )
+    v17.Reserved = v10;
+    v17.Size = v9;
+    v17.Ptr = __PAIR64__(LODWORD(v8), v7.m128_u32[0]);
+    if ( *(float *)&v9 > v7.m128_f32[0] && *(float *)&v10 > v8 )
     {
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a2, v17);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)a2, &v17);
     }
   }
   return v4;

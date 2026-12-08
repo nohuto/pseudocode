@@ -73,10 +73,10 @@ __int64 __fastcall TxfTransMgrCheckpoint(
   CLFS_LSN *v45; // [rsp+B0h] [rbp-118h]
   CLFS_LSN *v46; // [rsp+B8h] [rbp-110h]
   ULONG pcbWritten; // [rsp+C0h] [rbp-108h] BYREF
-  __int64 v48; // [rsp+C8h] [rbp-100h]
+  CLFS_LSN *v48; // [rsp+C8h] [rbp-100h]
   CLFS_LSN *v49; // [rsp+D0h] [rbp-F8h]
   CLFS_LSN plsn1; // [rsp+D8h] [rbp-F0h] BYREF
-  __int64 v51; // [rsp+E0h] [rbp-E8h]
+  _BYTE *v51; // [rsp+E0h] [rbp-E8h]
   __int64 v52; // [rsp+E8h] [rbp-E0h]
   __int64 v53; // [rsp+F0h] [rbp-D8h]
   __int64 v54; // [rsp+F8h] [rbp-D0h] BYREF
@@ -88,10 +88,10 @@ __int64 __fastcall TxfTransMgrCheckpoint(
   v46 = a3;
   v53 = a1;
   v52 = a2;
-  v48 = (__int64)a3;
+  v48 = a3;
   v49 = a4;
   v45 = a5;
-  v51 = (__int64)a7;
+  v51 = a7;
   plsn1.Internal = 0LL;
   v14 = memset(pvRestartBuffer, 0, sizeof(pvRestartBuffer));
   v40 = 0;
@@ -108,7 +108,7 @@ __int64 __fastcall TxfTransMgrCheckpoint(
   {
     v11 = (CLFS_LSN *)(a2 + 408);
     v46 = (CLFS_LSN *)(a2 + 408);
-    v48 = a2 + 408;
+    v48 = (CLFS_LSN *)(a2 + 408);
   }
   if ( !v10 )
   {
@@ -125,7 +125,7 @@ __int64 __fastcall TxfTransMgrCheckpoint(
     v15 = a7;
   }
   v42 = v15;
-  v51 = (__int64)v15;
+  v51 = v15;
   if ( *v15 )
   {
     if ( !ClfsLsnInvalid((const CLFS_LSN *)(a2 + 408))
@@ -182,7 +182,7 @@ LABEL_13:
     {
       v11 = (CLFS_LSN *)(a2 + 408);
       v46 = (CLFS_LSN *)(a2 + 408);
-      v48 = a2 + 408;
+      v48 = (CLFS_LSN *)(a2 + 408);
     }
     if ( ClfsLsnLess(v10, (const CLFS_LSN *)(a2 + 416)) )
     {

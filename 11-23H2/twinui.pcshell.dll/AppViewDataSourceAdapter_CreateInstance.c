@@ -29,17 +29,17 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   int v10; // [rsp+70h] [rbp+8h] BYREF
   struct IApplicationViewCollection *v11; // [rsp+78h] [rbp+10h] BYREF
-  va_list va; // [rsp+78h] [rbp+10h]
-  int *v13; // [rsp+80h] [rbp+18h] BYREF
-  va_list va1; // [rsp+80h] [rbp+18h]
-  struct IImmersiveShellHookService *v15; // [rsp+88h] [rbp+20h] BYREF
-  va_list va2; // [rsp+88h] [rbp+20h]
-  __int64 (__fastcall ***v17)(_QWORD, GUID *, _QWORD *); // [rsp+90h] [rbp+28h] BYREF
-  va_list va3; // [rsp+90h] [rbp+28h]
-  __int64 (__fastcall ***v19)(_QWORD, const GUID *, _QWORD *); // [rsp+98h] [rbp+30h]
-  _QWORD *v20; // [rsp+A0h] [rbp+38h] BYREF
-  va_list va4; // [rsp+A0h] [rbp+38h]
+  int *v12; // [rsp+80h] [rbp+18h] BYREF
+  struct IImmersiveShellHookService *v13; // [rsp+88h] [rbp+20h] BYREF
+  __int64 (__fastcall ***v14)(_QWORD, GUID *, _QWORD *); // [rsp+90h] [rbp+28h] BYREF
+  __int64 (__fastcall ***v15)(_QWORD, const GUID *, _QWORD *); // [rsp+98h] [rbp+30h]
+  _QWORD *v16; // [rsp+A0h] [rbp+38h] BYREF
   va_list va5; // [rsp+A8h] [rbp+40h] BYREF
+  va_list va; // [rsp+78h] [rbp+10h]
+  va_list va1; // [rsp+80h] [rbp+18h]
+  va_list va2; // [rsp+88h] [rbp+20h]
+  va_list va3; // [rsp+90h] [rbp+28h]
+  va_list va4; // [rsp+A0h] [rbp+38h]
 
   va_start(va5, a1);
   va_start(va4, a1);
@@ -49,26 +49,26 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
   va_start(va, a1);
   v11 = va_arg(va1, struct IApplicationViewCollection *);
   va_copy(va2, va1);
-  v13 = va_arg(va2, int *);
+  v12 = va_arg(va2, int *);
   va_copy(va3, va2);
-  v15 = va_arg(va3, struct IImmersiveShellHookService *);
+  v13 = va_arg(va3, struct IImmersiveShellHookService *);
   va_copy(va4, va3);
-  v17 = va_arg(va4, __int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *));
-  v19 = va_arg(va4, __int64 (__fastcall ***)(_QWORD, const GUID *, _QWORD *));
+  v14 = va_arg(va4, __int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *));
+  v15 = va_arg(va4, __int64 (__fastcall ***)(_QWORD, const GUID *, _QWORD *));
   va_copy(va5, va4);
-  v20 = va_arg(va5, _QWORD *);
+  v16 = va_arg(va5, _QWORD *);
   v10 = a1;
-  v1 = v20;
-  *v20 = 0LL;
+  v1 = v16;
+  *v16 = 0LL;
   wil::com_copy<Windows::Internal::Shell::Multitasking::Desktop::IDesktopThumbnailDevice,IInspectable * &>(
     v8,
     (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))va3);
-  v20 = 0LL;
-  if ( v19 )
+  v16 = 0LL;
+  if ( v15 )
   {
     v4 = (winrt::Windows::Foundation::IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::UI::Shell::IWindowTabExtension>(
                                                    &v6,
-                                                   v19);
+                                                   v15);
     winrt::Windows::Foundation::IUnknown::operator=((winrt::Windows::Foundation::IUnknown *)va4, v4);
     if ( v6 )
     {
@@ -98,7 +98,7 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
       v5);
   }
   Microsoft::WRL::ComPtr<AppViewDataSourceAdapter>::InternalRelease(&v7);
-  if ( v20 )
+  if ( v16 )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)va4);
   }

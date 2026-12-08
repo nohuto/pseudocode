@@ -275,7 +275,7 @@ LABEL_13:
           1,
           *(char **)(a2 + 16),
           0LL,
-          (__int64)&DEVPKEY_Device_ClassGuid,
+          &DEVPKEY_Device_ClassGuid,
           13,
           (STRSAFE_PCNZWCH)P + 40,
           0x10u,

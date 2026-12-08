@@ -15,27 +15,27 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CShellExperienceManagerFactory::QueryInterface(
         CShellExperienceManagerFactory *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   unsigned int v3; // ebx
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   _QWORD *v5; // r8
   __int64 v6; // r9
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r9
-  _DWORD *v10; // r11
+  struct _GUID *v10; // r11
   __int64 v11; // rdi
   int CanCastTo; // eax
-  _DWORD *v13; // r11
+  GUID *v13; // r11
   __int64 v14; // rdi
-  _DWORD *v15; // rcx
+  GUID *v15; // rcx
   __int64 v16; // rdi
 
   v3 = 0;
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *v5 = v6;

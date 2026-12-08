@@ -78,8 +78,8 @@ LABEL_10:
       {
         v7 = -2147024882;
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v11);
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v12);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v11);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v12);
       if ( v7 >= 0 && *((_BYTE *)this + 72) )
       {
         return (unsigned int)CAppletAndTaskEnum::_FilterAndSortAppletsAndTasks(this);

@@ -73,8 +73,8 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
   int v49; // [rsp+88h] [rbp-59h] BYREF
   int v50; // [rsp+8Ch] [rbp-55h] BYREF
   int v51[2]; // [rsp+90h] [rbp-51h] BYREF
-  GUID *v52; // [rsp+98h] [rbp-49h] BYREF
-  GUID *v53; // [rsp+A0h] [rbp-41h] BYREF
+  const wchar_t *v52; // [rsp+98h] [rbp-49h] BYREF
+  const wchar_t *v53; // [rsp+A0h] [rbp-41h] BYREF
   const wchar_t *v54; // [rsp+A8h] [rbp-39h] BYREF
   void *v55; // [rsp+B0h] [rbp-31h] BYREF
   void *v56; // [rsp+B8h] [rbp-29h] BYREF
@@ -148,8 +148,8 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
         v25 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
         if ( *v25 > 4u && tlgKeywordOn((__int64)v25, 32LL) )
         {
-          v52 = (GUID *)a3;
-          v53 = &v57;
+          v52 = a3;
+          v53 = (const wchar_t *)&v57;
           v49 = *((_DWORD *)a5 + 2);
           v50 = *((_DWORD *)a5 + 1);
           v46[0] = a5[1];
@@ -163,7 +163,7 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
             byte_1801B8754,
             v27,
             v28,
-            (const wchar_t **)&v52,
+            &v52,
             (__int64)&v47,
             (__int64)v44,
             (__int64 *)v51,
@@ -181,7 +181,7 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
         if ( *v29 > 4u && tlgKeywordOn((__int64)v29, 32LL) )
         {
           v45 = *(_WORD *)(a4 + 68);
-          v52 = (GUID *)(a4 + 12);
+          v52 = (const wchar_t *)(a4 + 12);
           v44[0] = *(_BYTE *)a4;
           v47 = Pid[0];
           *(_QWORD *)v51 = a3;
@@ -215,7 +215,7 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
           v35 = (_DWORD *)*((_QWORD *)v34 + 1);
           if ( *v35 > 4u && tlgKeywordOn(*((_QWORD *)v34 + 1), 32LL) )
           {
-            v52 = &v57;
+            v52 = (const wchar_t *)&v57;
             v47 = *((_DWORD *)a5 + 2);
             v50 = *((_DWORD *)a5 + 1);
             v45 = a5[1];
@@ -224,13 +224,13 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
             v54 = (const wchar_t *)(a4 + 12);
             v44[0] = *(_BYTE *)a4;
             v49 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)Pid + 40LL))(*(_QWORD *)Pid);
-            v53 = (GUID *)a3;
+            v53 = a3;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByRef<16>,_tlgWrapperByVal<2>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>>(
               (__int64)v35,
               byte_1801B86A9,
               v36,
               v37,
-              (const wchar_t **)&v53,
+              &v53,
               (__int64)&v49,
               (__int64)v44,
               (__int64 *)&v54,
@@ -249,7 +249,7 @@ __int64 __fastcall PolicyConfigSetDeviceSpatialSettings(
           if ( *v39 > 4u && tlgKeywordOn(*((_QWORD *)v38 + 1), 32LL) )
           {
             v45 = *(_WORD *)(a4 + 68);
-            v52 = (GUID *)(a4 + 12);
+            v52 = (const wchar_t *)(a4 + 12);
             v44[0] = *(_BYTE *)a4;
             v47 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)Pid + 40LL))(*(_QWORD *)Pid);
             *(_QWORD *)v51 = a3;

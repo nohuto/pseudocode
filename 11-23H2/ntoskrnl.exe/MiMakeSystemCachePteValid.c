@@ -19,7 +19,7 @@
 void __fastcall MiMakeSystemCachePteValid(__int64 a1, unsigned __int64 a2, unsigned __int64 a3, char a4)
 {
   unsigned __int64 ValidPte; // rbx
-  __int64 v6; // rsi
+  unsigned __int64 v6; // rsi
   __int64 v9; // rdi
   int v10; // r12d
   __int64 v11; // r13
@@ -35,7 +35,7 @@ void __fastcall MiMakeSystemCachePteValid(__int64 a1, unsigned __int64 a2, unsig
   __int64 v21; // rdi
   _QWORD *v22; // rbx
   unsigned __int64 v23; // rax
-  ULONG_PTR v24; // rcx
+  struct _KTHREAD *v24; // rcx
   unsigned __int64 v25; // [rsp+88h] [rbp+10h] BYREF
   unsigned __int8 v26; // [rsp+90h] [rbp+18h]
 
@@ -55,11 +55,11 @@ void __fastcall MiMakeSystemCachePteValid(__int64 a1, unsigned __int64 a2, unsig
   v25 = v14;
   if ( (v15 & 1) != 0 )
   {
-    v24 = 48 * v6 - 0x220000000000LL;
+    v24 = (struct _KTHREAD *)(48 * v6 - 0x220000000000LL);
     v18 = 0LL;
     v19 = 0LL;
     MiLockAndDecrementShareCount(v24, 0);
-    MiLockAndDecrementShareCount(v11, 0);
+    MiLockAndDecrementShareCount((struct _KTHREAD *)v11, 0);
   }
   else
   {

@@ -89,7 +89,7 @@ __int64 __fastcall EnumCommonTasks(struct IUnknown *a1, void **ppv)
                                 v6,
                                 &GUID_869447da_9f84_4e2a_b92d_00642dc8a911,
                                 ppv);
-    DPA_DestroyCallback((HDPA)v4, DPA_ReleaseCB<IUnknown>, 0LL);
+    DPA_DestroyCallback((HDPA)v4, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IUnknown>, 0LL);
   }
   else
   {

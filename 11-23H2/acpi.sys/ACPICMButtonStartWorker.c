@@ -91,7 +91,7 @@ void __fastcall ACPICMButtonStartWorker(__int64 a1)
       v10 = KeAcquireSpinLockRaiseToDpc(&AcpiPowerLock);
       v11.SystemState = *(_SYSTEM_POWER_STATE *)(v7 + 536);
       KeReleaseSpinLock(&AcpiPowerLock, v10);
-      PoRequestPowerIrp(v1, 0, v11, ACPIInternalWaitWakeLoop, 0LL, 0LL);
+      PoRequestPowerIrp(v1, 0, v11, (PREQUEST_POWER_COMPLETE)ACPIInternalWaitWakeLoop, 0LL, 0LL);
     }
     if ( (*(_DWORD *)(v7 + 8) & 0x2000LL) != 0 )
     {

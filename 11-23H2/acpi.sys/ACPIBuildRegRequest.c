@@ -10,16 +10,16 @@
  *     WPP_RECORDER_SF_qdqss
  */
 
-__int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcall *a3)(__int64, __int64, _QWORD))
+__int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, _IRP *a2, void (__fastcall *a3)(__int64, __int64, _QWORD))
 {
   __int64 DeviceExtension; // rax
   __int64 v6; // r8
   __int64 v7; // rsi
-  int v8; // r14d
+  unsigned int LowPart; // r14d
   const char *v9; // rcx
   const char *v10; // rdx
   __int64 v11; // rax
-  int v12; // edi
+  int Status; // edi
   KIRQL v14; // al
   int v15; // edx
   KIRQL v16; // di
@@ -28,7 +28,7 @@ __int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcal
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
   LOBYTE(v6) = 0;
   v7 = DeviceExtension;
-  v8 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 24LL);
+  LowPart = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   v9 = (const char *)&qword_1C00622D0;
   v10 = (const char *)&qword_1C00622D0;
   if ( DeviceExtension )
@@ -52,27 +52,27 @@ __int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcal
       0xAu,
       0x56u,
       &WPP_a0f908b75b693eaadb9088735086d97e_Traceguids,
-      a2,
-      v8 - 1,
+      (char)a2,
+      LowPart - 1,
       v6,
       v9,
       v10);
   }
-  if ( *(_BYTE *)(a2 + 65) )
+  if ( a2->PendingReturned )
   {
-    *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
-  v12 = *(_DWORD *)(a2 + 48);
-  if ( v12 >= 0 )
+  Status = a2->IoStatus.Status;
+  if ( Status >= 0 )
   {
     v14 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
     v15 = 21;
     v16 = v14;
-    if ( v8 != 1 )
+    if ( LowPart != 1 )
     {
       v15 = 37;
     }
-    v17 = ACPIBuildRunMethodRequest(v7, a3, a2, 1195725407, v15, 1);
+    v17 = ACPIBuildRunMethodRequest(v7, a3, (__int64)a2, 1195725407, v15, 1);
     KeReleaseSpinLock(&AcpiDeviceTreeLock, v16);
     if ( v17 == 259 )
     {
@@ -84,8 +84,8 @@ __int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcal
   {
     if ( a3 )
     {
-      a3(v7, a2, (unsigned int)v12);
+      a3(v7, (__int64)a2, (unsigned int)Status);
     }
-    return (unsigned int)v12;
+    return (unsigned int)Status;
   }
 }

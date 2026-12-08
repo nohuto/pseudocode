@@ -53,7 +53,7 @@ LABEL_7:
     a2->IoStatus.Information = 8LL;
     goto LABEL_7;
   }
-  v8 = RaBuildQueryPhysicalTopologyBufferForMiniport(*(void **)(a1 + 8), (__int64)a2, &P, &v13);
+  v8 = RaBuildQueryPhysicalTopologyBufferForMiniport(*(void **)(a1 + 8), a2, &P, &v13);
   v9 = P;
   v7 = v8;
   if ( v8 >= 0 )

@@ -38,10 +38,10 @@
 __int64 __fastcall KeyboardHosting::TextUIController::ShowView(
         KeyboardHosting::TextUIController *this,
         struct KeyboardHosting::TextUIViewInfo *a2,
-        struct tagRECT *a3,
+        const struct tagRECT *a3,
         const struct KeyboardHosting::TextUIViewOptions *a4)
 {
-  struct tagRECT *v5; // rdi
+  const struct tagRECT *v5; // rdi
   bool v8; // r14
   bool v9; // zf
   char v10; // al
@@ -82,7 +82,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::ShowView(
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
   v5 = a3;
-  v41 = a3;
+  v41 = (struct tagRECT *)a3;
   v8 = 0;
   if ( !*((_DWORD *)a4 + 1) || (v9 = !KeyboardHosting::_anonymous_namespace_::IsAnimationEnabled(), v10 = 1, v9) )
   {

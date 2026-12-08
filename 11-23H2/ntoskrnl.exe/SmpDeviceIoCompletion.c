@@ -60,7 +60,7 @@ __int64 __fastcall SmpDeviceIoCompletion(struct _DEVICE_OBJECT *a1, struct _IRP 
   }
   else
   {
-    SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(v5, (__int64)a3, 1);
+    SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(v5, (struct _IO_STATUS_BLOCK *)a3, 1);
     v8 = (_EX_RUNDOWN_REF *)SmKmStoreRefFromStoreIndex(*(_QWORD *)(v5 + 6728), *(_DWORD *)(v5 + 6016) & 0x3FF);
     ExReleaseRundownProtection_0(v8 + 1);
   }

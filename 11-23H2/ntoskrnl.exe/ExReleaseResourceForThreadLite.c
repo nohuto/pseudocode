@@ -143,7 +143,7 @@ LABEL_18:
     v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&v38);
     if ( v13 )
     {
-      KxWaitForLockOwnerShip((__int64)&v38, v13);
+      KxWaitForLockOwnerShip(&v38, v13);
     }
   }
   v14 = KeGetCurrentThread();
@@ -163,7 +163,7 @@ LABEL_18:
     {
       v16 = *(unsigned __int8 *)(v4 + 1120);
     }
-    v18 = ExpFindCurrentThread((__int64)Resource, v4, &v38, 0, 0, v16);
+    v18 = ExpFindCurrentThread(Resource, v4, &v38, 0, 0, v16);
     if ( !v18 )
     {
       KeBugCheckEx(0xE3u, (ULONG_PTR)Resource, v4, (ULONG_PTR)Resource->OwnerTable, 2uLL);
@@ -174,7 +174,7 @@ LABEL_18:
     {
       ExpFreeOwnerEntry((__int64)v18, (__int64)v18);
       ContentionCount = Resource->ContentionCount;
-      ExpPrepareToWakeResourceShared((__int64)Resource, (__int64 *)&v37, &v40, &v39);
+      ExpPrepareToWakeResourceShared(Resource, (__int64 *)&v37, &v40, &v39);
       if ( !Resource->NumberOfExclusiveWaiters && !Resource->NumberOfSharedWaiters )
       {
         Resource->Flag &= 0xF9u;
@@ -187,7 +187,7 @@ LABEL_18:
         Resource->OwnerEntry.OwnerThread = v40;
         Resource->OwnerEntry.TableSize = v31 | 8;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&v38);
+      KxReleaseQueuedSpinLock(&v38);
       OldIrql = v38.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -216,7 +216,7 @@ LABEL_18:
       ContentionCount = Resource->ContentionCount;
       v21 = 65618;
       v22 = v19 >> 3;
-      KxReleaseQueuedSpinLock((signed __int64)&v38);
+      KxReleaseQueuedSpinLock(&v38);
       v23 = v38.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

@@ -22,7 +22,7 @@ __int64 __fastcall ForegroundStagingWindow::RuntimeClassInitialize(ForegroundSta
   v10.cbSize = 80;
   memset_0(&v10.style, 0, 0x4CuLL);
   v10.lpfnWndProc = (WNDPROC)CWRLImpWndProc<ForegroundStagingWindow>::s_WndProcBase;
-  v10.hInstance = &_ImageBase;
+  v10.hInstance = (HINSTANCE)&_ImageBase;
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v10.cbWndExtra = 8;
   v10.hCursor = CursorW;

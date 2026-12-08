@@ -27,7 +27,7 @@ __int64 __fastcall CDefaultUILangugageCache::GetCachedDefaultUILanguage(
   if ( qword_1804E1210[0] && *(_WORD *)qword_1804E1210[0] )
   {
     return (unsigned int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                           (__int64 *)qword_1804E1210,
+                           (RTL_SRWLOCK *)qword_1804E1210,
                            a2);
   }
   AcquireSRWLockExclusive(&s_defaultUILanguageCache);
@@ -73,7 +73,7 @@ LABEL_12:
             Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                       qword_1804E1210,
                       (__int64)v4,
-                      0xFFFFFFFFFFFFFFFFuLL);
+                      (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
           }
           goto LABEL_15;
         }
@@ -92,7 +92,7 @@ LABEL_16:
   if ( Error >= 0 )
   {
     return (unsigned int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                           (__int64 *)qword_1804E1210,
+                           (RTL_SRWLOCK *)qword_1804E1210,
                            a2);
   }
   return (unsigned int)Error;

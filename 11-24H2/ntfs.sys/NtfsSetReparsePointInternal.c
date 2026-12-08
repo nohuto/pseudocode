@@ -126,7 +126,7 @@ __int64 __fastcall NtfsSetReparsePointInternal(
   unsigned int v86; // [rsp+94h] [rbp-C4h] BYREF
   int *v87; // [rsp+98h] [rbp-C0h] BYREF
   __int64 v88; // [rsp+A0h] [rbp-B8h]
-  ULONGLONG v89; // [rsp+A8h] [rbp-B0h] BYREF
+  CLFS_LSN v89; // [rsp+A8h] [rbp-B0h] BYREF
   __int64 v90[12]; // [rsp+B0h] [rbp-A8h] BYREF
   _IO_STATUS_BLOCK IoStatus; // [rsp+110h] [rbp-48h] BYREF
   char v92; // [rsp+168h] [rbp+10h]
@@ -232,7 +232,7 @@ LABEL_95:
         }
         if ( *(_QWORD *)(v14 + 80) )
         {
-          v76 = TxfSetupTransactionContextFromCcb(a1, *(_QWORD *)(v14 + 112), 1, 0, 0LL);
+          v76 = TxfSetupTransactionContextFromCcb(a1, *(PFILE_OBJECT *)(v14 + 112), 1, 0, 0LL);
           if ( v76 < 0 )
           {
             goto LABEL_217;
@@ -303,7 +303,7 @@ LABEL_14:
         Feature_JunctionRedirectionTrust__private_ReportDeviceUsage();
         if ( ReparseTag == -1610612733 || ReparseTag == -1610612724 )
         {
-          LOBYTE(v42) = NtfsEffectiveMode(a2);
+          LOBYTE(v42) = NtfsEffectiveMode((_IRP *)a2);
           v76 = IoComputeRedirectionTrustLevel((unsigned int)(ReparseTag != -1610612733) + 1, v42, 0LL, (__int64)&v83);
           if ( v76 < 0 )
           {
@@ -607,17 +607,17 @@ LABEL_40:
                       v31 = a4;
                       if ( *(_QWORD *)(a4 + 80) )
                       {
-                        v89 = 0LL;
-                        v89 = TxfWriteAttributeLogRecord(
-                                a1,
-                                (_QWORD *)v11,
-                                192,
-                                &NtfsEmptyString.Length,
-                                ReparseBuffer,
-                                BufferLength,
-                                1,
-                                1,
-                                17);
+                        v89.Internal = 0LL;
+                        v89.Internal = TxfWriteAttributeLogRecord(
+                                         a1,
+                                         (_QWORD *)v11,
+                                         192,
+                                         &NtfsEmptyString.Length,
+                                         ReparseBuffer,
+                                         BufferLength,
+                                         1,
+                                         1,
+                                         17);
                         TxfInsertReparseIsoEntry(
                           a1,
                           *(_QWORD *)(v11 + 96),
@@ -844,9 +844,10 @@ LABEL_59:
           goto LABEL_258;
         }
         v68 = (_SECURITY_SUBJECT_CONTEXT *)(v67 + 32);
-        v69 = NtfsEffectiveMode(a2);
+        v69 = NtfsEffectiveMode((_IRP *)a2);
         if ( NtfsPrivilegeCheck(35, v68, v69)
-          || (dword_1400999B8 & 0x20000000) != 0 && (v70 = NtfsEffectiveMode(a2), !RtlIsSandboxedToken(v68, v70)) )
+          || (dword_1400999B8 & 0x20000000) != 0
+          && (v70 = NtfsEffectiveMode((_IRP *)a2), !RtlIsSandboxedToken(v68, v70)) )
         {
           v14 = a4;
 LABEL_258:

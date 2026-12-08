@@ -37,7 +37,7 @@ __int64 __fastcall IppGetForwardInjectionParameters(
   volatile signed __int32 *CompartmentById; // rax
   volatile signed __int32 *InterfaceByIndex; // rax
   __int64 AnySubInterfaceOnInterface; // rax
-  unsigned int *v25; // rbx
+  _LIST_ENTRY *v25; // rbx
   unsigned int ScopeId; // eax
   int v27; // ecx
   __int64 NeighborFromPath; // rax
@@ -127,9 +127,9 @@ LABEL_22:
     *a10 = 129;
     goto LABEL_34;
   }
-  v25 = (unsigned int *)*((_QWORD *)v16 + 6);
+  v25 = (_LIST_ENTRY *)*((_QWORD *)v16 + 6);
   ScopeId = IppGetScopeId(v25, (__int64)v21);
-  v10 = IppRouteToDestination(*((_QWORD *)v16 + 5), v21, ScopeId, v25, 0LL, (__int64 *)v16 + 8);
+  v10 = IppRouteToDestination(*((_QWORD *)v16 + 5), v21, ScopeId, (unsigned int *)v25, 0LL, (__int64 *)v16 + 8);
   if ( v10 < 0 )
   {
     v27 = 7;

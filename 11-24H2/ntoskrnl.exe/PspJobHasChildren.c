@@ -8,12 +8,12 @@
  *     <none>
  */
 
-char __fastcall PspJobHasChildren(__int64 a1)
+char __fastcall PspJobHasChildren(PEJOB a1)
 {
   char v1; // dl
 
   v1 = 0;
-  if ( *(_DWORD *)(a1 + 212) || *(_QWORD *)(a1 + 1288) != a1 + 1288 )
+  if ( a1->TotalProcesses || a1->ChildJobListHead.Flink != &a1->ChildJobListHead )
   {
     return 1;
   }

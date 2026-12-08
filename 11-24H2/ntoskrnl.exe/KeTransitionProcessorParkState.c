@@ -63,7 +63,7 @@ void __fastcall KeTransitionProcessorParkState(struct _KPRCB *a1, int a2)
   }
   SpinLock = &SchedulerSubNode->ParkLock;
   ExAcquireSpinLockExclusiveAtDpcLevel(&SchedulerSubNode->ParkLock);
-  KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 1, (unsigned __int64 *)&v15);
+  KiAcquirePrcbLocksForIsolationUnit(a1, 1, (unsigned __int64 *)&v15);
   if ( v6 != 3 )
   {
     if ( v6 )
@@ -109,7 +109,7 @@ LABEL_27:
     SchedulerSubNode->SoftParkRequestSet |= GroupSetMember;
     goto LABEL_7;
   }
-  KiDisarmForceParkDutyCyclingIfNecessary((__int64)a1, 1);
+  KiDisarmForceParkDutyCyclingIfNecessary(a1, 1);
   v14 = ~GroupSetMember;
   SchedulerSubNode->ForceParkRequestSet &= ~GroupSetMember;
   if ( !a2 )
@@ -171,7 +171,7 @@ LABEL_29:
     }
   }
   v10 = 1;
-  KiUnparkCurrentProcessor((__int64)a1, (__int64)SchedulerSubNode, &v15, v6, a2);
+  KiUnparkCurrentProcessor(a1, (__int64)SchedulerSubNode, &v15, v6, a2);
 LABEL_30:
   v11 = 0;
 LABEL_13:
@@ -188,11 +188,11 @@ LABEL_13:
     _InterlockedIncrement64(&KiForceParkingSequence);
     KiUpdateSystemAvailableCpuState();
     KxAcquireSpinLock(&KiCpuPartitionAssignmentLock);
-    KiNotifyAvailableCpusChangeCpuPartition((__int64)a1->CpuPartition);
+    KiNotifyAvailableCpusChangeCpuPartition(a1->CpuPartition);
     KxReleaseSpinLock((volatile signed __int64 *)&KiCpuPartitionAssignmentLock);
   }
   if ( !v9 && !v10 && (WORD2(xmmword_140FC7B10) & 0x2000) != 0 )
   {
-    EtwTraceParkTransition((__int64)a1, a2, v6);
+    EtwTraceParkTransition(a1, a2, v6);
   }
 }

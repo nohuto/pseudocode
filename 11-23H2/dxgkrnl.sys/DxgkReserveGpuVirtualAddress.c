@@ -31,7 +31,7 @@ __int64 __fastcall DxgkReserveGpuVirtualAddress(ULONG64 a1, __int64 a2, __int64 
   __int64 v5; // rdx
   __int64 v6; // rcx
   struct DXGPROCESS *Current; // r12
-  D3DDDI_RESERVEGPUVIRTUALADDRESS *v8; // rdi
+  struct D3DDDI_RESERVEGPUVIRTUALADDRESS *v8; // rdi
   D3DDDI_RESERVEGPUVIRTUALADDRESS *v9; // rax
   struct DXGPAGINGQUEUE *v10; // r14
   struct DXGADAPTER *v11; // rsi
@@ -64,7 +64,7 @@ __int64 __fastcall DxgkReserveGpuVirtualAddress(ULONG64 a1, __int64 a2, __int64 
   struct DXGPAGINGQUEUE *v39; // [rsp+88h] [rbp-160h] BYREF
   struct DXGADAPTER *v40; // [rsp+90h] [rbp-158h] BYREF
   DXGADAPTER *v41; // [rsp+98h] [rbp-150h] BYREF
-  D3DDDI_RESERVEGPUVIRTUALADDRESS *v42; // [rsp+A8h] [rbp-140h]
+  ULONG64 v42; // [rsp+A8h] [rbp-140h]
   ULONG64 v43; // [rsp+B0h] [rbp-138h]
   struct DXGPROCESS *v44; // [rsp+B8h] [rbp-130h]
   D3DDDI_RESERVEGPUVIRTUALADDRESS v45; // [rsp+E0h] [rbp-108h] BYREF
@@ -122,7 +122,7 @@ LABEL_65:
   if ( v4 )
   {
     v8 = &v45;
-    v42 = &v45;
+    v42 = (ULONG64)&v45;
     v9 = (D3DDDI_RESERVEGPUVIRTUALADDRESS *)a1;
     if ( a1 >= MmUserProbeAddress )
     {
@@ -132,8 +132,8 @@ LABEL_65:
   }
   else
   {
-    v8 = (D3DDDI_RESERVEGPUVIRTUALADDRESS *)a1;
-    v42 = (D3DDDI_RESERVEGPUVIRTUALADDRESS *)a1;
+    v8 = (struct D3DDDI_RESERVEGPUVIRTUALADDRESS *)a1;
+    v42 = a1;
   }
   if ( v8->ReservationType > D3DDDIGPUVIRTUALADDRESS_RESERVE_ZERO )
   {
@@ -265,7 +265,7 @@ LABEL_57:
         v23 = (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0;
         goto LABEL_65;
       }
-      v14 = (*(__int64 (__fastcall **)(_QWORD, struct DXGPROCESS *, __int64, D3DDDI_RESERVEGPUVIRTUALADDRESS *))(*(_QWORD *)(*((_QWORD *)v13 + 95) + 8LL) + 784LL))(
+      v14 = (*(__int64 (__fastcall **)(_QWORD, struct DXGPROCESS *, __int64, struct D3DDDI_RESERVEGPUVIRTUALADDRESS *))(*(_QWORD *)(*((_QWORD *)v13 + 95) + 8LL) + 784LL))(
               *((_QWORD *)v13 + 96),
               Current,
               v12,

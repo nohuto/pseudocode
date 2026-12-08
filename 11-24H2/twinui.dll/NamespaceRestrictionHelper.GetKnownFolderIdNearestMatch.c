@@ -43,7 +43,7 @@ __int64 __fastcall NamespaceRestrictionHelper::GetKnownFolderIdNearestMatch(
   {
     *(_QWORD *)v16 = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v16);
-    Related = GetRelatedItem<IIdentityName>((__int64)a2, v8, v9);
+    Related = GetRelatedItem<IIdentityName>(a2, v8, v9);
     v7 = Related;
     if ( Related >= 0 )
     {

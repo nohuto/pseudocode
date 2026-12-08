@@ -171,7 +171,7 @@ __int64 __fastcall PspSetQuotaLimits(ULONG_PTR a1, __int64 a2, int a3, char a4)
           {
             if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140D0C4D0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)&qword_140D0C4D0);
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140D0C4D0);
             }
             KeAbPostRelease((ULONG_PTR)&qword_140D0C4D0);
           }
@@ -198,7 +198,7 @@ __int64 __fastcall PspSetQuotaLimits(ULONG_PTR a1, __int64 a2, int a3, char a4)
         {
           if ( v13 == 1 )
           {
-            SePrivilegedServiceAuditAlarm(L"$&", (__int64 *)&SubjectContext, (unsigned int *)&v29, SBYTE5(v30));
+            SePrivilegedServiceAuditAlarm(L"$&", &SubjectContext, (unsigned int *)&v29, SBYTE5(v30));
           }
           SeReleaseSubjectContext(&SubjectContext);
         }

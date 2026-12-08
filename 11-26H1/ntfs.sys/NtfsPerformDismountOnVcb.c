@@ -50,7 +50,7 @@ void __fastcall NtfsPerformDismountOnVcb(unsigned int *Context1, __int64 a2, cha
   __int64 v11; // rdx
   __int64 v12; // rdx
   __int64 v13; // r13
-  _QWORD *v14; // rax
+  __int64 v14; // rax
   _QWORD *v15; // r14
   _QWORD *v16; // r13
   __int64 v17; // rdx
@@ -171,7 +171,7 @@ void __fastcall NtfsPerformDismountOnVcb(unsigned int *Context1, __int64 a2, cha
     IoUnregisterPlugPlayNotification(v10);
     *(_QWORD *)(a2 + 7992) = 0LL;
   }
-  NtfsFspCloseInternal(0, a2, 1, 0, 0);
+  NtfsFspCloseInternal(0LL, a2, 1, 0, 0);
   NtfsCommitCurrentTransaction((__int64)Context1);
   if ( a4 )
   {
@@ -187,7 +187,7 @@ void __fastcall NtfsPerformDismountOnVcb(unsigned int *Context1, __int64 a2, cha
   *(_BYTE *)(a2 + 5521) = 1;
   if ( !Context1[6] && (*v9 & 0x10001000) == 0x10001000 && (*v9 & 0x8000000) == 0 )
   {
-    NtfsCheckpointVolume(Context1, 0, 5, NtfsLarge0.QuadPart);
+    NtfsCheckpointVolume(Context1, a2, 1, 1, 0, 5, NtfsLarge0.QuadPart);
   }
   NtOfsCloseIndexSafe((__int64)Context1, (__int64 *)(a2 + 160));
   NtOfsCloseIndexSafe((__int64)Context1, (__int64 *)(a2 + 152));
@@ -274,12 +274,12 @@ LABEL_137:
     FsRtlReleaseHeaderMutex((__int64)v93, (__int64)v98);
   }
   KeAcquireGuardedMutex((PKGUARDED_MUTEX)(a2 + 576));
-  v14 = (_QWORD *)(a2 + 1960);
+  v14 = a2 + 1960;
   v15 = *(_QWORD **)(a2 + 1960);
   while ( 1 )
   {
     v16 = v15;
-    if ( v15 == v14 )
+    if ( v15 == (_QWORD *)v14 )
     {
       break;
     }
@@ -306,7 +306,7 @@ LABEL_137:
         *((_QWORD *)Context1 + 14) = 0LL;
       }
     }
-    v14 = (_QWORD *)(a2 + 1960);
+    v14 = a2 + 1960;
   }
   ClearFlagInterlocked(v94, 0x80000);
   KeReleaseGuardedMutex((PKGUARDED_MUTEX)(a2 + 576));
@@ -343,7 +343,7 @@ LABEL_137:
     v20 = v19;
     v95 = v19;
     ExAcquirePushLockSharedEx((PULONG_PTR)(a2 + 656), 0);
-    NextFcbTableEntry = NtfsGetNextFcbTableEntry(a2, (unsigned __int64 *)&IoStatus);
+    NextFcbTableEntry = NtfsGetNextFcbTableEntry(a2, &IoStatus);
     v19 = NextFcbTableEntry;
     v86 = NextFcbTableEntry;
     if ( NextFcbTableEntry )
@@ -653,7 +653,7 @@ LABEL_49:
   }
   while ( v19 );
   *(_QWORD *)(a2 + 32) = 0LL;
-  NtfsFspCloseInternal(0, a2, 1, 0, 0);
+  NtfsFspCloseInternal(0LL, a2, 1, 0, 0);
   v23 = *(unsigned int *)(a2 + 4904);
   if ( *(_DWORD *)(a2 + 260) == (_DWORD)v23 && *(_QWORD *)(a2 + 216) && (*(_DWORD *)(a2 + 572) & 8) == 0 )
   {
@@ -698,7 +698,7 @@ LABEL_49:
     {
       v59 = 0;
     }
-    if ( v59 && (!Context1 || (Context1[4] & 0x100000LL) == 0) )
+    if ( v59 && (!Context1 || (Context1[4] & 0x100000) == 0) )
     {
       v90 = 0LL;
       v61 = *(_QWORD *)(a2 + 248);
@@ -715,7 +715,7 @@ LABEL_49:
           *((_QWORD *)&v90 + 1) = v61 + 32;
         }
       }
-      if ( (!Context1 || (Context1[4] & 0x100000LL) == 0)
+      if ( (!Context1 || (Context1[4] & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x4000000) != 0 )
       {
         v63 = *(unsigned __int16 *)(a2 + 7856) >> 1;
@@ -748,7 +748,7 @@ LABEL_49:
       }
     }
     NtfsFillVcbVolumeGuid((__int64)Context1);
-    NtfsRepairGetVolumeId((__int64)Context1, a2, 0, (__int64)&UnicodeString, &v82);
+    NtfsRepairGetVolumeId((__int64)Context1, a2, 0, &UnicodeString, &v82);
     if ( PsLookupProcessByProcessId(*((HANDLE *)Context1 + 64), &Process) >= 0 )
     {
       ProcessImageFileName = (const char *)PsGetProcessImageFileName((__int64)Process);

@@ -200,7 +200,7 @@ LABEL_39:
   {
     v21 = *(_QWORD *)(v10 + 176);
     v22 = *(_QWORD *)(v10 + 96);
-    v23 = NtfsEffectiveMode((__int64)a2);
+    v23 = NtfsEffectiveMode(a2);
     if ( !NtfsCheckValidSystemFileAccess(v22, v21, v23, &v53) )
     {
       if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
@@ -251,7 +251,7 @@ LABEL_39:
       *(_QWORD *)(v10 + 120) = v7;
     }
   }
-  v30 = NtfsHandlePagingFile(a1, (__int64)a2, *(_QWORD *)(v10 + 96));
+  v30 = NtfsHandlePagingFile(a1, a2, *(_QWORD *)(v10 + 96));
   v55 = v30;
   if ( v30 >= 0 )
   {
@@ -305,7 +305,7 @@ LABEL_57:
                 0,
                 0LL,
                 0LL,
-                (_OWORD *)(v36 + 656));
+                (UNICODE_STRING *)(v36 + 656));
             }
           }
           if ( !v50 )
@@ -387,7 +387,7 @@ LABEL_57:
             {
               v44 = 0LL;
             }
-            NtfsEncryptionCreateCallback(a1, (__int64)v41, *(_QWORD *)(v10 + 104), *(_QWORD *)(v10 + 112), v44, v10, 0);
+            NtfsEncryptionCreateCallback(a1, v41, *(_QWORD *)(v10 + 104), *(_QWORD *)(v10 + 112), v44, v10, 0);
             if ( v42 )
             {
               NtfsReleaseFcbEx(a1, *(_QWORD *)(v11 + 184), 0);

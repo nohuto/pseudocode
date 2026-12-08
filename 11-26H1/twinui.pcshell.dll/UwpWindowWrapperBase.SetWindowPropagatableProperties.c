@@ -33,7 +33,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetWindowPropagatableProperties(
     if ( *((_QWORD *)this + 14) )
     {
       v4 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v8,
+                         (struct tagRECT *)v8,
                          (__int64)this - 16,
                          (__int64)&v11);
       v5 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_6054a4b6f872076a3e05612aa9944cd9___(v4);

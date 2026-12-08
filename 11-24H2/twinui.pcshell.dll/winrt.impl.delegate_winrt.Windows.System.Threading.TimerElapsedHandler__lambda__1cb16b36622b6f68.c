@@ -34,7 +34,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::Time
       TouchEdgeGripperHost::StopDismissTimer((__int64)v1, v2);
       HIDWORD(v1[3].Ptr) = 0;
       v4 = 0LL;
-      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)&v1[6], &v4);
+      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(v1 + 6, &v4);
       if ( v4 )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v4);

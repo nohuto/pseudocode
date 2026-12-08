@@ -30,7 +30,7 @@ __int64 __fastcall IppParseAncillaryDataForSourceAndInterface(
   _LIST_ENTRY **v10; // r13
   int LocalUnspecifiedAddress; // esi
   _QWORD *v12; // rax
-  unsigned __int64 v13; // rax
+  __int64 v13; // rax
   unsigned __int64 v14; // rcx
   int v15; // r10d
   unsigned __int64 v16; // r9
@@ -46,7 +46,7 @@ __int64 __fastcall IppParseAncillaryDataForSourceAndInterface(
   __int64 v26; // r9
   PRTL_DYNAMIC_HASH_TABLE_ENTRY PathFromPrimitiveIds; // rax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v28; // r8
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY *v29; // rax
+  _QWORD *v29; // rax
   _LIST_ENTRY *Flink; // rcx
   KSPIN_LOCK *Interface; // rax
   IN6_ADDR *v33; // r15
@@ -189,7 +189,7 @@ LABEL_54:
         && (!*(_QWORD *)v21 || *(_LIST_ENTRY **)v21 == PathFromPrimitiveIds->Linkage.Flink) )
       {
         *(_QWORD *)&v21[4] = v35;
-        v29 = (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)a9;
+        v29 = a9;
         v21[2] = v19;
         *v29 = v28;
         if ( !v23 && (_BYTE)a8 )

@@ -27,7 +27,7 @@ void __fastcall TxfSynchronize(__int64 a1, char a2)
   __int64 v16; // r9
   __int64 v17; // rax
   __int64 v18; // rcx
-  __int64 v19; // [rsp+80h] [rbp+18h] BYREF
+  CLFS_WRITE_ENTRY v19; // [rsp+80h] [rbp+18h] BYREF
 
   v4 = 0;
   v5 = a2;
@@ -36,7 +36,7 @@ void __fastcall TxfSynchronize(__int64 a1, char a2)
     v6 = 0LL;
     v7 = 0;
     v8 = 0;
-    v19 = 0LL;
+    v19.Buffer = 0LL;
     v9 = 0;
     if ( !v5 )
     {
@@ -101,7 +101,7 @@ void __fastcall TxfSynchronize(__int64 a1, char a2)
           v9 = 1;
 LABEL_39:
           v6 = *(_QWORD *)(*(_QWORD *)(v11 + 64) + 24LL);
-          v19 = v6;
+          v19.Buffer = (PVOID)v6;
           ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(v6 + 24) + 80LL), 1u);
           ++*(_DWORD *)(v6 + 4);
           ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(v6 + 24) + 80LL));

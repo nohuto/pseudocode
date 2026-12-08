@@ -42,7 +42,7 @@ __int64 __fastcall MulAlphaBlend(
   struct Gre::Base::SESSION_GLOBALS *v20; // rax
   __int64 v22; // rbx
   __int64 v23; // r8
-  CLIPOBJ *v24; // r9
+  void *v24; // r9
   SURFOBJ *v25; // rdx
   struct _DISPSURF *v26; // rcx
   __int64 v27; // r10
@@ -167,7 +167,7 @@ __int64 __fastcall MulAlphaBlend(
         goto LABEL_57;
       }
       v23 = *(_QWORD *)v75;
-      v24 = (CLIPOBJ *)a4;
+      v24 = a4;
       v25 = psoSrc;
       v26 = v74;
       v27 = *(_QWORD *)v75 - 24LL;

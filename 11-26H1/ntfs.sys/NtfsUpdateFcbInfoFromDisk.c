@@ -129,7 +129,7 @@ __int64 __fastcall NtfsUpdateFcbInfoFromDisk(__int64 a1, char a2, char a3, __int
   __int64 v83; // [rsp+C0h] [rbp-E8h]
   __int16 v84; // [rsp+D0h] [rbp-D8h]
   __int16 v85; // [rsp+D4h] [rbp-D4h]
-  void *v86; // [rsp+D8h] [rbp-D0h] BYREF
+  PVOID v86; // [rsp+D8h] [rbp-D0h] BYREF
   _DWORD *v87; // [rsp+E0h] [rbp-C8h] BYREF
   __int64 v88; // [rsp+E8h] [rbp-C0h] BYREF
   __int128 v89; // [rsp+F0h] [rbp-B8h]
@@ -171,7 +171,7 @@ __int64 __fastcall NtfsUpdateFcbInfoFromDisk(__int64 a1, char a2, char a3, __int
   v91 = v98;
   v92 = *(_QWORD *)(a4 + 176);
   v12 = (__int64 *)(a4 + 8);
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78) )
+  if ( !NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, (_DWORD *)(a4 + 8), 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78) )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 1) != 0 )
@@ -263,7 +263,7 @@ LABEL_247:
   }
   else
   {
-    v26 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+    v26 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 48LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
   }
   for ( i = v26; ; i = v32 )
   {
@@ -298,7 +298,7 @@ LABEL_247:
     }
     else
     {
-      v32 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+      v32 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
     }
   }
   if ( !v10 && *(_DWORD *)(a4 + 8) >= 0x10u && (a3 & 2) == 0 )
@@ -348,7 +348,7 @@ LABEL_247:
       }
       if ( *(_DWORD *)v30 == 80 )
       {
-        NtfsMapAttributeValue(a1, a4, &v86, &a5, &Bcb, &v78);
+        NtfsMapAttributeValue(a1, a4, &v86, &a5, &Bcb, (LARGE_INTEGER)&v78);
         NtfsSetFcbSecurityFromDescriptor(a1, a4, v86, a5, 0, 0);
         if ( v79[0] )
         {
@@ -372,7 +372,7 @@ LABEL_81:
       }
       else
       {
-        v37 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+        v37 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
       }
       i = v37;
       v30 = v78;
@@ -493,7 +493,7 @@ LABEL_57:
     }
     else
     {
-      v43 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+      v43 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
     }
     i = v43;
     v30 = v78;
@@ -533,7 +533,7 @@ LABEL_57:
     }
     else
     {
-      v45 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+      v45 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
     }
     i = v45;
     v30 = v78;
@@ -580,12 +580,12 @@ LABEL_135:
     }
     else
     {
-      v48 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+      v48 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
     }
     i = v48;
     v29 = 33023LL;
   }
-  NtfsMapAttributeValue(a1, a4, &v87, v77, &Bcb, &v78);
+  NtfsMapAttributeValue(a1, a4, (PVOID *)&v87, v77, &Bcb, (LARGE_INTEGER)&v78);
   if ( v77[0] > 0x4000 )
   {
     NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x2A00030772LL, v29, (_DWORD *)(a4 + 8), a4, 0);
@@ -664,7 +664,7 @@ LABEL_156:
     }
     else
     {
-      v54 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+      v54 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
     }
     i = v54;
     v30 = v78;
@@ -776,7 +776,7 @@ LABEL_156:
     }
     else
     {
-      v61 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+      v61 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
     }
     i = v61;
   }
@@ -807,7 +807,7 @@ LABEL_156:
       }
       else
       {
-        v63 = NtfsLookupInFileRecord(a1, a4, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
+        v63 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a4, 0LL, 0LL, 0LL, 0LL, 0, 0LL, 0, (__int64)&v78);
       }
       i = v63;
       v55 = v78;

@@ -81,7 +81,7 @@ void __fastcall lambda_258225dc8149c13e7939fe27cb58df84_::operator()(__int64 a1)
         else if ( !RegisterWaitForSingleObject(
                      (PHANDLE)v7 + 14,
                      *((HANDLE *)v7 + 13),
-                     AtmosCheck::StaticClientAtmosCheckEventFired,
+                     (WAITORTIMERCALLBACK)AtmosCheck::StaticClientAtmosCheckEventFired,
                      v7,
                      0xFFFFFFFF,
                      0x18u) )

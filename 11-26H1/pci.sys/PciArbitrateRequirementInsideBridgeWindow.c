@@ -15,7 +15,7 @@ bool __fastcall PciArbitrateRequirementInsideBridgeWindow(
         _IO_RESOURCE_DESCRIPTOR *a3,
         unsigned int a4)
 {
-  char v5; // si
+  bool v5; // si
   __int64 v6; // r8
   unsigned __int8 Type; // al
   unsigned __int16 Flags; // ax
@@ -82,15 +82,15 @@ LABEL_31:
     }
   }
   if ( a3->Type == 1
-    && PciRequirementInsideWindow((_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(*(_QWORD *)(a1 + 176) + 696LL), (__int64)a3) )
+    && PciRequirementInsideWindow((_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(*(_QWORD *)(a1 + 176) + 696LL), a3) )
   {
     v5 = 1;
   }
   v14 = a3->Type;
   if ( v14 != 3 && v14 != 7
-    || !PciRequirementInsideWindow((_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(*(_QWORD *)(a1 + 176) + 656LL), (__int64)a3)
+    || !PciRequirementInsideWindow((_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(*(_QWORD *)(a1 + 176) + 656LL), a3)
     && ((a3->Flags & 4) == 0
-     || !PciRequirementInsideWindow((_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(*(_QWORD *)(a1 + 176) + 676LL), (__int64)a3)) )
+     || !PciRequirementInsideWindow((_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(*(_QWORD *)(a1 + 176) + 676LL), a3)) )
   {
     if ( v5 )
     {

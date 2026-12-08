@@ -40,7 +40,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
   _BYTE v17[72]; // [rsp+40h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
   HSTRING v19; // [rsp+98h] [rbp+10h] BYREF
-  SystemSettings::Personalization::BackgroundChooseBackground *v20; // [rsp+A0h] [rbp+18h] BYREF
+  RTL_SRWLOCK v20; // [rsp+A0h] [rbp+18h] BYREF
   const WCHAR *v21; // [rsp+A8h] [rbp+20h] BYREF
 
   v19 = a2;
@@ -97,16 +97,16 @@ LABEL_5:
   }
   catch ( ... )
   {
-    LODWORD(v20) = wil::details::in1diag3::Return_CaughtException(
-                     retaddr,
-                     (void *)0x1DC,
-                     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\background.cpp",
-                     v11);
+    LODWORD(v20.Ptr) = wil::details::in1diag3::Return_CaughtException(
+                         retaddr,
+                         (void *)0x1DC,
+                         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\background.cpp",
+                         v11);
     WindowsDeleteString(string);
-    return (unsigned int)v20;
+    return LODWORD(v20.Ptr);
   }
-  v20 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v20);
+  v20.Ptr = this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v20);
   v14 = lambda_c20e158b26d3c3a551794308215b36f2_::_lambda_c20e158b26d3c3a551794308215b36f2_(
           (__int64)v17,
           (__int64)this,

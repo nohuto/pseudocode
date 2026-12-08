@@ -28,7 +28,7 @@ __int64 __fastcall ndisCallReceiveHandler(
       {
         if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
         {
-          PktMonClientNblLogNdis((__int64)&a1->PktMonEdgeLower, a4, a3, 1LL);
+          PktMonClientNblLogNdis(&a1->PktMonEdgeLower, a4, a3, 1LL);
         }
       }
     }

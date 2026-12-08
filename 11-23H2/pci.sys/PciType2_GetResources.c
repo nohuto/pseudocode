@@ -45,7 +45,7 @@ __int64 __fastcall PciType2_GetResources(__int64 a1, char *a2)
   }
   PciReadDeviceConfig(a1, (unsigned __int8 *)&v25[4], 0x10u, 4u);
   PciReadDeviceConfig(a1, (unsigned __int8 *)&v25[7], 0x1Cu, 0x20u);
-  v5 = PciResourceFromBar(v25[4], 0, a1 + 680, (__int64)(a2 + 120));
+  v5 = PciResourceFromBar(v25[4], 0, (_IO_RESOURCE_DESCRIPTOR *)(a1 + 680), (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a2 + 6);
   if ( v5 >= 0 )
   {
     v6 = v25[10];

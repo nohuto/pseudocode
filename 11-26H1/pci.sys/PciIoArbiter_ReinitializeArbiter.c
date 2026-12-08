@@ -26,7 +26,7 @@ __int64 __fastcall PciIoArbiter_ReinitializeArbiter(
   {
     return 3221225485LL;
   }
-  result = PciBridgeProcessStartResources(v8, a3, a2, v11);
+  result = PciBridgeProcessStartResources(v8, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a3, a2, v11);
   if ( (int)result >= 0 )
   {
     RtlFreeRangeList(a4);

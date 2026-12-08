@@ -22,7 +22,7 @@ __int64 __fastcall CServerAudioSessionControl::OnChannelVolumeChanged(
         struct _GUID *a6)
 {
   int MediaEvent; // edi
-  _UNKNOWN **v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   _RTL_CRITICAL_SECTION *v11; // r14
   __int64 v12; // rax
   unsigned int v13; // r13d
@@ -38,22 +38,18 @@ __int64 __fastcall CServerAudioSessionControl::OnChannelVolumeChanged(
   int v24; // [rsp+20h] [rbp-38h]
 
   MediaEvent = 0;
-  v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+  v10 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x24u,
-        (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids,
-        0LL);
-      v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, 0LL);
+      v10 = WPP_GLOBAL_Control;
     }
-    if ( v10 != &WPP_GLOBAL_Control && (*((_BYTE *)v10 + 28) & 0x40) != 0 && *((_BYTE *)v10 + 25) >= 4u )
+    if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 0x40) != 0 && v10->Level >= 4u )
     {
       v24 = a3;
-      WPP_SF_Sdd((__int64)v10[2], 0x25u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, 0LL, v24, a5);
+      WPP_SF_Sdd(v10->Logger, 0x25u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, 0LL, v24, a5);
     }
   }
   v11 = (_RTL_CRITICAL_SECTION *)((char *)this + 32);
@@ -87,13 +83,13 @@ __int64 __fastcall CServerAudioSessionControl::OnChannelVolumeChanged(
         v21 = v20 - (_QWORD)a4;
         do
         {
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             LODWORD(v23) = v19;
             WPP_SF_Sdg(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x26u,
               (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids,
               0LL,
@@ -108,13 +104,13 @@ __int64 __fastcall CServerAudioSessionControl::OnChannelVolumeChanged(
         v11 = (_RTL_CRITICAL_SECTION *)((char *)this + 32);
       }
       StringCbCopyW((char *)(v15 + 72), v13, *(char **)(*((_QWORD *)this + 9) + 656LL));
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         LODWORD(v23) = *((_DWORD *)this + 20);
         WPP_SF_qD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x27u,
           (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids,
           v15,

@@ -18,7 +18,11 @@ __int64 __fastcall CDragVisual::ApplicationChanged(_QWORD *a1, __int64 a2, __int
 
   v10 = a1[4];
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v10);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v9, &v10, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v9,
+    &v10,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
   v7 = a1[5];
   if ( v7 )

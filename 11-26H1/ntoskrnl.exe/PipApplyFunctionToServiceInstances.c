@@ -29,14 +29,14 @@ int __fastcall PipApplyFunctionToServiceInstances(
   int result; // eax
   int RegistryValue; // edi
   int v9; // ebx
-  _DWORD *Pool2; // rsi
+  unsigned int *Pool2; // rsi
   ULONG i; // r14d
   NTSTATUS v12; // eax
   unsigned int v13; // edx
   _WORD *v14; // rcx
   int v15; // ebx
   PVOID P; // [rsp+40h] [rbp-20h] BYREF
-  __int128 v17; // [rsp+48h] [rbp-18h] BYREF
+  UNICODE_STRING v17; // [rsp+48h] [rbp-18h] BYREF
   HANDLE Handle; // [rsp+90h] [rbp+30h] BYREF
   ULONG ResultLength; // [rsp+A0h] [rbp+40h] BYREF
   int v20; // [rsp+A8h] [rbp+48h] BYREF
@@ -73,7 +73,7 @@ int __fastcall PipApplyFunctionToServiceInstances(
     goto LABEL_22;
   }
   Handle = 0LL;
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x200uLL, '  pP');
+  Pool2 = (unsigned int *)ExAllocatePool2(POOL_FLAG_PAGED, 0x200uLL, '  pP');
   if ( !Pool2 )
   {
     RegistryValue = -1073741670;
@@ -88,20 +88,20 @@ int __fastcall PipApplyFunctionToServiceInstances(
     }
     if ( Pool2[1] == 1 )
     {
-      LOWORD(v17) = 0;
+      v17.Length = 0;
       v13 = Pool2[3];
-      v14 = (_WORD *)((char *)Pool2 + (unsigned int)Pool2[2]);
+      v14 = (_WORD *)((char *)Pool2 + Pool2[2]);
       v20 = 0;
       PnpRegSzToString(v14, v13, &v20);
-      LOWORD(v17) = v20;
-      WORD1(v17) = *((_WORD *)Pool2 + 6);
-      *((_QWORD *)&v17 + 1) = (char *)Pool2 + (unsigned int)Pool2[2];
+      v17.Length = v20;
+      v17.MaximumLength = *((_WORD *)Pool2 + 6);
+      v17.Buffer = (wchar_t *)((char *)Pool2 + Pool2[2]);
       if ( (_WORD)v20 )
       {
-        if ( (int)PnpUnicodeStringToWstr(&a7, 0LL, (unsigned __int16 *)&v17) >= 0 )
+        if ( (int)PnpUnicodeStringToWstr(&a7, 0LL, &v17.Length) >= 0 )
         {
           RegistryValue = CmOpenDeviceRegKey(*(_QWORD **)&PiPnpRtlCtx, a7, 16, 0, 983103, 0, (__int64)&Handle, 0LL);
-          PnpUnicodeStringToWstrFree(a7, (__int64)&v17);
+          PnpUnicodeStringToWstrFree(a7, &v17);
           if ( RegistryValue >= 0 )
           {
             v15 = PipAddDevicesToBootDriverWorker((__int64)Handle, (__int64)&v17);

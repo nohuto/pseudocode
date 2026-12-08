@@ -67,7 +67,7 @@ __int64 __fastcall MiHandleForkTransitionPte(__int64 *a1, __int64 *a2)
   __int64 v30; // rdi
   unsigned int v31; // ebx
   __int64 result; // rax
-  __int64 v33; // r13
+  _MMSUPPORT_FULL *v33; // r13
   __int64 v34; // r15
   __int64 v35; // rbx
   unsigned int v36; // edi
@@ -307,7 +307,7 @@ __int64 __fastcall MiHandleForkTransitionPte(__int64 *a1, __int64 *a2)
                 goto LABEL_42;
               }
             }
-            v33 = v48 + 1024;
+            v33 = (_MMSUPPORT_FULL *)(v48 + 1024);
             v54 = (unsigned __int8)BYTE2(*(_DWORD *)(v14 + 32)) >> 6;
             if ( *a2 != -1 )
             {
@@ -366,7 +366,7 @@ LABEL_106:
               goto LABEL_65;
             }
             _InterlockedAnd64((volatile signed __int64 *)(v14 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-            MiInitializePageColorBase(v33, 3, v18, (__int64)&v52);
+            MiInitializePageColorBase((__int64)v33, 3, v18, (__int64)&v52);
             v38 = _InterlockedExchangeAdd((volatile signed __int32 *)v52, 1u);
             v39 = DWORD2(v52) ^ (unsigned __int8)(BYTE8(v52) ^ (v38
                                                               % dword_140E2DD40[(*((_QWORD *)&v52 + 1) >> 16) & 3LL]));

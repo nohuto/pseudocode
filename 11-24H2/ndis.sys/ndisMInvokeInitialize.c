@@ -37,7 +37,7 @@ __int64 __fastcall ndisMInvokeInitialize(struct _NDIS_MINIPORT_BLOCK *a1, struct
   v5 = DriverHandle->MiniportDriverCharacteristics.InitializeHandlerEx(a1, DriverHandle->MiniportDriverContext, a2);
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
   AzTelemetryWriteMiniportInitialize(a1, v5, (const struct KStopwatch *)PerformanceFrequency);
-  NdisTraceLoggingDeviceInitialized((__int64)a1, (__int64)PerformanceFrequency, v5 != 0 ? 0xB : 0, v5);
+  NdisTraceLoggingDeviceInitialized(a1, (__int64)PerformanceFrequency, v5 != 0 ? 0xB : 0, v5);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     *(_DWORD *)v7 = v5;

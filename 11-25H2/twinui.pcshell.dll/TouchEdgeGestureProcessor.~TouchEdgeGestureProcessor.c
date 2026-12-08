@@ -34,7 +34,7 @@ void __fastcall TouchEdgeGestureProcessor::~TouchEdgeGestureProcessor(
   {
     TouchEdgeGestureProcessor::UpdateTouchEdgeGestureRegistration((__int64)this, 0, v5, v6);
     v9 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 13, &v9);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 13, &v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((TouchEdgeGestureProcessor *)((char *)this + 112));

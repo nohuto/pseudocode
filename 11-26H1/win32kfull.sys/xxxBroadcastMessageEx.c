@@ -60,7 +60,7 @@ __int64 __fastcall xxxBroadcastMessageEx(
   __int64 v26; // rdx
   __int64 v27; // rcx
   int v28; // edi
-  __int64 v29; // rax
+  unsigned __int64 v29; // rax
   int v30; // ebx
   struct tagQMSG *v31; // rax
   ULONG_PTR *CurrentThreadWin32Thread; // rax
@@ -85,7 +85,7 @@ __int64 __fastcall xxxBroadcastMessageEx(
   __int64 v52; // rax
   char v53; // al
   char v54; // r12
-  __int64 v55; // rdi
+  _SLIST_HEADER *v55; // rdi
   __int64 v56; // rdx
   __int64 v57; // rcx
   __int64 v58; // rax
@@ -93,13 +93,13 @@ __int64 __fastcall xxxBroadcastMessageEx(
   __int64 v60; // rcx
   unsigned int v61; // ecx
   unsigned int v62; // eax
-  __int64 v63; // rdi
+  _SLIST_HEADER *v63; // rdi
   unsigned int v64; // ebx
   __int64 v65; // rdx
   __int64 v66; // rcx
   __int64 v67; // rax
   unsigned int ThreadId; // eax
-  __int64 v69; // rdi
+  _SLIST_HEADER *v69; // rdi
   unsigned int v70; // ebx
   __int64 v71; // rdx
   __int64 v72; // rcx
@@ -210,7 +210,16 @@ LABEL_4:
                           switch ( a5 )
                           {
                             case 0u:
-                              xxxSendTransformableMessageTimeout((struct tagWND *)v25, a2, 0, 0, 0LL, a7, 1);
+                              xxxSendTransformableMessageTimeout(
+                                (_SLIST_HEADER **)v25,
+                                a2,
+                                v9,
+                                (void **)a4,
+                                0,
+                                0,
+                                0LL,
+                                a7,
+                                1);
                               goto LABEL_33;
                             case 1u:
                               v28 = a7;
@@ -282,11 +291,13 @@ LABEL_32:
 LABEL_26:
                               v28 = a7;
                               v29 = xxxSendTransformableMessageTimeout(
-                                      (struct tagWND *)v25,
+                                      (_SLIST_HEADER **)v25,
                                       a2,
+                                      v9,
+                                      (void **)a4,
                                       *(_DWORD *)a6,
                                       *((_DWORD *)a6 + 1),
-                                      *((_QWORD *)a6 + 1),
+                                      *((unsigned __int64 **)a6 + 1),
                                       a7,
                                       1);
                               v27 = 0LL;
@@ -300,7 +311,16 @@ LABEL_26:
                               if ( *(_QWORD *)(v60 + 456) == v85
                                 && (_InterlockedCompareExchange((volatile signed __int32 *)(v60 + 520), 0, 0) & 8) == 0 )
                               {
-                                xxxSendTransformableMessageTimeout((struct tagWND *)v25, a2, 0, 0, 0LL, 1, 1);
+                                xxxSendTransformableMessageTimeout(
+                                  (_SLIST_HEADER **)v25,
+                                  a2,
+                                  v9,
+                                  (void **)a4,
+                                  0,
+                                  0,
+                                  0LL,
+                                  1,
+                                  1);
                                 goto LABEL_33;
                               }
                               v28 = a7;
@@ -391,7 +411,7 @@ LABEL_33:
                             if ( v40 || v41 )
                             {
                               ThreadId = (unsigned int)PsGetThreadId(**(PETHREAD **)(v25 + 16));
-                              v69 = *(_QWORD *)v25;
+                              v69 = *(_SLIST_HEADER **)v25;
                               v70 = ThreadId;
                               v73 = W32GetUserSessionState(v72, v71);
                               LODWORD(v81) = v70;
@@ -433,7 +453,7 @@ LABEL_33:
                           if ( v45 || v46 )
                           {
                             v62 = (unsigned int)PsGetThreadId(**(PETHREAD **)(v25 + 16));
-                            v63 = *(_QWORD *)v25;
+                            v63 = *(_SLIST_HEADER **)v25;
                             v64 = v62;
                             v67 = W32GetUserSessionState(v66, v65);
                             LODWORD(v81) = v64;
@@ -474,7 +494,7 @@ LABEL_84:
                         if ( v53 || v54 )
                         {
                           PsGetThreadId(**(PETHREAD **)(v25 + 16));
-                          v55 = *(_QWORD *)v25;
+                          v55 = *(_SLIST_HEADER **)v25;
                           v58 = W32GetUserSessionState(v57, v56);
                           v59 = "WM_DISPLAYCHANGE";
                           HIDWORD(v81) = HIDWORD(v55);

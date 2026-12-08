@@ -49,7 +49,7 @@ char __fastcall CcQuickLazyWriteScanForVolume(_QWORD *a1)
   *a1 = v2 + 1544;
   *v7 = a1;
   *(_QWORD *)(v2 + 1552) = a1;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

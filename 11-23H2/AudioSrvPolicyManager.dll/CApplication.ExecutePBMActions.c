@@ -122,9 +122,9 @@ LABEL_55:
       CApplication::RecalculateVolume(a1, 3u);
       goto LABEL_54;
     }
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v16 = SoundLevelToString(a3);
       WPP_SF_SS(
@@ -152,11 +152,11 @@ LABEL_45:
       EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 224));
       v29 = a1 + 224;
       *(_DWORD *)(a1 + 272) = 1;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x14u, &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids);
       }
       v28[0] = -4400000LL;
       (*(void (__fastcall **)(struct CAudioThreadPool *, _QWORD, _QWORD *, _QWORD, _DWORD))(*(_QWORD *)ThreadPool + 24LL))(

@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=1
 LRESULT __fastcall EdgeUiHint::WndProc(EdgeUiHint *this, UINT Msg, HDC a3, LPARAM lParam)
 {
-  __int64 v8; // rdi
+  LRESULT v8; // rdi
   char v9; // si
   HFONT GlyphFont; // rbx
   char v11; // r8

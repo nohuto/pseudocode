@@ -14,7 +14,7 @@ void __fastcall TtmiLogSessionPowerStateChange(char a1)
   int ProcessSessionId; // eax
   char v3; // [rsp+30h] [rbp-68h] BYREF
   int v4; // [rsp+34h] [rbp-64h] BYREF
-  _BYTE v5[32]; // [rsp+40h] [rbp-58h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v5[2]; // [rsp+40h] [rbp-58h] BYREF
   int *v6; // [rsp+60h] [rbp-38h]
   int v7; // [rsp+68h] [rbp-30h]
   int v8; // [rsp+6Ch] [rbp-2Ch]
@@ -35,7 +35,7 @@ void __fastcall TtmiLogSessionPowerStateChange(char a1)
       v3 = a1;
       v9 = &v3;
       v10 = 1;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140D53918, &byte_14003414F, 0LL, 0LL, 4, v5);
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140D53918, (unsigned __int8 *)byte_14003414F, 0LL, 0LL, 4u, v5);
     }
   }
 }

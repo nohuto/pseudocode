@@ -25,7 +25,7 @@ __int64 __fastcall MiDeleteSubsectionPages(__int64 *BugCheckParameter2, int a2)
   __int64 v9[2]; // [rsp+30h] [rbp-48h] BYREF
   __int128 v10; // [rsp+40h] [rbp-38h]
   __int64 v11; // [rsp+50h] [rbp-28h]
-  unsigned int v12; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+80h] [rbp+8h] BYREF
 
   v2 = *BugCheckParameter2;
   v11 = 0LL;
@@ -51,7 +51,7 @@ __int64 __fastcall MiDeleteSubsectionPages(__int64 *BugCheckParameter2, int a2)
     v6 = 0LL;
     v7 = ExAcquireSpinLockExclusive(v5);
     MiDecrementSubsectionViewCount((ULONG_PTR)BugCheckParameter2, 0);
-    v12 = 0;
+    v12.Value = 0;
     while ( *((_DWORD *)BugCheckParameter2 + 26) )
     {
       if ( v7 == 17 )

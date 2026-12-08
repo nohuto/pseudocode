@@ -13,7 +13,7 @@ void __fastcall WlLockGetDelayLockSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   int v4; // ebx
   __int64 v5; // rcx
   HKEY v6; // rcx
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   LSTATUS v8; // eax
   DWORD cbData; // [rsp+30h] [rbp-258h] BYREF
   DWORD Type; // [rsp+34h] [rbp-254h] BYREF
@@ -55,11 +55,11 @@ LABEL_3:
     goto LABEL_6;
   }
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids, v8);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids, v8);
 LABEL_6:
     v7 = WPP_GLOBAL_Control;
   }
@@ -68,9 +68,9 @@ LABEL_6:
     RegCloseKey(phkResult);
     v7 = WPP_GLOBAL_Control;
   }
-  if ( v7 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 1) != 0 && *((_BYTE *)v7 + 25) >= 4u )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 1) != 0 && v7->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)v7 + 2), 0xBu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids, v4);
+    WPP_SF_d(v7->Logger, 0xBu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids, v4);
   }
   *a2 = v4;
 }

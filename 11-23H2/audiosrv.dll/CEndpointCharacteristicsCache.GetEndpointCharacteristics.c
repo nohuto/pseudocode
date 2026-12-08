@@ -85,7 +85,7 @@ __int64 __fastcall CEndpointCharacteristicsCache::GetEndpointCharacteristics(
   unsigned __int64 v55; // [rsp+40h] [rbp-88h] BYREF
   int v56; // [rsp+48h] [rbp-80h]
   PSRWLOCK SRWLock[2]; // [rsp+50h] [rbp-78h] BYREF
-  _WORD *v58; // [rsp+60h] [rbp-68h] BYREF
+  unsigned __int16 *v58; // [rsp+60h] [rbp-68h] BYREF
   struct CEndpointCharacteristics **v59; // [rsp+68h] [rbp-60h]
   RTL_SRWLOCK *v60; // [rsp+70h] [rbp-58h]
   PROPVARIANT pvar; // [rsp+78h] [rbp-50h] BYREF
@@ -461,7 +461,7 @@ LABEL_14:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1411,
-                           (unsigned int)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
+                           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
                            v16);
   }
   return result;

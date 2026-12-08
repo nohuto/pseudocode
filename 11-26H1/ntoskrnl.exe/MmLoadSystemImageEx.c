@@ -61,7 +61,7 @@ __int64 __fastcall MmLoadSystemImageEx(
 {
   __int64 *v7; // r12
   _QWORD *v8; // r13
-  signed __int32 v10; // r15d
+  int v10; // r15d
   _EJOB *v14; // r8
   __int64 v15; // r9
   _EJOB *v16; // rax
@@ -74,7 +74,7 @@ __int64 __fastcall MmLoadSystemImageEx(
   __int64 v23; // r13
   _QWORD *v24; // r12
   int v25; // edi
-  _QWORD *v26; // rdx
+  struct _LIST_ENTRY *v26; // rdx
   int v27; // eax
   PVOID v28; // rcx
   PIMAGE_NT_HEADERS v29; // r11
@@ -85,7 +85,7 @@ __int64 __fastcall MmLoadSystemImageEx(
   __int64 v34; // rdx
   _QWORD *v35; // rdi
   __int64 v36; // rax
-  PVOID *v37; // rcx
+  _QWORD *v37; // rcx
   char v38; // [rsp+38h] [rbp-51h]
   PVOID BaseOfImage; // [rsp+40h] [rbp-49h] BYREF
   __int64 v40; // [rsp+48h] [rbp-41h] BYREF
@@ -171,7 +171,7 @@ LABEL_15:
       goto LABEL_13;
     }
     MiCheckPurgeAndUpMapCount((__int64)v24);
-    v26 = BaseOfImage;
+    v26 = (struct _LIST_ENTRY *)BaseOfImage;
     *(_DWORD *)(BaseLoaderPortion + 184) |= 0x40000u;
     MiUpdateDriverLoadInProgress((__int64)v21, v26, v25 << 12, 1);
     v27 = MiControlAreaRequiresCharge((__int64)v24, 2LL);
@@ -209,7 +209,7 @@ LABEL_15:
       }
       if ( (MiFlags & 0x20000) != 0 && (v10 & 0x40000000) == 0 )
       {
-        active = MiValidateStrongCodeDriverImage((__int64)v29);
+        active = MiValidateStrongCodeDriverImage(v29);
         if ( active < 0 )
         {
           *(UNICODE_STRING *)(v21 + 88) = v43;
@@ -225,7 +225,7 @@ LABEL_15:
         goto LABEL_13;
       }
       v31 = v40;
-      MiUpdateDriverLoadInProgress(v40, v21, v10, 2);
+      MiUpdateDriverLoadInProgress(v40, (struct _LIST_ENTRY *)v21, v10, 2);
       ExFreePoolWithTag(v21, 0);
       v21 = (char *)v31;
       v32 = MiGetBaseLoaderPortion(v31);
@@ -322,7 +322,7 @@ LABEL_15:
       if ( (v10 & 8) == 0 )
       {
 LABEL_65:
-        v37 = (PVOID *)a7;
+        v37 = a7;
         *(_DWORD *)(v32 + 184) &= ~0x100u;
         active = 0;
         *a6 = v31;

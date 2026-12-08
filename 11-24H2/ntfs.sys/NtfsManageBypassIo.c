@@ -55,7 +55,7 @@ LABEL_33:
     {
       if ( CurrentStackLocation->Parameters.Read.Length >= 0x160 )
       {
-        v8 = NtfsBypassIoEnableAndQuery((__int64)a1, (__int64)a2, 1);
+        v8 = NtfsBypassIoEnableAndQuery((__int64)a1, a2, 1);
         if ( (v8 & 0x80000000) == 0 && NtfsTelemetryGuard(0x1000u) )
         {
           NtfsTelemetryBypassIoEnable((__int64)a1, (__int64)a2);
@@ -78,7 +78,7 @@ LABEL_33:
           case 3u:
             if ( CurrentStackLocation->Parameters.Read.Length >= 0x160 )
             {
-              Info = NtfsBypassIoEnableAndQuery((__int64)a1, (__int64)a2, 0);
+              Info = NtfsBypassIoEnableAndQuery((__int64)a1, a2, 0);
               goto LABEL_9;
             }
             v8 = -1073741789;

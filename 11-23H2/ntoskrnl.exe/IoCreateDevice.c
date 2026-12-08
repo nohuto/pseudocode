@@ -143,7 +143,7 @@ NTSTATUS __stdcall IoCreateDevice(
     }
     Vpb = ObCreateObjectEx(
             0,
-            (_DWORD *)IoDeviceObjectType,
+            (POBJECT_TYPE)IoDeviceObjectType,
             (__int64)v34,
             0,
             (__int64)NewObject,
@@ -222,7 +222,7 @@ LABEL_16:
       AstLogDeviceCreated((char *)Object, v9, DeviceCharacteristics);
       ObfReferenceObject(DriverObject);
       *((_QWORD *)Object + 1) = DriverObject;
-      IopInsertRemoveDevice((__int64)DriverObject, (__int64)Object, 1);
+      IopInsertRemoveDevice(DriverObject, (__int64)Object, 1);
       if ( *((_QWORD *)Object + 7) )
       {
         PoVolumeDevice((__int64)Object);
@@ -269,7 +269,7 @@ LABEL_46:
     RtlInitUnicodeString(&DestinationString, pszDest);
     DeviceName = &DestinationString;
   }
-  Vpb = IopCreateVpb((__int64)Object);
+  Vpb = IopCreateVpb((PDEVICE_OBJECT)Object);
   if ( Vpb >= 0 )
   {
     KeInitializeEvent((PRKEVENT)((char *)Object + 280), SynchronizationEvent, 1u);

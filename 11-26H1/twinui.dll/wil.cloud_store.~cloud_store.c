@@ -9,6 +9,6 @@
 
 void __fastcall wil::cloud_store::~cloud_store(wil::cloud_store *this)
 {
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 24);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)this + 1);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)this);
 }

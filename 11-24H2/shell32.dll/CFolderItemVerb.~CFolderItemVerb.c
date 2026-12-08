@@ -14,5 +14,5 @@ void __fastcall CFolderItemVerb::~CFolderItemVerb(CFolderItemVerb *this)
   *((_QWORD *)this + 3) = &CFolderItemVerb::`vftable'{for `CImpIDispatch'};
   CFolderItemVerbs::Release(*((CFolderItemVerbs **)this + 9));
   *((_QWORD *)this + 3) = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall DecrementActivePinCount(__int64 a1)
+__int64 __fastcall DecrementActivePinCount(struct _KSPIN *a1)
 {
   __int64 v1; // rsi
   __int64 v2; // rbx
@@ -14,7 +14,7 @@ __int64 __fastcall DecrementActivePinCount(__int64 a1)
   ULONG v4; // r8d
   ULONG v5; // edx
 
-  v1 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 16LL);
+  v1 = *((_QWORD *)a1->Context + 2);
   v2 = *(_QWORD *)(v1 + 16);
   if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v2 + 716), 0xFFFFFFFF) == 1 )
   {

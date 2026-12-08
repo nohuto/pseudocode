@@ -36,7 +36,7 @@ __int64 __fastcall PspCreateSilo(__int64 a1)
     }
     v2 = P;
   }
-  PspLockJobExclusive(a1, (__int64)CurrentThread);
+  PspLockJobExclusive(a1, CurrentThread);
   if ( PspJobHasChildren(a1) )
   {
     v6 = -1073740529;
@@ -57,7 +57,7 @@ __int64 __fastcall PspCreateSilo(__int64 a1)
   {
     v6 = -1073741811;
   }
-  PspUnlockJob(a1, (__int64)CurrentThread);
+  PspUnlockJob(a1, CurrentThread);
   if ( v2 )
   {
     PspFreeStorage(v2);

@@ -15,13 +15,13 @@
 bool __fastcall PsTerminateMinimalProcess(ULONG_PTR BugCheckParameter1, int a2)
 {
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int64 *v3; // rsi
+  _EX_RUNDOWN_REF *v3; // rsi
   unsigned int v6; // ebp
   signed __int32 v7; // r14d
   bool result; // al
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int64 *)(BugCheckParameter1 + 1080);
+  v3 = (_EX_RUNDOWN_REF *)(BugCheckParameter1 + 1080);
   v6 = 8;
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(BugCheckParameter1 + 1080), 0);
@@ -35,7 +35,7 @@ bool __fastcall PsTerminateMinimalProcess(ULONG_PTR BugCheckParameter1, int a2)
   }
   _m_prefetchw((const void *)(BugCheckParameter1 + 1124));
   v7 = _InterlockedOr((volatile signed __int32 *)(BugCheckParameter1 + 1124), v6);
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

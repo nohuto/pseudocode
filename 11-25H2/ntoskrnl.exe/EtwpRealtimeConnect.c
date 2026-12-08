@@ -66,7 +66,7 @@ __int64 __fastcall EtwpRealtimeConnect(__int64 a1)
   unsigned __int64 v41; // [rsp+80h] [rbp-A8h]
   volatile void *v42; // [rsp+88h] [rbp-A0h]
   unsigned __int64 v43; // [rsp+90h] [rbp-98h]
-  __int64 v44; // [rsp+98h] [rbp-90h]
+  struct _ETW_SILODRIVERSTATE *v44; // [rsp+98h] [rbp-90h]
   volatile void *v45; // [rsp+A0h] [rbp-88h]
   __int64 v46; // [rsp+A8h] [rbp-80h] BYREF
   _DWORD v47[2]; // [rsp+B0h] [rbp-78h] BYREF
@@ -126,7 +126,7 @@ __int64 __fastcall EtwpRealtimeConnect(__int64 a1)
     v12 = 8LL;
   }
   ProbeForWrite(v4, v12, 4u);
-  v44 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+  v44 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
   v13 = EtwpAcquireLoggerContextByLoggerId(v44, v54, 1);
   v14 = v13;
   if ( !v13 )

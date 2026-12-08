@@ -32,7 +32,7 @@
 __int64 ToResetTimeout(void)
 {
   DWORD v0; // ebx
-  CUser *v1; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v1; // rcx
   DWORD LastError; // eax
 
   v0 = 0;
@@ -48,9 +48,9 @@ __int64 ToResetTimeout(void)
   {
     v1 = WPP_GLOBAL_Control;
 LABEL_4:
-    if ( v1 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v1 + 7) & 0x400) != 0 && *((_BYTE *)v1 + 25) >= 5u )
+    if ( v1 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v1->Flags[0] & 0x400) != 0 && v1->Level >= 5u )
     {
-      WPP_SF_(*((_QWORD *)v1 + 2), 0x12u, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids);
+      WPP_SF_(v1->Logger, 0x12u, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids);
     }
     phNewTimer = 0LL;
     goto LABEL_14;
@@ -58,15 +58,11 @@ LABEL_4:
   LastError = GetLastError();
   v0 = LastError;
   v1 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_L(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x11u,
-      (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids,
-      LastError);
+    WPP_SF_L(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, LastError);
     v1 = WPP_GLOBAL_Control;
   }
   if ( v0 == 997 )

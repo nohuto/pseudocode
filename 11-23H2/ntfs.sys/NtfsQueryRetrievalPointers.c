@@ -69,7 +69,7 @@ __int64 __fastcall NtfsQueryRetrievalPointers(__int64 a1, _IRP *a2)
   UserBuffer = a2->UserBuffer;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v27,
                        &v20,
                        (__int64)&v19,

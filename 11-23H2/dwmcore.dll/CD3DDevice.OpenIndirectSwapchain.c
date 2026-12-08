@@ -39,7 +39,11 @@ __int64 __fastcall CD3DDevice::OpenIndirectSwapchain(
     v16 = 716;
     goto LABEL_12;
   }
-  v10 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(a1 + 536) + 56LL))(*(_QWORD *)(a1 + 536), &v17);
+  v10 = (*(__int64 (__fastcall **)(_QWORD, __int64 *, __int64, __int64))(**(_QWORD **)(a1 + 536) + 56LL))(
+          *(_QWORD *)(a1 + 536),
+          &v17,
+          a3,
+          a4);
   v9 = v10;
   if ( v10 < 0 )
   {

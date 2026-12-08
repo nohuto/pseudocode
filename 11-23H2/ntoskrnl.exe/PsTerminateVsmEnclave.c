@@ -26,13 +26,12 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
   _QWORD *v8; // rcx
   __int64 v9; // rdx
   _QWORD *v10; // rax
-  __int64 v11; // rcx
   NTSTATUS result; // eax
-  __int64 v13; // [rsp+30h] [rbp-B8h] BYREF
-  _QWORD v14[14]; // [rsp+40h] [rbp-A8h] BYREF
+  __int64 v12; // [rsp+30h] [rbp-B8h] BYREF
+  _QWORD v13[14]; // [rsp+40h] [rbp-A8h] BYREF
 
   v2 = (signed __int64 *)(a1 + 48);
-  v13 = 0LL;
+  v12 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockSharedEx((PULONG_PTR)(a1 + 48), 0);
@@ -66,15 +65,14 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 112), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 112));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 112));
       }
       KeAbPostRelease(a1 + 112);
       if ( a2 >= 0 )
       {
-        memset(v14, 0, 0x68uLL);
-        v14[1] = *(_QWORD *)(a1 + 24);
-        LOBYTE(v11) = 2;
-        VslpEnterIumSecureMode(v11, 50LL, 0LL, v14);
+        memset(v13, 0, 0x68uLL);
+        v13[1] = *(_QWORD *)(a1 + 24);
+        VslpEnterIumSecureMode(2u, 50, 0, (ULONGLONG)v13);
       }
     }
   }
@@ -98,7 +96,7 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
              Executive,
              KeGetCurrentThread()->PreviousMode,
              0,
-             (PLARGE_INTEGER)((unsigned __int64)&v13 & -(__int64)((a2 & 5) != 0)));
+             (PLARGE_INTEGER)((unsigned __int64)&v12 & -(__int64)((a2 & 5) != 0)));
   if ( result == STATUS_TIMEOUT )
   {
     return (a2 & 4) != 0 ? -1073740527 : 259;

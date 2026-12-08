@@ -31,7 +31,7 @@ __int64 __fastcall CTetherVisual::Initialize(CBaseObject **this)
   __int64 (__fastcall *v11)(_QWORD, GUID *, __int64); // rdi
   __int64 v12; // rcx
   __int64 v13; // rax
-  struct CBitmapSource *v14; // rax
+  CBaseObject *v14; // rax
   CBaseObject *v15; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
   __int64 v18; // [rsp+48h] [rbp+28h] BYREF

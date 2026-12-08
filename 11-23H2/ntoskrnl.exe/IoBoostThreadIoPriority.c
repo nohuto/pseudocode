@@ -52,7 +52,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
   __int64 v20; // r12
   unsigned __int16 j; // di
   _QWORD *v22; // rsi
-  unsigned __int64 v23; // rdi
+  __int64 v23; // rdi
   __int64 v24; // rsi
   _EX_RUNDOWN_REF *v25; // r8
   signed __int64 v26; // rax
@@ -120,7 +120,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
             SchedulerAssist[5] &= v38;
             if ( v39 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -142,7 +142,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
         v42[5] &= v43;
         if ( v39 )
         {
-          KiRemoveSystemWorkPriorityKick(v41);
+          KiRemoveSystemWorkPriorityKick((__int64)v41);
         }
       }
     }
@@ -153,7 +153,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
   v10 = 8LL;
   do
   {
-    v11 = ExReferenceCallBackBlock((signed __int64 *)((char *)&IopUpdatePriorityCallbackRoutine + v9 * 8));
+    v11 = ExReferenceCallBackBlock(&IopUpdatePriorityCallbackRoutine[v9]);
     RunRef[v9] = v11;
     if ( v11 )
     {
@@ -205,7 +205,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
                   break;
                 }
               }
-              KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
+              KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160));
               if ( v51 == 1 && v53 != v18 )
               {
                 break;
@@ -279,7 +279,7 @@ LABEL_22:
       v47[5] &= v48;
       if ( v39 )
       {
-        KiRemoveSystemWorkPriorityKick(v46);
+        KiRemoveSystemWorkPriorityKick((__int64)v46);
       }
     }
   }
@@ -386,11 +386,11 @@ LABEL_29:
   v24 = 8LL;
   do
   {
-    v25 = RunRef[v23 / 8];
+    v25 = RunRef[v23];
     if ( v25 )
     {
-      _m_prefetchw((char *)&IopUpdatePriorityCallbackRoutine + v23);
-      v26 = *(_QWORD *)((char *)&IopUpdatePriorityCallbackRoutine + v23);
+      _m_prefetchw(&IopUpdatePriorityCallbackRoutine[v23]);
+      v26 = IopUpdatePriorityCallbackRoutine[v23];
       if ( ((unsigned __int64)v25 ^ v26) >= 0xF )
       {
 LABEL_92:
@@ -401,10 +401,7 @@ LABEL_92:
         while ( 1 )
         {
           v27 = v26;
-          v26 = _InterlockedCompareExchange64(
-                  (volatile signed __int64 *)((char *)&IopUpdatePriorityCallbackRoutine + v23),
-                  v26 + 1,
-                  v26);
+          v26 = _InterlockedCompareExchange64(&IopUpdatePriorityCallbackRoutine[v23], v26 + 1, v26);
           if ( v27 == v26 )
           {
             break;
@@ -416,7 +413,7 @@ LABEL_92:
         }
       }
     }
-    v23 += 8LL;
+    ++v23;
     --v24;
   }
   while ( v24 );

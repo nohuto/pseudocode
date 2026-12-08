@@ -27,15 +27,11 @@ DWORD __fastcall AbortBlockedThread(struct _WLSM_GLOBAL_CONTEXT *a1, HANDLE hHan
   result = WaitForSingleObject(hHandle, 0);
   if ( result == 258 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x50u,
-        (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
-        hHandle);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x50u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, hHandle);
     }
     do
     {

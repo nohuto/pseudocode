@@ -42,7 +42,7 @@ LONG __fastcall MiFinishResume(unsigned int a1)
   v7 = 0LL;
   _disable();
   AbEntrySummary = v6->AbEntrySummary;
-  if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v3, (__int64)v6)) != 0 )
+  if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v3, v6)) != 0 )
   {
     _BitScanForward(&v9, AbEntrySummary);
     v18 = v9;
@@ -88,7 +88,7 @@ LONG __fastcall MiFinishResume(unsigned int a1)
   MiIterateOverPartitions((void (__fastcall *)(__int64, __int64))MiMirrorPurgePartitionPages, a1);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C67448);
   v16 = CurrentThread->SpecialApcDisable++ == -1;

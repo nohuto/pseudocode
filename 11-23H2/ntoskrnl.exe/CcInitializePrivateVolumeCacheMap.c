@@ -98,7 +98,7 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
     v36 = v9;
     KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
     ++*(_DWORD *)(*(_QWORD *)(a2 + 40) + 4LL);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -253,7 +253,7 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
          &ObjectAttributes,
          *(HANDLE *)(v21 + 120),
          0LL,
-         CcQueueLazyWriteScanThreadForVolume,
+         (PKSTART_ROUTINE)CcQueueLazyWriteScanThreadForVolume,
          (PVOID)a2) < 0 )
   {
     goto LABEL_41;

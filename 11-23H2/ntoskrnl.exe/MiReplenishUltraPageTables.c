@@ -40,11 +40,11 @@ void __fastcall MiReplenishUltraPageTables(unsigned int a1)
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v22; // eax
   signed __int32 v23; // eax
-  _OWORD v24[3]; // [rsp+20h] [rbp-38h] BYREF
+  LIST_ENTRY v24[3]; // [rsp+20h] [rbp-38h] BYREF
 
   v1 = a1;
   v24[0] = 0LL;
-  MiInitializePageColorBase(0LL, a1 + 1, (__int64)v24);
+  MiInitializePageColorBase(0LL, a1 + 1, v24);
   v2 = *(_QWORD *)(qword_140C65B60 + 376 * v1 + 368);
   v3 = v2 + 520;
   if ( *(_QWORD *)(v2 + 536) >= 0x100uLL )
@@ -73,7 +73,7 @@ LABEL_16:
         SchedulerAssist[5] &= v18;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -96,12 +96,12 @@ LABEL_16:
         v10[5] &= v11;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(v9);
+          KiRemoveSystemWorkPriorityKick((__int64)v9);
         }
       }
     }
     __writecr8(v5);
-    if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, 1uLL, 0LL, 0) < 0 )
+    if ( (int)MiAcquireNonPagedResources(MiSystemPartition, 1uLL, 0LL, 0) < 0 )
     {
       return;
     }
@@ -114,7 +114,7 @@ LABEL_16:
     if ( *((_DWORD *)MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * ((48 * UltraPage) >> 4)) + 2) != (_DWORD)v1 )
     {
       MiReleaseFreshPage((__int64)v14);
-      MiReturnCommit((__int64)&MiSystemPartition, 1uLL);
+      MiReturnCommit((__int64)MiSystemPartition, 1uLL);
       v20 = KeGetCurrentPrcb();
       CachedResidentAvailable = (int)v20->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable != -1 )
@@ -171,7 +171,7 @@ LABEL_41:
       goto LABEL_16;
     }
   }
-  MiReturnCommit((__int64)&MiSystemPartition, 1uLL);
+  MiReturnCommit((__int64)MiSystemPartition, 1uLL);
   v20 = KeGetCurrentPrcb();
   CachedResidentAvailable = (int)v20->CachedResidentAvailable;
   if ( (_DWORD)CachedResidentAvailable == -1 )

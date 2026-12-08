@@ -101,7 +101,7 @@ LABEL_9:
             if ( (CurrentThread->MiscFlags & 0x100000) != 0 )
             {
               ContextEx = 0LL;
-              if ( (int)KeVerifyContextXStateCetU((__int64)CurrentThread, p_XState, &ContextEx) < 0
+              if ( (int)KeVerifyContextXStateCetU(CurrentThread, p_XState, &ContextEx) < 0
                 || (v28 = 0LL,
                     v29 = 0LL,
                     (int)KeVerifyContextRecord(

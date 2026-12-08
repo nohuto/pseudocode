@@ -49,7 +49,7 @@ void __fastcall MiProbeAndLockPages(__int64 a1, char a2, signed __int32 a3)
   LOBYTE(v16) = a2;
   v6 = MiProbeAndLockPrepare(
          (__int64)v17,
-         a1,
+         (PMDL)a1,
          *(_QWORD *)(a1 + 32) + *(unsigned int *)(a1 + 44),
          *(unsigned int *)(a1 + 40),
          v16,

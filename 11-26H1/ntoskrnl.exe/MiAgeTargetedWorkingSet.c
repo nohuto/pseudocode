@@ -56,7 +56,7 @@ void __fastcall MiAgeTargetedWorkingSet(__int64 a1, __int64 a2)
     PfLogForegroundProcess(a1);
   }
   v6 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(a1 + 174));
-  v7 = MiLockWorkingSetShared(a1);
+  v7 = MiLockWorkingSetShared((_KPROCESS *)a1);
   if ( v2 )
   {
     LOBYTE(v8) = v5;

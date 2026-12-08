@@ -40,7 +40,7 @@
 // Hidden C++ exception states: #wind=32
 void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost *this)
 {
-  _QWORD *v2; // rbx
+  struct IUnknown *v2; // rbx
   CWin32ApplicationView *v3; // r14
   _QWORD *v4; // rbx
   __int64 v5; // r8
@@ -71,7 +71,7 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
   _DWORD *v30; // rax
   __int64 v31; // r8
   __int64 *v32; // rax
-  __int64 (__fastcall *v33)(); // [rsp+30h] [rbp-D0h] BYREF
+  void (__fastcall *v33)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *), __int64); // [rsp+30h] [rbp-D0h] BYREF
   int v34; // [rsp+38h] [rbp-C8h]
   _QWORD *(__fastcall *v35)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *), _QWORD *, __int64); // [rsp+40h] [rbp-C0h] BYREF
   int v36; // [rsp+48h] [rbp-B8h]
@@ -84,25 +84,25 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
   _QWORD v43[4]; // [rsp+108h] [rbp+8h] BYREF
   _QWORD v44[4]; // [rsp+128h] [rbp+28h] BYREF
   _QWORD v45[11]; // [rsp+148h] [rbp+48h] BYREF
-  _QWORD *v46; // [rsp+1B0h] [rbp+B0h] BYREF
-  const wchar_t *v47; // [rsp+1B8h] [rbp+B8h] BYREF
+  _QWORD *p_lpVtbl; // [rsp+1B0h] [rbp+B0h] BYREF
+  const wchar_t *p_p_lpVtbl; // [rsp+1B8h] [rbp+B8h] BYREF
   __int64 v48; // [rsp+1C0h] [rbp+C0h] BYREF
   _QWORD *v49; // [rsp+1C8h] [rbp+C8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_56387219>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_56387219>::GetImpl'::`2'::impl);
-  v2 = (_QWORD *)__abi_winrt_cast_to(
-                   0,
-                   *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 75),
-                   (__int64)&_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__);
-  v46 = v2;
-  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v2);
+  v2 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 75),
+                            (__int64)&_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  p_lpVtbl = &v2->lpVtbl;
+  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v2);
   v37[4] = (__int64)v3;
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v2);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v4 = WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewContainerNavigationEventHandler::TaskViewContainerNavigationEventHandler(
-         v46,
+         p_lpVtbl,
          *((__int64 (__fastcall ****)(_QWORD, GUID *, CWin32ApplicationView **))this + 79));
-  v46 = v4;
+  p_lpVtbl = v4;
   v6 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewContainerNavigationEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewContainerNavigationEventHandler>(
          v39,
          (__int64)v3,
@@ -112,11 +112,11 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v6);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v39);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v7 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler::ItemInvokedEventHandler(
-         v46,
+         p_lpVtbl,
          *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 66));
-  v46 = v7;
+  p_lpVtbl = v7;
   v9 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler>(
          v40,
          (__int64)v3,
@@ -126,11 +126,11 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v9);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v40);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v7);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v10 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler(
-          v46,
+          p_lpVtbl,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 66));
-  v46 = v10;
+  p_lpVtbl = v10;
   v12 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler>(
           v41,
           (__int64)v3,
@@ -140,11 +140,11 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v12);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v41);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v10);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v13 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuRequestedHandler::ItemContextMenuRequestedHandler(
-          v46,
+          p_lpVtbl,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 66));
-  v46 = v13;
+  p_lpVtbl = v13;
   v15 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuRequestedHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuRequestedHandler>(
           v42,
           (__int64)v3,
@@ -154,11 +154,11 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v15);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v42);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v13);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v16 = WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler::ItemContextMenuInvokedHandler(
-          v46,
+          p_lpVtbl,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 66));
-  v46 = v16;
+  p_lpVtbl = v16;
   v18 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(
           v43,
           (__int64)v3,
@@ -168,11 +168,11 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v18);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v43);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v16);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v19 = WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler(
-          v46,
+          p_lpVtbl,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 79));
-  v46 = v19;
+  p_lpVtbl = v19;
   v21 = wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler>(
           v44,
           (__int64)v3,
@@ -182,16 +182,16 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v21);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v44);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v19);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v22 = WindowsInternal::ComposableShell::Experiences::Switcher::GamingNexusChordAccessibilityPressedEventHandler::GamingNexusChordAccessibilityPressedEventHandler(
-          v46,
+          p_lpVtbl,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 66));
-  v46 = v22;
+  p_lpVtbl = v22;
   WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::GamingNexusChordAccessibilityPressed::add(
     (__int64)v3,
-    &v47,
+    &p_p_lpVtbl,
     (__int64)v22);
-  v37[0] = (__int64)v47;
+  v37[0] = (__int64)p_p_lpVtbl;
   v37[1] = Platform::Details::GetWeakReference((__int64)v3);
   v37[2] = (__int64)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabPublicNonVirtuals::InvokeFocusedItem;
   v37[3] = 0LL;
@@ -200,11 +200,11 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
     v37);
   wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>::~unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel>(v37);
   __abi_winrt_ptr_dtor((CWin32ApplicationView *)v22);
-  v46 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
+  p_lpVtbl = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v23 = Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler(
-          v46,
+          p_lpVtbl,
           *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 79));
-  v46 = v23;
+  p_lpVtbl = v23;
   v33 = _remove__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__FirstFrameRendered_SwitcherControlBase_2345_UE_AAAXVEventRegistrationToken_Foundation_Windows___Z;
   v34 = 0;
   v35 = _add__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__FirstFrameRendered_SwitcherControlBase_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVRoutedEventHandler_Xaml_UI_Windows___Z;
@@ -238,30 +238,30 @@ void __fastcall XamlGamingTaskViewHost::RegisterForEvents(XamlGamingTaskViewHost
   v49 = WeakReference;
   v48 = 0LL;
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)&v48);
-  v46 = WeakReference;
+  p_lpVtbl = WeakReference;
   if ( WeakReference )
   {
     (*(void (__fastcall **)(_QWORD *))(*WeakReference + 8LL))(WeakReference);
   }
-  v47 = (const wchar_t *)&v46;
+  p_p_lpVtbl = (const wchar_t *)&p_lpVtbl;
   v30 = operator new(24LL);
   v30[2] = 1;
-  *((_QWORD *)v30 + 2) = v46;
-  v46 = 0LL;
+  *((_QWORD *)v30 + 2) = p_lpVtbl;
+  p_lpVtbl = 0LL;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *(_QWORD *)v30 = off_18093BE20;
-  v47 = (const wchar_t *)v30;
-  Platform::WeakReference::InternalRelease((Platform::WeakReference *)&v46);
+  p_p_lpVtbl = (const wchar_t *)v30;
+  Platform::WeakReference::InternalRelease((Platform::WeakReference *)&p_lpVtbl);
   v32 = winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::ActivationChanged(
           (__int64 (__fastcall ****)(__int64, const wchar_t *, __int64 *))this + 77,
           v38,
           v31,
-          &v47);
+          &p_p_lpVtbl);
   __4__event_revoker_UIXamlExplorerHostWindow_XamlExplorerHost_Shell_Internal_Windows_winrt___MP8type___abi_UIXamlExplorerHostWindow_XamlExplorerHost_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BJI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 113,
     v32);
   __1__event_revoker_UIXamlExplorerHostWindow_XamlExplorerHost_Shell_Internal_Windows_winrt___MP8type___abi_UIXamlExplorerHostWindow_XamlExplorerHost_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BJI_AA_impl_winrt__QEAA_XZ(v38);
-  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v47);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&p_p_lpVtbl);
   Platform::WeakReference::InternalRelease((Platform::WeakReference *)&v49);
   __abi_winrt_ptr_dtor(v3);
 }

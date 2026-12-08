@@ -49,7 +49,7 @@ void RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *Excepti
   int v41; // [rsp+138h] [rbp+138h]
   __int64 v42; // [rsp+140h] [rbp+140h]
 
-  KasanWrapperRtlRestoreContext((__int64)ContextRecord);
+  KasanWrapperRtlRestoreContext(ContextRecord);
   if ( ExceptionRecord )
   {
     if ( ExceptionRecord->ExceptionCode == -2147483607 && ExceptionRecord->NumberParameters )
@@ -101,8 +101,7 @@ void RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *Excepti
       ContextRecord->R14 = *(_QWORD *)(v5 + 64);
       ContextRecord->R15 = *(_QWORD *)(v5 + 72);
       ContextRecord->Rip = *(_QWORD *)(v5 + 80);
-      v4 = *(unsigned int *)(v5 + 88);
-      ContextRecord->MxCsr = v4;
+      ContextRecord->MxCsr = *(_DWORD *)(v5 + 88);
       ContextRecord->Xmm6 = *(_M128A *)(v5 + 96);
       ContextRecord->Xmm7 = *(_M128A *)(v5 + 112);
       ContextRecord->Xmm8 = *(_M128A *)(v5 + 128);
@@ -147,5 +146,5 @@ void RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *Excepti
     _disable();
     __asm { iretq }
   }
-  RcContinueExit(ContextRecord, ExceptionRecord, v4, ExceptionRecord);
+  RcContinueExit(ContextRecord);
 }

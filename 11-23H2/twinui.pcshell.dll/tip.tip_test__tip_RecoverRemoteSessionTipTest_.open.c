@@ -13,24 +13,23 @@
 
 char __fastcall tip::tip_test<_tip_RecoverRemoteSessionTipTest>::open(_QWORD *a1)
 {
-  std::_Ref_count_base *v2; // rdi
-  _DWORD *v4; // [rsp+20h] [rbp-18h] BYREF
-  std::_Ref_count_base *v5; // [rsp+28h] [rbp-10h]
+  _DWORD *v2; // rdi
+  HSTRING_HEADER v4; // [rsp+20h] [rbp-18h] BYREF
 
-  v2 = (std::_Ref_count_base *)operator new(304LL);
-  *((_DWORD *)v2 + 2) = 1;
-  *((_DWORD *)v2 + 3) = 1;
+  v2 = operator new(304LL);
+  v2[2] = 1;
+  v2[3] = 1;
   *(_QWORD *)v2 = &std::_Ref_count_obj2<tip::details::test_merged_data<_tip_RecoverRemoteSessionTipTest>>::`vftable';
   tip::details::test_merged_data<_tip_RecoverRemoteSessionTipTest>::test_merged_data<_tip_RecoverRemoteSessionTipTest>(
-    (__int64)v2 + 16,
+    (__int64)(v2 + 4),
     0LL,
     0);
-  v4 = (_DWORD *)((char *)v2 + 16);
-  v5 = v2;
-  std::shared_ptr<ViewEventRegistration>::operator=(a1, (__int64 *)&v4);
-  if ( v5 )
+  v4.Reserved.Reserved1 = v2 + 4;
+  *(_QWORD *)&v4.Reserved.Reserved2[8] = v2;
+  std::shared_ptr<ViewEventRegistration>::operator=((HSTRING_HEADER *)a1, &v4);
+  if ( *(_QWORD *)&v4.Reserved.Reserved2[8] )
   {
-    std::_Ref_count_base::_Decref(v5);
+    std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&v4.Reserved.Reserved2[8]);
   }
   return tip::details::test_common_data<1>::has_ever_started(*a1 + 8LL);
 }

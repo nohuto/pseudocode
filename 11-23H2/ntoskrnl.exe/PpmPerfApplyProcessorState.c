@@ -21,7 +21,7 @@
 char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, char a2)
 {
   _PROC_PERF_CONSTRAINT *Constraint; // r15
-  __int64 p_CheckContext; // r13
+  _PROC_PERF_CHECK_CONTEXT *p_CheckContext; // r13
   _PROC_PERF_DOMAIN *Domain; // rsi
   char v6; // bl
   char v7; // r12
@@ -44,18 +44,17 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, char a2)
   __int16 v25; // [rsp+60h] [rbp-8h]
 
   Constraint = a1->PowerState.CheckContext.Constraint;
-  p_CheckContext = (__int64)&a1->PowerState.CheckContext;
+  p_CheckContext = &a1->PowerState.CheckContext;
   Domain = a1->PowerState.CheckContext.Domain;
   v6 = a2;
   v7 = 1;
   Master = Domain->Master;
-  v9 = (_PROC_PERF_CHECK_CONTEXT *)p_CheckContext == Master || Domain->InitiateAllProcessors;
+  v9 = p_CheckContext == Master || Domain->InitiateAllProcessors;
   if ( Domain->Coordination != 0xFD && a2 )
   {
     v9 = 1;
   }
-  if ( a1 != KeGetCurrentPrcb()
-    && ((_PROC_PERF_CHECK_CONTEXT *)p_CheckContext == Master || v9 && Domain->AffinitizeControl) )
+  if ( a1 != KeGetCurrentPrcb() && (p_CheckContext == Master || v9 && Domain->AffinitizeControl) )
   {
     return 0;
   }
@@ -66,17 +65,17 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, char a2)
   }
   else
   {
-    IdleGenerationCounter = PpmGetIdleGenerationCounter((__int64)a1);
+    IdleGenerationCounter = PpmGetIdleGenerationCounter(a1);
     if ( !IdleGenerationCounter )
     {
       return 0;
     }
-    updated = PpmUpdatePerformanceFeedback((__int64)a1, 0, 1, 0, 0LL);
+    updated = PpmUpdatePerformanceFeedback(a1, 0, 1, 0, 0LL);
     if ( !updated )
     {
       return updated;
     }
-    if ( IdleGenerationCounter != PpmGetIdleGenerationCounter((__int64)a1) )
+    if ( IdleGenerationCounter != PpmGetIdleGenerationCounter(a1) )
     {
       return 0;
     }
@@ -101,7 +100,7 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, char a2)
     p_QosUpdateLock = &Constraint->QosUpdateLock;
   }
   LOBYTE(v11) = v6;
-  updated = PpmPerfArbitratorApplyProcessorState((__int64)a1, v9, v11, v12);
+  updated = PpmPerfArbitratorApplyProcessorState(a1, v9, v11, v12);
   if ( v7 )
   {
     KxReleaseSpinLock((volatile signed __int64 *)p_QosUpdateLock);
@@ -129,7 +128,7 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, char a2)
   }
   if ( updated )
   {
-    if ( (_PROC_PERF_CHECK_CONTEXT *)p_CheckContext == Domain->Master )
+    if ( p_CheckContext == Domain->Master )
     {
       DomainPerfControlHandler = Domain->DomainPerfControlHandler;
       if ( DomainPerfControlHandler )
@@ -141,9 +140,9 @@ char __fastcall PpmPerfApplyProcessorState(struct _KPRCB *a1, char a2)
     }
     if ( !a2 )
     {
-      PpmEventLegacyProcessorPerfStateChange((__int64)a1);
+      PpmEventLegacyProcessorPerfStateChange(a1);
       PpmScaleIdleStateValues((__int64)&a1->PowerState);
-      PpmEventTraceExpectedUtility(p_CheckContext);
+      PpmEventTraceExpectedUtility((__int64)p_CheckContext);
     }
   }
   return updated;

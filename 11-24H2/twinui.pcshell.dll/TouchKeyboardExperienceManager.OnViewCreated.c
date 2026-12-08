@@ -146,7 +146,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnViewCreated(
       LODWORD(v30) = wil::details::in1diag3::Return_CaughtException(
                        retaddr,
                        (void *)0x15D9,
-                       (unsigned int)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
+                       (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
                        v18);
       if ( v31[1] )
       {

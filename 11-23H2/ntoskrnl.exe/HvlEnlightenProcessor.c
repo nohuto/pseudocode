@@ -102,7 +102,7 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
       {
         p_Number = &CurrentPrcb->Number;
       }
-      HvlpSetupSchedulerAssist((__int64)CurrentPrcb);
+      HvlpSetupSchedulerAssist(CurrentPrcb);
       v11 = HvlpFlags;
       LpcbByLpIndex = 0LL;
       if ( (HvlpFlags & 2) != 0 )

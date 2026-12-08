@@ -35,7 +35,7 @@ __int64 __fastcall XamlLauncher::PerformDelayedInitialization(XamlLauncher *this
   PerSessionState *v2; // rcx
   HRESULT v3; // eax
   unsigned __int32 v4; // ebx
-  HRESULT Service; // eax
+  int Service; // eax
   __int64 v6; // rdx
   int v7; // eax
   unsigned __int8 v8; // al
@@ -54,7 +54,7 @@ __int64 __fastcall XamlLauncher::PerformDelayedInitialization(XamlLauncher *this
   *((_BYTE *)this + 299) = IsBootToCloudPCSession();
   if ( !PerSessionState::HasLoginCompleted(v2) )
   {
-    SetWinEventHook(0x20u, 0x20u, 0LL, XamlLauncher::s_LauncherDesktopSwitchEventProc, 0, 0, 0);
+    SetWinEventHook(0x20u, 0x20u, 0LL, (WINEVENTPROC)XamlLauncher::s_LauncherDesktopSwitchEventProc, 0, 0, 0);
   }
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);

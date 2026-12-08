@@ -21,7 +21,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         WPARAM a4,
         LPARAM lParam)
 {
-  __int64 v8; // rdi
+  LRESULT v8; // rdi
   UINT v9; // edx
   UINT v10; // edx
   __int64 v12; // r8
@@ -35,16 +35,13 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
   signed int v20; // eax
   int v21; // ebx
   const char *v22; // r9
-  __int64 v23; // [rsp+0h] [rbp-58h] BYREF
-  __int64 v24; // [rsp+20h] [rbp-38h]
-  const winrt::hresult_error *v25; // [rsp+28h] [rbp-30h] BYREF
-  unsigned int v26; // [rsp+30h] [rbp-28h] BYREF
-  __int128 v27; // [rsp+38h] [rbp-20h]
+  const winrt::hresult_error *v23; // [rsp+28h] [rbp-30h] BYREF
+  unsigned int v24; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v25; // [rsp+38h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  signed int v29; // [rsp+70h] [rbp+18h] BYREF
+  signed int v27; // [rsp+70h] [rbp+18h] BYREF
 
   v8 = 0LL;
-  v24 = 0LL;
   if ( (_DWORD)a3 == winrt::Windows::Internal::Shell::implementation::TabProxyWindow::s_tabSwitchMessageId )
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
@@ -75,19 +72,19 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         try
         {
           v19 = this[2];
-          v26 = 0;
-          v27 = 0LL;
+          v24 = 0;
+          v25 = 0LL;
           v20 = (*(__int64 (__fastcall **)(HWND, HWND))(*(_QWORD *)v19 + 88LL))(v19, this[3]);
-          winrt::check_hresult(&v29, v20, &v26);
+          winrt::check_hresult(&v27, v20, &v24);
         }
         catch ( winrt::hresult_invalid_argument )
         {
-          return v24;
+          return 0LL;
         }
-        catch ( const winrt::hresult_error *v25 )
+        catch ( const winrt::hresult_error *v23 )
         {
-          v21 = *((_DWORD *)v25 + 3);
-          if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v21, (int)&v23) )
+          v21 = *((_DWORD *)v23 + 3);
+          if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v21) )
           {
             wil::details::in1diag3::_FailFast_Unexpected(
               retaddr,
@@ -103,7 +100,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
               (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
               (const char *)(unsigned int)v21);
           }
-          return v24;
+          return 0LL;
         }
       }
       return v8;
@@ -131,7 +128,7 @@ LABEL_19:
       {
         winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowThumbnailAsync(
           (__int64)(this - 3),
-          &v29);
+          &v27);
       }
       break;
     case 0x326:
@@ -145,7 +142,7 @@ LABEL_19:
       {
         winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowLivePreviewAsync(
           (__int64)(this - 3),
-          &v29);
+          &v27);
       }
       break;
     default:

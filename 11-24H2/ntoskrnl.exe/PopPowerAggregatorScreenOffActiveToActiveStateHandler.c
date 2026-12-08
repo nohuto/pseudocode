@@ -16,7 +16,7 @@ __int64 __fastcall PopPowerAggregatorScreenOffActiveToActiveStateHandler(__int64
   memset(v2, 0, 32);
   v2[0] = 2;
   PopPowerAggregatorSetCurrentState(a1, (__int64)v2);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   PopPowerAggregatorNotifyCsStateExited();
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);
   return 0LL;

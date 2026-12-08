@@ -14,7 +14,7 @@ void __fastcall DeviceUninstaller::~DeviceUninstaller(DeviceUninstaller *this)
 {
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)this + 17);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 14);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 88);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 88));
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
   *((_DWORD *)this + 11) = -1073741823;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 4);

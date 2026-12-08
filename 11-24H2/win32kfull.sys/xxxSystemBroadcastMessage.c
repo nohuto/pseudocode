@@ -25,7 +25,7 @@ void __fastcall xxxSystemBroadcastMessage(
   __int64 v9; // rdx
   struct tagTHREADINFO *v10; // rax
   __int64 v11; // rdx
-  struct tagWND *v12; // rcx
+  struct tagWND **v12; // rcx
   _QWORD *v13; // rbx
   struct tagTHREADINFO *v14; // rax
   unsigned int v15; // esi
@@ -66,10 +66,10 @@ void __fastcall xxxSystemBroadcastMessage(
       {
         ObfReferenceObject(v16);
         ExchangeW32ThreadLock((__int64)v16, (__int64)v18);
-        v12 = *(struct tagWND **)(v16[1] + 24LL);
+        v12 = *(struct tagWND ***)(v16[1] + 24LL);
         if ( v12 )
         {
-          xxxBroadcastMessageEx(v12, v22, a2, a3, v15, a5, a6, a7);
+          xxxBroadcastMessageEx(v12, v22, a2, (ULONG_PTR *)a3, v15, a5, a6, a7);
         }
         v16 = (_QWORD *)v16[4];
       }

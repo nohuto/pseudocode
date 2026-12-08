@@ -32,7 +32,7 @@ void __fastcall ViewPresentationMediator::ShownWindowHidden(ViewPresentationMedi
   {
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
       (__int64)&v5,
-      (__int64)v11);
+      v11);
     details::ObjectArrayAdapterImpl<IWindowManagementShowMoveSizeEvents,Microsoft::WRL::ComPtr<IWindowManagementShowMoveSizeEvents>>::Iterator::Iterator(
       (__int64)&v7,
       (__int64)&v5,

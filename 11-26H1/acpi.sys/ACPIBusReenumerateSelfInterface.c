@@ -6,17 +6,17 @@
  *     ACPIInitReferenceDeviceExtension
  */
 
-__int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, __int64 a2)
+__int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, _IO_STACK_LOCATION *a2)
 {
   __int64 result; // rax
   __int64 v3; // rcx
   __int64 v4; // r8
 
-  if ( *(_WORD *)(a2 + 16) < 0x28u )
+  if ( a2->Parameters.QueryInterface.Size < 0x28u )
   {
     return 3221225507LL;
   }
-  if ( !*(_WORD *)(a2 + 18) )
+  if ( !a2->Parameters.QueryInterface.Version )
   {
     return 3221225659LL;
   }

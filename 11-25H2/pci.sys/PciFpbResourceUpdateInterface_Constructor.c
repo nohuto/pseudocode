@@ -28,8 +28,14 @@ __int64 __fastcall PciFpbResourceUpdateInterface_Constructor(
   memset(a5, 0, a4);
   *a5 = 40;
   *((_QWORD *)a5 + 1) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 2, (__int64)PciFpbResourceUpdateInterface_Reference);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 3, (__int64)PciFpbResourceUpdateInterface_Dereference);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 4, (__int64)PciFpbResourceUpdateInterface_GetUpdatedBusResource);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 4),
+    (__int64)PciFpbResourceUpdateInterface_Reference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 6),
+    (__int64)PciFpbResourceUpdateInterface_Dereference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 8),
+    (__int64)PciFpbResourceUpdateInterface_GetUpdatedBusResource);
   return 0LL;
 }

@@ -57,7 +57,7 @@ LABEL_4:
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&ppvOut);
   v5 = 0;
 LABEL_5:
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)v4, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)v4, a2);
   if ( v5 )
   {
     ppvOut = 0LL;

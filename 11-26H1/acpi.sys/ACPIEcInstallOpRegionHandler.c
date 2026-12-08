@@ -7,12 +7,12 @@
  *     RegisterOperationRegionHandler
  */
 
-__int64 ACPIEcInstallOpRegionHandler()
+__int64 ACPIEcInstallOpRegionHandler(__int64 a1)
 {
-  __int64 v0; // r10
-  __int64 v2; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v1; // r10
+  __int64 v3; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = 0LL;
-  AcpiGetDriverProxyWrappedEndpoint(&v2, (__int64)ACPIEcOpRegionHandler);
-  return RegisterOperationRegionHandler(*(__int64 **)(v0 + 56), 2, 3u, v2, v0, (unsigned int **)(v0 + 80));
+  v3 = 0LL;
+  AcpiGetDriverProxyWrappedEndpoint(&v3, (__int64)ACPIEcOpRegionHandler);
+  return RegisterOperationRegionHandler(*(__int64 **)(v1 + 56), 2, 3u, v3, v1, (unsigned int **)(v1 + 80));
 }

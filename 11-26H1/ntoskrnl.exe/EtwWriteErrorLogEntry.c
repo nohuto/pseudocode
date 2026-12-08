@@ -49,7 +49,7 @@ __int64 __fastcall EtwWriteErrorLogEntry(
   __int16 v38; // [rsp+98h] [rbp-78h]
   unsigned int v39; // [rsp+9Ch] [rbp-74h] BYREF
   _BYTE v40[40]; // [rsp+A0h] [rbp-70h] BYREF
-  __int128 v41; // [rsp+C8h] [rbp-48h]
+  GUID v41; // [rsp+C8h] [rbp-48h]
   int v42; // [rsp+120h] [rbp+10h]
   char v43; // [rsp+124h] [rbp+14h]
   __int16 v44; // [rsp+126h] [rbp+16h]

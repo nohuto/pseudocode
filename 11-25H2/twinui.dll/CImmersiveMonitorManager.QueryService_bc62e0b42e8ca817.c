@@ -19,8 +19,8 @@ __int64 __fastcall CImmersiveMonitorManager::QueryService(
         void **a4)
 {
   __int64 v7; // rax
-  __int64 (__fastcall ***v8)(); // rcx
-  __int64 (__fastcall *v9)(); // rax
+  IUnknown *v8; // rcx
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   char *v11; // r14
   __int64 (__fastcall *v12)(RTL_SRWLOCK *, struct _GUID *, void **); // rbp
   RTL_SRWLOCK *v13; // rbp
@@ -79,18 +79,18 @@ __int64 __fastcall CImmersiveMonitorManager::QueryService(
   }
   else
   {
-    v8 = (__int64 (__fastcall ***)())((char *)this - 72);
-    v9 = **v8;
-    if ( v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IServiceProvider,IImmersiveMonitorNotificationService,IImmersiveShellComponent,IImmersiveMonitorManager,IImmersiveMonitorManagerInternal,IImmersiveShellHookNotification,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveWindowMessageNotification,IImmersiveSystemModeNotification,IImmersiveLauncherVisibilityListener>>::QueryInterface )
+    v8 = (IUnknown *)((char *)this - 72);
+    QueryInterface = v8->lpVtbl->QueryInterface;
+    if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IServiceProvider,IImmersiveMonitorNotificationService,IImmersiveShellComponent,IImmersiveMonitorManager,IImmersiveMonitorManagerInternal,IImmersiveShellHookNotification,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveWindowMessageNotification,IImmersiveSystemModeNotification,IImmersiveLauncherVisibilityListener>>::QueryInterface )
     {
       return Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IServiceProvider,IImmersiveMonitorNotificationService,IImmersiveShellComponent,IImmersiveMonitorManager,IImmersiveMonitorManagerInternal,IImmersiveShellHookNotification,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveWindowMessageNotification,IImmersiveSystemModeNotification,IImmersiveLauncherVisibilityListener>>>(
-               (__int64)v8,
+               v8,
                a3,
                (__int64 *)a4);
     }
     else
     {
-      return ((__int64 (__fastcall *)(__int64 (__fastcall ***)(), struct _GUID *, void **))v9)(v8, a3, a4);
+      return ((__int64 (__fastcall *)(IUnknown *, struct _GUID *, void **))QueryInterface)(v8, a3, a4);
     }
   }
 }

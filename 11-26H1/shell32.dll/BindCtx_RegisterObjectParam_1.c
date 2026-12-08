@@ -15,10 +15,10 @@ __int64 __fastcall BindCtx_RegisterObjectParam_1(__int64 a1, __int64 a2, CDummyU
   BindCtx = CreateBindCtx(0, a4);
   if ( BindCtx >= 0 )
   {
-    BindCtx = BindCtx_AddObjectParam_5((__int64)*a4, (__int64)L"UI During Binding", a3);
+    BindCtx = BindCtx_AddObjectParam_5(*a4, (__int64)L"UI During Binding", a3);
     if ( BindCtx < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)a4);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)a4);
     }
   }
   return (unsigned int)BindCtx;

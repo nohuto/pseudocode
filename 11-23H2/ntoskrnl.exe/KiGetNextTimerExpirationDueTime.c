@@ -15,7 +15,7 @@
  */
 
 unsigned __int64 __fastcall KiGetNextTimerExpirationDueTime(
-        __int64 a1,
+        struct _KPRCB *a1,
         char a2,
         unsigned __int64 a3,
         char a4,
@@ -54,12 +54,12 @@ unsigned __int64 __fastcall KiGetNextTimerExpirationDueTime(
   v28 = -1LL;
   v26 = 0;
   v27[0] = 0;
-  if ( *(_QWORD *)(a1 + 16) )
+  if ( a1->NextThread )
   {
     v9 = 1;
     goto LABEL_12;
   }
-  if ( PoSkipTickMode == 2 && !KiSerializeTimerExpiration && !*(_BYTE *)(a1 + 33) )
+  if ( PoSkipTickMode == 2 && !KiSerializeTimerExpiration && !a1->ClockOwner )
   {
     v9 = 2;
     goto LABEL_12;
@@ -74,7 +74,7 @@ unsigned __int64 __fastcall KiGetNextTimerExpirationDueTime(
   else
   {
     v9 = 4;
-    NextTimerDueTime = KiFindNextTimerDueTime(a1, a3, a2, &v28);
+    NextTimerDueTime = KiFindNextTimerDueTime((__int64)a1, a3, a2, &v28);
     NextWakeTimeForDeepSleep = v28;
     v8 = NextTimerDueTime;
   }
@@ -87,7 +87,7 @@ unsigned __int64 __fastcall KiGetNextTimerExpirationDueTime(
         goto LABEL_6;
       }
     }
-    else if ( !(unsigned int)KeCheckProcessorAffinityEx(KiGroupSchedulingOverQuotaMask, *(_DWORD *)(a1 + 36)) )
+    else if ( !(unsigned int)KeCheckProcessorAffinityEx(KiGroupSchedulingOverQuotaMask, a1->Number) )
     {
       goto LABEL_6;
     }
@@ -99,7 +99,7 @@ unsigned __int64 __fastcall KiGetNextTimerExpirationDueTime(
     }
   }
 LABEL_6:
-  if ( *(_BYTE *)(a1 + 33) )
+  if ( a1->ClockOwner )
   {
     KiGetNextTimer2ExpirationDueTime(a4, &v29, &v30, &v31);
     v16 = v29;
@@ -177,7 +177,7 @@ LABEL_6:
       }
     }
   }
-  if ( *(_BYTE *)(a1 + 33) )
+  if ( a1->ClockOwner )
   {
     v22 = ((__int64 (__fastcall *)(_QWORD, unsigned __int64, unsigned __int64))off_140C01D78[0])(a5, v16, v17);
     if ( v22 )

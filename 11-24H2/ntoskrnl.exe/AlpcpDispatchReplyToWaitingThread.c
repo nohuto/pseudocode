@@ -45,7 +45,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
   __int64 v22; // r9
   bool v24; // zf
   __int64 v25; // r15
-  volatile signed __int64 *v26; // rbx
+  signed __int64 *v26; // rbx
   __int64 *v27; // r14
   __int64 v28; // rax
   __int64 v29; // rcx
@@ -164,7 +164,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
     if ( v20 == 1 )
     {
       v25 = *(_QWORD *)(v5 + 16);
-      v26 = (volatile signed __int64 *)(v25 - 16);
+      v26 = (signed __int64 *)(v25 - 16);
       v27 = KeAbPreAcquire(v25 - 16, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v25 - 16), 17LL, 0LL) )
       {
@@ -211,7 +211,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 352), 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v5 + 352);
+      ExfReleasePushLockShared((signed __int64 *)(v5 + 352));
     }
     KeAbPostRelease(v5 + 352);
     if ( AlpcpLogEnabled )

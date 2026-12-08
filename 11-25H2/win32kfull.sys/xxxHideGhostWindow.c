@@ -75,7 +75,7 @@ void __fastcall xxxHideGhostWindow(struct tagWND *a1, struct tagWND *a2)
   __int64 v38; // rcx
   __int64 v39; // rax
   int v40; // r13d
-  struct tagWND *v41; // rbx
+  __int64 v41; // rbx
   __int64 v42; // rdx
   __int64 v43; // rcx
   bool v44; // zf
@@ -255,45 +255,32 @@ LABEL_41:
   {
     xxxShowWindowEx(a1, 0, 0);
   }
-  if ( (unsigned int)IsWindowBeingDestroyed((__int64)v62) )
+  if ( !(unsigned int)IsWindowBeingDestroyed((__int64)v62) )
   {
-    PostShellHookMessagesEx((LastWokenThread *)2, *(_QWORD *)a1);
-    PostIAMShellHookMessage(0x12u, *(_QWORD *)a1);
-    if ( (*(_BYTE *)(*((_QWORD *)v62 + 5) + 25LL) & 8) != 0 )
+    if ( !IsTopLevelWindow((__int64)v62) )
     {
-      PostIAMShellHookMessage(0x12u, *(_QWORD *)v62);
-    }
-  }
-  else
-  {
-    if ( IsTopLevelWindow((__int64)v62) )
-    {
-      v39 = *((_QWORD *)a1 + 5);
-      v40 = 0;
-      BugCheckParameter3[0] = -1LL;
-      BugCheckParameter3[1] = 0LL;
-      if ( (*(_BYTE *)(v39 + 20) & 0x20) != 0 )
+      if ( (*(_BYTE *)(*((_QWORD *)v62 + 5) + 25LL) & 8) != 0 )
       {
-        SetOrClrWF(0, a1, 0x420u, 1);
-        SetOrClrWF(1, v62, 0x420u, 1);
-      }
-      else
-      {
-        v41 = (struct tagWND *)*((_QWORD *)a1 + 12);
-        if ( v41 )
+        SetVisible((__int64)v62, 0x11u);
+        if ( !*(_DWORD *)(W32GetUserSessionState(v55, v54) + 58088) )
         {
-          if ( v41 == v62 )
-          {
-            v6 |= 4u;
-          }
-          else if ( (*(_BYTE *)(*((_QWORD *)v41 + 5) + 24LL) & 8) == 0
-                 || (*(_BYTE *)(*((_QWORD *)v62 + 5) + 24LL) & 8) != 0 )
-          {
-            Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)BugCheckParameter3, *((_QWORD *)a1 + 12));
-            v40 = 1;
-          }
+          v29 = 1;
         }
+        xxxWindowEvent(0x8002u, v62, 0, 0, v29);
+        xxxRedrawWindow(v62, 0LL, 0LL, 1157);
       }
+      goto LABEL_76;
+    }
+    v39 = *((_QWORD *)a1 + 5);
+    v40 = 0;
+    BugCheckParameter3[0] = -1LL;
+    BugCheckParameter3[1] = 0LL;
+    if ( (*(_BYTE *)(v39 + 20) & 0x20) != 0 )
+    {
+      SetOrClrWF(0, a1, 0x420u, 1);
+      SetOrClrWF(1, v62, 0x420u, 1);
+      v41 = 1LL;
+LABEL_58:
       if ( (v6 & 0x40) != 0 )
       {
         SetVisible((__int64)v62, 1u);
@@ -305,7 +292,7 @@ LABEL_41:
         }
         xxxWindowEvent(0x8002u, v62, 0, 0, v45);
       }
-      xxxSetWindowPos(v62, 0, 0, v6);
+      xxxSetWindowPos(v62, v41, v69.left, v69.top, 0, 0, v6);
       if ( v40 )
       {
         Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v46);
@@ -316,7 +303,7 @@ LABEL_41:
       }
       if ( (v6 & 0x10) == 0 && !v58 )
       {
-        xxxActivateWindowWithOptions(v62, 0LL, 0LL, 1LL, 0);
+        xxxActivateWindowWithOptions(v62, 0, 0, 1, 0);
       }
       if ( v57 )
       {
@@ -389,26 +376,41 @@ LABEL_41:
         }
       }
       Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3);
-    }
-    else if ( (*(_BYTE *)(*((_QWORD *)v62 + 5) + 25LL) & 8) != 0 )
-    {
-      SetVisible((__int64)v62, 0x11u);
-      if ( !*(_DWORD *)(W32GetUserSessionState(v55, v54) + 58088) )
+LABEL_76:
+      if ( v60 )
       {
-        v29 = 1;
+        if ( v22 )
+        {
+          v2 = *(_QWORD *)v22;
+        }
+        v53 = (void *)ReferenceDwmApiPort(v38, v37);
+        DwmAsyncNotifyAnimationChange(v53, 1, v2);
       }
-      xxxWindowEvent(0x8002u, v62, 0, 0, v29);
-      xxxRedrawWindow(v62, 0LL, 0LL, 1157);
+      xxxNotifyShellOfWindowSwap(a1, v22);
+      return;
     }
-    if ( v60 )
+    v41 = *((_QWORD *)a1 + 12);
+    if ( v41 )
     {
-      if ( v22 )
+      if ( (struct tagWND *)v41 == v62 )
       {
-        v2 = *(_QWORD *)v22;
+        v6 |= 4u;
       }
-      v53 = (void *)ReferenceDwmApiPort(v38, v37);
-      DwmAsyncNotifyAnimationChange(v53, 1, v2);
+      else if ( (*(_BYTE *)(*(_QWORD *)(v41 + 40) + 24LL) & 8) == 0
+             || (*(_BYTE *)(*((_QWORD *)v62 + 5) + 24LL) & 8) != 0 )
+      {
+        Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)BugCheckParameter3, *((_QWORD *)a1 + 12));
+        v40 = 1;
+        goto LABEL_58;
+      }
     }
-    xxxNotifyShellOfWindowSwap(a1, v22);
+    v41 = 0LL;
+    goto LABEL_58;
+  }
+  PostShellHookMessagesEx((LastWokenThread *)2, *(_QWORD *)a1);
+  PostIAMShellHookMessage(0x12u, *(_QWORD *)a1);
+  if ( (*(_BYTE *)(*((_QWORD *)v62 + 5) + 25LL) & 8) != 0 )
+  {
+    PostIAMShellHookMessage(0x12u, *(_QWORD *)v62);
   }
 }

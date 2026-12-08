@@ -21,7 +21,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
   volatile signed __int32 **v2; // rax
   winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v3; // rcx
   const char *v4; // r9
-  __int128 v5; // [rsp+20h] [rbp-58h] BYREF
+  GUID v5; // [rsp+20h] [rbp-58h] BYREF
   _BYTE v6[56]; // [rsp+30h] [rbp-48h] BYREF
   __int64 v7; // [rsp+68h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]

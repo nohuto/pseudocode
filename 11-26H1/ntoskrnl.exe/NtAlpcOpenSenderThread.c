@@ -106,7 +106,7 @@ LABEL_16:
         {
           PsReferenceSiloContext(v16);
           AlpcpUnlockMessage(v15);
-          v11 = PsOpenThread(&v21, DesiredAccess, (__int64)Destination, (__int128 *)((char *)&v22 + 8), 0, PreviousMode);
+          v11 = PsOpenThread(&v21, DesiredAccess, Destination, (__int128 *)((char *)&v22 + 8), 0, PreviousMode);
           ObfDereferenceObject(v16);
           ObfDereferenceObject(v13);
           if ( v11 >= 0 )

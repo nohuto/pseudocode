@@ -33,23 +33,25 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictItemState(
     v7 = CMappingData::UnMap((CMappingData *)(56LL * a2 + a1 + 576), a3, &v14);
     if ( v7 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_DDDd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x20u, v8, v6, a4, v10, v7);
+        WPP_SF_DDDd(WPP_GLOBAL_Control->Logger, 0x20u, v8, v6, a4, v10, v7);
       }
     }
     else
     {
       ConflictTileElement = IndividualConflictsDialogHWNDElement::_GetConflictTileElement(v9, v14);
       v7 = ConflictTileElement == 0LL;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         v12 = "yes";
         if ( !ConflictTileElement )
         {
           v12 = "no";
         }
-        WPP_SF_DDs(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, (__int64)WPP_GLOBAL_Control, v14, a4, v12);
+        WPP_SF_DDs(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)WPP_GLOBAL_Control, v14, a4, v12);
       }
       if ( ConflictTileElement )
       {
@@ -60,9 +62,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictItemState(
   else
   {
     v7 = 1;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_DDDD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x21u, a3, a3, a4, *(_DWORD *)(a1 + 504), a2);
+      WPP_SF_DDDD(WPP_GLOBAL_Control->Logger, 0x21u, a3, a3, a4, *(_DWORD *)(a1 + 504), a2);
     }
   }
   return v7;

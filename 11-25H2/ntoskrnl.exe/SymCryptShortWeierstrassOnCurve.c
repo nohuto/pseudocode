@@ -13,7 +13,7 @@
 
 __int64 __fastcall SymCryptShortWeierstrassOnCurve(__int64 a1, __int64 a2, __int64 a3)
 {
-  _DWORD *v3; // r12
+  _KSEMAPHORE *v3; // r12
   __int64 *v4; // rbx
   __int64 v5; // r15
   __int64 v8; // rdi
@@ -23,7 +23,7 @@ __int64 __fastcall SymCryptShortWeierstrassOnCurve(__int64 a1, __int64 a2, __int
   __int64 v13; // [rsp+38h] [rbp-60h] BYREF
   _DWORD *v14; // [rsp+40h] [rbp-58h]
 
-  v3 = *(_DWORD **)(a1 + 616);
+  v3 = *(_KSEMAPHORE **)(a1 + 616);
   v4 = &v13;
   v14 = 0LL;
   v5 = *(unsigned int *)(a1 + 36);

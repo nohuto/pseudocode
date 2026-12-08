@@ -38,7 +38,7 @@ void __fastcall CVisual::AddAdditionalDirtyRect(CWindowNode *this, float *a2, ch
   unsigned int *v16; // rbx
   unsigned int v17; // eax
   __int64 v18; // rax
-  void *v19; // r8
+  __int64 (__fastcall *v19)(CResource *, unsigned int, CMaskBrush *); // r8
   __int64 (__fastcall *v20)(__int64, __int64, __int64); // r9
   struct CProcessAttribution *(__fastcall *v21)(CWindowNode *); // rax
   __int64 v22; // rax
@@ -46,7 +46,7 @@ void __fastcall CVisual::AddAdditionalDirtyRect(CWindowNode *this, float *a2, ch
   __int64 v24; // rbx
   char v25; // al
   __int64 v26; // rax
-  struct CProcessAttribution *(__fastcall *v27)(CResource *__hidden); // rax
+  struct CProcessAttribution *(__fastcall *v27)(CResource *); // rax
   __int64 v28; // rax
   __int64 v29; // rax
   __int64 v30; // rax
@@ -54,9 +54,9 @@ void __fastcall CVisual::AddAdditionalDirtyRect(CWindowNode *this, float *a2, ch
   __int64 v32; // r14
   __int64 v33; // rsi
   __int64 v34; // rcx
-  _QWORD *v35; // rcx
-  __int64 (__fastcall *v36)(__int64, __int64, __int64); // rax
-  __int64 v37; // rdx
+  CResource *v35; // rcx
+  void (__fastcall *v36)(CResource *, __int64, __int64, __int64 (__fastcall *)(__int64, __int64, __int64)); // rax
+  unsigned int v37; // edx
   unsigned int v38; // eax
   float v39; // xmm0_4
   float *v40; // r9
@@ -82,8 +82,8 @@ void __fastcall CVisual::AddAdditionalDirtyRect(CWindowNode *this, float *a2, ch
   __int64 v60; // rbx
   __int64 v61; // rcx
   CWindowNode **v62; // rcx
-  __int64 (__fastcall *v63)(__int64, __int64, __int64); // rax
-  __int64 v64; // rdx
+  void (__fastcall *v63)(CWindowNode **, __int64, CWindowNode *, __int64 (__fastcall *)(__int64, __int64, __int64)); // rax
+  unsigned int v64; // edx
   _QWORD *v65; // r12
   HANDLE ProcessHeap; // rax
   CMergedDirtyRect *v67; // rax
@@ -532,7 +532,7 @@ LABEL_25:
   {
     LODWORD(v18) = v18 & 1;
   }
-  v19 = &CCachedVisualImage::NotifyOnChanged;
+  v19 = CCachedVisualImage::NotifyOnChanged;
   v20 = CCaptureRenderTarget::NotifyOnChanged;
   if ( (_DWORD)v18 )
   {
@@ -565,34 +565,30 @@ LABEL_25:
       }
       if ( v62 != *((CWindowNode ***)this + 11) )
       {
-        v63 = (__int64 (__fastcall *)(__int64, __int64, __int64))*((_QWORD *)*v62 + 10);
-        if ( (char *)v63 == (char *)&CVisualSurface::NotifyOnChanged )
+        v63 = (void (__fastcall *)(CWindowNode **, __int64, CWindowNode *, __int64 (__fastcall *)(__int64, __int64, __int64)))*((_QWORD *)*v62 + 10);
+        if ( (char *)v63 == (char *)CVisualSurface::NotifyOnChanged )
         {
-          v64 = 6LL;
+          v64 = 6;
           if ( this != v62[9] )
           {
-            v64 = 1LL;
+            v64 = 1;
           }
-          CResource::NotifyOnChanged(v62, v64, this, CCaptureRenderTarget::NotifyOnChanged);
+          CResource::NotifyOnChanged((CResource *)v62, v64, this);
         }
-        else if ( (char *)v63 == (char *)&CCachedVisualImage::NotifyOnChanged )
+        else if ( (char *)v63 == (char *)CCachedVisualImage::NotifyOnChanged )
         {
-          CResource::NotifyOnChanged(v62, 6LL, this, CCaptureRenderTarget::NotifyOnChanged);
+          CResource::NotifyOnChanged((CResource *)v62, 6u, this);
         }
-        else if ( v63 == CCaptureRenderTarget::NotifyOnChanged )
+        else if ( (char *)v63 == (char *)CCaptureRenderTarget::NotifyOnChanged )
         {
           CCaptureRenderTarget::NotifyOnChanged((__int64)v62, 1LL, (__int64)this);
         }
         else
         {
-          ((void (__fastcall *)(CWindowNode **, __int64, CWindowNode *, __int64 (__fastcall *)(__int64, __int64, __int64)))v63)(
-            v62,
-            1LL,
-            this,
-            CCaptureRenderTarget::NotifyOnChanged);
+          v63(v62, 1LL, this, CCaptureRenderTarget::NotifyOnChanged);
         }
         v20 = CCaptureRenderTarget::NotifyOnChanged;
-        v19 = &CCachedVisualImage::NotifyOnChanged;
+        v19 = CCachedVisualImage::NotifyOnChanged;
       }
       ++v58;
       v60 += 8LL;
@@ -621,10 +617,10 @@ LABEL_25:
     }
     else
     {
-      ProcessAttributionNoRef = (struct CProcessAttribution *)((__int64 (__fastcall *)(CWindowNode *, _BYTE *, void *, __int64 (__fastcall *)(__int64, __int64, __int64)))v21)(
+      ProcessAttributionNoRef = (struct CProcessAttribution *)((__int64 (__fastcall *)(CWindowNode *, _BYTE *, __int64 (__fastcall *)(CResource *, unsigned int, CMaskBrush *), __int64 (__fastcall *)(__int64, __int64, __int64)))v21)(
                                                                 this,
                                                                 v10,
-                                                                &CCachedVisualImage::NotifyOnChanged,
+                                                                CCachedVisualImage::NotifyOnChanged,
                                                                 CCaptureRenderTarget::NotifyOnChanged);
     }
     v23 = ProcessAttributionNoRef;
@@ -682,40 +678,36 @@ LABEL_33:
           }
           else if ( v10 == (_BYTE *)1 )
           {
-            v35 = (_QWORD *)(v34 & 0xFFFFFFFFFFFFFFFCuLL);
+            v35 = (CResource *)(v34 & 0xFFFFFFFFFFFFFFFCuLL);
           }
           else
           {
             _mm_lfence();
-            v35 = *(_QWORD **)((*(_QWORD *)(v24 + 32) & 0xFFFFFFFFFFFFFFFCuLL) + v33);
+            v35 = *(CResource **)((*(_QWORD *)(v24 + 32) & 0xFFFFFFFFFFFFFFFCuLL) + v33);
           }
-          if ( v35 != *(_QWORD **)(v24 + 88) )
+          if ( v35 != *(CResource **)(v24 + 88) )
           {
-            v36 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(*v35 + 80LL);
-            if ( (char *)v36 == (char *)&CVisualSurface::NotifyOnChanged )
+            v36 = *(void (__fastcall **)(CResource *, __int64, __int64, __int64 (__fastcall *)(__int64, __int64, __int64)))(*(_QWORD *)v35 + 80LL);
+            if ( (char *)v36 == (char *)CVisualSurface::NotifyOnChanged )
             {
-              v37 = 6LL;
-              if ( v24 != v35[9] )
+              v37 = 6;
+              if ( v24 != *((_QWORD *)v35 + 9) )
               {
-                v37 = 1LL;
+                v37 = 1;
               }
-              CResource::NotifyOnChanged(v35, v37, v24, v20);
+              CResource::NotifyOnChanged(v35, v37, (CMaskBrush *)v24);
             }
-            else if ( (char *)v36 == (char *)&CCachedVisualImage::NotifyOnChanged )
+            else if ( (char *)v36 == (char *)CCachedVisualImage::NotifyOnChanged )
             {
-              CResource::NotifyOnChanged(v35, 6LL, v24, v20);
+              CResource::NotifyOnChanged(v35, 6u, (CMaskBrush *)v24);
             }
-            else if ( v36 == CCaptureRenderTarget::NotifyOnChanged )
+            else if ( (char *)v36 == (char *)CCaptureRenderTarget::NotifyOnChanged )
             {
               CCaptureRenderTarget::NotifyOnChanged((__int64)v35, 1LL, v24);
             }
             else
             {
-              ((void (__fastcall *)(_QWORD *, __int64, __int64, __int64 (__fastcall *)(__int64, __int64, __int64)))v36)(
-                v35,
-                1LL,
-                v24,
-                v20);
+              v36(v35, 1LL, v24, v20);
             }
           }
           ++v31;
@@ -725,7 +717,7 @@ LABEL_33:
         while ( v32 );
         v23 = Src;
       }
-      v27 = *(struct CProcessAttribution *(__fastcall **)(CResource *__hidden))(*(_QWORD *)v24 + 160LL);
+      v27 = *(struct CProcessAttribution *(__fastcall **)(CResource *))(*(_QWORD *)v24 + 160LL);
       if ( v27 != CResource::GetProcessAttributionNoRef )
       {
         break;
@@ -750,7 +742,7 @@ LABEL_45:
     }
     else
     {
-      v29 = ((__int64 (__fastcall *)(__int64, _BYTE *, void *, __int64 (__fastcall *)(__int64, __int64, __int64)))v27)(
+      v29 = ((__int64 (__fastcall *)(__int64, _BYTE *, __int64 (__fastcall *)(CResource *, unsigned int, CMaskBrush *), __int64 (__fastcall *)(__int64, __int64, __int64)))v27)(
               v24,
               v10,
               v19,

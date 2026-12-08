@@ -164,7 +164,7 @@ LABEL_15:
       {
         goto LABEL_32;
       }
-      inited = ColorSpaceTransformInitIdentityTransform((unsigned __int64)(v6 + 4) & -(__int64)(v6 != 0LL));
+      inited = ColorSpaceTransformInitIdentityTransform((struct _D3DKMDT_GAMMA_RAMP *)((unsigned __int64)(v6 + 4) & -(__int64)(v6 != 0LL)));
     }
     SourceConnectedToTargetInClientVidPn = inited;
     if ( inited >= 0 )

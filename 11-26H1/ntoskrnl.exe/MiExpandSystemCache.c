@@ -67,7 +67,7 @@ LABEL_12:
   v7 = (unsigned __int16 **)PoolMm;
   v8 = v4;
   v9 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v17 = MiLockWorkingSetShared((__int64)(a1 + 11296));
+  v17 = MiLockWorkingSetShared((_KPROCESS *)(a1 + 11296));
   MiLockPageTableInternal((__int64)(a1 + 11296), v9, 0);
   MiSetSystemCacheReverseMap(v10, v4, 0LL);
   ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)a1 + 688);

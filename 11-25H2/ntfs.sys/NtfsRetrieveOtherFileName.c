@@ -59,7 +59,7 @@ char *__fastcall NtfsRetrieveOtherFileName(
   _LIST_ENTRY *v42; // rdi
   char m; // al
   __int64 v44; // rcx
-  PVOID **v45; // rax
+  LARGE_INTEGER **v45; // rax
   unsigned int v46; // ebx
   unsigned __int64 v47; // rdi
   void *v48; // rcx
@@ -75,11 +75,11 @@ char *__fastcall NtfsRetrieveOtherFileName(
   __int64 v58; // [rsp+48h] [rbp-D0h]
   __int64 v60; // [rsp+58h] [rbp-C0h] BYREF
   PVOID v61; // [rsp+60h] [rbp-B8h] BYREF
-  PVOID **v62; // [rsp+68h] [rbp-B0h]
+  LARGE_INTEGER **v62; // [rsp+68h] [rbp-B0h]
   _WORD v63[40]; // [rsp+70h] [rbp-A8h] BYREF
 
   v60 = (__int64)a7;
-  v62 = (PVOID **)a8;
+  v62 = a8;
   memset(v63, 0, 0x48uLL);
   v12 = a3[24];
   *a7 = 0;
@@ -414,8 +414,8 @@ LABEL_67:
   v45 = v62;
   if ( v62 )
   {
-    *v62 = a5;
-    v45[1] = (PVOID *)v44;
+    *v62 = (LARGE_INTEGER *)a5;
+    v45[1] = (LARGE_INTEGER *)v44;
   }
   return (char *)(v44 + 16);
 }

@@ -165,7 +165,7 @@ void __fastcall LinkWindow(struct tagWND *a1, __int64 a2, __int64 a3)
   {
     v12 = *(_DWORD *)(v7 + 236);
     v11 = 1;
-    v13 = &unk_140362DA0;
+    v13 = dword_140362DA0;
     do
     {
       if ( *v13 == v12 )
@@ -288,7 +288,7 @@ LABEL_40:
       {
         break;
       }
-      v57 = &unk_140362DA0;
+      v57 = dword_140362DA0;
       v58 = *(_DWORD *)(*((_QWORD *)v56 + 5) + 236LL);
       for ( i = 0; i < 0x12; ++i )
       {

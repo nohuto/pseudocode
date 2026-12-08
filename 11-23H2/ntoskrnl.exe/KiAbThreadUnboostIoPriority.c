@@ -16,7 +16,6 @@ void __fastcall KiAbThreadUnboostIoPriority(__int64 a1, __int64 a2)
   }
   else
   {
-    LODWORD(a2) = 1;
-    PsBoostThreadIoEx(a1, a2, 0LL, 0LL);
+    PsBoostThreadIoEx(a1, 1, 0, 0LL);
   }
 }

@@ -10,30 +10,30 @@
  */
 
 void __fastcall ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAt(
-        _QWORD *a1,
+        LPCRITICAL_SECTION a1,
         _QWORD *a2)
 {
-  __int64 v2; // r8
+  LPCRITICAL_SECTION v2; // r8
   __int64 v3; // rax
 
-  v2 = (__int64)a1;
+  v2 = a1;
   if ( !a2 )
   {
     ATL::AtlThrowImpl(-2147467259);
   }
-  if ( a2 != (_QWORD *)*a1 )
+  if ( a2 != (_QWORD *)a1->DebugInfo )
   {
-    a1 = (_QWORD *)a2[1];
+    a1 = (LPCRITICAL_SECTION)a2[1];
   }
-  *a1 = *a2;
+  a1->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)*a2;
   v3 = a2[1];
-  if ( a2 == *(_QWORD **)(v2 + 8) )
+  if ( a2 == *(_QWORD **)&v2->LockCount )
   {
-    *(_QWORD *)(v2 + 8) = v3;
+    *(_QWORD *)&v2->LockCount = v3;
   }
   else
   {
     *(_QWORD *)(*a2 + 8LL) = v3;
   }
-  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::FreeNode(v2, a2);
+  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::FreeNode((__int64)v2, a2);
 }

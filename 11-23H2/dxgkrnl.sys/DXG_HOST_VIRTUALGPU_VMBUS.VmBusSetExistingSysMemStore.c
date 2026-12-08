@@ -47,7 +47,7 @@ char __fastcall DXG_HOST_VIRTUALGPU_VMBUS::VmBusSetExistingSysMemStore(struct DX
   _EX_RUNDOWN_REF *v22; // [rsp+60h] [rbp-A8h] BYREF
   struct DXGDEVICE *v23; // [rsp+68h] [rbp-A0h] BYREF
   struct DXGDEVICE *v24; // [rsp+70h] [rbp-98h] BYREF
-  _BYTE v25[16]; // [rsp+78h] [rbp-90h] BYREF
+  char v25[16]; // [rsp+78h] [rbp-90h] BYREF
   char v26[8]; // [rsp+88h] [rbp-80h] BYREF
   PULONG_PTR PushLock; // [rsp+90h] [rbp-78h]
   int v28; // [rsp+98h] [rbp-70h]

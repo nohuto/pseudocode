@@ -60,7 +60,7 @@ NTSTATUS __stdcall NtOpenThreadTokenEx(
   void *v31; // rcx
   NTSTATUS inserted; // eax
   struct _KTHREAD *v33; // r14
-  __int64 v34; // rdi
+  struct _KTHREAD *v34; // rdi
   void *v35; // rbx
   __int64 v36; // rcx
   __int64 TokenTrustLink; // rdi
@@ -69,7 +69,7 @@ NTSTATUS __stdcall NtOpenThreadTokenEx(
   void *v40; // r14
   volatile signed __int32 *v41; // rdi
   struct _KTHREAD *v42; // rbx
-  __int64 v43; // rdx
+  struct _KTHREAD *v43; // rdx
   _DWORD *v44; // rbx
   _QWORD *v45; // rbx
   __int64 v46; // rcx
@@ -196,7 +196,7 @@ NTSTATUS __stdcall NtOpenThreadTokenEx(
       if ( (*(_DWORD *)(&v17[1].SwapListEntry + 1) & 8) != 0 )
       {
         v19 = KeGetCurrentThread();
-        PspLockThreadSecurityExclusive((__int64)v17, (__int64)v19);
+        PspLockThreadSecurityExclusive((__int64)v17, v19);
         if ( _interlockedbittestandreset((volatile signed __int32 *)&v17[1].SwapListEntry + 2, 3u) )
         {
           v18 = 1;
@@ -377,7 +377,7 @@ LABEL_60:
       v42 = KeGetCurrentThread();
       v68 = v42;
       PsReferenceSiloContext(SiloContext);
-      v43 = (__int64)v42;
+      v43 = v42;
       v44 = Object;
       PspLockThreadSecurityExclusive((__int64)Object, v43);
       if ( (v44[360] & 8) != 0 )
@@ -432,7 +432,7 @@ LABEL_71:
     v64 = 0LL;
     Thread = 0LL;
     Src = 0LL;
-    v34 = (__int64)v33;
+    v34 = v33;
     v68 = v33;
     v35 = (void *)v63;
     if ( (_QWORD)v63 )
@@ -448,7 +448,7 @@ LABEL_71:
         TokenTrustLink = (__int64)v35;
       }
       v38 = (BYTE9(v63) != 0 ? 4 : 0) | TokenTrustLink & 0xFFFFFFFFFFFFFFF8uLL | BYTE12(v63) & 3;
-      v34 = (__int64)v68;
+      v34 = v68;
     }
     else
     {
@@ -478,7 +478,7 @@ LABEL_71:
     {
       v39 = 1;
 LABEL_59:
-      PspUnlockThreadSecurityExclusive((__int64)v33, v34);
+      PspUnlockThreadSecurityExclusive((__int64)v33, (__int64)v34);
       if ( v64 )
       {
         ObfDereferenceObject(v64);
@@ -488,7 +488,7 @@ LABEL_59:
         }
         if ( v39 )
         {
-          PspWriteTebImpersonationInfo((__int64)v33, v34);
+          PspWriteTebImpersonationInfo((__int64)v33, (__int64)v34);
         }
       }
       goto LABEL_60;

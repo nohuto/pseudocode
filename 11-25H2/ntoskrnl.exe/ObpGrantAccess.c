@@ -153,7 +153,7 @@ LABEL_46:
       }
       *(_DWORD *)(a3 + 20) &= ~(unsigned int)SeComputeCreatorDeniedRights(
                                                (struct _SECURITY_SUBJECT_CONTEXT *)(a3 + 32),
-                                               a3,
+                                               (PACCESS_STATE)a3,
                                                *(_DWORD *)(a3 + 20),
                                                (unsigned int *)v35);
       if ( v35 )

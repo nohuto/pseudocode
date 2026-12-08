@@ -34,7 +34,7 @@ void __fastcall GamingOverlayExperienceManager::HandleShellViewShowRequested(
     }
     LOBYTE(v5) = 1;
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-      (__int64 *)a2,
+      (struct IUnknown *)a2,
       v5);
   }
   catch ( ... )

@@ -42,7 +42,7 @@ __int64 __fastcall KnownEscapeBuildTestCommandBuffer(
   int v25; // ecx
   __int64 v26; // rax
   unsigned int v27; // ecx
-  char *v28; // r12
+  _DWORD *v28; // r12
   char *v29; // r15
   __int64 v30; // rax
   const wchar_t *v31; // r9
@@ -271,12 +271,12 @@ LABEL_52:
           WdLogGlobalForLineNumber = 878;
           goto LABEL_81;
         }
-        v28 = (char *)(a3 + 28);
+        v28 = a3 + 28;
         v29 = (char *)a3 + v36 + 112;
       }
       else
       {
-        v28 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)a3[26], 'KgxD');
+        v28 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)a3[26], 'KgxD');
         if ( !v28 )
         {
           goto LABEL_52;

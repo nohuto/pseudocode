@@ -69,7 +69,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   _DWORD v27[2]; // [rsp+50h] [rbp-B0h] BYREF
   volatile signed __int32 *v28; // [rsp+58h] [rbp-A8h] BYREF
   volatile signed __int32 *v29; // [rsp+60h] [rbp-A0h] BYREF
-  const wchar_t *AumidForTelemetry; // [rsp+68h] [rbp-98h] BYREF
+  RTL_SRWLOCK v30; // [rsp+68h] [rbp-98h] BYREF
   volatile signed __int32 *v31; // [rsp+70h] [rbp-90h] BYREF
   _DWORD *v32; // [rsp+78h] [rbp-88h] BYREF
   volatile signed __int32 *v33; // [rsp+80h] [rbp-80h] BYREF
@@ -300,8 +300,8 @@ LABEL_20:
     v45,
     L"Software\\Microsoft\\Windows\\Shell\\BrandedKey\\",
     L"AppAumid");
-  AumidForTelemetry = SystemSettings::Personalization::GetAumidForTelemetry(v45);
-  PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>((__int64 *)&AumidForTelemetry);
+  v30.Ptr = (PVOID)SystemSettings::Personalization::GetAumidForTelemetry(v45);
+  PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>(&v30);
   v15 = v36;
   v31 = v36;
   if ( v36 )

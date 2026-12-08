@@ -56,7 +56,7 @@ void __fastcall SidebandCapableDeferredFilterFactoryCreate(
     goto LABEL_19;
   }
   v10 = (GUID *)*((_QWORD *)v3 + 23);
-  v6 = IsDeviceInSidebandMode((__int64)Context, &v17);
+  v6 = IsDeviceInSidebandMode(Context, &v17);
   if ( v6 < 0 )
   {
     goto LABEL_19;
@@ -94,7 +94,7 @@ void __fastcall SidebandCapableDeferredFilterFactoryCreate(
   {
 LABEL_19:
     KeWaitForSingleObject(v3 + 752, Executive, 0, 0, 0LL);
-    DeInitSideband((__int64)Context);
+    DeInitSideband(Context);
     KeReleaseMutex((PRKMUTEX)(v3 + 752), 0);
   }
   v12 = (_KEVENT *)*((_QWORD *)v3 + 124);

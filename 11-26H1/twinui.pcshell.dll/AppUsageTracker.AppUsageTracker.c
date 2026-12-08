@@ -35,7 +35,7 @@ __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __in
   *(_QWORD *)(a1 + 88) = 0LL;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 96),
-    a3);
+    (struct IInspectable *)a3);
   *(_DWORD *)(a1 + 104) = a4;
   v8 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64))(*(_QWORD *)a2 + 24LL);
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(a1 + 72));
@@ -50,13 +50,13 @@ __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __in
       v13);
   }
   v10 = (__int64 *)Windows::Internal::FamilySafety::AppLimits::CreateUwpAppStateManager(&v15);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)(a1 + 80), v10);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)(a1 + 80), v10);
   if ( v15 )
   {
     (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v15 + 16LL))(v15);
   }
   v11 = (__int64 *)Windows::Internal::FamilySafety::AppLimits::CreateWin32AppStateManager(&v15);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)(a1 + 88), v11);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)(a1 + 88), v11);
   if ( v15 )
   {
     (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v15 + 16LL))(v15);

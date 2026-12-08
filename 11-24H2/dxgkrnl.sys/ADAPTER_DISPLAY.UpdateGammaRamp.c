@@ -113,7 +113,7 @@ LABEL_40:
           ReferenceCounted::Release((ReferenceCounted *)v9);
           return (unsigned int)v8;
         }
-        inited = ColorSpaceTransformInitIdentityTransform((__int64)(v9 + 8));
+        inited = ColorSpaceTransformInitIdentityTransform((struct _D3DKMDT_GAMMA_RAMP *)(v9 + 8));
       }
       LODWORD(v8) = inited;
       if ( inited < 0 )

@@ -16,7 +16,7 @@
 
 void __fastcall CDragVisual::SetMode(__int64 a1, int a2, __int64 a3)
 {
-  int v4; // edx
+  __int64 v4; // rdx
   int v6; // ebx
   char v7; // r13
   __int64 v8; // rcx
@@ -32,19 +32,19 @@ void __fastcall CDragVisual::SetMode(__int64 a1, int a2, __int64 a3)
   GUID v18; // [rsp+38h] [rbp-28h] BYREF
   _EVENT_DATA_DESCRIPTOR v19; // [rsp+48h] [rbp-18h] BYREF
 
-  v4 = *(_DWORD *)(a1 + 124);
-  if ( a2 != v4 )
+  v4 = *(unsigned int *)(a1 + 124);
+  if ( a2 != (_DWORD)v4 )
   {
     v6 = 4;
     v7 = 0;
-    if ( v4 != 6 )
+    if ( (_DWORD)v4 != 6 )
     {
       v6 = 0;
     }
     v18 = GUID_NULL;
-    if ( v4 == 4
+    if ( (_DWORD)v4 == 4
       && (v8 = *(_QWORD *)(a1 + 88)) != 0
-      && (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v8 + 48LL))(v8) )
+      && (*(unsigned __int8 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v8 + 48LL))(v8, v4, a3) )
     {
       v6 |= 8u;
       v7 = 1;
@@ -128,7 +128,7 @@ LABEL_35:
     {
       v17 = *(_QWORD *)(a1 + 48);
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v17);
-      DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher((__int64 *)&v19, &v17, (__int64)&v18, 0LL);
+      DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v19, &v17, (__int64)&v18, 0LL);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
       CDragVisual::_UpdateThumbnail(a1 - 24, 1u, v6, v7, 0LL);
       DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v19);

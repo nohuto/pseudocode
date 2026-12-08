@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CRegistryVerbsContextMenu::_ShouldRemoveVerb(CRegistryVerbsContextMenu *this, int a2)
 {
-  unsigned int IsRestricted; // ebx
+  __int64 v4; // rbx
   int v5; // r8d
   int v6; // eax
   void *ppvOut; // [rsp+40h] [rbp-49h] BYREF
@@ -30,21 +30,21 @@ __int64 __fastcall CRegistryVerbsContextMenu::_ShouldRemoveVerb(CRegistryVerbsCo
 
   if ( (*((_DWORD *)this + 45) & 0x200) != 0
     || (v9 = 78, CRegistryVerbArray::GetValue((HDSA *)this + 17, a2, 0LL, L"LegacyDisable", 0LL, sz, &v9) < 0)
-    || (IsRestricted = 1, sz[0])
+    || (LODWORD(v4) = 1, sz[0])
     && CLSIDFromString(sz, &pclsid) >= 0
     && IUnknown_QueryService(
          *((IUnknown **)this + 10),
          &GUID_76876e96_d981_4546_94f8_15d00ab4ce3c,
          &GUID_3172bac3_b591_44d9_a889_d1cba78002af,
          &ppvOut) >= 0
-    && (IsRestricted = (*(__int64 (__fastcall **)(void *, CLSID *))(*(_QWORD *)ppvOut + 32LL))(ppvOut, &pclsid) == 0,
+    && (v4 = (*(unsigned int (__fastcall **)(void *, CLSID *))(*(_QWORD *)ppvOut + 32LL))(ppvOut, &pclsid) == 0,
         (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut),
-        !IsRestricted) )
+        !(_DWORD)v4) )
   {
     if ( CRegistryVerbsContextMenu::_SupportsType((HDSA *)this, a2) )
     {
-      IsRestricted = CRegistryVerbsContextMenu::_IsRestricted((HDSA *)this, a2);
-      if ( !IsRestricted )
+      LODWORD(v4) = CRegistryVerbsContextMenu::_IsRestricted((HDSA *)this, a2);
+      if ( !(_DWORD)v4 )
       {
         v10 = 0LL;
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v10);
@@ -65,13 +65,11 @@ __int64 __fastcall CRegistryVerbsContextMenu::_ShouldRemoveVerb(CRegistryVerbsCo
                    0LL,
                    &v11,
                    &v9) < 0
-              || (v5 = v11 & 0xFFF, v6 = (unsigned __int16)(LOWORD(pclsid.Data1) & v5),
-                                    IsRestricted = v6 != v5,
-                                    v6 == v5) )
+              || (v5 = v11 & 0xFFF, v6 = (unsigned __int16)(LOWORD(pclsid.Data1) & v5), v4 = v6 != v5, v6 == v5) )
             {
               if ( CRegistryVerbArray::GetValue((HDSA *)this + 17, a2, 0LL, L"OnlyShowForSyncRoot", 0LL, 0LL, 0LL) >= 0 )
               {
-                IsRestricted = (pclsid.Data2 & 2) == 0;
+                LODWORD(v4) = (pclsid.Data2 & 2) == 0;
               }
             }
           }
@@ -82,8 +80,8 @@ __int64 __fastcall CRegistryVerbsContextMenu::_ShouldRemoveVerb(CRegistryVerbsCo
     }
     else
     {
-      return 1;
+      LODWORD(v4) = 1;
     }
   }
-  return IsRestricted;
+  return (unsigned int)v4;
 }

@@ -673,7 +673,7 @@ LABEL_59:
     }
     v64 = v86;
     v60 = v87;
-    ProfileIdFromInterface = WfpGetProfileIdFromInterface(v86, v62, 0LL, 0LL, (__int64)v87);
+    ProfileIdFromInterface = WfpGetProfileIdFromInterface(v86, v62, 0LL, 0LL, v87);
     AleEdgeIFsInit(a1 + 304, a1 + 360, (__int64)v64[2], 1, ProfileIdFromInterface);
     if ( (_BYTE)auditInformation )
     {

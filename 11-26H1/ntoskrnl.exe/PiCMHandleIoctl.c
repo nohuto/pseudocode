@@ -81,7 +81,7 @@ __int64 __fastcall PiCMHandleIoctl(
   void *v34; // r8
   unsigned int *v35; // r10
   int *v36; // r11
-  char *v37; // r12
+  DEVPROPKEY *v37; // r12
   __int64 v38; // r9
   __int64 v39; // r12
   int v40; // eax
@@ -106,15 +106,15 @@ __int64 __fastcall PiCMHandleIoctl(
   __int64 v59; // [rsp+D8h] [rbp-28h]
   _QWORD v60[2]; // [rsp+E0h] [rbp-20h] BYREF
   __int128 v61; // [rsp+F0h] [rbp-10h]
-  char *v62; // [rsp+100h] [rbp+0h]
+  DEVPROPKEY *v62; // [rsp+100h] [rbp+0h]
   int *v63; // [rsp+108h] [rbp+8h]
   void *v64; // [rsp+110h] [rbp+10h]
-  int v65; // [rsp+118h] [rbp+18h]
+  unsigned int v65; // [rsp+118h] [rbp+18h]
   int v66; // [rsp+11Ch] [rbp+1Ch]
   unsigned int *v67; // [rsp+120h] [rbp+20h]
   __int64 v68; // [rsp+128h] [rbp+28h]
   void *v69; // [rsp+130h] [rbp+30h]
-  char *v70; // [rsp+138h] [rbp+38h]
+  DEVPROPKEY *v70; // [rsp+138h] [rbp+38h]
   _BYTE v71[4]; // [rsp+140h] [rbp+40h] BYREF
   int v72; // [rsp+144h] [rbp+44h]
   int v73; // [rsp+148h] [rbp+48h]
@@ -172,7 +172,7 @@ LABEL_43:
               v12 = v46;
             }
             v21 = *(_QWORD *)&PiPnpRtlCtx;
-            v62 = &v75;
+            v62 = (DEVPROPKEY *)&v75;
             v65 = a4 - 20;
             v63 = &v44;
             v22 = 0;
@@ -272,7 +272,7 @@ LABEL_109:
                                            v47,
                                            (__int64)v41,
                                            v56,
-                                           (__int64)v70,
+                                           v70,
                                            v57,
                                            (__int64)SecurityDescriptor,
                                            v45,

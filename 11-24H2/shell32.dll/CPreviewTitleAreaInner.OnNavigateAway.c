@@ -9,6 +9,6 @@
 __int64 __fastcall CPreviewTitleAreaInner::OnNavigateAway(CPreviewTitleAreaInner *this)
 {
   *((_DWORD *)this + 18) = -1;
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
   return 0LL;
 }

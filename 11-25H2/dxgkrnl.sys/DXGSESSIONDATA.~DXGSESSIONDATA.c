@@ -37,7 +37,7 @@ void __fastcall DXGSESSIONDATA::~DXGSESSIONDATA(DXGSESSIONDATA *this, __int64 a2
   v4 = *((_QWORD *)this + 2360);
   if ( v4 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+    (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v4 + 8LL))(v4, a2, a3);
     *((_QWORD *)this + 2360) = 0LL;
   }
   v5 = (OUTPUTDUPL_SESSION_MGR *)*((_QWORD *)this + 1);

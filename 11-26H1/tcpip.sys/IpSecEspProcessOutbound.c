@@ -134,7 +134,18 @@ LABEL_14:
     IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 8), &v37);
     IPSecGetDstIPsecIPAddrFromFilter(v30, &v35);
     v31 = WfpErrorToNtStatus(v19);
-    IpsecReportPacketDropToPktMon(a1, v31, 50, a5, 0, (__int64)&v37, (__int64)&v35, 0, 0, 0, -536838137);
+    IpsecReportPacketDropToPktMon(
+      (NET_BUFFER_LIST *)a1,
+      v31,
+      50,
+      a5,
+      0,
+      (__int64)&v37,
+      (__int64)&v35,
+      0,
+      0,
+      0,
+      -536838137);
   }
   v27 = WfpErrorToNtStatus(v19);
   IPSecFireDiagEvent((int *)(SecurityContext + 8), 0LL, 0LL, 0, *(_DWORD *)(CurrentSecurityInfo + 4), v27, a1);

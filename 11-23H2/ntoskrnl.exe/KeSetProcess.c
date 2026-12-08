@@ -15,7 +15,7 @@
 
 __int64 __fastcall KeSetProcess(__int64 a1)
 {
-  char CurrentIrql; // r13
+  unsigned __int8 CurrentIrql; // r13
   struct _KPRCB *CurrentPrcb; // rdi
   _QWORD *v4; // rsi
   __int64 v5; // rax
@@ -24,13 +24,13 @@ __int64 __fastcall KeSetProcess(__int64 a1)
   __int64 v9; // r8
   _DWORD *SchedulerAssist; // r9
   __int64 v11; // rdx
-  __int64 v12; // rdi
-  _QWORD *v13; // r12
+  _KQUEUE *v12; // rdi
+  LIST_ENTRY *p_WaitListHead; // r12
   unsigned __int8 v14; // cl
   struct _KPRCB *v15; // r15
   __int64 CurrentThread; // r14
-  int v17; // r8d
-  __int64 *v18; // rdx
+  LONG SignalState; // r8d
+  _KQUEUE **Blink; // rdx
   _DWORD *v19; // r9
   __int64 v20; // rdx
   char IsThreadRunning; // al
@@ -40,7 +40,7 @@ __int64 __fastcall KeSetProcess(__int64 a1)
 
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)CurrentIrql <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
@@ -74,9 +74,9 @@ LABEL_7:
         break;
       case 2:
         *(_BYTE *)(v7 + 17) = 5;
-        v12 = *(_QWORD *)(v7 + 24);
+        v12 = *(_KQUEUE **)(v7 + 24);
         *(_QWORD *)v7 = 0LL;
-        v13 = (_QWORD *)(v12 + 8);
+        p_WaitListHead = &v12->Header.WaitListHead;
         v14 = KeGetCurrentIrql();
         __writecr8(2uLL);
         if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu )
@@ -94,38 +94,38 @@ LABEL_7:
         }
         v15 = KeGetCurrentPrcb();
         CurrentThread = (__int64)v15->CurrentThread;
-        if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+        if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
         {
-          IsThreadRunning = KeIsThreadRunning((__int64)v15->CurrentThread);
+          IsThreadRunning = KeIsThreadRunning(v15->CurrentThread);
           EtwTraceEnqueueWork(CurrentThread, v7, IsThreadRunning);
         }
-        KiAcquireKobjectLockSafe((volatile signed __int32 *)v12);
-        if ( (_QWORD *)*v13 == v13
-          || *(_DWORD *)(v12 + 40) >= *(_DWORD *)(v12 + 44)
-          || *(_QWORD *)(CurrentThread + 232) == v12 && *(_BYTE *)(CurrentThread + 643) == 15
-          || !KiWakeQueueWaiter((__int64)v15, v12, v7) )
+        KiAcquireKobjectLockSafe(&v12->Header.Lock);
+        if ( p_WaitListHead->Flink == p_WaitListHead
+          || v12->CurrentCount >= v12->MaximumCount
+          || *(_KQUEUE **)(CurrentThread + 232) == v12 && *(_BYTE *)(CurrentThread + 643) == 15
+          || !KiWakeQueueWaiter(v15, v12, v7) )
         {
-          v17 = *(_DWORD *)(v12 + 4);
-          *(_DWORD *)(v12 + 4) = v17 + 1;
-          v18 = *(__int64 **)(v12 + 32);
-          if ( *v18 != v12 + 24 )
+          SignalState = v12->Header.SignalState;
+          v12->Header.SignalState = SignalState + 1;
+          Blink = (_KQUEUE **)v12->EntryListHead.Blink;
+          if ( *Blink != (_KQUEUE *)&v12->EntryListHead )
           {
             __fastfail(3u);
           }
-          *(_QWORD *)v7 = v12 + 24;
-          *(_QWORD *)(v7 + 8) = v18;
-          *v18 = v7;
-          *(_QWORD *)(v12 + 32) = v7;
-          if ( !v17 && (_QWORD *)*v13 != v13 )
+          *(_QWORD *)v7 = &v12->EntryListHead;
+          *(_QWORD *)(v7 + 8) = Blink;
+          *Blink = (_KQUEUE *)v7;
+          v12->EntryListHead.Blink = (struct _LIST_ENTRY *)v7;
+          if ( !SignalState && p_WaitListHead->Flink != p_WaitListHead )
           {
-            KiWakeOtherQueueWaiters((__int64)v15, v12);
+            KiWakeOtherQueueWaiters((__int64)v15, (__int64)v12);
           }
         }
         else
         {
           *(_QWORD *)v7 = 0LL;
         }
-        _InterlockedAnd((volatile signed __int32 *)v12, 0xFFFFFF7F);
+        _InterlockedAnd(&v12->Header.Lock, 0xFFFFFF7F);
         CurrentPrcb = v23;
         break;
       case 4:
@@ -142,6 +142,6 @@ LABEL_7:
   *(_QWORD *)(a1 + 16) = a1 + 8;
   *v4 = v4;
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
   return v22;
 }

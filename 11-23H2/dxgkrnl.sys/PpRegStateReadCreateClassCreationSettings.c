@@ -11,7 +11,7 @@
  *     WdmlibRtlInitUnicodeStringEx
  */
 
-int __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, __int64 a2, __int64 a3)
+int __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, PDRIVER_OBJECT a2, __int64 a3)
 {
   int result; // eax
   int inited; // ebx
@@ -31,7 +31,7 @@ int __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, __int
   v12 = 0;
   Handle = 0LL;
   *(_QWORD *)&DestinationString.Length = 0LL;
-  result = PiRegStateOpenClassKey(a1, a2, 1, &v12, &Handle);
+  result = PiRegStateOpenClassKey(a1, (__int64)a2, 1, &v12, &Handle);
   if ( result >= 0 )
   {
     if ( v12 == 2 )
@@ -55,7 +55,7 @@ int __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, __int
     else
     {
       v9 = Handle;
-      if ( *(_QWORD *)(a2 + 48) == -24LL )
+      if ( a2->DriverExtension == (PDRIVER_EXTENSION)-24LL )
       {
         inited = -1073741670;
       }

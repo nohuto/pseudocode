@@ -150,7 +150,13 @@ __int64 __fastcall ObpParseSymbolicLinkEx(
         v54 = 1LL;
         v38[0] = 0x1000000LL;
         v56 = 8LL;
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140C02FD0, byte_14002DA4D, 0LL, 0LL, 8, v44);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140C02FD0,
+          (unsigned __int8 *)byte_14002DA4D,
+          0LL,
+          0LL,
+          8u,
+          (PEVENT_DATA_DESCRIPTOR)v44);
       }
       if ( v30 )
       {

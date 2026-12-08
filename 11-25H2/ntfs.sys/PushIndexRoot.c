@@ -28,11 +28,11 @@
 
 void __fastcall PushIndexRoot(_LIST_ENTRY *a1, __int64 a2, _QWORD *a3)
 {
-  PVOID *v6; // r12
-  unsigned int v7; // r15d
+  unsigned int v6; // r15d
   _DWORD *PoolWithTag; // rbx
+  void *v8; // rcx
   __int64 v9; // r15
-  void *v10; // rcx
+  unsigned int *v10; // r12
   unsigned int v11; // r13d
   __int64 v12; // r9
   LARGE_INTEGER *v13; // rbx
@@ -57,7 +57,7 @@ void __fastcall PushIndexRoot(_LIST_ENTRY *a1, __int64 a2, _QWORD *a3)
   LARGE_INTEGER *IndexBuffer; // [rsp+90h] [rbp-178h]
   unsigned int v33; // [rsp+98h] [rbp-170h]
   _LARGE_MCB Mcb; // [rsp+A0h] [rbp-168h] BYREF
-  PVOID *v35; // [rsp+C0h] [rbp-148h]
+  unsigned int *v35; // [rsp+C0h] [rbp-148h]
   __int64 v36[12]; // [rsp+D0h] [rbp-138h] BYREF
   _QWORD v37[12]; // [rsp+130h] [rbp-D8h] BYREF
   __int128 v38; // [rsp+190h] [rbp-78h] BYREF
@@ -66,7 +66,6 @@ void __fastcall PushIndexRoot(_LIST_ENTRY *a1, __int64 a2, _QWORD *a3)
   __int64 QuadPart; // [rsp+1C0h] [rbp-48h]
 
   memset(&Mcb, 0, sizeof(Mcb));
-  v6 = 0LL;
   v28 = 0LL;
   v38 = 0LL;
   v39 = 0LL;
@@ -75,60 +74,89 @@ void __fastcall PushIndexRoot(_LIST_ENTRY *a1, __int64 a2, _QWORD *a3)
   FsRtlInitializeLargeMcb(&Mcb, NonPagedPoolNx);
   memset(v36, 0, 0x58uLL);
   memset(v37, 0, 0x58uLL);
-  v7 = *(_DWORD *)(*(_QWORD *)(a3[12] + 16LL) + 4LL);
-  PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v7, 'IFtN');
+  v6 = *(_DWORD *)(*(_QWORD *)(a3[12] + 16LL) + 4LL);
+  PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v6, 'IFtN');
   P = PoolWithTag;
   v29 = *(_WORD *)(*a3 + 12LL);
-  memmove(PoolWithTag, *(const void **)(a3[12] + 16LL), v7);
+  memmove(PoolWithTag, *(const void **)(a3[12] + 16LL), v6);
   if ( !*(_DWORD *)(*(_QWORD *)(a2 + 288) + 4LL) )
   {
     NtfsWriteLog((__int64)a1, a2, 0LL, 0, 0LL, 0, 0, 0LL, 0, 0LL, 0, 0, *(_DWORD *)(a2 + 736));
   }
   NtfsDeleteAttributeRecord((__int64)a1, *(_QWORD *)(a2 + 184), 7, (__int64)a3);
-  v9 = a2 + 264;
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(
-                           (_DWORD)a1,
-                           *(_QWORD *)(a2 + 184),
-                           (PCUNICODE_STRING)(a2 + 264),
-                           0LL,
-                           0,
-                           0LL,
-                           0,
-                           (__int64)v36) )
+  if ( NtfsLookupInFileRecord(
+         a1,
+         *(_QWORD *)(a2 + 184),
+         (const UNICODE_STRING *)(*(_QWORD *)(a2 + 184) + 8LL),
+         160LL,
+         (PCUNICODE_STRING)(a2 + 264),
+         0LL,
+         0,
+         0LL,
+         0,
+         (__int64)v36) )
   {
-    goto LABEL_17;
-  }
-  if ( (*(_DWORD *)(a2 + 200) & 0x20) == 0 )
-  {
-    NtfsUpdateScbFromAttribute((__int64)a1, a2, v36[0]);
-  }
-  while ( 1 )
-  {
-    v10 = *(void **)(((unsigned __int64)*((unsigned __int16 *)a3 + 164) << 6) + a3[12] - 64);
-    if ( v10 )
+    if ( (*(_DWORD *)(a2 + 200) & 0x20) == 0 )
     {
-      CcUnpinData(v10);
-      *(_QWORD *)(((unsigned __int64)*((unsigned __int16 *)a3 + 164) << 6) + a3[12] - 64) = v6;
+      NtfsUpdateScbFromAttribute((__int64)a1, a2, v36[0]);
     }
-    memmove(
-      (void *)(a3[12] + 128LL),
-      (const void *)(a3[12] + 64LL),
-      ((unsigned __int64)*((unsigned __int16 *)a3 + 164) << 6) - 128);
-    v9 = a3[12] + 64LL;
-    v30 = v9;
-    *(_QWORD *)v9 = v6;
-    a3[13] += 64LL;
-    a3[38] += 64LL;
-    IndexBuffer = (LARGE_INTEGER *)GetIndexBuffer((__int64)a1, a2, v9, &v28);
-    v6 = *(PVOID **)(v9 + 16);
-    v35 = v6;
-    v11 = PoolWithTag[1] - *PoolWithTag;
-    v33 = v11;
-    if ( !(unsigned int)Feature_1915978043__private_IsEnabledDeviceUsageNoInline()
-      || v11 + *(_DWORD *)v6 <= *((_DWORD *)v6 + 2) )
+  }
+  else
+  {
+    v18 = *(unsigned int *)(a2 + 736);
+    v28 = v18;
+    v19 = *(_QWORD *)(a2 + 192);
+    v20 = *(unsigned int *)(v19 + 356);
+    v21 = (unsigned int)v18;
+    if ( (unsigned int)v18 < (unsigned int)v20 )
     {
-      break;
+      v18 = *(unsigned int *)(v19 + 356);
+      v28 = v18;
+      v21 = v20;
     }
+    NtfsAllocateAttribute((__int64)a1, a2, 0xA0u, (const UNICODE_STRING *)(a2 + 264), 0, 1, 1u, v18, 0LL);
+    if ( (*(_DWORD *)(a2 + 200) & 0x20000) != 0 && *(_QWORD *)(a2 + 24) > v21 && *(_QWORD *)(a2 + 464) > v21 )
+    {
+      *(_QWORD *)(a2 + 464) = v21;
+    }
+    *(_QWORD *)(a2 + 24) = v21;
+    SetFlagInterlocked((unsigned int *)(a2 + 200), 0x20u);
+    LODWORD(Sizea) = 8;
+    NtfsCreateAttributeWithValue(
+      (__int64)a1,
+      *(_QWORD *)(a2 + 184),
+      176,
+      (UNICODE_STRING *)(a2 + 264),
+      &NtfsLarge0,
+      Sizea,
+      0,
+      0LL,
+      1,
+      (char *)v37);
+    PoolWithTag = P;
+  }
+  v8 = *(void **)(((unsigned __int64)*((unsigned __int16 *)a3 + 164) << 6) + a3[12] - 64);
+  if ( v8 )
+  {
+    CcUnpinData(v8);
+    *(_QWORD *)(((unsigned __int64)*((unsigned __int16 *)a3 + 164) << 6) + a3[12] - 64) = 0LL;
+  }
+  memmove(
+    (void *)(a3[12] + 128LL),
+    (const void *)(a3[12] + 64LL),
+    ((unsigned __int64)*((unsigned __int16 *)a3 + 164) << 6) - 128);
+  v9 = a3[12] + 64LL;
+  v30 = v9;
+  *(_QWORD *)v9 = 0LL;
+  a3[13] += 64LL;
+  a3[38] += 64LL;
+  IndexBuffer = (LARGE_INTEGER *)GetIndexBuffer((__int64)a1, a2, v9, &v28);
+  v10 = *(unsigned int **)(v9 + 16);
+  v35 = v10;
+  v11 = PoolWithTag[1] - *PoolWithTag;
+  v33 = v11;
+  if ( (unsigned int)Feature_1915978043__private_IsEnabledDeviceUsageNoInline() && v11 + *v10 > v10[2] )
+  {
     NtfsAttachCorruption_BadOrOrphanFRS(
       (__int64)a1,
       2,
@@ -142,48 +170,21 @@ void __fastcall PushIndexRoot(_LIST_ENTRY *a1, __int64 a2, _QWORD *a3)
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141DEDu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1318381LL);
-LABEL_17:
-    v18 = *(unsigned int *)(a2 + 736);
-    v28 = v18;
-    v19 = *(_QWORD *)(a2 + 192);
-    v20 = *(unsigned int *)(v19 + 356);
-    v21 = (unsigned int)v18;
-    if ( (unsigned int)v18 < (unsigned int)v20 )
-    {
-      v18 = *(unsigned int *)(v19 + 356);
-      v28 = v18;
-      v21 = v20;
-    }
-    NtfsAllocateAttribute((__int64)a1, a2, 0xA0u, (const UNICODE_STRING *)v9, (__int16)v6, 1, 1u, v18, v6);
-    if ( (*(_DWORD *)(a2 + 200) & 0x20000) != 0 && *(_QWORD *)(a2 + 24) > v21 && *(_QWORD *)(a2 + 464) > v21 )
-    {
-      *(_QWORD *)(a2 + 464) = v21;
-    }
-    *(_QWORD *)(a2 + 24) = v21;
-    SetFlagInterlocked((unsigned int *)(a2 + 200), 0x20u);
-    LODWORD(Sizea) = 8;
-    NtfsCreateAttributeWithValue(
-      (__int64)a1,
-      *(_QWORD *)(a2 + 184),
-      176,
-      (UNICODE_STRING *)v9,
-      &NtfsLarge0,
-      Sizea,
-      (__int16)v6,
-      (__int64)v6,
-      1,
-      (char *)v37);
-    PoolWithTag = P;
+    NtfsRaiseStatusInternal(
+      a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 184),
+      1318381LL);
   }
-  memmove((char *)v6 + *(unsigned int *)v6, (char *)PoolWithTag + (unsigned int)*PoolWithTag, v11);
-  *(_QWORD *)(v9 + 24) = (char *)v6 + *(_QWORD *)(v9 - 40) + *(_DWORD *)v6 - *PoolWithTag - *(_QWORD *)(v9 - 48);
+  memmove((char *)v10 + *v10, (char *)PoolWithTag + (unsigned int)*PoolWithTag, v11);
+  *(_QWORD *)(v9 + 24) = (char *)v10 + *(_QWORD *)(v9 - 40) + (int)(*v10 - *PoolWithTag) - *(_QWORD *)(v9 - 48);
   v13 = IndexBuffer;
   *(LARGE_INTEGER *)(v9 + 32) = IndexBuffer[2];
-  v14 = v11 + *((_DWORD *)v6 + 1);
-  *((_DWORD *)v6 + 1) = v14;
+  v14 = v11 + v10[1];
+  v10[1] = v14;
   v15 = P;
-  *((_BYTE *)v6 + 12) = *((_BYTE *)P + 12);
+  *((_BYTE *)v10 + 12) = *((_BYTE *)P + 12);
   v16 = NtfsWriteLog(
           (__int64)a1,
           a2,

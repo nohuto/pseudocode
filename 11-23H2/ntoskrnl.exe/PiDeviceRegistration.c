@@ -71,7 +71,7 @@ LABEL_16:
                     0,
                     *(_QWORD *)&DestinationString.Length,
                     DestinationString.Buffer);
-  PnpUnicodeStringToWstrFree(v12, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v12, (UNICODE_STRING *)a1);
   if ( DeviceRegProp < 0 )
   {
     if ( DeviceRegProp != -1073741275 )

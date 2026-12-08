@@ -51,7 +51,7 @@ __int64 __fastcall MiReplenishCloneLeafPage(__int64 a1)
     MiUnlockWorkingSetShared(v3 + 1024, v11);
     MiWaitForFreePage(v6, 0);
     v1 = 0;
-    v12 = MiLockWorkingSetShared(v3 + 1024);
+    v12 = MiLockWorkingSetShared((_KPROCESS *)(v3 + 1024));
     *(_BYTE *)(a1 + 40) = v12;
     MiMakeSystemAddressValid(BugCheckParameter4, v5, v12, 0);
   }

@@ -17,7 +17,7 @@ void __fastcall FlpReturnNetBufferListChain(PNET_BUFFER_LIST NetBufferLists, ULO
   int v11; // ebp
   MDL *v12; // rcx
   ULONG v13; // eax
-  ULONG v14; // eax
+  unsigned int v14; // eax
   __int64 MdlChain; // rcx
 
   v3 = NetBufferLists->ProtocolReserved[3];
@@ -61,7 +61,7 @@ void __fastcall FlpReturnNetBufferListChain(PNET_BUFFER_LIST NetBufferLists, ULO
   v14 = Count;
   if ( *((_BYTE *)v3 + 92) )
   {
-    v14 = RSCLIBUncoalesceNBLChainAndReturnUncoalescedCount((__int64 *)NetBufferLists);
+    v14 = RSCLIBUncoalesceNBLChainAndReturnUncoalescedCount(NetBufferLists);
   }
   _InterlockedAdd64(
     (volatile signed __int64 *)TcpipGlobalInterlockedPerProcCountersEx

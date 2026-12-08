@@ -12,5 +12,5 @@
 
 __int64 __fastcall KiIpiStallOnPacketTargets(__int64 a1)
 {
-  return KiIpiStallOnPacketTargetsPrcb(a1, (__int64)KeGetCurrentPrcb());
+  return KiIpiStallOnPacketTargetsPrcb(a1, KeGetCurrentPrcb());
 }

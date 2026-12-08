@@ -25,7 +25,7 @@ void __fastcall DevicesUI::~DevicesUI(DevicesUI *this)
     operator delete((__int64)v1);
     *((_QWORD *)this + 56) = 0LL;
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 760);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 760));
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 94);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 93);
   v3 = (__int64 *)*((_QWORD *)this + 92);

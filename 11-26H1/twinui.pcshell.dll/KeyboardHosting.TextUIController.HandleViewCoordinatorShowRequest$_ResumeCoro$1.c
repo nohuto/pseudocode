@@ -59,7 +59,7 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorShowRequ
   int v16; // eax
   __int64 v17; // rdx
   int v18; // ebx
-  volatile signed __int32 **v19; // rcx
+  char *v19; // rcx
   __int64 v20; // rbx
   std::_Ref_count_base *v21; // rcx
   __int64 v22; // rcx
@@ -82,7 +82,7 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorShowRequ
         v2 = (__int64 *)(a1 + 16);
         *((_QWORD *)a1 + 32) = a1 + 16;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)a1 + 36,
+          (struct IUnknown *)a1 + 36,
           0LL);
         v3 = *((_QWORD *)a1 + 35);
         *v2 = v3;
@@ -136,7 +136,7 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorShowRequ
                         (__int64 *)a1 + 7)
                    + 284) = 1;
           tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>((volatile signed __int32 **)a1 + 7);
-          tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v6 + 64));
+          tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v6 + 64));
         }
         if ( !v30 )
         {
@@ -170,7 +170,7 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorShowRequ
           }
           LOBYTE(v17) = v18 >= 0;
           winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-            (__int64 *)a1 + 36,
+            (struct IUnknown *)a1 + 36,
             v17);
           if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)(v6 + 64)) )
           {
@@ -178,10 +178,10 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorShowRequ
                           (volatile signed __int32 **)(v6 + 64),
                           (__int64 *)a1 + 10)
                      + 288) = 1;
-            v19 = (volatile signed __int32 **)(a1 + 80);
+            v19 = a1 + 80;
 LABEL_29:
-            tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>(v19);
-            tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v6 + 64));
+            tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>((volatile signed __int32 **)v19);
+            tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v6 + 64));
           }
         }
         else if ( (*(unsigned __int8 (__fastcall **)(_QWORD, _QWORD, char *))(**(_QWORD **)(v3 + 120) + 8LL))(
@@ -258,7 +258,7 @@ LABEL_43:
           }
           LOBYTE(v24) = v23;
           winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-            (__int64 *)(*((_QWORD *)a1 + 32) + 272LL),
+            (struct IUnknown *)(*((_QWORD *)a1 + 32) + 272LL),
             v24);
           v10 = (__int64 *)(a1 + 48);
           v2 = (__int64 *)(a1 + 16);
@@ -269,7 +269,7 @@ LABEL_43:
                         (volatile signed __int32 **)(v6 + 64),
                         (__int64 *)a1 + 24)
                    + 285) = 1;
-          v19 = (volatile signed __int32 **)(a1 + 192);
+          v19 = a1 + 192;
           goto LABEL_29;
         }
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run(v10);

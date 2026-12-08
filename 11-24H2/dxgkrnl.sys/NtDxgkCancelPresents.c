@@ -22,42 +22,43 @@
 
 __int64 __fastcall NtDxgkCancelPresents(__int128 *a1)
 {
+  __int64 v2; // rcx
   struct _KTHREAD **Current; // rsi
-  __int64 v3; // rbx
-  __int64 v4; // r9
-  struct DXGDEVICE *v5; // rsi
-  int v6; // eax
-  __int64 v7; // rdi
-  unsigned int v8; // ebx
-  const wchar_t *v10; // r9
+  __int64 v4; // rbx
+  __int64 v5; // r9
+  struct DXGDEVICE *v6; // rsi
+  int v7; // eax
+  __int64 v8; // rdi
+  unsigned int v9; // ebx
   const wchar_t *v11; // r9
-  struct DXGDEVICE *v12; // [rsp+50h] [rbp-128h] BYREF
-  struct DXGDEVICE *v13; // [rsp+58h] [rbp-120h] BYREF
+  const wchar_t *v12; // r9
+  struct DXGDEVICE *v13; // [rsp+50h] [rbp-128h] BYREF
+  struct DXGDEVICE *v14; // [rsp+58h] [rbp-120h] BYREF
   __int128 Destination; // [rsp+60h] [rbp-118h] BYREF
-  __int128 v15; // [rsp+70h] [rbp-108h]
-  __int128 v16; // [rsp+80h] [rbp-F8h]
-  _BYTE v17[16]; // [rsp+90h] [rbp-E8h] BYREF
-  _BYTE v18[8]; // [rsp+A0h] [rbp-D8h] BYREF
-  __int64 v19; // [rsp+A8h] [rbp-D0h]
-  char v20; // [rsp+B0h] [rbp-C8h]
-  _BYTE v21[160]; // [rsp+C0h] [rbp-B8h] BYREF
+  __int128 v16; // [rsp+70h] [rbp-108h]
+  __int128 v17; // [rsp+80h] [rbp-F8h]
+  _BYTE v18[16]; // [rsp+90h] [rbp-E8h] BYREF
+  _BYTE v19[8]; // [rsp+A0h] [rbp-D8h] BYREF
+  __int64 v20; // [rsp+A8h] [rbp-D0h]
+  char v21; // [rsp+B0h] [rbp-C8h]
+  _BYTE v22[160]; // [rsp+C0h] [rbp-B8h] BYREF
 
-  v13 = 0LL;
+  v14 = 0LL;
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
   if ( !Current )
   {
-    v8 = -1073741811;
+    v9 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 959;
-    v11 = L"Invalid DXGPROCESS. Returning 0x%I64x";
+    v12 = L"Invalid DXGPROCESS. Returning 0x%I64x";
 LABEL_32:
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v11, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
-    return v8;
+    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v12, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
+    return v9;
   }
   Destination = 0LL;
-  v15 = 0LL;
   v16 = 0LL;
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1 )
+  v17 = 0LL;
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(v2) == 1 )
   {
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
@@ -68,12 +69,12 @@ LABEL_32:
   else
   {
     Destination = *a1;
-    v15 = a1[1];
-    v16 = a1[2];
+    v16 = a1[1];
+    v17 = a1[2];
   }
   if ( (_DWORD)Destination != 48 )
   {
-    v8 = -1073741811;
+    v9 = -1073741811;
     WdLogSingleEntry3(2LL, (unsigned int)Destination, 48LL, -1073741811LL);
     WdLogGlobalForLineNumber = 989;
     DxgkLogInternalTriageEvent(
@@ -86,20 +87,20 @@ LABEL_32:
       -1073741811LL,
       0LL,
       0LL);
-    return v8;
+    return v9;
   }
-  if ( !*((_QWORD *)&v15 + 1) )
+  if ( !*((_QWORD *)&v16 + 1) )
   {
-    v8 = -1073741811;
+    v9 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 995;
-    v11 = L"Invalid CompSurfaceLuid for Cancel Presents, returning 0x%I64x";
+    v12 = L"Invalid CompSurfaceLuid for Cancel Presents, returning 0x%I64x";
     goto LABEL_32;
   }
-  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v12, DWORD1(Destination), Current, &v13);
-  if ( !v13 )
+  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v13, DWORD1(Destination), Current, &v14);
+  if ( !v14 )
   {
-    v8 = -1073741811;
+    v9 = -1073741811;
     WdLogSingleEntry2(2LL, DWORD1(Destination), -1073741811LL);
     WdLogGlobalForLineNumber = 1003;
     DxgkLogInternalTriageEvent(
@@ -112,105 +113,105 @@ LABEL_32:
       0LL,
       0LL,
       0LL);
-    if ( v12 )
+    if ( v13 )
     {
 LABEL_15:
-      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v12 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v13 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v12 + 2), v12);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v13 + 2), v13);
       }
     }
-    return v8;
+    return v9;
   }
-  v3 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 16LL);
-  if ( (*(_DWORD *)(v3 + 3024) & 8) != 0 )
+  v4 = *(_QWORD *)(*((_QWORD *)v14 + 2) + 16LL);
+  if ( (*(_DWORD *)(v4 + 3024) & 8) != 0 )
   {
-    WdLogSingleEntry1(2LL, *(_QWORD *)(*((_QWORD *)v13 + 2) + 16LL));
+    WdLogSingleEntry1(2LL, *(_QWORD *)(*((_QWORD *)v14 + 2) + 16LL));
     WdLogGlobalForLineNumber = 1010;
-    v10 = L"Presentation is not supported on MCDM DXGADAPTER: 0x%I64x";
+    v11 = L"Presentation is not supported on MCDM DXGADAPTER: 0x%I64x";
 LABEL_19:
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v10, v3, 0LL, 0LL, 0LL, 0LL);
-    if ( v12 && _InterlockedExchangeAdd64((volatile signed __int64 *)v12 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v11, v4, 0LL, 0LL, 0LL, 0LL);
+    if ( v13 && _InterlockedExchangeAdd64((volatile signed __int64 *)v13 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
     {
-      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v12 + 2), v12);
+      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v13 + 2), v13);
     }
     return (unsigned int)-1073741811;
   }
-  if ( *(_BYTE *)(v3 + 209) )
+  if ( *(_BYTE *)(v4 + 209) )
   {
-    WdLogSingleEntry1(2LL, *(_QWORD *)(*((_QWORD *)v13 + 2) + 16LL));
+    WdLogSingleEntry1(2LL, *(_QWORD *)(*((_QWORD *)v14 + 2) + 16LL));
     WdLogGlobalForLineNumber = 1016;
-    v10 = L"NtDxgkCancelPresents is not currently supported on para-v adapter: 0x%I64x";
+    v11 = L"NtDxgkCancelPresents is not currently supported on para-v adapter: 0x%I64x";
     goto LABEL_19;
   }
-  DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v17, v13);
-  v19 = v3;
-  v20 = 0;
-  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v18);
-  if ( *(_DWORD *)(v3 + 200) == 1 )
+  DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v18, v14);
+  v20 = v4;
+  v21 = 0;
+  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
+  if ( *(_DWORD *)(v4 + 200) == 1 )
   {
-    v5 = v13;
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v21, (__int64)v13, 2, v4, 0);
-    v6 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v21, 0LL);
-    v7 = v6;
-    if ( v6 >= 0 )
+    v6 = v14;
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v22, (__int64)v14, 2, v5, 0);
+    v7 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v22, 0LL);
+    v8 = v7;
+    if ( v7 >= 0 )
     {
-      v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _QWORD))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v3 + 3176) + 736LL) + 8LL)
+      v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _QWORD))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v4 + 3176) + 736LL) + 8LL)
                                                                                              + 1088LL))(
-             *((_QWORD *)v5 + 100),
-             *((_QWORD *)&v15 + 1),
+             *((_QWORD *)v6 + 100),
+             *((_QWORD *)&v16 + 1),
+             v17,
              v16,
-             v15,
              HIDWORD(Destination),
              DWORD2(Destination),
-             *((_QWORD *)&v16 + 1));
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v21);
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v18);
-      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v17);
-      if ( v12 )
+             *((_QWORD *)&v17 + 1));
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v22);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
+      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v18);
+      if ( v13 )
       {
         goto LABEL_15;
       }
-      return v8;
+      return v9;
     }
-    WdLogSingleEntry1(2LL, v6);
+    WdLogSingleEntry1(2LL, v7);
     WdLogGlobalForLineNumber = 1036;
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Failed to acquire CoreDeviceAccess, returning 0x%I64x",
-      v7,
+      v8,
       0LL,
       0LL,
       0LL,
       0LL);
-    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v21);
-    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v18);
-    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v17);
-    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v12);
+    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v22);
+    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
+    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v18);
+    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v13);
   }
   else
   {
-    LODWORD(v7) = -1073741823;
-    WdLogSingleEntry2(2LL, v3, -1073741823LL);
+    LODWORD(v8) = -1073741823;
+    WdLogSingleEntry2(2LL, v4, -1073741823LL);
     WdLogGlobalForLineNumber = 1027;
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"DXGADAPTER: 0x%I64x stopped, returning 0x%I64x",
-      v3,
+      v4,
       -1073741823LL,
       0LL,
       0LL,
       0LL);
-    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v18);
-    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v17);
-    if ( v12 && _InterlockedExchangeAdd64((volatile signed __int64 *)v12 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
+    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v18);
+    if ( v13 && _InterlockedExchangeAdd64((volatile signed __int64 *)v13 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
     {
-      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v12 + 2), v12);
+      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v13 + 2), v13);
     }
   }
-  return (unsigned int)v7;
+  return (unsigned int)v8;
 }

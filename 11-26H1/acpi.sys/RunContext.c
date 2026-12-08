@@ -18,8 +18,8 @@
 
 __int64 __fastcall RunContext(_QWORD *Entry)
 {
-  char *v1; // r13
-  char **v3; // rax
+  _QWORD *v1; // r13
+  _QWORD *v3; // rax
   char v4; // bp
   bool v5; // zf
   __int64 v6; // rax
@@ -36,7 +36,7 @@ __int64 __fastcall RunContext(_QWORD *Entry)
   void *v17; // r8
   int v18; // eax
   _QWORD *v19; // r14
-  __int64 (__fastcall *v20)(); // rsi
+  LONG (__fastcall *v20)(__int64, int, __int64); // rsi
   __int64 v21; // rbp
   __int64 v22; // r15
   __int64 v23; // r14
@@ -46,8 +46,8 @@ __int64 __fastcall RunContext(_QWORD *Entry)
   __int64 v27; // r10
   _QWORD **v28; // rsi
   _QWORD *v29; // r9
-  __int64 v30; // rcx
-  char **v31; // rax
+  _QWORD *v30; // rcx
+  _QWORD *v31; // rax
   struct _KTHREAD *v32; // r10
   __int64 v33; // r9
   __int64 v34; // rdx
@@ -59,15 +59,15 @@ __int64 __fastcall RunContext(_QWORD *Entry)
   __int64 v41; // rdx
   char v42; // [rsp+60h] [rbp+8h]
 
-  v1 = (char *)(Entry + 49);
-  if ( *(char **)v1 == v1 )
+  v1 = Entry + 49;
+  if ( (_QWORD *)*v1 == v1 )
   {
-    v3 = (char **)qword_14008C688;
+    v3 = (_QWORD *)qword_14008C688;
     if ( *(__int64 **)qword_14008C688 != &RunningContextListHead )
     {
       goto LABEL_55;
     }
-    *(_QWORD *)v1 = &RunningContextListHead;
+    *v1 = &RunningContextListHead;
     Entry[50] = v3;
     *v3 = v1;
     qword_14008C688 = (__int64)(Entry + 49);
@@ -189,14 +189,14 @@ __int64 __fastcall RunContext(_QWORD *Entry)
       v19 = (_QWORD *)Entry[13];
       if ( v19 )
       {
-        v20 = (__int64 (__fastcall *)())v19[11];
+        v20 = (LONG (__fastcall *)(__int64, int, __int64))v19[11];
         v21 = v19[4];
         v22 = v19[12];
         v23 = v19[13];
       }
       else
       {
-        v20 = (__int64 (__fastcall *)())Entry[21];
+        v20 = (LONG (__fastcall *)(__int64, int, __int64))Entry[21];
         v21 = Entry[9];
         v22 = Entry[22];
         v23 = Entry[23];
@@ -225,7 +225,7 @@ __int64 __fastcall RunContext(_QWORD *Entry)
       }
       else if ( v13 == 32771 )
       {
-        RestartContext(Entry, 0LL);
+        RestartContext((__int64)Entry, 0);
       }
       else if ( v20 )
       {
@@ -290,16 +290,16 @@ __int64 __fastcall RunContext(_QWORD *Entry)
   }
   if ( !v42 )
   {
-    v30 = *(_QWORD *)v1;
-    if ( *(char **)(*(_QWORD *)v1 + 8LL) == v1 )
+    v30 = (_QWORD *)*v1;
+    if ( *(_QWORD **)(*v1 + 8LL) == v1 )
     {
-      v31 = (char **)Entry[50];
-      if ( *v31 == v1 )
+      v31 = (_QWORD *)Entry[50];
+      if ( (_QWORD *)*v31 == v1 )
       {
-        *v31 = (char *)v30;
-        *(_QWORD *)(v30 + 8) = v31;
+        *v31 = v30;
+        v30[1] = v31;
         Entry[50] = v1;
-        *(_QWORD *)v1 = v1;
+        *v1 = v1;
         Entry[51] = 0LL;
         goto LABEL_45;
       }

@@ -26,8 +26,8 @@ _BOOL8 __fastcall NtUserUpdateDefaultDesktopThumbnail(
   __int64 v15; // rdx
   __int64 v16; // rcx
   void *v17; // rax
-  __int128 v19; // [rsp+40h] [rbp-28h] BYREF
-  __int128 v20; // [rsp+50h] [rbp-18h] BYREF
+  struct tagRECT v19; // [rsp+40h] [rbp-28h] BYREF
+  struct tagRECT v20; // [rsp+50h] [rbp-18h] BYREF
 
   EnterCrit(0LL, 0LL);
   if ( a1 )
@@ -43,8 +43,8 @@ _BOOL8 __fastcall NtUserUpdateDefaultDesktopThumbnail(
   {
     v11 = 0LL;
   }
-  v20 = *UmpDetail::ReadFromUser<tagRECT>(&v20, a2);
-  v19 = *UmpDetail::ReadFromUser<tagRECT>(&v19, a3);
+  v20 = (struct tagRECT)*UmpDetail::ReadFromUser<tagRECT>(&v20, a2);
+  v19 = (struct tagRECT)*UmpDetail::ReadFromUser<tagRECT>(&v19, a3);
   if ( !v11 || IsTopLevelWindow(v11) && (unsigned int)IsWindowDesktopComposed(v11) )
   {
     v14 = PtiCurrent();
@@ -53,7 +53,7 @@ _BOOL8 __fastcall NtUserUpdateDefaultDesktopThumbnail(
       && (!v11 || (v10 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 63968), *(_QWORD *)(v11 + 24) == v10)) )
     {
       v17 = (void *)ReferenceDwmApiPort(v10, v9);
-      updated = DwmAsyncUpdateDefaultDesktopThumbnail(v17, a1, &v20, &v19, a4, a5);
+      updated = DwmAsyncUpdateDefaultDesktopThumbnail(v17, a1, (__int128 *)&v20.left, (__int128 *)&v19.left, a4, a5);
     }
     else
     {

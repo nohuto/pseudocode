@@ -115,7 +115,7 @@ __int64 PnprQuiesceProcessors()
     LOBYTE(v0) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v0);
   }
-  KeInitializeDpc(&Dpc, PnprQuiesceProcessorDpc, DeferredContext);
+  KeInitializeDpc(&Dpc, (PKDEFERRED_ROUTINE)PnprQuiesceProcessorDpc, DeferredContext);
   v4 = &KeActiveProcessors;
   Dpc.Importance = 2;
   v5 = &KeActiveProcessors;

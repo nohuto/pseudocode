@@ -22,11 +22,11 @@ __int64 __fastcall CMonitorManager::InitializeMonitorRestartTimer(
   LPCRITICAL_SECTION v10[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v5 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x37u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, pv);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x37u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, pv);
   }
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v10, (struct _RTL_CRITICAL_SECTION *)(pv + 256));
   ThreadpoolTimer = CreateThreadpoolTimer(CMonitorManager::OnCheckForMonitorRestartWorker, pv, 0LL);
@@ -48,15 +48,11 @@ __int64 __fastcall CMonitorManager::InitializeMonitorRestartTimer(
     }
     v5 = v8;
     if ( v8 < 0
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x38u,
-        (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-        v8);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x38u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v8);
     }
   }
   ATL::CCritSecLock::~CCritSecLock(v10);

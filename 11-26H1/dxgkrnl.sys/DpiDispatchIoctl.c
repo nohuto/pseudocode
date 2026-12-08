@@ -18,7 +18,7 @@ __int64 __fastcall DpiDispatchIoctl(__int64 a1, _IRP *a2)
   __int64 v7; // rsi
   _IO_REMOVE_LOCK *v8; // r14
   NTSTATUS v9; // eax
-  unsigned int v10; // ebx
+  unsigned __int32 v10; // ebx
   __int64 (__fastcall *v11)(__int64, _IRP *); // rax
   NTSTATUS v12; // eax
   __int64 v13; // r8
@@ -33,7 +33,7 @@ __int64 __fastcall DpiDispatchIoctl(__int64 a1, _IRP *a2)
 
   if ( bTracingEnabled )
   {
-    EtwStackLocation = LoadEtwStackLocation(v17, (__int64)a2);
+    EtwStackLocation = LoadEtwStackLocation(v17, a2);
     v18 = *(_OWORD *)EtwStackLocation;
     v19 = *((_OWORD *)EtwStackLocation + 1);
     v20 = *((_OWORD *)EtwStackLocation + 2);

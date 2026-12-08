@@ -18,12 +18,11 @@ __int64 __fastcall KiCompleteDirectSwitchThread(struct _KPRCB *a1, __int64 a2)
   unsigned __int64 updated; // rax
   struct _KPRCB *CurrentPrcb; // rcx
   unsigned __int64 v7; // rdi
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   struct _SINGLE_LIST_ENTRY *Next; // rcx
   unsigned __int64 v10; // rax
-  unsigned __int32 v11; // eax
-  __int64 v12; // rdx
-  unsigned __int32 v13; // ett
+  signed __int32 v11; // eax
+  signed __int32 v12; // ett
 
   result = *(unsigned int *)(a2 + 120);
   if ( (result & 0x20) != 0 )
@@ -33,7 +32,7 @@ __int64 __fastcall KiCompleteDirectSwitchThread(struct _KPRCB *a1, __int64 a2)
     updated = KiUpdateTotalCyclesCurrentThread(a1, a2, 0LL);
     CurrentPrcb = KeGetCurrentPrcb();
     v7 = updated;
-    SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+    SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
@@ -41,14 +40,12 @@ __int64 __fastcall KiCompleteDirectSwitchThread(struct _KPRCB *a1, __int64 a2)
       do
       {
         v12 = v11;
-        LODWORD(v12) = v11 & 0xFFDFFFFF;
-        v13 = v11;
-        v11 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v11 & 0xFFDFFFFF, v11);
+        v11 = _InterlockedCompareExchange(SchedulerAssist, v11 & 0xFFDFFFFF, v11);
       }
-      while ( v13 != v11 );
+      while ( v12 != v11 );
       if ( (v11 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb, v12, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

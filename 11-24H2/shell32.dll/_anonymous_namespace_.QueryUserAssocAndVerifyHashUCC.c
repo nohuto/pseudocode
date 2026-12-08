@@ -39,7 +39,7 @@ __int64 __fastcall anonymous_namespace_::QueryUserAssocAndVerifyHashUCC(
   unsigned int v18; // r9d
   unsigned int v19; // ebx
   const unsigned __int16 *v20; // rax
-  __int128 v22; // [rsp+30h] [rbp-61h] BYREF
+  IID v22; // [rsp+30h] [rbp-61h] BYREF
   int v23; // [rsp+40h] [rbp-51h] BYREF
   const WCHAR *v24; // [rsp+48h] [rbp-49h] BYREF
   const unsigned __int16 *v25; // [rsp+50h] [rbp-41h] BYREF
@@ -65,8 +65,8 @@ __int64 __fastcall anonymous_namespace_::QueryUserAssocAndVerifyHashUCC(
   {
     _InterlockedIncrement(v26 + 76);
   }
-  *(_QWORD *)&v22 = &v26;
-  *((_QWORD *)&v22 + 1) = a2;
+  *(_QWORD *)&v22.Data1 = &v26;
+  *(_QWORD *)v22.Data4 = a2;
   v24 = 0LL;
   v23 = 0;
   v10 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v24);

@@ -213,7 +213,7 @@ __int64 __fastcall TcpBeginTcbSend(
   unsigned int v172; // [rsp+ECh] [rbp-54h] BYREF
   unsigned int v173; // [rsp+F0h] [rbp-50h]
   __int64 v174; // [rsp+F8h] [rbp-48h] BYREF
-  __int64 v175; // [rsp+100h] [rbp-40h]
+  __int128 *v175; // [rsp+100h] [rbp-40h]
   __int64 *v176; // [rsp+108h] [rbp-38h]
   __int64 v177; // [rsp+110h] [rbp-30h]
   unsigned int v178; // [rsp+118h] [rbp-28h]
@@ -253,7 +253,7 @@ __int64 __fastcall TcpBeginTcbSend(
   v12 = a3;
   v188 = a1;
   v13 = a7;
-  v175 = (__int64)a2;
+  v175 = a2;
   v14 = *(_DWORD *)(a1 + 124);
   v173 = v14 >> 2;
   v171 = a3;
@@ -276,7 +276,7 @@ __int64 __fastcall TcpBeginTcbSend(
     v11 = &v189;
     LODWORD(v189) = *(_DWORD *)(v10 + 140);
     v18 = *(_QWORD *)(v10 + 472);
-    v175 = (__int64)&v189;
+    v175 = &v189;
     *((_QWORD *)&v189 + 1) = v18;
     if ( v18 )
     {
@@ -483,14 +483,14 @@ LABEL_44:
         (__int64)v64,
         v170,
         *(__int64 *)&v196.Data1);
-      v11 = (__int128 *)v175;
+      v11 = v175;
       v13 = v184;
     }
   }
   v66 = *(_QWORD *)(v10 + 24);
   v174 = 0LL;
   v67 = &v174;
-  v175 = 192 * v13;
+  v175 = (__int128 *)(192 * v13);
   v68 = 0LL;
   v181 = *(_QWORD *)(v66 + 128);
   v69 = *(_DWORD *)(v10 + 808);
@@ -721,7 +721,7 @@ LABEL_44:
         LODWORD(v12) = v12 - v78;
         v75 = v169 - v78;
         v169 -= v78;
-        *(_QWORD *)(v181 + v175 + 56) += v168;
+        *(_QWORD *)((char *)v175 + v181 + 56) += v168;
         v166 = (__int64 *)*v90;
         *v182 |= 1u;
         v96 = *(_WORD *)(v10 + 776);
@@ -857,7 +857,7 @@ LABEL_153:
     }
     if ( *(_DWORD *)v11 - *(_DWORD *)(v10 + 144) >= 0 )
     {
-      ++*(_QWORD *)(v181 + v175 + 56);
+      ++*(_QWORD *)((char *)v175 + v181 + 56);
       if ( *(_BYTE *)(*(_QWORD *)(v10 + 24) + 159LL) != 1 )
       {
         goto LABEL_198;
@@ -897,7 +897,7 @@ LABEL_153:
     }
     else
     {
-      ++*(_DWORD *)(v181 + v175 + 64);
+      ++*(_DWORD *)((char *)v175 + v181 + 64);
       if ( (*(_DWORD *)(v10 + 808) & 0x10000) != 0 )
       {
         goto LABEL_198;

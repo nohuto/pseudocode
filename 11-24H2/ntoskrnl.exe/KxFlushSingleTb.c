@@ -19,14 +19,13 @@ __int64 __fastcall KxFlushSingleTb(__int64 a1, unsigned int a2, int a3)
   struct _KPRCB *CurrentPrcb; // rbp
   char *p_StaticAffinity; // rsi
   struct _KAFFINITY_EX *ActiveProcessors; // rbx
-  __int64 v10; // rdx
   __int64 result; // rax
-  signed __int32 v12[8]; // [rsp+0h] [rbp-68h] BYREF
-  __int128 v13; // [rsp+40h] [rbp-28h] BYREF
+  signed __int32 v11[8]; // [rsp+0h] [rbp-68h] BYREF
+  __int128 v12; // [rsp+40h] [rbp-28h] BYREF
 
   v3 = 2147483650LL;
-  *((_QWORD *)&v13 + 1) = a2;
-  *(_QWORD *)&v13 = a1;
+  *((_QWORD *)&v12 + 1) = a2;
+  *(_QWORD *)&v12 = a1;
   v5 = 1;
   if ( a3 != 1 )
   {
@@ -45,7 +44,7 @@ __int64 __fastcall KxFlushSingleTb(__int64 a1, unsigned int a2, int a3)
   }
   else
   {
-    _InterlockedOr(v12, 0);
+    _InterlockedOr(v11, 0);
     p_StaticAffinity = (char *)&CurrentPrcb->StaticAffinity;
     ActiveProcessors = (struct _KAFFINITY_EX *)CurrentPrcb->CurrentThread->ApcState.Process->ActiveProcessors;
     CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Reserved = 0;
@@ -58,18 +57,10 @@ __int64 __fastcall KxFlushSingleTb(__int64 a1, unsigned int a2, int a3)
     KeRemoveProcessorAffinityEx(&CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count, CurrentPrcb->Number);
     v5 = 0;
   }
-  KiIpiSendRequestEx(
-    (__int64)CurrentPrcb,
-    v5,
-    p_StaticAffinity,
-    &v13,
-    v3,
-    (__int64)KiFlushSingleTbWorker,
-    (__int64)&v13);
+  KiIpiSendRequestEx(CurrentPrcb, v5, p_StaticAffinity, &v12, v3, (__int64)KiFlushSingleTbWorker, (__int64)&v12);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v10) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

@@ -63,7 +63,7 @@ __int64 __fastcall ndisPktMonFilterRegister(__int64 a1)
     v10 = 22;
     goto LABEL_38;
   }
-  v3 = PktMonClientSetCompProperty(a1 + 784, 9, (__int64)v12, 1u);
+  v3 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 9, (__int64)v12, 1u);
   if ( v3 )
   {
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -73,7 +73,7 @@ __int64 __fastcall ndisPktMonFilterRegister(__int64 a1)
     v10 = 23;
     goto LABEL_38;
   }
-  v3 = PktMonClientSetCompProperty(a1 + 784, 1, a1 + 680, 4u);
+  v3 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 1, a1 + 680, 4u);
   if ( v3 )
   {
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -83,7 +83,7 @@ __int64 __fastcall ndisPktMonFilterRegister(__int64 a1)
     v10 = 24;
     goto LABEL_38;
   }
-  v3 = PktMonClientSetCompProperty(a1 + 784, 2, *(_QWORD *)(a1 + 32) + 4056LL, 4u);
+  v3 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 2, *(_QWORD *)(a1 + 32) + 4056LL, 4u);
   if ( v3 )
   {
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -96,7 +96,7 @@ __int64 __fastcall ndisPktMonFilterRegister(__int64 a1)
   v4 = *(_QWORD *)(a1 + 112);
   if ( v4 )
   {
-    v3 = PktMonClientSetCompProperty(a1 + 784, 3, v4 + 680, 4u);
+    v3 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 3, v4 + 680, 4u);
     if ( v3 )
     {
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -105,13 +105,13 @@ __int64 __fastcall ndisPktMonFilterRegister(__int64 a1)
         goto LABEL_38;
       }
 LABEL_20:
-      PktMonClientComponentUnregister((__int64 *)(a1 + 784));
+      PktMonClientComponentUnregister((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784));
       goto LABEL_12;
     }
   }
   if ( FILTER_TEST_FLAG((const struct _NDIS_FILTER_BLOCK *)a1, 0x8000) )
   {
-    v3 = PktMonClientSetCompProperty(a1 + 784, 5, a1 + 336, 4u);
+    v3 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 5, a1 + 336, 4u);
     if ( v3 )
     {
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -126,7 +126,7 @@ LABEL_20:
   if ( !*(_QWORD *)(v7 + 208) && !*(_QWORD *)(v7 + 232) && !*(_QWORD *)(a1 + 584) && !*(_QWORD *)(a1 + 608) )
   {
     v11 = 1;
-    v3 = PktMonClientSetCompProperty(a1 + 784, 8, (__int64)&v11, 1u);
+    v3 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 8, (__int64)&v11, 1u);
     if ( v3 )
     {
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

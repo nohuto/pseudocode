@@ -7,51 +7,51 @@
  *     PciConfigPinToLine
  */
 
-__int64 __fastcall PciBusEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall PciBusEjectInterface(ULONG_PTR a1, _IRP *a2)
 {
   __int64 DeviceExtension; // rax
-  __int64 v4; // r8
-  __int64 v6; // rdx
+  _IO_STACK_LOCATION *CurrentStackLocation; // r8
+  _LARGE_INTEGER ByteOffset; // rdx
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v4 = *(_QWORD *)(a2 + 184);
-  if ( *(_WORD *)(v4 + 16) < 0x40u )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x40u )
   {
     return 3221225485LL;
   }
-  if ( *(_WORD *)(v4 + 18) > 2u )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Version > 2u )
   {
     return 3221225659LL;
   }
-  v6 = *(_QWORD *)(v4 + 24);
-  *(_QWORD *)(v6 + 16) = PciConfigPinToLine;
-  *(_QWORD *)(v6 + 24) = PciConfigPinToLine;
-  *(_QWORD *)(v6 + 32) = AcpiWrapperReadConfig;
-  *(_QWORD *)(v6 + 40) = AcpiWrapperWriteConfig;
-  *(_QWORD *)(v6 + 48) = PciConfigPinToLine;
-  *(_QWORD *)(v6 + 56) = PciConfigPinToLine;
-  *(_DWORD *)v6 = 131136;
-  *(_QWORD *)(v6 + 8) = DeviceExtension;
-  if ( *(_WORD *)(v4 + 16) >= 0x48u )
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+  *(_QWORD *)(ByteOffset.QuadPart + 16) = PciConfigPinToLine;
+  *(_QWORD *)(ByteOffset.QuadPart + 24) = PciConfigPinToLine;
+  *(_QWORD *)(ByteOffset.QuadPart + 32) = AcpiWrapperReadConfig;
+  *(_QWORD *)(ByteOffset.QuadPart + 40) = AcpiWrapperWriteConfig;
+  *(_QWORD *)(ByteOffset.QuadPart + 48) = PciConfigPinToLine;
+  *(_QWORD *)(ByteOffset.QuadPart + 56) = PciConfigPinToLine;
+  *(_DWORD *)ByteOffset.QuadPart = 131136;
+  *(_QWORD *)(ByteOffset.QuadPart + 8) = DeviceExtension;
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size >= 0x48u )
   {
-    *(_WORD *)v6 = 72;
-    *(_QWORD *)(v6 + 64) = PciGetRootBusCapability;
+    *(_WORD *)ByteOffset.QuadPart = 72;
+    *(_QWORD *)(ByteOffset.QuadPart + 64) = PciGetRootBusCapability;
   }
-  if ( *(_WORD *)(v4 + 16) >= 0x50u )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size >= 0x50u )
   {
     if ( (*(_DWORD *)(*((_QWORD *)AcpiInformation + 1) + 112LL) & 0x4000) != 0 )
     {
-      *(_WORD *)v6 = 88;
-      *(_QWORD *)(v6 + 72) = PciExpressWakeControl;
+      *(_WORD *)ByteOffset.QuadPart = 88;
+      *(_QWORD *)(ByteOffset.QuadPart + 72) = PciExpressWakeControl;
     }
     else
     {
-      *(_QWORD *)(v6 + 72) = 0LL;
+      *(_QWORD *)(ByteOffset.QuadPart + 72) = 0LL;
     }
   }
-  if ( *(_WORD *)(v4 + 16) >= 0x58u )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size >= 0x58u )
   {
-    *(_QWORD *)(v6 + 80) = PciConfigPinToLine;
+    *(_QWORD *)(ByteOffset.QuadPart + 80) = PciConfigPinToLine;
   }
   PciConfigPinToLine(DeviceExtension);
   return 0LL;

@@ -12,9 +12,9 @@
  *     memset_0
  */
 
-__int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, __int64 a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, PDEVICE_OBJECT a3, __int64 a4, __int64 a5, char a6)
 {
-  unsigned __int16 v7; // dx
+  unsigned __int16 StackSize; // dx
   void *v8; // rcx
   __int64 result; // rax
   PVOID Pool2; // rdi
@@ -29,10 +29,10 @@ __int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, __int64 a3, __int64 a4,
   *(_OWORD *)(a1 + 24) = 0LL;
   *(_OWORD *)(a1 + 40) = 0LL;
   *(_QWORD *)(a1 + 56) = 0LL;
-  v7 = *(char *)(a3 + 76);
-  *(_WORD *)(a1 + 72) = v7;
+  StackSize = a3->StackSize;
+  *(_WORD *)(a1 + 72) = StackSize;
   *(_WORD *)(a1 + 74) = 0;
-  if ( (unsigned __int8)v7 <= 0xFu )
+  if ( (unsigned __int8)StackSize <= 0xFu )
   {
     v8 = (void *)(a1 + 88);
     *(_QWORD *)(a1 + 80) = v8;
@@ -41,7 +41,7 @@ __int64 __fastcall FsFilterCtrlInit(__int64 a1, char a2, __int64 a3, __int64 a4,
     *(_WORD *)(a1 + 72) = 15;
     return result;
   }
-  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 32LL * v7, 'gmSF');
+  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 32LL * StackSize, 'gmSF');
   if ( Pool2 )
   {
     goto LABEL_4;

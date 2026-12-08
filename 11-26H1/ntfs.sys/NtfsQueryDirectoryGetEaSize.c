@@ -166,7 +166,7 @@ char __fastcall NtfsQueryDirectoryGetEaSize(
         v13 = NtfsCreateFcb(a1, a2, v24, *v15, v33, &v40);
         v38 = v13;
         v34 = 1;
-        if ( NtfsAcquireSharedFcb(a1, v13, 0LL, 3) )
+        if ( NtfsAcquireSharedFcb((GUID *)a1, v13, 0LL, 3) )
         {
           break;
         }
@@ -174,10 +174,10 @@ char __fastcall NtfsQueryDirectoryGetEaSize(
         NtfsReleaseFcbEx(a1, *(_QWORD *)(a3 + 184), 0);
         v14 = (__int64)a9;
         *a9 = 0;
-        NtfsAcquireSharedFcb(a1, v13, 0LL, 1);
+        NtfsAcquireSharedFcb((GUID *)a1, v13, 0LL, 1);
         v11 = 1;
         v35 = 1;
-        NtfsAcquireSharedFcb(a1, v15[23], (__int64)v15, 0);
+        NtfsAcquireSharedFcb((GUID *)a1, v15[23], (__int64)v15, 0);
         *a9 = 1;
         if ( NtfsCanContinueIndexEnumeration(v30, a4, a3) )
         {

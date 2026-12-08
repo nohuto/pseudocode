@@ -13,7 +13,7 @@
 void __fastcall CSplashScreenUIController::~CSplashScreenUIController(CSplashScreenUIController *this)
 {
   wil::locked_struct<CSplashScreenUIController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~locked_struct<CSplashScreenUIController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((char *)this + 104);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 80);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 80));
   if ( *((int *)this + 10) >= 0 )
   {
     CDUIResourceManager::UninitThread(g_resmgrSplashScreenDUI);

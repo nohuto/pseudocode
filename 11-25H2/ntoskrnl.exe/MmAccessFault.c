@@ -82,7 +82,7 @@ __int64 __fastcall MmAccessFault(
   unsigned int FileExtents; // edi
   _QWORD *v18; // r8
   unsigned __int64 v19; // r9
-  __int64 v20; // rbx
+  _MMSUPPORT_FULL *v20; // rbx
   struct _KTHREAD *CurrentThread; // rax
   char v22; // al
   __int64 v24; // rcx
@@ -109,7 +109,7 @@ __int64 __fastcall MmAccessFault(
   __int128 v45; // [rsp+A0h] [rbp-60h]
   PSLIST_ENTRY ListEntry[2]; // [rsp+B0h] [rbp-50h] BYREF
   __int128 v47; // [rsp+C0h] [rbp-40h]
-  __int64 v48; // [rsp+D0h] [rbp-30h]
+  unsigned __int64 v48; // [rsp+D0h] [rbp-30h]
   _OWORD v49[2]; // [rsp+E0h] [rbp-20h] BYREF
   __int128 v50; // [rsp+100h] [rbp+0h]
   __int128 v51; // [rsp+110h] [rbp+10h]
@@ -234,7 +234,7 @@ __int64 __fastcall MmAccessFault(
     {
       v30 = v39;
       if ( (unsigned __int64)v39 < 0xFFFF800000000000uLL
-        && *((_QWORD *)&v45 + 1) != qword_140E2DCE8
+        && *((_QWORD *)&v45 + 1) != qword_140E2DCE8[0]
         && (!qword_140E2DCF0 || *((_QWORD *)&v45 + 1) != qword_140E2DCF0) )
       {
         v31 = BugCheckParameter2a[1];
@@ -296,7 +296,7 @@ __int64 __fastcall MmAccessFault(
       }
       *((_QWORD *)&v45 + 1) = 0LL;
     }
-    v20 = *((_QWORD *)&v42 + 1);
+    v20 = (_MMSUPPORT_FULL *)*((_QWORD *)&v42 + 1);
     MiUnlockFaultPageTable((__int64)&v42 + 8);
     if ( (BYTE5(v43) & 1) != 0 )
     {
@@ -304,7 +304,7 @@ __int64 __fastcall MmAccessFault(
     }
     else
     {
-      MiUnlockWorkingSetShared(v20, BYTE4(v43));
+      MiUnlockWorkingSetShared((__int64)v20, BYTE4(v43));
     }
 LABEL_24:
     if ( (BugCheckParameter2a[0] & 0x20) != 0 )
@@ -358,7 +358,7 @@ LABEL_28:
     }
     if ( (_QWORD)v47 )
     {
-      MiReplenishSlabAllocator(v47, v48, (unsigned __int8)((BugCheckParameter2a[0] & 0x100) == 0) << 17);
+      MiReplenishSlabAllocator(v47, v48, ((BugCheckParameter2a[0] & 0x100) == 0) << 17);
       if ( *((_QWORD *)&v47 + 1) )
       {
         ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(*((_QWORD *)&v47 + 1) + 18376LL));
@@ -371,7 +371,7 @@ LABEL_28:
     if ( (v40 & 1) != 0
       && *(_BYTE *)(v40 & 0xFFFFFFFFFFFFFFFEuLL) == 5
       && (v24 = *(_QWORD *)((v40 & 0xFFFFFFFFFFFFFFFEuLL) + 48)) != 0
-      && (MiReplenishSlabAllocator(v24, 1LL, 0LL), FileExtents == -1073741801) )
+      && (MiReplenishSlabAllocator(v24, 1uLL, 0), FileExtents == -1073741801) )
     {
       FileExtents = -1073740748;
     }

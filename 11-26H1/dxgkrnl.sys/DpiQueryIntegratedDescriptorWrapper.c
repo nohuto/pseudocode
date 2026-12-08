@@ -11,9 +11,9 @@
  *     memset
  */
 
-__int64 __fastcall DpiQueryIntegratedDescriptorWrapper(__int64 a1)
+__int64 __fastcall DpiQueryIntegratedDescriptorWrapper(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rdi
+  _QWORD *DeviceExtension; // rdi
   __int64 result; // rax
   _QWORD *v4; // r14
   unsigned int v5; // ebx
@@ -27,19 +27,19 @@ __int64 __fastcall DpiQueryIntegratedDescriptorWrapper(__int64 a1)
   int AdapterInfoIntegratedDisplay; // eax
   int v14; // edx
 
-  v1 = *(_QWORD *)(a1 + 64);
-  if ( *(_BYTE *)(v1 + 6448) == 1 )
+  DeviceExtension = a1->DeviceExtension;
+  if ( *((_BYTE *)DeviceExtension + 6448) == 1 )
   {
-    WdLogSingleEntry1(4LL, *(_QWORD *)(a1 + 64));
+    WdLogSingleEntry1(4LL, (__int64)a1->DeviceExtension);
     result = 0LL;
     WdLogGlobalForLineNumber = 1449;
   }
   else
   {
-    v4 = *(_QWORD **)(v1 + 3600);
+    v4 = (_QWORD *)DeviceExtension[450];
     v5 = 0;
     v6 = 0;
-    while ( v4 != (_QWORD *)(v1 + 3600) )
+    while ( v4 != DeviceExtension + 450 )
     {
       v7 = v4;
       v8 = (__int64)(v4 - 4);
@@ -60,9 +60,9 @@ __int64 __fastcall DpiQueryIntegratedDescriptorWrapper(__int64 a1)
         v11 = v7[9] + 128LL;
         v7[10] = v11;
         v7[11] = v11;
-        if ( (int)DxgkGetDriverVersionNoLock(*(_QWORD *)(v1 + 4032)) < 2400 )
+        if ( (int)DxgkGetDriverVersionNoLock(DeviceExtension[504]) < 2400 )
         {
-          AdapterInfoIntegratedDisplay = DpiFdoQueryAdapterInfoIntegratedDisplay(a1, v8);
+          AdapterInfoIntegratedDisplay = DpiFdoQueryAdapterInfoIntegratedDisplay((__int64)a1, v8);
           v5 = AdapterInfoIntegratedDisplay;
           if ( AdapterInfoIntegratedDisplay < 0 )
           {
@@ -73,7 +73,7 @@ __int64 __fastcall DpiQueryIntegratedDescriptorWrapper(__int64 a1)
         }
         else
         {
-          AdapterInfoIntegratedDisplay2 = DpiFdoQueryAdapterInfoIntegratedDisplay2(a1, v8);
+          AdapterInfoIntegratedDisplay2 = DpiFdoQueryAdapterInfoIntegratedDisplay2((__int64)a1, v8);
           v5 = AdapterInfoIntegratedDisplay2;
           if ( AdapterInfoIntegratedDisplay2 < 0 )
           {
@@ -82,7 +82,7 @@ __int64 __fastcall DpiQueryIntegratedDescriptorWrapper(__int64 a1)
             return v5;
           }
         }
-        result = DpiFdoValidateIntegratedDisplayDescriptor(v1, v8);
+        result = DpiFdoValidateIntegratedDisplayDescriptor((__int64)DeviceExtension, v8);
         v5 = result;
         if ( (int)result < 0 )
         {
@@ -99,7 +99,7 @@ __int64 __fastcall DpiQueryIntegratedDescriptorWrapper(__int64 a1)
         v6 |= v14;
       }
     }
-    *(_BYTE *)(v1 + 6448) = 1;
+    *((_BYTE *)DeviceExtension + 6448) = 1;
     if ( ((v6 + 1) & v6) != 0 )
     {
       v5 = -1073741811;

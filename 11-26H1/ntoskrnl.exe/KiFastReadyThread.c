@@ -17,7 +17,7 @@ void __fastcall KiFastReadyThread(__int64 a1)
   unsigned __int8 CurrentIrql; // di
   struct _KPRCB *CurrentPrcb; // rsi
   struct _KTHREAD *v4; // rdx
-  unsigned int v5; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+30h] [rbp+8h] BYREF
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -33,7 +33,7 @@ void __fastcall KiFastReadyThread(__int64 a1)
     EtwTraceReadyThread(a1, *(_BYTE *)(a1 + 566), *(_BYTE *)(a1 + 567), 0);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v5 = 0;
+  v5.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
   {
     do

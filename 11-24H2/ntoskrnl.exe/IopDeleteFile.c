@@ -126,7 +126,7 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
     if ( *(_QWORD *)(BugCheckParameter1 + 208) )
     {
       P = 0LL;
-      IoGetFileObjectFilterContext(BugCheckParameter1, &P, 0);
+      IoGetFileObjectFilterContext((PFILE_OBJECT)BugCheckParameter1, &P, 0);
       v12 = P;
       if ( P )
       {
@@ -147,5 +147,5 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
       IopDecrementDeviceObjectRef(v3, 0, (unsigned __int8)~*(_BYTE *)(BugCheckParameter1 - 21) >> 7);
     }
   }
-  IopDeleteFileObjectExtension((_QWORD *)BugCheckParameter1);
+  IopDeleteFileObjectExtension((PFILE_OBJECT)BugCheckParameter1);
 }

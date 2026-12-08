@@ -13,7 +13,7 @@
 struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
 {
   __int64 v2; // rcx
-  __int64 v3; // rbx
+  struct tagWND *v3; // rbx
   __int64 v4; // rcx
   __int64 GhostProp; // rax
   __int64 v6; // rdx
@@ -36,7 +36,7 @@ struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
       {
         LOBYTE(v6) = 1;
         v7 = HMValidateHandleNoSecure(GhostProp, v6);
-        v3 = v7;
+        v3 = (struct tagWND *)v7;
         if ( v7 )
         {
           v8 = *(_QWORD *)(v7 + 40);
@@ -52,7 +52,7 @@ struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
           {
             return 0LL;
           }
-          v9 = *(_QWORD *)(v3 + 16);
+          v9 = *((_QWORD *)v3 + 2);
           if ( v9 )
           {
             if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v9 + 536), 0, 0) & 1) != 0 )
@@ -64,5 +64,5 @@ struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
       }
     }
   }
-  return (struct tagWND *)v3;
+  return v3;
 }

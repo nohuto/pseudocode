@@ -60,7 +60,7 @@ __int64 __fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::SetRecentTopologySetId(_
         CCD_SET_STRING_ID::operator=(v12, a2);
       }
       ValueName = 0LL;
-      CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(v3, (__int64)&ValueName);
+      CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(v3, &ValueName);
       v13 = CcdWriteStrValueToRegistry(*(HANDLE *)(a1 + 96), &ValueName, (PCANSI_STRING)(a2 + 8));
       v9 = v13;
       if ( v13 >= 0 )

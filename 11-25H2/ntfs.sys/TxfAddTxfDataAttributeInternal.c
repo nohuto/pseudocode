@@ -32,7 +32,7 @@ void __fastcall TxfAddTxfDataAttributeInternal(_LIST_ENTRY *a1, __int64 a2, __in
   int v17; // edx
   __int64 v18; // r15
   __int64 v19; // r14
-  __int64 *v20; // r13
+  __int64 v20; // r13
   __int64 v21; // r9
   __int64 v22; // r8
   LARGE_INTEGER *v23; // r13
@@ -71,7 +71,7 @@ void __fastcall TxfAddTxfDataAttributeInternal(_LIST_ENTRY *a1, __int64 a2, __in
   v30[12] = v30[0];
   v19 = v30[0] + *(unsigned __int16 *)(v30[0] + 20);
   v30[13] = v19;
-  v20 = v9;
+  v20 = (__int64)v9;
   if ( *(_BYTE *)(v30[0] + 8) )
   {
 LABEL_34:
@@ -80,13 +80,13 @@ LABEL_34:
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x270CF5u);
-      v9 = v20;
+      v9 = (__int64 *)v20;
     }
     NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, v9, a3, 2559221LL);
   }
   if ( *(_DWORD *)(v30[0] + 16) < 0x38u )
   {
-    v20 = (__int64 *)(a3 + 8);
+    v20 = a3 + 8;
     goto LABEL_34;
   }
   if ( *(_DWORD *)v19 == *(_DWORD *)v9 && *(_QWORD *)(v19 + 16)

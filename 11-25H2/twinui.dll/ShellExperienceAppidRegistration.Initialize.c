@@ -53,7 +53,7 @@ __int64 __fastcall ShellExperienceAppidRegistration::Initialize(
   v13 = (HSTRING)a6;
   if ( !v12 )
   {
-    v14 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64, _QWORD, __int64, HSTRING *))(*a6)[6])(
+    v14 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64, HSTRING, __int64, HSTRING *))(*a6)[6])(
             a6,
             a2,
             *newString,
@@ -93,7 +93,7 @@ LABEL_14:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
     return v15;
   }
-  v17 = (*(__int64 (__fastcall **)(HSTRING, __int64, _QWORD, __int64, _DWORD, HSTRING *))(*(_QWORD *)v20 + 48LL))(
+  v17 = (*(__int64 (__fastcall **)(HSTRING, __int64, HSTRING, __int64, _DWORD, HSTRING *))(*(_QWORD *)v20 + 48LL))(
           v20,
           a2,
           *newString,

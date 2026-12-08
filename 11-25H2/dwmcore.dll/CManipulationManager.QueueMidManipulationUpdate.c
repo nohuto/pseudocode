@@ -129,7 +129,7 @@ __int64 __fastcall CManipulationManager::QueueMidManipulationUpdate(__int64 a1, 
         {
           goto LABEL_9;
         }
-        v15 = (const EVENT_DESCRIPTOR *)&MIDMANIPULATION_UPDATE_VISUAL_PROP;
+        v15 = &MIDMANIPULATION_UPDATE_VISUAL_PROP;
 LABEL_23:
         McTemplateU0x_EventWriteTransfer(v8, v15, a3);
         goto LABEL_9;

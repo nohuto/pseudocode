@@ -33,7 +33,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   __int64 v3; // rdx
   __int64 v4; // r8
   void **v5; // r9
-  __int64 v6; // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   __int64 v7; // rcx
   unsigned int v8; // edi
   signed int v9; // eax
@@ -49,9 +49,9 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   __int128 v19; // [rsp+60h] [rbp-21h]
   __int64 *v20; // [rsp+70h] [rbp-11h]
   __int64 v21[4]; // [rsp+78h] [rbp-9h] BYREF
-  __int64 (__fastcall *v22)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *); // [rsp+98h] [rbp+17h] BYREF
+  const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall *v22)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *); // [rsp+98h] [rbp+17h] BYREF
   __int64 v23; // [rsp+A0h] [rbp+1Fh] BYREF
-  __int64 v24; // [rsp+A8h] [rbp+27h] BYREF
+  struct IUnknown v24; // [rsp+A8h] [rbp+27h] BYREF
   int v25; // [rsp+B0h] [rbp+2Fh] BYREF
   DWORD v26; // [rsp+B8h] [rbp+37h] BYREF
   __int64 v27; // [rsp+C0h] [rbp+3Fh] BYREF
@@ -91,11 +91,11 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider>(
       &v23,
       &v24);
-    v6 = v24;
-    (*(void (__fastcall **)(LPVOID, __int64))(*(_QWORD *)v13 + 24LL))(v13, v24);
-    if ( v6 )
+    lpVtbl = v24.lpVtbl;
+    (*(void (__fastcall **)(LPVOID, IUnknownVtbl *))(*(_QWORD *)v13 + 24LL))(v13, v24.lpVtbl);
+    if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v24);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v24);
     }
     if ( v23 )
     {
@@ -109,13 +109,13 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     v25 = 0;
     pExceptionObject = 0;
     v19 = 0LL;
-    v9 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v24 + 56LL))(v24, &v25);
+    v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, int *))v24.lpVtbl->QueryInterface + 7))(v24.lpVtbl, &v25);
     winrt::check_hresult((signed int *)&v23, v9, &pExceptionObject);
     v10 = v13;
     while ( v8 != v25 )
     {
       winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider>,winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider>::GetAt(
-        &v24,
+        (__int64 *)&v24,
         (winrt *)&v27,
         v8);
       (*(void (__fastcall **)(LPVOID, __int64))(*(_QWORD *)v10 + 24LL))(v10, v27);
@@ -160,10 +160,10 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   winrt::impl::as<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider,IObjMgr,0>(
     &v24,
     (__int64 (__fastcall ***)(_QWORD, __int64 *, _QWORD **))v11);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 8, &v24);
-  if ( v24 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 8, &v24);
+  if ( v24.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v24);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v24);
   }
   if ( v11 )
   {

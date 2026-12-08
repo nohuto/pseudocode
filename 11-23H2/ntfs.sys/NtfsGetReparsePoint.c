@@ -28,7 +28,7 @@ __int64 __fastcall NtfsGetReparsePoint(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // r15
   __int64 Length; // rcx
-  PVOID MasterIrp; // r12
+  void *MasterIrp; // r12
   unsigned int v7; // r8d
   __int64 v8; // r13
   __int64 v9; // rbx
@@ -82,7 +82,7 @@ __int64 __fastcall NtfsGetReparsePoint(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v31,
                        &v29,
                        (__int64)&v41,
@@ -142,7 +142,7 @@ __int64 __fastcall NtfsGetReparsePoint(__int64 a1, _IRP *a2)
     {
       if ( (*(_BYTE *)(Length + 10) & 5) != 0 )
       {
-        MasterIrp = *(PVOID *)(Length + 24);
+        MasterIrp = *(void **)(Length + 24);
       }
       else
       {
@@ -187,7 +187,7 @@ LABEL_12:
       v9 = v32;
       if ( *(int *)(v32 + 4) >= 0 )
       {
-        v28 = TxfSetupTransactionContextFromCcb(a1, (__int64)CurrentStackLocation->FileObject, 0, 0, 0LL);
+        v28 = TxfSetupTransactionContextFromCcb(a1, CurrentStackLocation->FileObject, 0, 0, 0LL);
         if ( v28 < 0 )
         {
           goto LABEL_70;

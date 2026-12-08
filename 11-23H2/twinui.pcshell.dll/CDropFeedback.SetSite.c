@@ -41,6 +41,6 @@ __int64 __fastcall CDropFeedback::SetSite(CDropFeedback *this, struct IUnknown *
       McGenEventWrite_EventWriteTransfer(MICROSOFT_TWINUI_PUBLISHER_Context, &DropFeedback_Hide_Info, v7, 1u, &v9);
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 2, a2);
   return 0LL;
 }

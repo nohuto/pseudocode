@@ -17,8 +17,8 @@ std::filesystem::filesystem_error *__fastcall std::filesystem::filesystem_error:
   *(_QWORD *)this = &std::_System_error::`vftable';
   *(_OWORD *)((char *)this + 24) = *(_OWORD *)((char *)a2 + 24);
   *(_QWORD *)this = &std::filesystem::filesystem_error::`vftable';
-  std::wstring::wstring((__int64)this + 40, (__int64)a2 + 40);
-  std::wstring::wstring((__int64)this + 72, (__int64)a2 + 72);
+  std::wstring::wstring((__int64)this + 40, (_RTL_CRITICAL_SECTION *)a2 + 1);
+  std::wstring::wstring((__int64)this + 72, (_RTL_CRITICAL_SECTION *)((char *)a2 + 72));
   std::string::string((__int64)this + 104, (__int64)a2 + 104);
   return this;
 }

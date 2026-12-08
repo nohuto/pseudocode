@@ -20,10 +20,10 @@ __int64 __fastcall RtlMarkExceptionHandlingPages(
   unsigned __int64 v8; // rbx
   unsigned int v9; // esi
   unsigned __int64 v10; // r12
-  unsigned int *v11; // rdi
-  unsigned int *v12; // rbx
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v11; // rdi
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v12; // rbx
   int v13; // r15d
-  unsigned __int64 v14; // rdx
+  unsigned __int64 UnwindInfoAddress; // rdx
   _BYTE *v15; // rbx
   int v16; // eax
   __int64 v17; // r8
@@ -47,13 +47,13 @@ __int64 __fastcall RtlMarkExceptionHandlingPages(
       {
         return 0LL;
       }
-      v11 = (unsigned int *)v5;
+      v11 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)v5;
 LABEL_6:
       v12 = v11;
-      while ( (v12[2] & 1) != 0 )
+      while ( (v12->UnwindInfoAddress & 1) != 0 )
       {
-        v21 = RtlpConvertFunctionEntry((__int64)v12, a1);
-        v12 = (unsigned int *)v21;
+        v21 = RtlpConvertFunctionEntry(v12, a1);
+        v12 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)v21;
         if ( v21 >= v5 && v21 + 12 <= v22 )
         {
           break;
@@ -70,9 +70,9 @@ LABEL_6:
       v13 = 0;
       while ( 1 )
       {
-        v14 = v12[2];
-        v15 = (_BYTE *)(v14 + a1);
-        if ( v14 + a1 < a1 || (unsigned __int64)(v15 + 6) > v6 )
+        UnwindInfoAddress = v12->UnwindInfoAddress;
+        v15 = (_BYTE *)(UnwindInfoAddress + a1);
+        if ( UnwindInfoAddress + a1 < a1 || (unsigned __int64)(v15 + 6) > v6 )
         {
           break;
         }
@@ -95,23 +95,26 @@ LABEL_6:
         {
           break;
         }
-        RtlSetBits(BitMapHeader, v14 >> 12, ((v14 + v17 + 4095) >> 12) - (v14 >> 12));
+        RtlSetBits(
+          BitMapHeader,
+          UnwindInfoAddress >> 12,
+          ((UnwindInfoAddress + v17 + 4095) >> 12) - (UnwindInfoAddress >> 12));
         if ( (*v15 & 0x20) != 0 )
         {
           if ( (unsigned int)++v13 > 0x20 )
           {
             return 3221225727LL;
           }
-          v12 = (unsigned int *)&v15[2 * (((unsigned __int8)v15[2] + 1LL) & 0xFFFFFFFFFFFFFFFEuLL) + 4];
-          v20 = RtlpSearchFunctionTable(a3, v10, a1 + *v12, a1);
-          if ( !v20 || v20[2] != v12[2] )
+          v12 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)&v15[2 * (((unsigned __int8)v15[2] + 1LL) & 0xFFFFFFFFFFFFFFFEuLL) + 4];
+          v20 = RtlpSearchFunctionTable(a3, v10, a1 + v12->BeginAddress, a1);
+          if ( !v20 || v20[2] != v12->UnwindInfoAddress )
           {
             continue;
           }
         }
         v5 = a3;
         ++v9;
-        v11 += 3;
+        ++v11;
         if ( v9 < (unsigned int)v10 )
         {
           goto LABEL_6;

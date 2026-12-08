@@ -51,7 +51,7 @@ void ***__fastcall CCursorState::ColorConvertBitmap(void ***a1, __int64 a2)
   }
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     a1,
-    (__int64)v4);
+    (struct ID3D11Texture2D *)v4);
   (*(void (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)(a2 + 120) + 32LL))(a2 + 120, &v22);
   v5 = *a1;
   v28[2] = 0;

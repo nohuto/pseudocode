@@ -7,21 +7,23 @@
  *     <none>
  */
 
-char __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire(__int64 a1, int a2)
+char __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire(
+        Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *a1,
+        int a2)
 {
   KeEnterCriticalRegion();
-  ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
-  if ( KeReadStateEvent((PRKEVENT)(a1 + 16)) )
+  ExAcquirePushLockExclusiveEx((PULONG_PTR)&a1->m_lock, 0);
+  if ( KeReadStateEvent(&a1->m_isUnowned.m_event) )
   {
-    KeClearEvent((PRKEVENT)(a1 + 16));
-    *(_DWORD *)a1 = a2;
-    ExReleasePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
+    KeClearEvent(&a1->m_isUnowned.m_event);
+    a1->m_owner = a2;
+    ExReleasePushLockExclusiveEx((PULONG_PTR)&a1->m_lock, 0);
     KeLeaveCriticalRegion();
     return 1;
   }
   else
   {
-    ExReleasePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
+    ExReleasePushLockExclusiveEx((PULONG_PTR)&a1->m_lock, 0);
     KeLeaveCriticalRegion();
     return 0;
   }

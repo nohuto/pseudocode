@@ -56,7 +56,7 @@ __int64 __fastcall SharedDesktopBackgroundVisualHost::XamlHostThreadProc(SharedD
   SharedVisualHostProvider::StartXamlHostThreadProc::StartActivity((SharedVisualHostProvider::StartXamlHostThreadProc *)v18);
   dwindex = 0;
   lParam = 0LL;
-  EnumWindows(EnumWindowsProc_DesktopWindow, (LPARAM)&lParam);
+  EnumWindows((WNDENUMPROC)EnumWindowsProc_DesktopWindow, (LPARAM)&lParam);
   XamlHostWindow = SharedDesktopBackgroundVisualHost::CreateXamlHostWindow(this);
   wil::AcquireSRWLockExclusive(&v14, (RTL_SRWLOCK *)this + 22);
   if ( !*((_QWORD *)this + 32) )
@@ -113,7 +113,7 @@ __int64 __fastcall SharedDesktopBackgroundVisualHost::XamlHostThreadProc(SharedD
   lParam = 0LL;
   wil::AcquireSRWLockExclusive(&v17, (RTL_SRWLOCK *)this + 22);
   *((_DWORD *)this + 57) = v5;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&lParam, (__int64 *)this + 35);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)&lParam, (__int64 *)this + 35);
   if ( lParam )
   {
     v14 = 0LL;

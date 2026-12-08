@@ -59,7 +59,7 @@ void __fastcall RaUnitStartIo(__int64 a1, __int64 a2, unsigned int *a3, char a4)
   unsigned int v33; // ebx
   int v34; // r14d
   unsigned int v35; // ebp
-  __int64 v36; // r9
+  unsigned int *v36; // r9
   __int64 v37; // rbp
   __int64 v38; // rbp
   __int64 v39; // rbx
@@ -334,7 +334,7 @@ LABEL_145:
         v48,
         v83);
     }
-    RaidUnitEndDeviceBusy(v4, (__int64)v48);
+    RaidUnitEndDeviceBusy(v4, v48);
     RaidCompleteRequestEx(v48, 0, v30);
     if ( v81 )
     {
@@ -349,7 +349,7 @@ LABEL_145:
   }
   if ( (unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage() && IsUniqueTaggingEnabled(v8) )
   {
-    v36 = (__int64)a3;
+    v36 = a3;
   }
   else
   {
@@ -367,7 +367,7 @@ LABEL_51:
         v33 = 0;
         if ( v34 == 10 )
         {
-          v36 = (__int64)a3;
+          v36 = a3;
           v87 = 1;
           *a3 = -1;
           goto LABEL_55;
@@ -386,12 +386,12 @@ LABEL_51:
         }
       }
     }
-    v36 = (__int64)a3;
+    v36 = a3;
     v87 = 1;
     *a3 = *((_DWORD *)&v32->Next + 2);
   }
 LABEL_55:
-  v30 = RaidUnitClaimIrp(v4, (_IRP *)a2, v91, v36);
+  v30 = RaidUnitClaimIrp(v4, (_IRP *)a2, v91, (__int64)v36);
   if ( v30 < 0 )
   {
     RaUnitReleaseRemoveLock(v4);

@@ -145,102 +145,102 @@ __int64 __fastcall EtwStartAutoLogger(wchar_t *SourceString, const WCHAR *a2, co
   __int128 v116; // [rsp+2F8h] [rbp+1F8h]
   __int128 v117; // [rsp+308h] [rbp+208h]
   __int64 v118; // [rsp+318h] [rbp+218h]
-  void *v119; // [rsp+320h] [rbp+220h]
+  __int64 (__fastcall *v119)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+320h] [rbp+220h]
   const wchar_t *v120; // [rsp+330h] [rbp+230h]
   int *v121; // [rsp+338h] [rbp+238h]
   int v122; // [rsp+340h] [rbp+240h]
   __int64 v123; // [rsp+348h] [rbp+248h]
-  void *v124; // [rsp+358h] [rbp+258h]
+  __int64 (__fastcall *v124)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+358h] [rbp+258h]
   const wchar_t *v125; // [rsp+368h] [rbp+268h]
   int *v126; // [rsp+370h] [rbp+270h]
   int v127; // [rsp+378h] [rbp+278h]
   __int64 v128; // [rsp+380h] [rbp+280h]
-  void *v129; // [rsp+390h] [rbp+290h]
+  __int64 (__fastcall *v129)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+390h] [rbp+290h]
   const wchar_t *v130; // [rsp+3A0h] [rbp+2A0h]
   int *v131; // [rsp+3A8h] [rbp+2A8h]
   int v132; // [rsp+3B0h] [rbp+2B0h]
   __int64 v133; // [rsp+3B8h] [rbp+2B8h]
-  void *v134; // [rsp+3C8h] [rbp+2C8h]
+  __int64 (__fastcall *v134)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+3C8h] [rbp+2C8h]
   const wchar_t *v135; // [rsp+3D8h] [rbp+2D8h]
   int *v136; // [rsp+3E0h] [rbp+2E0h]
   int v137; // [rsp+3E8h] [rbp+2E8h]
   __int16 *v138; // [rsp+3F0h] [rbp+2F0h]
   int v139; // [rsp+3F8h] [rbp+2F8h]
-  void *v140; // [rsp+400h] [rbp+300h]
+  __int64 (__fastcall *v140)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+400h] [rbp+300h]
   const wchar_t *v141; // [rsp+410h] [rbp+310h]
   int *v142; // [rsp+418h] [rbp+318h]
   int v143; // [rsp+420h] [rbp+320h]
   __int64 v144; // [rsp+428h] [rbp+328h]
   int v145; // [rsp+430h] [rbp+330h]
-  void *v146; // [rsp+438h] [rbp+338h]
+  __int64 (__fastcall *v146)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+438h] [rbp+338h]
   const wchar_t *v147; // [rsp+448h] [rbp+348h]
   int *v148; // [rsp+450h] [rbp+350h]
   int v149; // [rsp+458h] [rbp+358h]
   __int64 v150; // [rsp+460h] [rbp+360h]
   int v151; // [rsp+468h] [rbp+368h]
-  void *v152; // [rsp+470h] [rbp+370h]
+  __int64 (__fastcall *v152)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+470h] [rbp+370h]
   const wchar_t *v153; // [rsp+480h] [rbp+380h]
   int *v154; // [rsp+488h] [rbp+388h]
   int v155; // [rsp+490h] [rbp+390h]
   int *v156; // [rsp+498h] [rbp+398h]
   int v157; // [rsp+4A0h] [rbp+3A0h]
-  void *v158; // [rsp+4A8h] [rbp+3A8h]
+  __int64 (__fastcall *v158)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+4A8h] [rbp+3A8h]
   const wchar_t *v159; // [rsp+4B8h] [rbp+3B8h]
   int *v160; // [rsp+4C0h] [rbp+3C0h]
   int v161; // [rsp+4C8h] [rbp+3C8h]
   int *v162; // [rsp+4D0h] [rbp+3D0h]
   int v163; // [rsp+4D8h] [rbp+3D8h]
-  void *v164; // [rsp+4E0h] [rbp+3E0h]
+  __int64 (__fastcall *v164)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+4E0h] [rbp+3E0h]
   const wchar_t *v165; // [rsp+4F0h] [rbp+3F0h]
   int *v166; // [rsp+4F8h] [rbp+3F8h]
   int v167; // [rsp+500h] [rbp+400h]
   int *v168; // [rsp+508h] [rbp+408h]
   int v169; // [rsp+510h] [rbp+410h]
-  void *v170; // [rsp+518h] [rbp+418h]
+  __int64 (__fastcall *v170)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+518h] [rbp+418h]
   const wchar_t *v171; // [rsp+528h] [rbp+428h]
   int *v172; // [rsp+530h] [rbp+430h]
   int v173; // [rsp+538h] [rbp+438h]
   int *v174; // [rsp+540h] [rbp+440h]
-  void *v175; // [rsp+550h] [rbp+450h]
+  __int64 (__fastcall *v175)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+550h] [rbp+450h]
   const wchar_t *v176; // [rsp+560h] [rbp+460h]
   int *v177; // [rsp+568h] [rbp+468h]
   int v178; // [rsp+570h] [rbp+470h]
   wchar_t *Buffer; // [rsp+578h] [rbp+478h]
   int Length; // [rsp+580h] [rbp+480h]
-  void *v181; // [rsp+588h] [rbp+488h]
+  __int64 (__fastcall *v181)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+588h] [rbp+488h]
   const WCHAR *v182; // [rsp+598h] [rbp+498h]
   int *v183; // [rsp+5A0h] [rbp+4A0h]
   int v184; // [rsp+5A8h] [rbp+4A8h]
   __int64 v185; // [rsp+5B0h] [rbp+4B0h]
-  void *v186; // [rsp+5C0h] [rbp+4C0h]
+  __int64 (__fastcall *v186)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+5C0h] [rbp+4C0h]
   const wchar_t *v187; // [rsp+5D0h] [rbp+4D0h]
   int *v188; // [rsp+5D8h] [rbp+4D8h]
   int v189; // [rsp+5E0h] [rbp+4E0h]
   unsigned int *v190; // [rsp+5E8h] [rbp+4E8h]
-  void *v191; // [rsp+5F8h] [rbp+4F8h]
+  __int64 (__fastcall *v191)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+5F8h] [rbp+4F8h]
   const wchar_t *v192; // [rsp+608h] [rbp+508h]
   int *v193; // [rsp+610h] [rbp+510h]
   int v194; // [rsp+618h] [rbp+518h]
   __int16 *v195; // [rsp+620h] [rbp+520h]
   int v196; // [rsp+628h] [rbp+528h]
-  void *v197; // [rsp+630h] [rbp+530h]
+  __int64 (__fastcall *v197)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+630h] [rbp+530h]
   const wchar_t *v198; // [rsp+640h] [rbp+540h]
   int *v199; // [rsp+648h] [rbp+548h]
   int v200; // [rsp+650h] [rbp+550h]
   __int64 v201; // [rsp+658h] [rbp+558h]
   int v202; // [rsp+660h] [rbp+560h]
-  void *v203; // [rsp+668h] [rbp+568h]
+  __int64 (__fastcall *v203)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+668h] [rbp+568h]
   const wchar_t *v204; // [rsp+678h] [rbp+578h]
   int *v205; // [rsp+680h] [rbp+580h]
   int v206; // [rsp+688h] [rbp+588h]
   int *v207; // [rsp+690h] [rbp+590h]
-  void *v208; // [rsp+6A0h] [rbp+5A0h]
+  __int64 (__fastcall *v208)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+6A0h] [rbp+5A0h]
   const wchar_t *v209; // [rsp+6B0h] [rbp+5B0h]
   int *v210; // [rsp+6B8h] [rbp+5B8h]
   int v211; // [rsp+6C0h] [rbp+5C0h]
   __int16 *v212; // [rsp+6C8h] [rbp+5C8h]
   int v213; // [rsp+6D0h] [rbp+5D0h]
-  void *v214; // [rsp+6D8h] [rbp+5D8h]
+  __int64 (__fastcall *v214)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+6D8h] [rbp+5D8h]
   const wchar_t *v215; // [rsp+6E8h] [rbp+5E8h]
   int *v216; // [rsp+6F0h] [rbp+5F0h]
   int v217; // [rsp+6F8h] [rbp+5F8h]
@@ -302,9 +302,9 @@ __int64 __fastcall EtwStartAutoLogger(wchar_t *SourceString, const WCHAR *a2, co
   *(_WORD *)(v7 + 72) = 176;
   *(_DWORD *)(v7 + 176) = 1;
   memset_0(v110, 0, 0x498uLL);
-  *(_QWORD *)v110 = &EtwpQueryRegistryCallback;
+  *(_QWORD *)v110 = EtwpQueryRegistryCallback;
   v112 = &v70;
-  *(_QWORD *)&v115 = &EtwpQueryRegistryCallback;
+  *(_QWORD *)&v115 = EtwpQueryRegistryCallback;
   v111 = L"Start";
   v113 = 4;
   v71 = &v48;
@@ -372,7 +372,7 @@ LABEL_14:
   {
     v73 = v11;
     v113 = 4;
-    *(_QWORD *)v110 = &EtwpQueryRegistryCallback;
+    *(_QWORD *)v110 = EtwpQueryRegistryCallback;
     v112 = &v70;
     v111 = L"FlushThreshold";
     v70 = 4;
@@ -399,32 +399,32 @@ LABEL_14:
     v53 = v7 + 228;
     v148 = &v84;
     v147 = L"StackWalkingFilter";
-    *(_QWORD *)&v115 = &EtwpQueryRegistryCallback;
+    *(_QWORD *)&v115 = EtwpQueryRegistryCallback;
     LODWORD(v117) = 4;
     v72 = 4;
-    v119 = &EtwpQueryRegistryCallback;
+    v119 = EtwpQueryRegistryCallback;
     v122 = 4;
     v74 = 4;
-    v124 = &EtwpQueryRegistryCallback;
+    v124 = EtwpQueryRegistryCallback;
     v127 = 4;
     v76 = 4;
-    v129 = &EtwpQueryRegistryCallback;
+    v129 = EtwpQueryRegistryCallback;
     v132 = 4;
     v78 = 4;
-    v134 = &EtwpQueryRegistryCallback;
+    v134 = EtwpQueryRegistryCallback;
     v137 = 1;
     v80 = 1;
     LODWORD(v57) = 40;
-    v140 = &EtwpQueryRegistryCallback;
+    v140 = EtwpQueryRegistryCallback;
     v143 = 3;
     v82 = 3;
     LODWORD(v52) = 1024;
-    v146 = &EtwpQueryRegistryCallback;
+    v146 = EtwpQueryRegistryCallback;
     v149 = 3;
     v84 = 3;
     v85 = &v52;
     v12 = (_DWORD *)(v7 + 96);
-    v152 = &EtwpQueryRegistryCallback;
+    v152 = EtwpQueryRegistryCallback;
     v154 = &v86;
     v153 = L"ClockType";
     v156 = &v59;
@@ -454,30 +454,30 @@ LABEL_14:
     v155 = 4;
     v157 = 4;
     v86 = 4;
-    v158 = &EtwpQueryRegistryCallback;
+    v158 = EtwpQueryRegistryCallback;
     v161 = 4;
     v163 = 4;
     v88 = 4;
-    v164 = &EtwpQueryRegistryCallback;
+    v164 = EtwpQueryRegistryCallback;
     v167 = 4;
     v169 = 4;
     v90 = 4;
-    v170 = &EtwpQueryRegistryCallback;
+    v170 = EtwpQueryRegistryCallback;
     v173 = 4;
     v92 = 4;
-    v175 = &EtwpQueryRegistryCallback;
+    v175 = EtwpQueryRegistryCallback;
     v178 = 1;
     v94 = 1;
-    v181 = &EtwpQueryRegistryCallback;
+    v181 = EtwpQueryRegistryCallback;
     v184 = 4;
     v96 = 4;
     v97 = v7 + 96;
-    v186 = &EtwpQueryRegistryCallback;
+    v186 = EtwpQueryRegistryCallback;
     v189 = 4;
     v98 = 4;
-    v191 = &EtwpQueryRegistryCallback;
+    v191 = EtwpQueryRegistryCallback;
     v194 = 1;
-    v197 = &EtwpQueryRegistryCallback;
+    v197 = EtwpQueryRegistryCallback;
     LODWORD(v54) = 8;
     v195 = &v42;
     v101 = P;
@@ -498,11 +498,11 @@ LABEL_14:
     v108 = 11;
     v200 = 3;
     v102 = 3;
-    v203 = &EtwpQueryRegistryCallback;
+    v203 = EtwpQueryRegistryCallback;
     v206 = 4;
     v104 = 4;
-    v208 = &EtwpQueryRegistryCallback;
-    v214 = &EtwpQueryRegistryCallback;
+    v208 = EtwpQueryRegistryCallback;
+    v214 = EtwpQueryRegistryCallback;
     v218 = 8;
     v109 = v7 + 80;
     v100 = 1;
@@ -518,7 +518,7 @@ LABEL_14:
         {
           v114 = (int *)(v7 + 96);
           v112 = &v96;
-          *(_QWORD *)v110 = &EtwpQueryRegistryCallback;
+          *(_QWORD *)v110 = EtwpQueryRegistryCallback;
           v111 = L"FileCounter";
           v113 = 4;
           v70 = 4;

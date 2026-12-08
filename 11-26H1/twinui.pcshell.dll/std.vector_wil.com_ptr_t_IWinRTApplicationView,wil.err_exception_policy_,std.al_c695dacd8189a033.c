@@ -19,15 +19,15 @@ char *__fastcall std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_excep
         __int64 *a3)
 {
   unsigned __int64 v3; // rsi
-  __int64 v5; // rdi
+  signed __int64 v5; // rdi
   __int64 *v6; // rbx
-  __int64 v7; // rax
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
   __int64 size_of; // rax
   char *v13; // rax
-  __int64 v14; // rdx
+  struct IInspectable *v14; // rdx
   __int64 v15; // r14
   char *v16; // r13
   __int64 *v17; // rdi
@@ -64,7 +64,7 @@ char *__fastcall std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_excep
   }
   size_of = std::_Get_size_of_n<8>(v3);
   v13 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  v14 = *a3;
+  v14 = (struct IInspectable *)*a3;
   v15 = (__int64)v13;
   v27[0] = a1;
   v27[2] = v3;

@@ -53,8 +53,8 @@ __int64 WfpSetVpnTriggerFilePaths(unsigned int a1, __int64 a2, _QWORD *a3, ...)
   __int128 Enumerator_24; // [rsp+68h] [rbp-18h]
   PRTL_DYNAMIC_HASH_TABLE v32; // [rsp+D0h] [rbp+50h] BYREF
   __int64 v33; // [rsp+D8h] [rbp+58h] BYREF
-  va_list va; // [rsp+D8h] [rbp+58h]
   va_list va1; // [rsp+E0h] [rbp+60h] BYREF
+  va_list va; // [rsp+D8h] [rbp+58h]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -165,7 +165,7 @@ LABEL_25:
           Enumerator_24 = 0LL;
           RtlInitEnumerationHashTable(filePathTable, (PRTL_DYNAMIC_HASH_TABLE_ENUMERATOR)((char *)&HashTable + 8));
           *(_QWORD *)&HashTable = v20;
-          while ( WfpHashtableIteratorGetNext((__int64)&HashTable, &v27) )
+          while ( WfpHashtableIteratorGetNext((_RTL_DYNAMIC_HASH_TABLE_ENUMERATOR *)&HashTable, &v27) )
           {
             BYTE4(v27[2].Linkage.Blink) = 0;
           }

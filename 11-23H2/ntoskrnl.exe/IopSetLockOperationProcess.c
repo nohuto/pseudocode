@@ -13,7 +13,7 @@
  *     KxReleaseSpinLock
  */
 
-__int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall IopSetLockOperationProcess(struct _FILE_OBJECT *a1, __int64 a2, char a3)
 {
   _QWORD *v3; // rbx
   char v4; // r15
@@ -29,7 +29,7 @@ __int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
   _DWORD *SchedulerAssist; // r9
   int v18; // eax
   bool v19; // zf
-  char v20; // [rsp+78h] [rbp+10h]
+  BOOLEAN LockOperation; // [rsp+78h] [rbp+10h]
   __int64 FileObjectExtension; // [rsp+88h] [rbp+20h] BYREF
 
   FileObjectExtension = 0LL;
@@ -51,7 +51,7 @@ __int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
   }
   else
   {
-    result = IopGetSetSpecificExtension(a1, 1u, 0x20u, 1, &FileObjectExtension, 0LL);
+    result = IopGetSetSpecificExtension((__int64)a1, 1u, 0x20u, 1, &FileObjectExtension, 0LL);
     v9 = result;
     if ( (int)result < 0 )
     {
@@ -61,8 +61,8 @@ __int64 __fastcall IopSetLockOperationProcess(__int64 a1, __int64 a2, char a3)
     v11 = FileObjectExtension;
     v3 = Pool2;
   }
-  v12 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 184));
-  v20 = *(_BYTE *)(a1 + 72);
+  v12 = KeAcquireSpinLockRaiseToDpc(&a1->IrpListLock);
+  LockOperation = a1->LockOperation;
   v13 = *(_QWORD *)(v11 + 16);
   if ( v13 )
   {
@@ -94,7 +94,7 @@ LABEL_18:
       }
     }
   }
-  KxReleaseSpinLock((volatile signed __int64 *)(a1 + 184));
+  KxReleaseSpinLock((volatile signed __int64 *)&a1->IrpListLock);
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
@@ -110,7 +110,7 @@ LABEL_18:
       SchedulerAssist[5] &= v18;
       if ( v19 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -121,7 +121,7 @@ LABEL_18:
   }
   if ( a3 )
   {
-    if ( v20 && v4 )
+    if ( LockOperation && v4 )
     {
       return 0LL;
     }

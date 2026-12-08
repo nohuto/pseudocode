@@ -59,7 +59,7 @@ char __fastcall IppInspectInjectReceiveEx(
       a3,
       0);
   }
-  LOBYTE(CompartmentById) = IppIsBasicIPHeaderContiguous((__int64)a5, (__int64)v10);
+  LOBYTE(CompartmentById) = IppIsBasicIPHeaderContiguous(a5, (__int64)v10);
   if ( (_BYTE)CompartmentById )
   {
     CompartmentById = IppFindCompartmentById((__int64)v10, a2);

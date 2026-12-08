@@ -21,11 +21,11 @@ void __fastcall lambda_4bd855e1dd94d2f8892f0782f15ffa49_::operator()(
   __int64 **InstanceAsync; // rax
   __int64 *v9; // rbx
   __int64 *v10; // rax
-  _QWORD v11[9]; // [rsp+20h] [rbp-48h] BYREF
-  volatile signed __int32 *v12; // [rsp+70h] [rbp+8h] BYREF
+  struct IUnknown v11[9]; // [rsp+20h] [rbp-48h] BYREF
+  struct IUnknown v12; // [rsp+70h] [rbp+8h] BYREF
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v13; // [rsp+78h] [rbp+10h]
   __int64 **v14; // [rsp+80h] [rbp+18h]
-  volatile signed __int32 *v15; // [rsp+88h] [rbp+20h] BYREF
+  struct IUnknown v15; // [rsp+88h] [rbp+20h] BYREF
 
   v14 = a3;
   v13 = a2;
@@ -43,8 +43,8 @@ void __fastcall lambda_4bd855e1dd94d2f8892f0782f15ffa49_::operator()(
             v6,
             &v12);
     LOBYTE(v9) = winrt::operator==(v10, v9);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v15);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v11);
     if ( (_BYTE)v9 )
     {
@@ -54,7 +54,7 @@ void __fastcall lambda_4bd855e1dd94d2f8892f0782f15ffa49_::operator()(
   }
   if ( v6 != a1[1] )
   {
-    LODWORD(v12) = 1;
+    LODWORD(v12.lpVtbl) = 1;
     winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_IEvaluateItemEventArgs<winrt::Windows::Internal::ComposableShell::Multitasking::IEvaluateItemEventArgs>::EvaluationState(
       (__int64 *)a3,
       (unsigned int *)&v12);

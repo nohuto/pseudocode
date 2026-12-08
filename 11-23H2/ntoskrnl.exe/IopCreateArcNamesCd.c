@@ -172,7 +172,7 @@ __int64 __fastcall IopCreateArcNamesCd(__int64 a1)
       v25 = DeviceObject;
       v26 = IopBuildDeviceIoControlRequest(
               0x2D1080u,
-              (__int64)DeviceObject,
+              DeviceObject,
               0LL,
               0,
               (__int64)&v46,

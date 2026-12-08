@@ -60,7 +60,7 @@ __int64 __fastcall EfsOpenFile(
   int v45; // [rsp+60h] [rbp-98h]
   __int64 v46; // [rsp+68h] [rbp-90h]
   _QWORD *v47; // [rsp+70h] [rbp-88h]
-  __int64 v48; // [rsp+78h] [rbp-80h]
+  _QWORD *v48; // [rsp+78h] [rbp-80h]
   __int64 v49; // [rsp+80h] [rbp-78h]
   __int64 v50; // [rsp+88h] [rbp-70h]
   _EVENT_DATA_DESCRIPTOR v51; // [rsp+90h] [rbp-68h] BYREF
@@ -73,7 +73,7 @@ __int64 __fastcall EfsOpenFile(
   v49 = a1;
   v46 = a6;
   v44 = a10;
-  v48 = (__int64)a10;
+  v48 = a10;
   v12 = 0;
   v41 = 0;
   Size = 0LL;

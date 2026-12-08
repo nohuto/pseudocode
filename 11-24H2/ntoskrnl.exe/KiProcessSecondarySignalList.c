@@ -14,35 +14,34 @@ void __fastcall KiProcessSecondarySignalList(
         PVOID SystemArgument1,
         PVOID SystemArgument2)
 {
-  __int64 **v4; // rcx
+  struct _LIST_ENTRY *Blink; // rcx
   __int64 v5; // rax
   unsigned __int8 v6[8]; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v7; // [rsp+28h] [rbp-18h] BYREF
-  __int64 **v8; // [rsp+30h] [rbp-10h]
+  struct _LIST_ENTRY v7; // [rsp+28h] [rbp-18h] BYREF
 
   v6[0] = 0;
-  v8 = (__int64 **)&v7;
-  v7 = (__int64)&v7;
+  v7.Blink = &v7;
+  v7.Flink = &v7;
   KiAcquireSecondarySignalListLock(v6);
   if ( (__int64 *)KiSecondarySignalList != &KiSecondarySignalList )
   {
-    v4 = v8;
-    if ( *(__int64 **)(v7 + 8) != &v7
-      || *v8 != &v7
+    Blink = v7.Blink;
+    if ( v7.Flink->Blink != &v7
+      || v7.Blink->Flink != &v7
       || *(__int64 **)(KiSecondarySignalList + 8) != &KiSecondarySignalList
       || *(__int64 **)qword_140F11458 != &KiSecondarySignalList
-      || (*v8 = &KiSecondarySignalList,
-          v8 = (__int64 **)qword_140F11458,
+      || (v7.Blink->Flink = (struct _LIST_ENTRY *)&KiSecondarySignalList,
+          v7.Blink = (struct _LIST_ENTRY *)qword_140F11458,
           *(_QWORD *)qword_140F11458 = &v7,
           v5 = KiSecondarySignalList,
-          qword_140F11458 = (__int64)v4,
+          qword_140F11458 = (__int64)Blink,
           *(__int64 **)(KiSecondarySignalList + 8) != &KiSecondarySignalList)
-      || *v4 != &KiSecondarySignalList )
+      || (__int64 *)Blink->Flink != &KiSecondarySignalList )
     {
       __fastfail(3u);
     }
-    *v4 = (__int64 *)KiSecondarySignalList;
-    *(_QWORD *)(v5 + 8) = v4;
+    Blink->Flink = (struct _LIST_ENTRY *)KiSecondarySignalList;
+    *(_QWORD *)(v5 + 8) = Blink;
     qword_140F11458 = (__int64)&KiSecondarySignalList;
     KiSecondarySignalList = (__int64)&KiSecondarySignalList;
   }

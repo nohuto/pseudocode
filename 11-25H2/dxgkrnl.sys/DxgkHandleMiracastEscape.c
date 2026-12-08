@@ -27,31 +27,29 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
   __int64 v4; // r13
   _DWORD *Pool2; // r15
   char v6; // r12
-  __int64 v8; // rdx
-  __int64 v9; // rcx
   __int64 *DeviceContextFromLuid; // rsi
-  __int64 v11; // r8
-  __int64 v12; // r8
+  __int64 v9; // r8
+  __int64 v10; // r8
+  unsigned int v11; // eax
+  unsigned int v12; // eax
   unsigned int v13; // eax
-  unsigned int v14; // eax
-  unsigned int v15; // eax
-  __int64 v16; // rax
-  int v17; // ecx
-  int v18; // eax
-  int v19; // eax
-  __int64 v20; // rcx
-  unsigned int v21; // eax
-  _KEVENT *v22; // r9
-  void *v23; // rcx
-  NTSTATUS v24; // eax
-  unsigned int v25; // eax
-  char v26; // [rsp+40h] [rbp-B8h]
-  char v27; // [rsp+42h] [rbp-B6h]
-  char v28; // [rsp+43h] [rbp-B5h]
-  int v29; // [rsp+44h] [rbp-B4h]
+  __int64 v14; // rax
+  int v15; // ecx
+  int v16; // eax
+  int v17; // eax
+  __int64 v18; // rcx
+  unsigned int v19; // eax
+  _KEVENT *v20; // r9
+  void *v21; // rcx
+  NTSTATUS v22; // eax
+  unsigned int v23; // eax
+  char v24; // [rsp+40h] [rbp-B8h]
+  char v25; // [rsp+42h] [rbp-B6h]
+  char v26; // [rsp+43h] [rbp-B5h]
+  int v27; // [rsp+44h] [rbp-B4h]
   PVOID Src; // [rsp+48h] [rbp-B0h]
   PVOID Object[4]; // [rsp+60h] [rbp-98h] BYREF
-  _OWORD v32[4]; // [rsp+80h] [rbp-78h] BYREF
+  _OWORD v30[4]; // [rsp+80h] [rbp-78h] BYREF
 
   Object[2] = a2;
   v3 = 0;
@@ -59,9 +57,9 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
   Pool2 = 0LL;
   Src = 0LL;
   v6 = 0;
+  v24 = 0;
   v26 = 0;
-  v28 = 0;
-  v27 = 0;
+  v25 = 0;
   if ( a1 < 0x38 )
   {
     WdLogSingleEntry1(2LL, -1073741789LL);
@@ -77,45 +75,45 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
     WdLogGlobalForLineNumber = 4212;
     return 3221225485LL;
   }
-  if ( PsGetCurrentProcess(v9, v8) == DeviceContextFromLuid[13] )
+  if ( PsGetCurrentProcess() == DeviceContextFromLuid[13] )
   {
-    v13 = *((_DWORD *)a2 + 4);
-    if ( !v13 || (Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v13, 'trpD')) != 0LL )
+    v11 = *((_DWORD *)a2 + 4);
+    if ( !v11 || (Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v11, 'trpD')) != 0LL )
     {
-      v14 = *((_DWORD *)a2 + 8);
-      if ( !v14 || (Src = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v14, 'trpD')) != 0LL )
+      v12 = *((_DWORD *)a2 + 8);
+      if ( !v12 || (Src = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v12, 'trpD')) != 0LL )
       {
         if ( *((_DWORD *)a2 + 4) )
         {
           memmove(Pool2, (const void *)a2[3], *((unsigned int *)a2 + 4));
         }
-        v15 = *((_DWORD *)a2 + 8);
-        if ( v15 )
+        v13 = *((_DWORD *)a2 + 8);
+        if ( v13 )
         {
-          ProbeForWrite((volatile void *)a2[5], v15, 1u);
+          ProbeForWrite((volatile void *)a2[5], v13, 1u);
         }
         if ( (a2[1] & 6) != 0 )
         {
           AcquireMiniportListMutex();
           v6 = 1;
-          v16 = DeviceContextFromLuid[54];
-          if ( !v16 )
+          v14 = DeviceContextFromLuid[54];
+          if ( !v14 )
           {
             v3 = -1073741275;
             WdLogSingleEntry1(2LL, -1073741275LL);
             WdLogGlobalForLineNumber = 4332;
             goto LABEL_58;
           }
-          v4 = *(_QWORD *)(v16 + 64);
+          v4 = *(_QWORD *)(v14 + 64);
           KeEnterCriticalRegion();
           if ( *(_BYTE *)(v4 + 484) )
           {
             DpiCheckForOutstandingD3Requests(v4);
           }
           ExAcquireResourceSharedLite(*(PERESOURCE *)(v4 + 168), 1u);
-          v26 = 1;
-          v17 = *(_DWORD *)(v4 + 236);
-          if ( v17 != 2 && (*(_DWORD *)(v4 + 240) != 2 || ((v17 - 3) & 0xFFFFFFFC) != 0 || v17 == 4) )
+          v24 = 1;
+          v15 = *(_DWORD *)(v4 + 236);
+          if ( v15 != 2 && (*(_DWORD *)(v4 + 240) != 2 || ((v15 - 3) & 0xFFFFFFFC) != 0 || v15 == 4) )
           {
             v3 = -1073741130;
             WdLogSingleEntry1(2LL, -1073741130LL);
@@ -124,25 +122,25 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
           }
           if ( (a2[1] & 4) != 0 )
           {
-            v18 = DpiAcquireCoreSyncAccessSafe(DeviceContextFromLuid[54], *((_BYTE *)a2 + 12));
-            v3 = v18;
-            if ( v18 < 0 )
+            v16 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)DeviceContextFromLuid[54], *((_BYTE *)a2 + 12));
+            v3 = v16;
+            if ( v16 < 0 )
             {
-              WdLogSingleEntry1(2LL, v18);
+              WdLogSingleEntry1(2LL, v16);
               WdLogGlobalForLineNumber = 4390;
               goto LABEL_58;
             }
-            v28 = 1;
+            v26 = 1;
           }
         }
         if ( (a2[1] & 1) != 0 )
         {
           ExEnterCriticalRegionAndAcquireFastMutexUnsafe((__int64)(DeviceContextFromLuid + 4));
           DeviceContextFromLuid[11] = (__int64)KeGetCurrentThread();
-          v27 = 1;
+          v25 = 1;
         }
-        v19 = *((_DWORD *)a2 + 2);
-        switch ( v19 )
+        v17 = *((_DWORD *)a2 + 2);
+        switch ( v17 )
         {
           case 4:
             v3 = DpiMiracastDdiMiracastIoControl(
@@ -157,7 +155,7 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
           case 8:
             if ( *((_DWORD *)a2 + 4) >= 0x350u )
             {
-              DpiMiracastHandleStartSessionDone((char *)DeviceContextFromLuid, Pool2, v11);
+              DpiMiracastHandleStartSessionDone((char *)DeviceContextFromLuid, Pool2, v9);
             }
             else
             {
@@ -169,7 +167,7 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
           case 16:
             if ( *((_DWORD *)a2 + 4) >= 0x350u )
             {
-              DpiMiracastHandleStopSessionDone((char *)DeviceContextFromLuid, Pool2, v11);
+              DpiMiracastHandleStopSessionDone((char *)DeviceContextFromLuid, Pool2, v9);
             }
             else
             {
@@ -179,24 +177,24 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
             }
             break;
           case 24:
-            v22 = 0LL;
+            v20 = 0LL;
             if ( *((_DWORD *)a2 + 4) >= 0x18u )
             {
-              v23 = (void *)*((_QWORD *)Pool2 + 1);
-              if ( v23 )
+              v21 = (void *)*((_QWORD *)Pool2 + 1);
+              if ( v21 )
               {
                 Object[0] = 0LL;
-                v24 = ObReferenceObjectByHandle(v23, 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 1, Object, 0LL);
-                v22 = (_KEVENT *)Object[0];
-                v3 = v24;
-                if ( v24 < 0 )
+                v22 = ObReferenceObjectByHandle(v21, 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 1, Object, 0LL);
+                v20 = (_KEVENT *)Object[0];
+                v3 = v22;
+                if ( v22 < 0 )
                 {
-                  WdLogSingleEntry1(2LL, v24);
+                  WdLogSingleEntry1(2LL, v22);
                   WdLogGlobalForLineNumber = 4530;
-                  v22 = 0LL;
+                  v20 = 0LL;
                 }
               }
-              DpiMiracastStopMiracastSessionSync(DeviceContextFromLuid, 0, 0LL, v22, Pool2[4], *Pool2);
+              DpiMiracastStopMiracastSessionSync(DeviceContextFromLuid, 0, 0LL, v20, Pool2[4], *Pool2);
             }
             else
             {
@@ -206,26 +204,26 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
             }
             break;
           case 32:
-            memset(v32, 0, sizeof(v32));
+            memset(v30, 0, sizeof(v30));
             *((_BYTE *)DeviceContextFromLuid + 591) = 1;
             if ( *((_DWORD *)a2 + 4) >= 0x404u )
             {
               *((_BYTE *)Pool2 + 1023) = 0;
-              v29 = 0;
-              LOBYTE(v20) = 1;
-              if ( (unsigned __int8)WdIsDebuggerPresent(v20) )
+              v27 = 0;
+              LOBYTE(v18) = 1;
+              if ( (unsigned __int8)WdIsDebuggerPresent(v18) )
               {
                 DbgPrintEx(0x65u, 0, (PCSTR)Pool2);
                 __debugbreak();
-                v29 = 1;
+                v27 = 1;
               }
-              v21 = Pool2[256];
-              v32[0] = 0x4000000006uLL;
-              memset(&v32[1], 0, 28);
-              LODWORD(v32[3]) = 74;
-              *(_QWORD *)((char *)&v32[3] + 4) = __PAIR64__(v29, v21);
-              HIDWORD(v32[3]) = 0;
-              DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v32, 0x200000000LL);
+              v19 = Pool2[256];
+              v30[0] = 0x4000000006uLL;
+              memset(&v30[1], 0, 28);
+              LODWORD(v30[3]) = 74;
+              *(_QWORD *)((char *)&v30[3] + 4) = __PAIR64__(v27, v19);
+              HIDWORD(v30[3]) = 0;
+              DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v30, 0x200000000LL);
             }
             else
             {
@@ -240,7 +238,7 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
             WdLogGlobalForLineNumber = 4629;
             break;
         }
-        v26 = v6;
+        v24 = v6;
         goto LABEL_58;
       }
       v3 = -1073741801;
@@ -263,10 +261,10 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, _QWORD *a2)
 LABEL_58:
   if ( v3 >= 0 )
   {
-    v25 = *((_DWORD *)a2 + 12);
-    if ( *((_DWORD *)a2 + 8) >= v25 )
+    v23 = *((_DWORD *)a2 + 12);
+    if ( *((_DWORD *)a2 + 8) >= v23 )
     {
-      if ( v25 )
+      if ( v23 )
       {
         memmove((void *)a2[5], Src, *((unsigned int *)a2 + 12));
       }
@@ -286,16 +284,16 @@ LABEL_58:
   {
     ExFreePoolWithTag(Src, 0);
   }
-  if ( v27 )
+  if ( v25 )
   {
     DeviceContextFromLuid[11] = 0LL;
     ExReleaseFastMutexUnsafeAndLeaveCriticalRegion((__int64)(DeviceContextFromLuid + 4));
   }
-  if ( v28 )
-  {
-    DpiReleaseCoreSyncAccessSafe(DeviceContextFromLuid[54], *((_BYTE *)a2 + 12), v12);
-  }
   if ( v26 )
+  {
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)DeviceContextFromLuid[54], *((_BYTE *)a2 + 12), v10);
+  }
+  if ( v24 )
   {
     if ( *(_BYTE *)(v4 + 484) )
     {

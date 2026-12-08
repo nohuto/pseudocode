@@ -34,7 +34,7 @@ __int64 __fastcall CAppTransitionTargetBase::_AdjustWindowForGhost(
   v7 = *(_QWORD *)a2;
   v15 = 0LL;
   v8 = *(__int64 (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(v7 + 32);
-  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v15);
+  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v15);
   v10 = v8(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v9);
   v11 = v10;
   if ( v10 >= 0 )

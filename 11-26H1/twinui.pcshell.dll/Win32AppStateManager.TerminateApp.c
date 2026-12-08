@@ -66,7 +66,7 @@ void __fastcall Win32AppStateManager::TerminateApp(__int64 a1, __int64 a2, int a
     {
       v9 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
              &v21,
-             a1);
+             (struct IInspectable *)a1);
       v10 = lambda_0774abe74d71d40a41a88fc2c42bbab9_::_lambda_0774abe74d71d40a41a88fc2c42bbab9_(&v24, a1, v9);
       wil::MakeAgileCallback_Windows::System::Threading::ITimerElapsedHandler__lambda_47c0868eeef6d2db2a8f89db045b20e4___(
         &v20,

@@ -23,8 +23,8 @@ __int64 __fastcall XamlAltTabViewController::XamlAltTabViewController(
         __int64 a5,
         __int64 (__fastcall ***a6)(_QWORD, GUID *, __int64))
 {
-  __int64 *TaskGroupsDataModel; // rax
-  __int64 *TaskGroupsDataSourceAdapter; // rax
+  struct IUnknown *TaskGroupsDataModel; // rax
+  struct IUnknown *TaskGroupsDataSourceAdapter; // rax
   __int64 (__fastcall *v12)(_QWORD, GUID *, __int64); // rsi
   __int64 v13; // rcx
   int v14; // eax
@@ -64,24 +64,26 @@ __int64 __fastcall XamlAltTabViewController::XamlAltTabViewController(
   *(_QWORD *)(a1 + 328) = 0LL;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 344),
-    a3);
+    (struct IInspectable *)a3);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 64),
-    a4);
+    (IUnknown *)a4);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 72),
-    a5);
+    (IUnknown *)a5);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 56),
-    a2);
-  TaskGroupsDataModel = (__int64 *)TryGetTaskGroupsDataModel((winrt *)v16, *(__int64 **)(a1 + 344));
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 96), TaskGroupsDataModel);
+    (IUnknown *)a2);
+  TaskGroupsDataModel = (struct IUnknown *)TryGetTaskGroupsDataModel((winrt *)v16, *(__int64 **)(a1 + 344));
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 96), TaskGroupsDataModel);
   if ( v16[0] )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v16);
   }
-  TaskGroupsDataSourceAdapter = (__int64 *)TryGetTaskGroupsDataSourceAdapter((winrt *)v16, *(__int64 **)(a1 + 344));
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 104), TaskGroupsDataSourceAdapter);
+  TaskGroupsDataSourceAdapter = (struct IUnknown *)TryGetTaskGroupsDataSourceAdapter(
+                                                     (winrt *)v16,
+                                                     *(__int64 **)(a1 + 344));
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 104), TaskGroupsDataSourceAdapter);
   if ( v16[0] )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v16);

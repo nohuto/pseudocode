@@ -38,7 +38,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::GetDirtyRegion(
   char LetterboxingMargins; // al
   _QWORD *v10; // rsi
   char v11; // r12
-  struct IBitmapRealization *(__fastcall *v12)(CGlobalCompositionSurfaceInfo *__hidden); // rax
+  struct IBitmapRealization *(__fastcall *v12)(CGlobalCompositionSurfaceInfo *); // rax
   __int64 v13; // rax
   CGDISectionBitmapRealization *v14; // rcx
   __int64 (__fastcall **v15)(CGDISectionBitmapRealization *, const struct _GUID *, void **); // rax
@@ -48,7 +48,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::GetDirtyRegion(
   char v19; // r13
   float v20; // xmm6_4
   float v21; // xmm11_4
-  struct IBitmapRealization *(__fastcall *v22)(CGlobalCompositionSurfaceInfo *__hidden); // rax
+  struct IBitmapRealization *(__fastcall *v22)(CGlobalCompositionSurfaceInfo *); // rax
   __int64 v23; // rax
   __int64 v24; // rdi
   __int64 v25; // rcx
@@ -167,7 +167,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::GetDirtyRegion(
     return v4;
   }
   v11 = 0;
-  v12 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *__hidden))(*v10 + 48LL);
+  v12 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *))(*v10 + 48LL);
   if ( v12 == CGlobalCompositionSurfaceInfo::GetRenderingRealization )
   {
     if ( !v10[30] )
@@ -224,7 +224,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::GetDirtyRegion(
   {
     goto LABEL_112;
   }
-  v22 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *__hidden))(*(_QWORD *)v18 + 48LL);
+  v22 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *))(*(_QWORD *)v18 + 48LL);
   if ( v22 == CGlobalCompositionSurfaceInfo::GetRenderingRealization )
   {
     if ( !*((_QWORD *)v18 + 30) )

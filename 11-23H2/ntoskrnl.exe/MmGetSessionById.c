@@ -69,7 +69,7 @@ _QWORD *__fastcall MmGetSessionById(unsigned int a1)
       v2 = MiSelectSessionAttachProcess(v5);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -86,7 +86,7 @@ _QWORD *__fastcall MmGetSessionById(unsigned int a1)
       SchedulerAssist[5] &= v11;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

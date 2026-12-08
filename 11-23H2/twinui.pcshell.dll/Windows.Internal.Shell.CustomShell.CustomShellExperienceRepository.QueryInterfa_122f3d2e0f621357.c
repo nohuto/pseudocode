@@ -12,7 +12,7 @@
 
 __int64 __fastcall Windows::Internal::Shell::CustomShell::CustomShellExperienceRepository::QueryInterface(
         Windows::Internal::Shell::CustomShell::CustomShellExperienceRepository *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx

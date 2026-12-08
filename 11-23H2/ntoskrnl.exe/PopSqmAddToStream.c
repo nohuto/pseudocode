@@ -8,10 +8,10 @@
  *     memset
  */
 
-NTSTATUS __fastcall PopSqmAddToStream(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+NTSTATUS __fastcall PopSqmAddToStream(__int64 a1, __int64 a2, __int64 a3, struct _EVENT_DATA_DESCRIPTOR *a4)
 {
   NTSTATUS result; // eax
-  const wchar_t **v6; // r10
+  ULONG *p_Size; // r10
   unsigned int v7; // r11d
   int v8; // r9d
   int v9; // r8d
@@ -43,7 +43,7 @@ NTSTATUS __fastcall PopSqmAddToStream(__int64 a1, __int64 a2, __int64 a3, __int6
   {
     *(_QWORD *)&UserData.Size = 4LL;
     UserData.Ptr = (ULONGLONG)&v18;
-    v6 = (const wchar_t **)(a4 + 8);
+    p_Size = &a4->Size;
     v23 = 16LL;
     v22 = qword_1400414E0;
     v7 = 0;
@@ -54,21 +54,21 @@ NTSTATUS __fastcall PopSqmAddToStream(__int64 a1, __int64 a2, __int64 a3, __int6
     do
     {
       v8 = 3 * v7;
-      v9 = *((_DWORD *)v6 - 2);
+      v9 = *(p_Size - 2);
       v10 = &qword_1400414F0;
       if ( v9 == 1 )
       {
-        v10 = (__int64 *)v6;
+        v10 = (__int64 *)p_Size;
       }
-      *(&UserData.Ptr + 2 * (unsigned int)(v8 + 4)) = (ULONGLONG)(v6 - 1);
+      *(&UserData.Ptr + 2 * (unsigned int)(v8 + 4)) = (ULONGLONG)(p_Size - 2);
       *((_QWORD *)&UserData.Size + 2 * (unsigned int)(v8 + 4)) = 4LL;
       v11 = 2LL * (unsigned int)(v8 + 5);
       *(&UserData.Ptr + v11) = (ULONGLONG)v10;
       *((_QWORD *)&UserData.Size + v11) = 4LL;
       if ( v9 == 2 )
       {
-        v12 = *v6;
-        v13 = *v6;
+        v12 = *(const wchar_t **)p_Size;
+        v13 = *(const wchar_t **)p_Size;
       }
       else
       {
@@ -82,7 +82,7 @@ NTSTATUS __fastcall PopSqmAddToStream(__int64 a1, __int64 a2, __int64 a3, __int6
       }
       while ( v12[v14] );
       v15 = 2 * v14 + 2;
-      v6 += 2;
+      p_Size += 4;
       v16 = v7 + 2;
       ++v7;
       v17 = 6LL * v16;

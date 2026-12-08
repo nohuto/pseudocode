@@ -15,7 +15,7 @@ __int64 __fastcall BindCtx_RegisterObjectParam_3(IBindCtx *a1, __int64 a2, __int
   *a4 = a1;
   if ( a1 )
   {
-    ((void (__fastcall *)(IBindCtx *))a1->lpVtbl->AddRef)(a1);
+    ((void (__fastcall *)(IBindCtx *, __int64))a1->lpVtbl->AddRef)(a1, a2);
   }
   else
   {
@@ -25,7 +25,7 @@ __int64 __fastcall BindCtx_RegisterObjectParam_3(IBindCtx *a1, __int64 a2, __int
       return (unsigned int)BindCtx;
     }
   }
-  BindCtx = BindCtx_AddObjectParam_3((__int64)*a4, (__int64)L"UI During Binding", a3);
+  BindCtx = BindCtx_AddObjectParam_3(*a4, (__int64)L"UI During Binding", a3);
   if ( BindCtx < 0 )
   {
     SafeRelease<IBindCtx>((__int64 *)a4);

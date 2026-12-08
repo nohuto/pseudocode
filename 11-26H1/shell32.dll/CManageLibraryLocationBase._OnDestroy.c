@@ -10,12 +10,12 @@
 
 void __fastcall CManageLibraryLocationBase::_OnDestroy(CManageLibraryLocationBase *this)
 {
-  __int64 *v1; // rdi
+  IUnknown *v1; // rdi
   IUnknown *v3; // r9
   __int64 v4; // rcx
   IUnknown *v5; // rcx
 
-  v1 = (__int64 *)((char *)this + 360);
+  v1 = (IUnknown *)((char *)this + 360);
   v3 = (IUnknown *)*((_QWORD *)this + 45);
   if ( v3 )
   {
@@ -33,13 +33,13 @@ void __fastcall CManageLibraryLocationBase::_OnDestroy(CManageLibraryLocationBas
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 56LL))(v4);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 43);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 44);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 43);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 44);
   v5 = (IUnknown *)*((_QWORD *)this + 42);
   if ( v5 )
   {
     IUnknown_SetSite(v5, 0LL);
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 42) + 32LL))(*((_QWORD *)this + 42));
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 42);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 42);
 }

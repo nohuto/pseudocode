@@ -25,16 +25,12 @@ DWORD __fastcall CUser::GetUserSidString(CUser *this, char *a2)
   StringSid = 0LL;
   if ( !ConvertSidToStringSidW(v2, &StringSid) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xBu,
-        (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, LastError);
     }
     return GetLastError();
   }
@@ -46,11 +42,11 @@ DWORD __fastcall CUser::GetUserSidString(CUser *this, char *a2)
   v6 = StringCchCopyW(a2, 260LL, (char *)StringSid);
   if ( v6 == -2147024774 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids);
     }
     LocalFree(StringSid);
     return 122;
@@ -61,11 +57,11 @@ LABEL_21:
     LocalFree(StringSid);
     return 0;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v6);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v6);
   }
   LocalFree(StringSid);
   return (unsigned __int16)v6;

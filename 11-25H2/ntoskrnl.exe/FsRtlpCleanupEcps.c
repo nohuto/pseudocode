@@ -19,18 +19,18 @@
 char __fastcall FsRtlpCleanupEcps(_DWORD *P)
 {
   int v1; // eax
-  _QWORD *v3; // rbx
-  _QWORD *v4; // rax
-  __int64 v5; // rcx
-  __int64 v6; // r14
+  UNICODE_STRING **v3; // rbx
+  UNICODE_STRING *v4; // rax
+  UNICODE_STRING *v5; // rcx
+  UNICODE_STRING *v6; // r14
   __int64 v7; // rbp
-  void (__cdecl *v8)(PVOID, LPCGUID); // rax
+  void (__fastcall *v8)(__int64, LPCGUID); // rax
   _NPAGED_LOOKASIDE_LIST *v9; // rcx
-  void *v10; // rdx
-  _QWORD *v12; // rdi
-  _QWORD *v13; // rdx
-  _QWORD *v14; // rcx
-  _QWORD *v15; // rax
+  wchar_t **p_Buffer; // rdx
+  UNICODE_STRING *v12; // rdi
+  UNICODE_STRING *v13; // rdx
+  UNICODE_STRING *v14; // rcx
+  wchar_t *Buffer; // rax
 
   v1 = P[1];
   if ( (v1 & 0x3F0) != 0 )
@@ -40,27 +40,27 @@ char __fastcall FsRtlpCleanupEcps(_DWORD *P)
   }
   else
   {
-    v3 = P + 2;
+    v3 = (UNICODE_STRING **)(P + 2);
     if ( (v1 & 1) != 0 )
     {
-      v12 = (_QWORD *)*v3;
-      while ( v12 != v3 )
+      v12 = *v3;
+      while ( v12 != (UNICODE_STRING *)v3 )
       {
         v13 = v12;
         v14 = v12;
-        v12 = (_QWORD *)*v12;
-        if ( (v13[5] & 1) == 0 )
+        v12 = *(UNICODE_STRING **)&v12->Length;
+        if ( ((__int64)v13[2].Buffer & 1) == 0 )
         {
-          if ( (_QWORD *)v12[1] != v13 || (v15 = (_QWORD *)v13[1], (_QWORD *)*v15 != v13) )
+          if ( (UNICODE_STRING *)v12->Buffer != v13 || (Buffer = v13->Buffer, *(UNICODE_STRING **)Buffer != v13) )
           {
 LABEL_22:
             __fastfail(3u);
           }
-          *v15 = v12;
-          v12[1] = v15;
-          v14[1] = 0LL;
-          *v14 = 0LL;
-          FsRtlFreeExtraCreateParameter(v13 + 8);
+          *(_QWORD *)Buffer = v12;
+          v12->Buffer = Buffer;
+          v14->Buffer = 0LL;
+          *(_QWORD *)&v14->Length = 0LL;
+          FsRtlFreeExtraCreateParameter(&v13[4]);
         }
       }
       return 0;
@@ -69,27 +69,27 @@ LABEL_22:
     {
       while ( 1 )
       {
-        v4 = (_QWORD *)*v3;
-        if ( (_QWORD *)*v3 == v3 )
+        v4 = *v3;
+        if ( *v3 == (UNICODE_STRING *)v3 )
         {
           break;
         }
-        if ( (_QWORD *)v4[1] != v3 )
+        if ( (UNICODE_STRING **)v4->Buffer != v3 )
         {
           goto LABEL_22;
         }
-        v5 = *v4;
-        if ( *(_QWORD **)(*v4 + 8LL) != v4 )
+        v5 = *(UNICODE_STRING **)&v4->Length;
+        if ( *(UNICODE_STRING **)(*(_QWORD *)&v4->Length + 8LL) != v4 )
         {
           goto LABEL_22;
         }
         *v3 = v5;
-        v6 = (__int64)(v4 + 8);
-        *(_QWORD *)(v5 + 8) = v3;
+        v6 = v4 + 4;
+        v5->Buffer = (wchar_t *)v3;
         v7 = 0LL;
-        v4[1] = 0LL;
-        *v4 = 0LL;
-        v8 = (void (__cdecl *)(PVOID, LPCGUID))v4[4];
+        v4->Buffer = 0LL;
+        *(_QWORD *)&v4->Length = 0LL;
+        v8 = *(void (__fastcall **)(__int64, LPCGUID))&v4[2].Length;
         if ( v8 )
         {
           if ( v8 == IopSymlinkCleanupECP )
@@ -98,30 +98,30 @@ LABEL_22:
           }
           else
           {
-            guard_dispatch_icall_no_overrides(v6, v6 - 48);
+            guard_dispatch_icall_no_overrides((__int64)v6, &v6[-3]);
           }
         }
-        if ( (*(_DWORD *)(v6 - 24) & 0x20) != 0 && FltMgrCallbacks )
+        if ( ((__int64)v6[-2].Buffer & 0x20) != 0 && FltMgrCallbacks )
         {
-          v7 = *(_QWORD *)(v6 - 8);
+          v7 = (__int64)v6[-1].Buffer;
           guard_dispatch_icall_no_overrides(v7, v6);
         }
-        v9 = *(_NPAGED_LOOKASIDE_LIST **)(v6 - 16);
+        v9 = *(_NPAGED_LOOKASIDE_LIST **)&v6[-1].Length;
         if ( v9 )
         {
-          v10 = (void *)(v6 - 72);
-          if ( (*(_DWORD *)(v6 - 24) & 0x40) != 0 )
+          p_Buffer = &v6[-5].Buffer;
+          if ( ((__int64)v6[-2].Buffer & 0x40) != 0 )
           {
-            ExFreeToNPagedLookasideList(v9, v10);
+            ExFreeToNPagedLookasideList(v9, p_Buffer);
           }
           else
           {
-            ExFreeToPagedLookasideList((PPAGED_LOOKASIDE_LIST)v9, v10);
+            ExFreeToPagedLookasideList((PPAGED_LOOKASIDE_LIST)v9, p_Buffer);
           }
         }
         else
         {
-          ExFreePoolWithTag((PVOID)(v6 - 72), 0);
+          ExFreePoolWithTag(&v6[-5].Buffer, 0);
         }
         if ( v7 )
         {

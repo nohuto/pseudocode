@@ -21,7 +21,7 @@ __int64 __fastcall MiPreparePlaceholderVadReplacement(__int64 a1, __int64 a2, __
   *(_QWORD *)(a2 + 1176) += (((*(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32))
                             - (result | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32))) << 12)
                           - 4096;
-  if ( (WORD2(PerfGlobalGroupMask) & 0x8000) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 )
   {
     v6 = *(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32);
     return PerfInfoLogVirtualFree(

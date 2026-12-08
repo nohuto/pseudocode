@@ -12,7 +12,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-void __fastcall PspUnlockProcessListShared(__int64 a1)
+void __fastcall PspUnlockProcessListShared(struct _KTHREAD *a1)
 {
   struct _KTHREAD *CurrentThread; // r11
   _KLOCK_ENTRIES *KernelAbEntries; // r8
@@ -72,7 +72,8 @@ void __fastcall PspUnlockProcessListShared(__int64 a1)
   }
   _enable();
 LABEL_14:
-  if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF && *(_QWORD *)(a1 + 152) != a1 + 152 )
+  if ( a1->SpecialApcDisable++ == -1
+    && ($782CF2A81CAEA01CE164638178FA3227 *)a1->ApcState.ApcListHead[0].Flink != &a1->152 )
   {
     KiCheckForKernelApcDelivery();
   }

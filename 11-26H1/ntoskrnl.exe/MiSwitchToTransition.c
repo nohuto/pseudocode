@@ -30,11 +30,11 @@
  *     MiWaitForFreePage
  */
 
-__int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, __int64 a2, unsigned int a3)
+__int64 __fastcall MiSwitchToTransition(struct _MDL *a1, __int64 a2, unsigned int a3)
 {
   struct _KTHREAD *CurrentThread; // rcx
   _KPROCESS *Process; // r15
-  unsigned __int64 v8; // rdi
+  unsigned __int64 ByteCount; // rdi
   unsigned __int64 v9; // rsi
   __int64 Blink_high; // rcx
   ULONG_PTR *v11; // r12
@@ -83,7 +83,7 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, __int64 a2, unsigned int a
   unsigned __int64 v56; // [rsp+C8h] [rbp-38h]
   __int64 v57; // [rsp+D0h] [rbp-30h]
   ULONG_PTR BugCheckParameter3; // [rsp+D8h] [rbp-28h]
-  unsigned __int64 v59; // [rsp+E0h] [rbp-20h]
+  unsigned __int64 StartVa; // [rsp+E0h] [rbp-20h]
   __int128 v60; // [rsp+E8h] [rbp-18h] BYREF
   struct _LIST_ENTRY **v61; // [rsp+100h] [rbp+0h] BYREF
   BOOL v62; // [rsp+108h] [rbp+8h]
@@ -96,7 +96,7 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, __int64 a2, unsigned int a
   __int64 v69; // [rsp+120h] [rbp+20h]
   __int64 v70; // [rsp+128h] [rbp+28h]
 
-  BugCheckParameter3 = a1;
+  BugCheckParameter3 = (ULONG_PTR)a1;
   v60 = 0LL;
   memset_0(&v61, 0, 0xC8uLL);
   DemandZeroPte = 0LL;
@@ -110,9 +110,9 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, __int64 a2, unsigned int a
   EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)CurrentThread);
   ReadyInPageBlock = MiGetReadyInPageBlock(a2);
   *(_QWORD *)(ReadyInPageBlock + 256) = 0LL;
-  v8 = *(unsigned int *)(a1 + 40);
-  v59 = *(_QWORD *)(a1 + 32);
-  v9 = ((v59 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  ByteCount = a1->ByteCount;
+  StartVa = (unsigned __int64)a1->StartVa;
+  v9 = ((StartVa >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v38 = 0;
   MiInitializePageColorBase((__int64)&Process[2].ReadyListHead.Blink, 3, 0, (__int64)&v60);
   v40 = DWORD2(v60) & 0xFFF3FFFF | ((a3 & 3) << 18);
@@ -123,7 +123,7 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, __int64 a2, unsigned int a
   v52 = 0LL;
   v11 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + Blink_high);
   v46 = v11;
-  v13 = MiObtainFaultCharges(v11, v8 >> 12, 2, v12);
+  v13 = MiObtainFaultCharges(v11, ByteCount >> 12, 2, v12);
   v14 = (_QWORD *)v52;
   v15 = v13;
   v45 = v13;
@@ -184,7 +184,7 @@ __int64 __fastcall MiSwitchToTransition(ULONG_PTR a1, __int64 a2, unsigned int a
   p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
   v55 = v9 + 8 * v15;
   v22 = 0LL;
-  v23 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v23 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   v37 = v23;
   if ( v9 < v55 )
   {
@@ -285,7 +285,7 @@ LABEL_37:
     v69 = 0LL;
     v64 = v30 & 0xFFFFFFDB;
     v70 = 0LL;
-    MiInsertTbFlushEntry((__int64)&v61, v59 & 0xFFFFFFFFFFFFF000uLL, v25, 0);
+    MiInsertTbFlushEntry((__int64)&v61, StartVa & 0xFFFFFFFFFFFFF000uLL, v25, 0);
     MiFlushTbList((__int64)&v61);
     *(_QWORD *)(v28 + 16) = Process;
     *(_WORD *)(v28 + 10) |= 2u;

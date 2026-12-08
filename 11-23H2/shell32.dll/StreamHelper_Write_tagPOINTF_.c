@@ -12,7 +12,7 @@
 __int64 __fastcall StreamHelper_Write<tagPOINTF>(
         __int64 a1,
         _WORD *a2,
-        __int64 a3,
+        struct IStream *a3,
         const unsigned __int16 *a4,
         __int64 a5)
 {
@@ -50,7 +50,7 @@ __int64 __fastcall StreamHelper_Write<tagPOINTF>(
   v7 = a1;
   if ( a3 )
   {
-    v8 = (*(__int64 (__fastcall **)(__int64, __int64 *, __int64, char *))(*(_QWORD *)a3 + 32LL))(a3, &v33, 8LL, v34);
+    v8 = ((__int64 (__fastcall *)(struct IStream *, __int64 *, __int64, char *))a3->lpVtbl->Write)(a3, &v33, 8LL, v34);
     if ( v8 < 0 )
     {
       v31 = 17LL;

@@ -63,52 +63,52 @@ int dynamic_initializer_for__thinking__()
   char *v43; // rbx
   __int64 v44; // rbx
   __int128 v46; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v47; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v48; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v49; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v50; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v51; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v52; // [rsp+80h] [rbp-80h] BYREF
-  __int64 v53; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v54; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v55; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v56; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v57; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 v58; // [rsp+E0h] [rbp-20h] BYREF
-  __int64 v59; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v60; // [rsp+100h] [rbp+0h] BYREF
-  __int64 v61; // [rsp+110h] [rbp+10h] BYREF
-  __int64 v62; // [rsp+120h] [rbp+20h] BYREF
-  __int64 v63; // [rsp+130h] [rbp+30h] BYREF
-  __int64 v64; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v65; // [rsp+150h] [rbp+50h] BYREF
-  __int64 v66; // [rsp+160h] [rbp+60h] BYREF
-  __int64 v67; // [rsp+170h] [rbp+70h] BYREF
-  __int64 v68; // [rsp+180h] [rbp+80h] BYREF
-  __int64 v69; // [rsp+190h] [rbp+90h] BYREF
-  __int64 v70; // [rsp+1A0h] [rbp+A0h] BYREF
-  __int64 v71; // [rsp+1B0h] [rbp+B0h] BYREF
-  __int64 v72; // [rsp+1C0h] [rbp+C0h] BYREF
-  __int64 v73; // [rsp+1D0h] [rbp+D0h] BYREF
-  __int64 v74; // [rsp+1E0h] [rbp+E0h] BYREF
-  __int64 v75; // [rsp+1F0h] [rbp+F0h] BYREF
-  __int64 v76; // [rsp+200h] [rbp+100h] BYREF
-  __int64 v77; // [rsp+210h] [rbp+110h] BYREF
-  __int64 v78; // [rsp+220h] [rbp+120h] BYREF
-  __int64 v79; // [rsp+230h] [rbp+130h] BYREF
-  __int64 v80; // [rsp+240h] [rbp+140h] BYREF
-  __int64 v81; // [rsp+250h] [rbp+150h] BYREF
-  __int64 v82; // [rsp+260h] [rbp+160h] BYREF
-  __int64 v83; // [rsp+270h] [rbp+170h] BYREF
-  __int64 v84; // [rsp+280h] [rbp+180h] BYREF
-  __int64 v85; // [rsp+290h] [rbp+190h] BYREF
-  __int64 v86; // [rsp+2A0h] [rbp+1A0h] BYREF
-  __int64 v87; // [rsp+2B0h] [rbp+1B0h] BYREF
-  __int64 v88; // [rsp+2C0h] [rbp+1C0h] BYREF
-  __int64 v89; // [rsp+2D0h] [rbp+1D0h] BYREF
-  __int64 v90; // [rsp+2E0h] [rbp+1E0h] BYREF
-  __int64 v91; // [rsp+2F0h] [rbp+1F0h] BYREF
-  __int64 v92; // [rsp+300h] [rbp+200h] BYREF
+  struct tagRECT v47; // [rsp+30h] [rbp-D0h] BYREF
+  struct tagRECT v48; // [rsp+40h] [rbp-C0h] BYREF
+  struct tagRECT v49; // [rsp+50h] [rbp-B0h] BYREF
+  struct tagRECT v50; // [rsp+60h] [rbp-A0h] BYREF
+  struct tagRECT v51; // [rsp+70h] [rbp-90h] BYREF
+  struct tagRECT v52; // [rsp+80h] [rbp-80h] BYREF
+  struct tagRECT v53; // [rsp+90h] [rbp-70h] BYREF
+  struct tagRECT v54; // [rsp+A0h] [rbp-60h] BYREF
+  struct tagRECT v55; // [rsp+B0h] [rbp-50h] BYREF
+  struct tagRECT v56; // [rsp+C0h] [rbp-40h] BYREF
+  struct tagRECT v57; // [rsp+D0h] [rbp-30h] BYREF
+  struct tagRECT v58; // [rsp+E0h] [rbp-20h] BYREF
+  struct tagRECT v59; // [rsp+F0h] [rbp-10h] BYREF
+  struct tagRECT v60; // [rsp+100h] [rbp+0h] BYREF
+  struct tagRECT v61; // [rsp+110h] [rbp+10h] BYREF
+  struct tagRECT v62; // [rsp+120h] [rbp+20h] BYREF
+  struct tagRECT v63; // [rsp+130h] [rbp+30h] BYREF
+  struct tagRECT v64; // [rsp+140h] [rbp+40h] BYREF
+  struct tagRECT v65; // [rsp+150h] [rbp+50h] BYREF
+  struct tagRECT v66; // [rsp+160h] [rbp+60h] BYREF
+  struct tagRECT v67; // [rsp+170h] [rbp+70h] BYREF
+  struct tagRECT v68; // [rsp+180h] [rbp+80h] BYREF
+  struct tagRECT v69; // [rsp+190h] [rbp+90h] BYREF
+  struct tagRECT v70; // [rsp+1A0h] [rbp+A0h] BYREF
+  struct tagRECT v71; // [rsp+1B0h] [rbp+B0h] BYREF
+  struct tagRECT v72; // [rsp+1C0h] [rbp+C0h] BYREF
+  struct tagRECT v73; // [rsp+1D0h] [rbp+D0h] BYREF
+  struct tagRECT v74; // [rsp+1E0h] [rbp+E0h] BYREF
+  struct tagRECT v75; // [rsp+1F0h] [rbp+F0h] BYREF
+  struct tagRECT v76; // [rsp+200h] [rbp+100h] BYREF
+  struct tagRECT v77; // [rsp+210h] [rbp+110h] BYREF
+  struct tagRECT v78; // [rsp+220h] [rbp+120h] BYREF
+  struct tagRECT v79; // [rsp+230h] [rbp+130h] BYREF
+  struct tagRECT v80; // [rsp+240h] [rbp+140h] BYREF
+  struct tagRECT v81; // [rsp+250h] [rbp+150h] BYREF
+  struct tagRECT v82; // [rsp+260h] [rbp+160h] BYREF
+  struct tagRECT v83; // [rsp+270h] [rbp+170h] BYREF
+  struct tagRECT v84; // [rsp+280h] [rbp+180h] BYREF
+  struct tagRECT v85; // [rsp+290h] [rbp+190h] BYREF
+  struct tagRECT v86; // [rsp+2A0h] [rbp+1A0h] BYREF
+  struct tagRECT v87; // [rsp+2B0h] [rbp+1B0h] BYREF
+  struct tagRECT v88; // [rsp+2C0h] [rbp+1C0h] BYREF
+  struct tagRECT v89; // [rsp+2D0h] [rbp+1D0h] BYREF
+  struct tagRECT v90; // [rsp+2E0h] [rbp+1E0h] BYREF
+  struct tagRECT v91; // [rsp+2F0h] [rbp+1F0h] BYREF
+  struct tagRECT v92; // [rsp+300h] [rbp+200h] BYREF
   _DWORD Src[12]; // [rsp+310h] [rbp+210h] BYREF
   _DWORD v94[12]; // [rsp+340h] [rbp+240h] BYREF
   _DWORD v95[12]; // [rsp+370h] [rbp+270h] BYREF

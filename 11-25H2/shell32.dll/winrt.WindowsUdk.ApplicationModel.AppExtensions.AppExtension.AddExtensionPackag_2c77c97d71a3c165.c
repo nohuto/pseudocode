@@ -16,10 +16,10 @@ void __fastcall winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension
   unsigned int v2; // [rsp+20h] [rbp-28h] BYREF
   __int128 v3; // [rsp+28h] [rbp-20h]
   signed int v4; // [rsp+58h] [rbp+10h] BYREF
-  unsigned int *v5; // [rsp+60h] [rbp+18h] BYREF
+  const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *v5; // [rsp+60h] [rbp+18h] BYREF
   __int64 *v6; // [rsp+68h] [rbp+20h]
 
-  v5 = (unsigned int *)a1;
+  v5 = a1;
   v6 = &qword_180762438;
   _InterlockedIncrement64(&qword_180762438);
   if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension,winrt::WindowsUdk::ApplicationModel::AppExtensions::IAppExtensionStatics> )
@@ -38,6 +38,6 @@ void __fastcall winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension
     _InterlockedDecrement64(&qword_180762438);
     winrt::impl::factory_cache_entry<winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension,winrt::WindowsUdk::ApplicationModel::AppExtensions::IAppExtensionStatics>::call<_lambda_212ba61dd317555e1dbfc4163d20a4ce_ &>(
       0LL,
-      &v5);
+      (unsigned int **)&v5);
   }
 }

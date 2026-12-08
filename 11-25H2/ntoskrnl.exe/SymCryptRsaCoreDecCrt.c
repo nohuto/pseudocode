@@ -35,7 +35,7 @@ __int64 __fastcall SymCryptRsaCoreDecCrt(
 {
   bool v11; // zf
   __int64 result; // rax
-  __int64 v13; // r13
+  unsigned __int64 v13; // r13
   unsigned int v14; // eax
   __int64 v15; // rbp
   unsigned int v16; // eax
@@ -177,7 +177,7 @@ __int64 __fastcall SymCryptRsaCoreDecCrt(
         SymCryptIntSetValueUint64(*(_QWORD *)(a1 + 56), v46);
         v40 = SymCryptIntBitsizeOfValue(v46);
         SymCryptModExp(*(_DWORD **)(a1 + 120), v34, v46, v40, 1, (unsigned int *)v34, (__int64)v35, v36);
-        SymCryptModElementToInt(*(_DWORD **)(a1 + 120), (__int64)v34, (__int64)v42, (__int64)v35, v36);
+        SymCryptModElementToInt(*(PRKSEMAPHORE *)(a1 + 120), (__int64)v34, (__int64)v42, (__int64)v35, v36);
         if ( (unsigned int)SymCryptIntIsEqual(v45, (__int64)v42) )
         {
           return SymCryptIntGetValue(v23, a6, v13, a4);

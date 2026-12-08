@@ -187,7 +187,7 @@ LABEL_22:
           if ( !pvar.vt
             || (p_ppv = &ppv,
                 v16 = IterateOverStorageProviderCustomStatesPropDesc__lambda_693ee892deb68ca33e4d7d3e0cac940b_(
-                        (__int64)&pvar,
+                        &pvar,
                         (__int64 (__fastcall *****)(_QWORD, GUID *, __int64 *))&p_ppv),
                 v8 = v16,
                 v16 >= 0) )
@@ -221,7 +221,7 @@ LABEL_14:
             }
             else
             {
-              ((void (__fastcall *)(_QWORD, unsigned int *))(*a3)->lpVtbl->GetCount)(*a3, a4);
+              ((void (__fastcall *)(struct IPropertyDescriptionList *, unsigned int *))(*a3)->lpVtbl->GetCount)(*a3, a4);
               v18 = v36;
               if ( v36 )
               {

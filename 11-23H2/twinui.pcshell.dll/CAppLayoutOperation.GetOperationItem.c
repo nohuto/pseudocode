@@ -18,8 +18,8 @@ __int64 __fastcall CAppLayoutOperation::GetOperationItem(
 {
   int OperationItemList; // ebx
   __int64 v7; // r8
-  __int64 *v8; // rbx
-  struct IAppLayoutOperationItem *v9; // rax
+  _EVENT_DATA_DESCRIPTOR *v8; // rbx
+  struct IAppLayoutOperationItem *Ptr; // rax
   struct IImmersiveApplication *v11; // [rsp+50h] [rbp+8h] BYREF
   __int64 v12; // [rsp+60h] [rbp+18h] BYREF
   __int64 v13; // [rsp+68h] [rbp+20h] BYREF
@@ -40,11 +40,11 @@ __int64 __fastcall CAppLayoutOperation::GetOperationItem(
     Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v12);
     if ( OperationItemList >= 0 )
     {
-      v8 = (__int64 *)(*((_QWORD *)this + 14) + 8 * v13);
+      v8 = (_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 14) + 8 * v13);
       Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(v8);
-      v9 = (struct IAppLayoutOperationItem *)*v8;
+      Ptr = (struct IAppLayoutOperationItem *)v8->Ptr;
       OperationItemList = 0;
-      *a3 = v9;
+      *a3 = Ptr;
     }
   }
   return (unsigned int)OperationItemList;

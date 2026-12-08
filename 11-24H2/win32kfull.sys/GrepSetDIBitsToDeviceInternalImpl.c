@@ -45,7 +45,7 @@ __int64 __fastcall GrepSetDIBitsToDeviceInternalImpl(
         int a14,
         POINTL a15)
 {
-  LONG left; // edi
+  int left; // edi
   int v16; // r14d
   __int64 v18; // r11
   __int64 v19; // rax
@@ -59,10 +59,10 @@ __int64 __fastcall GrepSetDIBitsToDeviceInternalImpl(
   unsigned int v27; // r12d
   unsigned __int64 v28; // rcx
   unsigned __int64 v29; // rdx
-  int v30; // r9d
+  unsigned int v30; // r9d
   unsigned __int64 v31; // rdx
   ULONG v32; // ecx
-  int v34; // ecx
+  unsigned int v34; // ecx
   bool v35; // zf
   __int64 v36; // rsi
   unsigned int v37; // r13d
@@ -155,7 +155,7 @@ __int64 __fastcall GrepSetDIBitsToDeviceInternalImpl(
   __m128i v124; // xmm1
   LONG v125; // ecx
   int v126; // eax
-  LONG v127; // r11d
+  int v127; // r11d
   int v128; // eax
   LONG v129; // eax
   LONG v130; // r8d
@@ -189,7 +189,7 @@ __int64 __fastcall GrepSetDIBitsToDeviceInternalImpl(
   __int64 v158; // [rsp+40h] [rbp-C0h]
   __int64 v159; // [rsp+48h] [rbp-B8h]
   __int64 v160; // [rsp+50h] [rbp-B0h]
-  int v161; // [rsp+60h] [rbp-A0h]
+  unsigned int v161; // [rsp+60h] [rbp-A0h]
   unsigned int v162; // [rsp+64h] [rbp-9Ch]
   int v163; // [rsp+68h] [rbp-98h]
   XLATEOBJ *pxlo; // [rsp+70h] [rbp-90h]
@@ -205,9 +205,9 @@ __int64 __fastcall GrepSetDIBitsToDeviceInternalImpl(
   int v175; // [rsp+A0h] [rbp-60h]
   LONG v176; // [rsp+A0h] [rbp-60h]
   POINTL v177; // [rsp+A8h] [rbp-58h] BYREF
-  int v178; // [rsp+B0h] [rbp-50h]
-  int v179; // [rsp+B4h] [rbp-4Ch]
-  int v180; // [rsp+B8h] [rbp-48h]
+  unsigned int v178; // [rsp+B0h] [rbp-50h]
+  unsigned int v179; // [rsp+B4h] [rbp-4Ch]
+  unsigned int v180; // [rsp+B8h] [rbp-48h]
   unsigned int v181; // [rsp+BCh] [rbp-44h]
   RECTL v182; // [rsp+C0h] [rbp-40h] BYREF
   int v183; // [rsp+D0h] [rbp-30h]
@@ -230,7 +230,7 @@ __int64 __fastcall GrepSetDIBitsToDeviceInternalImpl(
   int v200; // [rsp+158h] [rbp+58h]
   int v201; // [rsp+15Ch] [rbp+5Ch]
   struct _RECTL v202; // [rsp+160h] [rbp+60h] BYREF
-  LONG v203; // [rsp+170h] [rbp+70h] BYREF
+  int v203; // [rsp+170h] [rbp+70h] BYREF
   LONG v204; // [rsp+174h] [rbp+74h]
   int v205; // [rsp+178h] [rbp+78h] BYREF
   int v206; // [rsp+17Ch] [rbp+7Ch]

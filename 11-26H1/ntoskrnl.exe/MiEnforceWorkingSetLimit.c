@@ -22,8 +22,8 @@ __int64 __fastcall MiEnforceWorkingSetLimit(__int64 a1, char a2)
   unsigned int v8; // r12d
   char v9; // si
   char v10; // bl
-  BOOL v11; // r14d
-  BOOL v13; // r10d
+  _BOOL8 v11; // r14
+  int v13; // r10d
   int v14; // [rsp+60h] [rbp+8h]
   KIRQL v15; // [rsp+68h] [rbp+10h]
 
@@ -58,7 +58,7 @@ __int64 __fastcall MiEnforceWorkingSetLimit(__int64 a1, char a2)
     v9 &= ~2u;
     v6 = (a2 & 4) != 0 ? 48 : 16;
   }
-  v15 = MiLockWorkingSetExclusive(a1);
+  v15 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
   if ( PoolMm )
   {
     if ( *(_QWORD *)(*(_QWORD *)(a1 + 16) + 40LL) )
@@ -81,7 +81,7 @@ __int64 __fastcall MiEnforceWorkingSetLimit(__int64 a1, char a2)
   if ( (v9 & 2) != 0 )
   {
     v10 &= ~0x10u;
-    v11 = 1;
+    LODWORD(v11) = 1;
   }
   if ( (v10 & 0x20) != 0 )
   {
@@ -99,13 +99,13 @@ __int64 __fastcall MiEnforceWorkingSetLimit(__int64 a1, char a2)
   if ( (v9 & 4) != 0 )
   {
     v10 |= 0x20u;
-    v11 = 1;
+    LODWORD(v11) = 1;
   }
   if ( (v9 & 1) != 0 )
   {
     MiInsertHardLimitWorkingSet(a1);
     v10 |= 0x10u;
-    v11 = v13;
+    LODWORD(v11) = v13;
   }
   if ( (v9 & 2) != 0 )
   {
@@ -116,7 +116,7 @@ __int64 __fastcall MiEnforceWorkingSetLimit(__int64 a1, char a2)
     *(_BYTE *)(a1 + 184) = v10;
   }
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v5 + 21384));
-  MiUnlockWorkingSetExclusive(a1, v15);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, v15);
   if ( v7 )
   {
     ExFreePoolWithTag(v7, 0);

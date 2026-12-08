@@ -22,12 +22,12 @@ __int64 __fastcall CAudioSession::SetChannelVolume(
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
   v6 = a2;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_Sdg(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x17u,
       (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
       *((const wchar_t **)this + 82),

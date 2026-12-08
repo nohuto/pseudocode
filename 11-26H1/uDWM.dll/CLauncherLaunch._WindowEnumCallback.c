@@ -21,7 +21,7 @@ char __fastcall CLauncherLaunch::_WindowEnumCallback(
   char v9; // r14
   CBaseObject *v10; // rdi
   signed __int32 v11; // esi
-  int v12; // ecx
+  LONG v12; // ecx
   signed __int32 v13; // eax
   struct CAnimationComponent *v15; // [rsp+68h] [rbp+20h] BYREF
 

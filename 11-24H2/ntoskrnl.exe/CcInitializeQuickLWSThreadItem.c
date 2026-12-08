@@ -15,7 +15,7 @@ char __fastcall CcInitializeQuickLWSThreadItem(_QWORD *a1)
   _DWORD *PoolWithTagFromNode; // rax
   _DWORD *v6; // rdx
   __int64 v7; // rax
-  _QWORD *v8; // rcx
+  _QWORD **v8; // rcx
 
   v1 = a1[8];
   v2 = 0;
@@ -39,8 +39,8 @@ char __fastcall CcInitializeQuickLWSThreadItem(_QWORD *a1)
     *((_QWORD *)v6 + 2) = CcQuickLazyWriteScanForVolume;
     *((_QWORD *)v6 + 3) = v6;
     *(_QWORD *)v6 = 0LL;
-    v8 = (_QWORD *)a1[196];
-    if ( (_QWORD *)*v8 != a1 + 195 )
+    v8 = (_QWORD **)a1[196];
+    if ( *v8 != a1 + 195 )
     {
       __fastfail(3u);
     }

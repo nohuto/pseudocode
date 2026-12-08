@@ -189,8 +189,8 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
   unsigned __int64 v33; // rax
   unsigned __int8 v34; // cl
   unsigned int v35; // r15d
-  struct _LIST_ENTRY *Blink; // rax
-  struct _LIST_ENTRY *v37; // rcx
+  _QWORD *p_Flink; // rax
+  struct _LIST_ENTRY *Blink; // rcx
   unsigned __int64 v38; // rcx
   unsigned __int8 v39; // cl
   unsigned int v40; // edi
@@ -261,11 +261,11 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
       }
       else
       {
-        Blink = CurrentThread->ApcState.ApcListHead[0].Blink;
+        p_Flink = &CurrentThread->ApcState.ApcListHead[0].Blink->Flink;
         *(_QWORD *)v6 = Flink;
-        *(_QWORD *)(v6 + 8) = Blink;
+        *(_QWORD *)(v6 + 8) = p_Flink;
         Flink->Blink = (struct _LIST_ENTRY *)v6;
-        Blink->Flink = (struct _LIST_ENTRY *)v6;
+        *p_Flink = v6;
       }
       v26 = (struct _KTHREAD *)CurrentThread->ApcState.ApcListHead[1].Flink;
       v27 = (struct _KTHREAD **)(v6 + 16);
@@ -277,11 +277,11 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
       }
       else
       {
-        v37 = CurrentThread->ApcState.ApcListHead[1].Blink;
+        Blink = CurrentThread->ApcState.ApcListHead[1].Blink;
         *v27 = v26;
-        *(_QWORD *)(v6 + 24) = v37;
+        *(_QWORD *)(v6 + 24) = Blink;
         v26->Header.WaitListHead.Flink = (struct _LIST_ENTRY *)v27;
-        v37->Flink = (struct _LIST_ENTRY *)v27;
+        Blink->Flink = (struct _LIST_ENTRY *)v27;
       }
       CurrentThread->ApcState.ApcListHead[0].Blink = CurrentThread->ApcState.ApcListHead;
       v10->ApcState.ApcListHead[0].Flink = (struct _LIST_ENTRY *)v10;
@@ -296,7 +296,7 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
       if ( (a2 & 1) == 0 && (_InterlockedExchangeAdd(&BugCheckParameter1->StackCount.Value, 8u) & 7) != 0 )
       {
         CurrentThread->ThreadLock = 0LL;
-        KiInSwapSingleProcess((ULONG_PTR)CurrentThread, (__int64)BugCheckParameter1, CurrentIrql);
+        KiInSwapSingleProcess(CurrentThread, BugCheckParameter1, CurrentIrql);
         v39 = KeGetCurrentIrql();
         __writecr8(2uLL);
         if ( KiIrqlFlags )
@@ -430,7 +430,7 @@ int __fastcall KiStackAttachProcess(_KPROCESS *BugCheckParameter1, char a2, __in
       if ( (a2 & 1) == 0 && (_InterlockedExchangeAdd(&BugCheckParameter1->StackCount.Value, 8u) & 7) != 0 )
       {
         CurrentThread->ThreadLock = 0LL;
-        KiInSwapSingleProcess((ULONG_PTR)CurrentThread, (__int64)BugCheckParameter1, CurrentIrql);
+        KiInSwapSingleProcess(CurrentThread, BugCheckParameter1, CurrentIrql);
         v34 = KeGetCurrentIrql();
         __writecr8(2uLL);
         if ( KiIrqlFlags )

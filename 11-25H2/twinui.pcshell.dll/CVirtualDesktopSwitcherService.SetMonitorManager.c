@@ -20,7 +20,7 @@ void __fastcall CVirtualDesktopSwitcherService::SetMonitorManager(
 
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 4,
-    (__int64)a2);
+    (IUnknown *)a2);
   v3 = *((_QWORD *)this + 4);
   if ( v3 )
   {

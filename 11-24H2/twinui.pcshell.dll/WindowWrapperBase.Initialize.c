@@ -67,10 +67,10 @@ __int64 __fastcall WindowWrapperBase::Initialize(
   *(_DWORD *)(a1 + 352) = a6;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 128),
-    a7);
+    (IUnknown *)a7);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 280),
-    a2);
+    (IUnknown *)a2);
   v16 = Windows::Internal::String::Initialize<unsigned short const *>((HSTRING *)(a1 + 312), &a9);
   if ( v16 < 0 )
   {

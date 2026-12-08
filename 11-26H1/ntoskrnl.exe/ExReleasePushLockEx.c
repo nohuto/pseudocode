@@ -68,7 +68,7 @@ void __fastcall ExReleasePushLockEx(ULONG_PTR BugCheckParameter2, ULONG_PTR BugC
   }
   if ( (v5 & 2) != 0 || v5 != _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, v6, v5) )
   {
-    ExfReleasePushLock((_QWORD *)BugCheckParameter2);
+    ExfReleasePushLock((struct _LIST_ENTRY *)BugCheckParameter2);
   }
   if ( (v3 & 2) == 0 )
   {

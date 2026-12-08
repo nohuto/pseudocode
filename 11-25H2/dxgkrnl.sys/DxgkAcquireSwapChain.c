@@ -37,17 +37,17 @@ __int64 __fastcall DxgkAcquireSwapChain(struct DXGDEVICE *a1, __int64 a2, __int6
   DXGSWAPCHAIN **v18; // r14
   struct DXGSWAPCHAIN *v19; // r12
   int v20; // eax
-  volatile void *v21; // rcx
-  volatile void *v22; // rcx
-  volatile void *v23; // rcx
-  volatile void *v24; // rcx
-  volatile void *v25; // rcx
-  volatile void *v26; // rcx
+  char *v21; // rcx
+  char *v22; // rcx
+  char *v23; // rcx
+  char *v24; // rcx
+  char *v25; // rcx
+  char *v26; // rcx
   size_t v27; // r8
   const void *v28; // rdx
-  volatile void *v29; // rcx
-  volatile void *v30; // rcx
-  volatile void *v31; // rcx
+  char *v29; // rcx
+  char *v30; // rcx
+  char *v31; // rcx
   __int64 v32; // rcx
   __int64 v33; // r8
   int v34; // [rsp+50h] [rbp-178h] BYREF
@@ -195,25 +195,25 @@ LABEL_16:
           v21 = (char *)a1 + 80;
           if ( (unsigned __int64)a1 + 80 >= MmUserProbeAddress )
           {
-            v21 = (volatile void *)MmUserProbeAddress;
+            v21 = (char *)MmUserProbeAddress;
           }
           RtlCopyVolatileMemory(v21, &Destination[80], 4uLL);
           v22 = (char *)a1 + 88;
           if ( (unsigned __int64)a1 + 88 >= MmUserProbeAddress )
           {
-            v22 = (volatile void *)MmUserProbeAddress;
+            v22 = (char *)MmUserProbeAddress;
           }
           RtlCopyVolatileMemory(v22, &Destination[88], 8uLL);
           v23 = (char *)a1 + 96;
           if ( (unsigned __int64)a1 + 96 >= MmUserProbeAddress )
           {
-            v23 = (volatile void *)MmUserProbeAddress;
+            v23 = (char *)MmUserProbeAddress;
           }
           RtlCopyVolatileMemory(v23, &Destination[96], 4uLL);
           v24 = (char *)a1 + 64;
           if ( (unsigned __int64)a1 + 64 >= MmUserProbeAddress )
           {
-            v24 = (volatile void *)MmUserProbeAddress;
+            v24 = (char *)MmUserProbeAddress;
           }
           RtlCopyVolatileMemory(v24, &Destination[64], 4uLL);
           if ( *(_QWORD *)&Destination[32] )
@@ -221,13 +221,13 @@ LABEL_16:
             v25 = (char *)a1 + 32;
             if ( (unsigned __int64)a1 + 32 >= MmUserProbeAddress )
             {
-              v25 = (volatile void *)MmUserProbeAddress;
+              v25 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v25, &Destination[32], 8uLL);
             v26 = (char *)a1 + 40;
             if ( (unsigned __int64)a1 + 40 >= MmUserProbeAddress )
             {
-              v26 = (volatile void *)MmUserProbeAddress;
+              v26 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v26, &Destination[40], 8uLL);
           }
@@ -246,19 +246,19 @@ LABEL_16:
             v29 = (char *)a1 + 104;
             if ( (unsigned __int64)a1 + 104 >= MmUserProbeAddress )
             {
-              v29 = (volatile void *)MmUserProbeAddress;
+              v29 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v29, &Destination[104], 8uLL);
             v30 = (char *)a1 + 112;
             if ( (unsigned __int64)a1 + 112 >= MmUserProbeAddress )
             {
-              v30 = (volatile void *)MmUserProbeAddress;
+              v30 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v30, &Destination[112], 8uLL);
             v31 = (char *)a1 + 120;
             if ( (unsigned __int64)a1 + 120 >= MmUserProbeAddress )
             {
-              v31 = (volatile void *)MmUserProbeAddress;
+              v31 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v31, &Destination[120], 8uLL);
           }

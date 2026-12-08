@@ -32,7 +32,7 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
   int (__fastcall *v13)(struct IItemCollection *, GUID *, struct IListViewHost **); // rbx
   struct IListViewHost *v14; // rcx
   __int64 v15; // rbx
-  LPCITEMIDLIST *v16; // rsi
+  const ITEMIDLIST **v16; // rsi
   struct IItemCollection *v17; // rax
   int v18; // ecx
   struct tagPOINT *v19; // r9
@@ -76,9 +76,9 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
                       a5 |= 0x20000000u;
                       CDefView::MoveObjects(this + 3, a3, a2, v25);
                     }
-                    SafeRelease<IViewSettings>((__int64 *)&v24);
+                    SafeRelease<IViewSettings>((IUnknown *)&v24);
                   }
-                  SafeRelease<IViewSettings>((__int64 *)&v27);
+                  SafeRelease<IViewSettings>((IUnknown *)&v27);
                 }
               }
             }

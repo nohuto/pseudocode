@@ -22,12 +22,12 @@ _QWORD *__fastcall winrt::Udwm::Transitions::implementation::TransitionState::Cr
   __int64 *v7; // rax
   __int64 v8; // rcx
   __int64 v10; // [rsp+60h] [rbp+8h] BYREF
-  _QWORD *v11; // [rsp+68h] [rbp+10h] BYREF
+  struct IUnknown v11; // [rsp+68h] [rbp+10h] BYREF
   winrt::Windows::UI::Composition::ICompositionEffectFactory *v12; // [rsp+70h] [rbp+18h]
   struct CTopLevelWindow3D *v13; // [rsp+78h] [rbp+20h] BYREF
 
   v12 = a3;
-  v11 = a2;
+  v11.lpVtbl = (IUnknownVtbl *)a2;
   winrt::impl::as<ITransitionAnimationVisualNative,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v10,
     *(__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 104));
@@ -37,9 +37,9 @@ _QWORD *__fastcall winrt::Udwm::Transitions::implementation::TransitionState::Cr
          (__int64 *)&v11,
          &v13);
   winrt::Udwm::Transitions::TopLevelWindow3DWrapper::operator=((__int64 *)(a1 + 112), v7);
-  if ( v11 )
+  if ( v11.lpVtbl )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v11);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v11);
   }
   v8 = *(_QWORD *)(a1 + 112);
   *a2 = v8;

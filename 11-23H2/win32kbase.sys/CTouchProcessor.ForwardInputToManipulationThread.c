@@ -32,7 +32,7 @@ void __fastcall CTouchProcessor::ForwardInputToManipulationThread(CTouchProcesso
   unsigned int v9; // ebx
   size_t v10; // r15
   CTouchProcessor *v11; // rcx
-  _DWORD *v12; // r12
+  int *v12; // r12
   char *v13; // rcx
   PVOID v14; // rax
   char v15; // bl
@@ -52,7 +52,7 @@ void __fastcall CTouchProcessor::ForwardInputToManipulationThread(CTouchProcesso
   unsigned int v29; // [rsp+58h] [rbp-69h]
   unsigned int v30[2]; // [rsp+58h] [rbp-69h]
   size_t Size; // [rsp+60h] [rbp-61h]
-  _DWORD *Buffer; // [rsp+68h] [rbp-59h]
+  int *Buffer; // [rsp+68h] [rbp-59h]
   __int64 v33; // [rsp+70h] [rbp-51h] BYREF
   int v34; // [rsp+78h] [rbp-49h]
   int v35; // [rsp+7Ch] [rbp-45h]
@@ -104,7 +104,7 @@ void __fastcall CTouchProcessor::ForwardInputToManipulationThread(CTouchProcesso
   Size = v9;
   if ( !(unsigned int)Feature_MitInputInteropMessageAllocationFailed__private_IsEnabledDeviceUsage() )
   {
-    Buffer = Win32AllocPoolZInit(v9, 0x6D696955u);
+    Buffer = (int *)Win32AllocPoolZInit(v9, 0x6D696955u);
     v12 = Buffer;
     if ( !Buffer )
     {
@@ -117,7 +117,7 @@ void __fastcall CTouchProcessor::ForwardInputToManipulationThread(CTouchProcesso
   if ( (unsigned __int64)v9 <= *((_QWORD *)a1 + 18) )
   {
 LABEL_37:
-    v12 = (_DWORD *)*((_QWORD *)a1 + 17);
+    v12 = (int *)*((_QWORD *)a1 + 17);
     Buffer = v12;
 LABEL_38:
     *v12 = a3;

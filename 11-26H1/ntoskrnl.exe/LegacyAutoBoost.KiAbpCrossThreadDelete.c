@@ -41,7 +41,7 @@ void __fastcall LegacyAutoBoost::KiAbpCrossThreadDelete(struct _KTHREAD *this, A
   __int64 v22; // r15
   __int64 v23; // rax
   __int64 v24; // rax
-  _QWORD *v25; // rdx
+  struct _KLOCK_ENTRY *v25; // rdx
   __int64 v26; // rcx
   volatile __int64 *v27; // rcx
   unsigned __int8 v28; // al
@@ -55,11 +55,11 @@ void __fastcall LegacyAutoBoost::KiAbpCrossThreadDelete(struct _KTHREAD *this, A
   __int128 v36; // [rsp+78h] [rbp-31h]
   _WORD BugCheckParameter2[8]; // [rsp+90h] [rbp-19h] BYREF
   __int64 v38; // [rsp+A0h] [rbp-9h]
-  void (*v39)(LegacyAutoBoost *__hidden, struct _KDPC *, void *, void *, void *); // [rsp+A8h] [rbp-1h]
+  void (__fastcall *v39)(LegacyAutoBoost *, _KEVENT *, struct _KTHREAD *, struct AutoBoost::_AB_BOOST_CONTEXT *); // [rsp+A8h] [rbp-1h]
   __int128 *p_Object; // [rsp+B0h] [rbp+7h]
   __int64 v41; // [rsp+C8h] [rbp+1Fh]
   int v42; // [rsp+120h] [rbp+77h] BYREF
-  unsigned int v43; // [rsp+128h] [rbp+7Fh] BYREF
+  _KSCHEDULING_GROUP_POLICY v43; // [rsp+128h] [rbp+7Fh] BYREF
 
   Object = 0LL;
   v35 = 0LL;
@@ -121,7 +121,7 @@ LABEL_17:
           if ( (int)v20 >= 0 )
           {
             v15 = KiProcessorBlock[v20];
-            KiAcquirePrcbLocksForIsolationUnit(v15, 0, (_QWORD *)&v31 + 1);
+            KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v15, 0, (_QWORD *)&v31 + 1);
             if ( a2 == *(AutoBoost **)(v15 + 8) )
             {
               goto LABEL_48;
@@ -154,7 +154,7 @@ LABEL_17:
           if ( (int)v21 >= 0 )
           {
             v15 = KiProcessorBlock[v21];
-            KiAcquirePrcbLocksForIsolationUnit(v15, 0, (_QWORD *)&v31 + 1);
+            KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v15, 0, (_QWORD *)&v31 + 1);
             if ( a2 == *(AutoBoost **)(v15 + 16) )
             {
               goto LABEL_48;
@@ -173,7 +173,7 @@ LABEL_17:
         break;
       }
       v15 = KiProcessorBlock[v22];
-      KiAcquirePrcbLocksForIsolationUnit(v15, 0, (_QWORD *)&v31 + 1);
+      KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v15, 0, (_QWORD *)&v31 + 1);
       if ( *((_BYTE *)a2 + 388) == 1 && *((_DWORD *)a2 + 134) == (_DWORD)v22 )
       {
         goto LABEL_48;
@@ -189,7 +189,7 @@ LABEL_46:
     {
       v33 = *(volatile signed __int64 **)(v24 + 36616);
       *((_QWORD *)&v32 + 1) = 0LL;
-      v25 = (_QWORD *)_InterlockedExchange64(v16, (__int64)&v32 + 8);
+      v25 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v16, (__int64)&v32 + 8);
       if ( v25 )
       {
         KxWaitForLockOwnerShip((__int64)&v32 + 8, v25);
@@ -197,7 +197,7 @@ LABEL_46:
     }
     else
     {
-      v43 = 0;
+      v43.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)v16, 0LL) )
       {
         do
@@ -228,7 +228,7 @@ LABEL_37:
       }
       else if ( (__int128 *)_InterlockedCompareExchange64(v33, 0LL, (signed __int64)&v32 + 8) != (__int128 *)((char *)&v32 + 8) )
       {
-        v26 = KxWaitForLockChainValid((__int64 *)&v32 + 1);
+        v26 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)((char *)&v32 + 8));
         goto LABEL_37;
       }
     }

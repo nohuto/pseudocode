@@ -48,9 +48,9 @@ __int64 __fastcall RaUnitSmartReturnStatus(__int64 a1, unsigned __int64 a2, unsi
   unsigned __int8 v37; // cl
   _IO_STATUS_BLOCK v39; // [rsp+30h] [rbp-48h] BYREF
   _BYTE v40[8]; // [rsp+80h] [rbp+8h]
-  _BYTE *v41; // [rsp+90h] [rbp+18h]
+  unsigned __int64 v41; // [rsp+90h] [rbp+18h]
 
-  v41 = (_BYTE *)a3;
+  v41 = a3;
   v3 = *(_BYTE *)(a2 + 2) == 40;
   v39 = 0LL;
   v4 = (_BYTE *)a3;
@@ -205,7 +205,7 @@ LABEL_44:
 LABEL_31:
   v14 = *(_BYTE *)(v23 + a2 + 9);
 LABEL_32:
-  v4 = v41;
+  v4 = (_BYTE *)v41;
 LABEL_33:
   if ( v18 < 0 && v13 )
   {

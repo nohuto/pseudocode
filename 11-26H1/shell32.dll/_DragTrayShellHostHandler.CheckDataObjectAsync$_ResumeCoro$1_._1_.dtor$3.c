@@ -9,5 +9,5 @@
 __int64 __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1_::_1_::dtor_3(__int64 a1, __int64 a2)
 {
   *(_QWORD *)(a2 + 240) = *(_QWORD *)(a2 + 80) + 64LL;
-  return wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(*(__int64 **)(a2 + 240));
+  return wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(*(_EVENT_DATA_DESCRIPTOR **)(a2 + 240));
 }

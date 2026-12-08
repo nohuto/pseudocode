@@ -23,11 +23,11 @@
 
 char __fastcall KiSetAffinityThread(__int64 a1, _QWORD *a2, unsigned __int16 *a3)
 {
-  __int64 v3; // rdi
+  unsigned __int64 v3; // rdi
   int v6; // r13d
   int v7; // r15d
-  __int64 v8; // rcx
-  __int64 v9; // rsi
+  _KSTATIC_AFFINITY_BLOCK *v8; // rcx
+  struct _KPRCB *v9; // rsi
   __int64 *v10; // r9
   int v11; // eax
   unsigned __int8 v12; // r13
@@ -49,15 +49,15 @@ char __fastcall KiSetAffinityThread(__int64 a1, _QWORD *a2, unsigned __int16 *a3
   int v29; // [rsp+50h] [rbp-30h]
   __int64 v30; // [rsp+58h] [rbp-28h] BYREF
   __int64 v31; // [rsp+60h] [rbp-20h]
-  __int128 v32; // [rsp+68h] [rbp-18h] BYREF
-  __int16 v33; // [rsp+C0h] [rbp+40h] BYREF
+  _GROUP_AFFINITY v32; // [rsp+68h] [rbp-18h] BYREF
+  __int16 GroupIndex; // [rsp+C0h] [rbp+40h] BYREF
   _QWORD *v34; // [rsp+C8h] [rbp+48h]
   int v35; // [rsp+D8h] [rbp+58h]
 
   v34 = a2;
   v3 = 0LL;
   v32 = 0LL;
-  v33 = 0;
+  GroupIndex = 0;
   v30 = 0LL;
   v26 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
@@ -70,20 +70,20 @@ char __fastcall KiSetAffinityThread(__int64 a1, _QWORD *a2, unsigned __int16 *a3
   }
   v6 = *(_DWORD *)(a1 + 196);
   v7 = *(_DWORD *)(a1 + 588);
-  v8 = *(_QWORD *)(a1 + 552);
+  v8 = *(_KSTATIC_AFFINITY_BLOCK **)(a1 + 552);
   v29 = v7;
   v28 = v6;
   v25 = v6;
-  KiCopyAffinityEx(v8, *(_WORD *)(v8 + 2), a3);
+  KiCopyAffinityEx(v8, v8->KeFlushTbAffinity.Size, a3);
   v35 = *(_DWORD *)(a1 + 196);
-  v9 = KiProcessorBlock[v35];
-  v31 = v9;
+  v9 = (struct _KPRCB *)KiProcessorBlock[v35];
+  v31 = (__int64)v9;
   if ( !KiCheckPrcbAffinityEx(a3, v9) )
   {
     _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 0);
-    KeFirstGroupAffinityEx((__int64)&v32, a3);
-    v33 = *(unsigned __int8 *)(v9 + 209);
-    v19 = KiReselectIdealProcessorAfterAffinityChange(a1, (__int64)&v32, v9, &v33);
+    KeFirstGroupAffinityEx(&v32, a3);
+    GroupIndex = v9->GroupIndex;
+    v19 = KiReselectIdealProcessorAfterAffinityChange(a1, (__int64)&v32, (__int64)v9, &GroupIndex);
     v10 = KiProcessorBlock;
     *(_DWORD *)(a1 + 196) = v19;
     v25 = v19;
@@ -190,7 +190,7 @@ LABEL_13:
     v10 = KiProcessorBlock;
   }
 LABEL_19:
-  KiCopyAffinityEx(*(_QWORD *)(a1 + 576), *(_WORD *)(*(_QWORD *)(a1 + 576) + 2LL), a3);
+  KiCopyAffinityEx(*(_KSTATIC_AFFINITY_BLOCK **)(a1 + 576), *(_WORD *)(*(_QWORD *)(a1 + 576) + 2LL), a3);
   if ( !(unsigned int)KiComputeThreadAffinity(a1) )
   {
     v18 = v31;
@@ -222,13 +222,13 @@ LABEL_22:
   if ( (WORD2(PerfGlobalGroupMask[0]) & 0x1000) != 0 )
   {
     v23 = *(unsigned __int16 *)(a1 + 560);
-    WORD4(v32) = v23;
+    v32.Group = v23;
     if ( (unsigned __int16)v23 < *a3 )
     {
       v3 = *(_QWORD *)&a3[4 * v23 + 4];
     }
-    *(_QWORD *)&v32 = v3;
-    LOBYTE(v11) = EtwTraceThreadAffinity(a1, (__int64 *)&v32);
+    v32.Mask = v3;
+    LOBYTE(v11) = EtwTraceThreadAffinity(a1, &v32);
   }
   return v11;
 }

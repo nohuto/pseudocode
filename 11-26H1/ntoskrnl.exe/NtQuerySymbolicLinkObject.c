@@ -176,7 +176,7 @@ LABEL_28:
     if ( (v18 & 2) != 0
       || (v20 = *((_QWORD *)v12 - 4), v20 != _InterlockedCompareExchange64((volatile signed __int64 *)v12 - 4, v19, v18)) )
     {
-      ExfReleasePushLock((_QWORD *)v12 - 4);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v12 - 2);
     }
     KeAbPostRelease((ULONG_PTR)(v12 - 32));
     KeLeaveCriticalRegion();

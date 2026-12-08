@@ -18,14 +18,14 @@ __int64 __fastcall MiGetPhysicalMemoryRanges(ULONG *a1, char a2)
 {
   struct _KTHREAD *CurrentThread; // r13
   __int64 v3; // rbp
-  __int64 v5; // rbx
+  ULONG *v5; // rbx
   int v6; // edi
   unsigned int *v8; // rax
   __int64 v9; // r14
   unsigned __int64 v10; // rsi
   char *v11; // r15
   char *FileOnlyRanges; // rax
-  __int64 Pool; // rax
+  _QWORD *Pool; // rax
   __int64 v14; // r12
   _QWORD *v15; // rdi
   __int64 *v16; // rdx
@@ -37,31 +37,31 @@ __int64 __fastcall MiGetPhysicalMemoryRanges(ULONG *a1, char a2)
   CurrentThread = KeGetCurrentThread();
   v3 = 0LL;
   v19 = 0;
-  v5 = (__int64)a1;
+  v5 = a1;
   v6 = a2 & 1;
   if ( (a2 & 1) != 0 || a1 != &MiSystemPartition )
   {
     v19 = 1;
     while ( 1 )
     {
-      MiLockDynamicMemoryShared((__int64)a1, (__int64)CurrentThread);
-      if ( (ULONG *)v5 == &MiSystemPartition || !*(_QWORD *)(v5 + 18512) || *(_QWORD *)(v5 + 80) )
+      MiLockDynamicMemoryShared((__int64)a1, CurrentThread);
+      if ( v5 == &MiSystemPartition || !*((_QWORD *)v5 + 2314) || *((_QWORD *)v5 + 10) )
       {
         break;
       }
-      MiUnlockDynamicMemoryShared(v5, (__int64)CurrentThread);
-      if ( !(unsigned int)MiRebuildPartitionMemoryBlock(v5) )
+      MiUnlockDynamicMemoryShared((__int64)v5, CurrentThread);
+      if ( !(unsigned int)MiRebuildPartitionMemoryBlock((__int64)v5) )
       {
         return 0LL;
       }
-      a1 = (ULONG *)v5;
+      a1 = v5;
     }
   }
-  v8 = (unsigned int *)MiReferencePageRuns(v5, 0);
+  v8 = (unsigned int *)MiReferencePageRuns((__int64)v5, 0);
   v9 = (__int64)v8;
   if ( v8 )
   {
-    v10 = *v8 & (unsigned __int64)-(__int64)(*(_QWORD *)(v5 + 18512) != 0LL);
+    v10 = *v8 & (unsigned __int64)-(__int64)(*((_QWORD *)v5 + 2314) != 0LL);
   }
   else
   {
@@ -75,11 +75,11 @@ __int64 __fastcall MiGetPhysicalMemoryRanges(ULONG *a1, char a2)
     v3 = v20;
     v11 = FileOnlyRanges;
   }
-  Pool = MiAllocatePool(0x40uLL, 16 * (v10 + v3 + 1));
-  v14 = Pool;
+  Pool = MiAllocatePool(0x40uLL, 16 * (v10 + v3 + 1), 1750101325);
+  v14 = (__int64)Pool;
   if ( Pool )
   {
-    v15 = (_QWORD *)Pool;
+    v15 = Pool;
     if ( v10 )
     {
       v16 = (__int64 *)(v9 + 24);
@@ -105,7 +105,7 @@ __int64 __fastcall MiGetPhysicalMemoryRanges(ULONG *a1, char a2)
   }
   if ( v19 )
   {
-    MiUnlockDynamicMemoryShared(v5, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)v5, CurrentThread);
   }
   if ( v9 )
   {

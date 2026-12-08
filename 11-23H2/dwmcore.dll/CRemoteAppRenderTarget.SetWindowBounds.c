@@ -30,18 +30,20 @@ __int64 __fastcall CRemoteAppRenderTarget::SetWindowBounds(CRemoteAppRenderTarge
   signed __int32 v17; // eax
   __int64 v18; // rcx
   __int64 v19; // rax
-  _DWORD v21[4]; // [rsp+30h] [rbp-38h] BYREF
+  struct tagRECT v21; // [rsp+30h] [rbp-38h] BYREF
 
   left = a2->left;
   top = a2->top;
   right = a2->right;
   bottom = a2->bottom;
-  v21[0] = a2->left;
+  v21.left = a2->left;
   v7 = 0;
-  v21[1] = top;
-  v21[2] = right;
-  v21[3] = bottom;
-  if ( !TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEquivalentTo((_DWORD *)this + 66, v21) )
+  v21.top = top;
+  v21.right = right;
+  v21.bottom = bottom;
+  if ( !TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEquivalentTo(
+          (struct tagRECT *)((char *)this + 264),
+          &v21) )
   {
     *v9 = left;
     v10 = (_DWORD *)((char *)this + 276);

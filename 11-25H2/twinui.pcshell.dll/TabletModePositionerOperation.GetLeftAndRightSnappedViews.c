@@ -33,8 +33,8 @@ __int64 __fastcall TabletModePositionerOperation::GetLeftAndRightSnappedViews(
   int v19; // r15d
   int v20; // edi
   int v21; // eax
-  struct IApplicationView *v23; // [rsp+30h] [rbp-29h] BYREF
-  struct IApplicationView *v24; // [rsp+38h] [rbp-21h] BYREF
+  struct IUnknown v23; // [rsp+30h] [rbp-29h] BYREF
+  struct IUnknown v24; // [rsp+38h] [rbp-21h] BYREF
   void *ppvOut; // [rsp+40h] [rbp-19h] BYREF
   _OWORD v26[2]; // [rsp+48h] [rbp-11h] BYREF
   __int64 v27; // [rsp+68h] [rbp+Fh]
@@ -55,9 +55,9 @@ __int64 __fastcall TabletModePositionerOperation::GetLeftAndRightSnappedViews(
   v9 = v8;
   if ( v8 >= 0 )
   {
-    v23 = 0LL;
+    v23.lpVtbl = 0LL;
     GetAt = a2->lpVtbl->GetAt;
-    v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v23);
+    v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v23);
     v12 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))GetAt)(
             a2,
             0LL,
@@ -75,9 +75,9 @@ LABEL_16:
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
       goto LABEL_17;
     }
-    v24 = 0LL;
+    v24.lpVtbl = 0LL;
     v13 = a2->lpVtbl->GetAt;
-    v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v24);
+    v14 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v24);
     v15 = ((__int64 (__fastcall *)(struct IObjectArray *, __int64, GUID *, __int64 *))v13)(
             a2,
             1LL,
@@ -97,16 +97,16 @@ LABEL_15:
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
       goto LABEL_16;
     }
-    v18 = (*(__int64 (__fastcall **)(void *, struct IApplicationView *))(*(_QWORD *)ppvOut + 48LL))(ppvOut, v23);
-    v19 = (*(__int64 (__fastcall **)(void *, struct IApplicationView *))(*(_QWORD *)ppvOut + 56LL))(ppvOut, v23);
-    v20 = (*(__int64 (__fastcall **)(void *, struct IApplicationView *))(*(_QWORD *)ppvOut + 48LL))(ppvOut, v24);
-    v21 = (*(__int64 (__fastcall **)(void *, struct IApplicationView *))(*(_QWORD *)ppvOut + 56LL))(ppvOut, v24);
+    v18 = (*(__int64 (__fastcall **)(void *, IUnknownVtbl *))(*(_QWORD *)ppvOut + 48LL))(ppvOut, v23.lpVtbl);
+    v19 = (*(__int64 (__fastcall **)(void *, IUnknownVtbl *))(*(_QWORD *)ppvOut + 56LL))(ppvOut, v23.lpVtbl);
+    v20 = (*(__int64 (__fastcall **)(void *, IUnknownVtbl *))(*(_QWORD *)ppvOut + 48LL))(ppvOut, v24.lpVtbl);
+    v21 = (*(__int64 (__fastcall **)(void *, IUnknownVtbl *))(*(_QWORD *)ppvOut + 56LL))(ppvOut, v24.lpVtbl);
     if ( v18 && v21 )
     {
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v23);
-      *a3 = v23;
+      *a3 = (struct IApplicationView *)v23.lpVtbl;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v24);
-      *a4 = v24;
+      *a4 = (struct IApplicationView *)v24.lpVtbl;
     }
     else
     {
@@ -118,9 +118,9 @@ LABEL_15:
         goto LABEL_15;
       }
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v23);
-      *a4 = v23;
+      *a4 = (struct IApplicationView *)v23.lpVtbl;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v24);
-      *a3 = v24;
+      *a3 = (struct IApplicationView *)v24.lpVtbl;
     }
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);

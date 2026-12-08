@@ -13,7 +13,7 @@ __int64 __fastcall GetApplicationViewTitle(HWND a1, unsigned __int16 **a2)
   __int64 result; // rax
   __int64 v4; // rdx
   void *v5; // rcx
-  unsigned __int64 v6; // r9
+  __int64 v6; // r9
   const unsigned __int16 *v7; // r8
   __int64 v8; // [rsp+20h] [rbp-238h]
   LPARAM v9[2]; // [rsp+30h] [rbp-228h] BYREF
@@ -30,7 +30,7 @@ __int64 __fastcall GetApplicationViewTitle(HWND a1, unsigned __int16 **a2)
       ++v6;
     }
     while ( v7[v6] );
-    return _AllocStringWorker<CTCoAllocPolicy>(v5, v4, v7, v6, v8, (void **)a2);
+    return _AllocStringWorker<CTCoAllocPolicy>(v5, v4, v7, (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v6, v8, (void **)a2);
   }
   return result;
 }

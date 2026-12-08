@@ -88,7 +88,7 @@ void __fastcall CTouchProcessor::GenerateRoutedReleasedMessage(
     v20 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v19 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17, v18);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
       WPP_RECORDER_AND_TRACE_SF_LL(
         WPP_GLOBAL_Control->Logger,
         v19,

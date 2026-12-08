@@ -21,12 +21,12 @@ __int64 __fastcall MiSetGraphicsPtes(
 {
   ULONG_PTR *v6; // r14
   unsigned int v7; // ebx
-  __int64 v8; // r12
+  unsigned __int64 v8; // r12
   char v9; // di
   unsigned __int64 v10; // r15
   bool v11; // zf
   ULONG_PTR *v12; // rax
-  struct _LIST_ENTRY **p_Blink; // rbp
+  _KPROCESS *v13; // rbp
   unsigned __int8 v14; // r13
   unsigned int v15; // edi
   ULONG_PTR v16; // rsi
@@ -53,8 +53,8 @@ __int64 __fastcall MiSetGraphicsPtes(
     }
     v6 = v12;
   }
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v14 = MiLockWorkingSetShared((__int64)p_Blink);
+  v13 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v14 = MiLockWorkingSetShared(v13);
   v15 = (v9 & 2) == 0;
 LABEL_6:
   if ( v15 < 2 )
@@ -71,7 +71,7 @@ LABEL_6:
       {
         v10 = (v16 & 0xFFFFFFFFFFFFF000uLL) + 4088;
       }
-      valid = MiLockLowestValidPageTableEx((__int64)p_Blink, v16, &v20, 0);
+      valid = MiLockLowestValidPageTableEx((__int64)v13, v16, &v20, 0);
       if ( valid != ((v16 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL )
       {
         break;
@@ -85,17 +85,17 @@ LABEL_6:
         if ( *(_QWORD *)v16 )
         {
           v7 = -1073741800;
-          MiUnlockPageTable((__int64)p_Blink, valid);
+          MiUnlockPageTable((__int64)v13, valid);
           goto LABEL_26;
         }
         v16 += 8LL;
       }
 LABEL_20:
-      MiUnlockPageTable((__int64)p_Blink, valid);
-      if ( (unsigned int)MiWorkingSetIsContended((__int64)p_Blink, 0) || KeShouldYieldProcessor() )
+      MiUnlockPageTable((__int64)v13, valid);
+      if ( (unsigned int)MiWorkingSetIsContended((__int64)v13, 0) || KeShouldYieldProcessor() )
       {
-        MiUnlockWorkingSetShared((__int64)p_Blink, v14);
-        MiLockWorkingSetShared((__int64)p_Blink);
+        MiUnlockWorkingSetShared((__int64)v13, v14);
+        MiLockWorkingSetShared(v13);
       }
       v16 = v10 + 8;
       v10 = v19;
@@ -112,6 +112,6 @@ LABEL_17:
     goto LABEL_20;
   }
 LABEL_26:
-  MiUnlockWorkingSetShared((__int64)p_Blink, v14);
+  MiUnlockWorkingSetShared((__int64)v13, v14);
   return v7;
 }

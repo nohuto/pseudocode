@@ -16,7 +16,7 @@ struct AtmosCheck *CSpatialAudioTech::GetAtmosCheck(void)
   __int64 v1; // rdx
   __int64 v2; // rcx
   AtmosCheck *v3; // rcx
-  __int64 v4; // rbx
+  struct AtmosCheck *v4; // rbx
   char v6; // [rsp+20h] [rbp-18h] BYREF
   AtmosCheck *v7; // [rsp+40h] [rbp+8h] BYREF
   _RTL_CRITICAL_SECTION *v8; // [rsp+48h] [rbp+10h]
@@ -55,7 +55,7 @@ LABEL_12:
   {
     goto LABEL_12;
   }
-  v4 = CSpatialAudioTech::s_spAtmosCheck;
+  v4 = (struct AtmosCheck *)CSpatialAudioTech::s_spAtmosCheck;
   LeaveCriticalSection(&CSpatialAudioTech::s_atmosLock);
-  return (struct AtmosCheck *)v4;
+  return v4;
 }

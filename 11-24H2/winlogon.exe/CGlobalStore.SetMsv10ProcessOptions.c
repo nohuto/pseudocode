@@ -15,7 +15,7 @@ __int64 __fastcall CGlobalStore::SetMsv10ProcessOptions(CGlobalStore *this, unsi
   void *v6; // rcx
   NTSTATUS v7; // ebx
   int v8; // r9d
-  CUser *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
   NTSTATUS v12; // [rsp+40h] [rbp-30h] BYREF
   ULONG v13; // [rsp+44h] [rbp-2Ch] BYREF
@@ -40,9 +40,9 @@ __int64 __fastcall CGlobalStore::SetMsv10ProcessOptions(CGlobalStore *this, unsi
   if ( v7 < 0 )
   {
     v9 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v10 = 11;
       v8 = v7;
@@ -54,13 +54,13 @@ __int64 __fastcall CGlobalStore::SetMsv10ProcessOptions(CGlobalStore *this, unsi
   {
     v7 = v12;
     v9 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v10 = 10;
 LABEL_15:
-      WPP_SF_d(*((_QWORD *)v9 + 2), v10, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v8);
+      WPP_SF_d(v9->Logger, v10, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v8);
     }
   }
   else

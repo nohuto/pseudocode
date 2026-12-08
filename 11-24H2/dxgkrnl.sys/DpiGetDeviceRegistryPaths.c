@@ -7,21 +7,21 @@
  *     DpiGetRegistryPathFromPDO
  */
 
-__int64 __fastcall DpiGetDeviceRegistryPaths(__int64 a1, _DEVICE_OBJECT *a2, __int64 a3)
+__int64 __fastcall DpiGetDeviceRegistryPaths(PDEVICE_OBJECT a1, _DEVICE_OBJECT *a2, __int64 a3)
 {
-  __int64 v3; // rdi
+  PVOID DeviceExtension; // rdi
   unsigned int v4; // esi
   int v5; // ebx
   int RegistryPathFromPDO; // eax
   UNICODE_STRING UnicodeString; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v4 = 0;
   UnicodeString = 0LL;
   v5 = 0;
   while ( v5 != 2 )
   {
-    if ( v5 == 1 && *(_BYTE *)(v3 + 480) )
+    if ( v5 == 1 && *((_BYTE *)DeviceExtension + 480) )
     {
       RegistryPathFromPDO = DpiCopyUnicodeString(&UnicodeString, (PCUNICODE_STRING)(a3 + 40));
     }
@@ -34,12 +34,12 @@ __int64 __fastcall DpiGetDeviceRegistryPaths(__int64 a1, _DEVICE_OBJECT *a2, __i
     {
       if ( v5 )
       {
-        *(UNICODE_STRING *)(v3 + 528) = UnicodeString;
+        *((UNICODE_STRING *)DeviceExtension + 33) = UnicodeString;
         v5 = 2;
       }
       else
       {
-        *(UNICODE_STRING *)(v3 + 512) = UnicodeString;
+        *((UNICODE_STRING *)DeviceExtension + 32) = UnicodeString;
         v5 = 1;
       }
     }
@@ -48,8 +48,8 @@ __int64 __fastcall DpiGetDeviceRegistryPaths(__int64 a1, _DEVICE_OBJECT *a2, __i
     if ( RegistryPathFromPDO < 0 )
     {
       RtlFreeUnicodeString(&UnicodeString);
-      RtlFreeUnicodeString((PUNICODE_STRING)(v3 + 512));
-      RtlFreeUnicodeString((PUNICODE_STRING)(v3 + 528));
+      RtlFreeUnicodeString((PUNICODE_STRING)DeviceExtension + 32);
+      RtlFreeUnicodeString((PUNICODE_STRING)DeviceExtension + 33);
       return v4;
     }
   }

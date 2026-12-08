@@ -32,7 +32,7 @@ __int64 __fastcall MultitaskingViewGestureHandler::RuntimeClassInitialize(
   __int64 v7; // r9
   LARGE_INTEGER v8; // rbx
   __int64 *v9; // rax
-  __int64 *v10; // rax
+  struct IUnknown *v10; // rax
   int v11; // eax
   unsigned int v12; // edi
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
@@ -81,10 +81,10 @@ __int64 __fastcall MultitaskingViewGestureHandler::RuntimeClassInitialize(
     3u,
     v7);
   v9 = winrt::Windows::UI::Internal::Input::InputSite::GetForCurrentProcess(&v16);
-  v10 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
-                     (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v15,
-                     v9);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&this[30], v10);
+  v10 = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
+                             (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v15,
+                             v9);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)&this[30], v10);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Internal::Input::InputGestureManager_winrt::Windows::UI::Internal::Input::InputGestureOperation_::TypedEventHandler_winrt::Windows::UI::Internal::Input::InputGestureManager_winrt::Windows::UI::Internal::Input::InputGestureOperation___lambda_e058c550b9a0e8fe978c38ba0103cacb___(

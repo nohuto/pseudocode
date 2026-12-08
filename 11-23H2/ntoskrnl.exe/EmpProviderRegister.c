@@ -316,7 +316,7 @@ LABEL_61:
 LABEL_29:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EmpDatabaseLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EmpDatabaseLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpDatabaseLock);
   }
   KeAbPostRelease((ULONG_PTR)&EmpDatabaseLock);
   return v11;

@@ -8,5 +8,5 @@
 
 __int64 __fastcall CWallpaperWindow::Create_::_1_::dtor_0(__int64 a1, __int64 a2)
 {
-  return Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a2 + 72));
+  return Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a2 + 72));
 }

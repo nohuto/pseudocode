@@ -158,7 +158,7 @@ LABEL_47:
     goto LABEL_48;
   }
   LOBYTE(v30) = 0;
-  v11 = IsShellItemUnderStorageProviderAndShowsState((__int64)v32, &v30);
+  v11 = IsShellItemUnderStorageProviderAndShowsState((struct IShellItem *)v32, &v30);
   if ( v11 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(

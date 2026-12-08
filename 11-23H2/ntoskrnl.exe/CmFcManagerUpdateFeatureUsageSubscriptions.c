@@ -104,7 +104,7 @@ __int64 __fastcall CmFcManagerUpdateFeatureUsageSubscriptions(__int64 a1, int *a
 LABEL_17:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140C14030, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&stru_140C14030);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&stru_140C14030);
       }
       KeAbPostRelease((ULONG_PTR)&stru_140C14030);
       if ( v24 )
@@ -155,12 +155,12 @@ LABEL_17:
   RtlpFcWriteHighLowHigh(MmWriteableSharedUserData + 1824, v11);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140C14028, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&stru_140C14028);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&stru_140C14028);
   }
   KeAbPostRelease((ULONG_PTR)&stru_140C14028);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140C14030, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&stru_140C14030);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&stru_140C14030);
   }
   KeAbPostRelease((ULONG_PTR)&stru_140C14030);
   CmFcpManagerPublishChangeNotifications((__int64)CmFcSystemManager, v11);

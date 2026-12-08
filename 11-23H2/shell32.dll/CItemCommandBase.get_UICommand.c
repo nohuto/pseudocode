@@ -26,7 +26,9 @@ __int64 __fastcall CItemCommandBase::get_UICommand(CItemCommandBase *this, struc
 
   *a2 = 0LL;
   v10 = 0LL;
-  v4 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v10, &v11);
+  v4 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v10,
+                     (struct _GUID *)&v11);
   v13 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,

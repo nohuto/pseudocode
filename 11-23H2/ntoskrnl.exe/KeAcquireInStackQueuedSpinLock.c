@@ -339,7 +339,7 @@ void __stdcall KeAcquireInStackQueuedSpinLock(PKSPIN_LOCK SpinLock, PKLOCK_QUEUE
     SchedulerAssist[5] |= v6;
   }
   LockHandle->OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     KiAcquireQueuedSpinLockInstrumented((__int64)LockHandle, (volatile __int64 *)SpinLock);
   }
@@ -348,7 +348,7 @@ void __stdcall KeAcquireInStackQueuedSpinLock(PKSPIN_LOCK SpinLock, PKLOCK_QUEUE
     v4 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)SpinLock, (__int64)LockHandle);
     if ( v4 )
     {
-      KxWaitForLockOwnerShip((__int64)LockHandle, v4);
+      KxWaitForLockOwnerShip(LockHandle, v4);
     }
   }
 }

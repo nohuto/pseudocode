@@ -16,10 +16,10 @@
  *     TppPoolpReferenceGlobalPool
  */
 
-__int64 __fastcall TppCleanupGroupMemberInitialize(__int64 a1, __int64 a2, __int64 a3, int a4, __int64 a5)
+__int64 __fastcall TppCleanupGroupMemberInitialize(__int64 a1, __int64 a2, PTP_CALLBACK_ENVIRON a3, int a4, __int64 a5)
 {
   volatile signed __int32 **v6; // rsi
-  unsigned int v7; // eax
+  _TP_CALLBACK_PRIORITY CallbackPriority; // eax
   int v8; // r14d
   _ACTIVATION_CONTEXT *v9; // rcx
   NTSTATUS v10; // ebx
@@ -53,25 +53,25 @@ __int64 __fastcall TppCleanupGroupMemberInitialize(__int64 a1, __int64 a2, __int
     *(_QWORD *)(a1 + 136) = 0LL;
     goto LABEL_30;
   }
-  *v6 = *(volatile signed __int32 **)(a3 + 8);
-  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a3 + 16);
-  *(_QWORD *)(a1 + 24) = *(_QWORD *)(a3 + 24);
+  *v6 = (volatile signed __int32 *)a3->Pool;
+  *(_QWORD *)(a1 + 16) = a3->CleanupGroup;
+  *(_QWORD *)(a1 + 24) = a3->CleanupGroupCancelCallback;
   *(_QWORD *)(a1 + 32) = 0LL;
-  *(_QWORD *)(a1 + 96) = *(_QWORD *)(a3 + 40);
-  *(_QWORD *)(a1 + 136) = *(_QWORD *)(a3 + 32);
-  if ( *(_DWORD *)a3 <= 1u )
+  *(_QWORD *)(a1 + 96) = a3->ActivationContext;
+  *(_QWORD *)(a1 + 136) = a3->RaceDll;
+  if ( a3->Version <= 1 )
   {
 LABEL_30:
-    v7 = 1;
+    CallbackPriority = TP_CALLBACK_PRIORITY_NORMAL;
     goto LABEL_4;
   }
-  v7 = *(_DWORD *)(a3 + 60);
-  if ( v7 >= 3 )
+  CallbackPriority = a3->CallbackPriority;
+  if ( (unsigned int)CallbackPriority >= TP_CALLBACK_PRIORITY_INVALID )
   {
     return (unsigned int)-1073741811;
   }
 LABEL_4:
-  *(_DWORD *)(a1 + 192) = v7;
+  *(_DWORD *)(a1 + 192) = CallbackPriority;
   v8 = a4 & 2;
   if ( (a4 & 2) != 0 && *v6 )
   {
@@ -157,7 +157,7 @@ LABEL_12:
   }
   if ( v8 )
   {
-    v18 = (_RTL_SRWLOCK *)&TppPoolpSerializedPoolLock;
+    v18 = &TppPoolpSerializedPoolLock;
     v19 = (volatile signed __int32 **)&TppPoolpSerializedPool;
   }
   else

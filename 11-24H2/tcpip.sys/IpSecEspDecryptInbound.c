@@ -80,7 +80,7 @@ __int64 __fastcall IpSecEspDecryptInbound(__int64 a1, UCHAR *a2, UCHAR *a3, ULON
         v24 = 0LL;
         IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(v11 + 336), &v26);
         IPSecGetDstIPsecIPAddrFromFilter(v20, &v24);
-        IpsecReportPacketDropToPktMon(a1, v17, 50, a5, 1, &v26, &v24, 0, 0, 0, -536838140);
+        IpsecReportPacketDropToPktMon((NET_BUFFER_LIST *)a1, v17, 50, a5, 1, &v26, &v24, 0, 0, 0, -536838140);
       }
       SpiFromSecurityOperationInfo = IPSecGetSpiFromSecurityOperationInfo(v14);
       IPSecFireDiagEvent((int *)(v11 + 336), 0LL, 0LL, 1, SpiFromSecurityOperationInfo, v17, a1);

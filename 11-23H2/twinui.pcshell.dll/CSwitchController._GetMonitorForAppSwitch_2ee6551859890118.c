@@ -27,16 +27,16 @@ __int64 __fastcall CSwitchController::_GetMonitorForAppSwitch(
   __int64 (__fastcall *v14)(__int64, __int64 *); // rdi
   __int64 *AddressOf; // rax
   void *v16; // rbx
-  __int64 (__fastcall *v17)(void *, _QWORD, GUID *, GUID *, struct IImmersiveMonitor **); // rdi
-  struct IImmersiveMonitor *v18; // rax
-  struct IImmersiveMonitor *v20; // [rsp+30h] [rbp-20h] BYREF
+  __int64 (__fastcall *v17)(void *, _QWORD, GUID *, GUID *, RTL_SRWLOCK *); // rdi
+  struct IImmersiveMonitor *Ptr; // rax
+  RTL_SRWLOCK v20; // [rsp+30h] [rbp-20h] BYREF
   __int64 v21; // [rsp+38h] [rbp-18h] BYREF
   unsigned __int16 v22[4]; // [rsp+40h] [rbp-10h] BYREF
   void *ppvOut; // [rsp+80h] [rbp+30h] BYREF
   int v24; // [rsp+98h] [rbp+48h] BYREF
 
   *a4 = 0LL;
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   *(_QWORD *)v22 = 0LL;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v22);
   if ( (int)CallerIdentity::FindAllApplicationsByAppID(this[2], a3, v22, v8) >= 0 )
@@ -78,7 +78,7 @@ __int64 __fastcall CSwitchController::_GetMonitorForAppSwitch(
           goto LABEL_12;
         }
       }
-      if ( v20 )
+      if ( v20.Ptr )
       {
         goto LABEL_17;
       }
@@ -87,12 +87,12 @@ __int64 __fastcall CSwitchController::_GetMonitorForAppSwitch(
 LABEL_12:
   if ( a2 )
   {
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v20, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(&v20, (__int64)a2);
     v9 = 0;
 LABEL_17:
-    v18 = v20;
-    v20 = 0LL;
-    *a4 = v18;
+    Ptr = (struct IImmersiveMonitor *)v20.Ptr;
+    v20.Ptr = 0LL;
+    *a4 = Ptr;
     goto LABEL_18;
   }
   ppvOut = 0LL;
@@ -105,8 +105,7 @@ LABEL_17:
   if ( v9 >= 0 )
   {
     v16 = ppvOut;
-    v17 = *(__int64 (__fastcall **)(void *, _QWORD, GUID *, GUID *, struct IImmersiveMonitor **))(*(_QWORD *)ppvOut
-                                                                                                + 72LL);
+    v17 = *(__int64 (__fastcall **)(void *, _QWORD, GUID *, GUID *, RTL_SRWLOCK *))(*(_QWORD *)ppvOut + 72LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20);
     v9 = v17(v16, 0LL, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &v20);
   }

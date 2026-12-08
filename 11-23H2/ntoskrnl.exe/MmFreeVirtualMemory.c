@@ -38,7 +38,7 @@ __int64 __fastcall MmFreeVirtualMemory(
         unsigned __int8 a5,
         int a6)
 {
-  __int64 v6; // r15
+  ULONG_PTR v6; // r15
   int v7; // edi
   unsigned __int64 *v8; // rsi
   unsigned __int64 v9; // r9
@@ -187,22 +187,14 @@ LABEL_11:
   v18 = (v9 + v10 - 1) | 0xFFF;
   v66 = 0LL;
   v53 = v18 >> 12;
-  if ( v6 == -1 )
+  if ( v6 == -1LL )
   {
     p_Lock = &Process->Header.Lock;
     Object = Process;
   }
   else
   {
-    result = ObpReferenceObjectByHandleWithTag(
-               v6,
-               8,
-               (int)PsProcessType,
-               a5,
-               'mVmM',
-               (__int64)&BugCheckParameter1,
-               0LL,
-               0LL);
+    result = ObpReferenceObjectByHandleWithTag(v6, 8, (__int64)PsProcessType, a5, 'mVmM', &BugCheckParameter1, 0LL, 0LL);
     v47 = result;
     if ( (int)result < 0 )
     {
@@ -233,7 +225,7 @@ LABEL_11:
       KiUnstackDetachProcess(&v63, 0);
       result = (unsigned int)BugCheckParameter1;
     }
-    if ( v6 != -1 )
+    if ( v6 != -1LL )
     {
       ObfDereferenceObjectWithTag(Object, 'mVmM');
       return (unsigned int)BugCheckParameter1;
@@ -450,7 +442,7 @@ LABEL_123:
   {
     MiUnlockAndDereferenceVad((PVOID)v20);
 LABEL_42:
-    if ( (WORD2(PerfGlobalGroupMask) & 0x8000) != 0 )
+    if ( (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 )
     {
       v46 = v7;
       v34 = Object;
@@ -490,7 +482,7 @@ LABEL_130:
     KiUnstackDetachProcess(&v63, 0);
     p_Lock = Object;
   }
-  if ( v6 != -1 )
+  if ( v6 != -1LL )
   {
     ObfDereferenceObjectWithTag(p_Lock, 'mVmM');
   }

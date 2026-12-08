@@ -87,7 +87,7 @@ __int64 __fastcall CConnectedSearchShellService::LogAppVisibilityChange(__int64 
                (__int64)&v20,
                (volatile int *)&SystemTimeAsFileTime,
                (__int64)&v16,
-               (__int64 *)&v22,
+               &v22,
                &v15);
         ActiveSRVImpressionData = Windows::Internal::ComTaskPool::QueueTask__lambda_b5a07c3f9b28d5bd3cf20ccc5c0b3ce2___(
                                     v9,

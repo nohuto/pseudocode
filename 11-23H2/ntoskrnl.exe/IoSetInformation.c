@@ -164,7 +164,7 @@ LABEL_13:
   {
     CurrentStackLocation[-1].Flags |= 1u;
   }
-  IopQueueThreadIrp((__int64)v14);
+  IopQueueThreadIrp(v14);
   switch ( FileInformationClass )
   {
     case FileModeInformation:
@@ -228,7 +228,7 @@ LABEL_62:
       {
         break;
       }
-      FinalStatus = IopOpenLinkOrRenameTarget(&Handle, (__int64)v14, (__int64)FileInformation, FileObject);
+      FinalStatus = IopOpenLinkOrRenameTarget(&Handle, v14, (__int64)FileInformation, FileObject);
       if ( FinalStatus >= 0 )
       {
         break;

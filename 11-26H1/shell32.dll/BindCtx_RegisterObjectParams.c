@@ -46,12 +46,12 @@ __int64 __fastcall BindCtx_RegisterObjectParams(
         goto LABEL_7;
       }
     }
-    BindCtx = BindCtx_AddObjectParam_5((__int64)ppbc[0], v11, v10);
+    BindCtx = BindCtx_AddObjectParam_5(ppbc[0], v11, v10);
     if ( BindCtx < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)ppbc);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)ppbc);
 LABEL_12:
-      SafeRelease<IUpdatableItemSet>((__int64 *)a4);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)a4);
       return (unsigned int)BindCtx;
     }
 LABEL_7:

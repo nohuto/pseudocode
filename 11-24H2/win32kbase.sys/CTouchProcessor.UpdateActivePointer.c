@@ -36,7 +36,7 @@ __int64 __fastcall CTouchProcessor::UpdateActivePointer(
   char v15; // dl
   char v16; // r8
   __int64 v17; // rdx
-  CTouchProcessor *i; // rax
+  PERESOURCE i; // rax
   struct CInputPointerNode *Node; // rdi
   int v20; // ebp
   char v21; // di
@@ -106,17 +106,17 @@ __int64 __fastcall CTouchProcessor::UpdateActivePointer(
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 8549);
   }
-  for ( i = (CTouchProcessor *)this[10]; ; i = *(CTouchProcessor **)i )
+  for ( i = this[10]; ; i = (PERESOURCE)i->SystemResourcesList.Flink )
   {
-    if ( i == (CTouchProcessor *)(this + 10) )
+    if ( i == (PERESOURCE)(this + 10) )
     {
       Node = CTouchProcessor::CreateNode(this, v11, v12, v13, a9);
       v45 = 1;
       v20 = 1;
       goto LABEL_20;
     }
-    Node = (CTouchProcessor *)((char *)i - 16);
-    if ( *((_WORD *)i + 9) == v11 )
+    Node = (struct CInputPointerNode *)&i[-1].Address;
+    if ( *((_WORD *)&i[-1].Address + 17) == v11 )
     {
       break;
     }
@@ -134,7 +134,7 @@ LABEL_20:
     v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v21 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17, 0LL);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v21,
@@ -184,7 +184,7 @@ LABEL_39:
       v27 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v17, 0LL);
+        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
         WPP_RECORDER_AND_TRACE_SF_LL(WPP_GLOBAL_Control->Logger, v26, v27, *(void **)(v28 + 56728), 2u, v43, 0x34u, v44);
       }
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -227,7 +227,7 @@ LABEL_39:
       v32 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v31 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v30, 0LL);
+        v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v30);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v31,

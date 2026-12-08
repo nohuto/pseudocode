@@ -29,7 +29,7 @@ __int64 __fastcall EtwpCheckGuidAccessAndDoRundown(
   __int128 v17[2]; // [rsp+30h] [rbp-68h] BYREF
 
   memset(v17, 0, sizeof(v17));
-  result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+  result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
   v10 = result;
   if ( (int)result >= 0 )
   {

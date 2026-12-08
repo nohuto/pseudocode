@@ -96,7 +96,7 @@ void PspInitializeThunkContext()
         while ( v8 );
         P2Home = ContextLength.P2Home;
       }
-      ExtendedContextLength2 = PspGetContextThreadInternal((__int64)CurrentThread, (__int64)&ContextLength, 0, 1, 0);
+      ExtendedContextLength2 = PspGetContextThreadInternal(CurrentThread, (__int64)&ContextLength, 0, 1, 0);
       HIDWORD(ContextLength.P1Home) = ExtendedContextLength2;
       if ( ExtendedContextLength2 >= 0 )
       {
@@ -168,8 +168,8 @@ void PspInitializeThunkContext()
     ContextLength.ContextFlags = ExtendedContextLength2;
     LODWORD(ContextLength.Dr0) = 0;
     *(_QWORD *)&ContextLength.SegCs = 0LL;
-    BaseTrapFrame = PspGetBaseTrapFrame((__int64)CurrentThread, 0LL);
-    v18 = PspGetBaseTrapFrame((__int64)CurrentThread, 0LL);
+    BaseTrapFrame = PspGetBaseTrapFrame(CurrentThread, 0LL);
+    v18 = PspGetBaseTrapFrame(CurrentThread, 0LL);
     KiDispatchException((PEXCEPTION_RECORD)&ContextLength.ContextFlags, v18 - 320, BaseTrapFrame, 1u, 0);
   }
 }

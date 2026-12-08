@@ -17,10 +17,10 @@ BOOLEAN PopRecorderInit()
   {
     *((_BYTE *)&PopBlackBoxEntries + 104 * i + 68) = 0;
     result = KeRegisterBugCheckReasonCallback(
-               (PKBUGCHECK_REASON_CALLBACK_RECORD)(&PopBlackBoxEntries + 13 * i + 3),
+               (PKBUGCHECK_REASON_CALLBACK_RECORD)((char *)&PopBlackBoxEntries + 104 * i + 24),
                (PKBUGCHECK_REASON_CALLBACK_ROUTINE)PopBlackBoxBugcheckCallback,
                KbCallbackSecondaryDumpData,
-               (PUCHAR)*(&PopBlackBoxEntries + 13 * i + 1));
+               *((PUCHAR *)&PopBlackBoxEntries + 13 * i + 1));
   }
   return result;
 }

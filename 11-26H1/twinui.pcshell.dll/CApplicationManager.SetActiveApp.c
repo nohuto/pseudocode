@@ -32,7 +32,7 @@ __int64 __fastcall CApplicationManager::SetActiveApp(__int64 a1, int a2, HWND a3
   HWND v19; // [rsp+78h] [rbp+38h] BYREF
 
   v19 = 0LL;
-  if ( (unsigned int)(a2 - 1) > 1 || !(unsigned int)IsGamingFullScreenExperienceActive() )
+  if ( (unsigned int)(a2 - 1) > 1 || !(unsigned int)IsGamingFullScreenExperienceActive(a1) )
   {
     AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
     if ( *(_DWORD *)(a1 - 240 + 960) == 2 )
@@ -115,7 +115,7 @@ LABEL_24:
   }
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&ppvOut);
-  v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 192, &FileTime1);
+  v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 192), &FileTime1);
   v7 = (unsigned int)IUnknown_QueryService(
                        *v6,
                        &GUID_e0e78cc4_82f7_4d70_bd5c_217e39804a26,

@@ -15,7 +15,7 @@ __int64 __fastcall CTasksFolder::_GetAppletDescriptionFromTaskIDList(
         unsigned __int16 **a3)
 {
   int PropertyStorageFromIDList; // ebx
-  __int64 *v6; // [rsp+20h] [rbp-18h] BYREF
+  struct IPropertyStore *v6; // [rsp+20h] [rbp-18h] BYREF
 
   *a3 = 0LL;
   v6 = 0LL;
@@ -26,7 +26,7 @@ __int64 __fastcall CTasksFolder::_GetAppletDescriptionFromTaskIDList(
   if ( PropertyStorageFromIDList >= 0 )
   {
     PropertyStorageFromIDList = IPropertyStore_GetString(v6, (__int64)&unk_180673630, a3);
-    (*(void (__fastcall **)(__int64 *))(*v6 + 16))(v6);
+    ((void (__fastcall *)(struct IPropertyStore *))v6->lpVtbl->Release)(v6);
   }
   return (unsigned int)PropertyStorageFromIDList;
 }

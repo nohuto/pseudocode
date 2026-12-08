@@ -44,30 +44,34 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
   int ProcessSessionId; // ebx
   __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 v19; // rbx
-  bool v20; // zf
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  int v23; // r9d
-  __int64 v24; // rbx
+  __int64 v19; // r8
+  __int64 v20; // r9
+  __int64 v21; // rbx
+  bool v22; // zf
+  __int64 v23; // rcx
+  __int64 v24; // r8
+  int v25; // r9d
   __int64 v26; // rbx
+  __int64 v28; // rbx
   __int64 CurrentProcess; // rax
-  void *v28; // rbx
-  __int64 v29; // [rsp+50h] [rbp-10h] BYREF
-  char v30; // [rsp+58h] [rbp-8h]
-  PVOID Object; // [rsp+A0h] [rbp+40h] BYREF
+  void *v30; // rbx
+  PVOID *Object; // [rsp+20h] [rbp-40h]
+  POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-38h]
+  __int64 v33; // [rsp+50h] [rbp-10h] BYREF
+  char v34; // [rsp+58h] [rbp-8h]
+  PVOID v35; // [rsp+A0h] [rbp+40h] BYREF
   LUID PrivilegeValue; // [rsp+B0h] [rbp+50h]
 
   Global = DXGGLOBAL::GetGlobal();
-  v30 = 0;
+  v34 = 0;
   v5 = (__int64)Global + 368;
-  v29 = (__int64)Global + 368;
+  v33 = (__int64)Global + 368;
   if ( Global == (struct DXGGLOBAL *)-368LL )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 637;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pMutex != NULL", 637LL, 0LL, 0LL, 0LL, 0LL);
-    v5 = v29;
+    v5 = v33;
   }
   if ( *(struct _KTHREAD **)(v5 + 24) == KeGetCurrentThread() )
   {
@@ -75,7 +79,7 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
     WdLogGlobalForLineNumber = 644;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"!m_pMutex->IsOwner()", 644LL, 0LL, 0LL, 0LL, 0LL);
   }
-  v6 = v29;
+  v6 = v33;
   KeEnterCriticalRegion();
   if ( *(struct _KTHREAD **)(v6 + 24) == KeGetCurrentThread() )
   {
@@ -119,7 +123,7 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
   }
   v10 = *((_DWORD *)this + 6);
   v11 = (void *)*((_QWORD *)this + 1);
-  v30 = 1;
+  v34 = 1;
   if ( *((struct _KTHREAD **)DXGGLOBAL::GetGlobal() + 49) != KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
@@ -136,9 +140,9 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
       0LL);
   }
   *(_WORD *)((char *)this + 29) = 0;
-  Object = 0LL;
-  v12 = ObReferenceObjectByHandle(v11, v10, (POBJECT_TYPE)PsProcessType, 1, &Object, 0LL);
-  v13 = (_KPROCESS *)Object;
+  v35 = 0LL;
+  v12 = ObReferenceObjectByHandle(v11, v10, (POBJECT_TYPE)PsProcessType, 1, &v35, 0LL);
+  v13 = (_KPROCESS *)v35;
   v14 = v12;
   if ( v12 < 0 )
   {
@@ -152,7 +156,7 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
   }
   else
   {
-    if ( !Object )
+    if ( !v35 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 3204;
@@ -170,11 +174,17 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
       if ( ProcessDxgProcess )
       {
         ProcessSessionId = PsGetProcessSessionId((__int64)v13);
-        if ( ProcessSessionId != (unsigned int)PsGetCurrentProcessSessionId() )
+        if ( ProcessSessionId != (unsigned int)PsGetCurrentProcessSessionId(
+                                                 v18,
+                                                 v17,
+                                                 v19,
+                                                 v20,
+                                                 Object,
+                                                 HandleInformation) )
         {
           if ( a2 )
           {
-            CurrentProcess = PsGetCurrentProcess(v18, v17);
+            CurrentProcess = PsGetCurrentProcess();
             WdLogSingleEntry2(3LL, CurrentProcess, (__int64)v13);
             WdLogGlobalForLineNumber = 3248;
           }
@@ -208,29 +218,29 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
           WdLogGlobalForLineNumber = 1154;
           DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_ReferenceCount > 0", 1154LL, 0LL, 0LL, 0LL, 0LL);
         }
-        if ( !v30 )
+        if ( !v34 )
         {
-          WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)&v29, 0LL, 0LL);
+          WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)&v33, 0LL, 0LL);
           WdLogGlobalForLineNumber = 694;
         }
-        v19 = v29;
-        v30 = 0;
-        if ( *(struct _KTHREAD **)(v29 + 24) != KeGetCurrentThread() )
+        v21 = v33;
+        v34 = 0;
+        if ( *(struct _KTHREAD **)(v33 + 24) != KeGetCurrentThread() )
         {
-          WdLogSingleEntry5(0LL, 275LL, 4LL, v29, 0LL, 0LL);
+          WdLogSingleEntry5(0LL, 275LL, 4LL, v33, 0LL, 0LL);
           WdLogGlobalForLineNumber = 568;
         }
-        if ( *(int *)(v19 + 32) <= 0 )
+        if ( *(int *)(v21 + 32) <= 0 )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 571;
           DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_OwnerAcquireCount > 0", 571LL, 0LL, 0LL, 0LL, 0LL);
         }
-        v20 = (*(_DWORD *)(v19 + 32))-- == 1;
-        if ( v20 )
+        v22 = (*(_DWORD *)(v21 + 32))-- == 1;
+        if ( v22 )
         {
-          *(_QWORD *)(v19 + 24) = 0LL;
-          ExReleasePushLockExclusiveEx((PULONG_PTR)(v19 + 8), 0);
+          *(_QWORD *)(v21 + 24) = 0LL;
+          ExReleasePushLockExclusiveEx((PULONG_PTR)(v21 + 8), 0);
         }
         KeLeaveCriticalRegion();
         if ( *(struct _KTHREAD **)(ProcessDxgProcess + 128) == KeGetCurrentThread() )
@@ -279,10 +289,10 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
           {
             if ( bTracingEnabled )
             {
-              v23 = *(_DWORD *)(ProcessDxgProcess + 140);
-              if ( v23 != -1 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+              v25 = *(_DWORD *)(ProcessDxgProcess + 140);
+              if ( v25 != -1 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
               {
-                McTemplateK0q_EtwWriteTransfer(v21, &EventBlockThread, v22, v23);
+                McTemplateK0q_EtwWriteTransfer(v23, &EventBlockThread, v24, v25);
               }
             }
             _InterlockedAdd64((volatile signed __int64 *)(ProcessDxgProcess + 120), 1uLL);
@@ -325,16 +335,16 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
         {
           *((_QWORD *)this + 2) = ProcessDxgProcess;
           *((_BYTE *)this + 28) = 1;
-          if ( v30 )
+          if ( v34 )
           {
-            v24 = v29;
-            v30 = 0;
-            if ( *(struct _KTHREAD **)(v29 + 24) != KeGetCurrentThread() )
+            v26 = v33;
+            v34 = 0;
+            if ( *(struct _KTHREAD **)(v33 + 24) != KeGetCurrentThread() )
             {
-              WdLogSingleEntry5(0LL, 275LL, 4LL, v29, 0LL, 0LL);
+              WdLogSingleEntry5(0LL, 275LL, 4LL, v33, 0LL, 0LL);
               WdLogGlobalForLineNumber = 568;
             }
-            if ( *(int *)(v24 + 32) <= 0 )
+            if ( *(int *)(v26 + 32) <= 0 )
             {
               WdLogSingleEntry0(1LL);
               WdLogGlobalForLineNumber = 571;
@@ -349,11 +359,11 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
                 0LL,
                 0LL);
             }
-            v20 = (*(_DWORD *)(v24 + 32))-- == 1;
-            if ( v20 )
+            v22 = (*(_DWORD *)(v26 + 32))-- == 1;
+            if ( v22 )
             {
-              *(_QWORD *)(v24 + 24) = 0LL;
-              ExReleasePushLockExclusiveEx((PULONG_PTR)(v24 + 8), 0);
+              *(_QWORD *)(v26 + 24) = 0LL;
+              ExReleasePushLockExclusiveEx((PULONG_PTR)(v26 + 8), 0);
             }
             KeLeaveCriticalRegion();
           }
@@ -362,17 +372,17 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
         else
         {
           DXGFASTMUTEX::Release((DXGFASTMUTEX *)(ProcessDxgProcess + 104));
-          v28 = *(void **)(ProcessDxgProcess + 56);
-          DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v29);
+          v30 = *(void **)(ProcessDxgProcess + 56);
+          DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v33);
           DXGPROCESS::ReleaseReference((DXGPROCESS *)ProcessDxgProcess);
           if ( *((_BYTE *)this + 29) )
           {
             KeUnstackDetachProcess((PRKAPC_STATE)((char *)this + 32));
             *((_BYTE *)this + 29) = 0;
           }
-          ObfDereferenceObject(v28);
-          DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)&v29);
-          DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v29);
+          ObfDereferenceObject(v30);
+          DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)&v33);
+          DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v33);
           return 3221226166LL;
         }
       }
@@ -382,26 +392,26 @@ __int64 __fastcall DXGPROCESSMUTEXBYHANDLE::AcquireInternal(DXGPROCESSMUTEXBYHAN
     }
     ObfDereferenceObject(v13);
   }
-  if ( v30 )
+  if ( v34 )
   {
-    v26 = v29;
-    v30 = 0;
-    if ( *(struct _KTHREAD **)(v29 + 24) != KeGetCurrentThread() )
+    v28 = v33;
+    v34 = 0;
+    if ( *(struct _KTHREAD **)(v33 + 24) != KeGetCurrentThread() )
     {
-      WdLogSingleEntry5(0LL, 275LL, 4LL, v29, 0LL, 0LL);
+      WdLogSingleEntry5(0LL, 275LL, 4LL, v33, 0LL, 0LL);
       WdLogGlobalForLineNumber = 568;
     }
-    if ( *(int *)(v26 + 32) <= 0 )
+    if ( *(int *)(v28 + 32) <= 0 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 571;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_OwnerAcquireCount > 0", 571LL, 0LL, 0LL, 0LL, 0LL);
     }
-    v20 = (*(_DWORD *)(v26 + 32))-- == 1;
-    if ( v20 )
+    v22 = (*(_DWORD *)(v28 + 32))-- == 1;
+    if ( v22 )
     {
-      *(_QWORD *)(v26 + 24) = 0LL;
-      ExReleasePushLockExclusiveEx((PULONG_PTR)(v26 + 8), 0);
+      *(_QWORD *)(v28 + 24) = 0LL;
+      ExReleasePushLockExclusiveEx((PULONG_PTR)(v28 + 8), 0);
     }
     KeLeaveCriticalRegion();
   }

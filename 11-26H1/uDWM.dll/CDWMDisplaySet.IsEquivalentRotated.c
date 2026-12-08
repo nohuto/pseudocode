@@ -28,10 +28,10 @@ char __fastcall CDWMDisplaySet::IsEquivalentRotated(__m128i *this, __m128i *a2)
   int v13; // edx
   __m128i v14; // xmm2
   bool v15; // si
-  int v16; // ecx
-  int v17; // edx
-  __int32 v18; // r10d
-  int v19; // r9d
+  LONG v16; // ecx
+  LONG v17; // edx
+  LONG v18; // r10d
+  LONG v19; // r9d
   __m128i v20; // xmm6
   __m128i v21; // [rsp+28h] [rbp-E0h] BYREF
   void *lpMem_8[2]; // [rsp+38h] [rbp-D0h] BYREF
@@ -132,8 +132,8 @@ LABEL_34:
 LABEL_19:
   if ( (v14.m128i_i32[0] != v16 || v14.m128i_i32[1] != v17
                                 || _mm_srli_si128(v14, 8).m128i_u64[0] != __PAIR64__(v19, v18))
-    && (!TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(&v27[1])
-     || !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(&v21))
+    && (!TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty((struct tagRECT *)&v27[1])
+     || !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty((struct tagRECT *)&v21))
     && (!TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(&v27[1])
      || !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(&v21)) )
   {

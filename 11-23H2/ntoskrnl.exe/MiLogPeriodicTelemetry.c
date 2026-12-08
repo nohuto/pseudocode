@@ -166,7 +166,7 @@ __int64 __fastcall MiLogPeriodicTelemetry(__int64 a1)
             UserData.Reserved = v15;
             v52 = 94;
             v53 = 1;
-            if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v12 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+            if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v12 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
             {
               AggregateFieldTypes = ExtractAggregateFieldTypes(v13, (__int64)&UserData);
               if ( AggregateFieldTypes )
@@ -212,7 +212,7 @@ __int64 __fastcall MiLogPeriodicTelemetry(__int64 a1)
             v60.Reserved = v21;
             v62 = 87;
             v63 = 1;
-            if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v17 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+            if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v17 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
             {
               v22 = ExtractAggregateFieldTypes(v19, (__int64)&v60);
               if ( v22 )
@@ -280,7 +280,7 @@ __int64 __fastcall MiLogPeriodicTelemetry(__int64 a1)
           v70.Reserved = 2;
           v72 = 447;
           v73 = 1;
-          if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v6 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+          if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v6 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
           {
             v9 = ExtractAggregateFieldTypes(v8, (__int64)&v70);
             if ( v9 )

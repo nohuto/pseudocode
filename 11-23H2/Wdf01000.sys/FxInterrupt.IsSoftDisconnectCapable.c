@@ -12,7 +12,7 @@ bool __fastcall FxInterrupt::IsSoftDisconnectCapable(FxInterrupt *this)
   bool result; // al
 
   result = 0;
-  if ( this->m_UseSoftDisconnect && unk_1C009FD68 )
+  if ( this->m_UseSoftDisconnect && FxLibraryGlobals.IoReportInterruptInactive )
   {
     if ( this->m_Interrupt )
     {

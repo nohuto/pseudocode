@@ -27,13 +27,13 @@ HDC __fastcall CreateFadeInternal(struct tagWND *a1, struct tagRECT *a2, int a3,
 {
   __int64 v9; // rcx
   __int64 v10; // rcx
-  RECT v11; // xmm6
-  __int32 top; // r10d
-  __int32 left; // r8d
+  struct tagRECT v11; // xmm6
+  LONG top; // r10d
+  LONG left; // r8d
   LONG v14; // r9d
-  __int32 v15; // edx
+  int v15; // edx
   LONG v16; // eax
-  __int32 v17; // ecx
+  int v17; // ecx
   struct tagMINIWINDOWINFO *v18; // r9
   Gre::Base *v19; // rcx
   struct SPRITE *Sprite; // r8

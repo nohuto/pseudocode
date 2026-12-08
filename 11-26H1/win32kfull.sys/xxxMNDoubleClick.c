@@ -30,31 +30,33 @@ __int64 __fastcall xxxMNDoubleClick(__int64 a1, HDC **a2, int a3)
   __int64 v15; // rcx
   __int64 v16; // r10
   unsigned __int64 v18; // [rsp+20h] [rbp-60h]
-  __int64 v19[2]; // [rsp+30h] [rbp-50h] BYREF
-  __int64 v20; // [rsp+40h] [rbp-40h]
-  _OWORD v21[3]; // [rsp+48h] [rbp-38h] BYREF
+  unsigned __int64 v19; // [rsp+20h] [rbp-60h]
+  __int64 v20[2]; // [rsp+30h] [rbp-50h] BYREF
+  __int64 v21; // [rsp+40h] [rbp-40h]
+  struct tagMSG v22; // [rsp+48h] [rbp-38h] BYREF
 
   v4 = a3;
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v19, (__int64)a2);
-  memset(v21, 0, sizeof(v21));
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v20, (__int64)a2);
+  LODWORD(v18) = 2;
+  memset(&v22, 0, sizeof(v22));
   v6 = 1;
-  if ( (unsigned int)xxxInternalGetMessage((__int64)v21, 2uLL, 0) && (DWORD2(v21[0]) == 514 || DWORD2(v21[0]) == 162) )
+  if ( (unsigned int)xxxInternalGetMessage(&v22, 0LL, 0, 0, v18, 0) && (v22.message == 514 || v22.message == 162) )
   {
-    LODWORD(v18) = 1;
-    xxxInternalGetMessage((__int64)v21, v18, 0);
+    LODWORD(v19) = 1;
+    xxxInternalGetMessage(&v22, 0LL, v22.message, v22.message, v19, 0);
   }
   v7 = *((_QWORD *)**a2 + 5);
-  v20 = 0LL;
-  SmartObjStackRefBase<tagMENU>::operator=(v19, v7);
-  if ( SmartObjStackRef<tagMENU>::operator==((__int64)v19)
-    || (unsigned int)v4 >= *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v19[0] + 40LL) + 44LL) )
+  v21 = 0LL;
+  SmartObjStackRefBase<tagMENU>::operator=(v20, v7);
+  if ( SmartObjStackRef<tagMENU>::operator==((__int64)v20)
+    || (unsigned int)v4 >= *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v20[0] + 40LL) + 44LL) )
   {
     xxxMNDoScroll(a2, *((_DWORD *)**a2 + 20), 0);
 LABEL_19:
     v6 = 0;
     goto LABEL_20;
   }
-  v9 = (_QWORD *)(*(_QWORD *)(*(_QWORD *)v19[0] + 88LL) + 96 * v4);
+  v9 = (_QWORD *)(*(_QWORD *)(*(_QWORD *)v20[0] + 88LL) + 96 * v4);
   if ( (*(_DWORD *)(*v9 + 4LL) & 3) != 0 )
   {
     goto LABEL_19;
@@ -66,12 +68,12 @@ LABEL_19:
     {
       break;
     }
-    v20 = 0LL;
-    SmartObjStackRefBase<tagMENU>::operator=(v19, v10);
-    v12 = v20;
-    if ( !v20 )
+    v21 = 0LL;
+    SmartObjStackRefBase<tagMENU>::operator=(v20, v10);
+    v12 = v21;
+    if ( !v21 )
     {
-      v12 = *(_QWORD *)v19[0];
+      v12 = *(_QWORD *)v20[0];
     }
     MenuDefaultItem = GetMenuDefaultItem(v12, v11);
     LODWORD(v4) = MenuDefaultItem;
@@ -79,16 +81,16 @@ LABEL_19:
     {
       goto LABEL_19;
     }
-    v9 = (_QWORD *)(*(_QWORD *)(*(_QWORD *)v19[0] + 88LL) + 96LL * MenuDefaultItem);
+    v9 = (_QWORD *)(*(_QWORD *)(*(_QWORD *)v20[0] + 88LL) + 96LL * MenuDefaultItem);
   }
-  if ( SmartObjStackRef<tagMENU>::operator==((__int64)v19) )
+  if ( SmartObjStackRef<tagMENU>::operator==((__int64)v20) )
   {
     goto LABEL_19;
   }
-  v15 = v20;
-  if ( !v20 )
+  v15 = v21;
+  if ( !v21 )
   {
-    v15 = *(_QWORD *)v19[0];
+    v15 = *(_QWORD *)v20[0];
   }
   if ( !MNIspItemValid(v15, v14) )
   {
@@ -96,6 +98,6 @@ LABEL_19:
   }
   xxxMNDismissWithNotify(a1, (__int64)a2, v16, v4, 0LL);
 LABEL_20:
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v19, v8);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v20, v8);
   return v6;
 }

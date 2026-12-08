@@ -52,7 +52,7 @@ void __fastcall ndisOidRequestComplete(struct _NDIS_REQ_TRACKER *a1, __int64 a2,
   __int64 v14; // rcx
   _DWORD *v15; // rcx
   void (__fastcall *v16)(struct _NDIS_REQ_TRACKER *, ULONG_PTR, __int64, __int64); // rax
-  __int64 v17; // r14
+  ULONG_PTR v17; // r14
   __int64 v18; // rdx
   int v19; // eax
   int v20; // edi

@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
 {
   signed int v4; // eax
   void (__fastcall ***v5)(_QWORD, __int64 *, __int64 *); // rbx
-  __int64 *v6; // rax
+  struct IUnknown *v6; // rax
   __int64 v7; // [rsp+20h] [rbp-39h] BYREF
   void (__fastcall ***v8)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-31h] BYREF
   volatile signed __int32 *v9; // [rsp+30h] [rbp-29h] BYREF
@@ -40,7 +40,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   __int128 v13; // [rsp+50h] [rbp-9h]
   _BYTE v14[56]; // [rsp+60h] [rbp+7h] BYREF
   __int64 v15[3]; // [rsp+98h] [rbp+3Fh] BYREF
-  void (__fastcall ***v16)(_QWORD, __int64 *, __int64 *); // [rsp+C0h] [rbp+67h] BYREF
+  struct IUnknown v16; // [rsp+C0h] [rbp+67h] BYREF
   void (__fastcall ***v17)(_QWORD, __int64 *, __int64 *); // [rsp+D0h] [rbp+77h] BYREF
   void (__fastcall ***v18)(_QWORD, __int64 *, __int64 *); // [rsp+D8h] [rbp+7Fh] BYREF
 
@@ -50,7 +50,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     tip2::test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>::test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>(
       (__int64 *)&v16,
       v15);
-    *((_BYTE *)v16 + 352) = 0;
+    LOBYTE(v16.lpVtbl[14].Release) = 0;
     tip2::test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>::~test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>((volatile signed __int32 **)&v16);
     winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IMap<unsigned int,winrt::hstring>,winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>::begin(
       (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 32,
@@ -61,7 +61,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
       winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>,winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>::operator*(
         (__int64 *)&v18,
         (winrt *)&v7);
-      LODWORD(v16) = winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View(&v7);
+      LODWORD(v16.lpVtbl) = winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View(&v7);
       winrt::Windows::Internal::Shell::implementation::RemoteSystemServiceBroker::TryGetHostServicesForAppProcess(
         (winrt *)&v10,
         (unsigned int *)&v16);
@@ -103,11 +103,11 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
         v15);
       v5 = v17;
       *((_BYTE *)v17 + 340) = 1;
-      *((_DWORD *)v5 + 84) = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v16);
+      *((_DWORD *)v5 + 84) = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v16);
       tip2::test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>::close((volatile signed __int32 **)&v17);
-      v6 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
-             (__int64 *)&v16,
-             &v7);
+      v6 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
+                                (__int64 *)&v16,
+                                &v7);
       LODWORD(v5) = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v6);
       tip2::test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>::test_data_control<tip2::details::merged_data<_tip_SwitchToRemoteTipTest,_tip_SwitchToRemoteTipTest>>(
         (__int64 *)&v18,

@@ -47,10 +47,10 @@ void __fastcall TaskViewFrame::CreateFilteredItemCollection(
     *((_QWORD *)this + 2));
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)v9,
-    (_QWORD *)this + 13);
+    (RTL_SRWLOCK *)this + 13);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)v10,
-    (_QWORD *)this + 14);
+    (RTL_SRWLOCK *)this + 14);
   wil::com_ptr_t<IApplicationViewCollection,wil::err_exception_policy>::com_ptr_t<IApplicationViewCollection,wil::err_exception_policy>(
     &v11,
     *((_QWORD *)this + 4));

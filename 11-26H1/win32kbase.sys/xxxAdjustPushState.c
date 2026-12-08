@@ -19,55 +19,53 @@ void __fastcall xxxAdjustPushState(
   int v9; // r14d
   __int64 v10; // rdx
   __int64 UserSessionState; // rcx
-  __int64 v12; // r8
-  unsigned __int64 v13; // rbx
-  struct tagKL *v14; // r14
-  unsigned int v15; // ebx
-  unsigned int v16; // eax
-  int v17; // edi
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  unsigned int v21; // ebx
-  unsigned int v22; // eax
+  unsigned __int64 v12; // rbx
+  struct tagKL *v13; // r14
+  unsigned int v14; // ebx
+  unsigned int v15; // eax
+  int v16; // edi
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  unsigned int v19; // ebx
+  unsigned int v20; // eax
 
   v5 = (unsigned __int8)a3;
   v6 = (unsigned __int8)a2;
   if ( (_BYTE)a2
     && ((v9 = 1 << (2 * (a2 & 3)),
-         UserSessionState = W32GetUserSessionState(2 * (unsigned int)(a2 & 3), a2, a3),
+         UserSessionState = W32GetUserSessionState(2 * (unsigned int)(a2 & 3), a2),
          ((unsigned __int8)v9 & *(_BYTE *)(UserSessionState + ((unsigned __int64)v6 >> 2) + 15408)) != 0)
-     || (v13 = (unsigned __int64)v6 >> 2,
-         ((unsigned __int8)v9 & *(_BYTE *)(W32GetUserSessionState(UserSessionState, v10, v12) + v13 + 15344)) != 0)
-     || ((unsigned __int8)v9 & *(_BYTE *)(*((_QWORD *)a1 + 58) + v13 + 400)) != 0) )
+     || (v12 = (unsigned __int64)v6 >> 2,
+         ((unsigned __int8)v9 & *(_BYTE *)(W32GetUserSessionState(UserSessionState, v10) + v12 + 15344)) != 0)
+     || ((unsigned __int8)v9 & *(_BYTE *)(*((_QWORD *)a1 + 58) + v12 + 400)) != 0) )
   {
-    v14 = a5;
-    v15 = InternalMapVirtualKeyEx(v6, 0, *(_QWORD *)(*((_QWORD *)a4 + 6) + 32LL));
-    v16 = InternalMapVirtualKeyEx(v6, 0, *(_QWORD *)(*((_QWORD *)a5 + 6) + 32LL));
-    if ( v15 && !v16 )
+    v13 = a5;
+    v14 = InternalMapVirtualKeyEx(v6, 0, *(_QWORD *)(*((_QWORD *)a4 + 6) + 32LL));
+    v15 = InternalMapVirtualKeyEx(v6, 0, *(_QWORD *)(*((_QWORD *)a5 + 6) + 32LL));
+    if ( v14 && !v15 )
     {
-      xxxKeyEventEx(v6 | 0x8000, v15 | 0x200, 0, 0LL, 0LL, 0LL, 0, 0, 0LL, 0LL, -1LL);
+      xxxKeyEventEx(v6 | 0x8000, v14 | 0x200, 0, 0LL, 0LL, 0LL, 0, 0, 0LL, 0LL, -1LL);
     }
   }
   else
   {
-    v14 = a5;
+    v13 = a5;
   }
   if ( (_BYTE)v5 )
   {
-    v17 = 1 << (2 * (v5 & 3));
-    v19 = W32GetUserSessionState(2 * (unsigned int)(v5 & 3), a2, a3);
-    if ( ((unsigned __int8)v17 & *(_BYTE *)(v19 + (v5 >> 2) + 15408)) != 0
-      || ((unsigned __int8)v17 & *(_BYTE *)(W32GetUserSessionState(v19, v18, v20) + (v5 >> 2) + 15344)) != 0
-      || ((unsigned __int8)v17 & *(_BYTE *)(*((_QWORD *)a1 + 58) + (v5 >> 2) + 400)) != 0 )
+    v16 = 1 << (2 * (v5 & 3));
+    v18 = W32GetUserSessionState(2 * (unsigned int)(v5 & 3), a2);
+    if ( ((unsigned __int8)v16 & *(_BYTE *)(v18 + (v5 >> 2) + 15408)) != 0
+      || ((unsigned __int8)v16 & *(_BYTE *)(W32GetUserSessionState(v18, v17) + (v5 >> 2) + 15344)) != 0
+      || ((unsigned __int8)v16 & *(_BYTE *)(*((_QWORD *)a1 + 58) + (v5 >> 2) + 400)) != 0 )
     {
-      v21 = InternalMapVirtualKeyEx(v5, 0, *(_QWORD *)(*((_QWORD *)a4 + 6) + 32LL));
-      v22 = InternalMapVirtualKeyEx(v5, 0, *(_QWORD *)(*((_QWORD *)v14 + 6) + 32LL));
-      if ( v21 )
+      v19 = InternalMapVirtualKeyEx(v5, 0, *(_QWORD *)(*((_QWORD *)a4 + 6) + 32LL));
+      v20 = InternalMapVirtualKeyEx(v5, 0, *(_QWORD *)(*((_QWORD *)v13 + 6) + 32LL));
+      if ( v19 )
       {
-        if ( !v22 )
+        if ( !v20 )
         {
-          xxxKeyEventEx(v5 | 0x8000, v21 | 0x200, 0, 0LL, 0LL, 0LL, 0, 0, 0LL, 0LL, -1LL);
+          xxxKeyEventEx(v5 | 0x8000, v19 | 0x200, 0, 0LL, 0LL, 0LL, 0, 0, 0LL, 0LL, -1LL);
         }
       }
     }

@@ -23,12 +23,12 @@ void __fastcall CApplication::CleanupBCMStartupLatencyGracePeriod(CApplication *
   EnterCriticalSection((LPCRITICAL_SECTION)this + 11);
   if ( *((_DWORD *)this + 122) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Eu,
         &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids,
         *((const wchar_t **)this + 3));

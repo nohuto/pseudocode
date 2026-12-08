@@ -21,7 +21,7 @@ __int64 __fastcall std::_Ref_count_obj2<VirtualDesktopSwitcherHookData>::_Ref_co
   __int64 v9; // [rsp+30h] [rbp-18h]
   __int64 retaddr; // [rsp+48h] [rbp+0h]
   __int64 v11; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+58h] [rbp+10h] BYREF
+  HSTRING_HEADER v12; // [rsp+58h] [rbp+10h] BYREF
 
   *(_DWORD *)(a1 + 8) = 1;
   *(_DWORD *)(a1 + 12) = 1;
@@ -33,7 +33,7 @@ __int64 __fastcall std::_Ref_count_obj2<VirtualDesktopSwitcherHookData>::_Ref_co
          &v12,
          a2);
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-    (__int64 *)(a1 + 16),
+    (HSTRING_HEADER *)(a1 + 16),
     v7);
   v11 = 0LL;
   *(_QWORD *)(a1 + 24) = v5;

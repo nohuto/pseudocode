@@ -21,20 +21,20 @@
  *     VfNotifyVerifierOfEvent
  */
 
-bool __fastcall KdEnterDebugger(__int64 a1)
+bool __fastcall KdEnterDebugger(__int64 a1, __int64 a2)
 {
-  int v2; // ebx
+  int v3; // ebx
   unsigned __int8 CurrentIrql; // bp
-  bool v4; // r14
+  bool v5; // r14
   struct _KPRCB *CurrentPrcb; // rdi
   __int64 Number; // rsi
   __int64 ExtendedSupervisorState; // rcx
-  unsigned int *v8; // rdx
-  unsigned __int64 *v9; // rcx
-  unsigned __int64 v10; // rax
+  unsigned int *v9; // rdx
+  unsigned __int64 *v10; // rcx
+  unsigned __int64 v11; // rax
   bool result; // al
 
-  v2 = 0;
+  v3 = 0;
   if ( (unsigned int)VfIsVerifierEnabled() )
   {
     VfNotifyVerifierOfEvent(3);
@@ -49,7 +49,7 @@ bool __fastcall KdEnterDebugger(__int64 a1)
     KdTimerStop = 0LL;
   }
   CurrentIrql = KeGetCurrentIrql();
-  v4 = KeFreezeExecution();
+  v5 = KeFreezeExecution();
   off_140C01CD8[0]();
   CurrentPrcb = KeGetCurrentPrcb();
   Number = CurrentPrcb->Number;
@@ -65,18 +65,18 @@ bool __fastcall KdEnterDebugger(__int64 a1)
   {
     CurrentPrcb->DebuggerSavedIRQL = CurrentIrql;
   }
-  v8 = (unsigned int *)KdLogBuffer[Number];
-  if ( v8 )
+  v9 = (unsigned int *)KdLogBuffer[Number];
+  if ( v9 )
   {
-    v9 = (unsigned __int64 *)&v8[4 * *v8 + 4];
-    v10 = __rdtsc();
-    *v9 = ((unsigned __int64)HIDWORD(v10) << 32) | (unsigned int)v10;
-    v9[1] = (4 * ((unsigned __int8)KdDebuggerNotPresent & 1)) | 1u;
+    v10 = (unsigned __int64 *)&v9[4 * *v9 + 4];
+    v11 = __rdtsc();
+    *v10 = ((unsigned __int64)HIDWORD(v11) << 32) | (unsigned int)v11;
+    v10[1] = (4 * ((unsigned __int8)KdDebuggerNotPresent & 1)) | 1u;
   }
   ++KdDebuggerEnteredCount;
-  result = v4;
-  LOBYTE(v2) = KdPortLocked == 0;
-  KdDebuggerEnteredWithoutLock += v2;
+  result = v5;
+  LOBYTE(v3) = KdPortLocked == 0;
+  KdDebuggerEnteredWithoutLock += v3;
   KdEnteredDebugger = 1;
   return result;
 }

@@ -70,13 +70,13 @@ __int64 __fastcall NtfsZeroRangeInStream(
   __int16 v16; // ax
   __int64 v17; // rax
   char v18; // r14
-  __int64 v19; // rdx
-  __int64 QuadPart; // rax
+  LONGLONG v19; // rdx
+  LONGLONG QuadPart; // rax
   __int64 v21; // r15
   __int64 v22; // rcx
   NTSTATUS v23; // eax
   __int64 v24; // rdx
-  __int64 v25; // rsi
+  LONGLONG v25; // rsi
   LARGE_INTEGER v26; // rax
   __int64 v27; // rsi
   volatile signed __int32 *v28; // r14
@@ -86,7 +86,7 @@ __int64 __fastcall NtfsZeroRangeInStream(
   __int64 v32; // r8
   __int64 v33; // r9
   unsigned __int64 v34; // rsi
-  __int64 v35; // rax
+  LONGLONG v35; // rax
   int v36; // eax
   __int64 v37; // r9
   char **v38; // rsi
@@ -98,15 +98,15 @@ __int64 __fastcall NtfsZeroRangeInStream(
   __int64 v44; // r9
   __int16 v45; // ax
   LARGE_INTEGER v46; // rcx
-  signed __int64 v47; // rsi
+  LONGLONG v47; // rsi
   LONGLONG v48; // r14
-  signed __int64 v49; // rax
+  LONGLONG v49; // rax
   __int64 v50; // rax
   int v51; // r12d
   int v52; // eax
   signed __int64 v53; // r15
-  __int64 v54; // r14
-  __int64 v55; // rdx
+  LONGLONG v54; // r14
+  LONGLONG v55; // rdx
   __int64 v56; // r15
   LONGLONG v57; // rsi
   char v58; // cl
@@ -115,7 +115,7 @@ __int64 __fastcall NtfsZeroRangeInStream(
   __int64 v61; // rsi
   __int64 v62; // rdx
   __int64 v63; // rcx
-  __int64 v64; // rax
+  LONGLONG v64; // rax
   bool v65; // al
   unsigned int v66; // ecx
   unsigned int v67; // r8d
@@ -269,7 +269,7 @@ LABEL_9:
               v18 = 1;
               v14 = a2;
             }
-            v97 = TxfSetupTransactionContextFromCcb((__int64)Context, v14, 1, 0, 0LL);
+            v97 = TxfSetupTransactionContextFromCcb((__int64)Context, (PFILE_OBJECT)v14, 1, 0, 0LL);
             if ( v97 < 0 )
             {
               goto LABEL_245;
@@ -387,7 +387,7 @@ LABEL_114:
     NtfsReleaseExclusiveFcbList((__int64)Context);
     if ( a2 )
     {
-      NtfsUpdateFileTimestampsForModification(a2, *(_QWORD *)(a3 + 184), *(_QWORD *)(a2 + 32));
+      NtfsUpdateFileTimestampsForModification((PFILE_OBJECT)a2, *(_QWORD *)(a3 + 184), *(_QWORD *)(a2 + 32));
     }
     if ( v106 )
     {
@@ -411,7 +411,15 @@ LABEL_114:
         {
           v31 = 0;
         }
-        v97 = TxfLogPriorToWrite((__int64)Context, a2, (__int64)v28, *a4, v27, 0LL, v31, *(_WORD *)(a3 + 460) & 0x80FF);
+        v97 = TxfLogPriorToWrite(
+                (__int64)Context,
+                (PFILE_OBJECT)a2,
+                (__int64)v28,
+                *a4,
+                v27,
+                0LL,
+                v31,
+                *(_WORD *)(a3 + 460) & 0x80FF);
         v14 = 0LL;
         if ( v28 )
         {
@@ -427,7 +435,7 @@ LABEL_114:
           || (v24 = 33023LL, (*(_WORD *)(a3 + 460) & 0x80FF) != 0) )
         {
           v6 = (LARGE_INTEGER *)a4;
-          TxfFlushUndoPriorToDiskWrite(Context, a2, *a4, (unsigned int)(a5 - *(_DWORD *)a4));
+          TxfFlushUndoPriorToDiskWrite(Context, (PFILE_OBJECT)a2, *a4, (unsigned int)(a5 - *(_DWORD *)a4));
         }
         else
         {

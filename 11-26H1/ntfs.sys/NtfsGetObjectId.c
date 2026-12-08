@@ -9,41 +9,41 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsGetObjectId(_QWORD *a1, _QWORD *a2)
+__int64 __fastcall NtfsGetObjectId(_QWORD *a1, PIRP a2)
 {
-  __int64 v2; // rbx
-  __int64 v5; // rax
-  __int64 v6; // rdx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  PFILE_OBJECT FileObject; // rax
+  _QWORD *FsContext; // rdx
   __int64 v7; // rcx
   __int64 v8; // rbp
-  __int64 v9; // rax
+  _BYTE *FsContext2; // rax
   int v10; // edx
   int v11; // edx
-  _OWORD *v12; // rax
+  _IRP *MasterIrp; // rax
   int ObjectIdInternal; // ebx
   unsigned int v15; // r8d
-  __int64 v16; // rcx
+  PMDL MdlAddress; // rcx
 
-  v2 = a2[23];
-  v5 = *(_QWORD *)(v2 + 48);
-  v6 = *(_QWORD *)(v5 + 24);
-  if ( !v6 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( !FsContext )
   {
     goto LABEL_30;
   }
-  v7 = *(_QWORD *)(v6 + 192);
-  v8 = *(_QWORD *)(v6 + 184);
-  v9 = *(_QWORD *)(v5 + 32);
+  v7 = FsContext[24];
+  v8 = FsContext[23];
+  FsContext2 = FileObject->FsContext2;
   v10 = *(_DWORD *)(v7 + 4);
-  if ( (v10 & 1) == 0 && (!v9 || *(_BYTE *)(v9 + 88) != 4 || (v10 & 2) == 0) )
+  if ( (v10 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v10 & 2) == 0) )
   {
     NtfsRaiseStatusInternal((__int64)a1, -1073741202, 0, 0, 0LL);
   }
-  if ( v9 && ((v11 = *(unsigned __int8 *)(v9 + 88), v11 == 2) || v11 == 3) )
+  if ( FsContext2 && ((v11 = (unsigned __int8)FsContext2[88], v11 == 2) || v11 == 3) )
   {
     if ( *(_QWORD *)(v7 + 160) )
     {
-      if ( (*(_DWORD *)(v9 + 4) & 0x2000) != 0 )
+      if ( (*((_DWORD *)FsContext2 + 1) & 0x2000) != 0 )
       {
         ObjectIdInternal = -1073741811;
         if ( NtfsStatusDebugFlags )
@@ -59,13 +59,13 @@ __int64 __fastcall NtfsGetObjectId(_QWORD *a1, _QWORD *a2)
       }
       else
       {
-        v12 = (_OWORD *)a2[3];
-        if ( v12 )
+        MasterIrp = a2->AssociatedIrp.MasterIrp;
+        if ( MasterIrp )
         {
           goto LABEL_8;
         }
-        v16 = a2[1];
-        if ( !v16 )
+        MdlAddress = a2->MdlAddress;
+        if ( !MdlAddress )
         {
           ObjectIdInternal = -1073741592;
           if ( NtfsStatusDebugFlags )
@@ -80,13 +80,13 @@ __int64 __fastcall NtfsGetObjectId(_QWORD *a1, _QWORD *a2)
           }
           return (unsigned int)ObjectIdInternal;
         }
-        v12 = (*(_BYTE *)(v16 + 10) & 5) != 0
-            ? *(_OWORD **)(v16 + 24)
-            : MmMapLockedPagesSpecifyCache((PMDL)v16, 0, MmCached, 0LL, 0, 0x40000010u);
-        if ( v12 )
+        MasterIrp = (_IRP *)((MdlAddress->MdlFlags & 5) != 0
+                           ? MdlAddress->MappedSystemVa
+                           : MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, 0x40000010u));
+        if ( MasterIrp )
         {
 LABEL_8:
-          if ( *(_DWORD *)(v2 + 8) < 0x40u )
+          if ( CurrentStackLocation->Parameters.Read.Length < 0x40 )
           {
             ObjectIdInternal = -1073741811;
             if ( NtfsStatusDebugFlags )
@@ -103,7 +103,7 @@ LABEL_18:
           }
           else
           {
-            ObjectIdInternal = NtfsGetObjectIdInternal(a1, v8, 1, v12);
+            ObjectIdInternal = NtfsGetObjectIdInternal(a1, v8, 1, MasterIrp);
             if ( ObjectIdInternal >= 0 )
             {
               *(_QWORD *)(a1[14] + 56LL) = 64LL;

@@ -65,9 +65,9 @@ __int64 __fastcall KeyboardHosting::TabTipAdapter::OnInputAppRequestedShow(
   int v28; // eax
   void **v29; // rcx
   void **v30; // rcx
-  __int64 v31; // rsi
-  __int64 v32; // rcx
-  __int64 v33; // rsi
+  unsigned __int64 v31; // rsi
+  __int64 *v32; // rcx
+  unsigned __int64 v33; // rsi
   __int64 v34; // r8
   __int64 v35; // rdx
   int v36; // eax
@@ -309,10 +309,10 @@ LABEL_45:
         {
           std::deque<KeyboardHosting::TabTipAdapter::PendingShowHideViewData>::_Growmap(this + 62);
         }
-        v31 = (__int64)this[64] - 1;
-        v32 = (unsigned __int64)this[65] & v31;
-        this[65] = (__int64 *)v32;
-        v33 = ((unsigned __int64)this[66] + v32) & v31;
+        v31 = (unsigned __int64)this[64] - 1;
+        v32 = (__int64 *)((unsigned __int64)this[65] & v31);
+        this[65] = v32;
+        v33 = ((unsigned __int64)v32 + (_QWORD)this[66]) & v31;
         if ( !this[63][v33] )
         {
           this[63][v33] = (__int64)operator new(120LL);

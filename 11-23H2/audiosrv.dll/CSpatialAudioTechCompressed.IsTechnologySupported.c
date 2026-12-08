@@ -27,7 +27,7 @@ char __fastcall CSpatialAudioTechCompressed::IsTechnologySupported(
   unsigned int v8; // esi
   char IsFormatSupportedOnHostConnector; // di
   unsigned int i; // ebx
-  __int128 v14; // xmm0
+  struct _GUID v14; // xmm0
   __int64 v15; // rax
   __int64 v17; // rcx
   __int64 v18; // rax
@@ -40,7 +40,7 @@ char __fastcall CSpatialAudioTechCompressed::IsTechnologySupported(
   __int64 SupportedConnectorModesInternal; // rax
   __int64 *v26; // r11
   GUID v27; // xmm0
-  __int64 v28; // r11
+  struct _GUID *v28; // r11
   __int64 v29; // xmm0_8
   PROPVARIANT pvar; // [rsp+60h] [rbp-71h] BYREF
   unsigned int *v31; // [rsp+78h] [rbp-59h]
@@ -90,10 +90,10 @@ char __fastcall CSpatialAudioTechCompressed::IsTechnologySupported(
   }
   for ( i = 0; i < a5; ++a4 )
   {
-    v14 = (__int128)*a4;
+    v14 = *a4;
     *(_DWORD *)v34 = 589822;
     *(_DWORD *)&v34[14] = 1441808;
-    *(_OWORD *)&v34[24] = v14;
+    *(struct _GUID *)&v34[24] = v14;
     *(_DWORD *)&v34[4] = 192000;
     *(_WORD *)&v34[18] = 16;
     *(_DWORD *)&v34[20] = 1599;

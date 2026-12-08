@@ -19,20 +19,18 @@ char *__fastcall MiGetFileOnlyRanges(__int16 *a1, char a2, _QWORD *a3)
   __int64 v5; // r15
   unsigned __int64 v6; // r13
   char v7; // r12
-  char *v9; // rbp
+  _KPROCESS *v9; // rbp
   char v10; // bl
-  __int64 NextNonGapPfnPage; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rsi
-  unsigned __int64 v14; // rbp
-  unsigned __int64 v15; // rcx
-  size_t v16; // rsi
+  __int64 NextNonGapPfnPage; // rsi
+  unsigned __int64 v12; // rbp
+  unsigned __int64 v13; // rcx
+  size_t v14; // rsi
   char *Pool; // rax
-  char *v18; // r12
-  unsigned __int64 v19; // [rsp+20h] [rbp-58h] BYREF
-  unsigned __int64 v20; // [rsp+28h] [rbp-50h] BYREF
-  char *v21; // [rsp+30h] [rbp-48h]
-  __int16 v24; // [rsp+98h] [rbp+20h]
+  char *v16; // r12
+  unsigned __int64 v17; // [rsp+20h] [rbp-58h] BYREF
+  unsigned __int64 v18; // [rsp+28h] [rbp-50h] BYREF
+  _KPROCESS *v19; // [rsp+30h] [rbp-48h]
+  __int16 v22; // [rsp+98h] [rbp+20h]
 
   v3 = 0LL;
   v4 = 0LL;
@@ -44,33 +42,31 @@ char *__fastcall MiGetFileOnlyRanges(__int16 *a1, char a2, _QWORD *a3)
   {
     return 0LL;
   }
-  v24 = *a1;
-  v20 = 0LL;
-  v9 = MiSystemVaTypeToVm(3);
-  v21 = v9;
+  v22 = *a1;
+  v18 = 0LL;
+  v9 = (_KPROCESS *)MiSystemVaTypeToVm(3);
+  v19 = v9;
 LABEL_4:
-  v10 = MiLockWorkingSetShared((__int64)v9);
-  NextNonGapPfnPage = MiGetNextNonGapPfnPage(&v20, &v19, v10, 0, 0LL);
-  LOBYTE(v12) = v10;
-  v13 = NextNonGapPfnPage;
-  MiUnlockWorkingSetShared(v9, v12);
-  if ( v13 )
+  v10 = MiLockWorkingSetShared(v9);
+  NextNonGapPfnPage = MiGetNextNonGapPfnPage(&v18, &v17, v10, 0, 0LL);
+  MiUnlockWorkingSetShared((__int64)v9, v10);
+  if ( NextNonGapPfnPage )
   {
-    v14 = 48 * ((v13 + 0x220000000000LL) / 0x30uLL) - 0x220000000000LL;
-    v15 = 48 * ((v13 + v19 + 0x220000000000LL) / 0x30) - 0x220000000000LL;
-    v19 = v15;
-    v16 = 16 * v5;
+    v12 = 48 * ((NextNonGapPfnPage + 0x220000000000LL) / 0x30uLL) - 0x220000000000LL;
+    v13 = 48 * ((NextNonGapPfnPage + v17 + 0x220000000000LL) / 0x30) - 0x220000000000LL;
+    v17 = v13;
+    v14 = 16 * v5;
     while ( 1 )
     {
-      if ( v14 >= v15 )
+      if ( v12 >= v13 )
       {
-        v9 = v21;
+        v9 = v19;
         goto LABEL_4;
       }
-      if ( _bittest64((const signed __int64 *)(v14 + 40), 0x35u)
-        && ((v7 & 2) != 0 || ((*(_QWORD *)(v14 + 40) >> 43) & 0x3FF) == v24) )
+      if ( _bittest64((const signed __int64 *)(v12 + 40), 0x35u)
+        && ((v7 & 2) != 0 || ((*(_QWORD *)(v12 + 40) >> 43) & 0x3FF) == v22) )
       {
-        if ( v6 == -1LL || v6 + 1 != 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v14 + 0x220000000000LL) >> 4) )
+        if ( v6 == -1LL || v6 + 1 != 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v12 + 0x220000000000LL) >> 4) )
         {
           if ( v5 == v4 )
           {
@@ -83,7 +79,7 @@ LABEL_4:
               v4 = 16LL;
             }
             Pool = (char *)MiAllocatePool(0x40uLL, 16 * v4, 1716546893);
-            v18 = Pool;
+            v16 = Pool;
             if ( !Pool && v3 )
             {
               ExFreePoolWithTag(v3, 0);
@@ -91,25 +87,25 @@ LABEL_4:
             }
             if ( v5 )
             {
-              memmove(Pool, v3, v16);
+              memmove(Pool, v3, v14);
               ExFreePoolWithTag(v3, 0);
             }
-            v15 = v19;
-            v3 = v18;
+            v13 = v17;
+            v3 = v16;
             v7 = a2;
           }
-          *(_QWORD *)&v3[v16 + 8] = 4096LL;
+          *(_QWORD *)&v3[v14 + 8] = 4096LL;
           ++v5;
-          *(_QWORD *)&v3[v16] = 0xAAAAAAAAAAAAB000uLL * ((__int64)(v14 + 0x220000000000LL) >> 4);
-          v16 += 16LL;
+          *(_QWORD *)&v3[v14] = 0xAAAAAAAAAAAAB000uLL * ((__int64)(v12 + 0x220000000000LL) >> 4);
+          v14 += 16LL;
         }
         else
         {
-          *(_QWORD *)&v3[v16 - 8] += 4096LL;
+          *(_QWORD *)&v3[v14 - 8] += 4096LL;
         }
-        v6 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v14 + 0x220000000000LL) >> 4);
+        v6 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v12 + 0x220000000000LL) >> 4);
       }
-      v14 += 48LL;
+      v12 += 48LL;
     }
   }
   *a3 = v5;

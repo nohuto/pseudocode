@@ -35,7 +35,7 @@ char __fastcall ProcLibTraceProcessorLpiRundown(__int64 a1)
                                                               (__int64)&PPM_ETW_PROCESSOR_LPI_STATES,
                                                               (__int64)&PPM_ETW_PROCESSOR_LPI_STATES_HV,
                                                               (__int64)&v19,
-                                                              (__int64)&v18);
+                                                              &v18);
   v4 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

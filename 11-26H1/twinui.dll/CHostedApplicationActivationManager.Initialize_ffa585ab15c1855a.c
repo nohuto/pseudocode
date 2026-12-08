@@ -14,5 +14,5 @@ __int64 __fastcall CHostedApplicationActivationManager::Initialize(
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            this + 25,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
 }

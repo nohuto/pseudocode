@@ -11,11 +11,11 @@
 __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
         CLockScreenCallBrokerFactory *this,
         struct IUnknown *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   int CanCastTo; // ebx
-  _DWORD *v6; // rcx
+  struct _GUID *v6; // rcx
   void *v7; // r8
   void *v8; // r8
   _DWORD *v9; // r9
@@ -23,7 +23,7 @@ __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
   *a4 = 0LL;
   if ( !a2 )
   {
-    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+    if ( InlineIsEqualGUID((struct _GUID *)a3, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *a4 = v7;
       (*(void (__fastcall **)(void *))(*(_QWORD *)v7 + 8LL))(v7);
@@ -44,7 +44,7 @@ __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
         return (unsigned int)CanCastTo;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     return (unsigned int)CanCastTo;
   }
   return (unsigned int)-2147221232;

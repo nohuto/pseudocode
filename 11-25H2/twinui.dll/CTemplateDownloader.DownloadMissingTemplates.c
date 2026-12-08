@@ -47,7 +47,7 @@ __int64 __fastcall CTemplateDownloader::DownloadMissingTemplates(
   __int64 v21; // rdx
   struct IConnectedSearchLogger *v22; // rax
   unsigned __int64 v23; // r15
-  const unsigned __int16 *const *v24; // rbx
+  const unsigned __int16 **v24; // rbx
   CTemplateDownloadTask *v25; // rbx
   void *v26; // r8
   int v27; // eax

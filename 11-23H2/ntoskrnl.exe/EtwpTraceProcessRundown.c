@@ -25,7 +25,7 @@ __int64 __fastcall EtwpTraceProcessRundown(__int64 a1, __int64 a2, __int16 a3, _
   __int128 v18; // [rsp+A8h] [rbp-58h]
   __int64 v19; // [rsp+B8h] [rbp-48h]
   WCHAR PackageSize[208]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v21[18]; // [rsp+260h] [rbp+160h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v21[9]; // [rsp+260h] [rbp+160h] BYREF
 
   v13 = 0;
   LODWORD(v10) = 0;
@@ -52,7 +52,7 @@ __int64 __fastcall EtwpTraceProcessRundown(__int64 a1, __int64 a2, __int16 a3, _
     &AnsiString,
     v12,
     &P);
-  EtwpLogKernelEvent((unsigned int)v21, *(_QWORD *)(a2 + 1096), *(_DWORD *)a2, v10, a3, 5249029 - (a3 != 807));
+  EtwpLogKernelEvent(v21, *(_QWORD *)(a2 + 1096), *(_DWORD *)a2, v10, a3, 5249029 - (a3 != 807));
   if ( v14 != *(PVOID *)(a4 + 16) )
   {
     ExFreePoolWithTag(v14, 0);

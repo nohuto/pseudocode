@@ -69,9 +69,9 @@ __int64 __fastcall EtwpEnableGuid(struct _ETW_SILODRIVERSTATE *a1, __int64 a2, c
   __int64 v21; // rdi
   int CurrentThreadProcessId; // eax
   char v23; // si
-  __int128 *v24; // rdx
+  GUID *v24; // rdx
   bool v25; // zf
-  __int64 v26; // rcx
+  struct _ETW_SILODRIVERSTATE *v26; // rcx
   char *GuidEntryByGuid; // rax
   const EVENT_DESCRIPTOR *v28; // r15
   __int64 v29; // r8
@@ -89,8 +89,8 @@ __int64 __fastcall EtwpEnableGuid(struct _ETW_SILODRIVERSTATE *a1, __int64 a2, c
   unsigned __int8 v41; // cl
   char v42; // bl
   char *v43; // rcx
-  char *v44; // rax
-  char *v45; // rcx
+  struct _ETW_SILODRIVERSTATE *v44; // rax
+  volatile __int64 *RefCount; // rcx
   __int64 v46; // r15
   struct _KTHREAD *v47; // rax
   unsigned __int64 *v48; // rbx
@@ -104,10 +104,10 @@ __int64 __fastcall EtwpEnableGuid(struct _ETW_SILODRIVERSTATE *a1, __int64 a2, c
   signed __int64 v56; // rax
   signed __int64 v57; // rdx
   __int64 v58; // rtt
-  volatile signed __int64 *v59; // rbx
-  signed __int64 v60; // rax
+  _ETW_FILTER_HEADER **p_FilterData; // rbx
+  signed __int64 FilterData; // rax
   signed __int64 v61; // rdx
-  _QWORD *v62; // r15
+  struct _ETW_SILODRIVERSTATE *v62; // r15
   struct _KTHREAD *v63; // rax
   volatile signed __int32 *v64; // rbx
   __int64 *v65; // rax
@@ -144,21 +144,21 @@ __int64 __fastcall EtwpEnableGuid(struct _ETW_SILODRIVERSTATE *a1, __int64 a2, c
   __m256i *v97; // [rsp+80h] [rbp-80h]
   __m256i *v98; // [rsp+88h] [rbp-78h]
   void *Src; // [rsp+90h] [rbp-70h] BYREF
-  char *v100; // [rsp+98h] [rbp-68h]
-  char *v101; // [rsp+A0h] [rbp-60h]
-  __int64 v102; // [rsp+A8h] [rbp-58h]
+  struct _ETW_SILODRIVERSTATE *v100; // [rsp+98h] [rbp-68h]
+  volatile __int64 *v101; // [rsp+A0h] [rbp-60h]
+  struct _ETW_SILODRIVERSTATE *v102; // [rsp+A8h] [rbp-58h]
   PVOID Object; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v104; // [rsp+B8h] [rbp-48h] BYREF
   __int128 v105; // [rsp+C0h] [rbp-40h] BYREF
   int v106; // [rsp+D0h] [rbp-30h]
   unsigned int *v107; // [rsp+D8h] [rbp-28h]
-  char *v108; // [rsp+E0h] [rbp-20h]
+  volatile __int64 *p_RefCount; // [rsp+E0h] [rbp-20h]
   _QWORD v109[14]; // [rsp+F0h] [rbp-10h] BYREF
   _OWORD v110[3]; // [rsp+160h] [rbp+60h] BYREF
   unsigned __int16 *v111; // [rsp+190h] [rbp+90h] BYREF
   int v112; // [rsp+19Ch] [rbp+9Ch]
 
-  v100 = (char *)a1;
+  v100 = a1;
   v104 = 0LL;
   Object = 0LL;
   Src = 0LL;
@@ -261,15 +261,15 @@ LABEL_14:
   }
   CurrentThreadProcessId = PsGetCurrentThreadProcessId();
   v23 = BYTE2(v106);
-  v24 = &PrivateLoggerNotificationGuid;
+  v24 = (GUID *)&PrivateLoggerNotificationGuid;
   v25 = BYTE2(v106) == 0;
-  v26 = (__int64)v100;
+  v26 = v100;
   *(_DWORD *)(a2 + 36) = CurrentThreadProcessId;
   if ( v25 )
   {
-    v24 = (__int128 *)(a2 + 40);
+    v24 = (GUID *)(a2 + 40);
   }
-  GuidEntryByGuid = (char *)EtwpFindGuidEntryByGuid(v26, v24, v87);
+  GuidEntryByGuid = (char *)EtwpFindGuidEntryByGuid((__int64)v26, v24, v87);
   if ( GuidEntryByGuid )
   {
     if ( v10 == 1 || (v7 = GuidEntryByGuid, !v10) )
@@ -479,42 +479,43 @@ LABEL_173:
     v43 = (char *)*((_QWORD *)v7 + 2);
     if ( v43 != v7 + 16 )
     {
-      v102 = (__int64)(v43 - 16);
+      v102 = (struct _ETW_SILODRIVERSTATE *)(v43 - 16);
     }
   }
-  v44 = v7;
-  v100 = v7;
+  v44 = (struct _ETW_SILODRIVERSTATE *)v7;
+  v100 = (struct _ETW_SILODRIVERSTATE *)v7;
   v107 = (unsigned int *)Src;
   while ( 1 )
   {
-    v45 = (char *)*((_QWORD *)v44 + 7);
-    v108 = v44 + 56;
-    v101 = v45;
-    if ( v45 != v44 + 56 )
+    RefCount = (volatile __int64 *)v44->EtwpSecurityProviderGuidEntry.RefCount;
+    p_RefCount = &v44->EtwpSecurityProviderGuidEntry.RefCount;
+    v101 = RefCount;
+    if ( RefCount != &v44->EtwpSecurityProviderGuidEntry.RefCount )
     {
       break;
     }
 LABEL_130:
-    if ( v44 != v7 )
+    if ( v44 != (struct _ETW_SILODRIVERSTATE *)v7 )
     {
-      *((_QWORD *)v44 + 84) = 0LL;
-      v59 = (volatile signed __int64 *)(v44 + 664);
-      _m_prefetchw(v44 + 664);
-      v60 = *((_QWORD *)v44 + 83);
-      v61 = v60 - 16;
-      if ( (v60 & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
+      v44->EtwpSecurityProviderGuidEntry.SiloState = 0LL;
+      p_FilterData = &v44->EtwpSecurityProviderGuidEntry.FilterData;
+      _m_prefetchw(&v44->EtwpSecurityProviderGuidEntry.FilterData);
+      FilterData = (signed __int64)v44->EtwpSecurityProviderGuidEntry.FilterData;
+      v61 = FilterData - 16;
+      if ( (FilterData & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
       {
         v61 = 0LL;
       }
-      if ( (v60 & 2) != 0 || v60 != _InterlockedCompareExchange64(v59, v61, v60) )
+      if ( (FilterData & 2) != 0
+        || FilterData != _InterlockedCompareExchange64((volatile signed __int64 *)p_FilterData, v61, FilterData) )
       {
-        ExfReleasePushLock(v59);
+        ExfReleasePushLock(p_FilterData);
       }
-      KeAbPostRelease((ULONG_PTR)v59);
+      KeAbPostRelease((ULONG_PTR)p_FilterData);
       KeLeaveCriticalRegion();
       v21 = *(_QWORD *)&v92[1];
     }
-    v62 = (_QWORD *)v102;
+    v62 = v102;
     if ( !v102 )
     {
       updated = 0;
@@ -551,15 +552,18 @@ LABEL_130:
       goto LABEL_168;
     }
     v63 = KeGetCurrentThread();
-    v64 = (volatile signed __int32 *)(v102 + 664);
+    v64 = (volatile signed __int32 *)&v102->EtwpSecurityProviderGuidEntry.FilterData;
     v86 = 1;
-    v100 = (char *)v102;
+    v100 = v102;
     --v63->KernelApcDisable;
-    v65 = KeAbPreAcquire((__int64)(v62 + 83), 0LL);
+    v65 = KeAbPreAcquire((__int64)&v62->EtwpSecurityProviderGuidEntry.FilterData, 0LL);
     v66 = v65;
     if ( _interlockedbittestandset64(v64, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v62 + 83, (char *)v65, (__int64)(v62 + 83));
+      ExfAcquirePushLockExclusiveEx(
+        (unsigned __int64 *)&v62->EtwpSecurityProviderGuidEntry.FilterData,
+        (char *)v65,
+        (__int64)&v62->EtwpSecurityProviderGuidEntry.FilterData);
     }
     if ( v66 )
     {
@@ -568,23 +572,23 @@ LABEL_130:
     v67 = 0LL;
     v21 = *(_QWORD *)&v92[1];
     v42 = 1;
-    v62[84] = KeGetCurrentThread();
-    if ( (char *)(v62[2] - 16LL) != v7 )
+    v62->EtwpSecurityProviderGuidEntry.SiloState = (_ETW_SILODRIVERSTATE *)KeGetCurrentThread();
+    if ( (char *)(*(_QWORD *)&v62->MaxLoggers - 16LL) != v7 )
     {
-      v67 = v62[2] - 16LL;
+      v67 = *(_QWORD *)&v62->MaxLoggers - 16LL;
     }
-    v44 = (char *)v62;
+    v44 = v62;
     v33 = v91;
-    v102 = v67;
+    v102 = (struct _ETW_SILODRIVERSTATE *)v67;
   }
   while ( 1 )
   {
     if ( v33 )
     {
       v47 = KeGetCurrentThread();
-      v46 = (__int64)(v45 - 16);
+      v46 = (__int64)(RefCount - 2);
       --v47->KernelApcDisable;
-      v48 = (unsigned __int64 *)(*((_QWORD *)v45 + 2) + 664LL);
+      v48 = (unsigned __int64 *)(*((_QWORD *)RefCount + 2) + 664LL);
       v49 = KeAbPreAcquire((__int64)v48, 0LL);
       v50 = v49;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v48, 0LL) )
@@ -599,13 +603,13 @@ LABEL_130:
       v42 = v86;
       v88 = 1;
       *(_QWORD *)(*((_QWORD *)v101 + 2) + 672LL) = KeGetCurrentThread();
-      v45 = v101;
+      RefCount = v101;
     }
     else
     {
-      v46 = (__int64)v45;
+      v46 = (__int64)RefCount;
     }
-    v101 = *(char **)v45;
+    v101 = (volatile __int64 *)*RefCount;
     if ( !EtwpIsRegEntryAllowed(v46, v21, (__int64)&v105, a2, (__int64)v109, v42, v87) )
     {
       goto LABEL_121;
@@ -712,10 +716,10 @@ LABEL_121:
       v21 = *(_QWORD *)&v92[1];
       v88 = 0;
     }
-    v45 = v101;
+    RefCount = v101;
     v42 = v86;
     v33 = v91;
-    if ( v101 == v108 )
+    if ( v101 == p_RefCount )
     {
       v44 = v100;
       goto LABEL_130;

@@ -24,17 +24,18 @@ PSLIST_ENTRY __fastcall MiGetInPageSupportBlock(char a1, volatile signed __int64
   __int64 v5; // rbx
   PSLIST_ENTRY v6; // rdi
   int v7; // ebx
-  _SLIST_ENTRY *v8; // rax
+  struct _KLOCK_ENTRIES *v8; // r9
+  _SLIST_ENTRY *v9; // rax
   struct _KTHREAD *CurrentThread; // rax
   unsigned int Queue; // edx
-  unsigned int v11; // edx
-  unsigned __int64 v12; // rax
-  char v13; // cl
-  __int64 v14; // rax
-  unsigned int v16; // eax
-  __int64 v17; // rdx
-  PVOID PoolMm; // rax
-  PVOID v19; // rbx
+  unsigned int v12; // edx
+  unsigned __int64 v13; // rax
+  char v14; // cl
+  __int64 v15; // rax
+  unsigned int v17; // eax
+  __int64 v18; // rdx
+  _SLIST_ENTRY *PoolMm; // rax
+  _SLIST_ENTRY *v20; // rbx
 
   v3 = a1 & 1;
   v5 = 16LL * !(a1 & 1);
@@ -52,7 +53,7 @@ PSLIST_ENTRY __fastcall MiGetInPageSupportBlock(char a1, volatile signed __int64
     HIDWORD(v6[2].Next) = 0;
     v6[3].Next = (PSLIST_ENTRY)((char *)v6 + 40);
     *((_QWORD *)&v6[2].Next + 1) = (char *)v6 + 40;
-    v8 = v6 + 4;
+    v9 = v6 + 4;
     *((_WORD *)&v6[3].Next + 4) = 0;
     if ( v3 )
     {
@@ -60,8 +61,8 @@ PSLIST_ENTRY __fastcall MiGetInPageSupportBlock(char a1, volatile signed __int64
     }
     *((_BYTE *)&v6[3].Next + 10) = 6;
     *((_DWORD *)&v6[3].Next + 3) = 0;
-    *((_QWORD *)&v6[4].Next + 1) = v8;
-    v8->Next = v8;
+    *((_QWORD *)&v6[4].Next + 1) = v9;
+    v9->Next = v9;
     LODWORD(v6[11].Next) = 1;
     *((_QWORD *)&v6[1].Next + 1) = v6 + 1;
     v6[1].Next = v6 + 1;
@@ -70,45 +71,45 @@ PSLIST_ENTRY __fastcall MiGetInPageSupportBlock(char a1, volatile signed __int64
     Queue = (unsigned int)CurrentThread[1].Queue;
     if ( (Queue & 0x100) != 0 )
     {
-      v11 = (Queue >> 9) & 7;
+      v12 = (Queue >> 9) & 7;
     }
     else
     {
-      v11 = (*((_DWORD *)&CurrentThread[1].SwapListEntry + 2) >> 12) & 7;
-      v12 = CurrentThread->Process[1].Padding[3];
-      if ( v12 )
+      v12 = (*((_DWORD *)&CurrentThread[1].SwapListEntry + 2) >> 12) & 7;
+      v13 = CurrentThread->Process[1].Padding[3];
+      if ( v13 )
       {
-        v16 = *(_DWORD *)(v12 + 1092);
-        if ( v11 >= v16 )
+        v17 = *(_DWORD *)(v13 + 1092);
+        if ( v12 >= v17 )
         {
-          v11 = v16;
+          v12 = v17;
         }
       }
     }
-    if ( v11 > 5 )
+    if ( v12 > 5 )
     {
-      LOBYTE(v11) = 5;
+      LOBYTE(v12) = 5;
     }
     else
     {
       v7 |= 0x100000u;
-      if ( v11 )
+      if ( v12 )
       {
-        v13 = v11 - 1;
+        v14 = v12 - 1;
 LABEL_10:
-        *((_DWORD *)&v6[11].Next + 3) = v7 | ((v11 & 7 | (8 * (v13 & 7))) << 11);
+        *((_DWORD *)&v6[11].Next + 3) = v7 | ((v12 & 7 | (8 * (v14 & 7))) << 11);
         if ( (a1 & 2) != 0 )
         {
-          v14 = KeAbPreAcquire((struct _KTHREAD *)v6, 0LL);
-          if ( v14 )
+          v15 = KeAbPreAcquire((__int64)v6, 0LL, 0LL, v8);
+          if ( v15 )
           {
             if ( (KiAbpGlobalState & 1) != 0 )
             {
-              *(_BYTE *)(v14 + 33) |= 2u;
+              *(_BYTE *)(v15 + 33) |= 2u;
             }
             else
             {
-              *(_BYTE *)(v14 + 10) = 1;
+              *(_BYTE *)(v15 + 10) = 1;
             }
             a2 = (volatile signed __int64 *)v6;
           }
@@ -121,27 +122,27 @@ LABEL_10:
         return v6;
       }
     }
-    v13 = v11;
+    v14 = v12;
     goto LABEL_10;
   }
   if ( (a1 & 4) != 0 )
   {
     return 0LL;
   }
-  v17 = 2368LL;
+  v18 = 2368LL;
   if ( !v3 )
   {
-    v17 = 448LL;
+    v18 = 448LL;
   }
-  PoolMm = ExAllocatePoolMm(
-             64LL,
-             v17,
-             1850305869LL,
-             KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0] | 0x80000000);
-  v19 = PoolMm;
+  PoolMm = (_SLIST_ENTRY *)ExAllocatePoolMm(
+                             64LL,
+                             v18,
+                             1850305869LL,
+                             KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0] | 0x80000000);
+  v20 = PoolMm;
   if ( PoolMm )
   {
     MiInitializeInPageSupport((__int64)PoolMm, a1, a2);
   }
-  return (PSLIST_ENTRY)v19;
+  return v20;
 }

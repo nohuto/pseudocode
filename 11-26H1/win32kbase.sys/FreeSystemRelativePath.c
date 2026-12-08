@@ -6,15 +6,15 @@
  *     GreDeleteFastMutex
  */
 
-void __fastcall FreeSystemRelativePath(__int64 a1)
+void __fastcall FreeSystemRelativePath(UNICODE_STRING *a1)
 {
-  char *v2; // rcx
+  char *Buffer; // rcx
 
-  v2 = *(char **)(a1 + 8);
-  if ( v2 )
+  Buffer = (char *)a1->Buffer;
+  if ( Buffer )
   {
-    GreDeleteFastMutex(v2);
+    GreDeleteFastMutex(Buffer);
   }
-  *(_QWORD *)(a1 + 8) = 0LL;
-  *(_DWORD *)a1 = 0;
+  a1->Buffer = 0LL;
+  *(_DWORD *)&a1->Length = 0;
 }

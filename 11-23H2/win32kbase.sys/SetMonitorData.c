@@ -43,7 +43,7 @@ char **__fastcall SetMonitorData(char **Monitor, unsigned int a2)
   char *v15; // rcx
   char *v16; // rax
   char *v17; // rdx
-  HDEV v18; // rsi
+  char *v18; // rsi
   char *v19; // rax
   int v20; // ecx
   unsigned int v21; // ecx
@@ -51,7 +51,7 @@ char **__fastcall SetMonitorData(char **Monitor, unsigned int a2)
   int v23; // edx
   __int64 v24; // rax
   int v25; // r8d
-  HDEV v26; // rax
+  char *v26; // rax
   char *v27; // rax
   int v28; // ecx
   char *v29; // rax
@@ -228,7 +228,7 @@ LABEL_15:
     }
     Monitor[16] = 0LL;
   }
-  v18 = v44;
+  v18 = (char *)v44;
   GetMonitorDpiInfo((__int64)v44, v4, (struct tagRECT *)(Monitor[5] + 28), (struct _DPI_INFORMATION *)(Pool2 + 4));
   *(_DWORD *)Pool2 = 1;
   Monitor[16] = (char *)Pool2;
@@ -271,11 +271,11 @@ LABEL_15:
   }
   else
   {
-    v26 = (HDEV)*v41;
+    v26 = (char *)*v41;
   }
-  Monitor[10] = (char *)v26;
+  Monitor[10] = v26;
   v27 = Monitor[5];
-  Monitor[11] = (char *)v18;
+  Monitor[11] = v18;
   v28 = *((_DWORD *)v27 + 11);
   if ( *((_DWORD *)v27 + 13) < v28 )
   {

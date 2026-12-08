@@ -398,7 +398,7 @@ LABEL_33:
                 goto LABEL_36;
               }
 LABEL_35:
-              ExpAcquireResourceSharedLite(*(_QWORD *)(a4 + 48), 1);
+              ExpAcquireResourceSharedLite(*(PERESOURCE *)(a4 + 48), 1);
               goto LABEL_36;
             }
 LABEL_113:

@@ -46,8 +46,8 @@ __int64 __fastcall GrepBitBltImpl(
   struct OPTAPIDCOBJ *v11; // r10
   __int64 v12; // r13
   __int64 v14; // r8
-  LONG v15; // ebx
-  int left; // esi
+  int v15; // ebx
+  LONG left; // esi
   struct SURFACE **v17; // r12
   __int64 v18; // rcx
   __int64 v19; // rdx
@@ -69,12 +69,12 @@ __int64 __fastcall GrepBitBltImpl(
   __int64 v36; // rdx
   __int64 v37; // r8
   int v38; // edx
-  int top; // r8d
+  LONG top; // r8d
   LONG right; // edx
-  LONG bottom; // r9d
+  signed int bottom; // r9d
   int v42; // eax
   LONG v43; // edx
-  LONG v44; // r8d
+  signed int v44; // r8d
   struct SURFACE *v45; // rsi
   int v46; // eax
   LONG v47; // eax
@@ -113,7 +113,7 @@ __int64 __fastcall GrepBitBltImpl(
   __int64 v80; // r11
   XLATEOBJ *v81; // rbx
   __int64 v82; // r10
-  int v83; // r8d
+  unsigned int v83; // r8d
   unsigned int inited; // eax
   struct SURFACE *v85; // r8
   __int64 v86; // r9
@@ -645,7 +645,7 @@ LABEL_104:
               v87 = (struct SURFACE *)v148[0][6];
               if ( *((struct SURFACE **)*v17 + 6) != v87 )
               {
-                v88 = *(_QWORD *)(W32GetSessionState(v87, v123) + 96);
+                v88 = *(_QWORD *)(W32GetSessionState(v87) + 96);
                 v87 = (struct SURFACE *)*((_QWORD *)*v17 + 6);
                 if ( v87 != *(struct SURFACE **)(v88 + 4728) && v87 != *(struct SURFACE **)(v88 + 8)
                   || (v85 = *v17, v137 = *v17, *((_QWORD *)v87 + 439) != v148[0][6]) )

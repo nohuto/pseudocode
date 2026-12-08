@@ -35,7 +35,7 @@ void __fastcall VIDMM_GLOBAL::EvictOneAllocation(VIDMM_GLOBAL *this, __int64 ***
   v7 = *v6;
   if ( g_IsInternalReleaseOrDbg )
   {
-    *(_QWORD *)(WdLogNewEntry5_WdTrace() + 24) = a2;
+    *(_QWORD *)(WdLogNewEntry5_WdTrace(this) + 24) = a2;
     WdLogGlobalForLineNumber = 18045;
   }
   v8 = *((_DWORD *)a2 + 7) & 3;
@@ -45,7 +45,7 @@ void __fastcall VIDMM_GLOBAL::EvictOneAllocation(VIDMM_GLOBAL *this, __int64 ***
     v10 = *v9;
     if ( g_IsInternalReleaseOrDbg )
     {
-      *(_QWORD *)(WdLogNewEntry5_WdTrace() + 24) = a2;
+      *(_QWORD *)(WdLogNewEntry5_WdTrace(this) + 24) = a2;
       WdLogGlobalForLineNumber = 14056;
     }
     VIDMM_DEVICE::RemoveCommitment((VIDMM_GLOBAL **)a2[1], (struct VIDMM_ALLOC *)a2, v3);

@@ -73,26 +73,23 @@
 // Hidden C++ exception states: #wind=1
 Microsoft::WRL::FtmBase *__fastcall Microsoft::WRL::FtmBase::FtmBase(Microsoft::WRL::FtmBase *this)
 {
-  __int64 *v2; // r14
-  LPUNKNOWN v3; // rbx
-  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rdi
-  LPUNKNOWN ppunkMarshal; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER *v2; // r14
+  PVOID Reserved1; // rbx
+  void (__fastcall *v4)(PVOID, GUID *, HSTRING_HEADER *); // rdi
+  HSTRING_HEADER ppunkMarshal; // [rsp+30h] [rbp+8h] BYREF
 
   *(_QWORD *)this = &Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncActionCompletedHandler,1,Microsoft::WRL::AsyncCausalityOptions<&unsigned short const near * const ContentManagement::AddThumbnailToCacheAsyncActionName,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncActionCompletedHandler,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncCausalityOptions<&unsigned short const near * const ContentManagement::AddThumbnailToCacheAsyncActionName,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>>,Microsoft::WRL::FtmBase>>'};
-  v2 = (__int64 *)((char *)this + 24);
+  v2 = (HSTRING_HEADER *)((char *)this + 24);
   *((_QWORD *)this + 3) = 0LL;
-  ppunkMarshal = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppunkMarshal);
-  if ( CoCreateFreeThreadedMarshaler(0LL, &ppunkMarshal) >= 0 )
+  ppunkMarshal.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&ppunkMarshal);
+  if ( CoCreateFreeThreadedMarshaler(0LL, (LPUNKNOWN *)&ppunkMarshal) >= 0 )
   {
-    v3 = ppunkMarshal;
-    QueryInterface = ppunkMarshal->lpVtbl->QueryInterface;
+    Reserved1 = ppunkMarshal.Reserved.Reserved1;
+    v4 = **(void (__fastcall ***)(PVOID, GUID *, HSTRING_HEADER *))ppunkMarshal.Reserved.Reserved1;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v2);
-    ((void (__fastcall *)(LPUNKNOWN, GUID *, __int64 *))QueryInterface)(
-      v3,
-      &GUID_00000003_0000_0000_c000_000000000046,
-      v2);
+    v4(Reserved1, &GUID_00000003_0000_0000_c000_000000000046, v2);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppunkMarshal);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&ppunkMarshal);
   return this;
 }

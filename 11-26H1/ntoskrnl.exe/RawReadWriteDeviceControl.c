@@ -18,7 +18,7 @@ NTSTATUS __fastcall RawReadWriteDeviceControl(PFSRTL_ADVANCED_FCB_HEADER Advance
   char v7; // cl
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   struct _IO_STACK_LOCATION *v9; // rax
-  int v11; // ebx
+  NTSTATUS v11; // ebx
 
   v6 = RawBeginOperation((__int64)AdvancedHeader, *((_QWORD *)a3 + 6));
   v7 = *a3;
@@ -54,7 +54,7 @@ NTSTATUS __fastcall RawReadWriteDeviceControl(PFSRTL_ADVANCED_FCB_HEADER Advance
         KeReleaseGuardedMutex((PKGUARDED_MUTEX)&AdvancedHeader[2]);
       }
     }
-    v11 = -1073741202;
+    v11 = STATUS_VOLUME_DISMOUNTED;
     Irp->IoStatus.Status = STATUS_VOLUME_DISMOUNTED;
   }
   IofCompleteRequest(Irp, 1);

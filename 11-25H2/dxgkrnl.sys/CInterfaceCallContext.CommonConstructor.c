@@ -17,7 +17,7 @@
 void __fastcall CInterfaceCallContext::CommonConstructor(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        struct _IRP *a3,
         char a4,
         int a5,
         char a6,
@@ -29,7 +29,7 @@ void __fastcall CInterfaceCallContext::CommonConstructor(
   __int64 v12; // rcx
   __int64 v13; // rax
   int v14; // ecx
-  __int64 v15; // rcx
+  struct _DEVICE_OBJECT *v15; // rcx
   int v16; // eax
   unsigned __int64 *v17; // rcx
   __int64 v18; // rcx
@@ -85,7 +85,7 @@ void __fastcall CInterfaceCallContext::CommonConstructor(
   }
   if ( a5 )
   {
-    v15 = *(_QWORD *)a1;
+    v15 = *(struct _DEVICE_OBJECT **)a1;
     *(_BYTE *)(a1 + 38) = a5 == 2;
     v16 = DpiAcquireCoreSyncAccessSafe(v15, a5 == 2);
     *(_DWORD *)(a1 + 32) = v16;
@@ -132,7 +132,7 @@ void __fastcall CInterfaceCallContext::CommonConstructor(
     {
       *(_BYTE *)(a1 + 39) = 1;
 LABEL_30:
-      if ( !a3 || (v22 = 0, !*(_BYTE *)(a3 + 64)) )
+      if ( !a3 || (v22 = 0, !a3->RequestorMode) )
       {
         v22 = 1;
       }

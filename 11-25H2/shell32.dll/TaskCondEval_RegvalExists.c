@@ -19,11 +19,11 @@ __int64 __fastcall TaskCondEval_RegvalExists(struct INamedPropertyStore *a1, int
 
   v3 = 0;
   pv = 0LL;
-  String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"Regkey", (PWSTR *)&pv);
+  String = INamedPropertyStore_GetString(a1, (__int64)L"Regkey", (PWSTR *)&pv);
   if ( String >= 0 )
   {
     pszValue = 0LL;
-    String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"Regval", (PWSTR *)&pszValue);
+    String = INamedPropertyStore_GetString(a1, (__int64)L"Regval", (PWSTR *)&pszValue);
     if ( String >= 0 )
     {
       hkey = 0LL;

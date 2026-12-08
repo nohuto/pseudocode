@@ -181,12 +181,12 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
           }
           wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
             (__int64 *)this + 34,
-            *((_QWORD *)a2 + 23));
+            *((IUnknown **)a2 + 23));
           LODWORD(v78) = 3;
           v15 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                              (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v54,
                              (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v78);
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 44, v15);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 44, v15);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v54);
           v17 = 0LL;
           v80 = 0LL;
@@ -278,7 +278,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
                   &v54,
                   (__int64 *)&v78,
                   &v62);
-          winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 49, v34);
+          winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 49, v34);
           if ( v54 )
           {
             winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v54);
@@ -291,7 +291,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
           v36 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                              (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v70,
                              (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v78);
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 56, v36);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 56, v36);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v70);
           if ( AreVirtualDesktopsEnabled() )
           {
@@ -299,7 +299,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
             v37 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                                (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v71,
                                (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v78);
-            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, v37);
+            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 50, v37);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v71);
             v66 = this;
             v67 = v33;
@@ -346,7 +346,9 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
             v78 = (const wchar_t *)winrt::impl::create_and_initialize_VirtualDestopSwitcherViewChangeNotificationProxy_IMultitaskingViewVisibilityService____lambda_4947cc5562530a5e119976c0de6f80d3___(
                                      (__int64 *)&v78,
                                      &v64);
-            winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 55, (__int64 *)&v78);
+            winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
+              (RTL_SRWLOCK *)this + 55,
+              (__int64 *)&v78);
             if ( v78 )
             {
               winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v78);
@@ -433,7 +435,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
     LODWORD(v78) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x1D7,
-                     (unsigned int)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
+                     (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
                      v7);
     return (unsigned int)v78;
   }

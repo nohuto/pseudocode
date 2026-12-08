@@ -179,7 +179,7 @@ __int64 __fastcall NvmeAdapterDeviceControlIrp(__int64 a1, __int64 a2)
     {
       McTemplateK0pddd_EtwWriteTransfer(
         *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) + 1LL),
-        (const EVENT_DESCRIPTOR *)&EventIOCTL,
+        &EventIOCTL,
         &Guid,
         a2,
         **(unsigned __int8 **)(a2 + 184),
@@ -494,7 +494,7 @@ LABEL_317:
         v83 = v82 - 12;
         if ( !v83 )
         {
-          AuthenticationKeys = NvmeAdapterMiniportPassthroughRequestIoctl(a1, 0LL, a2);
+          AuthenticationKeys = NvmeAdapterMiniportPassthroughRequestIoctl(a1, 0LL, (PIRP)a2);
           goto LABEL_171;
         }
         v84 = v83 - 432;

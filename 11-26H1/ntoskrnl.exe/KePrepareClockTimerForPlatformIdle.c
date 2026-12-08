@@ -95,7 +95,7 @@ LABEL_4:
     goto LABEL_26;
   }
   KiGetNextTimerExpirationDueTime(
-    (__int64)CurrentPrcb,
+    CurrentPrcb,
     1,
     *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart,
     a1,
@@ -160,7 +160,7 @@ LABEL_25:
     PerformanceCounter.QuadPart = (unsigned int)KiClockLatencyMaxDynamicTickDuration;
   }
   guard_dispatch_icall_no_overrides(1LL, v15, &v25);
-  KiLogClockIncrementUpdate((__int64)CurrentPrcb, InterruptTimePrecise, v15, v25, 1);
+  KiLogClockIncrementUpdate(CurrentPrcb, InterruptTimePrecise, v15, v25, 1);
   KiSetPendingTick(1);
   KiClockTimerOneShotStartTime = InterruptTimePrecise;
   KiEventClockStateChange(1, v12, &v25, (__int64 *)&PerformanceCounter);

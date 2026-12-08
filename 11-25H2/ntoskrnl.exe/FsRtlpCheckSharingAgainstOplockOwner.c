@@ -7,7 +7,7 @@
  */
 
 NTSTATUS __fastcall FsRtlpCheckSharingAgainstOplockOwner(
-        __int64 a1,
+        IRP *a1,
         struct _FILE_OBJECT *a2,
         ACCESS_MASK a3,
         unsigned __int16 a4)
@@ -19,7 +19,7 @@ NTSTATUS __fastcall FsRtlpCheckSharingAgainstOplockOwner(
   ULONG v8; // eax
   _SHARE_ACCESS ShareAccess; // [rsp+30h] [rbp-28h] BYREF
 
-  if ( **(_BYTE **)(a1 + 184) )
+  if ( a1->Tail.Overlay.CurrentStackLocation->MajorFunction )
   {
     return STATUS_INVALID_PARAMETER;
   }

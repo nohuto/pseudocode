@@ -16,7 +16,7 @@ __int64 __fastcall ExpVerifyWindowsOsOptions(__int64 a1, unsigned int a2)
   __int64 v5; // r10
   unsigned int v6; // eax
   __int64 v7; // rcx
-  _DWORD *v8; // rcx
+  _FILE_PATH *v8; // rcx
 
   v5 = (unsigned int)ExpSafeWcslen((_WORD *)(a1 + 20), a1 + a2);
   v6 = v3[3];
@@ -45,8 +45,8 @@ __int64 __fastcall ExpVerifyWindowsOsOptions(__int64 a1, unsigned int a2)
   {
     return 3221225485LL;
   }
-  v8 = (_DWORD *)((char *)v3 + v7);
-  if ( (_DWORD *)((char *)v3 + 2 * v5 + 22) > v8 )
+  v8 = (_FILE_PATH *)((char *)v3 + v7);
+  if ( (_FILE_PATH *)((char *)v3 + 2 * v5 + 22) > v8 )
   {
     return 3221225485LL;
   }

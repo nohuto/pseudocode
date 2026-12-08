@@ -117,7 +117,7 @@ void __stdcall CcMdlRead(
   {
     CcScheduleReadAheadEx(FileObject, FileOffset, Length, 0LL);
   }
-  CcUpdateReadHistory((__int64)FileObject, (__int64 *)FileOffset, Length);
+  CcUpdateReadHistory(FileObject, (__int64 *)FileOffset, Length);
   if ( ((__int64)SharedCacheMap[6].Right & 8) != 0 )
   {
     CcUpdateSharedCacheMapFlag((__int64)SharedCacheMap, 8, 0);

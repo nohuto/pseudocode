@@ -23,9 +23,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   int CanCastTo; // edi
   Windows::Internal::Extensions::ApplicationModel::ContentDeliveryManagerAppDisplayInfo *v8; // rbx
   volatile int *v9; // rdx
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
-  _DWORD *v12; // r9
+  GUID *v10; // rcx
+  GUID *v11; // rcx
+  GUID *v12; // r9
   _DWORD *v13; // rdx
   Windows::Internal::Extensions::ApplicationModel::ContentDeliveryManagerAppDisplayInfo *v15; // [rsp+30h] [rbp+8h] BYREF
 

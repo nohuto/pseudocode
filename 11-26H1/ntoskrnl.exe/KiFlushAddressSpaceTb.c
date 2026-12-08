@@ -18,13 +18,12 @@
 
 __int64 __fastcall KiFlushAddressSpaceTb(__int64 a1, unsigned __int64 a2, char a3, char a4)
 {
-  unsigned __int64 v5; // r10
+  volatile _KAFFINITY_EX *v5; // r10
   __int64 v6; // r11
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // bl
-  __int64 v9; // rdx
 
-  v5 = a2;
+  v5 = (volatile _KAFFINITY_EX *)a2;
   v6 = a1;
   if ( a1 )
   {
@@ -35,7 +34,7 @@ __int64 __fastcall KiFlushAddressSpaceTb(__int64 a1, unsigned __int64 a2, char a
 LABEL_4:
     if ( (HvlEnlightenments & 0x80u) == 0 )
     {
-      return HvlpSlowFlushAddressSpaceTb(v6, v5, a3);
+      return HvlpSlowFlushAddressSpaceTb(v6, (unsigned __int64)v5, a3);
     }
     else
     {
@@ -69,8 +68,7 @@ LABEL_4:
       }
       if ( KiIrqlFlags )
       {
-        LOBYTE(v9) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       result = CurrentIrql;
       __writecr8(CurrentIrql);
@@ -85,10 +83,10 @@ LABEL_3:
   }
   if ( ((HvlpFlags >> 8) & 0xF) + 5 > 0xE || (HvlEnlightenments & 0x80u) == 0 )
   {
-    return HvlpSlowFlushAddressSpaceTbEx(v6, v5, a3);
+    return HvlpSlowFlushAddressSpaceTbEx(v6, (__int64)v5, a3);
   }
   else
   {
-    return HvlpFastFlushAddressSpaceTbEx(v6, v5, a3);
+    return HvlpFastFlushAddressSpaceTbEx(v6, (__int64)v5, a3);
   }
 }

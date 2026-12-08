@@ -38,7 +38,7 @@ __int64 __fastcall std::map<HWND__ *,ExeData>::_Try_emplace<HWND__ * const &,uns
       std::_Throw_tree_length_error();
     }
     v11 = *a1;
-    *(_QWORD *)&v14 = a1;
+    v14 = (unsigned __int64)a1;
     v12 = std::_Allocate<16,std::_Default_allocate_traits,0>(112LL);
     *((_QWORD *)&v14 + 1) = v12;
     v12[4] = *a3;

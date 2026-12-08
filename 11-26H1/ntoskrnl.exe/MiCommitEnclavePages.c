@@ -22,13 +22,13 @@ __int64 __fastcall MiCommitEnclavePages(
         int a5,
         unsigned int a6)
 {
-  int v6; // r14d
+  unsigned int v6; // r14d
   ULONG_PTR v7; // r15
   ULONG_PTR v8; // r12
   ULONG_PTR v9; // rdi
   unsigned __int64 v10; // rbp
   unsigned __int64 v11; // rbx
-  struct _LIST_ENTRY **p_Blink; // rsi
+  _KPROCESS *v12; // rsi
   __int64 v13; // rdx
   KIRQL v14; // r13
   __int64 v15; // rax
@@ -49,8 +49,8 @@ __int64 __fastcall MiCommitEnclavePages(
   v9 = v7;
   v10 = 0LL;
   v11 = 0LL;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v14 = MiLockWorkingSetShared((__int64)p_Blink);
+  v12 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v14 = MiLockWorkingSetShared(v12);
   if ( v7 > v8 )
   {
     goto LABEL_15;
@@ -65,21 +65,21 @@ __int64 __fastcall MiCommitEnclavePages(
       }
       goto LABEL_17;
     }
-    if ( MiWorkingSetIsContended((__int64)p_Blink, 0) || KeShouldYieldProcessor() )
+    if ( MiWorkingSetIsContended((__int64)v12, 0) || KeShouldYieldProcessor() )
     {
 LABEL_30:
       if ( v11 )
       {
-        MiUnlockPageTableInternal((__int64)p_Blink, v11);
+        MiUnlockPageTableInternal((__int64)v12, v11);
       }
       LOBYTE(v13) = v14;
-      MiUnlockWorkingSetShared(p_Blink, v13);
-      MiLockWorkingSetShared((__int64)p_Blink);
+      MiUnlockWorkingSetShared((__int64)v12, v13);
+      MiLockWorkingSetShared(v12);
       goto LABEL_8;
     }
     if ( v11 )
     {
-      if ( (unsigned int)MiPageTableLockIsContended((__int64)p_Blink, v11) )
+      if ( (unsigned int)MiPageTableLockIsContended((__int64)v12, v11) )
       {
         goto LABEL_30;
       }
@@ -88,7 +88,7 @@ LABEL_17:
       {
         goto LABEL_9;
       }
-      MiUnlockPageTableInternal((__int64)p_Blink, v11);
+      MiUnlockPageTableInternal((__int64)v12, v11);
     }
 LABEL_8:
     v11 = ((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -112,11 +112,11 @@ LABEL_9:
   v6 = a6;
   if ( v11 )
   {
-    MiUnlockPageTableInternal((__int64)p_Blink, v11);
+    MiUnlockPageTableInternal((__int64)v12, v11);
   }
 LABEL_15:
   LOBYTE(v13) = v14;
-  MiUnlockWorkingSetShared(p_Blink, v13);
+  MiUnlockWorkingSetShared((__int64)v12, v13);
   if ( v10 )
   {
     return MiAddPagesToEnclave(a2, v10, v7, v8, v6);

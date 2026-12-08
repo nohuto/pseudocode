@@ -14,7 +14,7 @@ __int64 __fastcall WfpAlepFindRemoteEndpoint(__int64 a1, ULONG_PTR *a2, unsigned
   ULONG_PTR v3; // rdx
   unsigned __int64 v5; // rdi
   __int64 v6; // rbp
-  unsigned __int64 v7; // r14
+  void *v7; // r14
   PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
   __int64 v9; // r11
   char StateEvent; // si
@@ -27,7 +27,7 @@ __int64 __fastcall WfpAlepFindRemoteEndpoint(__int64 a1, ULONG_PTR *a2, unsigned
   v5 = (unsigned __int64)a3 << 7;
   v6 = 0LL;
   Context.Signature = 0LL;
-  v7 = a3;
+  v7 = (void *)a3;
   if ( !v3 )
   {
     v3 = -1LL;
@@ -62,7 +62,7 @@ __int64 __fastcall WfpAlepFindRemoteEndpoint(__int64 a1, ULONG_PTR *a2, unsigned
         v11,
         StateEvent);
     }
-    KeInsertQueueDpc(&LruCleanupDpc, (PVOID)1, (PVOID)v7);
+    KeInsertQueueDpc(&LruCleanupDpc, (PVOID)1, v7);
   }
   return v6;
 }

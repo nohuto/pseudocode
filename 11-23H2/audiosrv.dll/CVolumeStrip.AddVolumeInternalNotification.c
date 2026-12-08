@@ -13,6 +13,6 @@ __int64 __fastcall CVolumeStrip::AddVolumeInternalNotification(
 {
   __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
-  ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(&v4, (__int64)a2);
+  ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(&v4, a2);
   return CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::AddInterface(this + 2, &v4);
 }

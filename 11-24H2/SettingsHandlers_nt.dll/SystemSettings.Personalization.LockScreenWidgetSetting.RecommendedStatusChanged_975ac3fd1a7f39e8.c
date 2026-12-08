@@ -13,5 +13,5 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Recomm
         void *a2)
 {
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl);
-  winrt::event<winrt::delegate<bool>>::remove(a1 + 472, a2);
+  winrt::event<winrt::delegate<bool>>::remove((RTL_SRWLOCK *)(a1 + 472), a2);
 }

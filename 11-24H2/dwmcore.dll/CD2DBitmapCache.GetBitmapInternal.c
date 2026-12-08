@@ -38,7 +38,7 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
         struct CSecondaryD2DBitmap *a6)
 {
   volatile signed __int32 *v6; // rbx
-  unsigned __int64 v8; // r12
+  LONG HighPart; // r12d
   __int64 *v11; // rcx
   unsigned int v12; // r14d
   __int64 v13; // rax
@@ -51,7 +51,7 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
   __int64 (__fastcall *v20)(CMILRefCountImpl *); // rax
   int v21; // et0
   _QWORD *v23; // rcx
-  __int64 (__fastcall *v24)(_QWORD *, int *); // rax
+  _DWORD *(__fastcall *v24)(__int64, int *); // rax
   __int64 v25; // rcx
   _DWORD *(__fastcall *v26)(__int64, int *); // rax
   int *v27; // rax
@@ -64,7 +64,7 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
   const struct FastRegion::Internal::CRgnData **v34; // r12
   signed __int32 v35; // eax
   CWICBitmapWrapper *v36; // rcx
-  struct D2D_SIZE_U (__fastcall *v37)(CSystemMemoryBitmap *__hidden); // rax
+  struct D2D_SIZE_U (__fastcall *v37)(CWICBitmapWrapper *, DWORD *); // rax
   int v38; // edx
   int v39; // r8d
   int v40; // r9d
@@ -87,7 +87,7 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
   signed __int32 v57; // eax
   volatile signed __int32 *v58; // rcx
   signed __int32 v59; // eax
-  int LowPart; // [rsp+38h] [rbp-81h] BYREF
+  DWORD LowPart; // [rsp+38h] [rbp-81h] BYREF
   int v62; // [rsp+3Ch] [rbp-7Dh]
   int v63; // [rsp+40h] [rbp-79h] BYREF
   struct CSecondaryD2DBitmap *v64; // [rsp+48h] [rbp-71h] BYREF
@@ -105,7 +105,7 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+4Fh]
 
   v6 = 0LL;
-  v8 = HIDWORD(*(unsigned __int64 *)&a2);
+  HighPart = a2.HighPart;
   *(_BYTE *)a6 = 0;
   v11 = *(__int64 **)(a1 + 24);
   v12 = 0;
@@ -131,8 +131,8 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
   if ( !v14
     || (v15 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v14 + 64LL))(v14, &v65),
         *v15 != LowPart)
-    || v15[1] != (_DWORD)v8
-    || (v16 = *(_DWORD *)(*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)(a1 + 32) + 96LL))(
+    || v15[1] != HighPart
+    || (v16 = *(_DWORD *)(*(__int64 (__fastcall **)(_QWORD, DWORD *))(**(_QWORD **)(a1 + 32) + 96LL))(
                            *(_QWORD *)(a1 + 32),
                            &LowPart),
         v16 != -1)
@@ -150,8 +150,8 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
         v19 && !a4) )
   {
     v23 = *(_QWORD **)(a1 + 24);
-    v24 = *(__int64 (__fastcall **)(_QWORD *, int *))(*v23 + 40LL);
-    if ( (char *)v24 == (char *)&CColorKeyBitmap::GetDisplayId )
+    v24 = *(_DWORD *(__fastcall **)(__int64, int *))(*v23 + 40LL);
+    if ( v24 == CColorKeyBitmap::GetDisplayId )
     {
       v25 = v23[3];
       v26 = *(_DWORD *(__fastcall **)(__int64, int *))(*(_QWORD *)v25 + 48LL);
@@ -167,7 +167,7 @@ __int64 __fastcall CD2DBitmapCache::GetBitmapInternal(
     }
     else
     {
-      v27 = (int *)v24(v23, &v63);
+      v27 = v24((__int64)v23, &v63);
     }
     if ( *v27 != -1
       || ((v28 = *(CDeviceTextureTarget **)(a1 + 24),
@@ -219,7 +219,7 @@ LABEL_18:
     v34 = (const struct FastRegion::Internal::CRgnData **)v64;
 LABEL_46:
     v36 = *(CWICBitmapWrapper **)(a1 + 24);
-    v37 = *(struct D2D_SIZE_U (__fastcall **)(CSystemMemoryBitmap *__hidden))(*(_QWORD *)v36 + 32LL);
+    v37 = *(struct D2D_SIZE_U (__fastcall **)(CWICBitmapWrapper *, DWORD *))(*(_QWORD *)v36 + 32LL);
     if ( v37 == CSystemMemoryBitmap::GetSize )
     {
       v38 = *((_DWORD *)v36 - 8);
@@ -229,13 +229,13 @@ LABEL_46:
     }
     else
     {
-      if ( (char *)v37 == (char *)CWICBitmapWrapper::GetSize )
+      if ( v37 == CWICBitmapWrapper::GetSize )
       {
         CWICBitmapWrapper::GetSize(v36, &LowPart);
       }
       else
       {
-        ((void (__fastcall *)(CWICBitmapWrapper *, int *))v37)(v36, &LowPart);
+        v37(v36, &LowPart);
       }
       v38 = LowPart;
       v39 = v62;

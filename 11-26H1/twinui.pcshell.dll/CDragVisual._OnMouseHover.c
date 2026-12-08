@@ -44,7 +44,7 @@ __int64 __fastcall CDragVisual::_OnMouseHover(CDragVisual *this, struct tagPOINT
   if ( !*((_BYTE *)this + 326) && !*((_DWORD *)this + 82) && *((_BYTE *)this + 276) )
   {
     CDragVisual::_TrackMouseLeave(this, 1);
-    Geometry::CPoint::ClientToScreen((tagPOINT *)&rc, *((HWND *)this + 19), (LONG *)&v8);
+    Geometry::CPoint::ClientToScreen((tagPOINT *)&rc, *((HWND *)this + 19), &v8);
     LOBYTE(v6) = 1;
     return (*(unsigned int (__fastcall **)(_QWORD, __int64, tagRECT *, __int64))(**((_QWORD **)this + 17) + 64LL))(
              *((_QWORD *)this + 17),

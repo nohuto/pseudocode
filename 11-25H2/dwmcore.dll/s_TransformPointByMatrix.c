@@ -6,18 +6,18 @@
  *     <none>
  */
 
-__int64 __fastcall s_TransformPointByMatrix(float *a1, int *a2)
+__int64 __fastcall s_TransformPointByMatrix(float *a1, POINT *a2)
 {
-  float v2; // xmm0_4
-  float v3; // xmm1_4
+  float x; // xmm0_4
+  float y; // xmm1_4
   float v4; // xmm6_4
   __int64 result; // rax
 
-  v2 = (float)*a2;
-  v3 = (float)a2[1];
-  v4 = (float)((float)(a1[1] * v2) + (float)(a1[3] * v3)) + a1[5];
-  *a2 = (int)(float)((float)((float)(v3 * a1[2]) + (float)(v2 * *a1)) + a1[4]);
+  x = (float)a2->x;
+  y = (float)a2->y;
+  v4 = (float)((float)(a1[1] * x) + (float)(a1[3] * y)) + a1[5];
+  a2->x = (int)(float)((float)((float)(y * a1[2]) + (float)(x * *a1)) + a1[4]);
   result = (unsigned int)(int)v4;
-  a2[1] = result;
+  a2->y = result;
   return result;
 }

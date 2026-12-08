@@ -53,14 +53,14 @@ void __fastcall TxfRedoCreateBackupFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3,
   __int64 *v32; // [rsp+90h] [rbp-B8h]
   _LIST_ENTRY *v33; // [rsp+98h] [rbp-B0h]
   _OWORD *v34; // [rsp+A0h] [rbp-A8h]
-  _QWORD *v35; // [rsp+A8h] [rbp-A0h]
+  CLFS_LSN *v35; // [rsp+A8h] [rbp-A0h]
   __int64 *v36; // [rsp+B0h] [rbp-98h]
   _BYTE v37[16]; // [rsp+B8h] [rbp-90h] BYREF
   __int128 v38; // [rsp+C8h] [rbp-80h]
   __int64 v39; // [rsp+F0h] [rbp-58h] BYREF
   __int64 v40; // [rsp+F8h] [rbp-50h]
 
-  v35 = a4;
+  v35 = (CLFS_LSN *)a4;
   v33 = a1;
   v7 = *(__int64 **)(a2 + 208);
   v36 = v7;

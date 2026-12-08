@@ -12,14 +12,14 @@ _QWORD *__fastcall std::vector<winrt::Windows::UI::Composition::Internal::Compos
         _QWORD *a2,
         __int64 a3)
 {
-  __int64 *v3; // rbp
-  __int64 *i; // rdi
+  struct IUnknown *v3; // rbp
+  struct IUnknown *i; // rdi
   _QWORD *result; // rax
 
-  v3 = *(__int64 **)(a1 + 8);
-  for ( i = (__int64 *)(a3 + 8); i != v3; ++i )
+  v3 = *(struct IUnknown **)(a1 + 8);
+  for ( i = (struct IUnknown *)(a3 + 8); i != v3; ++i )
   {
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(i - 1, i);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&i[-1], i);
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(*(_QWORD *)(a1 + 8) - 8LL));
   *(_QWORD *)(a1 + 8) -= 8LL;

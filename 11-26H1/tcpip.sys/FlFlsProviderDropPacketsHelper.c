@@ -11,7 +11,7 @@
 void __fastcall FlFlsProviderDropPacketsHelper(__int64 a1, __int64 a2, __int64 a3, char a4)
 {
   __int64 v5; // rbx
-  BOOL v7; // r10d
+  _BOOL8 v7; // r10
   char v8; // dl
   int v9; // r9d
   int v10; // edi

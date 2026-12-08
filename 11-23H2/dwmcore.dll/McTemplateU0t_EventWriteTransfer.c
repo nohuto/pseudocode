@@ -20,7 +20,7 @@ ULONG __fastcall McTemplateU0t_EventWriteTransfer(__int64 a1, __int64 a2, __int6
   v7 = 0;
   v6 = 4;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &CompSurfInfo_ForceUpdateRealization_Stop,
            a3,
            2u,

@@ -12,22 +12,22 @@
 __int64 __fastcall CConnectedSearchShellService::SetCachedUrl(RTL_SRWLOCK *this, const unsigned __int16 *a2)
 {
   unsigned int v4; // edi
-  LPVOID *p_Ptr; // rcx
+  RTL_SRWLOCK *v5; // rcx
   RTL_SRWLOCK *v7; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = 0;
   wil::AcquireSRWLockExclusive(&v7, this + 75);
-  p_Ptr = &this[77].Ptr;
+  v5 = this + 77;
   if ( a2 )
   {
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-           p_Ptr,
+           &v5->Ptr,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   }
   else
   {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)p_Ptr);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v5);
   }
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v7);
   return v4;

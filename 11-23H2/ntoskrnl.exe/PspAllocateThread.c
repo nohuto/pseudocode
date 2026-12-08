@@ -90,7 +90,7 @@ __int64 __fastcall PspAllocateThread(
   _BYTE *v46; // rcx
   int v47; // eax
   void *v48; // rcx
-  volatile signed __int64 *v49; // rdi
+  _EX_RUNDOWN_REF *v49; // rdi
   __int64 v50; // rax
   _QWORD *v51; // rcx
   PVOID Pool2; // rax
@@ -130,7 +130,7 @@ __int64 __fastcall PspAllocateThread(
   __int64 v86; // [rsp+F8h] [rbp-100h]
   __int64 v87; // [rsp+100h] [rbp-F8h]
   __int64 v88; // [rsp+110h] [rbp-E8h] BYREF
-  __int64 (__fastcall *v89)(); // [rsp+118h] [rbp-E0h]
+  void *v89; // [rsp+118h] [rbp-E0h]
   __int64 v90; // [rsp+120h] [rbp-D8h]
   __int64 v91; // [rsp+128h] [rbp-D0h]
   __int128 v92; // [rsp+130h] [rbp-C8h]
@@ -304,7 +304,7 @@ LABEL_11:
   }
   LODWORD(v68) = (v24 + 7) & 0xFFFFFFF8;
   LODWORD(Size) = v68 + 16 + 16 * MaximumGroupCount;
-  v22 = ObCreateObjectEx(a3, PsThreadType, v23, a3, v58, Size, 0, Size, &Object, 0LL);
+  v22 = ObCreateObjectEx(a3, (POBJECT_TYPE)PsThreadType, v23, a3, v58, Size, 0, Size, &Object, 0LL);
   if ( v22 < 0 )
   {
 LABEL_93:
@@ -395,7 +395,7 @@ LABEL_93:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v28 + 170, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v28 + 170);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v28 + 170);
     }
     KeAbPostRelease((ULONG_PTR)(v28 + 1360));
     v28 = (char *)Object;
@@ -667,7 +667,7 @@ LABEL_97:
   }
   if ( *((_QWORD *)v28 + 154) )
   {
-    v49 = (volatile signed __int64 *)BugCheckParameter2;
+    v49 = (_EX_RUNDOWN_REF *)BugCheckParameter2;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v49);

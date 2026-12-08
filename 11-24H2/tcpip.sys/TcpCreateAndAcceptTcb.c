@@ -102,7 +102,7 @@ unsigned __int64 __fastcall TcpCreateAndAcceptTcb(
   __int64 v48; // r11
   __int16 v49; // dx
   int v50; // ecx
-  __int64 v51; // rax
+  __int16 *v51; // rax
   unsigned int v52; // edx
   unsigned int v53; // r13d
   __int64 v54; // rcx
@@ -144,7 +144,7 @@ unsigned __int64 __fastcall TcpCreateAndAcceptTcb(
   IN_ADDR *v90; // [rsp+90h] [rbp-70h]
   int v91; // [rsp+98h] [rbp-68h]
   IN_ADDR *v92; // [rsp+A0h] [rbp-60h]
-  __int64 v93; // [rsp+A8h] [rbp-58h]
+  __int16 *v93; // [rsp+A8h] [rbp-58h]
   __int64 v94; // [rsp+B0h] [rbp-50h]
   unsigned __int64 v95; // [rsp+B8h] [rbp-48h]
   unsigned int *v96; // [rsp+C0h] [rbp-40h]
@@ -162,7 +162,7 @@ unsigned __int64 __fastcall TcpCreateAndAcceptTcb(
   v94 = a8;
   v92 = (IN_ADDR *)a9;
   v95 = a11;
-  v93 = (__int64)a4;
+  v93 = a4;
   v85 = 0;
   v88 = LockArray_high;
   if ( a3 )
@@ -441,8 +441,8 @@ LABEL_61:
       PartitionFromKey = TcpGetPartitionFromKey(v42);
       RngGetBufferRngPool((__int64)(PartitionFromKey + 80), v45, (char *)(v19 + 444));
     }
-    v46 = v93;
-    v47 = __ROR2__(*(_WORD *)(v93 + 14), 8);
+    v46 = (__int64)v93;
+    v47 = __ROR2__(v93[7], 8);
     *(_DWORD *)(v19 + 160) = v47;
     *(_DWORD *)(v19 + 168) = v47;
     TcpValidateSynOptions(v46, v97);
@@ -458,7 +458,7 @@ LABEL_61:
     v50 = *(_DWORD *)(v19 + 808) ^ (*(_DWORD *)(v19 + 808) ^ (*(unsigned __int8 *)(a2 + 162) << 10)) & 0x400;
     v51 = v93;
     *(_DWORD *)(v19 + 808) = v50;
-    if ( (*(_BYTE *)(v51 + 13) & 0xC0) == 0xC0 )
+    if ( (*((_BYTE *)v51 + 13) & 0xC0) == 0xC0 )
     {
       v49 = 1024;
     }
@@ -563,7 +563,7 @@ LABEL_61:
   else
   {
     v86 = 0;
-    v69 = _byteswap_ulong(*(_DWORD *)(v93 + 4)) + 1;
+    v69 = _byteswap_ulong(*((_DWORD *)v93 + 1)) + 1;
     *(_DWORD *)(v19 + 528) = v69;
     *(_DWORD *)(v19 + 540) = v69;
     inserted = TcpInsertTcb(v19, &v86, v53);

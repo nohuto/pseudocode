@@ -27,7 +27,7 @@
  *     KeLeaveCriticalRegionThread
  */
 
-__int64 __fastcall ExQueryWnfStateData(__int64 a1, _DWORD *a2, void *a3, unsigned int *a4)
+__int64 ExQueryWnfStateData(__int64 a1, _DWORD *a2, void *a3, unsigned int *a4, ...)
 {
   struct _KTHREAD *CurrentThread; // rax
   __int64 v8; // rax

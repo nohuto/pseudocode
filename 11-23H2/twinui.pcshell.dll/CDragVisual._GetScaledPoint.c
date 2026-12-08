@@ -6,7 +6,7 @@
  *     __security_check_cookie
  */
 
-_DWORD *__fastcall CDragVisual::_GetScaledPoint(__int64 a1, _DWORD *a2, int a3)
+_DWORD *__fastcall CDragVisual::_GetScaledPoint(__int64 a1, tagPOINT *a2, int a3)
 {
   HWND v5; // rcx
   LONG v7; // esi
@@ -62,12 +62,12 @@ _DWORD *__fastcall CDragVisual::_GetScaledPoint(__int64 a1, _DWORD *a2, int a3)
   {
     v14 = MulDiv(*(_DWORD *)(a1 + 336) - v7, *(_DWORD *)(a1 + 284), *(_DWORD *)(a1 + 344));
   }
-  *a2 = v7 + v14;
+  a2->x = v7 + v14;
   if ( a3 != 1 )
   {
     v13 = MulDiv(*(_DWORD *)(a1 + 340) - v8, *(_DWORD *)(a1 + 284), *(_DWORD *)(a1 + 344));
   }
   result = a2;
-  a2[1] = v13 + v8;
+  a2->y = v13 + v8;
   return result;
 }

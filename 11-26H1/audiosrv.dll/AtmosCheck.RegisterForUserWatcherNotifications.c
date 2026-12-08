@@ -97,7 +97,7 @@ LABEL_7:
         goto LABEL_7;
       }
       v10 = lambda_e4b92a2b4b7e406d02fb32c196bd621b_::_lambda_e4b92a2b4b7e406d02fb32c196bd621b_(
-              (__int64 *)&hstringHeader,
+              &hstringHeader,
               &v16,
               (__int64)this);
       Microsoft::WRL::Callback_Microsoft::WRL::Implements_Microsoft::WRL::RuntimeClassFlags_2__Windows::Foundation::ITypedEventHandler_Windows::System::UserWatcher___Windows::System::UserChangedEventArgs____Microsoft::WRL::FtmBase___lambda_e4b92a2b4b7e406d02fb32c196bd621b___(

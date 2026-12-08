@@ -17,7 +17,7 @@ _QWORD *__fastcall PspMakeSessionVisible(__int64 a1)
   _QWORD *v6; // rax
 
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   *(_DWORD *)(a1 + 4) |= 1u;
   v3 = (_QWORD *)qword_140F0B398;
   if ( *(__int64 **)qword_140F0B398 != &PsActiveSessionHead )
@@ -54,6 +54,6 @@ _QWORD *__fastcall PspMakeSessionVisible(__int64 a1)
       v5 = v6;
     }
   }
-  RtlAvlInsertNodeEx(&PspSessionIdNodes, (unsigned __int64)v5, v4, (_QWORD *)(a1 + 96));
-  return PspUnlockProcessListExclusive((__int64)CurrentThread);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)&PspSessionIdNodes, (unsigned __int64)v5, v4, (_QWORD *)(a1 + 96));
+  return PspUnlockProcessListExclusive(CurrentThread);
 }

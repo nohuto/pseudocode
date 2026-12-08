@@ -31,12 +31,12 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStarted(
           (CSystemAudioDeviceSharedBase *)&this[-8].OwningThread,
           a2) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Bu,
         (__int64)&WPP_f9f744bd440f3e38c4fd26e2f9fecd86_Traceguids,
         a2,
@@ -49,11 +49,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStarted(
   EnterCriticalSection(this - 3);
   v5 = HIDWORD(this[1].DebugInfo) + 1;
   HIDWORD(this[1].DebugInfo) = v5;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, (__int64)&WPP_f9f744bd440f3e38c4fd26e2f9fecd86_Traceguids, v5);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_f9f744bd440f3e38c4fd26e2f9fecd86_Traceguids, v5);
   }
   if ( HIDWORD(this[1].DebugInfo) != 1
     || (v6 = CSystemAudioDeviceSharedBase::SetGraphState(

@@ -96,7 +96,7 @@ void __fastcall IppNotifyAddressChangeAtPassive(__int64 a1)
     *(_BYTE *)(v3 + 232) |= 8u;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
   }
-  ScopeId = IppGetScopeId((unsigned int *)v5, **(_QWORD **)(v3 + 16));
+  ScopeId = IppGetScopeId((_LIST_ENTRY *)v5, **(_QWORD **)(v3 + 16));
   v9 = *(_DWORD *)(v3 + 104);
   if ( v9 == 4 && !*(_DWORD *)(*(_QWORD *)(v3 + 8) + 40LL) )
   {

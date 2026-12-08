@@ -73,7 +73,7 @@ __int64 __fastcall DXGADAPTER::SubmitPresentHistoryTokenFromVm(
   struct _KTHREAD *v18; // r14
   int v19; // edx
   __int64 v20; // r14
-  __int64 v21; // r14
+  _QWORD *v21; // r14
   signed __int64 v22; // rax
   signed __int64 v23; // rtt
   __int64 v25; // rdx
@@ -205,7 +205,7 @@ __int64 __fastcall DXGADAPTER::SubmitPresentHistoryTokenFromVm(
           v20 = *((_QWORD *)v18 + 2 * v17);
           if ( v20 )
           {
-            v21 = *(_QWORD *)(v20 + 16);
+            v21 = *(_QWORD **)(v20 + 16);
             if ( v21 )
             {
               goto LABEL_11;
@@ -223,10 +223,10 @@ __int64 __fastcall DXGADAPTER::SubmitPresentHistoryTokenFromVm(
   }
   if ( v90 )
   {
-    v21 = *((_QWORD *)v90 + 2);
+    v21 = (_QWORD *)*((_QWORD *)v90 + 2);
 LABEL_11:
-    _m_prefetchw((const void *)(v21 + 64));
-    v22 = *(_QWORD *)(v21 + 64);
+    _m_prefetchw(v21 + 8);
+    v22 = v21[8];
     do
     {
       if ( !v22 )
@@ -234,17 +234,17 @@ LABEL_11:
         goto LABEL_14;
       }
       v23 = v22;
-      v22 = _InterlockedCompareExchange64((volatile signed __int64 *)(v21 + 64), v22 + 1, v22);
+      v22 = _InterlockedCompareExchange64(v21 + 8, v22 + 1, v22);
     }
     while ( v23 != v22 );
     DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v114);
     if ( (unsigned int)Feature_1212555576__private_IsEnabledDeviceUsageNoInline() )
     {
-      v25 = *(_QWORD *)(*(_QWORD *)(v21 + 16) + 16LL);
+      v25 = *(_QWORD *)(v21[2] + 16LL);
       if ( v25 != v14 )
       {
         WdLogSingleEntry2(2LL, v25, v14);
-        v26 = *(_QWORD *)(v21 + 16);
+        v26 = v21[2];
         WdLogGlobalForLineNumber = 3492;
         DxgkLogInternalTriageEvent(
           0LL,
@@ -309,7 +309,7 @@ LABEL_120:
       LODWORD(v28) = -1073741130;
       goto LABEL_119;
     }
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v118, v21, 2, v30, 0);
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v118, (__int64)v21, 2, v30, 0);
     LODWORD(v28) = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v118, 0LL);
     if ( (int)v28 < 0 )
     {
@@ -337,9 +337,9 @@ LABEL_119:
     v34 = *(_DWORD *)v33 & 0xFFFFFFDF;
     *((_DWORD *)v33 + 29) = -1;
     *(_DWORD *)v33 = v34 | a3 & 0x20 | 0x40000;
-    *((_QWORD *)v33 + 70) = *(_QWORD *)(*(_QWORD *)(v21 + 112) + 104LL) + 160LL;
+    *((_QWORD *)v33 + 70) = *(_QWORD *)(v21[14] + 104LL) + 160LL;
     v35 = a5;
-    *((_DWORD *)v33 + 142) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v21 + 112) + 104LL) + 392LL);
+    *((_DWORD *)v33 + 142) = *(_DWORD *)(*(_QWORD *)(v21[14] + 104LL) + 392LL);
     *((_QWORD *)v33 + 74) = a7;
     *((_QWORD *)v33 + 72) = a4;
     *((_QWORD *)v33 + 73) = a5;
@@ -488,9 +488,9 @@ LABEL_113:
             if ( (int)v28 >= 0 )
             {
 LABEL_121:
-              if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v21 + 64), 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+              if ( _InterlockedExchangeAdd64(v21 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
               {
-                ADAPTER_RENDER::DestroyDeviceNoLocks(*(ADAPTER_RENDER **)(v21 + 16), (struct DXGDEVICE *)v21);
+                ADAPTER_RENDER::DestroyDeviceNoLocks((ADAPTER_RENDER *)v21[2], (struct DXGDEVICE *)v21);
               }
               return (unsigned int)v28;
             }
@@ -528,7 +528,7 @@ LABEL_108:
               _InterlockedDecrement((volatile signed __int32 *)v78 + 4);
               ExReleasePushLockSharedEx((PULONG_PTR)v78, 0);
               KeLeaveCriticalRegion();
-              if ( !v81 || *((_QWORD *)v81 + 2) != v21 )
+              if ( !v81 || *((_QWORD **)v81 + 2) != v21 )
               {
                 LODWORD(v28) = -1073741811;
                 DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v111);

@@ -74,7 +74,7 @@ __int64 __fastcall CStorageLibraryUI::s_InitializePickerParams(struct IShellItem
           memset(string, 0, 24);
           v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                  (__int64)string,
-                 &_ImageBase,
+                 (HINSTANCE)&_ImageBase,
                  997LL,
                  v16);
           if ( v5 >= 0 )

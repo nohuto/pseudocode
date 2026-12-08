@@ -41,7 +41,7 @@ void __fastcall PpmHeteroHgsDetectContainmentPresence(struct _KAFFINITY_EX *a1, 
   unsigned int i; // ebx
   __int64 v23; // rcx
   unsigned int v24; // r13d
-  __int64 Prcb; // rax
+  struct _KPRCB *Prcb; // rax
   unsigned __int16 v26; // cx
   unsigned __int16 *v27; // r10
   unsigned __int16 v28; // r9
@@ -53,15 +53,15 @@ void __fastcall PpmHeteroHgsDetectContainmentPresence(struct _KAFFINITY_EX *a1, 
   unsigned int v34; // r15d
   unsigned __int16 v35; // cx
   __int64 v36; // r12
-  char *v37; // rbx
+  unsigned __int16 *v37; // rbx
   unsigned __int16 v38; // dx
   unsigned __int8 v39; // di
   unsigned __int8 v40; // dl
   unsigned __int8 v41; // cl
   char v42; // di
-  char *v43; // r8
-  char *v44; // rax
-  char *v45; // r9
+  struct _KAFFINITY_EX *v43; // r8
+  struct _KAFFINITY_EX *v44; // rax
+  struct _KAFFINITY_EX *v45; // r9
   unsigned __int16 v46; // dx
   unsigned __int64 v47; // rcx
   char v48; // bl
@@ -106,7 +106,7 @@ void __fastcall PpmHeteroHgsDetectContainmentPresence(struct _KAFFINITY_EX *a1, 
     CurrentPrcb = KeGetCurrentPrcb();
     *(_QWORD *)&v57.Count = 2097153LL;
     memset_0(&v57.8, 0, sizeof(v57.8));
-    KeGetTopologySiblingAffinityForProcessor((__int64)CurrentPrcb, 5, &v57.Count);
+    KeGetTopologySiblingAffinityForProcessor(CurrentPrcb, 5, &v57.Count);
     Count = v57.Count;
     p_PackageProcessorSet = &CurrentPrcb->PackageProcessorSet;
     if ( v57.Count >= CurrentPrcb->PackageProcessorSet.Count )
@@ -214,7 +214,7 @@ LABEL_33:
     }
     *(_QWORD *)&v59.Count = 2097153LL;
     memset_0(&v59.8, 0, sizeof(v59.8));
-    v20 = RtlSubtractAffinityEx(&CurrentPrcb->PackageProcessorSet, &v57, (__int64)&v59);
+    v20 = RtlSubtractAffinityEx(&CurrentPrcb->PackageProcessorSet, &v57, &v59);
     v4 = 0;
     if ( v20 )
     {
@@ -242,7 +242,7 @@ LABEL_33:
       {
         *(_QWORD *)&v58.Count = 2097153LL;
         memset_0(&v58.8, 0, sizeof(v58.8));
-        Prcb = KeGetPrcb(v51);
+        Prcb = (struct _KPRCB *)KeGetPrcb(v51);
         KeGetTopologySiblingAffinityForProcessor(Prcb, 5, &v58.Count);
         v26 = 0;
         v27 = (unsigned __int16 *)&Pool2[264 * v24];
@@ -303,7 +303,7 @@ LABEL_51:
 LABEL_52:
           RtlpCopyAffinityEx(v30, Size, &v58);
         }
-        RtlSubtractAffinityEx(&v59, &v58, (__int64)&v59);
+        RtlSubtractAffinityEx(&v59, &v58, &v59);
       }
       while ( !(unsigned int)KeEnumerateNextProcessor(&v51, (unsigned __int16 **)&v53) );
       if ( !v24 || PpmHeteroWpsContainmentEnumOverride )
@@ -314,11 +314,11 @@ LABEL_71:
         {
           v35 = 0;
           v36 = 264LL * v34;
-          v37 = &Pool2[v36];
+          v37 = (unsigned __int16 *)&Pool2[v36];
           v38 = *(_WORD *)&Pool2[v36];
           if ( v38 )
           {
-            while ( !*(_QWORD *)&v37[8 * v35 + 8] )
+            while ( !*(_QWORD *)&v37[4 * v35 + 4] )
             {
               if ( ++v35 >= v38 )
               {
@@ -351,30 +351,30 @@ LABEL_71:
             v4 = 0;
             if ( v52 )
             {
-              if ( v56->Count >= *(_WORD *)v37 )
+              if ( v56->Count >= *v37 )
               {
-                v43 = (char *)v56;
-                v44 = &Pool2[v36];
-                v45 = (char *)v56;
+                v43 = v56;
+                v44 = (struct _KAFFINITY_EX *)&Pool2[v36];
+                v45 = v56;
               }
               else
               {
-                v43 = &Pool2[v36];
-                v44 = (char *)v56;
-                v45 = &Pool2[v36];
+                v43 = (struct _KAFFINITY_EX *)&Pool2[v36];
+                v44 = v56;
+                v45 = (struct _KAFFINITY_EX *)&Pool2[v36];
               }
               v46 = 0;
               v42 = 1;
-              if ( *(_WORD *)v44 )
+              if ( v44->Count )
               {
                 while ( 1 )
                 {
                   v47 = v56->Bitmap[v46];
-                  if ( (v47 & *(_QWORD *)&v37[8 * v46 + 8]) != v47 )
+                  if ( (v47 & *(_QWORD *)&v37[4 * v46 + 4]) != v47 )
                   {
                     break;
                   }
-                  if ( ++v46 >= *(_WORD *)v44 )
+                  if ( ++v46 >= v44->Count )
                   {
                     goto LABEL_94;
                   }
@@ -383,9 +383,9 @@ LABEL_71:
               else
               {
 LABEL_94:
-                if ( v43 != v37 )
+                if ( v43 != (struct _KAFFINITY_EX *)v37 )
                 {
-                  while ( v46 < *(_WORD *)v45 )
+                  while ( v46 < v45->Count )
                   {
                     if ( v56->Bitmap[v46] )
                     {

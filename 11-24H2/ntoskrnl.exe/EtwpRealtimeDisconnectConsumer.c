@@ -31,7 +31,10 @@ __int64 __fastcall EtwpRealtimeDisconnectConsumer(__int64 a1)
   }
   else
   {
-    v4 = EtwpAcquireLoggerContextByLoggerId(*(_QWORD *)(a1 + 152), *(unsigned __int16 *)(a1 + 88), 1);
+    v4 = EtwpAcquireLoggerContextByLoggerId(
+           *(struct _ETW_SILODRIVERSTATE **)(a1 + 152),
+           *(unsigned __int16 *)(a1 + 88),
+           1);
     v5 = (__int64)v4;
     if ( v4 )
     {

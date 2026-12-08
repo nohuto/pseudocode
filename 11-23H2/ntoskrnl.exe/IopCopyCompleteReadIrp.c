@@ -78,7 +78,7 @@ char __fastcall IopCopyCompleteReadIrp(__int64 *a1, ULONG_PTR a2, int a3)
     IopUnlockAndFreeMdl(v7);
     *(_QWORD *)(v3 + 8) = 0LL;
   }
-  IopProcessBufferedIoCompletion(v3);
+  IopProcessBufferedIoCompletion((PIRP)v3);
   if ( v10 )
   {
     v12 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v10 + 1496));
@@ -114,7 +114,7 @@ char __fastcall IopCopyCompleteReadIrp(__int64 *a1, ULONG_PTR a2, int a3)
     {
       KeInitializeApc(
         v3 + 120,
-        v10,
+        (struct _KTHREAD *)v10,
         *(char *)(v3 + 70),
         (__int64)IopCopyCompleteReadRequest,
         (__int64)IopCopyAbortCopyReadRequest,
@@ -184,7 +184,7 @@ LABEL_28:
   {
     KeInitializeApc(
       v3 + 120,
-      v10,
+      (struct _KTHREAD *)v10,
       *(char *)(v3 + 70),
       (__int64)IopCopyCompleteReadRequest,
       (__int64)IopCopyAbortCopyReadRequest,

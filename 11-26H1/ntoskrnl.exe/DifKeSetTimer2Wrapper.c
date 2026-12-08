@@ -61,7 +61,7 @@ char __fastcall DifKeSetTimer2Wrapper(__int64 a1, __int64 a2, __int64 a3, __int6
       }
     }
   }
-  BYTE8(v17) = KeSetTimer2(a1, a2, a3, a4, v15, v16, v17);
+  BYTE8(v17) = KeSetTimer2(a1, a2, a3, (PEXT_SET_PARAMETERS)a4, v15, v16, v17);
   if ( v8 )
   {
     if ( !VfDifRunningWithoutReboot && (v12 = 0, (VfOptionFlags & 0x800) == 0)

@@ -36,7 +36,7 @@ char __fastcall ObCheckObjectAccess(
   unsigned int v13; // edx
   unsigned __int64 Pool2; // rbx
   char v15; // r12
-  int v16; // edi
+  NTSTATUS v16; // edi
   GENERIC_MAPPING *v17; // r14
   struct _KTHREAD *CurrentThread; // rax
   struct _KTHREAD *v19; // rax
@@ -50,7 +50,7 @@ char __fastcall ObCheckObjectAccess(
   signed __int64 v27; // rax
   signed __int64 v28; // rtt
   __int64 (__fastcall *v30)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char); // rax
-  int SetSecurityObject; // eax
+  NTSTATUS SetSecurityObject; // eax
   unsigned int v32; // r12d
   int v33; // ecx
   int v34; // eax
@@ -124,7 +124,7 @@ char __fastcall ObCheckObjectAccess(
                               &NumberOfBytes);
       }
       v16 = SetSecurityObject;
-      if ( SetSecurityObject != -1073741789 )
+      if ( SetSecurityObject != STATUS_BUFFER_TOO_SMALL )
       {
         goto LABEL_35;
       }

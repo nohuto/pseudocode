@@ -18,15 +18,15 @@ __int64 __fastcall HalSendNMI(__int64 a1)
   __int16 v2; // r13
   unsigned __int8 v3; // bp
   int v4; // r12d
-  __int64 v5; // rbx
+  unsigned __int64 v5; // rbx
   unsigned int *v6; // rdi
   __int64 result; // rax
-  unsigned __int64 v8; // rsi
+  unsigned __int64 Mask; // rsi
   int v9; // r14d
   bool v10; // zf
-  __int64 (__fastcall *v11)(_QWORD, __int64 *, __int128 *, _QWORD, __int64 *); // rax
-  __int64 (__fastcall *v12)(_QWORD, _DWORD *, __int128 *, _QWORD, __int64 *); // rax
-  __int64 (__fastcall *v13)(_QWORD, _DWORD *, __int128 *, _QWORD, __int128 *); // rax
+  __int64 (__fastcall *v11)(_QWORD, __int64 *, __int128 *, _QWORD, unsigned __int64 *); // rax
+  __int64 (__fastcall *v12)(_QWORD, _DWORD *, __int128 *, _QWORD, unsigned __int64 *); // rax
+  __int64 (__fastcall *v13)(_QWORD, _DWORD *, __int128 *, _QWORD, _GROUP_AFFINITY *); // rax
   _PROCESSOR_NUMBER ProcNumber; // [rsp+30h] [rbp-1C8h] BYREF
   __int64 v15; // [rsp+38h] [rbp-1C0h] BYREF
   __int128 v16; // [rsp+40h] [rbp-1B8h] BYREF
@@ -35,9 +35,9 @@ __int64 __fastcall HalSendNMI(__int64 a1)
   _DWORD v19[2]; // [rsp+60h] [rbp-198h] BYREF
   __int128 v20; // [rsp+68h] [rbp-190h] BYREF
   __int64 v21; // [rsp+78h] [rbp-180h]
-  __int64 v22; // [rsp+80h] [rbp-178h] BYREF
-  __int64 v23; // [rsp+88h] [rbp-170h] BYREF
-  __int128 v24; // [rsp+90h] [rbp-168h] BYREF
+  unsigned __int64 v22; // [rsp+80h] [rbp-178h] BYREF
+  unsigned __int64 v23; // [rsp+88h] [rbp-170h] BYREF
+  _GROUP_AFFINITY v24; // [rsp+90h] [rbp-168h] BYREF
   _QWORD v25[34]; // [rsp+A0h] [rbp-158h] BYREF
   int v26; // [rsp+1F0h] [rbp-8h]
 
@@ -62,14 +62,14 @@ __int64 __fastcall HalSendNMI(__int64 a1)
     ProcNumber = 0;
     while ( (unsigned __int64)v6 < HalpInterruptClusterDataEnd )
     {
-      if ( (unsigned int)KeAndGroupAffinityEx((_WORD *)a1, (__int64)(v6 + 2), (char *)&v24) )
+      if ( (unsigned int)KeAndGroupAffinityEx((_WORD *)a1, (_GROUP_AFFINITY *)(v6 + 2), &v24) )
       {
-        v8 = v24;
+        Mask = v24.Mask;
         v9 = 0;
         LODWORD(v16) = 6;
-        v10 = (_QWORD)v24 == 0LL;
+        v10 = v24.Mask == 0;
         *((_QWORD *)&v16 + 1) = *v6;
-        ProcNumber.Group = WORD4(v24);
+        ProcNumber.Group = v24.Group;
         while ( 1 )
         {
           ProcNumber.Number = v3;
@@ -77,18 +77,19 @@ __int64 __fastcall HalSendNMI(__int64 a1)
           {
             break;
           }
-          if ( (v8 & 1) != 0 )
+          if ( (Mask & 1) != 0 )
           {
             v9 |= *(_DWORD *)(HalpInterruptTargets + 24LL * KeGetProcessorIndexFromNumber(&ProcNumber) + 12);
             HIDWORD(v16) = v9;
           }
           ++v3;
-          v8 >>= 1;
-          v10 = v8 == 0;
+          Mask >>= 1;
+          v10 = Mask == 0;
         }
         v22 = v5;
         v15 = *(_QWORD *)(HalpInterruptIpiLines + 16);
-        v11 = *(__int64 (__fastcall **)(_QWORD, __int64 *, __int128 *, _QWORD, __int64 *))(HalpInterruptController + 120);
+        v11 = *(__int64 (__fastcall **)(_QWORD, __int64 *, __int128 *, _QWORD, unsigned __int64 *))(HalpInterruptController
+                                                                                                  + 120);
         _disable();
         result = v11(*(_QWORD *)(HalpInterruptController + 16), &v15, &v16, 0LL, &v22);
         if ( (v2 & 0x200) != 0 )
@@ -127,7 +128,8 @@ __int64 __fastcall HalSendNMI(__int64 a1)
   v23 = v5;
   v18[1] = *(_DWORD *)(HalpInterruptIpiLines + 20);
   v18[0] = *(_DWORD *)(HalpInterruptIpiLines + 16);
-  v12 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, _QWORD, __int64 *))(HalpInterruptController + 120);
+  v12 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, _QWORD, unsigned __int64 *))(HalpInterruptController
+                                                                                           + 120);
   _disable();
   result = v12(*(_QWORD *)(HalpInterruptController + 16), v18, &v16, 0LL, &v23);
   if ( (v2 & 0x200) != 0 )
@@ -149,11 +151,12 @@ LABEL_4:
         break;
       }
       LODWORD(v16) = 4;
-      *(_QWORD *)&v24 = v5;
+      v24.Mask = v5;
       DWORD2(v16) = *(_DWORD *)(HalpInterruptTargets + 24LL * *(unsigned int *)&ProcNumber + 8);
       v19[1] = *(_DWORD *)(HalpInterruptIpiLines + 20);
       v19[0] = *(_DWORD *)(HalpInterruptIpiLines + 16);
-      v13 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, _QWORD, __int128 *))(HalpInterruptController + 120);
+      v13 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, _QWORD, _GROUP_AFFINITY *))(HalpInterruptController
+                                                                                              + 120);
       _disable();
       result = v13(*(_QWORD *)(HalpInterruptController + 16), v19, &v16, 0LL, &v24);
       if ( (v2 & 0x200) != 0 )

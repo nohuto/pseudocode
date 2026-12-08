@@ -36,7 +36,7 @@ __int64 __fastcall ElementDragData::StartDrag(__int64 a1, int a2, __int64 *a3)
   __int64 v16; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v17; // [rsp+48h] [rbp-B8h] BYREF
   __m128i v18; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v19[2]; // [rsp+60h] [rbp-A0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v19; // [rsp+60h] [rbp-A0h] BYREF
   volatile signed __int32 *v20[42]; // [rsp+70h] [rbp-90h] BYREF
   volatile signed __int32 *v21[42]; // [rsp+1C0h] [rbp+C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+358h] [rbp+258h]
@@ -48,7 +48,7 @@ __int64 __fastcall ElementDragData::StartDrag(__int64 a1, int a2, __int64 *a3)
   MultitaskingViewTelemetry::DragSwitchItem::StartActivity((MultitaskingViewTelemetry::DragSwitchItem *)v20);
   v16 = *(_QWORD *)(a1 + 16);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v16);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v19, &v16, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v19, &v16, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
   *(_DWORD *)(a1 + 88) = a2;
   *(_OWORD *)(a1 + 92) = *(_OWORD *)a3;
@@ -127,7 +127,7 @@ __int64 __fastcall ElementDragData::StartDrag(__int64 a1, int a2, __int64 *a3)
       (const char *)(unsigned int)DragSourceLocation);
   }
 LABEL_9:
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v19);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v19);
   MultitaskingViewTelemetry::DragSwitchItem::~DragSwitchItem(v20);
   return v7;
 }

@@ -8,35 +8,34 @@
  *     <none>
  */
 
-unsigned __int64 __fastcall RtlpPopulateContext(__int64 a1, unsigned __int64 **a2, unsigned __int64 a3)
+unsigned __int64 __fastcall RtlpPopulateContext(PRTL_DYNAMIC_HASH_TABLE a1, unsigned __int64 **a2, unsigned __int64 a3)
 {
   unsigned int v5; // ecx
   unsigned __int64 result; // rax
   unsigned int v7; // r8d
-  __int64 v8; // r11
+  _QWORD *Directory; // r11
   unsigned __int64 *v9; // rcx
   unsigned __int64 *v10; // r10
   unsigned __int64 *v11; // r8
   unsigned int v12; // ecx
 
-  v5 = (69069 * ((unsigned int)a3 >> *(_DWORD *)(a1 + 4)) + 1) & 0xFFFF0000 | ((1103515245
-                                                                              * ((unsigned int)a3 >> *(_DWORD *)(a1 + 4))
-                                                                              + 12345) >> 16);
-  result = *(unsigned int *)(a1 + 16);
-  v7 = v5 & *(_DWORD *)(a1 + 16);
-  if ( v7 < *(_DWORD *)(a1 + 12) )
+  v5 = (69069 * ((unsigned int)a3 >> a1->Shift) + 1) & 0xFFFF0000 | ((1103515245 * ((unsigned int)a3 >> a1->Shift)
+                                                                    + 12345) >> 16);
+  result = a1->DivisorMask;
+  v7 = v5 & a1->DivisorMask;
+  if ( v7 < a1->Pivot )
   {
     v7 = v5 & ((2 * result) | 1);
   }
-  v8 = *(_QWORD *)(a1 + 32);
-  if ( *(_DWORD *)(a1 + 8) > 0x80u )
+  Directory = a1->Directory;
+  if ( a1->TableSize > 0x80 )
   {
     _BitScanReverse(&v12, v7 + 128);
     v7 = (v7 + 128) ^ (1 << v12);
     result = v12 - 7;
-    v8 = *(_QWORD *)(v8 + 8 * result);
+    Directory = (_QWORD *)Directory[result];
   }
-  v9 = (unsigned __int64 *)(v8 + 16LL * v7);
+  v9 = &Directory[2 * v7];
   v10 = v9;
   v11 = (unsigned __int64 *)*v9;
   if ( (unsigned __int64 *)*v9 != v9 )

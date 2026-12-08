@@ -42,11 +42,11 @@
  *     DxgkReleaseAdapterCoreSync
  */
 
-__int64 __fastcall DpiReleaseCoreSyncAccessSafe(__int64 a1, char a2, __int64 a3)
+__int64 __fastcall DpiReleaseCoreSyncAccessSafe(PDEVICE_OBJECT a1, char a2, __int64 a3)
 {
   __int64 v4; // rbx
 
-  v4 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 64) + 32LL) + 64LL);
+  v4 = *(_QWORD *)(*((_QWORD *)a1->DeviceExtension + 4) + 64LL);
   if ( *(_BYTE *)(v4 + 482) )
   {
     DpiEnableD3Requests(*(_QWORD *)(v4 + 24));

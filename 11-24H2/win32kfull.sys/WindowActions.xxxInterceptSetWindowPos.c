@@ -27,7 +27,7 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
   __int64 v8; // r14
   int v9; // r12d
   __int64 v10; // rax
-  struct tagWND *v11; // r13
+  __int64 v11; // r13
   char v12; // di
   __int64 v13; // rbx
   __int64 UserSessionState; // rax
@@ -72,16 +72,15 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
   int v53; // [rsp+58h] [rbp-59h]
   int v54; // [rsp+5Ch] [rbp-55h]
   ULONG_PTR BugCheckParameter3[3]; // [rsp+60h] [rbp-51h] BYREF
-  int v56; // [rsp+78h] [rbp-39h] BYREF
-  int v57; // [rsp+7Ch] [rbp-35h]
-  int v58; // [rsp+80h] [rbp-31h]
-  int v59; // [rsp+84h] [rbp-2Dh]
-  int v60; // [rsp+88h] [rbp-29h]
-  int v61; // [rsp+8Ch] [rbp-25h]
-  int v62; // [rsp+90h] [rbp-21h]
-  __int64 v63; // [rsp+98h] [rbp-19h]
-  int v64; // [rsp+C8h] [rbp+17h]
-  int v65; // [rsp+CCh] [rbp+1Bh]
+  ULONG_PTR v56; // [rsp+78h] [rbp-39h] BYREF
+  int v57; // [rsp+80h] [rbp-31h]
+  int v58; // [rsp+84h] [rbp-2Dh]
+  int v59; // [rsp+88h] [rbp-29h]
+  int v60; // [rsp+8Ch] [rbp-25h]
+  int v61; // [rsp+90h] [rbp-21h]
+  __int64 v62; // [rsp+98h] [rbp-19h]
+  int v63; // [rsp+C8h] [rbp+17h]
+  int v64; // [rsp+CCh] [rbp+1Bh]
 
   v2 = 0;
   v4 = 0;
@@ -104,7 +103,7 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
     {
       LOBYTE(v5) = 1;
       v10 = HMValidateHandleNoSecure(*(_QWORD *)v8, v5);
-      v11 = (struct tagWND *)v10;
+      v11 = v10;
       if ( v10 && (*(_DWORD *)(v8 + 32) & 0x1000000) == 0 && (*(_DWORD *)(v10 + 384) & 0x10) != 0 )
       {
         *(_QWORD *)v8 = 0LL;
@@ -142,7 +141,7 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
         }
         else
         {
-          v56 = 16;
+          LODWORD(v56) = 16;
           v15 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -179,8 +178,8 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
         if ( (v19 & 4) == 0 )
         {
           v20 = *(_QWORD *)(v8 + 8);
-          v56 |= 8u;
-          v63 = v20;
+          LODWORD(v56) = v56 | 8;
+          v62 = v20;
           v15 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -205,20 +204,20 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
               4u,
               0x27u,
               (GUID *)&WPP_43b2a778fcf035e22d3079f1bd7bfa84_Traceguids,
-              v63);
+              v62);
           }
           v19 = *(_DWORD *)(v8 + 32);
           if ( (v19 & 0x200) != 0 )
           {
-            v57 |= 0x10u;
+            HIDWORD(v56) |= 0x10u;
           }
         }
         if ( (v19 & 2) == 0 )
         {
           v24 = *(_DWORD *)(v8 + 16);
-          v56 |= 2u;
-          v59 = v24;
-          v60 = *(_DWORD *)(v8 + 20);
+          LODWORD(v56) = v56 | 2;
+          v58 = v24;
+          v59 = *(_DWORD *)(v8 + 20);
           v15 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -234,8 +233,8 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
           if ( v25 || v26 )
           {
             v27 = W32GetUserSessionState(WPP_GLOBAL_Control);
-            LODWORD(v52) = v60;
-            LODWORD(v51) = v59;
+            LODWORD(v52) = v59;
+            LODWORD(v51) = v58;
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
               v25,
@@ -252,9 +251,9 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
         if ( (*(_DWORD *)(v8 + 32) & 1) == 0 )
         {
           v28 = *(_DWORD *)(v8 + 24);
-          v56 |= 4u;
-          v61 = v28;
-          v62 = *(_DWORD *)(v8 + 28);
+          LODWORD(v56) = v56 | 4;
+          v60 = v28;
+          v61 = *(_DWORD *)(v8 + 28);
           v15 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -270,8 +269,8 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
           if ( v29 || v30 )
           {
             v31 = W32GetUserSessionState(WPP_GLOBAL_Control);
-            LODWORD(v52) = v62;
-            LODWORD(v51) = v61;
+            LODWORD(v52) = v61;
+            LODWORD(v51) = v60;
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
               v29,
@@ -286,11 +285,11 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
           }
         }
         v32 = *(_DWORD *)(v8 + 32);
-        LOBYTE(v5) = *(_BYTE *)(*((_QWORD *)v11 + 5) + 31LL) & 0x10;
+        LOBYTE(v5) = *(_BYTE *)(*(_QWORD *)(v11 + 40) + 31LL) & 0x10;
         if ( (_BYTE)v5 == 0 && (v32 & 0x40) != 0 )
         {
-          v56 |= 1u;
-          v58 = 1;
+          LODWORD(v56) = v56 | 1;
+          v57 = 1;
           v15 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -322,8 +321,8 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
           LOBYTE(v15) = (_BYTE)v5 != 0;
           if ( (_BYTE)v5 != 0 && (v32 & 0x80u) != 0 )
           {
-            v56 |= 1u;
-            v58 = 0;
+            LODWORD(v56) = v56 | 1;
+            v57 = 0;
             v15 = WPP_GLOBAL_Control;
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -354,10 +353,10 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
         if ( (*(_DWORD *)(v8 + 156) & 0x200) != 0 )
         {
           v39 = ValidateHmonitor(*(_QWORD *)(v8 + 128), v5);
-          v57 |= 0x400u;
+          HIDWORD(v56) |= 0x400u;
           v5 = *(unsigned int *)(*(_QWORD *)(v39 + 40) + 44LL);
-          v64 = *(_DWORD *)(*(_QWORD *)(v39 + 40) + 44LL);
-          v65 = *(_DWORD *)(*(_QWORD *)(v39 + 40) + 48LL);
+          v63 = *(_DWORD *)(*(_QWORD *)(v39 + 40) + 44LL);
+          v64 = *(_DWORD *)(*(_QWORD *)(v39 + 40) + 48LL);
           v15 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -373,8 +372,8 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
           if ( v40 || v41 )
           {
             v42 = W32GetUserSessionState(WPP_GLOBAL_Control);
-            LODWORD(v52) = v65;
-            LODWORD(v51) = v64;
+            LODWORD(v52) = v64;
+            LODWORD(v51) = v63;
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
               v40,
@@ -388,11 +387,11 @@ void __fastcall WindowActions::xxxInterceptSetWindowPos(WindowActions *this, str
               v52);
           }
         }
-        if ( v56 )
+        if ( (_DWORD)v56 )
         {
           v49 = PtiCurrent((__int64)v15, v5);
-          Win32HM_LockIntoThread<0>((__int64)v49, (__int64)v11, BugCheckParameter3);
-          xxxSendTransformableMessageTimeout(v11, 0x346u, 0, 0, 0LL, 1, 1);
+          Win32HM_LockIntoThread<0>((__int64)v49, v11, BugCheckParameter3);
+          xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)v11, 838LL, 0LL, &v56, 0, 0, 0LL, 1u, 1);
           Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v50);
         }
         else

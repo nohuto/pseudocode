@@ -15,10 +15,10 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
   int v7; // edx
   int v8; // edx
   CCommonParentUndoUnit *v9; // rcx
-  __int64 *v10; // r14
+  IUnknown *v10; // r14
   __int64 v11; // rcx
-  int (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // rcx
-  BOOL v13; // ebx
+  struct IUnknownVtbl *lpVtbl; // rcx
+  _BOOL8 v13; // rbx
   __int64 v15; // [rsp+20h] [rbp-38h] BYREF
   int v16; // [rsp+28h] [rbp-30h] BYREF
 
@@ -43,7 +43,7 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
       }
       return (unsigned int)CCommonParentUndoUnit::Close(v9, a2, a3);
     }
-    v10 = (__int64 *)((char *)this + 216);
+    v10 = (IUnknown *)((char *)this + 216);
     v11 = *((_QWORD *)this + 27);
     if ( v11 )
     {
@@ -54,10 +54,13 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
         {
           goto LABEL_12;
         }
-        v12 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*v10;
+        lpVtbl = v10->lpVtbl;
         v15 = 0LL;
-        v13 = 1;
-        if ( (**v12)(v12, &GUID_df7b49a5_e292_4b38_b6df_bb4b621e7282, &v15) < 0 )
+        LODWORD(v13) = 1;
+        if ( (*(int (__fastcall **)(struct IUnknownVtbl *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+               lpVtbl,
+               &GUID_df7b49a5_e292_4b38_b6df_bb4b621e7282,
+               &v15) < 0 )
         {
           goto LABEL_17;
         }
@@ -70,9 +73,9 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
         if ( v13 )
         {
 LABEL_17:
-          v3 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 25) + 120LL))(
+          v3 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknownVtbl *, __int64))(**((_QWORD **)this + 25) + 120LL))(
                  *((_QWORD *)this + 25),
-                 *v10,
+                 v10->lpVtbl,
                  1LL);
         }
         else

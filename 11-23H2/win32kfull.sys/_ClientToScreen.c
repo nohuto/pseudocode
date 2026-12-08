@@ -8,7 +8,7 @@
  *     <none>
  */
 
-__int64 __fastcall ClientToScreen(__int64 a1, _DWORD *a2)
+__int64 __fastcall ClientToScreen(__int64 a1, struct tagPOINT *a2)
 {
   __int64 v2; // r8
   __int64 result; // rax
@@ -19,14 +19,14 @@ __int64 __fastcall ClientToScreen(__int64 a1, _DWORD *a2)
   {
     if ( (*(_BYTE *)(v2 + 26) & 0x40) != 0 )
     {
-      *a2 = *(_DWORD *)(v2 + 112) - *a2;
+      a2->x = *(_DWORD *)(v2 + 112) - a2->x;
     }
     else
     {
-      *a2 += *(_DWORD *)(v2 + 104);
+      a2->x += *(_DWORD *)(v2 + 104);
     }
     result = *(_QWORD *)(a1 + 40);
-    a2[1] += *(_DWORD *)(result + 108);
+    a2->y += *(_DWORD *)(result + 108);
   }
   return result;
 }

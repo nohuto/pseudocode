@@ -17,7 +17,7 @@ __int64 __fastcall NtfsScrubDsmAction(
         _QWORD *a6,
         _DWORD *a7)
 {
-  unsigned int Status; // ebx
+  NTSTATUS Status; // ebx
   _IRP *MasterIrp; // r12
   __m128i v12; // xmm1
   _QWORD *v13; // r15
@@ -39,11 +39,11 @@ __int64 __fastcall NtfsScrubDsmAction(
   __int64 v29; // r9
   unsigned __int64 v30; // rax
   __m128i v32; // [rsp+58h] [rbp-50h]
-  __int64 v33; // [rsp+C0h] [rbp+18h]
-  unsigned int v34; // [rsp+C8h] [rbp+20h] BYREF
+  unsigned __int64 v33; // [rsp+C0h] [rbp+18h]
+  NTSTATUS v34; // [rsp+C8h] [rbp+20h] BYREF
 
   v33 = a3;
-  Status = -1073741811;
+  Status = STATUS_INVALID_PARAMETER;
   v34 = 0;
   MasterIrp = 0LL;
   v12 = *a5;
@@ -69,7 +69,7 @@ __int64 __fastcall NtfsScrubDsmAction(
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
     CurrentStackLocation[-1].MajorFunction = 14;
     v17 = a2->Tail.Overlay.CurrentStackLocation;
-    v17[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v17[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v17[-1].Context = (PVOID)a4;
     v17[-1].Control = 0;
     v17[-1].Control = 64;
@@ -88,7 +88,7 @@ __int64 __fastcall NtfsScrubDsmAction(
             *(_QWORD *)(a1 + 104),
             a3,
             0LL,
-            (NTSTATUS *)&v34);
+            &v34);
     Status = v18;
     if ( v18 < 0 )
     {
@@ -103,7 +103,7 @@ __int64 __fastcall NtfsScrubDsmAction(
       goto LABEL_7;
     }
     Status = v34;
-    if ( v34 == 259 )
+    if ( v34 == STATUS_PENDING )
     {
       KeWaitForSingleObject((PVOID)a4, Executive, 0, 0, 0LL);
       Status = a2->IoStatus.Status;
@@ -113,7 +113,7 @@ __int64 __fastcall NtfsScrubDsmAction(
     {
       KeClearEvent((PRKEVENT)a4);
     }
-    if ( (Status & 0x80000000) != 0 )
+    if ( Status < 0 )
     {
       if ( (*(_DWORD *)(a1 + 16) & 0x100000) != 0
         || (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20000000) == 0 )
@@ -133,7 +133,7 @@ LABEL_7:
     }
     if ( Information < 0x24 )
     {
-      Status = -1073740759;
+      Status = STATUS_NOT_CAPABLE;
       if ( NtfsStatusDebugFlags )
       {
         v23 = 1216274;
@@ -146,7 +146,7 @@ LABEL_45:
     v24 = a2->AssociatedIrp.MasterIrp;
     if ( *(_DWORD *)&v24->Type != 36 )
     {
-      Status = -1073740759;
+      Status = STATUS_NOT_CAPABLE;
       if ( !NtfsStatusDebugFlags )
       {
         goto LABEL_45;
@@ -156,7 +156,7 @@ LABEL_45:
     }
     if ( *(_DWORD *)(&v24->Size + 1) != -2147483641 )
     {
-      Status = -1073740759;
+      Status = STATUS_NOT_CAPABLE;
       if ( !NtfsStatusDebugFlags )
       {
         goto LABEL_45;
@@ -167,7 +167,7 @@ LABEL_45:
     SystemBuffer_high = HIDWORD(v24->AssociatedIrp.SystemBuffer);
     if ( (int)SystemBuffer_high + LODWORD(v24->ThreadListEntry.Flink) > Information )
     {
-      Status = -1073740759;
+      Status = STATUS_NOT_CAPABLE;
       if ( !NtfsStatusDebugFlags )
       {
         goto LABEL_45;
@@ -230,16 +230,16 @@ LABEL_20:
   }
   if ( NtfsStatusDebugFlags
     && Status
-    && Status != 294
-    && Status - 298 > 1
-    && Status < 0xFFFFFFED
-    && Status != -1073741802
-    && Status + 2147483643 > 1
-    && Status != -1073741807
-    && Status != 259
-    && Status != -1073741608 )
+    && Status != STATUS_FSFILTER_OP_COMPLETED_SUCCESSFULLY
+    && (unsigned int)(Status - 298) > 1
+    && (unsigned int)Status < 0xFFFFFFED
+    && Status != STATUS_MORE_PROCESSING_REQUIRED
+    && (unsigned int)(Status + 2147483643) > 1
+    && Status != STATUS_END_OF_FILE
+    && Status != STATUS_PENDING
+    && Status != STATUS_CANT_WAIT )
   {
     NtfsStatusTraceAndDebugInternal(0LL, Status, 0x128FB4u);
   }
-  return Status;
+  return (unsigned int)Status;
 }

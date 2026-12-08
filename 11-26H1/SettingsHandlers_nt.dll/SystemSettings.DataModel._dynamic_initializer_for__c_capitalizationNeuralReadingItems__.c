@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_capitalizationNeuralReadingItems__()
 {
   std::wstring::wstring(
-    (__int64)&unk_1803A4C50,
+    (__int64)byte_1803A4C50,
     (__int64)L"SystemSettings_Accessibility_Narrator_CapitalizationReading_Disabled");
   dword_1803A4C70 = 0;
   byte_1803A4C74 = 1;
@@ -20,5 +20,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_capitalizationNeuralR
     (__int64)L"SystemSettings_Accessibility_Narrator_CapitalizationReading_SayCap");
   dword_1803A4C98 = 2;
   byte_1803A4C9C = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_capitalizationNeuralReadingItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_capitalizationNeuralReadingItems__);
 }

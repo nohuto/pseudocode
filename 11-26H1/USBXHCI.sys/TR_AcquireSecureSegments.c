@@ -19,16 +19,16 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   __int64 v6; // rax
   unsigned int v7; // ebx
   __int64 v8; // r12
-  _QWORD *v9; // rax
-  _QWORD *v10; // rcx
+  __int64 *v9; // rax
+  __int64 *v10; // rcx
   int *Pool2; // rdi
   int v12; // ebx
   __int64 v13; // rdx
   __int64 v14; // rax
-  int v15; // edx
+  unsigned int v15; // edx
   unsigned int v16; // ecx
   unsigned int v17; // eax
-  unsigned int v18; // ebx
+  int v18; // ebx
   __int64 v19; // rcx
   __int64 v20; // rax
   _QWORD *v21; // rdx
@@ -37,12 +37,12 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   __int64 v24; // r8
   __int64 v25; // rcx
   _QWORD *v27; // [rsp+30h] [rbp-50h] BYREF
-  _QWORD **v28; // [rsp+38h] [rbp-48h]
-  __int128 v29; // [rsp+40h] [rbp-40h] BYREF
+  __int64 *v28; // [rsp+38h] [rbp-48h]
+  GUID v29; // [rsp+40h] [rbp-40h] BYREF
   __int128 v30; // [rsp+50h] [rbp-30h]
   __int128 v31; // [rsp+60h] [rbp-20h]
 
-  v28 = &v27;
+  v28 = (__int64 *)&v27;
   v27 = &v27;
   v6 = *(_QWORD *)(a1 + 40);
   v7 = 0;
@@ -52,7 +52,7 @@ __int64 __fastcall TR_AcquireSecureSegments(__int64 a1, unsigned int a2, __int64
   v8 = *(_QWORD *)(v6 + 120);
   while ( v7 < a2 )
   {
-    v9 = CommonBuffer_AcquireShadowBuffer(*(_DWORD *)(a1 + 20), a1, 828862034);
+    v9 = (__int64 *)CommonBuffer_AcquireShadowBuffer(*(_DWORD *)(a1 + 20), a1, 828862034);
     if ( !v9 )
     {
       Pool2 = 0LL;
@@ -61,16 +61,16 @@ LABEL_7:
       goto LABEL_8;
     }
     v10 = v28;
-    if ( *v28 != &v27 )
+    if ( (_QWORD **)*v28 != &v27 )
     {
 LABEL_33:
       __fastfail(3u);
     }
-    v9[1] = v28;
-    *v9 = &v27;
+    v9[1] = (__int64)v28;
+    *v9 = (__int64)&v27;
     ++v7;
-    *v10 = v9;
-    v28 = (_QWORD **)v9;
+    *v10 = (__int64)v9;
+    v28 = v9;
   }
   v15 = -1;
   v16 = 8 * a2 + 8;
@@ -97,7 +97,7 @@ LABEL_33:
   *((_QWORD *)&v30 + 1) = v20;
   v29 = 0LL;
   DWORD2(v31) = a2;
-  v12 = SecureChannel_SendRequestSynchronously(*(_QWORD *)(v19 + 112), &v29, 48LL, Pool2, v18);
+  v12 = SecureChannel_SendRequestSynchronously(*(_QWORD *)(v19 + 112), &v29, 48, (__int64)Pool2, v18);
   if ( v12 < 0 )
   {
     goto LABEL_8;
@@ -145,9 +145,9 @@ LABEL_30:
     {
       **(_QWORD **)(a3 + 8) = v27;
       v27[1] = *(_QWORD *)(a3 + 8);
-      *v28 = (_QWORD *)a3;
+      *v28 = a3;
       *(_QWORD *)(a3 + 8) = v28;
-      v28 = &v27;
+      v28 = (__int64 *)&v27;
       v27 = &v27;
     }
 LABEL_35:

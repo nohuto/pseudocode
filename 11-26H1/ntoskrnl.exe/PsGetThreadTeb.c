@@ -9,7 +9,7 @@
  *     <none>
  */
 
-__int64 __fastcall PsGetThreadTeb(__int64 a1)
+__int64 __fastcall PsGetThreadTeb(struct _KTHREAD *a1)
 {
-  return *(_QWORD *)(a1 + 240);
+  return (__int64)a1->Teb;
 }

@@ -22,24 +22,22 @@ signed __int32 __fastcall MiInsertViewOfPhysicalSection(__int64 a1, unsigned __i
   ULONG_PTR v7; // rbp
   struct _KTHREAD *CurrentThread; // r13
   unsigned __int64 v9; // rdi
-  __int64 v10; // rsi
-  __int64 v11; // rdx
-  unsigned __int8 v12; // bl
-  __int64 v13; // rdx
-  unsigned __int64 v15; // [rsp+70h] [rbp+8h]
+  _KPROCESS *v10; // rsi
+  unsigned __int8 v11; // bl
+  unsigned __int64 v13; // [rsp+70h] [rbp+8h]
 
   v6 = (*(_DWORD *)(a2 + 48) >> 7) & 0x1F;
   v7 = 8 * ((*(unsigned int *)(a2 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 32) << 32)) & 0xFFFFFFFFFLL)
      - 0x98000000000LL;
   CurrentThread = KeGetCurrentThread();
-  v15 = 8 * ((*(unsigned int *)(a2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 33) << 32)) & 0xFFFFFFFFFLL)
+  v13 = 8 * ((*(unsigned int *)(a2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 33) << 32)) & 0xFFFFFFFFFLL)
       - 0x98000000000LL;
   v9 = 0LL;
-  v10 = a1 + 1664;
+  v10 = (_KPROCESS *)(a1 + 1664);
   MiLockVad((__int64)CurrentThread, a2);
   MiInsertVad(a2, a1, 0);
-  v12 = MiLockWorkingSetShared(a1 + 1664);
-  if ( v7 > v15 )
+  v11 = MiLockWorkingSetShared((_KPROCESS *)(a1 + 1664));
+  if ( v7 > v13 )
   {
     goto LABEL_14;
   }
@@ -51,31 +49,31 @@ signed __int32 __fastcall MiInsertViewOfPhysicalSection(__int64 a1, unsigned __i
     }
     if ( (v7 & 0xFFF) == 0 )
     {
-      MiUnlockPageTableInternal(v10, v9);
+      MiUnlockPageTableInternal((__int64)v10, v9);
 LABEL_5:
-      MiMakeSystemAddressValid(v7, 0LL, (*(_DWORD *)(a2 + 48) >> 12) & 0x7F, v12, 0);
+      MiMakeSystemAddressValid(v7, 0LL, (*(_DWORD *)(a2 + 48) >> 12) & 0x7F, v11, 0);
       v9 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     }
     MiInsertPhysicalPteMapping(v7, a3, v6);
     v7 += 8LL;
     if ( (v7 & 0x78) == 0
-      && (MiWorkingSetIsContended(v10) || (unsigned int)MiPageTableLockIsContended(v10, v9) || KeShouldYieldProcessor()) )
+      && (MiWorkingSetIsContended((__int64)v10)
+       || (unsigned int)MiPageTableLockIsContended((__int64)v10, v9)
+       || KeShouldYieldProcessor()) )
     {
-      MiUnlockPageTableInternal(v10, v9);
-      LOBYTE(v13) = v12;
-      MiUnlockWorkingSetShared(v10, v13);
+      MiUnlockPageTableInternal((__int64)v10, v9);
+      MiUnlockWorkingSetShared((__int64)v10, v11);
       v9 = 0LL;
       MiLockWorkingSetShared(v10);
     }
     ++a3;
   }
-  while ( v7 <= v15 );
+  while ( v7 <= v13 );
   if ( v9 )
   {
-    MiUnlockPageTableInternal(v10, v9);
+    MiUnlockPageTableInternal((__int64)v10, v9);
   }
 LABEL_14:
-  LOBYTE(v11) = v12;
-  MiUnlockWorkingSetShared(v10, v11);
+  MiUnlockWorkingSetShared((__int64)v10, v11);
   return MiUnlockVad((__int64)CurrentThread, a2);
 }

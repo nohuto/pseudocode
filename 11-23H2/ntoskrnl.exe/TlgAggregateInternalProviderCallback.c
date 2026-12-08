@@ -37,7 +37,7 @@ void __fastcall TlgAggregateInternalProviderCallback(const struct _GUID *a1, int
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140CF86C0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140CF86C0);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140CF86C0);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140CF86C0);
     }

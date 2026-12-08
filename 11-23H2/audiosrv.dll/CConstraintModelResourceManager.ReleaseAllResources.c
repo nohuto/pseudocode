@@ -17,10 +17,10 @@
 void __fastcall CConstraintModelResourceManager::ReleaseAllResources(_RTL_CRITICAL_SECTION *this)
 {
   __int64 v2; // rcx
-  _QWORD *p_Type; // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rax
   const struct ResourceHandleInfo *v4; // rax
   __int64 v5; // rcx
-  _QWORD *v6; // [rsp+20h] [rbp-518h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v6; // [rsp+20h] [rbp-518h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+28h] [rbp-510h] BYREF
   char v8; // [rsp+30h] [rbp-508h]
   __int64 v9[155]; // [rsp+40h] [rbp-4F8h] BYREF
@@ -29,21 +29,21 @@ void __fastcall CConstraintModelResourceManager::ReleaseAllResources(_RTL_CRITIC
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
     (__int64)&lpCriticalSection,
     this + 3);
-  p_Type = &this[4].DebugInfo->Type;
-  v6 = p_Type;
-  while ( p_Type )
+  DebugInfo = this[4].DebugInfo;
+  v6 = DebugInfo;
+  while ( DebugInfo )
   {
     v4 = (const struct ResourceHandleInfo *)ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(
                                               v2,
-                                              (__int64)p_Type);
+                                              (__int64)DebugInfo);
     ResourceHandleInfo::ResourceHandleInfo((ResourceHandleInfo *)v9, v4);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_returncode_policy>::reset(&v10);
     RmReleaseResources(v9[0]);
-    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetNext(v5, &v6);
+    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetNext(v5, (_QWORD **)&v6);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v10);
-    p_Type = v6;
+    DebugInfo = v6;
   }
-  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((__int64)&this[4]);
+  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll(this + 4);
   if ( v8 )
   {
     LeaveCriticalSection(lpCriticalSection);

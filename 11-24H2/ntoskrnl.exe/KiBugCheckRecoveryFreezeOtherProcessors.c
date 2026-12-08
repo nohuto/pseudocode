@@ -41,7 +41,7 @@ __int64 __fastcall KiBugCheckRecoveryFreezeOtherProcessors(unsigned int a1)
   if ( (_DWORD)KeNumberProcessors_0 != 1 && !KiHypervisorInitiatedCrashDump )
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    KiSetDebuggerOwner((__int64)CurrentPrcb);
+    KiSetDebuggerOwner(CurrentPrcb);
     *(_QWORD *)&v15.Count = 2097153LL;
     memset_0(&v15.8, 0, sizeof(v15.8));
     KiCopyAffinityEx(&v15, 0x20u, &KeActiveProcessors);

@@ -77,15 +77,15 @@ char PpmHeteroComputeRelativePerformance()
         return 0;
       }
     }
-    if ( (unsigned __int16)PpmPerfStatesRegistered >= PpmCheckRegistered.Count )
+    if ( LOWORD(PpmPerfStatesRegistered[0]) >= PpmCheckRegistered.Count )
     {
       v2 = PpmCheckRegistered.Count;
       v3 = ($B38C3B1372D6E954799962D5DD404846 *)qword_140E0B598;
-      Count = PpmPerfStatesRegistered;
+      Count = PpmPerfStatesRegistered[0];
     }
     else
     {
-      v2 = PpmPerfStatesRegistered;
+      v2 = PpmPerfStatesRegistered[0];
       v3 = &PpmCheckRegistered.8;
     }
     v4 = 0;

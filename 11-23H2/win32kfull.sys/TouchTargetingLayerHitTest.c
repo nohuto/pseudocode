@@ -21,8 +21,8 @@ __int64 __fastcall TouchTargetingLayerHitTest(
   int v9; // edi
   int v13; // eax
   unsigned __int16 v15; // bp
-  __int64 v16; // rbx
-  __int64 v17; // [rsp+30h] [rbp-38h] BYREF
+  struct tagPOINT v16; // rbx
+  struct tagPOINT v17; // [rsp+30h] [rbp-38h] BYREF
   tagRECT v18; // [rsp+40h] [rbp-28h] BYREF
   int v19; // [rsp+7Ch] [rbp+14h]
   struct tagPOINT v20; // [rsp+A0h] [rbp+38h]
@@ -44,14 +44,14 @@ __int64 __fastcall TouchTargetingLayerHitTest(
   {
     return 1LL;
   }
-  v17 = *(_QWORD *)a7;
+  v17 = *(struct tagPOINT *)a7;
   v18 = *(tagRECT *)(*((_QWORD *)a1 + 5) + 88LL);
   v15 = TouchTargetingRankForRectDeep(&v18, a4, a5, &v17, a8);
   if ( v15 <= 0xFFDu )
   {
     v16 = v17;
-    v21.y = HIDWORD(v17) + v19;
-    v21.x = v17 + v9;
+    v21.y = v17.y + v19;
+    v21.x = v17.x + v9;
     if ( a3 )
     {
       if ( !DCELayerHitTest(a1, v21) )
@@ -63,7 +63,7 @@ __int64 __fastcall TouchTargetingLayerHitTest(
     {
       return 0LL;
     }
-    *(_QWORD *)a7 = v16;
+    *(struct tagPOINT *)a7 = v16;
     *a6 = v15;
     return 1LL;
   }

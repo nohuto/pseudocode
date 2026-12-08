@@ -19,7 +19,7 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_EduThemeInstal
   volatile signed __int32 *v4; // rcx
   LPVOID v5; // rax
   wil::details::in1diag3 *v6; // rcx
-  __int64 v7; // rax
+  volatile signed __int32 *v7; // rax
   volatile signed __int32 *v8; // rcx
   volatile signed __int32 *v10; // [rsp+30h] [rbp+8h] BYREF
 
@@ -35,16 +35,16 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_EduThemeInstal
     {
       wil::details::in1diag3::FailFastImmediate_Unexpected(v6);
     }
-    v7 = tip2::details::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>((__int64)v5);
+    v7 = (volatile signed __int32 *)tip2::details::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>((__int64)v5);
     v8 = *a1;
     v10 = 0LL;
-    *a1 = (volatile signed __int32 *)v7;
+    *a1 = v7;
     if ( v8 )
     {
       tip2::details::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>::Release(v8);
     }
     wil::com_ptr_t<tip2::details::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_EduThemeInstalled,_tip_EduThemeInstalled>,wil::err_returncode_policy>(&v10);
   }
-  tip2::details::shared_data<1,0,0>::start((__int64)(*a1 + 2), a2);
+  tip2::details::shared_data<1,0,0>::start((__int64)(*a1 + 2), (GUID *)a2);
   return a2;
 }

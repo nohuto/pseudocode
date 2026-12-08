@@ -13,59 +13,62 @@
 // local variable allocation has failed, the output may be wrong!
 PVOID RtlInsertElementGenericTableAvl(PRTL_AVL_TABLE Table, PVOID Buffer, CLONG BufferSize, PBOOLEAN NewElement)
 {
-  __int64 i; // rdi
+  _RTL_BALANCED_LINKS *i; // rdi
   size_t v5; // r13
   _RTL_BALANCED_LINKS **p_RightChild; // r15
   LONG (*CompareRoutine)(PCUNICODE_STRING, PCUNICODE_STRING, BOOLEAN); // rax
-  __int64 CaseInSensitive; // r8
+  _RTL_BALANCED_LINKS *CaseInSensitive; // r8
   int v12; // eax
   _RTL_BALANCED_LINKS *v13; // rsi
   int v14; // r14d
   void *(__fastcall *AllocateRoutine)(_RTL_AVL_TABLE *, unsigned int); // rax
   _RTL_BALANCED_LINKS *Heap; // rax
   _RTL_BALANCED_LINKS *v18; // r8
-  __int64 j; // rdx
+  _RTL_BALANCED_LINKS *j; // rdx
   bool v20; // zf
   char v21; // al
-  char v22; // dl
+  char Balance; // dl
 
   i = 0LL;
   v5 = BufferSize;
   p_RightChild = &Table->BalancedRoot.RightChild;
   if ( Table->NumberGenericTableElements )
   {
-    for ( i = (__int64)*p_RightChild; ; i = *(_QWORD *)(i + 16) )
+    for ( i = *p_RightChild; ; i = i->RightChild )
     {
       while ( 1 )
       {
         CompareRoutine = (LONG (*)(PCUNICODE_STRING, PCUNICODE_STRING, BOOLEAN))Table->CompareRoutine;
-        CaseInSensitive = i + 32;
+        CaseInSensitive = i + 1;
         v12 = CompareRoutine == RtlCompareUnicodeString
             ? RtlCompareUnicodeStrings(
                 (PCWCH)Table->BalancedRoot.LeftChild,
                 (unsigned __int64)LOWORD(Table->BalancedRoot.Parent) >> 1,
                 *((PCWCH *)Buffer + 1),
                 (unsigned __int64)*(unsigned __int16 *)Buffer >> 1,
-                CaseInSensitive)
-            : ((__int64 (__fastcall *)(PRTL_AVL_TABLE, PVOID, __int64))CompareRoutine)(Table, Buffer, CaseInSensitive);
+                (BOOLEAN)CaseInSensitive)
+            : ((__int64 (__fastcall *)(PRTL_AVL_TABLE, PVOID, _RTL_BALANCED_LINKS *))CompareRoutine)(
+                Table,
+                Buffer,
+                CaseInSensitive);
         if ( v12 )
         {
           break;
         }
-        if ( !*(_QWORD *)(i + 8) )
+        if ( !i->LeftChild )
         {
           v14 = 2;
           goto LABEL_17;
         }
-        i = *(_QWORD *)(i + 8);
+        i = i->LeftChild;
       }
       if ( v12 != 1 )
       {
-        v13 = (_RTL_BALANCED_LINKS *)i;
+        v13 = i;
         v14 = 1;
         goto LABEL_12;
       }
-      if ( !*(_QWORD *)(i + 16) )
+      if ( !i->RightChild )
       {
         break;
       }
@@ -108,38 +111,38 @@ LABEL_17:
     v18 = v13;
     if ( v14 == 2 )
     {
-      *(_QWORD *)(i + 8) = v13;
+      i->LeftChild = v13;
     }
     else
     {
-      *(_QWORD *)(i + 16) = v13;
+      i->RightChild = v13;
     }
-    v13->Parent = (_RTL_BALANCED_LINKS *)i;
+    v13->Parent = i;
     Table->BalancedRoot.Balance = -1;
-    for ( j = (__int64)v13->Parent; ; i = j )
+    for ( j = v13->Parent; ; i = j )
     {
-      v20 = *(_QWORD *)(j + 8) == (_QWORD)v18;
+      v20 = j->LeftChild == v18;
       v21 = -1;
-      v22 = *(_BYTE *)(i + 24);
+      Balance = i->Balance;
       if ( !v20 )
       {
         v21 = 1;
       }
-      if ( v22 )
+      if ( Balance )
       {
         break;
       }
-      j = *(_QWORD *)i;
-      v18 = (_RTL_BALANCED_LINKS *)i;
-      *(_BYTE *)(i + 24) = v21;
+      j = i->Parent;
+      v18 = i;
+      i->Balance = v21;
     }
-    if ( v22 == v21 )
+    if ( Balance == v21 )
     {
       RebalanceNode(i);
     }
     else
     {
-      *(_BYTE *)(i + 24) = 0;
+      i->Balance = 0;
       if ( !Table->BalancedRoot.Balance )
       {
         ++Table->DepthOfTree;

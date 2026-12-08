@@ -23,7 +23,7 @@
 __int64 __fastcall CImmersiveHotkeyNotification::_InvokeFeedbackApp(CImmersiveHotkeyNotification *this)
 {
   HRESULT v2; // ebx
-  HRESULT ScreenshotInstanceFolder; // eax
+  int ScreenshotInstanceFolder; // eax
   __int64 v4; // rdx
   unsigned __int16 **v5; // r8
   unsigned __int16 **v6; // r8
@@ -40,7 +40,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_InvokeFeedbackApp(CImmersiveHo
   unsigned __int16 v18[4]; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v19; // [rsp+48h] [rbp-B8h]
   __int64 v20; // [rsp+50h] [rbp-B0h]
-  LPCWSTR psz[3]; // [rsp+58h] [rbp-A8h] BYREF
+  HSTRING_HEADER psz; // [rsp+58h] [rbp-A8h] BYREF
   char v22; // [rsp+70h] [rbp-90h]
   void *v23; // [rsp+78h] [rbp-88h] BYREF
   GUID pguid; // [rsp+80h] [rbp-80h] BYREF
@@ -127,10 +127,10 @@ LABEL_10:
       v2 = v11;
       if ( v11 >= 0 )
       {
-        memset(psz, 0, sizeof(psz));
+        memset(&psz, 0, sizeof(psz));
         v22 = 0;
         v12 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                psz,
+                &psz,
                 L"CONTEXTUIF:?FolderName=%s",
                 *(_QWORD *)&v16.Data1);
         v2 = v12;
@@ -139,7 +139,7 @@ LABEL_10:
           SHUnicodeToAnsi(L"open", pszDst, 64);
           v25[2] = (IUnknown *)pszDst;
           HIDWORD(v25[0]) |= 0x4000u;
-          v12 = SHStrDupW(psz[0], &ppwsz);
+          v12 = SHStrDupW((LPCWSTR)psz.Reserved.Reserved1, &ppwsz);
           v2 = v12;
           v25[9] = (IUnknown *)ppwsz;
           if ( v12 >= 0 )
@@ -148,7 +148,7 @@ LABEL_10:
             v2 = v12;
             if ( v12 >= 0 )
             {
-              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)psz);
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&psz);
               Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v18);
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
@@ -171,7 +171,7 @@ LABEL_10:
           v13,
           (__int64)"shell\\twinui\\hotkeynotification\\lib\\hotkeynotification.cpp",
           (const char *)(unsigned int)v12);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)psz);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&psz);
         goto LABEL_14;
       }
       v9 = (unsigned int)v11;

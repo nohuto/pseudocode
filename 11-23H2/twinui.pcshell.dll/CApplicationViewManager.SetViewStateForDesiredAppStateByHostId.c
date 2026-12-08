@@ -33,7 +33,7 @@ __int64 __fastcall CApplicationViewManager::SetViewStateForDesiredAppStateByHost
   }
   else
   {
-    v7 = CApplicationViewManager::SetAppStateForViews((__int64)v5, (__int64)v10, a3);
+    v7 = CApplicationViewManager::SetAppStateForViews((__int64)v5, v10, a3);
   }
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v10);
   return v7;

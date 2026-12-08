@@ -124,7 +124,7 @@ LABEL_25:
       v8 = *(_WORD *)(v6 + 8);
       v7 = *(unsigned __int16 *)(*(_QWORD *)(v6 + 1256) + 632LL);
     }
-    PpmHeteroComputeCoreParkingUtilities(0, v6 + 16, v3, v4, &v52, &v53);
+    PpmHeteroComputeCoreParkingUtilities(0, (struct _KAFFINITY_EX *)(v6 + 16), v3, v4, &v52, &v53);
     v12 = *(unsigned __int16 *)(v6 + 8);
     v13 = 0LL;
     v14 = *(_QWORD *)(v6 + 1096);

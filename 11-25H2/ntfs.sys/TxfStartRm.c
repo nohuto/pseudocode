@@ -57,7 +57,7 @@ __int64 __fastcall TxfStartRm(__int64 a1, ULONGLONG a2, ULONGLONG a3, char *a4)
   UNICODE_STRING *v12; // rbx
   UNICODE_STRING *v13; // rdi
   UNICODE_STRING *v14; // rcx
-  USHORT v15; // ax
+  __int64 v15; // rax
   PVOID v16; // rax
   __int64 v17; // rdx
   signed int TmInstance; // ebx
@@ -330,9 +330,9 @@ __int64 __fastcall TxfStartRm(__int64 a1, ULONGLONG a2, ULONGLONG a3, char *a4)
   SourceString = v12;
   RtlInitUnicodeString(v14, L"%BLF%\\$TxfLogContainer");
   RtlInitUnicodeString(v12, L"\\??\\log:");
-  v15 = v12->Length + 530;
+  v15 = (unsigned __int16)(v12->Length + 530);
   v13->MaximumLength = v15;
-  v16 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v15, '0fxT');
+  v16 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v15, '0fxT');
   v203 = v16;
   v13->Buffer = (PWCH)v16;
   memset(v16, 0, v13->MaximumLength);

@@ -48,7 +48,7 @@ __int64 __fastcall CBaseStreamGroupProxy::GetProcessSubmix(
   __int64 *v26; // [rsp+40h] [rbp-128h] BYREF
   _DWORD *v27; // [rsp+48h] [rbp-120h] BYREF
   _RTL_CRITICAL_SECTION *v28; // [rsp+50h] [rbp-118h] BYREF
-  __int64 *v29; // [rsp+58h] [rbp-110h] BYREF
+  __int64 **v29; // [rsp+58h] [rbp-110h] BYREF
   __int64 *v30; // [rsp+60h] [rbp-108h] BYREF
   __int64 **v31; // [rsp+68h] [rbp-100h]
   _DWORD v32[4]; // [rsp+70h] [rbp-F8h] BYREF
@@ -107,7 +107,7 @@ __int64 __fastcall CBaseStreamGroupProxy::GetProcessSubmix(
               (*(void (__fastcall **)(__int64 *))(*v26 + 8))(v26);
               v13 = v24;
             }
-            v29 = v13;
+            v29 = (__int64 **)v13;
             v24 = v14;
             Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v29);
           }
@@ -136,14 +136,14 @@ __int64 __fastcall CBaseStreamGroupProxy::GetProcessSubmix(
     v39 = 0;
     v40 = *(_OWORD *)(*(_QWORD *)(a2 + 16) + 32LL);
     v34 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 16) + 50LL);
-    v29 = (__int64 *)this;
+    v29 = this;
     v27 = v32;
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v24);
     v15 = Microsoft::WRL::Details::MakeAndInitialize<CProcessSubmixProxy,IProcessSubmixProxy,ProcessSubmixParams * &,PROCESS_SUBMIX_DESCRIPTOR *,IStreamGroupProxy *,unsigned long &,std::vector<wil::com_ptr_t<IUnknown,wil::err_returncode_policy>> const &>(
             &v24,
             (__int64 *)&v30,
             (__int64 *)&v27,
-            &v29,
+            (__int64 **)&v29,
             v23,
             v31);
     v16 = v15;

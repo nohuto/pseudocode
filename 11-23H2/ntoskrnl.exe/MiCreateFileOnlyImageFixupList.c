@@ -35,14 +35,12 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
   __int64 v17; // rcx
   __int64 v18; // rax
   struct _KTHREAD *CurrentThread; // rsi
-  volatile signed __int64 *v20; // rdi
-  __int64 v21; // rax
-  __int64 v22; // rbp
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v26; // [rsp+20h] [rbp-48h]
+  _EX_RUNDOWN_REF *v20; // rdi
+  __int64 *v21; // rax
+  __int64 *v22; // rbp
+  _EX_RUNDOWN_REF *v24; // [rsp+20h] [rbp-48h]
   __int64 ControlAreaPartition; // [rsp+28h] [rbp-40h]
-  __int64 v28; // [rsp+78h] [rbp+10h]
+  __int64 v26; // [rsp+78h] [rbp+10h]
 
   v3 = 0;
   *a3 = 0LL;
@@ -77,14 +75,14 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
     if ( (unsigned int)MiChargeCommit(ControlAreaPartition, v7, 0) )
     {
       v14 = 0;
-      v26 = *(_QWORD *)a1;
+      v24 = *(_EX_RUNDOWN_REF **)a1;
       v15 = 0;
-      v28 = *(_QWORD *)(*(_QWORD *)a1 + 64LL);
+      v26 = *(_QWORD *)(*(_QWORD *)a1 + 64LL);
       while ( 1 )
       {
         if ( (unsigned int)MiPageHasRelocations((__int64 *)a2, v15, 1) )
         {
-          v16 = MI_READ_PTE_LOCK_FREE(v28 + 8LL * v15);
+          v16 = MI_READ_PTE_LOCK_FREE(v26 + 8LL * v15);
           if ( (v16 & 0x400) != 0 )
           {
             v3 = -1073740023;
@@ -108,7 +106,7 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
               || (*(_BYTE *)(MiGetSubsectionFromPte(*(_QWORD *)(v17 + 16)) + 34) & 2) == 0 )
             {
               v18 = v14++;
-              Pool[v18] = v28 + 8LL * v15;
+              Pool[v18] = v26 + 8LL * v15;
             }
           }
         }
@@ -117,20 +115,20 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
           if ( v14 )
           {
             CurrentThread = KeGetCurrentThread();
-            v20 = (volatile signed __int64 *)(v26 + 40);
+            v20 = v24 + 5;
             --CurrentThread->SpecialApcDisable;
-            v21 = KeAbPreAcquire(v26 + 40, 0LL, 0LL);
+            v21 = (__int64 *)KeAbPreAcquire((__int64)&v24[5], 0LL);
             v22 = v21;
-            if ( _interlockedbittestandset64((volatile signed __int32 *)(v26 + 40), 0LL) )
+            if ( _interlockedbittestandset64((volatile signed __int32 *)&v24[5], 0LL) )
             {
-              ExfAcquirePushLockExclusiveEx(v20, v21, v20);
+              ExfAcquirePushLockExclusiveEx(&v20->Count, v21, (__int64)v20);
             }
             if ( v22 )
             {
-              *(_BYTE *)(v22 + 18) = 1;
+              *((_BYTE *)v22 + 18) = 1;
             }
             MiUpdateControlAreaCommitCount(a1, v13);
-            if ( (_InterlockedExchangeAdd64(v20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
               ExfTryToWakePushLock(v20);
             }
@@ -138,7 +136,7 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
             if ( CurrentThread->SpecialApcDisable++ == -1
               && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
             {
-              KiCheckForKernelApcDelivery(v24, v23);
+              KiCheckForKernelApcDelivery();
             }
             *a3 = Pool;
             return 0LL;

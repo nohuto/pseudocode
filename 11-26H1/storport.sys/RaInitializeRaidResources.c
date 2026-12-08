@@ -14,7 +14,7 @@
 
 __int64 __fastcall RaInitializeRaidResources(__int64 a1, unsigned int a2, unsigned int a3, _QWORD *a4, char a5, int a6)
 {
-  int v7; // eax
+  unsigned int v7; // eax
   unsigned __int64 v10; // rdx
   SIZE_T v12; // r12
   unsigned int v13; // ecx
@@ -43,7 +43,7 @@ __int64 __fastcall RaInitializeRaidResources(__int64 a1, unsigned int a2, unsign
   PVOID *v37; // rax
   _SLIST_HEADER *v38; // rcx
   __int64 v39; // [rsp+90h] [rbp+8h]
-  NODE_REQUIREMENT v41; // [rsp+B8h] [rbp+30h]
+  int v41; // [rsp+B8h] [rbp+30h]
 
   v7 = 16;
   *(_DWORD *)(a1 + 144) = a2;

@@ -14,18 +14,19 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CObservableItemCollectionSink::OnItemMoved(RTL_SRWLOCK *this, struct IItem *a2, struct IItem *a3)
 {
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   int v8; // [rsp+20h] [rbp-58h]
   _DWORD v9[4]; // [rsp+30h] [rbp-48h] BYREF
-  struct IItem *v10; // [rsp+40h] [rbp-38h] BYREF
-  struct IItem *v11; // [rsp+48h] [rbp-30h] BYREF
+  struct IShellItem v10; // [rsp+40h] [rbp-38h] BYREF
+  struct IShellItem v11; // [rsp+48h] [rbp-30h] BYREF
   _EVENT_DATA_DESCRIPTOR v12; // [rsp+50h] [rbp-28h] BYREF
 
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
   {
     v8 = BYTE5(this[13].Ptr);
-    WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)a3, (__int64)this, v8);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)a3, (__int64)this, v8);
   }
   if ( BYTE5(this[13].Ptr) )
   {
@@ -42,10 +43,10 @@ __int64 __fastcall CObservableItemCollectionSink::OnItemMoved(RTL_SRWLOCK *this,
     v9[1] = 4;
     v9[2] = 0;
     v9[3] = 0;
-    v10 = a2;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
-    v11 = a3;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+    v10.lpVtbl = (struct IShellItemVtbl *)a2;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
+    v11.lpVtbl = (struct IShellItemVtbl *)a3;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
     CObservableItemCollectionSink::_AppendChange(this, (const struct CollectionChangeArgs *)v9);
     CollectionChangeArgs::~CollectionChangeArgs((CollectionChangeArgs *)v9);
   }

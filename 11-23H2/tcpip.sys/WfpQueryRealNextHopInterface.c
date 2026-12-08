@@ -10,7 +10,7 @@
  *     WfpReleaseSmallReadLock
  */
 
-__int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int64 a2, int a3, _QWORD *a4, _BYTE *a5)
+__int64 __fastcall WfpQueryRealNextHopInterface(int a1, const IN6_ADDR *a2, int a3, _QWORD *a4, _LOCK_STATE_EX *a5)
 {
   int v5; // ebx
   bool v10; // r15
@@ -23,8 +23,8 @@ __int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int64 a2, int a3, _QWO
 
   v5 = 0;
   memset(v17, 0, 32);
-  v10 = *(_WORD *)a2 == in6addr_6to4prefix.u.Word[0];
-  v11 = IN6_IS_ADDR_ISATAP((const IN6_ADDR *)a2);
+  v10 = a2->u.Word[0] == in6addr_6to4prefix.u.Word[0];
+  v11 = IN6_IS_ADDR_ISATAP(a2);
   WfpAcquireSmallReadLock(v12, (__int64)v17);
   for ( i = gWfpNexthopIfMap; (__int64 *)i != &gWfpNexthopIfMap; i = *(_QWORD *)i )
   {
@@ -34,15 +34,15 @@ __int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int64 a2, int a3, _QWO
       {
         continue;
       }
-      v14 = *(_DWORD *)(i + 20) == *(_DWORD *)(a2 + 2);
+      v14 = *(_DWORD *)(i + 20) == *(_DWORD *)&a2->u.Word[1];
     }
     else
     {
       if ( a1 != 13
         || !v11
         || *(_DWORD *)(i + 16) != 13
-        || *(_QWORD *)(i + 28) != *(_QWORD *)(a2 + 8)
-        || *(_QWORD *)(i + 20) != *(_QWORD *)a2 )
+        || *(_QWORD *)(i + 28) != *(_QWORD *)&a2->u.Word[4]
+        || *(_QWORD *)(i + 20) != *(_QWORD *)a2->u.Byte )
       {
         continue;
       }
@@ -55,7 +55,7 @@ __int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int64 a2, int a3, _QWO
       *a4 = v15;
       _InterlockedIncrement((volatile signed __int32 *)(v15 + 152));
       LOBYTE(i) = *(_BYTE *)(i + 48);
-      *a5 = i;
+      a5->OldIrql = i;
       break;
     }
   }

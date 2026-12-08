@@ -150,7 +150,7 @@ __int64 __fastcall PspSetQuotaLimits(ULONG_PTR BugCheckParameter1, volatile void
   CurrentThread = KeGetCurrentThread();
   v12 = 0;
   v13 = Object[0];
-  if ( *((__int64 **)Object[0] + 95) != &PspSystemQuotaBlock || v31 && v32 )
+  if ( *((__int64 **)Object[0] + 95) != PspSystemQuotaBlock || v31 && v32 )
   {
     if ( v31 && v32 )
     {
@@ -236,7 +236,7 @@ __int64 __fastcall PspSetQuotaLimits(ULONG_PTR BugCheckParameter1, volatile void
       {
         if ( v8 == 1 )
         {
-          SePrivilegedServiceAuditAlarm(L"$&", (__int64 *)&SubjectContext, (unsigned int *)&v37, SBYTE5(v38));
+          SePrivilegedServiceAuditAlarm(L"$&", &SubjectContext, (unsigned int *)&v37, SBYTE5(v38));
         }
         SeReleaseSubjectContext(&SubjectContext);
       }

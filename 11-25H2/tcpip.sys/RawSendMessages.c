@@ -109,7 +109,7 @@ LABEL_50:
         goto LABEL_25;
       }
       v6 = InetResolveSockAddrToRemoteAddressAndAf(
-             (__int64)&RawInetTransport,
+             (__int64)RawInetTransport,
              *(_QWORD *)(a1 + 96),
              *(_WORD *)(a1 + 104),
              *(_QWORD *)(a1 + 120),

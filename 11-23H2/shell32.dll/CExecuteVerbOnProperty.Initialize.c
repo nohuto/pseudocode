@@ -11,6 +11,6 @@ __int64 __fastcall CExecuteVerbOnProperty::Initialize(
         const unsigned __int16 *a2,
         struct IPropertyBag *a3)
 {
-  Microsoft::WRL::ComPtr<IPropertyBag>::operator=((__int64 *)this + 18, (__int64)a3);
+  Microsoft::WRL::ComPtr<IPropertyBag>::operator=((__int64 *)this + 18, a3);
   return 0LL;
 }

@@ -17,6 +17,8 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::impleme
   {
     v3 = 24LL;
   }
-  winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(v3, a2);
+  winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
+    (RTL_SRWLOCK *)v3,
+    a2);
   return 0LL;
 }

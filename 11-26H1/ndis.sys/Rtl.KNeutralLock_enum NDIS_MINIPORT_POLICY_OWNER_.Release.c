@@ -13,12 +13,13 @@
  *     <none>
  */
 
-void __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(__int64 a1)
+void __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(
+        Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *a1)
 {
   KeEnterCriticalRegion();
-  ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
-  *(_DWORD *)a1 = 0;
-  KeSetEvent((PRKEVENT)(a1 + 16), 0, 0);
-  ExReleasePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
+  ExAcquirePushLockExclusiveEx((PULONG_PTR)&a1->m_lock, 0);
+  a1->m_owner = MiniportNotOwned;
+  KeSetEvent(&a1->m_isUnowned.m_event, 0, 0);
+  ExReleasePushLockExclusiveEx((PULONG_PTR)&a1->m_lock, 0);
   KeLeaveCriticalRegion();
 }

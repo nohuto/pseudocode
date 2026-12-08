@@ -22,18 +22,20 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTrigger_Cre
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+20h]
   int v11; // [rsp+70h] [rbp+28h] BYREF
   HSTRING v12; // [rsp+78h] [rbp+30h] BYREF
+  HSTRING v13; // [rsp+80h] [rbp+38h] BYREF
+  HSTRING v14; // [rsp+88h] [rbp+40h] BYREF
+  __int64 v15; // [rsp+90h] [rbp+48h] BYREF
+  __int64 v16; // [rsp+98h] [rbp+50h] BYREF
+  _QWORD *v17; // [rsp+A0h] [rbp+58h] BYREF
+  __int64 v18; // [rsp+A8h] [rbp+60h]
+  __int64 v19; // [rsp+B0h] [rbp+68h]
+  va_list va6; // [rsp+B8h] [rbp+70h] BYREF
   va_list va; // [rsp+78h] [rbp+30h]
-  HSTRING v14; // [rsp+80h] [rbp+38h] BYREF
   va_list va1; // [rsp+80h] [rbp+38h]
-  HSTRING v16; // [rsp+88h] [rbp+40h] BYREF
   va_list va2; // [rsp+88h] [rbp+40h]
-  __int64 v18; // [rsp+90h] [rbp+48h] BYREF
   va_list va3; // [rsp+90h] [rbp+48h]
-  __int64 v20; // [rsp+98h] [rbp+50h] BYREF
   va_list va4; // [rsp+98h] [rbp+50h]
-  _QWORD *v22; // [rsp+A0h] [rbp+58h] BYREF
   va_list va5; // [rsp+A0h] [rbp+58h]
-  va_list va6; // [rsp+A8h] [rbp+60h] BYREF
 
   va_start(va6, a1);
   va_start(va5, a1);
@@ -45,20 +47,22 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTrigger_Cre
   v12 = va_arg(va1, HSTRING);
   v1 = v12;
   va_copy(va2, va1);
-  v14 = va_arg(va2, HSTRING);
+  v13 = va_arg(va2, HSTRING);
   va_copy(va3, va2);
-  v16 = va_arg(va3, HSTRING);
+  v14 = va_arg(va3, HSTRING);
   va_copy(va4, va3);
-  v18 = va_arg(va4, _QWORD);
+  v15 = va_arg(va4, _QWORD);
   va_copy(va5, va4);
-  v20 = va_arg(va5, _QWORD);
+  v16 = va_arg(va5, _QWORD);
   va_copy(va6, va5);
-  v22 = va_arg(va6, _QWORD *);
+  v17 = va_arg(va6, _QWORD *);
+  v18 = va_arg(va6, _QWORD);
+  v19 = va_arg(va6, _QWORD);
   v11 = a1;
-  v2 = v16;
-  v3 = v14;
-  v4 = v22;
-  *v22 = 0LL;
+  v2 = v14;
+  v3 = v13;
+  v4 = v17;
+  *v17 = 0LL;
   if ( WindowsIsStringEmpty(v1) )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -86,8 +90,8 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTrigger_Cre
       (const char *)0x80070057LL,
       v8);
   }
-  v22 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)va5);
+  v17 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)va5);
   v5 = Microsoft::WRL::Details::MakeAndInitialize<Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl,Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl,enum Windows::Services::TargetedContent::Internal::TargetedContentKnownTrigger &,HSTRING__ * &,HSTRING__ * &,HSTRING__ * &,HSTRING__ * &,HSTRING__ * &>(
          (__int64 *)va5,
          &v11,
@@ -105,9 +109,9 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTrigger_Cre
       (const char *)(unsigned int)v5,
       v9);
   }
-  v6 = v22;
-  v22 = 0LL;
+  v6 = v17;
+  v17 = 0LL;
   *v4 = v6;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)va5);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)va5);
   return 0LL;
 }

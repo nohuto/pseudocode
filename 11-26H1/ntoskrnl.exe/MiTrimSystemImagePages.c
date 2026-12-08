@@ -25,9 +25,9 @@ __int64 __fastcall MiTrimSystemImagePages(__int64 *BugCheckParameter4, __int64 *
   ULONG_PTR ContainingPageTable; // r14
   __int64 v12; // rax
   __int64 v14; // rax
-  unsigned int v15; // [rsp+80h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+80h] [rbp+18h] BYREF
 
-  v15 = a3;
+  v15.Value = a3;
   v3 = 0LL;
   for ( i = BugCheckParameter4; i <= a2; ++i )
   {
@@ -50,7 +50,7 @@ __int64 __fastcall MiTrimSystemImagePages(__int64 *BugCheckParameter4, __int64 *
                                (*(_DWORD *)(v7 + 16) >> 5) & 0x1F);
       }
       *i = PrototypePteDirect;
-      v15 = 0;
+      v15.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
       {
         do
@@ -91,7 +91,7 @@ __int64 __fastcall MiTrimSystemImagePages(__int64 *BugCheckParameter4, __int64 *
       {
         _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         v7 = 48 * ContainingPageTable - 0x220000000000LL;
-        v15 = 0;
+        v15.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
         {
           do

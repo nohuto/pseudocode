@@ -12,7 +12,7 @@
 
 __int64 __fastcall OffTextOut(
         __int64 (__fastcall *a1)(__int64, struct _STROBJ *, __int64, struct _CLIPOBJ *, __int64, __int128 *, __int64, __int64, __int64, int),
-        int *a2,
+        struct _POINTL *a2,
         __int64 a3,
         struct _STROBJ *a4,
         __int64 a5,
@@ -25,29 +25,29 @@ __int64 __fastcall OffTextOut(
         int a12)
 {
   __int128 *v12; // rbx
-  int v16; // edi
-  int v17; // esi
+  LONG x; // edi
+  LONG y; // esi
   int v18; // esi
   int v19; // edi
   unsigned int v20; // ebx
   __int128 v22; // [rsp+80h] [rbp-68h] BYREF
 
   v12 = a8;
-  v16 = *a2;
-  v17 = a2[1];
+  x = a2->x;
+  y = a2->y;
   v22 = 0LL;
   if ( a8 )
   {
-    LODWORD(v22) = v16 + *(_DWORD *)a8;
-    DWORD2(v22) = v16 + *((_DWORD *)a8 + 2);
-    DWORD1(v22) = v17 + *((_DWORD *)a8 + 1);
+    LODWORD(v22) = x + *(_DWORD *)a8;
+    DWORD2(v22) = x + *((_DWORD *)a8 + 2);
+    DWORD1(v22) = y + *((_DWORD *)a8 + 1);
     v12 = &v22;
-    HIDWORD(v22) = v17 + *((_DWORD *)a8 + 3);
+    HIDWORD(v22) = y + *((_DWORD *)a8 + 3);
   }
-  STROBJ_vOffset(a4, v16, v17);
-  CLIPOBJ_vOffset(a6, v16, v17);
-  v18 = -v17;
-  v19 = -v16;
+  STROBJ_vOffset(a4, x, y);
+  CLIPOBJ_vOffset(a6, x, y);
+  v18 = -y;
+  v19 = -x;
   v20 = a1(a3, a4, a5, a6, a7, v12, a9, a10, a11, a12);
   STROBJ_vOffset(a4, v19, v18);
   CLIPOBJ_vOffset(a6, v19, v18);

@@ -25,10 +25,10 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
         __int64 a3,
         unsigned __int64 a4)
 {
-  DelayZoneTelemetry *QuadPart; // rcx
+  WPP_TRACE_CONTROL_BLOCK *QuadPart; // rcx
   char v7; // di
   char v8; // dl
-  unsigned int LowPart; // eax
+  ULONG LowPart; // eax
   LARGE_INTEGER PerformanceCounter; // r14
   bool v11; // dl
   unsigned int v12; // r15d
@@ -62,7 +62,7 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
   __int64 v40; // rcx
   __int64 v41; // rax
   DelayZoneTelemetry *v42; // rcx
-  int v43; // edx
+  LONG v43; // edx
   __int64 v44; // rax
   int v45; // r8d
   __int64 v46; // rax
@@ -79,14 +79,14 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
   BOOL v58; // [rsp+84h] [rbp-84h]
   BOOL v59; // [rsp+88h] [rbp-80h]
   LARGE_INTEGER v60; // [rsp+90h] [rbp-78h]
-  unsigned int v61; // [rsp+98h] [rbp-70h]
+  ULONG v61; // [rsp+98h] [rbp-70h]
   struct tagPOINTER_INFO *v62[2]; // [rsp+A8h] [rbp-60h] BYREF
   int v63[4]; // [rsp+B8h] [rbp-50h] BYREF
   struct tagRECT v64; // [rsp+C8h] [rbp-40h]
   struct tagRECT v65[2]; // [rsp+D8h] [rbp-30h] BYREF
   struct tagRECT v66[2]; // [rsp+F8h] [rbp-10h] BYREF
 
-  QuadPart = (DelayZoneTelemetry *)WPP_GLOBAL_Control;
+  QuadPart = WPP_GLOBAL_Control;
   v7 = 1;
   v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
@@ -177,12 +177,17 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
                 v17->pointerId,
                 this[4].QuadPart);
             }
-            QuadPart = (DelayZoneTelemetry *)this[16].QuadPart;
+            QuadPart = (WPP_TRACE_CONTROL_BLOCK *)this[16].QuadPart;
             if ( QuadPart )
             {
               v23 = v57;
               memset(v65, 0, sizeof(v65));
-              DelayZoneTelemetry::UpdatePointerAndDelayZoneInfo(QuadPart, -1, v65, (POINT *)v17, v57);
+              DelayZoneTelemetry::UpdatePointerAndDelayZoneInfo(
+                (DelayZoneTelemetry *)QuadPart,
+                -1,
+                v65,
+                (POINT *)v17,
+                v57);
               v57 = v23 + 1;
             }
           }
@@ -193,7 +198,7 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
             {
               this[5].HighPart = v24 - 1;
             }
-            QuadPart = (DelayZoneTelemetry *)WPP_GLOBAL_Control;
+            QuadPart = WPP_GLOBAL_Control;
             LOBYTE(a4) = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                       && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
                       && WPP_GLOBAL_Control->Level >= 4u;
@@ -246,7 +251,7 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
             {
               this[5].LowPart = v36 - 1;
             }
-            QuadPart = (DelayZoneTelemetry *)WPP_GLOBAL_Control;
+            QuadPart = WPP_GLOBAL_Control;
             LOBYTE(a4) = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                       && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
                       && WPP_GLOBAL_Control->Level >= 4u;
@@ -310,13 +315,18 @@ unsigned __int8 __fastcall DelayZonePalmRejection::ProcessInput(
             v51,
             MessageGuid);
         }
-        QuadPart = (DelayZoneTelemetry *)this[16].QuadPart;
+        QuadPart = (WPP_TRACE_CONTROL_BLOCK *)this[16].QuadPart;
         if ( QuadPart && v32 )
         {
           v34 = v57;
           v66[0] = *(struct tagRECT *)v63;
           v66[1] = v64;
-          DelayZoneTelemetry::UpdatePointerAndDelayZoneInfo(QuadPart, v55[3], v66, (POINT *)v17, v57);
+          DelayZoneTelemetry::UpdatePointerAndDelayZoneInfo(
+            (DelayZoneTelemetry *)QuadPart,
+            v55[3],
+            v66,
+            (POINT *)v17,
+            v57);
           v57 = v34 + 1;
         }
       }

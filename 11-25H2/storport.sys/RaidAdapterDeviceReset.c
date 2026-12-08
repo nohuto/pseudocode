@@ -98,7 +98,7 @@ __int64 __fastcall RaidAdapterDeviceReset(__int64 a1, __int64 a2, __int64 a3)
             *(_QWORD *)(a1 + 8),
             a3,
             (__int64)Event,
-            (void (__fastcall *)(__int64, __int64, __int64))&RaidAdapterStopOnGatewayEmpty) )
+            (void (__fastcall *)(__int64, __int64, __int64))RaidAdapterStopOnGatewayEmpty) )
     {
       KeWaitForSingleObject(Event, Executive, 0, 0, (PLARGE_INTEGER)Timeout);
     }

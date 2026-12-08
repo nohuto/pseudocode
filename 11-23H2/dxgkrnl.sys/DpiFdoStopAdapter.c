@@ -129,7 +129,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
       KeReleaseMutex(Mutex, 0);
       if ( (DeviceExtension[3920] & 1) != 0 )
       {
-        DpiPnpNotifyGdi((__int64)a1, 0, (__int64)started, v8, 1, (__int64)a2);
+        DpiPnpNotifyGdi(a1, 0, (__int64)started, v8, 1, (__int64)a2);
       }
       else
       {
@@ -218,7 +218,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
       ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3320));
       KeLeaveCriticalRegion();
     }
-    DpiFdoDestroyRelatedObjects((__int64)a1, a2);
+    DpiFdoDestroyRelatedObjects(a1, a2);
     DpiBrightnessStopDevice(a1);
     DpiDestroyBlockList((__int64)DeviceExtension);
     if ( *((_DWORD *)DeviceExtension + 1000) != 3 )
@@ -254,7 +254,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
   {
     if ( v22 )
     {
-      v25 = DpiFdoStopDeviceAndReleasePostDisplayOwnership((__int64)a1);
+      v25 = DpiFdoStopDeviceAndReleasePostDisplayOwnership(a1);
       v33[0] = 30;
       v23 = v25;
       v35 = 0LL;
@@ -295,7 +295,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
   }
   if ( *((_QWORD *)DeviceExtension + 171) )
   {
-    DpiFdoDisconnectInterrupt((__int64)a1);
+    DpiFdoDisconnectInterrupt(a1);
   }
   v27 = (POHANDLE)*((_QWORD *)DeviceExtension + 61);
   if ( v27 )

@@ -38,7 +38,7 @@ void __fastcall PpmEventHgsCoresUnparkedCount(__int64 a1)
         v9 = (PpmHeteroHgsContainmentState & 8) != 0;
         PpmEventAddAffinityMaskAsSubset(
           0LL,
-          (_WORD *)(a1 + 16),
+          (struct _KAFFINITY_EX *)(a1 + 16),
           (__int64)v10,
           (__int64)v13,
           (__int64)UserData,

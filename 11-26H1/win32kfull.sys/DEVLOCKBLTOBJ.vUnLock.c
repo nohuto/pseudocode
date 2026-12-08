@@ -16,10 +16,11 @@
 void __fastcall DEVLOCKBLTOBJ::vUnLock(DEVLOCKBLTOBJ *this)
 {
   int v1; // eax
+  __int64 v3; // rcx
   struct _GRETHREAD *CurrentThread; // rax
-  int v4; // eax
-  __int64 v5; // rdx
-  signed __int32 v6[10]; // [rsp+0h] [rbp-28h] BYREF
+  int v5; // eax
+  __int64 v6; // rdx
+  signed __int32 v7[10]; // [rsp+0h] [rbp-28h] BYREF
 
   v1 = *((_DWORD *)this + 18);
   if ( (v1 & 0x1000) != 0 )
@@ -29,17 +30,17 @@ void __fastcall DEVLOCKBLTOBJ::vUnLock(DEVLOCKBLTOBJ *this)
     if ( (*((_DWORD *)this + 18) & 0x8000) != 0 )
     {
       DEVLOCKBLTOBJ::bDisposeTrgDco(this);
-      _InterlockedOr(v6, 0);
+      _InterlockedOr(v7, 0);
       DEVLOCKBLTOBJ::bDisposeSrcDco(this);
       *((_DWORD *)this + 18) &= ~0x8000u;
     }
     else
     {
       DEVLOCKBLTOBJ::bDisposeSrcDco(this);
-      _InterlockedOr(v6, 0);
+      _InterlockedOr(v7, 0);
       DEVLOCKBLTOBJ::bDisposeTrgDco(this);
     }
-    GreDecLockCount();
+    GreDecLockCount(v3);
     *((_DWORD *)this + 18) &= ~0x1000u;
     CurrentThread = GreGetCurrentThread();
     if ( CurrentThread )
@@ -50,7 +51,7 @@ void __fastcall DEVLOCKBLTOBJ::vUnLock(DEVLOCKBLTOBJ *this)
   }
   else if ( (v1 & 0x80000) != 0 )
   {
-    GreDecLockCount();
+    GreDecLockCount(this);
     *((_DWORD *)this + 18) &= ~0x80000u;
   }
   if ( *(_QWORD *)this )
@@ -81,15 +82,15 @@ void __fastcall DEVLOCKBLTOBJ::vUnLock(DEVLOCKBLTOBJ *this)
     *((_QWORD *)this + 1) = 0LL;
     *((_QWORD *)this + 4) = 0LL;
   }
-  v4 = *((_DWORD *)this + 18);
-  if ( (v4 & 8) != 0 )
+  v5 = *((_DWORD *)this + 18);
+  if ( (v5 & 8) != 0 )
   {
-    *((_DWORD *)this + 18) = v4 & 0xFFFFFFF7;
+    *((_DWORD *)this + 18) = v5 & 0xFFFFFFF7;
   }
-  v5 = *((_QWORD *)this + 2);
-  if ( v5 )
+  v6 = *((_QWORD *)this + 2);
+  if ( v6 )
   {
-    GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v5);
+    GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v6);
     *((_QWORD *)this + 2) = 0LL;
   }
 }

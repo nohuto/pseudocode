@@ -12,7 +12,13 @@
  *     UserIsWindowWithNoRedirectionBitmap
  */
 
-__int64 __fastcall GreGetDxSharedSurface(Gre::Base *a1, _QWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5, _QWORD *a6)
+__int64 __fastcall GreGetDxSharedSurface(
+        Gre::Base *a1,
+        _QWORD *a2,
+        struct _LUID *a3,
+        _DWORD *a4,
+        _DWORD *a5,
+        _QWORD *a6)
 {
   unsigned int v10; // ebp
   Gre::Base *v11; // rcx
@@ -39,9 +45,9 @@ __int64 __fastcall GreGetDxSharedSurface(Gre::Base *a1, _QWORD *a2, _DWORD *a3, 
   __int64 v32; // rdx
   __int64 v33; // rcx
   __int64 v34; // rax
-  __int64 *v35; // r14
-  __int64 v36; // rcx
-  __int64 v37; // rax
+  struct _LUID *v35; // r14
+  struct _LUID *v36; // rcx
+  struct _LUID v37; // rax
   char v38; // al
   __int64 v39; // rcx
   struct _GRETHREAD *v40; // rax
@@ -106,8 +112,8 @@ __int64 __fastcall GreGetDxSharedSurface(Gre::Base *a1, _QWORD *a2, _DWORD *a3, 
           *a4 = 87;
           *a5 = 1;
           *a6 = 0LL;
-          *a3 = 0;
-          a3[1] = 0;
+          a3->LowPart = 0;
+          a3->HighPart = 0;
           goto LABEL_34;
         }
         v32 = *(_QWORD *)(v27 + 192);
@@ -117,25 +123,25 @@ __int64 __fastcall GreGetDxSharedSurface(Gre::Base *a1, _QWORD *a2, _DWORD *a3, 
           if ( v33 && (*(_DWORD *)(v33 + 92) & 1) != 0 )
           {
             v34 = *(_QWORD *)(v33 + 552);
-            v35 = (__int64 *)(v27 + 200);
+            v35 = (struct _LUID *)(v27 + 200);
           }
           else
           {
-            v35 = (__int64 *)(v27 + 200);
+            v35 = (struct _LUID *)(v27 + 200);
             v34 = *(_QWORD *)(v27 + 200);
           }
           v26 = v16;
-          if ( (*a5 & 4) != 0 && (*(_DWORD *)(v27 + 244) & 0x100) == 0 && v34 != *(_QWORD *)a3 )
+          if ( (*a5 & 4) != 0 && (*(_DWORD *)(v27 + 244) & 0x100) == 0 && v34 != *a3 )
           {
             goto LABEL_52;
           }
           *a2 = v32;
           *a4 = *(_DWORD *)(v27 + 208);
           *a5 = SFMLOGICALSURFACE::uiDxPresentFlags((SFMLOGICALSURFACE *)v27);
-          v36 = *(_QWORD *)(v27 + 184);
-          if ( v36 && (*(_DWORD *)(v36 + 92) & 1) != 0 )
+          v36 = *(struct _LUID **)(v27 + 184);
+          if ( v36 && (v36[11].HighPart & 1) != 0 )
           {
-            v35 = (__int64 *)(v36 + 552);
+            v35 = v36 + 69;
           }
           v37 = *v35;
         }
@@ -143,7 +149,7 @@ __int64 __fastcall GreGetDxSharedSurface(Gre::Base *a1, _QWORD *a2, _DWORD *a3, 
         {
           v26 = v16;
           v43 = *(_QWORD *)(v27 + 184);
-          if ( (*a5 & 4) != 0 && (*(_DWORD *)(v43 + 92) & 0x400) == 0 && *(_QWORD *)(v43 + 552) != *(_QWORD *)a3 )
+          if ( (*a5 & 4) != 0 && (*(_DWORD *)(v43 + 92) & 0x400) == 0 && *(_QWORD *)(v43 + 552) != *a3 )
           {
 LABEL_52:
             v10 = -1071775484;
@@ -152,9 +158,9 @@ LABEL_52:
           *a2 = *(_QWORD *)(v43 + 544);
           *a4 = 87;
           *a5 = SFMLOGICALSURFACE::uiDxPresentFlags((SFMLOGICALSURFACE *)v27);
-          v37 = *(_QWORD *)(v43 + 552);
+          v37 = *(struct _LUID *)(v43 + 552);
         }
-        *(_QWORD *)a3 = v37;
+        *a3 = v37;
         v38 = SFMLOGICALSURFACE::uiDxPresentFlags((SFMLOGICALSURFACE *)v27);
         v39 = *(unsigned int *)(*(_QWORD *)(v27 + 184) + 68LL);
         if ( (v38 & 2) != 0 )

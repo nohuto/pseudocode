@@ -44,19 +44,19 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   char *v8; // rax
   __int64 v9; // r8
   __int64 *v10; // rax
-  __int64 v11; // rcx
-  __int64 v12; // rax
+  double v11; // rcx
+  double v12; // rax
   __m128d v13; // xmm6
   char *v14; // rax
   __int64 v15; // r8
   __int64 *v16; // rax
-  __int64 v17; // rcx
-  __int64 v18; // rax
+  double v17; // rcx
+  double v18; // rax
   __m128d v19; // xmm6
   char *v20; // rax
   __int64 v21; // r8
   __int64 *v22; // rax
-  __int64 v23; // rcx
+  double v23; // rcx
   double v24; // rax
   __m128d v25; // xmm6
   char *v26; // rax
@@ -104,27 +104,25 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   char *v68; // [rsp+88h] [rbp-78h] BYREF
   char *v69; // [rsp+90h] [rbp-70h] BYREF
   char *v70; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v71; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v72; // [rsp+A8h] [rbp-58h]
-  __int64 v73; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v74; // [rsp+B8h] [rbp-48h]
-  __int64 v75; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v76; // [rsp+C8h] [rbp-38h]
-  RTL_SRWLOCK *v77; // [rsp+D0h] [rbp-30h]
-  __int64 v78[2]; // [rsp+E8h] [rbp-18h] BYREF
-  __int64 v79[2]; // [rsp+F8h] [rbp-8h] BYREF
-  __int64 v80[2]; // [rsp+108h] [rbp+8h] BYREF
-  __int64 v81[2]; // [rsp+118h] [rbp+18h] BYREF
-  __int64 v82[3]; // [rsp+128h] [rbp+28h] BYREF
+  __m128d v71; // [rsp+A0h] [rbp-60h] BYREF
+  __m128d v72; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v73; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v74; // [rsp+C8h] [rbp-38h]
+  RTL_SRWLOCK *v75; // [rsp+D0h] [rbp-30h]
+  __int64 v76[2]; // [rsp+E8h] [rbp-18h] BYREF
+  __int64 v77[2]; // [rsp+F8h] [rbp-8h] BYREF
+  __int64 v78[2]; // [rsp+108h] [rbp+8h] BYREF
+  __int64 v79[2]; // [rsp+118h] [rbp+18h] BYREF
+  __int64 v80[3]; // [rsp+128h] [rbp+28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+198h] [rbp+98h]
-  __int64 (__fastcall ***v84)(_QWORD, void *, __int64 *); // [rsp+1A0h] [rbp+A0h] BYREF
-  char *v85; // [rsp+1A8h] [rbp+A8h] BYREF
-  __int64 v86; // [rsp+1B0h] [rbp+B0h] BYREF
-  __int64 v87; // [rsp+1B8h] [rbp+B8h] BYREF
+  RTL_SRWLOCK v82; // [rsp+1A0h] [rbp+A0h] BYREF
+  char *v83; // [rsp+1A8h] [rbp+A8h] BYREF
+  __int64 v84; // [rsp+1B0h] [rbp+B0h] BYREF
+  __int64 v85; // [rsp+1B8h] [rbp+B8h] BYREF
 
   v4 = (RTL_SRWLOCK *)((char *)this + 88);
   AcquireSRWLockExclusive((PSRWLOCK)this + 11);
-  v77 = v4;
+  v75 = v4;
   v66 = 0LL;
   v5 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, void *, _QWORD *)))a2->lpVtbl->QueryService)(
          a2,
@@ -141,14 +139,14 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       v60);
   }
   v6 = (winrt::Windows::Foundation::IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>(
-                                                 &v86,
+                                                 &v84,
                                                  v66);
   winrt::Windows::Foundation::IUnknown::operator=(
     (winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *)((char *)this + 144),
     v6);
-  if ( v86 )
+  if ( v84 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v86);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v84);
   }
   *(_QWORD *)&v63.m128d_f64[0] = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnWindowArrangementEvent;
   LODWORD(v63.m128d_f64[1]) = 0;
@@ -165,19 +163,19 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   v67 = v8;
   v10 = winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IWindowManagementEvents2<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::WindowArrangementEvent(
           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 18,
-          v78,
+          v76,
           v9,
           &v67);
-  v11 = *v10;
+  v11 = *(double *)v10;
   *v10 = 0LL;
-  v71 = v11;
-  v72 = v10[1];
+  v71.m128d_f64[0] = v11;
+  *(_QWORD *)&v71.m128d_f64[1] = v10[1];
   std::swap<winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>,0>(&v71, (__int64 *)this + 63);
-  v12 = v72;
-  v72 = *((_QWORD *)this + 64);
-  *((_QWORD *)this + 64) = v12;
-  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAA_XZ(&v71);
-  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAA_XZ(v78);
+  v12 = v71.m128d_f64[1];
+  v71.m128d_f64[1] = *((double *)this + 64);
+  *((double *)this + 64) = v12;
+  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAA_XZ((__int64 *)&v71);
+  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAA_XZ(v76);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v67);
   *(_QWORD *)&v63.m128d_f64[0] = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowJointResizeCompleted;
   LODWORD(v63.m128d_f64[1]) = 0;
@@ -194,21 +192,21 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   v68 = v14;
   v16 = winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IWindowManagementEvents2<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::ArrangedWindowJointResizeCompleted(
           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 18,
-          v79,
+          v77,
           v15,
           &v68);
-  v17 = *v16;
+  v17 = *(double *)v16;
   *v16 = 0LL;
-  v73 = v17;
-  v74 = v16[1];
-  std::swap<winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>,0>(&v73, (__int64 *)this + 65);
-  v18 = v74;
-  v74 = *((_QWORD *)this + 66);
-  *((_QWORD *)this + 66) = v18;
-  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(&v73);
-  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(v79);
+  v72.m128d_f64[0] = v17;
+  *(_QWORD *)&v72.m128d_f64[1] = v16[1];
+  std::swap<winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>,0>(&v72, (__int64 *)this + 65);
+  v18 = v72.m128d_f64[1];
+  v72.m128d_f64[1] = *((double *)this + 66);
+  *((double *)this + 66) = v18;
+  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ((__int64 *)&v72);
+  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(v77);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v68);
-  *(_QWORD *)&v63.m128d_f64[0] = &winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowResizeStarted;
+  *(_QWORD *)&v63.m128d_f64[0] = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowResizeStarted;
   LODWORD(v63.m128d_f64[1]) = 0;
   *(_QWORD *)v64 = (char *)this - 40;
   v19 = v63;
@@ -223,21 +221,19 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   v69 = v20;
   v22 = winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IWindowManagementEvents2<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::ArrangedWindowResizeStarted(
           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 18,
-          v80,
+          v78,
           v21,
           &v69);
-  v23 = *v22;
+  v23 = *(double *)v22;
   *v22 = 0LL;
-  *(_QWORD *)&v65.m128d_f64[0] = v23;
+  v65.m128d_f64[0] = v23;
   *(_QWORD *)&v65.m128d_f64[1] = v22[1];
-  std::swap<winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>,0>(
-    (__int64 *)&v65,
-    (__int64 *)this + 67);
+  std::swap<winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>,0>(&v65, (__int64 *)this + 67);
   v24 = v65.m128d_f64[1];
   v65.m128d_f64[1] = *((double *)this + 68);
   *((double *)this + 68) = v24;
   __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BEI_AA_impl_winrt__QEAA_XZ((__int64 *)&v65);
-  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BEI_AA_impl_winrt__QEAA_XZ(v80);
+  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BEI_AA_impl_winrt__QEAA_XZ(v78);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v69);
   *(_QWORD *)&v62.m128d_f64[0] = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnWindowMigrationEvent;
   LODWORD(v62.m128d_f64[1]) = 0;
@@ -253,13 +249,13 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   *(_QWORD *)&v62.m128d_f64[0] = v26;
   v28 = winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IWindowManagementEvents2<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::WindowMigrationEvent(
           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 18,
-          v81,
+          v79,
           v27,
           &v62);
   __4__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BHI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 69,
     v28);
-  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BHI_AA_impl_winrt__QEAA_XZ(v81);
+  __1__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BHI_AA_impl_winrt__QEAA_XZ(v79);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v62);
   QueryService = a2->lpVtbl->QueryService;
   v30 = *((_QWORD *)this + 12);
@@ -297,17 +293,17 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       v61);
   }
   lpVtbl = a2->lpVtbl;
-  v87 = 0LL;
+  v85 = 0LL;
   if ( ((int (__fastcall *)(struct IServiceProvider *, SID *, GUID *, __int64 *))lpVtbl->QueryService)(
          a2,
          &SID_VirtualDesktopNotificationService,
          &GUID_0cd45e71_d927_4f15_8b0a_8fef525337bf,
-         &v87) >= 0 )
+         &v85) >= 0 )
   {
     v61 = (_DWORD)this - 40;
     v36 = SmartCookie::Register<IVirtualDesktopNotificationService,long (IVirtualDesktopNotificationService::*)(IVirtualDesktopNotification *,unsigned long *),long (IVirtualDesktopNotificationService::*)(unsigned long),winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *>(
             (__int64)this + 288,
-            v87,
+            v85,
             v35);
     if ( v36 < 0 )
     {
@@ -419,12 +415,12 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       (const char *)(unsigned int)v50,
       v61);
   }
-  v84 = 0LL;
-  v51 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))a2->lpVtbl->QueryService)(
+  v82.Ptr = 0LL;
+  v51 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, RTL_SRWLOCK *))a2->lpVtbl->QueryService)(
           a2,
           &GUID_91adc416_4c36_457e_9bab_7e545e723826,
           &GUID_91adc416_4c36_457e_9bab_7e545e723826,
-          &v84);
+          &v82);
   if ( v51 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -435,14 +431,14 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       v61);
   }
   winrt::impl::as<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistController,ISnapAssistController,0>(
-    &v85,
-    v84);
+    &v83,
+    (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v82.Ptr);
   winrt::Windows::Foundation::IUnknown::operator=(
     (winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *)((char *)this + 152),
-    (winrt::Windows::Foundation::IUnknown *)&v85);
-  if ( v85 )
+    (winrt::Windows::Foundation::IUnknown *)&v83);
+  if ( v83 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v85);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v83);
   }
   *(_QWORD *)&v65.m128d_f64[0] = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnGuidedSnapAssistCompletedEvent;
   LODWORD(v65.m128d_f64[1]) = 0;
@@ -450,7 +446,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   v52 = v65;
   *(__m128d *)&v64[8] = v65;
   v53 = (char *)operator new(40LL);
-  v85 = v53;
+  v83 = v53;
   *(_OWORD *)(v53 + 8) = *(_OWORD *)v64;
   *((_QWORD *)v53 + 3) = *(_OWORD *)&_mm_unpackhi_pd(v52, v52);
   _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
@@ -459,41 +455,41 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   v70 = v53;
   v55 = winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_IGuidedSnapAssistController<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistController>::GuidedSnapAssistCompletedEvent(
           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 19,
-          v82,
+          v80,
           v54,
           &v70);
   v56 = *v55;
   *v55 = 0LL;
-  v76 = v55[1];
-  v75 = 0LL;
-  v86 = v56;
-  winrt::com_ptr<winrt::impl::IWeakReference>::operator=(&v75, (__int64 *)this + 71);
-  winrt::com_ptr<winrt::impl::IWeakReference>::operator=((__int64 *)this + 71, &v86);
-  if ( v86 )
+  v74 = v55[1];
+  v73 = 0LL;
+  v84 = v56;
+  winrt::com_ptr<winrt::impl::IWeakReference>::operator=(&v73, (__int64 *)this + 71);
+  winrt::com_ptr<winrt::impl::IWeakReference>::operator=((__int64 *)this + 71, &v84);
+  if ( v84 )
   {
-    winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v86);
+    winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v84);
   }
-  v57 = v76;
-  v76 = *((_QWORD *)this + 72);
+  v57 = v74;
+  v74 = *((_QWORD *)this + 72);
   *((_QWORD *)this + 72) = v57;
-  __1__event_revoker_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt___MP8type___abi_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(&v75);
-  __1__event_revoker_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt___MP8type___abi_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(v82);
+  __1__event_revoker_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt___MP8type___abi_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(&v73);
+  __1__event_revoker_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt___MP8type___abi_UIGuidedSnapAssistController_WindowSnapping_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(v80);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v70);
   v58 = *((_QWORD *)this + 52);
   if ( v58 )
   {
-    v86 = (__int64)this - 24;
+    v84 = (__int64)this - 24;
     v59 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v58 + 80LL))(v58);
     if ( v59 < 0 )
     {
       winrt::throw_hresult(v59);
     }
   }
-  if ( v84 )
+  if ( v82.Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v84);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v82);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v87);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v85);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v66);
   if ( v4 )
   {

@@ -31,7 +31,7 @@
 __int64 __fastcall TcglibEalLogCommand(int *a1, const char *a2, char a3, char a4, __int64 a5, __int64 a6)
 {
   int v6; // eax
-  const char *v7; // rdi
+  int *v7; // rdi
   int v11; // r11d
   int *v12; // rbx
   const wchar_t *v13; // rsi
@@ -54,7 +54,7 @@ __int64 __fastcall TcglibEalLogCommand(int *a1, const char *a2, char a3, char a4
   if ( v6 == 1431193940 )
   {
     v11 = a1[26];
-    v7 = (const char *)a1;
+    v7 = a1;
     v12 = (int *)*((_QWORD *)a1 + 3);
     v23 = *(_OWORD *)(a1 + 526);
     v20 = v11;
@@ -79,9 +79,9 @@ __int64 __fastcall TcglibEalLogCommand(int *a1, const char *a2, char a3, char a4
     }
     if ( v7 )
     {
-      v16 = v7 + 242;
-      v17 = v7 + 177;
-      v18 = v7 + 168;
+      v16 = (char *)v7 + 242;
+      v17 = (char *)v7 + 177;
+      v18 = (const char *)(v7 + 42);
     }
     else
     {

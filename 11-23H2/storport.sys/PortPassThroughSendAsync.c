@@ -44,10 +44,10 @@ __int64 __fastcall PortPassThroughSendAsync(
   v24 = 0LL;
   v25 = 0LL;
   v11 = 0LL;
-  v12 = PortPassThroughValidate((__int64)a1, a2, a3, a5, a6, (unsigned __int16 *)v22);
+  v12 = PortPassThroughValidate(a1, a2, a3, a5, a6, (unsigned __int16 *)v22);
   if ( v12 >= 0 )
   {
-    DataBuffer = (void *)PortPassThroughGetDataBuffer((__int64)v22, (__int64)a2, a3);
+    DataBuffer = (void *)PortPassThroughGetDataBuffer((__int64)v22, a2, a3);
     v14 = (__int64)DataBuffer;
     if ( a3 )
     {
@@ -88,7 +88,7 @@ __int64 __fastcall PortPassThroughSendAsync(
         CurrentStackLocation[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))PortpAsyncCompletion;
         CurrentStackLocation[-1].Context = v11;
         CurrentStackLocation[-1].Control = -32;
-        v12 = PortpEnableCancel((__int64)a2, v19);
+        v12 = PortpEnableCancel(a2, v19);
         if ( v12 == 259 )
         {
           IofCallDriver(a1, v16);

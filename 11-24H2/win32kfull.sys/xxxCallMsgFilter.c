@@ -11,12 +11,12 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
+__int64 __fastcall xxxCallMsgFilter(struct tagMSG *a1, __int64 a2)
 {
-  int v2; // r15d
+  unsigned int v2; // r15d
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v5; // rsi
-  int v6; // eax
+  UINT message; // eax
   unsigned int v8; // ebx
   unsigned int DLT; // eax
   __int64 v10; // rcx
@@ -42,8 +42,8 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
   {
     v5 = 0LL;
   }
-  v6 = *(_DWORD *)(a1 + 8);
-  if ( v6 == 576 || ((v6 - 281) & 0xFFFFFFFD) == 0 )
+  message = a1->message;
+  if ( message == 576 || ((message - 281) & 0xFFFFFFFD) == 0 )
   {
     return 0LL;
   }
@@ -80,7 +80,7 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
     v20 = 1;
   }
   if ( ((*(_BYTE *)(v5 + 728) | *(_BYTE *)(**(_QWORD **)(v5 + 512) + 16LL)) & 0x80u) != 0
-    && (unsigned int)xxxCallHook(v2, 0LL, a1, 6) )
+    && (unsigned int)xxxCallHook(v2, 0LL, (__int64)a1, 6) )
   {
     if ( v21 && v20 && DomainLockRef )
     {
@@ -112,7 +112,7 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
       }
       return 0LL;
     }
-    v8 = xxxCallHook(v2, 0LL, a1, -1);
+    v8 = xxxCallHook(v2, 0LL, (__int64)a1, -1);
     if ( v21 && v20 && DomainLockRef )
     {
       if ( v16 )

@@ -39,7 +39,7 @@ __int64 __fastcall PopDirectedDripsIdleResiliencyCallback(int a1, char a2)
     PopQueueDirectedDripsWork(v7, 0x400uLL);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C3F248, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C3F248);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C3F248);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C3F248);
     v6 = 259;

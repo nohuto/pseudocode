@@ -86,7 +86,7 @@ __int64 __fastcall HalpTimerConfigureInterrupt(
   v44 = a3;
   v48 = a6 & 0x3FFFFFFF | v48 & 0xC0000000 | 0x40000000;
   v47 = v11;
-  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)a7);
+  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a7);
   v41 = &v42;
   v13 = -1073741637;
   LODWORD(v42) = a6 & 0x3FFFFFFF;
@@ -189,7 +189,7 @@ LABEL_11:
 LABEL_27:
     if ( a2 == 209 )
     {
-      HalpTimerCriticalClockSource = v36;
+      HalpTimerCriticalClockSource[0] = v36;
       HalpTimerCriticalClockSourceCount = 1;
     }
   }

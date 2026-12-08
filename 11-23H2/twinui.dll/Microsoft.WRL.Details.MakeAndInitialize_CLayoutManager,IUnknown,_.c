@@ -53,7 +53,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CLayoutManager,IUn
       }
       if ( CanCastTo >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)*a1 + 8LL))(*a1);
       }
     }
     if ( v4 )

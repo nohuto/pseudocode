@@ -38,13 +38,13 @@ __int64 __fastcall MiMarkRetpolineBits(__int64 a1, __int64 a2, int a3)
     v10 = v7 - v5;
     if ( !RtlAreBitsClearEx((unsigned __int64 *)&qword_140E2D9D8, v5, v7 - v5) )
     {
-      RtlClearBitsEx((__int64)&qword_140E2D9D8, v5, v10);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)&qword_140E2D9D8, v5, v10);
       goto LABEL_8;
     }
   }
   if ( (unsigned int)MiSplitBitmapPages(4u, (__int64)qword_140E2D9E0 + (v5 >> 3), v7 + (v5 & 7) - v5) )
   {
-    RtlSetBitsEx((__int64)&qword_140E2D9D8, v5, v10);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)&qword_140E2D9D8, v5, v10);
   }
   else
   {

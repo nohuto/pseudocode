@@ -10,14 +10,14 @@
  *     <none>
  */
 
-char __fastcall KiIsThreadStateControlledByProcessor(__int64 a1, __int64 a2)
+char __fastcall KiIsThreadStateControlledByProcessor(_KTHREAD *a1, struct _KPRCB *a2)
 {
   int v2; // r8d
   char result; // al
-  char v4; // dl
+  int v4; // edx
 
-  v2 = *(unsigned __int8 *)(a1 + 388);
-  if ( *(_DWORD *)(a1 + 536) != *(_DWORD *)(a2 + 36) )
+  v2 = a1->WaitBlockFill6[68];
+  if ( a1->NextProcessor != a2->Number )
   {
     return 0;
   }
@@ -28,8 +28,8 @@ char __fastcall KiIsThreadStateControlledByProcessor(__int64 a1, __int64 a2)
     {
       return 0;
     }
-    v4 = *(_BYTE *)(a1 + 112) & 7;
-    if ( (unsigned __int8)(v4 - 3) <= 3u || v4 == 1 )
+    v4 = a1->WaitRegister.Flags & 7;
+    if ( (unsigned __int8)(v4 - 3) <= 3u || (_BYTE)v4 == 1 )
     {
       return 0;
     }

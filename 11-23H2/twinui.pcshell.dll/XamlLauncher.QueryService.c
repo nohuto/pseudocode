@@ -11,12 +11,12 @@
 // Hidden C++ exception states: #wind=1
 HRESULT __fastcall XamlLauncher::QueryService(XamlLauncher *this, const struct _GUID *a2, struct _GUID *a3, void **a4)
 {
-  int v5; // edi
+  HRESULT v5; // edi
   __int64 v6; // rax
   char *v7; // rcx
   char *v8; // rcx
   void *v9; // rcx
-  int CanCastTo; // ebx
+  HRESULT CanCastTo; // ebx
   IUnknown *v12; // rcx
 
   v5 = 0;
@@ -84,7 +84,7 @@ HRESULT __fastcall XamlLauncher::QueryService(XamlLauncher *this, const struct _
         return CanCastTo;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     return CanCastTo;
   }
   v12 = (IUnknown *)*((_QWORD *)this - 4);

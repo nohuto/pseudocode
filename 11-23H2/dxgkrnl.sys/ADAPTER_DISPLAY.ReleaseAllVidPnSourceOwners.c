@@ -19,7 +19,7 @@
 
 void __fastcall ADAPTER_DISPLAY::ReleaseAllVidPnSourceOwners(PERESOURCE **this, PERESOURCE **a2)
 {
-  struct ADAPTER_RENDER *v4; // rcx
+  PERESOURCE **v4; // rcx
   unsigned int i; // edi
 
   if ( a2 && !DXGADAPTER::IsCoreResourceExclusiveOwner(a2[2]) )
@@ -51,8 +51,8 @@ void __fastcall ADAPTER_DISPLAY::ReleaseAllVidPnSourceOwners(PERESOURCE **this, 
       0LL);
   }
   WdLogSingleEntry1(4LL, (__int64)this);
-  v4 = (struct ADAPTER_RENDER *)this[2][366];
-  if ( v4 && v4 == (struct ADAPTER_RENDER *)a2 )
+  v4 = (PERESOURCE **)this[2][366];
+  if ( v4 && v4 == a2 )
   {
     ADAPTER_DISPLAY::DisableAllPrimaries(this, a2);
   }

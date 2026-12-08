@@ -51,6 +51,7 @@
  *     VslpLockMdlForTransfer
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall VslpLockPagesForTransfer(__int64 a1, struct _MDL *a2, unsigned int a3, char a4, char a5)
 {
   char v5; // di
@@ -143,7 +144,7 @@ __int64 __fastcall VslpLockPagesForTransfer(__int64 a1, struct _MDL *a2, unsigne
           break;
         }
       }
-      v15 = VslpLockMdlForTransfer(v8, (__int64)Pool2, v5);
+      v15 = VslpLockMdlForTransfer(v8, Pool2, v5);
       if ( v15 >= 0 )
       {
         *(_DWORD *)(a1 + 64) |= 8u;
@@ -160,7 +161,7 @@ __int64 __fastcall VslpLockPagesForTransfer(__int64 a1, struct _MDL *a2, unsigne
 LABEL_23:
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v18 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&VslpReservedTransferLock, 0LL);
+      v18 = (AutoBoost *)KeAbPreAcquire((__int64)&VslpReservedTransferLock, 0LL, 0LL, (struct _KLOCK_ENTRIES *)a4);
       v20 = v18;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&VslpReservedTransferLock, 0LL) )
       {

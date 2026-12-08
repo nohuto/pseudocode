@@ -32,47 +32,45 @@
 NTSTATUS __stdcall PsLookupProcessByProcessId(HANDLE ProcessId, PEPROCESS *Process)
 {
   struct _KTHREAD *CurrentThread; // rdi
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  unsigned __int64 v6; // rbx
+  unsigned __int64 v4; // rbx
   PESILO CurrentServerSilo; // rsi
-  bool v8; // zf
-  signed __int32 v10[10]; // [rsp+0h] [rbp-28h] BYREF
+  bool v6; // zf
+  signed __int32 v8[10]; // [rsp+0h] [rbp-28h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v6 = PspReferenceCidTableEntry((__int64)ProcessId, 3);
-  if ( v6 )
+  v4 = PspReferenceCidTableEntry((__int64)ProcessId, 3);
+  if ( v4 )
   {
     CurrentServerSilo = PsGetCurrentServerSilo();
-    if ( (*(_DWORD *)(v6 + 1124) & 0x4000000) == 0 )
+    if ( (*(_DWORD *)(v4 + 1124) & 0x4000000) == 0 )
     {
-      _InterlockedOr(v10, 0);
-      if ( (*(_QWORD *)(v6 + 1080) & 1) != 0 )
+      _InterlockedOr(v8, 0);
+      if ( (*(_QWORD *)(v4 + 1080) & 1) != 0 )
       {
-        ExfAcquireReleasePushLockExclusive((volatile signed __int64 *)(v6 + 1080));
+        ExfAcquireReleasePushLockExclusive((volatile signed __int64 *)(v4 + 1080));
       }
-      if ( (*(_DWORD *)(v6 + 1124) & 0x4000000) == 0 )
+      if ( (*(_DWORD *)(v4 + 1124) & 0x4000000) == 0 )
       {
         goto LABEL_13;
       }
     }
-    if ( !PsIsProcessInSilo((struct _KPROCESS *)v6, (__int64)CurrentServerSilo) )
+    if ( !PsIsProcessInSilo((struct _KPROCESS *)v4, (__int64)CurrentServerSilo) )
     {
 LABEL_13:
-      ObfDereferenceObjectWithTag((PVOID)v6, 'tlfD');
-      v6 = 0LL;
+      ObfDereferenceObjectWithTag((PVOID)v4, 'tlfD');
+      v4 = 0LL;
     }
   }
-  v8 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v8 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v6 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v6 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v5, v4);
+    KiCheckForKernelApcDelivery();
   }
-  if ( !v6 )
+  if ( !v4 )
   {
     return STATUS_INVALID_CID;
   }
-  *Process = (PEPROCESS)v6;
+  *Process = (PEPROCESS)v4;
   return 0;
 }

@@ -26,7 +26,7 @@ void __fastcall MiReleaseDriverPtes(unsigned __int64 a1, __int64 a2)
   unsigned __int64 v7; // rcx
   __int64 v8; // rbp
   int v9; // eax
-  __int64 v10; // rsi
+  unsigned __int64 v10; // rsi
   int v11; // ebx
   int v12; // r14d
   ULONG v13; // ebp
@@ -47,7 +47,7 @@ void __fastcall MiReleaseDriverPtes(unsigned __int64 a1, __int64 a2)
   }
   v5 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  MiLockDriverMappings((__int64)CurrentThread);
+  MiLockDriverMappings(CurrentThread);
   SystemArgument1 = (char *)stru_140E2D510.SchedulerApc.SystemArgument1;
   if ( !stru_140E2D510.SchedulerApc.SystemArgument1 )
   {
@@ -82,7 +82,7 @@ LABEL_3:
     if ( (v9 & 2) != 0 )
     {
 LABEL_17:
-      MiUnlockDriverMappings((__int64)CurrentThread);
+      MiUnlockDriverMappings(CurrentThread);
       return;
     }
     RtlClearBits((PRTL_BITMAP)SystemArgument1 + 1, v8, NumberToClear);
@@ -111,7 +111,7 @@ LABEL_17:
             MiGetPteAddress(*((_QWORD *)SystemArgument1 + 1));
             PdeAddress = MiGetPdeAddress(v16);
             RtlClearBits((PRTL_BITMAP)(SystemArgument1 + 40), (PdeAddress - v18) >> 3, v19);
-            MiDecommitSystemPageTables(v16, v16 + (v15 << 16), 11LL);
+            MiDecommitSystemPageTables(v16, v16 + (v15 << 16), 11);
           }
         }
       }
@@ -127,7 +127,7 @@ LABEL_17:
   {
     stru_140E2D510.SchedulerApc.SystemArgument1 = *(PVOID *)SystemArgument1;
   }
-  MiUnlockDriverMappings((__int64)CurrentThread);
-  MiReturnSystemVa(v10, v10 + (unsigned int)(v20 << 16), 11LL);
+  MiUnlockDriverMappings(CurrentThread);
+  MiReturnSystemVa(v10, v10 + (unsigned int)(v20 << 16), 11);
   ExFreePoolWithTag(SystemArgument1, 0);
 }

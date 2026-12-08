@@ -15,15 +15,15 @@
  *     memmove
  */
 
-void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
+void __fastcall ExpExpandResourceOwnerTable(PERESOURCE a1, _KLOCK_QUEUE_HANDLE *a2)
 {
-  _DWORD *v2; // rsi
-  unsigned int v5; // ebx
+  POWNER_ENTRY OwnerTable; // rsi
+  unsigned int TableSize; // ebx
   unsigned __int64 v6; // rdi
   unsigned int v7; // r12d
   unsigned __int64 OldIrql; // r13
-  _DWORD *Pool2; // r13
-  KSPIN_LOCK *v10; // rdi
+  struct _OWNER_ENTRY *Pool2; // r13
+  KSPIN_LOCK *p_SpinLock; // rdi
   unsigned __int64 v11; // r14
   unsigned __int64 v12; // rsi
   unsigned __int8 CurrentIrql; // al
@@ -40,12 +40,12 @@ void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
   int v24; // eax
   _DWORD *v25; // r8
 
-  v2 = *(_DWORD **)(a1 + 16);
-  if ( v2 )
+  OwnerTable = a1->OwnerTable;
+  if ( OwnerTable )
   {
-    v5 = v2[2];
-    v7 = v5 + 4;
-    if ( v5 + 4 < v5 )
+    TableSize = OwnerTable->TableSize;
+    v7 = TableSize + 4;
+    if ( TableSize + 4 < TableSize )
     {
       return;
     }
@@ -57,11 +57,11 @@ void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
   }
   else
   {
-    v5 = 0;
+    TableSize = 0;
     LODWORD(v6) = 48;
     v7 = 3;
   }
-  KxReleaseQueuedSpinLock((signed __int64)a2);
+  KxReleaseQueuedSpinLock(a2);
   OldIrql = a2->OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -78,22 +78,22 @@ void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
       SchedulerAssist[5] &= v16;
       if ( v17 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
-  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)v6, 'aTeR');
+  Pool2 = (struct _OWNER_ENTRY *)ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)v6, 'aTeR');
   if ( Pool2 )
   {
-    v10 = (KSPIN_LOCK *)(a1 + 96);
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), a2);
-    if ( v2 == *(_DWORD **)(a1 + 16) && (!v2 || v5 == v2[2]) )
+    p_SpinLock = &a1->SpinLock;
+    KeAcquireInStackQueuedSpinLock(&a1->SpinLock, a2);
+    if ( OwnerTable == a1->OwnerTable && (!OwnerTable || TableSize == OwnerTable->TableSize) )
     {
-      memmove(Pool2, v2, 16LL * v5);
-      Pool2[2] = v7;
-      *(_QWORD *)(a1 + 16) = Pool2;
-      KxReleaseQueuedSpinLock((signed __int64)a2);
+      memmove(Pool2, OwnerTable, 16LL * TableSize);
+      Pool2->TableSize = v7;
+      a1->OwnerTable = Pool2;
+      KxReleaseQueuedSpinLock(a2);
       v11 = a2->OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -107,23 +107,23 @@ void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
           v21[5] &= v20;
           if ( v17 )
           {
-            KiRemoveSystemWorkPriorityKick(v19);
+            KiRemoveSystemWorkPriorityKick((__int64)v19);
           }
         }
       }
       __writecr8(v11);
-      if ( v2 )
+      if ( OwnerTable )
       {
-        ExFreePoolWithTag(v2, 0);
+        ExFreePoolWithTag(OwnerTable, 0);
       }
-      if ( !v5 )
+      if ( !TableSize )
       {
-        LOBYTE(v5) = 1;
+        LOBYTE(TableSize) = 1;
       }
     }
     else
     {
-      KxReleaseQueuedSpinLock((signed __int64)a2);
+      KxReleaseQueuedSpinLock(a2);
       v12 = a2->OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -137,7 +137,7 @@ void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
           v25[5] &= v24;
           if ( v17 )
           {
-            KiRemoveSystemWorkPriorityKick(v23);
+            KiRemoveSystemWorkPriorityKick((__int64)v23);
           }
         }
       }
@@ -148,8 +148,8 @@ void __fastcall ExpExpandResourceOwnerTable(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
   else
   {
     KeDelayExecutionThread(0, 0, &ExShortTime);
-    v10 = (KSPIN_LOCK *)(a1 + 96);
+    p_SpinLock = &a1->SpinLock;
   }
-  KeGetCurrentThread()->ResourceIndex = v5;
-  KeAcquireInStackQueuedSpinLock(v10, a2);
+  KeGetCurrentThread()->ResourceIndex = TableSize;
+  KeAcquireInStackQueuedSpinLock(p_SpinLock, a2);
 }

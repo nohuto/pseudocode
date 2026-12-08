@@ -66,7 +66,7 @@ __int64 __fastcall CheckRuntimeBlockList(
     }
     for ( i = 0; i < v10; ++i )
     {
-      DxgkFreeUnicodeString((__int64)&v12[i]);
+      DxgkFreeUnicodeString(&v12[i]);
     }
   }
   return BlockListStrings;

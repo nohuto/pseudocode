@@ -20,7 +20,7 @@ char __fastcall Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV1::
   v2 = 0;
   v6 = 0;
   _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-    v4,
+    (HSTRING_HEADER *)v4,
     (__int64)this,
     (__int64)&v5,
     (__int64)&v6);

@@ -171,7 +171,7 @@ LABEL_13:
   if ( !(_QWORD)xmmword_140E36280 )
   {
 LABEL_46:
-    RtlAvlInsertNodeEx((__int64 *)&xmmword_140E36280, (unsigned __int64)v19, v20, (_QWORD *)a1);
+    RtlAvlInsertNodeEx((LIST_ENTRY *)&xmmword_140E36280, (unsigned __int64)v19, v20, (_QWORD *)a1);
     v22 = 0;
     goto LABEL_47;
   }

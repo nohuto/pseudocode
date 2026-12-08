@@ -9,7 +9,7 @@
 
 char __fastcall LfsIsLastRecordRestart(__int64 a1, char *a2, __int64 a3)
 {
-  bool v4; // bl
+  char v4; // bl
   __int64 v5; // r9
   ULONG v6; // ecx
   __int64 v7; // rdi

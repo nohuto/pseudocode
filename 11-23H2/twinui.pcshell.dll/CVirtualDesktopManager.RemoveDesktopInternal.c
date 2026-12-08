@@ -164,7 +164,7 @@ LABEL_39:
             {
               wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
                 &v30,
-                (__int64)v27);
+                (struct IUnknown *)v27);
               *(_QWORD *)&v31 = &v30;
               *((_QWORD *)&v31 + 1) = &v31;
               v18 = std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>(
@@ -251,7 +251,7 @@ LABEL_22:
             SwitcherType = CVirtualDesktopManager::GetSwitcherType((__int64)this - 8);
             VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyedActivity::Stop(
               (__int64)v37,
-              (__int64)v25,
+              v25,
               (__int64)v27,
               SwitcherType);
             updated = 0;

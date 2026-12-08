@@ -26,7 +26,7 @@ char __fastcall RtlpInitializeHeapSegment(
         unsigned __int64 a8)
 {
   unsigned __int64 v8; // r12
-  __int64 v10; // r15
+  signed __int64 v10; // r15
   struct _PEB *v11; // rax
   __int64 v13; // r14
   char *v14; // r8

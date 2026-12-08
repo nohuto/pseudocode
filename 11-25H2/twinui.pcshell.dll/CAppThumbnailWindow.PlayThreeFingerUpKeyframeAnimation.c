@@ -79,7 +79,7 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerUpKeyframeAnimation(
            &v20,
            v18);
     v8 = (char *)this + 536;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 67, v7);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 67, v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
     v9 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))v6;
     if ( *(_QWORD *)v6 )

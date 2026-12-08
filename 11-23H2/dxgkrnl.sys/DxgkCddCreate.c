@@ -42,7 +42,7 @@ __int64 __fastcall DxgkCddCreate(
   int CddDeviceAndContextForCurrentSession; // eax
   __int64 v18; // rbx
   struct DXGDEVICE *v19; // r13
-  char *v20; // rsi
+  __int64 v20; // rsi
   int v21; // eax
   __int64 v22; // rcx
   __int64 v23; // r8
@@ -197,8 +197,8 @@ LABEL_67:
       0LL,
       0LL);
   }
-  v20 = (char *)*((_QWORD *)v19 + 235);
-  if ( v20 && !*((_QWORD *)v20 + 365) )
+  v20 = *((_QWORD *)v19 + 235);
+  if ( v20 && !*(_QWORD *)(v20 + 2920) )
   {
     WdLogSingleEntry1(1LL, 240LL);
     DxgkLogInternalTriageEvent(
@@ -333,15 +333,15 @@ LABEL_67:
   *((_DWORD *)a8 + 5) = *((_DWORD *)a1 + 705);
   if ( v20 )
   {
-    *(_DWORD *)a7 = *((_DWORD *)v20 + 103);
-    *((_DWORD *)a7 + 1) = *((_DWORD *)v20 + 104);
-    *((_DWORD *)a7 + 2) = *((_DWORD *)v20 + 105);
-    *((_DWORD *)a7 + 3) = *((_DWORD *)v20 + 106);
-    *((_DWORD *)a7 + 4) = *((_DWORD *)v20 + 107);
-    *((_DWORD *)a7 + 5) = *((_DWORD *)v20 + 705);
-    if ( (*((_DWORD *)v20 + 109) & 0x100) == 0 )
+    *(_DWORD *)a7 = *(_DWORD *)(v20 + 412);
+    *((_DWORD *)a7 + 1) = *(_DWORD *)(v20 + 416);
+    *((_DWORD *)a7 + 2) = *(_DWORD *)(v20 + 420);
+    *((_DWORD *)a7 + 3) = *(_DWORD *)(v20 + 424);
+    *((_DWORD *)a7 + 4) = *(_DWORD *)(v20 + 428);
+    *((_DWORD *)a7 + 5) = *(_DWORD *)(v20 + 2820);
+    if ( (*(_DWORD *)(v20 + 436) & 0x100) == 0 )
     {
-      a1 = v20;
+      a1 = (char *)v20;
     }
   }
   else

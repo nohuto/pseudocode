@@ -8,6 +8,6 @@
 
 void __fastcall CCallback::~CCallback(CCallback *this)
 {
-  SafeRelease<IViewSettings>((__int64 *)this);
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

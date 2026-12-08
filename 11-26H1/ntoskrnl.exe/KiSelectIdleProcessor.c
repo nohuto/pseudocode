@@ -11,11 +11,17 @@
  *     RtlCopyVolatileMemory
  */
 
-__int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, char *a6)
+__int64 __fastcall KiSelectIdleProcessor(
+        struct _KAFFINITY_EX *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        char *a6)
 {
   __int64 v6; // rbp
   __int64 v11; // rax
-  __int64 v12; // rbx
+  unsigned __int64 v12; // rbx
   unsigned __int64 v13; // r15
   unsigned __int64 v14; // rbx
   __int64 v15; // rcx
@@ -29,7 +35,7 @@ __int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __in
   unsigned __int64 v23; // rax
   int v24; // edx
   __int64 v26; // rdx
-  __int64 v27; // rcx
+  unsigned __int64 v27; // rcx
   unsigned __int64 v28; // r8
   unsigned __int64 v29; // r9
   __int64 v30; // rax
@@ -57,13 +63,13 @@ __int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __in
     goto LABEL_2;
   }
   v26 = *(unsigned __int16 *)(a4 + 136);
-  if ( (unsigned __int16)v26 >= *a1 )
+  if ( (unsigned __int16)v26 >= a1->Count )
   {
     v27 = 0LL;
   }
   else
   {
-    v27 = *(_QWORD *)&a1[4 * v26 + 4];
+    v27 = a1->Bitmap[v26];
   }
   v28 = *(_QWORD *)(a4 + 128);
   v29 = v27 & v28;
@@ -81,13 +87,13 @@ __int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __in
 LABEL_2:
     memset_0(Destination, 0, sizeof(Destination));
     v11 = *(unsigned __int16 *)(a4 + 136);
-    if ( (unsigned __int16)v11 >= *a1 )
+    if ( (unsigned __int16)v11 >= a1->Count )
     {
       v12 = 0LL;
     }
     else
     {
-      v12 = *(_QWORD *)&a1[4 * v11 + 4];
+      v12 = a1->Bitmap[v11];
     }
     v13 = *(_QWORD *)(a4 + 8);
     v14 = v13 & *(_QWORD *)(a4 + 8LL * *((int *)a6 + 1) + 16) & v12;
@@ -174,7 +180,7 @@ LABEL_10:
               if ( !*(_BYTE *)(a2 + 32) )
               {
                 _disable();
-                KiUpdateTotalCyclesCurrentThread(a2, *(_QWORD *)(a2 + 8), 0LL);
+                KiUpdateTotalCyclesCurrentThread((struct _KPRCB *)a2, *(_QWORD *)(a2 + 8), 0LL);
                 CurrentPrcb = KeGetCurrentPrcb();
                 SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
                 if ( SchedulerAssist )
@@ -189,7 +195,7 @@ LABEL_10:
                   while ( v44 != v43 );
                   if ( (v43 & 0x200000) != 0 )
                   {
-                    KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                    KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
                 }
                 _enable();

@@ -20,7 +20,7 @@
 ULONG64 __fastcall MiEmptyDecayClusterTimers(__int64 a1)
 {
   ULONG64 result; // rax
-  unsigned __int64 v3; // rdx
+  ULONG64 v3; // rdx
   __int64 v4; // rax
   __int64 v5; // r13
   unsigned int v6; // r12d

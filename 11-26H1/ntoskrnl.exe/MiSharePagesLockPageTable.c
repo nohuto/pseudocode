@@ -39,7 +39,7 @@ __int64 __fastcall MiSharePagesLockPageTable(__int64 a1, __int64 a2)
   __int64 v23; // r9
   _QWORD *v24; // [rsp+20h] [rbp-68h]
   __int64 v25; // [rsp+30h] [rbp-58h]
-  unsigned __int64 v26; // [rsp+90h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v26; // [rsp+90h] [rbp+8h] BYREF
   int v27; // [rsp+98h] [rbp+10h]
   __int64 v28; // [rsp+A0h] [rbp+18h]
   __int64 v29; // [rsp+A8h] [rbp+20h]
@@ -61,7 +61,7 @@ __int64 __fastcall MiSharePagesLockPageTable(__int64 a1, __int64 a2)
       *(_DWORD *)(a1 + 20) |= 8u;
       return 3221226029LL;
     }
-    v20 = MiLockLowestValidPageTableEx(v6, v7, &v26, 0);
+    v20 = MiLockLowestValidPageTableEx(v6, v7, (unsigned __int64 *)&v26, 0);
     *(_QWORD *)(a1 + 56) = v20;
     if ( v20 != (volatile signed __int64 *)v8 )
     {
@@ -105,12 +105,12 @@ __int64 __fastcall MiSharePagesLockPageTable(__int64 a1, __int64 a2)
       return 3221225473LL;
     }
     v16 = (const __m128i *)(v15 - 0x220000000000LL);
-    LODWORD(v26) = 0;
+    v26.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v15 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v26);
+        KeYieldProcessorEx(&v26);
       }
       while ( *(__int64 *)(v15 - 0x21FFFFFFFFE8LL) < 0 );
       v13 = v29;

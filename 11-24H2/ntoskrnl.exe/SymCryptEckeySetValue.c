@@ -151,7 +151,7 @@ LABEL_54:
           {
             SymCryptIntToModElement((__int64)v19, *(_QWORD *)(v12 + 624), v32, v31, v39);
             SymCryptModDivPow2(*(_QWORD *)(v12 + 624), v32, *(_DWORD *)(v12 + 64), v32, (__int64)v31, v39);
-            SymCryptModElementToInt(*(_DWORD **)(v12 + 624), (__int64)v32, (__int64)v19, (__int64)v31, v39);
+            SymCryptModElementToInt(*(PRKSEMAPHORE *)(v12 + 624), (__int64)v32, (__int64)v19, (__int64)v31, v39);
           }
         }
         else

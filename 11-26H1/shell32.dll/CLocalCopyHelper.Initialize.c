@@ -43,7 +43,7 @@ __int64 __fastcall CLocalCopyHelper::Initialize(CLocalCopyHelper *this, struct I
   int v25; // [rsp+78h] [rbp+Fh] BYREF
   unsigned __int16 *v26; // [rsp+80h] [rbp+17h] BYREF
   LPVOID pv; // [rsp+88h] [rbp+1Fh] BYREF
-  __int64 *v28; // [rsp+90h] [rbp+27h] BYREF
+  struct IPropertyStore *v28; // [rsp+90h] [rbp+27h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
   if ( *((_QWORD *)this + 4) )

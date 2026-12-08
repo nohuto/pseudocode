@@ -48,7 +48,7 @@ __int64 __fastcall PspInsertProcess(
   _QWORD *v18; // rcx
   _QWORD *v19; // rax
   char v20; // r14
-  PEPROCESS v21; // rdx
+  __int64 v21; // rdx
   struct _ACCESS_STATE *v22; // rsi
   int v23; // r13d
   __int64 v24; // rcx
@@ -96,7 +96,7 @@ __int64 __fastcall PspInsertProcess(
          AccessState >= 0))
     && (AccessState = PspInheritSyscallProvider(Object, a2), AccessState >= 0) )
   {
-    PspLockProcessListExclusive((__int64)CurrentThread);
+    PspLockProcessListExclusive(CurrentThread);
     v18 = (_QWORD *)qword_140F069A8;
     v19 = Object + 59;
     if ( *(__int64 **)qword_140F069A8 != &PsActiveProcessHead )
@@ -108,7 +108,7 @@ __int64 __fastcall PspInsertProcess(
     *v18 = v19;
     qword_140F069A8 = (__int64)(Object + 59);
     Object[207] = ++PspProcessSequenceNumber;
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     if ( (*(_DWORD *)(Process + 500) & 8) != 0 )
     {
       AccessState = -1073741558;
@@ -138,27 +138,21 @@ __int64 __fastcall PspInsertProcess(
           _InterlockedOr((volatile signed __int32 *)Object + 125, 2u);
         }
         v20 = 0;
-        if ( !a2 || (v21 = PsInitialSystemProcess, (PEPROCESS)a2 != PsInitialSystemProcess) )
+        if ( !a2 || (v21 = (__int64)PsInitialSystemProcess, (PEPROCESS)a2 != PsInitialSystemProcess) )
         {
           if ( (a6 & 2) != 0 )
           {
-            v21 = (PEPROCESS)Object;
+            v21 = (__int64)Object;
             v20 = 1;
           }
           else
           {
-            v21 = (PEPROCESS)Process;
+            v21 = Process;
           }
         }
         v22 = a8;
         v23 = v32;
-        AccessState = SeCreateAccessStateEx(
-                        0LL,
-                        (__int64)v21,
-                        a8,
-                        &a8[1].OperationID,
-                        v32,
-                        (_DWORD *)PsProcessType + 19);
+        AccessState = SeCreateAccessStateEx(0LL, v21, a8, &a8[1].OperationID, v32, (_DWORD *)PsProcessType + 19);
         if ( AccessState >= 0 )
         {
           ObfReferenceObjectWithTag(Object, 'rCsP');

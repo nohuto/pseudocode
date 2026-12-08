@@ -11,7 +11,7 @@
 
 __int64 __fastcall NetSetupKnobCollection::Open(NetSetupKnobCollection *this, ACCESS_MASK a2, KRegKey *a3)
 {
-  int *v5; // rbp
+  struct _GUID *v5; // rbp
   __int64 v6; // rdx
   int v7; // ebx
   wchar_t v9[256]; // [rsp+40h] [rbp-238h] BYREF
@@ -20,7 +20,7 @@ __int64 __fastcall NetSetupKnobCollection::Open(NetSetupKnobCollection *this, AC
   {
     NT_ASSERT("accessMask == (0x0001)");
   }
-  v5 = (int *)(*((_QWORD *)this + 3) + 12LL);
+  v5 = (struct _GUID *)(*((_QWORD *)this + 3) + 12LL);
   netsetupBuildObjectPath(2LL, v5, 0, 1, v9);
   v7 = KRegKey::Open(a3 + 1, 1u, v9, 0LL);
   if ( v7 == -1073741772 )

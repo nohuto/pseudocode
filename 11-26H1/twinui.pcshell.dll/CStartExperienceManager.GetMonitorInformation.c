@@ -44,7 +44,7 @@ __int64 __fastcall CStartExperienceManager::GetMonitorInformation(
   __int64 v18; // r9
   int v19; // esi
   HWND WindowW; // rbx
-  __int64 *DisplayMonitorInfoForMonitor; // rax
+  struct IUnknown *DisplayMonitorInfoForMonitor; // rax
   char IsEnabled; // al
   int v23; // edx
   int v24; // eax
@@ -56,7 +56,7 @@ __int64 __fastcall CStartExperienceManager::GetMonitorInformation(
   IUnknown *punk; // [rsp+38h] [rbp-81h] BYREF
   void *ppvOut; // [rsp+40h] [rbp-79h] BYREF
   __int64 v33; // [rsp+48h] [rbp-71h] BYREF
-  __int128 v34; // [rsp+50h] [rbp-69h] BYREF
+  struct tagRECT v34; // [rsp+50h] [rbp-69h] BYREF
   __int128 v35; // [rsp+60h] [rbp-59h] BYREF
   HMONITOR hMonitor; // [rsp+70h] [rbp-49h] BYREF
   __int64 v37; // [rsp+78h] [rbp-41h] BYREF
@@ -177,10 +177,10 @@ LABEL_14:
   v40 = 0LL;
   WindowW = FindWindowW(L"Shell_TrayWnd", 0LL);
   if ( *((_QWORD *)this + 101)
-    && (DisplayMonitorInfoForMonitor = winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfoCollection<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>::GetDisplayMonitorInfoForMonitor(
-                                         (__int64 **)this + 101,
-                                         &v34,
-                                         (__int64)hMonitor),
+    && (DisplayMonitorInfoForMonitor = (struct IUnknown *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfoCollection<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>::GetDisplayMonitorInfoForMonitor(
+                                                            (__int64 **)this + 101,
+                                                            &v34,
+                                                            (__int64)hMonitor),
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v33, DisplayMonitorInfoForMonitor),
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v34),
         v33) )
@@ -196,15 +196,15 @@ LABEL_14:
     if ( IsEnabled && (!v30 || v30 == 2) )
     {
       v40.left = (int)*(float *)&v35;
-      v24 = (int)*((float *)&v34 + 1);
+      v24 = (int)*(float *)&v34.top;
       v25 = *((float *)&v35 + 2) + *(float *)&v35;
-      v26 = *((float *)&v34 + 3) + *((float *)&v34 + 1);
+      v26 = *(float *)&v34.bottom + *(float *)&v34.top;
     }
     else
     {
-      v40.left = (int)*(float *)&v34;
+      v40.left = (int)*(float *)&v34.left;
       v24 = (int)*((float *)&v35 + 1);
-      v25 = *((float *)&v34 + 2) + *(float *)&v34;
+      v25 = *(float *)&v34.right + *(float *)&v34.left;
       v26 = *((float *)&v35 + 3) + *((float *)&v35 + 1);
     }
     v40.top = v24;

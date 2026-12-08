@@ -155,7 +155,9 @@ LABEL_5:
         v26 = a7;
       }
       *((_DWORD *)this + 21) = 2 * v26;
-      wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 3, (__int64)a2);
+      wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+        (__int64 *)this + 3,
+        (struct IAudioProcessingObject *)a2);
       v30[1] = 0;
       v30[0] = v27;
       v31 = ppIAudioMediaType;

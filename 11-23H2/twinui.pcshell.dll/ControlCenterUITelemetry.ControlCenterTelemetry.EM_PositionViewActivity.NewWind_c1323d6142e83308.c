@@ -11,41 +11,46 @@ int __fastcall ControlCenterUITelemetry::ControlCenterTelemetry::EM_PositionView
         int *a1,
         int *a2,
         int *a3,
-        int *a4)
+        POINT *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8,
+        __int64 a9)
 {
-  __int64 *v8; // rax
-  __int64 v9; // r9
-  _DWORD *v10; // rcx
-  int v11; // xmm1_4
-  int v12; // xmm0_4
-  int v13; // xmm1_4
-  int v15; // [rsp+40h] [rbp-18h] BYREF
-  int v16; // [rsp+44h] [rbp-14h] BYREF
-  int v17; // [rsp+48h] [rbp-10h] BYREF
-  _DWORD v18[3]; // [rsp+4Ch] [rbp-Ch] BYREF
+  __int64 *v13; // rax
+  __int64 v14; // r9
+  _DWORD *v15; // rcx
+  int v16; // xmm1_4
+  int v17; // xmm0_4
+  int v18; // xmm1_4
+  LONG x; // [rsp+40h] [rbp-18h] BYREF
+  int v21; // [rsp+44h] [rbp-14h] BYREF
+  int v22; // [rsp+48h] [rbp-10h] BYREF
+  _DWORD v23[3]; // [rsp+4Ch] [rbp-Ch] BYREF
 
-  v8 = wil::details::static_lazy<ControlCenterLogging>::get(
-         (__int64)a1,
-         (void (__cdecl *)())_lambda_7497dc87b220aaed4d14ef0ec7d62e5e_::_lambda_invoker_cdecl_);
-  v10 = (_DWORD *)v8[1];
-  if ( *v10 > 5u )
+  v13 = wil::details::static_lazy<ControlCenterLogging>::get(
+          (__int64)a1,
+          (void (__cdecl *)())_lambda_7497dc87b220aaed4d14ef0ec7d62e5e_::_lambda_invoker_cdecl_);
+  v15 = (_DWORD *)v13[1];
+  if ( *v15 > 5u )
   {
-    v11 = *a3;
-    v15 = *a4;
-    v12 = *a2;
-    v16 = v11;
-    v13 = *a1;
-    v17 = v12;
-    v18[0] = v13;
-    LODWORD(v8) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                    (__int64)v10,
-                    byte_180848C29,
-                    0LL,
-                    v9,
-                    (__int64)v18,
-                    (__int64)&v17,
-                    (__int64)&v16,
-                    (__int64)&v15);
+    v16 = *a3;
+    x = a4->x;
+    v17 = *a2;
+    v21 = v16;
+    v18 = *a1;
+    v22 = v17;
+    v23[0] = v18;
+    LODWORD(v13) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+                     (__int64)v15,
+                     byte_180848C29,
+                     0LL,
+                     v14,
+                     (__int64)v23,
+                     (__int64)&v22,
+                     (__int64)&v21,
+                     (__int64)&x);
   }
-  return (int)v8;
+  return (int)v13;
 }

@@ -26,7 +26,7 @@ __int64 __fastcall MiHandleForkDemandZeroPte(_QWORD *a1, unsigned __int64 a2)
   __int64 v13; // r8
   unsigned __int64 KernelWaitTime; // rcx
   __int64 v15; // rcx
-  unsigned int v16; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+40h] [rbp+8h] BYREF
   unsigned __int64 v17; // [rsp+48h] [rbp+10h] BYREF
 
   v17 = a2;
@@ -70,7 +70,7 @@ __int64 __fastcall MiHandleForkDemandZeroPte(_QWORD *a1, unsigned __int64 a2)
     || (result = MiWriteSharedDemandZeroPte(a1, ZeroCloneBlock, v2), !(_DWORD)result) )
   {
     v10 = a1[41];
-    v16 = 0;
+    v16.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
     {
       do

@@ -48,7 +48,7 @@ void __fastcall WindowEventDispatcher::CacheWindowWrapper(__int64 a1, __int64 *a
   else
   {
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      *(__int64 **)(a1 + 376),
+      *(HSTRING_HEADER **)(a1 + 376),
       a2);
     *(_QWORD *)(a1 + 376) += 8LL;
   }

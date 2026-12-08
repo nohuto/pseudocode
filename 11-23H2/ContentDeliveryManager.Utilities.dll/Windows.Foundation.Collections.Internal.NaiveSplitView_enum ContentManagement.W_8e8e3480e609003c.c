@@ -27,7 +27,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   if ( v4 >= 0 )
   {
     v12 = 0LL;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
     v5 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))a2)(
            a2,
            &GUID_1454d187_b3b9_5845_b51e_2e1140cc31b1,
@@ -43,10 +43,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
     {
       v6 = v12;
       v7 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 48LL);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v13);
       v4 = v7(v6, &v13);
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
     if ( v4 >= 0 )
     {
       v8 = v11;
@@ -59,13 +59,13 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
         }
         v12 = *(_QWORD *)(a1 + 96);
         *(_QWORD *)(a1 + 96) = v9;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
       }
       *(_DWORD *)(a1 + 104) = v8;
       *(_BYTE *)(a1 + 109) = 1;
       v4 = 0;
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v13);
   return (unsigned int)v4;
 }

@@ -65,10 +65,10 @@ __int64 __fastcall InsertSimpleAllocation(__int64 a1, __int64 a2, const void **a
   *(_DWORD *)(v9 + 28) += *((unsigned __int16 *)a3 + 4);
   result = NtfsWriteLog(
              a1,
-             a2,
-             *(_QWORD *)Bcb,
+             (_CC_FILE_SIZES *)a2,
+             *(void **)Bcb,
              14,
-             (__int64)v10,
+             (unsigned __int64 *)v10,
              v10[4],
              15,
              0LL,
@@ -76,7 +76,7 @@ __int64 __fastcall InsertSimpleAllocation(__int64 a1, __int64 a2, const void **a
              *(_QWORD *)(v9 + 16) << *(_BYTE *)(a2 + 741),
              0,
              (unsigned __int16)v10 - (unsigned __int16)v9,
-             *(_DWORD *)(a2 + 736));
+             *(_DWORD *)(a2 + 736)).QuadPart;
   *(_QWORD *)(v9 + 8) = result;
   if ( a5 )
   {

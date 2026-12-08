@@ -15,7 +15,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-void __fastcall PspUnlockProcessListShared(__int64 a1)
+void __fastcall PspUnlockProcessListShared(struct _KTHREAD *a1)
 {
   __int64 v2; // rbx
   ULONG_PTR CurrentThread; // rdx
@@ -257,7 +257,8 @@ LABEL_34:
     _enable();
   }
 LABEL_36:
-  if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF && *(_QWORD *)(a1 + 152) != a1 + 152 )
+  if ( a1->SpecialApcDisable++ == -1
+    && ($75CFF6FCE1ED24E07DB953F9BF118585 *)a1->ApcState.ApcListHead[0].Flink != &a1->152 )
   {
     KiCheckForKernelApcDelivery();
   }

@@ -14,11 +14,11 @@
  *     TxfIsNameVisibleInParent
  */
 
-__int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsigned int *a4, __int64 a5)
+__int64 __fastcall NtfsQueryLinksInfo(__int64 a1, _IRP *a2, __int64 a3, unsigned int *a4, __int64 a5)
 {
-  _DWORD *v9; // r12
+  PMDL *v9; // r12
   __int64 v10; // rcx
-  __int64 v11; // r15
+  PMDL *p_MdlAddress; // r15
   char v12; // al
   __int64 v13; // rcx
   __int64 v14; // rdi
@@ -38,7 +38,7 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
   int v29; // [rsp+64h] [rbp-A4h]
   _QWORD v30[12]; // [rsp+80h] [rbp-88h] BYREF
   char v31; // [rsp+110h] [rbp+8h]
-  __int64 v32; // [rsp+130h] [rbp+28h]
+  _IRP *MasterIrp; // [rsp+130h] [rbp+28h]
 
   memset(v30, 0, 0x58uLL);
   v9 = 0LL;
@@ -48,9 +48,9 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
   *(_DWORD *)(a1 + 12) |= 1u;
   if ( a5 && (*(_DWORD *)(a5 + 4) & 0x80u) == 0 )
   {
-    if ( *(_BYTE *)(a2 + 64) )
+    if ( a2->RequestorMode )
     {
-      ProbeForWrite(*(volatile void **)(a2 + 112), *a4, 1u);
+      ProbeForWrite(a2->UserBuffer, *a4, 1u);
     }
     if ( *a4 < 8 )
     {
@@ -82,9 +82,9 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
       v31 = 0;
     }
     *a4 -= 8;
-    v32 = *(_QWORD *)(a2 + 24);
-    *(_QWORD *)v32 = 8LL;
-    v11 = v32 + 8;
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    *(_QWORD *)&MasterIrp->Type = 8LL;
+    p_MdlAddress = &MasterIrp->MdlAddress;
     v12 = NtfsLookupInFileRecord(a1, a3, (_DWORD *)(a3 + 8), 48LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v30);
     v13 = 0LL;
     if ( v12 )
@@ -104,7 +104,7 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
         if ( IsNameVisibleInParent )
         {
           v16 = (2 * *(unsigned __int8 *)(v14 + 64) + 27) & 0xFFFFFFF8;
-          *(_DWORD *)v32 += v16;
+          *(_DWORD *)&MasterIrp->Type += v16;
           if ( !v27 )
           {
             if ( *a4 < v16 )
@@ -114,14 +114,14 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
             }
             else
             {
-              *(_QWORD *)(v11 + 8) = *(_QWORD *)v14;
-              *(_DWORD *)(v11 + 16) = *(unsigned __int8 *)(v14 + 64);
-              memmove((void *)(v11 + 20), (const void *)(v14 + 66), 2LL * *(unsigned __int8 *)(v14 + 64));
-              ++*(_DWORD *)(v32 + 4);
+              p_MdlAddress[1] = *(PMDL *)v14;
+              *((_DWORD *)p_MdlAddress + 4) = *(unsigned __int8 *)(v14 + 64);
+              memmove((char *)p_MdlAddress + 20, (const void *)(v14 + 66), 2LL * *(unsigned __int8 *)(v14 + 64));
+              ++*(_DWORD *)(&MasterIrp->Size + 1);
               *a4 -= v16;
-              v9 = (_DWORD *)v11;
-              *(_DWORD *)v11 = v16;
-              v11 += v16;
+              v9 = p_MdlAddress;
+              *(_DWORD *)p_MdlAddress = v16;
+              p_MdlAddress = (PMDL *)((char *)p_MdlAddress + v16);
             }
           }
         }
@@ -158,7 +158,7 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
             goto LABEL_25;
           }
           v23 = (*((unsigned __int16 *)v22 + 8) + 27) & 0xFFFFFFF8;
-          *(_DWORD *)v32 += v23;
+          *(_DWORD *)&MasterIrp->Type += v23;
           if ( v27 )
           {
             goto LABEL_46;
@@ -173,14 +173,14 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
 LABEL_47:
           v22 = (_QWORD *)*v22;
         }
-        *(_QWORD *)(v11 + 8) = v22[4];
-        *(_DWORD *)(v11 + 16) = *((unsigned __int16 *)v22 + 8) >> 1;
-        memmove((void *)(v11 + 20), (const void *)v22[3], *((unsigned __int16 *)v22 + 8));
-        ++*(_DWORD *)(v32 + 4);
+        p_MdlAddress[1] = (PMDL)v22[4];
+        *((_DWORD *)p_MdlAddress + 4) = *((unsigned __int16 *)v22 + 8) >> 1;
+        memmove((char *)p_MdlAddress + 20, (const void *)v22[3], *((unsigned __int16 *)v22 + 8));
+        ++*(_DWORD *)(&MasterIrp->Size + 1);
         *a4 -= v23;
-        v9 = (_DWORD *)v11;
-        *(_DWORD *)v11 = v23;
-        v11 += v23;
+        v9 = p_MdlAddress;
+        *(_DWORD *)p_MdlAddress = v23;
+        p_MdlAddress = (PMDL *)((char *)p_MdlAddress + v23);
 LABEL_46:
         v18 = v29;
         goto LABEL_47;
@@ -193,7 +193,7 @@ LABEL_46:
 LABEL_25:
     if ( v9 )
     {
-      *v9 = 0;
+      *(_DWORD *)v9 = 0;
     }
     if ( v30[2] )
     {

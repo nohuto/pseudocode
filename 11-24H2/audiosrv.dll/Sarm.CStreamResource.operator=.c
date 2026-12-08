@@ -8,7 +8,9 @@
 
 __int64 __fastcall Sarm::CStreamResource::operator=(__int64 a1, __int64 a2)
 {
-  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)a1, *(_QWORD *)a2);
+  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+    (struct IControlChangeNotifyVtbl *)a1,
+    *(struct IControlChangeNotify **)a2);
   *(_QWORD *)(a1 + 8) = *(_QWORD *)(a2 + 8);
   *(_OWORD *)(a1 + 16) = *(_OWORD *)(a2 + 16);
   *(_QWORD *)(a1 + 32) = *(_QWORD *)(a2 + 32);

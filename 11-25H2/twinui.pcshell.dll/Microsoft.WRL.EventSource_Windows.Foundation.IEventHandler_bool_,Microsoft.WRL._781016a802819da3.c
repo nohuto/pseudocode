@@ -94,10 +94,10 @@ LABEL_17:
     {
       v16 = 0LL;
       wil::AcquireSRWLockExclusive(&v16, a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v18, (char *)a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v18, a1);
       Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         (volatile signed __int32 **)a1,
-        (char *)&v15);
+        (RTL_SRWLOCK *)&v15);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v16);
     }
     goto LABEL_17;

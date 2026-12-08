@@ -12,14 +12,14 @@
 __int64 __fastcall SeGetImageRequiredSigningLevel(__int64 Object, char a2, char a3, char a4, char *a5)
 {
   unsigned int v5; // ebp
-  PVOID v6; // r15
+  void *v6; // r15
   char v8; // si
   _KPROCESS *Process; // r14
   char v10; // cl
   BOOLEAN IsUntrustedObject[70]; // [rsp+32h] [rbp-46h] BYREF
 
   v5 = 0;
-  v6 = (PVOID)Object;
+  v6 = (void *)Object;
   IsUntrustedObject[0] = 0;
   if ( qword_140F05070 )
   {

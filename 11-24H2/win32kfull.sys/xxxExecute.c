@@ -49,7 +49,13 @@ __int64 __fastcall xxxExecute(unsigned int *a1, __int64 *a2, struct tagDDECONV *
     {
       v10 = v14;
       *a1 |= 0x80000000;
-      v11 = AnticipatePost(*((struct tagDDECONV **)a3 + 4), xxxExecuteAck, (__int64)v13, 0LL, v15, v10);
+      v11 = AnticipatePost(
+              *((struct tagDDECONV **)a3 + 4),
+              (unsigned int (*)(unsigned int *, __int64 *, struct tagDDECONV *))xxxExecuteAck,
+              (__int64)v13,
+              0LL,
+              v15,
+              v10);
       *a2 = (__int64)v11;
       if ( v11 )
       {

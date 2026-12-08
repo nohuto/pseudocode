@@ -173,7 +173,7 @@ NTSTATUS RtlDnsHostNameToComputerName(
     SourceString.Length = v16;
     SourceString.Buffer = UTF8StringDestination;
     SourceString.MaximumLength = 16;
-    if ( RtlpDidUnicodeToOemWork((__int64)&SourceString, (__int64)&v40) )
+    if ( RtlpDidUnicodeToOemWork(&SourceString, (__int64)&v40) )
     {
       v22 = RtlOemStringToUnicodeString(v4, &SourceString, v3);
       v23 = 0;

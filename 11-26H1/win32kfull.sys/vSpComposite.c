@@ -545,7 +545,7 @@ LABEL_106:
 LABEL_107:
       OffBitBlt(
         (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v45,
-        (int *)v63,
+        v63,
         (__int64)a3,
         0LL,
         0LL,

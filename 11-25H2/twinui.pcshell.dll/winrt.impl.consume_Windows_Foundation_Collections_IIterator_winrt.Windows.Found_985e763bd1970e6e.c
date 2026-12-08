@@ -30,7 +30,7 @@ __int64 *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterato
   if ( !(_BYTE)v7 )
   {
     v7 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v7);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
   }
   return a1;

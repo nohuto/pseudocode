@@ -93,7 +93,7 @@ LABEL_18:
     goto LABEL_16;
   }
   pv = 0LL;
-  v15 = _AllocString<CTCoAllocPolicy>(v14, v13, pvar.bstrVal, &pv);
+  v15 = _AllocString<CTCoAllocPolicy>(v14, v13, pvar.bstrVal, (IMMDevice *)&pv);
   ConnectorSignalProcessingModes = v15;
   if ( v15 >= 0 )
   {

@@ -11,7 +11,7 @@
 
 void __fastcall CShellFolderViewOC::~CShellFolderViewOC(CShellFolderViewOC *this)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 38);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 38);
   *((_QWORD *)this + 40) = &CDViewEvents::`vftable';
   ATL::CComControl<CShellFolderViewOC,ATL::CWindowImpl<CShellFolderViewOC,ATL::CWindow,ATL::CWinTraits<1442840576,0>>>::~CComControl<CShellFolderViewOC,ATL::CWindowImpl<CShellFolderViewOC,ATL::CWindow,ATL::CWinTraits<1442840576,0>>>((AtlThunkData_t **)this + 8);
   ATL::IConnectionPointImpl<CShellFolderViewOC,&_GUID const DIID_DShellFolderViewEvents,ATL::CComDynamicUnkArray>::~IConnectionPointImpl<CShellFolderViewOC,&_GUID const DIID_DShellFolderViewEvents,ATL::CComDynamicUnkArray>((__int64)this + 40);

@@ -58,7 +58,7 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
         char *a7,
         _WORD *a8)
 {
-  __int64 v8; // r13
+  struct _KLOCK_ENTRIES *v8; // r13
   ULONG_PTR v9; // rsi
   _DWORD *v10; // r14
   signed __int64 v11; // rax
@@ -69,7 +69,7 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   __int64 v16; // rax
   __int64 v17; // rcx
   int v18; // eax
-  _WORD *v19; // r12
+  UNICODE_STRING *v19; // r12
   WCHAR **v20; // r13
   unsigned __int64 *v21; // rsi
   void *v22; // rdx
@@ -83,7 +83,7 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   ULONG_PTR v30; // r15
   int v31; // eax
   unsigned __int8 *v32; // rdx
-  unsigned __int16 v33; // r14
+  unsigned __int16 Length; // r14
   WCHAR *v34; // r13
   __int16 v35; // r12
   __int16 v36; // r14
@@ -92,10 +92,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   int v39; // ecx
   __int64 v40; // rcx
   __int64 v41; // rax
-  __int64 *v42; // rdi
+  struct _LIST_ENTRY *v42; // rdi
   signed __int64 v43; // rax
   signed __int64 v44; // r8
-  __int64 v45; // rtt
+  struct _LIST_ENTRY *v45; // rtt
   _DWORD *v46; // rdi
   __int64 v47; // rcx
   _QWORD *v48; // rax
@@ -108,10 +108,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   volatile signed __int32 *v55; // r14
   __int64 v56; // rcx
   __int64 v57; // rax
-  signed __int64 *v58; // rbx
-  signed __int64 v59; // rax
+  struct _LIST_ENTRY *v58; // rbx
+  signed __int64 Flink; // rax
   signed __int64 v60; // r8
-  signed __int64 v61; // rtt
+  struct _LIST_ENTRY *v61; // rtt
   volatile signed __int32 *v62; // rbx
   __int64 v63; // rcx
   volatile signed __int32 **v64; // rax
@@ -122,17 +122,17 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   int v69; // edx
   unsigned int v70; // edi
   __int64 v72; // rcx
-  __int64 v73; // rdx
+  _RTL_BALANCED_NODE *Root; // rdx
   __int64 v74; // r8
-  __int16 v75; // ax
+  unsigned __int16 v75; // ax
   signed __int64 v76; // rax
   __int64 v77; // rcx
-  int v78; // edx
+  unsigned int v78; // edx
   volatile signed __int32 *v79; // rbx
-  __int64 *v80; // rdi
+  struct _LIST_ENTRY *v80; // rdi
   signed __int64 v81; // rax
   signed __int64 v82; // r8
-  __int64 v83; // rtt
+  struct _LIST_ENTRY *v83; // rtt
   volatile signed __int32 *v84; // rdi
   __int64 v85; // rax
   volatile signed __int32 **v86; // rcx
@@ -198,10 +198,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   int v146; // eax
   __int64 v147; // rcx
   __int64 v148; // rax
-  __int64 *v149; // rdi
+  struct _LIST_ENTRY *v149; // rdi
   signed __int64 v150; // rax
   signed __int64 v151; // r8
-  __int64 v152; // rtt
+  struct _LIST_ENTRY *v152; // rtt
   _DWORD *v153; // rdi
   __int64 v154; // rcx
   _QWORD *v155; // rax
@@ -214,10 +214,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   __int64 v162; // r8
   int v163; // edx
   volatile signed __int32 *v164; // rbx
-  __int64 *v165; // rsi
+  struct _LIST_ENTRY *v165; // rsi
   signed __int64 v166; // rax
   signed __int64 v167; // r8
-  __int64 v168; // rtt
+  struct _LIST_ENTRY *v168; // rtt
   volatile signed __int32 *v169; // rsi
   __int64 v170; // rcx
   volatile signed __int32 **v171; // rax
@@ -277,10 +277,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   int v225; // eax
   __int64 v226; // rcx
   __int64 v227; // rax
-  __int64 *v228; // rsi
+  struct _LIST_ENTRY *v228; // rsi
   signed __int64 v229; // rax
   signed __int64 v230; // r8
-  __int64 v231; // rtt
+  struct _LIST_ENTRY *v231; // rtt
   _DWORD *v232; // rsi
   __int64 v233; // rax
   _QWORD *v234; // rcx
@@ -317,18 +317,18 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   PVOID P; // [rsp+78h] [rbp-49h]
   ULONG_PTR v266; // [rsp+80h] [rbp-41h]
   unsigned __int8 *v267; // [rsp+88h] [rbp-39h]
-  _WORD *v268; // [rsp+90h] [rbp-31h]
+  UNICODE_STRING *v268; // [rsp+90h] [rbp-31h]
   WCHAR **v269; // [rsp+98h] [rbp-29h]
-  __int128 v270; // [rsp+A0h] [rbp-21h] BYREF
+  UNICODE_STRING v270; // [rsp+A0h] [rbp-21h] BYREF
   ULONG_PTR v271; // [rsp+B0h] [rbp-11h]
-  int v273; // [rsp+118h] [rbp+57h]
+  unsigned int v273; // [rsp+118h] [rbp+57h]
   unsigned int v274; // [rsp+120h] [rbp+5Fh]
 
   v274 = a3;
   v273 = a2;
   v266 = BugCheckParameter4;
   v264 = a3 - 1;
-  v8 = (__int64)a4;
+  v8 = a4;
   v9 = BugCheckParameter4;
   v261 = 0;
   while ( 2 )
@@ -359,19 +359,19 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
       }
       if ( (unsigned int)i >= 8 )
       {
-        v73 = *(_QWORD *)(v8 + 160);
-        v74 = 16LL * (unsigned int)(i - 8);
-        v18 = *(_DWORD *)(v73 + 4LL * (unsigned int)(i - 8));
-        v19 = (_WORD *)(v73 + v74 + 96);
-        v20 = (WCHAR **)(v73 + v74 + 104);
+        Root = v8[1].Entries[0].OwnerTree.Root;
+        v74 = 2LL * (unsigned int)(i - 8);
+        v18 = *((_DWORD *)Root->Children + (unsigned int)(i - 8));
+        v19 = (UNICODE_STRING *)((char *)&Root[4] + v74 * 8);
+        v20 = (WCHAR **)&Root[4].Children[v74 + 1];
       }
       else
       {
         v16 = (unsigned int)i;
-        v17 = 16 * i;
-        v18 = *(_DWORD *)(v8 + 4 * v16);
-        v19 = (_WORD *)(v8 + v17 + 32);
-        v20 = (WCHAR **)(v17 + v8 + 40);
+        v17 = 2 * i;
+        v18 = *((_DWORD *)&v8->Thread + v16);
+        v19 = (UNICODE_STRING *)((char *)&v8->Entries[0].TreeNode + v17 * 8);
+        v20 = (WCHAR **)&v8->Entries[0].TreeNode.Children[v17 + 1];
       }
       v269 = v20;
       v268 = v19;
@@ -422,10 +422,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
           v267 = (unsigned __int8 *)(v29 + 26);
           if ( (v31 & 1) != 0 )
           {
-            v33 = *v19;
+            Length = v19->Length;
             v34 = *v20;
             v35 = *(_WORD *)(v29 + 24);
-            v36 = v33 >> 1;
+            v36 = Length >> 1;
             while ( v36 && v35 )
             {
               v53 = *v34;
@@ -467,10 +467,10 @@ LABEL_29:
           else
           {
             v75 = *(_WORD *)(v29 + 24);
-            *((_QWORD *)&v270 + 1) = v29 + 26;
-            LOWORD(v270) = v75;
-            WORD1(v270) = v75;
-            if ( !(unsigned int)CmpCompareUnicodeString((__int64)v19, (__int64)&v270, 2) )
+            v270.Buffer = (wchar_t *)(v29 + 26);
+            v270.Length = v75;
+            v270.MaximumLength = v75;
+            if ( !(unsigned int)CmpCompareUnicodeString(v19, &v270, 2) )
             {
               goto LABEL_29;
             }
@@ -488,15 +488,17 @@ LABEL_26:
         v56 = 3LL * (v260 & (*((_DWORD *)P + 414) - 1));
         v57 = *((_QWORD *)P + 206);
         *(_QWORD *)(v57 + 8 * v56 + 8) = 0LL;
-        v58 = (signed __int64 *)(v57 + 8 * v56);
+        v58 = (struct _LIST_ENTRY *)(v57 + 8 * v56);
         _m_prefetchw(v58);
-        v59 = *v58;
-        v60 = *v58 - 16;
-        if ( (unsigned __int64)*v58 >> 4 <= 1 )
+        Flink = (signed __int64)v58->Flink;
+        v60 = (signed __int64)&v58->Flink[-1];
+        if ( (unsigned __int64)v58->Flink >> 4 <= 1 )
         {
           v60 = 0LL;
         }
-        if ( (v59 & 2) != 0 || (v61 = *v58, v61 != _InterlockedCompareExchange64(v58, v60, v59)) )
+        if ( (Flink & 2) != 0
+          || (v61 = v58->Flink,
+              v61 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v58, v60, Flink)) )
         {
           ExfReleasePushLock(v58);
         }
@@ -547,7 +549,7 @@ LABEL_26:
           CmpReleaseGlobalQuota(0x12E0u);
           ExFreePoolWithTag((PVOID)v55, 0);
         }
-        v8 = (__int64)a4;
+        v8 = a4;
         LOWORD(v13) = v259;
         break;
       }
@@ -592,15 +594,17 @@ LABEL_35:
         v40 = 3LL * (v260 & (*((_DWORD *)P + 414) - 1));
         v41 = *((_QWORD *)P + 206);
         *(_QWORD *)(v41 + 8 * v40 + 8) = 0LL;
-        v42 = (__int64 *)(v41 + 8 * v40);
+        v42 = (struct _LIST_ENTRY *)(v41 + 8 * v40);
         _m_prefetchw(v42);
-        v43 = *v42;
-        v44 = *v42 - 16;
-        if ( (unsigned __int64)*v42 >> 4 <= 1 )
+        v43 = (signed __int64)v42->Flink;
+        v44 = (signed __int64)&v42->Flink[-1];
+        if ( (unsigned __int64)v42->Flink >> 4 <= 1 )
         {
           v44 = 0LL;
         }
-        if ( (v43 & 2) != 0 || (v45 = *v42, v45 != _InterlockedCompareExchange64(v42, v44, v43)) )
+        if ( (v43 & 2) != 0
+          || (v45 = v42->Flink,
+              v45 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v42, v44, v43)) )
         {
           ExfReleasePushLock(v42);
         }
@@ -659,7 +663,7 @@ LABEL_35:
       }
       HIWORD(v13) = HIWORD(v259);
       v14 = v26;
-      v8 = (__int64)a4;
+      v8 = a4;
       LOWORD(v13) = v259 + 1;
       BugCheckParameter2 = v26;
       v259 = v13;
@@ -706,7 +710,7 @@ LABEL_4:
       if ( CmpLoadingSystemHivesActive
         && (struct _KTHREAD *)CmpMountThread != KeGetCurrentThread()
         && a5
-        && (ComponentNameAtIndex = (__m128i *)CmpGetComponentNameAtIndex(v8, v78 - 1),
+        && (ComponentNameAtIndex = (__m128i *)CmpGetComponentNameAtIndex((__int64)v8, v78 - 1),
             CmpWaitForHiveMount(ComponentNameAtIndex, v161, v162, a5 + 34)) )
       {
         *a5 |= 0x100u;
@@ -730,17 +734,19 @@ LABEL_272:
                     + 24LL
                     * (((101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) ^ ((unsigned int)(101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) >> 9)) & (*((_DWORD *)v164 + 414) - 1))
                     + 8) = 0LL;
-          v165 = (__int64 *)(*(_QWORD *)(*(_QWORD *)(v14 + 32) + 1648LL)
-                           + 24LL
-                           * (((101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) ^ ((unsigned int)(101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) >> 9)) & (*(_DWORD *)(*(_QWORD *)(v14 + 32) + 1656LL) - 1)));
+          v165 = (struct _LIST_ENTRY *)(*(_QWORD *)(*(_QWORD *)(v14 + 32) + 1648LL)
+                                      + 24LL
+                                      * (((101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) ^ ((unsigned int)(101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) >> 9)) & (*(_DWORD *)(*(_QWORD *)(v14 + 32) + 1656LL) - 1)));
           _m_prefetchw(v165);
-          v166 = *v165;
-          v167 = *v165 - 16;
-          if ( (unsigned __int64)*v165 >> 4 <= 1 )
+          v166 = (signed __int64)v165->Flink;
+          v167 = (signed __int64)&v165->Flink[-1];
+          if ( (unsigned __int64)v165->Flink >> 4 <= 1 )
           {
             v167 = 0LL;
           }
-          if ( (v166 & 2) != 0 || (v168 = *v165, v168 != _InterlockedCompareExchange64(v165, v167, v166)) )
+          if ( (v166 & 2) != 0
+            || (v168 = v165->Flink,
+                v168 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v165, v167, v166)) )
           {
             ExfReleasePushLock(v165);
           }
@@ -1113,15 +1119,17 @@ LABEL_378:
           v226 = 3LL * (v184 & (v183[414] - 1));
           v227 = *((_QWORD *)v183 + 206);
           *(_QWORD *)(v227 + 8 * v226 + 8) = 0LL;
-          v228 = (__int64 *)(v227 + 8 * v226);
+          v228 = (struct _LIST_ENTRY *)(v227 + 8 * v226);
           _m_prefetchw(v228);
-          v229 = *v228;
-          v230 = *v228 - 16;
-          if ( (unsigned __int64)*v228 >> 4 <= 1 )
+          v229 = (signed __int64)v228->Flink;
+          v230 = (signed __int64)&v228->Flink[-1];
+          if ( (unsigned __int64)v228->Flink >> 4 <= 1 )
           {
             v230 = 0LL;
           }
-          if ( (v229 & 2) != 0 || (v231 = *v228, v231 != _InterlockedCompareExchange64(v228, v230, v229)) )
+          if ( (v229 & 2) != 0
+            || (v231 = v228->Flink,
+                v231 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v228, v230, v229)) )
           {
             ExfReleasePushLock(v228);
           }
@@ -1192,7 +1200,7 @@ LABEL_398:
           }
           if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
           {
-            ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (struct AutoBoost::_AB_THREAD_ENTRY *)v204);
+            ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (struct AutoBoost::_AB_THREAD_ENTRY *)v204);
           }
           if ( v204 )
           {
@@ -1257,17 +1265,19 @@ LABEL_56:
                 + 24LL
                 * (((101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) ^ ((unsigned int)(101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) >> 9)) & (*((_DWORD *)v79 + 414) - 1))
                 + 8) = 0LL;
-      v80 = (__int64 *)(*(_QWORD *)(*(_QWORD *)(v14 + 32) + 1648LL)
-                      + 24LL
-                      * (((101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) ^ ((unsigned int)(101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) >> 9)) & (*(_DWORD *)(*(_QWORD *)(v14 + 32) + 1656LL) - 1)));
+      v80 = (struct _LIST_ENTRY *)(*(_QWORD *)(*(_QWORD *)(v14 + 32) + 1648LL)
+                                 + 24LL
+                                 * (((101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) ^ ((unsigned int)(101027 * (*(_DWORD *)(v14 + 16) ^ (*(_DWORD *)(v14 + 16) >> 9))) >> 9)) & (*(_DWORD *)(*(_QWORD *)(v14 + 32) + 1656LL) - 1)));
       _m_prefetchw(v80);
-      v81 = *v80;
-      v82 = *v80 - 16;
-      if ( (unsigned __int64)*v80 >> 4 <= 1 )
+      v81 = (signed __int64)v80->Flink;
+      v82 = (signed __int64)&v80->Flink[-1];
+      if ( (unsigned __int64)v80->Flink >> 4 <= 1 )
       {
         v82 = 0LL;
       }
-      if ( (v81 & 2) != 0 || (v83 = *v80, v83 != _InterlockedCompareExchange64(v80, v82, v81)) )
+      if ( (v81 & 2) != 0
+        || (v83 = v80->Flink,
+            v83 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v80, v82, v81)) )
       {
         ExfReleasePushLock(v80);
       }
@@ -1513,7 +1523,7 @@ LABEL_56:
       }
       if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
       {
-        ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (struct AutoBoost::_AB_THREAD_ENTRY *)v119);
+        ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (struct AutoBoost::_AB_THREAD_ENTRY *)v119);
       }
       if ( v119 )
       {
@@ -1729,15 +1739,17 @@ LABEL_231:
     v147 = 3LL * (v98 & (v97[414] - 1));
     v148 = *((_QWORD *)v97 + 206);
     *(_QWORD *)(v148 + 8 * v147 + 8) = 0LL;
-    v149 = (__int64 *)(v148 + 8 * v147);
+    v149 = (struct _LIST_ENTRY *)(v148 + 8 * v147);
     _m_prefetchw(v149);
-    v150 = *v149;
-    v151 = *v149 - 16;
-    if ( (unsigned __int64)*v149 >> 4 <= 1 )
+    v150 = (signed __int64)v149->Flink;
+    v151 = (signed __int64)&v149->Flink[-1];
+    if ( (unsigned __int64)v149->Flink >> 4 <= 1 )
     {
       v151 = 0LL;
     }
-    if ( (v150 & 2) != 0 || (v152 = *v149, v152 != _InterlockedCompareExchange64(v149, v151, v150)) )
+    if ( (v150 & 2) != 0
+      || (v152 = v149->Flink,
+          v152 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v149, v151, v150)) )
     {
       ExfReleasePushLock(v149);
     }
@@ -1797,7 +1809,7 @@ LABEL_251:
 LABEL_257:
     if ( !v256 )
     {
-      v8 = (__int64)a4;
+      v8 = a4;
       a3 = v274;
       a2 = v273;
       continue;

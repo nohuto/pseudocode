@@ -87,8 +87,8 @@ __int64 __fastcall EngHTBlt(
   Gre::Base *v52; // rcx
   __int64 *v53; // rax
   SURFOBJ *v54; // r15
-  int v55; // ebx
-  LONG *v56; // rsi
+  _BOOL8 v55; // rbx
+  Gre::Base *v56; // rsi
   Gre::Base *v57; // rax
   _OWORD *v58; // r11
   __int16 v59; // dx
@@ -144,7 +144,7 @@ __int64 __fastcall EngHTBlt(
   __int64 v109; // r10
   __int64 v110; // r9
   char v111; // cl
-  char *v112; // rax
+  Gre::Base *v112; // rax
   char *v113; // rsi
   __int64 v114; // rdi
   CLIPOBJ *v115; // r13
@@ -833,14 +833,14 @@ LABEL_173:
   }
   v54 = (SURFOBJ *)PDEVOBJ::pDevHTInfo((PDEVOBJ *)&v130);
   v156 = v54;
-  v55 = 0;
+  LODWORD(v55) = 0;
   if ( (unsigned int)bSetHTSrcSurfInfo(
                        -(__int64)(v149 != 0LL) & ((unsigned __int64)v149 + 24),
                        (__int64)v165,
                        (__int64)v171,
                        (__int64)v150) )
   {
-    v56 = v44 + 6;
+    v56 = (Gre::Base *)(v44 + 6);
     v141 = (Gre::Base *)(v44 + 6);
     if ( (unsigned int)bSetHTSurfInfo(
                          (struct _SURFOBJ *)((unsigned __int64)(v44 + 6) & -(__int64)(v44 != 0LL)),
@@ -882,7 +882,7 @@ LABEL_50:
           v59 = v177 | 2;
           v177 |= 2u;
         }
-        v55 = 1;
+        LODWORD(v55) = 1;
         if ( v127 == 3 )
         {
           *(_WORD *)((char *)&v159 + 1) = 257;
@@ -914,17 +914,17 @@ LABEL_50:
           {
             v62 = pco;
             XCLIPOBJ::cEnumStart((XCLIPOBJ *)pco, 0, 0, 4u, 0x14u);
-            v112 = (char *)AllocFreeTmpBuffer(324LL);
-            v113 = v112;
+            v112 = (Gre::Base *)AllocFreeTmpBuffer(324LL);
+            v113 = (char *)v112;
             if ( !v112 )
             {
-              v56 = (LONG *)v141;
-              v55 = 0;
+              v56 = v141;
+              LODWORD(v55) = 0;
               goto LABEL_57;
             }
             v114 = (__int64)v149;
             v115 = v62;
-            v157 = (Gre::Base *)v112;
+            v157 = v112;
             do
             {
               v117 = XCLIPOBJ::bEnum((XCLIPOBJ *)v115, 0x144u, v113, 0LL);
@@ -939,7 +939,14 @@ LABEL_50:
                 {
                   rclBounds = *(RECTL *)&v113[16 * v118 + 4];
                   v118 += v120;
-                  v55 = ((int)HT_HalftoneBitmap(v119, (__m128i *)v121, (__int64)v171, v114, (__int64)v173, &v177) >= 0) & (unsigned __int8)v55;
+                  LODWORD(v55) = (int)HT_HalftoneBitmap(
+                                        v119,
+                                        (__m128i *)v121,
+                                        (__int64)v171,
+                                        v114,
+                                        (__int64)v173,
+                                        &v177) >= 0
+                              && v55;
                 }
                 while ( v118 < *(_DWORD *)v113 );
                 v117 = v133;
@@ -951,7 +958,7 @@ LABEL_50:
             v22 = v154;
             v44 = (LONG *)v153;
             v46 = (XLATEOBJ *)pptlSrc;
-            v56 = (LONG *)v141;
+            v56 = v141;
 LABEL_56:
             v62 = pco;
 LABEL_57:
@@ -999,7 +1006,7 @@ LABEL_57:
                         &v183,
                         &pptlSrc);
               }
-              v55 = v89;
+              LODWORD(v55) = v89;
             }
             if ( v22 )
             {
@@ -1020,7 +1027,7 @@ LABEL_62:
   {
     FreeThreadBufferWithTag(v172);
   }
-  v65 = v55 != 0 ? 2 : 0;
+  v65 = v55 ? 2 : 0;
   EXLATEOBJ::vAltUnlock(&v134);
   EXLATEOBJ::vAltUnlock(&v131);
   SURFMEM::~SURFMEM((__int64)&v145);

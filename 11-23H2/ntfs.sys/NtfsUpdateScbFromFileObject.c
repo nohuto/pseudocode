@@ -16,15 +16,15 @@
  *     NtfsUpdateFileTimestampsFromNonpagedFcb
  */
 
-__int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
+__int16 __fastcall NtfsUpdateScbFromFileObject(PFILE_OBJECT a1, __int64 a2, char a3)
 {
   __int64 v4; // rdi
-  unsigned int v5; // ebx
+  ULONG v5; // ebx
   __int64 v6; // rax
   __int64 v7; // rax
-  unsigned int *v8; // r11
+  ULONG *p_Flags; // r11
   unsigned int v9; // eax
-  __int64 v10; // rcx
+  PVOID FsContext2; // rcx
   int v11; // ebp
   char v12; // r15
   bool v13; // r12
@@ -54,40 +54,40 @@ __int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
       *(_DWORD *)(v4 + 184) |= 0x40000000u;
       *(_QWORD *)(v4 + 160) = v7;
     }
-    v8 = (unsigned int *)(a1 + 80);
-    v5 = (*(_DWORD *)(a1 + 80) >> 11) & 4;
+    p_Flags = &a1->Flags;
+    v5 = (a1->Flags >> 11) & 4;
   }
   else
   {
-    v8 = (unsigned int *)(a1 + 80);
-    if ( (*(_DWORD *)(a1 + 80) & 0x2000) != 0 )
+    p_Flags = &a1->Flags;
+    if ( (a1->Flags & 0x2000) != 0 )
     {
       *(_DWORD *)(a2 + 496) |= 0x800u;
       v5 = 4;
     }
   }
-  v9 = *v8 & 0xFFFFDFFF;
-  *v8 = v9;
+  v9 = *p_Flags & 0xFFFFDFFF;
+  *p_Flags = v9;
   if ( !a3 || (v9 & 0x4000) != 0 )
   {
     LOWORD(v17) = NtfsUpdateFileTimestampsFromNonpagedFcb(v4, 0LL);
   }
   else
   {
-    v10 = *(_QWORD *)(a1 + 32);
+    FsContext2 = a1->FsContext2;
     v11 = 0;
     v12 = 0;
     v20 = 0;
     v22 = 1;
-    if ( v10 )
+    if ( FsContext2 )
     {
-      v11 = *(_DWORD *)(v10 + 4);
+      v11 = *((_DWORD *)FsContext2 + 1);
       if ( (v11 & 0x2700000) != 0 )
       {
-        _InterlockedAnd((volatile signed __int32 *)(v10 + 4), 0xFD8FFFFF);
+        _InterlockedAnd((volatile signed __int32 *)FsContext2 + 1, 0xFD8FFFFF);
       }
     }
-    if ( (*v8 & 0x1000) != 0 )
+    if ( (*p_Flags & 0x1000) != 0 )
     {
       v12 = 1;
       v13 = 1;
@@ -95,7 +95,7 @@ __int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
     }
     else
     {
-      v13 = (*v8 & 0x80000) != 0;
+      v13 = (*p_Flags & 0x80000) != 0;
       if ( (v11 & 0x200000) != 0 )
       {
         v12 = 1;

@@ -32,8 +32,8 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
   int CurrentSizeAndVersion; // ebx
   __int64 *v4; // rax
   __int64 *v5; // rbx
-  __int64 v6; // rdi
-  CObservableItemCollectionSink *v7; // rsi
+  struct IShellItemVtbl *v6; // rdi
+  struct IShellItemVtbl *v7; // rsi
   int (__fastcall ***v8)(_QWORD, GUID *, __int64 *); // r15
   int (__fastcall *v9)(_QWORD, GUID *, __int64 *); // r14
   int (__fastcall ***v10)(_QWORD, GUID *, __int64 *); // r15
@@ -43,13 +43,13 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
   int v14; // ebx
   int v16; // [rsp+48h] [rbp-59h] BYREF
   __int64 *v17; // [rsp+50h] [rbp-51h] BYREF
-  CObservableItemCollectionSink *v18; // [rsp+58h] [rbp-49h] BYREF
+  struct IShellItem v18; // [rsp+58h] [rbp-49h] BYREF
   __int64 v19; // [rsp+60h] [rbp-41h] BYREF
   __int64 v20[6]; // [rsp+68h] [rbp-39h] BYREF
   unsigned int v21; // [rsp+98h] [rbp-9h] BYREF
   unsigned int v22; // [rsp+9Ch] [rbp-5h] BYREF
   struct IObjectCollection *v23; // [rsp+A0h] [rbp-1h] BYREF
-  __int64 v24; // [rsp+A8h] [rbp+7h] BYREF
+  struct IShellItem v24; // [rsp+A8h] [rbp+7h] BYREF
   __int64 v25; // [rsp+B0h] [rbp+Fh] BYREF
   __int64 v26; // [rsp+B8h] [rbp+17h] BYREF
   __int64 v27; // [rsp+C0h] [rbp+1Fh] BYREF
@@ -89,12 +89,12 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
         {
           (*(void (__fastcall **)(__int64 *))(*v5 + 8))(v5);
         }
-        v6 = *((_QWORD *)this + 22);
-        v24 = v6;
+        v6 = (struct IShellItemVtbl *)*((_QWORD *)this + 22);
+        v24.lpVtbl = v6;
         Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v24);
-        v7 = (CObservableItemCollectionSink *)*((_QWORD *)this + 23);
-        v18 = v7;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v18);
+        v7 = (struct IShellItemVtbl *)*((_QWORD *)this + 23);
+        v18.lpVtbl = v7;
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v18);
         v27 = 0LL;
         v26 = 0LL;
         v8 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 22);
@@ -111,7 +111,7 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
           {
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v25 + 8LL))(v25);
           }
-          ProcessResetEvent(v21, v22, (__int64)v5, v6, v7, (__int64)v23, &v19);
+          ProcessResetEvent(v21, v22, (__int64)v5, (__int64)v6, (CObservableItemCollectionSink *)v7, v23, &v19);
           v14 = v16;
         }
         else
@@ -131,7 +131,7 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v26);
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v27);
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v18);
-        Microsoft::WRL::ComPtr<IResultShape>::InternalRelease(&v24);
+        Microsoft::WRL::ComPtr<IResultShape>::InternalRelease((__int64 *)&v24);
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v17);
         v2 = v14 >= 0;
       }
@@ -141,19 +141,19 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
     return v2 ? 0x8000000A : 0;
   }
   CObservableItemCollection::_ClearItemCache(this, CurrentSizeAndVersion, v21, v22);
-  v24 = 0LL;
+  v24.lpVtbl = 0LL;
   v16 = 0;
   LODWORD(v23) = 0;
   if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CObservableItemCollectionVectorChangedEventArgs,CObservableItemCollectionVectorChangedEventArgs,enum Windows::Foundation::Collections::CollectionChange,int>(
-              &v24,
+              (__int64 *)&v24,
               &v23,
               &v16) >= 0 )
   {
     Microsoft::WRL::EventSource<Windows::UI::Xaml::Interop::IBindableVectorChangedEventHandler,Microsoft::WRL::InvokeModeOptions<-2>>::InvokeAll<CObservableItemCollection *,CObservableItemCollectionVectorChangedEventArgs *>(
       (__int64)this + 192,
       (__int64)this,
-      v24);
+      (__int64)v24.lpVtbl);
   }
-  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v24);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v24);
   return v2 ? 0x8000000A : 0;
 }

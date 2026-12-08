@@ -13,7 +13,7 @@ struct _devicemodeW *__fastcall CaptureDEVMODEW(struct _devicemodeW *volatile a1
   int dmSize; // esi
   int dmDriverExtra; // r14d
   __int64 v3; // rdi
-  unsigned __int64 *v4; // rbx
+  struct _devicemodeW *v4; // rbx
 
   dmSize = a1->dmSize;
   dmDriverExtra = a1->dmDriverExtra;
@@ -22,7 +22,7 @@ struct _devicemodeW *__fastcall CaptureDEVMODEW(struct _devicemodeW *volatile a1
   {
     return 0LL;
   }
-  v4 = AllocThreadBufferWithTag((unsigned int)v3, 1886221383LL, 0);
+  v4 = (struct _devicemodeW *)AllocThreadBufferWithTag((unsigned int)v3, 1886221383LL, 0);
   if ( v4 )
   {
     if ( (struct _devicemodeW *volatile)((char *)a1 + v3) < a1
@@ -31,8 +31,8 @@ struct _devicemodeW *__fastcall CaptureDEVMODEW(struct _devicemodeW *volatile a1
       *(_BYTE *)MmUserProbeAddress = 0;
     }
     memmove(v4, a1, (unsigned int)v3);
-    *((_WORD *)v4 + 34) = dmSize;
-    *((_WORD *)v4 + 35) = dmDriverExtra;
+    v4->dmSize = dmSize;
+    v4->dmDriverExtra = dmDriverExtra;
   }
-  return (struct _devicemodeW *)v4;
+  return v4;
 }

@@ -27,13 +27,7 @@
  *     PsReturnProcessQuota
  */
 
-__int64 __fastcall MmAdjustWorkingSetSizeEx(
-        unsigned __int64 a1,
-        unsigned __int64 a2,
-        int a3,
-        char a4,
-        int a5,
-        _BYTE *a6)
+__int64 MmAdjustWorkingSetSizeEx(unsigned __int64 a1, unsigned __int64 a2, int a3, char a4, int a5, _BYTE *a6, ...)
 {
   ULONG_PTR Process; // r14
   struct _KTHREAD *CurrentThread; // rdx
@@ -89,11 +83,11 @@ LABEL_3:
         return MiEmptyWorkingSetInitiate(CurrentMultiplexedVm, 0, 0LL, -1LL);
       }
       v12 = *(volatile signed __int64 **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(CurrentMultiplexedVm + 174));
-      SharedVm = (LONG *)MiGetSharedVm(CurrentMultiplexedVm);
+      SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)CurrentMultiplexedVm);
       v14 = ExAcquireSpinLockExclusive(SharedVm);
       SharedVm[1] = 0;
       v42 = v14;
-      v15 = (LONG *)MiGetSharedVm(CurrentMultiplexedVm);
+      v15 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)CurrentMultiplexedVm);
       ExAcquireSpinLockExclusiveAtDpcLevel(v15 + 16);
       if ( !a3 && (*(_DWORD *)(Process + 1124) & 0x20) != 0 )
       {
@@ -175,7 +169,7 @@ LABEL_3:
             {
               PsReturnProcessQuota(Process, v20, v21);
             }
-            if ( v12 == (volatile signed __int64 *)&MiSystemPartition )
+            if ( v12 == (volatile signed __int64 *)MiSystemPartition )
             {
               CurrentPrcb = KeGetCurrentPrcb();
               CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
@@ -214,9 +208,9 @@ LABEL_3:
             }
           }
 LABEL_25:
-          v27 = (LONG *)MiGetSharedVm(CurrentMultiplexedVm);
+          v27 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)CurrentMultiplexedVm);
           ExReleaseSpinLockExclusiveFromDpcLevel(v27 + 16);
-          MiUnlockWorkingSetExclusive(CurrentMultiplexedVm, v42);
+          MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)CurrentMultiplexedVm, v42);
           return (unsigned int)v18;
         }
         *(_BYTE *)(CurrentMultiplexedVm + 187) = HIBYTE(*(_DWORD *)(CurrentMultiplexedVm + 184)) | 0x10;
@@ -270,14 +264,14 @@ LABEL_40:
 LABEL_43:
         *(_WORD *)(CurrentMultiplexedVm + 184) = v38;
 LABEL_44:
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         goto LABEL_25;
       }
       if ( !a3 )
       {
         PsReturnProcessQuota(Process, v20, v21);
       }
-      if ( v12 != (volatile signed __int64 *)&MiSystemPartition )
+      if ( v12 != (volatile signed __int64 *)MiSystemPartition )
       {
         goto LABEL_28;
       }

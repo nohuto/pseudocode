@@ -49,7 +49,7 @@ void __fastcall CAutoPlayHandlerChooser::TryUpdateManufacturerHeader(CAutoPlayHa
     }
     if ( !v2 && *(_QWORD *)(v8 + 40) && *(_DWORD *)(v8 + 32) == 18 )
     {
-      if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0x26B3u, (WCHAR *)&pv) >= 0 )
+      if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26B3u, (WCHAR *)&pv) >= 0 )
       {
         v3 = *((_QWORD *)this + 29);
         v4 = StrToID((__int64)L"eRecommendedGroupTitle");

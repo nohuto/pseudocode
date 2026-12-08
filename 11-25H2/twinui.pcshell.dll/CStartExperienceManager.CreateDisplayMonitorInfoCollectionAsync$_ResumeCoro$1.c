@@ -87,12 +87,12 @@ LABEL_6:
           {
             *(_QWORD *)(a1 + 88) = v3;
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)(a1 + 96),
+              (HSTRING_HEADER *)(a1 + 96),
               (__int64 *)(a1 + 24));
             v11 = *(_QWORD *)(a1 + 88);
             *(_QWORD *)(a1 + 112) = v11;
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)(a1 + 120),
+              (HSTRING_HEADER *)(a1 + 120),
               (__int64 *)(a1 + 96));
             winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoChangedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoChangedEventArgs___lambda_01b8ae2d9cbe4889d05ea36904e58758___(
               (_QWORD *)(a1 + 104),
@@ -112,7 +112,7 @@ LABEL_6:
             }
             *(_QWORD *)(a1 + 152) = v11;
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)(a1 + 160),
+              (HSTRING_HEADER *)(a1 + 160),
               (__int64 *)(a1 + 96));
             winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoAddedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoAddedEventArgs___lambda_01b8ae2d9cbe4889d05ea36904e58758___(
               (_QWORD *)(a1 + 144),
@@ -132,7 +132,7 @@ LABEL_6:
             }
             *(_QWORD *)(a1 + 192) = v11;
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)(a1 + 200),
+              (HSTRING_HEADER *)(a1 + 200),
               (__int64 *)(a1 + 96));
             winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoRemovedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoRemovedEventArgs___lambda_01b8ae2d9cbe4889d05ea36904e58758___(
               (_QWORD *)(a1 + 184),
@@ -176,6 +176,6 @@ LABEL_16:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

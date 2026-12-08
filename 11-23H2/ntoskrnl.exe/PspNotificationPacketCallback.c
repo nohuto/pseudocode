@@ -20,7 +20,7 @@ void __fastcall PspNotificationPacketCallback(_IO_MINI_COMPLETION_PACKET_USER *M
   unsigned int v9; // edi
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobExclusive(Context, (__int64)CurrentThread);
+  PspLockJobExclusive(Context, CurrentThread);
   v4 = *(_DWORD *)(Context + 1536);
   do
   {
@@ -64,7 +64,7 @@ void __fastcall PspNotificationPacketCallback(_IO_MINI_COMPLETION_PACKET_USER *M
       *(PIO_MINI_COMPLETION_PACKET_USER *)(Context + 1216));
     _InterlockedIncrement64((volatile signed __int64 *)(Context + 568));
   }
-  PspUnlockJob(Context, (__int64)CurrentThread);
+  PspUnlockJob(Context, CurrentThread);
   if ( !v9 )
   {
     ObfDereferenceObjectWithTag((PVOID)Context, 'bJsP');

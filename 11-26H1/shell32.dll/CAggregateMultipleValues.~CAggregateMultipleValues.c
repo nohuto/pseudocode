@@ -11,5 +11,5 @@ void __fastcall CAggregateMultipleValues::~CAggregateMultipleValues(CAggregateMu
 {
   *(_QWORD *)this = &CAggregateMultipleValues::`vftable';
   CDSA_Base<CNotifySubclassWndProc::NOTIFYREGISTERDATA>::Destroy((struct _DSA **)this + 3);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

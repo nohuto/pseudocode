@@ -26,8 +26,8 @@ __int64 __fastcall NtfsScrubDsmAction(
   __int64 v17; // rcx
   int v18; // r9d
   const EVENT_DESCRIPTOR *v19; // rdx
-  int Status; // edi
-  unsigned __int64 Information; // rax
+  NTSTATUS Status; // edi
+  _QWORD *Information; // rax
   unsigned int v22; // r8d
   unsigned int v23; // r8d
   _IRP *v24; // rdx
@@ -70,7 +70,7 @@ __int64 __fastcall NtfsScrubDsmAction(
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
     CurrentStackLocation[-1].MajorFunction = 14;
     v15 = a2->Tail.Overlay.CurrentStackLocation;
-    v15[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v15[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v15[-1].Context = (PVOID)a4;
     v15[-1].Control = 0;
     v15[-1].Control = 64;
@@ -128,12 +128,12 @@ LABEL_7:
       McTemplateU0pd_EtwWriteTransfer(v17, v19, a3, v18);
       goto LABEL_45;
     }
-    Information = a2->IoStatus.Information;
-    a6 = (_QWORD *)Information;
+    Information = (_QWORD *)a2->IoStatus.Information;
+    a6 = Information;
     v22 = -1;
-    if ( Information <= 0xFFFFFFFF )
+    if ( (unsigned __int64)Information <= 0xFFFFFFFF )
     {
-      v22 = Information;
+      v22 = (unsigned int)Information;
     }
     if ( v22 < 0x24 )
     {

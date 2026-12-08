@@ -18,7 +18,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
 {
   unsigned int NetworkConnectivityLevel; // ebx
   __int64 v3[8]; // [rsp+20h] [rbp-40h] BYREF
-  void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // [rsp+70h] [rbp+10h] BYREF
+  struct IUnknown v4; // [rsp+70h] [rbp+10h] BYREF
   volatile signed __int32 *v5; // [rsp+80h] [rbp+20h] BYREF
   __int64 v6; // [rsp+88h] [rbp+28h] BYREF
 
@@ -34,7 +34,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
     }
     else
     {
-      NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v4);
+      NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v4);
     }
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v5);

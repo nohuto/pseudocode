@@ -80,7 +80,7 @@ void __fastcall AppResizeView::Hide(AppResizeView *this, volatile int *a2)
       Microsoft::WRL::ComPtr<CAllUpViewService>::InternalRelease(&v15);
       if ( v11 )
       {
-        AppResizeView::Hide(this, 0);
+        AppResizeView::Hide(this, 0LL);
       }
       Microsoft::WRL::ComPtr<CAllUpViewService>::InternalRelease(v13);
     }

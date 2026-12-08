@@ -21,7 +21,7 @@ unsigned __int8 __fastcall DxgkIsBootPrimarySource(DXGADAPTER *this, unsigned in
   __int64 v8; // rbx
   __int64 v9; // rdx
   int v10; // eax
-  bool v11; // bl
+  unsigned __int8 v11; // bl
   unsigned __int8 v12[16]; // [rsp+50h] [rbp-C8h] BYREF
   _BYTE v13[144]; // [rsp+60h] [rbp-B8h] BYREF
 

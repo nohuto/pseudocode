@@ -35,14 +35,14 @@ void __fastcall lambda_c0ce33e06c92a42a96b12c6bd24e1411_::operator()_winrt::Wind
   __int64 v12; // [rsp+20h] [rbp-30h] BYREF
   __int64 v13; // [rsp+28h] [rbp-28h] BYREF
   __int128 v14; // [rsp+30h] [rbp-20h]
-  __int64 v15; // [rsp+68h] [rbp+18h] BYREF
+  struct IUnknown v15; // [rsp+68h] [rbp+18h] BYREF
   struct IUnknown v16; // [rsp+78h] [rbp+28h] BYREF
 
-  v15 = a2;
+  v15.lpVtbl = (IUnknownVtbl *)a2;
   if ( !AIXPolicyHelper::IsC2DDisabledByUserSetting(a1, a2)
     && (unsigned int)winrt::impl::consume_Windows_UI_Input_IHoldingEventArgs2<winrt::Windows::UI::Input::HoldingEventArgs>::ContactCount((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a3) == 2 )
   {
-    v5 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason(a3);
+    v5 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((RTL_SRWLOCK *)a3);
     if ( v5 )
     {
       if ( v5 == 2 )
@@ -70,14 +70,14 @@ void __fastcall lambda_c0ce33e06c92a42a96b12c6bd24e1411_::operator()_winrt::Wind
       v9 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v8 + 56LL))(v8, &v12);
       winrt::check_hresult((signed int *)&v15, v9, (unsigned int *)&v13);
       winrt::impl::consume_WindowsUdk_UI_StartScreen_ILogoLoadOptions<winrt::WindowsUdk::UI::StartScreen::ILogoLoadOptions>::PlatedSizeInRawPixels(
-        (__int64 *)&v16,
+        &v16,
         (unsigned int *)&v12);
       winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions3<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::TransferForegroundRights(
         &v16,
         v10);
       winrt::param::hstring::hstring((winrt::param::hstring *)&v13, L"TwoFingerPressAndHold");
       winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions<winrt::WindowsUdk::UI::Shell::IShowShellViewOptions>::Context(
-        (__int64 *)&v16,
+        &v16,
         &v13);
       v11 = (__int64 **)(*(_QWORD *)a1 + 128LL);
       if ( *v11 )
@@ -85,7 +85,7 @@ void __fastcall lambda_c0ce33e06c92a42a96b12c6bd24e1411_::operator()_winrt::Wind
         winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
           v11,
           &v15,
-          (__int64 *)&v16);
+          &v16);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
       }
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);

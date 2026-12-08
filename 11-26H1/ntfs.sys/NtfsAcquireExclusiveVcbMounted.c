@@ -12,7 +12,7 @@ char __fastcall NtfsAcquireExclusiveVcbMounted(__int64 a1, __int64 a2)
 {
   char result; // al
 
-  result = NtfsAcquireExclusiveVcb(a1, a2, 1);
+  result = NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
   if ( result && (*(_DWORD *)(a2 + 4) & 0x8000823) != 1 )
   {
     NtfsReleaseVcb(a1, a2);

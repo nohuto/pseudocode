@@ -26,7 +26,7 @@ __int64 __fastcall TxfFsctlGetMetadataInfo(__int64 a1, __int64 a2, unsigned int 
     *(_OWORD *)(a4 + 16) = 0LL;
     *(_OWORD *)(a4 + 32) = 0LL;
     v8 = *(_QWORD *)(a2 + 24);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(v8 + 184), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v8 + 184), 0LL, 0);
     v9 = *(_QWORD *)(v8 + 184);
     v10 = *(_DWORD *)(v9 + 8);
     if ( v10 == 5 || *(_DWORD *)(*(_QWORD *)(v9 + 320) + 88LL) == v10 )

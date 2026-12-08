@@ -22,9 +22,9 @@ __int64 PopAcquireTransitionLockAfterSleep()
                                          0,
                                          0LL) >= 0;
   }
-  PopReleaseRwLock(&PopUnlockAfterSleepLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopUnlockAfterSleepLock);
   PopAcquireTransitionLock(1);
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopUnlockAfterSleepLock);
   PopWaitingForTransitionLock = 0;
-  return PopReleaseRwLock(&PopUnlockAfterSleepLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopUnlockAfterSleepLock);
 }

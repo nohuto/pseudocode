@@ -12,20 +12,20 @@
 
 __int64 __fastcall winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
         __int64 *a1,
-        __int64 *a2)
+        struct IUnknown *a2)
 {
   __int64 v2; // rcx
-  __int64 v3; // rdx
+  struct IUnknownVtbl *lpVtbl; // rdx
   __int64 result; // rax
   __int64 v5; // r8
   unsigned int v6; // [rsp+20h] [rbp-28h] BYREF
   __int128 v7; // [rsp+28h] [rbp-20h]
 
   v2 = *a1;
-  v3 = *a2;
+  lpVtbl = a2->lpVtbl;
   v6 = 0;
   v7 = 0LL;
-  result = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v2 + 104LL))(v2, v3);
+  result = (*(__int64 (__fastcall **)(__int64, struct IUnknownVtbl *))(*(_QWORD *)v2 + 104LL))(v2, lpVtbl);
   if ( (int)result < 0 )
   {
     winrt::throw_hresult(result, &v6, v5);

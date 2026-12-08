@@ -37,15 +37,13 @@ __int64 __fastcall IpGetAllCompartmentParameters(__int64 *a1)
   KIRQL v21[4]; // [rsp+20h] [rbp-48h] BYREF
   unsigned int v22; // [rsp+24h] [rbp-44h] BYREF
   __int128 v23; // [rsp+28h] [rbp-40h]
-  __int128 v24; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v25; // [rsp+48h] [rbp-20h]
+  _KLOCK_QUEUE_HANDLE v24; // [rsp+38h] [rbp-30h] BYREF
 
   v1 = (unsigned int *)a1[2];
-  v25 = 0LL;
   v3 = *a1;
-  v24 = 0LL;
+  memset(&v24, 0, sizeof(v24));
   v4 = *(_QWORD *)(v3 + 32);
-  IppGetThreadCompartmentInfo(v4, (__int64)&v24);
+  IppGetThreadCompartmentInfo(v4, &v24);
   v5 = *((_DWORD *)a1 + 8);
   if ( v5 )
   {

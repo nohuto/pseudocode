@@ -42,13 +42,13 @@ __int64 __fastcall VidSchWaitForCompletionEvent(__int64 a1, __int64 a2, __int64 
   unsigned int v12; // r12d
   __int64 v14; // rax
   __int64 *v15; // rbp
-  unsigned int v16; // r14d
-  unsigned __int64 v17; // rdi
-  unsigned __int64 v18; // rbx
-  __int64 v19; // rdx
-  __int64 v20; // rax
+  __int64 v16; // r13
+  int v17; // r14d
+  unsigned __int64 v18; // rdi
+  unsigned __int64 v19; // rbx
+  __int64 v20; // rdx
   __int64 v21; // rax
-  int v22; // [rsp+20h] [rbp-48h]
+  __int64 v22; // rax
   __int64 v23; // [rsp+78h] [rbp+10h] BYREF
   unsigned __int64 v24; // [rsp+88h] [rbp+20h] BYREF
 
@@ -85,23 +85,23 @@ __int64 __fastcall VidSchWaitForCompletionEvent(__int64 a1, __int64 a2, __int64 
     }
     else
     {
-      v19 = *(_QWORD *)(a2 + 24);
-      v20 = *(int *)(a2 + 16);
-      if ( v19 )
+      v20 = *(_QWORD *)(a2 + 24);
+      v21 = *(int *)(a2 + 16);
+      if ( v20 )
       {
-        v21 = 56 * v20 + 328;
+        v22 = 56 * v21 + 328;
       }
       else
       {
-        v19 = 56 * v20;
+        v20 = 56 * v21;
         if ( (v5 & 1) != 0 )
         {
-          v7 = v6 + v19 + 240;
+          v7 = v6 + v20 + 240;
           goto LABEL_12;
         }
-        v21 = a1 + 1688;
+        v22 = a1 + 1688;
       }
-      v7 = v19 + v21;
+      v7 = v20 + v22;
     }
 LABEL_12:
     *(_QWORD *)(a2 + 72) = v7;
@@ -131,8 +131,12 @@ LABEL_13:
     }
     else
     {
-      LOBYTE(v22) = *(_BYTE *)(a2 + 152);
-      v12 = VidSchWaitForEvents(a1, *(unsigned int *)(a2 + 64), a2 + 72, *(_QWORD *)(a2 + 56), v22);
+      v12 = VidSchWaitForEvents(
+              a1,
+              *(_DWORD *)(a2 + 64),
+              (PVOID *)(a2 + 72),
+              *(LARGE_INTEGER **)(a2 + 56),
+              *(_BYTE *)(a2 + 152));
     }
     if ( (*(_DWORD *)(a2 + 20) != 1 || v12 != 258)
       && (KeGetCurrentThread() != *(struct _KTHREAD **)(a1 + 184)
@@ -141,37 +145,39 @@ LABEL_13:
     {
       return v12;
     }
+    v16 = 0LL;
     if ( v9 )
     {
-      v16 = 1;
+      v17 = 1;
     }
     else if ( *(_DWORD *)(a2 + 16) == 3 )
     {
-      v16 = 3;
+      v17 = 3;
     }
     else
     {
-      v16 = 2;
+      v17 = 2;
+      v16 = v6;
     }
     if ( (*(_DWORD *)(*(_QWORD *)(a1 + 16) + 444LL) & 0x200) != 0 )
     {
-      v17 = __rdtsc();
-      v18 = __readmsr(0x400000F6u);
-      v24 = 10 * (v17 - v18) / *((unsigned int *)KeGetCurrentPrcb() + 17);
-      WdLogSingleEntry3(8LL, v18, v17, v24);
+      v18 = __rdtsc();
+      v19 = __readmsr(0x400000F6u);
+      v24 = 10 * (v18 - v19) / *((unsigned int *)KeGetCurrentPrcb() + 17);
+      WdLogSingleEntry3(8LL, v19, v18, v24);
       WdLogGlobalForLineNumber = 4747;
-      if ( v18 > v17 || v24 <= 10000000 * (unsigned __int64)g_TdrConfig[1] )
+      if ( v19 > v18 || v24 <= 10000000 * (unsigned __int64)g_TdrConfig[1] )
       {
         continue;
       }
     }
-    if ( VidSchIsTDRPending(a1) || v16 != 2 || !*(_BYTE *)(a1 + 52) )
+    if ( VidSchIsTDRPending(a1) || v17 != 2 || !*(_BYTE *)(a1 + 52) )
     {
       if ( !v6 )
       {
         goto LABEL_32;
       }
-      if ( v16 != 2 )
+      if ( v17 != 2 )
       {
         goto LABEL_62;
       }
@@ -186,7 +192,7 @@ LABEL_13:
 LABEL_60:
       if ( *(_DWORD *)(v6 + 2160) )
       {
-        v16 = (*(_BYTE *)(v6 + 2153) != 0) + 10;
+        v17 = (*(_BYTE *)(v6 + 2153) != 0) + 10;
       }
 LABEL_62:
       *(_BYTE *)(v6 + 2153) = 0;
@@ -194,7 +200,7 @@ LABEL_62:
       *(_BYTE *)(v6 + 2154) = 0;
       *(_DWORD *)(v6 + 2160) = 0;
 LABEL_32:
-      if ( VidSchIsTDRPending(a1) || (unsigned int)VidSchiReportHwHang(a1, *(_QWORD *)(a2 + 144), v16) )
+      if ( VidSchIsTDRPending(a1) || (unsigned int)VidSchiReportHwHang(a1, *(_QWORD *)(a2 + 144), v17, v16) )
       {
         return v12;
       }
@@ -204,7 +210,7 @@ LABEL_32:
       v24 = 0LL;
       if ( !VidSchiPrepareToResetEngine(v6, (__int64 *)&v24) || !VidSchiResetEngines(v6, v24) )
       {
-        v16 = 9;
+        v17 = 9;
         *(_DWORD *)(v6 + 2156) = 0;
         *(_BYTE *)(v6 + 2154) = 0;
         goto LABEL_32;

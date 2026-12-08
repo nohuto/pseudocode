@@ -13,7 +13,7 @@
 __int64 __fastcall CCachedWindowBackgroundTreatment::Create(
         struct CWindowBackgroundTreatment *a1,
         const struct CMILMatrix *a2,
-        struct _D3DCOLORVALUE *a3,
+        const struct _D3DCOLORVALUE *a3,
         struct CCachedWindowBackgroundTreatment **a4)
 {
   __int64 v4; // rbp

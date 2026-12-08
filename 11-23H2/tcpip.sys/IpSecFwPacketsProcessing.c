@@ -115,9 +115,9 @@ __int64 __fastcall IpSecFwPacketsProcessing(int a1, char a2, __int64 a3, NET_BUF
         if ( !(unsigned int)IPSecIsOutboundTunnelContextAllowOutboundClear((_DWORD *)v12)
           || IPSecGetTunnelModeSaFromOutboundContext(v19) )
         {
-          DontFragmentSettingOnFwdPath = IPsecGetDontFragmentSettingOnFwdPath(a1, (__int64)a4);
+          DontFragmentSettingOnFwdPath = IPsecGetDontFragmentSettingOnFwdPath(a1, a4);
           a4->Status = 0;
-          v10 = IpSecOutboundPktTunnelProcessingCommon(a1, DontFragmentSettingOnFwdPath, (__int64)a4, a6 == 0);
+          v10 = IpSecOutboundPktTunnelProcessingCommon(a1, DontFragmentSettingOnFwdPath, a4, a6 == 0);
         }
         goto LABEL_33;
       }
@@ -125,9 +125,7 @@ LABEL_23:
       v10 = 1;
       goto LABEL_33;
     }
-    if ( !(unsigned int)IPSecIsPacketContextInbound((_DWORD *)v12)
-      || a5
-      || !a2 && IpIsPacketFragmentGrouped(a1, (__int64)a4) )
+    if ( !(unsigned int)IPSecIsPacketContextInbound((_DWORD *)v12) || a5 || !a2 && IpIsPacketFragmentGrouped(a1, a4) )
     {
       goto LABEL_33;
     }

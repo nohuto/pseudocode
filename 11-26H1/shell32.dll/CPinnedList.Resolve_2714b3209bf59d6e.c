@@ -25,7 +25,7 @@ __int64 __fastcall CPinnedList::Resolve(
         struct _ITEMIDLIST_ABSOLUTE **a5)
 {
   struct CPinnedList *v8; // r14
-  const struct _ITEMIDLIST_ABSOLUTE *v9; // rax
+  const ITEMIDLIST *v9; // rax
   ITEMIDLIST *v10; // r15
   int v11; // ebx
   const ITEMIDLIST **PidlOrAppID; // rax
@@ -43,11 +43,11 @@ __int64 __fastcall CPinnedList::Resolve(
   {
     return 2147942405LL;
   }
-  v9 = (const struct _ITEMIDLIST_ABSOLUTE *)SHLogILFromFSIL((__int64)a4);
+  v9 = (const ITEMIDLIST *)SHLogILFromFSIL((__int64)a4);
   v10 = (ITEMIDLIST *)v9;
   if ( v9 )
   {
-    a4 = (const ITEMIDLIST *)v9;
+    a4 = v9;
   }
   *(_OWORD *)hdsa = 0LL;
   v11 = CPinList::Load(hdsa, v8);
@@ -122,10 +122,10 @@ __int64 __fastcall CPinnedList::Resolve(
     }
   }
   ILFree(v10);
-  SafeRelease<IUpdatableItemSet>((__int64 *)&hdsa[1]);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&hdsa[1]);
   if ( hdsa[0] )
   {
-    DSA_DestroyCallback(hdsa[0], PINENTRY::DestroyCallback, 0LL);
+    DSA_DestroyCallback(hdsa[0], (PFNDAENUMCALLBACK)PINENTRY::DestroyCallback, 0LL);
   }
   return (unsigned int)v11;
 }

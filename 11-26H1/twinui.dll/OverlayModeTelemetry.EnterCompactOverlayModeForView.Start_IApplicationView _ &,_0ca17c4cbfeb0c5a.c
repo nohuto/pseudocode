@@ -12,12 +12,13 @@ _QWORD *__fastcall OverlayModeTelemetry::EnterCompactOverlayModeForView::Start<I
         _QWORD *a1,
         __int64 *a2,
         __int64 *a3,
-        int *a4)
+        struct IUnknown *a4,
+        __int64 a5)
 {
   wil::ActivityBase<WindowManagementLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>(
     (__int64)a1,
     (__int64)"EnterCompactOverlayModeForView");
   *a1 = &OverlayModeTelemetry::EnterCompactOverlayModeForView::`vftable';
-  OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActivity((__int64)a1, *a2, *a3, *a4);
+  OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActivity((__int64)a1, *a2, *a3, (int)a4->lpVtbl);
   return a1;
 }

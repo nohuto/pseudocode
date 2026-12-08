@@ -26,7 +26,7 @@ __int64 __fastcall CTasksFolder::_GetItemInfotip(CTasksFolder *this, ITEMIDLIST 
   const ITEMIDLIST *ID; // rax
   HRESULT AppPidl; // edi
   LPCITEMIDLIST pidl; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v16; // [rsp+38h] [rbp-C8h] BYREF
+  struct IPropertyStore *v16; // [rsp+38h] [rbp-C8h] BYREF
   LPVOID pv; // [rsp+40h] [rbp-C0h] BYREF
   unsigned __int16 v18[120]; // [rsp+50h] [rbp-B0h] BYREF
   WCHAR v19[264]; // [rsp+140h] [rbp+40h] BYREF
@@ -59,7 +59,7 @@ __int64 __fastcall CTasksFolder::_GetItemInfotip(CTasksFolder *this, ITEMIDLIST 
           if ( AppletIDListFromTaskIDList >= 0 )
           {
             AppletIDListFromTaskIDList = IPropertyStore_GetString(v16, (__int64)&unk_18068D090, (PWSTR *)&pv);
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+            ((void (__fastcall *)(struct IPropertyStore *))v16->lpVtbl->Release)(v16);
           }
           if ( AppletIDListFromTaskIDList >= 0 )
           {

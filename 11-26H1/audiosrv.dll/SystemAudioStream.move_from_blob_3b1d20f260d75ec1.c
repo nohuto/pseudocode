@@ -54,7 +54,7 @@ LABEL_7:
         (const char *)(unsigned int)v6);
       return (unsigned int)v6;
     }
-    v9 = ((__int64 (__fastcall *)(struct ICrossProcessMemory **, HINSTANCE__ *, struct ICrossProcessMemory **, struct CP_MEMORY_METADATA_BLOB *))funcs_1801160C6[a2])(
+    v9 = ((__int64 (__fastcall *)(struct ICrossProcessMemory **, IMAGE_DOS_HEADER *, struct ICrossProcessMemory **, struct CP_MEMORY_METADATA_BLOB *))funcs_1801160C6[a2])(
            a3,
            &_ImageBase,
            a3,
@@ -108,7 +108,7 @@ LABEL_7:
       }
       if ( a2 < 3 )
       {
-        v16 = ((__int64 (__fastcall *)(struct ICrossProcessMemory **, HINSTANCE__ *, struct ICrossProcessMemory **, struct CP_MEMORY_METADATA_BLOB *))funcs_18011619B[a2])(
+        v16 = ((__int64 (__fastcall *)(struct ICrossProcessMemory **, IMAGE_DOS_HEADER *, struct ICrossProcessMemory **, struct CP_MEMORY_METADATA_BLOB *))funcs_18011619B[a2])(
                 a3,
                 &_ImageBase,
                 a3,

@@ -85,7 +85,7 @@ LRESULT __fastcall CDragVisual::_WndProc(CDragVisual *this, HWND a2, UINT a3, vo
           v26 = (HWND)*((_QWORD *)this + 19);
           LODWORD(ppvOut) = (__int16)v8;
           HIDWORD(ppvOut) = SWORD1(v8);
-          v27 = Geometry::CPoint::ScreenToClient((tagPOINT *)&el, v26, (LONG *)&ppvOut);
+          v27 = Geometry::CPoint::ScreenToClient((tagPOINT *)&el, v26, (tagPOINT *)&ppvOut);
           CDragVisual::_OnPointerUpdate(this, (unsigned __int16)a4, *v27);
         }
         break;
@@ -99,7 +99,7 @@ LRESULT __fastcall CDragVisual::_WndProc(CDragVisual *this, HWND a2, UINT a3, vo
           v24 = (HWND)*((_QWORD *)this + 19);
           LODWORD(ppvOut) = (__int16)v8;
           HIDWORD(ppvOut) = SWORD1(v8);
-          v25 = Geometry::CPoint::ScreenToClient((tagPOINT *)&el, v24, (LONG *)&ppvOut);
+          v25 = Geometry::CPoint::ScreenToClient((tagPOINT *)&el, v24, (tagPOINT *)&ppvOut);
           CDragVisual::_OnPointerDown(this, (unsigned __int16)a4, *v25);
         }
         break;
@@ -113,7 +113,7 @@ LRESULT __fastcall CDragVisual::_WndProc(CDragVisual *this, HWND a2, UINT a3, vo
           v22 = (HWND)*((_QWORD *)this + 19);
           LODWORD(ppvOut) = (__int16)v8;
           HIDWORD(ppvOut) = SWORD1(v8);
-          v23 = Geometry::CPoint::ScreenToClient((tagPOINT *)&el, v22, (LONG *)&ppvOut);
+          v23 = Geometry::CPoint::ScreenToClient((tagPOINT *)&el, v22, (tagPOINT *)&ppvOut);
           if ( (_WORD)a4 )
           {
             if ( (unsigned __int16)a4 == *((_DWORD *)this + 82) )

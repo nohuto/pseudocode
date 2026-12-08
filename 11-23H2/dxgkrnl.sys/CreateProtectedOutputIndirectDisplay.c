@@ -43,7 +43,7 @@ __int64 __fastcall CreateProtectedOutputIndirectDisplay(
   v9 = a4;
   if ( *((_DWORD *)a1 + 758) >= 2u )
   {
-    v10 = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)a2 + 3), 0);
+    v10 = DpiAcquireCoreSyncAccessSafe(*((struct _DEVICE_OBJECT **)a2 + 3), 0);
     RedirectionInfo = v10;
     if ( v10 < 0 )
     {
@@ -54,14 +54,14 @@ __int64 __fastcall CreateProtectedOutputIndirectDisplay(
     v22 = 0LL;
     v23 = 0;
     RedirectionInfo = (int)DxgkOpmGetRedirectionInfo(v12, v9, &v20, (__int64)v21);
-    DpiReleaseCoreSyncAccessSafe(*((_QWORD *)a2 + 3), 0, v13);
+    DpiReleaseCoreSyncAccessSafe(*((struct _DEVICE_OBJECT **)a2 + 3), 0, v13);
     if ( (int)RedirectionInfo < 0 )
     {
       goto LABEL_3;
     }
     if ( v20 )
     {
-      v14 = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)a1 + 3), 0);
+      v14 = DpiAcquireCoreSyncAccessSafe(*((struct _DEVICE_OBJECT **)a1 + 3), 0);
       RedirectionInfo = v14;
       if ( v14 < 0 )
       {
@@ -88,7 +88,7 @@ __int64 __fastcall CreateProtectedOutputIndirectDisplay(
 LABEL_17:
           DxgkReleaseAdapterDdiSync(*((DXGADAPTER **)a1 + 489));
           DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)a1 + 489));
-          DpiReleaseCoreSyncAccessSafe(*((_QWORD *)a1 + 3), 0, v17);
+          DpiReleaseCoreSyncAccessSafe(*((struct _DEVICE_OBJECT **)a1 + 3), 0, v17);
           return (unsigned int)RedirectionInfo;
         }
         v16 = (*((__int64 (__fastcall **)(_QWORD, _QWORD, unsigned __int64, _OWORD *, __int64, int, void **))a1 + 393))(

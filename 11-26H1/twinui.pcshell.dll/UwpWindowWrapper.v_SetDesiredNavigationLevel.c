@@ -86,7 +86,7 @@ void __fastcall UwpWindowWrapper::v_SetDesiredNavigationLevel(__int64 a1, unsign
     UwpWindowWrapperBase::NavigateInternal(a1, 3u);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v16,
-      a1);
+      (struct IInspectable *)a1);
     StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)(a1 + 312), 0LL);
     v7 = lambda_8b16b784198cc2ffe8f5be0ce118e36a_::_lambda_8b16b784198cc2ffe8f5be0ce118e36a_(
            v14,

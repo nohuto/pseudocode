@@ -107,7 +107,7 @@ LABEL_25:
     Pool2[1] = v5;
     Pool2[2] = v9;
     *((_QWORD *)Pool2 + 2) = WorkItem;
-    IoQueueWorkItem(WorkItem, DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
+    IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
   }
   else
   {

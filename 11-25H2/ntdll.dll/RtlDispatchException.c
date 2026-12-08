@@ -51,7 +51,7 @@ BOOLEAN RtlDispatchException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT Context
   void *v27; // rsp
   char *Rip; // r15
   struct _UNWIND_HISTORY_TABLE *p_HistoryTable; // rax
-  PRUNTIME_FUNCTION v30; // r12
+  _CONTEXT_EX *v30; // r12
   ULONG64 v31; // rdi
   unsigned __int64 v32; // rcx
   __int64 v33; // r8
@@ -187,7 +187,7 @@ LABEL_9:
     if ( RtlpGetStackLimits(&v64, (void **)&v65) )
     {
       RtlpSanitizeContext(ContextRecord);
-      if ( ((*((_QWORD *)&xmmword_1801F04F0 + 1) >> 60) & 3) == 1 )
+      if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) == 1 )
       {
         v17 = 2048LL;
         v18 = 1048651;
@@ -241,7 +241,7 @@ LABEL_9:
       HistoryTable.LowAddress = -1LL;
       while ( 1 )
       {
-        v30 = RtlLookupFunctionEntry((ULONG64)Rip, &ImageBase, p_HistoryTable);
+        v30 = (_CONTEXT_EX *)RtlLookupFunctionEntry((ULONG64)Rip, &ImageBase, p_HistoryTable);
         RtlpSanitizeContext(&v55);
         v77 = 0LL;
         v31 = ImageBase;
@@ -250,8 +250,8 @@ LABEL_9:
                     1,
                     ImageBase,
                     Rip,
-                    &v30->BeginAddress,
-                    (__int64)&v55,
+                    v30,
+                    (PCONTEXT)&v55,
                     0LL,
                     &HandlerData,
                     (__int64 *)&EstablisherFrame,
@@ -280,7 +280,7 @@ LABEL_9:
             v37 = v61;
             ExceptionRecord->ExceptionFlags = v16;
             ControlPc = (ULONG64)Rip;
-            FunctionEntry = v30;
+            FunctionEntry = (PRUNTIME_FUNCTION)v30;
             v69 = v32;
             v70 = &v55;
             v71 = v33;
@@ -396,17 +396,25 @@ LABEL_9:
             }
             v31 = v67;
             Rip = (char *)ControlPc;
-            v30 = FunctionEntry;
+            v30 = (_CONTEXT_EX *)FunctionEntry;
             ImageBase = v67;
             RtlpCopyContext((__int64)&v55, (__int64)v70);
-            v49 = RtlVirtualUnwind(1u, v31, (ULONG64)Rip, v30, (PCONTEXT)&v55, &HandlerData, &EstablisherFrame, 0LL);
+            v49 = RtlVirtualUnwind(
+                    1u,
+                    v31,
+                    (ULONG64)Rip,
+                    (PRUNTIME_FUNCTION)v30,
+                    (PCONTEXT)&v55,
+                    &HandlerData,
+                    &EstablisherFrame,
+                    0LL);
             v32 = v69;
             v57 = (__int64)v49;
             EstablisherFrame = v69;
-            if ( ((*((_QWORD *)&xmmword_1801F04F0 + 1) >> 12) & 3) == 1 )
+            if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 12) & 3) == 1 )
             {
               v50 = RtlLookupFunctionEntry((ULONG64)Rip, &ImageBase, v61);
-              v30 = v50;
+              v30 = (_CONTEXT_EX *)v50;
               if ( v50 != FunctionEntry )
               {
                 goto LABEL_66;

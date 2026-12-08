@@ -255,7 +255,7 @@ LABEL_55:
       }
       else if ( !*((_DWORD *)ViDeadlockGlobals + 8196) && *((int *)ViDeadlockGlobals + 8282) <= 1024 )
       {
-        v18 = ViDeadlockSearchThread(a3);
+        v18 = ViDeadlockSearchThread((struct _KTHREAD *)a3);
         ViDeadlockPreprocessOptions(
           &dword_140C0DE68,
           "Releasing lock 0x%p that is not owned by the current thread.",
@@ -263,7 +263,7 @@ LABEL_55:
           (__int64)a1,
           (__int64)v15,
           (__int64)v18);
-        v19 = ViDeadlockSearchThread(a3);
+        v19 = ViDeadlockSearchThread((struct _KTHREAD *)a3);
         VfReportIssueWithOptions(0xC4u, 0x1007uLL, (ULONG_PTR)a1, (ULONG_PTR)v15, (ULONG_PTR)v19, &dword_140C0DE68);
       }
       goto LABEL_56;

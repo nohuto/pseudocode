@@ -19,8 +19,8 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall VirtualDesktopController::InitializeTaskGroupController(VirtualDesktopController *this)
 {
-  __int64 *v1; // rdi
-  __int64 *v2; // rbx
+  RTL_SRWLOCK *v1; // rdi
+  RTL_SRWLOCK *v2; // rbx
   __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
   signed int v4; // eax
   __int64 *v5; // rax
@@ -28,18 +28,18 @@ void __fastcall VirtualDesktopController::InitializeTaskGroupController(VirtualD
   __int128 v7; // [rsp+28h] [rbp-18h]
   __int64 v8; // [rsp+60h] [rbp+20h] BYREF
   __int64 v9; // [rsp+68h] [rbp+28h] BYREF
-  __int64 (__fastcall **v10)(__int64, __int64 *, __int64 *); // [rsp+70h] [rbp+30h] BYREF
+  RTL_SRWLOCK v10; // [rsp+70h] [rbp+30h] BYREF
   __int64 v11; // [rsp+78h] [rbp+38h] BYREF
 
-  v1 = (__int64 *)((char *)this + 128);
+  v1 = (RTL_SRWLOCK *)((char *)this + 128);
   if ( !*((_QWORD *)this + 16) )
   {
-    v2 = (__int64 *)((char *)this + 120);
+    v2 = (RTL_SRWLOCK *)((char *)this + 120);
     if ( !*((_QWORD *)this + 15) )
     {
-      winrt::Windows::Internal::Shell::TaskGroups::TaskGroupProvider::GetTaskGroupProvider(&v10);
+      winrt::Windows::Internal::Shell::TaskGroups::TaskGroupProvider::GetTaskGroupProvider((__int64 (__fastcall ***)(__int64, __int64 *, __int64 *))&v10);
       v3 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))*winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                                                                   (__int64 *)&v10,
+                                                                   &v10,
                                                                    &v11);
       if ( v3 )
       {
@@ -63,7 +63,7 @@ void __fastcall VirtualDesktopController::InitializeTaskGroupController(VirtualD
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
     }
     v5 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapter<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter>::TaskGroupController(
-           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v2,
+           v2,
            &v8);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);

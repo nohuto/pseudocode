@@ -34,7 +34,7 @@ __int64 __fastcall LinkShader(__int64 *a1, __int64 a2, __int64 *a3, __int64 a4, 
   struct ID3D11Module *v9; // rbx
   __int64 v10; // rcx
   unsigned int v11; // r14d
-  __int64 **v12; // rax
+  __int64 v12; // rax
   __int64 **v13; // rdi
   __int64 **v14; // r15
   unsigned int v15; // eax
@@ -119,7 +119,7 @@ __int64 __fastcall LinkShader(__int64 *a1, __int64 a2, __int64 *a3, __int64 a4, 
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SHADER_LINK_Start,
       v8,
       1u,
@@ -129,14 +129,14 @@ __int64 __fastcall LinkShader(__int64 *a1, __int64 a2, __int64 *a3, __int64 a4, 
   *(_QWORD *)&v66.Size = v77;
   v11 = 0;
   *(_DWORD *)v78 = *((_DWORD *)v5 + 10);
-  v12 = (__int64 **)a3[1];
+  v12 = a3[1];
   memset(v77, 0, sizeof(v77));
   v66.Ptr = 4LL;
-  v13 = v12;
-  v14 = &v12[v10];
+  v13 = (__int64 **)v12;
+  v14 = (__int64 **)(v12 + 8 * v10);
   *(_QWORD *)&v71 = v12;
   v80[0] = v10;
-  if ( v12 != v14 )
+  if ( (__int64 **)v12 != v14 )
   {
     v53 = *(_DWORD *)v78;
     do
@@ -537,7 +537,7 @@ LABEL_28:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SHADER_LINK_Stop,
       v40,
       1u,

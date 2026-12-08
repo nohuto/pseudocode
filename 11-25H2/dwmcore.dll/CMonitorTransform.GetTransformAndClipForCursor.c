@@ -6,10 +6,10 @@
  *     ?InferAffineMatrix@CMILMatrix@@QEAAXAEBV?$TMilRect_@MUD2D_RECT_F@@UD3D_RECT_F@@UD2D_POINTANDSIZE_F@@UNotNeeded@RectUniqueness@@@@0@Z
  */
 
-char __fastcall CMonitorTransform::GetTransformAndClipForCursor(__int64 a1, char a2, __int64 a3, _DWORD *a4)
+char __fastcall CMonitorTransform::GetTransformAndClipForCursor(__int64 a1, char a2, __int64 a3, struct D2D_RECT_F *a4)
 {
   __int64 v4; // rax
-  int v5; // eax
+  FLOAT v5; // eax
   int v6; // ebx
   int v7; // r11d
   _DWORD *v8; // r10
@@ -23,19 +23,19 @@ char __fastcall CMonitorTransform::GetTransformAndClipForCursor(__int64 a1, char
     *(_OWORD *)(a3 + 16) = *(_OWORD *)(v4 + a1 + 100);
     *(_OWORD *)(a3 + 32) = *(_OWORD *)(v4 + a1 + 116);
     *(_OWORD *)(a3 + 48) = *(_OWORD *)(v4 + a1 + 132);
-    v5 = *(_DWORD *)(v4 + a1 + 148);
-    *(_DWORD *)(a3 + 64) = v5;
+    v5 = *(float *)(v4 + a1 + 148);
+    *(FLOAT *)(a3 + 64) = v5;
     if ( a2 )
     {
-      *a4 = 0;
-      a4[1] = 0;
-      a4[2] = *(_DWORD *)(a1 + 72);
-      v5 = *(_DWORD *)(a1 + 76);
-      a4[3] = v5;
+      a4->left = 0.0;
+      a4->top = 0.0;
+      a4->right = *(FLOAT *)(a1 + 72);
+      v5 = *(float *)(a1 + 76);
+      a4->bottom = v5;
     }
     else
     {
-      *(_OWORD *)a4 = *(_OWORD *)(a1 + 40);
+      *a4 = *(struct D2D_RECT_F *)(a1 + 40);
     }
   }
   else
@@ -60,5 +60,5 @@ char __fastcall CMonitorTransform::GetTransformAndClipForCursor(__int64 a1, char
     v8[2] = v6;
     v8[3] = v9;
   }
-  return v5;
+  return LOBYTE(v5);
 }

@@ -40,14 +40,14 @@ void __fastcall IopPassiveInterruptDpc(
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)v5, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe(&PassiveInterruptRealtimeWorkQueue.Header.Lock);
   if ( PassiveInterruptRealtimeWorkQueue.Header.WaitListHead.Flink == &PassiveInterruptRealtimeWorkQueue.Header.WaitListHead
     || PassiveInterruptRealtimeWorkQueue.CurrentCount >= PassiveInterruptRealtimeWorkQueue.MaximumCount
     || *(_KQUEUE **)(CurrentThread + 232) == &PassiveInterruptRealtimeWorkQueue && *(_BYTE *)(CurrentThread + 643) == 15
-    || !KiWakeQueueWaiter((__int64)CurrentPrcb, (__int64)&PassiveInterruptRealtimeWorkQueue, (__int64)v5) )
+    || !KiWakeQueueWaiter((__int64)CurrentPrcb, &PassiveInterruptRealtimeWorkQueue, (__int64)v5) )
   {
     v9 = PassiveInterruptRealtimeWorkQueue.Header.SignalState++;
     Blink = PassiveInterruptRealtimeWorkQueue.EntryListHead.Blink;
@@ -62,7 +62,7 @@ void __fastcall IopPassiveInterruptDpc(
     if ( !v9
       && PassiveInterruptRealtimeWorkQueue.Header.WaitListHead.Flink != &PassiveInterruptRealtimeWorkQueue.Header.WaitListHead )
     {
-      KiWakeOtherQueueWaiters((__int64)CurrentPrcb, (__int64)&PassiveInterruptRealtimeWorkQueue);
+      KiWakeOtherQueueWaiters((__int64)CurrentPrcb, &PassiveInterruptRealtimeWorkQueue);
     }
   }
   else
@@ -70,5 +70,5 @@ void __fastcall IopPassiveInterruptDpc(
     v5->Flink = 0LL;
   }
   _InterlockedAnd((volatile signed __int32 *)&PassiveInterruptRealtimeWorkQueue, 0xFFFFFF7F);
-  KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
 }

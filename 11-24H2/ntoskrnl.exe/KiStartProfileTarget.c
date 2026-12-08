@@ -15,7 +15,7 @@
 ULONG_PTR __fastcall KiStartProfileTarget(__int64 *Argument)
 {
   __int64 v1; // rdi
-  __int64 v2; // rdx
+  int v2; // edx
   unsigned __int8 CurrentIrql; // r12
   ULONG_PTR result; // rax
   __int64 v6; // rcx
@@ -146,8 +146,8 @@ LABEL_31:
     v17 = CurrentPrcb->Number;
     if ( (unsigned int)KeCheckProcessorAffinityEx((unsigned __int16 *)(v1 + 72), v17) )
     {
-      KeInterlockedSetProcessorAffinityEx(v1 + 336, v17);
-      KeInterlockedSetProcessorAffinityEx(v14 + 24, CurrentPrcb->Number);
+      KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)(v1 + 336), v17);
+      KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)(v14 + 24), CurrentPrcb->Number);
       ++*(_DWORD *)(v14 + 4 * Number + 288);
       goto LABEL_7;
     }
@@ -156,8 +156,7 @@ LABEL_31:
 LABEL_7:
   if ( KiIrqlFlags )
   {
-    LOBYTE(v2) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

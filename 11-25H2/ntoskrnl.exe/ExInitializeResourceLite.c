@@ -69,7 +69,7 @@ NTSTATUS __stdcall ExInitializeResourceLite(PERESOURCE Resource)
   HIDWORD(Resource->Reserved2) = -1;
   ExpAddResourceToSystemResourceList(Resource);
   __incgsdword(0x9058u);
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     PerfLogExecutiveResourceInitialize(65544, (__int64)Resource, 0, 0);
   }

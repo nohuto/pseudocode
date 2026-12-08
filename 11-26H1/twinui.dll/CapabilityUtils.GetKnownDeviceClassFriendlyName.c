@@ -74,7 +74,7 @@ __int64 __fastcall CapabilityUtils::GetKnownDeviceClassFriendlyName(
       v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              &v13,
              v11,
-             0xFFFFFFFFFFFFFFFFuLL);
+             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( v9 >= 0 )
       {
         *(_QWORD *)a2 = v13;

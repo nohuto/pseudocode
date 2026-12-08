@@ -96,7 +96,7 @@ LABEL_6:
   PowerControlCallback = Device->DevicePowerNotRequiredCallback;
   v24 = Device->PowerControlCallback;
   v28 = ComponentCount;
-  v20 = PopFxConvertV1Components((__int64)Device->Components, ComponentCount);
+  v20 = PopFxConvertV1Components(Device->Components, ComponentCount);
   v10 = v28;
   p_IdleStateCount = (ULONG *)v20;
   ComponentActiveConditionCallback = 0LL;

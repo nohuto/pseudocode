@@ -23,7 +23,7 @@ __int64 __fastcall _lambda_7aa9acfd8aab90d02032eccdb335cb01_::operator()(__int64
   __int64 *v11; // rax
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   unsigned int v13; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v14; // [rsp+68h] [rbp+10h] BYREF
+  struct IUnknown v14; // [rsp+68h] [rbp+10h] BYREF
 
   v13 = 0;
   v2 = (*(__int64 (__fastcall **)(_QWORD, unsigned int *))(**(_QWORD **)(a1 + 8) + 24LL))(*(_QWORD *)(a1 + 8), &v13);
@@ -35,15 +35,15 @@ __int64 __fastcall _lambda_7aa9acfd8aab90d02032eccdb335cb01_::operator()(__int64
     v7 = *(_QWORD *)(a1 + 24);
     for ( i = 0; i < v13; ++i )
     {
-      v14 = 0LL;
+      v14.lpVtbl = 0LL;
       v9 = *(_QWORD *)(a1 + 8);
       v10 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v9 + 32LL);
       v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v14);
       if ( v10(v9, i, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade, v11) >= 0 )
       {
-        (*(void (__fastcall **)(__int64, __int64, _QWORD, _QWORD))a1)(v14, v7, v6, v5);
+        (*(void (__fastcall **)(IUnknownVtbl *, __int64, _QWORD, _QWORD))a1)(v14.lpVtbl, v7, v6, v5);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
     }
     return 0LL;
   }

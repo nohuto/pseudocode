@@ -23,27 +23,32 @@
  *     PktMonClientNblDropNdis
  */
 
-bool __fastcall ndisWdfSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64 a4, unsigned int a5)
+bool __fastcall ndisWdfSetBusyAsync(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        int a2,
+        unsigned int a3,
+        struct _NET_BUFFER_LIST *a4,
+        unsigned int a5)
 {
-  __int64 v5; // r14
+  struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // r14
   struct _NET_BUFFER_LIST *v7; // rbx
   __int64 v10; // rsi
   unsigned __int64 (*v11)(void *, struct _NET_BUFFER_LIST *); // rdx
-  char v12; // di
+  bool v12; // di
   __int64 v13; // rax
   char v14; // di
-  _QWORD *v15; // rcx
+  struct _NET_BUFFER_LIST *v15; // rcx
   unsigned __int64 v16; // rdx
   char v17; // r8
   unsigned int v18; // r9d
   __int64 v19; // r10
   unsigned __int64 v20; // rdi
-  struct _NET_BUFFER_LIST **p_Next; // rax
+  struct _NET_BUFFER_LIST *v21; // rax
   struct _NET_BUFFER_LIST *v22; // rdx
   unsigned __int64 v23; // rsi
   unsigned __int64 v24; // rdx
   __int64 v25; // rcx
-  _QWORD *v26; // rax
+  struct _NET_BUFFER_LIST *i; // rax
   char v27; // r12
   __int64 v28; // rax
   __int64 v29; // rax
@@ -59,8 +64,8 @@ bool __fastcall ndisWdfSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
   KIRQL CurrentIrql; // al
   __int64 v41; // rax
   struct _NET_BUFFER_LIST *Alignment; // rax
-  _QWORD *v43; // rdx
-  _QWORD *v44; // rax
+  void ***v43; // rdx
+  void **v44; // rax
   __int64 v45; // rax
   __int64 v46; // rax
   struct _NET_BUFFER_LIST *v47; // rcx
@@ -81,44 +86,43 @@ bool __fastcall ndisWdfSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
   _QWORD v62[9]; // [rsp+78h] [rbp+7h] BYREF
   char v63; // [rsp+D0h] [rbp+5Fh]
 
-  v5 = *(_QWORD *)(a1 + 4448);
+  SelectiveSuspend = a1->SelectiveSuspend;
   v61.Blink = &v61;
   v7 = 0LL;
   v61.Flink = &v61;
   v10 = 0LL;
-  v52 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v5);
-  if ( (*(_DWORD *)(v5 + 512)
-     || *(_DWORD *)(v5 + 516)
-     || *(_DWORD *)(v5 + 528)
-     || *(_DWORD *)(v5 + 532)
-     || *(_DWORD *)(v5 + 520)
-     || *(_DWORD *)(v5 + 524)
-     || *(_DWORD *)(v5 + 576)
-     || *(_DWORD *)(v5 + 508))
-    && KeReadStateEvent((PRKEVENT)(v5 + 272)) )
+  v52 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
+  if ( (*((_QWORD *)SelectiveSuspend + 64)
+     || *((_DWORD *)SelectiveSuspend + 132)
+     || *((_DWORD *)SelectiveSuspend + 133)
+     || *((_DWORD *)SelectiveSuspend + 130)
+     || *((_DWORD *)SelectiveSuspend + 131)
+     || *((_DWORD *)SelectiveSuspend + 144)
+     || *((_DWORD *)SelectiveSuspend + 127))
+    && KeReadStateEvent((PRKEVENT)((char *)SelectiveSuspend + 272)) )
   {
     v12 = 1;
     if ( a3 == 52 )
     {
-      v33 = *(_QWORD *)(v5 + 600);
-      *(_DWORD *)(v5 + 144) = 0;
+      v33 = *((_QWORD *)SelectiveSuspend + 75);
+      *((_DWORD *)SelectiveSuspend + 36) = 0;
       *(_BYTE *)(v33 + 20) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
-      *(_DWORD *)(v5 + 520) += a2;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
+      *((_DWORD *)SelectiveSuspend + 130) += a2;
     }
     else if ( a3 == 54 )
     {
-      v13 = *(_QWORD *)(v5 + 600);
-      *(_DWORD *)(v5 + 144) = 0;
+      v13 = *((_QWORD *)SelectiveSuspend + 75);
+      *((_DWORD *)SelectiveSuspend + 36) = 0;
       *(_BYTE *)(v13 + 20) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-      *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
-      *(_DWORD *)(v5 + 576) += a2;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+      *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
+      *((_DWORD *)SelectiveSuspend + 144) += a2;
     }
     else
     {
@@ -127,72 +131,72 @@ bool __fastcall ndisWdfSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
         case '"':
           if ( !(unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() )
           {
-            goto LABEL_60;
+            goto LABEL_59;
           }
-          *(_DWORD *)(v5 + 512) |= 2u;
-          goto LABEL_138;
+          *((_DWORD *)SelectiveSuspend + 128) |= 2u;
+          goto LABEL_137;
         case '#':
           if ( !(unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() )
           {
-            goto LABEL_60;
+            goto LABEL_59;
           }
-          *(_DWORD *)(v5 + 512) |= 4u;
-LABEL_138:
-          v50 = *(_QWORD *)(v5 + 600);
-          *(_DWORD *)(v5 + 144) = 0;
+          *((_DWORD *)SelectiveSuspend + 128) |= 4u;
+LABEL_137:
+          v50 = *((_QWORD *)SelectiveSuspend + 75);
+          *((_DWORD *)SelectiveSuspend + 36) = 0;
           *(_BYTE *)(v50 + 20) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
           break;
         case '1':
-          *(_DWORD *)(v5 + 512) |= 0x10u;
+          *((_DWORD *)SelectiveSuspend + 128) |= 0x10u;
           break;
         case '2':
-          v49 = *(_QWORD *)(v5 + 600);
-          *(_DWORD *)(v5 + 144) = 0;
+          v49 = *((_QWORD *)SelectiveSuspend + 75);
+          *((_DWORD *)SelectiveSuspend + 36) = 0;
           *(_BYTE *)(v49 + 20) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
-          *(_DWORD *)(v5 + 528) += a2;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
+          *((_DWORD *)SelectiveSuspend + 132) += a2;
           break;
         case '3':
-          if ( !*(_DWORD *)(v5 + 528) )
+          if ( !*((_DWORD *)SelectiveSuspend + 132) )
           {
-            goto LABEL_60;
+            goto LABEL_59;
           }
-          *(_DWORD *)(v5 + 532) += a2;
+          *((_DWORD *)SelectiveSuspend + 133) += a2;
           break;
         case '5':
-          if ( !*(_DWORD *)(v5 + 520) )
+          if ( !*((_DWORD *)SelectiveSuspend + 130) )
           {
-            goto LABEL_60;
+            goto LABEL_59;
           }
-          *(_DWORD *)(v5 + 524) += a2;
+          *((_DWORD *)SelectiveSuspend + 131) += a2;
           break;
         default:
-LABEL_60:
+LABEL_59:
           v12 = 0;
           break;
       }
     }
-    ndisSelectiveSuspendSetResumeBusyReason((_DWORD *)v5, 0, a3, 0);
-    KeReleaseSpinLock((PKSPIN_LOCK)v5, v52);
+    ndisSelectiveSuspendSetResumeBusyReason(SelectiveSuspend, 0, a3, 0);
+    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v52);
     return v12;
   }
   if ( a3 == 54 )
   {
-    goto LABEL_34;
+    goto LABEL_33;
   }
   v14 = 0;
   v61.Blink = &v61;
   v61.Flink = &v61;
   if ( a3 == 49 )
   {
-    goto LABEL_66;
+    goto LABEL_65;
   }
   if ( a3 != 51 )
   {
@@ -202,58 +206,58 @@ LABEL_60:
       {
         if ( a3 == 50 )
         {
-          v43 = *(_QWORD **)(v5 + 592);
-          v44 = (_QWORD *)(a4 + 72);
-          if ( *v43 != v5 + 584 )
+          v43 = (void ***)*((_QWORD *)SelectiveSuspend + 74);
+          v44 = &a4->ProtocolReserved[1];
+          if ( *v43 != (void **)((char *)SelectiveSuspend + 584) )
           {
             __fastfail(3u);
           }
-          *v44 = v5 + 584;
-          *(_QWORD *)(a4 + 80) = v43;
+          *v44 = (char *)SelectiveSuspend + 584;
+          a4->ProtocolReserved[2] = v43;
           *v43 = v44;
-          *(_QWORD *)(v5 + 592) = v44;
-          *(_DWORD *)(v5 + 632) = *(_DWORD *)(a4 + 32);
+          *((_QWORD *)SelectiveSuspend + 74) = v44;
+          *((_DWORD *)SelectiveSuspend + 158) = a4->NdisPoolHandle;
         }
-LABEL_34:
+LABEL_33:
         v14 = 1;
-        if ( *(_DWORD *)(v5 + 512)
-          || *(_DWORD *)(v5 + 516)
-          || *(_DWORD *)(v5 + 528)
-          || *(_DWORD *)(v5 + 532)
-          || *(_DWORD *)(v5 + 520)
-          || *(_DWORD *)(v5 + 524)
-          || *(_DWORD *)(v5 + 576)
-          || *(_DWORD *)(v5 + 508) )
+        if ( *((_DWORD *)SelectiveSuspend + 128)
+          || *((_DWORD *)SelectiveSuspend + 129)
+          || *((_DWORD *)SelectiveSuspend + 132)
+          || *((_DWORD *)SelectiveSuspend + 133)
+          || *((_DWORD *)SelectiveSuspend + 130)
+          || *((_DWORD *)SelectiveSuspend + 131)
+          || *((_DWORD *)SelectiveSuspend + 144)
+          || *((_DWORD *)SelectiveSuspend + 127) )
         {
           v27 = 0;
         }
         else
         {
           v27 = 1;
-          KeClearEvent((PRKEVENT)(v5 + 272));
+          KeClearEvent((PRKEVENT)((char *)SelectiveSuspend + 272));
           LODWORD(v10) = a3;
         }
         if ( a3 == 52 )
         {
-          v29 = *(_QWORD *)(v5 + 600);
-          *(_DWORD *)(v5 + 144) = 0;
+          v29 = *((_QWORD *)SelectiveSuspend + 75);
+          *((_DWORD *)SelectiveSuspend + 36) = 0;
           *(_BYTE *)(v29 + 20) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
-          *(_DWORD *)(v5 + 520) += a2;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
+          *((_DWORD *)SelectiveSuspend + 130) += a2;
         }
         else if ( a3 == 54 )
         {
-          v28 = *(_QWORD *)(v5 + 600);
-          *(_DWORD *)(v5 + 144) = 0;
+          v28 = *((_QWORD *)SelectiveSuspend + 75);
+          *((_DWORD *)SelectiveSuspend + 36) = 0;
           *(_BYTE *)(v28 + 20) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-          *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
-          *(_DWORD *)(v5 + 576) += a2;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+          *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
+          *((_DWORD *)SelectiveSuspend + 144) += a2;
         }
         else
         {
@@ -262,61 +266,61 @@ LABEL_34:
             case '"':
               if ( (unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() )
               {
-                *(_DWORD *)(v5 + 512) |= 2u;
-                goto LABEL_119;
+                *((_DWORD *)SelectiveSuspend + 128) |= 2u;
+                goto LABEL_118;
               }
               break;
             case '#':
               if ( (unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() )
               {
-                *(_DWORD *)(v5 + 512) |= 4u;
-LABEL_119:
-                v46 = *(_QWORD *)(v5 + 600);
-                *(_DWORD *)(v5 + 144) = 0;
+                *((_DWORD *)SelectiveSuspend + 128) |= 4u;
+LABEL_118:
+                v46 = *((_QWORD *)SelectiveSuspend + 75);
+                *((_DWORD *)SelectiveSuspend + 36) = 0;
                 *(_BYTE *)(v46 + 20) = 0;
-                *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-                *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-                *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-                *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
+                *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+                *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+                *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+                *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
               }
               break;
             case '1':
-              *(_DWORD *)(v5 + 512) |= 0x10u;
+              *((_DWORD *)SelectiveSuspend + 128) |= 0x10u;
               break;
             case '2':
-              v45 = *(_QWORD *)(v5 + 600);
-              *(_DWORD *)(v5 + 144) = 0;
+              v45 = *((_QWORD *)SelectiveSuspend + 75);
+              *((_DWORD *)SelectiveSuspend + 36) = 0;
               *(_BYTE *)(v45 + 20) = 0;
-              *(_BYTE *)(*(_QWORD *)(v5 + 600) + 44LL) = 0;
-              *(_BYTE *)(*(_QWORD *)(v5 + 600) + 68LL) = 0;
-              *(_BYTE *)(*(_QWORD *)(v5 + 600) + 92LL) = 0;
-              *(_BYTE *)(*(_QWORD *)(v5 + 600) + 116LL) = 0;
-              *(_DWORD *)(v5 + 528) += a2;
+              *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 44LL) = 0;
+              *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 68LL) = 0;
+              *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 92LL) = 0;
+              *(_BYTE *)(*((_QWORD *)SelectiveSuspend + 75) + 116LL) = 0;
+              *((_DWORD *)SelectiveSuspend + 132) += a2;
               break;
             case '3':
-              if ( *(_DWORD *)(v5 + 528) )
+              if ( *((_DWORD *)SelectiveSuspend + 132) )
               {
-                *(_DWORD *)(v5 + 532) += a2;
+                *((_DWORD *)SelectiveSuspend + 133) += a2;
               }
               break;
             case '5':
-              if ( *(_DWORD *)(v5 + 520) )
+              if ( *((_DWORD *)SelectiveSuspend + 130) )
               {
-                *(_DWORD *)(v5 + 524) += a2;
+                *((_DWORD *)SelectiveSuspend + 131) += a2;
               }
               break;
             default:
-              goto LABEL_47;
+              goto LABEL_46;
           }
         }
-        goto LABEL_47;
+        goto LABEL_46;
       }
       v15 = 0LL;
       if ( !*(_DWORD *)ndisNblTrackerMode )
       {
-        goto LABEL_31;
+        goto LABEL_30;
       }
-      v16 = *(_QWORD *)(v5 + 608);
+      v16 = *((_QWORD *)SelectiveSuspend + 76);
       v17 = 1;
       v18 = ndisNblTrackerEpoch;
       v19 = 0LL;
@@ -329,7 +333,7 @@ LABEL_119:
       v53 = 0;
       if ( *(int *)ndisNblTrackerMode >= 3 )
       {
-        ndisNblTrackerRecordEventInternal((struct _NET_BUFFER_LIST *)a4, 0LL, 1u, v16, 1u);
+        ndisNblTrackerRecordEventInternal(a4, 0LL, 1u, v16, 1u);
         v16 = v58;
         v17 = 1;
         v18 = v54;
@@ -342,24 +346,24 @@ LABEL_119:
         v20 = (2LL * v18) ^ (v16 ^ (2LL * v18)) & 0xFFFFFFFFFFFFFFFDuLL;
         v58 = *(_QWORD *)((v16 & 0xFFFFFFFFFFFFFFF8uLL) + 24);
       }
-      p_Next = (struct _NET_BUFFER_LIST **)a4;
-      v22 = (struct _NET_BUFFER_LIST *)a4;
-      v60 = (struct _NET_BUFFER_LIST *)a4;
-      v55 = (struct _NET_BUFFER_LIST *)a4;
-LABEL_24:
+      v21 = a4;
+      v22 = a4;
+      v60 = a4;
+      v55 = a4;
+LABEL_23:
       if ( !v22 )
       {
         v23 = v10 - v19;
         if ( (v20 & 1) == 0 || !v23 )
         {
-          goto LABEL_30;
+          goto LABEL_29;
         }
         if ( v17 || v53 )
         {
           v24 = 16 * ((v20 >> 1) & 1) + (v20 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
           if ( !v17 )
           {
-            goto LABEL_65;
+            goto LABEL_64;
           }
         }
         else
@@ -367,33 +371,27 @@ LABEL_24:
           if ( KeGetCurrentIrql() != 2 )
           {
             v24 = 16 * ((v20 >> 1) & 1) + (v20 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
-LABEL_65:
+LABEL_64:
             _InterlockedAdd64((volatile signed __int64 *)(v24 + 8), v23);
-LABEL_30:
+LABEL_29:
             v15 = 0LL;
             LODWORD(v10) = 0;
-LABEL_31:
-            v26 = (_QWORD *)a4;
-            if ( a4 )
+LABEL_30:
+            for ( i = a4; i; i = (struct _NET_BUFFER_LIST *)i->Link.Alignment )
             {
-              do
-              {
-                v26[14] = a5;
-                v15 = v26;
-                v26 = (_QWORD *)*v26;
-              }
-              while ( v26 );
+              i->Scratch = (void *)a5;
+              v15 = i;
             }
-            **(_QWORD **)(v5 + 552) = a4;
-            *(_QWORD *)(v5 + 552) = v15;
-            *(_DWORD *)(v5 + 632) = 0;
-            goto LABEL_34;
+            **((_QWORD **)SelectiveSuspend + 69) = a4;
+            *((_QWORD *)SelectiveSuspend + 69) = v15;
+            *((_DWORD *)SelectiveSuspend + 158) = 0;
+            goto LABEL_33;
           }
           v24 = 16 * ((v20 >> 1) & 1) + (v20 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
         }
         v25 = KeGetPcr()->Prcb.Number << 12;
         *(_QWORD *)(v25 + *(_QWORD *)v24) += v23;
-        goto LABEL_30;
+        goto LABEL_29;
       }
       v34 = (ULONG_PTR)v22->NetBufferListInfo[27];
       while ( 1 )
@@ -405,16 +403,16 @@ LABEL_31:
           v62[0] -= v57;
           if ( (v34 & 1) == 0 || !v37 )
           {
-            goto LABEL_84;
+            goto LABEL_83;
           }
           if ( v63 || v53 )
           {
             v38 = 16 * ((v34 >> 1) & 1) + (v34 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
             if ( !v63 )
             {
-              goto LABEL_90;
+              goto LABEL_89;
             }
-            goto LABEL_82;
+            goto LABEL_81;
           }
           v53 = 1;
           CurrentIrql = KeGetCurrentIrql();
@@ -426,26 +424,26 @@ LABEL_31:
             v17 = 1;
             v63 = 1;
             v38 = 16 * ((v34 >> 1) & 1) + (v34 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
-LABEL_82:
+LABEL_81:
             v39 = KeGetPcr()->Prcb.Number << 12;
             *(_QWORD *)(v39 + *(_QWORD *)v38) += v37;
-            goto LABEL_83;
+            goto LABEL_82;
           }
           v17 = 0;
           v63 = 0;
           v38 = 16 * ((v34 >> 1) & 1) + (v34 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
-LABEL_90:
+LABEL_89:
           _InterlockedAdd64((volatile signed __int64 *)(v38 + 8), v37);
+LABEL_82:
+          v21 = v60;
 LABEL_83:
-          p_Next = &v60->Next;
-LABEL_84:
           v10 = v57;
           v62[0] = v57;
-          goto LABEL_24;
+          goto LABEL_23;
         }
-        if ( g_featureNdisDetectCircularNblChain && p_Next )
+        if ( g_featureNdisDetectCircularNblChain && v21 )
         {
-          Alignment = *p_Next;
+          Alignment = (struct _NET_BUFFER_LIST *)v21->Link.Alignment;
           v60 = Alignment;
           if ( Alignment )
           {
@@ -461,7 +459,7 @@ LABEL_84:
         {
           if ( (v34 & 4) != 0 )
           {
-            goto LABEL_98;
+            goto LABEL_97;
           }
         }
         else if ( !v22->SourceHandle )
@@ -474,9 +472,9 @@ LABEL_84:
         if ( !CanNblBeTracked )
         {
           v19 = v56;
-LABEL_98:
+LABEL_97:
           v36 = v20 | 4;
-          goto LABEL_77;
+          goto LABEL_76;
         }
         if ( v55->SourceHandle != (void *)v58 || v55->ParentNetBufferList )
         {
@@ -491,67 +489,67 @@ LABEL_98:
           ++v57;
           ++v56;
         }
-LABEL_77:
+LABEL_76:
         v22->NetBufferListInfo[27] = (void *)v36;
         v22 = (struct _NET_BUFFER_LIST *)v22->Link.Alignment;
-        p_Next = &v60->Next;
+        v21 = v60;
         v55 = v22;
       }
     }
-    v47 = *(struct _NET_BUFFER_LIST **)(v5 + 544);
+    v47 = (struct _NET_BUFFER_LIST *)*((_QWORD *)SelectiveSuspend + 68);
     if ( v47 )
     {
       v58 = 0LL;
       v59 = &v58;
       v62[0] = 0LL;
       v62[1] = v62;
-      NdisClassifyNblChain2(v47, v11, (void *)a4, (struct NBL_QUEUE_t *)&v58, (struct NBL_QUEUE_t *)v62);
-      v48 = (unsigned __int64 *)(v5 + 544);
-      if ( *(_QWORD *)(v5 + 544) != v58 )
+      NdisClassifyNblChain2(v47, v11, a4, (struct NBL_QUEUE_t *)&v58, (struct NBL_QUEUE_t *)v62);
+      v48 = (unsigned __int64 *)((char *)SelectiveSuspend + 544);
+      if ( *((_QWORD *)SelectiveSuspend + 68) != v58 )
       {
         if ( v58 )
         {
           *v48 = v58;
-          *(_QWORD *)(v5 + 552) = v59;
+          *((_QWORD *)SelectiveSuspend + 69) = v59;
           v59 = &v58;
           v58 = 0LL;
         }
         else
         {
           *v48 = 0LL;
-          *(_QWORD *)(v5 + 552) = v5 + 544;
+          *((_QWORD *)SelectiveSuspend + 69) = (char *)SelectiveSuspend + 544;
         }
       }
       v7 = (struct _NET_BUFFER_LIST *)v62[0];
-      KeReleaseSpinLock((PKSPIN_LOCK)v5, v52);
-      goto LABEL_50;
+      KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v52);
+      goto LABEL_49;
     }
-LABEL_66:
+LABEL_65:
     v27 = 0;
-LABEL_47:
-    KeReleaseSpinLock((PKSPIN_LOCK)v5, v52);
+LABEL_46:
+    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v52);
     if ( v14 && v27 )
     {
-      ndisWdfAcquirePowerReferenceHelper((struct _NDIS_MINIPORT_BLOCK *)a1, 0, 1u);
+      ndisWdfAcquirePowerReferenceHelper((struct _NDIS_FILTER_BLOCK *)a1, 0, 1);
     }
-LABEL_50:
+LABEL_49:
     if ( v7 )
     {
-      if ( byte_1401257C0 && (*(_DWORD *)(a1 + 5872) & 2) != 0 )
+      if ( byte_1401257C0 && (*((_DWORD *)&a1->PktMonComp + 14) & 2) != 0 )
       {
-        PktMonClientNblDropNdis(a1 + 5816, (__int64)v7, v31, 2LL, -1071448017, -536866804);
+        PktMonClientNblDropNdis((__int64)&a1->PktMonComp, (__int64)v7, v31, 2LL, -1071448017, -536866804);
       }
       NdisSetStatusInNblChain(v7, -1071448052);
       ndisMSendNetBufferListsCompleteInternal((struct _NDIS_FILTER_BLOCK *)a1, v7, 0, 0);
     }
-    goto LABEL_51;
+    goto LABEL_50;
   }
-  ndisDequeueDirectOidsByRequestId((struct _NDIS_SELECTIVE_SUSPEND *)v5, (_LIST_ENTRY *)a4, &v61);
-  KeReleaseSpinLock((PKSPIN_LOCK)v5, v52);
-LABEL_51:
+  ndisDequeueDirectOidsByRequestId(SelectiveSuspend, (_LIST_ENTRY *)a4, &v61);
+  KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v52);
+LABEL_50:
   if ( v61.Flink != &v61 )
   {
-    ndisCancelDequeuedDirectOidRequests((struct _NDIS_MINIPORT_BLOCK *)a1, &v61);
+    ndisCancelDequeuedDirectOidRequests(a1, &v61);
   }
   if ( (_DWORD)v10 && (byte_140123041 & 8) != 0 )
   {
@@ -559,8 +557,8 @@ LABEL_51:
     McTemplateK0qq_EtwWriteTransfer(
       v30,
       &SSResumeRequested,
-      (const GUID *)(a1 + 4008),
-      (*(_QWORD *)(a1 + 4024) >> 24) & 0xFFFFFF,
+      &a1->InterfaceGuid,
+      (a1->NetLuid.Value >> 24) & 0xFFFFFF,
       (__int64)v51);
   }
   return a3 == 54;

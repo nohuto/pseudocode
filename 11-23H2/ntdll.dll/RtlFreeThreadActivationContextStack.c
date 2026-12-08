@@ -14,5 +14,5 @@ unsigned __int64 RtlFreeThreadActivationContextStack()
   v0 = NtCurrentTeb();
   RtlFreeActivationContextStack((unsigned __int64 *)v0->ActivationContextStackPointer);
   v0->ActivationContextStackPointer = 0LL;
-  return RtlpInitializeThreadActivationContextStack((__int64)v0);
+  return RtlpInitializeThreadActivationContextStack(v0);
 }

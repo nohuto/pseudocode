@@ -17,8 +17,8 @@ __int64 __fastcall RtlWow64GetCpuAreaInfo(__int64 a1, __int64 a2, __int64 a3)
   struct _XSTATE_CONFIGURATION *v6; // r9
   ULONG v7; // ebx
   ULONG64 v8; // r8
-  __int64 v9; // rcx
-  __int64 v10; // r8
+  _CONTEXT *v9; // rcx
+  unsigned __int64 v10; // r8
   __int64 v11; // r8
   __int64 result; // rax
   ULONG ContextLength; // [rsp+50h] [rbp+8h] BYREF
@@ -47,8 +47,8 @@ __int64 __fastcall RtlWow64GetCpuAreaInfo(__int64 a1, __int64 a2, __int64 a3)
     }
   }
   RtlGetExtendedContextLength2(v7, &ContextLength, v8);
-  v9 = ~(v14 - 1LL) & (a1 + v14 + 3LL);
-  v10 = v9 + ContextLength + 7LL;
+  v9 = (_CONTEXT *)(~(v14 - 1LL) & (a1 + v14 + 3LL));
+  v10 = (unsigned __int64)&v9->P1Home + ContextLength + 7;
   *(_QWORD *)a3 = v9;
   *(_QWORD *)(a3 + 8) = v10 & 0xFFFFFFFFFFFFFFF8uLL;
   *(_QWORD *)(a3 + 16) = RtlpGetContextFlagsLocation(v9, v7);

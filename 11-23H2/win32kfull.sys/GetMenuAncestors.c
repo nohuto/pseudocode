@@ -22,7 +22,7 @@ __int64 __fastcall GetMenuAncestors(__int64 a1)
   {
     SmartObjStackRefBase<tagMENU>::Init(v5, v2[1]);
     v5[2] = 0LL;
-    MenuAncestors = GetMenuAncestors(v5);
+    MenuAncestors = GetMenuAncestors((__int64)v5);
     SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v5);
     v2 = (_QWORD *)*v2;
     if ( MenuAncestors > v1 )

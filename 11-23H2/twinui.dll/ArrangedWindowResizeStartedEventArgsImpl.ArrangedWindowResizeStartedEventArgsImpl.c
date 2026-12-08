@@ -14,7 +14,8 @@ __int64 __fastcall ArrangedWindowResizeStartedEventArgsImpl::ArrangedWindowResiz
         _OWORD *a3,
         int a4,
         int a5,
-        int a6)
+        int a6,
+        __int64 a7)
 {
   Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Storage::Pickers::Provider::ITargetFileRequestDeferral>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Storage::Pickers::Provider::ITargetFileRequestDeferral>(a1);
   *(_QWORD *)a1 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<1>,Windows::Internal::Shell::WindowManagementEvents::IArrangedWindowResizeStartedEventArgs>::`vftable'{for `Windows::Internal::Shell::WindowManagementEvents::IArrangedWindowResizeStartedEventArgs'};

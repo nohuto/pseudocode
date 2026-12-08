@@ -90,7 +90,7 @@ LABEL_18:
       goto LABEL_55;
     }
     memset(PoolWithTag, 0, 0xE8uLL);
-    USBDInternal_QueryUsbVerifierSettings((__int64)DeviceObject, (__int64)(v13 + 2), PoolTag);
+    USBDInternal_QueryUsbVerifierSettings(DeviceObject, (__int64)(v13 + 2), PoolTag);
     *(_DWORD *)v13 = 1145197397;
     *((_WORD *)v13 + 5) = 1539;
     *((_WORD *)v13 + 4) = 200;

@@ -20,7 +20,7 @@ void __fastcall LogEtwIcmpMessage(__int64 a1, char a2, char a3, char a4, char a5
   ADDRESS_FAMILY v14; // r10
   int v15; // edi
   int v16; // ebp
-  __int64 v17; // r8
+  void *v17; // r8
   int v18; // r9d
   sockaddr v19[8]; // [rsp+60h] [rbp-148h] BYREF
   sockaddr a[8]; // [rsp+E0h] [rbp-C8h] BYREF
@@ -40,7 +40,7 @@ void __fastcall LogEtwIcmpMessage(__int64 a1, char a2, char a3, char a4, char a5
     {
       v16 = 0;
     }
-    v17 = (__int64)a7;
+    v17 = a7;
     if ( a7 )
     {
       INETADDR_SETSOCKADDR(*(_WORD *)(a1 + 28), v19, a7, scopeid_unspecified, 0);
@@ -56,7 +56,19 @@ void __fastcall LogEtwIcmpMessage(__int64 a1, char a2, char a3, char a4, char a5
       {
         v18 = 58;
       }
-      McTemplateK0qqqqqqbr5qbr7_EtwWriteTransfer(v13, v12, v17, v18, a2, a3, a4, a5, v16, (__int64)a, v15, (__int64)v19);
+      McTemplateK0qqqqqqbr5qbr7_EtwWriteTransfer(
+        v13,
+        v12,
+        (__int64)v17,
+        v18,
+        a2,
+        a3,
+        a4,
+        a5,
+        v16,
+        (__int64)a,
+        v15,
+        (__int64)v19);
     }
   }
 }

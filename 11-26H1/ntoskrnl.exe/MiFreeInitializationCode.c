@@ -25,8 +25,8 @@
 
 __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __int64 a3, int a4)
 {
-  PVOID v5; // rdi
-  __int64 v6; // rsi
+  _QWORD *v5; // rdi
+  _QWORD *v6; // rsi
   __int64 v7; // r14
   ULONG_PTR v8; // r12
   unsigned __int64 v9; // rbx
@@ -58,12 +58,12 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   v27 = 0LL;
   if ( !a4 )
   {
-    v5 = (PVOID)a1[6];
+    v5 = (_QWORD *)a1[6];
   }
   v6 = 0LL;
   if ( !a4 )
   {
-    v6 = (__int64)a1;
+    v6 = a1;
   }
   v7 = (__int64)(a2 << 25) >> 16;
   v29 = (__int64)(a3 - a2) >> 3;
@@ -72,14 +72,14 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   v10 = (__int64)(a2 - MiGetPteAddress((unsigned __int64)v5)) >> 3;
   if ( v6 )
   {
-    ExtendedLoaderBitmap = (RTL_BITMAP *)MiGetExtendedLoaderBitmap(v6);
+    ExtendedLoaderBitmap = (RTL_BITMAP *)MiGetExtendedLoaderBitmap((__int64)v6);
     RtlClearBits(ExtendedLoaderBitmap, v10, v19);
   }
   for ( i = 0LL; !(_DWORD)i; i = 1LL )
   {
-    if ( *(PVOID *)(*((_QWORD *)&MiState + i + 463) + 48LL) == v5 )
+    if ( *(_QWORD **)(*((_QWORD *)&MiState + i + 463) + 48LL) == v5 )
     {
-      RtlSetBitsEx((__int64)&stru_140E2D510.SchedulerApc.Reserved[1], (unsigned int)v10, v9);
+      RtlSetBitsEx((_RTL_BITMAP_EX *)&stru_140E2D510.SchedulerApcFill5[40], (unsigned int)v10, v9);
       break;
     }
   }
@@ -119,7 +119,7 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   }
   else if ( v6 )
   {
-    v12 = *(_QWORD *)(v6 + 112);
+    v12 = v6[14];
     if ( v12 )
     {
       v17 = MiSectionControlArea(v12);
@@ -129,7 +129,7 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
     {
       ControlAreaPartition = &MiSystemPartition;
     }
-    MiDecommitPages(a2, v9, v12, 0, 0LL, 0, 0LL, (__int64)&v25);
+    MiDecommitPages(a2, v9, v12, 0LL, 0LL, 0, 0LL, (__int64)&v25);
     v14 = *((_QWORD *)&v26 + 1);
     if ( v5 == PsNtosImageBase || v5 == PsHalImageBase )
     {

@@ -12,7 +12,7 @@
  *     xxxMNCanClose
  */
 
-__int64 __fastcall xxxCalcCaptionButton(struct tagWND *a1, int a2, _WORD *a3, _DWORD *a4, int *a5, int a6)
+__int64 __fastcall xxxCalcCaptionButton(struct tagWND *a1, int a2, _WORD *a3, RECT *a4, int *a5, int a6)
 {
   __int64 v10; // r8
   int v11; // ecx
@@ -30,13 +30,13 @@ __int64 __fastcall xxxCalcCaptionButton(struct tagWND *a1, int a2, _WORD *a3, _D
   __int64 v23; // rax
   __int64 v24; // rax
   int *v25; // rax
-  int v26; // edx
+  LONG top; // edx
   int v27; // eax
-  int v28; // r9d
+  LONG v28; // r9d
   unsigned __int16 v29; // r10
   int v30; // r8d
   __int64 v31; // rcx
-  int v32; // eax
+  LONG v32; // eax
   int v34; // [rsp+68h] [rbp+10h]
 
   *a3 = 0;
@@ -74,10 +74,10 @@ __int64 __fastcall xxxCalcCaptionButton(struct tagWND *a1, int a2, _WORD *a3, _D
                   WindowDpiLastNotify);
   }
   v15 = (_DWORD *)*((_QWORD *)a1 + 5);
-  *a4 = v15[22] - v14;
-  a4[2] = v14 + v15[24];
-  a4[1] = v15[23] - v14;
-  a4[3] = v14 + v15[25];
+  a4->left = v15[22] - v14;
+  a4->right = v14 + v15[24];
+  a4->top = v15[23] - v14;
+  a4->bottom = v14 + v15[25];
   v16 = *((_QWORD *)a1 + 5);
   v34 = -*(_DWORD *)(v16 + 92);
   v17 = -*(_DWORD *)(v16 + 88);
@@ -110,7 +110,7 @@ __int64 __fastcall xxxCalcCaptionButton(struct tagWND *a1, int a2, _WORD *a3, _D
       goto LABEL_33;
     }
     LOWORD(v17) = v17 + 2;
-    a4[2] += -2 * DpiDependentMetric;
+    a4->right += -2 * DpiDependentMetric;
     v25 = a5;
     if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x20) == 0 )
     {
@@ -126,7 +126,7 @@ __int64 __fastcall xxxCalcCaptionButton(struct tagWND *a1, int a2, _WORD *a3, _D
     {
       goto LABEL_33;
     }
-    a4[2] -= DpiDependentMetric;
+    a4->right -= DpiDependentMetric;
     v25 = a5;
     if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 1) == 0 )
     {
@@ -141,7 +141,7 @@ LABEL_24:
   }
   if ( (*(_BYTE *)(v24 + 25) & 4) != 0 )
   {
-    a4[2] -= DpiDependentMetric;
+    a4->right -= DpiDependentMetric;
     *a3 = -3712;
     *a5 = 11;
   }
@@ -152,22 +152,22 @@ LABEL_33:
     return (unsigned __int16)v17 | (v29 << 16);
   }
 LABEL_34:
-  v26 = a4[1];
-  v27 = a4[2] - DpiDependentMetric;
+  top = a4->top;
+  v27 = a4->right - DpiDependentMetric;
   LOWORD(v17) = v27 + v17;
-  v28 = a4[2] + 1;
-  v29 = v26 + v34 + 2;
+  v28 = a4->right + 1;
+  v29 = top + v34 + 2;
   v30 = v27 - 1;
-  a4[2] = v28;
-  *a4 = v27 - 1;
-  a4[1] = v26 - 1;
-  a4[3] = v20 + v26 + 1;
+  a4->right = v28;
+  a4->left = v27 - 1;
+  a4->top = top - 1;
+  a4->bottom = v20 + top + 1;
   v31 = *((_QWORD *)a1 + 5);
   if ( (*(_BYTE *)(v31 + 26) & 0x40) != 0 )
   {
     v32 = *(_DWORD *)(v31 + 88) + *(_DWORD *)(v31 + 96) - v30;
-    a4[2] = v32;
-    *a4 = v32 + v30 - v28;
+    a4->right = v32;
+    a4->left = v32 + v30 - v28;
   }
   return (unsigned __int16)v17 | (v29 << 16);
 }

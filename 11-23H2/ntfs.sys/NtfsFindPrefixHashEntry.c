@@ -24,8 +24,8 @@ __int64 __fastcall NtfsFindPrefixHashEntry(__int64 a1, __int64 a2, __int64 a3, c
   UNICODE_STRING *v11; // r14
   int v12; // r8d
   __int64 v13; // r15
-  unsigned __int16 *Buffer; // rax
-  unsigned __int16 *i; // r9
+  PWCH Buffer; // rax
+  WCHAR *i; // r9
   int v16; // eax
   int v17; // ecx
   __int64 j; // rbx
@@ -92,7 +92,7 @@ __int64 __fastcall NtfsFindPrefixHashEntry(__int64 a1, __int64 a2, __int64 a3, c
   __int64 v80; // [rsp+58h] [rbp-D0h]
   __int64 v81; // [rsp+60h] [rbp-C8h]
   _QWORD *v82; // [rsp+68h] [rbp-C0h]
-  __int64 v83; // [rsp+70h] [rbp-B8h]
+  WCHAR *v83; // [rsp+70h] [rbp-B8h]
   _QWORD *v84; // [rsp+78h] [rbp-B0h]
   UNICODE_STRING ConstantNameB; // [rsp+80h] [rbp-A8h] BYREF
   UNICODE_STRING v86; // [rsp+90h] [rbp-98h] BYREF
@@ -156,7 +156,7 @@ __int64 __fastcall NtfsFindPrefixHashEntry(__int64 a1, __int64 a2, __int64 a3, c
     *(_DWORD *)(a5 + 72) = v12;
   }
   Buffer = v11->Buffer;
-  for ( i = (unsigned __int16 *)((char *)Buffer + v11->Length); Buffer < i; ++Buffer )
+  for ( i = (PWCH)((char *)Buffer + v11->Length); Buffer < i; ++Buffer )
   {
     v12 = *(unsigned __int16 *)(*(_QWORD *)(v9 + 784) + 2LL * *Buffer) + 37 * v12;
   }
@@ -294,7 +294,7 @@ LABEL_34:
               {
                 v34 = *(_QWORD *)(j + 8);
                 ExistingLcb = (_QWORD *)v34;
-                v83 = (__int64)v11->Buffer + v11->Length;
+                v83 = (PWCH)((char *)v11->Buffer + v11->Length);
                 *(_DWORD *)(a5 + 84) = 0;
                 *(_DWORD *)(a5 + 76) = 0;
                 goto LABEL_36;
@@ -397,7 +397,7 @@ LABEL_37:
     }
     v11->Length = v35;
     v11->MaximumLength = v35;
-    v11->Buffer = (PWCH)v83;
+    v11->Buffer = v83;
     goto LABEL_49;
   }
   ExReleasePushLockEx(*v84 + v80 + 8, 0LL);
@@ -566,7 +566,7 @@ LABEL_87:
           ExistingLcb = (_QWORD *)v34;
           v11 = a6;
           v35 = a6->Length - (unsigned __int16)v78 - 2;
-          v83 = (__int64)a6->Buffer + (unsigned __int16)v78 + 2;
+          v83 = (PWCH)((char *)a6->Buffer + (unsigned __int16)v78 + 2);
           v13 = a5;
           *(_DWORD *)(a5 + 84) = 0;
           goto LABEL_89;

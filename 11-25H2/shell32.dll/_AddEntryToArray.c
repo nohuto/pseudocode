@@ -55,7 +55,7 @@ __int64 __fastcall AddEntryToArray(__int64 *a1, __int64 (__fastcall ****a2)(_QWO
   v8 = *a2;
   if ( *a2 )
   {
-    ((void (__fastcall *)(_QWORD))(*v8)[1])(*a2);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v8)[1])(*a2);
   }
   v9 = a1[1];
   if ( v9 != a1[3]

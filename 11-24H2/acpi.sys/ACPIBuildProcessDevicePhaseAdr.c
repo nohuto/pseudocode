@@ -43,7 +43,7 @@ __int64 __fastcall ACPIBuildProcessDevicePhaseAdr(__int64 a1)
   {
     v11 = ACPIVerifyAndCopyFirmwareDependencies(*(__int64 **)(v1 + 760), a1 + 80, (_QWORD *)(v1 + 648));
     dword_140089668 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     v3 = v11;
     FreeDataBuffs(a1 + 80, 1LL, v12);
     if ( v3 >= 0 )

@@ -32,11 +32,11 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, __int64 a3, u
   void *v17; // rsp
   void *v18; // rsp
   unsigned int v19; // edi
-  unsigned int *v20; // rsi
-  __int64 v21; // rcx
+  _CONTEXT_EX *v20; // rsi
+  __int64 Offset; // rcx
   __int64 v22; // r14
   int v23; // eax
-  __int64 Offset; // r8
+  __int64 v24; // r8
   char *v25; // r9
   __int64 v26; // r10
   unsigned int v27; // edx
@@ -74,7 +74,7 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, __int64 a3, u
   memset(MemoryInformation, 0, sizeof(MemoryInformation));
   v50 = 0LL;
   v7 = RtlRaiseExceptionForReturnAddressHijack;
-  if ( ((*((_QWORD *)&xmmword_1801EF4F0 + 1) >> 60) & 3) != 1 )
+  if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
   {
     v7 = 0LL;
   }
@@ -129,13 +129,13 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, __int64 a3, u
       {
         return v19;
       }
-      v20 = (unsigned int *)RtlpLookupFunctionEntryForStackWalks(retaddr, (__int64)&v47);
+      v20 = (_CONTEXT_EX *)RtlpLookupFunctionEntryForStackWalks(retaddr, (__int64)&v47);
       if ( v20 )
       {
         VirtualMemory = 0;
-        v21 = v20[2];
+        Offset = (unsigned int)v20->Legacy.Offset;
         v22 = *((_QWORD *)&v47 + 1);
-        if ( !*(_WORD *)(v21 + *((_QWORD *)&v47 + 1) + 1) && (*(_BYTE *)(v21 + *((_QWORD *)&v47 + 1)) & 0x20) == 0 )
+        if ( !*(_WORD *)(Offset + *((_QWORD *)&v47 + 1) + 1) && (*(_BYTE *)(Offset + *((_QWORD *)&v47 + 1)) & 0x20) == 0 )
         {
           VirtualMemory = ZwQueryVirtualMemory(
                             (HANDLE)0xFFFFFFFFFFFFFFFFLL,
@@ -196,7 +196,7 @@ LABEL_31:
       v46 = 0LL;
       *(_QWORD *)&v45 = &v38;
       *((_QWORD *)&v45 + 1) = &v39;
-      VirtualMemory = RtlpxVirtualUnwind(0, v22, retaddr, v20, (__int64)v31, v31, &v42, &v41, 0LL, (__int64)&v45, 0);
+      VirtualMemory = RtlpxVirtualUnwind(0, v22, retaddr, v20, (PCONTEXT)v31, v31, &v42, &v41, 0LL, (__int64)&v45, 0);
       if ( VirtualMemory < 0 )
       {
         return v19;
@@ -215,17 +215,17 @@ LABEL_31:
       {
         goto LABEL_74;
       }
-      Offset = ContextEx->XState.Offset;
-      if ( ContextEx->All.Offset > (int)Offset )
+      v24 = ContextEx->XState.Offset;
+      if ( ContextEx->All.Offset > (int)v24 )
       {
         goto LABEL_74;
       }
-      if ( (signed int)(ContextEx->All.Length + ContextEx->All.Offset) < (signed int)(Offset + ContextEx->XState.Length) )
+      if ( (signed int)(ContextEx->All.Length + ContextEx->All.Offset) < (signed int)(v24 + ContextEx->XState.Length) )
       {
         goto LABEL_74;
       }
-      v25 = (char *)ContextEx + Offset;
-      if ( !(PCONTEXT_EX)((char *)ContextEx + Offset) )
+      v25 = (char *)ContextEx + v24;
+      if ( !(PCONTEXT_EX)((char *)ContextEx + v24) )
       {
         goto LABEL_74;
       }

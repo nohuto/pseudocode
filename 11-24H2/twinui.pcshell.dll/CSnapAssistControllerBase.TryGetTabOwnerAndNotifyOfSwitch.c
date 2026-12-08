@@ -53,7 +53,7 @@ __int64 __fastcall CSnapAssistControllerBase::TryGetTabOwnerAndNotifyOfSwitch(
   SnapRectHelpers *v28; // [rsp+28h] [rbp-51h] BYREF
   int v29; // [rsp+30h] [rbp-49h] BYREF
   volatile signed __int32 *v30[2]; // [rsp+38h] [rbp-41h] BYREF
-  __int128 v31; // [rsp+48h] [rbp-31h] BYREF
+  GUID v31; // [rsp+48h] [rbp-31h] BYREF
   volatile signed __int32 *v32; // [rsp+58h] [rbp-21h] BYREF
   void **v33; // [rsp+60h] [rbp-19h] BYREF
   _BYTE v34[48]; // [rsp+68h] [rbp-11h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall CSnapAssistControllerBase::TryGetTabOwnerAndNotifyOfSwitch(
                       (volatile signed __int32 **)&v28)
         + 274) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_TabTearOutEventTest,_tip_TabTearOutEventTest>>::~test_data_control<tip2::details::merged_data<_tip_TabTearOutEventTest,_tip_TabTearOutEventTest>>((volatile signed __int32 **)&v28);
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 312));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 312));
       }
       v30[0] = 0LL;
       v13 = tip2::tip_test<tip2::details::merged_data<_tip_TabTearOutEventTest,_tip_TabTearOutEventTest>>::ensure_data(v30);
@@ -159,11 +159,11 @@ __int64 __fastcall CSnapAssistControllerBase::TryGetTabOwnerAndNotifyOfSwitch(
         v29 = 0;
         v23 = *(__int64 **)(a1 + 136);
         v24 = *v23;
-        *(float *)&v31 = (float)a4->left;
-        *((float *)&v31 + 1) = (float)a4->top;
-        *((float *)&v31 + 2) = (float)(a4->right - a4->left);
-        *((float *)&v31 + 3) = (float)(a4->bottom - a4->top);
-        v25 = (*(__int64 (__fastcall **)(__int64 *, __int128 *, int *))(v24 + 72))(v23, &v31, &v29);
+        *(float *)&v31.Data1 = (float)a4->left;
+        *(float *)&v31.Data2 = (float)a4->top;
+        *(float *)v31.Data4 = (float)(a4->right - a4->left);
+        *(float *)&v31.Data4[4] = (float)(a4->bottom - a4->top);
+        v25 = (*(__int64 (__fastcall **)(__int64 *, GUID *, int *))(v24 + 72))(v23, &v31, &v29);
         if ( v25 < 0 )
         {
           wil::details::in1diag3::Throw_Hr(

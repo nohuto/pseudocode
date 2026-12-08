@@ -68,7 +68,7 @@ __int64 __fastcall GetRealIDL(
       return (unsigned int)SHILCloneFirst(a3, a4);
     }
   }
-  v10 = DisplayNameOfW((__int64)a2, a3, v11, v20);
+  v10 = DisplayNameOfW(a2, a3, v11, v20);
   if ( v10 >= 0 )
   {
     v13 = IShellFolder_ParseDisplayName((__int64)a2, 0LL, (__int64)a1, (__int64)v20, 0LL, (__int64)a4, 0LL);

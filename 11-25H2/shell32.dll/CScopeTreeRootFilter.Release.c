@@ -15,7 +15,7 @@ __int64 __fastcall CScopeTreeRootFilter::Release(CScopeTreeRootFilter *this)
   if ( !v2 && this )
   {
     *(_QWORD *)this = &CScopeTreeRootFilter::`vftable';
-    SafeRelease<IViewSettings>((__int64 *)this + 3);
+    SafeRelease<IViewSettings>((IUnknown *)this + 3);
     operator delete(this, (const struct std::nothrow_t *)0x20);
   }
   return v2;

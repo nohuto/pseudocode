@@ -23,7 +23,7 @@ __int64 PpmCheckSnapAllDeliveredPerformance()
   unsigned int j; // esi
   __int64 v6; // r15
   __int64 v7; // r14
-  unsigned __int16 v8; // dx
+  unsigned __int16 Size; // dx
   unsigned __int16 v9; // cx
   unsigned __int16 Count; // bx
   __int64 v11; // rax
@@ -41,12 +41,9 @@ __int64 PpmCheckSnapAllDeliveredPerformance()
   __int64 v24; // rdx
   __int64 v25; // rbx
   char v26; // al
-  unsigned __int16 v27; // [rsp+30h] [rbp-D0h] BYREF
-  unsigned __int16 v28; // [rsp+32h] [rbp-CEh]
-  int v29; // [rsp+34h] [rbp-CCh]
-  _QWORD v30[33]; // [rsp+38h] [rbp-C8h] BYREF
+  struct _KAFFINITY_EX v27; // [rsp+30h] [rbp-D0h] BYREF
 
-  memset_0(&v27, 0, 0x108uLL);
+  memset_0(&v27, 0, sizeof(v27));
   v2 = PpmPerfDomainHead;
   v3 = 0;
   for ( i = 0LL; (__int64 *)v2 != &PpmPerfDomainHead; v2 = *(_QWORD *)v2 )
@@ -73,34 +70,34 @@ __int64 PpmCheckSnapAllDeliveredPerformance()
       }
     }
   }
-  v28 = 32;
-  memset_0(v30, 0, 0x100uLL);
-  v8 = v28;
+  v27.Size = 32;
+  memset_0(&v27.8, 0, sizeof(v27.8));
+  Size = v27.Size;
   v9 = 0;
-  Count = v28;
-  v29 = 0;
-  if ( PpmCheckRegistered.Count <= v28 )
+  Count = v27.Size;
+  v27.Reserved = 0;
+  if ( PpmCheckRegistered.Count <= v27.Size )
   {
     Count = PpmCheckRegistered.Count;
   }
-  v27 = Count;
+  v27.Count = Count;
   if ( Count )
   {
-    memmove(v30, &PpmCheckRegistered.8, 8LL * Count);
-    v8 = v28;
+    memmove(&v27.8, &PpmCheckRegistered.8, 8LL * Count);
+    Size = v27.Size;
     v9 = Count;
   }
-  if ( v9 < v8 )
+  if ( v9 < Size )
   {
     do
     {
       v11 = v9++;
-      v30[v11] = 0LL;
+      v27.Bitmap[v11] = 0LL;
     }
-    while ( v9 < v28 );
+    while ( v9 < v27.Size );
   }
-  v12 = v30[0];
-  for ( k = 0; ; v12 = v30[k] )
+  v12 = v27.Bitmap[0];
+  for ( k = 0; ; v12 = v27.Bitmap[k] )
   {
     while ( v12 )
     {
@@ -113,13 +110,13 @@ __int64 PpmCheckSnapAllDeliveredPerformance()
       {
         v18 = *((_DWORD *)KiGlobalState + v16);
         v19 = v18 >> 6;
-        if ( v27 > (unsigned int)v19 )
+        if ( v27.Count > (unsigned int)v19 )
         {
-          v30[v19] &= ~(1LL << (v18 & 0x3F));
+          v27.Bitmap[v19] &= ~(1LL << (v18 & 0x3F));
         }
       }
     }
-    if ( ++k >= (unsigned int)v27 )
+    if ( ++k >= (unsigned int)v27.Count )
     {
       break;
     }
@@ -143,5 +140,5 @@ __int64 PpmCheckSnapAllDeliveredPerformance()
       }
     }
   }
-  return PpmCheckQueuePhaseActions((__int64)&v27, 0);
+  return PpmCheckQueuePhaseActions(&v27, 0);
 }

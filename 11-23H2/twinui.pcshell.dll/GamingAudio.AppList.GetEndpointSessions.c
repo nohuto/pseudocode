@@ -102,7 +102,7 @@ __int64 __fastcall GamingAudio::AppList::GetEndpointSessions(
           v12 = (__int64 *)(v3 + 11);
           std::wstring::wstring(v37, pv, v11);
           std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-            (__int64 *)v3 + 11,
+            (RTL_SRWLOCK *)v3 + 11,
             (__int64)v34,
             (char *)v37);
           v13 = v35;

@@ -22,7 +22,7 @@
 
 void __fastcall UdpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
 {
-  __int64 v2; // rbx
+  _QWORD *v2; // rbx
   void (__fastcall *v3)(_QWORD, _QWORD); // rax
   __int64 v4; // rcx
   __int64 v5; // rcx
@@ -41,68 +41,68 @@ void __fastcall UdpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
 
   do
   {
-    v2 = (__int64)(a1 - 26);
+    v2 = a1 - 26;
     a1 = (_QWORD *)*a1;
-    if ( (*(_DWORD *)(v2 + 24) & 0x100000) == 0 )
+    if ( (v2[3] & 0x100000) == 0 )
     {
       MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"UDP_ENDPOINT was cleaned up without being closed");
     }
-    v3 = *(void (__fastcall **)(_QWORD, _QWORD))(v2 + 216);
+    v3 = (void (__fastcall *)(_QWORD, _QWORD))v2[27];
     if ( v3 )
     {
-      v3(*(_QWORD *)(v2 + 224), 0LL);
+      v3(v2[28], 0LL);
     }
-    v4 = *(_QWORD *)(v2 + 72);
+    v4 = v2[9];
     if ( v4 )
     {
       InetInspectCleanupEndpoint(v4);
     }
-    InetCleanupSs(v2 + 232, *(_QWORD *)(v2 + 40));
-    v5 = *(_QWORD *)(v2 + 64);
+    InetCleanupSs((__int64)(v2 + 29), v2[5]);
+    v5 = v2[8];
     if ( v5 )
     {
       ObDereferenceSecurityDescriptor(v5, 1LL);
     }
-    v6 = *(void **)(v2 + 56);
+    v6 = (void *)v2[7];
     if ( v6 )
     {
       ObfDereferenceObject(v6);
     }
-    ObfDereferenceObject(*(PVOID *)(v2 + 48));
-    v7 = *(volatile signed __int64 **)(v2 + 304);
+    ObfDereferenceObject((PVOID)v2[6]);
+    v7 = (volatile signed __int64 *)v2[38];
     if ( v7 )
     {
-      InetDereferenceNextHopAf(*(_QWORD *)(v2 + 312), v7);
+      InetDereferenceNextHopAf(v2[39], v7);
     }
-    v8 = *(_QWORD *)(v2 + 296);
+    v8 = v2[37];
     if ( v8 )
     {
-      InetLeavePathAf(*(_QWORD *)(v2 + 312), v8);
-      v9 = *(_QWORD *)(v2 + 312);
-      if ( v9 != *(_QWORD *)(v2 + 112) )
+      InetLeavePathAf(v2[39], v8);
+      v9 = v2[39];
+      if ( v9 != v2[14] )
       {
         InetDereferenceAf(v9);
       }
     }
-    v10 = *(_QWORD *)(v2 + 104);
+    v10 = v2[13];
     if ( v10 )
     {
-      InetDereferenceLocalAddressAf(*(_QWORD *)(v2 + 112), v10);
+      InetDereferenceLocalAddressAf(v2[14], v10);
     }
-    v11 = *(_QWORD *)(v2 + 40);
-    if ( *(_QWORD *)(v2 + 112) != v11 )
+    v11 = v2[5];
+    if ( v2[14] != v11 )
     {
-      InetDereferenceAf(*(_QWORD *)(v2 + 112));
-      v11 = *(_QWORD *)(v2 + 40);
+      InetDereferenceAf(v2[14]);
+      v11 = v2[5];
     }
-    v12 = *(_QWORD *)(v2 + 80);
+    v12 = v2[10];
     if ( v12 )
     {
       InetDereferenceCompartmentAf(v11, v12);
     }
-    InetDereferenceAf(*(_QWORD *)(v2 + 40));
-    InetDereferenceClient(*(_QWORD *)(v2 + 32));
-    v15 = *(_QWORD *)(v2 + 184);
+    InetDereferenceAf(v2[5]);
+    InetDereferenceClient(v2[4]);
+    v15 = v2[23];
     if ( v15 )
     {
       memset(v17, 0, 0x40uLL);
@@ -122,12 +122,12 @@ void __fastcall UdpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       }
       NetioNcmTlObjectRequest((__int64)v17, 4LL);
     }
-    if ( *(_QWORD *)(v2 + 360) )
+    if ( v2[45] )
     {
-      UdpUninitTimestampQueue((_QWORD ***)(v2 + 360));
+      UdpUninitTimestampQueue((_QWORD ***)v2 + 45);
     }
-    TcpipTraceActivityIDStop(v2, 2, v13, v14);
-    ExFreePoolWithTag((PVOID)v2, 0);
+    TcpipTraceActivityIDStop((__int64)v2, 2, v13, v14);
+    ExFreePoolWithTag(v2, 0);
   }
   while ( a1 );
 }

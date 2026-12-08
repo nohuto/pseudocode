@@ -6,32 +6,32 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall ACPIEjectPartitionUnitInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall ACPIEjectPartitionUnitInterface(ULONG_PTR a1, _IRP *a2)
 {
   __int64 DeviceExtension; // rax
-  __int64 v4; // rdx
-  _QWORD *v5; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  _QWORD *QuadPart; // rcx
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v4 = *(_QWORD *)(a2 + 184);
-  if ( *(_WORD *)(v4 + 16) < 0x38u
-    || *(_WORD *)(v4 + 18) != 1
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x38u
+    || CurrentStackLocation->Parameters.QueryInterface.Version != 1
     || !_bittest64((const signed __int64 *)(DeviceExtension + 8), 0x25u) )
   {
     return 3221225485LL;
   }
-  v5 = *(_QWORD **)(v4 + 24);
-  *v5 = 65592LL;
-  v5[5] = 0LL;
-  v5[6] = 0LL;
-  v5[3] = PciConfigPinToLine;
-  v5[2] = PciConfigPinToLine;
-  v5[4] = &ACPIGetUniqueId;
-  v5[1] = DeviceExtension;
+  QuadPart = (_QWORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+  *QuadPart = 65592LL;
+  QuadPart[5] = 0LL;
+  QuadPart[6] = 0LL;
+  QuadPart[3] = PciConfigPinToLine;
+  QuadPart[2] = PciConfigPinToLine;
+  QuadPart[4] = ACPIGetUniqueId;
+  QuadPart[1] = DeviceExtension;
   if ( (*(_DWORD *)(DeviceExtension + 8) & 0x4000LL) != 0 )
   {
-    v5[6] = ACPIModuleIsValidSpare;
-    v5[5] = ACPIModuleGetSpareProperties;
+    QuadPart[6] = ACPIModuleIsValidSpare;
+    QuadPart[5] = ACPIModuleGetSpareProperties;
   }
   return 0LL;
 }

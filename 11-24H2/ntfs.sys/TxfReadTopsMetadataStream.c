@@ -24,7 +24,7 @@ void __fastcall TxfReadTopsMetadataStream(
         int a6,
         int a7,
         int a8,
-        _QWORD *a9,
+        CLFS_LSN *a9,
         _QWORD *a10,
         _DWORD *a11,
         _DWORD *a12,
@@ -83,7 +83,7 @@ void __fastcall TxfReadTopsMetadataStream(
   v19 = a5;
   if ( a9 )
   {
-    *a9 = *(_QWORD *)(a5 + 72);
+    a9->Internal = *(ULONGLONG *)(a5 + 72);
   }
   if ( a10 )
   {

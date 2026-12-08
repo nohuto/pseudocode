@@ -15,7 +15,7 @@ __int64 __fastcall WLGeneric_DisplayLegalNotice_Execute(struct _StateMachineCall
   __int64 v1; // rbx
   unsigned int v2; // r9d
   CMachine *v3; // rcx
-  CUser *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   unsigned int v6; // ecx
   __int64 result; // rax
@@ -24,12 +24,12 @@ __int64 __fastcall WLGeneric_DisplayLegalNotice_Execute(struct _StateMachineCall
   v1 = *((_QWORD *)a1 + 1);
   v2 = 0;
   v8 = 0;
-  v3 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v3 = (CMachine *)WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x44u, (__int64)&WPP_e1dc21bc84db3e6219d285eac6928ca4_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x44u, (__int64)&WPP_e1dc21bc84db3e6219d285eac6928ca4_Traceguids);
     v2 = v8;
   }
   CMachine::RegQueryDWORD(
@@ -41,15 +41,15 @@ __int64 __fastcall WLGeneric_DisplayLegalNotice_Execute(struct _StateMachineCall
   if ( v8 )
   {
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       goto LABEL_11;
     }
     v5 = 69;
 LABEL_10:
-    WPP_SF_(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_e1dc21bc84db3e6219d285eac6928ca4_Traceguids);
+    WPP_SF_(v4->Logger, v5, (__int64)&WPP_e1dc21bc84db3e6219d285eac6928ca4_Traceguids);
 LABEL_11:
     v6 = 0;
     *(_DWORD *)(*(_QWORD *)(v1 + 16) + 412LL) = 1;
@@ -58,9 +58,9 @@ LABEL_11:
   if ( *(_DWORD *)(*(_QWORD *)(v1 + 16) + 260LL) )
   {
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       goto LABEL_11;
     }

@@ -17,9 +17,9 @@ _QWORD *__fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Tas
 {
   CWin32ApplicationView *v3; // rdi
   int v4; // eax
-  CWin32ApplicationView *WeakReference; // rbx
+  struct IUnknown *WeakReference; // rbx
   CWin32ApplicationView *v7; // [rsp+50h] [rbp+18h] BYREF
-  CWin32ApplicationView *v8; // [rsp+58h] [rbp+20h]
+  struct IUnknown *v8; // [rsp+58h] [rbp+20h]
 
   *a1 = &`WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewContainerNavigationEventHandler::TaskViewContainerNavigationEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
   v3 = 0LL;
@@ -30,12 +30,10 @@ _QWORD *__fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Tas
     __abi_ThrowIfFailed(v4);
     v3 = v7;
   }
-  WeakReference = (CWin32ApplicationView *)Platform::Details::IWeakReferenceSource::GetWeakReference(
-                                             (__int64)v3,
-                                             (__int64)a2);
+  WeakReference = (struct IUnknown *)Platform::Details::IWeakReferenceSource::GetWeakReference((__int64)v3, (__int64)a2);
   v8 = WeakReference;
-  a1[1] = __abi_winrt_ptr_ctor((__int64)WeakReference);
-  __abi_winrt_ptr_dtor(WeakReference);
+  a1[1] = __abi_winrt_ptr_ctor(WeakReference);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)WeakReference);
   __abi_winrt_ptr_dtor(v3);
   a1[2] = IXamlMultitaskingViewController::GetContextMenu;
   return a1;

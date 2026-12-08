@@ -104,7 +104,7 @@ LABEL_5:
         PnpQueryAndSaveDeviceNodeCapabilities(a1);
         DeviceState = PiProcessQueryDeviceState(v8);
         PiUpdateDevicePanel(a1, 0LL);
-        PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ARRIVAL, *(_QWORD **)(a1 + 32));
+        PnpSetPlugPlayEvent(&GUID_DEVICE_ARRIVAL, *(_QWORD **)(a1 + 32));
         PnpSetDeviceInstanceStartedEvent(a1);
         if ( DeviceState >= 0 )
         {
@@ -152,7 +152,7 @@ LABEL_38:
       PiUpdateDevicePanel(a1, Handle);
       ZwClose(Handle);
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v22, (__int64)*v3, 1);
-      PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, *(_QWORD **)(a1 + 32));
+      PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, *(_QWORD **)(a1 + 32));
       v4 = a2;
       goto LABEL_5;
     }

@@ -19,7 +19,7 @@
 
 void __fastcall CrmActivityCleanup(const WNF_STATE_NAME *a1)
 {
-  PVOID *v2; // rcx
+  const WNF_STATE_NAME *v2; // rcx
   ULONG v3; // r13d
   int v4; // r12d
   __int64 v5; // rbx
@@ -53,14 +53,14 @@ void __fastcall CrmActivityCleanup(const WNF_STATE_NAME *a1)
   __int64 *v34; // [rsp+C0h] [rbp+17h]
   __int64 v35; // [rsp+C8h] [rbp+1Fh]
 
-  v2 = (PVOID *)&a1[14];
+  v2 = a1 + 14;
   v3 = 0;
   if ( a1[13].Data[1] )
   {
     while ( 1 )
     {
       v4 = 1;
-      v5 = (__int64)*v2 + 56 * v3;
+      v5 = v2->Value + 56LL * v3;
       v6 = (_RTL_SRWLOCK *)*((_QWORD *)&CrmGlobals + *(unsigned int *)(v5 + 32) + 2);
       Ptr_low = SLODWORD(v6->Ptr);
       LODWORD(v23) = v6->Ptr;
@@ -120,10 +120,10 @@ LABEL_14:
         CempLockReleaseExclusive((__int64)&v6[1]);
       }
       ++v3;
-      v2 = (PVOID *)&a1[14];
+      v2 = a1 + 14;
       if ( v3 >= a1[13].Data[1] )
       {
-        v2 = (PVOID *)&a1[14];
+        v2 = a1 + 14;
         goto LABEL_25;
       }
     }
@@ -156,9 +156,9 @@ LABEL_12:
     goto LABEL_12;
   }
 LABEL_25:
-  if ( *v2 )
+  if ( v2->Value )
   {
-    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, *v2);
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, (PVOID)v2->Value);
   }
   v17 = *(_QWORD *)(a1[6].Value + 16);
   RtlAcquireSRWLockExclusive(&stru_1800DC1D0);

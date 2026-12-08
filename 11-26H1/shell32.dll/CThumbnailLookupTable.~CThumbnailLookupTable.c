@@ -21,7 +21,7 @@ void __fastcall CThumbnailLookupTable::~CThumbnailLookupTable(CThumbnailLookupTa
     CThumbnailLookupTable::_ClearThumbnailExtraction(this, -1);
     CThumbnailLookupTable::ClearAllNewSystemIconExtractions(this);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   v2 = *((_QWORD *)this + 5);
   *((_QWORD *)this + 5) = 0LL;
   if ( v2 )

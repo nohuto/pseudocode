@@ -56,7 +56,7 @@ char __fastcall StorAttemptInsertDeviceQueue(
       *(_BYTE *)(*(_QWORD *)(v13 + 184) + 3LL) |= 1u;
     }
   }
-  StorPushRequestToDeviceQueue((__int64)a1, v8, (signed __int64)a2);
+  StorPushRequestToDeviceQueue((__int64)a1, v8, a2);
   if ( !_InterlockedCompareExchange(*(volatile signed __int32 **)&a1[2 * v8 + 16], 1, 0) )
   {
     if ( a3 )

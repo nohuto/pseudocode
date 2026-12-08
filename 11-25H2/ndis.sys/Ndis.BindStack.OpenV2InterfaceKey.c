@@ -20,7 +20,7 @@ __int64 __fastcall Ndis::BindStack::OpenV2InterfaceKey(
   struct _UNICODE_STRING v8; // [rsp+30h] [rbp-228h] BYREF
   wchar_t v9[256]; // [rsp+40h] [rbp-218h] BYREF
 
-  netsetupBuildObjectPath(2LL, (int *)a1, 0, 2, v9);
+  netsetupBuildObjectPath(2LL, a1, 0, 2, v9);
   v5 = v9;
   v8 = 0LL;
   v6 = 0x7FFFLL;

@@ -53,7 +53,7 @@ __int64 __fastcall winrt::immersive_shell_component::SetSite(
   }
   else
   {
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 9);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 9);
   }
   if ( v4 )
   {

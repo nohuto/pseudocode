@@ -73,5 +73,5 @@ LABEL_15:
       break;
   }
   PspInitializeSystemDlls();
-  return (int)PspInitializeProtectedProcessParameters((__int64)&PspHostSiloGlobals) >= 0;
+  return (int)PspInitializeProtectedProcessParameters((__int64)PspHostSiloGlobals) >= 0;
 }

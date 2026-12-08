@@ -23,8 +23,10 @@
  *     PsGetServerSiloGlobals
  */
 
+// local variable allocation has failed, the output may be wrong!
 void __fastcall EtwTraceSiloKernelEvent(__int64 a1, int a2, int a3, unsigned int a4, __int16 a5, int a6)
 {
+  struct _EVENT_DATA_DESCRIPTOR *v7; // rbp
   unsigned __int64 v9; // rdi
   unsigned int v10; // ebx
   bool i; // zf
@@ -36,6 +38,7 @@ void __fastcall EtwTraceSiloKernelEvent(__int64 a1, int a2, int a3, unsigned int
   __int64 v17; // rdx
   __int64 v18; // rcx
 
+  v7 = *(struct _EVENT_DATA_DESCRIPTOR **)&a2;
   v9 = a4;
   v10 = *(_DWORD *)(EtwpHostSiloState + 4520);
   for ( i = !_BitScanForward((unsigned int *)&v12, v10); !i; i = !_BitScanForward((unsigned int *)&v12, v10) )
@@ -44,12 +47,18 @@ void __fastcall EtwTraceSiloKernelEvent(__int64 a1, int a2, int a3, unsigned int
     v13 = 32LL * (unsigned int)v12 + EtwpHostSiloState + 4556;
     if ( v13 && ((unsigned int)v9 & *(_DWORD *)(v13 + 4 * (v9 >> 29)) & 0x1FFFFFFF) != 0 )
     {
-      EtwpLogKernelEvent(a2, EtwpHostSiloState, *(unsigned __int8 *)(EtwpHostSiloState + 2 * v12 + 4504), a3, a5, a6);
+      EtwpLogKernelEvent(
+        v7,
+        (_SLIST_ENTRY *)EtwpHostSiloState,
+        *(unsigned __int8 *)(EtwpHostSiloState + 2 * v12 + 4504),
+        a3,
+        a5,
+        a6);
     }
   }
   if ( a1 )
   {
-    v14 = *((_QWORD *)PsGetServerSiloGlobals(a1) + 104);
+    v14 = *((_QWORD *)PsGetServerSiloGlobals((_EJOB *)a1) + 104);
     if ( v14 )
     {
       v15 = *(_DWORD *)(v14 + 4520);
@@ -62,7 +71,7 @@ void __fastcall EtwTraceSiloKernelEvent(__int64 a1, int a2, int a3, unsigned int
         {
           if ( ((unsigned int)v9 & *(_DWORD *)(v18 + 4 * (v9 >> 29)) & 0x1FFFFFFF) != 0 )
           {
-            EtwpLogKernelEvent(a2, v14, *(unsigned __int8 *)(v14 + 2 * v17 + 4504), a3, a5, a6);
+            EtwpLogKernelEvent(v7, (_SLIST_ENTRY *)v14, *(unsigned __int8 *)(v14 + 2 * v17 + 4504), a3, a5, a6);
           }
         }
       }

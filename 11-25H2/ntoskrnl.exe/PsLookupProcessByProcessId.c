@@ -41,110 +41,106 @@
 
 NTSTATUS __stdcall PsLookupProcessByProcessId(HANDLE ProcessId, PEPROCESS *Process)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  PEPROCESS *v4; // r14
   struct _KTHREAD *CurrentThread; // rsi
-  HANDLE *v6; // rax
-  HANDLE *v7; // rdi
-  __int64 v8; // rbp
-  unsigned __int64 v9; // r8
-  __int128 v10; // rt0
-  unsigned __int8 v11; // tt
+  __int64 *v4; // rax
+  __int64 *v5; // rdi
+  __int64 v6; // rbp
+  signed __int64 v7; // rcx
+  unsigned __int64 v8; // r8
+  __int128 v9; // rt0
+  unsigned __int8 v10; // tt
   unsigned __int64 HandlePointer; // rbx
   PESILO CurrentServerSilo; // rax
-  __int64 v14; // rdi
-  bool v15; // zf
-  __int64 v17; // rbx
-  int v18; // ebp
-  signed __int64 v19; // rax
-  signed __int64 v20; // rtt
-  __int64 v21; // rcx
-  unsigned __int64 v22; // rax
-  signed __int32 v23[8]; // [rsp+0h] [rbp-48h] BYREF
-  _OWORD v24[2]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v13; // rdi
+  bool v14; // zf
+  __int64 v16; // rbx
+  int v17; // ebp
+  __int64 v18; // r8
+  unsigned int v19; // edx
+  signed __int64 v20; // rax
+  signed __int64 v21; // rtt
+  __int64 v22; // rcx
+  _QWORD *v23; // rcx
+  unsigned __int64 v24; // rax
+  signed __int32 v25[8]; // [rsp+0h] [rbp-48h] BYREF
+  _OWORD v26[2]; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = Process;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
   if ( ((unsigned __int16)ProcessId & 0x3FC) == 0 )
   {
     goto LABEL_16;
   }
-  v6 = (HANDLE *)ExpLookupHandleTableEntry((unsigned int *)PspCidTable, (__int64)ProcessId);
-  v7 = v6;
-  if ( !v6 )
+  v4 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)PspCidTable, (__int64)ProcessId);
+  v5 = v4;
+  if ( !v4 )
   {
     goto LABEL_16;
   }
-  v8 = PspCidTable;
-  _m_prefetchw(v6);
-  *(_QWORD *)&v24[0] = *v6;
-  ProcessId = v6[1];
+  v6 = PspCidTable;
+  _m_prefetchw(v4);
+  *(_QWORD *)&v26[0] = *v4;
+  v7 = v4[1];
 LABEL_4:
-  v9 = *(_QWORD *)&v24[0];
-  *((_QWORD *)&v24[0] + 1) = ProcessId;
+  v8 = *(_QWORD *)&v26[0];
+  *((_QWORD *)&v26[0] + 1) = v7;
   do
   {
-    if ( (v9 & 0x1FFFE) == 0 )
+    if ( (v8 & 0x1FFFE) == 0 )
     {
-      v17 = PspCidTable;
-      v18 = 0;
+      v16 = PspCidTable;
+      v17 = 0;
       do
       {
         while ( 1 )
         {
-          _m_prefetchw(v7);
-          v2 = (__int64)*v7;
-          if ( ((unsigned __int8)*v7 & 1) != 0 )
+          _m_prefetchw(v5);
+          v18 = *v5;
+          if ( (*v5 & 1) != 0 )
           {
             break;
           }
-          if ( !v2 )
+          if ( !v18 )
           {
             goto LABEL_16;
           }
-          ExpBlockOnLockedHandleEntry(v17, v7, v2);
+          ExpBlockOnLockedHandleEntry(v16, v5, v18);
         }
-        ProcessId = (HANDLE)(v2 - 1);
       }
-      while ( v2 != _InterlockedCompareExchange64((volatile signed __int64 *)v7, v2 - 1, v2) );
-      HandlePointer = ExGetHandlePointer((__int64 *)v7);
+      while ( v18 != _InterlockedCompareExchange64(v5, v18 - 1, v18) );
+      HandlePointer = ExGetHandlePointer(v5);
       if ( (*(_BYTE *)HandlePointer & 0x7F) == 3 )
       {
         if ( (*(_DWORD *)(HandlePointer + 500) & 0x400000C) == 0x4000000 )
         {
-          v18 = ExSlowReplenishHandleTableEntry((unsigned __int64 *)v7);
+          v17 = ExSlowReplenishHandleTableEntry((unsigned __int64 *)v5);
         }
-        Process = (PEPROCESS *)(unsigned int)(v18 + 1);
+        v19 = v17 + 1;
         _m_prefetchw((const void *)(HandlePointer - 48));
-        v19 = *(_QWORD *)(HandlePointer - 48);
-        while ( v19 )
+        v20 = *(_QWORD *)(HandlePointer - 48);
+        while ( v20 )
         {
-          v20 = v19;
-          v19 = _InterlockedCompareExchange64(
-                  (volatile signed __int64 *)(HandlePointer - 48),
-                  v19 + (unsigned int)Process,
-                  v19);
-          if ( v20 == v19 )
+          v21 = v20;
+          v20 = _InterlockedCompareExchange64((volatile signed __int64 *)(HandlePointer - 48), v20 + v19, v20);
+          if ( v21 == v20 )
           {
-            ObpTraceObjectReferenceIfActive(HandlePointer - 48, Process, 1953261124LL);
+            ObpTraceObjectReferenceIfActive(HandlePointer - 48, v19, 0x746C6644u);
             goto LABEL_32;
           }
         }
-        v22 = (unsigned __int64)*v7 & 0xFFFFFFFFFFFE0001uLL;
-        v24[1] = v22;
-        *v7 = (HANDLE)v22;
+        v24 = *v5 & 0xFFFFFFFFFFFE0001uLL;
+        v26[1] = v24;
+        *v5 = v24;
       }
       HandlePointer = 0LL;
 LABEL_32:
-      v21 = PspCidTable;
-      _InterlockedIncrement64((volatile signed __int64 *)v7);
-      ProcessId = (HANDLE)(v21 + 48);
-      _InterlockedOr(v23, 0);
-      if ( *(_QWORD *)ProcessId )
+      v22 = PspCidTable;
+      _InterlockedIncrement64(v5);
+      v23 = (_QWORD *)(v22 + 48);
+      _InterlockedOr(v25, 0);
+      if ( *v23 )
       {
-        ExfUnblockPushLock((__int64)ProcessId, 0LL);
+        ExfUnblockPushLock((__int64)v23, 0LL);
       }
 LABEL_12:
       if ( !HandlePointer )
@@ -152,7 +148,7 @@ LABEL_12:
         goto LABEL_17;
       }
       CurrentServerSilo = PsGetCurrentServerSilo();
-      v14 = (__int64)CurrentServerSilo;
+      v13 = (__int64)CurrentServerSilo;
       if ( (*(_DWORD *)(HandlePointer + 500) & 0x4000000) != 0 )
       {
         if ( PsIsProcessInSilo((struct _KPROCESS *)HandlePointer, (__int64)CurrentServerSilo) )
@@ -162,13 +158,13 @@ LABEL_12:
       }
       else
       {
-        _InterlockedOr(v23, 0);
+        _InterlockedOr(v25, 0);
         if ( (*(_QWORD *)(HandlePointer + 456) & 1) != 0 )
         {
           ExfAcquireReleasePushLockExclusive((unsigned __int64 *)(HandlePointer + 456));
         }
         if ( (*(_DWORD *)(HandlePointer + 500) & 0x4000000) != 0
-          && PsIsProcessInSilo((struct _KPROCESS *)HandlePointer, v14) )
+          && PsIsProcessInSilo((struct _KPROCESS *)HandlePointer, v13) )
         {
           goto LABEL_17;
         }
@@ -176,32 +172,27 @@ LABEL_12:
       ObfDereferenceObjectWithTag((PVOID)HandlePointer, 'tlfD');
       goto LABEL_16;
     }
-    if ( (v9 & 1) == 0 )
+    if ( (v8 & 1) == 0 )
     {
-      ExpBlockOnLockedHandleEntry(v8, v7, v9);
-      _m_prefetchw(v7);
-      ProcessId = v7[1];
-      *(_QWORD *)&v24[0] = *v7;
+      ExpBlockOnLockedHandleEntry(v6, v5, v8);
+      _m_prefetchw(v5);
+      v7 = v5[1];
+      *(_QWORD *)&v26[0] = *v5;
       goto LABEL_4;
     }
-    *(_QWORD *)&v10 = v9;
-    *((_QWORD *)&v10 + 1) = ProcessId;
-    v11 = _InterlockedCompareExchange128(
-            (volatile signed __int64 *)v7,
-            (signed __int64)ProcessId,
-            v9 - 2,
-            (signed __int64 *)&v10);
-    Process = (PEPROCESS *)*((_QWORD *)&v10 + 1);
-    v9 = v10;
-    v24[0] = v10;
-    ProcessId = (HANDLE)*((_QWORD *)&v10 + 1);
+    *(_QWORD *)&v9 = v8;
+    *((_QWORD *)&v9 + 1) = v7;
+    v10 = _InterlockedCompareExchange128(v5, v7, v8 - 2, (signed __int64 *)&v9);
+    v8 = v9;
+    v26[0] = v9;
+    v7 = *((_QWORD *)&v9 + 1);
   }
-  while ( !v11 );
-  if ( (unsigned __int16)(v9 >> 1) == 16 )
+  while ( !v10 );
+  if ( (unsigned __int16)(v8 >> 1) == 16 )
   {
-    *(_QWORD *)&v24[0] = v9 & 0xFFFFFFFFFFFE0001uLL | (2LL * (unsigned __int16)((v9 >> 1) - 1));
+    *(_QWORD *)&v26[0] = v8 & 0xFFFFFFFFFFFE0001uLL | (2LL * (unsigned __int16)((v8 >> 1) - 1));
   }
-  HandlePointer = ExGetHandlePointer((__int64 *)v24);
+  HandlePointer = ExGetHandlePointer((__int64 *)v26);
   if ( (*(_BYTE *)HandlePointer & 0x7F) == 3 )
   {
     goto LABEL_12;
@@ -210,15 +201,15 @@ LABEL_12:
 LABEL_16:
   HandlePointer = 0LL;
 LABEL_17:
-  v15 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v15 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v14 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v14 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(ProcessId, Process, v2, v3);
+    KiCheckForKernelApcDelivery();
   }
   if ( !HandlePointer )
   {
     return STATUS_INVALID_CID;
   }
-  *v4 = (PEPROCESS)HandlePointer;
+  *Process = (PEPROCESS)HandlePointer;
   return 0;
 }

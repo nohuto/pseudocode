@@ -29,7 +29,7 @@ __int64 __fastcall KiTpIsExcludedKernelTracepointLocation(__int64 a1)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiTpStateLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&KiTpStateLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KiTpStateLock);
     }
     KeAbPostRelease((ULONG_PTR)&KiTpStateLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -14,7 +14,7 @@ void __fastcall GhostDivider::RegisterWindowClass(GhostDivider *this)
   v2.cbSize = 80;
   memset_0(&v2.style, 0, 0x4CuLL);
   v2.lpfnWndProc = (WNDPROC)CWRLImpWndProc<GhostDivider>::s_WndProcBase;
-  v2.hInstance = &_ImageBase;
+  v2.hInstance = (HINSTANCE)&_ImageBase;
   v2.lpszClassName = L"GhostDivider";
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F84);
   v2.cbWndExtra = 8;

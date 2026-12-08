@@ -19,15 +19,15 @@
 
 char __fastcall AlpcpDeleteBlob(__int64 a1)
 {
-  volatile signed __int64 *v1; // rbx
+  _EX_RUNDOWN_REF *v1; // rbx
   char v3; // al
 
-  v1 = (volatile signed __int64 *)(a1 - 16);
+  v1 = (_EX_RUNDOWN_REF *)(a1 - 16);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 - 16), 0);
   v3 = *(_BYTE *)(a1 - 32);
   if ( (v3 & 8) != 0 )
   {
-    if ( (_InterlockedExchangeAdd64(v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v1);
     }
@@ -37,7 +37,7 @@ char __fastcall AlpcpDeleteBlob(__int64 a1)
   else
   {
     *(_BYTE *)(a1 - 32) = v3 | 8;
-    if ( (_InterlockedExchangeAdd64(v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v1);
     }

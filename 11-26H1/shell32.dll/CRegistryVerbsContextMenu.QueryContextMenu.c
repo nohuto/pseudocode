@@ -104,8 +104,8 @@ __int64 __fastcall CRegistryVerbsContextMenu::QueryContextMenu(
   char v74; // [rsp+6Ch] [rbp-94h]
   LSTATUS v75; // [rsp+70h] [rbp-90h]
   int v76; // [rsp+7Ch] [rbp-84h]
-  LONG v77[2]; // [rsp+80h] [rbp-80h] BYREF
-  LONG v78[2]; // [rsp+88h] [rbp-78h] BYREF
+  struct tagSIZE v77; // [rsp+80h] [rbp-80h] BYREF
+  struct tagSIZE v78; // [rsp+88h] [rbp-78h] BYREF
   HBITMAP v79; // [rsp+90h] [rbp-70h] BYREF
   struct IContextMenu *v80; // [rsp+98h] [rbp-68h] BYREF
   MENUITEMINFOW mi; // [rsp+A0h] [rbp-60h] BYREF
@@ -138,7 +138,7 @@ __int64 __fastcall CRegistryVerbsContextMenu::QueryContextMenu(
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ContextMenu_FilterInvokeVerbs>::__private_IsEnabled(`wil::Feature<__WilFeatureTraits_Feature_ContextMenu_FilterInvokeVerbs>::GetImpl'::`2'::impl) )
   {
     ppvOut = 0LL;
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&ppvOut);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)&ppvOut);
     if ( IUnknown_QueryService(
            *((IUnknown **)this + 10),
            &GUID_76876e96_d981_4546_94f8_15d00ab4ce3c,
@@ -161,7 +161,7 @@ __int64 __fastcall CRegistryVerbsContextMenu::QueryContextMenu(
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60813048>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60813048>::GetImpl'::`2'::impl) )
   {
     ppvOut = 0LL;
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&ppvOut);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)&ppvOut);
     if ( IUnknown_QueryService(
            *((IUnknown **)this + 10),
            &GUID_76876e96_d981_4546_94f8_15d00ab4ce3c,
@@ -175,7 +175,7 @@ __int64 __fastcall CRegistryVerbsContextMenu::QueryContextMenu(
         v74 = v11;
       }
     }
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&ppvOut);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)&ppvOut);
   }
   v70 = 0;
   v63 = 0;
@@ -510,9 +510,9 @@ LABEL_54:
           goto LABEL_100;
         }
         v79 = 0LL;
-        v77[0] = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v26) + 56);
-        v77[1] = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v77[0]) + 60);
-        v29 = CreateBitmapFromIcon(0LL, CachedImageIndexW, v28, v77, &v79);
+        v77.cx = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v26) + 56);
+        v77.cy = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v77.cx) + 60);
+        v29 = CreateBitmapFromIcon(0LL, CachedImageIndexW, v28, &v77, &v79);
         v21 = (HDSA *)((char *)this + 136);
         if ( v29 < 0 )
         {
@@ -544,9 +544,9 @@ LABEL_100:
         goto LABEL_84;
       }
       v79 = 0LL;
-      v78[0] = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v52) + 56);
-      v78[1] = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v78[0]) + 60);
-      v55 = CreateBitmapFromIcon(0LL, v53, v54, v78, &v79);
+      v78.cx = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v52) + 56);
+      v78.cy = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v78.cx) + 60);
+      v55 = CreateBitmapFromIcon(0LL, v53, v54, &v78, &v79);
       v21 = (HDSA *)((char *)this + 136);
       if ( v55 < 0 )
       {

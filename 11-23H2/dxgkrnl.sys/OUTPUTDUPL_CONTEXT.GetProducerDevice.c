@@ -9,17 +9,17 @@
 
 struct DXGDEVICE *__fastcall OUTPUTDUPL_CONTEXT::GetProducerDevice(OUTPUTDUPL_CONTEXT *this)
 {
-  __int64 v1; // rdx
+  struct DXGDEVICE *v1; // rdx
   __int64 i; // rbx
   __int64 v4; // rcx
-  __int64 v5; // rax
-  __int64 v6; // rsi
+  struct DXGDEVICE *v5; // rax
+  struct DXGDEVICE *v6; // rsi
 
   v1 = 0LL;
   for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 10); i = (unsigned int)(i + 1) )
   {
     v4 = *((_QWORD *)this + i + 6);
-    v5 = *(_QWORD *)(v4 + 8);
+    v5 = *(struct DXGDEVICE **)(v4 + 8);
     if ( v1 )
     {
       v6 = v1;
@@ -41,8 +41,8 @@ struct DXGDEVICE *__fastcall OUTPUTDUPL_CONTEXT::GetProducerDevice(OUTPUTDUPL_CO
     }
     else if ( v5 )
     {
-      v1 = *(_QWORD *)(v4 + 8);
+      v1 = *(struct DXGDEVICE **)(v4 + 8);
     }
   }
-  return (struct DXGDEVICE *)v1;
+  return v1;
 }

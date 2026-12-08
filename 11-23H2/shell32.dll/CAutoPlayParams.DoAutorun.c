@@ -42,9 +42,9 @@ __int64 __fastcall CAutoPlayParams::DoAutorun(CAutoPlayParams *this, __int64 a2,
   {
     McGenEventWrite_EtwEventWriteTransfer((__int64)this, &Shell32_AutoPlay_Logic_Start, a3, 1u, &v16);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids);
   }
   v4 = 0;
   v5 = 0;

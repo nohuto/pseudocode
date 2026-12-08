@@ -116,7 +116,7 @@ LABEL_45:
   {
     goto LABEL_45;
   }
-  MNAnimate(a2, 0LL);
+  MNAnimate(a2, 0);
   if ( (*(_DWORD *)**a1 & 0x2000) != 0 )
   {
     FindTimer(*(_QWORD *)(**a1 + 16), 65534LL, 0, 1, 0LL);

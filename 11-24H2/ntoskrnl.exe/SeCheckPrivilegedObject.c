@@ -48,7 +48,7 @@ char __fastcall SeCheckPrivilegedObject(__int64 a1, unsigned __int64 a2, unsigne
     }
     v4 = SepPrivilegeCheck((__int64)ClientToken, (__int64)&v13, v11, v12, a4);
 LABEL_5:
-    SePrivilegeObjectAuditAlarm(a2, (__int64 *)&SubjectContext, a3, &v11, v4, a4);
+    SePrivilegeObjectAuditAlarm(a2, &SubjectContext, a3, &v11, v4, a4);
   }
   SeReleaseSubjectContext(&SubjectContext);
   return v4;

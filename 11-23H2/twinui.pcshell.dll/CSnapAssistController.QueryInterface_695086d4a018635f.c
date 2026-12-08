@@ -15,7 +15,10 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CSnapAssistController::QueryInterface(CSnapAssistController *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CSnapAssistController::QueryInterface(
+        CSnapAssistController *this,
+        const struct _GUID *a2,
+        void **a3)
 {
   _DWORD *v3; // rcx
   __int64 *v4; // r8

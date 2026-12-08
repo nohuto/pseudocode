@@ -17,7 +17,7 @@ __int64 __fastcall MiSoftFaultClusterTradeReleaseLocks(__int64 *a1)
   __int64 v4; // r8
   unsigned __int64 v5; // r9
   __int64 result; // rax
-  unsigned int v7; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+50h] [rbp+8h] BYREF
 
   v1 = *a1;
   v3 = a1[1];
@@ -26,7 +26,7 @@ __int64 __fastcall MiSoftFaultClusterTradeReleaseLocks(__int64 *a1)
   {
     if ( !MiIsProtoPoolPfnInNonPagedPool(v3) )
     {
-      v7 = 0;
+      v7.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
       {
         do

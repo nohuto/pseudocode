@@ -10,8 +10,8 @@
 
 ULONG RtlGetCurrentServiceSessionId(void)
 {
-  PESILO CurrentServerSilo; // rax
+  _EJOB *CurrentServerSilo; // rax
 
   CurrentServerSilo = PsGetCurrentServerSilo();
-  return **((_DWORD **)PsGetServerSiloGlobals((__int64)CurrentServerSilo) + 161);
+  return **((_DWORD **)PsGetServerSiloGlobals(CurrentServerSilo) + 161);
 }

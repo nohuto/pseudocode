@@ -12,9 +12,9 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall KiBeginThreadWait(__int64 a1, char a2, char a3, char a4)
+__int64 __fastcall KiBeginThreadWait(struct _KTHREAD *a1, char a2, char a3, char a4)
 {
-  unsigned __int8 v4; // r14
+  unsigned __int8 WaitIrql; // r14
   __int64 v6; // rbp
   unsigned int v9; // esi
   __int64 result; // rax
@@ -27,31 +27,31 @@ __int64 __fastcall KiBeginThreadWait(__int64 a1, char a2, char a3, char a4)
   __int64 v17; // rdx
   int v18; // [rsp+58h] [rbp+10h] BYREF
 
-  v4 = *(_BYTE *)(a1 + 390);
+  WaitIrql = a1->WaitIrql;
   v6 = a2;
   while ( 1 )
   {
-    *(_DWORD *)(a1 + 116) &= ~0x10u;
-    *(_BYTE *)(a1 + 112) = 0;
-    *(_BYTE *)(a1 + 391) = v6;
+    a1->MiscFlags &= ~0x10u;
+    a1->WaitRegister.Flags = 0;
+    a1->WaitMode = v6;
     if ( a4 )
     {
-      *(_DWORD *)(a1 + 116) |= 0x10u;
+      a1->MiscFlags |= 0x10u;
     }
     v18 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
       do
       {
         KeYieldProcessorEx(&v18);
       }
-      while ( *(_QWORD *)(a1 + 64) );
+      while ( a1->ThreadLock );
     }
-    if ( !*(_BYTE *)(a1 + 193) || *(_WORD *)(a1 + 486) || v4 )
+    if ( !a1->ApcState.KernelApcPending || a1->SpecialApcDisable || WaitIrql )
     {
       break;
     }
-    *(_QWORD *)(a1 + 64) = 0LL;
+    a1->ThreadLock = 0LL;
     if ( (_DWORD)KiIrqlFlags )
     {
       CurrentIrql = KeGetCurrentIrql();
@@ -63,12 +63,12 @@ __int64 __fastcall KiBeginThreadWait(__int64 a1, char a2, char a3, char a4)
         SchedulerAssist[5] &= 0xFFFF0003;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(1uLL);
-    KiDeliverApc(0LL, 0LL, 0LL);
+    KiDeliverApc(0, 0LL, 0LL);
     v15 = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v15 <= 0xFu )
@@ -84,23 +84,23 @@ __int64 __fastcall KiBeginThreadWait(__int64 a1, char a2, char a3, char a4)
       }
       v16[5] |= v17;
     }
-    *(_BYTE *)(a1 + 390) = 0;
+    a1->WaitIrql = 0;
   }
   if ( a4 )
   {
-    if ( *(_BYTE *)(v6 + a1 + 114) )
+    if ( a1->Alerted[v6] )
     {
-      *(_BYTE *)(v6 + a1 + 114) = 0;
+      a1->Alerted[v6] = 0;
       v9 = 257;
     }
-    else if ( (_BYTE)v6 && *(_QWORD *)(a1 + 168) != a1 + 168 )
+    else if ( (_BYTE)v6 && (unsigned __int8 *)a1->ApcState.ApcListHead[1].Flink != &a1->ApcStateFill[16] )
     {
-      *(_BYTE *)(a1 + 194) |= 2u;
+      a1->ApcState.UserApcPendingAll |= 2u;
       v9 = 192;
     }
-    else if ( *(_BYTE *)(a1 + 114) )
+    else if ( a1->Alerted[0] )
     {
-      *(_BYTE *)(a1 + 114) = 0;
+      a1->Alerted[0] = 0;
       v9 = 257;
     }
     else
@@ -112,18 +112,18 @@ __int64 __fastcall KiBeginThreadWait(__int64 a1, char a2, char a3, char a4)
       goto LABEL_11;
     }
   }
-  else if ( (*(_BYTE *)(a1 + 194) & 2) != 0 && (_BYTE)v6 )
+  else if ( (a1->ApcState.UserApcPendingAll & 2) != 0 && (_BYTE)v6 )
   {
     v9 = 192;
 LABEL_11:
-    *(_QWORD *)(a1 + 64) = 0LL;
-    KiCheckForThreadDispatch((__int64)KeGetCurrentPrcb(), v4);
+    a1->ThreadLock = 0LL;
+    KiCheckForThreadDispatch(KeGetCurrentPrcb(), WaitIrql);
     return v9;
   }
-  *(_BYTE *)(a1 + 388) = 5;
-  *(_BYTE *)(a1 + 643) = a3;
-  *(_DWORD *)(a1 + 436) = SharedUserData.TickCount.LowPart;
+  a1->WaitBlockFill6[68] = 5;
+  a1->WaitReason = a3;
+  a1->WaitBlock[2].SpareLong = SharedUserData.TickCount.LowPart;
   result = 0LL;
-  *(_QWORD *)(a1 + 64) = 0LL;
+  a1->ThreadLock = 0LL;
   return result;
 }

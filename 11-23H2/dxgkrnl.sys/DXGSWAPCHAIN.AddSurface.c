@@ -26,7 +26,7 @@ __int64 __fastcall DXGSWAPCHAIN::AddSurface(
         unsigned int *a5)
 {
   __int64 v8; // rdi
-  BOOL v9; // r15d
+  _BOOL8 v9; // r15
   struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *EmptySlot; // rbx
   unsigned int v12; // r14d
   SIZE_T v13; // rax

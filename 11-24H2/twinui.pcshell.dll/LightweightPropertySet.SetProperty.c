@@ -21,7 +21,7 @@ __int64 __fastcall LightweightPropertySet::SetProperty(
         unsigned int a3,
         HWND a4)
 {
-  unsigned __int64 v5; // r15
+  void *v5; // r15
   unsigned __int64 i; // rdi
   __int64 *v9; // rax
   __int64 v10; // rbx
@@ -41,7 +41,7 @@ __int64 __fastcall LightweightPropertySet::SetProperty(
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   __int64 v26; // [rsp+60h] [rbp+8h] BYREF
 
-  v5 = a3;
+  v5 = (void *)a3;
   for ( i = 0LL; i < *((_QWORD *)this + 1); ++i )
   {
     if ( LightweightPropertySet::LightweightProperty::IsName(
@@ -134,11 +134,11 @@ __int64 __fastcall LightweightPropertySet::SetProperty(
     return (unsigned int)v16;
   }
 LABEL_14:
-  *(_DWORD *)(v10 + 16) = v5;
+  *(_DWORD *)(v10 + 16) = (_DWORD)v5;
   if ( a4 )
   {
     StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)(v10 + 8), 0LL);
-    SetPropW(a4, StringRawBuffer, (HANDLE)v5);
+    SetPropW(a4, StringRawBuffer, v5);
   }
   (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   return 0LL;

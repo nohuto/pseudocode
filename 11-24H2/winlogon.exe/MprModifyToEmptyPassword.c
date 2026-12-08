@@ -23,11 +23,11 @@ __int64 __fastcall MprModifyToEmptyPassword(struct _WLSM_GLOBAL_CONTEXT *a1, int
   __int64 v14; // rbx
 
   v8 = 13;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_1178caa762b53a09c1fdba93237dd650_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_1178caa762b53a09c1fdba93237dd650_Traceguids);
   }
   v9 = *(_QWORD *)(*(_QWORD *)a1 + 112LL);
   if ( v9 && *(_QWORD *)(v9 + 16) )
@@ -100,11 +100,11 @@ LABEL_9:
     }
   }
 LABEL_15:
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_1178caa762b53a09c1fdba93237dd650_Traceguids, v8);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_1178caa762b53a09c1fdba93237dd650_Traceguids, v8);
   }
   return v8;
 }

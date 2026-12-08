@@ -19,7 +19,7 @@ __int64 __fastcall SizeConversionViewInfo::RuntimeClassInitialize(
   __int64 v9; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 2, (__int64)a4);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 2, (__int64)a4);
   AppDataForView = SizeConversionViewInfo::GetAppDataForView(this, a3);
   if ( AppDataForView < 0 )
   {

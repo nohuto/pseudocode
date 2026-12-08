@@ -40,7 +40,7 @@ __int64 __fastcall ScreenShooter::GetProtectedContentMessage(unsigned __int16 **
   {
     v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
            (__int64)&v6,
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            7124LL);
   }
   else
@@ -49,7 +49,7 @@ __int64 __fastcall ScreenShooter::GetProtectedContentMessage(unsigned __int16 **
     v12 = 0;
     v4 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x1BD5u,
             v2,
             (const unsigned __int16 **)&v13,

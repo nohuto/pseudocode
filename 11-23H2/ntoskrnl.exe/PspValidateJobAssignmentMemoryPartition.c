@@ -7,15 +7,15 @@
  *     <none>
  */
 
-bool __fastcall PspValidateJobAssignmentMemoryPartition(__int64 a1, __int64 a2, __int64 a3, int a4)
+bool __fastcall PspValidateJobAssignmentMemoryPartition(PESILO a1, _EJOB *a2, __int64 a3, int a4)
 {
-  __int64 v5; // rcx
+  _QWORD *PartitionObject; // rcx
 
   switch ( a4 )
   {
     case 4:
-      if ( *(_QWORD *)(a1 + 1272) == a1 + 1272
-        && !*(_QWORD *)(a1 + 1776)
+      if ( a1->ChildJobListHead.Flink == &a1->ChildJobListHead
+        && !a1->PartitionObject
         && *(_QWORD *)(a3 + 1296)
         && *(_QWORD *)(*(_QWORD *)(a3 + 1296) + 1776LL)
         && *(_QWORD *)(*(_QWORD *)(a3 + 1296) + 1776LL) != -1LL
@@ -28,14 +28,16 @@ bool __fastcall PspValidateJobAssignmentMemoryPartition(__int64 a1, __int64 a2, 
       return 1;
     case 7:
 LABEL_7:
-      if ( *(_QWORD *)(a1 + 1776) )
+      if ( a1->PartitionObject )
       {
-        return *(_QWORD *)(a2 + 1776) == 0LL;
+        return a2->PartitionObject == 0LL;
       }
       return 1;
   }
-  v5 = *(_QWORD *)(a1 + 1776);
-  if ( (unsigned __int64)(v5 - 1) > 0xFFFFFFFFFFFFFFFDuLL || *(_QWORD *)(a3 + 2520) == v5 || a3 == *(_QWORD *)(v5 + 112) )
+  PartitionObject = a1->PartitionObject;
+  if ( (unsigned __int64)PartitionObject - 1 > 0xFFFFFFFFFFFFFFFDuLL
+    || *(_QWORD **)(a3 + 2520) == PartitionObject
+    || a3 == PartitionObject[14] )
   {
     if ( ((a4 - 4) & 0xFFFFFFFC) != 0 )
     {

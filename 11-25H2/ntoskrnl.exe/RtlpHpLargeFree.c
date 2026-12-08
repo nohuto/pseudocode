@@ -21,7 +21,7 @@ unsigned __int64 __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2)
 {
   char v4; // r14
   _RTL_BALANCED_NODE *Metadata; // rax
-  __int64 v6; // rdi
+  unsigned __int64 v6; // rdi
   unsigned __int64 v7; // rsi
   unsigned __int64 v9; // r8
   char v10; // cl
@@ -45,7 +45,7 @@ unsigned __int64 __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2)
     v14 = a2 + v11 + (1LL << v10) - (((1LL << v10) - 1) & ((1LL << v10) + v11 - 1)) - 1 - v13;
     if ( v14 )
     {
-      RtlpHpVaMgrCtxFree((__int64)&unk_140E687D8, &v13, &v14);
+      RtlpHpVaMgrCtxFree((__int64)dword_140E687D8, &v13, &v14);
     }
     _InterlockedAdd64((volatile signed __int64 *)(a1 + 96), -(*(_QWORD *)(v7 + 32) >> 12));
     _InterlockedAdd64((volatile signed __int64 *)(a1 + 88), -(__int64)(v14 >> 12));

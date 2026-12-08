@@ -121,7 +121,7 @@ LABEL_4:
     RtlRaiseStatus(STATUS_DATATYPE_MISALIGNMENT);
   }
   stru_140D188E0 = 0LL;
-  KeInitializeDpc(&Dpc, PopInvokeStateHandlerTargetProcessor, &PopHibernateSystemContext);
+  KeInitializeDpc(&Dpc, (PKDEFERRED_ROUTINE)PopInvokeStateHandlerTargetProcessor, &PopHibernateSystemContext);
   v11[1] = (unsigned __int16 *)qword_140D1EFF8[0];
   v11[0] = (unsigned __int16 *)KeActiveProcessors;
   Dpc.Importance = 2;

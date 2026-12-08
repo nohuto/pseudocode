@@ -37,7 +37,7 @@ void __fastcall vCheckIsSetupRunning(__int64 a1)
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
   DestinationString = 0LL;
-  v1 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v1 = *(_QWORD *)(SGDGetSessionState() + 24);
   RtlInitUnicodeString(&DestinationString, L"\\Registry\\Machine\\System\\Setup");
   ObjectAttributes.RootDirectory = 0LL;
   ObjectAttributes.ObjectName = &DestinationString;

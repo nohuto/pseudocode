@@ -137,7 +137,7 @@ __int64 __fastcall MiUpdateCfgSystemWideBitmapWorker(
             }
             else
             {
-              RtlSetBitsEx((__int64)&BitMapHeader, v24, 2uLL);
+              RtlSetBitsEx(&BitMapHeader, v24, 2uLL);
             }
           }
           i = BugCheckParameter3[0];

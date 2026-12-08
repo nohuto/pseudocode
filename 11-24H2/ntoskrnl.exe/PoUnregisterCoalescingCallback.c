@@ -16,34 +16,34 @@
 void __fastcall PoUnregisterCoalescingCallback(_QWORD *a1)
 {
   struct _KTHREAD *CurrentThread; // rdi
-  signed __int64 *v2; // rsi
+  _EX_RUNDOWN_REF *v2; // rsi
   _EX_RUNDOWN_REF *v4; // rbx
   __int64 v5; // r8
-  _QWORD *v6; // rax
+  _QWORD **v6; // rax
 
   CurrentThread = KeGetCurrentThread();
-  v2 = a1 + 8;
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 8);
   --CurrentThread->KernelApcDisable;
   v4 = ExReferenceCallBackBlock(a1 + 8);
   if ( ExCompareExchangeCallBack(v2, 0LL, (__int64)v4) )
   {
-    ExDereferenceCallBackBlock(v2, v4);
+    ExDereferenceCallBackBlock((signed __int64 *)v2, v4);
     KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
     ExWaitForRundownProtectionRelease(v4);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopCoalRegistrationListLock);
     v5 = a1[6];
-    if ( *(_QWORD **)(v5 + 8) != a1 + 6 || (v6 = (_QWORD *)a1[7], (_QWORD *)*v6 != a1 + 6) )
+    if ( *(_QWORD **)(v5 + 8) != a1 + 6 || (v6 = (_QWORD **)a1[7], *v6 != a1 + 6) )
     {
       __fastfail(3u);
     }
-    *v6 = v5;
+    *v6 = (_QWORD *)v5;
     *(_QWORD *)(v5 + 8) = v6;
-    PopReleaseRwLock(&PopCoalRegistrationListLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopCoalRegistrationListLock);
     ExFreePoolWithTag(v4, 0);
   }
   else
   {
-    ExDereferenceCallBackBlock(v2, v4);
+    ExDereferenceCallBackBlock((signed __int64 *)v2, v4);
     KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
   }
 }

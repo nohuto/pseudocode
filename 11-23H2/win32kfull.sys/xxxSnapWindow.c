@@ -46,35 +46,39 @@ __int64 __fastcall xxxSnapWindow(HWND hWnd, int a2)
   __int64 Bitmap; // rax
   char *v23; // rsi
   __int64 v24; // rcx
-  HDC v25; // rdx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // r8
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // r9
+  HDC v29; // rdx
   __int64 v30; // rdx
   __int64 v31; // rcx
   __int64 v32; // r8
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  __int64 v36; // r8
   int left; // [rsp+60h] [rbp-59h]
   tagRECT rcDst; // [rsp+68h] [rbp-51h] BYREF
-  __int64 v35; // [rsp+78h] [rbp-41h]
-  __int128 v36; // [rsp+80h] [rbp-39h] BYREF
-  __int64 v37; // [rsp+90h] [rbp-29h]
-  __int128 v38; // [rsp+98h] [rbp-21h] BYREF
-  __int64 v39; // [rsp+A8h] [rbp-11h]
+  __int64 v39; // [rsp+78h] [rbp-41h]
+  __int128 v40; // [rsp+80h] [rbp-39h] BYREF
+  __int64 v41; // [rsp+90h] [rbp-29h]
+  __int128 v42; // [rsp+98h] [rbp-21h] BYREF
+  __int64 v43; // [rsp+A8h] [rbp-11h]
   RECT rcSrc2; // [rsp+B0h] [rbp-9h] BYREF
-  __int128 v41; // [rsp+C0h] [rbp+7h] BYREF
-  __int64 v42; // [rsp+D0h] [rbp+17h]
+  __int128 v45; // [rsp+C0h] [rbp+7h] BYREF
+  __int64 v46; // [rsp+D0h] [rbp+17h]
   PVOID Object; // [rsp+130h] [rbp+77h] BYREF
-  void *v45; // [rsp+138h] [rbp+7Fh] BYREF
+  void *v49; // [rsp+138h] [rbp+7Fh] BYREF
 
   Object = 0LL;
-  v37 = 0LL;
-  CompatibleDC = 0LL;
-  v39 = 0LL;
-  v42 = 0LL;
-  v36 = 0LL;
-  v38 = 0LL;
   v41 = 0LL;
-  v35 = gptiCurrent;
+  CompatibleDC = 0LL;
+  v43 = 0LL;
+  v46 = 0LL;
+  v40 = 0LL;
+  v42 = 0LL;
+  v45 = 0LL;
+  v39 = gptiCurrent;
   if ( (PVOID)grpdeskRitInput != grpdeskLogon
     && ReferenceWindowStation(KeGetCurrentThread(), 0LL, 0x200u, &Object, 1) >= 0 )
   {
@@ -98,13 +102,13 @@ LABEL_48:
         xxxPlayEventSound(13);
         return v8;
       }
-      ThreadLock((__int64)hWnd, (__int64)&v41);
-      PushW32ThreadLock((__int64)v4, &v38, UserDereferenceObject);
+      ThreadLock((__int64)hWnd, (__int64)&v45);
+      PushW32ThreadLock((__int64)v4, &v42, UserDereferenceObject);
       ObfReferenceObject(v4);
       v9 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(gptiCurrent + 464LL) + 8LL) + 24LL);
-      *(_QWORD *)&v36 = *(_QWORD *)(gptiCurrent + 424LL);
-      *(_QWORD *)(gptiCurrent + 424LL) = &v36;
-      *((_QWORD *)&v36 + 1) = v9;
+      *(_QWORD *)&v40 = *(_QWORD *)(gptiCurrent + 424LL);
+      *(_QWORD *)(gptiCurrent + 424LL) = &v40;
+      *((_QWORD *)&v40 + 1) = v9;
       if ( v9 )
       {
         HMLockObject(v9);
@@ -125,11 +129,11 @@ LABEL_48:
         v15 = rcDst.right - rcDst.left;
         v16 = rcDst.bottom - rcDst.top;
         left = rcDst.left;
-        LODWORD(v45) = rcDst.top;
+        LODWORD(v49) = rcDst.top;
         if ( hWnd != (HWND)GetDesktopWindow((__int64)hWnd) )
         {
           v19 = v17 - *(_DWORD *)(v13 + 88);
-          LODWORD(v45) = v18 - *(_DWORD *)(v13 + 92);
+          LODWORD(v49) = v18 - *(_DWORD *)(v13 + 92);
           left = v19;
         }
         DCEx = _GetDCEx(hWnd, 0LL, 0x10001u);
@@ -143,7 +147,7 @@ LABEL_48:
         {
           *(_QWORD *)&rcDst.left = GreSelectBitmap((__int64)CompatibleDC, (__int64)v23);
           if ( !a2
-            && (v24 = *(_QWORD *)(v35 + 464), hWnd == *(HWND *)(*(_QWORD *)(v24 + 8) + 24LL))
+            && (v24 = *(_QWORD *)(v39 + 464), hWnd == *(HWND *)(*(_QWORD *)(v24 + 8) + 24LL))
             && (unsigned int)UserIsCurrentProcessImmersiveAppContainer(v24) )
           {
             LOBYTE(Object) = 1;
@@ -155,13 +159,13 @@ LABEL_48:
           }
           if ( (unsigned int)IsWindowDesktopComposed((__int64)hWnd) )
           {
-            UserSessionSwitchLeaveCrit();
-            v8 = NtGdiBitBltInternal(CompatibleDC, 0, 0, v15, v16, (HDC)v21, left, (int)v45, 1087111200, 0, 4);
+            UserSessionSwitchLeaveCrit(v26, v25, v27, v28);
+            v8 = NtGdiBitBltInternal(CompatibleDC, 0, 0, v15, v16, (HDC)v21, left, (int)v49, 1087111200, 0, 4);
             EnterCrit(1LL, 0LL);
           }
           else
           {
-            v8 = NtGdiBitBltInternal(CompatibleDC, 0, 0, v15, v16, (HDC)v21, left, (int)v45, 1087111200, 0, 0);
+            v8 = NtGdiBitBltInternal(CompatibleDC, 0, 0, v15, v16, (HDC)v21, left, (int)v49, 1087111200, 0, 0);
           }
           if ( (_BYTE)Object )
           {
@@ -173,12 +177,12 @@ LABEL_48:
             SetClipboardData(2u, v23, 0, 1);
             if ( (*(_DWORD *)(gpsi + 7004LL) & 1) != 0 )
             {
-              v45 = 0LL;
+              v49 = 0LL;
               Object = 0LL;
-              if ( (int)CreateScreenPalette((__int64)v21, &v45, (__int64 *)&Object) >= 0 )
+              if ( (int)CreateScreenPalette((__int64)v21, &v49, (__int64 *)&Object) >= 0 )
               {
                 SetClipboardData(9u, (char *)Object, 0, 1);
-                Win32FreePool(v45);
+                Win32FreePool(v49);
               }
             }
             v8 = 1;
@@ -197,7 +201,7 @@ LABEL_48:
             goto LABEL_45;
           }
         }
-        _ReleaseDC(v21, v25);
+        _ReleaseDC(v21, v29);
 LABEL_45:
         xxxCloseClipboard((struct tagWINDOWSTATION *)v4);
         HMAssignmentUnlock((__int64)v4 + 112);
@@ -205,8 +209,8 @@ LABEL_45:
         {
           GreDeleteDC((__int64)CompatibleDC);
         }
-        PopAndFreeW32ThreadLock((__int64)&v38);
-        ThreadUnlock1(v27, v26, v28);
+        PopAndFreeW32ThreadLock((__int64)&v42);
+        ThreadUnlock1(v31, v30, v32);
         if ( !v8 )
         {
           return v8;
@@ -214,8 +218,8 @@ LABEL_45:
         goto LABEL_48;
       }
       ThreadUnlock1(v11, v10, v12);
-      PopAndFreeW32ThreadLock((__int64)&v38);
-      ThreadUnlock1(v31, v30, v32);
+      PopAndFreeW32ThreadLock((__int64)&v42);
+      ThreadUnlock1(v35, v34, v36);
     }
   }
   return 0LL;

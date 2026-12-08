@@ -40,7 +40,7 @@ __int64 __fastcall KiUserCallbackDispatcherHandler(
   }
   else
   {
-    LdrpLogFatalUserCallbackException(ExceptionRecord, (__int64)ContextRecord);
+    LdrpLogFatalUserCallbackException(ExceptionRecord, ContextRecord);
     return 0LL;
   }
 }

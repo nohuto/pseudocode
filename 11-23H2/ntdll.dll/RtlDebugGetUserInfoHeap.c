@@ -23,7 +23,7 @@ BOOLEAN __fastcall RtlDebugGetUserInfoHeap(_DWORD *HeapHandle, ULONG a2, char *a
 {
   char v9; // r14
   ULONG v11; // esi
-  unsigned __int64 v12; // rdx
+  char *v12; // rdx
   _RTL_CRITICAL_SECTION *v13; // rdi
   volatile signed __int32 *p_LockCount; // rsi
   signed __int32 v16; // r14d
@@ -34,7 +34,7 @@ BOOLEAN __fastcall RtlDebugGetUserInfoHeap(_DWORD *HeapHandle, ULONG a2, char *a
   PULONG UserFlags; // [rsp+68h] [rbp-68h]
   BOOLEAN UserInfoHeap; // [rsp+78h] [rbp-58h]
   char v23; // [rsp+79h] [rbp-57h]
-  unsigned __int64 v24; // [rsp+88h] [rbp-48h]
+  char *v24; // [rsp+88h] [rbp-48h]
   _DWORD *v25; // [rsp+D8h] [rbp+8h] BYREF
   ULONG v26; // [rsp+E0h] [rbp+10h]
 
@@ -63,14 +63,14 @@ BOOLEAN __fastcall RtlDebugGetUserInfoHeap(_DWORD *HeapHandle, ULONG a2, char *a
         v26 = v11;
       }
       RtlpValidateHeap((__int64)HeapHandle, 0);
-      v12 = (unsigned __int64)(a3 - 16);
+      v12 = a3 - 16;
       _m_prefetchw(a3 - 16);
       if ( *(a3 - 1) == 5 )
       {
-        v12 -= 16LL * *(unsigned __int8 *)(v12 + 14);
+        v12 -= 16 * (unsigned __int8)v12[14];
       }
       v24 = v12;
-      if ( RtlpValidateHeapEntry((unsigned __int64)HeapHandle, v12, "RtlGetUserInfoHeap") )
+      if ( RtlpValidateHeapEntry((unsigned __int64)HeapHandle, (unsigned __int64)v12, "RtlGetUserInfoHeap") )
       {
         UserInfoHeap = RtlGetUserInfoHeap(HeapHandle, v11, a3, a4, a5);
       }

@@ -27,7 +27,7 @@ __int64 __fastcall MiMoveLargeFreePage(__int64 a1, unsigned int a2, __int64 a3, 
   unsigned __int64 v16; // rbx
   unsigned __int64 v17; // r14
   int v18; // [rsp+40h] [rbp-98h] BYREF
-  _QWORD *v19; // [rsp+48h] [rbp-90h]
+  _WORD *v19; // [rsp+48h] [rbp-90h]
   int v20; // [rsp+50h] [rbp-88h] BYREF
   ULONG_PTR v21; // [rsp+58h] [rbp-80h]
   ULONG_PTR v22; // [rsp+60h] [rbp-78h]

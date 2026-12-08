@@ -27,7 +27,7 @@ __int64 __fastcall MiCreateRotateView(__int64 a1)
       {
         LODWORD(Pool[5].Next) = 8;
         *((_QWORD *)&Pool->Next + 1) = v3;
-        MiInsertVadEvent(a1, (unsigned __int64 *)Pool, 0);
+        MiInsertVadEvent(a1, Pool, 0);
         return 1LL;
       }
       ExFreePoolWithTag(Pool, 0);

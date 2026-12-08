@@ -77,7 +77,7 @@ __int64 __fastcall CMonitorManager::QueueDeviceStateChanged(_RTL_CRITICAL_SECTIO
   if ( !(_DWORD)v10 )
   {
 LABEL_41:
-    ATL::CSimpleStringT<unsigned short,0>::Empty((__int64 *)v8);
+    ATL::CSimpleStringT<unsigned short,0>::Empty(v8);
     goto LABEL_17;
   }
   Flink_low = LODWORD(v8->Flink[-1].Flink);
@@ -124,7 +124,7 @@ LABEL_14:
   *(_WORD *)((char *)&v8->Flink->Flink + v14) = 0;
   v9 = 0;
 LABEL_17:
-  ThreadpoolWork = CreateThreadpoolWork(CMonitorManager::OnHandleDeviceStateChanged, pv, 0LL);
+  ThreadpoolWork = CreateThreadpoolWork((PTP_WORK_CALLBACK)CMonitorManager::OnHandleDeviceStateChanged, pv, 0LL);
   v8[1].Flink = (_LIST_ENTRY *)ThreadpoolWork;
   if ( ThreadpoolWork )
   {
@@ -197,11 +197,11 @@ LABEL_49:
   {
     v9 = (unsigned __int16)LastError | 0x80070000;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v9);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v9);
   }
 LABEL_29:
   if ( v27 )

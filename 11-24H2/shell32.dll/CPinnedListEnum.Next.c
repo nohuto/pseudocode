@@ -12,7 +12,7 @@
 __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEMIDLIST **a3, unsigned int *a4)
 {
   __int64 result; // rax
-  __int64 *v8; // rsi
+  IUnknown *v8; // rsi
   unsigned int PidlFromStream; // ebx
   CTaskbandPin *v10; // rcx
   struct IStream *(__fastcall *v11)(CTaskbandPin *, DWORD); // rax
@@ -27,7 +27,7 @@ __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEM
   result = *((unsigned int *)this + 6);
   if ( !(_DWORD)result )
   {
-    v8 = (__int64 *)((char *)this + 32);
+    v8 = (IUnknown *)((char *)this + 32);
     if ( *((_QWORD *)this + 4) )
     {
       goto LABEL_5;
@@ -42,7 +42,7 @@ __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEM
     {
       v12 = v11(v10, 0LL);
     }
-    *v8 = (__int64)v12;
+    v8->lpVtbl = (struct IUnknownVtbl *)v12;
     if ( v12 )
     {
       if ( (unsigned int)SHIsEmptyStream((__int64)v12) )
@@ -57,7 +57,7 @@ __int64 __fastcall CPinnedListEnum::Next(CPinnedListEnum *this, __int64 a2, ITEM
         *((_DWORD *)this + 10) = *((_DWORD *)this + 11) < (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v14 + 80LL))(v14);
       }
     }
-    if ( *v8 )
+    if ( v8->lpVtbl )
     {
 LABEL_5:
       *a3 = 0LL;

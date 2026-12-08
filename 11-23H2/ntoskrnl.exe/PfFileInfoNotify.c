@@ -130,7 +130,7 @@ LABEL_59:
         }
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C651A0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C651A0);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C651A0);
         }
         KeAbPostRelease((ULONG_PTR)&qword_140C651A0);
         KeLeaveCriticalRegion();
@@ -173,11 +173,11 @@ LABEL_12:
         dword_140C651B8 &= ~1u;
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C651A0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C651A0);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C651A0);
         }
         KeAbPostRelease((ULONG_PTR)&qword_140C651A0);
         KeLeaveCriticalRegion();
-        (*(void (__fastcall **)(__int64 (__fastcall *)()))(*(_QWORD *)(a1 + 16) + 32LL))(PfpPrefetchSharedConflictNotifyStart);
+        (*(void (__fastcall **)(__int64 (__fastcall *)(ULONG_PTR *, __int64, _QWORD *)))(*(_QWORD *)(a1 + 16) + 32LL))(PfpPrefetchSharedConflictNotifyStart);
         v9 = 0;
         qword_140C65188 = *(_QWORD *)(a1 + 16);
         _InterlockedExchange64((volatile __int64 *)&stru_140C65190, 0LL);
@@ -187,7 +187,7 @@ LABEL_12:
         goto LABEL_52;
       }
     }
-    ExfTryToWakePushLock((volatile signed __int64 *)&PushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PushLock);
     goto LABEL_52;
   }
   if ( (v3 & 4) != 0 )

@@ -33,7 +33,7 @@ __int64 __fastcall detail::vector_facade<std::function<long (CExternalEffectGrap
   v6 = (a1[1] - *a1) >> 6;
   if ( a3 > v6 )
   {
-    std::_Xoverflow_error((__int64)"overflow");
+    std::_Xoverflow_error((__int64)"overflow", a2);
     __debugbreak();
     JUMPOUT(0x1800225B6LL);
   }

@@ -220,17 +220,17 @@ LABEL_63:
     goto LABEL_49;
   }
   v8 = (_OWORD *)KeNodeBlock[v26];
-  if ( !(unsigned int)MmInitializeProcessor(v9) )
+  if ( !(unsigned int)MmInitializeProcessor((struct _KPRCB *)v9) )
   {
     ProcessorStateInitializationParameters = -1073741823;
     goto LABEL_49;
   }
-  ProcessorStateInitializationParameters = KiInitializePrcbContext(v9, v26);
+  ProcessorStateInitializationParameters = KiInitializePrcbContext((struct _KPRCB *)v9, v26);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_49;
   }
-  ProcessorStateInitializationParameters = KeInitializeTimerTable(v9);
+  ProcessorStateInitializationParameters = KeInitializeTimerTable((struct _KPRCB *)v9);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_49;
@@ -255,7 +255,7 @@ LABEL_63:
   {
     goto LABEL_49;
   }
-  ProcessorStateInitializationParameters = EtwInitializeProcessor(v9);
+  ProcessorStateInitializationParameters = EtwInitializeProcessor((struct _KPRCB *)v9);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_49;
@@ -286,7 +286,7 @@ LABEL_63:
   {
     goto LABEL_49;
   }
-  ProcessorStateInitializationParameters = KiAllocateIdleSearchStructures(v9);
+  ProcessorStateInitializationParameters = KiAllocateIdleSearchStructures((struct _KPRCB *)v9);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_49;
@@ -301,12 +301,12 @@ LABEL_63:
   {
     goto LABEL_49;
   }
-  ProcessorStateInitializationParameters = KiAllocateForceParkingData(v9);
+  ProcessorStateInitializationParameters = KiAllocateForceParkingData((struct _KPRCB *)v9);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_49;
   }
-  ProcessorStateInitializationParameters = VmInitializeProcessor(v9);
+  ProcessorStateInitializationParameters = VmInitializeProcessor((struct _KPRCB *)v9);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_49;

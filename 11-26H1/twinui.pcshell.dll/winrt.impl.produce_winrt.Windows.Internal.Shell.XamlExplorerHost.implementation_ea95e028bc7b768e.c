@@ -16,16 +16,16 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
         unsigned __int64 a1,
         __int64 (__fastcall ***a2)(_QWORD, void *, _QWORD **))
 {
-  __int64 *v3; // rbx
+  struct IUnknown *v3; // rbx
   char v4; // al
   __int64 result; // rax
   int v6[2]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v3 = (__int64 *)((a1 - 8) & ((unsigned __int128)-(__int128)a1 >> 64));
+  v3 = (struct IUnknown *)((a1 - 8) & ((unsigned __int128)-(__int128)a1 >> 64));
   winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK::FailFastIfNotOnCreationThread((winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK *)v3);
   *(_QWORD *)v6 = 0LL;
-  v4 = winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v3 + 6, v6);
+  v4 = winrt::Windows::Foundation::operator==(&v3[6], v6);
   try
   {
     if ( v4 )

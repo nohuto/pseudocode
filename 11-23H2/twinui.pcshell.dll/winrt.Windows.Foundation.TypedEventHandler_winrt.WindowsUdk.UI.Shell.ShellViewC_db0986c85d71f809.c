@@ -9,16 +9,16 @@
 
 _QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs___lambda_66a952acffac4749430ca95fe1c551e0___(
         _QWORD *a1,
-        _QWORD *a2)
+        HSTRING_HEADER *a2)
 {
   _QWORD *v4; // r9
   __int64 *v5; // rcx
 
   v4 = operator new(32LL);
-  v4[1] = *a2;
-  v5 = a2 + 1;
+  v4[1] = a2->Reserved.Reserved1;
+  v5 = (__int64 *)&a2->Reserved.Reserved2[8];
   v4[2] = 0LL;
-  if ( v4 + 2 != a2 + 1 )
+  if ( v4 + 2 != (_QWORD *)&a2->Reserved.Reserved2[8] )
   {
     v4[2] = *v5;
     *v5 = 0LL;

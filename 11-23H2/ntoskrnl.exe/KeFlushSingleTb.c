@@ -110,7 +110,7 @@ unsigned __int8 __fastcall KeFlushSingleTb(unsigned __int64 a1, unsigned int a2,
         SchedulerAssist[5] &= v18;
         if ( v19 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -183,7 +183,7 @@ unsigned __int8 __fastcall KeFlushSingleTb(unsigned __int64 a1, unsigned int a2,
         v25[5] &= v26;
         if ( v19 )
         {
-          KiRemoveSystemWorkPriorityKick(v24);
+          KiRemoveSystemWorkPriorityKick((__int64)v24);
         }
       }
     }

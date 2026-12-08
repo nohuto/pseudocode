@@ -32,9 +32,13 @@ __int64 __fastcall PciCreateHotPlugController(__int64 a1, __int64 a2, _QWORD *a3
   KeInitializeSpinLock((PKSPIN_LOCK)v6 + 21);
   v6[176] = 0;
   KeInitializeTimer((PKTIMER)(v6 + 40));
-  PciGetDriverProxyEndpoint(&DeferredRoutine, (__int64)PciHotPlugCommandTimer);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&DeferredRoutine,
+    (__int64)PciHotPlugCommandTimer);
   KeInitializeDpc((PRKDPC)(v6 + 104), DeferredRoutine, v6);
-  PciGetDriverProxyEndpoint(&DeferredRoutine, (__int64)PciHotPlugSlotTimer);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&DeferredRoutine,
+    (__int64)PciHotPlugSlotTimer);
   *((_QWORD *)v6 + 31) = v6;
   KeInitializeSpinLock((PKSPIN_LOCK)v6 + 33);
   *((_QWORD *)v6 + 35) = v6 + 272;

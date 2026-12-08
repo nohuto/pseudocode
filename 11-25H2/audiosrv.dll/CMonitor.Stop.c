@@ -22,22 +22,18 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall CMonitor::Stop(CMonitor *this)
 {
-  _UNKNOWN **v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   __int64 v3; // rcx
   LPCRITICAL_SECTION v4[3]; // [rsp+20h] [rbp-18h] BYREF
 
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v4, (struct _RTL_CRITICAL_SECTION *)((char *)this + 32));
-  v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v2 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x30u,
-      (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-      this);
-    v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, this);
+    v2 = WPP_GLOBAL_Control;
   }
   if ( *((_DWORD *)this + 18) == 3 )
   {
@@ -50,9 +46,9 @@ void __fastcall CMonitor::Stop(CMonitor *this)
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 56LL))(v3);
     }
   }
-  else if ( v2 != &WPP_GLOBAL_Control && (*((_DWORD *)v2 + 7) & 0x800000) != 0 && *((_BYTE *)v2 + 25) >= 4u )
+  else if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x800000) != 0 && v2->Level >= 4u )
   {
-    WPP_SF_q((__int64)v2[2], 0x31u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, this);
+    WPP_SF_q(v2->Logger, 0x31u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, this);
   }
   ATL::CCritSecLock::~CCritSecLock(v4);
 }

@@ -89,7 +89,7 @@ __int64 __fastcall PnpRemoveDeviceActionRequests(__int64 a1)
             SchedulerAssist[5] &= v17;
             if ( v12 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -114,7 +114,7 @@ __int64 __fastcall PnpRemoveDeviceActionRequests(__int64 a1)
             v21[5] &= v22;
             if ( v12 )
             {
-              KiRemoveSystemWorkPriorityKick(v20);
+              KiRemoveSystemWorkPriorityKick((__int64)v20);
             }
           }
         }
@@ -142,7 +142,7 @@ __int64 __fastcall PnpRemoveDeviceActionRequests(__int64 a1)
       v24[5] &= result;
       if ( v12 )
       {
-        result = KiRemoveSystemWorkPriorityKick(v23);
+        KiRemoveSystemWorkPriorityKick((__int64)v23);
       }
     }
   }

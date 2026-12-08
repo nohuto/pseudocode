@@ -69,9 +69,9 @@ NTSTATUS NtNotifyChangeMultipleKeys(
   bool v22; // r15
   int v23; // r13d
   NTSTATUS v24; // ebx
-  unsigned __int64 *v25; // r15
+  PVOID v25; // r15
   __int64 v26; // r9
-  _QWORD *v27; // r14
+  struct _FILE_OBJECT *v27; // r14
   OBJECT_ATTRIBUTES *__attribute__((__org_arrdim(0,0))) PostBlock; // rax
   __int64 v29; // rdi
   int v30; // ecx
@@ -80,9 +80,9 @@ NTSTATUS NtNotifyChangeMultipleKeys(
   unsigned __int8 v33; // r9
   struct _KTHREAD *CurrentThread; // rdx
   void *v35; // r8
-  __int64 v36; // rcx
-  unsigned __int64 v37; // rcx
-  unsigned __int64 v38; // rax
+  __int64 DeviceObject; // rcx
+  unsigned __int64 CurrentIrp; // rcx
+  __int64 v38; // rax
   unsigned __int64 v39; // rdx
   __int64 v40; // rcx
   ULONG_PTR v41; // rcx
@@ -253,12 +253,12 @@ LABEL_188:
     CmpInitializeParseContext((__int64)&v96.StaticBitmap[5]);
     v24 = CmObReferenceObjectByName((__int64)v95, 0LL, 16, v26, v86, (__int64)&v96.StaticBitmap[5], &Object);
     CmpCleanupParseContext((__int64)&v96.StaticBitmap[5], 0);
-    v27 = v93;
+    v27 = (struct _FILE_OBJECT *)v93;
     if ( v24 < 0 )
     {
       goto LABEL_186;
     }
-    v25 = (unsigned __int64 *)Object;
+    v25 = Object;
     if ( *(_QWORD *)(*((_QWORD *)v93 + 1) + 32LL) == *(_QWORD *)(*((_QWORD *)Object + 1) + 32LL) )
     {
       ObfDereferenceObject(Object);
@@ -268,7 +268,7 @@ LABEL_188:
   }
   else
   {
-    v27 = v93;
+    v27 = (struct _FILE_OBJECT *)v93;
   }
   PostBlock = (OBJECT_ATTRIBUTES *)CmpAllocatePostBlock(v19, 0x10000, 0LL, 0LL);
   v29 = (__int64)PostBlock;
@@ -340,15 +340,15 @@ LABEL_188:
       }
       KeInitializeApc(
         *(_QWORD *)(v29 + 64) + 16LL,
-        (__int64)CurrentThread,
+        CurrentThread,
         2,
         (__int64)CmpPostApc,
         (__int64)CmpPostApcRunDown,
         (__int64)v35,
         v33,
         (__int64)ApcContext);
-      v27 = v93;
-      v25 = (unsigned __int64 *)Object;
+      v27 = (struct _FILE_OBJECT *)v93;
+      v25 = Object;
     }
     else
     {
@@ -361,33 +361,33 @@ LABEL_188:
     }
   }
   CmpLockRegistry();
-  v36 = v27[1];
+  DeviceObject = (__int64)v27->DeviceObject;
   if ( Count == 1 )
   {
-    CmpLockTwoKcbsShared(v36, v25[1]);
+    CmpLockTwoKcbsShared(DeviceObject, *((_QWORD *)v25 + 1));
   }
   else
   {
-    CmpLockKcbShared(v36);
+    CmpLockKcbShared(DeviceObject);
   }
-  if ( CmpIsKeyDeletedForKeyBody((__int64)v27, 0LL) )
+  if ( CmpIsKeyDeletedForKeyBody(v27, 0LL) )
   {
     goto LABEL_178;
   }
   if ( Count != 1 )
   {
 LABEL_69:
-    CmLockHive(*(_QWORD *)(v27[1] + 32LL));
+    CmLockHive((__int64)v27->DeviceObject->CurrentIrp);
     v23 = 1;
     goto LABEL_70;
   }
-  if ( CmpIsKeyDeletedForKeyBody((__int64)v25, 0LL) )
+  if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)v25, 0LL) )
   {
 LABEL_178:
-    v80 = v27[1];
+    v80 = (ULONG_PTR)v27->DeviceObject;
     if ( Count == 1 )
     {
-      CmpUnlockTwoKcbs(v80, v25[1]);
+      CmpUnlockTwoKcbs(v80, *((_QWORD *)v25 + 1));
     }
     else
     {
@@ -406,25 +406,25 @@ LABEL_178:
     v24 = STATUS_KEY_DELETED;
     goto LABEL_186;
   }
-  v37 = *(_QWORD *)(v27[1] + 32LL);
-  v38 = v25[1];
+  CurrentIrp = (unsigned __int64)v27->DeviceObject->CurrentIrp;
+  v38 = *((_QWORD *)v25 + 1);
   v39 = *(_QWORD *)(v38 + 32);
-  if ( v37 == v39 )
+  if ( CurrentIrp == v39 )
   {
     goto LABEL_69;
   }
-  if ( v37 >= v39 )
+  if ( CurrentIrp >= v39 )
   {
     CmLockHive(*(_QWORD *)(v38 + 32));
-    CmLockHive(*(_QWORD *)(v27[1] + 32LL));
+    CmLockHive((__int64)v27->DeviceObject->CurrentIrp);
     v23 = 3;
   }
   else
   {
-    CmLockHive(v37);
-    CmLockHive(*(_QWORD *)(v25[1] + 32));
+    CmLockHive(CurrentIrp);
+    CmLockHive(*(_QWORD *)(*((_QWORD *)v25 + 1) + 32LL));
   }
-  v92 = *(_QWORD *)(v25[1] + 32);
+  v92 = *(_QWORD *)(*((_QWORD *)v25 + 1) + 32LL);
 LABEL_70:
   ExAcquireFastMutexUnsafe(&CmpPostLock);
   v24 = CmpNotifyChangeKey(
@@ -440,23 +440,23 @@ LABEL_70:
     ExReleaseFastMutexUnsafe(&CmpPostLock);
     if ( v23 == 1 )
     {
-      v40 = *(_QWORD *)(v27[1] + 32LL);
+      v40 = (__int64)v27->DeviceObject->CurrentIrp;
     }
     else if ( v23 == 2 )
     {
       CmUnlockHive(v92);
-      v40 = *(_QWORD *)(v27[1] + 32LL);
+      v40 = (__int64)v27->DeviceObject->CurrentIrp;
     }
     else
     {
-      CmUnlockHive(*(_QWORD *)(v27[1] + 32LL));
+      CmUnlockHive((__int64)v27->DeviceObject->CurrentIrp);
       v40 = v92;
     }
     CmUnlockHive(v40);
-    v41 = v27[1];
+    v41 = (ULONG_PTR)v27->DeviceObject;
     if ( Count == 1 )
     {
-      CmpUnlockTwoKcbs(v41, v25[1]);
+      CmpUnlockTwoKcbs(v41, *((_QWORD *)v25 + 1));
     }
     else
     {
@@ -531,23 +531,23 @@ LABEL_70:
   ExReleaseFastMutexUnsafe(&CmpPostLock);
   if ( v23 == 1 )
   {
-    v47 = *(_QWORD *)(v27[1] + 32LL);
+    v47 = (__int64)v27->DeviceObject->CurrentIrp;
   }
   else if ( v23 == 2 )
   {
     CmUnlockHive(v92);
-    v47 = *(_QWORD *)(v27[1] + 32LL);
+    v47 = (__int64)v27->DeviceObject->CurrentIrp;
   }
   else
   {
-    CmUnlockHive(*(_QWORD *)(v27[1] + 32LL));
+    CmUnlockHive((__int64)v27->DeviceObject->CurrentIrp);
     v47 = v92;
   }
   CmUnlockHive(v47);
-  v48 = v27[1];
+  v48 = (ULONG_PTR)v27->DeviceObject;
   if ( Count == 1 )
   {
-    CmpUnlockTwoKcbs(v48, v25[1]);
+    CmpUnlockTwoKcbs(v48, *((_QWORD *)v25 + 1));
   }
   else
   {

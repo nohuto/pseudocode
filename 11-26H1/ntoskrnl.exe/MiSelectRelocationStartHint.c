@@ -15,6 +15,7 @@
  *     RtlMergeBitMapsEx
  */
 
+// local variable allocation has failed, the output may be wrong!
 unsigned __int64 __fastcall MiSelectRelocationStartHint(__int64 a1, unsigned __int16 a2, unsigned __int64 a3, int a4)
 {
   unsigned __int64 v6; // r15
@@ -28,13 +29,13 @@ unsigned __int64 __fastcall MiSelectRelocationStartHint(__int64 a1, unsigned __i
   v6 = a2;
   if ( !*(_QWORD *)(a1 + 8) )
   {
-    return RtlFindClearBitsEx(*(unsigned __int64 **)a1, a2, a3);
+    return RtlFindClearBitsEx(*(_KTIMER **)a1, a2, a3);
   }
   CurrentThread = KeGetCurrentThread();
   if ( !a4 )
   {
     --CurrentThread->SpecialApcDisable;
-    v9 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)((char *)&stru_140E2D510.116 + 4), 0LL);
+    v9 = (AutoBoost *)KeAbPreAcquire((__int64)&stru_140E2D510.116 + 4, 0LL, 0LL, *(struct _KLOCK_ENTRIES **)&a4);
     v11 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140E2D510.116 + 1, 0LL);
     v12 = v9;
     if ( v11 )
@@ -58,7 +59,7 @@ unsigned __int64 __fastcall MiSelectRelocationStartHint(__int64 a1, unsigned __i
   }
   RtlCopyBitMapEx(*(unsigned __int64 **)a1, &stru_140E2D510.Timer.Header.Lock, 0LL);
   RtlMergeBitMapsEx((unsigned __int64 *)&stru_140E2D510.Timer, *(__int64 **)(a1 + 8));
-  ClearBits = RtlFindClearBitsEx((unsigned __int64 *)&stru_140E2D510.Timer, v6, a3);
+  ClearBits = RtlFindClearBitsEx(&stru_140E2D510.Timer, v6, a3);
   if ( !a4 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)((char *)&stru_140E2D510.116 + 4), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )

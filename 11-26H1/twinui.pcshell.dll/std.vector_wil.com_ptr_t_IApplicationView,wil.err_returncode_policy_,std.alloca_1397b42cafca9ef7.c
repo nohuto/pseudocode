@@ -18,23 +18,23 @@ char *__fastcall std::vector<wil::com_ptr_t<IApplicationView,wil::err_returncode
         __int64 *a3)
 {
   unsigned __int64 v3; // rsi
-  __int64 v5; // rdi
+  signed __int64 v5; // rdi
   __int64 *v6; // rbx
-  __int64 v7; // rax
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
   __int64 size_of; // rax
   char *v13; // rax
-  __int64 v14; // rdx
+  struct IInspectable *v14; // rdx
   __int64 v15; // r14
   char *v16; // r13
-  _QWORD *v17; // rdi
+  __int64 *v17; // rdi
   __int64 *v18; // r8
-  _QWORD *v19; // rcx
+  __int64 *v19; // rcx
   __int64 *v20; // rdx
   __int64 v21; // rax
-  _QWORD *v22; // rdx
+  __int64 *v22; // rdx
   __int64 v23; // rax
   __int64 *v24; // rcx
   __int64 v25; // rax
@@ -63,16 +63,16 @@ char *__fastcall std::vector<wil::com_ptr_t<IApplicationView,wil::err_returncode
   }
   size_of = std::_Get_size_of_n<8>(v3);
   v13 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  v14 = *a3;
+  v14 = (struct IInspectable *)*a3;
   v15 = (__int64)v13;
   v27[0] = a1;
   v27[2] = v3;
   v16 = &v13[8 * v5];
-  v17 = v16 + 8;
+  v17 = (__int64 *)(v16 + 8);
   v29 = v16 + 8;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(v16, v14);
   v18 = a1[1];
-  v19 = (_QWORD *)v15;
+  v19 = (__int64 *)v15;
   v20 = *a1;
   v28 = v16;
   if ( v6 == v18 )

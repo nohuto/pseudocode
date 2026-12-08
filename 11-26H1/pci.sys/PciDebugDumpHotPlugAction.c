@@ -34,16 +34,16 @@ void PciDebugDumpHotPlugAction(__int64 a1, NTSTRSAFE_PCSTR pszFormat, ...)
   char v15[8]; // [rsp+28h] [rbp-490h]
   char pszDest[1024]; // [rsp+70h] [rbp-448h] BYREF
   __int64 argList; // [rsp+4D0h] [rbp+18h] BYREF
-  va_list argLista; // [rsp+4D0h] [rbp+18h]
-  __int64 v19; // [rsp+4D8h] [rbp+20h]
+  __int64 v18; // [rsp+4D8h] [rbp+20h]
   va_list va1; // [rsp+4E0h] [rbp+28h] BYREF
+  va_list argLista; // [rsp+4D0h] [rbp+18h]
 
   va_start(va1, pszFormat);
   va_start(argLista, pszFormat);
   argList = va_arg(va1, _QWORD);
   v2 = argList;
-  v19 = va_arg(va1, _QWORD);
-  v3 = v19;
+  v18 = va_arg(va1, _QWORD);
+  v3 = v18;
   if ( !PciEnableHotplugTracing )
   {
     return;

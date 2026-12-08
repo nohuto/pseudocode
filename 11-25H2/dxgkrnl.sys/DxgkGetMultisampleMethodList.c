@@ -24,50 +24,46 @@
 
 __int64 __fastcall DxgkGetMultisampleMethodList(ULONG64 a1, __int64 a2, __int64 a3)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
   struct DXGADAPTER *Current; // r15
   __int64 CurrentProcess; // rax
-  int v8; // edi
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // rax
-  struct _D3DDDI_MULTISAMPLINGMETHOD *v12; // r14
-  const volatile void *v13; // rdx
-  SIZE_T v14; // rax
-  struct DXGADAPTER *v15; // rsi
+  int v6; // edi
+  __int64 v7; // rax
+  struct _D3DDDI_MULTISAMPLINGMETHOD *v8; // r14
+  const volatile void *v9; // rdx
+  SIZE_T v10; // rax
+  struct DXGADAPTER *v11; // rsi
   int PairingAdapters; // eax
-  struct DXGADAPTER *v17; // rsi
-  int v18; // eax
+  struct DXGADAPTER *v13; // rsi
+  int v14; // eax
   int MultisamplingMethodSetFromClientVidPnSource; // eax
-  __int64 v20; // r10
-  unsigned int v21; // ecx
-  _QWORD *v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  int v26; // [rsp+50h] [rbp-148h]
+  __int64 v16; // r10
+  unsigned int v17; // ecx
+  _QWORD *v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  int v22; // [rsp+50h] [rbp-148h]
   __int128 Destination; // [rsp+58h] [rbp-140h] BYREF
-  enum _D3DDDIFORMAT v28[4]; // [rsp+68h] [rbp-130h]
-  unsigned __int64 v29; // [rsp+78h] [rbp-120h]
-  struct _D3DDDI_MULTISAMPLINGMETHOD *v30; // [rsp+80h] [rbp-118h]
-  unsigned __int64 v31; // [rsp+88h] [rbp-110h] BYREF
-  unsigned int v32; // [rsp+90h] [rbp-108h]
-  int v33; // [rsp+98h] [rbp-100h] BYREF
-  __int64 v34; // [rsp+A0h] [rbp-F8h]
-  char v35; // [rsp+A8h] [rbp-F0h]
-  struct DXGADAPTER *v36; // [rsp+B0h] [rbp-E8h] BYREF
-  struct DXGADAPTER *v37[2]; // [rsp+B8h] [rbp-E0h] BYREF
-  unsigned __int64 v38; // [rsp+C8h] [rbp-D0h] BYREF
-  DXGADAPTER *v39[2]; // [rsp+D0h] [rbp-C8h] BYREF
-  _BYTE v40[144]; // [rsp+E0h] [rbp-B8h] BYREF
+  enum _D3DDDIFORMAT v24[4]; // [rsp+68h] [rbp-130h]
+  unsigned __int64 v25; // [rsp+78h] [rbp-120h]
+  struct _D3DDDI_MULTISAMPLINGMETHOD *v26; // [rsp+80h] [rbp-118h]
+  unsigned __int64 v27; // [rsp+88h] [rbp-110h] BYREF
+  unsigned int v28; // [rsp+90h] [rbp-108h]
+  int v29; // [rsp+98h] [rbp-100h] BYREF
+  __int64 v30; // [rsp+A0h] [rbp-F8h]
+  char v31; // [rsp+A8h] [rbp-F0h]
+  struct DXGADAPTER *v32; // [rsp+B0h] [rbp-E8h] BYREF
+  struct DXGADAPTER *v33[2]; // [rsp+B8h] [rbp-E0h] BYREF
+  unsigned __int64 v34; // [rsp+C8h] [rbp-D0h] BYREF
+  DXGADAPTER *v35[2]; // [rsp+D0h] [rbp-C8h] BYREF
+  _BYTE v36[144]; // [rsp+E0h] [rbp-B8h] BYREF
 
-  v31 = a1;
-  v33 = -1;
-  v34 = 0LL;
+  v27 = a1;
+  v29 = -1;
+  v30 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v35 = 1;
-    v33 = 2019;
+    v31 = 1;
+    v29 = 2019;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2019);
@@ -75,55 +71,55 @@ __int64 __fastcall DxgkGetMultisampleMethodList(ULONG64 a1, __int64 a2, __int64 
   }
   else
   {
-    v35 = 0;
+    v31 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v33, 2019);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v29, 2019);
   Current = DXGPROCESS::GetCurrent();
-  v37[1] = Current;
+  v33[1] = Current;
   if ( !Current )
   {
-    CurrentProcess = PsGetCurrentProcess(v5, v4);
-    v8 = -1073741811;
+    CurrentProcess = PsGetCurrentProcess();
+    v6 = -1073741811;
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 6249;
-    v11 = PsGetCurrentProcess(v10, v9);
+    v7 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"0x%I64x 0x%I64x encountered exception",
       -1073741811LL,
-      v11,
+      v7,
       0LL,
       0LL,
       0LL);
     goto LABEL_44;
   }
   Destination = 0LL;
-  *(_OWORD *)v28 = 0LL;
-  v29 = 0LL;
-  v8 = 0;
-  v12 = 0LL;
-  v30 = 0LL;
-  v13 = (const volatile void *)a1;
+  *(_OWORD *)v24 = 0LL;
+  v25 = 0LL;
+  v6 = 0;
+  v8 = 0LL;
+  v26 = 0LL;
+  v9 = (const volatile void *)a1;
   if ( a1 >= MmUserProbeAddress )
   {
-    v13 = (const volatile void *)MmUserProbeAddress;
+    v9 = (const volatile void *)MmUserProbeAddress;
   }
-  RtlCopyVolatileMemory(&Destination, v13, 0x28uLL);
-  if ( *(_QWORD *)&v28[2] && (_DWORD)v29 )
+  RtlCopyVolatileMemory(&Destination, v9, 0x28uLL);
+  if ( *(_QWORD *)&v24[2] && (_DWORD)v25 )
   {
-    v14 = 8LL * (unsigned int)v29;
-    if ( !is_mul_ok((unsigned int)v29, 8uLL) )
+    v10 = 8LL * (unsigned int)v25;
+    if ( !is_mul_ok((unsigned int)v25, 8uLL) )
     {
-      v14 = -1LL;
+      v10 = -1LL;
     }
-    v12 = (struct _D3DDDI_MULTISAMPLINGMETHOD *)operator new[](v14, 0x4B677844u, POOL_FLAG_PAGED);
-    v30 = v12;
-    if ( !v12 )
+    v8 = (struct _D3DDDI_MULTISAMPLINGMETHOD *)operator new[](v10, 0x4B677844u, POOL_FLAG_PAGED);
+    v26 = v8;
+    if ( !v8 )
     {
-      v8 = -1073741801;
-      WdLogSingleEntry4(6LL, -1073741801LL, (unsigned int)Destination, DWORD1(Destination), (unsigned int)v29);
+      v6 = -1073741801;
+      WdLogSingleEntry4(6LL, -1073741801LL, (unsigned int)Destination, DWORD1(Destination), (unsigned int)v25);
       WdLogGlobalForLineNumber = 6268;
       DxgkLogInternalTriageEvent(
         0LL,
@@ -133,27 +129,27 @@ __int64 __fastcall DxgkGetMultisampleMethodList(ULONG64 a1, __int64 a2, __int64 
         -1073741801LL,
         (unsigned int)Destination,
         DWORD1(Destination),
-        (unsigned int)v29,
+        (unsigned int)v25,
         0LL);
     }
   }
-  if ( v8 >= 0 )
+  if ( v6 >= 0 )
   {
-    v36 = 0LL;
-    DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v39, Destination, (struct _KTHREAD **)Current, &v36, 1);
-    v31 = 0LL;
-    v15 = v36;
-    if ( v36 )
+    v32 = 0LL;
+    DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v35, Destination, (struct _KTHREAD **)Current, &v32, 1);
+    v27 = 0LL;
+    v11 = v32;
+    if ( v32 )
     {
-      v37[0] = 0LL;
-      v38 = 0LL;
-      PairingAdapters = DxgkpGetPairingAdapters(v36, DWORD1(Destination), 0LL, 0LL, v37, &v38, 0);
-      v8 = PairingAdapters;
-      v26 = PairingAdapters;
+      v33[0] = 0LL;
+      v34 = 0LL;
+      PairingAdapters = DxgkpGetPairingAdapters(v32, DWORD1(Destination), 0LL, 0LL, v33, &v34, 0);
+      v6 = PairingAdapters;
+      v22 = PairingAdapters;
       if ( PairingAdapters >= 0 )
       {
-        v17 = v37[0];
-        if ( !v37[0] )
+        v13 = v33[0];
+        if ( !v33[0] )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 6300;
@@ -168,113 +164,113 @@ __int64 __fastcall DxgkGetMultisampleMethodList(ULONG64 a1, __int64 a2, __int64 
             0LL,
             0LL);
         }
-        COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v40, v17, 0LL);
-        DXGADAPTER::ReleaseReference(v17);
-        v18 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v40, 0LL);
-        v8 = v18;
-        v26 = v18;
-        if ( v18 < 0 )
+        COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v36, v13, 0LL);
+        DXGADAPTER::ReleaseReference(v13);
+        v14 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v36, 0LL);
+        v6 = v14;
+        v22 = v14;
+        if ( v14 < 0 )
         {
-          WdLogSingleEntry4(7LL, v18, (__int64)Current, (unsigned int)Destination, (__int64)v17);
+          WdLogSingleEntry4(7LL, v14, (__int64)Current, (unsigned int)Destination, (__int64)v13);
           WdLogGlobalForLineNumber = 6359;
         }
         else
         {
-          if ( *(_DWORD *)(*((_QWORD *)v17 + 396) + 96LL) > DWORD1(Destination) )
+          if ( *(_DWORD *)(*((_QWORD *)v13 + 396) + 96LL) > DWORD1(Destination) )
           {
-            if ( *((_QWORD *)v17 + 397) )
+            if ( *((_QWORD *)v13 + 397) )
             {
               MultisamplingMethodSetFromClientVidPnSource = DmmGetMultisamplingMethodSetFromClientVidPnSource(
-                                                              v17,
+                                                              v13,
                                                               DWORD1(Destination),
                                                               DWORD2(Destination),
                                                               HIDWORD(Destination),
-                                                              v28[0],
-                                                              (unsigned int)v29,
-                                                              v12,
-                                                              &v31);
-              v8 = MultisamplingMethodSetFromClientVidPnSource;
-              v26 = MultisamplingMethodSetFromClientVidPnSource;
+                                                              v24[0],
+                                                              (unsigned int)v25,
+                                                              v8,
+                                                              &v27);
+              v6 = MultisamplingMethodSetFromClientVidPnSource;
+              v22 = MultisamplingMethodSetFromClientVidPnSource;
               if ( MultisamplingMethodSetFromClientVidPnSource < 0 )
               {
                 WdLogSingleEntry4(
                   3LL,
-                  (unsigned int)v29,
+                  (unsigned int)v25,
                   DWORD1(Destination),
-                  (__int64)v17,
+                  (__int64)v13,
                   MultisamplingMethodSetFromClientVidPnSource);
                 WdLogGlobalForLineNumber = 6345;
                 WdLogSingleEntry5(
                   3LL,
                   DWORD1(Destination),
-                  (__int64)v17,
+                  (__int64)v13,
                   DWORD2(Destination),
                   HIDWORD(Destination),
-                  v28[0]);
+                  v24[0]);
                 WdLogGlobalForLineNumber = 6352;
               }
               goto LABEL_29;
             }
-            v8 = -1073741637;
-            WdLogSingleEntry2(7LL, (__int64)v17, -1073741637LL);
+            v6 = -1073741637;
+            WdLogSingleEntry2(7LL, (__int64)v13, -1073741637LL);
             WdLogGlobalForLineNumber = 6324;
           }
           else
           {
-            v8 = -1073741811;
-            WdLogSingleEntry3(3LL, -1073741811LL, (__int64)v17, DWORD1(Destination));
+            v6 = -1073741811;
+            WdLogSingleEntry3(3LL, -1073741811LL, (__int64)v13, DWORD1(Destination));
             WdLogGlobalForLineNumber = 6316;
           }
-          v26 = v8;
+          v22 = v6;
         }
 LABEL_29:
-        COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v40);
+        COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v36);
         goto LABEL_32;
       }
-      WdLogSingleEntry3(3LL, (__int64)v15, DWORD1(Destination), PairingAdapters);
+      WdLogSingleEntry3(3LL, (__int64)v11, DWORD1(Destination), PairingAdapters);
       WdLogGlobalForLineNumber = 6367;
     }
     else
     {
-      v8 = -1073741811;
+      v6 = -1073741811;
       WdLogSingleEntry3(3LL, -1073741811LL, (__int64)Current, (unsigned int)Destination);
       WdLogGlobalForLineNumber = 6373;
-      v26 = -1073741811;
+      v22 = -1073741811;
     }
 LABEL_32:
-    if ( v8 >= 0 )
+    if ( v6 >= 0 )
     {
-      *(_DWORD *)(a1 + 32) = v31 >> 3;
-      if ( v12 )
+      *(_DWORD *)(a1 + 32) = v27 >> 3;
+      if ( v8 )
       {
-        v20 = *(_QWORD *)(a1 + 24);
-        v21 = 0;
-        v32 = 0;
-        v12 = v30;
-        while ( v21 < (unsigned int)v29 )
+        v16 = *(_QWORD *)(a1 + 24);
+        v17 = 0;
+        v28 = 0;
+        v8 = v26;
+        while ( v17 < (unsigned int)v25 )
         {
-          v22 = (_QWORD *)(v20 + 12LL * v21);
-          if ( (unsigned __int64)(v22 + 1) > MmUserProbeAddress || v22 + 1 <= v22 )
+          v18 = (_QWORD *)(v16 + 12LL * v17);
+          if ( (unsigned __int64)(v18 + 1) > MmUserProbeAddress || v18 + 1 <= v18 )
           {
             *(_BYTE *)MmUserProbeAddress = 0;
           }
-          *v22 = v12[v21++];
-          v32 = v21;
+          *v18 = v8[v17++];
+          v28 = v17;
         }
-        v8 = v26;
+        v6 = v22;
       }
     }
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v39);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v35);
   }
-  if ( v12 )
+  if ( v8 )
   {
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v12);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v8);
   }
 LABEL_44:
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v33);
-  if ( v35 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v29);
+  if ( v31 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v23, &EventProfilerExit, v24, v33);
+    McTemplateK0q_EtwWriteTransfer(v19, &EventProfilerExit, v20, v29);
   }
-  return (unsigned int)v8;
+  return (unsigned int)v6;
 }

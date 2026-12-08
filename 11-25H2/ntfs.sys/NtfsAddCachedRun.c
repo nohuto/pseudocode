@@ -20,7 +20,7 @@ char __fastcall NtfsAddCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int6
   __int64 v7; // r15
   __int64 **v9; // r10
   __int64 v10; // rcx
-  _QWORD *v11; // r13
+  __int64 v11; // r13
   _QWORD *v12; // rsi
   __int64 v13; // rax
   _QWORD *v14; // r14
@@ -31,7 +31,7 @@ char __fastcall NtfsAddCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int6
   __int64 v19; // rdx
   __int64 v20; // rcx
   __int64 v21; // r9
-  _QWORD *v22; // r10
+  __int64 v22; // r10
   char v23; // r8
   _QWORD *v24; // rax
   __int64 v25; // r14
@@ -43,7 +43,7 @@ char __fastcall NtfsAddCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int6
   _QWORD *v31; // rcx
   __int64 v32; // rcx
   __int64 v33; // rbp
-  _QWORD *v35; // r14
+  __int64 v35; // r14
   _QWORD *v36; // rsi
   __int64 v37; // r12
   _QWORD *v38; // r13
@@ -72,8 +72,7 @@ char __fastcall NtfsAddCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int6
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x422EEu);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, 0, 0, 271086LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(a1, 0xC0000032, 0LL, 0LL, 271086LL);
       }
       return 0;
     }
@@ -90,7 +89,7 @@ char __fastcall NtfsAddCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int6
       }
       if ( a4 )
       {
-        v11 = (_QWORD *)(a2 + 512);
+        v11 = a2 + 512;
         v12 = *(_QWORD **)(a2 + 512);
         if ( v12 != (_QWORD *)(a2 + 512) )
         {
@@ -168,14 +167,14 @@ LABEL_71:
             }
             v12 = (_QWORD *)*v12;
           }
-          while ( v12 != v11 );
+          while ( v12 != (_QWORD *)v11 );
         }
       }
     }
   }
   else if ( a4 )
   {
-    v35 = (_QWORD *)(a2 + 512);
+    v35 = a2 + 512;
     v36 = *(_QWORD **)(a2 + 512);
     if ( v36 != (_QWORD *)(a2 + 512) )
     {
@@ -243,15 +242,15 @@ LABEL_53:
               }
             }
           }
-          v35 = (_QWORD *)(a2 + 512);
+          v35 = a2 + 512;
         }
         v36 = (_QWORD *)*v36;
       }
-      while ( v36 != v35 );
+      while ( v36 != (_QWORD *)v35 );
     }
   }
 LABEL_29:
-  v22 = (_QWORD *)(a2 + 512);
+  v22 = a2 + 512;
   v23 = 0;
   v24 = *(_QWORD **)(a2 + 512);
   if ( v24 != (_QWORD *)(a2 + 512) )
@@ -313,7 +312,7 @@ LABEL_32:
       }
       v24 = (_QWORD *)*v24;
     }
-    while ( v24 != v22 );
+    while ( v24 != (_QWORD *)v22 );
   }
   return v23;
 }

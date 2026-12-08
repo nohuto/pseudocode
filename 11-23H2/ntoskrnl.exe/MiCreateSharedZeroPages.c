@@ -25,12 +25,12 @@ __int64 __fastcall MiCreateSharedZeroPages(int *a1, unsigned __int64 *a2)
   unsigned int v7; // ebx
   int v8; // eax
   __int64 v9; // r10
-  __int64 PageChain; // r13
+  struct _KTHREAD *PageChain; // r13
   int v11; // edx
   unsigned __int64 v12; // r14
   unsigned int v13; // r12d
   __int64 v14; // rax
-  __int64 v15; // rcx
+  struct _KTHREAD *v15; // rcx
   __int64 v16; // rsi
   unsigned int v17; // ebx
   int v18; // eax
@@ -38,7 +38,7 @@ __int64 __fastcall MiCreateSharedZeroPages(int *a1, unsigned __int64 *a2)
   unsigned __int64 ValidPte; // rbx
   unsigned __int64 v22; // rax
   __int64 v23; // rax
-  __int64 v24; // r8
+  unsigned __int64 v24; // r8
   unsigned int v25; // r9d
   __int64 ClusterPage; // rax
   bool v27; // zf
@@ -48,7 +48,7 @@ __int64 __fastcall MiCreateSharedZeroPages(int *a1, unsigned __int64 *a2)
   char v31; // [rsp+90h] [rbp+8h] BYREF
   unsigned __int64 *v32; // [rsp+98h] [rbp+10h]
   int v33; // [rsp+A0h] [rbp+18h]
-  ULONG_PTR v34; // [rsp+A8h] [rbp+20h]
+  struct _KTHREAD *v34; // [rsp+A8h] [rbp+20h]
 
   v32 = a2;
   v2 = (_DWORD *)*((_QWORD *)a1 + 3);
@@ -65,7 +65,7 @@ __int64 __fastcall MiCreateSharedZeroPages(int *a1, unsigned __int64 *a2)
       v29 = a1[9];
       v31 = 0;
       ClusterPage = MiGetClusterPage(v4, v6, v24, v25, v29, &v31);
-      PageChain = ClusterPage;
+      PageChain = (struct _KTHREAD *)ClusterPage;
       if ( ClusterPage )
       {
         if ( (*(_QWORD *)(ClusterPage + 24) & 0xFFFFFFFFFFLL) == 0x3FFFFFFFFFLL )
@@ -103,15 +103,15 @@ LABEL_22:
   }
   MiSharedVaToPartition(*(_QWORD *)(*((_QWORD *)a1 + 1) + 56LL), v6, *((_QWORD *)a1 + 3));
   v8 = MiProtectionToCacheAttribute(v7);
-  PageChain = MiGetPageChain(
-                v9,
-                *(_QWORD *)(*((_QWORD *)a1 + 1) + 56LL),
-                v6,
-                a1[12],
-                v8,
-                258,
-                0xFFFFFFFFFFFFFFFFuLL,
-                a2);
+  PageChain = (struct _KTHREAD *)MiGetPageChain(
+                                   v9,
+                                   *(_QWORD *)(*((_QWORD *)a1 + 1) + 56LL),
+                                   v6,
+                                   a1[12],
+                                   v8,
+                                   258,
+                                   0xFFFFFFFFFFFFFFFFuLL,
+                                   a2);
   if ( !PageChain )
   {
     return 3221225495LL;
@@ -119,7 +119,7 @@ LABEL_22:
   v11 = 0;
   v30 = (_QWORD *)*((_QWORD *)a1 + 7);
   v33 = 0;
-  v34 = v6;
+  v34 = (struct _KTHREAD *)v6;
   if ( v4 )
   {
     goto LABEL_22;
@@ -129,7 +129,7 @@ LABEL_4:
   v13 = 0;
   while ( v13 < *v32 )
   {
-    v14 = *(_QWORD *)(PageChain + 24) & 0xFFFFFFFFFFLL;
+    v14 = (__int64)PageChain->SListFaultAddress & 0xFFFFFFFFFFLL;
     v15 = PageChain;
     v34 = PageChain;
     if ( v14 == 0x3FFFFFFFFFLL )
@@ -138,12 +138,12 @@ LABEL_4:
     }
     else
     {
-      PageChain = 48 * v14 - 0x220000000000LL;
+      PageChain = (struct _KTHREAD *)(48 * v14 - 0x220000000000LL);
     }
-    v16 = 0xAAAAAAAAAAAAAAABuLL * ((v15 + 0x220000000000LL) >> 4);
+    v16 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)&v15[0x78E38E38ELL].Timer >> 4);
     if ( (MiFlags & 0x80u) != 0LL && (++dword_140C68020 & MmPageValidationFrequency) == 0 )
     {
-      MiArePageContentsZero(0xAAAAAAAAAAAAAAABuLL * ((v15 + 0x220000000000LL) >> 4), 1uLL);
+      MiArePageContentsZero(0xAAAAAAAAAAAAAAABuLL * ((__int64)&v15[0x78E38E38ELL].Timer >> 4), 1uLL);
       v11 = v33;
       v15 = v34;
     }
@@ -160,7 +160,7 @@ LABEL_4:
       v19 |= 0x20u;
       v33 = v19;
     }
-    MiInitializePfn(v15, (unsigned __int64)v2, v17, v19);
+    MiInitializePfn((__int64)v15, (unsigned __int64)v2, v17, v19);
     ValidPte = MiMakeValidPte((unsigned __int64)v2, v16, v17 | 0x20000000);
     if ( MiPteInShadowRange((unsigned __int64)v2) )
     {

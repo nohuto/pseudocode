@@ -24,7 +24,7 @@ char __fastcall NtfsFastLock(
         BOOLEAN ExclusiveLock,
         _IO_STATUS_BLOCK *a8)
 {
-  PIO_STATUS_BLOCK v9; // rbx
+  _IO_STATUS_BLOCK *v9; // rbx
   char v10; // si
   char v11; // r14
   _BYTE *FsContext2; // rax

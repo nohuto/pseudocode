@@ -45,7 +45,7 @@ __int64 __fastcall CBrushRenderingGraph::RenderSubgraphs(
         unsigned int a5,
         struct CDrawListCache *a6)
 {
-  struct CDrawingContext *v7; // r12
+  CDrawingContext *v7; // r12
   FLOAT width; // xmm2_4
   __int64 v10; // r14
   FLOAT height; // xmm3_4
@@ -199,7 +199,7 @@ __int64 __fastcall CBrushRenderingGraph::RenderSubgraphs(
     v67 = v78.m128i_i64[0];
     v66 = v76.m128i_i32[3];
     v68 = v78.m128i_i32[3];
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v65, (float *)&v82[1], &v82[1].height, (float *)&v72);
+    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v65, &v82[1], &v82[1].height, (float *)&v72);
   }
   v88 = 0LL;
   v87 = 0LL;

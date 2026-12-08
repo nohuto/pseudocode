@@ -40,7 +40,7 @@ __int64 __fastcall NtfsSendFileTypeNotification(_LIST_ENTRY *a1, _IRP *a2)
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
     if ( (unsigned int)NtfsDecodeFileObject(
                          (__int64)a1,
-                         (__int64)CurrentStackLocation->FileObject,
+                         CurrentStackLocation->FileObject,
                          (__int64)v14,
                          &v16,
                          (__int64)&v15,

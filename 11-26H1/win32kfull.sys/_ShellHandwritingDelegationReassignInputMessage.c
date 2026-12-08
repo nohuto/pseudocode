@@ -33,7 +33,7 @@ void __fastcall _ShellHandwritingDelegationReassignInputMessage(
   BOOL v17; // eax
   __int64 v18; // rdx
   __int64 v19; // rcx
-  _QWORD *v20; // rax
+  struct tagQMSG **v20; // rax
   __int64 UserSessionState; // rax
   __int64 v22; // [rsp+20h] [rbp-88h]
   __int64 v23; // [rsp+28h] [rbp-80h]
@@ -86,7 +86,7 @@ void __fastcall _ShellHandwritingDelegationReassignInputMessage(
   v14 = MsgInsertionPoint;
   if ( MsgInsertionPoint )
   {
-    v20 = (_QWORD *)*((_QWORD *)MsgInsertionPoint + 1);
+    v20 = (struct tagQMSG **)*((_QWORD *)MsgInsertionPoint + 1);
     if ( v20 )
     {
       *v20 = a3;

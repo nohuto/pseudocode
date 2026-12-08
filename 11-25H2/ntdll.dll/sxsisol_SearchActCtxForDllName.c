@@ -50,9 +50,9 @@ __int64 __fastcall sxsisol_SearchActCtxForDllName(
   __int64 v33; // rax
   unsigned int v34; // ebx
   void *v35; // r13
-  __int64 *v36; // rdx
+  RTL_BUFFER *v36; // rdx
   int v37; // eax
-  wchar_t *Buffer; // rax
+  wchar_t *v38; // rax
   unsigned __int16 Length; // bx
   bool v40; // cf
   SIZE_T v41; // r8
@@ -66,7 +66,7 @@ __int64 __fastcall sxsisol_SearchActCtxForDllName(
   void *v49; // r8
   __int64 v50; // rax
   SIZE_T v51; // r8
-  __int64 v52; // rcx
+  PUCHAR Buffer; // rcx
   void *v53; // r8
   void *v54; // rdx
   unsigned __int64 v55; // rax
@@ -235,7 +235,7 @@ LABEL_28:
   }
   if ( a5 == (unsigned __int16 *)-16LL || v26 > *((_QWORD *)a5 + 4) )
   {
-    if ( (int)RtlpEnsureBufferSize(0, (__int64)(a5 + 8), v26) < 0 )
+    if ( (int)RtlpEnsureBufferSize(0, (RTL_BUFFER *)(a5 + 8), v26) < 0 )
     {
 LABEL_92:
       v10 = -1073741801;
@@ -256,7 +256,7 @@ LABEL_92:
     }
     if ( v27 > *((_QWORD *)a5 + 4) )
     {
-      if ( (int)RtlpEnsureBufferSize(0, (__int64)(a5 + 8), v27) < 0 )
+      if ( (int)RtlpEnsureBufferSize(0, (RTL_BUFFER *)(a5 + 8), v27) < 0 )
       {
         v10 = -1073741801;
         goto LABEL_4;
@@ -280,7 +280,7 @@ LABEL_92:
   v35 = Src;
   while ( 1 )
   {
-    v36 = (__int64 *)(a5 + 8);
+    v36 = (RTL_BUFFER *)(a5 + 8);
     if ( (void *)v34 == v35 )
     {
       break;
@@ -296,18 +296,18 @@ LABEL_92:
     }
     if ( v51 > *((_QWORD *)a5 + 4) )
     {
-      if ( (int)RtlpEnsureBufferSize(0, (__int64)v36, v51) < 0 )
+      if ( (int)RtlpEnsureBufferSize(0, v36, v51) < 0 )
       {
         goto LABEL_92;
       }
-      v36 = (__int64 *)(a5 + 8);
+      v36 = (RTL_BUFFER *)(a5 + 8);
     }
-    v52 = *v36;
+    Buffer = v36->Buffer;
     v53 = Src;
     v54 = v68;
     v55 = (unsigned __int64)*a5 >> 1;
-    *((_QWORD *)a5 + 1) = v52;
-    memmove((void *)(v52 + 2 * v55), v54, (size_t)v53);
+    *((_QWORD *)a5 + 1) = Buffer;
+    memmove(&Buffer[2 * v55], v54, (size_t)v53);
     v56 = (unsigned __int16)(*a5 + (_WORD)Src);
     *a5 = v56;
     v57 = v56 + 2;
@@ -336,23 +336,23 @@ LABEL_92:
       goto LABEL_4;
     }
     Length = -2 - (_WORD)Src + StringToFind.Length;
-    Buffer = &StringToFind.Buffer[((unsigned __int64)(unsigned __int16)Src >> 1) + 1];
+    v38 = &StringToFind.Buffer[((unsigned __int64)(unsigned __int16)Src >> 1) + 1];
   }
   else
   {
-    Buffer = StringToFind.Buffer;
+    v38 = StringToFind.Buffer;
     Length = StringToFind.Length;
   }
   *a3 += Length;
   v40 = *a3 < 0xFFFF;
-  Src = Buffer;
+  Src = v38;
   if ( !v40 || (v41 = Length + *a5 + 2LL, v41 > 0xFFFE) )
   {
 LABEL_86:
     v10 = -1073741562;
     goto LABEL_4;
   }
-  if ( v41 > *((_QWORD *)a5 + 4) && (int)RtlpEnsureBufferSize(0, (__int64)(a5 + 8), v41) < 0 )
+  if ( v41 > *((_QWORD *)a5 + 4) && (int)RtlpEnsureBufferSize(0, (RTL_BUFFER *)(a5 + 8), v41) < 0 )
   {
     v10 = -1073741801;
     goto LABEL_4;
@@ -385,7 +385,7 @@ LABEL_51:
     }
     if ( v47 > *((_QWORD *)a5 + 4) )
     {
-      if ( (int)RtlpEnsureBufferSize(0, (__int64)(a5 + 8), v47) < 0 )
+      if ( (int)RtlpEnsureBufferSize(0, (RTL_BUFFER *)(a5 + 8), v47) < 0 )
       {
         v10 = -1073741801;
         goto LABEL_4;

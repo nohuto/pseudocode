@@ -27,7 +27,7 @@ __int64 MiReserveFaultPte()
   BitMapHeader.Buffer = (unsigned int *)byte_140C69798;
   KeAcquireInStackQueuedSpinLock(&qword_140C69790, &v9);
   ClearBitsAndSet = RtlFindClearBitsAndSet(&BitMapHeader, 1u, 0);
-  KxReleaseQueuedSpinLock((signed __int64)&v9);
+  KxReleaseQueuedSpinLock(&v9);
   OldIrql = v9.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -41,7 +41,7 @@ __int64 MiReserveFaultPte()
       SchedulerAssist[5] &= v5;
       if ( v6 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

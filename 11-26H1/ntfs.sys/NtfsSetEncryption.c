@@ -359,7 +359,7 @@ LABEL_66:
     v162 = Address;
     Length[0] = v7->Parameters.Create.Options;
     v152 = Length[0];
-    v17 = NtfsMapUserBuffer((__int64)a2, 16);
+    v17 = NtfsMapUserBuffer(a2, 16);
     v160 = v17;
     v18 = CurrentStackLocation->Parameters.Read.Length;
     v19 = Length[0];

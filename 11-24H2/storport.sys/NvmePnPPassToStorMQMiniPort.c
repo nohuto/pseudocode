@@ -40,8 +40,8 @@ __int64 NvmePnPPassToStorMQMiniPort(__int64 a1, int a2, __int64 a3, ...)
   int v27; // r14d
   unsigned int v28; // esi
   LARGE_INTEGER Interval; // [rsp+88h] [rbp+20h] BYREF
-  va_list Intervala; // [rsp+88h] [rbp+20h]
   va_list va1; // [rsp+90h] [rbp+28h] BYREF
+  va_list Intervala; // [rsp+88h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(Intervala, a3);

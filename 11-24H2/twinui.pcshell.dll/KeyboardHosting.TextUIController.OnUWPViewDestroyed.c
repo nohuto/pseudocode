@@ -28,7 +28,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnUWPViewDestroyed(
   int v7; // eax
   int v8; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v10; // [rsp+40h] [rbp+18h] BYREF
   _RTL_CRITICAL_SECTION *v11; // [rsp+48h] [rbp+20h] BYREF
 
   try
@@ -67,8 +67,8 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnUWPViewDestroyed(
       if ( *((_BYTE *)this + 548) )
       {
         *((_BYTE *)this + 548) = 0;
-        v10 = 0LL;
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, &v10);
+        v10.lpVtbl = 0LL;
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 70, &v10);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
         KeyboardHosting::TextUIController::UpdateShellRunningAnimationInShellPreference(
           this,

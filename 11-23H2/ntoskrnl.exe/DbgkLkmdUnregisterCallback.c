@@ -13,14 +13,14 @@
 __int64 __fastcall DbgkLkmdUnregisterCallback(__int64 a1)
 {
   unsigned int v2; // edi
-  _RTL_RUN_ONCE *v3; // rsi
+  _EX_RUNDOWN_REF *v3; // rsi
   _EX_RUNDOWN_REF *v4; // rax
   _EX_RUNDOWN_REF *v5; // rbx
 
   v2 = 0;
   while ( 1 )
   {
-    v3 = &RunOnce + 2 * v2;
+    v3 = (_EX_RUNDOWN_REF *)(&RunOnce + 2 * v2);
     v4 = ExReferenceCallBackBlock((signed __int64 *)v3);
     v5 = v4;
     if ( v4 )
@@ -33,7 +33,7 @@ LABEL_6:
       return 3221226021LL;
     }
   }
-  if ( a1 != v4[1].Count || !ExCompareExchangeCallBack((signed __int64 *)v3, 0LL, (__int64)v4) )
+  if ( a1 != v4[1].Count || !ExCompareExchangeCallBack(v3, 0LL, (__int64)v4) )
   {
     ExDereferenceCallBackBlock((signed __int64 *)v3, v5);
     goto LABEL_6;

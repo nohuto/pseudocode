@@ -29,7 +29,7 @@ __int64 __fastcall CPipeInstance::CreateFormatConverterPipeInstance(
         const WAVEFORMATEX **a2,
         struct CPipeInstance **a3)
 {
-  BOOL v6; // r12d
+  _BOOL8 v6; // r12
   int v7; // eax
   const WAVEFORMATEX *v8; // rax
   HRESULT v9; // eax
@@ -40,11 +40,11 @@ __int64 __fastcall CPipeInstance::CreateFormatConverterPipeInstance(
   __int64 v14; // rdx
   __int64 v15; // rcx
   CPipeInstance *v16; // rbx
-  const unsigned __int16 *v17; // r8
+  const WAVEFORMATEX *v17; // r8
   unsigned __int64 v18; // r9
   int v19; // eax
   int v20; // esi
-  _UNKNOWN **v21; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v21; // rcx
   __int64 v23; // [rsp+20h] [rbp-C8h]
   int pExceptionObject; // [rsp+40h] [rbp-A8h] BYREF
   HRESULT v25; // [rsp+44h] [rbp-A4h] BYREF
@@ -68,11 +68,11 @@ __int64 __fastcall CPipeInstance::CreateFormatConverterPipeInstance(
   v34 = 0LL;
   v35 = 10;
   v6 = *(_DWORD *)a2 != 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids);
   }
   *a3 = 0LL;
   v38 = 0LL;
@@ -139,14 +139,14 @@ __int64 __fastcall CPipeInstance::CreateFormatConverterPipeInstance(
     v28 = -2147024882;
     throw (long *)&v28;
   }
-  v17 = (const unsigned __int16 *)a2[4];
+  v17 = a2[4];
   v18 = -1LL;
   do
   {
     ++v18;
   }
-  while ( v17[v18] );
-  v19 = _AllocStringWorker<CTCoAllocPolicy>(v15, v14, v17, v18, v23, (unsigned __int16 **)v16 + 24);
+  while ( *(&v17->wFormatTag + v18) );
+  v19 = _AllocStringWorker<CTCoAllocPolicy>(v15, v14, &v17->wFormatTag, v18, v23, (unsigned __int16 **)v16 + 24);
   v20 = v19;
   if ( v19 < 0 )
   {
@@ -179,19 +179,19 @@ __int64 __fastcall CPipeInstance::CreateFormatConverterPipeInstance(
   ppIAudioMediaType = 0LL;
   *v37 = v16;
   ATL::CAutoPtr<CPipeInstance>::Free((CPipeInstance **)&ppIAudioMediaType);
-  v21 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v21 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids, v20);
-    v21 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids, v20);
+    v21 = WPP_GLOBAL_Control;
   }
   if ( v20 < 0 )
   {
-    if ( v21 != &WPP_GLOBAL_Control && (*((_DWORD *)v21 + 7) & 0x20000) != 0 && *((_BYTE *)v21 + 25) >= 2u )
+    if ( v21 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v21->Flags[0] & 0x20000) != 0 && v21->Level >= 2u )
     {
-      WPP_SF_d((__int64)v21[2], 0x12u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids, v20);
+      WPP_SF_d(v21->Logger, 0x12u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids, v20);
     }
     AudDGTraceLoggingErrorHelper("CPipeInstance::CreateFormatConverterPipeInstance", 622, v20);
   }

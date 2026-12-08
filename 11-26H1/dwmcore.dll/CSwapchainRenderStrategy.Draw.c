@@ -36,7 +36,7 @@ __int64 __fastcall CSwapchainRenderStrategy::Draw(
         CSwapchainRenderStrategy *this,
         struct CSurfaceBrush *a2,
         struct CDrawingContext *a3,
-        struct D2D_SIZE_F *a4,
+        const struct D2D_SIZE_F *a4,
         struct CDrawListCache *a5)
 {
   char HasRevealBorder; // r13
@@ -115,7 +115,7 @@ __int64 __fastcall CSwapchainRenderStrategy::Draw(
   v37 = 0;
   v42 = 0LL;
   v41 = 0LL;
-  CCompositionSurfaceBitmap::CalcImageTransform(Surface, a4, (CMILMatrix *)v36, &v42, &v41);
+  CCompositionSurfaceBitmap::CalcImageTransform(Surface, (struct D2D_SIZE_F *)a4, (CMILMatrix *)v36, &v42, &v41);
   v17 = IsCloseRectF(&v42, &v41, 0.0000011920929);
   v18 = v17;
   if ( HasRevealBorder || !v17 )

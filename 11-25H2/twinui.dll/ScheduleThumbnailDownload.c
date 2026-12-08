@@ -105,7 +105,7 @@ void __fastcall ScheduleThumbnailDownload(
             Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v21);
             v13 = Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_7f2ecfb9a57b06503ba87c21043a2e3a_>,_lambda_7f2ecfb9a57b06503ba87c21043a2e3a_>(
                     &v22,
-                    (volatile signed __int32 *)&fmtid);
+                    &fmtid);
             v14 = (__int64)*v13;
             *v13 = 0LL;
             v15 = v22;

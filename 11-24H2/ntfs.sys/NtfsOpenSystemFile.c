@@ -21,7 +21,7 @@
 
 __int16 __fastcall NtfsOpenSystemFile(_LIST_ENTRY *a1, _WORD **a2, __int64 a3, int a4, __int64 a5, int a6, char a7)
 {
-  _QWORD *v9; // r14
+  _WORD **v9; // r14
   _WORD *v11; // rbx
   __int64 *v12; // rax
   __int16 v13; // cx

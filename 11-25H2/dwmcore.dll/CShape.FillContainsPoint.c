@@ -21,14 +21,14 @@ __int64 __fastcall CShape::FillContainsPoint(CShape *this, const struct D2D_POIN
   __int64 v3; // rax
   char (__fastcall *v7)(CRectanglesShape *, unsigned int *); // rax
   __int64 v8; // rax
-  __int64 (__fastcall *v9)(CRoundedRectangleShape *, const struct CMILMatrix *, struct ID2D1Geometry **); // rax
+  __int64 (__fastcall *v9)(CShape *, _QWORD, struct ID2D1Geometry **); // rax
   signed __int32 D2DGeometry; // eax
   unsigned __int32 v11; // ebx
   signed __int32 v12; // eax
   struct ID2D1Geometry *v13; // rcx
   __int64 v14; // rax
   __int64 v15; // rax
-  __int64 (__fastcall *v16)(CShape *, struct ID2D1Geometry **, _QWORD); // rax
+  __int64 (__fastcall *v16)(__int64, struct D2D_RECT_F *, __int64); // rax
   signed __int32 TightBounds; // eax
   BOOL v18; // eax
   float y; // xmm1_4
@@ -64,18 +64,18 @@ __int64 __fastcall CShape::FillContainsPoint(CShape *this, const struct D2D_POIN
 LABEL_12:
     v15 = *(_QWORD *)this;
     *(_OWORD *)v22 = 0LL;
-    v16 = *(__int64 (__fastcall **)(CShape *, struct ID2D1Geometry **, _QWORD))(v15 + 48);
-    if ( (char *)v16 == (char *)CRegionShape::GetTightBounds )
+    v16 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v15 + 48);
+    if ( v16 == CRegionShape::GetTightBounds )
     {
-      TightBounds = CRegionShape::GetTightBounds((__int64)this, (__int64)v22, 0LL);
+      TightBounds = CRegionShape::GetTightBounds((__int64)this, (struct D2D_RECT_F *)v22, 0LL);
     }
-    else if ( (char *)v16 == (char *)CRectanglesShape::GetTightBounds )
+    else if ( v16 == CRectanglesShape::GetTightBounds )
     {
       TightBounds = CRectanglesShape::GetTightBounds((__int64)this, (struct D2D_RECT_F *)v22, 0LL);
     }
     else
     {
-      TightBounds = v16(this, v22, 0LL);
+      TightBounds = v16((__int64)this, (struct D2D_RECT_F *)v22, 0LL);
     }
     v11 = TightBounds;
     if ( TightBounds < 0 )
@@ -105,16 +105,16 @@ LABEL_12:
 LABEL_3:
   v8 = *(_QWORD *)this;
   v22[0] = 0LL;
-  v9 = *(__int64 (__fastcall **)(CRoundedRectangleShape *, const struct CMILMatrix *, struct ID2D1Geometry **))(v8 + 24);
+  v9 = *(__int64 (__fastcall **)(CShape *, _QWORD, struct ID2D1Geometry **))(v8 + 24);
   if ( (char *)v9 == (char *)CRegionShape::GetD2DGeometry )
   {
     D2DGeometry = CRegionShape::GetD2DGeometry((int **)this, 0LL, v22);
   }
-  else if ( v9 == CRoundedRectangleShape::GetD2DGeometry )
+  else if ( (char *)v9 == (char *)CRoundedRectangleShape::GetD2DGeometry )
   {
     D2DGeometry = CRoundedRectangleShape::GetD2DGeometry(this, 0LL, v22);
   }
-  else if ( v9 == CPathSegmentsShape::GetD2DGeometry )
+  else if ( (char *)v9 == (char *)CPathSegmentsShape::GetD2DGeometry )
   {
     D2DGeometry = CPathSegmentsShape::GetD2DGeometry(this, 0LL, v22);
   }

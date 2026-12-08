@@ -15,7 +15,7 @@
 winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *__fastcall winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource(
         winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *this)
 {
-  __int64 v3; // [rsp+20h] [rbp-40h] BYREF
+  struct IUnknown v3; // [rsp+20h] [rbp-40h] BYREF
   _QWORD *v4[4]; // [rsp+28h] [rbp-38h] BYREF
   __int64 v5; // [rsp+48h] [rbp-18h] BYREF
   __int64 v6; // [rsp+50h] [rbp-10h] BYREF
@@ -46,9 +46,9 @@ winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *__fastcall winrt::Wi
       v4);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v3);
-  if ( v3 )
+  if ( v3.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v3);
   }
   if ( v5 )
   {

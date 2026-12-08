@@ -35,7 +35,7 @@ void __fastcall ndisQueuedCheckForHang(struct _NDIS_MINIPORT_BLOCK *a1)
   if ( !v1
     && !((a1->Flags & 0x80u) == 0
        ? ndisWdmSetBusyAsync((__int64)a1, 1, 0x31u, 0LL, 0)
-       : ndisWdfSetBusyAsync((__int64)a1, 1, 0x31u, 0LL, 0)) )
+       : ndisWdfSetBusyAsync(a1, 1, 0x31u, 0LL, 0)) )
   {
     v3 = 0;
     goto LABEL_17;
@@ -69,7 +69,7 @@ void __fastcall ndisQueuedCheckForHang(struct _NDIS_MINIPORT_BLOCK *a1)
     }
     v9 = 1;
   }
-  ndisMResetMiniportInternal((__int64)a1, v9);
+  ndisMResetMiniportInternal(a1, v9);
 LABEL_17:
   if ( (unsigned int)Feature_CFHCancelTimerFix__private_IsEnabledDeviceUsageNoInline() )
   {

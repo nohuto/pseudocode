@@ -93,7 +93,7 @@ __int64 __fastcall NtfsOpenFile(
   char v39; // r14
   __int64 *v40; // r14
   _QWORD *v41; // rbx
-  char v42; // bl
+  __int64 v42; // rbx
   int v43; // r10d
   __int64 v44; // r11
   __int64 v45; // rdx
@@ -189,7 +189,7 @@ __int64 __fastcall NtfsOpenFile(
   LONGLONG v136; // [rsp+128h] [rbp-1F0h] BYREF
   int v137; // [rsp+130h] [rbp-1E8h]
   int v138; // [rsp+134h] [rbp-1E4h]
-  const void **v139; // [rsp+138h] [rbp-1E0h]
+  __int64 v139; // [rsp+138h] [rbp-1E0h]
   __int128 v140; // [rsp+140h] [rbp-1D8h]
   __int64 v141; // [rsp+150h] [rbp-1C8h]
   __int64 v142; // [rsp+158h] [rbp-1C0h]
@@ -223,7 +223,7 @@ __int64 __fastcall NtfsOpenFile(
   v126 = a2;
   v142 = a1;
   v136 = a3;
-  v139 = (const void **)a4;
+  v139 = a4;
   *(_QWORD *)&v134 = a5;
   v128 = a6;
   v131 = (__int64)a7;
@@ -372,7 +372,7 @@ __int64 __fastcall NtfsOpenFile(
       v139 = 0LL;
       NtfsReleaseScbWithPaging(a1, v36);
       *(_DWORD *)(v15 + 156) &= ~0x400u;
-      v42 = v112 | 4;
+      v42 = (unsigned __int8)v112 | 4u;
       v113 = v112 | 4;
       NtfsAcquireFcbWithPaging(a1, v116, 0LL, 0);
       v43 = *(_DWORD *)v127;
@@ -419,7 +419,7 @@ __int64 __fastcall NtfsOpenFile(
           NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0xA233Eu);
         }
         v114 = -1073741790;
-        v42 = v113;
+        LOBYTE(v42) = v113;
       }
       else
       {
@@ -502,7 +502,7 @@ LABEL_35:
       }
       if ( (v123 & 1) != 0 )
       {
-        v30 = NtfsHandlePagingFile(a1, (__int64)v126, v32);
+        v30 = NtfsHandlePagingFile(a1, v126, v32);
         v114 = v30;
         if ( v30 < 0 )
         {
@@ -514,7 +514,7 @@ LABEL_256:
       v50 = (_DWORD *)v127;
       if ( (*(_DWORD *)v127 & 0x20100) != 0 && *(_DWORD *)(v32 + 8) != 3 )
       {
-        v51 = NtfsEffectiveMode((__int64)v126);
+        v51 = NtfsEffectiveMode(v126);
         if ( !NtfsCheckValidSystemFileAccess(v32, *(_QWORD *)(v15 + 176), v51, &v124) )
         {
           if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
@@ -588,7 +588,7 @@ LABEL_255:
         {
           LODWORD(v147) = 8;
           *((_QWORD *)&v147 + 1) = v122;
-          v148 = v139;
+          v148 = (const void **)v139;
         }
         v33 ^= (v33 ^ (8 * NtfsUpdateFcbInfoFromDisk((_LIST_ENTRY *)a1, 1, 0, v32, (unsigned int *)&v147, (__int64)v166))) & 8;
         v111 = v33;
@@ -1049,7 +1049,7 @@ LABEL_255:
         {
           v102 = v125;
           v103 = v126;
-          NtfsEncryptionCreateCallback(a1, (__int64)v126, *(_QWORD *)(v15 + 104), *(_QWORD *)(v15 + 112), *v125, v15, 0);
+          NtfsEncryptionCreateCallback(a1, v126, *(_QWORD *)(v15 + 104), *(_QWORD *)(v15 + 112), *v125, v15, 0);
         }
         if ( (v33 & 2) != 0
           || (Information = v103->IoStatus.Information, (Information & 0xFFFFFFFFFFFFFFFCuLL) == 0) && Information != 1 )

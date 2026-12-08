@@ -66,7 +66,7 @@ __int64 __fastcall input_profile_settings::ParseTipString(
   unsigned int v50; // [rsp+48h] [rbp-89h] BYREF
   unsigned int v51; // [rsp+4Ch] [rbp-85h] BYREF
   unsigned __int16 v52[4]; // [rsp+50h] [rbp-81h] BYREF
-  unsigned __int16 *v53; // [rsp+58h] [rbp-79h]
+  _WORD *v53; // [rsp+58h] [rbp-79h]
   unsigned __int16 *v54; // [rsp+60h] [rbp-71h]
   unsigned int *v55; // [rsp+68h] [rbp-69h]
   struct _GUID *v56; // [rsp+70h] [rbp-61h]
@@ -89,7 +89,7 @@ __int64 __fastcall input_profile_settings::ParseTipString(
   v62 = a11;
   v55 = a4;
   v54 = a3;
-  v53 = (unsigned __int16 *)a2;
+  v53 = (_WORD *)a2;
   v56 = a5;
   v57 = a6;
   LOWORD(v48.unused) = 0;

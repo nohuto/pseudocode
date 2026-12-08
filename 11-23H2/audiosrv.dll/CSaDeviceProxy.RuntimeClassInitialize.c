@@ -27,7 +27,7 @@ __int64 __fastcall CSaDeviceProxy::RuntimeClassInitialize(
         const struct _GUID *a9)
 {
   __int64 v13; // rcx
-  CEndpointCharacteristics *v14; // r14
+  EffectPack *v14; // r14
   __int64 v15; // rcx
   int v16; // eax
   unsigned int v17; // edi

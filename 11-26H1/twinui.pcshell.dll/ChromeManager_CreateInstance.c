@@ -33,7 +33,7 @@ __int64 __fastcall ChromeManager_CreateInstance(struct IUnknown *a1, const struc
     *a3 = 0LL;
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,ITabletModeChromeManager>::CanCastTo(
                   (__int64)v11,
-                  (__int64)&GUID_d9a46771_b4e4_4a04_a1ed_d397de86726f,
+                  &GUID_d9a46771_b4e4_4a04_a1ed_d397de86726f,
                   a3);
     if ( CanCastTo < 0 )
     {
@@ -45,7 +45,7 @@ __int64 __fastcall ChromeManager_CreateInstance(struct IUnknown *a1, const struc
     }
     else
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     }
     v7 = v11;
     if ( v11 )

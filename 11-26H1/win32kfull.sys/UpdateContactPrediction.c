@@ -124,7 +124,7 @@ void __fastcall UpdateContactPrediction(
   __int64 v111; // rdx
   __int64 v112; // rdx
   __int64 v113; // [rsp+38h] [rbp-A9h] BYREF
-  int v114; // [rsp+40h] [rbp-A1h] BYREF
+  struct tagPOINT v114; // [rsp+40h] [rbp-A1h] BYREF
   __int64 v115; // [rsp+48h] [rbp-99h] BYREF
   __int64 v116; // [rsp+50h] [rbp-91h]
   __int64 v117; // [rsp+58h] [rbp-89h] BYREF
@@ -173,7 +173,7 @@ void __fastcall UpdateContactPrediction(
   v18 = (__int64)v135 << 32;
   v122 = (__int64)a2.x << 32;
   v119 = v18;
-  v114 = 0;
+  v114.x = 0;
   v19 = v122 - *((_QWORD *)a4 + 270);
   if ( v19 )
   {
@@ -317,7 +317,7 @@ void __fastcall UpdateContactPrediction(
     }
     v113 = v11;
     v104 = Prediction::tagExpoSmoother::Smooth((__int64 *)v116, &v115, &v113);
-    if ( v114 )
+    if ( v114.x )
     {
       if ( &v117 != v104 )
       {
@@ -387,7 +387,7 @@ void __fastcall UpdateContactPrediction(
     }
     v113 = v11;
     v64 = Prediction::tagExpoSmoother::Smooth(v62, &v115, &v113);
-    if ( v114 )
+    if ( v114.x )
     {
       if ( &v117 != v64 )
       {
@@ -461,7 +461,7 @@ void __fastcall UpdateContactPrediction(
     }
     v113 = v11;
     v72 = Prediction::tagExpoSmoother::Smooth((__int64 *)v116, &v115, &v113);
-    if ( v114 )
+    if ( v114.x )
     {
       if ( &v117 != v72 )
       {
@@ -536,7 +536,7 @@ void __fastcall UpdateContactPrediction(
     }
     v113 = v11;
     v39 = Prediction::tagExpoSmoother::Smooth(v37, &v115, &v113);
-    if ( v114 )
+    if ( v114.x )
     {
       if ( &v117 != v39 )
       {

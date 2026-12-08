@@ -17,13 +17,13 @@
  *     TxfSetupTransactionForAuditing
  */
 
-NTSTATUS __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __int64 a4, __int64 a5)
+NTSTATUS __fastcall NtfsSetDispositionInfo(__int64 a1, _FILE_OBJECT *a2, PIRP a3, __int64 a4, __int64 a5)
 {
   __int64 v5; // rbx
-  __int64 v7; // r9
+  _IO_STACK_LOCATION *CurrentStackLocation; // r9
   __int64 v10; // rdi
-  HANDLE v11; // rsi
-  _BYTE *v12; // rax
+  HANDLE Parameters; // rsi
+  _IRP *MasterIrp; // rax
   int v13; // ebp
   __int64 v14; // rcx
   __int64 v15; // r8
@@ -69,7 +69,7 @@ NTSTATUS __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __
   __int64 v55; // rcx
   __int64 v56; // rcx
   signed int v57; // eax
-  signed int v58; // ebx
+  NTSTATUS v58; // ebx
   _DWORD *v59; // rcx
   bool v60; // zf
   unsigned int *v61; // rcx
@@ -94,11 +94,11 @@ NTSTATUS __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __
   bool v82; // [rsp+F0h] [rbp+18h]
 
   v5 = a5;
-  v7 = *(_QWORD *)(a3 + 184);
+  CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
   GenerateOnClose = 0;
   v10 = *(_QWORD *)(a5 + 72);
-  v11 = *(HANDLE *)(v7 + 32);
-  Handle = v11;
+  Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  Handle = Parameters;
   if ( !v10 && (*(_DWORD *)(a5 + 4) & 2) != 0 )
   {
     if ( NtfsStatusDebugFlags )
@@ -107,15 +107,15 @@ NTSTATUS __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __
     }
     return STATUS_INVALID_PARAMETER;
   }
-  v12 = *(_BYTE **)(a3 + 24);
-  if ( *(_DWORD *)(v7 + 16) == 13 )
+  MasterIrp = a3->AssociatedIrp.MasterIrp;
+  if ( CurrentStackLocation->Parameters.Create.Options == 13 )
   {
-    LOBYTE(v13) = (*v12 != 0) + 4;
+    LOBYTE(v13) = (LOBYTE(MasterIrp->Type) != 0) + 4;
   }
   else
   {
-    v13 = *(_DWORD *)v12;
-    if ( (*(_DWORD *)v12 & 0xFFFFFFE0) != 0 )
+    v13 = *(_DWORD *)&MasterIrp->Type;
+    if ( (*(_DWORD *)&MasterIrp->Type & 0xFFFFFFE0) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -199,7 +199,7 @@ LABEL_104:
     }
     ClearFlagInterlocked(v64, v65);
 LABEL_119:
-    a2[73] = 0;
+    a2->DeletePending = 0;
     return 0;
   }
   if ( (v13 & 8) != 0 )
@@ -231,7 +231,7 @@ LABEL_161:
     return STATUS_NOT_SUPPORTED;
   }
   v14 = *(unsigned int *)(*(_QWORD *)(a4 + 184) + 176LL);
-  if ( (v14 & 1) != 0 && (*(_BYTE *)(v7 + 2) & 0x40) == 0 && (*(_DWORD *)(a1 + 428) & 0x80008) == 0 )
+  if ( (v14 & 1) != 0 && (CurrentStackLocation->Flags & 0x40) == 0 && (*(_DWORD *)(a1 + 428) & 0x80008) == 0 )
   {
     if ( (v13 & 0x10) == 0 )
     {
@@ -293,7 +293,7 @@ LABEL_161:
           v49 = 991463;
           goto LABEL_123;
         }
-        v11 = Handle;
+        Parameters = Handle;
       }
     }
   }
@@ -379,7 +379,7 @@ LABEL_22:
     }
     while ( !v18 );
     v5 = a5;
-    v11 = Handle;
+    Parameters = Handle;
     v82 = v18;
   }
   else
@@ -396,7 +396,7 @@ LABEL_22:
     v49 = 991490;
     goto LABEL_123;
   }
-  if ( v11 )
+  if ( Parameters )
   {
     if ( (*(_DWORD *)(v5 + 4) & 0x8000) != 0 )
     {
@@ -406,7 +406,7 @@ LABEL_22:
       }
       return STATUS_INVALID_HANDLE;
     }
-    result = ObQueryObjectAuditingByHandle(v11, &GenerateOnClose);
+    result = ObQueryObjectAuditingByHandle(Parameters, &GenerateOnClose);
     if ( result < 0 )
     {
       return result;
@@ -439,8 +439,8 @@ LABEL_22:
       ClearFlagInterlocked((unsigned int *)v26, 0x10000);
     }
 LABEL_58:
-    a2[73] = 1;
-    if ( v11 && GenerateOnClose )
+    a2->DeletePending = 1;
+    if ( Parameters && GenerateOnClose )
     {
       v54 = *(_QWORD *)(a4 + 528);
       if ( v54 && (v63 = *(_QWORD *)(*(_QWORD *)(v54 + 64) + 24LL)) != 0 )
@@ -448,12 +448,12 @@ LABEL_58:
         TxfSetupTransactionForAuditing(v26, v63);
         SeDeleteObjectAuditAlarmWithTransaction(
           a2,
-          v11,
+          Parameters,
           (GUID *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a4 + 528) + 64LL) + 24LL) + 256LL));
       }
       else
       {
-        SeDeleteObjectAuditAlarm(a2, v11);
+        SeDeleteObjectAuditAlarm(a2, Parameters);
       }
     }
     if ( (*(_DWORD *)(v5 + 4) & 2) != 0 )
@@ -627,7 +627,7 @@ LABEL_48:
       LODWORD(v71) = 0;
       FsRtlNotifyFilterChangeDirectoryLite(a4 + 768, a4 + 752, 0LL, 0LL, v71, 0LL, 0LL, 0LL, 0LL);
     }
-    v11 = Handle;
+    Parameters = Handle;
     goto LABEL_58;
   }
   v57 = TxfPrepareFileForPotentialTxLinkDelete(v40, (__int64 **)v10);

@@ -14,7 +14,7 @@
 __int64 __fastcall MiValidateExistingImage(int *a1)
 {
   __int64 v1; // r14
-  __int64 v3; // r12
+  struct _FILE_OBJECT *v3; // r12
   __int64 result; // rax
   __int64 v5; // r8
   int v6; // ecx
@@ -41,7 +41,7 @@ __int64 __fastcall MiValidateExistingImage(int *a1)
     *(_DWORD *)&stru_140E2D510.WaitBlockFill10[8] = 12;
     return 3221226547LL;
   }
-  v3 = *((_QWORD *)a1 + 7);
+  v3 = (struct _FILE_OBJECT *)*((_QWORD *)a1 + 7);
   result = MiRelocateImageAgain(*((_QWORD *)a1 + 8), (*a1 & 0x20) != 0, ((unsigned int)*a1 >> 27) & 1);
   if ( (int)result < 0 )
   {
@@ -90,7 +90,7 @@ __int64 __fastcall MiValidateExistingImage(int *a1)
     LOBYTE(v5) = *((_BYTE *)a1 + 24);
     v13 = *(_BYTE *)(v11 + 15) & 0xF;
     LOBYTE(v22) = 0;
-    result = SeGetImageRequiredSigningLevel(v3, v10, v5, v13, (char *)&v22);
+    result = SeGetImageRequiredSigningLevel((__int64)v3, v10, v5, v13, (char *)&v22);
     if ( (int)result < 0 )
     {
       *(_DWORD *)&stru_140E2D510.WaitBlockFill10[8] = 14;

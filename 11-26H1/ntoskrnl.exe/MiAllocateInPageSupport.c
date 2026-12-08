@@ -33,25 +33,26 @@ PSLIST_ENTRY __fastcall MiAllocateInPageSupport(
   struct _KTHREAD *CurrentThread; // rcx
   unsigned int EffectivePagePriorityThread; // eax
   unsigned __int64 v16; // rdx
-  char v17; // cl
-  __int64 v18; // rax
-  int v20; // ebx
-  struct _KTHREAD *v21; // rcx
-  unsigned int v22; // eax
-  unsigned __int64 v23; // rdx
-  char v24; // cl
-  _SLIST_ENTRY *v25; // rax
-  _SLIST_ENTRY *v26; // rbx
-  __int64 v27; // rax
-  __int64 v29; // [rsp+70h] [rbp+18h]
+  struct _KLOCK_ENTRIES *v17; // r9
+  char v18; // cl
+  __int64 v19; // rax
+  int v21; // ebx
+  struct _KTHREAD *v22; // rcx
+  unsigned int v23; // eax
+  unsigned __int64 v24; // rdx
+  char v25; // cl
+  _SLIST_ENTRY *v26; // rax
+  _SLIST_ENTRY *v27; // rbx
+  __int64 v28; // rax
+  __int64 v30; // [rsp+70h] [rbp+18h]
 
   if ( a4 )
   {
-    v29 = *a4;
+    v30 = *a4;
   }
   else
   {
-    v29 = 0LL;
+    v30 = 0LL;
   }
   v7 = *a3;
   if ( *a3 > 0x100 )
@@ -101,21 +102,21 @@ PSLIST_ENTRY __fastcall MiAllocateInPageSupport(
       if ( EffectivePagePriorityThread > 5 )
       {
         LOBYTE(EffectivePagePriorityThread) = 5;
-        v17 = 5;
+        v18 = 5;
       }
       else
       {
         v13 |= 0x100000u;
         if ( EffectivePagePriorityThread )
         {
-          v17 = EffectivePagePriorityThread - 1;
+          v18 = EffectivePagePriorityThread - 1;
         }
         else
         {
-          v17 = 0;
+          v18 = 0;
         }
       }
-      *((_DWORD *)&v11[11].Next + 3) = v13 | ((EffectivePagePriorityThread & 7 | (8 * (v17 & 7))) << 11);
+      *((_DWORD *)&v11[11].Next + 3) = v13 | ((EffectivePagePriorityThread & 7 | (8 * (v18 & 7))) << 11);
       if ( (v8 & 2) == 0 )
       {
         if ( a5 && _InterlockedExchangeAdd64(a5, v16) + 1 <= 1 )
@@ -125,16 +126,16 @@ PSLIST_ENTRY __fastcall MiAllocateInPageSupport(
         goto LABEL_20;
       }
 LABEL_16:
-      v18 = KeAbPreAcquire((struct _KTHREAD *)v11, 0LL);
-      if ( v18 )
+      v19 = KeAbPreAcquire((__int64)v11, 0LL, 0LL, v17);
+      if ( v19 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          *(_BYTE *)(v18 + 33) |= 2u;
+          *(_BYTE *)(v19 + 33) |= 2u;
         }
         else
         {
-          *(_BYTE *)(v18 + 10) = 1;
+          *(_BYTE *)(v19 + 10) = 1;
         }
         v12 = (volatile signed __int64 *)v11;
       }
@@ -152,7 +153,7 @@ LABEL_20:
       BYTE3(v11[2].Next) = 0;
       v12 = a5;
       *((_BYTE *)&v11[3].Next + 11) = 0;
-      v20 = 0;
+      v21 = 0;
       memset_0(&v11[5], 0, 0x60uLL);
       memset_0((char *)&v11[11].Next + 4, 0, 0x8CuLL);
       LOWORD(v11[2].Next) = 0;
@@ -168,34 +169,34 @@ LABEL_20:
       LODWORD(v11[11].Next) = 1;
       if ( (v8 & 1) != 0 )
       {
-        v20 = 256;
+        v21 = 256;
       }
       *((_QWORD *)&v11[1].Next + 1) = v11 + 1;
       v11[1].Next = v11 + 1;
-      v21 = KeGetCurrentThread();
-      *((_QWORD *)&v11[9].Next + 1) = v21;
-      v22 = MiGetEffectivePagePriorityThread((__int64)v21);
-      if ( v22 > 5 )
+      v22 = KeGetCurrentThread();
+      *((_QWORD *)&v11[9].Next + 1) = v22;
+      v23 = MiGetEffectivePagePriorityThread((__int64)v22);
+      if ( v23 > 5 )
       {
-        LOBYTE(v22) = 5;
-        v24 = 5;
+        LOBYTE(v23) = 5;
+        v25 = 5;
       }
       else
       {
-        v20 |= 0x100000u;
-        if ( v22 )
+        v21 |= 0x100000u;
+        if ( v23 )
         {
-          v24 = v22 - 1;
+          v25 = v23 - 1;
         }
         else
         {
-          v24 = 0;
+          v25 = 0;
         }
       }
-      *((_DWORD *)&v11[11].Next + 3) = v20 | ((v22 & 7 | (8 * (v24 & 7))) << 11);
+      *((_DWORD *)&v11[11].Next + 3) = v21 | ((v23 & 7 | (8 * (v25 & 7))) << 11);
       if ( (v8 & 2) == 0 )
       {
-        if ( a5 && _InterlockedExchangeAdd64(a5, v23) + 1 <= 1 )
+        if ( a5 && _InterlockedExchangeAdd64(a5, v24) + 1 <= 1 )
         {
           __fastfail(0xEu);
         }
@@ -209,57 +210,57 @@ LABEL_20:
     }
     else
     {
-      v25 = (_SLIST_ENTRY *)MiAllocateInPageSupportBlock(!(v8 & 1), 1u);
-      v11 = v25;
-      if ( v25 )
+      v26 = (_SLIST_ENTRY *)MiAllocateInPageSupportBlock(!(v8 & 1), 1u);
+      v11 = v26;
+      if ( v26 )
       {
-        MiInitializeInPageSupport((__int64)v25, v8, a5);
+        MiInitializeInPageSupport((__int64)v26, v8, a5);
       }
     }
   }
 LABEL_21:
-  if ( !v11 )
+  if ( v11 )
   {
-    if ( a4 )
-    {
-      MiUnlockProtoPoolPage(v29, 0x11u);
-    }
-    else
-    {
-      if ( (v8 & 1) == 0 )
-      {
-        return 0LL;
-      }
-      v8 &= ~1u;
-      *a3 = 16;
-    }
-    v26 = MiGetInPageSupportBlock(v8, a5);
-    if ( v26 )
-    {
-      goto LABEL_47;
-    }
+    return v11;
+  }
+  if ( a4 )
+  {
+    MiUnlockProtoPoolPage(v30, 0x11u);
+  }
+  else
+  {
     if ( (v8 & 1) == 0 )
     {
-      return v26;
+      return 0LL;
     }
+    v8 &= ~1u;
     *a3 = 16;
-    v26 = MiGetInPageSupportBlock(v8 & 0xFE, a5);
-    if ( v26 )
-    {
-LABEL_47:
-      if ( !a4 )
-      {
-        return v26;
-      }
-      v27 = MiLockProtoPoolPage(a1, 0LL);
-      if ( v27 )
-      {
-        *a4 = v27;
-        return v26;
-      }
-      MiFreeInPageSupportBlock(v26);
-    }
-    return 0LL;
   }
-  return v11;
+  v27 = MiGetInPageSupportBlock(v8, a5);
+  if ( v27 )
+  {
+    goto LABEL_46;
+  }
+  if ( (v8 & 1) == 0 )
+  {
+    return v27;
+  }
+  *a3 = 16;
+  v27 = MiGetInPageSupportBlock(v8 & 0xFE, a5);
+  if ( v27 )
+  {
+LABEL_46:
+    if ( !a4 )
+    {
+      return v27;
+    }
+    v28 = MiLockProtoPoolPage(a1, 0LL);
+    if ( v28 )
+    {
+      *a4 = v28;
+      return v27;
+    }
+    MiFreeInPageSupportBlock(v27);
+  }
+  return 0LL;
 }

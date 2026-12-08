@@ -40,7 +40,7 @@ winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelati
   wil::details::registry_watcher_state **registry_watcher; // rax
   __int64 v11; // r9
   wil::details::registry_watcher_state **v12; // rax
-  __int64 v14; // [rsp+30h] [rbp-D0h] BYREF
+  struct IUnknown v14; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v15; // [rsp+38h] [rbp-C8h] BYREF
   _DWORD v16[2]; // [rsp+40h] [rbp-C0h] BYREF
   _DWORD v17[2]; // [rsp+48h] [rbp-B8h] BYREF
@@ -77,7 +77,7 @@ winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelati
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *((_QWORD *)this + 1) = 1LL;
   *(_QWORD *)this = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager>::`vftable';
-  v14 = (__int64)this + 24;
+  v14.lpVtbl = (IUnknownVtbl *)((char *)this + 24);
   v16[0] = 4;
   v16[1] = 30;
   v21[0] = v16;
@@ -165,7 +165,7 @@ winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelati
     (float *)this + 22,
     &v25);
   v15 = (__int64)this + 152;
-  LODWORD(v14) = 0;
+  LODWORD(v14.lpVtbl) = 0;
   std::_Hash<std::_Umap_traits<enum winrt::WindowsUdk::UI::Shell::ShellView,winrt::WindowsUdk::UI::Shell::ShellViewCoordinator,std::_Uhash_compare<enum winrt::WindowsUdk::UI::Shell::ShellView,std::hash<enum winrt::WindowsUdk::UI::Shell::ShellView>,std::equal_to<enum winrt::WindowsUdk::UI::Shell::ShellView>>,std::allocator<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,winrt::WindowsUdk::UI::Shell::ShellViewCoordinator>>,0>>::_Hash<std::_Umap_traits<enum winrt::WindowsUdk::UI::Shell::ShellView,winrt::WindowsUdk::UI::Shell::ShellViewCoordinator,std::_Uhash_compare<enum winrt::WindowsUdk::UI::Shell::ShellView,std::hash<enum winrt::WindowsUdk::UI::Shell::ShellView>,std::equal_to<enum winrt::WindowsUdk::UI::Shell::ShellView>>,std::allocator<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,winrt::WindowsUdk::UI::Shell::ShellViewCoordinator>>,0>>(
     (__int64)this + 152,
     &v14);
@@ -181,14 +181,14 @@ winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelati
     1u,
     0,
     v6);
-  v14 = 0LL;
+  v14.lpVtbl = 0LL;
   winrt::weak_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::from_com_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource const &>(
-    &v14,
+    (__int64 *)&v14,
     a2);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 30, &v14);
-  if ( v14 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 30, &v14);
+  if ( v14.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v14);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);
   }
   if ( AIXPolicyHelper::IsC2DAllowedOnDeviceByPolicy(v7) )
   {

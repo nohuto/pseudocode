@@ -38,7 +38,7 @@ __int64 __fastcall MultitaskingViewGestureHandler_CreateInstance(
   {
     v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IMultitaskingViewGestureHandler,ITouchpadGesture,ITouchSwipe>>(
            (__int64)v12,
-           (__int64)&GUID_de8d7855_1edf_411b_99bf_0226775c0b72,
+           &GUID_de8d7855_1edf_411b_99bf_0226775c0b72,
            a4);
     if ( v5 >= 0 )
     {

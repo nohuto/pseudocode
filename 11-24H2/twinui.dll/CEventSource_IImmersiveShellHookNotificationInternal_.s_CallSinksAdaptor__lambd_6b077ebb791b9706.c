@@ -19,9 +19,9 @@ void __fastcall CEventSource_IImmersiveShellHookNotificationInternal_::s_CallSin
   HWND ForegroundWindow; // r9
   __int64 v3; // r10
   __int64 v4; // rdx
-  int (*v5)(CShellHookNotificationHolder *__hidden, unsigned __int64, unsigned __int64, __int64); // rax
+  __int64 (__fastcall *v5)(CShellHookNotificationHolder *, __int64, __int64, HWND); // rax
   __int64 v6; // rbx
-  __int64 (__fastcall *v7)(CAccessibilityDock *__hidden, unsigned __int64, __int64); // rax
+  void (__fastcall *v7)(__int64, __int64, HWND); // rax
   HWND v8; // rax
   char v9; // si
   char v10; // di
@@ -33,18 +33,18 @@ void __fastcall CEventSource_IImmersiveShellHookNotificationInternal_::s_CallSin
   ForegroundWindow = (HWND)a2[2];
   v3 = a2[1];
   v4 = *a2;
-  v5 = *(int (**)(CShellHookNotificationHolder *__hidden, unsigned __int64, unsigned __int64, __int64))(*a1 + 24LL);
+  v5 = *(__int64 (__fastcall **)(CShellHookNotificationHolder *, __int64, __int64, HWND))(*a1 + 24LL);
   if ( v5 == CShellHookNotificationHolder::OnShellHookMessage )
   {
     if ( (v4 & a1[2]) != 0 )
     {
       v6 = a1[3];
-      v7 = *(__int64 (__fastcall **)(CAccessibilityDock *__hidden, unsigned __int64, __int64))(*(_QWORD *)v6 + 24LL);
+      v7 = *(void (__fastcall **)(__int64, __int64, HWND))(*(_QWORD *)v6 + 24LL);
       if ( (char *)v7 == (char *)CGlobalRudeWindowManager::OnShellHookMessage )
       {
         CGlobalRudeWindowManager::OnShellHookMessage((RTL_SRWLOCK *)v6, v3, ForegroundWindow);
       }
-      else if ( v7 == CAccessibilityDock::OnShellHookMessage )
+      else if ( (char *)v7 == (char *)CAccessibilityDock::OnShellHookMessage )
       {
         v8 = *(HWND *)(v6 + 32);
         if ( v8 )
@@ -77,12 +77,12 @@ void __fastcall CEventSource_IImmersiveShellHookNotificationInternal_::s_CallSin
       }
       else
       {
-        v7((CAccessibilityDock *)v6, v3, (__int64)ForegroundWindow);
+        v7(v6, v3, ForegroundWindow);
       }
     }
   }
   else
   {
-    ((void (__fastcall *)(_QWORD *, __int64, __int64, HWND))v5)(a1, v4, v3, ForegroundWindow);
+    v5((CShellHookNotificationHolder *)a1, v4, v3, ForegroundWindow);
   }
 }

@@ -10,14 +10,14 @@
 bool __fastcall Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV1::Initialize(
         Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV1 *this)
 {
-  char v1; // bl
-  _BYTE *v3[3]; // [rsp+20h] [rbp-18h] BYREF
+  bool v1; // bl
+  struct tagRECT v3; // [rsp+20h] [rbp-18h] BYREF
   char v4; // [rsp+48h] [rbp+10h] BYREF
 
   v1 = 0;
   v4 = 0;
-  _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v3, (__int64)this, (__int64)&v4);
-  if ( (int)lambda_53a10622b8c115a42f3ae5bcca2992b2_::operator()(v3) >= 0 )
+  _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(&v3, (__int64)this, (__int64)&v4);
+  if ( (int)lambda_53a10622b8c115a42f3ae5bcca2992b2_::operator()(&v3) >= 0 )
   {
     return v4 != 0;
   }

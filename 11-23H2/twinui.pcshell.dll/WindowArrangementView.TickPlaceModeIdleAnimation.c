@@ -38,12 +38,12 @@ __int64 __fastcall WindowArrangementView::TickPlaceModeIdleAnimation(WindowArran
   __int64 v14; // rbx
   void *v15; // rbx
   void *v17; // [rsp+30h] [rbp-28h] BYREF
-  volatile int *v18; // [rsp+38h] [rbp-20h] BYREF
+  WindowArrangementView *v18; // [rsp+38h] [rbp-20h] BYREF
   __int64 v19[3]; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+30h]
   __int64 v21; // [rsp+90h] [rbp+38h] BYREF
   void *ppvOut; // [rsp+98h] [rbp+40h] BYREF
-  WindowArrangementView *v23; // [rsp+A0h] [rbp+48h] BYREF
+  void *v23; // [rsp+A0h] [rbp+48h] BYREF
   __int64 v24; // [rsp+A8h] [rbp+50h] BYREF
 
   if ( *((_DWORD *)this + 74) && *((_DWORD *)this + 77) < 3u )
@@ -99,7 +99,7 @@ LABEL_10:
         }
       }
       v21 = 0LL;
-      v18 = (volatile int *)this;
+      v18 = this;
       Microsoft::WRL::Details::SafeUnknownIncrementReference((WindowArrangementView *)((char *)this + 68), v6);
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v21);
       v23 = this;
@@ -114,7 +114,7 @@ LABEL_10:
           (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
           (const char *)(unsigned int)v11);
 LABEL_20:
-        Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v18);
+        Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v18);
         Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v21);
 LABEL_26:
         Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v24);
@@ -139,9 +139,13 @@ LABEL_26:
         goto LABEL_20;
       }
       v14 = v21;
-      v23 = (WindowArrangementView *)ppvOut;
+      v23 = ppvOut;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v23);
-      DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v19, (__int64 *)&v23, (__int64)&GUID_NULL, v14);
+      DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+        (_EVENT_DATA_DESCRIPTOR *)v19,
+        (__int64 *)&v23,
+        (__int64)&GUID_NULL,
+        v14);
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v23);
       v15 = ppvOut;
       v17 = ppvOut;
@@ -165,7 +169,7 @@ LABEL_26:
       DCompThumbnailHelpers::CDCompAnimationsOffBehaviorModifier::~CDCompAnimationsOffBehaviorModifier((DCompThumbnailHelpers::CDCompAnimationsOffBehaviorModifier *)&v17);
       DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v19);
       Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&ppvOut);
-      Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v18);
+      Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v18);
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v21);
     }
     v12 = 0;

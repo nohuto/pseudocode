@@ -19,7 +19,7 @@
 LONG_PTR __fastcall DwmChildRectChange(struct tagWND *a1)
 {
   __int64 v1; // rax
-  __m128i v3; // xmm1
+  RECT v3; // xmm1
   _QWORD *ThreadWin32Thread; // rax
   PERESOURCE *v5; // rax
   __int64 v6; // rbx
@@ -38,25 +38,25 @@ LONG_PTR __fastcall DwmChildRectChange(struct tagWND *a1)
   LONG_PTR result; // rax
   INT a[2]; // [rsp+38h] [rbp-89h] BYREF
   __int64 v21; // [rsp+40h] [rbp-81h]
-  __m128i v22; // [rsp+48h] [rbp-79h] BYREF
-  __m128i v23; // [rsp+58h] [rbp-69h] BYREF
-  __m128i v24; // [rsp+68h] [rbp-59h] BYREF
+  RECT v22; // [rsp+48h] [rbp-79h] BYREF
+  RECT v23; // [rsp+58h] [rbp-69h] BYREF
+  RECT v24; // [rsp+68h] [rbp-59h] BYREF
   struct tagRECT v25; // [rsp+78h] [rbp-49h] BYREF
   int v26; // [rsp+88h] [rbp-39h] BYREF
   __int16 v27; // [rsp+8Ch] [rbp-35h]
   int v28; // [rsp+B0h] [rbp-11h]
   __int64 v29; // [rsp+B4h] [rbp-Dh]
-  __m128i v30; // [rsp+BCh] [rbp-5h]
-  __m128i v31; // [rsp+CCh] [rbp+Bh]
-  __m128i v32; // [rsp+DCh] [rbp+1Bh]
+  RECT v30; // [rsp+BCh] [rbp-5h]
+  RECT v31; // [rsp+CCh] [rbp+Bh]
+  RECT v32; // [rsp+DCh] [rbp+1Bh]
   INT v33; // [rsp+ECh] [rbp+2Bh]
 
   v1 = *((_QWORD *)a1 + 5);
   a[0] = 0;
-  v3 = *(__m128i *)(v1 + 104);
-  v22 = *(__m128i *)(v1 + 88);
+  v3 = *(RECT *)(v1 + 104);
+  v22 = *(RECT *)(v1 + 88);
   v23 = v3;
-  v24 = *(__m128i *)CalculateContentRect(&v25, a1, a);
+  v24 = *CalculateContentRect(&v25, a1, a);
   ThreadWin32Thread = (_QWORD *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( ThreadWin32Thread && *ThreadWin32Thread )
   {
@@ -95,9 +95,9 @@ LONG_PTR __fastcall DwmChildRectChange(struct tagWND *a1)
           v21 = 0LL;
           ScaledLogPixels = GreGetScaledLogPixels();
           v14 = ScaledLogPixels;
-          ScaleDPIRect(&v22, &v22, ScaledLogPixels, 0x60u, 0LL, 0LL);
-          ScaleDPIRect(&v23, &v23, v14, 0x60u, 0LL, 0LL);
-          ScaleDPIRect(&v24, &v24, v14, 0x60u, 0LL, 0LL);
+          ScaleDPIRect(&v22, (__m128i *)&v22, ScaledLogPixels, 0x60u, 0LL, 0LL);
+          ScaleDPIRect(&v23, (__m128i *)&v23, v14, 0x60u, 0LL, 0LL);
+          ScaleDPIRect(&v24, (__m128i *)&v24, v14, 0x60u, 0LL, 0LL);
           a[0] = EngMulDiv(a[0], v14, 96);
         }
       }

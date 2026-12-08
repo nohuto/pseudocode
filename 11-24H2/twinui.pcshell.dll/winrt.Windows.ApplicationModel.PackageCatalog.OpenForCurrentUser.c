@@ -13,13 +13,13 @@
 __int64 (__fastcall ***__fastcall winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(
         __int64 (__fastcall ***a1)(__int64 a1, __int64 *a2, __int64 *a3)))(__int64 a1, __int64 *a2, __int64 *a3)
 {
-  __int64 (__fastcall *v3)(const struct winrt::Windows::ApplicationModel::IPackageCatalogStatics *); // [rsp+48h] [rbp+10h] BYREF
+  const struct winrt::Windows::ApplicationModel::IPackageCatalogStatics *(__fastcall *v3)(const struct winrt::Windows::ApplicationModel::IPackageCatalogStatics *, __int64 *); // [rsp+48h] [rbp+10h] BYREF
 
   _InterlockedIncrement64(&qword_180946BE8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::ApplicationModel::PackageCatalog,winrt::Windows::ApplicationModel::IPackageCatalogStatics> )
   {
     winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-      &winrt::impl::factory_cache_entry_v<winrt::Windows::ApplicationModel::PackageCatalog,winrt::Windows::ApplicationModel::IPackageCatalogStatics>,
+      (RTL_SRWLOCK *)&winrt::impl::factory_cache_entry_v<winrt::Windows::ApplicationModel::PackageCatalog,winrt::Windows::ApplicationModel::IPackageCatalogStatics>,
       a1);
     _InterlockedDecrement64(&qword_180946BE8);
   }

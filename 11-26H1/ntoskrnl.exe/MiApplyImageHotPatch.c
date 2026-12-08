@@ -17,14 +17,14 @@
 
 __int64 __fastcall MiApplyImageHotPatch(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4, unsigned int *a5)
 {
-  PMDL v6; // rbx
+  struct _MDL *v6; // rbx
   PVOID MappedSystemVa; // rdi
   int v8; // esi
   void *v9; // r10
   int v10; // r14d
   int v11; // eax
   _DWORD *v12; // rax
-  PMDL Mdl; // rax
+  struct _MDL *Mdl; // rax
   char Priority; // [rsp+28h] [rbp-148h]
   int v16; // [rsp+48h] [rbp-128h]
   char v17; // [rsp+78h] [rbp-F8h]
@@ -63,7 +63,7 @@ __int64 __fastcall MiApplyImageHotPatch(__int64 a1, __int64 a2, __int64 a3, _DWO
         return HIDWORD(v25);
       }
       v22[0] = 2LL;
-      HIDWORD(v25) = MiProbeAndLockPages((__int64)Mdl, v22);
+      HIDWORD(v25) = MiProbeAndLockPages(Mdl, v22);
       if ( v25 < 0 )
       {
         goto LABEL_21;

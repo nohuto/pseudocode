@@ -30,7 +30,7 @@
  */
 
 __int64 __fastcall KiCommitThreadWait(
-        ULONG_PTR BugCheckParameter1,
+        struct _KTHREAD *BugCheckParameter1,
         __int64 *a2,
         int a3,
         __int64 a4,
@@ -41,50 +41,50 @@ __int64 __fastcall KiCommitThreadWait(
   __int64 *v8; // rsi
   unsigned int v10; // r14d
   BOOL IsKernelStackSwappable; // r13d
-  char v12; // al
-  volatile signed __int32 *v13; // rdi
+  _KWAIT_STATUS_REGISTER v12; // al
+  _KTIMER *p_Timer; // rdi
   bool v14; // zf
   struct _KPRCB *v15; // r14
   char v16; // si
-  __int64 v17; // rax
+  __int64 ThreadTimerDelay; // rax
   __int64 v18; // r13
-  unsigned __int64 v19; // rcx
-  __int16 v20; // dx
-  __int64 v21; // r15
+  _ULARGE_INTEGER v19; // rcx
+  unsigned __int16 v20; // dx
+  volatile __int64 WaitStatus; // r15
   char v23; // r8
   __int64 *v24; // rdi
   struct _KPRCB *v25; // rdi
   volatile signed __int32 *v26; // r14
-  __int64 *v27; // rcx
+  __int64 v27; // rcx
   __int64 **v28; // rax
-  ULONG_PTR v29; // rdx
-  __int64 v30; // r14
+  _DISPATCHER_HEADER *volatile Queue; // rdx
+  __int64 WaitMode; // r14
   unsigned int v31; // edi
-  __int64 v32; // rcx
-  volatile signed __int32 v33; // [rsp+30h] [rbp-28h]
-  unsigned int v34; // [rsp+A0h] [rbp+48h] BYREF
+  _DISPATCHER_HEADER *volatile v32; // rcx
+  volatile signed __int32 LockNV; // [rsp+30h] [rbp-28h]
+  unsigned int QuadPart_low; // [rsp+A0h] [rbp+48h] BYREF
   struct _KPRCB *CurrentPrcb; // [rsp+A8h] [rbp+50h]
   __int64 v36; // [rsp+B8h] [rbp+60h]
 
   v36 = a4;
-  v34 = 0;
+  QuadPart_low = 0;
   v7 = 0;
   v8 = a2;
-  _m_prefetchw((const void *)(BugCheckParameter1 + 112));
+  _m_prefetchw(&BugCheckParameter1->WaitRegister);
   if ( a3 )
   {
-    *(_DWORD *)(BugCheckParameter1 + 116) |= 0x200u;
-    *(_DWORD *)(BugCheckParameter1 + 256) |= 0x40000080u;
+    BugCheckParameter1->MiscFlags |= 0x200u;
+    BugCheckParameter1->Timer.Header.LockNV |= 0x40000080u;
   }
-  if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) != 0 )
+  if ( (*((_DWORD *)&BugCheckParameter1->0 + 1) & 0x400000) != 0 )
   {
-    *(_DWORD *)(BugCheckParameter1 + 1160) = 0;
+    BugCheckParameter1->SchedulerAssistYieldCounter = 0;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  *(_QWORD *)(BugCheckParameter1 + 208) = a2;
+  BugCheckParameter1->WaitBlockList = (_KWAIT_BLOCK *)a2;
   v10 = 0;
-  IsKernelStackSwappable = KiIsKernelStackSwappable(BugCheckParameter1);
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
+  IsKernelStackSwappable = KiIsKernelStackSwappable((__int64)BugCheckParameter1);
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&BugCheckParameter1->ThreadLock, 0LL) )
   {
     do
     {
@@ -99,149 +99,150 @@ __int64 __fastcall KiCommitThreadWait(
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(BugCheckParameter1 + 64) );
+    while ( BugCheckParameter1->ThreadLock );
   }
-  v12 = *(_BYTE *)(BugCheckParameter1 + 112);
-  v13 = (volatile signed __int32 *)(BugCheckParameter1 + 256);
-  if ( (v12 & 0xE7) == 0 )
+  v12.Flags = (unsigned __int8)BugCheckParameter1->WaitRegister;
+  p_Timer = &BugCheckParameter1->Timer;
+  if ( (v12.Flags & 0xE7) == 0 )
   {
     v14 = (a5 & 2) == 0;
-    *(_BYTE *)(BugCheckParameter1 + 112) = v12 & 0xF8 | 1;
+    BugCheckParameter1->WaitRegister.Flags = v12.Flags & 0xF8 | 1;
     if ( !v14 )
     {
-      KiClearPriorityFloor(BugCheckParameter1, 0LL, *(char *)(BugCheckParameter1 + 795), 1);
-      *(_BYTE *)(BugCheckParameter1 + 795) = 32;
+      KiClearPriorityFloor((__int64)BugCheckParameter1, 0LL, BugCheckParameter1->WobPriority, 1);
+      BugCheckParameter1->WobPriority = 32;
     }
     v15 = CurrentPrcb;
     if ( IsKernelStackSwappable )
     {
-      KiInsertPrcbWaitEntry((_QWORD *)BugCheckParameter1, (__int64)CurrentPrcb);
+      KiInsertPrcbWaitEntry(BugCheckParameter1, CurrentPrcb);
     }
-    if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x1000) != 0 )
+    if ( (*((_DWORD *)&BugCheckParameter1->0 + 1) & 0x1000) != 0 )
     {
-      _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 0xCu);
+      _interlockedbittestandreset((volatile signed __int32 *)&BugCheckParameter1->116 + 1, 0xCu);
     }
-    if ( (_bittest((const signed __int32 *)(BugCheckParameter1 + 116), 0x13u) & _bittest(
-                                                                                  (const signed __int32 *)(BugCheckParameter1 + 120),
-                                                                                  0xEu)) != 0
-      && !_interlockedbittestandset((volatile signed __int32 *)(BugCheckParameter1 + 120), 0x14u) )
+    if ( (_bittest((const signed __int32 *)&BugCheckParameter1->116, 0x13u) & _bittest(
+                                                                                (const signed __int32 *)&BugCheckParameter1->116
+                                                                              + 1,
+                                                                                0xEu)) != 0
+      && !_interlockedbittestandset((volatile signed __int32 *)&BugCheckParameter1->116 + 1, 0x14u) )
     {
       v7 = 1;
     }
     v16 = 0;
     if ( a3 != 2
-      || (v17 = *(unsigned int *)(BugCheckParameter1 + 952), !*(_BYTE *)(BugCheckParameter1 + 391))
-      || *(_DWORD *)(BugCheckParameter1 + 484)
-      || *(_BYTE *)(BugCheckParameter1 + 390) )
+      || (ThreadTimerDelay = BugCheckParameter1->ThreadTimerDelay, !BugCheckParameter1->WaitMode)
+      || BugCheckParameter1->WaitBlock[3].SpareLong
+      || BugCheckParameter1->WaitIrql )
     {
       v18 = v36;
     }
     else
     {
       v18 = v36;
-      if ( !*(_BYTE *)(BugCheckParameter1 + 192) )
+      if ( !BugCheckParameter1->ApcState.InProgressFlags )
       {
         v16 = 1;
-        if ( (_DWORD)v17 )
+        if ( (_DWORD)ThreadTimerDelay )
         {
-          v18 = v17 + v36;
+          v18 = ThreadTimerDelay + v36;
         }
       }
     }
-    if ( *(_BYTE *)(BugCheckParameter1 + 643) == 15 || (v29 = *(_QWORD *)(BugCheckParameter1 + 232)) == 0 )
+    if ( BugCheckParameter1->WaitReason == 15 || (Queue = BugCheckParameter1->Queue) == 0LL )
     {
-      *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
+      BugCheckParameter1->ThreadLock = 0LL;
     }
     else
     {
-      KiActivateWaiterQueueWithThreadLock(BugCheckParameter1, v29);
+      KiActivateWaiterQueueWithThreadLock((__int64)BugCheckParameter1, (ULONG_PTR)Queue);
     }
     if ( v7 )
     {
-      KiDecrementProcessStackCount(*(_QWORD *)(BugCheckParameter1 + 184));
+      KiDecrementProcessStackCount((__int64)BugCheckParameter1->ApcState.Process);
     }
-    *(_BYTE *)(BugCheckParameter1 + 565) = 0;
+    BugCheckParameter1->Preempted = 0;
     if ( !a3 )
     {
-      return KiSwapThread(BugCheckParameter1, (__int64)v15, a6);
+      return KiSwapThread((ULONG_PTR)BugCheckParameter1, v15, a6);
     }
     if ( a3 == 2 )
     {
-      v19 = v18 + SharedUserData.InterruptTimeBias + *(_QWORD *)(BugCheckParameter1 + 248);
-      *(_QWORD *)(BugCheckParameter1 + 280) = v19;
-      v19 >>= 18;
-      v34 = (unsigned __int8)v19;
-      v33 = *v13;
-      BYTE1(v33) = BYTE1(*v13) & 0xFE;
-      BYTE2(v33) = v19;
-      *v13 = v33;
+      v19.QuadPart = v18 + SharedUserData.InterruptTimeBias + BugCheckParameter1->RelativeTimerBias;
+      BugCheckParameter1->Timer.DueTime = v19;
+      v19.QuadPart >>= 18;
+      QuadPart_low = LOBYTE(v19.QuadPart);
+      LockNV = p_Timer->Header.LockNV;
+      BYTE1(LockNV) = BYTE1(p_Timer->Header.LockNV) & 0xFE;
+      BYTE2(LockNV) = v19.LowPart;
+      p_Timer->Header.LockNV = LockNV;
       if ( v16 )
       {
-        _InterlockedAdd((volatile signed __int32 *)(*(_QWORD *)(BugCheckParameter1 + 544) + 1792LL), 1u);
+        _InterlockedAdd((volatile signed __int32 *)&BugCheckParameter1->Process[3].UserCetLogging, 1u);
       }
     }
-    else if ( !(unsigned int)KiComputeDueTime((int *)(BugCheckParameter1 + 256), v18, 0, &v34) )
+    else if ( !(unsigned int)KiComputeDueTime(&BugCheckParameter1->Timer.Header.LockNV, v18, 0, &QuadPart_low) )
     {
       goto LABEL_69;
     }
-    v20 = !KiGlobalTimerResolutionRequests && !PsTimerResolutionActive(*(_QWORD *)(BugCheckParameter1 + 544));
-    *(_WORD *)(BugCheckParameter1 + 314) = v20;
-    if ( KiInsertTimerTable((__int64)v15, BugCheckParameter1 + 256, 0LL, v34, 0LL) )
+    v20 = !KiGlobalTimerResolutionRequests && !PsTimerResolutionActive((__int64)BugCheckParameter1->Process);
+    BugCheckParameter1->Timer.TimerType = v20;
+    if ( KiInsertTimerTable(v15, &BugCheckParameter1->Timer, 0LL, QuadPart_low, 0LL) )
     {
       if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
       {
-        KiTraceSetTimer(BugCheckParameter1 + 256, 0LL, 1);
+        KiTraceSetTimer(&BugCheckParameter1->Timer, 0LL, 1);
       }
       else
       {
-        _InterlockedAnd(v13, 0xFFFFFF7F);
+        _InterlockedAnd(&p_Timer->Header.Lock, 0xFFFFFF7F);
       }
-      return KiSwapThread(BugCheckParameter1, (__int64)v15, a6);
+      return KiSwapThread((ULONG_PTR)BugCheckParameter1, v15, a6);
     }
 LABEL_69:
-    KiTimerWaitTest((__int64)v15, BugCheckParameter1 + 256, 0LL);
-    return KiSwapThread(BugCheckParameter1, (__int64)v15, a6);
+    KiTimerWaitTest(v15, &BugCheckParameter1->Timer, 0LL);
+    return KiSwapThread((ULONG_PTR)BugCheckParameter1, v15, a6);
   }
-  if ( (v12 & 7) != 0 )
+  if ( (v12.Flags & 7) != 0 )
   {
     goto LABEL_43;
   }
-  if ( (v12 & 0x20) != 0 )
+  if ( (v12.Flags & 0x20) != 0 )
   {
-    *(_QWORD *)(BugCheckParameter1 + 200) = 256LL;
-    *(_QWORD *)(BugCheckParameter1 + 976) = 0LL;
+    BugCheckParameter1->WaitStatus = 256LL;
+    BugCheckParameter1->AbWaitObject = 0LL;
 LABEL_43:
     v23 = 0;
     goto LABEL_44;
   }
   v23 = 1;
-  *(_QWORD *)(BugCheckParameter1 + 200) = (-(__int64)((v12 & 0x40) != 0) & 0xFFFFFFFFFFFFFFBFuLL) + 257;
-  *(_QWORD *)(BugCheckParameter1 + 976) = 0LL;
+  BugCheckParameter1->WaitStatus = (-(__int64)((v12.Flags & 0x40) != 0) & 0xFFFFFFFFFFFFFFBFuLL) + 257;
+  BugCheckParameter1->AbWaitObject = 0LL;
 LABEL_44:
-  *(_BYTE *)(BugCheckParameter1 + 388) = 2;
-  if ( *(_BYTE *)(BugCheckParameter1 + 643) == 15 )
+  BugCheckParameter1->WaitBlockFill6[68] = 2;
+  if ( BugCheckParameter1->WaitReason == 15 )
   {
-    v32 = *(_QWORD *)(BugCheckParameter1 + 232);
+    v32 = BugCheckParameter1->Queue;
     if ( v32 )
     {
-      KiIncrementConcurrencyCount(v32, BugCheckParameter1);
+      KiIncrementConcurrencyCount((__int64)v32, (__int64)BugCheckParameter1);
     }
   }
-  *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
+  BugCheckParameter1->ThreadLock = 0LL;
   if ( a3 )
   {
-    *(_DWORD *)(BugCheckParameter1 + 116) &= ~0x200u;
+    BugCheckParameter1->MiscFlags &= ~0x200u;
   }
-  v21 = *(_QWORD *)(BugCheckParameter1 + 200);
+  WaitStatus = BugCheckParameter1->WaitStatus;
   if ( a6 )
   {
-    *a6 = *(_QWORD *)(BugCheckParameter1 + 976);
+    *a6 = BugCheckParameter1->AbWaitObject;
   }
   if ( v23 )
   {
-    v30 = *(char *)(BugCheckParameter1 + 391);
+    WaitMode = BugCheckParameter1->WaitMode;
     v31 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&BugCheckParameter1->ThreadLock, 0LL) )
     {
       do
       {
@@ -256,33 +257,33 @@ LABEL_44:
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(BugCheckParameter1 + 64) );
+      while ( BugCheckParameter1->ThreadLock );
     }
-    if ( v21 == 257 )
+    if ( WaitStatus == 257 )
     {
-      if ( (*(_DWORD *)(BugCheckParameter1 + 116) & 0x10) != 0 )
+      if ( (BugCheckParameter1->MiscFlags & 0x10) != 0 )
       {
-        if ( *(_BYTE *)(v30 + BugCheckParameter1 + 114) )
+        if ( BugCheckParameter1->Alerted[WaitMode] )
         {
-          *(_BYTE *)(v30 + BugCheckParameter1 + 114) = 0;
+          BugCheckParameter1->Alerted[WaitMode] = 0;
         }
-        else if ( (_BYTE)v30 )
+        else if ( (_BYTE)WaitMode )
         {
-          *(_BYTE *)(BugCheckParameter1 + 114) = 0;
+          BugCheckParameter1->Alerted[0] = 0;
         }
       }
       else
       {
-        _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 4u);
+        _interlockedbittestandreset((volatile signed __int32 *)&BugCheckParameter1->116 + 1, 4u);
       }
     }
-    else if ( *(_QWORD *)(BugCheckParameter1 + 168) != BugCheckParameter1 + 168 )
+    else if ( (unsigned __int8 *)BugCheckParameter1->ApcState.ApcListHead[1].Flink != &BugCheckParameter1->ApcStateFill[16] )
     {
-      *(_BYTE *)(BugCheckParameter1 + 194) |= 2u;
+      BugCheckParameter1->ApcState.UserApcPendingAll |= 2u;
     }
-    *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
+    BugCheckParameter1->ThreadLock = 0LL;
   }
-  v24 = &v8[6 * *(unsigned __int8 *)(BugCheckParameter1 + 587)];
+  v24 = &v8[6 * BugCheckParameter1->WaitBlockCount];
   do
   {
     if ( *((_BYTE *)v8 + 17) < 5u )
@@ -291,14 +292,14 @@ LABEL_44:
       KiAcquireKobjectLockSafe(v26);
       if ( *((_BYTE *)v8 + 17) == 4 )
       {
-        v27 = (__int64 *)*v8;
+        v27 = *v8;
         v28 = (__int64 **)v8[1];
         if ( *(__int64 **)(*v8 + 8) != v8 || *v28 != v8 )
         {
           __fastfail(3u);
         }
-        *v28 = v27;
-        v27[1] = (__int64)v28;
+        *v28 = (__int64 *)v27;
+        *(_QWORD *)(v27 + 8) = v28;
       }
       _InterlockedAnd(v26, 0xFFFFFF7F);
     }
@@ -308,8 +309,8 @@ LABEL_44:
   v25 = CurrentPrcb;
   if ( CurrentPrcb->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(CurrentPrcb, 1LL, 0LL);
+    KiProcessThreadWaitList(CurrentPrcb, 1, 0, 0);
   }
-  KiExitThreadWait(v25, BugCheckParameter1, a5);
-  return v21;
+  KiExitThreadWait(v25, (__int64)BugCheckParameter1, a5);
+  return WaitStatus;
 }

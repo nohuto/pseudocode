@@ -25,7 +25,7 @@ __int64 __fastcall MiUnlockDataCopyPages(__int64 *a1)
   unsigned __int64 v12; // rdx
   __int64 v13; // rax
   _QWORD *v14; // rax
-  unsigned int v15; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+50h] [rbp+8h] BYREF
 
   v1 = a1[3];
   if ( v1 )
@@ -35,7 +35,7 @@ __int64 __fastcall MiUnlockDataCopyPages(__int64 *a1)
   v3 = a1[4];
   if ( v3 )
   {
-    v15 = 0;
+    v15.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
     {
       do

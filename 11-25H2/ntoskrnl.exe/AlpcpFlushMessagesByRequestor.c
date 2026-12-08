@@ -21,8 +21,8 @@ __int64 __fastcall AlpcpFlushMessagesByRequestor(__int64 a1, unsigned __int64 *a
   ULONG_PTR i; // rdi
   int v12; // esi
   int v13; // esi
-  volatile signed __int64 *v14; // rdi
-  volatile signed __int64 *v16; // r14
+  unsigned __int64 *v14; // rdi
+  unsigned __int64 *v16; // r14
   unsigned __int64 *v17; // r14
   __int64 *v18; // rax
   __int64 *v19; // rdi
@@ -57,19 +57,19 @@ LABEL_8:
       AlpcpReferenceBlob(i);
       if ( a4 == 1 || a4 == 2 )
       {
-        v16 = (volatile signed __int64 *)(a2 + 17);
+        v16 = a2 + 17;
       }
       else if ( a4 == 3 )
       {
-        v16 = (volatile signed __int64 *)(a2 + 22);
+        v16 = a2 + 22;
       }
       else
       {
-        v16 = (volatile signed __int64 *)(a2 + 25);
+        v16 = a2 + 25;
       }
-      if ( (_InterlockedExchangeAdd64(v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock(v16);
+        ExfTryToWakePushLock((volatile signed __int64 *)v16);
       }
       KeAbPostRelease((ULONG_PTR)v16);
       AlpcpLockForCachedReferenceBlob(i);
@@ -112,20 +112,20 @@ LABEL_8:
   {
     if ( v13 == 1 )
     {
-      v14 = (volatile signed __int64 *)(a2 + 22);
+      v14 = a2 + 22;
     }
     else
     {
-      v14 = (volatile signed __int64 *)(a2 + 25);
+      v14 = a2 + 25;
     }
   }
   else
   {
-    v14 = (volatile signed __int64 *)(a2 + 17);
+    v14 = a2 + 17;
   }
-  if ( (_InterlockedExchangeAdd64(v14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock(v14);
+    ExfTryToWakePushLock((volatile signed __int64 *)v14);
   }
   return KeAbPostRelease((ULONG_PTR)v14);
 }

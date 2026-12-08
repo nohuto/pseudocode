@@ -27,7 +27,7 @@ void __fastcall FsRtlNotifyCompleteIrp(PIRP Irp, __int64 a2, unsigned int a3, NT
   struct _IRP *v15; // rcx
 
   v6 = a3;
-  if ( FsRtlNotifySetCancelRoutine((__int64)Irp, a2) || !a5 )
+  if ( FsRtlNotifySetCancelRoutine(Irp, a2) || !a5 )
   {
     if ( a4 )
     {

@@ -39,7 +39,7 @@ __int64 MiCreateDecayPfn()
   signed __int64 v20; // rax
   signed __int64 v21; // rcx
   __int64 retaddr; // [rsp+48h] [rbp+0h]
-  unsigned int v23; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+50h] [rbp+8h] BYREF
 
   do
   {
@@ -52,7 +52,7 @@ __int64 MiCreateDecayPfn()
     else
     {
       v2 = 0LL;
-      v23 = 0;
+      v23.Value = 0;
       v3 = (qword_140E34BA0 & 4) != 0 ? 0x20 : 0;
       if ( !dword_140E34B98 )
       {
@@ -115,7 +115,7 @@ __int64 MiCreateDecayPfn()
       {
         v12 = -1LL;
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         dword_140E34B90 = 0;
       }
@@ -167,7 +167,7 @@ __int64 MiCreateDecayPfn()
     }
     while ( v21 != v20 );
   }
-  v23 = 0;
+  v23.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 24), 0x3FuLL) )
   {
     do
@@ -182,7 +182,7 @@ __int64 MiCreateDecayPfn()
   {
     *(_DWORD *)(v1 + 32) = *(_DWORD *)(v1 + 32) & 0xF8FFFFFF | 0x5000000;
   }
-  MiInsertPageInList(v1, 4LL);
+  MiInsertPageInList(v1, 4u);
   _InterlockedAnd64((volatile signed __int64 *)(v1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   return v1;
 }

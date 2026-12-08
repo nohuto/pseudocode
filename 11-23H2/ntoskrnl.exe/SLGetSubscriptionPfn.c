@@ -99,7 +99,7 @@ __int64 __fastcall SLGetSubscriptionPfn(__int64 a1, PVOID *a2)
     }
     if ( (_InterlockedExchangeAdd64(v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 46840));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 46840));
     }
   }
   KeAbPostRelease((ULONG_PTR)v7);

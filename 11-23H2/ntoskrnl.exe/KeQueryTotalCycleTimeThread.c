@@ -207,7 +207,7 @@ LABEL_41:
       v19[5] |= v20;
     }
     KiIpiSendPacket(0, (unsigned __int16 *)v32, (__int64)xHalTimerWatchdogStop, 0LL, 0LL, 0LL);
-    KiIpiStallOnPacketTargetsPrcb(v21, (__int64)KeGetCurrentPrcb());
+    KiIpiStallOnPacketTargetsPrcb(v21, KeGetCurrentPrcb());
     *v31 = __rdtsc();
     CycleTime = Thread->CycleTime;
   }

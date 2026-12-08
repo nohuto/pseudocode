@@ -28,11 +28,11 @@ __int64 __fastcall detail::vector_facade<enum IRenderTarget::Type,detail::buffer
   unsigned __int64 v9; // r14
   LPVOID v10; // rsi
   __int64 v11; // rbx
-  _QWORD *v12; // rdi
+  detail::liberal_expansion_policy *v12; // rdi
   __int64 v13; // rdx
   void *v14; // rax
-  _QWORD *v15; // rcx
-  _QWORD *v16; // rcx
+  detail::liberal_expansion_policy *v15; // rcx
+  detail::liberal_expansion_policy *v16; // rcx
   __int64 v17; // rsi
   _DWORD *v18; // rbx
   __int64 v19; // rdi
@@ -65,21 +65,21 @@ __int64 __fastcall detail::vector_facade<enum IRenderTarget::Type,detail::buffer
     v10 = operator new[](saturated_mul(v9, 4uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v30, (__int64)v10, v7);
     v11 = *((_QWORD *)a1 + 1);
-    v12 = *(_QWORD **)a1;
+    v12 = *(detail::liberal_expansion_policy **)a1;
     v13 = (v11 - *(_QWORD *)a1) >> 2;
     v28 = v30;
     v29 = v31;
     v14 = (void *)std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(&v28, v13);
     std::_Uninitialized_copy_unchecked<CMegaRectBatchCommand * * *,CMegaRectBatchCommand * * *>(v12, v11, v14);
-    v15 = *(_QWORD **)a1;
+    v15 = *(detail::liberal_expansion_policy **)a1;
     *(_QWORD *)a1 = v10;
     v32 = 0LL;
-    if ( v15 == (_QWORD *)((char *)a1 + 24) )
+    if ( v15 == (detail::liberal_expansion_policy *)((char *)a1 + 24) )
     {
       v15 = 0LL;
     }
     operator delete(v15);
-    v16 = *(_QWORD **)a1;
+    v16 = *(detail::liberal_expansion_policy **)a1;
     *((_QWORD *)a1 + 1) = *(_QWORD *)a1 + 4 * v7;
     *((_QWORD *)a1 + 2) = (char *)v16 + 4 * v9;
     std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v32);

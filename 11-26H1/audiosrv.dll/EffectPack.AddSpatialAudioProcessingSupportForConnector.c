@@ -139,7 +139,7 @@ __int64 __fastcall EffectPack::AddSpatialAudioProcessingSupportForConnector(Effe
         v36 = 1472LL;
       }
       v37 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                        (unsigned __int64 *)((char *)this + v36),
+                                        (_RTL_CRITICAL_SECTION *)((char *)this + v36),
                                         v2);
       v82 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
       ChainDescriptorForMode = SystemEffectDescriptor::GetChainDescriptorForMode((__int64)v37, (__m128i *)&v82, 1);
@@ -179,7 +179,9 @@ __int64 __fastcall EffectPack::AddSpatialAudioProcessingSupportForConnector(Effe
       }
       return 0LL;
     }
-    v84 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 182, v2);
+    v84 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
+                                      (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
+                                      v2);
     if ( (_DWORD)v2 != 1 )
     {
       v50 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v6, v2, v48, v49);
@@ -242,7 +244,7 @@ __int64 __fastcall EffectPack::AddSpatialAudioProcessingSupportForConnector(Effe
           if ( !(unsigned int)EffectPack::IsAPOModeSupported(this, 1LL, v88, 0LL) )
           {
             v72 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                              (unsigned __int64 *)this + 182,
+                                              (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                               v2);
             v87 = 0LL;
             v88[0] = (__m128i)GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
@@ -281,7 +283,7 @@ LABEL_59:
         v81[0] = 0;
         pv = 0LL;
         v75 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                          (unsigned __int64 *)this + 184,
+                                          (_RTL_CRITICAL_SECTION *)((char *)this + 1472),
                                           0LL);
         DefaultEffectChainClsids = SystemEffectDescriptor::GetDefaultEffectChainClsids(
                                      v75,
@@ -304,7 +306,7 @@ LABEL_60:
         }
         ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((void **)v88);
         v77 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                          (unsigned __int64 *)this + 184,
+                                          (_RTL_CRITICAL_SECTION *)((char *)this + 1472),
                                           0LL);
         v78 = pv;
         v79 = SystemEffectDescriptor::SetDefaultEffectChain(
@@ -398,7 +400,9 @@ LABEL_5:
       goto LABEL_4;
     }
   }
-  v32 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 182, v4);
+  v32 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
+                                    (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
+                                    v4);
   v81[0] = 0;
   v82 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
   SystemEffectClsidsForMode = SystemEffectDescriptor::GetSystemEffectClsidsForMode(

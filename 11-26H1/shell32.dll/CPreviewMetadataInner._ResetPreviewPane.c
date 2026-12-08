@@ -12,7 +12,7 @@ void __fastcall CPreviewMetadataInner::_ResetPreviewPane(CPreviewMetadataInner *
 {
   __int64 v2; // rdx
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 30);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 30);
   *((_QWORD *)this + 31) = 0LL;
   *((_QWORD *)this + 32) = 0LL;
   CPreviewMetadataInner::_StopTimedClearPane(this);

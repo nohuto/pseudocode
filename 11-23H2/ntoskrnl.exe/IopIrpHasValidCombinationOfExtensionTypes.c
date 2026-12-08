@@ -10,18 +10,18 @@
  *     <none>
  */
 
-bool __fastcall IopIrpHasValidCombinationOfExtensionTypes(__int64 a1, int a2)
+bool __fastcall IopIrpHasValidCombinationOfExtensionTypes(PIRP a1, int a2)
 {
   __int64 v3; // r8
   int v4; // edx
   __int16 v5; // ax
   __int16 v7; // cx
 
-  if ( *(char *)(a1 + 71) < 0 )
+  if ( (a1->AllocationFlags & 0x80u) != 0 )
   {
     return 1;
   }
-  v3 = *(_QWORD *)(a1 + 200);
+  v3 = *((_QWORD *)&a1->Tail.CompletionKey + 10);
   if ( !v3 )
   {
     return 1;

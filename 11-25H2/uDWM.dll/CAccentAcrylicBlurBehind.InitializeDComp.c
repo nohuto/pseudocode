@@ -39,51 +39,51 @@ __int64 __fastcall CAccentAcrylicBlurBehind::InitializeDComp(CAccentAcrylicBlurB
   __int64 (__fastcall *v17)(__int64, _QWORD, HANDLE *); // rbx
   int v18; // eax
   int v19; // eax
-  __int64 v20; // rbx
-  __int64 (__fastcall *v21)(__int64, char *); // rdi
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v21)(PVOID, char *); // rdi
   int v22; // eax
   int v23; // eax
   __int64 (__fastcall ***v24)(_QWORD, GUID *, __int64 *); // rdi
   __int64 (__fastcall *v25)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), char *); // rbx
   int v26; // eax
-  __int64 v27; // rbx
-  __int64 (__fastcall *v28)(__int64, __int64 *); // rdi
+  PVOID v27; // rbx
+  __int64 (__fastcall *v28)(PVOID, RTL_SRWLOCK *); // rdi
   int v29; // eax
   int v30; // eax
   int v31; // eax
   int v32; // eax
   int v33; // eax
-  __int64 v34; // rcx
-  __int64 v35; // rcx
-  __int64 v36; // rcx
-  __int64 v37; // rcx
-  __int64 v39; // rcx
-  __int64 v40; // rcx
-  __int64 v41; // rcx
-  __int64 v42; // rcx
+  PVOID v34; // rcx
+  PVOID v35; // rcx
+  PVOID v36; // rcx
+  PVOID v37; // rcx
+  PVOID v39; // rcx
+  PVOID v40; // rcx
+  PVOID v41; // rcx
+  PVOID v42; // rcx
   HANDLE v43; // rcx
   bool v44; // cc
-  __int64 v45; // rcx
-  __int64 v46; // rcx
-  __int64 v47; // rcx
-  __int64 v48; // rcx
-  __int64 v49; // rcx
-  __int64 v50; // rcx
-  __int64 v51; // rcx
-  __int64 v52; // rcx
-  __int64 v53; // rcx
-  __int64 v54; // rcx
-  __int64 v55; // rcx
-  __int64 v56; // rcx
-  __int64 v57; // rcx
+  PVOID v45; // rcx
+  PVOID v46; // rcx
+  PVOID v47; // rcx
+  PVOID v48; // rcx
+  PVOID v49; // rcx
+  PVOID v50; // rcx
+  PVOID v51; // rcx
+  PVOID v52; // rcx
+  PVOID v53; // rcx
+  PVOID v54; // rcx
+  PVOID v55; // rcx
+  PVOID v56; // rcx
+  PVOID v57; // rcx
   __int64 v58; // rdx
   __int64 v59; // rdx
   HANDLE hObject[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+40h]
-  __int64 v62; // [rsp+80h] [rbp+48h] BYREF
-  __int64 v63; // [rsp+88h] [rbp+50h] BYREF
-  __int64 v64; // [rsp+90h] [rbp+58h] BYREF
-  __int64 v65; // [rsp+98h] [rbp+60h] BYREF
+  RTL_SRWLOCK v62; // [rsp+80h] [rbp+48h] BYREF
+  RTL_SRWLOCK v63; // [rsp+88h] [rbp+50h] BYREF
+  RTL_SRWLOCK v64; // [rsp+90h] [rbp+58h] BYREF
+  RTL_SRWLOCK v65; // [rsp+98h] [rbp+60h] BYREF
 
   hObject[0] = 0LL;
   v2 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6);
@@ -173,10 +173,10 @@ LABEL_99:
       wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(hObject);
       return v15;
     }
-    v62 = 0LL;
+    v62.Ptr = 0LL;
     v19 = Microsoft::WRL::ComPtr<IDCompositionDesktopDevicePartner>::As<Windows::UI::Composition::ICompositor>(
             (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v4,
-            &v62);
+            (__int64 *)&v62);
     v15 = v19;
     if ( v19 < 0 )
     {
@@ -189,17 +189,17 @@ LABEL_98:
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v62);
       goto LABEL_99;
     }
-    v20 = v62;
-    v21 = *(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v62 + 176LL);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 37);
-    v22 = v21(v20, (char *)this + 296);
+    Ptr = v62.Ptr;
+    v21 = *(__int64 (__fastcall **)(PVOID, char *))(*(_QWORD *)v62.Ptr + 176LL);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 37);
+    v22 = v21(Ptr, (char *)this + 296);
     v15 = v22;
     if ( v22 >= 0 )
     {
-      v63 = 0LL;
+      v63.Ptr = 0LL;
       v23 = Microsoft::WRL::ComPtr<Windows::UI::Composition::ISpriteVisual>::As<Windows::UI::Composition::IVisual>(
               (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 37,
-              &v63);
+              (__int64 *)&v63);
       v15 = v23;
       if ( v23 < 0 )
       {
@@ -209,7 +209,7 @@ LABEL_98:
       {
         v24 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v4;
         v25 = *(__int64 (__fastcall **)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), char *))(*(_QWORD *)*v4 + 48LL);
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 34);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 34);
         v23 = v25(v24, (char *)this + 272);
         v15 = v23;
         if ( v23 < 0 )
@@ -222,10 +222,10 @@ LABEL_98:
           v15 = v23;
           if ( v23 >= 0 )
           {
-            v65 = 0LL;
+            v65.Ptr = 0LL;
             v26 = Microsoft::WRL::ComPtr<IDCompositionVisual2>::As<IDCompositionVisualPartnerWinRTInterop>(
                     (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 34,
-                    &v65);
+                    (__int64 *)&v65);
             v15 = v26;
             if ( v26 < 0 )
             {
@@ -238,9 +238,9 @@ LABEL_96:
               Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v65);
               goto LABEL_97;
             }
-            v64 = 0LL;
-            v27 = v65;
-            v28 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v65 + 360LL);
+            v64.Ptr = 0LL;
+            v27 = v65.Ptr;
+            v28 = *(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)v65.Ptr + 360LL);
             Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v64);
             v29 = v28(v27, &v64);
             v15 = v29;
@@ -256,7 +256,7 @@ LABEL_95:
               Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v64);
               goto LABEL_96;
             }
-            v30 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v64 + 72LL))(v64, v63);
+            v30 = (*(__int64 (__fastcall **)(PVOID, PVOID))(*(_QWORD *)v64.Ptr + 72LL))(v64.Ptr, v63.Ptr);
             v15 = v30;
             if ( v30 < 0 )
             {
@@ -265,29 +265,29 @@ LABEL_95:
                 1217LL,
                 (__int64)"clientcore\\windows\\dwm\\udwm\\accent.cpp",
                 (const char *)(unsigned int)v30);
-              v49 = v64;
-              if ( v64 )
+              v49 = v64.Ptr;
+              if ( v64.Ptr )
               {
-                v64 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v49 + 16LL))(v49);
+                v64.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v49 + 16LL))(v49);
               }
-              v50 = v65;
-              if ( v65 )
+              v50 = v65.Ptr;
+              if ( v65.Ptr )
               {
-                v65 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v50 + 16LL))(v50);
+                v65.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v50 + 16LL))(v50);
               }
-              v51 = v63;
-              if ( v63 )
+              v51 = v63.Ptr;
+              if ( v63.Ptr )
               {
-                v63 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v51 + 16LL))(v51);
+                v63.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v51 + 16LL))(v51);
               }
-              v52 = v62;
-              if ( v62 )
+              v52 = v62.Ptr;
+              if ( v62.Ptr )
               {
-                v62 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v52 + 16LL))(v52);
+                v62.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v52 + 16LL))(v52);
               }
             }
             else
@@ -309,29 +309,29 @@ LABEL_95:
                       1228LL,
                       (__int64)"clientcore\\windows\\dwm\\udwm\\accent.cpp",
                       (const char *)(unsigned int)v32);
-                    v39 = v64;
-                    if ( v64 )
+                    v39 = v64.Ptr;
+                    if ( v64.Ptr )
                     {
-                      v64 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v39 + 16LL))(v39);
+                      v64.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v39 + 16LL))(v39);
                     }
-                    v40 = v65;
-                    if ( v65 )
+                    v40 = v65.Ptr;
+                    if ( v65.Ptr )
                     {
-                      v65 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v40 + 16LL))(v40);
+                      v65.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v40 + 16LL))(v40);
                     }
-                    v41 = v63;
-                    if ( v63 )
+                    v41 = v63.Ptr;
+                    if ( v63.Ptr )
                     {
-                      v63 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v41 + 16LL))(v41);
+                      v63.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v41 + 16LL))(v41);
                     }
-                    v42 = v62;
-                    if ( v62 )
+                    v42 = v62.Ptr;
+                    if ( v62.Ptr )
                     {
-                      v62 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v42 + 16LL))(v42);
+                      v62.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v42 + 16LL))(v42);
                     }
                   }
                   else
@@ -340,29 +340,29 @@ LABEL_95:
                     v15 = v33;
                     if ( v33 >= 0 )
                     {
-                      v34 = v64;
-                      if ( v64 )
+                      v34 = v64.Ptr;
+                      if ( v64.Ptr )
                       {
-                        v64 = 0LL;
-                        (*(void (__fastcall **)(__int64))(*(_QWORD *)v34 + 16LL))(v34);
+                        v64.Ptr = 0LL;
+                        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v34 + 16LL))(v34);
                       }
-                      v35 = v65;
-                      if ( v65 )
+                      v35 = v65.Ptr;
+                      if ( v65.Ptr )
                       {
-                        v65 = 0LL;
-                        (*(void (__fastcall **)(__int64))(*(_QWORD *)v35 + 16LL))(v35);
+                        v65.Ptr = 0LL;
+                        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v35 + 16LL))(v35);
                       }
-                      v36 = v63;
-                      if ( v63 )
+                      v36 = v63.Ptr;
+                      if ( v63.Ptr )
                       {
-                        v63 = 0LL;
-                        (*(void (__fastcall **)(__int64))(*(_QWORD *)v36 + 16LL))(v36);
+                        v63.Ptr = 0LL;
+                        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v36 + 16LL))(v36);
                       }
-                      v37 = v62;
-                      if ( v62 )
+                      v37 = v62.Ptr;
+                      if ( v62.Ptr )
                       {
-                        v62 = 0LL;
-                        (*(void (__fastcall **)(__int64))(*(_QWORD *)v37 + 16LL))(v37);
+                        v62.Ptr = 0LL;
+                        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v37 + 16LL))(v37);
                       }
                       goto LABEL_36;
                     }
@@ -371,29 +371,29 @@ LABEL_95:
                       1231LL,
                       (__int64)"clientcore\\windows\\dwm\\udwm\\accent.cpp",
                       (const char *)(unsigned int)v33);
-                    v45 = v64;
-                    if ( v64 )
+                    v45 = v64.Ptr;
+                    if ( v64.Ptr )
                     {
-                      v64 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v45 + 16LL))(v45);
+                      v64.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v45 + 16LL))(v45);
                     }
-                    v46 = v65;
-                    if ( v65 )
+                    v46 = v65.Ptr;
+                    if ( v65.Ptr )
                     {
-                      v65 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 16LL))(v46);
+                      v65.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v46 + 16LL))(v46);
                     }
-                    v47 = v63;
-                    if ( v63 )
+                    v47 = v63.Ptr;
+                    if ( v63.Ptr )
                     {
-                      v63 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v47 + 16LL))(v47);
+                      v63.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v47 + 16LL))(v47);
                     }
-                    v48 = v62;
-                    if ( v62 )
+                    v48 = v62.Ptr;
+                    if ( v62.Ptr )
                     {
-                      v62 = 0LL;
-                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v48 + 16LL))(v48);
+                      v62.Ptr = 0LL;
+                      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v48 + 16LL))(v48);
                     }
                   }
                   goto LABEL_47;
@@ -406,29 +406,29 @@ LABEL_95:
                 1220LL,
                 (__int64)"clientcore\\windows\\dwm\\udwm\\accent.cpp",
                 (const char *)(unsigned int)v31);
-              v53 = v64;
-              if ( v64 )
+              v53 = v64.Ptr;
+              if ( v64.Ptr )
               {
-                v64 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v53 + 16LL))(v53);
+                v64.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v53 + 16LL))(v53);
               }
-              v54 = v65;
-              if ( v65 )
+              v54 = v65.Ptr;
+              if ( v65.Ptr )
               {
-                v65 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v54 + 16LL))(v54);
+                v65.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v54 + 16LL))(v54);
               }
-              v55 = v63;
-              if ( v63 )
+              v55 = v63.Ptr;
+              if ( v63.Ptr )
               {
-                v63 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v55 + 16LL))(v55);
+                v63.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v55 + 16LL))(v55);
               }
-              v56 = v62;
-              if ( v62 )
+              v56 = v62.Ptr;
+              if ( v62.Ptr )
               {
-                v62 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v56 + 16LL))(v56);
+                v62.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v56 + 16LL))(v56);
               }
             }
 LABEL_47:
@@ -453,11 +453,11 @@ LABEL_97:
       1203LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\accent.cpp",
       (const char *)(unsigned int)v22);
-    v57 = v62;
-    if ( v62 )
+    v57 = v62.Ptr;
+    if ( v62.Ptr )
     {
-      v62 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v57 + 16LL))(v57);
+      v62.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v57 + 16LL))(v57);
     }
     goto LABEL_47;
   }

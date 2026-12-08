@@ -11,12 +11,12 @@ __int64 *__fastcall Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>::operator=(__int
 {
   __int64 v2; // rdi
   __int64 v4; // rcx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v6; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *a2;
   if ( *a1 != *a2 )
   {
-    v6 = *a2;
+    v6.Ptr = *a2;
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v6);
     v4 = *a1;
     *a1 = v2;

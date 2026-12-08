@@ -11,7 +11,7 @@ __int64 __fastcall KiGetSavedIptState(unsigned int a1, char **a2, _DWORD *a3)
 {
   __int64 result; // rax
   int v6; // eax
-  _QWORD *v7; // [rsp+38h] [rbp+10h] BYREF
+  PXSAVE_AREA_HEADER v7; // [rsp+38h] [rbp+10h] BYREF
 
   v7 = 0LL;
   if ( !a2 || !a3 )
@@ -28,7 +28,7 @@ __int64 __fastcall KiGetSavedIptState(unsigned int a1, char **a2, _DWORD *a3)
     else if ( (_DWORD)KiIptMsrMask )
     {
       v6 = KiIptSaveAreaLength;
-      *a2 = (char *)v7 + SharedUserData.XState.AllFeatureSize - (unsigned __int64)SharedUserData.XState.Size + 64;
+      *a2 = (char *)&v7[1] + SharedUserData.XState.AllFeatureSize - (unsigned __int64)SharedUserData.XState.Size;
       *a3 = v6;
     }
     else

@@ -21,13 +21,9 @@ __int64 __fastcall CAutoPlayParams::_ShowCorruptVolumeTaskDialog(const wchar_t *
   TASKDIALOGCONFIG pTaskConfig; // [rsp+30h] [rbp-D0h] BYREF
   char v11[528]; // [rsp+D0h] [rbp-30h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xBu,
-      (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids,
-      this[3]);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids, this[3]);
   }
   DisplayName = CMountPoint::GetDisplayName(a2, v11, 0x104u);
   if ( DisplayName >= 0 )
@@ -47,13 +43,10 @@ __int64 __fastcall CAutoPlayParams::_ShowCorruptVolumeTaskDialog(const wchar_t *
       pTaskConfig.pszWindowTitle = (PCWSTR)17536;
       pTaskConfig.hMainIcon = (HICON)8;
       pTaskConfig.pszContent = (PCWSTR)17538;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xCu,
-          (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids,
-          this[3]);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids, this[3]);
       }
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID56287097>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID56287097>::GetImpl'::`2'::impl) )
       {

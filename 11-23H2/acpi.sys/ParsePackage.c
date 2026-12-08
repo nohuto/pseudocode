@@ -21,7 +21,7 @@ __int64 __fastcall ParsePackage(__int64 a1, _DWORD *a2, void *a3)
   _DWORD *v4; // rbx
   const void **v6; // r14
   unsigned int *v7; // r12
-  _QWORD *v8; // r15
+  unsigned int **v8; // r15
   __int64 v9; // rbp
   __int64 v10; // rbp
   _QWORD *v11; // rcx
@@ -58,16 +58,16 @@ LABEL_26:
 LABEL_8:
       v6 = (const void **)(a1 + 120);
       v7 = v4 + 10;
-      v8 = v4 + 8;
+      v8 = (unsigned int **)(v4 + 8);
       while ( 1 )
       {
         if ( (unsigned __int64)*v6 >= *((_QWORD *)v4 + 6) )
         {
           goto LABEL_21;
         }
-        a2 = (_DWORD *)*v8;
+        a2 = *v8;
         v9 = (int)*v7;
-        if ( (unsigned int)v9 >= *(_DWORD *)*v8 )
+        if ( (unsigned int)v9 >= **v8 )
         {
           goto LABEL_20;
         }
@@ -75,7 +75,7 @@ LABEL_8:
         if ( (gDebugger & 0xD0) != 0 && (int)v9 > 0 )
         {
           ConPrintf(",");
-          a2 = (_DWORD *)*v8;
+          a2 = *v8;
         }
         if ( (unsigned __int8)(*(_BYTE *)*v6 - 17) <= 2u )
         {
@@ -101,10 +101,10 @@ LABEL_20:
             PrintIndent(a1);
           }
           v10 = 5 * v9;
-          v3 = ParseIntObj(a1, (const void **)(a1 + 120), *v8 + 8LL + 8 * v10, 1);
+          v3 = ParseIntObj(a1, (const void **)(a1 + 120), (__int64)&(*v8)[2 * v10 + 2], 1);
           if ( v3 == -1072431103
-            && (v3 = ParseString(a1, (const char **)(a1 + 120), *v8 + 8LL + 8 * v10, 1), v3 == -1072431103)
-            && (v3 = ParseObjName(a1, (const char **)(a1 + 120), *v8 + 8LL + 8 * v10, 1), v3 == -1072431103) )
+            && (v3 = ParseString(a1, (const char **)(a1 + 120), (__int64)&(*v8)[2 * v10 + 2], 1), v3 == -1072431103)
+            && (v3 = ParseObjName(a1, (const char **)(a1 + 120), (__int64)&(*v8)[2 * v10 + 2], 1), v3 == -1072431103) )
           {
             LogError(-1072431103);
             AcpiDiagTraceAmlError(a1, -1072431103);
@@ -114,7 +114,7 @@ LABEL_21:
             {
               return v3;
             }
-            if ( v3 || (unsigned __int64)*v6 >= *((_QWORD *)v4 + 6) || *v7 >= *(_DWORD *)*v8 )
+            if ( v3 || (unsigned __int64)*v6 >= *((_QWORD *)v4 + 6) || *v7 >= **v8 )
             {
               ++v4[4];
               goto LABEL_26;

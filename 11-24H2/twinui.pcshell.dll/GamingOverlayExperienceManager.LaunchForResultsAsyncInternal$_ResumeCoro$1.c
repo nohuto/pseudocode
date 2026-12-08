@@ -81,7 +81,7 @@ void __fastcall GamingOverlayExperienceManager::LaunchForResultsAsyncInternal__R
         __int64 a2,
         __int64 a3)
 {
-  HINSTANCE__ *v4; // rdx
+  IMAGE_DOS_HEADER *v4; // rdx
   const unsigned __int16 *v5; // rbx
   __int64 *v6; // rbx
   int v7; // eax

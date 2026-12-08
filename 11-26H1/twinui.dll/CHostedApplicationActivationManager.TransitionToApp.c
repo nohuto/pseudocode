@@ -14,7 +14,7 @@ __int64 __fastcall CHostedApplicationActivationManager::TransitionToApp(CHostedA
   __int64 v2; // rdi
   void (__fastcall *v3)(__int64, _QWORD, _QWORD); // rbx
   _QWORD *v4; // rax
-  _QWORD v6[3]; // [rsp+20h] [rbp-18h] BYREF
+  tagTRACKMOUSEEVENT v6; // [rsp+20h] [rbp-18h] BYREF
 
   if ( !*((_BYTE *)this + 90) )
   {
@@ -23,9 +23,9 @@ __int64 __fastcall CHostedApplicationActivationManager::TransitionToApp(CHostedA
     v3 = *(void (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v2 + 64LL);
     v4 = wil::locked_struct<EnterpriseChromeServiceProvider::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
            (__int64)this + 224,
-           v6);
+           &v6);
     v3(v2, *((unsigned int *)this + 34), *(_QWORD *)*v4);
-    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v6);
+    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v6);
     SetEvent(*((HANDLE *)this + 22));
   }
   return 0LL;

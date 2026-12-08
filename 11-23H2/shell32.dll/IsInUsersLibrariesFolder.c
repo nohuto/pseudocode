@@ -10,7 +10,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-_BOOL8 __fastcall IsInUsersLibrariesFolder(__int64 a1)
+_BOOL8 __fastcall IsInUsersLibrariesFolder(struct IShellItem *a1)
 {
   BOOL v2; // ebx
   struct IShellItem *v4; // [rsp+30h] [rbp-28h] BYREF
@@ -24,7 +24,7 @@ _BOOL8 __fastcall IsInUsersLibrariesFolder(__int64 a1)
          &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
          (void **)&ppv) >= 0 )
   {
-    if ( (*(int (__fastcall **)(__int64, struct IShellItem **))(*(_QWORD *)a1 + 32LL))(a1, &v4) >= 0 )
+    if ( ((int (__fastcall *)(struct IShellItem *, struct IShellItem **))a1->lpVtbl->GetParent)(a1, &v4) >= 0 )
     {
       v2 = AreItemsEqualByPath(v4, ppv);
       ((void (__fastcall *)(struct IShellItem *))v4->lpVtbl->Release)(v4);

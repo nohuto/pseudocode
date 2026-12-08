@@ -8,5 +8,5 @@
 
 __int64 __fastcall DxgkCreateSynchronizationObject(ULONG64 a1)
 {
-  return DxgkCreateSynchronizationObjectImpl(a1, 1u, 1LL, 0LL, 0LL);
+  return DxgkCreateSynchronizationObjectImpl((struct _D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *)a1, 1u, 1LL, 0LL, 0LL);
 }

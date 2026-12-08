@@ -22,7 +22,7 @@ __int64 __fastcall CSyncStatusProviderInfo::RuntimeClassInitialize(
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v12; // [rsp+40h] [rbp-48h] BYREF
-  _QWORD v13[8]; // [rsp+48h] [rbp-40h] BYREF
+  struct _GUID v13[4]; // [rsp+48h] [rbp-40h] BYREF
 
   *(struct _GUID *)((char *)this + 56) = *a2;
   v7 = CSyncStatusProviderInfo::SetProvider(this, a4);
@@ -37,7 +37,7 @@ __int64 __fastcall CSyncStatusProviderInfo::RuntimeClassInitialize(
                              v13),
           Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v8),
           v7 = SHCreateFilterFromFullText(
-                 (__int64)&PKEY_FullText,
+                 &PKEY_FullText,
                  (const struct _GUID *)((char *)this + 1112),
                  (const unsigned __int16 *)this + 556,
                  &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,

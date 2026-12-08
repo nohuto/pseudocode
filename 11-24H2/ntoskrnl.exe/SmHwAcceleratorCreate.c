@@ -37,14 +37,14 @@ __int64 SmHwAcceleratorCreate(__int64 a1, __int64 *a2, int a3, ...)
   _DWORD v27[39]; // [rsp+74h] [rbp-4Dh] BYREF
   __int64 v28; // [rsp+128h] [rbp+67h]
   SIZE_T NumberOfBytes; // [rsp+138h] [rbp+77h] BYREF
-  va_list NumberOfBytesa; // [rsp+138h] [rbp+77h]
-  _QWORD *v31; // [rsp+140h] [rbp+7Fh]
+  _QWORD *v30; // [rsp+140h] [rbp+7Fh]
   va_list va1; // [rsp+148h] [rbp+87h] BYREF
+  va_list NumberOfBytesa; // [rsp+138h] [rbp+77h]
 
   va_start(va1, a3);
   va_start(NumberOfBytesa, a3);
   NumberOfBytes = va_arg(va1, _QWORD);
-  v31 = va_arg(va1, _QWORD *);
+  v30 = va_arg(va1, _QWORD *);
   v3 = *(_DWORD *)(a1 + 1312);
   LODWORD(NumberOfBytes) = 0;
   v27[0] = 0;
@@ -97,7 +97,7 @@ __int64 SmHwAcceleratorCreate(__int64 a1, __int64 *a2, int a3, ...)
         v14 = *(_OWORD *)a2;
         v13[6] = NumberOfBytes;
         v13[7] = v28;
-        v15 = v31;
+        v15 = v30;
         *((_OWORD *)v13 + 1) = v14;
         *((_DWORD *)v13 + 10) = v7;
         *((_DWORD *)v13 + 11) = a3;

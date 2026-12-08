@@ -6,17 +6,17 @@
  *     <none>
  */
 
-void __fastcall FillContentWithCpu(__int64 a1, __int64 a2, UCHAR a3)
+void __fastcall FillContentWithCpu(__int64 a1, struct _MDL *a2, UCHAR a3)
 {
-  PVOID v5; // rax
+  PVOID MappedSystemVa; // rax
 
-  if ( (*(_BYTE *)(a2 + 10) & 5) != 0 )
+  if ( (a2->MdlFlags & 5) != 0 )
   {
-    v5 = *(PVOID *)(a2 + 24);
+    MappedSystemVa = a2->MappedSystemVa;
   }
   else
   {
-    v5 = MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0x40000010u);
+    MappedSystemVa = MmMapLockedPagesSpecifyCache(a2, 0, MmCached, 0LL, 0, 0x40000010u);
   }
-  RtlFillMemoryNonTemporal(v5, *(_QWORD *)(a1 + 16), a3);
+  RtlFillMemoryNonTemporal(MappedSystemVa, *(_QWORD *)(a1 + 16), a3);
 }

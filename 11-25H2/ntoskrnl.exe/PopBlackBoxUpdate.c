@@ -16,7 +16,7 @@
 __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
 {
   __int64 v3; // rax
-  __int64 (**v4)[2]; // rsi
+  char *v4; // rsi
   char v5; // r14
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v7; // rax
@@ -27,7 +27,7 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
   unsigned int v12; // edi
   unsigned __int64 v14; // rax
   unsigned __int64 v15; // rcx
-  __int64 *Pool2; // rax
+  PVOID Pool2; // rax
   char v17; // [rsp+50h] [rbp+8h]
 
   v17 = 0;
@@ -37,9 +37,9 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
     v12 = -1073741811;
     goto LABEL_16;
   }
-  v4 = &PopBlackBoxEntries + 13 * v3;
+  v4 = (char *)&PopBlackBoxEntries + 104 * v3;
   if ( a2
-    && ((_DWORD)v4[2] & 1) != 0
+    && (*((_DWORD *)v4 + 4) & 1) != 0
     && !RtlTestProtectedAccess(
           (PS_PROTECTION)SBYTE2(KeGetCurrentThread()->Process[3].ActiveGroupsMask.Masks[1]),
           (PS_PROTECTION)97) )
@@ -61,7 +61,7 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
   {
     *((_BYTE *)v8 + 10) = 1;
   }
-  if ( ((_DWORD)v4[2] & 2) != 0 )
+  if ( (*((_DWORD *)v4 + 4) & 2) != 0 )
   {
     v12 = -1073741790;
     goto LABEL_16;
@@ -75,17 +75,16 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
     {
       v11 = *(_QWORD *)(a1 + 8);
     }
-    v4[12] = (__int64 (*)[2])v9;
-    v4[11] = (__int64 (*)[2])v11;
+    *((_QWORD *)v4 + 12) = v9;
+    *((_QWORD *)v4 + 11) = v11;
 LABEL_12:
-    if ( v4[10]
-      || (Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1000uLL, ' meM'),
-          (v4[10] = (__int64 (*)[2])Pool2) != 0LL) )
+    if ( *((_QWORD *)v4 + 10)
+      || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1000uLL, ' meM'), (*((_QWORD *)v4 + 10) = Pool2) != 0LL) )
     {
-      v4[9] = (__int64 (*)[2])(*(_QWORD *)&SharedUserData.InterruptTime.LowPart - SharedUserData.InterruptTimeBias);
+      *((_QWORD *)v4 + 9) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart - SharedUserData.InterruptTimeBias;
       if ( v11 )
       {
-        memmove((char *)v4[10] + v10, *(const void **)a1, v11);
+        memmove((void *)(v10 + *((_QWORD *)v4 + 10)), *(const void **)a1, v11);
       }
       v12 = 0;
     }
@@ -112,7 +111,7 @@ LABEL_37:
   v12 = v14 < v10 ? 0xC0000095 : 0;
   if ( v14 >= v10 )
   {
-    if ( v15 <= (unsigned __int64)v4[12] )
+    if ( v15 <= *((_QWORD *)v4 + 12) )
     {
       if ( v10 < 0x1000 )
       {

@@ -22,7 +22,7 @@ void __fastcall detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err
   unsigned __int64 v6; // rdi
   LPVOID v7; // rbx
   __int64 *v8; // r8
-  __int64 *v9; // rdx
+  CResource **v9; // rdx
   CResource **v10; // rcx
   CResource **v11; // rcx
   __int128 v12; // [rsp+20h] [rbp-48h] BYREF
@@ -49,12 +49,12 @@ void __fastcall detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err
     v7 = operator new[](saturated_mul(v6, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v12, (__int64)v7, v5);
     v8 = *(__int64 **)(a1 + 8);
-    v9 = *(__int64 **)a1;
+    v9 = *(CResource ***)a1;
     v14 = v12;
     v15 = v13;
     std::uninitialized_move<std::move_iterator<wil::com_ptr_t<CVisualTree,wil::err_returncode_policy> *>,stdext::checked_array_iterator<wil::com_ptr_t<CVisualTree,wil::err_returncode_policy> *>>(
       (__int64)&v12,
-      v9,
+      (__int64 *)v9,
       v8,
       &v14);
     detail::destruct_range<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>>(

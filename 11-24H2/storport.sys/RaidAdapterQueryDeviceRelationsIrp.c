@@ -24,7 +24,7 @@ NTSTATUS __fastcall RaidAdapterQueryDeviceRelationsIrp(__int64 a1, __int64 a2)
   int v2; // ebx
   __int64 v5; // rax
   __int64 v6; // rcx
-  int v7; // r13d
+  NTSTATUS v7; // r13d
   bool v8; // zf
   unsigned __int64 v9; // rcx
   __int64 v10; // rdx

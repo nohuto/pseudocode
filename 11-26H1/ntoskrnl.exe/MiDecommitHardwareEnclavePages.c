@@ -31,7 +31,7 @@
 PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, ULONG_PTR a3, ULONG_PTR a4, int a5)
 {
   ULONG_PTR v6; // r13
-  __int64 v8; // r15
+  _KPROCESS *v8; // r15
   __int64 v9; // rdx
   unsigned int v10; // r12d
   __int64 *v11; // rsi
@@ -54,14 +54,14 @@ PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, UL
   ULONG_PTR v29; // [rsp+68h] [rbp-31h]
   unsigned __int64 v30; // [rsp+70h] [rbp-29h]
   __int64 *v31; // [rsp+78h] [rbp-21h]
-  __int64 v32; // [rsp+80h] [rbp-19h]
+  _KPROCESS *v32; // [rsp+80h] [rbp-19h]
   char v33; // [rsp+88h] [rbp-11h]
   __int64 v34; // [rsp+90h] [rbp-9h]
   __int64 v35; // [rsp+98h] [rbp-1h]
 
   v6 = a3;
   memset_0(&v24, 0, 0x58uLL);
-  v8 = a1 + 1024;
+  v8 = (_KPROCESS *)(a1 + 1024);
   v35 = a2;
   v32 = v8;
   v29 = v6;
@@ -79,7 +79,7 @@ PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, UL
     {
       KeTrackEnclaveTbFlush((__int64)(*(_QWORD *)(a2 + 88) << 25) >> 16);
       ProcessorFlushList = MiGetProcessorFlushList();
-      MiInitializeTbFlushList((__int64)ProcessorFlushList, v8, *((_DWORD *)ProcessorFlushList + 3), 8, 128);
+      MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)v8, *((_DWORD *)ProcessorFlushList + 3), 8, 128);
       MiInsertTbFlushEntry(v22, v23, 1LL, 0);
       MiFlushTbList((__int64)ProcessorFlushList);
       MiReleaseProcessorFlushList();
@@ -139,7 +139,7 @@ PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, UL
           {
             v11 = MiGetProcessorFlushList();
             v31 = v11;
-            MiInitializeTbFlushList((__int64)v11, v8, *((_DWORD *)v11 + 3), 0, v10 != 0 ? 1 : 32);
+            MiInitializeTbFlushList((__int64)v11, (__int64)v8, *((_DWORD *)v11 + 3), 0, v10 != 0 ? 1 : 32);
           }
           MiInsertTbFlushEntry((__int64)v11, v15, 1LL, 0);
         }
@@ -163,7 +163,7 @@ PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, UL
         v11 = 0LL;
         v31 = 0LL;
       }
-      MiUnlockPageTableInternal(v8, v12);
+      MiUnlockPageTableInternal((__int64)v8, v12);
     }
     v12 = 0LL;
     ++v10;
@@ -171,7 +171,7 @@ PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, UL
   }
   while ( v10 < v25 );
   LOBYTE(v9) = v33;
-  result = (PRTL_BITMAP)MiUnlockWorkingSetShared(v8, v9);
+  MiUnlockWorkingSetShared((__int64)v8, v9);
   if ( v27 )
   {
     if ( v26 )
@@ -185,7 +185,7 @@ PRTL_BITMAP __fastcall MiDecommitHardwareEnclavePages(__int64 a1, __int64 a2, UL
       {
         ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E36958);
       }
-      result = (PRTL_BITMAP)KeAbPostRelease((ULONG_PTR)&qword_140E36958);
+      KeAbPostRelease((ULONG_PTR)&qword_140E36958);
       CurrentThread = KeGetCurrentThread();
       if ( CurrentThread->SpecialApcDisable++ == -1 )
       {

@@ -27,7 +27,7 @@ BOOLEAN RtlDosPathNameToRelativeNtPathName_U(
                   &NtFileName->Length,
                   0LL,
                   (__int64 *)FilePart,
-                  (__int64)RelativeName) >= 0;
+                  RelativeName) >= 0;
   }
   v7 = wcslen(DosFileName);
   if ( v7 <= 0x7FFE )
@@ -41,7 +41,7 @@ BOOLEAN RtlDosPathNameToRelativeNtPathName_U(
                   &NtFileName->Length,
                   0LL,
                   (__int64 *)FilePart,
-                  (__int64)RelativeName) >= 0;
+                  RelativeName) >= 0;
   }
   return 0;
 }

@@ -49,9 +49,9 @@ __int64 __fastcall MiRelocateImage(__int64 a1, __int64 a2, int a3, int a4, __int
   unsigned int v20; // eax
   unsigned int v21; // r15d
   unsigned int v22; // r8d
-  __int64 Pool; // rax
+  __int64 *Pool; // rax
   __int64 *v24; // r14
-  unsigned __int64 v25; // rcx
+  __int64 *v25; // rcx
   __int64 v26; // r8
   __int64 v27; // r9
   void *v28; // rsi
@@ -59,7 +59,7 @@ __int64 __fastcall MiRelocateImage(__int64 a1, __int64 a2, int a3, int a4, __int
   char v31; // r9
   __int64 v32; // rcx
   unsigned __int64 v33; // rcx
-  __int64 v34; // rax
+  unsigned __int64 v34; // rax
   _DWORD *v35; // rdx
   int v36; // ebx
   unsigned int v37; // ecx
@@ -104,7 +104,7 @@ __int64 __fastcall MiRelocateImage(__int64 a1, __int64 a2, int a3, int a4, __int
   unsigned __int64 v77; // [rsp+88h] [rbp-D0h] BYREF
   __int64 v78; // [rsp+90h] [rbp-C8h]
   __int64 v79; // [rsp+A0h] [rbp-B8h]
-  __int64 v80; // [rsp+A8h] [rbp-B0h]
+  __int64 *v80; // [rsp+A8h] [rbp-B0h]
   ULONG_PTR v81; // [rsp+B0h] [rbp-A8h]
   unsigned __int64 v82; // [rsp+B8h] [rbp-A0h]
   __int64 v83; // [rsp+C0h] [rbp-98h]
@@ -199,8 +199,8 @@ LABEL_5:
   v74 = 0LL;
   v70 = 0;
   CurrentThread = KeGetCurrentThread();
-  Pool = MiAllocatePool(0x100uLL, v64);
-  v24 = (__int64 *)Pool;
+  Pool = (__int64 *)MiAllocatePool(0x100uLL, v64, 1699900749);
+  v24 = Pool;
   v80 = Pool;
   if ( !Pool )
   {
@@ -209,12 +209,12 @@ LABEL_5:
   v25 = Pool;
   do
   {
-    v25 += 4096LL;
+    v25 += 512;
   }
-  while ( v25 < Pool + v64 );
-  *(_BYTE *)(Pool + 64) = 0;
-  *(_DWORD *)(Pool + 56) = v21;
-  *(_QWORD *)(Pool + 24) = 0LL;
+  while ( v25 < (__int64 *)((char *)Pool + v64) );
+  *((_BYTE *)Pool + 64) = 0;
+  *((_DWORD *)Pool + 14) = v21;
+  Pool[3] = 0LL;
   if ( (v9 & 2) == 0 )
   {
     goto LABEL_26;
@@ -454,7 +454,7 @@ LABEL_72:
           || (Config = MiCreateFileOnlyImageFixupList(v16, (__int64)v24, &P), Config >= 0) )
         {
           LOWORD(v9) = v9 | 0x20;
-          MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, (__int64)v24);
+          MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v24);
           v58 = v82;
           *(_QWORD *)(v82 + 32) = v24;
           *(_QWORD *)(v78 + 32) = v71;
@@ -487,7 +487,7 @@ LABEL_72:
               Config = MiWalkEntireImage(v16, 0LL, 2, SessionId);
             }
           }
-          MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, (__int64)v24);
+          MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v24);
           if ( Config >= 0 && (v9 & 0x100) == 0 )
           {
             *(_BYTE *)(v59 + 51) |= 4u;

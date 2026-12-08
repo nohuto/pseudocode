@@ -12,10 +12,10 @@
 
 void __fastcall EtwpTraceFileName(__int64 a1, __int64 a2, unsigned __int16 *a3, _EJOB *a4, unsigned int a5, __int16 a6)
 {
-  PESILO CurrentServerSilo; // r14
+  _EJOB *CurrentServerSilo; // r14
   unsigned int v10; // ecx
-  unsigned __int64 *ServerSiloGlobals; // rax
-  __int64 v12; // rdx
+  _ESERVERSILO_GLOBALS *ServerSiloGlobals; // rax
+  __int64 EtwSiloState; // rdx
   const EVENT_DESCRIPTOR *v13; // rdx
   __int16 v14; // [rsp+40h] [rbp-29h] BYREF
   _QWORD v15[2]; // [rsp+48h] [rbp-21h] BYREF
@@ -30,7 +30,7 @@ void __fastcall EtwpTraceFileName(__int64 a1, __int64 a2, unsigned __int16 *a3, 
   v14 = 0;
   if ( a1 )
   {
-    CurrentServerSilo = *(PESILO *)(a1 + 2160);
+    CurrentServerSilo = *(_EJOB **)(a1 + 2160);
   }
   else
   {
@@ -79,15 +79,15 @@ LABEL_8:
     {
       return;
     }
-    ServerSiloGlobals = (unsigned __int64 *)a4->ServerSiloGlobals;
+    ServerSiloGlobals = a4->ServerSiloGlobals;
   }
   else
   {
-    ServerSiloGlobals = (unsigned __int64 *)&PspHostSiloGlobals;
+    ServerSiloGlobals = (_ESERVERSILO_GLOBALS *)PspHostSiloGlobals;
   }
-  v12 = ServerSiloGlobals[108];
-  if ( v12 )
+  EtwSiloState = (__int64)ServerSiloGlobals->EtwSiloState;
+  if ( EtwSiloState )
   {
-    EtwpLogKernelEvent((__int64)&UserData, v12, a5, 3u, 1060, 4200450);
+    EtwpLogKernelEvent(&UserData, EtwSiloState, a5, 3u, 1060, 4200450);
   }
 }

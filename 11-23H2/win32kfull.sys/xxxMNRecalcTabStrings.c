@@ -18,7 +18,7 @@
 __int64 __fastcall xxxMNRecalcTabStrings(Gre::Base *a1, __int64 a2, unsigned int a3, unsigned int a4, int a5, int a6)
 {
   unsigned int v6; // edi
-  unsigned int v8; // ebp
+  int v8; // ebp
   __int64 v10; // rcx
   int v11; // r13d
   __int64 v12; // rbx
@@ -39,7 +39,7 @@ __int64 __fastcall xxxMNRecalcTabStrings(Gre::Base *a1, __int64 a2, unsigned int
   __int64 v27; // rcx
   __int64 v28; // r8
   struct HOBJ__ **DPIMetrics; // rax
-  unsigned int v30; // eax
+  int v30; // eax
   __int64 v31; // rcx
   unsigned int v32; // r8d
   unsigned int v33; // r8d
@@ -101,7 +101,7 @@ LABEL_22:
 LABEL_17:
         v30 = v15 + v47;
         v31 = *(_QWORD *)(a2 + 16);
-        if ( v15 + v47 <= (int)v8 )
+        if ( v15 + v47 <= v8 )
         {
           v30 = v8;
         }
@@ -172,5 +172,5 @@ LABEL_23:
       }
     }
   }
-  return v8;
+  return (unsigned int)v8;
 }

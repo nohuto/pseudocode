@@ -32,7 +32,7 @@ void __fastcall PpmInfoApplySettingUpdate(__int64 a1, char a2, char a3)
     else
     {
       PpmReapplyIdlePolicy();
-      PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
     }
   }
   else

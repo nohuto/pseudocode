@@ -46,8 +46,10 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStDirectRead(__int64 a1, ULONG_PTR a
       *(_QWORD *)&v12 = Context;
       v14 = *(_OWORD *)(a2 + 16);
       if ( (int)KeExpandKernelStackAndCalloutInternal(
-                  (ULONG_PTR)SMKM_STORE<SM_TRAITS>::SmStDirectReadCallout,
+                  (void (__fastcall *)(PVOID))SMKM_STORE<SM_TRAITS>::SmStDirectReadCallout,
                   (ULONG_PTR)BugCheckParameter3,
+                  0x2000uLL,
+                  0,
                   0LL) < 0 )
       {
         ST_STORE<SM_TRAITS>::StReleaseReadContext(a1, v7);

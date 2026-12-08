@@ -24,7 +24,7 @@ void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
   __int64 *v2; // rcx
   __int64 v3; // rax
   int v4; // r14d
-  std::_Ref_count_base *v5; // rdi
+  _DWORD *v5; // rdi
   __int64 *v6; // rax
   __int64 v7; // rcx
   __int64 v8; // rbx
@@ -46,7 +46,7 @@ void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
   _DWORD v24[2]; // [rsp+70h] [rbp+27h] BYREF
   __int128 v25; // [rsp+78h] [rbp+2Fh]
   __int16 v26; // [rsp+88h] [rbp+3Fh]
-  std::_Ref_count_base *v27; // [rsp+B0h] [rbp+67h] BYREF
+  RTL_SRWLOCK v27; // [rsp+B0h] [rbp+67h] BYREF
   std::_Ref_count_base *v28; // [rsp+B8h] [rbp+6Fh]
 
   *((_BYTE *)this + 104) = 0;
@@ -61,19 +61,19 @@ void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
     v26 = 1;
     v4 = (*(__int64 (__fastcall **)(__int64 *, _DWORD *))(v3 + 40))(v2, v24);
     *(_OWORD *)v16 = 0LL;
-    v5 = (std::_Ref_count_base *)operator new(240LL);
-    v27 = v5;
+    v5 = operator new(240LL);
+    v27.Ptr = v5;
     *(_OWORD *)v5 = 0LL;
-    *((_DWORD *)v5 + 2) = 1;
-    *((_DWORD *)v5 + 3) = 1;
+    v5[2] = 1;
+    v5[3] = 1;
     *(_QWORD *)v5 = &std::_Ref_count_obj2<tip::details::test_merged_data<_tip_TouchGestureTest>>::`vftable';
     tip::details::test_merged_data<_tip_TouchGestureTest>::test_merged_data<_tip_TouchGestureTest>(
-      (__int64)v5 + 16,
+      (__int64)(v5 + 4),
       0LL,
       0);
-    v18 = (_DWORD *)((char *)v5 + 16);
-    v19 = v5;
-    std::shared_ptr<KBViewInfo>::operator=(v16, (__int64 *)&v18);
+    v18 = v5 + 4;
+    v19 = (std::_Ref_count_base *)v5;
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v16, (__int64 *)&v18);
     if ( v19 )
     {
       std::_Ref_count_base::_Decref(v19);
@@ -106,11 +106,11 @@ void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
     {
       std::_Ref_count_base::_Decref(v16[1]);
     }
-    v27 = 0LL;
+    v27.Ptr = 0LL;
     winrt::com_ptr<ITouchSwipe>::operator=(v1, (__int64 *)&v27);
-    if ( v27 )
+    if ( v27.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v27);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v27);
     }
     *(_OWORD *)v17 = 0LL;
     v10 = (std::_Ref_count_base *)operator new(240LL);
@@ -125,7 +125,7 @@ void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
       0);
     v22 = (_DWORD *)((char *)v10 + 16);
     v23 = v10;
-    std::shared_ptr<KBViewInfo>::operator=(v17, (__int64 *)&v22);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v17, (__int64 *)&v22);
     if ( v23 )
     {
       std::_Ref_count_base::_Decref(v23);

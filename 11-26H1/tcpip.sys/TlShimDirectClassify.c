@@ -31,7 +31,7 @@ char __fastcall TlShimDirectClassify(
         int a9,
         char a10,
         char a11,
-        int *a12)
+        SCOPE_ID *a12)
 {
   _QWORD *v12; // rbx
   __int64 v17; // rcx
@@ -44,7 +44,7 @@ char __fastcall TlShimDirectClassify(
   _QWORD *v24; // r13
   __int64 v25; // r9
   __int64 v26; // rax
-  int v27; // ebx
+  ULONG v27; // ebx
   _BYTE *v28; // r14
   __int64 v29; // rdi
   void *v30; // r15
@@ -90,7 +90,7 @@ char __fastcall TlShimDirectClassify(
   *(_OWORD *)P = 0LL;
   if ( (_QWORD *)*v12 == v12 )
   {
-    *a12 = 1;
+    a12->Value = 1;
     return 1;
   }
   v41 = 0;
@@ -119,7 +119,7 @@ char __fastcall TlShimDirectClassify(
     {
       WfpLowerIrqlFromDispatchLevel(v41);
     }
-    *a12 = 0;
+    a12->Value = 0;
     return 1;
   }
   v19 = (void *)*((_QWORD *)gPerProcessorContext + v18 + 3);
@@ -262,7 +262,7 @@ LABEL_8:
     {
       WfpLowerIrqlFromDispatchLevel(v41);
     }
-    *a12 = v27;
+    a12->Value = v27;
     v31 = 1;
   }
   else

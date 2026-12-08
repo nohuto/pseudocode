@@ -23,7 +23,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CUploadQueueManage
   __int64 v11; // rsi
   CUploadQueueManager *v12; // rbx
   int v13; // ebp
-  __int64 v14; // r15
+  struct IWICBitmapSource *v14; // r15
   CUploadQueueManager *v16; // [rsp+20h] [rbp-28h] BYREF
   void *v17; // [rsp+28h] [rbp-20h] BYREF
   __int64 v18; // [rsp+50h] [rbp+8h] BYREF
@@ -38,7 +38,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CUploadQueueManage
     v11 = *a2;
     v12 = v10;
     v13 = *a4;
-    v14 = *a3;
+    v14 = (struct IWICBitmapSource *)*a3;
     v16 = v10;
     v17 = 0LL;
     if ( *((_QWORD *)v10 + 22) != v11 )
@@ -49,7 +49,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CUploadQueueManage
       *((_QWORD *)v12 + 22) = v11;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v18);
     }
-    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=((__int64 *)v12 + 23, v14);
+    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+      (RTL_SRWLOCK *)v12 + 23,
+      v14);
     *((_DWORD *)v12 + 58) = v13;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v16);
     *a1 = v12;

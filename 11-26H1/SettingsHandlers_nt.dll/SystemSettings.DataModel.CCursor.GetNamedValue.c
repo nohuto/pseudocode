@@ -96,9 +96,9 @@ LABEL_4:
       return 0LL;
     }
     v19 = this;
-    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v19);
+    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((HSTRING_HEADER *)&v19);
     v18 = this;
-    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v18);
+    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((HSTRING_HEADER *)&v18);
     v16 = Microsoft::WRL::Details::MakeAndInitialize_SystemSettings::DataModel::CCursor::DelegateCommand_IInspectable__lambda_cdd6df7cce7c4e1bcd6266cb18e5fe56___(
             a3,
             &v18);
@@ -127,9 +127,9 @@ LABEL_19:
     return 0LL;
   }
   v19 = this;
-  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v19);
+  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((HSTRING_HEADER *)&v19);
   v18 = this;
-  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v18);
+  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((HSTRING_HEADER *)&v18);
   v16 = Microsoft::WRL::Details::MakeAndInitialize_SystemSettings::DataModel::CCursor::DelegateCommand_IInspectable__lambda_0d9ce2845d1f8b30571a8bbc35255cc8___(
           a3,
           &v18);

@@ -18,7 +18,7 @@ void __fastcall _Trace::~_Trace(const WCHAR **this, __int64 a2, __int64 a3)
 {
   const WCHAR *v4; // rax
   __int64 v5; // rdx
-  _UNKNOWN **v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   int v7; // [rsp+20h] [rbp-18h]
 
   v4 = *this;
@@ -31,20 +31,20 @@ void __fastcall _Trace::~_Trace(const WCHAR **this, __int64 a2, __int64 a3)
   {
     goto LABEL_6;
   }
-  v6 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control )
+  v6 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return;
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     v7 = *(_DWORD *)v4;
-    WPP_SF_SL(*((_QWORD *)WPP_GLOBAL_Control + 2), v5, a3, this[1], v7);
+    WPP_SF_SL(WPP_GLOBAL_Control->Logger, v5, a3, this[1], v7);
 LABEL_6:
-    v6 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v6 = WPP_GLOBAL_Control;
   }
-  if ( v6 != &WPP_GLOBAL_Control && (*((_BYTE *)v6 + 28) & 0x40) != 0 )
+  if ( v6 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v6->Flags[0] & 0x40) != 0 )
   {
-    WPP_SF_S((TRACEHANDLE)v6[2], 0xCu, &WPP_4fe2a7da30c630366b37eac893510770_Traceguids, this[1]);
+    WPP_SF_S(v6->Logger, 0xCu, &WPP_4fe2a7da30c630366b37eac893510770_Traceguids, this[1]);
   }
 }

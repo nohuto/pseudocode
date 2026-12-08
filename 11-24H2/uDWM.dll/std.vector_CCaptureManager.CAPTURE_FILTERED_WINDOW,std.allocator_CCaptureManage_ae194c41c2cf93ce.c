@@ -12,7 +12,7 @@
 
 _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplace<CCaptureManager::CAPTURE_FILTERED_WINDOW>(
         __int64 a1,
-        _QWORD *a2,
+        struct tagRECT *a2,
         __int64 a3,
         __int64 *a4)
 {
@@ -28,10 +28,10 @@ _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplac
   v4 = *(_QWORD *)(a1 + 8);
   if ( v4 == *(_QWORD *)(a1 + 16) )
   {
-    *a2 = std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::_Emplace_reallocate<CCaptureManager::CAPTURE_FILTERED_WINDOW>(
-            a1,
-            (__int64 *)a3,
-            a4);
+    *(_QWORD *)&a2->left = std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::_Emplace_reallocate<CCaptureManager::CAPTURE_FILTERED_WINDOW>(
+                             a1,
+                             (__int64 *)a3,
+                             a4);
   }
   else
   {
@@ -64,7 +64,7 @@ _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplac
       Microsoft::WRL::ComPtr<CRedirectVisualProxy>::operator=((CBaseObject **)(a3 + 8), v14);
       Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease(v14);
     }
-    *a2 = a3;
+    *(_QWORD *)&a2->left = a3;
   }
-  return a2;
+  return &a2->left;
 }

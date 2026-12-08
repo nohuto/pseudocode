@@ -187,7 +187,7 @@ LABEL_33:
     }
   }
   PopIrpLockThread = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock);
+  KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)&LockHandle.LockQueue.Lock);
   v21 = (unsigned __int8)InputBuffer;
   if ( (_DWORD)KiIrqlFlags )
   {

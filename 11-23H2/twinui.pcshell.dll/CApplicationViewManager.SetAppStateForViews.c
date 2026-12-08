@@ -15,7 +15,7 @@
  */
 
 // Hidden C++ exception states: #wind=4
-__int64 __fastcall CApplicationViewManager::SetAppStateForViews(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall CApplicationViewManager::SetAppStateForViews(__int64 a1, struct IObjectArray *a2, int a3)
 {
   int v3; // edi
   unsigned int v5; // r13d
@@ -23,7 +23,7 @@ __int64 __fastcall CApplicationViewManager::SetAppStateForViews(__int64 a1, __in
   __int64 v7; // rdx
   int v9; // r14d
   unsigned int v10; // r15d
-  __int64 (__fastcall *v11)(__int64, _QWORD, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rbx
   int v12; // eax
   __int64 v13; // rsi
   int v14; // r13d
@@ -41,7 +41,7 @@ __int64 __fastcall CApplicationViewManager::SetAppStateForViews(__int64 a1, __in
   v3 = a3;
   v5 = 0;
   v24 = 0;
-  v6 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 24LL))(a2, &v22);
+  v6 = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))a2->lpVtbl->GetCount)(a2, &v22);
   if ( v6 >= 0 )
   {
     if ( v22 )
@@ -51,9 +51,13 @@ __int64 __fastcall CApplicationViewManager::SetAppStateForViews(__int64 a1, __in
       while ( 1 )
       {
         v16 = 0LL;
-        v11 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
+        GetAt = a2->lpVtbl->GetAt;
         Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease(&v16);
-        v12 = v11(a2, v10, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, &v16);
+        v12 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))GetAt)(
+                a2,
+                v10,
+                &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513,
+                &v16);
         if ( v12 >= 0 )
         {
           v18 = v16;

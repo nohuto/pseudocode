@@ -66,7 +66,7 @@ __int64 __fastcall PspWow64ReadOrWriteThreadCpuArea(
   v11 = a4 + 179;
   v34 = *a4;
   PspLockThreadSecurityShared(a2, (__int64)KeGetCurrentThread());
-  ThreadTeb = PsGetThreadTeb(a2);
+  ThreadTeb = PsGetThreadTeb((struct _KTHREAD *)a2);
   v35 = ThreadTeb;
   if ( ThreadTeb )
   {

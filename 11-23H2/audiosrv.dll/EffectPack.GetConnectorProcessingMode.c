@@ -26,7 +26,7 @@ struct _GUID *__fastcall EffectPack::GetConnectorProcessingMode(
   else
   {
     v7 = *(GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](
-                    SupportedConnectorModesInternal,
+                    (struct _GUID *)SupportedConnectorModesInternal,
                     a4);
   }
   result = retstr;

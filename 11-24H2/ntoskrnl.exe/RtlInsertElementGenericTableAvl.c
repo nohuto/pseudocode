@@ -156,7 +156,7 @@ LABEL_23:
       }
       if ( Balance == v22 )
       {
-        RebalanceNode((__int64)i);
+        RebalanceNode(i);
       }
       else
       {

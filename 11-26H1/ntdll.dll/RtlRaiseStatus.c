@@ -94,7 +94,7 @@ void __noreturn RtlRaiseStatus(NTSTATUS Status)
   memset_thunk_772440563353939046(&ExceptionRecord.NumberParameters + 1, 0, 0x7CuLL);
   v2 = 1;
   ExceptionRecord.ExceptionCode = Status;
-  v3 = ((unsigned __int64)qword_1801E04F8 >> 60) & 3;
+  v3 = (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3;
   v4 = 0LL;
   ExceptionRecord.ExceptionRecord = 0LL;
   ExceptionRecord.NumberParameters = 0;

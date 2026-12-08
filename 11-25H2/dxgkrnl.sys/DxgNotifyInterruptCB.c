@@ -14,7 +14,7 @@
 void __fastcall DxgNotifyInterruptCB(__int64 a1, struct _DXGKARGCB_NOTIFY_INTERRUPT_DATA *a2)
 {
   __int64 v4; // r8
-  int v5; // ebp
+  NTSTATUS v5; // ebp
   __int64 v6; // rdi
   __int64 v7; // rax
   __int64 v8; // rdx
@@ -105,13 +105,13 @@ void __fastcall DxgNotifyInterruptCB(__int64 a1, struct _DXGKARGCB_NOTIFY_INTERR
             {
               WdLogSingleEntry1(3LL, v6);
               WdLogGlobalForLineNumber = 8119;
-              v5 = -1073741801;
+              v5 = STATUS_NO_MEMORY;
               *(_BYTE *)(v6 + 3384) = 1;
             }
           }
           else
           {
-            v5 = -1073741811;
+            v5 = STATUS_INVALID_PARAMETER;
             WdLogSingleEntry2(2LL, v6, -1073741811LL);
             WdLogGlobalForLineNumber = 8100;
             *(_BYTE *)(v6 + 3385) = 1;
@@ -119,7 +119,7 @@ void __fastcall DxgNotifyInterruptCB(__int64 a1, struct _DXGKARGCB_NOTIFY_INTERR
         }
         else
         {
-          v5 = -1073741811;
+          v5 = STATUS_INVALID_PARAMETER;
           WdLogSingleEntry2(2LL, v6, -1073741811LL);
           WdLogGlobalForLineNumber = 8087;
           *(_BYTE *)(v6 + 3385) = 1;
@@ -128,7 +128,7 @@ void __fastcall DxgNotifyInterruptCB(__int64 a1, struct _DXGKARGCB_NOTIFY_INTERR
     }
     else
     {
-      v5 = -1073741811;
+      v5 = STATUS_INVALID_PARAMETER;
       WdLogSingleEntry2(2LL, *(_QWORD *)(a1 + 64), -1073741811LL);
       WdLogGlobalForLineNumber = 8047;
     }

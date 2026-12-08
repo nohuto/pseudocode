@@ -20,9 +20,9 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         struct IUnknown **a3)
 {
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   __int64 v6; // r8
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   struct IUnknown *v8; // r8
   struct IUnknown *v9; // r8
   struct IUnknown *v10; // rsi
@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v6);
     *a3 = AsSite;

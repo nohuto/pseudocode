@@ -26,7 +26,7 @@ void CmpUnlockAppHiveLoadList()
                 v0,
                 CmpAppHiveLoadListLock)) )
   {
-    ExfReleasePushLock(&CmpAppHiveLoadListLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpAppHiveLoadListLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpAppHiveLoadListLock);
   KeLeaveCriticalRegion();

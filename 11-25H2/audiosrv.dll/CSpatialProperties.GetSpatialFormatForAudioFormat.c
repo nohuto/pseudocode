@@ -89,7 +89,7 @@ __int64 __fastcall CSpatialProperties::GetSpatialFormatForAudioFormat(
   __int64 v59; // r9
   __int128 v60; // xmm0
   GUID *v61; // rax
-  const struct tWAVEFORMATEX *v63; // [rsp+28h] [rbp-118h]
+  struct tWAVEFORMATEX *v63; // [rsp+28h] [rbp-118h]
   char v64; // [rsp+C0h] [rbp-80h] BYREF
   char v65; // [rsp+C1h] [rbp-7Fh] BYREF
   __int16 v66; // [rsp+C2h] [rbp-7Eh] BYREF

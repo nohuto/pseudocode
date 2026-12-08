@@ -15,10 +15,10 @@ __int64 __fastcall CPrivacyUIController::_ApplicationCameraState::_AddWnfCameraS
         CPrivacyUIController::_ApplicationCameraState *this,
         const struct _WNF_KSCAMERA_STREAMSTATE_INFO *a2)
 {
-  PVOID v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   int v5; // esi
   void *v6; // r8
-  __int128 v7; // xmm0
+  struct _WNF_KSCAMERA_STREAMSTATE_INFO v7; // xmm0
   _DWORD *v8; // rbx
   __int64 v9; // rdx
   __int64 v10; // rcx
@@ -27,13 +27,13 @@ __int64 __fastcall CPrivacyUIController::_ApplicationCameraState::_AddWnfCameraS
   void *v14; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     ProcessId = a2->ProcessId;
     WPP_SF_dSL(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xDu,
       *((_QWORD *)this + 4),
       a2->StreamState,
@@ -44,9 +44,9 @@ __int64 __fastcall CPrivacyUIController::_ApplicationCameraState::_AddWnfCameraS
   v5 = CTLocalAllocPolicy::Alloc(v4, 64, 0x10uLL, &v14);
   if ( v5 >= 0 )
   {
-    v7 = (__int128)*a2;
+    v7 = *a2;
     v8 = v14;
-    *(_OWORD *)v14 = v7;
+    *(struct _WNF_KSCAMERA_STREAMSTATE_INFO *)v14 = v7;
     v5 = 0;
     v9 = *((_QWORD *)this + 1);
     if ( v9 != *((_QWORD *)this + 3)

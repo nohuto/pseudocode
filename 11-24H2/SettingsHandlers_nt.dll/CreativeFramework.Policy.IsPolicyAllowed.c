@@ -19,7 +19,7 @@
 // Hidden C++ exception states: #wind=1
 bool __fastcall CreativeFramework::Policy::IsPolicyAllowed(unsigned int a1, const CHAR *a2, const unsigned __int16 *a3)
 {
-  char v3; // bl
+  bool v3; // bl
   unsigned int v4; // ecx
   unsigned int v5; // ecx
   CreativeFramework::Policy *v6; // rcx

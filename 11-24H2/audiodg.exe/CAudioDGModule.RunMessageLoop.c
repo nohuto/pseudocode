@@ -13,7 +13,7 @@
 
 __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
 {
-  void *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   DWORD v4; // eax
   __int64 v5; // rcx
   const struct _tlgProvider_t *v6; // rax
@@ -30,11 +30,11 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
   __int64 v18; // [rsp+58h] [rbp+10h] BYREF
 
   v3 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
   }
   Handles[0] = this[15];
   Handles[1] = this[17];
@@ -73,11 +73,11 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
     }
   }
   while ( v4 );
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_7648ed4640253b865e503c6e3d6ace76_Traceguids);
   }
   if ( qword_1400C3CD8 || dword_1400C4878 > 0 )
   {

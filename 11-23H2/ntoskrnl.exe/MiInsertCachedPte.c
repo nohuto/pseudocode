@@ -20,7 +20,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, __int64 a2, unsigned int a3)
 {
   unsigned __int64 v3; // r9
   __int64 v4; // r13
-  int v5; // r15d
+  __int64 v5; // r15
   unsigned __int64 v7; // rax
   unsigned __int64 v8; // r14
   int v9; // r12d
@@ -65,7 +65,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, __int64 a2, unsigned int a3)
   v7 = a2 << 25 >> 16;
   if ( v7 >= 0xFFFFF68000000000uLL && v7 <= 0xFFFFF6FFFFFFFFFFuLL )
   {
-    v5 = 2;
+    LODWORD(v5) = 2;
     v3 = ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     v39 = v3;
     if ( a3 > (4096 - (unsigned int)(a2 & 0xFFF)) >> 3 )
@@ -120,7 +120,7 @@ LABEL_6:
   v8 = *(_QWORD *)(a1 + 72)
      + 72
      * (KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0]
-      + (unsigned __int64)(v5 * (unsigned int)(unsigned __int16)KeNumberNodes));
+      + (unsigned __int64)((unsigned int)v5 * (unsigned __int16)KeNumberNodes));
   while ( 1 )
   {
     _InterlockedOr(v35, 0);
@@ -133,7 +133,7 @@ LABEL_6:
   }
   v10 = (volatile signed __int64 *)(v8 + 8LL * (KiTbFlushTimeStamp & 7));
   v36 = v10;
-  if ( v5 != 2 )
+  if ( (_DWORD)v5 != 2 )
   {
     goto LABEL_9;
   }
@@ -262,7 +262,7 @@ LABEL_23:
     v37 = v14;
     if ( v14 == v38 )
     {
-      if ( v5 == 2 )
+      if ( (_DWORD)v5 == 2 )
       {
         v23 = MiReleaseLargePdeMappings(a1, (__int64)&v38, 0);
       }
@@ -287,7 +287,7 @@ LABEL_23:
         v32[5] &= v33;
         if ( v34 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
         v10 = v36;
       }
@@ -319,7 +319,7 @@ LABEL_23:
 LABEL_52:
     *(_QWORD *)a2 = v26;
   }
-  if ( v5 == 2 )
+  if ( (_DWORD)v5 == 2 )
   {
     v28 = MiReleaseLargePdeMappings(a1, (__int64)&v43, 0);
   }

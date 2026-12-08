@@ -70,7 +70,7 @@ __int64 __fastcall AllocateAndPopulateHDRMetadataFromDisplay(
   __int64 v40; // rax
   unsigned __int64 *v41; // rcx
   __int64 v42; // rbx
-  void *v43; // r14
+  struct _D3DDDI_HDR_METADATA_HDR10 *v43; // r14
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
@@ -79,7 +79,7 @@ __int64 __fastcall AllocateAndPopulateHDRMetadataFromDisplay(
   int v50; // r9d
   __int64 v51; // rax
   __int64 v52; // rax
-  PVOID v53; // rax
+  struct _D3DDDI_HDR_METADATA_HDR10 *v53; // rax
   __int64 v54; // rdx
   __int64 v55; // rcx
   int AdvancedColorMetadataOverride; // eax
@@ -404,11 +404,11 @@ LABEL_102:
   }
   ExReleaseResourceLite(v37);
   KeLeaveCriticalRegion();
-  v53 = operator new[](0x1CuLL, 0x4B677844u, POOL_FLAG_PAGED);
+  v53 = (struct _D3DDDI_HDR_METADATA_HDR10 *)operator new[](0x1CuLL, 0x4B677844u, POOL_FLAG_PAGED);
   v43 = v53;
   if ( v53 )
   {
-    AdvancedColorMetadataOverride = MonitorGetAdvancedColorMetadataOverride(v66, (__int64)v53);
+    AdvancedColorMetadataOverride = MonitorGetAdvancedColorMetadataOverride(v66, v53);
     v42 = AdvancedColorMetadataOverride;
     if ( AdvancedColorMetadataOverride >= 0 )
     {

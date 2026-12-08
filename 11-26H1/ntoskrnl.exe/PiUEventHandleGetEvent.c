@@ -16,9 +16,9 @@
  *     PiUEventNotifyClientPendingEvent
  */
 
-__int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, int a3, unsigned int a4, __int64 a5)
+__int64 __fastcall PiUEventHandleGetEvent(PFILE_OBJECT a1, _DWORD *a2, int a3, unsigned int a4, IO_STATUS_BLOCK *a5)
 {
-  __int64 v5; // rbp
+  char *FsContext2; // rbp
   unsigned int *v8; // r13
   int v9; // r15d
   _FAST_MUTEX *v10; // rcx
@@ -43,26 +43,26 @@ __int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, int a3, unsign
   int v30; // [rsp+120h] [rbp+18h]
 
   v30 = a3;
-  v5 = *(_QWORD *)(a1 + 32);
-  if ( v5 && a2 && a4 > 4 )
+  FsContext2 = (char *)a1->FsContext2;
+  if ( FsContext2 && a2 && a4 > 4 )
   {
     v8 = a2 + 1;
     v9 = 0;
     *a2 = 0;
-    v10 = *(_FAST_MUTEX **)(v5 + 16);
+    v10 = (_FAST_MUTEX *)*((_QWORD *)FsContext2 + 2);
     v11 = a4 - 4;
     v28 = a2 + 1;
     ExAcquireFastMutex(v10);
-    v12 = *(__int64 **)(v5 + 112);
-    while ( v12 != (__int64 *)(v5 + 112) && v9 >= 0 )
+    v12 = (__int64 *)*((_QWORD *)FsContext2 + 14);
+    while ( v12 != (__int64 *)(FsContext2 + 112) && v9 >= 0 )
     {
       v9 = PiUEventCopyEventData((__int64)v8, v11, v12[3]);
       if ( v9 < 0 )
       {
         if ( !*a2 )
         {
-          *(_QWORD *)(a5 + 8) = 0LL;
-          KeReleaseGuardedMutex(*(PKGUARDED_MUTEX *)(v5 + 16));
+          a5->Information = 0LL;
+          KeReleaseGuardedMutex(*((PKGUARDED_MUTEX *)FsContext2 + 2));
           return (unsigned int)v9;
         }
         break;
@@ -81,7 +81,7 @@ __int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, int a3, unsign
       v14 = *v12;
       if ( *(_BYTE *)(v12[3] + 76) )
       {
-        PiUEventMovePendingEventToSynchronousQueue(v5, v12);
+        PiUEventMovePendingEventToSynchronousQueue((__int64)FsContext2, v12);
       }
       else
       {
@@ -97,7 +97,7 @@ __int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, int a3, unsign
         }
         *v15 = v14;
         *(_QWORD *)(v14 + 8) = v15;
-        --*(_DWORD *)(v5 + 128);
+        --*((_DWORD *)FsContext2 + 32);
         if ( byte_140EF466C < 0 || (byte_140EF466C & 2) != 0 )
         {
           v16 = v12[3];
@@ -108,18 +108,18 @@ __int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, int a3, unsign
             if ( v17 > (unsigned __int16)PiUEventSyncEventTimeMs )
             {
               PiUEventGatherEventData(v16, &v27, &v26, &v25);
-              PiUEventGetProcessImagePath(*(void **)(v5 + 48), &P);
+              PiUEventGetProcessImagePath(*((void **)FsContext2 + 6), &P);
               if ( (byte_140EF466C & 2) != 0 )
               {
                 McTemplateK0qqzqqtjqzjzttx_EtwWriteTransfer(
                   v12[3],
                   (const EVENT_DESCRIPTOR *)KMPnPEvt_UEvent_DequeueOldSyncEvent,
                   0LL,
-                  *(_DWORD *)(v5 + 132),
-                  *(_DWORD *)(v5 + 48),
+                  *((_DWORD *)FsContext2 + 33),
+                  *((_DWORD *)FsContext2 + 12),
                   (const wchar_t *)P,
-                  *(_DWORD *)(v5 + 128),
-                  *(_DWORD *)(v5 + 136),
+                  *((_DWORD *)FsContext2 + 32),
+                  *((_DWORD *)FsContext2 + 34),
                   0,
                   v12[3] + 80,
                   *(_DWORD *)(v12[3] + 96),
@@ -174,18 +174,18 @@ LABEL_33:
                   break;
               }
             }
-            PiUEventGetProcessImagePath(*(void **)(v5 + 48), &P);
+            PiUEventGetProcessImagePath(*((void **)FsContext2 + 6), &P);
             if ( byte_140EF466C < 0 )
             {
               McTemplateK0qqzqqtjqzjzttx_EtwWriteTransfer(
                 v12[3],
                 (const EVENT_DESCRIPTOR *)KMPnPEvt_UEvent_DequeueOldAsyncEvent,
                 0LL,
-                *(_DWORD *)(v5 + 132),
-                *(_DWORD *)(v5 + 48),
+                *((_DWORD *)FsContext2 + 33),
+                *((_DWORD *)FsContext2 + 12),
                 (const wchar_t *)P,
-                *(_DWORD *)(v5 + 128),
-                *(_DWORD *)(v5 + 136),
+                *((_DWORD *)FsContext2 + 32),
+                *((_DWORD *)FsContext2 + 34),
                 0,
                 v12[3] + 80,
                 *(_DWORD *)(v12[3] + 96),
@@ -212,13 +212,13 @@ LABEL_33:
       v12 = (__int64 *)v14;
       v8 = v28;
     }
-    KeReleaseGuardedMutex(*(PKGUARDED_MUTEX *)(v5 + 16));
+    KeReleaseGuardedMutex(*((PKGUARDED_MUTEX *)FsContext2 + 2));
     if ( v9 == -1073741789 )
     {
       v9 = 0;
-      PiUEventNotifyClientPendingEvent(v5);
+      PiUEventNotifyClientPendingEvent((__int64)FsContext2);
     }
-    *(_QWORD *)(a5 + 8) = a4 - v11;
+    a5->Information = a4 - v11;
   }
   else
   {

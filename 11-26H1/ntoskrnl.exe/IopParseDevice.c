@@ -859,7 +859,7 @@ LABEL_55:
         {
           --CurrentThread->KernelApcDisable;
           ExAcquireResourceSharedLite(&IopSecurityResource, 1u);
-          v190 = SeFastTraverseCheck(*(_QWORD *)(v13 + 272), (__int64)v12, 32) & 1;
+          v190 = SeFastTraverseCheck(*(_QWORD *)(v13 + 272), v12, 32) & 1;
           v15 = v190 | v15 & 0xDE;
           if ( !v190 )
           {
@@ -1030,7 +1030,7 @@ LABEL_224:
                   &v228,
                   AbsoluteObjectName,
                   &ObjectTypeName,
-                  (__int64)CurrentThread,
+                  CurrentThread,
                   0) )
           {
             goto LABEL_447;
@@ -1077,7 +1077,7 @@ LABEL_224:
                   &v228,
                   AbsoluteObjectName,
                   &ObjectTypeName,
-                  (__int64)CurrentThread,
+                  CurrentThread,
                   0) )
           {
             goto LABEL_447;
@@ -1128,7 +1128,7 @@ LABEL_224:
       v93 = STATUS_INVALID_PARAMETER;
       goto LABEL_183;
     }
-    if ( IopVerifyDeviceObjectOnStack((__int64)AttachedDevice, *(_QWORD *)(a8 + 176), 1) )
+    if ( IopVerifyDeviceObjectOnStack(AttachedDevice, *(_QWORD *)(a8 + 176), 1) )
     {
       AttachedDevice = *(PDEVICE_OBJECT *)(a8 + 176);
       *(_QWORD *)v225 = AttachedDevice;
@@ -1224,7 +1224,7 @@ LABEL_90:
                 &v228,
                 AbsoluteObjectName,
                 &ObjectTypeName,
-                (__int64)CurrentThread,
+                CurrentThread,
                 1) )
         {
           IopDecrementDeviceObjectRef(v95, 0, 0LL, v96);
@@ -1355,7 +1355,7 @@ LABEL_219:
     if ( (*(_DWORD *)(a8 + 152) & 4) != 0 )
     {
       *(_QWORD *)&Src.Data1 = 0LL;
-      if ( IopCheckStackForTransactionSupport((__int64)AttachedDevice)
+      if ( IopCheckStackForTransactionSupport(AttachedDevice)
         || *(_DWORD *)(a8 + 88) == 1 && (DesiredAccess & 0xFEEDFF56) == 0 && (*(_BYTE *)(a8 + 70) & 6) == 0
         || *(_BYTE *)(a8 + 137) )
       {
@@ -1379,7 +1379,7 @@ LABEL_585:
                                  0);
         if ( SetSpecificExtension >= 0 )
         {
-          SetSpecificExtension = IopGetSetSpecificExtension((__int64)v63, 0, 0x10u, 1, &Src, 0LL);
+          SetSpecificExtension = IopGetSetSpecificExtension(v63, 0, 0x10u, 1, &Src, 0LL);
           if ( SetSpecificExtension >= 0 )
           {
             *(_OWORD *)*(_QWORD *)&Src.Data1 = *(_OWORD *)*(_QWORD *)(a8 + 184);
@@ -1463,7 +1463,7 @@ LABEL_519:
     {
       goto LABEL_606;
     }
-    v107 = IopGetSetSpecificExtension((__int64)v63, 7, 0x10u, 1, &Src, 0LL);
+    v107 = IopGetSetSpecificExtension(v63, 7, 0x10u, 1, &Src, 0LL);
     AccessStatus = v107;
     if ( v107 < 0 )
     {
@@ -1501,7 +1501,7 @@ LABEL_103:
       FileObjectExtension = (volatile signed __int32 *)v63->FileObjectExtension;
       if ( !FileObjectExtension )
       {
-        if ( (int)IopAllocateFileObjectExtensionSlow((__int64)v63, (__int64 **)&Src, 0) < 0 )
+        if ( (int)IopAllocateFileObjectExtensionSlow(v63, (__int64 **)&Src, 0) < 0 )
         {
           goto LABEL_110;
         }
@@ -1521,7 +1521,7 @@ LABEL_190:
       v65 = (volatile signed __int32 *)v63->FileObjectExtension;
       if ( !v65 )
       {
-        if ( (int)IopAllocateFileObjectExtensionSlow((__int64)v63, (__int64 **)&Src, 0) < 0 )
+        if ( (int)IopAllocateFileObjectExtensionSlow(v63, (__int64 **)&Src, 0) < 0 )
         {
           goto LABEL_110;
         }
@@ -1823,7 +1823,7 @@ LABEL_123:
       }
       AccessStatus = IopSymlinkCreateECP(
                        (IRP *)v58,
-                       (__int64)v63,
+                       v63,
                        &AbsoluteObjectName->Length,
                        AbsoluteObjectName->Length - SourceString->Length,
                        &Length[1]);
@@ -1860,7 +1860,7 @@ LABEL_335:
       {
         v118 = IopCheckAndUpdateStopOnSymlinkEcp((__int64)v133, *(_DWORD *)(v58 + 56), (__int64)P);
       }
-      IopSymlinkProcessReparse((IRP *)v58, (__int64)v63, v136, v118);
+      IopSymlinkProcessReparse((IRP *)v58, v63, v136, v118);
       v137 = *(_QWORD *)(v58 + 56) - 2684354563LL;
       if ( v137 > 0x16 )
       {
@@ -1944,7 +1944,7 @@ LABEL_277:
     if ( (v15 & 4) != 0 )
     {
       *(_QWORD *)(v58 + 152) = CurrentThread;
-      IopDequeueIrpFromThread((_QWORD *)v58);
+      IopDequeueIrpFromThread((IRP *)v58);
     }
     if ( (*(_BYTE *)(v58 + 16) & 0x30) == 0x30 )
     {
@@ -2050,7 +2050,7 @@ LABEL_277:
             if ( FastIoQueryBasicInfo )
             {
               v129 = (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject)
-                   ? VfFastIoSnapState((__int64)DriverObject)
+                   ? VfFastIoSnapState(DriverObject)
                    : 0LL;
               v249 = v129;
               LOBYTE(v121) = 1;
@@ -2106,7 +2106,7 @@ LABEL_277:
               if ( FastIoQueryNetworkOpenInfo )
               {
                 v154 = (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(RelatedDeviceObject->DriverObject)
-                     ? VfFastIoSnapState((__int64)DriverObject)
+                     ? VfFastIoSnapState(DriverObject)
                      : 0LL;
                 LOBYTE(v121) = 1;
                 v125 = guard_dispatch_icall_no_overrides(
@@ -2138,7 +2138,7 @@ LABEL_277:
       }
 LABEL_313:
       *(_DWORD *)(a8 + 32) = -1096154543;
-      IopCloseFile(0LL, (ULONG_PTR)v63, 1LL, 1LL, 0LL);
+      IopCloseFile(0LL, v63, 1LL, 1LL, 0LL);
       ObfDereferenceObject(v63);
       *(_QWORD *)(a8 + 8) = 0LL;
       result = (unsigned int)AccessStatus;

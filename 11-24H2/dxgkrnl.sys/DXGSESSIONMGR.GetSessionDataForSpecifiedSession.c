@@ -28,7 +28,7 @@ struct DXGSESSIONDATA *__fastcall DXGSESSIONMGR::GetSessionDataForSpecifiedSessi
   __int64 v8; // r8
   int v9; // r9d
   __int64 v10; // rbx
-  __int64 v11; // rdi
+  struct DXGSESSIONDATA *v11; // rdi
   struct _KTHREAD **v13; // [rsp+50h] [rbp-18h] BYREF
   char v14; // [rsp+58h] [rbp-10h]
 
@@ -101,7 +101,7 @@ struct DXGSESSIONDATA *__fastcall DXGSESSIONMGR::GetSessionDataForSpecifiedSessi
   else
   {
     v10 = (__int64)v13;
-    v11 = *(_QWORD *)(*((_QWORD *)this + 6) + 8 * v2);
+    v11 = *(struct DXGSESSIONDATA **)(*((_QWORD *)this + 6) + 8 * v2);
     v14 = 0;
     if ( v13[3] != KeGetCurrentThread() )
     {
@@ -121,6 +121,6 @@ struct DXGSESSIONDATA *__fastcall DXGSESSIONMGR::GetSessionDataForSpecifiedSessi
       ExReleasePushLockExclusiveEx((PULONG_PTR)(v10 + 8), 0);
     }
     KeLeaveCriticalRegion();
-    return (struct DXGSESSIONDATA *)v11;
+    return v11;
   }
 }

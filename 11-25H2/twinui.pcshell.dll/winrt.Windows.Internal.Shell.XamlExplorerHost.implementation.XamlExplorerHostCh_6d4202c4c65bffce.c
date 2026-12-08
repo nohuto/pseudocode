@@ -16,7 +16,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
         UINT_PTR uIdSubclass,
         DWORD_PTR dwRefData)
 {
-  __int64 v7; // rbx
+  DWORD_PTR v7; // rbx
   LPARAM v8; // r9
   UINT v9; // r10d
   WPARAM v10; // r11

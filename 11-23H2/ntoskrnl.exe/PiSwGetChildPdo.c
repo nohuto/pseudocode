@@ -74,7 +74,7 @@ PDEVICE_OBJECT __fastcall PiSwGetChildPdo(PDEVICE_OBJECT DeviceObject, __int64 a
       *(_DWORD *)(v22 + 8) &= ~8u;
       if ( (*(_DWORD *)(v22 + 8) & 4) != 0 )
       {
-        PiSwProcessRemove(*(_QWORD *)(PdoAssociation + 40), 0);
+        PiSwProcessRemove(*(PDEVICE_OBJECT *)(PdoAssociation + 40), 0);
       }
     }
     goto LABEL_7;

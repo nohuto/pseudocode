@@ -43,10 +43,10 @@ __int64 __fastcall SymCryptModExpSquareAndMultiply32(
   {
     if ( (ValueLsbits32 & 1) != 0 )
     {
-      SymCryptModMul(a1, (__int64)v12);
+      SymCryptModMul((PRKSEMAPHORE)a1, (__int64)v12);
     }
     SymCryptModSquare(a1);
     ValueLsbits32 >>= 1;
   }
-  return SymCryptModMul(a1, (__int64)v12);
+  return SymCryptModMul((PRKSEMAPHORE)a1, (__int64)v12);
 }

@@ -37,8 +37,7 @@ __int64 __fastcall _GetThumbnailHandlerAndStreamFromUrl(
   {
     ppURI = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppURI);
-    if ( CreateUri(a2, 4u, 0LL, &ppURI) >= 0
-      || (v8 = BindCtx_AddObjectParam_7((__int64)ppbc, v9, (CDummyUnknown *)a1), v8 >= 0) )
+    if ( CreateUri(a2, 4u, 0LL, &ppURI) >= 0 || (v8 = BindCtx_AddObjectParam_7(ppbc, v9, (CDummyUnknown *)a1), v8 >= 0) )
     {
       ppv = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);

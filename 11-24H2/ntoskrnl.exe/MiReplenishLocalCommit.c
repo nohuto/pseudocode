@@ -7,7 +7,11 @@
  *     MiUpdateCommitCounts
  */
 
-unsigned __int64 __fastcall MiReplenishLocalCommit(__int64 a1, __int64 a2, unsigned __int64 a3, unsigned __int64 a4)
+unsigned __int64 __fastcall MiReplenishLocalCommit(
+        __int64 a1,
+        struct _KPRCB *a2,
+        unsigned __int64 a3,
+        unsigned __int64 a4)
 {
   unsigned __int64 result; // rax
   __int64 i; // rdx
@@ -17,10 +21,10 @@ unsigned __int64 __fastcall MiReplenishLocalCommit(__int64 a1, __int64 a2, unsig
   if ( a3 == result )
   {
     MiUpdateCommitCounts(a1, a3, a4, 0);
-    _m_prefetchw((const void *)(a2 + 35736));
-    for ( i = *(unsigned int *)(a2 + 35736); i + a4 <= 0x200; i = (int)result )
+    _m_prefetchw((const void *)&a2->CachedCommit);
+    for ( i = a2->CachedCommit; i + a4 <= 0x200; i = (int)result )
     {
-      result = (unsigned int)_InterlockedCompareExchange((volatile signed __int32 *)(a2 + 35736), i + a4, i);
+      result = (unsigned int)_InterlockedCompareExchange((volatile signed __int32 *)&a2->CachedCommit, i + a4, i);
       if ( (int)result == i )
       {
         return result;

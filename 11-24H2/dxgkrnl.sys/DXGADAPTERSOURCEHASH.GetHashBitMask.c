@@ -14,11 +14,11 @@
 __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitMask(struct _KTHREAD **this)
 {
   struct _KTHREAD **v1; // rsi
-  DXGADAPTERSOURCEHASH *v2; // rbx
+  struct _KTHREAD **v2; // rbx
   __int64 v3; // rcx
   __int64 v4; // r8
   int v5; // r9d
-  DXGADAPTERSOURCEHASH *v6; // rbx
+  struct _KTHREAD **v6; // rbx
   int v7; // ecx
   unsigned int v8; // edi
   __int64 v11; // rdx
@@ -29,10 +29,10 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitMask(struct _KTHREAD **this)
   __int64 v16; // r8
   __int64 v17; // rdx
   __int64 v18; // r8
-  DXGADAPTERSOURCEHASH *v19; // [rsp+60h] [rbp-28h]
+  struct _KTHREAD **v19; // [rsp+60h] [rbp-28h]
   char v20; // [rsp+68h] [rbp-20h]
 
-  v19 = (DXGADAPTERSOURCEHASH *)this;
+  v19 = this;
   v20 = 0;
   v1 = this;
   if ( !this )
@@ -50,7 +50,7 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitMask(struct _KTHREAD **this)
   }
   v2 = v19;
   KeEnterCriticalRegion();
-  if ( *((struct _KTHREAD **)v2 + 3) == KeGetCurrentThread() )
+  if ( v2[3] == KeGetCurrentThread() )
   {
     if ( *((int *)v2 + 8) <= 0 )
     {
@@ -81,7 +81,7 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitMask(struct _KTHREAD **this)
       _InterlockedAdd64((volatile signed __int64 *)v2 + 2, 1uLL);
       ExAcquirePushLockExclusiveEx((PULONG_PTR)v2 + 1, 0);
     }
-    if ( *((_QWORD *)v2 + 3) )
+    if ( v2[3] )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 545;
@@ -117,14 +117,14 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitMask(struct _KTHREAD **this)
         }
       }
     }
-    *((_QWORD *)v2 + 3) = KeGetCurrentThread();
+    v2[3] = KeGetCurrentThread();
     *((_DWORD *)v2 + 8) = 1;
   }
   v6 = v19;
   v7 = 32 - *((_DWORD *)v1 + 17);
   v20 = 0;
   v8 = 0xFFFFFFFF >> v7 << v7;
-  if ( *((struct _KTHREAD **)v19 + 3) != KeGetCurrentThread() )
+  if ( v19[3] != KeGetCurrentThread() )
   {
     WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)v19, 0LL, 0LL);
     WdLogGlobalForLineNumber = 568;
@@ -143,7 +143,7 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitMask(struct _KTHREAD **this)
   }
   if ( (*((_DWORD *)v6 + 8))-- == 1 )
   {
-    *((_QWORD *)v6 + 3) = 0LL;
+    v6[3] = 0LL;
     ExReleasePushLockExclusiveEx((PULONG_PTR)v6 + 1, 0);
   }
   KeLeaveCriticalRegion();

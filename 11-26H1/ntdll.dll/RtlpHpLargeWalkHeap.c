@@ -9,7 +9,7 @@
 
 __int64 __fastcall RtlpHpLargeWalkHeap(__int64 a1, unsigned __int64 *a2)
 {
-  __int64 v2; // r11
+  unsigned __int64 *v2; // r11
   __int64 v3; // r10
   unsigned __int64 v4; // rdx
   __int64 *v5; // rcx
@@ -20,7 +20,7 @@ __int64 __fastcall RtlpHpLargeWalkHeap(__int64 a1, unsigned __int64 *a2)
   unsigned __int64 v11; // rcx
   _QWORD *v12; // rdx
 
-  v2 = (__int64)a2;
+  v2 = a2;
   v3 = a1;
   v4 = *a2;
   if ( v4 )
@@ -77,6 +77,6 @@ __int64 __fastcall RtlpHpLargeWalkHeap(__int64 a1, unsigned __int64 *a2)
       return 2147483674LL;
     }
   }
-  RtlpHpLargeAllocReport(v3, v7, v2);
+  RtlpHpLargeAllocReport(v3, v7, (__int64)v2);
   return 0LL;
 }

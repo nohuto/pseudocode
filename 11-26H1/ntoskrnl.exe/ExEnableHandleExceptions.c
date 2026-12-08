@@ -12,16 +12,16 @@ bool __fastcall ExEnableHandleExceptions(__int64 a1, bool a2, __int64 a3, struct
 {
   struct _KTHREAD *CurrentThread; // rsi
   __int64 v7; // rcx
-  char v8; // cl
+  __int64 v8; // rcx
   int v10; // eax
   bool v11; // zf
 
   CurrentThread = KeGetCurrentThread();
-  ExpLockHandleTableExclusive(a1, (__int64)CurrentThread, a3, a4);
+  ExpLockHandleTableExclusive(a1, CurrentThread, a3, a4);
   v7 = *(_QWORD *)(a1 + 96);
   if ( !v7 )
   {
-    v8 = *(_BYTE *)(a1 + 44);
+    v8 = *(unsigned __int8 *)(a1 + 44);
     if ( (v8 & 2) != 0 )
     {
       a2 = a2;

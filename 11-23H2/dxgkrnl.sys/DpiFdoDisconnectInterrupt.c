@@ -7,15 +7,15 @@
  *     <none>
  */
 
-void __fastcall DpiFdoDisconnectInterrupt(__int64 a1)
+void __fastcall DpiFdoDisconnectInterrupt(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rdx
+  PVOID DeviceExtension; // rdx
   _IO_DISCONNECT_INTERRUPT_PARAMETERS Parameters; // [rsp+20h] [rbp-18h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   *(&Parameters.Version + 1) = 0;
-  Parameters.Version = *(_DWORD *)(v1 + 1360);
-  Parameters.ConnectionContext.Generic = *(PVOID *)(v1 + 1368);
-  *(_QWORD *)(v1 + 1368) = 0LL;
+  Parameters.Version = *((_DWORD *)DeviceExtension + 340);
+  Parameters.ConnectionContext.Generic = (PVOID)*((_QWORD *)DeviceExtension + 171);
+  *((_QWORD *)DeviceExtension + 171) = 0LL;
   IoDisconnectInterruptEx(&Parameters);
 }

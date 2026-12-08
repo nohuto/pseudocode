@@ -85,7 +85,7 @@ void __fastcall NtfsAddNameToParent(
 LABEL_24:
       if ( *v17 == 2 )
       {
-        if ( (int)TxfCheckNamePair((__int64)a1, a2, (__int64)(a11 + 8), (__int64)&DestinationString, 0) >= 0
+        if ( (int)TxfCheckNamePair((__int64)a1, a2, (const UNICODE_STRING *)a11 + 1, &DestinationString, 0) >= 0
           && NtfsAddTunneledNtfsOnlyName(a1, a2, a3, a11 + 8, a6) )
         {
           a12 = 0LL;
@@ -111,7 +111,7 @@ LABEL_17:
   {
     if ( a1[24].Blink )
     {
-      v28 = TxfCheckName((__int64)a1, a2, (__int64)&DestinationString, a8);
+      v28 = TxfCheckName((__int64)a1, a2, &DestinationString, a8);
       if ( *v17 == 1 && v28 <= 1 )
       {
         *v17 = 0;

@@ -21,7 +21,7 @@ __int64 __fastcall RaidAdapterStorageTcgSetLockingObjectMetadata(__int64 a1, _IR
   unsigned int v9; // ecx
   int TcgProperties; // edi
   const wchar_t *v11; // r8
-  __int128 v13; // [rsp+B8h] [rbp-70h] BYREF
+  UNICODE_STRING v13; // [rsp+B8h] [rbp-70h] BYREF
   __int128 v14; // [rsp+C8h] [rbp-60h] BYREF
   char v15[32]; // [rsp+D8h] [rbp-50h] BYREF
 
@@ -103,7 +103,7 @@ LABEL_18:
   {
     if ( v5 )
     {
-      RaidDriverGetName(*(_QWORD *)(a1 + 16), (__int64)&v13);
+      RaidDriverGetName(*(_QWORD *)(a1 + 16), &v13);
       if ( (byte_1C0093A07 & 4) != 0 )
       {
         v11 = (const wchar_t *)&unk_1C0082788;
@@ -121,7 +121,7 @@ LABEL_18:
           SBYTE2(RaidNullAddress),
           (__int64)&v14,
           a1 + 5000,
-          *((const wchar_t **)&v13 + 1),
+          v13.Buffer,
           byte_1C0082FE6,
           byte_1C0082FE6,
           byte_1C0082FE6,

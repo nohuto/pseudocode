@@ -7,9 +7,9 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
+__int64 __fastcall DpiFdoConnectInterrupt(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rbx
+  char *DeviceExtension; // rbx
   unsigned __int8 v2; // si
   __int64 v4; // r15
   int InterruptIrqlForChain; // eax
@@ -24,11 +24,11 @@ __int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
   _IO_CONNECT_INTERRUPT_PARAMETERS Parameters; // [rsp+20h] [rbp-50h] BYREF
   unsigned __int8 v15; // [rsp+90h] [rbp+20h] BYREF
 
-  v1 = a1[8];
+  DeviceExtension = (char *)a1->DeviceExtension;
   v2 = 0;
   v15 = 0;
-  v4 = *(_QWORD *)(v1 + 40);
-  if ( *(_DWORD *)(v1 + 504) )
+  v4 = *((_QWORD *)DeviceExtension + 5);
+  if ( *((_DWORD *)DeviceExtension + 126) )
   {
     InterruptIrqlForChain = DpiLdaGetInterruptIrqlForChain((__int64)a1, &v15);
     v2 = v15;
@@ -36,7 +36,7 @@ __int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
   }
   else
   {
-    v7 = *(_QWORD *)(v1 + 1312);
+    v7 = *((_QWORD *)DeviceExtension + 164);
     v8 = 0;
     v6 = -1073741275;
     if ( v7 )
@@ -64,12 +64,12 @@ __int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
   }
   if ( v6 < 0 )
   {
-    if ( !*(_BYTE *)(v1 + 480)
-      && !*(_BYTE *)(v1 + 2719)
-      && !*(_BYTE *)(v1 + 1158)
-      && !*(_BYTE *)(v1 + 2720)
-      && !*(_BYTE *)(v1 + 2716)
-      && !*(_BYTE *)(v1 + 2721) )
+    if ( !DeviceExtension[480]
+      && !DeviceExtension[2719]
+      && !DeviceExtension[1158]
+      && !DeviceExtension[2720]
+      && !DeviceExtension[2716]
+      && !DeviceExtension[2721] )
     {
       WdLogSingleEntry1(3LL, (__int64)a1);
       WdLogGlobalForLineNumber = 502;
@@ -80,10 +80,10 @@ __int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
   if ( *(_QWORD *)(v4 + 184) )
   {
     WdLogSingleEntry1(4LL, v2);
-    Parameters.FullySpecified.PhysicalDeviceObject = *(PDEVICE_OBJECT *)(v1 + 152);
-    Parameters.FullySpecified.InterruptObject = (PKINTERRUPT *)(v1 + 1392);
+    Parameters.FullySpecified.PhysicalDeviceObject = (PDEVICE_OBJECT)*((_QWORD *)DeviceExtension + 19);
+    Parameters.FullySpecified.InterruptObject = (PKINTERRUPT *)(DeviceExtension + 1392);
     Parameters.FullySpecified.ServiceRoutine = (PKSERVICE_ROUTINE)DpiFdoMessageInterruptRoutine;
-    Parameters.FullySpecified.SpinLock = *(PKSPIN_LOCK *)(v1 + 1480);
+    Parameters.FullySpecified.SpinLock = (PKSPIN_LOCK)*((_QWORD *)DeviceExtension + 185);
     Parameters.MessageBased.FallBackServiceRoutine = (PKSERVICE_ROUTINE)DpiFdoLineInterruptRoutine;
     WdLogGlobalForLineNumber = 536;
     Parameters.Version = 3;
@@ -93,8 +93,8 @@ __int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
     v6 = v13;
     if ( v13 >= 0 )
     {
-      *(_DWORD *)(v1 + 1384) = Parameters.Version;
-      *(_QWORD *)(v1 + 1400) = *Parameters.FullySpecified.InterruptObject;
+      *((_DWORD *)DeviceExtension + 346) = Parameters.Version;
+      *((_QWORD *)DeviceExtension + 175) = *Parameters.FullySpecified.InterruptObject;
     }
     else
     {
@@ -107,7 +107,7 @@ __int64 __fastcall DpiFdoConnectInterrupt(_QWORD *a1)
     }
     return (unsigned int)v6;
   }
-  if ( *(_BYTE *)(v1 + 1153) )
+  if ( DeviceExtension[1153] )
   {
     return 3221226021LL;
   }

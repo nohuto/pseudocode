@@ -28,7 +28,7 @@ __int64 __fastcall MiReleaseLargePdeMappings(__int64 a1, __int64 a2, BOOL a3)
   __int64 v7; // rdx
   __int64 v8; // r15
   __int64 v9; // rdx
-  char *AnyMultiplexedVm; // rbx
+  _KPROCESS *AnyMultiplexedVm; // rbx
   unsigned __int64 v11; // r14
   unsigned __int64 v12; // rdi
   unsigned __int64 v13; // rsi
@@ -42,33 +42,32 @@ __int64 __fastcall MiReleaseLargePdeMappings(__int64 a1, __int64 a2, BOOL a3)
   unsigned __int64 v21; // rbx
   int v22; // r12d
   bool v23; // zf
-  __int64 v24; // rdx
-  signed __int32 v26[8]; // [rsp+0h] [rbp-178h] BYREF
-  char v27; // [rsp+20h] [rbp-158h]
+  signed __int32 v25[8]; // [rsp+0h] [rbp-178h] BYREF
+  unsigned __int8 v26; // [rsp+20h] [rbp-158h]
   BOOL MayNeedFlush; // [rsp+24h] [rbp-154h]
-  char *v29; // [rsp+28h] [rbp-150h]
-  __int64 v30; // [rsp+30h] [rbp-148h]
-  unsigned __int64 v31; // [rsp+38h] [rbp-140h]
-  unsigned __int64 v32; // [rsp+40h] [rbp-138h]
-  unsigned __int64 v33; // [rsp+48h] [rbp-130h]
-  int *v34; // [rsp+50h] [rbp-128h]
-  __int64 v35; // [rsp+58h] [rbp-120h]
-  __int64 v36; // [rsp+60h] [rbp-118h]
-  _QWORD v37[24]; // [rsp+70h] [rbp-108h] BYREF
+  _KPROCESS *v28; // [rsp+28h] [rbp-150h]
+  __int64 v29; // [rsp+30h] [rbp-148h]
+  unsigned __int64 v30; // [rsp+38h] [rbp-140h]
+  unsigned __int64 v31; // [rsp+40h] [rbp-138h]
+  unsigned __int64 v32; // [rsp+48h] [rbp-130h]
+  int *v33; // [rsp+50h] [rbp-128h]
+  __int64 v34; // [rsp+58h] [rbp-120h]
+  __int64 v35; // [rsp+60h] [rbp-118h]
+  _QWORD v36[24]; // [rsp+70h] [rbp-108h] BYREF
 
   MayNeedFlush = a3;
-  v34 = (int *)a2;
-  memset(v37, 0, 0xB8uLL);
+  v33 = (int *)a2;
+  memset(v36, 0, 0xB8uLL);
   v5 = *(unsigned int *)(a2 + 4);
   v6 = 0LL;
   v7 = (*(_QWORD *)(a1 + 16) >> 9) & 0x7FFFFFFFF8LL;
-  v37[3] = 0LL;
-  v35 = v7 - 0x98000000000LL;
-  LODWORD(v37[1]) = 20;
+  v36[3] = 0LL;
+  v34 = v7 - 0x98000000000LL;
+  LODWORD(v36[1]) = 20;
   v8 = 0LL;
-  v36 = 0LL;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);
-  v29 = AnyMultiplexedVm;
+  v35 = 0LL;
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(3);
+  v28 = AnyMultiplexedVm;
   do
   {
     v11 = v9 + 8 * v5;
@@ -105,19 +104,19 @@ __int64 __fastcall MiReleaseLargePdeMappings(__int64 a1, __int64 a2, BOOL a3)
       }
     }
     v5 = HIDWORD(v12);
-    v31 = v5;
+    v30 = v5;
     v15 = v13 << 21;
-    v30 = v13 + v6;
+    v29 = v13 + v6;
     v16 = (((__int64)((v11 << 25) - v8) >> 16 << 25) - v8) >> 16;
-    v32 = v16;
-    v33 = v13 << 21;
+    v31 = v16;
+    v32 = v13 << 21;
     v17 = ((v11 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v27 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    v26 = MiLockWorkingSetShared(AnyMultiplexedVm);
     MiLockPageTableInternal((__int64)AnyMultiplexedVm, v17, 0);
     v18 = 0;
     if ( v13 )
     {
-      v19 = (__int64)v29;
+      v19 = (__int64)v28;
       v20 = MayNeedFlush;
       while ( 1 )
       {
@@ -151,17 +150,17 @@ LABEL_21:
         }
         if ( v20 )
         {
-          MiInsertLargeTbFlushEntry((__int64)v37, 1, v11);
+          MiInsertLargeTbFlushEntry((__int64)v36, 1, v11);
         }
         v11 += 8LL;
         if ( (v11 & 0xFFF) != 0 || (unsigned int)(v18 + 1) >= v13 )
         {
           if ( (unsigned int)++v18 >= v13 )
           {
-            v5 = v31;
-            v16 = v32;
-            AnyMultiplexedVm = v29;
-            v15 = v33;
+            v5 = v30;
+            v16 = v31;
+            AnyMultiplexedVm = v28;
+            v15 = v32;
             break;
           }
         }
@@ -175,22 +174,21 @@ LABEL_21:
       }
     }
     MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v17);
-    LOBYTE(v24) = v27;
-    MiUnlockWorkingSetShared(AnyMultiplexedVm, v24);
+    MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v26);
     if ( MayNeedFlush )
     {
-      MiFlushTbList(v37);
+      MiFlushTbList((__int64)v36);
       if ( v5 )
       {
-        _InterlockedOr(v26, 0);
-        MayNeedFlush = MiTbFlushTimeStampMayNeedFlush(*v34, KiTbFlushTimeStamp, -1);
+        _InterlockedOr(v25, 0);
+        MayNeedFlush = MiTbFlushTimeStampMayNeedFlush(*v33, KiTbFlushTimeStamp, -1);
       }
     }
     MiReturnSystemVa(v16, v15 + v16, 13, 0LL);
-    v9 = v35;
-    v6 = v30;
-    v8 = v36;
+    v9 = v34;
+    v6 = v29;
+    v8 = v35;
   }
   while ( v5 );
-  return v30;
+  return v29;
 }

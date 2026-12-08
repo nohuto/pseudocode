@@ -17,7 +17,7 @@ __int64 __fastcall SwitchItemFactory_CreateInstance(const struct _GUID *a1, void
   int v4; // ebx
   unsigned __int64 v5; // r9
   __int64 v6; // rdx
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   volatile int *v8; // rcx
   volatile int *v9; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]

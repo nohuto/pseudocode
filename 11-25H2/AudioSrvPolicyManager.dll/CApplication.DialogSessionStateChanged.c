@@ -21,12 +21,12 @@ void __fastcall CApplication::DialogSessionStateChanged(CApplication *this, int 
   v5 = (unsigned int)(a2 + *((_DWORD *)this + 170));
   v8 = v2;
   *((_DWORD *)this + 170) = v5;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = v5;
-    WPP_SF_dd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, v5, a2, v7);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x23u, v5, a2, v7);
   }
   v6 = *((_DWORD *)this + 170);
   if ( v6 >= 0 )

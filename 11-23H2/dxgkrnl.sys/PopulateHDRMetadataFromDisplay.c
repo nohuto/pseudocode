@@ -74,7 +74,7 @@ __int64 __fastcall PopulateHDRMetadataFromDisplay(
           LODWORD(v10) = -1073741822;
           goto LABEL_20;
         }
-        AdvancedColorMetadataOverride = MonitorGetAdvancedColorMetadataOverride(v21[0], (__int64)a3);
+        AdvancedColorMetadataOverride = MonitorGetAdvancedColorMetadataOverride(v21[0], a3);
         v10 = AdvancedColorMetadataOverride;
         if ( AdvancedColorMetadataOverride >= 0 )
         {

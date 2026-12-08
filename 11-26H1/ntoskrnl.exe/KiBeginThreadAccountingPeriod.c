@@ -193,7 +193,7 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
           }
         }
       }
-      KiInsertDeferredPreemptionApc(a1, (__int64)CurrentThread, 1);
+      KiInsertDeferredPreemptionApc(a1, CurrentThread, 1);
     }
 LABEL_23:
     if ( KiHgsPlusEnabled )

@@ -120,7 +120,7 @@ __int64 __fastcall CMVPEditControl::_LoadControl(HWND *this, struct IAggregateMu
     (char **)&v27,
     2LL);
   v25 = 0LL;
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&v25);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&v25);
   if ( CPropertyControlBase::GetAccPropServices((CPropertyControlBase *)this, &v25) >= 0 )
   {
     lpVtbl = v25->lpVtbl;

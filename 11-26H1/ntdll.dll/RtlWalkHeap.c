@@ -12,8 +12,8 @@ NTSTATUS RtlWalkHeap(HANDLE HeapHandle, PRTL_HEAP_WALK_ENTRY Entry)
 {
   if ( *((_DWORD *)HeapHandle + 4) != -571548178 )
   {
-    return RtlpWalkHeap((__int64)HeapHandle, (__int64)Entry, 1);
+    return RtlpWalkHeap((__int64)HeapHandle, Entry, 1);
   }
   RtlpEnsureSegHeapLockedForWalk((__int64)HeapHandle);
-  return RtlpHpHeapWalk((__int64)HeapHandle, (__int64)Entry, 1);
+  return RtlpHpHeapWalk((__int64)HeapHandle, Entry, 1);
 }

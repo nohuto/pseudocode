@@ -106,7 +106,7 @@ __int64 __fastcall CFolderTypeDescription::_LoadTopViews(
       v7 = (struct _DSA *)*((_QWORD *)this + 148);
       if ( v7 )
       {
-        DSA_DestroyCallback(v7, DSA_ClearTopViewEntry, 0LL);
+        DSA_DestroyCallback(v7, (PFNDAENUMCALLBACK)DSA_ClearTopViewEntry, 0LL);
         *((_QWORD *)this + 148) = 0LL;
       }
       v8 = DSA_Create(32, 5);

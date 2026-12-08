@@ -28,7 +28,7 @@ char __fastcall COverlayContext::IsCandidateDirectFlipCompatible(
   __int64 v18; // [rsp+38h] [rbp-30h] BYREF
   int v19; // [rsp+40h] [rbp-28h]
   int v20; // [rsp+44h] [rbp-24h]
-  __int128 v21; // [rsp+48h] [rbp-20h] BYREF
+  struct tagRECT v21; // [rsp+48h] [rbp-20h] BYREF
 
   v12 = 0;
   if ( (*(unsigned __int8 (__fastcall **)(struct ISwapChainRealization *))(*(_QWORD *)a3 + 88LL))(a3) )
@@ -56,7 +56,8 @@ char __fastcall COverlayContext::IsCandidateDirectFlipCompatible(
           {
             if ( EqualRect((const RECT *)((char *)a4 + 20), (const RECT *)((char *)a4 + 36)) )
             {
-              v21 = *(_OWORD *)((*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)this + 160LL))(*(_QWORD *)this) + 20);
+              v21 = *(struct tagRECT *)((*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)this + 160LL))(*(_QWORD *)this)
+                                      + 20);
               if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(&v21, &v17) )
               {
                 if ( COverlayContext::IsPanelFitterCompatibleScale((__int64)this, a3, &v17, &v18)

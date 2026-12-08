@@ -27,7 +27,7 @@ __int64 __fastcall MiTrimViewLockProcessPte(__int64 a1, __int64 *a2)
   unsigned __int64 v14; // rdi
   __int64 v15; // rax
   volatile signed __int64 *v16; // rax
-  __int64 v17; // rcx
+  _KPROCESS *v17; // rcx
   unsigned __int64 v18; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 24) == 0LL;
@@ -35,7 +35,7 @@ __int64 __fastcall MiTrimViewLockProcessPte(__int64 a1, __int64 *a2)
   *a2 = 0LL;
   if ( v2 )
   {
-    v17 = *(_QWORD *)(a1 + 64) + 1024LL;
+    v17 = (_KPROCESS *)(*(_QWORD *)(a1 + 64) + 1024LL);
     *(_QWORD *)(a1 + 24) = v17;
     *(_BYTE *)(a1 + 264) = MiLockWorkingSetShared(v17);
     if ( (*(_DWORD *)(a1 + 4) & 1) != 0 && !*(_QWORD *)(a1 + 40) )

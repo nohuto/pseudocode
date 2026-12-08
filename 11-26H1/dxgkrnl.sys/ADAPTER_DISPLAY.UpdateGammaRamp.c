@@ -109,7 +109,7 @@ __int64 __fastcall ADAPTER_DISPLAY::UpdateGammaRamp(DXGADAPTER **this, unsigned 
           {
             goto LABEL_42;
           }
-          inited = ColorSpaceTransformInitIdentityTransform((__int64)(v7 + 8));
+          inited = ColorSpaceTransformInitIdentityTransform((struct _D3DKMDT_GAMMA_RAMP *)(v7 + 8));
         }
         LODWORD(v11) = inited;
         if ( inited < 0 )

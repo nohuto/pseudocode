@@ -21,7 +21,11 @@ void __fastcall CSwitchItemElement::SetFocused(CSwitchItemElement *this, char a2
 
   v5 = *((_QWORD *)this + 71);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v5);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v4, &v5, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v4,
+    &v5,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
   CMultitaskingViewElementBase::SetFocused(this, a2);
   if ( *((_BYTE *)this + 176) )

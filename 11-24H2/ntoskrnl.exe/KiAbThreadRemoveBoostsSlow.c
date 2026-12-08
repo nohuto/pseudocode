@@ -44,7 +44,8 @@ void __fastcall KiAbThreadRemoveBoostsSlow(struct _KTHREAD *a1, __int64 a2, int 
   __int64 *v24; // rsi
   unsigned __int8 v25; // al
   unsigned int v26; // edx
-  __int64 v27; // [rsp+40h] [rbp-48h] BYREF
+  unsigned __int8 v27; // [rsp+38h] [rbp-50h]
+  __int64 v28; // [rsp+40h] [rbp-48h] BYREF
 
   if ( a3 )
   {
@@ -63,15 +64,17 @@ void __fastcall KiAbThreadRemoveBoostsSlow(struct _KTHREAD *a1, __int64 a2, int 
     if ( (a3 & 0x3FFFFFFF) != 0 )
     {
       v9 = 0;
-      v27 = 0LL;
+      v28 = 0LL;
+      v27 = -1;
       if ( a4 )
       {
         v10 = a4;
       }
       else
       {
-        v10 = &v27;
+        v10 = &v28;
         CurrentIrql = KeGetCurrentIrql();
+        v27 = CurrentIrql;
         __writecr8(2uLL);
         if ( KiIrqlFlags )
         {
@@ -180,13 +183,13 @@ void __fastcall KiAbThreadRemoveBoostsSlow(struct _KTHREAD *a1, __int64 a2, int 
             }
             if ( (v9 & 0xF) == 0 )
             {
-              KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
             }
           }
           while ( v24 );
         }
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-        KiCheckForThreadDispatch(CurrentPrcb);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+        KiCheckForThreadDispatch(CurrentPrcb, v27);
       }
       v6 = a2;
     }

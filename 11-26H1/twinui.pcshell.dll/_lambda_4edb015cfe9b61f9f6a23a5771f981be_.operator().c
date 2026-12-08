@@ -117,9 +117,9 @@ __int64 __fastcall lambda_4edb015cfe9b61f9f6a23a5771f981be_::operator()(__int64 
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v25);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v25,
-      *(_QWORD *)(a1 + 8));
+      *(struct IInspectable **)(a1 + 8));
     v9 = lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(
-           &v19,
+           (HSTRING_HEADER *)&v19,
            *(_QWORD *)(a1 + 8),
            (__int64 *)&v25);
     v10 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::Foundation::IAsyncOperationCompletedHandler_impl_Windows::Foundation::Internal::AggregateType_bool_unsigned_char___::___Windows::Foundation::IAsyncOperation_bool____enum_ABI::Windows::Foundation::AsyncStatus__::DelegateInvokeHelper_Windows::Foundation::IAsyncOperationCompletedHandler_bool___lambda_b87bffec138a6adcdc30da192408acc3___1_Windows::Foundation::IAsyncOperation_bool____enum_ABI::Windows::Foundation::AsyncStatus___lambda_b87bffec138a6adcdc30da192408acc3___(

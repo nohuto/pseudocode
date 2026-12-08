@@ -26,6 +26,6 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread_::_1_::catch_7(
                 (__int64 *)(a2 + 80))
            + 270) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)(a2 + 80));
-  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete(*(__int64 **)(a2 + 88));
+  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete(*(IUnknown **)(a2 + 88));
   return 0LL;
 }

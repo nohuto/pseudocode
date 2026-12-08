@@ -52,7 +52,7 @@ __int64 __fastcall CDefView::MoveObjects(
                 ++v10;
                 *v11++ = v15[1];
               }
-              SafeRelease<IViewSettings>((__int64 *)v15);
+              SafeRelease<IViewSettings>((IUnknown *)v15);
               LODWORD(v15[1]) = -1;
             }
             ++a2;

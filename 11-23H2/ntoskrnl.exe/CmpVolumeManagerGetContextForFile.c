@@ -83,7 +83,7 @@ LABEL_27:
 LABEL_29:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CmpVolumeManager, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&CmpVolumeManager);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&CmpVolumeManager);
       }
       KeAbPostRelease((ULONG_PTR)&CmpVolumeManager);
 LABEL_13:

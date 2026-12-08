@@ -21,10 +21,10 @@ winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent
         winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *this)
 {
   _QWORD *v2; // rdi
-  __int64 *v3; // rax
-  __int64 *v4; // rax
+  struct IUnknown *v3; // rax
+  struct IUnknown *v4; // rax
   __int64 *v6; // [rsp+28h] [rbp-59h] BYREF
-  __int64 v7; // [rsp+30h] [rbp-51h] BYREF
+  struct IUnknown v7; // [rsp+30h] [rbp-51h] BYREF
   __int128 *v8; // [rsp+38h] [rbp-49h] BYREF
   int v9; // [rsp+40h] [rbp-41h]
   winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *v10; // [rsp+48h] [rbp-39h]
@@ -82,24 +82,24 @@ winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent
   *((_QWORD *)this + 76) = 0LL;
   *((_QWORD *)this + 77) = 0LL;
   winrt::Windows::Internal::Shell::TaskGroups::TaskGroupProvider::GetTaskGroupProvider(&v6);
-  v3 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-         &v6,
-         &v7);
+  v3 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                            &v6,
+                            &v7);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 57, v3);
-  if ( v7 )
+  if ( v7.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v7);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v7);
   }
   v8 = (__int128 *)((char *)this + 16);
-  v4 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupProvider<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupProvider>::CreateManager(
-         &v6,
-         &v7,
-         v2,
-         (__int64 *)&v8);
+  v4 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupProvider<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupProvider>::CreateManager(
+                            &v6,
+                            &v7,
+                            v2,
+                            (__int64 *)&v8);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 58, v4);
-  if ( v7 )
+  if ( v7.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v7);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v7);
   }
   v11 = winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost>;
   v12 = 0LL;

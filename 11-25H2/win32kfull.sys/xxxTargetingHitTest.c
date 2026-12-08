@@ -33,13 +33,13 @@ int *__fastcall xxxTargetingHitTest(
         unsigned int a7,
         int a8)
 {
-  tagRECT *v9; // r9
+  RECT *v9; // r9
   __int64 v10; // r11
   unsigned int v11; // r8d
   int v12; // r15d
   int v14; // ebx
   __int64 v15; // rsi
-  __int64 v16; // r13
+  int *v16; // r13
   bool v17; // zf
   tagRECT v18; // xmm0
   int v19; // ecx
@@ -55,7 +55,7 @@ int *__fastcall xxxTargetingHitTest(
   LONG left; // ebx
   tagRECT *v30; // rcx
   struct tagPOINT v31; // r8
-  int v32; // r9d
+  unsigned int v32; // r9d
   const RECT *v33; // rdx
   BOOL v34; // eax
   __int64 v35; // rcx
@@ -78,8 +78,8 @@ int *__fastcall xxxTargetingHitTest(
   __int64 v53; // rax
   __int64 v54; // r8
   __int64 v55; // rax
-  int v56; // [rsp+60h] [rbp-81h] BYREF
-  _BYTE v57[12]; // [rsp+64h] [rbp-7Dh] BYREF
+  unsigned int v56; // [rsp+60h] [rbp-81h] BYREF
+  unsigned int v57[3]; // [rsp+64h] [rbp-7Dh] BYREF
   int v58; // [rsp+70h] [rbp-71h] BYREF
   struct tagPOINT v59; // [rsp+78h] [rbp-69h] BYREF
   RECT *lprcSrc2; // [rsp+80h] [rbp-61h]
@@ -99,8 +99,9 @@ int *__fastcall xxxTargetingHitTest(
   v15 = a1;
   lprcSrc2 = a6;
   v16 = 0LL;
-  *(_QWORD *)v57 = a7;
+  v57[0] = a7;
   v58 = -2;
+  v57[1] = 0;
   *(_QWORD *)&v61.left = 0LL;
   if ( v14 != 1
     || PtInRect((const RECT *)(*(_QWORD *)(a1 + 40) + 88LL), (POINT)v10)
@@ -136,10 +137,10 @@ int *__fastcall xxxTargetingHitTest(
       {
         if ( (*(_BYTE *)(*(_QWORD *)(v15 + 40) + 31LL) & 0xC0) == 0x40 )
         {
-          return (int *)v16;
+          return v16;
         }
         v26 = 1;
-        *(_DWORD *)&v57[4] = 1;
+        v57[1] = 1;
       }
       else
       {
@@ -189,7 +190,7 @@ LABEL_41:
                              v22,
                              (struct tagPNTRWINDOWHITTTESTARGS *)a4,
                              lprcSrc2,
-                             *(__int16 *)v57) )
+                             v57[0]) )
         {
           rcSrc2 = *lprcSrc2;
           _TTUpdateBestTarget(
@@ -200,7 +201,7 @@ LABEL_41:
             0LL,
             0,
             &rcSrc2,
-            *(__int16 *)v57);
+            v57[0]);
         }
         return *(int **)v15;
       }
@@ -224,14 +225,14 @@ LABEL_41:
           v56 = v32;
           rcDst = v46;
           *(tagRECT *)BugCheckParameter3 = v46;
-          v48 = TouchTargetingRankForRect((RECT *)BugCheckParameter3, &rcDst, v47, 0LL, v25, *(unsigned int *)v57);
+          v48 = TouchTargetingRankForRect((RECT *)BugCheckParameter3, &rcDst, v47, 0LL, v25, v57[0]);
           v25 = 0LL;
           if ( v48 > 0xFFDu )
           {
             goto LABEL_27;
           }
           v31 = v59;
-          v32 = *(_DWORD *)&v57[4];
+          v32 = v57[1];
         }
         v17 = *(_DWORD *)(a4 + 88) == 1;
         v56 = v32;
@@ -256,7 +257,7 @@ LABEL_41:
               a2,
               (struct tagPNTRWINDOWHITTTESTARGS *)a4,
               (RECT *)BugCheckParameter3,
-              *(unsigned int *)v57);
+              v57[0]);
           }
         }
         if ( v12 != -2 && v12 != 1 )
@@ -265,14 +266,14 @@ LABEL_41:
           if ( *(_DWORD *)(a4 + 84) )
           {
             v49 = *(_QWORD *)(v15 + 40);
-            *(struct tagPOINT *)&v57[4] = v59;
-            LogicalToPhysicalDPIPoint((__int64)&v57[4], (__int64)&v59, *(unsigned int *)(v49 + 288), 0LL);
+            *(struct tagPOINT *)&v57[1] = v59;
+            LogicalToPhysicalDPIPoint((__int64)&v57[1], (__int64)&v59, *(unsigned int *)(v49 + 288), 0LL);
             v50 = (__int64)xxxDCEWindowHitTest(
                              *(struct tagWND **)(v15 + 112),
                              *(_DWORD *)a4,
                              *(_QWORD *)(a4 + 8),
                              *(_QWORD *)(a4 + 16),
-                             *(struct tagPOINT *)&v57[4],
+                             *(struct tagPOINT *)&v57[1],
                              a4 + 32,
                              *(_DWORD *)(a4 + 36));
           }
@@ -280,11 +281,11 @@ LABEL_41:
           {
             v50 = xxxWindowHitTest(*(_QWORD *)(v15 + 112), v59, (int *)(a4 + 32), *(_DWORD *)(a4 + 36));
           }
-          v16 = v50;
+          v16 = (int *)v50;
           if ( v50 )
           {
             v51 = ValidateHwnd(v50);
-            *(_QWORD *)&v57[4] = v51;
+            *(_QWORD *)&v57[1] = v51;
             if ( v51 )
             {
               *v62 = 1;
@@ -293,13 +294,13 @@ LABEL_41:
               *(tagRECT *)BugCheckParameter3 = rcDst;
               _TTUpdateBestTarget(
                 (struct tagPNTRWINDOWHITTTESTARGS *)a4,
-                *(struct tagWND **)&v57[4],
+                *(struct tagWND **)&v57[1],
                 0,
                 0LL,
                 0LL,
                 0,
                 (RECT *)BugCheckParameter3,
-                *(__int16 *)v57);
+                v57[0]);
             }
           }
           p_rcSrc2 = (__int64 *)&rcSrc2;
@@ -308,11 +309,11 @@ LABEL_17:
           v25 = 0LL;
           if ( v16 )
           {
-            return (int *)v16;
+            return v16;
           }
           goto LABEL_27;
         }
-        if ( *(_DWORD *)v57 == 2 )
+        if ( v57[0] == 2 )
         {
           Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(
             BugCheckParameter3,
@@ -320,14 +321,14 @@ LABEL_17:
           if ( *(_DWORD *)(a4 + 84) )
           {
             v52 = *(_QWORD *)(v15 + 40);
-            *(_QWORD *)&v57[4] = *(_QWORD *)&v61.right;
-            LogicalToPhysicalDPIPoint((__int64)&v57[4], (__int64)&v61.right, *(unsigned int *)(v52 + 288), 0LL);
+            *(_QWORD *)&v57[1] = *(_QWORD *)&v61.right;
+            LogicalToPhysicalDPIPoint((__int64)&v57[1], (__int64)&v61.right, *(unsigned int *)(v52 + 288), 0LL);
             v53 = (__int64)xxxDCEWindowHitTest(
                              *(struct tagWND **)(v15 + 112),
                              *(_DWORD *)a4,
                              *(_QWORD *)(a4 + 8),
                              *(_QWORD *)(a4 + 16),
-                             *(struct tagPOINT *)&v57[4],
+                             *(struct tagPOINT *)&v57[1],
                              a4 + 32,
                              *(_DWORD *)(a4 + 36));
           }
@@ -339,37 +340,37 @@ LABEL_17:
                     (int *)(a4 + 32),
                     *(_DWORD *)(a4 + 36));
           }
-          v16 = v53;
+          v16 = (int *)v53;
           if ( v53 )
           {
-            *(_QWORD *)&v57[4] = ValidateHwnd(v53);
-            if ( *(_QWORD *)&v57[4] )
+            *(_QWORD *)&v57[1] = ValidateHwnd(v53);
+            if ( *(_QWORD *)&v57[1] )
             {
               if ( v22 )
               {
                 v22 += _TTWindowPenalty((struct tagWND *)v15, (struct tagPNTRWINDOWHITTTESTARGS *)a4, v22);
               }
               if ( (unsigned int)TTBetterTarget(
-                                   *(struct tagWND **)&v57[4],
+                                   *(struct tagWND **)&v57[1],
                                    v22,
                                    (struct tagPNTRWINDOWHITTTESTARGS *)a4,
                                    lprcSrc2,
-                                   *(__int16 *)v57) )
+                                   v57[0]) )
               {
-                v54 = *(_QWORD *)&v57[4];
+                v54 = *(_QWORD *)&v57[1];
                 *v62 = 1;
                 rcDst = *lprcSrc2;
                 TransformRectBetweenCoordinateSpaces((__int64)&rcDst, (__int64)lprcSrc2, v54, v15);
                 rcSrc2 = rcDst;
                 _TTUpdateBestTarget(
                   (struct tagPNTRWINDOWHITTTESTARGS *)a4,
-                  *(struct tagWND **)&v57[4],
+                  *(struct tagWND **)&v57[1],
                   v22,
                   0LL,
                   0LL,
                   0,
                   &rcSrc2,
-                  *(__int16 *)v57);
+                  v57[0]);
               }
             }
           }
@@ -387,9 +388,9 @@ LABEL_17:
             *(_QWORD *)(v15 + 112));
           v35 = *(_QWORD *)(v15 + 112);
           rcSrc2 = rcDst;
-          v36 = xxxWindowHitTestWithTargeting(v35, v59, a4, &rcSrc2, *(unsigned __int16 *)v57);
+          v36 = xxxWindowHitTestWithTargeting(v35, v59, a4, &rcSrc2, LOWORD(v57[0]));
           --*(_DWORD *)(a4 + 88);
-          v16 = v36;
+          v16 = (int *)v36;
 LABEL_16:
           p_rcSrc2 = (__int64 *)BugCheckParameter3;
           goto LABEL_17;
@@ -406,7 +407,7 @@ LABEL_27:
                             v22,
                             (struct tagPNTRWINDOWHITTTESTARGS *)a4,
                             lprcSrc2,
-                            *(__int16 *)v57) )
+                            v57[0]) )
       {
         return *(int **)v15;
       }
@@ -431,7 +432,7 @@ LABEL_27:
                               v22,
                               (struct tagPNTRWINDOWHITTTESTARGS *)a4,
                               lprcSrc2,
-                              *(__int16 *)v57)
+                              v57[0])
           || (xxxSendNCHitTest(
                 (struct tagWND *)v15,
                 a2,
@@ -443,7 +444,7 @@ LABEL_27:
               v58 == -1) )
         {
           *v62 = 0;
-          return (int *)v16;
+          return v16;
         }
         v27 = v56;
       }
@@ -454,5 +455,5 @@ LABEL_27:
       goto LABEL_41;
     }
   }
-  return (int *)v16;
+  return v16;
 }

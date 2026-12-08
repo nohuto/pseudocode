@@ -40,7 +40,7 @@ __int64 __fastcall HUBPDO_EvtDevicePrepareHardware(__int64 a1)
   __int64 v4; // rcx
   int IsEnabledDeviceUsage; // eax
   __int64 v6; // r10
-  BOOL v7; // ecx
+  _BOOL8 v7; // rcx
   int v8; // eax
   __int64 v9; // rdx
   __int64 v10; // rcx
@@ -120,11 +120,11 @@ __int64 __fastcall HUBPDO_EvtDevicePrepareHardware(__int64 a1)
   _EVENT_DATA_DESCRIPTOR v85; // [rsp+208h] [rbp+60h] BYREF
   __int64 *v86; // [rsp+228h] [rbp+80h]
   __int64 v87; // [rsp+230h] [rbp+88h]
-  unsigned int *v88; // [rsp+238h] [rbp+90h]
+  char *v88; // [rsp+238h] [rbp+90h]
   __int64 v89; // [rsp+240h] [rbp+98h]
   int *v90; // [rsp+248h] [rbp+A0h]
   __int64 v91; // [rsp+250h] [rbp+A8h]
-  unsigned int *v92; // [rsp+258h] [rbp+B0h]
+  char *v92; // [rsp+258h] [rbp+B0h]
   __int64 v93; // [rsp+260h] [rbp+B8h]
   _WORD *v94; // [rsp+268h] [rbp+C0h]
   __int64 v95; // [rsp+270h] [rbp+C8h]
@@ -643,10 +643,10 @@ LABEL_29:
       v86 = &v60;
       *(_WORD *)v57 = *(_WORD *)(v3 + 1996);
       v60 = 16779264LL;
-      v88 = (unsigned int *)v57;
+      v88 = v57;
       LOWORD(v59) = *(_WORD *)(v3 + 1998);
       v90 = &v59;
-      v92 = &v58;
+      v92 = (char *)&v58;
       v94 = v109;
       v89 = 2LL;
       v91 = 2LL;
@@ -725,10 +725,10 @@ LABEL_29:
         v86 = &v60;
         LOWORD(v58) = *(_WORD *)(v3 + 1996);
         v87 = 8LL;
-        v88 = &v58;
+        v88 = (char *)&v58;
         LOWORD(v59) = *(_WORD *)(v3 + 1998);
         v90 = &v59;
-        v92 = (unsigned int *)v57;
+        v92 = v57;
         v94 = v109;
         v89 = 2LL;
         v91 = 2LL;

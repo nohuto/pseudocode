@@ -16,7 +16,7 @@ volatile signed __int32 *__fastcall FsRtlAcquireHeaderMutex(__int64 a1, volatile
   __int64 *v4; // rsi
   unsigned __int8 CurrentIrql; // r15
   int v6; // ebp
-  __int64 *v7; // rdi
+  _KLOCK_ENTRY *v7; // rdi
   int i; // r14d
   signed __int32 v9; // eax
   signed __int32 v10; // ett
@@ -35,7 +35,7 @@ volatile signed __int32 *__fastcall FsRtlAcquireHeaderMutex(__int64 a1, volatile
   if ( !_interlockedbittestandreset((volatile signed __int32 *)v2, 0) )
   {
     ++*(_DWORD *)(v2 + 16);
-    v7 = v4;
+    v7 = (_KLOCK_ENTRY *)v4;
     for ( i = 4; ; i = 2 )
     {
       v9 = *(_DWORD *)v2;
@@ -63,7 +63,7 @@ volatile signed __int32 *__fastcall FsRtlAcquireHeaderMutex(__int64 a1, volatile
       v6 = 3;
       if ( v7 )
       {
-        v7 = KeAbPreAcquire(v2, (__int64)v7);
+        v7 = (_KLOCK_ENTRY *)KeAbPreAcquire(v2, v7);
       }
     }
   }

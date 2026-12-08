@@ -27,11 +27,11 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IApplicat
   float v11; // xmm1_4
   __int64 v12; // rax
   unsigned __int64 v13; // rax
-  _QWORD *v15; // [rsp+20h] [rbp-38h] BYREF
+  float *v15; // [rsp+20h] [rbp-38h] BYREF
   _QWORD *v16; // [rsp+28h] [rbp-30h]
   __int64 v17[5]; // [rsp+30h] [rbp-28h] BYREF
 
-  v6 = std::hash<Microsoft::WRL::ComPtr<IApplicationView>>::operator()((__int64)a1, a3);
+  v6 = std::hash<Microsoft::WRL::ComPtr<IApplicationView>>::operator()((__int64)a1, (struct IUnknown *)a3);
   std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_Find_last<Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
     a1,
     v17,

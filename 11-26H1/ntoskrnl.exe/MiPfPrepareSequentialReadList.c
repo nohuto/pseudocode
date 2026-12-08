@@ -543,7 +543,7 @@ LABEL_78:
     MiInitializeDemandCoalesceContext((char *)v94, 16LL, 1uLL, 1);
     v17 = MiProtectionToCacheAttribute((v77 >> 1) & 0x1F);
     MiInitializePageChainPacket(v16, p_Blink, 2, 0LL, v36 + 1, v17, 0, -1LL, (__int64)v94, 9u, 0LL, v28, (__int64)v91);
-    MiGetPageChain(v91);
+    MiGetPageChain((__int64)v91);
     v18 = v93;
     if ( v93 )
     {

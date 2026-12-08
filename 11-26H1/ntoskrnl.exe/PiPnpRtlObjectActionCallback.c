@@ -37,7 +37,7 @@ __int64 __fastcall PiPnpRtlObjectActionCallback(int *a1, unsigned __int16 *a2, _
 {
   int v6; // r10d
   unsigned __int16 *v7; // r14
-  __int64 v8; // r11
+  int *v8; // r11
   unsigned int v9; // ebx
   _BYTE *v10; // rbx
   int v11; // edx
@@ -154,7 +154,7 @@ __int64 __fastcall PiPnpRtlObjectActionCallback(int *a1, unsigned __int16 *a2, _
   v108 = a3;
   v7 = a2;
   v110 = a2;
-  v8 = (__int64)a1;
+  v8 = a1;
   v111 = a1;
   v9 = -1073741822;
   if ( a4 == 8 )
@@ -274,7 +274,7 @@ LABEL_121:
             goto LABEL_24;
           }
           v6 = v108;
-          v8 = (__int64)v111;
+          v8 = v111;
         }
 LABEL_10:
         v7 = v110;
@@ -454,12 +454,12 @@ LABEL_199:
                   && CachedObjectPropertyData != -1073741789 )
                 {
                   v6 = v108;
-                  v8 = (__int64)v111;
+                  v8 = v111;
 LABEL_204:
                   v9 = 0;
                   if ( !*(_QWORD *)(a6 + 16) )
                   {
-                    PiPnpRtlCacheObjectBaseKey(v8, v110, v6, (_QWORD *)(a6 + 16));
+                    PiPnpRtlCacheObjectBaseKey((__int64)v8, v110, v6, (_QWORD *)(a6 + 16));
                   }
                   return v9;
                 }
@@ -1040,11 +1040,11 @@ LABEL_54:
   {
     v6 = v108;
     v7 = v110;
-    v8 = (__int64)v111;
+    v8 = v111;
 LABEL_58:
     if ( !*(_QWORD *)(a6 + 16) )
     {
-      PiPnpRtlCacheObjectBaseKey(v8, v7, v6, (_QWORD *)(a6 + 16));
+      PiPnpRtlCacheObjectBaseKey((__int64)v8, v7, v6, (_QWORD *)(a6 + 16));
     }
   }
   return v9;

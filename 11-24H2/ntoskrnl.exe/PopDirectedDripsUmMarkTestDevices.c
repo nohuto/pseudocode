@@ -70,7 +70,7 @@ __int64 PopDirectedDripsUmMarkTestDevices()
     }
     IoLockUnlockPnpDeviceTree(0);
     PopDirectedDripsNotify(PopDirectedDripsUmTestPermissive != 0 ? 5 : 3, (char *)&v7);
-    return PopReleaseRwLock(&PopDirectedDripsUmLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopDirectedDripsUmLock);
   }
   return result;
 }

@@ -32,7 +32,7 @@ __int64 __fastcall winrt::impl::produce<std::experimental::coroutine_traits<winr
   }
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v8,
-    (_QWORD *)v5);
+    (RTL_SRWLOCK *)v5);
   ReleaseSRWLockExclusive_0((PSRWLOCK)v4);
   v6 = v8;
   v8 = 0LL;

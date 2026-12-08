@@ -22,10 +22,10 @@ __int64 __fastcall PassThroughDropTarget::DragLeave(PassThroughDropTarget *this)
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 40LL))(v2);
     }
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 4);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 4);
   }
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 3);
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 3);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this);
   *((_QWORD *)this + 1) = 0LL;
   result = 0LL;
   *((_DWORD *)this + 4) = 0;

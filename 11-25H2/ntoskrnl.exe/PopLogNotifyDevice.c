@@ -10,10 +10,10 @@
  *     RtlStringCchCopyW
  */
 
-void *__fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, __int64 a3)
+void *__fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, PIRP a3)
 {
   void *result; // rax
-  __int64 v7; // rdx
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   __int64 v8; // rax
   int v9; // r11d
   __int64 v10; // rcx
@@ -21,10 +21,10 @@ void *__fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, __int64 a3)
   int v12; // r11d
   _QWORD v13[2]; // [rsp+30h] [rbp-D0h] BYREF
   char v14; // [rsp+40h] [rbp-C0h]
-  char v15; // [rsp+41h] [rbp-BFh]
-  char v16; // [rsp+42h] [rbp-BEh]
-  int v17; // [rsp+44h] [rbp-BCh]
-  int v18; // [rsp+48h] [rbp-B8h]
+  UCHAR MajorFunction; // [rsp+41h] [rbp-BFh]
+  UCHAR MinorFunction; // [rsp+42h] [rbp-BEh]
+  ULONG Options; // [rsp+44h] [rbp-BCh]
+  ULONG LowPart; // [rsp+48h] [rbp-B8h]
   wchar_t pszDest[112]; // [rsp+50h] [rbp-B0h] BYREF
   _QWORD *v20; // [rsp+130h] [rbp+30h] BYREF
   int v21; // [rsp+138h] [rbp+38h]
@@ -33,14 +33,14 @@ void *__fastcall PopLogNotifyDevice(__int64 a1, __int64 a2, __int64 a3)
   result = memset_0(v13, 0, 0x100uLL);
   if ( (xmmword_140FC7B50 & 0x8000) != 0 )
   {
-    v7 = *(_QWORD *)(a3 + 184);
+    CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
     v8 = *(_QWORD *)(a1 + 8);
     v13[0] = a3;
     v13[1] = *(_QWORD *)(v8 + 24);
-    v15 = *(_BYTE *)(v7 - 72);
-    v16 = *(_BYTE *)(v7 - 71);
-    v17 = *(_DWORD *)(v7 - 56);
-    v18 = *(_DWORD *)(v7 - 48);
+    MajorFunction = CurrentStackLocation[-1].MajorFunction;
+    MinorFunction = CurrentStackLocation[-1].MinorFunction;
+    Options = CurrentStackLocation[-1].Parameters.Create.Options;
+    LowPart = CurrentStackLocation[-1].Parameters.Read.ByteOffset.LowPart;
     if ( a2 )
     {
       v10 = *(_QWORD *)(a2 + 72);

@@ -20,9 +20,9 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
   __int64 v6; // rcx
   int v7; // ebx
   int D2DDevice; // eax
-  _QWORD *v9; // rsi
-  _QWORD *v10; // r14
-  __int64 v11; // rcx
+  struct CD2DResourceManager **v9; // rsi
+  struct CD2DResourceManager **v10; // r14
+  struct CD2DResourceManager *v11; // rcx
   DWORD v13; // r9d
   unsigned int v14; // [rsp+20h] [rbp-48h]
   __int64 v15; // [rsp+30h] [rbp-38h] BYREF
@@ -61,10 +61,10 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
       }
       else
       {
-        D2DDevice = (**(__int64 (__fastcall ***)(_QWORD, GUID *, char *))*v9)(
+        D2DDevice = (**(__int64 (__fastcall ***)(struct CD2DResourceManager *, GUID *, struct CD2DResourceManager **))*v9)(
                       *v9,
                       &GUID_46fdbfea_53f8_440c_b9e2_81dfec612a72,
-                      (char *)this + 192);
+                      this + 24);
         v7 = D2DDevice;
         if ( D2DDevice < 0 )
         {
@@ -72,7 +72,10 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
         }
         else
         {
-          D2DDevice = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 *))(*(_QWORD *)*v9 + 32LL))(*v9, 0LL, &v15);
+          D2DDevice = (*(__int64 (__fastcall **)(struct CD2DResourceManager *, _QWORD, __int64 *))(*(_QWORD *)*v9 + 32LL))(
+                        *v9,
+                        0LL,
+                        &v15);
           v7 = D2DDevice;
           if ( D2DDevice < 0 )
           {
@@ -81,10 +84,10 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
           else
           {
             v10 = this + 25;
-            D2DDevice = (**(__int64 (__fastcall ***)(__int64, GUID *, char *))v15)(
+            D2DDevice = (**(__int64 (__fastcall ***)(__int64, GUID *, struct CD2DResourceManager **))v15)(
                           v15,
                           &GUID_394ea6a3_0c34_4321_950b_6ca20f0be6c7,
-                          (char *)this + 200);
+                          this + 25);
             v7 = D2DDevice;
             if ( D2DDevice < 0 )
             {
@@ -92,10 +95,10 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
             }
             else
             {
-              D2DDevice = (**(__int64 (__fastcall ***)(_QWORD, GUID *, char *))*v10)(
+              D2DDevice = (**(__int64 (__fastcall ***)(struct CD2DResourceManager *, GUID *, struct CD2DResourceManager **))*v10)(
                             *v10,
                             &GUID_2ea67ed7_d42e_4c07_9dd5_a91ea23e01d2,
-                            (char *)this + 208);
+                            this + 26);
               v7 = D2DDevice;
               if ( D2DDevice < 0 )
               {
@@ -105,11 +108,11 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
               {
                 v11 = *v10;
                 v16 = 0LL;
-                D2DDevice = (*(__int64 (__fastcall **)(__int64, __int128 *, _QWORD, char *))(*(_QWORD *)v11 + 64LL))(
+                D2DDevice = (*(__int64 (__fastcall **)(struct CD2DResourceManager *, __int128 *, _QWORD, struct CD2DResourceManager **))(*(_QWORD *)v11 + 64LL))(
                               v11,
                               &v16,
                               0LL,
-                              (char *)this + 312);
+                              this + 39);
                 v7 = D2DDevice;
                 if ( D2DDevice < 0 )
                 {
@@ -121,7 +124,9 @@ __int64 __fastcall CD2DContext::InitializeD2D(struct CD2DResourceManager **this,
                   v7 = D2DDevice;
                   if ( D2DDevice >= 0 )
                   {
-                    (*(void (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v9 + 48LL))(*v9, 0x40000000LL);
+                    (*(void (__fastcall **)(struct CD2DResourceManager *, __int64))(*(_QWORD *)*v9 + 48LL))(
+                      *v9,
+                      0x40000000LL);
                     CD2DContext::D2DRemoveClip((CD2DContext *)this);
                     goto LABEL_13;
                   }

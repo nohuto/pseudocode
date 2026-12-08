@@ -149,7 +149,7 @@ LABEL_12:
     KxAcquireQueuedSpinLock((__int64)(ArbitraryUserPointer + 8), ArbitraryUserPointer[9]);
     *(_QWORD *)(v14 + 8) = 0LL;
     CcSetVacbInFreeList(v6, (_QWORD *)v14, (v9 & 2) != 0);
-    KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 64);
+    KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 64));
     if ( (_DWORD)KiIrqlFlags )
     {
       v23 = KeGetCurrentIrql();
@@ -162,7 +162,7 @@ LABEL_12:
         v25[5] &= v26;
         if ( v27 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

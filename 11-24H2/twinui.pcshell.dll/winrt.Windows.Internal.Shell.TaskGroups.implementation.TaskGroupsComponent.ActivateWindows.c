@@ -22,7 +22,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::
 {
   unsigned int *v4; // rsi
   unsigned int *v5; // rdi
-  __int64 v6; // r14
+  unsigned int *v6; // r14
   __int64 v7; // rbx
   __int64 v8; // rdx
   int v9; // r9d
@@ -32,7 +32,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::
   volatile signed __int32 *v14; // [rsp+48h] [rbp-80h] BYREF
   _BYTE v15[56]; // [rsp+50h] [rbp-78h] BYREF
   __int64 v16; // [rsp+88h] [rbp-40h]
-  __int128 v17; // [rsp+90h] [rbp-38h] BYREF
+  struct tagRECT v17; // [rsp+90h] [rbp-38h] BYREF
 
   v14 = 0LL;
   tip2::tip_test<tip2::details::merged_data<winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupSwitchToTest,winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupSwitchToTest>>::open_and_watch_errors(
@@ -40,8 +40,8 @@ __int64 __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::
     (struct wil::details::IFailureCallback *)v15);
   v4 = *a2;
   v5 = *a2;
-  v6 = (__int64)&(*a2)[*((unsigned int *)a2 + 2)];
-  if ( *a2 != (unsigned int *)v6 )
+  v6 = &(*a2)[*((unsigned int *)a2 + 2)];
+  if ( *a2 != v6 )
   {
     v7 = *v4;
     do
@@ -67,7 +67,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::
         2);
       ++v5;
     }
-    while ( v5 != (unsigned int *)v6 );
+    while ( v5 != v6 );
   }
   tip2::details::shared_data<1,0,0>::complete_without_lock(v16 + 8);
   if ( *(_QWORD *)(a1 + 456) )

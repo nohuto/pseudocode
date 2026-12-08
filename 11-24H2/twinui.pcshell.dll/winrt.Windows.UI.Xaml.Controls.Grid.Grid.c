@@ -16,7 +16,7 @@
 winrt::Windows::UI::Xaml::Controls::Grid *__fastcall winrt::Windows::UI::Xaml::Controls::Grid::Grid(
         winrt::Windows::UI::Xaml::Controls::Grid *this)
 {
-  __int64 v3; // [rsp+20h] [rbp-40h] BYREF
+  struct IUnknown v3; // [rsp+20h] [rbp-40h] BYREF
   _QWORD *v4[4]; // [rsp+28h] [rbp-38h] BYREF
   __int64 v5; // [rsp+48h] [rbp-18h] BYREF
   __int64 v6; // [rsp+50h] [rbp-10h] BYREF
@@ -45,7 +45,7 @@ winrt::Windows::UI::Xaml::Controls::Grid *__fastcall winrt::Windows::UI::Xaml::C
       &v3,
       v4);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, &v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
   if ( v5 )
   {

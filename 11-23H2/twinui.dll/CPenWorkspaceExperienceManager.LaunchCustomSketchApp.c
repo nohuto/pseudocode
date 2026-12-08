@@ -36,7 +36,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::LaunchCustomSketchApp(CPenWor
   *(_QWORD *)&v7.Size = 0LL;
   v8 = 0LL;
   Ptr = (unsigned __int16 *)&pszDefault;
-  if ( !(unsigned int)anonymous_namespace_::GetExternalAppName((__int64)&v7) )
+  if ( !(unsigned int)anonymous_namespace_::GetExternalAppName(&v7) )
   {
     Ptr = (unsigned __int16 *)v7.Ptr;
   }

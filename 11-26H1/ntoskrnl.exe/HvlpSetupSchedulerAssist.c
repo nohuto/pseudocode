@@ -9,9 +9,9 @@
  *     MmGetPhysicalAddress
  */
 
-__int64 __fastcall HvlpSetupSchedulerAssist(__int64 a1)
+__int64 __fastcall HvlpSetupSchedulerAssist(struct _KPRCB *a1)
 {
-  _DWORD *v1; // rdi
+  _DWORD *SchedulerAssist; // rdi
   __int64 result; // rax
   PHYSICAL_ADDRESS *v3; // rbx
   PHYSICAL_ADDRESS PhysicalAddress; // rax
@@ -19,17 +19,17 @@ __int64 __fastcall HvlpSetupSchedulerAssist(__int64 a1)
   __int64 v6; // rdx
   __m256i v7; // [rsp+20h] [rbp-28h] BYREF
 
-  v1 = *(_DWORD **)(a1 + 36728);
+  SchedulerAssist = a1->SchedulerAssist;
   result = 0LL;
   memset(&v7, 0, 28);
-  if ( v1 )
+  if ( SchedulerAssist )
   {
-    *v1 = 2056;
-    v1[1] = 0;
+    *SchedulerAssist = 2056;
+    SchedulerAssist[1] = 0;
     v3 = (PHYSICAL_ADDRESS *)HvlpAcquireHypercallPage((PHYSICAL_ADDRESS *)&v7, 1, 0LL, 16LL);
     v3->LowPart = 5;
     v3->HighPart = 1;
-    PhysicalAddress = MmGetPhysicalAddress(v1);
+    PhysicalAddress = MmGetPhysicalAddress(SchedulerAssist);
     v5 = v7.m256i_i64[3];
     v3[1] = PhysicalAddress;
     HvcallInitiateHypercall(32773LL, v5, 0LL);

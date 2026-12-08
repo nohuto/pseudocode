@@ -22,7 +22,7 @@ BOOLEAN __fastcall CmpCheckCreateAccessOnKcbStack(
         NTSTATUS *a11)
 {
   __int64 SecurityCacheEntryForKcbStack; // rax
-  char v14; // bl
+  BOOLEAN v14; // bl
   void *v15; // rbp
   __int64 v16; // rcx
 

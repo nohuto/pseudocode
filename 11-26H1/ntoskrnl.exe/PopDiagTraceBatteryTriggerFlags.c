@@ -66,7 +66,13 @@ __int64 __fastcall PopDiagTraceBatteryTriggerFlags(unsigned int *a1, __int64 a2)
         v22 = 1LL;
         v24 = 1LL;
         v26 = 4LL;
-        return tlgWriteTransfer_EtwWriteTransfer(&dword_140E075F8, byte_14004C028, 0LL, 0LL, 8, v15);
+        LODWORD(result) = tlgWriteTransfer_EtwWriteTransfer(
+                            (__int64)&dword_140E075F8,
+                            (unsigned __int8 *)byte_14004C028,
+                            0LL,
+                            0LL,
+                            8u,
+                            (PEVENT_DATA_DESCRIPTOR)v15);
       }
     }
   }

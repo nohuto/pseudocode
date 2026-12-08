@@ -14,7 +14,7 @@ __int64 __fastcall CConflictDialogData::Initialize(struct IUnknown **this, struc
   unsigned int v2; // ebx
   int v5; // edi
   int *v6; // r14
-  _UNKNOWN **v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   SIZE_T v8; // rcx
   struct IUnknown *v9; // rax
   __int64 v10; // rcx
@@ -24,22 +24,22 @@ __int64 __fastcall CConflictDialogData::Initialize(struct IUnknown **this, struc
   {
     v5 = -2147024809;
 LABEL_12:
-    v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v7 = WPP_GLOBAL_Control;
 LABEL_13:
-    if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 2) != 0 )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d((__int64)v7[2], 0x5Fu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v5);
+      WPP_SF_d(v7->Logger, 0x5Fu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v5);
     }
     return (unsigned int)v5;
   }
   ATL::AtlComPtrAssign(this + 8, a2);
   v6 = (int *)(this + 7);
   v5 = ((__int64 (__fastcall *)(struct IUnknown *, char *))a2->lpVtbl[2].Release)(a2, (char *)this + 56);
-  v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v7 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Eu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, *v6);
-    v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x5Eu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, *v6);
+    v7 = WPP_GLOBAL_Control;
   }
   if ( v5 < 0 )
   {

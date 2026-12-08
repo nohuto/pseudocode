@@ -59,7 +59,7 @@ __int64 __fastcall IppCreateMulticastSessionState(
     InterfaceByIndex = IppFindInterfaceByIndex(a3, a5);
     if ( !InterfaceByIndex )
     {
-      IppMulticastTraceError(3, (int *)v10, 0LL, (unsigned __int64)a4, v11, 65);
+      IppMulticastTraceError(3, (int *)v10, 0LL, a4, v11, 65);
       return 3221225793LL;
     }
 LABEL_3:
@@ -97,13 +97,7 @@ LABEL_3:
           {
             if ( MulticastSessionStateComplete < 0 )
             {
-              IppMulticastTraceError(
-                6,
-                (int *)v10,
-                (__int64)InterfaceByIndex,
-                (unsigned __int64)a4,
-                0,
-                MulticastSessionStateComplete);
+              IppMulticastTraceError(6, (int *)v10, (__int64)InterfaceByIndex, a4, 0, MulticastSessionStateComplete);
               IppDestroyMulticastSessionState(v19);
             }
             else
@@ -117,7 +111,7 @@ LABEL_3:
           }
           return (unsigned int)MulticastSessionStateComplete;
         }
-        IppMulticastTraceError(5, (int *)v10, (__int64)InterfaceByIndex, (unsigned __int64)a4, v21, v23);
+        IppMulticastTraceError(5, (int *)v10, (__int64)InterfaceByIndex, a4, v21, v23);
         ExFreePoolWithTag(v16, 0);
         IppDestroyMulticastSessionState(v19);
 LABEL_16:

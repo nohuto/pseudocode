@@ -14,26 +14,26 @@ __int64 __fastcall AppLayoutFinders::CAppLayoutItemFinderByApplication::Compare(
   unsigned int v5; // esi
   int (__fastcall *v6)(__int64, GUID *, __int64 *); // rbx
   __int64 *v7; // rax
-  __int64 v8; // rbx
-  int (__fastcall *v9)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  int (__fastcall *v9)(IUnknownVtbl *, __int64 *); // rdi
   __int64 v10; // rdx
   __int64 v12; // [rsp+58h] [rbp+38h] BYREF
   __int64 v13; // [rsp+60h] [rbp+40h] BYREF
-  __int64 v14; // [rsp+68h] [rbp+48h] BYREF
+  struct IUnknown v14; // [rsp+68h] [rbp+48h] BYREF
 
   v13 = a3;
   v3 = *a2;
-  v14 = 0LL;
+  v14.lpVtbl = 0LL;
   v5 = -1;
   v6 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v3 + 48LL);
   v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v14);
   if ( v6(v3, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v7) >= 0 )
   {
-    v8 = v14;
+    lpVtbl = v14.lpVtbl;
     v12 = 0LL;
-    v9 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v14 + 24LL);
+    v9 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v14.lpVtbl->QueryInterface + 3);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
-    if ( v9(v8, &v12) >= 0 )
+    if ( v9(lpVtbl, &v12) >= 0 )
     {
       v10 = *a1;
       LODWORD(v13) = 0;
@@ -42,6 +42,6 @@ __int64 __fastcall AppLayoutFinders::CAppLayoutItemFinderByApplication::Compare(
     }
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
   return v5;
 }

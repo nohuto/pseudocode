@@ -57,7 +57,7 @@ LABEL_10:
     16LL,
     4LL,
     (CDirtyRegionAnnotation *(__fastcall *)(CDirtyRegionAnnotation *))TMilRect_<int,tagRECT,D2D_POINTANDSIZE_L,Mil3DRectL,RectUniqueness::_CMilRectL_>::TMilRect_<int,tagRECT,D2D_POINTANDSIZE_L,Mil3DRectL,RectUniqueness::_CMilRectL_>);
-  *(_OWORD *)v15 = *(_OWORD *)CMilRectLFromD2D_RECT_F(v14, (__int64)a1);
+  *(_OWORD *)v15 = *(_OWORD *)CMilRectLFromD2D_RECT_F(v14, a1);
   v11 = MIDL_user_allocate(0x60uLL);
   v10 = v11;
   if ( v11 )

@@ -67,13 +67,13 @@ __int64 __fastcall UdpSendMessagesOnPath(
   _QWORD *v34; // r8
   __int64 v35; // rdi
   int v36; // r11d
-  __int64 v37; // r9
+  _QWORD *v37; // r9
   __int64 v38; // rcx
   ADDRESS_FAMILY *v39; // r10
   _QWORD *v40; // rax
   unsigned int v41; // edi
   _QWORD *v42; // rsi
-  __int16 v43; // r12
+  unsigned __int16 v43; // r12
   void (__fastcall *v44)(__int64, __m256i *, __int64, _QWORD); // rdi
   __int32 *v45; // rdx
   __int64 v46; // rax
@@ -83,10 +83,10 @@ __int64 __fastcall UdpSendMessagesOnPath(
   unsigned int v50; // eax
   __int32 v51; // ecx
   __int32 v52; // ecx
-  int v53; // r9d
+  unsigned int v53; // r9d
   _QWORD *v54; // r8
   __int64 v55; // rax
-  __int64 (__fastcall *v56)(); // rax
+  void (__fastcall *v56)(unsigned __int16 **); // rax
   void (__fastcall *v57)(volatile signed __int64 *); // rax
   __int64 v58; // r15
   int v60; // eax
@@ -202,7 +202,7 @@ __int64 __fastcall UdpSendMessagesOnPath(
     v33 = 0LL;
     goto LABEL_43;
   }
-  if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable() )
+  if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable(a1, a2, 0LL) )
   {
     v62 = *a5;
     if ( *(_BYTE *)(*(_QWORD *)(*a5 + 8) + 88LL) )
@@ -340,14 +340,14 @@ LABEL_20:
           v143 = (__int32 *)(v32 + 1);
           if ( Microsoft_Windows_Networking_CorrelationEnabled )
           {
-            v37 = (__int64)a15;
+            v37 = a15;
             if ( a15 )
             {
               if ( Microsoft_Windows_Networking_CorrelationEnabled )
               {
                 TcpipEtwTransferActivity((__int64)a15, (__int64)v16, 11);
                 v34 = v138;
-                v37 = (__int64)a15;
+                v37 = a15;
               }
               v36 = 26;
               v136 = 26;
@@ -357,7 +357,7 @@ LABEL_20:
               v36 = 27;
               a15 = v16;
               v136 = 27;
-              v37 = (__int64)v16;
+              v37 = v16;
             }
           }
           else
@@ -407,7 +407,7 @@ LABEL_20:
                       *((_BYTE *)a5 + 40) >> 7,
                       &v134,
                       a2,
-                      v37,
+                      (__int64)v37,
                       v36);
               if ( v20 < 0 )
               {
@@ -415,7 +415,7 @@ LABEL_20:
               }
               v42 = (_QWORD *)*v42;
               v39 = v145;
-              v37 = (__int64)a15;
+              v37 = a15;
               v36 = v136;
               a2 = v131;
               v40 = (_QWORD *)v142;
@@ -801,7 +801,7 @@ LABEL_43:
   {
     v55 = *(_QWORD *)(a4 + 48);
     *(_OWORD *)LockHandle.m256i_i8 = (unsigned __int64)a5;
-    v56 = *(__int64 (__fastcall **)())(v55 + 72);
+    v56 = *(void (__fastcall **)(unsigned __int16 **))(v55 + 72);
     if ( v56 == IpNlpLeavePath )
     {
       IppDereferencePath((__int64)a5);

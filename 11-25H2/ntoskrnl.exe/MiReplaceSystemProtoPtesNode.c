@@ -21,7 +21,7 @@ __int64 __fastcall MiReplaceSystemProtoPtesNode(_QWORD *a1, _QWORD *a2)
 
   v4 = MiObtainProtoBaseFromNode(a1, &v10);
   v5 = ExAcquireSpinLockExclusive(&dword_140E2D890);
-  RtlAvlRemoveNode((unsigned __int64 *)&qword_140E2D888, (__int64)a1);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2D888, (__int64)a1);
   a1[3] &= ~8uLL;
   v6 = 0;
   v7 = (_QWORD *)qword_140E2D888;

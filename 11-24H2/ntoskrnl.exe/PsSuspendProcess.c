@@ -48,7 +48,7 @@ __int64 __fastcall PsSuspendProcess(__int64 a1)
   }
   if ( (*(_DWORD *)(a1 + 1532) & 0x80000) != 0 )
   {
-    EtwTiLogSuspendResumeProcess(v4, (__int64)CurrentThread, a1, 0);
+    EtwTiLogSuspendResumeProcess(v4, CurrentThread, a1, 0);
   }
   KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
   return v4;

@@ -24,7 +24,7 @@ _QWORD *__fastcall winrt::impl::as<winrt::Windows::Internal::Shell::TaskGroups::
     v6 = 0;
     v3 = *a2;
     v7 = 0LL;
-    v4 = (*v3)(a2, &winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v9);
+    v4 = (*v3)(a2, winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v9);
     winrt::check_hresult(&v8, v4, &v6);
     *a1 = v9;
   }

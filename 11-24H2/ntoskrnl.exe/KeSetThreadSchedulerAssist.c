@@ -26,9 +26,9 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
   unsigned __int64 ProcessorCount; // rcx
   int v8; // ecx
   _KCORE_CONTROL_BLOCK *CoreControlBlock; // rax
-  __int64 *Prcbs; // rdi
+  struct _KPRCB **Prcbs; // rdi
   __int64 v11; // r14
-  __int64 v12; // rcx
+  struct _KPRCB *v12; // rcx
   volatile signed __int64 *v13; // rax
   _DWORD *v14; // rcx
   unsigned __int64 v15; // rcx
@@ -59,7 +59,7 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
       }
       else if ( (*((_DWORD *)&Thread->0 + 1) & 0x400000) != 0 )
       {
-        KiAcquireThreadLockRaiseToDpc((__int64)Thread, &v22);
+        KiAcquireThreadLockRaiseToDpc(Thread, &v22);
         if ( Thread->SchedulerAssistPriorityFloor != 32 )
         {
           KiClearPriorityFloor(Thread, (__int64 *)&v23, SLOBYTE(Thread->SchedulerAssistPriorityFloor), 1);
@@ -67,7 +67,7 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
         }
         v20 = 0LL;
         KiAcquireThreadStateLockForWrite(
-          (__int64)Thread,
+          Thread,
           (__int64 *)&v17,
           (unsigned __int64 *)&v16,
           &v18,
@@ -87,7 +87,7 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
       {
         return;
       }
-      KiAcquireThreadLockRaiseToDpc((__int64)Thread, &v22);
+      KiAcquireThreadLockRaiseToDpc(Thread, &v22);
       CurrentPrcb = KeGetCurrentPrcb();
       v6 = SchedulerAssist[1];
       if ( v6 >= 7 )
@@ -112,7 +112,7 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
       }
       v21 = 0LL;
       v17 = CurrentPrcb;
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (unsigned __int64 *)&v16);
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (unsigned __int64 *)&v16);
       Thread->BamQosLevel = v6;
       if ( !CurrentPrcb->NextThread )
       {
@@ -127,7 +127,7 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
           }
           CoreControlBlock = CurrentPrcb->CoreControlBlock;
           ProcessorCount = CoreControlBlock->ProcessorCount;
-          Prcbs = (__int64 *)CoreControlBlock->Prcbs;
+          Prcbs = CoreControlBlock->Prcbs;
           if ( !CoreControlBlock->ProcessorCount )
           {
             goto LABEL_21;
@@ -135,15 +135,14 @@ void __fastcall KeSetThreadSchedulerAssist(PKTHREAD Thread, void *a2, int a3)
         }
         else
         {
-          Prcbs = (__int64 *)&v19;
+          Prcbs = &v19;
           LODWORD(ProcessorCount) = 1;
         }
         v11 = (unsigned int)ProcessorCount;
         do
         {
           v12 = *Prcbs;
-          *(_BYTE *)(*(_QWORD *)(*Prcbs + 56) + 64LL) ^= (Thread->BamQosLevel ^ *(_BYTE *)(*(_QWORD *)(*Prcbs + 56)
-                                                                                         + 64LL)) & 7;
+          (*Prcbs)->PriorityState[64].AllFields ^= (Thread->BamQosLevel ^ (*Prcbs)->PriorityState[64].AllFields) & 7;
           KiUpdateThreadQosGroupingSummaries(v12);
           ++Prcbs;
           --v11;
@@ -154,7 +153,7 @@ LABEL_21:
       KiReleaseThreadStateLock(ProcessorCount, (__int64)CurrentPrcb, &v16, 0LL, (volatile signed __int64 **)&v21);
 LABEL_22:
       Thread->ThreadLock = 0LL;
-      KeCheckAndApplyBamQos((__int64)CurrentPrcb, (__int64)Thread);
+      KeCheckAndApplyBamQos(CurrentPrcb, (__int64)Thread);
       if ( KiIrqlFlags )
       {
         KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v22);
@@ -167,7 +166,7 @@ LABEL_22:
       {
         EtwTraceXSchedulerPriorityKickReceive((__int64)Thread, a3);
       }
-      KiAcquireThreadLockRaiseToDpc((__int64)Thread, &v22);
+      KiAcquireThreadLockRaiseToDpc(Thread, &v22);
 LABEL_8:
       KiUpdateVpBackingThreadPriorityFromTopLevel((ULONG_PTR)Thread, (__int64 *)&v23, 0);
 LABEL_9:
@@ -175,7 +174,7 @@ LABEL_9:
       KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v23, v22);
       return;
     case 4:
-      KiAcquireThreadLockRaiseToDpc((__int64)Thread, &v22);
+      KiAcquireThreadLockRaiseToDpc(Thread, &v22);
       v13 = (volatile signed __int64 *)Thread->SchedulerAssist;
       if ( !v13 )
       {

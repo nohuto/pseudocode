@@ -28,11 +28,11 @@ BOOLEAN __stdcall SeAccessCheckFromState(
 
   memset(PrimaryToken, 0, 0x498uLL);
   memset(v16, 0, 0x498uLL);
-  SepTokenFromAccessInformation((__int64)PrimaryTokenInformation, (__int64)PrimaryToken);
+  SepTokenFromAccessInformation(PrimaryTokenInformation, (__int64)PrimaryToken);
   v14 = 0LL;
   if ( ClientTokenInformation )
   {
-    SepTokenFromAccessInformation((__int64)ClientTokenInformation, (__int64)v16);
+    SepTokenFromAccessInformation(ClientTokenInformation, (__int64)v16);
     v14 = v16;
   }
   return SeAccessCheckFromStateEx(

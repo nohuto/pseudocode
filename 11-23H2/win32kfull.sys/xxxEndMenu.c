@@ -53,7 +53,7 @@ _QWORD *__fastcall xxxEndMenu(__int64 a1)
           xxxMNCloseHierarchy(*(_QWORD *)v7[0], a1);
           if ( (v5 & 8) != 0 && *(_QWORD *)(*(_QWORD *)v7[0] + 16LL) )
           {
-            xxxDestroyWindow(*(_QWORD *)(*(_QWORD *)v7[0] + 16LL));
+            xxxDestroyWindow(*(__int64 **)(*(_QWORD *)v7[0] + 16LL));
           }
         }
       }

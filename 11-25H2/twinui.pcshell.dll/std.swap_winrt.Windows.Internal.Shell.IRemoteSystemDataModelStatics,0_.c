@@ -24,7 +24,7 @@ __int64 *__fastcall std::swap<winrt::Windows::Internal::Shell::IRemoteSystemData
   v2 = *a1;
   *a1 = 0LL;
   v5[0] = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, a2);
   result = v5;
   if ( a2 == v5 )
   {

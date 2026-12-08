@@ -297,7 +297,7 @@ LABEL_36:
             v43->Next = p_AbPropagateBoostsList->Next;
             p_AbPropagateBoostsList->Next = v43;
             _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
-            KiAbQueueAutoBoostDpc((__int64)v40);
+            KiAbQueueAutoBoostDpc(v40);
             v41 = (char)v79;
           }
         }
@@ -307,7 +307,7 @@ LABEL_36:
     v45 = KiComputeHeteroThreadQos(a1, 0LL);
     if ( v45 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
     {
-      KiSetThreadQosLevelUnsafe(a1, v45);
+      KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v45);
     }
     v30 = v76;
     if ( Root )
@@ -445,7 +445,7 @@ LABEL_87:
             v27->Next = v28->Next;
             v28->Next = v27;
             _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
-            KiAbQueueAutoBoostDpc((__int64)v25);
+            KiAbQueueAutoBoostDpc(v25);
           }
         }
       }
@@ -454,7 +454,7 @@ LABEL_87:
     v29 = KiComputeHeteroThreadQos(a1, 0LL);
     if ( v29 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
     {
-      KiSetThreadQosLevelUnsafe(a1, v29);
+      KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v29);
     }
     if ( (*(_DWORD *)(a1 + 120) & 0x400000) != 0 )
     {
@@ -519,7 +519,7 @@ LABEL_113:
     KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v86, (__int64)v33);
     v67 = 0;
     v68 = 0;
-    if ( (WORD2(PerfGlobalGroupMask) & 0x200) != 0 )
+    if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
     {
       v67 = 2;
     }
@@ -572,12 +572,12 @@ LABEL_128:
   if ( v22 )
   {
     KiCompleteRescheduleContext(v86, (__int64)CurrentPrcb);
-    KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     v71 = v76;
   }
   if ( v32 > 0 )
   {
-    KiHvEnlightenedGuestPriorityKick((__int64)CurrentPrcb, (__int64)v71, v32);
+    KiHvEnlightenedGuestPriorityKick(CurrentPrcb, (__int64)v71, v32);
   }
   return 1;
 }

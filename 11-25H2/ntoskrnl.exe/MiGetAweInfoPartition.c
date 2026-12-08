@@ -14,14 +14,14 @@
  *     <none>
  */
 
-__int64 __fastcall MiGetAweInfoPartition(__int64 a1)
+__int64 __fastcall MiGetAweInfoPartition(_KPROCESS *a1)
 {
-  __int64 v1; // rax
+  unsigned __int64 DirectoryTableBase; // rax
 
-  v1 = *(_QWORD *)(a1 + 40);
-  if ( v1 )
+  DirectoryTableBase = a1->DirectoryTableBase;
+  if ( DirectoryTableBase )
   {
-    return *((_QWORD *)qword_140E30208 + (*(_WORD *)(v1 + 60) & 0x3FF));
+    return *((_QWORD *)qword_140E30208 + (*(_WORD *)(DirectoryTableBase + 60) & 0x3FF));
   }
   else
   {

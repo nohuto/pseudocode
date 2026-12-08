@@ -27,7 +27,7 @@ void __fastcall AcpiDiagTraceButtonIrpCompletion(__int64 a1, int a2, __int64 a3)
   RtlInitUnicodeString(&DestinationString, 0LL);
   if ( AcpiDiagHandle
     && EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_BUTTON_IRP_COMPLETION)
-    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&DestinationString, 1) >= 0 )
+    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &DestinationString, 1) >= 0 )
   {
     v5 = DestinationString.Length >> 1;
     UserData.Ptr = (unsigned __int64)&v5;

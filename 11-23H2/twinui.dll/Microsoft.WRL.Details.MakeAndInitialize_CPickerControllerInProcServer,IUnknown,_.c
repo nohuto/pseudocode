@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPickerControllerI
 {
   CPickerControllerInProcServer *v2; // rax
   CPickerControllerInProcServer *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   volatile int *v6; // rdx
   unsigned int v7; // edi
   CPickerControllerInProcServer *v8; // [rsp+30h] [rbp+8h] BYREF

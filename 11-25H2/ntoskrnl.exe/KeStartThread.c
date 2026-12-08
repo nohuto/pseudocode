@@ -32,19 +32,19 @@
 __int16 __fastcall KeStartThread(__int64 a1, struct _KAFFINITY_EX *a2, unsigned int *a3)
 {
   unsigned __int64 CurrentThread; // rsi
-  unsigned __int64 v7; // rdi
-  char v8; // al
+  struct _KPROCESS *v7; // rdi
+  char BasePriority; // al
   unsigned __int64 v9; // rcx
   unsigned int v10; // r15d
-  _QWORD *v11; // rsi
+  _LIST_ENTRY *p_ThreadListHead; // rsi
   __int64 v12; // r12
   int v13; // edx
-  int v14; // eax
+  int QuantumReset; // eax
   __int64 v15; // rax
-  _QWORD *v16; // rcx
-  _QWORD *v17; // rax
-  _QWORD *v18; // rcx
-  _QWORD *v19; // rax
+  struct _LIST_ENTRY *Blink; // rcx
+  struct _LIST_ENTRY *v17; // rax
+  _LIST_ENTRY **v18; // rcx
+  _LIST_ENTRY *p_ProcessListEntry; // rax
   unsigned int v20; // eax
   __int64 v21; // rdx
   __int16 result; // ax
@@ -62,36 +62,36 @@ __int16 __fastcall KeStartThread(__int64 a1, struct _KAFFINITY_EX *a2, unsigned 
   memset(&LockHandle, 0, sizeof(LockHandle));
   memset_0(&v28.8, 0, sizeof(v28.8));
   CurrentThread = (unsigned __int64)KeGetCurrentThread();
-  v7 = *(_QWORD *)(a1 + 184);
+  v7 = *(struct _KPROCESS **)(a1 + 184);
   v25 = 0LL;
   KiAcquireProcessLockExclusive(v7, v23);
-  KiAdjustProcessIdealProcessorSetsForThreadCreation(v7);
-  *(_DWORD *)(a1 + 120) ^= ((unsigned __int8)*(_DWORD *)(a1 + 120) ^ (unsigned __int8)(4 * *(_DWORD *)(v7 + 136))) & 8;
-  v8 = *(_BYTE *)(v7 + 144);
-  *(_BYTE *)(a1 + 563) = v8;
-  *(_BYTE *)(a1 + 195) = v8;
+  KiAdjustProcessIdealProcessorSetsForThreadCreation((unsigned __int64)v7);
+  *(_DWORD *)(a1 + 120) ^= ((unsigned __int8)*(_DWORD *)(a1 + 120) ^ (unsigned __int8)(4 * *(_DWORD *)&v7->0)) & 8;
+  BasePriority = v7->BasePriority;
+  *(_BYTE *)(a1 + 563) = BasePriority;
+  *(_BYTE *)(a1 + 195) = BasePriority;
   *(_BYTE *)(a1 + 795) = 32;
   if ( !a2 || (unsigned int)KeIsEmptyAffinityEx(&a2->Count) )
   {
-    KiCopyAffinityEx(&v28, v28.Size, *(struct _KAFFINITY_EX **)(v7 + 80));
+    KiCopyAffinityEx(&v28, v28.Size, v7->Affinity);
     a2 = &v28;
-    if ( v7 == *(_QWORD *)(CurrentThread + 544) )
+    if ( v7 == *(struct _KPROCESS **)(CurrentThread + 544) )
     {
       LOWORD(CurrentThread) = *(_WORD *)(CurrentThread + 584);
     }
     else
     {
-      LOWORD(CurrentThread) = *(_WORD *)(v7 + 416);
+      LOWORD(CurrentThread) = v7->PrimaryGroup;
     }
 LABEL_4:
     LOWORD(v25) = CurrentThread;
     goto LABEL_5;
   }
-  if ( !(unsigned int)KeIsSubsetAffinityEx(&a2->Count, *(unsigned __int16 **)(v7 + 80)) )
+  if ( !(unsigned int)KeIsSubsetAffinityEx(&a2->Count, &v7->Affinity->Count) )
   {
-    KiExtendProcessAffinity(v7, &a2->Count);
+    KiExtendProcessAffinity((__int64)v7, &a2->Count);
   }
-  CurrentThread = *(unsigned __int16 *)(v7 + 416);
+  CurrentThread = v7->PrimaryGroup;
   if ( (unsigned __int16)CurrentThread < a2->Count && a2->Bitmap[CurrentThread] )
   {
     goto LABEL_4;
@@ -115,7 +115,7 @@ LABEL_5:
   KiCopyAffinityEx(*(struct _KAFFINITY_EX **)(a1 + 552), *(_WORD *)(*(_QWORD *)(a1 + 552) + 2LL), a2);
   *(_WORD *)(a1 + 584) = CurrentThread;
   *(_WORD *)(a1 + 560) = CurrentThread;
-  KiUpdateNodeAffinitizedFlag(a1);
+  KiUpdateNodeAffinitizedFlag((_KTHREAD *)a1);
   if ( a3 )
   {
     v10 = *a3;
@@ -123,74 +123,74 @@ LABEL_5:
   }
   else
   {
-    v10 = (unsigned __int16)KeSelectInitialIdealProcessorForThread(v7, (__int64)&v24);
+    v10 = (unsigned __int16)KeSelectInitialIdealProcessorForThread((__int64)v7, (__int64)&v24);
   }
   *(_DWORD *)(a1 + 196) = v10;
-  v11 = (_QWORD *)(v7 + 48);
+  p_ThreadListHead = &v7->ThreadListHead;
   *(_DWORD *)(a1 + 588) = v10;
   v12 = *((_QWORD *)&KiProcessorBlock + v10);
-  if ( (_QWORD *)*v11 == v11 && (_UNKNOWN *)v7 != &KiInitialProcess )
+  if ( p_ThreadListHead->Flink == p_ThreadListHead && v7 != (struct _KPROCESS *)&KiInitialProcess )
   {
     LockHandle.LockQueue.Next = 0LL;
     LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)&KiProcessListLock;
     KxAcquireQueuedSpinLock((__int64)&LockHandle, &KiProcessListLock);
-    v18 = (_QWORD *)qword_140F23288;
-    v19 = (_QWORD *)(v7 + 272);
+    v18 = (_LIST_ENTRY **)qword_140F23288;
+    p_ProcessListEntry = &v7->ProcessListEntry;
     if ( *(__int64 **)qword_140F23288 != &KiProcessListHead )
     {
       goto LABEL_13;
     }
-    *(_QWORD *)(v7 + 280) = qword_140F23288;
-    *v19 = &KiProcessListHead;
-    *v18 = v19;
-    qword_140F23288 = v7 + 272;
+    v7->ProcessListEntry.Blink = (struct _LIST_ENTRY *)qword_140F23288;
+    p_ProcessListEntry->Flink = (struct _LIST_ENTRY *)&KiProcessListHead;
+    *v18 = p_ProcessListEntry;
+    qword_140F23288 = (__int64)&v7->ProcessListEntry;
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  v13 = *(_DWORD *)(a1 + 120) ^ ((unsigned __int16)*(_DWORD *)(a1 + 120) ^ (unsigned __int16)((unsigned __int16)*(_DWORD *)(v7 + 136) << 6)) & 0x100;
+  v13 = *(_DWORD *)(a1 + 120) ^ ((unsigned __int16)*(_DWORD *)(a1 + 120) ^ (unsigned __int16)((unsigned __int16)*(_DWORD *)&v7->0 << 6)) & 0x100;
   *(_DWORD *)(a1 + 120) = v13;
-  v14 = *(unsigned __int8 *)(v7 + 145);
-  *(_BYTE *)(a1 + 651) = v14;
-  v15 = (unsigned int)(KiCyclesPerClockQuantum * v14);
+  QuantumReset = (unsigned __int8)v7->QuantumReset;
+  *(_BYTE *)(a1 + 651) = QuantumReset;
+  v15 = (unsigned int)(KiCyclesPerClockQuantum * QuantumReset);
   if ( (v13 & 0x20) != 0 )
   {
     _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 5u);
   }
   *(_QWORD *)(a1 + 32) = v15;
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)v7);
-  v16 = *(_QWORD **)(v7 + 56);
-  v17 = (_QWORD *)(a1 + 760);
-  if ( (_QWORD *)*v16 != v11 )
+  KiAcquireKobjectLockSafe(&v7->Header.Lock);
+  Blink = v7->ThreadListHead.Blink;
+  v17 = (struct _LIST_ENTRY *)(a1 + 760);
+  if ( Blink->Flink != p_ThreadListHead )
   {
 LABEL_13:
     __fastfail(3u);
   }
-  *v17 = v11;
-  *(_QWORD *)(a1 + 768) = v16;
-  *v16 = v17;
-  *(_QWORD *)(v7 + 56) = v17;
-  _InterlockedAnd((volatile signed __int32 *)v7, 0xFFFFFF7F);
-  if ( *(_DWORD *)(v7 + 336) )
+  v17->Flink = p_ThreadListHead;
+  *(_QWORD *)(a1 + 768) = Blink;
+  Blink->Flink = v17;
+  v7->ThreadListHead.Blink = v17;
+  _InterlockedAnd(&v7->Header.Lock, 0xFFFFFF7F);
+  if ( v7->FreezeCount )
   {
     KiFreezeSingleThread((__int64)KeGetCurrentPrcb(), a1, 0);
   }
-  if ( (*(_DWORD *)(v7 + 136) & 8) != 0 )
+  if ( (*(_DWORD *)&v7->0 & 8) != 0 )
   {
     KiFreezeSingleThread((__int64)KeGetCurrentPrcb(), a1, 1);
   }
-  *(_QWORD *)(a1 + 104) = *(_QWORD *)(v7 + 304);
-  if ( *(_QWORD *)(v7 + 304) )
+  *(_QWORD *)(a1 + 104) = v7->SchedulingGroup;
+  if ( v7->SchedulingGroup )
   {
     _interlockedbittestandset((volatile signed __int32 *)a1, 0x12u);
   }
-  KiUpdateSharedReadyQueueAffinityThread(v12, a1);
-  if ( *(_QWORD *)(v7 + 400) )
+  KiUpdateSharedReadyQueueAffinityThread(v12, (struct _KTHREAD *)a1);
+  if ( v7->PerProcessorCycleTimes )
   {
     _interlockedbittestandset((volatile signed __int32 *)a1, 0x17u);
   }
   KiInitializeForegroundBoostThread(a1);
   if ( (*(_DWORD *)(a1 + 116) & 0x400) == 0 )
   {
-    *(_DWORD *)(a1 + 952) = *(_DWORD *)(v7 + 68);
+    *(_DWORD *)(a1 + 952) = v7->ProcessTimerDelay;
   }
   if ( dword_140FC6414 < (unsigned int)KiHgsPlusConfiguration )
   {
@@ -214,6 +214,6 @@ LABEL_13:
   {
     result = EtwTraceThreadSchedulingGroup(a1, 0LL, *(_QWORD *)(a1 + 104));
   }
-  _InterlockedAdd((volatile signed __int32 *)(v7 + 264), 8u);
+  _InterlockedAdd(&v7->StackCount.Value, 8u);
   return result;
 }

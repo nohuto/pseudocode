@@ -67,7 +67,7 @@ LABEL_25:
     if ( UniqueName < 0 )
     {
 LABEL_24:
-      SafeRelease<IViewSettings>((__int64 *)&pidl);
+      SafeRelease<IViewSettings>((IUnknown *)&pidl);
       goto LABEL_25;
     }
     v18[0] = 0LL;
@@ -82,7 +82,7 @@ LABEL_24:
     v10 = (ITEMIDLIST *)v18[0];
     if ( *(_DWORD *)a4 == 4 )
     {
-      SafeRelease<IViewSettings>((__int64 *)&pidl);
+      SafeRelease<IViewSettings>((IUnknown *)&pidl);
       UniqueName = ((__int64 (__fastcall *)(IStorage *, LPVOID))pstgParent->lpVtbl->DestroyElement)(pstgParent, pv[0]);
       if ( UniqueName < 0 )
       {
@@ -97,7 +97,7 @@ LABEL_24:
       {
         UniqueName = (*(__int64 (__fastcall **)(LPITEMIDLIST, _QWORD))(*(_QWORD *)&pidl->mkid.cb + 64LL))(pidl, 0LL);
       }
-      SafeRelease<IViewSettings>((__int64 *)&pidl);
+      SafeRelease<IViewSettings>((IUnknown *)&pidl);
       if ( UniqueName >= 0 && (unsigned int)(*(_DWORD *)a4 - 3) > 1 )
       {
         PropertiesToApply = CNewMenu::_GetPropertiesToApply((CNewMenu *)this, v10, v11);
@@ -130,7 +130,7 @@ LABEL_23:
       goto LABEL_24;
     }
 LABEL_22:
-    SafeRelease<IViewSettings>((__int64 *)&pidl);
+    SafeRelease<IViewSettings>((IUnknown *)&pidl);
     ((void (__fastcall *)(IStorage *, LPVOID))pstgParent->lpVtbl->DestroyElement)(pstgParent, pv[0]);
     goto LABEL_23;
   }

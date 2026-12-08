@@ -330,5 +330,5 @@ LABEL_52:
   *(_DWORD *)(a1 + 672) = Value;
   *(WCHAR *)((char *)v58 + v31) = 0;
   RtlInitUnicodeString(&v57, v58);
-  return SetAppImeCompatFlags(a1, (__int64)&v57);
+  return SetAppImeCompatFlags(a1, &v57);
 }

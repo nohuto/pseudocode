@@ -18,6 +18,6 @@ __int64 __fastcall CIncludeInLibrary::OnDestroy(CIncludeInLibrary *this)
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 64LL))(v2);
   }
   SafeRelease<IUpdatableItemSet>((CPropertyValue **)this + 9);
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
   return 0LL;
 }

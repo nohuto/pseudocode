@@ -152,7 +152,7 @@ LABEL_22:
   *(_QWORD *)(ThreadWin32Thread + 16) = v24;
   PushW32ThreadLock(v3, &v24, (__int64)RemoveShadow);
   zzzEndDeferWinEventNotify();
-  xxxSetWindowPos(Window, 0, 0, 83);
+  xxxSetWindowPos(Window, (__int64 *)a1, 0, 0, 0, 0, 83);
   ThreadUnlock1(v15, v14, v16);
   v17 = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
   *(_QWORD *)(v17 + 16) = v24;

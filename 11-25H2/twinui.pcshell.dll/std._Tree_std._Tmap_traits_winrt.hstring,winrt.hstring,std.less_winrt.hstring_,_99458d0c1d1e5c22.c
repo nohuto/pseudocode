@@ -18,8 +18,7 @@ __int64 **__fastcall std::_Tree<std::_Tmap_traits<winrt::hstring,winrt::hstring,
   __m128i v7; // xmm1
   __int64 *v8; // rax
   int v9; // eax
-  __int64 v11; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v12[3]; // [rsp+30h] [rbp-18h] BYREF
+  HSTRING_HEADER v11; // [rsp+20h] [rbp-28h] BYREF
 
   v4 = a2;
   v5 = *(__int64 **)(*(_QWORD *)a1 + 8LL);
@@ -31,8 +30,10 @@ __int64 **__fastcall std::_Tree<std::_Tmap_traits<winrt::hstring,winrt::hstring,
   while ( !*((_BYTE *)v6 + 25) )
   {
     *v4 = v6;
-    v7 = *(__m128i *)winrt::hstring::operator std::basic_string_view<unsigned short>(v6 + 4, &v11);
-    v8 = winrt::hstring::operator std::basic_string_view<unsigned short>(a3, v12);
+    v7 = *(__m128i *)winrt::hstring::operator std::basic_string_view<unsigned short>((RTL_SRWLOCK *)v6 + 4, &v11);
+    v8 = winrt::hstring::operator std::basic_string_view<unsigned short>(
+           (RTL_SRWLOCK *)a3,
+           (HSTRING_HEADER *)&v11.Reserved.Reserved2[16]);
     LOBYTE(v9) = std::_Traits_compare<std::char_traits<unsigned short>>(
                    *v8,
                    v8[1],

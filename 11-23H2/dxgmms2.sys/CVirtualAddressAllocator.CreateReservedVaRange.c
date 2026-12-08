@@ -22,7 +22,7 @@ struct VIDMM_MAPPED_VA_RANGE *__fastcall CVirtualAddressAllocator::CreateReserve
   PVOID v10; // rax
   struct VIDMM_MAPPED_VA_RANGE *v11; // rax
   struct VIDMM_VAD *v12; // rdx
-  VIDMM_MAPPED_VA_RANGE *v13; // rbx
+  struct VIDMM_MAPPED_VA_RANGE *v13; // rbx
   __int64 v15; // rcx
   __int64 v16; // r8
 

@@ -25,7 +25,7 @@ unsigned __int64 __fastcall VmpFlushTb(__int64 SpinLock, unsigned int a2, unsign
   unsigned __int64 v11; // r8
   __int64 v12; // rsi
   unsigned __int64 v13; // rcx
-  __int64 v14; // r12
+  unsigned __int64 v14; // r12
   __int64 v15; // rax
   unsigned __int64 v16; // rcx
   __int64 v17; // rsi
@@ -46,7 +46,7 @@ unsigned __int64 __fastcall VmpFlushTb(__int64 SpinLock, unsigned int a2, unsign
   __int128 v32; // [rsp+90h] [rbp+7h] BYREF
   __int64 v33; // [rsp+A0h] [rbp+17h]
   unsigned int v34; // [rsp+F8h] [rbp+6Fh] BYREF
-  unsigned __int64 v35; // [rsp+108h] [rbp+7Fh]
+  unsigned __int64 *v35; // [rsp+108h] [rbp+7Fh]
 
   v3 = -1LL;
   v4 = 0LL;
@@ -105,8 +105,8 @@ unsigned __int64 __fastcall VmpFlushTb(__int64 SpinLock, unsigned int a2, unsign
   result = a2;
   v12 = 0LL;
   *(_QWORD *)&v27 = 0LL;
-  v35 = (unsigned __int64)&a3[a2];
-  if ( (unsigned __int64)a3 < v35 )
+  v35 = &a3[a2];
+  if ( a3 < v35 )
   {
     result = (unsigned __int64)&a3[a2];
     while ( 1 )
@@ -196,7 +196,7 @@ LABEL_5:
       {
         v12 += v14;
 LABEL_22:
-        result = v35;
+        result = (unsigned __int64)v35;
         goto LABEL_23;
       }
       v34 = 0;

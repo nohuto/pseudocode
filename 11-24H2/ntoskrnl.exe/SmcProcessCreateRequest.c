@@ -24,7 +24,7 @@ __int64 __fastcall SmcProcessCreateRequest(unsigned __int64 a1, int a2, char a3)
   __int64 v6; // rsi
   void *v7; // r14
   int Prepare; // ebx
-  __int64 v9; // rcx
+  unsigned __int64 v9; // rcx
   _OWORD *v10; // rax
   int *v11; // rcx
   __int64 v12; // rdx

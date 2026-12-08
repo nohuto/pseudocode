@@ -69,11 +69,11 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   __int64 v10; // r15
   __int64 v11; // rax
-  int *v12; // rcx
-  int v13; // r8d
+  __int64 v12; // rcx
+  __int64 v13; // r8
   char v15; // dl
   __int64 v16; // r10
-  __int64 QuadPart; // rbx
+  _FILE_OBJECT *FileObject; // rbx
   __int64 v18; // r11
   int v19; // r12d
   __int64 v20; // r9
@@ -106,7 +106,7 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   unsigned __int8 v47; // r8
   ULONG CurrentFileInfo; // eax
   __int64 v49; // rcx
-  struct _KTHREAD *v50; // rbx
+  __int64 *v50; // rbx
   __int64 v51; // rdx
   int v52; // ecx
   __int64 v53; // rcx
@@ -120,7 +120,7 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   __int64 v61; // rax
   __int64 v62; // rdx
   int v63; // r8d
-  BOOL v64; // ecx
+  _BOOL8 v64; // rcx
   __int64 v65; // rdx
   int v66; // eax
   unsigned __int8 v67; // r8
@@ -198,7 +198,7 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   __int64 v139; // [rsp+138h] [rbp-3E8h]
   int v140; // [rsp+140h] [rbp-3E0h]
   __int64 v141; // [rsp+148h] [rbp-3D8h]
-  int v142; // [rsp+150h] [rbp-3D0h]
+  BOOL v142; // [rsp+150h] [rbp-3D0h]
   __int64 v143; // [rsp+158h] [rbp-3C8h] BYREF
   __int64 v144; // [rsp+160h] [rbp-3C0h]
   char v145[4]; // [rsp+168h] [rbp-3B8h] BYREF
@@ -208,7 +208,7 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   PIRP Irp; // [rsp+188h] [rbp-398h] BYREF
   unsigned __int16 v150; // [rsp+190h] [rbp-390h]
   int v151; // [rsp+194h] [rbp-38Ch]
-  struct _KTHREAD *v152; // [rsp+198h] [rbp-388h]
+  __int64 *v152; // [rsp+198h] [rbp-388h]
   int v153[2]; // [rsp+1A0h] [rbp-380h] BYREF
   UNICODE_STRING *v154; // [rsp+1A8h] [rbp-378h]
   unsigned int v155; // [rsp+1B4h] [rbp-36Ch]
@@ -257,7 +257,7 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   CurrentThread = a2;
   v179 = a1;
   v185 = a4;
-  v152 = (struct _KTHREAD *)a5;
+  v152 = a5;
   v141 = a6;
   v8 = 0;
   Status = 0;
@@ -290,11 +290,11 @@ __int64 __fastcall NtfsSetRenameInfo(__int64 a1, struct _KTHREAD *a2, _IRP *a3, 
   plsn.Internal = CLFS_LSN_NULL_EXT;
   v140 = 0;
   v11 = *(_QWORD *)(a1 + 104);
-  v12 = *(int **)(v11 + 24);
+  v12 = *(_QWORD *)(v11 + 24);
   if ( CurrentStackLocation->Parameters.Create.Options == 10 )
   {
-    LOBYTE(v13) = **(_BYTE **)(v11 + 24) != 0;
-    v142 = (unsigned __int8)v13;
+    v13 = **(_BYTE **)(v11 + 24) != 0;
+    v142 = **(_BYTE **)(v11 + 24) != 0;
 LABEL_3:
     v151 = v13 & 2;
     if ( (v13 & 2) != 0 && !*(_QWORD *)(a4 + 200) )
@@ -314,11 +314,11 @@ LABEL_3:
     BYTE1(Bcb[1]) = v15;
     v16 = a5[22];
     v136[1] = v16;
-    QuadPart = CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
-    if ( !QuadPart && (unsigned int)v12[4] >= 2 && *((_WORD *)v12 + 10) == 58 )
+    FileObject = CurrentStackLocation->Parameters.SetFile.FileObject;
+    if ( !FileObject && *(_DWORD *)(v12 + 16) >= 2u && *(_WORD *)(v12 + 20) == 58 )
     {
-      Buf1[1] = v12 + 5;
-      LOWORD(Buf1[0]) = *((_WORD *)v12 + 8);
+      Buf1[1] = (void *)(v12 + 20);
+      LOWORD(Buf1[0]) = *(_WORD *)(v12 + 16);
       WORD1(Buf1[0]) = Buf1[0];
       return NtfsStreamRename(a1, (__int64)CurrentThread, v16, (__int64)a5, a6, v13 & 1, (__int128 *)Buf1);
     }
@@ -476,9 +476,9 @@ LABEL_467:
         ExRaiseStatus(STATUS_CANT_WAIT);
       }
     }
-    NtfsFindTargetElements((_LIST_ENTRY *)a1, QuadPart, *((__int64 *)&v137 + 1), &v143, &v175, &v157, Buf1);
+    NtfsFindTargetElements((_LIST_ENTRY *)a1, FileObject, *((__int64 *)&v137 + 1), &v143, &v175, &v157, Buf1);
     v10 = v143;
-    if ( (struct _KTHREAD *)v143 == v152 )
+    if ( (__int64 *)v143 == v152 )
     {
       v8 = -1073741811;
       if ( !NtfsStatusDebugFlags )
@@ -606,7 +606,7 @@ LABEL_52:
     else
     {
       if ( _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v32 + 320) + 132LL), 4, 4)
-        || (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)Buf1, 0LL) < 0 )
+        || (int)TxfConvertMungedNameToTxfFileId(0LL, (UNICODE_STRING *)Buf1, 0LL) < 0 )
       {
         if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
           && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x20) != 0 )
@@ -621,7 +621,7 @@ LABEL_52:
           *(_QWORD *)&v182 = (unsigned __int16)v40;
           *((_QWORD *)&v182 + 1) = v39 + 32;
           v170 = v182;
-          v152 = KeGetCurrentThread();
+          v152 = (__int64 *)KeGetCurrentThread();
           v131 = *(_DWORD *)(*v31 + 176);
           LODWORD(Data) = (unsigned __int16)v40 >> 1;
           Flags[0] = *(unsigned __int16 *)(a4 + 7952) >> 1;
@@ -773,8 +773,8 @@ LABEL_52:
                   *(_QWORD *)(a4 + 7960),
                   Data,
                   v54 + 32,
-                  *((_QWORD *)v50 + 22),
-                  *(_QWORD *)(*((_QWORD *)v50 + 22) + 8LL),
+                  v50[22],
+                  *(_QWORD *)(v50[22] + 8),
                   *(_QWORD *)(*v31 + 8));
               }
               v8 = -1073741790;
@@ -814,8 +814,8 @@ LABEL_52:
                 *(_QWORD *)(a4 + 7960),
                 Data,
                 v51 + 32,
-                *((_QWORD *)v50 + 22),
-                *(_QWORD *)(*((_QWORD *)v50 + 22) + 8LL));
+                v50[22],
+                *(_QWORD *)(v50[22] + 8));
             }
             v8 = -1073741790;
             if ( !NtfsStatusDebugFlags )
@@ -878,7 +878,7 @@ LABEL_96:
                      (__int64)&Irp),
                    (BYTE1(Irp) & 0x20) == 0)
                || (BYTE1(Irp) & 2) != 0
-               || (v142 & 1) != 0) )
+               || v142) )
             {
               if ( NtfsStatusDebugFlags )
               {
@@ -908,7 +908,7 @@ LABEL_96:
           v63 = *(_DWORD *)(*v31 + 8);
           if ( v63 == 5 )
           {
-            v64 = 1;
+            LODWORD(v64) = 1;
           }
           else
           {
@@ -981,7 +981,7 @@ LABEL_96:
             (__int64)&Bcb[1]);
           v132[0] = *(_BYTE *)(v69 + 65);
           v134 = v132[0];
-          if ( (BYTE1(Bcb[1]) & 0x20) != 0 && (BYTE1(Bcb[1]) & 2) == 0 && (v142 & 1) == 0 )
+          if ( (BYTE1(Bcb[1]) & 0x20) != 0 && (BYTE1(Bcb[1]) & 2) == 0 && !v142 )
           {
             v8 = -1073741771;
             if ( !NtfsStatusDebugFlags )
@@ -1028,7 +1028,7 @@ LABEL_96:
               {
                 v140 |= 2u;
               }
-              if ( (v142 & 0x80u) != 0 )
+              if ( v142 < 0 )
               {
                 v140 |= 4u;
               }
@@ -1041,7 +1041,7 @@ LABEL_96:
                 if ( !*(_BYTE *)(*(_QWORD *)v170 + 38LL) )
                 {
                   v80 = v140;
-                  v8 = NtfsChangeStorageReserveId(a1, (__int64)Irp, v136[1], v141, 0, v140);
+                  v8 = NtfsChangeStorageReserveId(a1, Irp, v136[1], v141, 0, v140);
                   Status = v8;
                   if ( !v8 )
                   {
@@ -1261,7 +1261,7 @@ LABEL_359:
                 {
                   v8 = NtfsChangeStorageReserveId(
                          a1,
-                         (__int64)Irp,
+                         Irp,
                          v136[1],
                          v141,
                          *(unsigned __int8 *)(*(_QWORD *)(v10 + 176) + 38LL),
@@ -1414,7 +1414,7 @@ LABEL_423:
 LABEL_399:
                       NtfsReportDirNotify(
                         a1,
-                        v10,
+                        (PFILE_OBJECT)v10,
                         a4,
                         (unsigned __int16 *)v166,
                         LOWORD(v166[0]) - LOWORD(Buf2[0]),
@@ -1435,7 +1435,7 @@ LABEL_399:
                   }
                   NtfsReportDirNotify(
                     a1,
-                    *((__int64 *)&v137 + 1),
+                    *((PFILE_OBJECT *)&v137 + 1),
                     a4,
                     (unsigned __int16 *)v174,
                     v150,
@@ -1470,7 +1470,7 @@ LABEL_417:
                 {
                   NtfsReportDirNotify(
                     a1,
-                    v10,
+                    (PFILE_OBJECT)v10,
                     a4,
                     (unsigned __int16 *)&v157,
                     v157.m128i_u16[0] - LOWORD(Buf1[0]),
@@ -1484,7 +1484,7 @@ LABEL_417:
                 {
                   NtfsReportDirNotify(
                     a1,
-                    v10,
+                    (PFILE_OBJECT)v10,
                     a4,
                     (unsigned __int16 *)&v157,
                     v157.m128i_u16[0] - LOWORD(Buf1[0]),
@@ -1781,7 +1781,7 @@ LABEL_426:
     NtfsStatusTraceAndDebugInternal(0LL, v8, v37);
     goto LABEL_427;
   }
-  v13 = *v12;
+  LODWORD(v13) = *(_DWORD *)v12;
   v142 = v13;
   if ( (v13 & 0xFFFFFE00) == 0 )
   {

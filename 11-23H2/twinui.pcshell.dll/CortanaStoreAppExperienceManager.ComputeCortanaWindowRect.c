@@ -16,7 +16,7 @@ tagRECT *__fastcall CortanaStoreAppExperienceManager::ComputeCortanaWindowRect(
         LONG *a6,
         RECT *lprcSrc1,
         LONG *a8,
-        _DWORD *a9,
+        RECT *a9,
         Geometry::CRect *a10,
         int a11)
 {
@@ -54,7 +54,7 @@ tagRECT *__fastcall CortanaStoreAppExperienceManager::ComputeCortanaWindowRect(
     }
     if ( v14 != 1 )
     {
-      v15 = (a9[2] - *a9) / 2 - a4 / 2 + *a9;
+      v15 = (a9->right - a9->left) / 2 - a4 / 2 + a9->left;
       if ( v15 < *a8 )
       {
         v15 = *a8;

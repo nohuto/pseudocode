@@ -49,7 +49,7 @@ __int64 __fastcall RunDlgProc(HWND a1, int a2, HDC a3, HWND a4)
   int v16; // edi
   int v17; // edi
   int v18; // edi
-  __int64 *v19; // rbx
+  IUnknown *v19; // rbx
   HWND v20; // rax
   HWND Window; // rax
   __int64 v22; // rdx
@@ -93,13 +93,13 @@ __int64 __fastcall RunDlgProc(HWND a1, int a2, HDC a3, HWND a4)
     {
       if ( v9 )
       {
-        wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)(v9 + 104));
+        wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)(v9 + 104));
         if ( (*(_BYTE *)(v9 + 64) & 0x40) != 0 )
         {
           DlgItem = GetDlgItem(a1, 12298);
           if ( DlgItem )
           {
-            RemoveWindowSubclass(DlgItem, RunDlgComboBoxSubclassProc, 0LL);
+            RemoveWindowSubclass(DlgItem, (SUBCLASSPROC)RunDlgComboBoxSubclassProc, 0LL);
             *(_DWORD *)(v9 + 64) &= ~0x40u;
           }
         }
@@ -303,7 +303,7 @@ LABEL_39:
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_59270880>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59270880>::GetImpl'::`2'::impl) )
           {
             v18 = *(_DWORD *)(v9 + 64);
-            v19 = (__int64 *)(v9 + 104);
+            v19 = (IUnknown *)(v9 + 104);
             wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset(v19);
             v20 = GetDlgItem(a1, 12298);
             Window = GetWindow(v20, 5u);

@@ -24,7 +24,7 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetConflictDataAndSt
   struct IUnknown *v7; // r15
   struct IUnknown *v9; // r12
   __int64 v11; // rbx
-  _UNKNOWN **v14; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
   __int128 v15; // xmm1
   __int128 v16; // xmm0
   __int128 v17; // xmm1
@@ -45,11 +45,11 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetConflictDataAndSt
   v9 = a6;
   v11 = a7;
   v23 = a2;
-  v14 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v14 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x41u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2);
-    v14 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x41u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2);
+    v14 = WPP_GLOBAL_Control;
   }
   if ( !v11 || (unsigned int)(a3 - 1) > 1 || (unsigned int)(a4 - 1) > 1 )
   {
@@ -100,11 +100,11 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetConflictDataAndSt
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
   if ( v19 < 0 )
   {
-    v14 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v14 = WPP_GLOBAL_Control;
 LABEL_16:
-    if ( v14 != &WPP_GLOBAL_Control && (*((_BYTE *)v14 + 28) & 2) != 0 )
+    if ( v14 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v14->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d((__int64)v14[2], 0x43u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2);
+      WPP_SF_d(v14->Logger, 0x43u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2);
     }
   }
   return (unsigned int)v19;

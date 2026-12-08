@@ -82,7 +82,7 @@ unsigned __int64 __fastcall EtwpReferenceLoggerSecurityDescriptor(__int64 a1)
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&EtwpSecurityLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&EtwpSecurityLock);
+      ExfReleasePushLockShared((signed __int64 *)&EtwpSecurityLock);
     }
     KeAbPostRelease((ULONG_PTR)&EtwpSecurityLock);
     KeLeaveCriticalRegion();

@@ -284,7 +284,7 @@ LABEL_48:
     }
     ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveHead(v34);
   }
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)v3 + 128);
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)((char *)v3 + 128));
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)v3 + 344));
   v20 = (_QWORD *)*((_QWORD *)v3 + 6 * (*((unsigned __int16 *)v3 + 168) ^ 1LL) + 28);
   while ( v20 )

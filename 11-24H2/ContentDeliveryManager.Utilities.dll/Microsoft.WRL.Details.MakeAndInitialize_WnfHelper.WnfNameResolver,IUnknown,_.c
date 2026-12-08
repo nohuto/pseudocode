@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<WnfHelper::WnfName
   unsigned int v2; // ebx
   void *v3; // rax
   __int64 v4; // rdi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   volatile int *v6; // rdx
   void *v8; // [rsp+30h] [rbp+8h] BYREF
 

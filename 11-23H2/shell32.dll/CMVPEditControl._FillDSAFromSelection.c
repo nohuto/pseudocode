@@ -13,7 +13,7 @@
  *     memset_0
  */
 
-__int64 __fastcall CMVPEditControl::_FillDSAFromSelection(__int64 a1, _DWORD *a2, HDSA *a3)
+__int64 __fastcall CMVPEditControl::_FillDSAFromSelection(__int64 a1, struct _charrange *a2, HDSA *a3)
 {
   int appended; // ebx
   int v7; // r14d
@@ -21,7 +21,7 @@ __int64 __fastcall CMVPEditControl::_FillDSAFromSelection(__int64 a1, _DWORD *a2
   __int64 v9; // rcx
   CMVPToken *v11; // [rsp+30h] [rbp-59h] BYREF
   int v12; // [rsp+40h] [rbp-49h] BYREF
-  int v13; // [rsp+44h] [rbp-45h]
+  LONG v13; // [rsp+44h] [rbp-45h]
   __int64 v14; // [rsp+58h] [rbp-31h]
   LPVOID v15[4]; // [rsp+90h] [rbp+7h] BYREF
 
@@ -40,7 +40,7 @@ __int64 __fastcall CMVPEditControl::_FillDSAFromSelection(__int64 a1, _DWORD *a2
     appended = (*(__int64 (__fastcall **)(__int64, _QWORD, int *, __int64))(*(_QWORD *)v9 + 48LL))(v9, v8, &v12, 1LL);
     if ( appended >= 0 )
     {
-      if ( *a2 <= v13 && v13 < a2[1] )
+      if ( a2->cpMin <= v13 && v13 < a2->cpMax )
       {
         appended = (**(__int64 (__fastcall ***)(__int64, GUID *, CMVPToken **))v14)(
                      v14,

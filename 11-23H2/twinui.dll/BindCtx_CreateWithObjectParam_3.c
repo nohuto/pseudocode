@@ -10,24 +10,24 @@
 
 __int64 __fastcall BindCtx_CreateWithObjectParam_3(__int64 a1, IBindCtx *a2, __int64 *a3)
 {
-  int BindCtx; // ebx
+  int v5; // ebx
   CDummyUnknown *v6; // r8
   LPBC v7; // rcx
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  LPBC v9; // [rsp+38h] [rbp+10h] BYREF
 
-  v9 = (__int64)a2;
+  v9 = a2;
   *a3 = 0LL;
-  BindCtx = CreateBindCtx(0, (LPBC *)&v9);
-  if ( BindCtx >= 0 )
+  v5 = CreateBindCtx(0, &v9);
+  if ( v5 >= 0 )
   {
-    BindCtx = BindCtx_AddObjectParam_3(v9, a1, v6);
-    if ( BindCtx >= 0 )
+    v5 = BindCtx_AddObjectParam_3(v9, a1, v6);
+    if ( v5 >= 0 )
     {
-      v7 = (LPBC)v9;
-      *a3 = v9;
+      v7 = v9;
+      *a3 = (__int64)v9;
       ((void (__fastcall *)(LPBC))v7->lpVtbl->AddRef)(v7);
     }
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    ((void (__fastcall *)(LPBC))v9->lpVtbl->Release)(v9);
   }
-  return (unsigned int)BindCtx;
+  return (unsigned int)v5;
 }

@@ -61,7 +61,7 @@ LABEL_10:
   Session = SmpSbCreateSession(
               MuSessionIdFromClientContext,
               v19,
-              (__int128 *)(a1 + 48),
+              (_RTL_USER_PROCESS_INFORMATION *)(a1 + 48),
               v5,
               (_OWORD *)((a1 + 8) & -(__int64)(*(_BYTE *)(a1 + 152) != 0)));
   v8 = Session;

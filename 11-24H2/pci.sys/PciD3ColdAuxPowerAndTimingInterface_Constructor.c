@@ -30,13 +30,23 @@ __int64 __fastcall PciD3ColdAuxPowerAndTimingInterface_Constructor(
       memset(a5, 0, v5);
       *a5 = 65592;
       *((_QWORD *)a5 + 1) = a1;
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 2, (__int64)PciD3ColdAuxPowerAndTimingInterface_Reference);
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 3, (__int64)PciD3ColdAuxPowerAndTimingInterface_Dereference);
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 4, (__int64)PciD3ColdAuxPowerAndTimingInterface_RequestCorePowerRail);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 4),
+        (__int64)PciD3ColdAuxPowerAndTimingInterface_Reference);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 6),
+        (__int64)PciD3ColdAuxPowerAndTimingInterface_Dereference);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 8),
+        (__int64)PciD3ColdAuxPowerAndTimingInterface_RequestCorePowerRail);
       if ( (*(_DWORD *)(a1 + 36) & 0xE0) == 0 )
       {
-        PciGetDriverProxyEndpoint((_QWORD *)a5 + 5, (__int64)PciD3ColdAuxPowerAndTimingInterface_RequestAuxPower);
-        PciGetDriverProxyEndpoint((_QWORD *)a5 + 6, (__int64)PciD3ColdAuxPowerAndTimingInterface_RequestPerstDelay);
+        PciGetDriverProxyEndpoint(
+          (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 10),
+          (__int64)PciD3ColdAuxPowerAndTimingInterface_RequestAuxPower);
+        PciGetDriverProxyEndpoint(
+          (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 12),
+          (__int64)PciD3ColdAuxPowerAndTimingInterface_RequestPerstDelay);
       }
     }
     else

@@ -132,9 +132,9 @@ LABEL_6:
         {
           v13 = AlpcpReceiveMessage(
                   (__int64)&v25,
-                  (unsigned __int64)ReceiveMessage,
+                  ReceiveMessage,
                   BufferLength,
-                  (int *)ReceiveMessageAttributes,
+                  ReceiveMessageAttributes,
                   (unsigned __int64)Timeout);
         }
         v18 = _bittestandreset((signed __int32 *)v28, 2u);

@@ -124,7 +124,7 @@ LABEL_9:
   }
   if ( (unsigned int)Feature_Servicing_WatchdogMinidumpDiagnosability__private_IsEnabledDeviceUsageNoInline() )
   {
-    IopUpdateMinidumpContextForWatchdogViolation(v13, v23, (__int64)a3, v10, v42, (__int64)CurrentPrcb);
+    IopUpdateMinidumpContextForWatchdogViolation(v13, v23, (__int64)a3, v10, v42, CurrentPrcb);
   }
   else
   {

@@ -60,8 +60,8 @@ void __fastcall VirtualDesktopSwitcherHost::PositionVirtualDesktopSwitcher(
   unsigned int v29; // eax
   __int64 *v30; // [rsp+20h] [rbp-40h] BYREF
   __int64 v31; // [rsp+28h] [rbp-38h] BYREF
-  __int128 v32; // [rsp+30h] [rbp-30h] BYREF
-  __int128 v33; // [rsp+40h] [rbp-20h] BYREF
+  struct tagRECT v32; // [rsp+30h] [rbp-30h] BYREF
+  struct tagRECT v33; // [rsp+40h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+38h]
   int v35; // [rsp+A8h] [rbp+48h] BYREF
   volatile signed __int32 *v36; // [rsp+B0h] [rbp+50h] BYREF
@@ -222,14 +222,14 @@ LABEL_13:
         v26);
     }
     v27 = *((_DWORD *)this + 120);
-    *(float *)&v32 = (float)v27;
+    *(float *)&v32.left = (float)v27;
     v28 = *((_DWORD *)this + 121);
-    *((float *)&v32 + 1) = (float)v28;
-    *((float *)&v32 + 2) = (float)(*((_DWORD *)this + 122) - v27);
-    *((float *)&v32 + 3) = (float)(*((_DWORD *)this + 123) - v28);
+    *(float *)&v32.top = (float)v28;
+    *(float *)&v32.right = (float)(*((_DWORD *)this + 122) - v27);
+    *(float *)&v32.bottom = (float)(*((_DWORD *)this + 123) - v28);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupWindowInformation<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupWindowInformation>::Position(
       (__int64 **)this + 28,
-      &v32);
+      (__int128 *)&v32.left);
   }
   else
   {

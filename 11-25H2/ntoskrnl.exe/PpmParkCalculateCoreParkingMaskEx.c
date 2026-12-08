@@ -74,7 +74,7 @@ char PpmParkCalculateCoreParkingMaskEx()
   int v43; // r15d
   unsigned int v44; // eax
   __int64 v45; // rcx
-  int v46; // edx
+  _BOOL8 v46; // rdx
   int v47; // eax
   char v49; // [rsp+58h] [rbp-B0h]
   char v50[8]; // [rsp+88h] [rbp-80h] BYREF
@@ -198,7 +198,7 @@ char PpmParkCalculateCoreParkingMaskEx()
                 KeAddGroupAffinityEx(&v0->Count, *(unsigned __int8 *)(Prcb + 208), *(_QWORD *)(Prcb + 36448));
               }
             }
-            KeAndAffinityEx2(v0, v5, (__int64)v0);
+            KeAndAffinityEx2(v0, v5, v0);
             if ( !(unsigned int)KeIsEmptyAffinityEx(&v0->Count) )
             {
               *(_DWORD *)v50 |= 0x10000u;
@@ -407,7 +407,7 @@ char PpmParkCalculateCoreParkingMaskEx()
               v42 = *(_BYTE *)(v9 + 1271);
               v50[4] = *(_BYTE *)(v9 + 1270);
             }
-            KeAndAffinityEx2(v0 + 6, v0 + 3, (__int64)&v0[4]);
+            KeAndAffinityEx2(v0 + 6, v0 + 3, v0 + 4);
             PpmParkComputeUnparkMaskEx(
               v9,
               v0 + 6,

@@ -19,7 +19,7 @@ void __fastcall StorGetAndLogMFNDQoSStatistics(__int64 a1, int a2, int a3, unsig
   ULONG v9; // ebx
   unsigned __int16 *Pool; // rdi
   PVOID v11; // r15
-  __int64 v12; // r13
+  unsigned __int16 *v12; // r13
   __int64 v13; // r12
   unsigned __int16 *v14; // rbx
   unsigned __int16 v15; // r14
@@ -69,7 +69,7 @@ void __fastcall StorGetAndLogMFNDQoSStatistics(__int64 a1, int a2, int a3, unsig
     {
       if ( (_DWORD)v6 )
       {
-        v12 = (__int64)a5;
+        v12 = a5;
         v13 = v6;
         v14 = a5;
         do
@@ -99,7 +99,7 @@ void __fastcall StorGetAndLogMFNDQoSStatistics(__int64 a1, int a2, int a3, unsig
                     break;
                   }
                   v24 = (unsigned __int64)(unsigned int)v23 << 8;
-                  if ( *(unsigned __int16 *)((char *)Pool + v24 + 8) == *(_WORD *)(v12 + 2 * v23) )
+                  if ( *(unsigned __int16 *)((char *)Pool + v24 + 8) == v12[v23] )
                   {
                     v18 = *(_QWORD *)((char *)Pool + v24 + 80);
                     v21 = 0;

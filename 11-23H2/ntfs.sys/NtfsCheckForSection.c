@@ -37,7 +37,7 @@ __int64 __fastcall NtfsCheckForSection(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 1u;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+                       a2->Tail.Overlay.CurrentStackLocation->FileObject,
                        (__int64)&v13,
                        &v17,
                        (__int64)&v16,

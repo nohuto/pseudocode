@@ -9,46 +9,46 @@
 
 NTSTATUS __fastcall FxLibraryGlobalsCommission()
 {
-  PVOID SystemRoutineAddress; // rax
+  void (__fastcall *SystemRoutineAddress)(_IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS *); // rax
   NTSTATUS result; // eax
   _UNICODE_STRING funcName; // [rsp+30h] [rbp-18h] BYREF
 
-  unk_1C009FF18 = 0;
-  unk_1C009FF60 = 0;
-  unk_1C009FF62 = 0;
+  *(_WORD *)&FxLibraryGlobals.IsUserModeFramework = 0;
+  *(_WORD *)&FxLibraryGlobals.IfrDisabled = 0;
+  FxLibraryGlobals.WdfDirectedPowerTransitionEnabled = 0;
   FxLibraryGlobalsQueryRegistrySettings();
   funcName = 0LL;
   RtlInitUnicodeString(&funcName, L"IoConnectInterruptEx");
-  unk_1C009FD50 = MmGetSystemRoutineAddress(&funcName);
+  FxLibraryGlobals.IoConnectInterruptEx = (int (__fastcall *)(_IO_CONNECT_INTERRUPT_PARAMETERS *))MmGetSystemRoutineAddress(&funcName);
   RtlInitUnicodeString(&funcName, L"IoDisconnectInterruptEx");
-  unk_1C009FD58 = MmGetSystemRoutineAddress(&funcName);
+  FxLibraryGlobals.IoDisconnectInterruptEx = (int (__fastcall *)(_IO_DISCONNECT_INTERRUPT_PARAMETERS *))MmGetSystemRoutineAddress(&funcName);
   RtlInitUnicodeString(&funcName, L"IoReportInterruptActive");
-  unk_1C009FD60 = MmGetSystemRoutineAddress(&funcName);
+  FxLibraryGlobals.IoReportInterruptActive = (void (__fastcall *)(_IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS *))MmGetSystemRoutineAddress(&funcName);
   RtlInitUnicodeString(&funcName, L"IoReportInterruptInactive");
-  SystemRoutineAddress = MmGetSystemRoutineAddress(&funcName);
-  unk_1C009FD70 = 284;
-  unk_1C009FD68 = SystemRoutineAddress;
-  RtlGetVersion((PRTL_OSVERSIONINFOW)&unk_1C009FD70);
-  SpinLock = 0LL;
-  unk_1C009FF1A = 0;
-  unk_1C009FF1C = 0;
-  unk_1C009FEA8 = &FxDriverGlobals;
-  FxDriverGlobals = (_FX_DRIVER_GLOBALS *)&FxDriverGlobals;
-  unk_1C009FE90 = 1;
+  SystemRoutineAddress = (void (__fastcall *)(_IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS *))MmGetSystemRoutineAddress(&funcName);
+  FxLibraryGlobals.OsVersionInfo.dwOSVersionInfoSize = 284;
+  FxLibraryGlobals.IoReportInterruptInactive = SystemRoutineAddress;
+  RtlGetVersion((PRTL_OSVERSIONINFOW)&FxLibraryGlobals.OsVersionInfo);
+  FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock = 0LL;
+  *(_WORD *)FxLibraryGlobals.MachineSleepStates = 0;
+  FxLibraryGlobals.MachineSleepStates[2] = 0;
+  FxLibraryGlobals.FxDriverGlobalsList.Blink = &FxLibraryGlobals.FxDriverGlobalsList;
+  FxLibraryGlobals.FxDriverGlobalsList.Flink = &FxLibraryGlobals.FxDriverGlobalsList;
+  FxLibraryGlobals.FxDriverGlobalsListLock.m_DbgFlagIsInitialized = 1;
   FxInitializeBugCheckDriverInfo();
-  stru_1C009FEF8.m_DriverUsage = 0LL;
-  stru_1C009FEF8.m_PoolToFree = 0LL;
-  *(_QWORD *)&stru_1C009FEF8.m_EntrySize = 0LL;
-  ImageSectionHandle = 0LL;
-  unk_1C009FF28 = 0;
-  result = WmiQueryTraceInformation(WdfNotifyRoutinesClass, &qword_1C009FF30, 8u, 0LL, 0LL);
+  FxLibraryGlobals.DriverTracker.m_DriverUsage = 0LL;
+  FxLibraryGlobals.DriverTracker.m_PoolToFree = 0LL;
+  *(_QWORD *)&FxLibraryGlobals.DriverTracker.m_EntrySize = 0LL;
+  FxLibraryGlobals.VerifierSectionHandle = 0LL;
+  FxLibraryGlobals.VerifierSectionHandleRefCount = 0;
+  result = WmiQueryTraceInformation(WdfNotifyRoutinesClass, &FxLibraryGlobals.PerfTraceRoutines, 8u, 0LL, 0LL);
   if ( result < 0 )
   {
-    xmmword_1C009FF38 = 0LL;
-    qword_1C009FF30 = &xmmword_1C009FF38;
+    *(_OWORD *)&FxLibraryGlobals.DummyPerfTraceRoutines.Size = 0LL;
+    FxLibraryGlobals.PerfTraceRoutines = &FxLibraryGlobals.DummyPerfTraceRoutines;
     result = 0;
-    LODWORD(xmmword_1C009FF38) = 32;
-    unk_1C009FF48 = 0LL;
+    FxLibraryGlobals.DummyPerfTraceRoutines.Size = 32;
+    *(_OWORD *)&FxLibraryGlobals.DummyPerfTraceRoutines.InterruptNotifyRoutine = 0LL;
   }
   return result;
 }

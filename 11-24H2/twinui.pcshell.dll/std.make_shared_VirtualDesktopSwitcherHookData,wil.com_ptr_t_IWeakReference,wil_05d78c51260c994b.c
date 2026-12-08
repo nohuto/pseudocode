@@ -13,33 +13,33 @@ __int64 **__fastcall std::make_shared<VirtualDesktopSwitcherHookData,wil::com_pt
         __int64 *a2,
         __int64 *a3)
 {
-  char *v6; // rax
+  _DWORD *v6; // rax
   __int64 *v7; // r14
-  __int64 *v8; // rsi
+  HSTRING_HEADER *v8; // rsi
   __int64 v9; // rdi
   __int64 *v10; // rbx
   __int64 **result; // rax
-  __int64 **v12; // [rsp+50h] [rbp+8h] BYREF
+  HSTRING_HEADER v12; // [rsp+50h] [rbp+8h] BYREF
 
-  v12 = a1;
-  v6 = (char *)operator new(40LL);
-  v12 = (__int64 **)v6;
+  v12.Reserved.Reserved1 = a1;
+  v6 = operator new(40LL);
+  v12.Reserved.Reserved1 = v6;
   v7 = (__int64 *)v6;
   *(_OWORD *)v6 = 0LL;
-  *((_DWORD *)v6 + 2) = 1;
-  v8 = (__int64 *)(v6 + 16);
-  *((_DWORD *)v6 + 3) = 1;
+  v6[2] = 1;
+  v8 = (HSTRING_HEADER *)(v6 + 4);
+  v6[3] = 1;
   *(_QWORD *)v6 = &std::_Ref_count_obj2<VirtualDesktopSwitcherHookData>::`vftable';
   v9 = *a3;
   v10 = wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-          (__int64 *)&v12,
+          &v12,
           a2);
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(v8, v10);
-  v8[1] = 0LL;
-  v8[2] = v9;
+  *(_QWORD *)&v8->Reserved.Reserved2[8] = 0LL;
+  *(_QWORD *)&v8->Reserved.Reserved2[16] = v9;
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v10);
   result = a1;
-  *a1 = v8;
+  *a1 = (__int64 *)v8;
   a1[1] = v7;
   return result;
 }

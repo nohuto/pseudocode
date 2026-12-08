@@ -21,7 +21,7 @@
 
 __int64 __fastcall MiCompleteSecureProcessFault(__int64 *a1, __int64 *a2, __int64 a3)
 {
-  ULONG_PTR v3; // rsi
+  __int64 v3; // rsi
   __int64 v5; // r12
   unsigned __int64 v6; // r15
   unsigned __int64 v7; // rbp
@@ -62,14 +62,13 @@ __int64 __fastcall MiCompleteSecureProcessFault(__int64 *a1, __int64 *a2, __int6
     if ( (*(_DWORD *)(v5 + 4) & 8) != 0 && !(unsigned int)MiCheckSlabPfnBitmap(v3, 1LL, 0) && v7 < 0xFFFF800000000000uLL )
     {
       _InterlockedAnd64((volatile signed __int64 *)(v3 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      v9 = *((_DWORD *)MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v3 + 0x220000000000LL) >> 4)) + 2);
+      v9 = *((_DWORD *)MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * ((v3 + 0x220000000000LL) >> 4)) + 2);
       PfnChannel = MiGetPfnChannel(v3);
       v11 = (__int64 *)(a3 + 48);
       SlabPage = MiGetSlabPage(
                    v5,
                    2u,
-                   (PfnChannel << byte_140C65B4E) | dword_140C65BB8 & (-1431655765
-                                                                     * ((__int64)(v3 + 0x220000000000LL) >> 4)) | (v9 << byte_140C65B4D),
+                   (PfnChannel << byte_140C65B4E) | dword_140C65BB8 & (-1431655765 * ((v3 + 0x220000000000LL) >> 4)) | (v9 << byte_140C65B4D),
                    0,
                    v11,
                    0);
@@ -86,7 +85,7 @@ __int64 __fastcall MiCompleteSecureProcessFault(__int64 *a1, __int64 *a2, __int6
         if ( (unsigned int)MiTradeActivePage(v3, v13, v7, 1u, 0, 0) )
         {
           *(_QWORD *)(v3 + 16) = ZeroPte;
-          MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v3 + 16));
+          MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v3 + 16));
           MiReleaseFreshPage(v3);
           v3 = v13;
           v14 = MI_READ_PTE_LOCK_FREE(v6);

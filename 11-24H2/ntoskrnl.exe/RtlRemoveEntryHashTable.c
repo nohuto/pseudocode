@@ -37,7 +37,7 @@ BOOLEAN __stdcall RtlRemoveEntryHashTable(
   Flink->Blink = Blink;
   if ( Context && !Context->ChainHead )
   {
-    RtlpPopulateContext((__int64)HashTable, (unsigned __int64 **)Context, Signature);
+    RtlpPopulateContext(HashTable, (unsigned __int64 **)Context, Signature);
   }
   return 1;
 }

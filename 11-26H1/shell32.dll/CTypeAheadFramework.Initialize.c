@@ -13,7 +13,7 @@ __int64 __fastcall CTypeAheadFramework::Initialize(void **this, struct _GUID *a2
 {
   int v8; // ebx
   _BYTE *v9; // rdx
-  const unsigned __int16 *v10; // rax
+  unsigned __int16 *v10; // rax
   signed __int64 v11; // rdx
   int v12; // r9d
   int v13; // r8d
@@ -45,7 +45,7 @@ __int64 __fastcall CTypeAheadFramework::Initialize(void **this, struct _GUID *a2
   v11 = v9 - (_BYTE *)a3;
   do
   {
-    v12 = *(const unsigned __int16 *)((char *)v10 + v11);
+    v12 = *(unsigned __int16 *)((char *)v10 + v11);
     v13 = *v10 - v12;
     if ( v13 )
     {

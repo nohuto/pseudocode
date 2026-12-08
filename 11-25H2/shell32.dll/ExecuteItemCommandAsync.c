@@ -29,8 +29,8 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
   unsigned int v11; // ebx
   IUnknown *v12; // rbx
   int v13; // esi
-  void *v14; // rbx
-  void *v15; // rdi
+  struct IShellItemVtbl *v14; // rbx
+  struct IShellItemVtbl *v15; // rdi
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // r8
@@ -39,8 +39,8 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
   __int64 v22; // [rsp+40h] [rbp-89h]
   Microsoft::WRL::Details *v23; // [rsp+48h] [rbp-81h] BYREF
   Microsoft::WRL::Details *v24[2]; // [rsp+50h] [rbp-79h] BYREF
-  void *v25; // [rsp+60h] [rbp-69h] BYREF
-  void *v26; // [rsp+68h] [rbp-61h] BYREF
+  struct IShellItem v25; // [rsp+60h] [rbp-69h] BYREF
+  struct IShellItem v26; // [rsp+68h] [rbp-61h] BYREF
   unsigned int v27; // [rsp+70h] [rbp-59h]
   __m128i v28; // [rsp+78h] [rbp-51h]
   __int64 v29; // [rsp+88h] [rbp-41h]
@@ -123,7 +123,7 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
     if ( v13 >= 0 )
     {
       CreateRefCountedObj<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>,>((__int64 *)&v31);
-      v14 = v31;
+      v14 = (struct IShellItemVtbl *)v31;
       if ( v31 )
       {
         v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
@@ -133,7 +133,7 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
         if ( v13 >= 0 )
         {
           CreateRefCountedObj<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>,>((__int64 *)&v31);
-          v15 = v31;
+          v15 = (struct IShellItemVtbl *)v31;
           if ( v31 )
           {
             v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
@@ -152,10 +152,10 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
             v24[0] = (Microsoft::WRL::Details *)punka;
             Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::InternalAddRef(v24);
             v24[1] = (Microsoft::WRL::Details *)phwnd;
-            v25 = v14;
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v25);
-            v26 = v15;
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v26);
+            v25.lpVtbl = v14;
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v25);
+            v26.lpVtbl = v15;
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v26);
             v27 = v9;
             v28 = v10;
             v29 = v22;
@@ -168,7 +168,7 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
           }
           if ( v15 )
           {
-            (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
+            (*((void (__fastcall **)(struct IShellItemVtbl *))v15->QueryInterface + 2))(v15);
           }
         }
       }
@@ -178,7 +178,7 @@ __int64 __fastcall ExecuteItemCommandAsync(IUnknown *punk, struct IUnknown *a2, 
       }
       if ( v14 )
       {
-        (*(void (__fastcall **)(void *))(*(_QWORD *)v14 + 16LL))(v14);
+        (*((void (__fastcall **)(struct IShellItemVtbl *))v14->QueryInterface + 2))(v14);
       }
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&punka);

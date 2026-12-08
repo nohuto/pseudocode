@@ -89,7 +89,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
               }
               v21 = *(_QWORD *)(v7 + 96);
               *(_QWORD *)(v7 + 96) = v13;
-              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v21);
             }
             *(_DWORD *)(v7 + 104) = v12;
             *(_BYTE *)(v7 + 109) = 1;
@@ -127,7 +127,7 @@ LABEL_22:
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>>::operator=(
             (__int64 *)(a1 + 88),
             &v18);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 96));
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 96));
           v6 = 0;
         }
         else

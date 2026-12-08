@@ -24,8 +24,8 @@ __int64 __fastcall _lambda_d8c49c8fa3285360fd222d9d6c5e0a24_::operator()(__int64
   int v4; // eax
   CAppointmentHostedWindowActivationInfo *v5; // rbx
   int v6; // edi
-  void (__fastcall ***v7)(_QWORD, GUID *, struct IUnknown **); // rsi
-  void (__fastcall *v8)(_QWORD, GUID *, struct IUnknown **); // rdi
+  struct IUnknown *v7; // rsi
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rdi
   struct IUnknown *v9; // rsi
   _QWORD *v10; // rax
   _QWORD *v11; // rdi
@@ -52,11 +52,14 @@ __int64 __fastcall _lambda_d8c49c8fa3285360fd222d9d6c5e0a24_::operator()(__int64
   {
     goto LABEL_20;
   }
-  v7 = *(void (__fastcall ****)(_QWORD, GUID *, struct IUnknown **))a2;
+  v7 = *(struct IUnknown **)a2;
   v19 = 0LL;
-  v8 = **v7;
+  QueryInterface = v7->lpVtbl->QueryInterface;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
-  v8(v7, &GUID_5fb52445_1407_4f25_9aa4_ac25bb3a9606, &v19);
+  ((void (__fastcall *)(struct IUnknown *, GUID *, struct IUnknown **))QueryInterface)(
+    v7,
+    &GUID_5fb52445_1407_4f25_9aa4_ac25bb3a9606,
+    &v19);
   v9 = v19;
   v18 = v19;
   *(_BYTE *)(a2 + 9) = 1;

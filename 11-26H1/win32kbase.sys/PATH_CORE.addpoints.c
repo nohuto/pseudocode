@@ -17,7 +17,7 @@ char __fastcall PATH_CORE::addpoints(PATH_CORE *this, const struct EXFORMOBJR *a
   int v10; // edx
   __int64 v11; // rdi
   unsigned __int64 v12; // r8
-  unsigned int *v13; // r10
+  struct _POINTFIX *v13; // r10
   int *v14; // rcx
   int v15; // r8d
   __int64 v16; // rdx
@@ -47,7 +47,7 @@ char __fastcall PATH_CORE::addpoints(PATH_CORE *this, const struct EXFORMOBJR *a
       {
         v11 = 0LL;
         v12 = v9 + *(unsigned int *)(v9 + 16);
-        v13 = (unsigned int *)(v8 + 24 + 8LL * *(unsigned int *)(v8 + 20));
+        v13 = (struct _POINTFIX *)(v8 + 24 + 8LL * *(unsigned int *)(v8 + 20));
         if ( v12 > (unsigned __int64)v13 )
         {
           v11 = (__int64)(v12 - (_QWORD)v13) >> 3;

@@ -28,5 +28,5 @@ unsigned __int8 __fastcall MiInitializeColorBase(unsigned __int64 a1, int a2, __
   {
     SessionVm = 0LL;
   }
-  return MiInitializePageColorBase((__int64)SessionVm, a2, a3);
+  return MiInitializePageColorBase((__int64)SessionVm, a2, (LIST_ENTRY *)a3);
 }

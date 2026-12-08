@@ -163,14 +163,14 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessSystemCommand(
   __int64 v105; // [rsp+78h] [rbp-39h]
   __int64 v106; // [rsp+80h] [rbp-31h] BYREF
   struct _VIDSCH_SYNC_OBJECT *v107; // [rsp+88h] [rbp-29h] BYREF
-  unsigned __int64 v108; // [rsp+90h] [rbp-21h] BYREF
+  _RTL_BALANCED_NODE *v108; // [rsp+90h] [rbp-21h] BYREF
   _KAPC_STATE ApcState; // [rsp+98h] [rbp-19h] BYREF
 
   inited = 0;
   v6 = *(int *)a2;
   v8 = *((int *)this + 2);
   v100 = a3;
-  v108 = (unsigned __int64)a4;
+  v108 = a4;
   v107 = a5;
   LODWORD(v102) = 0;
   LODWORD(v101) = 0;
@@ -692,7 +692,7 @@ LABEL_155:
     v79 = (_KEVENT *)*((_QWORD *)a2 + 1);
     v80 = 0LL;
     v101 = v107;
-    v102 = v108;
+    v102 = (unsigned __int64)v108;
     *((_QWORD *)this + 466) = (char *)this + 3720;
     for ( *((_QWORD *)this + 465) = (char *)this + 3720;
           (unsigned int)v80 < *((_DWORD *)this + 1754);

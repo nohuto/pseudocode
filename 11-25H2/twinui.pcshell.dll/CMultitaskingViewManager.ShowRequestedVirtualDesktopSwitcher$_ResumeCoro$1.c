@@ -307,7 +307,7 @@ LABEL_10:
         v5 = (__int64 *)(a1 + 24);
         if ( *((_QWORD *)a1 + 3) )
         {
-          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(v5, &_ImageBase.unused);
+          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(v5, (volatile int *)&_ImageBase);
         }
 LABEL_9:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));

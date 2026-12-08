@@ -50,7 +50,7 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
 {
   unsigned __int64 v3; // rbx
   int v4; // esi
-  ULONG_PTR v5; // r13
+  __int64 v5; // r13
   __int64 *v6; // r14
   int v7; // r12d
   struct _KPRCB *v8; // r15
@@ -72,7 +72,7 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
   int v24; // edx
   struct _SINGLE_LIST_ENTRY *v25; // rdi
   __int64 *v26; // rbx
-  char *p_DeferredDispatchInterrupts; // rdi
+  _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // rdi
   __int64 v28; // rax
   struct _KSCB *v29; // rdx
   _BYTE *SchedulerAssist; // rax
@@ -82,12 +82,12 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
   _WORD *v34; // rcx
   __int64 v35; // rax
   __int64 v36; // rcx
-  __int64 SharedReadyQueue; // rbx
-  _QWORD *v38; // rdi
+  _KSHARED_READY_QUEUE *SharedReadyQueue; // rbx
+  _LIST_ENTRY *v38; // rdi
   _QWORD *v39; // rdx
-  _QWORD *v40; // rax
-  _QWORD *v41; // rcx
-  __int64 v42; // rcx
+  struct _LIST_ENTRY *v40; // rax
+  struct _LIST_ENTRY *Blink; // rcx
+  struct _LIST_ENTRY *Flink; // rcx
   __int64 v43; // rax
   __int64 v44; // rax
   unsigned __int8 v45; // dl
@@ -105,14 +105,14 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
   int v57; // r11d
   struct _LIST_ENTRY *v58; // rcx
   _LIST_ENTRY *v59; // rax
-  struct _LIST_ENTRY *Blink; // rdx
+  struct _LIST_ENTRY *v60; // rdx
   __int64 v61; // rcx
-  struct _LIST_ENTRY *Flink; // rdx
+  struct _LIST_ENTRY *v62; // rdx
   char v63; // di
   __int64 v64; // r8
   __int64 v65; // rdx
   unsigned __int64 v66; // rcx
-  __int64 v67; // rcx
+  _KTHREAD *v67; // rcx
   bool v68; // al
   __int64 v69; // r8
   int v70; // edx
@@ -129,7 +129,7 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
   int v81; // [rsp+3Ch] [rbp-3Dh]
   int v82; // [rsp+40h] [rbp-39h]
   __int64 v83; // [rsp+48h] [rbp-31h] BYREF
-  volatile signed __int64 *v84; // [rsp+50h] [rbp-29h]
+  _KSHARED_READY_QUEUE *v84; // [rsp+50h] [rbp-29h]
   struct _SINGLE_LIST_ENTRY *v85; // [rsp+58h] [rbp-21h]
   unsigned __int64 v86; // [rsp+60h] [rbp-19h] BYREF
   unsigned __int64 v87; // [rsp+68h] [rbp-11h] BYREF
@@ -159,12 +159,12 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
       v82 = *(_DWORD *)(a3 + 588);
       if ( v3 >= *(_QWORD *)(a3 + 32) )
       {
-        v63 = KiComputeNewPriority(a3, (__int64)a2, 1);
+        v63 = KiComputeNewPriority((_KTHREAD *)a3, (__int64)a2, 1);
         if ( !KiUpdateVPBackingThreadPriority(v5, 0LL, v64, 0) )
         {
-          KiUpdateThreadPriority(0LL, v65, v5, v63, 0);
+          KiUpdateThreadPriority(0LL, v65, (struct _KTHREAD *)v5, v63, 0);
         }
-        v66 = v3 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(v5);
+        v66 = v3 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((PKTHREAD)v5);
         if ( (*(_DWORD *)(v5 + 120) & 0x20) != 0 )
         {
           _interlockedbittestandreset((volatile signed __int32 *)(v5 + 120), 5u);
@@ -176,12 +176,12 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
       }
       if ( !KiCheckThreadAffinity(v5) && (unsigned int)KiComputeThreadAffinity(v67) )
       {
-        if ( !KiCheckPrcbAffinityEx(*(_WORD **)(v5 + 576), (__int64)v8) )
+        if ( !KiCheckPrcbAffinityEx(*(struct _KAFFINITY_EX **)(v5 + 576), v8) )
         {
           _interlockedbittestandset((volatile signed __int32 *)(v5 + 120), 0xCu);
         }
-        v78 = DWORD1(PerfGlobalGroupMask) >> 12;
-        LOBYTE(v78) = (WORD2(PerfGlobalGroupMask) & 0x1000) != 0;
+        v78 = DWORD1(PerfGlobalGroupMask[0]) >> 12;
+        LOBYTE(v78) = (WORD2(PerfGlobalGroupMask[0]) & 0x1000) != 0;
         v80 = v78;
       }
       v81 = *(_DWORD *)(v5 + 588);
@@ -231,7 +231,7 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
     v5 = a3;
     v85 = p_TracingListEntry;
     v7 = v93;
-    if ( KiIsThreadConstrainedBySchedulingGroup(a3) && KiShouldPreemptionBeDeferred(v61) && v4 )
+    if ( KiIsThreadConstrainedBySchedulingGroup((_KTHREAD *)a3) && KiShouldPreemptionBeDeferred(v61) && v4 )
     {
       v8 = a1;
       v6 = a2;
@@ -250,7 +250,7 @@ void __fastcall KiQueueReadyThread(struct _KPRCB *a1, __int64 *a2, __int64 a3)
   if ( *(char *)(v5 + 195) >= KiRebalanceMinPriority || (v8->IdleState & 0x10) != 0 )
   {
     v15 = *(_QWORD *)(v5 + 104);
-    if ( !v15 || !KiCheckForMaxOverQuotaScb(v15 + v8->ScbOffset) )
+    if ( !v15 || !KiCheckForMaxOverQuotaScb((struct _KSCB *)(v15 + v8->ScbOffset)) )
     {
       v16 = *(_WORD **)(v5 + 576);
       Group = v8->Group;
@@ -342,17 +342,17 @@ LABEL_22:
             {
               v79 = (__int64 *)*v79;
             }
-            p_DeferredDispatchInterrupts = (char *)&v8->DeferredDispatchInterrupts;
+            p_DeferredDispatchInterrupts = &v8->DeferredDispatchInterrupts;
             if ( (v22 & 0xF) == 0 )
             {
-              KiFlushSoftwareInterruptBatch((char *)&v8->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&v8->DeferredDispatchInterrupts);
             }
           }
           while ( v26 );
         }
         else
         {
-          p_DeferredDispatchInterrupts = (char *)&v8->DeferredDispatchInterrupts;
+          p_DeferredDispatchInterrupts = &v8->DeferredDispatchInterrupts;
         }
         KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
         if ( !NextThread && v8->CurrentThread != v8->IdleThread && v8->NextThread )
@@ -424,7 +424,7 @@ LABEL_22:
       v54 = 0;
       if ( *(char *)(v5 + 195) < 16 && (v53 & 0x200) == 0 && !KiShouldPreemptionBeDeferred(v5) )
       {
-        if ( KiCheckForMaxOverQuotaScb((__int64)v29) )
+        if ( KiCheckForMaxOverQuotaScb(v29) )
         {
           v54 = -1;
         }
@@ -472,49 +472,49 @@ LABEL_22:
     v36 = (unsigned __int16)v35 >= *v34 ? 0LL : *(_QWORD *)&v34[4 * v35 + 4];
     if ( (SharedReadyQueueMask & v36) == SharedReadyQueueMask && !v31 )
     {
-      SharedReadyQueue = (__int64)v8->SharedReadyQueue;
-      v84 = (volatile signed __int64 *)SharedReadyQueue;
-      v38 = (_QWORD *)(SharedReadyQueue + 16 * (v32 + 4));
+      SharedReadyQueue = v8->SharedReadyQueue;
+      v84 = SharedReadyQueue;
+      v38 = &SharedReadyQueue->ReadyListHead[v32];
       v83 = 0LL;
       v39 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)SharedReadyQueue, (__int64)&v83);
       if ( v39 )
       {
         KxWaitForLockOwnerShip((__int64)&v83, v39);
       }
-      v40 = (_QWORD *)(v5 + 216);
+      v40 = (struct _LIST_ENTRY *)(v5 + 216);
       if ( !v7 )
       {
-        v41 = (_QWORD *)v38[1];
-        if ( (_QWORD *)*v41 != v38 )
+        Blink = v38->Blink;
+        if ( Blink->Flink != v38 )
         {
           goto LABEL_52;
         }
-        *v40 = v38;
-        *(_QWORD *)(v5 + 224) = v41;
-        *v41 = v40;
-        v38[1] = v40;
+        v40->Flink = v38;
+        *(_QWORD *)(v5 + 224) = Blink;
+        Blink->Flink = v40;
+        v38->Blink = v40;
 LABEL_55:
-        *(_DWORD *)(SharedReadyQueue + 8) |= 1 << v32;
+        SharedReadyQueue->ReadySummary |= 1 << v32;
         *(_DWORD *)(v5 + 536) |= 0x80000000;
-        if ( ++*(_DWORD *)(SharedReadyQueue + 12) == 1 )
+        if ( ++SharedReadyQueue->ReadyThreadCount == 1 )
         {
           _InterlockedOr64(
-            (volatile signed __int64 *)(*(_QWORD *)(SharedReadyQueue + 720) + 392LL),
-            *(_QWORD *)(SharedReadyQueue + 712));
+            (volatile signed __int64 *)&SharedReadyQueue->SubNode->StealableSharedReadyQueues,
+            SharedReadyQueue->Affinity);
         }
         v43 = *(unsigned int *)(v5 + 84);
         *(_DWORD *)(v5 + 1784) = v43;
-        *(_QWORD *)(SharedReadyQueue + 16) += v43;
+        SharedReadyQueue->ReadyQueueExpectedRunTime += v43;
         KiUpdateSoftParkElectionStatisticsOnInsertion(SharedReadyQueue, v5);
         if ( KeIsForceParkingEnabled() && (v8->IdleState & 0x20) != 0 && !KiIsThreadExemptFromForcePark(v5) )
         {
-          KiArmForceParkDutyCyclingForSharedReadyQueue((__int64)v8, SharedReadyQueue);
+          KiArmForceParkDutyCyclingForSharedReadyQueue((__int64)v8, (__int64)SharedReadyQueue);
         }
         _m_prefetchw(&v83);
         v44 = v83;
         if ( !v83 )
         {
-          if ( (__int64 *)_InterlockedCompareExchange64(v84, 0LL, (signed __int64)&v83) == &v83 )
+          if ( (__int64 *)_InterlockedCompareExchange64((volatile signed __int64 *)v84, 0LL, (signed __int64)&v83) == &v83 )
           {
 LABEL_63:
             v46 = 1;
@@ -530,13 +530,13 @@ LABEL_63:
         }
         goto LABEL_63;
       }
-      v42 = *v38;
-      if ( *(_QWORD **)(*v38 + 8LL) == v38 )
+      Flink = v38->Flink;
+      if ( v38->Flink->Blink == v38 )
       {
-        *v40 = v42;
+        v40->Flink = Flink;
         *(_QWORD *)(v5 + 224) = v38;
-        *(_QWORD *)(v42 + 8) = v40;
-        *v38 = v40;
+        Flink->Blink = v40;
+        v38->Flink = v40;
         _bittestandreset(&v8->AffinitizedSelectionMask, v32);
         goto LABEL_55;
       }
@@ -548,31 +548,31 @@ LABEL_52:
   v59 = &v8->DispatcherReadyListHead[v32];
   if ( v7 )
   {
-    Flink = v59->Flink;
+    v62 = v59->Flink;
     if ( v59->Flink->Blink != v59 )
     {
       goto LABEL_52;
     }
-    v58->Flink = Flink;
+    v58->Flink = v62;
     *(_QWORD *)(v5 + 224) = v59;
-    Flink->Blink = v58;
+    v62->Blink = v58;
     v59->Flink = v58;
     _bittestandset(&v8->AffinitizedSelectionMask, v32);
   }
   else
   {
-    Blink = v59->Blink;
-    if ( Blink->Flink != v59 )
+    v60 = v59->Blink;
+    if ( v60->Flink != v59 )
     {
       goto LABEL_52;
     }
     v58->Flink = v59;
-    *(_QWORD *)(v5 + 224) = Blink;
-    Blink->Flink = v58;
+    *(_QWORD *)(v5 + 224) = v60;
+    v60->Flink = v58;
     v59->Blink = v58;
   }
   v8->ReadySummary |= 1 << v32;
-  KiUpdateLocalReadyQueueStatisticsOnInsertion((__int64)v8, v5);
+  KiUpdateLocalReadyQueueStatisticsOnInsertion(v8, v5);
   v46 = 0;
 LABEL_64:
   v47 = 0;

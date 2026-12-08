@@ -7,17 +7,17 @@
  *     PnpBiosResourcesToNtResources
  */
 
-__int64 __fastcall ACPIIoctlTranslateBiosResources(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlTranslateBiosResources(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
   bool v3; // zf
   int v5; // edi
-  unsigned int v6; // ebx
+  unsigned int Length; // ebx
   _IRP *MasterIrp; // r9
   unsigned int v8; // eax
   unsigned __int64 v9; // rbx
   PVOID P; // [rsp+38h] [rbp+10h] BYREF
 
-  v3 = *(_DWORD *)(a3 + 16) == 0;
+  v3 = a3->Parameters.Create.Options == 0;
   P = 0LL;
   if ( v3 )
   {
@@ -25,8 +25,8 @@ __int64 __fastcall ACPIIoctlTranslateBiosResources(ULONG_PTR a1, _IRP *a2, __int
   }
   else
   {
-    v6 = *(_DWORD *)(a3 + 8);
-    if ( v6 >= 8 )
+    Length = a3->Parameters.Read.Length;
+    if ( Length >= 8 )
     {
       a2->IoStatus.Information = 0LL;
       v5 = PnpBiosResourcesToNtResources(a1, a2->AssociatedIrp.MasterIrp, 4LL, (__int64 *)&P);
@@ -34,7 +34,7 @@ __int64 __fastcall ACPIIoctlTranslateBiosResources(ULONG_PTR a1, _IRP *a2, __int
       {
         MasterIrp = a2->AssociatedIrp.MasterIrp;
         v8 = (32 * *((_DWORD *)P + 9)) | 8;
-        if ( v6 >= v8 )
+        if ( Length >= v8 )
         {
           v9 = v8;
           memmove(a2->AssociatedIrp.MasterIrp, (char *)P + 32, v8);

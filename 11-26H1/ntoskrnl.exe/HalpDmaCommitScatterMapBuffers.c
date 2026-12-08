@@ -10,9 +10,9 @@
  *     KeReleaseInStackQueuedSpinLock
  */
 
-__int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int64 a3, int a4, _DWORD *a5)
+__int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int64 a3, int a4, struct _MDL *a5)
 {
-  _QWORD *v8; // r14
+  struct _MDL *v8; // r14
   unsigned __int64 v9; // rbx
   __int64 result; // rax
   __int64 v11; // rbp
@@ -26,8 +26,8 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( a5 )
   {
-    v8 = a5 + 12;
-    v9 = (((a5[8] + a5[11]) & 0xFFF) + (unsigned __int64)(unsigned int)a5[10] + 4095) >> 12;
+    v8 = a5 + 1;
+    v9 = (((LODWORD(a5->StartVa) + a5->ByteOffset) & 0xFFF) + (unsigned __int64)a5->ByteCount + 4095) >> 12;
   }
   else
   {
@@ -47,7 +47,8 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
       {
         if ( a5 )
         {
-          v15 = *v8++ << 12;
+          v15 = (__int64)v8->Next << 12;
+          v8 = (struct _MDL *)((char *)v8 + 8);
         }
         else
         {

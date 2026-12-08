@@ -24,13 +24,13 @@ __int64 __fastcall TaskCondEval_RegvalEquals(struct INamedPropertyStore *a1, int
   int Value[132]; // [rsp+F0h] [rbp-10h] BYREF
 
   v4 = 0;
-  String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"Regkey", (PWSTR *)&pv);
+  String = INamedPropertyStore_GetString(a1, (__int64)L"Regkey", (PWSTR *)&pv);
   if ( String >= 0 )
   {
-    String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"Regval", (PWSTR *)&pszValue);
+    String = INamedPropertyStore_GetString(a1, (__int64)L"Regval", (PWSTR *)&pszValue);
     if ( String >= 0 )
     {
-      String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"RegvalExpected", (PWSTR *)&lpString2);
+      String = INamedPropertyStore_GetString(a1, (__int64)L"RegvalExpected", (PWSTR *)&lpString2);
       if ( String >= 0 )
       {
         memset_0(Value, 0, 0x208uLL);

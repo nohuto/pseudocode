@@ -18,7 +18,7 @@
 __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigned int a2)
 {
   unsigned __int64 v2; // rbx
-  int v3; // esi
+  unsigned int v3; // esi
   int v5; // edx
   _EX_RUNDOWN_REF *v6; // rdi
   __int64 v7; // rbx
@@ -44,7 +44,7 @@ __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigne
         LODWORD(v2) = v2 & 0xFFFFFFFE;
         if ( v10[1].Count == a1
           && LODWORD(v10[2].Count) == (_DWORD)v2
-          && ExCompareExchangeCallBack((signed __int64 *)&PspCreateProcessNotifyRoutine.Ptr + v9, 0LL, (__int64)v10) )
+          && ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateProcessNotifyRoutine.Ptr + v9, 0LL, (__int64)v10) )
         {
           v12 = &PspCreateProcessNotifyRoutineCount;
           if ( v3 )
@@ -86,7 +86,7 @@ __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigne
     return 3221225626LL;
   }
   v7 = 0LL;
-  while ( !ExCompareExchangeCallBack((signed __int64 *)&PspCreateProcessNotifyRoutine.Ptr + v7, v6, 0LL) )
+  while ( !ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateProcessNotifyRoutine.Ptr + v7, v6, 0LL) )
   {
     v7 = (unsigned int)(v7 + 1);
     if ( (unsigned int)v7 >= 0x40 )

@@ -236,7 +236,7 @@ LABEL_13:
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x5C3,
-        (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
+        (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
         v29);
       v2 = v37;
       goto LABEL_41;

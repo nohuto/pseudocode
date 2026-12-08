@@ -7,16 +7,16 @@
  */
 
 _DWORD *__fastcall std::vector<CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess,0>::LockedListEntry>>::emplace_back<CMasterVolumeNotificationProcess &,int>(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         int *a2,
         int *a3)
 {
   __int64 v4; // rdx
   int v5; // r8d
-  __int64 v6; // rdx
+  _DWORD *v6; // rdx
 
-  v4 = *(_QWORD *)(a1 + 8);
-  if ( v4 == *(_QWORD *)(a1 + 16) )
+  v4 = *(_QWORD *)&a1->LockCount;
+  if ( (HANDLE)v4 == a1->OwningThread )
   {
     return std::vector<CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess,0>::LockedListEntry>>::_Emplace_reallocate<CMasterVolumeNotificationProcess &,int>(
              (__int64 **)a1,
@@ -27,7 +27,7 @@ _DWORD *__fastcall std::vector<CLockedList_UniqueValuesOnly<CMasterVolumeNotific
   v5 = *a3;
   *(_DWORD *)v4 = *a2;
   *(_DWORD *)(v4 + 4) = v5;
-  v6 = *(_QWORD *)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = v6 + 8;
-  return (_DWORD *)v6;
+  v6 = *(_DWORD **)&a1->LockCount;
+  *(_QWORD *)&a1->LockCount = v6 + 2;
+  return v6;
 }

@@ -41,7 +41,7 @@ __int64 __fastcall CExplorerBrowser::_EnsureTrackEvents(IUnknown **this)
         CPerfTrackProvider::SetExplorerReadyCallback(v2, v3, 0x401u);
       }
     }
-    SafeRelease<IViewSettings>((__int64 *)&ppvOut);
+    SafeRelease<IViewSettings>((IUnknown *)&ppvOut);
   }
   return this[151] == 0LL ? 0x8007000E : 0;
 }

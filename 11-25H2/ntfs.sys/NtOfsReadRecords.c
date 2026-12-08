@@ -120,9 +120,7 @@ LABEL_5:
           {
             NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x2D07ECu);
           }
-          NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, 0, 0, 2951148LL);
-          __debugbreak();
-          JUMPOUT(0x14018CAF7LL);
+          NtfsRaiseStatusInternal(a1, 0xC0000102, 0LL, 0LL, 2951148LL);
         }
         if ( (unsigned int)v23 > a9 )
         {

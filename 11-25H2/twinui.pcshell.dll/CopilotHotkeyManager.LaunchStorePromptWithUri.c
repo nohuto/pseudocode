@@ -19,26 +19,25 @@ void __fastcall CopilotHotkeyManager::LaunchStorePromptWithUri(__int64 a1, unsig
   __int64 v8; // rdx
   const char *v9; // r9
   char **v10; // rax
-  int v11; // [rsp+30h] [rbp-89h] BYREF
-  int v12; // [rsp+34h] [rbp-85h] BYREF
-  _BYTE *v13; // [rsp+38h] [rbp-81h] BYREF
-  _BYTE v14[56]; // [rsp+40h] [rbp-79h] BYREF
-  char *v15; // [rsp+78h] [rbp-41h]
-  __int64 v16; // [rsp+80h] [rbp-39h] BYREF
-  _OWORD v17[2]; // [rsp+88h] [rbp-31h] BYREF
-  int v18; // [rsp+A8h] [rbp-11h]
-  __int128 v19; // [rsp+ACh] [rbp-Dh]
-  void *v20[4]; // [rsp+C0h] [rbp+7h] BYREF
+  struct IUnknown v11; // [rsp+30h] [rbp-89h] BYREF
+  _BYTE *v12; // [rsp+38h] [rbp-81h] BYREF
+  _BYTE v13[56]; // [rsp+40h] [rbp-79h] BYREF
+  char *v14; // [rsp+78h] [rbp-41h]
+  __int64 v15; // [rsp+80h] [rbp-39h] BYREF
+  _OWORD v16[2]; // [rsp+88h] [rbp-31h] BYREF
+  int v17; // [rsp+A8h] [rbp-11h]
+  __int128 v18; // [rsp+ACh] [rbp-Dh]
+  void *v19[4]; // [rsp+C0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+5Fh]
 
-  LODWORD(v13) = a3;
+  LODWORD(v12) = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61746113>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61746113>::GetImpl'::`2'::impl);
-  v11 = 8;
-  v12 = *(_DWORD *)(a1 + 668);
+  LODWORD(v11.lpVtbl) = 8;
+  HIDWORD(v11.lpVtbl) = *(_DWORD *)(a1 + 668);
   CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const (&)[1],unsigned int,unsigned int,_GUID &>(
-    (int *)&v13,
+    (int *)&v12,
     v8,
-    &v12,
+    (int *)&v11.lpVtbl + 1,
     &v11,
     (__int128 *)(a1 + 180));
   if ( !AllowSetForegroundWindow(0xFFFFFFFF) )
@@ -49,19 +48,19 @@ void __fastcall CopilotHotkeyManager::LaunchStorePromptWithUri(__int64 a1, unsig
       (__int64)"pcshell\\twinui\\copilothotkeymanager\\lib\\copilothotkeymanager.cpp",
       v9);
   }
-  v13 = v14;
-  v10 = std::wstring::wstring((char **)v20, a2);
-  v16 = a1;
-  v17[0] = *(_OWORD *)v10;
-  v17[1] = *((_OWORD *)v10 + 1);
+  v12 = v13;
+  v10 = std::wstring::wstring((char **)v19, a2);
+  v15 = a1;
+  v16[0] = *(_OWORD *)v10;
+  v16[1] = *((_OWORD *)v10 + 1);
   v10[2] = 0LL;
   v10[3] = (char *)7;
   *(_WORD *)v10 = 0;
-  v18 = a3;
-  v19 = *a4;
-  v15 = 0LL;
-  v15 = std::_Global_new<std::_Func_impl_no_alloc<_lambda_4fdc386f179534c42db8efd1e272121e_,void,enum StorePromptResult,bool>,_lambda_4fdc386f179534c42db8efd1e272121e_>((__int64)&v16);
-  CopilotHotkeyManager::ShowStorePrompt(a1, a2, (__int64)v14);
-  std::wstring::_Tidy_deallocate((void **)v17);
-  std::wstring::_Tidy_deallocate(v20);
+  v17 = a3;
+  v18 = *a4;
+  v14 = 0LL;
+  v14 = std::_Global_new<std::_Func_impl_no_alloc<_lambda_4fdc386f179534c42db8efd1e272121e_,void,enum StorePromptResult,bool>,_lambda_4fdc386f179534c42db8efd1e272121e_>((__int64)&v15);
+  CopilotHotkeyManager::ShowStorePrompt(a1, a2, (__int64)v13);
+  std::wstring::_Tidy_deallocate((void **)v16);
+  std::wstring::_Tidy_deallocate(v19);
 }

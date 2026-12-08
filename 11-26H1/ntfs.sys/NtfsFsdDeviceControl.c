@@ -46,7 +46,7 @@ __int64 __fastcall NtfsFsdDeviceControl(__int64 a1, _IRP *a2)
     v19 = 0LL;
     IsOperationSynchronous = IoIsOperationSynchronous(a2);
     KeEnterCriticalRegion();
-    VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+    VcbFromIrp = NtfsGetVcbFromIrp(a2);
     v14 = NtfsInitializeTopLevelIrp((__int64)v15, 0, VcbFromIrp);
     NtfsInitializeIrpContextInternal(a2, IsOperationSynchronous, 1, &v19);
     v6 = v19;

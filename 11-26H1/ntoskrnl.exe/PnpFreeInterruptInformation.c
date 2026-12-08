@@ -6,17 +6,17 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall PnpFreeInterruptInformation(__int64 a1)
+__int64 __fastcall PnpFreeInterruptInformation(PDEVICE_OBJECT a1)
 {
   __int64 result; // rax
   void *v3; // rcx
 
-  result = *(_QWORD *)(a1 + 312);
+  result = (__int64)a1->DeviceObjectExtension;
   v3 = *(void **)(result + 88);
   if ( v3 )
   {
     ExFreePoolWithTag(v3, 'GpnP');
-    result = *(_QWORD *)(a1 + 312);
+    result = (__int64)a1->DeviceObjectExtension;
     *(_QWORD *)(result + 88) = 0LL;
   }
   return result;

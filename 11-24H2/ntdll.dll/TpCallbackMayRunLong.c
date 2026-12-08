@@ -65,7 +65,7 @@ LABEL_20:
     Instance->CallbackRunType = TppCallbackRunTypeLong;
     if ( AlpcWorkItem )
     {
-      TppFastAlpcAdjustConcurrencyCount((__int64)AlpcWorkItem);
+      TppFastAlpcAdjustConcurrencyCount(AlpcWorkItem);
     }
     result = 0;
     if ( !v4 )

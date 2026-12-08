@@ -25,7 +25,7 @@ __int64 __fastcall PiDmGetReferencedObjectFromProperty(
   unsigned int Object; // ebx
   int ObjectProperty; // eax
   PVOID v13; // rdi
-  wchar_t *v14; // rdx
+  _WORD *v14; // rdx
   __int64 v15; // [rsp+60h] [rbp-A8h] BYREF
   PVOID P; // [rsp+68h] [rbp-A0h] BYREF
   __int64 v17; // [rsp+70h] [rbp-98h] BYREF
@@ -57,7 +57,7 @@ __int64 __fastcall PiDmGetReferencedObjectFromProperty(
   {
     if ( (_DWORD)v15 == 13 )
     {
-      Object = PnpStringFromGuid((int *)P, v18);
+      Object = PnpStringFromGuid((GUID *)P, v18);
       if ( (Object & 0x80000000) != 0 )
       {
         goto LABEL_11;
@@ -67,7 +67,7 @@ __int64 __fastcall PiDmGetReferencedObjectFromProperty(
     }
     if ( (_DWORD)v15 == 18 )
     {
-      v14 = (wchar_t *)P;
+      v14 = P;
 LABEL_10:
       Object = PiDmGetObject(a6, v14, a7);
       goto LABEL_11;

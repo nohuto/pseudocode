@@ -24,14 +24,14 @@
 NTSTATUS __fastcall PopIrpWorker(__int64 *Entry)
 {
   unsigned __int8 v1; // r15
-  __int64 v3; // rcx
+  _KSEMAPHORE *v3; // rcx
   LARGE_INTEGER *Timeout; // r12
   __int64 v5; // r14
   __int64 v6; // rax
   unsigned __int64 OldIrql; // rdi
   int v8; // ecx
   __int64 v9; // rax
-  __int64 v10; // r14
+  IRP *v10; // r14
   __int64 v11; // rdi
   __int64 v12; // r11
   __int64 v13; // rax
@@ -69,7 +69,7 @@ NTSTATUS __fastcall PopIrpWorker(__int64 *Entry)
   *(_OWORD *)v38.m256i_i8 = (unsigned __int64)KeGetCurrentThread();
   if ( Entry )
   {
-    v3 = *Entry;
+    v3 = (_KSEMAPHORE *)*Entry;
     if ( v3 )
     {
       KeReleaseSemaphoreEx(v3, 0, 1);
@@ -113,7 +113,7 @@ LABEL_7:
       PopIrpLockThread = 0LL;
       PopIrpWorkerList = v6;
       *(_QWORD *)(v6 + 8) = &PopIrpWorkerList;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -148,10 +148,10 @@ LABEL_7:
       }
       ExReleaseFastMutex(&PopIrpWorkerMutex);
       v9 = *(_QWORD *)(v5 + 16);
-      v10 = v5 - 168;
+      v10 = (IRP *)(v5 - 168);
       v11 = *(_QWORD *)(v9 + 40);
       PoDeviceAcquireIrp(v10, *(_BYTE *)(v9 + 1), v11);
-      v12 = *(_QWORD *)(v10 + 72LL * *(char *)(v10 + 66) + 200);
+      v12 = *((_QWORD *)&v10->Tail.CompletionKey + 9 * v10->StackCount + 10);
       if ( *(_BYTE *)(v12 + 184) == 2 && *(_DWORD *)(v12 + 188) == 1 && *(_QWORD *)(v12 + 32) == v11 )
       {
         v13 = *(_QWORD *)(v12 + 24);
@@ -180,9 +180,9 @@ LABEL_7:
         }
       }
       v16 = 0;
-      v38.m256i_i64[1] = v10;
+      v38.m256i_i64[1] = (__int64)v10;
       v38.m256i_i64[2] = v11;
-      if ( (*(_DWORD *)(v11 + 48) & 0x2000) == 0 && v10 == PopInrushIrp )
+      if ( (*(_DWORD *)(v11 + 48) & 0x2000) == 0 && v10 == (IRP *)PopInrushIrp )
       {
         v1 = KeGetCurrentIrql();
         __writecr8(2uLL);
@@ -201,7 +201,7 @@ LABEL_7:
         }
         v16 = 1;
       }
-      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)(v11 + 8) + 288LL))(v11, v10);
+      (*(void (__fastcall **)(__int64, IRP *))(*(_QWORD *)(v11 + 8) + 288LL))(v11, v10);
       if ( v16 )
       {
         if ( (_DWORD)KiIrqlFlags )
@@ -224,7 +224,7 @@ LABEL_7:
       }
       if ( KeGetCurrentThread()->WaitBlock[3].SpareLong )
       {
-        KeBugCheckEx(0xA0u, 0x901uLL, v11, v10, KeGetCurrentThread()->CombinedApcDisable);
+        KeBugCheckEx(0xA0u, 0x901uLL, v11, (ULONG_PTR)v10, KeGetCurrentThread()->CombinedApcDisable);
       }
       *(_OWORD *)&v38.m256i_u64[1] = 0LL;
       ObfDereferenceObjectWithTag((PVOID)v11, 'rIoP');

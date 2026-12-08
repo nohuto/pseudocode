@@ -112,7 +112,7 @@ LABEL_15:
       *(_QWORD *)v47 = 0LL;
       v16 = v46;
       v17 = *(__int64 (__fastcall **)(ImmersiveApplicationLayout *, GUID *, __int64 *))(*(_QWORD *)v46 + 48LL);
-      v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v47);
+      v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v47);
       v19 = v17(v16, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v18);
       ViewLayoutBehaviorFlags = v19;
       if ( v19 < 0 )
@@ -250,7 +250,7 @@ LABEL_13:
         v46 = 0LL;
         v34 = *(_QWORD *)v47;
         v35 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(**(_QWORD **)v47 + 48LL);
-        v36 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v46);
+        v36 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v46);
         v37 = v35(v34, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v36);
         ViewLayoutBehaviorFlags = v37;
         if ( v37 >= 0 )

@@ -33,7 +33,7 @@ char __fastcall ObCheckObjectAccess(
   signed __int64 v12; // rax
   unsigned __int64 Pool2; // rbx
   unsigned int v14; // edx
-  int v15; // ebp
+  NTSTATUS v15; // ebp
   char v16; // r14
   struct _KTHREAD *CurrentThread; // rax
   struct _KTHREAD *v18; // rax
@@ -73,7 +73,7 @@ char __fastcall ObCheckObjectAccess(
   NumberOfBytes = 0LL;
   v9 = ObTypeIndexTable[v6];
   v46 = (UNICODE_STRING *)v9;
-  if ( *(_UNKNOWN **)(v9 + 152) != &SeDefaultObjectMethod )
+  if ( *(__int64 (__fastcall **)(__int64, int, ULONG *, struct _KLOCK_ENTRIES *, ULONG *, __int64 *, int, __int64))(v9 + 152) != SeDefaultObjectMethod )
   {
     NumberOfBytes = (unsigned int)ObpDefaultSecurityDescriptorLength | 0x1BF00000000LL;
     Pool2 = (unsigned __int64)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)ObpDefaultSecurityDescriptorLength, 'qSbO');
@@ -89,7 +89,7 @@ char __fastcall ObCheckObjectAccess(
               *(_DWORD *)(v9 + 100),
               v9 + 76,
               AccessMode);
-      if ( v15 != -1073741789 )
+      if ( v15 != STATUS_BUFFER_TOO_SMALL )
       {
 LABEL_11:
         if ( v15 < 0 )

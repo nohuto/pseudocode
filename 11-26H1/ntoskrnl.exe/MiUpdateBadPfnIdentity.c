@@ -20,7 +20,7 @@ __int64 __fastcall MiUpdateBadPfnIdentity(unsigned __int64 a1, unsigned __int64 
   unsigned __int8 CurrentIrql; // si
   unsigned __int8 v9; // al
   unsigned __int64 v10; // rsi
-  __int64 v11; // rbp
+  unsigned __int64 v11; // rbp
   unsigned int v12; // ebx
   unsigned __int64 v13; // rdx
   int v14; // [rsp+70h] [rbp+18h] BYREF

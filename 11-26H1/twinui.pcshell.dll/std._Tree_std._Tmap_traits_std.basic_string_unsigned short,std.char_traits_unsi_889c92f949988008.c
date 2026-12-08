@@ -16,7 +16,7 @@
  */
 
 const wchar_t **__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-        __int64 a1,
+        RTL_SRWLOCK *a1,
         const wchar_t **a2,
         const wchar_t *a3)
 {
@@ -24,11 +24,11 @@ const wchar_t **__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared
   const wchar_t *v6; // rbx
   int v7; // eax
 
-  v5 = *(const wchar_t **)(*(_QWORD *)a1 + 8LL);
+  v5 = (const wchar_t *)*((_QWORD *)a1->Ptr + 1);
   *a2 = v5;
   v6 = v5;
   a2[1] = 0LL;
-  for ( a2[2] = *(const wchar_t **)a1; !*((_BYTE *)v6 + 25); v6 = *(const wchar_t **)v6 )
+  for ( a2[2] = (const wchar_t *)a1->Ptr; !*((_BYTE *)v6 + 25); v6 = *(const wchar_t **)v6 )
   {
     *a2 = v6;
     if ( (unsigned __int8)std::operator<<unsigned short>(v6 + 16, a3) )

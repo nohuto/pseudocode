@@ -47,7 +47,12 @@ __int64 __fastcall TpAllocJobNotification(_QWORD *a1, void *a2, __int64 a3, __in
   }
   memset_thunk_772440563353939046(Heap, 0, 0x128uLL);
   v11[31] = retaddr;
-  v12 = TppCleanupGroupMemberInitialize((__int64)(v11 + 9), a4, a5, v5, (__int64)TppJobpCleanupGroupMemberVFuncs);
+  v12 = TppCleanupGroupMemberInitialize(
+          (__int64)(v11 + 9),
+          a4,
+          (PTP_CALLBACK_ENVIRON)a5,
+          v5,
+          (__int64)TppJobpCleanupGroupMemberVFuncs);
   if ( v12 < 0 )
   {
 LABEL_21:

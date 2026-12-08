@@ -40,7 +40,7 @@ __int64 __fastcall XamlSnapAssistViewHost::ViewLoaded(XamlSnapAssistViewHost *th
   int v14; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   volatile signed __int32 *v16; // [rsp+40h] [rbp+8h] BYREF
-  volatile signed __int32 *v17; // [rsp+48h] [rbp+10h] BYREF
+  RTL_SRWLOCK v17; // [rsp+48h] [rbp+10h] BYREF
 
   v2 = (XamlSnapAssistViewHost *)((char *)this - 136);
   v14 = (_DWORD)this - 136;
@@ -72,11 +72,11 @@ __int64 __fastcall XamlSnapAssistViewHost::ViewLoaded(XamlSnapAssistViewHost *th
             winrt::throw_hresult(v10);
           }
           v9 = v16;
-          v17 = v16;
+          v17.Ptr = (PVOID)v16;
         }
         else
         {
-          v17 = 0LL;
+          v17.Ptr = 0LL;
         }
         v11 = (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD))(*(_QWORD *)v9 + 24LL))(
                 v9,
@@ -90,7 +90,7 @@ __int64 __fastcall XamlSnapAssistViewHost::ViewLoaded(XamlSnapAssistViewHost *th
             (const char *)(unsigned int)v11,
             v14);
         }
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v17);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v17);
       }
       v12 = *tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_SnapAssistShowTest,SwitcherTip::_tip_SnapAssistShowTest>>::data(
                (volatile signed __int32 **)this + 62,
@@ -112,7 +112,7 @@ __int64 __fastcall XamlSnapAssistViewHost::ViewLoaded(XamlSnapAssistViewHost *th
                       &v16,
                       (__int64 *)&v17)
                  + 276) = 1;
-        tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v17);
+        tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>((volatile signed __int32 **)&v17);
       }
       wil::com_ptr_t<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>,wil::err_returncode_policy>(&v16);
       CMultitaskingViewHostBase<ISnapAssistViewHost>::DismissView((__int64)v2 + 8);

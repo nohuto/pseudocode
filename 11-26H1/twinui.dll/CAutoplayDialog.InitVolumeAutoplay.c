@@ -52,11 +52,11 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
   v32 = a8;
   pv = a12;
   v34 = (unsigned __int16 *)a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_SSDDD(*((_QWORD *)WPP_GLOBAL_Control + 7), (__int64)a2, (__int64)a3, a3, a4, a5, a6, a7);
+    WPP_SF_SSDDD(WPP_GLOBAL_Control[1].Logger, (__int64)a2, (__int64)a3, a3, a4, a5, a6, a7);
     a2 = (struct IAutoPlayDeviceDataManager *)v34;
   }
   ContentTypeString = -2147024809;
@@ -74,8 +74,8 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
           if ( (unsigned int)(v18 - 97) <= 0x19 || (unsigned int)(v18 - 65) <= 0x19 )
           {
             Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-              (__int64 *)this + 47,
-              (__int64)a2);
+              (RTL_SRWLOCK *)this + 47,
+              (struct IWICBitmapSource *)a2);
             *((_DWORD *)this + 82) = a7;
             *((_DWORD *)this + 96) = a10;
             EventW = CreateEventW(0LL, 1, 0, 0LL);
@@ -87,13 +87,17 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
               if ( v20 || (ContentTypeString = ResultFromLastError(), ContentTypeString >= 0) )
               {
                 if ( !pv
-                  || (ContentTypeString = _AllocString<CTCoAllocPolicy>(v22, v21, (const WCHAR *)pv, (_QWORD *)this + 3),
+                  || (ContentTypeString = _AllocString<CTCoAllocPolicy>(
+                                            v22,
+                                            v21,
+                                            (const WCHAR *)pv,
+                                            (HSTRING_HEADER *)this + 1),
                       ContentTypeString >= 0) )
                 {
-                  ContentTypeString = _AllocString<CTCoAllocPolicy>(v22, v21, a3, (_QWORD *)this + 2);
+                  ContentTypeString = _AllocString<CTCoAllocPolicy>(v22, v21, a3, (HSTRING_HEADER *)((char *)this + 16));
                   if ( ContentTypeString >= 0 )
                   {
-                    ContentTypeString = _AllocString<CTCoAllocPolicy>(v24, v23, a4, (_QWORD *)this + 42);
+                    ContentTypeString = _AllocString<CTCoAllocPolicy>(v24, v23, a4, (HSTRING_HEADER *)this + 14);
                     if ( ContentTypeString >= 0 )
                     {
                       if ( lpsz )
@@ -124,14 +128,22 @@ __int64 __fastcall CAutoplayDialog::InitVolumeAutoplay(
                           if ( ContentTypeString >= 0 )
                           {
                             v34 = 0LL;
-                            ContentTypeString = SHFormatResMessageArgAlloc(&_ImageBase, 0x26FAu, (WCHAR *)&v34, v32);
+                            ContentTypeString = SHFormatResMessageArgAlloc(
+                                                  (HMODULE)&_ImageBase,
+                                                  0x26FAu,
+                                                  (WCHAR *)&v34,
+                                                  v32);
                             if ( ContentTypeString >= 0 )
                             {
                               ContentTypeString = CAutoPlayHandlerChooser::Init(this, v35, (char *)v34, v36);
                               if ( ContentTypeString >= 0 )
                               {
                                 pv = 0LL;
-                                ContentTypeString = SHFormatResMessageArgAlloc(&_ImageBase, 0x2708u, (WCHAR *)&pv, v32);
+                                ContentTypeString = SHFormatResMessageArgAlloc(
+                                                      (HMODULE)&_ImageBase,
+                                                      0x2708u,
+                                                      (WCHAR *)&pv,
+                                                      v32);
                                 if ( ContentTypeString >= 0 )
                                 {
                                   ContentTypeString = CAutoPlayHandlerChooser::SetToastText(

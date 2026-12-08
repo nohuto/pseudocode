@@ -19,7 +19,7 @@ void __fastcall CMouseProcessor::UpdateGlobalCursorOwner(
         CMouseProcessor *this,
         const struct CInputDest *a2,
         const struct tagPOINT *a3,
-        struct tagINPUT_MESSAGE_SOURCE *a4)
+        const struct tagINPUT_MESSAGE_SOURCE *a4)
 {
   _QWORD *v8; // rbx
   _QWORD *updated; // rdi

@@ -56,7 +56,7 @@ BOOLEAN __stdcall CcMapData(
   {
     v11 = (__int64 *)Buffer;
     result = CcPinFileData(
-               (__int64)FileObject,
+               FileObject,
                (__int64 *)FileOffset,
                Length,
                1,

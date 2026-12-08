@@ -60,64 +60,62 @@ __int64 __fastcall DxgkShareObjectsInternal(
   KPROCESSOR_MODE v23; // r13
   unsigned int v24; // r8d
   char v25; // r12
-  __int64 v26; // rdx
-  __int64 v27; // rcx
   __int64 inserted; // rdi
-  _KPROCESS *v29; // rdi
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  unsigned int v33; // r8d
-  __int64 v34; // rax
-  struct DXGPROCESS *v35; // r14
-  unsigned int v36; // eax
-  char *v37; // rsi
-  unsigned int v38; // ecx
-  int v39; // ecx
-  unsigned int v40; // eax
-  __int64 v41; // rsi
-  unsigned int v42; // ecx
-  int v43; // ecx
-  __int64 v44; // rdx
-  const wchar_t *v45; // r9
-  __int64 v46; // r8
-  unsigned int v47; // r8d
-  __int64 v48; // rdx
-  PERESOURCE *v49; // rax
-  _QWORD *v50; // rax
-  char v52; // [rsp+51h] [rbp-127h]
-  char v53; // [rsp+52h] [rbp-126h]
+  _KPROCESS *v27; // rdi
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  unsigned int v31; // r8d
+  __int64 v32; // rax
+  struct DXGPROCESS *v33; // r14
+  unsigned int v34; // eax
+  char *v35; // rsi
+  unsigned int v36; // ecx
+  int v37; // ecx
+  unsigned int v38; // eax
+  __int64 v39; // rsi
+  unsigned int v40; // ecx
+  int v41; // ecx
+  __int64 v42; // rdx
+  const wchar_t *v43; // r9
+  __int64 v44; // r8
+  unsigned int v45; // r8d
+  __int64 v46; // rdx
+  PERESOURCE *v47; // rax
+  _QWORD *v48; // rax
+  char v50; // [rsp+51h] [rbp-127h]
+  char v51; // [rsp+52h] [rbp-126h]
   PVOID Object; // [rsp+60h] [rbp-118h] BYREF
   HANDLE Source; // [rsp+68h] [rbp-110h] BYREF
-  char v56[8]; // [rsp+70h] [rbp-108h] BYREF
-  char v57; // [rsp+78h] [rbp-100h]
-  struct DXGPROCESS *v58; // [rsp+80h] [rbp-F8h]
-  __int64 v59; // [rsp+88h] [rbp-F0h]
-  __int64 v60; // [rsp+90h] [rbp-E8h]
-  int v61; // [rsp+98h] [rbp-E0h] BYREF
-  __int64 v62; // [rsp+A0h] [rbp-D8h]
-  char v63; // [rsp+A8h] [rbp-D0h]
+  char v54[8]; // [rsp+70h] [rbp-108h] BYREF
+  char v55; // [rsp+78h] [rbp-100h]
+  struct DXGPROCESS *v56; // [rsp+80h] [rbp-F8h]
+  __int64 v57; // [rsp+88h] [rbp-F0h]
+  _QWORD *v58; // [rsp+90h] [rbp-E8h]
+  int v59; // [rsp+98h] [rbp-E0h] BYREF
+  __int64 v60; // [rsp+A0h] [rbp-D8h]
+  char v61; // [rsp+A8h] [rbp-D0h]
   PRKPROCESS PROCESS; // [rsp+B0h] [rbp-C8h]
-  PVOID *v65; // [rsp+B8h] [rbp-C0h]
-  _BYTE v66[24]; // [rsp+C0h] [rbp-B8h] BYREF
-  _BYTE v67[24]; // [rsp+D8h] [rbp-A0h] BYREF
+  PVOID *v63; // [rsp+B8h] [rbp-C0h]
+  _BYTE v64[24]; // [rsp+C0h] [rbp-B8h] BYREF
+  _BYTE v65[24]; // [rsp+D8h] [rbp-A0h] BYREF
   _KAPC_STATE ApcState; // [rsp+F0h] [rbp-88h] BYREF
-  __int64 v69; // [rsp+120h] [rbp-58h] BYREF
-  unsigned int v70; // [rsp+128h] [rbp-50h]
+  __int64 v67; // [rsp+120h] [rbp-58h] BYREF
+  unsigned int v68; // [rsp+128h] [rbp-50h]
 
   v9 = a4;
   PROCESS = a3;
   v10 = a1;
-  v52 = a1;
-  v59 = a6;
+  v50 = a1;
+  v57 = a6;
   v11 = a8;
-  v60 = (__int64)a8;
-  v65 = a9;
-  v61 = -1;
-  v62 = 0LL;
+  v58 = a8;
+  v63 = a9;
+  v59 = -1;
+  v60 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
   {
-    v63 = 1;
-    v61 = 2074;
+    v61 = 1;
+    v59 = 2074;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, (__int64)a3, 2074);
@@ -125,23 +123,23 @@ __int64 __fastcall DxgkShareObjectsInternal(
   }
   else
   {
-    v63 = 0;
+    v61 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v61, 2074);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v59, 2074);
   Object = 0LL;
   Source = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
-  v53 = 0;
+  v51 = 0;
   Current = DXGPROCESS::GetCurrent();
-  v58 = Current;
+  v56 = Current;
   if ( !Current )
   {
     LODWORD(inserted) = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 667;
-    v45 = L"Invalid process context. Returning 0x%I64x";
+    v43 = L"Invalid process context. Returning 0x%I64x";
 LABEL_75:
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v45, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v43, -1073741811LL, 0LL, 0LL, 0LL, 0LL);
     goto LABEL_77;
   }
   if ( (unsigned int)(v9 - 1) > 2 )
@@ -161,8 +159,8 @@ LABEL_75:
       0LL);
     goto LABEL_67;
   }
-  v69 = 0LL;
-  v70 = 0;
+  v67 = 0LL;
+  v68 = 0;
   if ( v10 == 1 )
   {
     v13 = &Src[4 * v9];
@@ -171,25 +169,25 @@ LABEL_75:
       *(_BYTE *)MmUserProbeAddress = 0;
     }
   }
-  memmove(&v69, Src, 4 * v9);
+  memmove(&v67, Src, 4 * v9);
   if ( !a6 )
   {
     LODWORD(inserted) = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 708;
-    v45 = L"Invalid object attributes. Returning 0x%I64x";
+    v43 = L"Invalid object attributes. Returning 0x%I64x";
     goto LABEL_75;
   }
-  v14 = (unsigned int)v69;
-  if ( !(_DWORD)v69 )
+  v14 = (unsigned int)v67;
+  if ( !(_DWORD)v67 )
   {
     LODWORD(inserted) = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 719;
-    v45 = L"Input object handle is NULL. Returning 0x%I64x";
+    v43 = L"Input object handle is NULL. Returning 0x%I64x";
     goto LABEL_75;
   }
-  DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v67, (struct _KTHREAD **)Current);
+  DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v65, (struct _KTHREAD **)Current);
   v15 = ((unsigned int)v14 >> 6) & 0xFFFFFF;
   if ( v15 < *((_DWORD *)Current + 74)
     && (v16 = *(_DWORD *)(*((_QWORD *)Current + 35) + 16LL * v15 + 8), (unsigned int)v14 >> 30 == ((v16 >> 5) & 3))
@@ -202,20 +200,20 @@ LABEL_75:
   {
     EntryType = 0;
   }
-  DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v67);
+  DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v65);
   if ( EntryType == 4 )
   {
     v19 = 0LL;
     v20 = 0LL;
     Global = DXGGLOBAL::GetGlobal();
-    DXGSYNCOBJECTLOCK::DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v56, Global, 0);
+    DXGSYNCOBJECTLOCK::DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v54, Global, 0);
     if ( (unsigned int)v9 <= 1 )
     {
 LABEL_20:
       v23 = a2;
       v24 = v14;
-      v25 = v52;
-      LODWORD(inserted) = CreateSharedResourceNtObject(v52, v22, v24, 0LL, v59, a2, &Object);
+      v25 = v50;
+      LODWORD(inserted) = CreateSharedResourceNtObject(v50, v22, v24, 0LL, v57, a2, &Object);
       if ( (int)inserted < 0 )
       {
         if ( Object )
@@ -230,10 +228,10 @@ LABEL_20:
         }
         if ( v20 )
         {
-          v49 = (PERESOURCE *)DXGGLOBAL::GetGlobal();
-          DXGGLOBAL::DestroySyncObject(v49, v20, 0, 0);
+          v47 = (PERESOURCE *)DXGGLOBAL::GetGlobal();
+          DXGGLOBAL::DestroySyncObject(v47, v20, 0, 0);
         }
-        DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v56);
+        DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v54);
 LABEL_34:
         if ( (int)inserted >= 0 )
         {
@@ -243,25 +241,25 @@ LABEL_34:
       }
       if ( v19 || v20 )
       {
-        v50 = Object;
+        v48 = Object;
         *((_QWORD *)Object + 3) = v19;
-        v50[4] = v20;
+        v48[4] = v20;
       }
-      if ( v57 )
+      if ( v55 )
       {
-        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v56);
+        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v54);
       }
-      v11 = (_QWORD *)v60;
-      Current = v58;
+      v11 = v58;
+      Current = v56;
 LABEL_26:
-      v29 = PROCESS;
-      if ( PROCESS && v29 != (_KPROCESS *)PsGetCurrentProcess(v27, v26) )
+      v27 = PROCESS;
+      if ( PROCESS && v27 != (_KPROCESS *)PsGetCurrentProcess() )
       {
-        KeStackAttachProcess(v29, &ApcState);
-        v53 = 1;
+        KeStackAttachProcess(v27, &ApcState);
+        v51 = 1;
       }
       inserted = ObInsertObject(Object, 0LL, DesiredAccess, 0, 0LL, &Source);
-      if ( v53 )
+      if ( v51 )
       {
         KeUnstackDetachProcess(&ApcState);
       }
@@ -281,9 +279,9 @@ LABEL_26:
       else
       {
         *v11 = Source;
-        if ( v65 )
+        if ( v63 )
         {
-          *v65 = Object;
+          *v63 = Object;
         }
       }
       goto LABEL_34;
@@ -295,23 +293,23 @@ LABEL_26:
       WdLogGlobalForLineNumber = 760;
       goto LABEL_65;
     }
-    DXGSYNCOBJECTLOCK::AcquireShared((DXGSYNCOBJECTLOCK *)v56);
-    v35 = v58;
-    DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v66, (struct _KTHREAD **)v58);
-    inserted = HIDWORD(v69);
-    v36 = (HIDWORD(v69) >> 6) & 0xFFFFFF;
-    v37 = (char *)v35 + 280;
-    if ( v36 < *((_DWORD *)v35 + 74) )
+    DXGSYNCOBJECTLOCK::AcquireShared((DXGSYNCOBJECTLOCK *)v54);
+    v33 = v56;
+    DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v64, (struct _KTHREAD **)v56);
+    inserted = HIDWORD(v67);
+    v34 = (HIDWORD(v67) >> 6) & 0xFFFFFF;
+    v35 = (char *)v33 + 280;
+    if ( v34 < *((_DWORD *)v33 + 74) )
     {
-      v38 = *(_DWORD *)(*(_QWORD *)v37 + 16LL * v36 + 8);
-      if ( HIDWORD(v69) >> 30 == ((v38 >> 5) & 3) && (v38 & 0x2000) == 0 )
+      v36 = *(_DWORD *)(*(_QWORD *)v35 + 16LL * v34 + 8);
+      if ( HIDWORD(v67) >> 30 == ((v36 >> 5) & 3) && (v36 & 0x2000) == 0 )
       {
-        v39 = v38 & 0x1F;
-        if ( v39 )
+        v37 = v36 & 0x1F;
+        if ( v37 )
         {
-          if ( v39 == 9 )
+          if ( v37 == 9 )
           {
-            v19 = *(DXGKEYEDMUTEX **)(*(_QWORD *)v37 + 16LL * v36);
+            v19 = *(DXGKEYEDMUTEX **)(*(_QWORD *)v35 + 16LL * v34);
 LABEL_53:
             if ( v19 )
             {
@@ -332,26 +330,26 @@ LABEL_53:
                   0LL,
                   0LL);
 LABEL_93:
-                DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v66);
-                DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v56);
+                DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v64);
+                DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)v54);
 LABEL_67:
                 v23 = a2;
                 goto LABEL_34;
               }
-              inserted = v70;
-              v40 = (v70 >> 6) & 0xFFFFFF;
-              if ( v40 < *((_DWORD *)v37 + 4) )
+              inserted = v68;
+              v38 = (v68 >> 6) & 0xFFFFFF;
+              if ( v38 < *((_DWORD *)v35 + 4) )
               {
-                v41 = *(_QWORD *)v37;
-                v42 = *(_DWORD *)(v41 + 16LL * v40 + 8);
-                if ( v70 >> 30 == ((v42 >> 5) & 3) && (v42 & 0x2000) == 0 )
+                v39 = *(_QWORD *)v35;
+                v40 = *(_DWORD *)(v39 + 16LL * v38 + 8);
+                if ( v68 >> 30 == ((v40 >> 5) & 3) && (v40 & 0x2000) == 0 )
                 {
-                  v43 = v42 & 0x1F;
-                  if ( v43 )
+                  v41 = v40 & 0x1F;
+                  if ( v41 )
                   {
-                    if ( v43 == 8 )
+                    if ( v41 == 8 )
                     {
-                      v20 = *(struct DXGSYNCOBJECT **)(v41 + 16LL * v40);
+                      v20 = *(struct DXGSYNCOBJECT **)(v39 + 16LL * v38);
                       goto LABEL_61;
                     }
                     WdLogSingleEntry0(2LL);
@@ -376,7 +374,7 @@ LABEL_61:
                 if ( (*((_DWORD *)v20 + 53) & 2) != 0 )
                 {
                   DXGKEYEDMUTEX::AcquireReference(v19);
-                  DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v66);
+                  DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v64);
                   DXGSYNCOBJECT::AddReference(v20);
                   goto LABEL_20;
                 }
@@ -397,22 +395,22 @@ LABEL_61:
               }
               else
               {
-                v48 = inserted;
+                v46 = inserted;
                 LODWORD(inserted) = -1073741811;
-                WdLogSingleEntry2(3LL, v48, -1073741811LL);
+                WdLogSingleEntry2(3LL, v46, -1073741811LL);
                 WdLogGlobalForLineNumber = 809;
               }
               goto LABEL_93;
             }
-            v44 = inserted;
+            v42 = inserted;
             LODWORD(inserted) = -1073741811;
-            WdLogSingleEntry2(3LL, v44, -1073741811LL);
+            WdLogSingleEntry2(3LL, v42, -1073741811LL);
             WdLogGlobalForLineNumber = 783;
-            DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v66);
+            DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v64);
 LABEL_65:
-            if ( v57 )
+            if ( v55 )
             {
-              DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v56);
+              DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v54);
             }
             goto LABEL_67;
           }
@@ -429,9 +427,9 @@ LABEL_65:
   {
     if ( EntryType != 14 )
     {
-      v46 = EntryType;
+      v44 = EntryType;
       LODWORD(inserted) = -1073741811;
-      WdLogSingleEntry3(3LL, v14, v46, -1073741811LL);
+      WdLogSingleEntry3(3LL, v14, v44, -1073741811LL);
       WdLogGlobalForLineNumber = 916;
       goto LABEL_77;
     }
@@ -443,9 +441,9 @@ LABEL_65:
       goto LABEL_77;
     }
     v23 = a2;
-    v47 = v14;
-    v25 = v52;
-    LODWORD(inserted) = CreateSharedProtectedSessionNtObject(v52, 14, v47, v18, v59, a2, &Object);
+    v45 = v14;
+    v25 = v50;
+    LODWORD(inserted) = CreateSharedProtectedSessionNtObject(v50, 14, v45, v18, v57, a2, &Object);
     if ( (int)inserted >= 0 )
     {
       goto LABEL_26;
@@ -455,18 +453,18 @@ LABEL_65:
       goto LABEL_34;
     }
     WdLogSingleEntry0(1LL);
-    v34 = 907LL;
+    v32 = 907LL;
 LABEL_44:
-    WdLogGlobalForLineNumber = v34;
-    DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pObject == NULL", v34, 0LL, 0LL, 0LL, 0LL);
+    WdLogGlobalForLineNumber = v32;
+    DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pObject == NULL", v32, 0LL, 0LL, 0LL, 0LL);
     goto LABEL_34;
   }
   if ( (_DWORD)v9 == 1 )
   {
     v23 = a2;
-    v33 = v14;
-    v25 = v52;
-    LODWORD(inserted) = CreateSharedSyncNtObject(v52, EntryType, v33, 0LL, v59, a2, &Object);
+    v31 = v14;
+    v25 = v50;
+    LODWORD(inserted) = CreateSharedSyncNtObject(v50, EntryType, v31, 0LL, v57, a2, &Object);
     if ( (int)inserted >= 0 )
     {
       goto LABEL_26;
@@ -476,7 +474,7 @@ LABEL_44:
       goto LABEL_34;
     }
     WdLogSingleEntry0(1LL);
-    v34 = 884LL;
+    v32 = 884LL;
     goto LABEL_44;
   }
   LODWORD(inserted) = -1073741811;
@@ -490,10 +488,10 @@ LABEL_78:
     ObCloseHandle(Source, v23);
   }
 LABEL_35:
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v61);
-  if ( v63 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v59);
+  if ( v61 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v61);
+    McTemplateK0q_EtwWriteTransfer(v28, &EventProfilerExit, v29, v59);
   }
   return (unsigned int)inserted;
 }

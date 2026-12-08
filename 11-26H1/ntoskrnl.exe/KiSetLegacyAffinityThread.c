@@ -15,16 +15,16 @@
  *     memset_0
  */
 
-__int64 __fastcall KiSetLegacyAffinityThread(__int64 a1, __int64 a2)
+__int64 __fastcall KiSetLegacyAffinityThread(PETHREAD a1, __int64 a2)
 {
   __int64 v4; // r14
-  __int64 v5; // r13
+  _KPROCESS *Process; // r13
   unsigned __int8 CurrentIrql; // r15
-  __int64 v7; // rbx
+  __int64 UserAffinityPrimaryGroup; // rbx
   unsigned __int16 Size; // r9
   unsigned __int16 i; // r8
-  _WORD *v10; // rcx
-  struct _KAFFINITY_EX *v12; // r8
+  _KAFFINITY_EX *UserAffinity; // rcx
+  struct _KAFFINITY_EX *Affinity; // r8
   unsigned __int16 Count; // r9
   unsigned __int16 v14; // r10
   struct _KAFFINITY_EX *v15; // r11
@@ -40,7 +40,7 @@ __int64 __fastcall KiSetLegacyAffinityThread(__int64 a1, __int64 a2)
   {
     return v4;
   }
-  v5 = *(_QWORD *)(a1 + 544);
+  Process = a1->Process;
   v17 = 0;
   *(_QWORD *)&v20.Count = 2097153LL;
   memset_0(&v20.8, 0, sizeof(v20.8));
@@ -55,18 +55,18 @@ __int64 __fastcall KiSetLegacyAffinityThread(__int64 a1, __int64 a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(v5 + 64));
-  v7 = *(unsigned __int16 *)(a1 + 560);
-  if ( v20.Count > (unsigned __int16)v7 )
+  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
+  UserAffinityPrimaryGroup = a1->UserAffinityPrimaryGroup;
+  if ( v20.Count > (unsigned __int16)UserAffinityPrimaryGroup )
   {
     goto LABEL_7;
   }
   Size = v20.Size;
-  if ( v20.Size > (unsigned __int16)v7 )
+  if ( v20.Size > (unsigned __int16)UserAffinityPrimaryGroup )
   {
-    v20.Count = v7 + 1;
+    v20.Count = UserAffinityPrimaryGroup + 1;
 LABEL_7:
-    v20.Bitmap[v7] |= a2;
+    v20.Bitmap[UserAffinityPrimaryGroup] |= a2;
     Size = v20.Size;
   }
   RtlpAndAffinityEx(&v20, &KeActiveProcessors, &v20, Size);
@@ -74,27 +74,27 @@ LABEL_7:
   {
     if ( v20.Bitmap[i] )
     {
-      v12 = *(struct _KAFFINITY_EX **)(v5 + 80);
-      Count = v12->Count;
-      if ( v20.Count >= v12->Count )
+      Affinity = Process->Affinity;
+      Count = Affinity->Count;
+      if ( v20.Count >= Affinity->Count )
       {
-        v14 = v12->Count;
+        v14 = Affinity->Count;
         v15 = &v20;
         Count = v20.Count;
       }
       else
       {
         v14 = v20.Count;
-        v15 = *(struct _KAFFINITY_EX **)(v5 + 80);
+        v15 = Process->Affinity;
       }
       for ( j = 0; j < v14; ++j )
       {
-        if ( (v20.Bitmap[j] & v12->Bitmap[j]) != v20.Bitmap[j] )
+        if ( (v20.Bitmap[j] & Affinity->Bitmap[j]) != v20.Bitmap[j] )
         {
           goto LABEL_17;
         }
       }
-      if ( v15 != v12 )
+      if ( v15 != Affinity )
       {
         while ( j < Count )
         {
@@ -105,22 +105,22 @@ LABEL_7:
           ++j;
         }
       }
-      v10 = *(_WORD **)(a1 + 552);
-      if ( (unsigned __int16)v7 < *v10 )
+      UserAffinity = a1->UserAffinity;
+      if ( (unsigned __int16)UserAffinityPrimaryGroup < UserAffinity->Count )
       {
-        v4 = *(_QWORD *)&v10[4 * v7 + 4];
+        v4 = UserAffinity->Bitmap[UserAffinityPrimaryGroup];
       }
-      KiSetUserAffinityThread(a1, (__int64 *)&v18, &v20.Count, CurrentIrql);
+      KiSetUserAffinityThread((__int64)a1, (__int64 *)&v18, &v20.Count, CurrentIrql);
       v17 = 1;
       break;
     }
   }
 LABEL_17:
-  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(v5 + 64));
+  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
   KiProcessDeferredReadyList(CurrentPrcb, &v18, CurrentIrql);
   if ( v17 && (WORD2(xmmword_140FC1C10) & 0x200) != 0 )
   {
-    KiCpuPartitionCheckAffinitization(v5, a1, &v20, 0);
+    KiCpuPartitionCheckAffinitization(Process, (__int64)a1, &v20, 0);
   }
   return v4;
 }

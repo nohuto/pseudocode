@@ -16,21 +16,21 @@ void __fastcall CApplicationManager::ResetProcessDataFlowAccessCheckResults(
   CApplicationManager *v3; // rdi
   _RTL_CRITICAL_SECTION *v6; // rbx
   __int64 v7; // rcx
-  _QWORD *v8; // rax
+  CApplicationManager *v8; // rax
   LPCWCH *v9; // rbx
-  _QWORD *v10; // [rsp+50h] [rbp+8h] BYREF
+  CApplicationManager *v10; // [rsp+50h] [rbp+8h] BYREF
   _RTL_CRITICAL_SECTION *v11; // [rsp+68h] [rbp+20h] BYREF
 
   v10 = this;
   v3 = g_ApplicationManager;
   v6 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
-  v8 = (_QWORD *)*((_QWORD *)v3 + 16);
+  v8 = (CApplicationManager *)*((_QWORD *)v3 + 16);
   v11 = v6;
   v10 = v8;
   while ( v10 )
   {
-    v9 = (LPCWCH *)*ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v7, &v10);
+    v9 = (LPCWCH *)*ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v7, (_QWORD **)&v10);
     if ( (!a2 || CompareStringOrdinal(a2, -1, v9[25], -1, 1) == 2)
       && (!a3 || CompareStringOrdinal(a3, -1, v9[23], -1, 1) == 2) )
     {

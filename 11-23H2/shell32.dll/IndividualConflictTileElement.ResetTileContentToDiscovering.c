@@ -32,10 +32,10 @@ __int64 __fastcall IndividualConflictTileElement::ResetTileContentToDiscovering(
   WCHAR Buffer[264]; // [rsp+40h] [rbp-458h] BYREF
   unsigned __int16 v16[264]; // [rsp+250h] [rbp-248h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     WPP_SF_DD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xAu,
       (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
       *((_DWORD *)this + 74),

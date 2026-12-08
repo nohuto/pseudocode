@@ -50,19 +50,19 @@ __int64 SetUserChoiceAndHashUCCOverlay__lambda_8ae475174ef77ae8879de97baf49958a_
   wil::details::in1diag3 *retaddr; // [rsp+C0h] [rbp+4Fh]
   HKEY__ v31; // [rsp+D8h] [rbp+67h] BYREF
   char *v32; // [rsp+E0h] [rbp+6Fh] BYREF
-  va_list va; // [rsp+E0h] [rbp+6Fh]
-  void *v34; // [rsp+E8h] [rbp+77h] BYREF
-  va_list va1; // [rsp+E8h] [rbp+77h]
-  __int64 v36; // [rsp+F0h] [rbp+7Fh]
+  void *v33; // [rsp+E8h] [rbp+77h] BYREF
+  __int64 v34; // [rsp+F0h] [rbp+7Fh]
   va_list va2; // [rsp+F8h] [rbp+87h] BYREF
+  va_list va; // [rsp+E0h] [rbp+6Fh]
+  va_list va1; // [rsp+E8h] [rbp+77h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v32 = va_arg(va1, char *);
   va_copy(va2, va1);
-  v34 = va_arg(va2, void *);
-  v36 = va_arg(va2, _QWORD);
+  v33 = va_arg(va2, void *);
+  v34 = va_arg(va2, _QWORD);
   v31.unused = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61772660>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61772660>::GetImpl'::`2'::impl);
   v32 = 0LL;
@@ -142,7 +142,7 @@ __int64 SetUserChoiceAndHashUCCOverlay__lambda_8ae475174ef77ae8879de97baf49958a_
                 v32,
                 (const unsigned __int16 *)a1,
                 (unsigned __int16 *)a2,
-                v36);
+                v34);
         v7 = v20;
         if ( v20 < 0 )
         {
@@ -178,7 +178,7 @@ __int64 SetUserChoiceAndHashUCCOverlay__lambda_8ae475174ef77ae8879de97baf49958a_
                 (unsigned __int16 *)v32,
                 (unsigned __int16 *)a1,
                 (unsigned __int16 *)a2,
-                v36);
+                v34);
         v7 = v21;
         if ( v21 < 0 )
         {

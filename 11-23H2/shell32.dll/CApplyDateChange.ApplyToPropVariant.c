@@ -30,13 +30,13 @@ __int64 __fastcall CApplyDateChange::ApplyToPropVariant(
         v8.wMilliseconds = SystemTime.wMilliseconds,
         !SystemTimeToFileTime(&v8, &FileTime))
     && ResultFromKnownLastError() < 0
-    || (result = InitPropVariantFromFileTimeEx(&FileTime, (__int64)a2, 257, (__int64)a3), (int)result < 0) )
+    || (result = InitPropVariantFromFileTimeEx(&FileTime, (__int64)a2, 257, a3), (int)result < 0) )
   {
     pftOut = (FILETIME)*((_QWORD *)this + 4);
     v6 = *((_QWORD *)this + 5) + *(_QWORD *)&pftOut;
     pftOut.dwLowDateTime += *((_DWORD *)this + 10);
     pftOut.dwHighDateTime = HIDWORD(v6);
-    result = InitPropVariantFromFileTimeEx(&pftOut, (__int64)a2, 257, (__int64)a3);
+    result = InitPropVariantFromFileTimeEx(&pftOut, (__int64)a2, 257, a3);
     *((_QWORD *)this + 5) += 10LL;
   }
   return result;

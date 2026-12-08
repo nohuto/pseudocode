@@ -7,7 +7,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall TxfZeroTopsPages(__int64 a1, unsigned int a2, __int64 a3)
+__int64 __fastcall TxfZeroTopsPages(__int64 a1, unsigned int a2, RTL_BITMAP *a3)
 {
   ULONG v6; // esi
   __int64 v7; // rbx
@@ -35,7 +35,7 @@ __int64 __fastcall TxfZeroTopsPages(__int64 a1, unsigned int a2, __int64 a3)
   Buffer = 0LL;
   v18 = 0LL;
   IoStatus = 0LL;
-  v7 = (unsigned int)(*(_DWORD *)a3 << 12);
+  v7 = a3->SizeOfBitMap << 12;
   v8.QuadPart = (unsigned __int64)a2 << 12;
   FileOffset = v8;
   v9.QuadPart = v8.QuadPart + v7;
@@ -59,7 +59,7 @@ __int64 __fastcall TxfZeroTopsPages(__int64 a1, unsigned int a2, __int64 a3)
     }
     while ( v6 < v13 )
     {
-      if ( _bittest64(*(const signed __int64 **)(a3 + 8), v10 - a2) )
+      if ( _bittest64((const signed __int64 *)a3->Buffer, v10 - a2) )
       {
         v19.QuadPart = FileOffset.QuadPart + v6;
         if ( !CcPreparePinWrite(*(PFILE_OBJECT *)(*(_QWORD *)(a1 + 280) + 272LL), &v19, 0x1000u, 0, 1u, &v17, &v18) )

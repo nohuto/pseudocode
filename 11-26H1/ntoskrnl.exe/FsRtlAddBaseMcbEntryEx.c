@@ -324,14 +324,14 @@ LABEL_22:
                 v30[v55] += v4;
                 return 0;
               }
-              if ( FsRtlAddEntry((__int64)Mcb, 0, 1) )
+              if ( FsRtlAddEntry(Mcb, 0, 1) )
               {
                 *((_DWORD *)Mcb->Mapping + 1) = v81;
                 *(_DWORD *)Mcb->Mapping = v4;
                 return 0;
               }
             }
-            else if ( FsRtlAddEntry((__int64)Mcb, v34, 1) )
+            else if ( FsRtlAddEntry(Mcb, v34, 1) )
             {
               *((_DWORD *)Mcb->Mapping + 2 * v34 + 1) = v81;
               *((_DWORD *)Mcb->Mapping + 2 * v34) = v41;
@@ -391,12 +391,12 @@ LABEL_22:
                   if ( (_DWORD)v34 )
                   {
                     v30[v55] = v30[2 * v61];
-                    FsRtlRemoveLargeEntry((__int64)Mcb, v34, 2);
+                    FsRtlRemoveLargeEntry(Mcb, v34, 2);
                   }
                   else
                   {
                     v30[3] = v81;
-                    FsRtlRemoveLargeEntry((__int64)Mcb, 0, 1);
+                    FsRtlRemoveLargeEntry(Mcb, 0, 1);
                   }
                   return 0;
                 }
@@ -432,7 +432,7 @@ LABEL_22:
                 }
                 v30[v55] = v40;
               }
-              FsRtlRemoveLargeEntry((__int64)Mcb, v34, 1);
+              FsRtlRemoveLargeEntry(Mcb, v34, 1);
               return 0;
             }
             if ( (unsigned int)v34 >= v79 )
@@ -450,7 +450,7 @@ LABEL_22:
               *((_DWORD *)Mcb->Mapping + 2 * v78 + 1) = v81;
               return 0;
             }
-            if ( FsRtlAddEntry((__int64)Mcb, v34, 1) )
+            if ( FsRtlAddEntry(Mcb, v34, 1) )
             {
               *((_DWORD *)Mcb->Mapping + 2 * v34 + 1) = -1;
               *((_DWORD *)Mcb->Mapping + 2 * v34) = v6;
@@ -459,7 +459,7 @@ LABEL_22:
             }
           }
         }
-        else if ( FsRtlAddEntry((__int64)Mcb, v34, 2) )
+        else if ( FsRtlAddEntry(Mcb, v34, 2) )
         {
           v45 = (unsigned int)(v34 + 1);
           *((_DWORD *)Mcb->Mapping + 2 * v34 + 1) = -1;

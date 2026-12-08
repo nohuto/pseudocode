@@ -37,7 +37,7 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
   CPowerReferenceManager *v10; // rbx
   struct CPdcActivationClient *v11; // rax
   HRESULT v12; // eax
-  unsigned __int32 v13; // ebx
+  unsigned int v13; // ebx
   int v14; // eax
   __int64 v15; // rdx
   __int64 v16; // rcx
@@ -49,7 +49,7 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
   int pvData; // [rsp+40h] [rbp-69h] BYREF
   LPVOID ppv; // [rsp+48h] [rbp-61h] BYREF
   DWORD pcbData; // [rsp+50h] [rbp-59h] BYREF
-  unsigned __int32 v26; // [rsp+54h] [rbp-55h] BYREF
+  unsigned int v26; // [rsp+54h] [rbp-55h] BYREF
   _SECURITY_ATTRIBUTES EventAttributes; // [rsp+58h] [rbp-51h] BYREF
   SYSTEM_POWER_CAPABILITIES spc; // [rsp+70h] [rbp-39h] BYREF
 
@@ -118,11 +118,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
     *((_QWORD *)this + 11) = v5;
     if ( !v5 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
       }
       a2 = -2147024882;
     }
@@ -167,11 +167,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
     else
     {
       g_ADGProcess = 0LL;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
       }
     }
   }
@@ -180,15 +180,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
   v13 = v12;
   if ( v12 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x10u,
-        (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids,
-        v12);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids, v12);
     }
   }
   else
@@ -210,11 +206,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
       *(_QWORD *)&EventAttributes.nLength = 24LL;
       EventAttributes.lpSecurityDescriptor = 0LL;
       *(_QWORD *)&EventAttributes.bInheritHandle = 0LL;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
       }
       if ( ConvertStringSecurityDescriptorToSecurityDescriptorW(
              L"D:(A;;0x00100003;;;S-1-5-80-2676549577-1911656217-2625096541-4178041876-1366760775)(A;;0x00100000;;;SY)",
@@ -222,11 +218,11 @@ __int64 __fastcall CAudioSrv::Initialize(CAudioSrv *this, int a2)
              &EventAttributes.lpSecurityDescriptor,
              0LL) )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids);
         }
         g_hCanAcceptMMCClientEvent = CreateEventExW(
                                        &EventAttributes,

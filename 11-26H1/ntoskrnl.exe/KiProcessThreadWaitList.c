@@ -26,7 +26,7 @@
 unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, int a3, int a4)
 {
   struct _SINGLE_LIST_ENTRY *Next; // rbx
-  char *p_DeferredDispatchInterrupts; // r15
+  _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // r15
   char v7; // r13
   struct _SINGLE_LIST_ENTRY *v8; // rdi
   struct _SINGLE_LIST_ENTRY *v9; // rsi
@@ -44,9 +44,9 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
   unsigned __int8 result; // al
   unsigned int v22; // edx
   struct _KPRCB *CurrentPrcb; // rax
-  char v24; // r8
+  char Level; // r8
   struct _SINGLE_LIST_ENTRY *v25; // rbx
-  struct _SINGLE_LIST_ENTRY v26; // [rsp+20h] [rbp-78h]
+  struct _SINGLE_LIST_ENTRY *v26; // [rsp+20h] [rbp-78h]
   __int64 v27; // [rsp+30h] [rbp-68h] BYREF
   unsigned int SingleTargetIndex; // [rsp+38h] [rbp-60h]
   __int64 v29; // [rsp+3Ch] [rbp-5Ch]
@@ -59,7 +59,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
   v32 = a3;
   v31 = a2;
   Next = a1->DeferredReadyListHead.Next;
-  p_DeferredDispatchInterrupts = (char *)&a1->DeferredDispatchInterrupts;
+  p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
   v7 = 0;
   v30.Next = 0LL;
   v8 = 0LL;
@@ -67,7 +67,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
   while ( Next )
   {
     v9 = Next[-1].Next;
-    v26.Next = Next->Next;
+    v26 = Next->Next;
     v10 = &v9[6 * BYTE3(Next[46].Next)];
     do
     {
@@ -111,7 +111,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
     v16 = Next;
     v17 = v32;
     v18 = Next;
-    Next = v26.Next;
+    Next = v26;
     v19 = v16;
     BYTE6(v16[43].Next) = v31;
     HIBYTE(v16[43].Next) = v17;
@@ -123,12 +123,12 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
     if ( (v20 & 0x20000) == 0 || (v20 & 0x100000) != 0 )
     {
       v18->Next = v8;
-      p_DeferredDispatchInterrupts = (char *)&a1->DeferredDispatchInterrupts;
+      p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
       v8 = v18;
     }
     else
     {
-      p_DeferredDispatchInterrupts = (char *)&a1->DeferredDispatchInterrupts;
+      p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
       v18->Next = v30.Next;
       v30.Next = v18;
       v30.Next = v18->Next;
@@ -143,7 +143,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
         }
         if ( (v7 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
         }
       }
       while ( v18 );
@@ -156,12 +156,12 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
     {
       v22 = 31;
       CurrentPrcb = KeGetCurrentPrcb();
-      v24 = *p_DeferredDispatchInterrupts;
+      Level = p_DeferredDispatchInterrupts->Level;
       SingleTargetIndex = a1->DeferredDispatchInterrupts.SingleTargetIndex;
       v27 = 6LL;
       ++CurrentPrcb->SynchCounters.IpiSendSoftwareInterruptCount;
       v29 = 0LL;
-      if ( v24 != 1 )
+      if ( Level != 1 )
       {
         v22 = 47;
       }
@@ -171,7 +171,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, int a2, in
     {
       result = KiSendSoftwareInterruptAffinity(
                  &a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count,
-                 *p_DeferredDispatchInterrupts);
+                 p_DeferredDispatchInterrupts->Level);
     }
     if ( a1->DeferredDispatchInterrupts.TargetType == 2 )
     {

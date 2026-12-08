@@ -68,9 +68,9 @@ __int64 __fastcall MiBuildForkPte(__int64 *a1)
   ULONG_PTR v8; // rax
   __int64 v9; // r13
   int v10; // ebx
-  ULONG_PTR v11; // r12
+  unsigned __int64 v11; // r12
   int v12; // edi
-  _DWORD *v13; // rsi
+  _MMSUPPORT_FULL *v13; // rsi
   ULONG_PTR v14; // r14
   unsigned __int64 v15; // r8
   __int64 v16; // r13
@@ -153,7 +153,7 @@ __int64 __fastcall MiBuildForkPte(__int64 *a1)
   __int64 v94; // [rsp+38h] [rbp-71h]
   __int64 *v95; // [rsp+40h] [rbp-69h] BYREF
   __int64 v96; // [rsp+48h] [rbp-61h]
-  _DWORD *v97; // [rsp+50h] [rbp-59h]
+  _MMSUPPORT_FULL *v97; // [rsp+50h] [rbp-59h]
   __int64 v98; // [rsp+58h] [rbp-51h] BYREF
   __int64 v99; // [rsp+60h] [rbp-49h]
   ULONG_PTR BugCheckParameter1; // [rsp+68h] [rbp-41h]
@@ -191,8 +191,8 @@ __int64 __fastcall MiBuildForkPte(__int64 *a1)
     v12 = 0;
     v98 = -1LL;
     v96 = v9;
-    v13 = (_DWORD *)(v9 + 1024);
-    v97 = (_DWORD *)(v9 + 1024);
+    v13 = (_MMSUPPORT_FULL *)(v9 + 1024);
+    v97 = (_MMSUPPORT_FULL *)(v9 + 1024);
     while ( 1 )
     {
       while ( 1 )
@@ -256,9 +256,9 @@ LABEL_97:
             MiReleaseProcessorFlushList();
             v2[13] = 0LL;
           }
-          MiUnlockWorkingSetExclusive((__int64)v13, *((_BYTE *)v2 + 28));
+          MiUnlockWorkingSetExclusive(v13, *((_BYTE *)v2 + 28));
           MiWaitForFreePage(v64, 0);
-          *((_BYTE *)v2 + 28) = MiLockWorkingSetExclusive((__int64)v13);
+          *((_BYTE *)v2 + 28) = MiLockWorkingSetExclusive(v13);
           return 3221226029LL;
         }
         v103 = (__int64)(v14 << 25) >> 16;
@@ -773,12 +773,12 @@ LABEL_85:
           MiReleaseProcessorFlushList();
           v2[13] = 0LL;
         }
-        MiUnlockWorkingSetExclusive((__int64)v13, *((_BYTE *)v2 + 28));
+        MiUnlockWorkingSetExclusive(v13, *((_BYTE *)v2 + 28));
         *((_QWORD *)&v107 + 1) = 4096LL;
         *(_QWORD *)&v107 = (__int64)(v14 << 25) >> 16;
         MiPrefetchVirtualMemory(1uLL, (__int64)&v107, v13, 173);
         v12 = 1;
-        *((_BYTE *)v2 + 28) = MiLockWorkingSetExclusive((__int64)v13);
+        *((_BYTE *)v2 + 28) = MiLockWorkingSetExclusive(v13);
       }
     }
   }

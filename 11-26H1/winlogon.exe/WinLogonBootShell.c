@@ -17,9 +17,9 @@
 
 __int64 __fastcall WinLogonBootShell(int a1)
 {
-  BOOL v2; // ebx
+  _BOOL8 v2; // rbx
   NTSTATUS v3; // edi
-  CMachine *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   int v6; // edi
   int v7; // r14d
@@ -56,7 +56,7 @@ __int64 __fastcall WinLogonBootShell(int a1)
         if ( !a1 )
         {
           CSession::SwitchDesktop((__int64)qword_1400E08B0, 2, 0LL, 0, 0);
-          v2 = 1;
+          LODWORD(v2) = 1;
         }
         v7 = LaunchUmfdHostWithCurrentToken();
         if ( !a1 && IsDwmpStartWinlogonMouseThreadPresent() )
@@ -91,9 +91,9 @@ __int64 __fastcall WinLogonBootShell(int a1)
       else
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 3u )
         {
           v5 = 60;
           goto LABEL_6;
@@ -104,13 +104,13 @@ __int64 __fastcall WinLogonBootShell(int a1)
   else
   {
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
       v5 = 59;
 LABEL_6:
-      WPP_SF_d(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids, v3);
+      WPP_SF_d(v4->Logger, v5, (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids, v3);
     }
   }
   result = ExitCode;

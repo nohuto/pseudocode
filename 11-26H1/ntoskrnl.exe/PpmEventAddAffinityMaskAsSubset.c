@@ -21,17 +21,18 @@
  *     <none>
  */
 
-__int64 __fastcall PpmEventAddAffinityMaskAsSubset(
+__int64 PpmEventAddAffinityMaskAsSubset(
         _WORD *a1,
-        _WORD *a2,
+        struct _KAFFINITY_EX *a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
         _DWORD *a6,
         unsigned int *a7,
-        unsigned int *a8)
+        unsigned int *a8,
+        ...)
 {
-  _WORD *v8; // rax
+  struct _KAFFINITY_EX *v8; // rax
   unsigned __int16 v13; // r9
   unsigned int v14; // r8d
   unsigned int v15; // esi
@@ -68,25 +69,25 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
   __int64 v46; // rcx
   __int64 result; // rax
   __int64 v48; // rdx
-  int v49; // ecx
+  unsigned int v49; // ecx
   __int64 v50; // rax
   unsigned int i; // ebx
-  int v52; // edx
-  _WORD *v53; // rcx
+  unsigned int v52; // edx
+  unsigned __int16 *v53; // rcx
   __int64 v54; // rax
-  _WORD *v55; // r9
+  unsigned __int64 *v55; // r9
 
   v8 = a2;
   if ( a1 )
   {
-    v8 = a1;
+    v8 = (struct _KAFFINITY_EX *)a1;
   }
   v13 = 0;
   v14 = 0;
   v15 = *a7;
   do
   {
-    if ( (unsigned __int16)v14 < *v8 && *(_QWORD *)&v8[4 * (unsigned __int16)v14 + 4] )
+    if ( (unsigned __int16)v14 < v8->Count && v8->Bitmap[(unsigned __int16)v14] )
     {
       v16 = *a7;
       *(_WORD *)(a4 + 2 * v16) = v14;
@@ -94,7 +95,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v17 = v14 + 1;
-    if ( (unsigned __int16)(v14 + 1) < *v8 && *(_QWORD *)&v8[4 * v17 + 4] )
+    if ( (unsigned __int16)(v14 + 1) < v8->Count && v8->Bitmap[v17] )
     {
       v18 = *a7;
       *(_WORD *)(a4 + 2 * v18) = v17;
@@ -102,7 +103,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v19 = v14 + 2;
-    if ( (unsigned __int16)(v14 + 2) < *v8 && *(_QWORD *)&v8[4 * v19 + 4] )
+    if ( (unsigned __int16)(v14 + 2) < v8->Count && v8->Bitmap[v19] )
     {
       v20 = *a7;
       *(_WORD *)(a4 + 2 * v20) = v19;
@@ -110,7 +111,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v21 = v14 + 3;
-    if ( (unsigned __int16)(v14 + 3) < *v8 && *(_QWORD *)&v8[4 * v21 + 4] )
+    if ( (unsigned __int16)(v14 + 3) < v8->Count && v8->Bitmap[v21] )
     {
       v22 = *a7;
       *(_WORD *)(a4 + 2 * v22) = v21;
@@ -118,7 +119,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v23 = v14 + 4;
-    if ( (unsigned __int16)(v14 + 4) < *v8 && *(_QWORD *)&v8[4 * v23 + 4] )
+    if ( (unsigned __int16)(v14 + 4) < v8->Count && v8->Bitmap[v23] )
     {
       v24 = *a7;
       *(_WORD *)(a4 + 2 * v24) = v23;
@@ -126,7 +127,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v25 = v14 + 5;
-    if ( (unsigned __int16)(v14 + 5) < *v8 && *(_QWORD *)&v8[4 * v25 + 4] )
+    if ( (unsigned __int16)(v14 + 5) < v8->Count && v8->Bitmap[v25] )
     {
       v26 = *a7;
       *(_WORD *)(a4 + 2 * v26) = v25;
@@ -134,7 +135,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v27 = v14 + 6;
-    if ( (unsigned __int16)(v14 + 6) < *v8 && *(_QWORD *)&v8[4 * v27 + 4] )
+    if ( (unsigned __int16)(v14 + 6) < v8->Count && v8->Bitmap[v27] )
     {
       v28 = *a7;
       *(_WORD *)(a4 + 2 * v28) = v27;
@@ -142,7 +143,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v29 = v14 + 7;
-    if ( (unsigned __int16)(v14 + 7) < *v8 && *(_QWORD *)&v8[4 * v29 + 4] )
+    if ( (unsigned __int16)(v14 + 7) < v8->Count && v8->Bitmap[v29] )
     {
       v30 = *a7;
       *(_WORD *)(a4 + 2 * v30) = v29;
@@ -150,7 +151,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v31 = v14 + 8;
-    if ( (unsigned __int16)(v14 + 8) < *v8 && *(_QWORD *)&v8[4 * v31 + 4] )
+    if ( (unsigned __int16)(v14 + 8) < v8->Count && v8->Bitmap[v31] )
     {
       v32 = *a7;
       *(_WORD *)(a4 + 2 * v32) = v31;
@@ -158,7 +159,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v33 = v14 + 9;
-    if ( (unsigned __int16)(v14 + 9) < *v8 && *(_QWORD *)&v8[4 * v33 + 4] )
+    if ( (unsigned __int16)(v14 + 9) < v8->Count && v8->Bitmap[v33] )
     {
       v34 = *a7;
       *(_WORD *)(a4 + 2 * v34) = v33;
@@ -166,7 +167,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v35 = v14 + 10;
-    if ( (unsigned __int16)(v14 + 10) < *v8 && *(_QWORD *)&v8[4 * v35 + 4] )
+    if ( (unsigned __int16)(v14 + 10) < v8->Count && v8->Bitmap[v35] )
     {
       v36 = *a7;
       *(_WORD *)(a4 + 2 * v36) = v35;
@@ -174,7 +175,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v37 = v14 + 11;
-    if ( (unsigned __int16)(v14 + 11) < *v8 && *(_QWORD *)&v8[4 * v37 + 4] )
+    if ( (unsigned __int16)(v14 + 11) < v8->Count && v8->Bitmap[v37] )
     {
       v38 = *a7;
       *(_WORD *)(a4 + 2 * v38) = v37;
@@ -182,7 +183,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v39 = v14 + 12;
-    if ( (unsigned __int16)(v14 + 12) < *v8 && *(_QWORD *)&v8[4 * v39 + 4] )
+    if ( (unsigned __int16)(v14 + 12) < v8->Count && v8->Bitmap[v39] )
     {
       v40 = *a7;
       *(_WORD *)(a4 + 2 * v40) = v39;
@@ -190,7 +191,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v41 = v14 + 13;
-    if ( (unsigned __int16)(v14 + 13) < *v8 && *(_QWORD *)&v8[4 * v41 + 4] )
+    if ( (unsigned __int16)(v14 + 13) < v8->Count && v8->Bitmap[v41] )
     {
       v42 = *a7;
       *(_WORD *)(a4 + 2 * v42) = v41;
@@ -198,7 +199,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v43 = v14 + 14;
-    if ( (unsigned __int16)(v14 + 14) < *v8 && *(_QWORD *)&v8[4 * v43 + 4] )
+    if ( (unsigned __int16)(v14 + 14) < v8->Count && v8->Bitmap[v43] )
     {
       v44 = *a7;
       *(_WORD *)(a4 + 2 * v44) = v43;
@@ -206,7 +207,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       ++v13;
     }
     v45 = v14 + 15;
-    if ( (unsigned __int16)(v14 + 15) < *v8 && *(_QWORD *)&v8[4 * v45 + 4] )
+    if ( (unsigned __int16)(v14 + 15) < v8->Count && v8->Bitmap[v45] )
     {
       v46 = *a7;
       *(_WORD *)(a4 + 2 * v46) = v45;
@@ -225,28 +226,28 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
     v50 = 2LL * *a8;
     *(_QWORD *)(a5 + 8 * v50) = v48;
     *(_QWORD *)(a5 + 8 * v50 + 8) = 2LL;
-    result = (unsigned int)(v49 + 1);
+    result = v49 + 1;
     *a8 = result;
   }
   for ( i = v15 + v13; v15 < i; *a8 = result )
   {
     v52 = *a8;
-    v53 = (_WORD *)(a4 + 2LL * v15);
+    v53 = (unsigned __int16 *)(a4 + 2LL * v15);
     v54 = 2LL * *a8;
     *(_QWORD *)(a5 + 8 * v54) = v53;
     *(_QWORD *)(a5 + 8 * v54 + 8) = 2LL;
-    if ( *v53 >= *a2 )
+    if ( *v53 >= a2->Count )
     {
-      v55 = &PpmEventEmptyMask;
+      v55 = (unsigned __int64 *)&PpmEventEmptyMask;
     }
     else
     {
-      v55 = &a2[4 * (unsigned __int16)*v53 + 4];
+      v55 = &a2->Bitmap[*v53];
     }
-    *(_QWORD *)(a5 + 16LL * (unsigned int)(v52 + 1)) = v55;
-    result = (unsigned int)(v52 + 2);
+    *(_QWORD *)(a5 + 16LL * (v52 + 1)) = v55;
+    result = v52 + 2;
     ++v15;
-    *(_QWORD *)(a5 + 16LL * (unsigned int)(v52 + 1) + 8) = 8LL;
+    *(_QWORD *)(a5 + 16LL * (v52 + 1) + 8) = 8LL;
   }
   ++*a6;
   return result;

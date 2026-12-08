@@ -31,7 +31,7 @@ char __fastcall KiActivateWaiterKQueue(__int64 a1)
           *v6 = v5;
           *(_QWORD *)(v5 + 8) = v6;
           *v4 = 0LL;
-          LOBYTE(v1) = KiWakeQueueWaiter((__int64)KeGetCurrentPrcb(), a1, (__int64)v4);
+          LOBYTE(v1) = KiWakeQueueWaiter(KeGetCurrentPrcb(), (PRKQUEUE)a1, (__int64)v4);
           if ( (_BYTE)v1 )
           {
             --*(_DWORD *)(a1 + 4);

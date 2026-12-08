@@ -8,7 +8,7 @@
  *     KiBeginCounterAccumulation
  */
 
-__int64 __fastcall KeEnableProfiling(__int64 a1, int a2, __int64 a3, __int64 a4)
+__int64 __fastcall KeEnableProfiling(PETHREAD a1, int a2, __int64 a3, __int64 a4)
 {
   _QWORD *Pool2; // rax
 
@@ -16,7 +16,7 @@ __int64 __fastcall KeEnableProfiling(__int64 a1, int a2, __int64 a3, __int64 a4)
   {
     return 3221225485LL;
   }
-  if ( *(_QWORD *)(a1 + 360) )
+  if ( a1->WaitBlock[0].SparePtr )
   {
     return 3221226243LL;
   }
@@ -28,13 +28,13 @@ __int64 __fastcall KeEnableProfiling(__int64 a1, int a2, __int64 a3, __int64 a4)
   Pool2[1] = a4;
   *((_DWORD *)Pool2 + 4) = a2;
   Pool2[4] = a3;
-  *(_QWORD *)(a1 + 360) = Pool2;
-  _interlockedbittestandset((volatile signed __int32 *)a1, 0x10u);
-  Pool2[3] = KeUpdateTotalCyclesCurrentThread(a1, 0LL);
+  a1->WaitBlock[0].SparePtr = Pool2;
+  _interlockedbittestandset(&a1->Header.Lock, 0x10u);
+  Pool2[3] = KeUpdateTotalCyclesCurrentThread((__int64)a1, 0LL);
   if ( (a2 & 1) != 0 || a3 )
   {
     KiBeginCounterAccumulation(a1, 0);
-    _interlockedbittestandset((volatile signed __int32 *)a1, 0x11u);
+    _interlockedbittestandset(&a1->Header.Lock, 0x11u);
   }
   return 0LL;
 }

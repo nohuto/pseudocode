@@ -26,7 +26,7 @@ __int64 __fastcall ApplicationViewHelpers::GetViewTitle(
         unsigned __int16 **a3)
 {
   __int64 (__fastcall **v3)(ApplicationViewHelpers *, GUID *, __int64 *); // rax
-  int (__fastcall *v6)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v6)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
   int v7; // eax
   unsigned int v8; // ebx
   unsigned __int64 v9; // rbx
@@ -56,14 +56,14 @@ __int64 __fastcall ApplicationViewHelpers::GetViewTitle(
 
   v3 = *this;
   v30 = 0LL;
-  v6 = (int (__fastcall *)(ApplicationViewHelpers *, GUID *, __int64 *))*v3;
+  v6 = *v3;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
-  if ( v6((ApplicationViewHelpers *)this, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, &v30) < 0 )
+  if ( (int)v6((ApplicationViewHelpers *)this, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, &v30) < 0 )
   {
     v19 = *this;
     *(_QWORD *)v28 = 0LL;
     v20 = *v19;
-    v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v28);
+    v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v28);
     v22 = v20((ApplicationViewHelpers *)this, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v21);
     v8 = v22;
     if ( v22 >= 0 )

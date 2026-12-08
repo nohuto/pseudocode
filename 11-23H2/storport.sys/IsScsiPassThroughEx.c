@@ -9,10 +9,10 @@
  *     <none>
  */
 
-bool __fastcall IsScsiPassThroughEx(__int64 a1)
+bool __fastcall IsScsiPassThroughEx(_IRP *a1)
 {
-  int v1; // ecx
+  unsigned int LowPart; // ecx
 
-  v1 = *(_DWORD *)(*(_QWORD *)(a1 + 184) + 24LL);
-  return v1 == 315460 || v1 == 315464;
+  LowPart = a1->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+  return LowPart == 315460 || LowPart == 315464;
 }

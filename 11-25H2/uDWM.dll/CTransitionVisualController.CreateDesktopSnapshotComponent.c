@@ -33,11 +33,11 @@ __int64 __fastcall CTransitionVisualController::CreateDesktopSnapshotComponent(
         __int64 *a5)
 {
   CAnimatedTransitionVisual *v8; // rbp
-  int v9; // edx
-  int v10; // eax
+  LONG v9; // edx
+  LONG v10; // eax
   LONG v11; // r13d
-  int v12; // ecx
-  int v13; // eax
+  LONG v12; // ecx
+  LONG v13; // eax
   LONG v14; // eax
   LPVOID v15; // rbx
   int v16; // eax

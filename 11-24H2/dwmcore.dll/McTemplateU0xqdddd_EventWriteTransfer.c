@@ -48,7 +48,7 @@ ULONG __fastcall McTemplateU0xqdddd_EventWriteTransfer(
   v20 = 4LL;
   v22 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_ETWGUID_RENDEROPT_DISCARDVIEWEVENT,
            a3,
            7u,

@@ -23,7 +23,7 @@ __int64 __fastcall Platform::Agile<WindowsInternal::ComposableShell::Experiences
   __int64 result; // rax
   __int64 v8[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v4 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(*(_QWORD *)a1);
+  v4 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(*(struct IUnknown **)a1);
   __abi_winrt_ptr_assign((_QWORD *)a1, *(_QWORD *)a2);
   __abi_winrt_ptr_assign((_QWORD *)a2, (__int64)v4);
   __abi_winrt_ptr_dtor(v4);

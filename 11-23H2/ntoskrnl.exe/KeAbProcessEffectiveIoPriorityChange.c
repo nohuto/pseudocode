@@ -37,9 +37,9 @@ void __fastcall KeAbProcessEffectiveIoPriorityChange(__int64 a1, int a2)
       SchedulerAssist[5] |= v5;
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( (unsigned int)KiAbThreadInsertList(a1, &CurrentPrcb->AbPropagateBoostsList.Next, (_QWORD *)(a1 + 808)) )
+    if ( (unsigned int)KiAbThreadInsertList(a1, &CurrentPrcb->AbPropagateBoostsList, (_QWORD *)(a1 + 808)) )
     {
-      KiAbQueueAutoBoostDpc((__int64)CurrentPrcb);
+      KiAbQueueAutoBoostDpc(CurrentPrcb);
     }
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -53,7 +53,7 @@ void __fastcall KeAbProcessEffectiveIoPriorityChange(__int64 a1, int a2)
         v8[5] &= v9;
         if ( v10 )
         {
-          KiRemoveSystemWorkPriorityKick(v7);
+          KiRemoveSystemWorkPriorityKick((__int64)v7);
         }
       }
     }

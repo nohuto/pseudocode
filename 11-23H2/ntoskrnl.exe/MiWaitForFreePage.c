@@ -45,30 +45,29 @@ __int64 __fastcall MiWaitForFreePage(_QWORD *a1)
   _DWORD *SchedulerAssist; // r9
   int v10; // eax
   bool v11; // zf
-  __int64 v12; // rcx
-  unsigned int v13; // r14d
-  unsigned int v14; // esi
+  unsigned int v12; // r14d
+  unsigned int v13; // esi
   __int64 result; // rax
-  unsigned __int64 v16; // rbx
-  struct _KPRCB *v17; // r9
-  _DWORD *v18; // r8
+  unsigned __int64 v15; // rbx
+  struct _KPRCB *v16; // r9
+  _DWORD *v17; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-79h] BYREF
   LARGE_INTEGER Timeout; // [rsp+50h] [rbp-61h] BYREF
-  __int64 v21; // [rsp+58h] [rbp-59h]
-  _QWORD v22[14]; // [rsp+68h] [rbp-49h] BYREF
+  __int64 v20; // [rsp+58h] [rbp-59h]
+  _QWORD v21[14]; // [rsp+68h] [rbp-49h] BYREF
 
   Timeout.QuadPart = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v2 = *((_DWORD *)&KeGetCurrentThread()[1].SwapListEntry + 3) & 2;
   v3 = v2 != 0 ? 34 : 160;
-  v21 = MiNoPagesTimeout / -10000;
+  v20 = MiNoPagesTimeout / -10000;
   v4 = (_KEVENT *)((char *)a1 + (-(__int64)(v2 != 0) & 0xFFFFFFFFFFFFFFE0uLL) + 15912);
   KeAcquireInStackQueuedSpinLock(a1 + 1984, &LockHandle);
   while ( !(unsigned int)MiSufficientAvailablePages((__int64)a1, v3) )
   {
     KeResetEvent(v4);
     Lock = v4[1].Header.Lock;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -85,7 +84,7 @@ __int64 __fastcall MiWaitForFreePage(_QWORD *a1)
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -93,19 +92,18 @@ __int64 __fastcall MiWaitForFreePage(_QWORD *a1)
     MiObtainFreePages((__int64)a1);
     if ( a1[57] )
     {
-      memset(v22, 0, 0x68uLL);
-      v22[1] = a1[25];
-      LOBYTE(v12) = 2;
-      VslpEnterIumSecureMode(v12, 253LL, 0LL, v22);
+      memset(v21, 0, 0x68uLL);
+      v21[1] = a1[25];
+      VslpEnterIumSecureMode(2u, 253, 0, (ULONGLONG)v21);
     }
-    v13 = 0;
+    v12 = 0;
     while ( 1 )
     {
-      if ( !a1[2200] || (v14 = 1000, !(unsigned int)MiCanFlushMakeProgress((__int64)a1, 0)) )
+      if ( !a1[2200] || (v13 = 1000, !(unsigned int)MiCanFlushMakeProgress((__int64)a1, 0)) )
       {
-        v14 = 100;
+        v13 = 100;
       }
-      Timeout.QuadPart = -10000LL * v14;
+      Timeout.QuadPart = -10000LL * v13;
       if ( KeWaitForSingleObject(v4, WrFreePage, 0, 0, &Timeout) != STATUS_TIMEOUT )
       {
         break;
@@ -114,13 +112,13 @@ __int64 __fastcall MiWaitForFreePage(_QWORD *a1)
       {
         break;
       }
-      v13 += v14;
+      v12 += v13;
       MiDemoteSlabEntries((__int64)a1);
       if ( Lock != v4[1].Header.LockNV )
       {
         break;
       }
-      if ( v13 >= (unsigned int)v21 )
+      if ( v12 >= (unsigned int)v20 )
       {
         MiNoPagesLastChance((__int64)a1, v3);
         break;
@@ -128,8 +126,8 @@ __int64 __fastcall MiWaitForFreePage(_QWORD *a1)
     }
     KeAcquireInStackQueuedSpinLock(a1 + 1984, &LockHandle);
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
-  v16 = LockHandle.OldIrql;
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
+  v15 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     result = KeGetCurrentIrql();
@@ -138,17 +136,17 @@ __int64 __fastcall MiWaitForFreePage(_QWORD *a1)
       && LockHandle.OldIrql <= 0xFu
       && (unsigned __int8)result >= 2u )
     {
-      v17 = KeGetCurrentPrcb();
-      v18 = v17->SchedulerAssist;
+      v16 = KeGetCurrentPrcb();
+      v17 = v16->SchedulerAssist;
       result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v11 = ((unsigned int)result & v18[5]) == 0;
-      v18[5] &= result;
+      v11 = ((unsigned int)result & v17[5]) == 0;
+      v17[5] &= result;
       if ( v11 )
       {
-        result = KiRemoveSystemWorkPriorityKick(v17);
+        KiRemoveSystemWorkPriorityKick((__int64)v16);
       }
     }
   }
-  __writecr8(v16);
+  __writecr8(v15);
   return result;
 }

@@ -41,6 +41,6 @@ void __fastcall CcPerfLogFlushSection(__int64 a1, __int64 a2, __int64 *a3, int a
     v10 = v13;
     v15 = a4;
     v11 = 32;
-    EtwTraceKernelEvent((unsigned int)&v10, 1, -2147352576, 5642, 5249282);
+    EtwTraceKernelEvent((char *)&v10, 1u, 0x80020000, 5642, 5249282);
   }
 }

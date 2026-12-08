@@ -22,7 +22,7 @@ __int64 PoDelistPowerStateTransitionBlocker()
 {
   unsigned int v0; // edi
   __int64 v1; // rbx
-  __int64 v2; // rdx
+  PVOID v2; // rdx
   __int64 v3; // rbx
 
   if ( (unsigned int)(dword_140F112D4 - 1) <= 1 )
@@ -38,13 +38,13 @@ __int64 PoDelistPowerStateTransitionBlocker()
       v0 = 0;
       if ( dword_140F13180 )
       {
-        v2 = (__int64)PopStateTransitonBlameStack[6 * (unsigned int)(dword_140F13180 - 1)];
+        v2 = PopStateTransitonBlameStack[6 * (unsigned int)(dword_140F13180 - 1)];
       }
       else
       {
         v2 = 0LL;
       }
-      PopBSDiagSetTriageThread(1, v2);
+      PopBSDiagSetTriageThread(1, (__int64)v2);
       v3 = 6 * v1;
       ObfDereferenceObject(PopStateTransitonBlameStack[v3 + 1]);
       ObfDereferenceObject(PopStateTransitonBlameStack[v3]);

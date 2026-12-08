@@ -18,8 +18,8 @@ void __fastcall CcSetLogHandleForFileEx(__int64 a1, __int64 a2, __int64 a3, __in
   __int64 v9; // rbx
   _QWORD *v10; // rdi
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v12; // rdx
-  _QWORD *v13; // rdx
+  struct _KLOCK_ENTRY *v12; // rdx
+  struct _KLOCK_ENTRY *v13; // rdx
   _QWORD *v14; // rax
   _QWORD *v15; // rcx
   __int64 v16; // rcx
@@ -84,7 +84,7 @@ void __fastcall CcSetLogHandleForFileEx(__int64 a1, __int64 a2, __int64 a3, __in
   v38.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v12 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v38);
+    v12 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v38);
     if ( v12 )
     {
       KxWaitForLockOwnerShip((__int64)&v38, v12);
@@ -98,7 +98,7 @@ void __fastcall CcSetLogHandleForFileEx(__int64 a1, __int64 a2, __int64 a3, __in
   LockHandle.LockQueue.Lock = v10 + 96;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v13 = (_QWORD *)_InterlockedExchange64(v10 + 96, (__int64)&LockHandle);
+    v13 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v10 + 96, (__int64)&LockHandle);
     if ( v13 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v13);

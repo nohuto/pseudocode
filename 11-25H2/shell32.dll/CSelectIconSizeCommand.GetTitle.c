@@ -25,7 +25,7 @@ __int64 __fastcall CSelectIconSizeCommand::GetTitle(
     return 2147500033LL;
   }
   result = TResourceStringAllocCopyEx<unsigned short *>(
-             &_ImageBase,
+             (HMODULE)&_ImageBase,
              v4,
              (__int64)a3,
              (__int64 (__fastcall *)(__int64, SIZE_T, char **))ResourceStringAllocCopyExCoAlloc,

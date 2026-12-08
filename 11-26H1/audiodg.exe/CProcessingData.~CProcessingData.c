@@ -12,5 +12,5 @@ void __fastcall CProcessingData::~CProcessingData(CProcessingData *this)
 {
   ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)this + 12);
   ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)this + 6);
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)this);
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)this);
 }

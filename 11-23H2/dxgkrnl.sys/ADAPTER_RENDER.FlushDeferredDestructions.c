@@ -13,9 +13,9 @@
 void __fastcall ADAPTER_RENDER::FlushDeferredDestructions(PERESOURCE **this)
 {
   PERESOURCE *v2; // rdx
-  DXGDEVICE *i; // rbx
-  __int64 v4; // rcx
-  DXGDEVICE **v5; // rdi
+  PERESOURCE *i; // rbx
+  PERESOURCE v4; // rcx
+  PERESOURCE **v5; // rdi
   DXGDEVICE *j; // rbx
   __int64 v7; // rcx
   _KAPC_STATE ApcState; // [rsp+50h] [rbp-78h] BYREF
@@ -50,16 +50,16 @@ void __fastcall ADAPTER_RENDER::FlushDeferredDestructions(PERESOURCE **this)
       0LL,
       0LL);
   }
-  for ( i = (DXGDEVICE *)this[18]; i != (DXGDEVICE *)(this + 18) && i; i = *(DXGDEVICE **)i )
+  for ( i = this[18]; i != (PERESOURCE *)(this + 18) && i; i = (PERESOURCE *)*i )
   {
-    v4 = *((_QWORD *)i + 5);
+    v4 = i[5];
     memset(&ApcState, 0, sizeof(ApcState));
-    KeStackAttachProcess(*(PRKPROCESS *)(v4 + 56), &ApcState);
-    DXGDEVICE::FlushDeferredDestruction(i, 0LL, 0, 0);
+    KeStackAttachProcess(*(PRKPROCESS *)&v4->OwnerEntry.EntryCounts.Value, &ApcState);
+    DXGDEVICE::FlushDeferredDestruction((DXGDEVICE *)i, 0LL, 0, 0);
     KeUnstackDetachProcess(&ApcState);
   }
-  v5 = (DXGDEVICE **)(this + 20);
-  for ( j = *v5; j != (DXGDEVICE *)v5 && j; j = *(DXGDEVICE **)j )
+  v5 = this + 20;
+  for ( j = (DXGDEVICE *)*v5; j != (DXGDEVICE *)v5 && j; j = *(DXGDEVICE **)j )
   {
     v7 = *((_QWORD *)j + 5);
     memset(&v9, 0, sizeof(v9));

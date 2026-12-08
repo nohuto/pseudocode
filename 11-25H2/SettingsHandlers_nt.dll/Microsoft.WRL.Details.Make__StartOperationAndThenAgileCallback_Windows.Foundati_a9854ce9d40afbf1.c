@@ -12,31 +12,31 @@
 
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall Microsoft::WRL::Details::Make__StartOperationAndThenAgileCallback_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile____Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____lambda_81db17fcd1b8711e7a5cc9d800d1f50c____::_2_::FTMEventDelegate__lambda_81db17fcd1b8711e7a5cc9d800d1f50c___(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         _QWORD *a2)
 {
-  _QWORD *v4; // rax
-  _QWORD *v5; // rbx
-  void *v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 *v4; // rax
+  __int64 *v5; // rbx
+  __int64 *v7; // [rsp+30h] [rbp+8h] BYREF
 
-  *a1 = 0LL;
-  v4 = operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
+  a1->Reserved.Reserved1 = 0LL;
+  v4 = (__int64 *)operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
   v5 = v4;
   v7 = v4;
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Microsoft::WRL::FtmBase>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Microsoft::WRL::FtmBase>((__int64)v4);
-    *v5 = off_180301480;
-    v5[1] = `StartOperationAndThenAgileCallback<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *>,_lambda_0dc6baa33f49437edd95023d912a795a_>'::`2'::FTMEventDelegate::`vftable';
+    *v5 = (__int64)off_180301480;
+    v5[1] = (__int64)`StartOperationAndThenAgileCallback<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *>,_lambda_0dc6baa33f49437edd95023d912a795a_>'::`2'::FTMEventDelegate::`vftable';
     v5[6] = *a2;
     Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef(v5 + 6);
-    if ( *a1 )
+    if ( a1->Reserved.Reserved1 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 16LL))(*a1);
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)a1->Reserved.Reserved1 + 16LL))(a1->Reserved.Reserved1);
     }
-    *a1 = v5;
+    a1->Reserved.Reserved1 = v5;
     v7 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_f538123c65f2852fce8cc86dd9a5d72d_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_f538123c65f2852fce8cc86dd9a5d72d_____(&v7);
-  return a1;
+  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_f538123c65f2852fce8cc86dd9a5d72d_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_f538123c65f2852fce8cc86dd9a5d72d_____((void **)&v7);
+  return &a1->Reserved.Reserved1;
 }

@@ -15,6 +15,6 @@ void __fastcall CExtractConstIcon::~CExtractConstIcon(CExtractConstIcon *this)
   *((_QWORD *)this + 4) = &CExtractConstIcon::`vftable'{for `IOplockConsumer'};
   *((_QWORD *)this + 5) = &CExtractConstIcon::`vftable'{for `IDefaultExtractIconInit'};
   ILFree(*((LPITEMIDLIST *)this + 138));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 139);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 139);
   DeleteCriticalSection((LPCRITICAL_SECTION)this + 28);
 }

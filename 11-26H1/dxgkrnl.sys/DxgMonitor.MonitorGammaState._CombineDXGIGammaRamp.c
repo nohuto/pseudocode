@@ -27,8 +27,8 @@ __int64 __fastcall DxgMonitor::MonitorGammaState::_CombineDXGIGammaRamp(
   _QWORD *v8; // rax
   int v9; // eax
   int MostCapableColorSpaceTransform; // ebx
-  DXGK_GAMMA_RAMP *v11; // rax
-  DXGK_GAMMA_RAMP *v12; // rdi
+  _WORD *v11; // rax
+  _WORD *v12; // rdi
   ReferenceCounted *v13; // rcx
   char v14; // al
   const void **v15; // rbx
@@ -63,18 +63,18 @@ LABEL_31:
     ReferenceCounted::Release(v13);
     return (unsigned int)MostCapableColorSpaceTransform;
   }
-  v11 = (DXGK_GAMMA_RAMP *)operator new(0x30uLL, 0x4D677844u, POOL_FLAG_PAGED);
+  v11 = operator new(0x30uLL, 0x4D677844u, POOL_FLAG_PAGED);
   v12 = v11;
   if ( v11 )
   {
-    *((_WORD *)v11 + 20) = 0;
+    v11[20] = 0;
     *(_QWORD *)v11 = &rc_buffer<DispBroker::AlpcRequest<7>>::`vftable';
     *((_DWORD *)v11 + 2) = 1;
     *(_QWORD *)v11 = &DXGK_GAMMA_RAMP::`vftable';
     *((_DWORD *)v11 + 4) = 1;
     *((_QWORD *)v11 + 3) = 0LL;
     *((_QWORD *)v11 + 4) = 0LL;
-    v20 = v11;
+    v20 = (ReferenceCounted *)v11;
     v18 = D3DDDI_GAMMARAMP_UNINITIALIZED;
     MostCapableColorSpaceTransform = DxgMonitor::MonitorGammaState::_GetMostCapableColorSpaceTransform(this, &v18);
     if ( MostCapableColorSpaceTransform < 0 )
@@ -96,12 +96,12 @@ LABEL_31:
       }
       if ( v14 )
       {
-        MostCapableColorSpaceTransform = DXGK_GAMMA_RAMP::Initialize(v12, v18, 0LL);
+        MostCapableColorSpaceTransform = DXGK_GAMMA_RAMP::Initialize((DXGK_GAMMA_RAMP *)v12, v18, 0LL);
         if ( MostCapableColorSpaceTransform >= 0 )
         {
           MostCapableColorSpaceTransform = ColorSpaceTransformConvert(
                                              (struct _D3DKMDT_GAMMA_RAMP *)(((unsigned __int64)v19 + 16) & -(__int64)(v19 != 0LL)),
-                                             (struct _D3DKMDT_GAMMA_RAMP *)(((unsigned __int64)v12 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)));
+                                             (struct _D3DKMDT_GAMMA_RAMP *)((unsigned __int64)(v12 + 8) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)));
           if ( MostCapableColorSpaceTransform >= 0 )
           {
             goto LABEL_12;
@@ -118,7 +118,7 @@ LABEL_31:
       else
       {
         MostCapableColorSpaceTransform = DXGK_GAMMA_RAMP::Initialize(
-                                           v12,
+                                           (DXGK_GAMMA_RAMP *)v12,
                                            (const struct _D3DKMDT_GAMMA_RAMP *)((char *)v19 + 16));
         if ( MostCapableColorSpaceTransform >= 0 )
         {
@@ -140,14 +140,14 @@ LABEL_23:
     if ( !v19 )
     {
       MostCapableColorSpaceTransform = DXGK_GAMMA_RAMP::Initialize(
-                                         v12,
+                                         (DXGK_GAMMA_RAMP *)v12,
                                          (const struct _D3DKMDT_GAMMA_RAMP *)((char *)a2 + 16));
       if ( MostCapableColorSpaceTransform >= 0 )
       {
 LABEL_12:
         v13 = v19;
 LABEL_13:
-        *a3 = v12;
+        *a3 = (struct DXGK_GAMMA_RAMP *)v12;
         goto LABEL_14;
       }
       WdLogSingleEntry0(3LL);
@@ -158,13 +158,13 @@ LABEL_28:
         ReferenceCounted::Release(v19);
       }
       v19 = 0LL;
-      v13 = v12;
+      v13 = (ReferenceCounted *)v12;
       goto LABEL_31;
     }
     if ( (unsigned int)(*(_DWORD *)v15 - 4) > 1 )
     {
       MostCapableColorSpaceTransform = DXGK_GAMMA_RAMP::Initialize(
-                                         v12,
+                                         (DXGK_GAMMA_RAMP *)v12,
                                          (const struct _D3DKMDT_GAMMA_RAMP *)((char *)v19 + 16));
       if ( MostCapableColorSpaceTransform >= 0 )
       {
@@ -174,10 +174,13 @@ LABEL_28:
       WdLogGlobalForLineNumber = 453;
       goto LABEL_23;
     }
-    v17 = DXGK_GAMMA_RAMP::Initialize(v12, (const struct _D3DKMDT_GAMMA_RAMP *)((char *)a2 + 16));
+    v17 = DXGK_GAMMA_RAMP::Initialize((DXGK_GAMMA_RAMP *)v12, (const struct _D3DKMDT_GAMMA_RAMP *)((char *)a2 + 16));
     if ( v17 >= 0 )
     {
-      MostCapableColorSpaceTransform = ColorSpaceTransformCombine(v15, (int *)v19 + 4, (__int64)v12 + 16);
+      MostCapableColorSpaceTransform = ColorSpaceTransformCombine(
+                                         v15,
+                                         (struct _D3DKMDT_GAMMA_RAMP *)((char *)v19 + 16),
+                                         (struct _D3DKMDT_GAMMA_RAMP *)(v12 + 8));
       if ( MostCapableColorSpaceTransform >= 0 )
       {
         goto LABEL_12;

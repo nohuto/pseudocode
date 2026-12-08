@@ -33,7 +33,7 @@ void __fastcall lambda_e0b0b8eaa13602b9fabc447bd0975459_::operator()_winrt::Wind
     TouchEdgeGripperHost::StopDismissTimer((__int64)lpVtbl, v3);
     HIDWORD(lpVtbl[1].QueryInterface) = 0;
     v5 = 0LL;
-    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)&lpVtbl[2], &v5);
+    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(lpVtbl + 2, &v5);
     if ( v5 )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v5);

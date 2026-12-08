@@ -59,7 +59,7 @@ __int64 __fastcall CmGetMatchingCommonClassListWorker(
       Pool2[2] = a3;
       Pool2[4] = a5;
       *((_DWORD *)Pool2 + 10) = a6;
-      CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(a1, v14, (__int64)&CmClassSubkeyCallback, (__int64)Pool2);
+      CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(a1, v14, (__int64)CmClassSubkeyCallback, (__int64)Pool2);
       if ( CachedContextBaseKey >= 0 )
       {
         if ( a2 != 4
@@ -68,7 +68,7 @@ __int64 __fastcall CmGetMatchingCommonClassListWorker(
               CachedContextBaseKey = PnpCtxGetCachedContextBaseKey(a1, 9, v17),
               CachedContextBaseKey >= 0)
           && (v17[0] == *(void **)(v13 + 8)
-           || (CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(a1, v17[0], (__int64)&CmClassSubkeyCallback, v13),
+           || (CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(a1, v17[0], (__int64)CmClassSubkeyCallback, v13),
                CachedContextBaseKey >= 0)) )
         {
           v15 = *(unsigned int *)(v13 + 44);

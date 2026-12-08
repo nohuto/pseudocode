@@ -23,7 +23,7 @@ __int64 __fastcall KiGenericCallDpcInitiatorDpc(__int64 a1, _QWORD *a2)
 
   CurrentPrcb = KeGetCurrentPrcb();
   DpcWatchdogCount = CurrentPrcb->DpcWatchdogCount;
-  KiInitiateGenericCallDpc((__int64)CurrentPrcb, a2);
+  KiInitiateGenericCallDpc(CurrentPrcb, a2);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(0xDuLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )

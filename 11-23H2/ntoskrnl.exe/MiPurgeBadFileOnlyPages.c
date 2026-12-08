@@ -121,7 +121,7 @@ __int64 MiPurgeBadFileOnlyPages()
           v7[5] &= v8;
           if ( v9 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -147,7 +147,7 @@ __int64 MiPurgeBadFileOnlyPages()
         v14[5] &= v15;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(v13);
+          KiRemoveSystemWorkPriorityKick((__int64)v13);
         }
       }
     }
@@ -185,7 +185,7 @@ __int64 MiPurgeBadFileOnlyPages()
           v24[5] &= v25;
           if ( v9 )
           {
-            KiRemoveSystemWorkPriorityKick(v23);
+            KiRemoveSystemWorkPriorityKick((__int64)v23);
           }
           v21 = v39;
         }
@@ -216,7 +216,7 @@ __int64 MiPurgeBadFileOnlyPages()
         v30[5] &= v31;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(v29);
+          KiRemoveSystemWorkPriorityKick((__int64)v29);
         }
       }
     }
@@ -243,7 +243,7 @@ LABEL_67:
       v37[5] &= v36;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(v35);
+        KiRemoveSystemWorkPriorityKick((__int64)v35);
       }
     }
   }

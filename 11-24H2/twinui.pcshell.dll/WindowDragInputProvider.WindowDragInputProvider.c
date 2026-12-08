@@ -25,11 +25,11 @@ WindowDragInputProvider *__fastcall WindowDragInputProvider::WindowDragInputProv
   __int64 v5; // rcx
   __int64 v6; // rdx
   winrt::impl::implements_delegate_base **v7; // rax
-  __int64 v8; // rcx
+  IUnknownVtbl *v8; // rcx
   winrt::impl::implements_delegate_base *v9; // rax
-  __int64 v11; // [rsp+20h] [rbp-38h] BYREF
+  struct IUnknown v11; // [rsp+20h] [rbp-38h] BYREF
   _DWORD *v12; // [rsp+28h] [rbp-30h] BYREF
-  __int64 v13; // [rsp+30h] [rbp-28h] BYREF
+  RTL_SRWLOCK v13; // [rsp+30h] [rbp-28h] BYREF
   winrt::impl::implements_delegate_base *v14; // [rsp+38h] [rbp-20h]
   winrt::impl::implements_delegate_base *v15[3]; // [rsp+40h] [rbp-18h] BYREF
   _DWORD *v16; // [rsp+88h] [rbp+30h]
@@ -74,13 +74,13 @@ WindowDragInputProvider *__fastcall WindowDragInputProvider::WindowDragInputProv
          v15,
          v6,
          &v12);
-  v8 = (__int64)*v7;
+  v8 = (IUnknownVtbl *)*v7;
   *v7 = 0LL;
   v14 = v7[1];
-  v13 = 0LL;
-  v11 = v8;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v13, (__int64 *)this + 11);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, &v11);
+  v13.Ptr = 0LL;
+  v11.lpVtbl = v8;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v13, (struct IUnknown *)this + 11);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 11, &v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
   v9 = v14;
   v14 = (winrt::impl::implements_delegate_base *)*((_QWORD *)this + 12);

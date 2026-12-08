@@ -8,16 +8,16 @@
  *     WPP_RECORDER_SF_DD
  */
 
-__int64 __fastcall HUBPDO_RecordFailure(__int64 a1, __int64 a2)
+__int64 __fastcall HUBPDO_RecordFailure(__int64 a1, _IRP *a2)
 {
   unsigned int v2; // ebx
-  unsigned int *v4; // r14
+  _IO_SECURITY_CONTEXT *SecurityContext; // r14
   USHORT v5; // r9
-  SIZE_T v6; // r15
+  SIZE_T SecurityQos_low; // r15
   PVOID Pool2; // rax
 
   v2 = 0;
-  v4 = *(unsigned int **)(*(_QWORD *)(a2 + 184) + 8LL);
+  SecurityContext = a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.SecurityContext;
   if ( *(_QWORD *)(a1 + 56) )
   {
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -34,7 +34,7 @@ LABEL_4:
       &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids);
     return (unsigned int)-1073741811;
   }
-  if ( !v4 )
+  if ( !SecurityContext )
   {
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
@@ -43,8 +43,8 @@ LABEL_4:
     v5 = 15;
     goto LABEL_4;
   }
-  v6 = 4096LL;
-  if ( *v4 > 0x1000 )
+  SecurityQos_low = 4096LL;
+  if ( LODWORD(SecurityContext->SecurityQos) > 0x1000 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
@@ -57,15 +57,15 @@ LABEL_4:
     }
     goto LABEL_12;
   }
-  v6 = *v4;
-  if ( *v4 >= 0x14 )
+  SecurityQos_low = LODWORD(SecurityContext->SecurityQos);
+  if ( LODWORD(SecurityContext->SecurityQos) >= 0x14 )
   {
 LABEL_12:
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v6, 'd3HU');
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, SecurityQos_low, 'd3HU');
     *(_QWORD *)(a1 + 56) = Pool2;
     if ( Pool2 )
     {
-      memmove(Pool2, v4, v6);
+      memmove(Pool2, SecurityContext, SecurityQos_low);
       *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 1424LL) = *(_DWORD *)(*(_QWORD *)(a1 + 56) + 12LL);
     }
     else
@@ -91,7 +91,7 @@ LABEL_12:
       5u,
       0x11u,
       &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids,
-      *v4,
+      LODWORD(SecurityContext->SecurityQos),
       20);
   }
   return (unsigned int)-1073741789;

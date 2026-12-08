@@ -66,7 +66,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
       goto LABEL_28;
     case 2:
       *(_BYTE *)(a1 + 12) = 0;
-      std::chrono::steady_clock::now((__int64 *)(a1 + 16));
+      std::chrono::steady_clock::now((RTL_SRWLOCK *)(a1 + 16));
       v3 = *(_QWORD *)(v2 + 320);
       winrt::Windows::Internal::Shell::implementation::TabProxyWindow::GetThumbnailSize(v3, a1 + 24, 0);
       *(_QWORD *)(a1 + 32) = *(_QWORD *)(a1 + 24);
@@ -119,7 +119,7 @@ LABEL_7:
       {
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                           (__int64 **)(a1 + 96),
-                          (_QWORD *)(a1 + 112));
+                          (struct IUnknown *)(a1 + 112));
         if ( *(_DWORD *)(a1 - 16) == 2 )
         {
           v8 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 272);
@@ -169,7 +169,7 @@ LABEL_14:
             v17);
         }
         v12 = wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-                (__int64 *)(a1 + 192),
+                (HSTRING_HEADER *)(a1 + 192),
                 (__int64 *)(a1 + 184));
         if ( winrt::Windows::Internal::Shell::implementation::TabProxyWindow::IsThumbnailValidSize(
                v13,

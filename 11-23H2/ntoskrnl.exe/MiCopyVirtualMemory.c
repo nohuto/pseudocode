@@ -89,7 +89,7 @@ __int64 __fastcall MiCopyVirtualMemory(
   size_t v62; // [rsp+A8h] [rbp-380h]
   void *v63; // [rsp+B0h] [rbp-378h]
   size_t *v64; // [rsp+B8h] [rbp-370h]
-  unsigned __int64 v65; // [rsp+C0h] [rbp-368h]
+  char *v65; // [rsp+C0h] [rbp-368h]
   __int64 v66; // [rsp+C8h] [rbp-360h]
   struct _KTHREAD *CurrentThread; // [rsp+D0h] [rbp-358h]
   char *v68; // [rsp+D8h] [rbp-350h]
@@ -101,7 +101,7 @@ __int64 __fastcall MiCopyVirtualMemory(
   struct _MDL MemoryDescriptorList; // [rsp+130h] [rbp-2F8h] BYREF
   _BYTE v75[512]; // [rsp+1E0h] [rbp-248h] BYREF
 
-  v65 = (unsigned __int64)a4;
+  v65 = (char *)a4;
   BugCheckParameter1a = a3;
   v10 = (unsigned __int64)a2;
   v60 = a2;
@@ -345,8 +345,8 @@ LABEL_45:
           {
             if ( Src == v60 )
             {
-              v29 = v65;
-              if ( v65 + a5 > 0x7FFFFFFF0000LL || v65 + a5 < v65 )
+              v29 = (unsigned __int64)v65;
+              if ( (unsigned __int64)&v65[a5] > 0x7FFFFFFF0000LL || &v65[a5] < v65 )
               {
                 MEMORY[0x7FFFFFFF0000] = 0;
               }

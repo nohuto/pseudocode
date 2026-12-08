@@ -35,7 +35,9 @@ __int64 __fastcall CSyncStatusHandler::GetValue(
            &v10) < 0 )
     {
       v11 = 0LL;
-      v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v11, v12);
+      v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                         (__int64)&v11,
+                         (struct _GUID *)v12);
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v8);
       v3 = SHCreateItemFromIDList(this[4], &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)v8);
       if ( v3 >= 0 )

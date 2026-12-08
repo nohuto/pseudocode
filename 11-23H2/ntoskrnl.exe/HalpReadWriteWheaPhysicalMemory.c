@@ -25,8 +25,8 @@ __int64 __fastcall HalpReadWriteWheaPhysicalMemory(char a1, __int64 a2, unsigned
   __int64 v13; // rdx
   __int64 v14; // r14
   unsigned int v15; // ecx
-  const void *v16; // rdx
-  void *v17; // rcx
+  char *v16; // rdx
+  char *v17; // rcx
   unsigned __int8 v18; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *v20; // r8
@@ -99,13 +99,13 @@ __int64 __fastcall HalpReadWriteWheaPhysicalMemory(char a1, __int64 a2, unsigned
     }
     if ( a1 )
     {
-      v16 = (const void *)(v9 + (v6 & 0xFFF));
+      v16 = (char *)(v9 + (v6 & 0xFFF));
       v17 = v4;
     }
     else
     {
       v16 = v4;
-      v17 = (void *)(v9 + (v6 & 0xFFF));
+      v17 = (char *)(v9 + (v6 & 0xFFF));
     }
     memmove(v17, v16, (unsigned int)v14);
     v6 += v14;

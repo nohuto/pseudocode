@@ -121,7 +121,7 @@ LABEL_35:
   ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 576));
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v21);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v21);
   }
   __writecr8(v21);
   if ( Root )
@@ -183,7 +183,7 @@ LABEL_19:
           ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a1 + 576));
           if ( KiIrqlFlags )
           {
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v28);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v28);
           }
           __writecr8(v28);
           if ( v10 )
@@ -278,7 +278,7 @@ LABEL_9:
   }
   v16 = 0;
 LABEL_44:
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *(_DWORD *)(a1 + 576) = 0;
   }
@@ -288,14 +288,14 @@ LABEL_44:
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v28);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v28);
   }
   __writecr8(v28);
   ParentValue = v25[1].ParentValue;
   v31 = (volatile signed __int64 *)(ParentValue - 48);
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(ParentValue - 48, 0xFFFFFFFFLL, 1953261124LL);
+    ObpPushStackInfo(ParentValue - 48, -1, 0x746C6644u);
   }
   v32 = _InterlockedExchangeAdd64(v31, 0xFFFFFFFFFFFFFFFFuLL);
   v33 = v32 <= 1;

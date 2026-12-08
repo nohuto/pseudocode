@@ -40,7 +40,7 @@ void __stdcall CcDeferWrite(
   if ( PoolWithTag )
   {
     KeRcuReadLock();
-    v11 = CcReferencePartitionFromFileObject((__int64)FileObject);
+    v11 = CcReferencePartitionFromFileObject(FileObject);
     PrivateVolumeCacheMapFromFileObject = CcGetPrivateVolumeCacheMapFromFileObject(FileObject, v11);
     KeRcuReadUnlock();
     CcReferencePartitionAndPrivateVolumeCacheMap(v11, (__int64)PrivateVolumeCacheMapFromFileObject);

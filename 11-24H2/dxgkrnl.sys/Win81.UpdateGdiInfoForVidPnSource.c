@@ -32,11 +32,11 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
         unsigned int a5,
         __m128i *a6)
 {
-  Win81 *v6; // r13
+  const struct _DXGDMM_INTERFACE *v6; // r13
   __int64 v7; // r14
   DXGPROCESS *Current; // rax
   int CurrentSourceResolution; // ebx
-  __int64 (__fastcall *v12)(Win81 *, __int64 *, struct D3DKMDT_HVIDPN__ **); // rax
+  __int64 (__fastcall *v12)(const struct _DXGDMM_INTERFACE *, __int64 *, struct D3DKMDT_HVIDPN__ **); // rax
   int v13; // eax
   __int64 v14; // rdi
   DpiInternal *v15; // r12
@@ -133,10 +133,10 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
   __int64 v106; // [rsp+150h] [rbp+50h]
   int v107; // [rsp+158h] [rbp+58h]
   __int64 v108; // [rsp+160h] [rbp+60h] BYREF
-  __int64 v109; // [rsp+168h] [rbp+68h]
+  struct tagSIZE v109; // [rsp+168h] [rbp+68h]
   __m128i v110; // [rsp+170h] [rbp+70h]
   _BYTE v111[96]; // [rsp+180h] [rbp+80h] BYREF
-  __int64 v112; // [rsp+1E0h] [rbp+E0h] BYREF
+  struct tagSIZE v112; // [rsp+1E0h] [rbp+E0h] BYREF
   __m128i *v113; // [rsp+1E8h] [rbp+E8h]
   __m128i v114[6]; // [rsp+1F0h] [rbp+F0h] BYREF
   __m128i v115; // [rsp+250h] [rbp+150h]
@@ -155,7 +155,7 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
   Current = DXGPROCESS::GetCurrent();
   if ( !Current || !DXGPROCESS::IsRemoteConnection(Current) )
   {
-    v12 = (__int64 (__fastcall *)(Win81 *, __int64 *, struct D3DKMDT_HVIDPN__ **))*((_QWORD *)this + 6);
+    v12 = (__int64 (__fastcall *)(const struct _DXGDMM_INTERFACE *, __int64 *, struct D3DKMDT_HVIDPN__ **))*((_QWORD *)this + 6);
     v96 = 0LL;
     v92 = 0LL;
     v93 = 0LL;
@@ -639,8 +639,8 @@ LABEL_77:
       do
       {
         v51 = *(_DWORD *)v49;
-        LODWORD(v109) = v48 / *(_DWORD *)v49;
-        HIDWORD(v109) = v50 / v51;
+        v109.cx = v48 / *(_DWORD *)v49;
+        v109.cy = v50 / v51;
         v112 = v109;
         if ( Win81::operator>=(&v112, dword_1400AE440) )
         {

@@ -10,46 +10,51 @@
  *     PiUEventNotifyClientPendingEvent
  */
 
-__int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, __int64 a3, unsigned int a4, __int64 a5)
+__int64 __fastcall PiUEventHandleGetEvent(
+        PFILE_OBJECT a1,
+        _DWORD *a2,
+        __int64 a3,
+        unsigned int a4,
+        IO_STATUS_BLOCK *a5)
 {
-  __int64 v5; // rsi
+  PFAST_MUTEX *FsContext2; // rsi
   int v6; // edi
   unsigned int *v9; // r13
   unsigned int v10; // ebx
-  _QWORD *v11; // r12
-  _QWORD *v12; // r15
+  PFAST_MUTEX *v11; // r12
+  _FAST_MUTEX *v12; // r15
   __int64 v13; // rax
   unsigned int v14; // r13d
-  _QWORD *v16; // rax
-  _QWORD *v17; // rcx
+  _FAST_MUTEX *Owner; // rax
+  PVOID *v17; // rcx
   _QWORD *v18; // [rsp+20h] [rbp-38h]
   unsigned int *v19; // [rsp+60h] [rbp+8h]
 
-  v5 = *(_QWORD *)(a1 + 32);
+  FsContext2 = (PFAST_MUTEX *)a1->FsContext2;
   v6 = 0;
-  if ( v5 && a2 && a4 > 4 )
+  if ( FsContext2 && a2 && a4 > 4 )
   {
     *a2 = 0;
     v9 = a2 + 1;
     v19 = a2 + 1;
     v10 = a4 - 4;
-    ExAcquireFastMutex(*(PFAST_MUTEX *)(v5 + 16));
-    v11 = *(_QWORD **)(v5 + 112);
-    if ( v11 != (_QWORD *)(v5 + 112) )
+    ExAcquireFastMutex(FsContext2[2]);
+    v11 = (PFAST_MUTEX *)FsContext2[14];
+    if ( v11 != FsContext2 + 14 )
     {
       while ( v6 >= 0 )
       {
-        v12 = v11;
+        v12 = (_FAST_MUTEX *)v11;
         v18 = v11 + 3;
-        v6 = PiUEventCopyEventData((__int64)v9, v10, v11[3]);
+        v6 = PiUEventCopyEventData((__int64)v9, v10, (__int64)v11[3]);
         if ( v6 < 0 )
         {
           if ( *a2 )
           {
             break;
           }
-          *(_QWORD *)(a5 + 8) = 0LL;
-          ExReleaseFastMutex(*(PFAST_MUTEX *)(v5 + 16));
+          a5->Information = 0LL;
+          ExReleaseFastMutex(FsContext2[2]);
           return (unsigned int)v6;
         }
         v13 = *v9;
@@ -63,39 +68,43 @@ __int64 __fastcall PiUEventHandleGetEvent(__int64 a1, _DWORD *a2, __int64 a3, un
           v19 = (unsigned int *)((char *)v19 + v13);
         }
         ++*a2;
-        v11 = (_QWORD *)*v11;
+        v11 = (PFAST_MUTEX *)*v11;
         if ( *(_BYTE *)(*v18 + 68LL) )
         {
-          if ( (_QWORD *)v11[1] != v12
-            || (v16 = (_QWORD *)v12[1], (_QWORD *)*v16 != v12)
-            || (*v16 = v11, v11[1] = v16, --*(_DWORD *)(v5 + 128), v17 = *(_QWORD **)(v5 + 104), *v17 != v5 + 96) )
+          if ( v11[1] != v12
+            || (Owner = (_FAST_MUTEX *)v12->Owner, *(_FAST_MUTEX **)&Owner->Count != v12)
+            || (*(_QWORD *)&Owner->Count = v11,
+                v11[1] = Owner,
+                --*((_DWORD *)FsContext2 + 32),
+                v17 = (PVOID *)FsContext2[13],
+                *v17 != FsContext2 + 12) )
           {
             __fastfail(3u);
           }
-          *v12 = v5 + 96;
-          v12[1] = v17;
+          *(_QWORD *)&v12->Count = FsContext2 + 12;
+          v12->Owner = v17;
           *v17 = v12;
-          *(_QWORD *)(v5 + 104) = v12;
+          FsContext2[13] = v12;
         }
         else
         {
-          PiUEventDequeuePendingEventWorker(v5, v12, 0);
+          PiUEventDequeuePendingEventWorker((__int64)FsContext2, v12, 0);
         }
         v10 = v14;
-        if ( v11 == (_QWORD *)(v5 + 112) )
+        if ( v11 == FsContext2 + 14 )
         {
           break;
         }
         v9 = v19;
       }
     }
-    ExReleaseFastMutex(*(PFAST_MUTEX *)(v5 + 16));
+    ExReleaseFastMutex(FsContext2[2]);
     if ( v6 == -1073741789 )
     {
       v6 = 0;
-      PiUEventNotifyClientPendingEvent(v5);
+      PiUEventNotifyClientPendingEvent((__int64)FsContext2);
     }
-    *(_QWORD *)(a5 + 8) = a4 - v10;
+    a5->Information = a4 - v10;
   }
   else
   {

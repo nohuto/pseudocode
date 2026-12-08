@@ -25,7 +25,7 @@ __int64 __fastcall VidSchCreatePeriodicFrameNotification(
   char v8; // r12
   __int64 v9; // r13
   __int64 **v10; // r14
-  __int64 *Pool2; // rdi
+  _QWORD *Pool2; // rdi
   int v12; // ebx
   unsigned __int64 CurrentVSyncPeriodQpc; // rax
   unsigned __int64 v14; // rcx
@@ -68,7 +68,7 @@ __int64 __fastcall VidSchCreatePeriodicFrameNotification(
   if ( VidSchIsVSyncAvailable((__int64)a1, a4) && (int)VidSchControlVSyncAdapter(a1, 3u, 1, v6) >= 0 )
   {
     v10 = a6;
-    Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x48uLL, 'baiV');
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x48uLL, 'baiV');
     if ( !Pool2 )
     {
       _InterlockedIncrement(&dword_1C00768D8);
@@ -248,7 +248,7 @@ LABEL_37:
     }
     v34 = VidSchCalculatePeriodicMonitoredFenceTimerDueTime(*(_QWORD *)(v9 + 44208), v43, Pool2[2], -1);
     Timer = ExAllocateTimer((PEXT_CALLBACK)VidSchPeriodicMonitoredFenceTimerCallback, Pool2, 4u);
-    Pool2[5] = (__int64)Timer;
+    Pool2[5] = Timer;
     if ( !Timer )
     {
       WdLogSingleEntry0(1LL);

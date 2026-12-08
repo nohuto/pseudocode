@@ -70,7 +70,7 @@ void __fastcall MiHugePageOperation(__int64 a1, int a2)
   unsigned int v42; // [rsp+38h] [rbp-91h] BYREF
   __int64 v43; // [rsp+40h] [rbp-89h] BYREF
   __int64 v44; // [rsp+48h] [rbp-81h]
-  __int128 v45; // [rsp+50h] [rbp-79h] BYREF
+  LIST_ENTRY v45; // [rsp+50h] [rbp-79h] BYREF
   unsigned __int64 v46[16]; // [rsp+60h] [rbp-69h] BYREF
 
   v41 = a1;
@@ -81,7 +81,7 @@ void __fastcall MiHugePageOperation(__int64 a1, int a2)
   MiInitializePageColorBase(
     (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
     v4 + 1,
-    (__int64)&v45);
+    &v45);
   MmInternal = 0LL;
   CurrentIrql = 17;
   if ( (unsigned int)MiCreateUltraThreadContext((__int64)v46, (__int64)&v45, 1, 0) )
@@ -164,7 +164,7 @@ LABEL_24:
   {
     CurrentThread = KeGetCurrentThread();
     if ( (*((_DWORD *)&CurrentThread[1].SwapListEntry + 3) & 2) == 0
-      && (void (__fastcall __noreturn *)())CurrentThread[1].ApcState.ApcListHead[0].Blink != KiExecuteDpc
+      && (void (__fastcall __noreturn *)(__int64))CurrentThread[1].ApcState.ApcListHead[0].Blink != KiExecuteDpc
       && (unsigned int)MiZeroHugeRangeCore(v41, UltraMapping, a2, 0) )
     {
       goto LABEL_77;
@@ -245,7 +245,7 @@ LABEL_48:
           v23[5] &= v24;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -360,7 +360,7 @@ LABEL_84:
           v37[5] &= v38;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick(v36);
+            KiRemoveSystemWorkPriorityKick((__int64)v36);
           }
         }
       }

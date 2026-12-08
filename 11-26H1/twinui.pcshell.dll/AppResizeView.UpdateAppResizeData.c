@@ -13,7 +13,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall AppResizeView::UpdateAppResizeData(__int64 a1, int *a2, char a3)
+__int64 __fastcall AppResizeView::UpdateAppResizeData(__int64 a1, struct tagPOINT *a2, char a3)
 {
   char v3; // bp
   int updated; // edi
@@ -21,13 +21,13 @@ __int64 __fastcall AppResizeView::UpdateAppResizeData(__int64 a1, int *a2, char 
   char v10; // di
   int inited; // eax
   unsigned int v12; // ebx
-  int v13; // edx
-  int v14; // ecx
-  int v15; // eax
-  int v16; // r8d
-  int v17; // ecx
+  LONG v13; // edx
+  LONG v14; // ecx
+  LONG x; // eax
+  LONG y; // r8d
+  LONG v17; // ecx
   int v18; // r9d
-  int v19; // eax
+  LONG v19; // eax
   char v20; // si
   __int64 v21; // rcx
   unsigned __int64 v22; // [rsp+30h] [rbp-58h] BYREF
@@ -57,31 +57,31 @@ LABEL_4:
   {
     v13 = *(_DWORD *)(a1 + 100);
     v14 = *(_DWORD *)(a1 + 108) - 1;
-    v15 = v14;
-    if ( v14 >= *a2 )
+    x = v14;
+    if ( v14 >= a2->x )
     {
-      v15 = *a2;
+      x = a2->x;
     }
-    if ( v13 <= v15 )
+    if ( v13 <= x )
     {
-      v13 = *a2;
-      if ( v14 < *a2 )
+      v13 = a2->x;
+      if ( v14 < a2->x )
       {
         v13 = *(_DWORD *)(a1 + 108) - 1;
       }
     }
-    v16 = a2[1];
+    y = a2->y;
     v17 = *(_DWORD *)(a1 + 104);
     v18 = *(_DWORD *)(a1 + 112) - 1;
     v19 = v18;
-    if ( v18 >= v16 )
+    if ( v18 >= y )
     {
-      v19 = a2[1];
+      v19 = a2->y;
     }
     if ( v17 <= v19 )
     {
-      v17 = a2[1];
-      if ( v18 < v16 )
+      v17 = a2->y;
+      if ( v18 < y )
       {
         v17 = *(_DWORD *)(a1 + 112) - 1;
       }

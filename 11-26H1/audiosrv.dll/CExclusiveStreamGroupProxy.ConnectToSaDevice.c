@@ -43,11 +43,11 @@ __int64 __fastcall CExclusiveStreamGroupProxy::ConnectToSaDevice(
   int v19; // eax
   __int64 v21; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v22; // [rsp+48h] [rbp-B8h] BYREF
-  LARGE_INTEGER v23[2]; // [rsp+50h] [rbp-B0h] BYREF
+  struct _GUID v23; // [rsp+50h] [rbp-B0h] BYREF
   LARGE_INTEGER PerformanceCount; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE v25[32]; // [rsp+150h] [rbp+50h] BYREF
   __int64 v26; // [rsp+170h] [rbp+70h]
-  __int64 v27; // [rsp+178h] [rbp+78h]
+  struct IAudioMediaType *v27; // [rsp+178h] [rbp+78h]
   _BYTE v28[1264]; // [rsp+660h] [rbp+560h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B98h] [rbp+A98h]
 
@@ -71,11 +71,11 @@ __int64 __fastcall CExclusiveStreamGroupProxy::ConnectToSaDevice(
     }
     else
     {
-      AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(v23, a4);
+      AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(&v23, a4);
       v22 = AudioPumpDspResourceTokenFromTokenList[1];
       v15 = v22;
       AudioPumpDspResourceTokenFromTokenList[1] = 0LL;
-      AudioPumpDspResourceTokenPair::~AudioPumpDspResourceTokenPair((AudioPumpDspResourceTokenPair *)v23);
+      AudioPumpDspResourceTokenPair::~AudioPumpDspResourceTokenPair((AudioPumpDspResourceTokenPair *)&v23);
       memset_0(v28, 0, 0x4E8uLL);
       v16 = (*(__int64 (__fastcall **)(__int64, char *, _QWORD, __int64, _QWORD, _BYTE *))(*(_QWORD *)v21 + 56LL))(
               v21,
@@ -109,7 +109,7 @@ __int64 __fastcall CExclusiveStreamGroupProxy::ConnectToSaDevice(
           if ( v19 >= 0 )
           {
             CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
-            Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)this + 14, (__int64)a2);
+            Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)this + 14, (struct IPropertyStore *)a2);
             CBaseStreamGroupProxy::ConnectToSaDevice_Base(this);
             SystemAudioStream::~SystemAudioStream((SystemAudioStream *)v25);
             v12 = 0;

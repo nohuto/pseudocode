@@ -19,7 +19,7 @@ __int64 __fastcall xxxAdviseData(unsigned int *a1, __int64 *a2, struct tagDDECON
 {
   unsigned int v6; // ebx
   __int64 v7; // rdx
-  BOOL v8; // ecx
+  _BOOL8 v8; // rcx
   struct tagINTDDEINFO *v9; // rsi
   __int16 v10; // ax
   int v12; // eax
@@ -28,7 +28,7 @@ __int64 __fastcall xxxAdviseData(unsigned int *a1, __int64 *a2, struct tagDDECON
   int v15; // eax
   void *v16; // rax
   __int64 v17; // rdx
-  BOOL v18; // ecx
+  _BOOL8 v18; // rcx
   struct tagXSTATE *v19; // rax
   struct tagINTDDEINFO *v20; // [rsp+30h] [rbp-10h] BYREF
   void *v21; // [rsp+38h] [rbp-8h] BYREF
@@ -45,7 +45,7 @@ __int64 __fastcall xxxAdviseData(unsigned int *a1, __int64 *a2, struct tagDDECON
   }
   else
   {
-    v8 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+    LODWORD(v8) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
   }
   if ( !v8 )
   {
@@ -106,7 +106,7 @@ __int64 __fastcall xxxAdviseData(unsigned int *a1, __int64 *a2, struct tagDDECON
       }
       else
       {
-        v18 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+        LODWORD(v18) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
       }
       if ( !v18 )
       {
@@ -126,7 +126,13 @@ __int64 __fastcall xxxAdviseData(unsigned int *a1, __int64 *a2, struct tagDDECON
     }
     else
     {
-      v16 = AnticipatePost(*((struct tagDDECONV **)a3 + 4), xxxAdviseDataAck, 0LL, v21, v9, v14);
+      v16 = AnticipatePost(
+              *((struct tagDDECONV **)a3 + 4),
+              (unsigned int (*)(unsigned int *, __int64 *, struct tagDDECONV *))xxxAdviseDataAck,
+              0LL,
+              v21,
+              v9,
+              v14);
     }
     *a2 = (__int64)v16;
     if ( !v16 )

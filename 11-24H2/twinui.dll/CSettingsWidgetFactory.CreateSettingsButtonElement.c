@@ -31,7 +31,7 @@ __int64 __fastcall CSettingsWidgetFactory::CreateSettingsButtonElement(
   v11 = 0;
   v5 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          0x15FBu,
          (__int64)a3,
          (const unsigned __int16 **)&v13,

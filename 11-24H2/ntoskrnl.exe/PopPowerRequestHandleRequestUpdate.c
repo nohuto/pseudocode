@@ -66,7 +66,7 @@ char __fastcall PopPowerRequestHandleRequestUpdate(__int64 a1, int a2, char a3)
         {
           break;
         }
-        PopReleaseRwLock(&PopPowerRequestLock);
+        PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
         guard_dispatch_icall_no_overrides(0LL);
         PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerRequestLock);
         v11 = *((_DWORD *)v5 + 3) & 0xFFFFFFFD | (2 * v14);
@@ -79,7 +79,7 @@ char __fastcall PopPowerRequestHandleRequestUpdate(__int64 a1, int a2, char a3)
             v16[0] = 0LL;
             v16[1] = -1LL;
             *((_DWORD *)v5 + 3) = v11 | 8;
-            LOBYTE(v8) = KeSetTimer2(&PopPowerRequestDebounceTimer, -50000000LL, 0LL, v16);
+            LOBYTE(v8) = KeSetTimer2((__int64)&PopPowerRequestDebounceTimer, -50000000LL, 0LL, (__int64)v16);
             break;
           }
         }
@@ -89,7 +89,7 @@ char __fastcall PopPowerRequestHandleRequestUpdate(__int64 a1, int a2, char a3)
   }
   else
   {
-    PopReleaseRwLock(&PopPowerRequestLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
     guard_dispatch_icall_no_overrides(a1);
     LOBYTE(v8) = (unsigned __int8)PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerRequestLock);
   }

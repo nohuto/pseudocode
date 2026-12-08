@@ -27,7 +27,7 @@ struct tagCPointerCoalesceInfo *__fastcall CTouchProcessor::CoalesceQFrames(
   unsigned int v4; // r13d
   __int64 v9; // rcx
   struct tagCPointerCoalesceInfo *result; // rax
-  __int64 v11; // r14
+  struct tagCPointerCoalesceInfo *v11; // r14
   unsigned int v12; // ecx
   unsigned int CanCoalesceNodeWithPrevious; // ebx
   const struct CPointerInfoNode *v14; // rsi
@@ -81,7 +81,7 @@ struct tagCPointerCoalesceInfo *__fastcall CTouchProcessor::CoalesceQFrames(
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15323);
   }
   result = CTouchProcessor::GetCoalesceInfo(this, *((_DWORD *)a3 + 34));
-  v11 = (__int64)result;
+  v11 = result;
   if ( !result )
   {
     return result;
@@ -121,17 +121,17 @@ LABEL_72:
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15420);
           }
-          if ( v4 < *(_DWORD *)(v11 + 4) )
+          if ( v4 < *((_DWORD *)v11 + 1) )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15421);
           }
-          if ( *(_DWORD *)(v11 + 4) >= *(_DWORD *)v11 )
+          if ( *((_DWORD *)v11 + 1) >= *(_DWORD *)v11 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15422);
           }
-          *(_QWORD *)(*(_QWORD *)(v11 + 8) + 16LL * *(unsigned int *)(v11 + 4)) = v29;
-          *(_QWORD *)(*(_QWORD *)(v11 + 8) + 16LL * (unsigned int)(*(_DWORD *)(v11 + 4))++ + 8) = NodeQueuedMessage;
-          if ( *(_DWORD *)(v11 + 4) > *(_DWORD *)v11 )
+          *(_QWORD *)(*((_QWORD *)v11 + 1) + 16LL * *((unsigned int *)v11 + 1)) = v29;
+          *(_QWORD *)(*((_QWORD *)v11 + 1) + 16LL * (unsigned int)(*((_DWORD *)v11 + 1))++ + 8) = NodeQueuedMessage;
+          if ( *((_DWORD *)v11 + 1) > *(_DWORD *)v11 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15426);
           }
@@ -183,7 +183,7 @@ LABEL_35:
     v31 = 17;
     goto LABEL_72;
   }
-  if ( *(_DWORD *)(v11 + 4) > v19 )
+  if ( *((_DWORD *)v11 + 1) > v19 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15472);
   }
@@ -213,12 +213,12 @@ LABEL_35:
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15502);
         }
-        if ( v23 >= *(_DWORD *)(v11 + 4) )
+        if ( v23 >= *((_DWORD *)v11 + 1) )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15503);
         }
-        v29 = *(struct tagQ **)(*(_QWORD *)(v11 + 8) + 16LL * v23);
-        v24 = *(_QWORD *)(*(_QWORD *)(v11 + 8) + 16LL * v23 + 8);
+        v29 = *(struct tagQ **)(*((_QWORD *)v11 + 1) + 16LL * v23);
+        v24 = *(_QWORD *)(*((_QWORD *)v11 + 1) + 16LL * v23 + 8);
         if ( *(_QWORD *)(v22 + 16) != *(_QWORD *)(v24 + 40) )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15506);

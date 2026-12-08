@@ -40,7 +40,7 @@ void __fastcall FxPkgPnp::SleepStudyEvaluateParticipation(FxPkgPnp *this)
   valueName.Buffer = valueName_buffer;
   *(_QWORD *)&valueName.Length = 2097182LL;
   wcscpy(valueName_buffer, L"SleepstudyState");
-  if ( !this->m_PowerPolicyMachine.m_Owner || unk_1400C8099 == 1 )
+  if ( !this->m_PowerPolicyMachine.m_Owner || FxLibraryGlobals.SleepStudyDisabled == 1 )
   {
     goto LABEL_20;
   }

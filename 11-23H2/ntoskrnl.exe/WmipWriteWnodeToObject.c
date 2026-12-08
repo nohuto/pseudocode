@@ -33,10 +33,10 @@ __int64 __fastcall WmipWriteWnodeToObject(PRKEVENT Event, unsigned int *Src, cha
   v7 = 0;
   if ( v6 )
   {
-    WmipClearIrpObjectList(*(_QWORD *)&Event[3].Header.Lock);
+    WmipClearIrpObjectList(*(IRP **)&Event[3].Header.Lock);
     v6 &= -(__int64)(_InterlockedExchange64((volatile __int64 *)(v6 + 104), 0LL) != 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)v18);
+  KxReleaseQueuedSpinLock(v18);
   v8 = 1;
   OldIrql = v18[0].OldIrql;
   if ( (_DWORD)KiIrqlFlags )

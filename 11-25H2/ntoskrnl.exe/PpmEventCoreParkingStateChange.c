@@ -8,14 +8,14 @@
  *     EtwWriteEx
  */
 
-void __fastcall PpmEventCoreParkingStateChange(__int64 a1)
+void __fastcall PpmEventCoreParkingStateChange(struct _KPRCB *a1)
 {
-  __int16 v2; // [rsp+40h] [rbp-40h] BYREF
+  __int16 Group; // [rsp+40h] [rbp-40h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+48h] [rbp-38h] BYREF
-  __int16 *v4; // [rsp+58h] [rbp-28h]
+  __int16 *p_Group; // [rsp+58h] [rbp-28h]
   int v5; // [rsp+60h] [rbp-20h]
   int v6; // [rsp+64h] [rbp-1Ch]
-  __int64 v7; // [rsp+68h] [rbp-18h]
+  unsigned __int8 *p_GroupIndex; // [rsp+68h] [rbp-18h]
   int v8; // [rsp+70h] [rbp-10h]
   int v9; // [rsp+74h] [rbp-Ch]
 
@@ -27,9 +27,9 @@ void __fastcall PpmEventCoreParkingStateChange(__int64 a1)
       v6 = 0;
       v9 = 0;
       UserData.Ptr = (ULONGLONG)&PpmCheckTime;
-      v2 = *(unsigned __int8 *)(a1 + 208);
-      v4 = &v2;
-      v7 = a1 + 209;
+      Group = a1->Group;
+      p_Group = &Group;
+      p_GroupIndex = &a1->GroupIndex;
       UserData.Size = 8;
       v5 = 2;
       v8 = 1;

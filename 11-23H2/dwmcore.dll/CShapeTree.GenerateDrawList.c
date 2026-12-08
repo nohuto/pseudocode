@@ -37,7 +37,7 @@
 __int64 __fastcall CShapeTree::GenerateDrawList(
         CShapeTree *this,
         struct CDrawingContext *a2,
-        struct D2D_SIZE_F *a3,
+        const struct D2D_SIZE_F *a3,
         struct CDrawListCache *a4)
 {
   DWORD v8; // edi
@@ -206,7 +206,10 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
         }
         if ( v32 <= v30 || v33 <= v31 )
         {
-          *(_OWORD *)v66 = 0uLL;
+          v66[3] = 0.0;
+          v66[2] = 0.0;
+          v66[1] = 0.0;
+          v66[0] = 0.0;
         }
         if ( !CShapeTree::ComputePartialIntermediate(
                 (struct CMILMatrix *)&v61,
@@ -239,12 +242,13 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
           v56[0] = 0LL;
           Microsoft::WRL::ComPtr<IRenderTargetBitmap>::InternalRelease(v56);
           *(_QWORD *)&v68 = "DWM ShapeVisual intermediate";
-          *(_QWORD *)v66 = __PAIR64__(LODWORD(v35), LODWORD(v34));
+          v66[0] = v34;
+          v66[1] = v35;
           DWORD2(v68) = 28;
           v36 = CDrawingContext::PushOffScreenRenderingLayer(
                   a2,
                   (CDeviceManager *)&v68,
-                  v66,
+                  (struct D2D_SIZE_F *)v66,
                   DisplayId::None,
                   2 * (v19 ^ 1u) + 2,
                   v56);
@@ -267,7 +271,7 @@ LABEL_55:
           }
           else
           {
-            v41 = CShapeTree::DrawShapes(this, a2, a3);
+            v41 = CShapeTree::DrawShapes(this, a2, (struct D2D_SIZE_F *)a3);
             if ( v41 >= 0 )
             {
               CDrawingContext::PopTransformInternal(a2, 1);

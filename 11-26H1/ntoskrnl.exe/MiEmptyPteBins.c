@@ -17,7 +17,7 @@ unsigned __int64 __fastcall MiEmptyPteBins(__int64 a1, unsigned __int64 a2, char
   __int16 v5; // r11
   __int64 CurrentIrql; // r10
   struct _KTHREAD *CurrentThread; // rbp
-  int v8; // r15d
+  __int64 v8; // r15
   unsigned int v9; // edx
   int v10; // r12d
   unsigned int v11; // ebx
@@ -68,7 +68,7 @@ LABEL_5:
     goto LABEL_5;
   }
 LABEL_6:
-  if ( v8 < v9 )
+  if ( (unsigned int)v8 < v9 )
   {
     v24 = a3 & 1;
     v10 = a3 & 2;
@@ -84,7 +84,7 @@ LABEL_6:
         v12 = (unsigned __int16)KeNumberNodes;
         v11 = 0;
       }
-      v13 = *(_QWORD *)(a1 + 80) + 72 * (v11 + (__int64)(v8 * (unsigned __int16)KeNumberNodes));
+      v13 = *(_QWORD *)(a1 + 80) + 72 * (v11 + (__int64)(int)(v8 * (unsigned __int16)KeNumberNodes));
       while ( v11 < v12 )
       {
         for ( i = 0LL; (unsigned int)i < 8; i = (unsigned int)(i + 1) )
@@ -95,7 +95,7 @@ LABEL_6:
             && ((unsigned __int16)(v5 - v15) > 2u || (v15 & 1) == 0 && ((v5 - (_WORD)v15) & 0xFFFE) != 0 || v24) )
           {
             if ( (_BYTE)CurrentIrql == 2
-              && ((__int64 *)a1 == &qword_140E369E8 && v8 || (_UNKNOWN *)a1 == &unk_140E34E00 && v8) )
+              && ((__int64 *)a1 == &qword_140E369E8 && (_DWORD)v8 || (_UNKNOWN *)a1 == &unk_140E34E00 && (_DWORD)v8) )
             {
               goto LABEL_17;
             }
@@ -125,9 +125,9 @@ LABEL_6:
         v13 += 72LL;
         ++v11;
       }
-      ++v8;
+      LODWORD(v8) = v8 + 1;
     }
-    while ( v8 < v26 );
+    while ( (int)v8 < v26 );
 LABEL_17:
     v3 = v21;
   }

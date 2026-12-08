@@ -49,7 +49,7 @@ __int64 __fastcall CTemplateDownloader::DownloadMissingTemplates(
   struct CConnectedSearchTransport *v22; // rax
   unsigned __int64 v23; // r12
   bool v24; // zf
-  const unsigned __int16 *const *v25; // rbx
+  const unsigned __int16 **v25; // rbx
   CTemplateDownloadTask *v26; // rbx
   void *v27; // r8
   int v28; // eax

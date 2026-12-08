@@ -50,10 +50,10 @@ char __fastcall RtlpGrowBlockInPlace(
   __int64 v33; // rcx
   __int64 v34; // rcx
   unsigned __int64 v35; // rax
-  __int64 v36; // rax
+  unsigned __int64 v36; // rax
   unsigned __int64 v37; // r8
   __int64 v38; // rax
-  __int64 v39; // rdx
+  unsigned __int64 v39; // rdx
   __int64 v41; // rdx
   unsigned __int16 v42; // dx
   __int64 v43; // r14

@@ -17,7 +17,7 @@ __int64 __fastcall MiDeleteNonPagedPoolTail(__int64 a1)
   unsigned int v3; // ecx
   __int64 v4; // rdx
   unsigned int v5; // edx
-  unsigned int v7; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 184);
   if ( *(_QWORD *)v1 )
@@ -29,7 +29,7 @@ __int64 __fastcall MiDeleteNonPagedPoolTail(__int64 a1)
   if ( *(_DWORD *)(v1 + 40) )
   {
     v2 = 48 * ((**(_QWORD **)(v1 + 48) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-    v7 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 24), 0x3FuLL) )
     {
       do

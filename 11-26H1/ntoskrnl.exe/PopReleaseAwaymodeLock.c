@@ -28,7 +28,7 @@ void PopReleaseAwaymodeLock()
     || (v1 = PopAwaymodeLock,
         v1 != _InterlockedCompareExchange64((volatile signed __int64 *)&PopAwaymodeLock, v0, PopAwaymodeLock)) )
   {
-    ExfReleasePushLock(&PopAwaymodeLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&PopAwaymodeLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopAwaymodeLock);
   KeLeaveCriticalRegion();

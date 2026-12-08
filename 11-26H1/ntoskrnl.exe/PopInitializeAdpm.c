@@ -81,7 +81,7 @@ NTSTATUS PopInitializeAdpm()
              &WNF_HPM_GLOBAL_HUMAN_PRESENCE_STATE,
              1,
              0,
-             (__int64)&PopAdaptiveWnfCallback,
+             (__int64)PopAdaptiveWnfCallback,
              0LL);
   if ( !CmNtSkipRegistryInit )
   {

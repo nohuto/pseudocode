@@ -26,7 +26,7 @@ void __fastcall PALMEMOBJ::~PALMEMOBJ(PALMEMOBJ *this)
   __int64 v9; // rdi
   __int64 v10; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = SGDGetSessionState(this);
+  v2 = SGDGetSessionState();
   v3 = *(_QWORD *)this;
   v4 = *(_QWORD *)(v2 + 24);
   if ( *(_QWORD *)this )
@@ -58,7 +58,7 @@ void __fastcall PALMEMOBJ::~PALMEMOBJ(PALMEMOBJ *this)
         NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v7);
       }
       v8 = *(void **)this;
-      v9 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(SGDGetSessionState(v3) + 24) + 6504LL) + 8LL);
+      v9 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 6504LL) + 8LL);
       if ( v9 )
       {
         memset(v8, 0, 0x90uLL);

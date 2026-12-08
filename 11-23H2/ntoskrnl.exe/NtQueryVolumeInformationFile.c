@@ -72,7 +72,7 @@ NTSTATUS __stdcall NtQueryVolumeInformationFile(
   _KEVENT *v38; // r14
   IRP *Irp; // rax
   IRP *v40; // rbx
-  PIO_STATUS_BLOCK v41; // rax
+  struct _IO_STATUS_BLOCK *v41; // rax
   struct _KEVENT *v42; // rcx
   __int64 v43; // rax
   struct _IRP *v44; // rax
@@ -335,7 +335,7 @@ LABEL_63:
     else
     {
       Irp->Flags = 4;
-      v41 = (PIO_STATUS_BLOCK)&v58;
+      v41 = (struct _IO_STATUS_BLOCK *)&v58;
       v42 = (struct _KEVENT *)P;
     }
     v40->UserEvent = v42;

@@ -19,7 +19,7 @@
 
 void __fastcall MiMakeSystemCachePteValid(__int64 a1, __int64 *a2, unsigned __int64 a3, int a4)
 {
-  __int64 v4; // r13
+  unsigned __int64 v4; // r13
   unsigned __int64 ValidPte; // rbx
   __int64 v7; // rbp
   int v8; // r14d

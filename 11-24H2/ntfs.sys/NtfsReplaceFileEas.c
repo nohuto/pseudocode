@@ -380,7 +380,7 @@ LABEL_37:
   }
   if ( (a4 & 1) != 0 )
   {
-    NtfsPostUsnChangeWithOverrideOption((_DWORD)a1, a2, 1024, 0, 0LL, 0LL, 0LL);
+    NtfsPostUsnChangeWithOverrideOption(a1, a2, 1024, 0, 0LL, 0LL, 0LL);
   }
   if ( (a4 & 4) != 0 )
   {

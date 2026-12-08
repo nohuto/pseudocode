@@ -27,14 +27,14 @@
  */
 
 __int64 __fastcall CUserAssist::FireEvent(
-        HINSTANCE__ *a1,
+        IMAGE_DOS_HEADER *a1,
         struct _GUID *a2,
         __int64 a3,
         const WCHAR *a4,
         unsigned int a5)
 {
-  HINSTANCE__ *v6; // r12
-  GUID *v8; // rdi
+  IMAGE_DOS_HEADER *v6; // r12
+  struct _GUID *v8; // rdi
   __int64 v9; // rax
   _QWORD *v10; // rbx
   unsigned int v11; // esi
@@ -109,7 +109,9 @@ __int64 __fastcall CUserAssist::FireEvent(
     if ( !v9 )
     {
       if ( SHParseDisplayName(a4, 0LL, (LPITEMIDLIST *)&ppidl, 0x10000u, (SFGAOF *)&ppszPath) < 0
-        || (CoTaskMemFree((LPVOID)ppidl.Ptr), v8 = (GUID *)&UAIID_SHORTCUTS, ((unsigned int)ppszPath & 0x10000) == 0) )
+        || (CoTaskMemFree((LPVOID)ppidl.Ptr),
+            v8 = (struct _GUID *)&UAIID_SHORTCUTS,
+            ((unsigned int)ppszPath & 0x10000) == 0) )
       {
         v8 = &GUID_cebff5cd_ace2_4f4f_9178_9926f41749ea;
       }
@@ -119,11 +121,11 @@ __int64 __fastcall CUserAssist::FireEvent(
     v11 = 0;
     while ( 1 )
     {
-      a1 = (HINSTANCE__ *)*(v10 - 1);
-      v12 = *(_QWORD *)&v8->Data1 - *(_QWORD *)a1;
-      if ( *(_QWORD *)&v8->Data1 == *(_QWORD *)a1 )
+      a1 = (IMAGE_DOS_HEADER *)*(v10 - 1);
+      v12 = *(_QWORD *)&v8->Data1 - *(_QWORD *)&a1->e_magic;
+      if ( *(_QWORD *)&v8->Data1 == *(_QWORD *)&a1->e_magic )
       {
-        v12 = *(_QWORD *)v8->Data4 - *((_QWORD *)a1 + 1);
+        v12 = *(_QWORD *)v8->Data4 - *(_QWORD *)&a1->e_cparhdr;
       }
       if ( !v12 && *(_BYTE *)v10 )
       {
@@ -195,7 +197,7 @@ __int64 __fastcall CUserAssist::FireEvent(
       }
       *v23 = 0;
 LABEL_33:
-      v26 = WaitForSingleObject(*((HANDLE *)v6 + 3), 0);
+      v26 = WaitForSingleObject(*(HANDLE *)&v6->e_lfarlc, 0);
       if ( !v26 || v26 == 128 )
       {
         if ( v50 != 1 )
@@ -218,12 +220,12 @@ LABEL_33:
                 v32 = a2;
                 CUserAssist::_MayAdvanceOtherLogSession(v37, a2);
 LABEL_52:
-                v33 = (_DWORD *)*((_QWORD *)v6 + 4);
+                v33 = *(_DWORD **)&v6->e_res[2];
                 if ( v33 )
                 {
                   for ( i = *v33 - 1; i >= 0; --i )
                   {
-                    ItemPtr = DSA_GetItemPtr(*((HDSA *)v6 + 4), i);
+                    ItemPtr = DSA_GetItemPtr(*(HDSA *)&v6->e_res[2], i);
                     if ( ItemPtr && *ItemPtr )
                     {
                       ((void (__fastcall *)(_QWORD, struct _GUID *, LPCWSTR, _QWORD))*ItemPtr)(
@@ -234,7 +236,7 @@ LABEL_52:
                     }
                   }
                 }
-                ReleaseMutex(*((HANDLE *)v6 + 3));
+                ReleaseMutex(*(HANDLE *)&v6->e_lfarlc);
                 goto LABEL_59;
               }
               break;

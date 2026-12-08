@@ -12,9 +12,9 @@ void __fastcall FxDpc::FxDpcThunk(
         void *SystemArgument1,
         void *SystemArgument2)
 {
-  __int64 v5; // rdx
+  _FX_DRIVER_GLOBALS *v5; // rdx
   void (__fastcall **v6)(unsigned __int64); // rdi
-  void (__fastcall *v7)(unsigned __int64, __int64, __int64, __int64, char); // rax
+  void (__fastcall *DpcNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   _QWORD *v8; // rsi
   __int64 v9; // rcx
   _WORD *v10; // rbp
@@ -22,18 +22,19 @@ void __fastcall FxDpc::FxDpcThunk(
   __int64 v12; // rdx
   char v13; // [rsp+58h] [rbp+10h] BYREF
 
-  v5 = *(_QWORD *)(DeferredContext + 16);
-  if ( *(_BYTE *)(v5 + 348) )
+  v5 = *(_FX_DRIVER_GLOBALS **)(DeferredContext + 16);
+  if ( v5->FxTrackDriverForMiniDumpLog )
   {
-    *(_QWORD *)((unsigned int)(unk_1400C8040 * HIDWORD(KeGetPcr()[1].LockArray)) + unk_1400C8030) = v5;
+    *(_FX_DRIVER_GLOBALS *volatile *)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = v5;
   }
   v6 = (void (__fastcall **)(unsigned __int64))(DeferredContext + 208);
   if ( *(_QWORD *)(DeferredContext + 208) )
   {
-    v7 = *(void (__fastcall **)(unsigned __int64, __int64, __int64, __int64, char))(unk_1400C8068 + 8LL);
-    if ( v7 )
+    DpcNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->DpcNotifyRoutine;
+    if ( DpcNotifyRoutine )
     {
-      v7(DeferredContext + 208, 8LL, 2164260864LL, 3938LL, 2);
+      DpcNotifyRoutine((void *)(DeferredContext + 208), 8u, 2164260864u, 3938u, 2u);
     }
     v8 = (_QWORD *)(DeferredContext + 192);
     v9 = *(_QWORD *)(DeferredContext + 192);
@@ -61,7 +62,11 @@ void __fastcall FxDpc::FxDpcThunk(
       {
         v11 = 0LL;
       }
-      ((void (__fastcall *)(unsigned __int64, __int64, void *, void *))*v6)(v11, v5, SystemArgument1, SystemArgument2);
+      ((void (__fastcall *)(unsigned __int64, _FX_DRIVER_GLOBALS *, void *, void *))*v6)(
+        v11,
+        v5,
+        SystemArgument1,
+        SystemArgument2);
     }
   }
 }

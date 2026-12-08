@@ -74,7 +74,7 @@ __int64 MiResolveTransitionFault(__int64 a1, unsigned __int64 a2, __int64 a3, __
   struct _KPRCB *CurrentPrcb; // r8
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v43; // eax
-  _SLIST_ENTRY *v44; // rdi
+  PSLIST_ENTRY v44; // rdi
   unsigned __int64 v45; // rax
   ULONG_PTR v46; // rbx
   unsigned __int64 v47; // rax
@@ -99,8 +99,8 @@ __int64 MiResolveTransitionFault(__int64 a1, unsigned __int64 a2, __int64 a3, __
   __int64 v66; // [rsp+70h] [rbp-48h]
   __int64 v67; // [rsp+78h] [rbp-40h]
   _QWORD *v71; // [rsp+E0h] [rbp+28h] BYREF
-  va_list va; // [rsp+E0h] [rbp+28h]
   va_list va1; // [rsp+E8h] [rbp+30h] BYREF
+  va_list va; // [rsp+E0h] [rbp+28h]
 
   va_start(va1, a4);
   va_start(va, a4);
@@ -574,7 +574,7 @@ LABEL_55:
                 }
                 if ( !(unsigned int)MiAllocateWsle(v67, a2, (_QWORD *)v12, 0, v23, v28, v48) )
                 {
-                  MiLockAndDecrementShareCount(v12, 0);
+                  MiLockAndDecrementShareCount((struct _KTHREAD *)v12, 0);
                   if ( (v28 & 4) != 0 )
                   {
                     --*(_WORD *)(a1 + 66);

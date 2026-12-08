@@ -367,7 +367,7 @@ LABEL_122:
   }
   if ( (_DWORD)v8 == 1 )
   {
-    PowerIrp = RaUnitCheckRemoveStateForDisabled(v8, (__int64)Irp);
+    PowerIrp = RaUnitCheckRemoveStateForDisabled(v8, Irp);
     if ( (PowerIrp & 0x80000000) != 0 )
     {
       goto LABEL_60;
@@ -394,7 +394,7 @@ LABEL_8:
   }
   if ( MinorFunction == 3 )
   {
-    PowerIrp = RaidUnitQueryPowerIrp((__int64)Context, (__int64)Irp);
+    PowerIrp = RaidUnitQueryPowerIrp((__int64)Context, Irp);
     goto LABEL_18;
   }
   v11 = StorEtwLoggingEnabled == 0;

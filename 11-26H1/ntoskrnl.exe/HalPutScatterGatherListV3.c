@@ -12,24 +12,24 @@
  *     MmUnmapLockedPages
  */
 
-void __fastcall HalPutScatterGatherListV3(__int64 a1, __int64 a2, char a3)
+void __fastcall HalPutScatterGatherListV3(__int64 a1, PSCATTER_GATHER_LIST a2, char a3)
 {
-  __int64 v3; // rdi
+  unsigned __int64 Reserved; // rdi
   __int64 v5; // rbp
   __int64 *v6; // rbx
   char v7; // r14
   struct _MDL *v8; // rsi
   struct _MDL *Next; // r15
 
-  v3 = *(_QWORD *)(a2 + 8);
+  Reserved = a2->Reserved;
   v5 = a1;
-  v6 = (__int64 *)(v3 + 24);
-  if ( (*(_DWORD *)v3 & 2) != 0 )
+  v6 = (__int64 *)(Reserved + 24);
+  if ( (*(_DWORD *)Reserved & 2) != 0 )
   {
     v7 = 1;
     if ( *v6 )
     {
-      while ( !HalpDmaStartWcb(a1, (_QWORD *)(v3 + 48), 1) )
+      while ( !HalpDmaStartWcb(a1, (_QWORD *)(Reserved + 48), 1) )
       {
         _mm_pause();
         a1 = v5;
@@ -42,13 +42,15 @@ void __fastcall HalPutScatterGatherListV3(__int64 a1, __int64 a2, char a3)
   }
   HalFlushAdapterBuffersEx(
     v5,
-    *(_QWORD *)(v3 + 8),
+    *(_QWORD *)(Reserved + 8),
     *v6,
-    *(_QWORD *)(v3 + 32) - *(unsigned int *)(*(_QWORD *)(v3 + 8) + 44LL) - *(_QWORD *)(*(_QWORD *)(v3 + 8) + 32LL),
-    *(_DWORD *)(v3 + 40),
+    *(_QWORD *)(Reserved + 32)
+  - *(unsigned int *)(*(_QWORD *)(Reserved + 8) + 44LL)
+  - *(_QWORD *)(*(_QWORD *)(Reserved + 8) + 32LL),
+    *(_DWORD *)(Reserved + 40),
     a3);
-  IoFreeMapRegistersV3(v5, *v6, *(_DWORD *)(v3 + 44));
-  v8 = *(struct _MDL **)(v3 + 16);
+  IoFreeMapRegistersV3(v5, *v6, *(_DWORD *)(Reserved + 44));
+  v8 = *(struct _MDL **)(Reserved + 16);
   if ( v8 )
   {
     do
@@ -67,8 +69,8 @@ void __fastcall HalPutScatterGatherListV3(__int64 a1, __int64 a2, char a3)
   {
     HalpContinueProcessingWaitQueue(v5);
   }
-  if ( (*(_DWORD *)v3 & 1) == 0 )
+  if ( (*(_DWORD *)Reserved & 1) == 0 )
   {
-    ExFreePoolWithTag(*(PVOID *)(v3 + 160), 0);
+    ExFreePoolWithTag(*(PVOID *)(Reserved + 160), 0);
   }
 }

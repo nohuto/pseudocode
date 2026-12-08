@@ -11,17 +11,17 @@
 
 NTSTATUS __fastcall RaUnitProtocolCommandIoctl(__int64 a1, _IRP *a2)
 {
-  __int64 CurrentStackLocation; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   _IRP *v4; // rbx
   signed int ProtocolCommandEffects; // eax
   char v7; // [rsp+38h] [rbp+10h] BYREF
   unsigned __int8 v8; // [rsp+40h] [rbp+18h] BYREF
 
   v7 = 0;
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = a2;
   v8 = 0;
-  if ( *(_DWORD *)(CurrentStackLocation + 16) < 0x10u )
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x10 )
   {
     ProtocolCommandEffects = -1073741820;
 LABEL_11:
@@ -31,10 +31,10 @@ LABEL_11:
   if ( SHIDWORD(a2->AssociatedIrp.MasterIrp->MdlAddress) < 0 )
   {
     ++a2->CurrentLocation;
-    a2->Tail.Overlay.CurrentStackLocation = (_IO_STACK_LOCATION *)(CurrentStackLocation + 72);
+    a2->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
     return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), a2);
   }
-  ProtocolCommandEffects = RaValidateProtocolCommandIoctl(CurrentStackLocation, (__int64)a2);
+  ProtocolCommandEffects = RaValidateProtocolCommandIoctl((__int64)CurrentStackLocation, a2);
   if ( ProtocolCommandEffects < 0 )
   {
     goto LABEL_11;

@@ -29,7 +29,7 @@ __int64 __fastcall MakePointerMessageWorker(
   __int64 v20; // rax
   HWND hwndTarget; // rdx
   __int64 v23; // rcx
-  __int64 v24; // rcx
+  unsigned __int64 v24; // rcx
   __int64 DPITransformationMonitor; // [rsp+20h] [rbp-10h] BYREF
   __int64 ptPixelLocation; // [rsp+60h] [rbp+30h] BYREF
 

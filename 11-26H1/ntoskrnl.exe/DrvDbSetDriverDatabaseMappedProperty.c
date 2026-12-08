@@ -29,7 +29,7 @@ __int64 __fastcall DrvDbSetDriverDatabaseMappedProperty(
         int *SourceString,
         ULONG a7)
 {
-  const WCHAR *v7; // rdi
+  const wchar_t *v7; // rdi
   const UNICODE_STRING *v10; // r13
   int v11; // eax
   int v12; // r8d
@@ -66,7 +66,7 @@ __int64 __fastcall DrvDbSetDriverDatabaseMappedProperty(
   __int64 v43; // rdx
   int DatabaseNode; // eax
   int v45; // eax
-  HANDLE v46; // rdx
+  void *v46; // rdx
   __int64 v47; // rax
   struct _KTHREAD *CurrentThread; // rax
   UNICODE_STRING v49; // xmm0

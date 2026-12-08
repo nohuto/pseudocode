@@ -57,7 +57,7 @@ __int64 __fastcall AccessBaseField(__int64 a1, __int64 a2, unsigned int *a3, __i
   int (__fastcall *v49)(_QWORD, unsigned __int64, __int64 **, _QWORD, unsigned int *); // rax
   unsigned __int64 v50; // rax
   unsigned int *v51; // rcx
-  unsigned __int32 v52; // r8d
+  unsigned int v52; // r8d
   unsigned int j; // ebx
   int v54; // ecx
   unsigned int v55; // eax
@@ -457,7 +457,7 @@ LABEL_36:
                 Pool2[1] = v12;
                 Pool2[2] = i;
                 *((_QWORD *)Pool2 + 2) = WorkItem;
-                IoQueueWorkItem(WorkItem, DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
+                IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
               }
               else
               {
@@ -553,7 +553,7 @@ LABEL_136:
             v90[1] = v12;
             v90[2] = j;
             *((_QWORD *)v90 + 2) = v89;
-            IoQueueWorkItem(v89, DelayedLogInErrorLog, DelayedWorkQueue, v90);
+            IoQueueWorkItem(v89, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, v90);
           }
           else
           {
@@ -636,7 +636,7 @@ LABEL_102:
             v85[1] = v12;
             v85[2] = k;
             *((_QWORD *)v85 + 2) = v84;
-            IoQueueWorkItem(v84, DelayedLogInErrorLog, DelayedWorkQueue, v85);
+            IoQueueWorkItem(v84, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, v85);
           }
           else
           {
@@ -702,7 +702,7 @@ LABEL_108:
           }
           while ( !v79 );
         }
-        v60 = (*(__int64 (__fastcall **)(_QWORD, __int64, unsigned __int64, _QWORD, __int64 *, _QWORD, __int64 (__fastcall *)(), __int64))(v31 + 16))(
+        v60 = (*(__int64 (__fastcall **)(_QWORD, __int64, unsigned __int64, _QWORD, __int64 *, _QWORD, __int64 (__fastcall *)(__int64), __int64))(v31 + 16))(
                 0LL,
                 a2 + 120,
                 v12,

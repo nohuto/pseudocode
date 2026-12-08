@@ -26,7 +26,7 @@ __int64 __fastcall LightDismissElement::GetAccessibleName(LightDismissElement *t
   v10 = 0LL;
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
          (LPVOID *)&v8,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          v3);
   v5 = v4;
   if ( v4 >= 0 )

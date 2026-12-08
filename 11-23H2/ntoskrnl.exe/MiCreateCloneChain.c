@@ -36,7 +36,7 @@ __int64 __fastcall MiCreateCloneChain(struct _KPROCESS *a1, _QWORD *a2)
   v5 = 0LL;
   v6 = 0LL;
   Process = CurrentThread->ApcState.Process;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
   v9 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   v10 = v9;
@@ -85,7 +85,7 @@ __int64 __fastcall MiCreateCloneChain(struct _KPROCESS *a1, _QWORD *a2)
       }
     }
   }
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], v10);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], v10);
   if ( v4 < 0 || v6 && (v4 = PsChargeProcessNonPagedPoolQuota(a1, v6), v4 < 0) )
   {
     if ( v5 )

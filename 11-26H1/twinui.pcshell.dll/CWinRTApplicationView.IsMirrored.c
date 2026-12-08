@@ -19,11 +19,11 @@ __int64 __fastcall CWinRTApplicationView::IsMirrored(CWinRTApplicationView *this
   unsigned int v7; // ebx
   __int64 v8; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v11; // [rsp+40h] [rbp+8h] BYREF
   HWND hWnd; // [rsp+48h] [rbp+10h] BYREF
 
   *a2 = 0;
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   v3 = *((_QWORD *)this + 26);
   v4 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v3 + 24LL);
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v11);
@@ -32,7 +32,7 @@ __int64 __fastcall CWinRTApplicationView::IsMirrored(CWinRTApplicationView *this
   if ( v6 >= 0 )
   {
     hWnd = 0LL;
-    v6 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v11 + 32LL))(v11, &hWnd);
+    v6 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v11.lpVtbl->QueryInterface + 4))(v11.lpVtbl, &hWnd);
     v7 = v6;
     if ( v6 >= 0 )
     {
@@ -52,6 +52,6 @@ __int64 __fastcall CWinRTApplicationView::IsMirrored(CWinRTApplicationView *this
     (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
     (const char *)(unsigned int)v6);
 LABEL_7:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   return v7;
 }

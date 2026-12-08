@@ -39,12 +39,12 @@ __int64 __fastcall WindowArrangementView::TickPlaceModeIdleAnimation(WindowArran
   void *v16; // rbx
   int v18[2]; // [rsp+30h] [rbp-20h] BYREF
   __int64 (__fastcall ***v19)(void *, GUID *, __int64 *); // [rsp+38h] [rbp-18h] BYREF
-  __int64 v20[2]; // [rsp+40h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
   __int64 v22; // [rsp+90h] [rbp+40h] BYREF
   void *ppvOut; // [rsp+98h] [rbp+48h] BYREF
   volatile int *v24; // [rsp+A0h] [rbp+50h] BYREF
-  volatile int *v25; // [rsp+A8h] [rbp+58h] BYREF
+  WindowArrangementView *v25; // [rsp+A8h] [rbp+58h] BYREF
 
   if ( *((_DWORD *)this + 74) && *((_DWORD *)this + 77) < 3u )
   {
@@ -102,7 +102,7 @@ LABEL_10:
         }
       }
       v22 = 0LL;
-      v25 = (volatile int *)this;
+      v25 = this;
       Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v25, v6);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
       v24 = (volatile int *)this;
@@ -133,7 +133,7 @@ LABEL_10:
           (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
           (const char *)(unsigned int)v13);
 LABEL_28:
-        Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v25);
+        Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v25);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
 LABEL_34:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v18);
@@ -160,7 +160,7 @@ LABEL_34:
       v15 = v22;
       v24 = (volatile int *)ppvOut;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v24);
-      DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v20, (__int64 *)&v24, (__int64)&GUID_NULL, v15);
+      DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v20, (__int64 *)&v24, (__int64)&GUID_NULL, v15);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
       v16 = ppvOut;
       v19 = (__int64 (__fastcall ***)(void *, GUID *, __int64 *))ppvOut;
@@ -182,9 +182,9 @@ LABEL_34:
         (int *)((unsigned __int64)&v24 & -(__int64)(*((_BYTE *)this + 304) != 0)),
         v22);
       DCompThumbnailHelpers::CDCompAnimationsOffBehaviorModifier::~CDCompAnimationsOffBehaviorModifier((DCompThumbnailHelpers::CDCompAnimationsOffBehaviorModifier *)&v19);
-      DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v20);
+      DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v20);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-      Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v25);
+      Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v25);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
     }
     v13 = 0;

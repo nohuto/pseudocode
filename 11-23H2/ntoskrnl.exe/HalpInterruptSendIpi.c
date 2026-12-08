@@ -31,7 +31,7 @@ __int64 __fastcall HalpInterruptSendIpi(_DWORD *a1, unsigned int a2)
   __int64 result; // rax
   unsigned int v9; // ebp
   unsigned int *v10; // r12
-  unsigned __int64 v11; // rbp
+  unsigned __int64 Mask; // rbp
   int v12; // r13d
   unsigned __int8 v13; // r15
   __int64 (__fastcall *v14)(_QWORD, _DWORD *, __int128 *, _QWORD, _DWORD *); // rax
@@ -58,7 +58,7 @@ __int64 __fastcall HalpInterruptSendIpi(_DWORD *a1, unsigned int a2)
   __int64 v35; // [rsp+90h] [rbp-298h]
   __int128 v36; // [rsp+98h] [rbp-290h] BYREF
   __int64 v37; // [rsp+A8h] [rbp-280h]
-  __int128 v38; // [rsp+B0h] [rbp-278h] BYREF
+  _GROUP_AFFINITY v38; // [rsp+B0h] [rbp-278h] BYREF
   _QWORD v39[34]; // [rsp+C0h] [rbp-268h] BYREF
   _QWORD v40[34]; // [rsp+1D0h] [rbp-158h] BYREF
   int v41; // [rsp+320h] [rbp-8h]
@@ -103,7 +103,7 @@ LABEL_47:
       {
         LODWORD(v39[0]) = 2097153;
         memset((char *)v39 + 4, 0, 0x104uLL);
-        KiCopyAffinityEx((__int64)v39, 0x20u, (unsigned __int16 *)&KeActiveProcessors);
+        KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v39, 0x20u, (unsigned __int16 *)KeActiveProcessors);
         goto LABEL_15;
       }
       LODWORD(v36) = 1;
@@ -113,7 +113,7 @@ LABEL_47:
       {
         LODWORD(v39[0]) = 2097153;
         memset((char *)v39 + 4, 0, 0x104uLL);
-        KiCopyAffinityEx((__int64)v39, 0x20u, (unsigned __int16 *)&KeActiveProcessors);
+        KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v39, 0x20u, (unsigned __int16 *)KeActiveProcessors);
         KeRemoveProcessorAffinityEx((unsigned __int16 *)v39, KeGetPcr()->Prcb.Number);
         goto LABEL_15;
       }
@@ -152,23 +152,23 @@ LABEL_15:
         {
           do
           {
-            if ( (unsigned int)KeAndGroupAffinityEx(v5, (__int64)(v10 + 2), (char *)&v38) )
+            if ( (unsigned int)KeAndGroupAffinityEx(v5, (_GROUP_AFFINITY *)(v10 + 2), &v38) )
             {
-              v11 = v38;
+              Mask = v38.Mask;
               v12 = 0;
               LODWORD(v28) = 6;
               v13 = 0;
               *((_QWORD *)&v28 + 1) = *v10;
-              ProcNumber.Group = WORD4(v38);
-              for ( ProcNumber.Number = 0; v11; ProcNumber.Number = v13 )
+              ProcNumber.Group = v38.Group;
+              for ( ProcNumber.Number = 0; Mask; ProcNumber.Number = v13 )
               {
-                if ( (v11 & 1) != 0 )
+                if ( (Mask & 1) != 0 )
                 {
                   v12 |= *(_DWORD *)(HalpInterruptTargets + 24LL * KeGetProcessorIndexFromNumber(&ProcNumber) + 12);
                   HIDWORD(v28) = v12;
                 }
                 ++v13;
-                v11 >>= 1;
+                Mask >>= 1;
               }
               v30[0] = -1;
               v30[1] = 1;

@@ -38,7 +38,7 @@ void __stdcall IoReuseIrp(PIRP Irp, NTSTATUS Iostatus)
   v5 = 0LL;
   if ( (MmVerifierData & 0x10) != 0 )
   {
-    VfIoInitializeIrp((unsigned __int64)Irp, retaddr, 1);
+    VfIoInitializeIrp(Irp, retaddr, 1);
     IovpLogStackTrace((__int64)Irp);
   }
   StackCount = Irp->StackCount;

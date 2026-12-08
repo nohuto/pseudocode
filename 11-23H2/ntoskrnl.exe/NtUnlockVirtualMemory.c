@@ -38,7 +38,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
   unsigned __int64 v12; // r15
   unsigned __int64 v13; // rsi
   bool v14; // zf
-  PVOID v15; // r14
+  char *v15; // r14
   _QWORD *v16; // rbx
   __int64 v17; // rax
   unsigned __int64 v18; // r10
@@ -52,7 +52,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
   unsigned __int64 v26; // rsi
   __int64 k; // r12
   unsigned __int64 v28; // r13
-  __int64 v29; // r15
+  _KPROCESS *v29; // r15
   void *v30; // rax
   unsigned __int64 v31; // rbx
   __int64 v32; // r15
@@ -74,7 +74,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
   _QWORD **v48; // rax
   _QWORD *j; // rcx
   unsigned __int8 v50; // [rsp+40h] [rbp-1A8h]
-  __int64 v51; // [rsp+48h] [rbp-1A0h]
+  _KPROCESS *v51; // [rsp+48h] [rbp-1A0h]
   unsigned __int64 v52; // [rsp+50h] [rbp-198h]
   unsigned __int64 v53; // [rsp+50h] [rbp-198h]
   NTSTATUS v54; // [rsp+58h] [rbp-190h]
@@ -129,7 +129,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
   v63 = v59 & 0xFFFFFFFFFFFFF000uLL;
   v13 = v59 & 0xFFFFFFFFFFFFF000uLL;
   v14 = (char *)ProcessHandle + 1 == 0LL;
-  v15 = Object;
+  v15 = (char *)Object;
   if ( !v14 )
   {
     KiStackAttachProcess((_KPROCESS *)Object, 0, (__int64)v66);
@@ -150,8 +150,8 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
     goto LABEL_64;
   }
   v52 = 0LL;
-  v51 = (__int64)v15 + 1664;
-  v50 = MiLockWorkingSetShared((__int64)v15 + 1664);
+  v51 = (_KPROCESS *)(v15 + 1664);
+  v50 = MiLockWorkingSetShared((_KPROCESS *)(v15 + 1664));
   if ( v13 > v12 )
   {
     goto LABEL_17;
@@ -163,7 +163,7 @@ NTSTATUS NtUnlockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T
   {
     if ( (((unsigned __int8)(v13 >> 12) + 1) & 0xF) == 0 )
     {
-      if ( !MiWorkingSetIsContended(v51) )
+      if ( !MiWorkingSetIsContended((__int64)v51) )
       {
         if ( (!v20 || !(unsigned int)MiPageTableLockIsContended(v34, v20)) && !KeShouldYieldProcessor() )
         {
@@ -172,7 +172,7 @@ LABEL_54:
           v18 = 0xFFFFF68000000000uLL;
           goto LABEL_8;
         }
-        v34 = v51;
+        v34 = (__int64)v51;
       }
       if ( HIDWORD(v70) )
       {
@@ -180,11 +180,11 @@ LABEL_54:
       }
       if ( v20 )
       {
-        MiUnlockPageTableInternal(v51, v20);
+        MiUnlockPageTableInternal((__int64)v51, v20);
         v20 = 0LL;
         v52 = 0LL;
       }
-      MiUnlockWorkingSetShared(v51, v50);
+      MiUnlockWorkingSetShared((__int64)v51, v50);
       MiLockWorkingSetShared(v51);
       goto LABEL_54;
     }
@@ -253,11 +253,11 @@ LABEL_8:
     {
       if ( HIDWORD(v70) )
       {
-        MiFreeWsleList(v51, (__int64)&v67, 0);
+        MiFreeWsleList((__int64)v51, (__int64)&v67, 0);
       }
-      MiUnlockPageTableInternal(v51, v20);
+      MiUnlockPageTableInternal((__int64)v51, v20);
     }
-    valid = MiLockLowestValidPageTable(v51, v21, (unsigned __int64 *)&v60);
+    valid = MiLockLowestValidPageTable((__int64)v51, v21, (unsigned __int64 *)&v60);
     v20 = valid;
     v52 = valid;
     if ( valid == v22 )
@@ -297,7 +297,7 @@ LABEL_11:
         {
           if ( (*(_QWORD *)(v31 + 40) & 0x10000000000LL) == 0 && v32 >= 0 && v32 )
           {
-            MiDemoteCombinedPte(v51, v21, v32 | 0x8000000000000000uLL);
+            MiDemoteCombinedPte((__int64)v51, v21, v32 | 0x8000000000000000uLL);
           }
           v33 = *(_QWORD *)v21;
           if ( MiPteInShadowRange(v21)
@@ -327,7 +327,7 @@ LABEL_11:
             MiInsertTbFlushEntry((__int64)&v67, v13, 1LL, 0);
             if ( HIDWORD(v70) == (_DWORD)v70 )
             {
-              MiFreeWsleList(v51, (__int64)&v67, 0);
+              MiFreeWsleList((__int64)v51, (__int64)&v67, 0);
             }
             v54 = STATUS_NOT_LOCKED;
           }
@@ -343,7 +343,7 @@ LABEL_11:
     }
     else
     {
-      MiUnlockPageTableInternal(v51, valid);
+      MiUnlockPageTableInternal((__int64)v51, valid);
       v20 = 0LL;
       v52 = 0LL;
       v18 = 0xFFFFF68000000000uLL;
@@ -355,23 +355,23 @@ LABEL_11:
     v19 = 0xFFFFF6FB40000000uLL;
   }
   while ( v13 <= v12 );
-  v15 = Object;
+  v15 = (char *)Object;
   v11 = v59;
 LABEL_17:
   if ( HIDWORD(v70) )
   {
-    MiFreeWsleList(v51, (__int64)&v67, 0);
+    MiFreeWsleList((__int64)v51, (__int64)&v67, 0);
   }
   v24 = v52;
   if ( v52 )
   {
-    MiUnlockPageTableInternal(v51, v52);
+    MiUnlockPageTableInternal((__int64)v51, v52);
     v24 = 0LL;
     v52 = 0LL;
   }
   if ( v54 == STATUS_NOT_LOCKED )
   {
-    MiUnlockWorkingSetShared(v51, v50);
+    MiUnlockWorkingSetShared((__int64)v51, v50);
     v17 = v62;
 LABEL_64:
     MiUnlockVadRange((__int64)v15, v11, v17, 0);
@@ -403,21 +403,24 @@ LABEL_29:
       {
         if ( v28 )
         {
-          MiUnlockPageTableInternal(v51, v28);
+          MiUnlockPageTableInternal((__int64)v51, v28);
         }
         v29 = v51;
-        v28 = MiLockLowestValidPageTable(v51, ((v25 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, (unsigned __int64 *)&v60);
+        v28 = MiLockLowestValidPageTable(
+                (__int64)v51,
+                ((v25 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
+                (unsigned __int64 *)&v60);
       }
-      MiUnlockVa(v29, v25);
+      MiUnlockVa((__int64)v29, v25);
       v25 += 4096LL;
       if ( (v25 & 0xF000) == 0
-        && (MiWorkingSetIsContended(v29)
-         || (unsigned int)MiPageTableLockIsContended(v29, v28)
+        && (MiWorkingSetIsContended((__int64)v29)
+         || (unsigned int)MiPageTableLockIsContended((__int64)v29, v28)
          || KeShouldYieldProcessor()) )
       {
-        MiUnlockPageTableInternal(v29, v28);
+        MiUnlockPageTableInternal((__int64)v29, v28);
         v28 = 0LL;
-        MiUnlockWorkingSetShared(v29, v50);
+        MiUnlockWorkingSetShared((__int64)v29, v50);
         MiLockWorkingSetShared(v29);
       }
       v12 = v56;
@@ -465,15 +468,15 @@ LABEL_29:
 LABEL_35:
   v53 = v28;
   LOBYTE(v10) = v55;
-  v15 = Object;
+  v15 = (char *)Object;
   v11 = v59;
   v24 = v53;
 LABEL_36:
   if ( v24 )
   {
-    MiUnlockPageTableInternal(v51, v24);
+    MiUnlockPageTableInternal((__int64)v51, v24);
   }
-  MiUnlockWorkingSetShared(v51, v50);
+  MiUnlockWorkingSetShared((__int64)v51, v50);
   MiUnlockVadRange((__int64)v15, v11, v62, 0);
   if ( (v10 & 2) != 0 )
   {

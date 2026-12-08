@@ -15,6 +15,6 @@ wil::PropertyStoreHelper *__fastcall wil::PropertyStoreHelper::PropertyStoreHelp
         struct IPropertyStore *a2)
 {
   *(_QWORD *)this = 0LL;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)this);
   return this;
 }

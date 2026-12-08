@@ -23,7 +23,7 @@ char __fastcall PiPnpRtlServiceFilterCallback(_QWORD *a1, unsigned __int16 *a2, 
   unsigned int v10; // r14d
   __int64 *i; // rsi
   unsigned int v12; // r8d
-  unsigned __int16 *v13; // rdx
+  wchar_t *v13; // rdx
   int ObjectProperty; // eax
   unsigned int v16; // eax
   unsigned int v17; // eax

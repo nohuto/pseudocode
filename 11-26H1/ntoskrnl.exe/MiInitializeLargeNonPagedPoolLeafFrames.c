@@ -13,12 +13,12 @@ __int64 __fastcall MiInitializeLargeNonPagedPoolLeafFrames(unsigned __int64 a1, 
   __int64 v4; // rbx
   __int64 v5; // rsi
   __int64 result; // rax
-  unsigned int v7; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = 48 * a2;
   v4 = 48 * a2 - 0x220000000000LL;
   v5 = (*(_QWORD *)((((((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) >> 12) & 0xFFFFFFFFFFLL;
-  v7 = 0;
+  v7.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
   {
     do

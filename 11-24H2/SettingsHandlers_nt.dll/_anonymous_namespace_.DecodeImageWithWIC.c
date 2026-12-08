@@ -282,7 +282,7 @@ LPSTREAM *__fastcall anonymous_namespace_::DecodeImageWithWIC(LPSTREAM *ppstm, _
       (const char *)(unsigned int)v32,
       3);
   }
-  v33 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64))(*v49 + 24))(v49, *ppstm, 2LL);
+  v33 = (*(__int64 (__fastcall **)(__int64 *, LPSTREAM, __int64))(*v49 + 24))(v49, *ppstm, 2LL);
   if ( v33 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -366,7 +366,7 @@ LPSTREAM *__fastcall anonymous_namespace_::DecodeImageWithWIC(LPSTREAM *ppstm, _
       (const char *)(unsigned int)v41,
       3);
   }
-  v42 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))(*ppstm)->lpVtbl->Seek)(*ppstm, 0LL, 0LL, 0LL);
+  v42 = ((__int64 (__fastcall *)(LPSTREAM, _QWORD, _QWORD, _QWORD))(*ppstm)->lpVtbl->Seek)(*ppstm, 0LL, 0LL, 0LL);
   if ( v42 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(

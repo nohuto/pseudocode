@@ -19,8 +19,8 @@ void __fastcall CACLIShellFolder::~CACLIShellFolder(CACLIShellFolder *this)
   *((_QWORD *)this + 4) = &CACLIShellFolder::`vftable'{for `IPersistFolder'};
   *((_QWORD *)this + 5) = &CACLIShellFolder::`vftable'{for `IPersistIDList'};
   *((_QWORD *)this + 6) = &CACLIShellFolder::`vftable'{for `ISetCancelObject'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 9);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 9);
   Pidl_Set((volatile __int64 *)this + 10, 0LL);
   Pidl_Set((volatile __int64 *)this + 11, 0LL);
   v2 = (CShellUrl *)*((_QWORD *)this + 78);
@@ -28,5 +28,5 @@ void __fastcall CACLIShellFolder::~CACLIShellFolder(CACLIShellFolder *this)
   {
     CShellUrl::Release(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 81);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 81);
 }

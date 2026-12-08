@@ -11,12 +11,12 @@
 
 volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_7f2ecfb9a57b06503ba87c21043a2e3a_>,_lambda_7f2ecfb9a57b06503ba87c21043a2e3a_>(
         volatile signed __int32 **a1,
-        volatile signed __int32 *a2)
+        GUID *a2)
 {
   _QWORD *v4; // rax
   volatile signed __int32 *v5; // rbx
-  _QWORD *v6; // r8
-  volatile signed __int32 *v7; // rdi
+  unsigned __int8 *Data4; // r8
+  GUID *v7; // rdi
   void *v9; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
@@ -27,24 +27,24 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make<Windows::Inte
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
     *((_QWORD *)v5 + 2) = 0LL;
-    if ( v5 + 4 != a2 )
+    if ( v5 + 4 != (volatile signed __int32 *)a2 )
     {
-      *((_QWORD *)v5 + 2) = *(_QWORD *)a2;
-      *(_QWORD *)a2 = 0LL;
+      *((_QWORD *)v5 + 2) = *(_QWORD *)&a2->Data1;
+      *(_QWORD *)&a2->Data1 = 0LL;
     }
     *((_QWORD *)v5 + 3) = 0LL;
-    v6 = a2 + 2;
-    if ( v5 + 6 != a2 + 2 )
+    Data4 = a2->Data4;
+    if ( v5 + 6 != (volatile signed __int32 *)a2->Data4 )
     {
-      *((_QWORD *)v5 + 3) = *v6;
-      *v6 = 0LL;
+      *((_QWORD *)v5 + 3) = *(_QWORD *)Data4;
+      *(_QWORD *)Data4 = 0LL;
     }
-    v7 = a2 + 4;
+    v7 = a2 + 1;
     *((_QWORD *)v5 + 4) = 0LL;
-    if ( v5 + 8 != v7 )
+    if ( v5 + 8 != (volatile signed __int32 *)v7 )
     {
-      *((_QWORD *)v5 + 4) = *(_QWORD *)v7;
-      *(_QWORD *)v7 = 0LL;
+      *((_QWORD *)v5 + 4) = *(_QWORD *)&v7->Data1;
+      *(_QWORD *)&v7->Data1 = 0LL;
     }
     *(_QWORD *)v5 = &Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_7f2ecfb9a57b06503ba87c21043a2e3a_>::`vftable';
     if ( *a1 )

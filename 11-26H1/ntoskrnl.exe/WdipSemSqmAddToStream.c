@@ -10,12 +10,12 @@
 
 NTSTATUS __fastcall WdipSemSqmAddToStream(_DWORD *a1, unsigned int a2, __int64 a3)
 {
-  int v5; // r11d
+  unsigned int v5; // r11d
   __int64 v6; // r8
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rax
-  ULONGLONG v10; // rcx
+  __int64 v10; // rcx
   int v12; // [rsp+30h] [rbp-D0h] BYREF
   unsigned int v13; // [rsp+38h] [rbp-C8h] BYREF
   int v14; // [rsp+40h] [rbp-C0h] BYREF

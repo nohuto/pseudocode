@@ -20,7 +20,7 @@
 __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, __int64 a3, const void *a4, int a5)
 {
   __int64 v5; // rax
-  void *v8; // r15
+  PVOID *v8; // r15
   _QWORD *v9; // rsi
   int v10; // edx
   unsigned int v11; // eax
@@ -31,30 +31,30 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
   int v16; // r8d
   bool v17; // r13
   unsigned int v18; // edi
-  const void *v19; // rdx
+  PVOID *v19; // rdx
   __int64 result; // rax
   __int64 v21; // r15
   unsigned int v22; // r13d
   int v23; // ecx
-  __int128 *v24; // r8
+  PVOID *v24; // r8
   __int128 *Hop; // r8
   ADDRESS_FAMILY v26; // di
   UCHAR v27; // al
   __int64 v28; // rcx
   __int64 v29; // r8
   char v30; // r9
-  __int64 v31; // rdi
+  PVOID *v31; // rdi
   __int128 *v32; // rax
   __int64 v33; // r9
   __int64 v34; // [rsp+38h] [rbp-250h]
   int v35; // [rsp+70h] [rbp-218h]
-  __int128 *v36; // [rsp+78h] [rbp-210h] BYREF
+  PVOID *v36; // [rsp+78h] [rbp-210h] BYREF
   int v37; // [rsp+80h] [rbp-208h] BYREF
   int v38; // [rsp+84h] [rbp-204h]
   int v39; // [rsp+88h] [rbp-200h]
   int NextHopAtDpc; // [rsp+8Ch] [rbp-1FCh]
   int v41; // [rsp+90h] [rbp-1F8h]
-  __int128 *v42; // [rsp+98h] [rbp-1F0h]
+  PVOID *v42; // [rsp+98h] [rbp-1F0h]
   __int128 v43; // [rsp+A0h] [rbp-1E8h] BYREF
   sockaddr v44[8]; // [rsp+B0h] [rbp-1D8h] BYREF
   sockaddr v45[8]; // [rsp+130h] [rbp-158h] BYREF
@@ -62,8 +62,8 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
 
   v5 = *a2;
   v37 = 0;
-  v36 = (__int128 *)a3;
-  v8 = (void *)a3;
+  v36 = (PVOID *)a3;
+  v8 = (PVOID *)a3;
   v9 = a2;
   v10 = (*(__int64 (__fastcall **)(const void *))(*(_QWORD *)(v5 + 40) + 168LL))(a4);
   v11 = v10 & 0xF;
@@ -106,7 +106,7 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
     {
       if ( (unk_140236825 & 0x20) != 0 )
       {
-        v32 = v36;
+        v32 = (__int128 *)v36;
         v33 = (__int64)v9;
         if ( !v35 )
         {
@@ -126,7 +126,7 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
   }
   if ( (v9[49] & 0x50) != 0 && (unsigned int)(a5 - 3) > 1 )
   {
-    LODWORD(v9) = 0;
+    v9 = 0LL;
     v39 = 1;
   }
   else
@@ -145,15 +145,15 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
   }
   NextHopAtDpc = IppFindNextHopAtDpc(
                    a1,
-                   (_DWORD)a4,
-                   (_DWORD)v8,
-                   (_DWORD)v9,
+                   (IN6_ADDR *)a4,
+                   (__int64)v8,
+                   (volatile signed __int32 *)v9,
                    v15,
                    v22,
                    0,
                    0LL,
-                   (__int64)&v36,
-                   (__int64)&v37,
+                   &v36,
+                   (char *)&v37,
                    0LL);
   if ( (unk_140236825 & 0x20) != 0 )
   {
@@ -170,10 +170,10 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
     v38 = v23;
     v43 = 0LL;
     INETADDR_SETSOCKADDR(v23, a, a4, scopeid_unspecified, 0);
-    v24 = &v43;
+    v24 = (PVOID *)&v43;
     if ( v8 )
     {
-      v24 = (__int128 *)v8;
+      v24 = v8;
     }
     INETADDR_SETSOCKADDR(v38, v45, v24, scopeid_unspecified, 0);
     if ( v42 )
@@ -206,7 +206,7 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
         NextHopAtDpc);
     }
   }
-  v31 = (__int64)v36;
+  v31 = v36;
   if ( !v36 )
   {
     return 0LL;
@@ -215,5 +215,5 @@ __int64 __fastcall IppFindNextHopInFwdCacheOrRouteTable(__int64 a1, _QWORD *a2, 
   {
     IppCreateForwardPath(a1, v8, a4, v15, v22, 0, v35, (__int64)v36);
   }
-  return v31;
+  return (__int64)v31;
 }

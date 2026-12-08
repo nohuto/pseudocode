@@ -58,12 +58,12 @@ void EtwTiLogProtectExecVm(_KPROCESS *BugCheckParameter1, char a2, __int64 a3, _
   __int64 v40; // [rsp+348h] [rbp+240h] BYREF
   __int64 v41; // [rsp+350h] [rbp+248h] BYREF
   PVOID BaseAddress; // [rsp+358h] [rbp+250h] BYREF
-  va_list BaseAddressa; // [rsp+358h] [rbp+250h]
-  __int64 v44; // [rsp+360h] [rbp+258h] BYREF
-  va_list va1; // [rsp+360h] [rbp+258h]
-  __int64 v46; // [rsp+368h] [rbp+260h] BYREF
-  va_list va2; // [rsp+368h] [rbp+260h]
+  __int64 v43; // [rsp+360h] [rbp+258h] BYREF
+  __int64 v44; // [rsp+368h] [rbp+260h] BYREF
   va_list va3; // [rsp+370h] [rbp+268h] BYREF
+  va_list BaseAddressa; // [rsp+358h] [rbp+250h]
+  va_list va1; // [rsp+360h] [rbp+258h]
+  va_list va2; // [rsp+368h] [rbp+260h]
 
   va_start(va3, a4);
   va_start(va2, a4);
@@ -71,9 +71,9 @@ void EtwTiLogProtectExecVm(_KPROCESS *BugCheckParameter1, char a2, __int64 a3, _
   va_start(BaseAddressa, a4);
   BaseAddress = va_arg(va1, PVOID);
   va_copy(va2, va1);
-  v44 = va_arg(va2, _QWORD);
+  v43 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v46 = va_arg(va3, _QWORD);
+  v44 = va_arg(va3, _QWORD);
   v41 = a4;
   v40 = a3;
   memset_0(&VirtualMemory, 0, 0x40uLL);

@@ -83,7 +83,7 @@ __int64 __fastcall PiDevCfgProcessDevice(__int64 a1, void *a2, char a3)
   PVOID P[2]; // [rsp+98h] [rbp-68h] BYREF
   __int64 v54; // [rsp+A8h] [rbp-58h] BYREF
   PVOID v55[2]; // [rsp+B0h] [rbp-50h] BYREF
-  unsigned __int16 *v56; // [rsp+C0h] [rbp-40h]
+  __int64 v56; // [rsp+C0h] [rbp-40h]
   __int64 v57[2]; // [rsp+D0h] [rbp-30h] BYREF
   void *v58; // [rsp+E0h] [rbp-20h]
   UNICODE_STRING DestinationString; // [rsp+130h] [rbp+30h] BYREF
@@ -123,7 +123,7 @@ __int64 __fastcall PiDevCfgProcessDevice(__int64 a1, void *a2, char a3)
     goto LABEL_32;
   }
   v8 = (unsigned __int16 *)(a1 + 40);
-  v56 = (unsigned __int16 *)(a1 + 40);
+  v56 = a1 + 40;
   PnpDiagnosticTraceObject(&KMPnPEvt_DeviceConfig_Start, (unsigned __int16 *)(a1 + 40));
   inited = PiDevCfgInitDeviceContext(*(const wchar_t **)(a1 + 48), a2, v57);
   if ( inited >= 0 )
@@ -488,7 +488,7 @@ LABEL_24:
                     }
                     PiDevCfgLogDeviceConfigured(a1, (__int64)v57, v48, v47, inited, v20, (unsigned int *)&v54);
                   }
-                  v8 = v56;
+                  v8 = (unsigned __int16 *)v56;
                   goto LABEL_26;
                 }
                 v31 = *(_DWORD *)(a1 + 404);

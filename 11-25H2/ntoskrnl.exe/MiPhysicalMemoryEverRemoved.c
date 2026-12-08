@@ -20,22 +20,22 @@ __int64 __fastcall MiPhysicalMemoryEverRemoved(unsigned __int64 a1, __int64 a2, 
   bool v12; // zf
   bool i; // zf
   __int64 v14; // rax
-  _QWORD v16[3]; // [rsp+20h] [rbp-18h] BYREF
+  _RTL_BITMAP_EX v16; // [rsp+20h] [rbp-18h] BYREF
 
   v3 = a1 >> 18;
   v4 = (a2 + a1 + 0x3FFFF) >> 18;
   if ( v4 <= 0x8000 || !a3 && (v4 = 0x8000LL, v3 < 0x8000) )
   {
-    v16[0] = 0x8000LL;
+    v16.SizeOfBitMap = 0x8000LL;
     v6 = v4 - v3;
-    v16[1] = &unk_140E2DE70;
+    v16.Buffer = (unsigned __int64 *)&unk_140E2DE70;
     if ( a3 )
     {
-      if ( v3 < v16[0] )
+      if ( v3 < v16.SizeOfBitMap )
       {
         if ( v6 > 1 )
         {
-          if ( v16[0] - v3 >= v6 )
+          if ( v16.SizeOfBitMap - v3 >= v6 )
           {
             v7 = v4 - 1;
             v8 = ((v4 - 1) >> 6) + 566;
@@ -74,7 +74,7 @@ LABEL_18:
     }
     else
     {
-      RtlSetBitsEx((__int64)v16, v3, v6);
+      RtlSetBitsEx(&v16, v3, v6);
     }
   }
   return 1LL;

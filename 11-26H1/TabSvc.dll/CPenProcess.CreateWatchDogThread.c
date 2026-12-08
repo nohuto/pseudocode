@@ -53,14 +53,15 @@ void __fastcall CPenProcess::CreateWatchDogThread(CPenProcess *this)
       *((_QWORD *)this + 139) = EventW;
       if ( EventW )
       {
-        Thread = CreateThread(0LL, 0LL, CPenProcess::StaticWatchDogThreadProc, this, 0, 0LL);
+        Thread = CreateThread(0LL, 0LL, (LPTHREAD_START_ROUTINE)CPenProcess::StaticWatchDogThreadProc, this, 0, 0LL);
         *((_QWORD *)this + 138) = Thread;
         if ( !Thread )
         {
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x26u,
               (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
               "PENSERVICE_CPenProcess::CreateWatchDogThread");

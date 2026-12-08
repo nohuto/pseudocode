@@ -14,7 +14,7 @@ char __fastcall MmIsSessionInCurrentServerSilo(unsigned int a1)
 {
   int SessionId; // eax
   int v3; // edx
-  bool v4; // di
+  char v4; // di
   PESILO CurrentServerSilo; // rbp
   _QWORD *v6; // rcx
   unsigned __int64 OldIrql; // rsi
@@ -59,7 +59,7 @@ char __fastcall MmIsSessionInCurrentServerSilo(unsigned int a1)
   {
     v4 = *(v6 - 15) != (_QWORD)(v6 - 15);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -76,7 +76,7 @@ char __fastcall MmIsSessionInCurrentServerSilo(unsigned int a1)
       SchedulerAssist[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

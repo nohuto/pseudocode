@@ -206,7 +206,7 @@ LABEL_4:
         while ( (unsigned int)v16 < v7[15] );
       }
       HvpSetRangeProtection(BugCheckParameter2, 0LL, *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 40LL), 2);
-      RtlMergeBitMaps(BugCheckParameter2 + 112, &v33.SizeOfBitMap);
+      RtlMergeBitMaps((RTL_BITMAP *)(BugCheckParameter2 + 112), &v33.SizeOfBitMap);
       *(_DWORD *)(BugCheckParameter2 + 128) = RtlNumberOfSetBits((PRTL_BITMAP)(BugCheckParameter2 + 112));
       v20 = HvCheckAndUpdateHiveBackupTimeStamp(BugCheckParameter2);
       v21 = 0LL;
@@ -234,7 +234,7 @@ LABEL_4:
       }
       if ( (v7[22] & 1) != 0 && (*(_DWORD *)(BugCheckParameter2 + 160) & 0x8001) == 0 )
       {
-        RtlMergeBitMaps(BugCheckParameter2 + 112, (unsigned int *)(BugCheckParameter2 + 88));
+        RtlMergeBitMaps((RTL_BITMAP *)(BugCheckParameter2 + 112), (unsigned int *)(BugCheckParameter2 + 88));
         *(_DWORD *)(BugCheckParameter2 + 128) = RtlNumberOfSetBits((PRTL_BITMAP)(BugCheckParameter2 + 112));
         RtlClearAllBits((PRTL_BITMAP)(BugCheckParameter2 + 88));
         *(_DWORD *)(BugCheckParameter2 + 104) = 0;

@@ -44,11 +44,11 @@ __int64 __fastcall ToSetTimeout(int a1, __int64 a2)
   RtlEnterCriticalSection(&stru_1400E5630);
   if ( phNewTimer )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, a1);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, a1);
     }
     dword_1400E3980 = a1;
   }
@@ -61,14 +61,14 @@ __int64 __fastcall ToSetTimeout(int a1, __int64 a2)
       {
         xmmword_1400E58A8 = *(_OWORD *)a2;
         qword_1400E58B8 = *(_QWORD *)(a2 + 16);
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+          && WPP_GLOBAL_Control->Level >= 5u )
         {
           LODWORD(Flags) = HIDWORD(xmmword_1400E58A8);
           LODWORD(Period) = DWORD2(xmmword_1400E58A8);
           LODWORD(DueTime) = GetTickCount();
-          WPP_SF_ddll(*((_QWORD *)WPP_GLOBAL_Control + 2), v7, v8, a1, DueTime, Period, Flags);
+          WPP_SF_ddll(WPP_GLOBAL_Control->Logger, v7, v8, a1, DueTime, Period, Flags);
         }
         v5 = 0;
       }
@@ -77,12 +77,12 @@ __int64 __fastcall ToSetTimeout(int a1, __int64 a2)
         LastError = GetLastError();
         Sleep(0x64u);
         --v5;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           LODWORD(DueTime) = v5;
-          WPP_SF_Ld(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, v6, LastError, DueTime);
+          WPP_SF_Ld(WPP_GLOBAL_Control->Logger, 0xFu, v6, LastError, DueTime);
         }
       }
     }

@@ -60,7 +60,7 @@
 
 __int64 __fastcall DXGCONTEXT::PresentMultiPlaneOverlay3(
         DXGCONTEXT *this,
-        struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *a2,
+        const struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *a2,
         struct COREDEVICEACCESS *a3,
         struct DXGCONTEXT **a4)
 {
@@ -177,7 +177,7 @@ __int64 __fastcall DXGCONTEXT::PresentMultiPlaneOverlay3(
   __int16 v115; // ax
   __int64 v116; // rdi
   _LOOKASIDE_LIST_EX *v117; // rsi
-  _QWORD *v118; // rbx
+  char *v118; // rbx
   __int64 v119; // rax
   int v120; // edx
   unsigned int v121; // eax
@@ -401,7 +401,7 @@ __int64 __fastcall DXGCONTEXT::PresentMultiPlaneOverlay3(
   int v342; // [rsp+1A0h] [rbp+50h] BYREF
   __int64 v343; // [rsp+1A8h] [rbp+58h]
   char v344; // [rsp+1B0h] [rbp+60h]
-  _QWORD *v345; // [rsp+1B8h] [rbp+68h]
+  char *v345; // [rsp+1B8h] [rbp+68h]
   struct DXGTHREAD *v346; // [rsp+1C0h] [rbp+70h] BYREF
   struct DXGTHREAD *v347; // [rsp+1C8h] [rbp+78h] BYREF
   _EX_RUNDOWN_REF *v348; // [rsp+1D0h] [rbp+80h] BYREF
@@ -718,7 +718,7 @@ LABEL_15:
   }
   v340 = 0;
   v22 = *((_QWORD *)v5 + 2);
-  v345 = *(_QWORD **)v364;
+  v345 = *(char **)v364;
   v23 = *(_QWORD *)(*(_QWORD *)(v22 + 1880) + 2920LL);
   v339 = v23 + 608;
   if ( v23 == -608 )
@@ -861,7 +861,7 @@ LABEL_15:
      && (v230 = *(_QWORD *)(v37 + 216),
          v362 = 0LL,
          v363 = 0LL,
-         DxgkGetAdapterMiracastInfo(v230, (__int64)&v362),
+         DxgkGetAdapterMiracastInfo(v230, (struct _D3DKMT_DISPLAYMODELIST *)&v362),
          (BYTE8(v363) & 4) != 0)
      || !*(_BYTE *)(*(_QWORD *)(v36 + 16) + 2756LL)
      || *(_QWORD *)(*((_QWORD *)v5 + 2) + 1880LL) != *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v5 + 2) + 16LL) + 16LL);
@@ -894,7 +894,7 @@ LABEL_15:
   }
   v41 = *v40;
   v42 = v40[1];
-  v43 = a2;
+  v43 = (struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *)a2;
   v296 = 0;
   v304 = v42;
   v322 = 0;
@@ -1614,8 +1614,8 @@ LABEL_137:
                 if ( v345 )
                 {
                   if ( (v101 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v364 + 48LL) + 4LL) & 0x2000) != 0
-                    && (*(_DWORD *)(v345[6] + 4LL) & 0x2000) == 0
-                    || !v101 && (*(_DWORD *)(v345[6] + 4LL) & 0x2000) != 0 )
+                    && (*(_DWORD *)(*((_QWORD *)v345 + 6) + 4LL) & 0x2000) == 0
+                    || !v101 && (*(_DWORD *)(*((_QWORD *)v345 + 6) + 4LL) & 0x2000) != 0 )
                   {
                     v295 = 1;
                   }
@@ -1635,7 +1635,7 @@ LABEL_137:
               {
                 v50 = Lookaside;
 LABEL_147:
-                v43 = a2;
+                v43 = (struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *)a2;
                 v47 = v299;
                 goto LABEL_148;
               }
@@ -1777,7 +1777,7 @@ LABEL_148:
           HDRMetaDataType,
           v106);
       }
-      v43 = a2;
+      v43 = (struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *)a2;
       v6 = 0;
     }
     v48 = v290 + 1;
@@ -1825,7 +1825,7 @@ LABEL_160:
   v116 = *(_QWORD *)(*((_QWORD *)v5 + 2) + 16LL);
   v117 = (_LOOKASIDE_LIST_EX *)(v116 + 1424);
   Lookasidea = (PLOOKASIDE_LIST_EX)(v116 + 1424);
-  v345 = ExAllocateFromLookasideListEx((PLOOKASIDE_LIST_EX)(v116 + 1424));
+  v345 = (char *)ExAllocateFromLookasideListEx((PLOOKASIDE_LIST_EX)(v116 + 1424));
   v118 = v345;
   if ( !v345 )
   {
@@ -1872,7 +1872,7 @@ LABEL_167:
   {
 LABEL_170:
     v125 = 8 * v124;
-    *((_BYTE *)v118 + 356) = 1;
+    v118[356] = 1;
     *((_DWORD *)v118 + 152) = v124;
     v126 = v124 << 6;
     *((_DWORD *)v118 + 151) = v123;
@@ -1883,7 +1883,7 @@ LABEL_170:
   }
   else
   {
-    *((_BYTE *)v118 + 356) = 0;
+    v118[356] = 0;
   }
   v128 = *(_DWORD *)v118 | 0x30020;
   *(_DWORD *)v118 = v128;
@@ -1979,11 +1979,11 @@ LABEL_170:
           if ( v258 == 1 )
           {
             pHDRMetaData = v43->pHDRMetaData;
-            *(_OWORD *)((char *)v118 + 364) = *pHDRMetaData;
-            *(_OWORD *)((char *)v118 + 380) = pHDRMetaData[1];
-            *(_OWORD *)((char *)v118 + 396) = pHDRMetaData[2];
-            *(_OWORD *)((char *)v118 + 412) = pHDRMetaData[3];
-            *(_QWORD *)((char *)v118 + 428) = *((_QWORD *)pHDRMetaData + 8);
+            *(_OWORD *)(v118 + 364) = *pHDRMetaData;
+            *(_OWORD *)(v118 + 380) = pHDRMetaData[1];
+            *(_OWORD *)(v118 + 396) = pHDRMetaData[2];
+            *(_OWORD *)(v118 + 412) = pHDRMetaData[3];
+            *(_QWORD *)(v118 + 428) = *((_QWORD *)pHDRMetaData + 8);
           }
           else
           {
@@ -1998,8 +1998,8 @@ LABEL_186:
         else
         {
           v260 = v43->pHDRMetaData;
-          *(_OWORD *)((char *)v118 + 364) = *(_OWORD *)v260;
-          *(_QWORD *)((char *)v118 + 380) = v260[2];
+          *(_OWORD *)(v118 + 364) = *(_OWORD *)v260;
+          *(_QWORD *)(v118 + 380) = v260[2];
           *((_DWORD *)v118 + 97) = *((_DWORD *)v260 + 6);
         }
       }
@@ -2052,8 +2052,8 @@ LABEL_186:
   if ( v43->pPostComposition )
   {
     *(_DWORD *)v118 = v141 | 0x80000000;
-    *(RECT *)((char *)v118 + 436) = v43->pPostComposition->SrcRect;
-    *(RECT *)((char *)v118 + 452) = v43->pPostComposition->DstRect;
+    *(RECT *)(v118 + 436) = v43->pPostComposition->SrcRect;
+    *(RECT *)(v118 + 452) = v43->pPostComposition->DstRect;
   }
   v143 = *((_QWORD *)v5 + 2);
   v144 = *(_QWORD *)(v143 + 1880);

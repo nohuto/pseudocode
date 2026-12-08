@@ -64,15 +64,11 @@ void __fastcall CUser::NotifyPasswordExpirationIfNecessary(CUser *this)
   v5 = v4;
   if ( v4 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x4Bu,
-        (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
-        v4);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x4Bu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v4);
     }
     v6 = L"LsaLookupUserAccountTypeFailed";
 LABEL_8:
@@ -85,12 +81,12 @@ LABEL_8:
     v5 = PwdResetInfo;
     if ( PwdResetInfo < 0 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x4Cu,
           (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
           PwdResetInfo);
@@ -179,17 +175,12 @@ LABEL_30:
   {
     goto LABEL_70;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     LODWORD(lpData) = dwLowDateTime;
-    WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x4Du,
-      (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
-      v30,
-      lpData);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x4Du, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v30, lpData);
   }
   if ( v30 > dwLowDateTime && v30 != -1 )
   {
@@ -200,15 +191,11 @@ LABEL_70:
       v22 = v23;
       if ( v23 )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x4Fu,
-            (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
-            v23);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x4Fu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v23);
         }
         v11 = L"WlRemindersClearFailed";
       }
@@ -241,15 +228,11 @@ LABEL_64:
     v22 = v21;
     if ( v21 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x4Eu,
-          (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
-          v21);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x4Eu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v21);
       }
       v11 = L"WlRemindersDisplayFailed";
     }

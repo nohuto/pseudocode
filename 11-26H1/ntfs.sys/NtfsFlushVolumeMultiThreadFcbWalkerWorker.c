@@ -122,14 +122,14 @@ LABEL_15:
             }
             if ( v8 )
             {
-              NextFcbTableEntry = NtfsGetNextFcbTableEntry((__int64)v2, (unsigned __int64 *)(v1 + 24));
+              NextFcbTableEntry = NtfsGetNextFcbTableEntry((__int64)v2, (_IO_STATUS_BLOCK *)(v1 + 24));
               v33[i] = NextFcbTableEntry;
               v8 = 0;
               v27 = 0;
             }
             else if ( i )
             {
-              v14 = NtfsGetNextFcbTableEntry((__int64)v2, (unsigned __int64 *)(v1 + 24));
+              v14 = NtfsGetNextFcbTableEntry((__int64)v2, (_IO_STATUS_BLOCK *)(v1 + 24));
               v33[i] = v14;
             }
             else

@@ -50,7 +50,7 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
     if ( v8 || a1->HighestFilter )
     {
       v12 = a1;
-      ReturnPacketHandler = ndisSynchReturnPacketsForTranslation;
+      ReturnPacketHandler = (void (__fastcall *)(void *, _NDIS_PACKET *))ndisSynchReturnPacketsForTranslation;
     }
     else
     {
@@ -79,9 +79,9 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
   else
   {
     v3 = a1->NblTracker;
-    a1->SynchronousReturnPacketHandler = ndisSynchReturnPacketsForTranslation;
+    a1->SynchronousReturnPacketHandler = (void (__fastcall *)(void *, _NDIS_PACKET *))ndisSynchReturnPacketsForTranslation;
     a1->SynchronousReturnPacketContext = a1;
-    a1->NoFilter.CancelSendHandler = ndisMCancelSendNetBufferListsOnMiniport;
+    a1->NoFilter.CancelSendHandler = (void (__fastcall *)(void *, void *))ndisMCancelSendNetBufferListsOnMiniport;
     a1->NoFilter.SendNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int))ndisMSendNBLToMiniport;
     a1->NoFilter.CancelSendContext = a1;
     a1->NoFilter.SendNetBufferListsContext = a1;
@@ -93,7 +93,7 @@ void __fastcall ndisSetMiniportHandlers(struct _NDIS_MINIPORT_BLOCK *a1)
     }
     else if ( (a1->Flags & 0x80u) != 0 )
     {
-      ReturnNetBufferListsHandler = ndisWdfReturnNbl;
+      ReturnNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int))ndisWdfReturnNbl;
     }
     else
     {

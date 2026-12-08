@@ -15,8 +15,8 @@ void __fastcall CPublishedItemEnumerator::~CPublishedItemEnumerator(CPublishedIt
   *((_QWORD *)this + 1) = &CPublishedItemEnumerator::`vftable'{for `IFolderFilter'};
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(*((_QWORD *)this + 6) + 24LL) + 16LL))(*(_QWORD *)(*((_QWORD *)this + 6)
                                                                                                   + 24LL));
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
   v2 = *((_QWORD *)this + 9);
   *((_QWORD *)this + 9) = 0LL;
   if ( v2 )

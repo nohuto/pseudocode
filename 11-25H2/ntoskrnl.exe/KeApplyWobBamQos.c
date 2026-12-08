@@ -15,15 +15,15 @@
  *     KiWobQosResponseRequired
  */
 
-void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall KeApplyWobBamQos(struct _KPRCB *a1, struct _KTHREAD *a2, __int64 a3)
 {
   int v6; // r14d
   struct _KPRCB *CurrentPrcb; // rsi
   unsigned __int64 v8; // rcx
   unsigned int v9; // edx
-  __int64 *v10; // r14
+  _KPRCB **v10; // r14
   __int64 v11; // r15
-  __int64 v12; // rcx
+  _KPRCB *v12; // rcx
   struct _KPRCB *v13; // rcx
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v15; // eax
@@ -33,32 +33,32 @@ void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3)
   __int128 v19; // [rsp+40h] [rbp-10h] BYREF
   unsigned int v20; // [rsp+88h] [rbp+38h] BYREF
   int v21; // [rsp+90h] [rbp+40h] BYREF
-  __int64 *v22; // [rsp+98h] [rbp+48h] BYREF
+  _KPRCB **v22; // [rsp+98h] [rbp+48h] BYREF
 
   v17 = 0LL;
   v21 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a2->ThreadLock, 0LL) )
   {
     do
     {
       KeYieldProcessorEx(&v21);
     }
-    while ( *(_QWORD *)(a2 + 64) );
+    while ( a2->ThreadLock );
   }
   v6 = *(unsigned __int8 *)(a3 + 516);
-  if ( KiWobQosResponseRequired(v6, *(unsigned __int8 *)(a2 + 516)) )
+  if ( KiWobQosResponseRequired(v6, a2->BamQosLevel) )
   {
     v19 = 0LL;
-    CurrentPrcb = (struct _KPRCB *)a1;
+    CurrentPrcb = a1;
     if ( !a1 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
     }
-    KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (unsigned __int64 *)&v17);
-    *(_BYTE *)(a2 + 516) = v6;
+    KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (unsigned __int64 *)&v17);
+    a2->BamQosLevel = v6;
     if ( !CurrentPrcb->NextThread )
     {
-      v9 = *(_DWORD *)(a2 + 120);
+      v9 = *(&a2->MiscFlags + 1);
       v22 = 0LL;
       v20 = 0;
       v18 = CurrentPrcb;
@@ -70,7 +70,7 @@ void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3)
         do
         {
           v12 = *v10;
-          *(_BYTE *)(*(_QWORD *)(*v10 + 56) + 64LL) ^= (*(_BYTE *)(a2 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v10 + 56) + 64LL)) & 7;
+          (*v10)->PriorityState[64].AllFields ^= (a2->BamQosLevel ^ (*v10)->PriorityState[64].AllFields) & 7;
           KiUpdateThreadQosGroupingSummaries(v12);
           ++v10;
           --v11;
@@ -80,9 +80,9 @@ void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3)
     }
     KiReleaseThreadStateLock(v8, (__int64)CurrentPrcb, &v17, 0LL, (volatile signed __int64 **)&v19);
   }
-  *(_QWORD *)(a2 + 64) = 0LL;
+  a2->ThreadLock = 0LL;
   _disable();
-  if ( KiWobQosResponseRequired(*(unsigned __int8 *)(a2 + 516), (unsigned __int8)*(_DWORD *)(a1 + 236)) )
+  if ( KiWobQosResponseRequired(a2->BamQosLevel, (unsigned __int8)a1->PrcbFlags.PrcbFlags) )
   {
     if ( (KiVelocityFlags & 0x20000000) != 0 )
     {
@@ -90,7 +90,7 @@ void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3)
     }
     else
     {
-      KeCheckAndApplyBamQos(a1, a2);
+      KeCheckAndApplyBamQos(a1, (__int64)a2);
     }
   }
   v13 = KeGetCurrentPrcb();

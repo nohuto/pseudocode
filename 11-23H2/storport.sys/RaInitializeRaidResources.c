@@ -14,7 +14,7 @@
 __int64 __fastcall RaInitializeRaidResources(__int64 a1, unsigned int a2, unsigned int a3, _QWORD *a4, char a5, int a6)
 {
   _SLIST_HEADER *v6; // r12
-  int v7; // eax
+  unsigned int v7; // eax
   unsigned __int64 v11; // rdx
   char v12; // si
   unsigned int v13; // ecx

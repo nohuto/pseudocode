@@ -58,7 +58,7 @@ __int64 __fastcall MulBitBlt(
   struct _DISPSURF *v28; // r9
   SURFOBJ *v29; // r14
   struct _RECTL *v30; // rbx
-  struct _RECTL *v31; // rsi
+  XLATEOBJ *v31; // rsi
   int v32; // r8d
   struct _SURFOBJ *v33; // r10
   BOOL (__stdcall *v34)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rcx
@@ -320,7 +320,7 @@ LABEL_24:
           v29 = psoSrc;
           v30 = 0LL;
           v80 = 0LL;
-          v31 = (struct _RECTL *)a5;
+          v31 = a5;
           v81 = a5;
           if ( !psoSrc )
           {
@@ -435,7 +435,7 @@ LABEL_109:
           if ( inited )
           {
             v28 = v116;
-            v31 = v80;
+            v31 = (XLATEOBJ *)v80;
             v81 = (struct _XLATEOBJ *)v80;
 LABEL_26:
             if ( rop4 == 52428 )
@@ -565,7 +565,7 @@ LABEL_26:
               {
                 p_pco = 0LL;
               }
-              pxlo = (XLATEOBJ *)v31;
+              pxlo = v31;
               v51 = v75;
               if ( (char *)v46 == (char *)SpBitBlt )
               {

@@ -6,47 +6,47 @@
  *     <none>
  */
 
-char *__fastcall IppIpsCopyEthernetHeader(__int64 a1, __int64 a2)
+char *__fastcall IppIpsCopyEthernetHeader(const NET_BUFFER_LIST *a1, const NET_BUFFER_LIST *a2)
 {
-  __int64 v4; // rbx
-  __int64 v5; // rcx
+  NET_BUFFER *FirstNetBuffer; // rbx
+  MDL *CurrentMdl; // rcx
   char *result; // rax
-  __int64 v7; // rdi
-  __int64 **v8; // rbx
+  __int64 CurrentMdlOffset; // rdi
+  NET_BUFFER *Alignment; // rbx
   char *v9; // rdi
-  __int64 *v10; // rcx
+  MDL *v10; // rcx
   __int64 v11; // rdx
 
-  NetioRetreatNetBufferList(a2, 14LL, 0LL);
-  v4 = *(_QWORD *)(a2 + 8);
-  v5 = *(_QWORD *)(v4 + 8);
-  if ( (*(_BYTE *)(v5 + 10) & 5) != 0 )
+  NetioRetreatNetBufferList((__int64)a2, 14LL, 0LL);
+  FirstNetBuffer = a2->FirstNetBuffer;
+  CurrentMdl = FirstNetBuffer->CurrentMdl;
+  if ( (CurrentMdl->MdlFlags & 5) != 0 )
   {
-    result = *(char **)(v5 + 24);
+    result = (char *)CurrentMdl->MappedSystemVa;
   }
   else
   {
-    result = (char *)MmMapLockedPagesSpecifyCache((PMDL)v5, 0, MmCached, 0LL, 0, 0x40000000u);
+    result = (char *)MmMapLockedPagesSpecifyCache(CurrentMdl, 0, MmCached, 0LL, 0, 0x40000000u);
   }
-  v7 = *(unsigned int *)(v4 + 16);
-  v8 = *(__int64 ***)(a1 + 8);
-  v9 = &result[v7];
-  while ( v8 )
+  CurrentMdlOffset = FirstNetBuffer->CurrentMdlOffset;
+  Alignment = a1->FirstNetBuffer;
+  v9 = &result[CurrentMdlOffset];
+  while ( Alignment )
   {
-    v10 = v8[1];
-    if ( (*((_BYTE *)v10 + 10) & 5) != 0 )
+    v10 = Alignment->CurrentMdl;
+    if ( (v10->MdlFlags & 5) != 0 )
     {
-      result = (char *)v10[3];
+      result = (char *)v10->MappedSystemVa;
     }
     else
     {
-      result = (char *)MmMapLockedPagesSpecifyCache((PMDL)v10, 0, MmCached, 0LL, 0, 0x40000000u);
+      result = (char *)MmMapLockedPagesSpecifyCache(v10, 0, MmCached, 0LL, 0, 0x40000000u);
     }
-    v11 = *((unsigned int *)v8 + 4);
+    v11 = Alignment->CurrentMdlOffset;
     *(_QWORD *)&result[v11] = *(_QWORD *)v9;
     *(_DWORD *)&result[v11 + 8] = *((_DWORD *)v9 + 2);
     *(_WORD *)&result[v11 + 12] = *((_WORD *)v9 + 6);
-    v8 = (__int64 **)*v8;
+    Alignment = (NET_BUFFER *)Alignment->Link.Alignment;
   }
   return result;
 }

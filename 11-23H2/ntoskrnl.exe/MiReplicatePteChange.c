@@ -29,7 +29,7 @@ void __fastcall MiReplicatePteChange(unsigned __int64 a1, __int64 a2, int a3)
   int v12; // eax
   __int64 *v13; // rsi
   __int64 v14; // rbp
-  _QWORD *v15; // rdi
+  __int64 *v15; // rdi
   BOOL v16; // eax
   int v17; // edx
   unsigned __int64 OldIrql; // rbx
@@ -93,7 +93,7 @@ void __fastcall MiReplicatePteChange(unsigned __int64 a1, __int64 a2, int a3)
   }
   if ( v8 )
   {
-    v15 = (_QWORD *)(KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25] + 744);
+    v15 = (__int64 *)(KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25] + 744);
     v16 = MiPteInShadowRange((unsigned __int64)v15);
     v17 = 0;
     if ( (a2 & 1) == 0 )
@@ -132,7 +132,7 @@ LABEL_25:
   }
   if ( !a3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -149,7 +149,7 @@ LABEL_25:
         SchedulerAssist[5] &= v23;
         if ( v24 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -53,7 +53,7 @@ void __fastcall IppLbIndicatePackets(__int64 a1, __int64 ***a2, __int64 a3)
   {
     for ( i = *a2; i; i = (__int64 **)*i )
     {
-      NetioEtwTraceNblOobInfo(i[1], 1LL, a3);
+      NetioEtwTraceNblOobInfo((PNET_BUFFER_LIST)i[1], 1LL, a3);
     }
   }
   if ( !*(_DWORD *)(a1 + 19656) || (IppLbIndicatePacketsToIpsServiceChain((__int64)a2, (__int64)&Entry), *a2) )

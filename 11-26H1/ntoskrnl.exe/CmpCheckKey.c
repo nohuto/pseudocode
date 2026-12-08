@@ -172,7 +172,7 @@ __int64 __fastcall CmpCheckKey(
   int v144; // r10d
   unsigned int v145; // r9d
   int v146; // eax
-  __int64 v147; // rcx
+  ULONG_PTR v147; // rcx
   ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-81h]
   int BugCheckParameter4a; // [rsp+20h] [rbp-81h]
   int BugCheckParameter4b; // [rsp+20h] [rbp-81h]

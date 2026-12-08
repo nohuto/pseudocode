@@ -66,5 +66,6 @@ LABEL_9:
   {
     KeBugCheckEx(0xC2u, 0x99uLL, BugCheckParameter1, 0LL, 0LL);
   }
-  return ExFreeHeapPool(BugCheckParameter1);
+  ExFreeHeapPool(BugCheckParameter1);
+  return result;
 }

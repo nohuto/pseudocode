@@ -174,7 +174,7 @@ LABEL_42:
       v6);
   }
   v7 = IopQueueDeviceResetEvent(v3, &v37, a3, DeviceNode);
-  PnpTraceRequestDeviceRemovalForReset((__int64)v3, v6, v7);
+  PnpTraceRequestDeviceRemovalForReset(v3, v6, v7);
   if ( !v37 )
   {
     IopLogDeviceResetComplete((__int64)v3->DeviceObjectExtension->DeviceNode, v7);

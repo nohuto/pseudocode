@@ -23,7 +23,7 @@ __int64 __fastcall lambda_d555ae02e1c7470ab08a3ee8bfae7ebd_::operator()(__int64 
   RTL_SRWLOCK *v5; // rdi
   int (__fastcall *v6)(RTL_SRWLOCK *, GUID *, volatile signed __int32 **); // rbx
   __int64 v7; // rdx
-  __int64 v8; // rbx
+  RTL_SRWLOCK *v8; // rbx
   _QWORD v10[3]; // [rsp+20h] [rbp-18h] BYREF
   volatile signed __int32 *v11; // [rsp+70h] [rbp+38h] BYREF
   RTL_SRWLOCK *v12; // [rsp+78h] [rbp+40h] BYREF
@@ -53,12 +53,12 @@ __int64 __fastcall lambda_d555ae02e1c7470ab08a3ee8bfae7ebd_::operator()(__int64 
     ++v3;
   }
   ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
-  v8 = *a1 + 72;
+  v8 = (RTL_SRWLOCK *)(*a1 + 72);
   v13 = *a1;
   v14 = 0LL;
   v11 = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v12, (RTL_SRWLOCK *)(v8 + 8));
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v11, (volatile int *)v8);
+  Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v12, v8 + 1);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v11, v8);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v12);
   if ( v11 )
   {
@@ -67,7 +67,7 @@ __int64 __fastcall lambda_d555ae02e1c7470ab08a3ee8bfae7ebd_::operator()(__int64 
     Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_a48ac9b22b1e533b001c2bec4634345b_,Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>>(
       v10,
       v11,
-      (RTL_SRWLOCK *)v8);
+      v8);
   }
   return Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v11);
 }

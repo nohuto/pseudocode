@@ -64,7 +64,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
   signed __int32 v40; // ett
   int v41; // eax
   unsigned __int64 *v42; // r14
-  unsigned __int64 v43; // r13
+  unsigned __int64 *v43; // r13
   __int64 v44; // r12
   __int64 **Address; // rax
   int v46; // ecx
@@ -115,7 +115,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
   v15 = 0LL;
   _disable();
   AbEntrySummary = v14->AbEntrySummary;
-  if ( v14->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v12, (__int64)v14)) != 0 )
+  if ( v14->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v12, v14)) != 0 )
   {
     _BitScanForward(&v18, AbEntrySummary);
     v48 = v18;
@@ -200,7 +200,7 @@ LABEL_22:
   v50 = 0;
   _disable();
   v35 = v33->AbEntrySummary;
-  if ( v33->AbEntrySummary || (v35 = KiAbTryReclaimOrphanedEntries(0LL, (__int64)v33)) != 0 )
+  if ( v33->AbEntrySummary || (v35 = KiAbTryReclaimOrphanedEntries(0LL, v33)) != 0 )
   {
     _BitScanForward(&v36, v35);
     v50 = v36;
@@ -244,8 +244,8 @@ LABEL_22:
     *(_BYTE *)(v34 + 18) = 1;
   }
   v42 = v56;
-  v43 = (unsigned __int64)&v56[2 * v55];
-  if ( (unsigned __int64)v56 < v43 )
+  v43 = &v56[2 * v55];
+  if ( v56 < v43 )
   {
     v44 = (__int64)v54;
     do
@@ -265,12 +265,12 @@ LABEL_22:
       }
       v42 += 2;
     }
-    while ( (unsigned __int64)v42 < v43 );
+    while ( v42 < v43 );
     v13 = v57;
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v32, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v32);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v32);
   }
   KeAbPostRelease(v32);
   v29 = CurrentThread->SpecialApcDisable++ == -1;
@@ -296,7 +296,7 @@ LABEL_23:
   MiFreeReservationRuns(v53, (unsigned __int64)&v59[2] + 8);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v13);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v13);
   }
   KeAbPostRelease(v13);
   v29 = CurrentThread->SpecialApcDisable++ == -1;

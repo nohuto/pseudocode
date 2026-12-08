@@ -11,6 +11,6 @@
 __int64 __fastcall wil::iterable_range<Windows::Foundation::Collections::IKeyValuePair<HSTRING__ *,Windows::Services::TargetedContent::Internal::TargetedContentIdAliasValue *> *,wil::err_exception_policy>::iterable_iterator::~iterable_iterator(
         __int64 *a1)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 2);
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 2));
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1);
 }

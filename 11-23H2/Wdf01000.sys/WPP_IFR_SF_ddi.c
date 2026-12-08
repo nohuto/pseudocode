@@ -22,9 +22,21 @@ void __fastcall WPP_IFR_SF_ddi(
 
   _a2 = 16;
   _a1a = 64;
-  if ( (word_1C009FD34 & 0x200) != 0 && unk_1C009FD31 >= 2u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x200) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 2u )
   {
-    FxWmiTraceMessage(unk_1C009FD20, 43LL, WPP_wdfpool_cpp_Traceguids, 0xCu, &_a1a, 4LL, &_a2, 4LL, &_a1, 8LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      WPP_wdfpool_cpp_Traceguids,
+      0xCu,
+      &_a1a,
+      4LL,
+      &_a2,
+      4LL,
+      &_a1,
+      8LL,
+      0LL);
   }
   FxIFR(globals, 2u, 0xAu, WPP_wdfpool_cpp_Traceguids, 0xCu, &_a1a, 4LL, &_a2, 4LL, &_a1, 8LL, 0LL);
 }

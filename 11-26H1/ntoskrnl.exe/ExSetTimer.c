@@ -38,5 +38,5 @@ BOOLEAN ExSetTimer(PEX_TIMER Timer, LONGLONG DueTime, LONGLONG Period, PEXT_SET_
   {
     KeBugCheckEx(0xC6u, (ULONG_PTR)Timer, 1uLL, KeGetCurrentThread()->PreviousMode, 0LL);
   }
-  return KeSetTimer2((__int64)Timer, DueTime, Period, (__int64)Parameters);
+  return KeSetTimer2((__int64)Timer, DueTime, Period, Parameters);
 }

@@ -36,14 +36,14 @@ __int64 __fastcall CEndpointCharacteristics::GetConnectorProcessingModeCharacter
   __int64 v19; // r15
   int v20; // ebx
   const struct tWAVEFORMATEX *v21; // rax
-  __int64 v22; // rcx
+  __int64 **v22; // rcx
   __int64 *v23; // rdx
   __int64 v24; // [rsp+30h] [rbp-81h]
   unsigned int v25; // [rsp+70h] [rbp-41h] BYREF
   unsigned int v26; // [rsp+74h] [rbp-3Dh] BYREF
   unsigned int v27; // [rsp+78h] [rbp-39h] BYREF
   int v28; // [rsp+7Ch] [rbp-35h]
-  struct _GUID v29; // [rsp+80h] [rbp-31h] BYREF
+  __int128 v29; // [rsp+80h] [rbp-31h] BYREF
   int v30[2]; // [rsp+90h] [rbp-21h] BYREF
   __int64 v31; // [rsp+98h] [rbp-19h]
   __int128 v32; // [rsp+A0h] [rbp-11h] BYREF
@@ -57,11 +57,11 @@ __int64 __fastcall CEndpointCharacteristics::GetConnectorProcessingModeCharacter
   v36 = a3;
   *(_QWORD *)v30 = 0LL;
   v31 = 0LL;
-  v29 = (struct _GUID)*a2;
+  v29 = *a2;
   ConnectorProcessingModeDataFormatsFromDriver = GetConnectorProcessingModeDataFormatsFromDriver(
-                                                   (__int64 *)g_DeviceEnumerator,
+                                                   g_DeviceEnumerator,
                                                    *(_QWORD *)(a1 + 72),
-                                                   (__int128 *)&v29,
+                                                   &v29,
                                                    a3,
                                                    (__int64)v30);
   v10 = ConnectorProcessingModeDataFormatsFromDriver;
@@ -97,7 +97,7 @@ __int64 __fastcall CEndpointCharacteristics::GetConnectorProcessingModeCharacter
     v13 = 0LL;
   }
   v14 = v13;
-  *(_QWORD *)&v29.Data1 = v13;
+  *(_QWORD *)&v29 = v13;
   if ( !v13 )
   {
     v10 = -2147024882;
@@ -151,7 +151,7 @@ LABEL_3:
     v18 = v31;
     if ( v16 )
     {
-      v22 = (__int64)a7;
+      v22 = a7;
       v23 = a7[1];
       if ( v23 == a7[2] )
       {
@@ -159,13 +159,13 @@ LABEL_3:
           a7,
           v23,
           (__int64 *)&v29);
-        v14 = *(CConnectorProcessingModeCharacteristics **)&v29.Data1;
+        v14 = (CConnectorProcessingModeCharacteristics *)v29;
       }
       else
       {
         v14 = 0LL;
         *v23 = (__int64)v13;
-        *(_QWORD *)(v22 + 8) += 8LL;
+        ++v22[1];
       }
     }
   }

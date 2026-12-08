@@ -12,7 +12,7 @@ void __fastcall CMenuBand::SetTrackMenuPopup(CMenuBand *this, struct IUnknown *a
   char *v2; // rdi
 
   v2 = (char *)this + 320;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 40);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 40);
   if ( a2 )
   {
     ((void (__fastcall *)(struct IUnknown *, GUID *, char *))a2->lpVtbl->QueryInterface)(

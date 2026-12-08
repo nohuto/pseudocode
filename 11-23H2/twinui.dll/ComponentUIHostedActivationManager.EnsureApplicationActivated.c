@@ -45,7 +45,7 @@ __int64 __fastcall ComponentUIHostedActivationManager::EnsureApplicationActivate
   struct IInspectable *v22; // [rsp+48h] [rbp-19h] BYREF
   IUnknown *v23; // [rsp+50h] [rbp-11h] BYREF
   char v24; // [rsp+58h] [rbp-9h]
-  int v25; // [rsp+60h] [rbp-1h] BYREF
+  _FILETIME v25; // [rsp+60h] [rbp-1h] BYREF
   DWORD dwindex; // [rsp+68h] [rbp+7h] BYREF
   _QWORD Context[2]; // [rsp+70h] [rbp+Fh] BYREF
   HSTRING string; // [rsp+80h] [rbp+1Fh] BYREF
@@ -87,7 +87,7 @@ LABEL_31:
       return LastError;
     }
     v20 = 0LL;
-    v25 = 2;
+    v25.dwLowDateTime = 2;
     v23 = (IUnknown *)v22;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v20);
     v9 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

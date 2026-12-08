@@ -8,11 +8,11 @@
 
 __int64 __fastcall CApplicationFrameWrapper::Initialize(LPVOID *this, const unsigned __int16 *a2, unsigned int a3)
 {
-  unsigned __int64 v3; // rdi
+  void *v3; // rdi
   int v5; // esi
   HWND v7; // rcx
 
-  v3 = a3;
+  v3 = (void *)a3;
   v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          this + 18,
          (__int64)a2,
@@ -20,8 +20,8 @@ __int64 __fastcall CApplicationFrameWrapper::Initialize(LPVOID *this, const unsi
   if ( v5 >= 0 )
   {
     v7 = (HWND)this[10];
-    *((_DWORD *)this + 42) = v3;
-    SetPropW(v7, L"LastSetGlomIdForReconstitution", (HANDLE)v3);
+    *((_DWORD *)this + 42) = (_DWORD)v3;
+    SetPropW(v7, L"LastSetGlomIdForReconstitution", v3);
   }
   return (unsigned int)v5;
 }

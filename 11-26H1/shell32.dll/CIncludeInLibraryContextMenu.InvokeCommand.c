@@ -79,7 +79,7 @@ __int64 __fastcall CIncludeInLibraryContextMenu::InvokeCommand(
                                    *((struct IShellItem **)this + 4),
                                    (struct LibraryTelemetry::AddLibraryLocation *)v15);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppvOut);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppvOut);
     wil::ActivityBase<LibraryLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
       (__int64 *)v15,
       LibraryFromLocationAsync);

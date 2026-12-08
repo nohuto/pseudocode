@@ -186,7 +186,9 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
       }
       *((_QWORD *)this + 12) = v64;
       CurrentImmersiveMonitor = TouchGestureHelper::GetCurrentImmersiveMonitor(v42, *(_QWORD *)this, (float *)this + 24);
-      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 1, CurrentImmersiveMonitor);
+      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
+        (RTL_SRWLOCK *)this + 1,
+        CurrentImmersiveMonitor);
       if ( *(_QWORD *)v42 )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v42);
@@ -243,7 +245,7 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
         v29 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
                 (__int64 **)a2,
                 &v50);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v42, v29);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v42, v29);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v50);
         v30 = lambda_e144cef1f387178a308841941c02025f_::_lambda_e144cef1f387178a308841941c02025f_(
                 (__int64)&v57,
@@ -301,8 +303,8 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
         v44 =  winrt::impl::abi<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator,void>::type::`vcall'{72,{flat}};
         winrt::capture<IImmersiveMonitor,winrt::com_ptr<IImmersiveMonitorManager> &,long (IImmersiveMonitorManager::*)(HMONITOR__ *,_GUID const &,_GUID const &,void * *),std::nullptr_t,_GUID const &>(
           &v49,
-          this,
-          &v44,
+          (__int64 *)this,
+          (__int64 (__fastcall **)(__int64, __int64, GUID *, void *, __int64 *))&v44,
           &v64);
         v38 = v49;
         v39 = *(void (__fastcall **)(__int64, volatile signed __int32 *))(*(_QWORD *)v49 + 72LL);

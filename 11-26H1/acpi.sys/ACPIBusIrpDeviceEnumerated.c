@@ -119,7 +119,7 @@ __int64 __fastcall ACPIBusIrpDeviceEnumerated(_DEVICE_OBJECT *BugCheckParameter3
   v22 = *(_QWORD *)(v7 + 8);
   if ( (v22 & 0x40) != 0 )
   {
-    AcpiGetDriverProxyWrappedEndpoint(&v29, (__int64)&ACPIFilterIrpDeviceEnumeratedCompletion);
+    AcpiGetDriverProxyWrappedEndpoint(&v29, (__int64)ACPIFilterIrpDeviceEnumeratedCompletion);
     v8 = ACPIIrpSetPagableCompletionRoutineAndForward(BugCheckParameter3, a2, v29, v23, 1, 0, 0);
     if ( v8 < 0 )
     {

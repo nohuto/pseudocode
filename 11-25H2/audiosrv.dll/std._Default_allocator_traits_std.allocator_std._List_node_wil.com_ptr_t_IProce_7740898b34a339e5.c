@@ -16,6 +16,6 @@ _QWORD *__fastcall std::_Default_allocator_traits<std::allocator<std::_List_node
         __int64 *a3)
 {
   return wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-           a2,
+           (struct _GUID *)a2,
            *a3);
 }

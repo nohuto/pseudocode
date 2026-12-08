@@ -15,7 +15,7 @@
 void RecordLastLogoffEndTime(void)
 {
   unsigned __int32 LastError; // eax
-  CMachine *v1; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v1; // rcx
   unsigned __int16 v2; // dx
   const WCHAR *v3; // r9
   LSTATUS v4; // eax
@@ -29,11 +29,11 @@ void RecordLastLogoffEndTime(void)
 
   hKey = 0LL;
   PerformanceCount.QuadPart = 0LL;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Du, (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Du, (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids);
   }
   LastError = RegOpenKeyExW(
                 HKEY_LOCAL_MACHINE,
@@ -48,13 +48,13 @@ void RecordLastLogoffEndTime(void)
       v4 = RegSetValueExW(hKey, L"LastLogOffEndTimePerfCounter", 0, 0xBu, (const BYTE *)&PerformanceCount, 8u);
       if ( v4 )
       {
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           LODWORD(cbData) = v4;
           WPP_SF_SSD(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x40u,
             (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids,
             (const char *)L"Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
@@ -81,9 +81,9 @@ void RecordLastLogoffEndTime(void)
     }
     LastError = GetLastError();
     v1 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
 LABEL_24:
       if ( hKey )
@@ -96,19 +96,14 @@ LABEL_24:
     v3 = L"LastLogOffEndTimePerfCounter";
 LABEL_10:
     LODWORD(phkResult) = LastError;
-    WPP_SF_SD(
-      *((_QWORD *)v1 + 2),
-      v2,
-      (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids,
-      (const char *)v3,
-      phkResult);
+    WPP_SF_SD(v1->Logger, v2, (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids, (const char *)v3, phkResult);
     goto LABEL_24;
   }
   hKey = 0LL;
   v1 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v2 = 62;
     v3 = L"Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon";

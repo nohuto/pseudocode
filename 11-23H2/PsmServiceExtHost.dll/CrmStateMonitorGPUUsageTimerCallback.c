@@ -18,7 +18,7 @@ void __fastcall CrmStateMonitorGPUUsageTimerCallback(
   NTSTATUS v4; // eax
   __int64 v5; // rdi
   unsigned __int64 v6; // rcx
-  LONGLONG v7; // rax
+  unsigned __int64 v7; // rax
   unsigned __int64 v8; // rax
   _RTL_SRWLOCK *i; // rsi
   int v10; // [rsp+20h] [rbp-B8h] BYREF
@@ -61,7 +61,7 @@ void __fastcall CrmStateMonitorGPUUsageTimerCallback(
   }
   LODWORD(Context[2].Ptr) = 0;
   RtlReleaseSRWLockExclusive(Context + 1);
-  CrmLogStateMonitorStateSet((int *)Context, (__int64)v13);
+  CrmLogStateMonitorStateSet(Context, (__int64)v13);
   Context[12].Ptr = (PVOID)InterruptTime;
   Context[13].Ptr = (PVOID)v5;
 }

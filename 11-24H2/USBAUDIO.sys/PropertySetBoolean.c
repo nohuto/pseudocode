@@ -21,7 +21,7 @@ __int64 __fastcall PropertySetBoolean(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   char v11; // dl
   __int64 v12; // rax
   __int64 v13; // rbp
-  __int64 v14; // r14
+  struct _KSDEVICE *v14; // r14
   __int64 v15; // rsi
   char v16; // dl
   __int64 v18; // [rsp+20h] [rbp-78h]
@@ -58,7 +58,7 @@ __int64 __fastcall PropertySetBoolean(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   {
     v12 = *p_Descriptor;
     v13 = *(unsigned int *)(a2 + 32);
-    v14 = p_Descriptor[2];
+    v14 = (struct _KSDEVICE *)p_Descriptor[2];
     v15 = *(_QWORD *)(v12 + 72) + 168LL * *(unsigned int *)(a2 + 24);
     v23 = *(_QWORD *)(v15 + 128);
     v16 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -76,11 +76,11 @@ __int64 __fastcall PropertySetBoolean(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
         0xDu,
         (GUID *)&WPP_b83ba1dee83736acd1729b525419a2d7_Traceguids);
     }
-    if ( *(_DWORD *)(*(_QWORD *)(v14 + 16) + 536LL) == 1 )
+    if ( *((_DWORD *)v14->Context + 134) == 1 )
     {
       if ( (unsigned int)v13 < *(_DWORD *)(v15 + 92) )
       {
-        v8 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _LIST_ENTRY *, _DWORD, int, unsigned int *))(v15 + 136))(
+        v8 = (*(__int64 (__fastcall **)(struct _KSDEVICE *, __int64, _QWORD, _LIST_ENTRY *, _DWORD, int, unsigned int *))(v15 + 136))(
                v14,
                v15,
                CurrentStackLocation->Parameters.Read.Length,

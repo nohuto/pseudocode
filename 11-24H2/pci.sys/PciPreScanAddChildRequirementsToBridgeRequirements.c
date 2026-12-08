@@ -111,7 +111,7 @@ void __fastcall PciPreScanAddChildRequirementsToBridgeRequirements(
       v28 = v14 + 1;
       v16 = v41[v14];
       memset(&Descriptor, 0, sizeof(Descriptor));
-      if ( (int)PciRequirementFromBar(v16, v15, (__int64)&Descriptor, v27) < 0 )
+      if ( (int)PciRequirementFromBar(v16, v15, &Descriptor, v27) < 0 )
       {
         return;
       }
@@ -202,8 +202,7 @@ LABEL_40:
       {
         v24 = v28;
         memset(&v40, 0, sizeof(v40));
-        if ( (int)PciResourceFromBar(v42[v14], v42[v28], (__int64)&Descriptor, (__int64)&v40) >= 0
-          && ((v40.Type - 3) & 0xFB) == 0 )
+        if ( (int)PciResourceFromBar(v42[v14], v42[v28], &Descriptor, &v40) >= 0 && ((v40.Type - 3) & 0xFB) == 0 )
         {
           v25 = RtlCmDecodeMemIoResource(&v40, &Start);
           if ( Start <= PciBootFrameBuffer && PciBootFrameBuffer <= Start + v25 - 1 )

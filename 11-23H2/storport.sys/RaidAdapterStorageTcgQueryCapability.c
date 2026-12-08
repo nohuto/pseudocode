@@ -20,7 +20,7 @@ __int64 __fastcall RaidAdapterStorageTcgQueryCapability(__int64 a1, _IRP *a2)
   int TcgConfigInformation; // eax
   unsigned int v9; // edi
   const wchar_t *v10; // rcx
-  __int128 v12; // [rsp+B8h] [rbp-60h] BYREF
+  UNICODE_STRING v12; // [rsp+B8h] [rbp-60h] BYREF
   __int128 v13; // [rsp+C8h] [rbp-50h] BYREF
   char v14[32]; // [rsp+D8h] [rbp-40h] BYREF
 
@@ -44,7 +44,7 @@ __int64 __fastcall RaidAdapterStorageTcgQueryCapability(__int64 a1, _IRP *a2)
     {
       MasterIrp = a2->AssociatedIrp.MasterIrp;
       memset_0(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
-      TcgConfigInformation = RaidGetTcgConfigInformation(a1, (__int64)MasterIrp, v14);
+      TcgConfigInformation = RaidGetTcgConfigInformation(a1, MasterIrp, v14);
       v6 = TcgConfigInformation;
       if ( TcgConfigInformation >= 0 )
       {
@@ -54,7 +54,7 @@ __int64 __fastcall RaidAdapterStorageTcgQueryCapability(__int64 a1, _IRP *a2)
       v9 = TcgConfigInformation;
       if ( TcgConfigInformation < 0 )
       {
-        RaidDriverGetName(*(_QWORD *)(a1 + 16), (__int64)&v12);
+        RaidDriverGetName(*(_QWORD *)(a1 + 16), &v12);
         v6 = v9;
         if ( (byte_1C0093A07 & 4) != 0 )
         {
@@ -73,7 +73,7 @@ __int64 __fastcall RaidAdapterStorageTcgQueryCapability(__int64 a1, _IRP *a2)
             SBYTE2(RaidNullAddress),
             (__int64)&v13,
             a1 + 5000,
-            *((const wchar_t **)&v12 + 1),
+            v12.Buffer,
             byte_1C0082FE6,
             byte_1C0082FE6,
             byte_1C0082FE6,

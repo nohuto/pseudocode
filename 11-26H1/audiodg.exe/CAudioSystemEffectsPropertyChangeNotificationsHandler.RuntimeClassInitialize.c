@@ -25,7 +25,7 @@ __int64 __fastcall CAudioSystemEffectsPropertyChangeNotificationsHandler::Runtim
   {
     std::wstring::_Assign<unsigned short>((char *)this + 56, v8, v7);
     *(struct _GUID *)((char *)this + 40) = *a3;
-    wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)this + 11, (__int64)a4);
+    wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)this + 11, a4);
     result = 0LL;
   }
   catch ( ... )
@@ -33,8 +33,7 @@ __int64 __fastcall CAudioSystemEffectsPropertyChangeNotificationsHandler::Runtim
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1F,
-                           (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\audiosystemeffectspropertychangenotifi"
-                                         "cationshandler.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\audiosystemeffectspropertychangenotificationshandler.cpp",
                            v9);
   }
   return result;

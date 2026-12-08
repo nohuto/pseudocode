@@ -34,7 +34,7 @@ __int64 IopRegistryInitializeCallbacks()
         v1[8] = 0LL;
         v1[10] = (wchar_t *)IopRegistryCallback;
         v1[11] = (wchar_t *)v0;
-        if ( (int)IopRegistryOpenDeepestPath((__int128 *)&DestinationString, (HANDLE *)v1 + 4, &v4) >= 0 )
+        if ( (int)IopRegistryOpenDeepestPath(&DestinationString, (HANDLE *)v1 + 4, &v4) >= 0 )
         {
           ZwNotifyChangeKey(
             v1[4],

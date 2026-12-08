@@ -10,7 +10,7 @@
 
 char ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::ReportPlacementHealth<unsigned short const *,unsigned short,unsigned __int64,unsigned char const &,unsigned short const *,unsigned short const *>(
         const wchar_t **a1,
-        __int16 *a2,
+        _FILETIME *a2,
         __int64 *a3,
         ...)
 {
@@ -18,37 +18,37 @@ char ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::Report
   __int64 v7; // r8
   __int64 v8; // r9
   const wchar_t *v9; // rcx
-  __int16 v11; // [rsp+68h] [rbp+Fh] BYREF
+  __int16 dwLowDateTime; // [rsp+68h] [rbp+Fh] BYREF
   const wchar_t *v12; // [rsp+70h] [rbp+17h] BYREF
   const wchar_t *v13; // [rsp+78h] [rbp+1Fh] BYREF
   const wchar_t *v14; // [rsp+80h] [rbp+27h] BYREF
   __int64 v15; // [rsp+88h] [rbp+2Fh] BYREF
   const wchar_t *v16; // [rsp+90h] [rbp+37h] BYREF
   __int64 v17; // [rsp+C0h] [rbp+67h] BYREF
-  va_list va; // [rsp+C0h] [rbp+67h]
-  const wchar_t **v19; // [rsp+C8h] [rbp+6Fh]
-  const wchar_t **v20; // [rsp+D0h] [rbp+77h]
-  const wchar_t *v21; // [rsp+D8h] [rbp+7Fh]
+  const wchar_t **v18; // [rsp+C8h] [rbp+6Fh]
+  const wchar_t **v19; // [rsp+D0h] [rbp+77h]
+  const wchar_t *v20; // [rsp+D8h] [rbp+7Fh]
   va_list va1; // [rsp+E0h] [rbp+87h] BYREF
+  va_list va; // [rsp+C0h] [rbp+67h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v17 = va_arg(va1, _QWORD);
+  v18 = va_arg(va1, const wchar_t **);
   v19 = va_arg(va1, const wchar_t **);
-  v20 = va_arg(va1, const wchar_t **);
-  v21 = va_arg(va1, const wchar_t *);
+  v20 = va_arg(va1, const wchar_t *);
   v6 = ContentDeliveryManager::Background::ContentDeliveryManagerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v6 > 5u )
   {
     LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL);
     if ( (_BYTE)v6 )
     {
-      v12 = v21;
+      v12 = v20;
       LOBYTE(v17) = 4;
-      v13 = *v20;
-      v9 = *v19;
+      v13 = *v19;
+      v9 = *v18;
       v15 = *a3;
-      v11 = *a2;
+      dwLowDateTime = a2->dwLowDateTime;
       v16 = *a1;
       v14 = v9;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<8>,_tlgWrapperByVal<1>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
@@ -57,7 +57,7 @@ char ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::Report
                      v7,
                      v8,
                      &v16,
-                     (__int64)&v11,
+                     (__int64)&dwLowDateTime,
                      (__int64)&v15,
                      (__int64)va,
                      &v14,

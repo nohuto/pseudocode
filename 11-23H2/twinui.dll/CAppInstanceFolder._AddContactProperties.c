@@ -48,16 +48,16 @@ __int64 __fastcall CAppInstanceFolder::_AddContactProperties(
            &SystemTime);
     if ( v6 >= 0 )
     {
-      v6 = IPropertyStore_SetBool((__int64)a2, (__int64)&PKEY_IsFolder, 0);
+      v6 = IPropertyStore_SetBool(a2, (__int64)&PKEY_IsFolder, 0);
       if ( v6 >= 0 )
       {
-        if ( (int)IPropertyStore_GetFileTime((__int64)a2, v7, v8, &v13) < 0 )
+        if ( (int)IPropertyStore_GetFileTime(a2, v7, v8, &v13) < 0 )
         {
           SystemTime = 0LL;
           GetSystemTime(&SystemTime);
           if ( SystemTimeToFileTime(&SystemTime, &FileTime) || ResultFromKnownLastError() >= 0 )
           {
-            IPropertyStore_SetFileTime((__int64)a2, v9, FileTime, 257, 257);
+            IPropertyStore_SetFileTime(a2, v9, FileTime, 257, 257);
           }
         }
         pv = 0LL;

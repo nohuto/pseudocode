@@ -23,7 +23,7 @@ void __fastcall CcAsyncReadWorkerThread(__int64 a1)
   struct _KLOCK_ENTRIES *v9; // r9
   AutoBoost *v10; // rax
   AutoBoost *v11; // rbx
-  _QWORD *v12; // rax
+  __int64 *v12; // rax
   signed __int64 v13; // rax
   signed __int64 v14; // r8
   unsigned __int64 v15; // rtt
@@ -61,7 +61,7 @@ void __fastcall CcAsyncReadWorkerThread(__int64 a1)
         *((_BYTE *)v11 + 10) = 1;
       }
     }
-    v12 = *(_QWORD **)(v8 + 8);
+    v12 = *(__int64 **)(v8 + 8);
     if ( *v12 != v8 )
     {
       __fastfail(3u);
@@ -80,7 +80,7 @@ void __fastcall CcAsyncReadWorkerThread(__int64 a1)
     }
     if ( (v13 & 2) != 0 || (v15 = *v4, v15 != _InterlockedCompareExchange64((volatile signed __int64 *)v4, v14, v13)) )
     {
-      ExfReleasePushLock(v4);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v4);
     }
     KeAbPostRelease((ULONG_PTR)v4);
     CcDereferencePartitionAndPrivateVolumeCacheMap(v3, v2);

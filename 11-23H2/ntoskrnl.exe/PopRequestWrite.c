@@ -22,7 +22,7 @@
 char __fastcall PopRequestWrite(ULONG_PTR BugCheckParameter3, __int64 a2, char a3)
 {
   __int64 v3; // r15
-  ULONG_PTR RemainingHibernateRangeDataSize; // rsi
+  __int64 RemainingHibernateRangeDataSize; // rsi
   char v5; // bl
   __int64 v6; // r13
   ULONG_PTR i; // rdi

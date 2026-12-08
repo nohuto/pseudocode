@@ -14,7 +14,12 @@ char __fastcall IppReceiveUdpEspList(__int64 a1)
 
   v1 = *(_QWORD *)(a1 + 192);
   v4 = *(_BYTE *)(a1 + 177) >> 7;
-  IppReceiveUdpEspInternal(*(_QWORD *)(a1 + 8), *(_QWORD *)(v1 + 40), &v4, (_DWORD *)(a1 + 44), (_DWORD *)(a1 + 48));
+  IppReceiveUdpEspInternal(
+    *(PNET_BUFFER_LIST *)(a1 + 8),
+    *(_QWORD *)(v1 + 40),
+    &v4,
+    (_DWORD *)(a1 + 44),
+    (_DWORD *)(a1 + 48));
   result = *(_BYTE *)(a1 + 177) >> 7;
   if ( v4 != result )
   {

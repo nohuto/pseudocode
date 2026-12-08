@@ -32,7 +32,7 @@ __int64 __fastcall AddMagnificationOutputTransform(POINT *a1)
       {
         if ( PtInRect(v6, *a1) )
         {
-          MagnificationInverseTransformPoint(v7, (int *)a1);
+          MagnificationInverseTransformPoint(v7, a1);
           v2 = 1;
         }
       }

@@ -25,7 +25,7 @@ void __fastcall IppLogArpDiscard(
   int v11; // eax
   unsigned int v12; // r8d
   int v13; // edx
-  char v14; // cl
+  _BOOL8 v14; // rcx
   int v15; // edx
   int v16; // edx
 

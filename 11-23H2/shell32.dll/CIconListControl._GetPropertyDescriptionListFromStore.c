@@ -124,7 +124,7 @@ LABEL_24:
       {
         p_ppv = &ppv;
         v17 = IterateOverStorageProviderCustomStatesPropDesc__lambda_24648bbc0f64d14edf6b9429f17effa1_(
-                (__int64)&pvar,
+                &pvar,
                 (__int64 (__fastcall *****)(_QWORD, GUID *, __int64 *))&p_ppv);
         v8 = v17;
         if ( v17 < 0 )
@@ -142,7 +142,7 @@ LABEL_24:
     v8 = v15;
     if ( v15 >= 0 )
     {
-      ((void (__fastcall *)(_QWORD, unsigned int *))(*a3)->lpVtbl->GetCount)(*a3, a4);
+      ((void (__fastcall *)(struct IPropertyDescriptionList *, unsigned int *))(*a3)->lpVtbl->GetCount)(*a3, a4);
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v22);
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
       v8 = 0;

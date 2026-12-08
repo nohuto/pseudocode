@@ -15,7 +15,7 @@ void __fastcall PnpActivatePdcForDeviceEvent(__int64 a1)
 {
   PVOID v1; // r15
   void *v2; // r14
-  __int64 v4; // rcx
+  const GUID *v4; // rcx
   __int64 v5; // rax
   int v6; // ecx
   __int64 v7; // rbx
@@ -37,16 +37,16 @@ void __fastcall PnpActivatePdcForDeviceEvent(__int64 a1)
   v1 = 0LL;
   v21[0] = 0;
   v2 = 0LL;
-  v4 = a1 + 120;
+  v4 = (const GUID *)(a1 + 120);
   v18 = 0LL;
   P = 0LL;
   v19 = 0LL;
-  v5 = *(_QWORD *)v4 - *(_QWORD *)&GUID_DEVICE_NOOP.Data1;
-  if ( *(_QWORD *)v4 == *(_QWORD *)&GUID_DEVICE_NOOP.Data1 )
+  v5 = *(_QWORD *)&v4->Data1 - *(_QWORD *)&GUID_DEVICE_NOOP.Data1;
+  if ( *(_QWORD *)&v4->Data1 == *(_QWORD *)&GUID_DEVICE_NOOP.Data1 )
   {
-    v5 = *(_QWORD *)(v4 + 8) - *(_QWORD *)GUID_DEVICE_NOOP.Data4;
+    v5 = *(_QWORD *)v4->Data4 - *(_QWORD *)GUID_DEVICE_NOOP.Data4;
   }
-  if ( v5 && PnpStringFromGuid((int *)v4, v21) >= 0 )
+  if ( v5 && PnpStringFromGuid(v4, v21) >= 0 )
   {
     v6 = *(_DWORD *)(a1 + 136);
     v7 = 0LL;

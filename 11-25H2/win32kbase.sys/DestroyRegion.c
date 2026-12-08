@@ -9,12 +9,12 @@
 
 void __fastcall DestroyRegion(HRGN *a1)
 {
-  struct HOBJ__ *v2; // rcx
+  HRGN v2; // rcx
   __int64 v3; // rdx
   __int64 v4; // r8
   __int64 v5; // r9
 
-  v2 = (struct HOBJ__ *)*a1;
+  v2 = *a1;
   if ( v2 )
   {
     GreSetRegionOwner((__int64)v2, -2147483646);

@@ -64,7 +64,7 @@ ULONG __fastcall McTemplateU0xtnnnnnn_EventWriteTransfer(
   v31 = 8LL;
   v33 = 8LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &DWMMoveHintConflict,
            a3,
            9u,

@@ -31,7 +31,7 @@ __int64 __fastcall CreateStatusBarPropertyStore(
   v13 = v12;
   if ( v12 )
   {
-    CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>::CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>((__int64)v12);
+    CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>::CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>(v12);
     *v14 = &CStatusBarPropertyStore::`vftable';
     v14[2] = a1;
     if ( a1 )

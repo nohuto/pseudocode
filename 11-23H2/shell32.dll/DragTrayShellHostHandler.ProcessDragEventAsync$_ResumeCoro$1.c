@@ -32,7 +32,7 @@
 void __fastcall DragTrayShellHostHandler::ProcessDragEventAsync__ResumeCoro_1(__int64 a1)
 {
   _WORD *v2; // r14
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // rbx
   __int64 v6; // rbx
@@ -41,7 +41,7 @@ void __fastcall DragTrayShellHostHandler::ProcessDragEventAsync__ResumeCoro_1(__
   struct IInspectableVtbl *lpVtbl; // r13
   __int64 v10; // rax
   __int64 v11; // rcx
-  _QWORD *StringArray; // r13
+  struct IInspectableVtbl *StringArray; // r13
   DragTrayShellHostHandler *v13; // rcx
   _QWORD *v14; // rax
   __int64 *v15; // rax
@@ -95,9 +95,9 @@ LABEL_8:
             *(_QWORD *)(a1 + 208) = v10;
             *(_DWORD *)(a1 + 216) = v11;
             *(_OWORD *)(a1 + 304) = *(_OWORD *)(a1 + 208);
-            StringArray = winrt::Windows::Foundation::PropertyValue::CreateStringArray(
-                            (_QWORD *)(a1 + 224),
-                            (__m128i *)(a1 + 304));
+            StringArray = (struct IInspectableVtbl *)winrt::Windows::Foundation::PropertyValue::CreateStringArray(
+                                                       (_QWORD *)(a1 + 224),
+                                                       (__m128i *)(a1 + 304));
             winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 232), L"DragItems");
             winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
               (__int64 *)(a1 + 128),

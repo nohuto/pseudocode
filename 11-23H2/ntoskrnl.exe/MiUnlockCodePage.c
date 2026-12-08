@@ -64,7 +64,7 @@ __int64 __fastcall MiUnlockCodePage(unsigned __int64 a1, unsigned __int64 a2, in
         SchedulerAssist[5] &= v15;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -33,7 +33,7 @@ __int64 __fastcall KseShimDriverIoCallbacks(__int64 *a1, __int64 a2, const void 
   __int64 v19; // rax
   __int64 v20; // rdx
   __int64 j; // rax
-  void *v22; // rdx
+  __int64 (__fastcall *v22)(__int64, IRP *); // rdx
   __int64 v23; // r8
   __int64 v24; // [rsp+20h] [rbp-E0h] BYREF
   char *v25; // [rsp+28h] [rbp-D8h]
@@ -123,10 +123,10 @@ LABEL_14:
             }
             for ( j = 0LL; j != 28; ++j )
             {
-              v22 = (void *)a1[j + 14];
+              v22 = (__int64 (__fastcall *)(__int64, IRP *))a1[j + 14];
               if ( v22 )
               {
-                if ( v22 != &IopInvalidDeviceRequest )
+                if ( v22 != IopInvalidDeviceRequest )
                 {
                   v23 = v31[j];
                   if ( v23 )

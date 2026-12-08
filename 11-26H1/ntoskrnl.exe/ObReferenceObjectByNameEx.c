@@ -31,7 +31,7 @@ __int64 __fastcall ObReferenceObjectByNameEx(
         volatile void *a1,
         __int64 a2,
         int a3,
-        __int64 a4,
+        POBJECT_TYPE a4,
         char a5,
         __int64 a6,
         PVOID *a7)
@@ -40,29 +40,30 @@ __int64 __fastcall ObReferenceObjectByNameEx(
   _GENERAL_LOOKASIDE *P; // rsi
   __int64 v13; // rbx
   char v14; // si
+  int *v15; // r14
   _EJOB *Silo; // rax
-  BOOLEAN v16; // r8
-  volatile signed __int64 *v17; // rcx
-  __int64 v18; // rdx
-  void *v19; // rcx
-  struct _KPRCB *v20; // rdx
-  _GENERAL_LOOKASIDE *v21; // rcx
+  BOOLEAN v17; // r8
+  volatile signed __int64 *v18; // rcx
+  __int64 v19; // rdx
+  void *v20; // rcx
+  struct _KPRCB *v21; // rdx
+  _GENERAL_LOOKASIDE *v22; // rcx
   _GENERAL_LOOKASIDE *L; // rsi
   PVOID Object; // [rsp+70h] [rbp-51h] BYREF
-  __int128 v25; // [rsp+78h] [rbp-49h] BYREF
-  __int128 v26; // [rsp+88h] [rbp-39h] BYREF
-  __int128 v27; // [rsp+98h] [rbp-29h]
-  __int128 v28; // [rsp+A8h] [rbp-19h]
-  __int64 v29; // [rsp+B8h] [rbp-9h]
+  __int128 v26; // [rsp+78h] [rbp-49h] BYREF
+  __int128 v27; // [rsp+88h] [rbp-39h] BYREF
+  __int128 v28; // [rsp+98h] [rbp-29h]
+  __int128 v29; // [rsp+A8h] [rbp-19h]
+  __int64 v30; // [rsp+B8h] [rbp-9h]
   NTSTATUS AccessState; // [rsp+110h] [rbp+4Fh] BYREF
 
   Object = 0LL;
-  v29 = 0LL;
+  v30 = 0LL;
   AccessState = 0;
-  v25 = 0LL;
   v26 = 0LL;
   v27 = 0LL;
   v28 = 0LL;
+  v29 = 0LL;
   if ( !a1 || !a4 )
   {
     return 3221225485LL;
@@ -85,12 +86,17 @@ __int64 __fastcall ObReferenceObjectByNameEx(
     return 3221225626LL;
   }
   v14 = a5;
-  AccessState = ObpCaptureObjectCreateInformation(a5, a5, a1, &v25, v13 + 160, 1);
+  v15 = (int *)(v13 + 160);
+  AccessState = ObpCaptureObjectCreateInformation(a5, a5, a1, &v26, v13 + 160, 1);
   if ( AccessState >= 0 )
   {
     if ( !a2 )
     {
-      AccessState = SeCreateAccessState((_QWORD *)v13, (_QWORD *)(v13 + 224), a3, (_DWORD *)(a4 + 76));
+      AccessState = SeCreateAccessState(
+                      (_QWORD *)v13,
+                      (_QWORD *)(v13 + 224),
+                      a3,
+                      &a4->TypeInfo.GenericMapping.GenericRead);
       if ( AccessState < 0 )
       {
 LABEL_18:
@@ -98,15 +104,15 @@ LABEL_18:
         {
           SeDeleteAccessState(a2);
         }
-        v19 = *(void **)(v13 + 192);
-        if ( v19 )
+        v20 = *(void **)(v13 + 192);
+        if ( v20 )
         {
-          SeReleaseSecurityDescriptor(v19, *(_BYTE *)(v13 + 176), 1);
+          SeReleaseSecurityDescriptor(v20, *(_BYTE *)(v13 + 176), 1);
           *(_QWORD *)(v13 + 192) = 0LL;
         }
-        if ( *((_QWORD *)&v25 + 1) )
+        if ( *((_QWORD *)&v26 + 1) )
         {
-          ObpFreeObjectNameBuffer((__int64)&v25);
+          ObpFreeObjectNameBuffer((__int64)&v26);
         }
         goto LABEL_24;
       }
@@ -118,21 +124,24 @@ LABEL_18:
       Silo = PsGetCurrentSilo();
       AccessState = ObpLookupObjectName(
                       *(_QWORD *)(v13 + 168),
+                      (__int64)&v26,
+                      *v15,
+                      a4,
                       v14,
                       a6,
                       0LL,
                       0LL,
                       Silo,
-                      a2,
+                      (struct _ACCESS_STATE *)a2,
                       v13 + 448,
                       0LL,
-                      (__int64)&Object);
+                      &Object);
       if ( AccessState >= 0 )
       {
         ObpReleaseLookupContext(v13 + 448);
-        v17 = (volatile signed __int64 *)Object;
-        v18 = ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *((char *)Object - 24) ^ ((unsigned __int16)((_WORD)Object - 48) >> 8))];
-        if ( (*(_DWORD *)(v18 + 72) & *(_DWORD *)(v13 + 160)) != 0 )
+        v18 = (volatile signed __int64 *)Object;
+        v19 = ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *((char *)Object - 24) ^ ((unsigned __int16)((_WORD)Object - 48) >> 8))];
+        if ( (*(_DWORD *)(v19 + 72) & *v15) != 0 )
         {
           ObfDereferenceObject(Object);
           AccessState = STATUS_INVALID_PARAMETER;
@@ -141,13 +150,13 @@ LABEL_18:
         {
           if ( SepLearningModeTokenCount )
           {
-            *(_QWORD *)&v27 = v18 + 16;
-            *((_QWORD *)&v27 + 1) = &v25;
-            *(_QWORD *)&v28 = *(_QWORD *)(v13 + 168);
-            SeSetLearningModeObjectInformation((__int64)&v26);
-            v17 = (volatile signed __int64 *)Object;
+            *(_QWORD *)&v28 = v19 + 16;
+            *((_QWORD *)&v28 + 1) = &v26;
+            *(_QWORD *)&v29 = *(_QWORD *)(v13 + 168);
+            SeSetLearningModeObjectInformation((__int64)&v27);
+            v18 = (volatile signed __int64 *)Object;
           }
-          if ( ObpCheckObjectReference(v17, a2, v16, v14, &AccessState) )
+          if ( ObpCheckObjectReference(v18, (struct _ACCESS_STATE *)a2, v17, v14, &AccessState) )
           {
             *a7 = Object;
           }
@@ -162,20 +171,20 @@ LABEL_18:
     goto LABEL_18;
   }
 LABEL_24:
-  v20 = KeGetCurrentPrcb();
-  v21 = v20->PPLookasideList[8].P;
-  ++v21->TotalFrees;
-  if ( LOWORD(v21->ListHead.Alignment) < v21->Depth
-    || (++v21->FreeMisses,
-        v21 = v20->PPLookasideList[8].L,
-        ++v21->TotalFrees,
-        LOWORD(v21->ListHead.Alignment) < v21->Depth) )
+  v21 = KeGetCurrentPrcb();
+  v22 = v21->PPLookasideList[8].P;
+  ++v22->TotalFrees;
+  if ( LOWORD(v22->ListHead.Alignment) < v22->Depth
+    || (++v22->FreeMisses,
+        v22 = v21->PPLookasideList[8].L,
+        ++v22->TotalFrees,
+        LOWORD(v22->ListHead.Alignment) < v22->Depth) )
   {
-    RtlpInterlockedPushEntrySList(&v21->ListHead, (PSLIST_ENTRY)v13);
+    RtlpInterlockedPushEntrySList(&v22->ListHead, (PSLIST_ENTRY)v13);
   }
   else
   {
-    ++v21->FreeMisses;
+    ++v22->FreeMisses;
     guard_dispatch_icall_no_overrides(v13);
   }
   return (unsigned int)AccessState;

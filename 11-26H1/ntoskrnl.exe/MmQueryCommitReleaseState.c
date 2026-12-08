@@ -91,7 +91,7 @@ _BOOL8 __fastcall MmQueryCommitReleaseState(
       if ( v26 )
       {
         KeForceAttachProcess((_KPROCESS *)BugCheckParameter1, v30, 0);
-        v23 = MiLockWorkingSetShared(BugCheckParameter1 + 1024);
+        v23 = MiLockWorkingSetShared((_KPROCESS *)(BugCheckParameter1 + 1024));
         v25 = *(_DWORD *)(BugCheckParameter1 + 1208);
         if ( (HIBYTE(v25) & 0x30) == 0x20 )
         {

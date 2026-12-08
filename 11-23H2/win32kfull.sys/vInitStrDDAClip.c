@@ -66,7 +66,7 @@ void __fastcall vInitStrDDAClip(
   LONG v55; // ecx
   LONG bottom; // eax
   LONG v57; // eax
-  __int128 v58; // xmm0
+  struct _RECTL v58; // xmm0
   struct _POINTL v59; // [rsp+20h] [rbp-71h] BYREF
   struct _RECTL *v60; // [rsp+28h] [rbp-69h]
   _QWORD v61[2]; // [rsp+30h] [rbp-61h] BYREF
@@ -78,7 +78,7 @@ void __fastcall vInitStrDDAClip(
   __int128 v67; // [rsp+60h] [rbp-31h] BYREF
   __int128 v68; // [rsp+70h] [rbp-21h] BYREF
   struct _RECTL v69; // [rsp+80h] [rbp-11h] BYREF
-  __int128 v70; // [rsp+90h] [rbp-1h] BYREF
+  struct _RECTL v70; // [rsp+90h] [rbp-1h] BYREF
 
   top = a2->top;
   v65 = a2;
@@ -114,14 +114,14 @@ void __fastcall vInitStrDDAClip(
   {
     v69 = *a3;
     ERECTL::bOffsetSubtract((ERECTL *)&v69, &v59, 0);
-    v58 = (__int128)*a4;
+    v58 = *a4;
     a3 = &v69;
     v66 = &v69;
     v70 = v58;
     ERECTL::bOffsetSubtract((ERECTL *)&v70, &v59, 0);
-    a4 = (struct _RECTL *)&v70;
+    a4 = &v70;
   }
-  ERECTL::operator*=(&a4->left, &a3->left);
+  ERECTL::operator*=(&a4->left, (XLATEOBJ *)a3);
   right = v9->right;
   v14 = a3->right - a3->left;
   v61[0] = 0LL;

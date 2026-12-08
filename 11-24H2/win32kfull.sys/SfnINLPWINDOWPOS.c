@@ -47,7 +47,7 @@ ULONG_PTR __fastcall SfnINLPWINDOWPOS(
   __int128 v28; // [rsp+B8h] [rbp-50h]
   __int64 v29; // [rsp+C8h] [rbp-40h]
   __int64 v30; // [rsp+D0h] [rbp-38h]
-  __int64 v31; // [rsp+D8h] [rbp-30h]
+  ULONG_PTR v31; // [rsp+D8h] [rbp-30h]
   volatile void *Source; // [rsp+110h] [rbp+8h] BYREF
   int v33; // [rsp+118h] [rbp+10h] BYREF
 

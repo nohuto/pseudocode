@@ -15,7 +15,7 @@ NTSTATUS __fastcall DpiFdoDispatchPower(_DEVICE_OBJECT *a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( !CurrentStackLocation->MinorFunction )
   {
-    return DpiFdoHandleWaitWake((__int64)a1, a2);
+    return DpiFdoHandleWaitWake(a1, a2);
   }
   if ( CurrentStackLocation->Parameters.Create.Options )
   {

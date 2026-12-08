@@ -9,7 +9,7 @@
  *     KiInitializeSystemSubNodeEnumerationContext
  */
 
-__int64 __fastcall KiRemoveForceParkedProcessorsFromAffinity(_WORD *a1)
+__int64 __fastcall KiRemoveForceParkedProcessorsFromAffinity(struct _KAFFINITY_EX *a1)
 {
   __int64 v2; // rdx
   __int64 result; // rax
@@ -27,9 +27,9 @@ __int64 __fastcall KiRemoveForceParkedProcessorsFromAffinity(_WORD *a1)
       break;
     }
     v2 = *(unsigned __int16 *)(v4 + 136);
-    if ( *a1 > (unsigned __int16)v2 )
+    if ( a1->Count > (unsigned __int16)v2 )
     {
-      *(_QWORD *)&a1[4 * v2 + 4] &= ~*(_QWORD *)(v4 + 104);
+      a1->Bitmap[v2] &= ~*(_QWORD *)(v4 + 104);
     }
   }
   return result;

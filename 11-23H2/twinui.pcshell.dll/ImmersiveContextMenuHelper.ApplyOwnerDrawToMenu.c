@@ -45,7 +45,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(
   bool v22; // [rsp+40h] [rbp-C0h]
   INPUT_MESSAGE_SOURCE inputMessageSource; // [rsp+48h] [rbp-B8h] BYREF
   int pvParam; // [rsp+50h] [rbp-B0h] BYREF
-  int v25; // [rsp+54h] [rbp-ACh]
+  unsigned int v25; // [rsp+54h] [rbp-ACh]
   int v26[2]; // [rsp+58h] [rbp-A8h]
   tagMENUITEMINFOW mii; // [rsp+60h] [rbp-A0h] BYREF
   HWND v28; // [rsp+B0h] [rbp-50h] BYREF
@@ -106,7 +106,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(
       v30 = mii;
       Error = ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
                 a4 & 1,
-                (__int64)&v30,
+                &v30,
                 v31,
                 *(POINT **)v26,
                 hData,
@@ -163,14 +163,11 @@ LABEL_29:
               {
                 if ( v25 )
                 {
-                  ImmersiveContextMenuHelper::HandleMergedMenus(
-                    (ImmersiveContextMenuHelper *)mii.hSubMenu,
-                    (HMENU)a2,
-                    v13);
+                  ImmersiveContextMenuHelper::HandleMergedMenus((ImmersiveContextMenuHelper *)mii.hSubMenu, a2, v13);
                 }
                 else
                 {
-                  ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu((int)mii.hSubMenu, (int)a2, v26[0], a4 | 0x10, hData);
+                  ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(mii.hSubMenu, a2, *(HWND *)v26, a4 | 0x10, hData);
                 }
               }
             }

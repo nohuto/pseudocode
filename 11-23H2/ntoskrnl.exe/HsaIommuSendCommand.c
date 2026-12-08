@@ -128,7 +128,7 @@ KSPIN_LOCK __fastcall HsaIommuSendCommand(KSPIN_LOCK *a1, KSPIN_LOCK *a2, int a3
   }
   if ( !a3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
       v19 = KeGetCurrentIrql();

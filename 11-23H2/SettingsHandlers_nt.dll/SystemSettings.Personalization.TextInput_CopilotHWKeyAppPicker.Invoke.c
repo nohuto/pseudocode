@@ -43,7 +43,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
   const unsigned __int16 *v9; // rax
   PVOID v10; // rbx
   winrt::impl **v11; // rax
-  __int64 *p_AumidForTelemetry; // rcx
+  RTL_SRWLOCK *v12; // rcx
   bool v13; // bl
   signed int v14; // eax
   SystemSettings::DataModel::CopilotHWKeyAppItemSingleton **v15; // rax
@@ -52,7 +52,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
   const unsigned __int16 *v18; // rax
   PVOID Ptr; // rbx
   winrt::impl **v20; // rax
-  const wchar_t *AumidForTelemetry; // [rsp+28h] [rbp-69h] BYREF
+  RTL_SRWLOCK v22; // [rsp+28h] [rbp-69h] BYREF
   struct IUnknown v23; // [rsp+30h] [rbp-61h] BYREF
   RTL_SRWLOCK v24; // [rsp+38h] [rbp-59h] BYREF
   std::_Ref_count_base *v25; // [rsp+40h] [rbp-51h]
@@ -61,7 +61,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
   std::_Ref_count_base *v28; // [rsp+C0h] [rbp+2Fh]
 
   v3 = 0;
-  LODWORD(AumidForTelemetry) = 0;
+  LODWORD(v22.Ptr) = 0;
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID54380617>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID54380617>::GetImpl'::`2'::impl) )
   {
     v16 = *((int *)SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v27)->Ptr + 42);
@@ -71,25 +71,25 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
     }
     wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>(
       &v24,
-      *(_QWORD *)(*((_QWORD *)this + 27) + 8 * v16));
+      *(RTL_SRWLOCK **)(*((_QWORD *)this + 27) + 8 * v16));
     Aumid = (__int64 *)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid(
                          (__int64)v24.Ptr,
                          (winrt::hstring *)&v23);
     v18 = (const unsigned __int16 *)std::wstring::wstring(&v27, Aumid);
-    AumidForTelemetry = SystemSettings::Personalization::GetAumidForTelemetry(v18);
-    PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>((__int64 *)&AumidForTelemetry);
+    v22.Ptr = (PVOID)SystemSettings::Personalization::GetAumidForTelemetry(v18);
+    PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>(&v22);
     std::wstring::_Tidy_deallocate((__int64)&v27);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v23);
     Ptr = SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v27)->Ptr;
     v20 = (winrt::impl **)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid(
                             (__int64)v24.Ptr,
-                            (winrt::hstring *)&AumidForTelemetry);
+                            (winrt::hstring *)&v22);
     SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::SelectClicked((__int64)Ptr, v20);
     if ( v28 )
     {
       std::_Ref_count_base::_Decref(v28);
     }
-    p_AumidForTelemetry = (__int64 *)&v24;
+    v12 = &v24;
     goto LABEL_30;
   }
   Instance = SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v24);
@@ -107,28 +107,26 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
       std::_Ref_count_base::_Decref(v25);
     }
     wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>(
-      &AumidForTelemetry,
-      *(_QWORD *)(*((_QWORD *)this + 27) + 8 * v7));
-    v8 = (__int64 *)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid(
-                      (__int64)AumidForTelemetry,
-                      (winrt::hstring *)&v23);
+      &v22,
+      *(RTL_SRWLOCK **)(*((_QWORD *)this + 27) + 8 * v7));
+    v8 = (__int64 *)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid((__int64)v22.Ptr, (winrt::hstring *)&v23);
     v9 = (const unsigned __int16 *)std::wstring::wstring(&v27, v8);
     v24.Ptr = (PVOID)SystemSettings::Personalization::GetAumidForTelemetry(v9);
-    PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>((__int64 *)&v24);
+    PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>(&v24);
     std::wstring::_Tidy_deallocate((__int64)&v27);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v23);
     v10 = SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v27)->Ptr;
     v11 = (winrt::impl **)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid(
-                            (__int64)AumidForTelemetry,
+                            (__int64)v22.Ptr,
                             (winrt::hstring *)&v24);
     SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::SelectClicked((__int64)v10, v11);
     if ( v28 )
     {
       std::_Ref_count_base::_Decref(v28);
     }
-    p_AumidForTelemetry = (__int64 *)&AumidForTelemetry;
+    v12 = &v22;
 LABEL_30:
-    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(p_AumidForTelemetry);
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)v12);
     return 0LL;
   }
   PersonalizeSettingsTelemetry::CopilotHWKeyNoAppsAvailablePrimaryButtonClicked((__int64)v6);
@@ -158,10 +156,10 @@ LABEL_30:
   }
   else
   {
-    LODWORD(AumidForTelemetry) = 1;
+    LODWORD(v22.Ptr) = 1;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
       (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v24,
-      (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&AumidForTelemetry);
+      (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v22);
     LODWORD(v23.lpVtbl) = 0;
     v14 = (*(__int64 (__fastcall **)(PVOID, struct IUnknown *))(*(_QWORD *)v24.Ptr + 120LL))(v24.Ptr, &v23);
     if ( v14 < 0 )
@@ -172,10 +170,10 @@ LABEL_30:
     {
       winrt::WindowsUdk::UI::Shell::ShowShellViewOptions::ShowShellViewOptions(&v23);
       winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
-        (__int64 *)&v24,
-        &AumidForTelemetry,
+        &v24,
+        &v22,
         &v23);
-      winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&AumidForTelemetry);
+      winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v22);
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v23);
     }
     winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v24);

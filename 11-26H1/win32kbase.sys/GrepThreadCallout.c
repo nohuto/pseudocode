@@ -19,50 +19,45 @@ __int64 __fastcall GrepThreadCallout(_QWORD *a1, int a2)
   __int64 v7; // rcx
   unsigned int (*v8)(void); // rax
   int (*v9)(void); // rax
-  __int64 v10; // rcx
-  void (*v11)(void); // rax
-  ThreadRestrictNewHandlesRegion *v12; // rax
-  __int64 v13; // rcx
-  __int64 v14; // rcx
-  int (*v15)(void); // rax
-  void (*v16)(void); // rax
-  __int64 v17; // rdi
+  void (*v10)(void); // rax
+  ThreadRestrictNewHandlesRegion *v11; // rax
+  __int64 v12; // rcx
+  int (*v13)(void); // rax
+  void (*v14)(void); // rax
+  __int64 v15; // rdi
   __int64 SessionState; // rax
-  _QWORD **v19; // rdi
-  _QWORD *v20; // rcx
-  __int64 v21; // r14
-  void (__fastcall *v22)(__int64); // rbp
-  int (*v23)(void); // rax
-  __int64 v24; // rcx
-  void (__fastcall *v25)(_QWORD *); // rax
-  __int64 *v26; // rdi
-  __int64 v27; // rcx
-  int (*v28)(void); // rax
-  __int64 v29; // rcx
-  void (__fastcall *v30)(__int64 *); // rax
-  _QWORD *v31; // rcx
-  _QWORD *v32; // rcx
+  _QWORD **v17; // rdi
+  _QWORD *v18; // rcx
+  __int64 v19; // r14
+  void (__fastcall *v20)(__int64); // rbp
+  int (*v21)(void); // rax
+  void (__fastcall *v22)(_QWORD *); // rax
+  __int64 *v23; // rdi
+  int (*v24)(void); // rax
+  void (__fastcall *v25)(__int64 *); // rax
+  _QWORD *v26; // rcx
+  _QWORD *v27; // rcx
 
   v4 = 0;
-  v5 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 24) + 1344LL);
+  v5 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1344LL);
   if ( v5
     && v5() >= 0
-    && (v7 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 24), (v8 = *(unsigned int (**)(void))(v7 + 1352)) != 0LL)
+    && (v7 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24), (v8 = *(unsigned int (**)(void))(v7 + 1352)) != 0LL)
     && v8() )
   {
     if ( a2 )
     {
       if ( a2 == 1 )
       {
-        v9 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 24) + 1376LL);
+        v9 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1376LL);
         if ( v9 )
         {
           if ( v9() >= 0 )
           {
-            v11 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v10) + 24) + 1384LL);
-            if ( v11 )
+            v10 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1384LL);
+            if ( v10 )
             {
-              v11();
+              v10();
             }
           }
         }
@@ -82,86 +77,86 @@ __int64 __fastcall GrepThreadCallout(_QWORD *a1, int a2)
   {
     if ( a2 == 1 )
     {
-      v12 = ThreadRestrictNewHandlesRegion::Get(v7, v6);
-      if ( v12 )
+      v11 = ThreadRestrictNewHandlesRegion::Get(v7, v6);
+      if ( v11 )
       {
-        ThreadRestrictNewHandlesRegion::OnThreadTermination(v12);
+        ThreadRestrictNewHandlesRegion::OnThreadTermination(v11);
       }
-      v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v13) + 24);
-      v15 = *(int (**)(void))(v14 + 2448);
-      if ( v15 )
+      v12 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
+      v13 = *(int (**)(void))(v12 + 2448);
+      if ( v13 )
       {
-        if ( v15() >= 0 )
+        if ( v13() >= 0 )
         {
-          v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14) + 24);
-          v16 = *(void (**)(void))(v14 + 2456);
-          if ( v16 )
+          v12 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24);
+          v14 = *(void (**)(void))(v12 + 2456);
+          if ( v14 )
           {
-            v16();
+            v14();
           }
         }
       }
-      v17 = a1[4];
-      if ( v17 )
+      v15 = a1[4];
+      if ( v15 )
       {
-        SessionState = W32GetSessionState(v14);
-        HmgFreeDcAttr(*(_QWORD *)(SessionState + 88), v17);
+        SessionState = W32GetSessionState(v12);
+        HmgFreeDcAttr(*(_QWORD *)(SessionState + 88), v15);
       }
-      v19 = (_QWORD **)(a1 + 11);
+      v17 = (_QWORD **)(a1 + 11);
       while ( 1 )
       {
-        v20 = *v19;
-        if ( *v19 == v19 )
+        v18 = *v17;
+        if ( *v17 == v17 )
         {
           break;
         }
-        if ( v20 )
+        if ( v18 )
         {
-          v21 = v20[2];
-          v22 = (void (__fastcall *)(__int64))v20[3];
-          PopThreadGuardedObject(v20);
+          v19 = v18[2];
+          v20 = (void (__fastcall *)(__int64))v18[3];
+          PopThreadGuardedObject(v18);
+          if ( v20 )
+          {
+            v20(v19);
+          }
+        }
+      }
+      v21 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2464LL);
+      if ( v21 )
+      {
+        if ( v21() >= 0 )
+        {
+          v22 = *(void (__fastcall **)(_QWORD *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2472LL);
           if ( v22 )
           {
-            v22(v21);
+            v22(a1);
           }
         }
       }
-      v23 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v20) + 24) + 2464LL);
+      v23 = (__int64 *)a1[35];
       if ( v23 )
       {
-        if ( v23() >= 0 )
-        {
-          v25 = *(void (__fastcall **)(_QWORD *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v24) + 24) + 2472LL);
-          if ( v25 )
-          {
-            v25(a1);
-          }
-        }
-      }
-      v26 = (__int64 *)a1[35];
-      if ( v26 )
-      {
         a1[35] = 0LL;
-        bDeletePalette(*v26);
-        v28 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v27) + 24) + 2480LL);
-        if ( v28 )
+        bDeletePalette(*v23);
+        v24 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2480LL);
+        if ( v24 )
         {
-          if ( v28() >= 0 )
+          if ( v24() >= 0 )
           {
-            v30 = *(void (__fastcall **)(__int64 *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v29) + 24) + 2488LL);
-            if ( v30 )
+            v25 = *(void (__fastcall **)(__int64 *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2488LL);
+            if ( v25 )
             {
-              v30(v26);
+              v25(v23);
             }
           }
         }
       }
       if ( a1 != (_QWORD *)8 )
       {
-        v31 = a1 + 47;
-        if ( *v31 )
+        v26 = a1 + 47;
+        if ( *v26 )
         {
-          DxDdThreadCallout((__int64)v31, 0LL);
+          DxDdThreadCallout((__int64)v26, 0LL);
         }
       }
     }
@@ -175,10 +170,10 @@ __int64 __fastcall GrepThreadCallout(_QWORD *a1, int a2)
     a1[34] = a1 + 13;
     if ( a1 != (_QWORD *)8 )
     {
-      v32 = a1 + 47;
+      v27 = a1 + 47;
       LOBYTE(v6) = 1;
-      *v32 = 0LL;
-      return (unsigned int)DxDdThreadCallout((__int64)v32, v6);
+      *v27 = 0LL;
+      return (unsigned int)DxDdThreadCallout((__int64)v27, v6);
     }
   }
   return v4;

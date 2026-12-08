@@ -17,7 +17,7 @@ __int64 __fastcall IPsecVerifyFragment(void **a1, __int64 a2, int a3, unsigned i
 {
   void *v5; // rsi
   __int64 v6; // rbx
-  __int64 SecurityContext; // rax
+  void *SecurityContext; // rax
   __int64 v12; // rax
   __int64 v13; // rax
   __int64 v14; // rcx
@@ -35,13 +35,13 @@ __int64 __fastcall IPsecVerifyFragment(void **a1, __int64 a2, int a3, unsigned i
   v6 = 0LL;
   if ( *a1 == &gIPsecDummyReassemblyCtxtInitializer )
   {
-    SecurityContext = IpSecGetSecurityContext(a2);
-    *a1 = (void *)SecurityContext;
+    SecurityContext = (void *)IpSecGetSecurityContext(a2);
+    *a1 = SecurityContext;
     if ( !SecurityContext )
     {
       goto LABEL_18;
     }
-    v12 = IpSecSetSecurityContext(a2, 0LL);
+    v12 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, 0LL);
     goto LABEL_17;
   }
   v13 = IpSecGetSecurityContext(a2);

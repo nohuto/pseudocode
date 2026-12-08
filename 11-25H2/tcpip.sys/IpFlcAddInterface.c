@@ -71,7 +71,7 @@ __int64 __fastcall IpFlcAddInterface(__int64 a1)
   int v43; // eax
   char v44; // al
   __int64 Interface; // rbx
-  char v46; // al
+  int v46; // eax
   int v47; // eax
   __int64 v48; // rdx
   _DWORD *v49; // rcx
@@ -625,7 +625,7 @@ LABEL_11:
   {
     ;
   }
-  v46 = *(_BYTE *)(Interface + 394);
+  v46 = *(unsigned __int8 *)(Interface + 394);
   if ( (v46 & 0x30) != 0 )
   {
     KeReleaseInStackQueuedSpinLock(&LockHandle);

@@ -32,11 +32,11 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
   unsigned int ProcessorCount; // edi
   _KPRCB **Prcbs; // rsi
   unsigned int i; // r14d
-  __int64 v16; // rcx
+  _KPRCB *v16; // rcx
   unsigned __int64 v17; // rcx
   unsigned __int8 v18; // r8
   struct _KPRCB *v19; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v20; // [rsp+28h] [rbp-28h] BYREF
+  unsigned __int128 v20; // [rsp+28h] [rbp-28h] BYREF
   _BYTE v21[24]; // [rsp+38h] [rbp-18h] BYREF
   unsigned __int8 v22; // [rsp+90h] [rbp+40h] BYREF
   struct _SINGLE_LIST_ENTRY v23; // [rsp+98h] [rbp+48h] BYREF
@@ -109,7 +109,7 @@ LABEL_10:
       }
       v20 = (unsigned __int64)CurrentPrcb;
       memset(v21, 0, sizeof(v21));
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (_QWORD *)&v20 + 1);
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (_QWORD *)&v20 + 1);
       *(_BYTE *)(BugCheckParameter1 + 516) = v8;
       if ( !CurrentPrcb->NextThread )
       {
@@ -141,8 +141,8 @@ LABEL_10:
         }
         for ( i = 0; i < ProcessorCount; ++i )
         {
-          v16 = (__int64)Prcbs[i];
-          *(_BYTE *)(*(_QWORD *)(v16 + 56) + 64LL) ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ *(_BYTE *)(*(_QWORD *)(v16 + 56) + 64LL)) & 7;
+          v16 = Prcbs[i];
+          v16->PriorityState[64].AllFields ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ v16->PriorityState[64].AllFields) & 7;
           KiUpdateThreadQosGroupingSummaries(v16);
         }
       }
@@ -150,7 +150,7 @@ LABEL_35:
       KiReleaseThreadStateLock(v10, (__int64)&v20);
 LABEL_25:
       *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-      KeCheckAndApplyBamQos((__int64)CurrentPrcb, BugCheckParameter1);
+      KeCheckAndApplyBamQos(CurrentPrcb, BugCheckParameter1);
       if ( KiIrqlFlags )
       {
         KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v22);
@@ -176,7 +176,7 @@ LABEL_25:
     }
     v20 = 0LL;
     memset(v21, 0, sizeof(v21));
-    KiAcquireThreadStateLockForWrite(BugCheckParameter1, (__int64 *)&v20);
+    KiAcquireThreadStateLockForWrite(BugCheckParameter1, (struct _EVENT_DATA_DESCRIPTOR *)&v20);
     _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 0x16u);
     *(_QWORD *)(BugCheckParameter1 + 968) = 0LL;
     _interlockedbittestandreset((volatile signed __int32 *)BugCheckParameter1, 0x16u);

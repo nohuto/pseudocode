@@ -19,9 +19,9 @@ __int64 __fastcall TelemetryCorrelationVectorServiceProvider::QueryService(
 {
   char v7; // bl
   char *v8; // rsi
-  _DWORD *v9; // r8
+  GUID *v9; // r8
   _QWORD *v10; // r9
-  _DWORD *v11; // rcx
+  struct _GUID *v11; // rcx
   char **v12; // r9
   int CanCastTo; // esi
   void (__fastcall *v15)(char *, GUID *, IUnknown **); // rbx
@@ -48,7 +48,7 @@ __int64 __fastcall TelemetryCorrelationVectorServiceProvider::QueryService(
                     v12);
       if ( CanCastTo >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
       }
     }
   }

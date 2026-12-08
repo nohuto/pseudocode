@@ -36,7 +36,7 @@ __int64 __fastcall RtlpMuiRegTryToAppendLangId(__int64 a1, __int64 a2, unsigned 
   wchar_t *v24; // rcx
   size_t v25; // rax
   __int64 v26; // rax
-  const wchar_t *j; // rbx
+  wchar_t *j; // rbx
   DWORD Lcid; // [rsp+20h] [rbp-78h] BYREF
   UNICODE_STRING v29; // [rsp+28h] [rbp-70h] BYREF
   wchar_t String[8]; // [rsp+38h] [rbp-60h] BYREF

@@ -25,7 +25,7 @@ char __fastcall PciDisableInterrupts(__int64 a1)
   __int16 v8; // r9
   __int64 v9; // rdi
   ULONG64 v10; // rax
-  unsigned int v11; // edx
+  __int64 v11; // rdx
   void *retaddr; // [rsp+88h] [rbp+0h] BYREF
   KIRQL v14; // [rsp+90h] [rbp+8h]
   __int16 v15; // [rsp+98h] [rbp+10h] BYREF
@@ -65,7 +65,7 @@ char __fastcall PciDisableInterrupts(__int64 a1)
       {
         v11 = v7 % PciCfgAccessLogSize;
         *(_DWORD *)(v3 + 36) = v7 + 1;
-        v9 = *(_QWORD *)(v3 + 56) + 48LL * v11;
+        v9 = *(_QWORD *)(v3 + 56) + 48LL * (unsigned int)v11;
         *(_DWORD *)v9 = 2;
         *(_DWORD *)(v9 + 10) = 131076;
         *(_QWORD *)(v9 + 40) = retaddr;

@@ -15,15 +15,15 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationEnded(
         const struct winrt::Windows::UI::Internal::Input::InputGestureOperationEventArgs *a3)
 {
   __int64 v4; // rcx
-  __int64 v5; // [rsp+48h] [rbp+20h] BYREF
+  RTL_SRWLOCK v5; // [rsp+48h] [rbp+20h] BYREF
 
   if ( (unsigned __int64)winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::SourceId((__int64 *)a2) <= 3 )
   {
     *((_DWORD *)this + 22) = 0;
-    v5 = 0LL;
+    v5.Ptr = 0LL;
     *((_QWORD *)this + 12) = 0LL;
-    winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)this + 1, &v5);
-    if ( v5 )
+    winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)this + 1, (__int64 *)&v5);
+    if ( v5.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v5);
     }

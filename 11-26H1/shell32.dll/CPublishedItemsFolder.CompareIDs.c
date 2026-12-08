@@ -68,7 +68,11 @@ __int64 __fastcall CPublishedItemsFolder::CompareIDs(unsigned __int64 this, __in
           }
           else
           {
-            v16 = ILCompareRelIDs((__int64 *)(this & -(__int64)(v5 != 0LL)), &a3->mkid.cb, &a4->mkid.cb, a2);
+            v16 = ILCompareRelIDs(
+                    (struct IShellFolder2 *)(this & -(__int64)(v5 != 0LL)),
+                    &a3->mkid.cb,
+                    &a4->mkid.cb,
+                    a2);
           }
           TargetItemForIDList = v16;
         }

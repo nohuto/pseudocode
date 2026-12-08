@@ -11,7 +11,7 @@
 __int64 __fastcall CTypeAheadFramework::SetAppSearchContext(LPVOID *this, const unsigned __int16 *a2)
 {
   int v4; // ebx
-  void **v5; // rsi
+  LPVOID *v5; // rsi
   const unsigned __int16 *v6; // rax
   signed __int64 v7; // rcx
   int v8; // r8d

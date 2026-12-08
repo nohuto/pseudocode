@@ -20,7 +20,7 @@ void __fastcall CCDBurn::_SetCachedStagingInfo(WCHAR *a1, int a2)
   int v6; // ebx
   int v7; // r15d
   __int64 v8; // rax
-  _QWORD *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
   DWORD dwOptions[2]; // [rsp+20h] [rbp-E0h]
   DWORD dwOptionsa[2]; // [rsp+20h] [rbp-E0h]
@@ -52,11 +52,12 @@ void __fastcall CCDBurn::_SetCachedStagingInfo(WCHAR *a1, int a2)
         CCDBurn::_CachedStagingInfoClearDrive(v6);
         *(_DWORD *)Data = v6;
         RegSetValueExW(hKey, L"DriveNumber", 0, 4u, Data, 4u);
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           dwOptions[0] = *(_DWORD *)Data;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x22u,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"DriveNumber",
@@ -71,10 +72,11 @@ void __fastcall CCDBurn::_SetCachedStagingInfo(WCHAR *a1, int a2)
           }
           while ( v15[v8] );
           RegSetValueExW(hKey, L"StagingPath", 0, 1u, (const BYTE *)v15, 2 * v8 + 2);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             WPP_SF_SS(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x23u,
               (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
               L"StagingPath",
@@ -84,10 +86,11 @@ void __fastcall CCDBurn::_SetCachedStagingInfo(WCHAR *a1, int a2)
         else
         {
           RegDeleteValueW(hKey, L"StagingPath");
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             WPP_SF_S(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x24u,
               (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
               L"StagingPath");
@@ -96,7 +99,8 @@ void __fastcall CCDBurn::_SetCachedStagingInfo(WCHAR *a1, int a2)
         *(_DWORD *)Data = 1;
         RegSetValueExW(hKey, L"Active", 0, 4u, Data, 4u);
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
         {
           goto LABEL_24;
         }
@@ -106,14 +110,20 @@ void __fastcall CCDBurn::_SetCachedStagingInfo(WCHAR *a1, int a2)
       {
         RegSetValueExW(hKey, L"Active", 0, 4u, Data, 4u);
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
         {
           goto LABEL_24;
         }
         v10 = 38;
       }
       dwOptionsa[0] = *(_DWORD *)Data;
-      WPP_SF_Sd(v9[2], v10, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, L"Active", *(_QWORD *)dwOptionsa);
+      WPP_SF_Sd(
+        v9->Logger,
+        v10,
+        (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
+        L"Active",
+        *(_QWORD *)dwOptionsa);
 LABEL_24:
       RegCloseKey(hKey);
     }

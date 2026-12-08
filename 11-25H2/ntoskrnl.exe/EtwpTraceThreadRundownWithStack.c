@@ -50,14 +50,22 @@ NTSTATUS __fastcall EtwpTraceThreadRundownWithStack(__int64 BugCheckParameter1, 
   LOWORD(Object) = 1;
   BYTE2(Object) = 6;
   DWORD1(Object) = 0;
-  KeInitializeApc((__int64)v13, BugCheckParameter1, 0, (__int64)EtwpThreadRundownApc, 0LL, 0LL, 0, 0LL);
+  KeInitializeApc(
+    (__int64)v13,
+    (struct _KTHREAD *)BugCheckParameter1,
+    0,
+    (__int64)EtwpThreadRundownApc,
+    0LL,
+    0LL,
+    0,
+    0LL);
   if ( (unsigned int)Feature_EtwThreadStackRundownPriority__private_IsEnabledDeviceUsageNoInline() )
   {
     *(_DWORD *)(a2 + 72) = 0;
     *(_BYTE *)(a2 + 76) = 0;
     PriorityThread = KeQueryPriorityThread(CurrentThread);
     v4 = KeQueryPriorityThread((PKTHREAD)BugCheckParameter1);
-    if ( *(__int64 (__fastcall **)(PVOID))(BugCheckParameter1 + 1376) == MiBackgroundZeroNodePages
+    if ( *(void (__fastcall **)(_QWORD *))(BugCheckParameter1 + 1376) == MiBackgroundZeroNodePages
       || !*(_BYTE *)(BugCheckParameter1 + 563) )
     {
       return (unsigned int)EtwpTraceThreadRundown(BugCheckParameter1, a2);
@@ -69,7 +77,7 @@ NTSTATUS __fastcall EtwpTraceThreadRundownWithStack(__int64 BugCheckParameter1, 
       KeAdjustPriorityFloor(v7, 0, PriorityThread);
     }
   }
-  if ( (unsigned __int8)KeInsertQueueApc(v13, &Object, a2, 0LL) )
+  if ( (unsigned __int8)KeInsertQueueApc((__int64)v13, (__int64)&Object, a2) )
   {
     Timeout.QuadPart = EtwpOneMs * (unsigned int)EtwpStackCaptureTimeout;
     result = KeWaitForSingleObject(&Object, WrExecutive, 0, 0, &Timeout);

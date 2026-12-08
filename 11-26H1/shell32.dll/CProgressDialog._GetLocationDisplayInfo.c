@@ -76,7 +76,7 @@ LABEL_4:
     {
       goto LABEL_18;
     }
-    CProgressDialog::_UpdateDisplayPathFlag(a1, (__int64)a2, a3);
+    CProgressDialog::_UpdateDisplayPathFlag(a1, a2, a3);
     v12 = 188LL;
     if ( a3 != 1 )
     {

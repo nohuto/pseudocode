@@ -30,7 +30,8 @@ __int64 __fastcall KxFlushMultipleTb(unsigned int a1, __int64 a2, unsigned int a
   __int128 v20; // [rsp+40h] [rbp-28h] BYREF
 
   *(_QWORD *)&v20 = a2;
-  *((_QWORD *)&v20 + 1) = __PAIR64__(a3, a1);
+  DWORD2(v20) = a1;
+  HIDWORD(v20) = a3;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(0xCuLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -64,7 +65,7 @@ __int64 __fastcall KxFlushMultipleTb(unsigned int a1, __int64 a2, unsigned int a
       0,
       sizeof(CurrentPrcb->StaticAffinity.KeSyncContextAffinity.8));
     KiCopyAffinityEx(
-      (__int64)&CurrentPrcb->StaticAffinity,
+      &CurrentPrcb->StaticAffinity,
       CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Size,
       &Process->ActiveProcessors.Count);
     KeRemoveProcessorAffinityEx(&CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count, CurrentPrcb->Number);
@@ -75,14 +76,7 @@ __int64 __fastcall KxFlushMultipleTb(unsigned int a1, __int64 a2, unsigned int a
   {
     v9 = 4LL;
   }
-  KiIpiSendRequestEx(
-    (__int64)CurrentPrcb,
-    v8,
-    p_Count,
-    &v20,
-    v9,
-    (void (__fastcall *)(__int64))KiFlushRangeWorker,
-    (__int64)&v20);
+  KiIpiSendRequestEx(CurrentPrcb, v8, p_Count, &v20, v9, KiFlushRangeWorker, (__int64)&v20);
   if ( (_DWORD)KiIrqlFlags )
   {
     v14 = KeGetCurrentIrql();
@@ -95,7 +89,7 @@ __int64 __fastcall KxFlushMultipleTb(unsigned int a1, __int64 a2, unsigned int a
       v16[5] &= v17;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
       }
     }
   }

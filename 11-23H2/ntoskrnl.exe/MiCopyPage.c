@@ -51,7 +51,7 @@ char __fastcall MiCopyPage(ULONG_PTR BugCheckParameter3, ULONG_PTR BugCheckParam
   unsigned __int64 PteFromCopyList; // rdi
   unsigned __int64 v15; // rbx
   unsigned __int64 v16; // rbx
-  bool v17; // di
+  _BOOL8 v17; // rdi
   char v18; // cl
   __int64 v19; // rdi
   _QWORD *v20; // rdx
@@ -171,7 +171,7 @@ char __fastcall MiCopyPage(ULONG_PTR BugCheckParameter3, ULONG_PTR BugCheckParam
                 SchedulerAssist[5] &= v24;
                 if ( v25 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }
@@ -217,7 +217,7 @@ char __fastcall MiCopyPage(ULONG_PTR BugCheckParameter3, ULONG_PTR BugCheckParam
           v31[5] &= v32;
           if ( v25 )
           {
-            KiRemoveSystemWorkPriorityKick(v30);
+            KiRemoveSystemWorkPriorityKick((__int64)v30);
             v28 = v40;
           }
         }

@@ -53,9 +53,9 @@ void __fastcall GetSubscriberDisplayName(struct _NOTIFICATION_CLIENT_DEF *a1, st
           *((_QWORD *)a1 + 4) = v8;
           if ( !v8 )
           {
-            if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-              || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-              || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+            if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+              || WPP_GLOBAL_Control->Level < 2u )
             {
               goto LABEL_33;
             }
@@ -68,9 +68,9 @@ void __fastcall GetSubscriberDisplayName(struct _NOTIFICATION_CLIENT_DEF *a1, st
         *((_QWORD *)a2 + 73) = v7;
         if ( !v7 )
         {
-          if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-            || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-            || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+            || WPP_GLOBAL_Control->Level < 2u )
           {
             goto LABEL_33;
           }
@@ -82,9 +82,9 @@ void __fastcall GetSubscriberDisplayName(struct _NOTIFICATION_CLIENT_DEF *a1, st
       QueryServiceConfigW(v7, 0LL, 0, &pcbBytesNeeded);
       if ( GetLastError() != 122 )
       {
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_33;
         }
@@ -101,9 +101,9 @@ void __fastcall GetSubscriberDisplayName(struct _NOTIFICATION_CLIENT_DEF *a1, st
       {
         if ( !QueryServiceConfigW(*((SC_HANDLE *)a2 + 73), v11, pcbBytesNeeded, &pcbBytesNeeded) )
         {
-          if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-            || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-            || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+            || WPP_GLOBAL_Control->Level < 2u )
           {
             goto LABEL_33;
           }
@@ -111,7 +111,7 @@ void __fastcall GetSubscriberDisplayName(struct _NOTIFICATION_CLIENT_DEF *a1, st
           v19 = 75;
 LABEL_32:
           WPP_SF_Sl(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             v19,
             (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
             (const char *)a2,
@@ -146,12 +146,12 @@ LABEL_33:
         v15 -= 2;
 LABEL_14:
         *(_WORD *)v15 = 0;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_SS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x4Cu,
             (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
             (const char *)a2,
@@ -165,12 +165,12 @@ LABEL_14:
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_SS(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x46u,
           (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
           (const char *)a2,
@@ -179,13 +179,13 @@ LABEL_14:
       if ( !LoadStringW(0LL, 0x771u, (LPWSTR)v6, 257) )
       {
         v5 = 1;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v22 = GetLastError();
           WPP_SF_SSD(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x47u,
             (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
             (const char *)a2,
@@ -211,12 +211,12 @@ LABEL_49:
   if ( v5 )
   {
     StringCchCopyW((unsigned __int16 *)v6, 0x101uLL, (size_t *)a2);
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x4Du,
         (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
         (const char *)a2);

@@ -51,7 +51,7 @@ _BOOL8 __fastcall CDefView::IsBkDropTarget(CDefView *this, struct IDropTarget *a
           {
             v2 = *((_DWORD *)this + 137) == 0;
           }
-          SafeRelease<IViewSettings>((__int64 *)&v7);
+          SafeRelease<IViewSettings>((IUnknown *)&v7);
         }
       }
     }

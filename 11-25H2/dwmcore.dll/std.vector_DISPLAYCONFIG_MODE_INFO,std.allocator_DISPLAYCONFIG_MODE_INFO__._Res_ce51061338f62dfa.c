@@ -15,7 +15,7 @@ void __fastcall std::vector<DISPLAYCONFIG_MODE_INFO>::_Resize_reallocate<std::_V
         unsigned __int64 a2)
 {
   unsigned __int64 v2; // rbx
-  __int64 v5; // rbp
+  signed __int64 v5; // rbp
   unsigned __int64 v6; // rcx
   __int64 v7; // rbp
   unsigned __int64 v8; // rdx

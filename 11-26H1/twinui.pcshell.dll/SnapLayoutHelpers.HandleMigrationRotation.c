@@ -14,116 +14,117 @@ __int64 __fastcall SnapLayoutHelpers::HandleMigrationRotation(
         _DWORD *a3,
         _DWORD *a4,
         unsigned int *a5,
-        int a6)
+        int a6,
+        __int64 a7)
 {
-  int v6; // r10d
-  int v10; // r8d
-  int v11; // r9d
-  unsigned int *v12; // r12
-  unsigned int *v13; // r15
-  unsigned int *v14; // r14
-  bool v15; // r11
-  bool v16; // al
-  unsigned int v17; // ebx
-  int v18; // ecx
+  int v7; // r10d
+  int v11; // r8d
+  int v12; // r9d
+  unsigned int *v13; // r12
+  unsigned int *v14; // r15
+  unsigned int *v15; // r14
+  bool v16; // r11
+  bool v17; // al
+  LONG v18; // ebx
   int v19; // ecx
-  unsigned int v20; // ebx
-  int v21; // r8d
-  int v22; // ecx
-  unsigned int v23; // ebx
-  int v24; // r8d
-  int v25; // ecx
-  unsigned int v26; // ebx
-  int v27; // r8d
-  int v28; // eax
-  int v29; // r9d
-  int v30; // r8d
-  int v31; // ecx
-  unsigned int v32; // edx
-  int v33; // eax
-  int v34; // r8d
-  int v35; // r9d
-  int v36; // ecx
-  unsigned int v37; // edx
-  int v38; // eax
-  int v39; // r8d
-  int v40; // r9d
-  int v41; // ecx
-  unsigned int v42; // edx
+  int v20; // ecx
+  LONG v21; // ebx
+  int v22; // r8d
+  int v23; // ecx
+  LONG v24; // ebx
+  int v25; // r8d
+  int v26; // ecx
+  LONG v27; // ebx
+  int v28; // r8d
+  LONG v29; // eax
+  int v30; // r9d
+  int v31; // r8d
+  int v32; // ecx
+  unsigned int v33; // edx
+  LONG v34; // eax
+  int v35; // r8d
+  int v36; // r9d
+  int v37; // ecx
+  unsigned int v38; // edx
+  LONG v39; // eax
+  int v40; // r8d
+  int v41; // r9d
+  int v42; // ecx
+  unsigned int v43; // edx
   __int64 result; // rax
-  __int128 v45; // [rsp+38h] [rbp-18h] BYREF
+  RECT v46; // [rsp+38h] [rbp-18h] BYREF
 
-  v6 = a4[1];
-  v10 = a4[3];
-  v11 = a4[2] - *a4;
-  v12 = a5 + 3;
-  v13 = a5 + 1;
-  v14 = a5 + 2;
-  v45 = 0LL;
-  v15 = v11 > v10 - v6 && (int)(*v12 - *v13) > (int)(*v14 - *a5);
-  v16 = v10 - v6 > v11 && (int)(*v14 - *a5) > (int)(*v12 - *v13);
-  if ( v15 )
-  {
-    v17 = *v14;
-    v18 = a3[1] - v6;
-    if ( v18 > a6 )
-    {
-      v17 -= MulDiv(v18, v17 - *a5, v10 - v6);
-    }
-    v19 = *a3 - *a4;
-    DWORD2(v45) = v17;
-    v20 = *v13;
-    if ( v19 > a6 )
-    {
-      v20 += MulDiv(v19, a5[3] - v20, a4[2] - *a4);
-    }
-    v21 = a4[3];
-    v22 = v21 - a3[3];
-    DWORD1(v45) = v20;
-    v23 = *a5;
-    if ( v22 > a6 )
-    {
-      v23 += MulDiv(v22, a5[2] - v23, v21 - a4[1]);
-    }
-    v24 = a4[2];
-    v25 = v24 - a3[2];
-    LODWORD(v45) = v23;
-    v26 = a5[3];
-    if ( v25 > a6 )
-    {
-      v26 -= MulDiv(v25, v26 - a5[1], v24 - *a4);
-    }
-    HIDWORD(v45) = v26;
-    v27 = a6;
-    goto LABEL_21;
-  }
+  v7 = a4[1];
+  v11 = a4[3];
+  v12 = a4[2] - *a4;
+  v13 = a5 + 3;
+  v14 = a5 + 1;
+  v15 = a5 + 2;
+  v46 = 0LL;
+  v16 = v12 > v11 - v7 && (int)(*v13 - *v14) > (int)(*v15 - *a5);
+  v17 = v11 - v7 > v12 && (int)(*v15 - *a5) > (int)(*v13 - *v14);
   if ( v16 )
   {
-    v28 = SnapLayoutHelpers::RotateWindowExtent(a3[1] - v6, *a5, v10 - v6, *v14 - *a5, 0, a6);
-    v29 = *v12 - *v13;
-    v30 = a4[2] - *a4;
-    v31 = *a3 - *a4;
-    v32 = *v12;
-    LODWORD(v45) = v28;
-    v33 = SnapLayoutHelpers::RotateWindowExtent(v31, v32, v30, v29, 1, a6);
-    v34 = a4[3] - a4[1];
-    v35 = *v14 - *a5;
-    v36 = a4[3] - a3[3];
-    v37 = *v14;
-    HIDWORD(v45) = v33;
-    v38 = SnapLayoutHelpers::RotateWindowExtent(v36, v37, v34, v35, 1, a6);
-    v39 = a4[2] - *a4;
-    v40 = *v12 - *v13;
-    v41 = a4[2] - a3[2];
-    v42 = *v13;
-    DWORD2(v45) = v38;
-    DWORD1(v45) = SnapLayoutHelpers::RotateWindowExtent(v41, v42, v39, v40, 0, a6);
-    v27 = a6;
+    v18 = *v15;
+    v19 = a3[1] - v7;
+    if ( v19 > a6 )
+    {
+      v18 -= MulDiv(v19, v18 - *a5, v11 - v7);
+    }
+    v20 = *a3 - *a4;
+    v46.right = v18;
+    v21 = *v14;
+    if ( v20 > a6 )
+    {
+      v21 += MulDiv(v20, a5[3] - v21, a4[2] - *a4);
+    }
+    v22 = a4[3];
+    v23 = v22 - a3[3];
+    v46.top = v21;
+    v24 = *a5;
+    if ( v23 > a6 )
+    {
+      v24 += MulDiv(v23, a5[2] - v24, v22 - a4[1]);
+    }
+    v25 = a4[2];
+    v26 = v25 - a3[2];
+    v46.left = v24;
+    v27 = a5[3];
+    if ( v26 > a6 )
+    {
+      v27 -= MulDiv(v26, v27 - a5[1], v25 - *a4);
+    }
+    v46.bottom = v27;
+    v28 = a6;
+    goto LABEL_21;
+  }
+  if ( v17 )
+  {
+    v29 = SnapLayoutHelpers::RotateWindowExtent(a3[1] - v7, *a5, v11 - v7, *v15 - *a5, 0, a6);
+    v30 = *v13 - *v14;
+    v31 = a4[2] - *a4;
+    v32 = *a3 - *a4;
+    v33 = *v13;
+    v46.left = v29;
+    v34 = SnapLayoutHelpers::RotateWindowExtent(v32, v33, v31, v30, 1, a6);
+    v35 = a4[3] - a4[1];
+    v36 = *v15 - *a5;
+    v37 = a4[3] - a3[3];
+    v38 = *v15;
+    v46.bottom = v34;
+    v39 = SnapLayoutHelpers::RotateWindowExtent(v37, v38, v35, v36, 1, a6);
+    v40 = a4[2] - *a4;
+    v41 = *v13 - *v14;
+    v42 = a4[2] - a3[2];
+    v43 = *v14;
+    v46.right = v39;
+    v46.top = SnapLayoutHelpers::RotateWindowExtent(v42, v43, v40, v41, 0, a6);
+    v28 = a6;
 LABEL_21:
-    a2 = dword_1807CF5E0[(unsigned int)SnapLayoutHelpers::GetSnapRegionAnchorLocations(&v45, a5, v27)];
+    a2 = dword_1807CF5E0[(unsigned int)SnapLayoutHelpers::GetSnapRegionAnchorLocations(&v46, a5, v28)];
   }
   result = a1;
-  *(_OWORD *)a1 = v45;
+  *(RECT *)a1 = v46;
   *(_DWORD *)(a1 + 16) = a2;
   return result;
 }

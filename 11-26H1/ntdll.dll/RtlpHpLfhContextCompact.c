@@ -16,11 +16,10 @@ void __fastcall RtlpHpLfhContextCompact(__int64 a1, int a2, __int64 a3, __int64 
   __int64 i; // r14
   unsigned __int8 *v7; // rsi
   signed int v8; // ebx
-  int v9; // eax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
 
   if ( *(_DWORD *)(a1 + 76) )
   {
@@ -51,19 +50,16 @@ void __fastcall RtlpHpLfhContextCompact(__int64 a1, int a2, __int64 a3, __int64 
         }
       }
     }
-    if ( v5 )
+    if ( v5
+      && !(_DWORD)qword_1801C4280
+      && Timer
+      && !byte_1801C8928
+      && !_InterlockedCompareExchange((volatile signed __int32 *)&qword_1801C4280, 1, 0) )
     {
-      v9 = qword_1801C4280;
-      if ( !(_DWORD)qword_1801C4280
-        && Timer
-        && byte_1801C8928 == (_BYTE)qword_1801C4280
-        && v9 == _InterlockedCompareExchange((volatile signed __int32 *)&qword_1801C4280, 1, qword_1801C4280) )
+      TpSetTimerEx(Timer, &DueTime, 0, 0x3E8u);
+      if ( (RtlpHpHeapFeatures & 0x10) != 0 )
       {
-        TpSetTimerEx(Timer, &DueTime, 0, 0x3E8u);
-        if ( (RtlpHpHeapFeatures & 0x10) != 0 )
-        {
-          RtlpHpTlLogGCScheduled(v11, v10, v12, v13);
-        }
+        RtlpHpTlLogGCScheduled(v10, v9, v11, v12);
       }
     }
   }

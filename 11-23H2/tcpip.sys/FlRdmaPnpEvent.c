@@ -81,7 +81,11 @@ LABEL_21:
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       if ( inited )
       {
-        IoQueueWorkItem(*((PIO_WORKITEM *)Context + 13), FlRdmapNSINotificationWorkerRoutine, DelayedWorkQueue, Context);
+        IoQueueWorkItem(
+          *((PIO_WORKITEM *)Context + 13),
+          (PIO_WORKITEM_ROUTINE)FlRdmapNSINotificationWorkerRoutine,
+          DelayedWorkQueue,
+          Context);
       }
       FlpUninitializePacketProviderInterface((__int64)Context);
       FlRdmapLogInterfaceEvent(Context, 8, 0);
@@ -102,7 +106,11 @@ LABEL_21:
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( v15 )
   {
-    IoQueueWorkItem(*((PIO_WORKITEM *)Context + 13), FlRdmapNSINotificationWorkerRoutine, DelayedWorkQueue, Context);
+    IoQueueWorkItem(
+      *((PIO_WORKITEM *)Context + 13),
+      (PIO_WORKITEM_ROUTINE)FlRdmapNSINotificationWorkerRoutine,
+      DelayedWorkQueue,
+      Context);
   }
   return 0LL;
 }

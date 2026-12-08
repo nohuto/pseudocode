@@ -71,7 +71,7 @@ __int64 __fastcall rimObsDeliverToExclusiveObservers(__int64 a1)
   {
     if ( (i[13] & 2) != 0 && (unsigned int)rimObsIsObserverTarget_0((_DWORD *)i - 4, a1) )
     {
-      if ( (unsigned int)rimObsIsRegisteredObserverAllowed((__int64)v9) )
+      if ( (unsigned int)rimObsIsRegisteredObserverAllowed(v9) )
       {
         v8 = (__int64)(i - 2);
         if ( i == (_QWORD *)16 )

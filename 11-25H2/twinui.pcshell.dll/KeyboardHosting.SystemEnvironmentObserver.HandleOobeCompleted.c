@@ -26,7 +26,7 @@ void __fastcall KeyboardHosting::SystemEnvironmentObserver::HandleOobeCompleted(
     {
       (*((void (__fastcall **)(struct IInspectableVtbl *))v2[8].lpVtbl->QueryInterface + 5))(v2[8].lpVtbl);
       wil::details::unique_storage<wil::details::resource_policy<void *,int (void *),&int UnregisterWaitUntilOOBECompleted(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::reset(
-        (__int64 *)&v1[11],
+        v1 + 11,
         0LL);
     }
   }

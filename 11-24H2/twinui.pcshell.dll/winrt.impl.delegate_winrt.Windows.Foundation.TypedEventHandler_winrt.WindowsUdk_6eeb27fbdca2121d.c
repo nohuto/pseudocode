@@ -20,9 +20,9 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   struct IInspectable *v7; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v8; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v8; // [rsp+40h] [rbp+18h] BYREF
 
-  v8 = a3;
+  v8.lpVtbl = (IUnknownVtbl *)a3;
   v7 = 0LL;
   v4 = Microsoft::WRL::WeakRef::As<IInspectable>((Microsoft::WRL::Details::WeakReferenceImpl **)(a1 + 24), &v7);
   try

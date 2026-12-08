@@ -34,7 +34,7 @@ __int64 __fastcall WindowWrapperBase::get_PersistingStateName(WindowWrapperBase 
     if ( *((_DWORD *)this + 78) == 1 )
     {
       v4 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v10,
+                         (struct tagRECT *)v10,
                          (__int64)this - 16,
                          (__int64)&v13);
       CurrentThreadId = GetCurrentThreadId();

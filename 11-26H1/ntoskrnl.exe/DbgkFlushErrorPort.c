@@ -17,55 +17,56 @@
 
 void __fastcall DbgkFlushErrorPort(__int64 a1)
 {
-  __int64 ProcessServerSilo; // rax
-  char *ServerSiloGlobals; // rax
-  char *v4; // rsi
+  _EJOB *ProcessServerSilo; // rax
+  _QWORD *ServerSiloGlobals; // rax
+  struct _KLOCK_ENTRIES *v4; // r9
+  _QWORD *v5; // rsi
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int64 *v6; // rbx
-  volatile signed __int32 *v7; // rdi
-  void *v8; // rdx
-  AutoBoost *v9; // rbp
+  unsigned __int64 *v7; // rbx
+  volatile signed __int32 *v8; // rdi
+  void *v9; // rdx
+  AutoBoost *v10; // rbp
 
-  ProcessServerSilo = PsGetProcessServerSilo(a1);
-  ServerSiloGlobals = (char *)PsGetServerSiloGlobals(ProcessServerSilo);
-  v4 = ServerSiloGlobals;
-  if ( a1 == *((_QWORD *)ServerSiloGlobals + 119) )
+  ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(a1);
+  ServerSiloGlobals = PsGetServerSiloGlobals(ProcessServerSilo);
+  v5 = ServerSiloGlobals;
+  if ( a1 == ServerSiloGlobals[119] )
   {
     CurrentThread = KeGetCurrentThread();
-    v6 = (volatile signed __int64 *)(ServerSiloGlobals + 936);
-    v7 = 0LL;
+    v7 = ServerSiloGlobals + 117;
+    v8 = 0LL;
     --CurrentThread->KernelApcDisable;
-    v9 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(ServerSiloGlobals + 936), 0LL);
-    if ( _InterlockedCompareExchange64(v6, 17LL, 0LL) )
+    v10 = (AutoBoost *)KeAbPreAcquire((__int64)(ServerSiloGlobals + 117), 0LL, 0LL, v4);
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v7, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(v6, 0LL, v9, v6);
+      ExfAcquirePushLockSharedEx(v7, 0, v10, (struct _KLOCK_ENTRIES *)v7);
     }
-    if ( v9 )
+    if ( v10 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v9, v8);
+        AutoBoost::KiAbpPostAcquire(v10, v9);
       }
       else
       {
-        *((_BYTE *)v9 + 10) = 1;
+        *((_BYTE *)v10 + 10) = 1;
       }
     }
-    if ( a1 == *((_QWORD *)v4 + 119) )
+    if ( a1 == v5[119] )
     {
-      v7 = (volatile signed __int32 *)*((_QWORD *)v4 + 118);
-      _InterlockedIncrement(v7);
+      v8 = (volatile signed __int32 *)v5[118];
+      _InterlockedIncrement(v8);
     }
-    if ( _InterlockedCompareExchange64(v6, 0LL, 17LL) != 17 )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v7, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v6);
+      ExfReleasePushLockShared(v7);
     }
-    KeAbPostRelease((ULONG_PTR)v6);
+    KeAbPostRelease((ULONG_PTR)v7);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
-    if ( v7 )
+    if ( v8 )
     {
-      DbgkpRemoveErrorPort((__int64)CurrentThread, (ULONG_PTR)v6, (__int64)v7);
-      DbgkpDereferenceErrorPort((HANDLE *)v7);
+      DbgkpRemoveErrorPort(CurrentThread, (ULONG_PTR)v7, (__int64)v8);
+      DbgkpDereferenceErrorPort((HANDLE *)v8);
     }
   }
 }

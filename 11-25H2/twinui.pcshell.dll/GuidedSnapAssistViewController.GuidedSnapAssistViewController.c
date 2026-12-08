@@ -42,7 +42,7 @@ __int64 __fastcall GuidedSnapAssistViewController::GuidedSnapAssistViewControlle
   *(_QWORD *)(a1 + 160) = &GuidedSnapAssistViewController::`vftable'{for `Platform::Object's `Platform::Details::IWeakReferenceSource'};
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 168),
-    a3);
+    (struct IInspectable *)a3);
   *(_QWORD *)(a1 + 176) = 0LL;
   *(_QWORD *)(a1 + 184) = 0LL;
   *(_QWORD *)(a1 + 192) = 0LL;
@@ -86,10 +86,10 @@ __int64 __fastcall GuidedSnapAssistViewController::GuidedSnapAssistViewControlle
   }
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 72),
-    a5);
+    (IUnknown *)a5);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 56),
-    a2);
+    (IUnknown *)a2);
   v12 = **a4;
   v13 = *(_QWORD *)(a1 + 80);
   *(_QWORD *)(a1 + 80) = 0LL;

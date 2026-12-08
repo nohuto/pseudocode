@@ -119,7 +119,7 @@ LABEL_8:
 LABEL_10:
         v10 &= OffLineTo(
                  (__int64 (__fastcall *)(SURFOBJ *, struct _CLIPOBJ *, BRUSHOBJ *, _QWORD, int, int, int, RECTL *, MIX))v16,
-                 (int *)&v19,
+                 &v19,
                  v11,
                  v15,
                  v24,

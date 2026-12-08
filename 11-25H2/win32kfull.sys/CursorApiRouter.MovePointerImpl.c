@@ -27,39 +27,41 @@ void __fastcall CursorApiRouter::MovePointerImpl(
         __int64 a8)
 {
   int v12; // ebx
-  _BYTE v13[8]; // [rsp+40h] [rbp-28h] BYREF
-  int v14; // [rsp+48h] [rbp-20h] BYREF
-  int v15; // [rsp+4Ch] [rbp-1Ch]
-  int v16; // [rsp+50h] [rbp-18h]
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  _BYTE v15[8]; // [rsp+40h] [rbp-28h] BYREF
+  unsigned int v16; // [rsp+48h] [rbp-20h] BYREF
+  int v17; // [rsp+4Ch] [rbp-1Ch]
+  int v18; // [rsp+50h] [rbp-18h]
 
   if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
-    v14 = 0;
-    v15 = 0;
     v16 = 0;
+    v17 = 0;
+    v18 = 0;
     W32AcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 48), 0);
     *(_QWORD *)(a1 + 24) = a2;
     *(_DWORD *)(a1 + 32) = a3;
     *(_DWORD *)(a1 + 36) = a4;
-    CursorApiRouter::UpdateRoutingState((CursorApiRouter *)a1, (struct CursorApiRouter::RoutingStateChange *)&v14);
+    CursorApiRouter::UpdateRoutingState((CursorApiRouter *)a1, (struct CursorApiRouter::RoutingStateChange *)&v16);
     W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)(a1 + 48), 0);
-    CursorApiRouter::ApplyRoutingStateChange(a1, &v14, 1LL);
-    v12 = v15;
-    if ( v15 == 1 )
+    CursorApiRouter::ApplyRoutingStateChange(a1, &v16, 1);
+    v12 = v17;
+    if ( v17 == 1 )
     {
       CursorApiRouter::DwmMovePointer(a1, a3, a4, a5, a6, a7, a8);
     }
-    else if ( v15 == 2 )
+    else if ( v17 == 2 )
     {
       GreMovePointer(a2, a3, a4, a5);
     }
-    if ( v12 != v14 )
+    if ( v12 != v16 )
     {
-      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)v13);
+      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)v15);
       CursorApiRouter::ForceResendCursorState((CursorApiRouter *)a1);
-      if ( v13[0] )
+      if ( v15[0] )
       {
-        UserSessionSwitchLeaveCrit();
+        UserSessionSwitchLeaveCrit(v14, v13);
       }
     }
   }

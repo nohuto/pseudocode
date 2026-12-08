@@ -45,7 +45,7 @@ unsigned int *__fastcall EtwpBuildProcessEvent(
   __int64 v27; // rbx
   __int64 Length; // rdi
   char v29; // di
-  unsigned __int16 *v30; // rbx
+  UNICODE_STRING *v30; // rbx
   __int64 v31; // rax
   __int64 v32; // rdx
   unsigned int v33; // ebp
@@ -175,18 +175,18 @@ unsigned int *__fastcall EtwpBuildProcessEvent(
   {
     *a5 = 0LL;
   }
-  v30 = a10;
+  v30 = (UNICODE_STRING *)a10;
   *a10 = 0;
   if ( *(_QWORD *)(a1 + 736) )
   {
     if ( v29 )
     {
-      EtwpQueryProcessCommandLine(a1, (__int64)v30);
-      v46 = *v30;
+      EtwpQueryProcessCommandLine(a1, v30);
+      v46 = v30->Length;
       if ( (_WORD)v46 )
       {
         v17 = 5;
-        v20[8] = *((_QWORD *)v30 + 1);
+        v20[8] = v30->Buffer;
         *((_DWORD *)v20 + 18) = v46;
         *((_DWORD *)v20 + 19) = 0;
       }

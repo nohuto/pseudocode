@@ -6,9 +6,9 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall NtfsUpdateAccessReasonSourceToParentSD(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall NtfsUpdateAccessReasonSourceToParentSD(_ACCESS_STATE *a1, __int64 a2, int a3)
 {
-  __int64 v5; // rdx
+  _DWORD *AuxData; // rdx
   unsigned int *v6; // r8
   __int64 v7; // r11
   __int64 result; // rax
@@ -23,7 +23,7 @@ __int64 __fastcall NtfsUpdateAccessReasonSourceToParentSD(__int64 a1, __int64 a2
 
   v16[4] = 0;
   v13 = 0x10000;
-  v5 = *(_QWORD *)(a1 + 72);
+  AuxData = a1->AuxData;
   v6 = v16;
   v14 = 64;
   v7 = 2LL;
@@ -41,7 +41,7 @@ __int64 __fastcall NtfsUpdateAccessReasonSourceToParentSD(__int64 a1, __int64 a2
     result = *v6;
     v9 = *(v6 - 1);
     v10 = *(_DWORD *)(a2 + 4 * result) & 0xFF00FFFF;
-    *(_DWORD *)(v5 + 4 * v9 + 88) = v10;
+    AuxData[v9 + 22] = v10;
     v11 = *(_DWORD *)(a2 + 4 * result) & 0xFF0000;
     switch ( v11 )
     {
@@ -57,7 +57,7 @@ __int64 __fastcall NtfsUpdateAccessReasonSourceToParentSD(__int64 a1, __int64 a2
       default:
         goto LABEL_10;
     }
-    *(_DWORD *)(v5 + 4 * v9 + 88) = v12;
+    AuxData[v9 + 22] = v12;
 LABEL_10:
     v6 += 4;
     --v7;

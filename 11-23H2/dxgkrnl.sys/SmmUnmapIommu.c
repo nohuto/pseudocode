@@ -9,7 +9,7 @@
  *     SmmIommuUnmapIdentityRange
  */
 
-char __fastcall SmmUnmapIommu(__int64 a1, __int64 a2, _DWORD *a3)
+char __fastcall SmmUnmapIommu(__int64 a1, __int64 a2, struct _MDL *a3)
 {
   __int64 v3; // rcx
   int v4; // eax
@@ -23,7 +23,7 @@ char __fastcall SmmUnmapIommu(__int64 a1, __int64 a2, _DWORD *a3)
     v4 = ((__int64 (__fastcall *)(__int64, __int64, unsigned __int64))SmmGlobal.V1.UnmapLogicalRange)(
            v3,
            a2,
-           (unsigned __int64)(unsigned int)a3[10] >> 12);
+           (unsigned __int64)a3->ByteCount >> 12);
   }
   else
   {

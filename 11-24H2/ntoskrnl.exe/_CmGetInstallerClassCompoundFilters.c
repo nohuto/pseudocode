@@ -20,7 +20,7 @@ __int64 __fastcall CmGetInstallerClassCompoundFilters(
         unsigned int a7,
         unsigned int *a8)
 {
-  const DEVPROPKEY *v12; // r14
+  DEVPROPKEY *v12; // r14
   int v13; // ebx
   char *v14; // rcx
   __int64 v15; // rax
@@ -44,11 +44,11 @@ __int64 __fastcall CmGetInstallerClassCompoundFilters(
   {
     v22 = *(_QWORD *)(a4 + 8) - 0x4B88D2ECD9DBB9A9LL;
   }
-  v12 = &DEVPKEY_DeviceClass_UpperFilters;
+  v12 = (DEVPROPKEY *)&DEVPKEY_DeviceClass_UpperFilters;
   if ( v22 )
   {
 LABEL_2:
-    v12 = &DEVPKEY_DeviceClass_LowerFilters;
+    v12 = (DEVPROPKEY *)&DEVPKEY_DeviceClass_LowerFilters;
   }
   if ( a3 )
   {
@@ -96,7 +96,7 @@ LABEL_2:
                                                 (__int64)a1,
                                                 (__int64)a2,
                                                 (char *)Handle,
-                                                (__int64)v12,
+                                                v12,
                                                 a5,
                                                 (__int64)a6,
                                                 v19,

@@ -35,7 +35,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   __int64 v10; // [rsp+20h] [rbp-49h] BYREF
   void *Src; // [rsp+28h] [rbp-41h] BYREF
   void **v12; // [rsp+30h] [rbp-39h] BYREF
-  volatile signed __int32 *v13; // [rsp+38h] [rbp-31h] BYREF
+  struct IUnknown v13; // [rsp+38h] [rbp-31h] BYREF
   _BYTE v14[56]; // [rsp+40h] [rbp-29h] BYREF
   __int64 v15; // [rsp+78h] [rbp+Fh] BYREF
   IID rclsid; // [rsp+80h] [rbp+17h] BYREF
@@ -48,7 +48,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
     if ( tip2::details::shared_data<1,0,0>::is_running(v15 + 8) )
     {
       v6 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-             *(__int64 **)a2,
+             *(RTL_SRWLOCK **)a2,
              &v10);
       winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
         (__int64 **)v6,
@@ -79,7 +79,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
       }
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v13);
     }
     tip2::test_watcher<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>::~test_watcher<tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>>((__int64)v14);
     winrt::Windows::Internal::Shell::implementation::ConnectionHandler::HandleConnectionStateChange(a1, a2, a3);

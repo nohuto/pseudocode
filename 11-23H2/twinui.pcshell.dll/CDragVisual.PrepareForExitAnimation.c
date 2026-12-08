@@ -26,7 +26,11 @@ __int64 __fastcall CDragVisual::PrepareForExitAnimation(CDragVisual *this, struc
     || !*((_QWORD *)this + 11)
     || (v7 = *((_QWORD *)this + 6),
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v7),
-        DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v6, &v7, (__int64)&GUID_NULL, 0LL),
+        DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+          (_EVENT_DATA_DESCRIPTOR *)v6,
+          &v7,
+          (__int64)&GUID_NULL,
+          0LL),
         Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v7),
         v4 = (*(__int64 (__fastcall **)(_QWORD, char *, _QWORD, _QWORD))(**((_QWORD **)this + 11) + 24LL))(
                *((_QWORD *)this + 11),

@@ -50,6 +50,6 @@ __int64 __fastcall PopWnfEffectivePowerModeCallback(__int64 a1, _QWORD *a2, __in
       }
     }
   }
-  PopReleaseRwLock((signed __int64 *)(v6 + 40));
+  PopReleaseRwLock((UNICODE_STRING *)(v6 + 40));
   return v9;
 }

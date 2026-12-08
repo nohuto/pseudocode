@@ -37,7 +37,7 @@ HRESULT __fastcall CSuggestFilterWorker::Init(
   v11 = (struct IUnknown *)((a1 + 8) & -(__int64)(a1 != 0));
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)(a1 + 152));
   result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-             (__int64 *)(a1 + 152),
+             (struct IUnknown *)(a1 + 152),
              &GUID_7c32fa17_30a4_42d5_b7da_ffe8fcfcce45,
              &v11,
              &v12);

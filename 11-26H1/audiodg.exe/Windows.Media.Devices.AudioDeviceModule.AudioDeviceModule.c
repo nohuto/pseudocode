@@ -47,6 +47,8 @@ Windows::Media::Devices::AudioDeviceModule *__fastcall Windows::Media::Devices::
   Microsoft::WRL::Wrappers::HString::Set((HSTRING *)this + 11, &v12);
   *((_DWORD *)this + 16) = a5;
   *((_DWORD *)this + 17) = a6;
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 12, (__int64)a7);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)this + 12,
+    (struct IAudioProcessingObject *)a7);
   return this;
 }

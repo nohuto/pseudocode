@@ -49,7 +49,7 @@ void __fastcall NvmeNamespaceSetDevicePowerDownCompletion(
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 
   v6 = 0;
-  NvmeNamespace = GetNvmeNamespace(DeviceObject);
+  NvmeNamespace = GetNvmeNamespace((_DEVICE_OBJECT *)DeviceObject);
   v7 = NvmeNamespace + 32;
   if ( **(_BYTE **)(*(_QWORD *)(*((_QWORD *)NvmeNamespace + 2) + 128LL) + 160LL) == 1
     && _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)v7 + 96LL), 0, 1) == 1 )

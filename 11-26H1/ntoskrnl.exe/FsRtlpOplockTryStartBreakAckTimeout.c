@@ -32,7 +32,7 @@ char __fastcall FsRtlpOplockTryStartBreakAckTimeout(LARGE_INTEGER *a1, unsigned 
       if ( a2 )
       {
         LODWORD(v7) = 0;
-        LOBYTE(IsEnabledDeviceUsageNoInline) = FsRtlpOplockGetThreadIntegrityLevel((__int64)KeGetCurrentThread(), &v7);
+        LOBYTE(IsEnabledDeviceUsageNoInline) = FsRtlpOplockGetThreadIntegrityLevel(KeGetCurrentThread(), &v7);
         if ( (_BYTE)IsEnabledDeviceUsageNoInline )
         {
           IsEnabledDeviceUsageNoInline = *(_DWORD *)(a2 + 176);

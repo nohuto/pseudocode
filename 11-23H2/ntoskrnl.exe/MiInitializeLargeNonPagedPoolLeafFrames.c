@@ -47,7 +47,7 @@ __int64 __fastcall MiInitializeLargeNonPagedPoolLeafFrames(unsigned __int64 a1, 
       SchedulerAssist[5] &= result;
       if ( v11 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

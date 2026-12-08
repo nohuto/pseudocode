@@ -81,14 +81,14 @@ LABEL_9:
   }
   Number = KeGetPcr()->Prcb.Number;
   v12 = *(_QWORD *)(a1 + 35008);
-  KeInterlockedSetProcessorAffinityEx(v12 + 72, Number);
+  KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)(v12 + 72), Number);
   _m_prefetchw((const void *)(a1 + 35100));
   v13 = *(_DWORD *)(a1 + 35100);
   do
   {
     if ( HIBYTE(v13) - 4 > 1u )
     {
-      KeInterlockedClearProcessorAffinityEx(v12 + 72, Number);
+      KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)(v12 + 72), Number);
       return v7;
     }
     v14 = v13;

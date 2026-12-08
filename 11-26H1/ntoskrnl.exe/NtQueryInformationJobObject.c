@@ -65,7 +65,7 @@ NTSTATUS NtQueryInformationJobObject(
   char PreviousMode; // si
   int ULongFromUser; // eax
   PEJOB v16; // rdi
-  __int128 *p_SharedCommitCharge; // r15
+  bool *p_SharedCommitCharge; // r15
   NTSTATUS JobIoAttribution; // esi
   __int64 v19; // rdx
   __int64 v20; // rcx
@@ -74,7 +74,7 @@ NTSTATUS NtQueryInformationJobObject(
   volatile void *v23; // r12
   char v24; // r14
   ULONG v25; // r14d
-  __int64 v26; // rsi
+  struct _KTHREAD *v26; // rsi
   int v27; // r13d
   unsigned __int16 v28; // cx
   unsigned __int16 v29; // dx
@@ -91,7 +91,7 @@ NTSTATUS NtQueryInformationJobObject(
   int v40; // edx
   int v41; // eax
   ULONG v42; // esi
-  __int64 v43; // r14
+  struct _KTHREAD *v43; // r14
   __int64 v44; // rax
   _OWORD *v45; // rcx
   struct _KAFFINITY_EX *v46; // rdx
@@ -111,7 +111,7 @@ NTSTATUS NtQueryInformationJobObject(
   int v60; // r14d
   int v61; // r14d
   int v62; // r14d
-  __int64 v63; // rsi
+  struct _KTHREAD *v63; // rsi
   _JOB_NOTIFICATION_INFORMATION *v64; // r9
   int n; // edx
   _DWORD *v66; // rax
@@ -122,7 +122,7 @@ NTSTATUS NtQueryInformationJobObject(
   __int64 v71; // r8
   __int64 v72; // r9
   int v73; // edx
-  __int64 v74; // rsi
+  struct _KTHREAD *v74; // rsi
   _JOB_NOTIFICATION_INFORMATION *NotificationInfo; // rax
   _JOB_NOTIFICATION_INFORMATION *v76; // r8
   unsigned __int64 IoReadBytes; // rax
@@ -146,7 +146,7 @@ NTSTATUS NtQueryInformationJobObject(
   int v95; // r14d
   int v96; // r14d
   int v97; // r14d
-  size_t v98; // rax
+  _EJOB *v98; // rax
   volatile void *v99; // rdx
   size_t v100; // r8
   _EJOB *v101; // rsi
@@ -208,10 +208,10 @@ NTSTATUS NtQueryInformationJobObject(
   __int64 v157; // [rsp+2E8h] [rbp-810h]
   unsigned __int64 v158; // [rsp+2F0h] [rbp-808h]
   unsigned __int64 v159; // [rsp+2F8h] [rbp-800h]
-  __int64 v160; // [rsp+300h] [rbp-7F8h]
+  unsigned __int64 v160; // [rsp+300h] [rbp-7F8h]
   int v161; // [rsp+308h] [rbp-7F0h] BYREF
   int v162; // [rsp+30Ch] [rbp-7ECh]
-  __int64 v163; // [rsp+310h] [rbp-7E8h]
+  unsigned __int64 v163; // [rsp+310h] [rbp-7E8h]
   char v164; // [rsp+318h] [rbp-7E0h] BYREF
   char v165; // [rsp+320h] [rbp-7D8h] BYREF
   __int128 v166; // [rsp+330h] [rbp-7C8h] BYREF
@@ -475,10 +475,10 @@ LABEL_44:
       if ( (_DWORD)v7 == 42 )
       {
         memset_0(v208, 0, 0x48uLL);
-        PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-        JobIoAttribution = PspQueryJobIoAttribution((__int64)v16, (__int64)v208);
-        PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-        p_SharedCommitCharge = (__int128 *)v208;
+        PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+        JobIoAttribution = PspQueryJobIoAttribution(v16, (__int64)v208);
+        PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+        p_SharedCommitCharge = v208;
         goto LABEL_295;
       }
       if ( (int)v7 <= 34 )
@@ -489,7 +489,7 @@ LABEL_44:
           if ( !v59 )
           {
             SharedCommitCharge = v16->SharedCommitCharge;
-            p_SharedCommitCharge = (__int128 *)&SharedCommitCharge;
+            p_SharedCommitCharge = (bool *)&SharedCommitCharge;
             goto LABEL_70;
           }
           v60 = v59 - 1;
@@ -501,7 +501,7 @@ LABEL_44:
               ContainerTelemetryId = v16->ContainerTelemetryId;
               JobId = v16->JobId;
             }
-            p_SharedCommitCharge = (__int128 *)&ContainerId;
+            p_SharedCommitCharge = (bool *)&ContainerId;
             goto LABEL_70;
           }
           v61 = v60 - 1;
@@ -513,7 +513,7 @@ LABEL_44:
           v62 = v61 - 1;
           if ( !v62 )
           {
-            PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+            PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
             v166 = 0LL;
             if ( v16->NetRateControl )
             {
@@ -530,8 +530,8 @@ LABEL_44:
                 BYTE12(v166) = v16->NetRateControl->DscpTag;
               }
             }
-            PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-            p_SharedCommitCharge = &v166;
+            PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+            p_SharedCommitCharge = (bool *)&v166;
             goto LABEL_70;
           }
           if ( v62 != 1 )
@@ -548,8 +548,8 @@ LABEL_183:
         v153 = v211[9];
         v155 = v211[10];
         v157 = v211[0];
-        v74 = (__int64)v125;
-        PspLockJobExclusive((__int64)v16, (__int64)v125);
+        v74 = v125;
+        PspLockJobExclusive((__int64)v16, v125);
         if ( (v16->JobFlags & 0x4008) != 0x4008 )
         {
           _InterlockedAnd((volatile signed __int32 *)&v16->1552, 0xFFFFFFFB);
@@ -632,7 +632,7 @@ LABEL_183:
             v92 = 1;
           }
           LODWORD(Length) = v92;
-          PspQueryRateControlHistory((__int64)v16, v92, *((_BYTE *)&v119 + (unsigned int)k), &v135, k);
+          PspQueryRateControlHistory(v16, v92, *((_BYTE *)&v119 + (unsigned int)k), &v135, k);
           if ( k )
           {
             if ( k == 1 )
@@ -671,7 +671,7 @@ LABEL_183:
           v191 = v161;
           v192 = v162;
           v190[0] = v152 & 0x27820400278204LL;
-          p_SharedCommitCharge = (__int128 *)v190;
+          p_SharedCommitCharge = (bool *)v190;
         }
         else if ( v122 == 80 )
         {
@@ -686,16 +686,16 @@ LABEL_183:
           v188 = v161;
           v189 = v162;
           v187[0] = v152 & 0x7020400070204LL;
-          p_SharedCommitCharge = (__int128 *)v187;
+          p_SharedCommitCharge = (bool *)v187;
         }
         else
         {
-          p_SharedCommitCharge = (__int128 *)&v152;
+          p_SharedCommitCharge = (bool *)&v152;
         }
         JobIoAttribution = 0;
         if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
         {
-          EtwTraceJobSetQuery((__int64)v16, v7, (__int64)&v152, (int *)&Length, 0, 0x726u);
+          EtwTraceJobSetQuery(v16, v7, (__int64)&v152, (int *)&Length, 0, 0x726u);
         }
         goto LABEL_295;
       }
@@ -713,11 +713,11 @@ LABEL_183:
               if ( v16 )
               {
                 PsGetJobServerSilo(v16, (PESILO *)&Length);
-                v98 = Length;
+                v98 = (_EJOB *)Length;
               }
               else
               {
-                v98 = HalSystemVectorDispatchEntry(v20, v19, v21, v22);
+                v98 = (_EJOB *)HalSystemVectorDispatchEntry(v20, v19, v21, v22);
               }
               v99 = (volatile void *)*((_QWORD *)PsGetServerSiloGlobals(v98) + 161);
               v24 = v114;
@@ -756,16 +756,16 @@ LABEL_183:
             {
               v130 = 0LL;
               MmQueryApiSetSchema(&v130, (unsigned __int16 **)&BugCheckParameter1);
-              *(_QWORD *)&v145 = *((_QWORD *)PsGetServerSiloGlobals((__int64)v101) + 126);
+              *(_QWORD *)&v145 = *((_QWORD *)PsGetServerSiloGlobals(v101) + 126);
               *((_QWORD *)&v145 + 1) = *v130;
             }
             LODWORD(v144) = PsGetServerSiloServiceSessionId(v101);
             JobIoAttribution = 0;
-            p_SharedCommitCharge = &v144;
+            p_SharedCommitCharge = (bool *)&v144;
           }
           goto LABEL_72;
         }
-        JobSilo = (_EJOB *)PspGetJobSilo((__int64)v16);
+        JobSilo = (_EJOB *)PspGetJobSilo(v16);
         if ( JobSilo )
         {
           JobIoAttribution = ObGetSiloRootDirectoryPath(JobSilo, &P);
@@ -835,7 +835,7 @@ LABEL_183:
         }
         DWORD2(v167) = v16->ShadowActiveProcessCount;
         BYTE12(v167) = PspIsSiloInServerSilo(v16);
-        p_SharedCommitCharge = &v167;
+        p_SharedCommitCharge = (bool *)&v167;
         goto LABEL_70;
       }
 LABEL_242:
@@ -849,51 +849,51 @@ LABEL_242:
       if ( !v105 )
       {
         v186 = v16->ContainerTelemetryId;
-        p_SharedCommitCharge = (__int128 *)&v186;
+        p_SharedCommitCharge = (bool *)&v186;
         goto LABEL_70;
       }
       v106 = v105 - 2;
       if ( !v106 )
       {
-        PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+        PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
         v141.Value = (unsigned __int64)v16->EnergyTrackingState;
-        PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-        p_SharedCommitCharge = (__int128 *)&v141;
+        PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+        p_SharedCommitCharge = (bool *)&v141;
         goto LABEL_70;
       }
       v107 = v106 - 1;
       if ( !v107 )
       {
         v121 = (v16->JobFlags2 & 2) != 0;
-        p_SharedCommitCharge = (__int128 *)&v121;
+        p_SharedCommitCharge = &v121;
         goto LABEL_70;
       }
       v108 = v107 - 1;
       if ( !v108 )
       {
         v138 = 0LL;
-        PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+        PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
         if ( v16->IoPriorityLimit < 5 )
         {
           LODWORD(v138) = v138 | 1;
         }
         HIDWORD(v138) = v16->IoPriorityLimit;
-        PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-        p_SharedCommitCharge = (__int128 *)&v138;
+        PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+        p_SharedCommitCharge = (bool *)&v138;
         goto LABEL_70;
       }
       v109 = v108 - 1;
       if ( !v109 )
       {
         v137 = 0LL;
-        PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+        PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
         if ( v16->PagePriorityLimit < 8 )
         {
           LODWORD(v137) = v137 | 1;
         }
         HIDWORD(v137) = v16->PagePriorityLimit;
-        PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-        p_SharedCommitCharge = (__int128 *)&v137;
+        PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+        p_SharedCommitCharge = (bool *)&v137;
         goto LABEL_70;
       }
       v110 = v109 - 1;
@@ -902,7 +902,7 @@ LABEL_242:
         PsGetJobServerSilo(v16, (PESILO *)&Length);
         if ( !PsIsHostSilo((PESILO)Length) )
         {
-          ServerSiloGlobals = (char *)PsGetServerSiloGlobals(Length);
+          ServerSiloGlobals = (char *)PsGetServerSiloGlobals((_EJOB *)Length);
           if ( *((_DWORD *)ServerSiloGlobals + 335) )
           {
             v193[0] = *(_OWORD *)(ServerSiloGlobals + 1368);
@@ -912,7 +912,7 @@ LABEL_242:
               *((_WORD *)&v193[1] + (int)m + 2) = (unsigned __int8)ServerSiloGlobals[m + 1348];
             }
             JobIoAttribution = 0;
-            p_SharedCommitCharge = v193;
+            p_SharedCommitCharge = (bool *)v193;
           }
           else
           {
@@ -928,7 +928,7 @@ LABEL_242:
         v172 = 0LL;
         PspQueryJobHierarchyAccountingInformation(v16, (__int64)v211);
         v172 = v212;
-        p_SharedCommitCharge = &v172;
+        p_SharedCommitCharge = (bool *)&v172;
         goto LABEL_70;
       }
       if ( v111 != 1 )
@@ -952,7 +952,7 @@ LABEL_293:
         v116 = 1;
       }
     }
-    p_SharedCommitCharge = (__int128 *)&v116;
+    p_SharedCommitCharge = (bool *)&v116;
     goto LABEL_295;
   }
   if ( (_DWORD)v7 == 28 )
@@ -960,12 +960,12 @@ LABEL_293:
     v173 = 0LL;
     v174 = 0LL;
     v175 = 0LL;
-    PspLockJobMemoryLimitsShared((__int64)v16, (__int64)v125);
+    PspLockJobMemoryLimitsShared((__int64)v16, v125);
     *((_QWORD *)&v173 + 1) = v16->PeakJobMemoryUsed << 12;
     *(_QWORD *)&v173 = v16->CurrentJobMemoryUsed << 12;
     *(_QWORD *)&v174 = v16->SharedCommitCharge << 12;
-    PspUnlockJobMemoryLimitsShared((__int64)v16, (__int64)v125);
-    p_SharedCommitCharge = &v173;
+    PspUnlockJobMemoryLimitsShared((__int64)v16, v125);
+    p_SharedCommitCharge = (bool *)&v173;
     goto LABEL_70;
   }
   if ( (int)v7 <= 12 )
@@ -1003,10 +1003,10 @@ LABEL_293:
                   }
                   goto LABEL_273;
                 }
-                PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+                PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
                 UIRestrictionsClass = v16->UIRestrictionsClass;
-                PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-                p_SharedCommitCharge = (__int128 *)&UIRestrictionsClass;
+                PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+                p_SharedCommitCharge = (bool *)&UIRestrictionsClass;
                 goto LABEL_70;
               }
               v123 = 0;
@@ -1022,7 +1022,7 @@ LABEL_293:
             }
 LABEL_92:
             memset_0(v195, 0, 0x98uLL);
-            PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+            PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
             MinimumWorkingSetSize = v16->MinimumWorkingSetSize;
             MaximumWorkingSetSize = v16->MaximumWorkingSetSize;
             ActiveProcessLimit = v16->ActiveProcessLimit;
@@ -1067,21 +1067,21 @@ LABEL_98:
               v206 = v16->PeakJobMemoryUsed << 12;
               v207 = v16->JobTotalMemoryLimit << 12;
               PspUnlockJobMemoryLimitsShared((__int64)v16, 0LL);
-              PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+              PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
               v205 = v16->PeakProcessMemoryUsed << 12;
             }
             else
             {
-              PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+              PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
             }
             JobIoAttribution = 0;
-            p_SharedCommitCharge = (__int128 *)v195;
+            p_SharedCommitCharge = (bool *)v195;
             goto LABEL_295;
           }
           goto LABEL_153;
         }
         EndOfJobTimeAction = v16->EndOfJobTimeAction;
-        p_SharedCommitCharge = (__int128 *)&EndOfJobTimeAction;
+        p_SharedCommitCharge = (bool *)&EndOfJobTimeAction;
 LABEL_70:
         JobIoAttribution = 0;
 LABEL_295:
@@ -1097,10 +1097,10 @@ LABEL_296:
           case 9:
             goto LABEL_92;
           case 0xA:
-            PspLockJobListShared((__int64)v125, v19, v21, v22);
+            PspLockJobListShared(v125, v19, v21, v22);
             v133 = 0;
-            PspUnlockJobListShared((__int64)v125);
-            p_SharedCommitCharge = (__int128 *)&v133;
+            PspUnlockJobListShared(v125);
+            p_SharedCommitCharge = (bool *)&v133;
             goto LABEL_70;
           case 0xB:
             if ( v127 )
@@ -1109,8 +1109,8 @@ LABEL_296:
               if ( (v122 & 1) == 0 )
               {
                 LODWORD(Length) = v8;
-                v26 = (__int64)v125;
-                PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+                v26 = v125;
+                PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
                 v27 = 0;
                 v28 = 0;
                 if ( v16->Affinity.Count )
@@ -1157,13 +1157,13 @@ LABEL_273:
       }
 LABEL_153:
       PspQueryJobHierarchyAccountingInformation(v16, (__int64)v211);
-      p_SharedCommitCharge = (__int128 *)v211;
+      p_SharedCommitCharge = (bool *)v211;
       goto LABEL_70;
     }
 LABEL_164:
     memset_0(&v168, 0, 0x48uLL);
-    v63 = (__int64)v125;
-    PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+    v63 = v125;
+    PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
     v64 = v16->NotificationInfo;
     if ( v64 )
     {
@@ -1187,7 +1187,7 @@ LABEL_164:
       v177 = *(_OWORD *)v169;
       *(_QWORD *)&v178 = *(_QWORD *)&v169[16];
       *((_QWORD *)&v178 + 1) = LimitFlags & 0x70204LL;
-      p_SharedCommitCharge = &v176;
+      p_SharedCommitCharge = (bool *)&v176;
     }
     else if ( v122 == 56 )
     {
@@ -1196,11 +1196,11 @@ LABEL_164:
       *((_QWORD *)&v180 + 1) = v171;
       v181 = *(_OWORD *)&v169[8];
       v182 = LimitFlags & 0x278204LL;
-      p_SharedCommitCharge = &v179;
+      p_SharedCommitCharge = (bool *)&v179;
     }
     else
     {
-      p_SharedCommitCharge = &v168;
+      p_SharedCommitCharge = (bool *)&v168;
     }
     goto LABEL_70;
   }
@@ -1210,13 +1210,13 @@ LABEL_164:
     {
       LODWORD(v151) = 7;
       WORD3(v151) = 0;
-      PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+      PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
       BYTE4(v151) = (v16->JobFlags & 0x200) != 0;
       BYTE5(v151) = (v16->JobFlags & 0x80000) != 0;
       LODWORD(v151) = v151 & 0xFFFFFFF7 | ((v16->JobFlags2 & 8) == 0 ? 8 : 0);
       *((_QWORD *)&v151 + 1) = v16->WakeFilter;
-      PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-      p_SharedCommitCharge = &v151;
+      PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+      p_SharedCommitCharge = (bool *)&v151;
       goto LABEL_70;
     }
     if ( (_DWORD)v7 != 13 )
@@ -1225,7 +1225,7 @@ LABEL_164:
       {
         if ( (_DWORD)v7 == 15 )
         {
-          PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+          PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
           CpuRateControl = v16->CpuRateControl;
           if ( !CpuRateControl || (CpuRateControl->AllFlags & 0x40) != 0 )
           {
@@ -1257,18 +1257,18 @@ LABEL_164:
             }
             LODWORD(v136) = v41;
           }
-          PspUnlockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
-          p_SharedCommitCharge = (__int128 *)&v136;
+          PspUnlockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
+          p_SharedCommitCharge = (bool *)&v136;
         }
         else if ( (_DWORD)v7 == 16 )
         {
           CompletionFilter = v16->CompletionFilter;
-          p_SharedCommitCharge = (__int128 *)&CompletionFilter;
+          p_SharedCommitCharge = (bool *)&CompletionFilter;
         }
         else
         {
           CompletionCount = v16->CompletionCount;
-          p_SharedCommitCharge = (__int128 *)&CompletionCount;
+          p_SharedCommitCharge = (bool *)&CompletionCount;
         }
         goto LABEL_70;
       }
@@ -1277,8 +1277,8 @@ LABEL_164:
         v42 = v122;
         if ( (v122 & 0xF) == 0 )
         {
-          v43 = (__int64)v125;
-          PspLockJobShared((__int64)v16, (__int64)v125, (ULONG_PTR)v143);
+          v43 = v125;
+          PspLockJobShared((__int64)v16, v125, (ULONG_PTR)v143);
           v44 = 2LL;
           if ( (v16->LimitFlags & 0x10) != 0 )
           {
@@ -1379,8 +1379,8 @@ LABEL_90:
   v56 = v55 - 1;
   if ( !v56 )
   {
-    v58 = PspCheckAllocateAndQueryNotificationChannel((__int64)v125, (__int64)v16, (__int64)v210);
-    p_SharedCommitCharge = (__int128 *)v210;
+    v58 = PspCheckAllocateAndQueryNotificationChannel((__int64)v125, v16, (__int64)v210);
+    p_SharedCommitCharge = v210;
     if ( v58 < 0 )
     {
       p_SharedCommitCharge = 0LL;
@@ -1396,7 +1396,7 @@ LABEL_90:
   if ( !v57 )
   {
     v120 = (v16->JobFlags & 0x400) != 0;
-    p_SharedCommitCharge = (__int128 *)&v120;
+    p_SharedCommitCharge = &v120;
     goto LABEL_70;
   }
   if ( v57 != 5 )

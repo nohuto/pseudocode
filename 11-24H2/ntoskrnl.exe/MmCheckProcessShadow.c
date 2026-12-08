@@ -17,7 +17,7 @@ unsigned __int64 MmCheckProcessShadow()
 {
   struct _KTHREAD *CurrentThread; // rdi
   _KPROCESS *Process; // rsi
-  __int64 p_Blink; // rsi
+  _KPROCESS *v2; // rsi
   __int64 *v3; // rbx
   unsigned __int8 v4; // bl
   unsigned __int64 v5; // rbp
@@ -26,7 +26,7 @@ unsigned __int64 MmCheckProcessShadow()
   CurrentThread = KeGetCurrentThread();
   Process = CurrentThread->ApcState.Process;
   --CurrentThread->SpecialApcDisable;
-  p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+  v2 = (_KPROCESS *)((char *)Process + 1024);
   v3 = KeAbPreAcquire((__int64)&qword_140E2EEF0, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2EEF0, 17LL, 0LL) )
   {
@@ -36,9 +36,9 @@ unsigned __int64 MmCheckProcessShadow()
   {
     *((_BYTE *)v3 + 10) = 1;
   }
-  v4 = MiLockWorkingSetShared(p_Blink);
-  v5 = MiCheckProcessShadow(p_Blink, 29);
-  MiUnlockWorkingSetShared(p_Blink, v4);
+  v4 = MiLockWorkingSetShared(v2);
+  v5 = MiCheckProcessShadow((__int64)v2, 29);
+  MiUnlockWorkingSetShared((__int64)v2, v4);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2EEF0, 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared((signed __int64 *)&qword_140E2EEF0);

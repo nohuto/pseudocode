@@ -11,6 +11,6 @@ void __fastcall CProcessNode::SetRightFormat(CProcessNode *this, struct IAudioMe
 {
   ATL::CComPtrBase<IAudioMediaType>::Release((_QWORD *)this + 1);
   ATL::CComPtrBase<IAudioMediaType>::Release((_QWORD *)this + 2);
-  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 1, (__int64)a2);
-  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 2, (__int64)a2);
+  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 1, a2);
+  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 2, a2);
 }

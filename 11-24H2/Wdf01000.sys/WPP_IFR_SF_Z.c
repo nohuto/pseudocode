@@ -19,7 +19,7 @@ void __fastcall WPP_IFR_SF_Z(
   const _UNICODE_STRING *v6; // rbx
   unsigned __int64 v7; // rbp
   __int64 v11; // rsi
-  int v12; // eax
+  unsigned int v12; // eax
   __int64 Length; // r8
   wchar_t *Buffer; // rax
   const _UNICODE_STRING *v15; // rdx
@@ -28,9 +28,9 @@ void __fastcall WPP_IFR_SF_Z(
   v6 = _a1;
   v7 = flags;
   v11 = 10LL;
-  v12 = *(&WPP_GLOBAL_WDF_Control.Characteristics + 16 * ((unsigned __int64)flags >> 16) + (((flags - 1) >> 5) & 0x7FF));
-  if ( !_bittest(&v12, (flags - 1) & 0x1F)
-    || *((_BYTE *)&WPP_GLOBAL_WDF_Control.Flags + 64 * ((unsigned __int64)flags >> 16) + 1) < level )
+  v12 = WPP_GLOBAL_WDF_Control[(unsigned __int64)flags >> 16].Control.Flags[((flags - 1) >> 5) & 0x7FF];
+  if ( !_bittest((const int *)&v12, (flags - 1) & 0x1F)
+    || WPP_GLOBAL_WDF_Control[(unsigned __int64)flags >> 16].Control.Level < level )
   {
     goto LABEL_12;
   }
@@ -57,16 +57,7 @@ void __fastcall WPP_IFR_SF_Z(
 LABEL_10:
     v15 = (const _UNICODE_STRING *)&unk_1400B5F7C;
   }
-  FxWmiTraceMessage(
-    *((_QWORD *)&WPP_GLOBAL_WDF_Control.CurrentIrp + 8 * (v7 >> 16)),
-    43LL,
-    traceGuid,
-    id,
-    v15,
-    2LL,
-    Buffer,
-    Length,
-    0LL);
+  FxWmiTraceMessage(WPP_GLOBAL_WDF_Control[v7 >> 16].Control.Logger, 43LL, traceGuid, id, v15, 2LL, Buffer, Length, 0LL);
 LABEL_12:
   if ( !_a1 )
   {

@@ -14,7 +14,7 @@ _QWORD *__fastcall lambda_af3e876066c01cc16b8d026140be3958_::_lambda_af3e876066c
   __int64 v5; // rax
 
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    a1,
+    (struct _GUID *)a1,
     *a2);
   a1[1] = 0LL;
   a1[2] = 0LL;

@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall CMonitorManager::OnCheckForMonitorRestart(CMonitorManager *this)
 {
-  CAudioSessionManager *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   _QWORD *v3; // rax
   __int64 *Next; // rax
   CMonitorManager::CaptureMonitor *v5; // rbx
@@ -28,11 +28,11 @@ void __fastcall CMonitorManager::OnCheckForMonitorRestart(CMonitorManager *this)
   v7 = 0;
   ATL::CCritSecLock::Lock(&lpCriticalSection);
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x35u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x35u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
   }
   if ( *((_QWORD *)this + 16) )
   {
@@ -45,12 +45,12 @@ void __fastcall CMonitorManager::OnCheckForMonitorRestart(CMonitorManager *this)
                &v9);
       ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v8, *Next);
       v5 = v8;
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x36u,
           (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
           *((_QWORD *)v8 + 25));

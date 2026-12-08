@@ -25,7 +25,7 @@
 struct CHECKPOINT *__fastcall CHECKPOINT::Restore(struct tagWND *a1, const struct tagRECT *a2)
 {
   char v4; // bp
-  struct CHECKPOINT *v5; // rdi
+  void *v5; // rdi
   __int64 v6; // rcx
   char v7; // di
   __int64 v8; // rbx
@@ -43,7 +43,7 @@ struct CHECKPOINT *__fastcall CHECKPOINT::Restore(struct tagWND *a1, const struc
   v5 = CHECKPOINT::Get(a1);
   if ( !v5 )
   {
-    v5 = (struct CHECKPOINT *)DesktopAlloc(*((_QWORD *)a1 + 3), 0x3Cu, 1952674645LL);
+    v5 = DesktopAlloc(*((_QWORD *)a1 + 3), 0x3Cu, 1952674645LL);
     if ( !v5 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -98,8 +98,8 @@ struct CHECKPOINT *__fastcall CHECKPOINT::Restore(struct tagWND *a1, const struc
       RtlFreeHeap(*(PVOID *)(*((_QWORD *)a1 + 3) + 136LL), 0, v5);
       return 0LL;
     }
-    CHECKPOINT::Init(v5, a1, a2);
+    CHECKPOINT::Init((CHECKPOINT *)v5, a1, a2);
   }
-  CHECKPOINT::Update(v5, a1, a2);
-  return v5;
+  CHECKPOINT::Update((CHECKPOINT *)v5, a1, a2);
+  return (struct CHECKPOINT *)v5;
 }

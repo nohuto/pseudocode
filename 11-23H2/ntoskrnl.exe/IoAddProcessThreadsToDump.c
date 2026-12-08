@@ -10,16 +10,16 @@
 
 __int64 __fastcall IoAddProcessThreadsToDump(__int64 a1, __int64 a2)
 {
-  _QWORD *v2; // rdi
+  __int64 v2; // rdi
   _QWORD *v4; // rbx
   int v5; // r8d
   int v6; // eax
   __int128 v8; // [rsp+20h] [rbp-18h] BYREF
 
-  v2 = (_QWORD *)(a2 + 48);
+  v2 = a2 + 48;
   v4 = *(_QWORD **)(a2 + 48);
   v5 = 0;
-  while ( v4 != v2 )
+  while ( v4 != (_QWORD *)v2 )
   {
     v8 = 0LL;
     v6 = MmAddRangeToCrashDump(a1, (unsigned __int64)(v4 - 95), 2320LL);

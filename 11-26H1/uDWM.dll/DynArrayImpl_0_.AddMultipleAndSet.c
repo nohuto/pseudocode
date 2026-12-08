@@ -55,8 +55,8 @@ __int64 DynArrayImpl<0>::AddMultipleAndSet(__int64 a1, unsigned int a2, int a3, 
   __int64 result; // rax
   unsigned int v7; // ebp
   void *Src; // [rsp+58h] [rbp+20h] BYREF
-  va_list Srca; // [rsp+58h] [rbp+20h]
   va_list va1; // [rsp+60h] [rbp+28h] BYREF
+  va_list Srca; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(Srca, a3);

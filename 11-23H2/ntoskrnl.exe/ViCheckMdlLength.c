@@ -11,10 +11,10 @@
  *     <none>
  */
 
-__int64 __fastcall ViCheckMdlLength(__int64 *a1, unsigned __int64 a2, unsigned int a3)
+__int64 __fastcall ViCheckMdlLength(PMDL a1, unsigned __int64 a2, unsigned int a3)
 {
-  unsigned __int64 v4; // rax
-  int v5; // eax
+  unsigned __int64 ByteCount; // rax
+  ULONG v5; // eax
   unsigned int v6; // eax
 
   if ( !a3 )
@@ -23,8 +23,8 @@ __int64 __fastcall ViCheckMdlLength(__int64 *a1, unsigned __int64 a2, unsigned i
   }
   while ( a1 )
   {
-    v4 = *((unsigned int *)a1 + 10);
-    if ( a2 <= v4 )
+    ByteCount = a1->ByteCount;
+    if ( a2 <= ByteCount )
     {
       do
       {
@@ -32,8 +32,8 @@ __int64 __fastcall ViCheckMdlLength(__int64 *a1, unsigned __int64 a2, unsigned i
         {
           break;
         }
-        v5 = *((_DWORD *)a1 + 10);
-        a1 = (__int64 *)*a1;
+        v5 = a1->ByteCount;
+        a1 = a1->Next;
         v6 = v5 - a2;
         if ( v6 >= a3 )
         {
@@ -45,8 +45,8 @@ __int64 __fastcall ViCheckMdlLength(__int64 *a1, unsigned __int64 a2, unsigned i
       while ( a1 );
       return a3;
     }
-    a1 = (__int64 *)*a1;
-    a2 -= v4;
+    a1 = a1->Next;
+    a2 -= ByteCount;
   }
   return a3;
 }

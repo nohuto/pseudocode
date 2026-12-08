@@ -20,7 +20,7 @@
 __int64 __fastcall HalpAllocateAdapterCallbackV2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
   __int64 v4; // rsi
-  int *v5; // r13
+  _DWORD *v5; // r13
   unsigned __int8 v6; // al
   __int64 *v7; // rdi
   __int64 v8; // rdx
@@ -80,7 +80,7 @@ __int64 __fastcall HalpAllocateAdapterCallbackV2(__int64 a1, __int64 a2, __int64
   unsigned __int64 v63; // [rsp+60h] [rbp-A8h]
   __int128 v64; // [rsp+68h] [rbp-A0h] BYREF
   unsigned __int64 v65; // [rsp+78h] [rbp-90h]
-  int *v66; // [rsp+80h] [rbp-88h]
+  __int64 v66; // [rsp+80h] [rbp-88h]
   __int64 v67; // [rsp+88h] [rbp-80h]
   __int64 v68; // [rsp+90h] [rbp-78h]
   __int64 v69; // [rsp+98h] [rbp-70h]
@@ -90,7 +90,7 @@ __int64 __fastcall HalpAllocateAdapterCallbackV2(__int64 a1, __int64 a2, __int64
   unsigned __int8 v75; // [rsp+128h] [rbp+20h]
 
   v4 = *(_QWORD *)(a4 + 8);
-  v5 = (int *)(a4 + 48);
+  v5 = (_DWORD *)(a4 + 48);
   v6 = *(_BYTE *)(a4 + 152);
   v7 = (__int64 *)(a4 + 64);
   v8 = *(_QWORD *)(a4 + 32);
@@ -108,7 +108,7 @@ __int64 __fastcall HalpAllocateAdapterCallbackV2(__int64 a1, __int64 a2, __int64
   v16 = *(_DWORD *)(v4 + 32) + v15;
   v68 = v14;
   v69 = v11;
-  v66 = (int *)(a4 + 48);
+  v66 = a4 + 48;
   v61 = v8;
   if ( v12 )
   {
@@ -148,7 +148,7 @@ LABEL_30:
           continue;
         }
       }
-      v5 = v66;
+      v5 = (_DWORD *)v66;
       v9 = a1;
       v14 = v68;
       v11 = v69;

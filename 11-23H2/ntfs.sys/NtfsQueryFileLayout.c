@@ -98,7 +98,7 @@ __int64 __fastcall NtfsQueryFileLayout(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 1u;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v61,
                        v57,
                        (__int64)&v62,
@@ -505,7 +505,7 @@ LABEL_127:
               v61,
               (__int64 *)((char *)&v55[6] + 4),
               1,
-              (__int64 (__fastcall *)(__int64, __int64, __int64))&NtfsQueryFileLayoutWorker,
+              (__int64 (__fastcall *)(__int64, __int64, __int64))NtfsQueryFileLayoutWorker,
               (__int64)v55);
       v52 = v43;
       if ( v43 == -1073741267 )

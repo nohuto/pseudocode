@@ -41,7 +41,7 @@ __int64 __fastcall CAudioSession::GetPersistedIdentifier(char **this, unsigned _
   {
     v7 = v12;
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      &v13,
+      (struct _tagpropertykey *)&v13,
       v12,
       0xFFFFFFFFFFFFFFFFuLL,
       v5);

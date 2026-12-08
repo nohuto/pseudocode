@@ -30,7 +30,7 @@ __int64 __fastcall RemoveHitHighlighting(__int64 a1, _QWORD *a2)
   v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (LPVOID *)&v11,
          a1,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( v3 >= 0 )
   {
     Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(&v11);

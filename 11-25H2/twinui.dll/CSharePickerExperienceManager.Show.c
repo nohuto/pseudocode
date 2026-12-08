@@ -69,7 +69,7 @@ __int64 __fastcall CSharePickerExperienceManager::Show(
   RTL_SRWLOCK *v33; // [rsp+48h] [rbp-B8h] BYREF
   HWND hWnd; // [rsp+50h] [rbp-B0h] BYREF
   HSTRING string; // [rsp+58h] [rbp-A8h]
-  __int64 (__fastcall ***v36)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp-A0h]
+  struct Windows::Internal::Shell::Share::IShareExperienceCallbacks *v36; // [rsp+60h] [rbp-A0h]
   _BYTE v37[64]; // [rsp+70h] [rbp-90h] BYREF
   void *Src[3]; // [rsp+B0h] [rbp-50h] BYREF
   unsigned __int64 v39; // [rsp+C8h] [rbp-38h]
@@ -78,7 +78,7 @@ __int64 __fastcall CSharePickerExperienceManager::Show(
 
   v4 = a4;
   string = a4;
-  v36 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a3;
+  v36 = a3;
   if ( *((_DWORD *)this + 173) == 1 )
   {
     CurrentThreadId = GetCurrentThreadId();
@@ -282,7 +282,9 @@ LABEL_21:
     {
       v32 = (__int64 *)((char *)this + 608);
       v26 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v32);
-      v24 = Microsoft::WRL::AsWeak<IFileSavePickerEventSink>(v36, v26);
+      v24 = Microsoft::WRL::AsWeak<IFileSavePickerEventSink>(
+              (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v36,
+              v26);
       v11 = v24;
       if ( v24 >= 0 )
       {

@@ -33,11 +33,17 @@
  *     ObpTraceObjectReferenceIfActive
  */
 
-__int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3, _KEVENT *a4, _DWORD *a5, int a6)
+__int64 __fastcall MmFlushSection(
+        __int64 *a1,
+        unsigned __int64 *a2,
+        __int64 a3,
+        _KEVENT *a4,
+        PIO_STATUS_BLOCK a5,
+        int a6)
 {
   __int64 v7; // r15
   unsigned __int64 *v8; // rdi
-  _DWORD *v10; // r14
+  PIO_STATUS_BLOCK v10; // r14
   int v11; // r12d
   PVOID PoolMm; // rbx
   __int64 v13; // rax
@@ -81,15 +87,15 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
   }
   v10 = a5;
   v11 = a6;
-  *a5 = 0;
-  *((_QWORD *)v10 + 1) = 0LL;
+  a5->Status = 0;
+  v10->Information = 0LL;
   if ( a4 )
   {
     if ( (v11 & 1) != 0 )
     {
       KeSetEvent(a4, 0, 0);
       result = 3221225716LL;
-      *v10 = -1073741580;
+      v10->Status = STATUS_INVALID_PARAMETER_6;
       return result;
     }
     PoolMm = ExAllocatePoolMm(
@@ -101,7 +107,7 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
     {
       KeSetEvent(a4, 0, 0);
       result = 3221225626LL;
-      *v10 = -1073741670;
+      v10->Status = STATUS_INSUFFICIENT_RESOURCES;
       return result;
     }
   }
@@ -110,7 +116,7 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
     PoolMm = 0LL;
   }
   LOBYTE(a5) = 0;
-  v13 = MiLockSectionControlArea(a1, 1, (KIRQL *)&a5);
+  v13 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a1, 1, (KIRQL *)&a5);
   if ( v13 )
   {
     if ( (*(_DWORD *)(v13 + 56) & 3) != 0 || !*(_QWORD *)(v13 + 32) )
@@ -146,13 +152,13 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
       {
         v25 = MiFlushSection(*((__int64 *)&v33 + 1), v34, v15, v14, (__int64)PoolMm, v11, 0LL, v10);
 LABEL_26:
-        if ( v25 < 0 || *((_QWORD *)v10 + 1) )
+        if ( v25 < 0 || v10->Information )
         {
-          *((_QWORD *)v10 + 1) += (unsigned int)(DWORD2(v35) << 12);
+          v10->Information += (unsigned int)(DWORD2(v35) << 12);
         }
         else
         {
-          *((_QWORD *)v10 + 1) = v7;
+          v10->Information = v7;
         }
         BYTE4(CurrentThread[1].Queue) = v36;
         if ( PoolMm )
@@ -235,7 +241,7 @@ LABEL_16:
         while ( v28 != v27 );
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v22 - 48, 0xFFFFFFFFLL, 1666411853LL);
+          ObpPushStackInfo(v22 - 48, -1, 0x63536D4Du);
           CurrentThread = v32;
           v7 = v37;
           goto LABEL_26;

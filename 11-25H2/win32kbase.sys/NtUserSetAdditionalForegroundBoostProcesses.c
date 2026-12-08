@@ -26,94 +26,92 @@ ULONG NtUserSetAdditionalForegroundBoostProcesses(HWND WindowHandle)
   PVOID *v5; // r14
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 (*v10)(void); // rax
-  __int64 v11; // r8
-  int v12; // eax
-  __int64 v14; // rdx
-  void *v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r13
-  ULONG v18; // ebx
-  __int64 v19; // rcx
+  __int64 (*v8)(void); // rax
+  __int64 v9; // r8
+  int v10; // eax
+  __int64 v12; // rdx
+  void *v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // r13
+  ULONG v16; // ebx
+  __int64 v17; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v21; // rdx
-  __int64 v22; // r9
-  __int64 v23; // r8
-  _BYTE **v24; // rcx
-  struct _EPROCESS **v25; // r9
-  __int64 v26; // rbx
+  __int64 v19; // rdx
+  __int64 v20; // r9
+  __int64 v21; // r8
+  _BYTE **v22; // rcx
+  struct _EPROCESS **v23; // r9
+  __int64 v24; // rbx
   unsigned int i; // eax
-  int v28; // ecx
+  int v26; // ecx
   __int64 j; // rsi
-  NTSTATUS v30; // eax
-  unsigned __int8 v31; // al
-  void **v32; // rsi
-  bool v33; // zf
+  NTSTATUS v28; // eax
+  unsigned __int8 v29; // al
+  void **v30; // rsi
+  bool v31; // zf
   PVOID Object; // [rsp+38h] [rbp-180h] BYREF
-  char v35[8]; // [rsp+48h] [rbp-170h] BYREF
-  __int64 v36; // [rsp+50h] [rbp-168h]
-  __int64 v37; // [rsp+60h] [rbp-158h]
-  __int64 v38[3]; // [rsp+68h] [rbp-150h] BYREF
+  char v33[8]; // [rsp+48h] [rbp-170h] BYREF
+  __int64 v34; // [rsp+50h] [rbp-168h]
+  __int64 v35; // [rsp+60h] [rbp-158h]
+  __int64 v36[3]; // [rsp+68h] [rbp-150h] BYREF
   HANDLE Handle[32]; // [rsp+80h] [rbp-138h] BYREF
-  unsigned __int64 v40; // [rsp+1D0h] [rbp+18h]
+  unsigned __int64 v38; // [rsp+1D0h] [rbp+18h]
 
-  v40 = v2;
+  v38 = v2;
   v3 = v1;
   v5 = 0LL;
-  v37 = 0LL;
+  v35 = 0LL;
   memset(Handle, 0, sizeof(Handle));
-  v10 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7, v6, v8, v9) + 48) + 5232LL);
-  if ( v10 )
+  v8 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7, v6) + 48) + 5232LL);
+  if ( v8 )
   {
-    v12 = v10();
+    v10 = v8();
   }
   else
   {
-    v12 = 50;
+    v10 = 50;
   }
-  if ( v12 )
+  if ( v10 )
   {
-    UserSetLastError(v12);
+    UserSetLastError(v10);
     return 0;
   }
   LODWORD(Object) = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared(v38, 0LL, v11);
-  v17 = ValidateHwndEx((__int64)WindowHandle, 1LL, 0LL);
-  if ( v17 )
+  EnterLeaveCritShared::EnterLeaveCritShared(v36, 0LL, v9);
+  v15 = ValidateHwndEx((__int64)WindowHandle, 1LL, 0LL);
+  if ( v15 )
   {
-    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v35, v14, v16);
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v19);
-    v23 = CurrentProcessWin32Process;
+    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v33, v12, v14);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v17);
+    v21 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {
-      v21 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-      v23 = v21 & CurrentProcessWin32Process;
+      v19 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+      v21 = v19 & CurrentProcessWin32Process;
     }
-    if ( *(_QWORD *)(*(_QWORD *)(v17 + 16) + 464LL) != v23
-      || GetTopLevelWindow(v17, v21, v23, v22) != (__int64 (__fastcall *)(__int64))v17
+    if ( *(_QWORD *)(*(_QWORD *)(v15 + 16) + 464LL) != v21
+      || GetTopLevelWindow(v15, v19, v21, v20) != (__int64 (__fastcall *)(__int64))v15
       || (unsigned int)v3 > 0x20 )
     {
-      v28 = 87;
+      v26 = 87;
       goto LABEL_43;
     }
     if ( !(_DWORD)v3 )
     {
 LABEL_33:
-      v31 = GroupedProcessForegroundBoost::Update((unsigned __int64 **)v17, (struct tagWND *)(unsigned int)v3, v5, v25);
-      v18 = v31;
-      if ( !v31 && (_DWORD)v3 )
+      v29 = GroupedProcessForegroundBoost::Update((unsigned __int64 **)v15, (struct tagWND *)(unsigned int)v3, v5, v23);
+      v16 = v29;
+      if ( !v29 && (_DWORD)v3 )
       {
-        v32 = v5;
+        v30 = v5;
         do
         {
-          v15 = *v32;
-          if ( *v32 )
+          v13 = *v30;
+          if ( *v30 )
           {
-            ObfDereferenceObject(v15);
+            ObfDereferenceObject(v13);
           }
-          ++v32;
+          ++v30;
           --v3;
         }
         while ( v3 );
@@ -123,70 +121,70 @@ LABEL_39:
       {
         GreDeleteFastMutex((char *)v5);
       }
-      v33 = v35[0] == 0;
+      v31 = v33[0] == 0;
       goto LABEL_44;
     }
-    v26 = 8 * v3;
+    v24 = 8 * v3;
     if ( 8 * v3 )
     {
-      if ( ((unsigned __int8)v40 & (PsGetCurrentProcessWow64Process(v24) == 0 ? 3 : 0)) != 0 )
+      if ( ((unsigned __int8)v38 & (PsGetCurrentProcessWow64Process(v22) == 0 ? 3 : 0)) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v24 = (_BYTE **)MmUserProbeAddress;
-      if ( v26 + v40 <= MmUserProbeAddress )
+      v22 = (_BYTE **)MmUserProbeAddress;
+      if ( v24 + v38 <= MmUserProbeAddress )
       {
-        v24 = (_BYTE **)(v26 + v40);
-        if ( v26 + v40 >= v40 )
+        v22 = (_BYTE **)(v24 + v38);
+        if ( v24 + v38 >= v38 )
         {
           goto LABEL_21;
         }
-        v24 = (_BYTE **)MmUserProbeAddress;
+        v22 = (_BYTE **)MmUserProbeAddress;
       }
-      LOBYTE(v24) = **v24;
+      LOBYTE(v22) = **v22;
     }
 LABEL_21:
     for ( i = 0; i < (unsigned int)v3; ++i )
     {
-      v24 = *(_BYTE ***)(v40 + 8LL * i);
-      Handle[i] = v24;
+      v22 = *(_BYTE ***)(v38 + 8LL * i);
+      Handle[i] = v22;
     }
-    v5 = (PVOID *)Win32AllocPoolWithQuotaZInitImpl((__int64)v24, 8 * v3, 1734767445LL);
+    v5 = (PVOID *)Win32AllocPoolWithQuotaZInitImpl((__int64)v22, 8 * v3, 1734767445LL);
     if ( !v5 )
     {
-      v28 = 8;
+      v26 = 8;
 LABEL_43:
-      v18 = 0;
-      UserSetLastError(v28);
-      v33 = v35[0] == 0;
+      v16 = 0;
+      UserSetLastError(v26);
+      v31 = v33[0] == 0;
 LABEL_44:
-      if ( !v33 )
+      if ( !v31 )
       {
-        --*(_DWORD *)(v36 + 28);
+        --*(_DWORD *)(v34 + 28);
       }
       goto LABEL_46;
     }
     for ( j = 0LL; (unsigned int)j < (unsigned int)v3; j = (unsigned int)(j + 1) )
     {
       Object = 0LL;
-      v30 = ObReferenceObjectByHandle(Handle[j], 0x200u, (POBJECT_TYPE)PsProcessType, 1, &Object, 0LL);
+      v28 = ObReferenceObjectByHandle(Handle[j], 0x200u, (POBJECT_TYPE)PsProcessType, 1, &Object, 0LL);
       v5[j] = Object;
-      if ( v30 < 0 )
+      if ( v28 < 0 )
       {
         while ( (_DWORD)j )
         {
           LODWORD(j) = j - 1;
           ObfDereferenceObject(v5[(unsigned int)j]);
         }
-        v18 = 0;
+        v16 = 0;
         UserSetLastError(87);
         goto LABEL_39;
       }
     }
     goto LABEL_33;
   }
-  v18 = 0;
+  v16 = 0;
 LABEL_46:
-  UserSessionSwitchLeaveCritWithNonPaged((__int64)v15, v14, v16);
-  return v18;
+  UserSessionSwitchLeaveCritWithNonPaged((__int64)v13, v12, v14);
+  return v16;
 }

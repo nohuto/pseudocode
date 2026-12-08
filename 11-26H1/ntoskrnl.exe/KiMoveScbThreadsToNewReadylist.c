@@ -20,7 +20,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
   unsigned int ReadySummary; // edi
   bool v5; // r13
   char v6; // r14
-  _LIST_ENTRY *v10; // r12
+  struct _LIST_ENTRY *v10; // r12
   char v11; // r15
   unsigned int v12; // eax
   __int64 v13; // r11
@@ -107,7 +107,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
         v28 = Flink;
         if ( v5 )
         {
-          KiInsertDeferredReadyList((__int64 *)a4, p_Blink);
+          KiInsertDeferredReadyList(a4, p_Blink);
 LABEL_13:
           v14 = v34;
           continue;
@@ -131,7 +131,7 @@ LABEL_13:
             }
             while ( v25 );
           }
-          KiAddThreadToPrcbQueue((__int64)a3, v24, SBYTE3(v31[-2].Blink), 0, v23 != 0, &v33);
+          KiAddThreadToPrcbQueue(a3, v24, SBYTE3(v31[-2].Blink), 0, v23 != 0, &v33);
           if ( (WORD2(xmmword_140FC1C10) & 0x800) != 0 )
           {
             EtwTraceReadyQueueInsertion(v32, a3->Number, v33, 0LL);
@@ -150,7 +150,7 @@ LABEL_13:
           || (*v20 = v18,
               v21 = (char *)v10 + v29,
               v18->Blink = (struct _LIST_ENTRY *)v20,
-              (*(struct _LIST_ENTRY **)((char *)&v10->Flink + v29))->Blink != (_LIST_ENTRY *)((char *)v10 + v29))
+              (*(struct _LIST_ENTRY **)((char *)&v10->Flink + v29))->Blink != (struct _LIST_ENTRY *)((char *)v10 + v29))
           || (v22 = (char **)*((_QWORD *)v21 + 1), *v22 != v21)
           || v18->Flink->Blink != v18
           || *v20 != v18 )

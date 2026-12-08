@@ -22,11 +22,11 @@ __int64 __fastcall WLGeneric_PowerTransition_Welcome_Execute(struct _StateMachin
   __int64 v7; // r8
   char v8; // r9
 
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_b6dffc3061183940e793a456085d8819_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_b6dffc3061183940e793a456085d8819_Traceguids);
   }
   v2 = *((_QWORD *)a1 + 1);
   WlDisplayPowerMessageStatus(

@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall GetMicArrayGeometryInfo(_QWORD *a1, unsigned int a2, _QWORD *a3)
+__int64 __fastcall GetMicArrayGeometryInfo(PKSFILTER a1, unsigned int a2, _QWORD *a3)
 {
   __int64 v4; // rcx
   unsigned int v5; // eax
@@ -16,11 +16,11 @@ __int64 __fastcall GetMicArrayGeometryInfo(_QWORD *a1, unsigned int a2, _QWORD *
   __int64 v8; // rax
   __int64 v10; // rcx
 
-  if ( !a1 || a2 >= *(_DWORD *)(*a1 + 32LL) )
+  if ( !a1 || a2 >= a1->Descriptor->PinDescriptorsCount )
   {
     return 3221226021LL;
   }
-  v4 = *(_QWORD *)(a1[2] + 16LL);
+  v4 = *((_QWORD *)a1->Context + 2);
   v5 = 0;
   v6 = *(_DWORD *)(v4 + 192);
   v7 = *(_QWORD *)(v4 + 200);

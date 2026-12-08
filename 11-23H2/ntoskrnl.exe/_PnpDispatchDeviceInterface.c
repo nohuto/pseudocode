@@ -17,7 +17,7 @@
 
 __int64 __fastcall PnpDispatchDeviceInterface(__int64 a1, const wchar_t *a2, __int64 a3, int a4, __int64 a5)
 {
-  const WCHAR *v6; // rdx
+  __int64 (__fastcall *v6)(__int64, __int64, int); // rdx
   const WCHAR *v7; // r8
   int v8; // r9d
   __int64 v9; // r9
@@ -117,13 +117,13 @@ __int64 __fastcall PnpDispatchDeviceInterface(__int64 a1, const wchar_t *a2, __i
             if ( *(_QWORD *)a5 )
             {
               *(_QWORD *)&v18 = *(_QWORD *)a5;
-              v6 = (const WCHAR *)PnpCmMatchCallbackRoutine;
+              v6 = PnpCmMatchCallbackRoutine;
               v7 = (const WCHAR *)&v18;
               *((_QWORD *)&v18 + 1) = *(_QWORD *)(a5 + 8);
             }
             DeviceInterfaceMappedProperty = CmGetMatchingDeviceInterfaceList(
                                               a1,
-                                              v6,
+                                              (const WCHAR *)v6,
                                               v7,
                                               *(const WCHAR **)(a5 + 16),
                                               *(_DWORD *)(a5 + 24),

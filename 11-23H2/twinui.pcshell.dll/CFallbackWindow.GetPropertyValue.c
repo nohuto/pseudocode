@@ -57,7 +57,7 @@ LABEL_15:
     VisibleApp = CFallbackWindow::_GetVisibleApp(
                    (CFallbackWindow *)((char *)this - 88),
                    (struct IImmersiveApplication **)AddressOf);
-    if ( LoadStringW(&_ImageBase, (VisibleApp >= 0) + 9102, Buffer, 260) )
+    if ( LoadStringW((HINSTANCE)&_ImageBase, (VisibleApp >= 0) + 9102, Buffer, 260) )
     {
       v10 = SysAllocString(Buffer);
       if ( v10 )

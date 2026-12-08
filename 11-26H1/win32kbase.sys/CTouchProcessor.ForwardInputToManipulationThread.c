@@ -50,22 +50,21 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
   char *v31; // rcx
   PVOID v32; // rax
   __int64 v33; // rdx
-  __int64 v34; // r8
-  char v35; // bl
-  char v36; // di
+  char v34; // bl
+  char v35; // di
   __int64 UserSessionState; // rax
-  unsigned int v39; // [rsp+54h] [rbp-65h]
-  __int64 v40; // [rsp+58h] [rbp-61h]
-  __int64 v41; // [rsp+60h] [rbp-59h]
-  __int64 v42; // [rsp+68h] [rbp-51h] BYREF
-  int v43; // [rsp+70h] [rbp-49h]
-  int v44; // [rsp+74h] [rbp-45h]
-  int v45; // [rsp+78h] [rbp-41h]
-  int v46; // [rsp+7Ch] [rbp-3Dh]
-  __int128 v47; // [rsp+80h] [rbp-39h]
-  __int128 v48; // [rsp+90h] [rbp-29h]
-  __int16 v49; // [rsp+120h] [rbp+67h]
-  unsigned int v51; // [rsp+138h] [rbp+7Fh]
+  unsigned int v38; // [rsp+54h] [rbp-65h]
+  __int64 v39; // [rsp+58h] [rbp-61h]
+  __int64 v40; // [rsp+60h] [rbp-59h]
+  __int64 v41; // [rsp+68h] [rbp-51h] BYREF
+  int v42; // [rsp+70h] [rbp-49h]
+  int v43; // [rsp+74h] [rbp-45h]
+  int v44; // [rsp+78h] [rbp-41h]
+  int v45; // [rsp+7Ch] [rbp-3Dh]
+  __int128 v46; // [rsp+80h] [rbp-39h]
+  __int128 v47; // [rsp+90h] [rbp-29h]
+  __int16 v48; // [rsp+120h] [rbp+67h]
+  unsigned int v50; // [rsp+138h] [rbp+7Fh]
 
   v6 = CTouchProcessor::CountMTNodesReadyForRouting((CTouchProcessor *)a1, (const struct CPointerInputFrame *)a2);
   if ( !v6 )
@@ -77,10 +76,10 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3118);
   }
   v7 = (CTouchProcessor *)(v6 - 1);
-  if ( (unsigned __int64)(240LL * (_QWORD)v7) > 0xFFFFFFFF || (v8 = 240 * (_DWORD)v7 + 408, v39 = v8, v8 < 0x198) )
+  if ( (unsigned __int64)(240LL * (_QWORD)v7) > 0xFFFFFFFF || (v8 = 240 * (_DWORD)v7 + 408, v38 = v8, v8 < 0x198) )
   {
     v8 = 0;
-    v39 = 0;
+    v38 = 0;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3130);
   }
   if ( (unsigned __int64)v8 > *(_QWORD *)(a1 + 136) )
@@ -100,18 +99,18 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
     }
     if ( !*(_QWORD *)(a1 + 128) )
     {
-      v35 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v34 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
          && WPP_GLOBAL_Control->Level >= 2u;
       v30 = &WPP_RECORDER_INITIALIZED;
-      v36 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( v35 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v35 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v34 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v33, v34);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v33);
         LODWORD(v30) = WPP_RECORDER_AND_TRACE_SF_D(
                          WPP_GLOBAL_Control->Logger,
+                         v34,
                          v35,
-                         v36,
                          *(void **)(UserSessionState + 70512),
                          2u,
                          4u,
@@ -124,10 +123,10 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
     *(_QWORD *)(a1 + 136) = v8;
   }
   v9 = *(_QWORD *)(a1 + 128);
-  v41 = v9;
+  v40 = v9;
   *(_DWORD *)v9 = a3;
-  v51 = CTouchProcessor::CalcManipulationInputInfoSize(v7, v6);
-  if ( v8 <= v51 )
+  v50 = CTouchProcessor::CalcManipulationInputInfoSize(v7, v6);
+  if ( v8 <= v50 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3155);
   }
@@ -137,7 +136,7 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
   CTouchProcessor::BuildManipulationInputInfo(
     v15,
     (struct tagMANIPULATION_INPUT_INFO *)(v9 + 8),
-    v51,
+    v50,
     (const struct CPointerInputFrame *)a2);
   InputTraceLogging::TelemetryDebug::Pointer::SendFrameToUserMode(
     (const struct TELEMETRY_POINTER_FRAME_TIMES *)(a2 + 72),
@@ -151,8 +150,8 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
   v19 = 0;
   v20 = 0;
   v21 = *(_OWORD *)(v9 + 184);
-  v47 = *(_OWORD *)(v9 + 168);
-  v48 = v21;
+  v46 = *(_OWORD *)(v9 + 168);
+  v47 = v21;
   if ( !*(_DWORD *)(v9 + 156) )
   {
     goto LABEL_13;
@@ -162,8 +161,8 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
   v27 = 0;
   do
   {
-    v40 = 240LL * v27;
-    v49 = *(_WORD *)(v40 + v14 + 164);
+    v39 = 240LL * v27;
+    v48 = *(_WORD *)(v39 + v14 + 164);
     if ( !tagDomLock::IsLockedShared(v25) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 8624);
@@ -171,7 +170,7 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
     v28 = (_QWORD *)*v26;
     if ( (_QWORD *)*v26 != v26 )
     {
-      while ( *((_WORD *)v28 + 16) != v49 )
+      while ( *((_WORD *)v28 + 16) != v48 )
       {
         v28 = (_QWORD *)*v28;
         if ( v28 == v26 )
@@ -187,7 +186,7 @@ int __fastcall CTouchProcessor::ForwardInputToManipulationThread(__int64 a1, __i
     }
 LABEL_23:
     v18 = 2LL;
-    v29 = *(_DWORD *)(v40 + v14 + 172);
+    v29 = *(_DWORD *)(v39 + v14 + 172);
     if ( (v29 & 2) != 0 )
     {
       v20 = 1;
@@ -199,27 +198,27 @@ LABEL_23:
     ++v27;
   }
   while ( v27 < *(_DWORD *)(v14 + 148) );
-  v8 = v39;
-  v9 = v41;
+  v8 = v38;
+  v9 = v40;
   if ( !v19 )
   {
 LABEL_13:
-    if ( (_DWORD)v47 != 3 || !v20 )
+    if ( (_DWORD)v46 != 3 || !v20 )
     {
       LOBYTE(v18) = 19;
-      v22 = HMValidateHandleNoSecure(v48, v18);
+      v22 = HMValidateHandleNoSecure(v47, v18);
       if ( v22 && (v23 = *(_QWORD *)(v22 + 480)) != 0 )
       {
-        v45 = *(_DWORD *)(v23 + 976);
+        v44 = *(_DWORD *)(v23 + 976);
         v24 = *(_DWORD *)(v14 + 152) & 1;
-        v46 = 0;
-        v42 = v48;
-        v44 = -v24;
-        v43 = v47;
-        SendMessageTo(19LL, &v42, 24LL);
+        v45 = 0;
+        v41 = v47;
+        v43 = -v24;
+        v42 = v46;
+        SendMessageTo(19LL, &v41, 24LL);
         *(_DWORD *)(v23 + 980) = 0;
       }
-      else if ( HIDWORD(v47) != 0x800000 )
+      else if ( HIDWORD(v46) != 0x800000 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3225);
       }

@@ -19,20 +19,19 @@ __int64 __fastcall MiGetPageForHeader(ULONG_PTR *a1, int a2, int a3, __int64 a4)
 {
   struct _KTHREAD *CurrentThread; // r14
   __int64 SystemPage; // rbx
-  __int64 v9; // rdx
   char EffectivePagePriorityThread; // r14
   unsigned __int8 CurrentIrql; // di
-  _OWORD v13[4]; // [rsp+20h] [rbp-48h] BYREF
-  unsigned int v14; // [rsp+88h] [rbp+20h] BYREF
+  _OWORD v12[4]; // [rsp+20h] [rbp-48h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+88h] [rbp+20h] BYREF
 
-  v13[0] = 0LL;
+  v12[0] = 0LL;
   if ( !MiObtainFaultCharges(a1, 1uLL, 1, a4) )
   {
     return -1LL;
   }
   CurrentThread = KeGetCurrentThread();
-  MiInitializePageColorBase((__int64)&CurrentThread->ApcState.Process[2].ReadyListHead.Blink, 3, a2, (__int64)v13);
-  SystemPage = MiGetSystemPage((__int64)a1, a3, (__int64)v13);
+  MiInitializePageColorBase((__int64)&CurrentThread->ApcState.Process[2].ReadyListHead.Blink, 3, a2, (__int64)v12);
+  SystemPage = MiGetSystemPage((__int64)a1, a3, (__int64)v12);
   if ( !SystemPage )
   {
     MiReturnFaultCharges((__int64)a1, 1uLL, 1LL);
@@ -42,12 +41,12 @@ __int64 __fastcall MiGetPageForHeader(ULONG_PTR *a1, int a2, int a3, __int64 a4)
   if ( a3 )
   {
     CurrentIrql = 17;
-    v14 = 0;
+    v13.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(SystemPage + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v14);
+        KeYieldProcessorEx(&v13);
       }
       while ( *(__int64 *)(SystemPage + 24) < 0 );
     }
@@ -55,7 +54,6 @@ __int64 __fastcall MiGetPageForHeader(ULONG_PTR *a1, int a2, int a3, __int64 a4)
   else
   {
     CurrentIrql = KeGetCurrentIrql();
-    v9 = 2LL;
     if ( CurrentIrql != 2 )
     {
       __writecr8(2uLL);
@@ -64,12 +62,12 @@ __int64 __fastcall MiGetPageForHeader(ULONG_PTR *a1, int a2, int a3, __int64 a4)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v14 = 0;
+    v13.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(SystemPage + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v14);
+        KeYieldProcessorEx(&v13);
       }
       while ( *(__int64 *)(SystemPage + 24) < 0 );
     }
@@ -78,8 +76,7 @@ __int64 __fastcall MiGetPageForHeader(ULONG_PTR *a1, int a2, int a3, __int64 a4)
   *(_QWORD *)(SystemPage + 16) = 0LL;
   if ( (*(_QWORD *)(SystemPage + 40) & 0x20000000000000LL) == 0 )
   {
-    v9 = (unsigned int)(EffectivePagePriorityThread << 24);
-    *(_DWORD *)(SystemPage + 32) = v9 ^ (*(_DWORD *)(SystemPage + 32) ^ (EffectivePagePriorityThread << 24)) & 0xF8FFFFFF;
+    *(_DWORD *)(SystemPage + 32) = (EffectivePagePriorityThread << 24) ^ (*(_DWORD *)(SystemPage + 32) ^ (EffectivePagePriorityThread << 24)) & 0xF8FFFFFF;
   }
   *(_QWORD *)(SystemPage + 8) = 0LL;
   *(_QWORD *)(SystemPage + 24) |= 0x4000000000000000uLL;
@@ -88,8 +85,7 @@ __int64 __fastcall MiGetPageForHeader(ULONG_PTR *a1, int a2, int a3, __int64 a4)
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v9) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

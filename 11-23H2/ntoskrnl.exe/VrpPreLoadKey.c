@@ -40,7 +40,7 @@ __int64 __fastcall VrpPreLoadKey(__int64 *a1, __int64 a2)
   const UNICODE_STRING *v5; // rcx
   UNICODE_STRING *v6; // r13
   int NamespaceNodePlaceholderKey; // esi
-  __int64 v8; // r15
+  _EX_RUNDOWN_REF *v8; // r15
   const wchar_t *v10; // rcx
   unsigned __int16 v11; // ax
   const UNICODE_STRING *v12; // r14
@@ -171,14 +171,14 @@ __int64 __fastcall VrpPreLoadKey(__int64 *a1, __int64 a2)
     v64[1] = 0;
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140C04420, (unsigned __int8 *)byte_14003A6B3, &v59, 0LL, 4u, v60);
   }
-  VrpGetNextToken((unsigned __int16 *)P, &v38, (__int64)&String1);
+  VrpGetNextToken((unsigned __int16 *)P, &v38, &String1);
   if ( !RtlEqualUnicodeString(&String1, &VrpRegistryString, 1u) )
   {
 LABEL_40:
     NamespaceNodePlaceholderKey = -1073741790;
     goto LABEL_42;
   }
-  VrpGetNextToken((unsigned __int16 *)P, &v38, (__int64)&String1);
+  VrpGetNextToken((unsigned __int16 *)P, &v38, &String1);
   if ( RtlEqualUnicodeString(&String1, &VrpAppString, 1u) || RtlEqualUnicodeString(&String1, &VrpWcString, 1u) )
   {
     NamespaceNodePlaceholderKey = 0;
@@ -187,7 +187,7 @@ LABEL_40:
   if ( (*(_DWORD *)(v4 + 24) & 0x10) != 0 )
   {
     NamespaceNodePlaceholderKey = 0;
-    v8 = a2;
+    v8 = (_EX_RUNDOWN_REF *)a2;
     goto LABEL_9;
   }
   v12 = &VrpMachineString;
@@ -226,7 +226,7 @@ LABEL_53:
 LABEL_7:
     if ( ((NamespaceNodePlaceholderKey + 0x80000000) & 0x80000000) != 0 || NamespaceNodePlaceholderKey == -1073740541 )
     {
-      v8 = a2;
+      v8 = (_EX_RUNDOWN_REF *)a2;
       goto LABEL_9;
     }
     goto LABEL_42;
@@ -443,7 +443,7 @@ LABEL_7:
   }
   NamespaceNodePlaceholderKey = -1073741670;
 LABEL_42:
-  v8 = a2;
+  v8 = (_EX_RUNDOWN_REF *)a2;
   if ( v43 )
   {
     VrpDestroyNamespaceNode((unsigned __int64 *)a2, (__int64)v43);
@@ -451,11 +451,11 @@ LABEL_42:
 LABEL_9:
   if ( v34 )
   {
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v8 + 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v8[2], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v8 + 16));
+      ExfTryToWakePushLock(v8 + 2);
     }
-    KeAbPostRelease(v8 + 16);
+    KeAbPostRelease((ULONG_PTR)&v8[2]);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
   if ( ((NamespaceNodePlaceholderKey + 0x80000000) & 0x80000000) == 0

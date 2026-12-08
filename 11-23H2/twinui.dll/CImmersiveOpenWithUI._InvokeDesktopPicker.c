@@ -17,7 +17,7 @@ void __fastcall CImmersiveOpenWithUI::_InvokeDesktopPicker(CImmersiveOpenWithUI 
   _BYTE v8[528]; // [rsp+460h] [rbp-228h] BYREF
 
   SHExpandEnvironmentStringsW((__int64)L"%ProgramFiles%", (__int64)v8, 260LL);
-  if ( LoadStringW(&_ImageBase, 0xC2Eu, Buffer, 260) && LoadStringW(&_ImageBase, 0xC33u, v6, 260) )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, 0xC2Eu, Buffer, 260) && LoadStringW((HINSTANCE)&_ImageBase, 0xC33u, v6, 260) )
   {
     v2 = v6[0];
     v3 = v6;

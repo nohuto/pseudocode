@@ -13,7 +13,7 @@ void __fastcall ANCHORED_ICON_FOR_MOVE::~ANCHORED_ICON_FOR_MOVE(ANCHORED_ICON_FO
   v1 = (char *)this + 16;
   if ( *((_QWORD *)this + 2) )
   {
-    SafeRelease<IViewSettings>((__int64 *)this + 2);
+    SafeRelease<IViewSettings>((IUnknown *)this + 2);
     *((_DWORD *)v1 + 2) = -1;
   }
 }

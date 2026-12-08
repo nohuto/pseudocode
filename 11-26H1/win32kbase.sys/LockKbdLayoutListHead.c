@@ -21,7 +21,7 @@ struct tagKL *__fastcall LockKbdLayoutListHead(struct tagWINDOWSTATION *a1, stru
   }
   else
   {
-    v4 = (char *)(W32GetUserSessionState(0LL, a2, a3) + 15720);
+    v4 = (char *)(W32GetUserSessionState(0LL, a2) + 15720);
     v5 = 0LL;
   }
   v7[0] = v4;

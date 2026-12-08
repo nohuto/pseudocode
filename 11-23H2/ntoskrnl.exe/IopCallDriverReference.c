@@ -26,7 +26,7 @@ __int64 __fastcall IopCallDriverReference(PDEVICE_OBJECT DeviceObject, PIRP Irp,
   {
     ObfReferenceObjectWithTag(a4, 'tlfD');
   }
-  IopSetIrpPriorityHintFromFileObject((__int64)a4, (__int64)Irp);
+  IopSetIrpPriorityHintFromFileObject((PFILE_OBJECT)a4, (__int64)Irp);
   if ( IoGetIoPriorityHint(Irp) < IoPriorityNormal )
   {
     if ( Irp->RequestorMode

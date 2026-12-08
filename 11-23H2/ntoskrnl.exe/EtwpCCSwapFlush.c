@@ -11,7 +11,7 @@
 
 __int64 __fastcall EtwpCCSwapFlush(_DWORD *a1, int a2)
 {
-  int v3; // eax
+  ULONG v3; // eax
   __int64 result; // rax
   unsigned int v5; // ebx
   unsigned int v6; // edi
@@ -19,15 +19,13 @@ __int64 __fastcall EtwpCCSwapFlush(_DWORD *a1, int a2)
   __int64 v9; // r8
   __int64 v10; // rcx
   char v11[8]; // [rsp+30h] [rbp-28h] BYREF
-  _DWORD *v12; // [rsp+38h] [rbp-20h] BYREF
-  int v13; // [rsp+40h] [rbp-18h]
-  int v14; // [rsp+44h] [rbp-14h]
+  struct _EVENT_DATA_DESCRIPTOR v12; // [rsp+38h] [rbp-20h] BYREF
 
   v11[0] = 0;
-  v12 = a1 + 4;
+  v12.Ptr = (ULONGLONG)(a1 + 4);
   v3 = *a1 - 16;
-  v14 = 0;
-  v13 = v3;
+  v12.Reserved = 0;
+  v12.Size = v3;
   result = EtwpHostSiloState;
   v5 = *(_DWORD *)(EtwpHostSiloState + 4248);
   while ( _BitScanForward(&v8, v5) )
@@ -47,7 +45,7 @@ __int64 __fastcall EtwpCCSwapFlush(_DWORD *a1, int a2)
         {
           if ( *(_DWORD *)(result + 200) == a2 )
           {
-            EtwpLogKernelEvent((unsigned int)&v12, EtwpHostSiloState, v6, 1, 1317, 514);
+            EtwpLogKernelEvent(&v12, EtwpHostSiloState, v6, 1u, 1317, 514);
           }
           result = (__int64)EtwpCloseLogger(v6, EtwpHostSiloState, v11[0]);
         }

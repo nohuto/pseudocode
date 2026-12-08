@@ -89,7 +89,7 @@ LABEL_7:
         }
         return v7;
       }
-      v6 = RaidUnitSetDevicePowerIrp((__int64)v4, (__int64)Irp);
+      v6 = RaidUnitSetDevicePowerIrp((__int64)v4, Irp);
     }
     else
     {

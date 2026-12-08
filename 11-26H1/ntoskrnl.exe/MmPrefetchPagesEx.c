@@ -104,7 +104,7 @@ LABEL_17:
         MiDereferenceInPageAutoBoostLock((volatile signed __int64 *)&v10->Header.Lock);
         if ( (v15 & 2) != 0 )
         {
-          KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+          KiLeaveCriticalRegionUnsafe(CurrentThread);
         }
         if ( (v15 & 4) != 0 )
         {

@@ -195,7 +195,7 @@ LABEL_37:
             }
             (*(void (__fastcall **)(_QWORD, int *))v43)(*(_QWORD *)v10, &v51);
           }
-          DpiCallDrvSetBrightness((__int64)a1, DeviceExtension[4542]);
+          DpiCallDrvSetBrightness(a1, DeviceExtension[4542]);
         }
         return 0;
       }
@@ -262,7 +262,7 @@ LABEL_111:
     DeviceExtension[4540] = v50 != 0;
     if ( v5 )
     {
-      DpiCallDrvSetBacklightOptimizationLevel((__int64)a1, v5, 0);
+      DpiCallDrvSetBacklightOptimizationLevel(a1, v5, 0);
     }
     return 0;
   }
@@ -290,7 +290,7 @@ LABEL_111:
     }
     else
     {
-      return (unsigned int)DpiCallDrvSetBacklightOptimizationLevel((__int64)a1, v5, Value);
+      return (unsigned int)DpiCallDrvSetBacklightOptimizationLevel(a1, v5, Value);
     }
   }
   v15 = Type - 1;
@@ -357,7 +357,7 @@ LABEL_55:
     v28 = (union _D3DKMT_BRIGHTNESS_INFO::$2FE0A4461106716E7D3404DF4AA5DF99 *)&a2->PossibleLevels;
     if ( !v6 )
     {
-      v14 = DpiCallDrvSetBrightness((__int64)a1, v28->PossibleLevels.LevelCount);
+      v14 = DpiCallDrvSetBrightness(a1, v28->PossibleLevels.LevelCount);
       if ( v14 >= 0 )
       {
         *((_DWORD *)DeviceExtension + 1134) = v28->PossibleLevels.LevelCount;

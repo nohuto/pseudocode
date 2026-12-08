@@ -13,7 +13,7 @@
 
 void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, _QWORD *a2, char a3)
 {
-  _QWORD *v4; // r14
+  _QWORD *Buffer; // r14
   __int64 v5; // rsi
   char v6; // r12
   __int64 v7; // rbx
@@ -24,13 +24,13 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, _QWORD *a2, char a3)
   unsigned int v12; // eax
   __int64 *v13; // r14
   __int64 v14; // r8
-  __int64 v15; // [rsp+90h] [rbp+8h]
-  _QWORD *v16; // [rsp+98h] [rbp+10h] BYREF
+  _DWORD *v15; // [rsp+90h] [rbp+8h]
+  CLFS_WRITE_ENTRY v16; // [rsp+98h] [rbp+10h] BYREF
   char v17; // [rsp+A8h] [rbp+20h] BYREF
 
-  v16 = a2;
-  v15 = (__int64)a1;
-  v4 = a2;
+  v16.Buffer = a2;
+  v15 = a1;
+  Buffer = a2;
   v5 = *a2;
   v17 = 0;
   v6 = 0;
@@ -71,7 +71,7 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, _QWORD *a2, char a3)
           ExFreeToPagedLookasideList(&TxfFcbQuotaInfoLookasideList, v13);
         }
         ExReleaseFastMutexUnsafe((PFAST_MUTEX)(*(_QWORD *)(*(_QWORD *)(v7 + 40) + 16LL) + 6392LL));
-        v4 = v16;
+        Buffer = v16.Buffer;
       }
       if ( (v9 & 0x400) != 0 )
       {
@@ -106,7 +106,7 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, _QWORD *a2, char a3)
       {
         if ( (*(_DWORD *)(v7 + 4) & 1) != 0 )
         {
-          TxfTransRemoveTxfFcbFromPendingList(v15, *(_QWORD *)(v7 + 24), v7, &v17);
+          TxfTransRemoveTxfFcbFromPendingList((__int64)v15, *(_QWORD *)(v7 + 24), v7, &v17);
           *(_DWORD *)(v7 + 4) &= 0xFBFFFFFE;
           *(_QWORD *)(v7 + 24) = 0LL;
           v6 = 1;
@@ -140,14 +140,14 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, _QWORD *a2, char a3)
       v9 = v10;
       if ( (v10 & 0x200) != 0 )
       {
-        v16 = *(_QWORD **)(v5 + 8);
-        TxfDereferenceTransaction((__int64 *)&v16, 1);
+        v16.Buffer = *(PVOID *)(v5 + 8);
+        TxfDereferenceTransaction(&v16, 1);
       }
       break;
   }
   *(_DWORD *)(v5 + 16) &= ~v9;
-  TxfRemoveTxfFcbCleanupStruct((__int64)a1, v4, a3);
-  v17 &= -(*v4 != 0LL);
+  TxfRemoveTxfFcbCleanupStruct((__int64)a1, Buffer, a3);
+  v17 &= -(*Buffer != 0LL);
   if ( v17 )
   {
     ExReleaseResourceLite(*(PERESOURCE *)(v7 + 136));

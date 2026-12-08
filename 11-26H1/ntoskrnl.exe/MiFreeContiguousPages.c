@@ -26,7 +26,7 @@ void __fastcall MiFreeContiguousPages(ULONG_PTR BugCheckParameter2, unsigned __i
   ULONG_PTR v5; // rsi
   unsigned __int64 v6; // r14
   __int64 v7; // rbp
-  __int64 v8; // rbx
+  ULONG_PTR v8; // rbx
   unsigned __int8 CurrentIrql; // r13
   char v10; // al
   char v11; // r12
@@ -39,13 +39,12 @@ void __fastcall MiFreeContiguousPages(ULONG_PTR BugCheckParameter2, unsigned __i
   __int64 v18; // rcx
   __int64 v19; // rax
   __int64 v20; // rdx
-  unsigned __int64 v21; // rdx
-  __int64 v22; // rax
-  unsigned __int64 v23; // [rsp+60h] [rbp+8h]
-  unsigned int v24; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v21; // rax
+  unsigned __int64 v22; // [rsp+60h] [rbp+8h]
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+70h] [rbp+18h] BYREF
 
   v3 = -1LL;
-  v23 = -1LL;
+  v22 = -1LL;
   v5 = BugCheckParameter2;
   v6 = 0LL;
   v7 = 0LL;
@@ -69,7 +68,7 @@ LABEL_5:
       v12 = v5 & 0xFFFFFFFFFFFFFE00uLL;
       if ( v3 != (v5 & 0xFFFFFFFFFFFFFE00uLL) )
       {
-        v23 = v5 & 0xFFFFFFFFFFFFFE00uLL;
+        v22 = v5 & 0xFFFFFFFFFFFFFE00uLL;
         v15 = 4;
         if ( CurrentIrql != 2 )
         {
@@ -80,12 +79,12 @@ LABEL_5:
       if ( CurrentIrql == 2 )
       {
         v13 = 17;
-        v24 = 0;
+        v23.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx(&v24);
+            KeYieldProcessorEx(&v23);
           }
           while ( *(__int64 *)(v8 + 24) < 0 );
         }
@@ -102,12 +101,12 @@ LABEL_5:
           LOBYTE(v12) = 2;
           KiRaiseIrqlProcessIrqlFlags(v13, v12);
         }
-        v24 = 0;
+        v23.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx(&v24);
+            KeYieldProcessorEx(&v23);
           }
           while ( *(__int64 *)(v8 + 24) < 0 );
         }
@@ -126,10 +125,9 @@ LABEL_5:
       {
         MiBadShareCount(v8);
       }
-      v21 = 0xC000000000000000uLL;
-      v22 = (*(_QWORD *)(v8 + 24) & 0x3FFFFFFFFFFFFFFFLL) - 1;
-      *(_QWORD *)(v8 + 24) = v22 ^ (v22 ^ *(_QWORD *)(v8 + 24)) & 0xC000000000000000uLL;
-      if ( !v22 )
+      v21 = (*(_QWORD *)(v8 + 24) & 0x3FFFFFFFFFFFFFFFLL) - 1;
+      *(_QWORD *)(v8 + 24) = v21 ^ (v21 ^ *(_QWORD *)(v8 + 24)) & 0xC000000000000000uLL;
+      if ( !v21 )
       {
         MiPfnShareCountIsZero(v8, 0LL);
       }
@@ -138,12 +136,11 @@ LABEL_5:
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v21) = v13;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v21);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
         }
         __writecr8(v13);
       }
-      v3 = v23;
+      v3 = v22;
       v18 = 48LL;
       v19 = -1LL;
       v20 = 1LL;

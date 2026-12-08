@@ -74,7 +74,7 @@ char __fastcall IopCopyCompleteReadIrp(__int64 *a1, ULONG_PTR a2, int a3)
   }
   if ( (unsigned int)Feature_572502330__private_IsEnabledDeviceUsageNoInline() )
   {
-    IopProcessBufferedIoCompletion(v3);
+    IopProcessBufferedIoCompletion((IRP *)v3);
   }
   if ( v11 )
   {

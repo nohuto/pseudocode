@@ -353,13 +353,13 @@ LABEL_69:
     switch ( MinorFunction )
     {
       case 8u:
-        InterfaceIrp = NvmeAdapterQueryInterfaceIrp(Context, (__int64)Irp);
+        InterfaceIrp = NvmeAdapterQueryInterfaceIrp(Context, Irp);
         goto LABEL_125;
       case 9u:
         InterfaceIrp = NvmeAdapterQueryCapabilitiesIrp(Context, Irp);
         goto LABEL_125;
       case 0xDu:
-        InterfaceIrp = NvmeAdapterFilterResourceRequirementsIrp(Context, (__int64)Irp);
+        InterfaceIrp = NvmeAdapterFilterResourceRequirementsIrp(Context, Irp);
         goto LABEL_125;
       case 0x13u:
         if ( StorEtwLoggingEnabled && (byte_1401784B2 & 0x20) != 0 )
@@ -371,7 +371,7 @@ LABEL_69:
         InterfaceIrp = NvmeAdapterQueryIdIrp(Context, Irp);
         goto LABEL_125;
       case 0x14u:
-        InterfaceIrp = NvmeAdapterQueryPnpDeviceStateIrp(Context, (__int64)Irp);
+        InterfaceIrp = NvmeAdapterQueryPnpDeviceStateIrp(Context, Irp);
         goto LABEL_125;
       case 0x16u:
         if ( StorEtwLoggingEnabled && (byte_1401784B2 & 0x20) != 0 )
@@ -380,7 +380,7 @@ LABEL_69:
           LODWORD(v46) = MinorFunction;
           McTemplateK0pddp_EtwWriteTransfer(v8, v7, &Guid, Irp, v46, v47, *(_QWORD *)(Context + 8));
         }
-        InterfaceIrp = NvmeAdapterDeviceUsageNotificationIrp(Context, (__int64)Irp);
+        InterfaceIrp = NvmeAdapterDeviceUsageNotificationIrp(Context, Irp);
         goto LABEL_125;
     }
     if ( MinorFunction != 23 )
@@ -406,7 +406,7 @@ LABEL_108:
         LODWORD(v46) = 7;
         McTemplateK0pddp_EtwWriteTransfer(v8, v7, &Guid, Irp, v46, v47, *(_QWORD *)(Context + 8));
       }
-      InterfaceIrp = NvmeAdapterQueryDeviceRelationsIrp(Context, (__int64)Irp, v9);
+      InterfaceIrp = NvmeAdapterQueryDeviceRelationsIrp(Context, Irp, v9);
       goto LABEL_125;
     }
     if ( !MinorFunction )
@@ -456,6 +456,6 @@ LABEL_125:
       }
       return v44;
     }
-    return (unsigned int)NvmeAdapterRemoveDeviceIrp(Context, (__int64)Irp);
+    return (unsigned int)NvmeAdapterRemoveDeviceIrp(Context, Irp);
   }
 }

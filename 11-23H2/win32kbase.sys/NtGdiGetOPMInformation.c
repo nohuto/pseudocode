@@ -21,7 +21,7 @@ __int64 __fastcall NtGdiGetOPMInformation(unsigned __int64 a1, char *a2, void *a
   void *Src[2]; // [rsp+20h] [rbp-38h] BYREF
   _QWORD v14[5]; // [rsp+30h] [rbp-28h] BYREF
 
-  v6 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v6 = *(_QWORD *)(SGDGetSessionState() + 24);
   v7 = *(PLOOKASIDE_LIST_EX **)(v6 + 3824);
   v8 = (struct _DXGKMDT_OPM_GET_INFO_PARAMETERS *)ExAllocateFromLookasideListEx(*v7);
   v9 = (PLOOKASIDE_LIST_EX *)(*(_QWORD *)(v6 + 3824) + 8LL);

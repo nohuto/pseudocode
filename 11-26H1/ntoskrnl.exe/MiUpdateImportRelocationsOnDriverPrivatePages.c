@@ -38,7 +38,8 @@ __int64 __fastcall MiUpdateImportRelocationsOnDriverPrivatePages(__int64 a1, __i
   unsigned __int8 CurrentIrql; // cl
   unsigned __int64 v19; // rbx
   __int64 v20; // r14
-  unsigned int v22; // [rsp+80h] [rbp+8h] BYREF
+  __int64 result; // rax
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+80h] [rbp+8h] BYREF
   __int64 v23; // [rsp+88h] [rbp+10h]
   unsigned __int64 v24; // [rsp+90h] [rbp+18h]
   unsigned __int64 v25; // [rsp+98h] [rbp+20h]
@@ -51,7 +52,7 @@ __int64 __fastcall MiUpdateImportRelocationsOnDriverPrivatePages(__int64 a1, __i
   v6 = v5;
   v7 = v5 + 8 * ((unsigned __int64)*(unsigned int *)(a1 + 64) >> 12);
   v25 = v7;
-  v9 = MiLockWorkingSetShared((__int64)&unk_140E371C0);
+  v9 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
   while ( v6 < v7 )
   {
     if ( !v4 )
@@ -76,7 +77,7 @@ LABEL_6:
       v14 = 48 * v13 - 0x220000000000LL;
       if ( *(__int64 *)(v14 + 40) >= 0 )
       {
-        v22 = 0;
+        v22.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
         {
           do
@@ -90,7 +91,7 @@ LABEL_6:
         MiUnlockPageTableInternal((__int64)&unk_140E371C0, v4);
         LOBYTE(v15) = v9;
         v4 = 0LL;
-        MiUnlockWorkingSetShared(&unk_140E371C0, v15);
+        MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v15);
         updated = MiUpdateImagePfnImportRelocations(v23, v3, (__int64)(v6 - v5) >> 3, v13);
         CurrentIrql = KeGetCurrentIrql();
         if ( CurrentIrql != 2 )
@@ -102,7 +103,7 @@ LABEL_6:
           LOBYTE(v16) = 2;
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v16);
         }
-        v22 = 0;
+        v22.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
         {
           do
@@ -140,14 +141,14 @@ LABEL_33:
       {
         MiUnlockPageTableInternal((__int64)&unk_140E371C0, v4);
         LOBYTE(v11) = v9;
-        MiUnlockWorkingSetShared(&unk_140E371C0, v11);
-        v12 = MmAccessFault(0, (__int64)(v6 << 25) >> 16);
+        MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v11);
+        v12 = MmAccessFault(0LL, (__int64)(v6 << 25) >> 16, 0, 0LL);
         if ( v12 < 0 )
         {
           KeBugCheckEx(0x1Au, 0x1081uLL, (__int64)(v6 << 25) >> 16, v10, v12);
         }
         v4 = 0LL;
-        MiLockWorkingSetShared((__int64)&unk_140E371C0);
+        MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
         goto LABEL_33;
       }
 LABEL_8:
@@ -160,5 +161,6 @@ LABEL_8:
     MiUnlockPageTableInternal((__int64)&unk_140E371C0, v4);
   }
   LOBYTE(v8) = v9;
-  return MiUnlockWorkingSetShared(&unk_140E371C0, v8);
+  MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v8);
+  return result;
 }

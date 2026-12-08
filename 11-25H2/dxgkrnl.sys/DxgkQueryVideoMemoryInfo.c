@@ -30,6 +30,7 @@
 
 __int64 __fastcall DxgkQueryVideoMemoryInfo(struct _D3DKMT_QUERYVIDEOMEMORYINFO *a1)
 {
+  struct _D3DKMT_QUERYVIDEOMEMORYINFO *v1; // r15
   __int64 v2; // r8
   char CurrentThreadPreviousMode; // r12
   struct _D3DKMT_QUERYVIDEOMEMORYINFO *v4; // r14
@@ -82,7 +83,8 @@ __int64 __fastcall DxgkQueryVideoMemoryInfo(struct _D3DKMT_QUERYVIDEOMEMORYINFO 
   __int64 v52; // [rsp+138h] [rbp-A0h]
   _BYTE v53[80]; // [rsp+160h] [rbp-78h] BYREF
 
-  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
+  v1 = a1;
+  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode(a1);
   v36 = -1;
   v37 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
@@ -104,8 +106,8 @@ __int64 __fastcall DxgkQueryVideoMemoryInfo(struct _D3DKMT_QUERYVIDEOMEMORYINFO 
   v4 = (struct _D3DKMT_QUERYVIDEOMEMORYINFO *)Destination;
   if ( CurrentThreadPreviousMode == 1 )
   {
-    v5 = a1;
-    if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+    v5 = v1;
+    if ( (unsigned __int64)v1 >= MmUserProbeAddress )
     {
       v5 = (const volatile void *)MmUserProbeAddress;
     }
@@ -113,7 +115,7 @@ __int64 __fastcall DxgkQueryVideoMemoryInfo(struct _D3DKMT_QUERYVIDEOMEMORYINFO 
   }
   else
   {
-    v4 = a1;
+    v4 = v1;
   }
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
   if ( Current )
@@ -200,8 +202,8 @@ LABEL_19:
             if ( CurrentThreadPreviousMode == 1
               && *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v14 + 27) + 64LL) + 40LL) + 28LL) >= 0x5018u )
             {
-              p_PhysicalAdapterIndex = &a1->PhysicalAdapterIndex;
-              if ( (unsigned __int64)&a1->PhysicalAdapterIndex >= MmUserProbeAddress )
+              p_PhysicalAdapterIndex = &v1->PhysicalAdapterIndex;
+              if ( (unsigned __int64)&v1->PhysicalAdapterIndex >= MmUserProbeAddress )
               {
                 p_PhysicalAdapterIndex = (UINT *)MmUserProbeAddress;
               }
@@ -246,11 +248,11 @@ LABEL_19:
             {
               if ( CurrentThreadPreviousMode == 1 )
               {
-                if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+                if ( (unsigned __int64)v1 >= MmUserProbeAddress )
                 {
-                  a1 = (struct _D3DKMT_QUERYVIDEOMEMORYINFO *)MmUserProbeAddress;
+                  v1 = (struct _D3DKMT_QUERYVIDEOMEMORYINFO *)MmUserProbeAddress;
                 }
-                RtlCopyVolatileMemory(a1, v4, 0x30uLL);
+                RtlCopyVolatileMemory(v1, v4, 0x30uLL);
               }
               COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v46);
               if ( v40 )

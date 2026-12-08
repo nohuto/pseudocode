@@ -71,7 +71,7 @@ NTSTATUS __stdcall SeQueryInformationToken(
   unsigned int v7; // esi
   _SID_AND_ATTRIBUTES *v8; // rax
   _SID_AND_ATTRIBUTES *v9; // rbx
-  NTSTATUS v10; // ebx
+  NTSTATUS ClaimAttributesToken; // ebx
   ULONG *v11; // rdx
   void *v12; // r8
   struct _KTHREAD *v13; // rax
@@ -399,7 +399,7 @@ LABEL_229:
           }
           break;
       }
-      v10 = STATUS_INVALID_PARAMETER;
+      ClaimAttributesToken = STATUS_INVALID_PARAMETER;
       goto LABEL_208;
     }
     if ( TokenInformationClass == TokenIsSandboxed )
@@ -541,7 +541,7 @@ LABEL_229:
               {
                 v75 = v74;
               }
-              AuthzBasepQueryClaimAttributesToken(v75, 0LL, 0, &NumberOfBytes);
+              AuthzBasepQueryClaimAttributesToken(v75, 0LL, 0, (_RTL_ELEVATION_FLAGS *)&NumberOfBytes);
               v76 = NumberOfBytes;
             }
             else
@@ -559,10 +559,14 @@ LABEL_229:
             v78 = v77;
             if ( v77 )
             {
-              v10 = AuthzBasepQueryClaimAttributesToken(v75, v77, v76, &NumberOfBytes);
+              ClaimAttributesToken = AuthzBasepQueryClaimAttributesToken(
+                                       v75,
+                                       v77,
+                                       v76,
+                                       (_RTL_ELEVATION_FLAGS *)&NumberOfBytes);
               ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
               KeLeaveCriticalRegion();
-              if ( v10 >= 0 )
+              if ( ClaimAttributesToken >= 0 )
               {
                 *TokenInformation = v78;
               }
@@ -570,17 +574,17 @@ LABEL_229:
               {
                 ExFreePoolWithTag(v78, 0);
               }
-              return v10;
+              return ClaimAttributesToken;
             }
             goto LABEL_13;
           }
           return STATUS_INVALID_INFO_CLASS;
       }
       ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
-      v10 = STATUS_INSUFFICIENT_RESOURCES;
+      ClaimAttributesToken = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_209:
       KeLeaveCriticalRegion();
-      return v10;
+      return ClaimAttributesToken;
     }
     if ( TokenInformationClass != TokenProcessTrustLevel )
     {
@@ -852,7 +856,7 @@ LABEL_217:
           *(_OWORD *)Sid = 0LL;
           --v43->KernelApcDisable;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Token + 6), 1u);
-          SepCopyTokenIntegrity((__int64)Token, (__int64)Sid);
+          SepCopyTokenIntegrity((__int64)Token, (_SID_AND_ATTRIBUTES *)Sid);
           v44 = *RtlSubAuthorityCountSid(Sid[0]);
           if ( (_BYTE)v44 )
           {
@@ -863,7 +867,7 @@ LABEL_217:
             v45 = 0;
           }
           *(_DWORD *)TokenInformation = v45;
-          v10 = 0;
+          ClaimAttributesToken = 0;
           goto LABEL_208;
         }
         if ( TokenInformationClass != TokenUIAccess )
@@ -1084,7 +1088,7 @@ LABEL_30:
       if ( !v8 )
       {
 LABEL_13:
-        v10 = STATUS_INSUFFICIENT_RESOURCES;
+        ClaimAttributesToken = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_208:
         ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
         goto LABEL_209;

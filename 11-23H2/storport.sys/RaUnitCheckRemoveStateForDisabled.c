@@ -7,49 +7,49 @@
  *     <none>
  */
 
-__int64 __fastcall RaUnitCheckRemoveStateForDisabled(__int64 a1, __int64 a2)
+__int64 __fastcall RaUnitCheckRemoveStateForDisabled(__int64 a1, _IRP *a2)
 {
-  char *v2; // rdx
-  char v3; // cl
-  char v4; // al
-  __int64 v5; // r9
-  char v6; // r8
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  unsigned __int8 MajorFunction; // cl
+  unsigned __int8 MinorFunction; // al
+  _IO_SECURITY_CONTEXT *SecurityContext; // r9
+  char FullCreateOptions; // r8
 
   if ( !a2 )
   {
     return 3221225558LL;
   }
-  v2 = *(char **)(a2 + 184);
-  v3 = *v2;
-  v4 = v2[1];
-  if ( *v2 == 15 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MajorFunction = CurrentStackLocation->MajorFunction;
+  MinorFunction = CurrentStackLocation->MinorFunction;
+  if ( CurrentStackLocation->MajorFunction == 15 )
   {
-    v5 = *((_QWORD *)v2 + 1);
-    v6 = *(_BYTE *)(v5 + 2);
-    if ( v6 == 40 )
+    SecurityContext = CurrentStackLocation->Parameters.Create.SecurityContext;
+    FullCreateOptions = BYTE2(SecurityContext->SecurityQos);
+    if ( FullCreateOptions == 40 )
     {
-      v6 = *(_BYTE *)(v5 + 20);
+      FullCreateOptions = SecurityContext->FullCreateOptions;
     }
-    if ( v4 == -16 || v6 == 1 )
+    if ( MinorFunction == 0xF0 || FullCreateOptions == 1 )
     {
       return 0LL;
     }
   }
-  if ( v3 == 27 )
+  if ( MajorFunction == 27 )
   {
     return 0LL;
   }
-  if ( v3 == 14 )
+  if ( MajorFunction == 14 )
   {
-    if ( *((_DWORD *)v2 + 6) != 266264 )
+    if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart != 266264 )
     {
       return 3221225558LL;
     }
     return 0LL;
   }
-  if ( v3 != 22 )
+  if ( MajorFunction != 22 )
   {
     return 3221225558LL;
   }
-  return v4 != 2 ? 0xC0000056 : 0;
+  return MinorFunction != 2 ? 0xC0000056 : 0;
 }

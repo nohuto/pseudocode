@@ -50,8 +50,8 @@ void __fastcall NtfsShutdownVolume(unsigned int *Context1, __int64 a2, char a3)
     if ( !a3 )
     {
       NtfsPurgeFileRecordCache((__int64)Context1);
-      NtfsAcquireCheckpointSynchronization(Context1, a2, 82LL);
-      NtfsAcquireExclusiveVcb((__int64)Context1, a2, 0);
+      NtfsAcquireCheckpointSynchronization((__int64)Context1, a2, 82);
+      NtfsAcquireExclusiveVcb((GUID *)Context1, a2, 0);
     }
     if ( (*(_DWORD *)(a2 + 4) & 2) == 0 )
     {

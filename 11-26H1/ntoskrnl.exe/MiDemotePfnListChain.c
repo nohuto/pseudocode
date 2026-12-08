@@ -31,7 +31,7 @@ __int64 __fastcall MiDemotePfnListChain(__int64 a1, int a2)
   char v11; // r9
   __int64 v12; // r12
   unsigned __int64 v13; // r15
-  unsigned __int64 v14; // rax
+  _KSCHEDULING_GROUP_POLICY v14; // rax
   unsigned __int64 v15; // rdx
   __int64 v16; // rbx
   __int64 v17; // rsi
@@ -79,7 +79,7 @@ __int64 __fastcall MiDemotePfnListChain(__int64 a1, int a2)
     }
     v12 = i + 1;
     v13 = MiPageSizes[v12];
-    v14 = v8 / v13;
+    v14 = (_KSCHEDULING_GROUP_POLICY)(v8 / v13);
     v15 = v8 % v13;
     v16 = v9 + 48 * v8;
     v24 = v8 / v13;
@@ -94,7 +94,7 @@ __int64 __fastcall MiDemotePfnListChain(__int64 a1, int a2)
       {
         LOBYTE(v15) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v15);
-        v14 = v24;
+        v14 = (_KSCHEDULING_GROUP_POLICY)v24;
       }
       v20 = CurrentIrql;
     }
@@ -112,7 +112,7 @@ __int64 __fastcall MiDemotePfnListChain(__int64 a1, int a2)
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&v24);
+            KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v24);
           }
           while ( *(__int64 *)(v16 + 24) < 0 );
         }
@@ -134,8 +134,7 @@ __int64 __fastcall MiDemotePfnListChain(__int64 a1, int a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v15) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v15);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }

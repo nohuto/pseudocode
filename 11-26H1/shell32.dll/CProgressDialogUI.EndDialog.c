@@ -29,8 +29,8 @@ void __fastcall CProgressDialogUI::EndDialog(CProgressDialogUI *this)
       0LL);
   }
   *((_DWORD *)this + 97) = 0;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 56);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 33);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 56);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 33);
   v2 = *((_QWORD *)this + 34);
   *((_QWORD *)this + 34) = 0LL;
   if ( v2 )

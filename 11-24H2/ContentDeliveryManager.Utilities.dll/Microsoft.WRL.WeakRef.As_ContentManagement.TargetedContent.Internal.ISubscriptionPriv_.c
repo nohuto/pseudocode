@@ -12,6 +12,6 @@ __int64 __fastcall Microsoft::WRL::WeakRef::As<ContentManagement::TargetedConten
         Microsoft::WRL::WeakRef *this,
         struct IInspectable **a2)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return Microsoft::WRL::WeakRef::InternalResolve(this, &GUID_abd0aea7_14e7_4d83_80d4_ee8a293e8af9, a2);
 }

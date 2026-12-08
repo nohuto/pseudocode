@@ -12,7 +12,7 @@
 
 __int64 __fastcall CLauncherTipContextMenu::SetSite(CLauncherTipContextMenu *this, struct IUnknown *a2)
 {
-  __int64 *v2; // rbp
+  IUnknown *v2; // rbp
   char v5; // di
   LANGID ThreadUILanguage_0; // ax
   __int64 *v8; // r14
@@ -20,11 +20,11 @@ __int64 __fastcall CLauncherTipContextMenu::SetSite(CLauncherTipContextMenu *thi
   HMENU v10; // rcx
   HWND v11; // rcx
 
-  v2 = (__int64 *)((char *)this + 16);
+  v2 = (IUnknown *)((char *)this + 16);
   if ( *((_QWORD *)this + 2) || !a2 )
   {
     v5 = 0;
-    if ( *v2 && !a2 )
+    if ( v2->lpVtbl && !a2 )
     {
       v8 = (__int64 *)((char *)this + 136);
       if ( *((_QWORD *)this + 17) )
@@ -58,7 +58,7 @@ __int64 __fastcall CLauncherTipContextMenu::SetSite(CLauncherTipContextMenu *thi
   {
     v5 = 1;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=(v2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=(v2, a2);
   if ( v5 )
   {
     ThreadUILanguage_0 = GetThreadUILanguage_0();

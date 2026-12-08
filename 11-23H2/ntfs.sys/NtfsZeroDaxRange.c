@@ -33,7 +33,7 @@ void __fastcall NtfsZeroDaxRange(
   int v11; // eax
   __int64 v12; // r15
   unsigned int v13; // r12d
-  char *v14; // rdi
+  __int64 v14; // rdi
   __int64 v15; // rcx
   int CurrentNodeNumber; // edx
   int v17; // ecx
@@ -53,7 +53,7 @@ void __fastcall NtfsZeroDaxRange(
   bool v31; // zf
   signed __int64 v32; // r11
   signed __int64 v33; // r8
-  _FILE_OBJECT *v34; // rdi
+  PFILE_OBJECT v34; // rdi
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   _QWORD *SharedCacheMap; // rcx
   __int64 v37; // rcx
@@ -66,12 +66,12 @@ void __fastcall NtfsZeroDaxRange(
   __int64 v44; // [rsp+78h] [rbp-80h] BYREF
   __int64 v45; // [rsp+80h] [rbp-78h]
   __int64 v46; // [rsp+88h] [rbp-70h]
-  _FILE_OBJECT *v47; // [rsp+90h] [rbp-68h]
+  PFILE_OBJECT v47; // [rsp+90h] [rbp-68h]
   __int64 v48; // [rsp+98h] [rbp-60h]
   _CC_FILE_SIZES v49; // [rsp+A0h] [rbp-58h] BYREF
 
   v8 = a4;
-  v47 = (_FILE_OBJECT *)a3;
+  v47 = (PFILE_OBJECT)a3;
   v43 = a6;
   v42 = (__int64)a7;
   v45 = (__int64)a8;
@@ -84,7 +84,7 @@ void __fastcall NtfsZeroDaxRange(
   memset(&v49, 0, sizeof(v49));
   v12 = (unsigned int)dword_1C00A8760;
   v13 = dword_1C00A8764;
-  v14 = (char *)(P - a4);
+  v14 = P - a4;
   if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x1000) != 0 )
   {
@@ -102,9 +102,9 @@ void __fastcall NtfsZeroDaxRange(
     }
     McTemplateU0piiipdi_EtwWriteTransfer(v15, (__int64)a7, a2, a4, P, P - a4, a6, v11, v15);
   }
-  if ( (__int64)v14 > 0 )
+  if ( v14 > 0 )
   {
-    if ( (__int64)v14 < v12 || (v38 = 1, v13 < 2) )
+    if ( v14 < v12 || (v38 = 1, v13 < 2) )
     {
       v38 = 0;
     }
@@ -136,14 +136,14 @@ LABEL_18:
       if ( (__int64)v8 < v20 )
       {
         v21 = v20 - (_QWORD)v8;
-        v22 = (__int64)v14;
-        if ( v21 <= (__int64)v14 )
+        v22 = v14;
+        if ( v21 <= v14 )
         {
           v22 = v21;
         }
         NtfsZeroDaxRangeInternal(a1, a2, (__int64)v8, (signed __int64)&v8[v22]);
         v18 = (unsigned int *)v43;
-        if ( (__int64)v14 <= v22 )
+        if ( v14 <= v22 )
         {
           v8 = P;
           v14 = 0LL;
@@ -155,9 +155,9 @@ LABEL_18:
         }
         v19 = (int *)v42;
       }
-      if ( (__int64)v14 > 0 )
+      if ( v14 > 0 )
       {
-        NtfsWriteZerosToPages(a1, a2, (__int64)v8, (__int64)v14, v18, &v41, &v44);
+        NtfsWriteZerosToPages(a1, a2, (__int64)v8, v14, v18, &v41, &v44);
       }
     }
     else
@@ -251,7 +251,7 @@ LABEL_81:
       FsRtlReleaseHeaderMutex(a2 + 112, a2 + 152);
       NtfsWriteFileSizes(a1, a2, 0LL, 1, 1, 1);
       v34 = v47;
-      NtfsUpdateScbFromFileObject((__int64)v47, a2, 0);
+      NtfsUpdateScbFromFileObject(v47, a2, 0);
       NtfsCheckpointCurrentTransaction(a1);
       if ( v39 )
       {

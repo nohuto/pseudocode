@@ -30,7 +30,7 @@ void __fastcall IopMcAddMdlPagesToTable(ULONG_PTR BugCheckParameter2, __int64 a2
   unsigned __int64 v18; // r8
   __int64 v19; // rax
   unsigned __int64 v20; // rax
-  unsigned int v21; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+58h] [rbp+10h] BYREF
 
   if ( FeaturePfnArrayDebug && *(_QWORD *)(BugCheckParameter2 + 88) )
   {
@@ -51,7 +51,7 @@ void __fastcall IopMcAddMdlPagesToTable(ULONG_PTR BugCheckParameter2, __int64 a2
     }
     while ( v6 < (unsigned int)v7 );
   }
-  v21 = 0;
+  v21.Value = 0;
   v8 = 0;
   v9 = ExAcquireSpinLockExclusive(&dword_140F86284);
   if ( !(_DWORD)v7 )
@@ -114,7 +114,7 @@ LABEL_10:
     }
     v11 = 1;
 LABEL_14:
-    RtlAvlInsertNodeEx(&qword_140F86288, v10, v11, (_QWORD *)(v13 + 96));
+    RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140F86288, v10, v11, (_QWORD *)(v13 + 96));
 LABEL_15:
     ++v8;
   }

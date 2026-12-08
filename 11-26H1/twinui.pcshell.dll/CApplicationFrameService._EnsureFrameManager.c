@@ -24,22 +24,24 @@ __int64 __fastcall CApplicationFrameService::_EnsureFrameManager(__int64 a1, int
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rcx
   int v10; // edx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
   unsigned int UniqueContext; // eax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  int v15; // eax
-  CCriticalFailureHandler *v16; // rcx
-  unsigned __int64 v17; // rcx
-  _QWORD v18[6]; // [rsp+30h] [rbp-30h] BYREF
-  CCriticalFailureHandler *v19; // [rsp+A0h] [rbp+40h] BYREF
-  int v20; // [rsp+A8h] [rbp+48h] BYREF
-  unsigned __int64 v21; // [rsp+B0h] [rbp+50h] BYREF
-  unsigned __int64 v22; // [rsp+B8h] [rbp+58h] BYREF
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  int v17; // eax
+  CCriticalFailureHandler *v18; // rcx
+  unsigned __int64 v19; // rcx
+  _QWORD v20[6]; // [rsp+30h] [rbp-30h] BYREF
+  CCriticalFailureHandler *v21; // [rsp+A0h] [rbp+40h] BYREF
+  int v22; // [rsp+A8h] [rbp+48h] BYREF
+  unsigned __int64 v23; // [rsp+B0h] [rbp+50h] BYREF
+  unsigned __int64 v24; // [rsp+B8h] [rbp+58h] BYREF
 
-  v20 = a2;
+  v22 = a2;
   *a3 = 0LL;
-  LODWORD(v19) = -2147023728;
-  v21 = 0LL;
+  LODWORD(v21) = -2147023728;
+  v23 = 0LL;
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   v5 = (_DWORD *)(a1 + 196);
   v6 = *(_DWORD *)(a1 + 196);
@@ -48,17 +50,17 @@ __int64 __fastcall CApplicationFrameService::_EnsureFrameManager(__int64 a1, int
     v7 = 0;
     if ( v6 == 2 )
     {
-      LODWORD(v19) = 0;
+      LODWORD(v21) = 0;
       v8 = *(_QWORD *)(a1 + 176);
-      v9 = v21;
-      if ( v21 != v8 )
+      v9 = v23;
+      if ( v23 != v8 )
       {
         if ( v8 )
         {
           (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v8 + 8LL))(*(_QWORD *)(a1 + 176));
-          v9 = v21;
+          v9 = v23;
         }
-        v21 = v8;
+        v23 = v8;
         if ( v9 )
         {
           (*(void (__fastcall **)(unsigned __int64))(*(_QWORD *)v9 + 16LL))(v9);
@@ -81,82 +83,82 @@ __int64 __fastcall CApplicationFrameService::_EnsureFrameManager(__int64 a1, int
     }
     WaitOnAddressNotEqualHelper<enum CApplicationFrameService::FrameManagerState>((unsigned int *)(a1 + 196), v10);
     AcquireSRWLockShared(CApplicationManagerUtility::g_pIAMGlobals);
-    v17 = *v5 != 2 ? 0x80070490 : 0;
-    LODWORD(v19) = *v5 != 2 ? 0x80070490 : 0;
-    if ( !v20 )
+    v19 = *v5 != 2 ? 0x80070490 : 0;
+    LODWORD(v21) = *v5 != 2 ? 0x80070490 : 0;
+    if ( !v22 )
     {
       if ( !CRVPrivate::cfhImmersiveShellStartup )
       {
-        CCriticalFailureHandler::GetFakeFailure((CCriticalFailureHandler *)v17, (int *)&v19);
+        CCriticalFailureHandler::GetFakeFailure((CCriticalFailureHandler *)v19, (int *)&v21);
         CRVPrivate::cfhImmersiveShellStartup = 1;
-        v17 = (unsigned int)v19;
+        v19 = (unsigned int)v21;
       }
-      if ( (v17 & 0x80000000) == 0LL )
+      if ( (v19 & 0x80000000) == 0LL )
       {
         goto LABEL_30;
       }
-      if ( (_DWORD)v17 != -2147024882 && (_DWORD)v17 != -2144862209 )
+      if ( (_DWORD)v19 != -2147024882 && (_DWORD)v19 != -2144862209 )
       {
         CCriticalFailureHandler::HandleFailure(
-          (CCriticalFailureHandler *)v17,
-          (int *)&v19,
+          (CCriticalFailureHandler *)v19,
+          (int *)&v21,
           L"pcshell\\twinui\\appmanager\\lib\\appframeservice.cpp",
           1231);
-        LODWORD(v17) = (_DWORD)v19;
+        LODWORD(v19) = (_DWORD)v21;
       }
     }
-    if ( (v17 & 0x80000000) != 0LL )
+    if ( (v19 & 0x80000000) != 0LL )
     {
 LABEL_31:
       ReleaseSRWLockShared(CApplicationManagerUtility::g_pIAMGlobals);
       goto LABEL_11;
     }
 LABEL_30:
-    Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)&v21, (_QWORD *)(a1 + 176));
+    Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)&v23, (_QWORD *)(a1 + 176));
     goto LABEL_31;
   }
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
-    &v22,
+    &v24,
     a1);
   _lambda_712b0f2f9fa774d9b54f88f4633a7b7e_::_lambda_712b0f2f9fa774d9b54f88f4633a7b7e_(
-    v18,
-    (__int64)&v19,
+    v20,
+    (__int64)&v21,
     a1,
-    (__int64)&v20,
     (__int64)&v22,
-    (__int64)&v21);
-  UniqueContext = SHTaskPoolGetUniqueContext();
-  v15 = Windows::Internal::ComTaskPool::QueueTask__lambda_4374eff018dc91e582b31b47abd97ab1____(
-          v14,
-          v13,
+    (__int64)&v24,
+    (__int64)&v23);
+  UniqueContext = SHTaskPoolGetUniqueContext(v13, v12);
+  v17 = Windows::Internal::ComTaskPool::QueueTask__lambda_4374eff018dc91e582b31b47abd97ab1____(
+          v16,
+          v15,
           UniqueContext,
-          (__int64)v18);
-  if ( v15 < 0 )
+          (__int64)v20);
+  if ( v17 < 0 )
   {
-    LODWORD(v19) = v15;
-    if ( !v20 )
+    LODWORD(v21) = v17;
+    if ( !v22 )
     {
       if ( !CRVPrivate::cfhImmersiveShellStartup )
       {
-        CCriticalFailureHandler::GetFakeFailure(v16, (int *)&v19);
+        CCriticalFailureHandler::GetFakeFailure(v18, (int *)&v21);
         CRVPrivate::cfhImmersiveShellStartup = 1;
-        v15 = (int)v19;
+        v17 = (int)v21;
       }
-      if ( v15 < 0 && v15 != -2147024882 && v15 != -2144862209 )
+      if ( v17 < 0 && v17 != -2147024882 && v17 != -2144862209 )
       {
         CCriticalFailureHandler::HandleFailure(
-          v16,
-          (int *)&v19,
+          v18,
+          (int *)&v21,
           L"pcshell\\twinui\\appmanager\\lib\\appframeservice.cpp",
           1213);
       }
     }
     AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
-    *(_DWORD *)(v22 + 196) = 0;
-    WakeByAddressAll((PVOID)(v22 + 196));
+    *(_DWORD *)(v24 + 196) = 0;
+    WakeByAddressAll((PVOID)(v24 + 196));
     ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   }
 LABEL_11:
-  *a3 = v21;
-  return (unsigned int)v19;
+  *a3 = v23;
+  return (unsigned int)v21;
 }

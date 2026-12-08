@@ -57,7 +57,7 @@ __int64 __fastcall CComputeScribbleStopwatch::Initialize(
   v7 = v6;
   if ( v6 >= 0 )
   {
-    wil::com_ptr_t<ID3D12CommandQueue,wil::err_returncode_policy>::operator=((__int64 *)this, (__int64)a2);
+    wil::com_ptr_t<ID3D12CommandQueue,wil::err_returncode_policy>::operator=((__int64 *)this, a2);
     v20[2] = 0;
     v9 = *((_QWORD *)this + 4);
     v10 = v18;

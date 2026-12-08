@@ -33,7 +33,7 @@ __int64 __fastcall BadgeWindow::EnsureWindow(BadgeWindow *this)
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F86);
   v13.cbWndExtra = 8;
   v13.hCursor = CursorW;
-  v13.hInstance = &_ImageBase;
+  v13.hInstance = (HINSTANCE)&_ImageBase;
   v13.lpfnWndProc = (WNDPROC)CWRLImpWndProc<BadgeWindow>::s_WndProcBase;
   v13.lpszClassName = L"BadgeWindow";
   RegisterClassExW(&v13);

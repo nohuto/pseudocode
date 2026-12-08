@@ -25,7 +25,7 @@ __int64 __fastcall PspSetEffectiveJobLimits(__int64 a1, _DWORD *a2)
   __int64 v11; // rdx
   unsigned __int64 v12; // rax
   __int64 result; // rax
-  __int64 v14; // rcx
+  _KSTATIC_AFFINITY_BLOCK *v14; // rcx
   unsigned __int16 *v15; // r8
   unsigned __int8 v16; // dl
   unsigned int v17; // ecx
@@ -49,7 +49,7 @@ __int64 __fastcall PspSetEffectiveJobLimits(__int64 a1, _DWORD *a2)
     {
       if ( !v4 || (unsigned int)KeIsEmptyAffinityEx((_WORD *)(v4 + 712)) )
       {
-        v14 = a1 + 712;
+        v14 = (_KSTATIC_AFFINITY_BLOCK *)(a1 + 712);
         v15 = (unsigned __int16 *)(a1 + 264);
       }
       else
@@ -60,29 +60,29 @@ __int64 __fastcall PspSetEffectiveJobLimits(__int64 a1, _DWORD *a2)
         if ( !(unsigned int)KeIsEqualAffinityEx((unsigned __int16 *)(a1 + 264), (unsigned __int16 *)v25)
           || (unsigned int)KeIsEmptyAffinityEx(v25) )
         {
-          v14 = a1 + 712;
+          v14 = (_KSTATIC_AFFINITY_BLOCK *)(a1 + 712);
           v15 = (unsigned __int16 *)(v4 + 712);
         }
         else
         {
-          v14 = a1 + 712;
+          v14 = (_KSTATIC_AFFINITY_BLOCK *)(a1 + 712);
           v15 = (unsigned __int16 *)v25;
         }
       }
     }
     else
     {
-      v14 = a1 + 712;
+      v14 = (_KSTATIC_AFFINITY_BLOCK *)(a1 + 712);
       if ( !v4 )
       {
         *(_DWORD *)(a1 + 716) = 0;
-        *(_DWORD *)v14 = 2097153;
+        *(_DWORD *)&v14->KeFlushTbAffinity.Count = 2097153;
         memset((void *)(a1 + 720), 0, 0x100uLL);
         goto LABEL_2;
       }
       v15 = (unsigned __int16 *)(v4 + 712);
     }
-    KiCopyAffinityEx(v14, *(_WORD *)(v14 + 2), v15);
+    KiCopyAffinityEx(v14, v14->KeFlushTbAffinity.Size, v15);
   }
 LABEL_2:
   if ( PspSetEffectiveLimit(v8, a2) )

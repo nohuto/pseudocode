@@ -55,7 +55,7 @@ NDIS_STATUS __stdcall NdisAllocateSharedMemory(
   v15 = 0LL;
   SharedMemoryAllocationDetails = ndisGetSharedMemoryAllocationDetails(
                                     (struct _NDIS_MINIPORT_BLOCK *)NdisHandle,
-                                    (__int64)SharedMemoryParameters,
+                                    SharedMemoryParameters,
                                     (__int64)&v14);
   NdisAllocateSharedMemoryTelemetry::NdisAllocateSharedMemoryTelemetry(
     (NdisAllocateSharedMemoryTelemetry *)v18,

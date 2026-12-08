@@ -90,7 +90,7 @@ __int64 __fastcall COverlayContext::CalculateMoveRectHints(CLegacyRenderTarget *
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
       {
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &DWMMoveHintClippedAway,
           v21,
           1u,

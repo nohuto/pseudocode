@@ -54,11 +54,7 @@ __int64 __fastcall PiDmGetObjectConstraintList(
     *((_QWORD *)&v16 + 1) = a4;
     *(_QWORD *)&v17 = v9;
     *((_QWORD *)&v17 + 1) = v8;
-    v13 = PiDmListEnumObjectsWithCallback(
-            a1,
-            (unsigned __int64 *)P,
-            (__int64 (__fastcall *)(_QWORD, __int64, char *))PiDmGetObjectListCallback,
-            (__int64)&v16);
+    v13 = PiDmListEnumObjectsWithCallback(a1, (unsigned __int64 *)P, PiDmGetObjectListCallback, (__int64)&v16);
     if ( v13 < 0 )
     {
       goto LABEL_10;

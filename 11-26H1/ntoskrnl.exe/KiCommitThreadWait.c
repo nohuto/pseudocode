@@ -36,7 +36,7 @@ __int64 __fastcall KiCommitThreadWait(
         char a5,
         void *volatile *a6)
 {
-  int *v7; // r14
+  _KTIMER *v7; // r14
   __int64 *v9; // rdi
   int v11; // eax
   struct _KPRCB *CurrentPrcb; // r12
@@ -48,31 +48,31 @@ __int64 __fastcall KiCommitThreadWait(
   __int64 v18; // rbp
   __int64 *v19; // rsi
   volatile signed __int32 *v20; // r14
-  __int64 *v21; // rax
+  __int64 v21; // rax
   __int64 **v22; // rcx
   int v24; // esi
   bool v25; // zf
   char v26; // di
   __int64 v27; // rax
   unsigned __int64 v28; // rax
-  unsigned int v29; // r9d
+  unsigned int Value; // r9d
   bool v30; // al
   _BYTE *v31; // rdx
   __int64 v32; // rax
   unsigned int v33; // esi
   int v34; // eax
   __int64 v35; // rcx
-  int v36; // [rsp+30h] [rbp-48h]
-  unsigned int v37; // [rsp+90h] [rbp+18h] BYREF
+  LONG LockNV; // [rsp+30h] [rbp-48h]
+  _KSCHEDULING_GROUP_POLICY v37; // [rsp+90h] [rbp+18h] BYREF
 
-  v7 = (int *)(BugCheckParameter1 + 256);
-  v37 = 0;
+  v7 = (_KTIMER *)(BugCheckParameter1 + 256);
+  v37.Value = 0;
   v9 = a2;
   _m_prefetchw((const void *)(BugCheckParameter1 + 112));
   if ( a3 )
   {
     *(_DWORD *)(BugCheckParameter1 + 116) |= 0x200u;
-    *v7 |= 0x40000080u;
+    v7->Header.LockNV |= 0x40000080u;
   }
   v11 = *(_DWORD *)(BugCheckParameter1 + 120);
   if ( (v11 & 0x400000) != 0 )
@@ -113,7 +113,7 @@ __int64 __fastcall KiCommitThreadWait(
     }
     if ( v13 )
     {
-      KiInsertPrcbWaitEntry((_QWORD *)BugCheckParameter1, (__int64)CurrentPrcb);
+      KiInsertPrcbWaitEntry((_QWORD *)BugCheckParameter1, CurrentPrcb);
     }
     if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x1000) != 0 )
     {
@@ -164,11 +164,11 @@ __int64 __fastcall KiCommitThreadWait(
     {
       v28 = a4 + *(_QWORD *)(BugCheckParameter1 + 248) + SharedUserData.InterruptTimeBias;
       *(_QWORD *)(BugCheckParameter1 + 280) = v28;
-      v29 = (unsigned __int8)(v28 >> 18);
-      v36 = *v7;
-      BYTE1(v36) = BYTE1(*v7) & 0xFE;
-      BYTE2(v36) = v28 >> 18;
-      *v7 = v36;
+      Value = (unsigned __int8)(v28 >> 18);
+      LockNV = v7->Header.LockNV;
+      BYTE1(LockNV) = BYTE1(v7->Header.LockNV) & 0xFE;
+      BYTE2(LockNV) = v28 >> 18;
+      v7->Header.LockNV = LockNV;
       if ( v26 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(BugCheckParameter1 + 544) + 1792LL));
@@ -176,28 +176,28 @@ __int64 __fastcall KiCommitThreadWait(
     }
     else
     {
-      if ( !(unsigned int)KiComputeDueTime(v7, a4, 0, &v37) )
+      if ( !(unsigned int)KiComputeDueTime(&v7->Header.LockNV, a4, 0, &v37) )
       {
         goto LABEL_72;
       }
-      v29 = v37;
+      Value = v37.Value;
     }
     v30 = !KiGlobalTimerResolutionRequests && !PsTimerResolutionActive(*(_QWORD *)(BugCheckParameter1 + 544));
     *(_BYTE *)(BugCheckParameter1 + 314) = v30;
-    if ( KiInsertTimerTable((__int64)CurrentPrcb, (__int64)v7, 0LL, v29, 0LL) )
+    if ( KiInsertTimerTable(CurrentPrcb, v7, 0LL, Value, 0LL) )
     {
       if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
       {
-        KiTraceSetTimer((__int64)v7, 0LL, 1);
+        KiTraceSetTimer(v7, 0LL, 1);
       }
       else
       {
-        _InterlockedAnd(v7, 0xFFFFFF7F);
+        _InterlockedAnd(&v7->Header.Lock, 0xFFFFFF7F);
       }
       return KiSwapThread((struct _KTHREAD *)BugCheckParameter1, CurrentPrcb, a6);
     }
 LABEL_72:
-    KiTimerWaitTest((__int64)CurrentPrcb, (__int64)v7, 0LL);
+    KiTimerWaitTest(CurrentPrcb, v7, 0LL);
     return KiSwapThread((struct _KTHREAD *)BugCheckParameter1, CurrentPrcb, a6);
   }
   v16 = 0;
@@ -246,7 +246,7 @@ LABEL_72:
   if ( v16 )
   {
     v33 = *(char *)(BugCheckParameter1 + 391);
-    v37 = v17;
+    v37.Value = v17;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
     {
       do
@@ -287,7 +287,7 @@ LABEL_72:
     if ( *((_BYTE *)v9 + 17) < 5u )
     {
       v20 = (volatile signed __int32 *)v9[4];
-      v37 = v17;
+      v37.Value = v17;
       if ( _interlockedbittestandset(v20, 7u) )
       {
         do
@@ -303,13 +303,13 @@ LABEL_72:
       }
       if ( *((_BYTE *)v9 + 17) == 4 )
       {
-        v21 = (__int64 *)*v9;
+        v21 = *v9;
         if ( *(__int64 **)(*v9 + 8) != v9 || (v22 = (__int64 **)v9[1], *v22 != v9) )
         {
           __fastfail(3u);
         }
-        *v22 = v21;
-        v21[1] = (__int64)v22;
+        *v22 = (__int64 *)v21;
+        *(_QWORD *)(v21 + 8) = v22;
       }
       _InterlockedAnd(v20, 0xFFFFFF7F);
     }
@@ -318,7 +318,7 @@ LABEL_72:
   while ( v9 != v19 );
   if ( CurrentPrcb->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(CurrentPrcb, 1LL, 0LL, 0LL);
+    KiProcessThreadWaitList(CurrentPrcb, 1, 0, 0);
   }
   KiExitThreadWait(CurrentPrcb, BugCheckParameter1, a5);
   return v18;

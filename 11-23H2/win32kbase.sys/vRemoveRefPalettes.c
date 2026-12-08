@@ -14,34 +14,33 @@
 void __fastcall vRemoveRefPalettes(int a1)
 {
   unsigned int Owned; // edi
-  __int64 v3; // rcx
-  __int64 v4; // [rsp+38h] [rbp+10h] BYREF
-  HPALETTE v5; // [rsp+40h] [rbp+18h] BYREF
-  HSEMAPHORE v6; // [rsp+48h] [rbp+20h] BYREF
+  __int64 v3; // [rsp+38h] [rbp+10h] BYREF
+  HPALETTE v4; // [rsp+40h] [rbp+18h] BYREF
+  HSEMAPHORE v5; // [rsp+48h] [rbp+20h] BYREF
 
-  v5 = 0LL;
+  v4 = 0LL;
   Owned = 0;
   while ( 1 )
   {
-    Owned = HmgNextOwned(Owned, a1, (struct HOBJ__ **)&v5);
+    Owned = HmgNextOwned(Owned, a1, (struct HOBJ__ **)&v4);
     if ( !Owned )
     {
       break;
     }
-    if ( (BYTE2(v5) & 0x1F) == 8 )
+    if ( (BYTE2(v4) & 0x1F) == 8 )
     {
-      v6 = *(HSEMAPHORE *)(*(_QWORD *)(SGDGetSessionState(v3) + 24) + 40LL);
-      EngAcquireSemaphore(v6);
-      EPALOBJ::EPALOBJ((EPALOBJ *)&v4, (struct HOBJ__ *)v5);
-      if ( v4 )
+      v5 = *(HSEMAPHORE *)(*(_QWORD *)(SGDGetSessionState() + 24) + 40LL);
+      EngAcquireSemaphore(v5);
+      EPALOBJ::EPALOBJ((EPALOBJ *)&v3, (struct HOBJ__ *)v4);
+      if ( v3 )
       {
-        XEPALOBJ::apalResetColorTable((XEPALOBJ *)&v4);
-        if ( v4 )
+        XEPALOBJ::apalResetColorTable((XEPALOBJ *)&v3);
+        if ( v3 )
         {
-          HmgDecrementShareReferenceCountEx(v4, 0LL);
+          HmgDecrementShareReferenceCountEx(v3, 0LL);
         }
       }
-      SEMOBJ::vUnlock((SEMOBJ *)&v6);
+      SEMOBJ::vUnlock((SEMOBJ *)&v5);
     }
   }
 }

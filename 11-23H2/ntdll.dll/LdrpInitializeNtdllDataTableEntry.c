@@ -52,19 +52,19 @@ __int64 __fastcall LdrpInitializeNtdllDataTableEntry(
   *((_DWORD *)ModuleEntry + 26) |= 0x204u;
   if ( !a3 )
   {
-    *((_QWORD *)ModuleEntry + 31) -= qword_18019C320;
+    *((_QWORD *)ModuleEntry + 31) -= unk_18019C320;
   }
   v11 = (__int64)(ModuleEntry + 72);
   v12 = (_UNICODE_STRING *)(ModuleEntry + 72);
   if ( a4 )
   {
-    UnicodeString = LdrpAllocateUnicodeString((__int64)v12, a4->Length);
+    UnicodeString = LdrpAllocateUnicodeString(v12, a4->Length);
     if ( UnicodeString < 0 )
     {
       goto LABEL_11;
     }
     RtlCopyUnicodeString((PCUNICODE_STRING)(v10 + 72), a4);
-    LdrpGetBaseNameFromFullName(v10 + 72, v10 + 88);
+    LdrpGetBaseNameFromFullName((UNICODE_STRING *)(v10 + 72), v10 + 88);
   }
   else
   {
@@ -112,7 +112,7 @@ LABEL_10:
 LABEL_14:
   if ( v10 )
   {
-    LdrpFreeUnicodeString(v11);
+    LdrpFreeUnicodeString((UNICODE_STRING *)v11);
   }
   return (unsigned int)UnicodeString;
 }

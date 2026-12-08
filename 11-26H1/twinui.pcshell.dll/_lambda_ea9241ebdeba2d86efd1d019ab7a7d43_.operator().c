@@ -14,40 +14,39 @@ __int64 __fastcall lambda_ea9241ebdeba2d86efd1d019ab7a7d43_::operator()(__int64 
 {
   __int64 v2; // rdx
   __int64 v3; // rbx
-  __int64 v5; // [rsp+20h] [rbp-40h] BYREF
-  unsigned int v6; // [rsp+28h] [rbp-38h]
-  unsigned int v7; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v8; // [rsp+38h] [rbp-28h] BYREF
-  __int64 *v9; // [rsp+40h] [rbp-20h]
-  unsigned int v10; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+50h] [rbp-10h] BYREF
-  __int64 *v12; // [rsp+58h] [rbp-8h]
+  struct tagRECT v5; // [rsp+20h] [rbp-40h] BYREF
+  unsigned int v6; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v7; // [rsp+38h] [rbp-28h] BYREF
+  struct tagRECT *v8; // [rsp+40h] [rbp-20h]
+  LONG right; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v10; // [rsp+50h] [rbp-10h] BYREF
+  struct tagRECT *v11; // [rsp+58h] [rbp-8h]
 
   details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-    (__int64)&v5,
-    *(_QWORD *)a1);
-  v7 = 0;
-  v8 = 0LL;
-  v9 = &v5;
-  details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::Iterator::GetCurrentObject(&v7);
-  v10 = v6;
-  v11 = 0LL;
-  v12 = &v5;
-  details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::Iterator::GetCurrentObject(&v10);
-  while ( v7 != v10 || v9 != v12 )
+    &v5,
+    *(struct IObjectArray **)a1);
+  v6 = 0;
+  v7 = 0LL;
+  v8 = &v5;
+  details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::Iterator::GetCurrentObject(&v6);
+  right = v5.right;
+  v10 = 0LL;
+  v11 = &v5;
+  details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::Iterator::GetCurrentObject((unsigned int *)&right);
+  while ( v6 != right || v8 != v11 )
   {
-    v3 = v8;
-    if ( v8 )
+    v3 = v7;
+    if ( v7 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 8LL))(v8);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
     }
     LOBYTE(v2) = *(_BYTE *)(a1 + 8);
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 24LL))(v3, v2);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
-    ++v7;
-    details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::Iterator::GetCurrentObject(&v7);
+    ++v6;
+    details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::Iterator::GetCurrentObject(&v6);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v8);
-  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5.left);
 }

@@ -113,7 +113,7 @@ LABEL_20:
     goto LABEL_20;
   }
   CurrentStackLocation = v16->Tail.Overlay.CurrentStackLocation;
-  CurrentStackLocation[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&RaidUnitAbortSrbCompletion;
+  CurrentStackLocation[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))RaidUnitAbortSrbCompletion;
   CurrentStackLocation[-1].Context = Srb;
   CurrentStackLocation[-1].Control = -32;
   RaUnitAcquireRemoveLock(a1, (__int64)v17, 1);

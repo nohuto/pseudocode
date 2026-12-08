@@ -19,7 +19,7 @@ HANDLE __fastcall ACPIThermalGetOverrideHandle(__int64 a1)
   v4 = 0LL;
   if ( (AcpiOverrideAttributes & 0x10000) != 0 )
   {
-    if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&v2, 2) >= 0
+    if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &v2, 2) >= 0
       && (int)OSOpenHandle(
                 "\\Registry\\Machine\\System\\CurrentControlSet\\Services\\ACPI\\Parameters\\ThermalOverride",
                 0LL,

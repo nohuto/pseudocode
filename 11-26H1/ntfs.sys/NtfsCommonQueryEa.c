@@ -23,28 +23,28 @@
  *     RtlCopyVolatileMemory
  */
 
-__int64 __fastcall NtfsCommonQueryEa(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsCommonQueryEa(__int64 a1, PIRP a2)
 {
   PVOID PoolWithTag; // r12
-  __int64 v5; // rsi
-  __int64 v6; // rax
-  __int64 v7; // rsi
+  PFILE_OBJECT FileObject; // rsi
+  __int64 FsContext; // rax
+  __int64 FsContext2; // rsi
   __int64 v8; // r13
   int v9; // eax
   int v10; // edx
   int Ea; // edi
-  __int64 v12; // rcx
+  __int64 EaLength; // rcx
   SIZE_T v13; // rdi
-  char v14; // al
+  UCHAR Flags; // al
   char v15; // al
   _OWORD *EaUserEaList; // rax
-  int *v17; // rdi
+  IO_STATUS_BLOCK *p_IoStatus; // rdi
   PVOID v18; // rax
   unsigned int v19; // eax
   _OWORD *EaSimpleScan; // rax
-  int v21; // eax
+  NTSTATUS Status; // eax
   unsigned int v22; // r8d
-  char v23; // al
+  KPROCESSOR_MODE RequestorMode; // al
   char v25; // [rsp+40h] [rbp-108h]
   char v26; // [rsp+41h] [rbp-107h]
   char v27; // [rsp+42h] [rbp-106h]
@@ -54,7 +54,7 @@ __int64 __fastcall NtfsCommonQueryEa(__int64 a1, __int64 a2)
   PVOID Bcb; // [rsp+60h] [rbp-E8h] BYREF
   __int64 v32; // [rsp+68h] [rbp-E0h] BYREF
   PVOID v33; // [rsp+70h] [rbp-D8h]
-  unsigned int v34; // [rsp+78h] [rbp-D0h]
+  ULONG v34; // [rsp+78h] [rbp-D0h]
   __int64 v35; // [rsp+80h] [rbp-C8h]
   __int128 v36; // [rsp+88h] [rbp-C0h] BYREF
   volatile void *Destination; // [rsp+98h] [rbp-B0h]
@@ -62,7 +62,7 @@ __int64 __fastcall NtfsCommonQueryEa(__int64 a1, __int64 a2)
   _QWORD v39[19]; // [rsp+B0h] [rbp-98h] BYREF
   __int64 v40; // [rsp+160h] [rbp+18h]
   char v41; // [rsp+160h] [rbp+18h]
-  __int64 v42; // [rsp+168h] [rbp+20h]
+  _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+168h] [rbp+20h]
   char v43; // [rsp+168h] [rbp+20h]
 
   PoolWithTag = 0LL;
@@ -75,24 +75,24 @@ __int64 __fastcall NtfsCommonQueryEa(__int64 a1, __int64 a2)
   v25 = 0;
   v29 = 0LL;
   v32 = 0LL;
-  v42 = *(_QWORD *)(a2 + 184);
-  v5 = *(_QWORD *)(v42 + 48);
-  v6 = *(_QWORD *)(v5 + 24);
-  v40 = v6;
-  if ( v6 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  v40 = FsContext;
+  if ( FsContext )
   {
-    v7 = *(_QWORD *)(v5 + 32);
-    v38 = *(_QWORD *)(v6 + 192);
-    v8 = *(_QWORD *)(v6 + 184);
+    FsContext2 = (__int64)FileObject->FsContext2;
+    v38 = *(_QWORD *)(FsContext + 192);
+    v8 = *(_QWORD *)(FsContext + 184);
     v35 = v8;
     v9 = *(_DWORD *)(v38 + 4);
-    if ( (v9 & 1) == 0 && (!v7 || *(_BYTE *)(v7 + 88) != 4 || (v9 & 2) == 0) )
+    if ( (v9 & 1) == 0 && (!FsContext2 || *(_BYTE *)(FsContext2 + 88) != 4 || (v9 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( v7 )
+    if ( FsContext2 )
     {
-      v10 = *(unsigned __int8 *)(v7 + 88);
+      v10 = *(unsigned __int8 *)(FsContext2 + 88);
     }
     else
     {
@@ -102,15 +102,15 @@ __int64 __fastcall NtfsCommonQueryEa(__int64 a1, __int64 a2)
   else
   {
     v38 = 0LL;
-    v7 = 0LL;
+    FsContext2 = 0LL;
     v8 = 0LL;
     v35 = 0LL;
     v10 = 1;
   }
-  Ea = NtfsPrepareQueryEa(v7, v10);
+  Ea = NtfsPrepareQueryEa(FsContext2, v10);
   if ( Ea >= 0 )
   {
-    NtfsAcquireSharedFcb(a1, v8, v40, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, v8, v40, 0);
     if ( (*(_DWORD *)(v40 + 512) & 0x10000) != 0 )
     {
       Ea = -1073741202;
@@ -119,7 +119,7 @@ __int64 __fastcall NtfsCommonQueryEa(__int64 a1, __int64 a2)
 LABEL_50:
         if ( v25 )
         {
-          NtfsCleanupAttributeContext(v12, v39);
+          NtfsCleanupAttributeContext(EaLength, v39);
         }
         if ( Bcb )
         {
@@ -144,7 +144,7 @@ LABEL_50:
         {
           NtfsStatusTraceAndDebugInternal(a1, Ea, 0xE021Du);
         }
-        NtfsExtendedCompleteRequestInternal(a1, a2, Ea, a2 != 0, Ea >= 0);
+        NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, Ea, a2 != 0LL, Ea >= 0);
         return (unsigned int)Ea;
       }
       v22 = 917806;
@@ -162,23 +162,23 @@ LABEL_30:
       v22 = 917816;
       goto LABEL_30;
     }
-    v13 = *(unsigned int *)(v42 + 8);
+    v13 = CurrentStackLocation->Parameters.Read.Length;
     Length = v13;
-    *(_QWORD *)&v36 = *(_QWORD *)(v42 + 16);
-    v12 = *(unsigned int *)(v42 + 32);
-    v34 = *(_DWORD *)(v42 + 32);
-    v14 = *(_BYTE *)(v42 + 2);
-    LOBYTE(v12) = v14 & 1;
-    v27 = v14 & 1;
-    v41 = (v14 & 2) != 0;
-    v15 = v14 & 4;
+    *(_QWORD *)&v36 = CurrentStackLocation->Parameters.QueryDirectory.FileName;
+    EaLength = CurrentStackLocation->Parameters.Create.EaLength;
+    v34 = CurrentStackLocation->Parameters.Create.EaLength;
+    Flags = CurrentStackLocation->Flags;
+    LOBYTE(EaLength) = Flags & 1;
+    v27 = Flags & 1;
+    v41 = (Flags & 2) != 0;
+    v15 = Flags & 4;
     v43 = v15;
     if ( (_DWORD)v13 )
     {
       v18 = NtfsMapUserBuffer(a2, 16);
       PoolWithTag = v18;
       v33 = v18;
-      if ( *(_BYTE *)(a2 + 64) )
+      if ( a2->RequestorMode )
       {
         Destination = v18;
         PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v13, 'EFtN');
@@ -187,14 +187,14 @@ LABEL_30:
       }
       memset(PoolWithTag, 0, v13);
       v15 = v43;
-      LOBYTE(v12) = v27;
+      LOBYTE(EaLength) = v27;
     }
     if ( !(_QWORD)v36
-      && *(_DWORD *)(v7 + 36)
+      && *(_DWORD *)(FsContext2 + 36)
       && !v15
-      && !(_BYTE)v12
+      && !(_BYTE)EaLength
       && (*(_DWORD *)(v8 + 4) & 0x20100) == 0
-      && *(_WORD *)(v8 + 34) != *(_WORD *)(v7 + 34) )
+      && *(_WORD *)(v8 + 34) != *(_WORD *)(FsContext2 + 34) )
     {
       Ea = -1073741741;
       if ( !NtfsStatusDebugFlags )
@@ -229,44 +229,44 @@ LABEL_30:
         v19 = 0;
         if ( !v27 )
         {
-          v19 = *(_DWORD *)(v7 + 36);
+          v19 = *(_DWORD *)(FsContext2 + 36);
         }
         EaSimpleScan = (_OWORD *)NtfsQueryEaSimpleScan(
                                    (__int64)&v36,
-                                   v7,
+                                   FsContext2,
                                    v30,
                                    (__int64)v29,
                                    (__int64)PoolWithTag,
                                    v13,
                                    v41,
                                    v19);
-        v17 = (int *)(a2 + 48);
-        *(_OWORD *)(a2 + 48) = *EaSimpleScan;
-        v21 = *(_DWORD *)(a2 + 48);
-        if ( !v21 || v21 == -2147483643 )
+        p_IoStatus = &a2->IoStatus;
+        *(_OWORD *)&a2->IoStatus.Status = *EaSimpleScan;
+        Status = a2->IoStatus.Status;
+        if ( !Status || Status == STATUS_BUFFER_OVERFLOW )
         {
-          *(_WORD *)(v7 + 34) = *(_WORD *)(v8 + 34);
+          *(_WORD *)(FsContext2 + 34) = *(_WORD *)(v8 + 34);
         }
         goto LABEL_15;
       }
-      EaUserEaList = NtfsQueryEaIndexSpecified(&v36, v7, v30, (__int64)v29, (__int64)PoolWithTag, v13, v34, v41);
+      EaUserEaList = NtfsQueryEaIndexSpecified(&v36, FsContext2, v30, (__int64)v29, (__int64)PoolWithTag, v13, v34, v41);
     }
-    v17 = (int *)(a2 + 48);
-    *(_OWORD *)(a2 + 48) = *EaUserEaList;
+    p_IoStatus = &a2->IoStatus;
+    *(_OWORD *)&a2->IoStatus.Status = *EaUserEaList;
 LABEL_15:
-    Ea = *v17;
-    v12 = Length;
+    Ea = p_IoStatus->Status;
+    EaLength = Length;
     if ( Length && Destination )
     {
-      if ( *(_QWORD *)(a2 + 8) )
+      if ( a2->MdlAddress )
       {
-        v23 = 0;
+        RequestorMode = 0;
       }
       else
       {
-        v23 = *(_BYTE *)(a2 + 64);
+        RequestorMode = a2->RequestorMode;
       }
-      if ( v23 )
+      if ( RequestorMode )
       {
         RtlCopyToUser(Destination, PoolWithTag, Length);
       }
@@ -290,6 +290,6 @@ LABEL_15:
   {
     NtfsStatusTraceAndDebugInternal(a1, Ea, 0xE0117u);
   }
-  NtfsExtendedCompleteRequestInternal(a1, a2, Ea, a2 != 0, Ea >= 0);
+  NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, Ea, a2 != 0LL, Ea >= 0);
   return (unsigned int)Ea;
 }

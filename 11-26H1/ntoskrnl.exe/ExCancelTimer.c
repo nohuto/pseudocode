@@ -13,5 +13,5 @@
 BOOLEAN ExCancelTimer(PEX_TIMER Timer, PEXT_CANCEL_PARAMETERS Parameters)
 {
   ExpCheckForFreedEnhancedTimer((ULONG_PTR)Timer);
-  return KeCancelTimer2((__int64)Timer);
+  return KeCancelTimer2((_KTIMER2 *)Timer);
 }

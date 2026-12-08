@@ -26,7 +26,7 @@ __int64 __fastcall GetCallerWindow(HWND *this, unsigned __int16 **a2)
     else
     {
       IsCallingProcessForeground = -2147024891;
-      OriginateErrorWithResourceString(0x80070005, &_ImageBase, 0x2919u);
+      OriginateErrorWithResourceString(0x80070005, (HINSTANCE)&_ImageBase, 0x2919u);
     }
   }
   return (unsigned int)IsCallingProcessForeground;

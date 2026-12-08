@@ -18,7 +18,7 @@ PVOID __fastcall RaDuplicateCmResourceList(__int64 a1, unsigned int *a2)
   unsigned int v9; // r10d
   unsigned int v10; // esi
   PVOID Pool; // rax
-  PVOID v12; // rbx
+  void *v12; // rbx
 
   v2 = *a2;
   v3 = 0;

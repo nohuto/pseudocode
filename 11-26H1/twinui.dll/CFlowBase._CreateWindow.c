@@ -34,7 +34,7 @@ __int64 __fastcall CFlowBase::_CreateWindow(CFlowBase *this, struct IPopupWindow
     if ( v4 >= 0 )
     {
       v8 = (*(__int64 (__fastcall **)(CFlowBase *))(*(_QWORD *)this + 64LL))(this);
-      if ( (unsigned int)(LoadStringW(&_ImageBase, v8, Buffer, 255) - 1) <= 0xFE )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v8, Buffer, 255) - 1) <= 0xFE )
       {
         v4 = (*(__int64 (__fastcall **)(struct IPopupWindow *, WCHAR *))(*(_QWORD *)v10 + 32LL))(v10, Buffer);
         if ( v4 >= 0 )
@@ -50,11 +50,11 @@ __int64 __fastcall CFlowBase::_CreateWindow(CFlowBase *this, struct IPopupWindow
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_dq(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, v5, v4, *a2);
+    WPP_SF_dq(WPP_GLOBAL_Control[2].Logger, 0xBu, v5, v4, *a2);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
   return (unsigned int)v4;

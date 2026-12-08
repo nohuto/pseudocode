@@ -89,7 +89,7 @@ void __fastcall NtfsIoPerfWriteIoSummaryToEventLog(__int64 a1, __int64 a2)
   ExReleaseResourceLite((PERESOURCE)(a2 + 7888));
   IoPerfPrintTimeInterval(qword_140098C08, 2u, v54);
   IoPerfPrintLatencyLevels(v56);
-  NtfsIoPerfWriteVcbSummaryToEventLog(a2, (__int64)&UnicodeString, v54);
+  NtfsIoPerfWriteVcbSummaryToEventLog(a2, &UnicodeString, v54);
   for ( i = 0; i < (unsigned __int16)dword_140098A58; ++i )
   {
     *(_QWORD *)&StringOut.Length = i;

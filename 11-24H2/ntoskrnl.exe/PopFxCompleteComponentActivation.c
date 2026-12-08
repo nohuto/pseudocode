@@ -24,7 +24,7 @@ void __fastcall PopFxCompleteComponentActivation(ULONG_PTR BugCheckParameter2, _
   {
     PopFxActivateComponentDependents(a2);
   }
-  PopFxIdleComponent(BugCheckParameter2, *(unsigned int *)(a2 + 16));
+  PopFxIdleComponent(BugCheckParameter2, *(unsigned int *)(a2 + 16), 1, 0LL);
   PopFxDereferenceDevice(BugCheckParameter2, 8);
   PopFxDeviceCriticalRegionLeave(BugCheckParameter2);
 }

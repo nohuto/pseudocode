@@ -21,7 +21,7 @@ struct CMouseProcessor::MouseInputMessage *__fastcall CMouseProcessor::CButtonEv
         const struct CMouseProcessor::InputDeliveryContext *a4)
 {
   NSInstrumentation::CLeakTrackingAllocator *v4; // rdi
-  __int64 v6; // rsi
+  struct CMouseProcessor::MouseInputMessage *v6; // rsi
   int v7; // eax
   __int64 UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64; // rbx
   _QWORD *Pool2; // rax
@@ -45,7 +45,7 @@ struct CMouseProcessor::MouseInputMessage *__fastcall CMouseProcessor::CButtonEv
     {
       if ( v7 != 2 )
       {
-        return (struct CMouseProcessor::MouseInputMessage *)v6;
+        return v6;
       }
       v17[0] = 0LL;
       if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1886539088, v17) )
@@ -64,7 +64,7 @@ struct CMouseProcessor::MouseInputMessage *__fastcall CMouseProcessor::CButtonEv
                                                                                                   v13);
       if ( !UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 )
       {
-        return (struct CMouseProcessor::MouseInputMessage *)v6;
+        return v6;
       }
       _InterlockedIncrement64((volatile signed __int64 *)v4 + 16);
       NSInstrumentation::CBackTrace::CBackTrace((PVOID *)BackTrace);
@@ -96,11 +96,11 @@ struct CMouseProcessor::MouseInputMessage *__fastcall CMouseProcessor::CButtonEv
       }
       _InterlockedIncrement64((volatile signed __int64 *)v4 + 17);
       _lambda_fbf80a8de0504b0922e6810f5f982d9a_::_lambda_invoker_cdecl_<void *>((PVOID)UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64);
-      return (struct CMouseProcessor::MouseInputMessage *)v6;
+      return v6;
     }
     if ( !NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x70724D50u) )
     {
-      return (struct CMouseProcessor::MouseInputMessage *)v6;
+      return v6;
     }
     Pool2 = ExAllocatePool2((POOL_FLAGS)(v18 & 0xFFFFFFFFFFFFFFFDuLL), 0x198uLL, Tag);
     UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 = (__int64)Pool2;
@@ -136,5 +136,5 @@ LABEL_16:
              a3,
              a4);
   }
-  return (struct CMouseProcessor::MouseInputMessage *)v6;
+  return v6;
 }

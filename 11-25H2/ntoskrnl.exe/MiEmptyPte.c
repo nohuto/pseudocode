@@ -33,7 +33,7 @@ __int64 __fastcall MiEmptyPte(__int64 a1, ULONG_PTR a2, int a3)
   ULONG *v17; // rax
   int VaAge; // ebp
   unsigned __int64 v19; // rax
-  int v20; // ecx
+  _BOOL8 v20; // rcx
   __int64 v21; // rbp
   int i; // r14d
   __int64 v23; // r9
@@ -211,7 +211,11 @@ LABEL_34:
           {
             goto LABEL_5;
           }
-          qsort((void *)(v9 + 40), *(unsigned int *)(v9 + 28), 8uLL, MiTbFlushSort);
+          qsort(
+            (void *)(v9 + 40),
+            *(unsigned int *)(v9 + 28),
+            8uLL,
+            (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
           MiCompressTbFlushList(v9);
         }
         while ( v21 )
@@ -246,7 +250,7 @@ LABEL_5:
         {
           goto LABEL_32;
         }
-        v20 = (*(_DWORD *)(v8 + 184) >> 11) & 1;
+        LODWORD(v20) = (*(_DWORD *)(v8 + 184) >> 11) & 1;
       }
       else
       {

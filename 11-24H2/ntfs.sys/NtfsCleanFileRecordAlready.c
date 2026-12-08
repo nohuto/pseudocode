@@ -6,27 +6,27 @@
  *     memmove
  */
 
-char __fastcall NtfsCleanFileRecordAlready(__int64 a1, int a2, unsigned __int64 *a3, unsigned int *a4, _QWORD *a5)
+char __fastcall NtfsCleanFileRecordAlready(__int64 a1, int a2, _LIST_ENTRY *a3, unsigned int *a4, _QWORD *a5)
 {
   int v6; // r11d
   unsigned int v8; // r10d
-  unsigned __int64 v9; // rbx
+  _LIST_ENTRY *v9; // rbx
   unsigned int v11; // edx
   __int64 v12; // rcx
-  unsigned __int64 *v13; // rdi
+  _LIST_ENTRY **v13; // rdi
 
   v6 = 0;
   v8 = *a4;
-  v9 = *a5 & 0xFFFFFFFFFFFFLL;
+  v9 = (_LIST_ENTRY *)(*a5 & 0xFFFFFFFFFFFFLL);
   if ( *a4 )
   {
     v11 = v8 - 1;
     LODWORD(v12) = v8 - 1;
     do
     {
-      while ( a3[(unsigned int)v12] >= v9 )
+      while ( *((_QWORD *)&a3->Flink + (unsigned int)v12) >= (unsigned __int64)v9 )
       {
-        if ( a3[(unsigned int)v12] <= v9 )
+        if ( *((_QWORD *)&a3->Flink + (unsigned int)v12) <= (unsigned __int64)v9 )
         {
           return 1;
         }
@@ -45,15 +45,15 @@ char __fastcall NtfsCleanFileRecordAlready(__int64 a1, int a2, unsigned __int64 
 LABEL_8:
     if ( v8 <= a2 - 1 )
     {
-      v13 = &a3[v12];
-      memmove(&a3[(unsigned int)(v12 + 1)], v13, 8LL * (v8 - (unsigned int)v12));
+      v13 = &a3->Flink + v12;
+      memmove((char *)a3 + 8 * (unsigned int)(v12 + 1), v13, 8LL * (v8 - (unsigned int)v12));
       *v13 = v9;
       ++*a4;
     }
   }
   else
   {
-    *a3 = v9;
+    a3->Flink = v9;
     *a4 = 1;
   }
   return 0;

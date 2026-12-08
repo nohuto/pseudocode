@@ -15,7 +15,7 @@ __int64 __fastcall CFilterWorkerItem::Release(CFilterWorkerItem *this)
   if ( !v2 && this )
   {
     *(_QWORD *)this = &CFilterWorkerItem::`vftable';
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
     operator delete(this, (const struct std::nothrow_t *)0x20);
   }
   return v2;

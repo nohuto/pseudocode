@@ -12,7 +12,7 @@ struct tagTHREADPOINTERDATA *__fastcall MakeThreadPointerHookData(struct _LIST_E
 {
   struct tagTHREADPOINTERDATA *result; // rax
   __int64 v5; // rcx
-  __int64 v6; // rbx
+  struct tagTHREADPOINTERDATA *v6; // rbx
   __int64 UserSessionState; // rax
   __int64 v8; // rdx
   __int64 v9; // r15
@@ -27,13 +27,13 @@ struct tagTHREADPOINTERDATA *__fastcall MakeThreadPointerHookData(struct _LIST_E
   _OWORD v18[7]; // [rsp+B8h] [rbp-50h] BYREF
 
   result = FindThreadPointerData(a1, a2);
-  v6 = (__int64)result;
+  v6 = result;
   if ( result )
   {
     UserSessionState = W32GetUserSessionState(v5);
     LOBYTE(v8) = 1;
     v9 = *(_QWORD *)(UserSessionState + 3256);
-    v10 = HMValidateHandleNoSecure(*(_QWORD *)(v6 + 40), v8);
+    v10 = HMValidateHandleNoSecure(*((_QWORD *)v6 + 5), v8);
     memset_0(v15, 0, 0x70uLL);
     if ( v10 )
     {
@@ -41,9 +41,9 @@ struct tagTHREADPOINTERDATA *__fastcall MakeThreadPointerHookData(struct _LIST_E
       *(_QWORD *)&v16 = v10;
       HIDWORD(v16) = 2;
     }
-    v11 = *(_QWORD *)(v6 + 24);
-    v12 = *(_DWORD *)(v6 + 32);
-    v13 = *(unsigned int *)(v6 + 20);
+    v11 = *((_QWORD *)v6 + 3);
+    v12 = *((_DWORD *)v6 + 8);
+    v13 = *((unsigned int *)v6 + 5);
     v18[0] = v15[0];
     v18[1] = v15[1];
     LODWORD(v14) = v12;

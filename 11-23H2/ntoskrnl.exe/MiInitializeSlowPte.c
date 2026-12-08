@@ -13,7 +13,7 @@
 char __fastcall MiInitializeSlowPte(unsigned __int64 *a1, unsigned __int64 a2, int a3)
 {
   int ProtectionPfnCompatible; // r8d
-  __int64 v5; // r10
+  unsigned __int64 v5; // r10
   unsigned __int64 ValidPte; // rbx
   int v8; // esi
   struct _KTHREAD *CurrentThread; // rax

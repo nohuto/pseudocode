@@ -8,14 +8,14 @@
 
 __int64 __fastcall SegLibPvtLsoInitialize(
         __int64 a1,
-        __int64 a2,
+        _NET_BUFFER_LIST *a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
         __int16 a6,
         char a7)
 {
-  __int64 v7; // rbx
+  PVOID v7; // rbx
   NTSTATUS TcpDataOffset; // r9d
   char v11; // r10
   char v12; // r8
@@ -26,31 +26,28 @@ __int64 __fastcall SegLibPvtLsoInitialize(
   LODWORD(v7) = a5;
   if ( !a5 )
   {
-    v7 = *(_QWORD *)(a2 + 160);
+    v7 = a2->NetBufferListInfo[2];
   }
   *(_BYTE *)(a1 + 26) = 0;
   *(_WORD *)(a1 + 22) = ((unsigned int)v7 >> 20) & 0x3FF;
-  TcpDataOffset = SegLibPvtGetTcpDataOffset(
-                    *(PNET_BUFFER *)(a2 + 8),
-                    ((unsigned int)v7 >> 20) & 0x3FF,
-                    (USHORT *)(a1 + 24));
+  TcpDataOffset = SegLibPvtGetTcpDataOffset(a2->FirstNetBuffer, ((unsigned int)v7 >> 20) & 0x3FF, (USHORT *)(a1 + 24));
   if ( TcpDataOffset >= 0 )
   {
     v11 = 1;
     v12 = *(_BYTE *)(a1 + 27) & 0xCF | (32 * (a7 & 1));
     v13 = *(unsigned __int16 *)(a1 + 22);
     v14 = *(unsigned __int8 *)(a1 + 26) + 20LL;
-    *(_DWORD *)a1 = v7 & 0xFFFFF;
+    *(_DWORD *)a1 = (unsigned int)v7 & 0xFFFFF;
     *(_BYTE *)(a1 + 27) = v12;
     if ( v14 <= v13 )
     {
-      v15 = *(_DWORD *)(*(_QWORD *)(a2 + 8) + 24LL) - *(unsigned __int16 *)(a1 + 24);
+      v15 = *(_DWORD *)(a2->Link.Region + 24) - *(unsigned __int16 *)(a1 + 24);
       *(_QWORD *)(a1 + 4) = v15;
       if ( v15 )
       {
         *(_DWORD *)(a1 + 8) = (v15 - 1) / ((unsigned int)v7 & 0xFFFFF);
       }
-      if ( (v7 & 0x40000000) == 0 || (int)v7 >= 0 )
+      if ( ((unsigned int)v7 & 0x40000000) == 0 || (int)v7 >= 0 )
       {
         v11 = 0;
       }

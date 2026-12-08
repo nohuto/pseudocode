@@ -9,7 +9,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, struct IStream *a3, __int64 a4, __int64 a5)
 {
   int v6; // ebx
   int v7; // eax
@@ -43,7 +43,7 @@ __int64 __fastcall StreamHelper_Write<tagPOINT>(__int64 a1, _WORD *a2, __int64 a
   v31 = a1;
   if ( a3 )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64, __int64 *, __int64, char *))(*(_QWORD *)a3 + 32LL))(a3, &v31, 8LL, v32);
+    v6 = ((__int64 (__fastcall *)(struct IStream *, __int64 *, __int64, char *))a3->lpVtbl->Write)(a3, &v31, 8LL, v32);
     if ( v6 < 0 )
     {
       v29 = 17LL;

@@ -43,7 +43,7 @@ char __fastcall CcMapAndCopyInToCache(
         _DWORD *a3,
         unsigned int a4,
         int a5,
-        __int64 a6,
+        PFILE_OBJECT a6,
         _QWORD *a7,
         char a8,
         struct _KTHREAD *a9,
@@ -51,8 +51,8 @@ char __fastcall CcMapAndCopyInToCache(
 {
   __int64 v12; // r15
   NTSTATUS v13; // edi
-  __int64 v14; // r10
-  int v15; // edx
+  PFILE_OBJECT v14; // r10
+  ULONG Flags; // edx
   bool v16; // si
   struct _KTHREAD *CurrentThread; // r8
   _SLIST_ENTRY *v18; // rbx
@@ -81,7 +81,7 @@ char __fastcall CcMapAndCopyInToCache(
   int v41; // ebx
   unsigned int v42; // ecx
   NTSTATUS v43; // esi
-  BOOL v44; // r8d
+  _BOOL8 v44; // r8
   int v45; // ecx
   int v46; // eax
   int v47; // esi
@@ -118,7 +118,7 @@ char __fastcall CcMapAndCopyInToCache(
   unsigned int v78; // ecx
   struct _KTHREAD *v79; // rdx
   char v80; // al
-  __int64 v82; // rdx
+  _DWORD *v82; // rdx
   unsigned __int64 OldIrql; // rsi
   unsigned __int64 v84; // r15
   unsigned __int64 v85; // rbx
@@ -172,7 +172,7 @@ char __fastcall CcMapAndCopyInToCache(
   NTSTATUS Exception; // [rsp+94h] [rbp-15Ch]
   BOOL v134; // [rsp+98h] [rbp-158h]
   unsigned int v135; // [rsp+9Ch] [rbp-154h] BYREF
-  int v136; // [rsp+A0h] [rbp-150h]
+  unsigned int v136; // [rsp+A0h] [rbp-150h]
   unsigned __int64 v137; // [rsp+A8h] [rbp-148h]
   __int64 v138; // [rsp+B0h] [rbp-140h] BYREF
   unsigned int v139; // [rsp+B8h] [rbp-138h]
@@ -212,8 +212,8 @@ char __fastcall CcMapAndCopyInToCache(
   v147 = 0LL;
   *(_OWORD *)v146 = 0LL;
   v14 = a6;
-  v15 = *(_DWORD *)(a6 + 80);
-  v16 = (v15 & 0x10) != 0;
+  Flags = a6->Flags;
+  v16 = (Flags & 0x10) != 0;
   v116 = v16;
   v152 = a4;
   v131 = *a3 & 0xFFF;
@@ -241,19 +241,19 @@ char __fastcall CcMapAndCopyInToCache(
   v138 = *(_QWORD *)a3;
   v142 = BYTE4(CurrentThread[1].Queue) + 2 * LODWORD(CurrentThread[1].WaitListEntry.Flink);
   v151 = v142;
-  v20 = (v15 & 0x10) != 0;
+  v20 = (Flags & 0x10) != 0;
   v120 = v20;
   v128 = v20;
-  if ( (v15 & 0x10) == 0 )
+  if ( (Flags & 0x10) == 0 )
   {
     v120 = 0;
     memset(&LockHandle, 0, sizeof(LockHandle));
     v163 = 0LL;
     v164 = 0LL;
     v21 = *(_QWORD *)(a1 + 536);
-    if ( (v15 & 0x1000000) != 0 )
+    if ( (Flags & 0x1000000) != 0 )
     {
-      if ( !CcCanIWriteStreamEx(v21, *(_QWORD *)(a1 + 600), a6, v168, 0, 0, 0LL) )
+      if ( !CcCanIWriteStreamEx(v21, *(_QWORD *)(a1 + 600), (__int64)a6, v168, 0, 0, 0LL) )
       {
 LABEL_156:
         v20 = 1;
@@ -262,7 +262,7 @@ LABEL_156:
         {
           KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v21 + 768), &LockHandle);
           *(_DWORD *)(v12 + 152) |= 0x400u;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -303,7 +303,7 @@ LABEL_8:
     }
     if ( v23 < 2 && v22 == KeGetCurrentThread() && LODWORD(v22[1].Timer.TimerListEntry.Flink)
       || v23 > 0
-      || (*(_DWORD *)(v14 + 80) & 0x8000) != 0 )
+      || (v14->Flags & 0x8000) != 0 )
     {
       goto LABEL_8;
     }
@@ -349,11 +349,11 @@ LABEL_10:
         *(_QWORD *)(v12 + 504) = 0LL;
         *(_DWORD *)(v12 + 152) &= ~0x20u;
         v119 = 1;
-        KxReleaseQueuedSpinLock((signed __int64)&v162);
+        KxReleaseQueuedSpinLock(&v162);
       }
       ++*(_DWORD *)(v12 + 524);
       v126 = 1;
-      KxReleaseQueuedSpinLock((signed __int64)&v149);
+      KxReleaseQueuedSpinLock(&v149);
       v86 = v149.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -477,7 +477,7 @@ LABEL_18:
     Exception = v31;
     if ( v31 >= 0 )
     {
-      MmUpdateSectionIoAttribution(*(_QWORD **)(a6 + 40), v19);
+      MmUpdateSectionIoAttribution(&a6->SectionObjectPointer->DataSectionObject, v19);
       IoDiskIoAttributionDereference(v19);
     }
     LODWORD(v32) = v132;
@@ -525,8 +525,8 @@ LABEL_18:
         v150 = 0;
         v124 = 1;
         v44 = v42 > 0x1000;
-        v134 = v44;
-        v157 = v44;
+        v134 = v42 > 0x1000;
+        v157 = v134;
         Exception = 0;
         if ( (v40 & v35) != 0 )
         {
@@ -801,7 +801,7 @@ LABEL_18:
         {
           *a10 = KeQueryPerformanceCounter(0LL);
         }
-        CcFlushCachePriv(*(const void **)(a6 + 40), (__int64)&v138, v32, 0LL, v116, (__int128 *)v146, 0LL);
+        CcFlushCachePriv(a6->SectionObjectPointer, (__int64)&v138, v32, 0LL, v116, (__int128 *)v146, 0LL);
         v75 = v146[0];
         if ( v146[0] < 0 )
         {
@@ -850,7 +850,7 @@ LABEL_131:
     }
     v80 = v116;
     if ( CcRemoteFileDPInlineFlushThreshold != -1
-      && (*(_DWORD *)(a6 + 80) & 0x1000000) != 0
+      && (a6->Flags & 0x1000000) != 0
       && !v116
       && *(_DWORD *)(v12 + 112) >= (unsigned int)CcRemoteFileDPInlineFlushThreshold )
     {
@@ -871,7 +871,7 @@ LABEL_152:
         {
           KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v159 + 768), &v149);
           --*(_DWORD *)(v12 + 524);
-          KxReleaseQueuedSpinLock((signed __int64)&v149);
+          KxReleaseQueuedSpinLock(&v149);
           v87 = v149.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -913,9 +913,9 @@ LABEL_152:
     }
     else
     {
-      v82 = (__int64)a3;
+      v82 = a3;
     }
-    CcFlushCachePriv(*(const void **)(a6 + 40), v82, v34, 0LL, v80, (__int128 *)v146, 0LL);
+    CcFlushCachePriv(a6->SectionObjectPointer, (__int64)v82, v34, 0LL, v80, (__int128 *)v146, 0LL);
     v13 = v146[0];
     goto LABEL_152;
   }

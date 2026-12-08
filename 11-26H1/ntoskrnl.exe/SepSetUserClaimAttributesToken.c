@@ -40,7 +40,7 @@ __int64 __fastcall SepSetUserClaimAttributesToken(__int64 a1, int *a2, __int64 a
       }
       *(_QWORD *)(*(_QWORD *)(a1 + 1096) + 576LL) = SecurityAttributesList;
     }
-    return AuthzBasepSetSecurityAttributesToken(*(_DWORD **)(*(_QWORD *)(a1 + 1096) + 576LL), a2, a3);
+    return AuthzBasepSetSecurityAttributesToken(*(_DWORD **)(*(_QWORD *)(a1 + 1096) + 576LL), (_PS_PKG_CLAIM *)a2, a3);
   }
   return result;
 }

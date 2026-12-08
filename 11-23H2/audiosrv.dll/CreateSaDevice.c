@@ -53,7 +53,7 @@ __int64 __fastcall CreateSaDevice(
   struct ICompositeSystemEffect *v16; // rdi
   struct ICompositeSystemEffect *v17; // rbx
   unsigned int v18; // esi
-  BOOL v19; // r12d
+  _BOOL8 v19; // r12
   struct IVolumeProvider *v20; // r14
   __int64 (__fastcall *v21)(struct IVolumeProvider *, _QWORD, __int64 *); // rsi
   int v22; // eax
@@ -87,7 +87,7 @@ __int64 __fastcall CreateSaDevice(
   void *v50; // rcx
   void *v51; // rcx
   void *v52; // rcx
-  int v54; // r9d
+  __int32 v54; // r9d
   struct IAudioProcessingObject *v55; // r14
   __int64 v56; // rax
   void *v57; // rcx
@@ -175,7 +175,7 @@ __int64 __fastcall CreateSaDevice(
     a4 = v76;
     a2 = v83;
   }
-  v19 = 0;
+  LODWORD(v19) = 0;
   if ( a4 )
   {
     v54 = a4 - 1;
@@ -270,9 +270,9 @@ LABEL_74:
       wil::com_ptr_t<ICrossProcessMemory,wil::err_returncode_policy>::~com_ptr_t<ICrossProcessMemory,wil::err_returncode_policy>((__int64 *)&v101);
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v96);
 LABEL_22:
-      if ( IsFixedFormatApo(v27) || (v19 = 0, IsFixedFormatApo(v88)) )
+      if ( IsFixedFormatApo(v27) || (LODWORD(v19) = 0, IsFixedFormatApo(v88)) )
       {
-        v19 = 1;
+        LODWORD(v19) = 1;
       }
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v88);
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v90);

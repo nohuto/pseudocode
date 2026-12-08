@@ -180,12 +180,12 @@ LABEL_53:
     goto LABEL_42;
   }
   v8 = (_OWORD *)KeNodeBlock[v23];
-  if ( !(unsigned int)MmInitializeProcessor(v9) )
+  if ( !(unsigned int)MmInitializeProcessor((struct _KPRCB *)v9) )
   {
     ProcessorStateInitializationParameters = -1073741823;
     goto LABEL_42;
   }
-  ProcessorStateInitializationParameters = KiInitializePrcbContext(v9, v23);
+  ProcessorStateInitializationParameters = KiInitializePrcbContext((struct _KPRCB *)v9, v23);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_42;
@@ -215,7 +215,7 @@ LABEL_53:
   {
     goto LABEL_42;
   }
-  ProcessorStateInitializationParameters = EtwInitializeProcessor(v9);
+  ProcessorStateInitializationParameters = EtwInitializeProcessor((struct _KPRCB *)v9);
   if ( ProcessorStateInitializationParameters < 0 )
   {
     goto LABEL_42;

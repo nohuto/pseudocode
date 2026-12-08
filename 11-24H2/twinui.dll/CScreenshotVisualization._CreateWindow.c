@@ -22,7 +22,7 @@ __int64 __fastcall CScreenshotVisualization::_CreateWindow(const struct Geometry
   memset_0(&WndClass, 0, sizeof(WndClass));
   WndClass.style = 512;
   WndClass.lpfnWndProc = (WNDPROC)CScreenshotVisualization::s_OverlayProc;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   WndClass.lpszClassName = L"Shell_ScreenshotOverlay";
   RegisterClassW(&WndClass);

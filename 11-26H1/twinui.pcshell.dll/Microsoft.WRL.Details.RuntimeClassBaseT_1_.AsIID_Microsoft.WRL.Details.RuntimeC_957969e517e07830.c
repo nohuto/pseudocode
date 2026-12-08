@@ -10,23 +10,23 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,wil::details::IEventInvocationContextProvider,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   int v3; // eax
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( !*a2 )
+  if ( !a2->Data1 )
   {
-    if ( a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-      || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
+    if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
     {
       goto LABEL_16;
     }
     v3 = *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4];
 LABEL_9:
-    if ( a2[3] == v3 )
+    if ( *(_DWORD *)&a2->Data4[4] == v3 )
     {
       *a3 = a1;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
@@ -34,20 +34,20 @@ LABEL_9:
     }
     goto LABEL_16;
   }
-  if ( *a2 == -1350114592 )
+  if ( a2->Data1 == -1350114592 )
   {
-    if ( a2[1] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-      || a2[2] != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
+    if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
     {
       goto LABEL_16;
     }
     v3 = *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4];
     goto LABEL_9;
   }
-  if ( *a2 == 325032705
-    && a2[1] == *(_DWORD *)&GUID_135f9b01_31e9_4797_9f9a_d6be38d3e800.Data2
-    && a2[2] == *(_DWORD *)GUID_135f9b01_31e9_4797_9f9a_d6be38d3e800.Data4
-    && a2[3] == *(_DWORD *)&GUID_135f9b01_31e9_4797_9f9a_d6be38d3e800.Data4[4] )
+  if ( a2->Data1 == 325032705
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_135f9b01_31e9_4797_9f9a_d6be38d3e800.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_135f9b01_31e9_4797_9f9a_d6be38d3e800.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_135f9b01_31e9_4797_9f9a_d6be38d3e800.Data4[4] )
   {
     *a3 = a1;
     CanCastTo = 0;

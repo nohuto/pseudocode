@@ -55,14 +55,16 @@ TouchKeyboardExperienceManager *__fastcall TouchKeyboardExperienceManager::Touch
   __int64 v32; // r8
   __int64 v33; // r8
   __int64 v34; // r9
+  __int64 v35; // rdx
+  __int64 v36; // rcx
   int UniqueContext; // eax
-  TouchKeyboardExperienceManager *v36; // rcx
-  struct TouchKeyboardExperienceManager *v37; // r14
-  int v39; // [rsp+68h] [rbp+48h] BYREF
-  TouchKeyboardExperienceManager *v40; // [rsp+70h] [rbp+50h] BYREF
+  TouchKeyboardExperienceManager *v38; // rcx
+  struct TouchKeyboardExperienceManager *v39; // r14
+  int v41; // [rsp+68h] [rbp+48h] BYREF
+  TouchKeyboardExperienceManager *v42; // [rsp+70h] [rbp+50h] BYREF
 
   v1 = this;
-  v40 = this;
+  v42 = this;
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,CImmersiveShellComponentWithGITSite,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveWindowMessageNotification,ITouchKeyboardExperienceManager,IApplicationStateChangeHandler,ILightDismissNotification,IGlobalRudeWindowNotifications,Windows::ApplicationModel::Internal::DataTransfer::IClipboardViewLauncher,IDWMStoryboardListener,ITextInputHostInfoProvider,Windows::Internal::Shell::KeyboardHosting::IInputExperienceHost,Microsoft::WRL::FtmBase>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,CImmersiveShellComponentWithGITSite,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveWindowMessageNotification,ITouchKeyboardExperienceManager,IApplicationStateChangeHandler,ILightDismissNotification,IGlobalRudeWindowNotifications,Windows::ApplicationModel::Internal::DataTransfer::IClipboardViewLauncher,IDWMStoryboardListener,ITextInputHostInfoProvider,Windows::Internal::Shell::KeyboardHosting::IInputExperienceHost,Microsoft::WRL::FtmBase>(this);
   *(_QWORD *)v1 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,CImmersiveShellComponentWithGITSite,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveWindowMessageNotification,ITouchKeyboardExperienceManager,IApplicationStateChangeHandler,ILightDismissNotification,IGlobalRudeWindowNotifications,Windows::ApplicationModel::Internal::DataTransfer::IClipboardViewLauncher,IDWMStoryboardListener,ITextInputHostInfoProvider,Windows::Internal::Shell::KeyboardHosting::IInputExperienceHost,Microsoft::WRL::FtmBase>::`vftable';
   *((_QWORD *)v1 + 1) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,CImmersiveShellComponentWithGITSite,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveWindowMessageNotification,ITouchKeyboardExperienceManager,IApplicationStateChangeHandler,ILightDismissNotification,IGlobalRudeWindowNotifications,Windows::ApplicationModel::Internal::DataTransfer::IClipboardViewLauncher,IDWMStoryboardListener,ITextInputHostInfoProvider,Windows::Internal::Shell::KeyboardHosting::IInputExperienceHost,Microsoft::WRL::FtmBase>::`vftable'{for `Microsoft::WRL::Details::Selector<CImmersiveShellComponentWithGITSite,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IWeakReferenceSource,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveWindowMessageNotification,ITouchKeyboardExperienceManager,IApplicationStateChangeHandler,ILightDismissNotification,IGlobalRudeWindowNotifications,Windows::ApplicationModel::Internal::DataTransfer::IClipboardViewLauncher,IDWMStoryboardListener,ITextInputHostInfoProvider,Windows::Internal::Shell::KeyboardHosting::IInputExperienceHost,Microsoft::WRL::FtmBase>>'};
@@ -211,39 +213,39 @@ TouchKeyboardExperienceManager *__fastcall TouchKeyboardExperienceManager::Touch
   *(_QWORD *)(v33 + 2344) = v34;
   *(_QWORD *)(v33 + 2352) = v34;
   *(_QWORD *)(v33 + 2360) = v34;
-  UniqueContext = SHTaskPoolGetUniqueContext();
-  v36 = v40;
-  *((_DWORD *)v40 + 241) = UniqueContext;
+  UniqueContext = SHTaskPoolGetUniqueContext(v36, v35);
+  v38 = v42;
+  *((_DWORD *)v42 + 241) = UniqueContext;
   CExperienceManagerAnimationHelper::RegisterForStoryboardEvents(
     v4,
-    (TouchKeyboardExperienceManager *)((char *)v36 + 184));
-  v39 = 1;
-  v37 = v40;
+    (TouchKeyboardExperienceManager *)((char *)v38 + 184));
+  v41 = 1;
+  v39 = v42;
   Microsoft::WRL::Details::MakeAndInitialize<HostingAnimationListener,HostingAnimationListener,TouchKeyboardExperienceManager *,enum AnimationType>(
     v8,
-    &v40,
-    &v39);
+    &v42,
+    &v41);
   CExperienceManagerAnimationHelper::RegisterForStoryboardEvents(
     v5,
     (struct IDWMStoryboardListener *)((*v8 + 8) & ((unsigned __int128)-(__int128)(unsigned __int64)*v8 >> 64)));
-  v39 = 2;
-  v40 = v37;
+  v41 = 2;
+  v42 = v39;
   Microsoft::WRL::Details::MakeAndInitialize<HostingAnimationListener,HostingAnimationListener,TouchKeyboardExperienceManager *,enum AnimationType>(
     (__int64 *)v1,
-    &v40,
-    &v39);
+    &v42,
+    &v41);
   CExperienceManagerAnimationHelper::RegisterForStoryboardEvents(
     v6,
     (struct IDWMStoryboardListener *)((*(_QWORD *)v1 + 8LL) & ((unsigned __int128)-(__int128)*(unsigned __int64 *)v1 >> 64)));
-  v39 = 3;
-  v40 = v37;
+  v41 = 3;
+  v42 = v39;
   Microsoft::WRL::Details::MakeAndInitialize<HostingAnimationListener,HostingAnimationListener,TouchKeyboardExperienceManager *,enum AnimationType>(
     v9,
-    &v40,
-    &v39);
+    &v42,
+    &v41);
   CExperienceManagerAnimationHelper::RegisterForStoryboardEvents(
     v7,
     (struct IDWMStoryboardListener *)((*v9 + 8) & ((unsigned __int128)-(__int128)(unsigned __int64)*v9 >> 64)));
-  TouchKeyboardExperienceManager::s_currentTouchKeyboardExperienceManager = v37;
-  return v37;
+  TouchKeyboardExperienceManager::s_currentTouchKeyboardExperienceManager = v39;
+  return v39;
 }

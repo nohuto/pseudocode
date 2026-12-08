@@ -30,7 +30,9 @@ __int64 __fastcall Windows::Media::Devices::SendCommandAsyncOperation::RuntimeCl
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
   }
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 25, (__int64)a3);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)this + 25,
+    (struct IAudioProcessingObject *)a3);
   v6 = Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::Start((__int64)this + 16);
   v7 = v6;
   if ( v6 >= 0 )

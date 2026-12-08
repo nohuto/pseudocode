@@ -9,28 +9,28 @@
  *     <none>
  */
 
-__int64 __fastcall ConvertMonitorCapablitiesOrigin(int a1, _DWORD *a2)
+__int64 __fastcall ConvertMonitorCapablitiesOrigin(int a1, struct _D3DKMDT_MONITOR_FREQUENCY_RANGE *a2)
 {
   __int64 result; // rax
 
   switch ( a1 )
   {
     case 1:
-      *a2 = 1;
+      a2->Origin = D3DKMDT_MCO_DEFAULTMONITORPROFILE;
       return 0LL;
     case 2:
-      *a2 = 2;
+      a2->Origin = D3DKMDT_MCO_MONITORDESCRIPTOR;
       return 0LL;
     case 3:
-      *a2 = 3;
+      a2->Origin = D3DKMDT_MCO_MONITORDESCRIPTOR_REGISTRYOVERRIDE;
       return 0LL;
     case 4:
-      *a2 = 4;
+      a2->Origin = D3DKMDT_MCO_SPECIFICCAP_REGISTRYOVERRIDE;
       return 0LL;
   }
   WdLogSingleEntry1(2LL, a1);
   result = 3223192407LL;
   WdLogGlobalForLineNumber = 177;
-  *a2 = 0;
+  a2->Origin = D3DKMDT_MCO_UNINITIALIZED;
   return result;
 }

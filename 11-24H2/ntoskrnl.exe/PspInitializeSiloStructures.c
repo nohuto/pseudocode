@@ -18,7 +18,7 @@ char PspInitializeSiloStructures()
 {
   PVOID Pool2; // rax
   unsigned int v1; // ecx
-  PVOID v3; // rcx
+  POBJECT_TYPE *v3; // rcx
   _DWORD v4[9]; // [rsp+20h] [rbp-39h] BYREF
   int v5; // [rsp+44h] [rbp-15h]
   __int64 (__fastcall *v6)(); // [rsp+68h] [rbp+Fh]
@@ -72,7 +72,7 @@ LABEL_13:
   if ( (int)PspAllocStorage(&qword_140FD0E30) < 0 )
   {
     ObfDereferenceObjectWithTag(PsSiloContextPagedType, 'tlfD');
-    v3 = (PVOID)PsSiloContextNonPagedType;
+    v3 = PsSiloContextNonPagedType;
     goto LABEL_13;
   }
   return 1;

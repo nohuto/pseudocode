@@ -9,14 +9,14 @@
 
 __int64 __fastcall NotesManager::GetNotesAppId(NotesManager *this, unsigned __int16 **a2)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
   int v3; // ebx
   __int64 v4; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = (__int64 *)((char *)this + 304);
+  v2 = (RTL_SRWLOCK *)((char *)this + 304);
   *a2 = 0LL;
-  if ( *v2 && *(_WORD *)*v2 )
+  if ( v2->Ptr && *(_WORD *)v2->Ptr )
   {
     v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(v2, a2);
     if ( v3 >= 0 )

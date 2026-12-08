@@ -15,7 +15,7 @@
 
 __int64 __fastcall NtfsPlanComplexIoRuns(
         __int64 a1,
-        __int64 a2,
+        _IRP *a2,
         __int64 a3,
         __int64 a4,
         unsigned int a5,
@@ -32,7 +32,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   __int64 v18; // r10
   int v19; // esi
   __int64 v20; // r14
-  unsigned int v21; // ecx
+  ULONG v21; // ecx
   bool v22; // cc
   void **v23; // r12
   __int64 v24; // rcx
@@ -43,7 +43,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   __int64 v29; // r10
   unsigned int v30; // edi
   unsigned __int64 v31; // rdx
-  _DWORD *v32; // r9
+  unsigned int *v32; // r9
   unsigned int v33; // r8d
   LONGLONG v34; // rdx
   int v35; // r8d
@@ -112,10 +112,10 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
       {
         if ( *(_QWORD *)(a8 + 48) )
         {
-          *(_DWORD *)(*(_QWORD *)(a2 + 8) + 40LL) = v21;
-          NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), *(_QWORD *)(a2 + 8), *v23);
-          *(_QWORD *)(a2 + 8) = *(_QWORD *)(a8 + 48);
-          *(_QWORD *)(a2 + 112) = *(_QWORD *)(a8 + 56);
+          a2->MdlAddress->ByteCount = v21;
+          NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), a2->MdlAddress, *v23);
+          a2->MdlAddress = *(PMDL *)(a8 + 48);
+          a2->UserBuffer = *(PVOID *)(a8 + 56);
           *(_QWORD *)(a8 + 48) = 0LL;
           *v23 = 0LL;
         }
@@ -130,10 +130,10 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
           (_QWORD *)(a8 + 32));
         v13 = 0;
         v15 = v57;
-        *(_QWORD *)(a8 + 48) = *(_QWORD *)(a2 + 8);
-        *(_QWORD *)(a8 + 56) = *(_QWORD *)(a2 + 112);
-        *(_QWORD *)(a2 + 8) = v61;
-        *(_QWORD *)(a2 + 112) = *v23;
+        *(_QWORD *)(a8 + 48) = a2->MdlAddress;
+        *(_QWORD *)(a8 + 56) = a2->UserBuffer;
+        a2->MdlAddress = v61;
+        a2->UserBuffer = *v23;
       }
       v17 = v55;
       *(_DWORD *)(a8 + 76) = v55;
@@ -272,16 +272,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
       LODWORD(v50) = v30;
       LODWORD(v49) = v56;
       v58 = v36;
-      *(_QWORD *)(*(_QWORD *)(a8 + 80) + 16LL * *a7 + 8) = NtfsSetupSubrequest(
-                                                             a1,
-                                                             (_IRP *)a2,
-                                                             a3,
-                                                             a4,
-                                                             v34,
-                                                             v49,
-                                                             v50,
-                                                             v51,
-                                                             v52);
+      *(_QWORD *)(*(_QWORD *)(a8 + 80) + 16LL * *a7 + 8) = NtfsSetupSubrequest(a1, a2, a3, a4, v34, v49, v50, v51, v52);
       v37 = *(_QWORD *)(a8 + 80);
       if ( !*(_QWORD *)(v37 + 16LL * *a7 + 8) )
       {

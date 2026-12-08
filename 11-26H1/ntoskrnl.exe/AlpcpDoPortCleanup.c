@@ -149,7 +149,7 @@ void __fastcall AlpcpDoPortCleanup(__int64 a1, __int64 a2, __int64 a3, struct _K
         *v31 = v30;
         *(_QWORD *)(v30 + 8) = v31;
         *v29 = 0LL;
-        KeReleaseSemaphoreEx((__int64)(v29 - 22), 1, 1, v27, 0, 0LL);
+        KeReleaseSemaphoreEx((_KSEMAPHORE *)(v29 - 22), 1, 1, v27, 0, 0LL);
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v24, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {

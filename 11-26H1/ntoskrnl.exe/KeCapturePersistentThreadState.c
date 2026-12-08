@@ -20,7 +20,7 @@
  */
 
 __int64 __fastcall KeCapturePersistentThreadState(
-        __int64 a1,
+        _CONTEXT *a1,
         struct _KTHREAD *a2,
         int a3,
         __int64 a4,
@@ -36,14 +36,14 @@ __int64 __fastcall KeCapturePersistentThreadState(
   __int64 v15; // r9
   __int64 v16; // r8
   __int64 v17; // rdx
-  _OWORD *v18; // rcx
+  _CONTEXT *v18; // rcx
   _OWORD *v19; // rax
   __int128 v20; // xmm1
   __int128 v21; // xmm0
   unsigned int v22; // r15d
   const void *StackLimit; // rax
   void *StackBase; // rdi
-  const void *v25; // rsi
+  const void *Rsp; // rsi
   unsigned int v26; // edi
   unsigned int i; // r14d
   __int64 result; // rax
@@ -112,7 +112,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
   *(_QWORD *)(v8 + 3848) = 0LL;
   *(_DWORD *)(v8 + 3864) = 0;
   *(_DWORD *)(v8 + 3844) = 1;
-  *(_QWORD *)(v8 + 3856) = *(_QWORD *)(a1 + 248);
+  *(_QWORD *)(v8 + 3856) = a1->Rip;
   *(_QWORD *)(v8 + 4000) = 0x40000LL;
   *(_DWORD *)(v8 + 4008) = SharedUserData.SystemTime.LowPart;
   *(_DWORD *)(v8 + 4012) = SharedUserData.SystemTime.High1Time;
@@ -124,7 +124,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
   RtlGetNtProductType((PNT_PRODUCT_TYPE)(v8 + 4160));
   v17 = 9LL;
   *(_DWORD *)(v8 + 4164) = SharedUserData.SuiteMask;
-  v18 = (_OWORD *)a1;
+  v18 = a1;
   *(_DWORD *)(v8 + 4180) = SharedUserData.BootId;
   *(_DWORD *)(v8 + 8260) = 0;
   *(_DWORD *)(v8 + 0x2000) = CmNtCSDVersion;
@@ -136,25 +136,25 @@ __int64 __fastcall KeCapturePersistentThreadState(
   *(_DWORD *)(v8 + 8204) = 840;
   do
   {
-    *v19 = *v18;
-    v19[1] = v18[1];
-    v19[2] = v18[2];
-    v19[3] = v18[3];
-    v19[4] = v18[4];
-    v19[5] = v18[5];
-    v19[6] = v18[6];
-    v20 = v18[7];
-    v18 += 8;
+    *v19 = *(_OWORD *)&v18->P1Home;
+    v19[1] = *(_OWORD *)&v18->P3Home;
+    v19[2] = *(_OWORD *)&v18->P5Home;
+    v19[3] = *(_OWORD *)&v18->ContextFlags;
+    v19[4] = *(_OWORD *)&v18->SegGs;
+    v19[5] = *(_OWORD *)&v18->Dr1;
+    v19[6] = *(_OWORD *)&v18->Dr3;
+    v20 = *(_OWORD *)&v18->Dr7;
+    v18 = (_CONTEXT *)((char *)v18 + 128);
     v19[7] = v20;
     v19 += 8;
     --v17;
   }
   while ( v17 );
-  *v19 = *v18;
-  v19[1] = v18[1];
-  v19[2] = v18[2];
-  v19[3] = v18[3];
-  v21 = v18[4];
+  *v19 = *(_OWORD *)&v18->P1Home;
+  v19[1] = *(_OWORD *)&v18->P3Home;
+  v19[2] = *(_OWORD *)&v18->P5Home;
+  v19[3] = *(_OWORD *)&v18->ContextFlags;
+  v21 = *(_OWORD *)&v18->SegGs;
   *(_DWORD *)(v8 + 4152) |= 0x400u;
   v19[4] = v21;
   *(_QWORD *)(v8 + 128) = &KdDebuggerDataBlock;
@@ -175,10 +175,10 @@ __int64 __fastcall KeCapturePersistentThreadState(
   {
     StackLimit = CurrentThread->StackLimit;
     StackBase = CurrentThread->StackBase;
-    v25 = *(const void **)(a1 + 152);
-    if ( StackLimit <= v25 && v25 < StackBase || (v25 = StackLimit, StackBase > StackLimit) )
+    Rsp = (const void *)a1->Rsp;
+    if ( StackLimit <= Rsp && Rsp < StackBase || (Rsp = StackLimit, StackBase > StackLimit) )
     {
-      v26 = (_DWORD)StackBase - (_DWORD)v25;
+      v26 = (_DWORD)StackBase - (_DWORD)Rsp;
     }
     else
     {
@@ -190,7 +190,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
     }
     for ( i = 0; i < v26; ++i )
     {
-      if ( !MmIsAddressValidEx((__int64)v25 + i) )
+      if ( !MmIsAddressValidEx((__int64)Rsp + i) )
       {
         break;
       }
@@ -207,8 +207,8 @@ __int64 __fastcall KeCapturePersistentThreadState(
       v30 = (unsigned int)Size;
       *(_DWORD *)(v8 + 8232) = 66304;
       *(_DWORD *)(v8 + 8236) = v29;
-      *(_QWORD *)(v8 + 8264) = v25;
-      memmove((void *)(v8 + 66304), v25, v30);
+      *(_QWORD *)(v8 + 8264) = Rsp;
+      memmove((void *)(v8 + 66304), Rsp, v30);
       v22 = v29 + 66304;
     }
   }
@@ -243,7 +243,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
       {
         *(_DWORD *)(v8 + 8260) |= 0x100u;
       }
-      IopAddCodeRegion(a1, v22, (_DWORD *)v8);
+      IopAddCodeRegion((__int64)a1, v22, (_DWORD *)v8);
     }
     ExReleaseResourceLite(&PsLoadedModuleResource);
     KeLeaveCriticalRegion();

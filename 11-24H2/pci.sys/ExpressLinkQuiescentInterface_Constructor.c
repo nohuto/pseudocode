@@ -43,10 +43,18 @@ __int64 __fastcall ExpressLinkQuiescentInterface_Constructor(
       *(_DWORD *)Pool2 = 1937068364;
       Pool2[2] = a1;
       *(_QWORD *)(a5 + 8) = Pool2;
-      PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)ExpressLinkQuiescentReference);
-      PciGetDriverProxyEndpoint((_QWORD *)(a5 + 24), (__int64)ExpressLinkQuiescentDereference);
-      PciGetDriverProxyEndpoint((_QWORD *)(a5 + 32), (__int64)ExpressPortEnterLinkQuiescentMode);
-      PciGetDriverProxyEndpoint((_QWORD *)(a5 + 40), (__int64)ExpressPortExitLinkQuiescentMode);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+        (__int64)ExpressLinkQuiescentReference);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 24),
+        (__int64)ExpressLinkQuiescentDereference);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 32),
+        (__int64)ExpressPortEnterLinkQuiescentMode);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 40),
+        (__int64)ExpressPortExitLinkQuiescentMode);
       return 0LL;
     }
     else

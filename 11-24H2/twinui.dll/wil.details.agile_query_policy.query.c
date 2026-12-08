@@ -18,7 +18,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall wil::details::agile_query_policy::query(struct IAgileReference *a1, struct _GUID *a2, void **a3)
+__int64 __fastcall wil::details::agile_query_policy::query(
+        struct IAgileReference *a1,
+        const struct _GUID *a2,
+        void **a3)
 {
   HRESULT (__cdecl *Resolve)(IAgileReference *, const IID *const, void **); // rax
 
@@ -33,9 +36,9 @@ __int64 __fastcall wil::details::agile_query_policy::query(struct IAgileReferenc
   if ( (char *)Resolve == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::ChainInterfaces<IRudeWindowManagerPriv,IRudeWindowManager,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::ChainInterfaces<IRudeWindowManagerPriv,IRudeWindowManager,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::QueryInterface(
-             (__int64)a1,
-             a2,
+             a1,
+             (struct _GUID *)a2,
              a3);
   }
-  return ((__int64 (__fastcall *)(struct IAgileReference *, struct _GUID *, void **))Resolve)(a1, a2, a3);
+  return ((__int64 (__fastcall *)(struct IAgileReference *, const struct _GUID *, void **))Resolve)(a1, a2, a3);
 }

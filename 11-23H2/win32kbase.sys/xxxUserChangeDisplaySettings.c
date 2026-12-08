@@ -40,7 +40,7 @@ __int64 __fastcall xxxUserChangeDisplaySettings(
   size_t v15; // rdi
   struct _devicemodeW *v16; // r9
   unsigned int v17; // ebx
-  ULONG64 v18; // rcx
+  char *v18; // rcx
   unsigned int v20; // r12d
   NSInstrumentation::CLeakTrackingAllocator *v21; // rdi
   int v22; // edx
@@ -187,8 +187,8 @@ LABEL_25:
     }
     if ( v45 + (_DWORD)v15 )
     {
-      v18 = (ULONG64)a2 + v45 + (unsigned int)v15;
-      if ( v18 > MmUserProbeAddress || v18 < (unsigned __int64)a2 )
+      v18 = (char *)a2 + v45 + (unsigned int)v15;
+      if ( (unsigned __int64)v18 > MmUserProbeAddress || v18 < (char *)a2 )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
         v16 = v51;

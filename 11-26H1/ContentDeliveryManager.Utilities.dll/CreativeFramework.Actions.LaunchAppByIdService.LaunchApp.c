@@ -16,22 +16,20 @@ void __fastcall CreativeFramework::Actions::LaunchAppByIdService::LaunchApp(
 {
   __int64 v2; // rax
   int v3; // eax
-  __int64 v4; // rbx
-  __int64 (__fastcall *v5)(__int64, PVOID); // rsi
-  const WCHAR *v6; // rax
+  PVOID Reserved1; // rbx
+  __int64 (__fastcall *v5)(PVOID, PVOID); // rsi
+  _QWORD *v6; // rax
   HSTRING_HEADER *v7; // rax
   int v8; // eax
-  int v9[2]; // [rsp+20h] [rbp-48h] BYREF
-  __int64 *v10; // [rsp+28h] [rbp-40h] BYREF
-  const WCHAR *v11; // [rsp+30h] [rbp-38h] BYREF
-  HSTRING_HEADER v12; // [rsp+38h] [rbp-30h] BYREF
+  HSTRING_HEADER v9; // [rsp+20h] [rbp-48h] BYREF
+  HSTRING_HEADER v10; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  wil::ActivateInstance<ContentManagement::IContentManagementBroker>(&v10);
-  *(_QWORD *)v9 = 0LL;
-  v2 = *v10;
-  *(_QWORD *)v9 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64 *, int *))(v2 + 88))(v10, v9);
+  wil::ActivateInstance<ContentManagement::IContentManagementBroker>(&v9.Reserved.Reserved2[8]);
+  v9.Reserved.Reserved1 = 0LL;
+  v2 = **(_QWORD **)&v9.Reserved.Reserved2[8];
+  v9.Reserved.Reserved1 = 0LL;
+  v3 = (*(__int64 (__fastcall **)(_QWORD, HSTRING_HEADER *))(v2 + 88))(*(_QWORD *)&v9.Reserved.Reserved2[8], &v9);
   if ( v3 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -39,18 +37,18 @@ void __fastcall CreativeFramework::Actions::LaunchAppByIdService::LaunchApp(
       171LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\launchuri.cpp",
       (const char *)(unsigned int)v3,
-      v9[0]);
+      (int)v9.Reserved.Reserved1);
   }
-  v4 = *(_QWORD *)v9;
-  v5 = *(__int64 (__fastcall **)(__int64, PVOID))(**(_QWORD **)v9 + 64LL);
-  v6 = (const WCHAR *)((char *)this + 8);
+  Reserved1 = v9.Reserved.Reserved1;
+  v5 = *(__int64 (__fastcall **)(PVOID, PVOID))(*(_QWORD *)v9.Reserved.Reserved1 + 64LL);
+  v6 = (_QWORD *)((char *)this + 8);
   if ( *((_QWORD *)this + 4) >= 8uLL )
   {
-    v6 = *(const WCHAR **)v6;
+    v6 = (_QWORD *)*v6;
   }
-  v11 = v6;
-  v7 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v12, &v11);
-  v8 = v5(v4, v7[1].Reserved.Reserved1);
+  *(_QWORD *)&v9.Reserved.Reserved2[16] = v6;
+  v7 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v10, (const WCHAR **)&v9.Reserved.Reserved2[16]);
+  v8 = v5(Reserved1, v7[1].Reserved.Reserved1);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -58,8 +56,8 @@ void __fastcall CreativeFramework::Actions::LaunchAppByIdService::LaunchApp(
       172LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\launchuri.cpp",
       (const char *)(unsigned int)v8,
-      v9[0]);
+      (int)v9.Reserved.Reserved1);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)v9);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v10);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v9);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v9.Reserved.Reserved2[8]);
 }

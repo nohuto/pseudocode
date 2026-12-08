@@ -21,6 +21,6 @@ _QWORD *__fastcall std::_Func_impl_no_alloc__lambda_1e03ffd0b3816784b19a9acf2aab
   a2[2] = *(_QWORD *)(v3 + 8);
   wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
     a2 + 3,
-    *(_QWORD *)(v3 + 16));
+    *(_RTL_CRITICAL_SECTION **)(v3 + 16));
   return a2;
 }

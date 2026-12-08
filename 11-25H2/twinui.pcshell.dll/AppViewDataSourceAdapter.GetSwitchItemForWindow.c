@@ -83,7 +83,7 @@ __int64 __fastcall AppViewDataSourceAdapter::GetSwitchItemForWindow(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xF3,
-                           (unsigned int)"pcshell\\twinui\\appviewdatasource\\lib\\appviewdatasourceadapter.cpp",
+                           (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewdatasourceadapter.cpp",
                            v9);
   }
   return result;

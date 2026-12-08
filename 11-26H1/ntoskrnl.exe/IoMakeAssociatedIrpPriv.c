@@ -15,7 +15,7 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-_SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(__int64 a1, __int64 a2, char a3)
+_SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(PIRP a1, __int64 a2, char a3)
 {
   __int64 v5; // rdx
   __int64 v6; // rcx
@@ -32,7 +32,7 @@ _SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(__int64 a1, __int64 a2, char a3
   PSLIST_ENTRY v17; // rbx
   int Next; // ecx
   __int64 v19; // rdx
-  int v20; // ecx
+  ULONG v20; // ecx
   _SLIST_ENTRY **v21; // rax
   __int64 v22; // rax
   __int64 v23; // rax
@@ -136,10 +136,10 @@ LABEL_25:
   *((_QWORD *)&v17[11].Next + 1) = (char *)v17 + 8 * v19 + 208;
   WORD2(v17->Next) = v26->Number;
   LODWORD(v17[1].Next) = Next | 8;
-  v20 = *(_DWORD *)(a1 + 16) & 0xE0002 | Next;
+  v20 = a1->Flags & 0xE0002 | Next;
   HIBYTE(v17[4].Next) |= v25;
   LODWORD(v17[1].Next) = v20 | 8;
-  *((_QWORD *)&v17[9].Next + 1) = *(_QWORD *)(a1 + 152);
+  *((_QWORD *)&v17[9].Next + 1) = a1->Tail.Overlay.Thread;
   *((_QWORD *)&v17[1].Next + 1) = a1;
   if ( v9 )
   {
@@ -151,23 +151,23 @@ LABEL_25:
   }
   if ( IopIsActivityTracingEnabled() && IopIrpHasExtensionType(a1, 0) )
   {
-    IoSetActivityIdIrp((PIRP)v17, (LPCGUID)(*(_QWORD *)(a1 + 200) + 24LL));
+    IoSetActivityIdIrp((PIRP)v17, (LPCGUID)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 24LL));
   }
-  v22 = *(_QWORD *)(a1 + 200);
-  if ( *(char *)(a1 + 71) >= 0 && v22 && (*(_BYTE *)(v22 + 2) & 0x40) != 0 )
+  v22 = *((_QWORD *)&a1->Tail.CompletionKey + 10);
+  if ( (a1->AllocationFlags & 0x80u) == 0 && v22 && (*(_BYTE *)(v22 + 2) & 0x40) != 0 )
   {
     IopSetDiskIoAttributionExtension(
       (__int64)v17,
-      *(_QWORD *)(*(_QWORD *)(a1 + 200) + 16LL),
+      *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 16LL),
       *((_QWORD *)&v17[9].Next + 1),
       1);
   }
-  v23 = *(_QWORD *)(a1 + 200);
-  if ( *(char *)(a1 + 71) >= 0 && v23 )
+  v23 = *((_QWORD *)&a1->Tail.CompletionKey + 10);
+  if ( (a1->AllocationFlags & 0x80u) == 0 && v23 )
   {
     if ( _bittest16((const signed __int16 *)(v23 + 2), 8u) )
     {
-      IopSetDriverFlagsExtension((__int64)v17, *(_QWORD *)(*(_QWORD *)(a1 + 200) + 56LL));
+      IopSetDriverFlagsExtension((__int64)v17, *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 56LL));
     }
   }
   return v17;

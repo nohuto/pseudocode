@@ -38,7 +38,7 @@ __int64 __fastcall PspTerminateProcessesJobCallback(__int64 a1, __int64 a2)
   v9 = 8 * (*(_BYTE *)(a2 + 4) & 1) + 6;
   while ( 1 )
   {
-    NextJobProcess = (struct _KPROCESS *)PspGetNextJobProcess(a1, (__int64)CurrentThread, &v13, v8);
+    NextJobProcess = (struct _KPROCESS *)PspGetNextJobProcess((PESILO)a1, (__int64)CurrentThread, &v13, v8);
     v11 = NextJobProcess;
     if ( !NextJobProcess )
     {

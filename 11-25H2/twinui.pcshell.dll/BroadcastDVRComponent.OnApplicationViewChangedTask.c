@@ -149,7 +149,7 @@ void __fastcall BroadcastDVRComponent::OnApplicationViewChangedTask(
   __int64 v106; // [rsp+D8h] [rbp-930h]
   __int64 v107; // [rsp+E0h] [rbp-928h]
   HSTRING string; // [rsp+E8h] [rbp-920h]
-  __int64 v109; // [rsp+F0h] [rbp-918h] BYREF
+  __int64 (__fastcall ***v109)(CWin32ApplicationView *, struct _GUID *, void **); // [rsp+F0h] [rbp-918h] BYREF
   std::_Ref_count_base *v110; // [rsp+F8h] [rbp-910h] BYREF
   std::_Ref_count_base *v111; // [rsp+100h] [rbp-908h]
   LPVOID pv; // [rsp+108h] [rbp-900h] BYREF
@@ -300,7 +300,7 @@ void __fastcall BroadcastDVRComponent::OnApplicationViewChangedTask(
       }
       v6 = *(_QWORD *)(a1 + 264);
       v7 = *(_QWORD *)(v6 + 8);
-      v109 = v7;
+      v109 = (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v7;
       HIDWORD(v110) = 0;
       v111 = (std::_Ref_count_base *)v6;
       while ( !*(_BYTE *)(v7 + 25) )
@@ -511,17 +511,17 @@ LABEL_54:
         (BroadcastDVRComponent *)a1,
         (struct IApplicationView *)a2,
         v3);
-      v109 = (__int64)a2;
-      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v109);
+      v109 = a2;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v109);
       std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(&v110, v97);
       std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>::operator=<std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>,0>(
         (__int64 *)(a1 + 280),
-        &v109);
+        (__int64 *)&v109);
       if ( v111 )
       {
         std::_Ref_count_base::_Decref(v111);
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v109);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v109);
       if ( *(_QWORD *)v32 )
       {
         v35 = *((_DWORD *)v32 + 14);

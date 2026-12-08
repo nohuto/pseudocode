@@ -13,12 +13,12 @@
 __int64 __fastcall CServiceModule::_CheckLicense(CPenProcessInfo **this, unsigned int a2)
 {
   unsigned int v2; // ebx
-  __int64 v4; // rcx
+  TRACEHANDLE Logger; // rcx
   const unsigned __int16 *v5; // rax
-  struct _GUID *v6; // rcx
-  __int64 v7; // rax
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
+  TRACEHANDLE v7; // rax
   __int64 v8; // rcx
-  __int64 v9; // rcx
+  TRACEHANDLE v9; // rcx
   unsigned int v10; // ecx
   int v11; // eax
   __int16 v13; // [rsp+20h] [rbp-40h] BYREF
@@ -32,8 +32,8 @@ __int64 __fastcall CServiceModule::_CheckLicense(CPenProcessInfo **this, unsigne
   {
     goto LABEL_15;
   }
-  v4 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v4 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
     v13 = 56;
     *(_OWORD *)&v15[16] = 0LL;
@@ -45,7 +45,7 @@ __int64 __fastcall CServiceModule::_CheckLicense(CPenProcessInfo **this, unsigne
     BYTE2(v14) = 1;
     *(_OWORD *)&v15[6] = MobTabEventGuid;
     WORD2(v14) = 1557;
-    EtwLogTraceEvent(v4, (__int64)&v13);
+    EtwLogTraceEvent(Logger, (__int64)&v13);
   }
   v5 = CPenProcessInfo::Path(this[70]);
   v6 = WPP_GLOBAL_Control;
@@ -53,7 +53,7 @@ __int64 __fastcall CServiceModule::_CheckLicense(CPenProcessInfo **this, unsigne
   {
     v2 = 0;
   }
-  v7 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
+  v7 = WPP_GLOBAL_Control[1].Logger;
   if ( v7 )
   {
     v13 = 56;
@@ -73,7 +73,7 @@ __int64 __fastcall CServiceModule::_CheckLicense(CPenProcessInfo **this, unsigne
   {
     goto LABEL_15;
   }
-  v8 = *(_QWORD *)v6[3].Data4;
+  v8 = v6[1].Logger;
   if ( v8 )
   {
     v13 = 56;
@@ -89,7 +89,7 @@ __int64 __fastcall CServiceModule::_CheckLicense(CPenProcessInfo **this, unsigne
     EtwLogTraceEvent(v8, (__int64)&v13);
   }
   v2 = LicenseCheck();
-  v9 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
+  v9 = WPP_GLOBAL_Control[1].Logger;
   if ( v9 )
   {
     v13 = 56;

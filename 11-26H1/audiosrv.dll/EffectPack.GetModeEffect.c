@@ -30,14 +30,16 @@ __int64 __fastcall EffectPack::GetModeEffect(
   ULONG_PTR v8; // r13
   _RTL_CRITICAL_SECTION *v9; // rdi
   __int64 v10; // r14
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  __m128i v14; // [rsp+60h] [rbp-48h] BYREF
-  __m128i *v15; // [rsp+B8h] [rbp+10h]
-  unsigned int v16; // [rsp+C0h] [rbp+18h]
+  __int64 v11; // r8
+  int v12; // r9d
+  __int64 v13; // rax
+  __int64 v14; // rdx
+  __m128i v16; // [rsp+60h] [rbp-48h] BYREF
+  __m128i *v17; // [rsp+B8h] [rbp+10h]
+  unsigned int v18; // [rsp+C0h] [rbp+18h]
 
-  v16 = SupportedConnectorModesInternal;
-  v15 = a2;
+  v18 = SupportedConnectorModesInternal;
+  v17 = a2;
   v7 = 0;
   v8 = (int)a4;
   v9 = (_RTL_CRITICAL_SECTION *)this;
@@ -76,25 +78,21 @@ __int64 __fastcall EffectPack::GetModeEffect(
   }
   if ( *((_DWORD *)v9[40].LockSemaphore + v8) )
   {
-    if ( v16 || (v14 = *v15, (unsigned int)EffectPack::IsAPOModeSupported(v9, 0LL, &v14, (unsigned int)v8)) )
+    if ( v18 || (v16 = *v17, (unsigned int)EffectPack::IsAPOModeSupported(v9, 0LL, &v16, (unsigned int)v8)) )
     {
-      v14 = *v15;
-      SupportedConnectorModesInternal = EffectPack::GetSupportedConnectorModesInternal(
-                                          v9,
-                                          (_RTL_CRITICAL_SECTION *)(unsigned int)v8,
-                                          0LL,
-                                          0LL);
+      v16 = *v17;
+      v11 = EffectPack::GetSupportedConnectorModesInternal(v9, (_RTL_CRITICAL_SECTION *)(unsigned int)v8, 0LL, 0LL);
       this = 0LL;
-      a4 = 1LL;
-      while ( (int)this < *(_DWORD *)(SupportedConnectorModesInternal + 8) )
+      v12 = 1;
+      while ( (int)this < *(_DWORD *)(v11 + 8) )
       {
-        a2 = (__m128i *)(*(_QWORD *)SupportedConnectorModesInternal + 16LL * (int)this);
-        v11 = a2->m128i_i64[0] - v14.m128i_i64[0];
-        if ( a2->m128i_i64[0] == v14.m128i_i64[0] )
+        a2 = (__m128i *)(*(_QWORD *)v11 + 16LL * (int)this);
+        v13 = a2->m128i_i64[0] - v16.m128i_i64[0];
+        if ( a2->m128i_i64[0] == v16.m128i_i64[0] )
         {
-          v11 = a2->m128i_i64[1] - v14.m128i_i64[1];
+          v13 = a2->m128i_i64[1] - v16.m128i_i64[1];
         }
-        if ( !v11 )
+        if ( !v13 )
         {
           if ( (_DWORD)this != -1 )
           {
@@ -104,19 +102,19 @@ __int64 __fastcall EffectPack::GetModeEffect(
         }
         this = (unsigned int)(this + 1);
       }
-      a4 = 0LL;
+      v12 = 0;
 LABEL_20:
       if ( (HANDLE)v8 < v9[36].OwningThread )
       {
-        v12 = (__int64)v9[36].LockSemaphore + v10;
-        v14 = *v15;
+        v14 = (__int64)v9[36].LockSemaphore + v10;
+        v16 = *v17;
         return (unsigned int)EffectPack::GetInitializedSystemEffectInterface(
                                (__int64)v9,
-                               v12,
+                               v14,
                                2,
-                               a4,
-                               &v14,
-                               v16,
+                               v12,
+                               &v16,
+                               v18,
                                0,
                                v8,
                                (__int64 **)a5,
@@ -124,7 +122,7 @@ LABEL_20:
                                (__int64 *)a7);
       }
 LABEL_26:
-      _o_terminate(this, a2, SupportedConnectorModesInternal, a4);
+      _o_terminate(this, a2);
       __debugbreak();
       JUMPOUT(0x180010A46LL);
     }

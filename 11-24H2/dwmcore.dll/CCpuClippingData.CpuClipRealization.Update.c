@@ -50,7 +50,7 @@ __int64 __fastcall CCpuClippingData::CpuClipRealization::Update(
   char v17; // dl
   bool v18; // al
   enum D2D1_ANTIALIAS_MODE v19; // ebx
-  bool (__fastcall *v20)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v20)(CRectanglesShape *, unsigned int *); // rax
   CRoundedRectangleShape *(__fastcall *v22)(CRoundedRectangleShape *, char); // rdx
   CPolygonShape *(__fastcall *v23)(CPolygonShape *, char); // r8
   CPolygonShape *(__fastcall ***v24)(CPolygonShape *, char); // rbx
@@ -61,13 +61,13 @@ __int64 __fastcall CCpuClippingData::CpuClipRealization::Update(
   CRectanglesShape *v29; // rcx
   __int64 v30; // rcx
   CRoundedRectangleShape::SharedData *v31; // rax
-  __int64 (__fastcall *v32)(CRoundedRectangleShape *__hidden, float, struct CShape **); // rax
+  __int64 (__fastcall *v32)(CRoundedRectangleShape *, float, volatile signed __int32 ***); // rax
   int v33; // ebx
   CRoundedRectangleShape::SharedData *v34; // rax
   char *v35; // rcx
   CRoundedRectangleShape *v36; // rax
   CRectangleGeometry *v37; // rbx
-  bool (__fastcall *v38)(CRectangleGeometry *__hidden, bool *); // rax
+  __int64 (__fastcall *v38)(CRectangleGeometry *, bool *); // rax
   bool v39; // di
   signed __int32 v40; // eax
   __int64 v41; // rcx
@@ -83,7 +83,7 @@ __int64 __fastcall CCpuClippingData::CpuClipRealization::Update(
   float v51; // xmm0_4
   unsigned int v52; // xmm0_4
   int v53; // xmm1_4
-  __int64 v54; // rax
+  signed __int64 v54; // rax
   char v55; // cl
   struct CShape *v56; // rbx
   char v57; // [rsp+38h] [rbp-D0h] BYREF
@@ -225,7 +225,11 @@ LABEL_71:
     *((float *)&v59 + 3) = v47;
     *(float *)&v60 = v46;
     LODWORD(v61) = v53;
-    if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v59, &v58, (float *)v65, (float *)&v66) )
+    if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective(
+            (__int64)&v59,
+            (struct D2D_SIZE_F *)&v58,
+            (float *)v65,
+            (float *)&v66) )
     {
       goto LABEL_77;
     }
@@ -325,7 +329,7 @@ LABEL_15:
     {
       v31 = *a3;
       v65[0] = 0LL;
-      v32 = (__int64 (__fastcall *)(CRoundedRectangleShape *__hidden, float, struct CShape **))*((_QWORD *)v31 + 5);
+      v32 = (__int64 (__fastcall *)(CRoundedRectangleShape *, float, volatile signed __int32 ***))*((_QWORD *)v31 + 5);
       if ( v32 == CRoundedRectangleShape::FlattenToLineSegments )
       {
         v33 = 0;
@@ -392,14 +396,14 @@ LABEL_15:
     goto LABEL_19;
   }
   LODWORD(v65[0]) = 0;
-  v20 = (bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *))*((_QWORD *)*a3 + 8);
+  v20 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))*((_QWORD *)*a3 + 8);
   if ( v20 != CRoundedRectangleShape::IsRectangles )
   {
     if ( v20 == CRectanglesShape::IsRectangles )
     {
       v54 = (a3[3] - a3[2]) >> 4;
     }
-    else if ( v20 == CRegionShape::IsRectangles )
+    else if ( (char *)v20 == (char *)CRegionShape::IsRectangles )
     {
       LODWORD(v54) = FastRegion::CRegion::GetRectangleCount((int **)a3 + 2);
     }
@@ -485,7 +489,7 @@ LABEL_19:
     else
     {
       v37 = (CRectangleGeometry *)*((_QWORD *)v11 + 31);
-      v38 = *(bool (__fastcall **)(CRectangleGeometry *__hidden, bool *))(*(_QWORD *)v37 + 208LL);
+      v38 = *(__int64 (__fastcall **)(CRectangleGeometry *, bool *))(*(_QWORD *)v37 + 208LL);
       if ( v38 == CRectangleGeometry::IsSupportedForCpuClipping )
       {
         v39 = 0;

@@ -25,7 +25,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CActivationErrorPopup::CreateAndShowStoreSACDialog(int **this, WCHAR *a2)
 {
-  LPWSTR FileNameW; // rbx
+  WCHAR *FileNameW; // rbx
   volatile signed __int32 **v5; // rax
   const WCHAR *v6; // r14
   int *v7; // rsi
@@ -51,13 +51,13 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowStoreSACDialog(int **this
   struct _GUID v27; // [rsp+50h] [rbp-158h] BYREF
   __int64 v28; // [rsp+60h] [rbp-148h]
   LPVOID ppv; // [rsp+70h] [rbp-138h] BYREF
-  const WCHAR *v30; // [rsp+78h] [rbp-130h] BYREF
+  WCHAR *v30; // [rsp+78h] [rbp-130h] BYREF
   unsigned __int16 *v31; // [rsp+80h] [rbp-128h] BYREF
-  CActivationErrorPopup *v32; // [rsp+88h] [rbp-120h]
+  int **v32; // [rsp+88h] [rbp-120h]
   unsigned __int16 v33[112]; // [rsp+90h] [rbp-118h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1A8h] [rbp+0h]
 
-  v32 = (CActivationErrorPopup *)this;
+  v32 = this;
   v30 = a2;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_StoreSACIntegration>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_StoreSACIntegration>::GetImpl'::`2'::impl);
   FileNameW = 0LL;
@@ -220,7 +220,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowStoreSACDialog(int **this
       (__int64)"shell\\twinui\\activationerrorpopup\\lib\\activationerrorpopup.cpp",
       v9);
     v26 = -2147467259;
-    v22 = (int *)*((_QWORD *)v32 + 3);
+    v22 = v32[3];
     v23 = 0LL;
     v24 = v30;
     if ( v30 )
@@ -234,9 +234,9 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowStoreSACDialog(int **this
         v23 = PathFindFileNameW(v24);
       }
     }
-    v30 = v23;
+    v30 = (WCHAR *)v23;
     ActivationErrorTelemetry::StoreSACDialogFailed<unsigned short const *,long const &,unsigned short const (&)[14],long>(
-      &v30,
+      (const WCHAR **)&v30,
       v22,
       v21,
       &v26);

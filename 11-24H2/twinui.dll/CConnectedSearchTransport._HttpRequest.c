@@ -61,7 +61,7 @@ __int64 __fastcall CConnectedSearchTransport::_HttpRequest(
   const unsigned __int16 *v22; // r8
   CConnectedSearchTransport *v23; // rcx
   int v24; // edi
-  __int64 (__fastcall ***Ptr)(_QWORD, GUID *, struct IStream ***); // rcx
+  __int64 (__fastcall ***Ptr)(PVOID, GUID *, struct IStream ***); // rcx
   __int64 v26; // rdi
   LPVOID lpOptional; // [rsp+40h] [rbp-49h] BYREF
   struct IStream *v29; // [rsp+48h] [rbp-41h] BYREF
@@ -100,7 +100,7 @@ __int64 __fastcall CConnectedSearchTransport::_HttpRequest(
   {
     Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&dwBufferLength, (RTL_SRWLOCK *)v11 + 4);
     Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-              (__int64 *)v11 + 10,
+              (RTL_SRWLOCK *)v11 + 10,
               &lpszObjectName);
     if ( Error >= 0 )
     {
@@ -260,7 +260,7 @@ LABEL_42:
     dwBufferLength = 0LL;
     v24 = -2147023728;
     Microsoft::WRL::Wrappers::SRWLock::LockShared(&v31, a1 + 18);
-    Ptr = (__int64 (__fastcall ***)(_QWORD, GUID *, struct IStream ***))a1[19].Ptr;
+    Ptr = (__int64 (__fastcall ***)(PVOID, GUID *, struct IStream ***))a1[19].Ptr;
     if ( Ptr )
     {
       v24 = (**Ptr)(Ptr, &GUID_cdd7f6c3_a648_4fbf_b844_68d78dae9d95, &dwBufferLength);

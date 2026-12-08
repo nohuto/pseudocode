@@ -17,7 +17,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::_Hash<std::_Umap_traits<CAudioSessionInstanceId,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>,std::_Uhash_compare<CAudioSessionInstanceId,std::hash<CAudioSessionInstanceId>,std::equal_to<CAudioSessionInstanceId>>,std::allocator<std::pair<CAudioSessionInstanceId const,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>>>,0>>::emplace<CAudioSessionInstanceId &,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy> &>(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         const struct CAudioSessionInstanceId *a3,
         __int64 *a4)
 {
@@ -41,9 +41,9 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<CAudioSessionInstanceId,wil::com
     v8);
   if ( *((_QWORD *)&v16 + 1) )
   {
-    *(_QWORD *)a2 = *((_QWORD *)&v16 + 1);
-    *(_BYTE *)(a2 + 8) = 0;
-    return a2;
+    *(_QWORD *)&a2->Data1 = *((_QWORD *)&v16 + 1);
+    a2->Data4[0] = 0;
+    return (__int64)a2;
   }
   std::_Hash<std::_Umap_traits<CAudioSessionInstanceId,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>,std::_Uhash_compare<CAudioSessionInstanceId,std::hash<CAudioSessionInstanceId>,std::equal_to<CAudioSessionInstanceId>>,std::allocator<std::pair<CAudioSessionInstanceId const,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>>>,0>>::_Check_max_size(a1);
   v17[0] = a1 + 8;
@@ -89,7 +89,7 @@ LABEL_10:
     goto LABEL_10;
   }
 LABEL_7:
-  *(_QWORD *)a2 = v9;
-  *(_BYTE *)(a2 + 8) = 1;
-  return a2;
+  *(_QWORD *)&a2->Data1 = v9;
+  a2->Data4[0] = 1;
+  return (__int64)a2;
 }

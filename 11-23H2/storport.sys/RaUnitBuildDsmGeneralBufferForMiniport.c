@@ -7,28 +7,28 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaUnitBuildDsmGeneralBufferForMiniport(__int64 a1, __int64 a2, _QWORD *a3, _DWORD *a4)
+__int64 __fastcall RaUnitBuildDsmGeneralBufferForMiniport(__int64 a1, _IRP *a2, _QWORD *a3, _DWORD *a4)
 {
-  const void *v4; // r13
+  _IRP *MasterIrp; // r13
   unsigned int v5; // ebx
   char *v8; // rdi
   unsigned __int64 v9; // rsi
-  __int64 v10; // rbp
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbp
   char *Pool; // rax
   __int64 result; // rax
 
-  v4 = *(const void **)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v5 = 0;
   v8 = 0LL;
   LODWORD(v9) = 0;
-  if ( *(_BYTE *)(a2 + 64) )
+  if ( a2->RequestorMode )
   {
     v5 = -1073741637;
   }
   else
   {
-    v10 = *(_QWORD *)(a2 + 184);
-    v9 = *(unsigned int *)(v10 + 16) + 32LL;
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    v9 = CurrentStackLocation->Parameters.Create.Options + 32LL;
     if ( v9 <= 0xFFFFFFFF )
     {
       Pool = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, (unsigned int)v9, 0x72536152u, *(void **)(a1 + 8));
@@ -40,7 +40,7 @@ __int64 __fastcall RaUnitBuildDsmGeneralBufferForMiniport(__int64 a1, __int64 a2
         *((_DWORD *)Pool + 6) = v9 - 28;
         *(_DWORD *)Pool = 28;
         *((_DWORD *)Pool + 5) = 0;
-        memmove(Pool + 32, v4, *(unsigned int *)(v10 + 16));
+        memmove(Pool + 32, MasterIrp, CurrentStackLocation->Parameters.Create.Options);
       }
       else
       {

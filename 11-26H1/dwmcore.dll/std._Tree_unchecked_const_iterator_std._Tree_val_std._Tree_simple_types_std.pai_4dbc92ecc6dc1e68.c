@@ -37,26 +37,26 @@
  */
 
 _QWORD *__fastcall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-        _QWORD *a1)
+        _EVENT_DATA_DESCRIPTOR *a1)
 {
-  _QWORD *v1; // r8
-  _QWORD *v2; // rcx
+  _EVENT_DATA_DESCRIPTOR *v1; // r8
+  ULONGLONG Ptr; // rcx
   _QWORD *i; // rax
 
   v1 = a1;
-  v2 = (_QWORD *)*a1;
-  if ( *(_BYTE *)(v2[2] + 25LL) )
+  Ptr = a1->Ptr;
+  if ( *(_BYTE *)(*(_QWORD *)(Ptr + 16) + 25LL) )
   {
-    for ( i = (_QWORD *)v2[1]; !*((_BYTE *)i + 25) && v2 == (_QWORD *)i[2]; i = (_QWORD *)i[1] )
+    for ( i = *(_QWORD **)(Ptr + 8); !*((_BYTE *)i + 25) && Ptr == i[2]; i = (_QWORD *)i[1] )
     {
-      *v1 = i;
-      v2 = i;
+      v1->Ptr = (ULONGLONG)i;
+      Ptr = (ULONGLONG)i;
     }
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Min((_QWORD *)v2[2]);
+    i = std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Min(*(_QWORD **)(Ptr + 16));
   }
-  *v1 = i;
-  return v1;
+  v1->Ptr = (ULONGLONG)i;
+  return &v1->Ptr;
 }

@@ -35,7 +35,7 @@ __int64 __fastcall ExReleaseSpinLockRegardlessFromDpcLevel(volatile signed __int
   result = *(unsigned int *)BugCheckParameter1;
   if ( (result & 0x3FFFFFFF) != 0 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       _InterlockedAnd(BugCheckParameter1, 0xBFFFFFFF);
@@ -43,7 +43,7 @@ __int64 __fastcall ExReleaseSpinLockRegardlessFromDpcLevel(volatile signed __int
     }
     else
     {
-      return ExpReleaseSpinLockSharedFromDpcLevelInstrumented(BugCheckParameter1, retaddr);
+      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(BugCheckParameter1, retaddr);
     }
   }
   else
@@ -52,7 +52,7 @@ __int64 __fastcall ExReleaseSpinLockRegardlessFromDpcLevel(volatile signed __int
     {
       KeBugCheckEx(0x10u, (ULONG_PTR)BugCheckParameter1, 0x100uLL, 0LL, 0LL);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       *BugCheckParameter1 = 0;

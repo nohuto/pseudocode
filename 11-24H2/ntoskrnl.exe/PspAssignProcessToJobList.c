@@ -31,7 +31,7 @@ __int64 __fastcall PspAssignProcessToJobList(struct _KPROCESS *a1, __int64 a2, u
     v10 = v9;
     if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
     {
-      EtwTraceJobAssignProcess((__int64)v8, (__int64)a1, v9);
+      EtwTraceJobAssignProcess(v8, (__int64)a1, v9);
     }
     if ( v10 < 0 )
     {

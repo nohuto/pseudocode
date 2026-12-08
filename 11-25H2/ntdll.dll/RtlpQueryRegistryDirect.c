@@ -11,7 +11,7 @@ __int64 __fastcall RtlpQueryRegistryDirect(unsigned int a1, unsigned int *a2, si
 {
   unsigned __int16 v4; // bx
   unsigned __int64 v8; // rax
-  void *v10; // rcx
+  unsigned int *v10; // rcx
   PVOID Atom; // rax
   size_t v12; // rbp
 

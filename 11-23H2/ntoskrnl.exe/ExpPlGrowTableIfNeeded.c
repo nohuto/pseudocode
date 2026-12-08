@@ -65,7 +65,7 @@ __int64 ExpPlGrowTableIfNeeded()
   {
     v1 = 0;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -167,7 +167,7 @@ __int64 ExpPlGrowTableIfNeeded()
         qword_140CF8308 = Pool2;
         Pool2 = v24;
         dword_140CF8304 = (32 * v0) | v18 & 0x1F;
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v25 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -188,7 +188,7 @@ __int64 ExpPlGrowTableIfNeeded()
         v8 = 0;
         goto LABEL_57;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v11 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -211,7 +211,7 @@ __int64 ExpPlGrowTableIfNeeded()
       v0 = v10;
     }
     v8 = 0;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v25 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

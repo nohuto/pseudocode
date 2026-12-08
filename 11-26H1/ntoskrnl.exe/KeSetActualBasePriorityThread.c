@@ -82,27 +82,29 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   int v25; // edx
   signed int v26; // eax
   int v27; // eax
-  unsigned __int64 updated; // rdi
+  unsigned __int64 updated; // rax
+  struct _KPRCB *v29; // rcx
+  unsigned __int64 v30; // rdi
   signed __int32 *SchedulerAssist; // r8
-  unsigned __int64 v30; // rcx
-  int v31; // r8d
-  volatile signed __int32 *v32; // rcx
-  char v33; // si
+  unsigned __int64 v32; // rcx
+  int v33; // r8d
+  volatile signed __int32 *v34; // rcx
   struct _SINGLE_LIST_ENTRY *Next; // rdi
-  signed __int32 v35; // eax
-  signed __int32 v36; // ett
-  unsigned int v37; // r8d
-  int v38; // edx
-  int v39; // [rsp+70h] [rbp+8h] BYREF
-  struct _SINGLE_LIST_ENTRY v40; // [rsp+80h] [rbp+18h] BYREF
+  char v36; // si
+  signed __int32 v37; // eax
+  signed __int32 v38; // ett
+  unsigned int v39; // r8d
+  int v40; // edx
+  int v41; // [rsp+70h] [rbp+8h] BYREF
+  struct _SINGLE_LIST_ENTRY v42; // [rsp+80h] [rbp+18h] BYREF
 
   v2 = a2;
-  v39 = 0;
+  v41 = 0;
   if ( *(_UNKNOWN **)(BugCheckParameter1 + 544) == &unk_140FCAF40 )
   {
     return 1LL;
   }
-  v40.Next = 0LL;
+  v42.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -243,20 +245,20 @@ LABEL_17:
   {
     if ( (char)v21 < 16 )
     {
-      v38 = v21 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
-      if ( __OFSUB__(v38, v21) || v38 == v21 )
+      v40 = v21 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
+      if ( __OFSUB__(v40, v21) || v40 == v21 )
       {
-        v38 = *(char *)(BugCheckParameter1 + 563);
+        v40 = *(char *)(BugCheckParameter1 + 563);
       }
       v22 = v21 + *(char *)(BugCheckParameter1 + 870);
-      if ( v22 <= v38 )
+      if ( v22 <= v40 )
       {
-        v22 = v38;
+        v22 = v40;
       }
-      v37 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
-      if ( (unsigned __int8)(v37 >> 4) > v22 )
+      v39 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
+      if ( (unsigned __int8)(v39 >> 4) > v22 )
       {
-        v22 = (unsigned __int8)(v37 >> 4);
+        v22 = (unsigned __int8)(v39 >> 4);
       }
       if ( v22 >= 16 && (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) == 0 )
       {
@@ -270,85 +272,88 @@ LABEL_17:
     }
   }
   _BitScanReverse((unsigned int *)&v26, v26);
-  v39 = 0;
+  v41 = 0;
   if ( v22 < v26 )
   {
     v22 = v26;
   }
 LABEL_46:
   v27 = *(char *)(BugCheckParameter1 + 195);
-  v39 = v22;
+  v41 = v22;
   if ( v22 != v27 )
   {
     if ( (_KTHREAD *)BugCheckParameter1 != CurrentThread || CurrentPrcb->NestingLevel )
     {
-      updated = *(_QWORD *)(BugCheckParameter1 + 72);
+      v30 = *(_QWORD *)(BugCheckParameter1 + 72);
     }
     else
     {
       _disable();
-      updated = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, BugCheckParameter1, 0LL);
-      SchedulerAssist = (signed __int32 *)KeGetCurrentPrcb()->SchedulerAssist;
+      updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, BugCheckParameter1, 0LL);
+      v29 = KeGetCurrentPrcb();
+      v30 = updated;
+      SchedulerAssist = (signed __int32 *)v29->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
-        v35 = *SchedulerAssist;
+        v37 = *SchedulerAssist;
         do
         {
-          v36 = v35;
-          v35 = _InterlockedCompareExchange(SchedulerAssist, v35 & 0xFFDFFFFF, v35);
+          v38 = v37;
+          v37 = _InterlockedCompareExchange(SchedulerAssist, v37 & 0xFFDFFFFF, v37);
         }
-        while ( v36 != v35 );
-        if ( (v35 & 0x200000) != 0 )
+        while ( v38 != v37 );
+        if ( (v37 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick();
+          KiRemoveSystemWorkPriorityKick((__int64)v29);
         }
       }
       _enable();
     }
-    v30 = updated + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(BugCheckParameter1);
+    v32 = v30 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(BugCheckParameter1);
     if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x20) != 0 )
     {
       _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 5u);
     }
-    v31 = v39;
-    *(_QWORD *)(BugCheckParameter1 + 32) = v30;
-    KiSetPriorityThread(BugCheckParameter1, &v40, v31);
+    v33 = v41;
+    *(_QWORD *)(BugCheckParameter1 + 32) = v32;
+    KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, &v42, v33);
   }
-  v32 = *(volatile signed __int32 **)(BugCheckParameter1 + 232);
-  if ( v32 && (*(_BYTE *)v32 & 0x7F) == 0x15 )
+  v34 = *(volatile signed __int32 **)(BugCheckParameter1 + 232);
+  if ( v34 && (*(_BYTE *)v34 & 0x7F) == 0x15 )
   {
-    KiPriQueueThreadPriorityChanged(v32, BugCheckParameter1);
+    KiPriQueueThreadPriorityChanged(v34, (PKTHREAD)BugCheckParameter1);
   }
   else
   {
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   }
-  if ( v40.Next )
+  Next = v42.Next;
+  if ( v42.Next )
   {
-    v33 = 0;
-    v40.Next = v40.Next->Next;
+    v36 = 0;
+    v42.Next = v42.Next->Next;
     do
     {
-      KiDeferredReadySingleThread(CurrentPrcb);
-      Next = v40.Next;
-      ++v33;
-      if ( v40.Next )
+      KiDeferredReadySingleThread(CurrentPrcb, Next - 27, &v42, 0LL);
+      Next = v42.Next;
+      ++v36;
+      if ( v42.Next )
       {
-        v40.Next = v40.Next->Next;
+        v42.Next = v42.Next->Next;
       }
-      if ( (v33 & 0xF) == 0 )
+      if ( (v36 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( Next );
   }
-  KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-  KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
-  if ( (WORD2(PerfGlobalGroupMask) & 0x2000) != 0 )
+  KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+  KiCheckForThreadDispatch((__int64)CurrentPrcb, (struct _KTHREAD *)CurrentIrql);
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x2000) != 0 )
   {
-    EtwTracePriority(BugCheckParameter1, 0x531u, v19, v2, &v39);
+    EtwTracePriority(BugCheckParameter1, 0x531u, v19, v2, &v41);
   }
   return v19;
 }

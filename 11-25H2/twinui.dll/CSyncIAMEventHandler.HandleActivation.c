@@ -36,13 +36,13 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
   unsigned int v14; // edi
   int v15; // eax
   int v16; // r13d
-  _QWORD **v17; // rsi
+  struct IUnknown *v17; // rsi
   int v18; // r15d
-  _QWORD *v19; // rcx
-  _QWORD **v20; // rcx
-  __int64 (__fastcall *v21)(_QWORD **, GUID *, struct IObjectArray **); // rax
+  struct IUnknown **v19; // rcx
+  struct IUnknown *v20; // rcx
+  HRESULT (__cdecl *v21)(IUnknown *, const IID *const, void **); // rax
   int v22; // eax
-  __int64 (__fastcall *v23)(_QWORD **, GUID *, struct IObjectArray **); // rax
+  HRESULT (__cdecl *v23)(IUnknown *, const IID *const, void **); // rax
   int v24; // eax
   int v25; // ebx
   int v26; // eax
@@ -62,29 +62,29 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
   __int64 v41; // rcx
   int (__fastcall *v42)(__int64, _QWORD, GUID *, __int64 *); // rbx
   __int64 *v43; // rax
-  __int64 (__fastcall ***v44)(__int64, GUID *, __int64 *); // rbx
+  struct IUnknown *v44; // rbx
   int v45; // esi
-  __int64 (__fastcall ****v46)(__int64, GUID *, __int64 *); // rdi
-  __int64 (__fastcall ***v47)(__int64, GUID *, __int64 *); // rcx
-  __int64 (__fastcall *v48)(__int64, GUID *, __int64 *); // rax
+  struct IUnknown **v46; // rdi
+  struct IUnknown *v47; // rcx
+  __int64 (__fastcall *QueryInterface)(struct IUnknown *, GUID *, __int64 *); // rax
   int Interface; // eax
-  __int64 (__fastcall *v50)(__int64, GUID *, __int64 *); // rax
+  HRESULT (__cdecl *v50)(IUnknown *, const IID *const, void **); // rax
   int v51; // eax
   int v52; // esi
   int v53; // eax
-  __int64 (__fastcall ***v54)(__int64, GUID *, __int64 *); // rcx
+  struct IUnknown *v54; // rcx
   struct IObjectArray *v55; // [rsp+48h] [rbp-61h] BYREF
   struct IObjectArray *v56; // [rsp+50h] [rbp-59h] BYREF
   int v57; // [rsp+58h] [rbp-51h] BYREF
   int v58; // [rsp+5Ch] [rbp-4Dh]
   unsigned int v59; // [rsp+60h] [rbp-49h] BYREF
-  _QWORD **v60; // [rsp+68h] [rbp-41h] BYREF
-  __int64 (__fastcall ***v61)(__int64, GUID *, __int64 *); // [rsp+70h] [rbp-39h] BYREF
+  struct IUnknown *v60; // [rsp+68h] [rbp-41h] BYREF
+  struct IUnknown *v61; // [rsp+70h] [rbp-39h] BYREF
   void *ppvOut; // [rsp+78h] [rbp-31h] BYREF
   __int64 v63; // [rsp+80h] [rbp-29h] BYREF
   int v64; // [rsp+88h] [rbp-21h]
   int v65; // [rsp+8Ch] [rbp-1Dh]
-  _QWORD **v66; // [rsp+90h] [rbp-19h]
+  struct IUnknown *v66; // [rsp+90h] [rbp-19h]
   int v67; // [rsp+98h] [rbp-11h]
   struct IObjectArray *v68; // [rsp+A0h] [rbp-9h] BYREF
   int v69; // [rsp+A8h] [rbp-1h]
@@ -113,7 +113,7 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
       v43 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>((__int64 *)&v61);
       if ( v42(v9, 0LL, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, v43) >= 0 )
       {
-        (*(void (__fastcall **)(__int64, struct IUnknown *, __int64 (__fastcall ***)(__int64, GUID *, __int64 *), _QWORD))(*(_QWORD *)a3 + 64LL))(
+        (*(void (__fastcall **)(__int64, struct IUnknown *, struct IUnknown *, _QWORD))(*(_QWORD *)a3 + 64LL))(
           a3,
           a4,
           v61,
@@ -126,7 +126,7 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
         if ( a6 != 7 )
         {
           v45 = a5;
-          v46 = (__int64 (__fastcall ****)(__int64, GUID *, __int64 *))(a1 + 32);
+          v46 = (struct IUnknown **)(a1 + 32);
           if ( *(_DWORD *)(a1 + 24) == a5 )
           {
             v47 = *v46;
@@ -138,8 +138,8 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
               }
               v56 = 0LL;
               v55 = 0LL;
-              v48 = **v47;
-              if ( (char *)v48 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
+              QueryInterface = (__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))v47->lpVtbl->QueryInterface;
+              if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
               {
                 Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
                               (__int64)v47,
@@ -148,18 +148,18 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
               }
               else
               {
-                Interface = (char *)v48 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
+                Interface = QueryInterface == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
                           ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-                              (__int64)v47,
+                              v47,
                               &GUID_00000000_0000_0000_c000_000000000046,
                               (__int64 *)&v56)
-                          : v48((__int64)v47, &GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v56);
+                          : QueryInterface(v47, &GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v56);
               }
               if ( Interface < 0 )
               {
                 goto LABEL_95;
               }
-              v50 = **v44;
+              v50 = v44->lpVtbl->QueryInterface;
               if ( (char *)v50 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
               {
                 v51 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -170,13 +170,16 @@ __int64 __fastcall CSyncIAMEventHandler::HandleActivation(
               else if ( (char *)v50 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface )
               {
                 v51 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-                        (__int64)v44,
+                        v44,
                         &GUID_00000000_0000_0000_c000_000000000046,
                         (__int64 *)&v55);
               }
               else
               {
-                v51 = v50((__int64)v44, &GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v55);
+                v51 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IObjectArray **))v50)(
+                        v44,
+                        &GUID_00000000_0000_0000_c000_000000000046,
+                        &v55);
               }
               v52 = v51;
               if ( v51 >= 0 )
@@ -207,13 +210,13 @@ LABEL_95:
             {
               if ( v44 )
               {
-                ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v44)[1])(v44);
+                ((void (__fastcall *)(struct IUnknown *))v44->lpVtbl->AddRef)(v44);
               }
               v54 = *v46;
               *v46 = v44;
               if ( v54 )
               {
-                ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v54)[2])(v54);
+                ((void (__fastcall *)(struct IUnknown *))v54->lpVtbl->Release)(v54);
               }
             }
           }
@@ -246,7 +249,7 @@ LABEL_28:
     while ( 1 )
     {
       v60 = 0LL;
-      v15 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, _QWORD ***))(*(_QWORD *)v9 + 32LL))(
+      v15 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v9 + 32LL))(
               v9,
               v14,
               &GUID_880b26f8_9197_43d0_8045_8702d0d72000,
@@ -265,12 +268,12 @@ LABEL_28:
         {
           goto LABEL_46;
         }
-        v19 = (_QWORD *)(a1 + 32);
+        v19 = (struct IUnknown **)(a1 + 32);
         if ( !v60 && !*v19 )
         {
           goto LABEL_24;
         }
-        v20 = (_QWORD **)*v19;
+        v20 = *v19;
         if ( !v20 || !v60 )
         {
           goto LABEL_46;
@@ -284,7 +287,7 @@ LABEL_24:
       if ( v17 )
       {
         v60 = 0LL;
-        ((void (__fastcall *)(_QWORD **, __int64))(*v17)[2])(v17, v12);
+        ((void (__fastcall *)(struct IUnknown *, __int64))v17->lpVtbl->Release)(v17, v12);
       }
       v58 = ++v14;
       v9 = a2;
@@ -295,7 +298,7 @@ LABEL_24:
     }
     v56 = 0LL;
     v55 = 0LL;
-    v21 = (__int64 (__fastcall *)(_QWORD **, GUID *, struct IObjectArray **))**v20;
+    v21 = v20->lpVtbl->QueryInterface;
     if ( (char *)v21 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
     {
       v22 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -306,19 +309,22 @@ LABEL_24:
     else if ( (char *)v21 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface )
     {
       v22 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-              (__int64)v20,
+              v20,
               &GUID_00000000_0000_0000_c000_000000000046,
               (__int64 *)&v56);
     }
     else
     {
-      v22 = v21(v20, &GUID_00000000_0000_0000_c000_000000000046, &v56);
+      v22 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IObjectArray **))v21)(
+              v20,
+              &GUID_00000000_0000_0000_c000_000000000046,
+              &v56);
     }
     if ( v22 < 0 )
     {
       goto LABEL_21;
     }
-    v23 = (__int64 (__fastcall *)(_QWORD **, GUID *, struct IObjectArray **))**v17;
+    v23 = v17->lpVtbl->QueryInterface;
     if ( (char *)v23 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
     {
       v24 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -329,13 +335,16 @@ LABEL_24:
     else if ( (char *)v23 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface )
     {
       v24 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-              (__int64)v17,
+              v17,
               &GUID_00000000_0000_0000_c000_000000000046,
               (__int64 *)&v55);
     }
     else
     {
-      v24 = v23(v17, &GUID_00000000_0000_0000_c000_000000000046, &v55);
+      v24 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IObjectArray **))v23)(
+              v17,
+              &GUID_00000000_0000_0000_c000_000000000046,
+              &v55);
     }
     v25 = v24;
     if ( v24 >= 0 )
@@ -424,11 +433,11 @@ LABEL_46:
           v55 = 0LL;
           ((void (__fastcall *)(struct IObjectArray *))v40->lpVtbl->Release)(v40);
         }
-        if ( *(_QWORD ***)(a1 + 32) != v17 )
+        if ( *(struct IUnknown **)(a1 + 32) != v17 )
         {
           if ( v17 )
           {
-            ((void (__fastcall *)(_QWORD **))(*v17)[1])(v17);
+            ((void (__fastcall *)(struct IUnknown *))v17->lpVtbl->AddRef)(v17);
           }
           v41 = *(_QWORD *)(a1 + 32);
           *(_QWORD *)(a1 + 32) = v17;

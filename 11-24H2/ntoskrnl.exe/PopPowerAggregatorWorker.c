@@ -22,5 +22,5 @@ __int64 PopPowerAggregatorWorker()
   qword_140F0B190 = 0LL;
   dword_140F09BA8 &= ~1u;
   PopPowerAggregatorDiagTraceEvent(&POP_ETW_EVENT_POWER_AGGREGATOR_WORKER_END, 0, 0LL);
-  return PopReleaseRwLock(&PopPowerAggregatorLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
 }

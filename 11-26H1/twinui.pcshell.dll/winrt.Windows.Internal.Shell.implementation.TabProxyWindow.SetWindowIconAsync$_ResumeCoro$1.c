@@ -226,7 +226,7 @@ LABEL_31:
             {
               InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                                 (__int64 **)a1 + 26,
-                                (_QWORD *)a1 + 28);
+                                (struct IUnknown *)a1 + 28);
               *((_QWORD *)a1 + 29) = 0LL;
               *((_QWORD *)a1 + 30) = InstanceAsync;
               *((_QWORD *)a1 + 31) = 0LL;
@@ -381,6 +381,6 @@ LABEL_53:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

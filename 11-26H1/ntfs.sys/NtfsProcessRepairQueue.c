@@ -21,7 +21,7 @@ void __fastcall NtfsProcessRepairQueue(char *StartContext)
   __int64 v7; // rcx
   __int64 v8; // r9
   const GUID *v9; // r12
-  __int64 v10; // rcx
+  _IRP *v10; // rcx
   __int64 v11; // rcx
   __int64 v12; // r9
   __int64 v13; // rcx
@@ -93,7 +93,7 @@ LABEL_12:
     }
     while ( 1 )
     {
-      v10 = *(_QWORD *)(v4 + 48);
+      v10 = *(_IRP **)(v4 + 48);
       if ( !v10 || NtfsSetCancelRoutine(v10, 0LL, 0LL, 0) )
       {
         break;

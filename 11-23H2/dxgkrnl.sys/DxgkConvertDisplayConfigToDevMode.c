@@ -64,7 +64,7 @@ __int64 __fastcall DxgkConvertDisplayConfigToDevMode(__int64 a1, struct _devicem
     }
     v8 = *(_DWORD *)(a1 + 112);
     v23.Numerator = 0;
-    v9 = DxgkConvertDisplayConfigCScalingToDdiScaling(v8, (struct _LUID *)(a1 + 16), (int *)&v23);
+    v9 = DxgkConvertDisplayConfigCScalingToDdiScaling(v8, (struct _LUID *)(a1 + 16), &v23);
     if ( v9 >= 0 )
     {
       v10 = *(_DWORD *)(a1 + 104);

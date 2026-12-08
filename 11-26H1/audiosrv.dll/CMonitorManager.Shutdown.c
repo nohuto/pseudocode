@@ -23,7 +23,7 @@ void __fastcall CMonitorManager::Shutdown(CMonitorManager *this)
 {
   int v2; // esi
   __int64 v3; // rcx
-  __int64 *v4; // rax
+  struct IAudioEndpointVolumeCallback **v4; // rax
   CMonitorManager::CaptureMonitor *v5; // rbx
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+20h] [rbp-38h] BYREF
   char v7; // [rsp+28h] [rbp-30h]
@@ -31,11 +31,11 @@ void __fastcall CMonitorManager::Shutdown(CMonitorManager *this)
   __int64 v9; // [rsp+68h] [rbp+10h] BYREF
 
   v2 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x15u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
   }
   ATL::CCritSecLock::CCritSecLock(
     (ATL::CCritSecLock *)&lpCriticalSection,
@@ -44,15 +44,11 @@ void __fastcall CMonitorManager::Shutdown(CMonitorManager *this)
   {
     v2 = -2147024809;
 LABEL_13:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x16u,
-        (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-        v2);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x16u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v2);
     }
     goto LABEL_17;
   }
@@ -65,9 +61,9 @@ LABEL_13:
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 72));
   while ( *((_QWORD *)this + 16) )
   {
-    v4 = ATL::CAtlList<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::RemoveHead(
-           (__int64 **)this + 14,
-           &v9);
+    v4 = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::RemoveHead(
+                                                   (__int64 **)this + 14,
+                                                   &v9);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v8, *v4);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v9);
     v5 = v8;

@@ -31,7 +31,7 @@ __int64 __fastcall DXGKEYEDMUTEX::ReleaseSync(
   void *v15; // r9
   char *v16; // rcx
   char v17; // si
-  DXGKEYEDMUTEX *i; // rax
+  void **i; // rax
   _KEVENT *v19; // rcx
   DXG_GUEST_GLOBAL_VMBUS *v20; // rbx
   struct DXGPROCESS *Current; // rax
@@ -119,10 +119,10 @@ LABEL_8:
   else
   {
     v17 = 0;
-    for ( i = (DXGKEYEDMUTEX *)this[12]; i != (DXGKEYEDMUTEX *)(this + 12); i = *(DXGKEYEDMUTEX **)i )
+    for ( i = (void **)this[12]; i != this + 12; i = (void **)*i )
     {
-      v19 = (_KEVENT *)((char *)i - 64);
-      if ( *((_QWORD *)i - 8) == a3 )
+      v19 = (_KEVENT *)(i - 8);
+      if ( *(i - 8) == (void *)a3 )
       {
         v17 = 1;
         *((_DWORD *)this + 14) = 2;

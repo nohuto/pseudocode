@@ -24,9 +24,7 @@ __int64 __fastcall MiObtainReferencedSecureVad(ULONG_PTR BugCheckParameter3, _DW
   __int64 **Address; // rax
   __int64 v8; // rbx
   unsigned __int64 v9; // rsi
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  bool v12; // zf
+  bool v10; // zf
 
   CurrentThread = KeGetCurrentThread();
   *a2 = 0;
@@ -54,10 +52,10 @@ __int64 __fastcall MiObtainReferencedSecureVad(ULONG_PTR BugCheckParameter3, _DW
     UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, Process);
     v9 = v6 >> 12;
     MiLockVad((__int64)CurrentThread, v8);
-    v12 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v12 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v10 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v10 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v11, v10);
+      KiCheckForKernelApcDelivery();
     }
     if ( (*(_DWORD *)(v8 + 48) & 4) != 0 )
     {

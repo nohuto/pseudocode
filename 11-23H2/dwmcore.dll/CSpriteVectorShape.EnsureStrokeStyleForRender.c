@@ -31,7 +31,7 @@ __int64 __fastcall CSpriteVectorShape::EnsureStrokeStyleForRender(CSpriteVectorS
   signed __int32 v15; // eax
   __int64 v16; // rcx
   float v17; // xmm0_4
-  float v18; // [rsp+38h] [rbp-49h] BYREF
+  struct D2D_POINT_2F v18; // [rsp+38h] [rbp-49h] BYREF
   __int128 v19; // [rsp+40h] [rbp-41h] BYREF
   float *v20; // [rsp+50h] [rbp-31h]
   __int64 v21[2]; // [rsp+58h] [rbp-29h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall CSpriteVectorShape::EnsureStrokeStyleForRender(CSpriteVectorS
     while ( v9 != v8 )
     {
       v17 = v7 * *v9;
-      v18 = v17;
+      v18.x = v17;
       if ( v10 == v20 )
       {
         std::vector<float>::_Emplace_reallocate<float>(&v19, v10, &v18);

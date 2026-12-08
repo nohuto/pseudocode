@@ -24,13 +24,13 @@ void __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperience
   __int64 v12; // rcx
   const struct _tlgProvider_t *v13; // rsi
   __int32 v14; // ecx
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
+  __int32 v15; // eax
+  __int32 v16; // eax
+  __int32 v17; // eax
   LONG v18; // ecx
-  int v19; // eax
+  __int32 v19; // eax
   LONG v20; // ecx
-  int v21; // eax
+  __int32 v21; // eax
   LONG v22; // ecx
   __int32 v23; // eax
   LONG v24; // ecx
@@ -55,7 +55,7 @@ void __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperience
   LONG v43; // [rsp+198h] [rbp-70h] BYREF
   int v44; // [rsp+19Ch] [rbp-6Ch] BYREF
   __int32 v45; // [rsp+1A0h] [rbp-68h] BYREF
-  DWORD v46; // [rsp+1A4h] [rbp-64h] BYREF
+  __int32 v46; // [rsp+1A4h] [rbp-64h] BYREF
   __int32 v47; // [rsp+1A8h] [rbp-60h] BYREF
   int v48; // [rsp+1ACh] [rbp-5Ch] BYREF
   __int32 v49; // [rsp+1B0h] [rbp-58h] BYREF
@@ -100,7 +100,7 @@ void __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperience
   __int64 v88; // [rsp+2A0h] [rbp+98h]
   __int32 *v89; // [rsp+2A8h] [rbp+A0h]
   __int64 v90; // [rsp+2B0h] [rbp+A8h]
-  DWORD *v91; // [rsp+2B8h] [rbp+B0h]
+  __int32 *v91; // [rsp+2B8h] [rbp+B0h]
   __int64 v92; // [rsp+2C0h] [rbp+B8h]
   __int32 *v93; // [rsp+2C8h] [rbp+C0h]
   __int64 v94; // [rsp+2D0h] [rbp+C8h]
@@ -176,7 +176,7 @@ void __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperience
       v29 = a2[4].m128i_i32[0];
       v39 = a2[3].m128i_u32[3];
       v45 = a2[3].m128i_i32[2];
-      v46 = a2[3].m128i_u32[1];
+      v46 = a2[3].m128i_i32[1];
       v47 = a2[3].m128i_i32[0];
       v56 = a2[1].m128i_i32[3];
       v57 = a2[1].m128i_i32[2];

@@ -14,6 +14,6 @@ __int64 __fastcall Windows::Internal::GitPtrSupportsAgile<Windows::Internal::INi
 {
   __int64 v4; // rdx
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return Windows::Internal::GitPtrSupportsAgile<Windows::Internal::INilDelegate>::CopyLocal(a1, v4, a2);
 }

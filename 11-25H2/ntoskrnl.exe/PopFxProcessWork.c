@@ -42,7 +42,7 @@ void __fastcall PopFxProcessWork(ULONG_PTR BugCheckParameter2, unsigned int *a2)
   ULONG_PTR v2; // rax
   unsigned __int64 v5; // r8
   char v6; // si
-  int v7; // eax
+  unsigned int v7; // eax
   ULONG_PTR v8; // rsi
   __int64 v9; // r15
   __int64 v10; // r12
@@ -204,7 +204,7 @@ LABEL_68:
     {
       switch ( v7 )
       {
-        case 2:
+        case 2u:
           v11 = *((_QWORD *)a2 + 1);
           if ( BugCheckParameter2 )
           {
@@ -311,7 +311,7 @@ LABEL_96:
           }
           __writecr8(v48);
           break;
-        case 3:
+        case 3u:
           v23 = (_QWORD *)*((_QWORD *)a2 + 1);
           v24 = -1073741822;
           if ( v23[19] )
@@ -338,7 +338,7 @@ LABEL_96:
           v64 = v59;
           guard_dispatch_icall_no_overrides(15LL, &UserData, v5);
           return;
-        case 4:
+        case 4u:
           v20 = *((_QWORD *)a2 + 1);
           v21 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v20 + 400));
           if ( *((_BYTE *)a2 + 16) )
@@ -352,7 +352,7 @@ LABEL_96:
           PopFxUpdateDeviceIdleTimer(v20);
           KeReleaseSpinLock((PKSPIN_LOCK)(v20 + 400), v21);
           return;
-        case 5:
+        case 5u:
           v26 = *((_QWORD *)a2 + 1);
           if ( !BugCheckParameter2 )
           {
@@ -366,7 +366,7 @@ LABEL_96:
           PopFxAddLogEntry(*(_QWORD *)(v26 + 48), v27, 18, 1LL);
           PopPepCompleteComponentIdleState(*(_QWORD *)(v26 + 56), v27);
           return;
-        case 6:
+        case 6u:
           v22 = *((_QWORD *)a2 + 1);
           if ( !BugCheckParameter2 )
           {
@@ -390,10 +390,10 @@ LABEL_54:
           PopDiagTraceFxPerfRequestProgress((__int64 *)v45, v46 & 7);
           PopFxCompleteComponentPerfState(v22, *(_DWORD *)(v44 + 16), *(_QWORD *)(v44 + 424), *((_BYTE *)a2 + 20));
           return;
-        case 7:
+        case 7u:
           PopFxAcpiForwardPepAcpiNotifyRequest(*((_QWORD *)a2 + 1), (int *)a2);
           return;
-        case 8:
+        case 8u:
           PopFxAcpiForwardPepWorkRequest(*((_QWORD *)a2 + 1), (int *)a2);
           return;
         default:
@@ -441,7 +441,7 @@ LABEL_4:
     *(_QWORD *)(v17 + 224) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
     *(_BYTE *)(v17 + 208) = 1;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v17 + 200), 0LL);
   }
@@ -451,7 +451,7 @@ LABEL_4:
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v18);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
   }
   __writecr8(v18);
   v61 = *(_QWORD *)(v8 + 48);

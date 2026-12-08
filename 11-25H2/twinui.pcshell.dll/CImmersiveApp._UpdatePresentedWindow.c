@@ -30,11 +30,11 @@ void __fastcall CImmersiveApp::_UpdatePresentedWindow(CImmersiveApp *this)
   if ( v1
     && CImmersiveApp::CImmersiveWindowCollection::CanShowPendingApplicationWindow((CImmersiveApp *)((char *)this + 288)) )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v7 = *((_DWORD *)this + 146);
       WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xEu,
         &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
         *((const wchar_t **)this + 72),
@@ -46,11 +46,11 @@ void __fastcall CImmersiveApp::_UpdatePresentedWindow(CImmersiveApp *this)
   else if ( CImmersiveApp::CImmersiveWindowCollection::IsApplicationWindowGhost(v2)
          && CImmersiveApp::CImmersiveWindowCollection::CanRemoveGhost(v2, v5, v6) )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v8 = *((_DWORD *)this + 146);
       WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xFu,
         &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
         *((const wchar_t **)this + 72),

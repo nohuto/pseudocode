@@ -30,7 +30,7 @@ winrt::Windows::Foundation::IUnknown *__fastcall anonymous_namespace_::FindDashb
   signed int v3; // eax
   __int64 *v4; // rax
   char v5; // bl
-  __int64 *v6; // rax
+  struct IUnknown *v6; // rax
   __int64 v8; // [rsp+28h] [rbp-31h] BYREF
   volatile signed __int32 *v9; // [rsp+30h] [rbp-29h] BYREF
   volatile signed __int32 *v10; // [rsp+38h] [rbp-21h] BYREF
@@ -91,11 +91,11 @@ winrt::Windows::Foundation::IUnknown *__fastcall anonymous_namespace_::FindDashb
   {
     LODWORD(v17) = 24;
     v16[0] = *(_QWORD *)anonymous_namespace_::GetDashboardExtensionName((winrt::hstring *)&v19);
-    v6 = (__int64 *)winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension::Find(
-                      (const struct winrt::param::hstring *)&v18,
-                      (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v16,
-                      (unsigned int *)&v17);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v6);
+    v6 = (struct IUnknown *)winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension::Find(
+                              (const struct winrt::param::hstring *)&v18,
+                              (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v16,
+                              (unsigned int *)&v17);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v19);
   }

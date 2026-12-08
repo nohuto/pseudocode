@@ -13,16 +13,17 @@
  *     KeGetPrcb
  */
 
-__int64 __fastcall KiTraceSetTimer(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall KiTraceSetTimer(PKTIMER a1, __int64 a2, char a3)
 {
-  unsigned int v4; // ecx
+  unsigned int Processor; // ecx
   __int64 Prcb; // rax
-  int v8; // r9d
+  __int16 v8; // r9
+  __int64 result; // rax
   _QWORD v10[2]; // [rsp+30h] [rbp-40h] BYREF
   __int16 v11; // [rsp+40h] [rbp-30h]
   char v12; // [rsp+42h] [rbp-2Eh]
   char v13; // [rsp+43h] [rbp-2Dh]
-  int v14; // [rsp+44h] [rbp-2Ch]
+  unsigned int Period; // [rsp+44h] [rbp-2Ch]
   char v15; // [rsp+48h] [rbp-28h]
   char v16; // [rsp+49h] [rbp-27h]
   __int16 Flink; // [rsp+4Ah] [rbp-26h]
@@ -32,13 +33,13 @@ __int64 __fastcall KiTraceSetTimer(__int64 a1, __int64 a2, char a3)
   int v21; // [rsp+5Ch] [rbp-14h]
 
   v18 = 0;
-  v4 = *(unsigned __int16 *)(a1 + 56);
+  Processor = a1->Processor;
   v13 = 0;
-  v10[0] = *(_QWORD *)(a1 + 24);
-  v14 = *(_DWORD *)(a1 + 60);
-  v15 = *(_BYTE *)(a1 + 1) >> 2;
-  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  Prcb = KeGetPrcb(v4);
+  v10[0] = a1->DueTime.QuadPart;
+  Period = a1->Period;
+  v15 = a1->Header.Signalling >> 2;
+  _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
+  Prcb = KeGetPrcb(Processor);
   v10[1] = a1;
   v11 = *(unsigned __int8 *)(Prcb + 208);
   v12 = *(_BYTE *)(Prcb + 209);
@@ -50,7 +51,7 @@ __int64 __fastcall KiTraceSetTimer(__int64 a1, __int64 a2, char a3)
   {
     v13 = (v15 != 0) | 2;
   }
-  if ( *(_DWORD *)(a1 + 60) )
+  if ( a1->Period )
   {
     v8 = 3922;
   }
@@ -65,5 +66,6 @@ __int64 __fastcall KiTraceSetTimer(__int64 a1, __int64 a2, char a3)
   v21 = 0;
   v19 = v10;
   v20 = 32;
-  return EtwTraceKernelEvent((unsigned int)&v19, 1, 1073872896, v8, a3 != 0 ? 1538 : 6298370);
+  EtwTraceKernelEvent((char *)&v19, 1u, 0x40020000u, v8, a3 != 0 ? 1538 : 6298370);
+  return result;
 }

@@ -16,11 +16,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v3; // r9
   __int64 v4; // r10
   __int64 result; // rax
-  _DWORD *v6; // r9
-  _DWORD *v7; // rcx
+  GUID *v6; // r9
+  GUID *v7; // rcx
   _DWORD *v8; // r9
 
-  if ( InlineIsEqualGUID(a2, &GUID_00000036_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000036_0000_0000_c000_000000000046) )
   {
     goto LABEL_6;
   }

@@ -63,18 +63,11 @@ __int64 __fastcall NtfsGetVolumeBitmap(__int64 a1, _IRP *a2)
   LOBYTE(v35) = 0;
   *(_DWORD *)(a1 + 12) |= 1u;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)v27,
-    &v37,
-    (__int64)&v31,
-    (__int64)&v36,
-    0);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)v27, &v37, (__int64)&v31, (__int64)&v36, 0);
   Options = CurrentStackLocation->Parameters.Create.Options;
   p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
   Length = CurrentStackLocation->Parameters.Read.Length;
-  v8 = NtfsMapUserBuffer((__int64)a2, 16);
+  v8 = NtfsMapUserBuffer(a2, 16);
   v32 = v8;
   if ( !v36 || !_bittest16((const signed __int16 *)(v36 + 104), 9u) )
   {

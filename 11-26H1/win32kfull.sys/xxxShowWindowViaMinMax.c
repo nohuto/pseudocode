@@ -14,7 +14,7 @@
 
 bool __fastcall xxxShowWindowViaMinMax(const struct tagWND *a1, __int64 a2, int a3)
 {
-  unsigned __int8 v6; // si
+  bool v6; // si
   unsigned int v7; // r14d
   struct tagWND *v8; // rdx
   bool result; // al

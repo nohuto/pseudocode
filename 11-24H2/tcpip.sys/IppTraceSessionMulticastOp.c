@@ -12,12 +12,12 @@
  *     McTemplateK0qqqqqbr3br4qq_EtwWriteTransfer
  */
 
-void __fastcall IppTraceSessionMulticastOp(int a1, __int64 a2, int *a3, unsigned __int64 a4, __int64 a5, int a6)
+void __fastcall IppTraceSessionMulticastOp(int a1, __int64 a2, int *a3, IN_ADDR *a4, __int64 a5, int a6)
 {
   __int64 v7; // rcx
   __int64 v8; // rcx
-  int v9; // eax
-  int v10; // eax
+  ULONG v9; // eax
+  ULONG S_addr; // eax
 
   if ( a6 < 0 )
   {
@@ -37,27 +37,27 @@ void __fastcall IppTraceSessionMulticastOp(int a1, __int64 a2, int *a3, unsigned
           }
           if ( a4 )
           {
-            v10 = *(_DWORD *)a4;
+            S_addr = a4->S_un.S_addr;
           }
           else
           {
-            LOBYTE(v10) = 0;
+            LOBYTE(S_addr) = 0;
           }
-          McTemplateK0qqqqqbr3br4qq_EtwWriteTransfer(v8, a2, (__int64)a3, a1, v10, v8, 0, 0, 0LL, 0LL, a2, a6);
+          McTemplateK0qqqqqbr3br4qq_EtwWriteTransfer(v8, a2, (__int64)a3, a1, S_addr, v8, 0, 0, 0LL, 0LL, a2, a6);
         }
       }
       else if ( (unk_1402339CD & 8) != 0 )
       {
         McTemplateK0qqqqqbr3br4qq_EtwWriteTransfer(
           a5 != 0 ? 0x10 : 0,
-          a4 & ((unsigned __int128)-(__int128)a4 >> 64),
+          (unsigned __int64)a4 & ((unsigned __int128)-(__int128)(unsigned __int64)a4 >> 64),
           a5 & -(__int64)(a5 != 0),
           a1,
           0,
           0,
-          a4 != 0 ? 0x10 : 0,
+          a4 != 0LL ? 0x10 : 0,
           a5 != 0 ? 0x10 : 0,
-          a4 & ((unsigned __int128)-(__int128)a4 >> 64),
+          (unsigned __int64)a4 & ((unsigned __int128)-(__int128)(unsigned __int64)a4 >> 64),
           a5 & -(__int64)(a5 != 0),
           a2,
           a6);
@@ -78,7 +78,7 @@ void __fastcall IppTraceSessionMulticastOp(int a1, __int64 a2, int *a3, unsigned
       }
       if ( a4 )
       {
-        v9 = *(_DWORD *)a4;
+        v9 = a4->S_un.S_addr;
       }
       else
       {
@@ -91,14 +91,14 @@ void __fastcall IppTraceSessionMulticastOp(int a1, __int64 a2, int *a3, unsigned
   {
     McTemplateK0qqqqqbr3br4_EtwWriteTransfer(
       a5 != 0 ? 0x10 : 0,
-      a4 & ((unsigned __int128)-(__int128)a4 >> 64),
+      (unsigned __int64)a4 & ((unsigned __int128)-(__int128)(unsigned __int64)a4 >> 64),
       a5 & -(__int64)(a5 != 0),
       a1,
       0,
       0,
-      a4 != 0 ? 0x10 : 0,
+      a4 != 0LL ? 0x10 : 0,
       a5 != 0 ? 0x10 : 0,
-      a4 & ((unsigned __int128)-(__int128)a4 >> 64),
+      (unsigned __int64)a4 & ((unsigned __int128)-(__int128)(unsigned __int64)a4 >> 64),
       a5 & -(__int64)(a5 != 0));
   }
 }

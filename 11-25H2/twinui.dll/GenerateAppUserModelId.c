@@ -25,7 +25,7 @@ __int64 __fastcall GenerateAppUserModelId(
   result = StringCchPrintfW(v7, 130LL, L"%s!%s", a1, a2);
   if ( (int)result >= 0 )
   {
-    return _AllocString<CTCoAllocPolicy>(v6, v5, v7, a3);
+    return _AllocString<CTCoAllocPolicy>(v6, v5, v7, (HSTRING_HEADER *)a3);
   }
   return result;
 }

@@ -20,7 +20,7 @@ __int64 __fastcall MRTUtils::AlignDefaultContextWithTileAttributes(
         enum DEVICE_SCALE_FACTOR *a4,
         const enum TILE_DUI_TEMPLATE *a5)
 {
-  wchar_t *v9; // r14
+  const wchar_t *v9; // r14
   __int64 (__fastcall *v10)(MRTUtils *, GUID *, __int64 *); // rbx
   __int64 v11; // rcx
   int v12; // ebx
@@ -34,7 +34,7 @@ __int64 __fastcall MRTUtils::AlignDefaultContextWithTileAttributes(
 
   v20 = 0LL;
   memset(v19, 0, sizeof(v19));
-  v9 = (wchar_t *)a2;
+  v9 = a2;
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     McTemplateU0z_EventWriteTransfer(&MICROSOFT_TWINUI_PUBLISHER_Context, &CreateMRTResourceContext_Start, a2);

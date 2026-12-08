@@ -13,7 +13,7 @@ __int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_306411e1888
         __int64 a1,
         __int64 a2,
         unsigned int a3,
-        __int64 *a4)
+        _SECURITY_ATTRIBUTES *a4)
 {
   LPVOID v6; // rax
   __int64 v7; // rbx
@@ -25,10 +25,10 @@ __int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_306411e1888
   if ( v6 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>((__int64)v6);
-    v8 = *a4;
-    *a4 = 0LL;
+    v8 = *(_QWORD *)&a4->nLength;
+    *(_QWORD *)&a4->nLength = 0LL;
     *(_QWORD *)(v7 + 16) = v8;
-    *(_DWORD *)(v7 + 24) = *((_DWORD *)a4 + 2);
+    *(_DWORD *)(v7 + 24) = a4->lpSecurityDescriptor;
     *(_QWORD *)v7 = &off_18016F9A8;
   }
   else

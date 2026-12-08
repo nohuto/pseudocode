@@ -42,7 +42,7 @@ _UNKNOWN **__fastcall ndisIterativeDPInvokeHandlerOnTracker<0,void (void *,_NET_
           {
             if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
             {
-              PktMonClientNblLogNdis((__int64)&a1->PktMonEdgeUpper, v5, a3, 2LL);
+              PktMonClientNblLogNdis(&a1->PktMonEdgeUpper, v5, a3, 2LL);
             }
           }
         }

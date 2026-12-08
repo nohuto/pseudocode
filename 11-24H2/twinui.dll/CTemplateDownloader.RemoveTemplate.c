@@ -24,7 +24,7 @@ __int64 __fastcall CTemplateDownloader::RemoveTemplate(RTL_SRWLOCK *this, const 
   LPCWSTR lpFileName; // [rsp+20h] [rbp-30h] BYREF
   __int64 v13; // [rsp+28h] [rbp-28h]
   __int64 v14; // [rsp+30h] [rbp-20h]
-  PCWSTR pszMore[3]; // [rsp+38h] [rbp-18h] BYREF
+  HSTRING_HEADER pszMore; // [rsp+38h] [rbp-18h] BYREF
   RTL_SRWLOCK *v16; // [rsp+60h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v16, this + 21);
@@ -53,9 +53,9 @@ __int64 __fastcall CTemplateDownloader::RemoveTemplate(RTL_SRWLOCK *this, const 
     {
       DeleteFileW(lpFileName);
     }
-    memset(pszMore, 0, sizeof(pszMore));
+    memset(&pszMore, 0, sizeof(pszMore));
     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                pszMore,
+                &pszMore,
                 L"!%s",
                 a2) >= 0 )
     {
@@ -63,7 +63,7 @@ __int64 __fastcall CTemplateDownloader::RemoveTemplate(RTL_SRWLOCK *this, const 
       v13 = -1LL;
       v14 = -1LL;
       if ( (int)TemplateDownloadHelpers::GetFilePathForDownloadedTemplate(
-                  pszMore[0],
+                  (PCWSTR)pszMore.Reserved.Reserved1,
                   (unsigned __int16 *)&lpFileName,
                   v9) >= 0 )
       {
@@ -73,14 +73,14 @@ __int64 __fastcall CTemplateDownloader::RemoveTemplate(RTL_SRWLOCK *this, const 
       v13 = -1LL;
       v14 = -1LL;
       if ( (int)TemplateDownloadHelpers::GetFilePathForDownloadedLocalTemplate(
-                  pszMore[0],
+                  (PCWSTR)pszMore.Reserved.Reserved1,
                   (unsigned __int16 *)&lpFileName,
                   v10) >= 0 )
       {
         DeleteFileW(lpFileName);
       }
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)pszMore);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszMore);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpFileName);
   }
   return (unsigned int)v5;

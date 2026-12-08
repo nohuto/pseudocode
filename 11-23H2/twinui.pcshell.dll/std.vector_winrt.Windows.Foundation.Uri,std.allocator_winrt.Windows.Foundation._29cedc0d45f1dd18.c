@@ -15,7 +15,7 @@ __int64 __fastcall std::vector<winrt::Windows::Foundation::Uri>::_Emplace_back_w
 
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     *(winrt::Windows::Foundation::IUnknown **)(a1 + 8),
-    a2);
+    (RTL_SRWLOCK *)a2);
   result = *(_QWORD *)(a1 + 8);
   *(_QWORD *)(a1 + 8) = result + 8;
   return result;

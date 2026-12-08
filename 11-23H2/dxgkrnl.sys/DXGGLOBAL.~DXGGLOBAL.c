@@ -40,13 +40,15 @@ void __fastcall DXGGLOBAL::~DXGGLOBAL(DXGGLOBAL *this, __int64 a2, __int64 a3)
   ULONG v14; // ebx
   ULONG v15; // ebx
   void *v16; // rbx
-  void *v17; // rcx
-  _QWORD *v18; // rcx
-  ReferenceCounted *v19; // rcx
+  __int64 v17; // rcx
+  __int64 v18; // rcx
+  void *v19; // rcx
+  _QWORD *v20; // rcx
+  ReferenceCounted *v21; // rcx
 
   v3 = 2LL;
   *(_QWORD *)this = &DXGGLOBAL::`vftable';
-  v5 = (DXGMMS_EXPORT **)&DXGGLOBAL::m_pDxgmmsExport;
+  v5 = (DXGMMS_EXPORT **)DXGGLOBAL::m_pDxgmmsExport;
   do
   {
     v6 = *v5;
@@ -162,25 +164,27 @@ void __fastcall DXGGLOBAL::~DXGGLOBAL(DXGGLOBAL *this, __int64 a2, __int64 a3)
     operator delete(v16);
     *((_QWORD *)this + 187) = 0LL;
   }
-  if ( *((_QWORD *)this + 240) )
-  {
-    ExUnsubscribeWnfStateChange();
-    *((_QWORD *)this + 240) = 0LL;
-  }
-  if ( *((_QWORD *)this + 263) )
-  {
-    ExUnsubscribeWnfStateChange();
-    *((_QWORD *)this + 263) = 0LL;
-  }
-  v17 = (void *)*((_QWORD *)this + 264);
+  v17 = *((_QWORD *)this + 240);
   if ( v17 )
   {
-    PoUnregisterPowerSettingCallback(v17);
+    ExUnsubscribeWnfStateChange(v17, a2, a3);
+    *((_QWORD *)this + 240) = 0LL;
+  }
+  v18 = *((_QWORD *)this + 263);
+  if ( v18 )
+  {
+    ExUnsubscribeWnfStateChange(v18, a2, a3);
+    *((_QWORD *)this + 263) = 0LL;
+  }
+  v19 = (void *)*((_QWORD *)this + 264);
+  if ( v19 )
+  {
+    PoUnregisterPowerSettingCallback(v19);
     *((_QWORD *)this + 264) = 0LL;
   }
   if ( *((_DWORD *)this + 531) )
   {
-    McGenEventUnregister_EtwUnregister(&SLEEPSTUDY_ETW_PROVIDER_Context);
+    McGenEventUnregister_EtwUnregister(SLEEPSTUDY_ETW_PROVIDER_Context);
     *((_DWORD *)this + 531) = 0;
   }
   if ( !KeCancelTimer((PKTIMER)((char *)this + 1936)) )
@@ -188,15 +192,15 @@ void __fastcall DXGGLOBAL::~DXGGLOBAL(DXGGLOBAL *this, __int64 a2, __int64 a3)
     KeFlushQueuedDpcs();
   }
   operator delete(*((void **)this + 38059));
-  v18 = (_QWORD *)*((_QWORD *)this + 214);
-  if ( v18 )
+  v20 = (_QWORD *)*((_QWORD *)this + 214);
+  if ( v20 )
   {
-    DXG_GUEST_GLOBAL_VMBUS::`scalar deleting destructor'(v18);
+    DXG_GUEST_GLOBAL_VMBUS::`scalar deleting destructor'(v20);
   }
-  v19 = (ReferenceCounted *)*((_QWORD *)this + 38096);
-  if ( v19 )
+  v21 = (ReferenceCounted *)*((_QWORD *)this + 38096);
+  if ( v21 )
   {
-    ReferenceCounted::Release(v19);
+    ReferenceCounted::Release(v21);
     *((_QWORD *)this + 38096) = 0LL;
   }
   if ( *((_BYTE *)this + 305000) )

@@ -13,9 +13,9 @@ __int64 __fastcall NtfsPurgeSharedSecurity(__int64 a1, __int64 a2)
   volatile signed __int32 **v3; // rdi
   __int64 v4; // rbx
   unsigned __int64 NextFcbTableEntry; // rax
-  unsigned __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  _IO_STATUS_BLOCK v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v7 = 0LL;
+  v7.Pointer = 0LL;
   NtOfsPurgeSecurityCache(a2, 0);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a2 + 656), 0);
   while ( 1 )

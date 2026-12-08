@@ -78,7 +78,7 @@ __int64 __fastcall BiUpdateEfiEntry(void *a1, const GUID *a2)
     goto LABEL_12;
   }
   v11 = (_BOOT_ENTRY *)P[0];
-  if ( !BiAreBootEntriesEqual(v18, (_DWORD *)P[0]) )
+  if ( !BiAreBootEntriesEqual(v18, (PBOOT_ENTRY)P[0]) )
   {
     v6 = BiModifyBootEntry(v11);
     if ( v6 < 0 )

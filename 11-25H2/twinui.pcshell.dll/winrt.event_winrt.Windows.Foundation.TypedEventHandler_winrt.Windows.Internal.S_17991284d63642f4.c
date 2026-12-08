@@ -94,7 +94,7 @@ _QWORD *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<wi
       }
     }
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v7[8 * *((unsigned int *)v7 + 1)], a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)&v7[8 * *((unsigned int *)v7 + 1)], a3);
   v13 = WINRT_IMPL_EncodePointer(*(PVOID *)&v7[8 * *((unsigned int *)v7 + 1)]);
   *v18 = v13;
   _Platform_AcquireSRWLockExclusive(a1 + 1);

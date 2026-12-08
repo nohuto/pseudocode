@@ -225,20 +225,20 @@ LABEL_58:
             {
               LOBYTE(v32) = 1;
               PoRegisterCoalescingCallback(
-                (__int64)&RaidUnitIoCoalescingCallback,
+                (__int64)RaidUnitIoCoalescingCallback,
                 v32,
                 v33 + 104,
                 (__int64)CallbackContext);
               PoRegisterPowerSettingCallback(
                 *((PDEVICE_OBJECT *)CallbackContext + 1),
                 &GUID_ACDC_POWER_SOURCE,
-                RaidUnitPowerSettingCallback,
+                (PPOWER_SETTING_CALLBACK)RaidUnitPowerSettingCallback,
                 CallbackContext,
                 (PVOID *)(*((_QWORD *)CallbackContext + 234) + 112LL));
               v34 = *((_QWORD *)CallbackContext + 234);
-              *(_QWORD *)(v34 + 120) = ExAllocateTimer(RaidUnitPowerCycleCheck, CallbackContext, 0);
+              *(_QWORD *)(v34 + 120) = ExAllocateTimer((PEXT_CALLBACK)RaidUnitPowerCycleCheck, CallbackContext, 0);
               v35 = *((_QWORD *)CallbackContext + 234);
-              *(_QWORD *)(v35 + 128) = ExAllocateTimer(RaidUnitEndMaintenanceTime, CallbackContext, 0);
+              *(_QWORD *)(v35 + 128) = ExAllocateTimer((PEXT_CALLBACK)RaidUnitEndMaintenanceTime, CallbackContext, 0);
             }
             goto LABEL_35;
           }

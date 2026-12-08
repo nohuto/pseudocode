@@ -10,7 +10,7 @@
  *     _tlgKeywordOn
  */
 
-int *__fastcall CInteractionProcessor::ConstructLocalToGlobalTransform(__int64 *a1, int *a2, __int64 *a3)
+int *__fastcall CInteractionProcessor::ConstructLocalToGlobalTransform(__int64 *a1, _D3DMATRIX *a2, __int64 *a3)
 {
   int v3; // eax
   __int64 v4; // rsi
@@ -24,15 +24,15 @@ int *__fastcall CInteractionProcessor::ConstructLocalToGlobalTransform(__int64 *
   __int64 v15; // rcx
   __int64 v16; // r8
   __int64 v17; // r9
-  int v19; // [rsp+A8h] [rbp-80h] BYREF
-  int v20; // [rsp+ACh] [rbp-7Ch] BYREF
-  int v21; // [rsp+B0h] [rbp-78h] BYREF
-  int v22; // [rsp+B4h] [rbp-74h] BYREF
-  int v23; // [rsp+B8h] [rbp-70h] BYREF
-  int v24; // [rsp+BCh] [rbp-6Ch] BYREF
-  int v25; // [rsp+C0h] [rbp-68h] BYREF
-  int v26; // [rsp+C4h] [rbp-64h] BYREF
-  int v27; // [rsp+C8h] [rbp-60h] BYREF
+  D3DVALUE _33; // [rsp+A8h] [rbp-80h] BYREF
+  D3DVALUE _32; // [rsp+ACh] [rbp-7Ch] BYREF
+  D3DVALUE _31; // [rsp+B0h] [rbp-78h] BYREF
+  D3DVALUE _23; // [rsp+B4h] [rbp-74h] BYREF
+  D3DVALUE _22; // [rsp+B8h] [rbp-70h] BYREF
+  D3DVALUE _21; // [rsp+BCh] [rbp-6Ch] BYREF
+  D3DVALUE _13; // [rsp+C0h] [rbp-68h] BYREF
+  D3DVALUE _12; // [rsp+C4h] [rbp-64h] BYREF
+  D3DVALUE _11; // [rsp+C8h] [rbp-60h] BYREF
   int v28; // [rsp+CCh] [rbp-5Ch] BYREF
   __int64 *v29; // [rsp+D0h] [rbp-58h] BYREF
   int v30; // [rsp+D8h] [rbp-50h]
@@ -78,15 +78,15 @@ int *__fastcall CInteractionProcessor::ConstructLocalToGlobalTransform(__int64 *
   anonymous_namespace_::ConvertVectorArrayToMatrix((__int64)a2, (int *)v35);
   if ( (unsigned int)dword_1803E37D0 > 4 && tlgKeywordOn((__int64)&dword_1803E37D0, 2LL) )
   {
-    v19 = a2[10];
-    v20 = a2[9];
-    v21 = a2[8];
-    v22 = a2[6];
-    v23 = a2[5];
-    v24 = a2[4];
-    v25 = a2[2];
-    v26 = a2[1];
-    v27 = *a2;
+    _33 = a2->_33;
+    _32 = a2->_32;
+    _31 = a2->_31;
+    _23 = a2->_23;
+    _22 = a2->_22;
+    _21 = a2->_21;
+    _13 = a2->_13;
+    _12 = a2->_12;
+    _11 = a2->_11;
     v28 = *((_DWORD *)a1 + 197);
     v31 = a1[60];
     v32 = a1[40];
@@ -104,15 +104,15 @@ int *__fastcall CInteractionProcessor::ConstructLocalToGlobalTransform(__int64 *
       (__int64)&v32,
       (__int64)&v31,
       (__int64)&v28,
-      (__int64)&v27,
-      (__int64)&v26,
-      (__int64)&v25,
-      (__int64)&v24,
-      (__int64)&v23,
-      (__int64)&v22,
-      (__int64)&v21,
-      (__int64)&v20,
-      (__int64)&v19);
+      (__int64)&_11,
+      (__int64)&_12,
+      (__int64)&_13,
+      (__int64)&_21,
+      (__int64)&_22,
+      (__int64)&_23,
+      (__int64)&_31,
+      (__int64)&_32,
+      (__int64)&_33);
   }
-  return a2;
+  return (int *)a2;
 }

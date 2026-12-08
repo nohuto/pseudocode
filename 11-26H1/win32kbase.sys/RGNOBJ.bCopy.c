@@ -17,7 +17,7 @@
 __int64 __fastcall RGNOBJ::bCopy(RGNOBJ *this, struct RGNOBJ *a2)
 {
   __int64 v3; // rcx
-  _QWORD *v4; // rdx
+  __int64 v4; // rdx
   __int64 v5; // r9
   __int64 v6; // rbx
   __int64 v7; // rdi
@@ -27,13 +27,13 @@ __int64 __fastcall RGNOBJ::bCopy(RGNOBJ *this, struct RGNOBJ *a2)
   REGION_CORE *v12; // [rsp+78h] [rbp+38h] BYREF
 
   v3 = *(_QWORD *)a2;
-  v4 = *(_QWORD **)this;
+  v4 = *(_QWORD *)this;
   v5 = v3 + 24;
   if ( !qword_1402ACAE8 )
   {
     LODWORD(NumberOfBytes) = 0;
     v12 = (REGION_CORE *)(v5 & -(__int64)(v3 != 0));
-    v10 = (unsigned __int64)(v4 + 3) & -(__int64)(v4 != 0LL);
+    v10 = (v4 + 24) & -(__int64)(v4 != 0);
     if ( RGNCOREOBJ::bIsResizeRequiredBeforeCopyingRegion((RGNCOREOBJ *)&v10, &v12, (unsigned int *)&NumberOfBytes) )
     {
       if ( **(_QWORD **)this )
@@ -54,7 +54,7 @@ __int64 __fastcall RGNOBJ::bCopy(RGNOBJ *this, struct RGNOBJ *a2)
     return 1LL;
   }
   v6 = *qword_1402ACAE8;
-  v7 = (unsigned __int64)(v4 + 3) & -(__int64)(v4 != 0LL);
+  v7 = (v4 + 24) & -(__int64)(v4 != 0);
   v8 = (*(unsigned __int8 (__fastcall **)(__int64, __int64))(*qword_1402ACAE8 + 56LL))(v7, v5 & -(__int64)(v3 != 0));
   if ( !(*(unsigned int (__fastcall **)(__int64))(v6 + 176))(v7) )
   {

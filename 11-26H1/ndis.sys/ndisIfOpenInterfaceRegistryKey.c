@@ -26,7 +26,7 @@ __int64 __fastcall ndisIfOpenInterfaceRegistryKey(int *a1, KRegKey *this, ACCESS
   struct _UNICODE_STRING v14; // [rsp+40h] [rbp-248h] BYREF
   wchar_t v15[256]; // [rsp+50h] [rbp-238h] BYREF
 
-  netsetupBuildObjectPath(2LL, a1, 0, a4, v15);
+  netsetupBuildObjectPath(2LL, (struct _GUID *)a1, 0, a4, v15);
   v9 = v15;
   v14 = 0LL;
   v10 = 0x7FFFLL;
@@ -59,7 +59,7 @@ __int64 __fastcall ndisIfOpenInterfaceRegistryKey(int *a1, KRegKey *this, ACCESS
     {
       goto LABEL_13;
     }
-    netsetupBuildObjectPath(2LL, a1, 1, a4, v15);
+    netsetupBuildObjectPath(2LL, (struct _GUID *)a1, 1, a4, v15);
     v11 = KRegKey::Open(this, a3, v15, 0LL);
   }
   if ( v11 >= 0 )

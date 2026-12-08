@@ -27,7 +27,7 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, ULONG 
   unsigned int *TypeArray; // rcx
   unsigned int v14; // edx
   __int64 v15; // rcx
-  POBJECT_TYPE *v16; // rcx
+  struct _OBJECT_TYPE *v16; // rcx
   _QWORD *v17; // r13
   char v18; // dl
   unsigned int i; // eax
@@ -35,16 +35,16 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, ULONG 
   __int64 v21; // r9
   struct _FILE_OBJECT *v22; // r11
   __int64 v23; // rdi
-  POBJECT_TYPE *v24; // rdx
+  struct _OBJECT_TYPE *v24; // rdx
   int v25; // eax
   ULONG v26; // ecx
   ULONG v27; // r10d
   struct _FILE_OBJECT *v28; // rax
   unsigned __int64 v29; // rax
-  int *v30; // rax
+  unsigned int *v30; // rax
   __int64 v31; // r9
-  int v32; // edx
-  int v33; // r8d
+  unsigned int DefaultPagedPoolCharge; // edx
+  unsigned int DefaultNonPagedPoolCharge; // r8d
   __int64 *v34; // rax
   ULONG v35; // r10d
   __int64 v36; // r11
@@ -65,7 +65,7 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, ULONG 
   unsigned int v51; // [rsp+44h] [rbp-B4h]
   const void **v52; // [rsp+48h] [rbp-B0h]
   unsigned int v53; // [rsp+50h] [rbp-A8h]
-  POBJECT_TYPE *v54; // [rsp+58h] [rbp-A0h]
+  struct _OBJECT_TYPE *v54; // [rsp+58h] [rbp-A0h]
   unsigned __int64 v55; // [rsp+60h] [rbp-98h]
   ULONG *v56; // [rsp+68h] [rbp-90h]
   _QWORD *v57; // [rsp+70h] [rbp-88h]
@@ -95,7 +95,7 @@ __int64 __fastcall ObGetObjectInformation(int a1, __int64 a2, __int64 a3, ULONG 
   v11 = 0;
   v12 = 0;
   v56 = 0LL;
-  TypeArray = ObpCreateTypeArray(ObpTypeObjectType);
+  TypeArray = ObpCreateTypeArray((POBJECT_TYPE)ObpTypeObjectType);
   P = TypeArray;
   if ( !TypeArray )
   {
@@ -112,7 +112,7 @@ LABEL_6:
     {
       goto LABEL_22;
     }
-    v16 = (POBJECT_TYPE *)(v15 + 80);
+    v16 = (struct _OBJECT_TYPE *)(v15 + 80);
     v54 = v16;
     if ( v16 == ObpTypeObjectType )
     {
@@ -177,16 +177,16 @@ LABEL_73:
       }
       *(_DWORD *)v23 = 0;
       v24 = v54;
-      *(_DWORD *)(v23 + 4) = *((_DWORD *)v54 + 11);
-      *(_DWORD *)(v23 + 8) = *((_DWORD *)v24 + 12);
-      *(_DWORD *)(v23 + 12) = *((unsigned __int8 *)v24 + 40);
-      *(_DWORD *)(v23 + 16) = *((_DWORD *)v24 + 18);
-      *(_OWORD *)(v23 + 20) = *(_OWORD *)((char *)v24 + 76);
-      *(_DWORD *)(v23 + 36) = *((_DWORD *)v24 + 23);
-      *(_DWORD *)(v23 + 40) = *((_DWORD *)v24 + 25);
-      *(_BYTE *)(v23 + 44) = (*((_BYTE *)v24 + 66) & 8) != 0;
+      *(_DWORD *)(v23 + 4) = v54->TotalNumberOfObjects;
+      *(_DWORD *)(v23 + 8) = v24->TotalNumberOfHandles;
+      *(_DWORD *)(v23 + 12) = v24->Index;
+      *(_DWORD *)(v23 + 16) = v24->TypeInfo.InvalidAttributes;
+      *(_GENERIC_MAPPING *)(v23 + 20) = v24->TypeInfo.GenericMapping;
+      *(_DWORD *)(v23 + 36) = v24->TypeInfo.ValidAccessMask;
+      *(_DWORD *)(v23 + 40) = v24->TypeInfo.PoolType;
+      *(_BYTE *)(v23 + 44) = (v24->TypeInfo.ObjectTypeFlags & 8) != 0;
       NumberOfBytes = 0;
-      v25 = ObQueryTypeName((__int64)v22, v23 + 48, a4 - v12, &NumberOfBytes);
+      v25 = ObQueryTypeName((__int64)v22, (UNICODE_STRING *)(v23 + 48), a4 - v12, &NumberOfBytes);
       v50 = v25;
       v26 = (NumberOfBytes + 7) & 0xFFFFFFF8;
       NumberOfBytes = v26;
@@ -257,16 +257,16 @@ LABEL_24:
       v29 = 0LL;
     }
     *(_QWORD *)(v6 + 56) = v29;
-    v30 = (int *)OBJECT_HEADER_TO_QUOTA_INFO(v21);
-    v32 = *((_DWORD *)v54 + 26);
-    v33 = *((_DWORD *)v54 + 27);
+    v30 = (unsigned int *)OBJECT_HEADER_TO_QUOTA_INFO(v21);
+    DefaultPagedPoolCharge = v54->TypeInfo.DefaultPagedPoolCharge;
+    DefaultNonPagedPoolCharge = v54->TypeInfo.DefaultNonPagedPoolCharge;
     if ( v30 )
     {
-      v32 = *v30;
-      v33 = v30[1];
+      DefaultPagedPoolCharge = *v30;
+      DefaultNonPagedPoolCharge = v30[1];
     }
-    *(_DWORD *)(v6 + 36) = v32;
-    *(_DWORD *)(v6 + 40) = v33;
+    *(_DWORD *)(v6 + 36) = DefaultPagedPoolCharge;
+    *(_DWORD *)(v6 + 40) = DefaultNonPagedPoolCharge;
     v34 = (__int64 *)OBJECT_HEADER_TO_PROCESS_INFO(v31);
     if ( v34 )
     {
@@ -279,7 +279,7 @@ LABEL_24:
     NumberOfBytes = 0;
     v38 = 0;
     v50 = 0;
-    if ( v54[20] && v54 == IoFileObjectType )
+    if ( v54->TypeInfo.QueryNameProcedure && v54 == (struct _OBJECT_TYPE *)IoFileObjectType )
     {
       *(_OWORD *)v10 = *(_OWORD *)(v36 + 88);
       v39 = *v10;

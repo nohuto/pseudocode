@@ -41,10 +41,9 @@ void __fastcall CTaskWindow::SetVisibility(__int64 a1, __int64 a2, __int64 a3)
     {
       if ( v6 != v7 )
       {
-        if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-          && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_lq(*(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL), a2, a3, v7, *(_QWORD *)(a1 + 32));
+          WPP_SF_lq(WPP_GLOBAL_Control->Logger, a2, a3, v7, *(_QWORD *)(a1 + 32));
         }
         CTaskWindow::_LogVisibilityTelemetry((CTaskWindow *)(a1 - 8), v7);
         v9 = CApplicationManagerUtility::g_pIAMGlobals;
@@ -81,15 +80,10 @@ void __fastcall CTaskWindow::SetVisibility(__int64 a1, __int64 a2, __int64 a3)
     }
     if ( *(_BYTE *)(a1 + 92) && !*(_DWORD *)(a1 + 120) )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v13 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 32LL))(a1);
-        WPP_SF_q(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-          0x10u,
-          &WPP_b9ee9f95e0a33febf9f86956a7a64e04_Traceguids,
-          v13);
+        WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x10u, &WPP_b9ee9f95e0a33febf9f86956a7a64e04_Traceguids, v13);
       }
       v14 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 48) + 472LL))(
               *(_QWORD *)(a1 + 48),

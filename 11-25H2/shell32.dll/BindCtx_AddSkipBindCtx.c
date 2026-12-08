@@ -37,7 +37,7 @@ __int64 __fastcall BindCtx_AddSkipBindCtx(struct IBindCtx *a1, const struct _GUI
     BindCtx = SHAddSkipBindCtx(*a3, v9 + 1);
     if ( BindCtx < 0 )
     {
-      SafeRelease<IViewSettings>((__int64 *)a3);
+      SafeRelease<IViewSettings>((IUnknown *)a3);
     }
   }
   CDummyUnknown::Release((CDummyUnknown *)v9);

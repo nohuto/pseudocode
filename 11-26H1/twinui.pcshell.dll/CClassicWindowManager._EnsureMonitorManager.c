@@ -22,7 +22,7 @@ __int64 __fastcall CClassicWindowManager::_EnsureMonitorManager(CClassicWindowMa
   if ( !*((_QWORD *)this + 34) )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v2);
-    v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 32, &v6);
+    v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 4, &v6);
     Service = IUnknown_QueryService(
                 *v5,
                 (const GUID *const)&SID_IImmersiveMonitorService,

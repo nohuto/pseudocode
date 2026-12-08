@@ -44,7 +44,7 @@ __int64 __fastcall CLibraryPropHandler::v_InitViewPropertiesForItem(CLibraryProp
       ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                        a2,
                                        (__int64)&GUID_000214e6_0000_0000_c000_000000000046,
-                                       &v10,
+                                       (_EVENT_DATA_DESCRIPTOR *)&v10,
                                        &pidl);
       if ( ParentAndChildIDListFromItem >= 0 )
       {

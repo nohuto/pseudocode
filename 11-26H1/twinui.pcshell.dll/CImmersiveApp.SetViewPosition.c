@@ -47,7 +47,7 @@ __int64 __fastcall CImmersiveApp::SetViewPosition(
   unsigned int v13; // edi
   bool v14; // r13
   struct IApplicationPresentationLayer *v16; // rdx
-  int v17; // r14d
+  unsigned int v17; // r14d
   unsigned __int8 v18; // r13
   bool v19; // r12
   char v20; // r11

@@ -26,7 +26,7 @@ __int64 __fastcall MiGenerateSystemImageNames(
   int CurrentProcessorColor; // eax
   wchar_t *PoolMm; // rax
 
-  result = MiGetBaseNameFromImageFileName(a1, (__int64)a4);
+  result = MiGetBaseNameFromImageFileName(a1, a4);
   if ( (int)result >= 0 )
   {
     *Source = *v10;

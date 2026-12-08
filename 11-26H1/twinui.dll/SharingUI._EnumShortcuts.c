@@ -118,14 +118,14 @@ __int64 __fastcall SharingUI::_EnumShortcuts(SharingUI *this, struct DirectUI::E
       SharingUI::_ShowSection(v20, v19, 1u);
     }
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v24 = v8;
     LODWORD(pcbData) = v26;
     LODWORD(pvData) = v9;
-    WPP_SF_qddd(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x12u, v10, this, pvData, pcbData, v24);
+    WPP_SF_qddd(WPP_GLOBAL_Control[2].Logger, 0x12u, v10, this, pvData, pcbData, v24);
   }
   return (unsigned int)v9;
 }

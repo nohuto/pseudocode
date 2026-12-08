@@ -164,8 +164,8 @@ LABEL_15:
           if ( v14 >= 0 )
           {
             v14 = Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
-                    (__int64 *)v34,
-                    (__int64 *)v33,
+                    v34,
+                    v33,
                     *((_QWORD *)this + 41),
                     *((_DWORD *)this + 65),
                     (tagRECT *)v41);

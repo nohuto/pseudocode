@@ -93,11 +93,11 @@ LABEL_3:
     }
     return v11;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, v10, (__int64)(*((_QWORD *)&v24 + 1) - v24) >> 3);
+    WPP_SF_P(WPP_GLOBAL_Control->Logger, 0x1Cu, v10, (__int64)(*((_QWORD *)&v24 + 1) - v24) >> 3);
   }
   v13 = (__int64 *)v24;
   if ( (__int64)(*((_QWORD *)&v24 + 1) - v24) >> 3 )
@@ -152,11 +152,11 @@ LABEL_13:
       *((_QWORD **)&v24 + 1),
       (__int64 *)&v31);
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v32);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Eu, (__int64)&WPP_607c2386f6db3dbfa5b6b3289d5473fc_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Eu, (__int64)&WPP_607c2386f6db3dbfa5b6b3289d5473fc_Traceguids);
     }
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(a7);
     v29 = 0LL;
@@ -243,11 +243,11 @@ LABEL_18:
       *((_QWORD **)&v24 + 1),
       (__int64 *)&v31);
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v32);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, (__int64)&WPP_607c2386f6db3dbfa5b6b3289d5473fc_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_607c2386f6db3dbfa5b6b3289d5473fc_Traceguids);
     }
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v28);
     std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v33);

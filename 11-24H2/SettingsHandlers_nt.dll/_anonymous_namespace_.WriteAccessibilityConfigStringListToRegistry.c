@@ -21,7 +21,7 @@ __int64 __fastcall anonymous_namespace_::WriteAccessibilityConfigStringListToReg
 {
   int v8; // eax
   const wchar_t *v9; // rsi
-  _QWORD *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   USHORT v11; // dx
   unsigned int v12; // ebx
   __int64 v13; // rdx
@@ -50,12 +50,12 @@ __int64 __fastcall anonymous_namespace_::WriteAccessibilityConfigStringListToReg
     }
     v18 = v8;
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       v11 = 22;
 LABEL_15:
       WPP_SF_SSd(
-        v10[2],
+        v10->Logger,
         v11,
         &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids,
         (const HSTRING__ *)v9,
@@ -74,16 +74,18 @@ LABEL_15:
       }
       v18 = v8;
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         v11 = 23;
         goto LABEL_15;
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x18u,
         &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids,
         (const HSTRING__ *)a4);

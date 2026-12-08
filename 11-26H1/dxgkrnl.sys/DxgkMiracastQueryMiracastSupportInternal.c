@@ -18,7 +18,7 @@
  *     DpiMiracastQueryMiracastSupportForFDO
  */
 
-__int64 __fastcall DxgkMiracastQueryMiracastSupportInternal(__int64 a1)
+__int64 __fastcall DxgkMiracastQueryMiracastSupportInternal(struct _D3DKMT_QUERYADAPTERINFO *a1)
 {
   char v2; // bl
   int ForcedMode; // eax
@@ -126,8 +126,8 @@ LABEL_17:
       *(_QWORD *)((char *)&xmmword_14016B418 + 12) = v6;
       if ( a1 )
       {
-        *(_OWORD *)a1 = xmmword_14016B418;
-        *(_DWORD *)(a1 + 16) = dword_14016B428;
+        *(_OWORD *)&a1->hAdapter = xmmword_14016B418;
+        a1->PrivateDriverDataSize = dword_14016B428;
       }
       if ( v2 )
       {

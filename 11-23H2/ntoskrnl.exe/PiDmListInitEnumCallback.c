@@ -22,7 +22,7 @@ __int64 __fastcall PiDmListInitEnumCallback(__int64 a1, __int64 a2, _BYTE *a3)
   __int64 v8; // rdx
   int ObjectProperty; // eax
   unsigned int v10; // ebx
-  wchar_t *v11; // rdx
+  __int64 *v11; // rdx
   int v12; // eax
   _DWORD *v13; // rsi
   __int64 *v15; // rcx
@@ -87,8 +87,8 @@ __int64 __fastcall PiDmListInitEnumCallback(__int64 a1, __int64 a2, _BYTE *a3)
   }
   if ( v18 == 13 )
   {
-    PnpStringFromGuid(*(int **)a2, v20);
-    v11 = v20;
+    PnpStringFromGuid(*(GUID **)a2, v20);
+    v11 = (__int64 *)v20;
   }
   else
   {
@@ -96,9 +96,12 @@ __int64 __fastcall PiDmListInitEnumCallback(__int64 a1, __int64 a2, _BYTE *a3)
     {
       return v10;
     }
-    v11 = *(wchar_t **)a2;
+    v11 = *(__int64 **)a2;
   }
-  v12 = PiDmAddCacheReferenceForObject(PiDmListDefs[5 * *(int *)(a2 + 12)], v11, (volatile signed __int32 **)&P);
+  v12 = PiDmAddCacheReferenceForObject(
+          PiDmListDefs[5 * *(int *)(a2 + 12)],
+          (wchar_t *)v11,
+          (volatile signed __int32 **)&P);
   v13 = P;
   v10 = v12;
   if ( v12 >= 0 )

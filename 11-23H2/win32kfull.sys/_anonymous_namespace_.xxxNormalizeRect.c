@@ -242,7 +242,8 @@ struct tagWND *__fastcall anonymous_namespace_::xxxNormalizeRect(
     }
     v56 = *((_DWORD *)a1 + 2) - *(_DWORD *)a1;
     v57 = *((_DWORD *)a1 + 3) - *((_DWORD *)a1 + 1);
-    if ( (a6 & 1) != 0 && (unsigned int)xxxAppAdjustDpiCandidateRect((struct tagWND *)retstr, v20, a1, a1) )
+    if ( (a6 & 1) != 0
+      && (unsigned int)xxxAppAdjustDpiCandidateRect((struct tagWND *)retstr, v20, (RECT *)a1, (struct tagRECT *)a1) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0

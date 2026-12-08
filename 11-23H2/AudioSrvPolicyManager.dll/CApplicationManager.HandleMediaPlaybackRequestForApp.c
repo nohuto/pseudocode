@@ -23,7 +23,7 @@ __int64 __fastcall CApplicationManager::HandleMediaPlaybackRequestForApp(
 {
   int v7; // edi
   _RTL_CRITICAL_SECTION *v8; // rbx
-  PVOID *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   int v10; // eax
   unsigned int v11; // ebx
   struct CApplication **i; // rcx
@@ -43,13 +43,13 @@ __int64 __fastcall CApplicationManager::HandleMediaPlaybackRequestForApp(
   v8 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v18 = v8;
-  v9 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v9 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2);
-    v9 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Du, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2);
+    v9 = WPP_GLOBAL_Control;
   }
   if ( g_bIsSystemAsleep != 1 )
   {
@@ -80,15 +80,11 @@ LABEL_24:
           v7 = active;
           if ( active < 0 )
           {
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
-              WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0x1Fu,
-                &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids,
-                active);
+              WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Fu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, active);
             }
             AudPolicyLogError("CApplicationManager::HandleMediaPlaybackRequestForApp", 1502, v7);
           }
@@ -99,11 +95,11 @@ LABEL_24:
       {
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v23);
       }
-      v9 = (PVOID *)WPP_GLOBAL_Control;
+      v9 = WPP_GLOBAL_Control;
     }
-    if ( v9 != &WPP_GLOBAL_Control && (*((_DWORD *)v9 + 7) & 0x40000000) != 0 && *((_BYTE *)v9 + 25) >= 4u )
+    if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9->Flags[0] & 0x40000000) != 0 && v9->Level >= 4u )
     {
-      WPP_SF_S((TRACEHANDLE)v9[2], 0x1Eu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2);
+      WPP_SF_S(v9->Logger, 0x1Eu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2);
     }
 LABEL_17:
     v11 = v7;
@@ -117,7 +113,7 @@ LABEL_17:
   v11 = v10;
   if ( v10 >= 0 )
   {
-    v9 = (PVOID *)WPP_GLOBAL_Control;
+    v9 = WPP_GLOBAL_Control;
     goto LABEL_9;
   }
   wil::details::in1diag3::Return_Hr(

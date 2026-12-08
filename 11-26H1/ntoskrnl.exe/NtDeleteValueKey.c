@@ -37,11 +37,11 @@ NTSTATUS NtDeleteValueKey(HANDLE KeyHandle, PCUNICODE_STRING ValueName)
   int PreviousMode; // r15d
   __int64 v8; // r8
   int ProcessAuditId; // edi
-  unsigned int v10; // edi
+  unsigned int Length; // edi
   __int64 v11; // rcx
   struct _PRIVILEGE_SET *TransientPoolWithQuota; // rax
   char v13; // r13
-  _WORD *i; // rdx
+  wchar_t *i; // rdx
   struct _KTHREAD *CurrentThread; // rax
   int v16; // eax
   __int64 v18; // r8
@@ -50,7 +50,7 @@ NTSTATUS NtDeleteValueKey(HANDLE KeyHandle, PCUNICODE_STRING ValueName)
   char v21; // [rsp+43h] [rbp-145h]
   BOOLEAN v22; // [rsp+46h] [rbp-142h]
   PVOID Object; // [rsp+48h] [rbp-140h] BYREF
-  __int128 v24; // [rsp+50h] [rbp-138h] BYREF
+  UNICODE_STRING v24; // [rsp+50h] [rbp-138h] BYREF
   int v25; // [rsp+60h] [rbp-128h] BYREF
   int v26; // [rsp+64h] [rbp-124h]
   __int128 v27; // [rsp+68h] [rbp-120h] BYREF
@@ -65,7 +65,7 @@ NTSTATUS NtDeleteValueKey(HANDLE KeyHandle, PCUNICODE_STRING ValueName)
   __int64 v36; // [rsp+F8h] [rbp-90h]
   __int128 v37; // [rsp+100h] [rbp-88h] BYREF
   __int64 v38; // [rsp+110h] [rbp-78h]
-  __int128 v39; // [rsp+120h] [rbp-68h] BYREF
+  UNICODE_STRING v39; // [rsp+120h] [rbp-68h] BYREF
   unsigned __int64 v40[4]; // [rsp+130h] [rbp-58h] BYREF
 
   v29 = KeyHandle;
@@ -141,7 +141,7 @@ LABEL_5:
   {
     v31 = *((_QWORD *)Object + 1);
   }
-  ProcessAuditId = CmpCaptureUnicodeString((__int64)&v24, (unsigned int *)&ValueName->Length, PreviousMode);
+  ProcessAuditId = CmpCaptureUnicodeString(&v24, (unsigned int *)&ValueName->Length, PreviousMode);
   v26 = ProcessAuditId;
   if ( ProcessAuditId < 0 )
   {
@@ -150,10 +150,10 @@ LABEL_5:
     v13 = 0;
     goto LABEL_25;
   }
-  v10 = (unsigned __int16)v24;
-  if ( (_WORD)v24 && CmpDoesBufferRequireCapturing(PreviousMode, *((const void **)&v24 + 1)) )
+  Length = v24.Length;
+  if ( v24.Length && CmpDoesBufferRequireCapturing(PreviousMode, v24.Buffer) )
   {
-    TransientPoolWithQuota = (struct _PRIVILEGE_SET *)CmpAllocateTransientPoolWithQuota(v11, v10, 0x62634D43u);
+    TransientPoolWithQuota = (struct _PRIVILEGE_SET *)CmpAllocateTransientPoolWithQuota(v11, Length, 0x62634D43u);
     v4 = TransientPoolWithQuota;
     v30 = TransientPoolWithQuota;
     if ( !TransientPoolWithQuota )
@@ -165,17 +165,15 @@ LABEL_5:
       v13 = 0;
       goto LABEL_25;
     }
-    CmpCaptureUnicodeStringBuffer((unsigned __int16 *)&v24, TransientPoolWithQuota, PreviousMode);
-    LOWORD(v10) = v24;
+    CmpCaptureUnicodeStringBuffer(&v24.Length, TransientPoolWithQuota, PreviousMode);
+    LOWORD(Length) = v24.Length;
   }
   if ( (*(_DWORD *)(*((_QWORD *)Object + 1) + 8LL) & 0x80u) == 0 )
   {
-    for ( i = (_WORD *)(*((_QWORD *)&v24 + 1) - 2LL + 2 * ((unsigned __int64)(unsigned __int16)v10 >> 1));
-          (_WORD)v10 && !*i;
-          --i )
+    for ( i = &v24.Buffer[((unsigned __int64)(unsigned __int16)Length >> 1) - 1]; (_WORD)Length && !*i; --i )
     {
-      LOWORD(v10) = v10 - 2;
-      LOWORD(v24) = v10;
+      LOWORD(Length) = Length - 2;
+      v24.Length = Length;
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
@@ -210,7 +208,7 @@ LABEL_5:
       }
     }
     v39 = v24;
-    ProcessAuditId = CmDeleteValueKey((__int64)Object, (unsigned __int16 *)&v39, (unsigned __int64)v29, (v28 & 4) != 0);
+    ProcessAuditId = CmDeleteValueKey((__int64)Object, &v39.Length, (unsigned __int64)v29, (v28 & 4) != 0);
 LABEL_24:
     v5 = v6;
     v6 = v20;

@@ -14,7 +14,7 @@ NTSTATUS FsRtlRegisterUncProviderEx2(
 {
   if ( Registration->Version >= 0x200u )
   {
-    return FsRtlpRegisterUncProvider((__int64)RedirDevName, (__int64)DeviceObject, (__int64)Registration, MupHandle);
+    return FsRtlpRegisterUncProvider(RedirDevName, (__int64)DeviceObject, Registration, MupHandle);
   }
   *MupHandle = (HANDLE)-1LL;
   return STATUS_INVALID_PARAMETER;

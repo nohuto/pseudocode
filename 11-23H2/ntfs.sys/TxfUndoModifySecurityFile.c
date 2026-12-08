@@ -47,7 +47,7 @@ char __fastcall TxfUndoModifySecurityFile(
   __int64 v30; // r8
   __int64 v31; // r9
   int v33; // [rsp+20h] [rbp-A8h]
-  _UNKNOWN **v34; // [rsp+70h] [rbp-58h] BYREF
+  CLFS_LSN v34; // [rsp+70h] [rbp-58h] BYREF
   __int64 v35; // [rsp+78h] [rbp-50h] BYREF
   __int64 v36; // [rsp+80h] [rbp-48h]
   __int64 v37; // [rsp+88h] [rbp-40h] BYREF
@@ -57,7 +57,7 @@ char __fastcall TxfUndoModifySecurityFile(
 
   Internal = &retaddr;
   v36 = 0LL;
-  v34 = 0LL;
+  v34.Internal = 0LL;
   v38 = 0LL;
   v37 = 0LL;
   v40 = 0LL;
@@ -151,7 +151,7 @@ LABEL_24:
         TxfLogModifySecurityRecord((__int64)a1, a2, 65, v27, 0LL, *(_DWORD *)(a3 + 140), 0, 0LL, 0LL, 0LL, a3);
       }
       Internal = *(_UNKNOWN ***)(a2 + 296);
-      v34 = Internal;
+      v34.Internal = (ULONGLONG)Internal;
       goto LABEL_56;
     }
     v28 = (const CLFS_LSN *)(v27 + 240);
@@ -163,7 +163,7 @@ LABEL_24:
       {
         Internal = (_UNKNOWN **)v29->Internal;
 LABEL_49:
-        v34 = Internal;
+        v34.Internal = (ULONGLONG)Internal;
         v26 = v40;
 LABEL_56:
         v11 = 1;

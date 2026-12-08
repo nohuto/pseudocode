@@ -14,7 +14,7 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        _DWORD *a4,
+        tagINPUT_MESSAGE_SOURCE *a4,
         __int16 a5,
         __int64 a6)
 {
@@ -31,8 +31,8 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   char v19; // r8
   int v21; // eax
   char v22; // bl
-  int v23; // eax
-  __int64 v24; // r8
+  INPUT_MESSAGE_ORIGIN_ID originId; // eax
+  int v24; // r8d
   __int64 v25; // rdx
   char v26; // di
   char v27; // si
@@ -67,7 +67,9 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   {
     return 0LL;
   }
-  if ( !*(_WORD *)(v9 + 28) && !*(_WORD *)(a2 + 4) && IsEqualInputSource((_DWORD *)(v9 + 120), a4) )
+  if ( !*(_WORD *)(v9 + 28)
+    && !*(_WORD *)(a2 + 4)
+    && IsEqualInputSource((struct tagINPUT_MESSAGE_SOURCE *)(v9 + 120), a4) )
   {
     v12 = a5 | v11;
     if ( (v12 & 0x10) != 0 )
@@ -107,18 +109,20 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   {
     return 0LL;
   }
-  v23 = a4[1];
-  if ( v23 != 1 && v23 != 4 && !CMouseProcessor::MouseInputDataEx::TestProcessingOption(a2, 32) )
+  originId = a4->originId;
+  if ( originId != IMO_HARDWARE
+    && originId != IMO_SYSTEM
+    && !CMouseProcessor::MouseInputDataEx::TestProcessingOption(a2, 32) )
   {
     return 0LL;
   }
-  v24 = *(unsigned int *)(a2 + 104);
+  v24 = *(_DWORD *)(a2 + 104);
   v25 = *(_DWORD *)(v9 + 128) & 0x800;
-  if ( ((*(_DWORD *)(v9 + 128) & 0x800) != 0) == ((_DWORD)v24 == 4) || *(_WORD *)(a2 + 4) || *(_WORD *)(v9 + 28) )
+  if ( ((*(_DWORD *)(v9 + 128) & 0x800) != 0) == (v24 == 4) || *(_WORD *)(a2 + 4) || *(_WORD *)(v9 + 28) )
   {
     return 0LL;
   }
-  if ( (_DWORD)v24 == 4 )
+  if ( v24 == 4 )
   {
     if ( (_DWORD)v25 )
     {
@@ -133,7 +137,7 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
     v27 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v25, v24);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v25);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v26,
@@ -157,7 +161,7 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
     v29 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v22 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v25, v24);
+      v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v25);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v22,

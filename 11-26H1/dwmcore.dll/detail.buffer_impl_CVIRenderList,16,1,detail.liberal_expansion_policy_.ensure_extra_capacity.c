@@ -21,9 +21,9 @@ void __fastcall detail::buffer_impl<CVIRenderList,16,1,detail::liberal_expansion
   unsigned __int64 v6; // rdi
   LPVOID v7; // rbx
   __int64 v8; // r8
-  _QWORD *v9; // rdx
+  void *v9; // rdx
   _QWORD *v10; // rcx
-  _QWORD *v11; // rdx
+  __int64 v11; // rdx
   __int128 v12; // [rsp+20h] [rbp-48h] BYREF
   __int64 v13; // [rsp+30h] [rbp-38h]
   __int128 v14; // [rsp+40h] [rbp-28h] BYREF
@@ -48,7 +48,7 @@ void __fastcall detail::buffer_impl<CVIRenderList,16,1,detail::liberal_expansion
     v7 = operator new[](saturated_mul(v6, 0x28uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v12, (__int64)v7, v5);
     v8 = a1[1];
-    v9 = (_QWORD *)*a1;
+    v9 = (void *)*a1;
     v14 = v12;
     v15 = v13;
     std::uninitialized_move<std::move_iterator<CVIRenderList *>,stdext::checked_array_iterator<CVIRenderList *>>(
@@ -64,9 +64,9 @@ void __fastcall detail::buffer_impl<CVIRenderList,16,1,detail::liberal_expansion
       v10 = 0LL;
     }
     operator delete(v10);
-    v11 = (_QWORD *)*a1;
+    v11 = *a1;
     a1[1] = *a1 + 40 * v5;
-    a1[2] = &v11[5 * v6];
+    a1[2] = v11 + 40 * v6;
     std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v16);
   }
 }

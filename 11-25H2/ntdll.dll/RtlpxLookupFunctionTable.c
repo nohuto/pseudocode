@@ -58,7 +58,7 @@ char *__fastcall RtlpxLookupFunctionTable(PVOID BaseAddress, char **a2)
   __int64 v32; // r8
   __int64 v33; // rax
   signed __int64 v34; // rax
-  unsigned __int64 v35; // rdx
+  char *v35; // rdx
   char v36; // si
   char *v37; // rbp
   NTSTATUS v38; // eax
@@ -93,7 +93,7 @@ LABEL_54:
            &MemoryInformation,
            0x18uLL,
            0LL) < 0
-      || (v35 = MemoryInformation) == 0
+      || (v35 = (char *)MemoryInformation) == 0LL
       || (v50 & 2) != 0
       || (v50 & 1) != 0
       || (unsigned __int64)BaseAddress < (unsigned __int64)MemoryInformation )
@@ -103,18 +103,18 @@ LABEL_54:
     else
     {
       *((_DWORD *)a2 + 4) = DWORD2(MemoryInformation);
-      a2[1] = (char *)v35;
+      a2[1] = v35;
       if ( v35 )
       {
         OutHeaders = 0LL;
         v36 = 1;
         v52 = 0LL;
-        v37 = (char *)v35;
+        v37 = v35;
         v5 = 0LL;
-        if ( (v35 & 3) != 0 )
+        if ( ((unsigned __int8)v35 & 3) != 0 )
         {
-          v37 = (char *)(v35 & 0xFFFFFFFFFFFFFFFCuLL);
-          v36 = (v35 & 1) == 0;
+          v37 = (char *)((unsigned __int64)v35 & 0xFFFFFFFFFFFFFFFCuLL);
+          v36 = ((unsigned __int8)v35 & 1) == 0;
         }
         v38 = RtlImageNtHeaderEx(1u, v37, 0LL, &OutHeaders);
         v39 = OutHeaders;
@@ -124,7 +124,7 @@ LABEL_54:
           Magic = OutHeaders->OptionalHeader.Magic;
           if ( Magic == 267 )
           {
-            v46 = RtlpImageDirectoryEntryToData32((__int64)v37, v36, 3u, (_DWORD *)a2 + 5, (__int64)OutHeaders, &v52);
+            v46 = RtlpImageDirectoryEntryToData32((__int64)v37, v36, 3u, (_DWORD *)a2 + 5, OutHeaders, &v52);
             v5 = v52;
             v40 = v46;
           }
@@ -196,10 +196,10 @@ LABEL_54:
   {
     RtlpAcquireSRWLockSharedContended((volatile signed __int64 *)&LdrpInvertedFunctionTableSRWLock, v6, v10);
   }
-  if ( LdrpInvertedFunctionTables != 1 )
+  if ( LdrpInvertedFunctionTables[0] != 1 )
   {
     v11 = 1;
-    v12 = LdrpInvertedFunctionTables - 1;
+    v12 = LdrpInvertedFunctionTables[0] - 1;
     while ( v12 >= v11 )
     {
       v13 = (v11 + v12) >> 1;

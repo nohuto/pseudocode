@@ -67,7 +67,7 @@ __int64 __fastcall DXGHWQUEUE::Initialize(DXGHWQUEUE *this, struct _D3DKMT_CREAT
   _QWORD v43[10]; // [rsp+A0h] [rbp-60h] BYREF
   _QWORD v44[16]; // [rsp+F0h] [rbp-10h] BYREF
   D3DKMT_HANDLE v45; // [rsp+180h] [rbp+80h] BYREF
-  void *v46; // [rsp+190h] [rbp+90h]
+  _DWORD *v46; // [rsp+190h] [rbp+90h]
   unsigned __int64 *v47; // [rsp+198h] [rbp+98h]
 
   v46 = a3;

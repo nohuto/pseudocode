@@ -114,9 +114,7 @@ LABEL_38:
           }
           if ( !(_BYTE)v9 || v5 < 0x2D )
           {
-            CIncludeInLibraryCommand = s_CreateCIncludeInLibraryCommand(
-                                         (__int64)v17,
-                                         (CLibraryBaseRibbonCommand **)&lpString2);
+            CIncludeInLibraryCommand = s_CreateCIncludeInLibraryCommand(v17, (CLibraryBaseRibbonCommand **)&lpString2);
             if ( CIncludeInLibraryCommand >= 0 )
             {
               v10 = (_BYTE)v9 == 0;

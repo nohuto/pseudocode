@@ -17,7 +17,7 @@ __int64 __fastcall xxxNotifyShellOfWallpaperChange(__int64 a1, __int64 a2)
   struct tagWND *ShellWindow; // rax
   struct tagTHREADINFO **v5; // rdi
   __int64 v6; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+50h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
 
   v2 = 0;
   v3 = PtiCurrent(a1, a2);
@@ -25,9 +25,9 @@ __int64 __fastcall xxxNotifyShellOfWallpaperChange(__int64 a1, __int64 a2)
   v5 = (struct tagTHREADINFO **)ShellWindow;
   if ( ShellWindow )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)ShellWindow);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)ShellWindow);
     v2 = xxxSendMessageCallback(v5, 0x34u, (HDC)4, 0LL, 0LL, 0LL, 0, 1, 0);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v6);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v6);
   }
   return v2;
 }

@@ -33,5 +33,5 @@ __int64 __fastcall xxxBroadcastPaletteChanged(__int64 *a1)
     xxxRealizeDesktop(v4);
     ThreadUnlock1(v7, v6, v8);
   }
-  return xxxSendNotifyMessage(-1LL, 785LL, v1, 0LL, 1);
+  return xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x311u, v1, 0LL, 1);
 }

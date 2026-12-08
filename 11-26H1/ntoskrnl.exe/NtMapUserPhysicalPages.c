@@ -33,7 +33,7 @@ NTSTATUS NtMapUserPhysicalPages(PVOID VirtualAddress, SIZE_T NumberOfPages, PULO
   unsigned __int64 v14; // rbx
   __int64 AweNode; // rax
   unsigned __int64 AweViewPageSize; // r9
-  __int64 v17; // r11
+  _KPROCESS *v17; // r11
   __int64 v18; // rcx
   __int64 v19; // r9
   unsigned __int64 v20; // r9
@@ -114,7 +114,7 @@ LABEL_10:
             }
             PteAddress = MiGetPteAddress(PteAddress);
           }
-          v28 = MiLockAwePagesShared(v23, (__int64)CurrentThread);
+          v28 = MiLockAwePagesShared(v23, CurrentThread);
           if ( (unsigned __int64)PoolMm <= 1
             || (v8 = MiReferenceIncomingPhysicalPages(
                        v29,
@@ -131,7 +131,7 @@ LABEL_10:
           }
           if ( v28 )
           {
-            MiUnlockAweVadsShared((__int64)CurrentThread, v28);
+            MiUnlockAweVadsShared(CurrentThread, v28);
           }
           goto LABEL_28;
         }
@@ -149,7 +149,7 @@ LABEL_28:
   }
   if ( v10 )
   {
-    MiUnlockAweVadsShared((__int64)CurrentThread, v10);
+    MiUnlockAweVadsShared(CurrentThread, v10);
   }
   if ( (unsigned __int64)PoolMm > 1 && PoolMm != P )
   {

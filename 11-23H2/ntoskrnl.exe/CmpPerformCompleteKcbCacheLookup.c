@@ -57,7 +57,7 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   volatile signed __int64 *v18; // r15
   __int64 v19; // rax
   int v20; // eax
-  __int64 v21; // r15
+  UNICODE_STRING *v21; // r15
   __int64 v22; // rax
   int v23; // ebp
   signed __int64 *v24; // rsi
@@ -73,10 +73,10 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   signed __int64 v34; // rdx
   __int64 v35; // rtt
   __int64 v37; // rax
-  __int16 v38; // r9
+  unsigned __int16 v38; // r9
   unsigned __int8 *v39; // rdi
   __int16 v40; // r10
-  unsigned __int16 *v41; // r11
+  wchar_t *Buffer; // r11
   unsigned __int16 v42; // dx
   __int16 v43; // si
   signed __int64 v44; // rax
@@ -110,7 +110,7 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
   int v74; // eax
-  __int64 v75; // rbx
+  _DWORD *v75; // rbx
   __m128i *ComponentNameAtIndex; // rax
   __int64 v77; // rdx
   __int64 v78; // r8
@@ -128,7 +128,7 @@ __int64 __fastcall CmpPerformCompleteKcbCacheLookup(
   volatile signed __int64 *v90; // [rsp+40h] [rbp-88h]
   unsigned int v91; // [rsp+48h] [rbp-80h]
   __int64 v92; // [rsp+50h] [rbp-78h]
-  __int128 v93; // [rsp+60h] [rbp-68h] BYREF
+  UNICODE_STRING v93; // [rsp+60h] [rbp-68h] BYREF
   _OWORD v94[5]; // [rsp+70h] [rbp-58h] BYREF
   unsigned int v96; // [rsp+D8h] [rbp+10h]
   unsigned int v97; // [rsp+E0h] [rbp+18h]
@@ -174,13 +174,13 @@ LABEL_145:
     {
       if ( v17 >= 8 )
       {
-        v21 = *(_QWORD *)(a4 + 160) + 16 * (v17 - 8 + 6LL);
+        v21 = (UNICODE_STRING *)(*(_QWORD *)(a4 + 160) + 16 * (v17 - 8 + 6LL));
         v20 = *(_DWORD *)(*(_QWORD *)(a4 + 160) + 4LL * (v17 - 8));
       }
       else
       {
         v20 = *(_DWORD *)(a4 + 4 * v19);
-        v21 = a4 + 16 * (v17 + 2LL);
+        v21 = (UNICODE_STRING *)(a4 + 16 * (v17 + 2LL));
       }
       v16 = v20 + 37 * v16;
       v22 = *(_QWORD *)(v12 + 1648);
@@ -238,22 +238,22 @@ LABEL_136:
             v39 = (unsigned __int8 *)(v37 + 26);
             if ( (*(_DWORD *)v37 & 1) == 0 )
             {
-              *((_QWORD *)&v93 + 1) = v37 + 26;
-              LOWORD(v93) = v38;
-              WORD1(v93) = v38;
-              if ( !(unsigned int)CmpCompareUnicodeString(v21, (__int64)&v93, 2) )
+              v93.Buffer = (wchar_t *)(v37 + 26);
+              v93.Length = v38;
+              v93.MaximumLength = v38;
+              if ( !(unsigned int)CmpCompareUnicodeString(v21, &v93, 2) )
               {
                 break;
               }
               goto LABEL_16;
             }
-            v40 = *(_WORD *)v21 >> 1;
-            v41 = *(unsigned __int16 **)(v21 + 8);
+            v40 = v21->Length >> 1;
+            Buffer = v21->Buffer;
             if ( v40 )
             {
               while ( v38 )
               {
-                v42 = *v41++;
+                v42 = *Buffer++;
                 v43 = *v39++;
                 if ( v42 != v43 )
                 {
@@ -339,7 +339,7 @@ LABEL_58:
             __writecr8(1uLL);
             if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
             {
-              ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (__int64 *)v53);
+              ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (__int64 *)v53);
             }
             if ( v53 )
             {
@@ -527,7 +527,7 @@ LABEL_28:
     {
       if ( (*(_DWORD *)(v11 + 8) & 0x40000) != 0 )
       {
-        v75 = (__int64)a5;
+        v75 = a5;
         v8 = -1073740763;
         v79 = 394496;
         goto LABEL_141;
@@ -615,7 +615,7 @@ LABEL_97:
     break;
   }
   v8 = -1073741772;
-  v75 = (__int64)a5;
+  v75 = a5;
   if ( CmpLoadingSystemHivesActive
     && (struct _KTHREAD *)CmpMountThread != KeGetCurrentThread()
     && a5
@@ -631,7 +631,7 @@ LABEL_97:
     v79 = 394240;
   }
 LABEL_141:
-  CmpRecordParseFailure(v75, v79, v8);
+  CmpRecordParseFailure((__int64)v75, v79, v8);
   CmpDereferenceKeyControlBlockUnsafe((volatile signed __int64 *)v11);
   CmpUnlockKcb((ULONG_PTR)v18);
   if ( v14 )

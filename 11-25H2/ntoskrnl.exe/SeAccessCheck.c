@@ -66,7 +66,7 @@ BOOLEAN __stdcall SeAccessCheck(
   return SeAccessCheckWithHint(
            (__int64)SecurityDescriptor,
            0,
-           (__int64)SubjectSecurityContext,
+           SubjectSecurityContext,
            SubjectContextLocked,
            DesiredAccess,
            PreviouslyGrantedAccess,

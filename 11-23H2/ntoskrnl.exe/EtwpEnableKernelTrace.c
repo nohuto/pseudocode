@@ -35,7 +35,7 @@ __int64 __fastcall EtwpEnableKernelTrace(_DWORD *a1, _DWORD *a2, __int64 *a3, in
   int v20; // [rsp+30h] [rbp-49h]
   __int128 v23; // [rsp+50h] [rbp-29h] BYREF
   __int128 v24; // [rsp+60h] [rbp-19h]
-  _OWORD v25[2]; // [rsp+70h] [rbp-9h] BYREF
+  _EXT_SET_PARAMETERS_V0 v25; // [rsp+70h] [rbp-9h] BYREF
 
   v20 = a4;
   updated = 0;
@@ -48,7 +48,7 @@ __int64 __fastcall EtwpEnableKernelTrace(_DWORD *a1, _DWORD *a2, __int64 *a3, in
     v15 = 8LL;
     do
     {
-      *v14 &= ~*(_DWORD *)((char *)v14 + (char *)&EtwpBootDeferredGroupMask - (char *)a2);
+      *v14 &= ~*(_DWORD *)((char *)v14 + (char *)EtwpBootDeferredGroupMask - (char *)a2);
       ++v14;
       --v15;
     }
@@ -75,13 +75,13 @@ __int64 __fastcall EtwpEnableKernelTrace(_DWORD *a1, _DWORD *a2, __int64 *a3, in
   }
   if ( (*v8 & 0x880000) != 0 )
   {
-    *(_QWORD *)&v25[0] = 0LL;
-    *((_QWORD *)&v25[0] + 1) = -1LL;
+    *(_QWORD *)&v25.Version = 0LL;
+    v25.NoWakeTolerance = -1LL;
     KeSetTimer2(
       (__int64)&EtwpMemInfoTimer,
       -10000LL * (unsigned int)EtwpMemInfoInterval,
       10000LL * (unsigned int)EtwpMemInfoInterval,
-      (__int64)v25);
+      &v25);
     a4 = v20;
     v5 = a3;
   }
@@ -103,13 +103,13 @@ LABEL_9:
   if ( (*a2 & 0x2000000) != 0 )
   {
     v10 = v23 | 0x2000000;
-    qword_140C002E8 = (__int64)&EtwpTraceFileIo;
+    qword_140C002E8 = (__int64)EtwpTraceFileIo;
     LODWORD(v23) = v23 | 0x2000000;
   }
   if ( (*a2 & 0x4000000) != 0 )
   {
     v10 |= 0x4000000u;
-    qword_140C002E0 = (__int64)&EtwpTraceFileIo;
+    qword_140C002E0 = (__int64)EtwpTraceFileIo;
     LODWORD(v23) = v10;
   }
   if ( (*a2 & 0x200) != 0 )
@@ -121,7 +121,7 @@ LABEL_9:
   if ( (*a2 & 0x100) != 0 )
   {
     v10 |= 0x100u;
-    EtwpDiskIoNotifyRoutines = (__int64)&EtwpTraceIo;
+    EtwpDiskIoNotifyRoutines = (__int64)EtwpTraceIo;
     qword_140C00318 = (__int64)EtwpTraceRedirectedIo;
     LODWORD(v23) = v10;
   }
@@ -212,7 +212,7 @@ LABEL_34:
     CmpTraceRoutine = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD))EtwpTraceRegistry;
     v10 |= 0x20000u;
     LODWORD(v23) = v10;
-    CmpTraceTxrRoutine = (__int64)EtwpTraceRegistryTransaction;
+    CmpTraceTxrRoutine = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD))EtwpTraceRegistryTransaction;
   }
   if ( (*a2 & 0x100000) != 0 )
   {
@@ -243,7 +243,7 @@ LABEL_34:
   }
   if ( (*a2 & 0x40000) != 0 )
   {
-    updated = DbgSetDebugPrintCallback(EtwpTraceDebugPrint, 1u);
+    updated = DbgSetDebugPrintCallback((PDEBUG_PRINT_CALLBACK)EtwpTraceDebugPrint, 1u);
     if ( updated < 0 )
     {
       goto LABEL_76;
@@ -288,14 +288,14 @@ LABEL_76:
   v17 = a1;
   v18 = (char *)a2 - (char *)a1;
   v19 = 8LL;
-  memset(v25, 0, sizeof(v25));
+  memset(&v25, 0, 32);
   do
   {
-    *(_DWORD *)((char *)v17 + (char *)v25 - (char *)a1) = *v17 & ~*(_DWORD *)((char *)v17 + v18);
+    *(_DWORD *)((char *)v17 + (char *)&v25 - (char *)a1) = *v17 & ~*(_DWORD *)((char *)v17 + v18);
     ++v17;
     --v19;
   }
   while ( v19 );
-  EtwpDisableKernelTrace(v25, (__int64)&v23, a3, v20);
+  EtwpDisableKernelTrace(&v25, (__int64)&v23, a3, v20);
   return (unsigned int)updated;
 }

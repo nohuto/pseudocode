@@ -37,14 +37,14 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   unsigned int v12; // eax
   SIZE_T v13; // r14
   PVOID Pool2; // rdi
-  WCHAR *v15; // r13
+  unsigned __int16 *v15; // r13
   _QWORD *v16; // rbx
-  __int64 (__fastcall *v17)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD); // r12
+  __int64 (__fastcall *v17)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // r12
   int v18; // eax
   int v19; // r14d
   _QWORD *SessionById; // rax
   _EJOB *v22; // rdi
-  __int64 (__fastcall *v23)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD); // rdi
+  __int64 (__fastcall *v23)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // rdi
   int v24; // eax
   int v25; // eax
   int v26; // eax
@@ -52,7 +52,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   int v28; // eax
   int v29; // [rsp+60h] [rbp-81h] BYREF
   int v30; // [rsp+64h] [rbp-7Dh] BYREF
-  __int64 v31; // [rsp+68h] [rbp-79h] BYREF
+  PVOID v31; // [rsp+68h] [rbp-79h] BYREF
   __int64 v32; // [rsp+70h] [rbp-71h] BYREF
   __int64 v33; // [rsp+78h] [rbp-69h]
   char *v34; // [rsp+80h] [rbp-61h]
@@ -105,7 +105,7 @@ LABEL_5:
   v37 = &v29;
   v32 = 0LL;
   v33 = 0LL;
-  v23 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD))a1[61];
+  v23 = (__int64 (__fastcall *)(PVOID, unsigned __int16 *, __int64, int, int, __int64))a1[61];
   v38 = (char *)&v30;
   v40 = (ULONG *)&v31;
   v39 = 4LL;
@@ -115,7 +115,7 @@ LABEL_5:
   {
     if ( v23 == PiPnpRtlObjectActionCallback )
     {
-      v24 = PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8LL, 1, &v32);
+      v24 = PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8, 1, (__int64)&v32);
     }
     else
     {
@@ -141,13 +141,13 @@ LABEL_59:
       }
     }
   }
-  ObjectPropertyWorker = PnpGetObjectPropertyWorker(a1, a2, 1, v34, v35, (__int64)v36, v37, v38, v39, v40, v41);
+  ObjectPropertyWorker = PnpGetObjectPropertyWorker(a1, a2, 1, v34, v35, v36, v37, v38, v39, v40, v41);
   v11 = ObjectPropertyWorker;
   if ( v23 )
   {
     LODWORD(v32) = ObjectPropertyWorker;
     v28 = v23 == PiPnpRtlObjectActionCallback
-        ? PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8LL, 2, &v32)
+        ? PiPnpRtlObjectActionCallback(a1, a2, 1LL, 8, 2, (__int64)&v32)
         : guard_dispatch_icall_no_overrides(a1);
     if ( v28 != -1073741822 )
     {
@@ -224,10 +224,11 @@ LABEL_6:
     v16 = *(_QWORD **)&PiPnpRtlCtx;
     v34 = v42;
     v29 = 0;
-    v17 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD))(*(_QWORD *)&PiPnpRtlCtx + 488LL);
+    v17 = *(__int64 (__fastcall **)(PVOID, unsigned __int16 *, __int64, int, int, __int64))(*(_QWORD *)&PiPnpRtlCtx
+                                                                                          + 488LL);
     v37 = &v30;
     v40 = (ULONG *)&v29;
-    v31 = *(_QWORD *)&PiPnpRtlCtx;
+    v31 = *(PVOID *)&PiPnpRtlCtx;
     v32 = 0LL;
     v33 = 0LL;
     v41 = 0LL;
@@ -239,7 +240,7 @@ LABEL_6:
     {
       if ( v17 == PiPnpRtlObjectActionCallback )
       {
-        v18 = PiPnpRtlObjectActionCallback(*(_QWORD *)&PiPnpRtlCtx, v15, 1LL, 8LL, 1, &v32);
+        v18 = PiPnpRtlObjectActionCallback(*(PVOID *)&PiPnpRtlCtx, v15, 1LL, 8, 1, (__int64)&v32);
       }
       else
       {
@@ -262,13 +263,13 @@ LABEL_6:
         }
       }
     }
-    v25 = PnpGetObjectPropertyWorker(v16, v15, 1, v34, v35, (__int64)v36, v37, v38, v39, v40, v41);
+    v25 = PnpGetObjectPropertyWorker(v16, v15, 1, v34, v35, v36, v37, v38, v39, v40, v41);
     v11 = v25;
     if ( v17 )
     {
       LODWORD(v32) = v25;
       v26 = v17 == PiPnpRtlObjectActionCallback
-          ? PiPnpRtlObjectActionCallback(v31, v15, 1LL, 8LL, 2, &v32)
+          ? PiPnpRtlObjectActionCallback(v31, v15, 1LL, 8, 2, (__int64)&v32)
           : guard_dispatch_icall_no_overrides(v31);
       if ( v26 != -1073741822 )
       {

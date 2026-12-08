@@ -49,7 +49,7 @@ __int64 __fastcall GetPciAddressWorker(__int64 a1, int a2, __int64 a3, __int64 a
   {
     v10 = *(__int64 **)a4;
     *(_DWORD *)(a4 + 32) = v8 | 8;
-    v11 = ACPIGet(v10, 1380204895, -1543240702, 0LL, 0, (__int64)&GetPciAddressWorker, a4, a4 + 36, 0LL);
+    v11 = ACPIGet(v10, 1380204895, -1543240702, 0LL, 0, (__int64)GetPciAddressWorker, a4, a4 + 36, 0LL);
     CachedBBNResult = v11;
     if ( v11 == 259 )
     {
@@ -69,7 +69,7 @@ __int64 __fastcall GetPciAddressWorker(__int64 a1, int a2, __int64 a3, __int64 a
   **(_DWORD **)(a4 + 8) = 0;
   v5 = *(volatile signed __int32 **)a4;
   dword_1C006F938 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( (gdwfAMLI & 4) != 0 )
   {
     _InterlockedIncrement(v5 + 2);
@@ -90,7 +90,7 @@ __int64 __fastcall GetPciAddressWorker(__int64 a1, int a2, __int64 a3, __int64 a
       if ( (v13 & 0x20) == 0 )
       {
         *(_DWORD *)(a4 + 32) = v13 | 0x20;
-        PciAddress = GetPciAddress((_DWORD)v5, (unsigned int)&GetPciAddressWorker, a4, (int)a4 + 24, a4 + 28);
+        PciAddress = GetPciAddress((__int64)v5, (__int64)GetPciAddressWorker, a4, a4 + 24, a4 + 28);
         CachedBBNResult = PciAddress;
         if ( PciAddress == 259 )
         {
@@ -131,7 +131,7 @@ LABEL_49:
       if ( (v22 & 0x4000) == 0 )
       {
         *(_DWORD *)(a4 + 32) = v22 | 0x4000;
-        v23 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)&GetPciAddressWorker, a4, a4 + 40, 0LL);
+        v23 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)GetPciAddressWorker, a4, a4 + 40, 0LL);
         CachedBBNResult = v23;
         if ( v23 == 259 )
         {
@@ -163,7 +163,7 @@ LABEL_26:
       if ( (v19 & 0x4000) == 0 )
       {
         *(_DWORD *)(a4 + 32) = v19 | 0x4000;
-        v20 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)&GetPciAddressWorker, a4, a4 + 40, 0LL);
+        v20 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)GetPciAddressWorker, a4, a4 + 40, 0LL);
         CachedBBNResult = v20;
         if ( v20 == 259 )
         {
@@ -212,7 +212,7 @@ LABEL_43:
                         604241922,
                         0LL,
                         0,
-                        (__int64)&GetPciAddressWorker,
+                        (__int64)GetPciAddressWorker,
                         a4,
                         a4 + 44,
                         0LL);

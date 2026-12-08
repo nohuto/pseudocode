@@ -9,20 +9,20 @@
 
 void __fastcall AdjustMouseCoordinates(struct tagWND *a1, __int64 *a2)
 {
-  struct tagTHREADINFO *v4; // rbx
-  int v5; // [rsp+30h] [rbp+8h] BYREF
-  int v6; // [rsp+34h] [rbp+Ch]
+  __int64 v4; // rcx
+  struct tagTHREADINFO *v5; // rbx
+  struct tagPOINT v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = PtiCurrent();
+  v5 = PtiCurrent();
   if ( *((_QWORD *)a1 + 27)
     && (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF) == 1
-    && (W32GetCurrentThreadDpiAwarenessContext() & 0xF) == 2
-    && *((_DWORD *)v4 + 197) == *((_DWORD *)v4 + 200)
-    && *((_DWORD *)v4 + 198) == *((_DWORD *)v4 + 201) )
+    && (W32GetCurrentThreadDpiAwarenessContext(v4) & 0xF) == 2
+    && *((_DWORD *)v5 + 197) == *((_DWORD *)v5 + 200)
+    && *((_DWORD *)v5 + 198) == *((_DWORD *)v5 + 201) )
   {
-    v5 = *(__int16 *)a2;
-    v6 = *((__int16 *)a2 + 1);
-    PhysicalToLogicalInPlacePointWithParent(a1, &v5, 0LL);
-    *a2 = ((unsigned __int16)v6 << 16) | (unsigned __int16)v5;
+    v6.x = *(__int16 *)a2;
+    v6.y = *((__int16 *)a2 + 1);
+    PhysicalToLogicalInPlacePointWithParent(a1, &v6, 0LL);
+    *a2 = (LOWORD(v6.y) << 16) | LOWORD(v6.x);
   }
 }

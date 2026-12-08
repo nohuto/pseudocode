@@ -34,8 +34,8 @@ __int64 __fastcall CWindowBackgroundTreatment::GenerateBitmapRealizationForEffec
         struct CDrawingContext *a2)
 {
   int v2; // r13d
-  float v4; // xmm0_4
-  float v5; // xmm1_4
+  FLOAT v4; // xmm0_4
+  FLOAT v5; // xmm1_4
   int v7; // esi
   char v8; // bl
   __int64 v9; // rcx
@@ -77,7 +77,7 @@ __int64 __fastcall CWindowBackgroundTreatment::GenerateBitmapRealizationForEffec
   void *lpMem; // [rsp+38h] [rbp-C8h] BYREF
   _QWORD *v47; // [rsp+40h] [rbp-C0h] BYREF
   __int64 *v48; // [rsp+48h] [rbp-B8h]
-  float v49[2]; // [rsp+50h] [rbp-B0h] BYREF
+  struct D2D_SIZE_F v49; // [rsp+50h] [rbp-B0h] BYREF
   char *v50; // [rsp+58h] [rbp-A8h] BYREF
   const void *v51; // [rsp+60h] [rbp-A0h]
   __int128 v52; // [rsp+68h] [rbp-98h] BYREF
@@ -95,8 +95,8 @@ __int64 __fastcall CWindowBackgroundTreatment::GenerateBitmapRealizationForEffec
   v47 = 0LL;
   v7 = 0;
   v8 = 0;
-  v49[0] = v4;
-  v49[1] = v5;
+  v49.width = v4;
+  v49.height = v5;
   CWindowBackgroundTreatment::InvalidateBitmapRealization((__int64)this);
   v54 = 0;
   v53 = 0LL;
@@ -209,7 +209,13 @@ LABEL_26:
   v23 = (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v10 + 40LL))((char *)a2 + 24);
   DWORD2(v52) = 31;
   *(_QWORD *)&v52 = "DWM Window Background Treatment";
-  if ( (int)CDrawingContext::PushOffScreenRenderingLayer(a2, (CDeviceManager *)&v52, v49, *(_DWORD *)(v23 + 8), 4, &v47) >= 0 )
+  if ( (int)CDrawingContext::PushOffScreenRenderingLayer(
+              a2,
+              (CDeviceManager *)&v52,
+              &v49,
+              *(_DWORD *)(v23 + 8),
+              4,
+              &v47) >= 0 )
   {
     v24 = CDrawingContext::PushTransformInternal(a2, 0LL, (const struct CMILMatrix *)&CMILMatrix::Identity, 0, 1);
     v26 = v47;
@@ -221,10 +227,10 @@ LABEL_26:
     else
     {
       v27 = *((_QWORD *)this + 9) + 64LL + *(int *)(*(_QWORD *)(*((_QWORD *)this + 9) + 64LL) + 8LL);
-      v28 = (*(__int64 (__fastcall **)(__int64, struct CDrawingContext *, float *, _QWORD))(*(_QWORD *)v27 + 16LL))(
+      v28 = (*(__int64 (__fastcall **)(__int64, struct CDrawingContext *, struct D2D_SIZE_F *, _QWORD))(*(_QWORD *)v27 + 16LL))(
               v27,
               a2,
-              v49,
+              &v49,
               0LL);
       v7 = v28;
       if ( v28 < 0 )

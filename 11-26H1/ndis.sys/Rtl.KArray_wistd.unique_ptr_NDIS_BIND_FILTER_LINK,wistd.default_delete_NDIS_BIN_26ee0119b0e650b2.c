@@ -9,7 +9,7 @@
  */
 
 void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::moveElements(
-        __int64 a1,
+        Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK> >,1> *a1,
         unsigned int a2,
         unsigned int a3,
         int a4)
@@ -24,7 +24,7 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::defau
   __int64 v15; // r9
   unsigned int v16; // r15d
   __int64 v17; // rsi
-  int v18; // eax
+  unsigned int v18; // eax
   __int64 v19; // rbx
   __int64 v20; // rdi
 
@@ -40,8 +40,8 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::defau
         do
         {
           wistd::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>(
-            (_QWORD *)(v14 + *(_QWORD *)(a1 + 8)),
-            (__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * (v12 + v13)));
+            (NDIS_BIND_FILTER_LINK **)((char *)&a1->_p->__ptr_.__value_ + v14),
+            (__int64 *)&a1->_p[v12 + v13]);
           ++v12;
           v14 = v15 + 8;
         }
@@ -50,27 +50,26 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::defau
       v16 = a4 + a3;
       if ( v12 < v16 )
       {
-        v17 = 8LL * v12;
+        v17 = v12;
         do
         {
-          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'((__int64 *)(v17 + *(_QWORD *)(a1 + 8)));
+          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(&a1->_p[v17]);
           wistd::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>(
-            (_QWORD *)(v17 + *(_QWORD *)(a1 + 8)),
-            (__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * (v12 + v13)));
+            &a1->_p[v17].__ptr_.__value_,
+            (__int64 *)&a1->_p[v12 + v13]);
           ++v12;
-          v17 += 8LL;
+          ++v17;
         }
         while ( v12 < v16 );
       }
       v18 = a2 + a4;
       if ( v12 < a2 + a4 )
       {
-        v19 = 8LL * v12;
+        v19 = v12;
         v20 = v18 - v12;
         do
         {
-          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'((__int64 *)(v19 + *(_QWORD *)(a1 + 8)));
-          v19 += 8LL;
+          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(&a1->_p[v19++]);
           --v20;
         }
         while ( v20 );
@@ -80,11 +79,11 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::defau
     {
       v8 = a3 + a4;
       v9 = a3 - a2;
-      for ( i = a3 + a4 - 1; (unsigned int)i >= *(_DWORD *)(a1 + 4); i = v8 - 1 )
+      for ( i = a3 + a4 - 1; (unsigned int)i >= a1->m_numElements; i = v8 - 1 )
       {
         wistd::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>(
-          (_QWORD *)(*(_QWORD *)(a1 + 8) + 8 * i),
-          (__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * (v8 - v9 - 1)));
+          &a1->_p[i].__ptr_.__value_,
+          (__int64 *)&a1->_p[v8 - v9 - 1]);
         --v8;
       }
       if ( v8 > a3 )
@@ -92,17 +91,17 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::defau
         do
         {
           v11 = v8 - 1;
-          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'((__int64 *)(8 * v11 + *(_QWORD *)(a1 + 8)));
+          wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(&a1->_p[v11]);
           wistd::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>(
-            (_QWORD *)(8 * v11 + *(_QWORD *)(a1 + 8)),
-            (__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * (v8 - v9 - 1)));
+            &a1->_p[v11].__ptr_.__value_,
+            (__int64 *)&a1->_p[v8 - v9 - 1]);
           --v8;
         }
         while ( (unsigned int)v11 > a3 );
       }
       while ( v8 > a2 )
       {
-        wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'((__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * --v8));
+        wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(&a1->_p[--v8]);
       }
     }
   }

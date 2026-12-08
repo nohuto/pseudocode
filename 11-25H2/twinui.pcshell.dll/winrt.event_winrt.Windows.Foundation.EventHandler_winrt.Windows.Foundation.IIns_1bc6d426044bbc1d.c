@@ -15,7 +15,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Win
         RTL_SRWLOCK *a1,
         __int64 *a2)
 {
-  __int64 v4; // rbx
+  PVOID v4; // rbx
   volatile signed __int32 *Ptr; // rax
   volatile signed __int32 *v6; // rsi
   PVOID *v7; // rbp
@@ -35,7 +35,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Win
     v12 = a1->Ptr;
     _InterlockedIncrement(Ptr);
     v6 = Ptr;
-    v4 = (__int64)v12;
+    v4 = v12;
   }
   ReleaseSRWLockExclusive_0(a1 + 1);
   if ( v6 )
@@ -52,7 +52,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Win
                   &v11,
                   i);
         winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-          (__int64)a1,
+          a1,
           *token);
       }
     }

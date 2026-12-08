@@ -54,7 +54,7 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
         __int64 *a9)
 {
   volatile signed __int32 **v9; // r15
-  __int64 v11; // r12
+  __int64 *v11; // r12
   _DWORD *v14; // rcx
   __int64 v16; // rax
   _QWORD *v17; // rax
@@ -70,7 +70,7 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
   int *v27; // r8
   __int64 v28; // rcx
   __int64 v29; // rcx
-  _QWORD *v30; // r13
+  __int64 *v30; // r13
   volatile signed __int32 *v31; // rbx
   unsigned int n; // esi
   __int64 v33; // rax
@@ -167,7 +167,7 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
   PVOID *v125; // [rsp+30h] [rbp-A9h] BYREF
   int LockState; // [rsp+38h] [rbp-A1h] BYREF
   volatile signed __int32 *v127; // [rsp+40h] [rbp-99h] BYREF
-  __int64 v128; // [rsp+48h] [rbp-91h]
+  __int64 *v128; // [rsp+48h] [rbp-91h]
   int v129; // [rsp+50h] [rbp-89h]
   int v130; // [rsp+54h] [rbp-85h]
   _DWORD *v131; // [rsp+58h] [rbp-81h]
@@ -180,14 +180,14 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
   GUID v138; // [rsp+C0h] [rbp-19h] BYREF
 
   v9 = (volatile signed __int32 **)a9;
-  v11 = (__int64)a8;
+  v11 = a8;
   v127 = a6;
   v14 = a5;
   *(_QWORD *)&v137.OldIrql = 0LL;
   *a9 = 0LL;
   v16 = *a8;
   v132 = a5;
-  v128 = (__int64)a8;
+  v128 = a8;
   v134 = a9;
   v130 = 1;
   Entry = 0LL;
@@ -215,7 +215,7 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
         v18 = (_QWORD *)v17[3];
       }
       IPSecDestroyInboundPacketContext(v18);
-      IpSecSetSecurityContext(a1, 0LL);
+      IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, 0LL);
       *a8 = 0LL;
     }
     v14 = v132;
@@ -255,8 +255,8 @@ LABEL_15:
         IPSecFireLpmPacketArrivalEvent(*a9, a1, a2);
       }
     }
-    v23 = *(_DWORD **)v11;
-    if ( *(_QWORD *)v11 )
+    v23 = (_DWORD *)*v11;
+    if ( *v11 )
     {
       if ( (*v23 & 0x20000000) == 0 )
       {
@@ -271,18 +271,18 @@ LABEL_15:
         goto LABEL_44;
       }
       v24 = Entry;
-      v20 = IpSecSetSecurityContext(a1, (__int64)Entry);
+      v20 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, (__int64)Entry);
       if ( v20 )
       {
         goto LABEL_44;
       }
       v11 = v128;
-      *(_QWORD *)v128 = v24;
+      *v128 = (__int64)v24;
       v21 = 1;
     }
-    if ( !*(_QWORD *)(*(_QWORD *)v11 + 8LL) )
+    if ( !*(_QWORD *)(*v11 + 8) )
     {
-      *(_QWORD *)(*(_QWORD *)v11 + 8LL) = *a9;
+      *(_QWORD *)(*v11 + 8) = *a9;
       v129 = 0;
     }
     if ( (*(_DWORD *)(*a9 + 504) & 0x100) != 0 )
@@ -296,11 +296,11 @@ LABEL_15:
         else
         {
           *v27 = v26 | 0x4000000;
-          **(_DWORD **)v11 |= 0x8000000u;
+          *(_DWORD *)*v11 |= 0x8000000u;
         }
         v21 = *(_DWORD *)(*a9 + 368);
       }
-      *(_DWORD *)(*(_QWORD *)v11 + 484LL) = v21;
+      *(_DWORD *)(*v11 + 484) = v21;
     }
     v28 = *a9;
     v130 = 0;
@@ -351,7 +351,7 @@ LABEL_15:
       goto LABEL_44;
     }
     v20 = 0LL;
-    *(_DWORD *)(*(_QWORD *)v128 + 288LL) = a3;
+    *(_DWORD *)(*v128 + 288) = a3;
     if ( (_BYTE)word_140232C25
       || !dword_140232924
       || ((v57 = *a9, (v58 = (_QWORD *)WfpNblInfoGet(a1)) == 0LL) || v58 == MmBadPointer
@@ -362,8 +362,8 @@ LABEL_15:
           (_BYTE)v62 == 12) )
     {
 LABEL_306:
-      v30 = (_QWORD *)v128;
-      IPSecGetFilterFromIPsecIPAddr(v132, (__int64)v127, *(_QWORD *)v128 + 336LL);
+      v30 = v128;
+      IPSecGetFilterFromIPsecIPAddr(v132, (__int64)v127, *v128 + 336);
       v9 = (volatile signed __int32 **)v134;
       goto LABEL_45;
     }
@@ -948,7 +948,7 @@ LABEL_297:
     goto LABEL_297;
   }
 LABEL_44:
-  v30 = (_QWORD *)v128;
+  v30 = v128;
 LABEL_45:
   if ( *v9 && v129 )
   {

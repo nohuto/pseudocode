@@ -19,7 +19,7 @@
 unsigned __int8 *__fastcall xxxLoadSysMenu(int a1)
 {
   unsigned __int8 *result; // rax
-  __int64 v3; // rbx
+  unsigned __int8 *v3; // rbx
   struct tagTHREADINFO *v4; // rax
   __int64 v5; // rdx
   __int64 v6; // rdx
@@ -45,45 +45,45 @@ unsigned __int8 *__fastcall xxxLoadSysMenu(int a1)
   v13[1] = (char *)(unsigned __int16)a1;
   v13[0] = 0LL;
   result = xxxClientLoadMenu(0LL, v13);
-  v3 = (__int64)result;
+  v3 = result;
   if ( result )
   {
     v4 = PtiCurrent();
-    Win32HM_LockIntoThread<0>((__int64)v4, v3, BugCheckParameter3);
+    Win32HM_LockIntoThread<0>((__int64)v4, (__int64)v3, BugCheckParameter3);
     v15[0] = 40;
     v15[1] = -2147483632;
     v15[2] = 0x4000000;
-    SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, v3);
+    SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, (__int64)v3);
     xxxSetMenuInfo(v12, (__int64)v15);
     SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v12, v5);
     v19[0] = 80;
     v19[1] = 128;
     v20 = 8LL;
-    SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, v3);
+    SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, (__int64)v3);
     xxxSetMenuItemInfo(v12, 0xF060u, 0, (__int64)v19, 0LL);
     SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v12, v6);
     if ( a1 != 48 )
     {
       v20 = 11LL;
-      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, v3);
+      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, (__int64)v3);
       xxxSetMenuItemInfo(v12, 0xF020u, 0, (__int64)v19, 0LL);
       SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v12, v8);
       v20 = 10LL;
-      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, v3);
+      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, (__int64)v3);
       xxxSetMenuItemInfo(v12, 0xF030u, 0, (__int64)v19, 0LL);
       SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v12, v9);
       v20 = 9LL;
-      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, v3);
+      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v12, (__int64)v3);
       xxxSetMenuItemInfo(v12, 0xF120u, 0, (__int64)v19, 0LL);
       SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v12, v10);
     }
     if ( !Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(BugCheckParameter3, v7)
-      || (*(_BYTE *)(_HMPheFromObject(v3) + 25) & 1) != 0 )
+      || (*(_BYTE *)(_HMPheFromObject((__int64)v3) + 25) & 1) != 0 )
     {
       v3 = 0LL;
     }
     Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v11);
-    return (unsigned __int8 *)v3;
+    return v3;
   }
   return result;
 }

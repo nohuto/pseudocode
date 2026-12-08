@@ -31,13 +31,13 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
   int v12; // edi
   UNICODE_STRING *v14; // rbx
   struct _KTHREAD *CurrentThread; // rax
-  const UNICODE_STRING *v16[9]; // [rsp+50h] [rbp-48h] BYREF
+  UNICODE_STRING *v16[9]; // [rsp+50h] [rbp-48h] BYREF
 
   v16[0] = 0LL;
   v10 = 0;
   if ( wcsicmp(a2, L"*") )
   {
-    DatabaseNode = DrvDbFindDatabaseNode((__int64)a1, a2, v16);
+    DatabaseNode = DrvDbFindDatabaseNode((__int64)a1, a2, (const UNICODE_STRING **)v16);
     v12 = DatabaseNode;
     if ( DatabaseNode == -1073741772 )
     {
@@ -45,7 +45,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
       {
         return (unsigned int)v12;
       }
-      v12 = DrvDbCreateDatabaseNode(a1, a2, 0LL, 0LL, 0LL, 16, 0LL, 0LL, v16);
+      v12 = DrvDbCreateDatabaseNode((__int64)a1, a2, 0LL, 0, 0LL, 16, 0LL, 0LL, v16);
       if ( v12 < 0 )
       {
         return (unsigned int)v12;
@@ -56,7 +56,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
     {
       return (unsigned int)v12;
     }
-    v14 = (UNICODE_STRING *)v16[0];
+    v14 = v16[0];
   }
   else
   {
@@ -65,7 +65,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquireResourceExclusiveLite((PERESOURCE)v14[9].Buffer, 1u);
-  if ( (*(_DWORD *)&v14[4].Length & 1) != 0 || (v12 = DrvDbLoadDatabaseNode(a1, v14), v12 >= 0) )
+  if ( (*(_DWORD *)&v14[4].Length & 1) != 0 || (v12 = DrvDbLoadDatabaseNode((__int64)a1, (__int64)v14), v12 >= 0) )
   {
     v12 = PnpCtxRegOpenKey(*a1, *(_QWORD *)&v14[6].Length, 0LL, 0, a3, a5);
     if ( (*(_DWORD *)&v14[4].Length & 1) == 0 )

@@ -33,7 +33,7 @@ void __fastcall CCategoryEnum::~CCategoryEnum(CCategoryEnum *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
   v3 = *((_QWORD *)this + 7);
   *((_QWORD *)this + 7) = 0LL;
   if ( v3 )
@@ -46,7 +46,7 @@ void __fastcall CCategoryEnum::~CCategoryEnum(CCategoryEnum *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 17);
+  SafeRelease<IViewSettings>((IUnknown *)this + 17);
   ILFree(*((LPITEMIDLIST *)this + 16));
   CByteHashTable::_RemoveCallback((CCategoryEnum *)((char *)this + 176), v5, 0LL, 0LL);
   v6 = (struct _DPA *)*((_QWORD *)this + 20);
@@ -58,5 +58,5 @@ void __fastcall CCategoryEnum::~CCategoryEnum(CCategoryEnum *this)
   CDSA_Base<CNotifySubclassWndProc::NOTIFYREGISTERDATA>::Destroy((struct _DSA **)this + 27);
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)this + 20);
   *((_QWORD *)this + 4) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
 }

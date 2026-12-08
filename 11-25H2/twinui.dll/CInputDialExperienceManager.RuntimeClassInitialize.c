@@ -69,7 +69,7 @@ __int64 __fastcall CInputDialExperienceManager::RuntimeClassInitialize(
     294,
     "RuntimeClassInitialize");
   v4 = (char *)this + 376;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 47, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 47, a2);
   string = 0LL;
   v5 = WindowsCreateStringReference(L"Windows.Internal.ShellExperience.InputDial", 0x2Au, &hstringHeader, &string);
   if ( v5 < 0 )

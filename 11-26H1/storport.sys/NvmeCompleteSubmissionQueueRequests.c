@@ -298,7 +298,7 @@ LABEL_139:
                 v4 = v102;
                 v41 = v104;
               }
-              FreeNVMeSGLBufferContext(v4, v43, 0);
+              FreeNVMeSGLBufferContext(v4, (_IRP *)v43, 0);
               v12 = v106;
             }
             v40 = v100;
@@ -317,7 +317,7 @@ LABEL_139:
           }
           v50 = v103;
           *(_QWORD *)(v31 + 56) = v49;
-          FreeNVMeChainedIoSplitContext(v4, v50, v38, v31);
+          FreeNVMeChainedIoSplitContext(v4, v50, v38, (_IRP *)v31);
           v27 = 0;
 LABEL_60:
           if ( v96 )
@@ -645,7 +645,7 @@ LABEL_59:
             v57 = *(unsigned int *)(v51 + 116);
           }
           *(_QWORD *)(v31 + 56) = v57;
-          FreeNVMeSGLBufferContext(v4, v51, 1);
+          FreeNVMeSGLBufferContext(v4, (_IRP *)v51, 1);
           goto LABEL_59;
         }
       }

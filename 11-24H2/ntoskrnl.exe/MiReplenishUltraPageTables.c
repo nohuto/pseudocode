@@ -72,7 +72,7 @@ void __fastcall MiReplenishUltraPageTables(unsigned int a1, char a2)
       v9 = (_QWORD *)(48 * UltraPage - 0x220000000000LL);
       if ( (unsigned int)MI_NODE_FROM_PFN((__int64)v9) != (_DWORD)v2 )
       {
-        MiReleaseFreshPage(v9);
+        MiReleaseFreshPage((__int64)v9);
         break;
       }
       if ( v7 == 17 )

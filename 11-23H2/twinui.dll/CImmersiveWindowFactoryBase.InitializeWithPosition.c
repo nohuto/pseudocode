@@ -31,8 +31,8 @@ __int64 __fastcall CImmersiveWindowFactoryBase::InitializeWithPosition(
   result = _AllocStringWorker<CTCoAllocPolicy>((__int64)this, (__int64)a2, a3, v8, v10, this + 8);
   if ( (int)result >= 0 )
   {
-    return (*((__int64 (__fastcall **)(char *, struct IImmersiveMonitor *, const struct tagRECT *))*(this - 9) + 9))(
-             (char *)this - 72,
+    return (*((__int64 (__fastcall **)(char **, struct IImmersiveMonitor *, const struct tagRECT *))*(this - 9) + 9))(
+             this - 9,
              a2,
              a4);
   }

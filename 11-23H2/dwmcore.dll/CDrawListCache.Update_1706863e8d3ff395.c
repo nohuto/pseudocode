@@ -39,10 +39,10 @@ void __fastcall CDrawListCache::Update(
   __int64 v19; // r8
   __int64 v20; // rcx
   __int64 v21; // rax
-  __int64 v22; // r12
+  signed __int64 v22; // r12
   unsigned __int64 v23; // rax
-  __int64 *v24; // rcx
-  struct CDrawListEntry **v25; // r9
+  ULONGLONG v24; // rcx
+  ULONGLONG v25; // r9
   __int64 v26; // rax
   char *v27; // r13
   unsigned __int64 v28; // rax
@@ -58,7 +58,7 @@ void __fastcall CDrawListCache::Update(
   unsigned __int64 v38; // rdi
   _DWORD *v39; // rdi
   int v40; // eax
-  __int128 v41; // xmm0
+  _EVENT_DATA_DESCRIPTOR v41; // xmm0
   bool v42; // zf
   unsigned __int64 v43; // rax
   int v44; // eax
@@ -80,18 +80,18 @@ void __fastcall CDrawListCache::Update(
   __int64 v60; // [rsp+28h] [rbp-81h]
   __int64 v61; // [rsp+30h] [rbp-79h]
   __int128 v62; // [rsp+40h] [rbp-69h] BYREF
-  __int64 v63; // [rsp+50h] [rbp-59h]
-  CDrawListCache *v64; // [rsp+60h] [rbp-49h]
+  signed __int64 v63; // [rsp+50h] [rbp-59h]
+  struct CDrawListEntry **v64; // [rsp+60h] [rbp-49h]
   unsigned __int64 v65; // [rsp+70h] [rbp-39h]
   __int128 v66; // [rsp+80h] [rbp-29h] BYREF
   __int64 v67; // [rsp+90h] [rbp-19h]
-  __int128 v68; // [rsp+A0h] [rbp-9h] BYREF
-  __int128 v69; // [rsp+B0h] [rbp+7h] BYREF
+  unsigned __int128 v68; // [rsp+A0h] [rbp-9h] BYREF
+  unsigned __int128 v69; // [rsp+B0h] [rbp+7h] BYREF
   void *retaddr; // [rsp+F8h] [rbp+4Fh]
 
   v6 = this;
   LODWORD(v61) = a4;
-  v64 = (CDrawListCache *)a3;
+  v64 = a3;
   *(_QWORD *)&v69 = a2;
   v7 = a4;
   if ( !a3 && a4 )
@@ -254,7 +254,7 @@ LABEL_14:
     *(_QWORD *)&v68 = v20 & 0xFFFFFFFFFFFFFFFCuLL;
     v22 = (__int64)(v59 + 8 * v18 - (v20 & 0xFFFFFFFFFFFFFFFCuLL)) >> 3;
     v23 = detail::pointer_buffer_impl<CDrawListEntry *>::first(v9);
-    v24 = (__int64 *)v68;
+    v24 = v68;
     a2 = v22;
     v19 = *(_QWORD *)(v23 - 16);
   }
@@ -269,7 +269,7 @@ LABEL_14:
   {
     v22 = (v59 + 8 * v18 - (__int64)v9) >> 3;
     a2 = v22;
-    v24 = v9;
+    v24 = (ULONGLONG)v9;
     if ( (_DWORD)v21 )
     {
       if ( (unsigned int)(v21 - 2) > 1 )
@@ -279,7 +279,7 @@ LABEL_14:
       v19 = 0LL;
     }
   }
-  v25 = (struct CDrawListEntry **)&v24[v19];
+  v25 = v24 + 8 * v19;
   v26 = *v9 & 3;
   if ( (_DWORD)v26 == 1 )
   {
@@ -313,10 +313,10 @@ LABEL_18:
   {
     v28 = v11;
   }
-  v29 = &v25[-v28];
-  if ( v25 != v29 )
+  v29 = (struct CDrawListEntry **)(v25 - 8 * v28);
+  if ( (struct CDrawListEntry **)v25 != v29 )
   {
-    v55 = v25 - 1;
+    v55 = (struct CDrawListEntry **)(v25 - 8);
     v56 = v11;
     if ( a3 )
     {
@@ -388,7 +388,7 @@ LABEL_115:
     }
   }
   v32 = (unsigned __int64)v64;
-  this = v64;
+  this = (CDrawListCache *)v64;
   v33 = v27 - (char *)v64;
   while ( this != v8 )
   {
@@ -454,7 +454,9 @@ LABEL_41:
       if ( (v39[12] & 0x1000) == 0 )
       {
         v68 = *(_OWORD *)(*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)v39 + 48LL))(v39);
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)&v69, (float *)&v68);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+          (_EVENT_DATA_DESCRIPTOR *)&v69,
+          (_EVENT_DATA_DESCRIPTOR *)&v68);
       }
       if ( *((_BYTE *)v6 + 101) && (*(unsigned int (__fastcall **)(_DWORD *))(*(_QWORD *)v39 + 32LL))(v39) == 2 )
       {
@@ -463,7 +465,7 @@ LABEL_41:
       v36 = (unsigned int)(v36 + 1);
       if ( (unsigned int)v36 >= (unsigned int)v61 )
       {
-        v41 = v69;
+        v41 = (_EVENT_DATA_DESCRIPTOR)v69;
         v68 = v69;
         goto LABEL_47;
       }
@@ -481,7 +483,7 @@ LABEL_75:
   *((_DWORD *)v6 + 23) = 16;
 LABEL_47:
   v42 = *((_BYTE *)v6 + 102) == 0;
-  *((_OWORD *)v6 + 4) = v41;
+  *((_EVENT_DATA_DESCRIPTOR *)v6 + 4) = v41;
   if ( v42 )
   {
     ++dword_1803E5AF4;

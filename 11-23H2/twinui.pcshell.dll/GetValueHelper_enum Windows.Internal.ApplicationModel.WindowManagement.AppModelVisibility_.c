@@ -25,7 +25,7 @@ __int64 __fastcall GetValueHelper<enum Windows::Internal::ApplicationModel::Wind
 
   v1 = wil::com_ptr_t<IInspectable,wil::err_exception_policy>::com_ptr_t<IInspectable,wil::err_exception_policy>(
          &v9,
-         a1);
+         (struct IInspectable *)a1);
   wil::com_ptr_t<IInspectable,wil::err_exception_policy>::query<Windows::Foundation::IReference<enum Windows::Internal::ApplicationModel::WindowManagement::AppModelVisibility>>(
     (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))v1,
     &v8);

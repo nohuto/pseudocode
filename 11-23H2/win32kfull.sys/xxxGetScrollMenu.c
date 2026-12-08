@@ -19,7 +19,7 @@ struct tagMENU *__fastcall xxxGetScrollMenu(struct tagWND *a1, int a2)
   __int64 *v5; // rbx
   unsigned __int8 *Menu; // rax
   __int64 v7; // rcx
-  __int64 SubMenu; // rbx
+  struct tagMENU *SubMenu; // rbx
   UNICODE_STRING v10; // [rsp+20h] [rbp-30h] BYREF
   __int64 *v11[2]; // [rsp+30h] [rbp-20h] BYREF
   __int64 v12; // [rsp+40h] [rbp-10h]
@@ -53,8 +53,8 @@ struct tagMENU *__fastcall xxxGetScrollMenu(struct tagWND *a1, int a2)
     {
       v7 = *v11[0];
     }
-    SubMenu = GetSubMenu(v7);
+    SubMenu = (struct tagMENU *)GetSubMenu(v7);
   }
   SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>((__int64 *)v11);
-  return (struct tagMENU *)SubMenu;
+  return SubMenu;
 }

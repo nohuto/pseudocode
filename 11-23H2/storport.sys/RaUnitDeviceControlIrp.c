@@ -324,7 +324,7 @@ LABEL_7:
           if ( !RaIsDeviceDFxPoweredDown(*((_QWORD *)CallbackContext + 1))
             || (Irp->Tail.Overlay.CurrentStackLocation->Control & 1) != 0 )
           {
-            LockingObjectMetadata = RaUnitStorageSetPropertyIoctl((__int64)CallbackContext, (__int64)Irp);
+            LockingObjectMetadata = RaUnitStorageSetPropertyIoctl((__int64)CallbackContext, Irp);
             goto LABEL_23;
           }
           goto LABEL_235;
@@ -374,7 +374,7 @@ LABEL_7:
       switch ( LowPart )
       {
         case 0x2D5000u:
-          LockingObjectMetadata = RaidAdapterStorageResetBusIoctl(*((_QWORD *)CallbackContext + 3), (__int64)Irp);
+          LockingObjectMetadata = RaidAdapterStorageResetBusIoctl(*((_QWORD *)CallbackContext + 3), Irp);
           goto LABEL_23;
         case 0x2D5014u:
           LockingObjectMetadata = RaUnitStorageBreakReservationIoctl((__int64)CallbackContext, Irp);
@@ -478,7 +478,7 @@ LABEL_100:
             goto LABEL_23;
           }
 LABEL_235:
-          inserted = RaInsertDFxQueue(*((_QWORD **)CallbackContext + 1), (__int64)Irp);
+          inserted = RaInsertDFxQueue(*((_QWORD **)CallbackContext + 1), Irp);
           if ( !inserted )
           {
             inserted = 259;
@@ -554,7 +554,7 @@ LABEL_175:
           if ( !RaIsDeviceDFxPoweredDown(*((_QWORD *)CallbackContext + 1))
             || (Irp->Tail.Overlay.CurrentStackLocation->Control & 1) != 0 )
           {
-            LockingObjectMetadata = RaUnitStorageInternalQueryPropertyIoctl((__int64)CallbackContext, (__int64)Irp, v28);
+            LockingObjectMetadata = RaUnitStorageInternalQueryPropertyIoctl((__int64)CallbackContext, Irp, v28);
             goto LABEL_23;
           }
           goto LABEL_235;
@@ -619,7 +619,7 @@ LABEL_95:
   {
     goto LABEL_235;
   }
-  LockingObjectMetadata = RaUnitStorageQueryPropertyIoctl((__int64)CallbackContext, (__int64)Irp);
+  LockingObjectMetadata = RaUnitStorageQueryPropertyIoctl((__int64)CallbackContext, Irp);
 LABEL_23:
   inserted = LockingObjectMetadata;
 LABEL_24:

@@ -36,19 +36,18 @@ __int64 __fastcall BtlPreAcquireSharedAccess__CCD_BTL_CLONE_GROUP_RESOLVER::_Res
   int v15; // r15d
   unsigned int v16; // r14d
   int v17; // eax
-  struct DMMVIDPN *v18; // [rsp+30h] [rbp-A9h] BYREF
-  __int64 v19; // [rsp+38h] [rbp-A1h] BYREF
-  _BYTE v20[8]; // [rsp+40h] [rbp-99h] BYREF
-  struct DXGADAPTER *v21; // [rsp+48h] [rbp-91h]
-  char v22; // [rsp+50h] [rbp-89h]
-  _BYTE v23[144]; // [rsp+60h] [rbp-79h] BYREF
+  _LIST_ENTRY v18; // [rsp+30h] [rbp-A9h] BYREF
+  _BYTE v19[8]; // [rsp+40h] [rbp-99h] BYREF
+  struct DXGADAPTER *v20; // [rsp+48h] [rbp-91h]
+  char v21; // [rsp+50h] [rbp-89h]
+  _BYTE v22[144]; // [rsp+60h] [rbp-79h] BYREF
 
-  v21 = a1;
-  v22 = 0;
-  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v20);
-  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v20);
-  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v23, a1, 0LL);
-  v4 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v23, 0LL);
+  v20 = a1;
+  v21 = 0;
+  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
+  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
+  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v22, a1, 0LL);
+  v4 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v22, 0LL);
   v6 = v4;
   if ( v4 < 0 )
   {
@@ -76,8 +75,8 @@ LABEL_4:
     goto LABEL_24;
   }
   v10 = *(VIDPN_MGR **)(v9 + 104);
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v19, (__int64)v10);
-  v18 = 0LL;
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v18.Blink, (__int64)v10);
+  v18.Flink = 0LL;
   ClientVidPnFromLastClientCommitedVidPn = VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v10, (__int64 *)&v18);
   v6 = ClientVidPnFromLastClientCommitedVidPn;
   if ( ClientVidPnFromLastClientCommitedVidPn >= 0 )
@@ -87,8 +86,8 @@ LABEL_4:
     if ( !*(_WORD *)(*(_QWORD *)this + 32LL) )
     {
 LABEL_20:
-      auto_rc<DMMVIDPN>::reset((__int64 *)&v18, 0LL);
-      DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v19 + 40));
+      auto_rc<DMMVIDPN>::reset(&v18, 0LL);
+      DXGFASTMUTEX::Release((DXGFASTMUTEX *)&v18.Blink[2].Blink);
 LABEL_21:
       v6 = -2147483622;
       goto LABEL_5;
@@ -97,7 +96,11 @@ LABEL_21:
     {
       if ( !_bittest64((const signed __int64 *)(296LL * v13 + *((_QWORD *)this + 1) + 56), 0x2Du) )
       {
-        v14 = CCD_BTL_CLONE_GROUP_RESOLVER::_ResolveCloneGroupOnAdapter((CCD_SET_STRING_ID **)this, a1, v13, v18);
+        v14 = CCD_BTL_CLONE_GROUP_RESOLVER::_ResolveCloneGroupOnAdapter(
+                (CCD_SET_STRING_ID **)this,
+                a1,
+                v13,
+                (struct DMMVIDPN *)v18.Flink);
         v6 = v14;
         if ( v14 == -1073741275 )
         {
@@ -116,8 +119,8 @@ LABEL_21:
     {
       goto LABEL_20;
     }
-    auto_rc<DMMVIDPN>::reset((__int64 *)&v18, 0LL);
-    DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v19 + 40));
+    auto_rc<DMMVIDPN>::reset(&v18, 0LL);
+    DXGFASTMUTEX::Release((DXGFASTMUTEX *)&v18.Blink[2].Blink);
 LABEL_24:
     v15 = 0;
     v16 = 0;
@@ -158,13 +161,13 @@ LABEL_24:
     *((int *)a1 + 102),
     *((unsigned int *)a1 + 101));
 LABEL_36:
-  auto_rc<DMMVIDPN>::reset((__int64 *)&v18, 0LL);
-  EXCLUSIVEACCESS<VIDPN_MGR>::~EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v19);
+  auto_rc<DMMVIDPN>::reset(&v18, 0LL);
+  EXCLUSIVEACCESS<VIDPN_MGR>::~EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v18.Blink);
 LABEL_5:
-  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v23);
-  if ( v22 )
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v22);
+  if ( v21 )
   {
-    DXGADAPTERSTOPRESETLOCKSHARED::Release((DXGADAPTERSTOPRESETLOCKSHARED *)v20);
+    DXGADAPTERSTOPRESETLOCKSHARED::Release((DXGADAPTERSTOPRESETLOCKSHARED *)v19);
   }
   return v6;
 }

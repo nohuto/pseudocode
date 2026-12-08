@@ -24,7 +24,7 @@ void __fastcall Win32ProcessInfo::UpdateView(__int64 *a1, unsigned __int64 a2, i
   v11 = a3;
   v10 = a2;
   std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
-    a1,
+    (RTL_SRWLOCK *)a1,
     (__int64)v8,
     &v10);
   if ( *(_BYTE *)(v9 + 25) || v5 < *(_QWORD *)(v9 + 32) || v9 == *a1 )

@@ -38,13 +38,13 @@ void __fastcall BluetoothBroadcastProvider::OnEndpointStateChanged(
   volatile int *v20; // [rsp+80h] [rbp-28h]
   __int64 *v21; // [rsp+90h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
-  _WORD *v23; // [rsp+B8h] [rbp+10h] BYREF
+  const unsigned __int16 *v23; // [rsp+B8h] [rbp+10h] BYREF
   volatile int *v24; // [rsp+C8h] [rbp+20h] BYREF
 
   v23 = a2;
   try
   {
-    std::make_shared<std::wstring,unsigned short const * &>(&v15, &v23);
+    std::make_shared<std::wstring,unsigned short const * &>(&v15, (_WORD **)&v23);
     wil::com_ptr_t<BluetoothBroadcastProvider,wil::err_returncode_policy>::com_ptr_t<BluetoothBroadcastProvider,wil::err_returncode_policy>(
       &v24,
       (volatile int *)this);

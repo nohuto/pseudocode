@@ -253,7 +253,7 @@ __int64 __fastcall PpmIdleExecuteTransition(
     }
     else
     {
-      KiSetClockTimer(BugCheckParameter4, a7, v22 + a7, 0, 5, v15, *(_BYTE *)(v14 + 716) == v15);
+      KiSetClockTimer((struct _KPRCB *)BugCheckParameter4, a7, v22 + a7, 0, 5, v15, *(_BYTE *)(v14 + 716) == v15);
       v17 = v98;
       v15 = 0;
       v16 = v113;
@@ -677,7 +677,7 @@ LABEL_200:
   guard_dispatch_icall_no_overrides(v93);
 LABEL_140:
   KeAccumulateTicks(
-    BugCheckParameter4,
+    (struct _KPRCB *)BugCheckParameter4,
     *(_DWORD *)(BugCheckParameter4 + 14656),
     SharedUserData.TickCount.LowPart,
     0,
@@ -727,7 +727,7 @@ LABEL_59:
       }
       else
       {
-        KiCancelClockTimer(BugCheckParameter4, 5, 0);
+        KiCancelClockTimer((struct _KPRCB *)BugCheckParameter4, 5, 0);
       }
     }
     else
@@ -799,13 +799,13 @@ LABEL_59:
   {
     if ( v99 < 0 )
     {
-      return PpmCancelExitLatencyTrace(BugCheckParameter4);
+      return PpmCancelExitLatencyTrace((struct _KPRCB *)BugCheckParameter4);
     }
     v78 = *(_QWORD *)(BugCheckParameter4 + 35008);
     result = PpmTraceExitLatency(v61, v57, v49, v62, v112, v107);
     if ( (int)result < 0 )
     {
-      return PpmCancelExitLatencyTrace(BugCheckParameter4);
+      return PpmCancelExitLatencyTrace((struct _KPRCB *)BugCheckParameter4);
     }
     else
     {

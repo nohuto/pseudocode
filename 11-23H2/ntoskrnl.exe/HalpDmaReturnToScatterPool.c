@@ -35,7 +35,7 @@ void __fastcall HalpDmaReturnToScatterPool(__int64 a1, __int64 a2, char a3)
   }
   if ( CurrentIrql != 15 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&v13);
+    KxReleaseQueuedSpinLock(&v13);
     OldIrql = v13.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

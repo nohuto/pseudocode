@@ -18,7 +18,7 @@
 __int64 *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
 {
   unsigned __int64 *v2; // rbx
-  ULONG_PTR v3; // rsi
+  __int64 v3; // rsi
   __int64 *v4; // rax
   ULONG_PTR v5; // rdi
   struct _KTHREAD *CurrentThread; // rax
@@ -36,7 +36,7 @@ __int64 *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
   v2 = (unsigned __int64 *)(a1 + 24);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 24), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 24));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 24));
   }
   KeAbPostRelease(a1 + 24);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

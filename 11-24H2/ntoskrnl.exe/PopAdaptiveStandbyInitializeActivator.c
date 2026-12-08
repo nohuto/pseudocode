@@ -41,7 +41,7 @@ void PopAdaptiveStandbyInitializeActivator()
       &v5);
   }
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopAdaptiveStandbyLock);
-  if ( PopAdaptiveStandbyContext )
+  if ( PopAdaptiveStandbyContext[0] )
   {
     v5.Ptr = 1LL;
     *(_QWORD *)&v5.Size = PopAdaptiveStandbyActivatorCallback;
@@ -56,7 +56,7 @@ void PopAdaptiveStandbyInitializeActivator()
   {
     v1 = -1073741637;
   }
-  PopReleaseRwLock(&PopAdaptiveStandbyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
     v7 = &v2;

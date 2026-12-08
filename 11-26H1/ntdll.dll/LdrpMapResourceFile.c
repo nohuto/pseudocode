@@ -15,16 +15,16 @@
  *     ZwMapViewOfSection
  */
 
-__int64 __fastcall LdrpMapResourceFile(__int64 a1, __int128 *a2, char a3, HANDLE *a4, PVOID *a5, ULONG_PTR *a6)
+__int64 __fastcall LdrpMapResourceFile(__int64 a1, _UNICODE_STRING *a2, char a3, HANDLE *a4, PVOID *a5, ULONG_PTR *a6)
 {
   PVOID *v9; // rsi
   ULONG PageProtection; // edi
-  _IMAGE_NT_HEADERS64 *v11; // rcx
+  wchar_t *Buffer; // rcx
   size_t v12; // rax
   int v13; // ebx
   PVOID v14; // r14
   HANDLE ContainingDirectory; // rax
-  __int128 v17; // xmm0
+  _UNICODE_STRING v17; // xmm0
   ULONG_PTR *v18; // rcx
   PIMAGE_NT_HEADERS OutHeaders[2]; // [rsp+50h] [rbp-69h] BYREF
   HANDLE SectionHandle; // [rsp+60h] [rbp-59h] BYREF
@@ -69,16 +69,16 @@ LABEL_24:
           v17 = *a2;
           v14 = 0LL;
           ObjectAttributes.Length = 48;
-          *(_OWORD *)BaseAddress = v17;
+          *(_UNICODE_STRING *)BaseAddress = v17;
         }
         else
         {
-          v11 = (_IMAGE_NT_HEADERS64 *)*((_QWORD *)a2 + 1);
+          Buffer = a2->Buffer;
           OutHeaders[0] = 0LL;
-          OutHeaders[1] = v11;
-          if ( v11 )
+          OutHeaders[1] = (PIMAGE_NT_HEADERS)Buffer;
+          if ( Buffer )
           {
-            v12 = wcslen((const wchar_t *)v11);
+            v12 = wcslen(Buffer);
             if ( v12 > 0x7FFE )
             {
               v13 = -1073741562;
@@ -94,7 +94,7 @@ LABEL_24:
                   (unsigned __int16 *)BaseAddress,
                   0LL,
                   0LL,
-                  (__int64)&RelativeName);
+                  &RelativeName);
           if ( v13 < 0 )
           {
 LABEL_25:

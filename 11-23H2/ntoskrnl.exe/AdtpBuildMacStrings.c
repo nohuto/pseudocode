@@ -8,16 +8,16 @@
  *     RtlEthernetAddressToStringW
  */
 
-__int64 __fastcall AdtpBuildMacStrings(__int64 a1, __int64 a2, _BYTE *a3)
+__int64 __fastcall AdtpBuildMacStrings(const struct in_addr *a1, UNICODE_STRING *a2, _BYTE *a3)
 {
-  PVOID *v6; // rcx
+  wchar_t **p_Buffer; // rcx
   unsigned int v7; // ebx
-  PVOID Pool2; // rax
-  PWSTR *v9; // rsi
+  wchar_t *Pool2; // rax
+  wchar_t **v9; // rsi
 
-  if ( *(_WORD *)a1 != 33 )
+  if ( a1->S_un.S_un_w.s_w1 != 33 )
   {
-    v6 = (PVOID *)(a2 + 8);
+    p_Buffer = &a2->Buffer;
     v7 = -1073741503;
     if ( !a3 )
     {
@@ -29,24 +29,25 @@ __int64 __fastcall AdtpBuildMacStrings(__int64 a1, __int64 a2, _BYTE *a3)
   {
     return 0;
   }
-  *(_WORD *)(a2 + 2) = 36;
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x24uLL, 'kAeS');
-  v9 = (PWSTR *)(a2 + 8);
-  *(_QWORD *)(a2 + 8) = Pool2;
+  a2->MaximumLength = 36;
+  Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x24uLL, 'kAeS');
+  v9 = &a2->Buffer;
+  a2->Buffer = Pool2;
   if ( Pool2 )
   {
     *a3 = 1;
-    *(_WORD *)a2 = 2
-                 * ((__int64)((unsigned int)RtlEthernetAddressToStringW((const DL_EUI48 *)(a1 + 2), *v9) - *(_DWORD *)v9) >> 1);
+    a2->Length = 2
+               * ((__int64)((unsigned int)RtlEthernetAddressToStringW((const DL_EUI48 *)&a1->S_un.S_un_w.s_w2, *v9)
+                          - *(_DWORD *)v9) >> 1);
     return 0;
   }
   v7 = -1073741801;
-  v6 = (PVOID *)v9;
+  p_Buffer = v9;
 LABEL_8:
   if ( *a3 )
   {
     *a3 = 0;
-    ExFreePoolWithTag(*v6, 0);
+    ExFreePoolWithTag(*p_Buffer, 0);
   }
   return v7;
 }

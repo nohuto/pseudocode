@@ -72,7 +72,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   __int64 v35; // rcx
   __int64 v36; // r8
   __int64 v37; // r9
-  const wchar_t *v38; // rax
+  char *v38; // rax
   ResourceGroupInstance *v39; // r13
   int v40; // eax
   const wchar_t *v41; // r9
@@ -83,16 +83,16 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   __int64 v46; // rcx
   __int64 v47; // r8
   __int64 v48; // r9
-  const wchar_t *v49; // rax
+  char *v49; // rax
   __int64 v50; // rdx
   const wchar_t *v51; // r9
-  CAudioSessionManager *v52; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v52; // rcx
   const wchar_t *v53; // rax
   _DWORD *v54; // rcx
   __int64 v55; // rcx
   __int64 v56; // r8
   __int64 v57; // r9
-  const wchar_t *v58; // rax
+  char *v58; // rax
   int v59; // eax
   CConstraintModelResourceManager *v60; // rcx
   __int64 v61; // r8
@@ -116,7 +116,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   __int64 v80; // [rsp+40h] [rbp-C0h]
   __int64 v81; // [rsp+48h] [rbp-B8h]
   __int64 v82; // [rsp+60h] [rbp-A0h] BYREF
-  _RTL_CRITICAL_SECTION *v83; // [rsp+68h] [rbp-98h]
+  wchar_t *v83; // [rsp+68h] [rbp-98h]
   unsigned int v84; // [rsp+70h] [rbp-90h] BYREF
   int v85; // [rsp+74h] [rbp-8Ch] BYREF
   __int64 v86; // [rsp+78h] [rbp-88h] BYREF
@@ -141,7 +141,7 @@ __int64 __fastcall CConstraintModelResourceManager::AssignResourceGroup(
   wchar_t v105[472]; // [rsp+AA0h] [rbp+9A0h] BYREF
 
   v10 = a4;
-  v83 = (_RTL_CRITICAL_SECTION *)a4;
+  v83 = a4;
   v98 = a2;
   v96 = (CConstraintModelResourceManager *)this;
   v91 = a10;
@@ -210,7 +210,7 @@ LABEL_9:
     {
       goto LABEL_38;
     }
-    v26 = v83;
+    v26 = (_RTL_CRITICAL_SECTION *)v83;
     while ( 1 )
     {
       ResourceGroupOrderByPriority = 0;
@@ -242,9 +242,9 @@ LABEL_9:
             ResourceGroupOrderByPriority = v40;
             if ( v40 < 0 )
             {
-              if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+                && WPP_GLOBAL_Control->Level >= 3u )
               {
                 v41 = (const wchar_t *)a3;
                 if ( !a3 )
@@ -256,11 +256,11 @@ LABEL_9:
                 LODWORD(v79) = v82;
                 LODWORD(v77) = a5;
                 WPP_SF_SSdSddd(
-                  *((_QWORD *)WPP_GLOBAL_Control + 2),
+                  WPP_GLOBAL_Control->Logger,
                   (unsigned int)v82,
                   (__int64)v28,
                   v41,
-                  (const wchar_t *)v83,
+                  v83,
                   v77,
                   &lpCriticalSection->LockCount,
                   v79,
@@ -311,10 +311,10 @@ LABEL_9:
         LODWORD(v86) = v25;
         LODWORD(v82) = a5;
         v94 = (__int64)v26;
-        v38 = (const wchar_t *)a3;
+        v38 = a3;
         if ( !a3 )
         {
-          v38 = L"n/a";
+          v38 = (char *)L"n/a";
         }
         v95 = (__int64)v38;
         lpCriticalSection = (LPCRITICAL_SECTION)(v31 + 8);
@@ -354,10 +354,10 @@ LABEL_9:
         v84 = a5;
         v10 = (unsigned __int16 *)v26;
         lpCriticalSection = v26;
-        v49 = (const wchar_t *)a3;
+        v49 = a3;
         if ( !a3 )
         {
-          v49 = L"n/a";
+          v49 = (char *)L"n/a";
         }
         v95 = (__int64)v49;
         v94 = (__int64)(v31 + 8);
@@ -390,9 +390,9 @@ LABEL_86:
                                        &v87);
       if ( ResourceGroupOrderByPriority < 0 )
       {
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+          && WPP_GLOBAL_Control->Level >= 3u )
         {
           v51 = (const wchar_t *)a3;
           if ( !a3 )
@@ -402,34 +402,25 @@ LABEL_86:
           LODWORD(v80) = ResourceGroupOrderByPriority;
           LODWORD(v79) = v25;
           LODWORD(v76) = a5;
-          WPP_SF_SSdSdd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            v50,
-            v33,
-            v51,
-            (const wchar_t *)v83,
-            v76,
-            v31 + 8,
-            v79,
-            v80);
-          v10 = (unsigned __int16 *)v83;
+          WPP_SF_SSdSdd(WPP_GLOBAL_Control->Logger, v50, v33, v51, v83, v76, v31 + 8, v79, v80);
+          v10 = v83;
           goto LABEL_39;
         }
 LABEL_38:
-        v10 = (unsigned __int16 *)v83;
+        v10 = v83;
         goto LABEL_39;
       }
     }
     v52 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0 )
     {
-      v10 = (unsigned __int16 *)v83;
+      v10 = v83;
     }
     else
     {
-      v10 = (unsigned __int16 *)v83;
-      if ( *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      v10 = v83;
+      if ( WPP_GLOBAL_Control->Level >= 4u )
       {
         v53 = (const wchar_t *)a3;
         if ( !a3 )
@@ -438,15 +429,7 @@ LABEL_38:
         }
         LODWORD(v79) = v25;
         LODWORD(v78) = a5;
-        WPP_SF_SSSdd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          a5,
-          v33,
-          (const wchar_t *)v31 + 4,
-          v53,
-          (const wchar_t *)v83,
-          v78,
-          v79);
+        WPP_SF_SSSdd(WPP_GLOBAL_Control->Logger, a5, v33, (const wchar_t *)v31 + 4, v53, v83, v78, v79);
       }
     }
     v54 = (_DWORD *)wil::details::static_lazy<AudioSrvTelemetryProvider>::get(
@@ -459,10 +442,10 @@ LABEL_38:
       v85 = v25;
       v84 = a5;
       lpCriticalSection = (LPCRITICAL_SECTION)v10;
-      v58 = (const wchar_t *)a3;
+      v58 = a3;
       if ( !a3 )
       {
-        v58 = L"n/a";
+        v58 = (char *)L"n/a";
       }
       v95 = (__int64)v58;
       v94 = (__int64)(v31 + 8);
@@ -483,9 +466,9 @@ LABEL_38:
     ResourceGroupOrderByPriority = v59;
     if ( v59 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         v70 = (const wchar_t *)a3;
         if ( !a3 )
@@ -494,7 +477,7 @@ LABEL_38:
         }
         LODWORD(v78) = v59;
         LODWORD(v76) = a5;
-        WPP_SF_SSdd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, v61, v70, v10, v76, v78);
+        WPP_SF_SSdd(WPP_GLOBAL_Control->Logger, 0x15u, v61, v70, v10, v76, v78);
       }
     }
     else
@@ -504,9 +487,9 @@ LABEL_38:
       ResourceGroupOrderByPriority = KsControl;
       if ( KsControl < 0 )
       {
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+          && WPP_GLOBAL_Control->Level >= 3u )
         {
           v69 = (const wchar_t *)a3;
           if ( !a3 )
@@ -515,7 +498,7 @@ LABEL_38:
           }
           LODWORD(v78) = KsControl;
           LODWORD(v76) = a5;
-          WPP_SF_SSdd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, v63, v69, v10, v76, v78);
+          WPP_SF_SSdd(WPP_GLOBAL_Control->Logger, 0x14u, v63, v69, v10, v76, v78);
         }
       }
       else

@@ -21,7 +21,7 @@ __int64 BluetoothControls::BluetoothControl<IVolumeControlHandler,BluetoothContr
         unsigned __int16 *a3,
         ...)
 {
-  __int64 v3; // r14
+  struct IControlChangeNotify *v3; // r14
   struct IMMDeviceVtbl *lpVtbl; // rax
   int v8; // eax
   int v9; // eax
@@ -29,7 +29,7 @@ __int64 BluetoothControls::BluetoothControl<IVolumeControlHandler,BluetoothContr
   __int64 v11; // r10
   int v12; // eax
   int v13; // eax
-  struct IVolumeControlHandler *RealControl; // rax
+  struct IControlChangeNotify *RealControl; // rax
   __int64 v16; // [rsp+20h] [rbp-A8h] BYREF
   struct IControlChangeNotifyVtbl *v17; // [rsp+28h] [rbp-A0h]
   __int128 v18; // [rsp+30h] [rbp-98h] BYREF
@@ -41,18 +41,18 @@ __int64 BluetoothControls::BluetoothControl<IVolumeControlHandler,BluetoothContr
   _QWORD *v24; // [rsp+A0h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
   struct IControlChangeNotifyVtbl *v26; // [rsp+D0h] [rbp+8h] BYREF
-  __int64 v27; // [rsp+E8h] [rbp+20h] BYREF
-  va_list va; // [rsp+E8h] [rbp+20h]
+  struct IControlChangeNotify *v27; // [rsp+E8h] [rbp+20h] BYREF
   va_list va1; // [rsp+F0h] [rbp+28h] BYREF
+  va_list va; // [rsp+E8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
-  v27 = va_arg(va1, _QWORD);
+  v27 = va_arg(va1, struct IControlChangeNotify *);
   v3 = v27;
   LOBYTE(a1[3].Release) = 1;
   BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::CommonInitialize(
     (__int64)a1,
-    (__int64 *)a2);
+    a2);
   memset(&pvar, 0, sizeof(pvar));
   lpVtbl = a2->lpVtbl;
   v16 = 0LL;
@@ -125,11 +125,14 @@ __int64 BluetoothControls::BluetoothControl<IVolumeControlHandler,BluetoothContr
   }
   v17 = a1;
   LOBYTE(v18) = 1;
-  RealControl = BluetoothControls::BluetoothVolume::MakeRealControl(a2, a3, (struct IPartsList **)a1);
+  RealControl = (struct IControlChangeNotify *)BluetoothControls::BluetoothVolume::MakeRealControl(
+                                                 a2,
+                                                 a3,
+                                                 (struct IPartsList **)a1);
   wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
-    (__int64 *)&a1[3].OnNotify,
-    (__int64)RealControl);
-  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)&a1[4], v3);
+    (struct IControlChangeNotifyVtbl *)((char *)a1 + 120),
+    RealControl);
+  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(a1 + 4, v3);
   PropVariantClear(&pvar);
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v16);
   return 0LL;

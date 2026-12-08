@@ -35,7 +35,7 @@ __int64 __fastcall PiDevCfgCopyObjectProperties(
   unsigned int v12; // r15d
   int ObjectPropertyKeys; // eax
   int ObjectProperty; // ebx
-  PVOID Pool2; // r12
+  DEVPROPKEY *Pool2; // r12
   int GenericStorePropertyKeys; // eax
   PVOID v22; // rdi
   __int64 v23; // r9
@@ -43,7 +43,7 @@ __int64 __fastcall PiDevCfgCopyObjectProperties(
   HANDLE v25; // r9
   int v26; // eax
   __int64 v27; // r9
-  HANDLE v28; // r9
+  void *v28; // r9
   int v29; // [rsp+20h] [rbp-60h]
   int v30; // [rsp+20h] [rbp-60h]
   unsigned int v31; // [rsp+60h] [rbp-20h]
@@ -94,7 +94,7 @@ __int64 __fastcall PiDevCfgCopyObjectProperties(
         ObjectProperty = 0;
         goto LABEL_7;
       }
-      Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 20LL * v37, 'cdpP');
+      Pool2 = (DEVPROPKEY *)ExAllocatePool2(POOL_FLAG_PAGED, 20LL * v37, 'cdpP');
       if ( !Pool2 )
       {
         ObjectProperty = -1073741670;
@@ -139,7 +139,7 @@ LABEL_39:
         }
         if ( a9 )
         {
-          if ( !(unsigned __int8)guard_dispatch_icall_no_overrides((__int64)Pool2 + 20 * v12, a10) )
+          if ( !(unsigned __int8)guard_dispatch_icall_no_overrides((__int64)&Pool2[v12], a10) )
           {
             goto LABEL_37;
           }
@@ -150,7 +150,7 @@ LABEL_39:
           v28 = Handle;
           if ( a4 )
           {
-            v28 = (HANDLE)a4;
+            v28 = (void *)a4;
           }
           ObjectProperty = PnpGetObjectProperty(
                              a1,
@@ -158,7 +158,7 @@ LABEL_39:
                              a3,
                              v28,
                              0LL,
-                             (__int64)Pool2 + 20 * v12,
+                             (__int64)&Pool2[v12],
                              &v32,
                              v22,
                              v24,
@@ -171,15 +171,7 @@ LABEL_39:
         }
         else
         {
-          ObjectProperty = PnpGetGenericStoreProperty(
-                             a1,
-                             a4,
-                             0LL,
-                             (__int64)Pool2 + 20 * v12,
-                             &v32,
-                             (__int64)v22,
-                             v24,
-                             &NumberOfBytes);
+          ObjectProperty = PnpGetGenericStoreProperty(a1, a4, 0LL, &Pool2[v12], &v32, (__int64)v22, v24, &NumberOfBytes);
         }
         if ( ObjectProperty == -1073741789 )
         {
@@ -215,7 +207,7 @@ LABEL_39:
                   a7,
                   v25,
                   0LL,
-                  (_DWORD *)Pool2 + 5 * v12,
+                  &Pool2[v12],
                   v32,
                   (const wchar_t *)v22,
                   NumberOfBytes,

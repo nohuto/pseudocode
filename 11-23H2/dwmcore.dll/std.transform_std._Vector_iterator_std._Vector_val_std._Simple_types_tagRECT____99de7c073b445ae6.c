@@ -22,7 +22,7 @@ _QWORD *__fastcall std::transform_std::_Vector_iterator_std::_Vector_val_std::_S
   float v11; // xmm4_4
   _BYTE *v12; // rdx
   float v14[4]; // [rsp+20h] [rbp-48h] BYREF
-  __int128 v15; // [rsp+30h] [rbp-38h] BYREF
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+30h] [rbp-38h] BYREF
   __int128 v16; // [rsp+40h] [rbp-28h] BYREF
 
   if ( a2 != a3 )
@@ -39,7 +39,7 @@ _QWORD *__fastcall std::transform_std::_Vector_iterator_std::_Vector_val_std::_S
       v14[3] = v11;
       v15 = 0LL;
       CDrawingContext::CalcWorldSpaceClippedBounds(a5, (__int64)v14, (float *)&v15);
-      PixelAlign((int *)&v16, (float *)&v15);
+      PixelAlign((int *)&v16, &v15);
       v12 = (_BYTE *)a4[1];
       if ( v12 == (_BYTE *)a4[2] )
       {

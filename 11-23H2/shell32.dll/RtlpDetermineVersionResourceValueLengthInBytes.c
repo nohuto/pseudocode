@@ -13,12 +13,12 @@ unsigned __int64 __fastcall RtlpDetermineVersionResourceValueLengthInBytes(
         unsigned __int64 a3)
 {
   unsigned __int64 v3; // r11
-  unsigned __int64 v5; // r8
+  unsigned __int16 *v5; // r8
   unsigned __int64 v6; // r9
   unsigned int i; // ebx
 
   v3 = *(unsigned __int16 *)(a2 + 2);
-  v5 = (unsigned __int64)a1;
+  v5 = a1;
   if ( *(_WORD *)(a2 + 4) && *(_WORD *)(a2 + 2) )
   {
     v6 = *a1;
@@ -26,7 +26,7 @@ unsigned __int64 __fastcall RtlpDetermineVersionResourceValueLengthInBytes(
     {
       if ( (v3 & 1) == 0 )
       {
-        if ( !RtlpCheckBounds(a3, v3, v5, v6) )
+        if ( !RtlpCheckBounds(a3, v3, (unsigned __int64)v5, v6) )
         {
           return 0LL;
         }

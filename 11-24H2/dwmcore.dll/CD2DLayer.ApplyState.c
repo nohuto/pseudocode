@@ -68,7 +68,10 @@ __int64 __fastcall CD2DLayer::ApplyState(CD2DLayer *this, struct CDrawingContext
   v3 = a2;
   if ( (Microsoft_Windows_Dwm_CompositorEnableBits & 2) != 0 )
   {
-    v28 = (*(__int64 (__fastcall **)(CD2DLayer *))(*(_QWORD *)this + 16LL))(this);
+    v28 = (*(__int64 (__fastcall **)(CD2DLayer *, struct CDrawingContext *, __int64))(*(_QWORD *)this + 16LL))(
+            this,
+            a2,
+            a3);
     if ( (*(unsigned int (__fastcall **)(CD2DLayer *))(*(_QWORD *)this + 8LL))(this) == 1 )
     {
       v29 = g_pComposition;
@@ -114,7 +117,7 @@ __int64 __fastcall CD2DLayer::ApplyState(CD2DLayer *this, struct CDrawingContext
     v47.m128_u64[0] = (unsigned __int64)&v34;
     v48 = (int *)&v35;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start,
       a3,
       5u,
@@ -207,7 +210,7 @@ __int64 __fastcall CD2DLayer::ApplyState(CD2DLayer *this, struct CDrawingContext
     v47.m128_u64[0] = (unsigned __int64)&v33;
     v48 = &v32;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Stop,
       v24,
       5u,

@@ -20,7 +20,7 @@
 __int64 __fastcall RunScreenSaver(CSession **a1, struct SCREEN_SAVER_DATA *a2, _LUID **a3)
 {
   unsigned int ScreenSaverDesktop; // ebx
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   unsigned __int16 v8; // dx
   PSID v9; // rdx
   __int64 v10; // rdx
@@ -33,7 +33,7 @@ __int64 __fastcall RunScreenSaver(CSession **a1, struct SCREEN_SAVER_DATA *a2, _
 
   memset_0(&StartupInfo, 0, sizeof(StartupInfo));
   memset(&ProcessInformation, 0, sizeof(ProcessInformation));
-  if ( (unsigned int)ValidateScreenSaver((struct _WLSM_GLOBAL_CONTEXT *)a1, a2) )
+  if ( (unsigned int)ValidateScreenSaver((WPP_TRACE_CONTROL_BLOCK *)a1, a2) )
   {
     CSession::CaptureInputDesktopForLockScreen(a1[2]);
     if ( *((_DWORD *)a2 + 4) )
@@ -70,9 +70,9 @@ __int64 __fastcall RunScreenSaver(CSession **a1, struct SCREEN_SAVER_DATA *a2, _
         if ( ScreenSaverDesktop )
         {
           v7 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v8 = 19;
             goto LABEL_6;
@@ -99,9 +99,9 @@ __int64 __fastcall RunScreenSaver(CSession **a1, struct SCREEN_SAVER_DATA *a2, _
       if ( ScreenSaverDesktop )
       {
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v8 = 20;
           goto LABEL_6;
@@ -113,29 +113,29 @@ __int64 __fastcall RunScreenSaver(CSession **a1, struct SCREEN_SAVER_DATA *a2, _
         if ( ScreenSaverDesktop )
         {
           v7 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v8 = 21;
             goto LABEL_6;
           }
         }
-        else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-               && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-               && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+               && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+               && WPP_GLOBAL_Control->Level >= 4u )
         {
           LODWORD(v14) = *(_DWORD *)a2;
           LODWORD(v13) = *((_DWORD *)a2 + 4);
-          WPP_SF_Sdd(*((_QWORD *)WPP_GLOBAL_Control + 2), v10, v11, *((const char **)a2 + 1), v13, v14);
+          WPP_SF_Sdd(WPP_GLOBAL_Control->Logger, v10, v11, *((const char **)a2 + 1), v13, v14);
         }
       }
       goto LABEL_39;
     }
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v8 = 18;
       goto LABEL_6;
@@ -145,13 +145,13 @@ __int64 __fastcall RunScreenSaver(CSession **a1, struct SCREEN_SAVER_DATA *a2, _
   {
     ScreenSaverDesktop = 87;
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v8 = 17;
 LABEL_6:
-      WPP_SF_d(*((_QWORD *)v7 + 2), v8, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids, ScreenSaverDesktop);
+      WPP_SF_d(v7->Logger, v8, (__int64)&WPP_83b5bfe897a5391513d800fc6608f521_Traceguids, ScreenSaverDesktop);
     }
   }
 LABEL_39:

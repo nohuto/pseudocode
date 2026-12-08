@@ -12,7 +12,7 @@ __int64 __fastcall DpiAcpiExposeInfo(__int64 a1)
 {
   UNICODE_STRING *v1; // rsi
   __int64 result; // rax
-  NTSTATUS v3; // ebx
+  int v3; // ebx
   wchar_t *Buffer; // rax
   CHAR *Pool2; // rax
   wchar_t *v6; // rax
@@ -113,13 +113,13 @@ __int64 __fastcall DpiAcpiExposeInfo(__int64 a1)
       }
       else
       {
-        v3 = STATUS_NO_MEMORY;
+        v3 = -1073741801;
         WdLogSingleEntry1(6LL, -1073741801LL);
       }
     }
     else
     {
-      v3 = STATUS_ACPI_INVALID_DATA;
+      v3 = -1072431089;
     }
     if ( Destination.Buffer )
     {

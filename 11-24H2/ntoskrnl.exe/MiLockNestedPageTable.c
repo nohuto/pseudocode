@@ -121,7 +121,7 @@ void __fastcall MiLockNestedPageTable(__int64 a1, ULONG_PTR a2)
     v8 = &CurrentPrcb->SelfmapLockHandle[0].LockQueue.Next + 2 * v7 + v7;
     *((_QWORD *)v8 + 1) = v6;
     *v8 = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v9 = (_QWORD *)_InterlockedExchange64(v6, (__int64)v8);
       if ( v9 )

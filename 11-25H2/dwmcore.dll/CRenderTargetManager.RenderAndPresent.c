@@ -30,8 +30,8 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(struct CDrawingContext
   __int64 v7; // rdx
   __int64 v8; // r8
   char *v9; // r9
-  COffScreenRenderTarget **v11; // rbx
-  COffScreenRenderTarget **v12; // rbp
+  struct CDrawingContext *v11; // rbx
+  struct CDrawingContext *v12; // rbp
   COffScreenRenderTarget *v13; // rcx
   struct CDrawingContext *v14; // rdx
   __int64 (__fastcall *v15)(COffScreenRenderTarget *, struct CDrawingContext *); // rax
@@ -96,7 +96,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(struct CDrawingContext
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &VISUALTREEREMOTING_SKIP_RENDER_ON_SERVER,
         v8,
         1u,
@@ -164,13 +164,13 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(struct CDrawingContext
   }
   if ( !*((_BYTE *)this + 753) )
   {
-    v11 = (COffScreenRenderTarget **)this[10];
-    v12 = (COffScreenRenderTarget **)this[11];
+    v11 = this[10];
+    v12 = this[11];
     while ( v11 != v12 )
     {
-      v13 = *v11;
+      v13 = *(COffScreenRenderTarget **)v11;
       v14 = this[86];
-      v15 = *(__int64 (__fastcall **)(COffScreenRenderTarget *, struct CDrawingContext *))(*(_QWORD *)*v11 + 64LL);
+      v15 = *(__int64 (__fastcall **)(COffScreenRenderTarget *, struct CDrawingContext *))(**(_QWORD **)v11 + 64LL);
       if ( v15 == COffScreenRenderTarget::RenderAndPresent )
       {
         v16 = COffScreenRenderTarget::RenderAndPresent(v13, v14);
@@ -188,7 +188,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(struct CDrawingContext
       {
         v1 = v17;
       }
-      ++v11;
+      v11 = (struct CDrawingContext *)((char *)v11 + 8);
     }
   }
   CRenderTargetManager::EndTargetEnumeration((CRenderTargetManager *)this);

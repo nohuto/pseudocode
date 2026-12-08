@@ -48,6 +48,6 @@ void __fastcall ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAt(__int64 **a1,
   a1[2] = (__int64 *)((char *)a1[2] - 1);
   if ( v4 )
   {
-    ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)a1);
+    ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)a1);
   }
 }

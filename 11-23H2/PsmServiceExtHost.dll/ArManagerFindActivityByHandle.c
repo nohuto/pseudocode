@@ -10,7 +10,7 @@
 struct _AR_ACTIVITY *__fastcall ArManagerFindActivityByHandle(struct _ACTIVITY_RESTARTER *a1, __int64 a2, __int64 a3)
 {
   __int64 v4; // rax
-  __int64 v5; // rbx
+  struct _AR_ACTIVITY *v5; // rbx
   _QWORD *v6; // rdx
   __int64 v7; // rax
   __int64 v9; // [rsp+38h] [rbp+10h] BYREF
@@ -26,7 +26,7 @@ struct _AR_ACTIVITY *__fastcall ArManagerFindActivityByHandle(struct _ACTIVITY_R
     {
       if ( *(_QWORD *)(v7 + 8) == a3 )
       {
-        v5 = v7;
+        v5 = (struct _AR_ACTIVITY *)v7;
         if ( _InterlockedIncrement64((volatile signed __int64 *)v7) <= 1 )
         {
           __fastfail(0xEu);
@@ -35,5 +35,5 @@ struct _AR_ACTIVITY *__fastcall ArManagerFindActivityByHandle(struct _ACTIVITY_R
     }
     CemRcObjectDereference(v6);
   }
-  return (struct _AR_ACTIVITY *)v5;
+  return v5;
 }

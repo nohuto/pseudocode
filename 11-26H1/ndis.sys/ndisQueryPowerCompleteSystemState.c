@@ -17,12 +17,12 @@ __int64 __fastcall ndisQueryPowerCompleteSystemState(struct _DEVICE_OBJECT *a1, 
   PVOID Context; // [rsp+20h] [rbp-38h]
   PVOID Contexta; // [rsp+20h] [rbp-38h]
   __int64 v12; // [rsp+30h] [rbp-28h]
-  char v13[4]; // [rsp+30h] [rbp-28h]
+  int Status; // [rsp+30h] [rbp-28h]
 
   p_IoStatus = &a2->IoStatus;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    *(_DWORD *)v13 = p_IoStatus->Status;
+    Status = p_IoStatus->Status;
     WPP_RECORDER_SF_qL(
       WPP_GLOBAL_Control->AutoLogContext,
       4u,
@@ -30,7 +30,7 @@ __int64 __fastcall ndisQueryPowerCompleteSystemState(struct _DEVICE_OBJECT *a1, 
       0x22u,
       (LPGUID)&WPP_6c03ac2174b73c9790cf06dcd8819b79_Traceguids,
       a3,
-      *(_DWORD *)v13);
+      Status);
   }
   if ( p_IoStatus->Status < 0 )
   {
@@ -68,7 +68,7 @@ __int64 __fastcall ndisQueryPowerCompleteSystemState(struct _DEVICE_OBJECT *a1, 
            *((PDEVICE_OBJECT *)a3 + 479),
            3u,
            *(POWER_STATE *)(a3 + 3144),
-           ndisQueryPowerComplete,
+           (PREQUEST_POWER_COMPLETE)ndisQueryPowerComplete,
            a3,
            0LL);
     v8 = v6;

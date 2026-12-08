@@ -20,15 +20,11 @@ void __fastcall DevicesUI::_ProjectSyncUIToState(DevicesUI *this, unsigned __int
   v4 = a2;
   if ( *(_BYTE *)(*((_QWORD *)this + 86) + 12LL) && !*((_BYTE *)this + 465) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_l(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0x15u,
-        (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids,
-        a2);
+      WPP_SF_l(WPP_GLOBAL_Control[2].Logger, 0x15u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, a2);
     }
     v6 = StrToID((__int64)L"eProgressArea");
     Descendent = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)this, v6);
@@ -45,23 +41,19 @@ void __fastcall DevicesUI::_ProjectSyncUIToState(DevicesUI *this, unsigned __int
   }
   if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 93) + 48LL))(*((_QWORD *)this + 93)) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_l(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0x16u,
-        (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids,
-        v4);
+      WPP_SF_l(WPP_GLOBAL_Control[2].Logger, 0x16u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, v4);
     }
     SetDescendentLayoutPos(this, L"eSecondScreenArea", 1u, v4);
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x17u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, v4);
+    WPP_SF_l(WPP_GLOBAL_Control[2].Logger, 0x17u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, v4);
   }
   SetDescendentLayoutPos(this, L"eAddDevicePad", 1u, v4);
 }

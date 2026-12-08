@@ -53,7 +53,7 @@ char **__fastcall anonymous_namespace_::GetRegistrySettingString(
   {
     std::vector<unsigned short>::_Tidy((__int64)pvData);
 LABEL_15:
-    std::wstring::wstring((__int64)a1, a4);
+    std::wstring::wstring((__int64)a1, (_RTL_CRITICAL_SECTION *)a4);
     return a1;
   }
   std::wstring::wstring(a1, (_WORD *)pvData[0]);

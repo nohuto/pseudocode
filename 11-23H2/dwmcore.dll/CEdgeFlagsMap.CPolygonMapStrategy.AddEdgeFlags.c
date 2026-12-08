@@ -108,9 +108,9 @@ char __fastcall CEdgeFlagsMap::CPolygonMapStrategy::AddEdgeFlags(__int64 *a1, in
       }
       LOBYTE(v20) = CConvexPolygonEdgeMap<unsigned int>::TryAddEdge(
                       a1,
-                      &flt_1802DF210[8 * v12],
+                      (struct D2D_VECTOR_2F *)&flt_1802DF210[8 * v12],
                       (__int64)(&v28 + 2 * v12),
-                      (int *)&v27,
+                      &v27,
                       a5);
       ++v12;
     }

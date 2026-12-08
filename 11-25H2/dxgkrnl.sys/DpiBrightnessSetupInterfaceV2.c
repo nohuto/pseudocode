@@ -16,7 +16,7 @@ __int64 __fastcall DpiBrightnessSetupInterfaceV2(struct _DEVICE_OBJECT *a1)
 
   DeviceExtension = (char *)a1->DeviceExtension;
   result = DpiQueryMiniportInterface(
-             (__int64)a1,
+             a1,
              (__int128 *)&GUID_DEVINTERFACE_BRIGHTNESS_2,
              88,
              2,

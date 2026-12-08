@@ -32,7 +32,7 @@ __int64 __fastcall CAudioEndpointId::ToMigratedString(_QWORD *a1, __int64 *a2)
   LPVOID pv; // [rsp+A0h] [rbp+50h] BYREF
   struct IUnknown *v21; // [rsp+A8h] [rbp+58h] BYREF
 
-  ATL::CSimpleStringT<unsigned short,0>::Empty(a2);
+  ATL::CSimpleStringT<unsigned short,0>::Empty((_LIST_ENTRY *)a2);
   v4 = 0;
   v16 = 0LL;
   v21 = 0LL;

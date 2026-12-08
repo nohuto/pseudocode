@@ -43,7 +43,7 @@ __int64 __fastcall SurfaceHubPositioner::SubscribeToServices(SurfaceHubPositione
   if ( v5 >= 0 )
   {
     v7 = a2->lpVtbl->QueryService;
-    v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 16);
+    v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 16);
     v5 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v7)(
            a2,
            &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

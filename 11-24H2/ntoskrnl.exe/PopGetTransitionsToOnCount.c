@@ -13,6 +13,6 @@ __int64 PopGetTransitionsToOnCount()
 
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopTelemetryOsState);
   v0 = dword_140F0B8E8;
-  PopReleaseRwLock(&PopTelemetryOsState);
+  PopReleaseRwLock((UNICODE_STRING *)&PopTelemetryOsState);
   return v0;
 }

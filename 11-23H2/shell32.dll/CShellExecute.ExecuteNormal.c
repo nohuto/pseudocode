@@ -52,7 +52,7 @@ void __fastcall CShellExecute::ExecuteNormal(IUnknown *this, struct _SHELLEXECUT
   void (__fastcall ***v8)(_QWORD, _QWORD, _QWORD); // rbx
   void (__fastcall *v9)(_QWORD, GUID *, __int64 *); // rdi
   __int64 *v10; // rax
-  volatile signed __int32 *v11; // rcx
+  struct IUnknownVtbl *v11; // rcx
   void *v12; // rbx
   TraceLoggingCorrelationVector *QueryInterface; // rdi
   unsigned __int64 v14; // rax
@@ -175,11 +175,11 @@ void __fastcall CShellExecute::ExecuteNormal(IUnknown *this, struct _SHELLEXECUT
       operator delete((void *)v5);
     }
   }
-  v11 = (volatile signed __int32 *)this[28].lpVtbl;
+  v11 = this[28].lpVtbl;
   this[28].lpVtbl = lpVtbl;
   if ( v11 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::Release(v11);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::Release((volatile signed __int32 *)v11);
     lpVtbl = this[28].lpVtbl;
   }
   v12 = 0LL;

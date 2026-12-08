@@ -54,7 +54,7 @@ __int64 __fastcall NtfsShuffleFile(__int64 a1, _IRP *a2)
   __int64 MdlAddress; // rdx
   __int64 v12; // rdi
   __int64 v13; // rcx
-  LONGLONG v14; // r8
+  __int64 v14; // r8
   __int64 v15; // rcx
   int v16; // edi
   __int64 v17; // rdx
@@ -112,7 +112,7 @@ __int64 __fastcall NtfsShuffleFile(__int64 a1, _IRP *a2)
   __int64 v69; // r9
   __int64 v70; // rsi
   LONGLONG v71; // rax
-  LONGLONG v72; // r8
+  unsigned __int64 v72; // r8
   __int64 v73; // rbx
   __int64 v74; // rsi
   __int64 v75; // rax
@@ -185,7 +185,7 @@ __int64 __fastcall NtfsShuffleFile(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 0x401u;
   CurrentStackLocation = v2->Tail.Overlay.CurrentStackLocation;
   FileObject = CurrentStackLocation->FileObject;
-  v124 = NtfsDecodeFileObject(a1, (__int64)FileObject, &v101, &v102, &v97, &v108, 1);
+  v124 = NtfsDecodeFileObject(a1, FileObject, &v101, &v102, &v97, &v108, 1);
   if ( v2->RequestorMode )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0

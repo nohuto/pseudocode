@@ -33,7 +33,7 @@ ULONG *__fastcall MmAllocateSecureKernelPages(
   unsigned __int32 v8; // eax
   unsigned int v9; // edi
   ULONG *result; // rax
-  __int64 v11; // r13
+  ULONG *v11; // r13
   __int64 v12; // rsi
   struct _MDL *Pool; // rax
   PMDL PartitionNodePagesForMdl; // r15
@@ -77,7 +77,7 @@ ULONG *__fastcall MmAllocateSecureKernelPages(
   v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v40, 1u);
   v9 = DWORD2(v40) ^ (unsigned __int8)(BYTE8(v40) ^ (v8 % dword_140E2DD40[(*((_QWORD *)&v40 + 1) >> 16) & 3LL]));
   result = MiPartitionObjectToPartition(BugCheckParameter2, 0, v30);
-  v11 = (__int64)result;
+  v11 = result;
   if ( !result )
   {
     return result;
@@ -97,7 +97,7 @@ ULONG *__fastcall MmAllocateSecureKernelPages(
 LABEL_33:
     if ( v7 )
     {
-      MiReleaseNonPagedResources(v11, v7);
+      MiReleaseNonPagedResources((__int64)v11, v7);
       v7 = 0LL;
     }
     if ( PartitionNodePagesForMdl )
@@ -131,7 +131,7 @@ LABEL_37:
     v18 = a3;
     do
     {
-      SlabPage = MiGetSlabPage(v11, MmSlabTypeToMiSlabType[v18], v9, v15, &v35, 0);
+      SlabPage = MiGetSlabPage((__int64)v11, MmSlabTypeToMiSlabType[v18], v9, v15, &v35, 0);
       *v17 = SlabPage;
       if ( SlabPage == -1 )
       {
@@ -223,16 +223,16 @@ LABEL_30:
   v29 = v36;
   *(_QWORD *)&PartitionNodePagesForMdl->ByteCount = (unsigned int)v28;
   PartitionNodePagesForMdl->MdlFlags = 2;
-  _InterlockedAdd64((volatile signed __int64 *)(v11 + 19688), v29);
+  _InterlockedAdd64((volatile signed __int64 *)v11 + 2461, v29);
   *a5 = 1;
 LABEL_38:
   if ( v7 )
   {
-    MiReleaseNonPagedResources(v11, v7);
+    MiReleaseNonPagedResources((__int64)v11, v7);
   }
   if ( v30[0] )
   {
-    PsDereferencePartition(*(_QWORD *)(v11 + 184));
+    PsDereferencePartition(*((_QWORD *)v11 + 23));
   }
   return (ULONG *)PartitionNodePagesForMdl;
 }

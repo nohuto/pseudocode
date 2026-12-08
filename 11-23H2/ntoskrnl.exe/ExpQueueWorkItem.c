@@ -37,7 +37,7 @@ __int64 __fastcall ExpQueueWorkItem(__int64 a1, __int64 a2, int a3, unsigned int
   _QWORD *v16; // r10
   __int64 v17; // rcx
   struct _KPRCB *CurrentPrcb; // r13
-  unsigned int v19; // ebx
+  int v19; // ebx
   _KTHREAD *CurrentThread; // rdi
   int v21; // r11d
   __int64 v22; // r8
@@ -149,7 +149,7 @@ __int64 __fastcall ExpQueueWorkItem(__int64 a1, __int64 a2, int a3, unsigned int
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v19);
+          HvlNotifyLongSpinWait();
         }
         else
         {
@@ -226,13 +226,13 @@ __int64 __fastcall ExpQueueWorkItem(__int64 a1, __int64 a2, int a3, unsigned int
           }
           *(_DWORD *)(v32 + 540) = (unsigned __int8)a3 | v39;
         }
-        v31 = KiSignalThread((__int64)CurrentPrcb, v32, a2, v29);
+        v31 = KiSignalThread(CurrentPrcb, v32, a2, v29);
         if ( !v31 )
         {
           goto LABEL_47;
         }
         *(_BYTE *)(v32 + 645) = 0;
-        KiSetBasePriorityAndClearDecrement(v32, v50, 0);
+        KiSetBasePriorityAndClearDecrement((PKTHREAD)v32, v50, 0);
         KiAdjustRealtimePriorityFloor(v32, a3);
         v21 = a3;
         if ( a3 != *(char *)(v32 + 195) )
@@ -278,7 +278,7 @@ LABEL_71:
     *(_QWORD *)(v40 + 8) = v7;
 LABEL_29:
     _InterlockedAnd((volatile signed __int32 *)v15, 0xFFFFFF7F);
-    KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, v52);
+    KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, v52);
     if ( ExpNewThreadNecessary(v15, *(_DWORD *)(v15 + 720)) )
     {
       KeSetEvent((PRKEVENT)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL * *v13) + 16LL), 0, 0);
@@ -299,7 +299,7 @@ LABEL_32:
       v46[5] &= v47;
       if ( v48 )
       {
-        KiRemoveSystemWorkPriorityKick(v45);
+        KiRemoveSystemWorkPriorityKick((__int64)v45);
       }
     }
   }

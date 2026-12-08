@@ -22,7 +22,7 @@
 
 __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4, __int64 a5, ULONG64 BytesRead)
 {
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   _IRP *v7; // rsi
   __int64 v9; // r13
   bool v10; // bl
@@ -37,7 +37,7 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   _ERESOURCE *v19; // rcx
   _KTHREAD *CurrentThread; // rcx
   char v21; // dl
-  ULONG v22; // esi
+  _BOOL8 v22; // rsi
   unsigned int v23; // edi
   unsigned int v24; // eax
   unsigned int v25; // ebx
@@ -90,7 +90,7 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   }
   if ( (*v11 & 0x200) != 0 && !v10 && (*(_DWORD *)(v9 + 4) & 1) != 0 )
   {
-    v13 = NtfsFlushVolume(a1);
+    v13 = NtfsFlushVolume((_LIST_ENTRY *)a1, v9, 5u);
     v36 = v13;
     if ( v13 < 0 && v13 != -1073741566 && v13 != -1073741774 && v13 != -1073741741 )
     {

@@ -26,7 +26,7 @@ void __fastcall ExpWorkerFactoryCheckCreate(ULONG_PTR BugCheckParameter2, PKLOCK
   signed __int32 v6; // r15d
   volatile __int64 *v7; // rbp
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v9; // rdx
+  struct _KLOCK_ENTRY *v9; // rdx
   unsigned int *v10; // rdi
   __int64 v11; // rax
   unsigned int v12; // eax
@@ -59,7 +59,7 @@ void __fastcall ExpWorkerFactoryCheckCreate(ULONG_PTR BugCheckParameter2, PKLOCK
     LOBYTE(v18) = CurrentIrql;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v9 = (_QWORD *)_InterlockedExchange64(v7, (__int64)&v17);
+      v9 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v7, (__int64)&v17);
       if ( v9 )
       {
         KxWaitForLockOwnerShip((__int64)&v17, v9);

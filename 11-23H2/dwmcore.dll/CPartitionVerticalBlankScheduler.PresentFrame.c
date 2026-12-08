@@ -65,7 +65,7 @@ char __fastcall CPartitionVerticalBlankScheduler::PresentFrame(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_PRESENT_Stop,
         v10,
         1u,

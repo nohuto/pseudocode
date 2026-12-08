@@ -331,7 +331,7 @@ LABEL_16:
                     *(_QWORD *)(v2 + 552) = 0LL;
                     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                                 (LPVOID *)(v2 + 536),
-                                &_ImageBase,
+                                (HMODULE)&_ImageBase,
                                 0x2AB2u) >= 0 )
                     {
                       v30 = (struct IUnknown **)winrt::single_threaded_vector<winrt::WindowsUdk::UI::MenuItem,std::allocator<winrt::WindowsUdk::UI::MenuItem>>(
@@ -407,7 +407,7 @@ LABEL_16:
           *(_QWORD *)(v2 + 672) = *(_QWORD *)(v2 + 744);
           winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
             (__int64 *)(*(_QWORD *)(v2 + 336) + 104LL),
-            (__int64 *)(v2 + 672));
+            (struct IUnknown *)(v2 + 672));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v2 + 672));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v2 + 664));
           if ( *v13 )

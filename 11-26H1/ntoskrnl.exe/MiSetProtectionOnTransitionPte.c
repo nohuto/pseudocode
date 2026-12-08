@@ -79,7 +79,7 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR a2, unsi
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v26);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v26);
             }
             while ( *(__int64 *)(v16 + 24) < 0 );
           }

@@ -23,7 +23,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorItera
   *(_OWORD *)(a2 + 32) = 0LL;
   *(_QWORD *)(a2 + 48) = 0LL;
   v6 = &v7;
-  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v5, a1, (__int64)&v7);
+  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v5,
+         a1,
+         (__int64)&v7);
   return XWinRT::detail::InvalidationChecker<Windows::Foundation::Collections::Internal::Vector<Windows::UI::Internal::Text::Core::CoreKeyboardPositionAndSizeOption,KeyboardHosting::CoreKeyboardPositionAndSizeOptionEquality,KeyboardHosting::CoreKeyboardPositionAndSizeOptionLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::UI::Internal::Text::Core::CoreKeyboardPositionAndSizeOption>>,XWinRT::IntVersionTag>::Do<_lambda_860cdd54f3402e4ab308bf03c898559f_,_lambda_7635f4c0af2065777163368513e6d271_>(
            (unsigned int *)(v3 + 48),
            *(_QWORD *)(v3 + 32),

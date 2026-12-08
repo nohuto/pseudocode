@@ -25,7 +25,7 @@ __int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_33b4202f
   *(_QWORD *)(a1 + 56) = *(_QWORD *)(a2 + 40);
   Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef((__int64 *)(a1 + 56), v4);
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-    (__int64 *)(a1 + 64),
+    (HSTRING_HEADER *)(a1 + 64),
     (__int64 *)(a2 + 48));
   *(_QWORD *)a1 = &off_1807AD598;
   return a1;

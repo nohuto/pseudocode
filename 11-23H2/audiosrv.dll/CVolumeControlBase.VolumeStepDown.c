@@ -18,11 +18,11 @@ __int64 __fastcall CVolumeControlBase::VolumeStepDown(CVolumeControlBase *this, 
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   float v12; // [rsp+50h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids);
   }
   v6 = (*(__int64 (__fastcall **)(CVolumeControlBase *, float *))(*(_QWORD *)this + 120LL))(this, &v12);
   if ( v6 < 0 )

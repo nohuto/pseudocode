@@ -7,12 +7,12 @@
  *     HviIsAnyHypervisorPresent
  */
 
-__int64 __fastcall KiIsBranchConfusionPresent(__int64 a1)
+__int64 __fastcall KiIsBranchConfusionPresent(struct _KPRCB *a1)
 {
   bool IsAnyHypervisorPresent; // al
   unsigned int v3; // edx
 
-  if ( *(_BYTE *)(a1 + 141) != 1 || (KeFeatureBits2 & 0x1000000) != 0 )
+  if ( a1->CpuVendor != 1 || (KeFeatureBits2 & 0x1000000) != 0 )
   {
     return 0LL;
   }
@@ -22,6 +22,6 @@ __int64 __fastcall KiIsBranchConfusionPresent(__int64 a1)
   {
     return 1LL;
   }
-  LOBYTE(v3) = *(_BYTE *)(a1 + 64) != 25;
+  LOBYTE(v3) = a1->CpuType != 25;
   return v3;
 }

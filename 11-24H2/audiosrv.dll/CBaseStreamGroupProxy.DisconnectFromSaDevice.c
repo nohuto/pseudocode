@@ -19,7 +19,7 @@ __int64 __fastcall CBaseStreamGroupProxy::DisconnectFromSaDevice(CBaseStreamGrou
 {
   _RTL_CRITICAL_SECTION *v2; // rsi
   __int64 **v3; // r15
-  _QWORD *v4; // rax
+  __int64 v4; // rax
   __int64 *v5; // rcx
   __int64 v6; // rax
   int v7; // eax
@@ -39,10 +39,10 @@ __int64 __fastcall CBaseStreamGroupProxy::DisconnectFromSaDevice(CBaseStreamGrou
   v3 = (__int64 **)((char *)this + 88);
   if ( *((_QWORD *)this + 11) )
   {
-    v4 = *(_QWORD **)this;
+    v4 = *(_QWORD *)this;
     v16[0] = off_18016FBA8;
     v16[7] = v16;
-    ((void (__fastcall *)(CBaseStreamGroupProxy *, _QWORD *))v4[46])(this, v16);
+    (*(void (__fastcall **)(CBaseStreamGroupProxy *, _QWORD *))(v4 + 368))(this, v16);
     v5 = *v3;
     v6 = **v3;
     v15 = 0LL;

@@ -28,7 +28,7 @@ __int64 __fastcall TabletModeCoverWindow::InitializeInstance(TabletModeCoverWind
   v2 = (RTL_SRWLOCK *)((char *)this + 112);
   wil::AcquireSRWLockExclusive(&v9, (RTL_SRWLOCK *)this + 14);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 17);
-  v3 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v10);
+  v3 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v10);
   Service = IUnknown_QueryService(
               *v3,
               &GUID_880b26f8_9197_43d0_8045_8702d0d72000,

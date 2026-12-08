@@ -241,7 +241,7 @@ LABEL_59:
       }
       if ( *(_QWORD *)v37 )
       {
-        xxxMNUpdateShownMenu(&v37, *(_QWORD *)(*v40[0] + 88) + 96LL * v12, 2LL);
+        xxxMNUpdateShownMenu(&v37, (__int64 *)(*(_QWORD *)(*v40[0] + 88) + 96LL * v12), 2);
       }
       v8 = 1;
     }

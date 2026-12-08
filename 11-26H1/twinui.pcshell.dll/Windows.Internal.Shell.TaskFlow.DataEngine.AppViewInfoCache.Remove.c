@@ -21,7 +21,7 @@ void __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache
 
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v8,
-    (__int64)a2);
+    (struct IInspectable *)a2);
   v3 = *(_QWORD *)this;
   v4 = *(_QWORD *)this;
   v5 = *(_QWORD *)(*(_QWORD *)this + 8LL);

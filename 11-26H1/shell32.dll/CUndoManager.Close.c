@@ -13,12 +13,12 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
 {
   unsigned int v3; // ebx
   int v7; // edx
-  __int64 *v8; // r14
+  IUnknown *v8; // r14
   __int64 v9; // rcx
-  int (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // rcx
+  struct IUnknownVtbl *lpVtbl; // rcx
   int v12; // edx
   CCommonParentUndoUnit *v13; // rcx
-  BOOL v14; // ebx
+  _BOOL8 v14; // rbx
   __int64 v15; // [rsp+20h] [rbp-38h] BYREF
   int v16; // [rsp+28h] [rbp-30h] BYREF
 
@@ -43,7 +43,7 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
       }
       return (unsigned int)CCommonParentUndoUnit::Close(v13, a2, a3);
     }
-    v8 = (__int64 *)((char *)this + 216);
+    v8 = (IUnknown *)((char *)this + 216);
     v9 = *((_QWORD *)this + 27);
     if ( v9 )
     {
@@ -54,14 +54,17 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
         {
           goto LABEL_16;
         }
-        v11 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*v8;
+        lpVtbl = v8->lpVtbl;
         v15 = 0LL;
-        if ( (**v11)(v11, &GUID_df7b49a5_e292_4b38_b6df_bb4b621e7282, &v15) < 0 )
+        if ( (*(int (__fastcall **)(struct IUnknownVtbl *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+               lpVtbl,
+               &GUID_df7b49a5_e292_4b38_b6df_bb4b621e7282,
+               &v15) < 0 )
         {
           goto LABEL_8;
         }
         v16 = 0;
-        v14 = 1;
+        LODWORD(v14) = 1;
         if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v15 + 24LL))(v15, &v16) >= 0 )
         {
           v14 = v16 != 0;
@@ -70,9 +73,9 @@ __int64 __fastcall CUndoManager::Close(CUndoManager *this, struct IOleUndoUnit *
         if ( v14 )
         {
 LABEL_8:
-          v3 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 25) + 120LL))(
+          v3 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknownVtbl *, __int64))(**((_QWORD **)this + 25) + 120LL))(
                  *((_QWORD *)this + 25),
-                 *v8,
+                 v8->lpVtbl,
                  1LL);
         }
         else

@@ -8,9 +8,9 @@
  *     CrmStateMonitorStateSizeGet
  */
 
-int __fastcall CrmLogStateMonitorStateSet(int *a1, __int64 a2)
+int __fastcall CrmLogStateMonitorStateSet(_RTL_SRWLOCK *a1, __int64 a2)
 {
-  unsigned __int64 v2; // rbx
+  unsigned __int64 Ptr_low; // rbx
   unsigned __int16 v4; // ax
   __int64 v5; // rsi
   unsigned __int16 v6; // r14
@@ -46,12 +46,15 @@ int __fastcall CrmLogStateMonitorStateSet(int *a1, __int64 a2)
   __int64 *v37; // [rsp+100h] [rbp+0h]
   __int64 v38; // [rsp+108h] [rbp+8h]
 
-  v2 = *a1;
-  v4 = CrmStateMonitorStateSizeGet(*a1);
+  Ptr_low = SLODWORD(a1->Ptr);
+  v4 = CrmStateMonitorStateSizeGet((int)a1->Ptr);
   v5 = v4;
   v6 = v4;
   v7 = RtlCompareMemory((const void *)(a2 + 40), (const void *)a2, v4);
-  if ( (unsigned int)v2 > 0x2A || (v8 = 0x4C50001FFF8LL, !_bittest64(&v8, v2)) || *(_DWORD *)(a2 + 96) || v7 == v5 )
+  if ( (unsigned int)Ptr_low > 0x2A
+    || (v8 = 0x4C50001FFF8LL, !_bittest64(&v8, Ptr_low))
+    || *(_DWORD *)(a2 + 96)
+    || v7 == v5 )
   {
     if ( (unsigned int)dword_1800E82E8 > 5 && (qword_1800E82F8 & 8) != 0 )
     {
@@ -71,7 +74,7 @@ int __fastcall CrmLogStateMonitorStateSet(int *a1, __int64 a2)
         v35 = &v11;
         v34 = 0;
         v20 = 16LL;
-        LODWORD(v10) = v2;
+        LODWORD(v10) = Ptr_low;
         v22 = 4LL;
         v24 = 2LL;
         v25 = a2 + 40;
@@ -114,7 +117,7 @@ int __fastcall CrmLogStateMonitorStateSet(int *a1, __int64 a2)
       v26 = v6;
       v33 = v6;
       v20 = 16LL;
-      HIDWORD(v10) = v2;
+      HIDWORD(v10) = Ptr_low;
       v22 = 4LL;
       v24 = 2LL;
       v25 = a2 + 40;

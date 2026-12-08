@@ -221,7 +221,7 @@ LABEL_38:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x2C5,
-      (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
       v24);
   }
 }

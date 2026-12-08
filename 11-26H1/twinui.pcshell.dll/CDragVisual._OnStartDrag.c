@@ -36,7 +36,7 @@ __int64 __fastcall CDragVisual::_OnStartDrag(CDragVisual *this, unsigned int a2,
            &ppvOut);
     if ( v5 >= 0 )
     {
-      Geometry::CPoint::ClientToScreen(&v7, *((HWND *)this + 19), (LONG *)&v8);
+      Geometry::CPoint::ClientToScreen(&v7, *((HWND *)this + 19), &v8);
       v5 = (*(__int64 (__fastcall **)(void *, _QWORD, tagPOINT))(*(_QWORD *)ppvOut + 88LL))(ppvOut, a2, v7);
     }
     Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&ppvOut);

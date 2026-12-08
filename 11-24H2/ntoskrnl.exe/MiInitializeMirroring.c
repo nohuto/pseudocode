@@ -39,13 +39,13 @@ __int64 MiInitializeMirroring()
     }
     *(_QWORD *)&v6[i] = 0LL;
   }
-  MiLockDynamicMemoryExclusive((__int64)&MiSystemPartition, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive((__int64)&MiSystemPartition, CurrentThread);
   xmmword_140E30210[0] = v6[0];
   xmmword_140E30220 = v6[1];
   if ( (dword_140FC6204 & 1) != 0 && !(unsigned int)MiUpdateMirrorBitmaps(0LL, 0LL) )
   {
     return 0LL;
   }
-  MiUnlockDynamicMemoryExclusive((__int64)&MiSystemPartition, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)&MiSystemPartition, CurrentThread);
   return 1LL;
 }

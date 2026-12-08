@@ -22,7 +22,7 @@
 
 __int64 __fastcall PiDevCfgQueryIncludedDriverNode(__int64 a1, const wchar_t *a2, const WCHAR *a3, int a4, __int64 *a5)
 {
-  const WCHAR *v6; // r14
+  const wchar_t *v6; // r14
   unsigned int *v8; // r13
   int v9; // eax
   int v10; // ebx
@@ -124,7 +124,7 @@ LABEL_9:
   }
   if ( !KeyHandle )
   {
-    v6 = *(const WCHAR **)(a1 + 344);
+    v6 = *(const wchar_t **)(a1 + 344);
     if ( v6 )
     {
       if ( *v6 )
@@ -196,9 +196,9 @@ LABEL_39:
     v10 = -1073740654;
     goto LABEL_48;
   }
-  v6 = *(const WCHAR **)(a1 + 48);
+  v6 = *(const wchar_t **)(a1 + 48);
 LABEL_6:
-  if ( !PnpDuplicateUnicodeString((__int64)&UnicodeString, a1 + 56) )
+  if ( !PnpDuplicateUnicodeString(&UnicodeString, (UNICODE_STRING *)(a1 + 56)) )
   {
 LABEL_7:
     v10 = -1073741670;
@@ -224,7 +224,7 @@ LABEL_40:
     *(_QWORD *)(v21 + 376) = v21 + 368;
     *(_QWORD *)(v21 + 368) = v21 + 368;
     if ( RtlCreateUnicodeString(v22, v6)
-      && PnpDuplicateUnicodeString(v21 + 56, (__int64)&UnicodeString)
+      && PnpDuplicateUnicodeString((UNICODE_STRING *)(v21 + 56), &UnicodeString)
       && RtlCreateUnicodeString((PUNICODE_STRING)(v21 + 88), a3) )
     {
       *(_DWORD *)(v21 + 104) = v37;

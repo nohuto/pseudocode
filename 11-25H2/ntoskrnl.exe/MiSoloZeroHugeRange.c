@@ -28,12 +28,12 @@ __int64 __fastcall MiSoloZeroHugeRange(
   __int64 *v13; // rbp
   int AcceleratorDescriptor; // eax
   unsigned __int64 v15; // rdi
-  unsigned __int64 v16; // rax
+  __m128i *v16; // rax
   __m128i *v17; // rbx
   __int64 v18; // r9
   __int64 result; // rax
   __int64 v20; // rdx
-  unsigned __int64 v21; // rax
+  __m128i *v21; // rax
   _QWORD v22[9]; // [rsp+30h] [rbp-48h] BYREF
   unsigned __int8 v23; // [rsp+80h] [rbp+8h] BYREF
   int v24; // [rsp+90h] [rbp+18h]
@@ -61,9 +61,9 @@ __int64 __fastcall MiSoloZeroHugeRange(
   if ( a3 == 2 )
   {
     v15 = 0x200000LL;
-    v16 = MiUseProcessorHugeMappingAtDpc(BugCheckParameter2, v9, v6, &v23);
+    v16 = (__m128i *)MiUseProcessorHugeMappingAtDpc(BugCheckParameter2, v9, v6, &v23);
     v10 = v23;
-    BugCheckParameter1 = (__m128i *)v16;
+    BugCheckParameter1 = v16;
   }
   v17 = BugCheckParameter1;
   while ( 1 )
@@ -102,10 +102,10 @@ LABEL_13:
       if ( KeShouldYieldProcessor() )
       {
         MiReleaseProcessorHugeMappingAtDpc((unsigned __int64)BugCheckParameter1, BugCheckParameter2, v10);
-        v21 = MiUseProcessorHugeMappingAtDpc(BugCheckParameter2, v20, v25, &v23);
+        v21 = (__m128i *)MiUseProcessorHugeMappingAtDpc(BugCheckParameter2, v20, v25, &v23);
         v10 = v23;
-        BugCheckParameter1 = (__m128i *)v21;
-        v17 = (__m128i *)(v7 + v21);
+        BugCheckParameter1 = v21;
+        v17 = (__m128i *)((char *)v21 + v7);
       }
     }
   }

@@ -38,7 +38,7 @@ char __fastcall NtfsCopyWriteA(
   __int64 v18; // rbx
   __int64 v19; // r13
   __int64 v20; // rcx
-  BOOLEAN v21; // r15
+  char v21; // r15
   __int64 *v22; // r13
   __int64 v23; // rcx
   __int64 v24; // rax
@@ -72,12 +72,12 @@ char __fastcall NtfsCopyWriteA(
   signed __int64 v53; // r8
   signed __int64 v54; // r9
   signed __int32 v55[8]; // [rsp+0h] [rbp-318h] BYREF
-  BOOLEAN v56; // [rsp+30h] [rbp-2E8h]
+  char v56; // [rsp+30h] [rbp-2E8h]
   BOOLEAN v57; // [rsp+31h] [rbp-2E7h]
   char v58; // [rsp+32h] [rbp-2E6h]
   char v59[5]; // [rsp+33h] [rbp-2E5h] BYREF
   _BYTE *v60; // [rsp+38h] [rbp-2E0h] BYREF
-  LARGE_INTEGER *v61; // [rsp+40h] [rbp-2D8h]
+  PLARGE_INTEGER v61; // [rsp+40h] [rbp-2D8h]
   __int64 v62; // [rsp+48h] [rbp-2D0h]
   LARGE_INTEGER FileOffseta; // [rsp+50h] [rbp-2C8h] BYREF
   ULONG v64; // [rsp+58h] [rbp-2C0h]

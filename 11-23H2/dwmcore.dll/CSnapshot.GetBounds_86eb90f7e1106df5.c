@@ -8,5 +8,5 @@
 
 __int64 __fastcall CSnapshot::GetBounds(__int64 a1, float *a2, __int64 a3)
 {
-  return CSnapshot::GetBounds(a1 - *(int *)(a1 - 4), a2, a3);
+  return CSnapshot::GetBounds(a1 - *(int *)(a1 - 4), (struct D2D_SIZE_F *)a2, a3);
 }

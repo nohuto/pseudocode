@@ -62,7 +62,7 @@ void __fastcall CAutoPlayHandlerChooser::OnListenedEvent(
           v8 = *((_QWORD *)this + 29);
           v9 = StrToID((__int64)L"DetailText");
           Descendent = DirectUI::Element::FindDescendent(v8, v9);
-          if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0x26FDu, (WCHAR *)&pv) >= 0 )
+          if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26FDu, (WCHAR *)&pv) >= 0 )
           {
             DirectUI::Element::SetContentString(Descendent, (__int64)pv);
             v11 = *((_QWORD *)this + 29);

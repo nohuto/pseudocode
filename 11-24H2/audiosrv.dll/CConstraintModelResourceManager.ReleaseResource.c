@@ -22,27 +22,27 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(_RTL_CRITICA
   unsigned int v4; // ebp
   __int64 v5; // rcx
   __int64 v6; // r8
-  _QWORD *p_Type; // rdi
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rdi
   __int64 v8; // rcx
   __int64 v9; // rbx
   int v10; // r12d
   int v11; // eax
   LPCRITICAL_SECTION v13[7]; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD *v14; // [rsp+60h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v14; // [rsp+60h] [rbp+8h] BYREF
   unsigned int v15; // [rsp+68h] [rbp+10h] BYREF
 
   v4 = 0;
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v13,
+    (struct _GUID *)v13,
     this + 2);
   CConstraintModelResourceManager::MarkWorkItemReleased((CConstraintModelResourceManager *)this, a2);
   if ( *a2 )
   {
-    p_Type = &this[3].DebugInfo->Type;
-    v14 = p_Type;
-    while ( p_Type )
+    DebugInfo = this[3].DebugInfo;
+    v14 = DebugInfo;
+    while ( DebugInfo )
     {
-      v9 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v5, (__int64)p_Type);
+      v9 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v5, (__int64)DebugInfo);
       if ( *a2 == *(_QWORD *)v9 )
       {
         v10 = *(_DWORD *)(v9 + 296);
@@ -70,7 +70,9 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(_RTL_CRITICA
           }
         }
         wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)(v9 + 448));
-        ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAt(&this[3].DebugInfo, p_Type);
+        ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAt(
+          &this[3].DebugInfo,
+          DebugInfo);
         if ( v10 )
         {
           goto LABEL_17;
@@ -79,8 +81,8 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(_RTL_CRITICA
       }
       ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::GetNext(
         v8,
-        &v14);
-      p_Type = v14;
+        (_QWORD **)&v14);
+      DebugInfo = v14;
     }
     v11 = RmReleaseResources(*a2);
     v4 = v11;
@@ -88,25 +90,21 @@ __int64 __fastcall CConstraintModelResourceManager::ReleaseResource(_RTL_CRITICA
     {
       goto LABEL_17;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Du,
-        (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids,
-        v11);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, v11);
     }
   }
   else
   {
 LABEL_17:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_I(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)&WPP_GLOBAL_Control, v6, *a2);
+      WPP_SF_I(WPP_GLOBAL_Control->Logger, (__int64)&WPP_GLOBAL_Control, v6, *a2);
     }
   }
   ATL::CCritSecLock::~CCritSecLock(v13);

@@ -192,7 +192,7 @@ LABEL_11:
         goto LABEL_39;
       }
       inited = ColorSpaceTransformInitIdentityTransform(
-                 (unsigned __int64)(v7 + 4) & -(__int64)(v7 != 0LL),
+                 (struct _D3DKMDT_GAMMA_RAMP *)((unsigned __int64)(v7 + 4) & -(__int64)(v7 != 0LL)),
                  v18,
                  (__int64)(v7 + 4));
     }

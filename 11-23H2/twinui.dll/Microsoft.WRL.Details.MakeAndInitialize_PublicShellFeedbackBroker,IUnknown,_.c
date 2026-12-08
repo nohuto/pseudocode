@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<PublicShellFeedbac
 {
   PublicShellFeedbackBroker *v2; // rax
   PublicShellFeedbackBroker *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // r9
   int CanCastTo; // esi
   volatile int *v8; // rdx

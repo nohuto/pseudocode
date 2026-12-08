@@ -11,5 +11,5 @@ __int64 __fastcall DxgkCddSignalSynchronizationObject(
         __int64 a2,
         __int64 a3)
 {
-  return DxgkSignalSynchronizationObjectInternal((__int64)a1, 0, a3, 1u);
+  return DxgkSignalSynchronizationObjectInternal(a1, 0, a3, 1u);
 }

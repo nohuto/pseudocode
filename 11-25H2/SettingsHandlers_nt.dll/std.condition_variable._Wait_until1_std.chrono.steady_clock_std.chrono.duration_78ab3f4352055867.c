@@ -28,7 +28,7 @@ bool __fastcall std::condition_variable::_Wait_until1_std::chrono::steady_clock_
     }
     v11 = *a3 - v10;
     v12 = 0LL;
-    v8 = std::_To_timespec64_sys_10_day_clamped<__int64,std::ratio<1,1000000000>>((__int64)&v12, &v11);
+    v8 = std::_To_timespec64_sys_10_day_clamped<__int64,std::ratio<1,1000000000>>(&v12, &v11);
     if ( !_Mtx_current_owns(*a2) )
     {
       std::_Throw_Cpp_error(4LL);

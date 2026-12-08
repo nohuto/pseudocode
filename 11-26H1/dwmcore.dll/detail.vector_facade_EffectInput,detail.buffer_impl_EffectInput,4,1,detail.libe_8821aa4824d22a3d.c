@@ -33,7 +33,7 @@ void __fastcall detail::vector_facade<EffectInput,detail::buffer_impl<EffectInpu
   v6 = 0x6DB6DB6DB6DB6DB7LL * ((a1[1] - *a1) >> 4);
   if ( a3 > v6 )
   {
-    std::_Xoverflow_error((__int64)"overflow");
+    std::_Xoverflow_error((__int64)"overflow", a2);
     __debugbreak();
     JUMPOUT(0x18002E79ALL);
   }

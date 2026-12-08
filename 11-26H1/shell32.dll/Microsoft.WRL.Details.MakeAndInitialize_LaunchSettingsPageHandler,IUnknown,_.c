@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<LaunchSettingsPage
   int CanCastTo; // edi
   volatile int *v4; // rax
   __int64 v5; // rbx
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _DWORD *v7; // r9
   volatile int *v8; // rdx
   __int64 v10; // [rsp+30h] [rbp+8h] BYREF

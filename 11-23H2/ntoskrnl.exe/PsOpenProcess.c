@@ -22,7 +22,13 @@
  *     SeSinglePrivilegeCheck
  */
 
-__int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD *a4, char a5, KPROCESSOR_MODE a6)
+__int64 __fastcall PsOpenProcess(
+        unsigned __int64 a1,
+        int a2,
+        OBJECT_ATTRIBUTES *a3,
+        _OWORD *a4,
+        char a5,
+        KPROCESSOR_MODE a6)
 {
   int v9; // r14d
   bool v10; // cl
@@ -36,7 +42,7 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
   struct _KPROCESS *v18; // rdx
   KPROCESSOR_MODE v19; // dl
   NTSTATUS v20; // eax
-  __int64 v22; // rcx
+  unsigned __int64 v22; // rcx
   char v23; // [rsp+42h] [rbp-306h] BYREF
   KPROCESSOR_MODE v24; // [rsp+43h] [rbp-305h] BYREF
   ULONG HandleAttributes; // [rsp+44h] [rbp-304h]
@@ -91,10 +97,10 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
       v22 = 0x7FFFFFFF0000LL;
     }
     *(_QWORD *)v22 = *(_QWORD *)v22;
-    if ( (a3 & 3) == 0 )
+    if ( ((unsigned __int8)a3 & 3) == 0 )
     {
-      v10 = *(_QWORD *)(a3 + 16) != 0LL;
-      HandleAttributes = *(_DWORD *)(a3 + 24) & 0x1DF2;
+      v10 = a3->ObjectName != 0LL;
+      HandleAttributes = a3->Attributes & 0x1DF2;
       if ( !a4 )
       {
         v13 = 0;
@@ -111,14 +117,14 @@ LABEL_32:
     }
     ExRaiseDatatypeMisalignment();
   }
-  v10 = *(_QWORD *)(a3 + 16) != 0LL;
+  v10 = a3->ObjectName != 0LL;
   v11 = 73714;
   AccessMode = a6;
   if ( a6 )
   {
     v11 = 7666;
   }
-  HandleAttributes = *(_DWORD *)(a3 + 24) & v11;
+  HandleAttributes = a3->Attributes & v11;
   if ( a4 )
   {
     *(_OWORD *)ProcessId = *a4;
@@ -137,7 +143,7 @@ LABEL_6:
   {
     if ( ProcessId[1] )
     {
-      v14 = PsLookupProcessThreadByCid((__int64)ProcessId, &Process, &Object);
+      v14 = PsLookupProcessThreadByCid((UNICODE_STRING *)ProcessId, &Process, &Object);
       if ( v14 < 0 )
       {
         goto LABEL_21;

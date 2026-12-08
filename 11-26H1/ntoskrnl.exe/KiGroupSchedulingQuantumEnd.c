@@ -60,27 +60,27 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, __int64 *a2, __in
   bool v33; // zf
   __int64 v34; // r15
   _BYTE *v35; // rcx
-  __int64 v36; // rbp
+  struct _KTHREAD *v36; // rbp
   char v37; // di
   __int16 v38; // dx
   __int64 *v39; // r12
   __int64 v40; // rbp
   _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // r12
   char v42; // al
-  __int64 v43; // rsi
+  _KPRCB *v43; // rsi
   unsigned __int8 TargetType; // al
   unsigned __int8 v45; // al
   unsigned int v46; // eax
   unsigned int v47; // r8d
   __int64 v48; // rcx
-  __int64 v49; // rcx
-  __int64 v50; // rdx
+  __int64 Group; // rcx
+  unsigned __int64 GroupSetMember; // rdx
   unsigned int SingleTargetIndex; // eax
   unsigned int v52; // r8d
   __int64 v53; // rcx
   int v54; // edx
   _DWORD *SchedulerAssist; // rcx
-  __int64 v56; // r12
+  __int64 Number; // r12
   __int64 v57; // rcx
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *RescheduleContextEntryForPrcb; // r8
   unsigned __int8 AllCompareThreadStateFlags; // dl
@@ -271,7 +271,7 @@ LABEL_32:
           StaticRescheduleContext = a1->StaticRescheduleContext;
           v70.Next = 0LL;
           memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-          KiStartRescheduleContext((__int64)StaticRescheduleContext, v74, 0LL);
+          KiStartRescheduleContext(StaticRescheduleContext, v74, 0LL);
           if ( !v20 || v71 )
           {
             if ( v72 && v71 && v18 )
@@ -383,7 +383,7 @@ LABEL_126:
               v35[1] = 0;
             }
           }
-          v36 = v75;
+          v36 = (struct _KTHREAD *)v75;
           v37 = 0;
           v73 = 0;
           if ( *(char *)(v75 + 195) < 16
@@ -413,10 +413,10 @@ LABEL_126:
           while ( 2 )
           {
             v42 = StaticRescheduleContext->ProcessorEntries[v40].___u6[0];
-            v43 = (__int64)StaticRescheduleContext->ProcessorEntries[v40].Prcb;
+            v43 = StaticRescheduleContext->ProcessorEntries[v40].Prcb;
             if ( (v42 & 0x10) == 0 )
             {
-              if ( (v42 & 8) != 0 && *(_BYTE *)(v43 + 7) )
+              if ( (v42 & 8) != 0 && v43->IdleHalt )
               {
                 TargetType = a1->DeferredDispatchInterrupts.TargetType;
                 if ( !TargetType )
@@ -428,7 +428,7 @@ LABEL_126:
                   goto LABEL_94;
                 }
                 SingleTargetIndex = a1->DeferredDispatchInterrupts.SingleTargetIndex;
-                if ( SingleTargetIndex != *(_DWORD *)(v43 + 36) )
+                if ( SingleTargetIndex != v43->Number )
                 {
                   a1->DeferredDispatchInterrupts.TargetType = 2;
                   v52 = *((_DWORD *)KiGlobalState + SingleTargetIndex);
@@ -444,18 +444,18 @@ LABEL_93:
                     a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Bitmap[(unsigned int)v53] = a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Bitmap[v53] | (1LL << (v52 & 0x3F));
                   }
 LABEL_94:
-                  v49 = *(unsigned __int8 *)(v43 + 208);
-                  v50 = *(_QWORD *)(v43 + 200);
-                  if ( a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count > (unsigned __int16)v49 )
+                  Group = v43->Group;
+                  GroupSetMember = v43->GroupSetMember;
+                  if ( a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count > (unsigned __int16)Group )
                   {
 LABEL_95:
-                    a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Bitmap[v49] |= v50;
+                    a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Bitmap[Group] |= GroupSetMember;
                     goto LABEL_61;
                   }
 LABEL_88:
-                  if ( a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Size > (unsigned __int16)v49 )
+                  if ( a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Size > (unsigned __int16)Group )
                   {
-                    a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count = v49 + 1;
+                    a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count = Group + 1;
                     goto LABEL_95;
                   }
                 }
@@ -467,13 +467,13 @@ LABEL_61:
               }
               if ( (*(_BYTE *)(v34 + 40 * v40 + 35) & 4) != 0 )
               {
-                if ( *(_QWORD *)(v43 + 36728) )
+                if ( v43->SchedulerAssist )
                 {
                   if ( a1->SchedulerAssist )
                   {
-                    if ( a1 != (struct _KPRCB *)v43 )
+                    if ( a1 != v43 )
                     {
-                      v54 = **(_DWORD **)(v43 + 36728);
+                      v54 = *(_DWORD *)v43->SchedulerAssist;
                       if ( (v54 & 0x100000) != 0
                         || (v54 & 0x40000) != 0
                         && (unsigned __int8)v54 < StaticRescheduleContext->ProcessorEntries[v40].KickPriority )
@@ -481,18 +481,18 @@ LABEL_61:
                         v33 = HvlpVirtualProcessorsIdentityMapped == 0;
                         SchedulerAssist = a1->SchedulerAssist;
                         SchedulerAssist[3] = 2;
-                        v56 = *(unsigned int *)(v43 + 36);
+                        Number = v43->Number;
                         if ( v33 )
                         {
                           v34 = (__int64)v71;
-                          LODWORD(v56) = (unsigned __int8)byte_140FC8141[2 * (unsigned int)v56] | ((unsigned __int8)HvlpVirtualProcessorMapping[2 * v56] << 6);
+                          LODWORD(Number) = (unsigned __int8)byte_140FC8141[2 * (unsigned int)Number] | ((unsigned __int8)HvlpVirtualProcessorMapping[2 * Number] << 6);
                         }
-                        SchedulerAssist[2] = v56;
+                        SchedulerAssist[2] = Number;
                         if ( (BYTE4(xmmword_140FC1C10) & 0x20) != 0 )
                         {
-                          EtwTraceXSchedulerPriorityKickSend(*(_DWORD *)(v43 + 36), 2);
+                          EtwTraceXSchedulerPriorityKickSend(v43->Number, 2);
                         }
-                        __writemsr(0x400000C2u, (unsigned int)v56);
+                        __writemsr(0x400000C2u, (unsigned int)Number);
                       }
                     }
                   }
@@ -508,13 +508,13 @@ LABEL_61:
                 v37 = v73;
                 p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
 LABEL_69:
-                KiFlushSoftwareInterruptBatch((char *)p_DeferredDispatchInterrupts);
-                v36 = v75;
+                KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
+                v36 = (struct _KTHREAD *)v75;
                 v39 = v74;
 LABEL_70:
                 if ( p_TracingListEntry )
                 {
-                  KiProcessScbTracingList((__int64)a1, &v69);
+                  KiProcessScbTracingList(a1, &v69);
                 }
                 if ( v70.Next )
                 {
@@ -524,7 +524,7 @@ LABEL_70:
                 {
                   KiInsertDeferredPreemptionApc((__int64)a1, v36, 0);
                 }
-                KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 1, v39);
+                KiAcquirePrcbLocksForIsolationUnit(a1, 1, v39);
                 return;
               }
               continue;
@@ -536,13 +536,13 @@ LABEL_70:
           {
 LABEL_60:
             a1->DeferredDispatchInterrupts.TargetType = 1;
-            a1->DeferredDispatchInterrupts.SingleTargetIndex = *(_DWORD *)(v43 + 36);
+            a1->DeferredDispatchInterrupts.SingleTargetIndex = v43->Number;
             goto LABEL_61;
           }
           if ( v45 == 1 )
           {
             v46 = a1->DeferredDispatchInterrupts.SingleTargetIndex;
-            if ( v46 == *(_DWORD *)(v43 + 36) )
+            if ( v46 == v43->Number )
             {
               goto LABEL_61;
             }
@@ -563,9 +563,9 @@ LABEL_86:
               a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Bitmap[(unsigned int)v48] = a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Bitmap[v48] | (1LL << (v47 & 0x3F));
             }
           }
-          v49 = *(unsigned __int8 *)(v43 + 208);
-          v50 = *(_QWORD *)(v43 + 200);
-          if ( a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count > (unsigned __int16)v49 )
+          Group = v43->Group;
+          GroupSetMember = v43->GroupSetMember;
+          if ( a1->DeferredDispatchInterrupts.MultipleTargetAffinity.Count > (unsigned __int16)Group )
           {
             goto LABEL_95;
           }

@@ -19,7 +19,7 @@
 __int64 __fastcall TaskViewFrame::CreateListViewModel(__int64 a1, __int64 a2, __int64 a3, void **a4)
 {
   BOOL v5; // esi
-  CWin32ApplicationView *v6; // rbx
+  struct IUnknown *v6; // rbx
   CWin32ApplicationView *v7; // r14
   CWin32ApplicationView *v8; // rbx
   int v9; // eax
@@ -34,7 +34,7 @@ __int64 __fastcall TaskViewFrame::CreateListViewModel(__int64 a1, __int64 a2, __
   __int64 v18; // rcx
   __int64 v19; // r8
   void **v20; // r9
-  CWin32ApplicationView *v21; // rdi
+  struct IUnknown *v21; // rdi
   __int64 v22; // rbx
   CWin32ApplicationView *v24; // [rsp+60h] [rbp+30h] BYREF
   CWin32ApplicationView *v25; // [rsp+68h] [rbp+38h]
@@ -43,15 +43,15 @@ __int64 __fastcall TaskViewFrame::CreateListViewModel(__int64 a1, __int64 a2, __
 
   v5 = (*(_DWORD *)(a1 + 64) & 1) == 0;
   v24 = 0LL;
-  v6 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
-                                  a1,
-                                  a2,
-                                  a3,
-                                  a4);
-  v24 = v6;
-  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v6);
+  v6 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
+                            a1,
+                            a2,
+                            a3,
+                            a4);
+  v24 = (CWin32ApplicationView *)v6;
+  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v6);
   v25 = v7;
-  __abi_winrt_ptr_dtor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
   v8 = (CWin32ApplicationView *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, CWin32ApplicationView **))(a1 + 88));
   v24 = v8;
   v9 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v7 + 56LL))(v7, v8);
@@ -83,14 +83,14 @@ __int64 __fastcall TaskViewFrame::CreateListViewModel(__int64 a1, __int64 a2, __
   __abi_winrt_ptr_dtor(v16);
   __abi_winrt_ptr_dtor(v15);
   v24 = 0LL;
-  v21 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
-                                   v18,
-                                   (__int64)v7,
-                                   v19,
-                                   v20);
-  v24 = v21;
-  v22 = __abi_winrt_ptr_ctor((__int64)v21);
-  __abi_winrt_ptr_dtor(v21);
+  v21 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
+                             v18,
+                             (__int64)v7,
+                             v19,
+                             v20);
+  v24 = (CWin32ApplicationView *)v21;
+  v22 = __abi_winrt_ptr_ctor(v21);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v21);
   __abi_winrt_ptr_dtor(v7);
   return v22;
 }

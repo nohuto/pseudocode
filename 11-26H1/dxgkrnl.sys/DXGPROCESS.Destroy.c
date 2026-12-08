@@ -78,67 +78,71 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   __int64 v11; // rcx
   _KPROCESS *CurrentProcess; // rax
   NTSTATUS ProcessExitStatus; // ebx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
   unsigned int CurrentProcessSessionId; // eax
-  _QWORD *v15; // r14
-  __int64 v16; // rbx
-  __int64 v17; // r15
-  __int64 v18; // r9
-  unsigned __int64 *v19; // rsi
-  const char *v20; // rdx
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  _QWORD *v24; // rax
-  const char *v25; // rdx
-  unsigned __int64 *v26; // rcx
+  _QWORD *v19; // r14
+  __int64 v20; // rbx
+  __int64 v21; // r15
+  __int64 v22; // r9
+  unsigned __int64 *v23; // rsi
+  const char *v24; // rdx
+  __int64 v25; // rax
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  _QWORD *v28; // rax
+  const char *v29; // rdx
+  unsigned __int64 *v30; // rcx
   OUTPUTDUPL_MGR *RemoteOutputDuplMgr; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  _QWORD *v31; // rbx
-  __int64 v32; // rsi
-  __int64 v33; // r14
-  DXGVIRTUALMACHINE *v34; // rcx
-  DXGVIRTUALMACHINE *v35; // rcx
-  int v36; // edx
-  unsigned int v37; // ecx
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // r8
+  _QWORD *v35; // rbx
+  __int64 v36; // rsi
+  __int64 v37; // r14
+  DXGVIRTUALMACHINE *v38; // rcx
+  DXGVIRTUALMACHINE *v39; // rcx
+  int v40; // edx
+  unsigned int v41; // ecx
   unsigned int i; // esi
-  int v39; // eax
-  int v40; // eax
+  int v43; // eax
+  int v44; // eax
   struct DXGPROTECTEDSESSION *EntryObject; // rbx
-  unsigned int v42; // eax
-  __int64 v43; // rbx
-  DXGKEYEDMUTEX *v44; // rcx
-  __int64 v45; // rdx
-  DXGSYNCOBJECT *v46; // rbx
-  unsigned int v47; // r15d
-  PERESOURCE *v48; // rax
-  struct DXGGLOBAL *v49; // rax
+  unsigned int v46; // eax
+  __int64 v47; // rbx
+  DXGKEYEDMUTEX *v48; // rcx
+  __int64 v49; // rdx
+  DXGSYNCOBJECT *v50; // rbx
+  unsigned int v51; // r15d
+  PERESOURCE *v52; // rax
+  struct DXGGLOBAL *v53; // rax
   unsigned int j; // esi
-  int v51; // eax
-  unsigned int v52; // ebx
-  DXGSHAREDVMOBJECT *v53; // rax
-  struct DXGPROCESS *v54; // rbx
-  unsigned int v55; // ebx
+  int v55; // eax
+  unsigned int v56; // ebx
+  DXGSHAREDVMOBJECT *v57; // rax
+  struct DXGPROCESS *v58; // rbx
+  unsigned int v59; // ebx
   int EntryType; // eax
-  DXGK_TRANSPORT_BUFFER *v57; // rax
-  unsigned int v58; // eax
-  DXGGLOBAL *v59; // rax
-  DXGGLOBAL *v60; // rax
-  DXGSESSIONDATA *v61; // rax
-  __int64 v62; // rdx
-  __int64 v63; // r8
-  struct DXGGLOBAL *v64; // rax
-  int v65; // eax
-  struct DXGGLOBAL *v66; // rax
-  __int64 v67; // rax
-  __int64 v68; // rcx
-  struct DXGGLOBAL *v69; // rax
-  __int64 v70; // [rsp+28h] [rbp-D8h]
-  __int64 v71; // [rsp+30h] [rbp-D0h]
-  _BYTE v72[12]; // [rsp+54h] [rbp-ACh] BYREF
+  DXGK_TRANSPORT_BUFFER *v61; // rax
+  unsigned int v62; // eax
+  DXGGLOBAL *v63; // rax
+  DXGGLOBAL *v64; // rax
+  DXGSESSIONDATA *v65; // rax
+  __int64 v66; // rdx
+  __int64 v67; // r8
+  struct DXGGLOBAL *v68; // rax
+  int v69; // eax
+  struct DXGGLOBAL *v70; // rax
+  __int64 v71; // rax
+  __int64 v72; // rcx
+  struct DXGGLOBAL *v73; // rax
+  __int64 v74; // [rsp+28h] [rbp-D8h]
+  __int64 v75; // [rsp+30h] [rbp-D0h]
+  _BYTE v76[12]; // [rsp+54h] [rbp-ACh] BYREF
   LARGE_INTEGER Interval; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v74[160]; // [rsp+A0h] [rbp-60h] BYREF
+  _BYTE v78[160]; // [rsp+A0h] [rbp-60h] BYREF
 
   v3 = *((_DWORD *)this + 102);
   v4 = 0;
@@ -153,7 +157,7 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
     Interval.QuadPart = 0LL;
     CurrentProcess = (_KPROCESS *)PsGetCurrentProcess(v11, v10);
     ProcessExitStatus = PsGetProcessExitStatus(CurrentProcess);
-    CurrentProcessSessionId = PsGetCurrentProcessSessionId();
+    CurrentProcessSessionId = PsGetCurrentProcessSessionId(v15, v14, v16, v17);
     DxgkLogCodePointPacketForSession(115, CurrentProcessSessionId, ProcessExitStatus, 0, 0, 0LL);
   }
   while ( *((_DWORD *)this + 106) )
@@ -161,41 +165,41 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
     Interval.QuadPart = -100000LL;
     KeDelayExecutionThread(0, 0, &Interval);
   }
-  v72[1] = 0;
-  DXGCRITICALREGION::Enter((DXGCRITICALREGION *)v72);
+  v76[1] = 0;
+  DXGCRITICALREGION::Enter((DXGCRITICALREGION *)v76);
   if ( (*((_BYTE *)this + 408) & 1) != 0 && (*((_DWORD *)this + 102) & 0x100) == 0 )
   {
     DxgkDestroyCsrssProcess();
   }
-  v15 = (_QWORD *)((char *)this + 320);
-  if ( (_QWORD *)*v15 != v15 )
+  v19 = (_QWORD *)((char *)this + 320);
+  if ( (_QWORD *)*v19 != v19 )
   {
     if ( !a3 )
     {
       DXGPROCESS::ReleaseVidPnSourceOwners(this, a2);
     }
-    while ( (_QWORD *)*v15 != v15 )
+    while ( (_QWORD *)*v19 != v19 )
     {
-      v16 = (*v15 - 24LL) & ((unsigned __int128)-(__int128)(unsigned __int64)*v15 >> 64);
-      v17 = *(_QWORD *)(*(_QWORD *)(v16 + 0x10) + 16LL);
-      OutputDuplProcessTerminateForWddm((PERESOURCE *)v17, *(PERESOURCE **)(v16 + 0x768));
-      COREDEVICEACCESS::COREDEVICEACCESS((__int64)v74, v16, 2, v18, 0);
-      v19 = *(unsigned __int64 **)(v17 + 3240);
-      if ( *(_DWORD *)(v16 + 464) == 2 )
+      v20 = (*v19 - 24LL) & ((unsigned __int128)-(__int128)(unsigned __int64)*v19 >> 64);
+      v21 = *(_QWORD *)(*(_QWORD *)(v20 + 0x10) + 16LL);
+      OutputDuplProcessTerminateForWddm((PERESOURCE *)v21, *(PERESOURCE **)(v20 + 0x768));
+      COREDEVICEACCESS::COREDEVICEACCESS((__int64)v78, v20, 2, v22, 0);
+      v23 = *(unsigned __int64 **)(v21 + 3240);
+      if ( *(_DWORD *)(v20 + 464) == 2 )
       {
         v4 = 1;
         KeEnterCriticalRegion();
-        ExAcquirePushLockExclusiveEx(v19 + 6, 0);
-        v19[7] = (unsigned __int64)KeGetCurrentThread();
+        ExAcquirePushLockExclusiveEx(v23 + 6, 0);
+        v23[7] = (unsigned __int64)KeGetCurrentThread();
       }
       else
       {
         KeEnterCriticalRegion();
-        ExAcquirePushLockExclusiveEx(v19 + 3, 0);
-        v19[4] = (unsigned __int64)KeGetCurrentThread();
+        ExAcquirePushLockExclusiveEx(v23 + 3, 0);
+        v23[4] = (unsigned __int64)KeGetCurrentThread();
       }
-      COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v74, v20);
-      if ( !*(_QWORD *)(v17 + 3240) )
+      COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v78, v24);
+      if ( !*(_QWORD *)(v21 + 3240) )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 2166;
@@ -210,56 +214,56 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
           0LL,
           0LL);
       }
-      if ( *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v16 + 16) + 16LL) + 200LL) == 4 )
+      if ( *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v20 + 16) + 16LL) + 200LL) == 4 )
       {
-        v21 = v16 + 32;
-        v22 = (v16 + 24) & -(__int64)(v16 != 0);
-        if ( !v16 )
+        v25 = v20 + 32;
+        v26 = (v20 + 24) & -(__int64)(v20 != 0);
+        if ( !v20 )
         {
-          v21 = 8LL;
+          v25 = 8LL;
         }
-        v23 = *(_QWORD *)v22;
-        if ( *(_QWORD *)(*(_QWORD *)v22 + 8LL) != v22 || (v24 = *(_QWORD **)v21, *v24 != v22) )
+        v27 = *(_QWORD *)v26;
+        if ( *(_QWORD *)(*(_QWORD *)v26 + 8LL) != v26 || (v28 = *(_QWORD **)v25, *v28 != v26) )
         {
           __fastfail(3u);
         }
-        *v24 = v23;
-        *(_QWORD *)(v23 + 8) = v24;
+        *v28 = v27;
+        *(_QWORD *)(v27 + 8) = v28;
       }
       else
       {
-        if ( *(_DWORD *)(v16 + 608) == 1 )
+        if ( *(_DWORD *)(v20 + 608) == 1 )
         {
-          COREDEVICEACCESS::Release((COREDEVICEACCESS *)v74);
+          COREDEVICEACCESS::Release((COREDEVICEACCESS *)v78);
           DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED(
             (DXGADAPTERSTOPRESETLOCKSHARED *)&Interval,
-            (struct DXGADAPTER *)v17,
+            (struct DXGADAPTER *)v21,
             1);
-          if ( *(_DWORD *)(v17 + 200) == 1 )
+          if ( *(_DWORD *)(v21 + 200) == 1 )
           {
-            DXGDEVICE::FlushScheduler((_QWORD *)v16, 4, 0xFFFFFFFD, 0);
+            DXGDEVICE::FlushScheduler((_QWORD *)v20, 4, 0xFFFFFFFD, 0);
           }
           DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)&Interval);
-          COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v74, v25);
+          COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v78, v29);
           DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)&Interval);
         }
-        ADAPTER_RENDER::DestroyDevice(*(DXGADAPTER ***)(v17 + 3240), (struct DXGDEVICE *)v16, 0LL);
+        ADAPTER_RENDER::DestroyDevice(*(DXGADAPTER ***)(v21 + 3240), (struct DXGDEVICE *)v20, 0LL);
       }
       if ( v4 )
       {
         v4 = 0;
-        v26 = v19 + 6;
-        v19[7] = 0LL;
+        v30 = v23 + 6;
+        v23[7] = 0LL;
       }
       else
       {
         v4 = 0;
-        v26 = v19 + 3;
-        v19[4] = 0LL;
+        v30 = v23 + 3;
+        v23[4] = 0LL;
       }
-      ExReleasePushLockExclusiveEx(v26, 0);
+      ExReleasePushLockExclusiveEx(v30, 0);
       KeLeaveCriticalRegion();
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v74);
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v78);
     }
   }
   RemoteOutputDuplMgr = FindRemoteOutputDuplMgr();
@@ -269,21 +273,21 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   }
   else
   {
-    WdLogNewEntry5_WdTrace(v29, v28, v30);
+    WdLogNewEntry5_WdTrace(v33, v32, v34);
     WdLogGlobalForLineNumber = 3071;
   }
   OutputDuplProcessTerminateForSession();
-  v31 = (_QWORD *)((char *)this + 344);
-  if ( (_QWORD *)*v31 != v31 )
+  v35 = (_QWORD *)((char *)this + 344);
+  if ( (_QWORD *)*v35 != v35 )
   {
     DXGFASTMUTEX::Acquire((DXGPROCESS *)((char *)this + 360));
-    while ( (_QWORD *)*v31 != v31 )
+    while ( (_QWORD *)*v35 != v35 )
     {
-      v32 = (*v31 - 24LL) & -(__int64)(*v31 != 0LL);
-      v33 = *(_QWORD *)(*(_QWORD *)(v32 + 0x10) + 16LL);
-      COREACCESS::COREACCESS((COREACCESS *)&Interval, (struct DXGADAPTER *const)v33);
+      v36 = (*v35 - 24LL) & -(__int64)(*v35 != 0LL);
+      v37 = *(_QWORD *)(*(_QWORD *)(v36 + 0x10) + 16LL);
+      COREACCESS::COREACCESS((COREACCESS *)&Interval, (struct DXGADAPTER *const)v37);
       COREACCESS::AcquireShared((COREACCESS *)&Interval, 0LL);
-      if ( !*(_QWORD *)(v33 + 3232) )
+      if ( !*(_QWORD *)(v37 + 3232) )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 2241;
@@ -298,16 +302,16 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
           0LL,
           0LL);
       }
-      if ( *(_DWORD *)(v33 + 200) == 4 )
+      if ( *(_DWORD *)(v37 + 200) == 4 )
       {
-        DXGPROCESS::RemoveCopyProtection((struct _KTHREAD **)this, (struct DXGCOPYPROTECTION *)v32);
+        DXGPROCESS::RemoveCopyProtection((struct _KTHREAD **)this, (struct DXGCOPYPROTECTION *)v36);
       }
       else
       {
         ADAPTER_DISPLAY::DestroyCopyProtection(
-          *(DXGADAPTER ***)(v33 + 3232),
-          *(_DWORD *)(v32 + 52),
-          *(_DWORD *)(v32 + 48));
+          *(DXGADAPTER ***)(v37 + 3232),
+          *(_DWORD *)(v36 + 52),
+          *(_DWORD *)(v36 + 48));
       }
       COREACCESS::~COREACCESS((COREACCESS *)&Interval);
     }
@@ -315,42 +319,42 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   }
   if ( (*((_DWORD *)this + 102) & 0x80u) != 0 )
   {
-    v34 = (DXGVIRTUALMACHINE *)*((_QWORD *)this + 74);
-    if ( v34 )
+    v38 = (DXGVIRTUALMACHINE *)*((_QWORD *)this + 74);
+    if ( v38 )
     {
-      DXGVIRTUALMACHINE::FlushDevicesForTermination(v34);
+      DXGVIRTUALMACHINE::FlushDevicesForTermination(v38);
     }
-    v35 = (DXGVIRTUALMACHINE *)*((_QWORD *)this + 74);
-    if ( v35 )
+    v39 = (DXGVIRTUALMACHINE *)*((_QWORD *)this + 74);
+    if ( v39 )
     {
-      DXGVIRTUALMACHINE::PauseVmBusChannels(v35);
+      DXGVIRTUALMACHINE::PauseVmBusChannels(v39);
     }
   }
-  v36 = *((_DWORD *)this + 75);
-  v37 = *((_DWORD *)this + 74);
-  if ( v36 != v37 && v37 )
+  v40 = *((_DWORD *)this + 75);
+  v41 = *((_DWORD *)this + 74);
+  if ( v40 != v41 && v41 )
   {
-    for ( i = 0; i < v37; ++i )
+    for ( i = 0; i < v41; ++i )
     {
-      v39 = HMGRTABLE::GetEntryType((__int64)this + 280, i) - 8;
-      if ( v39 )
+      v43 = HMGRTABLE::GetEntryType((__int64)this + 280, i) - 8;
+      if ( v43 )
       {
-        v40 = v39 - 1;
-        if ( v40 )
+        v44 = v43 - 1;
+        if ( v44 )
         {
-          if ( v40 == 5 )
+          if ( v44 == 5 )
           {
             EntryObject = (struct DXGPROTECTEDSESSION *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), i);
-            v42 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), i);
-            DXGPROTECTEDSESSION::DestroyProtectedSession(EntryObject, v42);
+            v46 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), i);
+            DXGPROTECTEDSESSION::DestroyProtectedSession(EntryObject, v46);
           }
         }
         else
         {
           HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), i);
-          v43 = (unsigned int)HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), i);
-          DXGKEYEDMUTEX::SignalAbandoned(v44, v43);
-          if ( !DXGKEYEDMUTEX::DestroyHandle((unsigned int)v43, v45) )
+          v47 = (unsigned int)HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), i);
+          DXGKEYEDMUTEX::SignalAbandoned(v48, v47);
+          if ( !DXGKEYEDMUTEX::DestroyHandle((unsigned int)v47, v49) )
           {
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 2324;
@@ -360,47 +364,47 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
       }
       else
       {
-        v46 = (DXGSYNCOBJECT *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), i);
-        v47 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), i);
+        v50 = (DXGSYNCOBJECT *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), i);
+        v51 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), i);
         if ( (*((_DWORD *)this + 102) & 0x80) != 0 )
         {
-          v49 = DXGGLOBAL::GetGlobal();
-          DXGSYNCOBJECTLOCK::DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)&Interval, v49, 0);
+          v53 = DXGGLOBAL::GetGlobal();
+          DXGSYNCOBJECTLOCK::DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)&Interval, v53, 0);
           DXGSYNCOBJECTLOCK::AcquireExclusive((DXGSYNCOBJECTLOCK *)&Interval);
-          DXGSYNCOBJECT::SetVmSyncObject(v46, 0LL);
-          *((_DWORD *)v46 + 20) = 0;
-          DXGPROCESS::FreeHandleSafe(this, v47);
+          DXGSYNCOBJECT::SetVmSyncObject(v50, 0LL);
+          *((_DWORD *)v50 + 20) = 0;
+          DXGPROCESS::FreeHandleSafe(this, v51);
           DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK((DXGSYNCOBJECTLOCK *)&Interval);
         }
         else
         {
-          v48 = (PERESOURCE *)DXGGLOBAL::GetGlobal();
-          DXGGLOBAL::DestroySyncObject(v48, v46, v47);
+          v52 = (PERESOURCE *)DXGGLOBAL::GetGlobal();
+          DXGGLOBAL::DestroySyncObject(v52, v50, v51);
         }
       }
-      v37 = *((_DWORD *)this + 74);
+      v41 = *((_DWORD *)this + 74);
     }
-    v36 = *((_DWORD *)this + 75);
+    v40 = *((_DWORD *)this + 75);
   }
-  if ( (*((_DWORD *)this + 102) & 0x80u) != 0 && v36 != v37 && v37 )
+  if ( (*((_DWORD *)this + 102) & 0x80u) != 0 && v40 != v41 && v41 )
   {
-    for ( j = 0; j < v37; ++j )
+    for ( j = 0; j < v41; ++j )
     {
-      v51 = HMGRTABLE::GetEntryType((__int64)this + 280, j) - 12;
-      if ( v51 )
+      v55 = HMGRTABLE::GetEntryType((__int64)this + 280, j) - 12;
+      if ( v55 )
       {
-        if ( v51 == 1 )
+        if ( v55 == 1 )
         {
-          v52 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), j);
-          v53 = (DXGSHAREDVMOBJECT *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), j);
-          DXGSHAREDVMOBJECT::ReleaseReference(v53);
-          DXGPROCESS::FreeHandleSafe(this, v52);
+          v56 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), j);
+          v57 = (DXGSHAREDVMOBJECT *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), j);
+          DXGSHAREDVMOBJECT::ReleaseReference(v57);
+          DXGPROCESS::FreeHandleSafe(this, v56);
         }
       }
       else
       {
-        v54 = (struct DXGPROCESS *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), j);
-        if ( (*((_DWORD *)v54 + 102) & 0x100) == 0 )
+        v58 = (struct DXGPROCESS *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), j);
+        if ( (*((_DWORD *)v58 + 102) & 0x100) == 0 )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 2363;
@@ -415,30 +419,30 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
             0LL,
             0LL);
         }
-        CEnsureCurrentDxgProcess::CEnsureCurrentDxgProcess((CEnsureCurrentDxgProcess *)&Interval, v54, 1);
-        DXGPROCESS::DestroyDxgProcess(v54);
+        CEnsureCurrentDxgProcess::CEnsureCurrentDxgProcess((CEnsureCurrentDxgProcess *)&Interval, v58, 1);
+        DXGPROCESS::DestroyDxgProcess(v58);
         CEnsureCurrentDxgProcess::~CEnsureCurrentDxgProcess((CEnsureCurrentDxgProcess *)&Interval);
       }
-      v37 = *((_DWORD *)this + 74);
+      v41 = *((_DWORD *)this + 74);
     }
   }
-  if ( *((_DWORD *)this + 75) != v37 && v37 )
+  if ( *((_DWORD *)this + 75) != v41 && v41 )
   {
-    v55 = 0;
+    v59 = 0;
     do
     {
-      EntryType = HMGRTABLE::GetEntryType((__int64)this + 280, v55);
+      EntryType = HMGRTABLE::GetEntryType((__int64)this + 280, v59);
       if ( EntryType == 1 )
       {
-        v58 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), v55);
-        DXGADAPTER::DestroyHandle((struct _KTHREAD **)this, v58);
+        v62 = HMGRTABLE::BuildEntryHandle((DXGPROCESS *)((char *)this + 280), v59);
+        DXGADAPTER::DestroyHandle((struct _KTHREAD **)this, v62);
       }
       else if ( EntryType == 20 )
       {
-        v57 = (DXGK_TRANSPORT_BUFFER *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), v55);
-        if ( *((_BYTE *)v57 + 40) )
+        v61 = (DXGK_TRANSPORT_BUFFER *)HMGRTABLE::GetEntryObject((DXGPROCESS *)((char *)this + 280), v59);
+        if ( *((_BYTE *)v61 + 40) )
         {
-          DXGK_TRANSPORT_BUFFER::Destroy(v57);
+          DXGK_TRANSPORT_BUFFER::Destroy(v61);
         }
       }
       else if ( EntryType )
@@ -456,9 +460,9 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
           0LL,
           0LL);
       }
-      ++v55;
+      ++v59;
     }
-    while ( v55 < *((_DWORD *)this + 74) );
+    while ( v59 < *((_DWORD *)this + 74) );
   }
   if ( *((_QWORD *)this + 72) )
   {
@@ -472,8 +476,8 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   }
   if ( *((_BYTE *)this + 584) )
   {
-    v59 = DXGGLOBAL::GetGlobal();
-    if ( !DXGGLOBAL::GetSessionData(v59) )
+    v63 = DXGGLOBAL::GetGlobal();
+    if ( !DXGGLOBAL::GetSessionData(v63) )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 2426;
@@ -488,9 +492,9 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
         0LL,
         0LL);
     }
-    v60 = DXGGLOBAL::GetGlobal();
-    v61 = DXGGLOBAL::GetSessionData(v60);
-    if ( (int)DXGSESSIONDATA::VailGuestDisconnect(v61) < 0 )
+    v64 = DXGGLOBAL::GetGlobal();
+    v65 = DXGGLOBAL::GetSessionData(v64);
+    if ( (int)DXGSESSIONDATA::VailGuestDisconnect(v65) < 0 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 2428;
@@ -507,49 +511,49 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   }
   if ( (unsigned int)Feature_ExclusiveEngineAccess__private_IsEnabledDeviceUsageNoInline() && *((_BYTE *)this + 586) )
   {
-    v64 = DXGGLOBAL::GetGlobal();
+    v68 = DXGGLOBAL::GetGlobal();
     DXGGLOBAL::IterateAdaptersWithCallback(
-      (__int64)v64,
+      (__int64)v68,
       (__int64 (__fastcall *)(_QWORD *, __int64))ReleaseExclusiveEngineAccessForProcessCallback,
       (__int64)this,
       2);
   }
-  v65 = *((_DWORD *)this + 102);
+  v69 = *((_DWORD *)this + 102);
   if ( a3 )
   {
-    if ( (v65 & 0x80u) != 0 )
+    if ( (v69 & 0x80u) != 0 )
     {
-      DXGPROCESSVMWP::ResetVirtualMachine(this, v62, v63);
+      DXGPROCESSVMWP::ResetVirtualMachine(this, v66, v67);
     }
   }
-  else if ( (v65 & 0x40) != 0 )
+  else if ( (v69 & 0x40) != 0 )
   {
-    v66 = DXGGLOBAL::GetGlobal();
+    v70 = DXGGLOBAL::GetGlobal();
     DXGGLOBAL::IterateAdaptersWithCallback(
-      (__int64)v66,
+      (__int64)v70,
       (__int64 (__fastcall *)(_QWORD *, __int64))DestroyProcessCallback,
       (__int64)this,
       2);
   }
-  DXGCRITICALREGION::Leave((DXGCRITICALREGION *)v72);
+  DXGCRITICALREGION::Leave((DXGCRITICALREGION *)v76);
   if ( (*((_DWORD *)this + 102) & 0x100) != 0 )
   {
     DXGPROCESSVM::DestroyVmProcess(this);
   }
   else if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
   {
-    v67 = *((_QWORD *)this + 8);
-    if ( v67 )
+    v71 = *((_QWORD *)this + 8);
+    if ( v71 )
     {
-      v68 = *(_QWORD *)(v67 + 80);
+      v72 = *(_QWORD *)(v71 + 80);
     }
     else
     {
-      v68 = 0LL;
+      v72 = 0LL;
     }
-    LODWORD(v71) = *((_DWORD *)this + 102);
-    LODWORD(v70) = *((_DWORD *)this + 122);
-    McTemplateK0pxqt_EtwWriteTransfer(v68, &EventDestroyDxgProcess, (unsigned int)v70, this, v68, v70, v71);
+    LODWORD(v75) = *((_DWORD *)this + 102);
+    LODWORD(v74) = *((_DWORD *)this + 122);
+    McTemplateK0pxqt_EtwWriteTransfer(v72, &EventDestroyDxgProcess, (unsigned int)v74, this, v72, v74, v75);
   }
   if ( !a3 )
   {
@@ -557,9 +561,9 @@ void __fastcall DXGPROCESS::Destroy(DXGPROCESS *this, struct _DXGK_DISPLAY_SCENA
   }
   if ( *((_DWORD *)this + 122) )
   {
-    v69 = DXGGLOBAL::GetGlobal();
-    DXG_GUEST_GLOBAL_VMBUS::VmBusSendDestroyProcess(*((DXG_GUEST_GLOBAL_VMBUS **)v69 + 212), *((_DWORD *)this + 122));
+    v73 = DXGGLOBAL::GetGlobal();
+    DXG_GUEST_GLOBAL_VMBUS::VmBusSendDestroyProcess(*((DXG_GUEST_GLOBAL_VMBUS **)v73 + 212), *((_DWORD *)this + 122));
     *((_DWORD *)this + 122) = 0;
   }
-  DXGCRITICALREGION::~DXGCRITICALREGION((DXGCRITICALREGION *)v72);
+  DXGCRITICALREGION::~DXGCRITICALREGION((DXGCRITICALREGION *)v76);
 }

@@ -109,7 +109,7 @@ __int64 __fastcall PpmRegisterProfiles(unsigned __int8 a1, __int64 a2)
           while ( v5 );
         }
         PpmEventTraceProfiles(0);
-        PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+        PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
         PpmReleaseLock(&PpmPerfPolicyLock);
         PpmProfileStatus |= 1u;
       }

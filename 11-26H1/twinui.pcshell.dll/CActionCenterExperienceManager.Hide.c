@@ -30,7 +30,7 @@ __int64 __fastcall CActionCenterExperienceManager::Hide(CActionCenterExperienceM
   __int64 v6; // rcx
   volatile signed __int32 *v7; // r8
   int v8; // ebx
-  _QWORD v10[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v10; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v12; // [rsp+40h] [rbp+8h] BYREF
   CActionCenterExperienceManager *v13; // [rsp+48h] [rbp+10h] BYREF
@@ -64,13 +64,16 @@ __int64 __fastcall CActionCenterExperienceManager::Hide(CActionCenterExperienceM
         &v12,
         v3);
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v14);
-      v4 = lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(v10, (__int64)this, &v12);
+      v4 = lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(
+             &v10,
+             (__int64)this,
+             &v12);
       v8 = Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_c1a8a92f8f8f89c040eaa04a105f8019___(
              v6,
              v5,
              v7,
              v4);
-      AgileRegistrationList::Item::~Item((AgileRegistrationList::Item *)v10);
+      AgileRegistrationList::Item::~Item((AgileRegistrationList::Item *)&v10);
       if ( v8 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(

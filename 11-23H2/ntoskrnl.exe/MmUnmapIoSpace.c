@@ -90,7 +90,7 @@ void __stdcall MmUnmapIoSpace(PVOID BaseAddress, SIZE_T NumberOfBytes)
   v7 = ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( !v6 )
   {
-    MiReleasePtes(&qword_140C69A00, ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, (unsigned int)v4);
+    MiReleasePtes((__int64)&qword_140C69A00, ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, v4);
     return;
   }
   if ( (v2 & 0x1FFFFF) != 0 )
@@ -164,9 +164,9 @@ LABEL_23:
 LABEL_27:
   v7 -= 8LL * v9;
 LABEL_28:
-  if ( !(unsigned int)MiInsertCachedPte(&qword_140C69A00, v7, (unsigned int)v8) )
+  if ( !(unsigned int)MiInsertCachedPte((__int64)&qword_140C69A00, v7, v8) )
   {
-    MiFlushTbList(v17);
+    MiFlushTbList((__int64)v17);
 LABEL_9:
     MiUnmapLargePages(v3, v2, 9);
   }

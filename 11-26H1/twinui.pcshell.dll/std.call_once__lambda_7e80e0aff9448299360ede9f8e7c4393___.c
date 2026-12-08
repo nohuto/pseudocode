@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall std::call_once__lambda_7e80e0aff9448299360ede9f8e7c4393___(_RTL_RUN_ONCE *a1, __int64 a2)
 {
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   _RTL_RUN_ONCE *v5; // [rsp+20h] [rbp-38h] BYREF
   __int64 v6; // [rsp+28h] [rbp-30h]
   __int64 v7; // [rsp+30h] [rbp-28h] BYREF
@@ -29,7 +29,7 @@ void __fastcall std::call_once__lambda_7e80e0aff9448299360ede9f8e7c4393___(_RTL_
   {
     v5 = a1;
     v6 = 4LL;
-    v4 = winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>(&v7);
+    v4 = (struct IUnknown *)winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>(&v7);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a2 + 40LL), v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     LODWORD(v6) = 0;

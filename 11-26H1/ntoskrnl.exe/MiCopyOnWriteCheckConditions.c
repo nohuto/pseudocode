@@ -28,7 +28,7 @@ void __fastcall MiCopyOnWriteCheckConditions(__int64 a1, int a2, __int64 a3)
   __int64 Process; // rdi
   struct _KTHREAD *v5; // rax
   struct _KTHREAD *v6; // rdx
-  unsigned __int8 v7; // r8
+  __int64 v7; // r8
   char v8; // dl
 
   if ( a2 == -1073740748 )
@@ -42,7 +42,11 @@ void __fastcall MiCopyOnWriteCheckConditions(__int64 a1, int a2, __int64 a3)
       {
         if ( v5 != CurrentThread )
         {
-          LOCK_ADDRESS_SPACE_SHARED(CurrentThread, CurrentThread->ApcState.Process);
+          LOCK_ADDRESS_SPACE_SHARED(
+            (__int64)CurrentThread,
+            (__int64)CurrentThread->ApcState.Process,
+            a3,
+            (struct _KLOCK_ENTRIES *)a3);
           UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, Process);
         }
       }
@@ -61,12 +65,12 @@ void __fastcall MiCopyOnWriteCheckConditions(__int64 a1, int a2, __int64 a3)
     {
       v6 = KeGetCurrentThread();
       v7 = v6[1].SavedApcStateFill[15];
-      if ( v7 == 0xFF || (BYTE2(v6[1].Queue) & 1) != 0 )
+      if ( (_BYTE)v7 == 0xFF || (BYTE2(v6[1].Queue) & 1) != 0 )
       {
-        v7 = BYTE6(v6->ApcState.Process[3].PerProcessorCycleTimes);
+        LOBYTE(v7) = BYTE6(v6->ApcState.Process[3].PerProcessorCycleTimes);
       }
       v8 = 3;
-      if ( v7 == 0xFF )
+      if ( (_BYTE)v7 == 0xFF )
       {
         v8 = 1;
       }

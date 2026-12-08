@@ -21,7 +21,7 @@
 __int64 __fastcall MiMarkBootKernelStack(unsigned __int64 a1, unsigned __int64 a2)
 {
   unsigned __int64 v4; // rbx
-  char *AnyMultiplexedVm; // rbp
+  _KPROCESS *AnyMultiplexedVm; // rbp
   unsigned __int8 i; // r15
   unsigned __int64 v7; // rax
   __int64 v8; // rcx
@@ -35,8 +35,8 @@ __int64 __fastcall MiMarkBootKernelStack(unsigned __int64 a1, unsigned __int64 a
   v4 = 0LL;
   LODWORD(v13[1]) = 20;
   BYTE4(v13[0]) = 1;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
-  for ( i = MiLockWorkingSetShared((__int64)AnyMultiplexedVm); a1 < a2; a1 += 8LL )
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(4);
+  for ( i = MiLockWorkingSetShared(AnyMultiplexedVm); a1 < a2; a1 += 8LL )
   {
     if ( v4 )
     {

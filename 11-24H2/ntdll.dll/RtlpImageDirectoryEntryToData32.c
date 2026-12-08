@@ -11,7 +11,7 @@ __int64 __fastcall RtlpImageDirectoryEntryToData32(
         char a2,
         unsigned __int16 a3,
         _DWORD *a4,
-        __int64 a5,
+        PIMAGE_NT_HEADERS a5,
         _QWORD *a6)
 {
   __int64 v6; // rax
@@ -22,29 +22,29 @@ __int64 __fastcall RtlpImageDirectoryEntryToData32(
   __int64 v11; // rax
   __int64 v12; // rcx
 
-  if ( (unsigned int)a3 >= *(_DWORD *)(a5 + 116) )
+  if ( (unsigned int)a3 >= HIDWORD(a5->OptionalHeader.SizeOfHeapReserve) )
   {
     return 3221225485LL;
   }
   v6 = a3;
-  v7 = *(unsigned int *)(a5 + 8LL * a3 + 120);
+  v7 = *((unsigned int *)&a5->OptionalHeader.SizeOfHeapCommit + 2 * a3);
   if ( !(_DWORD)v7 )
   {
     return 3221225474LL;
   }
-  *a4 = *(_DWORD *)(a5 + 8 * v6 + 124);
-  if ( a2 || (unsigned int)v7 < *(_DWORD *)(a5 + 84) )
+  *a4 = *((_DWORD *)&a5->OptionalHeader.SizeOfHeapCommit + 2 * v6 + 1);
+  if ( a2 || (unsigned int)v7 < a5->OptionalHeader.SizeOfHeaders )
   {
     *a6 = a1 + v7;
     return 0LL;
   }
   else
   {
-    v8 = (unsigned int *)(a5 + *(unsigned __int16 *)(a5 + 20) + 24LL);
+    v8 = (unsigned int *)((char *)&a5->OptionalHeader.Magic + a5->FileHeader.SizeOfOptionalHeader);
     v9 = 0;
     for ( i = 0; ; ++i )
     {
-      if ( i >= *(unsigned __int16 *)(a5 + 6) )
+      if ( i >= a5->FileHeader.NumberOfSections )
       {
         *a6 = 0LL;
         return 3221225485LL;

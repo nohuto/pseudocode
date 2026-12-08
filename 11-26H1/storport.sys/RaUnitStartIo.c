@@ -89,10 +89,10 @@ void __fastcall RaUnitStartIo(__int64 a1, __int64 a2, __int64 a3, char a4)
   __int64 *v54; // r15
   __int64 v55; // rcx
   __int64 v56; // rax
-  __int64 (__fastcall *v57)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, __int64 (__fastcall *)(), __int64, _DWORD, __int64, int); // rax
+  __int64 (__fastcall *v57)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, _DWORD, __int64, int); // rax
   __int64 v58; // rcx
   __int64 v59; // rax
-  __int64 (__fastcall *v60)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, __int64 (__fastcall *)(), __int64, _DWORD); // rax
+  __int64 (__fastcall *v60)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, _DWORD); // rax
   PIRP v61; // rsi
   __int64 v62; // r14
   _IO_SECURITY_CONTEXT *v63; // rbx
@@ -485,10 +485,10 @@ LABEL_125:
     if ( (*(_BYTE *)(v6 + 136) & 2) != 0 )
     {
       StartingIndex = 0;
-      if ( IsZonedWriteRequest(v6, (__int64)Irp[0], 0LL, &StartingIndex) )
+      if ( IsZonedWriteRequest(v6, Irp[0], 0LL, &StartingIndex) )
       {
         RtlInterlockedClearBitRun((PRTL_BITMAP)(v6 + 3448), StartingIndex, 1u);
-        RaidUpdateZoneIoSubmission(v6 + 720, (__int64)v61, 0LL);
+        RaidUpdateZoneIoSubmission(v6 + 720, v61, 0LL);
       }
     }
     goto LABEL_86;
@@ -818,7 +818,7 @@ LABEL_48:
           v56 = *(_QWORD *)(v55 + 8);
           if ( v56 )
           {
-            v57 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, __int64 (__fastcall *)(), __int64, _DWORD, __int64, int))(v56 + 112);
+            v57 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, _DWORD, __int64, int))(v56 + 112);
             if ( v57 )
             {
               LOBYTE(v191) = v53;
@@ -843,7 +843,7 @@ LABEL_48:
                 v59 = *(_QWORD *)(v58 + 8);
                 if ( v59 )
                 {
-                  v60 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, __int64 (__fastcall *)(), __int64, _DWORD))(v59 + 88);
+                  v60 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD, unsigned int, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, _DWORD))(v59 + 88);
                   if ( v60 )
                   {
                     LOBYTE(v191) = v53;

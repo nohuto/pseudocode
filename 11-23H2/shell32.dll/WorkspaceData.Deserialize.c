@@ -25,7 +25,7 @@ __int64 __fastcall WorkspaceData::Deserialize(WorkspaceData *this, struct IStrea
 
   *(_DWORD *)v12 = 0;
   v11 = 0;
-  v4 = StreamHelper_Read<int>((__int64)&v11, (__int64)a2);
+  v4 = StreamHelper_Read<int>((__int64)&v11, a2);
   Icons = v4;
   if ( v4 < 0 )
   {
@@ -55,7 +55,7 @@ LABEL_11:
   {
     goto LABEL_6;
   }
-  v6 = StreamHelper_Read<int>((__int64)this + 56, (__int64)a2);
+  v6 = StreamHelper_Read<int>((__int64)this + 56, a2);
   Icons = v6;
   if ( v6 < 0 )
   {
@@ -69,7 +69,7 @@ LABEL_16:
     v9 = 33LL;
     goto LABEL_13;
   }
-  v6 = StreamHelper_Read<int>((__int64)this + 60, (__int64)a2);
+  v6 = StreamHelper_Read<int>((__int64)this + 60, a2);
   Icons = v6;
   if ( v6 < 0 )
   {

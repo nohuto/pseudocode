@@ -39,7 +39,7 @@ __int64 __fastcall CBackdropVisualImage::SetRootAndSourceRectangle(__int64 a1, _
     {
       *(_QWORD *)(a1 + 144) = v5;
     }
-    v7 = PixelAlign((int *)&v16[16], a3);
+    v7 = PixelAlign((int *)&v16[16], (_EVENT_DATA_DESCRIPTOR *)a3);
     do
     {
       *(float *)&v16[4 * v6] = (float)v7[v6];
@@ -67,7 +67,7 @@ __int64 __fastcall CBackdropVisualImage::SetRootAndSourceRectangle(__int64 a1, _
         (const struct D2D_MATRIX_3X2_F *)v16,
         v9);
       *(_OWORD *)&v16[16] = *(_OWORD *)v16;
-      v15 = PixelAlign((int *)v16, (float *)&v16[16]);
+      v15 = PixelAlign((int *)v16, (_EVENT_DATA_DESCRIPTOR *)&v16[16]);
       v11 = (float)v15[3] - (float)v15[1];
       *(double *)(a1 + 120) = (float)((float)v15[2] - (float)*v15);
     }

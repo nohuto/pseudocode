@@ -12,6 +12,6 @@ __int64 *__fastcall Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::ComPtr<ID
   __int64 *v1; // rbx
 
   v1 = *a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(*a1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)*a1);
   return v1;
 }

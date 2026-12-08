@@ -76,7 +76,7 @@ NTSTATUS __fastcall RaidCompleteWmiIrp(__int64 a1, __int64 a2)
   char v66; // [rsp+61h] [rbp-8h]
   char v67; // [rsp+61h] [rbp-8h]
   unsigned int v68; // [rsp+64h] [rbp-5h]
-  int v69; // [rsp+64h] [rbp-5h]
+  NTSTATUS v69; // [rsp+64h] [rbp-5h]
   unsigned int v70; // [rsp+68h] [rbp-1h]
   unsigned int v71; // [rsp+68h] [rbp-1h]
   unsigned int v72; // [rsp+68h] [rbp-1h]

@@ -17,7 +17,7 @@ __int64 __fastcall HUBUCX_ForwardRequestToUCX(_QWORD *a1)
   v2 = a1[57];
   v3 = *(_QWORD *)(*a1 + 32LL);
   (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 2008))(WdfDriverGlobals, v2);
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), _QWORD *))(WdfFunctions_01015 + 2080))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64), _QWORD *))(WdfFunctions_01015 + 2080))(
     WdfDriverGlobals,
     v2,
     HUBUCX_ClientRequestCompleteFromUCX,

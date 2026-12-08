@@ -389,7 +389,9 @@ LABEL_45:
         v35 = winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<bool>,1>::await_resume(a1 + 1304);
         winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 1304));
         *(_QWORD *)(a1 + 1336) = 0LL;
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 1296), (__int64 *)(a1 + 1336));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+          (__int64 *)(a1 + 1296),
+          (struct IUnknown *)(a1 + 1336));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 1336));
         v36 = wil::ActivityBase<GamingPostureCoreTelemetryProvider,1,140737488355328,5,50331648,_TlgReflectorTag_Param0IsProviderType>::ContinueOnCurrentThread(
                 (struct wil::details::IFailureCallback *)(a1 + 128),

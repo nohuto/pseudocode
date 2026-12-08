@@ -26,17 +26,12 @@ __int64 __fastcall CVolumeHardware::ReadChannelLevelsFromHardware(CVolumeHardwar
   if ( *((_QWORD *)this + 32) )
   {
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v7 = *((_DWORD *)this + 29);
-      WPP_SF_qD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x26u,
-        (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
-        this,
-        v7);
+      WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x26u, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, this, v7);
     }
     v3 = 0;
     if ( !*((_DWORD *)this + 29) )
@@ -55,16 +50,11 @@ LABEL_17:
         break;
       }
       if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-        && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_dg(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x27u,
-          (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
-          v3,
-          v8);
+        WPP_SF_dg(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, v3, v8);
       }
       v5 = (float *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[]((_QWORD *)this + 10, v3++);
       v5[1] = fmaxf(fminf(v8, v5[5]), v5[2]);

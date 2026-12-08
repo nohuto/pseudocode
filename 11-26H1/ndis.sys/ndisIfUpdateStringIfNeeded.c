@@ -31,7 +31,7 @@ char __fastcall ndisIfUpdateStringIfNeeded(const wchar_t *a1, const void **a2, _
       v12[0] = a4;
       v13 = a3;
       v14 = 516;
-      LOBYTE(v10) = ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)v12, 0);
+      LOBYTE(v10) = ndisNsiNotifyClientInterfaceChange((struct _NDIS_IF_BLOCK *)a1, 0, (__int64)v12, 0);
     }
     else
     {

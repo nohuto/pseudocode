@@ -31,11 +31,12 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall GetParentAndChildIDListFromItem(
+__int64 GetParentAndChildIDListFromItem(
         __int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 *),
         __int64 a2,
-        _QWORD *a3,
-        LPVOID *a4)
+        _EVENT_DATA_DESCRIPTOR *a3,
+        LPVOID *a4,
+        ...)
 {
   int v7; // edi
   __int64 v9; // [rsp+50h] [rbp+8h] BYREF
@@ -45,14 +46,14 @@ __int64 __fastcall GetParentAndChildIDListFromItem(
   {
     *a4 = 0LL;
   }
-  *a3 = 0LL;
+  a3->Ptr = 0LL;
   v7 = (**a1)(a1, &GUID_b3a4b685_b685_4805_99d9_5dead2873236, &v10);
   if ( v7 >= 0 )
   {
     v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *, LPVOID *))(*(_QWORD *)v10 + 32LL))(v10, 0LL, &v9, a4);
     if ( v7 >= 0 )
     {
-      v7 = (**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))v9)(v9, a2, a3);
+      v7 = (**(__int64 (__fastcall ***)(__int64, __int64, _EVENT_DATA_DESCRIPTOR *))v9)(v9, a2, a3);
       if ( v7 < 0 && a4 )
       {
         CoTaskMemFree(*a4);

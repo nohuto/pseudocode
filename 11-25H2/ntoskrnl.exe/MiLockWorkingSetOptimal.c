@@ -96,7 +96,7 @@ unsigned __int64 __fastcall MiLockWorkingSetOptimal(__int64 a1, unsigned __int64
     {
       KiRaiseIrqlProcessIrqlFlags(v9, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(v8);
       v18 = *v8 & 0x7FFFFFFF;
@@ -154,7 +154,7 @@ unsigned __int64 __fastcall MiLockWorkingSetOptimal(__int64 a1, unsigned __int64
     v16 = &CurrentPrcb->SelfmapLockHandle[0].LockQueue.Next + 2 * v10 + v10;
     *((_QWORD *)v16 + 1) = v15;
     *v16 = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v17 = (_QWORD *)_InterlockedExchange64(v15, (__int64)v16);
       if ( v17 )

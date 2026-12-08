@@ -9,10 +9,10 @@
 
 _QWORD *__fastcall winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        _QWORD *a2)
+        struct tagRECT *a2)
 {
   winrt::impl::as<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     a2,
     *a1);
-  return a2;
+  return &a2->left;
 }

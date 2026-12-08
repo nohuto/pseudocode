@@ -28,7 +28,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConst
   signed int v8; // eax
   const char *v9; // r9
   signed int v11; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-60h] BYREF
+  struct IUnknown v12; // [rsp+28h] [rbp-60h] BYREF
   __int64 v13; // [rsp+30h] [rbp-58h] BYREF
   __int64 v14; // [rsp+38h] [rbp-50h] BYREF
   unsigned int v15; // [rsp+40h] [rbp-48h] BYREF
@@ -48,7 +48,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConst
     v3 = 1;
     v19 = 1;
     winrt::impl::call_factory_cast<winrt::Windows::Networking::Connectivity::ConnectionProfile (*)(winrt::Windows::Networking::Connectivity::INetworkInformationStatics const &),winrt::Windows::Networking::Connectivity::NetworkInformation,winrt::Windows::Networking::Connectivity::INetworkInformationStatics,_lambda_3dbfe9da8b0db60d975c7a909fdd7f97_>(&v12);
-    if ( v12 )
+    if ( v12.lpVtbl )
     {
       if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v12) == 3 )
       {
@@ -57,7 +57,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConst
         v13 = 0LL;
         v15 = 0;
         v16 = 0LL;
-        v4 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 72LL))(v12, &v13);
+        v4 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 *))v12.lpVtbl->QueryInterface + 9))(v12.lpVtbl, &v13);
         winrt::check_hresult(&v20, v4, &v15);
         v5 = v13;
         v14 = v13;
@@ -106,7 +106,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConst
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x1F7,
-      (unsigned int)"shellcommon\\internal\\shell\\inc\\LockScreenWidgetPackageHelper.h",
+      (__int64)"shellcommon\\internal\\shell\\inc\\LockScreenWidgetPackageHelper.h",
       v9);
     v2 = 1;
     v1 = v18;

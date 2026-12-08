@@ -34,9 +34,9 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
   LoggerHelpers *v14; // rcx
   __int64 v15; // rcx
   __int64 v16; // rax
-  __int64 v17; // rbx
+  RTL_SRWLOCK *v17; // rbx
   __int64 v18; // rax
-  __int64 v19; // rbx
+  RTL_SRWLOCK *v19; // rbx
   __int64 v20; // rax
   CJsonSerializer *v21; // rbx
   int v22; // r9d
@@ -116,12 +116,12 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
         v42 = 0LL;
         v43 = 0LL;
         v44 = 0LL;
-        v17 = *(_QWORD *)(v16 + 264);
+        v17 = *(RTL_SRWLOCK **)(v16 + 264);
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v42);
         v43 = -1LL;
         v44 = -1LL;
         CookieValue = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                        (__int64 *)(v17 + 88),
+                        v17 + 11,
                         &v42);
         if ( CookieValue >= 0 )
         {
@@ -129,12 +129,12 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
           v39 = 0LL;
           v40 = 0LL;
           v41 = 0LL;
-          v19 = *(_QWORD *)(v18 + 264);
+          v19 = *(RTL_SRWLOCK **)(v18 + 264);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v39);
           v40 = -1LL;
           v41 = -1LL;
           CookieValue = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                          (__int64 *)(v19 + 64),
+                          v19 + 8,
                           &v39);
           if ( CookieValue >= 0 )
           {

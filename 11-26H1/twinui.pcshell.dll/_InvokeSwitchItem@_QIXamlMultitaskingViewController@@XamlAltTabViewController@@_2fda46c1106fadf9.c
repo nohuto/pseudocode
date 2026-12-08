@@ -71,11 +71,11 @@ __int64 __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltT
   LPVOID pv[2]; // [rsp+60h] [rbp-49h] BYREF
   ApplicationViewHelpers *v30; // [rsp+70h] [rbp-39h] BYREF
   _BYTE v31[64]; // [rsp+80h] [rbp-29h] BYREF
-  __int128 v32; // [rsp+C0h] [rbp+17h] BYREF
+  struct tagRECT v32; // [rsp+C0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 80) + 24LL))(*(_QWORD *)(a1 + 80));
-  v4 = (struct IUnknown *)__abi_winrt_ptr_ctor((__int64)a2);
+  v4 = (struct IUnknown *)__abi_winrt_ptr_ctor(a2);
   v28 = v4;
   AppViewDataSourceHelpers::TryGetApplicationViewForItem(&v30, (__int64)a2);
   v6 = v30;
@@ -97,7 +97,7 @@ __int64 __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltT
         v12 = (__int64 *)wil::cx_safe_cast<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,IInspectable *>((__int64 *)&v24);
         v24 = v12;
         __abi_winrt_ptr_assign(&v28, (__int64)v12);
-        __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v12);
+        __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v12);
         v13 = Msg;
         if ( Msg
           || (v13 = RegisterWindowMessageW(L"TabSwitch"), (Msg = v13) != 0)
@@ -208,5 +208,5 @@ __int64 __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltT
   {
     (*(void (__fastcall **)(ApplicationViewHelpers *))(*(_QWORD *)v6 + 16LL))(v6);
   }
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v4);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
 }

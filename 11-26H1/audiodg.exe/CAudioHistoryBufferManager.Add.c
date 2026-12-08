@@ -39,7 +39,7 @@ __int64 __fastcall CAudioHistoryBufferManager::Add(
   v15 = 0;
   v21 = 0;
   if ( ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-         (__int64)&this[1],
+         this + 1,
          a2,
          &v15,
          &v21,

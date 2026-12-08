@@ -38,7 +38,7 @@ __int64 __fastcall MiUnlinkFreeOrZeroedPage(ULONG_PTR a1, __int64 a2, __int16 a3
 {
   unsigned __int64 v3; // r14
   int v5; // esi
-  __int64 v6; // r13
+  ULONG_PTR v6; // r13
   __int64 v7; // r12
   unsigned int v8; // ecx
   __int64 *v9; // r15
@@ -120,7 +120,7 @@ __int64 __fastcall MiUnlinkFreeOrZeroedPage(ULONG_PTR a1, __int64 a2, __int16 a3
   __int64 v86; // [rsp+78h] [rbp-60h]
   __int64 v87; // [rsp+80h] [rbp-58h]
   unsigned __int64 v88; // [rsp+88h] [rbp-50h]
-  __int64 v89; // [rsp+90h] [rbp-48h]
+  ULONG_PTR v89; // [rsp+90h] [rbp-48h]
   __int64 retaddr; // [rsp+D8h] [rbp+0h]
   ULONG_PTR BugCheckParameter2a; // [rsp+E0h] [rbp+8h]
   signed __int16 v94; // [rsp+F8h] [rbp+20h] BYREF

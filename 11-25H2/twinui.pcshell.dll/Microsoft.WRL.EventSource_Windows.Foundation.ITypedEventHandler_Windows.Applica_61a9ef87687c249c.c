@@ -33,7 +33,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   void **v16; // r15
   volatile signed __int32 *v18[2]; // [rsp+20h] [rbp-10h] BYREF
   char v19; // [rsp+70h] [rbp+40h]
-  volatile signed __int32 *v20; // [rsp+80h] [rbp+50h] BYREF
+  RTL_SRWLOCK v20; // [rsp+80h] [rbp+50h] BYREF
   void *v21; // [rsp+88h] [rbp+58h] BYREF
 
   v18[0] = 0LL;
@@ -47,7 +47,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   v6 = (struct IUnknown **)Ptr[2];
   v7 = 0LL;
   v8 = Ptr[3] - (_QWORD)v6;
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   v19 = 0;
   v9 = (v8 >> 3) - 1;
   if ( !v9 )
@@ -74,7 +74,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
       Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)((char *)v12 + 12), v14);
       v7 = (Microsoft::WRL::Details::EventTargetArray *)v12;
       v13 = 0;
-      v20 = (volatile signed __int32 *)v12;
+      v20.Ptr = v12;
     }
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v21);
     if ( v13 >= 0 )
@@ -84,7 +84,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
       if ( v15 == *((struct IUnknown ***)a1->Ptr + 3) )
       {
 LABEL_22:
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v20);
 LABEL_23:
         if ( v2 )
         {
@@ -119,10 +119,10 @@ LABEL_19:
       if ( v10 )
       {
         AcquireSRWLockExclusive(a1 + 1);
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(v18, (char *)a1);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(v18, a1);
         Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
           (volatile signed __int32 **)a1,
-          (char *)&v20);
+          &v20);
         if ( a1 != (RTL_SRWLOCK *)-8LL )
         {
           ReleaseSRWLockExclusive(a1 + 1);
@@ -136,7 +136,7 @@ LABEL_19:
     Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v21);
     v13 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v20);
   if ( v2 )
   {
     ReleaseSRWLockExclusive(v2);

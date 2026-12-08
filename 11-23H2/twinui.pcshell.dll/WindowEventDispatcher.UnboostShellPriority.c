@@ -27,7 +27,7 @@ void __fastcall WindowEventDispatcher::UnboostShellPriority(RTL_SRWLOCK *this)
   if ( Ptr )
   {
     v3->Ptr = Ptr - 1;
-    ViewManagerInteropTraceLogging::ShellPriorityChanged<unsigned __int64 &>((int *)&this[59]);
+    ViewManagerInteropTraceLogging::ShellPriorityChanged<unsigned __int64 &>(this + 59);
     if ( !v3->Ptr )
     {
       ForegroundWindow = GetForegroundWindow();

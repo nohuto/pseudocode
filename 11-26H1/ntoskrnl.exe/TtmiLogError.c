@@ -66,7 +66,7 @@ void __fastcall TtmiLogError(const CHAR *a1, int a2, int a3, int a4)
   int v9; // [rsp+34h] [rbp-45h] BYREF
   int v10; // [rsp+38h] [rbp-41h] BYREF
   int v11; // [rsp+3Ch] [rbp-3Dh] BYREF
-  _BYTE v12[32]; // [rsp+40h] [rbp-39h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v12[2]; // [rsp+40h] [rbp-39h] BYREF
   int *p_SessionId; // [rsp+60h] [rbp-19h]
   __int64 v14; // [rsp+68h] [rbp-11h]
   _BYTE v15[16]; // [rsp+70h] [rbp-9h] BYREF
@@ -99,6 +99,6 @@ void __fastcall TtmiLogError(const CHAR *a1, int a2, int a3, int a4)
     v19 = 4LL;
     v11 = a4;
     v21 = 4LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140FD78E8, &byte_140053F27, 0LL, 0LL, 7, v12);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140FD78E8, (unsigned __int8 *)&byte_140053F27, 0LL, 0LL, 7u, v12);
   }
 }

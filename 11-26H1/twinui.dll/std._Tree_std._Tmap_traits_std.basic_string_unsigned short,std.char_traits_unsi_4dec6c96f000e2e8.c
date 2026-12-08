@@ -9,7 +9,7 @@
  */
 
 __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Find<std::wstring>(
-        __int64 a1,
+        RTL_SRWLOCK *a1,
         const wchar_t *a2)
 {
   __int64 v4; // rcx
@@ -19,7 +19,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::
   __int64 v8; // [rsp+30h] [rbp-18h]
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::_Find_lower_bound<std::wstring>(
-    a1,
+    (__int64)a1,
     &v7,
     (__int64)a2);
   v5 = std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Lower_bound_duplicate<std::wstring>(
@@ -29,7 +29,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::
   result = v8;
   if ( v5 )
   {
-    return *(_QWORD *)a1;
+    return (__int64)a1->Ptr;
   }
   return result;
 }

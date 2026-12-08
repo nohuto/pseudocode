@@ -22,7 +22,7 @@ void __fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<std::
   {
     if ( *(_QWORD *)(v1 + 24) )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(v1 + 24));
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)(v1 + 24));
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)(v1 + 16));
   }

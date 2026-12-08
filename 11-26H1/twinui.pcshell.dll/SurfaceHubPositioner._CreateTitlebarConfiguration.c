@@ -21,12 +21,12 @@ __int64 __fastcall SurfaceHubPositioner::_CreateTitlebarConfiguration(
   __int64 v6; // r9
   int v7; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile signed __int32 *v10; // [rsp+30h] [rbp+8h] BYREF
+  SurfaceHubPositioner *v10; // [rsp+30h] [rbp+8h] BYREF
 
-  v10 = (volatile signed __int32 *)this;
+  v10 = this;
   *a2 = 0LL;
-  Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>(&v10);
-  v3 = v10;
+  Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((volatile signed __int32 **)&v10);
+  v3 = (volatile signed __int32 *)v10;
   if ( v10 )
   {
     *((_WORD *)v10 + 24) = 257;
@@ -69,6 +69,6 @@ __int64 __fastcall SurfaceHubPositioner::_CreateTitlebarConfiguration(
     (__int64)"pcshell\\twinui\\shellpositioners\\lib\\surfacehubpositioner.cpp",
     (const char *)v6);
 LABEL_10:
-  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease((volatile signed __int32 **)&v10);
   return v4;
 }

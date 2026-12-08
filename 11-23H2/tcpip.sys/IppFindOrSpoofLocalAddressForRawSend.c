@@ -19,13 +19,13 @@ __int64 __fastcall IppFindOrSpoofLocalAddressForRawSend(
 {
   int NextHopAtDpc; // edi
   void *LocalAddress; // rax
-  int v11; // eax
+  unsigned int v11; // eax
   KIRQL v12; // bl
-  __int64 v13; // r9
+  volatile signed __int32 *v13; // r9
   bool v14; // zf
-  int v16; // [rsp+60h] [rbp-28h] BYREF
+  unsigned int v16; // [rsp+60h] [rbp-28h] BYREF
   int v17; // [rsp+64h] [rbp-24h] BYREF
-  __int64 v18; // [rsp+68h] [rbp-20h] BYREF
+  volatile signed __int32 *v18; // [rsp+68h] [rbp-20h] BYREF
 
   NextHopAtDpc = 0;
   v18 = 0LL;
@@ -37,23 +37,23 @@ __int64 __fastcall IppFindOrSpoofLocalAddressForRawSend(
   v11 = *(_DWORD *)(a3 + 8);
   v17 = 0;
   v16 = v11;
-  if ( IppCanonicalizeScopeId(a2, a4, &v16) )
+  if ( IppCanonicalizeScopeId(a2, a4, (int *)&v16) )
   {
     v12 = KfRaiseIrql(2u);
-    NextHopAtDpc = IppFindNextHopAtDpc(a2, (_DWORD)a4, 0, 0, v16, -1, 0, 0LL, (__int64)&v18, (__int64)&v17, 0LL);
+    NextHopAtDpc = IppFindNextHopAtDpc((_QWORD *)a2, (IN6_ADDR *)a4, 0LL, 0LL, v16, -1, 0, 0LL, &v18, (char *)&v17, 0LL);
     KeLowerIrql(v12);
     if ( NextHopAtDpc < 0 )
     {
       return (unsigned int)-1073741285;
     }
-    if ( (v13 = v18) == 0 )
+    if ( (v13 = v18) == 0LL )
     {
       return (unsigned int)-1073741285;
     }
     *(_BYTE *)(a5 + 176) |= 0x80u;
     v14 = (*(_BYTE *)(a5 + 177) & 8) == 0;
     *(_QWORD *)(a5 + 208) = v13;
-    if ( !v14 && (*(_DWORD *)v13 != 1634496585 || *(_DWORD *)(v13 + 24) != 4) )
+    if ( !v14 && (*v13 != 1634496585 || *((_DWORD *)v13 + 6) != 4) )
     {
       return (unsigned int)-1073741285;
     }
@@ -61,7 +61,7 @@ __int64 __fastcall IppFindOrSpoofLocalAddressForRawSend(
                            a1,
                            *(const void **)(a3 + 16),
                            1,
-                           *(unsigned int **)(v13 + 8),
+                           *((unsigned int **)v13 + 1),
                            17,
                            -1,
                            -1,

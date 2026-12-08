@@ -16,20 +16,14 @@ __int64 __fastcall NtUserCallMsgFilter(__int128 *a1, unsigned int a2)
   __int64 v6; // rcx
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int128 v10; // [rsp+40h] [rbp-38h] BYREF
-  __int128 v11; // [rsp+50h] [rbp-28h]
-  __int128 v12; // [rsp+60h] [rbp-18h]
-  __int64 v14; // [rsp+90h] [rbp+18h] BYREF
+  struct tagMSG v10; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v12; // [rsp+90h] [rbp+18h] BYREF
 
-  v10 = 0LL;
-  v11 = 0LL;
-  v12 = 0LL;
-  EnterLeaveCritShared::EnterLeaveCritShared(&v14, 1LL);
+  memset(&v10, 0, sizeof(v10));
+  EnterLeaveCritShared::EnterLeaveCritShared(&v12, 1LL);
   ProbeForWrite(a1, 0x30uLL, 1u);
-  v10 = *a1;
-  v11 = a1[1];
-  v12 = a1[2];
-  if ( (DWORD2(v10) & 0xFFFE0000) != 0 )
+  v10 = *(struct tagMSG *)a1;
+  if ( (v10.message & 0xFFFE0000) != 0 )
   {
     UserSetLastError(87);
     UserSessionSwitchLeaveCrit(v9, v8);
@@ -37,10 +31,8 @@ __int64 __fastcall NtUserCallMsgFilter(__int128 *a1, unsigned int a2)
   }
   else
   {
-    v4 = (int)xxxCallMsgFilter((__int64)&v10, a2);
-    *a1 = v10;
-    a1[1] = v11;
-    a1[2] = v12;
+    v4 = (int)xxxCallMsgFilter(&v10, a2);
+    *(struct tagMSG *)a1 = v10;
     UserSessionSwitchLeaveCrit(v6, v5);
     return v4;
   }

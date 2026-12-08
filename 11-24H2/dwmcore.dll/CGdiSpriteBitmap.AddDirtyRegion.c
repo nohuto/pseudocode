@@ -227,7 +227,7 @@ void __fastcall CGdiSpriteBitmap::AddDirtyRegion(
               v50 = 8LL;
               v52 = 8LL;
               McGenEventWrite_EventWriteTransfer(
-                &Microsoft_Windows_Dwm_Core_Provider_Context,
+                Microsoft_Windows_Dwm_Core_Provider_Context,
                 &EVTDESC_BIND_GDISPRITEBITMAP_FIRST_TOKEN,
                 v23,
                 6u,

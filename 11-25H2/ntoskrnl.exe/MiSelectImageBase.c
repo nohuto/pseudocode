@@ -28,9 +28,9 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, char a4, __
   int v6; // ebx
   char v7; // r10
   int v8; // r9d
-  __int64 v10; // rdi
+  unsigned __int64 v10; // rdi
   __int64 v11; // rcx
-  int v12; // esi
+  __int64 v12; // rsi
   int ImageWowSubsystemIndex; // esi
   __int64 v14; // r11
   unsigned __int64 v15; // rcx
@@ -46,18 +46,16 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, char a4, __
   unsigned __int64 v26; // rax
   __int64 v27; // rax
   char *v28; // rax
-  __int64 v29; // r8
-  __int64 v30; // r9
-  bool v31; // zf
-  unsigned __int64 v32; // rcx
-  __int64 v33; // [rsp+20h] [rbp-78h]
-  char *v34; // [rsp+20h] [rbp-78h]
-  unsigned __int64 v35; // [rsp+28h] [rbp-70h]
+  bool v29; // zf
+  unsigned __int64 v30; // rcx
+  __int64 v31; // [rsp+20h] [rbp-78h]
+  char *v32; // [rsp+20h] [rbp-78h]
+  unsigned __int64 v33; // [rsp+28h] [rbp-70h]
   struct _KTHREAD *CurrentThread; // [rsp+30h] [rbp-68h]
-  __int64 v37; // [rsp+38h] [rbp-60h]
-  __int64 *v38; // [rsp+48h] [rbp-50h] BYREF
-  __int64 *v39; // [rsp+50h] [rbp-48h]
-  __int64 v40; // [rsp+A0h] [rbp+8h]
+  __int64 v35; // [rsp+38h] [rbp-60h]
+  __int64 *v36; // [rsp+48h] [rbp-50h] BYREF
+  __int64 *v37; // [rsp+50h] [rbp-48h]
+  __int64 v38; // [rsp+A0h] [rbp+8h]
 
   v5 = *(_DWORD **)a1;
   v6 = 0;
@@ -69,7 +67,7 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, char a4, __
     v11 = *(_QWORD *)(a1 + 56);
     if ( (*(_BYTE *)(v11 + 51) & 0x10) != 0 && _bittest16((const signed __int16 *)(v11 + 44), 0xDu) )
     {
-      v12 = 2;
+      LODWORD(v12) = 2;
     }
     else
     {
@@ -80,20 +78,20 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, char a4, __
   ImageWowSubsystemIndex = MiGetImageWowSubsystemIndex(a1);
   if ( ImageWowSubsystemIndex == -1 )
   {
-    v12 = 4;
+    LODWORD(v12) = 4;
   }
   else
   {
-    v12 = ImageWowSubsystemIndex + 3;
-    if ( v12 != 4 )
+    LODWORD(v12) = ImageWowSubsystemIndex + 3;
+    if ( (_DWORD)v12 != 4 )
     {
 LABEL_4:
-      v5[23] ^= (v5[23] ^ (v12 << 20)) & 0x300000;
+      v5[23] ^= (v5[23] ^ ((_DWORD)v12 << 20)) & 0x300000;
     }
   }
   v14 = *(_QWORD *)(a1 + 56);
   LODWORD(v15) = *(_DWORD *)(a1 + 8);
-  v37 = v14;
+  v35 = v14;
   if ( v8 )
   {
     v25 = MiBytesToMapSystemImage((unsigned int)((_DWORD)v15 << 12));
@@ -128,8 +126,8 @@ LABEL_4:
     {
       goto LABEL_28;
     }
-    v38 = 0LL;
-    v20 = v12 != 4;
+    v36 = 0LL;
+    v20 = (_DWORD)v12 != 4;
     if ( dword_140FC6210 && MiImageCanUseHighOverflowArea(a1, v19) )
     {
 LABEL_29:
@@ -139,7 +137,7 @@ LABEL_29:
         v6 = 1;
         goto LABEL_31;
       }
-      if ( v12 )
+      if ( (_DWORD)v12 )
       {
         if ( _bittest16((const signed __int16 *)(v14 + 44), 0xDu) )
         {
@@ -149,14 +147,14 @@ LABEL_29:
         else
         {
           v6 = 1;
-          v32 = (unsigned __int64)(unsigned __int8)ExGenRandom(1) << 16;
+          v30 = (unsigned __int64)(unsigned __int8)ExGenRandom(1) << 16;
           if ( v19 < 0x1000000 )
           {
-            v10 = v32 + 0x10000;
+            v10 = v30 + 0x10000;
           }
           else
           {
-            v10 = v19 - v32;
+            v10 = v19 - v30;
           }
         }
       }
@@ -182,30 +180,30 @@ LABEL_28:
       }
       goto LABEL_29;
     }
-    v39 = 0LL;
-    if ( v12 == 1 )
+    v37 = 0LL;
+    if ( (_DWORD)v12 == 1 )
     {
       v21 = qword_140E2D950;
       v22 = &qword_140E2D940;
-      v40 = 2013265920LL;
+      v38 = 2013265920LL;
     }
     else
     {
-      if ( v12 == 2 )
+      if ( (_DWORD)v12 == 2 )
       {
-        v38 = (__int64 *)&unk_140E2D8E8;
+        v36 = (__int64 *)&unk_140E2D8E8;
         CurrentThread = KeGetCurrentThread();
-        v40 = 2013265920LL;
+        v38 = 2013265920LL;
         v27 = qword_140E2D928;
         --CurrentThread->SpecialApcDisable;
-        v39 = &qword_140E2D940;
-        v35 = v27;
+        v37 = &qword_140E2D940;
+        v33 = v27;
         v28 = (char *)KeAbPreAcquire((__int64)&qword_140E2D8A8, 0LL);
-        v34 = v28;
+        v32 = v28;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D8A8, 0LL) )
         {
           ExfAcquirePushLockExclusiveEx(&qword_140E2D8A8, v28, (__int64)&qword_140E2D8A8);
-          v28 = v34;
+          v28 = v32;
         }
         if ( v28 )
         {
@@ -213,22 +211,22 @@ LABEL_28:
         }
         RtlCopyBitMapEx((unsigned __int64 *)&unk_140E2D8E8, &qword_140E2D930, 0LL);
         RtlMergeBitMapsEx((unsigned __int64 *)&qword_140E2D930, &qword_140E2D940);
-        v33 = (unsigned __int16)v18;
-        ClearBits = RtlFindClearBitsEx((unsigned __int64 *)&qword_140E2D930, (unsigned __int16)v18, v35);
+        v31 = (unsigned __int16)v18;
+        ClearBits = RtlFindClearBitsEx((unsigned __int64 *)&qword_140E2D930, (unsigned __int16)v18, v33);
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2D8A8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2D8A8);
         }
         KeAbPostRelease((ULONG_PTR)&qword_140E2D8A8);
-        v31 = CurrentThread->SpecialApcDisable++ == -1;
-        if ( v31
+        v29 = CurrentThread->SpecialApcDisable++ == -1;
+        if ( v29
           && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(CurrentThread, 1LL, v29, v30);
+          KiCheckForKernelApcDelivery();
         }
         goto LABEL_24;
       }
-      if ( v12 == 3 )
+      if ( (_DWORD)v12 == 3 )
       {
         v21 = qword_140E2D928;
         v22 = (__int64 *)&unk_140E2D8E8;
@@ -240,23 +238,23 @@ LABEL_28:
         v22 = &qword_140E2D8B0;
         v23 = 0x7FFFFFFF0000LL;
       }
-      v40 = v23;
+      v38 = v23;
     }
-    v38 = v22;
-    v33 = (unsigned __int16)v18;
+    v36 = v22;
+    v31 = (unsigned __int16)v18;
     ClearBits = RtlFindClearBitsEx((unsigned __int64 *)v22, (unsigned __int16)v18, v21);
 LABEL_24:
     if ( ClearBits != -1LL )
     {
-      v24 = MiObtainRelocationBits((__int64)&v38, v18, ClearBits);
+      v24 = MiObtainRelocationBits((__int64)&v36, v18, ClearBits);
       ClearBits = v24;
       if ( v24 != -1LL )
       {
-        v10 = v40 - ((v24 + v33) << 16);
+        v10 = v38 - ((v24 + v31) << 16);
         goto LABEL_27;
       }
     }
-    v14 = v37;
+    v14 = v35;
     goto LABEL_28;
   }
   v26 = MiSelectSystemImageAddress(v15);

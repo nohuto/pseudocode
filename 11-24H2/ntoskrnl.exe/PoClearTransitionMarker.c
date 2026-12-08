@@ -70,6 +70,6 @@ __int64 PoClearTransitionMarker()
   BYTE14(PopBsdPowerTransition) &= ~0x10u;
   DWORD2(xmmword_140E67708) = v2;
   RtlpSystemBootStatusRequest(32, (__int64)&v6, v0, 0LL);
-  PopReleaseRwLock(&PopBsdUpdateLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   return PopRecordLongPowerButtonPressDetected(0, v1);
 }

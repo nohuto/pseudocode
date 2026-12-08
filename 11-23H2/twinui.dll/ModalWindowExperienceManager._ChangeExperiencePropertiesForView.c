@@ -60,7 +60,7 @@ __int64 __fastcall ModalWindowExperienceManager::_ChangeExperiencePropertiesForV
   int v35; // eax
   __int64 v36; // r8
   int v37; // eax
-  char v38; // cl
+  unsigned __int8 v38; // cl
   struct IApplicationFrameWrapper *v39; // rdi
   int (__fastcall *v40)(struct IApplicationFrameWrapper *, __int64 *); // rbx
   int v41; // eax
@@ -73,14 +73,14 @@ __int64 __fastcall ModalWindowExperienceManager::_ChangeExperiencePropertiesForV
   __int64 v49; // [rsp+60h] [rbp-59h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+68h] [rbp-51h] BYREF
   HSTRING string; // [rsp+70h] [rbp-49h] BYREF
-  __int64 (__fastcall ***v52)(_QWORD, GUID *, __int64 *); // [rsp+78h] [rbp-41h] BYREF
+  struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v52; // [rsp+78h] [rbp-41h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+80h] [rbp-39h] BYREF
   HSTRING v54; // [rsp+98h] [rbp-21h]
   HSTRING_HEADER v55; // [rsp+A0h] [rbp-19h] BYREF
   HSTRING v56; // [rsp+B8h] [rbp-1h]
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+5Fh]
 
-  v52 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a3;
+  v52 = a3;
   if ( a3 )
   {
     (*(void (__fastcall **)(struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *))(*(_QWORD *)a3 + 8LL))(a3);
@@ -130,7 +130,7 @@ LABEL_59:
   {
     v45 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions>::As<Windows::Foundation::Collections::IPropertySet>(
-      &v52,
+      (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v52,
       &v45);
     v44 = v45;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v44);

@@ -75,8 +75,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
   __int64 v27; // [rsp+28h] [rbp-1B0h] BYREF
   const WCHAR *v28; // [rsp+30h] [rbp-1A8h] BYREF
   __int64 (__fastcall ***v29)(_QWORD, void *, __int64 *); // [rsp+38h] [rbp-1A0h] BYREF
-  __int64 *v30; // [rsp+40h] [rbp-198h] BYREF
-  __int64 v31; // [rsp+48h] [rbp-190h] BYREF
+  struct IUnknown v30; // [rsp+40h] [rbp-198h] BYREF
+  struct IUnknown v31; // [rsp+48h] [rbp-190h] BYREF
   _BYTE v32[16]; // [rsp+50h] [rbp-188h] BYREF
   _BYTE v33[8]; // [rsp+60h] [rbp-178h] BYREF
   _BYTE v34[232]; // [rsp+68h] [rbp-170h] BYREF
@@ -108,7 +108,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
         &v30);
       _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v26);
       v5 = winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
-             &v30,
+             (__int64 **)&v30,
              &v31);
       winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>::get(
         v5,

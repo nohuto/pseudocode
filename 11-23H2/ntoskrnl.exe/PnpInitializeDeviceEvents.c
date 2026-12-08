@@ -10,15 +10,15 @@
 __int64 PnpInitializeDeviceEvents()
 {
   unsigned int v0; // ebx
-  PVOID Pool2; // rax
+  char *Pool2; // rax
   __int64 v2; // rcx
 
   v0 = 0;
-  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x88uLL, 'JpnP');
+  Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x88uLL, 'JpnP');
   PnpDeviceEventList = (__int64)Pool2;
   if ( Pool2 )
   {
-    KiInitializeMutant((__int64)Pool2 + 8, 0, 1, 0);
+    KiInitializeMutant((_KMUTANT *)(Pool2 + 8), 0, 1, 0);
     v2 = PnpDeviceEventList;
     *(_DWORD *)(PnpDeviceEventList + 64) = 1;
     *(_QWORD *)(v2 + 72) = 0LL;

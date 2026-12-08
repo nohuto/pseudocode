@@ -563,7 +563,7 @@ __int64 __fastcall CDrawingContext::PreSubgraph(CDrawingContext *this, const str
   char *v446; // [rsp+2A0h] [rbp+1A0h] BYREF
   __int128 v447; // [rsp+2A8h] [rbp+1A8h] BYREF
   __int64 v448; // [rsp+2B8h] [rbp+1B8h]
-  float v449[6]; // [rsp+2C0h] [rbp+1C0h] BYREF
+  _QWORD v449[3]; // [rsp+2C0h] [rbp+1C0h] BYREF
   _DWORD v450[6]; // [rsp+2D8h] [rbp+1D8h] BYREF
   _BYTE v451[80]; // [rsp+2F0h] [rbp+1F0h] BYREF
   __m128 v452; // [rsp+340h] [rbp+240h] BYREF
@@ -2354,7 +2354,7 @@ LABEL_96:
     }
     else
     {
-      if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start) )
+      if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start) )
       {
         v9 = (unsigned int)detail::vector_facade<CBlurredBackdropCache *,detail::pointer_buffer_impl<CBlurredBackdropCache *,0>>::size((__int64 *)(v7 + 80)) == 0;
         v350 = HIDWORD(v409);
@@ -3532,7 +3532,7 @@ LABEL_589:
         std::vector<CTransform3D *>::vector<CTransform3D *>(v449);
         CMatrixStack::GetTopByReference((CDrawingContext *)((char *)v5 + 280));
         Bounds = (float *)CWindowBackgroundTreatment::GetBounds((__int64)WindowBackgroundTreatmentInternal);
-        CMILMatrix::Transform3DBounds(v265, Bounds, v449);
+        CMILMatrix::Transform3DBounds(v265, Bounds, (float *)v449);
         v266 = (float *)Microsoft::BamoImpl::BamoPrincipalImpl::AsPrincipal((Microsoft::BamoImpl::BamoPrincipalImpl *)v449);
         if ( TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::DoesIntersect(&v456.left, v266) )
         {
@@ -3582,7 +3582,7 @@ LABEL_589:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
         {
           McTemplateU0_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_P3D_RENDERING_Start,
             v175);
         }
@@ -3597,7 +3597,7 @@ LABEL_589:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
         {
           McTemplateU0_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_P3D_RENDERING_Stop,
             v177);
         }

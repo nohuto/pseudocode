@@ -51,7 +51,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   ULONGLONG Ptr; // rcx
   __int64 *v20; // rax
   ULONGLONG v21; // [rsp+38h] [rbp-D0h] BYREF
-  void (__fastcall ***v22)(_QWORD, __int64 *, __int64 *); // [rsp+40h] [rbp-C8h] BYREF
+  struct IInspectable v22; // [rsp+40h] [rbp-C8h] BYREF
   __int64 *v23; // [rsp+48h] [rbp-C0h] BYREF
   __int64 *v24; // [rsp+50h] [rbp-B8h] BYREF
   __int64 v25; // [rsp+58h] [rbp-B0h] BYREF
@@ -112,7 +112,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v31);
     }
-    if ( v22 )
+    if ( v22.lpVtbl )
     {
       winrt::impl::root_implements<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager,winrt::Windows::Internal::Shell::Animations::EdgeAnimationRelationshipManager>::get_weak<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager>(
         (volatile signed __int64 *)this,
@@ -155,7 +155,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       {
         winrt::impl::as<winrt::Windows::UI::Xaml::Controls::Flyout,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
           &v29,
-          (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v22);
+          v22.lpVtbl);
         winrt::impl::consume_Windows_UI_Xaml_Controls_IFlyout<winrt::Windows::UI::Xaml::Controls::IFlyout>::Content(
           &v29,
           &v27);
@@ -244,7 +244,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         }
       }
     }
-    if ( v22 )
+    if ( v22.lpVtbl )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v22);
     }

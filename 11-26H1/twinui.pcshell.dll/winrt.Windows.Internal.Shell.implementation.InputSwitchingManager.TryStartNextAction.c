@@ -20,7 +20,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
   __int64 v3; // rbx
   char *v4; // rdx
   char *v5; // [rsp+30h] [rbp+8h] BYREF
-  __int64 *v6; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v6; // [rsp+38h] [rbp+10h] BYREF
   __int64 v7; // [rsp+40h] [rbp+18h] BYREF
 
   v2 = (__int64 **)((char *)this + 264);
@@ -29,7 +29,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       v2,
       &v6);
-    if ( v6 )
+    if ( v6.lpVtbl )
     {
       v3 = *winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
               &v7,
@@ -41,7 +41,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
       *(_QWORD *)v4 = &winrt::impl::delegate<winrt::Windows::System::DispatcherQueueHandler,_lambda_711bfd1af15e27d1f27b55343e53885b_>::`vftable';
       v5 = v4;
       winrt::impl::consume_Windows_System_IDispatcherQueue<winrt::Windows::System::IDispatcherQueue>::TryEnqueue(
-        &v6,
+        (__int64 **)&v6,
         (__int64 *)&v5);
       if ( v5 )
       {

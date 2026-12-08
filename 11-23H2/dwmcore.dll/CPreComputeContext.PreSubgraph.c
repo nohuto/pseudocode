@@ -243,8 +243,8 @@ __int64 __fastcall CPreComputeContext::PreSubgraph(CPreComputeContext *this, con
   __int64 v160; // rax
   float *v161; // rdx
   int v162; // eax
-  _OWORD *v163; // rcx
-  __int128 v164; // xmm1
+  _EVENT_DATA_DESCRIPTOR *v163; // rcx
+  _EVENT_DATA_DESCRIPTOR v164; // xmm1
   bool v165; // cc
   float v166; // xmm2_4
   float v167; // xmm6_4
@@ -352,7 +352,7 @@ __int64 __fastcall CPreComputeContext::PreSubgraph(CPreComputeContext *this, con
   void *v269; // rdx
   __int64 v270; // r10
   __int64 v271; // rcx
-  float *v272; // rdx
+  _OWORD *v272; // rdx
   struct CVisualTree *v273; // r12
   struct _LIST_ENTRY *TreeDataListHead; // rax
   _LIST_ENTRY *Flink; // rcx
@@ -973,7 +973,7 @@ LABEL_50:
     && ((v239 = *(_QWORD *)(v386 + 424), *(_BYTE *)(v239 + 4420))
       ? (float *)(UnoptimizedBounds = (float *)&v399,
                   v399 = (_EVENT_DATA_DESCRIPTOR)TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite)
-      : (UnoptimizedBounds = CDirtyRegion::GetUnoptimizedBounds(v239, (float *)&v398)),
+      : (UnoptimizedBounds = CDirtyRegion::GetUnoptimizedBounds(v239, &v398)),
         CWatermarkStack<TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,64,2,10>::Push(
           (unsigned int *)v18 + 440,
           UnoptimizedBounds),
@@ -1103,7 +1103,7 @@ LABEL_390:
           if ( v334 )
           {
             detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-              (__int64 *)v333 + 21,
+              (_LIST_ENTRY *)(v333 + 21),
               0LL,
               v334);
           }
@@ -1194,13 +1194,13 @@ LABEL_63:
           v162 = *(_DWORD *)(v157 + 392);
           if ( v162 )
           {
-            v163 = (_OWORD *)(*(_QWORD *)(v157 + 408) + 16LL * (unsigned int)(v162 - 1));
+            v163 = (_EVENT_DATA_DESCRIPTOR *)(*(_QWORD *)(v157 + 408) + 16LL * (unsigned int)(v162 - 1));
             v164 = *v163;
             v165 = *(float *)&v399.Ptr <= COERCE_FLOAT(*v163);
-            v398 = (_EVENT_DATA_DESCRIPTOR)*v163;
+            v398 = *v163;
             if ( !v165 )
             {
-              LODWORD(v164) = v399.Ptr;
+              LODWORD(v164.Ptr) = v399.Ptr;
             }
             v166 = *((float *)&v398.Ptr + 1);
             v167 = *((float *)&v398.Ptr + 1);
@@ -1223,17 +1223,17 @@ LABEL_63:
               v170 = *(float *)&v399.Reserved;
               v171 = *(float *)&v399.Reserved;
             }
-            if ( v169 <= *(float *)&v164 || v170 <= v167 )
+            if ( v169 <= *(float *)&v164.Ptr || v170 <= v167 )
             {
               v168 = 0.0;
               v166 = 0.0;
-              LODWORD(v164) = 0;
+              LODWORD(v164.Ptr) = 0;
               v171 = 0.0;
             }
           }
           else
           {
-            LODWORD(v164) = v399.Ptr;
+            LODWORD(v164.Ptr) = v399.Ptr;
             v166 = *((float *)&v399.Ptr + 1);
             v168 = *(float *)&v399.Size;
             v171 = *(float *)&v399.Reserved;
@@ -1241,14 +1241,14 @@ LABEL_63:
           v397 = v171;
           v396.z = v168;
           v396.y = v166;
-          LODWORD(v396.x) = v164;
-          if ( v168 > *(float *)&v164 && v171 > v166 )
+          v396.x = *(FLOAT *)&v164.Ptr;
+          if ( v168 > *(float *)&v164.Ptr && v171 > v166 )
           {
             v172 = *(CDirtyRegion **)(v157 + 424);
             v173 = 0;
             if ( !*((_BYTE *)v172 + 4420) )
             {
-              if ( (TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite < *(float *)&v164
+              if ( (TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite < *(float *)&v164.Ptr
                  || v168 < *(&TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite + 2))
                 && (*(&TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite + 1) < v166
                  || v171 < *(&TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite + 3)) )
@@ -2372,14 +2372,14 @@ LABEL_313:
     if ( *(_QWORD *)(v266 + 304) )
     {
       v271 = *(_QWORD *)(v270 + 424);
-      v272 = (float *)&v398;
+      v272 = &v398;
       if ( *(_BYTE *)(v271 + 4420) )
       {
         v398 = (_EVENT_DATA_DESCRIPTOR)TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcInfinite;
       }
       else
       {
-        v272 = CDirtyRegion::GetUnoptimizedBounds(v271, (float *)&v398);
+        v272 = CDirtyRegion::GetUnoptimizedBounds(v271, &v398);
       }
       CWatermarkStack<TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,64,2,10>::Push(
         (unsigned int *)v83 + 440,
@@ -2505,7 +2505,7 @@ LABEL_136:
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
       {
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_P3D_BUILDING_BSPTREE_Start,
           v97,
           1u,
@@ -2569,7 +2569,7 @@ LABEL_136:
           v398.Size = *(_DWORD *)(v5 + 140);
           v398.Reserved = v309;
           v398.Ptr = 0LL;
-          TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)&v399, (float *)&v398);
+          TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(&v399, &v398);
         }
       }
       v106 = v399;

@@ -2410,7 +2410,7 @@ PortpCancelRoutine	0x134BC0	.text	PortpCancelRoutine.c	1b8e8b3f1d61dd1e
 PortTraceErrorDrainList	0x134C64	.text	PortTraceErrorDrainList.c	9ac438ae5ad40b19
 PortpErrorDrainListDpc	0x134D00	.text	PortpErrorDrainListDpc.c	ca6736ebd1891918
 PortpErrorInitDpc	0x134D28	.text	PortpErrorInitDpc.c	8856ec32b6eac16f
-PortTraceInitGlobalLogger	0x134D54	.text	PortTraceInitGlobalLogger.c	32a128e9370600c6
+PortTraceInitGlobalLogger	0x134D54	.text	PortTraceInitGlobalLogger.c	532f31ab7a72f80c
 PortTraceInitTracing	0x134FC0	.text	PortTraceInitTracing.c	a633e41eade7e1c0
 WppGuidToStr	0x135074	.text	WppGuidToStr.c	6fa47e12d6da0246
 WppIntToHex	0x135174	.text	WppIntToHex.c	cd49e06181863a09

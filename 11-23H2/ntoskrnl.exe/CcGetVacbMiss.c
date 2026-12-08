@@ -47,7 +47,7 @@ unsigned __int64 *__fastcall CcGetVacbMiss(__int64 a1, __int64 a2, int a3, int a
   KIRQL v21; // bl
   NTSTATUS v22; // esi
   __int64 v23; // rbx
-  __int64 VacbLargeOffset; // r14
+  unsigned __int64 *VacbLargeOffset; // r14
   KIRQL v25; // bl
   KIRQL v26; // bl
   int v28; // [rsp+90h] [rbp+8h]
@@ -89,7 +89,7 @@ unsigned __int64 *__fastcall CcGetVacbMiss(__int64 a1, __int64 a2, int a3, int a
       v28 = v5 | 2;
     }
     VacbFromFreeList = (unsigned __int64 *)CcGetVacbFromFreeList(v4, v6);
-    KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 64);
+    KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 64));
     if ( (_DWORD)KiIrqlFlags )
     {
       v16 = KeGetCurrentIrql();
@@ -145,23 +145,23 @@ LABEL_21:
   v23 = v29;
   if ( *(__int64 *)(a1 + 32) <= 0x2000000 )
   {
-    VacbLargeOffset = *(_QWORD *)(*(_QWORD *)(a1 + 88) + 8 * ((unsigned __int64)(unsigned int)v29 >> 18));
+    VacbLargeOffset = *(unsigned __int64 **)(*(_QWORD *)(a1 + 88) + 8 * ((unsigned __int64)(unsigned int)v29 >> 18));
   }
   else
   {
-    VacbLargeOffset = CcGetVacbLargeOffset(a1, v29);
+    VacbLargeOffset = (unsigned __int64 *)CcGetVacbLargeOffset(a1, v29);
   }
   if ( VacbLargeOffset )
   {
     if ( v22 >= 0 )
     {
-      CcIncrementVacbActiveCount(VacbLargeOffset);
+      CcIncrementVacbActiveCount((__int64)VacbLargeOffset);
       CcReleaseBcbLockAndVacbLock(v30, a1);
       CcUnmapVacb((__int64)VacbFromFreeList, a1, v28);
       v26 = KeAcquireQueuedSpinLock(4uLL);
       CcSetVacbInFreeList(v4, VacbFromFreeList, v6);
       KeReleaseQueuedSpinLock(4uLL, v26);
-      return (unsigned __int64 *)VacbLargeOffset;
+      return VacbLargeOffset;
     }
     goto LABEL_34;
   }

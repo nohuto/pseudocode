@@ -97,7 +97,7 @@ char __fastcall HdlspProcessDumpCommand(char a1)
             SchedulerAssist[5] &= v13;
             if ( v30 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -163,7 +163,7 @@ char __fastcall HdlspProcessDumpCommand(char a1)
               v26[5] = v23;
               if ( v30 )
               {
-                KiRemoveSystemWorkPriorityKick(v25);
+                KiRemoveSystemWorkPriorityKick((__int64)v25);
               }
             }
           }
@@ -239,7 +239,7 @@ LABEL_62:
     v33[5] &= v34;
     if ( v30 )
     {
-      KiRemoveSystemWorkPriorityKick(v32);
+      KiRemoveSystemWorkPriorityKick((__int64)v32);
     }
     goto LABEL_64;
   }

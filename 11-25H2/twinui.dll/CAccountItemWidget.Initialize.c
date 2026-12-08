@@ -28,9 +28,9 @@ __int64 __fastcall CAccountItemWidget::Initialize(
   __int64 v15; // r14
   signed int v16; // ebx
   _DWORD *v17; // rax
-  __int64 v19[4]; // [rsp+60h] [rbp-38h] BYREF
+  HSTRING_HEADER v19; // [rsp+60h] [rbp-38h] BYREF
 
-  memset(v19, 0, 24);
+  memset(&v19, 0, sizeof(v19));
   if ( a4 )
   {
     v14 = L"eApplicationAccountButton";
@@ -44,12 +44,12 @@ __int64 __fastcall CAccountItemWidget::Initialize(
     v14 = L"eApplicationAccountProviderButton";
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-    v19,
+    &v19,
     L"%s%u",
     v14,
     (unsigned int)(a5 + 1));
   v15 = *((_QWORD *)a2 + 3);
-  v16 = CAccountWidget::Initialize(a1, a3, a5, a2, a4, v19[0], a6, a7, a8, a9, a10);
+  v16 = CAccountWidget::Initialize(a1, a3, a5, a2, a4, (__int64)v19.Reserved.Reserved1, a6, a7, a8, a9, a10);
   if ( v16 >= 0 )
   {
     v17 = operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -65,6 +65,6 @@ __int64 __fastcall CAccountItemWidget::Initialize(
     Microsoft::WRL::ComPtr<ICommandInvoker>::Attach((ICommandInvoker **)(a1 + 128), (ICommandInvoker *)v17);
     v16 = *(_QWORD *)(a1 + 128) == 0LL ? 0x8007000E : 0;
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
   return (unsigned int)v16;
 }

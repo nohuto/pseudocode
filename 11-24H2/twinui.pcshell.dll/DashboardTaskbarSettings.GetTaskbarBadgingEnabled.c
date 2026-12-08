@@ -29,7 +29,7 @@ char __fastcall DashboardTaskbarSettings::GetTaskbarBadgingEnabled(
   _QWORD v9[7]; // [rsp+58h] [rbp+1Fh] BYREF
   struct IUnknown v10; // [rsp+A8h] [rbp+6Fh] BYREF
   __int64 v11; // [rsp+B0h] [rbp+77h] BYREF
-  __int64 (__fastcall *v12)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+B8h] [rbp+7Fh] BYREF
+  struct IUnknown *(__fastcall *v12)(struct IUnknown *, __int64 *); // [rsp+B8h] [rbp+7Fh] BYREF
 
   _InterlockedIncrement64(&qword_1809499F8);
   if ( winrt::impl::factory_cache_entry_v<winrt::SystemSettings::Desktop::Taskbar::DesktopTaskbarBadgingSetting,winrt::Windows::Foundation::IActivationFactory> )

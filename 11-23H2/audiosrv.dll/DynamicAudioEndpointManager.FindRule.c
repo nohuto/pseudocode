@@ -18,8 +18,7 @@ __int64 __fastcall DynamicAudioEndpointManager::FindRule(
         __int64 a4,
         __int64 *a5)
 {
-  int v6; // ebp
-  int v7; // ebx
+  unsigned int v7; // ebx
   int Rule; // eax
   unsigned int v9; // edi
   _QWORD *v11; // rcx
@@ -29,7 +28,6 @@ __int64 __fastcall DynamicAudioEndpointManager::FindRule(
   __int64 v15; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  v6 = a1;
   if ( a3 > 8 )
   {
     v13 = 899LL;
@@ -51,13 +49,13 @@ LABEL_16:
     v7 = 0;
     while ( 1 )
     {
-      Rule = DynamicAudioEndpointManager::FindRule(v6, v7, a3, 3, (_DWORD)a5);
+      Rule = DynamicAudioEndpointManager::FindRule(a1, v7, a3, 3LL, a5);
       v9 = Rule;
       if ( Rule < 0 )
       {
         break;
       }
-      if ( ++v7 >= 2 )
+      if ( (int)++v7 >= 2 )
       {
         return 0LL;
       }

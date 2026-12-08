@@ -20,7 +20,7 @@
 
 __int64 __fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs::QueryInterface(
         winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   unsigned int v6; // ebx
@@ -43,7 +43,7 @@ __int64 __fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActiva
   if ( v7 )
   {
 LABEL_8:
-    v9 = (void *)(*(__int64 (__fastcall **)(winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs *, struct _GUID *))(*(_QWORD *)this + 48LL))(
+    v9 = (void *)(*(__int64 (__fastcall **)(winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs *, const struct _GUID *))(*(_QWORD *)this + 48LL))(
                    this,
                    a2);
     *a3 = v9;

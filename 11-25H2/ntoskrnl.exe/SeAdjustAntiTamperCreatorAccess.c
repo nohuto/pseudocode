@@ -38,7 +38,7 @@ __int64 __fastcall SeAdjustAntiTamperCreatorAccess(struct _KTHREAD *a1, char a2,
     memset(&SubjectContext, 0, sizeof(SubjectContext));
     v9 = 0LL;
     SeCaptureSubjectContext(&SubjectContext);
-    LODWORD(a1) = SepGetMandatoryAccessControlList((__int64)&SubjectContext, a1, &Sacl, (struct _KTHREAD **)&v9);
+    LODWORD(a1) = SepGetMandatoryAccessControlList(&SubjectContext, a1, &Sacl, (struct _KTHREAD **)&v9);
     if ( (int)a1 >= 0 )
     {
       a1 = (struct _KTHREAD *)Sacl;

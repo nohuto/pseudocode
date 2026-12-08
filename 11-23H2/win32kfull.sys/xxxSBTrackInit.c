@@ -27,9 +27,9 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
   int v8; // r8d
   __int64 v9; // rcx
   unsigned __int8 *v10; // rcx
-  _QWORD *v11; // rax
-  char *v12; // rbx
-  _QWORD *v13; // rax
+  void (__fastcall **v11)(HWND, int, __int64, int); // rax
+  void (__fastcall **v12)(HWND, int, __int64, int); // rbx
+  void (__fastcall **v13)(HWND, int, __int64, int); // rax
   struct tagWND **v14; // r13
   unsigned int v15; // ecx
   int v16; // r9d
@@ -59,7 +59,7 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
   int v41; // [rsp+60h] [rbp-59h]
   __int64 v42; // [rsp+68h] [rbp-51h]
   _DWORD *v43; // [rsp+70h] [rbp-49h]
-  _QWORD *v44; // [rsp+78h] [rbp-41h]
+  void (__fastcall **v44)(HWND, int, __int64, int, struct tagSBCALC *); // [rsp+78h] [rbp-41h]
   __int128 v45; // [rsp+80h] [rbp-39h] BYREF
   _BYTE v46[64]; // [rsp+90h] [rbp-29h] BYREF
 
@@ -87,22 +87,22 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
     v10 = gpUserTypeIsolation[5];
     if ( v10 )
     {
-      v11 = NSInstrumentation::CTypeIsolation<28672,112>::Allocate((__int64)v10);
-      v12 = (char *)v11;
+      v11 = (void (__fastcall **)(HWND, int, __int64, int))NSInstrumentation::CTypeIsolation<28672,112>::Allocate((__int64)v10);
+      v12 = v11;
       if ( v11 )
       {
         *(_DWORD *)v11 &= ~1u;
         v11[8] = 0LL;
         v13 = v11 + 6;
-        v39 = (struct tagWND **)(v12 + 24);
-        v44 = v13;
-        v14 = (struct tagWND **)(v12 + 16);
-        *((_QWORD *)v12 + 2) = 0LL;
-        *((_QWORD *)v12 + 3) = 0LL;
+        v39 = (struct tagWND **)(v12 + 3);
+        v44 = (void (__fastcall **)(HWND, int, __int64, int, struct tagSBCALC *))v13;
+        v14 = (struct tagWND **)(v12 + 2);
+        v12[2] = 0LL;
+        v12[3] = 0LL;
         *v13 = xxxTrackBox;
-        v40 = (__int64)(v12 + 8);
-        *((_QWORD *)v12 + 1) = 0LL;
-        v37 = v12 + 8;
+        v40 = (__int64)(v12 + 1);
+        v12[1] = 0LL;
+        v37 = (char *)(v12 + 1);
         v38 = a1;
         HMAssignmentLock((__int64)&v37, 0LL);
         *(_QWORD *)(*((_QWORD *)a1 + 2) + 728LL) = v12;
@@ -110,10 +110,10 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
         *(_DWORD *)v12 = v15;
         if ( (v15 & 4) != 0 )
         {
-          v37 = v12 + 16;
+          v37 = (char *)(v12 + 2);
           v38 = a1;
           HMAssignmentLock((__int64)&v37, 0LL);
-          v37 = v12 + 24;
+          v37 = (char *)(v12 + 3);
           *(_DWORD *)v12 ^= (*(_DWORD *)v12 ^ (2 * v43[2])) & 2;
           v38 = (struct tagWND *)*((_QWORD *)a1 + 13);
           HMAssignmentLock((__int64)&v37, 0LL);
@@ -134,12 +134,12 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
           {
             v20 = (unsigned __int16)(v4 - *(_WORD *)(v18 + 88));
           }
-          v37 = v12 + 24;
+          v37 = (char *)(v12 + 3);
           v4 = v19 | v20;
           v42 = v4;
           v38 = a1;
           HMAssignmentLock((__int64)&v37, 0LL);
-          v37 = v12 + 16;
+          v37 = (char *)(v12 + 2);
           v38 = 0LL;
           HMAssignmentLock((__int64)&v37, 0LL);
           v21 = *(_DWORD *)v12 ^ (*(_DWORD *)v12 ^ (2 * a3)) & 2;
@@ -159,7 +159,7 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
             v17 = (int *)&unk_1C0365DC0;
           }
         }
-        *((_QWORD *)v12 + 12) = v17;
+        v12[12] = (void (__fastcall *)(HWND, int, __int64, int))v17;
         if ( (v16 & 3) == 3 )
         {
           goto LABEL_30;
@@ -187,7 +187,7 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
         *(_DWORD *)v24 = v17[6];
         *(_DWORD *)v23 = v17[4];
         v25 = (__int16)v4;
-        v26 = v12 + 56;
+        v26 = v12 + 7;
         *((_DWORD *)v24 + 2) = v17[7];
         v27 = v17[5];
         *((_DWORD *)v12 + 14) = -1;
@@ -207,7 +207,7 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, __int64 a2, int a3, int a4)
             {
               zzzShowCaret(*v14);
 LABEL_29:
-              if ( v12 != *(char **)(*((_QWORD *)a1 + 2) + 728LL) )
+              if ( v12 != *(void (__fastcall ***)(HWND, int, __int64, int))(*((_QWORD *)a1 + 2) + 728LL) )
               {
                 return;
               }
@@ -216,7 +216,7 @@ LABEL_30:
             v28 = (__int64)v39;
             *(_QWORD *)(*((_QWORD *)a1 + 2) + 728LL) = 0LL;
             HMAssignmentUnlock(v28);
-            HMAssignmentUnlock((__int64)(v12 + 16));
+            HMAssignmentUnlock((__int64)(v12 + 2));
             v29 = v40;
 LABEL_31:
             HMAssignmentUnlock(v29);
@@ -288,14 +288,14 @@ LABEL_44:
           *((_DWORD *)v12 + 21) = v32;
           *((_DWORD *)v12 + 18) = v17[11] - v36;
           xxxCapture(gptiCurrent, (__int64 *)a1, 3LL);
-          if ( v12 == *(char **)(*((_QWORD *)a1 + 2) + 728LL) )
+          if ( v12 == *(void (__fastcall ***)(HWND, int, __int64, int))(*((_QWORD *)a1 + 2) + 728LL) )
           {
             if ( !*v39 )
             {
               continue;
             }
             xxxDoScroll(*v14, *v39, 5u, *((_DWORD *)v12 + 20), (*(_DWORD *)v12 >> 1) & 1);
-            if ( v12 == *(char **)(*((_QWORD *)a1 + 2) + 728LL) )
+            if ( v12 == *(void (__fastcall ***)(HWND, int, __int64, int))(*((_QWORD *)a1 + 2) + 728LL) )
             {
               continue;
             }
@@ -305,7 +305,7 @@ LABEL_44:
         *((_DWORD *)v12 + 18) = v17[8] / -2;
 LABEL_54:
         xxxCapture(gptiCurrent, (__int64 *)a1, 3LL);
-        if ( v12 == *(char **)(*((_QWORD *)a1 + 2) + 728LL) )
+        if ( v12 == *(void (__fastcall ***)(HWND, int, __int64, int))(*((_QWORD *)a1 + 2) + 728LL) )
         {
           if ( *v26 != 4 )
           {
@@ -313,13 +313,13 @@ LABEL_54:
           }
           xxxSBTrackLoop(a1, v42, (struct tagSBCALC *)v17);
           v33 = *((_QWORD *)a1 + 2);
-          v12 = *(char **)(v33 + 728);
+          v12 = *(void (__fastcall ***)(HWND, int, __int64, int))(v33 + 728);
           if ( v12 )
           {
             *(_QWORD *)(v33 + 728) = 0LL;
-            HMAssignmentUnlock((__int64)(v12 + 24));
-            HMAssignmentUnlock((__int64)(v12 + 16));
-            v29 = (__int64)(v12 + 8);
+            HMAssignmentUnlock((__int64)(v12 + 3));
+            HMAssignmentUnlock((__int64)(v12 + 2));
+            v29 = (__int64)(v12 + 1);
             goto LABEL_31;
           }
         }

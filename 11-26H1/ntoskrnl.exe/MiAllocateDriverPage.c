@@ -71,7 +71,7 @@ __int64 __fastcall MiAllocateDriverPage(__int64 a1, char a2, char a3)
           *(_QWORD *)(a1 + 17072) = -1LL;
           while ( 1 )
           {
-            result = MiGetPage(a1, NextPageColor, 0LL);
+            result = MiGetPage(a1, NextPageColor, 0);
             v10 = result;
             if ( result != -1 )
             {

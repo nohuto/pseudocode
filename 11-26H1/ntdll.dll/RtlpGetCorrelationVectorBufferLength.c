@@ -10,16 +10,16 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpGetCorrelationVectorBufferLength(_BYTE *a1)
+__int64 __fastcall RtlpGetCorrelationVectorBufferLength(PCORRELATION_VECTOR a1)
 {
   __int64 result; // rax
 
-  if ( *a1 == 1 )
+  if ( a1->Version == 1 )
   {
     return 65LL;
   }
   result = 0xFFFFFFFFLL;
-  if ( *a1 == 2 )
+  if ( a1->Version == 2 )
   {
     return 129LL;
   }

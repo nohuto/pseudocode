@@ -40,17 +40,11 @@ __int64 __fastcall CFrameApplicationPresentation::PresentWindow(
   v6 = (HWND)v5;
   if ( !v4 || v5 != **((_QWORD **)this + 14) )
   {
-    if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-      && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v7 = *((_DWORD *)this + 12);
       v8 = ((__int64 (__fastcall *)(struct IUnknown *))a2->lpVtbl[1].AddRef)(a2);
-      WPP_SF_qd(
-        *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-        0xCu,
-        &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids,
-        v8,
-        v7);
+      WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids, v8, v7);
     }
     v9 = (HWND *)*((_QWORD *)this + 14);
     wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(

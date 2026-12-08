@@ -37,7 +37,7 @@ __int64 __fastcall IopFlushBuffersFile(
   PVOID v11; // r15
   struct _IO_STATUS_BLOCK *v12; // r13
   bool v13; // dl
-  __int64 v14; // rcx
+  unsigned __int64 v14; // rcx
   ULONG Flags; // edi
   char v16; // di
   struct _KTHREAD *v17; // rax

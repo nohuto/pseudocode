@@ -84,7 +84,7 @@ LABEL_43:
             738263048,
             0LL,
             0,
-            (__int64)&LinkNodepRunSrsWorker,
+            (__int64)LinkNodepRunSrsWorker,
             (__int64)a4,
             (__int64)(a4 + 2),
             0LL);
@@ -224,7 +224,7 @@ LABEL_26:
   a4[9] = *v22;
   *((_WORD *)a4 + 21) = 3;
   *((_DWORD *)a4 + 16) = v20;
-  v5 = AMLIAsyncEvalObject(v27, 0LL, 1, (__int64)(a4 + 5), &LinkNodepRunSrsWorker, (__int64)a4);
+  v5 = AMLIAsyncEvalObject(v27, 0LL, 1, (__int64)(a4 + 5), LinkNodepRunSrsWorker, (__int64)a4);
   AMLIDereferenceHandleEx((volatile signed __int32 *)v27);
   if ( v5 != 259 )
   {

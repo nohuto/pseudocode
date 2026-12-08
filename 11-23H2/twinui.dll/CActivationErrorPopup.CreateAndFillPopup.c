@@ -42,7 +42,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndFillPopup(CActivationErrorPop
         memset(v8, 0, sizeof(v8));
         v2 = -2147467259;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                *(_DWORD *)(*((_QWORD *)this + 3) + 16LL),
                v3,
                (const unsigned __int16 **)&v7,

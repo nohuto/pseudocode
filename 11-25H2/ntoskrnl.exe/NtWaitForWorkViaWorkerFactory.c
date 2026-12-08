@@ -373,7 +373,7 @@ LABEL_88:
                 v14[102] = v54 | 0x400;
                 ObfReferenceObjectWithTag(v14, 'tlfD');
                 KeRegisterObjectNotification(
-                  *(_QWORD *)(v45 + 8),
+                  *(_KTIMER **)(v45 + 8),
                   (__int64)&ExpWorkerFactoryManagerQueue,
                   (__int64)(v14 + 154));
               }

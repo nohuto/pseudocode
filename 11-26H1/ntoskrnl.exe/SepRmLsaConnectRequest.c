@@ -71,7 +71,7 @@ LABEL_4:
     goto LABEL_4;
   }
   ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)Object);
-  ServerSiloGlobals = (char *)PsGetServerSiloGlobals((__int64)ProcessServerSilo);
+  ServerSiloGlobals = (char *)PsGetServerSiloGlobals(ProcessServerSilo);
   v9 = (void **)(ServerSiloGlobals + 784);
   if ( *((_QWORD *)ServerSiloGlobals + 98) )
   {

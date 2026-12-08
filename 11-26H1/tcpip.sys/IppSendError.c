@@ -51,7 +51,7 @@ void __fastcall IppSendError(char a1, __int64 a2, __int64 a3, char a4, char a5, 
   __int64 Flink; // rbx
   unsigned int ScopeId; // eax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY Path; // rax
-  _LIST_ENTRY *v23; // rbx
+  __int64 v23; // rbx
   unsigned int v24; // eax
   int NextHopAndSource; // eax
   char v26; // r11
@@ -68,7 +68,7 @@ void __fastcall IppSendError(char a1, __int64 a2, __int64 a3, char a4, char a5, 
   __int64 v37; // [rsp+60h] [rbp-A0h]
   size_t v38; // [rsp+68h] [rbp-98h] BYREF
   void *v39; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v40; // [rsp+78h] [rbp-88h] BYREF
+  int *v40; // [rsp+78h] [rbp-88h] BYREF
   __int64 v41; // [rsp+80h] [rbp-80h] BYREF
   __int64 v42[34]; // [rsp+90h] [rbp-70h] BYREF
   unsigned int v44; // [rsp+1C0h] [rbp+C0h] BYREF
@@ -144,15 +144,24 @@ LABEL_13:
     }
     goto LABEL_26;
   }
-  v23 = v14->Flink;
+  v23 = (__int64)v14->Flink;
   v40 = 0LL;
   v41 = 0LL;
   v24 = IppGetScopeId(v14, v42[18]);
-  NextHopAndSource = IppFindNextHopAndSource(v23, v14, v42[18], v24, v18, &v40, &v41, 0LL, &a6);
+  NextHopAndSource = IppFindNextHopAndSource(
+                       v23,
+                       (__int64)v14,
+                       (void *)v42[18],
+                       v24,
+                       (__int64)v18,
+                       &v40,
+                       &v41,
+                       0LL,
+                       &a6);
   v26 = NextHopAndSource;
   if ( NextHopAndSource >= 0 )
   {
-    v42[5] = v40;
+    v42[5] = (__int64)v40;
     v42[14] = v41;
 LABEL_26:
     if ( (*(_BYTE *)(a3 + 185) & 0x40) == 0 )

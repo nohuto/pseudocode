@@ -42,7 +42,7 @@ void __fastcall NtfsInitializeSecurity(_DWORD *a1, __int64 a2, __int64 a3)
   v22 = 0LL;
   v6 = (__int64 *)(a2 + 104);
   NtOfsCreateAttributeEx(a1, a3, (const UNICODE_STRING *)L"\b\n", 0x80u, 1, 1, (__int16 **)(a2 + 104));
-  NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*v6 + 184), *v6, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*v6 + 184), *v6, 0);
   if ( (*(_DWORD *)(*v6 + 200) & 8) == 0 )
   {
     NtfsPreloadAllocationInternal((__int64)a1, *v6, 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);

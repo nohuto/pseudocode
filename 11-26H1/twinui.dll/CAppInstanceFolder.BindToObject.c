@@ -38,7 +38,7 @@ __int64 __fastcall CAppInstanceFolder::BindToObject(
   __int64 v18; // rax
   volatile int *v19; // rdx
   __int64 v20; // rbx
-  _DWORD *v21; // rcx
+  struct _GUID *v21; // rcx
   __int64 v22; // rax
   __int64 v23; // rax
   const ITEMIDLIST *v24; // rcx

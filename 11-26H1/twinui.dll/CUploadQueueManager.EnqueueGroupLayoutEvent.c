@@ -44,7 +44,7 @@ __int64 __fastcall CUploadQueueManager::EnqueueGroupLayoutEvent(
   for ( i = 0LL; (unsigned __int64)(unsigned int)i < *(_QWORD *)(a1 + 96); i = (unsigned int)(i + 1) )
   {
     if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinalIgnoreCase(
-           *(_QWORD *)(*(_QWORD *)(a1 + 88) + 8 * i),
+           *(_EVENT_DATA_DESCRIPTOR **)(*(_QWORD *)(a1 + 88) + 8 * i),
            a2,
            -1) == 2 )
     {
@@ -73,7 +73,7 @@ __int64 __fastcall CUploadQueueManager::EnqueueGroupLayoutEvent(
     EmptyJsonArray = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                        (LPVOID *)v11,
                        (__int64)a2,
-                       0xFFFFFFFFFFFFFFFFuLL);
+                       (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( EmptyJsonArray < 0 )
     {
       goto LABEL_18;

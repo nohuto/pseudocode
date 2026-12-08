@@ -43,31 +43,37 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
   __int64 v3; // rsi
   char v7; // r15
   int ProcessSessionId; // ebx
-  int v9; // eax
-  __int64 v10; // rbx
-  __int64 v11; // r9
-  COREDEVICEACCESS *v12; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  int v13; // eax
+  __int64 v14; // rbx
+  __int64 v15; // r9
+  COREDEVICEACCESS *v16; // rcx
   int CddDeviceAndContextForCurrentSession; // eax
-  __int64 v14; // r9
-  struct DXGDEVICE *v15; // rbx
-  __int64 v16; // rax
-  struct DXGDEVICE *v17; // rbx
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  unsigned __int8 v20; // [rsp+50h] [rbp-B0h] BYREF
-  char v21; // [rsp+51h] [rbp-AFh] BYREF
-  unsigned __int8 v22[6]; // [rsp+52h] [rbp-AEh] BYREF
-  struct DXGDEVICE *v23; // [rsp+58h] [rbp-A8h] BYREF
-  _BYTE v24[24]; // [rsp+60h] [rbp-A0h] BYREF
-  _QWORD v25[2]; // [rsp+78h] [rbp-88h] BYREF
-  __int128 v26; // [rsp+88h] [rbp-78h]
-  _BYTE v27[160]; // [rsp+A0h] [rbp-60h] BYREF
-  _BYTE v28[160]; // [rsp+140h] [rbp+40h] BYREF
-  _BYTE v29[432]; // [rsp+1E0h] [rbp+E0h] BYREF
+  __int64 v18; // r9
+  struct DXGDEVICE *v19; // rbx
+  __int64 v20; // rax
+  struct DXGDEVICE *v21; // rbx
+  __int64 v22; // rdx
+  __int64 v23; // r8
+  unsigned __int8 *v24; // [rsp+20h] [rbp-E0h]
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v25; // [rsp+28h] [rbp-D8h]
+  unsigned __int8 v26; // [rsp+50h] [rbp-B0h] BYREF
+  char v27; // [rsp+51h] [rbp-AFh] BYREF
+  unsigned __int8 v28[6]; // [rsp+52h] [rbp-AEh] BYREF
+  struct DXGDEVICE *v29; // [rsp+58h] [rbp-A8h] BYREF
+  _BYTE v30[24]; // [rsp+60h] [rbp-A0h] BYREF
+  _QWORD v31[2]; // [rsp+78h] [rbp-88h] BYREF
+  __int128 v32; // [rsp+88h] [rbp-78h]
+  _BYTE v33[160]; // [rsp+A0h] [rbp-60h] BYREF
+  _BYTE v34[160]; // [rsp+140h] [rbp+40h] BYREF
+  _BYTE v35[432]; // [rsp+1E0h] [rbp+E0h] BYREF
 
   v3 = *((_QWORD *)a1 + 237);
-  v20 = 0;
-  v22[0] = 0;
+  v26 = 0;
+  v28[0] = 0;
   v7 = 0;
   if ( !v3 )
   {
@@ -76,7 +82,7 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pDisplayAdapter != NULL", 2614LL, 0LL, 0LL, 0LL, 0LL);
   }
   ProcessSessionId = PsGetProcessSessionId(*(_QWORD *)(*((_QWORD *)a1 + 5) + 56LL));
-  if ( ProcessSessionId != (unsigned int)PsGetCurrentProcessSessionId() )
+  if ( ProcessSessionId != (unsigned int)PsGetCurrentProcessSessionId(v10, v9, v11, v12, v24, v25) )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 2620;
@@ -122,19 +128,19 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
       0LL);
   }
   MANAGEDPRIMARIESTRACKER::MANAGEDPRIMARIESTRACKER(
-    (MANAGEDPRIMARIESTRACKER *)v29,
+    (MANAGEDPRIMARIESTRACKER *)v35,
     *(struct ADAPTER_DISPLAY **)(v3 + 3168),
     *((struct DXGPROCESS **)a1 + 5));
-  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v24, (struct DXGFASTMUTEX *const)(*((_QWORD *)a1 + 5) + 360LL), 0);
-  MANAGEDPRIMARIESTRACKER::AcquireWin32kDwmStateAndPDevLocks((MANAGEDPRIMARIESTRACKER *)v29);
-  v21 = 0;
-  v9 = DXGSESSIONMODECHANGELOCK::AcquireModeChangeLock((DXGSESSIONMODECHANGELOCK *)&v21, 1);
-  if ( v9 >= 0 )
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v30, (struct DXGFASTMUTEX *const)(*((_QWORD *)a1 + 5) + 360LL), 0);
+  MANAGEDPRIMARIESTRACKER::AcquireWin32kDwmStateAndPDevLocks((MANAGEDPRIMARIESTRACKER *)v35);
+  v27 = 0;
+  v13 = DXGSESSIONMODECHANGELOCK::AcquireModeChangeLock((DXGSESSIONMODECHANGELOCK *)&v27, 1);
+  if ( v13 >= 0 )
   {
-    v23 = 0LL;
+    v29 = 0LL;
     CddDeviceAndContextForCurrentSession = DxgkGetCddDeviceAndContextForCurrentSession(
                                              (struct _LUID *)(v3 + 412),
-                                             &v23,
+                                             &v29,
                                              0LL,
                                              0LL,
                                              0);
@@ -143,18 +149,18 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
       WdLogSingleEntry1(4LL, CddDeviceAndContextForCurrentSession);
       WdLogGlobalForLineNumber = 2676;
     }
-    v15 = v23;
-    if ( v23 )
+    v19 = v29;
+    if ( v29 )
     {
-      v16 = *((_QWORD *)a1 + 2);
-      if ( *((_QWORD *)v23 + 2) != v16 )
+      v20 = *((_QWORD *)a1 + 2);
+      if ( *((_QWORD *)v29 + 2) != v20 )
       {
-        v15 = 0LL;
+        v19 = 0LL;
       }
-      v23 = v15;
-      if ( v15 )
+      v29 = v19;
+      if ( v19 )
       {
-        if ( *((_QWORD *)v15 + 2) != v16 )
+        if ( *((_QWORD *)v19 + 2) != v20 )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 2691;
@@ -169,13 +175,13 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
             0LL,
             0LL);
         }
-        *((_BYTE *)v15 + 1953) = 1;
-        DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v24);
+        *((_BYTE *)v19 + 1953) = 1;
+        DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v30);
       }
     }
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v27, (__int64)a1, 1, v14, 0);
-    COREDEVICEACCESS::AcquireExclusiveUncheck((__int64)v27);
-    v17 = v23;
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v33, (__int64)a1, 1, v18, 0);
+    COREDEVICEACCESS::AcquireExclusiveUncheck((__int64)v33);
+    v21 = v29;
     if ( *(_DWORD *)(v3 + 200) == 1 )
     {
       if ( !*(_QWORD *)(v3 + 3168) )
@@ -196,20 +202,20 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
       if ( ADAPTER_DISPLAY::IsVidPnSourceOwner(*(ADAPTER_DISPLAY **)(v3 + 3168), a1)
         || ADAPTER_DISPLAY::IsEmulatedVidPnSourceOwner(*(ADAPTER_DISPLAY **)(v3 + 3168), a1) )
       {
-        MANAGEDPRIMARIESTRACKER::SaveManagedPrimaryState((MANAGEDPRIMARIESTRACKER *)v29, a1, -1);
+        MANAGEDPRIMARIESTRACKER::SaveManagedPrimaryState((MANAGEDPRIMARIESTRACKER *)v35, a1, -1);
         ADAPTER_DISPLAY::ReleaseVidPnSourceOwner(*(PERESOURCE ***)(v3 + 3168), a1);
         v7 = 1;
-        if ( v17 )
+        if ( v21 )
         {
           ADAPTER_DISPLAY::EnsureGdiOutput(
             *(ADAPTER_DISPLAY **)(v3 + 3168),
-            v17,
-            (struct COREDEVICEACCESS *)v27,
-            &v20,
-            v22,
+            v21,
+            (struct COREDEVICEACCESS *)v33,
+            &v26,
+            v28,
             a2);
         }
-        MANAGEDPRIMARIESTRACKER::RestoreManagedPrimaryState((MANAGEDPRIMARIESTRACKER *)v29, v20);
+        MANAGEDPRIMARIESTRACKER::RestoreManagedPrimaryState((MANAGEDPRIMARIESTRACKER *)v35, v26);
       }
       else
       {
@@ -228,64 +234,64 @@ void __fastcall DxgkReleaseVidPnSourceOwnerAndRestartCdds(
     {
       ADAPTER_DISPLAY::RemoveDeviceOwnershipReferences(*(ADAPTER_DISPLAY **)(v3 + 3168), a1);
     }
-    COREDEVICEACCESS::Release((COREDEVICEACCESS *)v27);
-    if ( v17 )
+    COREDEVICEACCESS::Release((COREDEVICEACCESS *)v33);
+    if ( v21 )
     {
-      DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v24);
-      *((_BYTE *)v17 + 1953) = 0;
-      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v17 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v30);
+      *((_BYTE *)v21 + 1953) = 0;
+      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v21 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v23 + 2), v23);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v29 + 2), v29);
       }
     }
-    DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)&v21);
-    if ( v20 && v22[0] && *(_QWORD *)(*((_QWORD *)a1 + 5) + 88LL) )
+    DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)&v27);
+    if ( v26 && v28[0] && *(_QWORD *)(*((_QWORD *)a1 + 5) + 88LL) )
     {
-      MANAGEDPRIMARIESTRACKER::ReleasePDevAndDwmStateLocks((MANAGEDPRIMARIESTRACKER *)v29);
+      MANAGEDPRIMARIESTRACKER::ReleasePDevAndDwmStateLocks((MANAGEDPRIMARIESTRACKER *)v35);
       (*(void (**)(void))(*(_QWORD *)(*((_QWORD *)a1 + 5) + 88LL) + 216LL))();
     }
     if ( v7 )
     {
-      v25[1] = 0LL;
-      v25[0] = 1LL;
-      v26 = 0LL;
-      if ( (int)DxgkStatusChangeNotify((int *)v25, v18, v19) < 0 )
+      v31[1] = 0LL;
+      v31[0] = 1LL;
+      v32 = 0LL;
+      if ( (int)DxgkStatusChangeNotify((int *)v31, v22, v23) < 0 )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 2808;
         DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"NT_SUCCESS(Status)", 2808LL, 0LL, 0LL, 0LL, 0LL);
       }
     }
-    v12 = (COREDEVICEACCESS *)v27;
+    v16 = (COREDEVICEACCESS *)v33;
     goto LABEL_49;
   }
-  v10 = v9;
-  WdLogSingleEntry1(2LL, v9);
+  v14 = v13;
+  WdLogSingleEntry1(2LL, v13);
   WdLogGlobalForLineNumber = 2642;
   DxgkLogInternalTriageEvent(
     0LL,
     0x40000LL,
     0xFFFFFFFFLL,
     L"Failed to acquire session mode change lock exclusively (Status = 0x%I64x)",
-    v10,
+    v14,
     0LL,
     0LL,
     0LL,
     0LL);
   if ( a3 )
   {
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v28, (__int64)a1, 1, v11, 0);
-    COREDEVICEACCESS::AcquireExclusiveUncheck((__int64)v28);
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v34, (__int64)a1, 1, v15, 0);
+    COREDEVICEACCESS::AcquireExclusiveUncheck((__int64)v34);
     if ( ADAPTER_DISPLAY::IsVidPnSourceOwner(*(ADAPTER_DISPLAY **)(v3 + 3168), a1)
       || ADAPTER_DISPLAY::IsEmulatedVidPnSourceOwner(*(ADAPTER_DISPLAY **)(v3 + 3168), a1) )
     {
       ADAPTER_DISPLAY::RemoveDeviceOwnershipReferences(*(ADAPTER_DISPLAY **)(v3 + 3168), a1);
     }
-    v12 = (COREDEVICEACCESS *)v28;
+    v16 = (COREDEVICEACCESS *)v34;
 LABEL_49:
-    COREDEVICEACCESS::~COREDEVICEACCESS(v12);
+    COREDEVICEACCESS::~COREDEVICEACCESS(v16);
   }
-  DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)&v21);
-  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v24);
-  MANAGEDPRIMARIESTRACKER::~MANAGEDPRIMARIESTRACKER((MANAGEDPRIMARIESTRACKER *)v29);
+  DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)&v27);
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v30);
+  MANAGEDPRIMARIESTRACKER::~MANAGEDPRIMARIESTRACKER((MANAGEDPRIMARIESTRACKER *)v35);
 }

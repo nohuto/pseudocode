@@ -20,6 +20,6 @@ NTSTATUS __fastcall PnpSetRegistryResourceList(HANDLE KeyHandle, __int64 a2, _DW
   {
     return ZwDeleteValueKey(KeyHandle, &DestinationString);
   }
-  DataSize = PnpDetermineResourceListSize(a3);
+  DataSize = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)a3);
   return ZwSetValueKey(KeyHandle, &DestinationString, 0, 8u, a3, DataSize);
 }

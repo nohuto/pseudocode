@@ -41,10 +41,10 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
   int v10; // eax
   const char *v11; // r9
   unsigned int v12; // ebx
-  _UNKNOWN **v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   __int64 result; // rax
   char *v15; // rsi
-  _DWORD *v16; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v16; // rcx
   __int64 v17; // r15
   _QWORD *v18; // rdx
   char *v19; // rdx
@@ -107,36 +107,36 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
       }
       else
       {
-        v13 = (_UNKNOWN **)WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        v13 = WPP_GLOBAL_Control;
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x13u,
             (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids,
             0LL,
             a4);
-          v13 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          v13 = WPP_GLOBAL_Control;
         }
         if ( a3 == AudioSessionStateExpired )
         {
-          if ( v13 != &WPP_GLOBAL_Control && (*((_BYTE *)v13 + 28) & 0x40) != 0 && *((_BYTE *)v13 + 25) >= 4u )
+          if ( v13 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v13->Flags[0] & 0x40) != 0 && v13->Level >= 4u )
           {
-            WPP_SF_d((__int64)v13[2], 0x14u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids, a4);
+            WPP_SF_d(v13->Logger, 0x14u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids, a4);
           }
           CAudioSessionInstanceId::CAudioSessionInstanceId(
             (CAudioSessionInstanceId *)&v27,
             (struct CAudioSession *)((char *)v23 + 648));
           EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
           v25 = (_RTL_CRITICAL_SECTION *)((char *)this + 8);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             WPP_SF_SS(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x15u,
               (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids,
               0LL,
@@ -149,7 +149,7 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
             (__int64 *)&v23);
           wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v25);
           CAudioSessionInstanceId::~CAudioSessionInstanceId((CAudioSessionInstanceId *)&v27);
-          v13 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          v13 = WPP_GLOBAL_Control;
         }
         if ( a4 == AudioSessionStateActive )
         {
@@ -157,9 +157,9 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
         }
         else if ( a4 == AudioSessionStateExpired )
         {
-          if ( v13 != &WPP_GLOBAL_Control && (*((_BYTE *)v13 + 28) & 0x40) != 0 && *((_BYTE *)v13 + 25) >= 4u )
+          if ( v13 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v13->Flags[0] & 0x40) != 0 && v13->Level >= 4u )
           {
-            WPP_SF_S((__int64)v13[2], 0x16u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids, 0LL);
+            WPP_SF_S(v13->Logger, 0x16u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids, 0LL);
           }
           v15 = (char *)v23 + 648;
           ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
@@ -184,12 +184,12 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
             (const void **)v15 + 9);
           EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
           v16 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             WPP_SF_SS(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x17u,
               (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids,
               0LL,
@@ -212,14 +212,11 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
             std::list<std::pair<CAudioSessionInstanceId const,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>>>::_Unchecked_erase(
               (__int64)this + 56,
               v19);
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
-              WPP_SF_(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0x18u,
-                (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids);
+              WPP_SF_(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids);
             }
             CAudioSessionManager::UnregisterInternalAudioSessionNotificationClients(this, v23);
             v20 = *((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
@@ -236,15 +233,11 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
                 (const WCHAR **)&v25);
             }
           }
-          else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                 && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-                 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                 && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+                 && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_S(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x19u,
-              (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids,
-              v35);
+            WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_6f181c7b59e83bafd9562847cfe5bc37_Traceguids, v35);
           }
           if ( this != (CAudioSessionManager *)-8LL )
           {
@@ -269,7 +262,7 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x2B2,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
                            v11);
   }
   return result;

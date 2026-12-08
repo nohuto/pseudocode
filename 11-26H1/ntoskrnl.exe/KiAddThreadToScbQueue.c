@@ -69,6 +69,6 @@ LABEL_6:
   *(_DWORD *)(a3 + 116) |= 0x2000u;
   *(_QWORD *)(a3 + 944) = a2;
   a2->ReadySummary |= 1 << v5;
-  KiActivateScb((__int64)a1, (__int64)a2);
+  KiActivateScb(a1, a2);
   KiInsertNonMaxOverQuotaScb(a2, a1, 1);
 }

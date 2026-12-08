@@ -22,7 +22,7 @@
 __int64 __fastcall FsRtlAcquireFileExclusiveCommon(PFILE_OBJECT FileObject, int a2, int a3, int a4, int a5, __int64 a6)
 {
   char v10; // si
-  PDEVICE_OBJECT RelatedDeviceObject; // rdi
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rdi
   __int64 v12; // r9
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // r14
   struct _DRIVER_OBJECT *DriverObject; // rcx
@@ -82,7 +82,7 @@ __int64 __fastcall FsRtlAcquireFileExclusiveCommon(PFILE_OBJECT FileObject, int 
   {
     v10 = 1;
   }
-  result = FsFilterCtrlInit((__int64)v33, 255, (__int64)RelatedDeviceObject, v12, (__int64)FileObject, v10);
+  result = FsFilterCtrlInit((__int64)v33, 255, RelatedDeviceObject, v12, (__int64)FileObject, v10);
   if ( (int)result >= 0 )
   {
     v20 = v33;

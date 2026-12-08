@@ -19,7 +19,7 @@ _QWORD *__fastcall MiFreeUnusedPfnPages(ULONG_PTR *a1)
   {
     v2 = &MiSystemPartition;
   }
-  MiLockDynamicMemoryExclusive((__int64)v2, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive((__int64)v2, CurrentThread);
   if ( a1 )
   {
     goto LABEL_6;
@@ -32,5 +32,5 @@ LABEL_6:
     *((_BYTE *)v2 + 276) = 0;
     v2[9] = 0LL;
   }
-  return MiUnlockDynamicMemoryExclusive((__int64)v2, (__int64)CurrentThread);
+  return MiUnlockDynamicMemoryExclusive((__int64)v2, CurrentThread);
 }

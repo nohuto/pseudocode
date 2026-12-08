@@ -108,7 +108,7 @@ LABEL_22:
 LABEL_23:
   if ( v5 )
   {
-    DereferenceObjectEx(v5, 0LL);
+    DereferenceObjectEx(v5);
   }
   return ConvertNtStatusToAMLIStatus(v10);
 }

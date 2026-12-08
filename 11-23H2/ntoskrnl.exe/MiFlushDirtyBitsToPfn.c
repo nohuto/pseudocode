@@ -17,13 +17,13 @@
  *     MiWriteValidPteNewProtection
  */
 
-void *__fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, __int64 a3)
+void *__fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, struct _KTHREAD *a3)
 {
   unsigned int v6; // r12d
   void *result; // rax
   unsigned __int64 v8; // rbx
   unsigned __int64 v9; // r15
-  __int64 v10; // r13
+  _KPROCESS *v10; // r13
   char v11; // di
   __int64 v12; // rax
   unsigned __int64 v13; // rsi
@@ -42,7 +42,7 @@ void *__fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2,
   __int64 v26; // [rsp+38h] [rbp-C8h] BYREF
   int v27; // [rsp+40h] [rbp-C0h] BYREF
   int v28; // [rsp+44h] [rbp-BCh] BYREF
-  __int64 v29; // [rsp+48h] [rbp-B8h]
+  _KPROCESS *v29; // [rsp+48h] [rbp-B8h]
   unsigned __int64 v30; // [rsp+50h] [rbp-B0h]
   _QWORD v31[24]; // [rsp+60h] [rbp-A0h] BYREF
 
@@ -58,7 +58,7 @@ void *__fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2,
     v31[3] = 0LL;
     v8 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     v9 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v29 = *(_QWORD *)(a3 + 184) + 1664LL;
+    v29 = (_KPROCESS *)((char *)a3->ApcState.Process + 1664);
     v10 = v29;
     v11 = MiLockWorkingSetShared(v29);
     for ( i = v11; v8 <= v9; v11 = i )
@@ -157,9 +157,9 @@ void *__fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2,
         v14 = v30;
         v10 = v29;
       }
-      MiUnlockPageTableInternal(v10, v14);
+      MiUnlockPageTableInternal((__int64)v10, v14);
     }
-    return (void *)MiUnlockWorkingSetShared(v10, v11);
+    return (void *)MiUnlockWorkingSetShared((__int64)v10, v11);
   }
   return result;
 }

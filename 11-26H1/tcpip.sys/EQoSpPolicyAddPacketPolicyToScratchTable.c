@@ -40,7 +40,7 @@ __int64 __fastcall EQoSpPolicyAddPacketPolicyToScratchTable(int a1, __int64 a2, 
   __int64 v25; // r8
   _QWORD *v26; // rax
   _QWORD *v27; // rax
-  _QWORD *v28; // rax
+  _QWORD **v28; // rax
   _QWORD *v29; // rcx
   void *v30; // rcx
   __int128 v32[3]; // [rsp+30h] [rbp-30h] BYREF
@@ -222,8 +222,8 @@ LABEL_34:
     *((_DWORD *)v4 + 8) += *(unsigned __int16 *)(a2 + 32);
     if ( v35 )
     {
-      v28 = (_QWORD *)a3[1];
-      if ( (_QWORD *)*v28 != a3 )
+      v28 = (_QWORD **)a3[1];
+      if ( *v28 != a3 )
       {
         goto LABEL_37;
       }

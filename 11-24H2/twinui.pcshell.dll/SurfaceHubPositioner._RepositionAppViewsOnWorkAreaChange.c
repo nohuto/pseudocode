@@ -27,7 +27,7 @@ __int64 __fastcall SurfaceHubPositioner::_RepositionAppViewsOnWorkAreaChange(
   const char *v6; // r9
   __int64 v7; // rdi
   int v8; // eax
-  __int64 v9; // rbx
+  IUnknownVtbl *v9; // rbx
   __int64 v10; // rsi
   __int64 (__fastcall *v11)(__int64, __int64, struct IImmersiveMonitor *, __int64 *); // rbx
   int v12; // eax
@@ -37,11 +37,11 @@ __int64 __fastcall SurfaceHubPositioner::_RepositionAppViewsOnWorkAreaChange(
   int (__fastcall *v16)(__int64, _QWORD, GUID *, __int64 *); // rsi
   __int64 *v17; // rax
   int v18; // eax
-  __int64 v20; // [rsp+30h] [rbp-50h] BYREF
+  struct IUnknown v20; // [rsp+30h] [rbp-50h] BYREF
   unsigned int v21; // [rsp+38h] [rbp-48h] BYREF
   __int64 v22; // [rsp+40h] [rbp-40h] BYREF
   int v23; // [rsp+48h] [rbp-38h] BYREF
-  __int64 v24; // [rsp+50h] [rbp-30h] BYREF
+  IUnknownVtbl *v24; // [rsp+50h] [rbp-30h] BYREF
   __int64 v25; // [rsp+58h] [rbp-28h] BYREF
   tagRECT v26; // [rsp+60h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
@@ -63,18 +63,18 @@ __int64 __fastcall SurfaceHubPositioner::_RepositionAppViewsOnWorkAreaChange(
     }
     v24 = 0LL;
     v8 = Microsoft::WRL::Details::MakeAndInitialize<CCommonApplicationViewPosition,IApplicationViewPosition,Geometry::CRect &>(
-           &v24,
+           (__int64 *)&v24,
            &v26);
     if ( v7 && v8 >= 0 )
     {
       v9 = v24;
-      if ( *(_QWORD *)(v7 + 64) != v24 )
+      if ( *(IUnknownVtbl **)(v7 + 64) != v24 )
       {
-        v20 = v24;
-        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v20);
-        v20 = *(_QWORD *)(v7 + 64);
+        v20.lpVtbl = v24;
+        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v20);
+        v20.lpVtbl = *(IUnknownVtbl **)(v7 + 64);
         *(_QWORD *)(v7 + 64) = v9;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
       }
       v22 = 0LL;
       v10 = *((_QWORD *)this + 23);
@@ -93,7 +93,7 @@ LABEL_13:
           (const char *)(unsigned int)v12);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
 LABEL_23:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
         Microsoft::WRL::ComPtr<ApplicationViewOperation>::InternalRelease(&v25);
         return v5;
       }
@@ -107,18 +107,20 @@ LABEL_23:
       }
       for ( i = 0; i < v21; ++i )
       {
-        v20 = 0LL;
+        v20.lpVtbl = 0LL;
         v15 = v22;
         v16 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v22 + 32LL);
         v17 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v20);
         if ( v16(v15, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v17) >= 0 )
         {
           v23 = 0;
-          if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v20 + 216LL))(v20, &v23) >= 0 )
+          if ( (*((int (__fastcall **)(IUnknownVtbl *, int *))v20.lpVtbl->QueryInterface + 27))(v20.lpVtbl, &v23) >= 0 )
           {
             if ( v23 )
             {
-              v18 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v20 + 320LL))(v20, v7);
+              v18 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64))v20.lpVtbl->QueryInterface + 40))(
+                      v20.lpVtbl,
+                      v7);
               if ( v18 < 0 )
               {
                 wil::details::in1diag3::_Log_Hr(
@@ -130,7 +132,7 @@ LABEL_23:
             }
           }
         }
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
       }
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
     }

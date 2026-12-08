@@ -20,15 +20,15 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
         unsigned __int64 a4)
 {
   int v6; // edi
-  struct tagIMEUI *volatile v7; // rcx
+  ULONG64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rdx
   const struct tagTHREADINFO **v11; // [rsp+50h] [rbp-78h]
-  ULONG_PTR BugCheckParameter3a[2]; // [rsp+70h] [rbp-58h] BYREF
+  RECT BugCheckParameter3a; // [rsp+70h] [rbp-58h] BYREF
   ULONG_PTR BugCheckParameter2[9]; // [rsp+80h] [rbp-48h] BYREF
-  unsigned __int64 v16; // [rsp+F0h] [rbp+28h]
+  __int64 v15; // [rsp+F0h] [rbp+28h]
 
-  v16 = 0LL;
+  v15 = 0LL;
   tagTLBLOCK::_unnamed_type_list_::_unnamed_type_list_((tagTLBLOCK::_unnamed_type_list_ *)BugCheckParameter2);
   v6 = 0;
   if ( (struct tagTHREADINFO *)BugCheckParameter3 != PtiCurrent() )
@@ -37,12 +37,12 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
     Win32RawLockedW32Thread::ManualLock(BugCheckParameter2, BugCheckParameter3);
     KeAttachProcess(**(PRKPROCESS **)(BugCheckParameter3 + 464));
   }
-  v7 = (struct tagIMEUI *volatile)MmUserProbeAddress;
+  v7 = MmUserProbeAddress;
   if ( (unsigned __int64)a2 < MmUserProbeAddress )
   {
-    v7 = a2;
+    v7 = (ULONG64)a2;
   }
-  v11 = (const struct tagTHREADINFO **)HMValidateHandleNoSecure(*((_QWORD *)v7 + 4), 1);
+  v11 = (const struct tagTHREADINFO **)HMValidateHandleNoSecure(*(_QWORD *)(v7 + 32), 1);
   if ( v11 )
   {
     _InterlockedIncrement((volatile signed __int32 *)a2 + 10);
@@ -50,9 +50,9 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
     {
       KeDetachProcess();
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3a, (__int64)v11);
-    v16 = xxxSendTransformableMessageTimeout(v11, 642LL, a4, 0LL, 0, 0, 0LL, 1, 1);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3a, v9);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3a, (__int64)v11);
+    v15 = xxxSendTransformableMessageTimeout(v11, 642LL, a4, 0LL, 0, 0, 0LL, 1, 1);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3a, v9);
     if ( v6 )
     {
       if ( (_InterlockedCompareExchange((volatile signed __int32 *)(BugCheckParameter3 + 536), 0, 0) & 1) != 0 )
@@ -69,5 +69,5 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
   }
 LABEL_14:
   Win32RawLockedW32Thread::~Win32RawLockedW32Thread((Win32RawLockedW32Thread *)BugCheckParameter2, v8);
-  return v16;
+  return v15;
 }

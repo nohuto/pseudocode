@@ -206,7 +206,7 @@ void __stdcall KeAcquireInStackQueuedSpinLock(PKSPIN_LOCK SpinLock, PKLOCK_QUEUE
 {
   PKLOCK_QUEUE_HANDLE v2; // rbx
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v5; // rdx
+  struct _KLOCK_ENTRY *v5; // rdx
 
   v2 = LockHandle;
   LockHandle->LockQueue.Lock = SpinLock;
@@ -222,9 +222,9 @@ void __stdcall KeAcquireInStackQueuedSpinLock(PKSPIN_LOCK SpinLock, PKLOCK_QUEUE
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)LockHandle);
   }
   v2->OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)SpinLock, (__int64)v2);
+    v5 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)SpinLock, (__int64)v2);
     if ( v5 )
     {
       KxWaitForLockOwnerShip((__int64)v2, v5);

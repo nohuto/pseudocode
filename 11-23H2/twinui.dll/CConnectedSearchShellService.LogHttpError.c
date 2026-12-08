@@ -110,7 +110,7 @@ __int64 __fastcall CConnectedSearchShellService::LogHttpError(
         }
         v10 = lambda_78d7c14e4434c261fdd2046853500839_::_lambda_78d7c14e4434c261fdd2046853500839__0(
                 (__int64)v27,
-                (volatile int *)&v28,
+                &v28,
                 (__int64)v23,
                 (__int64 *)&v17,
                 (__int64)v25,

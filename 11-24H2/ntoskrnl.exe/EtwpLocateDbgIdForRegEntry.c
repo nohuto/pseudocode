@@ -45,7 +45,7 @@ LABEL_5:
       v10 = Size;
       if ( !Size )
       {
-        result = EtwpGetImageSize((__int64)OutHeaders, &Size);
+        result = EtwpGetImageSize(OutHeaders, &Size);
         v10 = Size;
       }
       if ( result >= 0 )
@@ -64,7 +64,7 @@ LABEL_5:
   CurrentThread = KeGetCurrentThread();
   if ( (CurrentThread->ApcState.Process->SecureState.SecureHandle & 1) != 0 )
   {
-    return VslGetEtwDebugId((__int64)CurrentThread->ApcState.Process, *(_QWORD *)(a2 + 88), (struct _MDL **)a3, a4);
+    return VslGetEtwDebugId(CurrentThread->ApcState.Process, *(_QWORD *)(a2 + 88), (struct _MDL **)a3, a4);
   }
   result = MmGetImageInformation((unsigned __int64)v7, &BaseOfImage, &Size, &v14);
   if ( result >= 0 )

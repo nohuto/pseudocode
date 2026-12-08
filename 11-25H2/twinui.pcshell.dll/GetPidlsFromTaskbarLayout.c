@@ -183,7 +183,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
   const WCHAR *v122; // [rsp+100h] [rbp-3E8h] BYREF
   int v123; // [rsp+108h] [rbp-3E0h]
   HSTRING v124; // [rsp+110h] [rbp-3D8h] BYREF
-  __int64 (__fastcall **v125)(__int64, __int64 *, __int64 *); // [rsp+118h] [rbp-3D0h] BYREF
+  RTL_SRWLOCK v125; // [rsp+118h] [rbp-3D0h] BYREF
   __int64 (__fastcall ***v126)(_QWORD, void *, __int64 *); // [rsp+120h] [rbp-3C8h] BYREF
   __int128 v127; // [rsp+128h] [rbp-3C0h] BYREF
   __int64 v128; // [rsp+138h] [rbp-3B0h]
@@ -269,7 +269,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
     {
       (*(void (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v120 + 24LL))(v120, &v114);
     }
-    winrt::Windows::Data::Json::JsonArray::JsonArray(&v125);
+    winrt::Windows::Data::Json::JsonArray::JsonArray((__int64 (__fastcall ***)(__int64, __int64 *, __int64 *))&v125);
     winrt::Windows::Data::Json::JsonArray::JsonArray((__int64 (__fastcall ***)(__int64, __int64 *, __int64 *))&v126);
     v19 = 0LL;
     v101 = 0LL;
@@ -321,7 +321,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
         EnterprisePinDataFromRegistry = (__int64 *)GetEnterprisePinDataFromRegistry(
                                                      (volatile signed __int32 *)&v116,
                                                      (volatile signed __int32 **)&pv);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v125, EnterprisePinDataFromRegistry);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v125, EnterprisePinDataFromRegistry);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v116);
       }
       else
@@ -390,7 +390,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
         if ( v6[1] > (unsigned __int64)v114 )
         {
           v118.Data1 = 4;
-          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>((char *)&v118);
+          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>(&v118);
           wil::com_ptr_t<tip2::details::merged_data<PinnedListTip::_tip_TaskbarEnterprisePinTest_attributes,tip2::test_data_basic>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PinnedListTip::_tip_TaskbarEnterprisePinTest_attributes,tip2::test_data_basic>,wil::err_returncode_policy>(
             (volatile signed __int32 **)&pv,
             v35);

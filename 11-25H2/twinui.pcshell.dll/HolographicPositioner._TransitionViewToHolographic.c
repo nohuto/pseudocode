@@ -28,11 +28,11 @@ __int64 __fastcall HolographicPositioner::_TransitionViewToHolographic(
   __int64 v12; // rcx
   __int64 v13; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
-  void (__fastcall ***v15)(_QWORD, GUID *, _QWORD *); // [rsp+48h] [rbp+28h] BYREF
+  struct IApplicationView *v15; // [rsp+48h] [rbp+28h] BYREF
   __int64 v16; // [rsp+50h] [rbp+30h] BYREF
   __int64 v17; // [rsp+58h] [rbp+38h] BYREF
 
-  v15 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2;
+  v15 = a2;
   HolographicPositioner::_FindViewHostItem((__int64)this, &v16, (__int64)a2);
   if ( v16 && *((_QWORD *)this + 30) )
   {
@@ -56,7 +56,9 @@ __int64 __fastcall HolographicPositioner::_TransitionViewToHolographic(
       }
       return v5;
     }
-    wil::try_com_query<IWinRTApplicationView,IApplicationView * &>(&v17, &v15);
+    wil::try_com_query<IWinRTApplicationView,IApplicationView * &>(
+      &v17,
+      (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v15);
     if ( v17 )
     {
       v8 = HolographicPositioner::_EnsureHolographicViewConfiguration(this, a2);

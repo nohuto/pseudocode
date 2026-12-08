@@ -113,7 +113,7 @@ LABEL_26:
                 (volatile signed __int64 *)&HalpDeviceBlockUnblockPushLock,
                 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&HalpDeviceBlockUnblockPushLock);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HalpDeviceBlockUnblockPushLock);
         }
         KeAbPostRelease((ULONG_PTR)&HalpDeviceBlockUnblockPushLock);
         v3 = v20;

@@ -23,7 +23,7 @@ __int64 __fastcall std::vector<wil::com_ptr_t<ICDPActivityStore,wil::err_excepti
     v4 = a2;
     do
     {
-      result = wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v4++);
+      result = wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v4++);
     }
     while ( v4 != a3 );
   }

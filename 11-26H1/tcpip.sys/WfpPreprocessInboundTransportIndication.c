@@ -7,7 +7,7 @@
  */
 
 __int64 __fastcall WfpPreprocessInboundTransportIndication(
-        __int64 a1,
+        NET_BUFFER_LIST *a1,
         int a2,
         unsigned int a3,
         unsigned int a4,
@@ -39,24 +39,24 @@ __int64 __fastcall WfpPreprocessInboundTransportIndication(
     v7 = a4;
   }
   LODWORD(Storage) = a4;
-  NetioRetreatNetBufferList(a1, v7, 0LL);
+  NetioRetreatNetBufferList((__int64)a1, v7, 0LL);
   LOBYTE(v11) = 1;
-  v12 = NetioAllocateAndReferenceCloneNetBufferListEx(a1, (__int64)WfpShimCloneNblComplete, 0LL, v11);
-  NetioAdvanceNetBufferList(a1, v7);
+  v12 = NetioAllocateAndReferenceCloneNetBufferListEx((__int64)a1, (__int64)WfpShimCloneNblComplete, 0LL, v11);
+  NetioAdvanceNetBufferList((__int64)a1, v7);
   if ( v12 )
   {
     v13 = *(_DWORD *)(v12 + 136);
-    if ( (*(_DWORD *)(a1 + 136) & 0x2000000) != 0 )
+    if ( (a1->Flags & 0x2000000) != 0 )
     {
       v13 |= 0x2000000u;
       *(_DWORD *)(v12 + 136) = v13;
     }
-    if ( (*(_DWORD *)(a1 + 136) & 0x100000) != 0 )
+    if ( (a1->Flags & 0x100000) != 0 )
     {
       v13 |= 0x100000u;
       *(_DWORD *)(v12 + 136) = v13;
     }
-    if ( (*(_DWORD *)(a1 + 136) & 0x1000000) != 0 )
+    if ( (a1->Flags & 0x1000000) != 0 )
     {
       v13 |= 0x1000000u;
     }

@@ -9,24 +9,18 @@
 
 signed __int32 __fastcall ExReleaseCacheAwarePushLockExclusive(volatile signed __int64 **BugCheckParameter2)
 {
-  unsigned __int64 v1; // rdi
-  volatile signed __int64 **v3; // rbx
-  volatile signed __int64 *v4; // rcx
+  volatile signed __int64 **v1; // rdi
+  volatile signed __int64 **i; // rbx
+  _EX_RUNDOWN_REF *v4; // rcx
 
-  v1 = (unsigned __int64)(BugCheckParameter2 + 32);
-  v3 = BugCheckParameter2;
-  if ( BugCheckParameter2 < BugCheckParameter2 + 32 )
+  v1 = BugCheckParameter2 + 32;
+  for ( i = BugCheckParameter2; i < v1; ++i )
   {
-    do
+    v4 = (_EX_RUNDOWN_REF *)*i;
+    if ( (_InterlockedExchangeAdd64(*i, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      v4 = *v3;
-      if ( (_InterlockedExchangeAdd64(*v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
-      {
-        ExfTryToWakePushLock(v4);
-      }
-      ++v3;
+      ExfTryToWakePushLock(v4);
     }
-    while ( (unsigned __int64)v3 < v1 );
   }
   return KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
 }

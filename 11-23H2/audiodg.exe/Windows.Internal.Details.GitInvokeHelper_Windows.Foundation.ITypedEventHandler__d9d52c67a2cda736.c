@@ -14,21 +14,24 @@ __int64 __fastcall Windows::Internal::Details::GitInvokeHelper<Windows::Foundati
 {
   __int64 v6; // rcx
   int v7; // ebx
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
 
-  v9 = 0LL;
+  v9.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v9);
   v6 = *(_QWORD *)(a1 + 48);
-  v9 = 0LL;
+  v9.lpVtbl = 0LL;
   if ( v6 )
   {
-    v7 = (*(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v6 + 24LL))(
+    v7 = (*(__int64 (__fastcall **)(__int64, GUID *, struct IUnknown *))(*(_QWORD *)v6 + 24LL))(
            v6,
            &GUID_26b3f929_7275_5554_8092_5102d037ae06,
            &v9);
     if ( v7 >= 0 )
     {
-      v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v9 + 24LL))(v9, a2, a3);
+      v7 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64, __int64))v9.lpVtbl->QueryInterface + 3))(
+             v9.lpVtbl,
+             a2,
+             a3);
     }
   }
   else

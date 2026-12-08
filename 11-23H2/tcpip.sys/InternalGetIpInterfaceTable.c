@@ -10,7 +10,7 @@
  *     ValidateAddressFamily
  */
 
-__int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a3)
+__int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _KLOCK_QUEUE_HANDLE *a3)
 {
   __int16 v4; // bx
   __int64 v5; // rdi
@@ -28,11 +28,11 @@ __int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a
   int v17; // ebx
   __int64 v18; // rdx
   _DWORD *v19; // rax
-  _DWORD *v21; // r13
+  _KSPIN_LOCK_QUEUE *v21; // r13
   unsigned int *v22; // r12
   __int64 v23; // rbx
   unsigned int v24; // r14d
-  int v25; // esi
+  unsigned int v25; // esi
   __int16 *v26; // rdi
   __int64 v27; // r11
   __int64 v28; // [rsp+28h] [rbp-99h]
@@ -43,12 +43,12 @@ __int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a
   __int64 v33; // [rsp+78h] [rbp-49h] BYREF
   __int64 v34; // [rsp+80h] [rbp-41h]
   __int16 *v35; // [rsp+88h] [rbp-39h]
-  _DWORD *v36; // [rsp+90h] [rbp-31h] BYREF
+  _KSPIN_LOCK_QUEUE *v36; // [rsp+90h] [rbp-31h] BYREF
   __int128 v37; // [rsp+98h] [rbp-29h] BYREF
   __int128 v38; // [rsp+A8h] [rbp-19h]
   __int128 v39; // [rsp+B8h] [rbp-9h] BYREF
   _OWORD v40[5]; // [rsp+C8h] [rbp+7h]
-  int v41; // [rsp+128h] [rbp+67h]
+  unsigned int v41; // [rsp+128h] [rbp+67h]
   NET_IF_COMPARTMENT_ID CurrentThreadCompartmentId; // [rsp+140h] [rbp+7Fh]
 
   v4 = a2;
@@ -163,7 +163,7 @@ LABEL_17:
         {
           FillIpInterfaceRow(
             *v26,
-            (__int64)&v21[42 * v25++ + 2],
+            (__int64)(&v21->Lock + 21 * v25++),
             (_QWORD *)(*(_QWORD *)((char *)v40 + v23) + 8LL * v24),
             *(_QWORD *)((char *)&v40[-1] + v23) + 240LL * v24,
             v27,
@@ -185,7 +185,7 @@ LABEL_17:
     --v34;
   }
   while ( v34 );
-  *v21 = v41;
-  *a3 = v21;
+  LODWORD(v21->Next) = v41;
+  a3->LockQueue.Next = v21;
   return 0LL;
 }

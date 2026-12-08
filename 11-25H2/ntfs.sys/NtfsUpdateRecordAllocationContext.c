@@ -17,25 +17,34 @@ __int64 __fastcall NtfsUpdateRecordAllocationContext(__int64 a1, __int64 a2, __i
 {
   const UNICODE_STRING *v4; // rdi
   int *v6; // r14
-  int v9; // r8d
-  int v10; // edi
-  unsigned int v11; // eax
-  unsigned int v12; // r8d
-  unsigned int v13; // ecx
+  int v9; // edi
+  unsigned int v10; // eax
+  unsigned int v11; // r8d
+  unsigned int v12; // ecx
   __int64 result; // rax
-  ULONG v15; // ecx
+  ULONG v14; // ecx
+  __int64 v15; // rax
   __int64 v16; // rax
-  __int64 v17; // rax
-  void *v18; // rax
-  __int64 v19; // [rsp+78h] [rbp+10h] BYREF
+  void *v17; // rax
+  __int64 v18; // [rsp+78h] [rbp+10h] BYREF
 
   v4 = (const UNICODE_STRING *)(a2 + 264);
-  v6 = (int *)&v19;
+  v6 = (int *)&v18;
   if ( a4 )
   {
     v6 = a4;
   }
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, *(_QWORD *)(a2 + 184), v4, 0LL, 0, 0LL, 0, (__int64)a3) )
+  if ( !NtfsLookupInFileRecord(
+          (_LIST_ENTRY *)a1,
+          *(_QWORD *)(a2 + 184),
+          (const UNICODE_STRING *)(*(_QWORD *)(a2 + 184) + 8LL),
+          176LL,
+          v4,
+          0LL,
+          0,
+          0LL,
+          0,
+          (__int64)a3) )
   {
     NtfsAttachCorruption_IndexAttribute(
       a1,
@@ -52,23 +61,26 @@ __int64 __fastcall NtfsUpdateRecordAllocationContext(__int64 a1, __int64 a2, __i
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x1412EAu);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1315562LL);
-    JUMPOUT(0x1402DECD4LL);
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 184),
+      1315562LL);
   }
-  v10 = 1;
+  v9 = 1;
   if ( !*(_QWORD *)(a2 + 280) )
   {
-    v17 = *(_QWORD *)(a2 + 184);
-    if ( *(_DWORD *)(v17 + 8) <= 0xBu || (*(_DWORD *)(v17 + 4) & 0x20100) != 0 )
+    v16 = *(_QWORD *)(a2 + 184);
+    if ( *(_DWORD *)(v16 + 8) <= 0xBu || (*(_DWORD *)(v16 + 4) & 0x20100) != 0 )
     {
-      v18 = 0LL;
+      v17 = 0LL;
     }
     else
     {
-      v18 = &unk_140065070;
+      v17 = &unk_140065070;
     }
-    LOBYTE(v9) = 1;
-    NtfsCreateInternalAttributeStream(a1, a2, v9, 0, (__int64)v18, 0LL);
+    NtfsCreateInternalAttributeStream((_LIST_ENTRY *)a1, (_CC_FILE_SIZES *)a2, 1, 0, (__int64)v17, 0LL);
   }
   if ( (*(_DWORD *)(a1 + 12) & 0x40000000) != 0 )
   {
@@ -78,57 +90,57 @@ __int64 __fastcall NtfsUpdateRecordAllocationContext(__int64 a1, __int64 a2, __i
   {
     goto LABEL_26;
   }
-  v11 = (*(_DWORD *)(a2 + 24) >> 2) / *(_DWORD *)(a2 + 736);
-  v12 = v11;
-  if ( !v11 )
+  v10 = (*(_DWORD *)(a2 + 24) >> 2) / *(_DWORD *)(a2 + 736);
+  v11 = v10;
+  if ( !v10 )
   {
 LABEL_8:
-    v12 = 1;
+    v11 = 1;
     goto LABEL_9;
   }
-  if ( v11 > 0x40 )
+  if ( v10 > 0x40 )
   {
 LABEL_26:
-    v12 = 64;
+    v11 = 64;
   }
-  else if ( ((v11 - 1) & v11) != 0 )
+  else if ( ((v10 - 1) & v10) != 0 )
   {
-    LODWORD(v16) = 0;
+    LODWORD(v15) = 0;
     do
     {
-      v16 = (unsigned int)(v16 + 1);
-      v12 >>= 1;
+      v15 = (unsigned int)(v15 + 1);
+      v11 >>= 1;
     }
-    while ( v12 );
-    if ( (unsigned int)v16 >= 8 )
+    while ( v11 );
+    if ( (unsigned int)v15 >= 8 )
     {
-      v12 = 128;
+      v11 = 128;
     }
     else
     {
-      v12 = (unsigned __int8)BitMask[v16];
+      v11 = (unsigned __int8)BitMask[v15];
     }
   }
 LABEL_9:
-  v13 = *(_DWORD *)(a2 + 736);
+  v12 = *(_DWORD *)(a2 + 736);
   result = *(unsigned int *)(*(_QWORD *)(a2 + 192) + 356LL);
-  if ( v13 < (unsigned int)result )
+  if ( v12 < (unsigned int)result )
   {
-    result = (unsigned int)result / v13;
-    v10 = result;
-    v12 = -(int)result & (result + v12 - 1);
+    result = (unsigned int)result / v12;
+    v9 = result;
+    v11 = -(int)result & (result + v11 - 1);
   }
-  v15 = 4;
-  *v6 = v10;
-  if ( v12 >= 4 )
+  v14 = 4;
+  *v6 = v9;
+  if ( v11 >= 4 )
   {
-    v15 = v12 + 1;
+    v14 = v11 + 1;
   }
   if ( !*(_BYTE *)(a2 + 742) )
   {
-    return NtfsInitializeRecordAllocation((_LIST_ENTRY *)a1, a2, a3, *(_DWORD *)(a2 + 736), v12, v15, a2 + 592);
+    return NtfsInitializeRecordAllocation((_LIST_ENTRY *)a1, a2, a3, *(_DWORD *)(a2 + 736), v11, v14, a2 + 592);
   }
-  *(_DWORD *)(a2 + 624) = v12;
-  *(_DWORD *)(a2 + 628) = v15;
+  *(_DWORD *)(a2 + 624) = v11;
+  *(_DWORD *)(a2 + 628) = v14;
   return result;
 }

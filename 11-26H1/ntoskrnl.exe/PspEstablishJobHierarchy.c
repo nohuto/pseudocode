@@ -32,7 +32,7 @@ __int64 __fastcall PspEstablishJobHierarchy(char *Object, unsigned __int64 a2, _
   unsigned __int64 v13; // r12
   unsigned __int16 *v14; // rcx
   __int64 v15; // rax
-  PVOID v16; // rcx
+  void *v16; // rcx
   _QWORD *v17; // rcx
   __int64 v18; // r8
   struct _KLOCK_ENTRIES *v19; // r9
@@ -140,7 +140,7 @@ LABEL_46:
           v16 = Object;
           if ( a4 != 4 )
           {
-            v16 = (PVOID)a3;
+            v16 = (void *)a3;
           }
           ObfReferenceObjectWithTag(v16, 'sPsP');
           v17 = *(_QWORD **)(a3 + 1296);

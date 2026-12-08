@@ -55,7 +55,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
   int v17; // eax
   struct IShellItem *v18; // rcx
   LPVOID pv; // [rsp+30h] [rbp-50h] BYREF
-  __int128 v20; // [rsp+38h] [rbp-48h] BYREF
+  IID v20; // [rsp+38h] [rbp-48h] BYREF
   __int64 v21; // [rsp+48h] [rbp-38h] BYREF
   int v22; // [rsp+50h] [rbp-30h] BYREF
   struct IShellItem *v23; // [rsp+58h] [rbp-28h] BYREF
@@ -90,7 +90,7 @@ void __fastcall CProperTreeHost::_EnsureRootsInitialized(CProperTreeHost *this)
               {
                 pv = 0LL;
                 v7 = tip2::tip_test<tip2::details::merged_data<GraphFilesTip::_tip_GraphHomeCreationTip,GraphFilesTip::_tip_GraphHomeCreationTip>>::ensure_data((volatile signed __int32 **)&pv);
-                tip2::details::shared_data<1,0,0>::start((__int64)(*v7 + 2), &v20);
+                tip2::details::shared_data<1,0,0>::start((__int64)(*v7 + 2), (_EVENT_DATA_DESCRIPTOR *)&v20);
                 wil::com_ptr_t<tip2::details::merged_data<GraphFilesTip::_tip_GraphHomeCreationTip,GraphFilesTip::_tip_GraphHomeCreationTip>,wil::err_returncode_policy>::operator=(
                   (volatile signed __int32 **)this + 74,
                   (volatile signed __int32 **)&pv);

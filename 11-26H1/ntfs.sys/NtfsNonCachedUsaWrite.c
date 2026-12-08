@@ -93,7 +93,7 @@ LABEL_40:
     }
     else
     {
-      Buffer = NtfsMapUserBufferNoRaise((__int64)a2, 32);
+      Buffer = NtfsMapUserBufferNoRaise(a2, 32);
       v43 = Buffer;
       if ( Buffer )
       {

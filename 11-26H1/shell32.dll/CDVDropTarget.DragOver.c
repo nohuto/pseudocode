@@ -107,7 +107,7 @@ __int64 __fastcall CDVDropTarget::DragOver(CDVDropTarget *this, BOOL a2, struct 
     && (*((_BYTE *)this + 344) & 1) != 0
     && (IListControl_GetItemState(*((_QWORD *)this + 94), (__int64)&v30) & 1) != 0 )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v30);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v30);
     v31 = -1;
   }
   if ( (v6 & 0x13) == 0 )
@@ -130,7 +130,7 @@ __int64 __fastcall CDVDropTarget::DragOver(CDVDropTarget *this, BOOL a2, struct 
       memset(&v37, 0, sizeof(v37));
       if ( (int)CDefView::GetGroupBy((CDVDropTarget *)((char *)this - 536), &v37, 0LL) >= 0 )
       {
-        if ( operator==((__int64)&v37, (__int64)&PKEY_ItemSearchLocation) )
+        if ( operator==((__int64)&v37, (__int64)PKEY_ItemSearchLocation) )
         {
           v34[0] = 0LL;
           if ( (*(int (__fastcall **)(_QWORD, GUID *, struct IItem **))(**(_QWORD **)v14 + 80LL))(
@@ -143,7 +143,7 @@ __int64 __fastcall CDVDropTarget::DragOver(CDVDropTarget *this, BOOL a2, struct 
           }
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v34);
         }
-        else if ( operator==((__int64)&v37, (__int64)&PKEY_Home_Grouping) )
+        else if ( operator==((__int64)&v37, (__int64)PKEY_Home_Grouping) )
         {
           v34[0] = 0LL;
           v19 = *(_QWORD *)v14;
@@ -171,7 +171,7 @@ LABEL_59:
       }
       else
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
         *((_DWORD *)this + 4) = -1;
       }
     }
@@ -271,7 +271,7 @@ LABEL_59:
     CDefView::_AlterEffect(v9, v6, &v33, 2);
   }
 LABEL_14:
-  SafeRelease<IUpdatableItemSet>((__int64 *)&v30);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&v30);
   v31 = -1;
   if ( CDefView::_IsInsertMarkView((struct IViewSettings **)this - 68) )
   {
@@ -291,7 +291,7 @@ LABEL_14:
       v13 = 0LL;
     }
     (*(void (__fastcall **)(_QWORD, struct IItem **))(**((_QWORD **)this + 94) + 144LL))(*((_QWORD *)this + 94), v13);
-    SafeRelease<IUpdatableItemSet>((__int64 *)v34);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)v34);
     LODWORD(v34[1]) = -1;
     if ( !(unsigned int)CDefView::IsMoveInSameFolder((CDVDropTarget *)((char *)this - 536))
       && GetKeyState(18) >= 0
@@ -322,7 +322,7 @@ LABEL_14:
     v36,
     (int *)this + 14,
     &v24,
-    (int *)&v26,
+    &v26,
     &v26.y,
     (__int64 *)this + 1);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_HapticsDragDrop>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_HapticsDragDrop>::GetImpl'::`2'::impl) )

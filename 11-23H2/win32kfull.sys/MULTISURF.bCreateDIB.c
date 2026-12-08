@@ -39,7 +39,7 @@ __int64 __fastcall MULTISURF::bCreateDIB(MULTISURF *this)
   v20 = *(_DWORD *)(*(_QWORD *)this + 60LL);
   v18 = 0LL;
   v19 = v4;
-  ERECTL::operator*=((int *)&v18, (int *)this + 2);
+  ERECTL::operator*=((int *)&v18, (XLATEOBJ *)((char *)this + 8));
   v22 = v19 - v18;
   v21 = 0LL;
   v23 = v20 - HIDWORD(v18);

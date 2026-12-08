@@ -61,7 +61,7 @@ __int64 __fastcall UdpCreateCompartment(_QWORD *a1, int a2)
     v12 = 0LL;
   }
   PortPool = InetCreatePortPool(
-               (__int64)&UdpInetTransport,
+               (__int64)UdpInetTransport,
                (__int64)UdpPortPoolQueryLocalAddressFunction,
                (__int64)UdpPortPoolQuerySecurityFunction,
                (__int64)UdpPortPoolReferenceFunction,

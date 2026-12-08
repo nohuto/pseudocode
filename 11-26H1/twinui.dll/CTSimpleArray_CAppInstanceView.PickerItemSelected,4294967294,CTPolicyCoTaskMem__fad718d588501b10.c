@@ -39,7 +39,7 @@ __int64 __fastcall CTSimpleArray<CAppInstanceView::PickerItemSelected,4294967294
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
         (LPVOID *)v7,
         *a2,
-        0xFFFFFFFFFFFFFFFFuLL);
+        (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       Microsoft::WRL::ComPtr<Windows::ApplicationModel::Actions::IActionHandler>::operator=(v8, a2 + 3);
     }
   }

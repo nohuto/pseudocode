@@ -32,7 +32,7 @@ __int64 __fastcall CConnectedSearchShellService::LogLocalResultClick(
   __int64 v11; // rdx
   __int64 v12; // rcx
   bool v14; // [rsp+40h] [rbp-C0h] BYREF
-  _FILETIME v15; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v15; // [rsp+48h] [rbp-B8h] BYREF
   _FILETIME SystemTimeAsFileTime; // [rsp+50h] [rbp-B0h] BYREF
   int CurrentViewMode; // [rsp+58h] [rbp-A8h] BYREF
   int v18; // [rsp+60h] [rbp-A0h] BYREF
@@ -74,7 +74,7 @@ __int64 __fastcall CConnectedSearchShellService::LogLocalResultClick(
       {
         CurrentViewMode = CConnectedSearchShellService::_GetCurrentViewMode(a1 - 104);
         GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
-        v15 = SystemTimeAsFileTime;
+        v15 = (__int64)SystemTimeAsFileTime;
         v24.Ptr = a1 - 104;
         v9 = (volatile int *)(*(unsigned __int64 *)&SystemTimeAsFileTime / 0x2710 - 11644473600000LL);
         SystemTimeAsFileTime = (_FILETIME)v9;
@@ -82,11 +82,11 @@ __int64 __fastcall CConnectedSearchShellService::LogLocalResultClick(
         {
           Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(a1 - 104 + 244), v9);
         }
-        v15 = (_FILETIME)a5;
-        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
+        v15 = a5;
+        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v15);
         v10 = lambda_c44191c7fb058a798059f33641c0cff9_::_lambda_c44191c7fb058a798059f33641c0cff9_(
                 (__int64)v23,
-                (volatile int *)&v24,
+                &v24,
                 (__int64)v21,
                 (__int64)v19,
                 (__int64 *)&SystemTimeAsFileTime,

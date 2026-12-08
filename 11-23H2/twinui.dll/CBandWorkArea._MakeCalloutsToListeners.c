@@ -28,7 +28,7 @@ void __fastcall CBandWorkArea::_MakeCalloutsToListeners(CBandWorkArea *this, con
   __int64 *v8; // rbx
   __int64 **v9; // rax
   IMalloc *v10; // r8
-  unsigned __int64 Ptr; // rdx
+  PVOID Ptr; // rdx
   int v12; // ebx
   unsigned int i; // esi
   __int64 v14; // rcx
@@ -95,7 +95,7 @@ void __fastcall CBandWorkArea::_MakeCalloutsToListeners(CBandWorkArea *this, con
   v7[9] = 0LL;
   v27 = v7;
   v26 = 0LL;
-  Ptr = (unsigned __int64)a3[3].Ptr;
+  Ptr = a3[3].Ptr;
   if ( !Ptr )
   {
 LABEL_7:
@@ -108,7 +108,7 @@ LABEL_7:
   }
   v15 = CTSimpleArray<IImmersiveMonitorNotificationSync *,4294967294,CTPolicyCoTaskMem<IImmersiveMonitorNotificationSync *>,CSimpleArrayStandardCompareHelper<IImmersiveMonitorNotificationSync *>,CSimpleArrayStandardMergeHelper<IImmersiveMonitorNotificationSync *>>::_EnsureCapacity(
           (__int64)(v7 + 6),
-          Ptr,
+          (unsigned __int64)Ptr,
           v10);
   v12 = v15;
   if ( v15 >= 0 )

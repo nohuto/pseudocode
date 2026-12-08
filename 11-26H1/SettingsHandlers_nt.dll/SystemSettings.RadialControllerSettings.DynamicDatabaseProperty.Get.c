@@ -22,7 +22,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::DynamicDatabaseProp
   int v11; // eax
   unsigned int v12; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct IInspectable *v14; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v14; // [rsp+30h] [rbp+8h] BYREF
 
   *a4 = 0LL;
   if ( *this
@@ -34,16 +34,16 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::DynamicDatabaseProp
         v9 = Instance,
         Instance >= 0) )
   {
-    v14 = 0LL;
+    v14.Ptr = 0LL;
     v11 = Microsoft::WRL::ComPtr<SystemSettings::RadialControllerSettings::RadialControllerCustomizedAppDynamicDatabase>::As<IInspectable>(
             (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this,
             (__int64 *)&v14);
     v12 = v11;
     if ( v11 >= 0 )
     {
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v14);
       v12 = 0;
-      *a4 = v14;
+      *a4 = (struct IInspectable *)v14.Ptr;
     }
     else
     {

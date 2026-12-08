@@ -12,7 +12,7 @@ NTSTATUS NtOpenSymbolicLinkObject(PHANDLE LinkHandle, ACCESS_MASK DesiredAccess,
 {
   PHANDLE v5; // rbx
   char PreviousMode; // si
-  POBJECT_TYPE v7; // rdi
+  struct _OBJECT_TYPE *v7; // rdi
   _EJOB *CurrentSilo; // rax
   NTSTATUS result; // eax
   void *v10; // [rsp+40h] [rbp-28h] BYREF
@@ -30,15 +30,7 @@ NTSTATUS NtOpenSymbolicLinkObject(PHANDLE LinkHandle, ACCESS_MASK DesiredAccess,
   }
   v7 = ObpSymbolicLinkObjectType;
   CurrentSilo = PsGetCurrentSilo();
-  result = ObOpenObjectByNameEx(
-             (__int64)ObjectAttributes,
-             (__int64)v7,
-             PreviousMode,
-             0LL,
-             DesiredAccess,
-             0LL,
-             CurrentSilo,
-             &v10);
+  result = ObOpenObjectByNameEx((__int64)ObjectAttributes, v7, PreviousMode, 0LL, DesiredAccess, 0LL, CurrentSilo, &v10);
   *v5 = v10;
   return result;
 }

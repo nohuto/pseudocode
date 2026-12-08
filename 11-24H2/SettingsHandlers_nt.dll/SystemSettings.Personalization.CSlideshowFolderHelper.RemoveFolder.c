@@ -170,7 +170,7 @@ LABEL_21:
               SystemSettings::Personalization::CSlideshowFolderHelper::SetErrorMessageCode(
                 (__int64)this,
                 1,
-                (__int64)a3);
+                (struct IShellLibrary *)a3);
               RegCloseKey(hKey);
             }
           }

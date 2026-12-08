@@ -12,7 +12,7 @@
  *     WPP_RECORDER_SF_qDL
  */
 
-__int64 __fastcall ndisReferenceOpenByHandle(__int64 a1, unsigned __int8 a2)
+__int64 __fastcall ndisReferenceOpenByHandle(struct _NDIS_OPEN_BLOCK *a1, unsigned __int8 a2)
 {
   unsigned __int8 v3; // bl
   int v4; // ebp
@@ -46,14 +46,14 @@ __int64 __fastcall ndisReferenceOpenByHandle(__int64 a1, unsigned __int8 a2)
     {
       break;
     }
-    if ( v7 == (struct _NDIS_OPEN_BLOCK *)a1 )
+    if ( v7 == a1 )
     {
-      KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 232));
-      if ( (*(_DWORD *)(a1 + 224) & 0x8000) == 0 )
+      KeAcquireSpinLockAtDpcLevel(&a1->SpinLock);
+      if ( (a1->OpenFlags & 0x8000) == 0 )
       {
         v3 = ndisMTryReferenceOpen(a1, v4);
       }
-      KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)(a1 + 232));
+      KeReleaseSpinLockFromDpcLevel(&a1->SpinLock);
       break;
     }
   }

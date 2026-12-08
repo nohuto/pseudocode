@@ -104,6 +104,6 @@ void IopCopyBootLogRegistryToFile()
       BYTE4(qword_140FD7028[10].Buffer) = 1;
     }
     ExReleaseResourceLite((PERESOURCE)&v4[4]);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
 }

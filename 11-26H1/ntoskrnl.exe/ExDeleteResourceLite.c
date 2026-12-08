@@ -45,8 +45,10 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   int v15; // edx
   __int64 v16; // r8
   struct _SINGLE_LIST_ENTRY *v17; // r9
-  int v18; // edx
-  unsigned int v19; // r9d
+  __int64 v18; // r8
+  struct _SINGLE_LIST_ENTRY *v19; // r9
+  int v20; // edx
+  unsigned int v21; // r9d
   __int64 retaddr; // [rsp+68h] [rbp+0h]
 
   if ( (Resource->ReservedLowFlags & 1) != 0 )
@@ -64,7 +66,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   }
   Blink->Flink = Flink;
   Flink->Blink = Blink;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     ExpResourceSpinLock = 0;
   }
@@ -74,8 +76,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(Blink) = v4;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), Blink);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
   }
   __writecr8(v4);
   Resource->SystemResourcesList.Flink = 0LL;
@@ -92,7 +93,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
   }
   if ( OwnerThread )
   {
-    if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
+    if ( ExpResourceEnforcesOwnershipTransfer(Resource)
       && !v15
       && (struct _KTHREAD *)OwnerThread != KeGetCurrentThread() )
     {
@@ -100,7 +101,7 @@ NTSTATUS __stdcall ExDeleteResourceLite(PERESOURCE Resource)
     }
     if ( (*(_BYTE *)&TableSize & 1) != 0 )
     {
-      PsBoostThreadIo((LegacyAutoBoost *)OwnerThread);
+      PsBoostThreadIo((LegacyAutoBoost *)OwnerThread, 1, v16, v17);
       *(_BYTE *)&TableSize &= ~1u;
     }
     if ( (*(_BYTE *)&TableSize & 4) != 0 )
@@ -139,20 +140,18 @@ LABEL_11:
       }
       if ( v14 )
       {
-        if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
-          && !v18
-          && (struct _KTHREAD *)v14 != KeGetCurrentThread() )
+        if ( ExpResourceEnforcesOwnershipTransfer(Resource) && !v20 && (struct _KTHREAD *)v14 != KeGetCurrentThread() )
         {
           KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), v14, 2uLL);
         }
         if ( (v13 & 1) != 0 )
         {
-          PsBoostThreadIo((LegacyAutoBoost *)v14);
+          PsBoostThreadIo((LegacyAutoBoost *)v14, 1, v18, v19);
           v13 &= ~1u;
         }
         if ( (v13 & 4) != 0 )
         {
-          PsBoostThreadIoQoS((AutoBoost *)v14, 1, v16, v17);
+          PsBoostThreadIoQoS((AutoBoost *)v14, 1, v18, v19);
           v13 &= ~4u;
         }
         if ( (v13 & 2) != 0 )
@@ -164,7 +163,7 @@ LABEL_11:
   }
   if ( KernelVerifier == 1 && DifIsPluginEnabled(0x30u) )
   {
-    DifObjTrkRemoveItem(v19, (unsigned __int64)Resource, v19 + 56);
+    DifObjTrkRemoveItem(v21, (unsigned __int64)Resource, v21 + 56);
   }
   return 0;
 }

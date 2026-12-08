@@ -13,7 +13,7 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetGlobalItemState(_
 {
   unsigned __int8 v6; // r14
   char v7; // bl
-  _UNKNOWN **v8; // r10
+  WPP_TRACE_CONTROL_BLOCK *v8; // r10
   int v9; // ebx
   __int64 v11; // [rsp+20h] [rbp-68h]
   int v13; // [rsp+30h] [rbp-58h] BYREF
@@ -25,16 +25,11 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetGlobalItemState(_
   v15 = a2;
   v6 = a2;
   v7 = a2;
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x48u,
-      (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
-      a2,
-      a3);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x48u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2, a3);
+    v8 = WPP_GLOBAL_Control;
   }
   if ( (v6 & (unsigned __int8)(a2 - 1) & 3) == 0 && (v7 & 3) != 0 && (unsigned int)(a3 - 1) <= 2 )
   {
@@ -45,16 +40,16 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetGlobalItemState(_
     {
       return (unsigned int)v9;
     }
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
   }
   else
   {
     v9 = -2147024809;
   }
-  if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 2) != 0 )
+  if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 2) != 0 )
   {
     LODWORD(v11) = a3;
-    WPP_SF_Dd((__int64)v8[2], 0x4Au, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2, v11);
+    WPP_SF_Dd(v8->Logger, 0x4Au, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2, v11);
   }
   return (unsigned int)v9;
 }

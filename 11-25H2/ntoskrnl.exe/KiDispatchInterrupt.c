@@ -92,7 +92,7 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
          && ((*(_BYTE *)(v5 + 2) & 4) == 0 || !KiDeferGroupSchedulingPreemption(v5, CurrentPrcb)) )
   {
     KiCaptureTotalCyclesCurrentThread((struct _KPRCB *)CurrentPrcb, v5, (__int64)SchedulerAssist);
-    KiRcuCheckQuiescent(CurrentPrcb);
+    KiRcuCheckQuiescent((struct _KPRCB *)CurrentPrcb);
     KiAbProcessPreContextSwitch((_QWORD *)v5, 0);
     v16 = CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
     v8 = 0;

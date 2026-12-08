@@ -10,7 +10,7 @@
 
 void __fastcall CMonitorManager::ScheduleMonitorRestartTimer(CMonitorManager *this)
 {
-  CAudioSessionManager *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   __int64 v3; // r9
   __int64 v4; // r10
   __int64 v5; // rax
@@ -24,20 +24,18 @@ void __fastcall CMonitorManager::ScheduleMonitorRestartTimer(CMonitorManager *th
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)this + 256);
   ATL::CCritSecLock::Lock(&lpCriticalSection);
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x32u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x32u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
     v2 = WPP_GLOBAL_Control;
   }
   if ( *((_QWORD *)this + 39) && *((_DWORD *)this + 14) == 1 )
   {
-    if ( v2 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v2 + 7) & 0x800000) != 0
-      && *((_BYTE *)v2 + 25) >= 4u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x800000) != 0 && v2->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)v2 + 2), 0x33u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+      WPP_SF_(v2->Logger, 0x33u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
       v2 = WPP_GLOBAL_Control;
     }
     v3 = *((_QWORD *)this + 38);
@@ -45,12 +43,10 @@ void __fastcall CMonitorManager::ScheduleMonitorRestartTimer(CMonitorManager *th
     v5 = -10000LL * *(unsigned int *)(v4 + 4 * v3);
     pftDueTime.dwLowDateTime = -10000 * *(_DWORD *)(v4 + 4 * v3);
     pftDueTime.dwHighDateTime = HIDWORD(v5);
-    if ( v2 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v2 + 7) & 0x800000) != 0
-      && *((_BYTE *)v2 + 25) >= 4u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x800000) != 0 && v2->Level >= 4u )
     {
       v7 = *(_DWORD *)(v4 + 4 * v3);
-      WPP_SF_qd(*((_QWORD *)v2 + 2), 0x34u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, this, v7);
+      WPP_SF_qd(v2->Logger, 0x34u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, this, v7);
     }
     SetThreadpoolTimer(*((PTP_TIMER *)this + 37), &pftDueTime, 0, 0);
     v6 = *((_QWORD *)this + 38);

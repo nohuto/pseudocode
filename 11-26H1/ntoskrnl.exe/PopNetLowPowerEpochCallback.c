@@ -41,7 +41,7 @@ __int64 __fastcall PopNetLowPowerEpochCallback(LPCGUID SettingGuid, _DWORD *Valu
       PopNetInLpePhase = 0;
       if ( _InterlockedExchange(&PopNetRefreshTimerState, 0) == 1 )
       {
-        KeCancelTimer2((__int64)&PopNetRefreshTimer);
+        KeCancelTimer2(&PopNetRefreshTimer);
         if ( PopDiagHandleRegistered )
         {
           if ( EtwEventEnabled(PopDiagHandle, &POP_ETW_EVENT_NET_REFRESH_TIMER_DISARMED) )

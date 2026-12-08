@@ -25,7 +25,7 @@ void __fastcall MiInitializeNewImageSectionProtos(__int64 a1, __int64 *a2)
   unsigned __int64 v9; // r12
   unsigned __int8 v10; // dl
   ULONG_PTR v11; // r14
-  unsigned int v12; // ebx
+  unsigned int Value; // ebx
   __int64 v13; // rsi
   ULONG_PTR v14; // rax
   __int64 v15; // r8
@@ -34,7 +34,7 @@ void __fastcall MiInitializeNewImageSectionProtos(__int64 a1, __int64 *a2)
   __int64 v18; // [rsp+30h] [rbp-58h]
   unsigned __int8 v19; // [rsp+90h] [rbp+8h] BYREF
   __int64 *v20; // [rsp+98h] [rbp+10h]
-  unsigned int v21; // [rsp+A0h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+A0h] [rbp+18h] BYREF
   unsigned int v22; // [rsp+A8h] [rbp+20h]
 
   if ( !a2 )
@@ -59,7 +59,7 @@ void __fastcall MiInitializeNewImageSectionProtos(__int64 a1, __int64 *a2)
     v8 = 0LL;
     v16 = 0LL;
     v9 = 0LL;
-    v21 = v5 >> 12;
+    v21.Value = v5 >> 12;
     v10 = 17;
     v19 = 17;
     v11 = v2 + 8 * v7;
@@ -67,7 +67,7 @@ void __fastcall MiInitializeNewImageSectionProtos(__int64 a1, __int64 *a2)
     {
       goto LABEL_5;
     }
-    v12 = v21;
+    Value = v21.Value;
     while ( 1 )
     {
       v18 = *v6;
@@ -100,7 +100,7 @@ LABEL_17:
       {
         goto LABEL_16;
       }
-      v21 = 0;
+      v21.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 24), 0x3FuLL) )
       {
         do
@@ -120,7 +120,7 @@ LABEL_21:
       v11 += 8LL;
       ++v6;
       LODWORD(v7) = v7 + 1;
-      if ( !--v12 )
+      if ( !--Value )
       {
         break;
       }

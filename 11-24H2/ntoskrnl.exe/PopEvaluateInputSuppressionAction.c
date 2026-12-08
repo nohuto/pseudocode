@@ -98,5 +98,5 @@ __int64 PopEvaluateInputSuppressionAction()
       PopBroadcastSessionInfo(0, 20, (__int64)&v14);
     }
   }
-  return PopReleaseRwLock(&PopInputSuppressionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopInputSuppressionLock);
 }

@@ -6,16 +6,21 @@
  *     __security_check_cookie
  */
 
-void __fastcall InputTraceLogging::Mouse::UpdateCursorPos(_DWORD *a1, int *a2, int a3, int a4, int a5)
+void __fastcall InputTraceLogging::Mouse::UpdateCursorPos(
+        struct tagPOINT *a1,
+        struct tagPOINT *a2,
+        int a3,
+        int a4,
+        int a5)
 {
   const char *v6; // rcx
   __int64 v7; // rax
   int v8; // r8d
   int v9; // [rsp+30h] [rbp-81h] BYREF
   int v10; // [rsp+34h] [rbp-7Dh] BYREF
-  int v11; // [rsp+38h] [rbp-79h] BYREF
-  int v12; // [rsp+3Ch] [rbp-75h] BYREF
-  int v13; // [rsp+40h] [rbp-71h] BYREF
+  LONG y; // [rsp+38h] [rbp-79h] BYREF
+  LONG x; // [rsp+3Ch] [rbp-75h] BYREF
+  LONG v13; // [rsp+40h] [rbp-71h] BYREF
   _DWORD v14[3]; // [rsp+44h] [rbp-6Dh] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+50h] [rbp-61h] BYREF
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+60h] [rbp-51h] BYREF
@@ -24,11 +29,11 @@ void __fastcall InputTraceLogging::Mouse::UpdateCursorPos(_DWORD *a1, int *a2, i
   int v19; // [rsp+7Ch] [rbp-35h]
   _DWORD *v20; // [rsp+80h] [rbp-31h]
   __int64 v21; // [rsp+88h] [rbp-29h]
-  int *v22; // [rsp+90h] [rbp-21h]
+  LONG *v22; // [rsp+90h] [rbp-21h]
   __int64 v23; // [rsp+98h] [rbp-19h]
-  int *v24; // [rsp+A0h] [rbp-11h]
+  LONG *p_x; // [rsp+A0h] [rbp-11h]
   __int64 v25; // [rsp+A8h] [rbp-9h]
-  int *v26; // [rsp+B0h] [rbp-1h]
+  LONG *p_y; // [rsp+B0h] [rbp-1h]
   __int64 v27; // [rsp+B8h] [rbp+7h]
   const char *v28; // [rsp+C0h] [rbp+Fh]
   int v29; // [rsp+C8h] [rbp+17h]
@@ -65,10 +70,10 @@ void __fastcall InputTraceLogging::Mouse::UpdateCursorPos(_DWORD *a1, int *a2, i
     {
       v6 = "MouseInput";
     }
-    v11 = a2[1];
-    v12 = *a2;
-    v13 = a1[1];
-    v14[0] = *a1;
+    y = a2->y;
+    x = a2->x;
+    v13 = a1->y;
+    v14[0] = a1->x;
     v33 = &v9;
     v31 = &v10;
     v7 = -1LL;
@@ -82,9 +87,9 @@ void __fastcall InputTraceLogging::Mouse::UpdateCursorPos(_DWORD *a1, int *a2, i
     v28 = v6;
     v29 = v7 + 1;
     v30 = 0;
-    v26 = &v11;
+    p_y = &y;
     v27 = 4LL;
-    v24 = &v12;
+    p_x = &x;
     v22 = &v13;
     v20 = v14;
     UserData.Ptr = (ULONGLONG)off_1402ABEF0;

@@ -8,46 +8,50 @@
  *     WfpReportError
  */
 
-__int64 __fastcall WfpCopyTriggerTimeEntryList(_QWORD **a1, __int64 a2)
+__int64 __fastcall WfpCopyTriggerTimeEntryList(_QWORD **a1, _RTL_DYNAMIC_HASH_TABLE_ENTRY *a2)
 {
-  _QWORD *v2; // rdi
+  _QWORD **v2; // rdi
   __int64 v3; // rbx
-  _QWORD *v6; // r14
+  _QWORD **v6; // r14
   __int64 v7; // rax
-  _QWORD *v8; // rcx
-  _QWORD *v9; // rax
+  _LIST_ENTRY *v8; // rcx
+  _LIST_ENTRY *Blink; // rax
   __int64 v11; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *a1;
+  v2 = (_QWORD **)*a1;
   v3 = 0LL;
-  while ( v2 != a1 )
+  if ( *a1 != a1 )
   {
-    v6 = v2;
-    v2 = (_QWORD *)*v2;
-    if ( *((int *)v6 + 6) > 0 )
+    do
     {
-      v11 = 0LL;
-      v7 = WfpPoolAllocNonPaged(0x20uLL, 'npvA', &v11);
-      v3 = v7;
-      if ( v7 )
+      v6 = v2;
+      v2 = (_QWORD **)*v2;
+      if ( *((int *)v6 + 6) > 0 )
       {
-        WfpReportError(v7, "WfpCopyTriggerTimeEntry");
-        WfpReportError(v3, "WfpCopyTriggerTimeEntryList");
-        return v3;
+        v11 = 0LL;
+        v7 = WfpPoolAllocNonPaged(0x20uLL, 'npvA', &v11);
+        v3 = v7;
+        if ( v7 )
+        {
+          WfpReportError(v7, "WfpCopyTriggerTimeEntry");
+          WfpReportError(v3, "WfpCopyTriggerTimeEntryList");
+          return v3;
+        }
+        v8 = (_LIST_ENTRY *)v11;
+        *(_DWORD *)(v11 + 24) = *((_DWORD *)v6 + 6);
+        v8[1].Flink = (_LIST_ENTRY *)v6[2];
+        Blink = a2->Linkage.Blink;
+        if ( (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)Blink->Flink != a2 )
+        {
+          __fastfail(3u);
+        }
+        v8->Flink = &a2->Linkage;
+        v8->Blink = Blink;
+        Blink->Flink = v8;
+        a2->Linkage.Blink = v8;
       }
-      v8 = (_QWORD *)v11;
-      *(_DWORD *)(v11 + 24) = *((_DWORD *)v6 + 6);
-      v8[2] = v6[2];
-      v9 = *(_QWORD **)(a2 + 8);
-      if ( *v9 != a2 )
-      {
-        __fastfail(3u);
-      }
-      *v8 = a2;
-      v8[1] = v9;
-      *v9 = v8;
-      *(_QWORD *)(a2 + 8) = v8;
     }
+    while ( v2 != a1 );
   }
   return v3;
 }

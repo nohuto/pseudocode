@@ -44,7 +44,7 @@ __int64 __fastcall BindCtx_RegisterObjectParams(
         goto LABEL_6;
       }
     }
-    v8 = BindCtx_AddObjectParam_1((__int64)ppbc, v10, v9);
+    v8 = BindCtx_AddObjectParam_1(ppbc, v10, v9);
     if ( v8 < 0 )
     {
       SafeRelease<IBindCtx>((__int64 *)&ppbc);

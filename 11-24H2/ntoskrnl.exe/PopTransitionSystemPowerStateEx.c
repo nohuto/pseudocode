@@ -115,8 +115,8 @@
 __int64 __fastcall PopTransitionSystemPowerStateEx(int *a1)
 {
   PEPROCESS v2; // rsi
-  _DWORD *v3; // r14
-  _DWORD *v4; // r15
+  int *v3; // r14
+  int *v4; // r15
   PETHREAD v5; // rbx
   int v6; // eax
   char v7; // cl
@@ -129,7 +129,7 @@ __int64 __fastcall PopTransitionSystemPowerStateEx(int *a1)
   unsigned __int8 *v14; // rsi
   __int64 v15; // rcx
   int *v16; // r12
-  _DWORD *v17; // rbx
+  int *v17; // rbx
   int v18; // eax
   unsigned int v19; // edx
   __int64 v20; // rax
@@ -159,8 +159,8 @@ __int64 __fastcall PopTransitionSystemPowerStateEx(int *a1)
   __int64 v44; // rdx
   __int64 v45; // rdx
   __int64 *v46; // rbx
-  _DWORD *v47; // rsi
-  _DWORD *v48; // r12
+  int *v47; // rsi
+  int *v48; // r12
   __int64 *v49; // rcx
   unsigned __int64 v50; // rcx
   unsigned __int64 v51; // rdx
@@ -299,7 +299,7 @@ __int64 __fastcall PopTransitionSystemPowerStateEx(int *a1)
   PopIgnoreBatteryStatusChange();
   PopCheckResiliencyScenarios();
   PopEnforceResiliencyScenarios(a1 + 52);
-  PopExecuteOnTargetProcessors((__int64)&KeActiveProcessors, (__int64)PpmStopIllegalProcessorThrottleLogging, 0LL, 0LL);
+  PopExecuteOnTargetProcessors(&KeActiveProcessors, (__int64)PpmStopIllegalProcessorThrottleLogging, 0LL, 0LL);
   v11 = 6;
   if ( *a1 == 6 )
   {
@@ -883,7 +883,7 @@ LABEL_70:
   guard_dispatch_icall_no_overrides(0LL);
   a1[25] = PopNotifyTelemetryOsState(dword_140F0C8E4, dword_140F0C90C, dword_140F0C914, a1[2], 0);
   PopCancelIgnoreBatteryStatusChange();
-  PopExecuteOnTargetProcessors((__int64)&KeActiveProcessors, (__int64)PpmStartIllegalProcessorThrottleLogging, 0LL, 0LL);
+  PopExecuteOnTargetProcessors(&KeActiveProcessors, (__int64)PpmStartIllegalProcessorThrottleLogging, 0LL, 0LL);
   if ( *((_BYTE *)a1 + 48) )
   {
     PopReleasePolicyLock();

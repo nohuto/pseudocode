@@ -65,7 +65,7 @@ __int64 __fastcall PopUpdatePowerButtonHoldState(char a1)
       SchedulerAssist[5] &= result;
       if ( v9 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

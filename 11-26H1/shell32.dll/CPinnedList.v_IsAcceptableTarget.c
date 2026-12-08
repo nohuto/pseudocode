@@ -24,12 +24,12 @@ _BOOL8 __fastcall CPinnedList::v_IsAcceptableTarget(
         _QWORD *a7,
         _QWORD *a8)
 {
-  BOOL v11; // ebx
+  _BOOL8 v11; // rbx
   int v12; // edi
   struct IShellItem **v13; // r8
   int TaskbarPinnableItem; // eax
   void *lpVtbl; // rcx
-  BOOL v16; // ebx
+  _BOOL8 v16; // rbx
   WCHAR *v17; // rcx
   const WCHAR *ExtensionW; // rax
   const WCHAR *v19; // rdi
@@ -44,7 +44,7 @@ _BOOL8 __fastcall CPinnedList::v_IsAcceptableTarget(
   WCHAR v29[264]; // [rsp+50h] [rbp-B0h] BYREF
   WCHAR pszPath[264]; // [rsp+260h] [rbp+160h] BYREF
 
-  v11 = 1;
+  LODWORD(v11) = 1;
   if ( a8 )
   {
     *a8 = 0LL;
@@ -64,9 +64,10 @@ _BOOL8 __fastcall CPinnedList::v_IsAcceptableTarget(
     v12 = (int)ppv;
     if ( ((unsigned int)ppv & 0x40000000) == 0 )
     {
-      return (a4 & 1) == 0;
+      LODWORD(v11) = (a4 & 1) == 0;
+      return v11;
     }
-    v11 = 0;
+    LODWORD(v11) = 0;
     ppv = 0LL;
     if ( SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv) < 0 )
     {
@@ -138,15 +139,15 @@ LABEL_19:
         || v16 && !v20 && !(unsigned int)CPinnedList::_IsLocalHardDisk(v21, v29) && !PathIsURLW(v29) )
       {
 LABEL_36:
-        v11 = 0;
+        LODWORD(v11) = 0;
       }
       else
       {
 LABEL_37:
-        v11 = 1;
+        LODWORD(v11) = 1;
         if ( (a4 & 8) != 0 )
         {
-          v11 = 0;
+          LODWORD(v11) = 0;
           v27 = 0LL;
           if ( CoCreateInstance(
                  &CLSID_StartMenuCacheAndAppResolver,
@@ -169,13 +170,13 @@ LABEL_37:
           }
         }
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)&ppunk);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&ppunk);
       (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
       return v11;
     }
 LABEL_18:
-    v16 = 0;
+    LODWORD(v16) = 0;
     goto LABEL_19;
   }
   return v11;

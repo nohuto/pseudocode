@@ -36,7 +36,7 @@ __int64 __fastcall CPropertyButton::_SetText(
     ATL::AtlComPtrAssign(&v13, a4);
   }
   memset(&pvar, 0, sizeof(pvar));
-  PropertyValue = GetPropertyValue((__int64 *)a2, (__int64 *)v13, (__int64)&pvar);
+  PropertyValue = GetPropertyValue(a2, v13, &pvar);
   if ( PropertyValue >= 0 )
   {
     pv = 0LL;

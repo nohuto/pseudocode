@@ -88,26 +88,22 @@ __int64 __fastcall CConstraintModelResourceManager::AcquirePhoneCallResource(
   if ( v6 < 0 )
   {
 LABEL_13:
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x18u,
-        (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids,
-        v6);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, v6);
     }
   }
   else
   {
 LABEL_7:
     *a2 = v5;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_dI(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, v7, 1, v5);
+      WPP_SF_dI(WPP_GLOBAL_Control->Logger, 0x17u, v7, 1, v5);
     }
   }
   if ( v22 )

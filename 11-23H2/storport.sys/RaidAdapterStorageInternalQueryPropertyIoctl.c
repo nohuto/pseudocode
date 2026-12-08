@@ -82,31 +82,31 @@ __int64 __fastcall RaidAdapterStorageInternalQueryPropertyIoctl(__int64 a1, _IRP
               {
                 goto LABEL_34;
               }
-              v18 = StorQueryMFNDChildPFQueuesState(a1, (__int64)a2, &Length);
+              v18 = StorQueryMFNDChildPFQueuesState(a1, a2, &Length);
             }
             else
             {
-              v18 = StorQueryMFNDNamespacePageMap(a1, (__int64)a2, &Length);
+              v18 = StorQueryMFNDNamespacePageMap(a1, a2, &Length);
             }
           }
           else
           {
-            v18 = StorQueryMFNDMigrationQoS(a1, (__int64)a2, &Length);
+            v18 = StorQueryMFNDMigrationQoS(a1, a2, &Length);
           }
         }
         else
         {
-          v18 = StorQueryMFNDChildPFCommandPermission(a1, (__int64)a2, &Length);
+          v18 = StorQueryMFNDChildPFCommandPermission(a1, a2, &Length);
         }
       }
       else
       {
-        v18 = StorQueryMFNDChildPFSettings(a1, (__int64)a2, &Length);
+        v18 = StorQueryMFNDChildPFSettings(a1, a2, &Length);
       }
     }
     else if ( v10 == 12 )
     {
-      v18 = StorQueryMFNDChildPFGlobalProperty(a1, (__int64)a2, &Length);
+      v18 = StorQueryMFNDChildPFGlobalProperty(a1, a2, &Length);
     }
     else
     {
@@ -129,7 +129,7 @@ __int64 __fastcall RaidAdapterStorageInternalQueryPropertyIoctl(__int64 a1, _IRP
             {
               if ( v17 == 1 )
               {
-                v8 = StorQueryMFNDOperationInfo(a1, (__int64)a2, &Length);
+                v8 = StorQueryMFNDOperationInfo(a1, a2, &Length);
                 a2->IoStatus.Information = Length;
                 return RaidCompleteRequestEx(a2, 0, v8);
               }
@@ -137,21 +137,21 @@ LABEL_34:
               a2->IoStatus.Information = 0LL;
               return RaidCompleteRequestEx(a2, 0, v8);
             }
-            v18 = StorQueryMFNDCapability(a1, (__int64)a2, &Length);
+            v18 = StorQueryMFNDCapability(a1, a2, &Length);
           }
           else
           {
-            v18 = StorQueryMFNDChildPFList(a1, (__int64)a2, &Length);
+            v18 = StorQueryMFNDChildPFList(a1, a2, &Length);
           }
         }
         else
         {
-          v18 = StorAdapterQueryAdapterObjectProperty(a1, (__int64)a2, &Length, a3);
+          v18 = StorAdapterQueryAdapterObjectProperty(a1, a2, &Length, a3);
         }
       }
       else
       {
-        v18 = StorAdapterQueryIdentifyControllerProperty(a1, (__int64)a2, &Length);
+        v18 = StorAdapterQueryIdentifyControllerProperty(a1, a2, &Length);
       }
     }
     v8 = v18;

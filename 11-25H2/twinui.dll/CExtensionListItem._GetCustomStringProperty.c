@@ -75,7 +75,7 @@ __int64 __fastcall CExtensionListItem::_GetCustomStringProperty(
         if ( v11 >= 0 )
         {
           StringRawBuffer = WindowsGetStringRawBuffer(v18, 0LL);
-          v16 = _AllocString<CTCoAllocPolicy>(v15, v14, StringRawBuffer, a3);
+          v16 = _AllocString<CTCoAllocPolicy>(v15, v14, StringRawBuffer, (HSTRING_HEADER *)a3);
           v10 = v18;
           v7 = v16;
         }

@@ -7,7 +7,7 @@
  *     RtlWideCharArrayCopyStringWorker
  */
 
-__int64 __fastcall RtlUnicodeStringCopyString(_WORD *a1, _WORD *a2)
+__int64 __fastcall RtlUnicodeStringCopyString(_UNICODE_STRING *a1, _WORD *a2)
 {
   int v4; // r9d
   __int64 v6[3]; // [rsp+30h] [rbp-18h] BYREF
@@ -19,7 +19,7 @@ __int64 __fastcall RtlUnicodeStringCopyString(_WORD *a1, _WORD *a2)
   {
     v7 = 0LL;
     v4 = RtlWideCharArrayCopyStringWorker(v6[0], v8, &v7, a2, 0x7FFFLL);
-    *a1 = 2 * v7;
+    a1->Length = 2 * v7;
   }
   return (unsigned int)v4;
 }

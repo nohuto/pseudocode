@@ -22,7 +22,7 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_156f8c05752017390d61
   void *v6; // rbx
   unsigned __int64 v8; // r15
   char *v9; // rbp
-  unsigned __int64 v10; // r14
+  void *v10; // r14
   char *v11; // rsi
   size_t v12; // rbp
   size_t v13; // r8
@@ -36,15 +36,15 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_156f8c05752017390d61
   }
   v8 = (unsigned __int64)Src[3];
   v9 = (char *)v6 + a2;
-  v10 = std::wstring::_Calculate_growth((__int64)v6 + a2, v8, 0x7FFFFFFFFFFFFFFEuLL);
-  if ( v10 + 1 > 0x7FFFFFFFFFFFFFFFLL )
+  v10 = (void *)std::wstring::_Calculate_growth((__int64)v6 + a2, v8, 0x7FFFFFFFFFFFFFFEuLL);
+  if ( (unsigned __int64)v10 + 1 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Throw_bad_array_new_length();
   }
-  v11 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(2 * (v10 + 1));
+  v11 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(2LL * ((_QWORD)v10 + 1));
   Src[2] = v9;
   v12 = 2LL * (_QWORD)v6 + 2;
-  Src[3] = (void *)v10;
+  Src[3] = v10;
   v13 = 2 * a6;
   v14 = &v11[2 * a6];
   if ( v8 <= 7 )

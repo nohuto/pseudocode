@@ -39,89 +39,94 @@ __int64 __fastcall CDesktopWallpaper::_SetSpotlightHotspot(
         __int64 a7,
         unsigned __int16 *lpString1,
         unsigned __int16 *a9,
-        _WORD *a10)
+        _WORD *a10,
+        __int64 a11,
+        __int64 a12,
+        __int64 a13,
+        __int64 a14,
+        __int64 a15)
 {
-  int v12; // eax
-  unsigned int v13; // ebx
-  BYTE *v14; // r9
-  void *v15; // rbx
-  int v16; // eax
-  int v17; // edi
+  int v17; // eax
+  unsigned int v18; // ebx
+  BYTE *v19; // r9
+  void *v20; // rbx
+  int v21; // eax
+  int v22; // edi
   HKEY *phkResult; // rax
   unsigned int Key; // eax
-  unsigned int v20; // edi
-  int v22; // eax
-  __int64 v23; // rdx
-  int v24; // eax
-  __int64 v25; // rdx
-  char v26; // bl
-  HRESULT v27; // eax
-  unsigned __int16 *v28[3]; // [rsp+50h] [rbp-B0h] BYREF
-  unsigned __int16 *v29; // [rsp+68h] [rbp-98h]
-  unsigned __int16 *v30; // [rsp+70h] [rbp-90h]
+  unsigned int v25; // edi
+  int v27; // eax
+  __int64 v28; // rdx
+  int v29; // eax
+  __int64 v30; // rdx
+  char v31; // bl
+  HRESULT v32; // eax
+  unsigned __int16 *v33[3]; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned __int16 *v34; // [rsp+68h] [rbp-98h]
+  unsigned __int16 *v35; // [rsp+70h] [rbp-90h]
   LPVOID pv[3]; // [rsp+78h] [rbp-88h] BYREF
-  LPCVOID *v32; // [rsp+90h] [rbp-70h] BYREF
+  LPCVOID *v37; // [rsp+90h] [rbp-70h] BYREF
   LPITEMIDLIST ppidl; // [rsp+98h] [rbp-68h] BYREF
-  char v34; // [rsp+A0h] [rbp-60h]
+  char v39; // [rsp+A0h] [rbp-60h]
   HKEY hKey; // [rsp+A8h] [rbp-58h] BYREF
   LPCVOID dwItem1[2]; // [rsp+B0h] [rbp-50h] BYREF
-  void **v37; // [rsp+C0h] [rbp-40h] BYREF
-  _BYTE v38[272]; // [rsp+C8h] [rbp-38h] BYREF
-  volatile signed __int32 *v39; // [rsp+1D8h] [rbp+D8h] BYREF
-  _BYTE v40[48]; // [rsp+1E0h] [rbp+E0h] BYREF
+  void **v42; // [rsp+C0h] [rbp-40h] BYREF
+  _BYTE v43[272]; // [rsp+C8h] [rbp-38h] BYREF
+  volatile signed __int32 *v44; // [rsp+1D8h] [rbp+D8h] BYREF
+  _BYTE v45[48]; // [rsp+1E0h] [rbp+E0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+258h] [rbp+158h]
 
-  v29 = a4;
-  v30 = a5;
+  v34 = a4;
+  v35 = a5;
   wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)&v37,
+    (struct wil::details::IFailureCallback *)&v42,
     (__int64)"SettingSpotlightHotspotActivity");
-  v37 = &DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::`vftable';
+  v42 = &DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::`vftable';
   DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::StartActivity(
-    (DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity *)&v37,
+    (DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity *)&v42,
     lpString1);
   memset(pv, 0, sizeof(pv));
-  v12 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
+  v17 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
           (__int64)pv,
           g_hinst,
           0xCA30u);
-  v13 = v12;
-  if ( v12 < 0 )
+  v18 = v17;
+  if ( v17 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       2859LL,
       (__int64)"shell\\shell32\\unicpp\\desktopwallpaper.cpp",
-      (const char *)(unsigned int)v12);
+      (const char *)(unsigned int)v17);
 LABEL_56:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(pv);
-    DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::~SettingSpotlightHotspotActivity((volatile signed __int32 **)&v37);
-    return v13;
+    DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::~SettingSpotlightHotspotActivity((volatile signed __int32 **)&v42);
+    return v18;
   }
-  v14 = (BYTE *)&pszStart;
-  v15 = pv[0];
+  v19 = (BYTE *)&pszStart;
+  v20 = pv[0];
   if ( pv[0] )
   {
-    v14 = (BYTE *)pv[0];
+    v19 = (BYTE *)pv[0];
   }
-  v16 = SHRegSetString(
+  v21 = SHRegSetString(
           HKEY_CURRENT_USER,
           L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
           0LL,
-          v14);
-  v17 = v16;
-  if ( v16 < 0 )
+          v19);
+  v22 = v21;
+  if ( v21 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       2860LL,
       (__int64)"shell\\shell32\\unicpp\\desktopwallpaper.cpp",
-      (const char *)(unsigned int)v16);
+      (const char *)(unsigned int)v21);
 LABEL_55:
-    v13 = v17;
+    v18 = v22;
     goto LABEL_56;
   }
-  v17 = 0;
+  v22 = 0;
   hKey = 0LL;
   phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
   Key = RegCreateKeyExW(
@@ -136,196 +141,196 @@ LABEL_55:
           0LL);
   if ( !Key )
   {
-    v22 = SHRegSetString(hKey, 0LL, 0LL, a2);
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetString(hKey, 0LL, 0LL, a2);
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2867LL;
+      v28 = 2867LL;
 LABEL_15:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v23,
+        v28,
         (__int64)"shell\\shell32\\unicpp\\desktopwallpaper.cpp",
-        (const char *)(unsigned int)v22);
+        (const char *)(unsigned int)v27);
 LABEL_16:
       wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
       goto LABEL_56;
     }
-    v22 = SHRegSetString(hKey, 0LL, L"InfoTip", a3);
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetString(hKey, 0LL, L"InfoTip", a3);
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2868LL;
+      v28 = 2868LL;
       goto LABEL_15;
     }
-    v22 = SHRegSetString(hKey, L"DefaultIcon", 0LL, (BYTE *)v29);
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetString(hKey, L"DefaultIcon", 0LL, (BYTE *)v34);
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2869LL;
+      v28 = 2869LL;
       goto LABEL_15;
     }
-    v22 = SHRegSetDWORD(hKey, L"ShellFolder", L"Attributes", 0);
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetDWORD(hKey, L"ShellFolder", L"Attributes", 0);
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2873LL;
+      v28 = 2873LL;
       goto LABEL_15;
     }
-    v22 = SHRegSetDWORD(hKey, L"ShellFolder", L"RestrictedAttributes", 4);
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetDWORD(hKey, L"ShellFolder", L"RestrictedAttributes", 4);
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2875LL;
+      v28 = 2875LL;
       goto LABEL_15;
     }
-    v22 = SHRegSetString(hKey, L"shell", 0LL, (BYTE *)L"SpotlightClick,SpotlightNext,SpotlightLike,SpotlightDislike");
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetString(hKey, L"shell", 0LL, (BYTE *)L"SpotlightClick,SpotlightNext,SpotlightLike,SpotlightDislike");
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2881LL;
+      v28 = 2881LL;
       goto LABEL_15;
     }
-    v22 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"contentId", (BYTE *)lpString1);
-    v13 = v22;
-    if ( v22 < 0 )
+    v27 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"contentId", (BYTE *)lpString1);
+    v18 = v27;
+    if ( v27 < 0 )
     {
-      v23 = 2882LL;
+      v28 = 2882LL;
       goto LABEL_15;
     }
     if ( a9 )
     {
-      v22 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"itemPath", (BYTE *)a9);
-      v13 = v22;
-      if ( v22 < 0 )
+      v27 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"itemPath", (BYTE *)a9);
+      v18 = v27;
+      if ( v27 < 0 )
       {
-        v23 = 2885LL;
+        v28 = 2885LL;
         goto LABEL_15;
       }
     }
-    memset(v28, 0, sizeof(v28));
+    memset(v33, 0, sizeof(v33));
     if ( lstrcmpW(lpString1, L"1") )
     {
       if ( a10 && *a10 )
       {
-        v24 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                (__int64)v28,
+        v29 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                (__int64)v33,
                 (__int64)a10,
                 0xFFFFFFFFFFFFFFFFuLL);
-        v13 = v24;
-        if ( v24 < 0 )
+        v18 = v29;
+        if ( v29 < 0 )
         {
-          v25 = 2898LL;
+          v30 = 2898LL;
           goto LABEL_35;
         }
       }
       else
       {
-        v24 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
-                (__int64)v28,
+        v29 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
+                (__int64)v33,
                 g_hinst,
                 0xCA3Au);
-        v13 = v24;
-        if ( v24 < 0 )
+        v18 = v29;
+        if ( v29 < 0 )
         {
-          v25 = 2894LL;
+          v30 = 2894LL;
           goto LABEL_35;
         }
       }
     }
     else
     {
-      v24 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
-              (__int64)v28,
+      v29 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
+              (__int64)v33,
               g_hinst,
               0xCA3Eu);
-      v13 = v24;
-      if ( v24 < 0 )
+      v18 = v29;
+      if ( v29 < 0 )
       {
-        v25 = 2890LL;
+        v30 = 2890LL;
 LABEL_35:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v25,
+          v30,
           (__int64)"shell\\shell32\\unicpp\\desktopwallpaper.cpp",
-          (const char *)(unsigned int)v24);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)v28);
+          (const char *)(unsigned int)v29);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)v33);
         goto LABEL_16;
       }
     }
-    v24 = SHRegSetString(hKey, L"shell\\SpotlightClick", 0LL, (BYTE *)v28[0]);
-    v13 = v24;
-    if ( v24 >= 0 )
+    v29 = SHRegSetString(hKey, L"shell\\SpotlightClick", 0LL, (BYTE *)v33[0]);
+    v18 = v29;
+    if ( v29 >= 0 )
     {
-      v24 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"Action", (BYTE *)L"onClick");
-      v13 = v24;
-      if ( v24 >= 0 )
+      v29 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"Action", (BYTE *)L"onClick");
+      v18 = v29;
+      if ( v29 >= 0 )
       {
-        v24 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"EdgeUri", (BYTE *)v30);
-        v13 = v24;
-        if ( v24 >= 0 )
+        v29 = SHRegSetString(hKey, L"shell\\SpotlightClick", L"EdgeUri", (BYTE *)v35);
+        v18 = v29;
+        if ( v29 >= 0 )
         {
-          v24 = SHRegSetString(
+          v29 = SHRegSetString(
                   hKey,
                   L"shell\\SpotlightClick\\command",
                   L"DelegateExecute",
                   (BYTE *)L"{4813071a-41ad-44a2-9835-886d2f63ca30}");
-          v13 = v24;
-          if ( v24 >= 0 )
+          v18 = v29;
+          if ( v29 >= 0 )
           {
-            v26 = 1;
+            v31 = 1;
             wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlightRejuvenatedFlyout>::ReportUsage(
               `wil::Feature<__WilFeatureTraits_Feature_DesktopSpotlightRejuvenatedFlyout>::GetImpl'::`2'::impl,
               1u,
               3u);
             dwItem1[0] = 0LL;
-            v32 = dwItem1;
+            v37 = dwItem1;
             ppidl = 0LL;
-            v34 = 1;
-            v27 = SHParseDisplayName(L"::{2CC5CA98-6485-489A-920E-B3E88A6CCCE3}", 0LL, &ppidl, 0, 0LL);
-            if ( v27 < 0 )
+            v39 = 1;
+            v32 = SHParseDisplayName(L"::{2CC5CA98-6485-489A-920E-B3E88A6CCCE3}", 0LL, &ppidl, 0, 0LL);
+            if ( v32 < 0 )
             {
               wil::details::in1diag3::_Log_Hr(
                 retaddr,
                 2978LL,
                 (__int64)"shell\\shell32\\unicpp\\desktopwallpaper.cpp",
-                (const char *)(unsigned int)v27);
-              v26 = 0;
+                (const char *)(unsigned int)v32);
+              v31 = 0;
             }
-            wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v32);
-            if ( v26 )
+            wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v37);
+            if ( v31 )
             {
               SHChangeNotify(2, 0x3000u, dwItem1[0], 0LL);
             }
             wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Stop(
-              (__int64 *)&v37,
+              (__int64 *)&v42,
               0);
             wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
               (void **)dwItem1,
               0LL);
-            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)v28);
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)v33);
             wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
             goto LABEL_55;
           }
-          v25 = 2903LL;
+          v30 = 2903LL;
         }
         else
         {
-          v25 = 2902LL;
+          v30 = 2902LL;
         }
       }
       else
       {
-        v25 = 2901LL;
+        v30 = 2901LL;
       }
     }
     else
     {
-      v25 = 2900LL;
+      v30 = 2900LL;
     }
     goto LABEL_35;
   }
-  v20 = wil::details::in1diag3::Return_Win32(
+  v25 = wil::details::in1diag3::Return_Win32(
           retaddr,
           2864LL,
           (__int64)"shell\\shell32\\unicpp\\desktopwallpaper.cpp",
@@ -334,14 +339,14 @@ LABEL_35:
   {
     RegCloseKey(hKey);
   }
-  if ( v15 )
+  if ( v20 )
   {
-    CoTaskMemFree(v15);
+    CoTaskMemFree(v20);
   }
-  v37 = &DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::`vftable';
-  wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Destroy((volatile signed __int32 **)&v37);
-  wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)v40);
-  wil::details::shared_object<wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<DesktopWallpaperProvider,_TlgReflectorTag_Param0IsProviderType>>::reset(&v39);
-  wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<DesktopWallpaperProvider,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<DesktopWallpaperProvider,_TlgReflectorTag_Param0IsProviderType>((__int64)v38);
-  return v20;
+  v42 = &DesktopWallpaperTelemetry::SettingSpotlightHotspotActivity::`vftable';
+  wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Destroy((volatile signed __int32 **)&v42);
+  wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)v45);
+  wil::details::shared_object<wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<DesktopWallpaperProvider,_TlgReflectorTag_Param0IsProviderType>>::reset(&v44);
+  wil::ActivityBase<DesktopWallpaperProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<DesktopWallpaperProvider,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<DesktopWallpaperProvider,_TlgReflectorTag_Param0IsProviderType>((__int64)v43);
+  return v25;
 }

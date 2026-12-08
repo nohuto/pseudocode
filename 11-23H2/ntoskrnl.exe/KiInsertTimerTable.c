@@ -12,28 +12,28 @@
  *     KiRemoveEntryTimer
  */
 
-_BOOL8 __fastcall KiInsertTimerTable(__int64 a1, __int64 a2, __int64 a3, unsigned int a4, char *a5)
+_BOOL8 __fastcall KiInsertTimerTable(struct _KPRCB *a1, PKTIMER a2, PKDPC a3, unsigned int a4, char *a5)
 {
   unsigned int v5; // ebx
   unsigned __int64 v6; // r13
-  int v9; // edx
-  unsigned __int64 v10; // rbp
+  unsigned int Number; // edx
+  _ULARGE_INTEGER DueTime; // rbp
   unsigned __int64 v11; // rax
   volatile signed __int64 *v12; // rsi
-  _QWORD *v13; // r15
-  _QWORD *v14; // r14
-  _QWORD *v15; // rdx
-  _QWORD *v16; // rax
+  struct _LIST_ENTRY *v13; // r15
+  struct _LIST_ENTRY *v14; // r14
+  struct _LIST_ENTRY *Flink; // rdx
+  _LIST_ENTRY *p_TimerListEntry; // rax
   __int64 v17; // rcx
   unsigned __int64 v18; // rax
   volatile signed __int32 *v19; // rcx
   char *v20; // rdx
-  unsigned __int64 v22; // r8
+  struct _LIST_ENTRY *Blink; // r8
   int v23; // eax
-  _QWORD *v24; // rcx
-  _QWORD *v25; // rax
-  __int64 v26; // rax
-  char v27; // cl
+  struct _LIST_ENTRY *v24; // rcx
+  struct _LIST_ENTRY *v25; // rax
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rax
+  char GroupIndex; // cl
   int v28; // edx
   char v29; // r9
   signed __int32 v30[8]; // [rsp+0h] [rbp-78h] BYREF
@@ -45,43 +45,45 @@ _BOOL8 __fastcall KiInsertTimerTable(__int64 a1, __int64 a2, __int64 a3, unsigne
 
   v5 = 0;
   v6 = a4;
-  if ( !*(_DWORD *)(a2 + 60) )
+  if ( !a2->Period )
   {
-    *(_DWORD *)(a2 + 4) = 0;
+    a2->Header.SignalState = 0;
   }
-  v9 = 0;
+  Number = 0;
   if ( !KiSerializeTimerExpiration )
   {
-    if ( a3 && (v23 = *(unsigned __int16 *)(a3 + 2), (unsigned __int16)v23 >= 0x800u) )
+    if ( a3 && (v23 = a3->Number, (unsigned __int16)v23 >= 0x800u) )
     {
-      v9 = v23 - 2048;
+      Number = v23 - 2048;
     }
     else
     {
-      v9 = *(_DWORD *)(a1 + 36);
-      if ( (*(_BYTE *)(a1 + 35) & 8) != 0 )
+      Number = a1->Number;
+      if ( (a1->IdleState & 8) != 0 )
       {
-        v26 = *(_QWORD *)(a1 + 192);
-        if ( (*(_QWORD *)(v26 + 80) & *(_QWORD *)(v26 + 128)) != 0LL )
+        SchedulerSubNode = a1->SchedulerSubNode;
+        if ( (SchedulerSubNode->NonParkedSet & SchedulerSubNode->Affinity.Mask) != 0 )
         {
-          v27 = *(_BYTE *)(a1 + 209);
-          _BitScanForward64((unsigned __int64 *)&v26, __ROR8__(*(_QWORD *)(v26 + 80) & *(_QWORD *)(v26 + 128), v27));
-          v28 = *(unsigned __int8 *)(a1 + 208) << 6;
-          v35 = v26;
-          v9 = KiProcessorNumberToIndexMappingTable[(((_BYTE)v26 + v27) & 0x3F) + v28];
+          GroupIndex = a1->GroupIndex;
+          _BitScanForward64(
+            (unsigned __int64 *)&SchedulerSubNode,
+            __ROR8__(SchedulerSubNode->NonParkedSet & SchedulerSubNode->Affinity.Mask, GroupIndex));
+          v28 = a1->Group << 6;
+          v35 = (int)SchedulerSubNode;
+          Number = KiProcessorNumberToIndexMappingTable[(((_BYTE)SchedulerSubNode + GroupIndex) & 0x3F) + v28];
         }
       }
     }
   }
-  v10 = *(_QWORD *)(a2 + 24);
-  *(_WORD *)(a2 + 56) = v9;
+  DueTime = a2->DueTime;
+  a2->Processor = Number;
   v34 = 0;
-  v11 = (unsigned __int64)*(unsigned __int16 *)(a2 + 58) << 8;
-  v32 = KiProcessorBlock[v9];
+  v11 = (unsigned __int64)a2->TimerType << 8;
+  v32 = KiProcessorBlock[Number];
   v12 = (volatile signed __int64 *)(v32 + 15360 + 32 * (v11 + a4 + 16LL));
   v33 = v32 + 15360;
-  v13 = v12 + 1;
-  v14 = v12 + 1;
+  v13 = (struct _LIST_ENTRY *)(v12 + 1);
+  v14 = (struct _LIST_ENTRY *)(v12 + 1);
   while ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
   {
     do
@@ -90,34 +92,34 @@ _BOOL8 __fastcall KiInsertTimerTable(__int64 a1, __int64 a2, __int64 a3, unsigne
     }
     while ( *v12 );
   }
-  v15 = (_QWORD *)*v13;
+  Flink = v13->Flink;
   v31 = v12;
-  if ( v15 == v13 )
+  if ( Flink == v13 )
   {
     v5 = 6;
   }
   else
   {
-    v22 = *(v15 - 1);
-    if ( v10 > v22 )
+    Blink = Flink[-1].Blink;
+    if ( DueTime.QuadPart > (unsigned __int64)Blink )
     {
-      if ( v10 - v22 <= (unsigned __int64)KeMaximumIncrement >> 2 )
+      if ( DueTime.QuadPart - (unsigned __int64)Blink <= (unsigned __int64)KeMaximumIncrement >> 2 )
       {
-        v24 = (_QWORD *)*((_QWORD *)v12 + 2);
-        v14 = v15;
-        if ( v15 != v24 )
+        v24 = (struct _LIST_ENTRY *)*((_QWORD *)v12 + 2);
+        v14 = Flink;
+        if ( Flink != v24 )
         {
           while ( 1 )
           {
-            v25 = (_QWORD *)*v14;
-            if ( v10 <= *(_QWORD *)(*v14 - 8LL) )
+            v25 = v14->Flink;
+            if ( (struct _LIST_ENTRY *)DueTime.QuadPart <= v14->Flink[-1].Blink )
             {
               break;
             }
-            v14 = (_QWORD *)*v14;
+            v14 = v14->Flink;
             if ( v25 == v24 )
             {
-              v15 = (_QWORD *)*v25;
+              Flink = v25->Flink;
               goto LABEL_10;
             }
           }
@@ -125,37 +127,37 @@ _BOOL8 __fastcall KiInsertTimerTable(__int64 a1, __int64 a2, __int64 a3, unsigne
       }
       else
       {
-        v14 = (_QWORD *)*((_QWORD *)v12 + 2);
+        v14 = (struct _LIST_ENTRY *)*((_QWORD *)v12 + 2);
         do
         {
-          if ( v10 >= *(v14 - 1) )
+          if ( (struct _LIST_ENTRY *)DueTime.QuadPart >= v14[-1].Blink )
           {
             break;
           }
-          v14 = (_QWORD *)v14[1];
+          v14 = v14->Blink;
         }
         while ( v14 != v13 );
       }
     }
     else
     {
-      v5 = v10 < v22 ? 2 : 0;
+      v5 = DueTime.QuadPart < (unsigned __int64)Blink ? 2 : 0;
     }
-    v15 = (_QWORD *)*v14;
+    Flink = v14->Flink;
   }
 LABEL_10:
-  v16 = (_QWORD *)(a2 + 32);
-  if ( (_QWORD *)v15[1] != v14 )
+  p_TimerListEntry = &a2->TimerListEntry;
+  if ( Flink->Blink != v14 )
   {
     __fastfail(3u);
   }
-  *v16 = v15;
-  *(_QWORD *)(a2 + 40) = v14;
-  v15[1] = v16;
-  *v14 = v16;
+  p_TimerListEntry->Flink = Flink;
+  a2->TimerListEntry.Blink = v14;
+  Flink->Blink = p_TimerListEntry;
+  v14->Flink = p_TimerListEntry;
   if ( (v5 & 2) != 0 )
   {
-    *((_QWORD *)v12 + 3) = v10;
+    *((_ULARGE_INTEGER *)v12 + 3) = DueTime;
     _InterlockedOr(v30, 0);
     if ( v5 >= 4 )
     {
@@ -172,13 +174,13 @@ LABEL_10:
       }
       _interlockedbittestandset64(v19, v18);
     }
-    if ( v10 <= *(_QWORD *)&SharedUserData.InterruptTime.LowPart )
+    if ( DueTime.QuadPart <= *(_QWORD *)&SharedUserData.InterruptTime.LowPart )
     {
       v20 = a5;
       if ( !a5 )
       {
         LOBYTE(v5) = 1;
-        KiRemoveEntryTimer(v33, a2, v6, &v31);
+        KiRemoveEntryTimer(v33, (__int64)a2, v6, &v31);
         _InterlockedAnd64(v31, 0LL);
         return (v5 & 1) == 0;
       }

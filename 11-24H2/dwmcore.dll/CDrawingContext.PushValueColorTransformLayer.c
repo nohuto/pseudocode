@@ -25,13 +25,13 @@ __int64 __fastcall CDrawingContext::PushValueColorTransformLayer(
   signed __int32 v10; // eax
   struct CLayer *v12; // [rsp+30h] [rbp-48h] BYREF
   __int128 v13; // [rsp+38h] [rbp-40h] BYREF
-  __int128 v14; // [rsp+48h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR v14; // [rsp+48h] [rbp-30h] BYREF
 
   v3 = 0LL;
   v12 = 0LL;
   v14 = 0LL;
   v13 = 0LL;
-  CDrawingContext::GetClipBoundsWorld((__int64)this, (float *)&v14);
+  CDrawingContext::GetClipBoundsWorld((__int64)this, &v14);
   v6 = AlignRectFToPointAndSizeL((__int64)&v14, &v13);
   v7 = v6;
   if ( v6 < 0 )

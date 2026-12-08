@@ -24,7 +24,7 @@ _QWORD *__fastcall CCursorState::RotateShape(__int64 a1, _QWORD *a2, int **a3, i
   struct IWICImagingFactoryVtbl *lpVtbl; // rax
   unsigned int v10; // esi
   CSystemMemoryBitmap *v11; // rax
-  CSystemMemoryBitmap *v12; // rax
+  struct ID3D11Texture2D *v12; // rax
   struct WICRect *v13; // r8
   const char *v14; // r9
   unsigned int v15; // esi
@@ -73,7 +73,7 @@ _QWORD *__fastcall CCursorState::RotateShape(__int64 a1, _QWORD *a2, int **a3, i
           v11 = (CSystemMemoryBitmap *)operator new(0x98uLL);
           if ( v11 )
           {
-            v12 = CSystemMemoryBitmap::CSystemMemoryBitmap(v11);
+            v12 = (struct ID3D11Texture2D *)CSystemMemoryBitmap::CSystemMemoryBitmap(v11);
           }
           else
           {
@@ -81,7 +81,7 @@ _QWORD *__fastcall CCursorState::RotateShape(__int64 a1, _QWORD *a2, int **a3, i
           }
           wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
             &v25,
-            (__int64)v12);
+            v12);
           if ( (int)CSystemMemoryBitmap::HrInit(v25, v21, v13) >= 0 )
           {
             std::make_shared<CCursorState::ShapeData,>(v26);

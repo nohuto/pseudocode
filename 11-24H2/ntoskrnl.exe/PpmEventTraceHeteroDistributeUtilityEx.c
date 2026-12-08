@@ -34,7 +34,7 @@ void __fastcall PpmEventTraceHeteroDistributeUtilityEx(__int64 a1, char a2, char
     {
       PpmEventAddAffinityMaskAsSubset(
         0LL,
-        (_WORD *)(a1 + 48),
+        (struct _KAFFINITY_EX *)(a1 + 48),
         (__int64)v9,
         (__int64)&v11.Data2,
         (__int64)UserData,

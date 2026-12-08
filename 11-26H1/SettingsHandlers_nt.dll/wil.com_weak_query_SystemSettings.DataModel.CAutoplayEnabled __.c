@@ -18,7 +18,7 @@
  */
 
 _QWORD *__fastcall wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-        _QWORD *a1,
+        MenuItem *a1,
         __int64 (__fastcall ****a2)(_QWORD, GUID *, __int64 *))
 {
   __int64 (__fastcall ***v3)(_QWORD, GUID *, __int64 *); // rcx
@@ -28,13 +28,13 @@ _QWORD *__fastcall wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabl
   __int64 v8; // [rsp+48h] [rbp+10h] BYREF
 
   v3 = *a2;
-  *a1 = 0LL;
+  a1->lpVtbl = 0LL;
   v4 = *v3;
   v8 = 0LL;
   v5 = (*v4)(v3, &GUID_00000038_0000_0000_c000_000000000046, &v8);
   if ( v5 >= 0 )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v8 + 24LL))(v8, a1);
+    v5 = (*(__int64 (__fastcall **)(__int64, MenuItem *))(*(_QWORD *)v8 + 24LL))(v8, a1);
   }
   wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v8);
   if ( v5 < 0 )
@@ -46,5 +46,5 @@ _QWORD *__fastcall wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabl
       (const char *)(unsigned int)v5,
       1);
   }
-  return a1;
+  return &a1->lpVtbl;
 }

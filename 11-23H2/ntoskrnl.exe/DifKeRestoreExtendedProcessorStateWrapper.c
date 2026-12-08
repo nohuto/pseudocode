@@ -63,7 +63,7 @@ LABEL_10:
     }
   }
 LABEL_17:
-  KeRestoreExtendedAndSupervisorState(a1);
+  KeRestoreExtendedAndSupervisorState((PXSTATE_SAVE)a1);
   if ( v3 )
   {
     v7 = v3 + 6;

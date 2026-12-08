@@ -12,14 +12,14 @@
 __int64 __fastcall BadgeWindow::SetEnterpriseId(HWND *this, const unsigned __int16 *a2)
 {
   LPCWSTR *v2; // rbx
-  char *v4; // rcx
+  HWND *v4; // rcx
   int v5; // eax
   unsigned int v6; // edi
   const char *v8; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = (LPCWSTR *)(this + 14);
-  v4 = (char *)(this + 14);
+  v4 = this + 14;
   if ( a2 )
   {
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(

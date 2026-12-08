@@ -41,15 +41,15 @@
  *     MiSwizzleInvalidPte
  */
 
-unsigned __int64 __fastcall MiSetOriginalPtePfnFromFreeList(unsigned __int64 *a1)
+unsigned __int64 __fastcall MiSetOriginalPtePfnFromFreeList(_SLIST_ENTRY *a1)
 {
   unsigned __int64 result; // rax
   unsigned __int64 *v2; // rdx
 
-  if ( *a1 )
+  if ( a1->Next )
   {
-    result = *a1 & 0xFFFFFFFFFFFFFC1FuLL | 0x80;
-    *a1 = result;
+    result = (unsigned __int64)a1->Next & 0xFFFFFFFFFFFFFC1FuLL | 0x80;
+    a1->Next = (_SLIST_ENTRY *)result;
   }
   else
   {

@@ -98,7 +98,7 @@ __int64 __fastcall ACPIThermalGetSensorDevice(_QWORD *a1)
   if ( *((_WORD *)v11 + 1) != 2 )
   {
     dword_14008BD48 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     DeviceProperty = STATUS_ACPI_INVALID_OBJTYPE;
     FreeDataBuffs((__int64)v11, 1uLL);
 LABEL_9:
@@ -107,7 +107,7 @@ LABEL_9:
   }
   v14 = AMLIGetNameSpaceObject(*((_BYTE **)v11 + 4), *((__int64 **)Context + 95), &Object, 0);
   dword_14008BD48 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   DeviceProperty = v14;
   FreeDataBuffs((__int64)v11, 1uLL);
   v5 = (volatile signed __int32 *)Object;
@@ -192,7 +192,7 @@ LABEL_9:
                              0,
                              Object,
                              v12->DriverObject,
-                             AcpiThermalDeviceTargetChange,
+                             (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)AcpiThermalDeviceTargetChange,
                              Context,
                              (PVOID *)(v1 + 240));
           if ( DeviceProperty >= 0 )

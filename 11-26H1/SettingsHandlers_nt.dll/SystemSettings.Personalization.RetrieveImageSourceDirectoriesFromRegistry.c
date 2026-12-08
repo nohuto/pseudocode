@@ -88,7 +88,7 @@ LABEL_18:
       }
     }
     memset(&v27, 0, sizeof(v27));
-    inited = InitPropVariantFromStringEx((__int16 *)pv, v3, (__int64)&v27);
+    inited = InitPropVariantFromStringEx((__int16 *)pv, v3, &v27);
     if ( inited < 0 )
     {
 LABEL_17:

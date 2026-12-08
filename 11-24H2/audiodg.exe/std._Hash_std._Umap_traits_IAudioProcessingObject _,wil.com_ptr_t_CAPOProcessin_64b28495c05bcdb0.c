@@ -21,7 +21,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<IAudioProcessingObject *,wil::co
   __int64 v9; // r14
   __int64 v10; // rdx
   _QWORD *v11; // rax
-  _QWORD *v12; // r8
+  float *v12; // r8
   _QWORD *v13; // rbp
   _QWORD *v14; // rbx
   __int64 v15; // rdx
@@ -83,7 +83,7 @@ LABEL_6:
   v14[2] = *a3;
   wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
     v14 + 3,
-    *a4);
+    (_RTL_CRITICAL_SECTION *)*a4);
   v15 = *((_QWORD *)a1 + 2) + 1LL;
   if ( v15 < 0 )
   {

@@ -17,26 +17,26 @@
 // Hidden C++ exception states: #wind=2
 char __fastcall CProperTreeHost::_GetItemExpandedState(CProperTreeHost *this, struct IShellItem *a2)
 {
-  IShellItem *v4; // rbx
+  IShellItem *lpVtbl; // rbx
   char v5; // r14
   unsigned int i; // r15d
   __int64 v7; // rsi
   int (__fastcall *v8)(__int64, _QWORD, GUID *, IShellItem **); // rdi
   bool v9; // zf
-  struct IShellItem *v11; // [rsp+30h] [rbp-40h] BYREF
+  struct IShellItem v11; // [rsp+30h] [rbp-40h] BYREF
   IShellItem *psi; // [rsp+38h] [rbp-38h] BYREF
   unsigned int v13; // [rsp+40h] [rbp-30h] BYREF
   PROPVARIANT ppropvar; // [rsp+48h] [rbp-28h] BYREF
   _BYTE v15[4]; // [rsp+60h] [rbp-10h] BYREF
   _BYTE v16[4]; // [rsp+64h] [rbp-Ch] BYREF
 
-  v4 = a2;
-  v11 = a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+  lpVtbl = a2;
+  v11.lpVtbl = (struct IShellItemVtbl *)a2;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
   v5 = 0;
   if ( (*(int (__fastcall **)(_QWORD, unsigned int *))(**((_QWORD **)this + 62) + 24LL))(*((_QWORD *)this + 62), &v13) >= 0 )
   {
-    for ( i = 0; v4 && i < v13; ++i )
+    for ( i = 0; lpVtbl && i < v13; ++i )
     {
       psi = 0LL;
       v7 = *((_QWORD *)this + 62);
@@ -58,7 +58,7 @@ char __fastcall CProperTreeHost::_GetItemExpandedState(CProperTreeHost *this, st
           v5 = 0;
         }
         PropVariantClear(&ppropvar);
-        v4 = v11;
+        lpVtbl = (IShellItem *)v11.lpVtbl;
       }
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&psi);
     }
@@ -74,12 +74,12 @@ char __fastcall CProperTreeHost::_GetItemExpandedState(CProperTreeHost *this, st
       v5 = 0;
     }
   }
-  if ( v4 )
+  if ( lpVtbl )
   {
     ppropvar.vt = 11;
     ppropvar.iVal = 0;
-    SHSetTemporaryPropertyForItem(v4, &propkey, &ppropvar);
-    (*(void (__fastcall **)(_QWORD, IShellItem *))(**((_QWORD **)this + 62) + 40LL))(*((_QWORD *)this + 62), v4);
+    SHSetTemporaryPropertyForItem(lpVtbl, &propkey, &ppropvar);
+    (*(void (__fastcall **)(_QWORD, IShellItem *))(**((_QWORD **)this + 62) + 40LL))(*((_QWORD *)this + 62), lpVtbl);
   }
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v11);
   return v5;

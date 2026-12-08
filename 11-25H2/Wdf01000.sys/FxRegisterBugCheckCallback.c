@@ -22,11 +22,11 @@ void __fastcall FxRegisterBugCheckCallback(_FX_DRIVER_GLOBALS *FxDriverGlobals, 
   FxDriverGlobals->ImageAddress = 0LL;
   FxDriverGlobals->ImageSize = 0;
   if ( (int)FxpGetImageBase(DriverObject, &FxDriverGlobals->ImageAddress, &FxDriverGlobals->ImageSize) >= 0
-    && !unk_1400C8051 )
+    && !FxLibraryGlobals.StaticallyLinked )
   {
     if ( FxTrackDriverForMiniDumpLog )
     {
-      if ( (int)_FX_DRIVER_TRACKER_CACHE_AWARE::Register((_FX_DRIVER_TRACKER_CACHE_AWARE *)&unk_1400C8030, v5) >= 0 )
+      if ( (int)_FX_DRIVER_TRACKER_CACHE_AWARE::Register(&FxLibraryGlobals.DriverTracker, v5) >= 0 )
       {
         FxDriverGlobals->FxTrackDriverForMiniDumpLog = 1;
       }

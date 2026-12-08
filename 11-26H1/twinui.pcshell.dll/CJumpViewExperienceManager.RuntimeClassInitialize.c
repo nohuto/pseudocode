@@ -71,7 +71,7 @@ __int64 __fastcall CJumpViewExperienceManager::RuntimeClassInitialize(
   int v37; // [rsp+20h] [rbp-B8h]
   unsigned int v38; // [rsp+30h] [rbp-A8h] BYREF
   ExperienceManagerUtils *v39; // [rsp+38h] [rbp-A0h] BYREF
-  __int64 v40; // [rsp+40h] [rbp-98h] BYREF
+  struct IUnknown v40; // [rsp+40h] [rbp-98h] BYREF
   __int64 v41; // [rsp+48h] [rbp-90h] BYREF
   __int64 *v42[2]; // [rsp+50h] [rbp-88h] BYREF
   __int64 v43; // [rsp+60h] [rbp-78h] BYREF
@@ -280,7 +280,7 @@ LABEL_35:
   {
     *(_OWORD *)&hstringHeader.Reserved.Reserved1 = 0LL;
     winrt::impl::resume_apartment_context::resume_apartment_context((winrt::impl::resume_apartment_context *)&hstringHeader);
-    winrt::impl::resume_apartment_context::operator=((__int64)this + 920, (__int64 *)&hstringHeader);
+    winrt::impl::resume_apartment_context::operator=((__int64)this + 920, &hstringHeader);
     if ( hstringHeader.Reserved.Reserved1 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&hstringHeader);
@@ -306,9 +306,9 @@ LABEL_35:
         (unsigned int **)v42);
     }
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 112, &v40);
-    if ( v40 )
+    if ( v40.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v40);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v40);
     }
     v43 = 0LL;
     v42[0] = &v43;
@@ -331,7 +331,7 @@ LABEL_35:
             (__int64 **)this + 112,
             (__int64 *)v42,
             v31,
-            &v40);
+            (__int64 *)&v40);
     __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)this + 113,
       v32);
@@ -346,9 +346,9 @@ LABEL_35:
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v42);
       }
     }
-    if ( v40 )
+    if ( v40.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v40);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v40);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v43);
   }

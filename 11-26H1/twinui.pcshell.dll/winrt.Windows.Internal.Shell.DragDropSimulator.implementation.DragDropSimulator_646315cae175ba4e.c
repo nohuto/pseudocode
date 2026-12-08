@@ -47,7 +47,7 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
         (__int64 *)(a1 + 16),
         *(__int64 **)(a1 + 208));
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        (__int64 *)(a1 + 24),
+        (HSTRING_HEADER *)(a1 + 24),
         *(__int64 **)(a1 + 216));
       v4 = *(_DWORD **)(a1 + 224);
       *(_DWORD *)(a1 + 32) = *v4;

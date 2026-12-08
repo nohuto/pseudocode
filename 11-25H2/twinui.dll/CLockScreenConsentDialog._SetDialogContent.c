@@ -39,7 +39,7 @@ __int64 __fastcall CLockScreenConsentDialog::_SetDialogContent(CLockScreenConsen
       v5 = v6 + 10514;
     }
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, v5, Buffer, 260) - 1) > 0x103 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v5, Buffer, 260) - 1) > 0x103 )
   {
     return 2147942522LL;
   }

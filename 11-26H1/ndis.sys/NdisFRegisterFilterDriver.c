@@ -372,10 +372,10 @@ LABEL_74:
             {
               v30 = *FilterDriver;
               *FilterDriver = 0LL;
-              KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v22->Bind);
+              KRef<NDIS_BIND_FILTER_DRIVER>::unref(&v22->Bind);
               p_Bind->_p = (KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *)v30;
             }
-            KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&Size);
+            KRef<NDIS_BIND_FILTER_DRIVER>::unref((KRef<NDIS_BIND_FILTER_DRIVER> *)&Size);
             if ( p_Bind->_p )
             {
               if ( (unsigned int)Feature_NdisTriageData__private_IsEnabledDeviceUsageNoInline()

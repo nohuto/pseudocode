@@ -18,7 +18,7 @@ void __fastcall CcPostWorkQueueCachemapUninit(__int64 *a1, __int64 a2)
   __int64 v3; // r15
   __int64 v5; // r12
   unsigned __int8 CurrentIrql; // bp
-  _QWORD *v8; // rdx
+  struct _KLOCK_ENTRY *v8; // rdx
   __int64 **v9; // rax
   __int64 *v10; // rax
   __int64 *v11; // rbx
@@ -54,7 +54,7 @@ void __fastcall CcPostWorkQueueCachemapUninit(__int64 *a1, __int64 a2)
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v2 + 832), (__int64)&LockHandle);
+    v8 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v2 + 832), (__int64)&LockHandle);
     if ( v8 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v8);

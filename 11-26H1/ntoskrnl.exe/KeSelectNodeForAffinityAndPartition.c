@@ -10,7 +10,7 @@
  *     RtlCountSetBitsAffinityEx
  */
 
-__int64 __fastcall KeSelectNodeForAffinityAndPartition(__int64 a1, __int64 a2)
+__int64 __fastcall KeSelectNodeForAffinityAndPartition(struct _KAFFINITY_EX *a1, __int64 a2)
 {
   unsigned int v4; // ebx
   int v5; // edx
@@ -29,13 +29,13 @@ __int64 __fastcall KeSelectNodeForAffinityAndPartition(__int64 a1, __int64 a2)
   v15 = 0;
   v16 = 0;
   v17 = 0;
-  v4 = RtlCountSetBitsAffinityEx((unsigned __int16 *)a1);
-  v13[0] = (unsigned __int16 *)a1;
+  v4 = RtlCountSetBitsAffinityEx(&a1->Count);
+  v13[0] = &a1->Count;
   v5 = (ExGenRandom(1) & 0x7FFFFFFFuLL) % v4;
   v6 = 0;
   v7 = (unsigned __int16)v5;
   v14 = 0;
-  v13[1] = *(unsigned __int16 **)(a1 + 8);
+  v13[1] = (unsigned __int16 *)a1->Bitmap[0];
   while ( !(unsigned int)KeEnumerateNextProcessor(&v17, v13) && v6 != v7 )
   {
     ++v6;

@@ -34,7 +34,7 @@ LONG __stdcall KeInsertQueue(PRKQUEUE Queue, PLIST_ENTRY Entry)
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)Entry, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe(&Queue->Header.Lock);
@@ -65,6 +65,6 @@ LONG __stdcall KeInsertQueue(PRKQUEUE Queue, PLIST_ENTRY Entry)
     Entry->Flink = 0LL;
   }
   _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
   return SignalState;
 }

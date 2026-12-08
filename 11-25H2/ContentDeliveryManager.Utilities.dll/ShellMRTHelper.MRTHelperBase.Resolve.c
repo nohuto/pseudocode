@@ -20,120 +20,120 @@
  */
 
 // Hidden C++ exception states: #wind=7
-__int64 __fastcall ShellMRTHelper::MRTHelperBase::Resolve(__int64 a1, __int64 a2, __int64 a3, LPWSTR *a4)
+__int64 __fastcall ShellMRTHelper::MRTHelperBase::Resolve(__int64 a1, __int64 a2, __int64 a3, LPWSTR *a4, __int64 a5)
 {
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  const char *v8; // r9
-  int v9; // eax
-  unsigned int v10; // ebx
-  int v11; // eax
-  __int64 v12; // rdx
-  LPWSTR v13; // rax
-  unsigned __int64 v14; // r9
-  __int64 v15; // rdx
-  __int64 v16; // rdi
-  __int64 (__fastcall *v17)(__int64, _QWORD, const WCHAR *, LPWSTR *); // rbx
-  int v18; // edi
-  unsigned __int16 **v19; // r8
-  int v20; // eax
-  __int64 v21; // rbx
-  __int64 v22; // rsi
-  __int64 (__fastcall *v23)(__int64, _QWORD, __int64, LPWSTR *); // rdi
-  HRESULT v24; // eax
-  LPWSTR v25; // rax
+  __int64 v7; // rdx
+  __int64 v8; // r8
+  const char *v9; // r9
+  int v10; // eax
+  unsigned int v11; // ebx
+  int v12; // eax
+  __int64 v13; // rdx
+  WCHAR *v14; // rax
+  unsigned __int64 v15; // r9
+  __int64 v16; // rdx
+  __int64 v17; // rdi
+  __int64 (__fastcall *v18)(__int64, _QWORD, const WCHAR *, LPWSTR *); // rbx
+  int v19; // edi
+  unsigned __int16 **v20; // r8
+  int v21; // eax
+  __int64 v22; // rbx
+  __int64 v23; // rsi
+  __int64 (__fastcall *v24)(__int64, _QWORD, __int64, LPWSTR *); // rdi
+  HRESULT v25; // eax
+  WCHAR *v26; // rax
   LPWSTR ppwsz; // [rsp+38h] [rbp-49h] BYREF
-  __int64 v28; // [rsp+40h] [rbp-41h]
-  __int64 v29; // [rsp+48h] [rbp-39h]
-  HSTRING__ v30[2]; // [rsp+50h] [rbp-31h] BYREF
+  __int64 v29; // [rsp+40h] [rbp-41h]
+  __int64 v30; // [rsp+48h] [rbp-39h]
+  HSTRING__ v31[2]; // [rsp+50h] [rbp-31h] BYREF
   PWSTR ppszPathOut; // [rsp+60h] [rbp-21h] BYREF
-  __int64 v32; // [rsp+68h] [rbp-19h]
-  __int64 v33; // [rsp+70h] [rbp-11h]
-  HSTRING_HEADER v34; // [rsp+78h] [rbp-9h] BYREF
-  ShellMRTHelper::Common *v35; // [rsp+90h] [rbp+Fh]
+  __int64 v33; // [rsp+68h] [rbp-19h]
+  __int64 v34; // [rsp+70h] [rbp-11h]
+  HSTRING_HEADER v35; // [rsp+78h] [rbp-9h] BYREF
+  ShellMRTHelper::Common *v36; // [rsp+90h] [rbp+Fh]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+57h]
 
-  *(_QWORD *)&v30[0].unused = L"ms-resource:ActionCenterGroupName";
+  *(_QWORD *)&v31[0].unused = L"ms-resource:ActionCenterGroupName";
   *a4 = 0LL;
   ppwsz = 0LL;
-  v28 = 0LL;
   v29 = 0LL;
-  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v34, (const WCHAR **)v30);
-  v9 = ShellMRTHelper::MRTHelperBase::InitializeMRTObjects((ShellMRTHelper::MRTHelperBase *)a1, v6, v7, v8);
-  v10 = v9;
-  if ( *(_BYTE *)(a1 + 46) && ((unsigned int)(v9 + 2147024894) <= 1 || v9 == -2147023728) )
+  v30 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v35, (const WCHAR **)v31);
+  v10 = ShellMRTHelper::MRTHelperBase::InitializeMRTObjects((ShellMRTHelper::MRTHelperBase *)a1, v7, v8, v9);
+  v11 = v10;
+  if ( *(_BYTE *)(a1 + 46) && ((unsigned int)(v10 + 2147024894) <= 1 || v10 == -2147023728) )
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_64359362>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_64359362>::GetImpl'::`2'::impl);
     ppszPathOut = 0LL;
-    v32 = 0LL;
     v33 = 0LL;
+    v34 = 0LL;
     Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
-    v32 = -1LL;
     v33 = -1LL;
-    v11 = PathAllocCombine(*(PCWSTR *)(a1 + 72), L"ms-resource:ActionCenterGroupName", 0, &ppszPathOut);
-    v10 = v11;
-    if ( v11 >= 0 )
+    v34 = -1LL;
+    v12 = PathAllocCombine(*(PCWSTR *)(a1 + 72), L"ms-resource:ActionCenterGroupName", 0, &ppszPathOut);
+    v11 = v12;
+    if ( v12 >= 0 )
     {
-      v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+      v12 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (__int64)&ppwsz,
               (char *)ppszPathOut,
               0xFFFFFFFFFFFFFFFFuLL);
-      v10 = v11;
-      if ( v11 >= 0 )
+      v11 = v12;
+      if ( v12 >= 0 )
       {
-        v13 = ppwsz;
+        v14 = ppwsz;
         ppwsz = 0LL;
+        v30 = 0LL;
         v29 = 0LL;
-        v28 = 0LL;
-        *a4 = v13;
-        v10 = 0;
+        *a4 = v14;
+        v11 = 0;
         goto LABEL_10;
       }
-      v12 = 325LL;
+      v13 = 325LL;
     }
     else
     {
-      v12 = 324LL;
+      v13 = 324LL;
     }
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v12,
+      v13,
       (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
-      (const char *)(unsigned int)v11);
+      (const char *)(unsigned int)v12);
 LABEL_10:
     Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
     goto LABEL_30;
   }
-  if ( v9 >= 0 )
+  if ( v10 >= 0 )
   {
-    if ( ShellMRTHelper::Common::HasMsResourceUriScheme(v35, (HSTRING)0x80070490LL) )
+    if ( ShellMRTHelper::Common::HasMsResourceUriScheme(v36, (HSTRING)0x80070490LL) )
     {
-      v16 = *(_QWORD *)(a1 + 8);
-      v17 = *(__int64 (__fastcall **)(__int64, _QWORD, const WCHAR *, LPWSTR *))(*(_QWORD *)v16 + 48LL);
+      v17 = *(_QWORD *)(a1 + 8);
+      v18 = *(__int64 (__fastcall **)(__int64, _QWORD, const WCHAR *, LPWSTR *))(*(_QWORD *)v17 + 48LL);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&ppwsz);
-      v28 = -1LL;
       v29 = -1LL;
-      v18 = v17(v16, *(_QWORD *)(a1 + 16), L"ms-resource:ActionCenterGroupName", &ppwsz);
-      if ( v18 >= 0 )
+      v30 = -1LL;
+      v19 = v18(v17, *(_QWORD *)(a1 + 16), L"ms-resource:ActionCenterGroupName", &ppwsz);
+      if ( v19 >= 0 )
       {
         goto LABEL_29;
       }
-      *(_QWORD *)&v30[0].unused = 0LL;
+      *(_QWORD *)&v31[0].unused = 0LL;
       wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::reset(
-        (void **)v30,
+        (void **)v31,
         0LL);
-      v20 = ShellMRTHelper::Common::TryRemoveImplicitResourcesPrefixFromShortenedMsResourceUri(v35, v30, v19);
-      if ( v20 >= 0 )
+      v21 = ShellMRTHelper::Common::TryRemoveImplicitResourcesPrefixFromShortenedMsResourceUri(v36, v31, v20);
+      if ( v21 >= 0 )
       {
-        v21 = *(_QWORD *)&v30[0].unused;
-        if ( *(_QWORD *)&v30[0].unused && **(_WORD **)&v30[0].unused )
+        v22 = *(_QWORD *)&v31[0].unused;
+        if ( *(_QWORD *)&v31[0].unused && **(_WORD **)&v31[0].unused )
         {
-          v22 = *(_QWORD *)(a1 + 8);
-          v23 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, LPWSTR *))(*(_QWORD *)v22 + 48LL);
+          v23 = *(_QWORD *)(a1 + 8);
+          v24 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, LPWSTR *))(*(_QWORD *)v23 + 48LL);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&ppwsz);
-          v28 = -1LL;
           v29 = -1LL;
-          v18 = v23(v22, *(_QWORD *)(a1 + 16), v21, &ppwsz);
+          v30 = -1LL;
+          v19 = v24(v23, *(_QWORD *)(a1 + 16), v22, &ppwsz);
         }
       }
       else
@@ -142,56 +142,56 @@ LABEL_10:
           retaddr,
           399LL,
           (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
-          (const char *)(unsigned int)v20);
+          (const char *)(unsigned int)v21);
       }
-      if ( v18 < 0 )
+      if ( v19 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
           retaddr,
           406LL,
           (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
-          (const char *)(unsigned int)v18);
+          (const char *)(unsigned int)v19);
       }
-      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)v30);
-      if ( v18 >= 0 )
+      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)v31);
+      if ( v19 >= 0 )
       {
         goto LABEL_29;
       }
     }
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_64359362>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_64359362>::GetImpl'::`2'::impl);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&ppwsz);
-    v28 = -1LL;
     v29 = -1LL;
-    v24 = SHStrDupW(L"ms-resource:ActionCenterGroupName", &ppwsz);
-    v10 = v24;
-    if ( v24 >= 0 )
+    v30 = -1LL;
+    v25 = SHStrDupW(L"ms-resource:ActionCenterGroupName", &ppwsz);
+    v11 = v25;
+    if ( v25 >= 0 )
     {
 LABEL_29:
-      v25 = ppwsz;
+      v26 = ppwsz;
       ppwsz = 0LL;
+      v30 = 0LL;
       v29 = 0LL;
-      v28 = 0LL;
-      *a4 = v25;
-      v10 = 0;
+      *a4 = v26;
+      v11 = 0;
       goto LABEL_30;
     }
-    v14 = (unsigned int)v24;
-    v15 = 459LL;
+    v15 = (unsigned int)v25;
+    v16 = 459LL;
     goto LABEL_16;
   }
-  if ( v9 != -2147024891 && (unsigned int)(v9 + 2147024894) > 1 && v9 != -2147023728 )
+  if ( v10 != -2147024891 && (unsigned int)(v10 + 2147024894) > 1 && v10 != -2147023728 )
   {
-    v14 = (unsigned int)v9;
-    v15 = 331LL;
+    v15 = (unsigned int)v10;
+    v16 = 331LL;
 LABEL_16:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v15,
+      v16,
       (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
-      (const char *)v14);
+      (const char *)v15);
   }
 LABEL_30:
-  v35 = 0LL;
+  v36 = 0LL;
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&ppwsz);
-  return v10;
+  return v11;
 }

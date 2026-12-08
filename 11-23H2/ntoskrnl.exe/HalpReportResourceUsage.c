@@ -157,7 +157,7 @@ LABEL_12:
         {
           LODWORD(v67[0]) = 2097153;
           memset((char *)v67 + 4, 0, 0x104uLL);
-          KiCopyAffinityEx((__int64)v67, 0x20u, (unsigned __int16 *)KeActiveProcessors);
+          KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v67, 0x20u, (unsigned __int16 *)KeActiveProcessors);
           *(_WORD *)&Descriptor_8.Type = 514;
           v17 = HalpIDTUsageFlags[v16] & 2;
           Descriptor_8.Flags = v17 != 0;

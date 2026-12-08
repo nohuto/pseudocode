@@ -208,7 +208,7 @@ LABEL_15:
   }
   if ( v29 )
   {
-    return IppCompleteAndFreePacketList(v29, 0LL);
+    IppCompleteAndFreePacketList(v29, 0);
   }
   return result;
 }

@@ -22,7 +22,7 @@ void __fastcall RtlpInsertFreeBlock(__int64 a1, unsigned __int64 a2, unsigned __
   unsigned __int64 v4; // r15
   unsigned __int64 v5; // rbx
   __int64 v7; // rax
-  __int64 v8; // rbp
+  unsigned __int64 v8; // rbp
   char v9; // al
   __int64 **v10; // r14
   unsigned __int16 v11; // r12

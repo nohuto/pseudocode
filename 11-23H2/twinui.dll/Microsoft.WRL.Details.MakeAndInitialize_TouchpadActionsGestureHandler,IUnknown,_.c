@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TouchpadActionsGes
 {
   volatile int *v2; // rax
   volatile int *v4; // rax
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // r9
   int CanCastTo; // edi
   volatile int *v8; // rcx

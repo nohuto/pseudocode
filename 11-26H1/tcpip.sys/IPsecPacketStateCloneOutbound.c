@@ -158,7 +158,7 @@ LABEL_4:
   if ( WfpAleIncrementWaitRefEx(v12 + 128, 1) )
   {
 LABEL_12:
-    result = IpSecSetSecurityContext(a2, (__int64)v6);
+    result = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, (__int64)v6);
     v5 = result;
     if ( !result )
     {

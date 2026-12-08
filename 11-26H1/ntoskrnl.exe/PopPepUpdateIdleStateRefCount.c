@@ -30,7 +30,7 @@ char __fastcall PopPepUpdateIdleStateRefCount(int a1, int a2, int a3, __int64 a4
   __int64 v14; // rcx
   __int64 v15; // rax
   __int64 v16; // r15
-  __int64 v17; // rdx
+  int v17; // edx
   unsigned int v19; // r13d
   __int64 v20; // rbx
   int v21; // eax
@@ -41,10 +41,10 @@ char __fastcall PopPepUpdateIdleStateRefCount(int a1, int a2, int a3, __int64 a4
   ULONG_PTR v26; // rbx
   signed __int32 v27; // eax
   char v29; // [rsp+30h] [rbp-158h]
-  unsigned int v31; // [rsp+38h] [rbp-150h] BYREF
+  _KSCHEDULING_GROUP_POLICY v31; // [rsp+38h] [rbp-150h] BYREF
   ULONG_PTR BugCheckParameter2[32]; // [rsp+40h] [rbp-148h] BYREF
 
-  v31 = 0;
+  v31.Value = 0;
   memset_0(BugCheckParameter2, 0, sizeof(BugCheckParameter2));
   v29 = 0;
   LODWORD(v9) = 0;
@@ -75,7 +75,7 @@ char __fastcall PopPepUpdateIdleStateRefCount(int a1, int a2, int a3, __int64 a4
   LOBYTE(v15) = PopDiagTraceFxVetoMaskUpdate(v14, a5, a1, a2, a3);
   v16 = PopPepPlatformState;
 LABEL_6:
-  v17 = 0xFFFFFFFFLL;
+  v17 = -1;
   while ( _BitScanForward(&v19, v12) )
   {
     v12 &= v12 - 1;
@@ -125,7 +125,7 @@ LABEL_6:
           {
             LOBYTE(v17) = 2;
             KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v17);
-            v17 = 0xFFFFFFFFLL;
+            v17 = -1;
           }
           v29 = 1;
         }
@@ -193,8 +193,7 @@ LABEL_50:
 LABEL_40:
         if ( KiIrqlFlags )
         {
-          LOBYTE(v17) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         LOBYTE(v15) = CurrentIrql;
         __writecr8(CurrentIrql);

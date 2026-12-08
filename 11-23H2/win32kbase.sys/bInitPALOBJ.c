@@ -38,7 +38,7 @@ __int64 __fastcall bInitPALOBJ(__int64 a1)
   int v23; // [rsp+68h] [rbp-8h]
   struct HOBJ__ **v24; // [rsp+90h] [rbp+20h] BYREF
 
-  v1 = SGDGetSessionState(a1);
+  v1 = SGDGetSessionState();
   v2 = 0;
   LODWORD(v3) = 256;
   v4 = 0;

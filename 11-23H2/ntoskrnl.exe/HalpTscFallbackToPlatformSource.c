@@ -28,7 +28,7 @@ void __fastcall HalpTscFallbackToPlatformSource(PCEVENT_DESCRIPTOR EventDescript
   HIDWORD(Context[0]) = KeQueryActiveProcessorCountEx(0xFFFFu);
   LODWORD(Context[0]) = HIDWORD(Context[0]);
   v4 = KeAcquireSpinLockRaiseToDpc(&HalpTscFallbackLock);
-  KeIpiGenericCall(HalpTscFallback, (ULONG_PTR)Context);
+  KeIpiGenericCall((PKIPI_BROADCAST_WORKER)HalpTscFallback, (ULONG_PTR)Context);
   HalpTimerSchedulePeriodicQueries();
   KxReleaseSpinLock((volatile signed __int64 *)&HalpTscFallbackLock);
   if ( (_DWORD)KiIrqlFlags )

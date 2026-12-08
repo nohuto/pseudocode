@@ -32,7 +32,7 @@ __int64 __fastcall CRenderData::Draw(unsigned int *a1, unsigned int *a2, unsigne
   unsigned int *v9; // r15
   struct CDrawListCache *v10; // r10
   int v11; // r11d
-  unsigned int **v12; // r14
+  unsigned int *v12; // r14
   unsigned __int64 v13; // rax
   signed __int32 v14; // esi
   unsigned __int64 v15; // rcx
@@ -228,16 +228,16 @@ LABEL_102:
     v10 = 0LL;
     v11 = 0;
   }
-  v12 = *(unsigned int ***)v4;
+  v12 = *(unsigned int **)v4;
   if ( v4 == *(unsigned int **)v4 )
   {
     goto LABEL_13;
   }
-  v13 = *((unsigned int *)v12 + 5);
-  a2 = (unsigned int *)(v12 + 3);
-  v68 = (unsigned int *)(v12 + 3);
+  v13 = v12[5];
+  a2 = v12 + 6;
+  v68 = v12 + 6;
   v14 = -2147467259;
-  v75 = (unsigned int *)(v12 + 3);
+  v75 = v12 + 6;
   v77 = v13;
   if ( (_DWORD)v13 )
   {
@@ -251,9 +251,9 @@ LABEL_102:
     }
     else
     {
-      v3 = (CRenderData *)((char *)v12 + 28);
+      v3 = (CRenderData *)(v12 + 7);
       a2 = (unsigned int *)((char *)a2 + (unsigned int)v15);
-      v62 = *((_DWORD *)v12 + 7);
+      v62 = v12[7];
       v16 = (unsigned int)(v15 - 4);
       v68 = a2;
       v14 = 0;
@@ -263,7 +263,7 @@ LABEL_102:
   {
     v14 = 1;
     v16 = 0LL;
-    if ( *v12 != v4 )
+    if ( *(unsigned int **)v12 != v4 )
     {
       v14 = -2147467259;
     }
@@ -439,7 +439,7 @@ LABEL_79:
     }
     else
     {
-      a2 = *v12;
+      a2 = *(unsigned int **)v12;
       v16 = 0LL;
       v69 = 0LL;
       v71[0] = 0LL;
@@ -454,7 +454,7 @@ LABEL_79:
         v77 = v53;
         NextItemSafe = CDataStreamReader::GetNextItemSafe((CDataStreamReader *)&v75, &v62, v71, &v65);
         v4 = v73;
-        v12 = (unsigned int **)v74;
+        v12 = v74;
         if ( NextItemSafe == 1 && *(unsigned int **)v74 != v73 )
         {
           NextItemSafe = -2147467259;

@@ -7,14 +7,20 @@
  *     PnpDiagnosticTrace
  */
 
-NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(__int64 a1, int a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
+NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(
+        __int64 a1,
+        int a2,
+        UNICODE_STRING *a3,
+        __int64 a4,
+        __int64 a5,
+        UNICODE_STRING *a6)
 {
   unsigned __int16 v6; // ax
-  __int64 v7; // rcx
+  wchar_t *Buffer; // rcx
   __int64 v8; // rax
   unsigned __int16 v9; // ax
   __int64 v10; // rdx
-  __int64 v11; // rax
+  wchar_t *v11; // rax
   unsigned __int16 v13; // [rsp+20h] [rbp-69h] BYREF
   unsigned __int16 v14; // [rsp+24h] [rbp-65h] BYREF
   unsigned __int16 v15; // [rsp+28h] [rbp-61h] BYREF
@@ -22,7 +28,7 @@ NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(__int64 a1, int a2, __int64 a3, __
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+30h] [rbp-59h] BYREF
   __int16 *v18; // [rsp+40h] [rbp-49h]
   __int64 v19; // [rsp+48h] [rbp-41h]
-  __int64 v20; // [rsp+50h] [rbp-39h]
+  wchar_t *v20; // [rsp+50h] [rbp-39h]
   int v21; // [rsp+58h] [rbp-31h]
   int v22; // [rsp+5Ch] [rbp-2Dh]
   unsigned __int16 *v23; // [rsp+60h] [rbp-29h]
@@ -37,7 +43,7 @@ NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(__int64 a1, int a2, __int64 a3, __
   int v32; // [rsp+9Ch] [rbp+13h]
   unsigned __int16 *v33; // [rsp+A0h] [rbp+17h]
   __int64 v34; // [rsp+A8h] [rbp+1Fh]
-  __int64 v35; // [rsp+B0h] [rbp+27h]
+  wchar_t *v35; // [rsp+B0h] [rbp+27h]
   int v36; // [rsp+B8h] [rbp+2Fh]
   int v37; // [rsp+BCh] [rbp+33h]
   int v38; // [rsp+E8h] [rbp+5Fh] BYREF
@@ -47,7 +53,7 @@ NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(__int64 a1, int a2, __int64 a3, __
   UserData.Ptr = (ULONGLONG)&v38;
   if ( a3 )
   {
-    v6 = *(_WORD *)a3 >> 1;
+    v6 = a3->Length >> 1;
   }
   else
   {
@@ -58,13 +64,13 @@ NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(__int64 a1, int a2, __int64 a3, __
   v19 = 2LL;
   if ( a3 )
   {
-    v7 = *(_QWORD *)(a3 + 8);
+    Buffer = a3->Buffer;
   }
   else
   {
-    v7 = 0LL;
+    Buffer = 0LL;
   }
-  v20 = v7;
+  v20 = Buffer;
   v21 = 2 * v6;
   v14 = *(_WORD *)a4 >> 1;
   v26 = 2 * v14;
@@ -95,9 +101,9 @@ NTSTATUS __fastcall PnpDiagnosticTraceAppVeto(__int64 a1, int a2, __int64 a3, __
   }
   v30 = v10;
   v31 = 2 * v9;
-  v16 = *(_WORD *)a6 >> 1;
+  v16 = a6->Length >> 1;
   v33 = &v16;
-  v11 = *(_QWORD *)(a6 + 8);
+  v11 = a6->Buffer;
   v36 = 2 * v16;
   v32 = 0;
   v34 = 2LL;

@@ -68,7 +68,7 @@ __int64 __fastcall CFSTransfer::_CreatePlaceholderStatusNotCondition(
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v16);
         Instance = SHCreateNotConditionEx(
                      (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v17,
-                     (__int64)ppv,
+                     ppv,
                      (__int64)&GUID_0fc988d4_c935_4b97_a973_46282ea175c8,
                      &v16);
         if ( Instance >= 0 )

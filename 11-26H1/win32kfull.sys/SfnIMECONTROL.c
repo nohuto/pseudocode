@@ -55,14 +55,14 @@ __int64 __fastcall SfnIMECONTROL(
   unsigned __int64 v25; // rax
   struct tagTHREADINFO *v26; // rax
   size_t v27; // r8
-  char *v28; // rdx
+  unsigned int *v28; // rdx
   int *v29; // rbx
   _DWORD *v30; // rax
   void *v31; // r13
-  int v32; // r12d
-  int v33; // r12d
+  unsigned int v32; // r12d
+  unsigned int v33; // r12d
   _WORD *v34; // r14
-  signed __int64 v35; // r15
+  char *v35; // r15
   unsigned __int16 v36; // ax
   __int16 v37; // ax
   __int16 v38; // cx
@@ -74,7 +74,7 @@ __int64 __fastcall SfnIMECONTROL(
   __int64 v44; // rcx
   struct tagLOGFONTA *v45; // rbx
   struct tagLOGFONTA *v46; // rdx
-  void *v47; // rcx
+  unsigned int *v47; // rcx
   PVOID *v48; // rdx
   ULONG v49; // [rsp+28h] [rbp-3D0h]
   int v50; // [rsp+30h] [rbp-3C8h] BYREF
@@ -224,7 +224,7 @@ LABEL_49:
                 DWORD2(v64[1]) = a4[6];
                 WCSToMBEx(0, (WCHAR *)a4 + 14, -1, (PCHAR *)&Destination, 32, v49);
                 v27 = 60LL;
-                v28 = (char *)v64;
+                v28 = (unsigned int *)v64;
                 goto LABEL_69;
               }
               v27 = 92LL;
@@ -245,13 +245,13 @@ LABEL_49:
                   if ( v33 )
                   {
                     v34 = v30 + 1;
-                    v35 = (char *)a4 - (char *)(v30 + 1);
+                    v35 = (char *)((char *)a4 - (char *)(v30 + 1));
                     do
                     {
                       --v33;
                       *((_BYTE *)v29 + 1) = 0;
                       v36 = THREAD_CODEPAGE();
-                      WCSToMBEx(v36, (_WORD *)((char *)v34 + v35 + 4), 1, (PCHAR *)&Destination, 2, v49);
+                      WCSToMBEx(v36, (WCHAR *)&v35[(_QWORD)(v34 + 2)], 1, (PCHAR *)&Destination, 2, v49);
                       v29 = (int *)Destination;
                       v37 = *(unsigned __int8 *)(Destination + 1);
                       v38 = *(unsigned __int8 *)Destination;
@@ -279,9 +279,9 @@ LABEL_35:
               v27 = v15;
               break;
           }
-          v28 = (char *)a4;
+          v28 = a4;
 LABEL_69:
-          if ( (int)CaptureCallbackData((struct _CAPTUREBUF *)v16, v28, v27, (void **)v16 + 8) >= 0 )
+          if ( (int)CaptureCallbackData((struct _CAPTUREBUF *)v16, (char *)v28, v27, (void **)v16 + 8) >= 0 )
           {
 LABEL_25:
             Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v10);

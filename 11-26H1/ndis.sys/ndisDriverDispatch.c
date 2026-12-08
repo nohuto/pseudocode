@@ -12,15 +12,15 @@
 
 NTSTATUS __fastcall ndisDriverDispatch(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rsi
-  int v4; // edi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rsi
+  NTSTATUS v4; // edi
   unsigned __int8 MajorFunction; // al
-  int IrpHandler; // eax
+  NTSTATUS IrpHandler; // eax
 
   if ( a1 == ndisLwmDeviceObject )
   {
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-    v4 = -1073741637;
+    v4 = STATUS_NOT_SUPPORTED;
     ndisReferencePackage((struct _PKG_REF *)&ndisPkgs);
     MajorFunction = CurrentStackLocation->MajorFunction;
     if ( CurrentStackLocation->MajorFunction )
@@ -45,7 +45,7 @@ NTSTATUS __fastcall ndisDriverDispatch(struct _DEVICE_OBJECT *a1, struct _IRP *a
       IrpHandler = ndisLwmCreateIrpHandler(a2, CurrentStackLocation);
     }
     v4 = IrpHandler;
-    if ( IrpHandler == 259 )
+    if ( IrpHandler == STATUS_PENDING )
     {
 LABEL_10:
       MmUnlockPagableImageSection(ImageSectionHandle);

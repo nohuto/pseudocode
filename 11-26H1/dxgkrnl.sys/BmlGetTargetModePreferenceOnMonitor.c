@@ -75,7 +75,7 @@ LABEL_33:
     {
       ++v7;
     }
-    MonitorModePreference = BmlGetMonitorModePreference((__int64)v22, v26, a3);
+    MonitorModePreference = BmlGetMonitorModePreference(v22, v26, a3);
     v15 = v25;
     v16 = MonitorModePreference;
     if ( MonitorModePreference == 8 )

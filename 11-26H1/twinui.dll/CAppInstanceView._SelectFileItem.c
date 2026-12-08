@@ -53,11 +53,11 @@ __int64 __fastcall CAppInstanceView::_SelectFileItem(
       {
         v17 = 0LL;
         v18 = 0LL;
-        Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)&v18 + 1, (__int64)a3);
+        Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)&v18 + 1, a3);
         SelectionMode = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                           (LPVOID *)&v17,
                           (__int64)a2,
-                          0xFFFFFFFFFFFFFFFFuLL);
+                          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         if ( SelectionMode >= 0 )
         {
           SelectionMode = 0;
@@ -124,11 +124,11 @@ __int64 __fastcall CAppInstanceView::_SelectFileItem(
           v7[1] = 0LL;
           v7[2] = 0LL;
           v7[3] = 0LL;
-          Microsoft::WRL::ComPtr<IShellItem>::operator=(v7 + 3, (__int64)a3);
+          Microsoft::WRL::ComPtr<IShellItem>::operator=(v7 + 3, a3);
           SelectionMode = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                             v8,
                             (__int64)a2,
-                            0xFFFFFFFFFFFFFFFFuLL);
+                            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
           if ( SelectionMode < 0
             || (SelectionMode = CTSimpleArray<CAppInstanceView::PickerItemSelected,4294967294,CTPolicyCoTaskMem<CAppInstanceView::PickerItemSelected>,CSimpleArrayStandardCompareHelper<CAppInstanceView::PickerItemSelected>,CSimpleArrayStandardMergeHelper<CAppInstanceView::PickerItemSelected>>::_Add<CAppInstanceView::PickerItemSelected const &>(
                                   (_QWORD *)this + 24,

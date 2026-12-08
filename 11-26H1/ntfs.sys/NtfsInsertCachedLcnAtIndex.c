@@ -49,7 +49,7 @@ char __fastcall NtfsInsertCachedLcnAtIndex(__int64 a1, __int64 a2, __int64 a3, _
   unsigned int v33; // ecx
   int v34; // ebp
   int v35; // r8d
-  unsigned int v36; // edx
+  __int64 v36; // rdx
   unsigned __int16 v37; // si
   unsigned __int16 v38; // si
   __int64 v39; // rcx
@@ -62,7 +62,7 @@ char __fastcall NtfsInsertCachedLcnAtIndex(__int64 a1, __int64 a2, __int64 a3, _
   unsigned __int16 *v46; // r9
   __int64 v47; // rcx
   unsigned __int16 *v48; // r14
-  unsigned __int16 v49; // r15
+  __int64 v49; // r15
   unsigned __int16 v50; // bp
   unsigned __int16 m; // si
   __int64 v52; // r9
@@ -542,13 +542,13 @@ LABEL_35:
   }
   v34 = *v30;
   v35 = v30[1];
-  LOWORD(v36) = v35 - v34;
-  v37 = v35 - v34 + 1;
+  v36 = (unsigned __int16)(v35 - v34);
+  v37 = v36 + 1;
   if ( (unsigned __int16)v34 > v18 )
   {
     if ( v37 > 4u )
     {
-      v36 = ((unsigned int)v37 + 1) / 3;
+      LODWORD(v36) = ((unsigned int)v37 + 1) / 3;
     }
     v106 = v37 - v36;
     v107 = (unsigned __int16)(v34 - v18);
@@ -1050,7 +1050,7 @@ LABEL_185:
   }
   if ( v37 > 4u )
   {
-    v36 = ((unsigned int)v37 + 1) / 3;
+    LODWORD(v36) = ((unsigned int)v37 + 1) / 3;
   }
   v38 = v37 - v36;
   v39 = (unsigned __int16)(v35 + 1);
@@ -1093,7 +1093,7 @@ LABEL_185:
   else
   {
     v48 = *(unsigned __int16 **)(a2 + 40);
-    v49 = v214 - (v38 >> 1);
+    v49 = (unsigned __int16)(v214 - (v38 >> 1));
     v50 = v49 + 1;
     for ( m = v49 + 1; m <= v214; *(_WORD *)(*(_QWORD *)(a2 + 16) + 2 * v47) = -1 )
     {

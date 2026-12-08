@@ -37,7 +37,7 @@ __int64 __fastcall CApplicationAssociationRegistration::QueryCurrentDefault(
   int CurrentUserDefault; // ebx
   RTL_SRWLOCK *v9; // rdx
   char v10; // r13
-  int v11; // r15d
+  __int32 v11; // r15d
   int CurrentHKLMMachineDefault; // eax
   char v13; // r13
   bool v14; // di

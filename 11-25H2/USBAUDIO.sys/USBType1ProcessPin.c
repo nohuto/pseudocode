@@ -31,7 +31,7 @@ __int64 __fastcall USBType1ProcessPin(PKSPIN Pin)
   }
   if ( *(_BYTE *)v4 )
   {
-    v2 = USBType1HandleUrbError((__int64)Pin);
+    v2 = USBType1HandleUrbError(Pin);
     if ( v2 < 0 )
     {
       return (unsigned int)v2;

@@ -170,7 +170,7 @@ LABEL_12:
     v20->Flink = &v12->Tail.Overlay.ListEntry;
     *((_QWORD *)Pool2 + 7) = &v12->Tail.Overlay.ListEntry;
     _InterlockedIncrement((volatile signed __int32 *)Pool2 + 28);
-    FsRtlNotifySetCancelRoutine((__int64)v12, 0LL);
+    FsRtlNotifySetCancelRoutine(v12, 0LL);
     goto LABEL_37;
   }
   FsRtlCheckNotifyForDeleteLite((__int64 **)a2);

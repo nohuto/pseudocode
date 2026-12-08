@@ -210,7 +210,7 @@ LABEL_38:
       v11 = v28;
       if ( !(unsigned int)OffStrokePath(
                             (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, POINTL *, LINEATTRS *, MIX))v26,
-                            (int *)&v31,
+                            &v31,
                             v13,
                             this,
                             v23,

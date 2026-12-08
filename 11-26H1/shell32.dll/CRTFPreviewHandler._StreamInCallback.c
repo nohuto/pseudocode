@@ -41,7 +41,7 @@ __int64 __fastcall CRTFPreviewHandler::_StreamInCallback(__int64 a1, unsigned __
     if ( v8 )
     {
 LABEL_6:
-      SafeRelease<IUpdatableItemSet>((__int64 *)(a1 + 96));
+      SafeRelease<IUpdatableItemSet>((IUnknown *)(a1 + 96));
     }
   }
   return v6;

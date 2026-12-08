@@ -52,10 +52,10 @@ __int64 __fastcall ACPIDetectDockDevices(__int64 a1, unsigned int **a2)
   int v36; // [rsp+80h] [rbp+17h]
   int v37; // [rsp+84h] [rbp+1Bh]
   __int64 v38; // [rsp+D0h] [rbp+67h] BYREF
-  PVOID *v39; // [rsp+D8h] [rbp+6Fh]
+  unsigned int **v39; // [rsp+D8h] [rbp+6Fh]
   unsigned int *v40; // [rsp+E0h] [rbp+77h]
 
-  v39 = (PVOID *)a2;
+  v39 = a2;
   v2 = 0;
   v37 = 0;
   v40 = 0LL;
@@ -203,7 +203,7 @@ __int64 __fastcall ACPIDetectDockDevices(__int64 a1, unsigned int **a2)
       {
         v23 = 0;
       }
-      v24 = v39;
+      v24 = (PVOID *)v39;
       if ( v23 < v17 )
       {
         v25 = v17 - v23;
@@ -234,7 +234,7 @@ __int64 __fastcall ACPIDetectDockDevices(__int64 a1, unsigned int **a2)
           --v25;
         }
         while ( v25 );
-        v24 = v39;
+        v24 = (PVOID *)v39;
       }
       if ( v22 )
       {

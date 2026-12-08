@@ -36,15 +36,11 @@ __int64 __fastcall s_mmeNotifyDeviceAdded(__int64 a1, const wchar_t *a2)
     {
       goto LABEL_7;
     }
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Au,
-        (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids,
-        a2);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, a2);
       v9 = v12;
     }
     if ( !v9 )

@@ -220,7 +220,7 @@ __int64 __fastcall DXGCONTEXT::Render(
             {
               goto LABEL_12;
             }
-            v55 = (const EVENT_DESCRIPTOR *)&EventRender;
+            v55 = &EventRender;
             goto LABEL_92;
           }
           if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )

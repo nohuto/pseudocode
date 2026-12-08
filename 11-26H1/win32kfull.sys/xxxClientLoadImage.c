@@ -23,7 +23,7 @@ __int64 __fastcall xxxClientLoadImage(char **a1, __int64 a2, unsigned __int16 a3
   int v7; // r15d
   unsigned int v9; // r8d
   unsigned __int8 *v10; // rdi
-  unsigned __int16 v11; // ax
+  __int16 v11; // ax
   int v12; // ebx
   __int64 v13; // rbx
   struct tagTHREADINFO *v15; // rax

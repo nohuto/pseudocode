@@ -24,5 +24,5 @@ unsigned __int16 __fastcall KeInitializeProfileCallback(
   *((_DWORD *)a1 + 19) = 0;
   *((_DWORD *)a1 + 18) = 2097153;
   memset(a1 + 40, 0, 0x100uLL);
-  return KiCopyAffinityEx((__int64)(a1 + 36), a1[37], (unsigned __int16 *)KeActiveProcessors);
+  return KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)(a1 + 36), a1[37], (unsigned __int16 *)KeActiveProcessors);
 }

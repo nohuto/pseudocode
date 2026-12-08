@@ -20,7 +20,10 @@ __int64 __fastcall PnpDeviceCompletionRequestDestroy(__int64 a1)
     result = (__int64)IoAllocateWorkItem(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 16) + 32LL));
     if ( result )
     {
-      v3 = (_QWORD *)IopQueueWorkItemProlog(result, (__int64)&PnpDeviceCompletionRequestDestroyWorkItem, a1);
+      v3 = (_QWORD *)IopQueueWorkItemProlog(
+                       (PIO_WORKITEM)result,
+                       (__int64)PnpDeviceCompletionRequestDestroyWorkItem,
+                       a1);
       return ExQueueWorkItemFromIo(v3, 1);
     }
   }

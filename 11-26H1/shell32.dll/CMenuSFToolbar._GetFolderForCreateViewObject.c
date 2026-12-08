@@ -130,7 +130,7 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
             }
             else
             {
-              SafeRelease<IUpdatableItemSet>((__int64 *)v17 + 2);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)v17 + 2);
               ILFree(*((LPITEMIDLIST *)v17 + 5));
             }
           }
@@ -158,7 +158,7 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
           for ( m = 0; m < v15; ++m )
           {
             v23 = 14LL * m;
-            SafeRelease<IUpdatableItemSet>((__int64 *)&lpMem[v23 + 4]);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)&lpMem[v23 + 4]);
             ILFree(*(LPITEMIDLIST *)&lpMem[v23 + 10]);
           }
           CZeroInitNew::operator delete(lpMem);

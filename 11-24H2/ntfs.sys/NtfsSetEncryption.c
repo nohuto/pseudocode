@@ -347,7 +347,7 @@ LABEL_59:
     v157 = Address;
     LODWORD(Length) = CurrentStackLocation->Parameters.Create.Options;
     v145 = Length;
-    v16 = (bool *)NtfsMapUserBuffer((__int64)a2, 16);
+    v16 = (bool *)NtfsMapUserBuffer(a2, 16);
     v156 = v16;
     v17 = CurrentStackLocation->Parameters.Read.Length;
     if ( (unsigned int)Length < 8 || (v18 = 0LL, v16) && !(_DWORD)v17 )
@@ -843,7 +843,7 @@ LABEL_228:
           v53 = 0;
           if ( v108 )
           {
-            NtfsUpdateScbFromFileObject((__int64)CurrentStackLocation->FileObject, v6, 1);
+            NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, v6, 1);
             NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v9, 0LL);
             v54 = v147;
             v55 = v137;
@@ -1554,7 +1554,7 @@ LABEL_533:
               }
               if ( ((v19 - 1) & 0xFFFFFFFD) != 0 && v108 )
               {
-                NtfsUpdateScbFromFileObject((__int64)CurrentStackLocation->FileObject, v6, 1);
+                NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, v6, 1);
                 NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v9, 0LL);
                 v87 = v147;
                 v88 = v151;
@@ -1712,7 +1712,7 @@ LABEL_279:
                             (_LIST_ENTRY *)a1,
                             v66,
                             v65,
-                            (__int64)v64,
+                            v64,
                             0LL,
                             0,
                             0LL,

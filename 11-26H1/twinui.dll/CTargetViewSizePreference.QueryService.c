@@ -15,7 +15,7 @@ __int64 __fastcall CTargetViewSizePreference::QueryService(
         void **a4)
 {
   __int64 v5; // rax
-  char *v8; // rcx
+  RTL_SRWLOCK *v8; // rcx
   unsigned __int32 Service; // ebx
   IUnknown **v10; // rax
   __int64 v12[3]; // [rsp+20h] [rbp-18h] BYREF
@@ -25,16 +25,16 @@ __int64 __fastcall CTargetViewSizePreference::QueryService(
   {
     v5 = *(_QWORD *)a2->Data4 - *(_QWORD *)SID_LaunchTargetViewSizePreference.SubAuthority;
   }
-  v8 = (char *)this - 40;
+  v8 = (RTL_SRWLOCK *)((char *)this - 40);
   if ( v5 )
   {
-    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)v8, v12);
+    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(v8, v12);
     Service = IUnknown_QueryService(*v10, a2, a3, a4);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v12);
   }
   else
   {
-    return (**(unsigned int (__fastcall ***)(char *, const struct _GUID *, void **))v8)(v8, a3, a4);
+    return (*(unsigned int (__fastcall **)(RTL_SRWLOCK *, const struct _GUID *, void **))v8->Ptr)(v8, a3, a4);
   }
   return Service;
 }

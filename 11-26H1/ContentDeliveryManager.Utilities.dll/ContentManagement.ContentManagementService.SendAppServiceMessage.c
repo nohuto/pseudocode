@@ -50,31 +50,30 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
   struct Windows::Foundation::Collections::IPropertySet *v17; // r8
   int v18; // eax
   int v20[2]; // [rsp+20h] [rbp-E0h] BYREF
-  ContentManagement *v21; // [rsp+28h] [rbp-D8h] BYREF
-  struct Windows::ApplicationModel::AppService::IAppServiceConnection *v22[2]; // [rsp+30h] [rbp-D0h] BYREF
-  int v23; // [rsp+40h] [rbp-C0h]
-  __int64 v24; // [rsp+48h] [rbp-B8h] BYREF
-  std::_Ref_count_base *v25; // [rsp+50h] [rbp-B0h]
-  __int64 v26; // [rsp+58h] [rbp-A8h]
-  __int64 v27; // [rsp+60h] [rbp-A0h] BYREF
-  _QWORD v28[4]; // [rsp+68h] [rbp-98h] BYREF
-  int v29[2]; // [rsp+88h] [rbp-78h] BYREF
-  unsigned __int64 v30; // [rsp+A0h] [rbp-60h]
-  volatile signed __int32 *v31[42]; // [rsp+B0h] [rbp-50h] BYREF
+  HSTRING_HEADER v21; // [rsp+28h] [rbp-D8h] BYREF
+  int v22; // [rsp+40h] [rbp-C0h]
+  __int64 v23; // [rsp+48h] [rbp-B8h] BYREF
+  std::_Ref_count_base *v24; // [rsp+50h] [rbp-B0h]
+  __int64 v25; // [rsp+58h] [rbp-A8h]
+  __int64 v26; // [rsp+60h] [rbp-A0h] BYREF
+  _QWORD v27[4]; // [rsp+68h] [rbp-98h] BYREF
+  int v28[2]; // [rsp+88h] [rbp-78h] BYREF
+  unsigned __int64 v29; // [rsp+A0h] [rbp-60h]
+  volatile signed __int32 *v30[42]; // [rsp+B0h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+238h] [rbp+138h]
 
-  v26 = a3;
-  std::make_shared<ContentDeliveryManager::Background::CorrelationVectorWrapper>(&v24);
+  v25 = a3;
+  std::make_shared<ContentDeliveryManager::Background::CorrelationVectorWrapper>(&v23);
   wil::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v31,
+    (struct wil::details::IFailureCallback *)v30,
     (__int64)"SendAppServiceMessageActivity");
-  v31[0] = (volatile signed __int32 *)&CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::`vftable';
-  CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::StartActivity((__int64)v31, a2);
-  *(_OWORD *)v22 = 0LL;
-  v23 = CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::Initialize((__int64 *)v22);
+  v30[0] = (volatile signed __int32 *)&CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::`vftable';
+  CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::StartActivity((__int64)v30, a2);
+  *(_OWORD *)&v21.Reserved.Reserved2[8] = 0LL;
+  v22 = CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::Initialize((__int64 *)&v21.Reserved.Reserved2[8]);
   *(_QWORD *)v20 = L"ProcessTrigger";
   v6 = CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::SetValue<_lambda_086e13a8bd4c581c1d26f0fece32f4a3_>(
-         (__int64)v22,
+         (__int64)&v21.Reserved.Reserved2[8],
          L"Request",
          (const WCHAR **)v20);
   v8 = v6;
@@ -82,15 +81,15 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
   {
     v20[0] = a2;
     v9 = CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::SetValue<_lambda_d196ef856a86cd2b33267bc028f4d295_>(
-           (__int64)v22,
+           (__int64)&v21.Reserved.Reserved2[8],
            v7,
            (unsigned int *)v20);
     v8 = v9;
     if ( v9 >= 0 )
     {
-      v10 = (char *)std::string::string(v28, (_BYTE *)(v24 + 8));
+      v10 = (char *)std::string::string(v27, (_BYTE *)(v23 + 8));
       *(_QWORD *)v20 = v10;
-      v11 = (char **)std::string::end(v10, &v27);
+      v11 = (char **)std::string::end(v10, &v26);
       if ( *((_QWORD *)v10 + 3) < 0x10uLL )
       {
         v12 = v10;
@@ -99,26 +98,26 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
       {
         v12 = *(char **)v10;
       }
-      std::wstring::wstring(v29, v12, *v11);
+      std::wstring::wstring(v28, v12, *v11);
       std::string::_Tidy((const void **)v10, 1, 0LL);
-      v13 = v29;
-      if ( v30 >= 8 )
+      v13 = v28;
+      if ( v29 >= 8 )
       {
-        v13 = *(int **)v29;
+        v13 = *(int **)v28;
       }
       *(_QWORD *)v20 = v13;
       v8 = CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::SetValue<_lambda_086e13a8bd4c581c1d26f0fece32f4a3_>(
-             (__int64)v22,
+             (__int64)&v21.Reserved.Reserved2[8],
              L"CorrelationVector",
              (const WCHAR **)v20);
-      std::wstring::_Tidy((const void **)v29, 1, 0LL);
+      std::wstring::_Tidy((const void **)v28, 1, 0LL);
       if ( v8 >= 0 )
       {
         v14 = *(_QWORD *)(a3 + 112);
         if ( v14
-          && (v15 = (*(__int64 (__fastcall **)(__int64, struct Windows::ApplicationModel::AppService::IAppServiceConnection **))(*(_QWORD *)v14 + 32LL))(
+          && (v15 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v14 + 32LL))(
                       v14,
-                      v22),
+                      &v21.Reserved.Reserved2[8]),
               v8 = v15,
               v15 < 0) )
         {
@@ -127,32 +126,37 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
             632LL,
             (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
             (const char *)(unsigned int)v15);
-          CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-          CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-          if ( v25 )
+          CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+          CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+          if ( v24 )
           {
-            std::_Ref_count_base::_Decref(v25);
+            std::_Ref_count_base::_Decref(v24);
           }
         }
         else
         {
-          v21 = 0LL;
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
-          v16 = ContentManagement::ContentManagementService::EnsureOpenConnection(this, &v21);
+          v21.Reserved.Reserved1 = 0LL;
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+          v16 = ContentManagement::ContentManagementService::EnsureOpenConnection(
+                  this,
+                  (struct Windows::ApplicationModel::AppService::IAppServiceConnection **)&v21);
           v8 = v16;
           if ( v16 >= 0 )
           {
-            v18 = ContentManagement::SendMessageToAppServiceConnection(v21, v22[0], v17);
+            v18 = ContentManagement::SendMessageToAppServiceConnection(
+                    (ContentManagement *)v21.Reserved.Reserved1,
+                    *(struct Windows::ApplicationModel::AppService::IAppServiceConnection **)&v21.Reserved.Reserved2[8],
+                    v17);
             v8 = v18;
             if ( v18 >= 0 )
             {
-              wil::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v31);
-              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
-              CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-              CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-              if ( v25 )
+              wil::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v30);
+              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+              CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+              CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+              if ( v24 )
               {
-                std::_Ref_count_base::_Decref(v25);
+                std::_Ref_count_base::_Decref(v24);
               }
               v8 = 0;
             }
@@ -163,12 +167,12 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
                 638LL,
                 (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
                 (const char *)(unsigned int)v18);
-              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
-              CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-              CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-              if ( v25 )
+              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+              CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+              CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+              if ( v24 )
               {
-                std::_Ref_count_base::_Decref(v25);
+                std::_Ref_count_base::_Decref(v24);
               }
             }
           }
@@ -179,12 +183,12 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
               637LL,
               (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
               (const char *)(unsigned int)v16);
-            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
-            CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-            CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-            if ( v25 )
+            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+            CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+            CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+            if ( v24 )
             {
-              std::_Ref_count_base::_Decref(v25);
+              std::_Ref_count_base::_Decref(v24);
             }
           }
         }
@@ -196,11 +200,11 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
           627LL,
           (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
           (const char *)(unsigned int)v8);
-        CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-        CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-        if ( v25 )
+        CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+        CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+        if ( v24 )
         {
-          std::_Ref_count_base::_Decref(v25);
+          std::_Ref_count_base::_Decref(v24);
         }
       }
     }
@@ -211,11 +215,11 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
         626LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
         (const char *)(unsigned int)v9);
-      CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-      CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-      if ( v25 )
+      CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+      CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+      if ( v24 )
       {
-        std::_Ref_count_base::_Decref(v25);
+        std::_Ref_count_base::_Decref(v24);
       }
     }
   }
@@ -226,11 +230,11 @@ __int64 __fastcall ContentManagement::ContentManagementService::SendAppServiceMe
       625LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
       (const char *)(unsigned int)v6);
-    CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)v22);
-    CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v31);
-    if ( v25 )
+    CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>((__int64 *)&v21.Reserved.Reserved2[8]);
+    CreativeFramework::Logging::ShellPlacementTelemetry::SendAppServiceMessageActivity::~SendAppServiceMessageActivity(v30);
+    if ( v24 )
     {
-      std::_Ref_count_base::_Decref(v25);
+      std::_Ref_count_base::_Decref(v24);
     }
   }
   wistd::function<long (CreativeFramework::Triggers::ValueSetHelper &)>::~function<long (CreativeFramework::Triggers::ValueSetHelper &)>(a3);

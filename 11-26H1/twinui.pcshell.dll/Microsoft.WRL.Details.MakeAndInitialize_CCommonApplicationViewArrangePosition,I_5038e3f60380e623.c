@@ -44,7 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
     *(_DWORD *)(v10 + 32) = v14;
     v11 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CCommonApplicationViewArrangePositionImpl,Microsoft::WRL::FtmBase>>(
             v10,
-            (__int64)&GUID_f9b8d4b3_64da_447c_b1ba_68861510eed6,
+            &GUID_f9b8d4b3_64da_447c_b1ba_68861510eed6,
             a1);
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CCommonApplicationViewArrangePositionImpl,Microsoft::WRL::FtmBase>::Release((volatile signed __int32 *)v10);
   }

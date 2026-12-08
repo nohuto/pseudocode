@@ -39,7 +39,7 @@ __int64 __fastcall NtfsFsQuotaQueryInfo(
   __int64 v27; // [rsp+90h] [rbp-48h]
   __int64 v28; // [rsp+98h] [rbp-40h]
   unsigned int *v29; // [rsp+A0h] [rbp-38h]
-  char *v32; // [rsp+100h] [rbp+28h]
+  unsigned int **v32; // [rsp+100h] [rbp+28h]
 
   *(_OWORD *)v25 = 0LL;
   v26 = 0LL;
@@ -63,7 +63,7 @@ __int64 __fastcall NtfsFsQuotaQueryInfo(
     return 0LL;
   }
   PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x78uLL, 'QFtN');
-  v32 = PoolWithTag;
+  v32 = (unsigned int **)PoolWithTag;
   LODWORD(a6) = a3 + 1;
   if ( (unsigned int)(a3 + 1) < 0x100 )
   {
@@ -112,18 +112,18 @@ LABEL_19:
             v20 = Records;
             if ( Records < 0 || (LODWORD(a6) = *(_DWORD *)v25[1], a4) )
             {
-              PoolWithTag = v32;
+              PoolWithTag = (char *)v32;
               break;
             }
             *a5 = v11;
             v11 = (unsigned int *)((char *)v11 + *v11);
             v29 = v11;
           }
-          PoolWithTag = v32;
+          PoolWithTag = (char *)v32;
         }
         else
         {
-          PoolWithTag = v32;
+          PoolWithTag = (char *)v32;
         }
       }
     }

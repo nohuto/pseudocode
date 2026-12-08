@@ -35,7 +35,7 @@ __int64 __fastcall SetPointerPositionForDisplaySource(
         int a5)
 {
   __int64 v5; // rax
-  const struct _DXGKARG_SETPOINTERPOSITION *v6; // rbx
+  struct _DXGKARG_SETPOINTERPOSITION *v6; // rbx
   __int64 v9; // rdi
   int v10; // eax
   __int64 v11; // r14
@@ -113,7 +113,7 @@ __int64 __fastcall SetPointerPositionForDisplaySource(
   v76 = a2;
   v80 = 0LL;
   v5 = *((_QWORD *)a1 + 1);
-  v6 = a3;
+  v6 = (struct _DXGKARG_SETPOINTERPOSITION *)a3;
   v75 = (__int64)a3;
   v9 = *(_QWORD *)(v5 + 16);
   v79 = 0LL;
@@ -316,7 +316,7 @@ LABEL_83:
       WdLogSingleEntry1(1LL, 1972LL);
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"NT_SUCCESS(Status)", 1972LL, 0LL, 0LL, 0LL, 0LL);
     }
-    v6 = (const struct _DXGKARG_SETPOINTERPOSITION *)v75;
+    v6 = (struct _DXGKARG_SETPOINTERPOSITION *)v75;
     goto LABEL_86;
   }
   CurrentOrientation = ADAPTER_DISPLAY::GetCurrentOrientation(*((_QWORD *)a1 + 1), *((_DWORD *)a1 + 4), v19);

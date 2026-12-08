@@ -22,7 +22,7 @@ void __fastcall s_BackgroundInvokeThreadPoolCallback(PTP_CALLBACK_INSTANCE Insta
   {
     SafeReleaseMarshalInterface((struct IStream **)Context);
     SafeReleaseMarshalInterface((struct IStream **)Context + 1);
-    SafeRelease<IViewSettings>((__int64 *)Context + 8);
+    SafeRelease<IViewSettings>((IUnknown *)Context + 8);
     CoTaskMemFree(*((LPVOID *)Context + 2));
     CoTaskMemFree(*((LPVOID *)Context + 5));
     CoTaskMemFree(Context);

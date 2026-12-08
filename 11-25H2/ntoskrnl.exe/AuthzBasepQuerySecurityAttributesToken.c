@@ -92,7 +92,7 @@ __int64 __fastcall AuthzBasepQuerySecurityAttributesToken(
               v24 = (const void **)(k + 8);
               if ( KeGetCurrentIrql() >= 2u )
               {
-                v25 = AuthzBasepEqualUnicodeStringCaseSensitive(v24, (__int64)v15);
+                v25 = AuthzBasepEqualUnicodeStringCaseSensitive(v24, v15);
               }
               else
               {

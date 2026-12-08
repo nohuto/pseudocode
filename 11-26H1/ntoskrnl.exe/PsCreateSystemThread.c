@@ -34,7 +34,7 @@ NTSTATUS __stdcall PsCreateSystemThread(
   return PsCreateSystemThreadEx(
            (__int64)ThreadHandle,
            DesiredAccess,
-           (__int64)ObjectAttributes,
+           ObjectAttributes,
            (ULONG_PTR)ProcessHandle,
            ClientId,
            (__int64)StartRoutine,

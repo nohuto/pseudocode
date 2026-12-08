@@ -19,7 +19,7 @@
  *     sub_1409462B0
  */
 
-__int64 __fastcall AlpcpReceiveDirectMessagePort(__int64 *a1, int a2, int a3, ULONG_PTR *a4, int a5)
+__int64 __fastcall AlpcpReceiveDirectMessagePort(__int64 *a1, int a2, int a3, struct _KLOCK_ENTRIES *a4, int a5)
 {
   __int64 result; // rax
   __int64 v7; // rbp
@@ -187,7 +187,7 @@ LABEL_30:
     {
       AlpcpLogReceiveMessage(v9);
     }
-    *a4 = v9;
+    a4->Thread = (_KTHREAD *)v9;
     return 0LL;
   }
   return result;

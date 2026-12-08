@@ -36,7 +36,7 @@ unsigned __int64 __fastcall MiComputeAgingAmount(__int64 a1, unsigned __int64 a2
   {
     v11 = (_DWORD *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *v11 = 0;
   }

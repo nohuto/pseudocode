@@ -41,7 +41,7 @@ _UNKNOWN **__fastcall MiUpdatePageFileList(__int64 a1, char a2)
   }
   if ( (a2 & 1) == 0 )
   {
-    RtlAvlRemoveNode((unsigned __int64 *)&qword_140E37500, (__int64)v6);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E37500, (__int64)v6);
     return (_UNKNOWN **)MiReleaseSpinLockExclusive(&dword_140E37508, v7);
   }
   v8 = *(_QWORD *)(a1 + 24);

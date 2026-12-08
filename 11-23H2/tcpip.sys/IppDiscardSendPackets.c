@@ -28,7 +28,7 @@ void __fastcall IppDiscardSendPackets(__int64 a1, __int64 a2, int a3, char a4, c
   int SegmentationOffloadPacketCount; // eax
   int PacketCount; // eax
   __int64 v19; // r9
-  __int64 v20; // r10
+  NET_BUFFER_LIST *v20; // r10
 
   LODWORD(v8) = HIDWORD(KeGetPcr()[1].LockArray);
   v10 = *(_QWORD *)(a1 + 20232);

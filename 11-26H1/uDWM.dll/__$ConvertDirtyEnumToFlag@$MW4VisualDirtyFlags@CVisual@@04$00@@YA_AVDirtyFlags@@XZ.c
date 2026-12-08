@@ -10,8 +10,9 @@
  *     <none>
  */
 
-_DWORD *__fastcall ___ConvertDirtyEnumToFlag__MW4VisualDirtyFlags_CVisual__04_00__YA_AVDirtyFlags__XZ(_DWORD *a1)
+_DWORD *__fastcall ___ConvertDirtyEnumToFlag__MW4VisualDirtyFlags_CVisual__04_00__YA_AVDirtyFlags__XZ(
+        struct tagPOINT *a1)
 {
-  *a1 = 32;
+  a1->x = 32;
   return a1;
 }

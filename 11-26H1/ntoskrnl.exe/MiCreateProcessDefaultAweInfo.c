@@ -34,14 +34,14 @@ __int64 __fastcall MiCreateProcessDefaultAweInfo(_QWORD *a1)
       return result;
     }
     v7 = 0;
-    MiLockAweVadsExclusive((__int64)CurrentThread);
+    MiLockAweVadsExclusive(CurrentThread);
     v5 = P;
     if ( !Process[2].ActiveProcessors[4].StaticBitmap[29] )
     {
       ActiveProcessors[4].StaticBitmap[29] = (unsigned __int64)P;
       v7 = 1;
     }
-    MiUnlockAweVadsExclusive((__int64)CurrentThread);
+    MiUnlockAweVadsExclusive(CurrentThread);
     if ( !v7 )
     {
       MiDeleteAweInfo(v5, (ULONG_PTR)KeGetCurrentThread()->ApcState.Process);

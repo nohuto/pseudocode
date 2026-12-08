@@ -44,7 +44,7 @@ __int64 __fastcall AdjustCcdDatabasePermissions(void *a1, const WCHAR *a2, unsig
   PVOID v32; // rbx
   NTSTATUS v33; // eax
   NTSTATUS v34; // eax
-  unsigned int *v35; // rbx
+  WCHAR *v35; // rbx
   unsigned int v36; // r14d
   PVOID v37; // rax
   NTSTATUS v38; // eax
@@ -267,7 +267,7 @@ LABEL_40:
       _reset___unique_storage_U__resource_policy_PEAU_KEY_BASIC_INFORMATION____A6AXPEAU1___E_1_FreePoolWithTag___pool_helpers_PEAU_KEY_BASIC_INFORMATION___0ELGHHIEE__details_wil__SAX0_ZU__integral_constant__K_0A__wistd__PEAU1_PEAU1__0A___T_details_wil___details_wil__QEAAXPEAU_KEY_BASIC_INFORMATION___Z(
         &Ace,
         v37);
-      v35 = (unsigned int *)Ace;
+      v35 = (WCHAR *)Ace;
       if ( !Ace )
       {
         LODWORD(v9) = -1073741670;
@@ -286,13 +286,13 @@ LABEL_40:
     _reset___unique_storage_U__resource_policy_PEAU_KEY_BASIC_INFORMATION____A6AXPEAU1___E_1_FreePoolWithTag___pool_helpers_PEAU_KEY_BASIC_INFORMATION___0ELGHHIEE__details_wil__SAX0_ZU__integral_constant__K_0A__wistd__PEAU1_PEAU1__0A___T_details_wil___details_wil__QEAAXPEAU_KEY_BASIC_INFORMATION___Z(
       &Ace,
       0LL);
-    v35 = (unsigned int *)Ace;
+    v35 = (WCHAR *)Ace;
   }
   while ( (_DWORD)v39 == -2147483643 || (_DWORD)v39 == -1073741789 );
   if ( (int)v39 >= 0 )
   {
-    *((_WORD *)v35 + ((unsigned __int64)v35[3] >> 1) + 8) = 0;
-    AdjustCcdDatabasePermissions(Handle, v35 + 4, a3 + 1, a4);
+    v35[((unsigned __int64)*((unsigned int *)v35 + 3) >> 1) + 8] = 0;
+    AdjustCcdDatabasePermissions(Handle, v35 + 8, a3 + 1, a4);
 LABEL_50:
     ++v7;
     goto LABEL_40;

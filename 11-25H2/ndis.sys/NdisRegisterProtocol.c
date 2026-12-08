@@ -44,7 +44,7 @@ void __fastcall NdisRegisterProtocol(
   _UNICODE_STRING v17; // xmm0
   const UNICODE_STRING *p_Name; // rsi
   __int64 *ProtocolDriver; // rax
-  USHORT v20; // r15
+  __int64 v20; // r15
   _NDIS_PROTOCOL_BLOCK *Pool2; // rax
   _UNICODE_STRING *v22; // r12
   unsigned int Reserved; // eax
@@ -53,13 +53,13 @@ void __fastcall NdisRegisterProtocol(
   unsigned __int8 MajorNdisVersion; // cl
   int v27; // eax
   int MessageGuid; // [rsp+20h] [rbp-50h]
-  __int64 v29; // [rsp+50h] [rbp-20h] BYREF
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> v29; // [rsp+50h] [rbp-20h] BYREF
   _UNICODE_STRING v30; // [rsp+58h] [rbp-18h] BYREF
   __int64 v31; // [rsp+68h] [rbp-8h]
-  struct NDIS_BIND_PROTOCOL_DRIVER *v33; // [rsp+C0h] [rbp+50h] BYREF
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> v33; // [rsp+C0h] [rbp+50h] BYREF
 
   v4 = 0LL;
-  v29 = 0LL;
+  v29._p = 0LL;
   v5 = 0LL;
   v31 = 0LL;
   v30 = 0LL;
@@ -109,21 +109,21 @@ LABEL_5:
   p_Name = &a3->Ndis40Chars.Name;
   if ( ndisValidateLegacyProtocols(a3, v15, v16) )
   {
-    ProtocolDriver = (__int64 *)ndisBindGetProtocolDriver(&v33, p_Name, 1, 1);
+    ProtocolDriver = (__int64 *)ndisBindGetProtocolDriver((struct NDIS_BIND_PROTOCOL_DRIVER **)&v33, p_Name, 1, 1);
     KRef<NDIS_BIND_PROTOCOL_DRIVER>::operator=(&v29, ProtocolDriver);
-    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)&v33);
-    if ( v29 )
+    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(&v33);
+    if ( v29._p )
     {
-      v20 = p_Name->Length + 898;
-      Pool2 = (_NDIS_PROTOCOL_BLOCK *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v20, 'bpDN');
+      v20 = (unsigned __int16)(p_Name->Length + 898);
+      Pool2 = (_NDIS_PROTOCOL_BLOCK *)ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned __int16)v20, 'bpDN');
       v5 = Pool2;
       if ( Pool2 )
       {
         _NDIS_PROTOCOL_BLOCK::_NDIS_PROTOCOL_BLOCK(Pool2);
         v22 = &a3->Ndis40Chars.Name;
-        if ( &v5->Bind != (KRef<NDIS_BIND_PROTOCOL_DRIVER> *)&v29 )
+        if ( &v5->Bind != &v29 )
         {
-          KRef<NDIS_BIND_PROTOCOL_DRIVER>::reset((__int64 *)&v5->Bind, v29);
+          KRef<NDIS_BIND_PROTOCOL_DRIVER>::reset(&v5->Bind, (__int64)v29._p);
           v22 = &a3->Ndis40Chars.Name;
         }
         KeInitializeMutex(&v5->Mutex, 0xFFFFu);

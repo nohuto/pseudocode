@@ -58,7 +58,7 @@ LABEL_13:
         }
         goto LABEL_15;
       }
-      v10 = SHFormatResMessageArgAlloc(&_ImageBase, 0x28DAu, (WCHAR *)&pv, v16);
+      v10 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x28DAu, (WCHAR *)&pv, v16);
     }
     else
     {
@@ -76,7 +76,7 @@ LABEL_13:
           v12 = 10461;
         }
       }
-      v10 = SHFormatResMessageArgAlloc(&_ImageBase, v12, (WCHAR *)&pv);
+      v10 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v12, (WCHAR *)&pv);
     }
     AppDisplayNameFromAppId = v10;
     goto LABEL_13;

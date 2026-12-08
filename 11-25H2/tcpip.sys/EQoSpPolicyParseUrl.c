@@ -85,7 +85,7 @@ LABEL_83:
   v35 = a2;
   v33[1] = a3;
   v33[0] = a3 - 2;
-  v11 = RtlCanonicalizeUrl((__int64)v33, v6, v7, (__int64)&DestinationString);
+  v11 = RtlCanonicalizeUrl((__int64)v33, v6, v7, &DestinationString);
   if ( v11 >= 0 )
   {
     *(_DWORD *)&v37[0].Length = 120;

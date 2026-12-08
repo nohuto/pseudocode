@@ -9,21 +9,21 @@
  *     RaidIsUnitControlSupported
  */
 
-__int64 __fastcall RaidUnitSendPowerToMiniport(__int64 a1, __int64 a2)
+__int64 __fastcall RaidUnitSendPowerToMiniport(__int64 a1, PIRP a2)
 {
   unsigned int v4; // ebx
-  __int64 v5; // rcx
-  int v6; // eax
+  _IO_STACK_LOCATION *v5; // rcx
+  unsigned int LowPart; // eax
   __int64 v7; // rcx
   __int64 (__fastcall *v8)(__int64, __int64, __int64 *); // rax
   int v10; // edi
   _DWORD *v11; // rax
   int v12; // eax
-  __int64 v13; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   int v14; // edi
   __int64 v15; // [rsp+20h] [rbp-18h] BYREF
-  int v16; // [rsp+28h] [rbp-10h]
-  int v17; // [rsp+2Ch] [rbp-Ch]
+  unsigned int EaLength; // [rsp+28h] [rbp-10h]
+  unsigned int v17; // [rsp+2Ch] [rbp-Ch]
 
   v4 = -1073741637;
   if ( !KsrPowerDownOptimizationEnabled )
@@ -55,20 +55,22 @@ LABEL_11:
       }
     }
   }
-  v13 = *(_QWORD *)(a2 + 184);
-  if ( *(_DWORD *)(v13 + 32) == 5 && *(_DWORD *)(v13 + 24) == 4 && RaidIsUnitControlSupported(a1, 15) )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.Create.EaLength == 5
+    && CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 4
+    && RaidIsUnitControlSupported(a1, 15) )
   {
     return (unsigned int)RaCallMiniportUnitControl(*(_QWORD *)(a1 + 24) + 376LL, 15LL, 0LL);
   }
 LABEL_2:
   if ( RaidIsUnitControlSupported(a1, 3) )
   {
-    v5 = *(_QWORD *)(a2 + 184);
+    v5 = a2->Tail.Overlay.CurrentStackLocation;
     v15 = a1 + 96;
-    v16 = *(_DWORD *)(v5 + 32);
-    v6 = *(_DWORD *)(v5 + 24);
+    EaLength = v5->Parameters.Create.EaLength;
+    LowPart = v5->Parameters.Read.ByteOffset.LowPart;
     v7 = *(_QWORD *)(a1 + 24);
-    v17 = v6;
+    v17 = LowPart;
     v8 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)(v7 + 608) + 200LL);
     if ( v8 )
     {

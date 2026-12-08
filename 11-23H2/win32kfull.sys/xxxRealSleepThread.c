@@ -24,7 +24,7 @@ __int64 __fastcall xxxRealSleepThread(unsigned int a1, __int64 a2, int a3, int a
   int v5; // r11d
   unsigned int v6; // ebx
   int v7; // esi
-  int v8; // r12d
+  unsigned int v8; // r12d
   enum SLEEP_STATUS *v9; // r8
   unsigned int v10; // r13d
   __int64 v11; // r14
@@ -56,7 +56,7 @@ __int64 __fastcall xxxRealSleepThread(unsigned int a1, __int64 a2, int a3, int a
   int v38; // edx
   enum SLEEP_STATUS *v39; // [rsp+40h] [rbp-D8h]
   int v40; // [rsp+48h] [rbp-D0h]
-  int v41; // [rsp+4Ch] [rbp-CCh]
+  unsigned int v41; // [rsp+4Ch] [rbp-CCh]
   LARGE_INTEGER *Timeout; // [rsp+50h] [rbp-C8h]
   _DWORD v43[6]; // [rsp+58h] [rbp-C0h] BYREF
   ULONG NumEntriesRemoved; // [rsp+70h] [rbp-A8h] BYREF
@@ -283,7 +283,7 @@ LABEL_32:
             v27 = LODWORD(IoCompletionInformation.ApcContext) + 4;
             xxxHandleCoreMessagingQueueCompletion(
               gptiCurrent,
-              (ULONG64 *)&IoCompletionInformation,
+              &IoCompletionInformation,
               LODWORD(IoCompletionInformation.ApcContext) + 1);
           }
           if ( v27 == 3 )

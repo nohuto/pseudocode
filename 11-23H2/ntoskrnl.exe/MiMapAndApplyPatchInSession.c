@@ -20,14 +20,14 @@ __int64 __fastcall MiMapAndApplyPatchInSession(__int64 a1, __int64 a2, __int64 a
 {
   __int64 *v3; // r12
   _QWORD *v7; // rdi
-  int SystemImage; // ebx
+  int v8; // ebx
   int IsImageIATProtected; // eax
   int v10; // ebp
   unsigned int *HotPatchInformation; // rax
   char *HotPatchBase; // rax
   __int64 v13; // r9
   ULONG_PTR BugCheckParameter2; // [rsp+78h] [rbp+10h] BYREF
-  __int64 v16; // [rsp+88h] [rbp+20h] BYREF
+  PVOID v16; // [rsp+88h] [rbp+20h] BYREF
 
   v3 = *(__int64 **)(a2 + 88);
   v16 = 0LL;
@@ -36,15 +36,15 @@ __int64 __fastcall MiMapAndApplyPatchInSession(__int64 a1, __int64 a2, __int64 a
   if ( v7 )
   {
     IsImageIATProtected = KeIsImageIATProtected(**(_QWORD **)a3);
-    SystemImage = MmLoadSystemImageEx(
-                    (int)a1 + 72,
-                    0,
-                    0,
-                    0,
-                    IsImageIATProtected != 0 ? 1879048193 : 1610612737,
-                    (__int64)&BugCheckParameter2,
-                    (__int64)&v16);
-    if ( SystemImage < 0 )
+    v8 = MmLoadSystemImageEx(
+           (UNICODE_STRING *)(a1 + 72),
+           0LL,
+           0LL,
+           0LL,
+           IsImageIATProtected != 0 ? 1879048193 : 1610612737,
+           &BugCheckParameter2,
+           &v16);
+    if ( v8 < 0 )
     {
       goto LABEL_11;
     }
@@ -53,14 +53,14 @@ __int64 __fastcall MiMapAndApplyPatchInSession(__int64 a1, __int64 a2, __int64 a
     *(_QWORD *)(a3 + 24) = HotPatchInformation;
     HotPatchBase = RtlFindHotPatchBase(HotPatchInformation);
     *(_QWORD *)(a3 + 32) = v13 + *((unsigned int *)HotPatchBase + 6);
-    SystemImage = MiApplyHotPatchToDriverDataPages(a3);
-    if ( SystemImage >= 0 )
+    v8 = MiApplyHotPatchToDriverDataPages(a3);
+    if ( v8 >= 0 )
     {
-      if ( !*(_QWORD *)(a3 + 48) || (SystemImage = MiInvokePatchCallback(a1, a3 + 48), SystemImage >= 0) )
+      if ( !*(_QWORD *)(a3 + 48) || (v8 = MiInvokePatchCallback(a1, a3 + 48), v8 >= 0) )
       {
         v10 = 0;
         *(_QWORD *)(a2 + 88) = v7;
-        SystemImage = 0;
+        v8 = 0;
         v7 = v3;
       }
     }
@@ -79,5 +79,5 @@ LABEL_11:
   {
     return (unsigned int)-1073741670;
   }
-  return (unsigned int)SystemImage;
+  return (unsigned int)v8;
 }

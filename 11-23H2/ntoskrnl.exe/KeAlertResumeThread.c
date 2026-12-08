@@ -32,7 +32,7 @@ __int64 __fastcall KeAlertResumeThread(__int64 a1)
     }
     SchedulerAssist[5] |= v4;
   }
-  KeAlertThread(a1, 0);
+  KeAlertThread((struct _KTHREAD *)a1, 0);
   v5 = KeResumeThread(a1, 1u);
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -39,9 +39,9 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
   int v12; // eax
   volatile signed __int32 *v13; // rbx
   volatile signed __int32 *v14; // rsi
-  _QWORD **v15; // rcx
+  __int64 (__fastcall ***v15)(__int64, GUID *, AppViewDataSourceHelpers **); // rcx
   AppViewDataSourceHelpers *v16; // rsi
-  __int64 (__fastcall *v17)(__int64, _DWORD *, AppViewDataSourceHelpers **); // rax
+  __int64 (__fastcall *v17)(__int64, GUID *, AppViewDataSourceHelpers **); // rax
   bool v18; // r13
   __int64 v19; // rax
   int v20; // eax
@@ -139,23 +139,26 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
           *(_QWORD *)v45.Data4 = v14;
         }
         v50 = 0LL;
-        v15 = (_QWORD **)*winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
-                            (__int64 *)v45.Data4,
-                            &v42);
+        v15 = (__int64 (__fastcall ***)(__int64, GUID *, AppViewDataSourceHelpers **))*winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
+                                                                                         (__int64 *)v45.Data4,
+                                                                                         &v42);
         v39 = 0LL;
         if ( v15 )
         {
-          v17 = (__int64 (__fastcall *)(__int64, _DWORD *, AppViewDataSourceHelpers **))**v15;
+          v17 = **v15;
           if ( (char *)v17 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IObjectProvider,Microsoft::WRL::FtmBase>::QueryInterface )
           {
             Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IObjectProvider,Microsoft::WRL::FtmBase>::QueryInterface(
               (__int64)v15,
-              winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
+              (GUID *)winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
               &v39);
           }
           else
           {
-            v17((__int64)v15, winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v39);
+            v17(
+              (__int64)v15,
+              (GUID *)winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
+              &v39);
           }
           v16 = v39;
         }
@@ -186,7 +189,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
           else
           {
             wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-              (__int64 *)v10++,
+              (HSTRING_HEADER *)v10++,
               (__int64 *)&v40);
             *((_QWORD *)&v46 + 1) = v10;
           }
@@ -271,7 +274,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x4D,
-          (unsigned int)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
+          (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
           v28);
         v6 = v47;
         v10 = (volatile signed __int32 **)*((_QWORD *)&v46 + 1);
@@ -311,12 +314,12 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v43 + 8LL))(v43);
     }
-    EnumWindows(lambda_6bb0be43239fa1f3b88f409e9e19d731_::_lambda_invoker_cdecl_, (LPARAM)lParam);
+    EnumWindows((WNDENUMPROC)lambda_6bb0be43239fa1f3b88f409e9e19d731_::_lambda_invoker_cdecl_, (LPARAM)lParam);
     v34 = (volatile signed __int32 **)v46;
     for ( i = (__int64 *)v46; i != (__int64 *)v10; ++i )
     {
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)&v42,
+        (HSTRING_HEADER *)&v42,
         i);
       (*(void (__fastcall **)(__int64, volatile signed __int32 *))(*(_QWORD *)v33 + 104LL))(v33, v42);
       wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>::~com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>(&v42);
@@ -356,7 +359,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x79,
-                           (unsigned int)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
+                           (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
                            v37);
   }
   return result;

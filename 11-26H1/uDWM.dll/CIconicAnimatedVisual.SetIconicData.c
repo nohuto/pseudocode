@@ -14,7 +14,7 @@ __int64 __fastcall CIconicAnimatedVisual::SetIconicData(__int64 a1, __int64 a2, 
   _OWORD *v9; // rbx
   int v10; // ecx
   int v11; // ecx
-  int v13; // [rsp+40h] [rbp+8h] BYREF
+  struct tagPOINT v13; // [rsp+40h] [rbp+8h] BYREF
 
   v8 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v13);
   CVisual::SetDirtyFlags((CVisual *)a1, *v8);

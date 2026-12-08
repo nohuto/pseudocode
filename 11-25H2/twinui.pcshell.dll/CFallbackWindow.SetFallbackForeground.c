@@ -38,9 +38,9 @@ LABEL_9:
            v5,
            0LL);
     v2 = v7;
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qLd(*((_QWORD *)WPP_GLOBAL_Control + 2), v8, v9, v5, a2, v7);
+      WPP_SF_qLd(WPP_GLOBAL_Control->Logger, v8, v9, v5, a2, v7);
     }
     goto LABEL_9;
   }

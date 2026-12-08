@@ -22,9 +22,9 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
   unsigned int PublicExtraInfo; // eax
   char v10; // r8
   char v11; // r9
-  __int16 v12; // bp
+  __int64 v12; // rbp
   struct tagPOINT *UserSessionState; // rax
-  __int64 v14; // [rsp+88h] [rbp+10h] BYREF
+  struct tagPOINT v14; // [rsp+88h] [rbp+10h] BYREF
   __int64 v15; // [rsp+98h] [rbp+20h] BYREF
 
   *((_WORD *)a4 + 12) = *((_WORD *)a2 + 1);
@@ -35,7 +35,7 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
   *(_QWORD *)a4 = v8;
   if ( !v8 )
   {
-    LODWORD(v14) = 0x20000;
+    v14.x = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 7187);
   }
   *((_DWORD *)a4 + 2) = *((_DWORD *)a2 + 12);
@@ -51,12 +51,12 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
       *((unsigned int *)a2 + 3),
       *((unsigned int *)a2 + 4),
       v11,
-      (int *)&v14,
+      &v14,
       &v15,
       *((_QWORD *)a2 + 6),
       PublicExtraInfo,
       v10);
-    *((_QWORD *)a4 + 4) = v14;
+    *((struct tagPOINT *)a4 + 4) = v14;
   }
   else
   {
@@ -65,13 +65,13 @@ void __fastcall CMouseProcessor::PrepareDataForIntercept(
     if ( v5 )
     {
       v12 = *((_WORD *)a2 + 1) & 0x80;
-      UserSessionState = (struct tagPOINT *)W32GetUserSessionState(this, a2, a3);
+      UserSessionState = (struct tagPOINT *)W32GetUserSessionState(this, a2);
       CMouseProcessor::ApplyAccelerationToDelta(
         this,
         *((unsigned int *)a4 + 8),
         *((unsigned int *)a4 + 9),
         UserSessionState[2544],
-        v12 != 0,
+        (_WORD)v12 != 0,
         (struct _SUBPIXELS *)&v14,
         (int *)a4 + 8,
         (int *)a4 + 9);

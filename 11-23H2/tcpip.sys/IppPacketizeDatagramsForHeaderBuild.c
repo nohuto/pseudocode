@@ -78,7 +78,7 @@ LABEL_7:
           {
             return (unsigned int)Header;
           }
-          DataBufferIfSafe = NetioGetDataBufferIfSafe((__int64)Alignment, v15, *(unsigned __int16 *)(v5 + 42));
+          DataBufferIfSafe = NetioGetDataBufferIfSafe(Alignment, v15, *(unsigned __int16 *)(v5 + 42));
           v17 = DataBufferIfSafe;
           if ( !DataBufferIfSafe )
           {
@@ -99,7 +99,7 @@ LABEL_7:
         }
         if ( (int *)v5 == &Ipv4Global )
         {
-          Ipv4pFillPacketChecksum((__int64)Alignment);
+          Ipv4pFillPacketChecksum(Alignment);
         }
         Alignment = (_NET_BUFFER *)Alignment->Link.Alignment;
         if ( !Alignment )

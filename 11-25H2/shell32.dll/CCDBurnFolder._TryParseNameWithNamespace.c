@@ -89,10 +89,10 @@ LABEL_15:
         return (unsigned int)v13;
       }
     }
-    v13 = BindCtx_AddObjectParam_1((__int64)ppbc);
+    v13 = BindCtx_AddObjectParam_1(ppbc);
     if ( v13 < 0 )
     {
-      SafeRelease<IViewSettings>((__int64 *)&ppbc);
+      SafeRelease<IViewSettings>((IUnknown *)&ppbc);
       return (unsigned int)v13;
     }
     goto LABEL_8;

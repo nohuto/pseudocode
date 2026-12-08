@@ -101,7 +101,7 @@ LABEL_5:
       if ( v4 )
       {
         v5 = (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(a1 + 32);
-        winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (__int64 *)(a1 + 32));
+        winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (struct MenuItem *)(a1 + 32));
         goto LABEL_28;
       }
       winrt::impl::consume_Windows_Management_Deployment_IPackageManager3<winrt::Windows::Management::Deployment::PackageManager>::FindPackageVolumes(
@@ -197,7 +197,7 @@ LABEL_9:
     if ( v10 )
     {
       *(_BYTE *)(a1 + 96) = 1;
-      winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (__int64 *)(a1 + 120));
+      winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), (struct MenuItem *)(a1 + 120));
       winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(a1 + 120));
       v11 = (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(a1 + 112);
       v6 = (__int64 *)(a1 + 104);

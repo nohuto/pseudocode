@@ -71,6 +71,6 @@ LABEL_9:
   {
     v10 = -1073741670;
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v9);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v9);
   return v10;
 }

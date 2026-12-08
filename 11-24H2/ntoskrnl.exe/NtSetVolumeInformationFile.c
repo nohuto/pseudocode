@@ -207,7 +207,7 @@ LABEL_44:
       v28 = 0;
     }
     v40[0] = v28;
-    IopResetEvent((__int64)v17);
+    IopResetEvent(v17);
     DeviceObject = IoGetRelatedDeviceObject(v17);
     v30 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
     v31 = v30;

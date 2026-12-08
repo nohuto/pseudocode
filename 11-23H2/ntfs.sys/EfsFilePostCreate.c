@@ -24,7 +24,7 @@ __int64 __fastcall EfsFilePostCreate(
   char v11; // r12
   unsigned int UserInformation; // edi
   _QWORD *v13; // rbx
-  __int64 SecurityContext; // r13
+  PIO_SECURITY_CONTEXT SecurityContext; // r13
   __int64 v15; // rax
   void *v16; // rcx
   void *v17; // rcx
@@ -54,9 +54,9 @@ __int64 __fastcall EfsFilePostCreate(
   }
   if ( ((unsigned int)a5 <= 0x102 || a5 >= 261) && *(_DWORD *)v13 )
   {
-    SecurityContext = (__int64)a3->Tail.Overlay.CurrentStackLocation->Parameters.Create.SecurityContext;
+    SecurityContext = a3->Tail.Overlay.CurrentStackLocation->Parameters.Create.SecurityContext;
     UserInformation = EfspPostCreateGetUserInformation(
-                        *(_QWORD *)(SecurityContext + 8) + 32LL,
+                        (__int64)&SecurityContext->AccessState->SubjectSecurityContext,
                         &v23,
                         (PVOID *)&v20,
                         &v21,
@@ -76,7 +76,7 @@ LABEL_16:
                           a1,
                           a2,
                           a3,
-                          SecurityContext,
+                          (__int64)SecurityContext,
                           v23,
                           a6,
                           a4,

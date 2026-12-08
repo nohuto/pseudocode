@@ -22,9 +22,9 @@ void __fastcall CMountPoint::DoAutorun(WCHAR *a1, int a2)
   CAutoPlayParams *v5; // rbx
   __int64 v6; // rdx
   __int64 v7; // r8
-  CMountPoint *v8; // [rsp+28h] [rbp-20h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+28h] [rbp-20h] BYREF
 
-  v8 = 0LL;
+  v8.Ptr = 0LL;
   if ( (int)CMountPoint::GetMountPoint(a1, 1, &v8) >= 0 )
   {
     v4 = (CAutoPlayParams *)operator new(0x78uLL);
@@ -39,7 +39,7 @@ void __fastcall CMountPoint::DoAutorun(WCHAR *a1, int a2)
       *((_QWORD *)v4 + 13) = 0LL;
       *((_QWORD *)v4 + 14) = 0LL;
       *((_QWORD *)v4 + 4) = 0LL;
-      if ( (int)CAutoPlayParams::Init(v4, v8, a1, a2) >= 0 )
+      if ( (int)CAutoPlayParams::Init(v4, (struct CMountPoint *)v8.Ptr, a1, a2) >= 0 )
       {
         if ( (a2 & 4) != 0 )
         {
@@ -52,6 +52,6 @@ void __fastcall CMountPoint::DoAutorun(WCHAR *a1, int a2)
       }
       CAutoPlayParams::Release(v5);
     }
-    CMountPoint::Release(v8);
+    CMountPoint::Release((CMountPoint *)v8.Ptr);
   }
 }

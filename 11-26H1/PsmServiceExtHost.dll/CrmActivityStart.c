@@ -73,7 +73,7 @@ __int64 __fastcall CrmActivityStart(_BYTE *a1, __int64 a2, unsigned int a3, LARG
   __int128 v61; // [rsp+A8h] [rbp-60h]
   __int64 *p_Key; // [rsp+B8h] [rbp-50h]
   __int64 v63; // [rsp+C0h] [rbp-48h]
-  PVOID *p_Ptr; // [rsp+C8h] [rbp-40h]
+  _BYTE **p_Ptr; // [rsp+C8h] [rbp-40h]
   __int64 v65; // [rsp+D0h] [rbp-38h]
   LARGE_INTEGER *p_InterruptTime; // [rsp+D8h] [rbp-30h]
   __int64 v67; // [rsp+E0h] [rbp-28h]
@@ -148,7 +148,12 @@ __int64 __fastcall CrmActivityStart(_BYTE *a1, __int64 a2, unsigned int a3, LARG
     }
     else
     {
-      v13 = (char *)bsearch(&Key, &CrmPolicyTableIndexerExperimentOverride, 6uLL, 0x2C8uLL, CrmPolicyTableCompare);
+      v13 = (char *)bsearch(
+                      &Key,
+                      &CrmPolicyTableIndexerExperimentOverride,
+                      6uLL,
+                      0x2C8uLL,
+                      (_CoreCrtNonSecureSearchSortCompareFunction)CrmPolicyTableCompare);
       if ( v13 )
       {
         v12 = v13;
@@ -331,7 +336,7 @@ LABEL_27:
     LODWORD(Key) = *((_DWORD *)v6 + 17);
     p_Key = &Key;
     Ptr = v42[2].Ptr;
-    p_Ptr = (PVOID *)&Ptr;
+    p_Ptr = &Ptr;
     p_InterruptTime = &InterruptTime;
     *(_DWORD *)&EventDescriptor.Level = 5;
     UserData.Ptr = (ULONGLONG)off_1800E22F0;

@@ -14,13 +14,13 @@ void __fastcall _set__QIFrameworkElement_Xaml_UI_Windows__Margin_FrameworkElemen
         __int64 (__fastcall ***a1)(_QWORD, __int64, __int64 *),
         _OWORD *a2)
 {
-  __int64 v3; // rdi
+  struct IUnknown *v3; // rdi
   _OWORD v4[2]; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = __abi_winrt_cast_to(0, a1, (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+  v3 = (struct IUnknown *)__abi_winrt_cast_to(0, a1, (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
   v4[0] = *a2;
   v4[1] = a2[1];
-  LODWORD(a2) = (*(__int64 (__fastcall **)(__int64, _OWORD *))(*(_QWORD *)v3 + 256LL))(v3, v4);
+  LODWORD(a2) = ((__int64 (__fastcall *)(struct IUnknown *, _OWORD *))v3->lpVtbl[10].Release)(v3, v4);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   __abi_ThrowIfFailed((int)a2);
 }

@@ -33,7 +33,7 @@ __int64 __fastcall PpForEachDeviceInstanceDriver(unsigned __int16 *a1, __int64 a
   __int64 v17; // rcx
   HANDLE v18; // r9
   unsigned int v19; // r8d
-  wchar_t *v20; // rdx
+  WCHAR *v20; // rdx
   int InstallerClassRegProp; // eax
   wchar_t *Pool2; // rax
   SIZE_T NumberOfBytes; // [rsp+60h] [rbp-79h] BYREF
@@ -287,7 +287,7 @@ LABEL_51:
 LABEL_19:
   if ( v6 )
   {
-    PnpUnicodeStringToWstrFree(v6, (__int64)a1);
+    PnpUnicodeStringToWstrFree(v6, (PUNICODE_STRING)a1);
   }
   if ( v9 )
   {

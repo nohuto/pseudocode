@@ -36,7 +36,7 @@ __int64 __fastcall CDDASwapChain::Create(
     *((_QWORD *)v10 + 6) = &CDDASwapChain::`vftable';
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       (_QWORD *)v10 + 7,
-      (__int64)a2);
+      (struct ID3D11Texture2D *)a2);
     *((_QWORD *)v10 + 8) = 0LL;
     *((_QWORD *)v10 + 9) = *(_QWORD *)a3;
     *((_DWORD *)v10 + 20) = *((_DWORD *)a3 + 2);

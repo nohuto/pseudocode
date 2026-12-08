@@ -45,7 +45,7 @@ void __fastcall VIDMM_GLOBAL::TerminateAllocation(
   __int64 v20; // r8
   char *v21; // r8
   unsigned __int64 v22; // rdx
-  __int64 v23; // rbx
+  __int64 *v23; // rbx
   int v24; // eax
   __int64 v25; // r9
   __int64 v26; // rdi
@@ -154,8 +154,8 @@ void __fastcall VIDMM_GLOBAL::TerminateAllocation(
   {
     LODWORD(v38[0]) = 1;
   }
-  v23 = (__int64)a2[1][4];
-  v24 = VidSchSubmitDeviceCommand(v23, (__int64)v38);
+  v23 = a2[1][4];
+  v24 = VidSchSubmitDeviceCommand((__int64)v23, (__int64)v38);
   if ( v24 < 0 )
   {
     WdLogSingleEntry1(3LL, v24);
@@ -175,9 +175,9 @@ void __fastcall VIDMM_GLOBAL::TerminateAllocation(
         0LL);
       goto LABEL_34;
     }
-    v26 = *(_QWORD *)(v23 + 40);
-    VidSchRundownUnorderedWaiter<_VIDSCH_DEVICE>(v23, v26, 5, v25, (LARGE_INTEGER)Timeout);
-    v27 = *(_QWORD *)(v23 + 8);
+    v26 = v23[5];
+    VidSchRundownUnorderedWaiter<_VIDSCH_DEVICE>((__int64)v23, v26, 5, v25, (LARGE_INTEGER)Timeout);
+    v27 = v23[1];
     if ( v27 )
     {
       v28 = *(struct VIDMM_DEVICE **)(v27 + 792);
@@ -186,22 +186,22 @@ void __fastcall VIDMM_GLOBAL::TerminateAllocation(
         VidMmEnsureDeviceSchedulable(v28, 0);
       }
     }
-    if ( !*(_DWORD *)(v23 + 1848) )
+    if ( !*((_DWORD *)v23 + 462) )
     {
 LABEL_28:
-      if ( !*(_DWORD *)(v23 + 1836) )
+      if ( !*((_DWORD *)v23 + 459) )
       {
 LABEL_33:
-        *(_DWORD *)(v23 + 1964) = 0;
+        *((_DWORD *)v23 + 491) = 0;
 LABEL_34:
         LODWORD(v38[0]) = 0;
-        VidSchSubmitDeviceCommand(v23, (__int64)v38);
+        VidSchSubmitDeviceCommand((__int64)v23, (__int64)v38);
         return;
       }
       memset(v37, 0, sizeof(v37));
       LODWORD(v37[4]) |= 0x10u;
       LODWORD(v37[2]) = 3;
-      v37[5] = v23 + 1836;
+      v37[5] = (char *)v23 + 1836;
       LOBYTE(v37[19]) = 0;
       VidSchRegisterCompletionEvent(v26, (__int64)v37);
       if ( (v37[4] & 0x10) != 0 )
@@ -229,7 +229,7 @@ LABEL_32:
     memset(v37, 0, sizeof(v37));
     LODWORD(v37[4]) |= 0x10u;
     LODWORD(v37[2]) = 1;
-    v37[5] = v23 + 1848;
+    v37[5] = v23 + 231;
     LOBYTE(v37[19]) = 0;
     VidSchRegisterCompletionEvent(v26, (__int64)v37);
     if ( (v37[4] & 0x10) != 0 )

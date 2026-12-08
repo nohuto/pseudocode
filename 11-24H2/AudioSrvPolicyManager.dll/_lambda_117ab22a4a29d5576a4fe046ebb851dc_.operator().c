@@ -20,12 +20,12 @@ __int64 __fastcall lambda_117ab22a4a29d5576a4fe046ebb851dc_::operator()(__int64 
   void (__fastcall **v13[3])(_QWORD, CDuckingNotification *); // [rsp+28h] [rbp-30h] BYREF
   __int16 v14; // [rsp+40h] [rbp-18h]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x8000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x8000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v4 = (const wchar_t *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 64LL))(a2);
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v4);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x18u, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v4);
   }
   v5 = 0;
   v6 = *a1;

@@ -58,7 +58,7 @@ __int64 __fastcall DXGDEVICE::SetAllocationPriority(DXGDEVICE *this, struct _D3D
         {
           if ( a3 )
           {
-            ULongFromUser = RtlReadULongFromUser((unsigned int *)a2->pPriorities);
+            ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)a2->pPriorities);
             v8 = v17;
           }
           else
@@ -135,8 +135,8 @@ __int64 __fastcall DXGDEVICE::SetAllocationPriority(DXGDEVICE *this, struct _D3D
       }
       if ( a3 )
       {
-        v14 = RtlReadULongFromUser((unsigned int *)&a2->phAllocationList[j]);
-        v15 = RtlReadULongFromUser((unsigned int *)&a2->pPriorities[j]);
+        v14 = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)&a2->phAllocationList[j]);
+        v15 = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)&a2->pPriorities[j]);
       }
       else
       {

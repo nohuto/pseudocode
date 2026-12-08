@@ -9,7 +9,7 @@
 
 __int64 __fastcall CPropertyControlBase::SetSite(CPropertyControlBase *this, struct IUnknown *a2)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
   if ( a2 )
   {
     ((void (__fastcall *)(struct IUnknown *, GUID *, char *))a2->lpVtbl->QueryInterface)(

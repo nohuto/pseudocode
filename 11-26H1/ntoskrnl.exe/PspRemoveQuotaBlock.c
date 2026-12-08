@@ -47,7 +47,7 @@ _QWORD *__fastcall PspRemoveQuotaBlock(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   v8 = (struct _KTHREAD *)(PspQuotaBlockTable + 24LL * (unsigned int)PspHashKeyValue((__int64)QuotaSid, v1));
-  PspLockQuotaListExclusive((__int64)CurrentThread, v8);
+  PspLockQuotaListExclusive(CurrentThread, v8);
   if ( v4 )
   {
     if ( a1 == PspDefaultQuotaBlock )

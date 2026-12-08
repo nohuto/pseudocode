@@ -120,7 +120,7 @@ __int64 __fastcall VIDPN_MGR::BuildSetTimingsPathInfoFromClientVidPn(
   unsigned int v90; // edx
   VIDPN_MGR *v91; // rax
   int v92; // edx
-  unsigned int v93; // r14d
+  _BOOL8 v93; // r14
   int v94; // r15d
   int v95; // eax
   DMMVIDPNTOPOLOGY *v96; // rax

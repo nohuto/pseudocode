@@ -22,7 +22,7 @@ __int64 __fastcall CUsersLibrariesDropTarget::DragLeave(CUsersLibrariesDropTarge
   {
     RemoveDescriptionFromDataObject(*((struct IDataObject **)this + 7), g_cfDropDescription);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
   CUsersLibrariesDropTarget::_Reset(this);
   return 0LL;
 }

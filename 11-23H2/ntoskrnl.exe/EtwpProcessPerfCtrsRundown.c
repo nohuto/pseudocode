@@ -11,8 +11,9 @@
 __int64 __fastcall EtwpProcessPerfCtrsRundown(__int64 a1, int *a2)
 {
   __int64 v4; // rax
-  int v5; // r8d
+  unsigned int v5; // r8d
   __int64 v6; // rdx
+  __int64 result; // rax
   _DWORD v8[4]; // [rsp+30h] [rbp-39h] BYREF
   __int64 v9; // [rsp+40h] [rbp-29h]
   __int64 v10; // [rsp+48h] [rbp-21h]
@@ -25,9 +26,7 @@ __int64 __fastcall EtwpProcessPerfCtrsRundown(__int64 a1, int *a2)
   __int64 v17; // [rsp+80h] [rbp+17h]
   __int64 v18; // [rsp+88h] [rbp+1Fh]
   __int64 v19; // [rsp+90h] [rbp+27h]
-  _DWORD *v20; // [rsp+A0h] [rbp+37h] BYREF
-  int v21; // [rsp+A8h] [rbp+3Fh]
-  int v22; // [rsp+ACh] [rbp+43h]
+  struct _EVENT_DATA_DESCRIPTOR v20; // [rsp+A0h] [rbp+37h] BYREF
 
   v8[3] = 0;
   v8[0] = *(_DWORD *)(a1 + 1088);
@@ -43,12 +42,13 @@ __int64 __fastcall EtwpProcessPerfCtrsRundown(__int64 a1, int *a2)
   v13 = *(_QWORD *)(a1 + 1152);
   v16 = *(_QWORD *)(a1 + 1608) << 12;
   v4 = *(_QWORD *)(a1 + 1616);
-  v22 = 0;
+  v20.Reserved = 0;
   v5 = *a2;
   v6 = *((_QWORD *)a2 + 137);
   v11 = v4 << 12;
   v19 = v16;
-  v20 = v8;
-  v21 = 104;
-  return EtwpLogKernelEvent((unsigned int)&v20, v6, v5, 1, 801, 4200450);
+  v20.Ptr = (ULONGLONG)v8;
+  v20.Size = 104;
+  EtwpLogKernelEvent(&v20, v6, v5, 1u, 801, 4200450);
+  return result;
 }

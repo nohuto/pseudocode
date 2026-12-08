@@ -11,7 +11,11 @@
  *     PspLockJobChain
  */
 
-void __fastcall PspLockJobsAndProcessExclusive(unsigned int *a1, __int64 a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
+void __fastcall PspLockJobsAndProcessExclusive(
+        unsigned int *a1,
+        __int64 a2,
+        struct _KTHREAD *a3,
+        struct _KLOCK_ENTRIES *a4)
 {
   char v5; // bp
   unsigned __int64 *v6; // rsi
@@ -19,10 +23,10 @@ void __fastcall PspLockJobsAndProcessExclusive(unsigned int *a1, __int64 a2, __i
   void *v8; // rdx
   AutoBoost *v9; // rbx
   unsigned int i; // ebx
-  _QWORD *v11; // rcx
+  _EJOB *v11; // rcx
 
   v5 = (unsigned __int8)a4 & 1;
-  --*(_WORD *)(a3 + 486);
+  --a3->SpecialApcDisable;
   if ( a2 )
   {
     v6 = (unsigned __int64 *)(a2 + 456);
@@ -46,14 +50,14 @@ void __fastcall PspLockJobsAndProcessExclusive(unsigned int *a1, __int64 a2, __i
   }
   for ( i = 0; i < *a1; ++i )
   {
-    v11 = *(_QWORD **)&a1[4 * i + 2];
+    v11 = *(_EJOB **)&a1[4 * i + 2];
     if ( LOBYTE(a1[4 * i + 4]) )
     {
       PspLockJobChain(v11, 0LL, v5);
     }
     else
     {
-      ExAcquireFastResourceExclusive((ULONG_PTR)(v11 + 7), 0LL, 1);
+      ExAcquireFastResourceExclusive((ULONG_PTR)&v11->JobLock, 0LL, 1);
     }
   }
 }

@@ -9,31 +9,31 @@
  */
 
 char __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertSortedUnique(
-        __int64 a1,
+        Ndis::BindStack *a1,
         __int64 *a2)
 {
   unsigned __int64 v2; // rdi
 
   v2 = 0LL;
-  if ( !*(_DWORD *)(a1 + 4) )
+  if ( !a1->Protocols.m_numElements )
   {
     return Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::append(
-             (unsigned int *)a1,
+             &a1->Protocols.m_bufferSize,
              a2);
   }
-  while ( Ndis::sortProtocolsByPointer(*(_QWORD *)(a1 + 8) + 8 * v2, (__int64)a2) )
+  while ( Ndis::sortProtocolsByPointer((__int64)&a1->Protocols._p[v2], (__int64)a2) )
   {
-    if ( ++v2 >= *(unsigned int *)(a1 + 4) )
+    if ( ++v2 >= a1->Protocols.m_numElements )
     {
       return Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::append(
-               (unsigned int *)a1,
+               &a1->Protocols.m_bufferSize,
                a2);
     }
   }
-  if ( Ndis::sortProtocolsByPointer((__int64)a2, *(_QWORD *)(a1 + 8) + 8 * v2) )
+  if ( Ndis::sortProtocolsByPointer((__int64)a2, (__int64)&a1->Protocols._p[v2]) )
   {
     return Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertAt(
-             (unsigned int *)a1,
+             &a1->Protocols.m_bufferSize,
              v2,
              a2);
   }

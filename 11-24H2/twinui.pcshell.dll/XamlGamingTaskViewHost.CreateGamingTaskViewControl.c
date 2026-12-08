@@ -34,7 +34,7 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskViewControl(__int64 a
   __int64 v3; // rcx
   __int64 v4; // r8
   void **v5; // r9
-  CWin32ApplicationView *v6; // rbx
+  struct IUnknown *v6; // rbx
   CWin32ApplicationView *v7; // r12
   char v8; // si
   int v9; // eax
@@ -45,7 +45,7 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskViewControl(__int64 a
   __int64 v14; // rcx
   __int64 v15; // r8
   void **v16; // r9
-  CWin32ApplicationView *v17; // rbx
+  struct IUnknown *v17; // rbx
   CWin32ApplicationView *v18; // r15
   const wchar_t *v19; // rdx
   HKEY v20; // rcx
@@ -76,14 +76,14 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskViewControl(__int64 a
     (__int64)"CreateGamingTaskViewControl");
   v41[0] = (volatile signed __int32 *)&XamlSwitcherTelemetry::CreateGamingTaskViewControl::`vftable';
   XamlSwitcherTelemetry::CreateGamingTaskViewControl::StartActivity((XamlSwitcherTelemetry::CreateGamingTaskViewControl *)v41);
-  v6 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
-                                  v3,
-                                  v2,
-                                  v4,
-                                  v5);
-  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v6);
+  v6 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
+                            v3,
+                            v2,
+                            v4,
+                            v5);
+  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v6);
   v39 = v7;
-  __abi_winrt_ptr_dtor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
   v8 = 1;
   v9 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, __int64))(*(_QWORD *)v7 + 88LL))(v7, 1LL);
   __abi_ThrowIfFailed(v9);
@@ -104,14 +104,14 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskViewControl(__int64 a
     (__int64)v13);
   __abi_winrt_ptr_dtor(v13);
   __abi_winrt_ptr_dtor(v37);
-  v17 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
-                                   v14,
-                                   (__int64)v7,
-                                   v15,
-                                   v16);
-  v18 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v17);
+  v17 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
+                             v14,
+                             (__int64)v7,
+                             v15,
+                             v16);
+  v18 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v17);
   v38 = v18;
-  __abi_winrt_ptr_dtor(v17);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v17);
   v36 = 0;
   if ( SHRegGetDWORD(v20, v19, v21, &v36) < 0 || !v36 )
   {
@@ -134,7 +134,7 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskViewControl(__int64 a
                                    v27,
                                    v28);
   v37 = v29;
-  v30 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v29);
+  v30 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((struct IUnknown *)v29);
   v37 = v30;
   __abi_winrt_ptr_dtor(v29);
   v31 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, _QWORD))(*(_QWORD *)v30 + 64LL))(v30, *(_QWORD *)(a1 + 600));
@@ -142,7 +142,7 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskViewControl(__int64 a
   wil::ActivityBase<XamlSwitcherLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
     (XamlSwitcherTelemetry::SwitchToSelectedItemAndDismiss *)v41,
     v32);
-  v33 = __abi_winrt_ptr_ctor((__int64)v30);
+  v33 = __abi_winrt_ptr_ctor((struct IUnknown *)v30);
   __abi_winrt_ptr_dtor(v30);
   __abi_winrt_ptr_dtor(v18);
   __abi_winrt_ptr_dtor(v7);

@@ -91,7 +91,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x3E5,
-      (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\remotesessionwindowmanager.cpp",
+      (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionwindowmanager.cpp",
       v10);
   }
 }

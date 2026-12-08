@@ -23,11 +23,11 @@ __int64 __fastcall CWin32ApplicationView::SetWindowPosition(
   __int64 v9; // rdx
   __int64 v10[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  volatile signed __int32 *v12; // [rsp+40h] [rbp+8h] BYREF
+  CWin32ApplicationView *v12; // [rsp+40h] [rbp+8h] BYREF
   __int64 v13; // [rsp+50h] [rbp+18h] BYREF
   __int64 v14; // [rsp+58h] [rbp+20h] BYREF
 
-  v12 = (volatile signed __int32 *)this;
+  v12 = this;
   if ( a3->showCmd == 3 )
   {
     v5 = 0LL;
@@ -46,7 +46,7 @@ __int64 __fastcall CWin32ApplicationView::SetWindowPosition(
       Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease(&v14);
       Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease(v10);
     }
-    Microsoft::WRL::ComPtr<ApplicationViewManagement::CGlobals>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<ApplicationViewManagement::CGlobals>::InternalRelease((volatile signed __int32 **)&v12);
     v6 = (*(__int64 (__fastcall **)(__int64, HWND))(*(_QWORD *)v5 + 32LL))(v5, a2);
     Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease(&v13);
     if ( v6 < 0 )

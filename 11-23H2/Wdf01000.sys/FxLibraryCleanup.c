@@ -9,14 +9,14 @@
 
 void FxLibraryCleanup(void)
 {
-  if ( qword_1C009FD48 )
+  if ( FxLibraryGlobals.LibraryDeviceObject )
   {
-    IoDeleteDevice(qword_1C009FD48);
-    qword_1C009FD48 = 0LL;
+    IoDeleteDevice(FxLibraryGlobals.LibraryDeviceObject);
+    FxLibraryGlobals.LibraryDeviceObject = 0LL;
   }
-  if ( qword_1C009FF58 )
+  if ( FxLibraryGlobals.CompanionLibrary )
   {
-    FxPoolFree((FX_POOL_TRACKER *)qword_1C009FF58);
-    qword_1C009FF58 = 0LL;
+    FxPoolFree((FX_POOL_TRACKER *)FxLibraryGlobals.CompanionLibrary);
+    FxLibraryGlobals.CompanionLibrary = 0LL;
   }
 }

@@ -732,7 +732,7 @@ LABEL_137:
     }
     goto LABEL_97;
   }
-  v10 = RaUnitAcquireRemoveLock(v4, a2, 1);
+  v10 = RaUnitAcquireRemoveLock(v4, (_IRP *)a2, 1);
   v11 = v10;
   if ( v10 >= 0 )
   {

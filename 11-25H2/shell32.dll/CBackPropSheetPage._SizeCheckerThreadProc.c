@@ -75,7 +75,7 @@ __int64 __fastcall CBackPropSheetPage::_SizeCheckerThreadProc(CBackPropSheetPage
   {
     CBackPropSheetPage::_CalcSizeFromDir(this, Buffer, &v15, 1);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 694);
+  SafeRelease<IViewSettings>((IUnknown *)this + 694);
   v9 = *((_QWORD *)this + 695);
   *((_QWORD *)this + 695) = 0LL;
   if ( v9 )

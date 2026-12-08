@@ -11,29 +11,29 @@
 
 // Hidden C++ exception states: #wind=1
 void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::_Tidy(
-        __int64 a1)
+        _RTL_CRITICAL_SECTION *a1)
 {
-  _QWORD *v2; // rbx
-  _QWORD *v3; // rsi
-  _QWORD *v4; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rbx
+  _RTL_CRITICAL_SECTION_DEBUG *v3; // rsi
+  void *v4; // rcx
   const struct std::nothrow_t *v5; // rdx
   void *v6; // [rsp+30h] [rbp+8h] BYREF
   unsigned __int64 v7; // [rsp+38h] [rbp+10h] BYREF
 
-  v2 = *(_QWORD **)a1;
-  if ( *(_QWORD *)a1 )
+  DebugInfo = a1->DebugInfo;
+  if ( a1->DebugInfo )
   {
-    v3 = *(_QWORD **)(a1 + 8);
-    while ( v2 != v3 )
+    v3 = *(_RTL_CRITICAL_SECTION_DEBUG **)&a1->LockCount;
+    while ( DebugInfo != v3 )
     {
-      if ( *v2 )
+      if ( *(_QWORD *)&DebugInfo->Type )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v2 + 16LL))(*v2);
+        (*(void (__fastcall **)(_QWORD))(**(_QWORD **)&DebugInfo->Type + 16LL))(*(_QWORD *)&DebugInfo->Type);
       }
-      v2 += 2;
+      DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 16);
     }
-    v4 = *(_QWORD **)a1;
-    v5 = (const struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF0uLL);
+    v4 = a1->DebugInfo;
+    v5 = (const struct std::nothrow_t *)(((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) & 0xFFFFFFFFFFFFFFF0uLL);
     v7 = (unsigned __int64)v5;
     v6 = v4;
     if ( (unsigned __int64)v5 >= 0x1000 )
@@ -43,8 +43,8 @@ void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionIn
       v5 = (const struct std::nothrow_t *)v7;
     }
     operator delete(v4, v5);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->DebugInfo = 0LL;
+    *(_QWORD *)&a1->LockCount = 0LL;
+    a1->OwningThread = 0LL;
   }
 }

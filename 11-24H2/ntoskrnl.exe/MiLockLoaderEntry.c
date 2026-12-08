@@ -18,7 +18,7 @@ void __fastcall MiLockLoaderEntry(__int64 a1, int a2)
 {
   struct _KTHREAD *CurrentThread; // rsi
   unsigned __int64 *v3; // rbx
-  ULONG_PTR v6; // rcx
+  __int64 v6; // rcx
   __int64 *v7; // rdi
   __int64 *v8; // rax
   __int64 *v9; // rdi

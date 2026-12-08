@@ -16,11 +16,11 @@ void __fastcall NtfsPrepareToWaitForDeallocatedClustersToDrain(__int64 a1, __int
   __int64 v5; // rcx
   __int64 *v6; // rax
   int v7; // ecx
-  _QWORD *v8; // rcx
+  __int64 *v8; // rcx
   signed __int64 v9; // rdx
-  _QWORD *i; // rax
+  __int64 *i; // rax
   __int64 v11; // rdx
-  _QWORD *v12; // rax
+  __int64 *v12; // rax
   __int64 v13; // rcx
   _ERESOURCE *v14; // rcx
   __int64 v15; // rcx
@@ -76,10 +76,10 @@ LABEL_31:
   *((_DWORD *)v6 + 14) = v7 | 4;
   *(_QWORD *)(a2 + 48) = v6;
 LABEL_10:
-  v8 = (_QWORD *)(v3 + 1592);
+  v8 = (__int64 *)(v3 + 1592);
   v9 = SharedUserData.TickCountQuad + NtfsMaxWaitTimeForDeallocatedClustersInTrim;
   *(_QWORD *)(a2 + 16) = SharedUserData.TickCountQuad + NtfsMaxWaitTimeForDeallocatedClustersInTrim;
-  for ( i = *(_QWORD **)(v3 + 1600); ; i = (_QWORD *)i[1] )
+  for ( i = *(__int64 **)(v3 + 1600); ; i = (__int64 *)i[1] )
   {
     if ( i == v8 )
     {
@@ -91,7 +91,7 @@ LABEL_10:
     }
   }
   v11 = *i;
-  if ( *(_QWORD **)(*i + 8LL) != i )
+  if ( *(__int64 **)(*i + 8) != i )
   {
 LABEL_19:
     __fastfail(3u);
@@ -103,8 +103,8 @@ LABEL_19:
 LABEL_17:
   if ( !*(_QWORD *)a2 )
   {
-    v12 = *(_QWORD **)(v3 + 1600);
-    if ( (_QWORD *)*v12 != v8 )
+    v12 = *(__int64 **)(v3 + 1600);
+    if ( (__int64 *)*v12 != v8 )
     {
       goto LABEL_19;
     }

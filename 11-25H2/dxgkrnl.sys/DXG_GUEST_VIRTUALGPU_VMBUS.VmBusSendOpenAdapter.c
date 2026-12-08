@@ -26,8 +26,7 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendOpenAdapter(
   __int128 v13; // [rsp+60h] [rbp-A0h] BYREF
   int v14; // [rsp+70h] [rbp-90h]
   unsigned int v15; // [rsp+180h] [rbp+80h] BYREF
-  int v16; // [rsp+184h] [rbp+84h]
-  unsigned int v17; // [rsp+188h] [rbp+88h]
+  unsigned int v16[3]; // [rsp+184h] [rbp+84h]
 
   v14 = 0;
   v13 = 0LL;
@@ -62,16 +61,16 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendOpenAdapter(
       }
       else
       {
-        if ( v16 >= 0 )
+        if ( (v16[0] & 0x80000000) == 0 )
         {
           goto LABEL_15;
         }
-        if ( v16 != -1073741637 )
+        if ( v16[0] != -1073741637 )
         {
           goto LABEL_3;
         }
-        *(_DWORD *)(v11 + 24) = v17;
-        v9 = v17;
+        *(_DWORD *)(v11 + 24) = v16[1];
+        v9 = v16[1];
       }
       *(_DWORD *)(v11 + 28) = v9;
       v9 = v10;

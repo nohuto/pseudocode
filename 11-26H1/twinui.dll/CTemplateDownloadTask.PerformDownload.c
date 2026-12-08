@@ -33,7 +33,7 @@ __int64 __fastcall CTemplateDownloadTask::PerformDownload(CTemplateDownloadTask 
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            v14,
            *v4,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v6 >= 0 )
     {
       v7 = 1LL;

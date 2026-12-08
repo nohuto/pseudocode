@@ -22,7 +22,7 @@ void __fastcall KeyboardHosting::TabTipAdapter::Initialize(KeyboardHosting::TabT
   __int64 v4; // rdx
   int v5; // eax
   __int64 v6; // rsi
-  __int64 (__fastcall *v7)(__int64, int (*)(void *), KeyboardHosting::TabTipAdapter *, char *); // rdi
+  __int64 (__fastcall *v7)(__int64, __int64 (__fastcall *)(__int64), KeyboardHosting::TabTipAdapter *, char *); // rdi
   int v8; // eax
   int v9; // ebx
   int v10; // eax
@@ -65,7 +65,7 @@ void __fastcall KeyboardHosting::TabTipAdapter::Initialize(KeyboardHosting::TabT
       v11);
   }
   v6 = *((_QWORD *)this + 12);
-  v7 = *(__int64 (__fastcall **)(__int64, int (*)(void *), KeyboardHosting::TabTipAdapter *, char *))(*(_QWORD *)v6 + 144LL);
+  v7 = *(__int64 (__fastcall **)(__int64, __int64 (__fastcall *)(__int64), KeyboardHosting::TabTipAdapter *, char *))(*(_QWORD *)v6 + 144LL);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 13);
   v8 = v7(v6, KeyboardHosting::TabTipAdapter::TimerDeferredShowRequestCallback, this, (char *)this + 104);
   if ( v8 < 0 )

@@ -21,7 +21,7 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
         struct CPenSession *a3,
         const struct CPenProcessStartInfo *a4)
 {
-  struct _GUID *v8; // r10
+  WPP_TRACE_CONTROL_BLOCK *v8; // r10
   __int64 v9; // rcx
   __int64 v10; // r9
   __int64 v11; // rcx
@@ -36,10 +36,11 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
   const char *v20; // [rsp+68h] [rbp+10h] BYREF
 
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x19u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::StartPenProcessAsSystem");
@@ -65,9 +66,10 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
     {
       if ( !SetTokenInformation(this[6], TokenSessionId, &TokenInformation, 4u) )
       {
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
         {
-          WPP_SF_(*(_QWORD *)&WPP_GLOBAL_Control[1].Data1);
+          WPP_SF_(WPP_GLOBAL_Control->Logger);
         }
         if ( (unsigned int)dword_18003E180 > 5 )
         {
@@ -88,11 +90,11 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
       }
       v8 = WPP_GLOBAL_Control;
     }
-    if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
     {
       LODWORD(v17) = *((_DWORD *)a3 + 1);
       WPP_SF_sSl(
-        *(_QWORD *)&v8[1].Data1,
+        v8->Logger,
         0x1Cu,
         (__int64)a3,
         "PENSERVICE_CServiceModule::StartPenProcessAsSystem",
@@ -101,10 +103,11 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
         TokenInformation);
     }
     CServiceModule::StartPenProcessCore((CServiceModule *)this, (const struct CPenProcessInfo *)a2, a3, this[6], a4);
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x1Du,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::StartPenProcessAsSystem");
@@ -112,10 +115,10 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
   }
   else
   {
-    if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 4) != 0 )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 4) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&v8[1].Data1,
+        v8->Logger,
         0x1Au,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::StartPenProcessAsSystem");

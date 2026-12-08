@@ -19,13 +19,13 @@ __int64 __fastcall KeSpecialUserApcKernelRoutine(__int64 a1, __int64 *a2, __int6
   v6 = *(_QWORD *)(a1 + 40);
   if ( *(_BYTE *)(a1 + 81) )
   {
-    return guard_dispatch_icall_no_overrides(a1);
+    return guard_dispatch_icall_no_overrides(a1, a2, a3);
   }
   CurrentThread = KeGetCurrentThread();
   v10 = *a2;
   v11 = *(_BYTE *)(a1 + 1);
   *a2 = 0LL;
-  KeInitializeApc(a1, (__int64)CurrentThread, 0, (__int64)KeSpecialUserApcKernelRoutine, v6, v10, 1u, *a3);
+  KeInitializeApc(a1, CurrentThread, 0, (__int64)KeSpecialUserApcKernelRoutine, v6, v10, 1u, *a3);
   if ( (v11 & 1) != 0 )
   {
     *(_BYTE *)(a1 + 1) |= 1u;
@@ -33,7 +33,7 @@ __int64 __fastcall KeSpecialUserApcKernelRoutine(__int64 a1, __int64 *a2, __int6
   result = KeInsertQueueApc(a1, *a4, *a5);
   if ( !(_BYTE)result )
   {
-    return guard_dispatch_icall_no_overrides(a1);
+    return guard_dispatch_icall_no_overrides(a1, a2, a3);
   }
   return result;
 }

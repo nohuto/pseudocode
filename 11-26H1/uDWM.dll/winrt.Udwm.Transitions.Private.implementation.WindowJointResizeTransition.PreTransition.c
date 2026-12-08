@@ -58,7 +58,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowJointRe
   {
     if ( *v6 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)(a1 + 40));
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)(a1 + 40));
     }
     v7 = *v5;
     *v5 = 0LL;

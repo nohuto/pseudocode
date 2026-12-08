@@ -76,7 +76,7 @@ __int64 __fastcall CPinnedList::InternalModify(
 {
   struct _ITEMIDLIST *v6; // rsi
   ITEMIDLIST *v9; // rax
-  ITEMIDLIST *v10; // rax
+  struct _ITEMIDLIST *v10; // rax
   const WCHAR *v11; // rax
   wil::details *v12; // rcx
   wil::details *Mutex; // rbx
@@ -179,7 +179,7 @@ __int64 __fastcall CPinnedList::InternalModify(
   }
   if ( (unsigned __int64)a3 >= 0x10000 )
   {
-    v10 = (ITEMIDLIST *)SHLogILFromFSIL((__int64)a3);
+    v10 = (struct _ITEMIDLIST *)SHLogILFromFSIL((__int64)a3);
     v61 = v10;
     if ( v10 )
     {
@@ -371,7 +371,7 @@ LABEL_100:
           pvar.hVal.QuadPart = 0LL;
           *((_BYTE *)&pvar.decVal + 16) = 1;
           BackupLnk = CBackupLocationManager::CreateBackupLnk(v23, a3, (struct _ITEMIDLIST **)&pvar.hVal.QuadPart, v24);
-          wil::details::out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&pvar);
+          wil::details::out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(&pvar);
           if ( BackupLnk >= 0 )
           {
             BackupLnk = CPinList::ReplacePidl((int **)hdsa, a1, v6, (const struct _ITEMIDLIST *)ppv, a5, &pidl);

@@ -116,5 +116,5 @@ void __fastcall CVADServer::~CVADServer(CVADServer *this)
   CoTaskMemFree(*((LPVOID *)this + 19));
   *((_QWORD *)this + 19) = 0LL;
   CAudioSessionInstanceId::~CAudioSessionInstanceId((CVADServer *)((char *)this + 48));
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>((__int64)this);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>((_RTL_CRITICAL_SECTION *)this);
 }

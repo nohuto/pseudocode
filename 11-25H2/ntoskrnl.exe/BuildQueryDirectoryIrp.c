@@ -68,24 +68,24 @@ __int64 BuildQueryDirectoryIrp(void *a1, void *a2, ...)
   ULONG *p_Flags; // [rsp+58h] [rbp-50h]
   __m128i v39; // [rsp+60h] [rbp-48h]
   __int64 v42; // [rsp+C0h] [rbp+18h] BYREF
-  va_list va; // [rsp+C0h] [rbp+18h]
-  _SLIST_ENTRY *v44; // [rsp+C8h] [rbp+20h]
-  unsigned int *v45; // [rsp+D0h] [rbp+28h] BYREF
-  va_list va1; // [rsp+D0h] [rbp+28h]
+  _SLIST_ENTRY *v43; // [rsp+C8h] [rbp+20h]
+  unsigned int *v44; // [rsp+D0h] [rbp+28h] BYREF
   volatile void *Address; // [rsp+D8h] [rbp+30h]
   SIZE_T Length; // [rsp+E0h] [rbp+38h]
-  __int64 v49; // [rsp+E8h] [rbp+40h]
-  __int64 v50; // [rsp+F0h] [rbp+48h]
-  __m128i *v51; // [rsp+F8h] [rbp+50h]
-  __int64 v52; // [rsp+100h] [rbp+58h] BYREF
-  va_list va2; // [rsp+100h] [rbp+58h]
-  _BYTE *v54; // [rsp+108h] [rbp+60h]
-  PDEVICE_OBJECT *v55; // [rsp+110h] [rbp+68h]
-  _SLIST_ENTRY **v56; // [rsp+118h] [rbp+70h]
-  PVOID *v57; // [rsp+120h] [rbp+78h]
+  __int64 v47; // [rsp+E8h] [rbp+40h]
+  __int64 v48; // [rsp+F0h] [rbp+48h]
+  __m128i *v49; // [rsp+F8h] [rbp+50h]
+  __int64 v50; // [rsp+100h] [rbp+58h] BYREF
+  _BYTE *v51; // [rsp+108h] [rbp+60h]
+  PDEVICE_OBJECT *v52; // [rsp+110h] [rbp+68h]
+  _SLIST_ENTRY **v53; // [rsp+118h] [rbp+70h]
+  PVOID *v54; // [rsp+120h] [rbp+78h]
   PVOID Object; // [rsp+128h] [rbp+80h] BYREF
-  va_list va3; // [rsp+128h] [rbp+80h]
   va_list va4; // [rsp+130h] [rbp+88h] BYREF
+  va_list va; // [rsp+C0h] [rbp+18h]
+  va_list va1; // [rsp+D0h] [rbp+28h]
+  va_list va2; // [rsp+100h] [rbp+58h]
+  va_list va3; // [rsp+128h] [rbp+80h]
 
   va_start(va4, a2);
   va_start(va3, a2);
@@ -93,20 +93,20 @@ __int64 BuildQueryDirectoryIrp(void *a1, void *a2, ...)
   va_start(va1, a2);
   va_start(va, a2);
   v42 = va_arg(va1, _QWORD);
-  v44 = va_arg(va1, _SLIST_ENTRY *);
+  v43 = va_arg(va1, _SLIST_ENTRY *);
   va_copy(va2, va1);
-  v45 = va_arg(va2, unsigned int *);
+  v44 = va_arg(va2, unsigned int *);
   Address = va_arg(va2, volatile void *);
   Length = va_arg(va2, _QWORD);
-  v49 = va_arg(va2, _QWORD);
-  v50 = va_arg(va2, _QWORD);
-  v51 = va_arg(va2, __m128i *);
+  v47 = va_arg(va2, _QWORD);
+  v48 = va_arg(va2, _QWORD);
+  v49 = va_arg(va2, __m128i *);
   va_copy(va3, va2);
-  v52 = va_arg(va3, _QWORD);
-  v54 = va_arg(va3, _BYTE *);
-  v55 = va_arg(va3, PDEVICE_OBJECT *);
-  v56 = va_arg(va3, _SLIST_ENTRY **);
-  v57 = va_arg(va3, PVOID *);
+  v50 = va_arg(va3, _QWORD);
+  v51 = va_arg(va3, _BYTE *);
+  v52 = va_arg(va3, PDEVICE_OBJECT *);
+  v53 = va_arg(va3, _SLIST_ENTRY **);
+  v54 = va_arg(va3, PVOID *);
   va_copy(va4, va3);
   Object = va_arg(va4, PVOID);
   v2 = a2;
@@ -121,29 +121,29 @@ __int64 BuildQueryDirectoryIrp(void *a1, void *a2, ...)
   if ( PreviousMode )
   {
     v5 = 0;
-    v6 = (__int64)v45;
-    if ( (unsigned __int64)v45 >= 0x7FFFFFFF0000LL )
+    v6 = (__int64)v44;
+    if ( (unsigned __int64)v44 >= 0x7FFFFFFF0000LL )
     {
       v6 = 0x7FFFFFFF0000LL;
     }
     *(_DWORD *)v6 = *(_DWORD *)v6;
-    v7 = v49;
-    if ( (_DWORD)v49 == 1 )
+    v7 = v47;
+    if ( (_DWORD)v47 == 1 )
     {
       v5 = 72;
     }
-    else if ( (_DWORD)v49 == 3 )
+    else if ( (_DWORD)v47 == 3 )
     {
       v5 = 96;
     }
     else
     {
-      switch ( (int)v49 )
+      switch ( (int)v47 )
       {
         case 2:
         case 29:
           v5 = 72;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 3:
         case 4:
@@ -215,39 +215,39 @@ __int64 BuildQueryDirectoryIrp(void *a1, void *a2, ...)
         case 12:
         case 33:
           v5 = 16;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 32:
           v5 = 56;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 37:
         case 79:
           v5 = 112;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 38:
         case 78:
           v5 = 88;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 50:
         case 60:
           v5 = 96;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 63:
           v5 = 120;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 80:
           v5 = 104;
-          v7 = v49;
+          v7 = v47;
           goto LABEL_7;
         case 81:
           v5 = 128;
 LABEL_35:
-          v7 = v49;
+          v7 = v47;
           break;
         default:
           break;
@@ -296,16 +296,16 @@ LABEL_7:
   {
     v8 = (void *)Address;
   }
-  if ( !v51 )
+  if ( !v49 )
   {
     goto LABEL_18;
   }
   if ( PreviousMode )
   {
     v14 = 0x7FFFFFFF0000LL;
-    if ( (unsigned __int64)v51 < 0x7FFFFFFF0000LL )
+    if ( (unsigned __int64)v49 < 0x7FFFFFFF0000LL )
     {
-      v14 = (__int64)v51;
+      v14 = (__int64)v49;
     }
     v39.m128i_i32[0] = *(_DWORD *)v14;
     v15 = *(char **)(v14 + 8);
@@ -313,7 +313,7 @@ LABEL_7:
   }
   else
   {
-    v39 = *v51;
+    v39 = *v49;
     v15 = (char *)_mm_srli_si128(v39, 8).m128i_u64[0];
   }
   if ( (v39.m128i_i8[0] & 1) != 0 )
@@ -362,7 +362,7 @@ LABEL_18:
     return (unsigned int)v18;
   }
   v19 = (struct _FILE_OBJECT *)SiloContext;
-  *v57 = SiloContext;
+  *v54 = SiloContext;
   if ( !v19->CompletionContext || (v42 & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
   {
     if ( v2 )
@@ -385,29 +385,29 @@ LABEL_71:
     p_Flags = &v19->Flags;
     if ( (v19->Flags & 2) == 0 )
     {
-      v24 = v54;
-      *v54 = 0;
+      v24 = v51;
+      *v51 = 0;
       if ( PreviousMode )
       {
         IopMarkApcRoutineIfAsynchronousIo32((unsigned int **)va1, (__int64 *)va, 0);
       }
 LABEL_63:
-      IopResetEvent((__int64)v19);
+      IopResetEvent(v19);
       RelatedDeviceObject = IoGetRelatedDeviceObject(v19);
-      *v55 = RelatedDeviceObject;
+      *v52 = RelatedDeviceObject;
       Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, *v24 == 0);
       v27 = (IRP *)Irp;
       Object = Irp;
       if ( Irp )
       {
-        *v56 = Irp;
+        *v53 = Irp;
         Irp[12].Next = (_SLIST_ENTRY *)v19;
         *((_QWORD *)&Irp[9].Next + 1) = v37;
         LOBYTE(Irp[4].Next) = v33;
         Irp[5].Next = (_SLIST_ENTRY *)v35;
-        *((_QWORD *)&Irp[4].Next + 1) = v45;
+        *((_QWORD *)&Irp[4].Next + 1) = v44;
         *((_QWORD *)&Irp[5].Next + 1) = v42;
-        Irp[6].Next = v44;
+        Irp[6].Next = v43;
         v28 = *((_QWORD *)&Irp[11].Next + 1);
         *(_WORD *)(v28 - 72) = 268;
         *(_QWORD *)(v28 - 24) = v19;
@@ -436,10 +436,10 @@ LABEL_66:
           v27->UserBuffer = v8;
 LABEL_67:
           *(_DWORD *)(v28 - 64) = Length;
-          *(_DWORD *)(v28 - 48) = v49;
+          *(_DWORD *)(v28 - 48) = v47;
           *(_DWORD *)(v28 - 40) = 0;
           *(_QWORD *)(v28 - 56) = Pool2;
-          *(_BYTE *)(v28 - 70) = v50 & 0x1B;
+          *(_BYTE *)(v28 - 70) = v48 & 0x1B;
           v27->Flags |= 0x800u;
           return 0LL;
         }
@@ -472,7 +472,7 @@ LABEL_76:
     --v21->KernelApcDisable;
     v22 = (volatile __int32 *)SiloContext;
     v23 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL);
-    LOBYTE(v52) = 0;
+    LOBYTE(v50) = 0;
     if ( _InterlockedExchange(v22 + 29, 1) )
     {
       v19 = (struct _FILE_OBJECT *)SiloContext;
@@ -493,10 +493,10 @@ LABEL_76:
       PsReferenceSiloContext(SiloContext);
       v18 = 0;
     }
-    if ( !(_BYTE)v52 )
+    if ( !(_BYTE)v50 )
     {
-      v24 = v54;
-      *v54 = 1;
+      v24 = v51;
+      *v51 = 1;
       Pool2 = (_SLIST_ENTRY *)P;
       goto LABEL_63;
     }

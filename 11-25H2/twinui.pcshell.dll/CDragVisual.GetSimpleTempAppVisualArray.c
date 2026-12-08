@@ -11,31 +11,33 @@
 
 __int64 __fastcall CDragVisual::GetSimpleTempAppVisualArray(CDragVisual *this, struct ITemporaryAppVisualArray **a2)
 {
-  int v4; // ebx
-  struct ITemporaryAppVisualArray *v5; // rbx
+  int TempAppVisuals; // ebx
+  struct ITemporaryAppVisualArray *Ptr; // rbx
   int v7; // [rsp+30h] [rbp+8h] BYREF
-  struct ITemporaryAppVisualArray *v8; // [rsp+38h] [rbp+10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
-  v8 = 0LL;
+  v8.Ptr = 0LL;
   Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v8);
-  v4 = CDragVisual::_CreateTempAppVisuals((CDragVisual *)((char *)this - 48), &v8);
-  if ( v4 >= 0 )
+  TempAppVisuals = CDragVisual::_CreateTempAppVisuals(
+                     (CDragVisual *)((char *)this - 48),
+                     (struct ITemporaryAppVisualArray **)&v8);
+  if ( TempAppVisuals >= 0 )
   {
-    v5 = v8;
+    Ptr = (struct ITemporaryAppVisualArray *)v8.Ptr;
     v7 = 0;
-    (*(void (__fastcall **)(struct ITemporaryAppVisualArray *, int *))(*(_QWORD *)v8 + 24LL))(v8, &v7);
+    (*(void (__fastcall **)(ULONGLONG, int *))(*(_QWORD *)v8.Ptr + 24LL))(v8.Ptr, &v7);
     if ( v7 )
     {
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v8);
-      *a2 = v5;
-      v4 = 0;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v8);
+      *a2 = Ptr;
+      TempAppVisuals = 0;
     }
     else
     {
-      v4 = -2147023728;
+      TempAppVisuals = -2147023728;
     }
   }
   Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v8);
-  return (unsigned int)v4;
+  return (unsigned int)TempAppVisuals;
 }

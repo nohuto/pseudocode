@@ -35,7 +35,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmLazyRegionsWorker(__int64 a1, char a
   unsigned int v19; // r8d
   unsigned int v20; // edi
   __int64 v21; // r12
-  __int64 *v22; // rax
+  __int64 v22; // rax
   __int64 *v23; // r15
   unsigned int v24; // edx
   __int64 v25; // rcx
@@ -123,13 +123,13 @@ LABEL_20:
     if ( v6 < v10 + v6 )
     {
       v21 = 2LL * v6;
-      v22 = (__int64 *)(a1 + 800);
+      v22 = a1 + 800;
       v23 = (__int64 *)(a1 + 800);
       while ( 1 )
       {
         if ( (++v35 & 0xF) == 0 )
         {
-          v23 = v22;
+          v23 = (__int64 *)v22;
           if ( a3 )
           {
             v23 = (__int64 *)(a1 + 800);
@@ -184,7 +184,7 @@ LABEL_37:
         }
 LABEL_32:
         ++v6;
-        v22 = (__int64 *)(a1 + 800);
+        v22 = a1 + 800;
         v21 += 2LL;
         if ( v6 >= v20 )
         {

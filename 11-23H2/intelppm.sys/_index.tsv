@@ -41,7 +41,7 @@ EvtDeviceSetPower	0x22C0	.text	EvtDeviceSetPower.c	a13435e0d94b2b8f
 ProcLibOnD0StateChangeWorker	0x2380	.text	ProcLibOnD0StateChangeWorker.c	1f8abe58b0c7b7fc
 ProcessSystemSleepStateNotify	0x2470	.text	ProcessSystemSleepStateNotify.c	f58404b03297aeb0
 CpcReinitializeHandler	0x24C0	.text	CpcReinitializeHandler.c	145d0569ce986026
-SetPerformanceEnergyBiasPolicy	0x2530	.text	SetPerformanceEnergyBiasPolicy.c	d659a62c1a00b91c
+SetPerformanceEnergyBiasPolicy	0x2530	.text	SetPerformanceEnergyBiasPolicy.c	d3fa0ff46912c406
 WriteGenAddrMaybeHiddenEx	0x259C	.text	WriteGenAddrMaybeHiddenEx.c	c4900dddcbedfa40
 WriteGenAddrEx	0x25C4	.text	WriteGenAddrEx.c	f780f9baa2a4e389
 WriteGenAddr	0x25EC	.text	WriteGenAddr.c	7e0285e2d1537b95
@@ -189,7 +189,7 @@ ReadGenAddrHiddenEx	0x89D4	.text	ReadGenAddrHiddenEx.c	5b2d7f1d38ddd6a2
 ReadIoMemRawHidden	0x8A08	.text	ReadIoMemRawHidden.c	fc5c891a8ce14471
 WriteGenAddrHidden	0x8A9C	.text	WriteGenAddrHidden.c	b8f7f0a9d3453c33
 WriteGenAddrHiddenEx	0x8B30	.text	WriteGenAddrHiddenEx.c	fbe6aa27347e928b
-WriteIoMemRawHidden	0x8B64	.text	WriteIoMemRawHidden.c	7fed32f0c0876cdd
+WriteIoMemRawHidden	0x8B64	.text	WriteIoMemRawHidden.c	1aded9bac78eddd9
 WppClassicProviderCallback	0x8C00	.text	WppClassicProviderCallback.c	024e23db42176b3e
 CpcAcquirePerformance	0x8C60	.text	CpcAcquirePerformance.c	4bf9e78d5f51e8c4
 CpcAcquirePerformanceCallback	0x8CA0	.text	CpcAcquirePerformanceCallback.c	f6d9058b84694480
@@ -617,7 +617,7 @@ wil_details_PopulateInitialConfiguredFeatureStates	0x480D8	INIT	wil_details_Popu
 InitializeHvProcessorInfo	0x481BC	INIT	InitializeHvProcessorInfo.c	e256426d69fa61c9
 DriverEntry	0x482F8	INIT	DriverEntry.c	5f86868eb38b5a88
 CollectAcpiBiosInfo	0x484AC	INIT	CollectAcpiBiosInfo.c	24cb08bad10d664a
-InitDriver	0x485AC	INIT	InitDriver.c	5a7676aa6ef8fdd8
+InitDriver	0x485AC	INIT	InitDriver.c	3339f44cb534f5ac
 ProcLibRegisterEtw	0x489B8	INIT	ProcLibRegisterEtw.c	c526ecf79238e9f7
 IsValidPowerCurve	0x48A00	INIT	IsValidPowerCurve.c	3a3530d10685b81c
 ReadEnergyEquation	0x48A8C	INIT	ReadEnergyEquation.c	cd64b20dc67674bf

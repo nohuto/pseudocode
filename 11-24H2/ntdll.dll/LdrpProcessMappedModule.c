@@ -26,7 +26,7 @@ __int64 __fastcall LdrpProcessMappedModule(__int64 a1, int a2, int a3)
   unsigned __int32 Config; // edi
   PIMAGE_NT_HEADERS v8; // rsi
   _BYTE *v9; // r15
-  _DWORD *v10; // rbp
+  __int64 v10; // rbp
   char *v11; // rax
   unsigned __int64 ImageBase; // rax
   _DWORD *v13; // rsi
@@ -46,7 +46,7 @@ __int64 __fastcall LdrpProcessMappedModule(__int64 a1, int a2, int a3)
   }
   v8 = OutHeaders;
   v9 = (_BYTE *)(a1 + 104);
-  v10 = (_DWORD *)(a1 + 104);
+  v10 = a1 + 104;
   if ( (*(_DWORD *)(a1 + 104) & 0x1000004) == 4 && *(_DWORD *)(a1 + 268) != 9 )
   {
     if ( OutHeaders->OptionalHeader.AddressOfEntryPoint )
@@ -58,14 +58,14 @@ __int64 __fastcall LdrpProcessMappedModule(__int64 a1, int a2, int a3)
       v11 = 0LL;
     }
     *(_QWORD *)(a1 + 56) = v11;
-    v10 = (_DWORD *)(a1 + 104);
+    v10 = a1 + 104;
   }
   if ( !LdrpValidateEntrySection(a1) )
   {
     return (unsigned __int32)-1073741701;
   }
   ImageBase = v8->OptionalHeader.ImageBase;
-  v13 = v10;
+  v13 = (_DWORD *)v10;
   *(_QWORD *)(a1 + 248) = ImageBase;
   *(_QWORD *)(a1 + 256) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
   if ( (a2 & 0x800000) != 0 )
@@ -88,7 +88,7 @@ __int64 __fastcall LdrpProcessMappedModule(__int64 a1, int a2, int a3)
                (unsigned __int64 *)v3,
                *(_DWORD *)(a1 + 64),
                0LL,
-               v14 ^ (unsigned int)dword_1801EF4E8,
+               v14 ^ LdrSystemDllInitBlock.RngData,
                &v20);
     if ( v3 != (char *)0x180000000LL
       && *(_QWORD *)(a1 + 56)
@@ -99,7 +99,7 @@ __int64 __fastcall LdrpProcessMappedModule(__int64 a1, int a2, int a3)
     {
       return (unsigned __int32)-1073741701;
     }
-    Config = LdrpCfgProcessLoadConfig(a1, (__int64)OutHeaders, v20);
+    Config = LdrpCfgProcessLoadConfig(a1, OutHeaders, v20);
     if ( (Config & 0x80000000) != 0 )
     {
       return Config;

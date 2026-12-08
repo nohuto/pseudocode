@@ -21,7 +21,7 @@ __int64 __fastcall std::_Ref_count_obj2<WallpaperSurface>::_Ref_count_obj2<Wallp
   _QWORD *v9; // rax
   _QWORD *v10; // rbx
   std::_Ref_count_base *v11; // rcx
-  __int64 v13; // [rsp+20h] [rbp-28h] BYREF
+  tagRECT v13; // [rsp+20h] [rbp-28h] BYREF
 
   *(_DWORD *)(a1 + 8) = 1;
   *(_DWORD *)(a1 + 12) = 1;

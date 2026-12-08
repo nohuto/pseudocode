@@ -69,7 +69,7 @@ NTSTATUS __fastcall RaidCompleteWmiIrp(__int64 a1, __int64 a2)
   int v59; // [rsp+64h] [rbp-5h]
   int v60; // [rsp+64h] [rbp-5h]
   int v61; // [rsp+68h] [rbp-1h]
-  int v62; // [rsp+68h] [rbp-1h]
+  NTSTATUS v62; // [rsp+68h] [rbp-1h]
   unsigned int v63; // [rsp+6Ch] [rbp+3h]
   unsigned int v64; // [rsp+6Ch] [rbp+3h]
   GUID Guid; // [rsp+70h] [rbp+7h] BYREF

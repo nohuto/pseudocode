@@ -38,13 +38,13 @@ __int64 __fastcall IopQueryNameInternal(
   struct _FILE_OBJECT *v19; // r10
   char v20; // cl
   _DWORD *v21; // r13
-  struct _IRP *v22; // r14
+  UNICODE_STRING *v22; // r14
   int FileInformation; // eax
   int v24; // eax
   unsigned int v25; // eax
   unsigned int v26; // r8d
   __int64 v27; // rsi
-  char *v28; // r15
+  _WORD *v28; // r15
   UNICODE_STRING *Pool2; // rax
   unsigned int v31; // eax
   int v32; // ecx
@@ -52,7 +52,7 @@ __int64 __fastcall IopQueryNameInternal(
   int v34; // r8d
   __int16 v35; // cx
   __int64 v36; // [rsp+40h] [rbp-68h] BYREF
-  char *v37; // [rsp+48h] [rbp-60h]
+  _WORD *v37; // [rsp+48h] [rbp-60h]
   PVOID P; // [rsp+50h] [rbp-58h]
   _OWORD v39[5]; // [rsp+58h] [rbp-50h] BYREF
   bool v41; // [rsp+B8h] [rbp+10h]
@@ -207,7 +207,7 @@ LABEL_21:
   }
   if ( a7 == 1 )
   {
-    v22 = (struct _IRP *)v8;
+    v22 = v8;
     if ( !v20 )
     {
       v10 = v10 - v36 + 4;
@@ -215,25 +215,25 @@ LABEL_21:
   }
   else if ( v20 )
   {
-    v22 = (struct _IRP *)v39;
+    v22 = (UNICODE_STRING *)v39;
     if ( NumberOfBytes >= 0x10 )
     {
-      v22 = (struct _IRP *)v15;
+      v22 = v15;
     }
   }
   else
   {
-    v22 = (struct _IRP *)((char *)&v16[-1].Buffer + 4);
+    v22 = (UNICODE_STRING *)((char *)v16 - 4);
     LODWORD(v37) = HIDWORD(v16[-1].Buffer);
     v10 = (_DWORD)v15 + v10 - ((_DWORD)v16 - 4) - 2;
   }
   if ( (a7 != 1 || v17) && (v19->Flags & 2) != 0 )
   {
-    FileInformation = IopGetFileInformation(v19, v10, 9u, v22, &v36);
+    FileInformation = IopGetFileInformation(v19, v10, 9u, (struct _IRP *)v22, &v36);
   }
   else
   {
-    FileInformation = IopQueryXxxInformation(v19, 9, v10, a7, v22, &v36, 1);
+    FileInformation = IopQueryXxxInformation(v19, 9, v10, a7, (struct _IRP *)v22, &v36, 1);
   }
   v14 = FileInformation;
   if ( (FileInformation & 0xC0000000) == 0xC0000000 )
@@ -249,8 +249,8 @@ LABEL_21:
       goto LABEL_44;
     }
     LODWORD(v36) = 4;
-    *(_DWORD *)&v22->Type = 0;
-    *(&v22->Size + 1) = 92;
+    *(_DWORD *)&v22->Length = 0;
+    *(&v22->MaximumLength + 1) = 92;
     v14 = 0;
     v24 = v36;
   }
@@ -265,32 +265,32 @@ LABEL_21:
   }
   if ( v42 )
   {
-    *v21 += *(_DWORD *)&v22->Type;
+    *v21 += *(_DWORD *)&v22->Length;
     v14 = NumberOfBytes < 0x10 ? -1073741820 : -2147483643;
   }
   else
   {
     v25 = v24 - 4;
-    v26 = *(_DWORD *)&v22->Type;
-    if ( v25 <= *(_DWORD *)&v22->Type )
+    v26 = *(_DWORD *)&v22->Length;
+    if ( v25 <= *(_DWORD *)&v22->Length )
     {
       v26 = v25;
     }
-    LODWORD(v36) = (_DWORD)v16 + *(_DWORD *)&v22->Type - (_DWORD)a4;
-    if ( *(&v22->Size + 1) == 92 )
+    LODWORD(v36) = (_DWORD)v16 + *(_DWORD *)&v22->Length - (_DWORD)a4;
+    if ( *(&v22->MaximumLength + 1) == 92 )
     {
       v27 = v26;
       if ( a7 == 1 )
       {
-        memmove(v16, &v22->Size + 1, v26);
+        memmove(v16, &v22->MaximumLength + 1, v26);
       }
       else
       {
-        *(_DWORD *)&v22->Type = (_DWORD)v37;
+        *(_DWORD *)&v22->Length = (_DWORD)v37;
       }
-      v28 = (char *)v16 + v27;
+      v28 = (unsigned __int16 *)((char *)&v16->Length + v27);
       v37 = v28;
-      *(_WORD *)v28 = 0;
+      *v28 = 0;
       LODWORD(v36) = v36 + 2;
       *v21 = v36;
       LOWORD(v28) = (_WORD)v28 - (_WORD)a4;

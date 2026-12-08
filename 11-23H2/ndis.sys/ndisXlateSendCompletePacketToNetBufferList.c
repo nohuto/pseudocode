@@ -32,7 +32,7 @@ struct _NET_BUFFER_LIST *__fastcall ndisXlateSendCompletePacketToNetBufferList(s
     *(_MDL **)((char *)&a1[1].Private.Head + NdisPacketOobOffset) = 0LL;
     v6 = (struct _NET_BUFFER *)v5;
     v5 = *(_QWORD *)(v5 + 128);
-    ndisCopyPacketInfoToNBL((__int64)a1, v5, 1);
+    ndisCopyPacketInfoToNBL((__int64)a1, (struct _NET_BUFFER_LIST *)v5, 1);
     if ( *(int *)ndisNblTrackerMode >= 3 )
     {
       ndisNblTrackerRecordEventInternal((struct _NET_BUFFER_LIST *)v5, 0LL, 0x14u, (unsigned __int64)a1, 0);

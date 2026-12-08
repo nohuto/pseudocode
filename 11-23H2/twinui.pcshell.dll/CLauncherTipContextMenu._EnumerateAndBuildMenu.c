@@ -462,7 +462,7 @@ __int64 __fastcall CLauncherTipContextMenu::_EnumerateAndBuildMenu(CLauncherTipC
       v41 = v40 & 1;
       v39[28] = v41 | 0xA02;
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              v41 + 10960,
              v42,
              (const unsigned __int16 **)&v68,
@@ -519,7 +519,7 @@ __int64 __fastcall CLauncherTipContextMenu::_EnumerateAndBuildMenu(CLauncherTipC
             v63 = 0LL;
             hwnd = -2147467259;
             if ( Windows::Internal::ResourceString::FindAndSize(
-                   &_ImageBase,
+                   (HINSTANCE)&_ImageBase,
                    0x2AB2u,
                    v47,
                    (const unsigned __int16 **)v69,

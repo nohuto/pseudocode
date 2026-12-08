@@ -23,16 +23,16 @@ void __fastcall CPTPEngine::DoTPButtonAndDragProcessing(struct tagPOINT *this, s
   int v5; // r15d
   int v6; // r13d
   LONG x; // ecx
-  BOOL v9; // edx
+  _BOOL8 v9; // rdx
   struct tagPOINT v10; // r8
   unsigned int v11; // ebp
-  unsigned int v12; // ecx
+  LONG v12; // ecx
   unsigned int v13; // r14d
   _DWORD *v14; // rsi
   struct CContactState *v15; // rdx
   int v16; // eax
   LONG v17; // r9d
-  int v18; // esi
+  LONG v18; // esi
   bool v19; // zf
   unsigned int v20; // eax
   struct tagPOINT *v21; // rbp
@@ -49,7 +49,7 @@ void __fastcall CPTPEngine::DoTPButtonAndDragProcessing(struct tagPOINT *this, s
   __int64 v32; // rcx
   LONG v33; // r9d
   LONG v34; // eax
-  unsigned int v35; // r9d
+  LONG v35; // r9d
   struct tagPOINT v36; // rbp
   int v37; // edx
   int v38; // edx
@@ -58,7 +58,7 @@ void __fastcall CPTPEngine::DoTPButtonAndDragProcessing(struct tagPOINT *this, s
   int v41; // ebp
   struct CContactState *v42; // r14
   LONG v43; // r8d
-  unsigned int v44; // r8d
+  LONG v44; // r8d
   int v45; // edx
   int v46; // r9d
   LONG v47; // eax

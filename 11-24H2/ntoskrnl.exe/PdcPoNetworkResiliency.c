@@ -26,6 +26,6 @@ NTSTATUS __fastcall PdcPoNetworkResiliency(char a1)
     v2 = a1 == 0;
   }
   Buffer = v2;
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   return ZwUpdateWnfStateData(&WNF_PO_BLUETOOTH_STANDBY_POLICY, &Buffer, 4u, 0LL, 0LL, 0, 0);
 }

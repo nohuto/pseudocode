@@ -15,33 +15,34 @@
 void __fastcall NtfsAssignSecurity(
         _LIST_ENTRY *a1,
         __int64 a2,
-        __int64 a3,
+        PIRP a3,
         __int64 a4,
         LARGE_INTEGER *a5,
         void *a6,
         __int64 a7,
         char *a8)
 {
-  __int64 v12; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   BOOLEAN IsDirectoryObject; // r15
   _SECURITY_SUBJECT_CONTEXT *v14; // r12
   ULONG v15; // r14d
   GENERIC_MAPPING *GenericMapping; // rax
   NTSTATUS v17; // eax
   unsigned int v18; // ebx
-  unsigned int v19; // ebx
-  char *v20; // r14
-  char v21; // r8
-  __int64 v22; // rdx
-  LARGE_INTEGER *v23; // rbx
+  ULONG v19; // eax
+  unsigned int v20; // ebx
+  char *v21; // r14
+  char v22; // r8
+  __int64 v23; // rdx
+  LARGE_INTEGER *v24; // rbx
   PSECURITY_DESCRIPTOR NewDescriptor; // [rsp+B8h] [rbp+20h] BYREF
 
   NewDescriptor = 0LL;
   if ( !*(_QWORD *)(a4 + 208) )
   {
-    v12 = *(_QWORD *)(a3 + 184);
-    IsDirectoryObject = *(_BYTE *)(v12 + 16) & 1;
-    v14 = *(_SECURITY_SUBJECT_CONTEXT **)(*(_QWORD *)(v12 + 8) + 8LL);
+    CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
+    IsDirectoryObject = CurrentStackLocation->Parameters.NotifyDirectoryEx.CompletionFilter & 1;
+    v14 = *(_SECURITY_SUBJECT_CONTEXT **)(CurrentStackLocation->Parameters.WMI.ProviderId + 8);
     if ( !*(_QWORD *)(a2 + 208) )
     {
       NtfsLoadSecurityDescriptor(a1, a2);
@@ -80,6 +81,7 @@ void __fastcall NtfsAssignSecurity(
       NtfsRaiseStatusInternal((__int64)a1, v18, 0LL, 0LL, 2032447LL);
     }
     v19 = RtlLengthSecurityDescriptor(NewDescriptor);
+    v20 = v19;
     if ( !v19 )
     {
       if ( NtfsStatusDebugFlags )
@@ -90,17 +92,17 @@ void __fastcall NtfsAssignSecurity(
     }
     NtfsSetFcbSecurityFromDescriptor((__int64)a1, a4, NewDescriptor, v19, 1, 1);
     SeDeassignSecurity(&NewDescriptor);
-    v20 = a8;
-    v21 = *a8;
+    v21 = a8;
+    v22 = *a8;
     if ( !*a8 )
     {
-      v22 = *(_QWORD *)(a4 + 96);
-      if ( v19 > 128 << *(_DWORD *)(v22 + 488) )
+      v23 = *(_QWORD *)(a4 + 96);
+      if ( v20 > 128 << *(_DWORD *)(v23 + 488) )
       {
-        v23 = a5;
-        v23[1] = NtfsWriteLog(
+        v24 = a5;
+        v24[1] = NtfsWriteLog(
                    (__int64)a1,
-                   *(_QWORD *)(v22 + 48),
+                   *(_QWORD *)(v23 + 48),
                    a6,
                    2,
                    (unsigned __int64 *)&a5->QuadPart,
@@ -111,11 +113,11 @@ void __fastcall NtfsAssignSecurity(
                    a7,
                    0,
                    0,
-                   *(_DWORD *)(v22 + 360));
-        *v20 = 1;
-        v21 = 1;
+                   *(_DWORD *)(v23 + 360));
+        *v21 = 1;
+        v22 = 1;
       }
     }
-    NtfsStoreSecurityDescriptor(a1, a4, v21);
+    NtfsStoreSecurityDescriptor(a1, a4, v22);
   }
 }

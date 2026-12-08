@@ -36,16 +36,16 @@ __int64 __fastcall MigrateUserChoicesConsumerAtKey<void (unsigned short const *)
   void **v10; // rax
   int MachineID; // eax
   __int64 v12; // rbx
-  __int64 (__fastcall *v13)(__int64, __int64 *); // rdi
+  __int64 (__fastcall *v13)(__int64, IUnknown *); // rdi
   int v14; // eax
-  __int64 v16; // rbx
-  unsigned int (__fastcall *v17)(__int64, __int64, void **); // rdi
+  struct IUnknownVtbl *lpVtbl; // rbx
+  unsigned int (__fastcall *v17)(struct IUnknownVtbl *, __int64, void **); // rdi
   void **v18; // rax
   BOOL v19; // ebx
   int AssociationPath; // eax
   LSTATUS v21; // eax
   __int64 v22; // rbx
-  __int64 (__fastcall *v23)(__int64, unsigned __int16 *, struct IQuerySource **); // rdi
+  __int64 (__fastcall *v23)(__int64, unsigned __int16 *, IUnknown *); // rdi
   int v24; // eax
   __m128i si128; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v26; // [rsp+50h] [rbp-B0h]
@@ -57,9 +57,9 @@ __int64 __fastcall MigrateUserChoicesConsumerAtKey<void (unsigned short const *)
   char v32; // [rsp+6Fh] [rbp-91h]
   unsigned __int16 *v33; // [rsp+70h] [rbp-90h] BYREF
   int v34[2]; // [rsp+78h] [rbp-88h] BYREF
-  struct IQuerySource *v35; // [rsp+80h] [rbp-80h] BYREF
+  IUnknown v35; // [rsp+80h] [rbp-80h] BYREF
   HKEY v36; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v37; // [rsp+90h] [rbp-70h] BYREF
+  IUnknown v37; // [rsp+90h] [rbp-70h] BYREF
   void *v38; // [rsp+98h] [rbp-68h] BYREF
   const unsigned __int16 *v39[4]; // [rsp+A0h] [rbp-60h] BYREF
   WCHAR SubKey[264]; // [rsp+C0h] [rbp-40h] BYREF
@@ -67,7 +67,7 @@ __int64 __fastcall MigrateUserChoicesConsumerAtKey<void (unsigned short const *)
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61772660>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61772660>::GetImpl'::`2'::impl);
   *(_QWORD *)v34 = 0LL;
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v34);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v34);
   v8 = QuerySourceCreateFromKey(
          -2147483647LL,
          a3,
@@ -85,7 +85,7 @@ __int64 __fastcall MigrateUserChoicesConsumerAtKey<void (unsigned short const *)
         (__int64)"onecoreuap\\shell\\windows.storage\\inc\\UserChoiceHelpers.h",
         (const char *)(unsigned int)v8);
 LABEL_9:
-      Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v34);
+      Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v34);
       return v9;
     }
     v38 = 0LL;
@@ -103,9 +103,9 @@ LABEL_8:
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v38);
       goto LABEL_9;
     }
-    v37 = 0LL;
+    v37.lpVtbl = 0LL;
     v12 = *(_QWORD *)v34;
-    v13 = *(__int64 (__fastcall **)(__int64, __int64 *))(**(_QWORD **)v34 + 72LL);
+    v13 = *(__int64 (__fastcall **)(__int64, IUnknown *))(**(_QWORD **)v34 + 72LL);
     Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v37);
     v14 = v13(v12, &v37);
     v9 = v14;
@@ -130,10 +130,11 @@ LABEL_8:
     v33 = 0LL;
     while ( 1 )
     {
-      v16 = v37;
-      v17 = *(unsigned int (__fastcall **)(__int64, __int64, void **))(*(_QWORD *)v37 + 24LL);
+      lpVtbl = v37.lpVtbl;
+      v17 = (unsigned int (__fastcall *)(struct IUnknownVtbl *, __int64, void **))*((_QWORD *)v37.lpVtbl->QueryInterface
+                                                                                  + 3);
       v18 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v33);
-      if ( v17(v16, 1LL, v18) )
+      if ( v17(lpVtbl, 1LL, v18) )
       {
         break;
       }
@@ -147,20 +148,29 @@ LABEL_8:
         v21 = wil::reg::open_unique_key_nothrow(HKEY_CURRENT_USER, SubKey, &v36);
         if ( v21 >= 0 )
         {
-          v35 = 0LL;
+          v35.lpVtbl = 0LL;
           v22 = *(_QWORD *)v34;
-          v23 = *(__int64 (__fastcall **)(__int64, unsigned __int16 *, struct IQuerySource **))(**(_QWORD **)v34 + 80LL);
-          Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&v35);
+          v23 = *(__int64 (__fastcall **)(__int64, unsigned __int16 *, IUnknown *))(**(_QWORD **)v34 + 80LL);
+          Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v35);
           v24 = v23(v22, v33, &v35);
           if ( v24 >= 0 )
           {
             if ( a6 )
             {
-              _MigrateConsumerEntry_Rotation<void (unsigned short const *)>((__int64)&si128, v35, v36, v33, SubKey, v39);
+              _MigrateConsumerEntry_Rotation<void (unsigned short const *)>(
+                (__int64)&si128,
+                (struct IQuerySource *)v35.lpVtbl,
+                v36,
+                v33,
+                SubKey,
+                v39);
             }
             else
             {
-              _MigrateConsumerEntry_FirstMigration<void (unsigned short const *)>((__int64)&si128, (__int64)v35, v33);
+              _MigrateConsumerEntry_FirstMigration<void (unsigned short const *)>(
+                (__int64)&si128,
+                (__int64)v35.lpVtbl,
+                v33);
             }
           }
           else
@@ -171,7 +181,7 @@ LABEL_8:
               (__int64)"onecoreuap\\shell\\windows.storage\\inc\\UserChoiceHelpers.h",
               (const char *)(unsigned int)v24);
           }
-          Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)&v35);
+          Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v35);
         }
         else
         {
@@ -197,6 +207,6 @@ LABEL_8:
     Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v37);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v38);
   }
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v34);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v34);
   return 0LL;
 }

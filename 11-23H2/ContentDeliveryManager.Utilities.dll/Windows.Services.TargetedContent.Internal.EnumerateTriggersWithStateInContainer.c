@@ -27,18 +27,17 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::EnumerateTrigge
   _QWORD v10[2]; // [rsp+20h] [rbp-19h] BYREF
   __int128 v11; // [rsp+30h] [rbp-9h]
   __int64 *v12; // [rsp+40h] [rbp+7h]
-  __int64 v13; // [rsp+48h] [rbp+Fh] BYREF
-  _BYTE v14[24]; // [rsp+58h] [rbp+1Fh] BYREF
-  char *v15; // [rsp+70h] [rbp+37h]
-  __int64 v16; // [rsp+78h] [rbp+3Fh]
+  HSTRING_HEADER v13; // [rsp+48h] [rbp+Fh] BYREF
+  char *v14; // [rsp+70h] [rbp+37h]
+  __int64 v15; // [rsp+78h] [rbp+3Fh]
 
   v12 = a1;
-  v16 = a3;
+  v15 = a3;
   v10[0] = Windows::Services::TargetedContent::Internal::ResolveNameFromTriggerState(2);
-  v10[1] = v14;
+  v10[1] = &v13.Reserved.Reserved2[16];
   *(_QWORD *)&v11 = v10;
   *((_QWORD *)&v11 + 1) = a3;
-  v15 = 0LL;
+  v14 = 0LL;
   v5 = (char *)operator new(0x20uLL);
   if ( !v5 )
   {
@@ -46,11 +45,13 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::EnumerateTrigge
   }
   *(_QWORD *)v5 = off_1800E94B8;
   *(_OWORD *)(v5 + 8) = v11;
-  v15 = v5;
+  v14 = v5;
   v6 = std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>(
          &v13,
          a1);
-  Windows::Services::TargetedContent::Internal::EnumerateAllTriggersInContainer(v6, (__int64)v14);
+  Windows::Services::TargetedContent::Internal::EnumerateAllTriggersInContainer(
+    v6,
+    (__int64)&v13.Reserved.Reserved2[16]);
   v8 = (std::_Ref_count_base *)a1[1];
   if ( v8 )
   {

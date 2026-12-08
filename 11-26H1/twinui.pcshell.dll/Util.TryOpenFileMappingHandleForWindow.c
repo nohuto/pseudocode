@@ -33,7 +33,7 @@ volatile signed __int32 *__fastcall Util::TryOpenFileMappingHandleForWindow(
   __int64 v11; // rdx
   struct _UNICODE_STRING *v12; // r9
   __int64 *v13; // rax
-  __int64 *v14; // rax
+  RTL_SRWLOCK *v14; // rax
   int ProcessNamedObjectPath; // eax
   const WCHAR *v16; // r8
   unsigned int v18; // [rsp+20h] [rbp-49h] BYREF
@@ -84,7 +84,7 @@ LABEL_18:
 LABEL_7:
   if ( !v7 )
   {
-    winrt::hstring::operator std::basic_string_view<unsigned short>(a3, &Src);
+    winrt::hstring::operator std::basic_string_view<unsigned short>((RTL_SRWLOCK *)a3, (HSTRING_HEADER *)&Src);
     std::wstring::assign((void **)lpName, Src, v23);
     goto LABEL_15;
   }
@@ -117,8 +117,8 @@ LABEL_10:
     p_UnicodeString = &UnicodeString;
     v26 = 1;
     v13 = (__int64 *)winrt::operator+((volatile signed __int32 *)&v21, L"\\", a3);
-    v14 = (__int64 *)winrt::operator+((volatile signed __int32 *)dwProcessId, UnicodeString.Buffer, v13);
-    winrt::hstring::operator std::basic_string_view<unsigned short>(v14, &Src);
+    v14 = (RTL_SRWLOCK *)winrt::operator+((volatile signed __int32 *)dwProcessId, UnicodeString.Buffer, v13);
+    winrt::hstring::operator std::basic_string_view<unsigned short>(v14, (HSTRING_HEADER *)&Src);
     std::wstring::assign((void **)lpName, Src, v23);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)dwProcessId);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v21);

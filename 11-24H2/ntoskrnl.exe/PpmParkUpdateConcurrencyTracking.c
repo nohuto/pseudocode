@@ -18,10 +18,10 @@ unsigned __int64 __fastcall PpmParkUpdateConcurrencyTracking(char a1)
   __int64 v4; // rbx
   char v5; // al
   char v6; // cl
-  __int64 *v7; // rcx
+  struct _KAFFINITY_EX *v7; // rcx
   unsigned __int8 v8; // si
   __int64 v9; // rdi
-  __int64 *v10; // rcx
+  struct _KAFFINITY_EX *v10; // rcx
   __int64 v12; // [rsp+38h] [rbp-D0h] BYREF
   _BYTE v13[264]; // [rsp+40h] [rbp-C8h] BYREF
 
@@ -47,18 +47,18 @@ unsigned __int64 __fastcall PpmParkUpdateConcurrencyTracking(char a1)
             {
               if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
               {
-                v10 = (__int64 *)(v9 + 40);
+                v10 = (struct _KAFFINITY_EX *)(v9 + 40);
               }
               else
               {
                 v12 = 2097153LL;
                 memset_0(v13, 0, 0x100uLL);
                 KeAddGroupAffinityEx((unsigned __int16 *)&v12, *(_WORD *)(v4 + 4), *(_QWORD *)(v9 + 24));
-                v10 = &v12;
+                v10 = (struct _KAFFINITY_EX *)&v12;
               }
               PopExecuteOnTargetProcessors(
-                (__int64)v10,
-                (__int64)&PpmIdleInstallConcurrency,
+                v10,
+                (__int64)PpmIdleInstallConcurrency,
                 *(_QWORD *)(v4 + 1104),
                 *(_QWORD *)(v9 + 568));
             }
@@ -74,16 +74,16 @@ unsigned __int64 __fastcall PpmParkUpdateConcurrencyTracking(char a1)
       *(_BYTE *)(v4 + 1184) = v5 & 0xF7;
       if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
       {
-        v7 = (__int64 *)(v4 + 48);
+        v7 = (struct _KAFFINITY_EX *)(v4 + 48);
       }
       else
       {
         v12 = 2097153LL;
         memset_0(v13, 0, 0x100uLL);
         KeAddGroupAffinityEx((unsigned __int16 *)&v12, *(_WORD *)(v4 + 4), *(_QWORD *)(v4 + 16));
-        v7 = &v12;
+        v7 = (struct _KAFFINITY_EX *)&v12;
       }
-      PopExecuteOnTargetProcessors((__int64)v7, (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
+      PopExecuteOnTargetProcessors(v7, (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
     }
     ++i;
   }

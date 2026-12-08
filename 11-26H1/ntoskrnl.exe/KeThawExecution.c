@@ -19,11 +19,10 @@ void __fastcall KeThawExecution(char a1)
   unsigned __int64 v3; // rbx
   unsigned __int64 v4; // rcx
   unsigned __int64 v5; // rax
-  __int64 v6; // rdx
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v9; // eax
-  signed __int32 v10; // ett
+  signed __int32 v8; // eax
+  signed __int32 v9; // ett
 
   v2 = 0;
   if ( (KiFreezeFlag & 8) == 0 )
@@ -55,11 +54,10 @@ void __fastcall KeThawExecution(char a1)
     v5 = __readcr3();
     __writecr3(v5);
   }
-  KiEndDebugAccumulation((__int64)KeGetCurrentPrcb());
+  KiEndDebugAccumulation(KeGetCurrentPrcb());
   if ( KiIrqlFlags )
   {
-    LOBYTE(v6) = v3;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
   }
   __writecr8(v3);
   if ( a1 )
@@ -69,16 +67,16 @@ void __fastcall KeThawExecution(char a1)
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
-      v9 = *SchedulerAssist;
+      v8 = *SchedulerAssist;
       do
       {
-        v10 = v9;
-        v9 = _InterlockedCompareExchange(SchedulerAssist, v9 & 0xFFDFFFFF, v9);
+        v9 = v8;
+        v8 = _InterlockedCompareExchange(SchedulerAssist, v8 & 0xFFDFFFFF, v8);
       }
-      while ( v10 != v9 );
-      if ( (v9 & 0x200000) != 0 )
+      while ( v9 != v8 );
+      if ( (v8 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

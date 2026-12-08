@@ -13,10 +13,10 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
+__int64 __fastcall DpiFdoEnumChildDevices(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // r14
-  __int64 v2; // r15
+  char *DeviceExtension; // r14
+  _DEVICE_OBJECT *v2; // r15
   __int64 v3; // r13
   unsigned int v4; // ebx
   _DWORD *Pool2; // rax
@@ -49,10 +49,10 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
   unsigned int v34; // [rsp+B0h] [rbp+18h]
   unsigned int v35; // [rsp+B8h] [rbp+20h]
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   v2 = a1;
-  v3 = *(_QWORD *)(v1 + 40);
-  v4 = 28 * *(_DWORD *)(v1 + 2704) + 28;
+  v3 = *((_QWORD *)DeviceExtension + 5);
+  v4 = 28 * *((_DWORD *)DeviceExtension + 676) + 28;
   Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v4, 'trpD');
   v6 = Pool2;
   if ( !Pool2 )
@@ -63,7 +63,7 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
     goto LABEL_111;
   }
   memset(Pool2, 0, v4);
-  ChildRelations = DpiDxgkDdiQueryChildRelations(v3, *(_QWORD *)(v1 + 48), (__int64)v6, v4);
+  ChildRelations = DpiDxgkDdiQueryChildRelations(v3, *((_QWORD *)DeviceExtension + 6), (__int64)v6, v4);
   ChildDescriptor = ChildRelations;
   if ( ChildRelations < 0 )
   {
@@ -72,8 +72,8 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
     goto LABEL_111;
   }
   KeEnterCriticalRegion();
-  ExAcquireResourceExclusiveLite((PERESOURCE)(v1 + 3440), 1u);
-  KeWaitForSingleObject((PVOID)(v1 + 3544), Executive, 0, 0, 0LL);
+  ExAcquireResourceExclusiveLite((PERESOURCE)(DeviceExtension + 3440), 1u);
+  KeWaitForSingleObject(DeviceExtension + 3544, Executive, 0, 0, 0LL);
   v9 = -1;
   v30 = -1;
   v10 = -1;
@@ -82,10 +82,10 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
   v34 = -1;
   v33 = 0;
   v29 = 0;
-  *(_DWORD *)(v1 + 3616) = 0;
-  *(_WORD *)(v1 + 2724) = 257;
+  *((_DWORD *)DeviceExtension + 904) = 0;
+  *((_WORD *)DeviceExtension + 1362) = 257;
   v35 = 0;
-  for ( i = 0LL; (unsigned int)i < *(_DWORD *)(v1 + 2704); i = ++v35 )
+  for ( i = 0LL; (unsigned int)i < *((_DWORD *)DeviceExtension + 676); i = ++v35 )
   {
     v13 = 7 * i;
     v14 = v6[7 * i + 4];
@@ -101,10 +101,10 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
     v15 = v6[v13];
     if ( v15 == 1 )
     {
-      *(_BYTE *)(v1 + 2724) &= DxgkDWCloneCheckTargetID(v6[v13 + 6]);
+      DeviceExtension[2724] &= DxgkDWCloneCheckTargetID(v6[v13 + 6]);
       v16 = v6[v13 + 6];
       DXGGLOBAL::GetGlobal();
-      *(_BYTE *)(v1 + 2725) &= (v16 & 0xF0000000) == 0;
+      DeviceExtension[2725] &= (v16 & 0xF0000000) == 0;
       if ( *(_DWORD *)(v3 + 28) >= 0x104Fu )
       {
         v17 = v6[v13 + 1];
@@ -131,7 +131,7 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
             ++v29;
             v31 = v6[v13 + 6];
           }
-          else if ( !*(_BYTE *)(v1 + 1158) )
+          else if ( !DeviceExtension[1158] )
           {
             ChildDescriptor = -1073741637;
             WdLogSingleEntry1(2LL, -1073741637LL);
@@ -159,11 +159,11 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
         WdLogGlobalForLineNumber = 5914;
         goto LABEL_85;
       }
-      *(_DWORD *)(v1 + 3620) = v6[v13 + 6];
-      if ( *(_BYTE *)(*(_QWORD *)(v1 + 168) + 108LL) == (_BYTE)v11
-        && (*(_BYTE *)(v1 + 1153) == (_BYTE)v11 || *(_BYTE *)(v1 + 480) == (_BYTE)v11)
-        && *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 64) + 40LL) + 28LL) >= 0x4000u
-        && *(_BYTE *)(v1 + 2716) == (_BYTE)v11 )
+      *((_DWORD *)DeviceExtension + 905) = v6[v13 + 6];
+      if ( *(_BYTE *)(*((_QWORD *)DeviceExtension + 21) + 108LL) == (_BYTE)v11
+        && (DeviceExtension[1153] == (_BYTE)v11 || DeviceExtension[480] == (_BYTE)v11)
+        && *(_DWORD *)(*((_QWORD *)a1->DeviceExtension + 5) + 28LL) >= 0x4000u
+        && DeviceExtension[2716] == (_BYTE)v11 )
       {
         ChildDescriptor = -1073741637;
         WdLogSingleEntry1(2LL, -1073741637LL);
@@ -176,9 +176,9 @@ __int64 __fastcall DpiFdoEnumChildDevices(__int64 a1)
         v30 = v17;
         continue;
       }
-      if ( *(_BYTE *)(v1 + 2716) == (_BYTE)v11 )
+      if ( DeviceExtension[2716] == (_BYTE)v11 )
       {
-        v18 = RtlCompareMemory((const void *)(v1 + 544), &GUID_BUS_VMBUS, 0x10uLL);
+        v18 = RtlCompareMemory(DeviceExtension + 544, &GUID_BUS_VMBUS, 0x10uLL);
         v11 = 0LL;
         if ( v18 == 16 && byte_14016AE99 )
         {
@@ -235,12 +235,12 @@ LABEL_40:
           WdLogGlobalForLineNumber = 6042;
           goto LABEL_85;
         }
-        if ( *(_BYTE *)(*(_QWORD *)(v1 + 168) + 108LL) == (_BYTE)v11
-          && (*(_BYTE *)(v1 + 1153) == (_BYTE)v11 || *(_BYTE *)(v1 + 480) == (_BYTE)v11) )
+        if ( *(_BYTE *)(*((_QWORD *)DeviceExtension + 21) + 108LL) == (_BYTE)v11
+          && (DeviceExtension[1153] == (_BYTE)v11 || DeviceExtension[480] == (_BYTE)v11) )
         {
-          if ( *(_BYTE *)(v1 + 2716) == (_BYTE)v11 )
+          if ( DeviceExtension[2716] == (_BYTE)v11 )
           {
-            if ( *(_BYTE *)(v1 + 6401) == (_BYTE)v11 )
+            if ( DeviceExtension[6401] == (_BYTE)v11 )
             {
               ChildDescriptor = -1073741637;
               WdLogSingleEntry1(2LL, -1073741637LL);
@@ -253,9 +253,9 @@ LABEL_40:
         else
         {
 LABEL_53:
-          if ( *(_BYTE *)(v1 + 2716) == (_BYTE)v11
+          if ( DeviceExtension[2716] == (_BYTE)v11
             && byte_14016AE99 == (_BYTE)v11
-            && *(_BYTE *)(v1 + 6401) == (_BYTE)v11
+            && DeviceExtension[6401] == (_BYTE)v11
             && v10 != -1 )
           {
             ChildDescriptor = -1073741637;
@@ -307,7 +307,7 @@ LABEL_70:
         {
           v10 = v35;
           v34 = v35;
-          *(_DWORD *)(v1 + 3620) = v6[v13 + 6];
+          *((_DWORD *)DeviceExtension + 905) = v6[v13 + 6];
         }
         continue;
       }
@@ -335,7 +335,7 @@ LABEL_85:
       }
     }
   }
-  if ( *(_QWORD *)(v1 + 3320) == v11 )
+  if ( *((_QWORD *)DeviceExtension + 415) == v11 )
   {
     if ( v29 )
     {
@@ -359,7 +359,7 @@ LABEL_85:
   }
   if ( v25 )
   {
-    *(_DWORD *)(v1 + 3360) = v31;
+    *((_DWORD *)DeviceExtension + 840) = v31;
   }
   if ( v9 != -1 )
   {
@@ -371,23 +371,23 @@ LABEL_85:
     if ( v33 != (_BYTE)v11 )
     {
       WdLogSingleEntry1(2LL, 0LL);
-      *(_DWORD *)(v1 + 2744) |= 1u;
+      *((_DWORD *)DeviceExtension + 686) |= 1u;
       WdLogGlobalForLineNumber = 6240;
     }
   }
   v2 = a1;
-  if ( *(_BYTE *)(v1 + 1156) == 1 )
+  if ( DeviceExtension[1156] == 1 )
   {
-    DpiAcpiExposeInfo(a1);
+    DpiAcpiExposeInfo((__int64)a1);
   }
-  for ( j = 0; j < *(_DWORD *)(v1 + 2704); ++j )
+  for ( j = 0; j < *((_DWORD *)DeviceExtension + 676); ++j )
   {
     ChildDescriptor = DpiFdoCreateChildDescriptor(
-                        v1,
+                        (__int64)DeviceExtension,
                         v6[7 * j + 6],
                         1,
                         &v6[7 * j],
-                        (__int64)&v6[7 * j + 1],
+                        (_DXGK_CHILD_CAPABILITIES *)&v6[7 * j + 1],
                         v6[7 * j + 5]);
     if ( ChildDescriptor < 0 )
     {
@@ -395,8 +395,8 @@ LABEL_85:
     }
   }
 LABEL_110:
-  KeReleaseMutex((PRKMUTEX)(v1 + 3544), 0);
-  ExReleaseResourceLite((PERESOURCE)(v1 + 3440));
+  KeReleaseMutex((PRKMUTEX)(DeviceExtension + 3544), 0);
+  ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3440));
   KeLeaveCriticalRegion();
   if ( ChildDescriptor >= 0 )
   {

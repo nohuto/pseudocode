@@ -20,7 +20,11 @@ __int64 __fastcall VirtualDesktopGestureHandler::DelayInitialize(
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=(a1 + 4, a3);
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=(a1 + 5, a4);
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=(a1 + 6, a5);
-  wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(a1 + 7, a6);
-  wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(a1 + 8, *a7);
+  wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
+    a1 + 7,
+    (struct IUnknown *)a6);
+  wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
+    a1 + 8,
+    (struct IUnknown *)*a7);
   return 0LL;
 }

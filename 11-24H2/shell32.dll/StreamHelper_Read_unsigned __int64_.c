@@ -11,17 +11,17 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall StreamHelper_Read<unsigned __int64>(__int64 a1, __int64 *a2)
+__int64 __fastcall StreamHelper_Read<unsigned __int64>(__int64 a1, struct IStream *a2)
 {
-  __int64 v2; // rax
+  struct IStreamVtbl *lpVtbl; // rax
   int v3; // eax
   unsigned int v4; // ebx
   int v6; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  v2 = *a2;
+  lpVtbl = a2->lpVtbl;
   v6 = 0;
-  v3 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64, int *))(v2 + 24))(a2, a1, 8LL, &v6);
+  v3 = ((__int64 (__fastcall *)(struct IStream *, __int64, __int64, int *))lpVtbl->Read)(a2, a1, 8LL, &v6);
   v4 = v3;
   if ( v3 >= 0 )
   {

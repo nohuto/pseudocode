@@ -29,7 +29,7 @@ __int64 __fastcall GetStreamOfWICBitmapSourceWithOptions(
 
   ppv = a1;
   *a6 = 0LL;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&ppv);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&ppv);
   if ( ppv
     || (Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv),
         v8 = CoCreateInstance(&CLSID_WICImagingFactory2, 0LL, 1u, &GUID_ec5ec8a9_c395_4314_9c77_54d7a935ff70, &ppv),

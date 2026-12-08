@@ -21,7 +21,7 @@
 
 void __fastcall ADAPTER_DISPLAY::DestroyProtectedSession(DXGADAPTER **this, struct DXGPROTECTEDSESSION *a2)
 {
-  _EX_RUNDOWN_REF v4; // rcx
+  struct DXGPROTECTEDSESSION *v4; // rcx
   struct DXGPROTECTEDSESSION **v5; // rax
   int v6; // r8d
   _BYTE v7[16]; // [rsp+50h] [rbp-B8h] BYREF
@@ -57,14 +57,14 @@ void __fastcall ADAPTER_DISPLAY::DestroyProtectedSession(DXGADAPTER **this, stru
   }
   ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)a2 + 17);
   DXGPROTECTEDSESSIONMUTEX::DXGPROTECTEDSESSIONMUTEX((DXGPROTECTEDSESSIONMUTEX *)v7, (struct ADAPTER_DISPLAY *)this);
-  v4.Count = *(_QWORD *)a2;
+  v4 = *(struct DXGPROTECTEDSESSION **)a2;
   if ( *(struct DXGPROTECTEDSESSION **)(*(_QWORD *)a2 + 8LL) != a2
     || (v5 = (struct DXGPROTECTEDSESSION **)*((_QWORD *)a2 + 1), *v5 != a2) )
   {
     __fastfail(3u);
   }
-  *v5 = (struct DXGPROTECTEDSESSION *)v4.Count;
-  *(_QWORD *)(v4.Count + 8) = v5;
+  *v5 = v4;
+  *((_QWORD *)v4 + 1) = v5;
   if ( v7[8] )
   {
     DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v7);

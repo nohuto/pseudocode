@@ -15,47 +15,45 @@
  *     <none>
  */
 
-__int64 __fastcall MiRetardMdl(__int64 a1)
+__int64 __fastcall MiRetardMdl(struct _MDL *a1)
 {
-  __int64 *v1; // r10
+  struct _MDL *v1; // r10
   int v3; // r9d
-  __int64 *v4; // rdx
-  __int64 v5; // r11
-  __int64 *i; // rbx
-  __int16 v7; // cx
+  struct _MDL *v4; // rdx
+  __int64 Next; // r11
+  CSHORT *i; // rbx
+  CSHORT MdlFlags; // cx
   unsigned int v8; // r9d
   __int64 result; // rax
 
-  v1 = (__int64 *)(a1 + 48);
+  v1 = a1 + 1;
   v3 = 0;
-  v4 = (__int64 *)(a1
-                 + 8
-                 * (((((*(_DWORD *)(a1 + 32) + *(_DWORD *)(a1 + 44)) & 0xFFF)
-                    + (unsigned __int64)*(unsigned int *)(a1 + 40)
-                    + 4095) >> 12)
-                  + 6));
+  v4 = (struct _MDL *)((char *)a1
+                     + 8
+                     * ((((LODWORD(a1->StartVa) + a1->ByteOffset) & 0xFFF) + (unsigned __int64)a1->ByteCount + 4095) >> 12)
+                     + 48);
   do
   {
-    v5 = *v4;
-    for ( i = v4 + 1; v4 != v1; --v4 )
+    Next = (__int64)v4->Next;
+    for ( i = &v4->Size; v4 != v1; v4 = (struct _MDL *)((char *)v4 - 8) )
     {
-      *v4 = *(v4 - 1);
+      v4->Next = *(struct _MDL **)&v4[-1].ByteCount;
     }
-    ++v1;
+    v1 = (struct _MDL *)((char *)v1 + 8);
     ++v3;
-    *v4 = v5 & 0x7FFFFFFFFFFFFFFFLL;
-    v4 = i;
+    v4->Next = (struct _MDL *)(Next & 0x7FFFFFFFFFFFFFFFLL);
+    v4 = (struct _MDL *)i;
   }
-  while ( v5 >= 0 );
-  v7 = *(_WORD *)(a1 + 10);
+  while ( Next >= 0 );
+  MdlFlags = a1->MdlFlags;
   v8 = v3 << 12;
   result = v8;
-  *(_DWORD *)(a1 + 40) += v8;
-  *(_QWORD *)(a1 + 32) -= v8;
-  if ( (v7 & 1) != 0 )
+  a1->ByteCount += v8;
+  a1->StartVa = (char *)a1->StartVa - v8;
+  if ( (MdlFlags & 1) != 0 )
   {
-    *(_QWORD *)(a1 + 24) -= v8;
+    a1->MappedSystemVa = (char *)a1->MappedSystemVa - v8;
   }
-  *(_WORD *)(a1 + 10) = v7 & 0xFDFF;
+  a1->MdlFlags = MdlFlags & 0xFDFF;
   return result;
 }

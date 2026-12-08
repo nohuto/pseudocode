@@ -35,7 +35,7 @@ __int64 __fastcall GDIHelpers::AddBackgroundForIcon(
   const struct tagRECT *v21; // r8
   LONG cy; // r10d
   LONG cx; // r9d
-  unsigned int v24; // eax
+  LONG v24; // eax
   bool v25; // cc
   BLENDFUNCTION ftn[2]; // [rsp+60h] [rbp-A0h] BYREF
   void *ppvBits; // [rsp+68h] [rbp-98h] BYREF
@@ -97,18 +97,7 @@ __int64 __fastcall GDIHelpers::AddBackgroundForIcon(
           {
             cy = a5->cy;
           }
-          GdiAlphaBlend(
-            v11,
-            (*a3 - cx) / 2,
-            (int)(v24 - cy) / 2,
-            cx,
-            cy,
-            v13,
-            0,
-            0,
-            SDWORD1(pv[0]),
-            SDWORD2(pv[0]),
-            ftn[0]);
+          GdiAlphaBlend(v11, (*a3 - cx) / 2, (v24 - cy) / 2, cx, cy, v13, 0, 0, SDWORD1(pv[0]), SDWORD2(pv[0]), ftn[0]);
           *(_QWORD *)&ftn[0].BlendOp = 0LL;
           *v30 = (struct tagSIZE)v17;
           Microsoft::WRL::Wrappers::AutoSelectObject<HBITMAP__ *>::~AutoSelectObject<HBITMAP__ *>((__int64)v33);

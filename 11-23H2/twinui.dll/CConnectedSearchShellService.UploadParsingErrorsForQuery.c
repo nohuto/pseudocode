@@ -119,7 +119,7 @@ __int64 __fastcall CConnectedSearchShellService::UploadParsingErrorsForQuery(
               }
               v11 = lambda_c2a160b05f5ca89958184f2148a4ae63_::_lambda_c2a160b05f5ca89958184f2148a4ae63__0(
                       (__int64)v29,
-                      (volatile int *)&v30,
+                      &v30,
                       (__int64)v27,
                       (__int64 *)&v19,
                       (__int64)v25,

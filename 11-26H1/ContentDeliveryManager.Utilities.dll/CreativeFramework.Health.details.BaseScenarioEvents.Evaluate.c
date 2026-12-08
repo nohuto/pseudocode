@@ -123,7 +123,7 @@ void __fastcall CreativeFramework::Health::details::BaseScenarioEvents::Evaluate
   v23 = v11;
   ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::PlacementHealthEvaluation<unsigned short const *,unsigned short,unsigned __int64,unsigned char const &,unsigned short const *,unsigned short const *>(
     &v23,
-    (__int16 *)&SystemTimeAsFileTime,
+    &SystemTimeAsFileTime,
     &v25);
   v12 = *(_WORD *)(a1 + 160);
   v13 = (HKEY)(a1 + 177);
@@ -184,7 +184,7 @@ void __fastcall CreativeFramework::Health::details::BaseScenarioEvents::Evaluate
       v24 = v10;
       ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::ReportPlacementHealth<unsigned short const *,unsigned short,unsigned __int64,unsigned char const &,unsigned short const *,unsigned short const *>(
         &v24,
-        (__int16 *)&SystemTimeAsFileTime,
+        &SystemTimeAsFileTime,
         &v25);
     }
     else
@@ -207,7 +207,7 @@ void __fastcall CreativeFramework::Health::details::BaseScenarioEvents::Evaluate
       v24 = v10;
       ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::ReportSampledPlacementHealth<unsigned short const *,unsigned short,unsigned __int64,unsigned char const &,unsigned short const *,unsigned short const *>(
         &v24,
-        (__int16 *)&SystemTimeAsFileTime,
+        &SystemTimeAsFileTime,
         &v25);
     }
   }

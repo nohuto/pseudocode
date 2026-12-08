@@ -48,7 +48,7 @@ __int64 __fastcall MiSessionInsertImage(unsigned __int64 a1, __int64 *a2, __int6
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
   int v26; // eax
-  unsigned __int64 SessionVm; // [rsp+20h] [rbp-F8h]
+  _MMSUPPORT_FULL *SessionVm; // [rsp+20h] [rbp-F8h]
   unsigned __int64 v28; // [rsp+28h] [rbp-F0h]
   unsigned __int64 v29; // [rsp+30h] [rbp-E8h]
   __int64 v30[27]; // [rsp+40h] [rbp-D8h] BYREF
@@ -61,7 +61,7 @@ __int64 __fastcall MiSessionInsertImage(unsigned __int64 a1, __int64 *a2, __int6
   memset(v30, 0, 0x98uLL);
   v29 = KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25];
   v5 = *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(v29 + 366));
-  SessionVm = MiGetSessionVm();
+  SessionVm = (_MMSUPPORT_FULL *)MiGetSessionVm();
   Pool = MiAllocatePool(64LL, 0x60uLL, 0x69486D4Du);
   if ( !Pool )
   {
@@ -131,7 +131,7 @@ LABEL_19:
         SchedulerAssist[5] &= v26;
         if ( v22 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -181,7 +181,7 @@ LABEL_9:
       v20[5] &= v21;
       if ( v22 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
   }

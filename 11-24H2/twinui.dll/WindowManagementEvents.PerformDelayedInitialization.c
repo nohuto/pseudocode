@@ -23,7 +23,7 @@ __int64 __fastcall WindowManagementEvents::PerformDelayedInitialization(WindowMa
   v6.cbSize = 80;
   memset_0(&v6.style, 0, 0x4CuLL);
   v6.lpfnWndProc = (WNDPROC)CWRLImpWndProc<WindowManagementEvents>::s_WndProcBase;
-  v6.hInstance = &_ImageBase;
+  v6.hInstance = (HINSTANCE)&_ImageBase;
   v6.lpszClassName = L"WindowManagementEvents";
   v6.cbWndExtra = 8;
   RegisterClassExW(&v6);
@@ -38,7 +38,7 @@ __int64 __fastcall WindowManagementEvents::PerformDelayedInitialization(WindowMa
              0,
              HWND_MESSAGE,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (char *)this - 32);
   if ( !Window )
   {

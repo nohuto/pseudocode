@@ -16,7 +16,7 @@ void __fastcall CRectanglesShape::AddRect(CRectanglesShape *this, const __m128i 
 {
   __int64 v2; // rbx
   __m128i v4; // xmm6
-  __int64 v5; // rdx
+  _OWORD *v5; // rdx
   __int64 v6; // rcx
   unsigned __int64 v7; // rsi
   __int64 v8; // rcx
@@ -24,26 +24,25 @@ void __fastcall CRectanglesShape::AddRect(CRectanglesShape *this, const __m128i 
   unsigned __int64 v10; // r8
   _OWORD *v11; // r11
   __int64 v12; // rax
-  __int64 v13; // rax
-  _OWORD *v14; // r10
-  unsigned __int64 v15; // rdi
-  LPVOID v16; // rax
-  __int64 v17; // r8
-  const void *v18; // rdx
-  LPVOID v19; // rbx
-  CRectanglesShape *v20; // rcx
-  _OWORD *v21; // rdx
-  __int128 v22; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v23; // [rsp+30h] [rbp-58h]
-  __int128 v24; // [rsp+40h] [rbp-48h] BYREF
-  __int64 v25; // [rsp+50h] [rbp-38h]
+  _OWORD *v13; // r10
+  unsigned __int64 v14; // rdi
+  LPVOID v15; // rax
+  __int64 v16; // r8
+  const void *v17; // rdx
+  LPVOID v18; // rbx
+  CRectanglesShape *v19; // rcx
+  _OWORD *v20; // rdx
+  __int128 v21; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v22; // [rsp+30h] [rbp-58h]
+  __int128 v23; // [rsp+40h] [rbp-48h] BYREF
+  __int64 v24; // [rsp+50h] [rbp-38h]
 
   v2 = *((_QWORD *)this + 2);
   v4 = _mm_loadu_si128(a2);
-  v5 = *((_QWORD *)this + 3);
+  v5 = (_OWORD *)*((_QWORD *)this + 3);
   v6 = *((_QWORD *)this + 4);
-  v7 = (v5 - v2) >> 4;
-  if ( !((v6 - v5) >> 4) )
+  v7 = ((__int64)v5 - v2) >> 4;
+  if ( !((v6 - (__int64)v5) >> 4) )
   {
     if ( v7 + 1 < v7 )
     {
@@ -51,37 +50,37 @@ void __fastcall CRectanglesShape::AddRect(CRectanglesShape *this, const __m128i 
       __debugbreak();
       goto LABEL_19;
     }
-    v15 = detail::liberal_expansion_policy::expand(
+    v14 = detail::liberal_expansion_policy::expand(
             (detail::liberal_expansion_policy *)((v6 - v2) >> 4),
             (v6 - v2) >> 4,
             v7 + 1);
-    v16 = operator new[](saturated_mul(v15, 0x10uLL));
-    v17 = *((_QWORD *)this + 3);
-    v18 = (const void *)*((_QWORD *)this + 2);
-    *(_QWORD *)&v22 = v16;
-    v19 = v16;
-    *((_QWORD *)&v22 + 1) = v7;
-    v23 = 0LL;
-    v24 = v22;
-    v25 = 0LL;
+    v15 = operator new[](saturated_mul(v14, 0x10uLL));
+    v16 = *((_QWORD *)this + 3);
+    v17 = (const void *)*((_QWORD *)this + 2);
+    *(_QWORD *)&v21 = v15;
+    v18 = v15;
+    *((_QWORD *)&v21 + 1) = v7;
+    v22 = 0LL;
+    v23 = v21;
+    v24 = 0LL;
     std::move<std::move_iterator<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded> *>,stdext::checked_array_iterator<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded> *>>(
-      (__int64)&v22,
-      v18,
+      (__int64)&v21,
       v17,
-      &v24);
-    v20 = (CRectanglesShape *)*((_QWORD *)this + 2);
-    *((_QWORD *)this + 2) = v19;
-    if ( v20 == (CRectanglesShape *)((char *)this + 40) )
+      v16,
+      &v23);
+    v19 = (CRectanglesShape *)*((_QWORD *)this + 2);
+    *((_QWORD *)this + 2) = v18;
+    if ( v19 == (CRectanglesShape *)((char *)this + 40) )
     {
-      v20 = 0LL;
+      v19 = 0LL;
     }
-    operator delete(v20);
+    operator delete(v19);
     v2 = *((_QWORD *)this + 2);
-    v5 = v2 + 16 * v7;
+    v5 = (_OWORD *)(v2 + 16 * v7);
     *((_QWORD *)this + 3) = v5;
-    *((_QWORD *)this + 4) = v2 + 16 * v15;
+    *((_QWORD *)this + 4) = v2 + 16 * v14;
   }
-  v8 = (v5 - v2) >> 4;
+  v8 = ((__int64)v5 - v2) >> 4;
   v9 = 16 * v8;
   v10 = v8 - v7;
   v11 = (_OWORD *)(16 * v8 + v2);
@@ -89,18 +88,17 @@ void __fastcall CRectanglesShape::AddRect(CRectanglesShape *this, const __m128i 
   {
     goto LABEL_14;
   }
-  v12 = ((v5 - v2) >> 4) - v7;
+  v12 = (((__int64)v5 - v2) >> 4) - v7;
   if ( v10 > 1 )
   {
     v12 = 1LL;
   }
-  v13 = 16 * v12;
-  v14 = (_OWORD *)(v5 - v13);
-  if ( v5 != v5 - v13 )
+  v13 = &v5[-v12];
+  if ( v5 != v13 )
   {
-    v21 = (_OWORD *)(v5 - 16);
-    *v11 = *v21;
-    if ( v21 != v14 )
+    v20 = v5 - 1;
+    *v11 = *v20;
+    if ( v20 != v13 )
     {
 LABEL_14:
       _invalid_parameter_noinfo_noreturn();

@@ -105,7 +105,7 @@ char __fastcall NtfsPrepareComplexBuffers(
   char v79; // [rsp+51h] [rbp-D7h]
   char v80; // [rsp+52h] [rbp-D6h]
   char v81; // [rsp+53h] [rbp-D5h]
-  unsigned int v82; // [rsp+54h] [rbp-D4h]
+  signed int v82; // [rsp+54h] [rbp-D4h]
   __int16 v83; // [rsp+58h] [rbp-D0h]
   unsigned int v84; // [rsp+5Ch] [rbp-CCh]
   unsigned int v85; // [rsp+5Ch] [rbp-CCh]
@@ -127,7 +127,7 @@ char __fastcall NtfsPrepareComplexBuffers(
   LONGLONG v101; // [rsp+D8h] [rbp-50h] BYREF
   int v102[2]; // [rsp+E0h] [rbp-48h]
   ULONG UncompressedBufferSize[16]; // [rsp+E8h] [rbp-40h]
-  signed __int64 v106; // [rsp+148h] [rbp+20h] BYREF
+  __int64 v106; // [rsp+148h] [rbp+20h] BYREF
 
   v106 = a4;
   v7 = a4;
@@ -170,7 +170,7 @@ char __fastcall NtfsPrepareComplexBuffers(
     return 1;
   }
   v89 = -v84;
-  v96 = v89 & (v7 + (int)v82 + (unsigned __int64)a5);
+  v96 = v89 & (v7 + v82 + (unsigned __int64)a5);
   v15 = v96;
   v97 = v96;
   v16 = *(_BYTE *)(v88 + 488);
@@ -278,7 +278,7 @@ LABEL_47:
     v28 = v93;
     v29 = v93;
     v30 = v89;
-    v31 = (int)v82;
+    v31 = v82;
     goto LABEL_59;
   }
   IsCompressionUnitFullySparse = NtfsIsCompressionUnitFullySparse(v18, a3, v23);
@@ -288,8 +288,8 @@ LABEL_47:
     goto LABEL_57;
   }
   v29 = -*(_DWORD *)(v88 + 356) & (v7 + a5 + (__int64)(*(_DWORD *)(v88 + 356) - 1));
-  v31 = (int)v82;
-  v33 = v89 & ((int)v82 + v29);
+  v31 = v82;
+  v33 = v89 & (v82 + v29);
   if ( v29 < v33 )
   {
     v34 = -*(_DWORD *)(v88 + 356) & (v7 + a5 + (__int64)(*(_DWORD *)(v88 + 356) - 1));
@@ -308,7 +308,7 @@ LABEL_47:
         v37 = *(_QWORD *)v86 << v38;
       }
       v34 += v37;
-      v33 = v36 & ((int)v82 + v34);
+      v33 = v36 & (v82 + v34);
     }
     while ( v34 < v33 );
     v96 = v34;
@@ -318,7 +318,7 @@ LABEL_47:
     v22 = v87;
     v30 = v89;
 LABEL_57:
-    v31 = (int)v82;
+    v31 = v82;
     v29 = v96;
   }
   v28 = v93;
@@ -374,7 +374,7 @@ LABEL_72:
   {
     if ( *(_BYTE *)(v9 + 105) )
     {
-      NtfsAcquireSharedFcb(v18, *(_QWORD *)(a3 + 184), a3, 0);
+      NtfsAcquireSharedFcb((GUID *)v18, *(_QWORD *)(a3 + 184), a3, 0);
       *(_BYTE *)(v9 + 107) = 1;
     }
     v42 = *(_QWORD *)v102;
@@ -398,7 +398,7 @@ LABEL_72:
       }
       v45 = *(_BYTE *)(v88 + 488);
       v46 = v89 & ((v42 + v44 - v43) << v45);
-      v47 = v89 & ((int)v82 + ((v44 + v42) << v45));
+      v47 = v89 & (v82 + ((v44 + v42) << v45));
       v40 = *(_QWORD *)(v9 + 168);
       v48 = *(unsigned int *)(a3 + 456);
       if ( v48 > v40 - v46 )
@@ -453,7 +453,7 @@ LABEL_177:
     if ( v7 >= *(_QWORD *)(v9 + 168) )
     {
       LODWORD(v106) = *(_DWORD *)(v9 + 176) - *(_DWORD *)(v9 + 168);
-      NtfsAllocateCompressionBuffer(v18, a3, (__int64)a2, v9, (ULONG *)&v106, 1);
+      NtfsAllocateCompressionBuffer(v18, a3, a2, v9, (ULONG *)&v106, 1);
       *(_DWORD *)(v9 + 76) = v106 & -*(_DWORD *)(v88 + 364);
       goto LABEL_177;
     }
@@ -475,7 +475,7 @@ LABEL_177:
       }
     }
     LODWORD(v106) = v53;
-    NtfsAllocateCompressionBuffer(v18, a3, (__int64)a2, v9, (ULONG *)&v106, 0);
+    NtfsAllocateCompressionBuffer(v18, a3, a2, v9, (ULONG *)&v106, 0);
     NtfsPrepareSparseWriteBuffer(v18, v85, v54, v53, *(_QWORD *)(v9 + 48), *(_DWORD *)(v9 + 64), *(char **)(v9 + 32));
     if ( (a6 & 6) == 0
       && *(_DWORD *)(a3 + 256) == 128
@@ -555,7 +555,7 @@ LABEL_133:
     v60 = dword_140099B88;
   }
   LODWORD(v106) = v60;
-  NtfsAllocateCompressionBuffer(v18, a3, (__int64)a2, v9, (ULONG *)&v106, 0);
+  NtfsAllocateCompressionBuffer(v18, a3, a2, v9, (ULONG *)&v106, 0);
   v62 = NtfsPrepareCompressedWriteBuffer(v18, a3, (LARGE_INTEGER)v7, v61, UncompressedBufferSize[0], v9);
   *(_DWORD *)(v9 + 76) = v62;
   v63 = (unsigned int)(v62 + *(_DWORD *)(v59 + 480)) >> *(_DWORD *)(v59 + 488);
@@ -658,7 +658,7 @@ LABEL_178:
     LOBYTE(v106) = 0;
     if ( !*(_BYTE *)(v9 + 107) )
     {
-      NtfsAcquireSharedFcb(v18, *(_QWORD *)(a3 + 184), a3, 0);
+      NtfsAcquireSharedFcb((GUID *)v18, *(_QWORD *)(a3 + 184), a3, 0);
       *(_BYTE *)(v9 + 107) = 1;
       v73 = 1;
       LOBYTE(v106) = 1;

@@ -41,7 +41,7 @@
 void __fastcall UnderlayInstance::OnShuttingDownAsync__ResumeCoro_1(__int64 a1, __int64 a2, __int64 a3)
 {
   _WORD *v4; // r15
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rcx
   wil::ActivityThreadWatcher *v7; // rax
   __int64 *v8; // rbx
@@ -138,13 +138,13 @@ LABEL_15:
 LABEL_16:
         *(_QWORD *)(a1 + 680) = 0LL;
         v12 = *(_QWORD *)(a1 + 737);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v12 + 256), (__int64 *)(a1 + 680));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v12 + 256), (__int64 *)(a1 + 680));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 680));
         *(_QWORD *)(a1 + 688) = 0LL;
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v12 + 264), (__int64 *)(a1 + 688));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v12 + 264), (__int64 *)(a1 + 688));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 688));
         *(_QWORD *)(a1 + 696) = 0LL;
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v12 + 248), (__int64 *)(a1 + 696));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v12 + 248), (__int64 *)(a1 + 696));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 696));
         wil::details::ResetEvent(*(wil::details **)(v12 + 304), v13);
         wil::ActivityBase<GamingUnderlayHostTelemetryProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Stop(

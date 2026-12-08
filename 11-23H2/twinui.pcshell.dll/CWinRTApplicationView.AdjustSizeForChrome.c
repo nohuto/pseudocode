@@ -35,7 +35,7 @@ __int64 __fastcall CWinRTApplicationView::AdjustSizeForChrome(
     lambda_93f12587be75daec396af0a75fadd596_::operator()(&v12, (__int64)v15);
   }
   Microsoft::WRL::ComPtr<ApplicationViewManagement::CGlobals>::InternalRelease(&v15);
-  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, CWinRTApplicationView *, int *))(*(_QWORD *)v14 + 40LL))(
+  v6 = (*(__int64 (__fastcall **)(__int64, struct tagSIZE, _QWORD, CWinRTApplicationView *, int *))(*(_QWORD *)v14 + 40LL))(
          v14,
          *a2,
          a3,

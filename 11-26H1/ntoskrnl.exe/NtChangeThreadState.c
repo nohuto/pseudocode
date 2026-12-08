@@ -184,7 +184,7 @@ LABEL_19:
           v25 = ((unsigned __int64)v35 + 8) & -(__int64)((v35[0] & 2) != 0);
           if ( v18 != CurrentThread )
           {
-            KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+            KiLeaveCriticalRegionUnsafe(CurrentThread);
             v24 = 0;
           }
           v14 = PspSuspendThread((__int64)v18, Reserved, v25, 0LL);
@@ -245,7 +245,7 @@ LABEL_19:
     }
     KeAbPostRelease((ULONG_PTR)(v13 + 8));
 LABEL_42:
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     goto LABEL_43;
   }
 LABEL_45:

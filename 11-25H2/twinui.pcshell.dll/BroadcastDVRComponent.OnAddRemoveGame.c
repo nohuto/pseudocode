@@ -37,10 +37,10 @@ __int64 __fastcall BroadcastDVRComponent::OnAddRemoveGame(
   void *v24; // [rsp+40h] [rbp-10h] BYREF
   char v25; // [rsp+48h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
-  volatile signed __int32 *v27; // [rsp+80h] [rbp+30h] BYREF
+  BroadcastDVRComponent *v27; // [rsp+80h] [rbp+30h] BYREF
 
   v8 = 0;
-  v27 = (volatile signed __int32 *)this;
+  v27 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v27);
   v9 = 0;
   if ( a3 && a4 )
@@ -110,11 +110,11 @@ LABEL_8:
   v25 = v9;
   v14 = *((_DWORD *)this + 60);
   v15 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_525ae591d05ed530c7ae5511c000eda7_____lambda_525ae591d05ed530c7ae5511c000eda7___(
-          &v27,
+          (volatile signed __int32 **)&v27,
           (__int64)&v21);
   v16 = (__int64)*v15;
   *v15 = 0LL;
-  v17 = v27;
+  v17 = (volatile signed __int32 *)v27;
   if ( v27 )
   {
     v27 = 0LL;

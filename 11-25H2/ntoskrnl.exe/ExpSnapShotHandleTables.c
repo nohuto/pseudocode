@@ -28,7 +28,7 @@ __int64 __fastcall ExpSnapShotHandleTables(
 {
   struct _KTHREAD *CurrentThread; // rbp
   int v7; // r11d
-  unsigned int *v8; // r15
+  int *v8; // r15
   __int64 v10; // r10
   unsigned int v12; // esi
   __int64 *v13; // rbx
@@ -60,7 +60,7 @@ __int64 __fastcall ExpSnapShotHandleTables(
   v39 = a4;
   CurrentThread = KeGetCurrentThread();
   v7 = 8;
-  v8 = (unsigned int *)a5;
+  v8 = a5;
   Process = 0LL;
   v10 = 2LL;
   v36 = CurrentThread;
@@ -184,7 +184,7 @@ LABEL_19:
             v38 += 6;
           }
         }
-        else if ( a1 == ObpCaptureHandleInformationEx )
+        else if ( (char *)a1 == (char *)ObpCaptureHandleInformationEx )
         {
           v27 = *v8 + 40;
           *v8 = v27;

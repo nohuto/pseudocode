@@ -36,7 +36,7 @@ void __fastcall SharingUI::_UpdateAccName(SharingUI *this)
   {
     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                 (__int64)v15,
-                &_ImageBase,
+                (HINSTANCE)&_ImageBase,
                 2722LL,
                 *((_QWORD *)this + 36)) >= 0 )
     {

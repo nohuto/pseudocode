@@ -40,7 +40,7 @@ void __fastcall CDeviceGraphObjectCache::~CDeviceGraphObjectCache(CDeviceGraphOb
     CDeviceGraphObjectCache::ReleaseConnection(v2, *(_QWORD *)(*(_QWORD *)(v4 + 16) + 16LL));
   }
   ATL::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)this + 20);
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)this + 112);
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)((char *)this + 112));
   ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)this + 13);
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 64));
   ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)this + 7);

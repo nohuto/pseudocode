@@ -18,7 +18,7 @@
 _EX_RUNDOWN_REF *__fastcall ExpWnfEnumerateScopeInstances(__int64 a1, _EX_RUNDOWN_REF *a2, __int64 a3, __int64 a4)
 {
   __int64 v4; // rbx
-  __int64 v6; // rax
+  _EJOB *v6; // rax
   _QWORD *CurrentServerSiloGlobals; // rax
   struct _KLOCK_ENTRIES *v8; // r9
   __int64 v9; // rdx
@@ -36,7 +36,7 @@ _EX_RUNDOWN_REF *__fastcall ExpWnfEnumerateScopeInstances(__int64 a1, _EX_RUNDOW
   }
   else
   {
-    v6 = HalSystemVectorDispatchEntry(a1, a2, a3, a4);
+    v6 = (_EJOB *)HalSystemVectorDispatchEntry(a1, a2, a3, a4);
     CurrentServerSiloGlobals = PsGetServerSiloGlobals(v6);
   }
   v9 = CurrentServerSiloGlobals[110];

@@ -45,5 +45,5 @@ __int64 __fastcall PopQueryRemainingSystemIdleTime(int *a1, _DWORD *a2)
   {
     *a1 = -1;
   }
-  return PopReleaseRwLock(&PopSystemIdleLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
 }

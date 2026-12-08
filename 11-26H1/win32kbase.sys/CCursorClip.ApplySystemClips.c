@@ -28,7 +28,7 @@ char __fastcall CCursorClip::ApplySystemClips(CCursorClip *a1, POINT a2, char a3
   {
     *a5 |= 2u;
   }
-  if ( CCursorClip::BoundPointToRegions((__int64)a1, *a4, a3, (__int64)a4) )
+  if ( CCursorClip::BoundPointToRegions((__int64)a1, *a4, a3, a4) )
   {
     if ( a4->x != x )
     {

@@ -64,7 +64,7 @@ void __fastcall FsRtlReleaseFileForCcFlush(PFILE_OBJECT FileObject)
     v3 = 0LL;
     goto LABEL_10;
   }
-  FsFilterCtrlInit((__int64)v19, 250, (__int64)RelatedDeviceObject, v5, (__int64)FileObject, 0);
+  FsFilterCtrlInit((__int64)v19, 250, RelatedDeviceObject, v5, (__int64)FileObject, 0);
   v10 = FsFilterPerformCallbacks((__int64)v19, 0, 1, (_DWORD *)&v17 + 1);
   v2 = v10;
   if ( v10 < 0 )

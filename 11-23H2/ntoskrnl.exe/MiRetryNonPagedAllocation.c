@@ -76,7 +76,7 @@ __int64 MiRetryNonPagedAllocation()
       Timeout = (LARGE_INTEGER *)&Mi10Milliseconds;
     }
     KeResetEvent(&Object);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -93,7 +93,7 @@ __int64 MiRetryNonPagedAllocation()
         SchedulerAssist[5] &= v8;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -105,7 +105,7 @@ __int64 MiRetryNonPagedAllocation()
   }
   v1 = 1;
 LABEL_29:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v10 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -119,7 +119,7 @@ LABEL_29:
       v13[5] &= v14;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(v12);
+        KiRemoveSystemWorkPriorityKick((__int64)v12);
       }
     }
   }

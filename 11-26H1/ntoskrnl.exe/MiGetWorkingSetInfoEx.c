@@ -31,7 +31,7 @@ __int64 __fastcall MiGetWorkingSetInfoEx(__int64 a1, int a2, _QWORD *a3, unsigne
   char v21; // [rsp+59h] [rbp-A7h]
   __int64 v22; // [rsp+70h] [rbp-90h]
   __int64 v23; // [rsp+80h] [rbp-80h]
-  __int64 (__fastcall *v24)(); // [rsp+F8h] [rbp-8h]
+  __int64 (__fastcall *v24)(__int64, _QWORD *, int); // [rsp+F8h] [rbp-8h]
   __int128 *v25; // [rsp+108h] [rbp+8h]
   _KAPC_STATE ApcState; // [rsp+110h] [rbp+10h] BYREF
 
@@ -58,7 +58,7 @@ LABEL_3:
     v24 = MiQueryLeafPte;
     v20[0] = 32774;
     v25 = &v17;
-    v21 = MiLockWorkingSetShared(a1);
+    v21 = MiLockWorkingSetShared((_KPROCESS *)a1);
     if ( v8 && (*(_DWORD *)(v8 + 500) & 0x20) != 0 )
     {
       v13 = -1073741558;

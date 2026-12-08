@@ -16,14 +16,14 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-_QWORD *__fastcall IopDequeueIrpFromThread(_QWORD *a1)
+_QWORD *__fastcall IopDequeueIrpFromThread(IRP *a1)
 {
-  __int64 v1; // rdi
+  PETHREAD Thread; // rdi
   unsigned __int8 CurrentIrql; // si
   volatile signed __int32 *v4; // rbx
-  __int64 v5; // rdx
+  struct _LIST_ENTRY *Flink; // rdx
   _QWORD *result; // rax
-  _QWORD *v7; // rcx
+  struct _LIST_ENTRY *Blink; // rcx
   _DWORD *SchedulerAssist; // r8
   __int64 v9; // r9
   unsigned __int8 v10; // cl
@@ -33,10 +33,10 @@ _QWORD *__fastcall IopDequeueIrpFromThread(_QWORD *a1)
   bool v14; // zf
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  v1 = a1[19];
+  Thread = a1->Tail.Overlay.Thread;
   CurrentIrql = 0;
-  v4 = (volatile signed __int32 *)(v1 + 1496);
-  if ( v1 )
+  v4 = (volatile signed __int32 *)&Thread[1].WaitBlockFill11[24];
+  if ( Thread )
   {
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
@@ -53,31 +53,31 @@ _QWORD *__fastcall IopDequeueIrpFromThread(_QWORD *a1)
       }
       SchedulerAssist[5] |= v9;
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
     {
-      KiAcquireSpinLockInstrumented((volatile signed __int32 *)(v1 + 1496));
+      KiAcquireSpinLockInstrumented((volatile signed __int32 *)&Thread[1].WaitBlockFill11[24]);
     }
     else if ( _interlockedbittestandset64(v4, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(v1 + 1496));
+      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&Thread[1].WaitBlockFill11[24]);
     }
   }
-  v5 = a1[4];
-  result = a1 + 4;
-  v7 = (_QWORD *)a1[5];
-  if ( *(_QWORD **)(v5 + 8) != a1 + 4 || (_QWORD *)*v7 != result )
+  Flink = a1->ThreadListEntry.Flink;
+  result = &a1->ThreadListEntry.Flink;
+  Blink = a1->ThreadListEntry.Blink;
+  if ( Flink->Blink != &a1->ThreadListEntry || Blink->Flink != (struct _LIST_ENTRY *)result )
   {
     __fastfail(3u);
   }
-  *v7 = v5;
-  *(_QWORD *)(v5 + 8) = v7;
-  a1[5] = a1 + 4;
+  Blink->Flink = Flink;
+  Flink->Blink = Blink;
+  a1->ThreadListEntry.Blink = &a1->ThreadListEntry;
   *result = result;
-  if ( v1 )
+  if ( Thread )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
-      KiReleaseSpinLockInstrumented((volatile signed __int64 *)(v1 + 1496), retaddr);
+      KiReleaseSpinLockInstrumented((volatile signed __int64 *)&Thread[1].WaitBlock[0].Thread, retaddr);
     }
     else
     {
@@ -95,7 +95,7 @@ _QWORD *__fastcall IopDequeueIrpFromThread(_QWORD *a1)
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -8,9 +8,9 @@
  *     _tlgWriteTransfer_EtwWriteTransfer
  */
 
-void __fastcall PnpTraceRequestDeviceRemovalForReset(__int64 a1, int a2, int a3)
+void __fastcall PnpTraceRequestDeviceRemovalForReset(struct _DEVICE_OBJECT *a1, int a2, int a3)
 {
-  __int64 v5; // rcx
+  char *DeviceNode; // rcx
   __int16 **v6; // rbx
   __int64 *v7; // r8
   unsigned __int16 *v8; // r9
@@ -20,7 +20,7 @@ void __fastcall PnpTraceRequestDeviceRemovalForReset(__int64 a1, int a2, int a3)
   int v12; // [rsp+34h] [rbp-CCh] BYREF
   int v13; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v14; // [rsp+40h] [rbp-C0h] BYREF
-  _BYTE v15[32]; // [rsp+50h] [rbp-B0h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v15[2]; // [rsp+50h] [rbp-B0h] BYREF
   __int64 *v16; // [rsp+70h] [rbp-90h]
   __int64 v17; // [rsp+78h] [rbp-88h]
   _DWORD *v18; // [rsp+80h] [rbp-80h]
@@ -38,9 +38,9 @@ void __fastcall PnpTraceRequestDeviceRemovalForReset(__int64 a1, int a2, int a3)
   int *v30; // [rsp+E0h] [rbp-20h]
   __int64 v31; // [rsp+E8h] [rbp-18h]
 
-  if ( a1 && (v5 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL)) != 0 )
+  if ( a1 && (DeviceNode = (char *)a1->DeviceObjectExtension->DeviceNode) != 0LL )
   {
-    v6 = (__int16 **)(v5 + 64);
+    v6 = (__int16 **)(DeviceNode + 64);
   }
   else
   {
@@ -70,6 +70,6 @@ void __fastcall PnpTraceRequestDeviceRemovalForReset(__int64 a1, int a2, int a3)
     v29 = 4LL;
     v13 = a3;
     v31 = 4LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E06EA8, byte_140049BE5, 0LL, 0LL, 10, v15);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E06EA8, (unsigned __int8 *)byte_140049BE5, 0LL, 0LL, 0xAu, v15);
   }
 }

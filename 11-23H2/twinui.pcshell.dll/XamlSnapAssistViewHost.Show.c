@@ -221,7 +221,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, RECT *a2, int a3)
             (__int64 *)(a1 + 688),
             (__int64 *)(a1 + 680),
             &v51);
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 696), v20);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)(a1 + 696), v20);
     if ( v66 )
     {
       std::_Ref_count_base::_Decref(v66);
@@ -261,7 +261,7 @@ __int64 __fastcall XamlSnapAssistViewHost::Show(__int64 a1, RECT *a2, int a3)
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v51);
     }
-    if ( !LoadStringW(&_ImageBase, 0x32D6u, Buffer, 260) )
+    if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x32D6u, Buffer, 260) )
     {
       wil::details::in1diag3::_Throw_GetLastError(
         retaddr,

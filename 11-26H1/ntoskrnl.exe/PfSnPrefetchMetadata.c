@@ -134,7 +134,7 @@ __int64 __fastcall PfSnPrefetchMetadata(__int64 a1, int a2)
                     ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
                     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
                     v30 = 0LL;
-                    PfpPrefetchEntireDirectory(v23, (__int64)(v11 + 4), v36, (__int64)&v30, (__int64)&ObjectAttributes);
+                    PfpPrefetchEntireDirectory(v23, (__int64)(v11 + 4), v36, (__int64)&v30, &ObjectAttributes);
                     if ( (_QWORD)v30 && *(_DWORD *)(a1 + 120) < *(_DWORD *)(a1 + 124) )
                     {
                       v24 = v31;

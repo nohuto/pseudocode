@@ -27,7 +27,7 @@ __int64 __fastcall PnpSetObjectPropertyWorker(
   int v14; // ebx
   int v15; // eax
   HANDLE v16; // rdx
-  int v17; // r9d
+  HANDLE v17; // r9
   __int64 v19; // [rsp+30h] [rbp-58h]
   __int64 v20; // [rsp+40h] [rbp-48h]
   __int64 v21; // [rsp+48h] [rbp-40h]
@@ -51,9 +51,15 @@ __int64 __fastcall PnpSetObjectPropertyWorker(
     {
       if ( a3 >= 7 )
       {
-        v17 = a4;
+        v17 = (HANDLE)a4;
 LABEL_11:
-        PnpObjectRaisePropertyChangeEvent(a1, a2, a3, v17, (__int64)a5, a6);
+        PnpObjectRaisePropertyChangeEvent(
+          a1,
+          (unsigned __int16 *)a2,
+          a3,
+          (__int64)v17,
+          (__int64)a5,
+          (const DEVPROPKEY *)a6);
       }
     }
     else
@@ -71,14 +77,14 @@ LABEL_8:
         {
           goto LABEL_12;
         }
-        v17 = (int)Handle[0];
+        v17 = Handle[0];
         if ( a4 )
         {
-          v17 = a4;
+          v17 = (HANDLE)a4;
         }
         goto LABEL_11;
       }
-      v14 = PnpOpenObjectRegKey(a1, a2, a3, 33554439, 0, (__int64)Handle);
+      v14 = PnpOpenObjectRegKey((_QWORD *)a1, (unsigned __int16 *)a2, a3, 33554439, 0, (__int64)Handle);
       if ( v14 >= 0 )
       {
         v16 = Handle[0];

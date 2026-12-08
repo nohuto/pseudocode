@@ -95,7 +95,7 @@ __int64 __fastcall RaidInitializeAdapter(
   int v66; // [rsp+D0h] [rbp-30h] BYREF
   int v67; // [rsp+D4h] [rbp-2Ch] BYREF
   int v68; // [rsp+D8h] [rbp-28h] BYREF
-  __int128 v69; // [rsp+E0h] [rbp-20h] BYREF
+  UNICODE_STRING v69; // [rsp+E0h] [rbp-20h] BYREF
   UUID Uuid; // [rsp+F0h] [rbp-10h] BYREF
   _EVENT_DATA_DESCRIPTOR v71; // [rsp+100h] [rbp+0h] BYREF
   __int64 v72; // [rsp+110h] [rbp+10h]
@@ -106,7 +106,7 @@ __int64 __fastcall RaidInitializeAdapter(
   __int64 v77; // [rsp+138h] [rbp+38h]
   int *v78; // [rsp+140h] [rbp+40h]
   __int64 v79; // [rsp+148h] [rbp+48h]
-  __int128 *v80; // [rsp+150h] [rbp+50h]
+  UNICODE_STRING *v80; // [rsp+150h] [rbp+50h]
   __int64 v81; // [rsp+158h] [rbp+58h]
   int *v82; // [rsp+160h] [rbp+60h]
   __int64 v83; // [rsp+168h] [rbp+68h]
@@ -373,8 +373,8 @@ LABEL_12:
     {
       *(_DWORD *)(a1 + 4212) = v56;
     }
-    RaidDriverGetName(a3, (__int64)&v69);
-    *(_QWORD *)(a1 + 4656) = *((_QWORD *)&v69 + 1);
+    RaidDriverGetName(a3, &v69);
+    *(_QWORD *)(a1 + 4656) = v69.Buffer;
     RaidAllocateDeviceProperty(DeviceObject, v39, (_QWORD *)(a1 + 4664));
     *(_DWORD *)(a1 + 4864) = -1;
     v40 = RaidLogListSize;
@@ -424,7 +424,7 @@ LABEL_71:
       v76 = &v57;
       v56 = *v19;
       v78 = &v56;
-      *(_QWORD *)&v69 = *v21;
+      *(_QWORD *)&v69.Length = *v21;
       v80 = &v69;
       v49 = *(unsigned __int8 *)(a1 + 4828);
       v82 = &v49;

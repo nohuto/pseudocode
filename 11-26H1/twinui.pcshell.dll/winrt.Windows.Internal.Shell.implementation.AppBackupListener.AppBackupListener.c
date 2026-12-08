@@ -21,7 +21,7 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
         winrt::Windows::Internal::Shell::implementation::AppBackupListener *this)
 {
   _QWORD *v2; // rax
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   GUID v5; // [rsp+20h] [rbp-28h] BYREF
   char *v6; // [rsp+58h] [rbp+10h] BYREF
 
@@ -78,7 +78,7 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
     &v6);
   std::wstring::wstring((__int64)this + 480);
   std::wstring::wstring((__int64)this + 512);
-  v3 = winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v6);
+  v3 = (struct IUnknown *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v6);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 12, v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   v5 = GUID_2eea1178_e9d9_45a1_8d5c_aff70a8187f8;

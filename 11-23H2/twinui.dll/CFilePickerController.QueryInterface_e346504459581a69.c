@@ -24,7 +24,10 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CFilePickerController::QueryInterface(CFilePickerController *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CFilePickerController::QueryInterface(
+        CFilePickerController *this,
+        const struct _GUID *a2,
+        void **a3)
 {
   __int64 v3; // rax
   int CanCastTo; // ebx
@@ -41,7 +44,7 @@ __int64 __fastcall CFilePickerController::QueryInterface(CFilePickerController *
   }
   if ( v3 || **((_DWORD **)this + 38) == 3 )
   {
-    if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+    if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *v5 = v6;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);

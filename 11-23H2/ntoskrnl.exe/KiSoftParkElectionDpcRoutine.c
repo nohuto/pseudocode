@@ -49,7 +49,7 @@ void __fastcall KiSoftParkElectionDpcRoutine(__int64 a1, __int64 a2)
     }
     while ( v5 );
     KiReleaseParkSummaryLockExclusive(v4);
-    KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     v7 = v8[0];
     if ( v8[0] )
     {
@@ -65,12 +65,12 @@ void __fastcall KiSoftParkElectionDpcRoutine(__int64 a1, __int64 a2)
         }
         if ( (v5 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
         }
       }
       while ( v7 );
     }
-    KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     if ( CurrentPrcb->NextThread )
     {
       if ( !CurrentPrcb->DpcRoutineActive )

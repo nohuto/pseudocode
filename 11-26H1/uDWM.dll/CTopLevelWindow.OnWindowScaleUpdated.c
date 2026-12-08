@@ -15,7 +15,7 @@ void __fastcall CTopLevelWindow::OnWindowScaleUpdated(CTopLevelWindow *this)
 {
   int *v2; // rax
   int *v3; // rax
-  int v4; // [rsp+38h] [rbp+10h] BYREF
+  struct tagRECT v4; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4ThumbnailVisualDirtyFlags_CThumbnailVisual__0P__00__YA_AVDirtyFlags__XZ(&v4);
   CVisual::SetDirtyFlags(this, *v2);

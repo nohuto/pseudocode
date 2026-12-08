@@ -9,30 +9,31 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IOperationInterrupt,Microsoft::WRL::ChainInterfaces<Microsoft::WRL::MixIn<CByValueOperationInterrupt,CMarshalByValue,0>,IMarshal,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>::CanCastTo(
         __int64 a1,
-        _DWORD *a2)
+        _DWORD *a2,
+        __int64 a3)
 {
-  __int64 v2; // r8
-  _QWORD *v3; // r10
-  _DWORD *v4; // r11
-  __int64 v6; // r8
-  unsigned int v7; // r9d
-  _QWORD *v8; // r10
+  __int64 v3; // r8
+  _QWORD *v4; // r10
+  GUID *v5; // r11
+  __int64 v7; // r8
+  unsigned int v8; // r9d
+  _QWORD *v9; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_8f45ef43_0585_4881_a90d_f55d35ce7797) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_8f45ef43_0585_4881_a90d_f55d35ce7797) )
   {
-    *v3 = v2;
+    *v4 = v3;
     return 0LL;
   }
   else
   {
-    if ( InlineIsEqualGUID(v4, &GUID_00000003_0000_0000_c000_000000000046) )
+    if ( InlineIsEqualGUID(v5, &GUID_00000003_0000_0000_c000_000000000046) )
     {
-      *v8 = v6;
+      *v9 = v7;
     }
     else
     {
       return (unsigned int)-2147467262;
     }
-    return v7;
+    return v8;
   }
 }

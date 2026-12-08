@@ -20,7 +20,7 @@ __int64 __fastcall WheaAttemptClearPoison(__int64 a1, char a2, __int64 a3)
   memset(&WorkItem, 0, sizeof(WorkItem));
   if ( KeGetCurrentThread()->PreviousMode != 1 )
   {
-    return WheapAttemptPhysicalPageOffline((LARGE_INTEGER)a1, a1 >> 12, 0LL, a2, 1, 1, 0, a3);
+    return WheapAttemptPhysicalPageOffline((LARGE_INTEGER)a1, a1 >> 12, 0LL, a2, 1, 1, 0, (_WHEA_RECOVERY_CONTEXT *)a3);
   }
   *(_QWORD *)&v5[0].Header.Lock = a1;
   v5[0].Header.WaitListHead.Flink = (struct _LIST_ENTRY *)(a1 >> 12);

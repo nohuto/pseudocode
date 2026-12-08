@@ -10,11 +10,11 @@
  *     NetioRestoreNetBuffer
  */
 
-void __fastcall NetioRestoreNetBufferList(__int64 a1)
+void __fastcall NetioRestoreNetBufferList(PNET_BUFFER_LIST a1)
 {
-  _NET_BUFFER *i; // rbx
+  NET_BUFFER *i; // rbx
 
-  for ( i = *(_NET_BUFFER **)(a1 + 8); i; i = (_NET_BUFFER *)i->Link.Alignment )
+  for ( i = a1->FirstNetBuffer; i; i = (NET_BUFFER *)i->Link.Alignment )
   {
     NetioRestoreNetBuffer(i);
   }

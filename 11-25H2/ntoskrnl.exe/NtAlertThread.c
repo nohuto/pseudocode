@@ -27,7 +27,7 @@ NTSTATUS NtAlertThread(HANDLE ThreadHandle)
              0LL);
   if ( result >= 0 )
   {
-    KeAlertThread((__int64)Object, PreviousMode);
+    KeAlertThread((struct _KTHREAD *)Object, PreviousMode);
     ObfDereferenceObjectWithTag(Object, 'uSsP');
     return 0;
   }

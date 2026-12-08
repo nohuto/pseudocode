@@ -32,7 +32,7 @@ __int64 __fastcall SpStrokeAndFillPath(
         unsigned int a9,
         unsigned int a10)
 {
-  struct _XFORMOBJ *v11; // r12
+  XFORMOBJ *v11; // r12
   unsigned int v12; // r13d
   struct _PATHOBJ *v13; // rbx
   struct _SURFOBJ *v14; // rsi
@@ -184,7 +184,7 @@ LABEL_38:
       v11 = v34;
       if ( !(unsigned int)OffStrokeAndFillPath(
                             (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, POINTL *, MIX, FLONG))v27,
-                            (int *)&v31,
+                            &v31,
                             v14,
                             this,
                             v24,

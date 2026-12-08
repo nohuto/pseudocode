@@ -69,10 +69,10 @@ __int64 __fastcall USBCaptureStateChangePin(PKSPIN Pin, int a2, int a3)
     {
       if ( v12 == 1 )
       {
-        started = USBHwSelectStreamingAudioInterface((__int64)Pin, *(unsigned __int8 **)(v9 + 136));
+        started = USBHwSelectStreamingAudioInterface(Pin, *(unsigned __int8 **)(v9 + 136));
         if ( started >= 0 )
         {
-          started = USBType1SetSampleRate((__int64)Pin, *((_DWORD *)Context + 26));
+          started = USBType1SetSampleRate(Pin, *((_DWORD *)Context + 26));
           if ( started < 0 )
           {
             v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -90,7 +90,7 @@ __int64 __fastcall USBCaptureStateChangePin(PKSPIN Pin, int a2, int a3)
                 0x18u,
                 (GUID *)&WPP_f8dfd6848d2138a27d5dceb541a753eb_Traceguids);
             }
-            USBHwSelectStreamingAudioInterface((__int64)Pin, *(unsigned __int8 **)(v9 + 144));
+            USBHwSelectStreamingAudioInterface(Pin, *(unsigned __int8 **)(v9 + 144));
           }
         }
         else
@@ -113,7 +113,7 @@ __int64 __fastcall USBCaptureStateChangePin(PKSPIN Pin, int a2, int a3)
         }
         if ( !*((_BYTE *)Context + 47) && started >= 0 )
         {
-          started = USBCaptureStartTransfers((__int64)Pin, 0);
+          started = USBCaptureStartTransfers(Pin, 0);
           if ( started < 0 )
           {
             v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -152,7 +152,7 @@ __int64 __fastcall USBCaptureStateChangePin(PKSPIN Pin, int a2, int a3)
         }
         KeReleaseSpinLock((PKSPIN_LOCK)Context + 14, v16);
         USBCaptureWaitForWorkerComplete((__int64)Context, (_BYTE *)(v8 + 264), (_KEVENT *)(v8 + 272));
-        USBHwDataPipeReset((__int64)Pin);
+        USBHwDataPipeReset(Pin);
         v18 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)Context + 14);
         *(_QWORD *)(v8 + 144) = v8 + 136;
         *(_QWORD *)(v8 + 136) = v8 + 136;
@@ -161,7 +161,7 @@ __int64 __fastcall USBCaptureStateChangePin(PKSPIN Pin, int a2, int a3)
         KeReleaseSpinLock((PKSPIN_LOCK)Context + 14, v18);
         KeReleaseMutex((PRKMUTEX)(v8 + 168), 0);
       }
-      started = USBHwSelectStreamingAudioInterface((__int64)Pin, *(unsigned __int8 **)(v9 + 144));
+      started = USBHwSelectStreamingAudioInterface(Pin, *(unsigned __int8 **)(v9 + 144));
     }
   }
   v19 = 0;

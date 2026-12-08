@@ -17,7 +17,7 @@
 NTSTATUS LdrAddRefDll(ULONG Flags, PVOID DllHandle)
 {
   char v3; // si
-  __int64 v4; // rdi
+  _LDR_DATA_TABLE_ENTRY *v4; // rdi
   unsigned __int64 Root; // rax
   unsigned __int64 v6; // rcx
   __int64 v7; // rax
@@ -36,7 +36,7 @@ NTSTATUS LdrAddRefDll(ULONG Flags, PVOID DllHandle)
   }
   if ( DllHandle == LdrpSystemDllBase )
   {
-    v4 = LdrpNtDllDataTableEntry;
+    v4 = (_LDR_DATA_TABLE_ENTRY *)LdrpNtDllDataTableEntry;
     goto LABEL_19;
   }
   RtlAcquireSRWLockShared(&LdrpModuleDatatableLock);
@@ -81,11 +81,11 @@ LABEL_12:
   while ( Root );
   if ( Root )
   {
-    v4 = Root - 200;
+    v4 = (_LDR_DATA_TABLE_ENTRY *)(Root - 200);
     v7 = *(_QWORD *)(Root - 48);
     if ( *(_DWORD *)(v7 + 24) != -1 && (*(_BYTE *)(*(_QWORD *)v7 - 56LL) & 0x20) == 0 )
     {
-      _InterlockedIncrement((volatile signed __int32 *)(v4 + 276));
+      _InterlockedIncrement((volatile signed __int32 *)&v4->ReferenceCount);
     }
   }
 LABEL_18:
@@ -101,7 +101,7 @@ LABEL_19:
   }
   else
   {
-    Count = LdrpIncrementModuleLoadCount(v4, (char *)DllHandle);
+    Count = LdrpIncrementModuleLoadCount((__int64)v4, (char *)DllHandle);
   }
   v9 = Count;
   LdrpDereferenceModule((char *)v4);

@@ -14,7 +14,7 @@ __int64 __fastcall CBrowseForFolder::SetFilter(CBrowseForFolder *this, struct IU
 
   v2 = (char *)this + 80;
   v4 = 0;
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
   if ( a2 )
   {
     return ((__int64 (__fastcall *)(struct IUnknown *, GUID *, char *))a2->lpVtbl->QueryInterface)(

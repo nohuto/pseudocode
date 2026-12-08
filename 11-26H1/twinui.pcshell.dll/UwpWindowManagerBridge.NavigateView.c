@@ -19,7 +19,7 @@ __int64 __fastcall UwpWindowManagerBridge::NavigateView(__int64 a1, int a2, int 
   v7 = a2;
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 296) + 224LL))(*(_QWORD *)(a1 + 296));
   v4 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v6,
+         (HSTRING_HEADER *)v6,
          (__int64)&v7,
          (__int64)&v8,
          a1);

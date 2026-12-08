@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<UwpWindowManagerBr
   UwpWindowManagerBridge *v5; // rdi
   int v6; // ebx
   _DWORD *v7; // rcx
-  _DWORD *v8; // r9
+  GUID *v8; // r9
   const struct _GUID *v9; // rdx
   int CanCastTo; // eax
 
@@ -51,7 +51,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<UwpWindowManagerBr
         *a1 = v5;
         v6 = 0;
 LABEL_6:
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)*a1 + 8LL))(*a1);
         goto LABEL_7;
       }
       CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((UwpWindowManagerBridge *)((char *)v5 + 8), v9, a1);

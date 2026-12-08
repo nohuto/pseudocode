@@ -32,9 +32,9 @@ const void *__fastcall detail::vector_facade<CRenderingTechniqueFragment::Surfac
   unsigned __int64 v16; // rdi
   LPVOID v17; // rbx
   __int64 v18; // r8
-  _QWORD *v19; // rdx
+  void *v19; // rdx
   __int64 *v20; // rcx
-  _QWORD *v21; // rdx
+  __int64 v21; // rdx
   __int128 v22; // [rsp+20h] [rbp-60h] BYREF
   __int64 v23; // [rsp+30h] [rbp-50h]
   __int128 v24; // [rsp+40h] [rbp-40h] BYREF
@@ -61,7 +61,7 @@ const void *__fastcall detail::vector_facade<CRenderingTechniqueFragment::Surfac
     v17 = operator new[](saturated_mul(v16, 0xCuLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v22, (__int64)v17, v14);
     v18 = a1[1];
-    v19 = (_QWORD *)*a1;
+    v19 = (void *)*a1;
     v24 = v22;
     v25 = v23;
     std::uninitialized_move<std::move_iterator<CoordMap::RampPair *>,stdext::checked_array_iterator<CoordMap::RampPair *>>(
@@ -77,9 +77,9 @@ const void *__fastcall detail::vector_facade<CRenderingTechniqueFragment::Surfac
       v20 = 0LL;
     }
     operator delete(v20);
-    v21 = (_QWORD *)*a1;
+    v21 = *a1;
     a1[1] = *a1 + 12 * v14;
-    a1[2] = (__int64)v21 + 12 * v16;
+    a1[2] = v21 + 12 * v16;
     std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v27);
   }
   v7 = *a1;

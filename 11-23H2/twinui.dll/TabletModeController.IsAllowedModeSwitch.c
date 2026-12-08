@@ -13,11 +13,11 @@ char __fastcall TabletModeController::IsAllowedModeSwitch(__int64 a1, int a2)
 {
   char v4; // bl
   BOOL v5; // edi
-  bool v6; // di
+  char v6; // di
   LSTATUS ValueW; // eax
   signed int v8; // edx
   bool v9; // zf
-  LPWSTR StringSid[4]; // [rsp+40h] [rbp-20h] BYREF
+  HSTRING_HEADER StringSid; // [rsp+40h] [rbp-20h] BYREF
   DWORD pdwType; // [rsp+80h] [rbp+20h] BYREF
   unsigned int pvData; // [rsp+88h] [rbp+28h] BYREF
   DWORD pcbData; // [rsp+90h] [rbp+30h] BYREF
@@ -37,10 +37,10 @@ char __fastcall TabletModeController::IsAllowedModeSwitch(__int64 a1, int a2)
     {
       return v4;
     }
-    memset(StringSid, 0, 24);
-    v5 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, StringSid) >= 0
-      && IsUserSidAssignedAccessMultiApp(StringSid[0]);
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)StringSid);
+    memset(&StringSid, 0, sizeof(StringSid));
+    v5 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, (LPWSTR *)&StringSid) >= 0
+      && IsUserSidAssignedAccessMultiApp((unsigned __int16 *)StringSid.Reserved.Reserved1);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
     if ( !v5 )
     {
       return v4;

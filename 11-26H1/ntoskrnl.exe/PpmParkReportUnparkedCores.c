@@ -14,9 +14,9 @@ void PpmParkReportUnparkedCores()
     if ( (unsigned int)RtlSubtractAffinityEx(
                          &PpmPerfChangedCoreParkingMask,
                          &PpmPerfNewCoreParkingMask,
-                         (__int64)PpmPerfNewUnparkedMask) )
+                         (struct _KAFFINITY_EX *)PpmPerfNewUnparkedMask) )
     {
-      PpmCheckQueuePhaseActions((__int64)PpmPerfNewUnparkedMask, 1);
+      PpmCheckQueuePhaseActions((struct _KAFFINITY_EX *)PpmPerfNewUnparkedMask, 1);
     }
   }
 }

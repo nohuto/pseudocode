@@ -79,7 +79,7 @@ LABEL_5:
       {
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           *((_QWORD **)this + 69),
-          (__int64)v13);
+          (struct IInspectable *)v13);
         *((_QWORD *)this + 69) += 8LL;
       }
     }

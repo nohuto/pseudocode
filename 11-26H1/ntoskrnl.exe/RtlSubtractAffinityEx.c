@@ -24,12 +24,12 @@
  *     ?RtlpSubtractAffinityExNoResult@@YAKPEAU_KAFFINITY_EX@@0@Z
  */
 
-__int64 __fastcall RtlSubtractAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFINITY_EX *a2, __int64 a3)
+__int64 __fastcall RtlSubtractAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFINITY_EX *a2, struct _KAFFINITY_EX *a3)
 {
   unsigned __int16 Count; // r9
   unsigned __int16 v6; // ax
   unsigned __int16 v7; // cx
-  unsigned __int16 v8; // r11
+  unsigned __int16 Size; // r11
   unsigned int v9; // r10d
   unsigned __int16 i; // dx
   bool v11; // zf
@@ -43,45 +43,45 @@ __int64 __fastcall RtlSubtractAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFI
   Count = a1->Count;
   v6 = a2->Count;
   v7 = Count;
-  v8 = *(_WORD *)(a3 + 2);
-  *(_WORD *)a3 = Count;
+  Size = a3->Size;
+  a3->Count = Count;
   if ( Count >= v6 )
   {
     v7 = v6;
   }
   v9 = 0;
-  if ( Count > v8 )
+  if ( Count > Size )
   {
-    *(_WORD *)a3 = v8;
+    a3->Count = Size;
   }
-  if ( v7 <= v8 )
+  if ( v7 <= Size )
   {
-    v8 = v7;
+    Size = v7;
   }
-  for ( i = 0; i < v8; ++i )
+  for ( i = 0; i < Size; ++i )
   {
     v11 = (a1->Bitmap[i] & ~a2->Bitmap[i]) == 0;
-    *(_QWORD *)(a3 + 8LL * i + 8) = a1->Bitmap[i] & ~a2->Bitmap[i];
+    a3->Bitmap[i] = a1->Bitmap[i] & ~a2->Bitmap[i];
     if ( !v11 )
     {
       v9 = 1;
     }
   }
-  while ( i < *(_WORD *)a3 )
+  while ( i < a3->Count )
   {
     v14 = a1->Bitmap[i];
-    *(_QWORD *)(a3 + 8LL * i + 8) = v14;
+    a3->Bitmap[i] = v14;
     if ( v14 )
     {
       v9 = 1;
     }
     ++i;
   }
-  *(_DWORD *)(a3 + 4) = 0;
-  while ( i < *(_WORD *)(a3 + 2) )
+  a3->Reserved = 0;
+  while ( i < a3->Size )
   {
     v12 = i++;
-    *(_QWORD *)(a3 + 8 * v12 + 8) = 0LL;
+    a3->Bitmap[v12] = 0LL;
   }
   return v9;
 }

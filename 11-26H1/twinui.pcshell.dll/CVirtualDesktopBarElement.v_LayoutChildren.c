@@ -31,7 +31,7 @@ void __fastcall CVirtualDesktopBarElement::v_LayoutChildren(CVirtualDesktopBarEl
   __int32 v12; // ecx
   __int64 v13; // [rsp+38h] [rbp-29h] BYREF
   __int64 v14; // [rsp+40h] [rbp-21h] BYREF
-  __int64 v15[2]; // [rsp+48h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+48h] [rbp-19h] BYREF
   __m128i v16; // [rsp+58h] [rbp-9h] BYREF
   __int64 v17; // [rsp+68h] [rbp+7h] BYREF
   int v18; // [rsp+70h] [rbp+Fh]
@@ -41,7 +41,7 @@ void __fastcall CVirtualDesktopBarElement::v_LayoutChildren(CVirtualDesktopBarEl
 
   v17 = *((_QWORD *)this + 28);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v17);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v15, &v17, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v15, &v17, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
   v2 = (__int64 *)*((_QWORD *)this + 11);
   v3 = *v2;
@@ -105,5 +105,5 @@ LABEL_8:
   v20.m128i_i32[2] -= v12;
   (*(void (__fastcall **)(_QWORD, __m128i *))(**((_QWORD **)this + 93) + 104LL))(*((_QWORD *)this + 93), &v20);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v15);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v15);
 }

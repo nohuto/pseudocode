@@ -41,8 +41,8 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::LaunchRemote
   int v14; // [rsp+38h] [rbp-71h] BYREF
   __int64 v15; // [rsp+40h] [rbp-69h] BYREF
   __int64 v16; // [rsp+48h] [rbp-61h] BYREF
-  __int64 v17; // [rsp+50h] [rbp-59h] BYREF
-  __int128 v18; // [rsp+58h] [rbp-51h] BYREF
+  struct IObjectArray *v17; // [rsp+50h] [rbp-59h] BYREF
+  struct tagRECT v18; // [rsp+58h] [rbp-51h] BYREF
   __int64 v19; // [rsp+68h] [rbp-41h] BYREF
   __int64 v20; // [rsp+70h] [rbp-39h] BYREF
   int v21[2]; // [rsp+78h] [rbp-31h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::LaunchRemote
   char v31; // [rsp+128h] [rbp+7Fh] BYREF
 
   v18 = 0LL;
-  tip::tip_test<_tip_LaunchRemoteDesktopUriHandlerTest>::start_and_watch_errors((__int64 *)&v18, (__int64)v26);
+  tip::tip_test<_tip_LaunchRemoteDesktopUriHandlerTest>::start_and_watch_errors((__int64 *)&v18.left, (__int64)v26);
   tip::tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>::~tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>((__int64)&v18);
   wil::CoCreateInstance<IServiceProvider,wil::err_exception_policy>((__int64 *)v21, &CLSID_ImmersiveShell);
   v13 = 0LL;
@@ -126,12 +126,12 @@ LABEL_13:
         if ( v5 >= 0 )
         {
           v17 = 0LL;
-          v6 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v16 + 56LL))(v16, &v17);
+          v6 = (*(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v16 + 56LL))(v16, &v17);
           v3 = v6;
           if ( v6 >= 0 )
           {
             details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-              (__int64)&v18,
+              &v18,
               v17);
             details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
               (__int64)&v22,
@@ -140,15 +140,15 @@ LABEL_13:
             details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
               (__int64)v25,
               (__int64)&v18,
-              SDWORD2(v18));
+              v18.right);
             while ( 1 )
             {
               if ( (_DWORD)v22 == LODWORD(v25[0]) && v24 == v25[2] )
               {
                 std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(v25);
                 std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(&v22);
-                Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>((__int64 *)&v18);
-                winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(&v17);
+                Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>((__int64 *)&v18.left);
+                winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v17);
                 winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(&v16);
                 goto LABEL_27;
               }
@@ -220,7 +220,7 @@ LABEL_39:
             Microsoft::WRL::ComPtr<IShellRotationManager>::~ComPtr<IShellRotationManager>(&v20);
             std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(v25);
             std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(&v22);
-            Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>((__int64 *)&v18);
+            Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>((__int64 *)&v18.left);
           }
           else
           {
@@ -230,7 +230,7 @@ LABEL_39:
               (__int64)"pcshell\\twinui\\cloudpc\\lib\\launchremotedesktopurihandler.cpp",
               (const char *)(unsigned int)v6);
           }
-          winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(&v17);
+          winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v17);
         }
         else
         {

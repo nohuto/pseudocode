@@ -40,14 +40,10 @@ void LogError(STRSAFE_LPCWSTR pszFormat, ...)
   v6 = va_arg(va1, _QWORD);
   memset_0(pszDest, 0, sizeof(pszDest));
   StringVPrintfWorkerW(pszDest, 0x400uLL, v2, pszFormat, va);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xBu,
-      (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids,
-      pszDest);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, pszDest);
   }
 }

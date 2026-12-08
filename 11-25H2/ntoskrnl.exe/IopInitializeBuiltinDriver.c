@@ -37,7 +37,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
         unsigned __int8 a5,
         _QWORD *a6)
 {
-  unsigned __int16 *p_Length; // r12
+  UNICODE_STRING *v6; // r12
   char PreviousMode; // cl
   int inserted; // edi
   char *v12; // rbx
@@ -49,11 +49,11 @@ __int64 __fastcall IopInitializeBuiltinDriver(
   _WORD *Pool2; // rax
   _WORD *v19; // rdi
   __int64 v20; // r15
-  unsigned __int64 v21; // rax
-  _WORD *v22; // rcx
+  unsigned __int64 Length; // rax
+  wchar_t *Buffer; // rcx
   unsigned __int16 v23; // r12
-  _WORD *v24; // rdi
-  _WORD *j; // rdi
+  wchar_t *v24; // rdi
+  wchar_t *j; // rdi
   PVOID v26; // rax
   UNICODE_STRING *v27; // r13
   UNICODE_STRING *v28; // r8
@@ -73,7 +73,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
   UNICODE_STRING *v43; // [rsp+F8h] [rbp+5Fh]
 
   v43 = a2;
-  p_Length = &a2->Length;
+  v6 = a2;
   Handle = 0LL;
   Object = 0LL;
   v40[0] = 48LL;
@@ -149,24 +149,24 @@ LABEL_13:
     v19[(unsigned __int64)*a1 >> 1] = 0;
   }
   v20 = *((_QWORD *)v12 + 6);
-  if ( !p_Length || (v21 = *p_Length, !(_WORD)v21) )
+  if ( !v6 || (Length = v6->Length, !(_WORD)Length) )
   {
     *(_QWORD *)(v20 + 32) = 0LL;
     *(_DWORD *)(v20 + 24) = 0;
     goto LABEL_32;
   }
-  v22 = (_WORD *)*((_QWORD *)p_Length + 1);
+  Buffer = v6->Buffer;
   v23 = 0;
-  v24 = &v22[v21 >> 1];
+  v24 = &Buffer[Length >> 1];
   if ( *(v24 - 1) != 92 )
   {
     v13 = 2LL;
   }
-  for ( j = &v24[v13 / 0xFFFFFFFFFFFFFFFEuLL]; j != v22; --j )
+  for ( j = &v24[v13 / 0xFFFFFFFFFFFFFFFEuLL]; j != Buffer; --j )
   {
     if ( *j == 92 )
     {
-      if ( ++j != v22 )
+      if ( ++j != Buffer )
       {
         goto LABEL_26;
       }
@@ -190,7 +190,7 @@ LABEL_26:
   *(_WORD *)(v20 + 26) = v23 + 2;
   v27->Length = v23;
   memmove(v26, j, v23);
-  p_Length = &v43->Length;
+  v6 = v43;
   v28 = v43;
   *((_WORD *)Object + ((unsigned __int64)v27->Length >> 1)) = 0;
   inserted = IopOpenRegistryKeyEx(&v37, 0LL, v28, 0xF003Fu);
@@ -217,7 +217,7 @@ LABEL_32:
       {
         if ( !a4 || !v36 || (inserted = MmReapplyBootPatchImports(*(_QWORD *)(a4 + 48)), inserted >= 0) )
         {
-          v30 = guard_dispatch_icall_no_overrides((__int64)v12, p_Length);
+          v30 = guard_dispatch_icall_no_overrides((__int64)v12, v6);
           inserted = v30;
           if ( v30 < 0 )
           {
@@ -262,7 +262,7 @@ LABEL_46:
   {
     if ( inserted != -1073741218 )
     {
-      PnpDriverLoadingFailed(0LL, *((_QWORD *)v12 + 6) + 24LL);
+      PnpDriverLoadingFailed(0LL, (UNICODE_STRING *)(*((_QWORD *)v12 + 6) + 24LL));
     }
     HeadlessKernelAddLogEntry(3u, 0LL);
     ObMakeTemporaryObject(v12);

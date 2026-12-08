@@ -52,7 +52,7 @@ void __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, __int16 a3)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   LockHandle.OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)&LockHandle);
     if ( v8 )

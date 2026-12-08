@@ -29,11 +29,8 @@ void PpmParkComputeDiff()
     RtlOrAffinityEx(
       &PpmPerfNewCoreParkingMask,
       (struct _KAFFINITY_EX *)(v3 + PpmParkNodes + 280),
-      (__int64)&PpmPerfNewCoreParkingMask);
-    RtlOrAffinityEx(
-      &PpmParkNewSoftParkingMask,
-      (struct _KAFFINITY_EX *)(v3 + v2 + 808),
-      (__int64)&PpmParkNewSoftParkingMask);
+      &PpmPerfNewCoreParkingMask);
+    RtlOrAffinityEx(&PpmParkNewSoftParkingMask, (struct _KAFFINITY_EX *)(v3 + v2 + 808), &PpmParkNewSoftParkingMask);
   }
   RtlpXorAffinityEx(
     &PpmPerfCoreParkingMask,

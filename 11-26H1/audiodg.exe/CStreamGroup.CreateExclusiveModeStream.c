@@ -26,15 +26,15 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
   struct SYSTEM_AUDIO_STREAM *v4; // rsi
   __int64 v7; // rcx
   const struct _tlgProvider_t *v8; // rax
-  int v9; // eax
+  int StreamInstance; // eax
   unsigned int v10; // ebx
-  __int64 v11; // rbx
+  struct IPropertyStore *v11; // rbx
   __int64 v12; // r8
   ATL::CAtlException *v14; // rbx
   __int64 v15; // [rsp+28h] [rbp-1A0h]
   __int64 v16; // [rsp+30h] [rbp-198h]
   __int64 v17; // [rsp+38h] [rbp-190h]
-  __int64 v18; // [rsp+50h] [rbp-178h] BYREF
+  struct IPropertyStore *v18; // [rsp+50h] [rbp-178h] BYREF
   char *v19; // [rsp+58h] [rbp-170h] BYREF
   _RTL_CRITICAL_SECTION *v20[2]; // [rsp+60h] [rbp-168h] BYREF
   GUID v21; // [rsp+70h] [rbp-158h] BYREF
@@ -66,18 +66,18 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
   v20[0] = (_RTL_CRITICAL_SECTION *)((char *)this + 200);
   v18 = 0LL;
   v21 = GUID_00000000_0000_0000_0000_000000000000;
-  v9 = CStreamInstance::CreateStreamInstance(
-         &v18,
-         *((_QWORD *)a2 + 14),
-         *((_DWORD *)a2 + 3),
-         *(_DWORD *)a2,
-         (__int64)this,
-         v15,
-         v16,
-         v17,
-         (__int128 *)&v21);
-  v10 = v9;
-  if ( v9 >= 0 )
+  StreamInstance = CStreamInstance::CreateStreamInstance(
+                     (__int64 *)&v18,
+                     *((_QWORD *)a2 + 14),
+                     *((_DWORD *)a2 + 3),
+                     *(_DWORD *)a2,
+                     (__int64)this,
+                     v15,
+                     v16,
+                     v17,
+                     (__int128 *)&v21);
+  v10 = StreamInstance;
+  if ( StreamInstance >= 0 )
   {
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 56));
     *(_QWORD *)&v21.Data1 = (char *)this + 56;
@@ -116,8 +116,8 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
       v4 = v22;
     }
     CSAutoLock<1>::~CSAutoLock<1>((_RTL_CRITICAL_SECTION **)&v21);
-    *((_QWORD *)v4 + 4) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 88LL))(v11);
-    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v18);
+    *((_QWORD *)v4 + 4) = ((__int64 (__fastcall *)(struct IPropertyStore *))v11->lpVtbl[1].GetCount)(v11);
+    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v18);
     CSAutoLock<1>::~CSAutoLock<1>(v20);
     CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
     EtwEventActivityIdControl(4u, &ActivityId);
@@ -127,9 +127,9 @@ __int64 __fastcall CStreamGroup::CreateExclusiveModeStream(
     retaddr,
     99LL,
     (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\streamgroup.cpp",
-    (const char *)(unsigned int)v9);
+    (const char *)(unsigned int)StreamInstance);
 LABEL_7:
-  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v18);
+  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v18);
   CSAutoLock<1>::~CSAutoLock<1>(v20);
 LABEL_11:
   CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);

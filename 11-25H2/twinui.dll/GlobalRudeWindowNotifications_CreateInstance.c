@@ -34,7 +34,7 @@ __int64 __fastcall GlobalRudeWindowNotifications_CreateInstance(int a1, const st
   {
     v7 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IGlobalRudeWindowNotificationService,IGlobalRudeWindowNotifications,Microsoft::WRL::FtmBase>>(
            (__int64)v13,
-           (__int64)a2,
+           a2,
            a3);
     v6 = v7;
     if ( v7 < 0 )

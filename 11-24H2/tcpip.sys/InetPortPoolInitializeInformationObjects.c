@@ -44,15 +44,16 @@ char __fastcall InetPortPoolInitializeInformationObjects(
   __int64 v32; // [rsp+88h] [rbp-78h] BYREF
   __int64 v33; // [rsp+90h] [rbp-70h] BYREF
   _EVENT_DATA_DESCRIPTOR v34; // [rsp+A0h] [rbp-60h] BYREF
-  _WORD *v35; // [rsp+C0h] [rbp-40h]
-  __int64 v36; // [rsp+C8h] [rbp-38h]
-  __int16 *v37; // [rsp+D0h] [rbp-30h]
-  __int64 v38; // [rsp+D8h] [rbp-28h]
-  _EVENT_DATA_DESCRIPTOR v39; // [rsp+E0h] [rbp-20h] BYREF
-  __int16 *v40; // [rsp+100h] [rbp+0h]
-  __int64 v41; // [rsp+108h] [rbp+8h]
-  _WORD *v42; // [rsp+110h] [rbp+10h]
-  __int64 v43; // [rsp+118h] [rbp+18h]
+  __int128 v35; // [rsp+B0h] [rbp-50h]
+  _WORD *v36; // [rsp+C0h] [rbp-40h]
+  __int64 v37; // [rsp+C8h] [rbp-38h]
+  __int16 *v38; // [rsp+D0h] [rbp-30h]
+  __int64 v39; // [rsp+D8h] [rbp-28h]
+  _EVENT_DATA_DESCRIPTOR v40; // [rsp+E0h] [rbp-20h] BYREF
+  __int16 *v41; // [rsp+100h] [rbp+0h]
+  __int64 v42; // [rsp+108h] [rbp+8h]
+  _WORD *v43; // [rsp+110h] [rbp+10h]
+  __int64 v44; // [rsp+118h] [rbp+18h]
 
   v12 = 0LL;
   LOBYTE(AllParameters) = a4;
@@ -85,11 +86,11 @@ char __fastcall InetPortPoolInitializeInformationObjects(
         if ( (unsigned int)dword_140229448 > 5 )
         {
           v29[0] = __ROR2__(AllParameters, 8);
-          v36 = 2LL;
-          v35 = v29;
+          v37 = 2LL;
+          v36 = v29;
           v30 = WORD1(Resource[1].ExclusiveWaiters);
-          v37 = &v30;
-          v38 = 2LL;
+          v38 = &v30;
+          v39 = 2LL;
           LOBYTE(AllParameters) = tlgWriteTransfer_EtwWriteTransfer(
                                     (__int64)&dword_140229448,
                                     byte_1401F853A,
@@ -105,8 +106,9 @@ char __fastcall InetPortPoolInitializeInformationObjects(
   if ( a5 )
   {
     LODWORD(v26) = v12;
-    memset(&v34, 0, 32);
+    v34 = 0LL;
     LODWORD(v25) = v12;
+    v35 = 0LL;
     *(_OWORD *)a5 = InetPortPoolExInformationObject;
     *(_OWORD *)(a5 + 16) = xmmword_140218240;
     *(_OWORD *)(a5 + 32) = xmmword_140218250;
@@ -114,8 +116,8 @@ char __fastcall InetPortPoolInitializeInformationObjects(
     *(_OWORD *)(a5 + 64) = xmmword_140218270;
     *(_OWORD *)(a5 + 80) = unk_140218280;
     *(_QWORD *)(a5 + 96) = qword_140218290;
-    v35 = 0LL;
-    LODWORD(v36) = 0;
+    v36 = 0LL;
+    LODWORD(v37) = 0;
     *(_QWORD *)(a5 + 24) = a12;
     LODWORD(v24) = 44;
     LODWORD(Process) = v12;
@@ -146,18 +148,18 @@ char __fastcall InetPortPoolInitializeInformationObjects(
         if ( (unsigned int)dword_140229448 > 5 )
         {
           v30 = __ROR2__(WORD2(Resource[1].ExclusiveWaiters), 8);
-          v41 = 2LL;
-          v40 = &v30;
+          v42 = 2LL;
+          v41 = &v30;
           v29[0] = HIWORD(Resource[1].ExclusiveWaiters);
-          v42 = v29;
-          v43 = 2LL;
+          v43 = v29;
+          v44 = 2LL;
           LOBYTE(AllParameters) = tlgWriteTransfer_EtwWriteTransfer(
                                     (__int64)&dword_140229448,
                                     byte_1401F8581,
                                     0LL,
                                     0LL,
                                     4u,
-                                    &v39);
+                                    &v40);
           v12 = 0LL;
         }
       }

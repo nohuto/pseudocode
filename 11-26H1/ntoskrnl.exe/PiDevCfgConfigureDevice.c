@@ -273,7 +273,7 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
   *(_QWORD *)v75 = *(_QWORD *)(a3 + 248);
   if ( *(_QWORD *)(a3 + 280) )
   {
-    if ( !PnpDuplicateUnicodeString((__int64)&v93, a3 + 272) )
+    if ( !PnpDuplicateUnicodeString(&v93, (UNICODE_STRING *)(a3 + 272)) )
     {
       goto LABEL_2;
     }
@@ -281,7 +281,7 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
   }
   if ( *(_QWORD *)(a3 + 296) )
   {
-    if ( !PnpDuplicateUnicodeString((__int64)&v94, a3 + 288) )
+    if ( !PnpDuplicateUnicodeString(&v94, (UNICODE_STRING *)(a3 + 288)) )
     {
       goto LABEL_2;
     }
@@ -289,7 +289,7 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
   }
   if ( *(_QWORD *)(a3 + 312) )
   {
-    if ( PnpDuplicateUnicodeString((__int64)&v95, a3 + 304) )
+    if ( PnpDuplicateUnicodeString(&v95, (UNICODE_STRING *)(a3 + 304)) )
     {
       Buffer = v95.Buffer;
       goto LABEL_14;
@@ -299,10 +299,10 @@ LABEL_2:
     goto LABEL_380;
   }
 LABEL_14:
-  if ( *(_QWORD *)(a3 + 328) && !PnpDuplicateUnicodeString((__int64)&v96, a3 + 320)
-    || *(_QWORD *)(a3 + 344) && !PnpDuplicateUnicodeString((__int64)&v97, a3 + 336)
-    || *(_QWORD *)(a3 + 360) && !PnpDuplicateUnicodeString((__int64)&v98, a3 + 352)
-    || *(_QWORD *)(a3 + 392) && !PnpDuplicateUnicodeString((__int64)&v99, a3 + 384) )
+  if ( *(_QWORD *)(a3 + 328) && !PnpDuplicateUnicodeString(&v96, (UNICODE_STRING *)(a3 + 320))
+    || *(_QWORD *)(a3 + 344) && !PnpDuplicateUnicodeString(&v97, (UNICODE_STRING *)(a3 + 336))
+    || *(_QWORD *)(a3 + 360) && !PnpDuplicateUnicodeString(&v98, (UNICODE_STRING *)(a3 + 352))
+    || *(_QWORD *)(a3 + 392) && !PnpDuplicateUnicodeString(&v99, (UNICODE_STRING *)(a3 + 384)) )
   {
     goto LABEL_2;
   }
@@ -1098,7 +1098,7 @@ LABEL_191:
     }
     goto LABEL_224;
   }
-  DriverConfiguration = PiDevCfgBuildIndirectString(a3, &UnicodeString.Length, (__int64)&v86, &v108);
+  DriverConfiguration = PiDevCfgBuildIndirectString(a3, &UnicodeString.Length, &v86, &v108);
   if ( DriverConfiguration < 0 )
   {
     goto LABEL_380;
@@ -1178,7 +1178,7 @@ LABEL_224:
     }
     goto LABEL_226;
   }
-  DriverConfiguration = PiDevCfgBuildIndirectString(a3, &v80.Length, (__int64)&v86, 0LL);
+  DriverConfiguration = PiDevCfgBuildIndirectString(a3, &v80.Length, &v86, 0LL);
   if ( DriverConfiguration < 0 )
   {
     goto LABEL_380;

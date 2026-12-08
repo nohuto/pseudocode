@@ -44,14 +44,14 @@ char __fastcall Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_PROTOCOL_LINK>(
   P = *a4;
   *a4 = 0LL;
   v9 = Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertAt(
-         a2,
+         (Ndis::BindStack *)a2,
          a3,
          (__int64 *)&P);
   v10 = (NDIS_BIND_LINK_BASE *)P;
   v11 = v9;
   if ( P )
   {
-    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)P + 10);
+    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)P + 10);
     NDIS_BIND_LINK_BASE::~NDIS_BIND_LINK_BASE(v10);
     ExFreePoolWithTag(v10, 'LtPB');
   }

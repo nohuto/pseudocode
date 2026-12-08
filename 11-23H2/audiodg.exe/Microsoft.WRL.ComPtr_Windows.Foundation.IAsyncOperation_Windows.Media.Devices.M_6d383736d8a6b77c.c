@@ -48,17 +48,17 @@
  */
 
 __int64 __fastcall Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(
-        __int64 *a1)
+        struct IUnknown *a1)
 {
   __int64 result; // rax
-  __int64 v3; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
 
   result = 0LL;
-  v3 = *a1;
-  if ( v3 )
+  lpVtbl = a1->lpVtbl;
+  if ( lpVtbl )
   {
-    *a1 = 0LL;
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+    a1->lpVtbl = 0LL;
+    return (*((__int64 (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
   }
   return result;
 }

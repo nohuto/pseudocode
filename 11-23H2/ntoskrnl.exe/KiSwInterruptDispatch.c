@@ -157,7 +157,7 @@ char __fastcall KiSwInterruptDispatch(__int64 a1, __int64 a2)
   __int64 v140; // rax
   void (__fastcall *v141)(_QWORD *, __int64, __int64, _QWORD *); // rax
   const signed __int32 *KernelDr7; // rax
-  int v143; // ecx
+  __int64 v143; // rcx
   int v144; // ecx
   int v145; // ecx
   int v146; // ecx
@@ -1000,9 +1000,9 @@ LABEL_201:
     KernelDr7 = *(const signed __int32 **)((char *)&KeGetCurrentPrcb()->MxCsr
                                          + *(_QWORD *)(*(_QWORD *)&MaxDataSize + 1616LL));
     _enable();
-    v143 = _bittest(KernelDr7, 0x18u);
+    LODWORD(v143) = _bittest(KernelDr7, 0x18u);
   }
-  if ( !KdpBootedNodebug && !(_BYTE)KdDebuggerNotPresent && !v143 )
+  if ( !KdpBootedNodebug && !(_BYTE)KdDebuggerNotPresent && !(_DWORD)v143 )
   {
     KernelDr7 = (const signed __int32 *)KiReadKernelDr7();
     if ( KernelDr7 )

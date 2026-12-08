@@ -29,12 +29,12 @@ void __fastcall CApplication::BeginBCMStartupLatencyGracePeriod(CApplication *th
   EnterCriticalSection((LPCRITICAL_SECTION)this + 11);
   v8 = v2;
   CApplication::CleanupBCMStartupLatencyGracePeriod(this);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x1Cu,
       &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids,
       *((const wchar_t **)this + 3));
@@ -71,11 +71,11 @@ void __fastcall CApplication::BeginBCMStartupLatencyGracePeriod(CApplication *th
     }
     if ( v5 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids, v5);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, &WPP_d2b18dfaf0d53a5ff7c874f5bc62056c_Traceguids, v5);
       }
       AudPolicyLogError("CApplication::BeginBCMStartupLatencyGracePeriod", 2197, v5);
     }

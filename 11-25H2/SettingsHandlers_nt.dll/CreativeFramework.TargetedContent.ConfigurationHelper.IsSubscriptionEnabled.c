@@ -23,7 +23,7 @@ bool __fastcall CreativeFramework::TargetedContent::ConfigurationHelper::IsSubsc
         CreativeFramework::TargetedContent::ConfigurationHelper *this,
         const unsigned __int16 *a2)
 {
-  bool v3; // r14
+  _BOOL8 v3; // r14
   __int64 v4; // rbx
   __int64 (__fastcall *v5)(__int64, _QWORD, int *); // rdi
   int v6; // eax
@@ -46,7 +46,7 @@ bool __fastcall CreativeFramework::TargetedContent::ConfigurationHelper::IsSubsc
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
 
   wil::ActivateInstance<Windows::Services::TargetedContent::Internal::ITargetedContentSubscriptionInternal>(&v22);
-  v3 = 0;
+  LOBYTE(v3) = 0;
   v17 = 0;
   v4 = v22;
   v5 = *(__int64 (__fastcall **)(__int64, _QWORD, int *))(*(_QWORD *)v22 + 56LL);

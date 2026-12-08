@@ -190,7 +190,7 @@ char __fastcall SepCommonAccessCheckEx(
   int v150; // ecx
   int v151; // edi
   __int64 v152; // rbx
-  char v153; // si
+  _BOOL8 v153; // rsi
   _DWORD *v154; // rax
   char v155; // [rsp+28h] [rbp-108h]
   _DWORD *v156; // [rsp+38h] [rbp-F8h]
@@ -573,7 +573,7 @@ LABEL_94:
   {
     goto LABEL_94;
   }
-  ScopedPolicySid = (void *)SepGetScopedPolicySid((__int64)v55);
+  ScopedPolicySid = (void *)SepGetScopedPolicySid(v55);
   if ( ScopedPolicySid )
   {
     Cap = SepRmReferenceFindCap(ScopedPolicySid, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v183);

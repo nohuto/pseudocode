@@ -12,7 +12,7 @@
 
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_ff60d577798ccf5571e56d997b218787_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::DevicePickerExperienceManager *,IInspectable *>>(
-        _QWORD *a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         __int64 a2,
         RTL_SRWLOCK *a3)
 {
@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_ff6
   volatile signed __int32 **v7; // r15
   struct IUnknown **v8; // rsi
   _QWORD *v9; // rbp
-  _QWORD *v10; // r14
+  _QWORD *Ptr; // r14
   int v11; // eax
   unsigned int v12; // ebx
   int MatchingRestrictedErrorInfo; // eax
@@ -38,11 +38,11 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_ff6
   {
     goto LABEL_20;
   }
-  v9 = (_QWORD *)a1[1];
-  v10 = (_QWORD *)*a1;
+  v9 = *(_QWORD **)&a1->Size;
+  Ptr = (_QWORD *)a1->Ptr;
   while ( 1 )
   {
-    v11 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD, _QWORD))(*v8)->lpVtbl[1].QueryInterface)(*v8, *v10, *v9);
+    v11 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD, _QWORD))(*v8)->lpVtbl[1].QueryInterface)(*v8, *Ptr, *v9);
     v5 = v11;
     if ( v11 == -2147417848 || v11 == -2147023174 || v11 == -1996357631 || v11 == -2147418105 || v11 == -2147418094 )
     {

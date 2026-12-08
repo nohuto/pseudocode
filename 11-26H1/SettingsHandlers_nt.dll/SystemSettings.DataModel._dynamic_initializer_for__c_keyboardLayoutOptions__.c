@@ -11,14 +11,14 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_keyboardLayoutOptions__()
 {
   std::wstring::wstring(
-    (__int64)&unk_1803A4A60,
+    (__int64)byte_1803A4A60,
     (__int64)L"SystemSettings_Accessibility_Narrator_KeyboardLayout_Modern");
-  dword_1803A4A80 = 1;
+  dword_1803A4A80[0] = 1;
   byte_1803A4A84 = 1;
   std::wstring::wstring(
     (__int64)&unk_1803A4A88,
     (__int64)L"SystemSettings_Accessibility_Narrator_KeyboardLayout_Classic");
   dword_1803A4AA8 = 0;
   byte_1803A4AAC = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_keyboardLayoutOptions__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_keyboardLayoutOptions__);
 }

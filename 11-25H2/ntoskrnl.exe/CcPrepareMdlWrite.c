@@ -71,7 +71,7 @@ void __stdcall CcPrepareMdlWrite(
   memset(&LockHandle, 0, sizeof(LockHandle));
   SharedCacheMap = (char *)FileObject->SectionObjectPointer->SharedCacheMap;
   v28 = SharedCacheMap;
-  if ( (FileObject->Flags & 0x10) == 0 && CcForceWriteThrough((__int64)FileObject, Length, (__int64)SharedCacheMap, 0) )
+  if ( (FileObject->Flags & 0x10) == 0 && CcForceWriteThrough(FileObject, Length, (__int64)SharedCacheMap, 0) )
   {
     RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
   }

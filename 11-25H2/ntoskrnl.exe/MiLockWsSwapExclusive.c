@@ -10,13 +10,13 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall MiLockWsSwapExclusive(__int64 a1, __int64 a2)
+char *__fastcall MiLockWsSwapExclusive(struct _KTHREAD *a1, __int64 a2)
 {
   unsigned __int64 *v2; // rdi
   char *result; // rax
   char *v4; // rbx
 
-  --*(_WORD *)(a1 + 486);
+  --a1->SpecialApcDisable;
   v2 = (unsigned __int64 *)(a2 + 1176);
   result = (char *)KeAbPreAcquire(a2 + 1176, 0LL);
   v4 = result;

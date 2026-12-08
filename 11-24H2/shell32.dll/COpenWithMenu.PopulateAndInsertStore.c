@@ -29,7 +29,7 @@ __int64 __fastcall COpenWithMenu::PopulateAndInsertStore(COpenWithMenu *this, HM
   void *v15; // rax
   UINT MenuItemCount; // eax
   void *v18; // [rsp+30h] [rbp-D0h] BYREF
-  LONG v19[2]; // [rsp+38h] [rbp-C8h] BYREF
+  struct tagSIZE v19; // [rsp+38h] [rbp-C8h] BYREF
   MENUITEMINFOW mi; // [rsp+40h] [rbp-C0h] BYREF
   LPWSTR pszIconFile[2]; // [rsp+90h] [rbp-70h] BYREF
   WCHAR Buffer[80]; // [rsp+A0h] [rbp-60h] BYREF
@@ -65,10 +65,10 @@ __int64 __fastcall COpenWithMenu::PopulateAndInsertStore(COpenWithMenu *this, HM
         CachedImageIndexW = Shell_GetCachedImageIndexW(pszIconFile[0], v11, v10);
         if ( CachedImageIndexW != -1 )
         {
-          v19[0] = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v12) + 56);
+          v19.cx = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v12) + 56);
           v18 = 0LL;
-          v19[1] = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v19[0]) + 60);
-          if ( (int)CreateBitmapFromIcon(0LL, CachedImageIndexW, v14, v19, &v18) >= 0 )
+          v19.cy = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v19.cx) + 60);
+          if ( (int)CreateBitmapFromIcon(0LL, CachedImageIndexW, v14, &v19, &v18) >= 0 )
           {
             v15 = v18;
             v18 = 0LL;

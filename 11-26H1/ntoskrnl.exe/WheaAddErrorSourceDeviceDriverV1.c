@@ -30,7 +30,7 @@ NTSTATUS WheaAddErrorSourceDeviceDriverV1(
   Configurationa.Uninitialize = Configuration->Uninitialize;
   Configurationa.Version = 2;
   *(_OWORD *)&Configurationa.LogTag = v10;
-  Configurationa.CreatorId = (GUID)DEFAULT_DEVICE_DRIVER_CREATOR_GUID;
-  Configurationa.PartitionId = (GUID)CPER_EMPTY_GUID;
+  Configurationa.CreatorId = DEFAULT_DEVICE_DRIVER_CREATOR_GUID;
+  Configurationa.PartitionId = CPER_EMPTY_GUID;
   return WheaAddErrorSourceDeviceDriver(Context, &Configurationa, NumBuffersToPreallocate);
 }

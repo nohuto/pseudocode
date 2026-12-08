@@ -273,7 +273,7 @@ LABEL_35:
   try
   {
     winrt::impl::resume_apartment_context::resume_apartment_context((winrt::impl::resume_apartment_context *)&hstringHeader);
-    winrt::impl::resume_apartment_context::operator=((__int64)this + 880, (__int64 *)&hstringHeader);
+    winrt::impl::resume_apartment_context::operator=((__int64)this + 880, &hstringHeader);
     if ( hstringHeader.Reserved.Reserved1 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&hstringHeader);
@@ -298,7 +298,7 @@ LABEL_35:
         &v41,
         (unsigned int **)v43);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 105, (__int64 *)&v41);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 105, (struct IUnknown *)&v41);
     if ( v41 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v41);

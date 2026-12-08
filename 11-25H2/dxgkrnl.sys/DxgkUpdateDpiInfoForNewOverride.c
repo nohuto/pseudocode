@@ -20,32 +20,28 @@ __int64 __fastcall DxgkUpdateDpiInfoForNewOverride(
 {
   unsigned int v4; // ebp
   int Win32DpiValues; // eax
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // rdi
+  __int64 v9; // rdi
   __int64 CurrentProcess; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rax
-  int v16; // eax
-  struct _UNICODE_STRING *v17; // r9
-  _BYTE v19[8]; // [rsp+50h] [rbp-38h] BYREF
-  _BYTE v20[40]; // [rsp+58h] [rbp-30h] BYREF
+  __int64 v11; // rax
+  int v12; // eax
+  struct _UNICODE_STRING *v13; // r9
+  _BYTE v15[8]; // [rsp+50h] [rbp-38h] BYREF
+  _BYTE v16[40]; // [rsp+58h] [rbp-30h] BYREF
 
   v4 = (unsigned int)a2;
-  memset(v20, 0, 32);
-  Win32DpiValues = QueryWin32DpiValues(0LL, (struct _DPI_SCALE_FACTOR_COLLECTION *)v20);
-  v11 = Win32DpiValues;
+  memset(v16, 0, 32);
+  Win32DpiValues = QueryWin32DpiValues(0LL, (struct _DPI_SCALE_FACTOR_COLLECTION *)v16);
+  v9 = Win32DpiValues;
   if ( Win32DpiValues >= 0 )
   {
-    v19[0] = 0;
-    v16 = DXGSESSIONMODECHANGELOCK::AcquireModeChangeLock((DXGSESSIONMODECHANGELOCK *)v19, 0);
-    v11 = v16;
-    if ( v16 >= 0 )
+    v15[0] = 0;
+    v12 = DXGSESSIONMODECHANGELOCK::AcquireModeChangeLock((DXGSESSIONMODECHANGELOCK *)v15, 0);
+    v9 = v12;
+    if ( v12 >= 0 )
     {
-      UpdateScaleFactorForOverride(a4, a3, (const struct _DPI_SCALE_FACTOR_COLLECTION *)v20);
-      LODWORD(v11) = DpiPersistence::WriteDpiToRegistry(this, (const struct _LUID *)v4, a3, v17);
-      if ( (int)v11 >= 0 && (*((_DWORD *)a4 + 23) & 0x20) != 0 )
+      UpdateScaleFactorForOverride(a4, a3, (const struct _DPI_SCALE_FACTOR_COLLECTION *)v16);
+      LODWORD(v9) = DpiPersistence::WriteDpiToRegistry(this, (const struct _LUID *)v4, a3, v13);
+      if ( (int)v9 >= 0 && (*((_DWORD *)a4 + 23) & 0x20) != 0 )
       {
         dword_14016CB00 = a3;
       }
@@ -53,37 +49,37 @@ __int64 __fastcall DxgkUpdateDpiInfoForNewOverride(
     }
     else
     {
-      WdLogSingleEntry1(2LL, v16);
+      WdLogSingleEntry1(2LL, v12);
       WdLogGlobalForLineNumber = 2373;
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Failed to acquire session mode change lock shared (Status = 0x%I64x)",
-        v11,
+        v9,
         0LL,
         0LL,
         0LL,
         0LL);
     }
-    DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v19);
+    DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v15);
   }
   else
   {
-    CurrentProcess = PsGetCurrentProcess(v10, v9);
-    WdLogSingleEntry2(2LL, v11, CurrentProcess);
+    CurrentProcess = PsGetCurrentProcess();
+    WdLogSingleEntry2(2LL, v9, CurrentProcess);
     WdLogGlobalForLineNumber = 2361;
-    v15 = PsGetCurrentProcess(v14, v13);
+    v11 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Couldn't obtain scale factor collection, Status=0x%I64x EPROCESS=0x%I64x",
+      v9,
       v11,
-      v15,
       0LL,
       0LL,
       0LL);
   }
-  return (unsigned int)v11;
+  return (unsigned int)v9;
 }

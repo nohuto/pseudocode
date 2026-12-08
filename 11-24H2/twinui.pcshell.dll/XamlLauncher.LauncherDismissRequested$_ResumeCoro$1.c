@@ -37,7 +37,7 @@ void __fastcall XamlLauncher::LauncherDismissRequested__ResumeCoro_1(char *a1)
   _QWORD *v7; // rax
   _QWORD *v8; // rax
   bool v9; // bl
-  __int64 *v10; // rcx
+  RTL_SRWLOCK *v10; // rcx
   _QWORD *v11; // rax
   __int64 *v12; // rax
   _QWORD *v13; // rax
@@ -46,7 +46,7 @@ void __fastcall XamlLauncher::LauncherDismissRequested__ResumeCoro_1(char *a1)
   __int64 *v16; // rax
   __int64 v17; // rax
   int v18; // eax
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v19; // rcx
+  char *v19; // rcx
   __int64 *v20; // rax
   __int64 *v21; // rax
   __int64 v22; // rdx
@@ -104,7 +104,7 @@ LABEL_10:
         XamlLauncher::RepairWNFStalenessIfNecessary(*(XamlLauncher **)(a1 + 209));
         *((_QWORD *)a1 + 6) = 0LL;
         v7 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-               (__int64 *)(*((_QWORD *)a1 + 24) + 208LL),
+               (RTL_SRWLOCK *)(*((_QWORD *)a1 + 24) + 208LL),
                (_QWORD *)a1 + 7);
         v8 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
                (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v7,
@@ -115,7 +115,7 @@ LABEL_10:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 64));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));
         *((_QWORD *)a1 + 24) = a1 + 9;
-        v10 = (__int64 *)(a1 + 217);
+        v10 = (RTL_SRWLOCK *)(a1 + 217);
         if ( v9 )
         {
           v31 = *(_QWORD *)(v6 + 168);
@@ -130,7 +130,7 @@ LABEL_10:
                   v12,
                   (_QWORD *)a1 + 11)[1];
           v13 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                  (__int64 *)(a1 + 217),
+                  (RTL_SRWLOCK *)(a1 + 217),
                   (_QWORD *)a1 + 13);
           v14 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
                   (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v13,
@@ -139,7 +139,7 @@ LABEL_10:
                    v14,
                    (_QWORD *)a1 + 15);
           v15 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                  (__int64 *)(*((_QWORD *)a1 + 22) + 208LL),
+                  (RTL_SRWLOCK *)(*((_QWORD *)a1 + 22) + 208LL),
                   (_QWORD *)a1 + 17);
           v16 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
                   (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v15,
@@ -160,7 +160,7 @@ LABEL_10:
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 112));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 104));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 80));
-          v19 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 72);
+          v19 = a1 + 72;
         }
         else
         {
@@ -182,12 +182,12 @@ LABEL_10:
               v25);
           }
           winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)a1 + 20);
-          v19 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 152);
+          v19 = a1 + 152;
         }
-        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(v19);
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v19);
         LOBYTE(v24) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)(*((_QWORD *)a1 + 22) + 208LL),
+          (struct IUnknown *)(*((_QWORD *)a1 + 22) + 208LL),
           v24);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::Show((__int64 *)a1 + 2);
         if ( *((_QWORD *)a1 + 3) )

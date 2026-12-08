@@ -63,7 +63,7 @@ __int64 __fastcall IopInitCrashDumpDuringSysInit(_QWORD *Context, char a2)
     }
     memset(QueryTable, 0, sizeof(QueryTable));
     QueryTable[0].DefaultType = 0;
-    QueryTable[0].QueryRoutine = (int (__fastcall *)(wchar_t *, unsigned int, void *, unsigned int, void *, void *))&IopInitCrashDumpRegCallback;
+    QueryTable[0].QueryRoutine = (int (__fastcall *)(wchar_t *, unsigned int, void *, unsigned int, void *, void *))IopInitCrashDumpRegCallback;
     QueryTable[0].Flags = 4;
     QueryTable[0].Name = L"ExistingPageFiles";
     QueryTable[0].EntryContext = &v8;

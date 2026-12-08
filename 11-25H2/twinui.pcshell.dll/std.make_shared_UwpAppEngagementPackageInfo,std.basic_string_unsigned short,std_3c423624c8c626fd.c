@@ -20,7 +20,7 @@ _QWORD *__fastcall std::make_shared<UwpAppEngagementPackageInfo,std::wstring con
   v7[2] = 1;
   v7[3] = 1;
   *(_QWORD *)v7 = &std::_Ref_count_obj2<UwpAppPackageInfo>::`vftable';
-  v4 = (void **)std::wstring::wstring((__int64)v6, a2);
+  v4 = (void **)std::wstring::wstring((__int64)v6, (_RTL_CRITICAL_SECTION *)a2);
   UwpAppEngagementPackageInfo::UwpAppEngagementPackageInfo((__int64)(v7 + 4), v4);
   *a1 = v7 + 4;
   a1[1] = v7;

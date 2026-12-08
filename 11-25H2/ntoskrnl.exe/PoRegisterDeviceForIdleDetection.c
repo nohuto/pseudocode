@@ -77,7 +77,7 @@ LABEL_17:
   if ( DeviceType != 7 && DeviceType != 45 )
   {
 LABEL_9:
-    v14 = PopGetDope((__int64)DeviceObject);
+    v14 = PopGetDope(DeviceObject);
     if ( !v14 )
     {
       return v4;

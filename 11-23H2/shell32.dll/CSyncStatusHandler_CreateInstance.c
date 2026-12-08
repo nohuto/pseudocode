@@ -16,7 +16,7 @@ __int64 __fastcall CSyncStatusHandler_CreateInstance(__int64 a1, _DWORD *a2, CSy
   int CanCastTo; // edi
   CSyncStatusHandler *v6; // rax
   CSyncStatusHandler *v7; // rbx
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
   volatile int *v9; // rdx
 
   *a3 = 0LL;
@@ -29,7 +29,7 @@ __int64 __fastcall CSyncStatusHandler_CreateInstance(__int64 a1, _DWORD *a2, CSy
     if ( v7 )
     {
       *a3 = 0LL;
-      if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+      if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
       {
         *a3 = v7;
         (*(void (__fastcall **)(CSyncStatusHandler *))(*(_QWORD *)v7 + 8LL))(v7);

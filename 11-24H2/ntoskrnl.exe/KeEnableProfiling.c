@@ -33,7 +33,7 @@ __int64 __fastcall KeEnableProfiling(__int64 a1, int a2, __int64 a3, __int64 a4)
   Pool2[3] = KeUpdateTotalCyclesCurrentThread(a1, 0LL);
   if ( (a2 & 1) != 0 || a3 )
   {
-    KiBeginCounterAccumulation(a1, 0);
+    KiBeginCounterAccumulation((struct _KTHREAD *)a1, 0);
     _interlockedbittestandset((volatile signed __int32 *)a1, 0x11u);
   }
   return 0LL;

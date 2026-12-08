@@ -37,7 +37,7 @@ __int64 __fastcall CAccent::UpdateAccentPolicy(
   int v9; // edx
   int v10; // ecx
   int v11; // eax
-  __m128i v12; // xmm6
+  struct _MARGINS v12; // xmm6
   int v13; // ebx
   CAccent **v14; // rcx
   int started; // eax
@@ -59,7 +59,7 @@ __int64 __fastcall CAccent::UpdateAccentPolicy(
   int *v31; // rax
   int v32; // eax
   int *v33; // rax
-  int v35; // [rsp+20h] [rbp-58h] BYREF
+  struct tagPOINT v35; // [rsp+20h] [rbp-58h] BYREF
   struct _MARGINS v36; // [rsp+28h] [rbp-50h] BYREF
   _RTL_CRITICAL_SECTION *v37; // [rsp+38h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
@@ -87,9 +87,9 @@ __int64 __fastcall CAccent::UpdateAccentPolicy(
     *((_DWORD *)this + 123) = *((_DWORD *)this + 121) + v11;
     *((_QWORD *)v8 + 25) = this;
   }
-  v12 = *a3;
-  v36 = (struct _MARGINS)v12;
-  v13 = _mm_cvtsi128_si32(v12);
+  v12 = (struct _MARGINS)*a3;
+  v36 = v12;
+  v13 = _mm_cvtsi128_si32((__m128i)v12);
   if ( (unsigned int)(v13 - 2) <= 1 )
   {
     goto LABEL_28;
@@ -130,7 +130,7 @@ LABEL_31:
           *((_QWORD *)this + 30) = 0LL;
         }
       }
-      *(__m128i *)((char *)this + 184) = v12;
+      *(struct _MARGINS *)((char *)this + 184) = v12;
       *((_DWORD *)this + 64) = *((_DWORD *)this + 48);
       if ( (*v23 & 1) != 0 )
       {
@@ -224,12 +224,12 @@ LABEL_29:
       CAccentTransition::StopAnimation(v14);
     }
     v36.cyBottomHeight = 0;
-    v12 = (__m128i)v36;
+    v12 = v36;
   }
   if ( v13 == *((_DWORD *)this + 46)
-    && _mm_cvtsi128_si32(_mm_srli_si128(v12, 4)) == *((_DWORD *)this + 47)
-    && _mm_cvtsi128_si32(_mm_srli_si128(v12, 8)) == *((_DWORD *)this + 48)
-    || (*(__m128i *)((char *)this + 200) = v12,
+    && _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v12, 4)) == *((_DWORD *)this + 47)
+    && _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v12, 8)) == *((_DWORD *)this + 48)
+    || (*(struct _MARGINS *)((char *)this + 200) = v12,
         *((_BYTE *)this + 216) = 1,
         started = CAccent::StartTransition((CBaseObject ****)this),
         v16 = started,

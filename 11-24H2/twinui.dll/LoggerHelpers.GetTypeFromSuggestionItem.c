@@ -71,7 +71,7 @@ LABEL_44:
     LOBYTE(v22) = 0;
     v18.fmtid = (GUID)PKEY_ConnectedSearch_IsHistoryItem;
     v18.pid = 19;
-    As = CPropertyStoreHelperBase<IPropertyStore>::GetAsBoolean<_tagpropertykey>(&v23, (__int128 *)&v18, &v22);
+    As = CPropertyStoreHelperBase<IPropertyStore>::GetAsBoolean<_tagpropertykey>(&v23, &v18, &v22);
     if ( As == -2147023728 )
     {
       v12 = 0;

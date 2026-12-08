@@ -34,11 +34,11 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(PDEVOBJ *this, char *a2, ULONG a3)
   unsigned __int64 **v6; // rax
   __int64 v7; // rdx
   __int64 v8; // rbx
-  HDEV v9; // rax
+  char *v9; // rax
   _OWORD *v10; // rcx
   __int128 v11; // xmm1
   __int64 v12; // rdx
-  HDEV v13; // rcx
+  char *v13; // rcx
   _OWORD *v14; // rax
   __int128 v15; // xmm1
   __int64 v16; // rax
@@ -48,7 +48,7 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(PDEVOBJ *this, char *a2, ULONG a3)
   void *v20; // rcx
   __int64 v21; // rdx
   __int64 v22; // rdx
-  HDEV v23; // rcx
+  char *v23; // rcx
   _OWORD *v24; // rax
   __int128 v25; // xmm1
   __int64 v26; // rcx
@@ -63,44 +63,43 @@ PDEVOBJ *__fastcall PDEVOBJ::PDEVOBJ(PDEVOBJ *this, char *a2, ULONG a3)
   ULONG v35; // r11d
   void *v36; // rcx
   char *SemaphoreInternal; // rax
-  __int64 v38; // rdx
+  PDEV *v38; // rdx
   signed __int32 v39; // ett
-  __int64 v40; // rcx
-  signed __int32 v41; // ett
-  _QWORD *v42; // rax
-  __int64 v43; // rbx
-  __int64 v44; // rdx
-  _ERESOURCE *v45; // rcx
-  __int64 v46; // rcx
-  _QWORD *v47; // rax
-  _ERESOURCE *v48; // rcx
+  signed __int32 v40; // ett
+  _QWORD *v41; // rax
+  __int64 v42; // rbx
+  __int64 v43; // rdx
+  _ERESOURCE *v44; // rcx
+  __int64 v45; // rcx
+  _QWORD *v46; // rax
+  _ERESOURCE *v47; // rcx
+  char *v48; // rdx
   char *v49; // rdx
-  char *v50; // rdx
-  char *v52; // [rsp+20h] [rbp-E0h] BYREF
-  _QWORD v53[2]; // [rsp+30h] [rbp-D0h] BYREF
-  _BYTE v54[32]; // [rsp+40h] [rbp-C0h] BYREF
-  _BYTE v55[96]; // [rsp+60h] [rbp-A0h] BYREF
+  char *v51; // [rsp+20h] [rbp-E0h] BYREF
+  _QWORD v52[2]; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v53[32]; // [rsp+40h] [rbp-C0h] BYREF
+  _BYTE v54[96]; // [rsp+60h] [rbp-A0h] BYREF
   __m128i BackTrace[14]; // [rsp+C0h] [rbp-40h] BYREF
-  unsigned __int64 v57; // [rsp+1B0h] [rbp+B0h] BYREF
-  __int64 v58; // [rsp+1B8h] [rbp+B8h] BYREF
+  unsigned __int64 v56; // [rsp+1B0h] [rbp+B0h] BYREF
+  __int64 v57; // [rsp+1B8h] [rbp+B8h] BYREF
   ULONG Tag; // [rsp+1C0h] [rbp+C0h] BYREF
-  SIZE_T v60; // [rsp+1C8h] [rbp+C8h] BYREF
+  SIZE_T v59; // [rsp+1C8h] [rbp+C8h] BYREF
 
   Tag = a3;
   v3 = 0;
-  v52 = a2;
+  v51 = a2;
   *(_QWORD *)this = 0LL;
   if ( a2 && (*((_DWORD *)a2 + 10) & 1) != 0 )
   {
-    DLODCOBJ::DLODCOBJ((DLODCOBJ *)v55);
-    DEVLOCKOBJ::vLock((DEVLOCKOBJ *)v54, (struct PDEVOBJ *)&v52);
+    DLODCOBJ::DLODCOBJ((DLODCOBJ *)v54);
+    DEVLOCKOBJ::vLock((DEVLOCKOBJ *)v53, (struct PDEVOBJ *)&v51);
     v6 = PDEV::Allocate(0LL);
     *(_QWORD *)this = v6;
     if ( !v6 )
     {
 LABEL_65:
-      DEVLOCKOBJ::vDestructor((DEVLOCKOBJ *)v54);
-      DLODCOBJ::~DLODCOBJ((DLODCOBJ *)v55);
+      DEVLOCKOBJ::vDestructor((DEVLOCKOBJ *)v53);
+      DLODCOBJ::~DLODCOBJ((DLODCOBJ *)v54);
       return this;
     }
     v7 = 2LL;
@@ -118,7 +117,7 @@ LABEL_65:
     *(_QWORD *)(*(_QWORD *)this + 1768LL) = *((_QWORD *)a2 + 221);
     *(_QWORD *)(*(_QWORD *)this + 1776LL) = *((_QWORD *)a2 + 222);
     *(_QWORD *)(*(_QWORD *)this + 1784LL) = *((_QWORD *)a2 + 223);
-    v9 = (HDEV)(a2 + 1792);
+    v9 = a2 + 1792;
     v10 = (_OWORD *)(*(_QWORD *)this + 1792LL);
     do
     {
@@ -131,7 +130,7 @@ LABEL_65:
       v10[6] = *((_OWORD *)v9 + 6);
       v10 += 8;
       v11 = *((_OWORD *)v9 + 7);
-      v9 += 32;
+      v9 += 128;
       *(v10 - 1) = v11;
       --v7;
     }
@@ -141,7 +140,7 @@ LABEL_65:
     v10[1] = *((_OWORD *)v9 + 1);
     v10[2] = *((_OWORD *)v9 + 2);
     *((_QWORD *)v10 + 6) = *((_QWORD *)v9 + 6);
-    v13 = (HDEV)(a2 + 2104);
+    v13 = a2 + 2104;
     v14 = (_OWORD *)(*(_QWORD *)this + 2104LL);
     do
     {
@@ -154,7 +153,7 @@ LABEL_65:
       v14[6] = *((_OWORD *)v13 + 6);
       v14 += 8;
       v15 = *((_OWORD *)v13 + 7);
-      v13 += 32;
+      v13 += 128;
       *(v14 - 1) = v15;
       --v12;
     }
@@ -224,7 +223,7 @@ LABEL_65:
     *(_QWORD *)(*(_QWORD *)this + 2576LL) = *((_QWORD *)a2 + 322);
     *(_DWORD *)(*(_QWORD *)this + 2584LL) = *((_DWORD *)a2 + 646);
     *(_DWORD *)(*(_QWORD *)this + 2588LL) = *((_DWORD *)a2 + 647);
-    v23 = (HDEV)(a2 + 2664);
+    v23 = a2 + 2664;
     v24 = (_OWORD *)(*(_QWORD *)this + 2664LL);
     do
     {
@@ -237,7 +236,7 @@ LABEL_65:
       v24[6] = *((_OWORD *)v23 + 6);
       v24 += 8;
       v25 = *((_OWORD *)v23 + 7);
-      v23 += 32;
+      v23 += 128;
       *(v24 - 1) = v25;
       --v22;
     }
@@ -274,13 +273,13 @@ LABEL_49:
       *(_QWORD *)(*(_QWORD *)this + 48LL) = SemaphoreInternal;
       if ( SemaphoreInternal )
       {
-        v38 = *(_QWORD *)this;
+        v38 = *(PDEV **)this;
         _m_prefetchw((const void *)(*(_QWORD *)this + 40LL));
         do
         {
-          v39 = *(_DWORD *)(v38 + 40);
+          v39 = *((_DWORD *)v38 + 10);
         }
-        while ( v39 != _InterlockedCompareExchange((volatile signed __int32 *)(v38 + 40), v39 & 0xFFFFFFBF, v39) );
+        while ( v39 != _InterlockedCompareExchange((volatile signed __int32 *)v38 + 10, v39 & 0xFFFFFFBF, v39) );
         *(_DWORD *)(*(_QWORD *)this + 3568LL) = 0;
         *(_QWORD *)(*(_QWORD *)this + 56LL) = GreCreateSemaphoreInternal(0);
         if ( *(_QWORD *)(*(_QWORD *)this + 56LL) )
@@ -288,49 +287,47 @@ LABEL_49:
           _m_prefetchw((const void *)(v8 + 40));
           do
           {
-            v40 = *(unsigned int *)(v8 + 40);
-            LODWORD(v40) = v40 | 0x80000;
-            v41 = *(_DWORD *)(v8 + 40);
+            v40 = *(_DWORD *)(v8 + 40);
           }
-          while ( v41 != _InterlockedCompareExchange((volatile signed __int32 *)(v8 + 40), v40, v41) );
-          v42 = (_QWORD *)(*(_QWORD *)this + 2600LL);
-          v42[1] = v42;
-          *v42 = v42;
-          v43 = *(_QWORD *)(SGDGetSessionState(v40) + 24);
-          EngAcquireSemaphore(*(HSEMAPHORE *)(v43 + 8));
-          EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemDriverMgmt", *(_QWORD *)(v43 + 8), 16);
-          **(_QWORD **)this = *(_QWORD *)(v43 + 6080);
-          v44 = *(_QWORD *)(v43 + 8);
-          *(_QWORD *)(v43 + 6080) = *(_QWORD *)this;
-          EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDriverMgmt", v44);
-          v45 = *(_ERESOURCE **)(v43 + 8);
-          if ( v45 )
+          while ( v40 != _InterlockedCompareExchange((volatile signed __int32 *)(v8 + 40), v40 | 0x80000, v40) );
+          v41 = (_QWORD *)(*(_QWORD *)this + 2600LL);
+          v41[1] = v41;
+          *v41 = v41;
+          v42 = *(_QWORD *)(SGDGetSessionState() + 24);
+          EngAcquireSemaphore(*(HSEMAPHORE *)(v42 + 8));
+          EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"GreBaseGlobals.hsemDriverMgmt", *(_QWORD *)(v42 + 8), 16);
+          **(_QWORD **)this = *(_QWORD *)(v42 + 6080);
+          v43 = *(_QWORD *)(v42 + 8);
+          *(_QWORD *)(v42 + 6080) = *(_QWORD *)this;
+          EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDriverMgmt", v43);
+          v44 = *(_ERESOURCE **)(v42 + 8);
+          if ( v44 )
           {
-            ExReleaseResourceAndLeaveCriticalRegion(v45);
-            PsLeavePriorityRegion(v46);
+            ExReleaseResourceAndLeaveCriticalRegion(v44);
+            PsLeavePriorityRegion(v45);
           }
-          v47 = (_QWORD *)(*(_QWORD *)this + 3504LL);
-          v47[1] = v47;
-          *v47 = v47;
+          v46 = (_QWORD *)(*(_QWORD *)this + 3504LL);
+          v46[1] = v46;
+          *v46 = v46;
           goto LABEL_65;
         }
       }
 LABEL_58:
-      v48 = *(_ERESOURCE **)(*(_QWORD *)this + 48LL);
+      v47 = *(_ERESOURCE **)(*(_QWORD *)this + 48LL);
+      if ( v47 )
+      {
+        GreDeleteSemaphore(v47);
+      }
+      v48 = *(char **)(*(_QWORD *)this + 3560LL);
       if ( v48 )
       {
-        GreDeleteSemaphore(v48);
+        NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v48);
+        *(_QWORD *)(*(_QWORD *)this + 3560LL) = 0LL;
       }
-      v49 = *(char **)(*(_QWORD *)this + 3560LL);
+      v49 = *(char **)(*(_QWORD *)this + 2568LL);
       if ( v49 )
       {
         NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v49);
-        *(_QWORD *)(*(_QWORD *)this + 3560LL) = 0LL;
-      }
-      v50 = *(char **)(*(_QWORD *)this + 2568LL);
-      if ( v50 )
-      {
-        NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v50);
       }
       PDEV::Free(*(struct PDEV **)this);
       *(_QWORD *)this = 0LL;
@@ -348,8 +345,8 @@ LABEL_58:
     {
       v30 = gpLeakTrackingAllocator;
       Tag = 1886221639;
-      v58 = 260LL;
-      v60 = v28;
+      v57 = 260LL;
+      v59 = v28;
       v31 = *(_DWORD *)gpLeakTrackingAllocator;
       if ( !*(_DWORD *)gpLeakTrackingAllocator )
       {
@@ -365,7 +362,7 @@ LABEL_58:
         if ( NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x706D7547u)
           && v29 + 16 >= v29 )
         {
-          v33 = ExAllocatePool2((POOL_FLAGS)(v58 & 0xFFFFFFFFFFFFFFFDuLL), v29 + 16, Tag);
+          v33 = ExAllocatePool2((POOL_FLAGS)(v57 & 0xFFFFFFFFFFFFFFFDuLL), v29 + 16, Tag);
           Pool2 = (__int64)v33;
           if ( !v33
             || (_InterlockedIncrement64((volatile signed __int64 *)v30 + 14),
@@ -382,22 +379,22 @@ LABEL_58:
       }
       else if ( v31 == 2 )
       {
-        v57 = 0LL;
-        if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1886221639, &v57) )
+        v56 = 0LL;
+        if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1886221639, &v56) )
         {
-          v53[0] = &v58;
-          v53[1] = &Tag;
+          v52[0] = &v57;
+          v52[1] = &Tag;
           Pool2 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                              (__int64)v30,
-                             (__int64)v53,
-                             &v60);
+                             (__int64)v52,
+                             &v59);
           goto LABEL_47;
         }
         if ( v29 < 0x1000 || (v29 & 0xFFF) != 0 )
         {
           v34 += 16LL;
           v3 = 1;
-          v60 = v34;
+          v59 = v34;
         }
         Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v34, v35);
         if ( Pool2 )
@@ -409,7 +406,7 @@ LABEL_58:
             if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                    (__int64)v30,
                    (unsigned __int64 *)Pool2,
-                   v57,
+                   v56,
                    BackTrace) )
             {
               Pool2 += 16LL;
@@ -419,7 +416,7 @@ LABEL_58:
           else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                       (__int64)v30,
                       Pool2,
-                      v57,
+                      v56,
                       BackTrace) )
           {
             goto LABEL_47;

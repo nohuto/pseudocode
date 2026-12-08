@@ -18,10 +18,10 @@ __int64 __fastcall KiStartReadyQueueEnumeratorForRescheduleContext(__int64 a1, u
   int *v7; // r9
   __int64 v8; // rdx
   __int64 v9; // r14
-  __int64 v10; // rbp
-  __int64 v11; // rdi
+  struct _KTHREAD *v10; // rbp
+  __int64 SchedulingGroup; // rdi
   unsigned __int8 v12; // r15
-  char v13; // cl
+  char Priority; // cl
   int v14; // ebp
   int v15; // r13d
   int v16; // r12d
@@ -54,20 +54,20 @@ __int64 __fastcall KiStartReadyQueueEnumeratorForRescheduleContext(__int64 a1, u
     v9 = v2;
     do
     {
-      v10 = *((_QWORD *)v6 + 2);
+      v10 = (struct _KTHREAD *)*((_QWORD *)v6 + 2);
       v33 = *(_QWORD *)v6;
-      v11 = *(_QWORD *)(v10 + 104);
-      if ( v11 )
+      SchedulingGroup = (__int64)v10->SchedulingGroup;
+      if ( SchedulingGroup )
       {
-        v11 += *(unsigned int *)(*(_QWORD *)v6 + 216LL);
-        if ( v11 )
+        SchedulingGroup += *(unsigned int *)(*(_QWORD *)v6 + 216LL);
+        if ( SchedulingGroup )
         {
-          v28 = v11;
+          v28 = SchedulingGroup;
           if ( !KiIsThreadConstrainedBySchedulingGroup(v10) || (v6[32] & 4) != 0 && KiShouldPreemptionBeDeferred(v29) )
           {
             goto LABEL_32;
           }
-          if ( !KiCheckForMaxOverQuotaScb(v11) )
+          if ( !KiCheckForMaxOverQuotaScb(SchedulingGroup) )
           {
             do
             {
@@ -82,7 +82,7 @@ __int64 __fastcall KiStartReadyQueueEnumeratorForRescheduleContext(__int64 a1, u
             if ( !v30 )
             {
 LABEL_32:
-              v11 = 0LL;
+              SchedulingGroup = 0LL;
             }
           }
         }
@@ -96,8 +96,8 @@ LABEL_32:
       }
       else
       {
-        v13 = *(_BYTE *)(v10 + 195);
-        if ( v13 == 63 )
+        Priority = v10->Priority;
+        if ( Priority == 63 )
         {
           v14 = 0;
           v15 = 0;
@@ -105,7 +105,7 @@ LABEL_32:
         }
         else if ( (v12 & 0x10) != 0 )
         {
-          if ( v13 )
+          if ( Priority )
           {
             v14 = -2;
           }
@@ -116,22 +116,22 @@ LABEL_32:
           v15 = -1;
           v16 = -1;
         }
-        else if ( v11 )
+        else if ( SchedulingGroup )
         {
           v14 = -1;
-          v16 = ~(((_DWORD)v8 << v13) - 1);
-          v15 = *(_DWORD *)(*(_QWORD *)(v11 + 416) + 116LL);
+          v16 = ~(((_DWORD)v8 << Priority) - 1);
+          v15 = *(_DWORD *)(*(_QWORD *)(SchedulingGroup + 416) + 116LL);
           if ( (v12 & 8) == 0 )
           {
-            v16 &= ~((_DWORD)v8 << v13);
+            v16 &= ~((_DWORD)v8 << Priority);
           }
         }
         else
         {
-          v14 = ~(((_DWORD)v8 << v13) - 1);
+          v14 = ~(((_DWORD)v8 << Priority) - 1);
           if ( (v12 & 8) == 0 )
           {
-            v14 &= ~(1 << v13);
+            v14 &= ~(1 << Priority);
           }
           v15 = 0;
           v16 = 0;
@@ -142,7 +142,7 @@ LABEL_32:
       v6 += 40;
       *((_QWORD *)v7 - 4) = v17;
       *v7 = v14;
-      *((_QWORD *)v7 - 2) = v11;
+      *((_QWORD *)v7 - 2) = SchedulingGroup;
       *(v7 - 2) = v15;
       *(v7 - 1) = v16;
       v7 += 12;

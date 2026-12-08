@@ -72,8 +72,8 @@ __int64 __fastcall CTryHarderItemComputer::_GetTryHarderKnownFolderIDList(
                                                    (__int64)v9,
                                                    (__int64)v10,
                                                    (__int64)a2);
-          SafeRelease<IUpdatableItemSet>((__int64 *)&v9);
-          SafeRelease<IUpdatableItemSet>((__int64 *)&v10);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&v9);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&v10);
           CoTaskMemFree(pv);
         }
         (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v11 + 16LL))(*(_QWORD *)v11);

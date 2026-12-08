@@ -79,14 +79,14 @@ __int64 __fastcall CDesktopWallpaper::UpdateBlurredWallpaper(
   int v42; // [rsp+4Ch] [rbp-75h]
   __int64 v43; // [rsp+50h] [rbp-71h] BYREF
   __int64 v44[4]; // [rsp+58h] [rbp-69h] BYREF
-  void (__fastcall ***v45)(_QWORD, void *, __int64 **); // [rsp+78h] [rbp-49h] BYREF
-  __int64 *v46; // [rsp+80h] [rbp-41h] BYREF
-  void (__fastcall ***v47)(_QWORD, void *, __int64 **); // [rsp+88h] [rbp-39h] BYREF
+  void (__fastcall ***v45)(_QWORD, void *, struct winrt::Windows::UI::Composition::CompositionEffectBrush **); // [rsp+78h] [rbp-49h] BYREF
+  struct winrt::Windows::UI::Composition::CompositionEffectBrush *v46; // [rsp+80h] [rbp-41h] BYREF
+  void (__fastcall ***v47)(_QWORD, void *, struct winrt::Windows::UI::Composition::CompositionEffectBrush **); // [rsp+88h] [rbp-39h] BYREF
   int v48; // [rsp+90h] [rbp-31h]
   int v49; // [rsp+94h] [rbp-2Dh]
   wil::details::in1diag3 *retaddr; // [rsp+120h] [rbp+5Fh]
 
-  v46 = (__int64 *)a2;
+  v46 = a2;
   v3 = 0;
   LODWORD(v38) = 0;
   if ( !CDesktopWallpaper::s_sharedComposition )
@@ -193,7 +193,7 @@ __int64 __fastcall CDesktopWallpaper::UpdateBlurredWallpaper(
       v38 = 0LL;
       v3 |= 1u;
       v23 = winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 7, &v38);
-      v24 = v46;
+      v24 = (__int64 *)v46;
       if ( !v23 )
       {
         v45 = 0LL;
@@ -207,7 +207,7 @@ __int64 __fastcall CDesktopWallpaper::UpdateBlurredWallpaper(
     }
     else
     {
-      v24 = v46;
+      v24 = (__int64 *)v46;
     }
     v25 = 0;
 LABEL_22:
@@ -311,7 +311,7 @@ LABEL_22:
   }
   if ( *((_BYTE *)this + 724) != v9 )
   {
-    v47 = (void (__fastcall ***)(_QWORD, void *, __int64 **))__PAIR64__(v5, SystemMetrics);
+    v47 = (void (__fastcall ***)(_QWORD, void *, struct winrt::Windows::UI::Composition::CompositionEffectBrush **))__PAIR64__(v5, SystemMetrics);
     v48 = v6 + SystemMetrics;
     v49 = v5 + v7;
     if ( v9 )

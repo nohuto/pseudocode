@@ -14,7 +14,6 @@ __int64 KeFlushRsb()
 {
   unsigned __int8 CurrentIrql; // bl
   __int64 v1; // rcx
-  __int64 v2; // rdx
   __int64 result; // rax
 
   CurrentIrql = KeGetCurrentIrql();
@@ -31,8 +30,7 @@ __int64 KeFlushRsb()
   KiFlushCurrentRsb();
   if ( KiIrqlFlags )
   {
-    LOBYTE(v2) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

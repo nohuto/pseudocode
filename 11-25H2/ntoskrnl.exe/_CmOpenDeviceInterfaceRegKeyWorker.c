@@ -354,7 +354,7 @@ LABEL_37:
           }
           if ( (unsigned __int8)a3 != 48 || (a3 & 0xF00) != 0 )
           {
-            inited = CmOpenDeviceInterfaceRegKey((_DWORD)a1, (_DWORD)a2, 48, 0, 1, 0, (__int64)&Handle, 0LL);
+            inited = CmOpenDeviceInterfaceRegKey(a1, a2, 48, 0LL, 1u, 0, &Handle, 0LL);
             if ( inited < 0 )
             {
               goto LABEL_37;

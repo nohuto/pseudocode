@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_6932b003_ec34_43d7_9cbf_12a1e5a4ed24);
+    IsEqualGUID = InlineIsEqualGUID((struct _GUID *)a2, &GUID_6932b003_ec34_43d7_9cbf_12a1e5a4ed24);
     v8 = 0;
     if ( IsEqualGUID )
     {

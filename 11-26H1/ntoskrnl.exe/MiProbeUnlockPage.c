@@ -56,7 +56,7 @@ int __fastcall MiProbeUnlockPage(volatile signed __int32 *BugCheckParameter2, __
   _DWORD *SubsectionFromPte; // rax
   __int64 v35; // rax
   _QWORD v37[9]; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v38; // [rsp+88h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v38; // [rsp+88h] [rbp+10h] BYREF
 
   v4 = a2;
   if ( (a2 & 0x100) == 0 )
@@ -234,7 +234,7 @@ LABEL_2:
   {
     v16 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(BaseResidentPage + 40) >> 43) & 0x3FFLL));
     PfnPageSizeIndex = (unsigned int)MiGetPfnPageSizeIndex(BaseResidentPage);
-    v38 = 0;
+    v38.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(BaseResidentPage + 24), 0x3FuLL) )
     {
       do
@@ -256,7 +256,7 @@ LABEL_2:
     }
     else
     {
-      MiInsertPageInFreeOrZeroedList(v21, 2LL);
+      MiInsertPageInFreeOrZeroedList(v21, 2);
       _InterlockedAnd64((volatile signed __int64 *)(BaseResidentPage + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
     v22 = MiPageSizes[PfnPageSizeIndex];

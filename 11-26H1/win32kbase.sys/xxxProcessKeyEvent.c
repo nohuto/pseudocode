@@ -54,23 +54,21 @@ void __fastcall xxxProcessKeyEvent(
   int v23; // eax
   __int64 v24; // rdx
   __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  int (*v31)(void); // rax
-  void (__fastcall *v32)(unsigned __int8 *, __int64); // rax
-  __int64 v33; // r13
-  __int64 v34; // rdx
-  __int64 v35; // r8
-  __int64 v36; // r8
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // rax
-  __int64 v41; // rdx
-  __int64 v42; // r8
+  __int64 v26; // rax
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  int (*v29)(void); // rax
+  void (__fastcall *v30)(unsigned __int8 *, __int64); // rax
+  __int64 v31; // r13
+  __int64 v32; // rdx
+  __int64 v33; // r8
+  __int64 v34; // r8
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 v37; // r8
+  __int64 v38; // rax
+  __int64 v39; // rdx
+  __int64 v40; // r8
 
   v7 = a1[2];
   v9 = (unsigned __int8)a3;
@@ -82,7 +80,7 @@ void __fastcall xxxProcessKeyEvent(
   {
     if ( (v12 & 0x8000u) != 0LL && (v12 & 0x1000) == 0 && (*a1 == 0xF1 || *a1 == 0xF2) )
     {
-      UserSessionState = W32GetUserSessionState(1023LL, v12, v11);
+      UserSessionState = W32GetUserSessionState(1023LL, v12);
       v13 = 2 * (unsigned int)(v7 & 3);
       LOBYTE(v11) = *(_BYTE *)(UserSessionState + (v7 >> 2) + 15408);
       if ( ((unsigned __int8)v11 & (unsigned __int8)(1 << (2 * (v7 & 3)))) == 0 )
@@ -126,19 +124,18 @@ LABEL_10:
     v18 = 8 * v9;
     if ( !(_DWORD)v16 )
     {
-      v19 = W32GetUserSessionState(v17, v16, v11);
+      v19 = W32GetUserSessionState(v17, v16);
       v20 = v7 & 3;
       v16 = (unsigned __int64)(unsigned __int8)v7 >> 2;
       v17 = (unsigned int)(2 * v20);
-      LOBYTE(v11) = *(_BYTE *)(v19 + v16 + 15408);
-      if ( ((unsigned __int8)v11 & (unsigned __int8)(1 << (2 * v20))) != 0 )
+      if ( (*(_BYTE *)(v19 + v16 + 15408) & (unsigned __int8)(1 << (2 * v20))) != 0 )
       {
         v18 = (8 * v9) | 0x20;
       }
     }
   }
   v21 = *((_WORD *)a1 + 8);
-  v22 = *(_QWORD *)(W32GetUserSessionState(v17, v16, v11) + 3048);
+  v22 = *(_QWORD *)(W32GetUserSessionState(v17, v16) + 3048);
   v23 = v18 | 0x40;
   if ( v21 != -3 )
   {
@@ -154,35 +151,35 @@ LABEL_10:
     v23);
   if ( !(_BYTE)v9 || !*((_DWORD *)a1 + 1) )
   {
-    v27 = W32GetUserSessionState(v25, v24, v26);
-    *((_DWORD *)a1 + 1) = CInputGlobals::GetLastInputTime(*(PULONG_PTR *)(v27 + 3048));
+    v26 = W32GetUserSessionState(v25, v24);
+    *((_DWORD *)a1 + 1) = CInputGlobals::GetLastInputTime(*(PULONG_PTR *)(v26 + 3048));
   }
-  v29 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v25) + 48);
-  v31 = *(int (**)(void))(v29 + 5280);
-  if ( v31 )
+  v28 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48);
+  v29 = *(int (**)(void))(v28 + 5280);
+  if ( v29 )
   {
-    if ( v31() >= 0 )
+    if ( v29() >= 0 )
     {
-      v29 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v29) + 48);
-      v32 = *(void (__fastcall **)(unsigned __int8 *, __int64))(v29 + 5288);
-      if ( v32 )
+      v28 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48);
+      v30 = *(void (__fastcall **)(unsigned __int8 *, __int64))(v28 + 5288);
+      if ( v30 )
       {
-        LOBYTE(v28) = v7;
-        v32(a1, v28);
+        LOBYTE(v27) = v7;
+        v30(a1, v27);
       }
     }
   }
   if ( a5 && (*(_DWORD *)(a5 + 168) & 0x2000) != 0 )
   {
-    v33 = a5 + 376;
+    v31 = a5 + 376;
   }
   else
   {
-    v33 = 0LL;
+    v31 = 0LL;
   }
   if ( _bittest16((const signed __int16 *)a1 + 1, 0xCu) )
   {
-    if ( *(_BYTE *)(W32GetUserSessionState(v29, v28, v30) + 15512) )
+    if ( *(_BYTE *)(W32GetUserSessionState(v28, v27) + 15512) )
     {
       v14 = (void *)*((_QWORD *)a1 + 1);
     }
@@ -195,13 +192,13 @@ LABEL_10:
       (unsigned __int64)(a1 + 16) & -(__int64)((_BYTE)v9 != 0),
       v9,
       a4,
-      v33,
+      v31,
       a6,
       -1LL);
   }
   else if ( KEOEMProcs((struct tagKE *)a1)
-         && xxxKELocaleProcs((struct tagKE *)a1, v34, v35)
-         && (unsigned int)xxxKENLSProcs((struct _PATHOBJ *)a1, a2, v36) )
+         && xxxKELocaleProcs((struct tagKE *)a1, v32, v33)
+         && (unsigned int)xxxKENLSProcs((struct _PATHOBJ *)a1, a2, v34) )
   {
     if ( (unsigned int)ApiSetEditionIsGpqForegroundAccessibleCurrent(v9) )
     {
@@ -209,11 +206,11 @@ LABEL_10:
       {
         if ( !(_BYTE)v9 )
         {
-          LOBYTE(v38) = v7;
-          CPTPProcessor::OnKeyEvent(v38, *((_WORD *)a1 + 1) >= 0, v39);
+          LOBYTE(v36) = v7;
+          CPTPProcessor::OnKeyEvent(v36, *((_WORD *)a1 + 1) >= 0, v37);
         }
-        v40 = W32GetUserSessionState(v38, v37, v39);
-        CInertiaManager::EndInertia((CInertiaManager *)(v40 + 17960), v41, v42);
+        v38 = W32GetUserSessionState(v36, v35);
+        CInertiaManager::EndInertia((CInertiaManager *)(v38 + 17960), v39, v40);
       }
       xxxKeyEventEx(
         *((_WORD *)a1 + 1),
@@ -224,7 +221,7 @@ LABEL_10:
         (__int64)(a1 + 16),
         v9,
         a4,
-        v33,
+        v31,
         a6,
         a7);
     }

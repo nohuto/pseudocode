@@ -34,14 +34,14 @@ void __fastcall RimTelemetry::ReportRimDevice(unsigned int a1, int a2, struct _G
   __int64 v20; // rbx
   const unsigned __int16 *v21; // rax
   __int64 v22; // rcx
-  char v23; // [rsp+E8h] [rbp-80h]
+  unsigned __int8 v23; // [rsp+E8h] [rbp-80h]
   char v24; // [rsp+E9h] [rbp-7Fh]
   char v25; // [rsp+EAh] [rbp-7Eh]
   __int16 v26; // [rsp+ECh] [rbp-7Ch]
   int v27; // [rsp+F0h] [rbp-78h]
   int v28; // [rsp+F4h] [rbp-74h]
-  int v29; // [rsp+F8h] [rbp-70h]
-  int Data1; // [rsp+FCh] [rbp-6Ch]
+  unsigned int v29; // [rsp+F8h] [rbp-70h]
+  unsigned int Data1; // [rsp+FCh] [rbp-6Ch]
   void *v33; // [rsp+108h] [rbp-60h]
   unsigned __int16 *v34; // [rsp+110h] [rbp-58h]
   unsigned __int16 *v35; // [rsp+118h] [rbp-50h]

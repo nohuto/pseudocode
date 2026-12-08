@@ -1096,7 +1096,7 @@ LABEL_100:
   {
     LeaveCriticalSection(v118);
   }
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v64);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v64);
   v97 = v111;
   if ( v111 )
   {

@@ -10,7 +10,7 @@
  *     KeRemoveDeviceQueue
  */
 
-void __fastcall IopStartNextPacket(__int64 a1, int a2)
+void __fastcall IopStartNextPacket(PDEVICE_OBJECT a1, int a2)
 {
   KIRQL v2; // si
   PKDEVICE_QUEUE_ENTRY v5; // rax
@@ -21,21 +21,21 @@ void __fastcall IopStartNextPacket(__int64 a1, int a2)
   {
     v2 = KeAcquireQueuedSpinLock(7uLL);
   }
-  *(_QWORD *)(a1 + 32) = 0LL;
-  v5 = KeRemoveDeviceQueue((PKDEVICE_QUEUE)(a1 + 160));
+  a1->CurrentIrp = 0LL;
+  v5 = KeRemoveDeviceQueue(&a1->DeviceQueue);
   if ( v5 )
   {
     v6 = v5 - 5;
-    *(_QWORD *)(a1 + 32) = v5 - 5;
+    a1->CurrentIrp = (struct _IRP *)&v5[-5];
     if ( a2 )
     {
-      if ( (*(_DWORD *)(*(_QWORD *)(a1 + 312) + 64LL) & 0x200) != 0 )
+      if ( (a1->DeviceObjectExtension->StartIoFlags & 0x200) != 0 )
       {
         v5[-1].DeviceListEntry.Blink = 0LL;
       }
       KeReleaseQueuedSpinLock(7uLL, v2);
     }
-    guard_dispatch_icall_no_overrides(a1, v6);
+    guard_dispatch_icall_no_overrides((__int64)a1, v6);
   }
   else if ( a2 )
   {

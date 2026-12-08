@@ -14,7 +14,7 @@ bool __fastcall ElementDragData::IsExternalDrag(ElementDragData *this)
 {
   __int64 v2; // rcx
   _DWORD *v3; // rax
-  _BYTE v5[16]; // [rsp+20h] [rbp-38h] BYREF
+  tagRECT v5; // [rsp+20h] [rbp-38h] BYREF
   struct tagPOINT v6; // [rsp+30h] [rbp-28h] BYREF
 
   if ( ElementDragData::GetExternalDragProgress(this) > 1.0 )
@@ -24,7 +24,7 @@ bool __fastcall ElementDragData::IsExternalDrag(ElementDragData *this)
   v3 = (_DWORD *)(*(__int64 (__fastcall **)(_QWORD, struct tagPOINT *))(**(_QWORD **)(v2 + 40) + 88LL))(
                    *(_QWORD *)(v2 + 40),
                    &v6);
-  RelativeMargins::ApplyMargins((double *)this + 16, (__int64)v5, v3);
+  RelativeMargins::ApplyMargins((double *)this + 16, &v5, v3);
   v6 = *(struct tagPOINT *)((char *)this + 92);
-  return !Geometry::CRect::Contains((Geometry::CRect *)v5, &v6);
+  return !Geometry::CRect::Contains((Geometry::CRect *)&v5, &v6);
 }

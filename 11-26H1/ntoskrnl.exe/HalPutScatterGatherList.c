@@ -89,6 +89,6 @@ void __stdcall HalPutScatterGatherList(
   }
   else
   {
-    HalPutScatterGatherListV3((__int64)DmaAdapter, (__int64)ScatterGather, WriteToDevice);
+    HalPutScatterGatherListV3((__int64)DmaAdapter, ScatterGather, WriteToDevice);
   }
 }

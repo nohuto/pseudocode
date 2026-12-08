@@ -15,7 +15,7 @@ char __fastcall GreGetCannonicalName(__int16 *Src, char *a2, unsigned int *a3, _
   __int16 *i; // rdi
   size_t v10; // rbx
   __int64 v11; // rax
-  _WORD *v12; // rdx
+  __int16 *v12; // rdx
   __int16 v13; // cx
   unsigned __int16 v14; // cx
   int j; // r8d

@@ -20,7 +20,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<Microsoft::WRL::ComPtr<IApplicat
   __int64 v9; // rcx
   _QWORD v11[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v4 = std::hash<Microsoft::WRL::ComPtr<IApplicationView>>::operator()((__int64)a1, a2);
+  v4 = std::hash<Microsoft::WRL::ComPtr<IApplicationView>>::operator()((__int64)a1, (struct IUnknown *)a2);
   v5 = (__int64 *)std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_Find_last<Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
                     a1,
                     v11,

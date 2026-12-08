@@ -84,7 +84,7 @@ __int64 __fastcall xxxRemoteConnect(__int64 a1, int a2, wchar_t *a3, __int64 a4)
   ULONG Value; // [rsp+190h] [rbp+90h] BYREF
 
   Value = 0;
-  v10 = *(_QWORD *)(SGDGetSessionState(a1) + 24) + 3016LL;
+  v10 = *(_QWORD *)(SGDGetSessionState() + 24) + 3016LL;
   if ( *(_DWORD *)a1 )
   {
     if ( qword_1C028D218 )

@@ -25,7 +25,7 @@ int __fastcall LdrpInitShimEngine(__int64 a1)
   int v3; // ebx
   __int64 v4; // rdx
   char *v5; // rbx
-  _QWORD *v6; // rcx
+  _LDR_DATA_TABLE_ENTRY *v6; // rcx
   int ShimEngineInterface; // eax
   _WORD *v8; // rax
   PVOID BaseAddress[2]; // [rsp+30h] [rbp-D0h] BYREF
@@ -78,10 +78,10 @@ int __fastcall LdrpInitShimEngine(__int64 a1)
     else
     {
       v5 = (char *)v11;
-      v6 = v11;
+      v6 = (_LDR_DATA_TABLE_ENTRY *)v11;
       *((_DWORD *)v11 + 26) |= 0x100u;
-      g_pShimEngineModule = (PVOID)v6[6];
-      LdrpPinModule((__int64)v6);
+      g_pShimEngineModule = v6->DllBase;
+      LdrpPinModule(v6);
       LdrpDereferenceModule(v5);
       ShimEngineInterface = LdrpGetShimEngineInterface();
       if ( ShimEngineInterface < 0 )

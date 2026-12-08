@@ -35,7 +35,7 @@ void __fastcall VmpQueryAccessedState(__int64 SpinLock, unsigned __int64 *a2, un
   int v23; // [rsp+58h] [rbp-39h] BYREF
   unsigned __int64 QpcTimeStamp; // [rsp+60h] [rbp-31h] BYREF
   unsigned __int64 *v25; // [rsp+68h] [rbp-29h]
-  unsigned __int64 v26; // [rsp+70h] [rbp-21h]
+  unsigned __int64 *v26; // [rsp+70h] [rbp-21h]
   __int128 v27; // [rsp+78h] [rbp-19h] BYREF
   unsigned __int64 v28; // [rsp+88h] [rbp-9h] BYREF
   __int64 v29; // [rsp+90h] [rbp-1h]
@@ -51,7 +51,7 @@ void __fastcall VmpQueryAccessedState(__int64 SpinLock, unsigned __int64 *a2, un
   v23 = 0;
   v21 = 1;
   v31 = 0LL;
-  v26 = (unsigned __int64)&a2[a3];
+  v26 = &a2[a3];
   v6 = a2;
   v20 = 0;
   v7 = 0;
@@ -75,7 +75,7 @@ void __fastcall VmpQueryAccessedState(__int64 SpinLock, unsigned __int64 *a2, un
   VmInternal = (__int64 *)KeGetCurrentPrcb()->VmInternal;
   v11 = VmpProcessContextLockShared((PEX_SPIN_LOCK)SpinLock);
   v22 = v11;
-  if ( (unsigned __int64)v6 < v26 )
+  if ( v6 < v26 )
   {
     v12 = 0;
     while ( 1 )
@@ -135,7 +135,7 @@ LABEL_27:
       }
       v11 = v22;
 LABEL_12:
-      if ( (unsigned __int64)++v6 >= v26 )
+      if ( ++v6 >= v26 )
       {
         LODWORD(v32) = v12;
         v9 = QpcTimeStamp;

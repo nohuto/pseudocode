@@ -38,7 +38,7 @@ char __fastcall _InternalGetIconInfo(
   __int64 v18; // rcx
   __int64 v19; // rcx
   unsigned int v20; // ebx
-  __int64 v21; // rax
+  __int64 v21; // rcx
   __int64 v22; // rcx
   __int64 v23; // rbx
   __int64 v24; // rax
@@ -203,8 +203,8 @@ char __fastcall _InternalGetIconInfo(
     {
       v20 = v7 / 2;
     }
-    v21 = W32GetUserSessionState(v19);
-    GreBitBltInternal(*(_QWORD *)(v21 + 44440), 0, 0, b, v20, v55, 0, 0, 0xCC0020u, 0xFFFFFFu, 0);
+    v21 = *(_QWORD *)(W32GetUserSessionState(v19) + 44440);
+    GreBitBltInternal(v21, 0, 0, b, v20, v55, 0, 0, 0xCC0020u, 0xFFFFFFu, 0);
   }
   if ( v11 )
   {

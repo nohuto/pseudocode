@@ -62,7 +62,7 @@ __int64 __fastcall PsSyscallProviderDispatch(__int64 a1)
   }
   if ( (_DWORD)v11 != 1 )
   {
-    if ( (v6 & 0x1000) != 0 && (v12 = PspEnsureGuiThreadAndBatchFlush((__int64)CurrentThread), v12 < 0) )
+    if ( (v6 & 0x1000) != 0 && (v12 = PspEnsureGuiThreadAndBatchFlush(CurrentThread), v12 < 0) )
     {
       if ( v12 == -1073741823 )
       {

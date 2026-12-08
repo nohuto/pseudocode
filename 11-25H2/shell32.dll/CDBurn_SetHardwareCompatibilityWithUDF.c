@@ -32,11 +32,12 @@ void __fastcall CDBurn_SetHardwareCompatibilityWithUDF(__int64 a1, int a2)
       {
         *(_DWORD *)Data = 1;
         RegSetValueExW(hKey, L"UdfIncompatible", 0, 4u, Data, 4u);
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           LODWORD(lpData) = *(_DWORD *)Data;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x42u,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"UdfIncompatible",
@@ -46,10 +47,11 @@ void __fastcall CDBurn_SetHardwareCompatibilityWithUDF(__int64 a1, int a2)
       else
       {
         RegDeleteValueW(hKey, L"UdfIncompatible");
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x41u,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"UdfIncompatible");

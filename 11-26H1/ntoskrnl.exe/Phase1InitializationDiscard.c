@@ -216,16 +216,16 @@ char __fastcall Phase1InitializationDiscard(ULONG_PTR BugCheckParameter3)
   size_t pcbRemaining; // [rsp+80h] [rbp-80h] BYREF
   PMESSAGE_RESOURCE_ENTRY v120; // [rsp+88h] [rbp-78h] BYREF
   STRING v121; // [rsp+90h] [rbp-70h] BYREF
-  __int128 v122; // [rsp+A0h] [rbp-60h] BYREF
+  TIME_FIELDS v122; // [rsp+A0h] [rbp-60h] BYREF
   UNICODE_STRING DestinationString; // [rsp+B0h] [rbp-50h] BYREF
   _DWORD v124[2]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 (__fastcall *v125)(); // [rsp+C8h] [rbp-38h]
-  __int64 (__fastcall *v126)(int); // [rsp+D0h] [rbp-30h]
+  __int64 (__fastcall *v125)(_DWORD *, int, int); // [rsp+C8h] [rbp-38h]
+  void (__fastcall *v126)(__int64); // [rsp+D0h] [rbp-30h]
   __int64 (__fastcall *v127)(__int64); // [rsp+D8h] [rbp-28h]
-  __int64 (__fastcall *v128)(int, int, int, int, __int64, __int64); // [rsp+E0h] [rbp-20h]
-  __int64 (__fastcall *v129)(); // [rsp+E8h] [rbp-18h]
+  __int64 (__fastcall *v128)(unsigned __int16 *, unsigned __int64, __int64, __int64, __int64, __int64); // [rsp+E0h] [rbp-20h]
+  __int64 (__fastcall *v129)(void *, __int64, unsigned int *); // [rsp+E8h] [rbp-18h]
   char (__fastcall *v130)(unsigned int *); // [rsp+F0h] [rbp-10h]
-  __int64 (__fastcall *v131)(); // [rsp+F8h] [rbp-8h]
+  __int64 (__fastcall *v131)(HANDLE *, ACCESS_MASK, _DWORD *, ULONG); // [rsp+F8h] [rbp-8h]
   __int64 (__fastcall *v132)(ULONG_PTR); // [rsp+100h] [rbp+0h]
   __int64 (__fastcall *v133)(int, int *); // [rsp+108h] [rbp+8h]
   ULONG_PTR (__fastcall *v134)(__int64); // [rsp+110h] [rbp+10h]
@@ -511,8 +511,8 @@ LABEL_209:
       {
         v48 = atol(v47 + 1);
         RtlpTimeToTimeFields(&v110, &v122);
-        LOWORD(v122) = v48;
-        RtlpTimeFieldsToTime((__int16 *)&v122, &v110);
+        v122.Year = v48;
+        RtlpTimeFieldsToTime(&v122.Year, &v110);
       }
     }
   }

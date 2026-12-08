@@ -31,7 +31,7 @@
 
 void __fastcall TcpMatchReceive(__int64 a1, _QWORD *a2, __int64 a3, unsigned int *a4, __int16 a5, __int16 a6, char a7)
 {
-  __int64 v7; // rbx
+  _QWORD *v7; // rbx
   __int64 v9; // rax
   ULONG_PTR v10; // r13
   int v11; // ecx
@@ -132,14 +132,14 @@ void __fastcall TcpMatchReceive(__int64 a1, _QWORD *a2, __int64 a3, unsigned int
   _QWORD *v106; // [rsp+90h] [rbp-70h] BYREF
   __int64 v107; // [rsp+98h] [rbp-68h]
   unsigned int *v108; // [rsp+A0h] [rbp-60h]
-  __int64 v109; // [rsp+A8h] [rbp-58h]
+  _QWORD *v109; // [rsp+A8h] [rbp-58h]
   PKSPIN_LOCK *v110; // [rsp+B0h] [rbp-50h]
   _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+B8h] [rbp-48h] BYREF
   _KLOCK_QUEUE_HANDLE v112; // [rsp+D0h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+E8h] [rbp-18h] BYREF
   char v114; // [rsp+180h] [rbp+80h]
 
-  v7 = (__int64)a2;
+  v7 = a2;
   memset(&Context, 0, sizeof(Context));
   LOBYTE(v103) = 0;
   v99 = 0;
@@ -149,7 +149,7 @@ void __fastcall TcpMatchReceive(__int64 a1, _QWORD *a2, __int64 a3, unsigned int
   v106 = a2;
   v11 = *(_DWORD *)(v9 + 216);
   v108 = a4;
-  v109 = a3;
+  v109 = (_QWORD *)a3;
   v102 = a5;
   Signature = v10;
   if ( (_BYTE)v11 != 1 )
@@ -176,7 +176,7 @@ LABEL_2:
     v101 = a6;
     v103 = a5;
     v63 = a2[4];
-    v64 = *(_QWORD *)(v7 + 24);
+    v64 = v7[3];
     v65 = *(_QWORD *)(v63 + 48);
     if ( !v65 )
     {
@@ -272,9 +272,9 @@ LABEL_4:
               && *(_QWORD *)(v20 + 24) == a1 )
             {
               v21 = *(_QWORD **)(v20 + 32);
-              if ( *(_QWORD *)(*v21 + 16LL) == *(_QWORD *)(*(_QWORD *)(v7 + 32) + 16LL) )
+              if ( *(_QWORD *)(*v21 + 16LL) == *(_QWORD *)(v7[4] + 16LL) )
               {
-                v22 = *(_QWORD **)(v7 + 24);
+                v22 = (_QWORD *)v7[3];
                 v23 = (_QWORD *)v21[2];
                 if ( *(_WORD *)(a1 + 24) == 23 )
                 {
@@ -294,8 +294,8 @@ LABEL_4:
                   KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v20);
                   if ( (*(_DWORD *)(v20 + 120) & 2) != 0 )
                   {
-                    v25 = v109;
-                    TcpTcbReceive(a1, v20, (__int64 *)&v106, v109, v108, 0LL);
+                    v25 = (__int64)v109;
+                    TcpTcbReceive(a1, v20, (__int64 *)&v106, (__int64)v109, v108, 0LL);
                     goto LABEL_23;
                   }
                   KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v20);
@@ -326,8 +326,8 @@ LABEL_4:
               if ( *(_WORD *)((char *)&j[5].Linkage.Blink - v90 + 6) == a6
                 && *(_WORD *)(v91 + 132) == v102
                 && *(_QWORD *)(v91 + 72) == a1
-                && *(_QWORD *)(*(_QWORD *)(v91 + 80) + 16LL) == *(_QWORD *)(*(_QWORD *)(v7 + 32) + 16LL)
-                && INET_UNALIGNED_ADDR_EQUAL(*(_WORD *)(a1 + 24), (const void *)(v91 + 112), *(const void **)(v7 + 24)) )
+                && *(_QWORD *)(*(_QWORD *)(v91 + 80) + 16LL) == *(_QWORD *)(v7[4] + 16LL)
+                && INET_UNALIGNED_ADDR_EQUAL(*(_WORD *)(a1 + 24), (const void *)(v91 + 112), (const void *)v7[3]) )
               {
                 break;
               }
@@ -345,8 +345,8 @@ LABEL_4:
               v10 = Signature;
               continue;
             }
-            v25 = v109;
-            TcpSynTcbReceive(a1, v91, (__int64 *)&v106, v109, v108);
+            v25 = (__int64)v109;
+            TcpSynTcbReceive(a1, v91, (__int64 *)&v106, (__int64)v109, v108);
             goto LABEL_23;
           }
           break;
@@ -369,8 +369,8 @@ LABEL_38:
           if ( *(_WORD *)(v70 + 80) == a6
             && *(_WORD *)(v70 + 78) == v102
             && *(_QWORD *)(v70 + 48) == a1
-            && *(_QWORD *)(*(_QWORD *)(v70 + 88) + 16LL) == *(_QWORD *)(*(_QWORD *)(v7 + 32) + 16LL)
-            && INET_UNALIGNED_ADDR_EQUAL(*(_WORD *)(a1 + 24), (const void *)(v70 + 96), *(const void **)(v7 + 24)) )
+            && *(_QWORD *)(*(_QWORD *)(v70 + 88) + 16LL) == *(_QWORD *)(v7[4] + 16LL)
+            && INET_UNALIGNED_ADDR_EQUAL(*(_WORD *)(a1 + 24), (const void *)(v70 + 96), (const void *)v7[3]) )
           {
             break;
           }
@@ -390,11 +390,11 @@ LABEL_38:
         }
         break;
       }
-      v25 = v109;
-      if ( !TcpTimeWaitTcbReceive(a1, v70, (__int64 *)&v106, v109) )
+      v25 = (__int64)v109;
+      if ( !TcpTimeWaitTcbReceive(a1, v70, (__int64 *)&v106, (__int64)v109) )
       {
 LABEL_23:
-        v7 = (__int64)v106;
+        v7 = v106;
         if ( v106 != (_QWORD *)v25 )
         {
           v10 = Signature;
@@ -404,7 +404,7 @@ LABEL_23:
       }
       break;
     }
-    v7 = (__int64)v106;
+    v7 = v106;
     if ( v30 )
     {
       if ( !v12 )
@@ -453,7 +453,7 @@ LABEL_40:
       }
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&v112);
     }
-    v34 = *(_QWORD *)(v7 + 32);
+    v34 = v7[4];
     v35 = TcpCompartmentSet;
     LOBYTE(v101) = 0;
     LODWORD(v105) = 0;
@@ -468,7 +468,7 @@ LABEL_40:
       CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v35, v36, 0);
       RtlReleaseScalableReadLock((__int64)v35, v105, v101);
     }
-    v107 = *(_QWORD *)(v7 + 32);
+    v107 = v7[4];
     v38 = (unsigned __int16)__ROR2__(v102, 8);
     v105 = **((_QWORD **)CompartmentUnderLock + 4);
     LockHandle.LockQueue.Next = *(_KSPIN_LOCK_QUEUE **)(v105 + 8 * (v38 >> 8) + 224);
@@ -555,18 +555,18 @@ LABEL_63:
         RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(v47 - 120));
         if ( (*(_BYTE *)(v47 - 96) & 5) == 5 )
         {
-          v49 = *(_QWORD *)(v7 + 32);
+          v49 = v7[4];
           if ( v99 )
           {
             v58 = Signature;
             v95[0] = 1;
-            v59 = (unsigned int)TcpComputeHashKey(a1, v49, *(_QWORD *)(v7 + 24), a6, v102, *(__int16 *)v95);
+            v59 = (unsigned int)TcpComputeHashKey(a1, v49, v7[3], a6, v102, *(__int16 *)v95);
             Signature = (unsigned int)v59;
           }
           else
           {
             v50 = *(_QWORD *)(v49 + 48);
-            v51 = *(_QWORD *)(v7 + 24);
+            v51 = v7[3];
             if ( !v50 )
             {
               LODWORD(v50) = RtlComputeToeplitzHash(
@@ -599,13 +599,13 @@ LABEL_63:
                                                v57)) & 0x7FFFFFC0 | 0x80000000LL;
             v59 = Signature;
           }
-          v60 = v109;
+          v60 = (__int64)v109;
           v97 = v58;
           v61 = v108;
-          TcpListenerReceive(a1, (__int64)v48, (__int64 *)&v106, v109, v108, v59, v97);
+          TcpListenerReceive(a1, (__int64)v48, (__int64 *)&v106, (__int64)v109, v108, v59, v97);
           ExReleaseRundownProtection(v48);
           TcpDereferenceListener((__int64)v48);
-          v7 = (__int64)v106;
+          v7 = v106;
           if ( v106 == (_QWORD *)v60 )
           {
             if ( *v61 == *((_DWORD *)PartitionFromKey + 36) )
@@ -657,7 +657,7 @@ LABEL_105:
       if ( *(_DWORD *)(a1 + 204) == 1 )
       {
         v95[0] = v100;
-        v88 = TcpComputeHashKey(a1, *(_QWORD *)(v7 + 32), *(_QWORD *)(v7 + 24), a6, v102, *(__int16 *)v95);
+        v88 = TcpComputeHashKey(a1, v7[4], v7[3], a6, v102, *(__int16 *)v95);
         if ( v88 != Signature )
         {
           v10 = v88;
@@ -669,19 +669,19 @@ LABEL_105:
     }
     break;
   }
-  v71 = v109;
+  v71 = (__int64)v109;
   if ( v7 != v109 )
   {
     while ( 1 )
     {
-      v72 = *(_QWORD *)(v7 + 80);
-      *(_DWORD *)(*(_QWORD *)(v7 + 8) + 140LL) = 1073741862;
-      TcpLogPacketDiscard(a1, (__int64 *)v7, 4, -536853248);
+      v72 = v7[10];
+      *(_DWORD *)(v7[1] + 140LL) = 1073741862;
+      TcpLogPacketDiscard(a1, v7, 4, -536853248);
       v73 = *(_WORD *)v72;
       v74 = *(_WORD *)(v72 + 2);
       v75 = 4 * (*(unsigned __int8 *)(v72 + 12) >> 4);
       v76 = *(_WORD *)(a1 + 24);
-      v77 = *(_DWORD *)(v7 + 48) - v75;
+      v77 = *((_DWORD *)v7 + 12) - v75;
       if ( v76 == 2 )
       {
         break;
@@ -690,17 +690,17 @@ LABEL_105:
       if ( v76 == 23 )
       {
         v78 = WfpInTransportShimV6Discard(
-                *(_QWORD *)(v7 + 32),
-                *(_DWORD **)(v7 + 24),
+                v7[4],
+                (_DWORD *)v7[3],
                 6,
                 v74,
                 v73,
-                *(_BYTE *)(v7 + 16) & 1,
+                v7[2] & 1,
                 v77,
                 v75,
-                *(int ***)(v7 + 56),
-                *(_DWORD *)(v7 + 64),
-                *(_QWORD *)(v7 + 8),
+                (int **)v7[7],
+                *((_DWORD *)v7 + 16),
+                v7[1],
                 4);
         goto LABEL_109;
       }
@@ -727,23 +727,15 @@ LABEL_110:
       if ( (*(_BYTE *)(v72 + 13) & 4) == 0 && v79 == 1 )
       {
         LODWORD(v98) = 0;
-        TcpResetSend(
-          0LL,
-          v72,
-          a1,
-          *(_QWORD *)(v7 + 32),
-          *(IN6_ADDR **)(v7 + 24),
-          *(_DWORD *)(v7 + 20),
-          *(_BYTE *)(v7 + 16) & 1,
-          v98);
+        TcpResetSend(0LL, v72, a1, v7[4], (IN6_ADDR *)v7[3], *((_DWORD *)v7 + 5), v7[2] & 1, v98);
       }
-      if ( (*(_BYTE *)(v7 + 16) & 8) == 0 )
+      if ( (v7[2] & 8) == 0 )
       {
-        v80 = *(_QWORD *)(v7 + 80);
+        v80 = v7[10];
         if ( v80 )
         {
           v81 = 4 * (*(unsigned __int8 *)(v80 + 12) >> 4);
-          v82 = *(_NET_BUFFER **)(*(_QWORD *)(v7 + 8) + 8LL);
+          v82 = *(_NET_BUFFER **)(v7[1] + 8LL);
           CurrentMdlOffset = v82->CurrentMdlOffset;
           if ( CurrentMdlOffset < v81 )
           {
@@ -755,27 +747,27 @@ LABEL_110:
             v82->DataLength += v81;
             v82->CurrentMdlOffset = CurrentMdlOffset - v81;
           }
-          *(_DWORD *)(v7 + 48) -= v81;
+          *((_DWORD *)v7 + 12) -= v81;
         }
       }
-      v7 = *(_QWORD *)v7;
-      if ( v7 == v71 )
+      v7 = (_QWORD *)*v7;
+      if ( v7 == (_QWORD *)v71 )
       {
         return;
       }
     }
     v78 = WfpInTransportShimV4Discard(
-            *(_QWORD *)(v7 + 32),
-            *(unsigned int **)(v7 + 24),
+            v7[4],
+            (unsigned int *)v7[3],
             6,
             v74,
             v73,
-            *(_BYTE *)(v7 + 16) & 1,
+            v7[2] & 1,
             v77,
             v75,
-            *(int ***)(v7 + 56),
-            *(_DWORD *)(v7 + 64),
-            *(_QWORD *)(v7 + 8),
+            (int **)v7[7],
+            *((_DWORD *)v7 + 16),
+            v7[1],
             4);
 LABEL_109:
     v79 = v78;

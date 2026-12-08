@@ -20,10 +20,10 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
   _SLIST_ENTRY *v7; // r12
   unsigned __int8 v8; // al
   unsigned __int8 v9; // bp
-  _QWORD *v10; // rax
+  PSLIST_ENTRY *v10; // rax
   __int64 v11; // rcx
   unsigned int v12; // eax
-  _QWORD *v13; // rax
+  PSLIST_ENTRY *v13; // rax
   __int64 v14; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-58h] BYREF
 
@@ -55,7 +55,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
         {
           LODWORD(ListEntry[8].Next) = 7;
           KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)&v5[52], &LockHandle);
-          v10 = (_QWORD *)(v3 + 312);
+          v10 = (PSLIST_ENTRY *)(v3 + 312);
           v11 = *(_QWORD *)(v3 + 312);
           if ( *(_QWORD *)(v11 + 8) != v3 + 312 )
           {
@@ -78,7 +78,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
       LODWORD(Next[16].Next) = v12 + 1;
       LODWORD(ListEntry[8].Next) = 7;
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)&v5[52], &LockHandle);
-      v13 = (_QWORD *)(v3 + 312);
+      v13 = (PSLIST_ENTRY *)(v3 + 312);
       v14 = *(_QWORD *)(v3 + 312);
       if ( *(_QWORD *)(v14 + 8) != v3 + 312 )
       {

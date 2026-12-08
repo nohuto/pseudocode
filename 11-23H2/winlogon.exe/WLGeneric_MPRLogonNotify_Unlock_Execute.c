@@ -18,11 +18,11 @@ __int64 __fastcall WLGeneric_MPRLogonNotify_Unlock_Execute(
   CMachine **v4; // rbx
 
   v4 = (CMachine **)*((_QWORD *)a1 + 1);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x25u, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
   }
   MprLogonNotifyHelper(v4, 1, a3, a4);
   CGlobalStore::FreeCredentials(*v4);

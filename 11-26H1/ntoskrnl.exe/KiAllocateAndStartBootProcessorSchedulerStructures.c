@@ -12,34 +12,38 @@
  *     KiStartPrcbThread
  */
 
-__int64 __fastcall KiAllocateAndStartBootProcessorSchedulerStructures(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall KiAllocateAndStartBootProcessorSchedulerStructures(
+        struct _KPRCB *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
 {
-  __int64 v4; // rax
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rax
   int v6; // ebx
-  int IdleSearchStructures; // edi
+  int SmtIsolationThread; // edi
   __int64 v8; // r8
   __int64 v9; // r9
   unsigned __int8 CurrentIrql; // bp
-  __int64 v11; // rbx
-  __int64 v12; // rbx
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v15; // [rsp+48h] [rbp+10h] BYREF
+  _KTHREAD *v11; // rbx
+  _KTHREAD *v12; // rbx
+  _KTHREAD *v14; // [rsp+40h] [rbp+8h] BYREF
+  _KTHREAD *v15; // [rsp+48h] [rbp+10h] BYREF
 
-  v4 = a1[24];
+  SchedulerSubNode = a1->SchedulerSubNode;
   v14 = 0LL;
   v15 = 0LL;
-  v6 = *(unsigned __int16 *)(v4 + 138);
-  IdleSearchStructures = KiAllocateDpcDelegateThread(&v14, v6, a3, a4);
-  if ( IdleSearchStructures >= 0 )
+  v6 = SchedulerSubNode->Affinity.Reserved[0];
+  SmtIsolationThread = KiAllocateDpcDelegateThread(&v14, v6, a3, a4);
+  if ( SmtIsolationThread >= 0 )
   {
-    IdleSearchStructures = KiAllocateSmtIsolationThread(&v15, v6, v8, v9);
-    if ( IdleSearchStructures >= 0 )
+    SmtIsolationThread = KiAllocateSmtIsolationThread((__int64 *)&v15, v6, v8, v9);
+    if ( SmtIsolationThread >= 0 )
     {
-      IdleSearchStructures = KiAllocateIdleSearchStructures((__int64)a1);
-      if ( IdleSearchStructures >= 0 )
+      SmtIsolationThread = KiAllocateIdleSearchStructures((__int64)a1);
+      if ( SmtIsolationThread >= 0 )
       {
-        IdleSearchStructures = KiAllocateForceParkingData((__int64)a1);
-        if ( IdleSearchStructures >= 0 )
+        SmtIsolationThread = KiAllocateForceParkingData((__int64)a1);
+        if ( SmtIsolationThread >= 0 )
         {
           CurrentIrql = KeGetCurrentIrql();
           if ( CurrentIrql != 2 )
@@ -51,13 +55,13 @@ __int64 __fastcall KiAllocateAndStartBootProcessorSchedulerStructures(_QWORD *a1
             KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
           }
           v11 = v14;
-          KiStartPrcbThread(v14, (__int64)a1);
-          a1[1815] = v11;
+          KiStartPrcbThread((__int64)v14, a1);
+          a1->DpcDelegateThread = v11;
           v12 = v15;
           if ( v15 )
           {
-            KiStartPrcbThread(v15, (__int64)a1);
-            a1[4584] = v12;
+            KiStartPrcbThread((__int64)v15, a1);
+            a1->SmtIsolationThread = v12;
           }
           if ( KiIrqlFlags )
           {
@@ -68,5 +72,5 @@ __int64 __fastcall KiAllocateAndStartBootProcessorSchedulerStructures(_QWORD *a1
       }
     }
   }
-  return (unsigned int)IdleSearchStructures;
+  return (unsigned int)SmtIsolationThread;
 }

@@ -17,7 +17,7 @@ void __fastcall CConstraintModelResourceManager::Shutdown(CConstraintModelResour
   if ( *((_QWORD *)this + 22) )
   {
     ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-      (__int64)v4,
+      (struct _GUID *)v4,
       (_RTL_CRITICAL_SECTION *)((char *)this + 192));
     *((_DWORD *)this + 70) = 1;
     ATL::CCritSecLock::~CCritSecLock(v4);

@@ -14,7 +14,7 @@
 
 _OWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
         __int64 *a1,
-        _OWORD *a2)
+        struct tagRECT *a2)
 {
   __int64 v2; // rcx
   signed int v4; // eax
@@ -28,5 +28,5 @@ _OWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<
   v7 = 0LL;
   v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v2 + 80LL))(v2);
   winrt::check_hresult(&v8, v4, &v6);
-  return a2;
+  return &a2->left;
 }

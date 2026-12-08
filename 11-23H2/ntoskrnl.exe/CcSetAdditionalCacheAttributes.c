@@ -51,7 +51,7 @@ void __stdcall CcSetAdditionalCacheAttributes(
     v8 = v7 & 0xFFFFFFFD;
   }
   SharedCacheMap[38] = v8;
-  KxReleaseQueuedSpinLock((signed __int64)&v15);
+  KxReleaseQueuedSpinLock(&v15);
   OldIrql = v15.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

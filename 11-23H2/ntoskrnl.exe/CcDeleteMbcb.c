@@ -49,7 +49,7 @@ void __fastcall CcDeleteMbcb(__int64 a1)
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 768), &LockHandle);
     CcDeductDirtyPages(a1, *(_DWORD *)(v4 + 8));
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -66,7 +66,7 @@ void __fastcall CcDeleteMbcb(__int64 a1)
         SchedulerAssist[5] &= v15;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

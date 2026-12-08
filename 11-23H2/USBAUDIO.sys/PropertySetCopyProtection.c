@@ -35,7 +35,7 @@ __int64 __fastcall PropertySetCopyProtection(PIRP Irp, unsigned int *a2)
         {
           if ( v11->FromNodePin == v7->Id )
           {
-            v6 = WalkConnectionsToTerminal(Irp, (__int64)&Connections[v8], a2);
+            v6 = WalkConnectionsToTerminal(Irp, &Connections[v8], a2);
           }
           if ( v6 < 0 )
           {

@@ -28,11 +28,11 @@
 void __fastcall MiUnlockStealVm(__int64 a1)
 {
   int v2; // edx
-  _OWORD *v3; // rcx
-  __int64 v4; // rax
+  _KAPC_STATE *v3; // rcx
+  _KPROCESS *Process; // rax
   struct _KTHREAD *CurrentThread; // r14
   struct _KTHREAD *v6; // rbx
-  _KPROCESS *Process; // r13
+  _KPROCESS *v7; // r13
   unsigned __int8 CurrentIrql; // bp
   unsigned int v9; // edi
   $75CFF6FCE1ED24E07DB953F9BF118585 *v10; // rdi
@@ -46,7 +46,7 @@ void __fastcall MiUnlockStealVm(__int64 a1)
   __int64 v18; // rbx
   __int64 v19; // rbp
   KIRQL v20; // si
-  __int64 v21; // rcx
+  _KGATE *v21; // rcx
   unsigned __int64 v22; // rcx
   struct _KTHREAD *Flink; // rcx
   struct _KTHREAD *v24; // r8
@@ -68,25 +68,25 @@ void __fastcall MiUnlockStealVm(__int64 a1)
   {
     if ( *(_BYTE *)(a1 + 64) )
     {
-      v3 = v36;
+      v3 = (_KAPC_STATE *)v36;
       v36[0] = 0LL;
       if ( a1 != -72 )
       {
-        v3 = (_OWORD *)(a1 + 72);
+        v3 = (_KAPC_STATE *)(a1 + 72);
       }
       memset(&v36[1], 0, 32);
-      v4 = *((_QWORD *)v3 + 4);
-      if ( v4 != 1 )
+      Process = v3->Process;
+      if ( Process != (_KPROCESS *)1 )
       {
-        if ( v4 )
+        if ( Process )
         {
-          KiDetachProcess((__int64)v3, 1);
+          KiDetachProcess(v3, 1);
         }
         else
         {
           CurrentThread = KeGetCurrentThread();
           v6 = CurrentThread;
-          Process = CurrentThread->ApcState.Process;
+          v7 = CurrentThread->ApcState.Process;
           CurrentIrql = KeGetCurrentIrql();
           if ( CurrentIrql != 2 )
           {
@@ -126,7 +126,7 @@ void __fastcall MiUnlockStealVm(__int64 a1)
             {
               break;
             }
-            KiReleaseThreadLockLowerIrql(CurrentThread, 0LL);
+            KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
             KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, v33);
           }
           if ( !CurrentThread->ApcStateIndex
@@ -213,9 +213,7 @@ void __fastcall MiUnlockStealVm(__int64 a1)
               __writecr3(v32);
             }
           }
-          _interlockedbittestandreset64(
-            (volatile signed __int32 *)&Process->ActiveProcessors->Bitmap[Group],
-            GroupIndex);
+          _interlockedbittestandreset64((volatile signed __int32 *)&v7->ActiveProcessors->Bitmap[Group], GroupIndex);
           v6->MiscFlags &= ~0x800u;
           if ( KiIrqlFlags )
           {
@@ -252,7 +250,7 @@ void __fastcall MiUnlockStealVm(__int64 a1)
     v19 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(v17 + 174));
     v20 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v19 + 21384));
     --*(_DWORD *)(v18 + 56);
-    v21 = *(_QWORD *)(*(_QWORD *)(v17 + 16) + 72LL);
+    v21 = *(_KGATE **)(*(_QWORD *)(v17 + 16) + 72LL);
     if ( v21 )
     {
       KeSignalGate(v21, 1);

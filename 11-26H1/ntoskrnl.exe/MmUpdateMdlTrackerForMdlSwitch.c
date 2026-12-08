@@ -23,15 +23,15 @@ void __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter2, int
   KIRQL v7; // r12
   struct _LIST_ENTRY *Blink; // rbx
   _BOOL8 v9; // r8
-  __int64 v10; // rax
-  __int64 *v11; // r15
+  ULONG_PTR v10; // rax
+  LIST_ENTRY *v11; // r15
   ULONG_PTR ProcessNumberOfLockedPages; // rax
   ULONG_PTR BugCheckParameter4; // r10
   struct _LIST_ENTRY *v14; // rcx
-  _QWORD *v15; // rdi
+  struct _LIST_ENTRY *v15; // rdi
   int i; // eax
   __int64 v17; // r8
-  _QWORD *v18; // rax
+  struct _LIST_ENTRY *v18; // rax
   LONG *v19; // rcx
   ULONG_PTR v20; // rax
   ULONG_PTR v21; // r10
@@ -96,9 +96,9 @@ LABEL_46:
     }
     MiValidateMdlTracker((ULONG_PTR)Blink, 1);
     Blink[1].Blink = (struct _LIST_ENTRY *)((unsigned __int64)Blink[1].Blink & ~0x8000000000000000uLL);
-    RtlAvlRemoveNode((__int64 *)Flink, (__int64)Blink);
+    RtlAvlRemoveNode(Flink, (__int64)Blink);
     v10 = *(_QWORD *)(BugCheckParameter2 + 48);
-    v11 = (__int64 *)&Flink->Blink;
+    v11 = (LIST_ENTRY *)&Flink->Blink;
   }
   else
   {
@@ -136,20 +136,20 @@ LABEL_47:
     }
     Blink[1].Blink = (struct _LIST_ENTRY *)BugCheckParameter2;
     MiValidateMdlTracker((ULONG_PTR)Blink, 1);
-    RtlAvlRemoveNode((__int64 *)&Flink->Blink, (__int64)Blink);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&Flink->Blink, (__int64)Blink);
     v10 = BugCheckParameter2;
-    v11 = (__int64 *)Flink;
+    v11 = Flink;
   }
-  v15 = (_QWORD *)*v11;
+  v15 = v11->Flink;
   LOBYTE(v9) = 0;
   v22 = v10;
-  if ( !*v11 )
+  if ( !v11->Flink )
   {
     goto LABEL_33;
   }
   for ( i = guard_dispatch_icall_no_overrides(v10, v15, v9); i > 0; i = guard_dispatch_icall_no_overrides(v22, v18, v17) )
   {
-    v18 = (_QWORD *)v15[1];
+    v18 = v15->Blink;
     if ( !v18 )
     {
       LOBYTE(v9) = 1;
@@ -162,8 +162,8 @@ LABEL_38:
   {
     KeBugCheckEx(0xD9u, 2uLL, (ULONG_PTR)v15, BugCheckParameter2, (ULONG_PTR)Flink[1].Flink);
   }
-  v18 = (_QWORD *)*v15;
-  if ( *v15 )
+  v18 = v15->Flink;
+  if ( v15->Flink )
   {
     goto LABEL_38;
   }

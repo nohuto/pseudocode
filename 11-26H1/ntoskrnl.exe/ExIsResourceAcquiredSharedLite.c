@@ -85,5 +85,5 @@ LABEL_23:
     v3 += *((_DWORD *)SparePtr + 8);
     goto LABEL_24;
   }
-  return ExpIsResourceAcquiredSharedLite((__int64)Resource);
+  return ExpIsResourceAcquiredSharedLite(Resource);
 }

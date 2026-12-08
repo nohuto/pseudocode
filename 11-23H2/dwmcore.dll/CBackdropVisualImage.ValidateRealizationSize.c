@@ -64,7 +64,7 @@ int *__fastcall CBackdropVisualImage::ValidateRealizationSize(
         (const struct D2D_MATRIX_3X2_F *)v14,
         a4);
       *(_OWORD *)&v14[16] = *(_OWORD *)v14;
-      result = PixelAlign((int *)v14, (float *)&v14[16]);
+      result = PixelAlign((int *)v14, (_EVENT_DATA_DESCRIPTOR *)&v14[16]);
       v13 = (float)result[3];
       *(float *)&v12 = (float)result[1];
       *(double *)(a1 + 120) = (float)((float)result[2] - (float)*result);

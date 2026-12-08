@@ -48,7 +48,7 @@ __int64 __fastcall EtwpReserveTraceBuffer(unsigned int *a1, unsigned int a2, __i
   unsigned __int64 LoggerTimeStamp; // rax
   unsigned __int32 v22; // eax
   __int64 v23; // rdx
-  int v24; // r12d
+  unsigned int v24; // r12d
   __int64 v25; // rdx
   signed __int64 i; // rbx
   signed __int64 v27; // rax

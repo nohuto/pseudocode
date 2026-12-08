@@ -47,7 +47,7 @@ __int64 __fastcall s_DrawThemeTextPPIAware(HTHEME hTheme, int a2, __int64 a3, __
   int yoriginDest; // [rsp+8Ch] [rbp-74h]
   int wDest; // [rsp+90h] [rbp-70h]
   int xoriginDest; // [rsp+94h] [rbp-6Ch]
-  void *v39; // [rsp+98h] [rbp-68h]
+  HTHEME v39; // [rsp+98h] [rbp-68h]
   __int64 v40; // [rsp+A0h] [rbp-60h]
   __int64 v41; // [rsp+A8h] [rbp-58h]
   tagRECT v42; // [rsp+B0h] [rbp-50h] BYREF
@@ -156,7 +156,7 @@ LABEL_14:
       v16 = 1048612;
     }
     v17 = *(const WCHAR **)a5;
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((_QWORD *)a5);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)a5);
     v18 = *(_QWORD *)(a5 + 8);
     *(_QWORD *)&v42.left = v18;
     v19 = (WCHAR *)v17;
@@ -200,7 +200,7 @@ LABEL_32:
                     v27,
                     v26,
                     v16,
-                    (__int64)&v51,
+                    &v51,
                     &v52,
                     &v42),
           Error >= 0)

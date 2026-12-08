@@ -20,7 +20,7 @@
 __int64 __fastcall EtwpUpdateSelectedGroupMasks(__int64 a1, _DWORD *a2, _DWORD *a3)
 {
   _DWORD *v5; // rbx
-  volatile signed __int64 *v7; // r12
+  _EX_RUNDOWN_REF *v7; // r12
   __int64 v8; // r15
   int v9; // eax
   __int64 v10; // rdi
@@ -46,7 +46,7 @@ __int64 __fastcall EtwpUpdateSelectedGroupMasks(__int64 a1, _DWORD *a2, _DWORD *
   int updated; // r15d
   int v32; // eax
   unsigned int v33; // edx
-  char *v34; // r8
+  signed __int64 v34; // r8
   _DWORD *v35; // rcx
   unsigned int v36; // [rsp+34h] [rbp-55h]
   __int64 v37; // [rsp+38h] [rbp-51h]
@@ -70,9 +70,9 @@ __int64 __fastcall EtwpUpdateSelectedGroupMasks(__int64 a1, _DWORD *a2, _DWORD *
   if ( *(_QWORD *)(a1 + 1096) != EtwpHostSiloState )
   {
     v33 = 0;
-    v34 = (char *)((char *)&EtwpSiloAllowedGroupMask - (char *)a3);
+    v34 = (char *)&EtwpSiloAllowedGroupMask - (char *)a3;
     v35 = a3;
-    while ( (~*(_DWORD *)((char *)v35 + (_QWORD)v34) & *v35) == 0 )
+    while ( (~*(_DWORD *)((char *)v35 + v34) & *v35) == 0 )
     {
       ++v33;
       ++v35;
@@ -92,7 +92,7 @@ LABEL_5:
   {
     return 3221225569LL;
   }
-  v7 = (volatile signed __int64 *)(a1 + 688);
+  v7 = (_EX_RUNDOWN_REF *)(a1 + 688);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 688), 0);
   v8 = *(unsigned __int8 *)(a1 + 818);
   if ( !a2 || (v9 = a2[1], (v9 & 4) == 0) && (v9 & 0x100) == 0 )
@@ -123,7 +123,7 @@ LABEL_13:
     }
     while ( v22 );
     EtwpLogGroupMask(v37, v36, v15, 32);
-    v7 = (volatile signed __int64 *)(a1 + 688);
+    v7 = (_EX_RUNDOWN_REF *)(a1 + 688);
     v27 = *(_DWORD *)(a1 + 12) & 0x400;
     if ( EtwpBootPhase && !v27 )
     {
@@ -185,7 +185,7 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_23:
-  if ( (_InterlockedExchangeAdd64(v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v7);
   }

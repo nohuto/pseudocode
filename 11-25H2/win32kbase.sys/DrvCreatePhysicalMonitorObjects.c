@@ -179,8 +179,7 @@ LABEL_52:
               PhysicalMonitorWrap = -1071774233;
               goto LABEL_43;
             }
-            v29 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(1LL, j, *(_QWORD *)&v46[2], v16) + 24)
-                                      + 1024LL);
+            v29 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(1LL, j) + 24) + 1024LL);
             if ( v29 )
             {
               PhysicalMonitorWrap = v29();
@@ -250,13 +249,13 @@ LABEL_43:
           {
             if ( a3 == 1 )
             {
-              v32 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v31, j, v15, v16) + 24);
+              v32 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v31, j) + 24);
               v33 = *(__int64 (**)(void))(v32 + 1040);
               v34 = v33 ? v33() : -1073741637;
               if ( v34 >= 0 )
               {
                 v35 = *v30;
-                j = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v32, j, v15, v16) + 24);
+                j = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v32, j) + 24);
                 v36 = *(void (__fastcall **)(unsigned __int64))(j + 1048);
                 if ( v36 )
                 {

@@ -28,7 +28,7 @@ __int64 __fastcall PspValidateJobAssignmentProcessLimits(__int64 a1, __int64 a2,
       _InterlockedAnd((volatile signed __int32 *)(a2 + 1120), 0xFFFFFFDF);
       if ( *(_QWORD *)(a1 + 552) && (*(_DWORD *)(a1 + 1088) & 8) != 0 )
       {
-        PspSendJobNotification(a1, 3LL, 0LL, 1);
+        PspSendJobNotification((_EJOB *)a1, 3LL, 0LL, 1);
       }
       return 3221225540LL;
     }

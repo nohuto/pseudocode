@@ -42,7 +42,7 @@ __int64 __fastcall MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __in
   __int128 v22; // xmm1
   unsigned __int64 v23; // rdi
   unsigned int v24; // ebx
-  __int64 Pool; // rax
+  _QWORD *Pool; // rax
   __int64 v26; // r9
   int v27; // r10d
   __int64 v28; // r11
@@ -52,10 +52,10 @@ __int64 __fastcall MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __in
   unsigned __int64 v32; // rdx
   unsigned __int64 v34; // rax
   unsigned __int64 v35; // r14
-  ULONG_PTR v36; // rdi
+  __int64 v36; // rdi
   unsigned __int64 v37; // rax
   unsigned __int64 v38; // rbp
-  __int64 v39; // r12
+  PVOID v39; // r12
   __int64 v40; // rbp
   unsigned __int64 v41; // r14
   int SubsectionCharges; // edi
@@ -75,7 +75,7 @@ __int64 __fastcall MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __in
   __int128 v56; // [rsp+C0h] [rbp-68h]
   __int64 v57; // [rsp+D0h] [rbp-58h]
   __int64 v58; // [rsp+130h] [rbp+8h]
-  __int64 v62; // [rsp+150h] [rbp+28h]
+  __int64 *v62; // [rsp+150h] [rbp+28h]
 
   v6 = &v48;
   v58 = *(_QWORD *)a1;
@@ -124,7 +124,7 @@ __int64 __fastcall MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __in
     {
       v24 = v9 - v14;
     }
-    Pool = MiAllocatePool(0x40uLL, 0x98uLL);
+    Pool = MiAllocatePool(0x40uLL, 0x98uLL, 1683189069);
     if ( !Pool )
     {
       v29 = BugCheckParameter2;
@@ -132,17 +132,17 @@ LABEL_44:
       SubsectionCharges = -1073741670;
       goto LABEL_45;
     }
-    *(_QWORD *)(Pool + 96) = Pool + 88;
-    *(_QWORD *)(Pool + 88) = Pool + 88;
+    Pool[12] = Pool + 11;
+    Pool[11] = Pool + 11;
     *((_QWORD *)v6 + 2) = Pool;
-    *(_QWORD *)Pool = v58;
-    *(_DWORD *)(Pool + 44) = v24 >> 3;
+    *Pool = v58;
+    *((_DWORD *)Pool + 11) = v24 >> 3;
     v14 += v24;
     if ( v14 > 8 * a4 )
     {
-      *(_DWORD *)(Pool + 52) ^= (*(_DWORD *)(Pool + 52) ^ ((v14 >> 3) - a4)) & 0x3FFFFFFF;
+      *((_DWORD *)Pool + 13) ^= (*((_DWORD *)Pool + 13) ^ ((v14 >> 3) - a4)) & 0x3FFFFFFF;
     }
-    *(_DWORD *)(Pool + 32) = 2 * (*(_BYTE *)(v47 + 14) & 0x1F);
+    *((_DWORD *)Pool + 8) = 2 * (*(_BYTE *)(v47 + 14) & 0x1F);
     if ( v6 == &v48 )
     {
       *((_DWORD *)v6 + 10) = *((_DWORD *)v6 + 11);
@@ -150,7 +150,7 @@ LABEL_44:
       v23 = *((unsigned int *)v6 + 9) | ((unsigned __int64)(v6[2] & 0xFFC0) << 26);
     }
     v23 += *((unsigned int *)v6 + 10);
-    Mi4KStartForSubsection(Pool, v23);
+    Mi4KStartForSubsection((__int64)Pool, v23);
     v9 = v45;
     if ( v14 >= v45 )
     {
@@ -193,12 +193,12 @@ LABEL_14:
       }
       v38 = (unsigned int)v37;
       v35 += (unsigned int)v37;
-      v39 = MiAllocatePool(0x112uLL, (unsigned int)v37);
+      v39 = MiAllocatePool(0x112uLL, (unsigned int)v37, 1951624525);
       if ( !v39 )
       {
         goto LABEL_44;
       }
-      MiInitializePrototypePtes(v39, v38 >> 3, (_DWORD *)v36, (*(_BYTE *)(v58 + 62) & 0xC) != 4);
+      MiInitializePrototypePtes((ULONG_PTR)v39, v38 >> 3, (_DWORD *)v36, (*(_BYTE *)(v58 + 62) & 0xC) != 4);
       if ( (*(_BYTE *)(v58 + 62) & 0xC) != 0 )
       {
         if ( !*a5 )
@@ -210,7 +210,7 @@ LABEL_14:
       {
         MiDecrementSubsectionViewCount((__int64 *)v36, 0);
       }
-      MiSetSubsectionBase((__int64 *)v36, v39, 3u, 0LL);
+      MiSetSubsectionBase((__int64 *)v36, (__int64)v39, 3u, 0LL);
       MiUpdateSystemProtoPtesTree(v36 + 120, 1);
       v34 = v45;
       v36 = *(_QWORD *)(v36 + 16);
@@ -258,7 +258,7 @@ LABEL_14:
   }
 LABEL_45:
   ControlAreaPartition = MiGetControlAreaPartition(v58);
-  v62 = ControlAreaPartition;
+  v62 = (__int64 *)ControlAreaPartition;
   if ( v18 )
   {
     MiReturnCrossPartitionSectionCharges(ControlAreaPartition, 1, v18);
@@ -294,7 +294,7 @@ LABEL_45:
     while ( v44 );
     if ( v18 )
     {
-      MiReturnCrossPartitionSectionCharges(v62, 1, v18);
+      MiReturnCrossPartitionSectionCharges((__int64)v62, 1, v18);
     }
   }
   return (unsigned int)SubsectionCharges;

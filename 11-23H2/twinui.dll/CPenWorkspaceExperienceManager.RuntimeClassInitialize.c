@@ -214,7 +214,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::RuntimeClassInitialize(
                     Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 14, (__int64)this);
                     v52 = 0;
                     qword_18054AEA0 = this;
-                    Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 69, (__int64)a2);
+                    Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 69, a2);
                     v16 = a2->lpVtbl->QueryService;
                     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 76);
                     v12 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, char *))v16)(

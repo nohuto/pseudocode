@@ -53,7 +53,7 @@ signed __int32 __fastcall ExpSaAllocatorFree(
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
     if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)CurrentThread)) != 0 )
+      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, CurrentThread)) != 0 )
     {
       _BitScanForward(&v21, AbEntrySummary);
       v31 = v21;
@@ -72,7 +72,7 @@ signed __int32 __fastcall ExpSaAllocatorFree(
         while ( v25 != v24 );
         if ( (v24 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -90,7 +90,7 @@ signed __int32 __fastcall ExpSaAllocatorFree(
     }
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(BugCheckParameter2, v9, BugCheckParameter2);
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)BugCheckParameter2, (__int64 *)v9, BugCheckParameter2);
     }
     if ( v9 )
     {
@@ -118,8 +118,7 @@ signed __int32 __fastcall ExpSaAllocatorFree(
     v10 = 0;
     _disable();
     v11 = CurrentThread->AbEntrySummary;
-    if ( CurrentThread->AbEntrySummary
-      || (v11 = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)CurrentThread)) != 0 )
+    if ( CurrentThread->AbEntrySummary || (v11 = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, CurrentThread)) != 0 )
     {
       _BitScanForward(&v12, v11);
       v30 = v12;
@@ -138,7 +137,7 @@ signed __int32 __fastcall ExpSaAllocatorFree(
         while ( v19 != v18 );
         if ( (v18 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v13);
+          KiRemoveSystemWorkPriorityKick((__int64)v13);
         }
       }
       _enable();
@@ -156,7 +155,7 @@ signed __int32 __fastcall ExpSaAllocatorFree(
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(BugCheckParameter2, 0LL, v9, BugCheckParameter2);
+      ExfAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, 0, (__int64 *)v9, BugCheckParameter2);
     }
     if ( v9 )
     {
@@ -191,7 +190,7 @@ LABEL_15:
   ExpSaAllocatorOptimizeList(BugCheckParameter2);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
   }
   return KeAbPostRelease(BugCheckParameter2);
 }

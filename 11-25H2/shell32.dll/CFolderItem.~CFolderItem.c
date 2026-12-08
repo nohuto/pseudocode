@@ -23,5 +23,5 @@ void __fastcall CFolderItem::~CFolderItem(CFolderItem *this)
     CFolder::Release(v2);
   }
   *((_QWORD *)this + 5) = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
 }

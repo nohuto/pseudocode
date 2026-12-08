@@ -66,7 +66,7 @@ LABEL_24:
       if ( UniqueName < 0 )
       {
 LABEL_23:
-        SafeRelease<IUpdatableItemSet>((__int64 *)&pidl);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&pidl);
         goto LABEL_24;
       }
       v18[0] = 0LL;
@@ -81,7 +81,7 @@ LABEL_23:
       v10 = (ITEMIDLIST *)v18[0];
       if ( *(_DWORD *)a4 == 4 )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)&pidl);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&pidl);
         UniqueName = ((__int64 (__fastcall *)(IStorage *, LPVOID))pstgParent->lpVtbl->DestroyElement)(pstgParent, pv[0]);
         if ( UniqueName < 0 )
         {
@@ -96,7 +96,7 @@ LABEL_23:
         {
           UniqueName = (*(__int64 (__fastcall **)(LPITEMIDLIST, _QWORD))(*(_QWORD *)&pidl->mkid.cb + 64LL))(pidl, 0LL);
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&pidl);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&pidl);
         if ( UniqueName >= 0 && (unsigned int)(*(_DWORD *)a4 - 3) > 1 )
         {
           PropertiesToApply = CNewMenu::_GetPropertiesToApply((CNewMenu *)this, v10, v11);
@@ -129,7 +129,7 @@ LABEL_22:
         goto LABEL_23;
       }
 LABEL_21:
-      SafeRelease<IUpdatableItemSet>((__int64 *)&pidl);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&pidl);
       ((void (__fastcall *)(IStorage *, LPVOID))pstgParent->lpVtbl->DestroyElement)(pstgParent, pv[0]);
       goto LABEL_22;
     }

@@ -20,22 +20,22 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         _QWORD *a3)
 {
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r11
-  _DWORD *v6; // rcx
-  _DWORD *v7; // rcx
+  GUID *v6; // rcx
+  GUID *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r11
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  GUID *v10; // rcx
+  GUID *v11; // rcx
   __int64 v12; // r10
   _DWORD *v13; // r9
   __int64 v14; // rcx
   int v15; // ebx
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *v4 = v5;

@@ -48,7 +48,7 @@ __int64 __fastcall MmManagePartitionMoveMemory(ULONG **a1, __int64 *a2, __int64 
   IdealNodeNumberThread = *(_DWORD *)(a3 + 8);
   if ( IdealNodeNumberThread == -1 )
   {
-    IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread((__int64)KeGetCurrentThread());
+    IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread(KeGetCurrentThread());
   }
   else if ( IdealNodeNumberThread >= (unsigned __int16)KeNumberNodes )
   {

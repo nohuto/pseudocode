@@ -17,7 +17,7 @@ unsigned __int64 __fastcall SymCryptTwistedEdwardsIsEqual(
         unsigned int a4,
         __int64 a5)
 {
-  _DWORD *v5; // rdi
+  _KTIMER *v5; // rdi
   __int64 v10; // rsi
   __int64 i; // rbx
   __int64 v12; // rsi
@@ -27,10 +27,10 @@ unsigned __int64 __fastcall SymCryptTwistedEdwardsIsEqual(
   int IsEqual; // r12d
   int v17; // edi
   char v18; // bl
-  _DWORD *v21; // [rsp+38h] [rbp-60h]
+  _KTIMER *v21; // [rsp+38h] [rbp-60h]
   _OWORD v24[4]; // [rsp+50h] [rbp-48h]
 
-  v5 = *(_DWORD **)(a1 + 616);
+  v5 = *(_KTIMER **)(a1 + 616);
   v24[0] = 0LL;
   v21 = v5;
   v10 = (unsigned int)SymCryptSizeofModElementFromModulus((__int64)v5);

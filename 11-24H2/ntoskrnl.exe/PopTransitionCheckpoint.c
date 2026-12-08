@@ -50,7 +50,7 @@ BOOLEAN __fastcall PopTransitionCheckpoint(int a1, int a2)
       PopBsdTransitionLatestCheckpointId = a1;
       PopBsdTransitionLatestCheckpointType = a2;
     }
-    return PopReleaseRwLock(&PopTransitionCheckpointLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopTransitionCheckpointLock);
   }
   return result;
 }

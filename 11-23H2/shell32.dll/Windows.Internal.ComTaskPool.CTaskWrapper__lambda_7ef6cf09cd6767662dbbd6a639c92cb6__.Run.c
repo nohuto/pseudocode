@@ -19,7 +19,7 @@ __int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_7ef6cf09
   __int64 **v5; // rax
   __int64 *v6; // rax
   IUnknown *pUnk; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  struct _GUID v9; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = *(HSTRING ***)(a1 + 16);
   pUnk = 0LL;

@@ -37,7 +37,7 @@ __int64 __fastcall DxgkCreateDeviceImpl(
 {
   struct _KTHREAD **Current; // r15
   struct DXGADAPTER *v8; // rbx
-  struct _D3DKMT_CREATEDEVICE *v9; // rdx
+  const volatile void *v9; // rdx
   struct DXGADAPTER **v10; // r9
   struct DXGADAPTER *v11; // r14
   struct DXGADAPTER *v12; // r13
@@ -71,7 +71,7 @@ __int64 __fastcall DxgkCreateDeviceImpl(
   char v42; // [rsp+88h] [rbp-190h]
   struct DXGADAPTER *v43; // [rsp+90h] [rbp-188h] BYREF
   unsigned __int64 v44; // [rsp+98h] [rbp-180h] BYREF
-  _QWORD *Source; // [rsp+A0h] [rbp-178h] BYREF
+  struct DXG_SET_GUEST_DATA **Source; // [rsp+A0h] [rbp-178h] BYREF
   struct _KTHREAD **v46; // [rsp+A8h] [rbp-170h] BYREF
   struct DXGADAPTER *v47; // [rsp+B0h] [rbp-168h] BYREF
   DXGADAPTER *v48[2]; // [rsp+B8h] [rbp-160h] BYREF
@@ -79,7 +79,7 @@ __int64 __fastcall DxgkCreateDeviceImpl(
   unsigned __int64 v50; // [rsp+D0h] [rbp-148h] BYREF
   DXGDEVICE *v51; // [rsp+D8h] [rbp-140h] BYREF
   struct DXGADAPTER *v52; // [rsp+E0h] [rbp-138h]
-  struct DXGK_VIRTUAL_GPU_PARAV *v53; // [rsp+E8h] [rbp-130h]
+  struct DXGADAPTER **v53; // [rsp+E8h] [rbp-130h]
   struct _D3DKMT_CREATEDEVICE *v54; // [rsp+F0h] [rbp-128h]
   unsigned __int64 *v55; // [rsp+F8h] [rbp-120h]
   __int64 v56; // [rsp+100h] [rbp-118h]
@@ -87,7 +87,7 @@ __int64 __fastcall DxgkCreateDeviceImpl(
   _BYTE v58[144]; // [rsp+150h] [rbp-C8h] BYREF
 
   Source = a3;
-  v53 = (struct DXGK_VIRTUAL_GPU_PARAV *)a2;
+  v53 = a2;
   v54 = a1;
   v40 = -1;
   v41 = 0LL;
@@ -132,7 +132,7 @@ LABEL_62:
     v9 = a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v9 = (struct _D3DKMT_CREATEDEVICE *)MmUserProbeAddress;
+      v9 = (const volatile void *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(Destination, v9, 0x40uLL);
   }

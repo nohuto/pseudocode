@@ -43,7 +43,7 @@ char __fastcall ProcLibTraceProcessorRundown(__int64 a1)
                                                               (__int64)&PPM_ETW_PROCESSOR_FIRMWARE_RUNDOWN,
                                                               (__int64)&PPM_ETW_PROCESSOR_FIRMWARE_RUNDOWN_HV,
                                                               (__int64)&v18,
-                                                              (__int64)v26);
+                                                              (_EVENT_DATA_DESCRIPTOR *)v26);
   v3 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

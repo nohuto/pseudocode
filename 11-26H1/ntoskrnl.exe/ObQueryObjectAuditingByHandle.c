@@ -69,7 +69,7 @@ NTSTATUS __stdcall ObQueryObjectAuditingByHandle(HANDLE Handle, PBOOLEAN Generat
   {
     v11 = STATUS_INVALID_HANDLE;
   }
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( v2 )
   {
     ExReleaseRundownProtection_0(Process + 61);

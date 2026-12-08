@@ -21,7 +21,7 @@ __int64 __fastcall CallNotificationSubscriber(
   const char *v7; // rbx
   __int64 v8; // rdi
   __int64 v9; // rax
-  CUser *v10; // r10
+  WPP_TRACE_CONTROL_BLOCK *v10; // r10
   CLIENT_CALL_RETURN v11; // rdx
   int v12; // r8d
   __int64 v13; // rax
@@ -94,12 +94,12 @@ __int64 __fastcall CallNotificationSubscriber(
     v8 = -1LL;
   }
   v10 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_SS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x41u,
       (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
       v6,
@@ -302,10 +302,10 @@ LABEL_19:
   {
     if ( LODWORD(v15.Pointer) == 997 )
     {
-      if ( v10 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v10 + 28) & 1) != 0 && *((_BYTE *)v10 + 25) >= 4u )
+      if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 1) != 0 && v10->Level >= 4u )
       {
         WPP_SF_SSS(
-          *((_QWORD *)v10 + 2),
+          v10->Logger,
           0x44u,
           (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
           v6,
@@ -313,11 +313,11 @@ LABEL_19:
           v21);
       }
     }
-    else if ( v10 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v10 + 28) & 1) != 0 && *((_BYTE *)v10 + 25) >= 4u )
+    else if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 1) != 0 && v10->Level >= 4u )
     {
       LODWORD(v18) = v15.Pointer;
       WPP_SF_SSD(
-        *((_QWORD *)v10 + 2),
+        v10->Logger,
         0x45u,
         (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
         v6,
@@ -325,10 +325,10 @@ LABEL_19:
         v18);
     }
   }
-  else if ( v10 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v10 + 28) & 1) != 0 && *((_BYTE *)v10 + 25) >= 4u )
+  else if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 1) != 0 && v10->Level >= 4u )
   {
     WPP_SF_SS(
-      *((_QWORD *)v10 + 2),
+      v10->Logger,
       0x43u,
       (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
       v6,

@@ -21,10 +21,10 @@ __int64 __fastcall lambda_8d387e0ec68f045b4e664b0c3106804d_::operator()(__int64 
   struct IShellItem *v7; // [rsp+38h] [rbp-20h] BYREF
   struct IShellItem *v8; // [rsp+40h] [rbp-18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     WPP_SF_D(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x42u,
       (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
       *(_DWORD *)(a1 + 4));

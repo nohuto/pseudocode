@@ -16,7 +16,7 @@ __int64 __fastcall CSplashScreenEvents::add_Dismissed(__int64 a1, IUnknown *a2, 
   __int64 v5; // rcx
   IUnknown *v7; // [rsp+20h] [rbp-10h] BYREF
   IUnknown *v8; // [rsp+28h] [rbp-8h] BYREF
-  int v9; // [rsp+58h] [rbp+28h] BYREF
+  _FILETIME v9; // [rsp+58h] [rbp+28h] BYREF
   IUnknown *v10; // [rsp+60h] [rbp+30h] BYREF
   IUnknown *v11; // [rsp+68h] [rbp+38h] BYREF
 
@@ -26,7 +26,7 @@ __int64 __fastcall CSplashScreenEvents::add_Dismissed(__int64 a1, IUnknown *a2, 
     if ( *(_BYTE *)(a1 + 57) || !*(_BYTE *)(a1 + 56) )
     {
       v11 = 0LL;
-      v9 = 2;
+      v9.dwLowDateTime = 2;
       v10 = a2;
       Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&v11);
       v4 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -37,7 +37,7 @@ __int64 __fastcall CSplashScreenEvents::add_Dismissed(__int64 a1, IUnknown *a2, 
       if ( v4 >= 0 )
       {
         v10 = 0LL;
-        v9 = 2;
+        v9.dwLowDateTime = 2;
         v7 = (IUnknown *)a1;
         Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&v10);
         v4 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -63,7 +63,7 @@ __int64 __fastcall CSplashScreenEvents::add_Dismissed(__int64 a1, IUnknown *a2, 
     {
       return (unsigned int)Windows::Internal::GitEventSource<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<-2>>::Add(
                              a1 + 64,
-                             (__int64)a2,
+                             a2,
                              a3);
     }
   }

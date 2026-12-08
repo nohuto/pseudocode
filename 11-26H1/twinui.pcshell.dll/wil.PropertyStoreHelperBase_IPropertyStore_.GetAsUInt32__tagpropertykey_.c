@@ -9,21 +9,21 @@
 
 __int64 __fastcall wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(
         __int64 *a1,
-        __int128 *a2,
+        PROPERTYKEY *a2,
         ULONG *a3)
 {
   __int64 v4; // rcx
   HRESULT v5; // ebx
-  __int128 v7; // [rsp+20h] [rbp-48h] BYREF
-  int v8; // [rsp+30h] [rbp-38h]
+  GUID fmtid; // [rsp+20h] [rbp-48h] BYREF
+  DWORD pid; // [rsp+30h] [rbp-38h]
   PROPVARIANT propvarIn; // [rsp+40h] [rbp-28h] BYREF
 
-  v7 = *a2;
+  fmtid = a2->fmtid;
   *a3 = 0;
   v4 = *a1;
   propvarIn.vt = 0;
-  v8 = *((_DWORD *)a2 + 4);
-  v5 = (*(__int64 (__fastcall **)(__int64, __int128 *, PROPVARIANT *))(*(_QWORD *)v4 + 40LL))(v4, &v7, &propvarIn);
+  pid = a2->pid;
+  v5 = (*(__int64 (__fastcall **)(__int64, GUID *, PROPVARIANT *))(*(_QWORD *)v4 + 40LL))(v4, &fmtid, &propvarIn);
   if ( v5 >= 0 )
   {
     if ( propvarIn.vt )

@@ -20,7 +20,7 @@ DWORD __stdcall EngGetRgnData(HANDLE hrgn, DWORD nCount, LPRGNDATA lpRgnData)
   }
   else
   {
-    result = GreGetRegionData((struct HOBJ__ *)hrgn, nCount, (__int64)lpRgnData);
+    result = GreGetRegionData((struct HOBJ__ *)hrgn, nCount, lpRgnData);
   }
   if ( v7 )
   {

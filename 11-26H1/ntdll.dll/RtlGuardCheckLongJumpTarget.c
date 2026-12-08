@@ -32,7 +32,7 @@ NTSTATUS RtlGuardCheckLongJumpTarget(PVOID PcValue, BOOL IsFastFail, PBOOL IsLon
 
   v4 = IsFastFail;
   Key = 0;
-  if ( qword_1801E0508 && (byte_1801E04EC & 1) == 0 )
+  if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
   {
     v6 = (PVOID)*((_QWORD *)&xmmword_1801DD450 + 1);
     v18 = 0LL;

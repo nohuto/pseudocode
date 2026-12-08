@@ -77,9 +77,9 @@ void __fastcall NtfsInitializeQuotaIndex(_DWORD *a1, __int64 a2, __int64 a3)
   KeInitializeGuardedMutex((PKGUARDED_MUTEX)(a3 + 4624));
   RtlInitializeGenericTableAvl(
     (PRTL_AVL_TABLE)(a3 + 4520),
-    NtfsQuotaTableCompare,
-    NtfsQuotaTableAllocate,
-    TxfFreeTableSpace,
+    (PRTL_AVL_COMPARE_ROUTINE)NtfsQuotaTableCompare,
+    (PRTL_AVL_ALLOCATE_ROUTINE)NtfsQuotaTableAllocate,
+    (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
     0LL);
   do
   {

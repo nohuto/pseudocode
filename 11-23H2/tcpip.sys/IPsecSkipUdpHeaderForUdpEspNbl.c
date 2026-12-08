@@ -29,7 +29,7 @@ __int64 __fastcall IPsecSkipUdpHeaderForUdpEspNbl(__int64 a1, int a2, _DWORD *a3
   {
     v9 = &Ipv6Global;
   }
-  IppReceiveUdpEspInternal(a1, (__int64)v9, &v14, a3, a4);
+  IppReceiveUdpEspInternal((PNET_BUFFER_LIST)a1, (__int64)v9, &v14, a3, a4);
   v11 = *(_DWORD *)(a1 + 140);
   if ( !v11 || v11 == 261 )
   {

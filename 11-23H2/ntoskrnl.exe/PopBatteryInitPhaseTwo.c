@@ -30,7 +30,7 @@ char PopBatteryInitPhaseTwo()
     0xAu,
     100);
   BatteryChargeTrajectoryThresholdMilliPercent *= 1000;
-  v0 = EtwRegister(&BATTERY_ETW_PROVIDER, PopBatteryEtwCallback, 0LL, &PopBatteryEtwHandle);
+  v0 = EtwRegister(&BATTERY_ETW_PROVIDER, (PETWENABLECALLBACK)PopBatteryEtwCallback, 0LL, &PopBatteryEtwHandle);
   if ( v0 >= 0 )
   {
     PopBatteryEtwRegistered = 1;

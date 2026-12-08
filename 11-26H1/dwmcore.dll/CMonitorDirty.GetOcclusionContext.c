@@ -21,7 +21,7 @@ const struct COcclusionContext *__fastcall CMonitorDirty::GetOcclusionContext(
   __int64 v4; // rax
   __int64 v5; // rcx
   CComposition *v6; // r15
-  __int64 v7; // r12
+  const struct COcclusionContext *v7; // r12
   __int64 v8; // rdx
   const struct COcclusionContext *v9; // rdi
   __int64 v10; // rbp
@@ -61,7 +61,7 @@ const struct COcclusionContext *__fastcall CMonitorDirty::GetOcclusionContext(
   float v45; // [rsp+B8h] [rbp+10h]
   float v46; // [rsp+B8h] [rbp+10h]
 
-  v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 233) + 56LL))(*((_QWORD *)this + 233));
+  v4 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 233) + 56LL))(*((_QWORD *)this + 233), a2);
   v6 = g_pComposition;
   v7 = 0LL;
   v8 = 0LL;
@@ -194,13 +194,13 @@ const struct COcclusionContext *__fastcall CMonitorDirty::GetOcclusionContext(
     }
     if ( *((_QWORD *)v9 + 2) != v29 )
     {
-      goto LABEL_55;
+      goto LABEL_54;
     }
     v30 = (int *)*((_QWORD *)v9 + 62);
     v31 = *v30;
     if ( !(_DWORD)v31 )
     {
-      goto LABEL_55;
+      goto LABEL_54;
     }
     if ( v15 < v30[1] || v23 > v30[2] || v19 < v30[3] || v27 > v30[2 * v31 + 1] )
     {
@@ -247,7 +247,7 @@ const struct COcclusionContext *__fastcall CMonitorDirty::GetOcclusionContext(
 LABEL_45:
     if ( !v38 )
     {
-      goto LABEL_55;
+      goto LABEL_54;
     }
     v11 += 4;
   }
@@ -257,10 +257,10 @@ LABEL_45:
     *((_BYTE *)this + 1857) = 0;
     return result;
   }
-LABEL_55:
+LABEL_54:
   if ( (int)CTargetDirtyBase<8>::CalcOcclusion((__int64)this, v41) >= 0 )
   {
     return (CMonitorDirty *)((char *)this + 472);
   }
-  return (const struct COcclusionContext *)v7;
+  return v7;
 }

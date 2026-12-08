@@ -24,7 +24,7 @@ void __fastcall KiAvailableCpusPartitionWorkItemCallback(__int64 a1, __int64 a2,
   _BYTE *v7; // rbx
   __int64 i; // rbx
   _QWORD *j; // rcx
-  __int64 *NextProcess; // rax
+  _KPROCESS *NextProcess; // rax
   __int64 v11; // rbx
   _QWORD **v12; // rdi
   _QWORD *k; // rbx
@@ -70,15 +70,15 @@ void __fastcall KiAvailableCpusPartitionWorkItemCallback(__int64 a1, __int64 a2,
     KeLeaveCriticalRegion();
     for ( j = 0LL; ; j = (_QWORD *)v11 )
     {
-      NextProcess = PsGetNextProcess(j);
+      NextProcess = (_KPROCESS *)PsGetNextProcess(j);
       v11 = (__int64)NextProcess;
       if ( !NextProcess )
       {
         break;
       }
-      if ( (__int64 *)NextProcess[54] == NextProcess + 54 )
+      if ( NextProcess->CpuPartitionList.Flink == &NextProcess->CpuPartitionList )
       {
-        KiUpdateProcessAvailableCpuState((__int64)NextProcess, 0);
+        KiUpdateProcessAvailableCpuState(NextProcess, 0);
         KiNotifyAvailableCpusChangeProcess(v11);
       }
     }
@@ -87,7 +87,7 @@ void __fastcall KiAvailableCpusPartitionWorkItemCallback(__int64 a1, __int64 a2,
   v12 = (_QWORD **)(a1 + 16);
   for ( k = *v12; k != v12; k = (_QWORD *)*k )
   {
-    KiUpdateProcessAvailableCpuState(*(k - 2), 1);
+    KiUpdateProcessAvailableCpuState((_KPROCESS *)*(k - 2), 1);
     KiNotifyAvailableCpusChangeProcess(*(k - 2));
   }
   KiReleaseCpuPartitionAssignmentLock(v14);

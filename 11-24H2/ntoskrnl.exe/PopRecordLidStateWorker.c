@@ -26,7 +26,7 @@ __int64 PopRecordLidStateWorker()
     BYTE11(PopBsdPowerTransition) = v1 | BYTE11(PopBsdPowerTransition) & 0x3F;
     dword_140F088EC = BYTE11(PopBsdPowerTransition) >> 6;
     PopBsdHandleRequest(1);
-    return PopReleaseRwLock(&PopBsdUpdateLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   }
   return result;
 }

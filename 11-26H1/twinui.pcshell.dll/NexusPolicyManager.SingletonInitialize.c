@@ -30,7 +30,7 @@ void __fastcall NexusPolicyManager::SingletonInitialize(NexusPolicyManager *this
   __int64 v9; // rdx
   __int64 v10; // rdx
   __int64 *v11; // rax
-  __int64 v12; // rcx
+  IUnknownVtbl *v12; // rcx
   __int64 v13; // rcx
   NexusPolicyManager *v14; // rcx
   NexusPolicyManager *v15; // rcx
@@ -39,7 +39,7 @@ void __fastcall NexusPolicyManager::SingletonInitialize(NexusPolicyManager *this
   __int64 v18[2]; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+8h]
   __int64 v20; // [rsp+60h] [rbp+10h] BYREF
-  __int64 v21; // [rsp+68h] [rbp+18h] BYREF
+  struct IUnknown v21; // [rsp+68h] [rbp+18h] BYREF
 
   v2 = (volatile signed __int32 *)*((_QWORD *)this + 2);
   v3 = 0LL;
@@ -88,12 +88,12 @@ void __fastcall NexusPolicyManager::SingletonInitialize(NexusPolicyManager *this
           v18,
           v10,
           &v20);
-  v12 = *v11;
+  v12 = (IUnknownVtbl *)*v11;
   *v11 = 0LL;
   *((_QWORD *)&v16 + 1) = v11[1];
   *(_QWORD *)&v16 = 0LL;
-  v21 = v12;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v16, (__int64 *)this + 5);
+  v21.lpVtbl = v12;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v16, (struct IUnknown *)this + 5);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 5, &v21);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
   v13 = *((_QWORD *)&v16 + 1);

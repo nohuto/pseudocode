@@ -35,7 +35,7 @@ __int64 __fastcall COpenDefaultLocationCommand::Execute(COpenDefaultLocationComm
   {
     CExecuteItem::CExecuteItem((CExecuteItem *)v9, psi[0]);
     v4 = (void (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 5);
-    SafeRelease<IViewSettings>(v11);
+    SafeRelease<IViewSettings>((IUnknown *)v11);
     if ( v4 )
     {
       (**v4)(v4, &GUID_00000000_0000_0000_c000_000000000046, v11);

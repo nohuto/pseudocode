@@ -27,18 +27,16 @@ __int64 __fastcall ShellMRTHelper::Common::ConvertMsAppXUriToMsResourceUri(
   char *v14; // rdi
   int v15; // eax
   __int64 v16; // rdx
-  LPVOID v17; // rax
+  PVOID Reserved1; // rax
   HSTRING v19; // [rsp+20h] [rbp-38h] BYREF
   HSTRING v20; // [rsp+28h] [rbp-30h] BYREF
   HSTRING string; // [rsp+30h] [rbp-28h] BYREF
-  LPVOID v22; // [rsp+38h] [rbp-20h] BYREF
-  __int64 v23; // [rsp+40h] [rbp-18h]
-  __int64 v24; // [rsp+48h] [rbp-10h]
+  HSTRING_HEADER v22; // [rsp+38h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+40h]
-  UINT32 v26; // [rsp+A0h] [rbp+48h] BYREF
+  UINT32 v24; // [rsp+A0h] [rbp+48h] BYREF
   UINT32 length; // [rsp+A8h] [rbp+50h] BYREF
-  UINT32 v28; // [rsp+B0h] [rbp+58h] BYREF
-  int v29; // [rsp+B8h] [rbp+60h] BYREF
+  UINT32 v26; // [rsp+B0h] [rbp+58h] BYREF
+  int v27; // [rsp+B8h] [rbp+60h] BYREF
 
   *(_QWORD *)a2 = 0LL;
   v5 = *(__int64 (__fastcall **)(ShellMRTHelper::Common *, HSTRING *))(*(_QWORD *)this + 104LL);
@@ -57,8 +55,8 @@ __int64 __fastcall ShellMRTHelper::Common::ConvertMsAppXUriToMsResourceUri(
     v7 = v10;
     if ( v10 >= 0 )
     {
-      v28 = 0;
-      v11 = (char *)WindowsGetStringRawBuffer(v19, &v28);
+      v26 = 0;
+      v11 = (char *)WindowsGetStringRawBuffer(v19, &v26);
       v12 = *(__int64 (__fastcall **)(ShellMRTHelper::Common *, HSTRING *))(*(_QWORD *)this + 88LL);
       WindowsDeleteString(0LL);
       v20 = 0LL;
@@ -66,39 +64,37 @@ __int64 __fastcall ShellMRTHelper::Common::ConvertMsAppXUriToMsResourceUri(
       v7 = v13;
       if ( v13 >= 0 )
       {
-        v26 = 0;
-        v14 = (char *)WindowsGetStringRawBuffer(v20, &v26);
-        v22 = 0LL;
-        v23 = 0LL;
-        v24 = 0LL;
+        v24 = 0;
+        v14 = (char *)WindowsGetStringRawBuffer(v20, &v24);
+        memset(&v22, 0, sizeof(v22));
         v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                &v22,
+                &v22.Reserved.Reserved1,
                 (__int64)L"ms-resource:",
-                length + 20 + v28 + v26);
+                length + 20 + v26 + v24);
         v7 = v15;
         if ( v15 >= 0 )
         {
-          v29 = 47;
+          v27 = 47;
           v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
                   &v22,
-                  (char *)&v29,
+                  (char *)&v27,
                   1uLL);
           v7 = v15;
           if ( v15 >= 0 )
           {
-            v29 = 47;
+            v27 = 47;
             v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
                     &v22,
-                    (char *)&v29,
+                    (char *)&v27,
                     1uLL);
             v7 = v15;
             if ( v15 >= 0 )
             {
-              if ( v26
+              if ( v24
                 && (v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
                             &v22,
                             v14,
-                            v26),
+                            v24),
                     v7 = v15,
                     v15 < 0) )
               {
@@ -106,10 +102,10 @@ __int64 __fastcall ShellMRTHelper::Common::ConvertMsAppXUriToMsResourceUri(
               }
               else
               {
-                v29 = 47;
+                v27 = 47;
                 v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
                         &v22,
-                        (char *)&v29,
+                        (char *)&v27,
                         1uLL);
                 v7 = v15;
                 if ( v15 >= 0 )
@@ -128,19 +124,17 @@ __int64 __fastcall ShellMRTHelper::Common::ConvertMsAppXUriToMsResourceUri(
                     v7 = v15;
                     if ( v15 >= 0 )
                     {
-                      if ( !v28
+                      if ( !v26
                         || (v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
                                     &v22,
                                     v11,
-                                    v28),
+                                    v26),
                             v7 = v15,
                             v15 >= 0) )
                       {
-                        v17 = v22;
-                        v22 = 0LL;
-                        v24 = 0LL;
-                        v23 = 0LL;
-                        *(_QWORD *)a2 = v17;
+                        Reserved1 = v22.Reserved.Reserved1;
+                        memset(&v22, 0, sizeof(v22));
+                        *(_QWORD *)a2 = Reserved1;
                         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
                         WindowsDeleteString(v20);
                         v20 = 0LL;

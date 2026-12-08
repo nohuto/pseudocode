@@ -29,7 +29,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
 {
   PVOID Ptr; // rdi
   __int64 (__fastcall *v5)(PVOID, RTL_SRWLOCK *); // rbx
-  struct IApplicationFrameWrapper **v6; // r14
+  RTL_SRWLOCK *v6; // r14
   int v7; // eax
   unsigned int v8; // ebx
   struct IApplicationFrameWrapper *v10; // rcx
@@ -67,7 +67,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
   wil::AcquireSRWLockExclusive(&v38, this + 22);
   Ptr = this[4].Ptr;
   v5 = *(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)Ptr + 24LL);
-  v6 = (struct IApplicationFrameWrapper **)&this[5];
+  v6 = this + 5;
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&this[5]);
   v7 = v5(Ptr, this + 5);
   v8 = v7;
@@ -83,8 +83,8 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
   }
   if ( a2 )
   {
-    v10 = *v6;
-    if ( *v6 )
+    v10 = (struct IApplicationFrameWrapper *)v6->Ptr;
+    if ( v6->Ptr )
     {
       *a2 = v10;
       (*(void (__fastcall **)(struct IApplicationFrameWrapper *))(*(_QWORD *)v10 + 8LL))(v10);
@@ -95,7 +95,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
     }
   }
   v36 = 0LL;
-  v11 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, __int64 *))(*(_QWORD *)*v6 + 32LL))(*v6, &v36);
+  v11 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)v6->Ptr + 32LL))(v6->Ptr, &v36);
   v12 = v11;
   if ( v11 < 0 )
   {
@@ -130,7 +130,7 @@ LABEL_30:
     }
     goto LABEL_30;
   }
-  v14 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, __int64))(*(_QWORD *)*v6 + 120LL))(*v6, 1LL);
+  v14 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v6->Ptr + 120LL))(v6->Ptr, 1LL);
   v12 = v14;
   if ( v14 < 0 )
   {
@@ -145,7 +145,7 @@ LABEL_30:
     }
     goto LABEL_30;
   }
-  v15 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, __int64))(*(_QWORD *)*v6 + 48LL))(*v6, 4LL);
+  v15 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v6->Ptr + 48LL))(v6->Ptr, 4LL);
   v12 = v15;
   if ( v15 < 0 )
   {
@@ -160,7 +160,7 @@ LABEL_30:
     }
     goto LABEL_30;
   }
-  v16 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, PVOID))(*(_QWORD *)*v6 + 104LL))(*v6, this[3].Ptr);
+  v16 = (*(__int64 (__fastcall **)(PVOID, PVOID))(*(_QWORD *)v6->Ptr + 104LL))(v6->Ptr, this[3].Ptr);
   v12 = v16;
   if ( v16 < 0 )
   {
@@ -175,7 +175,7 @@ LABEL_30:
     }
     goto LABEL_30;
   }
-  v17 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, _QWORD))(*(_QWORD *)*v6 + 128LL))(*v6, 0LL);
+  v17 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v6->Ptr + 128LL))(v6->Ptr, 0LL);
   v12 = v17;
   if ( v17 < 0 )
   {
@@ -193,7 +193,7 @@ LABEL_30:
   winrt::impl::as<winrt::Windows::Internal::Shell::ViewManagerInterop::IClientWindowState,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v32,
     (__int64 (__fastcall ***)(_QWORD, void *, _QWORD **))this[3].Ptr);
-  *(_QWORD *)&v31 = &winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::OnClientWindowReadyForPresentationChanged;
+  *(_QWORD *)&v31 = winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::OnClientWindowReadyForPresentationChanged;
   DWORD2(v31) = 0;
   HIDWORD(v31) = HIDWORD(v33);
   winrt::impl::root_implements<WindowDragInputProvider,winrt::Windows::Foundation::IInspectable>::get_weak<WindowDragInputProvider>(

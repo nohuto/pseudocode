@@ -34,7 +34,7 @@ __int64 __fastcall AlpcpQueryTokenModifiedIdMessage(__int64 a1, __int64 a2, _QWO
   v17 = 0LL;
   if ( a4 >= 8 )
   {
-    result = AlpcpGetEffectiveTokenMessage(a1, a2, &v13, (__int64)&ClientContext, v12);
+    result = AlpcpGetEffectiveTokenMessage(a1, a2, &v13, &ClientContext, v12);
     v9 = result;
     if ( (int)result < 0 )
     {

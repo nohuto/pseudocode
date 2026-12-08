@@ -73,9 +73,9 @@ __int64 __fastcall NtUserShellSetWindowPos(
   __int64 v40; // rcx
   __int64 v41; // rax
   char v42; // si
-  __int64 v43; // rax
+  void *v43; // r9
   char v44; // si
-  __int64 v45; // rax
+  void *v45; // r9
   char v46; // si
   void *v47; // r9
   struct tagWND *v48; // rdx
@@ -120,7 +120,7 @@ __int64 __fastcall NtUserShellSetWindowPos(
   char v88; // [rsp+61h] [rbp-B7h]
   char v89; // [rsp+61h] [rbp-B7h]
   char v90; // [rsp+64h] [rbp-B4h]
-  int v91; // [rsp+68h] [rbp-B0h]
+  unsigned int v91; // [rsp+68h] [rbp-B0h]
   __int64 v94; // [rsp+98h] [rbp-80h]
   __int64 v95[3]; // [rsp+A0h] [rbp-78h] BYREF
   _BYTE v96[16]; // [rsp+B8h] [rbp-60h] BYREF
@@ -358,16 +358,8 @@ LABEL_19:
       v42 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v43 = W32GetUserSessionState(WPP_GLOBAL_Control);
-        WPP_RECORDER_AND_TRACE_SF_qdqd(
-          WPP_GLOBAL_Control->Logger,
-          v9,
-          v42,
-          *(void **)(v43 + 56744),
-          v83,
-          v84,
-          0x42u,
-          v85);
+        v43 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control) + 56744);
+        WPP_RECORDER_AND_TRACE_SF_qdqd(WPP_GLOBAL_Control->Logger, v9, v42, v43, v83, v84, 0x42u, v85);
       }
       goto LABEL_9;
     }
@@ -382,16 +374,8 @@ LABEL_19:
       v44 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v45 = W32GetUserSessionState(WPP_GLOBAL_Control);
-        WPP_RECORDER_AND_TRACE_SF_qdqd(
-          WPP_GLOBAL_Control->Logger,
-          v9,
-          v44,
-          *(void **)(v45 + 56744),
-          v83,
-          v84,
-          0x43u,
-          v85);
+        v45 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control) + 56744);
+        WPP_RECORDER_AND_TRACE_SF_qdqd(WPP_GLOBAL_Control->Logger, v9, v44, v45, v83, v84, 0x43u, v85);
       }
       goto LABEL_19;
     }

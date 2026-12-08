@@ -13,17 +13,17 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CActivatedEventArgsBase::InitializeViewDependent(__int64 a1, int a2, int a3, __int64 a4, char a5)
 {
-  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+40h] [rbp+8h] BYREF
   RTL_SRWLOCK *v11; // [rsp+58h] [rbp+20h] BYREF
 
   wil::AcquireSRWLockExclusive(&v11, (RTL_SRWLOCK *)(a1 + 128));
   if ( a4 && *(_QWORD *)(a1 + 72) != a4 )
   {
-    v10 = a4;
+    v10.Ptr = a4;
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v10);
-    v10 = *(_QWORD *)(a1 + 72);
+    v10.Ptr = *(_QWORD *)(a1 + 72);
     *(_QWORD *)(a1 + 72) = a4;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
   }
   *(_DWORD *)(a1 + 60) = a2;
   *(_BYTE *)(a1 + 96) = a5;

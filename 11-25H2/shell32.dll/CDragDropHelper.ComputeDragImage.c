@@ -35,7 +35,7 @@ __int64 __fastcall CDragDropHelper::ComputeDragImage(LPSTREAM *a1)
   v9[0] = a1;
   wil::CoInitializeEx(v8, 0);
   ppv = 0LL;
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&ppv);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&ppv);
   InterfaceAndReleaseStream = CoGetInterfaceAndReleaseStream(*a1, &GUID_0000010e_0000_0000_c000_000000000046, &ppv);
   ThumbnailIntoDataObject = InterfaceAndReleaseStream;
   *a1 = 0LL;

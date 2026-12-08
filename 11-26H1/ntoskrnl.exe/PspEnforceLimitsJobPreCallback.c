@@ -30,7 +30,7 @@ __int64 __fastcall PspEnforceLimitsJobPreCallback(__int64 a1, _QWORD *a2)
       {
         v8 = 1;
       }
-      PspQueryRateControlHistory(a1, v8, 0, (_QWORD *)((char *)a2 + v7 + 52), v5);
+      PspQueryRateControlHistory((PEJOB)a1, v8, 0, (_QWORD *)((char *)a2 + v7 + 52), v5);
       v5 = (unsigned int)(v5 + 1);
       *(_DWORD *)((char *)a2 + v7 + 40) = v8;
     }

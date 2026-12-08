@@ -57,7 +57,7 @@ __int64 __fastcall TabletModeDragPattern::GenerateStringWithMap(
   v12 = -2147467259;
   v13 = -2147467259;
   if ( !Windows::Internal::ResourceString::FindAndSize(
-          &_ImageBase,
+          (HINSTANCE)&_ImageBase,
           a5,
           (__int64)a3,
           (const unsigned __int16 **)&v27,
@@ -104,7 +104,7 @@ LABEL_31:
   {
     v17 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x7D1u,
             v14,
             (const unsigned __int16 **)&v27,
@@ -144,7 +144,7 @@ LABEL_28:
     }
   }
   else if ( !Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x7D1u,
                v16,
                (const unsigned __int16 **)&v27,

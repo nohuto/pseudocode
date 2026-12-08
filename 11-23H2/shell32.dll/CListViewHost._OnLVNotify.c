@@ -55,7 +55,7 @@
 unsigned __int64 __fastcall CListViewHost::_OnLVNotify(CListViewHost *this, struct tagNMLISTVIEW *a2)
 {
   unsigned int v4; // esi
-  _BOOL8 v5; // r15
+  unsigned __int64 v5; // r15
   UINT code; // ecx
   int v8; // r12d
   unsigned int v9; // r15d

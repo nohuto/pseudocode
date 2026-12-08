@@ -14,7 +14,7 @@ char __fastcall HalpQueryVirtualRtc(_QWORD *a1, bool *a2)
   __int64 v5; // rbx
   __int64 v6; // rsi
   LARGE_INTEGER v7; // rdi
-  __int128 v8; // [rsp+20h] [rbp-28h] BYREF
+  TIME_FIELDS v8; // [rsp+20h] [rbp-28h] BYREF
   LARGE_INTEGER PerformanceFrequency; // [rsp+60h] [rbp+18h] BYREF
   __int64 v10; // [rsp+68h] [rbp+20h] BYREF
 
@@ -37,7 +37,7 @@ char __fastcall HalpQueryVirtualRtc(_QWORD *a1, bool *a2)
     _mm_pause();
   }
   RtlpTimeToTimeFields(&v10, &v8);
-  if ( (__int16)v8 <= 1601 )
+  if ( v8.Year <= 1601 )
   {
     return 0;
   }

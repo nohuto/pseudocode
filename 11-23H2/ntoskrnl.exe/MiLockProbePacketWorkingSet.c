@@ -16,7 +16,7 @@ char __fastcall MiLockProbePacketWorkingSet(__int64 a1)
   __int64 v3; // rax
 
   *(_DWORD *)(a1 + 72) &= 0xFFFFFFCF;
-  LOBYTE(v3) = MiLockWorkingSetShared(*(_QWORD *)(a1 + 104));
+  LOBYTE(v3) = MiLockWorkingSetShared(*(_KPROCESS **)(a1 + 104));
   v2 = *(_DWORD *)(a1 + 72);
   *(_BYTE *)(a1 + 76) = v3;
   LOBYTE(v3) = v2 & 0xF;

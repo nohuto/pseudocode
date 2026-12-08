@@ -56,7 +56,7 @@ void __fastcall IdpCalloutClassifyV4(
     {
       goto LABEL_9;
     }
-    ArrivalIfLuid = IdpGetArrivalIfLuid((__int64)a3, (__int64)a1, v25);
+    ArrivalIfLuid = IdpGetArrivalIfLuid((NET_BUFFER_LIST *)a3, (__int64)a1, v25);
     LODWORD(v16) = ArrivalIfLuid;
     if ( ArrivalIfLuid )
     {

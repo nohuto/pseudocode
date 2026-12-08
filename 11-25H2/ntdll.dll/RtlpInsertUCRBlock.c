@@ -11,20 +11,20 @@
 
 void __fastcall RtlpInsertUCRBlock(__int64 a1, __int64 **a2)
 {
-  unsigned __int64 v4; // rdx
+  __int64 *v4; // rdx
   __int64 *UCREntry; // rax
   __int64 *v6; // rdx
   __int64 v7; // rax
-  unsigned __int64 v8; // r8
-  __int64 v9; // rax
-  _QWORD *v10; // r8
-  _QWORD *v11; // rbx
+  __int64 v8; // r8
+  __int64 *v9; // rax
+  __int64 *v10; // r8
+  __int64 **v11; // rbx
   __int64 v12; // r9
 
-  v4 = (unsigned __int64)a2[5];
+  v4 = a2[5];
   if ( v4 )
   {
-    UCREntry = RtlpFindUCREntry(a1, v4);
+    UCREntry = RtlpFindUCREntry(a1, (unsigned __int64)v4);
     v6 = (__int64 *)UCREntry[1];
     if ( (__int64 *)*v6 == UCREntry )
     {
@@ -48,16 +48,16 @@ void __fastcall RtlpInsertUCRBlock(__int64 a1, __int64 **a2)
   {
     v8 = a1;
   }
-  v9 = *(_QWORD *)(v8 + 96);
-  v10 = (_QWORD *)(v8 + 96);
+  v9 = *(__int64 **)(v8 + 96);
+  v10 = (__int64 *)(v8 + 96);
   v11 = a2 + 2;
-  v12 = *(_QWORD *)(v9 + 8);
-  if ( (_QWORD *)v12 == v10 )
+  v12 = v9[1];
+  if ( (__int64 *)v12 == v10 )
   {
     *v11 = v9;
     v11[1] = v10;
-    *(_QWORD *)(v9 + 8) = v11;
-    *v10 = v11;
+    v9[1] = (__int64)v11;
+    *v10 = (__int64)v11;
   }
   else
   {

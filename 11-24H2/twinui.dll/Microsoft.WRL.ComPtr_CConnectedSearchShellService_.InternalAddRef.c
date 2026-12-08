@@ -44,18 +44,18 @@
  *     <none>
  */
 
-void __fastcall Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(__int64 *a1)
+void __fastcall Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(_EVENT_DATA_DESCRIPTOR *a1)
 {
-  __int64 v1; // rdx
+  ULONGLONG Ptr; // rdx
   signed __int32 v2; // eax
 
-  v1 = *a1;
-  if ( *a1 )
+  Ptr = a1->Ptr;
+  if ( a1->Ptr )
   {
     do
     {
-      v2 = *(_DWORD *)(v1 + 244);
+      v2 = *(_DWORD *)(Ptr + 244);
     }
-    while ( v2 != 0x7FFFFFFF && v2 != _InterlockedCompareExchange((volatile signed __int32 *)(v1 + 244), v2 + 1, v2) );
+    while ( v2 != 0x7FFFFFFF && v2 != _InterlockedCompareExchange((volatile signed __int32 *)(Ptr + 244), v2 + 1, v2) );
   }
 }

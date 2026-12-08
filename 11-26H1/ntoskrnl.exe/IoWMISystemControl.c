@@ -24,7 +24,7 @@ __int64 __fastcall IoWMISystemControl(__int64 a1, __int64 a2, IRP *a3)
   PNAMED_PIPE_CREATE_PARAMETERS Parameters; // rsi
   unsigned int v10; // ebx
   int v11; // r15d
-  unsigned int MaximumInstances; // r13d
+  ULONG MaximumInstances; // r13d
   _QWORD *p_Length; // r9
   __int64 v14; // rcx
   unsigned int LowPart; // r14d

@@ -66,9 +66,9 @@ __int64 __fastcall CStartExperienceManager::GetMonitorInformation(
   int v40; // [rsp+30h] [rbp-89h] BYREF
   IUnknown *punk; // [rsp+38h] [rbp-81h] BYREF
   void *ppvOut; // [rsp+40h] [rbp-79h] BYREF
-  __int64 v43; // [rsp+48h] [rbp-71h] BYREF
+  RTL_SRWLOCK v43; // [rsp+48h] [rbp-71h] BYREF
   XamlLauncher *v44; // [rsp+50h] [rbp-69h] BYREF
-  __int128 v45; // [rsp+58h] [rbp-61h] BYREF
+  struct tagRECT v45; // [rsp+58h] [rbp-61h] BYREF
   __int128 v46; // [rsp+68h] [rbp-51h] BYREF
   HMONITOR hMonitor; // [rsp+78h] [rbp-41h] BYREF
   HMONITOR v48; // [rsp+80h] [rbp-39h] BYREF
@@ -130,7 +130,7 @@ LABEL_13:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
     goto LABEL_9;
   }
-  v43 = 0LL;
+  v43.Ptr = 0LL;
   hMonitor = 0LL;
   v16 = ((__int64 (__fastcall *)(IUnknown *, HMONITOR *))punk->lpVtbl[1].Release)(punk, &hMonitor);
   v12 = v16;
@@ -210,28 +210,28 @@ LABEL_33:
                                        (__int64)hMonitor);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v43, DisplayMonitorInfoForMonitor);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v45);
-      if ( v43 )
+      if ( v43.Ptr )
       {
         winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::StaticSafeWorkArea(
-          &v43,
+          (__int64 *)&v43,
           &v46);
         winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
-          &v43,
+          (__int64 *)&v43,
           &v45);
         IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_59213768>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59213768>::GetImpl'::`2'::impl);
         v25 = v40;
         if ( IsEnabled && (!v40 || v40 == 2) )
         {
           v49.left = (int)*(float *)&v46;
-          v26 = (int)*((float *)&v45 + 1);
+          v26 = (int)*(float *)&v45.top;
           v27 = *((float *)&v46 + 2) + *(float *)&v46;
-          v28 = *((float *)&v45 + 3) + *((float *)&v45 + 1);
+          v28 = *(float *)&v45.bottom + *(float *)&v45.top;
         }
         else
         {
-          v49.left = (int)*(float *)&v45;
+          v49.left = (int)*(float *)&v45.left;
           v26 = (int)*((float *)&v46 + 1);
-          v27 = *((float *)&v45 + 2) + *(float *)&v45;
+          v27 = *(float *)&v45.right + *(float *)&v45.left;
           v28 = *((float *)&v46 + 3) + *((float *)&v46 + 1);
         }
         v49.top = v26;

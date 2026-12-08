@@ -41,13 +41,12 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::SetApplicationWind
       }
     }
   }
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v8 = *((_QWORD *)this + 19);
     v11 = v6;
     v10 = *(_DWORD *)(v8 + 584);
-    WPP_SF_Sdqd(*(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL), v5, v4, *(const wchar_t **)(v8 + 576), v10, a2, v11);
+    WPP_SF_Sdqd(WPP_GLOBAL_Control->Logger, v5, v4, *(const wchar_t **)(v8 + 576), v10, a2, v11);
   }
   return v6;
 }

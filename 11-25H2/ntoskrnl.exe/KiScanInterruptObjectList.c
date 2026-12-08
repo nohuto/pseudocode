@@ -38,7 +38,7 @@ void __fastcall KiScanInterruptObjectList()
     __writecr8(v2);
   }
   *(_BYTE *)(v0 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 1);
   _enable();
   v4 = v1 + 8;
   v5 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
@@ -80,7 +80,7 @@ void __fastcall KiScanInterruptObjectList()
       {
         v10 = v11;
         BYTE1(v10) = *(_BYTE *)(v7 + 88);
-        PerfInfoLogInterrupt(v7, v10, (__int64)v12);
+        PerfInfoLogInterrupt((struct _KINTERRUPT *)v7, v10, (__int64)v12);
         EtwGetKernelTraceTimestamp(v12, 0x20004000u);
       }
       if ( v11 )

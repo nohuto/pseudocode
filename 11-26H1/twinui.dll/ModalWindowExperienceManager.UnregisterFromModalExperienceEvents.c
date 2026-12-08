@@ -22,7 +22,7 @@ __int64 __fastcall ModalWindowExperienceManager::UnregisterFromModalExperienceEv
   unsigned int v5; // ebx
   int ViewInfoByToken; // eax
   int v7; // eax
-  __int64 v9[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v9; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v11; // [rsp+40h] [rbp+8h] BYREF
   __int64 value; // [rsp+48h] [rbp+10h] BYREF
@@ -47,19 +47,19 @@ __int64 __fastcall ModalWindowExperienceManager::UnregisterFromModalExperienceEv
   }
   else
   {
-    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v9);
+    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v9);
     wil::EnterCriticalSection(&v11, (_RTL_CRITICAL_SECTION *)((char *)this + 216));
     ViewInfoByToken = ModalWindowExperienceManager::_FindViewInfoByToken(
                         (__int64)this - 120,
                         (const unsigned __int8 *)&value,
-                        v9);
+                        (__int64 *)&v9);
     v5 = ViewInfoByToken;
     if ( ViewInfoByToken >= 0 )
     {
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v11);
       v7 = Microsoft::WRL::EventSource<IDevicesCharmProjectionManagerEventHandlerAdapter,Microsoft::WRL::InvokeModeOptions<-2>>::Remove(
-             *(RTL_SRWLOCK **)(v9[0] + 64),
-             *(struct IUnknown **)(v9[0] + 32));
+             *((RTL_SRWLOCK **)v9.Reserved.Reserved1 + 8),
+             *((struct IUnknown **)v9.Reserved.Reserved1 + 4));
       v5 = v7;
       if ( v7 >= 0 )
       {
@@ -83,7 +83,7 @@ __int64 __fastcall ModalWindowExperienceManager::UnregisterFromModalExperienceEv
         (const char *)(unsigned int)ViewInfoByToken);
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v11);
     }
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v9);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v9);
   }
   return v5;
 }

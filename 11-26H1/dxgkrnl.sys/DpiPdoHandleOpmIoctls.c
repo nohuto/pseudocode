@@ -7,51 +7,59 @@
  *     DxgkAttemptOpmVmBusRedirect
  */
 
-__int64 __fastcall DpiPdoHandleOpmIoctls(__int64 a1, __int64 a2)
+__int64 __fastcall DpiPdoHandleOpmIoctls(__int64 a1, PIRP a2)
 {
   __int64 v2; // rsi
-  _DWORD *v3; // rbx
-  __int64 v4; // rcx
-  unsigned __int64 *v5; // rdi
-  void **v6; // r12
-  char *v7; // r13
-  unsigned int v8; // r14d
-  unsigned int v9; // r15d
+  IO_STATUS_BLOCK *p_IoStatus; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  ULONG_PTR *p_Information; // rdi
+  void **UserBuffer; // r12
+  char *Parameters; // r13
+  unsigned int LowPart; // r14d
+  unsigned int Options; // r15d
   __int64 v10; // rbp
   unsigned int v11; // edx
   __int64 result; // rax
   unsigned __int64 *v13; // [rsp+38h] [rbp-50h]
-  unsigned int v14; // [rsp+90h] [rbp+8h] BYREF
+  unsigned int Length; // [rsp+90h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 64);
-  v3 = (_DWORD *)(a2 + 48);
-  v4 = *(_QWORD *)(a2 + 184);
-  v5 = (unsigned __int64 *)(a2 + 56);
-  v6 = *(void ***)(a2 + 112);
-  v13 = (unsigned __int64 *)(a2 + 48);
-  v7 = *(char **)(v4 + 32);
-  v8 = *(_DWORD *)(v4 + 24);
-  v9 = *(_DWORD *)(v4 + 16);
+  p_IoStatus = &a2->IoStatus;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  p_Information = &a2->IoStatus.Information;
+  UserBuffer = (void **)a2->UserBuffer;
+  v13 = (unsigned __int64 *)&a2->IoStatus;
+  Parameters = (char *)CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+  Options = CurrentStackLocation->Parameters.Create.Options;
   v10 = *(_QWORD *)(*(_QWORD *)(v2 + 32) + 64LL);
   v11 = *(_DWORD *)(v2 + 504);
-  v14 = *(_DWORD *)(v4 + 8);
-  if ( (unsigned int)DxgkAttemptOpmVmBusRedirect(*(_QWORD *)(v10 + 2696), v11, v8, v7, v9, v6, &v14, v13) )
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  if ( (unsigned int)DxgkAttemptOpmVmBusRedirect(
+                       *(_QWORD *)(v10 + 2696),
+                       v11,
+                       LowPart,
+                       Parameters,
+                       Options,
+                       UserBuffer,
+                       &Length,
+                       v13) )
   {
-    result = (unsigned int)*v3;
-    *v5 = v14;
+    result = (unsigned int)p_IoStatus->Status;
+    *p_Information = Length;
   }
   else
   {
     result = DpiPdoHandleOpmIoctlsInternal(
                (struct _FDO_CONTEXT *)v10,
                (struct _PDO_CONTEXT *)v2,
-               v8,
-               v7,
-               v9,
-               v6,
-               v14,
-               v5);
-    *v3 = result;
+               LowPart,
+               Parameters,
+               Options,
+               UserBuffer,
+               Length,
+               p_Information);
+    p_IoStatus->Status = result;
   }
   return result;
 }

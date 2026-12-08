@@ -236,7 +236,7 @@ void __fastcall NtfsReleaseVcb(__int64 a1, __int64 a2)
       v34 = byte_140065850;
       LOBYTE(v15) = 0;
       UnicodeString = 0LL;
-      NtfsRepairGetVolumeId(0LL, a2, 1, (__int64)&UnicodeString, &v44);
+      NtfsRepairGetVolumeId(0LL, a2, 1, &UnicodeString, &v44);
       v16 = *(_QWORD *)(a1 + 112);
       if ( v16 )
       {

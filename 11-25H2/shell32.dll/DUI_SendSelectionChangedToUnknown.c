@@ -18,10 +18,10 @@ void __fastcall DUI_SendSelectionChangedToUnknown(struct IUnknown *a1)
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int v3; // eax
   const struct _GUID *v4; // rcx
-  __int64 v5; // r8
+  TRACEHANDLE Logger; // r8
   void (*v6)(void); // rax
   const struct _GUID *v7; // rcx
-  __int64 v8; // r8
+  TRACEHANDLE v8; // r8
   void *ppv; // [rsp+30h] [rbp+8h] BYREF
 
   lpVtbl = a1->lpVtbl;
@@ -54,10 +54,10 @@ void __fastcall DUI_SendSelectionChangedToUnknown(struct IUnknown *a1)
   }
   if ( v3 >= 0 )
   {
-    v5 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v5 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      ShellPrivateTraceEvent(v4, 2, v5, 1);
+      ShellPrivateTraceEvent(v4, 2, Logger, 1);
     }
     v6 = *(void (**)(void))(*(_QWORD *)ppv + 32LL);
     if ( (char *)v6 == (char *)CCommandModuleInner::OnSelectionChanged )
@@ -66,14 +66,17 @@ void __fastcall DUI_SendSelectionChangedToUnknown(struct IUnknown *a1)
     }
     else if ( (char *)v6 == (char *)CPreviewThumbnailInner::_UpdateItems )
     {
-      CPreviewThumbnailInner::_UpdateItems((CPreviewThumbnailInner *)ppv, (int)CPreviewThumbnailInner::_UpdateItems, v5);
+      CPreviewThumbnailInner::_UpdateItems(
+        (CPreviewThumbnailInner *)ppv,
+        (int)CPreviewThumbnailInner::_UpdateItems,
+        Logger);
     }
     else
     {
       v6();
     }
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
-    v8 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v8 = WPP_GLOBAL_Control[1].Logger;
     if ( v8 )
     {
       ShellPrivateTraceEvent(v7, 2, v8, 2);

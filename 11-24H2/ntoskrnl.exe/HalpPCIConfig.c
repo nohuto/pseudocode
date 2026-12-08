@@ -56,7 +56,7 @@ void __fastcall HalpPCIConfig(
   ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-E0h]
   unsigned int v42; // [rsp+28h] [rbp-D8h]
   unsigned int v43; // [rsp+30h] [rbp-D0h]
-  void *v44; // [rsp+38h] [rbp-C8h]
+  char *v44; // [rsp+38h] [rbp-C8h]
   unsigned __int8 v45; // [rsp+50h] [rbp-B0h]
   __int16 v46; // [rsp+52h] [rbp-AEh]
   void *v47; // [rsp+58h] [rbp-A8h]
@@ -109,7 +109,7 @@ LABEL_6:
     if ( qword_140FC2088 )
     {
       v14 = 0;
-      if ( (__int64 (__fastcall *)(int, int, int, int, int, int, size_t, void *))qword_140FC2088 == VslAccessPciDevice )
+      if ( (__int64 (__fastcall *)(char, int, int, int, int, int, size_t, char *))qword_140FC2088 == VslAccessPciDevice )
       {
         v15 = a4;
         v54 = 0LL;
@@ -200,7 +200,7 @@ LABEL_6:
       {
         if ( _interlockedbittestandset64((volatile signed __int32 *)&HalpPCIConfigLock, 0LL) )
         {
-          KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&HalpPCIConfigLock);
+          KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&HalpPCIConfigLock);
         }
       }
       else

@@ -32,7 +32,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
   int IsAppxTheme; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
   struct ITheme *v16; // [rsp+40h] [rbp+20h] BYREF
-  struct ITheme *v17; // [rsp+58h] [rbp+38h] BYREF
+  RTL_SRWLOCK v17; // [rsp+58h] [rbp+38h] BYREF
 
   v16 = 0LL;
   v5 = *((_QWORD *)SystemSettings::Personalization::g_themeHelperSingleton + 34);
@@ -51,8 +51,8 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
     SystemSettings::Personalization::ThemeHelper::GetThemeImageCount(v11, v16, (int *)a3 + 2);
     SystemSettings::Personalization::ThemeHelper::GetThemeColor(v12, v16, (unsigned int *)a3 + 3, (bool *)a3 + 16);
     *((_BYTE *)a3 + 17) = 0;
-    v17 = v16;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v17);
+    v17.Ptr = v16;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v17);
     IsAppxTheme = ThemeAppModelWrapper::IsAppxTheme((__int64 *)&v17, (_BYTE *)a3 + 17);
     if ( IsAppxTheme < 0 )
     {

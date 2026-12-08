@@ -73,7 +73,7 @@ __int64 __fastcall DxgkDestroyAllocationInternal(
         unsigned __int8 a11)
 {
   struct DXGALLOCATION **v11; // r11
-  DXG_GUEST_VIRTUALGPU_VMBUS *v13; // r13
+  struct DXGPROCESS *v13; // r13
   struct _D3DDDICB_DESTROYALLOCATION2FLAGS v14; // ebx
   unsigned int v15; // eax
   unsigned int v16; // r14d

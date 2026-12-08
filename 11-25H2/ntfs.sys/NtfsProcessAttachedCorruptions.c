@@ -24,9 +24,9 @@ __int64 __fastcall NtfsProcessAttachedCorruptions(__int64 a1, char *a2)
   __int64 v11; // rcx
   int v12; // eax
   int v13; // eax
-  unsigned int *v14; // rsi
-  unsigned int v15; // eax
-  unsigned int *v16; // rcx
+  int *v14; // rsi
+  int v15; // eax
+  __int64 v16; // rcx
   int v17; // eax
   int v18; // eax
 
@@ -72,15 +72,15 @@ LABEL_14:
       v3 = v12;
     }
   }
-  v14 = (unsigned int *)(a1 + 16);
+  v14 = (int *)(a1 + 16);
   v15 = *(_DWORD *)(a1 + 16);
   if ( (v15 & 0x2000) != 0 )
   {
-    v16 = (unsigned int *)(a1 + 16);
+    v16 = a1 + 16;
     if ( v4 )
     {
       v17 = NtfsForceProactiveScan(a1, 2050, 0x15A00422E97LL, -805305301);
-      v16 = (unsigned int *)(a1 + 16);
+      v16 = a1 + 16;
       v5 = 1;
       if ( v3 >= 0 )
       {
@@ -89,7 +89,7 @@ LABEL_14:
     }
     *v14 &= ~0x2000u;
     v15 = *v14;
-    v14 = v16;
+    v14 = (int *)v16;
   }
   if ( (v15 & 0x1000) != 0 )
   {

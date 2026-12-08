@@ -36,7 +36,7 @@ char __fastcall IopLiveDumpCorralProcessors(__int64 a1)
   int v19; // [rsp+5Ah] [rbp-Eh]
   __int16 v20; // [rsp+5Eh] [rbp-Ah]
   int v21; // [rsp+B0h] [rbp+48h] BYREF
-  unsigned int v22; // [rsp+B8h] [rbp+50h] BYREF
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+B8h] [rbp+50h] BYREF
   __int64 v23; // [rsp+C0h] [rbp+58h] BYREF
   __int64 v24; // [rsp+C8h] [rbp+60h] BYREF
 
@@ -107,7 +107,7 @@ char __fastcall IopLiveDumpCorralProcessors(__int64 a1)
         *(_WORD *)(a1 + 26) = v21 + 2048;
       }
       KiInsertQueueDpc(a1 + 24, 0LL, 0LL, 0LL, 0);
-      v22 = 0;
+      v22.Value = 0;
       while ( v10 == *(_DWORD *)(a1 + 16) )
       {
         KeYieldProcessorEx(&v22);

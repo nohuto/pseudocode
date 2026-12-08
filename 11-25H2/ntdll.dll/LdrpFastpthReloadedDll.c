@@ -18,7 +18,7 @@
 __int64 __fastcall LdrpFastpthReloadedDll(unsigned __int16 *a1, __int16 a2, __int64 a3, __int64 *a4)
 {
   int Count; // edi
-  __int64 v7; // rax
+  unsigned __int16 *v7; // rax
   __int64 result; // rax
   char *v9; // rdx
   __int64 v10; // rax
@@ -39,7 +39,7 @@ __int64 __fastcall LdrpFastpthReloadedDll(unsigned __int16 *a1, __int16 a2, __in
   Count = -1073741275;
   if ( (a2 & 0x20) != 0 )
   {
-    v7 = (__int64)a1;
+    v7 = a1;
     a1 = 0LL;
   }
   else
@@ -50,14 +50,14 @@ __int64 __fastcall LdrpFastpthReloadedDll(unsigned __int16 *a1, __int16 a2, __in
     }
     v7 = 0LL;
   }
-  result = LdrpFindLoadedDllByName(v7, a1, a2, a4, (__int64)&v22);
+  result = LdrpFindLoadedDllByName((__int64)v7, a1, a2, a4, (__int64)&v22);
   if ( (int)result >= 0 )
   {
     v10 = *a4;
     if ( *(_DWORD *)(*a4 + 268) == 9 )
     {
       Count = -1073740608;
-      LdrpLogEtwHotPatchStatus(LdrpImageEntry + 88, v10, 0, -1073740608, 2);
+      LdrpLogEtwHotPatchStatus((unsigned __int16 *)(LdrpImageEntry + 88), v10, 0LL, -1073740608, 2);
       goto LABEL_19;
     }
     if ( v22 != 9 )
@@ -84,7 +84,7 @@ LABEL_16:
       }
       else
       {
-        LdrpDrainWorkQueue(0LL);
+        LdrpDrainWorkQueue(0);
         LdrpDecrementModuleLoadCountEx(*a4, 0LL);
         LdrpDropLastInProgressCount();
       }

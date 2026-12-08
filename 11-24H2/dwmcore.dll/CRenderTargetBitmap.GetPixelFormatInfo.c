@@ -7,7 +7,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CRenderTargetBitmap::GetPixelFormatInfo(__int64 a1, __int64 a2)
+__int64 __fastcall CRenderTargetBitmap::GetPixelFormatInfo(__int64 a1, struct D2D_RECT_F *a2)
 {
   __int64 v2; // rax
   __int64 v4; // rcx
@@ -20,7 +20,7 @@ __int64 __fastcall CRenderTargetBitmap::GetPixelFormatInfo(__int64 a1, __int64 a
     v5 = *(void (__fastcall **)(__int64))(*(_QWORD *)(v2 + 8) + 24LL);
     if ( (char *)v5 == (char *)IDeviceSurfaceMethodsT<CD2DBitmap,IDeviceTextureTarget>::GetPixelFormatInfo )
     {
-      IDeviceSurfaceMethodsT<CD2DBitmap,IDeviceTextureTarget>::GetPixelFormatInfo(v4, (_DWORD *)a2);
+      IDeviceSurfaceMethodsT<CD2DBitmap,IDeviceTextureTarget>::GetPixelFormatInfo(v4, a2);
     }
     else
     {
@@ -29,8 +29,8 @@ __int64 __fastcall CRenderTargetBitmap::GetPixelFormatInfo(__int64 a1, __int64 a
   }
   else
   {
-    *(_DWORD *)a2 = 0;
-    *(_QWORD *)(a2 + 4) = 3LL;
+    a2->left = 0.0;
+    *(_QWORD *)&a2->top = 3LL;
   }
-  return a2;
+  return (__int64)a2;
 }

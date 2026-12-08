@@ -33,7 +33,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
   }
   if ( *((_QWORD *)this + 6) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 6);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 6);
   }
   v4 = (std::_Ref_count_base *)*((_QWORD *)this + 5);
   if ( v4 )

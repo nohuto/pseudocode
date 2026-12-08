@@ -18,7 +18,7 @@ __int64 __fastcall CQuickConnectExperienceManager::FinalizeWindowPlacement(
         CQuickConnectExperienceManager *this,
         int a2,
         int a3,
-        struct tagRECT *a4)
+        const struct tagRECT *a4)
 {
   int v9; // r14d
   unsigned int v10; // r11d
@@ -57,7 +57,7 @@ LABEL_2:
       if ( !v10 || *v11 != v9 )
       {
         v12 = *v11;
-        CQuickConnectExperienceManager::ValidateBoundary((float *)this, *v11, a2, a3, (unsigned int *)a4, v13);
+        CQuickConnectExperienceManager::ValidateBoundary((float *)this, *v11, a2, a3, (struct tagRECT *)a4, v13);
         if ( v13[0] )
         {
           *((_DWORD *)this + 92) = v12;

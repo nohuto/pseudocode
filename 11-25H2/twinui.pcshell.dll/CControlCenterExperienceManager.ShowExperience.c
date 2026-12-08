@@ -33,7 +33,7 @@ __int64 __fastcall CControlCenterExperienceManager::ShowExperience(CControlCente
   int v9; // eax
   __int64 v10; // rdx
   char v11; // al
-  __int128 v13; // [rsp+20h] [rbp-10h] BYREF
+  GUID v13; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+8h]
   volatile signed __int32 *v15; // [rsp+40h] [rbp+10h] BYREF
   volatile signed __int32 *v16; // [rsp+48h] [rbp+18h] BYREF
@@ -71,7 +71,7 @@ LABEL_16:
     if ( !*((_QWORD *)this + 81) )
     {
       ThreadpoolTimer = CreateThreadpoolTimer(
-                          lambda_7cda3902acab0021de222adf02ff166b_::_lambda_invoker_cdecl_,
+                          (PTP_TIMER_CALLBACK)lambda_7cda3902acab0021de222adf02ff166b_::_lambda_invoker_cdecl_,
                           this,
                           0LL);
       wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(

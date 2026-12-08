@@ -17,7 +17,7 @@ __int64 __fastcall BindCtx_RegisterObjectParam(IBindCtx *a1, __int64 a2, CDummyU
   *a4 = a1;
   if ( a1 )
   {
-    ((void (__fastcall *)(IBindCtx *))a1->lpVtbl->AddRef)(a1);
+    ((void (__fastcall *)(IBindCtx *, __int64))a1->lpVtbl->AddRef)(a1, a2);
   }
   else
   {
@@ -27,7 +27,7 @@ __int64 __fastcall BindCtx_RegisterObjectParam(IBindCtx *a1, __int64 a2, CDummyU
       return (unsigned int)BindCtx_0;
     }
   }
-  BindCtx_0 = BindCtx_AddObjectParam_0((__int64)*a4, v6, a3);
+  BindCtx_0 = BindCtx_AddObjectParam_0(*a4, v6, a3);
   if ( BindCtx_0 < 0 )
   {
     SafeRelease<IBindCtx>((__int64 *)a4);

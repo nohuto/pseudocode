@@ -25,7 +25,7 @@ __int64 __fastcall KioskPositioner::CloseApplicationView(KioskPositioner *this, 
 
   ppvOut = 0LL;
   wil::com_ptr_t<IImmersiveAppCrusher,wil::err_exception_policy>::reset((__int64 *)&ppvOut);
-  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v12);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v12);
   v5 = IUnknown_QueryService(*v4, &stru_1807FAF10, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
   if ( v5 >= 0 )

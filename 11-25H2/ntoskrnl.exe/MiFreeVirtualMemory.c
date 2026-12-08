@@ -31,7 +31,7 @@ __int64 __fastcall MiFreeVirtualMemory(
 {
   unsigned __int64 v11; // r15
   unsigned __int64 v13; // rsi
-  ULONG_PTR v16; // r10
+  __int64 v16; // r10
   unsigned __int64 v17; // r15
   unsigned __int64 v18; // rsi
   int v19; // edx
@@ -188,7 +188,7 @@ LABEL_23:
           {
             MiDeleteEmptyPageTables(*a3, *a4, 0);
           }
-          if ( (WORD2(PerfGlobalGroupMask) & 0x8000) != 0 )
+          if ( (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 )
           {
             PerfInfoLogVirtualFree(*a3, v27, BugCheckParameter1, a6);
           }

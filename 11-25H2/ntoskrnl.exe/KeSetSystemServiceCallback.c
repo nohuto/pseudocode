@@ -23,13 +23,13 @@ __int64 __fastcall KeSetSystemServiceCallback(_BYTE *a1, char a2, __int64 a3, __
   __int64 *v15; // rax
   signed __int8 v16; // cf
   __int64 *v17; // r14
-  _QWORD *v18; // rcx
+  __int64 *v18; // rcx
   char v19; // bp
   char v20; // dl
   signed __int32 v22[18]; // [rsp+0h] [rbp-48h] BYREF
 
   v4 = 0;
-  if ( !a3 || a3 == *(__int64 *)((char *)&KiDynamicTraceCallouts + (-(__int64)(a2 != 0) & 0xFFFFFFFFFFFFFFF8uLL) + 24) )
+  if ( !a3 || a3 == *(__int64 *)((char *)&KiDynamicTraceCallouts[3] + (-(__int64)(a2 != 0) & 0xFFFFFFFFFFFFFFF8uLL)) )
   {
     SystemServiceTraceTable = KiGetSystemServiceTraceTable();
     if ( SystemServiceTraceTable )
@@ -73,10 +73,10 @@ __int64 __fastcall KeSetSystemServiceCallback(_BYTE *a1, char a2, __int64 a3, __
       {
         *((_BYTE *)v17 + 10) = 1;
       }
-      v18 = (_QWORD *)(v13 + 48);
+      v18 = (__int64 *)(v13 + 48);
       if ( !a2 )
       {
-        v18 = (_QWORD *)(v13 + 56);
+        v18 = (__int64 *)(v13 + 56);
       }
       v19 = -a2;
       v20 = *(_BYTE *)(v13 - (v19 != 0) + 41);

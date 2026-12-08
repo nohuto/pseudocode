@@ -36,7 +36,7 @@ void __fastcall CAppThumbnailWindow::SetupTriggersForDragDirectionChange(
   __int64 *v10; // rax
   __int64 v11; // r8
   __int64 v12; // r9
-  __int64 *v13; // rax
+  struct IUnknown *v13; // rax
   __int64 v14[5]; // [rsp+20h] [rbp-28h] BYREF
   volatile signed __int32 *v15; // [rsp+70h] [rbp+28h] BYREF
   __int64 *v16; // [rsp+78h] [rbp+30h] BYREF
@@ -99,12 +99,12 @@ void __fastcall CAppThumbnailWindow::SetupTriggersForDragDirectionChange(
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>(
     (__int64)v14,
     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 63);
-  v13 = winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
-          &v16,
-          &v15,
-          &v17,
-          v14);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 62, v13);
+  v13 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
+                             &v16,
+                             &v15,
+                             &v17,
+                             v14);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 62, v13);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v14);
   winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartner,winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartnerFiredEventArgs>::TypedEventHandler<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartner,winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartnerFiredEventArgs>(

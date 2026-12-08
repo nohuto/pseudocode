@@ -48,7 +48,7 @@ __int64 __fastcall MiGetSlabPage(__int64 a1, unsigned int a2, unsigned int a3, i
   unsigned int *v12; // r14
   unsigned __int64 v13; // rcx
   int v14; // edi
-  ULONG_PTR SlabStandbyPage; // rsi
+  __int64 SlabStandbyPage; // rsi
   __int64 v16; // r13
   _DWORD *v17; // r12
   __int64 CurrentIrql; // rdx
@@ -470,7 +470,7 @@ LABEL_74:
     }
     else
     {
-      if ( !(unsigned int)RtlInterlockedSetClearRun(v19 + 48, v53, 1u) )
+      if ( !(unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(v19 + 48), v53, 1u) )
       {
         LODWORD(v21) = v53;
         continue;
@@ -484,7 +484,7 @@ LABEL_22:
       _InterlockedDecrement((volatile signed __int32 *)(v16 + 48));
       SlabStandbyPage = *(_QWORD *)(v19 + 24) + v21;
       *(_DWORD *)(v19 + 128) = v28;
-      if ( SlabStandbyPage != -1LL )
+      if ( SlabStandbyPage != -1 )
       {
         goto LABEL_23;
       }
@@ -527,7 +527,8 @@ LABEL_44:
   {
     v7 = v39;
   }
-  if ( _bittest64(*(const signed __int64 **)(j + 56), v7) || !(unsigned int)RtlInterlockedSetClearRun(j + 48, v7, 1u) )
+  if ( _bittest64(*(const signed __int64 **)(j + 56), v7)
+    || !(unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(j + 48), v7, 1u) )
   {
 LABEL_105:
     v56 = v7 + 1;
@@ -590,7 +591,7 @@ LABEL_115:
           LODWORD(v7) = v69;
           if ( v69 != -1 )
           {
-            if ( (unsigned int)RtlInterlockedSetClearRun(j + 48, v69, 1u) )
+            if ( (unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(j + 48), v69, 1u) )
             {
               v16 = v100;
               break;
@@ -643,7 +644,7 @@ LABEL_122:
   _InterlockedDecrement((volatile signed __int32 *)(v16 + 48));
   SlabStandbyPage = *(_QWORD *)(j + 24) + (unsigned int)v7;
   *(_DWORD *)(j + 128) = v7 + 1;
-  if ( SlabStandbyPage == -1LL )
+  if ( SlabStandbyPage == -1 )
   {
     goto LABEL_176;
   }
@@ -670,12 +671,12 @@ LABEL_23:
       v88[5] &= v89;
       if ( v90 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8((unsigned __int8)v99);
-  if ( SlabStandbyPage == -1LL )
+  if ( SlabStandbyPage == -1 )
   {
     SlabStandbyPage = MiGetSlabStandbyPage(v16);
   }
@@ -701,7 +702,7 @@ LABEL_23:
           v94[5] &= v95;
           if ( v90 )
           {
-            KiRemoveSystemWorkPriorityKick(v93);
+            KiRemoveSystemWorkPriorityKick((__int64)v93);
           }
         }
       }
@@ -714,7 +715,7 @@ LABEL_23:
   {
     MiAsyncSlabReplenish(v16, 0LL, 1);
   }
-  if ( SlabStandbyPage != -1LL )
+  if ( SlabStandbyPage != -1 )
   {
     v30 = 48 * SlabStandbyPage - 0x220000000000LL;
     if ( (v106 & 0x10) != 0 && MiPfnZeroingNeeded(48 * SlabStandbyPage - 0x220000000000LL, 1) )

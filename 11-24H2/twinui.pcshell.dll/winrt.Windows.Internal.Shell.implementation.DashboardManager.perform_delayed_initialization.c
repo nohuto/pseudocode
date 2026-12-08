@@ -38,7 +38,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   __int64 v7; // rcx
   __int64 v8; // r8
   __int64 v9; // r9
-  __int64 *v10; // rbx
+  struct IUnknown *v10; // rbx
   LSTATUS USValueW; // eax
   DashboardTaskbarSettings *v12; // rcx
   char v13[8]; // [rsp+40h] [rbp-C0h] BYREF
@@ -86,9 +86,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   *(_QWORD *)v6 = off_1807BF658;
   *(_QWORD *)pcbData = v6;
   lambda_00799cc444f9312ab8cc556666836ecb_::__lambda_00799cc444f9312ab8cc556666836ecb_(&v14);
-  v10 = (__int64 *)DashboardTaskbarSettings::SubscribeToDaSettingChanged(v19, pcbData, v8, v9);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 31, v10);
-  *((_QWORD *)this + 32) = v10[1];
+  v10 = (struct IUnknown *)DashboardTaskbarSettings::SubscribeToDaSettingChanged(v19, pcbData, v8, v9);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 31, v10);
+  *((struct IUnknown *)this + 32) = v10[1];
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v19);
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)pcbData);
   lambda_00799cc444f9312ab8cc556666836ecb_::__lambda_00799cc444f9312ab8cc556666836ecb_(&v18);

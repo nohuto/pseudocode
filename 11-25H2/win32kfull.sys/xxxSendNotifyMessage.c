@@ -35,7 +35,7 @@ __int64 __fastcall xxxSendNotifyMessage(
         struct _LARGE_STRING *a4,
         int a5)
 {
-  ULONG_PTR *v5; // r10
+  void *v5; // r10
   unsigned int v7; // edi
   __int64 v9; // rdx
   __int64 v10; // rdx
@@ -44,7 +44,7 @@ __int64 __fastcall xxxSendNotifyMessage(
   ULONG_PTR BugCheckParameter2[2]; // [rsp+68h] [rbp-18h] BYREF
   __int64 v14; // [rsp+78h] [rbp-8h]
 
-  v5 = (ULONG_PTR *)a4;
+  v5 = a4;
   v7 = a2;
   if ( a1 != (struct tagTHREADINFO **)-1LL )
   {

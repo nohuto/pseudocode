@@ -72,10 +72,10 @@ void __fastcall Win32AppStateManager::UpdateAppView(
     {
       v10 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
               &v26,
-              a1);
+              (struct IInspectable *)a1);
       v11 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
               &v25,
-              a4);
+              (struct IInspectable *)a4);
       v12 = lambda_bfcda2f4b09e169516dee7a5816294eb_::_lambda_bfcda2f4b09e169516dee7a5816294eb_(
               (__int64)v27,
               a1,

@@ -27,7 +27,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<HWND__ *,HWINEVENTHOOK__ *,std::
   float v12; // xmm1_4
   __int64 v13; // rax
   unsigned __int64 v14; // rax
-  _QWORD *v16; // [rsp+20h] [rbp-38h] BYREF
+  float *v16; // [rsp+20h] [rbp-38h] BYREF
   _QWORD *v17; // [rsp+28h] [rbp-30h]
   _OWORD v18[2]; // [rsp+30h] [rbp-28h] BYREF
 

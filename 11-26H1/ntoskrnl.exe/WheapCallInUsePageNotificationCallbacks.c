@@ -15,7 +15,11 @@
  *     WheaLogInternalEvent
  */
 
-__int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, char a2, unsigned int a3, __int64 a4)
+__int64 __fastcall WheapCallInUsePageNotificationCallbacks(
+        __int64 a1,
+        char a2,
+        unsigned int a3,
+        PWHEA_RECOVERY_CONTEXT a4)
 {
   struct _KTHREAD *CurrentThread; // rax
   AutoBoost *v10; // rax
@@ -27,10 +31,10 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, char a2, 
   int v16; // [rsp+30h] [rbp-50h] BYREF
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+38h] [rbp-48h] BYREF
   __int128 v18; // [rsp+58h] [rbp-28h]
-  __int64 v19; // [rsp+68h] [rbp-18h]
+  _WHEA_RECOVERY_CONTEXT_ACTION_TAKEN_ADDITIONAL_INFO v19; // [rsp+68h] [rbp-18h]
 
   v16 = 0;
-  v19 = 0LL;
+  v19.AsULONG64 = 0LL;
   memset(&Entry, 0, sizeof(Entry));
   v18 = 0LL;
   if ( WheapInUsePageOfflineNotifyInit != 1 )
@@ -65,7 +69,7 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, char a2, 
   {
     do
     {
-      *(_DWORD *)(a4 + 32) = a3;
+      a4->PageCount = a3;
       v16 = 0;
       LOBYTE(v11) = a2;
       guard_dispatch_icall_no_overrides(a1, v11, a4, &v16);
@@ -79,10 +83,10 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, char a2, 
       for ( Entry.Header.PayloadLength = 24; (unsigned int)v15 < a3; v15 = (unsigned int)(v15 + 1) )
       {
         LODWORD(v18) = a1 + v15;
-        DWORD1(v18) = *(_DWORD *)(a4 + 24 * v15 + 36);
+        DWORD1(v18) = a4->PageInfo[v15].ComponentTag;
         DWORD2(v18) = v16;
-        HIDWORD(v18) = *(_DWORD *)(a4 + 24 * v15 + 44);
-        v19 = *(_QWORD *)(a4 + 24 * v15 + 52);
+        HIDWORD(v18) = a4->PageInfo[v15].ActionTaken;
+        v19.Bits = ($384DD0C9717F5EFEA7237E9C1BEC5D8A)a4->PageInfo[v15].ActionTakenAdditionalInfo;
         WheaLogInternalEvent(&Entry);
       }
       v14 = (PVOID *)*v14;

@@ -17,7 +17,7 @@ _QWORD *__fastcall std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManage
   *a2 = 0LL;
   *a1 = v3;
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-    a1 + 1,
+    (HSTRING_HEADER *)(a1 + 1),
     a3);
   return a1;
 }

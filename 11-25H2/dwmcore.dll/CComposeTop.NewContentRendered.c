@@ -44,7 +44,7 @@ __int64 __fastcall CComposeTop::NewContentRendered(CComposeTop *this, __int64 a2
   v16[2] = &v17;
   v17 = 0;
   v18 = 0LL;
-  v3 = CMilRectLFromD2D_RECT_F((int *)&v13, a2);
+  v3 = CMilRectLFromD2D_RECT_F((int *)&v13, (const struct D2D_RECT_F *)a2);
   CRegionShape::BuildFromRects((__int64)v16, (__int64)v3, 1u);
   if ( !*((_QWORD *)this + 20) )
   {

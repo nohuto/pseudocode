@@ -18,7 +18,7 @@
 
 __int64 __fastcall CUserAssist::QueryEntry(
         CUserAssist *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         const unsigned __int16 *a3,
         struct tagUEMINFO *a4)
 {
@@ -50,11 +50,7 @@ __int64 __fastcall CUserAssist::QueryEntry(
       rguid = 0LL;
       LODWORD(ppszPath) = 0;
       if ( SHParseDisplayName(a3, 0LL, (LPITEMIDLIST *)&rguid, 0x10000u, (SFGAOF *)&ppszPath) < 0
-        || (v18 = (int)ppszPath,
-            ILFree((LPITEMIDLIST)rguid),
-            v19 = (v18 & 0x10000) == 0,
-            a2 = (struct _GUID *)&UAIID_SHORTCUTS,
-            v19) )
+        || (v18 = (int)ppszPath, ILFree((LPITEMIDLIST)rguid), v19 = (v18 & 0x10000) == 0, a2 = &UAIID_SHORTCUTS, v19) )
       {
         a2 = &GUID_cebff5cd_ace2_4f4f_9178_9926f41749ea;
       }

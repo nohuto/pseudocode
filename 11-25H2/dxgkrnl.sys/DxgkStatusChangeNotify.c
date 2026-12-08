@@ -23,36 +23,34 @@
 
 __int64 __fastcall DxgkStatusChangeNotify(int *a1, __int64 a2, __int64 a3)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
   __int64 CurrentProcess; // rax
   _EJOB *CurrentServerSilo; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rdx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // rdx
   unsigned __int32 updated; // esi
-  __int64 v13; // rcx
-  __int64 v14; // r8
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  NTSTATUS v14; // eax
+  __int64 v15; // rbx
   NTSTATUS v16; // eax
-  __int64 v17; // rbx
-  NTSTATUS v18; // eax
-  __int64 v19; // rax
-  const wchar_t *v20; // r9
-  NTSTATUS v21; // eax
+  __int64 v17; // rax
+  const wchar_t *v18; // r9
+  NTSTATUS v19; // eax
   __int64 ExplicitScope; // [rsp+20h] [rbp-50h]
-  int v23; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v24; // [rsp+58h] [rbp-18h]
-  char v25; // [rsp+60h] [rbp-10h]
-  SID v26; // [rsp+A0h] [rbp+30h] BYREF
-  SID v27; // [rsp+B0h] [rbp+40h] BYREF
+  int v21; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v22; // [rsp+58h] [rbp-18h]
+  char v23; // [rsp+60h] [rbp-10h]
+  SID v24; // [rsp+A0h] [rbp+30h] BYREF
+  SID v25; // [rsp+B0h] [rbp+40h] BYREF
 
-  v23 = -1;
-  v24 = 0LL;
+  v21 = -1;
+  v22 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v25 = 1;
-    v23 = 2195;
+    v23 = 1;
+    v21 = 2195;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer((__int64)a1, &EventProfilerEnter, a3, 2195);
@@ -60,59 +58,59 @@ __int64 __fastcall DxgkStatusChangeNotify(int *a1, __int64 a2, __int64 a3)
   }
   else
   {
-    v25 = 0;
+    v23 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v23, 2195);
-  CurrentProcess = PsGetCurrentProcess(v5, v4);
-  *(_DWORD *)&v26.Revision = PsGetProcessSessionId(CurrentProcess);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v21, 2195);
+  CurrentProcess = PsGetCurrentProcess();
+  *(_DWORD *)&v24.Revision = PsGetProcessSessionId(CurrentProcess);
   CurrentServerSilo = PsGetCurrentServerSilo();
-  *(_DWORD *)&v27.Revision = PsGetServerSiloServiceSessionId(CurrentServerSilo);
-  v26.SubAuthority[0] = RtlGetActiveConsoleId();
+  *(_DWORD *)&v25.Revision = PsGetServerSiloServiceSessionId(CurrentServerSilo);
+  v24.SubAuthority[0] = RtlGetActiveConsoleId();
   if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10) != 0 )
   {
-    McTemplateK0qp_EtwWriteTransfer(v9, v8, v10, *a1);
+    McTemplateK0qp_EtwWriteTransfer(v7, v6, v8, *a1);
   }
-  v11 = *a1;
-  if ( (int)v11 <= 7 )
+  v9 = *a1;
+  if ( (int)v9 <= 7 )
   {
-    if ( (_DWORD)v11 == 7 )
+    if ( (_DWORD)v9 == 7 )
     {
       goto LABEL_23;
     }
-    if ( (_DWORD)v11 == 1 )
+    if ( (_DWORD)v9 == 1 )
     {
-      WdLogSingleEntry1(4LL, *(unsigned int *)&v26.Revision);
+      WdLogSingleEntry1(4LL, *(unsigned int *)&v24.Revision);
       WdLogGlobalForLineNumber = 5074;
-      updated = ZwUpdateWnfStateData(&WNF_DX_OCCLUSION_CHANGE_NOTIFICATION, 0LL, 0, 0LL, &v26, 0, 0);
-      if ( *(_DWORD *)&v26.Revision != *(_DWORD *)&v27.Revision )
+      updated = ZwUpdateWnfStateData(&WNF_DX_OCCLUSION_CHANGE_NOTIFICATION, 0LL, 0, 0LL, &v24, 0, 0);
+      if ( *(_DWORD *)&v24.Revision != *(_DWORD *)&v25.Revision )
       {
         goto LABEL_12;
       }
-      if ( v26.SubAuthority[0] == -1 )
+      if ( v24.SubAuthority[0] == -1 )
       {
         goto LABEL_12;
       }
-      WdLogSingleEntry1(4LL, v26.SubAuthority[0]);
+      WdLogSingleEntry1(4LL, v24.SubAuthority[0]);
       WdLogGlobalForLineNumber = 5090;
-      v16 = ZwUpdateWnfStateData(&WNF_DX_OCCLUSION_CHANGE_NOTIFICATION, 0LL, 0, 0LL, (PCSID)v26.SubAuthority, 0, 0);
-      if ( v16 >= 0 )
+      v14 = ZwUpdateWnfStateData(&WNF_DX_OCCLUSION_CHANGE_NOTIFICATION, 0LL, 0, 0LL, (PCSID)v24.SubAuthority, 0, 0);
+      if ( v14 >= 0 )
       {
         goto LABEL_12;
       }
-      v17 = v16;
-      WdLogSingleEntry2(2LL, v26.SubAuthority[0], v16);
+      v15 = v14;
+      WdLogSingleEntry2(2LL, v24.SubAuthority[0], v14);
       WdLogGlobalForLineNumber = 5102;
 LABEL_32:
-      v19 = v26.SubAuthority[0];
-      v20 = L"Failed to send OCCLUSION WNF notification to active session %u, status = 0x%I64x.";
+      v17 = v24.SubAuthority[0];
+      v18 = L"Failed to send OCCLUSION WNF notification to active session %u, status = 0x%I64x.";
       goto LABEL_33;
     }
-    if ( (_DWORD)v11 == 2 || (_DWORD)v11 == 3 || (_DWORD)v11 == 4 || (unsigned int)(v11 - 5) < 2 )
+    if ( (_DWORD)v9 == 2 || (_DWORD)v9 == 3 || (_DWORD)v9 == 4 || (unsigned int)(v9 - 5) < 2 )
     {
       goto LABEL_11;
     }
 LABEL_39:
-    WdLogSingleEntry1(1LL, v11);
+    WdLogSingleEntry1(1LL, v9);
     ExplicitScope = *a1;
     WdLogGlobalForLineNumber = 5157;
     DxgkLogInternalTriageEvent(
@@ -128,80 +126,80 @@ LABEL_39:
     updated = -1073741637;
     goto LABEL_12;
   }
-  if ( (_DWORD)v11 == 8 || (_DWORD)v11 == 9 || (_DWORD)v11 == 10 )
+  if ( (_DWORD)v9 == 8 || (_DWORD)v9 == 9 || (_DWORD)v9 == 10 )
   {
 LABEL_11:
     updated = 0;
     goto LABEL_12;
   }
-  if ( (_DWORD)v11 != 11 )
+  if ( (_DWORD)v9 != 11 )
   {
-    if ( (_DWORD)v11 == 12 )
+    if ( (_DWORD)v9 == 12 )
     {
-      WdLogSingleEntry1(4LL, *(unsigned int *)&v26.Revision);
+      WdLogSingleEntry1(4LL, *(unsigned int *)&v24.Revision);
       WdLogGlobalForLineNumber = 5110;
-      updated = ZwUpdateWnfStateData(&WNF_DX_MONITOR_CHANGE_NOTIFICATION, a1 + 4, 0x10u, 0LL, &v26, 0, 0);
-      if ( *(_DWORD *)&v26.Revision == v26.SubAuthority[0] )
+      updated = ZwUpdateWnfStateData(&WNF_DX_MONITOR_CHANGE_NOTIFICATION, a1 + 4, 0x10u, 0LL, &v24, 0, 0);
+      if ( *(_DWORD *)&v24.Revision == v24.SubAuthority[0] )
       {
         goto LABEL_12;
       }
-      if ( v26.SubAuthority[0] == -1 )
+      if ( v24.SubAuthority[0] == -1 )
       {
         goto LABEL_12;
       }
-      WdLogSingleEntry1(4LL, v26.SubAuthority[0]);
+      WdLogSingleEntry1(4LL, v24.SubAuthority[0]);
       WdLogGlobalForLineNumber = 5126;
-      v21 = ZwUpdateWnfStateData(&WNF_DX_MONITOR_CHANGE_NOTIFICATION, a1 + 4, 0x10u, 0LL, (PCSID)v26.SubAuthority, 0, 0);
-      if ( v21 >= 0 )
+      v19 = ZwUpdateWnfStateData(&WNF_DX_MONITOR_CHANGE_NOTIFICATION, a1 + 4, 0x10u, 0LL, (PCSID)v24.SubAuthority, 0, 0);
+      if ( v19 >= 0 )
       {
         goto LABEL_12;
       }
-      v17 = v21;
-      WdLogSingleEntry2(2LL, v26.SubAuthority[0], v21);
+      v15 = v19;
+      WdLogSingleEntry2(2LL, v24.SubAuthority[0], v19);
       WdLogGlobalForLineNumber = 5138;
       goto LABEL_32;
     }
     goto LABEL_39;
   }
 LABEL_23:
-  WdLogSingleEntry1(4LL, *(unsigned int *)&v26.Revision);
+  WdLogSingleEntry1(4LL, *(unsigned int *)&v24.Revision);
   WdLogGlobalForLineNumber = 5030;
-  updated = ZwUpdateWnfStateData(&WNF_DX_MODE_CHANGE_NOTIFICATION, 0LL, 0, 0LL, &v26, 0, 0);
-  if ( *(_DWORD *)&v27.Revision == -1 )
+  updated = ZwUpdateWnfStateData(&WNF_DX_MODE_CHANGE_NOTIFICATION, 0LL, 0, 0LL, &v24, 0, 0);
+  if ( *(_DWORD *)&v25.Revision == -1 )
   {
-    WdLogSingleEntry1(2LL, *(unsigned int *)&v26.Revision);
+    WdLogSingleEntry1(2LL, *(unsigned int *)&v24.Revision);
     WdLogGlobalForLineNumber = 5043;
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Failed to get service session ID from server silo of current session %u.",
-      *(unsigned int *)&v26.Revision,
+      *(unsigned int *)&v24.Revision,
       0LL,
       0LL,
       0LL,
       0LL);
     goto LABEL_12;
   }
-  if ( *(_DWORD *)&v27.Revision != *(_DWORD *)&v26.Revision )
+  if ( *(_DWORD *)&v25.Revision != *(_DWORD *)&v24.Revision )
   {
-    v18 = ZwUpdateWnfStateData(&WNF_DX_MODE_CHANGE_NOTIFICATION, 0LL, 0, 0LL, &v27, 0, 0);
-    if ( v18 < 0 )
+    v16 = ZwUpdateWnfStateData(&WNF_DX_MODE_CHANGE_NOTIFICATION, 0LL, 0, 0LL, &v25, 0, 0);
+    if ( v16 < 0 )
     {
-      v17 = v18;
-      WdLogSingleEntry2(2LL, *(unsigned int *)&v27.Revision, v18);
-      v19 = *(unsigned int *)&v27.Revision;
-      v20 = L"Failed to send MODE_CHANGE WNF notification to service session %u, status = 0x%I64x.";
+      v15 = v16;
+      WdLogSingleEntry2(2LL, *(unsigned int *)&v25.Revision, v16);
+      v17 = *(unsigned int *)&v25.Revision;
+      v18 = L"Failed to send MODE_CHANGE WNF notification to service session %u, status = 0x%I64x.";
       WdLogGlobalForLineNumber = 5066;
 LABEL_33:
-      DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v20, v19, v17, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v18, v17, v15, 0LL, 0LL, 0LL);
     }
   }
 LABEL_12:
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v23);
-  if ( v25 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v21);
+  if ( v23 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v13, &EventProfilerExit, v14, v23);
+    McTemplateK0q_EtwWriteTransfer(v11, &EventProfilerExit, v12, v21);
   }
   return updated;
 }

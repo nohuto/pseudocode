@@ -12,7 +12,7 @@
 
 __int64 __fastcall NtfsUnlockVolume(__int64 a1, _IRP *a2)
 {
-  _FILE_OBJECT *FileObject; // rbp
+  PFILE_OBJECT FileObject; // rbp
   __int64 FsContext; // rbx
   unsigned __int16 *FsContext2; // r8
   int v7; // eax

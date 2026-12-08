@@ -22,7 +22,7 @@ __int64 __fastcall CcBoostLowPriorityWorkerThread(__int64 a1, __int64 a2)
   __int64 *v5; // rax
   __int64 *v6; // rbp
   KSPIN_LOCK **v7; // rsi
-  _QWORD *v8; // rdi
+  __int64 *v8; // rdi
   __int64 v9; // rax
 
   if ( a2 && !*(_DWORD *)(a2 + 4) )
@@ -49,11 +49,11 @@ __int64 __fastcall CcBoostLowPriorityWorkerThread(__int64 a1, __int64 a2)
       {
         goto LABEL_17;
       }
-      v8 = (_QWORD *)(a1 + 1256);
+      v8 = (__int64 *)(a1 + 1256);
     }
     else
     {
-      v8 = (_QWORD *)(a1 + 1256);
+      v8 = (__int64 *)(a1 + 1256);
     }
     IoBoostThreadIoPriority(*v7, 2, 0);
     *(_DWORD *)(a1 + 1272) = KeSetPriorityThread((PKTHREAD)*v7, 13);
@@ -64,7 +64,7 @@ __int64 __fastcall CcBoostLowPriorityWorkerThread(__int64 a1, __int64 a2)
     }
     if ( (*(_DWORD *)(v9 + 152) & 0x20000000) == 0 )
     {
-      PsBoostThreadIoEx(*v8, 0LL, 0LL, 0LL);
+      PsBoostThreadIoEx(*v8, 0, 0, 0LL);
       CcUpdateSharedCacheMapFlag(*(_QWORD *)(a1 + 1264), 0x20000000, 1);
     }
   }

@@ -37,7 +37,7 @@ LABEL_3:
       (const char *)(unsigned int)v2);
     return (unsigned int)v2;
   }
-  ResourceW = FindResourceW(&_ImageBase, (LPCWSTR)0x3333, L"BINARY");
+  ResourceW = FindResourceW((HMODULE)&_ImageBase, (LPCWSTR)0x3333, L"BINARY");
   v6 = ResourceW;
   if ( !ResourceW )
   {
@@ -45,14 +45,14 @@ LABEL_3:
     v3 = 114LL;
     goto LABEL_3;
   }
-  Resource = LoadResource(&_ImageBase, ResourceW);
+  Resource = LoadResource((HMODULE)&_ImageBase, ResourceW);
   if ( !Resource )
   {
     v2 = -2147024809;
     v3 = 117LL;
     goto LABEL_3;
   }
-  v8 = SizeofResource(&_ImageBase, v6);
+  v8 = SizeofResource((HMODULE)&_ImageBase, v6);
   if ( !v8 )
   {
     v2 = -2147024809;

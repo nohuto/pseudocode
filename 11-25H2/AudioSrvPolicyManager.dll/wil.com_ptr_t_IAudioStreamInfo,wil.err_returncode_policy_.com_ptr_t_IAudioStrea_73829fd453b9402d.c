@@ -13,12 +13,12 @@
 
 _QWORD *__fastcall wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
         _QWORD *a1,
-        __int64 a2)
+        _RTL_CRITICAL_SECTION *a2)
 {
   *a1 = a2;
   if ( a2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(_RTL_CRITICAL_SECTION *))a2->DebugInfo->CriticalSection)(a2);
   }
   return a1;
 }

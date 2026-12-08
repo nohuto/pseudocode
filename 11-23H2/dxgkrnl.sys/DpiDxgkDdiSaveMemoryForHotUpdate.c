@@ -33,9 +33,11 @@ __int64 __fastcall DpiDxgkDdiSaveMemoryForHotUpdate(
       v11,
       v13);
   }
-  v5 = (*(__int64 (__fastcall **)(_QWORD, const struct _DXGKARG_SAVEMEMORYFORHOTUPDATE *))(*((_QWORD *)a1 + 5) + 1328LL))(
+  v5 = (*(__int64 (__fastcall **)(_QWORD, const struct _DXGKARG_SAVEMEMORYFORHOTUPDATE *, __int64))(*((_QWORD *)a1 + 5)
+                                                                                                  + 1328LL))(
          *((_QWORD *)a1 + 6),
-         a2);
+         a2,
+         a3);
   v8 = v5;
   if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
   {

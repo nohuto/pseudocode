@@ -21,14 +21,14 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
   char v4; // si
   __int64 v5; // r15
   unsigned int CrossProcessFlags; // eax
-  void **v7; // rbx
+  PVOID **v7; // rbx
   PVOID *v9; // rdi
   _RTL_SRWLOCK *v10; // rcx
-  volatile signed __int64 *v11; // r14
+  PVOID *v11; // r14
   volatile signed __int64 **v12; // r12
-  volatile signed __int64 *v13; // rsi
+  PVOID **v13; // rsi
   unsigned int v14; // edx
-  __int64 v15; // rbx
+  PVOID v15; // rbx
   __int64 v16; // rbp
   __int64 (__fastcall *v17)(_QWORD *); // rbx
   int v18; // r13d
@@ -37,8 +37,8 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
   signed __int64 v21; // rcx
   int v22; // eax
   int v23; // ebx
-  volatile signed __int64 **v24; // rcx
-  volatile signed __int64 **v25; // rax
+  PVOID *v24; // rcx
+  PVOID ***v25; // rax
   int v26; // ecx
   int v27; // ebx
   PVOID *v28; // rbx
@@ -55,28 +55,28 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
   v31 = a3 + 2;
   v5 = 3LL * a3;
   CrossProcessFlags = v3->CrossProcessFlags;
-  v7 = (void **)(&LdrpVectorHandlerList + 3 * a3 + 1);
+  v7 = (PVOID **)&LdrpVectorHandlerList[3 * a3 + 1];
   if ( _bittest((const int *)&CrossProcessFlags, a3 + 2) )
   {
     v33[0] = a1;
     v9 = 0LL;
-    v10 = (_RTL_SRWLOCK *)*(&LdrpVectorHandlerList + 3 * a3);
+    v10 = LdrpVectorHandlerList[3 * a3];
     v33[1] = a2;
     RtlAcquireSRWLockExclusive(v10);
-    v11 = (volatile signed __int64 *)*v7;
-    if ( *v7 != v7 )
+    v11 = *v7;
+    if ( *v7 != (PVOID *)v7 )
     {
       while ( 1 )
       {
         v12 = (volatile signed __int64 **)(v11 + 2);
-        v13 = v11;
-        if ( _InterlockedIncrement64(*((volatile signed __int64 **)v11 + 2)) <= 1 )
+        v13 = (PVOID **)v11;
+        if ( _InterlockedIncrement64((volatile signed __int64 *)v11[2]) <= 1 )
         {
           __fastfail(0xEu);
         }
-        RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)*(&LdrpVectorHandlerList + v5));
+        RtlReleaseSRWLockExclusive(LdrpVectorHandlerList[v5]);
         v14 = `RtlpGetCookieValue'::`2'::CookieValue;
-        v15 = *((_QWORD *)v11 + 4);
+        v15 = v11[4];
         if ( !`RtlpGetCookieValue'::`2'::CookieValue )
         {
           v22 = NtQueryInformationProcess((HANDLE)0xFFFFFFFFFFFFFFFFLL, ProcessCookie, &ProcessInformation, 4u, 0LL);
@@ -98,8 +98,8 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
         {
           *(_DWORD *)(v16 + 1396) = v18 != -1;
         }
-        RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)*(&LdrpVectorHandlerList + v5));
-        v11 = (volatile signed __int64 *)*v11;
+        RtlAcquireSRWLockExclusive(LdrpVectorHandlerList[v5]);
+        v11 = (PVOID *)*v11;
         v19 = _InterlockedExchangeAdd64(*v12, 0xFFFFFFFFFFFFFFFFuLL);
         v20 = v19 <= 1;
         v21 = v19 - 1;
@@ -132,20 +132,19 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
             RtlReleaseSRWLockExclusive(&LdrpMrdataLock);
           }
           LdrProtectMrdata(0);
-          v24 = (volatile signed __int64 **)*v13;
-          if ( *(volatile signed __int64 **)(*v13 + 8) != v13
-            || (v25 = (volatile signed __int64 **)*((_QWORD *)v13 + 1), *v25 != v13) )
+          v24 = *v13;
+          if ( (*v13)[1] != v13 || (v25 = (PVOID ***)v13[1], *v25 != v13) )
           {
             __fastfail(3u);
           }
-          *v25 = (volatile signed __int64 *)v24;
-          v24[1] = (volatile signed __int64 *)v25;
-          if ( v25 == v24 )
+          *v25 = (PVOID **)v24;
+          v24[1] = v25;
+          if ( v25 == (PVOID ***)v24 )
           {
             _interlockedbittestandreset((volatile signed __int32 *)&v32->80, v31);
           }
           LdrProtectMrdata(1);
-          *v13 = (volatile signed __int64)v9;
+          *v13 = v9;
           v9 = (PVOID *)v13;
           if ( LdrControlFlowGuardEnforced() )
           {
@@ -167,7 +166,7 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
         {
           break;
         }
-        if ( v11 == (volatile signed __int64 *)(&LdrpVectorHandlerList + v5 + 1) )
+        if ( v11 == (PVOID *)&LdrpVectorHandlerList[v5 + 1] )
         {
           v4 = 0;
           goto LABEL_14;
@@ -177,7 +176,7 @@ char __fastcall RtlpCallVectoredHandlers(__int64 a1, _OWORD *a2, unsigned int a3
       v4 = 1;
     }
 LABEL_14:
-    RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)*(&LdrpVectorHandlerList + v5));
+    RtlReleaseSRWLockExclusive(LdrpVectorHandlerList[v5]);
     if ( v9 )
     {
       if ( LdrControlFlowGuardEnforced() )

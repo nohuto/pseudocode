@@ -27,10 +27,10 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   __int64 *v4; // rcx
   CMILRefCountImpl **v5; // rdx
   CMILRefCountImpl *v6; // rax
-  __int64 (__fastcall ***v7)(_QWORD, GUID *, __int64 **); // rcx
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, struct ID3D11Texture2D **); // rcx
   signed __int32 v8; // eax
   DWORD v9; // edi
-  CDxHandleBitmapRealization *v10; // rdi
+  struct ID3D11Texture2D *v10; // rdi
   char *v11; // r10
   unsigned int v12; // eax
   unsigned int v13; // edx
@@ -38,14 +38,14 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   unsigned int v16; // eax
   signed __int32 Device; // eax
   int v18; // xmm0_4
-  signed __int32 v19; // eax
+  signed __int32 RenderTargetBitmap; // eax
   __int64 v20; // [rsp+40h] [rbp-30h] BYREF
   __int64 v21; // [rsp+48h] [rbp-28h] BYREF
   _BYTE v22[12]; // [rsp+50h] [rbp-20h] BYREF
   int v23; // [rsp+5Ch] [rbp-14h]
-  CDxHandleBitmapRealization *v24; // [rsp+A0h] [rbp+30h] BYREF
+  struct ID3D11Texture2D *v24; // [rsp+A0h] [rbp+30h] BYREF
   struct CD3DDevice *v25; // [rsp+A8h] [rbp+38h] BYREF
-  __int64 *v26; // [rsp+B0h] [rbp+40h] BYREF
+  struct ID3D11Texture2D *v26; // [rsp+B0h] [rbp+40h] BYREF
 
   v26 = 0LL;
   v1 = (__int64 *)((char *)this + 2712);
@@ -69,11 +69,11 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   }
   if ( !*((_BYTE *)v5 + 25) && *((_QWORD *)this + 347) >= (unsigned __int64)v5[4] && v5 != (CMILRefCountImpl **)v4 )
   {
-    wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::operator=(&v24, v5 + 5);
+    wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::operator=((struct CMILPoolResource **)&v24, v5 + 5);
     v10 = v24;
     goto LABEL_12;
   }
-  v7 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 **))*((_QWORD *)this + 347);
+  v7 = (__int64 (__fastcall ***)(_QWORD, GUID *, struct ID3D11Texture2D **))*((_QWORD *)this + 347);
   v26 = 0LL;
   v8 = (**v7)(v7, &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c, &v26);
   v9 = v8;
@@ -92,7 +92,7 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
     wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v25);
     goto LABEL_18;
   }
-  wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(&v24);
+  wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset((CDxHandleBitmapRealization **)&v24);
   if ( IsDXGIColorSpaceHDR(*((enum DXGI_COLOR_SPACE_TYPE *)this + 34)) )
   {
     v18 = (int)`CVisual::SetOpacityInternal'::`2'::sc_defaultValue;
@@ -101,25 +101,25 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   {
     v18 = 0;
   }
-  v19 = CD3DDevice::CreateRenderTargetBitmap(
-          (__int64)v25,
-          v26,
-          *((_DWORD *)this + 33),
-          *((_DWORD *)this + 34),
-          -3,
-          v18,
-          &v24);
-  v9 = v19;
-  if ( v19 >= 0 )
+  RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap(
+                         (__int64)v25,
+                         v26,
+                         *((_DWORD *)this + 33),
+                         *((_DWORD *)this + 34),
+                         -3,
+                         v18,
+                         (struct IRenderTargetBitmap **)&v24);
+  v9 = RenderTargetBitmap;
+  if ( RenderTargetBitmap >= 0 )
   {
     v10 = v24;
-    (*(void (__fastcall **)(CDxHandleBitmapRealization *, _QWORD))(*(_QWORD *)v24 + 72LL))(
+    ((void (__fastcall *)(struct ID3D11Texture2D *, _QWORD))v24->lpVtbl->GetEvictionPriority)(
       v24,
       ((unsigned __int64)this + 2704) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
     v20 = *((_QWORD *)this + 347);
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       &v21,
-      (__int64)v10);
+      v10);
     std::_Tree<std::_Tmap_traits<IDXGIResource *,wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>,std::less<IDXGIResource *>,std::allocator<std::pair<IDXGIResource * const,wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>>>,0>>::_Emplace<std::pair<IDXGIResource *,wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>>>(
       v1,
       (__int64)v22,
@@ -160,9 +160,9 @@ LABEL_15:
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v14, 0x162u, 0LL);
     goto LABEL_18;
   }
-  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v19, 0x156u, 0LL);
+  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, RenderTargetBitmap, 0x156u, 0LL);
   wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v25);
-  v2 = v24;
+  v2 = (CDxHandleBitmapRealization *)v24;
 LABEL_16:
   if ( v2 )
   {
@@ -171,7 +171,7 @@ LABEL_16:
 LABEL_18:
   if ( v26 )
   {
-    (*(void (__fastcall **)(__int64 *))(*v26 + 16))(v26);
+    ((void (__fastcall *)(struct ID3D11Texture2D *))v26->lpVtbl->Release)(v26);
   }
   return v9;
 }

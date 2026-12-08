@@ -25,7 +25,7 @@
 RTL_SRWLOCK *__fastcall FallbackFlyoutView::EnsureExperienceManager(__int64 a1, RTL_SRWLOCK *a2)
 {
   RTL_SRWLOCK *v4; // r15
-  __int64 *v5; // r14
+  RTL_SRWLOCK *v5; // r14
   RTL_SRWLOCK *v6; // rbx
   __int64 (__fastcall *v7)(RTL_SRWLOCK *, __int64, IUnknown **); // rdi
   int v8; // eax
@@ -41,7 +41,7 @@ RTL_SRWLOCK *__fastcall FallbackFlyoutView::EnsureExperienceManager(__int64 a1, 
   v12 = a2;
   v4 = (RTL_SRWLOCK *)(a1 + 16);
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v10, (RTL_SRWLOCK *)(a1 + 16));
-  v5 = (__int64 *)(a1 + 24);
+  v5 = (RTL_SRWLOCK *)(a1 + 24);
   if ( *(_QWORD *)(a1 + 24) )
   {
     wil::com_query<Windows::Internal::Shell::Experience::INetworkFlyoutExperienceManager,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(
@@ -80,13 +80,13 @@ RTL_SRWLOCK *__fastcall FallbackFlyoutView::EnsureExperienceManager(__int64 a1, 
     }
     wil::com_agile_query<wil::com_ptr_t<IInspectable,wil::err_exception_policy> &>(ppAgileReference, &v11);
     wil::AcquireSRWLockExclusive(&v12, v4);
-    if ( !*v5 )
+    if ( !v5->Ptr )
     {
       wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(v5, (__int64 *)ppAgileReference);
     }
     wil::com_query<Windows::Internal::Shell::Experience::INetworkFlyoutExperienceManager,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(
       a2,
-      v5);
+      (__int64 *)v5);
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)ppAgileReference);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v11);

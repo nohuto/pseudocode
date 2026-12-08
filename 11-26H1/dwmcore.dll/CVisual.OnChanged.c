@@ -38,7 +38,7 @@ __int64 __fastcall CVisual::OnChanged(__int64 a1, unsigned int a2, volatile sign
   volatile signed __int32 *Transform3DEffectNoRef; // rbx
   int v20; // eax
   volatile signed __int32 *v21; // rcx
-  struct TransformParentData *TransformParentDataInternal; // rax
+  volatile signed __int32 **TransformParentDataInternal; // rax
   volatile signed __int32 *v24; // [rsp+20h] [rbp-39h] BYREF
   _DWORD v25[2]; // [rsp+28h] [rbp-31h] BYREF
   _QWORD v26[2]; // [rsp+30h] [rbp-29h] BYREF
@@ -185,10 +185,10 @@ LABEL_20:
       }
       else if ( a3 )
       {
-        TransformParentDataInternal = CVisual::GetTransformParentDataInternal((CVisual *)a1);
+        TransformParentDataInternal = (volatile signed __int32 **)CVisual::GetTransformParentDataInternal((CVisual *)a1);
         if ( TransformParentDataInternal )
         {
-          if ( a3 == *(volatile signed __int32 **)TransformParentDataInternal )
+          if ( a3 == *TransformParentDataInternal )
           {
             CVisual::OnOuterTransformChanged((CVisual *)a1);
           }

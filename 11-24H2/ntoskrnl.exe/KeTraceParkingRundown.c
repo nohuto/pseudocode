@@ -11,35 +11,35 @@
 
 void __fastcall KeTraceParkingRundown(char a1)
 {
-  int v1; // ebp
+  _KI_FORCE_PARK_DUTY_CYCLE_STATE CurrentState; // ebp
   __int64 i; // rdi
-  __int64 v3; // rsi
+  struct _KPRCB *v3; // rsi
   char v4; // r14
-  char v5; // al
+  unsigned __int8 IdleState; // al
   char v6; // bl
   __int64 v7; // [rsp+48h] [rbp+10h] BYREF
 
   if ( a1 )
   {
     v7 = 0LL;
-    LOBYTE(v1) = 0;
+    LOBYTE(CurrentState) = 0;
     for ( i = 0LL; (unsigned int)i < (unsigned int)KeNumberProcessors_0; i = (unsigned int)(i + 1) )
     {
-      v3 = KiProcessorBlock[i];
+      v3 = (struct _KPRCB *)KiProcessorBlock[i];
       v4 = 0;
       KiAcquirePrcbLocksForIsolationUnit(v3, 0, (unsigned __int64 *)&v7);
-      v5 = *(_BYTE *)(v3 + 35);
-      if ( (v5 & 0x10) != 0 )
+      IdleState = v3->IdleState;
+      if ( (IdleState & 0x10) != 0 )
       {
-        if ( (v5 & 8) != 0 )
+        if ( (IdleState & 8) != 0 )
         {
           v6 = 3;
           v4 = 1;
-          v1 = *(_DWORD *)(*(_QWORD *)(v3 + 34544) + 336LL);
+          CurrentState = v3->ForceParkDutyCycleData->CurrentState;
         }
         else
         {
-          v6 = ((v5 & 4) != 0) + 1;
+          v6 = ((IdleState & 4) != 0) + 1;
         }
       }
       else
@@ -50,7 +50,7 @@ void __fastcall KeTraceParkingRundown(char a1)
       EtwTraceParkTransition(v3, v6, v6);
       if ( v4 )
       {
-        EtwTraceForceParkTransition(v3, v1, 0);
+        EtwTraceForceParkTransition((__int64)v3, CurrentState, 0);
       }
     }
   }

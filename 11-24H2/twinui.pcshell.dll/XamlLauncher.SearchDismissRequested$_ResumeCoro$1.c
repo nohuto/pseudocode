@@ -84,7 +84,7 @@ LABEL_10:
         winrt::impl::apartment_awaiter::await_resume((winrt::impl::apartment_awaiter *)(a1 + 32));
         if ( !*(_QWORD *)(a1 + 201)
           || (v6 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                     (__int64 *)(*((_QWORD *)a1 + 22) + 192LL),
+                     (RTL_SRWLOCK *)(*((_QWORD *)a1 + 22) + 192LL),
                      (_QWORD *)a1 + 10),
               v7 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
                      v6,
@@ -111,7 +111,7 @@ LABEL_10:
         {
           v9 = *(_QWORD *)(a1 + 193);
           v10 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                  (__int64 *)(*((_QWORD *)a1 + 20) + 192LL),
+                  (RTL_SRWLOCK *)(*((_QWORD *)a1 + 20) + 192LL),
                   (_QWORD *)a1 + 17);
           v11 = (winrt::hstring *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
                                     v10,
@@ -143,21 +143,21 @@ LABEL_10:
         }
         LOBYTE(v17) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)(*((_QWORD *)a1 + 20) + 192LL),
+          (struct IUnknown *)(*((_QWORD *)a1 + 20) + 192LL),
           v17);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::Show((__int64 *)a1 + 2);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref((volatile signed __int32 **)a1 + 3);
         }
-        goto LABEL_9;
+        goto LABEL_22;
       case 5:
         v5 = (volatile signed __int32 **)(a1 + 24);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref(v5);
         }
-LABEL_9:
+LABEL_22:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
 LABEL_23:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 201));
@@ -174,6 +174,6 @@ LABEL_23:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

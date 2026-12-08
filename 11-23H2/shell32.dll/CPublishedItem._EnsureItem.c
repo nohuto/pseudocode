@@ -26,7 +26,7 @@ __int64 __fastcall CPublishedItem::_EnsureItem(CPublishedItem *this, const struc
   {
     return (unsigned int)(**(__int64 (__fastcall ***)(void *, const struct _GUID *, void **))*v3)(*v3, a2, a3);
   }
-  String = INamedPropertyStore_GetString(*((__int64 **)this + 5), (__int64)L"p", (PWSTR *)&pszPath);
+  String = INamedPropertyStore_GetString(*((struct INamedPropertyStore **)this + 5), (__int64)L"p", (PWSTR *)&pszPath);
   if ( String >= 0 )
   {
     v8 = pszPath;

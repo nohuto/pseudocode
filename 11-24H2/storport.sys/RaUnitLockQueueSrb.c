@@ -117,7 +117,7 @@ __int64 __fastcall RaUnitLockQueueSrb(__int64 a1, __int64 a2)
     {
       goto LABEL_9;
     }
-    v22 = (const EVENT_DESCRIPTOR *)&EventNonReadWriteRequestComplete;
+    v22 = &EventNonReadWriteRequestComplete;
     goto LABEL_25;
   }
   if ( *(_BYTE *)v9 != 15 )
@@ -143,7 +143,7 @@ __int64 __fastcall RaUnitLockQueueSrb(__int64 a1, __int64 a2)
     {
       goto LABEL_9;
     }
-    v22 = (const EVENT_DESCRIPTOR *)&EventPnpRequestComplete;
+    v22 = &EventPnpRequestComplete;
 LABEL_25:
     McTemplateK0pd_EtwWriteTransfer(v8, v22, &Guid, a2, *(_DWORD *)(a2 + 48));
     goto LABEL_9;

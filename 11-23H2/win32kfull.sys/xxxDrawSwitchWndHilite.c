@@ -34,7 +34,7 @@ void __fastcall xxxDrawSwitchWndHilite(struct tagSwitchWndInfo *a1, HDC a2, int 
   __int64 v17; // rax
   _QWORD *v18; // rcx
   __int64 v19; // rax
-  ULONG_PTR v20; // rbx
+  unsigned __int64 *v20; // rbx
   struct _LARGE_UNICODE_STRING *StrName; // rax
   RECT v22; // xmm6
   struct tagTHREADINFO *v23; // rax
@@ -78,7 +78,7 @@ void __fastcall xxxDrawSwitchWndHilite(struct tagSwitchWndInfo *a1, HDC a2, int 
     v18 = (_QWORD *)*((_QWORD *)a1 + 4);
     v28 = v17;
     v19 = HMValidateHandleNoSecure(*v18, 1);
-    v20 = v19;
+    v20 = (unsigned __int64 *)v19;
     if ( v19 )
     {
       if ( *(_DWORD *)(*(_QWORD *)(v19 + 40) + 184LL) )
@@ -111,8 +111,17 @@ void __fastcall xxxDrawSwitchWndHilite(struct tagSwitchWndInfo *a1, HDC a2, int 
         v33 = 0LL;
         RtlInitLargeUnicodeString((__int64)&v33, (__int64)v34);
         v32 = v22;
-        ThreadLock(v20, (__int64)v27);
-        xxxSendTransformableMessageTimeout(v20, 2, 100, (__int64)&v31, 1, 0);
+        ThreadLock((__int64)v20, (__int64)v27);
+        xxxSendTransformableMessageTimeout(
+          v20,
+          0x8Cu,
+          (__int64)DCEx,
+          (__int128 *)&v32.left,
+          2u,
+          0x64u,
+          (unsigned __int64 *)&v31,
+          1,
+          0);
         ThreadUnlock1(v25, v24, v26);
       }
     }

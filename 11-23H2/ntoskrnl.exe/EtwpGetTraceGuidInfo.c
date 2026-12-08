@@ -23,7 +23,7 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, int *a3, unsigne
   __int64 v10; // rbp
   unsigned int i; // edx
   __int64 v12; // r13
-  __int64 *v13; // r8
+  GUID *v13; // r8
   __int64 v14; // rcx
   __int64 (**MetaProviderContext)[2]; // rax
   _QWORD *GuidEntryByGuid; // rbp
@@ -45,7 +45,7 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, int *a3, unsigne
   int v32; // ecx
   int v33; // r12d
   unsigned int v35; // eax
-  _DWORD *v36; // rbp
+  int *v36; // rbp
   unsigned int v37; // r12d
   unsigned __int8 *v38; // r13
   unsigned int v39; // ebx
@@ -89,16 +89,16 @@ __int64 __fastcall EtwpGetTraceGuidInfo(__int64 a1, _QWORD *a2, int *a3, unsigne
   for ( i = 0; i < 0xA; ++i )
   {
     v12 = 2LL * i;
-    v13 = (__int64 *)(&EtwpUmglProviders)[2 * i];
-    v14 = *v13 - *a2;
-    if ( *v13 == *a2 )
+    v13 = (&EtwpUmglProviders)[2 * i];
+    v14 = *(_QWORD *)&v13->Data1 - *a2;
+    if ( *(_QWORD *)&v13->Data1 == *a2 )
     {
-      v14 = v13[1] - a2[1];
+      v14 = *(_QWORD *)v13->Data4 - a2[1];
     }
     if ( !v14 )
     {
       memset(a3, 0, v4);
-      v56 = LOBYTE((&EtwpUmglProviders)[v12 + 1]);
+      v56 = *((unsigned __int8 *)&(&EtwpUmglProviders)[v12] + 8);
       v39 = 24;
       if ( *(_BYTE *)(v10 + 2 * v56) )
       {
@@ -179,7 +179,7 @@ LABEL_85:
     v5 = -1073741789;
     goto LABEL_86;
   }
-  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, a2, 0);
+  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (GUID *)a2, 0);
   if ( GuidEntryByGuid )
   {
     v17 = v61;

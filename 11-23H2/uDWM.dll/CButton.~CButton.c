@@ -19,12 +19,12 @@ void __fastcall CButton::~CButton(struct CAtlasedImage **this)
   CAtlasedRectsVisual *v3; // rcx
   struct CAtlasedImage *v4; // rcx
   struct CAtlasedImage *v5; // rcx
-  _QWORD *v6; // rsi
+  struct CAtlasedImage **v6; // rsi
   unsigned int v7; // eax
   __int64 v8; // rbx
   __int64 v9; // rbp
   __int64 v10; // rcx
-  _QWORD *v11; // r14
+  struct CAtlasedImage **v11; // r14
   unsigned int v12; // eax
   __int64 v13; // rbx
   __int64 v14; // rbp
@@ -89,14 +89,14 @@ void __fastcall CButton::~CButton(struct CAtlasedImage **this)
     v9 = v7;
     do
     {
-      v10 = *(_QWORD *)(v8 + *v6);
+      v10 = *(_QWORD *)((char *)*v6 + v8);
       if ( v10 )
       {
         if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v10 + 8), 0xFFFFFFFF) == 1 )
         {
           (**(void (__fastcall ***)(__int64, __int64))v10)(v10, 1LL);
         }
-        *(_QWORD *)(v8 + *v6) = 0LL;
+        *(_QWORD *)((char *)*v6 + v8) = 0LL;
       }
       v8 += 8LL;
       --v9;
@@ -113,14 +113,14 @@ void __fastcall CButton::~CButton(struct CAtlasedImage **this)
     v14 = v12;
     do
     {
-      v15 = *(_QWORD *)(v13 + *v11);
+      v15 = *(_QWORD *)((char *)*v11 + v13);
       if ( v15 )
       {
         if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v15 + 8), 0xFFFFFFFF) == 1 )
         {
           (**(void (__fastcall ***)(__int64, __int64))v15)(v15, 1LL);
         }
-        *(_QWORD *)(v13 + *v11) = 0LL;
+        *(_QWORD *)((char *)*v11 + v13) = 0LL;
       }
       v13 += 8LL;
       --v14;

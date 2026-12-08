@@ -88,7 +88,7 @@ __int64 __fastcall asm_GetApplicationSubmixes(__int64 a1, __int64 a2, _DWORD *a3
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x125,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\applicationsubmix.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\applicationsubmix.cpp",
                            v13);
   }
   return result;

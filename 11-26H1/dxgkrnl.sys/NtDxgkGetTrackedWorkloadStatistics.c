@@ -44,7 +44,7 @@ __int64 __fastcall NtDxgkGetTrackedWorkloadStatistics(char *Source)
 
   v15[0] = (struct DXGDEVICE *)Source;
   memset(Destination, 0, sizeof(Destination));
-  ULongFromUser = RtlReadULongFromUser((unsigned int *)Source);
+  ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)Source);
   if ( ULongFromUser >= 0x250 )
   {
     if ( ULongFromUser > 0x250 )

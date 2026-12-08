@@ -77,7 +77,7 @@ BOOLEAN __stdcall KeCancelTimer(PKTIMER a1)
     }
     SchedulerAssist[5] |= v5;
   }
-  v2 = KiCancelTimer((__int64)a1, 1);
+  v2 = KiCancelTimer(a1, 1);
   if ( (_DWORD)KiIrqlFlags )
   {
     v6 = KeGetCurrentIrql();
@@ -90,7 +90,7 @@ BOOLEAN __stdcall KeCancelTimer(PKTIMER a1)
       v8[5] &= v9;
       if ( v10 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

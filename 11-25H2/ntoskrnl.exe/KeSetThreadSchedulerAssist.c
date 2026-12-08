@@ -30,16 +30,16 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
   char v8; // si
   unsigned __int64 v9; // rcx
   int v10; // edx
-  __int64 *v11; // rsi
+  _KPRCB **v11; // rsi
   __int64 v12; // r14
-  __int64 v13; // rcx
+  _KPRCB *v13; // rcx
   bool v14; // zf
   unsigned __int64 v15; // rcx
   __int64 v16; // [rsp+30h] [rbp-29h] BYREF
   unsigned int v17; // [rsp+38h] [rbp-21h] BYREF
   __int64 v18; // [rsp+40h] [rbp-19h] BYREF
   struct _KPRCB *v19; // [rsp+48h] [rbp-11h] BYREF
-  __int64 *v20; // [rsp+50h] [rbp-9h] BYREF
+  _KPRCB **v20; // [rsp+50h] [rbp-9h] BYREF
   volatile __int64 *v21; // [rsp+58h] [rbp-1h] BYREF
   struct _KPRCB *v22; // [rsp+60h] [rbp+7h] BYREF
   __int128 v23; // [rsp+68h] [rbp+Fh] BYREF
@@ -63,7 +63,7 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
         {
           EtwTraceXSchedulerPriorityKickReceive(BugCheckParameter1, a3);
         }
-        KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, &v25);
+        KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, &v25);
       }
       else
       {
@@ -71,7 +71,7 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
         {
           return;
         }
-        KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, &v25);
+        KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, &v25);
         v4 = *(_QWORD *)(BugCheckParameter1 + 968);
         if ( !v4 )
         {
@@ -92,7 +92,7 @@ LABEL_14:
     v5 = *(_QWORD *)(BugCheckParameter1 + 968);
     if ( v5 )
     {
-      KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, &v25);
+      KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, &v25);
       CurrentPrcb = KeGetCurrentPrcb();
       v7 = *(_DWORD *)(v5 + 4);
       v26 = v7;
@@ -105,7 +105,7 @@ LABEL_14:
         {
           v24 = 0LL;
           v19 = CurrentPrcb;
-          KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (unsigned __int64 *)&v18);
+          KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (unsigned __int64 *)&v18);
           *(_BYTE *)(BugCheckParameter1 + 516) = v8;
           if ( !CurrentPrcb->NextThread )
           {
@@ -121,7 +121,7 @@ LABEL_14:
               do
               {
                 v13 = *v11;
-                *(_BYTE *)(*(_QWORD *)(*v11 + 56) + 64LL) ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v11 + 56) + 64LL)) & 7;
+                (*v11)->PriorityState[64].AllFields ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ (*v11)->PriorityState[64].AllFields) & 7;
                 KiUpdateThreadQosGroupingSummaries(v13);
                 ++v11;
                 --v12;
@@ -136,11 +136,11 @@ LABEL_14:
       *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
       if ( v14 )
       {
-        KeCheckAndApplyBamQos((__int64)CurrentPrcb, BugCheckParameter1);
+        KeCheckAndApplyBamQos(CurrentPrcb, BugCheckParameter1);
       }
       else
       {
-        KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL);
+        KeCheckAndApplyBamQosV1(CurrentPrcb, 0LL);
       }
       if ( KiIrqlFlags )
       {
@@ -159,14 +159,19 @@ LABEL_14:
   }
   else if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) != 0 )
   {
-    KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, &v25);
+    KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, &v25);
     if ( *(_DWORD *)(BugCheckParameter1 + 1024) != 32 )
     {
       KiClearPriorityFloor(BugCheckParameter1, &v16, *(char *)(BugCheckParameter1 + 1024), 1);
       *(_DWORD *)(BugCheckParameter1 + 1024) = 32;
     }
     v23 = 0LL;
-    KiAcquireThreadStateLockForWrite(BugCheckParameter1, (__int64 *)&v19, &v18, &v21, (volatile signed __int64 **)&v23);
+    KiAcquireThreadStateLockForWrite(
+      (struct _KTHREAD *)BugCheckParameter1,
+      (__int64 *)&v19,
+      &v18,
+      &v21,
+      (volatile signed __int64 **)&v23);
     _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 0x16u);
     *(_QWORD *)(BugCheckParameter1 + 968) = 0LL;
     _interlockedbittestandreset((volatile signed __int32 *)BugCheckParameter1, 0x16u);

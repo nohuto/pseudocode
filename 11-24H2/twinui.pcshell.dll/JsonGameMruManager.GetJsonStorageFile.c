@@ -64,7 +64,7 @@ winrt *__fastcall JsonGameMruManager::GetJsonStorageFile(__int64 a1, winrt *a2)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xB9,
-      (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
+      (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
       v9);
     *(_QWORD *)v14 = 0LL;
     return v14;

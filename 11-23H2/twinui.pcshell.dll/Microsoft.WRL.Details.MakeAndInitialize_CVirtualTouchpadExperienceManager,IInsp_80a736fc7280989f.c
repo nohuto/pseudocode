@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CVirtualTouchpadEx
     if ( v6 >= 0 )
     {
       v6 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IVirtualTouchpadExperienceManager,IApplicationFrameEventHandler,IScaleChangeSink,Windows::Foundation::IClosable>>(
-             (__int64)v5,
+             v5,
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
              a1);
     }

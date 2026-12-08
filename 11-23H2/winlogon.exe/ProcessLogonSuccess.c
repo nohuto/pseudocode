@@ -14,7 +14,7 @@ __int64 __fastcall ProcessLogonSuccess(CFveAutoPtr *a1, void *a2, int a3)
   int v3; // eax
   unsigned int v4; // ebx
   int v5; // eax
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   int v8; // [rsp+40h] [rbp+18h] BYREF
 
   if ( a3 )
@@ -22,15 +22,11 @@ __int64 __fastcall ProcessLogonSuccess(CFveAutoPtr *a1, void *a2, int a3)
     v3 = CFveAutoPtr::ClearAllFailedCounts(a1);
     v4 = v3;
     if ( v3
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x32u,
-        (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-        v3);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x32u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v3);
     }
     return v4;
   }
@@ -41,17 +37,17 @@ __int64 __fastcall ProcessLogonSuccess(CFveAutoPtr *a1, void *a2, int a3)
     goto LABEL_12;
   }
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x33u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v5);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x33u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v5);
 LABEL_12:
     v6 = WPP_GLOBAL_Control;
   }
-  if ( v8 && v6 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v6 + 7) & 0x1000) != 0 && *((_BYTE *)v6 + 25) >= 3u )
+  if ( v8 && v6 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v6->Flags[0] & 0x1000) != 0 && v6->Level >= 3u )
   {
-    WPP_SF_(*((_QWORD *)v6 + 2), 0x34u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
+    WPP_SF_(v6->Logger, 0x34u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
   }
   return v4;
 }

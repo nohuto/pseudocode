@@ -293,7 +293,7 @@ LABEL_34:
       v17[1] = &P;
       v18 = (unsigned __int64)v16[2];
       v19 = (((((v18 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-      v20 = MiLockWorkingSetShared(a1 + 22592);
+      v20 = MiLockWorkingSetShared((_KPROCESS *)(a1 + 22592));
       MiLockPageTableInternal(a1 + 22592, v19, 0);
       MiSetSystemCacheReverseMap(v21, v18, 0LL);
       MiUnlockPageTableInternal(a1 + 22592, v19);

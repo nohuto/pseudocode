@@ -22,16 +22,16 @@
 void __fastcall CExeDropTarget::StartFriendlyNameResolution(CExeDropTarget *this, char *a2)
 {
   int v4; // r15d
-  void *v5; // rbx
-  int (__fastcall *v6)(void *, __int64, _QWORD, void **); // rdi
+  ULONGLONG Ptr; // rbx
+  int (__fastcall *v6)(ULONGLONG, __int64, _QWORD, void **); // rdi
   void **v7; // rax
   int v8; // r10d
   char *v9; // rcx
-  unsigned __int16 *v10; // rax
+  char *v10; // rax
   __int64 v11; // rdx
   RTL_SRWLOCK *v12; // [rsp+30h] [rbp-D0h] BYREF
   unsigned __int16 *v13; // [rsp+38h] [rbp-C8h] BYREF
-  void *v14[2]; // [rsp+40h] [rbp-C0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v14; // [rsp+40h] [rbp-C0h] BYREF
   CExeDropTarget *v15; // [rsp+50h] [rbp-B0h] BYREF
   int v16; // [rsp+58h] [rbp-A8h]
   char v17; // [rsp+5Ch] [rbp-A4h] BYREF
@@ -54,18 +54,18 @@ void __fastcall CExeDropTarget::StartFriendlyNameResolution(CExeDropTarget *this
   *((_DWORD *)this + 146) = 1;
   v4 = *((_DWORD *)this + 277);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v12);
-  v14[0] = 0LL;
+  v14.Ptr = 0LL;
   if ( (int)AssocElemCreateForClass(
               &CLSID_AssocApplicationElement,
               (const unsigned __int16 *)this + 22,
               &GUID_d8f6ad5b_b44f_4bcc_88fd_eb3473db7502,
-              v14) >= 0 )
+              (void **)&v14) >= 0 )
   {
     v13 = 0LL;
-    v5 = v14[0];
-    v6 = *(int (__fastcall **)(void *, __int64, _QWORD, void **))(*(_QWORD *)v14[0] + 24LL);
+    Ptr = v14.Ptr;
+    v6 = *(int (__fastcall **)(ULONGLONG, __int64, _QWORD, void **))(*(_QWORD *)v14.Ptr + 24LL);
     v7 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v13);
-    if ( v6(v5, 33619999LL, 0LL, v7) >= 0 )
+    if ( v6(Ptr, 33619999LL, 0LL, v7) >= 0 )
     {
       wil::AcquireSRWLockExclusive(&v12, (RTL_SRWLOCK *)this + 72);
       if ( *((_DWORD *)this + 277) == v4 )
@@ -83,12 +83,12 @@ void __fastcall CExeDropTarget::StartFriendlyNameResolution(CExeDropTarget *this
       }
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v12);
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v13);
-      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)v14);
+      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v14);
       return;
     }
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v13);
   }
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)v14);
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v14);
   StringCchCopyW(v18, 260LL, (char *)this + 44);
   if ( this )
   {
@@ -97,7 +97,7 @@ void __fastcall CExeDropTarget::StartFriendlyNameResolution(CExeDropTarget *this
   v15 = this;
   v16 = v4;
   v9 = &v17;
-  v10 = (unsigned __int16 *)v18;
+  v10 = v18;
   v11 = 4LL;
   do
   {
@@ -110,7 +110,7 @@ void __fastcall CExeDropTarget::StartFriendlyNameResolution(CExeDropTarget *this
     *((_OWORD *)v9 + 6) = *((_OWORD *)v10 + 6);
     v9 += 128;
     *((_OWORD *)v9 - 1) = *((_OWORD *)v10 + 7);
-    v10 += 64;
+    v10 += 128;
     --v11;
   }
   while ( v11 );

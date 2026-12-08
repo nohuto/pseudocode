@@ -47,7 +47,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Microsoft::WRL::De
   v10 = Microsoft::WRL::Details::EventTargetArray::RuntimeClassInitialize(v12, v8);
   if ( v10 >= 0 )
   {
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v12, v9);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((RTL_SRWLOCK *)&v12, v9);
     *a1 = v7;
     if ( v7 )
     {

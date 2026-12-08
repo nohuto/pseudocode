@@ -10,38 +10,38 @@
  *     PciWriteDeviceConfig
  */
 
-__int64 __fastcall PciCtrlHandleConfigSpaceAccess(_QWORD *a1)
+__int64 __fastcall PciCtrlHandleConfigSpaceAccess(_IRP *a1)
 {
-  __int64 v1; // r15
-  __int64 v2; // rdi
-  unsigned __int64 v4; // rax
-  __int64 v5; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
+  _IRP *MasterIrp; // rdi
+  unsigned __int64 Options; // rax
+  __int64 CancelRoutine_high; // rcx
   unsigned __int64 v6; // rcx
   __int64 DeviceByDeviceIdentifier; // rax
   __int64 v8; // rbp
   int v9; // ebx
   size_t v10; // rsi
   char v11; // bl
-  unsigned int v12; // r14d
+  unsigned int CancelRoutine; // r14d
   unsigned int v13; // ecx
   PIO_REMOVE_LOCK RemoveLock; // [rsp+60h] [rbp+8h] BYREF
 
-  v1 = a1[23];
-  v2 = a1[3];
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a1->AssociatedIrp.MasterIrp;
   RemoveLock = 0LL;
-  v4 = *(unsigned int *)(v1 + 16);
-  if ( !v2 || (unsigned int)v4 < 0x214 )
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( !MasterIrp || (unsigned int)Options < 0x214 )
   {
     goto LABEL_23;
   }
-  v5 = *(unsigned int *)(v2 + 524);
-  if ( *(_BYTE *)(v2 + 516) )
+  CancelRoutine_high = HIDWORD(MasterIrp[2].CancelRoutine);
+  if ( *((_BYTE *)&MasterIrp[2].Overlay.AllocationSize + 12) )
   {
-    v6 = v5 + 516;
+    v6 = CancelRoutine_high + 516;
   }
   else
   {
-    if ( v4 < v5 + 528 )
+    if ( Options < CancelRoutine_high + 528 )
     {
 LABEL_23:
       v9 = -1073741789;
@@ -49,43 +49,47 @@ LABEL_23:
     }
     v6 = 520LL;
   }
-  if ( *(unsigned int *)(v1 + 8) < v6 )
+  if ( CurrentStackLocation->Parameters.Read.Length < v6 )
   {
     goto LABEL_23;
   }
-  DeviceByDeviceIdentifier = PciCtrlFindDeviceByDeviceIdentifier((_DWORD *)v2, &RemoveLock);
+  DeviceByDeviceIdentifier = PciCtrlFindDeviceByDeviceIdentifier(MasterIrp, &RemoveLock);
   v8 = DeviceByDeviceIdentifier;
   if ( !DeviceByDeviceIdentifier )
   {
-    PciCtrlSetMessage((NTSTRSAFE_PWSTR)v2, L"Device not found.");
+    PciCtrlSetMessage((NTSTRSAFE_PWSTR)MasterIrp, L"Device not found.");
     v9 = -1073741810;
     goto LABEL_24;
   }
-  v10 = *(unsigned int *)(v2 + 524);
-  v11 = *(_BYTE *)(v2 + 516);
-  v12 = *(_DWORD *)(v2 + 520);
+  v10 = HIDWORD(MasterIrp[2].CancelRoutine);
+  v11 = *((_BYTE *)&MasterIrp[2].Overlay.AllocationSize + 12);
+  CancelRoutine = (unsigned int)MasterIrp[2].CancelRoutine;
   if ( !(_DWORD)v10 )
   {
-    PciCtrlSetMessage((NTSTRSAFE_PWSTR)v2, L"Invalid config space access, Length cannot be 0.");
+    PciCtrlSetMessage((NTSTRSAFE_PWSTR)MasterIrp, L"Invalid config space access, Length cannot be 0.");
 LABEL_12:
     v9 = -1073741808;
     goto LABEL_24;
   }
   v13 = (*(_DWORD *)(DeviceByDeviceIdentifier + 1712) & 0x10000) != 0LL ? 4096 : 256;
-  if ( v12 >= v13 )
+  if ( CancelRoutine >= v13 )
   {
-    PciCtrlSetMessage((NTSTRSAFE_PWSTR)v2, L"Invalid config space access, Offset exceeds max config space range.");
+    PciCtrlSetMessage(
+      (NTSTRSAFE_PWSTR)MasterIrp,
+      L"Invalid config space access, Offset exceeds max config space range.");
     goto LABEL_12;
   }
   if ( (unsigned int)v10 > v13 )
   {
-    PciCtrlSetMessage((NTSTRSAFE_PWSTR)v2, L"Invalid config space access, Length exceeds max config space range.");
+    PciCtrlSetMessage(
+      (NTSTRSAFE_PWSTR)MasterIrp,
+      L"Invalid config space access, Length exceeds max config space range.");
     goto LABEL_12;
   }
-  if ( v12 + (unsigned int)v10 > v13 )
+  if ( CancelRoutine + (unsigned int)v10 > v13 )
   {
     PciCtrlSetMessage(
-      (NTSTRSAFE_PWSTR)v2,
+      (NTSTRSAFE_PWSTR)MasterIrp,
       L"Invalid config space access, Offset + Length exceeds max config space range.");
     goto LABEL_12;
   }
@@ -93,24 +97,24 @@ LABEL_12:
   KeWaitForSingleObject(&PciCtrlAccessConfigSpaceLock, Executive, 0, 0, 0LL);
   if ( v11 )
   {
-    *(_WORD *)v2 = 0;
+    MasterIrp->Type = 0;
     v9 = 0;
-    PciReadDeviceConfig(v8, (unsigned __int8 *)(v2 + 516), v12, v10);
+    PciReadDeviceConfig(v8, (unsigned __int8 *)&MasterIrp[2].Overlay.AllocationSize + 12, CancelRoutine, v10);
   }
   else
   {
-    memmove(PciCtrlAccessConfigSpaceBuffer, (const void *)(v2 + 528), v10);
-    *(_WORD *)v2 = 0;
+    memmove(PciCtrlAccessConfigSpaceBuffer, &MasterIrp[2].UserBuffer, v10);
+    MasterIrp->Type = 0;
     v9 = 0;
-    PciWriteDeviceConfig(v8, PciCtrlAccessConfigSpaceBuffer, v12, v10);
+    PciWriteDeviceConfig(v8, PciCtrlAccessConfigSpaceBuffer, CancelRoutine, v10);
   }
   KeSetEvent(&PciCtrlAccessConfigSpaceLock, 0, 0);
   KeLeaveCriticalRegion();
 LABEL_24:
-  a1[7] = *(unsigned int *)(v1 + 8);
-  if ( *(_DWORD *)(v1 + 8) >= 0x204u && v2 )
+  a1->IoStatus.Information = CurrentStackLocation->Parameters.Read.Length;
+  if ( CurrentStackLocation->Parameters.Read.Length >= 0x204 && MasterIrp )
   {
-    *(_DWORD *)(v2 + 512) = v9;
+    *((_DWORD *)&MasterIrp[2].Overlay.AllocationSize + 2) = v9;
   }
   if ( RemoveLock )
   {

@@ -10,9 +10,9 @@
  *     SHCreateItemFromIDList
  */
 
-__int64 __fastcall CDBurn_GetStagingPathOrNormalPath(__int64 *a1, _QWORD *a2)
+__int64 __fastcall CDBurn_GetStagingPathOrNormalPath(struct IShellItem *a1, _QWORD *a2)
 {
-  __int64 v3; // rax
+  struct IShellItemVtbl *lpVtbl; // rax
   int TargetFromMergedFolder; // ebx
   unsigned int v6; // ebx
   HRESULT v8; // ebx
@@ -21,10 +21,10 @@ __int64 __fastcall CDBurn_GetStagingPathOrNormalPath(__int64 *a1, _QWORD *a2)
   __int64 v11; // [rsp+40h] [rbp-18h] BYREF
 
   *a2 = 0LL;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   ppv = 0LL;
   pidl = 0LL;
-  TargetFromMergedFolder = (*(__int64 (__fastcall **)(__int64 *, _QWORD, const GUID *, GUID *, __int64 *))(v3 + 24))(
+  TargetFromMergedFolder = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))lpVtbl->BindToHandler)(
                              a1,
                              0LL,
                              &BHID_SFObject,
@@ -37,13 +37,19 @@ __int64 __fastcall CDBurn_GetStagingPathOrNormalPath(__int64 *a1, _QWORD *a2)
   }
   if ( TargetFromMergedFolder < 0 )
   {
-    return (*(unsigned int (__fastcall **)(__int64 *, __int64, _QWORD *))(*a1 + 40))(a1, 2147844096LL, a2);
+    return ((unsigned int (__fastcall *)(struct IShellItem *, __int64, _QWORD *))a1->lpVtbl->GetDisplayName)(
+             a1,
+             2147844096LL,
+             a2);
   }
   v8 = SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv);
   CoTaskMemFree((LPVOID)pidl);
   if ( v8 < 0 )
   {
-    return (*(unsigned int (__fastcall **)(__int64 *, __int64, _QWORD *))(*a1 + 40))(a1, 2147844096LL, a2);
+    return ((unsigned int (__fastcall *)(struct IShellItem *, __int64, _QWORD *))a1->lpVtbl->GetDisplayName)(
+             a1,
+             2147844096LL,
+             a2);
   }
   else
   {

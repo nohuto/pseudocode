@@ -45,7 +45,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_UpdateDeltaList(
   {
     if ( a7 )
     {
-      PackageFullNameFromAppId = _AllocString<CTCoAllocPolicy>(v14, v13, a7, a2);
+      PackageFullNameFromAppId = _AllocString<CTCoAllocPolicy>(v14, v13, a7, (HSTRING_HEADER *)a2);
     }
     else
     {

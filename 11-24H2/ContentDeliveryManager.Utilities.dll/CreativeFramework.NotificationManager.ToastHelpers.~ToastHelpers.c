@@ -11,8 +11,8 @@
 void __fastcall CreativeFramework::NotificationManager::ToastHelpers::~ToastHelpers(
         CreativeFramework::NotificationManager::ToastHelpers *this)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 8);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 7);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 64));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 56));
   std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::~_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>((__int64 *)this + 4);
   std::wstring::_Tidy((const void **)this, 1, 0LL);
 }

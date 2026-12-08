@@ -35,7 +35,7 @@ __int64 __fastcall ItemContainingSubMenu(__int64 a1, __int64 a2)
         return v4;
       }
       SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v10, v6);
-      v8 = ItemContainingSubMenu(v10, a2);
+      v8 = ItemContainingSubMenu((__int64)v10, a2);
       SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v10, v9);
       if ( v8 != -1 )
       {

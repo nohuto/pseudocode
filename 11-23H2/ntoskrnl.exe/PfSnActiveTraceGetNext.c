@@ -13,7 +13,7 @@
 __int64 *__fastcall PfSnActiveTraceGetNext(_EX_RUNDOWN_REF *a1)
 {
   unsigned __int64 v2; // rbp
-  __int64 **v3; // rbx
+  _EX_RUNDOWN_REF *v3; // rbx
   __int64 *i; // rbx
   __int64 *v5; // rsi
   unsigned __int8 CurrentIrql; // al
@@ -23,12 +23,12 @@ __int64 *__fastcall PfSnActiveTraceGetNext(_EX_RUNDOWN_REF *a1)
   bool v11; // zf
 
   v2 = KeAcquireSpinLockRaiseToDpc(&qword_140C6A6D0);
-  v3 = (__int64 **)&a1[2];
+  v3 = a1 + 2;
   if ( !a1 )
   {
-    v3 = (__int64 **)&qword_140C6A6C8;
+    v3 = (_EX_RUNDOWN_REF *)&qword_140C6A6C8;
   }
-  for ( i = *v3; i != &PfSnGlobals; i = (__int64 *)i[1] )
+  for ( i = (__int64 *)v3->Count; i != &PfSnGlobals; i = (__int64 *)i[1] )
   {
     v5 = i - 1;
     if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)i + 44) )

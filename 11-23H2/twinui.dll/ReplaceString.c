@@ -18,7 +18,7 @@ __int64 __fastcall ReplaceString(const unsigned __int16 *a1, int a2, unsigned __
   int v7; // r15d
   __int64 v8; // rdx
   __int64 v9; // rcx
-  void *v10; // rcx
+  unsigned __int16 *v10; // rcx
   __int64 v12; // [rsp+20h] [rbp-30h]
   char *v13; // [rsp+30h] [rbp-20h] BYREF
   __int64 v14; // [rsp+38h] [rbp-18h]

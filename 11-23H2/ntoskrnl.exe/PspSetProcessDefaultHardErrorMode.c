@@ -10,13 +10,13 @@
  *     KeSetAutoAlignmentProcess
  */
 
-_QWORD *__fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, unsigned int a3)
+_QWORD *__fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, struct _KTHREAD *a2, unsigned int a3)
 {
-  volatile signed __int64 *v3; // rdi
-  int v8; // esi
+  _EX_RUNDOWN_REF *v3; // rdi
+  unsigned int v8; // esi
 
-  v3 = (volatile signed __int64 *)(a1 + 1080);
-  --*(_WORD *)(a2 + 484);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 1080);
+  --a2->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 1080), 0);
   if ( *(_DWORD *)(a1 + 1528) != a3 )
   {
@@ -28,10 +28,10 @@ _QWORD *__fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, uns
     }
     KeSetAutoAlignmentProcess(a1, v8);
   }
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
-  return KeLeaveCriticalRegionThread(a2);
+  return KeLeaveCriticalRegionThread((__int64)a2);
 }

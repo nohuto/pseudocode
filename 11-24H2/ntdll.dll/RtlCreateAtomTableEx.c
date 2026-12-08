@@ -10,7 +10,7 @@
 __int64 __fastcall RtlCreateAtomTableEx(unsigned int a1, __int64 a2, _QWORD *a3)
 {
   unsigned int v3; // ebx
-  int v5; // ebp
+  unsigned int v5; // ebp
   unsigned __int64 v6; // rax
   size_t v7; // rsi
   _DWORD *Atom; // rax
@@ -24,8 +24,8 @@ __int64 __fastcall RtlCreateAtomTableEx(unsigned int a1, __int64 a2, _QWORD *a3)
     {
       v5 = a1;
     }
-    v6 = 24LL * (unsigned int)(v5 - 1);
-    if ( !is_mul_ok(0x18uLL, (unsigned int)(v5 - 1)) )
+    v6 = 24LL * (v5 - 1);
+    if ( !is_mul_ok(0x18uLL, v5 - 1) )
     {
       return 3221225621LL;
     }

@@ -142,13 +142,7 @@ NTSTATUS NtAlpcOpenSenderProcess(
 LABEL_15:
       AlpcpUnlockMessage(v15);
       *(_QWORD *)&v27 = 0LL;
-      v11 = PsOpenProcess(
-              (unsigned __int64)&v25,
-              DesiredAccess,
-              (__int64)&v29,
-              (__int128 *)((char *)&v26 + 8),
-              0,
-              PreviousMode);
+      v11 = PsOpenProcess((unsigned __int64)&v25, DesiredAccess, &v29, (__int128 *)((char *)&v26 + 8), 0, PreviousMode);
       ObfDereferenceObjectWithTag(v18, 'cplA');
       ObfDereferenceObject(v14);
       if ( v11 >= 0 )

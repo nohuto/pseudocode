@@ -38,8 +38,8 @@
 
 void __fastcall NtfsFreeRecentlyDeallocated(int *a1, __int64 a2, LONGLONG *a3, unsigned __int8 a4)
 {
-  __int64 v5; // rsi
-  _QWORD *v6; // r12
+  int *v5; // rsi
+  int *v6; // r12
   __int64 v7; // rdx
   LONGLONG v8; // rcx
   const EVENT_DESCRIPTOR *v9; // rdx
@@ -131,7 +131,7 @@ void __fastcall NtfsFreeRecentlyDeallocated(int *a1, __int64 a2, LONGLONG *a3, u
   LONGLONG v95; // [rsp+138h] [rbp-100h]
   __int64 v96; // [rsp+140h] [rbp-F8h]
   LONGLONG *v97; // [rsp+148h] [rbp-F0h]
-  _QWORD *v98; // [rsp+150h] [rbp-E8h]
+  int *v98; // [rsp+150h] [rbp-E8h]
   LONGLONG Vbn; // [rsp+160h] [rbp-D8h] BYREF
   int *v100; // [rsp+168h] [rbp-D0h]
   LONGLONG *v101; // [rsp+170h] [rbp-C8h]
@@ -148,7 +148,7 @@ void __fastcall NtfsFreeRecentlyDeallocated(int *a1, __int64 a2, LONGLONG *a3, u
   __int128 v112; // [rsp+1E0h] [rbp-58h] BYREF
 
   v97 = a3;
-  v5 = (__int64)a1;
+  v5 = a1;
   Entry[2] = a1;
   v100 = a1;
   Entry[1] = (PVOID)a2;
@@ -166,23 +166,23 @@ void __fastcall NtfsFreeRecentlyDeallocated(int *a1, __int64 a2, LONGLONG *a3, u
   {
     McTemplateU0piq_EtwWriteTransfer((__int64)a1, a2, a2, *a3, a4);
   }
-  v6 = (_QWORD *)(a2 + 1608);
+  v6 = (int *)(a2 + 1608);
   v98 = v6;
   v110 = a2 + 1608;
   v106 = a2 + 1608;
-  if ( (_QWORD *)*v6 != v6 )
+  if ( *(int **)v6 != v6 )
   {
     v109 = a2 + 72;
     v7 = *(_QWORD *)(a2 + 72);
     if ( v7 )
     {
-      NtfsAcquireExclusiveScbEx((_QWORD *)v5, v7, 0);
+      NtfsAcquireExclusiveScbEx(v5, v7, 0);
       v62 = *(_BYTE *)(a2 + 5601);
       v67 = v62;
-      if ( (_QWORD *)*v6 == v6 )
+      if ( *(int **)v6 == v6 )
       {
-        NtfsReleaseFcbEx(v5, *(_QWORD *)(*(_QWORD *)(a2 + 72) + 176LL), 0);
-        if ( (!v5 || (*(_DWORD *)(v5 + 16) & 0x100000) == 0)
+        NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*(_QWORD *)(a2 + 72) + 176LL), 0);
+        if ( (!v5 || (v5[4] & 0x100000) == 0)
           && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x200000) != 0 )
         {
           v9 = (const EVENT_DESCRIPTOR *)&logsup_c7294;
@@ -195,7 +195,7 @@ void __fastcall NtfsFreeRecentlyDeallocated(int *a1, __int64 a2, LONGLONG *a3, u
       while ( 1 )
       {
 LABEL_13:
-        if ( (_QWORD *)*v6 == v6 )
+        if ( *(int **)v6 == v6 )
         {
           goto LABEL_210;
         }
@@ -217,7 +217,7 @@ LABEL_13:
         {
           if ( v10 == v106 )
           {
-            if ( (!v5 || (*(_DWORD *)(v5 + 16) & 0x100000) == 0)
+            if ( (!v5 || (v5[4] & 0x100000) == 0)
               && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x200000) != 0 )
             {
               v13 = (const EVENT_DESCRIPTOR *)&logsup_c7376;
@@ -227,21 +227,21 @@ LABEL_32:
 LABEL_210:
             if ( !v63 )
             {
-              NtfsGetDeallocatedClusters(v5, a2, 1);
+              NtfsGetDeallocatedClusters((__int64)v5, a2, 1);
             }
 LABEL_212:
-            v98 = (_QWORD *)(v5 + 16);
-            if ( (*(_DWORD *)(v5 + 16) & 0x200) != 0 && (*(_DWORD *)(a2 + 5604) & 6) == 2 )
+            v98 = v5 + 4;
+            if ( (v5[4] & 0x200) != 0 && (*(_DWORD *)(a2 + 5604) & 6) == 2 )
             {
               NtfsPostSpecial(
-                v5,
-                *(_QWORD *)(v5 + 96),
+                (__int64)v5,
+                *((_QWORD *)v5 + 12),
                 (__int64 (__fastcall *)(int))NtfsBackgroundBitmapScanWorker,
                 0LL,
                 32);
               *(_DWORD *)(a2 + 5604) |= 4u;
             }
-            NtfsReleaseFcbEx(v5, *(_QWORD *)(*(_QWORD *)v109 + 176LL), 0);
+            NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*(_QWORD *)v109 + 176LL), 0);
             if ( P )
             {
               a1 = &v78;
@@ -250,7 +250,7 @@ LABEL_212:
                 ExFreePoolWithTag(P, 0);
               }
             }
-            if ( (*(_DWORD *)(v5 + 16) & 0x100000) == 0
+            if ( (v5[4] & 0x100000) == 0
               && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x200000) != 0 )
             {
               v9 = (const EVENT_DESCRIPTOR *)&logsup_c8224;
@@ -272,7 +272,7 @@ LABEL_212:
           {
             goto LABEL_159;
           }
-          if ( (!v5 || (*(_DWORD *)(v5 + 16) & 0x100000) == 0)
+          if ( (!v5 || (v5[4] & 0x100000) == 0)
             && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x40) != 0 )
           {
             LODWORD(v60) = v11;
@@ -296,8 +296,8 @@ LABEL_155:
             v95 = v70;
             if ( v5 )
             {
-              v18 = (_DWORD *)(v5 + 16);
-              if ( (*(_DWORD *)(v5 + 16) & 0x100000) == 0 )
+              v18 = v5 + 4;
+              if ( (v5[4] & 0x100000) == 0 )
               {
                 goto LABEL_51;
               }
@@ -373,7 +373,7 @@ LABEL_51:
                 }
                 if ( !FsLibIsExtentListEmpty((__int64 *)&v81) )
                 {
-                  v22 = NtfsAddToMatchingDeallocatedClusters(v5, a2, (__int64 *)&v81, v10, 0, 16);
+                  v22 = NtfsAddToMatchingDeallocatedClusters((__int64)v5, a2, (__int64 *)&v81, v10, 0, 16);
                   v83 = v22;
                   if ( v22 < 0 )
                   {
@@ -402,7 +402,7 @@ LABEL_51:
                   _InterlockedIncrement64((volatile signed __int64 *)(a2 + 8872));
                   v10 = v74;
                 }
-                v22 = NtfsAddToMatchingDeallocatedClusters(v5, a2, (__int64 *)&v82, v10, 1, 32);
+                v22 = NtfsAddToMatchingDeallocatedClusters((__int64)v5, a2, (__int64 *)&v82, v10, 1, 32);
                 v83 = v22;
                 if ( v22 < 0 )
                 {
@@ -482,7 +482,16 @@ LABEL_102:
             }
             v61 = v26;
             v30 = (ULONG *)P;
-            v31 = NtfsDeviceIoControl(v5, *(_DEVICE_OBJECT **)(a2 + 224), 0x564052u, 0, &v112, 0x10u, P, v61, 0LL);
+            v31 = NtfsDeviceIoControl(
+                    (__int64)v5,
+                    *(_DEVICE_OBJECT **)(a2 + 224),
+                    0x564052u,
+                    0,
+                    &v112,
+                    0x10u,
+                    P,
+                    v61,
+                    0LL);
             v87 = v31;
             if ( v31 < 0 )
             {
@@ -543,7 +552,7 @@ LABEL_148:
                 }
                 if ( !v38 )
                 {
-                  NtfsSendUnusedClustersHint((_QWORD *)v5, Lbn, v70, Entry, &v64);
+                  NtfsSendUnusedClustersHint(v5, Lbn, v70, Entry, &v64);
                   goto LABEL_151;
                 }
                 if ( !NtfsAddCachedRun((_LIST_ENTRY *)v5, a2, Lbn, v70, 2, 1) )
@@ -564,7 +573,7 @@ LABEL_154:
 LABEL_156:
               if ( !v38 )
               {
-                NtfsSendUnusedClustersHint((_QWORD *)v5, 0LL, 0, Entry, &v64);
+                NtfsSendUnusedClustersHint(v5, 0LL, 0, Entry, &v64);
               }
 LABEL_158:
               v14 = v86;
@@ -573,7 +582,7 @@ LABEL_159:
               v96 = *(_QWORD *)(v10 + 8);
               if ( Entry[0] )
               {
-                if ( (!v5 || (*(_DWORD *)(v5 + 16) & 0x100000) == 0)
+                if ( (!v5 || (v5[4] & 0x100000) == 0)
                   && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x40) != 0 )
                 {
                   McTemplateU0pp_EtwWriteTransfer(v15, &logsup_c7999, a2, Entry[0]);
@@ -755,7 +764,7 @@ LABEL_159:
           }
           if ( !v38 )
           {
-            NtfsSendUnusedClustersHint((_QWORD *)v5, Lbn + v36, v39, Entry, &v64);
+            NtfsSendUnusedClustersHint(v5, Lbn + v36, v39, Entry, &v64);
             v37 = v64;
             goto LABEL_127;
           }
@@ -798,8 +807,8 @@ LABEL_127:
         {
           break;
         }
-        v8 = v5 + 16;
-        if ( (*(_DWORD *)(v5 + 16) & 0x100000) == 0 )
+        v8 = (LONGLONG)(v5 + 4);
+        if ( (v5[4] & 0x100000) == 0 )
         {
           goto LABEL_25;
         }
@@ -828,7 +837,7 @@ LABEL_25:
       goto LABEL_27;
     }
   }
-  if ( (!v5 || (*(_DWORD *)(v5 + 16) & 0x100000) == 0)
+  if ( (!v5 || (v5[4] & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x200000) != 0 )
   {
     v9 = (const EVENT_DESCRIPTOR *)&logsup_c7274;

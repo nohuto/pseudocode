@@ -18,10 +18,11 @@ __int64 __fastcall _AddScopeForLocation(__int64 a1, __int64 a2, struct IShellIte
   __int64 v15; // [rsp+30h] [rbp-10h] BYREF
   struct IShellItem *v16; // [rsp+50h] [rbp+10h] BYREF
 
-  if ( (*(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)a1 + 160LL))(
+  if ( (*(int (__fastcall **)(__int64, GUID *, __int64 *, __int64))(*(_QWORD *)a1 + 160LL))(
          a1,
          &GUID_655d1685_2bfd_4f7f_ad22_5ab61c8d8798,
-         &v15) < 0 )
+         &v15,
+         a4) < 0 )
   {
     if ( (*(int (__fastcall **)(__int64, GUID *, struct IShellItem **))(*(_QWORD *)a1 + 112LL))(
            a1,

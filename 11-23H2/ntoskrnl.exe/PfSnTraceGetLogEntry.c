@@ -20,7 +20,7 @@
 __int64 __fastcall PfSnTraceGetLogEntry(__int64 a1, unsigned int a2, _QWORD *a3)
 {
   __int64 v6; // rbp
-  int v7; // eax
+  signed __int32 v7; // eax
   unsigned int v8; // esi
   _QWORD *v10; // r15
   unsigned __int64 v11; // r14
@@ -93,7 +93,7 @@ __int64 __fastcall PfSnTraceGetLogEntry(__int64 a1, unsigned int a2, _QWORD *a3)
             SchedulerAssist[5] &= v21;
             if ( v17 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -114,7 +114,7 @@ __int64 __fastcall PfSnTraceGetLogEntry(__int64 a1, unsigned int a2, _QWORD *a3)
             v15[5] &= v16;
             if ( v17 )
             {
-              KiRemoveSystemWorkPriorityKick(v14);
+              KiRemoveSystemWorkPriorityKick((__int64)v14);
             }
           }
         }

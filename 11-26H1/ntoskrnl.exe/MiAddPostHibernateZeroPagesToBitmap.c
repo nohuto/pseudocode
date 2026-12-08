@@ -28,7 +28,7 @@ __int64 __fastcall MiAddPostHibernateZeroPagesToBitmap(__int64 a1, unsigned __in
   unsigned __int64 v9; // r14
   _QWORD *v10; // rsi
   unsigned __int64 v11; // r9
-  __int64 v12; // rcx
+  _RTL_BITMAP_EX *v12; // rcx
   __int64 v13; // rdi
   unsigned __int64 v14; // rsi
   __int64 v15; // rcx
@@ -71,7 +71,7 @@ __int64 __fastcall MiAddPostHibernateZeroPagesToBitmap(__int64 a1, unsigned __in
             v8 = (v5 >> 18) & 0x3FFFFF;
           }
           MiUnlockHugePfnAtDpcUnordered((__int64)v10);
-          v12 = *((_QWORD *)&v22[0] + 1);
+          v12 = (_RTL_BITMAP_EX *)*((_QWORD *)&v22[0] + 1);
           goto LABEL_42;
         }
       }
@@ -137,7 +137,7 @@ LABEL_22:
                   }
                 }
                 _InterlockedAnd64((volatile signed __int64 *)(v13 - 0x21FFFFFFFFE8LL), 0x7FFFFFFFFFFFFFFFuLL);
-                v12 = *(_QWORD *)&v22[0];
+                v12 = *(_RTL_BITMAP_EX **)&v22[0];
                 v11 = v9;
 LABEL_42:
                 if ( !(v5 % v9) && v6 - v5 >= v9 && v8 != -1LL )

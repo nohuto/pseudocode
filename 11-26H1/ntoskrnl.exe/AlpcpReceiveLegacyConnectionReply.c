@@ -75,7 +75,7 @@ LABEL_9:
             v17 = *(_WORD *)(BugCheckParameter2[0] + 240);
             *v15 = *(_WORD *)a3;
           }
-          AlpcpGetDataFromMessage(BugCheckParameter2[0], a2, PreviousMode);
+          AlpcpGetDataFromMessage((_KTHREAD *)BugCheckParameter2[0], a2, PreviousMode);
           if ( v17 )
           {
             *v15 = v17;

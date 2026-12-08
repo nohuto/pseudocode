@@ -26,7 +26,7 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_8a2
   unsigned int v13; // ebx
   int MatchingRestrictedErrorInfo; // eax
   __int64 v16[7]; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v17; // [rsp+78h] [rbp+20h] BYREF
+  struct IUnknown v17; // [rsp+78h] [rbp+20h] BYREF
 
   v5 = 0;
   v16[0] = 0LL;
@@ -72,12 +72,12 @@ LABEL_12:
   }
   v13 = v5;
   v16[1] = *v8;
-  v17 = 0LL;
+  v17.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v17);
   MatchingRestrictedErrorInfo = RoGetMatchingRestrictedErrorInfo(v5, (__int64)&v17);
   if ( MatchingRestrictedErrorInfo >= 0 )
   {
-    MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*v9, v17);
+    MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*v9, (__int64)v17.lpVtbl);
   }
   v5 = 0;
   if ( MatchingRestrictedErrorInfo < 0 )

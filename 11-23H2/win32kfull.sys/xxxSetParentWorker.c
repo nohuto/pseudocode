@@ -94,7 +94,7 @@ struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a
   __int64 v39; // rdx
   __int64 v40; // rcx
   __int64 v41; // r8
-  __int64 v42; // rbx
+  struct tagWND *v42; // rbx
   __int64 v43; // rdx
   __int64 v44; // rcx
   __int64 v45; // r8
@@ -110,38 +110,39 @@ struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a
   char v56; // dl
   int v57; // [rsp+58h] [rbp-69h]
   int v58; // [rsp+5Ch] [rbp-65h] BYREF
-  _DWORD v59[2]; // [rsp+60h] [rbp-61h] BYREF
-  struct tagFREELIST *v60; // [rsp+68h] [rbp-59h]
-  int v61; // [rsp+70h] [rbp-51h]
-  __int128 v62; // [rsp+78h] [rbp-49h] BYREF
-  __int64 v63; // [rsp+88h] [rbp-39h]
-  __int64 v64; // [rsp+90h] [rbp-31h]
-  __int128 v65; // [rsp+98h] [rbp-29h] BYREF
-  __int128 v66; // [rsp+A8h] [rbp-19h] BYREF
-  __int64 v67; // [rsp+B8h] [rbp-9h]
-  __int128 v68; // [rsp+C0h] [rbp-1h] BYREF
-  __int64 v69; // [rsp+D0h] [rbp+Fh]
-  _QWORD v70[8]; // [rsp+D8h] [rbp+17h] BYREF
-  char v71; // [rsp+128h] [rbp+67h] BYREF
-  struct tagWND *v72; // [rsp+130h] [rbp+6Fh]
-  int v73; // [rsp+140h] [rbp+7Fh]
+  int v59; // [rsp+60h] [rbp-61h] BYREF
+  int v60; // [rsp+64h] [rbp-5Dh]
+  struct tagFREELIST *v61; // [rsp+68h] [rbp-59h]
+  int v62; // [rsp+70h] [rbp-51h]
+  __int128 v63; // [rsp+78h] [rbp-49h] BYREF
+  __int64 v64; // [rsp+88h] [rbp-39h]
+  __int64 v65; // [rsp+90h] [rbp-31h]
+  __int128 v66; // [rsp+98h] [rbp-29h] BYREF
+  __int128 v67; // [rsp+A8h] [rbp-19h] BYREF
+  __int64 v68; // [rsp+B8h] [rbp-9h]
+  __int128 v69; // [rsp+C0h] [rbp-1h] BYREF
+  __int64 v70; // [rsp+D0h] [rbp+Fh]
+  _QWORD v71[8]; // [rsp+D8h] [rbp+17h] BYREF
+  char v72; // [rsp+128h] [rbp+67h] BYREF
+  struct tagWND *v73; // [rsp+130h] [rbp+6Fh]
+  int v74; // [rsp+140h] [rbp+7Fh]
 
-  v73 = a4;
-  v72 = a2;
-  v60 = 0LL;
-  v69 = 0LL;
-  v67 = 0LL;
-  v63 = 0LL;
+  v74 = a4;
+  v73 = a2;
+  v61 = 0LL;
+  v70 = 0LL;
+  v68 = 0LL;
+  v64 = 0LL;
   v58 = 0;
   v5 = 0LL;
   v57 = 5;
-  v68 = 0LL;
+  v69 = 0LL;
   if ( a2 != (struct tagWND *)-3LL )
   {
     v5 = a2;
   }
-  v66 = 0LL;
-  v62 = 0LL;
+  v67 = 0LL;
+  v63 = 0LL;
   DesktopWindow = (struct tagWND *)GetDesktopWindow((__int64)a1);
   v9 = 0LL;
   v10 = *((_QWORD *)a1 + 3);
@@ -183,12 +184,12 @@ LABEL_110:
     v54 = 5023;
     goto LABEL_110;
   }
-  ThreadLock((__int64)v5, (__int64)&v66);
+  ThreadLock((__int64)v5, (__int64)&v67);
   if ( !(unsigned int)ValidateNewParent(a1, v5, 0LL)
     || (v15 = xxxShowWindowEx(a1, 0, 0),
         v13 = *((_QWORD *)a1 + 5),
         v16 = v15,
-        v61 = v15,
+        v62 = v15,
         (*(_BYTE *)(v13 + 31) & 0x10) != 0) )
   {
 LABEL_101:
@@ -210,11 +211,11 @@ LABEL_101:
     goto LABEL_101;
   }
   ++gdwDeferWinEvent;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v71);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v72);
   StyleWindow = GetStyleWindow((__int64)a1, 2848);
   v19 = *((_QWORD *)a1 + 13);
-  v64 = StyleWindow;
-  ThreadLock(v19, (__int64)&v68);
+  v65 = StyleWindow;
+  ThreadLock(v19, (__int64)&v69);
   v20 = (_DWORD *)*((_QWORD *)a1 + 5);
   if ( (*(_BYTE *)(*(_QWORD *)(v19 + 40) + 26LL) & 0x40) != 0 )
   {
@@ -224,9 +225,9 @@ LABEL_101:
   {
     v21 = v20[22];
   }
-  v59[0] = v21;
-  v59[1] = v20[23];
-  ScreenToClient(v19, v59);
+  v59 = v21;
+  v60 = v20[23];
+  ScreenToClient(v19, &v59);
   if ( *(_DWORD *)(v22 + 236) != 1 )
   {
     if ( v5 != DesktopWindow && v5 != v9 )
@@ -243,8 +244,8 @@ LABEL_101:
     }
     if ( (unsigned int)IsWindowShellCloaked((struct tagWND *const)v19, 0) )
     {
-      LODWORD(v62) = 1;
-      zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v62, 2u);
+      LODWORD(v63) = 1;
+      zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v63, 2u);
     }
     CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v50);
     v52 = CurrentProcessWin32Process;
@@ -254,8 +255,8 @@ LABEL_101:
     }
     if ( (*(_DWORD *)(v52 + 824) & 0x30) == 0x10 && (GetWindowCloakState(a1) & 1) != 0 )
     {
-      LODWORD(v62) = 0;
-      zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v62, 1u);
+      LODWORD(v63) = 0;
+      zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v63, 1u);
     }
     v53 = *((_DWORD *)a1 + 80);
     if ( (v53 & 0x400) != 0 )
@@ -271,8 +272,8 @@ LABEL_24:
   {
     if ( (unsigned int)IsWindowShellCloaked(a1, 1) )
     {
-      LODWORD(v62) = 0;
-      zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v62, 2u);
+      LODWORD(v63) = 0;
+      zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v63, 2u);
     }
     ResetWindowTransform((__int64)a1);
     RecalcProperty = CRecalcProp::GetRecalcProperty(a1);
@@ -330,8 +331,8 @@ LABEL_80:
   }
 LABEL_25:
   UnlinkWindow((__int64)a1, (__int64 *)v19);
-  v65 = *(_OWORD *)LockPointer(v70, (__int64)a1 + 104, (__int64)v5);
-  HMAssignmentLock((__int64)&v65, 0LL);
+  v66 = *(_OWORD *)LockPointer(v71, (__int64)a1 + 104, (__int64)v5);
+  HMAssignmentLock((__int64)&v66, 0LL);
   if ( !v5 || (v23 = 1, (*((_DWORD *)v5 + 80) & 0x1000) == 0) )
   {
     v23 = 0;
@@ -354,17 +355,17 @@ LABEL_25:
     a3 = CalcForegroundInsertAfter(a1);
   }
   LinkWindow(a1, a3, (__int64 *)v5);
-  if ( v72 == (struct tagWND *)-3LL && !(unsigned int)IsWindowShellCloaked(a1, 1) )
+  if ( v73 == (struct tagWND *)-3LL && !(unsigned int)IsWindowShellCloaked(a1, 1) )
   {
-    LODWORD(v62) = 1;
-    zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v62, 2u);
+    LODWORD(v63) = 1;
+    zzzSetWindowCompositionCloak(a1, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v63, 2u);
   }
   v25 = GetStyleWindow((__int64)a1, 2848);
-  if ( v64 )
+  if ( v65 )
   {
     if ( v25 )
     {
-      if ( v64 != v25 )
+      if ( v65 != v25 )
       {
         ChangeRedirectionParentInDCEs(a1, 1);
       }
@@ -401,8 +402,8 @@ LABEL_25:
       v30 = *((_QWORD *)v5 + 2);
       if ( v29 != v30 )
       {
-        v49 = v73 != 0;
-        v73 = -v73;
+        v49 = v74 != 0;
+        v74 = -v74;
         zzzAttachThreadInput(v29, v30, v49 ? -32767 : 1);
       }
     }
@@ -436,7 +437,7 @@ LABEL_25:
     LOBYTE(v36) = *(_WORD *)(*((_QWORD *)v5 + 5) + 286LL) != (unsigned __int16)v35;
   }
   SetDeferredDpiStateForWindowAndChildren(v34, v36, v35);
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v71);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v72);
   zzzEndDeferWinEventNotify();
   if ( GetStyleWindow(*v26, 2818) )
   {
@@ -450,9 +451,9 @@ LABEL_25:
   }
   if ( *(_QWORD *)(*(_QWORD *)(v19 + 40) + 256LL) == *(_QWORD *)(*((_QWORD *)v5 + 5) + 256LL) )
   {
-    v37 = v60;
+    v37 = v61;
 LABEL_61:
-    xxxSetWindowPos(a1, 0, 0, v57);
+    xxxSetWindowPos(a1, 0LL, v59, v60, 0, 0, v57);
     goto LABEL_62;
   }
   v37 = BuildWindowListWithDpiBoundaryInfo(a1, (struct tagWND *)v19, 0LL, &v58);
@@ -479,11 +480,11 @@ LABEL_62:
     xxxUpdateWindowPositionsForDpiBoundaryChange(v37, v39, v41);
     FreeListFree(v37);
   }
-  if ( v61 )
+  if ( v62 )
   {
     xxxShowWindowEx(a1, 1u, 0);
   }
-  v42 = ThreadUnlock1(v40, v39, v41);
+  v42 = (struct tagWND *)ThreadUnlock1(v40, v39, v41);
   ThreadUnlock1(v44, v43, v45);
-  return (struct tagWND *)v42;
+  return v42;
 }

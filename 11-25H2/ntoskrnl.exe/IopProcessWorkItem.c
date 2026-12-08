@@ -28,15 +28,16 @@
  *     PspRevertContainerImpersonation
  */
 
+// local variable allocation has failed, the output may be wrong!
 struct _KTHREAD *__fastcall IopProcessWorkItem(__int64 a1, __int64 a2, ULONG a3)
 {
   __int64 (__fastcall *v3)(); // r12
-  KSPIN_LOCK *v5; // r15
+  _IO_REMOVE_LOCK *v5; // r15
   int v6; // ebp
   __int64 v7; // rcx
   ULONG_PTR v8; // rsi
   _QWORD *v9; // rdx
-  KSPIN_LOCK *v10; // rcx
+  _IO_REMOVE_LOCK *v10; // rcx
   signed __int64 v11; // rax
   bool v12; // cc
   signed __int64 BugCheckParameter4; // rax
@@ -60,7 +61,7 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(__int64 a1, __int64 a2, ULONG a3)
   __int64 retaddr; // [rsp+88h] [rbp+0h]
 
   v3 = *(__int64 (__fastcall **)())(a1 + 32);
-  v5 = *(KSPIN_LOCK **)(a1 + 40);
+  v5 = *(_IO_REMOVE_LOCK **)(a1 + 40);
   v6 = 0;
   v28 = 0;
   v30 = 0LL;
@@ -98,13 +99,13 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(__int64 a1, __int64 a2, ULONG a3)
       while ( v25 != v24 );
       if ( (v24 & 0x1000000) != 0 )
       {
-        KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, 0LL);
+        KeSetThreadChargeOnlySchedulingGroup(CurrentThread, 0LL);
       }
     }
     v19 = ExAcquireSpinLockExclusive(&PspThreadWorkOnBehalfLock);
     CurrentThread[1].WaitBlock[1].Object = (PVOID)v8;
     KeAdjustWobPriority((__int64)CurrentThread, *(char *)(v8 + 195));
-    KeApplyWobBamQos((__int64)KeGetCurrentPrcb(), (__int64)CurrentThread, v8);
+    KeApplyWobBamQos(KeGetCurrentPrcb(), CurrentThread, v8);
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       PspThreadWorkOnBehalfLock = 0;
@@ -124,7 +125,7 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(__int64 a1, __int64 a2, ULONG a3)
       v21 = *(_QWORD *)(v20 + 1248);
       if ( v21 )
       {
-        if ( KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, v21) )
+        if ( KeSetThreadChargeOnlySchedulingGroup(CurrentThread, v21) )
         {
           _InterlockedOr((volatile signed __int32 *)&CurrentThread[1].SwapListEntry + 2, 0x1000000u);
         }
@@ -168,36 +169,14 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(__int64 a1, __int64 a2, ULONG a3)
     EtwTraceThreadWorkItem(v3, 1344);
   }
   v9 = *(_QWORD **)(a1 + 48);
-  if ( *(_DWORD *)(a1 + 64) )
+  if ( !*(_DWORD *)(a1 + 64) )
   {
-    v10 = v5;
-    if ( (char *)v3 == (char *)ExFreePoolWithTag )
-    {
-LABEL_10:
-      ExFreePoolWithTag(v10, (ULONG)v9);
-      goto LABEL_11;
-    }
-    if ( (char *)v3 == (char *)KeReleaseSpinLock )
-    {
-      KeReleaseSpinLock(v5, (KIRQL)v9);
-    }
-    else if ( (char *)v3 == (char *)PnpDeviceCompletionRequestDestroyWorkItem )
-    {
-      PnpDeviceCompletionRequestDestroyWorkItem((__int64)v5, v9, (_IO_WORKITEM *)a1);
-    }
-    else
-    {
-      guard_dispatch_icall_no_overrides((__int64)v5, v9, a1);
-    }
-  }
-  else
-  {
-    if ( *(_WORD *)v5 == 3 )
+    if ( *(_WORD *)&v5->Common.Removed == 3 )
     {
       v10 = v5;
       if ( (char *)v3 == (char *)IoReleaseRemoveLockEx )
       {
-        IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)v5, v9, a3);
+        IoReleaseRemoveLockEx(v5, v9, a3);
         goto LABEL_11;
       }
       if ( (char *)v3 == (char *)ExFreePoolWithTag )
@@ -209,8 +188,28 @@ LABEL_10:
     {
       v10 = 0LL;
     }
-    guard_dispatch_icall_no_overrides((__int64)v10, v9);
+LABEL_58:
+    guard_dispatch_icall_no_overrides((__int64)v10, v9, *(_QWORD *)&a3);
+    goto LABEL_11;
   }
+  *(_QWORD *)&a3 = a1;
+  v10 = v5;
+  if ( (char *)v3 == (char *)ExFreePoolWithTag )
+  {
+LABEL_10:
+    ExFreePoolWithTag(v10, (ULONG)v9);
+    goto LABEL_11;
+  }
+  if ( (char *)v3 == (char *)KeReleaseSpinLock )
+  {
+    KeReleaseSpinLock((PKSPIN_LOCK)&v5->Common.Removed, (KIRQL)v9);
+    goto LABEL_11;
+  }
+  if ( (char *)v3 != (char *)PnpDeviceCompletionRequestDestroyWorkItem )
+  {
+    goto LABEL_58;
+  }
+  PnpDeviceCompletionRequestDestroyWorkItem((__int64)v5, v9, (_IO_WORKITEM *)a1);
 LABEL_11:
   if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x8000000) != 0 )
   {
@@ -218,21 +217,23 @@ LABEL_11:
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((__int64)(v5 - 6), 0, 1u, 0x746C6644u);
+    ObpPushStackInfo((__int64)&v5[-2].Common.RemoveEvent.Header.WaitListHead, 0, 1u, 0x746C6644u);
   }
-  v11 = _InterlockedExchangeAdd64((volatile signed __int64 *)v5 - 6, 0xFFFFFFFFFFFFFFFFuLL);
+  v11 = _InterlockedExchangeAdd64(
+          (volatile signed __int64 *)&v5[-2].Common.RemoveEvent.Header.WaitListHead,
+          0xFFFFFFFFFFFFFFFFuLL);
   v12 = v11 <= 1;
   BugCheckParameter4 = v11 - 1;
   if ( v12 )
   {
-    if ( *(v5 - 5) )
+    if ( v5[-2].Common.RemoveEvent.Header.WaitListHead.Blink )
     {
       KeBugCheckEx(
         0x18u,
-        ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ *((unsigned __int8 *)v5 - 24) ^ (unsigned __int64)(unsigned __int8)((unsigned __int16)((_WORD)v5 - 48) >> 8)],
+        ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ v5[-1].Common.RemoveEvent.Header.Type ^ (unsigned __int64)(unsigned __int8)((unsigned __int16)((_WORD)v5 - 48) >> 8)],
         (ULONG_PTR)v5,
         1uLL,
-        *(v5 - 5));
+        (ULONG_PTR)v5[-2].Common.RemoveEvent.Header.WaitListHead.Blink);
     }
     if ( BugCheckParameter4 < 0 )
     {
@@ -240,13 +241,14 @@ LABEL_11:
     }
     if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
     {
-      ObpDeferObjectDeletion((signed __int64)(v5 - 6));
+      ObpDeferObjectDeletion((signed __int64)&v5[-2].Common.RemoveEvent.Header.WaitListHead);
     }
     else
     {
-      if ( (*((_BYTE *)v5 - 22) & 0x40) != 0 )
+      if ( (v5[-1].Common.RemoveEvent.Header.Size & 0x40) != 0 )
       {
-        v26 = *(KSPIN_LOCK *)((char *)v5 - ObpInfoMaskToOffset[*((_BYTE *)v5 - 22) & 0x7F] - 48);
+        v26 = *(__int64 *)((char *)&v5[-2].Common.RemoveEvent.Header.WaitListHead.Flink
+                         - ObpInfoMaskToOffset[v5[-1].Common.RemoveEvent.Header.Size & 0x7F]);
         if ( *(_BYTE *)(v26 + 24) )
         {
           ObpHandleRevocationBlockRemoveObject(v26);
@@ -254,9 +256,9 @@ LABEL_11:
       }
       if ( ObpTraceFlags )
       {
-        ObpDeregisterObject((__int64)(v5 - 6));
+        ObpDeregisterObject((__int64)&v5[-2].Common.RemoveEvent.Header.WaitListHead);
       }
-      ObpRemoveObjectRoutine((__int64)(v5 - 6), 0);
+      ObpRemoveObjectRoutine((__int64)&v5[-2].Common.RemoveEvent.Header.WaitListHead, 0);
     }
   }
   if ( v6 )

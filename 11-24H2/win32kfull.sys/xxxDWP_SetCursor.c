@@ -32,7 +32,7 @@ __int64 __fastcall xxxDWP_SetCursor(struct tagWND *a1, __int64 a2, int a3, int a
   __int64 DesktopWindow; // rax
   __int64 v18; // rdx
   __int64 v19; // rcx
-  struct tagWND *v20; // r14
+  const struct tagTHREADINFO **v20; // r14
   __int64 v21; // rdx
   __int64 v22; // rax
   __int64 v23; // rdx
@@ -44,7 +44,7 @@ __int64 __fastcall xxxDWP_SetCursor(struct tagWND *a1, __int64 a2, int a3, int a
   __int64 v29; // rbx
   __int64 v30; // rdx
   __int64 v31; // rcx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
 
   if ( a4 )
   {
@@ -83,10 +83,10 @@ LABEL_15:
         }
         else
         {
-          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v12);
+          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v12);
           SysMenu = (_QWORD *)xxxGetSysMenu(v12, 1LL);
           SysMenuItemState = GetMenuState(SysMenu, 61440LL);
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v15);
         }
         if ( SysMenuItemState == -1 || (SysMenuItemState & 3) == 0 )
         {
@@ -117,17 +117,26 @@ LABEL_10:
   v20 = 0LL;
   if ( v18 != DesktopWindow )
   {
-    v20 = (struct tagWND *)v18;
+    v20 = (const struct tagTHREADINFO **)v18;
   }
   if ( v20 )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v20);
-    if ( xxxSendTransformableMessageTimeout(v20, 0x20u, 0, 0, 0LL, 1, 1) )
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v20);
+    if ( xxxSendTransformableMessageTimeout(
+           v20,
+           32LL,
+           a2,
+           (ULONG_PTR *)((unsigned __int16)a3 | ((unsigned __int16)a4 << 16)),
+           0,
+           0,
+           0LL,
+           1u,
+           1) )
     {
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v21);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v21);
       return 1LL;
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v21);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v21);
   }
   if ( !a4 )
   {

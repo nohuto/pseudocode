@@ -15,7 +15,7 @@ char __fastcall HalpSetVirtualRtc(ULONGLONG *a1)
 {
   ULONGLONG SystemTimePrecise; // rbx
   LARGE_INTEGER PerformanceCounter; // rax
-  __int128 v5; // [rsp+20h] [rbp-18h] BYREF
+  TIME_FIELDS v5; // [rsp+20h] [rbp-18h] BYREF
   ULONGLONG v6; // [rsp+48h] [rbp+10h] BYREF
 
   v5 = 0LL;
@@ -38,7 +38,7 @@ char __fastcall HalpSetVirtualRtc(ULONGLONG *a1)
     v6 = SystemTimePrecise;
   }
   RtlpTimeToTimeFields((__int64 *)&v6, &v5);
-  if ( (__int16)v5 <= 1601 )
+  if ( v5.Year <= 1601 )
   {
     return 0;
   }

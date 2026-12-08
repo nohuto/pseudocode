@@ -86,13 +86,13 @@ unsigned __int64 __fastcall MiReleaseSmallPteMappings(__int64 a1, int a2, unsign
   unsigned __int64 v71; // [rsp+38h] [rbp-140h]
   int v72; // [rsp+40h] [rbp-138h]
   int v73; // [rsp+44h] [rbp-134h]
-  _QWORD *v74; // [rsp+48h] [rbp-130h]
+  __int64 v74; // [rsp+48h] [rbp-130h]
   unsigned __int64 v75; // [rsp+50h] [rbp-128h]
   unsigned __int64 v76; // [rsp+58h] [rbp-120h]
   ULONG_PTR v77; // [rsp+60h] [rbp-118h]
   _QWORD v78[24]; // [rsp+70h] [rbp-108h] BYREF
 
-  v74 = (_QWORD *)a1;
+  v74 = a1;
   v6 = a1;
   memset(v78, 0, 0xB8uLL);
   v71 = 0LL;
@@ -384,7 +384,7 @@ LABEL_34:
         if ( !--v27 )
         {
           LODWORD(v21) = v75;
-          v6 = (__int64)v74;
+          v6 = v74;
           v16 = v72;
 LABEL_36:
           if ( v16 )
@@ -443,7 +443,7 @@ LABEL_40:
               v35 = (~(v32 - 1) & (v32 + v26 + BugCheckParameter4 - 1)) - v34;
               if ( v35 )
               {
-                v36 = v74;
+                v36 = (_QWORD *)v74;
                 while ( 1 )
                 {
                   v37 = v34 + v33;
@@ -492,7 +492,7 @@ LABEL_58:
                 }
               }
               v16 = v72;
-              v6 = (__int64)v74;
+              v6 = v74;
               v13 = v76;
             }
           }

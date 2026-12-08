@@ -44,7 +44,7 @@ __int64 (__fastcall *__fastcall DeviceSurpriseRemoval(_QWORD *Object))(_QWORD *)
       (GUID *)&WPP_04fd23808a1e3b5e5b845c20a8f4823b_Traceguids);
   }
   KeWaitForSingleObject((PVOID)(v1 + 752), Executive, 0, 0, 0LL);
-  DeInitSideband((__int64)Object);
+  DeInitSideband((struct _KSDEVICE *)Object);
   KeReleaseMutex((PRKMUTEX)(v1 + 752), 0);
   v4 = *(void **)(v1 + 992);
   if ( v4 )

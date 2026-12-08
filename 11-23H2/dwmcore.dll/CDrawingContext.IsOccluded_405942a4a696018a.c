@@ -7,14 +7,14 @@
  *     __security_check_cookie
  */
 
-char __fastcall CDrawingContext::IsOccluded(__int64 a1, __int64 a2, int a3)
+char __fastcall CDrawingContext::IsOccluded(__int64 a1, struct tagRECT *a2, int a3)
 {
   __int64 i; // rax
   float v5[4]; // [rsp+20h] [rbp-28h] BYREF
 
   for ( i = 0LL; i < 4; ++i )
   {
-    v5[i] = (float)*(int *)(a2 + 4 * i);
+    v5[i] = (float)*(&a2->left + i);
   }
   return CDrawingContext::IsOccluded(a1, (__int64)v5, a3);
 }

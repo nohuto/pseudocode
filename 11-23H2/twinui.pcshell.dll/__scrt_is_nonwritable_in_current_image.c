@@ -13,17 +13,17 @@ bool __fastcall _scrt_is_nonwritable_in_current_image(__int64 a1)
   _DWORD *v3; // r9
   unsigned __int64 v4; // rcx
 
-  if ( LOWORD(_ImageBase.unused) != 23117
-    || *(int *)((char *)&_ImageBase.unused + (int)off_18000003C) != 17744
-    || *(__int16 *)((char *)&word_180000018 + (int)off_18000003C) != 523 )
+  if ( _ImageBase.e_magic != 23117
+    || *(_DWORD *)((char *)&_ImageBase.e_magic + _ImageBase.e_lfanew) != 17744
+    || *(WORD *)((char *)&_ImageBase.e_lfarlc + _ImageBase.e_lfanew) != 523 )
   {
     return 0;
   }
   v1 = a1 - (_QWORD)&_ImageBase;
-  v2 = (_DWORD *)((char *)&word_180000018
-                + (int)off_18000003C
-                + *(unsigned __int16 *)((char *)&word_180000014 + (int)off_18000003C));
-  v3 = &v2[10 * *(unsigned __int16 *)((char *)&word_180000006 + (int)off_18000003C)];
+  v2 = (_DWORD *)((char *)&_ImageBase.e_lfarlc
+                + _ImageBase.e_lfanew
+                + *(unsigned __int16 *)((char *)&_ImageBase.e_ip + _ImageBase.e_lfanew));
+  v3 = &v2[10 * *(unsigned __int16 *)((char *)&_ImageBase.e_crlc + _ImageBase.e_lfanew)];
   while ( v2 != v3 )
   {
     v4 = (unsigned int)v2[3];

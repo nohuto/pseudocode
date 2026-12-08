@@ -25,7 +25,7 @@ __int64 __fastcall CSwapchainRenderStrategy::Draw(
         CSwapchainRenderStrategy *this,
         struct CSurfaceBrush *a2,
         struct CDrawingContext *a3,
-        struct D2D_SIZE_F *a4,
+        const struct D2D_SIZE_F *a4,
         struct CDrawListCache *a5)
 {
   unsigned __int32 v9; // edi
@@ -84,7 +84,7 @@ __int64 __fastcall CSwapchainRenderStrategy::Draw(
   if ( !CDrawingContext::DrawAsOverlay(a3, (CCompositionSurfaceBitmap *)((char *)Surface + 72), &v27) )
   {
 LABEL_6:
-    v16 = CBrush::Draw((CEffectBrush **)a2, a3, a4, (__m128 *)v26);
+    v16 = CBrush::Draw((CEffectBrush **)a2, a3, (struct D2D_SIZE_F *)a4, (__m128 *)v26);
     v9 = v16;
     if ( v16 < 0 )
     {
@@ -116,7 +116,7 @@ LABEL_9:
 LABEL_10:
     if ( v14 )
     {
-      v19 = CCompositionSurfaceBitmap::DrawLetterboxingMargins(Surface, (const void **)a3, a4);
+      v19 = CCompositionSurfaceBitmap::DrawLetterboxingMargins(Surface, (const void **)a3, (struct D2D_SIZE_F *)a4);
       v9 = v19;
       if ( v19 < 0 )
       {

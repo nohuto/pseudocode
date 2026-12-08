@@ -18,7 +18,7 @@ __int64 __fastcall VIDMM_GLOBAL::Unlock2(VIDMM_GLOBAL *this, __int64 ***a2)
 {
   __int64 **v2; // rsi
   __int64 *v5; // rbx
-  unsigned __int64 v6; // rbp
+  __int64 v6; // rbp
   __int64 v7; // rcx
   PRKPROCESS *v8; // rcx
   bool v9; // r14

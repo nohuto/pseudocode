@@ -41,7 +41,7 @@ __int64 __fastcall VrpPreLoadKey(_QWORD *a1, GUID *a2)
   const UNICODE_STRING *v6; // rdx
   int NamespaceNodePlaceholderKey; // edi
   int v8; // r12d
-  __int64 v9; // r14
+  GUID *v9; // r14
   const wchar_t *v11; // rax
   unsigned __int16 v12; // cx
   const wchar_t *v13; // rax
@@ -169,12 +169,12 @@ __int64 __fastcall VrpPreLoadKey(_QWORD *a1, GUID *a2)
     v65 = 0;
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E0A600, (unsigned __int8 *)&byte_14005D997, &v59, 0LL, 4u, v60);
   }
-  VrpGetNextToken((unsigned __int16 *)P, &v36, (__int64)&String1);
+  VrpGetNextToken((unsigned __int16 *)P, &v36, &String1);
   if ( !RtlEqualUnicodeString(&String1, &VrpRegistryString, 1u) )
   {
     goto LABEL_45;
   }
-  VrpGetNextToken((unsigned __int16 *)P, &v36, (__int64)&String1);
+  VrpGetNextToken((unsigned __int16 *)P, &v36, &String1);
   if ( RtlEqualUnicodeString(&String1, &VrpAppString, 1u) || RtlEqualUnicodeString(&String1, &VrpWcString, 1u) )
   {
     NamespaceNodePlaceholderKey = 0;
@@ -187,7 +187,7 @@ LABEL_7:
     NamespaceNodePlaceholderKey = 0;
     v8 = 0;
 LABEL_9:
-    v9 = (__int64)a2;
+    v9 = a2;
     goto LABEL_10;
   }
   v15 = &VrpMachineString;
@@ -433,7 +433,7 @@ LABEL_8:
     goto LABEL_9;
   }
 LABEL_33:
-  v9 = (__int64)a2;
+  v9 = a2;
   if ( v45 )
   {
     VrpDestroyNamespaceNode((unsigned __int64 *)&a2->Data1, (__int64)v45);
@@ -441,7 +441,7 @@ LABEL_33:
 LABEL_10:
   if ( v8 )
   {
-    VrpUnlockJobContextExclusive(v9);
+    VrpUnlockJobContextExclusive((__int64)v9);
   }
   if ( ((NamespaceNodePlaceholderKey + 0x80000000) & 0x80000000) == 0
     && NamespaceNodePlaceholderKey != -1073740541

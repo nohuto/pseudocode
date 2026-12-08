@@ -21,8 +21,7 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
   __int64 result; // rax
   KIRQL v3; // al
   KIRQL v4; // di
-  __int64 v5; // rcx
-  __int64 v6; // r9
+  ULONG_PTR *v5; // rcx
 
   result = SmCreatePartition(*(_QWORD *)(a1 + 256));
   if ( (int)result >= 0 )
@@ -59,7 +58,7 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
     }
     else
     {
-      if ( (unsigned int)MiChargeCommit(v5, 50LL, 0LL, v6) )
+      if ( (unsigned int)MiChargeCommit(v5, 0x32uLL, 0) )
       {
         *(_QWORD *)(a1 + 17280) = 50LL;
         if ( (ULONG_PTR *)a1 != &MiSystemPartition )

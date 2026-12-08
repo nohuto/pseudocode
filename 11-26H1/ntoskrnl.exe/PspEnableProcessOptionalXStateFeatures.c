@@ -34,7 +34,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(__int64 a1, int a2, __
   void *v10; // rdx
   AutoBoost *v11; // rsi
   int KernelStack; // r14d
-  __int64 v13; // rsi
+  struct _KTHREAD *v13; // rsi
   __int64 v14; // r15
   __int64 *v15; // rsi
   __int64 *v16; // rcx
@@ -93,13 +93,13 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(__int64 a1, int a2, __
   KernelStack = 0;
   if ( (a2 & *(_DWORD *)(v4 + 408) & 0x40000) == 0 )
   {
-    v13 = (__int64)CurrentThread;
+    v13 = CurrentThread;
     goto LABEL_53;
   }
   v36 = a2;
   v14 = *(_QWORD *)&a2 & 0x40000LL;
   v42 = 0LL;
-  PspLockProcessThreadListShared(v4, (__int64)CurrentThread);
+  PspLockProcessThreadListShared(v4, CurrentThread);
   v15 = (__int64 *)(v4 + 880);
   v16 = *(__int64 **)(v4 + 880);
   if ( v16 == (__int64 *)(v4 + 880) )
@@ -201,7 +201,7 @@ LABEL_38:
       v4 = a1;
       v8 = (volatile signed __int32 *)(a1 + 1960);
     }
-    v13 = (__int64)CurrentThread;
+    v13 = CurrentThread;
     PspUnlockProcessThreadListShared(v4, (__int64)CurrentThread);
     if ( v30 != -1 )
     {
@@ -236,7 +236,7 @@ LABEL_27:
     }
   }
   *(_QWORD *)&v37 = 0x500000020LL;
-  DWORD2(v37) = (unsigned __int16)KeGetIdealNodeNumberThread((__int64)(v17 - 175));
+  DWORD2(v37) = (unsigned __int16)KeGetIdealNodeNumberThread((struct _KTHREAD *)(v17 - 175));
   *(_QWORD *)&v38 = v21;
   KernelStack = MmCreateKernelStack((__int64)&v37);
   if ( KernelStack >= 0 )
@@ -266,7 +266,7 @@ LABEL_27:
   }
   v6 = 0;
 LABEL_35:
-  v13 = (__int64)CurrentThread;
+  v13 = CurrentThread;
   PspUnlockProcessThreadListShared(v4, (__int64)CurrentThread);
 LABEL_53:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )

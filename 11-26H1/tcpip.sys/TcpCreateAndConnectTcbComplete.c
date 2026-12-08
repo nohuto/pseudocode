@@ -710,7 +710,7 @@ LABEL_18:
   }
   if ( v21 < 0 && (*((_DWORD *)SpinLock + 31) & 2) == 0 )
   {
-    TcpShutdownTcb(SpinLock);
+    TcpShutdownTcb(SpinLock, v21, 0, 0xBu);
     KeReleaseSpinLockFromDpcLevel(SpinLock);
     if ( dword_14022C424 && (!TcpipTraceFiltersExist || *((char *)SpinLock + 804) < 0) && (unk_140236821 & 4) != 0 )
     {
@@ -727,7 +727,7 @@ LABEL_18:
         *(_QWORD *)UserDataCount,
         UserData);
     }
-    TcpCloseTcb(SpinLock);
+    TcpCloseTcb((unsigned __int64)SpinLock, 0LL);
     KeAcquireSpinLockAtDpcLevel(SpinLock);
   }
 }

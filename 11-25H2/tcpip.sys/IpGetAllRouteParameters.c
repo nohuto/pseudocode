@@ -272,7 +272,11 @@ LABEL_52:
       {
         __fastfail(0xEu);
       }
-      IoQueueWorkItem(*((PIO_WORKITEM *)v27 + 16), IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v27);
+      IoQueueWorkItem(
+        *((PIO_WORKITEM *)v27 + 16),
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        v27);
     }
     if ( NextRoute )
     {

@@ -66,7 +66,7 @@ __int64 __fastcall IopCheckInitiatorHint(__int64 a1, struct _FILE_OBJECT *a2)
   v10 = (struct _KPROCESS *)Object;
   v11 = 0LL;
   Object = 0LL;
-  FileObjectExtension = IopAllocateFileObjectExtension(a1, (__int64 **)&Object, 0);
+  FileObjectExtension = IopAllocateFileObjectExtension((PFILE_OBJECT)a1, (__int64 **)&Object, 0);
   if ( FileObjectExtension >= 0 )
   {
     v12 = Object;
@@ -108,7 +108,7 @@ LABEL_14:
       if ( v9 )
       {
         *(_DWORD *)(a1 + 80) |= 0x20000000u;
-        IopSetFileObjectExtensionFlag(a1, 8u);
+        IopSetFileObjectExtensionFlag((PFILE_OBJECT)a1, 8u);
       }
     }
   }

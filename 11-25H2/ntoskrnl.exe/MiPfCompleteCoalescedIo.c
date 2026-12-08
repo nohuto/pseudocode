@@ -31,7 +31,7 @@ __int64 __fastcall MiPfCompleteCoalescedIo(ULONG_PTR BugCheckParameter4, void *a
   v5 = (unsigned int *)(BugCheckParameter4 + 80);
   if ( _bittest16((const signed __int16 *)(BugCheckParameter4 + 282), 9u) )
   {
-    MiRetardMdl(BugCheckParameter4 + 272);
+    MiRetardMdl((struct _MDL *)(BugCheckParameter4 + 272));
     *(_QWORD *)(BugCheckParameter4 + 88) = 0LL;
     *v5 = -1073741670;
   }

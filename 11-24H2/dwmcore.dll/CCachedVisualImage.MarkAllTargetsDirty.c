@@ -17,7 +17,7 @@ void __fastcall CCachedVisualImage::MarkAllTargetsDirty(CCachedVisualImage *this
   char *v1; // r14
   CCachedVisualImage::CCachedTarget **v3; // rbx
   CCachedVisualImage::CCachedTarget *v4; // rsi
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = (char *)this + 184;
   v3 = (CCachedVisualImage::CCachedTarget **)*((_QWORD *)this + 23);

@@ -75,19 +75,14 @@ NTSTATUS NtMapCMFModule(
   __int128 v46; // [rsp+B8h] [rbp-C0h]
   __int128 v47; // [rsp+C8h] [rbp-B0h]
   __int64 v48; // [rsp+D8h] [rbp-A0h]
-  __int128 v49; // [rsp+E0h] [rbp-98h] BYREF
-  __int128 v50; // [rsp+F0h] [rbp-88h]
-  __int128 v51; // [rsp+100h] [rbp-78h]
+  OBJECT_ATTRIBUTES v49; // [rsp+E0h] [rbp-98h] BYREF
   _KEVENT Event; // [rsp+110h] [rbp-68h] BYREF
-  struct _KTHREAD *v54; // [rsp+130h] [rbp-48h]
+  struct _KTHREAD *v52; // [rsp+130h] [rbp-48h]
 
   v6 = CacheFlagsOut;
   v7 = CacheIndexOut;
   v8 = Index;
-  v49 = 0LL;
-  v50 = 0LL;
-  *(_QWORD *)&v51 = 0LL;
-  DWORD2(v51) = 0;
+  memset(&v49, 0, 44);
   v41 = 0LL;
   memset(&Event, 0, sizeof(Event));
   Handle = 0LL;
@@ -293,10 +288,10 @@ LABEL_86:
             {
               if ( v19 == 256 || (v33 = CMFCheckAccess((__int64)*v22, v20, v36), (v33 & 0xC0000000) != 0xC0000000) )
               {
-                v54 = KeGetCurrentThread();
+                v52 = KeGetCurrentThread();
                 v33 = MmMapViewOfSection(
                         *v42,
-                        (__int64)v54->ApcState.Process,
+                        (__int64)v52->ApcState.Process,
                         (unsigned __int64 *)&MappedBase,
                         0LL,
                         0LL,
@@ -339,11 +334,11 @@ LABEL_86:
           LODWORD(v48) = v19;
           KeInitializeEvent(&Event, SynchronizationEvent, 0);
           *(_QWORD *)&v46 = &Event;
-          LODWORD(v49) = 48;
-          *((_QWORD *)&v49 + 1) = 0LL;
-          DWORD2(v50) = 512;
-          *(_QWORD *)&v50 = 0LL;
-          v51 = 0LL;
+          v49.Length = 48;
+          v49.RootDirectory = 0LL;
+          v49.Attributes = OBJ_KERNEL_HANDLE;
+          v49.ObjectName = 0LL;
+          *(_OWORD *)&v49.SecurityDescriptor = 0LL;
           v33 = PsCreateSystemThreadEx(
                   (__int64)&Handle,
                   0x1FFFFF,

@@ -26,7 +26,12 @@ __int64 __fastcall CSwitchItemGrid::GetAccessibleName(CSwitchItemGrid *this, uns
   v8 = 0LL;
   v9 = 0LL;
   v5 = -2147467259;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x32D7u, a3, (const unsigned __int16 **)&v12, &v11)
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x32D7u,
+         a3,
+         (const unsigned __int16 **)&v12,
+         &v11)
     && (v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                (__int64)&v7,
                (char *)v12,

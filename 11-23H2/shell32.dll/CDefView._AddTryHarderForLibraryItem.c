@@ -17,7 +17,7 @@
 __int64 __fastcall CDefView::_AddTryHarderForLibraryItem(CDefView *this, IUnknown *a2, struct IObjectCollection *a3)
 {
   int v6; // ebx
-  _QWORD *v7; // rbx
+  IUnknown *v7; // rbx
   const WCHAR *v8; // rdi
   int MustForceFullText; // eax
   HRESULT v10; // eax
@@ -28,7 +28,7 @@ __int64 __fastcall CDefView::_AddTryHarderForLibraryItem(CDefView *this, IUnknow
   LPCITEMIDLIST pidl; // [rsp+48h] [rbp-B8h] BYREF
   IShellFolder *pshf; // [rsp+50h] [rbp-B0h] BYREF
   LPITEMIDLIST ppidl; // [rsp+58h] [rbp-A8h] BYREF
-  _QWORD *v19; // [rsp+60h] [rbp-A0h] BYREF
+  IUnknown *v19; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v20; // [rsp+68h] [rbp-98h] BYREF
   LPVOID ppv; // [rsp+70h] [rbp-90h] BYREF
   WCHAR Buffer[264]; // [rsp+80h] [rbp-80h] BYREF
@@ -51,7 +51,7 @@ __int64 __fastcall CDefView::_AddTryHarderForLibraryItem(CDefView *this, IUnknow
              (__int64)&v20);
       if ( v6 >= 0 )
       {
-        v6 = (*(__int64 (__fastcall **)(LPVOID, __int64, GUID *, _QWORD **))(*(_QWORD *)ppv + 32LL))(
+        v6 = (*(__int64 (__fastcall **)(LPVOID, __int64, GUID *, IUnknown **))(*(_QWORD *)ppv + 32LL))(
                ppv,
                v20,
                &GUID_655d1685_2bfd_4f7f_ad22_5ab61c8d8798,
@@ -110,7 +110,7 @@ __int64 __fastcall CDefView::_AddTryHarderForLibraryItem(CDefView *this, IUnknow
             }
             CoTaskMemFree(v11);
           }
-          (*(void (__fastcall **)(_QWORD *))(*v19 + 16LL))(v19);
+          ((void (__fastcall *)(IUnknown *))v19->lpVtbl->Release)(v19);
         }
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v20 + 16LL))(v20);
       }

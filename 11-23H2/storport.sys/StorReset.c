@@ -56,7 +56,7 @@ __int64 __fastcall StorReset(__int64 a1, unsigned int a2, char a3)
   unsigned int v43; // [rsp+74h] [rbp-55h]
   __int64 v44; // [rsp+78h] [rbp-51h]
   __int64 v45; // [rsp+80h] [rbp-49h] BYREF
-  __int128 v46; // [rsp+88h] [rbp-41h] BYREF
+  UNICODE_STRING v46; // [rsp+88h] [rbp-41h] BYREF
   LARGE_INTEGER PerformanceFrequency; // [rsp+98h] [rbp-31h] BYREF
   _KEVENT v48[2]; // [rsp+A0h] [rbp-29h] BYREF
   __int64 v49; // [rsp+D0h] [rbp+7h]
@@ -259,12 +259,12 @@ LABEL_54:
   }
   v24 = v4[1496];
 LABEL_65:
-  *(_QWORD *)&v46 = 0LL;
+  *(_QWORD *)&v46.Length = 0LL;
   *(_QWORD *)&v50 = 0LL;
   v43 = 0;
   v39[0] = 0;
   v42 = 200 * v24;
-  v3 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *, __int128 *, __int128 *))(*((_QWORD *)v4 + 664) + 72LL))(
+  v3 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *, UNICODE_STRING *, __int128 *))(*((_QWORD *)v4 + 664) + 72LL))(
          *(_QWORD *)(*((_QWORD *)v4 + 664) + 8LL),
          v39,
          &v46,
@@ -321,7 +321,7 @@ LABEL_71:
     v33 = v43;
     do
     {
-      v3 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *, __int128 *, __int128 *))(*((_QWORD *)v4 + 664) + 72LL))(
+      v3 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *, UNICODE_STRING *, __int128 *))(*((_QWORD *)v4 + 664) + 72LL))(
              *(_QWORD *)(*((_QWORD *)v4 + 664) + 8LL),
              v39,
              &v46,
@@ -374,7 +374,7 @@ LABEL_58:
     v26 = (const wchar_t *)*((_QWORD *)v4 + 627);
     v50 = *(_OWORD *)(v4 + 1250);
     v46 = 0LL;
-    RaidDriverGetName(v25, (__int64)&v46);
+    RaidDriverGetName(v25, &v46);
     if ( v5.QuadPart && v6.QuadPart )
     {
       if ( v6.QuadPart <= 0 || v6.QuadPart >= v5.QuadPart )
@@ -410,7 +410,7 @@ LABEL_58:
         (__int64)v36,
         v4[14],
         (__int64)&v50,
-        *((const wchar_t **)&v46 + 1),
+        v46.Buffer,
         v36,
         *((_BYTE *)v4 + 104) >> 7,
         a2,

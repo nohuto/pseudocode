@@ -96,8 +96,8 @@ __int64 __fastcall RaUnitTelemetryIdIoctl(__int64 a1, __int64 a2)
   char *v85; // r10
   unsigned int v86; // eax
   __int64 v87; // [rsp+20h] [rbp-E0h]
-  ULONG v88; // [rsp+20h] [rbp-E0h]
-  ULONG v89; // [rsp+20h] [rbp-E0h]
+  int v88; // [rsp+20h] [rbp-E0h]
+  int v89; // [rsp+20h] [rbp-E0h]
   __int64 v90; // [rsp+28h] [rbp-D8h]
   char v91; // [rsp+60h] [rbp-A0h] BYREF
   char v92; // [rsp+61h] [rbp-9Fh] BYREF

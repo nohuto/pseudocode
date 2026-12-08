@@ -24,52 +24,49 @@ __int64 __fastcall CItemTile::CreateResolutionItemsItf(
   unsigned int v8; // ecx
   unsigned int i; // edi
   struct ISyncMgrConflictItemsVtbl *v10; // rax
-  HRESULT (__stdcall *GetItem)(ISyncMgrConflictItems *, UINT, CONFIRM_CONFLICT_ITEM *); // rax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  const WCHAR *v14; // r8
-  LPVOID *v15; // r9
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  const WCHAR *pszAlternateName; // r8
+  LPVOID *v14; // r9
   int Instance; // eax
-  unsigned int v18; // [rsp+20h] [rbp-40h] BYREF
-  __int128 v19; // [rsp+28h] [rbp-38h] BYREF
-  __int128 v20; // [rsp+38h] [rbp-28h]
-  __int128 v21; // [rsp+48h] [rbp-18h]
+  unsigned int v17; // [rsp+20h] [rbp-40h] BYREF
+  struct CONFIRM_CONFLICT_ITEM v18; // [rsp+28h] [rbp-38h] BYREF
 
   lpVtbl = a1->lpVtbl;
   v4 = 0;
-  v18 = 0;
-  v6 = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, unsigned int *))lpVtbl->GetCount)(a1, &v18);
+  v17 = 0;
+  v6 = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, unsigned int *))lpVtbl->GetCount)(a1, &v17);
   if ( v6 >= 0 )
   {
-    v7 = (LPVOID *)operator new(saturated_mul(v18, 0x10uLL));
+    v7 = (LPVOID *)operator new(saturated_mul(v17, 0x10uLL));
     if ( v7 )
     {
-      v8 = v18;
-      for ( i = 0; i < v18; ++i )
+      v8 = v17;
+      for ( i = 0; i < v17; ++i )
       {
         v10 = a1->lpVtbl;
-        v19 = 0LL;
-        GetItem = v10->GetItem;
-        v20 = 0LL;
-        v21 = 0LL;
-        if ( ((int (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, __int128 *))GetItem)(a1, i, &v19) >= 0 )
+        memset(&v18, 0, sizeof(v18));
+        if ( ((int (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, struct CONFIRM_CONFLICT_ITEM *))v10->GetItem)(
+               a1,
+               i,
+               &v18) >= 0 )
         {
-          v14 = (const WCHAR *)v20;
-          v15 = &v7[2 * i];
-          *((_DWORD *)v15 + 2) = i;
-          if ( v14 )
+          pszAlternateName = v18.pszAlternateName;
+          v14 = &v7[2 * i];
+          *((_DWORD *)v14 + 2) = i;
+          if ( pszAlternateName )
           {
-            _AllocString<CTCoAllocPolicy>(v13, v12, v14, (char **)v15);
+            _AllocString<CTCoAllocPolicy>(v12, v11, pszAlternateName, (char **)v14);
           }
-          FreeConfirmConflictItem((__int64 *)&v19);
+          FreeConfirmConflictItem(&v18);
         }
-        v8 = v18;
+        v8 = v17;
       }
       Instance = CStructArray<CConfirmConflictResultInfo,ISyncMgrConflictResolutionItems>::CreateInstance(
                    v8,
                    (__int64)v7,
                    a2);
-      v18 = i;
+      v17 = i;
       v6 = Instance;
       if ( i )
       {
@@ -77,7 +74,7 @@ __int64 __fastcall CItemTile::CreateResolutionItemsItf(
         {
           CoTaskMemFree(v7[2 * v4++]);
         }
-        while ( v4 < v18 );
+        while ( v4 < v17 );
       }
       CZeroInitNew::operator delete(v7);
     }

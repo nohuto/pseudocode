@@ -13,9 +13,9 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(__int64 a1, int a2)
+__int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(struct _DEVICE_OBJECT *a1, int a2)
 {
-  __int64 v2; // rbx
+  _QWORD *DeviceExtension; // rbx
   int v5; // esi
   __int64 v6; // r15
   __int64 v7; // rcx
@@ -44,16 +44,16 @@ __int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(__int64 a1, in
   int v31; // [rsp+74h] [rbp+13h]
   __int64 v32; // [rsp+78h] [rbp+17h]
 
-  v2 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v5 = -1073741637;
-  v6 = *(_QWORD *)(v2 + 40);
-  IsPostDevice = DpiFdoIsPostDevice(a1);
+  v6 = DeviceExtension[5];
+  IsPostDevice = DpiFdoIsPostDevice((__int64)a1);
   v9 = &xmmword_14016C1D8;
   if ( !IsPostDevice )
   {
     v9 = &xmmword_14016C280;
   }
-  if ( g_OSTestSigningEnabled && *(_BYTE *)(v2 + 2716) && !IsPostDevice && DpiFdoIsMsBddAnchoredDevice(v7) )
+  if ( g_OSTestSigningEnabled && *((_BYTE *)DeviceExtension + 2716) && !IsPostDevice && DpiFdoIsMsBddAnchoredDevice(v7) )
   {
     ContiguousMemory = BaseAddress;
     if ( BaseAddress
@@ -65,16 +65,16 @@ __int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(__int64 a1, in
       HIDWORD(xmmword_14016C280) = 22;
       *(PHYSICAL_ADDRESS *)&xmmword_14016C290 = MmGetPhysicalAddress(ContiguousMemory);
       DWORD2(xmmword_14016C290) = dword_14016C324;
-      DpiDxgkDdiStopDevice(v6, *(_QWORD *)(v2 + 48), v11);
+      DpiDxgkDdiStopDevice(v6, DeviceExtension[6], v11);
       v5 = 0;
     }
   }
   else
   {
-    v14 = *(_BYTE *)(v2 + 4040);
+    v14 = *((_BYTE *)DeviceExtension + 4040);
     if ( (v14 & 4) != 0 )
     {
-      *(_BYTE *)(v2 + 4040) = v14 & 0xFB;
+      *((_BYTE *)DeviceExtension + 4040) = v14 & 0xFB;
       if ( *(_DWORD *)(v6 + 136) >= 0x3003u )
       {
         if ( *(_QWORD *)(v6 + 736) )
@@ -87,7 +87,7 @@ __int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(__int64 a1, in
           *(_DWORD *)v15 = 0;
           v16 = DpiDxgkDdiStopDeviceAndReleasePostDisplayOwnership(
                   v6,
-                  *(_QWORD *)(v2 + 48),
+                  DeviceExtension[6],
                   (unsigned int)dword_14016C324,
                   (unsigned int *)v9);
           v5 = v16;
@@ -104,7 +104,7 @@ __int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(__int64 a1, in
           }
           if ( *(_DWORD *)v9 )
           {
-            if ( *(_BYTE *)(v2 + 1153) )
+            if ( *((_BYTE *)DeviceExtension + 1153) )
             {
               goto LABEL_10;
             }
@@ -151,7 +151,7 @@ LABEL_13:
       v13 = &xmmword_14016C2A0;
     }
     memset(v13, 0, 0x80uLL);
-    if ( !*(_BYTE *)(v2 + 1153) )
+    if ( !*((_BYTE *)DeviceExtension + 1153) )
     {
       dword_14016C36C = 0;
     }
@@ -181,14 +181,14 @@ LABEL_38:
     *((_OWORD *)&DpGlobals + 64) = *(_OWORD *)((char *)&DpGlobals + 856);
     *((_OWORD *)&DpGlobals + 65) = *(_OWORD *)((char *)&DpGlobals + 872);
   }
-  if ( DpiFdoIsMsBddAnchoredDevice(a1) )
+  if ( DpiFdoIsMsBddAnchoredDevice((__int64)a1) )
   {
     dword_14016C320 = 2;
   }
   v23 = v19;
   v24 = 0LL;
   v27 = v19;
-  v20 = *(_QWORD *)(v2 + 2696);
+  v20 = DeviceExtension[337];
   v23 = 0LL;
   v32 = v20;
   v22[0] = 30;
@@ -200,6 +200,6 @@ LABEL_38:
   v29 = a2;
   v30 = v5;
   v31 = v19;
-  DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v22, *(_QWORD *)(v2 + 5896));
+  DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v22, DeviceExtension[737]);
   return (unsigned int)v5;
 }

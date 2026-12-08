@@ -27,7 +27,7 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 *a2, int a
   int v10; // edx
   int v11; // ecx
   volatile signed __int64 *v12; // rdx
-  __int64 v13; // rsi
+  _MMSUPPORT_FULL *v13; // rsi
   __int64 v14; // rdx
   __int64 BugCheckParameter4; // rdi
   unsigned __int64 i; // rax
@@ -47,10 +47,24 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 *a2, int a
   __int64 v30; // rdx
   __int16 v31; // r10
   __int64 v32; // rdx
+  _OWORD v33[2]; // [rsp+30h] [rbp-98h] BYREF
+  __int128 v34; // [rsp+50h] [rbp-78h]
+  __int128 v35; // [rsp+60h] [rbp-68h]
+  __int128 v36; // [rsp+70h] [rbp-58h]
+  __int128 v37; // [rsp+80h] [rbp-48h]
+  __int128 v38; // [rsp+90h] [rbp-38h]
+  __int64 v39; // [rsp+A0h] [rbp-28h]
 
   v4 = *a2;
+  memset(v33, 0, sizeof(v33));
   v5 = a3;
   v7 = (unsigned __int64)a2;
+  v34 = 0LL;
+  v35 = 0LL;
+  v36 = 0LL;
+  v39 = 0LL;
+  v37 = 0LL;
+  v38 = 0LL;
   if ( a3 == 3
     && (unsigned __int64)a2 >= 0xFFFFF6FB7DBED000uLL
     && (unsigned __int64)a2 <= 0xFFFFF6FB7DBED7F8uLL
@@ -77,11 +91,11 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 *a2, int a
   }
   if ( !v4 )
   {
-    if ( !a3 && (*(_DWORD *)a1 & 1) != 0 )
+    if ( a3 || (*(_DWORD *)a1 & 1) == 0 )
     {
-      return 2LL;
+      return 1LL;
     }
-    return 1LL;
+    return 2LL;
   }
   if ( (v4 & 1) == 0 )
   {
@@ -120,14 +134,14 @@ LABEL_6:
           goto LABEL_17;
         }
         v12 = *(volatile signed __int64 **)(a1 + 56);
-        v13 = *(_QWORD *)(a1 + 32);
+        v13 = *(_MMSUPPORT_FULL **)(a1 + 32);
         if ( !v12 )
         {
 LABEL_14:
           v14 = *(unsigned __int8 *)(a1 + 9);
           if ( (*(_DWORD *)a1 & 4) != 0 )
           {
-            MiUnlockWorkingSetShared(v13, v14);
+            MiUnlockWorkingSetShared((__int64)v13, v14);
           }
           else
           {
@@ -143,21 +157,26 @@ LABEL_17:
               break;
             }
           }
-          v17 = MmAccessFault(2, BugCheckParameter4);
+          DWORD2(v34) = *(_DWORD *)(a1 + 16);
+          v17 = MmAccessFault(2uLL, BugCheckParameter4, 0, (ULONG_PTR)v33 + 1);
           v18 = v17;
-          if ( v17 < 0 )
+          if ( v17 >= 0 )
           {
-            for ( j = BugCheckParameter4; j >= 0xFFFFF68000000000uLL; j = (__int64)(j << 25) >> 16 )
+            return 2LL;
+          }
+          for ( j = BugCheckParameter4; j >= 0xFFFFF68000000000uLL; j = (__int64)(j << 25) >> 16 )
+          {
+            if ( j > 0xFFFFF6FFFFFFFFFFuLL )
             {
-              if ( j > 0xFFFFF6FFFFFFFFFFuLL )
-              {
-                break;
-              }
+              break;
             }
+          }
+          if ( j >= 0xFFFF800000000000uLL || !BYTE12(v34) )
+          {
             MiFlushAllFilesystemPages(1);
             KeBugCheckEx(0x7Au, 1uLL, v18, (ULONG_PTR)KeGetCurrentThread()->ApcState.Process, BugCheckParameter4);
           }
-          return 2LL;
+          return 1LL;
         }
         if ( (*(_DWORD *)a1 & 0x800) != 0 )
         {
@@ -171,7 +190,7 @@ LABEL_35:
         else if ( v12 == (volatile signed __int64 *)0xFFFFF6FB7DBEDF68LL )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          v25 = *(_DWORD *)(v13 + 184) & 0xF;
+          v25 = v13->Instance.Flags.EntireFlags & 0xF;
           if ( v25 )
           {
             if ( v25 == 7 )
@@ -195,7 +214,7 @@ LABEL_35:
           *(_QWORD *)(a1 + 56) = 0LL;
           goto LABEL_14;
         }
-        if ( (*(_DWORD *)(v13 + 184) & 0xF) == 0
+        if ( (v13->Instance.Flags.EntireFlags & 0xF) == 0
           && (unsigned __int64)v12 >= 0xFFFFF6FB7DBED000uLL
           && (unsigned __int64)v12 <= 0xFFFFF6FB7DBEDFFFuLL )
         {
@@ -208,7 +227,7 @@ LABEL_35:
             goto LABEL_14;
           }
         }
-        if ( (*(_DWORD *)(v13 + 184) & 0xF) != 0
+        if ( (v13->Instance.Flags.EntireFlags & 0xF) != 0
           && (unsigned __int64)v12 >= 0xFFFFF6FB7DBED000uLL
           && (unsigned __int64)v12 <= 0xFFFFF6FB7DBEDFFFuLL )
         {
@@ -230,7 +249,7 @@ LABEL_35:
     {
       return 2LL;
     }
-    goto LABEL_80;
+    goto LABEL_81;
   }
   if ( v7 == 0xFFFFF6FB7DBEDF68uLL )
   {
@@ -238,7 +257,7 @@ LABEL_35:
   }
   if ( (v4 & 0x80u) != 0LL )
   {
-LABEL_80:
+LABEL_81:
     if ( (*(_DWORD *)a1 & 0x20) == 0 )
     {
       return 2LL;

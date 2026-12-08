@@ -35,7 +35,7 @@ void __fastcall DxgNotifyInterruptCB(__int64 a1, struct _DXGKARGCB_NOTIFY_INTERR
   }
   if ( a2->InterruptType == DXGK_INTERRUPT_MICACAST_CHUNK_PROCESSING_COMPLETE )
   {
-    DpiProcessMiracastNotifyInterrupt(a1, (__int64)a2, v4);
+    DpiProcessMiracastNotifyInterrupt(a1, a2, v4);
   }
   else if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(a1 + 64) + 4056LL), 0, 0) & 2) != 0 )
   {

@@ -32,14 +32,14 @@ void __fastcall PspRemoveProcessFromJobChain(__int64 BugCheckParameter1, _QWORD 
   int v7; // r14d
   struct _KTHREAD *CurrentThread; // rsi
   bool v11; // r12
-  __int64 v12; // rbx
+  _EJOB *v12; // rbx
   int v13; // esi
-  _QWORD *v14; // rax
+  _EPROCESS_VALUES *p_Accounting; // rax
   char v15; // [rsp+20h] [rbp-79h]
   char v16[7]; // [rsp+21h] [rbp-78h] BYREF
   __int64 v17; // [rsp+28h] [rbp-71h] BYREF
   int v18; // [rsp+30h] [rbp-69h]
-  __int64 v19; // [rsp+38h] [rbp-61h] BYREF
+  _EJOB *v19; // [rsp+38h] [rbp-61h] BYREF
   struct _KTHREAD *v20; // [rsp+40h] [rbp-59h]
   __int64 v21[20]; // [rsp+50h] [rbp-49h] BYREF
   char v22; // [rsp+110h] [rbp+77h]
@@ -67,7 +67,7 @@ void __fastcall PspRemoveProcessFromJobChain(__int64 BugCheckParameter1, _QWORD 
     }
     v18 = 1;
     PspLockRootJobFromProcess(BugCheckParameter1, (__int64)CurrentThread, &v19, &v17);
-    if ( (PerfGlobalGroupMask & 0x80000) != 0 )
+    if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
     {
       EtwTraceJobRemoveProcess(BugCheckParameter1, v7, a4);
     }
@@ -83,41 +83,42 @@ void __fastcall PspRemoveProcessFromJobChain(__int64 BugCheckParameter1, _QWORD 
       v13 = v18;
       do
       {
-        PspLockJobConditionally(v12, &v17);
+        PspLockJobConditionally((__int64)v12, &v17);
         if ( v11 )
         {
-          --*(_DWORD *)(v12 + 216);
+          --v12->ActiveProcesses;
           if ( (*(_DWORD *)(BugCheckParameter1 + 2172) & 0x20) != 0 )
           {
-            --*(_DWORD *)(v12 + 1444);
+            --v12->ActiveAuxiliaryProcessCount;
           }
         }
         if ( (v7 & 8) != 0 && v11 )
         {
-          ++*(_DWORD *)(v12 + 220);
+          ++v12->TotalTerminatedProcesses;
         }
-        if ( a2 && (!*a2 || *a2 == v12) && *(_QWORD *)(v12 + 552) && ((1 << a2[1]) & *(_DWORD *)(v12 + 1088)) != 0 )
+        if ( a2 && (!*a2 || (_EJOB *)*a2 == v12) && v12->CompletionPort && ((1 << a2[1]) & v12->CompletionFilter) != 0 )
         {
           PspSendJobNotification(v12, a2[1], a2[2], 0);
         }
         if ( v4 )
         {
-          PspFoldProcessAccountingIntoJob(v12, BugCheckParameter1, v21);
-          if ( v12 != *(_QWORD *)(BugCheckParameter1 + 1296) || *(_DWORD *)(v12 + 1448) == PspEnforcementSequenceNumber )
+          PspFoldProcessAccountingIntoJob((__int64)v12, BugCheckParameter1, v21);
+          if ( v12 != *(_EJOB **)(BugCheckParameter1 + 1296) || v12->SequenceNumber == PspEnforcementSequenceNumber )
           {
             if ( v13 == 1 )
             {
-              v14 = (_QWORD *)(v12 + 1336);
-              if ( v12 + 1336 < (unsigned __int64)(v12 + 1440) )
+              p_Accounting = &v12->Accounting;
+              if ( &v12->Accounting < (_EPROCESS_VALUES *)&v12->ShadowActiveProcessCount )
               {
-                while ( !*v14 )
+                while ( !p_Accounting->KernelTime )
                 {
-                  if ( (unsigned __int64)++v14 >= v12 + 1440 )
+                  p_Accounting = (_EPROCESS_VALUES *)((char *)p_Accounting + 8);
+                  if ( p_Accounting >= (_EPROCESS_VALUES *)&v12->ShadowActiveProcessCount )
                   {
                     goto LABEL_36;
                   }
                 }
-                PspSubtractAccountingValues((_QWORD *)(v12 + 1336), v21);
+                PspSubtractAccountingValues(&v12->Accounting.KernelTime, v21);
                 v13 = 2;
               }
             }
@@ -128,20 +129,20 @@ void __fastcall PspRemoveProcessFromJobChain(__int64 BugCheckParameter1, _QWORD 
           }
         }
 LABEL_36:
-        PspUnlockJobConditionally(v12, &v17);
-        v12 = *(_QWORD *)(v12 + 1288);
+        PspUnlockJobConditionally((__int64)v12, &v17);
+        v12 = v12->ParentJob;
       }
       while ( v12 );
       v12 = v19;
       CurrentThread = v20;
       LOBYTE(v7) = v22;
     }
-    PspLockJobConditionally(v12, &v17);
+    PspLockJobConditionally((__int64)v12, &v17);
     if ( (v7 & 1) != 0 )
     {
-      PspUnlinkJobProcess(v12, BugCheckParameter1);
-      PspUnlockJobConditionally(v12, &v17);
-      PspUnlockJob(v17, (__int64)CurrentThread);
+      PspUnlinkJobProcess((__int64)v12, BugCheckParameter1);
+      PspUnlockJobConditionally((__int64)v12, &v17);
+      PspUnlockJob(v17, CurrentThread);
     }
     else
     {
@@ -150,8 +151,8 @@ LABEL_36:
         PspInitializeProcessExecutionState(v16);
         PspRequestProcessExecutionState(BugCheckParameter1, v16[0], 0);
       }
-      PspUnlockJobConditionally(v12, &v17);
-      PspUnlockJob(v17, (__int64)CurrentThread);
+      PspUnlockJobConditionally((__int64)v12, &v17);
+      PspUnlockJob(v17, CurrentThread);
       --CurrentThread->KernelApcDisable;
       PspChangeProcessExecutionState((_KPROCESS *)BugCheckParameter1);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);

@@ -14,7 +14,7 @@ NTSTATUS __fastcall RIMFreeInputBuffer(char *a1, void *a2)
 {
   char v4; // dl
   NTSTATUS result; // eax
-  int v6; // ebp
+  NTSTATUS v6; // ebp
   unsigned __int64 *v7; // rdi
   char v8; // dl
   char v9; // dl
@@ -44,7 +44,7 @@ NTSTATUS __fastcall RIMFreeInputBuffer(char *a1, void *a2)
     RIMLockExclusive((PULONG_PTR)Object + 13);
     if ( *((_BYTE *)v7 + 81) || *((_BYTE *)v7 + 82) )
     {
-      v6 = -1073741637;
+      v6 = STATUS_NOT_SUPPORTED;
       v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
         && WPP_GLOBAL_Control->Level >= 3u;

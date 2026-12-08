@@ -58,13 +58,13 @@
  *     NtfsRaiseStatusInternal
  */
 
-char __fastcall NtfsAcquireExclusiveVcb(__int64 a1, __int64 a2, char a3)
+char __fastcall NtfsAcquireExclusiveVcb(GUID *a1, __int64 a2, char a3)
 {
   ULONGLONG UnbiasedInterruptTime; // r14
 
-  NtfsPurgeFileRecordCache(a1);
+  NtfsPurgeFileRecordCache((__int64)a1);
   UnbiasedInterruptTime = KeQueryUnbiasedInterruptTime();
-  if ( ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 2160), *(_BYTE *)(a1 + 12) & 1) )
+  if ( ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 2160), a1->Data4[4] & 1) )
   {
     if ( ExIsResourceAcquiredSharedLite((PERESOURCE)(a2 + 2160)) == 1 )
     {
@@ -77,7 +77,7 @@ char __fastcall NtfsAcquireExclusiveVcb(__int64 a1, __int64 a2, char a3)
   {
     if ( a3 )
     {
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 1901607LL);
+      NtfsRaiseStatusInternal((__int64)a1, -1073741608, 0, 0, 1901607LL);
     }
     return 0;
   }

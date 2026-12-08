@@ -84,7 +84,7 @@ __int64 __fastcall DpiDxgkDdiDisplayDetectControl(__int64 a1, __int64 a2, __int6
       v8 = 0;
     }
     ConnectionChanges = DxgkQueryConnectionChanges(
-                          *(_QWORD *)(a1 + 24),
+                          *(struct _DEVICE_OBJECT **)(a1 + 24),
                           v8,
                           v17,
                           *((_BYTE *)a4 + 21),

@@ -21,7 +21,7 @@
  *     RtlStdReleaseStackTrace
  */
 
-_QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, _DWORD *a4)
+_QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, _KLOCK_ENTRY *a3, _DWORD *a4)
 {
   _QWORD *result; // rax
   _QWORD *v9; // rbx
@@ -34,10 +34,10 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
   AutoBoost *v16; // rdi
   _QWORD *v17; // rcx
   __int64 v18; // r10
-  __int64 v19; // r9
+  _KLOCK_ENTRY_LOCK_STATE v19; // r9
   int v20; // edx
   __int64 v21; // r8
-  __int64 v22; // rdi
+  _KLOCK_ENTRY_LOCK_STATE v22; // rdi
   int v23; // ecx
   int v24; // r11d
   char v25; // cl
@@ -60,9 +60,9 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
   {
     *(_WORD *)result = 765;
     v10 = result + 9;
-    result[1] = *a3;
+    result[1] = a3->LockState.0;
     *((_DWORD *)result + 1) = *a4;
-    v11 = *(_QWORD *)a4 + *a3;
+    v11 = *(_QWORD *)a4 + *(_QWORD *)&a3->LockState.0;
     ++*((_DWORD *)v9 + 16);
     v9[4] = v11;
     v9[22] = a1;
@@ -106,7 +106,7 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
     }
     v9[20] = v12;
     *((_DWORD *)v9 + 39) = -1;
-    ExpAddResourceToSystemResourceList(v9 + 9);
+    ExpAddResourceToSystemResourceList((_ERESOURCE *)(v9 + 9));
     __incgsdword(0x9118u);
     if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
@@ -141,10 +141,10 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
     v18 = *(_QWORD *)(a1 + 32);
     if ( v18 > 0x2000000 && (*(_DWORD *)(a1 + 152) & 0x200) != 0 )
     {
-      v19 = *a3;
+      v19.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)a3->LockState;
       v20 = 0;
       v21 = *(_QWORD *)(a1 + 88);
-      v22 = *a3;
+      v22.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)a3->LockState;
       v23 = 25;
       do
       {
@@ -156,10 +156,10 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
       do
       {
         v25 = v24;
-        v26 = v19 >> v24;
+        v26 = (__int64)v19.LockState >> v24;
         v24 -= 7;
         v21 = *(_QWORD *)(v21 + 8LL * (unsigned int)v26);
-        v19 &= (1LL << v25) - 1;
+        *(_QWORD *)&v19.0 &= (1LL << v25) - 1;
         --v20;
       }
       while ( v20 );
@@ -169,7 +169,7 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
       {
         v28 = (-(__int64)((*(_DWORD *)(a1 + 152) & 0x200) != 0) & 0x400) + 1028;
         ++*(_DWORD *)(v28 + v21);
-        CcSetVacbLargeOffset(a1, v22 & 0xFFFFFFFFFE000000uLL, 0xFFFFFFFFFFFFFFFEuLL, 0LL);
+        CcSetVacbLargeOffset(a1, *(_QWORD *)&v22.0 & 0xFFFFFFFFFE000000uLL, 0xFFFFFFFFFFFFFFFEuLL, 0LL);
       }
     }
     _m_prefetchw((const void *)(a1 + 104));
@@ -183,7 +183,7 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
       || (v31 = *(_QWORD *)(a1 + 104),
           v31 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 104), v30, v29)) )
     {
-      ExfReleasePushLock((_QWORD *)(a1 + 104));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 104));
     }
     KeAbPostRelease(a1 + 104);
     if ( (*(_DWORD *)(a1 + 152) & 2) != 0 )

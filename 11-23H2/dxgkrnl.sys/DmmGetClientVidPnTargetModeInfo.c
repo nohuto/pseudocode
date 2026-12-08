@@ -31,12 +31,12 @@ __int64 __fastcall DmmGetClientVidPnTargetModeInfo(
   unsigned int v8; // edi
   __int64 v9; // r12
   unsigned __int8 *v11; // r15
-  _DWORD *v12; // rbp
+  VIDPN_MGR *v12; // rbp
   struct _D3DKMDT_2DREGION *v13; // rsi
   struct _D3DDDI_RATIONAL *v14; // r14
   char v16; // r13
   __int64 v17; // rax
-  __int64 v18; // rax
+  VIDPN_MGR *v18; // rax
   const struct DMMVIDPN *ClientCommittedVidPnRef; // rax
   int v20; // edx
   __int64 v21; // r8
@@ -100,11 +100,11 @@ __int64 __fastcall DmmGetClientVidPnTargetModeInfo(
       0LL);
     return 3223191554LL;
   }
-  v18 = *(_QWORD *)(v17 + 104);
-  a6 = (VIDPN_MGR *)v18;
+  v18 = *(VIDPN_MGR **)(v17 + 104);
+  a6 = v18;
   if ( v18 )
   {
-    EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&a8, v18);
+    EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&a8, (__int64)v18);
     a5 = 0LL;
     ClientCommittedVidPnRef = VIDPN_MGR::AcquireLastClientCommittedVidPnRef(a6);
     auto_rc<DMMVIDPN const>::reset((__int64 *)&a5, (__int64)ClientCommittedVidPnRef);
@@ -144,7 +144,7 @@ __int64 __fastcall DmmGetClientVidPnTargetModeInfo(
           }
           if ( v12 )
           {
-            *v12 = (int)(*(_DWORD *)(*((_QWORD *)v23 + 18) + 120LL) << 29) >> 29;
+            *(_DWORD *)v12 = (int)(*(_DWORD *)(*((_QWORD *)v23 + 18) + 120LL) << 29) >> 29;
           }
           if ( v13 )
           {

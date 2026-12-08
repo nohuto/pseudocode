@@ -40,7 +40,7 @@ _QWORD *__fastcall FsRtlReleaseAutoExpandPushLockExclusive(signed __int64 *BugCh
   }
   if ( (v3 & 2) != 0 || (v5 = *BugCheckParameter2, v5 != _InterlockedCompareExchange64(BugCheckParameter2, v4, v3)) )
   {
-    ExfReleasePushLock(BugCheckParameter2);
+    ExfReleasePushLock((struct _LIST_ENTRY *)BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

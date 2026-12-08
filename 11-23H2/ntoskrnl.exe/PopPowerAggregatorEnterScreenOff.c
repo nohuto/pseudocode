@@ -23,7 +23,7 @@ struct _KTHREAD *__fastcall PopPowerAggregatorEnterScreenOff(__int64 a1)
   int v1; // edi
   __int128 v2; // xmm1
   __int128 v3; // xmm0
-  BOOL v4; // edi
+  _BOOL8 v4; // rdi
   __int64 MonitorReasonFromPowerEventId; // rax
   __int128 v7; // [rsp+20h] [rbp-19h] BYREF
   __int128 v8; // [rsp+30h] [rbp-9h]

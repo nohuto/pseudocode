@@ -11,6 +11,6 @@ __int64 *__fastcall _lambda_07dc0b08f7c28cade3839607abf97e9d_::_lambda_07dc0b08f
         __int64 *a2)
 {
   *a1 = *a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)a1);
   return a1;
 }

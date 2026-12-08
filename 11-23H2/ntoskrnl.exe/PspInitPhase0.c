@@ -370,7 +370,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                                          0LL,
                                          0LL,
                                          0LL,
-                                         Phase1Initialization,
+                                         (PKSTART_ROUTINE)Phase1Initialization,
                                          StartContext) >= 0 )
                                   {
                                     ObCloseHandle(ThreadHandle, 0);

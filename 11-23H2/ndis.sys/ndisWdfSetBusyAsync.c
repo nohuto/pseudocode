@@ -86,7 +86,7 @@ LABEL_6:
   KeReleaseSpinLock((PKSPIN_LOCK)v5, NewIrql);
   if ( v15 && v11 )
   {
-    ndisWdfAcquirePowerReferenceHelper((struct _NDIS_MINIPORT_BLOCK *)a1, 0, 1u);
+    ndisWdfAcquirePowerReferenceHelper((struct _NDIS_MINIPORT_BLOCK *)a1, 0, 1);
   }
   if ( v7 )
   {

@@ -27,7 +27,7 @@ __int64 __fastcall MiFreePartitionTree(__int64 a1, __int64 *a2, __int16 a3, int 
     {
       return (unsigned int)v8;
     }
-    RtlAvlRemoveNode(a2, *a2);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)a2, *a2);
     if ( a4 )
     {
       v8 = MiFreePartitionNodePages(a1, v9, a3);
@@ -62,6 +62,6 @@ LABEL_11:
   }
   v11 = 0;
 LABEL_13:
-  RtlAvlInsertNodeEx(a2, (unsigned __int64)v10, v11, v9);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)a2, (unsigned __int64)v10, v11, v9);
   return (unsigned int)v8;
 }

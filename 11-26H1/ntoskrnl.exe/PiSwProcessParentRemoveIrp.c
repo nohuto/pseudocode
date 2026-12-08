@@ -13,16 +13,16 @@
  *     PiSwProcessRemove
  */
 
-void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
+void __fastcall PiSwProcessParentRemoveIrp(PDEVICE_OBJECT a1)
 {
   char *v1; // r14
-  __int64 v3; // rbx
+  PVOID DeviceNode; // rbx
   __int64 v4; // rdi
   __int64 *v5; // rsi
   __int64 *v6; // rax
   struct _DEVICE_OBJECT *v7; // r13
   __int64 *DeviceExtension; // r15
-  char *DeviceNode; // rcx
+  char *v9; // rcx
   char *v10; // rax
   __int64 v11; // rax
   __int64 SwDevice; // rax
@@ -37,26 +37,26 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
   v1 = 0LL;
   if ( a1 )
   {
-    v3 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+    DeviceNode = a1->DeviceObjectExtension->DeviceNode;
   }
   else
   {
-    v3 = 0LL;
+    DeviceNode = 0LL;
   }
-  v4 = (v3 + 40) & -(__int64)(v3 != 0);
+  v4 = ((unsigned __int64)DeviceNode + 40) & -(__int64)(DeviceNode != 0LL);
   PiSwLock();
   v5 = (__int64 *)PiSwGlobalPdoAssociationList;
   while ( v5 != &PiSwGlobalPdoAssociationList )
   {
     v6 = v5;
     v5 = (__int64 *)*v5;
-    if ( v6[2] == a1 )
+    if ( (PDEVICE_OBJECT)v6[2] == a1 )
     {
       v7 = (struct _DEVICE_OBJECT *)v6[3];
       DeviceExtension = (__int64 *)v7->DeviceExtension;
-      DeviceNode = (char *)v7->DeviceObjectExtension->DeviceNode;
-      v10 = DeviceNode + 40;
-      if ( !DeviceNode )
+      v9 = (char *)v7->DeviceObjectExtension->DeviceNode;
+      v10 = v9 + 40;
+      if ( !v9 )
       {
         v10 = v1;
       }
@@ -74,8 +74,8 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
         }
         if ( v4 )
         {
-          v15 = v3 + 48;
-          if ( !v3 )
+          v15 = (__int64)DeviceNode + 48;
+          if ( !DeviceNode )
           {
             v15 = 8LL;
           }
@@ -116,15 +116,15 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
       }
       if ( (DeviceExtension[1] & 0x20) == 0 )
       {
-        PiSwProcessRemove((__int64)v7, 0);
+        PiSwProcessRemove(v7, 0);
       }
       PiSwDestroyDeviceObject(v7);
     }
   }
   if ( v4 )
   {
-    v11 = v3 + 48;
-    if ( !v3 )
+    v11 = (__int64)DeviceNode + 48;
+    if ( !DeviceNode )
     {
       v11 = 8LL;
     }
@@ -133,7 +133,7 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
       SwDevice = PiSwFindSwDevice(*(wchar_t **)v11);
       if ( !SwDevice || (*(_DWORD *)(SwDevice + 4) & 1) == 0 && !*(_DWORD *)(SwDevice + 180) )
       {
-        PiSwCloseDescendants((v3 + 40) & -(__int64)(v3 != 0), 1);
+        PiSwCloseDescendants(((unsigned __int64)DeviceNode + 40) & -(__int64)(DeviceNode != 0LL), 1);
       }
     }
   }

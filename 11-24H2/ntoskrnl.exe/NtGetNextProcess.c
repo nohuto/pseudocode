@@ -102,7 +102,7 @@ NTSTATUS NtGetNextProcess(
       {
         goto LABEL_13;
       }
-      PspLockUnlockProcessExclusive(v14, (__int64)CurrentThread);
+      PspLockUnlockProcessExclusive(v14, CurrentThread);
       if ( (*(_DWORD *)(v14 + 500) & 0x4000000) != 0 )
       {
         break;

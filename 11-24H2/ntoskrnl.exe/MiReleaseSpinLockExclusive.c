@@ -314,7 +314,7 @@ __int64 __fastcall MiReleaseSpinLockExclusive(_DWORD *a1, unsigned __int8 a2)
   v2 = a2;
   if ( a2 == 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       *a1 = 0;
@@ -326,7 +326,7 @@ __int64 __fastcall MiReleaseSpinLockExclusive(_DWORD *a1, unsigned __int8 a2)
   }
   else
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       *a1 = 0;
@@ -337,7 +337,7 @@ __int64 __fastcall MiReleaseSpinLockExclusive(_DWORD *a1, unsigned __int8 a2)
     }
     if ( KiIrqlFlags )
     {
-      result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
     }
     __writecr8(v2);
   }

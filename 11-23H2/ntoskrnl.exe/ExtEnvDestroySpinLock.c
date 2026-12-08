@@ -11,9 +11,9 @@
 void __fastcall ExtEnvDestroySpinLock(_QWORD *a1)
 {
   KIRQL v2; // al
-  __int64 v3; // rdx
+  _QWORD *v3; // rdx
   unsigned __int64 v4; // rbx
-  _QWORD *v5; // rax
+  _QWORD **v5; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -21,15 +21,15 @@ void __fastcall ExtEnvDestroySpinLock(_QWORD *a1)
   bool v10; // zf
 
   v2 = KeAcquireSpinLockRaiseToDpc(&ExtEnvAllocationLock);
-  v3 = *a1;
+  v3 = (_QWORD *)*a1;
   v4 = v2;
-  v5 = (_QWORD *)a1[1];
-  if ( *(_QWORD **)(*a1 + 8LL) != a1 || (_QWORD *)*v5 != a1 )
+  v5 = (_QWORD **)a1[1];
+  if ( *(_QWORD **)(*a1 + 8LL) != a1 || *v5 != a1 )
   {
     __fastfail(3u);
   }
   *v5 = v3;
-  *(_QWORD *)(v3 + 8) = v5;
+  v3[1] = v5;
   KxReleaseSpinLock((volatile signed __int64 *)&ExtEnvAllocationLock);
   if ( (_DWORD)KiIrqlFlags )
   {

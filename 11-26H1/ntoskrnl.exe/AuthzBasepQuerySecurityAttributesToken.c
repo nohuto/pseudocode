@@ -19,12 +19,12 @@ __int64 __fastcall AuthzBasepQuerySecurityAttributesToken(
         unsigned int a3,
         _OWORD *a4,
         unsigned int Size,
-        _DWORD *a6)
+        _RTL_ELEVATION_FLAGS *a6)
 {
-  _DWORD *v6; // r12
+  _RTL_ELEVATION_FLAGS *v6; // r12
   _OWORD *v7; // r13
   unsigned __int64 v8; // rsi
-  _DWORD *v10; // rbp
+  unsigned int *v10; // rbp
   unsigned __int64 v11; // r10
   unsigned int i; // eax
   unsigned __int16 v13; // dx
@@ -32,12 +32,12 @@ __int64 __fastcall AuthzBasepQuerySecurityAttributesToken(
   unsigned __int64 v15; // rax
   unsigned __int64 v16; // rdi
   unsigned int v17; // r13d
-  _QWORD **v18; // r14
+  unsigned int *v18; // r14
   const UNICODE_STRING *v19; // rbp
-  _QWORD *j; // rbx
+  unsigned int *j; // rbx
   const void **v21; // rcx
   char v22; // al
-  const void **v23; // rax
+  unsigned int *v23; // rax
   char v24; // r12
   const void **v25; // rbx
   __int64 v26; // rcx
@@ -47,14 +47,14 @@ __int64 __fastcall AuthzBasepQuerySecurityAttributesToken(
   unsigned int *v30; // r14
   unsigned __int64 v31; // rcx
   unsigned __int64 v32; // rdx
-  __int64 *v33; // [rsp+30h] [rbp-48h] BYREF
-  const void **v34; // [rsp+38h] [rbp-40h]
+  unsigned int *v33; // [rsp+30h] [rbp-48h] BYREF
+  unsigned int *v34; // [rsp+38h] [rbp-40h]
 
   v6 = a6;
   v7 = a4;
   v8 = a3;
   v10 = a1;
-  *a6 = 0;
+  a6->Flags = 0;
   v11 = *a1;
   if ( (_DWORD)v11 )
   {
@@ -84,19 +84,19 @@ __int64 __fastcall AuthzBasepQuerySecurityAttributesToken(
         if ( v15 < 0xFFFFFFFFFFFFFFF0uLL )
         {
           v17 = 0;
-          v34 = (const void **)(a1 + 8);
-          v18 = (_QWORD **)(a1 + 2);
+          v34 = a1 + 8;
+          v18 = a1 + 2;
           while ( v17 < (unsigned int)v8 )
           {
             v33 = 0LL;
             v19 = (const UNICODE_STRING *)(a2 + 16LL * v17);
-            for ( j = *v18; j != v18; j = (_QWORD *)*j )
+            for ( j = *(unsigned int **)v18; j != v18; j = *(unsigned int **)j )
             {
               v33 = j;
-              v21 = (const void **)(j + 4);
+              v21 = (const void **)(j + 8);
               if ( KeGetCurrentIrql() >= 2u )
               {
-                v22 = AuthzBasepEqualUnicodeStringCaseSensitive(v21, (__int64)v19);
+                v22 = AuthzBasepEqualUnicodeStringCaseSensitive(v21, v19);
               }
               else
               {
@@ -111,10 +111,10 @@ LABEL_44:
             }
             v23 = v34;
             v24 = 0;
-            v25 = (const void **)*v34;
-            while ( v25 != v23 )
+            v25 = *(const void ***)v34;
+            while ( v25 != (const void **)v23 )
             {
-              v33 = (__int64 *)(v25 - 2);
+              v33 = (unsigned int *)(v25 - 2);
               if ( ((_DWORD)v25[5] & 1) == 0 && AuthzBasepEqualUnicodeString(v25 + 2, v19) )
               {
                 goto LABEL_44;
@@ -137,7 +137,7 @@ LABEL_22:
             {
               return 3221225621LL;
             }
-            v33 = (__int64 *)(v32 + *(unsigned __int16 *)(v26 + 32));
+            v33 = (unsigned int *)(v32 + *(unsigned __int16 *)(v26 + 32));
             result = AuthzBasepGetSecurityAttributeValueCopyoutBufferSize(v26, (unsigned __int64 *)&v33);
             if ( (int)result < 0 )
             {
@@ -156,14 +156,14 @@ LABEL_37:
           }
           if ( Size < v16 )
           {
-            *v6 = v16;
+            v6->Flags = v16;
             return 3221225507LL;
           }
           else
           {
             memset_0(v7, 0, Size);
             result = AuthzBasepCopyoutSecurityAttributes(v10, a2, v8, v7, Size);
-            *v6 = v16;
+            v6->Flags = v16;
           }
           return result;
         }
@@ -186,7 +186,7 @@ LABEL_37:
             {
               return 3221225621LL;
             }
-            v33 = (__int64 *)(v31 + *(unsigned __int16 *)(v29 + 32));
+            v33 = (unsigned int *)(v31 + *(unsigned __int16 *)(v29 + 32));
             result = AuthzBasepGetSecurityAttributeValueCopyoutBufferSize(v29, (unsigned __int64 *)&v33);
             if ( (int)result < 0 )
             {
@@ -211,6 +211,6 @@ LABEL_37:
     *a4 = 0LL;
     *(_WORD *)a4 = 1;
   }
-  *a6 = 16;
+  a6->Flags = 16;
   return result;
 }

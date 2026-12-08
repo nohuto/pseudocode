@@ -34,7 +34,7 @@ __int64 __fastcall GreGetRandomRgn(__int64 a1, __int64 a2, int a3)
   DC *v18[8]; // [rsp+50h] [rbp-B0h] BYREF
   _QWORD v19[8]; // [rsp+90h] [rbp-70h] BYREF
   _BYTE v20[128]; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 v21; // [rsp+188h] [rbp+88h] BYREF
+  struct _POINTL v21; // [rsp+188h] [rbp+88h] BYREF
 
   DCOBJ::DCOBJ((DCOBJ *)v18, a1);
   if ( !v18[0] )
@@ -127,7 +127,7 @@ LABEL_22:
   {
     wil::details::lambda_call<_lambda_d4ac050843a32da14874304f2689d2a8_>::~lambda_call<_lambda_d4ac050843a32da14874304f2689d2a8_>(v16);
     v21 = 0LL;
-    if ( (unsigned int)UserGetRedirectedWindowOrigin(a1, (__int64)&v21)
+    if ( (unsigned int)UserGetRedirectedWindowOrigin(a1, &v21)
       && (unsigned int)RGNOBJ::bOffset((__int64)v19, (__int64)&v21) )
     {
       v9 = 1;

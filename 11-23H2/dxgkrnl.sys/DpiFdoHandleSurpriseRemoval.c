@@ -13,7 +13,7 @@
 NTSTATUS __fastcall DpiFdoHandleSurpriseRemoval(__int64 a1, _IRP *a2)
 {
   __int64 v2; // rdi
-  int IsDevicePresent; // r14d
+  NTSTATUS IsDevicePresent; // r14d
   int v6; // ecx
   __int64 v7; // rsi
   __int64 v8; // rax
@@ -99,7 +99,7 @@ NTSTATUS __fastcall DpiFdoHandleSurpriseRemoval(__int64 a1, _IRP *a2)
   KeLeaveCriticalRegion();
   if ( (unsigned int)(*(_DWORD *)(v2 + 240) - 1) <= 1 )
   {
-    DpiFdoHandleStopDevice(a1, (__int64)a2);
+    DpiFdoHandleStopDevice((PDEVICE_OBJECT)a1, a2);
   }
   ++a2->CurrentLocation;
   ++a2->Tail.Overlay.CurrentStackLocation;

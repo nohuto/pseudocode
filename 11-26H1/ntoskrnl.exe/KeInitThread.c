@@ -127,7 +127,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   }
   else
   {
-    IdealNodeNumberProcess = KeGetIdealNodeNumberProcess(*(_QWORD *)(a2 + 48));
+    IdealNodeNumberProcess = KeGetIdealNodeNumberProcess(*(_KPROCESS **)(a2 + 48));
   }
   v34 = IdealNodeNumberProcess;
   v12 = 0LL;

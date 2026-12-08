@@ -28,7 +28,7 @@ ULONG __fastcall McTemplateU0tu_EventWriteTransfer(__int64 a1, __int64 a2, __int
   v11 = 0;
   v10 = 1;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &CustomDurationRejectMonitorConfiguration,
            a3,
            3u,

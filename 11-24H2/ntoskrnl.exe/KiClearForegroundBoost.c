@@ -10,15 +10,15 @@
  *     <none>
  */
 
-__int64 __fastcall KiClearForegroundBoost(__int64 a1)
+__int64 __fastcall KiClearForegroundBoost(struct _KTHREAD *a1)
 {
   __int64 result; // rax
 
-  if ( (*(_BYTE *)(a1 + 518) & 0xF) != 0 )
+  if ( (a1->PriorityDecrement & 0xF) != 0 )
   {
-    *(_DWORD *)(a1 + 872) = SharedUserData.TickCount.LowPart;
+    a1->ForegroundLossTime = SharedUserData.TickCount.LowPart;
     result = 65520LL;
-    *(_WORD *)(a1 + 518) &= 0xFFF0u;
+    a1->PriorityDecrement &= 0xFFF0u;
   }
   return result;
 }

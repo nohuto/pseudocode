@@ -276,7 +276,7 @@ NTSTATUS NtQueryInformationProcess(
   __int64 v172; // r8
   BOOLEAN IsCurrentThreadInServerSilo; // al
   PVOID v174; // rbx
-  PESILO EffectiveServerSilo; // rax
+  _EJOB *EffectiveServerSilo; // rax
   unsigned __int64 v176; // rax
   int v177; // eax
   int v178; // eax
@@ -395,7 +395,7 @@ NTSTATUS NtQueryInformationProcess(
   int v291; // [rsp+670h] [rbp-4B8h]
   __int64 v292; // [rsp+6D8h] [rbp-450h]
   __int64 v293; // [rsp+6F0h] [rbp-438h]
-  _DWORD v294[36]; // [rsp+700h] [rbp-428h] BYREF
+  unsigned int v294[36]; // [rsp+700h] [rbp-428h] BYREF
   unsigned int v295[112]; // [rsp+790h] [rbp-398h] BYREF
   _BYTE v296[256]; // [rsp+950h] [rbp-1D8h] BYREF
 
@@ -2339,7 +2339,7 @@ LABEL_447:
             {
               ProcessHandleInformation = STATUS_PROCESS_IS_TERMINATING;
             }
-            KiLeaveCriticalRegionUnsafe((__int64)v89);
+            KiLeaveCriticalRegionUnsafe(v89);
             v93 = v90;
 LABEL_456:
             ObfDereferenceObject(v93);
@@ -3564,7 +3564,7 @@ LABEL_1011:
             ExfReleasePushLockShared(v138);
           }
           KeAbPostRelease((ULONG_PTR)v138);
-          KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+          KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
           if ( PreviousMode )
           {
             RtlCopyToUser((volatile void *)v6, &v281, 0xCuLL);
@@ -4169,7 +4169,7 @@ LABEL_34:
           if ( !IsCurrentThreadInServerSilo )
           {
             EffectiveServerSilo = PsGetEffectiveServerSilo(*((PESILO *)Object + 84));
-            *(_DWORD *)Source = PsGetSiloIdentifier((__int64)EffectiveServerSilo);
+            *(_DWORD *)Source = PsGetSiloIdentifier(EffectiveServerSilo);
           }
           ObfDereferenceObjectWithTag(v174, 'yQsP');
           if ( PreviousMode )

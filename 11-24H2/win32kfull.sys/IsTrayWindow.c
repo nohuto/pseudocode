@@ -43,7 +43,7 @@ bool __fastcall IsTrayWindow(_QWORD *a1, char a2)
     if ( a1[3] )
     {
       if ( !v2
-        || (v5 = *(_QWORD *)(W32GetUserSessionState() + 21056), (*(_DWORD *)(v5 + 2120) & 8) != 0)
+        || (v5 = *(_QWORD *)(W32GetUserSessionState(a1) + 21056), (*(_DWORD *)(v5 + 2120) & 8) != 0)
         && ((v6 = PtiCurrent(v5, v4),
              ((*((_DWORD *)v6 + 182) | *(_DWORD *)(**((_QWORD **)PtiCurrent(v8, v7) + 64) + 16LL)) & 0x800) != 0)
          || *(_QWORD *)(*(_QWORD *)(a1[3] + 8LL) + 184LL)) )

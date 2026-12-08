@@ -28,7 +28,7 @@ __int64 __fastcall CPlaybackManager::ApplicationChanged(__int64 a1, const WCHAR 
   int v20; // eax
   ULONG UserDataCount[2]; // [rsp+20h] [rbp-C1h]
   _BYTE v22[4]; // [rsp+40h] [rbp-A1h] BYREF
-  unsigned int v23; // [rsp+44h] [rbp-9Dh] BYREF
+  int v23; // [rsp+44h] [rbp-9Dh] BYREF
   unsigned int v24; // [rsp+48h] [rbp-99h] BYREF
   int v25; // [rsp+4Ch] [rbp-95h] BYREF
   void *v26; // [rsp+50h] [rbp-91h] BYREF
@@ -45,9 +45,9 @@ __int64 __fastcall CPlaybackManager::ApplicationChanged(__int64 a1, const WCHAR 
   int v37; // [rsp+ACh] [rbp-35h]
   void **v38; // [rsp+B0h] [rbp-31h]
   __int64 v39; // [rsp+B8h] [rbp-29h]
-  unsigned int *v40; // [rsp+C0h] [rbp-21h]
+  __int64 *v40; // [rsp+C0h] [rbp-21h]
   __int64 v41; // [rsp+C8h] [rbp-19h]
-  unsigned int *v42; // [rsp+D0h] [rbp-11h]
+  int *v42; // [rsp+D0h] [rbp-11h]
   __int64 v43; // [rsp+D8h] [rbp-9h]
   wil::details::in1diag3 *retaddr; // [rsp+138h] [rbp+57h]
 
@@ -71,7 +71,7 @@ __int64 __fastcall CPlaybackManager::ApplicationChanged(__int64 a1, const WCHAR 
     v18 = v27;
     v29 = v26;
     v42 = &v23;
-    v40 = (unsigned int *)&v28;
+    v40 = &v28;
     v38 = &v29;
     v23 = a5;
     v28 = a4;
@@ -140,7 +140,7 @@ __int64 __fastcall CPlaybackManager::ApplicationChanged(__int64 a1, const WCHAR 
       {
         v24 = v23;
         v29 = v26;
-        v40 = &v24;
+        v40 = (__int64 *)&v24;
         v38 = &v29;
         v13 = v27;
         v41 = 4LL;

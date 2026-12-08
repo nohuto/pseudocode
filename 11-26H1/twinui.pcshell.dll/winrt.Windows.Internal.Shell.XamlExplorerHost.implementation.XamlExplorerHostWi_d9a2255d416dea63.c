@@ -34,7 +34,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     &v6,
     a2->lpVtbl);
   winrt::impl::consume_Windows_UI_Xaml_Hosting_IDesktopWindowXamlSource<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::Content(
-    (__int64 *)this + 6,
+    (struct IUnknown *)this + 6,
     &v6);
   if ( v6 )
   {

@@ -57,7 +57,7 @@ void __fastcall CMonitorTransform::UpdateSize(CMonitorTransform *this, const str
   __int64 v36; // r8
   __int64 v37; // rdx
   bool v38; // al
-  unsigned __int64 v39; // [rsp+28h] [rbp-69h] BYREF
+  struct D2D_SIZE_U v39; // [rsp+28h] [rbp-69h] BYREF
   float v40; // [rsp+30h] [rbp-61h]
   float v41; // [rsp+34h] [rbp-5Dh]
   float v42[4]; // [rsp+38h] [rbp-59h] BYREF
@@ -94,8 +94,8 @@ void __fastcall CMonitorTransform::UpdateSize(CMonitorTransform *this, const str
   v7 = *((_BYTE *)this + 285) & 0xE9;
   *((_BYTE *)this + 284) = -86;
   *((_BYTE *)this + 285) = v7 | 0x29;
-  v39 = (unsigned __int64)*a2;
-  v39 = *((_QWORD *)this + 9);
+  v39 = *a2;
+  v39 = (struct D2D_SIZE_U)*((_QWORD *)this + 9);
   if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty((_DWORD *)this + 10) )
   {
     *v9 = 0;
@@ -173,7 +173,7 @@ LABEL_10:
   *(_OWORD *)((char *)this + 56) = v30;
   *(float *)&v31 = (float)(int)v29;
   LODWORD(v29) = *((_DWORD *)this + 12);
-  v39 = __PAIR64__((float)*((int *)this + 11), v31);
+  v39 = (struct D2D_SIZE_U)__PAIR64__((float)*((int *)this + 11), v31);
   v32 = (float)(int)v29;
   LODWORD(v29) = *((_DWORD *)this + 13);
   v40 = v32;
@@ -197,11 +197,11 @@ LABEL_10:
   CMILMatrix::Transform2DBoundsHelper<0>((__int64)v4, v14, &v45.left);
   v38 = IsPixelAligned(&v45, v37, a3);
   v42[0] = 0.0;
-  LODWORD(v39) = 0;
+  v39.width = 0;
   *((_BYTE *)this + 292) = v38;
   CMILMatrix::Get2DScaleDimensions((CMILMatrix *)v4, v42, (float *)&v39);
   if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v42[0] - *(float *)this) & _xmm) > 0.0000011920929
-    || COERCE_FLOAT(COERCE_UNSIGNED_INT(*(float *)&v39 - *(float *)this) & _xmm) > 0.0000011920929 )
+    || COERCE_FLOAT(COERCE_UNSIGNED_INT(*(float *)&v39.width - *(float *)this) & _xmm) > 0.0000011920929 )
   {
     v5 = 1;
   }

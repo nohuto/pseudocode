@@ -52,7 +52,7 @@ __int64 __fastcall NtfsSetZeroOnDeallocate(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v19,
                        v21,
                        (__int64)&v24,

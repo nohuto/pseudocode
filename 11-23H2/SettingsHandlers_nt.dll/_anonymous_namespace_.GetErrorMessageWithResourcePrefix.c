@@ -50,7 +50,7 @@ __m128i *__fastcall anonymous_namespace_::GetErrorMessageWithResourcePrefix(__m1
   WCHAR *v27; // rax
   void **v28; // rax
   HSTRING string[2]; // [rsp+20h] [rbp-E0h] BYREF
-  _BYTE v31[16]; // [rsp+30h] [rbp-D0h] BYREF
+  char v31[16]; // [rsp+30h] [rbp-D0h] BYREF
   char v32[240]; // [rsp+40h] [rbp-C0h] BYREF
   __m128i v33; // [rsp+130h] [rbp+30h] BYREF
   __m128i si128; // [rsp+140h] [rbp+40h]

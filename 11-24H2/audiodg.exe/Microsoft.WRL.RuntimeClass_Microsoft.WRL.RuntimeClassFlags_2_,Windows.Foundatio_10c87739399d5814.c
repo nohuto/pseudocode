@@ -12,7 +12,7 @@ void *__fastcall Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<
         char a2)
 {
   *((_DWORD *)Block + 11) = -1073741823;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)Block + 4);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)Block + 4);
   if ( (a2 & 1) != 0 )
   {
     operator delete(Block);

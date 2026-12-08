@@ -88,7 +88,7 @@ void __fastcall CcCompleteAsyncReadWorker(__int64 a1)
       }
       if ( (v14 & 2) != 0 || (v16 = *v5, v16 != _InterlockedCompareExchange64((volatile signed __int64 *)v5, v15, v14)) )
       {
-        ExfReleasePushLock(v5);
+        ExfReleasePushLock((struct _LIST_ENTRY *)v5);
       }
       KeAbPostRelease((ULONG_PTR)v5);
     }

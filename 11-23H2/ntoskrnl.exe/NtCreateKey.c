@@ -17,7 +17,7 @@ NTSTATUS NtCreateKey(
         ULONG CreateOptions,
         PULONG Disposition)
 {
-  ULONG_PTR v7; // r8
+  POBJECT_ATTRIBUTES v7; // r8
   __int64 v8; // r9
   HANDLE *v9; // r10
   NTSTATUS v10; // r8d

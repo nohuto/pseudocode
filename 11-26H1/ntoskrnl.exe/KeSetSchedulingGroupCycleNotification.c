@@ -16,7 +16,7 @@ __int64 __fastcall KeSetSchedulingGroupCycleNotification(__int64 a1, __int64 a2,
   unsigned int v9; // r14d
   __int64 v10; // rbp
   __int64 result; // rax
-  unsigned int v12; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+70h] [rbp+8h] BYREF
 
   v3 = 0LL;
   *(_QWORD *)(a1 + 32) = 0LL;
@@ -38,7 +38,7 @@ __int64 __fastcall KeSetSchedulingGroupCycleNotification(__int64 a1, __int64 a2,
       do
       {
         v10 = KiProcessorBlock[v9];
-        v12 = v3;
+        v12.Value = v3;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 48), 0LL) )
         {
           do

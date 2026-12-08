@@ -11,7 +11,7 @@
 
 _BYTE *__fastcall RtlpSameFunction(_BYTE *a1, __int64 a2, unsigned __int64 a3)
 {
-  __int64 v3; // rbx
+  _BYTE *v3; // rbx
   _BYTE *v5; // rbp
   PRUNTIME_FUNCTION v6; // rax
   unsigned __int64 v7; // rdi
@@ -34,7 +34,7 @@ _BYTE *__fastcall RtlpSameFunction(_BYTE *a1, __int64 a2, unsigned __int64 a3)
   }
   v9 = 0LL;
   v10 = 0LL;
-  v6 = (PRUNTIME_FUNCTION)RtlpLookupFunctionEntryForStackWalks(a3, &v9);
+  v6 = (PRUNTIME_FUNCTION)RtlpLookupFunctionEntryForStackWalks(a3, (__int64)&v9);
   if ( !v6 )
   {
     return 0LL;
@@ -45,5 +45,5 @@ LABEL_4:
   {
     return v5;
   }
-  return (_BYTE *)v3;
+  return v3;
 }

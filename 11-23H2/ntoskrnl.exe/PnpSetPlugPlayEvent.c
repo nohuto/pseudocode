@@ -11,15 +11,15 @@
  *     PnpInsertEventInQueue
  */
 
-void __fastcall PnpSetPlugPlayEvent(__int128 *a1, _QWORD *a2)
+void __fastcall PnpSetPlugPlayEvent(GUID *a1, _QWORD *a2)
 {
-  void *v2; // rbp
+  _QWORD *v2; // rbp
   __int64 v4; // rsi
   int v5; // r14d
-  _DWORD *DeviceEventEntry; // rax
+  GUID *DeviceEventEntry; // rax
   __int64 v7; // rbx
-  __int128 v8; // xmm0
-  void *v9; // rcx
+  GUID v8; // xmm0
+  GUID *v9; // rcx
   __int64 v10; // rax
   __int64 v11; // rax
   __int64 v12; // rax
@@ -31,18 +31,18 @@ void __fastcall PnpSetPlugPlayEvent(__int128 *a1, _QWORD *a2)
     if ( v4 )
     {
       v5 = *(unsigned __int16 *)(v4 + 40) + 80;
-      DeviceEventEntry = PnpCreateDeviceEventEntry((unsigned int)*(unsigned __int16 *)(v4 + 40) + 192);
+      DeviceEventEntry = (GUID *)PnpCreateDeviceEventEntry((unsigned int)*(unsigned __int16 *)(v4 + 40) + 192);
       v7 = (__int64)DeviceEventEntry;
       if ( DeviceEventEntry )
       {
         v8 = *a1;
-        DeviceEventEntry[37] = v5;
-        v9 = DeviceEventEntry + 40;
-        *((_OWORD *)DeviceEventEntry + 7) = v8;
-        v10 = *(_QWORD *)a1 - *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1;
-        if ( *(_QWORD *)a1 == *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1 )
+        *(_DWORD *)&DeviceEventEntry[9].Data2 = v5;
+        v9 = DeviceEventEntry + 10;
+        DeviceEventEntry[7] = v8;
+        v10 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1;
+        if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1 )
         {
-          v10 = *((_QWORD *)a1 + 1) - *(_QWORD *)GUID_DEVICE_ENUMERATED.Data4;
+          v10 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_DEVICE_ENUMERATED.Data4;
         }
         if ( v10 )
         {
@@ -54,19 +54,19 @@ void __fastcall PnpSetPlugPlayEvent(__int128 *a1, _QWORD *a2)
         }
         memmove(v9, *(const void **)(v4 + 48), *(unsigned __int16 *)(v4 + 40));
         *(_WORD *)(v7 + 2 * ((unsigned __int64)*(unsigned __int16 *)(v4 + 40) >> 1) + 160) = 0;
-        v11 = *(_QWORD *)a1 - *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1;
-        if ( *(_QWORD *)a1 == *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1 )
+        v11 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1;
+        if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_DEVICE_ENUMERATED.Data1 )
         {
-          v11 = *((_QWORD *)a1 + 1) - *(_QWORD *)GUID_DEVICE_ENUMERATED.Data4;
+          v11 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_DEVICE_ENUMERATED.Data4;
         }
         if ( !v11 )
         {
           goto LABEL_11;
         }
-        v12 = *(_QWORD *)a1 - *(_QWORD *)&GUID_DEVICE_ARRIVAL.Data1;
-        if ( *(_QWORD *)a1 == *(_QWORD *)&GUID_DEVICE_ARRIVAL.Data1 )
+        v12 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_DEVICE_ARRIVAL.Data1;
+        if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_DEVICE_ARRIVAL.Data1 )
         {
-          v12 = *((_QWORD *)a1 + 1) - *(_QWORD *)GUID_DEVICE_ARRIVAL.Data4;
+          v12 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_DEVICE_ARRIVAL.Data4;
         }
         if ( v12 )
         {

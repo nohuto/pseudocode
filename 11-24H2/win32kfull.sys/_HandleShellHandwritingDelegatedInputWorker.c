@@ -17,7 +17,7 @@ struct tagQMSG *__fastcall _HandleShellHandwritingDelegatedInputWorker(
         int a2,
         struct tagQMSG *a3)
 {
-  __int64 v3; // r15
+  struct tagQMSG *v3; // r15
   __int64 v7; // rdx
   __int64 v8; // rcx
   __int64 CurrentThreadWin32Thread; // rax
@@ -35,7 +35,7 @@ struct tagQMSG *__fastcall _HandleShellHandwritingDelegatedInputWorker(
   __int64 v22; // rbx
   __int64 UserSessionState; // rax
 
-  v3 = *(_QWORD *)a3;
+  v3 = *(struct tagQMSG **)a3;
   AtomicExecutionCheck::EnforceConsistency(a1);
   CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v8, v7);
   v10 = CurrentThreadWin32Thread;
@@ -44,7 +44,7 @@ struct tagQMSG *__fastcall _HandleShellHandwritingDelegatedInputWorker(
   if ( (*((_DWORD *)a3 + 25) & 0x100) != 0 )
   {
     *(_DWORD *)(CurrentThreadWin32Thread + 28) = v11;
-    return (struct tagQMSG *)v3;
+    return v3;
   }
   InputTraceLogging::DManip::ShellHandwritingDelegationHandleDelegatedInput(a3, a2);
   v13 = 1;
@@ -111,5 +111,5 @@ LABEL_22:
   }
 LABEL_10:
   --*(_DWORD *)(v10 + 28);
-  return (struct tagQMSG *)v3;
+  return v3;
 }

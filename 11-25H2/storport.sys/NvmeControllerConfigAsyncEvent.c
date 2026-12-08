@@ -51,6 +51,6 @@ __int64 __fastcall NvmeControllerConfigAsyncEvent(_SLIST_HEADER *SystemArgument2
   {
     *((_DWORD *)&SystemArgument2[76].HeaderX64 + 2) = v7;
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v4);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v4);
   return (unsigned int)v9;
 }

@@ -13,6 +13,6 @@ char __fastcall _lambda_f9dc8761ee54d92b524f30b2e209fb0b_::_lambda_invoker_cdecl
 
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v2,
-    a1[1]);
+    (RTL_SRWLOCK *)a1[1]);
   return winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::cancel_asynchronously(&v2);
 }

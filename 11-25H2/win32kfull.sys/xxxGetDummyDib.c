@@ -16,12 +16,12 @@
 
 void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBDATA *a2)
 {
-  __int64 ClipboardData; // rdi
+  void *ClipboardData; // rdi
   struct tagCLIP *ClipFormat; // rax
   void *result; // rax
   struct tagCLIP *v7; // rax
   Gre::Base *v8; // r15
-  __int64 v9; // rbx
+  void *v9; // rbx
   unsigned int v10; // ebp
   struct tagBITMAPINFOHEADER *v11; // rax
   struct tagBITMAPINFOHEADER *v12; // rdi
@@ -34,7 +34,7 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
   ClipboardData = 0LL;
   if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21056) + 7004LL) & 1) != 0 )
   {
-    ClipboardData = xxxGetClipboardData(a1, 9u);
+    ClipboardData = xxxGetClipboardData((struct tagTHREADINFO **)a1, 9u, (__int64)a2);
     if ( !ClipboardData )
     {
       return 0LL;
@@ -45,7 +45,7 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
   {
     if ( *((_QWORD *)ClipFormat + 1) != 2LL )
     {
-      result = (void *)xxxGetClipboardData(a1, 0x11u);
+      result = xxxGetClipboardData((struct tagTHREADINFO **)a1, 0x11u, (__int64)a2);
       if ( result )
       {
         *(_DWORD *)a2 = 17;
@@ -63,7 +63,7 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
   {
     return 0LL;
   }
-  v8 = (Gre::Base *)xxxGetClipboardData(a1, 2u);
+  v8 = (Gre::Base *)xxxGetClipboardData((struct tagTHREADINFO **)a1, 2u, (__int64)a2);
   if ( !v8 )
   {
     return 0LL;
@@ -73,12 +73,12 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
   v17 = 0;
   if ( (unsigned int)Feature_1321969976__private_IsEnabledDeviceUsageNoInline() )
   {
-    v11 = xxxBMPtoDIB(v8, ClipboardData, &v17);
+    v11 = xxxBMPtoDIB(v8, (__int64)ClipboardData, &v17);
     v10 = v17;
   }
   else
   {
-    v11 = xxxBMPtoDIB(v8, ClipboardData, 0LL);
+    v11 = xxxBMPtoDIB(v8, (__int64)ClipboardData, 0LL);
   }
   v12 = v11;
   if ( v11 )
@@ -92,7 +92,7 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
       Win32FreePool(v12);
       return 0LL;
     }
-    v9 = ConvertMemHandle(v12, v10, v13);
+    v9 = (void *)ConvertMemHandle(v12, v10, v13);
     Win32FreePool(v12);
     if ( v9 )
     {
@@ -106,7 +106,7 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
       }
       else
       {
-        v16 = HMValidateHandleNoRip(v9, 6);
+        v16 = HMValidateHandleNoRip((__int64)v9, 6);
         if ( v16 )
         {
           HMUnlockDestroyObject(v16);
@@ -115,5 +115,5 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
       }
     }
   }
-  return (void *)v9;
+  return v9;
 }

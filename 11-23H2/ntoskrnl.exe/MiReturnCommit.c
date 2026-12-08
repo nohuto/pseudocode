@@ -152,7 +152,7 @@ void __fastcall MiReturnCommit(__int64 a1, unsigned __int64 a2)
     }
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 16424), &LockHandle);
     v2 = MiRestockOverCommit(a1, v2);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -169,7 +169,7 @@ void __fastcall MiReturnCommit(__int64 a1, unsigned __int64 a2)
         SchedulerAssist[5] &= v14;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -177,7 +177,7 @@ void __fastcall MiReturnCommit(__int64 a1, unsigned __int64 a2)
     if ( v2 )
     {
 LABEL_27:
-      if ( (_UNKNOWN *)a1 == &MiSystemPartition
+      if ( (unsigned __int16 *)a1 == MiSystemPartition
         && (v4 = KeGetCurrentPrcb(),
             _m_prefetchw((const void *)&v4->CachedCommit),
             CachedCommit = v4->CachedCommit,

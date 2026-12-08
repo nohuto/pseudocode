@@ -122,7 +122,7 @@ __int64 __fastcall LdrpFindLoadedDll(UNICODE_STRING *a1, __int64 a2, _QWORD *a3)
   if ( (v9 & 0x200) != 0 )
   {
     String1_8 = 0LL;
-    LdrpGetBaseNameFromFullName((__int64)&v31, (__int64)&String1_8);
+    LdrpGetBaseNameFromFullName(&v31, &String1_8);
     v10 = LdrpHashUnicodeString(&String1_8.Length);
     RtlAcquireSRWLockShared(&LdrpModuleDatatableLock);
     LoadedDllByNameLockHeld = LdrpFindLoadedDllByNameLockHeld(&String1_8, &v31, v9, a3, v10);
@@ -179,7 +179,7 @@ __int64 __fastcall LdrpFindLoadedDll(UNICODE_STRING *a1, __int64 a2, _QWORD *a3)
   String1_8 = 0LL;
   if ( v29 )
   {
-    v20 = LdrpResolveDllName((__m128i *)&v31, &v34, (__int64)v30, &String1_8, v9);
+    v20 = LdrpResolveDllName((__m128i *)&v31, &v34, v30, &String1_8, v9);
   }
   else
   {

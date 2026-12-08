@@ -12,7 +12,7 @@ __int64 __fastcall lambda_361cfa3d5e5cea750b9169f07fba8378_::_lambda_361cfa3d5e5
         __int64 *a2,
         __int64 a3,
         __int64 a4,
-        __int64 *a5,
+        _EVENT_DATA_DESCRIPTOR *a5,
         __int64 a6,
         _DWORD *a7)
 {
@@ -20,11 +20,11 @@ __int64 __fastcall lambda_361cfa3d5e5cea750b9169f07fba8378_::_lambda_361cfa3d5e5
   __int64 v8; // r11
   __int64 v9; // r9
   __int64 v10; // rax
-  __int64 v11; // rcx
+  ULONGLONG Ptr; // rcx
   __int64 result; // rax
 
   *a1 = *a2;
-  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)a1);
   *(_QWORD *)(v8 + 16) = *(_QWORD *)(v7 + 8);
   *(_QWORD *)(v8 + 24) = *(_QWORD *)(v7 + 16);
   *(_QWORD *)(v8 + 8) = *(_QWORD *)v7;
@@ -40,10 +40,10 @@ __int64 __fastcall lambda_361cfa3d5e5cea750b9169f07fba8378_::_lambda_361cfa3d5e5
   *(_QWORD *)v9 = 0LL;
   *(_QWORD *)(v9 + 16) = 0LL;
   *(_QWORD *)(v9 + 8) = 0LL;
-  v11 = *a5;
+  Ptr = a5->Ptr;
   *(_BYTE *)(v9 + 24) = 1;
   *(_BYTE *)(v8 + 64) = 0;
-  *(_QWORD *)(v8 + 72) = v11;
+  *(_QWORD *)(v8 + 72) = Ptr;
   *(_BYTE *)(v8 + 104) = 0;
   *(_QWORD *)(v8 + 88) = *(_QWORD *)(a6 + 8);
   *(_QWORD *)(v8 + 96) = *(_QWORD *)(a6 + 16);

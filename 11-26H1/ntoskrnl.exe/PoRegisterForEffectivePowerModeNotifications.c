@@ -52,7 +52,7 @@ NTSTATUS PoRegisterForEffectivePowerModeNotifications(
           &WNF_PO_EFFECTIVE_POWER_MODE,
           1,
           0,
-          (__int64)&PopWnfEffectivePowerModeCallback,
+          (__int64)PopWnfEffectivePowerModeCallback,
           (__int64)v10);
   v14 = v16;
   *((_QWORD *)v10 + 3) = v16;

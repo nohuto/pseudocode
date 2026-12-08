@@ -27,11 +27,11 @@ __int64 __fastcall ObpGetObjectSecurity(struct _FILE_OBJECT *SiloContext, PVOID 
   signed __int64 v10; // rax
   signed __int64 v11; // rax
   unsigned int v12; // edx
-  unsigned __int64 v13; // rax
+  void *v13; // rax
   __int64 result; // rax
   PVOID Pool2; // rax
   __int64 (__fastcall *v16)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char); // rax
-  __int16 *v17; // r9
+  PVOID v17; // r9
   int SetSecurityObject; // eax
   int v19; // r12d
   int v20; // eax
@@ -46,7 +46,7 @@ __int64 __fastcall ObpGetObjectSecurity(struct _FILE_OBJECT *SiloContext, PVOID 
   SIZE_T NumberOfBytes; // [rsp+90h] [rbp+8h] BYREF
 
   v8 = ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ LOBYTE(SiloContext[-1].IrpList.Flink) ^ (unsigned __int64)(unsigned __int8)((unsigned __int16)((_WORD)SiloContext - 48) >> 8)];
-  if ( *(_UNKNOWN **)(v8 + 152) != &SeDefaultObjectMethod )
+  if ( *(__int64 (__fastcall **)(__int64, int, unsigned int *, __int64, ULONG *, __int64 *, int, _DWORD *, __int64))(v8 + 152) != SeDefaultObjectMethod )
   {
     v28[0] = 447;
     LODWORD(NumberOfBytes) = ObpDefaultSecurityDescriptorLength;
@@ -58,21 +58,23 @@ __int64 __fastcall ObpGetObjectSecurity(struct _FILE_OBJECT *SiloContext, PVOID 
     }
     *a3 = 1;
     v16 = *(__int64 (__fastcall **)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char))(v8 + 152);
-    v17 = (__int16 *)*a2;
+    v17 = *a2;
+    LOBYTE(v27) = a4;
     v26 = (_DWORD *)(v8 + 76);
     v25 = *(_DWORD *)(v8 + 100);
     p_FileObjectExtension = &SiloContext[-1].FileObjectExtension;
     if ( (char *)v16 == (char *)CmpSecurityMethod )
     {
       SetSecurityObject = CmpSecurityMethod(
-                            (_DWORD)SiloContext,
+                            SiloContext,
                             1,
-                            (unsigned int)v28,
-                            (_DWORD)v17,
-                            (__int64)&NumberOfBytes,
-                            (__int64)p_FileObjectExtension,
+                            v28,
+                            v17,
+                            (ULONG *)&NumberOfBytes,
+                            (ULONG_PTR)p_FileObjectExtension,
                             v25,
-                            (__int64)v26);
+                            v26,
+                            v27);
     }
     else if ( v16 == IopGetSetSecurityObject )
     {
@@ -80,7 +82,7 @@ __int64 __fastcall ObpGetObjectSecurity(struct _FILE_OBJECT *SiloContext, PVOID 
                             SiloContext,
                             1,
                             v28,
-                            v17,
+                            (__int16 *)v17,
                             (PULONG)&NumberOfBytes,
                             (int)p_FileObjectExtension,
                             v25,
@@ -156,12 +158,15 @@ __int64 __fastcall ObpGetObjectSecurity(struct _FILE_OBJECT *SiloContext, PVOID 
   }
   v11 = FileObjectExtension;
   v12 = FileObjectExtension & 0xF;
-  v13 = v11 & 0xFFFFFFFFFFFFFFF0uLL;
+  v13 = (void *)(v11 & 0xFFFFFFFFFFFFFFF0uLL);
   if ( v12 <= 1 && v13 )
   {
-    v13 = ObpReferenceSecurityDescriptorSlow((__int64)&SiloContext[-1].Event.Header.WaitListHead.Blink, v12, v13);
+    v13 = (void *)ObpReferenceSecurityDescriptorSlow(
+                    (__int64)&SiloContext[-1].Event.Header.WaitListHead.Blink,
+                    v12,
+                    (unsigned __int64)v13);
   }
-  *a2 = (PVOID)v13;
+  *a2 = v13;
   *a3 = 0;
   if ( !*a2 && ((*(_BYTE *)(v8 + 66) & 8) != 0 || (BYTE2(SiloContext[-1].IrpList.Flink) & 2) != 0) )
   {

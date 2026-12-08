@@ -16,13 +16,13 @@
 
 unsigned __int64 __fastcall MiFreeSmallPageFromMdl(ULONG_PTR a1, __int16 a2, char a3, __int64 a4)
 {
-  __int64 v5; // r14
+  signed __int64 v5; // r14
   char v7; // di
   ULONG_PTR v8; // r12
   unsigned __int64 v9; // r10
   __int64 v10; // rbx
   unsigned __int8 CurrentIrql; // bp
-  int v12; // r11d
+  __int16 v12; // r11
   int v13; // r8d
   __int64 v14; // r15
   _QWORD *v15; // rcx
@@ -30,11 +30,11 @@ unsigned __int64 __fastcall MiFreeSmallPageFromMdl(ULONG_PTR a1, __int16 a2, cha
   unsigned __int64 v17; // r9
   __int64 v18; // r14
   int v19; // edi
-  __int64 v20; // rdx
+  __int16 v20; // dx
   int v21; // ecx
   unsigned __int64 v22; // rdi
   int v24; // [rsp+20h] [rbp-48h]
-  unsigned int v26; // [rsp+80h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v26; // [rsp+80h] [rbp+18h] BYREF
 
   v5 = 48 * a1;
   v7 = a2;
@@ -48,7 +48,7 @@ unsigned __int64 __fastcall MiFreeSmallPageFromMdl(ULONG_PTR a1, __int16 a2, cha
   {
     if ( (a3 & 8) != 0 )
     {
-      v26 = 0;
+      v26.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
@@ -71,7 +71,7 @@ unsigned __int64 __fastcall MiFreeSmallPageFromMdl(ULONG_PTR a1, __int16 a2, cha
         LOBYTE(a2) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
       }
-      v26 = 0;
+      v26.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
@@ -121,7 +121,7 @@ unsigned __int64 __fastcall MiFreeSmallPageFromMdl(ULONG_PTR a1, __int16 a2, cha
   if ( v15 )
   {
     v18 = 0LL;
-    v20 = 256LL;
+    v20 = 256;
   }
   else
   {
@@ -130,7 +130,7 @@ LABEL_10:
     v19 = v7 & 1;
     if ( v19 && a4 || (a3 & 4) != 0 && (unsigned int)MiGetPfnSlabType(v10) != 9 )
     {
-      if ( (_WORD)v13 == (_WORD)v12 )
+      if ( (_WORD)v13 == v12 )
       {
         *(_DWORD *)(v10 + 32) = *(_DWORD *)(v10 + 32) & 0xFFF8FFFF | 0x50000;
         v22 = v9;
@@ -138,11 +138,11 @@ LABEL_10:
         LODWORD(v9) = 0;
         goto LABEL_16;
       }
-      v20 = (unsigned int)v9;
+      v20 = v9;
     }
     else
     {
-      v20 = v12 - (unsigned int)(v19 != 0);
+      v20 = v12 - (v19 != 0);
     }
   }
   *(_QWORD *)(v10 + 24) &= 0xC000000000000000uLL;
@@ -172,8 +172,7 @@ LABEL_16:
     {
       if ( KiIrqlFlags != (_DWORD)v9 )
       {
-        LOBYTE(v20) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }

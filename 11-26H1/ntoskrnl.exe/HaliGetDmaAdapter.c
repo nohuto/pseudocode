@@ -12,5 +12,5 @@ _QWORD *__fastcall HaliGetDmaAdapter(__int64 a1, __int64 a2, int *a3)
   struct _DEVICE_OBJECT *DeviceObjectByToken; // rax
 
   DeviceObjectByToken = (struct _DEVICE_OBJECT *)HalpDmaFindDeviceObjectByToken((__int64)KeGetCurrentThread(), 0, 0);
-  return HalpGetAdapter(a2, DeviceObjectByToken, a3);
+  return HalpGetAdapter((PDEVICE_DESCRIPTION)a2, DeviceObjectByToken, a3);
 }

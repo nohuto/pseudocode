@@ -26,7 +26,7 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
   char *v10; // r15
   _LIST_ENTRY *Flink; // rcx
   const IN_ADDR *v14; // rdx
-  __int64 v15; // r13
+  const UCHAR *v15; // r13
   void *v16; // rax
   int v17; // eax
   __int64 v18; // rcx
@@ -55,14 +55,14 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
     if ( a4->S_un.S_addr != *(_DWORD *)v10 )
     {
       v14 = a4;
-      v15 = (__int64)a3;
+      v15 = a3;
     }
     v24 = v14;
     v16 = IppHandleNeighborSolicitation(a1, a3, a4, v10, &v23);
     v25 = (__int64)v16;
     if ( v16 )
     {
-      Ipv4pSendNeighborAdvertisement((__int64)a1, v15, (__int64)v24, (__int64)v16);
+      Ipv4pSendNeighborAdvertisement((__int64)a1, (__int64)v15, (__int64)v24, (__int64)v16);
       IppDereferenceLocalAddress(v25);
     }
     else

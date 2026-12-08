@@ -54,7 +54,7 @@ __int64 __fastcall NtfsFsdClose(__int64 a1, _IRP *a2)
   int v29; // eax
   _DWORD *v30; // rax
   int v31; // [rsp+50h] [rbp-108h]
-  PIRP Irp; // [rsp+58h] [rbp-100h]
+  _IRP *Irp; // [rsp+58h] [rbp-100h]
   _LIST_ENTRY *v33; // [rsp+60h] [rbp-F8h] BYREF
   volatile signed __int32 *v34; // [rsp+68h] [rbp-F0h] BYREF
   __int64 v35; // [rsp+70h] [rbp-E8h]

@@ -35,7 +35,7 @@ unsigned __int64 __fastcall KiUpdateTebSchedulingPropertiesCurrentThread(__int64
   v4 = 0LL;
   if ( *(_QWORD *)(a1 + 240) )
   {
-    KiAcquireThreadLockRaiseToDpc(a1, (unsigned __int8 *)&v17);
+    KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, (unsigned __int8 *)&v17);
     v5 = *(unsigned int *)(a1 + 196);
     v6 = *(unsigned __int16 *)(a1 + 560);
     *((_QWORD *)&v14 + 1) = (unsigned __int16)v6;
@@ -49,7 +49,7 @@ unsigned __int64 __fastcall KiUpdateTebSchedulingPropertiesCurrentThread(__int64
       v8 = *(_QWORD *)&v7[4 * v6 + 4];
     }
     *(_QWORD *)&v14 = v8;
-    KiReleaseThreadLockLowerIrql(a1, v17);
+    KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v17);
     v9 = 0;
     if ( (_DWORD)v5 )
     {

@@ -21,23 +21,22 @@ __int64 __fastcall WindowArrangementView::CommitPlaceModeTap(__int64 a1, int a2)
   volatile int *v5; // rdx
   unsigned int v6; // edi
   volatile int *v7; // rdx
-  __int64 v9; // [rsp+20h] [rbp-48h] BYREF
-  __m128i v10; // [rsp+30h] [rbp-38h]
-  char v11; // [rsp+40h] [rbp-28h]
+  struct tagRECT v9[2]; // [rsp+20h] [rbp-48h] BYREF
+  char v10; // [rsp+40h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  int v13; // [rsp+78h] [rbp+10h] BYREF
+  int v12; // [rsp+78h] [rbp+10h] BYREF
 
-  v13 = a2;
+  v12 = a2;
   if ( !*(_BYTE *)(a1 + 314) )
   {
     *(_BYTE *)(a1 + 314) = 1;
     v2 = *(__m128i *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       &v9,
+                       v9,
                        a1,
-                       (__int64)&v13);
-    v10 = v2;
-    v11 = 1;
-    v4 = WindowArrangementView::ProcessDrop(v3, v13);
+                       (__int64)&v12);
+    v9[1] = (struct tagRECT)v2;
+    v10 = 1;
+    v4 = WindowArrangementView::ProcessDrop(v3, v12);
     v6 = v4;
     if ( v4 < 0 )
     {

@@ -86,7 +86,7 @@ bool __fastcall SepAdtOpenObjectAuditAlarm(
   __int64 v59; // rdx
   __int64 v60; // r8
   int v61; // eax
-  __int64 v62; // rcx
+  __int16 *v62; // rcx
   int v63; // eax
   char v64; // [rsp+20h] [rbp-E0h] BYREF
   char v65; // [rsp+21h] [rbp-DFh] BYREF
@@ -458,9 +458,9 @@ LABEL_51:
             }
             goto LABEL_53;
           }
-          v62 = (__int64)v74;
+          v62 = v74;
           v87[8 * HIDWORD(v83) - 1] = 31;
-          v63 = SepSecurityDescriptorStrictLength(v62);
+          v63 = SepSecurityDescriptorStrictLength((__int64)v62);
           v87[8 * HIDWORD(v83)] = v63;
           *(&v88 + 4 * HIDWORD(v83)) = (__int64)v20;
           *(_QWORD *)&v87[8 * HIDWORD(v83) + 1] = 32LL;

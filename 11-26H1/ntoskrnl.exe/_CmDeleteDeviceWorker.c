@@ -209,7 +209,7 @@ LABEL_31:
       {
         MatchingDeviceList = CmGetMatchingDeviceList(
                                (__int64)a1,
-                               (__int64)&CmMatchLastKnownParentCallback,
+                               (__int64)CmMatchLastKnownParentCallback,
                                (__int64)a2,
                                v3,
                                v11,

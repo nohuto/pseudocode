@@ -27,7 +27,7 @@ void __fastcall HalpDmaReleaseBufferMappings(__int64 a1, __int64 a2, unsigned in
       MmUnmapReservedMapping(v7, 'DlaH', *(PMDL *)a4);
       if ( !byte_140C70C88 )
       {
-        KxReleaseQueuedSpinLock(a4 + 24);
+        KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)(a4 + 24));
         v8 = *(_QWORD *)(a4 + 16);
         if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v8 + 24), 0xFFFFFFFF) == 1
           && !_InterlockedCompareExchange((volatile signed __int32 *)(v8 + 28), 1, 0) )

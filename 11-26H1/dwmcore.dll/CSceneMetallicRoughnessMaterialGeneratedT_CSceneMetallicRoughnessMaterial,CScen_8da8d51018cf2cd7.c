@@ -52,7 +52,7 @@ __int64 __fastcall CSceneMetallicRoughnessMaterialGeneratedT<CSceneMetallicRough
             0LL,
             0LL);
         }
-        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(v10);
+        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++((_EVENT_DATA_DESCRIPTOR *)v10);
         v8 = v10[0];
       }
       break;

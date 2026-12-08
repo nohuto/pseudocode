@@ -25,12 +25,12 @@
  */
 
 void __fastcall wil::details::out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(
-        __int64 a1)
+        PROPVARIANT *a1)
 {
-  if ( *(_BYTE *)(a1 + 16) )
+  if ( *((_BYTE *)&a1->decVal + 16) )
   {
     wistd::unique_ptr<_ITEMIDLIST,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
-      *(void ***)a1,
-      *(void **)(a1 + 8));
+      *(void ***)&a1->vt,
+      a1->puuid);
   }
 }

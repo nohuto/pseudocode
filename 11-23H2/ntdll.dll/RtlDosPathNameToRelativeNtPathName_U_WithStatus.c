@@ -19,7 +19,7 @@ NTSTATUS RtlDosPathNameToRelativeNtPathName_U_WithStatus(
   *(_QWORD *)&v6.Length = 0LL;
   if ( !DosFileName )
   {
-    return RtlpDosPathNameToRelativeNtPathName(2, &v6, 0LL, NtFileName, 0LL, FilePart, (__int64)RelativeName);
+    return RtlpDosPathNameToRelativeNtPathName(2, &v6, 0LL, NtFileName, 0LL, FilePart, RelativeName);
   }
   v4 = -1LL;
   do
@@ -31,7 +31,7 @@ NTSTATUS RtlDosPathNameToRelativeNtPathName_U_WithStatus(
   {
     v6.Length = 2 * v4;
     v6.MaximumLength = 2 * v4 + 2;
-    return RtlpDosPathNameToRelativeNtPathName(2, &v6, 0LL, NtFileName, 0LL, FilePart, (__int64)RelativeName);
+    return RtlpDosPathNameToRelativeNtPathName(2, &v6, 0LL, NtFileName, 0LL, FilePart, RelativeName);
   }
   return STATUS_NAME_TOO_LONG;
 }

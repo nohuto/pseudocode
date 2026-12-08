@@ -15,7 +15,7 @@ struct DXGDODPRESENT *__fastcall DxgkpCreateDodPresent(struct ADAPTER_DISPLAY *a
   char *v4; // rax
   DXGDODPRESENT *v5; // rax
   unsigned int v6; // edi
-  DXGDODPRESENT *v7; // rbx
+  struct DXGDODPRESENT *v7; // rbx
 
   v4 = (char *)operator new[](2920LL * *((unsigned int *)a1 + 24) + 144, 0x4B677844u, POOL_FLAG_NON_PAGED);
   if ( v4 )

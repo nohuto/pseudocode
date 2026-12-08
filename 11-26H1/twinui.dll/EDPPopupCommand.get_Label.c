@@ -17,9 +17,9 @@ __int64 __fastcall EDPPopupCommand::get_Label(EDPPopupCommand *this, unsigned __
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
 
   *a2 = 0LL;
-  if ( LoadStringW(&_ImageBase, *((_DWORD *)this + 4), Buffer, 64) > 0 )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, *((_DWORD *)this + 4), Buffer, 64) > 0 )
   {
-    return _AllocString<CTCoAllocPolicy>(v4, v3, Buffer, a2);
+    return _AllocString<CTCoAllocPolicy>(v4, v3, Buffer, (HSTRING_HEADER *)a2);
   }
   else
   {

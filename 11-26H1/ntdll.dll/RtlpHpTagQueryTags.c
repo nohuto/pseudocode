@@ -16,7 +16,7 @@ __int64 __fastcall RtlpHpTagQueryTags(_QWORD *a1, SIZE_T a2, size_t *a3)
   __int64 v6; // r10
   char v7; // al
   char *v8; // rdi
-  unsigned __int64 v9; // r14
+  SIZE_T v9; // r14
   __int64 *v10; // r8
   __int64 v11; // rdx
   char *v12; // r10

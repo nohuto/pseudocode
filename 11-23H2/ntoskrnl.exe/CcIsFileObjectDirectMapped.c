@@ -9,12 +9,12 @@
  *     KxReleaseQueuedSpinLock
  */
 
-bool __fastcall CcIsFileObjectDirectMapped(__int64 a1, char a2)
+bool __fastcall CcIsFileObjectDirectMapped(PFILE_OBJECT a1, char a2)
 {
   bool v2; // bl
   int v4; // edi
-  __int64 v5; // rax
-  __int64 v6; // rcx
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
+  _DWORD *SharedCacheMap; // rcx
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -30,18 +30,18 @@ bool __fastcall CcIsFileObjectDirectMapped(__int64 a1, char a2)
   {
     KeAcquireInStackQueuedSpinLock(&CcMasterLock, &v14);
   }
-  v5 = *(_QWORD *)(a1 + 40);
-  if ( v5 )
+  SectionObjectPointer = a1->SectionObjectPointer;
+  if ( SectionObjectPointer )
   {
-    v6 = *(_QWORD *)(v5 + 8);
-    if ( v6 )
+    SharedCacheMap = SectionObjectPointer->SharedCacheMap;
+    if ( SharedCacheMap )
     {
-      v2 = (*(_DWORD *)(v6 + 152) & 0x40000000) != 0;
+      v2 = (SharedCacheMap[38] & 0x40000000) != 0;
     }
   }
   if ( !v4 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&v14);
+    KxReleaseQueuedSpinLock(&v14);
     OldIrql = v14.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -55,7 +55,7 @@ bool __fastcall CcIsFileObjectDirectMapped(__int64 a1, char a2)
         SchedulerAssist[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

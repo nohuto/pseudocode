@@ -439,7 +439,7 @@ LABEL_22:
                 1u,
                 v71,
                 0LL,
-                (__int64)&DEVPKEY_Device_InstallDate,
+                &DEVPKEY_Device_InstallDate,
                 16,
                 (STRSAFE_PCNZWCH)&v53,
                 8u,

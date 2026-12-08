@@ -14,12 +14,12 @@
  */
 
 __int64 __fastcall details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-        __int64 a1,
+        struct tagRECT *a1,
         __int64 a2)
 {
   details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
     a2,
-    a1,
-    *(_DWORD *)(a1 + 8));
+    (__int64)a1,
+    a1->right);
   return a2;
 }

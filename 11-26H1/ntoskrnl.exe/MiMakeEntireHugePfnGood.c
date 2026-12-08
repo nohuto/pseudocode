@@ -51,7 +51,7 @@ _QWORD *__fastcall MiMakeEntireHugePfnGood(int a1)
   v9[1] = v6[4];
   v9[0] = 0x40000LL;
   qword_140E2EF28 -= RtlNumberOfSetBitsEx(v9);
-  RtlAvlRemoveNode(&qword_140E2EF20, (__int64)v6);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2EF20, (__int64)v6);
   ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E2EED0);
   result = v6;
   *v3 &= ~8uLL;

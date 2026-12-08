@@ -29,6 +29,6 @@ char __fastcall NvmeNamespaceQueueLowPriorityIo(__int64 a1, _IRP *a2, unsigned i
     AttributionInformation.CurrentTime = KeQueryUnbiasedInterruptTimePrecise(&AttributionInformation.CurrentTime);
     IoRecordIoAttribution(v8, &AttributionInformation);
   }
-  StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 264), a3, (signed __int64)a2);
+  StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 264), a3, a2);
   return NvmeSetLowPriorityIoTimer(a1, (LARGE_INTEGER)-120000LL, 0);
 }

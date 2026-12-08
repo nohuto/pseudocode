@@ -77,7 +77,7 @@ LABEL_32:
             v8 = v16;
             goto LABEL_37;
           }
-          v8 = RaBuildDiagnosticBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, Length, &P, &v18);
+          v8 = RaBuildDiagnosticBufferForMiniport(*(_QWORD **)(a1 + 8), a2, Length, &P, &v18);
           if ( v8 < 0 )
           {
             v3 = (char *)P;

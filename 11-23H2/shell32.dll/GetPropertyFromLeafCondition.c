@@ -7,7 +7,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall GetPropertyFromLeafCondition(struct ICondition *a1, GUID *a2, __int64 a3)
+__int64 __fastcall GetPropertyFromLeafCondition(struct ICondition *a1, GUID *a2, PROPVARIANT *a3)
 {
   int v5; // esi
   DWORD pid; // ecx
@@ -30,9 +30,9 @@ __int64 __fastcall GetPropertyFromLeafCondition(struct ICondition *a1, GUID *a2,
       if ( a3 )
       {
         pData = pvar.bstrblobVal.pData;
-        *(_OWORD *)a3 = *(_OWORD *)&pvar.vt;
+        *(_OWORD *)&a3->vt = *(_OWORD *)&pvar.vt;
         pvar.bstrblobVal.pData = 0LL;
-        *(_QWORD *)(a3 + 16) = pData;
+        a3->bstrblobVal.pData = pData;
         *(_OWORD *)&pvar.vt = 0LL;
       }
     }

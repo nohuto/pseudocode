@@ -16,15 +16,15 @@
 // Hidden C++ exception states: #wind=5
 __int64 __fastcall FrameWrapper::PresentFramedView(FrameWrapper *this)
 {
-  __int64 (__fastcall ***v2)(__int64, int *, __int64); // rdi
-  __int64 (__fastcall *v3)(__int64, int *, __int64); // rsi
+  _QWORD **v2; // rdi
+  __int64 (__fastcall *v3)(_QWORD **, GUID *, __int64 *); // rsi
   int Interface; // eax
   unsigned int v5; // edi
   int v6; // eax
   __int64 (__fastcall *v7)(FrameWrapper *, struct IApplicationFrame **); // rax
   int Frame; // eax
   int v9; // eax
-  __int64 (__fastcall *v10)(FrameWrapper *); // rax
+  __int64 (__fastcall *v10)(FrameWrapper *__hidden); // rax
   int updated; // eax
   unsigned int v12; // ebx
   struct IApplicationFrame *v13; // rcx
@@ -40,7 +40,7 @@ __int64 __fastcall FrameWrapper::PresentFramedView(FrameWrapper *this)
   __int64 v24; // [rsp+48h] [rbp+28h] BYREF
   struct IApplicationFrame *v25; // [rsp+50h] [rbp+30h] BYREF
 
-  v2 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 5);
+  v2 = (_QWORD **)*((_QWORD *)this + 5);
   if ( !v2 )
   {
     v12 = -2147019873;
@@ -52,25 +52,25 @@ __int64 __fastcall FrameWrapper::PresentFramedView(FrameWrapper *this)
     return v12;
   }
   v24 = 0LL;
-  v3 = **v2;
+  v3 = (__int64 (__fastcall *)(_QWORD **, GUID *, __int64 *))**v2;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
-  if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
                   (__int64)v2,
                   (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
                   (__int64)&v24);
   }
-  else if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  else if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
                   (__int64)v2,
-                  (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
+                  &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
                   (__int64)&v24);
   }
   else
   {
-    Interface = v3((__int64)v2, (int *)&GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e, (__int64)&v24);
+    Interface = v3(v2, &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e, &v24);
   }
   v5 = Interface;
   if ( Interface < 0 )
@@ -153,7 +153,7 @@ __int64 __fastcall FrameWrapper::PresentFramedView(FrameWrapper *this)
   }
   *((_DWORD *)this + 12) |= 1u;
   FrameWrapper::ReconcileFramedView((FrameWrapper *)((char *)this - 32));
-  v10 = *(__int64 (__fastcall **)(FrameWrapper *))(*(_QWORD *)this + 96LL);
+  v10 = *(__int64 (__fastcall **)(FrameWrapper *__hidden))(*(_QWORD *)this + 96LL);
   if ( v10 == FrameWrapper::UpdateHostedViewPosition )
   {
     updated = FrameWrapper::UpdateHostedViewPosition(this);

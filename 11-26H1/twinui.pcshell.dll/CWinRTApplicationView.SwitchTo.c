@@ -19,15 +19,15 @@ __int64 __fastcall CWinRTApplicationView::SwitchTo(CWinRTApplicationView *this)
   int v5; // eax
   unsigned int v6; // ebx
   int v7; // eax
-  __int64 v8; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   int v10; // eax
-  __int64 v11; // rcx
+  IUnknownVtbl *v11; // rcx
   __int64 v12; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v14; // [rsp+40h] [rbp+8h] BYREF
   __int64 v15; // [rsp+48h] [rbp+10h] BYREF
 
-  v14 = 0LL;
+  v14.lpVtbl = 0LL;
   v2 = *((_QWORD *)this + 26);
   v3 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v2 + 24LL);
   v4 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v14);
@@ -45,11 +45,11 @@ __int64 __fastcall CWinRTApplicationView::SwitchTo(CWinRTApplicationView *this)
         (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
         (const char *)(unsigned int)v7);
     }
-    v8 = v14;
-    if ( v14 )
+    lpVtbl = v14.lpVtbl;
+    if ( v14.lpVtbl )
     {
-      v14 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+      v14.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
     return v6;
   }
@@ -63,11 +63,11 @@ LABEL_15:
       (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
       (const char *)(unsigned int)v5);
 LABEL_17:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
     return v6;
   }
   v15 = 0LL;
-  v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v14 + 32LL))(v14, &v15);
+  v5 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 *))v14.lpVtbl->QueryInterface + 4))(v14.lpVtbl, &v15);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -80,11 +80,11 @@ LABEL_17:
     v6 = v10;
     goto LABEL_17;
   }
-  v11 = v14;
-  if ( v14 )
+  v11 = v14.lpVtbl;
+  if ( v14.lpVtbl )
   {
-    v14 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+    v14.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))v11->QueryInterface + 2))(v11);
   }
   return 0LL;
 }

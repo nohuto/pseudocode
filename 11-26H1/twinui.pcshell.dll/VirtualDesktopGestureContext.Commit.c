@@ -99,7 +99,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Commit(
   int v77; // [rsp+98h] [rbp-29h] BYREF
   int v78; // [rsp+9Ch] [rbp-25h] BYREF
   int v79; // [rsp+A0h] [rbp-21h] BYREF
-  __int64 v80[2]; // [rsp+A8h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR v80; // [rsp+A8h] [rbp-19h] BYREF
   __int128 v81; // [rsp+B8h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+120h] [rbp+5Fh]
 
@@ -466,7 +466,7 @@ LABEL_78:
 LABEL_79:
   *(_QWORD *)&v76 = *((_QWORD *)this + 1);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v76);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v80, (__int64 *)&v76, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v80, (__int64 *)&v76, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v76);
   v61 = (VirtualDesktopGestureWindow **)*((_QWORD *)this + 10);
   v62 = &v61[*((_QWORD *)this + 11)];
@@ -496,6 +496,6 @@ LABEL_82:
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopgesturehandler.cpp",
       (const char *)(unsigned int)v63);
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v80);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v80);
   return v64;
 }

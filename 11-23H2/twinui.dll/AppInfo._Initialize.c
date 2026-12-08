@@ -15,12 +15,12 @@
 void __fastcall AppInfo::_Initialize(AppInfo *this, struct IUnknown *a2, struct IUnknown *a3)
 {
   __int64 *v6; // rbx
-  int v7; // [rsp+40h] [rbp+8h] BYREF
+  _FILETIME v7; // [rsp+40h] [rbp+8h] BYREF
   IUnknown *v8; // [rsp+48h] [rbp+10h] BYREF
   __int64 v9; // [rsp+58h] [rbp+20h] BYREF
 
   v8 = a2;
-  v7 = 2;
+  v7.dwLowDateTime = 2;
   v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
                      (__int64)this + 8,
                      &v9);

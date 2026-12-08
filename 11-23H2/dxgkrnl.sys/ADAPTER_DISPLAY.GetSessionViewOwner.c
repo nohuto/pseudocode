@@ -16,10 +16,10 @@
 
 struct SESSION_VIEW *__fastcall ADAPTER_DISPLAY::GetSessionViewOwner(ADAPTER_DISPLAY *this, unsigned int a2)
 {
-  __int64 v2; // rbx
+  struct SESSION_VIEW *v2; // rbx
   __int64 v3; // rdi
   __int64 v5; // rcx
-  _DWORD **v6; // rdi
+  struct SESSION_VIEW *v6; // rdi
 
   v2 = 0LL;
   v3 = a2;
@@ -38,14 +38,14 @@ struct SESSION_VIEW *__fastcall ADAPTER_DISPLAY::GetSessionViewOwner(ADAPTER_DIS
       0LL);
   }
   v5 = 4000 * v3;
-  v6 = *(_DWORD ***)(4000 * v3 + *((_QWORD *)this + 16) + 48);
+  v6 = *(struct SESSION_VIEW **)(4000 * v3 + *((_QWORD *)this + 16) + 48);
   if ( !v6 )
   {
     return 0LL;
   }
-  if ( **v6 == (unsigned int)PsGetCurrentProcessSessionId(v5) )
+  if ( **(_DWORD **)v6 == (unsigned int)PsGetCurrentProcessSessionId(v5) )
   {
-    return (struct SESSION_VIEW *)v6;
+    return v6;
   }
-  return (struct SESSION_VIEW *)v2;
+  return v2;
 }

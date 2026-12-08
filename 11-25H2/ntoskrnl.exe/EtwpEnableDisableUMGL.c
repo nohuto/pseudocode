@@ -12,7 +12,7 @@
  */
 
 __int64 __fastcall EtwpEnableDisableUMGL(
-        __int64 a1,
+        struct _ETW_SILODRIVERSTATE *a1,
         char a2,
         unsigned __int16 a3,
         char a4,
@@ -22,12 +22,12 @@ __int64 __fastcall EtwpEnableDisableUMGL(
 {
   char v7; // r14
   NTSTATUS v10; // ebx
-  __int64 v12; // rdi
+  unsigned __int16 *UserModeGlobalLogger; // rdi
   __int64 v14; // rsi
   char v15; // al
   __int64 v16; // [rsp+30h] [rbp-38h] BYREF
   PEPROCESS Process; // [rsp+38h] [rbp-30h] BYREF
-  __int16 v18; // [rsp+78h] [rbp+10h]
+  unsigned __int16 v18; // [rsp+78h] [rbp+10h]
 
   v7 = a3;
   v10 = 0;
@@ -35,22 +35,22 @@ __int64 __fastcall EtwpEnableDisableUMGL(
   {
     return 3221225659LL;
   }
-  if ( a1 == EtwpHostSiloState )
+  if ( a1 == (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState )
   {
-    v12 = MmWriteableSharedUserData + 896;
+    UserModeGlobalLogger = (unsigned __int16 *)(MmWriteableSharedUserData + 896);
   }
   else
   {
-    v12 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 1288LL) + 550LL;
+    UserModeGlobalLogger = a1->SiloGlobals->UserSharedData->UserModeGlobalLogger;
   }
-  if ( (unsigned int)a3 < *(_DWORD *)(a1 + 16) && a3 )
+  if ( a3 < a1->MaxLoggers && a3 )
   {
     KeWaitForSingleObject(&EtwpGlobalMutex, Executive, 0, 0, 0LL);
     if ( a2 )
     {
       LOBYTE(v18) = v7;
       HIBYTE(v18) = a4;
-      *(_WORD *)(v12 + 2LL * a5) = v18;
+      UserModeGlobalLogger[a5] = v18;
       v16 = 0LL;
       Process = 0LL;
       if ( a7 )
@@ -74,10 +74,10 @@ __int64 __fastcall EtwpEnableDisableUMGL(
     }
     else
     {
-      v15 = *(_BYTE *)(v12 + 2LL * a5);
+      v15 = UserModeGlobalLogger[a5];
       if ( v15 == v7 )
       {
-        *(_WORD *)(v12 + 2LL * a5) = 0;
+        UserModeGlobalLogger[a5] = 0;
         if ( a5 <= 1 )
         {
           EtwpDisablePerProcessTracing(a5);

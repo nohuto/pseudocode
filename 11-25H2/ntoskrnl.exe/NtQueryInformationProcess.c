@@ -238,7 +238,7 @@ NTSTATUS NtQueryInformationProcess(
   unsigned __int16 FirstSetRightGroupMask; // dx
   ULONG v148; // edi
   size_t v149; // r8
-  PESILO EffectiveServerSilo; // rax
+  _EJOB *EffectiveServerSilo; // rax
   __int32 SiloIdentifier; // ebx
   unsigned __int64 v152; // rax
   unsigned __int64 v153; // rax
@@ -878,7 +878,7 @@ LABEL_175:
       *(_QWORD *)(v6 + 8) = v20[1].ProcessListEntry.Blink;
       if ( (v20->SecureState.SecureHandle & 1) != 0 )
       {
-        VslGetSecurePebAddress((__int64)v20, (_QWORD *)(v6 + 8));
+        VslGetSecurePebAddress(v20, (_QWORD *)(v6 + 8));
       }
       if ( v19 < 0 )
       {
@@ -891,7 +891,7 @@ LABEL_175:
       }
       *(_QWORD *)&v231.Count = 2097153LL;
       memset_0(&v231.8, 0, sizeof(v231.8));
-      KeQueryAffinityProcess((__int64)v20, &v231, &v223, 0LL, &v169);
+      KeQueryAffinityProcess(v20, &v231, &v223, 0LL, &v169);
       if ( v20 == v177->Process )
       {
         if ( !(unsigned int)KeTestBitGroupMask((const signed __int64 *)&v223, v177->UserAffinityPrimaryGroup) )
@@ -1273,7 +1273,7 @@ LABEL_62:
       {
         *(_QWORD *)&v231.Count = 2097153LL;
         memset_0(&v231.8, 0, sizeof(v231.8));
-        KeQueryAffinityProcess((__int64)v63, &v231, &v223, 0LL, &v169);
+        KeQueryAffinityProcess((_KPROCESS *)v63, &v231, &v223, 0LL, &v169);
         v145 = v231.Bitmap[v169];
         if ( (_DWORD)v5 == 16 )
         {
@@ -2295,9 +2295,9 @@ LABEL_62:
           {
             v63 = Object;
             SectionInformation = MiCopyVirtualMemory(
-                                   (__int64)Object,
+                                   (_KPROCESS *)Object,
                                    (char *)v179.m128i_i64[1],
-                                   (__int64)KeGetCurrentThread()->ApcState.Process,
+                                   KeGetCurrentThread()->ApcState.Process,
                                    (void *)(v6 + 6),
                                    v179.m128i_u16[0],
                                    1,
@@ -3366,7 +3366,7 @@ LABEL_786:
       else
       {
         EffectiveServerSilo = PsGetEffectiveServerSilo(*((PESILO *)Object + 84));
-        SiloIdentifier = PsGetSiloIdentifier((__int64)EffectiveServerSilo);
+        SiloIdentifier = PsGetSiloIdentifier(EffectiveServerSilo);
       }
       ObfDereferenceObjectWithTag(Object, 'yQsP');
       *(_DWORD *)v6 = SiloIdentifier;

@@ -12,7 +12,7 @@
  *     ExReleaseSpinLockExclusiveFromDpcLevel
  */
 
-ULONG_PTR __fastcall MmGetControlAreaPartition(__int64 a1)
+ULONG_PTR __fastcall MmGetControlAreaPartition(PSECTION_OBJECT_POINTERS a1)
 {
   KIRQL v2; // bl
   ULONG_PTR *v3; // rdi
@@ -26,9 +26,9 @@ ULONG_PTR __fastcall MmGetControlAreaPartition(__int64 a1)
   {
     v2 = ExAcquireSpinLockExclusive(&dword_140E2CB80);
   }
-  if ( *(_QWORD *)a1 )
+  if ( a1->DataSectionObject )
   {
-    v3 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + (*(_DWORD *)(*(_QWORD *)a1 + 60LL) & 0x3FF));
+    v3 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + (*((_DWORD *)a1->DataSectionObject + 15) & 0x3FF));
   }
   else
   {

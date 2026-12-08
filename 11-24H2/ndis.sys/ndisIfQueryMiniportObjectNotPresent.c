@@ -7,10 +7,10 @@
  *     WPP_RECORDER_SF_LqL
  */
 
-__int64 __fastcall ndisIfQueryMiniportObjectNotPresent(__int64 a1, __int64 a2, _DWORD *a3, __int64 a4)
+__int64 __fastcall ndisIfQueryMiniportObjectNotPresent(struct _NDIS_IF_BLOCK *a1, __int64 a2, _DWORD *a3, __int64 a4)
 {
   unsigned int v6; // ebx
-  int v8; // eax
+  unsigned __int32 ifAdminStatus; // eax
   int v10; // [rsp+20h] [rbp-28h]
 
   v6 = a2;
@@ -25,9 +25,9 @@ __int64 __fastcall ndisIfQueryMiniportObjectNotPresent(__int64 a1, __int64 a2, _
       return 3221291030LL;
     }
     *a3 = 4;
-    v8 = *(_DWORD *)(a1 + 1192);
+    ifAdminStatus = a1->ifAdminStatus;
 LABEL_13:
-    *(_DWORD *)a4 = v8;
+    *(_DWORD *)a4 = ifAdminStatus;
     goto LABEL_14;
   }
   if ( v6 > 0x10280 )
@@ -45,7 +45,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 8;
-            *(_QWORD *)a4 = *(_QWORD *)(a1 + 1352);
+            *(_QWORD *)a4 = a1->ifLastChange;
             goto LABEL_14;
           case 0x10282u:
             if ( *a3 < 8u )
@@ -53,7 +53,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 8;
-            *(_QWORD *)a4 = *(_QWORD *)(a1 + 1360);
+            *(_QWORD *)a4 = a1->ifCounterDiscontinuityTime;
             goto LABEL_14;
           case 0x10283u:
             if ( *a3 < 4u )
@@ -61,7 +61,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 4;
-            v8 = *(_DWORD *)(a1 + 1112);
+            ifAdminStatus = a1->ifOperStatus;
             goto LABEL_13;
           case 0x10284u:
             if ( *a3 < 8u )
@@ -69,7 +69,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 8;
-            *(_QWORD *)a4 = *(_QWORD *)(a1 + 1200);
+            *(_QWORD *)a4 = a1->XmitLinkSpeed;
             goto LABEL_14;
           case 0x10285u:
             if ( *a3 < 8u )
@@ -77,7 +77,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 8;
-            *(_QWORD *)a4 = *(_QWORD *)(a1 + 1208);
+            *(_QWORD *)a4 = a1->RcvLinkSpeed;
             goto LABEL_14;
           case 0x10287u:
             if ( *a3 < 0xD8u )
@@ -85,12 +85,12 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 216;
-            *(_DWORD *)a4 = *(_DWORD *)(a1 + 1112);
-            *(_DWORD *)(a4 + 4) = *(_DWORD *)(a1 + 1116);
-            *(_DWORD *)(a4 + 8) = *(_DWORD *)(a1 + 1220);
-            *(_DWORD *)(a4 + 12) = *(_DWORD *)(a1 + 1224);
-            *(_QWORD *)(a4 + 24) = *(_QWORD *)(a1 + 1200);
-            *(_QWORD *)(a4 + 32) = *(_QWORD *)(a1 + 1208);
+            *(_DWORD *)a4 = a1->ifOperStatus;
+            *(_DWORD *)(a4 + 4) = a1->ifOperStatusFlags;
+            *(_DWORD *)(a4 + 8) = a1->MediaConnectState;
+            *(_DWORD *)(a4 + 12) = a1->MediaDuplexState;
+            *(_QWORD *)(a4 + 24) = a1->XmitLinkSpeed;
+            *(_QWORD *)(a4 + 32) = a1->RcvLinkSpeed;
             *(_OWORD *)(a4 + 64) = 0LL;
             *(_OWORD *)(a4 + 80) = 0LL;
             *(_OWORD *)(a4 + 96) = 0LL;
@@ -100,14 +100,14 @@ LABEL_13:
             *(_OWORD *)(a4 + 160) = 0LL;
             *(_OWORD *)(a4 + 176) = 0LL;
             *(_OWORD *)(a4 + 192) = 0LL;
-            *(_DWORD *)(a4 + 16) = *(_DWORD *)(a1 + 1120);
-            *(_BYTE *)(a4 + 20) = *(_BYTE *)(a1 + 1216);
-            *(_BYTE *)(a4 + 21) = *(_BYTE *)(a1 + 1217);
-            *(_QWORD *)(a4 + 40) = *(_QWORD *)(a1 + 1352);
-            *(_QWORD *)(a4 + 48) = *(_QWORD *)(a1 + 1360);
+            *(_DWORD *)(a4 + 16) = a1->ifMtu;
+            *(_BYTE *)(a4 + 20) = a1->ifPromiscuousMode;
+            *(_BYTE *)(a4 + 21) = a1->ifDeviceWakeUpEnable;
+            *(_QWORD *)(a4 + 40) = a1->ifLastChange;
+            *(_QWORD *)(a4 + 48) = a1->ifCounterDiscontinuityTime;
             *(_QWORD *)(a4 + 56) = 0LL;
-            *(_DWORD *)(a4 + 208) = *(_DWORD *)(a1 + 576);
-            *(_DWORD *)(a4 + 212) = *(_DWORD *)(a1 + 1416);
+            *(_DWORD *)(a4 + 208) = a1->CompartmentId;
+            *(_DWORD *)(a4 + 212) = a1->SupportedStatistics;
             goto LABEL_14;
           case 0x1028Au:
             if ( *a3 < 4u )
@@ -115,7 +115,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 4;
-            v8 = *(_DWORD *)(a1 + 1220);
+            ifAdminStatus = a1->MediaConnectState;
             goto LABEL_13;
           case 0x1028Cu:
             if ( *a3 < 4u )
@@ -123,7 +123,7 @@ LABEL_13:
               return 3221291030LL;
             }
             *a3 = 4;
-            v8 = *(_DWORD *)(a1 + 1224);
+            ifAdminStatus = a1->MediaDuplexState;
             goto LABEL_13;
           default:
             goto LABEL_39;
@@ -165,7 +165,7 @@ LABEL_39:
       return 3221291030LL;
     }
     *a3 = 4;
-    v8 = *(_DWORD *)(a1 + 1120);
+    ifAdminStatus = a1->ifMtu;
     goto LABEL_13;
   }
   if ( !*a3 )
@@ -173,7 +173,7 @@ LABEL_39:
     return 3221291030LL;
   }
   *a3 = 1;
-  *(_BYTE *)a4 = *(_BYTE *)(a1 + 1216);
+  *(_BYTE *)a4 = a1->ifPromiscuousMode;
 LABEL_14:
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {

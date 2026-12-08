@@ -22,7 +22,7 @@ _QWORD *__fastcall ___call_and_wait_for_completion_UITargetedContentSubscription
   __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+18h] BYREF
 
   v12 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
   v7 =  Windows::Services::TargetedContent::ITargetedContentSubscriptionStatics::`vcall'{48,{flat}}(
          a2,
          *a4,
@@ -40,6 +40,6 @@ _QWORD *__fastcall ___call_and_wait_for_completion_UITargetedContentSubscription
     a1,
     v12,
     v8);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
   return a1;
 }

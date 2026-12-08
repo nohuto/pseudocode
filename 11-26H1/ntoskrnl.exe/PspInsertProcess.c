@@ -47,7 +47,7 @@ __int64 __fastcall PspInsertProcess(
   int inserted; // edi
   _QWORD *v18; // rcx
   char v19; // r14
-  PEPROCESS v20; // rdx
+  __int64 v20; // rdx
   struct _ACCESS_STATE *v21; // rsi
   int v22; // r12d
   __int64 v23; // rcx
@@ -103,7 +103,7 @@ __int64 __fastcall PspInsertProcess(
       goto LABEL_29;
     }
   }
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   v18 = (_QWORD *)qword_140F0B468;
   if ( *(__int64 **)qword_140F0B468 != &PsActiveProcessHead )
   {
@@ -114,7 +114,7 @@ __int64 __fastcall PspInsertProcess(
   *v18 = Object + 59;
   qword_140F0B468 = (__int64)(Object + 59);
   Object[207] = ++PspProcessSequenceNumber;
-  PspUnlockProcessListExclusive((__int64)CurrentThread);
+  PspUnlockProcessListExclusive(CurrentThread);
   if ( (*(_DWORD *)(Process + 500) & 8) != 0 )
   {
     inserted = -1073741558;
@@ -149,23 +149,23 @@ __int64 __fastcall PspInsertProcess(
         _InterlockedOr((volatile signed __int32 *)Object + 125, 2u);
       }
       v19 = 0;
-      if ( !a2 || (v20 = PsInitialSystemProcess, (PEPROCESS)a2 != PsInitialSystemProcess) )
+      if ( !a2 || (v20 = (__int64)PsInitialSystemProcess, (PEPROCESS)a2 != PsInitialSystemProcess) )
       {
         if ( (a6 & 2) != 0 )
         {
-          v20 = (PEPROCESS)Object;
+          v20 = (__int64)Object;
           v19 = 1;
         }
         else
         {
-          v20 = (PEPROCESS)Process;
+          v20 = Process;
         }
       }
       v21 = AccessState;
       v22 = v29;
       inserted = SeCreateAccessStateEx(
                    0LL,
-                   (__int64)v20,
+                   v20,
                    AccessState,
                    (struct _KLOCK_ENTRIES *)&AccessState[1],
                    v29,

@@ -150,7 +150,7 @@ __int64 __fastcall CFilePickerController::_SetSaveFileTypes(_QWORD **a1, __int64
                 v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                        &v33,
                        (__int64)StringRawBuffer,
-                       0xFFFFFFFFFFFFFFFFuLL);
+                       (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
                 if ( v6 >= 0 )
                 {
                   v6 = 0;

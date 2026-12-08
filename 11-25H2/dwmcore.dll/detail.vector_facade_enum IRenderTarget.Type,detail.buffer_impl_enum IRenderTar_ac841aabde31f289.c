@@ -22,14 +22,14 @@ __int64 __fastcall detail::vector_facade<enum IRenderTarget::Type,detail::buffer
   unsigned __int64 v8; // r8
   unsigned __int64 v9; // r14
   LPVOID v10; // rax
-  _QWORD *v11; // rbx
+  detail::liberal_expansion_policy *v11; // rbx
   __int64 v12; // rdi
   LPVOID v13; // rsi
   signed __int64 v14; // rdi
   void *v15; // rax
-  _QWORD *v16; // rcx
-  _QWORD *v17; // rcx
-  _QWORD *v18; // rsi
+  detail::liberal_expansion_policy *v16; // rcx
+  detail::liberal_expansion_policy *v17; // rcx
+  detail::liberal_expansion_policy *v18; // rsi
   _DWORD *v19; // r9
   __int64 v20; // rcx
   unsigned __int64 v21; // r8
@@ -60,7 +60,7 @@ __int64 __fastcall detail::vector_facade<enum IRenderTarget::Type,detail::buffer
     }
     v9 = detail::liberal_expansion_policy::expand(a1, (v5 - *(_QWORD *)a1) >> 2, v8);
     v10 = operator new[](saturated_mul(v9, 4uLL));
-    v11 = *(_QWORD **)a1;
+    v11 = *(detail::liberal_expansion_policy **)a1;
     v12 = *((_QWORD *)a1 + 1);
     v13 = v10;
     v31 = 0LL;
@@ -73,20 +73,20 @@ __int64 __fastcall detail::vector_facade<enum IRenderTarget::Type,detail::buffer
                     &v32,
                     v14 >> 2);
     memmove_0(v15, v11, v14);
-    v16 = *(_QWORD **)a1;
+    v16 = *(detail::liberal_expansion_policy **)a1;
     *(_QWORD *)a1 = v13;
     v34 = 0LL;
-    if ( v16 == (_QWORD *)((char *)a1 + 24) )
+    if ( v16 == (detail::liberal_expansion_policy *)((char *)a1 + 24) )
     {
       v16 = 0LL;
     }
     operator delete(v16);
-    v17 = *(_QWORD **)a1;
+    v17 = *(detail::liberal_expansion_policy **)a1;
     *((_QWORD *)a1 + 1) = *(_QWORD *)a1 + 4 * v7;
     *((_QWORD *)a1 + 2) = (char *)v17 + 4 * v9;
     std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v34);
   }
-  v18 = *(_QWORD **)a1;
+  v18 = *(detail::liberal_expansion_policy **)a1;
   v19 = (_DWORD *)*((_QWORD *)a1 + 1);
   v20 = ((__int64)v19 - *(_QWORD *)a1) >> 2;
   v21 = v20 - a2;

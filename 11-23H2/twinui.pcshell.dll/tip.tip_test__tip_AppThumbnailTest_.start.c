@@ -41,7 +41,7 @@ _OWORD *__fastcall tip::tip_test<_tip_AppThumbnailTest>::start(__int64 *a1, _OWO
     v7 = (std::_Ref_count_base *)std::_Ref_count_obj2<tip::details::test_merged_data<_tip_AppThumbnailTest>>::_Ref_count_obj2<tip::details::test_merged_data<_tip_AppThumbnailTest>>((__int64)v6);
     v9 = (__int64)v7 + 16;
     v10 = v7;
-    std::shared_ptr<KBViewInfo>::operator=(a1, &v9);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v9);
     if ( v10 )
     {
       std::_Ref_count_base::_Decref(v10);

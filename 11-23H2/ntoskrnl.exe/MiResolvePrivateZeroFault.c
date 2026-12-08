@@ -74,7 +74,7 @@ __int64 __fastcall MiResolvePrivateZeroFault(int *a1)
   unsigned __int64 v52; // [rsp+50h] [rbp-B0h]
   __int64 v53; // [rsp+58h] [rbp-A8h]
   __int64 v54; // [rsp+60h] [rbp-A0h]
-  __int128 v55; // [rsp+68h] [rbp-98h] BYREF
+  LIST_ENTRY v55; // [rsp+68h] [rbp-98h] BYREF
   _QWORD v56[3]; // [rsp+78h] [rbp-88h] BYREF
   _QWORD v57[15]; // [rsp+90h] [rbp-70h] BYREF
   char v59; // [rsp+158h] [rbp+58h] BYREF
@@ -130,7 +130,7 @@ LABEL_2:
     LargePage = 0LL;
     v61 = v12;
     LODWORD(v60) = 0;
-    *(_QWORD *)&v55 = v10;
+    v55.Flink = (struct _LIST_ENTRY *)v10;
     if ( !v10 )
     {
       if ( (v3 & 0x41) == 1 && (*(_BYTE *)(v6 + 184) & 7u) >= 2 )
@@ -238,7 +238,7 @@ LABEL_2:
     v37 = v2[8];
     v49 = v2[9];
     v59 = 0;
-    ClusterPage = MiGetClusterPage(v55, v50, 16LL, v37, v49, &v59);
+    ClusterPage = MiGetClusterPage((__int64)v55.Flink, v50, 16LL, v37, v49, &v59);
     LargePage = ClusterPage;
     if ( ClusterPage )
     {
@@ -378,7 +378,7 @@ LABEL_7:
           }
           v60 = 0LL;
           v55 = 0LL;
-          MiInitializePageColorBase(v53, v12, (__int64)&v55);
+          MiInitializePageColorBase(v53, v12, &v55);
           v44 = 0LL;
           v16 = 1;
           if ( v8 )
@@ -386,8 +386,14 @@ LABEL_7:
             v45 = 0x3FFFFFFFFFLL;
             do
             {
-              v46 = _InterlockedExchangeAdd((volatile signed __int32 *)v55, 1u);
-              SlabPage = MiGetSlabPage(v54, 2u, HIDWORD(v55) | (unsigned int)v46 & DWORD2(v55), 24, &v60, 0);
+              v46 = _InterlockedExchangeAdd((volatile signed __int32 *)v55.Flink, 1u);
+              SlabPage = MiGetSlabPage(
+                           v54,
+                           2u,
+                           HIDWORD(v55.Blink) | (unsigned int)v46 & (__int64)v55.Blink,
+                           24,
+                           &v60,
+                           0);
               v48 = SlabPage;
               if ( SlabPage == -1 )
               {

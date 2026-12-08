@@ -19,7 +19,7 @@
  *     RtlValidSecurityDescriptor
  */
 
-__int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
+__int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, GENERIC_MAPPING *a2)
 {
   PVOID *v2; // r14
   unsigned __int8 *v4; // r12
@@ -43,14 +43,14 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
   ULONG v22; // ebx
   ACL *v23; // rax
   ACL *v24; // r14
-  int v25; // r9d
-  int v26; // r9d
+  ACCESS_MASK v25; // r9d
+  ACCESS_MASK v26; // r9d
   unsigned int v27; // esi
   unsigned int v28; // r9d
-  unsigned int v29; // r9d
+  ACCESS_MASK v29; // r9d
   unsigned int v30; // r9d
-  unsigned int v31; // r9d
-  unsigned int v32; // esi
+  ACCESS_MASK v31; // r9d
+  ACCESS_MASK v32; // esi
   PVOID v33; // rax
   _SID_IDENTIFIER_AUTHORITY v35; // [rsp+30h] [rbp-50h] BYREF
   void *v36; // [rsp+38h] [rbp-48h]
@@ -158,7 +158,7 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                     v25 = 0x10000000;
                     if ( a2 )
                     {
-                      v25 = a2[3] & 0xFFFFFFF;
+                      v25 = a2->GenericAll & 0xFFFFFFF;
                     }
                     Acl = RtlpAddKnownAce(v24, 2u, 3, v25, Src, 0);
                     if ( (Acl & 0xC0000000) != 0xC0000000 )
@@ -166,7 +166,7 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                       v26 = 0x10000000;
                       if ( a2 )
                       {
-                        v26 = a2[3] & 0xFFFFFFF;
+                        v26 = a2->GenericAll & 0xFFFFFFF;
                       }
                       Acl = RtlpAddKnownAce(v24, 2u, 3, v26, v4, 0);
                       if ( (Acl & 0xC0000000) != 0xC0000000 )
@@ -175,18 +175,18 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                         v28 = 0x80000000;
                         if ( a2 )
                         {
-                          v29 = *a2 | 0x80000000;
-                          if ( (*a2 & 0x40000000) != 0 )
+                          v29 = a2->GenericRead | 0x80000000;
+                          if ( (a2->GenericRead & 0x40000000) != 0 )
                           {
-                            v29 |= a2[1];
+                            v29 |= a2->GenericWrite;
                           }
                           if ( (v29 & 0x20000000) != 0 )
                           {
-                            v29 |= a2[2];
+                            v29 |= a2->GenericExecute;
                           }
                           if ( (v29 & 0x10000000) != 0 )
                           {
-                            v29 |= a2[3];
+                            v29 |= a2->GenericAll;
                           }
                           v28 = v29 & 0xFFFFFFF;
                         }
@@ -196,18 +196,18 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                           v30 = 0x80000000;
                           if ( a2 )
                           {
-                            v31 = *a2 | 0x80000000;
-                            if ( (*a2 & 0x40000000) != 0 )
+                            v31 = a2->GenericRead | 0x80000000;
+                            if ( (a2->GenericRead & 0x40000000) != 0 )
                             {
-                              v31 |= a2[1];
+                              v31 |= a2->GenericWrite;
                             }
                             if ( (v31 & 0x20000000) != 0 )
                             {
-                              v31 |= a2[2];
+                              v31 |= a2->GenericExecute;
                             }
                             if ( (v31 & 0x10000000) != 0 )
                             {
-                              v31 |= a2[3];
+                              v31 |= a2->GenericAll;
                             }
                             v30 = v31 & 0xFFFFFFF;
                           }
@@ -216,18 +216,18 @@ __int64 __fastcall CMFCreateSecurityDescriptor(PVOID *a1, _DWORD *a2)
                           {
                             if ( a2 )
                             {
-                              v32 = *a2 | 0x80000000;
-                              if ( (*a2 & 0x40000000) != 0 )
+                              v32 = a2->GenericRead | 0x80000000;
+                              if ( (a2->GenericRead & 0x40000000) != 0 )
                               {
-                                v32 |= a2[1];
+                                v32 |= a2->GenericWrite;
                               }
                               if ( (v32 & 0x20000000) != 0 )
                               {
-                                v32 |= a2[2];
+                                v32 |= a2->GenericExecute;
                               }
                               if ( (v32 & 0x10000000) != 0 )
                               {
-                                v32 |= a2[3];
+                                v32 |= a2->GenericAll;
                               }
                               v27 = v32 & 0xFFFFFFF;
                             }

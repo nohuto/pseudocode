@@ -37,7 +37,7 @@
 __int64 __fastcall PsCreateSystemThreadEx(
         __int64 a1,
         int a2,
-        __int128 *a3,
+        POBJECT_ATTRIBUTES a3,
         ULONG_PTR a4,
         __int64 a5,
         __int64 a6,
@@ -54,7 +54,7 @@ __int64 __fastcall PsCreateSystemThreadEx(
   unsigned int v18; // ebx
   __int128 v19; // xmm0
   int v20; // eax
-  int v21; // eax
+  ULONG Attributes; // eax
   __int128 v22; // xmm1
   __int128 v23; // xmm0
   int Thread; // edi
@@ -136,12 +136,12 @@ LABEL_9:
   }
   if ( a3 )
   {
-    v21 = *((_DWORD *)a3 + 6);
-    v22 = a3[1];
-    v28 = *a3;
-    v23 = a3[2];
+    Attributes = a3->Attributes;
+    v22 = *(_OWORD *)&a3->ObjectName;
+    v28 = *(_OWORD *)&a3->Length;
+    v23 = *(_OWORD *)&a3->SecurityDescriptor;
     v29 = v22;
-    DWORD2(v29) = v21 | 0x200;
+    DWORD2(v29) = Attributes | 0x200;
     v30 = v23;
   }
   else

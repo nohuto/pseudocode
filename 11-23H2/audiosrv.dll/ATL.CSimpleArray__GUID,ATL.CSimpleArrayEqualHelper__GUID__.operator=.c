@@ -28,7 +28,7 @@ __int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>:
   }
   else
   {
-    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(a1);
+    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((struct _GUID *)a1);
     v5 = calloc(*(int *)(a2 + 8), 0x10uLL);
     *(_QWORD *)a1 = v5;
     if ( v5 )
@@ -44,7 +44,9 @@ __int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>:
       ATL::_AtlRaiseException(0xC000008C);
       JUMPOUT(0x18003C91CLL);
     }
-    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(a1, (_OWORD *)(*(_QWORD *)a2 + 16LL * i));
+    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+      (struct _GUID *)a1,
+      (_OWORD *)(*(_QWORD *)a2 + 16LL * i));
     v6 = *(_DWORD *)(a2 + 8);
   }
   return a1;

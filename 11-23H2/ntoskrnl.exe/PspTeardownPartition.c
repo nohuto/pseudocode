@@ -56,7 +56,7 @@ LONG_PTR __fastcall PspTeardownPartition(_QWORD *Object)
   Object[14] = v8;
   if ( (_InterlockedExchangeAdd64(Object + 13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock(Object + 13);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)Object + 13);
   }
   KeAbPostRelease((ULONG_PTR)(Object + 13));
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

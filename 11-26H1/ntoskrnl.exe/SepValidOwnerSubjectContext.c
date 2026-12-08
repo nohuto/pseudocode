@@ -16,7 +16,7 @@ char __fastcall SepValidOwnerSubjectContext(__int64 *a1, void *a2, char a3)
 {
   __int64 v5; // rbx
   struct _KTHREAD *CurrentThread; // rax
-  bool v7; // di
+  char v7; // di
   unsigned int v8; // ebp
   unsigned int v9; // r15d
 
@@ -51,7 +51,7 @@ char __fastcall SepValidOwnerSubjectContext(__int64 *a1, void *a2, char a3)
   KeLeaveCriticalRegion();
   if ( !v7 )
   {
-    return SeSinglePrivilegeCheckEx(*(_QWORD *)&SeRestorePrivilege, (__int64)a1, 1);
+    return SeSinglePrivilegeCheckEx(*(_QWORD *)&SeRestorePrivilege, (struct _SECURITY_SUBJECT_CONTEXT *)a1, 1);
   }
   return v7;
 }

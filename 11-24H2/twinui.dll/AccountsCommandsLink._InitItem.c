@@ -19,8 +19,8 @@ __int64 __fastcall AccountsCommandsLink::_InitItem(
 
   v7 = 0;
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 46,
-    (__int64)a4);
+    (RTL_SRWLOCK *)this + 46,
+    (struct IWICBitmapSource *)a4);
   Microsoft::WRL::ComPtr<ICommandInvoker>::operator=((ICommandInvoker **)this + 47, (volatile signed __int32 *)a5);
   if ( !a2 || !*a2 || (v7 = DUI_SetElementTextAndAccName(this, a2, 0LL), v7 >= 0) )
   {

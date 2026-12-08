@@ -166,7 +166,7 @@ __int64 __fastcall CLocalMetadataResultsTask::_OverrideSortOrder(
 LABEL_23:
             if ( v7 >= 0 )
             {
-              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v22);
+              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&v22);
               *a3 = (struct IObjectCollection *)v22;
               v7 = 0;
             }

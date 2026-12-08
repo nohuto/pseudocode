@@ -25,15 +25,15 @@ __int64 __fastcall DXGGLOBAL::RegisterSharedPowerComponent(
         void (*a7)(void *, void *, unsigned int, unsigned __int8, unsigned int, struct _GUID *__struct_ptr, unsigned int))
 {
   int v10; // esi
-  char *v11; // r15
+  KSPIN_LOCK *v11; // r15
   _QWORD *v12; // r14
   DXGSHAREDPOWERREGISTRATIONOBJECT *v13; // rbp
-  char *v14; // r8
+  KSPIN_LOCK v14; // r8
   _QWORD *v15; // rax
   __int64 v16; // rbx
   PVOID v17; // rax
   DXGSHAREDPOWERREGISTRATIONOBJECT *v18; // rdi
-  __int64 v19; // rax
+  KSPIN_LOCK v19; // rax
   unsigned int i; // r15d
   __int64 v21; // rbx
   KIRQL CurrentIrql; // al
@@ -51,7 +51,7 @@ __int64 __fastcall DXGGLOBAL::RegisterSharedPowerComponent(
   v10 = 0;
   DXGADAPTERLISTLOCK::AcquireShared((DXGADAPTERLISTLOCK *)(this + 84));
   DXGPUSHLOCK::AcquireExclusive((DXGPUSHLOCK *)(this + 220));
-  v11 = (char *)(this + 224);
+  v11 = this + 224;
   v12 = 0LL;
   v13 = 0LL;
   if ( !DXGGLOBAL::ValidateAdapterValidAndInRunningState((DXGGLOBAL *)this, a2) )
@@ -59,16 +59,16 @@ __int64 __fastcall DXGGLOBAL::RegisterSharedPowerComponent(
     v10 = -1073741130;
     goto LABEL_24;
   }
-  while ( v14 != v11 && v14 )
+  while ( (KSPIN_LOCK *)v14 != v11 && v14 )
   {
-    if ( *((void *const *)v14 + 3) == a3 && *((struct DXGADAPTER **)v14 + 4) == a2 )
+    if ( *(void *const *)(v14 + 24) == a3 && *(struct DXGADAPTER **)(v14 + 32) == a2 )
     {
       v10 = -1073740008;
       WdLogSingleEntry1(3LL, -1073740008LL);
       WdLogGlobalForLineNumber = 6890;
       goto LABEL_24;
     }
-    v14 = *(char **)v14;
+    v14 = *(_QWORD *)v14;
   }
   v15 = operator new(0x10uLL, 0x4B677844u, POOL_FLAG_PAGED);
   v16 = (__int64)v15;
@@ -122,8 +122,8 @@ LABEL_23:
   }
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(this + 219, &LockHandle);
-  v19 = *(_QWORD *)v11;
-  if ( *(char **)(*(_QWORD *)v11 + 8LL) != v11 )
+  v19 = *v11;
+  if ( *(KSPIN_LOCK **)(*v11 + 8) != v11 )
   {
     __fastfail(3u);
   }
@@ -131,7 +131,7 @@ LABEL_23:
   *(_QWORD *)v18 = v19;
   *((_QWORD *)v18 + 1) = v11;
   *(_QWORD *)(v19 + 8) = v18;
-  *(_QWORD *)v11 = v18;
+  *v11 = (KSPIN_LOCK)v18;
   if ( a7 )
   {
     for ( i = 0; i < *((_DWORD *)a2 + 854); ++i )

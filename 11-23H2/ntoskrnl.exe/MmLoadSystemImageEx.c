@@ -84,7 +84,7 @@ __int64 __fastcall MmLoadSystemImageEx(
   __int64 v13; // rcx
   __int64 v14; // r8
   __int64 v15; // r9
-  unsigned __int16 *p_Length; // r10
+  UNICODE_STRING *v16; // r10
   NTSTATUS Image; // edi
   unsigned int v18; // r15d
   struct _KTHREAD *Lock; // r12
@@ -162,7 +162,7 @@ __int64 __fastcall MmLoadSystemImageEx(
   {
     v51 = (_EJOB *)PdcCreateWatchdogAroundClientCall(v13, v12, v14, v15);
     v52 = PsAttachSiloToCurrentThread(v51);
-    p_Length = &a1->Length;
+    v16 = a1;
     v11 = 4;
     v12 = a2;
     PreviousSilo = v52;
@@ -189,7 +189,7 @@ LABEL_98:
   }
   v9 = v65;
 LABEL_5:
-  Image = MiGenerateSystemImageNames(p_Length, v12, a3, &String1, &v77, (PUNICODE_STRING)v75);
+  Image = MiGenerateSystemImageNames(&v16->Length, v12, a3, &String1, &v77, (PUNICODE_STRING)v75);
   if ( Image < 0 )
   {
     goto LABEL_70;
@@ -342,7 +342,7 @@ LABEL_32:
         }
         v31 = (__int64)v69;
         v32 = MiReferenceControlAreaFile((__int64)v69);
-        if ( IoIsDeviceEjectable(*(_QWORD *)(v32 + 8)) || (*(_DWORD *)(v33 + 52) & 0x11) != 0 )
+        if ( IoIsDeviceEjectable(*(PDEVICE_OBJECT *)(v32 + 8)) || (*(_DWORD *)(v33 + 52) & 0x11) != 0 )
         {
           v9 = 0;
         }
@@ -477,7 +477,7 @@ LABEL_124:
                     (__int64)v21,
                     (__int64)Object,
                     &a1->Length,
-                    (__int64)v75,
+                    (UNICODE_STRING *)v75,
                     (__int64)&String1,
                     v39);
                   LOBYTE(v18) = v61 | 8;
@@ -534,7 +534,7 @@ LABEL_62:
     }
     if ( (MiFlags & 0x8000) != 0 && (v7 & 0x40000000) == 0 )
     {
-      Image = MiValidateStrongCodeDriverImage((__int64)v30, v7);
+      Image = MiValidateStrongCodeDriverImage(v30, v7);
       if ( Image < 0 )
       {
         memset(v78, 0, 0xA0uLL);

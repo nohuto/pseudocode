@@ -28,7 +28,7 @@ __int64 __fastcall IppProcessJoinRequest(
   _QWORD *MulticastSessionState; // rax
   __int64 v16; // rdx
   ULONG S_addr; // eax
-  IN_ADDR v19; // eax
+  ULONG v19; // eax
 
   v7 = *(int **)(a1 + 40);
   v13 = IppValidateMulticastOptions((__int64)v7, (unsigned __int64)a5, 0, 0LL, 1);
@@ -104,13 +104,13 @@ LABEL_9:
       {
         if ( a5 )
         {
-          v19 = (IN_ADDR)a5->S_un.S_addr;
+          v19 = a5->S_un.S_addr;
         }
         else
         {
-          v19.S_un.S_un_b.s_b1 = 0;
+          LOBYTE(v19) = 0;
         }
-        McTemplateK0qqqqqbr3br4_EtwWriteTransfer(v12, v11, v14, 1, v19.S_un.S_un_b.s_b1, 0, 0, 0, 0LL, 0LL);
+        McTemplateK0qqqqqbr3br4_EtwWriteTransfer(v12, v11, v14, 1, v19, 0, 0, 0, 0LL, 0LL);
       }
     }
     else if ( (unk_1402339CD & 0x10) != 0 )

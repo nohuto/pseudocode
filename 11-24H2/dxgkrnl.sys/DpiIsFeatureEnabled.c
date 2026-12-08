@@ -14,23 +14,23 @@
  *     ?DxgkIsFeatureEnabled@@YAJPEAUDXGK_FEATURE_DATABASE@@W4_DXGK_FEATURE_ID@@UDXGK_ISFEATUREENABLED_FLAGS@@PEAU_DXGK_ISFEATUREENABLED_RESULT@@@Z
  */
 
-__int64 __fastcall DpiIsFeatureEnabled(__int64 a1, unsigned int a2, char a3, _DWORD *a4)
+__int64 __fastcall DpiIsFeatureEnabled(struct _DEVICE_OBJECT *a1, unsigned int a2, char a3, _DWORD *a4)
 {
-  __int64 v4; // rax
+  PVOID DeviceExtension; // rax
   struct DXGK_FEATURE_DATABASE *v5; // rcx
   __int64 result; // rax
 
   if ( a1 )
   {
-    v4 = *(_QWORD *)(a1 + 64);
-    if ( !v4 || *(_DWORD *)(v4 + 16) != 1953656900 || *(_DWORD *)(v4 + 20) != 2 )
+    DeviceExtension = a1->DeviceExtension;
+    if ( !DeviceExtension || *((_DWORD *)DeviceExtension + 4) != 1953656900 || *((_DWORD *)DeviceExtension + 5) != 2 )
     {
       WdLogSingleEntry1(2LL, -1073741811LL);
       result = 3221225485LL;
       WdLogGlobalForLineNumber = 271;
       return result;
     }
-    v5 = *(struct DXGK_FEATURE_DATABASE **)(v4 + 5840);
+    v5 = (struct DXGK_FEATURE_DATABASE *)*((_QWORD *)DeviceExtension + 730);
   }
   else
   {

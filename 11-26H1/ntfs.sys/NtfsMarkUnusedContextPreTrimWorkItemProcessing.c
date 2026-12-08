@@ -313,7 +313,7 @@ LABEL_49:
                   *(_DEVICE_OBJECT **)(v2 + 224),
                   v2,
                   v30,
-                  (IO_COMPLETION_ROUTINE *)&NtfsAsyncSendUnusedClustersHintCompletionRoutine,
+                  (IO_COMPLETION_ROUTINE *)NtfsAsyncSendUnusedClustersHintCompletionRoutine,
                   &Event,
                   (_IRP *)v25,
                   *(_DWORD *)(v25 + 24) + *(_DWORD *)(v25 + 20),

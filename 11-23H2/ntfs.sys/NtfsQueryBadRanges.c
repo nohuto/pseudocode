@@ -120,14 +120,7 @@ __int64 __fastcall NtfsQueryBadRanges(__int64 a1, _IRP *a2)
   v58 = Length;
   Options = CurrentStackLocation->Parameters.Create.Options;
   v63 = CurrentStackLocation->Parameters.Create.Options;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)&v55,
-    &v50,
-    (__int64)&v51,
-    (__int64)&v53,
-    0);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v55, &v50, (__int64)&v51, (__int64)&v53, 0);
   if ( !_bittest((const signed __int32 *)(v55 + 24), 0x12u) )
   {
     if ( NtfsStatusDebugFlags )

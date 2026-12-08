@@ -29,7 +29,7 @@ __int64 __fastcall KeSetCpuSetsProcess(__int64 a1, unsigned int a2, __int64 a3, 
   result = KiValidateCpuSetMasks(a3, a2);
   if ( (int)result >= 0 )
   {
-    KiAcquireProcessLockExclusive(a1, v12);
+    KiAcquireProcessLockExclusive((struct _KPROCESS *)a1, v12);
     if ( a4 )
     {
       ProcessCpuSetMaskPointer = KiGetProcessCpuSetMaskPointer(a1, 1, &v13);

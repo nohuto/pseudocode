@@ -21,11 +21,11 @@ char __fastcall ToastNotification::ActivityToastNotificationCallback::FindActivi
   char ActivityAndStore; // bl
   __int128 v10; // [rsp+20h] [rbp-28h] BYREF
   __int64 v11; // [rsp+30h] [rbp-18h]
-  ToastNotification::ActivityToastNotificationCallback *v12; // [rsp+50h] [rbp+8h] BYREF
+  HSTRING_HEADER v12; // [rsp+50h] [rbp+8h] BYREF
 
-  v12 = this;
+  v12.Reserved.Reserved1 = this;
   MobilityExperience::CDPActivityHelper::FindAllUserAccounts(&v12);
-  MobilityExperience::CDPActivityHelper::GetActivityStoresForSupportedWebAccounts(&v10, (__int64)v12);
+  MobilityExperience::CDPActivityHelper::GetActivityStoresForSupportedWebAccounts(&v10, (__int64)v12.Reserved.Reserved1);
   ActivityAndStore = MobilityExperience::CDPActivityHelper::FindActivityAndStore(
                        (__int64)a2,
                        (__int64 **)&v10,
@@ -41,6 +41,6 @@ char __fastcall ToastNotification::ActivityToastNotificationCallback::FindActivi
     v10 = 0LL;
     v11 = 0LL;
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v12);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v12);
   return ActivityAndStore;
 }

@@ -99,7 +99,7 @@ void __fastcall CApplicationManager::_HandleViewNavigationRequested(
       punk = 0LL;
       v46 = 2;
       v12 = *(void (__fastcall **)(char *, GUID *, __int64 *))(*((_QWORD *)this + 6) + 32LL);
-      v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+      v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
       v12((char *)this + 48, &GUID_00000000_0000_0000_c000_000000000046, v13);
       v14 = IUnknown_QueryService(
               punk,
@@ -123,7 +123,7 @@ void __fastcall CApplicationManager::_HandleViewNavigationRequested(
         v40 = 0LL;
         v46 = 9;
         v16 = *(void (__fastcall **)(char *, GUID *, __int64 *))(*((_QWORD *)this + 6) + 32LL);
-        v17 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v40);
+        v17 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v40);
         v16((char *)this + 48, &GUID_00000000_0000_0000_c000_000000000046, v17);
         Service = IUnknown_QueryService(
                     v40,

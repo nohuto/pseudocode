@@ -17,7 +17,7 @@
  *     McGenEventWrite_EtwEventWriteTransfer
  */
 
-__int64 __fastcall CCalendarControl::v_GetValue(CCalendarControl *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CCalendarControl::v_GetValue(CCalendarControl *this, const struct _GUID *a2, void **a3)
 {
   _QWORD *v6; // rcx
   __int64 v7; // rcx
@@ -76,7 +76,7 @@ __int64 __fastcall CCalendarControl::v_GetValue(CCalendarControl *this, struct _
     {
       (*(void (__fastcall **)(__int64, struct _tagpropertykey *))(*(_QWORD *)v11 + 24LL))(v11, &v22);
     }
-    PropertyValue = CApplyDateChange_CreateInstance(&v22, (struct _FILETIME)pftOut.Ptr, a2, a3);
+    PropertyValue = CApplyDateChange_CreateInstance(&v22, (struct _FILETIME)pftOut.Ptr, (IID *)a2, a3);
     if ( PropertyValue < 0 )
     {
 LABEL_12:
@@ -123,7 +123,7 @@ LABEL_12:
                                 (__int64)&v22,
                                 4,
                                 v20,
-                                a2,
+                                (IID *)a2,
                                 a3);
               ((void (__fastcall *)(struct ICondition *))v20->lpVtbl->Release)(v20);
             }

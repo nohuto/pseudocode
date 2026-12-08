@@ -15,7 +15,7 @@ BOOL NtUserTrackMouseEvent(LPTRACKMOUSEEVENT EventTrack)
   __int64 v4; // rcx
   __int64 v5; // r8
   __int64 v6; // r9
-  int TrackMouseEvent; // ebx
+  int v7; // ebx
   tagTRACKMOUSEEVENT EventTracka; // [rsp+38h] [rbp-40h] BYREF
 
   memset(&EventTracka, 0, sizeof(EventTracka));
@@ -31,23 +31,23 @@ BOOL NtUserTrackMouseEvent(LPTRACKMOUSEEVENT EventTrack)
     if ( (EventTracka.dwFlags & 0x3FFFFFEC) != 0 )
     {
       UserSetLastError(1004);
-      TrackMouseEvent = 0;
+      v7 = 0;
     }
     else if ( (EventTracka.dwFlags & 0x40000000) != 0 )
     {
-      TrackMouseEvent = QueryTrackMouseEvent((__int64)&EventTracka);
+      v7 = QueryTrackMouseEvent(&EventTracka);
       *EventTrack = EventTracka;
     }
     else
     {
-      TrackMouseEvent = ::TrackMouseEvent(&EventTracka);
+      v7 = TrackMouseEvent(&EventTracka);
     }
   }
   else
   {
     UserSetLastError(87);
-    TrackMouseEvent = 0;
+    v7 = 0;
   }
   UserSessionSwitchLeaveCrit(v4, v3, v5, v6);
-  return TrackMouseEvent;
+  return v7;
 }

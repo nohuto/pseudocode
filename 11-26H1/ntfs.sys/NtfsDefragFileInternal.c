@@ -131,13 +131,13 @@ __int64 __fastcall NtfsDefragFileInternal(_QWORD *Context1, _IRP *a2, unsigned _
   __int64 v77; // rax
   __int64 v78; // rcx
   __int64 i; // rcx
-  char *v80; // rdx
+  _QWORD *v80; // rdx
   __int64 v81; // rax
   _QWORD *v82; // rcx
   _QWORD *v83; // rax
   __int64 v84; // rdx
   __int64 j; // rcx
-  char *v86; // rdx
+  _QWORD *v86; // rdx
   bool v87; // zf
   __int64 v88; // rdi
   __int64 v89; // rcx
@@ -270,7 +270,7 @@ __int64 __fastcall NtfsDefragFileInternal(_QWORD *Context1, _IRP *a2, unsigned _
     CurrentStackLocation[-1].MajorFunction = 14;
     CurrentStackLocation[-1].FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
     v24 = a2->Tail.Overlay.CurrentStackLocation;
-    v24[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v24[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v24[-1].Context = Object;
     v24[-1].Control = 0;
     v24[-1].Control = 64;
@@ -308,7 +308,7 @@ LABEL_20:
   {
     LOBYTE(v11) = v11 & 0xF7;
     v95 = v11;
-    NtfsAcquireExclusiveVcb((__int64)Context1, v8, 1);
+    NtfsAcquireExclusiveVcb((GUID *)Context1, v8, 1);
     v14 = 32LL;
     v26 = *(_DWORD *)(v8 + 4);
     if ( (v26 & 1) == 0 )
@@ -574,7 +574,7 @@ LABEL_104:
           v137 = 0LL;
           v97[0] = 0;
           LOBYTE(v11) = v11 & 0xDF;
-          NtfsAcquireCheckpointSynchronization(Context1, v8, 18LL);
+          NtfsAcquireCheckpointSynchronization((__int64)Context1, v8, 18);
           v96 = 0;
           NtfsAcquireSharedVcb((__int64)Context1, v8, 1);
           v41 = v14 & 0x5F | 0x20;
@@ -607,7 +607,7 @@ LABEL_104:
           {
             KeWaitForSingleObject((PVOID)(v8 + 1400), Executive, 0, 0, 0LL);
           }
-          NtfsCheckpointVolume(Context1, 0, 0, Context1[25]);
+          NtfsCheckpointVolume((unsigned int *)Context1, v8, 1, 0, 0, 0, Context1[25]);
           LfsFlushToLsn(*(_QWORD *)(Context1[13] + 232LL), NtfsLargeMax);
           if ( (Context1[2] & 0x100000) == 0
             && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x40) != 0 )
@@ -640,7 +640,7 @@ LABEL_104:
         {
           LOBYTE(v11) = v11 & 0xF7;
           v95 = v11;
-          NtfsAcquireExclusiveVcb((__int64)Context1, v8, 1);
+          NtfsAcquireExclusiveVcb((GUID *)Context1, v8, 1);
           LOBYTE(v14) = v14 | 0x20;
           v46 = *(_DWORD *)(v8 + 4);
           if ( (v46 & 1) == 0 )
@@ -993,7 +993,7 @@ LABEL_215:
                   v75->IoStatus.Information = 0LL;
                   if ( v96 )
                   {
-                    NtfsDeleteMdlAndBuffer(v8, (__int64)MemoryDescriptorList, v98);
+                    NtfsDeleteMdlAndBuffer(v8, MemoryDescriptorList, v98);
                     v98 = 0LL;
                     MemoryDescriptorList = 0LL;
                   }
@@ -1065,7 +1065,7 @@ LABEL_236:
         }
         if ( v98 && (v11 & 2) != 0 )
         {
-          NtfsDeleteMdlAndBuffer(v8, (__int64)MemoryDescriptorList, v98);
+          NtfsDeleteMdlAndBuffer(v8, MemoryDescriptorList, v98);
           *(_QWORD *)(v106 + 8) = 0LL;
           v98 = 0LL;
           MemoryDescriptorList = 0LL;
@@ -1100,11 +1100,11 @@ LABEL_236:
               {
                 break;
               }
-              v80 = (char *)&Context1[i];
-              v81 = *((_QWORD *)v80 + 6);
+              v80 = &Context1[i];
+              v81 = v80[6];
               if ( !v81 || v81 == *(_QWORD *)(a3 + 184) )
               {
-                *((_QWORD *)v80 + 6) = *(_QWORD *)(a3 + 184);
+                v80[6] = *(_QWORD *)(a3 + 184);
                 break;
               }
             }
@@ -1122,10 +1122,10 @@ LABEL_236:
                 {
                   break;
                 }
-                v86 = (char *)&Context1[j];
-                if ( *((_QWORD *)v86 + 6) == *(_QWORD *)(a3 + 184) )
+                v86 = &Context1[j];
+                if ( v86[6] == *(_QWORD *)(a3 + 184) )
                 {
-                  *((_QWORD *)v86 + 6) = 0LL;
+                  v86[6] = 0LL;
                 }
               }
             }

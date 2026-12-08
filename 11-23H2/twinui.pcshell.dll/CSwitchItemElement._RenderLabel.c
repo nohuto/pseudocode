@@ -20,7 +20,11 @@ void __fastcall CSwitchItemElement::_RenderLabel(CSwitchItemElement *this)
 
   v4 = (CSwitchItemElement *)*((_QWORD *)this + 71);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v4);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v3, (__int64 *)&v4, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v3,
+    (__int64 *)&v4,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v4);
   v2 = *((_QWORD *)this + 77);
   if ( v2 )

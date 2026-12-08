@@ -41,7 +41,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::ScreenRotatio
   __int128 v18; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   __int64 v20; // [rsp+78h] [rbp+10h] BYREF
-  volatile __int64 *v21; // [rsp+80h] [rbp+18h] BYREF
+  winrt::Udwm::Transitions::Private::implementation::ScreenRotationResponsiveTransitionHandler *v21; // [rsp+80h] [rbp+18h] BYREF
 
   if ( *(_DWORD *)a2 == 1 )
   {
@@ -74,7 +74,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::ScreenRotatio
   }
   winrt::Udwm::Transitions::Private::implementation::ScreenRotationResponsiveTransitionHandler::UnregisterGlobalTimeChanged(this);
   v7 = *((_QWORD *)this + 7);
-  v21 = (volatile __int64 *)this;
+  v21 = this;
   v8 = *((_QWORD *)this + 1);
   while ( v8 >= 0 )
   {
@@ -91,7 +91,7 @@ LABEL_10:
     &v20,
     (volatile signed __int64 *)this);
   CGlobalTimeTrackVisual::SetTransitionHandlerResponsive(v7, (winrt::Windows::Foundation::IUnknown *)&v20, v10, v11);
-  winrt::com_ptr<winrt::impl::map_impl<winrt::hstring,double,std::map<winrt::hstring,double>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v21);
+  winrt::com_ptr<winrt::impl::map_impl<winrt::hstring,double,std::map<winrt::hstring,double>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((volatile __int64 **)&v21);
   v12 = (*(__int64 (__fastcall **)(WPF::HeapBase *, __int64))(*(_QWORD *)WPF::g_pProcessHeap + 16LL))(
           WPF::g_pProcessHeap,
           120LL);

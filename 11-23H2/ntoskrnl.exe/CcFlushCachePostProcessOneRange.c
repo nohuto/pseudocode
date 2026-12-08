@@ -24,9 +24,9 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   __int64 v4; // rsi
   char v6; // di
   char v7; // bp
-  __int64 v8; // r12
+  struct _IO_STATUS_BLOCK *v8; // r12
   __int64 *v9; // r15
-  NTSTATUS v10; // edx
+  NTSTATUS Status; // edx
   char v11; // al
   __int64 v12; // r9
   int v13; // r8d
@@ -66,7 +66,7 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   v4 = *(_QWORD *)(a1 + 16);
   v6 = *(_BYTE *)(a1 + 132);
   v7 = *(_BYTE *)(a1 + 133);
-  v8 = *(_QWORD *)(a1 + 112);
+  v8 = *(struct _IO_STATUS_BLOCK **)(a1 + 112);
   v9 = *(__int64 **)(a1 + 24);
   v39 = 0LL;
   v36 = *(_QWORD *)(a1 + 8);
@@ -79,14 +79,14 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   {
     goto LABEL_7;
   }
-  v10 = *(_DWORD *)v8;
-  if ( *(int *)v8 >= 0 )
+  Status = v8->Status;
+  if ( v8->Status >= 0 )
   {
     if ( (*(_DWORD *)(v4 + 152) & 0x400) == 0 )
     {
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 768), &LockHandle);
       *(_DWORD *)(v4 + 152) |= 0x400u;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -103,7 +103,7 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
           SchedulerAssist[5] &= v25;
           if ( v2 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -120,7 +120,7 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   v20 = *(_DWORD *)(a1 + 48);
   v42 = *(_QWORD *)(a1 + 40);
   v40 = v20;
-  if ( !CcIsFatalWriteError(v4, v10) )
+  if ( !CcIsFatalWriteError(v4, Status) )
   {
     *(_DWORD *)(a1 + 64) = 1;
     goto LABEL_31;
@@ -132,11 +132,11 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
     {
       CcPerfLogFlushSection(*(_QWORD *)(a1 + 168), v4, &v42, 4096, *(_DWORD *)(a1 + 56));
     }
-    *(_DWORD *)v8 = v6 != 0 ? 0x80000016 : 0;
-    v26 = MmFlushSection(v9, (unsigned __int64 *)&v42, 4096LL, 0LL, (_DWORD *)v8, *(_DWORD *)(a1 + 56));
+    v8->Status = v6 != 0 ? 0x80000016 : 0;
+    v26 = MmFlushSection(v9, (unsigned __int64 *)&v42, 4096LL, 0LL, v8, *(_DWORD *)(a1 + 56));
     if ( v26 < 0 )
     {
-      v27 = *(_DWORD *)v8;
+      v27 = v8->Status;
       if ( v6 )
       {
         if ( v27 != STATUS_VERIFY_REQUIRED )
@@ -148,12 +148,12 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
       {
         goto LABEL_47;
       }
-      *(_DWORD *)v8 = v26;
+      v8->Status = v26;
     }
 LABEL_47:
-    if ( *(int *)v8 < 0 )
+    if ( v8->Status < 0 )
     {
-      v33 = CcIsFatalWriteError(v4, *(_DWORD *)v8);
+      v33 = CcIsFatalWriteError(v4, v8->Status);
       v34 = *(_DWORD *)(a1 + 128);
       if ( !v33 )
       {
@@ -163,7 +163,7 @@ LABEL_47:
           goto LABEL_61;
         }
 LABEL_60:
-        *(_DWORD *)(a1 + 128) = *(_DWORD *)v8;
+        *(_DWORD *)(a1 + 128) = v8->Status;
         goto LABEL_61;
       }
       if ( !v34 )
@@ -175,7 +175,7 @@ LABEL_60:
     {
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v21 + 768), &LockHandle);
       *(_DWORD *)(v4 + 152) |= 0x400u;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v28 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -189,7 +189,7 @@ LABEL_60:
           v31[5] &= v32;
           if ( v2 )
           {
-            KiRemoveSystemWorkPriorityKick(v30);
+            KiRemoveSystemWorkPriorityKick((__int64)v30);
           }
         }
       }
@@ -225,7 +225,7 @@ LABEL_7:
     *(_QWORD *)(a1 + 152) = *(_QWORD *)(a1 + 144) + v15;
     if ( (__int64)SharedUserData.TickCountQuad > *(_QWORD *)(a1 + 152) )
     {
-      *(_QWORD *)(v8 + 8) = 35422LL;
+      v8->Information = 35422LL;
       return 0;
     }
   }

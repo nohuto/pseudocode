@@ -54,7 +54,7 @@ __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListen
                     v9);
       if ( CanCastTo >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+        (*(void (__fastcall **)(struct Windows::Internal::Shell::TaskFlow::DataEngine::ITaskDataListener *))(*(_QWORD *)*a3 + 8LL))(*a3);
       }
     }
     if ( CanCastTo >= 0 )

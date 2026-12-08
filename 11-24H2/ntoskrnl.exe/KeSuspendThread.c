@@ -16,8 +16,7 @@ __int64 __fastcall KeSuspendThread(struct _KTHREAD *a1, _BYTE *a2, _DWORD *a3)
   unsigned int v6; // edi
   unsigned __int8 CurrentIrql; // bl
   struct _KPRCB *CurrentPrcb; // r12
-  volatile signed __int32 *p_Lock; // rbp
-  __int64 v10; // rdx
+  _KEVENT *p_SuspendEvent; // rbp
   int SuspendCount; // r15d
 
   if ( a2 )
@@ -35,19 +34,18 @@ __int64 __fastcall KeSuspendThread(struct _KTHREAD *a1, _BYTE *a2, _DWORD *a3)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  p_Lock = &a1->SuspendEvent.Header.Lock;
+  p_SuspendEvent = &a1->SuspendEvent;
   KiAcquireKobjectLockSafe(&a1->SuspendEvent.Header.Lock);
   SuspendCount = a1->SuspendCount;
   if ( SuspendCount == 127 )
   {
     v6 = -1073741750;
-    _InterlockedAnd(p_Lock, 0xFFFFFF7F);
+    _InterlockedAnd(&p_SuspendEvent->Header.Lock, 0xFFFFFF7F);
     if ( CurrentIrql != 0xFF )
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v10) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }
@@ -55,7 +53,7 @@ __int64 __fastcall KeSuspendThread(struct _KTHREAD *a1, _BYTE *a2, _DWORD *a3)
   else
   {
     ++a1->SuspendCount;
-    if ( !KiSuspendThread((__int64)a1, (__int64)CurrentPrcb, a2 != 0LL) )
+    if ( !KiSuspendThread(a1, (__int64)CurrentPrcb, a2 != 0LL) )
     {
       --a1->SuspendCount;
     }
@@ -63,8 +61,8 @@ __int64 __fastcall KeSuspendThread(struct _KTHREAD *a1, _BYTE *a2, _DWORD *a3)
     {
       *a2 = 1;
     }
-    _InterlockedAnd(p_Lock, 0xFFFFFF7F);
-    KiExitDispatcher(CurrentPrcb, CurrentIrql);
+    _InterlockedAnd(&p_SuspendEvent->Header.Lock, 0xFFFFFF7F);
+    KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
     if ( a3 )
     {
       *a3 = SuspendCount;

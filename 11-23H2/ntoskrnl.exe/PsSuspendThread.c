@@ -33,7 +33,7 @@ __int64 __fastcall PsSuspendThread(__int64 a1, _DWORD *a2)
     }
     else
     {
-      v8 = KeSuspendThread(a1);
+      v8 = KeSuspendThread((struct _KTHREAD *)a1);
       v6 = 0;
     }
     ExReleaseRundownProtection_0(v5);
@@ -47,7 +47,7 @@ __int64 __fastcall PsSuspendThread(__int64 a1, _DWORD *a2)
     *a2 = v8;
     if ( !v8 && (*(_DWORD *)(*(_QWORD *)(a1 + 544) + 2172LL) & 0x100000) != 0 )
     {
-      EtwTiLogSuspendResumeThread(v6, (__int64)CurrentThread, a1, 1);
+      EtwTiLogSuspendResumeThread(v6, CurrentThread, a1, 1);
     }
   }
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

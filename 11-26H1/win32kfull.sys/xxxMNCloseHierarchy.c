@@ -35,7 +35,7 @@
 _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
 {
   __int64 v3; // rdx
-  __int64 *v4; // rbx
+  _SLIST_HEADER **v4; // rbx
   struct tagTHREADINFO *v5; // rax
   __int64 v6; // rdx
   __int64 v7; // rdx
@@ -64,7 +64,7 @@ _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
       FindTimer(*(_QWORD *)(*(_QWORD *)v19[0] + 16LL), 0xFFFFLL, 0, 1, 0LL);
       **(_DWORD **)v19[0] &= ~0x4000u;
     }
-    v4 = *(__int64 **)(*(_QWORD *)v19[0] + 24LL);
+    v4 = *(_SLIST_HEADER ***)(*(_QWORD *)v19[0] + 24LL);
     if ( v4 )
     {
       v5 = PtiCurrent();
@@ -75,10 +75,10 @@ _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
         Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(
           BugCheckParameter3,
           *(_QWORD *)(*(_QWORD *)v19[0] + 16LL));
-        xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v19[0] + 16LL), 0LL, 0LL, 1LL, 0);
+        xxxActivateWindowWithOptions(*(const struct tagWND **)(*(_QWORD *)v19[0] + 16LL), 0, 0, 1, 0);
         Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v6);
       }
-      xxxWindowEvent(7u, v4, -4, 0, 0);
+      xxxWindowEvent(7u, (__int64 *)v4, -4, 0, 0);
       if ( Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v20, v7) )
       {
         if ( !(unsigned int)xxxDestroyWindow((struct tagWND *)v4) )

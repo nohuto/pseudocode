@@ -62,7 +62,7 @@ void __fastcall CTelemetryFrames::FrameEnded(char a1, char a2, __int64 a3)
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
       {
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_UNPRESENTED_FRAME,
           a3,
           1u,
@@ -109,7 +109,7 @@ void __fastcall CTelemetryFrames::FrameEnded(char a1, char a2, __int64 a3)
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McTemplateU0qq_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &ENDFRAME_PRIMITIVE_GROUP_STATS,
         dword_1803E5ACC - DWORD1(xmmword_1803E5C60),
         dword_1803E5AD0 - DWORD2(xmmword_1803E5C60));
@@ -124,14 +124,14 @@ void __fastcall CTelemetryFrames::FrameEnded(char a1, char a2, __int64 a3)
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
         {
           McTemplateU0qq_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &ENDFRAME_HW_DRAWLIST_CACHE_STATS,
             dword_1803E5AF0 - DWORD2(xmmword_1803E5C70),
             dword_1803E5AF4 - HIDWORD(xmmword_1803E5C70));
           if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
           {
             McTemplateU0qq_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &ENDFRAME_WARP_DRAWLIST_CACHE_STATS,
               dword_1803E5AFC - qword_1803E5C80,
               dword_1803E5B00 - HIDWORD(qword_1803E5C80));

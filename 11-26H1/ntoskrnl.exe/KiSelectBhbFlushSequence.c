@@ -6,12 +6,12 @@
  *     <none>
  */
 
-char __fastcall KiSelectBhbFlushSequence(_BYTE *a1)
+char __fastcall KiSelectBhbFlushSequence(struct _KPRCB *a1)
 {
   unsigned int v3; // r9d
   char v13; // cl
-  char v14; // al
-  char v15; // al
+  unsigned __int8 CpuModel; // al
+  unsigned __int8 CpuStepping; // al
 
   _RAX = 0LL;
   v3 = 0;
@@ -31,20 +31,20 @@ char __fastcall KiSelectBhbFlushSequence(_BYTE *a1)
     if ( (KiSpeculationFeatures & 0x20000) == 0 )
     {
       v13 = 1;
-      if ( a1[64] != 6 )
+      if ( a1->CpuType != 6 )
       {
         return v13;
       }
-      v14 = a1[67];
-      if ( v14 == -105 )
+      CpuModel = a1->CpuModel;
+      if ( CpuModel == 0x97 )
       {
-        v15 = a1[66];
-        if ( v15 != 2 && v15 != 5 )
+        CpuStepping = a1->CpuStepping;
+        if ( CpuStepping != 2 && CpuStepping != 5 )
         {
           return v13;
         }
       }
-      else if ( v14 != -102 || (unsigned __int8)(a1[66] - 3) > 1u )
+      else if ( CpuModel != 0x9A || (unsigned __int8)(a1->CpuStepping - 3) > 1u )
       {
         return v13;
       }

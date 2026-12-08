@@ -14,7 +14,7 @@
 void __fastcall MiReplicatePteChangeToProcess(__int64 a1, ULONG_PTR a2)
 {
   ULONG_PTR v4; // rax
-  __int64 v5; // rax
+  unsigned __int64 v5; // rax
   ULONG_PTR v6; // rdx
   __int64 v7; // rsi
   volatile __int64 *v8; // r10
@@ -24,8 +24,8 @@ void __fastcall MiReplicatePteChangeToProcess(__int64 a1, ULONG_PTR a2)
   unsigned __int64 KernelWaitTime; // rax
   __int64 v13; // rax
 
-  v4 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE(a1, a2);
-  v5 = MiMapPageInHyperSpaceWorker(v4, 0LL, 0x80000000LL);
+  v4 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE((PEPROCESS)a1, a2);
+  v5 = MiMapPageInHyperSpaceWorker(v4, 0LL, 0x80000000);
   v6 = *(_QWORD *)a2;
   v7 = v5;
   v8 = (volatile __int64 *)(v5 + 8 * ((a2 >> 3) & 0x1FF));

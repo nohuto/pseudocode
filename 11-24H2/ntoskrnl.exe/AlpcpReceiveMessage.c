@@ -21,7 +21,7 @@ __int64 __fastcall AlpcpReceiveMessage(
         __int64 a1,
         unsigned __int64 a2,
         unsigned __int64 *a3,
-        int *a4,
+        PALPC_MESSAGE_ATTRIBUTES a4,
         LARGE_INTEGER *a5)
 {
   __int64 *v8; // r10
@@ -32,7 +32,7 @@ __int64 __fastcall AlpcpReceiveMessage(
   __int64 v13; // rbx
   __int64 v14; // rax
   unsigned int v15; // r8d
-  __int64 v16; // rcx
+  unsigned __int64 v16; // rcx
   int v17; // r14d
   __int64 v18; // rax
   int v19; // r13d
@@ -46,7 +46,7 @@ __int64 __fastcall AlpcpReceiveMessage(
   ULONG v27; // r8d
   unsigned int v28; // eax
   __int64 v29; // rcx
-  int v30; // ecx
+  unsigned int AllocatedAttributes; // ecx
   __int64 v31; // rax
   int v32; // eax
   int v33; // ecx
@@ -238,11 +238,11 @@ LABEL_7:
         *(_BYTE *)(v29 + v28 - 1) = *(_BYTE *)(v29 + v28 - 1);
       }
       v52 = v19;
-      v30 = v51;
+      AllocatedAttributes = v51;
     }
     else
     {
-      v30 = 0;
+      AllocatedAttributes = 0;
       v51 = 0;
       v52 = 0;
     }
@@ -259,7 +259,7 @@ LABEL_7:
         v13 = (__int64)a3;
       }
       *(_QWORD *)v13 = *(_QWORD *)v13;
-      v30 = v52;
+      AllocatedAttributes = v52;
       v51 = v52;
     }
     v12 = v56;
@@ -274,13 +274,13 @@ LABEL_7:
     }
     if ( a4 )
     {
-      v30 = *a4;
+      AllocatedAttributes = a4->AllocatedAttributes;
     }
     else
     {
-      v30 = 0;
+      AllocatedAttributes = 0;
     }
-    v51 = v30;
+    v51 = AllocatedAttributes;
     if ( a3 )
     {
       v12 = *a3;
@@ -292,11 +292,11 @@ LABEL_7:
   }
   if ( v17 )
   {
-    v36 = AlpcpReceiveDirectMessagePort(v8, v54, v53, &BugCheckParameter2, v30);
+    v36 = AlpcpReceiveDirectMessagePort(v8, v54, v53, &BugCheckParameter2, AllocatedAttributes);
   }
   else
   {
-    v36 = AlpcpReceiveMessagePort(v8, PreviousMode, a5, &BugCheckParameter2, v30);
+    v36 = AlpcpReceiveMessagePort(v8, PreviousMode, a5, &BugCheckParameter2, AllocatedAttributes);
   }
   v37 = v36;
   if ( !v36 )

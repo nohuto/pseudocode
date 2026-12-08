@@ -30,7 +30,7 @@ __int64 __fastcall CExtractConstIcon::_TryGetIconPathWithStreamName(
                     0LL,
                     v7,
                     (__int64)&GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
-                    &v13),
+                    (_EVENT_DATA_DESCRIPTOR *)&v13),
         Related >= 0)
     && (Related = (*(__int64 (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v13 + 40LL))(
                     v13,

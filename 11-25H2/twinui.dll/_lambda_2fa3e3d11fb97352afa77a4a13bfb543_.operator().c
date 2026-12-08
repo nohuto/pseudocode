@@ -18,7 +18,7 @@ void __fastcall _lambda_2fa3e3d11fb97352afa77a4a13bfb543_::operator()(_QWORD *a1
   __int64 v3; // rbx
   __int64 v4; // rax
   __int64 v5; // rdx
-  Concurrency::details::_Task_impl_base *v6; // rbx
+  void **v6; // rbx
   _BYTE v7[24]; // [rsp+20h] [rbp-B8h] BYREF
   Concurrency::details::_Task_impl_base *v8; // [rsp+38h] [rbp-A0h] BYREF
   std::_Ref_count_base *v9; // [rsp+40h] [rbp-98h]
@@ -59,7 +59,7 @@ void __fastcall _lambda_2fa3e3d11fb97352afa77a4a13bfb543_::operator()(_QWORD *a1
     }
     catch ( ... )
     {
-      v6 = v8;
+      v6 = (void **)v8;
       *(_OWORD *)v7 = 0LL;
       __ExceptionPtrCreate((__int64)v7);
       __ExceptionPtrCurrentException((__int64)v7);

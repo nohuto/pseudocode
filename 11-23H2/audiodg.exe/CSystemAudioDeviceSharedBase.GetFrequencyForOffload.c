@@ -32,23 +32,19 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::GetFrequencyForOffload(
   v7 = v5;
   if ( v5 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x14u,
-        (__int64)&WPP_f9f744bd440f3e38c4fd26e2f9fecd86_Traceguids,
-        v5);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_f9f744bd440f3e38c4fd26e2f9fecd86_Traceguids, v5);
     }
     AudDGTraceLoggingErrorHelper("CSystemAudioDeviceSharedBase::GetFrequencyForOffload", 333, v7);
   }
-  else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-         && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+         && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_i(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)&WPP_GLOBAL_Control, v6, *a2, v9);
+    WPP_SF_i(WPP_GLOBAL_Control->Logger, (__int64)&WPP_GLOBAL_Control, v6, *a2, v9);
   }
   if ( v4 )
   {

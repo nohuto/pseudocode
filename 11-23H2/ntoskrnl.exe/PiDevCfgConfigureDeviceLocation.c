@@ -129,12 +129,12 @@ LABEL_6:
           {
             RtlFreeUnicodeString(&UnicodeString);
           }
-          if ( !PnpDuplicateUnicodeString((__int64)&UnicodeString, 16LL * v4 + a2 + 24) )
+          if ( !PnpDuplicateUnicodeString(&UnicodeString, (UNICODE_STRING *)(16LL * v4 + a2 + 24)) )
           {
             CachedContextBaseKey = -1073741670;
             goto LABEL_7;
           }
-          v15 = IopReplaceSeperatorWithPound((__int64)&UnicodeString, (__int64)&UnicodeString);
+          v15 = IopReplaceSeperatorWithPound(&UnicodeString, &UnicodeString);
           Buffer = UnicodeString.Buffer;
           if ( v15 >= 0 )
           {

@@ -114,7 +114,7 @@ __int64 __fastcall TouchKeyboardExperienceManager2::InitializeTabTipAdapter(Touc
   try
   {
     v2 = winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v46);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 43, v2);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 43, v2);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v46);
     v3 = (__int64 (__fastcall ***)(_QWORD, __int64 *, void ****))*((_QWORD *)this + 43);
     if ( v3 )

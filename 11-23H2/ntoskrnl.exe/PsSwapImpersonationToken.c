@@ -48,7 +48,7 @@ __int64 __fastcall PsSwapImpersonationToken(__int64 a1, void *a2, unsigned __int
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1360), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1360));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1360));
     }
     KeAbPostRelease(a1 + 1360);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

@@ -22,15 +22,15 @@ __int64 __fastcall NtUserConfigureActivationObject(volatile void *Source, __int6
   unsigned int v6; // esi
   unsigned int v7; // r14d
   __int64 UserSessionState; // rdi
+  __int64 v10; // rcx
   struct _W32THREADNONPAGED *CurrentThreadWin32Thread; // rbx
-  unsigned __int64 v11; // r8
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r10
-  int v15; // ebx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
+  unsigned __int64 v12; // r8
+  __int64 v13; // rdx
+  __int64 v14; // r8
+  __int64 v15; // r10
+  int v16; // ebx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
   NTSTATUS v19; // eax
   __int64 v20; // rdx
   __int64 v21; // rcx
@@ -51,27 +51,27 @@ __int64 __fastcall NtUserConfigureActivationObject(volatile void *Source, __int6
 
   v6 = a3;
   v7 = a2;
-  UserSessionState = W32GetUserSessionState(Source, a2, a3);
-  CurrentThreadWin32Thread = (struct _W32THREADNONPAGED *)PsGetCurrentThreadWin32Thread();
+  UserSessionState = W32GetUserSessionState(Source, a2);
+  CurrentThreadWin32Thread = (struct _W32THREADNONPAGED *)PsGetCurrentThreadWin32Thread(v10);
   KeEnterCriticalRegion();
   _lambda_63b61c2369133a205197eda5bd671ee7_::_lambda_invoker_cdecl_(
     *(struct _FAST_ERESOURCE **)UserSessionState,
     CurrentThreadWin32Thread,
-    v11);
-  v14 = *(_QWORD *)CurrentThreadWin32Thread;
-  v15 = 0;
-  if ( v14 )
+    v12);
+  v15 = *(_QWORD *)CurrentThreadWin32Thread;
+  v16 = 0;
+  if ( v15 )
   {
-    *(_BYTE *)(v14 + 1796) = 1;
+    *(_BYTE *)(v15 + 1796) = 1;
   }
   else
   {
-    v14 = 0LL;
+    v15 = 0LL;
   }
-  *(_QWORD *)(UserSessionState + 16) = v14;
-  if ( v14 )
+  *(_QWORD *)(UserSessionState + 16) = v15;
+  if ( v15 )
   {
-    DestroySharedUserCritDeferredUnlockList(UserSessionState + 20872, v12, v13);
+    DestroySharedUserCritDeferredUnlockList(UserSessionState + 20872, v13, v14);
     DestroyDeferredUnlockObjectAssignmentList((_QWORD *)(UserSessionState + 20928));
     DestroyDeferredUnlockObjectAssignmentList((_QWORD *)(UserSessionState + 20912));
   }
@@ -101,7 +101,7 @@ LABEL_13:
   }
   v35 = 0LL;
   v36 = 0LL;
-  v29 = W32GetUserSessionState(v17, v16, v18);
+  v29 = W32GetUserSessionState(v18, v17);
   if ( (int)CActivationObjectManager::QueryActivationObjectData(
               *(CActivationObjectManager **)(v29 + 20040),
               &v33,
@@ -138,8 +138,8 @@ LABEL_8:
     v24 = RtlNtStatusToDosError(v19);
     goto LABEL_13;
   }
-  v15 = 1;
+  v16 = 1;
 LABEL_10:
   UserSessionSwitchLeaveCritWithNonPaged(v21, v20, v22);
-  return v15;
+  return v16;
 }

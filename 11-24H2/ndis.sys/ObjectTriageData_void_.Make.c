@@ -37,17 +37,14 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
   _KTRIAGE_DUMP_DATA_ARRAY *v21; // [rsp+28h] [rbp-8h]
   void *v22; // [rsp+50h] [rbp+20h] BYREF
   PKTRIAGE_DUMP_DATA_ARRAY KtriageDumpDataArray; // [rsp+60h] [rbp+30h] BYREF
-  va_list KtriageDumpDataArraya; // [rsp+60h] [rbp+30h]
-  TriageData *v25; // [rsp+68h] [rbp+38h] BYREF
-  va_list va1; // [rsp+68h] [rbp+38h]
-  va_list va2; // [rsp+70h] [rbp+40h] BYREF
+  TriageData *v24; // [rsp+68h] [rbp+38h] BYREF
+  __int64 v25; // [rsp+70h] [rbp+40h]
+  va_list va; // [rsp+78h] [rbp+48h] BYREF
 
-  va_start(va2, a2);
-  va_start(va1, a2);
-  va_start(KtriageDumpDataArraya, a2);
-  KtriageDumpDataArray = va_arg(va1, PKTRIAGE_DUMP_DATA_ARRAY);
-  va_copy(va2, va1);
-  v25 = va_arg(va2, TriageData *);
+  va_start(va, a2);
+  KtriageDumpDataArray = va_arg(va, PKTRIAGE_DUMP_DATA_ARRAY);
+  v24 = va_arg(va, TriageData *);
+  v25 = va_arg(va, _QWORD);
   v22 = a1;
   ndisGlobalTriageData = 0LL;
   if ( !a2 )
@@ -56,8 +53,8 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
   }
   v20 = 0LL;
   v21 = 0LL;
-  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>((PKTRIAGE_DUMP_DATA_ARRAY *)KtriageDumpDataArraya);
-  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>((TriageData **)va1);
+  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(&KtriageDumpDataArray);
+  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(&v24);
   LODWORD(v3) = 0;
   v4 = v2;
   for ( i = 0LL; i < 9; ++i )
@@ -74,12 +71,12 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
   if ( v8 )
   {
     wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_BLOCK>>>::reset(
-      (TriageData **)va1,
+      &v24,
       0LL);
     wistd::unique_ptr<_KTRIAGE_DUMP_DATA_ARRAY,KFreePoolNP<_KTRIAGE_DUMP_DATA_ARRAY>>::reset(
-      (void **)KtriageDumpDataArraya,
+      (void **)&KtriageDumpDataArray,
       0LL);
-    wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((__int64)&v20);
+    wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((TriageData *)&v20);
     return v8;
   }
   v10 = 16 * v3;
@@ -88,7 +85,7 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
     v11 = v10 + 48;
     SizedPoolPtr = (void **)MakeSizedPoolPtrNP<_KTRIAGE_DUMP_DATA_ARRAY>(&v22, v7, v10 + 48);
     wistd::unique_ptr<_KTRIAGE_DUMP_DATA_ARRAY,KFreePoolNP<_KTRIAGE_DUMP_DATA_ARRAY>>::operator=(
-      (void **)KtriageDumpDataArraya,
+      (void **)&KtriageDumpDataArray,
       SizedPoolPtr);
     wistd::unique_ptr<_KTRIAGE_DUMP_DATA_ARRAY,KFreePoolNP<_KTRIAGE_DUMP_DATA_ARRAY>>::reset(&v22, 0LL);
     if ( KtriageDumpDataArray )
@@ -98,18 +95,18 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
       {
 LABEL_16:
         wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_BLOCK>>>::reset(
-          (TriageData **)va1,
+          &v24,
           0LL);
         wistd::unique_ptr<_KTRIAGE_DUMP_DATA_ARRAY,KFreePoolNP<_KTRIAGE_DUMP_DATA_ARRAY>>::reset(
-          (void **)KtriageDumpDataArraya,
+          (void **)&KtriageDumpDataArray,
           0LL);
-        wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((__int64)&v20);
+        wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((TriageData *)&v20);
         return v13;
       }
       Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x70uLL, 'rTdN');
       if ( Pool2 )
       {
-        TriageData::TriageData(Pool2, (__int64 *)KtriageDumpDataArraya);
+        TriageData::TriageData(Pool2, (__int64 *)&KtriageDumpDataArray);
         v15 = v20;
         v20 = 0LL;
         v16->__vftable = (TriageData_vtbl *)&ObjectTriageData<_NDIS_PROTOCOL_BLOCK>::`vftable';
@@ -119,21 +116,21 @@ LABEL_16:
         v16[1].m_triageDumpDataArray.__ptr_.__value_ = v17;
         v16[1].m_callbackRecord.Entry.Flink = 0LL;
         wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_BLOCK>>>::reset(
-          (TriageData **)va1,
+          &v24,
           v16);
-        v18 = v25;
-        v19 = TriageData::Register(v25);
+        v18 = v24;
+        v19 = TriageData::Register(v24);
         if ( !v19 )
         {
-          v25 = 0LL;
+          v24 = 0LL;
           ndisGlobalTriageData = v18;
           wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_BLOCK>>>::reset(
-            (TriageData **)va1,
+            &v24,
             0LL);
           wistd::unique_ptr<_KTRIAGE_DUMP_DATA_ARRAY,KFreePoolNP<_KTRIAGE_DUMP_DATA_ARRAY>>::reset(
-            (void **)KtriageDumpDataArraya,
+            (void **)&KtriageDumpDataArray,
             0LL);
-          wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((__int64)&v20);
+          wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((TriageData *)&v20);
           return 0LL;
         }
         v13 = v19;
@@ -145,11 +142,11 @@ LABEL_16:
   }
 LABEL_17:
   wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_BLOCK>>>::reset(
-    (TriageData **)va1,
+    &v24,
     0LL);
   wistd::unique_ptr<_KTRIAGE_DUMP_DATA_ARRAY,KFreePoolNP<_KTRIAGE_DUMP_DATA_ARRAY>>::reset(
-    (void **)KtriageDumpDataArraya,
+    (void **)&KtriageDumpDataArray,
     0LL);
-  wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((__int64)&v20);
+  wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset((TriageData *)&v20);
   return 3221225621LL;
 }

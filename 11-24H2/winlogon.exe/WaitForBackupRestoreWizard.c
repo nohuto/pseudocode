@@ -23,15 +23,11 @@ __int64 __fastcall WaitForBackupRestoreWizard(struct _WINLOGON_JOB **a1, __int64
   {
     LastError = GetLastError();
     ExitCode = LastError;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xFu,
-        (__int64)&WPP_68e4d0c3a5b4300fecf1dec6f39d8743_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_68e4d0c3a5b4300fecf1dec6f39d8743_Traceguids, LastError);
       return ExitCode;
     }
   }

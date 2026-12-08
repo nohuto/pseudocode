@@ -20,8 +20,8 @@
 void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
 {
   CServiceModule *v1; // rdi
-  struct _GUID *v2; // rcx
-  __int64 v3; // r8
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
+  TRACEHANDLE Logger; // r8
   __int64 v4; // rcx
   __int64 *v5; // rbx
   __int64 v6; // rcx
@@ -34,22 +34,22 @@ void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
   char *v13; // rcx
   __int64 v14; // rdx
   const struct _GUID *v15; // rcx
-  struct _GUID *v16; // rax
+  WPP_TRACE_CONTROL_BLOCK *v16; // rax
   __int64 v17; // r8
   __int64 *v20; // [rsp+48h] [rbp+10h]
 
   v1 = this;
   v2 = WPP_GLOBAL_Control;
-  v3 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v3 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
-    PrivateTraceEvent(WPP_GLOBAL_Control, 1554, v3, 1);
+    PrivateTraceEvent((const struct _GUID *)WPP_GLOBAL_Control, 1554, Logger, 1);
     v2 = WPP_GLOBAL_Control;
   }
-  if ( v2 != (struct _GUID *)&WPP_GLOBAL_Control && (v2[1].Data4[4] & 0x10) != 0 )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v2[1].Data1,
+      v2->Logger,
       0x91u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::ServiceMainEnd");
@@ -120,16 +120,17 @@ void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
   CTabTipProcessInfo::_AddRemoveUserAgentStringKey(0);
   CServiceModule::ShutdownDisabledPenProcesses(v1);
   v16 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x92u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::ServiceMainEnd");
     v16 = WPP_GLOBAL_Control;
   }
-  v17 = *(_QWORD *)v16[3].Data4;
+  v17 = v16[1].Logger;
   if ( v17 )
   {
     PrivateTraceEvent(v15, 1554, v17, 2);

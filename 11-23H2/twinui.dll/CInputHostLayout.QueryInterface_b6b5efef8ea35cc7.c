@@ -15,14 +15,14 @@
 
 __int64 __fastcall CInputHostLayout::QueryInterface(CInputHostLayout *this, struct _GUID *a2, struct IUnknown **a3)
 {
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   __int64 v5; // r8
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   struct IUnknown *v7; // r8
-  _DWORD *v8; // r11
+  struct _GUID *v8; // r11
   int CanCastTo; // ebx
-  _DWORD *v10; // r11
-  _DWORD *v12; // rcx
+  GUID *v10; // r11
+  GUID *v12; // rcx
   struct IUnknown *v13; // r8
   struct IUnknown *v14; // r8
   int v15; // r9d

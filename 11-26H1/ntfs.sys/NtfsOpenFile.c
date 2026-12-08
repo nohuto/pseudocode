@@ -369,7 +369,7 @@ LABEL_53:
          || v87 == 1
          || v87 == 2 && !*(_WORD *)v103[0] )
   {
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 0);
     *(_DWORD *)(v15 + 156) |= 0x400u;
   }
   else
@@ -432,7 +432,7 @@ LABEL_54:
   }
   if ( (v91 & 1) != 0 )
   {
-    v30 = NtfsHandlePagingFile(a1, (__int64)v92, v28);
+    v30 = NtfsHandlePagingFile(a1, v92, v28);
     v85 = v30;
     if ( v30 < 0 )
     {
@@ -442,7 +442,7 @@ LABEL_54:
   if ( (*(_DWORD *)(v28 + 4) & 0x20100) != 0 && *(_DWORD *)(v28 + 8) != 3 )
   {
     v38 = *(_QWORD *)(v15 + 176);
-    v39 = NtfsEffectiveMode((__int64)v92);
+    v39 = NtfsEffectiveMode(v92);
     if ( !NtfsCheckValidSystemFileAccess(v28, v38, v39, &v89) )
     {
       if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
@@ -749,7 +749,14 @@ LABEL_54:
       }
       else
       {
-        NtfsBuildNormalizedNameWithTxfIsolation(a1, *(_QWORD *)(v65 + 184), v66, 0, 0LL, 0LL, (_OWORD *)(v65 + 656));
+        NtfsBuildNormalizedNameWithTxfIsolation(
+          a1,
+          *(_QWORD *)(v65 + 184),
+          v66,
+          0,
+          0LL,
+          0LL,
+          (UNICODE_STRING *)(v65 + 656));
       }
     }
     v67 = Lcb[6];
@@ -883,7 +890,7 @@ LABEL_54:
       v74 = v92;
       NtfsEncryptionCreateCallback(
         a1,
-        (__int64)v92,
+        v92,
         *(_QWORD *)(v15 + 104),
         *(_QWORD *)(v15 + 112),
         *(_QWORD *)(v94 + 184),

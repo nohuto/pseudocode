@@ -10,49 +10,48 @@
  *     CaptureAndValidateUserModeDpiAwarenessContext
  */
 
-__int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 a2, __int64 a3, __int64 *a4)
+__int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, struct tagPOINT *a2, __int64 a3, __int64 *a4)
 {
   unsigned int v5; // edi
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v9; // rbx
+  __int64 v9; // rdx
+  __int64 v10; // r8
+  __int64 v11; // rbx
   __int64 CurrentProcessWin32Process; // rax
-  int (*v11)(void); // rax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rax
-  __int64 v17; // rbx
-  __int64 v18; // rax
-  int v19; // r9d
-  unsigned __int64 v20; // rbp
-  __int128 v21; // xmm0
-  unsigned __int16 v22; // di
-  unsigned __int64 v23; // r11
-  int v24; // edx
-  signed int v25; // r10d
-  unsigned __int64 v26; // rsi
-  unsigned __int64 v27; // rax
-  int v28; // edx
-  int v29; // r10d
-  signed int v30; // r10d
-  int v31; // edx
-  unsigned __int64 v32; // rax
-  int v33; // ebx
-  unsigned int v34; // r11d
+  int (*v13)(void); // rax
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  struct tagPOINT v16; // rbx
+  __int64 v17; // rax
+  int v18; // r9d
+  unsigned __int64 v19; // rbp
+  __int128 v20; // xmm0
+  unsigned __int16 v21; // di
+  unsigned __int64 v22; // r11
+  int v23; // edx
+  signed int v24; // r10d
+  unsigned __int64 v25; // rsi
+  unsigned __int64 v26; // rax
+  int v27; // edx
+  int v28; // r10d
+  signed int v29; // r10d
+  int v30; // edx
+  unsigned __int64 v31; // rax
+  int v32; // ebx
+  unsigned int v33; // r11d
+  unsigned __int64 v34; // rax
   unsigned __int64 v35; // rax
-  unsigned __int64 v36; // rax
-  int v37; // r10d
-  int v38; // ecx
-  signed int v39; // r10d
-  unsigned __int64 v40; // rax
-  int v41; // eax
-  int v42; // edx
-  signed int v43; // r10d
-  unsigned __int64 v44; // rax
+  int v36; // r10d
+  int v37; // ecx
+  signed int v38; // r10d
+  unsigned __int64 v39; // rax
+  int v40; // eax
+  int v41; // edx
+  signed int v42; // r10d
+  unsigned __int64 v43; // rax
   __int64 result; // rax
-  bool v46; // cc
-  __int64 v47; // [rsp+30h] [rbp-78h]
+  bool v45; // cc
+  __int64 v46; // [rsp+30h] [rbp-78h]
 
   v5 = a3;
   if ( !(_DWORD)a3 )
@@ -61,16 +60,16 @@ __int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 a2, __int64 a3,
     CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1);
     if ( CurrentThreadWin32Thread )
     {
-      v9 = *CurrentThreadWin32Thread;
+      v11 = *CurrentThreadWin32Thread;
       if ( *CurrentThreadWin32Thread )
       {
-        if ( *(_QWORD *)(v9 + 408) )
+        if ( *(_QWORD *)(v11 + 408) )
         {
-          CaptureAndValidateUserModeDpiAwarenessContext(*CurrentThreadWin32Thread, a2, a3);
+          CaptureAndValidateUserModeDpiAwarenessContext(*CurrentThreadWin32Thread, v9, v10);
         }
-        if ( *(_DWORD *)(v9 + 400) )
+        if ( *(_DWORD *)(v11 + 400) )
         {
-          v5 = *(_DWORD *)(v9 + 400);
+          v5 = *(_DWORD *)(v11 + 400);
         }
         else
         {
@@ -84,171 +83,171 @@ __int64 __fastcall PhysicalToLogicalDPIPoint(__int64 a1, __int64 a2, __int64 a3,
     }
   }
   if ( (v5 & 0xF) == 2
-    || (v11 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 48) + 3920LL)) == 0LL
-    || v11() < 0 )
+    || (v13 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 48) + 3920LL)) == 0LL
+    || v13() < 0 )
   {
-    *(_QWORD *)a1 = *(_QWORD *)a2;
+    *(struct tagPOINT *)a1 = *a2;
     return 0LL;
   }
   else
   {
     if ( a4 )
     {
-      v16 = *a4;
+      v15 = *a4;
       if ( *a4 )
       {
         goto LABEL_18;
       }
     }
-    v17 = *(_QWORD *)a2;
-    v16 = *(_QWORD *)(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v13, v12, v14, v15) + 48) + 3928LL);
-    if ( v16 )
+    v16 = *a2;
+    v15 = *(_QWORD *)(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14) + 48) + 3928LL);
+    if ( v15 )
     {
-      v16 = ((__int64 (__fastcall *)(__int64, __int64, __int64))v16)(v17, 2LL, 18LL);
+      v15 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))v15)(v16, 2LL, 18LL);
     }
     if ( a4 )
     {
 LABEL_18:
-      *a4 = v16;
+      *a4 = v15;
     }
-    v18 = *(_QWORD *)(v16 + 40);
-    v19 = 0x80000000;
-    v20 = *(unsigned __int16 *)(v18 + 60);
-    v21 = *(_OWORD *)(v18 + 28);
-    v47 = v21;
-    v22 = (v5 >> 8) & 0x1FF;
-    if ( v22 )
+    v17 = *(_QWORD *)(v15 + 40);
+    v18 = 0x80000000;
+    v19 = *(unsigned __int16 *)(v17 + 60);
+    v20 = *(_OWORD *)(v17 + 28);
+    v46 = v20;
+    v21 = (v5 >> 8) & 0x1FF;
+    if ( v21 )
     {
-      v23 = *(unsigned __int16 *)(v18 + 62);
-      v24 = -(int)v21;
-      v25 = ((int)v21 >> 31) & 0xFFFFFFFE;
-      if ( (int)v21 >= 0 )
+      v22 = *(unsigned __int16 *)(v17 + 62);
+      v23 = -(int)v20;
+      v24 = ((int)v20 >> 31) & 0xFFFFFFFE;
+      if ( (int)v20 >= 0 )
       {
-        v24 = v21;
+        v23 = v20;
       }
-      if ( *(_WORD *)(v18 + 62) )
+      if ( *(_WORD *)(v17 + 62) )
       {
-        v26 = (__int64)(((unsigned __int64)*(unsigned __int16 *)(v18 + 62) >> 1) + v24 * (unsigned __int64)v22)
-            / *(unsigned __int16 *)(v18 + 62);
-        if ( v26 > 0x7FFFFFFF )
+        v25 = (__int64)(((unsigned __int64)*(unsigned __int16 *)(v17 + 62) >> 1) + v23 * (unsigned __int64)v21)
+            / *(unsigned __int16 *)(v17 + 62);
+        if ( v25 > 0x7FFFFFFF )
         {
-          v27 = DWORD1(v21);
-          v46 = v25 <= -1;
-          v28 = DWORD1(v21);
-          v29 = DWORD1(v21);
-          if ( v46 )
+          v26 = DWORD1(v20);
+          v45 = v24 <= -1;
+          v27 = DWORD1(v20);
+          v28 = DWORD1(v20);
+          if ( v45 )
           {
-            LODWORD(v26) = 0x80000000;
+            LODWORD(v25) = 0x80000000;
           }
           else
           {
-            LODWORD(v26) = 0x7FFFFFFF;
+            LODWORD(v25) = 0x7FFFFFFF;
           }
         }
         else
         {
-          if ( v25 <= -1 )
+          if ( v24 <= -1 )
           {
-            LODWORD(v26) = -(int)v26;
+            LODWORD(v25) = -(int)v25;
           }
-          v27 = DWORD1(v21);
-          v28 = DWORD1(v21);
-          v29 = DWORD1(v21);
+          v26 = DWORD1(v20);
+          v27 = DWORD1(v20);
+          v28 = DWORD1(v20);
         }
-        v30 = (v29 >> 31) & 0xFFFFFFFE;
-        v31 = -v28;
-        if ( v31 < 0 )
+        v29 = (v28 >> 31) & 0xFFFFFFFE;
+        v30 = -v27;
+        if ( v30 < 0 )
         {
-          v31 = v27;
+          v30 = v26;
         }
-        v32 = (__int64)((v23 >> 1) + v31 * (unsigned __int64)v22) / (int)v23;
-        v33 = v32;
-        if ( v32 > 0x7FFFFFFF )
+        v31 = (__int64)((v22 >> 1) + v30 * (unsigned __int64)v21) / (int)v22;
+        v32 = v31;
+        if ( v31 > 0x7FFFFFFF )
         {
-          v33 = 0x80000000;
-          if ( v30 > -1 )
+          v32 = 0x80000000;
+          if ( v29 > -1 )
           {
-            v33 = 0x7FFFFFFF;
+            v32 = 0x7FFFFFFF;
           }
         }
-        else if ( v30 <= -1 )
+        else if ( v29 <= -1 )
         {
-          v33 = -(int)v32;
+          v32 = -(int)v31;
         }
       }
       else
       {
-        LODWORD(v26) = 0x7FFFFFFF;
-        if ( v25 <= -1 )
+        LODWORD(v25) = 0x7FFFFFFF;
+        if ( v24 <= -1 )
         {
-          LODWORD(v26) = 0x80000000;
+          LODWORD(v25) = 0x80000000;
         }
-        v33 = 0x80000000;
-        if ( (int)((SDWORD1(v21) >> 31) & 0xFFFFFFFE) > -1 )
+        v32 = 0x80000000;
+        if ( (int)((SDWORD1(v20) >> 31) & 0xFFFFFFFE) > -1 )
         {
-          v33 = 0x7FFFFFFF;
+          v32 = 0x7FFFFFFF;
         }
       }
-      v34 = v20;
-      if ( !(_DWORD)v20 || (v35 = (__int64)(v20 >> 1) / (int)v20, v35 > 0x7FFFFFFF) )
+      v33 = v19;
+      if ( !(_DWORD)v19 || (v34 = (__int64)(v19 >> 1) / (int)v19, v34 > 0x7FFFFFFF) )
+      {
+        LODWORD(v34) = 0x7FFFFFFF;
+      }
+      LODWORD(v46) = v25 + v34;
+      if ( !(_DWORD)v19 || (v35 = (__int64)(v19 >> 1) / (int)v19, v35 > 0x7FFFFFFF) )
       {
         LODWORD(v35) = 0x7FFFFFFF;
       }
-      LODWORD(v47) = v26 + v35;
-      if ( !(_DWORD)v20 || (v36 = (__int64)(v20 >> 1) / (int)v20, v36 > 0x7FFFFFFF) )
-      {
-        LODWORD(v36) = 0x7FFFFFFF;
-      }
-      HIDWORD(v47) = v33 + v36;
+      HIDWORD(v46) = v32 + v35;
     }
     else
     {
-      v34 = *(unsigned __int16 *)(v18 + 60);
+      v33 = *(unsigned __int16 *)(v17 + 60);
     }
-    v37 = *(_DWORD *)a2 - v21;
-    v38 = v21 - *(_DWORD *)a2;
-    if ( v37 >= 0 )
+    v36 = a2->x - v20;
+    v37 = v20 - a2->x;
+    if ( v36 >= 0 )
     {
-      v38 = *(_DWORD *)a2 - v21;
+      v37 = a2->x - v20;
     }
-    v39 = (v37 >> 31) & 0xFFFFFFFE;
-    if ( v34 && (v40 = (__int64)(((unsigned __int64)v34 >> 1) + v38 * (unsigned __int64)v22) / v34, v40 <= 0x7FFFFFFF) )
+    v38 = (v36 >> 31) & 0xFFFFFFFE;
+    if ( v33 && (v39 = (__int64)(((unsigned __int64)v33 >> 1) + v37 * (unsigned __int64)v21) / v33, v39 <= 0x7FFFFFFF) )
     {
-      if ( v39 <= -1 )
+      if ( v38 <= -1 )
       {
-        LODWORD(v40) = -(int)v40;
+        LODWORD(v39) = -(int)v39;
       }
     }
     else
     {
-      LODWORD(v40) = 0x80000000;
-      if ( v39 > -1 )
+      LODWORD(v39) = 0x80000000;
+      if ( v38 > -1 )
       {
-        LODWORD(v40) = 0x7FFFFFFF;
+        LODWORD(v39) = 0x7FFFFFFF;
       }
     }
-    *(_DWORD *)a1 = v47 + v40;
-    v41 = *(_DWORD *)(a2 + 4) - DWORD1(v21);
-    v42 = DWORD1(v21) - *(_DWORD *)(a2 + 4);
-    v43 = (v41 >> 31) & 0xFFFFFFFE;
-    if ( v41 >= 0 )
+    *(_DWORD *)a1 = v46 + v39;
+    v40 = a2->y - DWORD1(v20);
+    v41 = DWORD1(v20) - a2->y;
+    v42 = (v40 >> 31) & 0xFFFFFFFE;
+    if ( v40 >= 0 )
     {
-      v42 = *(_DWORD *)(a2 + 4) - DWORD1(v21);
+      v41 = a2->y - DWORD1(v20);
     }
-    if ( v34 && (v44 = (__int64)(((unsigned __int64)v34 >> 1) + v42 * (unsigned __int64)v22) / v34, v44 <= 0x7FFFFFFF) )
+    if ( v33 && (v43 = (__int64)(((unsigned __int64)v33 >> 1) + v41 * (unsigned __int64)v21) / v33, v43 <= 0x7FFFFFFF) )
     {
-      v19 = (__int64)(((unsigned __int64)v34 >> 1) + v42 * (unsigned __int64)v22) / v34;
-      if ( v43 <= -1 )
+      v18 = (__int64)(((unsigned __int64)v33 >> 1) + v41 * (unsigned __int64)v21) / v33;
+      if ( v42 <= -1 )
       {
-        v19 = -(int)v44;
+        v18 = -(int)v43;
       }
     }
-    else if ( v43 > -1 )
+    else if ( v42 > -1 )
     {
-      v19 = 0x7FFFFFFF;
+      v18 = 0x7FFFFFFF;
     }
     result = 1LL;
-    *(_DWORD *)(a1 + 4) = v19 + HIDWORD(v47);
+    *(_DWORD *)(a1 + 4) = v18 + HIDWORD(v46);
   }
   return result;
 }

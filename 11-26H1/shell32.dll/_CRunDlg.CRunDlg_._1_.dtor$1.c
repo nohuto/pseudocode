@@ -8,5 +8,5 @@
 
 __int64 __fastcall CRunDlg::CRunDlg_::_1_::dtor_1(__int64 a1, __int64 a2)
 {
-  return wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)(*(_QWORD *)(a2 + 48) + 104LL));
+  return wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(*(_QWORD *)(a2 + 48) + 104LL));
 }

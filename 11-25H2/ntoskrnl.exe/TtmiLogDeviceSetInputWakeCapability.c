@@ -17,7 +17,7 @@ char __fastcall TtmiLogDeviceSetInputWakeCapability(int a1, int a2, int a3)
   int v10; // [rsp+3Ch] [rbp-25h] BYREF
   int v11; // [rsp+40h] [rbp-21h] BYREF
   int v12; // [rsp+44h] [rbp-1Dh] BYREF
-  _BYTE v13[32]; // [rsp+48h] [rbp-19h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v13[2]; // [rsp+48h] [rbp-19h] BYREF
   int *v14; // [rsp+68h] [rbp+7h]
   int v15; // [rsp+70h] [rbp+Fh]
   int v16; // [rsp+74h] [rbp+13h]
@@ -55,7 +55,13 @@ char __fastcall TtmiLogDeviceSetInputWakeCapability(int a1, int a2, int a3)
       v10 = a1;
       v11 = a2;
       v12 = a3;
-      LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(&dword_140FD9890, &byte_14005220F, 0LL, 0LL, 6, v13);
+      LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(
+                     (__int64)&dword_140FD9890,
+                     (unsigned __int8 *)byte_14005220F,
+                     0LL,
+                     0LL,
+                     6u,
+                     v13);
     }
   }
   return (char)v3;

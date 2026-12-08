@@ -56,7 +56,7 @@ __int64 __fastcall CGlobalLightSet::Initialize(CGlobalLightSet *this)
     v3 = *(__int64 (__fastcall ****)(_QWORD, GUID *, struct Windows::UI::Composition::IVisual **))(*((_QWORD *)this + 12)
                                                                                                  + 256LL);
     v4 = **v3;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v20);
     v5 = v4(v3, &GUID_117e202d_a859_4c89_873b_c2aa566788e3, &v20);
     CoordinateSpaceVisual = v5;
     if ( v5 < 0 )
@@ -147,7 +147,7 @@ __int64 __fastcall CGlobalLightSet::Initialize(CGlobalLightSet *this)
                       if ( v10 >= 0 )
                       {
                         Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v21);
-                        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
+                        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v20);
                         CoordinateSpaceVisual = 0;
                         goto LABEL_13;
                       }
@@ -180,7 +180,7 @@ LABEL_19:
       (__int64)"clientcore\\windows\\dwm\\udwm\\globallightset.cpp",
       (const char *)(unsigned int)v5);
 LABEL_20:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v20);
   }
 LABEL_13:
   CGuard<CDwmCS>::~CGuard<CDwmCS>(&v22);

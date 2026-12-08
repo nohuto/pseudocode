@@ -162,7 +162,7 @@ bool __fastcall RaidUpdateZoneIoReceiveWithStatus(__int64 a1, __int64 a2, __int6
     v7 = (unsigned __int8 *)(v6 + 72);
   }
   v26 = *(_QWORD *)(*(_QWORD *)(v5 + 40) + 64LL);
-  if ( !IsZonedWriteRequest(v26, a2, 0LL, 0LL) )
+  if ( !IsZonedWriteRequest(v26, (PIRP)a2, 0LL, 0LL) )
   {
     return 0;
   }

@@ -58,11 +58,11 @@ void __fastcall ExHandleLogBadReference(ULONG_PTR BugCheckParameter2, ULONG_PTR 
               (ULONG_PTR)BugCheckParameter4);
           }
           DbgkWerCaptureLiveKernelDump(
-            (unsigned int)L"BadHandleKmChk",
+            L"BadHandleKmChk",
             492,
-            -1073741816,
-            (_DWORD)BugCheckParameter4,
-            (__int64)CurrentThread->ApcState.Process,
+            -1073741816LL,
+            BugCheckParameter4,
+            CurrentThread->ApcState.Process,
             BugCheckParameter1,
             0LL,
             0LL,

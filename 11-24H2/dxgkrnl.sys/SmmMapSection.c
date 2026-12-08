@@ -82,7 +82,7 @@ LABEL_13:
     }
   }
   v22 = a3;
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   LODWORD(v19) = v14;
   LODWORD(v18) = 0;
   LODWORD(v17) = 2;

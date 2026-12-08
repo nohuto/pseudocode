@@ -25,7 +25,7 @@
  */
 
 void __fastcall IpsecReportPacketDropToPktMon(
-        __int64 a1,
+        NET_BUFFER_LIST *a1,
         int a2,
         int a3,
         ULONG a4,
@@ -88,15 +88,15 @@ LABEL_12:
 LABEL_15:
   if ( a4 )
   {
-    NetioRetreatNetBuffer(*(_NET_BUFFER **)(a1 + 8), a4, 0);
+    NetioRetreatNetBuffer(a1->FirstNetBuffer, a4, 0);
   }
   if ( byte_140231540 && __CFSHR__(dword_1402329D8, 2) )
   {
     v15 = PktMonIpsecDropReasonConvertToPktMon(a2);
-    IpsecPktMonClientNblDrop((__int64)&PktMon_Ipsec_Com, a1, v14, v16, v18, v17, v15, a11);
+    IpsecPktMonClientNblDrop((__int64)&PktMon_Ipsec_Com, (__int64)a1, v14, v16, v18, v17, v15, a11);
   }
   if ( a4 )
   {
-    NetioAdvanceNetBuffer(*(_NET_BUFFER **)(a1 + 8), a4);
+    NetioAdvanceNetBuffer(a1->FirstNetBuffer, a4);
   }
 }

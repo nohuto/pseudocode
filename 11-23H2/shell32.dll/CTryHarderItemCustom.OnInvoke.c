@@ -46,7 +46,7 @@ __int64 __fastcall CTryHarderItemCustom::OnInvoke(CTryHarderItemCustom *this, st
                0,
                1,
                v17,
-               v13,
+               (IUnknown *)v13,
                (__int64 *)v14,
                (ITEMIDLIST **)&pv);
         if ( v4 >= 0 )

@@ -18,7 +18,7 @@
 __int64 __fastcall EtwpCovSampProcessAddModule(__int64 a1, PVOID *a2, __int64 a3, unsigned __int64 a4)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v5; // rbp
+  _EX_RUNDOWN_REF *v5; // rbp
   PVOID Pool2; // r14
   int v11; // r12d
   unsigned int v12; // eax
@@ -33,7 +33,7 @@ __int64 __fastcall EtwpCovSampProcessAddModule(__int64 a1, PVOID *a2, __int64 a3
   _QWORD *v21; // rsi
 
   CurrentThread = KeGetCurrentThread();
-  v5 = (volatile signed __int64 *)(a1 + 8);
+  v5 = (_EX_RUNDOWN_REF *)(a1 + 8);
   --CurrentThread->KernelApcDisable;
   Pool2 = 0LL;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
@@ -62,7 +62,7 @@ __int64 __fastcall EtwpCovSampProcessAddModule(__int64 a1, PVOID *a2, __int64 a3
         v16 = 16;
       }
       *(_QWORD *)(a1 + 16) = 0LL;
-      if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v5);
       }
@@ -80,7 +80,7 @@ __int64 __fastcall EtwpCovSampProcessAddModule(__int64 a1, PVOID *a2, __int64 a3
       }
       v17 = KeGetCurrentThread();
       --v17->KernelApcDisable;
-      ExAcquirePushLockExclusiveEx((PULONG_PTR)v5, 0);
+      ExAcquirePushLockExclusiveEx(&v5->Count, 0);
       *(_QWORD *)(a1 + 16) = KeGetCurrentThread();
       if ( v16 > *(_DWORD *)(a1 + 36) )
       {
@@ -119,7 +119,7 @@ LABEL_25:
   if ( *(struct _KTHREAD **)(a1 + 16) == KeGetCurrentThread() )
   {
     *(_QWORD *)(a1 + 16) = 0LL;
-    if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v5);
     }

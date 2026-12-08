@@ -13,38 +13,38 @@
  *     __security_check_cookie
  */
 
-_OWORD *__fastcall TryExtractJavaMainClassNameFromCommandLine(_OWORD *a1)
+_OWORD *__fastcall TryExtractJavaMainClassNameFromCommandLine(_OWORD *a1, __int64 a2)
 {
-  __int64 v2; // rdx
-  const WCHAR *v3; // r8
+  __int64 v3; // rdx
+  const WCHAR *v4; // r8
   int JavaOption; // ebx
-  const unsigned __int16 **v5; // rax
-  const unsigned __int16 *v6; // rdx
-  __int64 *v7; // r14
-  int v8; // esi
+  const unsigned __int16 **v6; // rax
+  const unsigned __int16 *v7; // rdx
+  __int64 *v8; // r14
+  int v9; // esi
   __int64 *i; // rdi
   _QWORD *NameFromPath; // rax
-  __int64 *v11; // rcx
-  _QWORD *v12; // rax
+  __int64 *v12; // rcx
+  _QWORD *v13; // rax
   int pNumArgs; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v15[4]; // [rsp+28h] [rbp-48h] BYREF
-  __int64 v16[4]; // [rsp+48h] [rbp-28h] BYREF
+  __int64 v16[4]; // [rsp+28h] [rbp-48h] BYREF
+  __int64 v17[4]; // [rsp+48h] [rbp-28h] BYREF
 
   std::wstring::wstring((__int64)a1);
   JavaOption = 0;
   pNumArgs = 0;
-  if ( *(_QWORD *)(v2 + 24) > 7uLL )
+  if ( *(_QWORD *)(v3 + 24) > 7uLL )
   {
-    v3 = *(const WCHAR **)v2;
+    v4 = *(const WCHAR **)v3;
   }
-  v5 = (const unsigned __int16 **)CommandLineToArgvW(v3, &pNumArgs);
-  v7 = (__int64 *)v5;
-  if ( pNumArgs > 0 && IsJavawExe(*v5, v6) )
+  v6 = (const unsigned __int16 **)CommandLineToArgvW(v4, &pNumArgs);
+  v8 = (__int64 *)v6;
+  if ( pNumArgs > 0 && IsJavawExe(*v6, v7) )
   {
-    v8 = 1;
-    for ( i = v7 + 1; ; ++i )
+    v9 = 1;
+    for ( i = v8 + 1; ; ++i )
     {
-      if ( v8 >= pNumArgs )
+      if ( v9 >= pNumArgs )
       {
         goto LABEL_16;
       }
@@ -56,36 +56,36 @@ _OWORD *__fastcall TryExtractJavaMainClassNameFromCommandLine(_OWORD *a1)
       {
         goto LABEL_16;
       }
-      std::wstring::wstring((__int64)v16);
-      std::wstring::wstring((__int64)v15, *i);
-      JavaOption = GetJavaOption((__int64)v15, v16);
-      std::wstring::_Tidy_deallocate((__int64)v15);
+      std::wstring::wstring((__int64)v17);
+      std::wstring::wstring((__int64)v16, *i);
+      JavaOption = GetJavaOption((__int64)v16, v17);
+      std::wstring::_Tidy_deallocate((__int64)v16);
       if ( JavaOption == 1 )
       {
-        ++v8;
+        ++v9;
         ++i;
       }
       else if ( JavaOption == 3 )
       {
-        NameFromPath = TryGetNameFromPath(v15, v16);
+        NameFromPath = TryGetNameFromPath(v16, v17);
         std::wstring::operator=(a1, (__int64)NameFromPath);
-        std::wstring::_Tidy_deallocate((__int64)v15);
-        v11 = v16;
+        std::wstring::_Tidy_deallocate((__int64)v16);
+        v12 = v17;
 LABEL_15:
-        std::wstring::_Tidy_deallocate((__int64)v11);
+        std::wstring::_Tidy_deallocate((__int64)v12);
         goto LABEL_16;
       }
-      std::wstring::_Tidy_deallocate((__int64)v16);
-      ++v8;
+      std::wstring::_Tidy_deallocate((__int64)v17);
+      ++v9;
     }
-    std::wstring::wstring((__int64)v15, *i);
-    v12 = TryGetNameFromPath(v16, v15);
-    std::wstring::operator=(a1, (__int64)v12);
-    std::wstring::_Tidy_deallocate((__int64)v16);
-    v11 = v15;
+    std::wstring::wstring((__int64)v16, *i);
+    v13 = TryGetNameFromPath(v17, v16);
+    std::wstring::operator=(a1, (__int64)v13);
+    std::wstring::_Tidy_deallocate((__int64)v17);
+    v12 = v16;
     goto LABEL_15;
   }
 LABEL_16:
-  LocalFree(v7);
+  LocalFree(v8);
   return a1;
 }

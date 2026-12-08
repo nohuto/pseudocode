@@ -19,14 +19,14 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3, char a4, unsigned __int64 *a5)
+unsigned __int64 __fastcall KiTimer2Expiration(struct _KPRCB *a1, ULONGLONG a2, char a3, char a4, unsigned __int64 *a5)
 {
   unsigned __int64 result; // rax
   char v10; // r12
   __int64 v11; // rdi
   _QWORD *v12; // rbx
   char v13; // al
-  __int64 v14; // rcx
+  volatile signed __int32 *v14; // rcx
   unsigned __int64 v15; // rdx
   __int64 v16; // rbp
   __int64 v17; // rbx
@@ -40,8 +40,8 @@ unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3
   signed __int32 v25; // edx
   _QWORD *v26; // rax
   __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // r8
+  int v28; // edx
+  char v29; // r8
   char inserted; // al
   _BYTE v31[8]; // [rsp+30h] [rbp-88h] BYREF
   _QWORD *v32; // [rsp+38h] [rbp-80h] BYREF
@@ -62,7 +62,7 @@ unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)&KiTimer2CollectionLock, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&KiTimer2CollectionLock);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&KiTimer2CollectionLock);
       }
     }
     else
@@ -181,26 +181,26 @@ unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3
         v12 = (_QWORD *)*v12;
         KiAcquireKobjectLockSafe((volatile signed __int32 *)v11);
         v13 = *(_BYTE *)(v11 + 1);
-        v14 = v11;
+        v14 = (volatile signed __int32 *)v11;
         if ( (v13 & 2) != 0 )
         {
           break;
         }
-        v28 = 0LL;
+        v28 = 0;
         if ( (v13 & 8) != 0 )
         {
           inserted = KiInsertTimer2(v11, 0, v31);
-          v14 = v11;
+          v14 = (volatile signed __int32 *)v11;
           if ( !inserted )
           {
             break;
           }
-          v29 = 0LL;
-          v28 = 1LL;
+          v29 = 0;
+          v28 = 1;
         }
         else
         {
-          v29 = 4LL;
+          v29 = 4;
         }
         KiUpdateTimer2Flags(v14, v28, v29);
 LABEL_9:
@@ -217,13 +217,13 @@ LABEL_9:
       {
         v10 = 1;
       }
-      KiExpireTimer2(v14, a1, a2, a5);
+      KiExpireTimer2((__int64)v14, (__int64)a1, a2, a5);
       goto LABEL_9;
     }
 LABEL_12:
-    if ( *(_QWORD *)(a1 + 11528) )
+    if ( a1->DeferredReadyListHead.Next )
     {
-      KiProcessThreadWaitList(a1, 1LL, 0LL);
+      KiProcessThreadWaitList(a1, 1, 0, 2);
     }
     v15 = qword_140F23668;
     if ( qword_140F23680 < (unsigned __int64)qword_140F23668 )

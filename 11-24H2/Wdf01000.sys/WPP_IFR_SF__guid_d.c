@@ -16,9 +16,19 @@ void __fastcall WPP_IFR_SF__guid_d(
         const _GUID *flags,
         int id)
 {
-  if ( (word_1400C7D84 & 0x2000) != 0 && unk_1400C7D81 >= 2u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x2000) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 2u )
   {
-    FxWmiTraceMessage(unk_1400C7D70, 43LL, (_GUID *)WPP_FxusbDeviceKm_cpp_Traceguids, 0x1Au, flags, 16LL, &id, 4LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      (_GUID *)WPP_FxusbDeviceKm_cpp_Traceguids,
+      0x1Au,
+      flags,
+      16LL,
+      &id,
+      4LL,
+      0LL);
   }
   FxIFR(globals, 2u, 0xEu, (_GUID *)WPP_FxusbDeviceKm_cpp_Traceguids, 0x1Au, flags, 16LL, &id, 4LL, 0LL);
 }

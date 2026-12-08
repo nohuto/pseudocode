@@ -28,7 +28,10 @@ void __fastcall UndockedSearchAppExperienceManager::StartVisibilityChangedTimeou
     tlgWriteTransfer_EventWriteTransfer((__int64)v2, (unsigned __int8 *)dword_1808542F7, 0LL, 0LL, 2u, &v7);
   }
   pftDueTime = (_FILETIME)-5000000LL;
-  ThreadpoolTimer = CreateThreadpoolTimer(lambda_fa4fa0583ff6b4cef130c22b12f95f68_::_lambda_invoker_cdecl_, pv, 0LL);
+  ThreadpoolTimer = CreateThreadpoolTimer(
+                      (PTP_TIMER_CALLBACK)lambda_fa4fa0583ff6b4cef130c22b12f95f68_::_lambda_invoker_cdecl_,
+                      pv,
+                      0LL);
   wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
     pv + 95,
     ThreadpoolTimer);

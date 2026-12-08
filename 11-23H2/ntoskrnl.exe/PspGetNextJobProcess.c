@@ -14,63 +14,63 @@
  *     PspUnlockJob
  */
 
-_QWORD *__fastcall PspGetNextJobProcess(__int64 a1, __int64 a2, _QWORD *a3, void *a4)
+_QWORD *__fastcall PspGetNextJobProcess(PESILO a1, __int64 a2, _QWORD *a3, void *a4)
 {
-  _QWORD *v8; // rax
-  __int64 v9; // rcx
-  _QWORD *v10; // r14
-  _QWORD *i; // rdi
+  _LIST_ENTRY *p_IteratorListHead; // rax
+  struct _LIST_ENTRY *Flink; // rcx
+  _LIST_ENTRY *p_ProcessListHead; // r14
+  _LIST_ENTRY *i; // rdi
   _QWORD *v12; // rcx
-  _QWORD *v13; // rax
-  _QWORD *v14; // rsi
+  _QWORD **v13; // rax
+  struct _LIST_ENTRY **p_Blink; // rsi
 
-  PspLockJobExclusive(a1, a2);
+  PspLockJobExclusive((__int64)a1, (struct _KTHREAD *)a2);
   if ( a4 )
   {
-    v10 = (_QWORD *)(a1 + 40);
+    p_ProcessListHead = &a1->ProcessListHead;
   }
   else
   {
-    v8 = (_QWORD *)(a1 + 1304);
-    v9 = *(_QWORD *)(a1 + 1304);
-    if ( *(_QWORD *)(v9 + 8) != a1 + 1304 )
+    p_IteratorListHead = &a1->IteratorListHead;
+    Flink = a1->IteratorListHead.Flink;
+    if ( Flink->Blink != &a1->IteratorListHead )
     {
       goto FatalListEntryError_92;
     }
-    *a3 = v9;
-    v10 = (_QWORD *)(a1 + 40);
-    a3[1] = v8;
-    *(_QWORD *)(v9 + 8) = a3;
-    *v8 = a3;
-    a3[2] = a1 + 40;
+    *a3 = Flink;
+    p_ProcessListHead = &a1->ProcessListHead;
+    a3[1] = p_IteratorListHead;
+    Flink->Blink = (struct _LIST_ENTRY *)a3;
+    p_IteratorListHead->Flink = (struct _LIST_ENTRY *)a3;
+    a3[2] = &a1->ProcessListHead;
   }
-  for ( i = *(_QWORD **)a3[2]; i != v10; i = (_QWORD *)*i )
+  for ( i = *(_LIST_ENTRY **)a3[2]; i != p_ProcessListHead; i = i->Flink )
   {
-    v14 = i - 185;
-    if ( ObReferenceObjectSafeWithTag(i - 185, 'bJsP') )
+    p_Blink = &i[-93].Blink;
+    if ( ObReferenceObjectSafeWithTag(&i[-93].Blink, 'bJsP') )
     {
       goto LABEL_10;
     }
   }
   v12 = (_QWORD *)*a3;
-  if ( *(_QWORD **)(*a3 + 8LL) != a3 || (v13 = (_QWORD *)a3[1], (_QWORD *)*v13 != a3) )
+  if ( *(_QWORD **)(*a3 + 8LL) != a3 || (v13 = (_QWORD **)a3[1], *v13 != a3) )
   {
 FatalListEntryError_92:
     __fastfail(3u);
   }
   *v13 = v12;
-  v14 = 0LL;
+  p_Blink = 0LL;
   v12[1] = v13;
   if ( v13 != v12 )
   {
-    v14 = 0LL;
+    p_Blink = 0LL;
   }
 LABEL_10:
   a3[2] = i;
-  PspUnlockJob(a1, a2);
+  PspUnlockJob((__int64)a1, (struct _KTHREAD *)a2);
   if ( a4 )
   {
     ObfDereferenceObjectWithTag(a4, 'bJsP');
   }
-  return v14;
+  return p_Blink;
 }

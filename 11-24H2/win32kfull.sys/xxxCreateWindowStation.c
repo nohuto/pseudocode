@@ -26,7 +26,7 @@
  */
 
 __int64 __fastcall xxxCreateWindowStation(
-        __int64 a1,
+        struct _OBJECT_ATTRIBUTES *a1,
         char a2,
         ACCESS_MASK a3,
         __int64 a4,
@@ -39,10 +39,10 @@ __int64 __fastcall xxxCreateWindowStation(
         int a11,
         HANDLE *a12)
 {
-  __int64 v12; // rax
+  PVOID SecurityDescriptor; // rax
   __int64 v13; // rsi
   void *v14; // r15
-  void *SecurityDescriptor; // r12
+  void *v15; // r12
   int v16; // r13d
   __int64 v19; // rcx
   __int64 v20; // r9
@@ -106,15 +106,15 @@ __int64 __fastcall xxxCreateWindowStation(
   __int64 v79[10]; // [rsp+108h] [rbp-10h] BYREF
   char v80; // [rsp+168h] [rbp+50h]
 
-  v12 = *(_QWORD *)(a1 + 32);
+  SecurityDescriptor = a1->SecurityDescriptor;
   Object = 0LL;
   v13 = 0LL;
   v14 = 0LL;
   v74 = 0LL;
-  SecurityDescriptor = 0LL;
+  v15 = 0LL;
   v70 = 0;
   v16 = 0;
-  v76[0] = v12;
+  v76[0] = (__int64)SecurityDescriptor;
   if ( *(_QWORD *)(W32GetUserSessionState(a1) + 51032) )
   {
     v21 = W32GetUserSessionState(v19) + 56104;
@@ -128,7 +128,16 @@ __int64 __fastcall xxxCreateWindowStation(
   LODWORD(v66) = 0;
   LODWORD(v65) = 0;
   LODWORD(Handle) = 264;
-  v22 = ObCreateObject(0LL, ExWindowStationObjectType, a1, v20, 0LL, (__int64)Handle, v65, v66, (__int64)&Object);
+  v22 = ObCreateObject(
+          0LL,
+          ExWindowStationObjectType,
+          (__int64)a1,
+          v20,
+          0LL,
+          (__int64)Handle,
+          v65,
+          v66,
+          (__int64)&Object);
   v24 = v22;
   if ( v22 < 0 )
   {
@@ -307,22 +316,22 @@ LABEL_30:
             v48[1] = v47,
             *((_DWORD *)v48 + 1) = 0x100000,
             RtlCopySid(v46, v48 + 4, SeExports->SeWorldSid),
-            SecurityDescriptor = (void *)CreateSecurityDescriptor((__int64)v48, v47, 0LL),
+            v15 = (void *)CreateSecurityDescriptor((__int64)v48, v47, 0LL),
             Win32FreePool(v48),
-            !SecurityDescriptor) )
+            !v15) )
       {
         DesktopNotificationEvent = STATUS_NO_MEMORY;
         goto LABEL_73;
       }
-      DesktopNotificationEvent = CreateDesktopNotificationEvent(SecurityDescriptor);
+      DesktopNotificationEvent = CreateDesktopNotificationEvent(v15);
       if ( DesktopNotificationEvent < 0 )
       {
         goto LABEL_73;
       }
-      Win32FreePool(SecurityDescriptor);
+      Win32FreePool(v15);
     }
     inserted = ObInsertObject(Object, 0LL, a3, 1u, &Object, &v74);
-    SecurityDescriptor = 0LL;
+    v15 = 0LL;
     DesktopNotificationEvent = inserted;
     if ( inserted < 0 )
     {
@@ -427,9 +436,9 @@ LABEL_74:
   {
     ObCloseHandle(v74, 1);
   }
-  if ( SecurityDescriptor )
+  if ( v15 )
   {
-    Win32FreePool(SecurityDescriptor);
+    Win32FreePool(v15);
   }
   if ( v14 )
   {

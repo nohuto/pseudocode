@@ -32,7 +32,7 @@ char __fastcall KiProcessNMI(__int64 a1, __int64 a2)
   if ( !(_BYTE)v4 )
   {
     Number = KeGetCurrentPrcb()->Number;
-    v4 = KeInterlockedSetProcessorAffinityEx((__int64)&KiNmiInProgress, Number);
+    v4 = KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)&KiNmiInProgress, Number);
     if ( !v4 )
     {
       guard_dispatch_icall_no_overrides(1LL);
@@ -66,7 +66,7 @@ LABEL_10:
         _InterlockedCompareExchange(&KiBugCheckActive, 0, 1);
         KxReleaseSpinLock(&KiNMILock);
       }
-      LOBYTE(v4) = KeInterlockedClearProcessorAffinityEx((__int64)&KiNmiInProgress, Number);
+      LOBYTE(v4) = KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)&KiNmiInProgress, Number);
     }
   }
   return v4;

@@ -16,9 +16,9 @@
 __int64 __fastcall MiReturnPfnReferenceCountAtDpc(__int64 a1)
 {
   __int64 result; // rax
-  unsigned int v3; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = 0;
+  v3.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
   {
     do

@@ -76,7 +76,7 @@ LABEL_46:
     v28 = CPackageInstallStateStore::_ResourceIDForInstallState((__int64)v12, a4, a8);
     v29 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
             (__int64)pv,
-            &_ImageBase,
+            (HMODULE)&_ImageBase,
             v28);
     v32 = pv[0];
     if ( v29 >= 0 && (Microsoft_Windows_Shell_CoreEnableBits & 0x40000) != 0 )

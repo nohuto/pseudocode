@@ -115,10 +115,10 @@ __int64 __fastcall CVirtualDesktopComponent::SubscribeToServices(
   __int64 v87; // [rsp+70h] [rbp-39h] BYREF
   RTL_SRWLOCK *v88; // [rsp+78h] [rbp-31h] BYREF
   struct IApplicationViewCollection *v89; // [rsp+80h] [rbp-29h] BYREF
-  __int64 v90; // [rsp+88h] [rbp-21h] BYREF
-  __int64 v91; // [rsp+90h] [rbp-19h] BYREF
+  struct IUnknown v90; // [rsp+88h] [rbp-21h] BYREF
+  struct IUnknown v91; // [rsp+90h] [rbp-19h] BYREF
   void *v92; // [rsp+98h] [rbp-11h] BYREF
-  __int64 v93; // [rsp+A0h] [rbp-9h] BYREF
+  struct IUnknown v93; // [rsp+A0h] [rbp-9h] BYREF
   unsigned __int64 *v94; // [rsp+A8h] [rbp-1h] BYREF
   __int64 v95; // [rsp+B0h] [rbp+7h] BYREF
   unsigned __int64 v96; // [rsp+B8h] [rbp+Fh] BYREF
@@ -130,7 +130,7 @@ __int64 __fastcall CVirtualDesktopComponent::SubscribeToServices(
 
   v89 = 0LL;
   QueryService = a2->lpVtbl->QueryService;
-  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v89);
+  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v89);
   Instance = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
                a2,
                &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -598,7 +598,7 @@ LABEL_80:
         }
       }
     }
-    v90 = 0LL;
+    v90.lpVtbl = 0LL;
     v44 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v90);
     Instance = CVirtualDesktopApplicationViewEventListener_CreateInstance(
                  *((struct IVirtualDesktopManagerPrivate **)this + 15),
@@ -637,13 +637,13 @@ LABEL_122:
           (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopcomponent.cpp",
           (const char *)(unsigned int)Instance);
 LABEL_123:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v90);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v90);
         goto LABEL_80;
       }
     }
-    Instance = (*(__int64 (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)v81 + 24LL))(
+    Instance = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, char *))(*(_QWORD *)v81 + 24LL))(
                  v81,
-                 v90,
+                 v90.lpVtbl,
                  (char *)this + 244);
     LODWORD(v99) = Instance;
     if ( !CRVPrivate::cfhImmersiveShellStartup )
@@ -813,7 +813,7 @@ LABEL_159:
           *((_BYTE *)this + 240) = 1;
         }
         CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&v96);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v90);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v90);
         Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v88);
         if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl) )
         {
@@ -912,7 +912,7 @@ LABEL_185:
           }
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v94);
         }
-        v91 = 0LL;
+        v91.lpVtbl = 0LL;
         v68 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v91);
         Instance = CVirtualDesktopHolographicViewTransitionNotification_CreateInstance(
                      *((struct IVirtualDesktopManagerPrivate **)this + 15),
@@ -945,11 +945,11 @@ LABEL_185:
               (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopcomponent.cpp",
               (const char *)(unsigned int)Instance);
 LABEL_197:
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v91);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v91);
             goto LABEL_70;
           }
         }
-        v93 = 0LL;
+        v93.lpVtbl = 0LL;
         v71 = a2->lpVtbl->QueryService;
         v72 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v93);
         Instance = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v71)(
@@ -980,9 +980,9 @@ LABEL_197:
         if ( Instance >= 0 )
         {
 LABEL_208:
-          v76 = (*(__int64 (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)v93 + 24LL))(
-                  v93,
-                  v91,
+          v76 = (*((__int64 (__fastcall **)(IUnknownVtbl *, IUnknownVtbl *, char *))v93.lpVtbl->QueryInterface + 3))(
+                  v93.lpVtbl,
+                  v91.lpVtbl,
                   (char *)this + 252);
           Instance = v76;
           if ( v76 >= 0 )
@@ -1007,8 +1007,8 @@ LABEL_208:
                 *(_QWORD *)v83,
                 v95);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v95);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v93);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v91);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v93);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v91);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v86);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v87);
               wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v85);
@@ -1042,7 +1042,7 @@ LABEL_208:
           (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopcomponent.cpp",
           (const char *)v74);
 LABEL_207:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v93);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v93);
         goto LABEL_197;
       }
       v58 = 319LL;

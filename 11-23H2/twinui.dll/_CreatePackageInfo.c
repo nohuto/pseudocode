@@ -30,10 +30,10 @@ __int64 __fastcall _CreatePackageInfo(const unsigned __int16 *a1, unsigned __int
   }
   if ( v5 < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       counta = v5;
-      WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, a1, counta);
+      WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, a1, counta);
     }
   }
   else
@@ -59,15 +59,11 @@ __int64 __fastcall _CreatePackageInfo(const unsigned __int16 *a1, unsigned __int
         }
         if ( v5 >= 0 )
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
           {
             LODWORD(count) = v5;
-            WPP_SF_Sd(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0xCu,
-              &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
-              a1,
-              count);
+            WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, a1, count);
           }
         }
         else

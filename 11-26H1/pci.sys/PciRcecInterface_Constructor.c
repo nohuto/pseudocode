@@ -19,7 +19,7 @@ __int64 __fastcall PciRcecInterface_Constructor(
   __int64 v8; // rdx
   __int64 v9; // rax
   unsigned int v10; // ecx
-  char *v11; // rcx
+  unsigned __int8 *v11; // rcx
   __int64 v12; // rdx
   __int128 v13; // xmm1
 
@@ -60,7 +60,7 @@ __int64 __fastcall PciRcecInterface_Constructor(
     {
       PciReadDeviceConfig(a1, a5 + 92, v10, 0x38u);
     }
-    v11 = (char *)(a5 + 152);
+    v11 = a5 + 152;
     v12 = *(_QWORD *)(a1 + 216) + 1550LL;
     do
     {

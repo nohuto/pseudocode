@@ -108,13 +108,13 @@ __int64 __fastcall CPreComputeContext::ProcessVisualsWorldTransformAndClip(
   if ( ShapeData < 0 )
   {
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, ShapeData, 0x66u, 0LL);
-    goto LABEL_14;
+    goto LABEL_13;
   }
   v19 = (void (__fastcall ***)(_QWORD, __int64))v62[0];
   v20 = -2003304309;
   if ( !*(_QWORD *)v62 )
   {
-    goto LABEL_29;
+    goto LABEL_28;
   }
   v21 = (*(__int64 (__fastcall **)(_QWORD, struct D2D_RECT_F *, _QWORD))(**(_QWORD **)v62 + 48LL))(
           *(_QWORD *)v62,
@@ -125,20 +125,20 @@ __int64 __fastcall CPreComputeContext::ProcessVisualsWorldTransformAndClip(
   if ( v21 >= 0 )
   {
     v19 = (void (__fastcall ***)(_QWORD, __int64))v62[0];
-LABEL_29:
+LABEL_28:
     v18 = v20;
     if ( v20 >= 0 )
     {
-      goto LABEL_30;
+      goto LABEL_29;
     }
-    goto LABEL_13;
+    goto LABEL_12;
   }
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v21, 0x137u, 0LL);
-LABEL_13:
+LABEL_12:
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v20, 0x67u, 0LL);
-LABEL_14:
+LABEL_13:
   v19 = (void (__fastcall ***)(_QWORD, __int64))v62[0];
-LABEL_30:
+LABEL_29:
   si128 = (struct D2D_RECT_F)_mm_load_si128((const __m128i *)&_xmm);
   if ( v18 == -2003304438 || v18 == -2003304309 )
   {
@@ -162,7 +162,7 @@ LABEL_30:
   }
   if ( (char)(4 * v60) >> 6 == 1 )
   {
-    goto LABEL_66;
+    goto LABEL_65;
   }
   if ( (char)(4 * v60) >> 6 >= 0 )
   {
@@ -173,11 +173,11 @@ LABEL_30:
         && COERCE_FLOAT(COERCE_UNSIGNED_INT(v57 - 1.0) & v50) < 0.000081380211 )
       {
         si128 = (struct D2D_RECT_F)_mm_load_si128((const __m128i *)&_xmm);
-        goto LABEL_36;
+        goto LABEL_35;
       }
     }
     LOBYTE(v60) = v60 & 0xCF | 0x10;
-LABEL_66:
+LABEL_65:
     if ( CMILMatrix::IsTranslateAndScaleIgnoreZ<1>((__int64)v56) )
     {
       x = (float)(v56[0] * v61.left) + v58;
@@ -196,7 +196,7 @@ LABEL_66:
           y = (float)(v57 * v61.bottom) + v59;
           v31 = (float)(v57 * v61.top) + v59;
           si128 = (struct D2D_RECT_F)_mm_load_si128((const __m128i *)&_xmm);
-          goto LABEL_37;
+          goto LABEL_36;
         }
       }
     }
@@ -220,14 +220,14 @@ LABEL_66:
       while ( v27 < 4 );
     }
     si128 = (struct D2D_RECT_F)_mm_load_si128((const __m128i *)&_xmm);
-    goto LABEL_37;
+    goto LABEL_36;
   }
-LABEL_36:
+LABEL_35:
   x = v58 + v61.left;
   v29 = v58 + v61.right;
   y = v59 + v61.top;
   v31 = v59 + v61.bottom;
-LABEL_37:
+LABEL_36:
   v32 = *((unsigned int *)a4 + 76);
   *(_OWORD *)&v62[0].x = 0LL;
   if ( (_DWORD)v32 )

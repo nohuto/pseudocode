@@ -17,7 +17,7 @@ __int64 __fastcall AppBarInvoker::StartSwipe(AppBarInvoker *this, __int64 a2, st
   HRESULT v6; // eax
   int v7; // ebx
   void *v8; // rbx
-  __int64 (__fastcall *v9)(void *, struct tagPOINT, __int64, __int64 *); // rsi
+  __int64 (__fastcall *v9)(void *, struct tagPOINT, __int64, struct IUnknown **); // rsi
   int v10; // eax
   unsigned __int64 v11; // r9
   __int64 v12; // rdx
@@ -25,8 +25,8 @@ __int64 __fastcall AppBarInvoker::StartSwipe(AppBarInvoker *this, __int64 a2, st
   int v14; // eax
   int v15; // eax
   unsigned int v16; // esi
-  __int64 v17; // rbx
-  __int64 (__fastcall *v18)(__int64, _QWORD, GUID *, __int64 *); // rsi
+  struct IUnknown *v17; // rbx
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rsi
   int v19; // eax
   __int64 v20; // rdx
   unsigned int IsWindowServiceSupported; // esi
@@ -37,7 +37,7 @@ __int64 __fastcall AppBarInvoker::StartSwipe(AppBarInvoker *this, __int64 a2, st
   __int64 v26; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
   int v28; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v29; // [rsp+88h] [rbp+38h] BYREF
+  struct IUnknown *v29; // [rsp+88h] [rbp+38h] BYREF
 
   if ( !*((_QWORD *)this + 8) )
   {
@@ -55,8 +55,8 @@ __int64 __fastcall AppBarInvoker::StartSwipe(AppBarInvoker *this, __int64 a2, st
   {
     v29 = 0LL;
     v8 = ppvOut;
-    v9 = *(__int64 (__fastcall **)(void *, struct tagPOINT, __int64, __int64 *))(*(_QWORD *)ppvOut + 24LL);
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
+    v9 = *(__int64 (__fastcall **)(void *, struct tagPOINT, __int64, struct IUnknown **))(*(_QWORD *)ppvOut + 24LL);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v29);
     v10 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))v9)(v8, a3, 1LL, &v29);
     v7 = 0;
     if ( v10 != -2147023728 )
@@ -74,7 +74,7 @@ LABEL_9:
         (__int64)"shell\\twinui\\edgeui\\lib\\appbarinvoker.cpp",
         (const char *)v11);
 LABEL_31:
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v29);
       goto LABEL_32;
     }
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 8) + 56LL))(*((_QWORD *)this + 8)) )
@@ -84,7 +84,8 @@ LABEL_31:
       v13 = *((_QWORD *)this + 7);
       if ( v13 )
       {
-        if ( (*(int (__fastcall **)(__int64, __int64, int *))(*(_QWORD *)v13 + 104LL))(v13, v29, &v28) >= 0 && v28 )
+        if ( (*(int (__fastcall **)(__int64, struct IUnknown *, int *))(*(_QWORD *)v13 + 104LL))(v13, v29, &v28) >= 0
+          && v28 )
         {
           v14 = AppBarInvoker::FireEvent((__int64)this - 24, 0, 0);
           v7 = v14;
@@ -94,7 +95,7 @@ LABEL_31:
             v7 = v15;
             if ( v15 >= 0 )
             {
-              Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
+              Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v29);
               v7 = 2;
               goto LABEL_32;
             }
@@ -112,14 +113,18 @@ LABEL_31:
     }
     LOBYTE(v16) = 1;
     if ( v29
-      && ((*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v29 + 328LL))(v29, 5LL)
-       || (*(unsigned int (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v29 + 328LL))(v29, 0LL)) )
+      && (((unsigned int (__fastcall *)(struct IUnknown *, __int64))v29->lpVtbl[13].Release)(v29, 5LL)
+       || ((unsigned int (__fastcall *)(struct IUnknown *, _QWORD))v29->lpVtbl[13].Release)(v29, 0LL)) )
     {
       v24 = 0LL;
       v17 = v29;
-      v18 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v29 + 24LL);
+      QueryInterface = v29->lpVtbl[1].QueryInterface;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v24);
-      v19 = v18(v17, 0LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, &v24);
+      v19 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD, GUID *, __int64 *))QueryInterface)(
+              v17,
+              0LL,
+              &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
+              &v24);
       v7 = v19;
       if ( v19 < 0 )
       {
@@ -151,7 +156,7 @@ LABEL_24:
         *((_BYTE *)this + 48) = 0;
         Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)this + 7, v29);
         LOBYTE(v22) = 1;
-        v23 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64))(**((_QWORD **)this + 8) + 24LL))(
+        v23 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, struct IUnknown *, __int64))(**((_QWORD **)this + 8) + 24LL))(
                 *((_QWORD *)this + 8),
                 *((_QWORD *)this - 1),
                 v29,

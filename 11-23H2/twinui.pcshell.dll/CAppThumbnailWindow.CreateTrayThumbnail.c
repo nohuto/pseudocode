@@ -31,7 +31,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateTrayThumbnail(__int64 a1, HWND **a
   v12[2] = v3;
   v12[3] = *(_DWORD *)(a1 + 148) - *(_DWORD *)(a1 + 140);
   v7 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64 *))(*(_QWORD *)v5 + 120LL);
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(a1 + 56));
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(a1 + 56));
   LODWORD(v11) = *(_DWORD *)(a1 + 144) - *(_DWORD *)(a1 + 136);
   HIDWORD(v11) = *(_DWORD *)(a1 + 148) - *(_DWORD *)(a1 + 140);
   v8 = v7(v5, *(_QWORD *)(a1 + 40), v11, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, v2);

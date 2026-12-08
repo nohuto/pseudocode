@@ -64,7 +64,7 @@ char __fastcall RtlpFileIsWin32WithRCManifest(PCWSTR SourceString)
               (unsigned __int16 *)BaseAddress,
               0LL,
               0LL,
-              (__int64)&RelativeName) >= 0 )
+              &RelativeName) >= 0 )
   {
     v3 = BaseAddress[1];
     if ( RelativeName.RelativeName.Length )

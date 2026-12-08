@@ -11,7 +11,7 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall CViewFilterFactory::_AddLinkSystemHiddenCondition(LPVOID *a1, char a2, __int64 a3)
+__int64 __fastcall CViewFilterFactory::_AddLinkSystemHiddenCondition(LPVOID *a1, char a2, struct IObjectCollection *a3)
 {
   int v5; // ebx
   const struct _GUID *v6; // r8
@@ -38,7 +38,7 @@ __int64 __fastcall CViewFilterFactory::_AddLinkSystemHiddenCondition(LPVOID *a1,
     v5 = CViewFilterFactory::_CreateNotCondition(a1, v9, v6, &v11);
     if ( v5 >= 0 )
     {
-      v5 = (*(__int64 (__fastcall **)(__int64, void *))(*(_QWORD *)a3 + 40LL))(a3, v11);
+      v5 = ((__int64 (__fastcall *)(struct IObjectCollection *, void *))a3->lpVtbl->AddObject)(a3, v11);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   }

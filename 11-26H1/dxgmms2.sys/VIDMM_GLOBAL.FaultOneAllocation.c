@@ -46,7 +46,7 @@ void __fastcall VIDMM_GLOBAL::FaultOneAllocation(VIDMM_GLOBAL *this, struct VIDM
     *(_QWORD *)(v11 + 32) = v3;
     WdLogGlobalForLineNumber = 1866;
   }
-  (*(void (__fastcall **)(__int64, __int64, __int64 (__fastcall *)(), struct VIDMM_ALLOC *, _DWORD, _DWORD, _DWORD))(*(_QWORD *)v10 + 104LL))(
+  (*(void (__fastcall **)(__int64, __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64), struct VIDMM_ALLOC *, _DWORD, _DWORD, _DWORD))(*(_QWORD *)v10 + 104LL))(
     v10,
     v6,
     RemoveCommitmentCb,

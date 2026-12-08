@@ -21,11 +21,11 @@ void __fastcall CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver:
   int v8; // eax
   int v9; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct Windows::Services::TargetedContent::ITargetedContentCollection *v11; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v11; // [rsp+38h] [rbp+10h] BYREF
 
   v7 = *(_QWORD *)a2;
-  v11 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(struct Windows::Services::TargetedContent::ITargetedContentContainer *, struct Windows::Services::TargetedContent::ITargetedContentCollection **))(v7 + 72))(
+  v11.Reserved.Reserved1 = 0LL;
+  v8 = (*(__int64 (__fastcall **)(struct Windows::Services::TargetedContent::ITargetedContentContainer *, HSTRING_HEADER *))(v7 + 72))(
          a2,
          &v11);
   if ( v8 < 0 )
@@ -39,12 +39,16 @@ void __fastcall CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver:
   }
   if ( !*this )
   {
-    CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver::FindLayout(this, v11, a3, a4);
+    CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver::FindLayout(
+      this,
+      (struct Windows::Services::TargetedContent::ITargetedContentCollection *)v11.Reserved.Reserved1,
+      a3,
+      a4);
   }
   CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver::RetrieveItemsFromCollection(
     (CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver *)this,
-    v11,
+    (struct Windows::Services::TargetedContent::ITargetedContentCollection *)v11.Reserved.Reserved1,
     a3,
     0);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v11);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v11);
 }

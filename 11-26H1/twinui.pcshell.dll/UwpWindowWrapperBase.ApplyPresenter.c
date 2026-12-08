@@ -31,9 +31,9 @@ __int64 __fastcall UwpWindowWrapperBase::ApplyPresenter(
     if ( !Windows::Internal::ApplicationModel::WindowManagement::IsWindowManagementInProcEnabled(a1)
       || (*(unsigned int (__fastcall **)(Windows::Internal::ApplicationModel::WindowManagement *))(*(_QWORD *)a1 + 224LL))(a1) == 1 )
     {
-      (*(void (__fastcall **)(_QWORD *, RTL_SRWLOCK **))(**((_QWORD **)a1 + 33) + 208LL))(*((_QWORD **)a1 + 33), &v10);
+      (*(void (__fastcall **)(_QWORD, RTL_SRWLOCK **))(**((_QWORD **)a1 + 33) + 208LL))(*((_QWORD *)a1 + 33), &v10);
       v5 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v7,
+                         (struct tagRECT *)v7,
                          (__int64)a1 - 16,
                          (__int64)&v9);
       v6 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_2295e0733fe842dc7216b708d96c5c17___(v5);

@@ -12,20 +12,20 @@
  *     KeYieldProcessorEx
  */
 
-__int64 __fastcall KiCancelTimer(__int64 a1, char a2)
+__int64 __fastcall KiCancelTimer(PKTIMER a1, char a2)
 {
   unsigned __int8 v4; // di
-  __int64 v6; // rax
-  unsigned __int64 v7; // r9
+  __int64 Processor; // rax
+  unsigned __int64 Size; // r9
   unsigned __int64 v8; // rbp
   __int64 v9; // r10
   unsigned __int64 v10; // rax
   __int64 v11; // r13
   volatile signed __int32 *v12; // r14
-  unsigned __int16 v13; // r8
-  _QWORD *v14; // rcx
+  unsigned __int16 TimerType; // r8
+  struct _LIST_ENTRY *Flink; // rcx
   unsigned __int64 v15; // r15
-  _QWORD *v16; // rax
+  struct _LIST_ENTRY *Blink; // rax
   __int64 v17; // r12
   unsigned int v18; // eax
   volatile signed __int32 *v19; // rdi
@@ -38,7 +38,7 @@ __int64 __fastcall KiCancelTimer(__int64 a1, char a2)
   int v26; // [rsp+3Ch] [rbp-6Ch] BYREF
   int v27; // [rsp+40h] [rbp-68h] BYREF
   int v28[3]; // [rsp+44h] [rbp-64h] BYREF
-  __int64 v29; // [rsp+50h] [rbp-58h] BYREF
+  PKTIMER v29; // [rsp+50h] [rbp-58h] BYREF
   __int64 v30; // [rsp+58h] [rbp-50h]
   _QWORD v31[2]; // [rsp+60h] [rbp-48h] BYREF
 
@@ -47,27 +47,27 @@ __int64 __fastcall KiCancelTimer(__int64 a1, char a2)
   while ( 1 )
   {
     v23 = 0;
-    while ( _interlockedbittestandset((volatile signed __int32 *)a1, 7u) )
+    while ( _interlockedbittestandset(&a1->Header.Lock, 7u) )
     {
       do
       {
         KeYieldProcessorEx(&v23);
       }
-      while ( (*(_DWORD *)a1 & 0x80u) != 0 );
+      while ( (a1->Header.LockNV & 0x80u) != 0 );
     }
-    if ( (*(_BYTE *)(a1 + 3) & 0xC0) == 0 )
+    if ( (a1->Header.Reserved1 & 0xC0) == 0 )
     {
       break;
     }
-    v6 = *(unsigned __int16 *)(a1 + 56);
-    v7 = *(unsigned __int8 *)(a1 + 2);
-    v8 = v7;
+    Processor = a1->Processor;
+    Size = a1->Header.Size;
+    v8 = Size;
     v24 = 0;
-    v9 = KiProcessorBlock[v6];
-    v10 = (unsigned __int64)*(unsigned __int16 *)(a1 + 58) << 8;
+    v9 = KiProcessorBlock[Processor];
+    v10 = (unsigned __int64)a1->TimerType << 8;
     v30 = v9;
     v11 = v9 + 15360;
-    v12 = (volatile signed __int32 *)(v9 + 15360 + 32 * (v10 + v7 + 16));
+    v12 = (volatile signed __int32 *)(v9 + 15360 + 32 * (v10 + Size + 16));
     while ( _interlockedbittestandset64(v12, 0LL) )
     {
       do
@@ -76,20 +76,20 @@ __int64 __fastcall KiCancelTimer(__int64 a1, char a2)
       }
       while ( *(_QWORD *)v12 );
     }
-    if ( *(char *)(a1 + 3) >= 0 )
+    if ( (a1->Header.Reserved1 & 0x80u) == 0 )
     {
-      v13 = *(_WORD *)(a1 + 58);
-      v14 = *(_QWORD **)(a1 + 32);
-      v15 = 32 * (((unsigned __int64)v13 << 8) + v8 + 16);
-      v16 = *(_QWORD **)(a1 + 40);
-      v17 = 32 * (((v13 ^ 1LL) << 8) + v8 + 16);
-      if ( v14[1] != a1 + 32 || *v16 != a1 + 32 )
+      TimerType = a1->TimerType;
+      Flink = a1->TimerListEntry.Flink;
+      v15 = 32 * (((unsigned __int64)TimerType << 8) + v8 + 16);
+      Blink = a1->TimerListEntry.Blink;
+      v17 = 32 * (((TimerType ^ 1LL) << 8) + v8 + 16);
+      if ( Flink->Blink != &a1->TimerListEntry || Blink->Flink != &a1->TimerListEntry )
       {
         __fastfail(3u);
       }
-      *v16 = v14;
-      v14[1] = v16;
-      if ( v16 != v14 )
+      Blink->Flink = Flink;
+      Flink->Blink = Blink;
+      if ( Blink != Flink )
       {
 LABEL_14:
         _InterlockedAnd64((volatile signed __int64 *)v12, 0LL);
@@ -100,11 +100,11 @@ LABEL_14:
         }
 LABEL_16:
         v4 = 1;
-        _InterlockedAnd((volatile signed __int32 *)a1, v18);
+        _InterlockedAnd(&a1->Header.Lock, v18);
         goto LABEL_6;
       }
       *(_DWORD *)(v15 + v11 + 28) = -1;
-      if ( !v13 )
+      if ( !TimerType )
       {
         v26 = 0;
         v19 = (volatile signed __int32 *)(v11 + 32 * (v8 + 272));
@@ -167,7 +167,7 @@ LABEL_20:
       goto LABEL_20;
     }
     _InterlockedAnd64((volatile signed __int64 *)v12, 0LL);
-    if ( _InterlockedExchange64((volatile __int64 *)(v11 + 8LL * (*(_BYTE *)(a1 + 3) & 0x3F)), 0LL) )
+    if ( _InterlockedExchange64((volatile __int64 *)(v11 + 8LL * (a1->Header.Reserved1 & 0x3F)), 0LL) )
     {
       v18 = 16777087;
       if ( !a2 )
@@ -176,24 +176,24 @@ LABEL_20:
       }
       goto LABEL_16;
     }
-    _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+    _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
     v25 = 0;
-    while ( *(char *)(a1 + 3) < 0 )
+    while ( (a1->Header.Reserved1 & 0x80u) != 0 )
     {
       KeYieldProcessorEx(&v25);
     }
   }
   if ( a2 )
   {
-    _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+    _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
   }
 LABEL_6:
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 && v4 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 && v4 )
   {
     v29 = a1;
     v31[0] = &v29;
     v31[1] = 8LL;
-    EtwTraceKernelEvent((unsigned int)v31, 1, 1073872896, 3925, 1538);
+    EtwTraceKernelEvent((__int64)v31, 1u, 0x40020000u, 3925, 1538);
   }
   return v4;
 }

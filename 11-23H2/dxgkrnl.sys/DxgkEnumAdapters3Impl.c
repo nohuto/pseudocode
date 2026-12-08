@@ -20,7 +20,7 @@ __int64 __fastcall DxgkEnumAdapters3Impl(__m128i *a1, KPROCESSOR_MODE a2, char a
   unsigned int v6; // edi
   char *v8; // rcx
   __m128i v9; // xmm6
-  char *v10; // xmm7_8
+  __int64 v10; // xmm7_8
   PVOID v11; // rcx
   bool v12; // zf
   int v13; // esi
@@ -78,15 +78,15 @@ __int64 __fastcall DxgkEnumAdapters3Impl(__m128i *a1, KPROCESSOR_MODE a2, char a
     }
     v9 = *a1;
     v29 = *a1;
-    v10 = (char *)a1[1].m128i_i64[0];
-    v30 = v10;
+    v10 = a1[1].m128i_i64[0];
+    v30 = (char *)v10;
   }
   else
   {
     v9 = *a1;
     v29 = *a1;
-    v10 = (char *)a1[1].m128i_i64[0];
-    v30 = v10;
+    v10 = a1[1].m128i_i64[0];
+    v30 = (char *)v10;
   }
   if ( (v9.m128i_i64[0] & 0xFFFFFFFFFFFFFFFCuLL) != 0 )
   {
@@ -225,12 +225,12 @@ LABEL_34:
         *(_BYTE *)MmUserProbeAddress = 0;
       }
       *a1 = v29;
-      a1[1].m128i_i64[0] = (__int64)v10;
+      a1[1].m128i_i64[0] = v10;
     }
     else
     {
       *a1 = v29;
-      a1[1].m128i_i64[0] = (__int64)v10;
+      a1[1].m128i_i64[0] = v10;
     }
     if ( v30 )
     {

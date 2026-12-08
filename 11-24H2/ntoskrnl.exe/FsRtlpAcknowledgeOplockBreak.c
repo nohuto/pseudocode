@@ -18,15 +18,15 @@
  *     ObfDereferenceObjectWithTag
  */
 
-__int64 __fastcall FsRtlpAcknowledgeOplockBreak(__int64 a1, __int64 a2, __int64 a3, char a4, int a5)
+__int64 __fastcall FsRtlpAcknowledgeOplockBreak(__int64 a1, struct _IO_STACK_LOCATION *a2, PIRP a3, char a4, int a5)
 {
   char v10; // si
   int v11; // r10d
   int v12; // eax
   unsigned int v13; // eax
-  _QWORD *v14; // rcx
-  _QWORD *v15; // rax
-  __int64 v16; // rdx
+  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *p_ListEntry; // rcx
+  struct _LIST_ENTRY *v15; // rax
+  struct _LIST_ENTRY *v16; // rdx
   int v17; // eax
   _QWORD *v18; // rcx
   unsigned int v19; // r14d
@@ -35,13 +35,13 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreak(__int64 a1, __int64 a2, __int64 
 
   if ( !a1 )
   {
-    *(_DWORD *)(a3 + 48) = -1073741597;
-    IofCompleteRequest((PIRP)a3, 1);
+    a3->IoStatus.Status = STATUS_INVALID_OPLOCK_PROTOCOL;
+    IofCompleteRequest(a3, 1);
     return 3221225699LL;
   }
   ExAcquireFastMutexUnsafe(*(PFAST_MUTEX *)(a1 + 152));
   v10 = 1;
-  if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a2 + 48) )
+  if ( *(PFILE_OBJECT *)(a1 + 8) == a2->FileObject )
   {
     if ( !FsRtlpOplockUpperLowerCompatible(16, a5) )
     {
@@ -55,31 +55,31 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreak(__int64 a1, __int64 a2, __int64 
     }
     if ( a4 && (*(_DWORD *)(a1 + 144) & 0x100) != 0 )
     {
-      *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
-      *(_DWORD *)(a3 + 48) = 0;
-      v14 = (_QWORD *)(a3 + 168);
-      v15 = (_QWORD *)(a1 + 40);
-      v16 = *(_QWORD *)(a1 + 40);
-      if ( *(_QWORD *)(v16 + 8) != a1 + 40 )
+      a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
+      a3->IoStatus.Status = 0;
+      p_ListEntry = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)&a3->Tail.Overlay.ListEntry;
+      v15 = (struct _LIST_ENTRY *)(a1 + 40);
+      v16 = *(struct _LIST_ENTRY **)(a1 + 40);
+      if ( v16->Blink != (struct _LIST_ENTRY *)(a1 + 40) )
       {
         __fastfail(3u);
       }
-      *v14 = v16;
-      *(_QWORD *)(a3 + 176) = v15;
-      *(_QWORD *)(v16 + 8) = v14;
-      *v15 = v14;
-      *(_QWORD *)(a3 + 56) = a1;
+      p_ListEntry->ListEntry.Flink = v16;
+      a3->Tail.Overlay.ListEntry.Blink = v15;
+      v16->Blink = &p_ListEntry->ListEntry;
+      v15->Flink = &p_ListEntry->ListEntry;
+      a3->IoStatus.Information = a1;
       v10 = 0;
       v20 = v11;
-      *(_BYTE *)(a3 + 69) = KeAcquireQueuedSpinLock(7uLL);
-      if ( *(_BYTE *)(a3 + 68) )
+      a3->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+      if ( a3->Cancel )
       {
-        FsRtlpCancelReadOnlyOplockIrp(a3, 1);
+        FsRtlpCancelReadOnlyOplockIrp((__int64)a3, 1);
       }
       else
       {
-        _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)FsRtlpReadOnlyOplockIrpCancelRoutine);
-        KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(a3 + 69));
+        _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)FsRtlpReadOnlyOplockIrpCancelRoutine);
+        KeReleaseQueuedSpinLock(7uLL, a3->CancelIrql);
       }
       v21 = 259;
       goto LABEL_20;
@@ -89,8 +89,8 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreak(__int64 a1, __int64 a2, __int64 
     {
       v21 = 0;
 LABEL_19:
-      *(_DWORD *)(a3 + 48) = 0;
-      IofCompleteRequest((PIRP)a3, 1);
+      a3->IoStatus.Status = 0;
+      IofCompleteRequest(a3, 1);
       v20 = 1;
 LABEL_20:
       while ( 1 )
@@ -119,13 +119,13 @@ LABEL_20:
     if ( (v17 & 0x400) != 0 )
     {
       v21 = 0;
-      *(_QWORD *)(a3 + 56) = 8LL;
+      a3->IoStatus.Information = 8LL;
       goto LABEL_19;
     }
   }
   v19 = -1073741597;
-  *(_DWORD *)(a3 + 48) = -1073741597;
-  IofCompleteRequest((PIRP)a3, 1);
+  a3->IoStatus.Status = STATUS_INVALID_OPLOCK_PROTOCOL;
+  IofCompleteRequest(a3, 1);
 LABEL_26:
   ExReleaseFastMutexUnsafe(*(PFAST_MUTEX *)(a1 + 152));
   return v19;

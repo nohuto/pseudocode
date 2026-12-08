@@ -33,7 +33,7 @@ __int64 __fastcall NtGdiOpenDCW(
   int v17; // edi
   int v18; // eax
   struct _devicemodeW *v20; // [rsp+50h] [rbp-48h]
-  struct _DRIVER_INFO_2W *v21; // [rsp+58h] [rbp-40h]
+  HDC v21; // [rsp+58h] [rbp-40h]
 
   v12 = 0LL;
   v20 = 0LL;
@@ -72,13 +72,13 @@ __int64 __fastcall NtGdiOpenDCW(
     v18 = 0;
     v17 = 1;
   }
-  if ( !v18 || a8 && (v21 = CaptureDriverInfo2W(a8)) == 0LL )
+  if ( !v18 || a8 && (v21 = (HDC)CaptureDriverInfo2W(a8)) == 0LL )
   {
     v17 = 0;
   }
   if ( v17 )
   {
-    v12 = hdcOpenDCW((WCHAR *)v16, v20, a4, a5, a7, (HDC)v21, a9, a6);
+    v12 = hdcOpenDCW((WCHAR *)v16, v20, a4, a5, a7, v21, a9, a6);
   }
   if ( v16 )
   {
@@ -88,6 +88,6 @@ __int64 __fastcall NtGdiOpenDCW(
   {
     FreeThreadBufferWithTag((__int64)v20, (__int64)a2);
   }
-  vFreeDriverInfo2(v21, (__int64)a2);
+  vFreeDriverInfo2((struct _DRIVER_INFO_2W *)v21, (__int64)a2);
   return (__int64)v12;
 }

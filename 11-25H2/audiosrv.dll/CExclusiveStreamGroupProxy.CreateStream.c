@@ -117,7 +117,7 @@ __int64 __fastcall CExclusiveStreamGroupProxy::CreateStream(
   }
   wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(
     (__int64 *)a6 + 5,
-    this & ((unsigned __int128)-(__int128)(this - 8) >> 64));
+    (struct IAudioMediaType *)(this & ((unsigned __int128)-(__int128)(this - 8) >> 64)));
   CAudioStream::SetAudioHandle((CAudioStream *)(((unsigned __int64)a2 - 8) & -(__int64)(a2 != 0LL)), a6, a5, 0LL);
   v20 = CBaseStreamGroupProxy::AddStream((CBaseStreamGroupProxy *)this, a2);
   v21 = v20;

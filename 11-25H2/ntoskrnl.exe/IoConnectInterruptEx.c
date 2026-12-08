@@ -143,7 +143,7 @@ LABEL_6:
       }
       v5 = IopConnectInterrupt(
              &v40,
-             (ULONG_PTR)Parameters->FullySpecified.PhysicalDeviceObject,
+             Parameters->FullySpecified.PhysicalDeviceObject,
              (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))Parameters->FullySpecified.ServiceRoutine,
              0LL,
              (__int64)Parameters->FullySpecified.ServiceContext,

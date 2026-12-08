@@ -115,7 +115,7 @@ unsigned __int64 __fastcall KiUpdateRunTime(
     }
     _enable();
   }
-  KeAccumulateTicks((__int64)CurrentPrcb, LastTick, SharedUserData.TickCount.LowPart, a3, a2, a4);
+  KeAccumulateTicks(CurrentPrcb, LastTick, SharedUserData.TickCount.LowPart, a3, a2, a4);
   v11 = KiClockTimerPerCpuTickScheduling == 0;
   CurrentPrcb->ClockKeepAlive = 1;
   if ( !v11 )
@@ -184,9 +184,8 @@ unsigned __int64 __fastcall KiUpdateRunTime(
     if ( !KiSchedulerForegroundBoostDecayPolicy
       && (signed int)(CurrentPrcb->NormalPriorityReadyScanTick - SharedUserData.TickCount.LowPart) < 0 )
     {
-      if ( KiShouldScanSharedReadyQueue((__int64)CurrentPrcb)
-        && (CurrentPrcb->SharedReadyQueue->ReadySummary & 0x300) != 0
-        || KiShouldScanLocalReadyQueue((__int64)CurrentPrcb) && (CurrentPrcb->ReadySummary & 0x300) != 0 )
+      if ( KiShouldScanSharedReadyQueue(CurrentPrcb) && (CurrentPrcb->SharedReadyQueue->ReadySummary & 0x300) != 0
+        || KiShouldScanLocalReadyQueue(CurrentPrcb) && (CurrentPrcb->ReadySummary & 0x300) != 0 )
       {
         KiSetDpcRequestFlag((unsigned __int16 *)&CurrentPrcb->14652, 64);
         KiRequestSoftwareInterrupt(CurrentPrcb, 2);
@@ -208,7 +207,7 @@ unsigned __int64 __fastcall KiUpdateRunTime(
     {
       goto LABEL_30;
     }
-    result = KiCheckPreferredHeteroProcessor(CurrentThread, (__int64)CurrentPrcb, 1);
+    result = KiCheckPreferredHeteroProcessor(CurrentThread, CurrentPrcb, 1);
     if ( (_DWORD)result )
     {
       goto LABEL_30;
@@ -298,7 +297,7 @@ LABEL_30:
       LOBYTE(v17) = 15;
       KiRaiseIrqlProcessIrqlFlags(v26, v17);
     }
-    KiSetClockTimer((__int64)CurrentPrcb, v18, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 4, v25, 0);
+    KiSetClockTimer(CurrentPrcb, v18, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 4, v25, 0);
     if ( KiIrqlFlags )
     {
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v26);
@@ -348,7 +347,7 @@ LABEL_30:
   }
   if ( (signed int)(CurrentPrcb->ReadyScanTick - SharedUserData.TickCount.LowPart) < 0 )
   {
-    result = KiShouldScanSharedReadyQueue((__int64)CurrentPrcb);
+    result = KiShouldScanSharedReadyQueue(CurrentPrcb);
     if ( !(_DWORD)result
       || (result = (unsigned __int64)CurrentPrcb->SharedReadyQueue, (*(_DWORD *)(result + 8) & 0x7FFE) == 0) )
     {

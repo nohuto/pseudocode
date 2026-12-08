@@ -30,16 +30,15 @@ __int64 __fastcall RtlpHpSegPageRangeCoalesce(__int64 a1, __int64 a2, char a3, i
   __int64 v20; // rcx
   KIRQL *v21; // r14
   unsigned __int64 v22; // rbp
-  __int64 v23; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  bool v25; // zf
+  bool v24; // zf
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v29; // eax
-  __int64 v30; // [rsp+60h] [rbp+8h] BYREF
+  int v28; // eax
+  __int64 v29; // [rsp+60h] [rbp+8h] BYREF
 
-  LODWORD(v30) = 0;
+  LODWORD(v29) = 0;
   while ( 1 )
   {
     v9 = 0LL;
@@ -128,12 +127,12 @@ __int64 __fastcall RtlpHpSegPageRangeCoalesce(__int64 a1, __int64 a2, char a3, i
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v29 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v22 + 1));
-            v25 = (v29 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v29;
-            if ( v25 )
+            v28 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v22 + 1));
+            v24 = (v28 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v28;
+            if ( v24 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -143,19 +142,19 @@ __int64 __fastcall RtlpHpSegPageRangeCoalesce(__int64 a1, __int64 a2, char a3, i
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 64), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 64));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 64));
         }
         KeAbPostRelease(a1 + 64);
         CurrentThread = KeGetCurrentThread();
-        v25 = CurrentThread->SpecialApcDisable++ == -1;
-        if ( v25
+        v24 = CurrentThread->SpecialApcDisable++ == -1;
+        if ( v24
           && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(CurrentThread, v23);
+          KiCheckForKernelApcDelivery();
         }
       }
     }
-    RtlpHpSegPageRangeCommit(a1, a2, 0, -(*(unsigned __int8 *)(a2 + 31) << *(_BYTE *)(a1 + 9)), 0, &v30);
+    RtlpHpSegPageRangeCommit(a1, a2, 0, -(*(unsigned __int8 *)(a2 + 31) << *(_BYTE *)(a1 + 9)), 0, &v29);
     *v21 = RtlpHpSegLockAcquire(a1, a3);
     *(_BYTE *)(a2 + 24) &= ~0x10u;
   }

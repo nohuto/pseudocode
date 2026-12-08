@@ -104,7 +104,7 @@ __int64 __fastcall CDeviceGraphManager::GetSaDevice(
     if ( v19 >= 0 )
     {
 LABEL_14:
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v17);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v17);
       if ( v9 )
       {
         LeaveCriticalSection(v9);

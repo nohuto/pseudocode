@@ -9,20 +9,20 @@
  */
 
 __int64 *__fastcall wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::operator=(
-        __int64 *a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         __int64 a2)
 {
-  __int64 v2; // rdi
+  ULONGLONG Ptr; // rdi
 
-  v2 = *a1;
-  *a1 = a2;
+  Ptr = a1->Ptr;
+  a1->Ptr = a2;
   if ( a2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  if ( v2 )
+  if ( Ptr )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)Ptr + 16LL))(Ptr);
   }
-  return a1;
+  return (__int64 *)a1;
 }

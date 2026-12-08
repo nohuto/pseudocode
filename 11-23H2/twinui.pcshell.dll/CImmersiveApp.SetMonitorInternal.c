@@ -45,7 +45,7 @@ __int64 __fastcall CImmersiveApp::SetMonitorInternal(_QWORD *a1, struct IUnknown
     v10 = *(void (__fastcall **)(_QWORD *, __int64 *))(*a1 + 464LL);
     AddressOf = Microsoft::WRL::ComPtr<IImmersiveMonitor>::ReleaseAndGetAddressOf((__int64 *)&v21);
     v10(a1, AddressOf);
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(v8 + 82, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)v8 + 82, (__int64)a2);
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD *))(*a1 + 400LL))(a1) && (a4 & 6) != 0 )
     {
       v12 = (a4 & 2) == 0;

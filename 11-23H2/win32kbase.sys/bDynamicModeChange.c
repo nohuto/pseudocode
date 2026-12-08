@@ -58,8 +58,8 @@ __int64 __fastcall bDynamicModeChange(HDEV a1, HDEV a2, int a3)
   SURFACE *v31; // rbx
   HDEV v32; // rcx
   int v33; // eax
-  HDEV v34; // r8
-  HDEV v35; // rdx
+  struct PDEV *v34; // r8
+  struct PDEV *v35; // rdx
   HDEV v36; // rdx
   int v37; // eax
   __int64 v38; // rcx
@@ -171,7 +171,7 @@ __int64 __fastcall bDynamicModeChange(HDEV a1, HDEV a2, int a3)
   v6 = 0;
   v129 = 0LL;
   v128 = 0LL;
-  v124 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v124 = *(_QWORD *)(SGDGetSessionState() + 24);
   v130 = 0LL;
   if ( (unsigned int)bDynamicMatchEnoughForModeChange(a1, a2) )
   {
@@ -324,8 +324,8 @@ LABEL_40:
                   }
                   if ( v119 != v30 && *((_DWORD *)v31 + 24) == *((_DWORD *)v29 + 24) )
                   {
-                    v34 = a2;
-                    v35 = a1;
+                    v34 = (struct PDEV *)a2;
+                    v35 = (struct PDEV *)a1;
                     goto LABEL_47;
                   }
                   goto LABEL_60;
@@ -357,10 +357,10 @@ LABEL_59:
                 }
                 if ( v119 != v30 && *((_DWORD *)v31 + 24) == *((_DWORD *)v120 + 24) )
                 {
-                  v34 = a1;
-                  v35 = a2;
+                  v34 = (struct PDEV *)a1;
+                  v35 = (struct PDEV *)a2;
 LABEL_47:
-                  vDynamicSwitchPalettes(v31, (struct PDEV *)v35, (struct PDEV *)v34);
+                  vDynamicSwitchPalettes(v31, v35, v34);
                 }
 LABEL_60:
                 v28 = v143;

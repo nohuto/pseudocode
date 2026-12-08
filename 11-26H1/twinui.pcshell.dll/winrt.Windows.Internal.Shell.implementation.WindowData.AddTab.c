@@ -17,7 +17,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::Add
   _OWORD *v4; // rax
   _OWORD *v5; // rax
   _BYTE v6[16]; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v7; // [rsp+30h] [rbp-28h] BYREF
+  struct tagRECT v7; // [rsp+30h] [rbp-28h] BYREF
 
   if ( winrt::Windows::Internal::Shell::implementation::WindowData::AddTabProxyWindow(this, a2) )
   {

@@ -57,7 +57,7 @@ void __fastcall CPreComputeContext::AddVisualToBVIPreRenderList(CPreComputeConte
         if ( v10 )
         {
           detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-            (__int64 *)TreeData + 21,
+            (_LIST_ENTRY *)(TreeData + 21),
             0LL,
             v10);
         }

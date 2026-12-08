@@ -45,7 +45,7 @@ void __fastcall CAnalogCompositorManager::OnHolographicDisplayCalibrationDriverD
       0x47u,
       0x46u);
     v4 = v9;
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 6);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 6);
     v5 = Windows::Foundation::ActivateInstance<Windows::Graphics::Holographic::Internal::IHolographicDisplayMonitorManager>(
            v4,
            (_QWORD *)this + 6);

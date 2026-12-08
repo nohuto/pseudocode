@@ -47,7 +47,7 @@ void __fastcall CTouchProcessor::BuildManipulationInputInfo(
   unsigned int v29; // edx
   __int64 v30; // rcx
   struct tagWND *UserWindow; // rax
-  BOOL v32; // ecx
+  _BOOL8 v32; // rcx
   __int64 v33; // rax
   __int64 v34; // rax
   __int128 v35; // [rsp+20h] [rbp-58h] BYREF
@@ -153,9 +153,14 @@ void __fastcall CTouchProcessor::BuildManipulationInputInfo(
     v29 = (*((int *)a4 + 57) >> 8) ^ (*((_DWORD *)a2 + 38) ^ (*((int *)a4 + 57) >> 8)) & 0xFFFFFFFE;
     *((_DWORD *)a2 + 38) = v29;
     v30 = *((_QWORD *)a4 + 30);
-    v32 = *(_DWORD *)(v30 + 168) == 3
-       && (UserWindow = CInputDest::GetUserWindow((CInputDest *)(v30 + 352))) != 0LL
-       && *(_QWORD *)(*((_QWORD *)UserWindow + 2) + 1536LL) != 0LL;
+    if ( *(_DWORD *)(v30 + 168) == 3 && (UserWindow = CInputDest::GetUserWindow((CInputDest *)(v30 + 352))) != 0LL )
+    {
+      v32 = *(_QWORD *)(*((_QWORD *)UserWindow + 2) + 1536LL) != 0LL;
+    }
+    else
+    {
+      LODWORD(v32) = 0;
+    }
     *((_DWORD *)a2 + 38) = (2 * v32) | v29 & 0xFFFFFFFD;
     v33 = HMValidateHandleNoSecure(*((_QWORD *)a4 + 8), 19);
     if ( v33 )

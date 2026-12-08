@@ -121,16 +121,16 @@ __int64 __fastcall CmpDoParseKey(
   ULONG_PTR *v14; // rcx
   __int64 v15; // r8
   ULONG_PTR v16; // r15
-  __int64 v17; // rdi
+  struct _FILE_OBJECT *v17; // rdi
   __int64 v18; // rbx
   int v19; // r12d
-  ULONG_PTR v20; // rdi
+  ULONG_PTR DeviceObject; // rdi
   int v21; // eax
   unsigned int j; // ecx
   _WORD *v23; // rax
   __int64 v24; // r9
   unsigned int v25; // r14d
-  int v26; // eax
+  int PrivateCacheMap; // eax
   int v27; // eax
   __int64 v28; // rcx
   char v29; // al
@@ -155,7 +155,7 @@ __int64 __fastcall CmpDoParseKey(
   _QWORD *v48; // r13
   unsigned int i; // ecx
   _WORD *v50; // rax
-  _QWORD *v51; // rdi
+  struct _FILE_OBJECT *v51; // rdi
   __int64 v52; // rcx
   int v53; // r14d
   GUID *v54; // rax
@@ -187,7 +187,7 @@ __int64 __fastcall CmpDoParseKey(
   char v80; // di
   char v81; // r13
   ULONG_PTR v82; // rcx
-  __int64 v83; // rbx
+  struct _FILE_OBJECT *v83; // rbx
   char v84; // r12
   __m128i *v85; // rax
   __int64 v86; // rdx
@@ -220,8 +220,8 @@ __int64 __fastcall CmpDoParseKey(
   __m128i v114; // xmm0
   __int64 v115; // r12
   __int64 v116; // rdx
-  __int64 v117; // rdi
-  __int64 v118; // rcx
+  struct _FILE_OBJECT *v117; // rdi
+  PDEVICE_OBJECT v118; // rcx
   char v119; // bl
   int v120; // edi
   bool v121; // zf
@@ -276,7 +276,7 @@ __int64 __fastcall CmpDoParseKey(
   __int64 v171; // rcx
   int v172; // eax
   int Child; // eax
-  __int64 v174; // r13
+  struct _FILE_OBJECT *v174; // r13
   __int64 v175; // rdi
   __m128i *ComponentNameAtIndex; // r13
   __int64 v177; // rcx
@@ -360,7 +360,7 @@ __int64 __fastcall CmpDoParseKey(
   __int64 v255; // [rsp+98h] [rbp-68h] BYREF
   ULONG_PTR v256; // [rsp+A0h] [rbp-60h] BYREF
   int v257[2]; // [rsp+A8h] [rbp-58h]
-  __int64 v258; // [rsp+B0h] [rbp-50h]
+  struct _FILE_OBJECT *v258; // [rsp+B0h] [rbp-50h]
   GUID *v259; // [rsp+B8h] [rbp-48h] BYREF
   void *v260; // [rsp+C0h] [rbp-40h]
   __int64 v261; // [rsp+C8h] [rbp-38h]
@@ -368,7 +368,7 @@ __int64 __fastcall CmpDoParseKey(
   __int64 v263; // [rsp+D8h] [rbp-28h] BYREF
   struct _ACCESS_STATE *v264; // [rsp+E0h] [rbp-20h]
   PCUNICODE_STRING String2; // [rsp+E8h] [rbp-18h]
-  _QWORD *v266; // [rsp+F0h] [rbp-10h] BYREF
+  struct _FILE_OBJECT *RelatedFileObject; // [rsp+F0h] [rbp-10h] BYREF
   __m128i v267; // [rsp+F8h] [rbp-8h] BYREF
   __int64 v268; // [rsp+108h] [rbp+8h] BYREF
   __int64 v269; // [rsp+110h] [rbp+10h] BYREF
@@ -391,7 +391,7 @@ __int64 __fastcall CmpDoParseKey(
   v10 = 0;
   v273 = a9;
   v12 = 0LL;
-  v258 = a1;
+  v258 = (struct _FILE_OBJECT *)a1;
   v252 = 0LL;
   v259 = 0LL;
   v243 = 0;
@@ -453,7 +453,7 @@ __int64 __fastcall CmpDoParseKey(
   v18 = *(_QWORD *)(v15 + 72);
   if ( v18 )
   {
-    v136 = *(_QWORD *)(v17 + 56);
+    v136 = *(_QWORD *)&v17->FinalStatus;
     if ( v136 && v18 != v136 )
     {
       v33 = *(_QWORD *)&v244[1];
@@ -462,15 +462,15 @@ __int64 __fastcall CmpDoParseKey(
       v84 = 0;
       goto LABEL_172;
     }
-    v266 = 0LL;
+    RelatedFileObject = 0LL;
   }
   else
   {
-    v18 = *(_QWORD *)(v17 + 56);
-    v266 = *(_QWORD **)(v17 + 64);
+    v18 = *(_QWORD *)&v17->FinalStatus;
+    RelatedFileObject = v17->RelatedFileObject;
   }
-  *(_DWORD *)(v15 + 20) = *(unsigned __int16 *)(v17 + 50);
-  if ( *(_QWORD *)(v17 + 8) != *((_QWORD *)CmpRegistryRootObject + 1) )
+  *(_DWORD *)(v15 + 20) = WORD1(v17->PrivateCacheMap);
+  if ( v17->DeviceObject != (PDEVICE_OBJECT)*((_QWORD *)CmpRegistryRootObject + 1) )
   {
     if ( v16 )
     {
@@ -618,7 +618,7 @@ LABEL_10:
   if ( !CmpIsKeyDeleted(v16, 0LL) && (*(_DWORD *)(v16 + 8) & 0x40000) == 0 )
   {
     CmpUnlockKcb(v16);
-    v20 = v16;
+    DeviceObject = v16;
     v12 = v256;
     v19 = v250;
     v252 = v259;
@@ -644,7 +644,7 @@ LABEL_10:
   v252 = v259;
   v248 = v10;
 LABEL_11:
-  v20 = *(_QWORD *)(v17 + 8);
+  DeviceObject = (ULONG_PTR)v17->DeviceObject;
   v21 = CmpComputeComponentHashes(&v267, &v253, (__int64)v260);
   v244[0] = v21;
   if ( v21 < 0 )
@@ -678,9 +678,9 @@ LABEL_19:
   v24 = *(_QWORD *)&v244[1];
   HIBYTE(v245) = v10;
   v25 = v253;
-  *(_QWORD *)(*(_QWORD *)&v244[1] + 392LL) = v20;
-  *(_QWORD *)(v24 + 416) = v20;
-  if ( v25 + ((*(_DWORD *)(v20 + 8) >> 21) & 0x3FF) - (unsigned __int16)v19 > 0x200 )
+  *(_QWORD *)(*(_QWORD *)&v244[1] + 392LL) = DeviceObject;
+  *(_QWORD *)(v24 + 416) = DeviceObject;
+  if ( v25 + ((*(_DWORD *)(DeviceObject + 8) >> 21) & 0x3FF) - (unsigned __int16)v19 > 0x200 )
   {
     v244[0] = STATUS_INVALID_PARAMETER;
     v33 = v24;
@@ -700,12 +700,12 @@ LABEL_19:
     v24 = *(_QWORD *)&v244[1];
     v243 = 1;
   }
-  v26 = *(_DWORD *)(v258 + 48);
-  if ( (v26 & 9) != 0 )
+  PrivateCacheMap = (int)v258->PrivateCacheMap;
+  if ( (PrivateCacheMap & 9) != 0 )
   {
     v33 = *(_QWORD *)&v244[1];
     v201 = -1073740763;
-    if ( (v26 & 1) == 0 )
+    if ( (PrivateCacheMap & 1) == 0 )
     {
       v201 = -1073741444;
     }
@@ -715,18 +715,18 @@ LABEL_19:
   }
   if ( (_WORD)v19 == (_WORD)v25 )
   {
-    CmpReferenceKeyControlBlockUnsafe((volatile signed __int64 *)v20);
-    BugCheckParameter2 = v20;
-    v12 = v20;
-    v256 = v20;
-    if ( v20 == v16 )
+    CmpReferenceKeyControlBlockUnsafe((volatile signed __int64 *)DeviceObject);
+    BugCheckParameter2 = DeviceObject;
+    v12 = DeviceObject;
+    v256 = DeviceObject;
+    if ( DeviceObject == v16 )
     {
       v131 = v248;
       HIBYTE(v245) = 0;
     }
     else
     {
-      CmpLockHashEntrySharedByKcb(v20);
+      CmpLockHashEntrySharedByKcb(DeviceObject);
       v131 = 1;
     }
     v28 = *(_QWORD *)&v244[1];
@@ -735,7 +735,7 @@ LABEL_19:
   else
   {
     v27 = CmpPerformCompleteKcbCacheLookup(
-            v20,
+            DeviceObject,
             (unsigned __int16)v19,
             v25,
             v24 + 216,
@@ -894,7 +894,13 @@ LABEL_144:
         }
         if ( v94 > 5 )
         {
-          tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, byte_140056753, 0LL, 0LL, 2, &DestinationString);
+          tlgWriteTransfer_EtwWriteTransfer(
+            (__int64)&dword_140E09FD8,
+            (unsigned __int8 *)byte_140056753,
+            0LL,
+            0LL,
+            2u,
+            (PEVENT_DATA_DESCRIPTOR)&DestinationString);
         }
       }
     }
@@ -910,8 +916,8 @@ LABEL_144:
     goto LABEL_172;
   }
 LABEL_83:
-  v51 = v266;
-  if ( v18 || v266 )
+  v51 = RelatedFileObject;
+  if ( v18 || RelatedFileObject )
   {
     if ( *(_QWORD *)(v12 + 32) == CmpMasterHive )
     {
@@ -919,7 +925,7 @@ LABEL_83:
     }
     else
     {
-      if ( !v18 && !v266 || !*(_WORD *)(v12 + 66) )
+      if ( !v18 && !RelatedFileObject || !*(_WORD *)(v12 + 66) )
       {
         goto LABEL_85;
       }
@@ -934,7 +940,7 @@ LABEL_83:
       }
     }
     v18 = 0LL;
-    v266 = 0LL;
+    RelatedFileObject = 0LL;
     v51 = 0LL;
   }
 LABEL_85:
@@ -969,7 +975,7 @@ LABEL_85:
         v12 = v256;
         BugCheckParameter2 = v256;
       }
-      v51 = v266;
+      v51 = RelatedFileObject;
     }
     else
     {
@@ -1092,14 +1098,14 @@ LABEL_341:
         *(_QWORD *)v257 = 0LL;
       }
       v117 = v258;
-      v118 = *(_QWORD *)(v258 + 8);
-      if ( *(_QWORD *)(v12 + 72) == v118 || v12 == v118 )
+      v118 = v258->DeviceObject;
+      if ( *(PDEVICE_OBJECT *)(v12 + 72) == v118 || (PDEVICE_OBJECT)v12 == v118 )
       {
         v119 = 0;
       }
       else
       {
-        CmpLockKcbShared(v118);
+        CmpLockKcbShared((__int64)v118);
         v119 = 1;
         LOBYTE(v247) = 1;
       }
@@ -1111,7 +1117,7 @@ LABEL_341:
       CmpLockKcbStackShared((__int64)v59);
       if ( CmpIsKeyDeletedForKeyBody(v117, 0LL) )
       {
-        v121 = (*(_BYTE *)(v117 + 48) & 1) == 0;
+        v121 = ((__int64)v117->PrivateCacheMap & 1) == 0;
         v33 = *(_QWORD *)&v244[1];
         v202 = -1073740763;
         if ( v121 )
@@ -1144,12 +1150,12 @@ LABEL_341:
               v174 = v258;
               if ( v119 )
               {
-                CmpUnlockKcb(*(_QWORD *)(v258 + 8));
+                CmpUnlockKcb((ULONG_PTR)v258->DeviceObject);
               }
               HIBYTE(v247) = CmpTryToLockHashEntryExclusive(*(_QWORD *)(*(_QWORD *)&v244[1] + 48LL), 0LL);
               if ( v119 )
               {
-                CmpLockKcbShared(*(_QWORD *)(v174 + 8));
+                CmpLockKcbShared((__int64)v174->DeviceObject);
               }
               v175 = *(_QWORD *)v257;
               CmpLockKcbStackTopExclusiveRestShared(*(__int64 *)v257);
@@ -1160,7 +1166,7 @@ LABEL_341:
               {
                 v127 = -1073740763;
                 v157 = 6656;
-                if ( (*(_BYTE *)(v258 + 48) & 1) == 0 )
+                if ( ((__int64)v258->PrivateCacheMap & 1) == 0 )
                 {
                   v127 = -1073741444;
                 }
@@ -1446,7 +1452,7 @@ LABEL_334:
                     }
                     if ( v119 )
                     {
-                      CmpUnlockKcb(*(_QWORD *)(v258 + 8));
+                      CmpUnlockKcb((ULONG_PTR)v258->DeviceObject);
                       LOBYTE(v247) = 0;
                     }
                     if ( (_BYTE)v245 )
@@ -1737,7 +1743,7 @@ LABEL_332:
                     CmpUnlockKcbStack(v163);
                     if ( (_BYTE)v247 )
                     {
-                      CmpUnlockKcb(*(_QWORD *)(v258 + 8));
+                      CmpUnlockKcb((ULONG_PTR)v258->DeviceObject);
                       LOBYTE(v247) = 0;
                     }
                     v244[0] = CmpPromoteKey(v163, 0, 1);
@@ -1905,7 +1911,7 @@ LABEL_332:
                         v83 = v258;
                         if ( (_BYTE)v247 )
                         {
-                          CmpUnlockKcb(*(_QWORD *)(v258 + 8));
+                          CmpUnlockKcb((ULONG_PTR)v258->DeviceObject);
                           LOBYTE(v247) = 0;
                         }
                         if ( (_BYTE)v245 )
@@ -1949,7 +1955,7 @@ LABEL_332:
 LABEL_141:
                         if ( (_BYTE)v247 )
                         {
-                          CmpUnlockKcb(*(_QWORD *)(v83 + 8));
+                          CmpUnlockKcb((ULONG_PTR)v83->DeviceObject);
                         }
                         if ( v77 )
                         {
@@ -2148,7 +2154,7 @@ LABEL_140:
       goto LABEL_141;
     }
     v66 = *((_WORD *)v59 + 1);
-    v266 = 0LL;
+    RelatedFileObject = 0LL;
     while ( 1 )
     {
       if ( v66 < 0
@@ -2201,7 +2207,7 @@ LABEL_125:
       v111 = v59[1];
       while ( 1 )
       {
-        NextElement = CmListGetNextElement((_QWORD **)(v111 + 208), &v266, 32);
+        NextElement = CmListGetNextElement((_QWORD **)(v111 + 208), (_QWORD **)&RelatedFileObject, 32);
         if ( !NextElement )
         {
           break;

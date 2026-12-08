@@ -25,166 +25,169 @@ __int64 __fastcall AccountsSettingsButton::_InitItem(
         volatile signed __int32 *a9,
         int a10,
         __int64 a11,
-        volatile signed __int32 *a12)
+        volatile signed __int32 *a12,
+        __int64 a13)
 {
-  int v16; // ebx
-  HINSTANCE v17; // r9
-  __int64 v18; // xmm1_8
-  const WCHAR *v19; // r14
-  HINSTANCE v20; // r9
-  unsigned __int16 v21; // ax
+  int v17; // ebx
+  HINSTANCE v18; // r9
+  __int64 v19; // xmm1_8
+  unsigned __int16 *v20; // r14
+  HINSTANCE v21; // r9
+  unsigned __int16 v22; // ax
   __int64 Descendent; // rax
-  int v23; // eax
-  unsigned __int16 v24; // ax
-  __int64 v25; // rax
-  __int64 v26; // r8
-  unsigned __int16 v27; // ax
-  __int64 v28; // rax
-  __int128 v30; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v31; // [rsp+40h] [rbp-10h]
+  int v24; // eax
+  unsigned __int16 v25; // ax
+  __int64 v26; // rax
+  __int64 v27; // r8
+  unsigned __int16 v28; // ax
+  __int64 v29; // rax
+  __int128 v31; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v32; // [rsp+40h] [rbp-10h]
 
   Microsoft::WRL::ComPtr<AppInfo>::operator=((volatile signed __int32 **)(a1 + 432), a9);
-  Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=((__int64 *)(a1 + 368), a11);
+  Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+    (RTL_SRWLOCK *)(a1 + 368),
+    (struct IWICBitmapSource *)a11);
   Microsoft::WRL::ComPtr<ICommandInvoker>::operator=((ICommandInvoker **)(a1 + 376), a12);
   *(_DWORD *)(a1 + 440) = a7;
   *(_DWORD *)(a1 + 444) = a10;
   *(_DWORD *)(a1 + 448) = a8;
   if ( !a3
     || !*a3
-    || (v16 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+    || (v17 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                 (LPVOID *)(a1 + 384),
                 (__int64)a3,
-                0xFFFFFFFFFFFFFFFFuLL),
-        v16 >= 0)
-    && (v16 = DUI_SetDescendentElementTextAndAccName(
+                (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL),
+        v17 >= 0)
+    && (v17 = DUI_SetDescendentElementTextAndAccName(
                 (struct DirectUI::Element *)a1,
                 L"eAccountsSettingsProviderNameText",
                 a3,
-                v17),
-        v16 >= 0) )
+                v18),
+        v17 >= 0) )
   {
-    v18 = *((_QWORD *)a4 + 2);
-    v30 = *a4;
-    v31 = v18;
-    v16 = AccountsSettingsButton::_PopulateIcon((_DWORD *)a1, (__int64)&v30);
+    v19 = *((_QWORD *)a4 + 2);
+    v31 = *a4;
+    v32 = v19;
+    v17 = AccountsSettingsButton::_PopulateIcon((_DWORD *)a1, (__int64)&v31);
   }
-  v30 = 0uLL;
-  v31 = 0LL;
-  if ( v16 >= 0 )
+  v31 = 0uLL;
+  v32 = 0LL;
+  if ( v17 >= 0 )
   {
     if ( *(_DWORD *)(a1 + 448) )
     {
-      v19 = a5;
-      v16 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+      v20 = a5;
+      v17 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (LPVOID *)(a1 + 408),
               (__int64)a5,
-              0xFFFFFFFFFFFFFFFFuLL);
-      if ( v16 < 0 )
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
+      if ( v17 < 0 )
       {
         goto LABEL_34;
       }
       if ( a6 != 2 )
       {
-        v16 = DUI_SetDescendentElementTextAndAccName(
+        v17 = DUI_SetDescendentElementTextAndAccName(
                 (struct DirectUI::Element *)a1,
                 L"eAccountsSettingsUserNameText",
                 a5,
-                v20);
-        if ( v16 < 0 )
+                v21);
+        if ( v17 < 0 )
         {
           goto LABEL_34;
         }
-        v21 = StrToID((__int64)L"eAccountsSettingsErrorText");
-        Descendent = DirectUI::Element::FindDescendent(a1, v21);
+        v22 = StrToID((__int64)L"eAccountsSettingsErrorText");
+        Descendent = DirectUI::Element::FindDescendent(a1, v22);
         if ( Descendent )
         {
-          v16 = DirectUI::Element::SetLayoutPos(Descendent, 4294967293LL);
-          if ( v16 < 0 )
+          v17 = DirectUI::Element::SetLayoutPos(Descendent, 4294967293LL);
+          if ( v17 < 0 )
           {
             goto LABEL_34;
           }
         }
         if ( !a5 )
         {
-          v19 = &pszDefault;
+          v20 = (unsigned __int16 *)&pszDefault;
         }
         if ( !a3 )
         {
           a3 = &pszDefault;
         }
-        v23 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
-                (__int64)&v30,
-                &_ImageBase,
+        v24 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
+                (__int64)&v31,
+                (HINSTANCE)&_ImageBase,
                 11417LL,
                 a3,
-                v19);
+                v20);
         goto LABEL_29;
       }
-      v16 = DUI_SetDescendentElementTextAndAccName(
+      v17 = DUI_SetDescendentElementTextAndAccName(
               (struct DirectUI::Element *)a1,
               L"eAccountsSettingsErrorText",
               g_spszError,
-              v20);
-      if ( v16 < 0 )
+              v21);
+      if ( v17 < 0 )
       {
         goto LABEL_34;
       }
-      v24 = StrToID((__int64)L"eAccountsSettingsUserNameText");
-      v25 = DirectUI::Element::FindDescendent(a1, v24);
-      if ( v25 )
+      v25 = StrToID((__int64)L"eAccountsSettingsUserNameText");
+      v26 = DirectUI::Element::FindDescendent(a1, v25);
+      if ( v26 )
       {
-        v16 = DirectUI::Element::SetLayoutPos(v25, 4294967293LL);
-        if ( v16 < 0 )
+        v17 = DirectUI::Element::SetLayoutPos(v26, 4294967293LL);
+        if ( v17 < 0 )
         {
           goto LABEL_34;
         }
       }
-      v26 = 11418LL;
+      v27 = 11418LL;
     }
     else
     {
-      v16 = DUI_SetDescendentElementTextAndAccName(
+      v17 = DUI_SetDescendentElementTextAndAccName(
               (struct DirectUI::Element *)a1,
               L"eAccountsSettingsUserNameText",
               g_spszConnect,
-              v17);
-      if ( v16 < 0 )
+              v18);
+      if ( v17 < 0 )
       {
         goto LABEL_34;
       }
-      v27 = StrToID((__int64)L"eAccountsSettingsErrorText");
-      v28 = DirectUI::Element::FindDescendent(a1, v27);
-      if ( v28 )
+      v28 = StrToID((__int64)L"eAccountsSettingsErrorText");
+      v29 = DirectUI::Element::FindDescendent(a1, v28);
+      if ( v29 )
       {
-        v16 = DirectUI::Element::SetLayoutPos(v28, 4294967293LL);
-        if ( v16 < 0 )
+        v17 = DirectUI::Element::SetLayoutPos(v29, 4294967293LL);
+        if ( v17 < 0 )
         {
           goto LABEL_34;
         }
       }
-      v26 = 11416LL;
+      v27 = 11416LL;
     }
     if ( !a3 )
     {
       a3 = &pszDefault;
     }
-    v23 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
-            (__int64)&v30,
-            &_ImageBase,
-            v26,
+    v24 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
+            (__int64)&v31,
+            (HINSTANCE)&_ImageBase,
+            v27,
             a3);
 LABEL_29:
-    v16 = v23;
-    if ( v23 >= 0 )
+    v17 = v24;
+    if ( v24 >= 0 )
     {
-      v16 = DirectUI::Element::SetAccName(a1, v30);
-      if ( v16 >= 0 && a2 && *a2 )
+      v17 = DirectUI::Element::SetAccName(a1, v31);
+      if ( v17 >= 0 && a2 && *a2 )
       {
-        v16 = DirectUI::Element::SetID(a1, (__int64)a2);
+        v17 = DirectUI::Element::SetID(a1, (__int64)a2);
       }
     }
   }
 LABEL_34:
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);
-  return (unsigned int)v16;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v31);
+  return (unsigned int)v17;
 }

@@ -32,7 +32,7 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
         struct tagINPUTDEST *a7,
         int a8)
 {
-  BOOL v12; // ebx
+  _BOOL8 v12; // rbx
   char v13; // dl
   char v14; // r8
   CTouchProcessor *v15; // rcx
@@ -43,7 +43,7 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
   struct CPointerCaptureData *v20; // rax
   __int64 ThreadPointerData; // rax
   __int64 v22; // rdi
-  __int64 v23; // rdx
+  void *v23; // rdx
   int v24; // r9d
   int v25; // r9d
   __int16 v26; // r10
@@ -55,7 +55,7 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
   _BYTE v33[56]; // [rsp+48h] [rbp-100h] BYREF
   _BYTE v34[128]; // [rsp+80h] [rbp-C8h] BYREF
 
-  v12 = 1;
+  LODWORD(v12) = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
     || (v13 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -117,8 +117,8 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
   v22 = ThreadPointerData;
   if ( ThreadPointerData )
   {
-    v23 = *(_QWORD *)(ThreadPointerData + 24);
-    if ( (void *)v23 == a5 )
+    v23 = *(void **)(ThreadPointerData + 24);
+    if ( v23 == a5 )
     {
       if ( *(_DWORD *)(ThreadPointerData + 20) != a4 )
       {
@@ -157,7 +157,7 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
       }
       goto LABEL_56;
     }
-    CTouchProcessor::UnreferenceMsgData((struct _KTHREAD **)a1, v23, 4);
+    CTouchProcessor::UnreferenceMsgData((struct _KTHREAD **)a1, (__int64)v23, 4);
     *(_QWORD *)(v22 + 24) = 0LL;
   }
   else

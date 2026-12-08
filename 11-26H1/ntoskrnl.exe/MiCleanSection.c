@@ -19,7 +19,7 @@ __int64 __fastcall MiCleanSection(unsigned __int64 a1, KIRQL a2, char a3)
   __int128 **v3; // rsi
   LONG *v4; // r14
   __int64 *v5; // r12
-  BOOL v8; // r13d
+  _BOOL8 v8; // r13
   int v9; // r15d
   int v11; // r12d
   __int128 *v12; // rax

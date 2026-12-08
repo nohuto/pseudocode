@@ -93,7 +93,7 @@ LABEL_29:
   VirtualStoreRoot = CmRealKCBToVirtualPath((__int64)v7, 0LL, a2, &DestinationString);
   if ( VirtualStoreRoot >= 0 )
   {
-    if ( CmpBuildVirtualReplicationStack((__int64)v7, (__int16 *)&DestinationString, &v22, &P) >= 0 )
+    if ( CmpBuildVirtualReplicationStack((__int64)v7, &DestinationString, &v22, &P) >= 0 )
     {
       v12 = v22;
       v13 = P;

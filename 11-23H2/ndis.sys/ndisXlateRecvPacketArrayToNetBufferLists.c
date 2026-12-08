@@ -120,7 +120,7 @@ LABEL_13:
     }
     v11->Flags |= 0x10u;
     v11->NdisReserved[0] = v9;
-    ndisCopyPacketInfoToNBL((__int64)v9, (__int64)v11, 2);
+    ndisCopyPacketInfoToNBL((__int64)v9, v11, 2);
     if ( (v9->Private.Flags & 0x100) != 0 )
     {
       v11->Flags |= 0x80u;

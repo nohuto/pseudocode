@@ -16,6 +16,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IBitmapSource>::As<IWICBitmap>(
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)a2);
   return v4(v3, &GUID_00000121_a8f2_4877_ba0a_fd2b6645fb94, a2);
 }

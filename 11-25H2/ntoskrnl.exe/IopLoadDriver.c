@@ -69,8 +69,8 @@ __int64 __fastcall IopLoadDriver(HANDLE KeyHandle, char a2, unsigned __int8 a3, 
   size_t v14; // r8
   wchar_t *v15; // rax
   int v16; // eax
-  POBJECT_TYPE v17; // rbx
-  PESILO CurrentSilo; // rax
+  struct _OBJECT_TYPE *v17; // rbx
+  _EJOB *CurrentSilo; // rax
   unsigned int v19; // ecx
   unsigned __int16 v20; // ax
   PIMAGE_NT_HEADERS v22; // rax
@@ -402,7 +402,7 @@ LABEL_79:
   {
     v17 = IoDriverObjectType;
     CurrentSilo = PsGetCurrentSilo();
-    DriverNameFromKeyNode = ObOpenObjectByNameEx(v60, v17, 0LL, 0LL, 0, 0LL, CurrentSilo, &Handle);
+    DriverNameFromKeyNode = ObOpenObjectByNameEx((__int64)v60, v17, 0, 0LL, 0, 0LL, CurrentSilo, &Handle);
     if ( DriverNameFromKeyNode < 0 )
     {
       ExReleaseResourceLite(&IopDriverLoadResource);
@@ -427,7 +427,7 @@ LABEL_79:
   if ( IopCheckIfNotNativeDriver(v16, &DestinationString) )
   {
     DriverNameFromKeyNode = ((_BYTE)v8 != 0) - 1073740949;
-    IopLogBlockedDriverEvent((__int64)&DestinationString, v43, DriverNameFromKeyNode);
+    IopLogBlockedDriverEvent(&DestinationString, v43, DriverNameFromKeyNode);
   }
 LABEL_15:
   ExReleaseResourceLite(&IopDriverLoadResource);

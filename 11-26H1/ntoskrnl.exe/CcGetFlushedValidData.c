@@ -52,7 +52,7 @@ LARGE_INTEGER __stdcall CcGetFlushedValidData(PSECTION_OBJECT_POINTERS SectionOb
     ExAcquireFastMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
   }
   v5 = *((_QWORD *)SharedCacheMap + 67);
-  if ( *(_QWORD *)(MmGetControlAreaPartition((__int64)SectionObjectPointer) + 8) != v5 )
+  if ( *(_QWORD *)(MmGetControlAreaPartition(SectionObjectPointer) + 8) != v5 )
   {
     KeBugCheckEx(0x34u, 0x2452uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }

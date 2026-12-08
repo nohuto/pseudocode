@@ -48,7 +48,7 @@ char __fastcall PopIdleCancelAoAcDozeS4Timer(int a1)
       SchedulerAssist[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

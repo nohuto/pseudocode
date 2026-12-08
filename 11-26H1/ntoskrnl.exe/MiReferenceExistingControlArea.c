@@ -27,7 +27,7 @@ __int64 __fastcall MiReferenceExistingControlArea(__int64 a1)
 
   v1 = (*(_DWORD *)(a1 + 16) & 0x1000000) == 0;
   OldIrql = 0;
-  v3 = MiLockSectionControlArea(*(__int64 **)(*(_QWORD *)(a1 + 48) + 40LL), v1, &OldIrql);
+  v3 = MiLockSectionControlArea(*(PSECTION_OBJECT_POINTERS *)(*(_QWORD *)(a1 + 48) + 40LL), v1, &OldIrql);
   v4 = v3;
   if ( !v3 )
   {

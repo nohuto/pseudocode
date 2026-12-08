@@ -24,7 +24,7 @@ __int64 __fastcall IoSetOplockPrivateFoExt(__int64 a1, __int64 a2)
   v9 = 0LL;
   if ( !*(_QWORD *)(a1 + 208) )
   {
-    result = IopAllocateFileObjectExtension(a1, &v9);
+    result = IopAllocateFileObjectExtension((PFILE_OBJECT)a1, &v9);
     v2 = result;
     if ( (int)result < 0 )
     {
@@ -32,7 +32,7 @@ __int64 __fastcall IoSetOplockPrivateFoExt(__int64 a1, __int64 a2)
     }
     goto LABEL_7;
   }
-  FileObjectExtension = IopGetFileObjectExtension(a1, 6, &v9);
+  FileObjectExtension = IopGetFileObjectExtension((PFILE_OBJECT)a1, 6, &v9);
   if ( !FileObjectExtension )
   {
 LABEL_7:

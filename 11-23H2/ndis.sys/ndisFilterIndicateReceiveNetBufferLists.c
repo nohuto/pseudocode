@@ -31,7 +31,7 @@ void __fastcall ndisFilterIndicateReceiveNetBufferLists(
   }
   if ( (a5 & 2) == 0 && ((a5 & 1) != 0 || KeGetCurrentIrql() == 2) && *(_BYTE *)(v10 + 64) )
   {
-    ndisIterativeDPAddNblsToTracker<2>((_QWORD *)(v10 + 48), (__int64 *)a2, a5 | 1, a3, a4);
+    ndisIterativeDPAddNblsToTracker<2>((_QWORD *)(v10 + 48), a2, a5 | 1, a3, a4);
   }
   else
   {

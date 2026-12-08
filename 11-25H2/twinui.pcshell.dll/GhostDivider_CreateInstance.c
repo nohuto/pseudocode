@@ -27,7 +27,7 @@ __int64 __fastcall GhostDivider_CreateInstance(
   unsigned int v10; // edi
   volatile int *v11; // rdx
   volatile int *v12; // rcx
-  _DWORD *v14; // rcx
+  GUID *v14; // rcx
   volatile int *v15; // rcx
   int v16; // ebx
   volatile int *v17; // rcx

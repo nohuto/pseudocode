@@ -17,7 +17,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<HMONITOR__ *,CGlobalRudeWindowMa
   _QWORD *v6; // r8
   __int64 result; // rax
   __int64 v8; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+58h] [rbp+10h] BYREF
+  EVENT_DESCRIPTOR v9; // [rsp+58h] [rbp+10h] BYREF
 
   v2 = a1 + 2;
   v4 = 2 * a2;

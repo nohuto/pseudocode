@@ -105,7 +105,7 @@ void __fastcall xxxMoveSizeSetWindowPosOld(struct MOVESIZEDATA *a1, struct tagRE
       {
         *(_QWORD *)(*(_QWORD *)(v9 + 40) + 128LL) = **((_QWORD **)a1 + 27);
         *(_DWORD *)(*(_QWORD *)(v9 + 40) + 156LL) |= 0x200u;
-        if ( (unsigned int)xxxEndDeferWindowPosEx((struct tagSMWP *)v9) )
+        if ( (unsigned int)xxxEndDeferWindowPosEx((struct tagSMWP *)v9, 0) )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 1) == 0

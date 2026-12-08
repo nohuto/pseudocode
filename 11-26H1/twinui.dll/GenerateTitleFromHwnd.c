@@ -11,7 +11,7 @@
 
 __int64 __fastcall GenerateTitleFromHwnd(HWND a1, unsigned __int16 **a2, __int64 a3)
 {
-  unsigned __int64 v4; // r8
+  __int64 v4; // r8
   WCHAR *v5; // rdx
   int v6; // ebx
   unsigned __int16 v8; // [rsp+30h] [rbp-D0h] BYREF
@@ -34,7 +34,12 @@ __int64 __fastcall GenerateTitleFromHwnd(HWND a1, unsigned __int16 **a2, __int64
     v12 = 0LL;
     v8 = 0;
     v6 = -2147467259;
-    if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0xAC4u, a3, (const unsigned __int16 **)&v12, &v8) )
+    if ( !Windows::Internal::ResourceString::FindAndSize(
+            (HINSTANCE)&_ImageBase,
+            0xAC4u,
+            a3,
+            (const unsigned __int16 **)&v12,
+            &v8) )
     {
       goto LABEL_7;
     }
@@ -44,7 +49,7 @@ __int64 __fastcall GenerateTitleFromHwnd(HWND a1, unsigned __int16 **a2, __int64
   v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (LPVOID *)&v9,
          (__int64)v5,
-         v4);
+         (IRawElementProviderSimple *)v4);
 LABEL_7:
   if ( v6 >= 0 )
   {

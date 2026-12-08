@@ -11,12 +11,12 @@ TranslateResetEvent *__fastcall TranslateResetEvent::TranslateResetEvent(
         TranslateResetEvent *this,
         const struct TranslateResetEvent *a2)
 {
-  __int64 *v3; // rcx
+  struct IShellItem *v3; // rcx
 
   *(_DWORD *)this = *(_DWORD *)a2;
   *((_DWORD *)this + 1) = *((_DWORD *)a2 + 1);
-  v3 = (__int64 *)((char *)this + 8);
-  *v3 = *((_QWORD *)a2 + 1);
+  v3 = (struct IShellItem *)((char *)this + 8);
+  v3->lpVtbl = *(struct IShellItemVtbl **)((char *)a2 + 8);
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v3);
   return this;
 }

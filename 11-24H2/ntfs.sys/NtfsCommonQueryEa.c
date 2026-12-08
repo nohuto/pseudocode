@@ -21,21 +21,21 @@
  *     NtfsTelemetryEA
  */
 
-__int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
+__int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, PIRP a2)
 {
   int v4; // ebx
-  __int64 v5; // r15
-  __int64 v6; // rax
-  __int64 v7; // rdi
-  __int64 v8; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
+  PFILE_OBJECT FileObject; // rax
+  __int64 FsContext; // rdi
+  _BYTE *FsContext2; // rcx
   __int64 v9; // r13
   int v10; // eax
   int v11; // eax
   __int64 v12; // rax
   signed int v13; // r12d
-  size_t v14; // r12
-  unsigned int *v15; // rax
-  char v16; // cl
+  size_t Length; // r12
+  unsigned int *p_Length; // rax
+  UCHAR Flags; // cl
   char v17; // dl
   char v18; // cl
   PVOID v19; // rax
@@ -44,7 +44,7 @@ __int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
   __int64 *v22; // rcx
   __int64 v23; // rdx
   _OWORD *EaUserEaList; // rax
-  int *v25; // rcx
+  IO_STATUS_BLOCK *p_IoStatus; // rcx
   int v26; // edi
   int IsEnabledDeviceUsageNoInline; // eax
   unsigned int v28; // r9d
@@ -56,7 +56,7 @@ __int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
   unsigned int v34; // r8d
   int v35; // r8d
   unsigned int *v36; // rax
-  int v37; // eax
+  NTSTATUS Status; // eax
   int v38; // r8d
   unsigned int v39; // eax
   _OWORD *v40; // rax
@@ -71,7 +71,7 @@ __int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
   __int64 *v50; // [rsp+60h] [rbp-138h]
   unsigned int v51; // [rsp+68h] [rbp-130h]
   unsigned int v52; // [rsp+68h] [rbp-130h]
-  unsigned int v53; // [rsp+6Ch] [rbp-12Ch]
+  unsigned int EaLength; // [rsp+6Ch] [rbp-12Ch]
   int v54; // [rsp+6Ch] [rbp-12Ch]
   __int64 v55; // [rsp+70h] [rbp-128h] BYREF
   int v56; // [rsp+78h] [rbp-120h]
@@ -89,13 +89,13 @@ __int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
   void *v68; // [rsp+E0h] [rbp-B8h]
   unsigned __int64 HighLimit; // [rsp+E8h] [rbp-B0h] BYREF
   __int64 v70; // [rsp+F0h] [rbp-A8h]
-  unsigned __int64 v71; // [rsp+F8h] [rbp-A0h]
+  PIRP v71; // [rsp+F8h] [rbp-A0h]
   _QWORD v72[19]; // [rsp+100h] [rbp-98h] BYREF
   unsigned __int64 LowLimit; // [rsp+1A8h] [rbp+10h] BYREF
   unsigned int v74; // [rsp+1B0h] [rbp+18h]
   __int64 v75; // [rsp+1B8h] [rbp+20h]
 
-  LowLimit = a2;
+  LowLimit = (unsigned __int64)a2;
   v71 = a2;
   v4 = 0;
   P = 0LL;
@@ -108,24 +108,24 @@ __int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
   v50 = 0LL;
   v63 = 0LL;
   v62 = 0LL;
-  v5 = *(_QWORD *)(a2 + 184);
-  v6 = *(_QWORD *)(v5 + 48);
-  v7 = *(_QWORD *)(v6 + 24);
-  if ( v7 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  if ( FsContext )
   {
-    v8 = *(_QWORD *)(v6 + 32);
-    v55 = v8;
-    v70 = *(_QWORD *)(v7 + 192);
-    v9 = *(_QWORD *)(v7 + 184);
+    FsContext2 = FileObject->FsContext2;
+    v55 = (__int64)FsContext2;
+    v70 = *(_QWORD *)(FsContext + 192);
+    v9 = *(_QWORD *)(FsContext + 184);
     v66 = v9;
     v10 = *(_DWORD *)(v70 + 4);
-    if ( (v10 & 1) == 0 && (!v8 || *(_BYTE *)(v8 + 88) != 4 || (v10 & 2) == 0) )
+    if ( (v10 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v10 & 2) == 0) )
     {
       NtfsRaiseStatusInternal((__int64)a1, 0xC000026E, 0LL, 0LL, 0LL);
     }
-    if ( v8 )
+    if ( FsContext2 )
     {
-      v11 = *(unsigned __int8 *)(v8 + 88);
+      v11 = (unsigned __int8)FsContext2[88];
     }
     else
     {
@@ -135,15 +135,15 @@ __int64 __fastcall NtfsCommonQueryEa(_LIST_ENTRY *a1, unsigned __int64 a2)
   else
   {
     v70 = 0LL;
-    v8 = 0LL;
+    FsContext2 = 0LL;
     v55 = 0LL;
     v9 = 0LL;
     v66 = 0LL;
     v11 = 1;
   }
-  if ( (unsigned int)(v11 - 2) <= 1 && (*(_DWORD *)(v8 + 4) & 2) != 0 )
+  if ( (unsigned int)(v11 - 2) <= 1 && (*((_DWORD *)FsContext2 + 1) & 2) != 0 )
   {
-    v12 = *(_QWORD *)(v8 + 80);
+    v12 = *((_QWORD *)FsContext2 + 10);
     if ( !v12 || !*(_QWORD *)(v12 + 56) )
     {
       v13 = 0;
@@ -172,8 +172,8 @@ LABEL_122:
 LABEL_9:
   if ( v13 >= 0 )
   {
-    NtfsAcquireSharedFcb((__int64)a1, v9, v7, 0);
-    if ( (*(_DWORD *)(v7 + 512) & 0x10000) != 0 )
+    NtfsAcquireSharedFcb((__int64)a1, v9, FsContext, 0);
+    if ( (*(_DWORD *)(FsContext + 512) & 0x10000) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -191,35 +191,35 @@ LABEL_9:
     }
     else
     {
-      v14 = *(unsigned int *)(v5 + 8);
-      v56 = v14;
-      v15 = *(unsigned int **)(v5 + 16);
-      v58 = v15;
-      v53 = *(_DWORD *)(v5 + 32);
-      v16 = *(_BYTE *)(v5 + 2);
-      v17 = v16 & 1;
-      v46 = v16 & 1;
-      v49 = v16 & 2;
-      LOBYTE(v75) = (v16 & 2) != 0;
-      v18 = v16 & 4;
+      Length = CurrentStackLocation->Parameters.Read.Length;
+      v56 = Length;
+      p_Length = (unsigned int *)&CurrentStackLocation->Parameters.QueryDirectory.FileName->Length;
+      v58 = p_Length;
+      EaLength = CurrentStackLocation->Parameters.Create.EaLength;
+      Flags = CurrentStackLocation->Flags;
+      v17 = Flags & 1;
+      v46 = Flags & 1;
+      v49 = Flags & 2;
+      LOBYTE(v75) = (Flags & 2) != 0;
+      v18 = Flags & 4;
       LOBYTE(v74) = v18;
-      if ( (_DWORD)v14 )
+      if ( (_DWORD)Length )
       {
         v19 = NtfsMapUserBuffer(a2, 16);
         P = v19;
-        if ( *(_BYTE *)(a2 + 64) )
+        if ( a2->RequestorMode )
         {
           v68 = v19;
-          P = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned int)v14, 'EFtN');
+          P = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned int)Length, 'EFtN');
           v45 = 1;
         }
-        memset(P, 0, v14);
-        v15 = v58;
+        memset(P, 0, Length);
+        p_Length = v58;
         v18 = v74;
         v17 = v46;
       }
       v20 = v55;
-      if ( v15
+      if ( p_Length
         || !*(_DWORD *)(v55 + 36)
         || v18
         || v17
@@ -268,15 +268,15 @@ LABEL_9:
         }
         if ( v58 )
         {
-          EaUserEaList = (_OWORD *)NtfsQueryEaUserEaList((__int64)&v61, v23, (__int64)v22, (__int64)P, v14, v58, v75);
-          v25 = (int *)(a2 + 48);
-          *(_OWORD *)(a2 + 48) = *EaUserEaList;
+          EaUserEaList = (_OWORD *)NtfsQueryEaUserEaList((__int64)&v61, v23, (__int64)v22, (__int64)P, Length, v58, v75);
+          p_IoStatus = &a2->IoStatus;
+          *(_OWORD *)&a2->IoStatus.Status = *EaUserEaList;
         }
         else if ( (_BYTE)v74 )
         {
-          v40 = NtfsQueryEaIndexSpecified(&v61, v20, v23, (__int64)v22, (__int64)P, v14, v53, v75);
-          v25 = (int *)(a2 + 48);
-          *(_OWORD *)(a2 + 48) = *v40;
+          v40 = NtfsQueryEaIndexSpecified(&v61, v20, v23, (__int64)v22, (__int64)P, Length, EaLength, v75);
+          p_IoStatus = &a2->IoStatus;
+          *(_OWORD *)&a2->IoStatus.Status = *v40;
         }
         else
         {
@@ -290,7 +290,7 @@ LABEL_9:
           }
           v74 = v28;
           v59 = v28;
-          LODWORD(v55) = v14;
+          LODWORD(v55) = Length;
           v61 = 0LL;
           v29 = 0;
           v58 = 0LL;
@@ -385,7 +385,7 @@ LABEL_53:
             if ( v29 )
             {
               LODWORD(v61) = -2147483643;
-              LODWORD(v14) = v56;
+              LODWORD(Length) = v56;
             }
             else
             {
@@ -405,7 +405,7 @@ LABEL_53:
                   NtfsStatusTraceAndDebugInternal(0LL, 0x80000012, 0xE09C5u);
                 }
                 LODWORD(v61) = -2147483630;
-                LODWORD(v14) = v56;
+                LODWORD(Length) = v56;
               }
               else
               {
@@ -414,7 +414,7 @@ LABEL_53:
                   NtfsStatusTraceAndDebugInternal(0LL, 0xC0000023, 0xE09C9u);
                 }
                 LODWORD(v61) = -1073741789;
-                LODWORD(v14) = v56;
+                LODWORD(Length) = v56;
               }
             }
             else
@@ -424,22 +424,22 @@ LABEL_53:
                 NtfsStatusTraceAndDebugInternal(0LL, 0xC0000052, 0xE09C1u);
               }
               LODWORD(v61) = -1073741742;
-              LODWORD(v14) = v56;
+              LODWORD(Length) = v56;
             }
           }
-          v25 = (int *)(a2 + 48);
-          *(_OWORD *)(a2 + 48) = v61;
-          v37 = *(_DWORD *)(a2 + 48);
-          if ( !v37 || v37 == -2147483643 )
+          p_IoStatus = &a2->IoStatus;
+          *(_OWORD *)&a2->IoStatus.Status = v61;
+          Status = a2->IoStatus.Status;
+          if ( !Status || Status == STATUS_BUFFER_OVERFLOW )
           {
             *(_WORD *)(v20 + 34) = *(_WORD *)(v9 + 34);
           }
         }
-        v26 = *v25;
-        v48 = *v25;
-        if ( (_DWORD)v14 && v68 )
+        v26 = p_IoStatus->Status;
+        v48 = p_IoStatus->Status;
+        if ( (_DWORD)Length && v68 )
         {
-          memmove(v68, P, (unsigned int)v14);
+          memmove(v68, P, (unsigned int)Length);
         }
         if ( v26 >= 0 )
         {
@@ -522,13 +522,13 @@ LABEL_53:
     v41 = v48 < 0;
 LABEL_108:
     LOBYTE(v4) = !v41;
-    NtfsExtendedCompleteRequestInternal((__int64)a1, (_IRP *)a2, v48, v71 != 0, v4);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v48, v71 != 0LL, v4);
     return (unsigned int)v48;
   }
   if ( NtfsStatusDebugFlags )
   {
     NtfsStatusTraceAndDebugInternal(a1, v47, 0xE0117u);
   }
-  NtfsExtendedCompleteRequestInternal((__int64)a1, (_IRP *)a2, v47, a2 != 0, (v47 & 0x80000000) == 0);
+  NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v47, a2 != 0LL, (v47 & 0x80000000) == 0);
   return v47;
 }

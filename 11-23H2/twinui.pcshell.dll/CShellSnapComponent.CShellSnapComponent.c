@@ -19,8 +19,9 @@
 // Hidden C++ exception states: #wind=44
 CShellSnapComponent *__fastcall CShellSnapComponent::CShellSnapComponent(CShellSnapComponent *this)
 {
+  __int64 v2; // rcx
   __int64 size_of; // rax
-  _QWORD *v3; // rax
+  _QWORD *v4; // rax
 
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,CImmersiveShellComponentWithGITSite,ISnapComponent,Windows::Internal::Shell::WindowSnapping::ISnapComponent2,IPriviledgedPositioner,IWindowManagementArrangementEvents,IImmersiveWindowMessageNotification,IImmersiveSettingsCacheNotification,IImmersiveShellHookNotification,IWindowManagementShowMoveSizeEvents,IImmersiveRawInputKeyboardNotification,IImmersiveMonitorNotification>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,CImmersiveShellComponentWithGITSite,ISnapComponent,Windows::Internal::Shell::WindowSnapping::ISnapComponent2,IPriviledgedPositioner,IWindowManagementArrangementEvents,IImmersiveWindowMessageNotification,IImmersiveSettingsCacheNotification,IImmersiveShellHookNotification,IWindowManagementShowMoveSizeEvents,IImmersiveRawInputKeyboardNotification,IImmersiveMonitorNotification>((__int64)this);
   *(_QWORD *)this = &CShellSnapComponent::`vftable';
@@ -51,7 +52,7 @@ CShellSnapComponent *__fastcall CShellSnapComponent::CShellSnapComponent(CShellS
   *((_QWORD *)this + 37) = 0LL;
   *((_QWORD *)this + 38) = 0LL;
   CGITRegistrationList::CGITRegistrationList((CShellSnapComponent *)((char *)this + 312));
-  *((_DWORD *)this + 90) = SHTaskPoolGetUniqueContext();
+  *((_DWORD *)this + 90) = SHTaskPoolGetUniqueContext(v2);
   *((_OWORD *)this + 23) = 0LL;
   *((_QWORD *)this + 48) = 0LL;
   *((_QWORD *)this + 49) = 0LL;
@@ -115,10 +116,10 @@ CShellSnapComponent *__fastcall CShellSnapComponent::CShellSnapComponent(CShellS
   *((_QWORD *)this + 193) = 0LL;
   *((_QWORD *)this + 194) = 0LL;
   size_of = std::_Get_size_of_n<40>(1uLL);
-  v3 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  *v3 = v3;
-  v3[1] = v3;
-  *((_QWORD *)this + 193) = v3;
+  v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+  *v4 = v4;
+  v4[1] = v4;
+  *((_QWORD *)this + 193) = v4;
   *((_QWORD *)this + 195) = 0LL;
   *((_QWORD *)this + 196) = 0LL;
   *((_QWORD *)this + 197) = 0LL;

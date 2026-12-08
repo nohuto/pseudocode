@@ -13,11 +13,11 @@
  *     PortSrbGetLbaFromCdb
  */
 
-char __fastcall IsZonedWriteRequest(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4)
+char __fastcall IsZonedWriteRequest(__int64 a1, PIRP a2, __int64 a3, _DWORD *a4)
 {
-  unsigned __int8 *v8; // rax
-  ULONG_PTR v9; // r8
-  __int64 v10; // rdx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  ULONG_PTR MajorFunction; // r8
+  _IO_SECURITY_CONTEXT *SecurityContext; // rdx
   __int64 v11; // rcx
   const wchar_t *v12; // r14
   __int64 v13; // r10
@@ -25,13 +25,13 @@ char __fastcall IsZonedWriteRequest(__int64 a1, __int64 a2, __int64 a3, _DWORD *
   unsigned int v15; // ecx
   const wchar_t *v16; // rdx
   char v17; // r14
-  int v18; // eax
+  unsigned int FullCreateOptions; // eax
   unsigned int v19; // r10d
   unsigned __int8 *v20; // r8
-  unsigned int v21; // ebp
+  unsigned int AccessState; // ebp
   unsigned int v22; // r9d
   __int64 v23; // rcx
-  unsigned __int64 v24; // r11
+  unsigned __int64 DesiredAccess; // r11
   __int64 v25; // rsi
   int v26; // ecx
   int v27; // ecx
@@ -48,7 +48,7 @@ char __fastcall IsZonedWriteRequest(__int64 a1, __int64 a2, __int64 a3, _DWORD *
 
   if ( a3 )
   {
-    a2 = *(_QWORD *)(a3 + 160);
+    a2 = *(PIRP *)(a3 + 160);
   }
   if ( !a2 )
   {
@@ -62,14 +62,14 @@ char __fastcall IsZonedWriteRequest(__int64 a1, __int64 a2, __int64 a3, _DWORD *
   {
     return 0;
   }
-  v8 = *(unsigned __int8 **)(a2 + 184);
-  v9 = *v8;
-  if ( (_BYTE)v9 != 15 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MajorFunction = CurrentStackLocation->MajorFunction;
+  if ( (_BYTE)MajorFunction != 15 )
   {
     return 0;
   }
-  v10 = *((_QWORD *)v8 + 1);
-  if ( !v10 )
+  SecurityContext = CurrentStackLocation->Parameters.Create.SecurityContext;
+  if ( !SecurityContext )
   {
     v11 = *(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL);
     v12 = *(const wchar_t **)(v11 + 48);
@@ -114,58 +114,58 @@ char __fastcall IsZonedWriteRequest(__int64 a1, __int64 a2, __int64 a3, _DWORD *
     }
     else if ( MiniportBugActionPolicy == 2 )
     {
-      KeBugCheckEx(0xF0u, 7uLL, (ULONG_PTR)v12, v9, *(_QWORD *)(a3 + 168));
+      KeBugCheckEx(0xF0u, 7uLL, (ULONG_PTR)v12, MajorFunction, *(_QWORD *)(a3 + 168));
     }
     ++*(_DWORD *)(a1 + 3484);
     return 0;
   }
-  v17 = *(_BYTE *)(v10 + 2);
+  v17 = BYTE2(SecurityContext->SecurityQos);
   if ( v17 == 40 )
   {
-    v18 = *(_DWORD *)(v10 + 20);
+    FullCreateOptions = SecurityContext->FullCreateOptions;
   }
   else
   {
-    v18 = *(unsigned __int8 *)(v10 + 2);
+    FullCreateOptions = BYTE2(SecurityContext->SecurityQos);
   }
-  if ( v18 )
+  if ( FullCreateOptions )
   {
     return 0;
   }
   if ( v17 != 40 )
   {
-    v28 = *(_BYTE *)(v10 + 10);
-    v20 = (unsigned __int8 *)(v10 + 72);
+    v28 = BYTE2(SecurityContext->AccessState);
+    v20 = (unsigned __int8 *)&SecurityContext[3];
     goto LABEL_61;
   }
   v19 = 0;
   v20 = 0LL;
-  if ( !*(_DWORD *)(v10 + 20) )
+  if ( !SecurityContext->FullCreateOptions )
   {
-    v21 = *(_DWORD *)(v10 + 56);
+    AccessState = (unsigned int)SecurityContext[2].AccessState;
     v22 = 0;
-    if ( v21 )
+    if ( AccessState )
     {
       do
       {
-        v23 = *(unsigned int *)(v10 + 4LL * v22 + 120);
+        v23 = *((unsigned int *)&SecurityContext[5].SecurityQos + v22);
         if ( (unsigned int)v23 >= 0x80 )
         {
-          v24 = *(unsigned int *)(v10 + 16);
-          if ( (unsigned int)v23 < (unsigned int)v24 )
+          DesiredAccess = SecurityContext->DesiredAccess;
+          if ( (unsigned int)v23 < (unsigned int)DesiredAccess )
           {
             v25 = (unsigned int)v23;
-            v26 = *(_DWORD *)(v23 + v10);
+            v26 = *(_DWORD *)((char *)&SecurityContext->SecurityQos + v23);
             if ( v26 == 64 )
             {
-              if ( v25 + 40 <= v24 )
+              if ( v25 + 40 <= DesiredAccess )
               {
-                if ( !*(_BYTE *)(v25 + v10 + 10) )
+                if ( !*((_BYTE *)&SecurityContext->AccessState + v25 + 2) )
                 {
                   break;
                 }
 LABEL_40:
-                v20 = (unsigned __int8 *)(v25 + v10 + 24);
+                v20 = (unsigned __int8 *)&SecurityContext[1] + v25;
                 break;
               }
             }
@@ -174,19 +174,19 @@ LABEL_40:
               v27 = v26 - 65;
               if ( v27 )
               {
-                if ( v27 == 1 && v25 + 40 <= v24 )
+                if ( v27 == 1 && v25 + 40 <= DesiredAccess )
                 {
-                  v20 = (unsigned __int8 *)(v25 + v10 + 32);
-                  if ( !*(_DWORD *)(v25 + v10 + 12) )
+                  v20 = (unsigned __int8 *)&SecurityContext[1].AccessState + v25;
+                  if ( !*(_DWORD *)((char *)&SecurityContext->AccessState + v25 + 4) )
                   {
                     v20 = 0LL;
                   }
                   break;
                 }
               }
-              else if ( v25 + 56 <= v24 )
+              else if ( v25 + 56 <= DesiredAccess )
               {
-                if ( !*(_BYTE *)(v25 + v10 + 10) )
+                if ( !*((_BYTE *)&SecurityContext->AccessState + v25 + 2) )
                 {
                   break;
                 }
@@ -196,31 +196,31 @@ LABEL_40:
           }
         }
       }
-      while ( ++v22 < v21 );
+      while ( ++v22 < AccessState );
     }
   }
   v28 = 0;
-  if ( !*(_DWORD *)(v10 + 20) )
+  if ( !SecurityContext->FullCreateOptions )
   {
-    v29 = *(_DWORD *)(v10 + 56);
+    v29 = (unsigned int)SecurityContext[2].AccessState;
     if ( v29 )
     {
       do
       {
-        v30 = *(unsigned int *)(v10 + 4LL * v19 + 120);
+        v30 = *((unsigned int *)&SecurityContext[5].SecurityQos + v19);
         if ( (unsigned int)v30 >= 0x80 )
         {
-          v31 = *(unsigned int *)(v10 + 16);
+          v31 = SecurityContext->DesiredAccess;
           if ( (unsigned int)v30 < (unsigned int)v31 )
           {
             v32 = (unsigned int)v30;
-            v33 = *(_DWORD *)(v30 + v10);
+            v33 = *(_DWORD *)((char *)&SecurityContext->SecurityQos + v30);
             if ( v33 == 64 )
             {
               if ( v32 + 40 <= v31 )
               {
 LABEL_56:
-                v28 = *(_BYTE *)(v32 + v10 + 10);
+                v28 = *((_BYTE *)&SecurityContext->AccessState + v32 + 2);
                 break;
               }
             }
@@ -264,7 +264,7 @@ LABEL_61:
   {
     v36 = 12LL;
   }
-  if ( (*(_DWORD *)(v36 + v10) & 0x1000) == 0 || !*(_QWORD *)(a1 + 3440) )
+  if ( (*(_DWORD *)((_BYTE *)&SecurityContext->SecurityQos + v36) & 0x1000) == 0 || !*(_QWORD *)(a1 + 3440) )
   {
     return 0;
   }

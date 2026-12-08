@@ -67,11 +67,11 @@ __int64 __fastcall IopCreateFile(
   _GENERAL_LOOKASIDE *v39; // rcx
   unsigned __int64 v40; // rax
   PVOID v41; // rax
-  int v42; // eax
+  NTSTATUS v42; // eax
   int v43; // ecx
   _KPROCESS *Process; // rcx
   __int16 v45; // dx
-  __int64 v46; // rsi
+  unsigned __int64 v46; // rsi
   ULONG v47; // edi
   PVOID Pool2; // rax
   struct _KPRCB *v49; // rdx
@@ -356,7 +356,7 @@ LABEL_131:
       __incgsdword(0x2EE4u);
       v58 = ObOpenObjectByNameEx(
               a3,
-              (__int64)IoFileObjectType,
+              (POBJECT_TYPE)IoFileObjectType,
               v78,
               0LL,
               a2,

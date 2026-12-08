@@ -26,7 +26,7 @@ __int64 __fastcall EtwpCoverageSamplerStart(_DWORD *SiloContext)
   int v2; // r14d
   _QWORD *Table; // rax
   int ImageNotifyRoutine; // edi
-  PVOID *v5; // rdx
+  _DWORD **v5; // rdx
   unsigned int v6; // ecx
   unsigned int v7; // edi
   int v8; // eax
@@ -46,7 +46,7 @@ __int64 __fastcall EtwpCoverageSamplerStart(_DWORD *SiloContext)
     goto LABEL_31;
   }
   ++SiloContext[424];
-  v5 = (PVOID *)*((_QWORD *)SiloContext + 211);
+  v5 = (_DWORD **)*((_QWORD *)SiloContext + 211);
   if ( *v5 != SiloContext + 420 )
   {
     __fastfail(3u);

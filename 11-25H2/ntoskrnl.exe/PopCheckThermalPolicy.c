@@ -30,7 +30,7 @@ char __fastcall PopCheckThermalPolicy(__int64 a1, __int64 a2, char *a3, int *a4)
   int v25; // eax
   int v26; // edx
   int v27; // ecx
-  int v28; // ecx
+  unsigned int v28; // edx
   bool v29; // cf
   char result; // al
   __int64 v31; // rcx
@@ -151,9 +151,9 @@ char __fastcall PopCheckThermalPolicy(__int64 a1, __int64 a2, char *a3, int *a4)
     v27 = v26;
   }
   *(_DWORD *)(a1 + 76) = v27;
-  v28 = v27 + 5;
-  v29 = (unsigned int)(v28 / 10) < *(_DWORD *)(a1 + 196);
-  *(_DWORD *)(a1 + 216) = v28 / 10;
+  v28 = (v27 + 5) / 10;
+  v29 = v28 < *(_DWORD *)(a1 + 196);
+  *(_DWORD *)(a1 + 216) = v28;
   *(_BYTE *)(a1 + 224) = v29;
   result = 1;
   *(_DWORD *)(a1 + 108) = v19;

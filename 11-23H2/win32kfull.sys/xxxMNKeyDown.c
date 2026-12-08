@@ -42,22 +42,22 @@ _QWORD *__fastcall xxxMNKeyDown(__int64 **a1, __int64 a2, unsigned int a3)
   int v11; // r8d
   int ValidItem; // r8d
   int v13; // esi
-  int v14; // r12d
+  unsigned int v14; // r12d
   __int64 v15; // rcx
-  int v16; // eax
+  unsigned int v16; // eax
   int v17; // r9d
   int v18; // r8d
   int v19; // r15d
   __int64 v20; // rcx
   __int64 v21; // r8
-  __int64 v22; // rdx
+  unsigned int v22; // edx
   __int64 *v23; // rax
   __int64 v24; // rcx
   _QWORD *v25; // rax
   __int64 v26; // rdx
   __int64 v27; // rcx
   __int64 v28; // r8
-  _QWORD *v29; // r15
+  __int64 *v29; // r15
   __int64 v30; // rax
   __int64 v31; // r13
   int v32; // r14d
@@ -76,12 +76,12 @@ _QWORD *__fastcall xxxMNKeyDown(__int64 **a1, __int64 a2, unsigned int a3)
   __int64 v45; // r8
   _QWORD *v46; // r8
   int v47; // ecx
-  __int64 v49[2]; // [rsp+30h] [rbp-A9h] BYREF
+  __int64 *v49[2]; // [rsp+30h] [rbp-A9h] BYREF
   int v50; // [rsp+40h] [rbp-99h]
   __int64 v51[2]; // [rsp+48h] [rbp-91h] BYREF
   __int64 v52; // [rsp+58h] [rbp-81h]
   __int64 v53[2]; // [rsp+60h] [rbp-79h] BYREF
-  __int64 v54; // [rsp+70h] [rbp-69h]
+  __int64 v54; // [rsp+70h] [rbp-69h] BYREF
   __int128 v55; // [rsp+78h] [rbp-61h]
   __int128 v56; // [rsp+88h] [rbp-51h] BYREF
   __int64 v57; // [rsp+98h] [rbp-41h]
@@ -159,14 +159,14 @@ LABEL_15:
           }
           else
           {
-            xxxMNCloseHierarchy(*(_QWORD *)v49[0], a2);
+            xxxMNCloseHierarchy(*v49[0], a2);
           }
 LABEL_53:
-          SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v49);
+          SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)v49);
           return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v53);
         }
         ThreadLock(*(_QWORD *)(**a1 + 32), (__int64)&v56);
-        v22 = 484LL;
+        v22 = 484;
         v21 = 0LL;
         goto LABEL_60;
       }
@@ -292,9 +292,9 @@ LABEL_56:
           v25 = (*(_DWORD *)*v23 & 4) != 0 ? (_QWORD *)GetSubMenu(*(_QWORD *)(v24 + 40)) : *(_QWORD **)(v24 + 40);
           v54 = v25 ? *v25 : 0LL;
           ThreadLock(*(_QWORD *)(**a1 + 8), (__int64)&v56);
-          xxxSendMessage(*(_QWORD *)(**a1 + 8), 531LL, v64);
+          xxxSendMessage(*(unsigned __int64 **)(**a1 + 8), 0x213u, v64, (__int128 *)&v54);
           ThreadUnlock1(v27, v26, v28);
-          v29 = (_QWORD *)HMValidateHandleNoSecure(SDWORD2(v55), 1);
+          v29 = (__int64 *)HMValidateHandleNoSecure(SDWORD2(v55), 1);
           if ( v29 )
           {
             if ( v29[2] == gptiCurrent )
@@ -306,7 +306,7 @@ LABEL_56:
                 ThreadLock(v30, (__int64)&v60);
                 ThreadLock((__int64)v29, (__int64)&v62);
                 v32 = v65;
-                if ( (*(_BYTE *)(v29[5] + 31LL) & 0x20) != 0 )
+                if ( (*(_BYTE *)(v29[5] + 31) & 0x20) != 0 )
                 {
                   v32 = 1;
                 }
@@ -321,8 +321,8 @@ LABEL_56:
                 }
                 UnlockPopupMenu((__int64)a1, (__int64 *)(**a1 + 40));
                 v34 = *a1;
-                v49[1] = (__int64)v29;
-                v49[0] = *v34 + 8;
+                v49[1] = v29;
+                v49[0] = (__int64 *)(*v34 + 8);
                 HMAssignmentLock((__int64)v49, 0LL);
                 v35 = *a1;
                 v58[1] = v29;
@@ -338,7 +338,7 @@ LABEL_56:
                   *(_DWORD *)(*(_QWORD *)(gptiCurrent + 440LL) + 396LL) &= ~0x100000u;
                   xxxMNSetCapture((__int64)a1, a2);
                 }
-                if ( (*(_BYTE *)(v29[5] + 31LL) & 0x40) == 0 )
+                if ( (*(_BYTE *)(v29[5] + 31) & 0x40) == 0 )
                 {
                   v38 = **a1;
                   if ( *(_QWORD *)(v38 + 40) )
@@ -424,9 +424,9 @@ LABEL_92:
     }
     ThreadLock(*(_QWORD *)(v20 + 32), (__int64)&v56);
     v21 = v64;
-    v22 = 256LL;
+    v22 = 256;
 LABEL_60:
-    xxxSendMessage(*(_QWORD *)(**a1 + 32), v22, v21);
+    xxxSendMessage(*(unsigned __int64 **)(**a1 + 32), v22, v21, 0LL);
     goto LABEL_61;
   }
   return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v53);

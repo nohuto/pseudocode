@@ -233,7 +233,7 @@ LABEL_33:
               {
                 KeWaitForSingleObject(&v1->Event, Executive, 0, 0, 0LL);
               }
-              Status = PopSanityCheckHiberFile(FileHandle, (__int64)v1, &v14, &P, &NumberOfBytes);
+              Status = PopSanityCheckHiberFile(FileHandle, v1, &v14, &P, &NumberOfBytes);
               if ( Status >= 0 )
               {
                 Status = PopSetHiberFileMcb(P, (unsigned int)NumberOfBytes);

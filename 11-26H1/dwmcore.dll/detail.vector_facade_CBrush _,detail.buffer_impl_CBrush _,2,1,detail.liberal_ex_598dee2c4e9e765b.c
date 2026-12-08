@@ -24,7 +24,7 @@ __int64 __fastcall detail::vector_facade<CBrush *,detail::buffer_impl<CBrush *,2
   _QWORD *v9; // r15
   __int64 v10; // r8
   __int64 v11; // r14
-  __int64 v12; // r13
+  unsigned __int64 v12; // r13
   __int64 v13; // rax
   __int128 v15; // [rsp+20h] [rbp-40h] BYREF
   __int64 v16; // [rsp+30h] [rbp-30h]

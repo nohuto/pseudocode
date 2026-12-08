@@ -37,7 +37,7 @@ __int64 __fastcall BLTQUEUE::ProcessBltQueue(__int64 a1, int a2, __int64 a3)
   int v18; // eax
   __int64 v19; // rax
   char v20; // cl
-  char v21; // al
+  int v21; // eax
   __int64 v22; // rbx
   __int64 v23; // rax
   __int64 v24; // rbx
@@ -126,7 +126,7 @@ LABEL_20:
     }
     if ( (*(_DWORD *)a3 & 3) != 0 )
     {
-      BLTQUEUE::InsertQueueHead(a1, (__int64 *)(a1 + 216), v15, 2LL);
+      BLTQUEUE::InsertQueueHead(a1, (struct _LIST_ENTRY *)(a1 + 216), v15, 2LL);
       goto LABEL_64;
     }
     KeWaitForSingleObject(v9, Executive, 0, 0, 0LL);
@@ -137,7 +137,7 @@ LABEL_20:
     }
     if ( (*(_DWORD *)a3 & 2) != 0 )
     {
-      BLTQUEUE::InsertQueueHead(a1, (__int64 *)(a1 + 216), v15, 2LL);
+      BLTQUEUE::InsertQueueHead(a1, (struct _LIST_ENTRY *)(a1 + 216), v15, 2LL);
       KeReleaseMutex(v9, 0);
       return (unsigned int)v7;
     }
@@ -228,10 +228,10 @@ LABEL_63:
     goto LABEL_64;
   }
   v20 = *(_BYTE *)(a1 + 660);
-  v21 = *(_BYTE *)(a1 + 661);
+  v21 = *(unsigned __int8 *)(a1 + 661);
   if ( v20 )
   {
-    if ( !v21 )
+    if ( !(_BYTE)v21 )
     {
       goto LABEL_52;
     }
@@ -246,7 +246,7 @@ LABEL_53:
     *(_WORD *)(a1 + 660) = 0;
     goto LABEL_63;
   }
-  if ( v21 )
+  if ( (_BYTE)v21 )
   {
 LABEL_52:
     v10 = 0;

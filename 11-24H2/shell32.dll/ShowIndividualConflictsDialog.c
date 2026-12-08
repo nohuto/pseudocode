@@ -61,7 +61,7 @@ __int64 __fastcall ShowIndividualConflictsDialog(
   struct IConflictDialogDataResponse *v31; // [rsp+80h] [rbp-80h] BYREF
   volatile signed __int32 *v32; // [rsp+88h] [rbp-78h] BYREF
   __int64 v33; // [rsp+90h] [rbp-70h] BYREF
-  __int128 v34; // [rsp+98h] [rbp-68h] BYREF
+  IID v34; // [rsp+98h] [rbp-68h] BYREF
   void **v35; // [rsp+B0h] [rbp-50h] BYREF
   char v36[48]; // [rsp+B8h] [rbp-48h] BYREF
   volatile signed __int32 *v37; // [rsp+E8h] [rbp-18h]
@@ -71,9 +71,9 @@ __int64 __fastcall ShowIndividualConflictsDialog(
   v27 = a6;
   v9 = 0;
   *a7 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Du, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Du, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
   }
   v10 = 1;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_IndividualConflictsDialogTipTest>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_IndividualConflictsDialogTipTest>::GetImpl'::`2'::impl)
@@ -159,14 +159,21 @@ __int64 __fastcall ShowIndividualConflictsDialog(
           &v24,
           &v23);
       }
-      *(_QWORD *)&v34 = 0LL;
+      *(_QWORD *)&v34.Data1 = 0LL;
       v17 = (**(__int64 (__fastcall ***)(struct IConflictDialogDataResponse *, GUID *, __int128 *))v31)(
               v31,
               &GUID_106fe53d_7a09_42d0_862a_cc5b126e979a,
-              &v34);
+              (__int128 *)&v34);
       if ( v17 >= 0 )
       {
-        v19 = IndividualConflictsDialogHWNDElement::ShowDialog(a1, a2, v29, v28, (struct IUnknown *)v34, v33, v27);
+        v19 = IndividualConflictsDialogHWNDElement::ShowDialog(
+                a1,
+                a2,
+                v29,
+                v28,
+                *(struct IUnknown **)&v34.Data1,
+                v33,
+                v27);
         v20 = *(_QWORD *)v31;
         v21 = v19 == 2
             ? (*(__int64 (__fastcall **)(struct IConflictDialogDataResponse *, _QWORD *))(v20 + 32))(v31, a7)
@@ -184,13 +191,9 @@ __int64 __fastcall ShowIndividualConflictsDialog(
   if ( v17 < 0 )
   {
 LABEL_35:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Eu,
-        (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-        v17);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Eu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v17);
     }
   }
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v33);

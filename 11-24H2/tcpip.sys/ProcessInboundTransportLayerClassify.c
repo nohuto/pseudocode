@@ -35,12 +35,12 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
         int a13,
         _DWORD *a14,
         __int64 a15,
-        __int64 a16,
+        NET_BUFFER_LIST *a16,
         __int64 a17,
         int a18)
 {
   unsigned int v20; // ebx
-  __int64 v21; // rdx
+  _DWORD *v21; // rdx
   __int16 v22; // r15
   __int64 v23; // rax
   unsigned int *v24; // r12
@@ -75,11 +75,11 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
   __int64 v57[2]; // [rsp+70h] [rbp-90h] BYREF
   unsigned __int16 v58[2]; // [rsp+80h] [rbp-80h] BYREF
   int v59; // [rsp+84h] [rbp-7Ch]
-  __int64 v60; // [rsp+88h] [rbp-78h]
+  _DWORD *v60; // [rsp+88h] [rbp-78h]
   PVOID P[2]; // [rsp+90h] [rbp-70h] BYREF
   PKSPIN_LOCK SpinLock; // [rsp+A0h] [rbp-60h]
   _OWORD v63[3]; // [rsp+A8h] [rbp-58h] BYREF
-  _QWORD v64[19]; // [rsp+D8h] [rbp-28h] BYREF
+  __int64 v64[19]; // [rsp+D8h] [rbp-28h] BYREF
   __int64 v65[2]; // [rsp+170h] [rbp+70h] BYREF
   __int128 v66; // [rsp+180h] [rbp+80h]
   __int64 v67; // [rsp+190h] [rbp+90h]
@@ -93,7 +93,7 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
   v58[1] = 0;
   v58[0] = a1;
   v59 = 15;
-  v60 = (__int64)a14;
+  v60 = a14;
   v63[0] = (unsigned __int64)a2;
   *(_OWORD *)v65 = 0LL;
   v66 = 0LL;
@@ -115,33 +115,33 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
     if ( v20 == 16 )
     {
       v24 = a8;
-      *(_WORD *)(v60 + 72) = __ROR2__(a4, 8);
-      *(_WORD *)(v21 + 88) = __ROR2__(a5, 8);
-      *(_DWORD *)v21 = 1;
-      *(_BYTE *)(v21 + 8) = a3;
-      *(_DWORD *)(v21 + 64) = 2;
-      *(_DWORD *)(v21 + 80) = 2;
-      *(_BYTE *)(v21 + 40) = *(_BYTE *)(a7 + 24);
-      *(_DWORD *)(v21 + 32) = 1;
+      *((_WORD *)v60 + 36) = __ROR2__(a4, 8);
+      *((_WORD *)v21 + 44) = __ROR2__(a5, 8);
+      *v21 = 1;
+      *((_BYTE *)v21 + 8) = a3;
+      v21[16] = 2;
+      v21[20] = 2;
+      *((_BYTE *)v21 + 40) = *(_BYTE *)(a7 + 24);
+      v21[8] = 1;
       v40 = *(_QWORD *)(a7 + 8);
-      *(_DWORD *)(v21 + 96) = 4;
-      *(_QWORD *)(v21 + 104) = v40 + 16;
-      *(_DWORD *)(v21 + 120) = a10;
-      *(_DWORD *)(v21 + 136) = a11;
-      *(_DWORD *)(v21 + 184) = a12;
-      *(_DWORD *)(v21 + 200) = a13;
-      *(_DWORD *)(v21 + 216) = a9;
-      *(_DWORD *)(v21 + 112) = 3;
-      *(_DWORD *)(v21 + 128) = 3;
-      *(_DWORD *)(v21 + 176) = 3;
-      *(_DWORD *)(v21 + 192) = 3;
-      *(_DWORD *)(v21 + 208) = 3;
-      *(_DWORD *)(v21 + 144) = 1;
-      *(_BYTE *)(v21 + 152) = 0;
-      *(_DWORD *)(v21 + 24) = _byteswap_ulong(***(_DWORD ***)(a7 + 16));
-      *(_DWORD *)(v21 + 16) = 3;
-      *(_DWORD *)(v21 + 56) = _byteswap_ulong(*a8);
-      *(_DWORD *)(v21 + 48) = 3;
+      v21[24] = 4;
+      *((_QWORD *)v21 + 13) = v40 + 16;
+      v21[30] = a10;
+      v21[34] = a11;
+      v21[46] = a12;
+      v21[50] = a13;
+      v21[54] = a9;
+      v21[28] = 3;
+      v21[32] = 3;
+      v21[44] = 3;
+      v21[48] = 3;
+      v21[52] = 3;
+      v21[36] = 1;
+      *((_BYTE *)v21 + 152) = 0;
+      v21[6] = _byteswap_ulong(***(_DWORD ***)(a7 + 16));
+      v21[4] = 3;
+      v21[14] = _byteswap_ulong(*a8);
+      v21[12] = 3;
     }
     else
     {
@@ -151,117 +151,117 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
         v36 = **(unsigned int ***)(a7 + 16);
         if ( v20 == 70 )
         {
-          *(_DWORD *)(v60 + 8) = _byteswap_ulong(*v36);
-          *(_DWORD *)v21 = 3;
-          *(_DWORD *)(v21 + 24) = _byteswap_ulong(*a8);
-          *(_DWORD *)(v21 + 16) = 3;
+          v60[2] = _byteswap_ulong(*v36);
+          *v21 = 3;
+          v21[6] = _byteswap_ulong(*a8);
+          v21[4] = 3;
         }
         else
         {
-          *(_QWORD *)(v60 + 8) = v36;
-          *(_DWORD *)v21 = 11;
-          *(_DWORD *)(v21 + 16) = 11;
-          *(_QWORD *)(v21 + 24) = a8;
+          *((_QWORD *)v60 + 1) = v36;
+          *v21 = 11;
+          v21[4] = 11;
+          *((_QWORD *)v21 + 3) = a8;
         }
         v25 = a18;
-        *(_WORD *)(v21 + 40) = __ROR2__(a4, 8);
-        *(_WORD *)(v21 + 56) = __ROR2__(a5, 8);
-        *(_DWORD *)(v21 + 32) = 2;
-        *(_DWORD *)(v21 + 48) = 2;
+        *((_WORD *)v21 + 20) = __ROR2__(a4, 8);
+        *((_WORD *)v21 + 28) = __ROR2__(a5, 8);
+        v21[8] = 2;
+        v21[12] = 2;
         v37 = *(_QWORD *)(a7 + 8);
-        *(_DWORD *)(v21 + 64) = 4;
-        *(_QWORD *)(v21 + 72) = v37 + 16;
-        *(_DWORD *)(v21 + 88) = a10;
-        *(_DWORD *)(v21 + 104) = a11;
-        *(_DWORD *)(v21 + 152) = a12;
-        *(_DWORD *)(v21 + 168) = a13;
-        *(_DWORD *)(v21 + 80) = 3;
-        *(_DWORD *)(v21 + 96) = 3;
-        *(_DWORD *)(v21 + 112) = 3;
-        *(_DWORD *)(v21 + 120) = 1;
-        *(_DWORD *)(v21 + 128) = 3;
-        *(_DWORD *)(v21 + 136) = a18;
-        *(_DWORD *)(v21 + 144) = 3;
-        *(_DWORD *)(v21 + 160) = 3;
+        v21[16] = 4;
+        *((_QWORD *)v21 + 9) = v37 + 16;
+        v21[22] = a10;
+        v21[26] = a11;
+        v21[38] = a12;
+        v21[42] = a13;
+        v21[20] = 3;
+        v21[24] = 3;
+        v21[28] = 3;
+        v21[30] = 1;
+        v21[32] = 3;
+        v21[34] = a18;
+        v21[36] = 3;
+        v21[40] = 3;
         LODWORD(v37) = ***(_DWORD ***)(a7 + 8);
-        *(_DWORD *)(v21 + 176) = 3;
-        *(_DWORD *)(v21 + 184) = v37;
+        v21[44] = 3;
+        v21[46] = v37;
         goto LABEL_39;
       }
       v24 = a8;
-      *(_WORD *)(v60 + 72) = __ROR2__(a4, 8);
-      *(_WORD *)(v21 + 88) = __ROR2__(a5, 8);
-      *(_DWORD *)v21 = 1;
-      *(_BYTE *)(v21 + 8) = a3;
-      *(_DWORD *)(v21 + 64) = 2;
-      *(_DWORD *)(v21 + 80) = 2;
-      *(_BYTE *)(v21 + 40) = *(_BYTE *)(a7 + 24);
-      *(_DWORD *)(v21 + 32) = 1;
+      *((_WORD *)v60 + 36) = __ROR2__(a4, 8);
+      *((_WORD *)v21 + 44) = __ROR2__(a5, 8);
+      *v21 = 1;
+      *((_BYTE *)v21 + 8) = a3;
+      v21[16] = 2;
+      v21[20] = 2;
+      *((_BYTE *)v21 + 40) = *(_BYTE *)(a7 + 24);
+      v21[8] = 1;
       v38 = *(_QWORD *)(a7 + 8);
-      *(_DWORD *)(v21 + 96) = 4;
-      *(_QWORD *)(v21 + 104) = v38 + 16;
-      *(_DWORD *)(v21 + 120) = a10;
-      *(_DWORD *)(v21 + 136) = a11;
-      *(_DWORD *)(v21 + 184) = a12;
-      *(_DWORD *)(v21 + 200) = a13;
-      *(_DWORD *)(v21 + 216) = a9;
-      *(_DWORD *)(v21 + 112) = 3;
-      *(_DWORD *)(v21 + 128) = 3;
-      *(_DWORD *)(v21 + 176) = 3;
-      *(_DWORD *)(v21 + 192) = 3;
-      *(_DWORD *)(v21 + 208) = 3;
-      *(_DWORD *)(v21 + 144) = 1;
-      *(_BYTE *)(v21 + 152) = 0;
+      v21[24] = 4;
+      *((_QWORD *)v21 + 13) = v38 + 16;
+      v21[30] = a10;
+      v21[34] = a11;
+      v21[46] = a12;
+      v21[50] = a13;
+      v21[54] = a9;
+      v21[28] = 3;
+      v21[32] = 3;
+      v21[44] = 3;
+      v21[48] = 3;
+      v21[52] = 3;
+      v21[36] = 1;
+      *((_BYTE *)v21 + 152) = 0;
       v39 = **(_QWORD **)(a7 + 16);
-      *(_DWORD *)(v21 + 16) = 11;
-      *(_DWORD *)(v21 + 48) = 11;
-      *(_QWORD *)(v21 + 24) = v39;
-      *(_QWORD *)(v21 + 56) = a8;
+      v21[4] = 11;
+      v21[12] = 11;
+      *((_QWORD *)v21 + 3) = v39;
+      *((_QWORD *)v21 + 7) = a8;
     }
     if ( a3 == 1 || a3 == 58 )
     {
-      *(_WORD *)(v21 + 72) = *(unsigned __int8 *)(a6 + 4);
-      *(_WORD *)(v21 + 88) = *(unsigned __int8 *)(a6 + 5);
+      *((_WORD *)v21 + 36) = *(unsigned __int8 *)(a6 + 4);
+      *((_WORD *)v21 + 44) = *(unsigned __int8 *)(a6 + 5);
     }
     v25 = a18;
-    *(_QWORD *)(v21 + 232) = P;
-    *(_DWORD *)(v21 + 160) = 3;
-    *(_DWORD *)(v21 + 168) = a18;
-    *(_DWORD *)(v21 + 224) = 12;
-    *(_DWORD *)(v21 + 248) = ***(_DWORD ***)(a7 + 8);
-    *(_DWORD *)(v21 + 240) = 3;
+    *((_QWORD *)v21 + 29) = P;
+    v21[40] = 3;
+    v21[42] = a18;
+    v21[56] = 12;
+    v21[62] = ***(_DWORD ***)(a7 + 8);
+    v21[60] = 3;
   }
   else
   {
     if ( v20 == 14 )
     {
       v24 = a8;
-      *(_WORD *)(v60 + 72) = __ROR2__(a4, 8);
-      *(_WORD *)(v21 + 88) = __ROR2__(a5, 8);
-      *(_DWORD *)v21 = 1;
-      *(_BYTE *)(v21 + 8) = a3;
-      *(_DWORD *)(v21 + 64) = 2;
-      *(_DWORD *)(v21 + 80) = 2;
-      *(_BYTE *)(v21 + 56) = *(_BYTE *)(a7 + 24);
-      *(_DWORD *)(v21 + 48) = 1;
+      *((_WORD *)v60 + 36) = __ROR2__(a4, 8);
+      *((_WORD *)v21 + 44) = __ROR2__(a5, 8);
+      *v21 = 1;
+      *((_BYTE *)v21 + 8) = a3;
+      v21[16] = 2;
+      v21[20] = 2;
+      *((_BYTE *)v21 + 56) = *(_BYTE *)(a7 + 24);
+      v21[12] = 1;
       v34 = *(_QWORD *)(a7 + 8) + 16LL;
-      *(_DWORD *)(v21 + 96) = 4;
-      *(_QWORD *)(v21 + 104) = v34;
-      *(_DWORD *)(v21 + 120) = a10;
-      *(_DWORD *)(v21 + 136) = a11;
-      *(_DWORD *)(v21 + 168) = a12;
-      *(_DWORD *)(v21 + 184) = a13;
-      *(_DWORD *)(v21 + 200) = a9;
-      *(_DWORD *)(v21 + 112) = 3;
-      *(_DWORD *)(v21 + 128) = 3;
-      *(_DWORD *)(v21 + 160) = 3;
-      *(_DWORD *)(v21 + 176) = 3;
-      *(_DWORD *)(v21 + 192) = 3;
+      v21[24] = 4;
+      *((_QWORD *)v21 + 13) = v34;
+      v21[30] = a10;
+      v21[34] = a11;
+      v21[42] = a12;
+      v21[46] = a13;
+      v21[50] = a9;
+      v21[28] = 3;
+      v21[32] = 3;
+      v21[40] = 3;
+      v21[44] = 3;
+      v21[48] = 3;
       v35 = **(_QWORD **)(a7 + 16);
-      *(_DWORD *)(v21 + 16) = 11;
-      *(_DWORD *)(v21 + 32) = 11;
-      *(_QWORD *)(v21 + 24) = v35;
-      *(_QWORD *)(v21 + 40) = a8;
+      v21[4] = 11;
+      v21[8] = 11;
+      *((_QWORD *)v21 + 3) = v35;
+      *((_QWORD *)v21 + 5) = a8;
       if ( a3 != 1 && a3 != 58 )
       {
         goto LABEL_18;
@@ -275,96 +275,96 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
         case 2u:
           v25 = a18;
           v24 = a8;
-          *(_DWORD *)(v60 + 72) = a10;
-          *(_DWORD *)(v21 + 88) = a11;
-          *(_DWORD *)(v21 + 120) = a12;
-          *(_DWORD *)(v21 + 136) = a13;
-          *(_DWORD *)(v21 + 64) = 3;
-          *(_DWORD *)(v21 + 80) = 3;
-          *(_DWORD *)(v21 + 112) = 3;
-          *(_DWORD *)(v21 + 128) = 3;
-          *(_DWORD *)(v21 + 96) = 3;
-          *(_DWORD *)(v21 + 104) = a18;
-          *(_BYTE *)(v21 + 40) = *(_BYTE *)(a7 + 24);
-          *(_DWORD *)(v21 + 32) = 1;
+          v60[18] = a10;
+          v21[22] = a11;
+          v21[30] = a12;
+          v21[34] = a13;
+          v21[16] = 3;
+          v21[20] = 3;
+          v21[28] = 3;
+          v21[32] = 3;
+          v21[24] = 3;
+          v21[26] = a18;
+          *((_BYTE *)v21 + 40) = *(_BYTE *)(a7 + 24);
+          v21[8] = 1;
           v31 = *(_QWORD *)(a7 + 8);
-          *(_DWORD *)(v21 + 48) = 4;
-          *(_QWORD *)(v21 + 56) = v31 + 16;
+          v21[12] = 4;
+          *((_QWORD *)v21 + 7) = v31 + 16;
           v32 = **(_QWORD **)(a7 + 16);
-          *(_DWORD *)v21 = 11;
-          *(_DWORD *)(v21 + 16) = 11;
-          *(_QWORD *)(v21 + 8) = v32;
-          *(_QWORD *)(v21 + 24) = a8;
+          *v21 = 11;
+          v21[4] = 11;
+          *((_QWORD *)v21 + 1) = v32;
+          *((_QWORD *)v21 + 3) = a8;
           break;
         case 4u:
           v25 = a18;
           v24 = a8;
-          *(_BYTE *)(v60 + 24) = *(_BYTE *)(a7 + 24);
-          *(_DWORD *)(v21 + 16) = 1;
+          *((_BYTE *)v60 + 24) = *(_BYTE *)(a7 + 24);
+          v21[4] = 1;
           v29 = *(_QWORD *)(a7 + 8);
-          *(_DWORD *)(v21 + 48) = 4;
-          *(_QWORD *)(v21 + 56) = v29 + 16;
-          *(_DWORD *)(v21 + 72) = a10;
-          *(_DWORD *)(v21 + 88) = a11;
-          *(_DWORD *)(v21 + 120) = a12;
-          *(_DWORD *)(v21 + 136) = a13;
-          *(_DWORD *)(v21 + 64) = 3;
-          *(_DWORD *)(v21 + 80) = 3;
-          *(_DWORD *)(v21 + 112) = 3;
-          *(_DWORD *)(v21 + 128) = 3;
-          *(_DWORD *)(v21 + 96) = 3;
-          *(_DWORD *)(v21 + 104) = a18;
-          *(_DWORD *)(v21 + 8) = _byteswap_ulong(***(_DWORD ***)(a7 + 16));
-          *(_DWORD *)v21 = 3;
-          *(_DWORD *)(v21 + 40) = _byteswap_ulong(*a8);
-          *(_DWORD *)(v21 + 32) = 3;
+          v21[12] = 4;
+          *((_QWORD *)v21 + 7) = v29 + 16;
+          v21[18] = a10;
+          v21[22] = a11;
+          v21[30] = a12;
+          v21[34] = a13;
+          v21[16] = 3;
+          v21[20] = 3;
+          v21[28] = 3;
+          v21[32] = 3;
+          v21[24] = 3;
+          v21[26] = a18;
+          v21[2] = _byteswap_ulong(***(_DWORD ***)(a7 + 16));
+          *v21 = 3;
+          v21[10] = _byteswap_ulong(*a8);
+          v21[8] = 3;
           break;
         case 6u:
           v25 = a18;
           v24 = a8;
-          *(_BYTE *)(v60 + 24) = *(_BYTE *)(a7 + 24);
-          *(_DWORD *)(v21 + 16) = 1;
+          *((_BYTE *)v60 + 24) = *(_BYTE *)(a7 + 24);
+          v21[4] = 1;
           v27 = *(_QWORD *)(a7 + 8);
-          *(_DWORD *)(v21 + 48) = 4;
-          *(_QWORD *)(v21 + 56) = v27 + 16;
-          *(_DWORD *)(v21 + 72) = a10;
-          *(_DWORD *)(v21 + 88) = a11;
-          *(_DWORD *)(v21 + 120) = a12;
-          *(_DWORD *)(v21 + 136) = a13;
-          *(_DWORD *)(v21 + 64) = 3;
-          *(_DWORD *)(v21 + 80) = 3;
-          *(_DWORD *)(v21 + 112) = 3;
-          *(_DWORD *)(v21 + 128) = 3;
-          *(_DWORD *)(v21 + 96) = 3;
-          *(_DWORD *)(v21 + 104) = a18;
+          v21[12] = 4;
+          *((_QWORD *)v21 + 7) = v27 + 16;
+          v21[18] = a10;
+          v21[22] = a11;
+          v21[30] = a12;
+          v21[34] = a13;
+          v21[16] = 3;
+          v21[20] = 3;
+          v21[28] = 3;
+          v21[32] = 3;
+          v21[24] = 3;
+          v21[26] = a18;
           v28 = **(_QWORD **)(a7 + 16);
-          *(_DWORD *)v21 = 11;
-          *(_DWORD *)(v21 + 32) = 11;
-          *(_QWORD *)(v21 + 8) = v28;
-          *(_QWORD *)(v21 + 40) = a8;
+          *v21 = 11;
+          v21[8] = 11;
+          *((_QWORD *)v21 + 1) = v28;
+          *((_QWORD *)v21 + 5) = a8;
           break;
         default:
-          *(_WORD *)(v60 + 72) = __ROR2__(a4, 8);
-          *(_WORD *)(v21 + 88) = __ROR2__(a5, 8);
-          *(_DWORD *)v21 = 1;
-          *(_BYTE *)(v21 + 8) = a3;
-          *(_DWORD *)(v21 + 64) = 2;
-          *(_DWORD *)(v21 + 80) = 2;
-          *(_BYTE *)(v21 + 56) = *(_BYTE *)(a7 + 24);
-          *(_DWORD *)(v21 + 48) = 1;
+          *((_WORD *)v60 + 36) = __ROR2__(a4, 8);
+          *((_WORD *)v21 + 44) = __ROR2__(a5, 8);
+          *v21 = 1;
+          *((_BYTE *)v21 + 8) = a3;
+          v21[16] = 2;
+          v21[20] = 2;
+          *((_BYTE *)v21 + 56) = *(_BYTE *)(a7 + 24);
+          v21[12] = 1;
           v23 = *(_QWORD *)(a7 + 8) + 16LL;
-          *(_DWORD *)(v21 + 96) = 4;
-          *(_QWORD *)(v21 + 104) = v23;
-          *(_DWORD *)(v21 + 120) = a10;
-          *(_DWORD *)(v21 + 136) = a11;
-          *(_DWORD *)(v21 + 168) = a12;
-          *(_DWORD *)(v21 + 184) = a13;
-          *(_DWORD *)(v21 + 200) = a9;
-          *(_DWORD *)(v21 + 112) = 3;
-          *(_DWORD *)(v21 + 128) = 3;
-          *(_DWORD *)(v21 + 160) = 3;
-          *(_DWORD *)(v21 + 176) = 3;
-          *(_DWORD *)(v21 + 192) = 3;
+          v21[24] = 4;
+          *((_QWORD *)v21 + 13) = v23;
+          v21[30] = a10;
+          v21[34] = a11;
+          v21[42] = a12;
+          v21[46] = a13;
+          v21[50] = a9;
+          v21[28] = 3;
+          v21[32] = 3;
+          v21[40] = 3;
+          v21[44] = 3;
+          v21[48] = 3;
           LODWORD(v23) = ***(_DWORD ***)(a7 + 16);
           a14[4] = 3;
           a14[6] = _byteswap_ulong(v23);
@@ -376,20 +376,20 @@ __int64 __fastcall ProcessInboundTransportLayerClassify(
           {
             goto LABEL_18;
           }
-          *(_DWORD *)(v21 + 64) = 2;
-          *(_DWORD *)(v21 + 80) = 2;
+          v21[16] = 2;
+          v21[20] = 2;
 LABEL_17:
-          *(_WORD *)(v21 + 72) = *(unsigned __int8 *)(a6 + 4);
-          *(_WORD *)(v21 + 88) = *(unsigned __int8 *)(a6 + 5);
+          *((_WORD *)v21 + 36) = *(unsigned __int8 *)(a6 + 4);
+          *((_WORD *)v21 + 44) = *(unsigned __int8 *)(a6 + 5);
 LABEL_18:
           v25 = a18;
-          *(_QWORD *)(v21 + 216) = P;
-          *(_DWORD *)(v21 + 144) = 3;
-          *(_DWORD *)(v21 + 152) = a18;
-          *(_DWORD *)(v21 + 208) = 12;
+          *((_QWORD *)v21 + 27) = P;
+          v21[36] = 3;
+          v21[38] = a18;
+          v21[52] = 12;
           v26 = ***(_DWORD ***)(a7 + 8);
-          *(_DWORD *)(v21 + 224) = 3;
-          *(_DWORD *)(v21 + 232) = v26;
+          v21[56] = 3;
+          v21[58] = v26;
           goto LABEL_39;
       }
     }
@@ -397,33 +397,33 @@ LABEL_18:
     {
       v25 = a18;
       v24 = a8;
-      *(_BYTE *)(v60 + 40) = *(_BYTE *)(a7 + 24);
-      *(_DWORD *)(v21 + 32) = 1;
+      *((_BYTE *)v60 + 40) = *(_BYTE *)(a7 + 24);
+      v21[8] = 1;
       v33 = *(_QWORD *)(a7 + 8);
-      *(_DWORD *)(v21 + 48) = 4;
-      *(_QWORD *)(v21 + 56) = v33 + 16;
-      *(_DWORD *)(v21 + 72) = a10;
-      *(_DWORD *)(v21 + 88) = a11;
-      *(_DWORD *)(v21 + 120) = a12;
-      *(_DWORD *)(v21 + 136) = a13;
-      *(_DWORD *)(v21 + 64) = 3;
-      *(_DWORD *)(v21 + 80) = 3;
-      *(_DWORD *)(v21 + 112) = 3;
-      *(_DWORD *)(v21 + 128) = 3;
-      *(_DWORD *)(v21 + 96) = 3;
-      *(_DWORD *)(v21 + 104) = a18;
-      *(_DWORD *)(v21 + 8) = _byteswap_ulong(***(_DWORD ***)(a7 + 16));
-      *(_DWORD *)v21 = 3;
-      *(_DWORD *)(v21 + 24) = _byteswap_ulong(*a8);
-      *(_DWORD *)(v21 + 16) = 3;
+      v21[12] = 4;
+      *((_QWORD *)v21 + 7) = v33 + 16;
+      v21[18] = a10;
+      v21[22] = a11;
+      v21[30] = a12;
+      v21[34] = a13;
+      v21[16] = 3;
+      v21[20] = 3;
+      v21[28] = 3;
+      v21[32] = 3;
+      v21[24] = 3;
+      v21[26] = a18;
+      v21[2] = _byteswap_ulong(***(_DWORD ***)(a7 + 16));
+      *v21 = 3;
+      v21[6] = _byteswap_ulong(*a8);
+      v21[4] = 3;
     }
     v30 = ***(_DWORD ***)(a7 + 8);
-    *(_DWORD *)(v21 + 144) = 3;
-    *(_DWORD *)(v21 + 152) = v30;
+    v21[36] = 3;
+    v21[38] = v30;
   }
 LABEL_39:
-  v55 = KfdClassify(a1, (__int64)v58, a15, a16, 0LL, (__int64)v65);
-  SecurityContext = IpSecGetSecurityContext(a16);
+  v55 = KfdClassify(a1, (__int64)v58, a15, (__int64)a16, 0LL, (__int64)v65);
+  SecurityContext = IpSecGetSecurityContext((__int64)a16);
   if ( !SecurityContext
     || (NsConnEntryFromInboundContext = IPSecGetNsConnEntryFromInboundContext(SecurityContext)) == 0
     || (v44 = *(_BYTE *)(NsConnEntryFromInboundContext + 64), v44 != 6) && v44 != 17
@@ -456,8 +456,8 @@ LABEL_54:
     v46 = 0;
     goto LABEL_54;
   }
-  IPsecGetNattWireRemotePortInbound(a16);
-  v45 = ProcessIPsecNattTransportLayerReclassifyInbound(a1, (__int64)v58, a15, a16, v25 | 0x80u, (__int64)v65);
+  IPsecGetNattWireRemotePortInbound((__int64)a16);
+  v45 = ProcessIPsecNattTransportLayerReclassifyInbound(a1, (__int64)v58, a15, (__int64)a16, v25 | 0x80u, (__int64)v65);
   v46 = 0;
   v47 = v45;
   if ( *(_DWORD *)(a15 + 536) )
@@ -488,20 +488,21 @@ LABEL_55:
     {
       v50 = v46;
       WfpReportInetAction(0, "ProcessInboundTransportLayerClassify", 7170LL);
-      if ( (*(_DWORD *)(a16 + 136) & 0x400000) != 0 )
+      if ( (a16->Flags & 0x400000) != 0 )
       {
-        if ( (memset(v64, 0, sizeof(v64)), !IPsecPopulateAleDiscardState(a16, (__int64)v64)) && LODWORD(v64[0]) == 2
+        if ( (memset(v64, 0, sizeof(v64)), !IPsecPopulateAleDiscardState((__int64)a16, (__int64)v64))
+          && LODWORD(v64[0]) == 2
           || LODWORD(v64[0]) == 3 )
         {
           if ( a1 != 12 )
           {
             v22 = 23;
           }
-          WfpCacheIpsecStateOnDiscard(v22, a7, v24, a3, a4, a5, a16, *(_DWORD *)(a15 + 44), v64);
+          WfpCacheIpsecStateOnDiscard(v22, a7, v24, a3, a4, a5, (__int64)a16, *(_DWORD *)(a15 + 44), v64);
         }
       }
       *(_QWORD *)(a15 + 512) = 0LL;
-      WfpShimIndicateDiscardGeneral(a1, v58, a15, a16, 0, (__int64)v65);
+      WfpShimIndicateDiscardGeneral(a1, v58, a15, (__int64)a16, 0, (__int64)v65);
     }
   }
   else

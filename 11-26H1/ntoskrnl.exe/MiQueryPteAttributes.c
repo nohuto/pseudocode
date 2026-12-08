@@ -101,7 +101,7 @@ LABEL_28:
       ProtoPteAddress = qword_140E2D9F0;
       if ( (v16 & 0xFFFFFFFFFFFFF000uLL) == 0x7FFE0000 )
       {
-        ProtoPteAddress = qword_140E2D9E8;
+        ProtoPteAddress = qword_140E2D9E8[0];
       }
       PrototypePteDirect = ProtoPteAddress;
     }

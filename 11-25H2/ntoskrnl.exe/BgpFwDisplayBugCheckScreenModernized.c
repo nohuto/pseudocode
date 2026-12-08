@@ -26,7 +26,7 @@ NTSTATUS __fastcall BgpFwDisplayBugCheckScreenModernized(
         char a5)
 {
   const UNICODE_STRING *v6; // rsi
-  int StringAdvanceWidth; // ebx
+  NTSTATUS StringAdvanceWidth; // ebx
   NTSTATUS result; // eax
   int v9; // r15d
   int v10; // r14d
@@ -49,7 +49,7 @@ NTSTATUS __fastcall BgpFwDisplayBugCheckScreenModernized(
   ULONG v27; // ebx
   __int64 v28; // r9
   __int64 v29; // rdx
-  __int64 v30; // r10
+  const UNICODE_STRING *v30; // r10
   int v31; // eax
   __int64 v32; // r9
   int v33; // eax
@@ -91,17 +91,17 @@ NTSTATUS __fastcall BgpFwDisplayBugCheckScreenModernized(
   *(_DWORD *)(&Destination.MaximumLength + 1) = DWORD1(BgInternal);
   LODWORD(Destination.Buffer) = HIDWORD(BgInternal);
   DisplayType = BcpGetDisplayType(&Destination);
-  v12 = 84LL * DisplayType;
-  v13 = *(_DWORD *)((char *)&unk_140E0F070 + v12 + 80);
-  v14 = *(_DWORD *)((char *)&unk_140E0F070 + v12 + 32);
-  *(_DWORD *)((char *)&unk_140E0F070 + v12 + 20) = 0;
-  *(_DWORD *)((char *)&unk_140E0F070 + v12 + 16) = 0;
+  v12 = 21LL * DisplayType;
+  v13 = dword_140E0F070[v12 + 20];
+  v14 = dword_140E0F070[v12 + 8];
+  dword_140E0F070[v12 + 5] = 0;
+  dword_140E0F070[v12 + 4] = 0;
   v15 = v9 - 2 * v13;
   v16 = v10 - 2 * v14;
-  *(_DWORD *)((char *)&unk_140E0F070 + v12 + 24) = v15;
+  dword_140E0F070[v12 + 6] = v15;
   v17 = qword_140E3ED20;
-  *(_DWORD *)((char *)&unk_140E0F070 + v12 + 28) = v16;
-  v18 = v14 + (v16 >> 1) - *(_DWORD *)((char *)&unk_140E0F070 + v12 + 72);
+  dword_140E0F070[v12 + 7] = v16;
+  v18 = v14 + (v16 >> 1) - dword_140E0F070[v12 + 18];
   v19 = v13 + (v15 >> 1);
   v20 = *(_QWORD *)(v17 + 24);
   v42 = v19;
@@ -143,16 +143,14 @@ NTSTATUS __fastcall BgpFwDisplayBugCheckScreenModernized(
     }
     else
     {
-      v26 = *(_DWORD *)((char *)&unk_140E0F070 + v12 + 80)
-          + *(_DWORD *)((char *)&unk_140E0F070 + v12 + 16)
-          + *(_DWORD *)((char *)&unk_140E0F070 + v12 + 24);
+      v26 = dword_140E0F070[v12 + 20] + dword_140E0F070[v12 + 4] + dword_140E0F070[v12 + 6];
     }
-    v44 = *(_DWORD *)((char *)&unk_140E0F070 + v12 + 80) + *(_DWORD *)((char *)&unk_140E0F070 + v12 + 16);
+    v44 = dword_140E0F070[v12 + 20] + dword_140E0F070[v12 + 4];
     v27 = v44;
     BcpSetCursorPosition(v44, *(&BcpCursor + 1), 0LL);
     v29 = *(_QWORD *)(qword_140E3ED20 + 24);
-    *(_DWORD *)(v29 + 56) = *(_DWORD *)(v12 + v28 + 8);
-    *(_DWORD *)(qword_140E3ED20 + 8) = *(_DWORD *)(v12 + v28 + 8);
+    *(_DWORD *)(v29 + 56) = *(_DWORD *)(v12 * 4 + v28 + 8);
+    *(_DWORD *)(qword_140E3ED20 + 8) = *(_DWORD *)(v12 * 4 + v28 + 8);
     *(_QWORD *)&Destination.Length = v29 + 40;
     if ( (int)BgpFoGetStringAdvanceWidth(v29 + 40, v30, v37, v28) >= 0 )
     {
@@ -164,7 +162,7 @@ NTSTATUS __fastcall BgpFwDisplayBugCheckScreenModernized(
       v39 = v31;
     }
     BcpSetCursorPosition(v27, v41, 0LL);
-    StringAdvanceWidth = BgpFoGetStringAdvanceWidth(*(__int64 *)&Destination.Length, (__int64)v6, v37, v32);
+    StringAdvanceWidth = BgpFoGetStringAdvanceWidth(*(__int64 *)&Destination.Length, v6, v37, v32);
     if ( StringAdvanceWidth >= 0 )
     {
       v33 = (unsigned __int8)v40;
@@ -196,12 +194,10 @@ NTSTATUS __fastcall BgpFwDisplayBugCheckScreenModernized(
       {
         return result;
       }
-      BcpDisplayCriticalStringCentered(&Destination, *(_DWORD *)((char *)&unk_140E0F070 + v12 + 8), v34, DisplayType);
+      BcpDisplayCriticalStringCentered(&Destination, dword_140E0F070[v12 + 2], v34, DisplayType);
 LABEL_41:
-      v35 = dword_140EF00F0
-          + *(_DWORD *)((char *)&unk_140E0F070 + v12 + 76)
-          + *(_DWORD *)((char *)&unk_140E0F070 + v12 + 32);
-      dword_140EF0554 = dword_140EF00F0 + *(_DWORD *)((char *)&unk_140E0F070 + v12 + 76);
+      v35 = dword_140EF00F0 + dword_140E0F070[v12 + 19] + dword_140E0F070[v12 + 8];
+      dword_140EF0554 = dword_140EF00F0 + dword_140E0F070[v12 + 19];
       dword_140EF0594 = v35;
       dword_140EF0598 = v35;
       BcpProgressOffset = v42;
@@ -234,12 +230,12 @@ LABEL_41:
     }
     v19 = v42;
 LABEL_38:
-    BcpDisplayCriticalStringCentered(&stru_140E3EC00, *(_DWORD *)((char *)&unk_140E0F070 + v12 + 8), v22, DisplayType);
+    BcpDisplayCriticalStringCentered(&stru_140E3EC00, dword_140E0F070[v12 + 2], v22, DisplayType);
     if ( v6 )
     {
       BcpSetCursorPosition(v19, dword_140EF00F0, 0LL);
       p_Destination = (UNICODE_STRING *)v6;
-      v24 = *(_DWORD *)((char *)&unk_140E0F070 + v12 + 8);
+      v24 = dword_140E0F070[v12 + 2];
       goto LABEL_40;
     }
     goto LABEL_41;
@@ -257,7 +253,7 @@ LABEL_38:
       StringAdvanceWidth = result;
       if ( result >= 0 )
       {
-        v24 = *(_DWORD *)((char *)&unk_140E0F070 + v12 + 8);
+        v24 = dword_140E0F070[v12 + 2];
         p_Destination = &Destination;
 LABEL_40:
         BcpDisplayCriticalStringCentered(p_Destination, v24, v23, DisplayType);

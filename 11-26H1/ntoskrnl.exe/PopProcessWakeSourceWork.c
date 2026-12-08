@@ -17,7 +17,7 @@
 __int64 __fastcall PopProcessWakeSourceWork(struct _DEVICE_OBJECT *a1, _QWORD *a2, const wchar_t ***a3)
 {
   const wchar_t **v3; // rbp
-  __int64 DeviceNode; // rdi
+  unsigned __int16 *DeviceNode; // rdi
   unsigned int v7; // r15d
   __int64 v8; // r12
   _QWORD *v9; // rbx
@@ -34,13 +34,13 @@ __int64 __fastcall PopProcessWakeSourceWork(struct _DEVICE_OBJECT *a1, _QWORD *a
   GuidString = 0LL;
   if ( a1 )
   {
-    DeviceNode = (__int64)a1->DeviceObjectExtension->DeviceNode;
+    DeviceNode = (unsigned __int16 *)a1->DeviceObjectExtension->DeviceNode;
   }
   else
   {
     DeviceNode = 0LL;
   }
-  v7 = *(_DWORD *)(DeviceNode + 152);
+  v7 = *((_DWORD *)DeviceNode + 38);
   v8 = PopCurrentWakeInfo + 24;
   v9 = *(_QWORD **)(PopCurrentWakeInfo + 24);
   do
@@ -71,7 +71,7 @@ LABEL_17:
       }
     }
   }
-  while ( *((_DWORD *)v10 + 18) >= v7 || !PopWakeSourceIsChild(DeviceNode, v11 + 3) );
+  while ( *((_DWORD *)v10 + 18) >= v7 || !PopWakeSourceIsChild((__int64)DeviceNode, v11 + 3) );
   v3 = v11;
 LABEL_13:
   v13 = PopNewWakeSource(0);
@@ -84,7 +84,7 @@ LABEL_18:
     goto LABEL_20;
   }
   v13[18] = v7;
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, *(unsigned __int16 *)(DeviceNode + 40), ' meM');
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, DeviceNode[20], ' meM');
   *((_QWORD *)v14 + 4) = Pool2;
   if ( !Pool2 )
   {
@@ -92,12 +92,12 @@ LABEL_18:
     PopFreeWakeSource(v14);
     goto LABEL_17;
   }
-  *((_WORD *)v14 + 13) = *(_WORD *)(DeviceNode + 40);
-  RtlCopyUnicodeString((PUNICODE_STRING)(v14 + 6), (PCUNICODE_STRING)(DeviceNode + 40));
-  PopWakeSourceGetDeviceProperty((__int64)(v14 + 10), DevicePropertyFriendlyName, a1);
-  PopWakeSourceGetDeviceProperty((__int64)(v14 + 14), DevicePropertyDeviceDescription, a1);
-  PopWakeSourceGetDeviceProperty((__int64)(v14 + 24), DevicePropertyClassName, a1);
-  PopWakeSourceGetDeviceProperty((__int64)&GuidString, DevicePropertyClassGuid, a1);
+  *((_WORD *)v14 + 13) = DeviceNode[20];
+  RtlCopyUnicodeString((PUNICODE_STRING)(v14 + 6), (PCUNICODE_STRING)(DeviceNode + 20));
+  PopWakeSourceGetDeviceProperty((UNICODE_STRING *)(v14 + 10), DevicePropertyFriendlyName, a1);
+  PopWakeSourceGetDeviceProperty((UNICODE_STRING *)(v14 + 14), DevicePropertyDeviceDescription, a1);
+  PopWakeSourceGetDeviceProperty((UNICODE_STRING *)v14 + 6, DevicePropertyClassName, a1);
+  PopWakeSourceGetDeviceProperty(&GuidString, DevicePropertyClassGuid, a1);
   RtlGUIDFromString(&GuidString, (GUID *)(v14 + 19));
   v12 = 0;
 LABEL_20:

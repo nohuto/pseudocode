@@ -9,6 +9,6 @@
 
 int SystemSettings::Accessibility::_dynamic_initializer_for__c_serialPortResourceIdPrefix__()
 {
-  std::wstring::wstring((__int64)&unk_180383440, L"SystemSettings_Accessibility_Braille_ConnectionType_Serial_");
-  return atexit((void (__cdecl *)())SystemSettings::Accessibility::_dynamic_atexit_destructor_for__c_serialPortResourceIdPrefix__);
+  std::wstring::wstring((__int64)qword_180383440, L"SystemSettings_Accessibility_Braille_ConnectionType_Serial_");
+  return atexit(SystemSettings::Accessibility::_dynamic_atexit_destructor_for__c_serialPortResourceIdPrefix__);
 }

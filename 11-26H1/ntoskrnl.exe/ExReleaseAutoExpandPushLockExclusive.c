@@ -30,7 +30,7 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(unsigned __int64 a1, ULONG_
   unsigned int v13; // r8d
   __int64 v14; // rbp
   char v15; // al
-  struct _KTHREAD *v16; // r9
+  __int64 v16; // r9
   __int64 v17; // rsi
   unsigned __int8 CurrentIrql; // r12
   int v19; // r8d
@@ -48,7 +48,7 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(unsigned __int64 a1, ULONG_
   _BYTE *AutoBoostThreadState; // rcx
   unsigned int i; // r9d
   __int64 v33; // rdx
-  LegacyAutoBoost *v34; // r10
+  _RTL_BALANCED_NODE **v34; // r10
   unsigned __int32 v35; // eax
   unsigned __int32 v36; // ett
   signed __int32 v37; // eax
@@ -57,7 +57,6 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(unsigned __int64 a1, ULONG_
   signed __int32 *v40; // r8
   signed __int32 v41; // eax
   signed __int32 v42; // ett
-  union _KLOCK_ENTRY_BOOST_BITMAP *v43; // [rsp+28h] [rbp-40h]
 
   v2 = BugCheckParameter1;
   if ( (BugCheckParameter1 & 0xFFFFFFF8) != 0 )
@@ -83,7 +82,7 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(unsigned __int64 a1, ULONG_
   }
   if ( (v5 & 2) != 0 || (v8 = *(_QWORD *)a1, v8 != _InterlockedCompareExchange64((volatile signed __int64 *)a1, v7, v5)) )
   {
-    ExfReleasePushLock((_QWORD *)a1);
+    ExfReleasePushLock((struct _LIST_ENTRY *)a1);
   }
   if ( (v2 & 2) == 0 )
   {
@@ -110,12 +109,12 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(unsigned __int64 a1, ULONG_
         v15 = *(_BYTE *)(v12 + v14 + 49);
         if ( (v15 & 0x10) == 0 )
         {
-          v16 = *(struct _KTHREAD **)(v12 + v14 + 16);
+          v16 = *(_QWORD *)(v12 + v14 + 16);
           if ( (*(_BYTE *)(v12 + v14 + 48) & 2) != 0 )
           {
-            v16 = (struct _KTHREAD *)v16->SListFaultAddress;
+            v16 = *(_QWORD *)(v16 + 24);
           }
-          if ( v16 == (struct _KTHREAD *)a1 )
+          if ( v16 == a1 )
           {
             v17 = v14 + v12 + 16;
             if ( (v15 & 2) != 0 )
@@ -157,7 +156,7 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(unsigned __int64 a1, ULONG_
           while ( v36 != v35 );
           if ( (v35 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
@@ -216,7 +215,7 @@ LABEL_35:
           while ( v38 != v37 );
           if ( (v37 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v28);
+            KiRemoveSystemWorkPriorityKick((__int64)v28);
           }
         }
         _enable();
@@ -230,7 +229,11 @@ LABEL_35:
 LABEL_42:
       if ( (_DWORD)v6 )
       {
-        AutoBoost::KiAbpUnboostThread(*(_QWORD *)(v17 - 48LL * (*(_BYTE *)(v17 + 36) & 0x7F) - 16), a1, v6);
+        AutoBoost::KiAbpUnboostThread(
+          *(volatile signed __int32 **)(v17 - 48LL * (*(_BYTE *)(v17 + 36) & 0x7F) - 16),
+          a1,
+          v6,
+          0LL);
       }
     }
     else
@@ -241,10 +244,10 @@ LABEL_42:
       for ( i = 0; i < (unsigned __int8)AutoBoostThreadState[12]; ++i )
       {
         v33 = 88LL * i;
-        v34 = (LegacyAutoBoost *)&AutoBoostThreadState[v33 + 16];
-        if ( (*(_QWORD *)v34 & 0x7FFFFFFFFFFFFFFCLL) == (a1 & 0x7FFFFFFFFFFFFFFCLL)
+        v34 = (_RTL_BALANCED_NODE **)&AutoBoostThreadState[v33 + 16];
+        if ( ((unsigned __int64)*v34 & 0x7FFFFFFFFFFFFFFCLL) == (a1 & 0x7FFFFFFFFFFFFFFCLL)
           && AutoBoostThreadState[v33 + 26]
-          && (*(_QWORD *)v34 & 1) == 0 )
+          && ((unsigned __int8)*v34 & 1) == 0 )
         {
           AutoBoostThreadState[v33 + 26] = 0;
           if ( v34 )
@@ -254,8 +257,7 @@ LABEL_42:
               (struct _KLOCK_ENTRY *)v30,
               (struct _KTHREAD *)a1,
               (void *)1,
-              0,
-              v43);
+              0LL);
             return;
           }
           break;
@@ -279,7 +281,7 @@ LABEL_42:
         while ( v42 != v41 );
         if ( (v41 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v39);
+          KiRemoveSystemWorkPriorityKick((__int64)v39);
         }
       }
       _enable();

@@ -60,7 +60,7 @@ __int64 __fastcall DrvDbSetDriverDatabaseMappedProperty(
   __int64 (**v38)[3]; // r10
   __int64 *v39; // r8
   __int64 v40; // rcx
-  HANDLE v41; // rcx
+  void *v41; // rcx
   int v42; // eax
   __int64 v43; // rax
   struct _KTHREAD *CurrentThread; // rax
@@ -260,7 +260,7 @@ LABEL_27:
           ExAcquireResourceExclusiveLite((PERESOURCE)v27[9].Buffer, 1u);
           if ( *(_BYTE *)SourceString == 0xFF )
           {
-            v28 = DrvDbLoadDatabaseNode(a1, v27);
+            v28 = DrvDbLoadDatabaseNode(a1, (__int64)v27);
           }
           else
           {

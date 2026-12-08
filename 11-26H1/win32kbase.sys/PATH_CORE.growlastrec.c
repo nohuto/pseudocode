@@ -61,7 +61,7 @@ void __fastcall PATH_CORE::growlastrec(
             EXFORMOBJR::bXformRound(
               (__int64)a2,
               a3,
-              (unsigned int *)(v4 + 24 + 8LL * *(unsigned int *)(v4 + 20)),
+              (struct _POINTFIX *)(v4 + 24 + 8LL * *(unsigned int *)(v4 + 20)),
               (unsigned int)v13);
           }
           else

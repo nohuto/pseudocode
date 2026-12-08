@@ -11,10 +11,10 @@
  *     RtlULongLongToULong
  */
 
-void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, __int64 a2)
+void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, _KDPC_DATA *a2)
 {
   __int64 v4; // rcx
-  KSPIN_LOCK *v5; // r15
+  unsigned __int64 *p_DpcLock; // r15
   char i; // cl
   __int64 v7; // rbx
   unsigned __int64 v8; // rcx
@@ -24,10 +24,11 @@ void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, __int64 a2)
   __int64 v12; // r11
   _QWORD *v13; // r9
   void *v14; // rbp
+  struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // rdi
-  signed __int32 v16; // eax
-  signed __int32 v17; // ett
-  __int64 v18; // rcx
+  signed __int32 v17; // eax
+  signed __int32 v18; // ett
+  __int64 v19; // rcx
   char *Pool2; // r14
   __int64 pulResult; // [rsp+50h] [rbp+8h] BYREF
 
@@ -44,8 +45,8 @@ void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, __int64 a2)
     if ( Pool2 )
     {
       _disable();
-      v5 = (KSPIN_LOCK *)(a2 + 16);
-      KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(a2 + 16));
+      p_DpcLock = &a2->DpcLock;
+      KeAcquireSpinLockAtDpcLevel(&a2->DpcLock);
       if ( (((_DWORD)v7 - 1) & (unsigned int)v7) != 0 )
       {
         for ( i = -1; (_DWORD)v7; LODWORD(v7) = (unsigned int)v7 >> 1 )
@@ -84,7 +85,7 @@ void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, __int64 a2)
             }
             *(_QWORD *)(v12 + 8 * v11) = *v13;
             pulResult = v10 & v13[1];
-            v18 = (HIBYTE(pulResult)
+            v19 = (HIBYTE(pulResult)
                  + 37
                  * (BYTE6(pulResult)
                   + 37
@@ -94,8 +95,8 @@ void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, __int64 a2)
                     + 37
                     * (BYTE3(pulResult)
                      + 37 * (BYTE2(pulResult) + 37 * (BYTE1(pulResult) + 37 * ((unsigned __int8)pulResult + 11623883)))))))) & (unsigned int)(v7 - 1);
-            *v13 = *(_QWORD *)&Pool2[8 * v18];
-            *(_QWORD *)&Pool2[8 * v18] = v13;
+            *v13 = *(_QWORD *)&Pool2[8 * v19];
+            *(_QWORD *)&Pool2[8 * v19] = v13;
           }
           v11 = (unsigned int)(v11 + 1);
         }
@@ -104,21 +105,22 @@ void __fastcall KiDpcRuntimeHistoryHashTableGrowIfNeeded(__int64 a1, __int64 a2)
       v14 = *(void **)(a1 + 8);
       *(_QWORD *)(a1 + 8) = Pool2;
       *(_DWORD *)(a1 + 4) = (32 * v7) | *(_DWORD *)(a1 + 4) & 0x1F;
-      KxReleaseSpinLock(v5);
-      SchedulerAssist = (signed __int32 *)KeGetCurrentPrcb()->SchedulerAssist;
+      KxReleaseSpinLock(p_DpcLock);
+      CurrentPrcb = KeGetCurrentPrcb();
+      SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
-        v16 = *SchedulerAssist;
+        v17 = *SchedulerAssist;
         do
         {
-          v17 = v16;
-          v16 = _InterlockedCompareExchange(SchedulerAssist, v16 & 0xFFDFFFFF, v16);
+          v18 = v17;
+          v17 = _InterlockedCompareExchange(SchedulerAssist, v17 & 0xFFDFFFFF, v17);
         }
-        while ( v17 != v16 );
-        if ( (v16 & 0x200000) != 0 )
+        while ( v18 != v17 );
+        if ( (v17 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick();
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

@@ -26,28 +26,28 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-PVOID __fastcall NtfsMapUserBuffer(__int64 a1, int a2)
+PVOID __fastcall NtfsMapUserBuffer(PIRP a1, int a2)
 {
-  __int64 v2; // r10
-  int v3; // r8d
+  PMDL MdlAddress; // r10
+  ULONG v3; // r8d
   PVOID result; // rax
   int v5; // eax
   _MDL *v6; // rcx
 
-  v2 = *(_QWORD *)(a1 + 8);
-  v3 = *(_DWORD *)(a1 + 16) & 2;
-  if ( !v2 )
+  MdlAddress = a1->MdlAddress;
+  v3 = a1->Flags & 2;
+  if ( !MdlAddress )
   {
-    return *(PVOID *)(a1 + 112);
+    return a1->UserBuffer;
   }
-  if ( (*(_BYTE *)(v2 + 10) & 5) != 0 )
+  if ( (MdlAddress->MdlFlags & 5) != 0 )
   {
-    result = *(PVOID *)(v2 + 24);
+    result = MdlAddress->MappedSystemVa;
   }
   else
   {
     v5 = 32;
-    v6 = *(_MDL **)(a1 + 8);
+    v6 = a1->MdlAddress;
     if ( !v3 )
     {
       v5 = a2;

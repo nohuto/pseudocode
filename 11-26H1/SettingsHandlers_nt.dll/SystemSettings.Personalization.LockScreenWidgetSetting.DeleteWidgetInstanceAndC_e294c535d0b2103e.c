@@ -41,11 +41,11 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete
     case 2:
       winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
         (__int64 **)(a1 + 176),
-        (_QWORD *)(a1 + 16));
+        (struct IUnknown *)(a1 + 16));
       *(_QWORD *)(a1 + 144) = a1 - 112;
       v3 = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::DeleteAsync(
              (__int64 **)(a1 + 176),
-             (_QWORD *)(a1 + 24));
+             (RTL_SRWLOCK *)(a1 + 24));
       if ( *(_DWORD *)(a1 - 112 + 96) == 2 )
       {
         v4 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 120);

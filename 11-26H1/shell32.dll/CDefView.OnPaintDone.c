@@ -18,7 +18,7 @@ __int64 __fastcall CDefView::OnPaintDone(CDefView *this)
   v1 = (CDefView *)((char *)this - 344);
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {
-    ItemCount = IListControl_GetItemCount(*((_QWORD *)this + 119), 0LL);
+    ItemCount = IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 119), 0LL);
     McTemplateU0q_EtwEventWriteTransfer(v4, &Shell32_DefView_ListViewDone_Info, ItemCount);
   }
   CDefView::_FireEvent(v1, 211, 0LL);

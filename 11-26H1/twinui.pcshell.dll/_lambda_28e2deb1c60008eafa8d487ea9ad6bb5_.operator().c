@@ -25,12 +25,12 @@ void __fastcall lambda_28e2deb1c60008eafa8d487ea9ad6bb5_::operator()(
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *a3)
 {
   unsigned __int64 v5; // rdi
-  __int64 *v6; // rax
-  void *v7; // r12
-  __int64 VirtualDesktopFromOriginalSource; // rbx
+  struct IUnknown **v6; // rax
+  struct IUnknown *v7; // r12
+  struct IUnknown *VirtualDesktopFromOriginalSource; // rbx
   struct IUnknown *v9; // r14
   void *v10[2]; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v11; // [rsp+30h] [rbp-20h]
+  struct IUnknown *v11; // [rsp+30h] [rbp-20h]
   __int64 v12; // [rsp+38h] [rbp-18h] BYREF
   int v13; // [rsp+40h] [rbp-10h]
   __int64 v14; // [rsp+90h] [rbp+40h] BYREF
@@ -48,21 +48,21 @@ void __fastcall lambda_28e2deb1c60008eafa8d487ea9ad6bb5_::operator()(
     v13 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v12, 1);
     *(_BYTE *)(v5 + 456) = 1;
     VirtualDesktopSwitcherHost::StopPointerExitedTimer((VirtualDesktopSwitcherHost *)v5);
-    v6 = winrt::impl::consume_Windows_UI_Xaml_IRoutedEventArgs<winrt::Windows::UI::Xaml::Input::ContextRequestedEventArgs>::OriginalSource(
-           (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))a3,
-           &v17);
-    v7 = (void *)__abi_winrt_ptr_ctor(*v6);
+    v6 = (struct IUnknown **)winrt::impl::consume_Windows_UI_Xaml_IRoutedEventArgs<winrt::Windows::UI::Xaml::Input::ContextRequestedEventArgs>::OriginalSource(
+                               (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))a3,
+                               &v17);
+    v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(*v6);
     v10[1] = v7;
     if ( v17 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v17);
     }
-    VirtualDesktopFromOriginalSource = WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementPublicNonVirtuals::GetVirtualDesktopFromOriginalSource(
-                                         *(_QWORD *)(v5 + 168),
-                                         (__int64)v7);
+    VirtualDesktopFromOriginalSource = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementPublicNonVirtuals::GetVirtualDesktopFromOriginalSource(
+                                                            *(_QWORD *)(v5 + 168),
+                                                            (__int64)v7);
     v11 = VirtualDesktopFromOriginalSource;
     v9 = (struct IUnknown *)__abi_winrt_ptr_ctor(VirtualDesktopFromOriginalSource);
-    v11 = (__int64)v9;
+    v11 = v9;
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(VirtualDesktopFromOriginalSource);
     from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>((winrt *)&v14, v9);
     if ( v14 )
@@ -70,8 +70,8 @@ void __fastcall lambda_28e2deb1c60008eafa8d487ea9ad6bb5_::operator()(
       winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(v5 + 512), &v14);
     }
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v9);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v7);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v9);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
     CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v12);
   }
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v10);

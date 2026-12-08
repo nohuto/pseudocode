@@ -17,11 +17,11 @@ __int64 __fastcall WLGeneric_Logon_ReportSuccessResult_Execute(struct _StateMach
   unsigned int v6; // ecx
 
   v2 = *(const WCHAR **)(*(_QWORD *)(*((_QWORD *)a1 + 1) + 32LL) + 88LL);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x50u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x50u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
   }
   v3 = Logon_ReportSuccessResult(a1, 0);
   if ( wil::is_default_system_managed_account(v2, v4) )

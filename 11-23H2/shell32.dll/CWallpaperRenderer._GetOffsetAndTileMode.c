@@ -12,7 +12,7 @@
 
 void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
         __int64 a1,
-        _DWORD *a2,
+        RECT *a2,
         __int64 a3,
         int a4,
         char a5,
@@ -26,8 +26,8 @@ void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
   LONG top; // eax
   struct tagRECT v15; // [rsp+28h] [rbp-40h] BYREF
 
-  SystemMetrics = a2[2] - *a2;
-  v10 = a2[3] - a2[1];
+  SystemMetrics = a2->right - a2->left;
+  v10 = a2->bottom - a2->top;
   v12 = 2;
   v15 = 0LL;
   if ( a4 != 5 )

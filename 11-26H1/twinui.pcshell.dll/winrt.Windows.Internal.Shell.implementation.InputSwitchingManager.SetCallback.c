@@ -12,9 +12,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchi
         winrt::Windows::Internal::Shell::implementation::InputSwitchingManager *this,
         struct IInputSwitchExperienceManagerCallback *a2)
 {
-  _QWORD *v3; // rdi
+  struct IInputSwitchExperienceManagerCallback **v3; // rdi
 
-  v3 = (_QWORD *)((char *)this + 200);
+  v3 = (struct IInputSwitchExperienceManagerCallback **)((char *)this + 200);
   if ( *((struct IInputSwitchExperienceManagerCallback **)this + 25) != a2 )
   {
     if ( *v3 )

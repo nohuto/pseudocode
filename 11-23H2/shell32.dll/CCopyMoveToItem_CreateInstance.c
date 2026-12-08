@@ -26,7 +26,7 @@ __int64 __fastcall CCopyMoveToItem_CreateInstance(struct IShellItem *a1, char a2
     *(_QWORD *)v8 = &CCopyMoveToItem::`vftable'{for `CObjectWithSite'};
     *((_QWORD *)v8 + 2) = &CCopyMoveToItem::`vftable'{for `IExplorerCommand'};
     *((_DWORD *)v8 + 6) = 1;
-    ATL::CComPtr<IShellItem>::CComPtr<IShellItem>((_QWORD *)v8 + 4, (__int64)a1);
+    ATL::CComPtr<IShellItem>::CComPtr<IShellItem>((_QWORD *)v8 + 4, a1);
     v9[40] = a2;
   }
   else

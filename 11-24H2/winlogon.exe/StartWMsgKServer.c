@@ -13,7 +13,7 @@ __int64 __fastcall StartWMsgKServer(LUID *a1)
 {
   int LocallyUniqueId; // eax
   unsigned int v3; // ebx
-  CUser *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   wchar_t pszDest[152]; // [rsp+40h] [rbp-148h] BYREF
 
@@ -39,13 +39,13 @@ __int64 __fastcall StartWMsgKServer(LUID *a1)
     if ( v3 )
     {
       v4 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v5 = 18;
 LABEL_9:
-        WPP_SF_d(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_809920f00406303c4ef054ac00db20a5_Traceguids, v3);
+        WPP_SF_d(v4->Logger, v5, (__int64)&WPP_809920f00406303c4ef054ac00db20a5_Traceguids, v3);
       }
     }
     else
@@ -54,9 +54,9 @@ LABEL_9:
       if ( v3 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v5 = 19;
           goto LABEL_9;
@@ -73,9 +73,9 @@ LABEL_9:
         if ( v3 )
         {
           v4 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v5 = 20;
             goto LABEL_9;

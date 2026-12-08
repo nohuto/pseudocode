@@ -18,10 +18,10 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
   IUnknown **v3; // rax
   char v4; // r14
   void *v5; // rbx
-  int (__fastcall *v6)(void *, __int64 *); // rdi
+  int (__fastcall *v6)(void *, void **); // rdi
   bool v7; // bl
   IUnknown **v8; // rax
-  __int64 v9; // rbx
+  PVOID v9; // rbx
   void *v10; // rcx
   void *v11; // rcx
   __int64 v12; // rcx
@@ -29,7 +29,7 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
   unsigned int v14; // [rsp+70h] [rbp+38h] BYREF
   void *v15; // [rsp+78h] [rbp+40h] BYREF
   void *ppvOut; // [rsp+80h] [rbp+48h] BYREF
-  __int64 v17; // [rsp+88h] [rbp+50h] BYREF
+  void *v17; // [rsp+88h] [rbp+50h] BYREF
 
   ApplicationTargetType = 0;
   v17 = 0LL;
@@ -37,7 +37,7 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
   v15 = 0LL;
   v14 = 0;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v3 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, v13);
+  v3 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(this, v13);
   v4 = 1;
   v7 = 0;
   if ( IUnknown_QueryService(
@@ -47,8 +47,8 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
          &ppvOut) >= 0 )
   {
     v5 = ppvOut;
-    v6 = *(int (__fastcall **)(void *, __int64 *))(*(_QWORD *)ppvOut + 32LL);
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
+    v6 = *(int (__fastcall **)(void *, void **))(*(_QWORD *)ppvOut + 32LL);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
     if ( v6(v5, &v17) >= 0 )
     {
       v7 = 1;
@@ -62,7 +62,7 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
   else
   {
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
-    v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, v13);
+    v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(this, v13);
     if ( IUnknown_QueryService(*v8, &IID_IActiveZBand, &GUID_d97a25b9_e3df_444c_afc6_2d12c0ffee84, &v15) < 0
       || (*(int (__fastcall **)(void *, unsigned int *))(*(_QWORD *)v15 + 24LL))(v15, &v14) < 0
       || !CApplicationTargetingTracker::_s_IsValidZBIDTarget(v14) )
@@ -78,12 +78,12 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
   AcquireSRWLockExclusive(this + 20);
   v9 = v17;
   LODWORD(this[21].Ptr) = ApplicationTargetType;
-  if ( this[22].Ptr != (PVOID)v9 )
+  if ( this[22].Ptr != v9 )
   {
-    v13[0] = v9;
+    v13[0] = (__int64)v9;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v13);
     v13[0] = (__int64)this[22].Ptr;
-    this[22].Ptr = (PVOID)v9;
+    this[22].Ptr = v9;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v13);
   }
   if ( this != (RTL_SRWLOCK *)-160LL )
@@ -102,7 +102,7 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(RTL_SRWLOCK *
     ppvOut = 0LL;
     (*(void (__fastcall **)(void *))(*(_QWORD *)v11 + 16LL))(v11);
   }
-  v12 = v17;
+  v12 = (__int64)v17;
   if ( v17 )
   {
     v17 = 0LL;

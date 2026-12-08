@@ -161,8 +161,8 @@ LABEL_37:
   }
   v15 = (__int64)v45;
 LABEL_11:
-  v16 = qword_140098900;
-  for ( i = 0; i < (unsigned __int16)qword_140098900; ++i )
+  v16 = qword_140098900[0];
+  for ( i = 0; i < LOWORD(qword_140098900[0]); ++i )
   {
     if ( v14 < IoPerfLatencyLevels[i] )
     {

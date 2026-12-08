@@ -18,7 +18,7 @@ __int64 VirtualDesktopTabletModePolicy_CreateInstance(int a1, ...)
   int v2; // eax
   int CanCastTo; // ebx
   _DWORD *v4; // rcx
-  _DWORD *v5; // r9
+  GUID *v5; // r9
   _DWORD *v6; // rcx
   const struct _GUID *v7; // r9
   unsigned __int64 v9; // r9
@@ -27,17 +27,17 @@ __int64 VirtualDesktopTabletModePolicy_CreateInstance(int a1, ...)
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   int v13; // [rsp+50h] [rbp+20h] BYREF
   __int64 v14; // [rsp+58h] [rbp+28h] BYREF
-  va_list va; // [rsp+58h] [rbp+28h]
-  __int64 v16; // [rsp+60h] [rbp+30h] BYREF
-  va_list va1; // [rsp+60h] [rbp+30h]
-  __int64 v18; // [rsp+68h] [rbp+38h] BYREF
-  va_list va2; // [rsp+68h] [rbp+38h]
-  __int64 v20; // [rsp+70h] [rbp+40h] BYREF
-  va_list va3; // [rsp+70h] [rbp+40h]
-  __int64 *v22; // [rsp+78h] [rbp+48h] BYREF
-  va_list va4; // [rsp+78h] [rbp+48h]
-  void **v24; // [rsp+80h] [rbp+50h]
+  __int64 v15; // [rsp+60h] [rbp+30h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+38h] BYREF
+  __int64 v17; // [rsp+70h] [rbp+40h] BYREF
+  __int64 *v18; // [rsp+78h] [rbp+48h] BYREF
+  void **v19; // [rsp+80h] [rbp+50h]
   va_list va5; // [rsp+88h] [rbp+58h] BYREF
+  va_list va; // [rsp+58h] [rbp+28h]
+  va_list va1; // [rsp+60h] [rbp+30h]
+  va_list va2; // [rsp+68h] [rbp+38h]
+  va_list va3; // [rsp+70h] [rbp+40h]
+  va_list va4; // [rsp+78h] [rbp+48h]
 
   va_start(va5, a1);
   va_start(va4, a1);
@@ -47,18 +47,18 @@ __int64 VirtualDesktopTabletModePolicy_CreateInstance(int a1, ...)
   va_start(va, a1);
   v14 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v16 = va_arg(va2, _QWORD);
+  v15 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v18 = va_arg(va3, _QWORD);
+  v16 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v20 = va_arg(va4, _QWORD);
+  v17 = va_arg(va4, _QWORD);
   va_copy(va5, va4);
   va_arg(va5, _QWORD);
-  v24 = va_arg(va5, void **);
+  v19 = va_arg(va5, void **);
   v13 = a1;
-  v1 = v24;
-  *v24 = 0LL;
-  v22 = 0LL;
+  v1 = v19;
+  *v19 = 0LL;
+  v18 = 0LL;
   Microsoft::WRL::ComPtr<ScreenManager>::InternalRelease((volatile int **)va4);
   v2 = Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopTabletModePolicy,VirtualDesktopTabletModePolicy,enum _TABLETMODESTATE &,IVirtualDesktopCollection * &,IVirtualDesktopManagerPrivate * &,IVirtualDesktopVisibilityPolicy * &,IVirtualDesktopLock * &>(
          (__int64 **)va4,
@@ -83,21 +83,21 @@ LABEL_16:
   *v1 = 0LL;
   if ( InlineIsEqualGUID(&GUID_1a147df6_551e_4e5a_b227_8a9ad37f7f78, &GUID_00000000_0000_0000_c000_000000000046) )
   {
-    v11 = v22;
-    *v1 = v22;
+    v11 = v18;
+    *v1 = v18;
     (*(void (__fastcall **)(__int64 *))(*v11 + 8))(v11);
     CanCastTo = 0;
     goto LABEL_11;
   }
   if ( InlineIsEqualGUID(v4, v5) || InlineIsEqualGUID(v6, &GUID_56b32065_0bb3_42e2_975d_a559de1316e8) )
   {
-    *v1 = v22;
+    *v1 = v18;
     CanCastTo = 0;
 LABEL_10:
     (*(void (__fastcall **)(void *))(*(_QWORD *)*v1 + 8LL))(*v1);
     goto LABEL_11;
   }
-  CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v22 + 1), v7, v1);
+  CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v18 + 1), v7, v1);
   if ( CanCastTo == -2147467262 )
   {
     CanCastTo = -2147467262;

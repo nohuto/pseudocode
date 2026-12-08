@@ -13,6 +13,6 @@ __int64 __fastcall CStorageLibraryUI::QueryInterface(__int64 this, __int64 a2, _
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Storage::IStorageLibrary,IInitializeWithItem,Windows::Internal::AddFolderSuggestion::IAddFolderSuggestionUI>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

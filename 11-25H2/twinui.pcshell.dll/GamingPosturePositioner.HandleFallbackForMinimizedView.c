@@ -40,7 +40,7 @@ void __fastcall GamingPosturePositioner::HandleFallbackForMinimizedView(
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v7);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 133,
-    (__int64)a2);
+    a2);
   GamingPosturePositioner::ReleasePrimaryView(this, 0, 0);
   GamingPosturePositioner::HandleViewFallback(this, 1);
 }

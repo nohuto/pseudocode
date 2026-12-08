@@ -22,8 +22,8 @@ _QWORD *__fastcall std::_Tree_node<std::pair<std::wstring const,std::wstring>,vo
   v8[0] = a1;
   size_of = std::_Get_size_of_n<96>(1uLL);
   v6 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  std::wstring::wstring((__int64)(v6 + 4), a3);
-  std::wstring::wstring((__int64)(v6 + 8), a3 + 32);
+  std::wstring::wstring((__int64)(v6 + 4), (_RTL_CRITICAL_SECTION *)a3);
+  std::wstring::wstring((__int64)(v6 + 8), (_RTL_CRITICAL_SECTION *)(a3 + 32));
   *v6 = a2;
   v6[1] = a2;
   v6[2] = a2;

@@ -229,7 +229,7 @@ LABEL_51:
     }
     v42 = 0LL;
     GetAt = a4->lpVtbl->GetAt;
-    v33 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v42);
+    v33 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v42);
     v34 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))GetAt)(
             a4,
             0LL,
@@ -276,7 +276,7 @@ LABEL_51:
   }
   v43 = 0LL;
   v18 = a4->lpVtbl->GetAt;
-  v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v43);
+  v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v43);
   v20 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))v18)(
           a4,
           0LL,

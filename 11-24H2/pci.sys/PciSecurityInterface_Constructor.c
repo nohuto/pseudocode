@@ -36,8 +36,8 @@ __int64 __fastcall PciSecurityInterface_Constructor(
   *(_OWORD *)(a5 + 32) = 0LL;
   *(_DWORD *)a5 = 131120;
   *(_QWORD *)(a5 + 8) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciInterface_Noop);
-  PciGetDriverProxyEndpoint((_QWORD *)(v6 + 24), v7);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16), (__int64)PciInterface_Noop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v6 + 24), v7);
   if ( *(_DWORD *)(v10 + 2172) >= v11 )
   {
     *(_DWORD *)(v8 + 32) |= 1u;
@@ -58,6 +58,8 @@ __int64 __fastcall PciSecurityInterface_Constructor(
       *(_DWORD *)(v8 + 36) = v14 | 0x40000;
     }
   }
-  PciGetDriverProxyEndpoint((_QWORD *)(v8 + 40), (__int64)PciSecurityInterface_SetAcs);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v8 + 40),
+    (__int64)PciSecurityInterface_SetAcs);
   return 0LL;
 }

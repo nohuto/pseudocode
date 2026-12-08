@@ -20,8 +20,8 @@ __int64 __fastcall SwitchItemCollection::_AddViewItem(RTL_SRWLOCK *this, RTL_SRW
   unsigned int v4; // esi
   int (__fastcall *v5)(RTL_SRWLOCK *, GUID *, __int64 *); // rbx
   __int64 *v6; // rax
-  __int64 v7; // rbx
-  int (__fastcall *v8)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  int (__fastcall *v8)(IUnknownVtbl *, __int64 *); // rdi
   int v9; // eax
   struct IApplicationView *v10; // rdx
   int v11; // ebx
@@ -29,24 +29,24 @@ __int64 __fastcall SwitchItemCollection::_AddViewItem(RTL_SRWLOCK *this, RTL_SRW
   __int64 (__fastcall *v13)(PVOID, RTL_SRWLOCK *, _QWORD, GUID *, int *); // rbx
   __int64 v14; // rdx
   int v16[2]; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-8h] BYREF
+  struct IUnknown v17; // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
   int v19; // [rsp+78h] [rbp+38h] BYREF
   int v20; // [rsp+80h] [rbp+40h] BYREF
   __int64 v21; // [rsp+88h] [rbp+48h] BYREF
 
   v4 = 0;
-  v17 = 0LL;
+  v17.lpVtbl = 0LL;
   v5 = *(int (__fastcall **)(RTL_SRWLOCK *, GUID *, __int64 *))a2->Ptr;
   v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v17);
   if ( v5(a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v6) >= 0 )
   {
     v21 = 0LL;
     v19 = 0;
-    v7 = v17;
-    v8 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v17 + 24LL);
+    lpVtbl = v17.lpVtbl;
+    v8 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v17.lpVtbl->QueryInterface + 3);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
-    if ( v8(v7, &v21) < 0 || (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v21 + 56LL))(v21, &v19) < 0 || !v19 )
+    if ( v8(lpVtbl, &v21) < 0 || (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v21 + 56LL))(v21, &v19) < 0 || !v19 )
     {
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
       goto LABEL_18;
@@ -97,6 +97,6 @@ LABEL_16:
     goto LABEL_16;
   }
 LABEL_18:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
   return v4;
 }

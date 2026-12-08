@@ -28,8 +28,8 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
   struct IUnknown *v7; // rdx
   int NetworkConnectivityLevel; // r14d
   int v9; // r12d
-  __int64 v10; // rdi
-  __int64 (__fastcall *v11)(__int64, _QWORD, void **); // rbx
+  IUnknownVtbl *lpVtbl; // rdi
+  __int64 (__fastcall *v11)(IUnknownVtbl *, _QWORD, void **); // rbx
   void **v12; // rax
   signed int v13; // eax
   signed int v14; // eax
@@ -37,7 +37,7 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
   const WCHAR *v17; // rax
   signed int v18; // eax
   __int64 v19; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v20; // [rsp+28h] [rbp-28h] BYREF
+  struct IUnknown v20; // [rsp+28h] [rbp-28h] BYREF
   __int64 v21; // [rsp+30h] [rbp-20h] BYREF
   __int128 v22; // [rsp+38h] [rbp-18h]
   volatile signed __int32 *v23; // [rsp+90h] [rbp+40h] BYREF
@@ -63,12 +63,12 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
     v19 = 0LL;
     v9 = v5 | 4;
     LODWORD(v23) = v9;
-    v10 = v20;
+    lpVtbl = v20.lpVtbl;
     LODWORD(v21) = 0;
     v22 = 0LL;
-    v11 = *(__int64 (__fastcall **)(__int64, _QWORD, void **))(*(_QWORD *)v20 + 48LL);
+    v11 = (__int64 (__fastcall *)(IUnknownVtbl *, _QWORD, void **))*((_QWORD *)v20.lpVtbl->QueryInterface + 6);
     v12 = winrt::put_abi((winrt *)&v19, v7);
-    v13 = v11(v10, v6, v12);
+    v13 = v11(lpVtbl, v6, v12);
     winrt::check_hresult((signed int *)&v24, v13, (unsigned int *)&v21);
     v23 = 0LL;
     LODWORD(v21) = 0;

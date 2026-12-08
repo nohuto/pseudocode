@@ -22,12 +22,12 @@ __int64 __fastcall CAutoplayDialog::_OnNewContentType(CAutoplayDialog *this, __i
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v3 = a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
     ppv = *((_DWORD *)this + 88);
-    WPP_SF_DD(*((_QWORD *)WPP_GLOBAL_Control + 7), a2, a3, a2, ppv);
+    WPP_SF_DD(WPP_GLOBAL_Control[1].Logger, a2, a3, a2, ppv);
   }
   *((_DWORD *)this + 88) |= v3;
   CAutoPlayHandlerChooser::AppendID(this, 0LL, *((_DWORD *)this + 88));

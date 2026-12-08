@@ -79,7 +79,7 @@ char PspInitializeThunkContext()
       memset_0(&ContextLength.R13, 0, sizeof(_CONTEXT));
       --CurrentThread->SpecialApcDisable;
       PspCallThreadNotifyRoutines(CurrentThread, 1, 1);
-      LODWORD(v5) = PspGetContextThreadInternal((__int64)CurrentThread, (__int64)&ContextLength, 0, 1, 0);
+      LODWORD(v5) = PspGetContextThreadInternal(CurrentThread, (__int64)&ContextLength, 0, 1, 0);
       v6 = (int)v5;
       if ( (int)v5 >= 0 )
       {
@@ -97,7 +97,7 @@ char PspInitializeThunkContext()
         LODWORD(ContextLength.R11) = Rsp - (v10 + 1232);
         HIDWORD(ContextLength.R11) = LODWORD(ContextLength.Rsp) - Rsp;
         ContextLength.FltSave.FloatRegisters[5].High = v10 - 40;
-        PspCreateUserContext((__int64)&ContextLength.R13, 0, qword_140FC2568, v10, (__int64)PspSystemDlls[0][4]);
+        PspCreateUserContext((_CONTEXT *)&ContextLength.R13, 0, qword_140FC2568, v10, (__int64)PspSystemDlls[0][4]);
         Process = (__int64)CurrentThread->ApcState.Process;
         v14 = *(_QWORD *)(Process + 360);
         if ( v14 )
@@ -132,8 +132,8 @@ char PspInitializeThunkContext()
     *(_DWORD *)&ContextLength.SegCs = 0;
     ContextLength.P6Home = 0LL;
     v16 = -320LL - (unsigned int)KiGetTrapFrameApxStateLength();
-    v17 = (volatile void *)(PspGetBaseTrapFrame((__int64)CurrentThread, 0LL) + v16);
-    BaseTrapFrame = PspGetBaseTrapFrame((__int64)CurrentThread, 0LL);
+    v17 = (volatile void *)(PspGetBaseTrapFrame(CurrentThread, 0LL) + v16);
+    BaseTrapFrame = PspGetBaseTrapFrame(CurrentThread, 0LL);
     LOBYTE(v5) = KiDispatchException((int *)&ContextLength.P5Home, v17, BaseTrapFrame, 1, 0);
   }
   return (char)v5;

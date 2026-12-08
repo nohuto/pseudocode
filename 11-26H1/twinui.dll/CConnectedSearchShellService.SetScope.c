@@ -16,7 +16,7 @@ __int64 __fastcall CConnectedSearchShellService::SetScope(RTL_SRWLOCK *this, con
   __int64 v4; // rcx
   int ActiveSRVImpressionData; // ebx
   struct CImpressionData *v6; // rbx
-  const wchar_t *v7; // rdx
+  const unsigned __int16 *v7; // rdx
   struct CImpressionData *v9; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v10; // [rsp+40h] [rbp+18h] BYREF
 
@@ -35,7 +35,7 @@ __int64 __fastcall CConnectedSearchShellService::SetScope(RTL_SRWLOCK *this, con
     ActiveSRVImpressionData = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                 (LPVOID *)v6 + 37,
                                 (__int64)v7,
-                                0xFFFFFFFFFFFFFFFFuLL);
+                                (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v10);
   }
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )

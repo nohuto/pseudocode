@@ -10,7 +10,7 @@
  *     ObQueryNameStringMode
  */
 
-__int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int16 a3, _WORD *a4)
+__int64 __fastcall IopGetRelatedFileName(__int64 a1, UNICODE_STRING *a2, unsigned __int16 a3, _WORD *a4)
 {
   struct _IRP *v4; // rsi
   int v5; // r12d
@@ -22,8 +22,8 @@ __int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int1
   unsigned int v14; // ebp
   int FileInformation; // eax
   unsigned int v16; // ecx
-  PVOID v17; // rax
-  _DWORD v19[4]; // [rsp+30h] [rbp-38h] BYREF
+  wchar_t *v17; // rax
+  ULONG v19[4]; // [rsp+30h] [rbp-38h] BYREF
 
   v4 = 0LL;
   v5 = a3;
@@ -46,7 +46,7 @@ __int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int1
     {
       return (unsigned int)-1073741670;
     }
-    NameStringMode = ObQueryNameStringMode(*(_QWORD *)(a1 + 8), (_DWORD)Pool2, v10, (unsigned int)v19, 0);
+    NameStringMode = ObQueryNameStringMode(*(struct _FILE_OBJECT **)(a1 + 8), (__int64)Pool2, v10, v19, 0);
     v13 = NameStringMode;
     v10 = v19[0] + 8;
     if ( a4 )
@@ -85,14 +85,14 @@ __int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int1
       v16 = v5 + *(_DWORD *)&v4->Type + *(unsigned __int16 *)v6;
       if ( v16 < 0xFFFF )
       {
-        *(_WORD *)(a2 + 2) = v16;
-        *(_WORD *)a2 = v16 - v5;
-        v17 = ExAllocatePool2(POOL_FLAG_PAGED, v16, 'cFoI');
-        *(_QWORD *)(a2 + 8) = v17;
+        a2->MaximumLength = v16;
+        a2->Length = v16 - v5;
+        v17 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v16, 'cFoI');
+        a2->Buffer = v17;
         if ( v17 )
         {
           memmove(v17, v6[1], *(unsigned __int16 *)v6);
-          memmove((void *)(*(_QWORD *)(a2 + 8) + *(unsigned __int16 *)v6), &v4->Size + 1, *(unsigned int *)&v4->Type);
+          memmove((char *)a2->Buffer + *(unsigned __int16 *)v6, &v4->Size + 1, *(unsigned int *)&v4->Type);
         }
         else
         {

@@ -68,7 +68,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Han
   __int64 *v3; // r15
   __int64 v4; // r8
   __m128i v5; // xmm1
-  __int64 *v6; // r9
+  RTL_SRWLOCK *v6; // r9
   __int64 *v7; // rax
   bool v8; // zf
   char v9; // al
@@ -85,11 +85,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Han
   _QWORD *v20; // rax
   _OWORD *v21; // r10
   const ITEMIDLIST *v22; // r8
-  __int64 *v23; // rax
+  HSTRING_HEADER *v23; // rax
   int v24; // eax
   WCHAR *v25; // rax
   winrt::hstring *v26; // r9
-  __int64 *v27; // rax
+  HSTRING_HEADER *v27; // rax
   __int64 v28; // r15
   _QWORD *v29; // rax
   char v30; // r8
@@ -157,7 +157,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Han
           if ( !*(_QWORD *)(a1 + 1073)
             || (v49 = *v3,
                 v5 = *(__m128i *)PinRequestContext::RequestorBestAvailableAppId(v49, (_OWORD *)(a1 + 464)),
-                v7 = winrt::hstring::operator std::basic_string_view<unsigned short>(v6, (_QWORD *)(a1 + 480)),
+                v7 = winrt::hstring::operator std::basic_string_view<unsigned short>(v6, (HSTRING_HEADER *)(a1 + 480)),
                 v8 = std::_Traits_equal<std::char_traits<unsigned short>>(
                        *v7,
                        v7[1],
@@ -265,9 +265,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Han
                   (_QWORD *)(a1 + 664),
                   (_QWORD *)(a1 + 24));
           *(_OWORD *)(a1 + 1008) = *v21;
-          v23 = (__int64 *)PinOperationContext::Create((const WCHAR *)(a1 + 680), (__int64)v20, v22, a1 + 1008);
+          v23 = (HSTRING_HEADER *)PinOperationContext::Create((const WCHAR *)(a1 + 680), (__int64)v20, v22, a1 + 1008);
           v13 = (_QWORD *)(a1 + 584);
-          std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 584), v23);
+          std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 584), v23);
           if ( *(_QWORD *)(a1 + 688) )
           {
             std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 688));
@@ -297,12 +297,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Han
           v25 = (WCHAR *)std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(
                            (_QWORD *)(a1 + 712),
                            (_QWORD *)(a1 + 24));
-          v27 = (__int64 *)PinOperationContext::Create(
-                             (const WCHAR *)(a1 + 728),
-                             v25,
-                             (winrt::hstring *)(a1 + 1073),
-                             v26);
-          std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 584), v27);
+          v27 = (HSTRING_HEADER *)PinOperationContext::Create(
+                                    (const WCHAR *)(a1 + 728),
+                                    v25,
+                                    (winrt::hstring *)(a1 + 1073),
+                                    v26);
+          std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 584), v27);
           if ( *(_QWORD *)(a1 + 736) )
           {
             std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 736));

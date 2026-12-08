@@ -41,7 +41,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityForCreate(__int64 a1,
          IoFileObjectType,
          *(PSECURITY_DESCRIPTOR *)(v6 + 64),
          (PSECURITY_DESCRIPTOR)(*(_QWORD *)(a2 + 208) + 28LL));
-  if ( NtfsEffectiveMode(*(_QWORD *)(a1 + 104)) )
+  if ( NtfsEffectiveMode(*(PIRP *)(a1 + 104)) )
   {
     AutoInheritFlags = v7 | 0x6000;
   }

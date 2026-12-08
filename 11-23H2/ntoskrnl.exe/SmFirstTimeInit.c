@@ -31,7 +31,7 @@
 
 __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
 {
-  volatile signed __int64 *v3; // r14
+  _EX_RUNDOWN_REF *v3; // r14
   struct _KTHREAD *CurrentThread; // rax
   __int64 v8; // rdx
   __int64 v9; // r8
@@ -39,28 +39,27 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
   int v11; // eax
   int v12; // eax
   int v13; // eax
-  int MinimalProcess; // edi
+  int Pool; // edi
   __int64 v16; // r15
   __int64 v17; // rdi
-  int v18; // r9d
-  int v19; // r15d
+  int v18; // r15d
   HANDLE Handle; // [rsp+60h] [rbp-39h] BYREF
-  unsigned int v21; // [rsp+68h] [rbp-31h] BYREF
+  unsigned int v20; // [rsp+68h] [rbp-31h] BYREF
   PVOID Object; // [rsp+70h] [rbp-29h] BYREF
-  __int128 v23; // [rsp+78h] [rbp-21h] BYREF
-  _OWORD v24[3]; // [rsp+88h] [rbp-11h] BYREF
-  unsigned int v25[4]; // [rsp+B8h] [rbp+1Fh] BYREF
+  __int128 v22; // [rsp+78h] [rbp-21h] BYREF
+  _OWORD v23[3]; // [rsp+88h] [rbp-11h] BYREF
+  unsigned int v24[4]; // [rsp+B8h] [rbp+1Fh] BYREF
 
   Handle = 0LL;
-  v3 = (volatile signed __int64 *)(a1 + 1992);
-  v25[2] = 1048596;
-  memset(v24, 0, sizeof(v24));
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 1992);
+  v24[2] = 1048596;
+  memset(v23, 0, sizeof(v23));
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 1992), 0);
   if ( *(PVOID *)(a1 + 1936) != PspSystemPartition && !*(_QWORD *)(a1 + 1944) )
   {
-    MinimalProcess = -1073741394;
+    Pool = -1073741394;
     goto LABEL_13;
   }
   v10 = *(_DWORD *)(a1 + 1984);
@@ -68,7 +67,7 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
   {
     if ( v10 != a3 )
     {
-      MinimalProcess = -1073741217;
+      Pool = -1073741217;
       goto LABEL_13;
     }
   }
@@ -78,8 +77,8 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
   }
   if ( (*(_DWORD *)(a1 + 1976) & 8) == 0 )
   {
-    MinimalProcess = SmRegistrationCtxStart((_QWORD *)(a1 + 2688));
-    if ( MinimalProcess < 0 )
+    Pool = SmRegistrationCtxStart((_QWORD *)(a1 + 2688));
+    if ( Pool < 0 )
     {
       goto LABEL_13;
     }
@@ -89,33 +88,32 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
   {
     if ( !(unsigned int)MmStoreCheckPagefiles(*(__int64 **)(a1 + 1936)) )
     {
-      MinimalProcess = -1073741637;
+      Pool = -1073741637;
       goto LABEL_13;
     }
     v16 = *(_QWORD *)(a1 + 1936);
     v17 = *(_QWORD *)(v16 + 112);
-    KiStackAttachProcess((_KPROCESS *)v17, 0, (__int64)v24);
-    LOBYTE(v18) = *(_BYTE *)(v17 + 2170);
-    MinimalProcess = PsCreateMinimalProcess(
-                       v17,
-                       (unsigned int)&unk_140C034C8,
-                       0,
-                       v18,
-                       0LL,
-                       0,
-                       16,
-                       0LL,
-                       *(_QWORD *)(a1 + 1944),
-                       v16,
-                       (__int64)&Handle);
-    KiUnstackDetachProcess((__int64 *)v24, 0);
-    if ( MinimalProcess < 0 )
+    KiStackAttachProcess((_KPROCESS *)v17, 0, (__int64)v23);
+    Pool = PsCreateMinimalProcess(
+             (PEPROCESS)v17,
+             &qword_140C034C8,
+             0LL,
+             *(_BYTE *)(v17 + 2170),
+             0LL,
+             0,
+             16,
+             0LL,
+             *(_EJOB **)(a1 + 1944),
+             v16,
+             &Handle);
+    KiUnstackDetachProcess((__int64 *)v23, 0);
+    if ( Pool < 0 )
     {
       goto LABEL_13;
     }
     Object = 0LL;
-    MinimalProcess = ObReferenceObjectByHandle(Handle, 0, 0LL, 0, &Object, 0LL);
-    if ( MinimalProcess < 0 )
+    Pool = ObReferenceObjectByHandle(Handle, 0, 0LL, 0, &Object, 0LL);
+    if ( Pool < 0 )
     {
       ZwClose(Handle);
       goto LABEL_13;
@@ -127,16 +125,16 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
   v11 = *(_DWORD *)(a1 + 1976);
   if ( (v11 & 2) == 0 )
   {
-    v19 = *(_DWORD *)(a1 + 1984);
+    v18 = *(_DWORD *)(a1 + 1984);
     *(_QWORD *)(a1 + 1872) = *(_QWORD *)(a1 + 2000);
-    MinimalProcess = SMKM_STORE_MGR<SM_TRAITS>::SmStorePrepare((LONG *)a1);
-    if ( MinimalProcess < 0
+    Pool = SMKM_STORE_MGR<SM_TRAITS>::SmStorePrepare((LONG *)a1);
+    if ( Pool < 0
       || (*(_DWORD *)(a1 + 1856) & 0x20) != 0
-      && (MinimalProcess = SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxStart(a1 + 1264, a1, v19), MinimalProcess < 0) )
+      && (Pool = SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxStart(a1 + 1264, a1, v18), Pool < 0) )
     {
-      v23 = *(_OWORD *)(a1 + 1856);
+      v22 = *(_OWORD *)(a1 + 1856);
       SMKM_STORE_MGR<SM_TRAITS>::SmCleanup(a1);
-      SMKM_STORE_MGR<SM_TRAITS>::SmInitialize(a1, &v23);
+      SMKM_STORE_MGR<SM_TRAITS>::SmInitialize(a1, &v22);
       SmTerminateStoreProcess(a1);
       goto LABEL_13;
     }
@@ -151,7 +149,7 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
                                                            1LL))) & 0x10;
     if ( (*(_DWORD *)(a1 + 1976) & 0x10) == 0 )
     {
-      MinimalProcess = -1073741670;
+      Pool = -1073741670;
       goto LABEL_13;
     }
   }
@@ -162,32 +160,32 @@ __int64 __fastcall SmFirstTimeInit(__int64 a1, int a2, int a3)
     {
       goto LABEL_10;
     }
-    MinimalProcess = -1073741800;
+    Pool = -1073741800;
   }
   else
   {
-    v21 = (a2 & 0xFFFF000 | 0x10000300u) >> 8;
-    v25[1] = v21 & 0xFFFF0 | 0x100002;
-    v25[0] = v21 & 0xFFFF0 | 0x100005;
-    MinimalProcess = SmFpPreAllocate((PEX_SPIN_LOCK)(a1 + 2720), v25, 3u);
-    if ( MinimalProcess < 0 )
+    v20 = (a2 & 0xFFFF000 | 0x10000300u) >> 8;
+    v24[1] = v20 & 0xFFFF0 | 0x100002;
+    v24[0] = v20 & 0xFFFF0 | 0x100005;
+    Pool = SmFpPreAllocate((PEX_SPIN_LOCK)(a1 + 2720), v24, 3u);
+    if ( Pool < 0 )
     {
       goto LABEL_13;
     }
-    MinimalProcess = SmFpPreAllocate((PEX_SPIN_LOCK)(a1 + 2840), &v21, 1u);
-    if ( MinimalProcess >= 0 )
+    Pool = SmFpPreAllocate((PEX_SPIN_LOCK)(a1 + 2840), &v20, 1u);
+    if ( Pool >= 0 )
     {
       *(_DWORD *)(a1 + 1980) = a2;
 LABEL_10:
       v13 = *(_DWORD *)(a1 + 1976);
       if ( (v13 & 0x20) == 0 )
       {
-        MinimalProcess = ExpPartitionCreatePool(
-                           *(_QWORD *)(*(_QWORD *)(a1 + 1936) + 16LL),
-                           1LL,
-                           16LL,
-                           (unsigned int *)(a1 + 2048));
-        if ( MinimalProcess < 0 )
+        Pool = ExpPartitionCreatePool(
+                 *(_QWORD *)(*(_QWORD *)(a1 + 1936) + 16LL),
+                 1LL,
+                 16LL,
+                 (unsigned int *)(a1 + 2048));
+        if ( Pool < 0 )
         {
           goto LABEL_13;
         }
@@ -196,30 +194,30 @@ LABEL_10:
       }
       if ( (v13 & 1) == 0 )
       {
-        MinimalProcess = MmStoreRegister(
-                           *(__int64 **)(a1 + 1936),
-                           v8,
-                           v9,
-                           *(_QWORD *)(a1 + 2008),
-                           (*(_DWORD *)(a1 + 2064) >> 7) & 1);
-        if ( MinimalProcess < 0 )
+        Pool = MmStoreRegister(
+                 *(__int64 **)(a1 + 1936),
+                 v8,
+                 v9,
+                 *(_QWORD *)(a1 + 2008),
+                 (*(_DWORD *)(a1 + 2064) >> 7) & 1);
+        if ( Pool < 0 )
         {
           goto LABEL_13;
         }
         *(_DWORD *)(a1 + 1976) |= 1u;
       }
-      MinimalProcess = 0;
+      Pool = 0;
       goto LABEL_13;
     }
     SmFpCleanup(a1 + 2720);
     SmFpInitialize(a1 + 2720, a1);
   }
 LABEL_13:
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
   KeLeaveCriticalRegion();
-  return (unsigned int)MinimalProcess;
+  return (unsigned int)Pool;
 }

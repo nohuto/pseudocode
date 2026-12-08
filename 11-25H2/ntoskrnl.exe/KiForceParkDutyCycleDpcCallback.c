@@ -25,7 +25,7 @@ unsigned __int8 __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, __int64 a
   int v5; // r14d
   int v6; // r12d
   char v7; // al
-  unsigned __int8 *v8; // rsi
+  _KI_RESCHEDULE_CONTEXT *v8; // rsi
   char v9; // bl
   __int64 i; // rbx
   __int64 v11; // rcx
@@ -35,7 +35,7 @@ unsigned __int8 __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, __int64 a
   __int64 v15; // [rsp+68h] [rbp+38h] BYREF
 
   v15 = 0LL;
-  result = (unsigned __int8)KiAcquirePrcbLocksForIsolationUnit(a2, 1, (unsigned __int64 *)&v15);
+  result = (unsigned __int8)KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)a2, 1, (unsigned __int64 *)&v15);
   v4 = *(_QWORD *)(a2 + 34544);
   v5 = *(_DWORD *)(v4 + 340);
   *(_DWORD *)(v4 + 340) = 0;
@@ -67,29 +67,29 @@ unsigned __int8 __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, __int64 a
   {
     v7 |= 0x20u;
   }
-  v8 = *(unsigned __int8 **)(a2 + 14312);
+  v8 = *(_KI_RESCHEDULE_CONTEXT **)(a2 + 14312);
   *(_BYTE *)(a2 + 35) = v7;
-  memset_0(v8, 0, 0xF0uLL);
-  KiStartRescheduleContext((__int64)v8, &v15, 0LL);
+  memset_0(v8, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
+  KiStartRescheduleContext(v8, &v15, 0LL);
   if ( v5 == 3 )
   {
     KiAdjustRescheduleContextForParking((__int64)v8, (_KTHREAD *)a2);
   }
   v14[0].Next = 0LL;
-  KiSearchForNewThreadsForRescheduleContext(v8, (__int64 *)v14);
-  v9 = KiCommitRescheduleContext(v8, (struct _KPRCB *)a2, 0, v14);
+  KiSearchForNewThreadsForRescheduleContext(&v8->ProcessorCount, (__int64 *)v14);
+  v9 = KiCommitRescheduleContext(&v8->ProcessorCount, (struct _KPRCB *)a2, 0, v14);
   KiReleasePrcbLocksForIsolationUnit(&v15);
   if ( v9 )
   {
-    for ( i = 0LL; (unsigned int)i < *v8; i = (unsigned int)(i + 1) )
+    for ( i = 0LL; (unsigned int)i < v8->ProcessorCount; i = (unsigned int)(i + 1) )
     {
       KiCompleteRescheduleContextEntry(
-        (struct _KI_RESCHEDULE_CONTEXT_ENTRY *)&v8[32 * i + 16 + 8 * (unsigned int)i],
+        (struct _KI_RESCHEDULE_CONTEXT_ENTRY *)((char *)v8->ProcessorEntries + 32 * i + 8 * (unsigned int)i),
         (struct _KPRCB *)a2,
         0LL,
         0LL);
     }
-    KiFlushSoftwareInterruptBatch((char *)(a2 + 13784));
+    KiFlushSoftwareInterruptBatch((_KSOFTWARE_INTERRUPT_BATCH *)(a2 + 13784));
   }
   result = KiProcessDeferredReadyList((struct _KPRCB *)a2, (__int64 *)v14, 2u);
   if ( v5 == 2 )

@@ -23,7 +23,7 @@ NDIS_STATUS __fastcall IppPacketizeDatagramsForHeaderBuild(__int64 a1)
   _NET_BUFFER *Alignment; // r15
   NDIS_STATUS result; // eax
   int Header; // eax
-  int v13; // edi
+  NDIS_STATUS v13; // edi
   int v14; // ecx
   char v15; // al
   __int64 v16; // rdi
@@ -193,7 +193,7 @@ LABEL_4:
     }
     if ( (int *)v7 == &Ipv4Global )
     {
-      Ipv4pFillPacketChecksum((__int64)Alignment);
+      Ipv4pFillPacketChecksum(Alignment);
     }
     Alignment = (_NET_BUFFER *)Alignment->Link.Alignment;
   }

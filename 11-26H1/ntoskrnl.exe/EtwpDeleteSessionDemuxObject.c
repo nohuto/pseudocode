@@ -23,8 +23,8 @@ void __fastcall EtwpDeleteSessionDemuxObject(_QWORD *a1)
   AutoBoost *v6; // rax
   void *v7; // rdx
   AutoBoost *v8; // rsi
-  __int64 v9; // rax
-  _QWORD *v10; // rcx
+  _QWORD *v9; // rax
+  _QWORD **v10; // rcx
   unsigned __int64 v11; // rax
   signed __int64 v12; // r8
   __int64 v13; // rtt
@@ -52,13 +52,13 @@ void __fastcall EtwpDeleteSessionDemuxObject(_QWORD *a1)
         *((_BYTE *)v8 + 10) = 1;
       }
     }
-    v9 = *a1;
-    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v10 = (_QWORD *)a1[1], (_QWORD *)*v10 != a1) )
+    v9 = (_QWORD *)*a1;
+    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v10 = (_QWORD **)a1[1], *v10 != a1) )
     {
       __fastfail(3u);
     }
     *v10 = v9;
-    *(_QWORD *)(v9 + 8) = v10;
+    v9[1] = v10;
     a1[3] = 0LL;
     if ( v1[1].Children[1] == (_RTL_BALANCED_NODE *)&v1[1].Right )
     {
@@ -76,7 +76,7 @@ void __fastcall EtwpDeleteSessionDemuxObject(_QWORD *a1)
       || (v13 = *(_QWORD *)(v3 + 4368),
           v13 != _InterlockedCompareExchange64((volatile signed __int64 *)(v3 + 4368), v12, v11)) )
     {
-      ExfReleasePushLock((_QWORD *)(v3 + 4368));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(v3 + 4368));
     }
     KeAbPostRelease(v3 + 4368);
     KeLeaveCriticalRegion();

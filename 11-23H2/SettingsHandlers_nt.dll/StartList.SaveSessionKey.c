@@ -57,24 +57,28 @@ void __fastcall StartList::SaveSessionKey(StartList *this)
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(&v19);
     StartList::BuildConfigString((__int64 *)&v19, (_QWORD **)this + 12);
     v10 = ATL::CRegKey::SetStringValue(v18, L"SecureConfiguration", (const BYTE *)v19);
-    if ( v10 && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( v10
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v10);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Au, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v10);
     }
     StartList::BuildConfigString((__int64 *)&v19, (_QWORD **)this + 6);
     v11 = v19;
     v12 = ATL::CRegKey::SetStringValue(v18, StartList::_configuration, (const BYTE *)v19);
     if ( v12 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v12);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Bu, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, v12);
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Cu,
         &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids,
         (const HSTRING__ *)v11);
@@ -82,13 +86,13 @@ void __fastcall StartList::SaveSessionKey(StartList *this)
     v9 = (ATL::CStringData *)(v11 - 12);
     goto LABEL_20;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v8 = (const HSTRING__ **)CATUtils::SessionKeyString((ATL::CAtlBaseModule *)&v20);
     v2 = 1;
     LODWORD(v19) = 1;
     LODWORD(v15) = v7;
-    WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, *v8, v15);
+    WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x19u, &WPP_5d172a9a1f6130d08b601377ccdf497b_Traceguids, *v8, v15);
   }
   if ( (v2 & 1) != 0 )
   {

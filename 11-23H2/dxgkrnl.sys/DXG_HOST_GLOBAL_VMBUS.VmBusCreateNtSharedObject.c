@@ -23,7 +23,7 @@
 
 char __fastcall DXG_HOST_GLOBAL_VMBUS::VmBusCreateNtSharedObject(struct DXGPROCESS **a1, __int64 a2)
 {
-  struct DXGADAPTER_VMBUS_PACKET *v2; // r13
+  struct DXGPROCESS **v2; // r13
   char v3; // bl
   _DWORD *v4; // rsi
   DXGSHAREDVMOBJECT *v5; // rax
@@ -57,7 +57,7 @@ char __fastcall DXG_HOST_GLOBAL_VMBUS::VmBusCreateNtSharedObject(struct DXGPROCE
   int v35; // [rsp+F0h] [rbp+77h] BYREF
   __int64 Current; // [rsp+F8h] [rbp+7Fh] BYREF
 
-  v2 = (struct DXGADAPTER_VMBUS_PACKET *)a1;
+  v2 = a1;
   v3 = 0;
   Current = (__int64)DXGPROCESS::GetCurrent((__int64)a1, a2);
   v35 = 0;
@@ -181,7 +181,7 @@ LABEL_27:
 LABEL_28:
           DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v31);
 LABEL_29:
-          v2 = (struct DXGADAPTER_VMBUS_PACKET *)a1;
+          v2 = a1;
           goto LABEL_53;
         }
         v18 = *(_QWORD *)(v16 + 16LL * v15);
@@ -221,7 +221,7 @@ LABEL_42:
           v26 = 4;
         }
         *((_QWORD *)v6 + 1) = v8;
-        v2 = (struct DXGADAPTER_VMBUS_PACKET *)a1;
+        v2 = a1;
         *(_DWORD *)v6 = v26;
         *((_QWORD *)v6 + 2) = v29;
         DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v31, a1[12]);
@@ -305,7 +305,7 @@ LABEL_53:
   {
     DXGSHAREDVMOBJECT::ReleaseReference(v6);
   }
-  VmBusCompletePacket(*((struct VMBPACKETCOMPLETION__ **)v2 + 16), &v35, 4u);
+  VmBusCompletePacket(v2[16], &v35, 4u);
   v3 = 1;
 LABEL_57:
   DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE(&v30);

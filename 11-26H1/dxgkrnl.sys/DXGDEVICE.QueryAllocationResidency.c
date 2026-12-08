@@ -68,7 +68,7 @@ __int64 __fastcall DXGDEVICE::QueryAllocationResidency(
         {
           return 0LL;
         }
-        v14 = v3 ? RtlReadULongFromUser((unsigned int *)&a2->phAllocationList[i]) : a2->phAllocationList[i];
+        v14 = v3 ? RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)&a2->phAllocationList[i]) : a2->phAllocationList[i];
         DXGPROCESS::GetAllocationSafe(*((_QWORD *)this + 5), (DXGALLOCATIONREFERENCE *)&v18, v14);
         if ( !v18 )
         {

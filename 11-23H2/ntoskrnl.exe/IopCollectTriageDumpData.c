@@ -26,7 +26,7 @@ __int64 __fastcall IopCollectTriageDumpData(
   int v11; // [rsp+38h] [rbp-90h]
   int v12; // [rsp+70h] [rbp-58h] BYREF
   unsigned int v13[2]; // [rsp+78h] [rbp-50h] BYREF
-  void *v14; // [rsp+80h] [rbp-48h]
+  PVOID *v14; // [rsp+80h] [rbp-48h]
   unsigned __int64 v15[4]; // [rsp+88h] [rbp-40h] BYREF
 
   v12 = 0;
@@ -38,7 +38,7 @@ __int64 __fastcall IopCollectTriageDumpData(
   MmSnapTriageDumpInformation((__int64)a6, v15);
   v13[0] = IopNumTriageDumpDataBlocks;
   v13[1] = 256;
-  v14 = &IopTriageDumpDataBlocks;
+  v14 = IopTriageDumpDataBlocks;
   result = IoFillTriageDumpBuffer(
              0x3E000u,
              a10,

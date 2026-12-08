@@ -15,7 +15,7 @@ __int64 EtwpInitializeRegistration()
   __int128 v2[8]; // [rsp+30h] [rbp-29h] BYREF
 
   DestinationString = 0LL;
-  KiInitializeMutant((__int64)&EtwpGlobalMutex, 0, 1, 0);
+  KiInitializeMutant(&EtwpGlobalMutex, 0, 1, 0);
   EtwpReplyListLock = 0LL;
   qword_140C31D48 = (__int64)&EtwpReplyListHead;
   EtwpReplyListHead = (__int64)&EtwpReplyListHead;

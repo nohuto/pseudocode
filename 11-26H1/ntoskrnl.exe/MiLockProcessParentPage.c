@@ -18,22 +18,22 @@
 
 __int64 __fastcall MiLockProcessParentPage(_KPROCESS *a1, int a2)
 {
-  __int64 p_Blink; // rdi
+  _KPROCESS *v3; // rdi
   char v4; // bp
   __int64 v5; // r8
   unsigned __int64 v6; // r9
   __int64 v7; // rbx
   __int64 v8; // rdx
-  unsigned int v10; // [rsp+20h] [rbp-58h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+20h] [rbp-58h] BYREF
   _OWORD v11[3]; // [rsp+28h] [rbp-50h] BYREF
 
-  p_Blink = (__int64)&a1[2].ReadyListHead.Blink;
+  v3 = (_KPROCESS *)((char *)a1 + 1024);
   memset(v11, 0, sizeof(v11));
   KiStackAttachProcess(a1, 0, (__int64)v11);
-  v4 = MiLockWorkingSetShared(p_Blink);
-  MiLockPageTableInternal(p_Blink, 0xFFFFF6FB7DBEDF68uLL, 0);
+  v4 = MiLockWorkingSetShared(v3);
+  MiLockPageTableInternal((__int64)v3, 0xFFFFF6FB7DBEDF68uLL, 0);
   v7 = 48 * ((MEMORY[0xFFFFF6FB7DBEDF68] >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-  v10 = 0;
+  v10.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
   {
     do
@@ -51,8 +51,8 @@ __int64 __fastcall MiLockProcessParentPage(_KPROCESS *a1, int a2)
     MiRemoveLockedPageChargeAndDecRef(v7);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  MiUnlockPageTableInternal(p_Blink, 0xFFFFF6FB7DBEDF68uLL);
+  MiUnlockPageTableInternal((__int64)v3, 0xFFFFF6FB7DBEDF68uLL);
   LOBYTE(v8) = v4;
-  MiUnlockWorkingSetShared(p_Blink, v8);
+  MiUnlockWorkingSetShared((__int64)v3, v8);
   return KiUnstackDetachProcess((__int64)v11, 0);
 }

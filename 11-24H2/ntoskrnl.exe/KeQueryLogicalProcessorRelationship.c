@@ -38,7 +38,7 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   ULONG ProcessorIndexFromNumber; // edi
   ULONG v15; // r12d
   struct _KAFFINITY_EX *v16; // r15
-  unsigned __int16 *v17; // rcx
+  struct _KAFFINITY_EX *v17; // rcx
   unsigned int v18; // r14d
   __int64 v19; // r13
   PPROCESSOR_NUMBER v20; // r14
@@ -48,7 +48,7 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   __int64 v25; // r12
   struct _KAFFINITY_EX *Pool2; // rax
   unsigned int *p_Reserved; // rsi
-  __int64 v28; // rsi
+  unsigned __int64 v28; // rsi
   int v29; // eax
   unsigned int v30; // edi
   unsigned int v31; // r13d
@@ -96,7 +96,7 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   unsigned __int16 v73; // r11
   unsigned __int16 Count; // ax
   unsigned __int64 v75; // r10
-  __int64 v76; // r15
+  unsigned __int64 v76; // r15
   unsigned __int16 *v77; // rbx
   __int64 v78; // r8
   __int64 v79; // rdx
@@ -112,11 +112,11 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   int v89; // [rsp+64h] [rbp-9Ch]
   ULONG v90; // [rsp+68h] [rbp-98h]
   ULONG v91; // [rsp+6Ch] [rbp-94h]
-  unsigned __int16 *v92; // [rsp+70h] [rbp-90h]
+  struct _KAFFINITY_EX *v92; // [rsp+70h] [rbp-90h]
   ULONG v93; // [rsp+78h] [rbp-88h]
   struct _KAFFINITY_EX *v94; // [rsp+80h] [rbp-80h]
   struct _KAFFINITY_EX *v95; // [rsp+88h] [rbp-78h]
-  __int128 v96; // [rsp+90h] [rbp-70h] BYREF
+  unsigned __int128 v96; // [rsp+90h] [rbp-70h] BYREF
   struct _KAFFINITY_EX *v97; // [rsp+A0h] [rbp-60h]
   struct _KAFFINITY_EX *v98; // [rsp+A8h] [rbp-58h]
   struct _KAFFINITY_EX *v99; // [rsp+B0h] [rbp-50h]
@@ -248,13 +248,13 @@ LABEL_133:
   v96 = 0LL;
   if ( ProcessorIndexFromNumber <= v15 )
   {
-    v17 = p_Count;
+    v17 = (struct _KAFFINITY_EX *)p_Count;
     v18 = 0;
     v99 = v108;
     v98 = v107;
     v97 = v106;
     v86 = WORD4(v96);
-    v92 = p_Count;
+    v92 = (struct _KAFFINITY_EX *)p_Count;
     do
     {
       v19 = KiProcessorBlock[ProcessorIndexFromNumber];
@@ -296,10 +296,10 @@ LABEL_133:
         v86 = *(unsigned __int8 *)(v19 + 208);
         WORD4(v96) = v86;
         *(_QWORD *)&v96 = v28;
-        v29 = KeAndGroupAffinityEx(v17, (__int64)&v96, 0LL);
+        v29 = KeAndGroupAffinityEx(v17, (_GROUP_AFFINITY *)&v96, 0LL);
         if ( ProcessorNumber || !v29 )
         {
-          KeAddGroupAffinityEx(v92, v86, v28);
+          KeAddGroupAffinityEx(&v92->Count, v86, v28);
           v18 += 48;
           v85 = v18;
           if ( v18 <= v88 )

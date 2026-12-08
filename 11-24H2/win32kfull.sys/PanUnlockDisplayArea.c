@@ -22,27 +22,27 @@ void __fastcall PanUnlockDisplayArea(struct DHPDEV__ *a1, struct _RECTL *a2)
   struct DHPDEV__ *v11; // r14
   HSEMAPHORE *v12; // rbx
   __int64 v13; // rdi
-  __int128 v14; // [rsp+20h] [rbp-20h] BYREF
+  struct _RECTL v14; // [rsp+20h] [rbp-20h] BYREF
   int v15[4]; // [rsp+30h] [rbp-10h] BYREF
 
-  v14 = (__int128)*a2;
+  v14 = *a2;
   ERECTL::vOrder((ERECTL *)&v14);
   v3 = *((_QWORD *)a1 + 8);
   v15[0] = 0;
   v15[1] = 0;
   v15[2] = *(_DWORD *)(v3 + 32);
   v15[3] = *(_DWORD *)(v3 + 36);
-  ERECTL::operator*=((int *)&v14, v15);
+  ERECTL::operator*=(&v14.left, v15);
   if ( !ERECTL::bEmpty((ERECTL *)&v14) )
   {
     v4 = *((_DWORD *)a1 + 192);
     v5 = *((_DWORD *)a1 + 193);
-    v6 = (int)(DWORD2(v14) / v4 + 1);
-    v7 = (int)(DWORD1(v14) / v5);
-    v8 = (int)(HIDWORD(v14) / v5 + 1);
+    v6 = (int)(v14.right / v4 + 1);
+    v7 = (int)(v14.top / v5);
+    v8 = (int)(v14.bottom / v5 + 1);
     if ( v7 < v8 )
     {
-      v9 = (int)((unsigned int)v14 / v4);
+      v9 = (int)(v14.left / v4);
       v10 = v8 - v7;
       v11 = a1 + 16 * v7 + 2 * v9 + 2 * v7 + 30;
       do

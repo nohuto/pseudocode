@@ -22,7 +22,7 @@ __int64 __fastcall CAlarmApplicationManagerStatics::_CheckAlarmCapable(
   v3 = -2147024846;
   if ( IsRunningInImmersiveSimulator() )
   {
-    OriginateErrorWithResourceString(0x80070032, &_ImageBase, 0x292Fu);
+    OriginateErrorWithResourceString(0x80070032, (HINSTANCE)&_ImageBase, 0x292Fu);
   }
   else
   {
@@ -44,7 +44,7 @@ __int64 __fastcall CAlarmApplicationManagerStatics::_CheckAlarmCapable(
       if ( v3 >= 0 && !(_DWORD)v5 )
       {
         v3 = -2147467259;
-        OriginateErrorWithResourceString(0x80004005, &_ImageBase, 0x292Cu);
+        OriginateErrorWithResourceString(0x80004005, (HINSTANCE)&_ImageBase, 0x292Cu);
       }
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);

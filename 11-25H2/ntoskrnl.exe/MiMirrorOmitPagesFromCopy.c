@@ -71,7 +71,7 @@ LABEL_4:
 LABEL_5:
   if ( *(_QWORD *)(a1 + 24) )
   {
-    RtlClearBitsEx((__int64)xmmword_140E30310, v6, v5);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)xmmword_140E30310, v6, v5);
   }
   result = *(unsigned int *)(a1 + 32);
   if ( (result & 0x20) != 0 )
@@ -86,7 +86,7 @@ LABEL_5:
           || *v12 >= 0
           || (result = *((unsigned int *)v12 - 6), (result & 0x400) == 0) )
         {
-          v13 = MiMapPageInHyperSpaceWorker(v6, 0LL, 0LL);
+          v13 = MiMapPageInHyperSpaceWorker(v6, 0LL, 0);
           v14 = (void *)v13;
           v15 = 1024LL;
           if ( (v13 & 4) != 0 )

@@ -101,7 +101,7 @@ __int64 __fastcall RaidAdapterDeviceControlIrp(__int64 a1, __int64 a2)
   char v33; // r8
   _BYTE *v34; // rax
   unsigned int v35; // eax
-  char v36; // al
+  unsigned __int8 v36; // al
   __int64 v37; // rcx
   __int64 v38; // r8
   int LockingObjectMetadata; // eax
@@ -176,7 +176,7 @@ __int64 __fastcall RaidAdapterDeviceControlIrp(__int64 a1, __int64 a2)
       v12 = v14[1];
       v72 = v14[1];
       v70 = *v14;
-      v13 = (const EVENT_DESCRIPTOR *)&EventPassThrough;
+      v13 = &EventPassThrough;
     }
     else
     {
@@ -189,7 +189,7 @@ __int64 __fastcall RaidAdapterDeviceControlIrp(__int64 a1, __int64 a2)
       v12 = v11[1];
       v72 = v11[1];
       v70 = *v11;
-      v13 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
+      v13 = &EventIOCTL;
     }
     McTemplateK0pddd_EtwWriteTransfer(v12, v13, &Guid, a2, v70, v72, v74);
   }

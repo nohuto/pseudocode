@@ -118,7 +118,11 @@ void __fastcall TxfTransCleanupOnTransEnd(__int64 a1, __int64 a2, int a3, int a4
     ExAcquireResourceExclusiveLite((PERESOURCE)j[8], 1u);
   }
   v15 = (_QWORD *)(a2 + 144);
-  qsort(*(void **)(a2 + 144), *(unsigned int *)(a2 + 152), 0x10uLL, TxfCompareTxfScbPtrForDirNotify);
+  qsort(
+    *(void **)(a2 + 144),
+    *(unsigned int *)(a2 + 152),
+    0x10uLL,
+    (int (__cdecl *)(const void *, const void *))TxfCompareTxfScbPtrForDirNotify);
   if ( *(_DWORD *)(a2 + 152) )
   {
     do

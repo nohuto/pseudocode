@@ -102,7 +102,7 @@ LABEL_16:
           v8 = (__int64)(v1 + 144);
           tip::tip_test<_tip_IndexerUpToDateForFolderScope>::watch_errors((_QWORD *)v1 + 2, (__int64)(v1 + 144));
           *((_QWORD *)v1 + 26) = 0LL;
-          wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)v1 + 26);
+          wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)v1 + 26);
           try
           {
             ISearchCatalogManager = CreateISearchCatalogManager((struct ISearchCatalogManager **)v1 + 26);
@@ -119,7 +119,7 @@ LABEL_16:
                       (_QWORD *)v1 + 2);
               LibraryQueryFolder::LogIndexerStatusAndQueuedItemsCount(*((_QWORD *)v1 + 26), v10);
               *((_QWORD *)v1 + 29) = 0LL;
-              wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)v1 + 29);
+              wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)v1 + 29);
               wil::com_ptr_t<ISearchCatalogManager,wil::err_exception_policy>::query_to<ISearchCatalogManagerInternal>(
                 (_QWORD *)v1 + 26,
                 (__int64)(v1 + 232));
@@ -211,6 +211,6 @@ LABEL_23:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,_GUID>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,_GUID>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

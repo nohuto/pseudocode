@@ -39,7 +39,7 @@ __int64 __fastcall CLocalCopyHelper::NotifyDownloaded(__int64 a1, char a2, void 
     {
       if ( !*(_BYTE *)(a1 + 90) || !IShellItem_IsPartialCloudFilePlaceholder((struct IShellItem *)ppv) )
       {
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&ppv);
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&ppv);
         *a3 = ppv;
         updated = 0;
         goto LABEL_13;

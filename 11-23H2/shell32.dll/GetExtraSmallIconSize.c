@@ -8,5 +8,5 @@
 
 void __fastcall GetExtraSmallIconSize(struct tagSIZE *a1)
 {
-  GetIconSize(4, (int *)a1);
+  GetIconSize(4, a1);
 }

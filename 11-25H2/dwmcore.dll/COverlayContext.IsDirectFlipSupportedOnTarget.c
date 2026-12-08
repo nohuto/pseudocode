@@ -24,12 +24,12 @@ char __fastcall COverlayContext::IsDirectFlipSupportedOnTarget(
   int *v9; // rax
   int *v10; // rdi
   char *v11; // rcx
-  _DWORD *(__fastcall *v12)(__int64, _DWORD *); // rax
+  __int64 (__fastcall *v12)(char *, tagRECT *); // rax
   _DWORD *PixelFormatInfo; // rax
   enum DXGI_COLOR_SPACE_TYPE v14; // ebp
   CLegacySwapChain *v15; // rcx
   bool (__fastcall *v16)(CLegacySwapChain *, _QWORD *, enum DXGI_COLOR_SPACE_TYPE, int *, __int64 *); // rax
-  _DWORD v18[4]; // [rsp+30h] [rbp-48h] BYREF
+  tagRECT v18; // [rsp+30h] [rbp-48h] BYREF
   __int64 v19[2]; // [rsp+40h] [rbp-38h] BYREF
 
   v3 = *((_QWORD *)this + 2437);
@@ -53,18 +53,18 @@ char __fastcall COverlayContext::IsDirectFlipSupportedOnTarget(
   }
   v10 = v9;
   v11 = (char *)a3 + 8;
-  v12 = *(_DWORD *(__fastcall **)(__int64, _DWORD *))(*((_QWORD *)a3 + 1) + 24LL);
-  if ( v12 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+  v12 = *(__int64 (__fastcall **)(char *, tagRECT *))(*((_QWORD *)a3 + 1) + 24LL);
+  if ( (char *)v12 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
   {
-    PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v11, v18);
+    PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v11, &v18);
   }
-  else if ( v12 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+  else if ( (char *)v12 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
   {
-    PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v11, v18);
+    PixelFormatInfo = CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)v11, &v18);
   }
   else
   {
-    PixelFormatInfo = v12((__int64)v11, v18);
+    PixelFormatInfo = (_DWORD *)v12(v11, &v18);
   }
   v14 = PixelFormatInfo[2];
   v15 = (CLegacySwapChain *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)this + 280LL))(*(_QWORD *)this);

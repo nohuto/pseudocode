@@ -48,7 +48,7 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
     {
       return STATUS_NOT_SUPPORTED;
     }
-    PspLockProcessExclusive((__int64)CurrentThread->ApcState.Process, (__int64)CurrentThread);
+    PspLockProcessExclusive((__int64)CurrentThread->ApcState.Process, CurrentThread);
     _m_prefetchw((const void *)(Process + 500));
     v12 = *(_DWORD *)(Process + 500);
     do
@@ -108,7 +108,7 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
       if ( PreviousMode == 1 || (*(_BYTE *)(Process + 368) & 1) != 0 )
       {
         _InterlockedOr((volatile signed __int32 *)&CurrentThread[1].SwapListEntry + 2, 1u);
-        KeForceResumeThread((__int64)CurrentThread);
+        KeForceResumeThread(CurrentThread);
         KeLeaveCriticalRegionThread((__int64)CurrentThread);
         PspExitThread(ExitStatus);
         JUMPOUT(0x140B86079LL);
@@ -119,7 +119,7 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
       PspLogAuditTerminateRemoteProcessEvent(v10, v11, ProcessStartKey, Object);
     }
 LABEL_31:
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     return v11;
   }
   if ( PreviousMode )

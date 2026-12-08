@@ -35,7 +35,7 @@ signed __int64 __fastcall std::_Sort_heap_unchecked_std::shared_ptr_GameMruItem_
         v11 = *(std::_Ref_count_base **)(v6 + 8);
         *(_QWORD *)v6 = 0LL;
         *(_QWORD *)(v6 + 8) = 0LL;
-        std::shared_ptr<KBViewInfo>::operator=((_QWORD *)v6, a1);
+        std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)v6, (HSTRING_HEADER *)a1);
         LOBYTE(v9) = a3;
         std::_Pop_heap_hole_by_index_std::shared_ptr_GameMruItem____std::shared_ptr_GameMruItem___lambda_0b8527cc3003404473743c68e9f64d72___(
           (__int64)a1,

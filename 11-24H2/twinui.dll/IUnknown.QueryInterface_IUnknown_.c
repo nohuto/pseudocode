@@ -31,7 +31,7 @@ __int64 __fastcall IUnknown::QueryInterface<IUnknown>(
   if ( (char *)v2 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface )
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-             (__int64)a1,
+             (struct IUnknown *)a1,
              &GUID_00000000_0000_0000_c000_000000000046,
              a2);
   }

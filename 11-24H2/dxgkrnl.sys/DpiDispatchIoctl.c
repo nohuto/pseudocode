@@ -35,7 +35,7 @@ __int64 __fastcall DpiDispatchIoctl(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
   v2 = 0;
   if ( bTracingEnabled )
   {
-    EtwStackLocation = LoadEtwStackLocation(v16, (__int64)a2);
+    EtwStackLocation = LoadEtwStackLocation(v16, a2);
     v17 = *(_OWORD *)EtwStackLocation;
     v18 = *((_OWORD *)EtwStackLocation + 1);
     v19 = *((_OWORD *)EtwStackLocation + 2);
@@ -66,9 +66,9 @@ LABEL_20:
   v2 = 1;
   if ( v11 )
   {
-    if ( (char *)v11 == (char *)DpiPdoDispatchIoctl )
+    if ( v11 == DpiPdoDispatchIoctl )
     {
-      v12 = DpiPdoDispatchIoctl((__int64)a1, a2);
+      v12 = DpiPdoDispatchIoctl(a1, a2);
     }
     else if ( (char *)v11 == (char *)DpiFdoDispatchIoctl )
     {

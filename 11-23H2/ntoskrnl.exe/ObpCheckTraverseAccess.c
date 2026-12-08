@@ -42,7 +42,7 @@ BOOLEAN __fastcall ObpCheckTraverseAccess(
   ObjectSecurity = ObpGetObjectSecurity(a1, &SecurityDescriptor, &v17, a5);
   if ( ObjectSecurity >= 0 )
   {
-    if ( SeFastTraverseCheck((__int64)SecurityDescriptor, (__int64)a3, 2) )
+    if ( SeFastTraverseCheck((__int64)SecurityDescriptor, a3, 2) )
     {
       v13 = 1;
     }

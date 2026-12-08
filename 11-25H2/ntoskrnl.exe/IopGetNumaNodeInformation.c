@@ -8,17 +8,17 @@
  *     ObfDereferenceObject
  */
 
-__int64 __fastcall IopGetNumaNodeInformation(__int64 a1, USHORT *a2)
+__int64 __fastcall IopGetNumaNodeInformation(PFILE_OBJECT a1, USHORT *a2)
 {
-  __int64 v2; // rcx
+  PDEVICE_OBJECT DeviceObject; // rcx
   struct _DEVICE_OBJECT *DevicePDO; // rax
   struct _DEVICE_OBJECT *v5; // rdi
   NTSTATUS DeviceNumaNode; // ebx
   USHORT NodeNumber; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 8);
+  DeviceObject = a1->DeviceObject;
   NodeNumber = 0;
-  DevicePDO = (struct _DEVICE_OBJECT *)IopGetDevicePDO(v2);
+  DevicePDO = (struct _DEVICE_OBJECT *)IopGetDevicePDO((__int64)DeviceObject);
   v5 = DevicePDO;
   if ( !DevicePDO )
   {

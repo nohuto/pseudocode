@@ -8,7 +8,7 @@
  *     <none>
  */
 
-__int64 __fastcall KeGetIdealNodeNumberProcess(__int64 a1)
+__int64 __fastcall KeGetIdealNodeNumberProcess(_KPROCESS *a1)
 {
-  return *(unsigned __int16 *)(a1 + 260);
+  return a1->IdealGlobalNode;
 }

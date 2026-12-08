@@ -15,13 +15,13 @@ void __fastcall CIncludeInLibrary::~CIncludeInLibrary(CIncludeInLibrary *this)
   *(_QWORD *)this = &CIncludeInLibrary::`vftable'{for `IListViewPopupCallback'};
   *((_QWORD *)this + 1) = &CIncludeInLibrary::`vftable'{for `IUpdatableItemSetCallback'};
   *((_QWORD *)this + 2) = &CIncludeInLibrary::`vftable'{for `IModalWindow'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 7);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 7);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
   if ( *((_QWORD *)this + 12) )
   {
     for ( i = 0; i < *((_DWORD *)this + 22); ++i )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)(*((_QWORD *)this + 12) + 8LL * i));
+      SafeRelease<IUpdatableItemSet>((IUnknown *)(*((_QWORD *)this + 12) + 8LL * i));
     }
     CoTaskMemFree(*((LPVOID *)this + 12));
     *((_QWORD *)this + 12) = 0LL;
@@ -30,6 +30,6 @@ void __fastcall CIncludeInLibrary::~CIncludeInLibrary(CIncludeInLibrary *this)
   if ( v3 )
   {
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 152LL))(v3, 1LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
   }
 }

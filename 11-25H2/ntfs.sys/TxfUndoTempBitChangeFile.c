@@ -25,8 +25,8 @@ void TxfUndoTempBitChangeFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3, ...)
   _QWORD v16[2]; // [rsp+58h] [rbp-30h] BYREF
   __int64 v17; // [rsp+68h] [rbp-20h]
   __int64 v18; // [rsp+A8h] [rbp+20h] BYREF
-  va_list va; // [rsp+A8h] [rbp+20h]
   va_list va1; // [rsp+B0h] [rbp+28h] BYREF
+  va_list va; // [rsp+A8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

@@ -48,7 +48,7 @@ ULONG __fastcall McTemplateU0pdffff_EventWriteTransfer(
   v19 = 4LL;
   v21 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_ETWGUID_DIRTY_ADDRECT,
            a3,
            7u,

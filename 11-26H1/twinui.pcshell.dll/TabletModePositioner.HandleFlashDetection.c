@@ -30,7 +30,7 @@ __int64 __fastcall TabletModePositioner::HandleFlashDetection(
   int v13; // edi
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+30h]
   __int64 v16; // [rsp+70h] [rbp+38h] BYREF
-  struct IAppLayoutOperation *v17; // [rsp+78h] [rbp+40h] BYREF
+  TabletModePositioner *v17; // [rsp+78h] [rbp+40h] BYREF
   TabletModePositioner *v18; // [rsp+80h] [rbp+48h] BYREF
   volatile signed __int32 *v19; // [rsp+88h] [rbp+50h] BYREF
 
@@ -85,7 +85,7 @@ __int64 __fastcall TabletModePositioner::HandleFlashDetection(
       {
         v17 = a2;
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
-        v17 = (struct IAppLayoutOperation *)*v5;
+        v17 = (TabletModePositioner *)*v5;
         *v5 = (__int64)a2;
         Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v17);
       }

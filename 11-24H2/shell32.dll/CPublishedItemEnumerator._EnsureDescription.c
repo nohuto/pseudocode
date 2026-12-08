@@ -13,12 +13,12 @@
 __int64 __fastcall CPublishedItemEnumerator::_EnsureDescription(CPublishedItemEnumerator *this)
 {
   HRESULT v1; // ebx
-  __int64 *v2; // rdi
+  IUnknown *v2; // rdi
   __int64 v4; // rax
   void *v6; // [rsp+30h] [rbp-18h] BYREF
 
   v1 = 0;
-  v2 = (__int64 *)((char *)this + 64);
+  v2 = (IUnknown *)((char *)this + 64);
   if ( !*((_QWORD *)this + 8) )
   {
     v4 = *((_QWORD *)this + 6);
@@ -29,7 +29,7 @@ __int64 __fastcall CPublishedItemEnumerator::_EnsureDescription(CPublishedItemEn
            &v6);
     if ( v1 >= 0 )
     {
-      v1 = (*(__int64 (__fastcall **)(void *, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)v6 + 24LL))(
+      v1 = (*(__int64 (__fastcall **)(void *, _QWORD, const GUID *, GUID *, IUnknown *))(*(_QWORD *)v6 + 24LL))(
              v6,
              0LL,
              &BHID_SFObject,
@@ -37,9 +37,14 @@ __int64 __fastcall CPublishedItemEnumerator::_EnsureDescription(CPublishedItemEn
              v2);
       if ( v1 >= 0 )
       {
-        v1 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)*v2 + 72LL))(*v2, (char *)this + 40);
+        v1 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, char *))v2->lpVtbl->QueryInterface + 9))(
+               v2->lpVtbl,
+               (char *)this + 40);
         if ( v1 < 0
-          || (v1 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)*v2 + 104LL))(*v2, (char *)this + 44), v1 < 0) )
+          || (v1 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, char *))v2->lpVtbl->QueryInterface + 13))(
+                     v2->lpVtbl,
+                     (char *)this + 44),
+              v1 < 0) )
         {
           SafeRelease<IViewSettings>(v2);
         }

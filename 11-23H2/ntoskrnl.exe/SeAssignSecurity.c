@@ -43,7 +43,7 @@ NTSTATUS __stdcall SeAssignSecurity(
            0,
            IsDirectoryObject,
            v7,
-           (__int64)SubjectContext,
+           SubjectContext,
            GenericMapping,
            0LL);
 }

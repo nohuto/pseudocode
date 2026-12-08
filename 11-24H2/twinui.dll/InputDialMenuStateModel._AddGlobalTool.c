@@ -27,7 +27,7 @@ __int64 __fastcall InputDialMenuStateModel::_AddGlobalTool(__int64 a1, int a2, U
   wil::details::in1diag3 *retaddr; // [rsp+368h] [rbp+0h]
 
   memset_0(Buffer, 0, 0x208uLL);
-  if ( !LoadStringW(&_ImageBase, a3, Buffer, 260) )
+  if ( !LoadStringW((HINSTANCE)&_ImageBase, a3, Buffer, 260) )
   {
     return wil::details::in1diag3::Return_GetLastError(
              retaddr,

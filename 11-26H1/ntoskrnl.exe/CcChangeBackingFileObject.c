@@ -14,14 +14,14 @@
  *     ObfReferenceObjectWithTag
  */
 
-__int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
+__int64 __fastcall CcChangeBackingFileObject(PFILE_OBJECT a1, PFILE_OBJECT a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   AutoBoost *v6; // rax
   signed __int8 v7; // cf
   AutoBoost *v8; // rbx
-  __int64 v9; // rcx
+  char *SharedCacheMap; // rcx
   volatile __int64 *v10; // rcx
-  _QWORD *v11; // rbx
+  struct _FILE_OBJECT *v11; // rbx
   unsigned int v13; // ebx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
@@ -48,7 +48,7 @@ __int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2, __int64 a3,
     }
   }
   KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
-  if ( a1 && a1[5] != a2[5] )
+  if ( a1 && a1->SectionObjectPointer != a2->SectionObjectPointer )
   {
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -60,12 +60,12 @@ LABEL_16:
     KeAbPostRelease((ULONG_PTR)&CcChangeSharedCacheMapFileLock);
     return v13;
   }
-  v9 = *(_QWORD *)(a2[5] + 8LL);
-  if ( !v9 )
+  SharedCacheMap = (char *)a2->SectionObjectPointer->SharedCacheMap;
+  if ( !SharedCacheMap )
   {
     goto LABEL_13;
   }
-  if ( (*(_DWORD *)(v9 + 152) & 0x100000) != 0 )
+  if ( (*((_DWORD *)SharedCacheMap + 38) & 0x100000) != 0 )
   {
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -75,8 +75,8 @@ LABEL_16:
     v13 = -1073741637;
     goto LABEL_16;
   }
-  v10 = (volatile __int64 *)(v9 + 96);
-  v11 = (_QWORD *)(*v10 & 0xFFFFFFFFFFFFFFF0uLL);
+  v10 = (volatile __int64 *)(SharedCacheMap + 96);
+  v11 = (struct _FILE_OBJECT *)(*v10 & 0xFFFFFFFFFFFFFFF0uLL);
   if ( a1 )
   {
     if ( v11 != a1 )

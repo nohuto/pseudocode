@@ -21,7 +21,7 @@ NTSTATUS PsGetJobSilo(PEJOB Job, PESILO *Silo)
   {
     return STATUS_INVALID_PARAMETER;
   }
-  JobSilo = PspGetJobSilo((__int64)Job);
+  JobSilo = PspGetJobSilo(Job);
   if ( !JobSilo )
   {
     return STATUS_JOB_NO_CONTAINER;

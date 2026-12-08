@@ -20,7 +20,7 @@ __int64 __fastcall ndisLwmCreateIrpHandler(struct _IRP *a1, struct _IO_STACK_LOC
   void *v10; // [rsp+60h] [rbp+18h] BYREF
 
   GuidString = 0LL;
-  if ( IsFileObjectForNetworkInterface((__int64)a2, (__int64)&GuidString) )
+  if ( IsFileObjectForNetworkInterface(a2, &GuidString) )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x14uLL, 'coDN');
     v6 = (GUID *)Pool2;

@@ -239,12 +239,12 @@ LABEL_11:
   *((_QWORD *)v32 + 4) = DpcTimeCount;
 LABEL_18:
   if ( (gWfpPacketQueue & 4) == 0
-    || !WfpIsNextHeaderIPsec(v56, a1, (__int64)v6)
+    || !WfpIsNextHeaderIPsec(v56, a1, v6)
     || (gWfpPacketQueue & 4) != 0
     && (SecurityContext = (_DWORD *)IpSecGetSecurityContext((__int64)v6)) != 0LL
     && (unsigned int)IPSecIsInboundContextRecvPacketBatched(SecurityContext) )
   {
-    if ( (gWfpPacketQueue & 1) != 0 && WfpIsNextHeaderIPsec(v56, a1, (__int64)v6) )
+    if ( (gWfpPacketQueue & 1) != 0 && WfpIsNextHeaderIPsec(v56, a1, v6) )
     {
       v48 = injectionHandle;
       if ( (v56 & 0xFFFFFFFB) != 0 )

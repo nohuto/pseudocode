@@ -23,7 +23,7 @@ _QWORD *__fastcall tip::tip_test<_tip_UpdateTransitionScreenTimeOutInfoTipTest>:
     updated = (std::_Ref_count_base *)std::_Ref_count_obj2<tip::details::test_merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::_Ref_count_obj2<tip::details::test_merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest>>((__int64)v2);
     v5 = (__int64)updated + 16;
     v6 = updated;
-    std::shared_ptr<KBViewInfo>::operator=(a1, &v5);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v5);
     if ( v6 )
     {
       std::_Ref_count_base::_Decref(v6);

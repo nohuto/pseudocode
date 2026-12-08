@@ -87,19 +87,19 @@ __int64 __fastcall CSyncIntegrationManager::OnSyncStatusChange(
       v41 = 0LL;
       v42 = 0LL;
       v43 = 0LL;
-      IPropertyStore_GetUInt32(a5, (__int64)&PKEY_Sync_ItemState, (ULONG *)&IdListForShellItem);
+      IPropertyStore_GetUInt32((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemState, (ULONG *)&IdListForShellItem);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pvar);
       pvar.hVal.QuadPart = -1LL;
       pvar.bstrblobVal.pData = (BYTE *)-1LL;
-      IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusText, (PWSTR *)&pvar);
+      IPropertyStore_GetString((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemStatusText, (PWSTR *)&pvar);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v36);
       v37 = -1LL;
       v38 = -1LL;
-      IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusDescription, (PWSTR *)&v36);
+      IPropertyStore_GetString((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemStatusDescription, (PWSTR *)&v36);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v41);
       v42 = -1LL;
       v43 = -1LL;
-      IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusAction, (PWSTR *)&v41);
+      IPropertyStore_GetString((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemStatusAction, (PWSTR *)&v41);
       if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
       {
         v13 = &pszStart;

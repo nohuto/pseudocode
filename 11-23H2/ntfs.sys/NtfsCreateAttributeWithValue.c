@@ -64,23 +64,23 @@ void __fastcall NtfsCreateAttributeWithValue(
         unsigned int **a10)
 {
   unsigned int v11; // ebx
-  int v13; // r10d
+  _LIST_ENTRY *v13; // r10
   char *v14; // r8
   int v15; // edi
   __int16 v16; // r14
   unsigned int v17; // eax
   unsigned int v18; // edx
   unsigned int v19; // r12d
-  __int64 v20; // rcx
+  UNICODE_STRING *v20; // rcx
   __int64 v21; // r9
   unsigned int *v22; // rcx
   __int64 v23; // r9
   __int64 v24; // r8
-  unsigned __int64 v25; // rcx
+  __int64 v25; // rcx
   __int64 v26; // r9
-  unsigned __int64 v27; // rbx
+  unsigned int *v27; // rbx
   __int64 v28; // r8
-  int v29; // edx
+  unsigned int v29; // edx
   ULONG v30; // r12d
   __int16 v31; // ax
   __int16 v32; // di
@@ -95,7 +95,7 @@ void __fastcall NtfsCreateAttributeWithValue(
   __int64 v41; // rdi
   __int64 *v42; // rsi
   __int64 v43; // r9
-  unsigned __int64 v44; // rax
+  unsigned int *v44; // rax
   PCUNICODE_STRING ConstantNameB; // [rsp+28h] [rbp-140h]
   unsigned __int64 v47; // [rsp+78h] [rbp-F0h]
   unsigned __int16 v48; // [rsp+80h] [rbp-E8h]
@@ -104,7 +104,7 @@ void __fastcall NtfsCreateAttributeWithValue(
   char v51; // [rsp+9Ch] [rbp-CCh]
   LARGE_INTEGER FileOffset; // [rsp+A0h] [rbp-C8h] BYREF
   __int64 v53; // [rsp+A8h] [rbp-C0h]
-  unsigned __int64 v54; // [rsp+B0h] [rbp-B8h]
+  unsigned int *v54; // [rsp+B0h] [rbp-B8h]
   __int64 *v55; // [rsp+B8h] [rbp-B0h]
   __int64 v56; // [rsp+C0h] [rbp-A8h]
   __int64 v57; // [rsp+C8h] [rbp-A0h]
@@ -114,7 +114,7 @@ void __fastcall NtfsCreateAttributeWithValue(
   v11 = a3;
   LODWORD(v47) = a3;
   v57 = a2;
-  v13 = a1;
+  v13 = (_LIST_ENTRY *)a1;
   v53 = a1;
   v14 = Source1;
   v49 = *(_QWORD *)(a2 + 96);
@@ -133,22 +133,33 @@ void __fastcall NtfsCreateAttributeWithValue(
   v50 = v56 & 0xFFFFFFF8;
   v19 = v17 + (v56 & 0xFFFFFFF8) + 24;
   HIDWORD(v47) = v19;
-  v20 = a2 + 8;
+  v20 = (UNICODE_STRING *)(a2 + 8);
   v55 = (__int64 *)(a2 + 8);
   while ( 1 )
   {
     if ( v15 )
     {
-      NtfsCleanupAttributeContext(v20, a10);
+      NtfsCleanupAttributeContext((__int64)v20, a10);
       memset(a10, 0, 0x58uLL);
       v18 = Size;
-      v13 = a1;
+      v13 = (_LIST_ENTRY *)a1;
       v14 = Source1;
+      v20 = (UNICODE_STRING *)(a2 + 8);
     }
     ++v15;
     if ( a8 )
     {
-      if ( (unsigned __int8)NtfsLookupInFileRecord(v13, a2, 0LL, 0LL, 0, v14, v18, (_DWORD)a10) )
+      if ( NtfsLookupInFileRecord(
+             v13,
+             a2,
+             v20,
+             (UNICODE_STRING *)v11,
+             0LL,
+             0LL,
+             0,
+             (UNICODE_STRING *)v14,
+             v18,
+             (unsigned __int64)a10) )
       {
         NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x3000030E0ELL, v43, (_DWORD *)(a2 + 8), a2, 0);
         NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x3000030E0ELL);
@@ -156,13 +167,12 @@ void __fastcall NtfsCreateAttributeWithValue(
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x30E0Eu);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 200206LL);
-        JUMPOUT(0x1C01E969ALL);
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 200206LL);
       }
     }
     else
     {
-      if ( (unsigned __int8)NtfsLookupInFileRecord(v13, a2, a4, 0LL, 0, 0LL, 0, (_DWORD)a10) )
+      if ( NtfsLookupInFileRecord(v13, a2, v20, (UNICODE_STRING *)v11, a4, 0LL, 0, 0LL, 0, (unsigned __int64)a10) )
       {
         NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x2F00030DC9LL, v21, (_DWORD *)(a2 + 8), a2, 0);
         NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x2F00030DC9LL);
@@ -170,8 +180,7 @@ void __fastcall NtfsCreateAttributeWithValue(
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x30DC9u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 200137LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 200137LL);
       }
       if ( (v19 > a10[1][7] - a10[1][6] && v19 >= *(_DWORD *)(v49 + 344)
          || (*(_DWORD *)(v49 + 24) & 0x40000) != 0 && v11 == 128 && (*(_DWORD *)(a2 + 4) & 0x100) == 0)
@@ -202,7 +211,7 @@ void __fastcall NtfsCreateAttributeWithValue(
     v24 = *(unsigned int *)(v49 + 360);
     FileOffset.QuadPart = (unsigned __int64)*(unsigned int *)(a2 + 8) << *(_BYTE *)(v49 + 492);
     v25 = *(_QWORD *)(v49 + 48);
-    v54 = v25;
+    v54 = (unsigned int *)v25;
     if ( FileOffset.QuadPart + v24 > *(_QWORD *)(v25 + 24) )
     {
       NtfsAttachCorruption_BadOrOrphanFRS(
@@ -218,23 +227,26 @@ void __fastcall NtfsCreateAttributeWithValue(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x505C3u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v54 + 176) + 8, *(_QWORD *)(v54 + 176), 329155LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*((_QWORD *)v54 + 22) + 8LL),
+        *((_LIST_ENTRY **)v54 + 22),
+        329155LL);
     }
     if ( !CcPinMappedData(*(PFILE_OBJECT *)(v25 + 272), &FileOffset, v24, *(_DWORD *)(a1 + 12) & 1, (PVOID *)a10 + 2) )
     {
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329169LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329169LL);
     }
-    v27 = (unsigned __int64)a10[1];
+    v27 = a10[1];
     v54 = v27;
     v28 = v19;
     if ( a10[5] )
     {
-      v44 = (unsigned __int64)a10[6];
-      if ( v27 <= v44 && (unsigned __int64)*a10 >= v44 )
+      v44 = a10[6];
+      if ( v27 <= v44 && *a10 >= v44 )
       {
-        if ( *(_BYTE *)(v44 + 8) )
+        if ( *((_BYTE *)v44 + 8) )
         {
           v28 = v19 + 16;
         }
@@ -248,19 +260,19 @@ void __fastcall NtfsCreateAttributeWithValue(
         }
       }
     }
-    v29 = *(_DWORD *)(v27 + 24);
-    if ( *(_DWORD *)(v27 + 28) - v29 >= (unsigned int)v28 )
+    v29 = v27[6];
+    if ( v27[7] - v29 >= (unsigned int)v28 )
     {
       break;
     }
     MakeRoomForAttribute(a1, a2, v28, a10);
     v11 = v47;
     v18 = Size;
-    v13 = a1;
+    v13 = (_LIST_ENTRY *)a1;
     v14 = Source1;
-    v20 = a2 + 8;
+    v20 = (UNICODE_STRING *)(a2 + 8);
   }
-  v30 = *(_DWORD *)a10 - v27;
+  v30 = *(_DWORD *)a10 - (_DWORD)v27;
   FileOffset.LowPart = v30;
   if ( v30 >= *(_DWORD *)(*(_QWORD *)(a2 + 96) + 360LL) )
   {
@@ -270,8 +282,7 @@ void __fastcall NtfsCreateAttributeWithValue(
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x30E74u);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 200308LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 200308LL);
   }
   v59 = 0LL;
   v58 = v47;
@@ -289,13 +300,13 @@ void __fastcall NtfsCreateAttributeWithValue(
   }
   v48 = v31;
   WORD6(v58) = v16;
-  v33 = *(_WORD *)(v27 + 40);
+  v33 = *((_WORD *)v27 + 20);
   HIWORD(v58) = v33;
   if ( v33 > 0xF000u )
   {
-    v33 = NtfsScanForFreeInstance((_LIST_ENTRY *)a1, a2, v27);
+    v33 = NtfsScanForFreeInstance((_LIST_ENTRY *)a1, a2, (unsigned __int64)v27);
     HIWORD(v58) = v33;
-    v29 = *(_DWORD *)(v27 + 24);
+    v29 = v27[6];
   }
   LODWORD(v59) = Size;
   v34 = ((2 * (unsigned __int8)v32 + 7) & 0xFFF8) + 24;
@@ -307,7 +318,7 @@ void __fastcall NtfsCreateAttributeWithValue(
   }
   v51 = v35;
   BYTE6(v59) = v35;
-  v36 = (_QWORD *)(v27 + v30);
+  v36 = (_QWORD *)((char *)v27 + v30);
   memmove((char *)v36 + HIDWORD(v47), v36, v29 - v30);
   v37 = Size;
   if ( Size || a4 )
@@ -339,27 +350,27 @@ void __fastcall NtfsCreateAttributeWithValue(
   }
   else
   {
-    memmove((void *)(v27 + v30), &v58, HIDWORD(v47));
+    memmove((char *)v27 + v30, &v58, HIDWORD(v47));
   }
-  *(_DWORD *)(v27 + 24) += HIDWORD(v47);
-  if ( *(_WORD *)(v27 + 40) <= v33 )
+  v27[6] += HIDWORD(v47);
+  if ( *((_WORD *)v27 + 20) <= v33 )
   {
-    *(_WORD *)(v27 + 40) = v33 + 1;
+    *((_WORD *)v27 + 20) = v33 + 1;
   }
   if ( (v51 & 1) != 0 )
   {
-    ++*(_WORD *)(v27 + 18);
+    ++*((_WORD *)v27 + 9);
   }
   if ( a9 )
   {
     v42 = v55;
     v41 = a1;
-    *(LARGE_INTEGER *)(v27 + 8) = NtfsWriteLog(
+    *((LARGE_INTEGER *)v27 + 1) = NtfsWriteLog(
                                     a1,
                                     *(_QWORD *)(v49 + 48),
                                     a10[2],
                                     5,
-                                    (unsigned __int64 *)(v27 + v30),
+                                    (unsigned __int64 *)((char *)v27 + v30),
                                     SHIDWORD(v47),
                                     6,
                                     0LL,

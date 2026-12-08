@@ -18,7 +18,7 @@ unsigned __int64 __fastcall RtlpHpVsSubsegmentCreate(__int64 a1, int a2)
   unsigned int v3; // r14d
   unsigned int v5; // ecx
   __int64 v6; // rcx
-  __int64 (__fastcall *v7)(); // rax
+  __int64 (__fastcall *v7)(__int64, unsigned int, int *, unsigned int *); // rax
   __int64 v8; // rax
   unsigned __int64 v9; // rdi
   unsigned int v10; // r14d
@@ -40,7 +40,7 @@ unsigned __int64 __fastcall RtlpHpVsSubsegmentCreate(__int64 a1, int a2)
   unsigned __int64 v26; // r11
   __int64 v27; // r11
   unsigned __int64 v28; // rdx
-  unsigned __int64 v29; // r10
+  __int64 v29; // r10
   void (__fastcall *v30)(__int64, unsigned __int64); // rax
   unsigned __int64 v31; // r8
   int v32; // [rsp+70h] [rbp+8h] BYREF
@@ -73,16 +73,14 @@ unsigned __int64 __fastcall RtlpHpVsSubsegmentCreate(__int64 a1, int a2)
   while ( 1 )
   {
     v6 = *(_QWORD *)(a1 + 8) ^ a1;
-    v7 = (__int64 (__fastcall *)())(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 16));
-    if ( v7 == RtlpHpSegLfhAllocate )
+    v7 = (__int64 (__fastcall *)(__int64, unsigned int, int *, unsigned int *))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 16));
+    if ( (char *)v7 == (char *)RtlpHpSegLfhAllocate )
     {
       v8 = RtlpHpSegSubAllocate(v6, v2, 0x8000000, &v32, &v33);
     }
     else
     {
-      v8 = (char *)v7 == (char *)RtlpHpSegVsAllocate
-         ? RtlpHpSegVsAllocate(v6, v2, &v32, &v33)
-         : ((__int64 (__fastcall *)(__int64, _QWORD, int *, unsigned int *))v7)(v6, (unsigned int)v2, &v32, &v33);
+      v8 = v7 == RtlpHpSegVsAllocate ? RtlpHpSegVsAllocate(v6, v2, &v32, &v33) : v7(v6, v2, &v32, &v33);
     }
     v9 = v8;
     if ( v8 )

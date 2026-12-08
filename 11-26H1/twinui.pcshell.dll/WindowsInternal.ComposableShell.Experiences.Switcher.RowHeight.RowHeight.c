@@ -19,12 +19,12 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::RowH
 {
   int ActivationFactoryByPCWSTR; // eax
   __int64 v5; // rdx
-  __int64 Instance; // rbx
-  __int64 v7; // rdi
+  struct IUnknown *Instance; // rbx
+  struct IUnknown *v7; // rdi
   __int64 v8; // rbx
   _DWORD v10[4]; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v11; // [rsp+50h] [rbp+10h] BYREF
-  __int64 v12; // [rsp+60h] [rbp+20h]
+  struct IUnknown *v11; // [rsp+50h] [rbp+10h] BYREF
+  struct IUnknown *v12; // [rsp+60h] [rbp+20h]
 
   v10[0] = -1268021378;
   v10[1] = 1042234396;
@@ -37,9 +37,11 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::RowH
                                 (void **)&v11,
                                 a4);
   __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
-  Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IRowHeightFactory::CreateInstance(v11, v5);
+  Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IRowHeightFactory::CreateInstance(
+                                  (__int64)v11,
+                                  v5);
   v12 = Instance;
-  v7 = __abi_winrt_ptr_ctor(Instance);
+  v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(Instance);
   v12 = v7;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(Instance);
   v8 = __abi_winrt_ptr_ctor(v7);

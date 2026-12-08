@@ -30,10 +30,10 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
   int v14; // eax
   __int64 v15; // rdx
   IStream *v16; // rdi
-  _QWORD *v17; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v17; // rcx
   unsigned __int16 v18; // dx
   __int64 v19; // r8
-  _QWORD *v20; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v20; // rcx
   unsigned __int16 v21; // dx
   LPVOID *ppv; // [rsp+20h] [rbp-39h]
   void *v24; // [rsp+30h] [rbp-29h] BYREF
@@ -54,7 +54,8 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
     if ( PrivateBuffer < 0 )
     {
       v20 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
       {
         goto LABEL_52;
       }
@@ -94,21 +95,21 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
         {
           if ( _(a1, &GUID_NULL) )
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
             {
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 12),
+                WPP_GLOBAL_Control[2].Logger,
                 0x4Au,
                 (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
                 PrivateBuffer);
             }
           }
-          else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                 && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+          else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                 && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
           {
             LODWORD(ppv) = PrivateBuffer;
-            WPP_SF__guid_d(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x49u, v19, (__int64)a1, ppv);
+            WPP_SF__guid_d(WPP_GLOBAL_Control[2].Logger, 0x49u, v19, (__int64)a1, ppv);
           }
           goto LABEL_44;
         }
@@ -118,7 +119,8 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
         if ( PrivateBuffer < 0 )
         {
           v17 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
           {
             goto LABEL_36;
           }
@@ -143,11 +145,11 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
               PrivateBuffer = CPublishedMessage_CreateInstance(a2, v15, &v24);
               if ( PrivateBuffer < 0 )
               {
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
                 {
                   WPP_SF_d(
-                    *((_QWORD *)WPP_GLOBAL_Control + 12),
+                    WPP_GLOBAL_Control[2].Logger,
                     0x45u,
                     (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
                     PrivateBuffer);
@@ -158,11 +160,11 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
                 PrivateBuffer = (*(__int64 (__fastcall **)(void *, IStream *))(*(_QWORD *)v24 + 40LL))(v24, v16);
                 if ( PrivateBuffer < 0 )
                 {
-                  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
                   {
                     WPP_SF_d(
-                      *((_QWORD *)WPP_GLOBAL_Control + 12),
+                      WPP_GLOBAL_Control[2].Logger,
                       0x44u,
                       (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
                       PrivateBuffer);
@@ -182,11 +184,11 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
             else
             {
               PrivateBuffer = -2147024882;
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
               {
                 WPP_SF_d(
-                  *((_QWORD *)WPP_GLOBAL_Control + 12),
+                  WPP_GLOBAL_Control[2].Logger,
                   0x46u,
                   (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
                   -2147024882);
@@ -197,7 +199,8 @@ __int64 __fastcall GetObjectCollectionFromMessagePayload(
             goto LABEL_36;
           }
           v17 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
           {
 LABEL_36:
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
@@ -209,24 +212,25 @@ LABEL_52:
           }
           v18 = 71;
         }
-        WPP_SF_d(v17[12], v18, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, PrivateBuffer);
+        WPP_SF_d(v17[2].Logger, v18, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, PrivateBuffer);
         goto LABEL_36;
       }
       v20 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
       {
         goto LABEL_52;
       }
       v21 = 75;
     }
-    WPP_SF_d(v20[12], v21, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, PrivateBuffer);
+    WPP_SF_d(v20[2].Logger, v21, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, PrivateBuffer);
     goto LABEL_52;
   }
   PrivateBuffer = -2147024882;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x4Du,
       (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
       -2147024882);

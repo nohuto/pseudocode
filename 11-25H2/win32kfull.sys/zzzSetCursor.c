@@ -30,6 +30,8 @@ struct tagCURSOR *__fastcall zzzSetCursor(struct tagCURSOR *a1, __int64 a2)
   __int64 v11; // rcx
   struct tagTHREADINFO *v12; // rax
   __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
@@ -54,8 +56,8 @@ struct tagCURSOR *__fastcall zzzSetCursor(struct tagCURSOR *a1, __int64 a2)
     {
       v12 = PtiCurrent();
       Win32HM_LockIntoThread<1>((__int64)v12, (__int64)v6, (__int64 *)BugCheckParameter3);
-      zzzUpdateCursorImage();
-      v6 = (struct tagCURSOR *)Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v13);
+      zzzUpdateCursorImage(v14, v13);
+      v6 = (struct tagCURSOR *)Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v15);
       Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3);
     }
   }

@@ -62,7 +62,7 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   unsigned int v15; // xmm2_4
   ApplicationViewHelpers *v16; // rcx
   void (__fastcall ****v17)(_QWORD, __int64 *, __int64 *); // rdi
-  volatile signed __int32 *v18; // rbx
+  PVOID Ptr; // rbx
   int v19; // eax
   __int64 v20; // r8
   int *v21; // r9
@@ -90,7 +90,7 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   int v44; // [rsp+30h] [rbp-D0h]
   _BYTE *v45; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v46; // [rsp+48h] [rbp-B8h] BYREF
-  volatile signed __int32 *v47; // [rsp+50h] [rbp-B0h] BYREF
+  RTL_SRWLOCK v47; // [rsp+50h] [rbp-B0h] BYREF
   void (__fastcall ***v48)(_QWORD, __int64 *, __int64 *); // [rsp+58h] [rbp-A8h] BYREF
   void (__fastcall ***v49)(_QWORD, __int64 *, __int64 *); // [rsp+60h] [rbp-A0h] BYREF
   __int128 v50; // [rsp+68h] [rbp-98h] BYREF
@@ -176,8 +176,8 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       winrt::impl::as<IXamlExplorerHostWindowLocal,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
         &v47,
         (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))*v17);
-      v18 = v47;
-      v19 = (*(__int64 (__fastcall **)(volatile signed __int32 *, __int64))(*(_QWORD *)v47 + 24LL))(v47, -1LL);
+      Ptr = v47.Ptr;
+      v19 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v47.Ptr + 24LL))(v47.Ptr, -1LL);
       if ( v19 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -187,9 +187,9 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
           (const char *)(unsigned int)v19,
           v43);
       }
-      if ( v18 )
+      if ( Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v47);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v47);
       }
     }
     else
@@ -369,7 +369,7 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
       *((_DWORD *)v38 + 8) = 1;
       *(_QWORD *)v38 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension,winrt::Windows::Foundation::IInspectable>,_lambda_f5a2d91b5a005b4d30175758b0d49bc3_>::`vftable';
-      v47 = (volatile signed __int32 *)v38;
+      v47.Ptr = v38;
       if ( *(_QWORD *)v59 )
       {
         winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)v59);
@@ -409,7 +409,7 @@ char __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
                   (__int64)v73,
                   (__int64 *)&v47)
              + 271) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v47);
+    tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)&v47);
   }
   wil::details::lambda_call__lambda_4be18ebf708cd778800d3ace51194f58___::_lambda_call__lambda_4be18ebf708cd778800d3ace51194f58___((__int64)&v67);
   tip2::test_watcher<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_watcher<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((__int64)v73);

@@ -26,7 +26,7 @@ __int64 __fastcall PushCall(_QWORD *a1, __int64 a2, __int64 a3)
   KIRQL v9; // al
   _QWORD *v10; // r9
   _QWORD *v11; // rcx
-  void *v12; // rax
+  _QWORD *v12; // rax
   _QWORD *v13; // rdx
   __int64 v14; // rbx
   __int64 **v15; // rdx

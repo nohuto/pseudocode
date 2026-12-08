@@ -652,7 +652,7 @@ LABEL_306:
     {
       break;
     }
-    v186 = (void (__fastcall *)(__int64, unsigned int *))v218;
+    v186 = v218;
 LABEL_166:
     v125 = (*(__int64 (__fastcall **)(__int64, _QWORD))(v184 + 56))(v41, 0LL);
     v25 = v125;
@@ -704,7 +704,7 @@ LABEL_172:
       goto LABEL_175;
     }
   }
-  v186 = (void (__fastcall *)(__int64, unsigned int *))v218;
+  v186 = v218;
   while ( 1 )
   {
     LOBYTE(v43) = 1;
@@ -736,12 +736,12 @@ LABEL_125:
     }
     v43 = v184;
     v122 = v208;
-    v123 = *(void (__fastcall **)(__int64, _QWORD))(v184 + 32);
+    v123 = *(void (__fastcall **)(__int64, unsigned int *))(v184 + 32);
     if ( v39 )
     {
       v186(v191, v38);
     }
-    v186 = (void (__fastcall *)(__int64, unsigned int *))v123;
+    v186 = v123;
     v38 = v122;
     v19 = v174;
     if ( !v122 )
@@ -1710,7 +1710,7 @@ LABEL_156:
       }
       else
       {
-        UpgradeDispModeFlags(v115, (__int64)&v188);
+        UpgradeDispModeFlags((struct _D3DKMT_DISPLAYMODE *)v115, (__int64)&v188);
       }
 LABEL_112:
       v54 = v183;

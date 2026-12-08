@@ -17,7 +17,7 @@ void __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
         void (__fastcall **a2)(_QWORD))
 {
   _QWORD *v4; // rdi
-  char v5; // al
+  __int64 v5; // rax
   _BYTE v6[16]; // [rsp+20h] [rbp-28h] BYREF
   __int64 v7; // [rsp+30h] [rbp-18h]
   void (__fastcall **v8)(_QWORD); // [rsp+38h] [rbp-10h]
@@ -27,7 +27,7 @@ void __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
   v10 = a2;
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v9,
-    *(_QWORD **)(a1 + 8));
+    *(RTL_SRWLOCK **)(a1 + 8));
   v4 = *(_QWORD **)(a1 + 8);
   winrt::impl::resume_apartment_context::resume_apartment_context((winrt::impl::resume_apartment_context *)v6);
   v7 = a1;
@@ -39,9 +39,9 @@ void __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOpe
     v4,
     &v10);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v10);
-  v5 = *(_BYTE *)(a1 + 24);
+  v5 = *(unsigned __int8 *)(a1 + 24);
   *(_BYTE *)(a1 + 24) = 0;
-  if ( !v5 )
+  if ( !(_BYTE)v5 )
   {
     (*a2)(a2);
   }

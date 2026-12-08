@@ -35,7 +35,7 @@ __int64 __fastcall ExpWnfResolveScopeInstance(_EX_RUNDOWN_REF **a1, __int64 a2, 
 {
   __int64 v5; // r15
   void *v8; // r12
-  __int64 v9; // rax
+  _EJOB *v9; // rax
   _QWORD *CurrentServerSiloGlobals; // rax
   _QWORD *v11; // r14
   __int64 v12; // rdx
@@ -58,7 +58,7 @@ __int64 __fastcall ExpWnfResolveScopeInstance(_EX_RUNDOWN_REF **a1, __int64 a2, 
   _EX_RUNDOWN_REF *v30; // rax
   __int64 v31; // rdi
   __int64 v32; // rax
-  _QWORD *v33; // rdi
+  __int64 *v33; // rdi
   BOOLEAN v34; // bl
   _QWORD **Pool2; // rax
   BOOLEAN v36; // bl
@@ -79,7 +79,7 @@ __int64 __fastcall ExpWnfResolveScopeInstance(_EX_RUNDOWN_REF **a1, __int64 a2, 
   }
   else
   {
-    v9 = PdcCreateWatchdogAroundClientCall(0LL, a2, a3, a4);
+    v9 = (_EJOB *)PdcCreateWatchdogAroundClientCall(0LL, a2, a3, a4);
     CurrentServerSiloGlobals = PsGetServerSiloGlobals(v9);
   }
   v11 = CurrentServerSiloGlobals;
@@ -255,13 +255,13 @@ LABEL_36:
       v31 = *(_QWORD *)&NumberOfBytes[1];
       ExAcquireRundownProtection((PEX_RUNDOWN_REF)(*(_QWORD *)&NumberOfBytes[1] + 8LL));
       v32 = *v29;
-      v33 = (_QWORD *)(v31 + 32);
+      v33 = (__int64 *)(v31 + 32);
       if ( *(__int64 **)(*v29 + 8) != v29 )
       {
         __fastfail(3u);
       }
       *v33 = v32;
-      v33[1] = v29;
+      v33[1] = (__int64)v29;
       *(_QWORD *)(v32 + 8) = v33;
       *v29 = (__int64)v33;
       if ( (_InterlockedExchangeAdd64(v23, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )

@@ -36,7 +36,7 @@ __int64 __fastcall CListViewHost::OnSettingsLoad(CListViewHost *this, struct IPr
   v4 = (IPropertyBag **)((char *)this + 136);
   v5 = (__int64 *)((char *)this + 360);
   v6 = *((_QWORD *)this + 45);
-  Microsoft::WRL::ComPtr<IPropertyBag>::operator=(v5, (__int64)a2);
+  Microsoft::WRL::ComPtr<IPropertyBag>::operator=(v5, a2);
   if ( v6
     || (StreamFromPropertyBag = IconLayoutEngine::ReadStreamFromPropertyBag(v4),
         v8 = StreamFromPropertyBag,

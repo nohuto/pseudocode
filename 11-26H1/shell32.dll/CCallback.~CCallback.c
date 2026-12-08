@@ -8,6 +8,6 @@
 
 void __fastcall CCallback::~CCallback(CCallback *this)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

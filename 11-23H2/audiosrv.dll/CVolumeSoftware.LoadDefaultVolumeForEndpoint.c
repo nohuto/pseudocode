@@ -39,12 +39,12 @@ __int64 __fastcall CVolumeSoftware::LoadDefaultVolumeForEndpoint(CVolumeSoftware
   v1 = this;
   v13 = 0LL;
   v12 = 0LL;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_qS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x30u,
       (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
       this,
@@ -60,15 +60,11 @@ __int64 __fastcall CVolumeSoftware::LoadDefaultVolumeForEndpoint(CVolumeSoftware
     v2 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v13 + 32LL))(v13, 0LL, &v12);
     if ( v2 >= 0 )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x31u,
-          (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
-          v1);
+        WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x31u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, v1);
       }
       v2 = (*(__int64 (__fastcall **)(__int64, const PROPERTYKEY *, PROPVARIANT *))(*(_QWORD *)v12 + 40LL))(
              v12,
@@ -80,11 +76,11 @@ __int64 __fastcall CVolumeSoftware::LoadDefaultVolumeForEndpoint(CVolumeSoftware
         {
           v5 = (float)pvar.lVal * 0.000015258789;
           v19 = v5;
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_qg(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)v3, v4, v1, v5);
+            WPP_SF_qg(WPP_GLOBAL_Control->Logger, (__int64)v3, v4, v1, v5);
           }
           for ( i = 0; i < *((_DWORD *)v1 + 29); ++i )
           {

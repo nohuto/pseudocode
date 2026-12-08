@@ -12,7 +12,7 @@
 
 _QWORD *__fastcall std::vector<std::unique_ptr<CCachedVisualImage::CCachedTarget>>::erase(
         __int64 a1,
-        _QWORD *a2,
+        _EVENT_DATA_DESCRIPTOR *a2,
         __int64 a3)
 {
   __int64 *v3; // rbp
@@ -35,7 +35,7 @@ _QWORD *__fastcall std::vector<std::unique_ptr<CCachedVisualImage::CCachedTarget
   }
   std::unique_ptr<CCachedVisualImage::CCachedTarget>::~unique_ptr<CCachedVisualImage::CCachedTarget>((CCachedVisualImage::CCachedTarget **)(*(_QWORD *)(a1 + 8) - 8LL));
   *(_QWORD *)(a1 + 8) -= 8LL;
-  result = a2;
-  *a2 = a3;
+  result = &a2->Ptr;
+  a2->Ptr = a3;
   return result;
 }

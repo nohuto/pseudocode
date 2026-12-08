@@ -111,7 +111,7 @@ __int64 __fastcall CInteractionProcessor::CalculateHandledInteractions<DwmTouchI
   v24 = 0;
   if ( v32 == 1 && !*(_BYTE *)(a4 + 1) && !*(_BYTE *)a4 )
   {
-    CInteractionProcessor::ConstructLocalToGlobalTransform((__int64 *)a1, (int *)&v35, (__int64 *)(a4 + 8));
+    CInteractionProcessor::ConstructLocalToGlobalTransform((__int64 *)a1, &v35, (__int64 *)(a4 + 8));
     CInteractionProcessor::ConvertGlobalMotionToLocalMotion(
       (__int64 *)a1,
       (float *)v30,

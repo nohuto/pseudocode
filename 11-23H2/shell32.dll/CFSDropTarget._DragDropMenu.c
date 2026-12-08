@@ -143,14 +143,14 @@ LABEL_20:
           Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v33);
           if ( (int)HDXA_FindByCommand(hdsa, v12 - 4096, (__int64)&GUID_000214e4_0000_0000_c000_000000000046, &v33) >= 0 )
           {
-            Microsoft::WRL::ComPtr<IContextMenu>::operator=(&v42, *(_QWORD *)&v33);
+            Microsoft::WRL::ComPtr<IContextMenu>::operator=(&v42, *(struct IContextMenu **)&v33);
             v43 = v12 - 4096;
           }
           Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v33);
         }
         v33.x = 98;
         FileExplorerTelemetry::ActionSourceWithDataObjectAndDetails<enum FileExplorerTelemetryBase::NavigationSource,IUnknown * &,IDataObject * &,FileExplorerTelemetry::ContextMenuActionDetails &>(
-          (int *)&v33,
+          &v33,
           (IUnknown **)this + 1,
           (__int64 *)this + 8,
           (__int64)&v34);

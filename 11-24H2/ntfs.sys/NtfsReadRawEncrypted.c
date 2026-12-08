@@ -298,7 +298,7 @@ LABEL_15:
   p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
   Buffer = p_NamedPipeType;
   Length = CurrentStackLocation->Parameters.Create.Options;
-  v19 = (LARGE_INTEGER *)NtfsMapUserBuffer((__int64)a2, 16);
+  v19 = (LARGE_INTEGER *)NtfsMapUserBuffer(a2, 16);
   v20 = CurrentStackLocation->Parameters.Read.Length;
   Size = v20;
   if ( Length >= 0x10 && v20 >= 0x30 )

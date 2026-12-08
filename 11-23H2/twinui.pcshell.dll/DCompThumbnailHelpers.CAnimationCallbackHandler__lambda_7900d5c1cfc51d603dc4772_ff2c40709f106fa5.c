@@ -49,7 +49,8 @@ __int64 __fastcall DCompThumbnailHelpers::CAnimationCallbackHandler__lambda_7900
   }
   else if ( a3 == 5 )
   {
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(*(_QWORD *)(a1 + 24) + 120LL));
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(*(_QWORD *)(a1 + 24)
+                                                                                             + 120LL));
     CAppThumbnailWindow::Uninitialize(*(CAppThumbnailWindow **)(a1 + 24));
     if ( *(_BYTE *)(a1 + 40) )
     {

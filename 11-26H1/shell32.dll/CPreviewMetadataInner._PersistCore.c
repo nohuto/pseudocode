@@ -21,10 +21,11 @@ __int64 __fastcall CPreviewMetadataInner::_PersistCore(CPreviewMetadataInner *th
   __int64 v9; // rsi
   int v10; // eax
   IUnknown *v11; // rcx
-  __int64 v13; // [rsp+20h] [rbp-50h]
+  __int64 v12; // rdx
+  __int64 v14; // [rsp+20h] [rbp-50h]
   void *ppvOut; // [rsp+40h] [rbp-30h] BYREF
   LPITEMIDLIST ppidl; // [rsp+48h] [rbp-28h] BYREF
-  unsigned int v16; // [rsp+50h] [rbp-20h] BYREF
+  unsigned int v17; // [rsp+50h] [rbp-20h] BYREF
   _EVENT_DATA_DESCRIPTOR hWnd; // [rsp+58h] [rbp-18h] BYREF
 
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
@@ -51,13 +52,13 @@ __int64 __fastcall CPreviewMetadataInner::_PersistCore(CPreviewMetadataInner *th
       EnableWindow((HWND)hWnd.Ptr, 0);
       v9 = *((_QWORD *)this + 36);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
-      LODWORD(v13) = 64;
-      v10 = SHFileOperationEx(6LL, v9, *((_QWORD *)this + 30), 0LL, v13, (__int64)Ptr, 0LL);
-      v16 = 0;
+      LODWORD(v14) = 64;
+      v10 = SHFileOperationEx(6LL, v9, *((_QWORD *)this + 30), 0LL, v14, (__int64)Ptr, 0LL);
+      v17 = 0;
       v4 = v10;
       if ( v10 >= 0
-        && (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v9 + 56LL))(v9, &v16) >= 0
-        && v16 > 0x64 )
+        && (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v9 + 56LL))(v9, &v17) >= 0
+        && v17 > 0x64 )
       {
         v11 = (IUnknown *)*((_QWORD *)this + 27);
         hWnd.Ptr = 0LL;
@@ -82,13 +83,14 @@ __int64 __fastcall CPreviewMetadataInner::_PersistCore(CPreviewMetadataInner *th
     }
     else
     {
+      v12 = *((_QWORD *)this + 37);
       v6 = 0;
-      if ( *((_QWORD *)this + 37) )
+      if ( v12 )
       {
-        v4 = PSApplyPropertiesToPropertyStore();
+        v4 = PSApplyPropertiesToPropertyStore(v5, v12, a3);
       }
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 30);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 30);
     if ( v6 )
     {
       SHChangeNotify(0, 0x1000u, 0LL, 0LL);

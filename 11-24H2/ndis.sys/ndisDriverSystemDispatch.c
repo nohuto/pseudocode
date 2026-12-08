@@ -8,23 +8,23 @@
  *     WPP_RECORDER_SF_qql
  */
 
-__int64 __fastcall ndisDriverSystemDispatch(__int64 a1, __int64 a2)
+__int64 __fastcall ndisDriverSystemDispatch(__int64 a1, struct _IRP *a2)
 {
-  __int64 v2; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v3; // ebx
-  unsigned int v5; // r14d
-  __int64 v6; // rdi
-  unsigned __int8 *v7; // rsi
-  __int64 v8; // rcx
+  unsigned int LowPart; // r14d
+  _NAMED_PIPE_CREATE_PARAMETERS *Parameters; // rdi
+  unsigned __int8 *p_MinorFunction; // rsi
+  LONGLONG v8; // rcx
   __int64 v10; // [rsp+28h] [rbp-40h]
   unsigned int v11; // [rsp+78h] [rbp+10h] BYREF
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
   v11 = 0;
-  v5 = *(_DWORD *)(v2 + 24);
-  v6 = *(_QWORD *)(v2 + 32);
-  v7 = (unsigned __int8 *)(v2 + 1);
+  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+  Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  p_MinorFunction = &CurrentStackLocation->MinorFunction;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_SF_qql(
@@ -35,19 +35,19 @@ __int64 __fastcall ndisDriverSystemDispatch(__int64 a1, __int64 a2)
       (LPGUID)&WPP_ce2236d9402e332d9fc244d3ef4316e6_Traceguids,
       a1,
       a2,
-      *v7);
+      *p_MinorFunction);
   }
-  switch ( *v7 )
+  switch ( *p_MinorFunction )
   {
     case 4u:
-      if ( v5 < 0x30 || !v6 || *(_DWORD *)v6 < 0x30u )
+      if ( LowPart < 0x30 || !Parameters || Parameters->NamedPipeType < 0x30 )
       {
         goto LABEL_26;
       }
-      v8 = *(_QWORD *)(v6 + 24) - *(_QWORD *)&ndisControlGuid.Data1;
+      v8 = Parameters->DefaultTimeout.QuadPart - *(_QWORD *)&ndisControlGuid.Data1;
       if ( !v8 )
       {
-        v8 = *(_QWORD *)(v6 + 32) - *(_QWORD *)ndisControlGuid.Data4;
+        v8 = *(_QWORD *)&Parameters->TimeoutSpecified - *(_QWORD *)ndisControlGuid.Data4;
       }
       if ( v8 )
       {
@@ -56,7 +56,7 @@ LABEL_26:
       }
       else
       {
-        qword_1401220D0 = *(_QWORD *)(v6 + 8);
+        qword_1401220D0 = *(_QWORD *)&Parameters->CompletionMode;
         byte_1401220CC = BYTE2(qword_1401220D0);
         ndisLogger = HIDWORD(qword_1401220D0);
         if ( (qword_1401220D0 & 0x800000000LL) != 0 )
@@ -91,11 +91,11 @@ LABEL_26:
       qword_1401220D0 = 0LL;
       dword_1401220D8 = 0;
       word_1401220DC = 0;
-      *(_QWORD *)(a2 + 56) = 0LL;
+      a2->IoStatus.Information = 0LL;
       break;
     case 0xBu:
-      v3 = ndisEtwRegisterGuids((char *)v6, v5, &v11);
-      *(_QWORD *)(a2 + 56) = v11;
+      v3 = ndisEtwRegisterGuids((char *)Parameters, LowPart, &v11);
+      a2->IoStatus.Information = v11;
       break;
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

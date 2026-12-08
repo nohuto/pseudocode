@@ -15,18 +15,18 @@
 void __fastcall CPolicyConfig::DisconnectHelper(CEndpointStoreCache *a1)
 {
   int EndpointStore; // eax
-  struct CEndpointStore *v2; // rbx
+  _RTL_CRITICAL_SECTION *v2; // rbx
   struct CEndpointStore *v3; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = 0LL;
   EndpointStore = CEndpointStoreCache::GetEndpointStore(a1, (const unsigned __int16 *)a1, &v3);
-  v2 = v3;
+  v2 = (_RTL_CRITICAL_SECTION *)v3;
   if ( EndpointStore >= 0 )
   {
     CAudioSessionManager::Disconnect(*((CAudioSessionManager **)v3 + 12), 2u, 1u);
   }
   if ( v2 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v2);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v2);
   }
 }

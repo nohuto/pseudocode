@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CredentialResetExp
   HSTRING *v3; // rbx
   int v4; // eax
   int CanCastTo; // edi
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _DWORD *v8; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   CredentialResetExperienceManager *v10; // [rsp+40h] [rbp+8h] BYREF

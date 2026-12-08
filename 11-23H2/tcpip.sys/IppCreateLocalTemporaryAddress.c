@@ -98,16 +98,16 @@ LABEL_9:
   }
   return IppFindOrCreateLocalAddress(
            v8,
-           &a,
-           1LL,
-           a2,
+           (char *)&a,
+           1,
+           (unsigned int *)a2,
            69,
            v17,
            v16,
            8 * (unsigned int)*(unsigned __int16 *)(*(_QWORD *)(v8 + 16) + 6LL),
            0,
-           a3,
+           (__int64)a3,
            0,
            0LL,
-           a5);
+           (char **)a5);
 }

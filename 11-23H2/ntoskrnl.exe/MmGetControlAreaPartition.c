@@ -11,10 +11,10 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall MmGetControlAreaPartition(__int64 a1)
+__int64 __fastcall MmGetControlAreaPartition(PSECTION_OBJECT_POINTERS a1)
 {
   unsigned __int64 v2; // rdi
-  _QWORD *v3; // rbx
+  unsigned __int16 *v3; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // rax
   _DWORD *SchedulerAssist; // r9
@@ -22,13 +22,13 @@ __int64 __fastcall MmGetControlAreaPartition(__int64 a1)
   bool v9; // zf
 
   v2 = ExAcquireSpinLockExclusive(&dword_140C65600);
-  if ( *(_QWORD *)a1 )
+  if ( a1->DataSectionObject )
   {
-    v3 = *(_QWORD **)(qword_140C67488 + 8LL * (*(_WORD *)(*(_QWORD *)a1 + 60LL) & 0x3FF));
+    v3 = *(unsigned __int16 **)(qword_140C67488 + 8LL * (*((_WORD *)a1->DataSectionObject + 30) & 0x3FF));
   }
   else
   {
-    v3 = &MiSystemPartition;
+    v3 = MiSystemPartition;
   }
   ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140C65600);
   if ( (_DWORD)KiIrqlFlags )
@@ -46,10 +46,10 @@ __int64 __fastcall MmGetControlAreaPartition(__int64 a1)
       SchedulerAssist[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(v2);
-  return v3[25];
+  return *((_QWORD *)v3 + 25);
 }

@@ -22,11 +22,11 @@ __int64 __fastcall KiInitializeForegroundBoostThread(__int64 a1)
     if ( (result & 8) == 0 && *(char *)(a1 + 195) > 0 )
     {
       KiSetForegroundBoost(a1);
-      result = KiComputeThreadPriority(a1, 0, 0);
+      result = KiComputeThreadPriority((PKTHREAD)a1, 0, 0);
       if ( (int)result > *(char *)(a1 + 195) )
       {
-        KiUpdateThreadPriority(0LL, v3, a1, result, v4);
-        return KiUpdateSharedReadyQueueAffinityThread(0LL, a1);
+        KiUpdateThreadPriority(0LL, v3, (struct _KTHREAD *)a1, result, v4);
+        return KiUpdateSharedReadyQueueAffinityThread(0LL, (struct _KTHREAD *)a1);
       }
     }
   }

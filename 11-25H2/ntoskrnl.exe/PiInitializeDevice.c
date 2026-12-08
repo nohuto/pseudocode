@@ -139,7 +139,7 @@ LABEL_8:
     goto LABEL_8;
   }
   *((_DWORD *)SiloContext + 12) |= 0x1000u;
-  DeviceNode = PipAllocateDeviceNode((__int64)v5, (__int64)&v23);
+  DeviceNode = PipAllocateDeviceNode(v5, (__int64)&v23);
   v13 = v23;
   if ( !v23 )
   {
@@ -214,7 +214,7 @@ LABEL_44:
   PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v17, *(unsigned __int16 **)(v13 + 48), 1);
   PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v18, *(unsigned __int16 **)(v13 + 48), 14);
   PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v19, *((unsigned __int16 **)IopRootDeviceNode + 6), 15);
-  PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, *(_QWORD **)(v13 + 32));
+  PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, *(_QWORD **)(v13 + 32));
 LABEL_11:
   PpDevNodeUnlockTree(1);
   if ( Handle )
@@ -227,7 +227,7 @@ LABEL_11:
   }
   if ( v6 )
   {
-    PnpUnicodeStringToWstrFree(v6, (__int64)a1);
+    PnpUnicodeStringToWstrFree(v6, a1);
   }
   if ( Pool2 )
   {

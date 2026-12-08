@@ -37,7 +37,7 @@ __int64 __fastcall MiConstructLoaderEntry(__int64 a1, const void **a2, const voi
   unsigned __int64 v18; // rax
   unsigned __int64 v19; // rbp
   ULONG_PTR v20; // rdx
-  __int64 v21; // rax
+  PVOID v21; // rax
   __int64 v22; // rbx
   __int64 v23; // r12
   __int64 v24; // rcx
@@ -71,7 +71,7 @@ __int64 __fastcall MiConstructLoaderEntry(__int64 a1, const void **a2, const voi
   *a5 = 0LL;
   DWORD1(v44) = 0;
   v9 = 0LL;
-  Pool = (_WORD *)MiAllocatePool(0x100uLL, v8);
+  Pool = MiAllocatePool(0x100uLL, v8, 1413770573);
   *((_QWORD *)&v44 + 1) = Pool;
   v11 = Pool;
   if ( !Pool )
@@ -128,10 +128,10 @@ LABEL_5:
     goto LABEL_14;
   }
 LABEL_10:
-  v21 = MiAllocatePool(0x40uLL, v20);
-  v22 = v21;
+  v21 = MiAllocatePool(0x40uLL, v20, 1682730317);
+  v22 = (__int64)v21;
   if ( !v21
-    || (v23 = *(_QWORD *)(a1 + 112), v9 = (void *)v21, v23)
+    || (v23 = *(_QWORD *)(a1 + 112), v9 = v21, v23)
     && (v24 = *(_QWORD *)MiSectionControlArea(*(_QWORD *)(a1 + 112)),
         v26 = v25,
         LOBYTE(v26) = (*(_DWORD *)(v24 + 8) & 0xFFF) != 0,
@@ -267,7 +267,7 @@ LABEL_13:
   if ( v23 )
   {
     v40 = MiReferenceControlAreaFile(v37);
-    if ( IoIsDeviceEjectable(*(_QWORD *)(v40 + 8)) || (*(_DWORD *)(v41 + 52) & 0x11) != 0 )
+    if ( IoIsDeviceEjectable(*(PDEVICE_OBJECT *)(v40 + 8)) || (*(_DWORD *)(v41 + 52) & 0x11) != 0 )
     {
       v31 = 0;
     }

@@ -54,7 +54,7 @@ __int64 __fastcall CDesktopPositioner::_GetRectAndFlagsFromPresentationArgs(
   CDesktopPositioner *v27; // rcx
   CDesktopPositioner *v28; // rbx
   int ScaleFactorForRect; // eax
-  int (__fastcall *v30)(struct IPresentationRequestedArgs *, __int64 *); // rbx
+  int (__fastcall *v30)(struct IPresentationRequestedArgs *, struct IInspectable **); // rbx
   int v31; // eax
   __int64 v32; // rdx
   __int64 v33; // r9
@@ -91,7 +91,7 @@ __int64 __fastcall CDesktopPositioner::_GetRectAndFlagsFromPresentationArgs(
   __int64 v64; // [rsp+A8h] [rbp-58h] BYREF
   CDesktopPositioner *v65; // [rsp+B0h] [rbp-50h] BYREF
   int v66; // [rsp+B8h] [rbp-48h] BYREF
-  __int64 v67; // [rsp+C0h] [rbp-40h] BYREF
+  struct IInspectable *v67; // [rsp+C0h] [rbp-40h] BYREF
   int v68; // [rsp+C8h] [rbp-38h] BYREF
   __int64 v69; // [rsp+D0h] [rbp-30h] BYREF
   struct tagRECT *v70; // [rsp+D8h] [rbp-28h]
@@ -212,7 +212,7 @@ LABEL_89:
               goto LABEL_90;
             }
             v25 = (unsigned int)SHIsSameObject(v60, v59) != 0;
-            wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)&v58, (__int64)v60);
+            wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)&v58, v60);
             if ( !v25 && !v53 )
             {
               v23 = CDesktopPositioner::_AdjustSizeForMonitorChange(
@@ -297,8 +297,8 @@ LABEL_89:
       }
     }
     v67 = 0LL;
-    v30 = *(int (__fastcall **)(struct IPresentationRequestedArgs *, __int64 *))(*(_QWORD *)a2 + 32LL);
-    Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v67);
+    v30 = *(int (__fastcall **)(struct IPresentationRequestedArgs *, struct IInspectable **))(*(_QWORD *)a2 + 32LL);
+    Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v67);
     if ( v30(a2, &v67) >= 0 )
     {
       wil::com_ptr_t<IInspectable,wil::err_exception_policy>::com_ptr_t<IInspectable,wil::err_exception_policy>(
@@ -335,7 +335,7 @@ LABEL_51:
 LABEL_82:
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v61.left);
 LABEL_88:
-          Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v67);
+          Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v67);
           goto LABEL_89;
         }
         v31 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, unsigned int *))(**(_QWORD **)&v61.left + 48LL))(

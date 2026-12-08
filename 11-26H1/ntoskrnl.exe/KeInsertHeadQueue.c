@@ -38,7 +38,7 @@ LONG __stdcall KeInsertHeadQueue(PRKQUEUE Queue, PLIST_ENTRY Entry)
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)Entry, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe(&Queue->Header.Lock);
@@ -46,7 +46,7 @@ LONG __stdcall KeInsertHeadQueue(PRKQUEUE Queue, PLIST_ENTRY Entry)
   if ( p_WaitListHead->Flink == p_WaitListHead
     || Queue->CurrentCount >= Queue->MaximumCount
     || *(PRKQUEUE *)(CurrentThread + 232) == Queue && *(_BYTE *)(CurrentThread + 643) == 15
-    || !KiWakeQueueWaiter((__int64)CurrentPrcb, (__int64)Queue, (__int64)Entry) )
+    || !KiWakeQueueWaiter((__int64)CurrentPrcb, Queue, (__int64)Entry) )
   {
     v10 = Queue->Header.SignalState;
     Queue->Header.SignalState = v10 + 1;
@@ -62,7 +62,7 @@ LONG __stdcall KeInsertHeadQueue(PRKQUEUE Queue, PLIST_ENTRY Entry)
     p_EntryListHead->Flink = Entry;
     if ( !v10 && p_WaitListHead->Flink != p_WaitListHead )
     {
-      KiWakeOtherQueueWaiters((__int64)CurrentPrcb, (__int64)Queue);
+      KiWakeOtherQueueWaiters((__int64)CurrentPrcb, Queue);
     }
   }
   else
@@ -70,6 +70,6 @@ LONG __stdcall KeInsertHeadQueue(PRKQUEUE Queue, PLIST_ENTRY Entry)
     Entry->Flink = 0LL;
   }
   _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
-  KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
   return SignalState;
 }

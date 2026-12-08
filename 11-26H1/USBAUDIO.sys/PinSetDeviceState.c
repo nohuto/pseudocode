@@ -39,7 +39,7 @@ __int64 __fastcall PinSetDeviceState(struct _KSPIN *a1, unsigned int a2, unsigne
     {
       goto LABEL_4;
     }
-    active = DecrementActivePinCount((__int64)a1);
+    active = DecrementActivePinCount(a1);
   }
 LABEL_4:
   WmiLogStreamStateChange(a3, a2, active);

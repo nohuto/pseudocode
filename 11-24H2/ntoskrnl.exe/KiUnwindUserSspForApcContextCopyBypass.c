@@ -55,7 +55,7 @@ int __fastcall KiUnwindUserSspForApcContextCopyBypass(__int64 a1)
       result = RtlInitializeExtendedContext((PCONTEXT)&ContextFlags, v4, &ContextEx);
       if ( result >= 0 )
       {
-        result = RtlpReadExtendedContext(v9, 1, (__int64)ContextEx, v4, a1, 0LL);
+        result = RtlpReadExtendedContext(v9, 1, ContextEx, v4, a1, 0LL);
         if ( result >= 0 )
         {
           ExtendedFeature = RtlLocateExtendedFeature(ContextEx, 0xBu, 0LL);

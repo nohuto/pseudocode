@@ -28,7 +28,7 @@ __int64 __fastcall CMonitorManager::OnPropertyValueChanged(
   PropertyChangedContext *v13; // rbx
   DWORD pid; // eax
   _TP_WORK *ThreadpoolWork; // rax
-  _UNKNOWN **v16; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v16; // rcx
   signed int v17; // edi
   signed int LastError; // eax
   signed int *v19; // rbx
@@ -37,11 +37,11 @@ __int64 __fastcall CMonitorManager::OnPropertyValueChanged(
 
   v3 = a3;
   v21 = a3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S_guid_D(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)a2, (__int64)a3, a2, (__int64)a3, a3->pid);
+    WPP_SF_S_guid_D(WPP_GLOBAL_Control->Logger, (__int64)a2, (__int64)a3, a2, (__int64)a3, a3->pid);
   }
   for ( i = 0LL; ; i += 16LL )
   {
@@ -83,7 +83,7 @@ __int64 __fastcall CMonitorManager::OnPropertyValueChanged(
   if ( !v12 )
   {
     v17 = -2147024882;
-    v16 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v16 = WPP_GLOBAL_Control;
     goto LABEL_28;
   }
   try
@@ -111,14 +111,14 @@ __int64 __fastcall CMonitorManager::OnPropertyValueChanged(
   pid = v3->pid;
   *(GUID *)(v12 + 1) = v3->fmtid;
   *((_DWORD *)v12 + 6) = pid;
-  ThreadpoolWork = CreateThreadpoolWork(CMonitorManager::HandlePropertyValueChanged, v12, 0LL);
+  ThreadpoolWork = CreateThreadpoolWork((PTP_WORK_CALLBACK)CMonitorManager::HandlePropertyValueChanged, v12, 0LL);
   v12[5] = ThreadpoolWork;
   if ( ThreadpoolWork )
   {
     SubmitThreadpoolWork(ThreadpoolWork);
     v13 = 0LL;
 LABEL_19:
-    v16 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v16 = WPP_GLOBAL_Control;
     goto LABEL_20;
   }
   LastError = GetLastError();
@@ -127,21 +127,21 @@ LABEL_19:
   {
     v17 = (unsigned __int16)LastError | 0x80070000;
   }
-  v16 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  v16 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v17);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x25u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v17);
     goto LABEL_19;
   }
 LABEL_20:
   if ( v17 < 0 )
   {
 LABEL_28:
-    if ( v16 != &WPP_GLOBAL_Control && (*((_DWORD *)v16 + 7) & 0x800000) != 0 && *((_BYTE *)v16 + 25) >= 2u )
+    if ( v16 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v16->Flags[0] & 0x800000) != 0 && v16->Level >= 2u )
     {
-      WPP_SF_d((__int64)v16[2], 0x26u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v17);
+      WPP_SF_d(v16->Logger, 0x26u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v17);
     }
   }
   if ( v13 )

@@ -20,25 +20,25 @@ __int64 __fastcall ModalWindowExperienceManager::_DismissViewAndRemoveExperience
 {
   int ViewInfoForView; // eax
   unsigned int v5; // ebx
-  struct ViewInfo *v6; // rbx
+  struct ViewInfo *Reserved1; // rbx
   __int64 v7; // rcx
   int v8; // eax
-  struct ViewInfo *v10[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v10; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v12; // [rsp+40h] [rbp+8h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v10);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v10);
   wil::EnterCriticalSection(&v12, (_RTL_CRITICAL_SECTION *)((char *)this + 336));
-  ViewInfoForView = ModalWindowExperienceManager::_ExtractViewInfoForView((__int64)this, (__int64)a2, (__int64 *)v10);
+  ViewInfoForView = ModalWindowExperienceManager::_ExtractViewInfoForView((__int64)this, (__int64)a2, (__int64 *)&v10);
   v5 = ViewInfoForView;
   if ( ViewInfoForView >= 0 )
   {
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v12);
-    v6 = v10[0];
+    Reserved1 = (struct ViewInfo *)v10.Reserved.Reserved1;
     ModalExperienceManagerTelemetry::TraceDebugExperiencMsg<unsigned short const (&)[24],__int64 &>(
       v7,
-      (ModalExperienceManagerTelemetry **)v10[0] + 4);
-    v8 = ModalWindowExperienceManager::_DismissView(this, v6);
+      (ModalExperienceManagerTelemetry **)v10.Reserved.Reserved1 + 4);
+    v8 = ModalWindowExperienceManager::_DismissView(this, Reserved1);
     v5 = v8;
     if ( v8 < 0 )
     {
@@ -58,6 +58,6 @@ __int64 __fastcall ModalWindowExperienceManager::_DismissViewAndRemoveExperience
       (const char *)(unsigned int)ViewInfoForView);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v12);
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v10);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v10);
   return v5;
 }

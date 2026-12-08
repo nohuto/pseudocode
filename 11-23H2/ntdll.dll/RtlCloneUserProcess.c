@@ -87,7 +87,7 @@ LABEL_9:
                     v11,
                     v10,
                     (__int64)v18,
-                    (__int64)ProcessInformation,
+                    ProcessInformation,
                     1LL,
                     (__int64)ProcessSecurityDescriptor,
                     (__int64)ThreadSecurityDescriptor);

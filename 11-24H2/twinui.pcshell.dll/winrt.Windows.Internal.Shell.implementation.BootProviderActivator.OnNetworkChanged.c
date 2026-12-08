@@ -42,7 +42,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootProviderAct
   _BYTE v19[56]; // [rsp+60h] [rbp-58h] BYREF
   volatile signed __int32 *v20; // [rsp+98h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
-  __int64 v22; // [rsp+D8h] [rbp+20h] BYREF
+  struct IUnknown v22; // [rsp+D8h] [rbp+20h] BYREF
 
   try
   {
@@ -56,11 +56,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootProviderAct
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
     if ( IsSystemProvided )
     {
-      v22 = 0LL;
+      v22.lpVtbl = 0LL;
       v10 = *((_QWORD *)this + 6);
       *((_QWORD *)this + 6) = 0LL;
       v14 = v10;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v22);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, &v22);
       v11 = winrt::weak_ref<winrt::Windows::Internal::Shell::INetworkConnectionUtils>::get(&v14, &v18);
       _revoke_impl___event_revoker_UISnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEA_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension_Shell_UI_WindowsUdk_3__Z(
         (__int64)this + 48,
@@ -69,9 +69,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootProviderAct
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v14);
       }
-      if ( v22 )
+      if ( v22.lpVtbl )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v22);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v22);
       }
       tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>>((struct wil::details::IFailureCallback *)v19);
       if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v20 + 2)) )
@@ -98,7 +98,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootProviderAct
         tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>(&v17);
       }
       tip2::test_watcher<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_watcher<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((__int64)v19);
-      (*(void (__fastcall **)(winrt::Windows::Internal::Shell::implementation::BootProviderActivator *, __int64 *, const struct winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::TransitionScreen *, const struct winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo *))(*(_QWORD *)this + 16LL))(
+      (*(void (__fastcall **)(winrt::Windows::Internal::Shell::implementation::BootProviderActivator *, struct IUnknown *, const struct winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::TransitionScreen *, const struct winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo *))(*(_QWORD *)this + 16LL))(
         this,
         &v22,
         a2,

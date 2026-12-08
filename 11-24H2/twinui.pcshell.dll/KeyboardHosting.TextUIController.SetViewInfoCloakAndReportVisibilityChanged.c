@@ -43,7 +43,7 @@ void __fastcall KeyboardHosting::TextUIController::SetViewInfoCloakAndReportVisi
   __int64 v12; // rdi
   void (__fastcall *v13)(__int64, _QWORD, const WCHAR *, const WCHAR *); // rbx
   unsigned int *v14; // rax
-  __int64 *v15; // rdi
+  IUnknown *v15; // rdi
   volatile signed __int32 *v16; // rbx
   RTL_SRWLOCK *v17; // [rsp+30h] [rbp-30h] BYREF
   __int64 *v18; // [rsp+38h] [rbp-28h] BYREF
@@ -97,7 +97,7 @@ void __fastcall KeyboardHosting::TextUIController::SetViewInfoCloakAndReportVisi
           }
           CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v17);
         }
-        v15 = v9 + 8;
+        v15 = (IUnknown *)(v9 + 8);
         if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool(v9 + 8) )
         {
           tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::data(

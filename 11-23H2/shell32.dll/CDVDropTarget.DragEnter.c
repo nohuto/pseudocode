@@ -29,12 +29,12 @@ __int64 __fastcall CDVDropTarget::DragEnter(
   const char *v10; // r9
   __int64 result; // rax
   IUnknown **v12; // rsi
-  __int64 *v13; // rdi
+  IUnknown **v13; // rdi
   _QWORD v14[4]; // [rsp+40h] [rbp-98h] BYREF
-  __int64 v15; // [rsp+60h] [rbp-78h] BYREF
+  struct _POINTL v15; // [rsp+60h] [rbp-78h] BYREF
   void *v16; // [rsp+68h] [rbp-70h] BYREF
-  __int64 (__fastcall ***v17)(_QWORD, void *, __int64 *); // [rsp+70h] [rbp-68h] BYREF
-  __int64 v18; // [rsp+78h] [rbp-60h] BYREF
+  __int64 (__fastcall ***v17)(_QWORD, void *, struct _POINTL *); // [rsp+70h] [rbp-68h] BYREF
+  struct _POINTL v18; // [rsp+78h] [rbp-60h] BYREF
   int v19; // [rsp+80h] [rbp-58h] BYREF
   struct _POINTL v20; // [rsp+88h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
@@ -65,20 +65,20 @@ __int64 __fastcall CDVDropTarget::DragEnter(
       }
       winrt::param::hstring::create_string_reference((winrt::param::hstring *)v14, L"FETabItem", 9);
       if ( winrt::impl::consume_Windows_ApplicationModel_DataTransfer_IDataPackageView<winrt::Windows::ApplicationModel::DataTransfer::IDataPackageView>::Contains(
-             &v15,
+             (__int64 *)&v15,
              v14) )
       {
         *a5 = 0;
         if ( v15 )
         {
-          winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v15);
+          winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)&v15);
         }
         winrt::com_ptr<Windows::UI::Composition::ICompositorInterop>::~com_ptr<Windows::UI::Composition::ICompositorInterop>((__int64 *)&v17);
         return 0LL;
       }
       if ( v15 )
       {
-        winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v15);
+        winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)&v15);
       }
     }
     v12 = this - 65;
@@ -95,37 +95,37 @@ __int64 __fastcall CDVDropTarget::DragEnter(
       *((_DWORD *)this + 15) = a3;
       CDVDropTarget::ReleaseCurrentDropTarget((CDVDropTarget *)this);
       *((_DWORD *)this + 6) = 0;
-      v13 = (__int64 *)(this + 1);
-      SafeRelease<IItem>(v13);
+      v13 = this + 1;
+      SafeRelease<IItem>((__int64 *)v13);
       *((_DWORD *)v13 + 2) = -1;
       if ( v12[158]
         && v12[88]
         && CDefView::_GetDragHelper((CDefView *)v12, &GUID_43886924_c7d0_462b_b6ee_8b2432d2bc88, &v16) >= 0 )
       {
-        v18 = (__int64)a4;
+        v18 = a4;
         v15 = 0LL;
-        ((void (__fastcall *)(IUnknown *, GUID *, __int64 *))v12[158]->lpVtbl[16].AddRef)(
+        ((void (__fastcall *)(IUnknown *, GUID *, struct _POINTL *))v12[158]->lpVtbl[16].AddRef)(
           v12[158],
           &GUID_bad720c2_1cfb_4c93_a340_4146d2ccc234,
           &v15);
-        (*(void (__fastcall **)(void *, IUnknown *, __int64, IUnknown *, __int64 *, _DWORD))(*(_QWORD *)v16 + 64LL))(
+        (*(void (__fastcall **)(void *, IUnknown *, struct _POINTL, IUnknown *, struct _POINTL *, _DWORD))(*(_QWORD *)v16 + 64LL))(
           v16,
           v12[88],
           v15,
           punk,
           &v18,
           0);
-        SafeRelease<IScrollingWindow>(&v15);
+        SafeRelease<IScrollingWindow>((__int64 *)&v15);
         (*(void (__fastcall **)(void *))(*(_QWORD *)v16 + 16LL))(v16);
       }
-      LODWORD(v15) = 0;
+      v15.x = 0;
       DefViewTelemetry::DVDropTargetDragEnter<unsigned long &,int,unsigned long &,long &,long &,IItem * &>(
         (int *)a5,
         (int *)&v15,
         &v19,
-        (int *)&v20,
+        &v20,
         &v20.y,
-        v13);
+        (__int64 *)v13);
       winrt::com_ptr<Windows::UI::Composition::ICompositorInterop>::~com_ptr<Windows::UI::Composition::ICompositorInterop>((__int64 *)&v17);
       result = 0LL;
     }

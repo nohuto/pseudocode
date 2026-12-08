@@ -16,18 +16,18 @@ __int64 __fastcall lambda_cd3a7c934a8972da93916929ed6f73f0_::operator()(bool **a
   int v9; // ebx
   bool v10; // zf
   bool *v11; // rax
-  __int64 v13; // [rsp+58h] [rbp+10h] BYREF
+  struct IUnknown v13; // [rsp+58h] [rbp+10h] BYREF
   HWND hWnd; // [rsp+68h] [rbp+20h] BYREF
 
   v3 = *a2;
-  v13 = 0LL;
+  v13.lpVtbl = 0LL;
   v7 = *(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, __int64 *))(v3 + 24);
   v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v13);
   v9 = v7(a2, 0LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v8);
   if ( v9 >= 0 )
   {
     hWnd = 0LL;
-    v9 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v13 + 32LL))(v13, &hWnd);
+    v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v13.lpVtbl->QueryInterface + 4))(v13.lpVtbl, &hWnd);
     if ( v9 >= 0 )
     {
       v10 = GetPropW(hWnd, L"PROP_APPWINDOW_BLOCK_UNTRUSTED_LAUNCHES") == 0LL;
@@ -36,6 +36,6 @@ __int64 __fastcall lambda_cd3a7c934a8972da93916929ed6f73f0_::operator()(bool **a
       *v11 = !v10;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
   return (unsigned int)v9;
 }

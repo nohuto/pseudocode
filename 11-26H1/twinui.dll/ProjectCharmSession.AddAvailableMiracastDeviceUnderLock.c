@@ -18,16 +18,16 @@ __int64 __fastcall ProjectCharmSession::AddAvailableMiracastDeviceUnderLock(HWND
   int AvailableMiracastDeviceUnderLock; // eax
   __int64 v6; // rdx
   __int64 v7; // r8
-  PVOID *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   DeviceDisplayItem *v10; // [rsp+48h] [rbp+10h] BYREF
   __int64 v11; // [rsp+50h] [rbp+18h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x1Eu,
       (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids,
       (const wchar_t *)a2 + 8);
@@ -38,11 +38,11 @@ __int64 __fastcall ProjectCharmSession::AddAvailableMiracastDeviceUnderLock(HWND
                                        (const unsigned __int16 *)a2 + 8);
   if ( AvailableMiracastDeviceUnderLock == -1 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Fu, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x1Fu, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids);
     }
     v11 = 0LL;
     v10 = a2;
@@ -60,30 +60,30 @@ __int64 __fastcall ProjectCharmSession::AddAvailableMiracastDeviceUnderLock(HWND
     }
     if ( v4 >= 0 )
     {
-      v8 = (PVOID *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      v8 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 12), v6, v7, v11);
-        v8 = (PVOID *)WPP_GLOBAL_Control;
+        WPP_SF_P(WPP_GLOBAL_Control[2].Logger, v6, v7, v11);
+        v8 = WPP_GLOBAL_Control;
       }
       if ( this[23] )
       {
-        if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 108) & 1) != 0 && *((_BYTE *)v8 + 105) >= 4u )
+        if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8[2].Flags[0] & 1) != 0 && v8[2].Level >= 4u )
         {
-          WPP_SF_((__int64)v8[12], 0x21u, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids);
+          WPP_SF_(v8[2].Logger, 0x21u, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids);
         }
         PostMessageW(this[23], 0x43Eu, 0LL, 0LL);
       }
     }
   }
-  else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+         && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x22u,
       (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids,
       AvailableMiracastDeviceUnderLock);

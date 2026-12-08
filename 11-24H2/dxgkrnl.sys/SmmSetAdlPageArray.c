@@ -21,7 +21,7 @@ int __fastcall SmmSetAdlPageArray(__int64 a1, __int64 a2, unsigned int a3)
   {
     if ( result != 2 && result != 8 )
     {
-      WdLogSingleEntry0(1LL);
+      WdLogSingleEntry0(1LL, a2, a3);
       v6 = 0LL;
       WdLogGlobalForLineNumber = 736;
       result = DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"0", 736LL, 0LL, 0LL, 0LL, 0LL);

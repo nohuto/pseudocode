@@ -20,6 +20,6 @@ __int64 LdrControlFlowGuardXfgEnabled()
   {
     return 0LL;
   }
-  LOBYTE(v1) = (BYTE1(qword_18019C3C0) & 3) == 1;
+  LOBYTE(v1) = (unk_18019C3C1 & 3) == 1;
   return v1;
 }

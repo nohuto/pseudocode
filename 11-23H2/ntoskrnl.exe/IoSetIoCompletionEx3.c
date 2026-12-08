@@ -17,22 +17,22 @@ __int64 __fastcall IoSetIoCompletionEx3(
         int a4,
         __int64 a5,
         char a6,
-        _BYTE *a7,
+        PIO_MINI_COMPLETION_PACKET_USER a7,
         char a8,
         char a9)
 {
-  _BYTE *MiniCompletionPacket; // rax
+  _QWORD *p_Flink; // rax
   unsigned int v10; // ebx
 
-  MiniCompletionPacket = a7;
+  p_Flink = &a7->ListEntry.Flink;
   v10 = 0;
-  if ( a7 || (MiniCompletionPacket = IopAllocateMiniCompletionPacket(1, a6)) != 0LL )
+  if ( a7 || (p_Flink = IopAllocateMiniCompletionPacket(1, a6)) != 0LL )
   {
-    *((_QWORD *)MiniCompletionPacket + 6) = a5;
-    *((_QWORD *)MiniCompletionPacket + 3) = a2;
-    *((_QWORD *)MiniCompletionPacket + 4) = a3;
-    *((_DWORD *)MiniCompletionPacket + 10) = a4;
-    KeInsertQueueEx(a1, MiniCompletionPacket, a9, a8);
+    p_Flink[6] = a5;
+    p_Flink[3] = a2;
+    p_Flink[4] = a3;
+    *((_DWORD *)p_Flink + 10) = a4;
+    KeInsertQueueEx(a1, p_Flink, a9, a8);
   }
   else
   {

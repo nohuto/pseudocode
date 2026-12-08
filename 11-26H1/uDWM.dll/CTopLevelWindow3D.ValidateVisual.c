@@ -24,7 +24,7 @@ __int64 __fastcall CTopLevelWindow3D::ValidateVisual(CSecondaryWindowRepresentat
   __int64 v5; // rdx
   CSecondaryWindowRepresentation *v6; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v8; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v8; // [rsp+30h] [rbp+8h] BYREF
 
   if ( (*___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v8) & (_DWORD)this[4]) != 0 )
   {

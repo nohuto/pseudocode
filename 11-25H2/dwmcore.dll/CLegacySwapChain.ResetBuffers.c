@@ -106,7 +106,7 @@ LABEL_17:
                       v13);
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       v15,
-      (__int64)v14);
+      v14);
     v15[1] = 0LL;
     (**(void (__fastcall ***)(_QWORD, GUID *))*v15)(*v15, &GUID_035f3ab4_482e_4e50_b41f_8a7f8bd8960b);
     v16 = (__int64)(*((_QWORD *)this + 48) - *((_QWORD *)this + 47)) >> 3;

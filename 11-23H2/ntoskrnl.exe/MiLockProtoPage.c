@@ -60,6 +60,6 @@ ULONG_PTR __fastcall MiLockProtoPage(ULONG_PTR BugCheckParameter1, unsigned __in
   }
   MiUnlockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], a3);
   MiMakeProtoAddressValid(BugCheckParameter1);
-  MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1664));
   return BugCheckParameter1;
 }

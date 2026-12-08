@@ -14,24 +14,25 @@ char __fastcall NtfsLookupEasOnFile(
         unsigned __int64 a3,
         _QWORD *a4,
         _QWORD *a5,
-        PVOID *a6)
+        PVOID *a6,
+        __int64 a7)
 {
-  char v6; // bl
-  __int64 v11; // rdx
-  PVOID v12; // rax
-  int v14; // [rsp+78h] [rbp+10h] BYREF
+  char v7; // bl
+  __int64 v12; // rdx
+  PVOID v13; // rax
+  int v15; // [rsp+78h] [rbp+10h] BYREF
 
-  v6 = 0;
+  v7 = 0;
   if ( NtfsLookupInFileRecord(a1, a2, (int *)(a2 + 8), 208LL, 0LL, 0LL, 0, 0LL, 0, a3) )
   {
-    v11 = *(_QWORD *)a3 + *(unsigned __int16 *)(*(_QWORD *)a3 + 20LL);
-    *a4 = v11;
-    if ( *(_DWORD *)(v11 + 4) )
+    v12 = *(_QWORD *)a3 + *(unsigned __int16 *)(*(_QWORD *)a3 + 20LL);
+    *a4 = v12;
+    if ( *(_DWORD *)(v12 + 4) )
     {
-      v6 = 1;
-      v12 = NtfsMapExistingEas(a1, a2, a6, &v14);
-      *a5 = v12;
+      v7 = 1;
+      v13 = NtfsMapExistingEas(a1, a2, a6, &v15);
+      *a5 = v13;
     }
   }
-  return v6;
+  return v7;
 }

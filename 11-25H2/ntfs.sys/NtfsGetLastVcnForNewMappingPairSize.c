@@ -59,8 +59,7 @@ NTSTATUS __fastcall NtfsGetLastVcnForNewMappingPairSize(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x1287Du);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 75901LL);
-      JUMPOUT(0x1400BD518LL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 75901LL);
       v17 = 0LL;
       memmove(&v17, v8 + 1, v12);
       v6 += v17;

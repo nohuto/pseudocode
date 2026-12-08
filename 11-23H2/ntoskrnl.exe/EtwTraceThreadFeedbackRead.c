@@ -7,7 +7,7 @@
  *     EtwTraceKernelEvent
  */
 
-void __fastcall EtwTraceThreadFeedbackRead(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall EtwTraceThreadFeedbackRead(__int64 a1, struct _KPRCB *a2, __int64 a3)
 {
   _DWORD v3[2]; // [rsp+30h] [rbp-38h] BYREF
   __int64 v4; // [rsp+38h] [rbp-30h]
@@ -16,7 +16,7 @@ void __fastcall EtwTraceThreadFeedbackRead(__int64 a1, __int64 a2, __int64 a3)
   int v7; // [rsp+4Ch] [rbp-1Ch]
 
   v3[0] = *(_DWORD *)(a1 + 1232);
-  v3[1] = *(_DWORD *)(a2 + 36);
+  v3[1] = a2->Number;
   v5 = v3;
   v7 = 0;
   v4 = a3;

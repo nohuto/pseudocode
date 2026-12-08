@@ -139,7 +139,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
   v79 = a4;
   v86 = a3;
   v87 = a1;
-  v5 = (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1;
+  v5 = (unsigned __int8)PsGetCurrentThreadPreviousMode(a1, a2) == 1;
   v74 = v5;
   Current = DXGPROCESS::GetCurrent(1LL, v6);
   v92 = Current;

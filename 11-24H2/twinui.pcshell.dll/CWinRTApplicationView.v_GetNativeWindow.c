@@ -18,13 +18,13 @@ __int64 __fastcall CWinRTApplicationView::v_GetNativeWindow(CWinRTApplicationVie
   int v6; // eax
   unsigned int v7; // ebx
   int v8; // eax
-  __int64 v9; // rcx
-  __int64 v11; // rcx
+  IUnknownVtbl *v9; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v13; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v13; // [rsp+40h] [rbp+8h] BYREF
 
   *a2 = 0LL;
-  v13 = 0LL;
+  v13.lpVtbl = 0LL;
   v3 = *((_QWORD *)this + 26);
   v4 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v3 + 24LL);
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v13);
@@ -37,16 +37,16 @@ __int64 __fastcall CWinRTApplicationView::v_GetNativeWindow(CWinRTApplicationVie
       142LL,
       (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
       (const char *)(unsigned int)v6);
-    v11 = v13;
-    if ( v13 )
+    lpVtbl = v13.lpVtbl;
+    if ( v13.lpVtbl )
     {
-      v13 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+      v13.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
   }
   else
   {
-    v8 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v13 + 32LL))(v13, a2);
+    v8 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v13.lpVtbl->QueryInterface + 4))(v13.lpVtbl, a2);
     v7 = v8;
     if ( v8 < 0 )
     {
@@ -56,11 +56,11 @@ __int64 __fastcall CWinRTApplicationView::v_GetNativeWindow(CWinRTApplicationVie
         (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
         (const char *)(unsigned int)v8);
     }
-    v9 = v13;
-    if ( v13 )
+    v9 = v13.lpVtbl;
+    if ( v13.lpVtbl )
     {
-      v13 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+      v13.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v9->QueryInterface + 2))(v9);
     }
   }
   return v7;

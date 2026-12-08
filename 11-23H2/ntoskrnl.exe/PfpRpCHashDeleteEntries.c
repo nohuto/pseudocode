@@ -20,7 +20,7 @@
 __int64 __fastcall PfpRpCHashDeleteEntries(__int64 a1, __int64 a2, unsigned __int64 *a3, unsigned int a4, __int64 a5)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v6; // r12
+  _EX_RUNDOWN_REF *v6; // r12
   unsigned int v9; // edi
   unsigned int v10; // esi
   void *v11; // r15
@@ -46,7 +46,7 @@ __int64 __fastcall PfpRpCHashDeleteEntries(__int64 a1, __int64 a2, unsigned __in
   signed __int32 v32[8]; // [rsp+0h] [rbp-98h] BYREF
   int v33; // [rsp+20h] [rbp-78h]
   char *Pool2; // [rsp+28h] [rbp-70h]
-  volatile signed __int64 *v35; // [rsp+30h] [rbp-68h]
+  __int64 v35; // [rsp+30h] [rbp-68h]
   PVOID P; // [rsp+38h] [rbp-60h]
   void *Src[2]; // [rsp+40h] [rbp-58h]
   __int64 v38; // [rsp+50h] [rbp-48h]
@@ -56,8 +56,8 @@ __int64 __fastcall PfpRpCHashDeleteEntries(__int64 a1, __int64 a2, unsigned __in
   char *v42; // [rsp+A8h] [rbp+10h]
 
   CurrentThread = KeGetCurrentThread();
-  v6 = (volatile signed __int64 *)(a1 + 128);
-  v35 = (volatile signed __int64 *)(a1 + 128);
+  v6 = (_EX_RUNDOWN_REF *)(a1 + 128);
+  v35 = a1 + 128;
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 128), 0);
   v9 = 0;
@@ -184,7 +184,7 @@ LABEL_26:
         }
         while ( v20 < v21 );
         v39 = v22;
-        v6 = v35;
+        v6 = (_EX_RUNDOWN_REF *)v35;
       }
       *(_QWORD *)a2 = Pool2;
       *(_DWORD *)(a2 + 16) = v39;
@@ -209,7 +209,7 @@ LABEL_26:
       v9 = -1073741670;
     }
   }
-  if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v6);
   }

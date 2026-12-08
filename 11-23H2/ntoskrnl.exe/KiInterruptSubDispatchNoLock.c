@@ -76,7 +76,7 @@ unsigned __int8 __fastcall KiInterruptSubDispatchNoLock()
   _enable();
   if ( *(_DWORD *)(v0 - 96) )
   {
-    KiEntropyQueueDpc((__int64)KeGetCurrentPrcb());
+    KiEntropyQueueDpc(KeGetCurrentPrcb());
   }
   *(_QWORD *)(v1 + 136) = v0 - 128;
   v13 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;

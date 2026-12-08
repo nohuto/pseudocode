@@ -18,8 +18,8 @@ __int64 __fastcall CNewMenu_CreateInstance(__int64 a1, _DWORD *a2, _QWORD *a3)
   unsigned int v6; // esi
   __int64 v7; // r8
   int v8; // ebx
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  GUID *v10; // rcx
+  GUID *v11; // rcx
   __int64 v12; // r8
   volatile int *v13; // rcx
   volatile int *v14; // [rsp+28h] [rbp-20h] BYREF
@@ -40,7 +40,7 @@ __int64 __fastcall CNewMenu_CreateInstance(__int64 a1, _DWORD *a2, _QWORD *a3)
     goto LABEL_11;
   }
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( *a2 == -62389853
       && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
@@ -53,8 +53,8 @@ LABEL_8:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_9;
     }
-    if ( InlineIsEqualGUID(a2, &GUID_bcfce0a0_ec17_11d0_8d10_00a0c90f2719)
-      || InlineIsEqualGUID(a2, &GUID_000214f4_0000_0000_c000_000000000046)
+    if ( InlineIsEqualGUID((GUID *)a2, &GUID_bcfce0a0_ec17_11d0_8d10_00a0c90f2719)
+      || InlineIsEqualGUID((GUID *)a2, &GUID_000214f4_0000_0000_c000_000000000046)
       || InlineIsEqualGUID(v10, &GUID_000214e4_0000_0000_c000_000000000046) )
     {
       *a3 = v7;
@@ -62,7 +62,7 @@ LABEL_8:
     else
     {
       if ( !InlineIsEqualGUID(v11, &GUID_000214e8_0000_0000_c000_000000000046)
-        && !InlineIsEqualGUID(a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2) )
+        && !InlineIsEqualGUID((GUID *)a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2) )
       {
         v8 = -2147467262;
 LABEL_7:

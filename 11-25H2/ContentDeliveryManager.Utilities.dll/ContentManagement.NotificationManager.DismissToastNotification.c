@@ -39,7 +39,7 @@ __int64 __fastcall ContentManagement::NotificationManager::DismissToastNotificat
     0x32u,
     0x31u);
   v5 = v17;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
   ActivationFactory = RoGetActivationFactory(v5, (__int64)&GUID_7ab93c52_0e48_4750_ba9d_1a4113981847, (__int64)&v15);
   v7 = ActivationFactory;
   if ( ActivationFactory < 0 )
@@ -50,13 +50,13 @@ __int64 __fastcall ContentManagement::NotificationManager::DismissToastNotificat
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
       (const char *)(unsigned int)ActivationFactory);
 LABEL_5:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
     return v7;
   }
   v14 = 0LL;
   v8 = v15;
   v9 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v15 + 48LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
   v10 = v9(v8, &v14);
   v7 = v10;
   if ( v10 < 0 )
@@ -66,7 +66,7 @@ LABEL_5:
       270LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
       (const char *)(unsigned int)v10);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
     goto LABEL_5;
   }
   v12 = (*(__int64 (__fastcall **)(__int64, HSTRING, HSTRING, HSTRING))(*(_QWORD *)v14 + 64LL))(v14, a2, a2, a3);
@@ -79,7 +79,7 @@ LABEL_5:
       (const char *)(unsigned int)v12,
       v13);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
   return 0LL;
 }

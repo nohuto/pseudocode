@@ -22,7 +22,7 @@ __int64 __fastcall CMultitaskingViewHotKeyHandler_CreateInstance(
   void **v6; // rdi
   int v7; // eax
   int v8; // ebx
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   _DWORD *v10; // rcx
   void **v11; // rcx
   unsigned __int64 v13; // r9

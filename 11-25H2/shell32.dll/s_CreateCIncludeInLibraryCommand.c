@@ -9,7 +9,7 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall s_CreateCIncludeInLibraryCommand(__int64 a1, CLibraryBaseRibbonCommand **a2)
+__int64 __fastcall s_CreateCIncludeInLibraryCommand(struct IShellItem *a1, CLibraryBaseRibbonCommand **a2)
 {
   unsigned int v4; // edi
   CLibraryBaseRibbonCommand *v5; // rax
@@ -28,7 +28,7 @@ __int64 __fastcall s_CreateCIncludeInLibraryCommand(__int64 a1, CLibraryBaseRibb
     v7[4] = a1;
     if ( a1 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
+      ((void (__fastcall *)(struct IShellItem *))a1->lpVtbl->AddRef)(a1);
     }
   }
   else

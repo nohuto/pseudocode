@@ -15,7 +15,7 @@
 
 void __fastcall ExecutionModel::ResourceSet::CompleteAcquire(ExecutionModel::ResourceSet *this, char a2)
 {
-  _QWORD *v3; // rcx
+  _LIST_ENTRY *v3; // rcx
   __int128 v5; // xmm1
   __int64 v6; // rcx
   __int64 v7; // xmm0_8
@@ -27,7 +27,7 @@ void __fastcall ExecutionModel::ResourceSet::CompleteAcquire(ExecutionModel::Res
   char v13; // [rsp+88h] [rbp+18h] BYREF
 
   LODWORD(v10) = -1;
-  v3 = (_QWORD *)(*((_QWORD *)this + 164) + 56LL);
+  v3 = (_LIST_ENTRY *)(*((_QWORD *)this + 164) + 56LL);
   *((_QWORD *)&v10 + 1) = 0LL;
   LODWORD(v11) = 101;
   WORD2(v11) = 0;

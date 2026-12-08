@@ -18,7 +18,7 @@ NTSTATUS __fastcall PnpFinalizeVetoedRemove(__int64 a1, __int64 a2, UNICODE_STRI
   UNICODE_STRING *v9; // r8
   __int64 v10; // rax
   __int64 v11; // r9
-  const wchar_t *v12; // rax
+  wchar_t *v12; // rax
 
   v3 = *(_DWORD **)(a1 + 48);
   v5 = a2;

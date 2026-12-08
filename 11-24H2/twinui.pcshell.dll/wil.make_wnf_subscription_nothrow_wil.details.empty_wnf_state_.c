@@ -11,7 +11,7 @@
  */
 
 _QWORD *__fastcall wil::make_wnf_subscription_nothrow<wil::details::empty_wnf_state>(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         const WNF_STATE_NAME *a2,
         __int64 a3,
         WNF_CHANGE_STAMP a4)
@@ -21,11 +21,11 @@ _QWORD *__fastcall wil::make_wnf_subscription_nothrow<wil::details::empty_wnf_st
   v6 = 0LL;
   if ( (int)wil::details::make_wnf_subscription_state<wil::details::empty_wnf_state>(a2, a3, a4, &v6) < 0 )
   {
-    *a1 = 0LL;
+    a1->Reserved.Reserved1 = 0LL;
   }
   else
   {
-    *a1 = v6;
+    a1->Reserved.Reserved1 = v6;
   }
-  return a1;
+  return &a1->Reserved.Reserved1;
 }

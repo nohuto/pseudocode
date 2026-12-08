@@ -22,7 +22,7 @@ __int64 __fastcall MiValidatePagefilePageHash(_QWORD *a1)
   unsigned int v5; // ebp
   __int64 *v6; // r14
   signed __int64 v7; // r13
-  unsigned __int64 v8; // rdi
+  __int64 *v8; // rdi
   __int64 v9; // r12
   __int64 v10; // rbx
   unsigned __int64 v11; // rsi
@@ -36,7 +36,7 @@ __int64 __fastcall MiValidatePagefilePageHash(_QWORD *a1)
   _DWORD *SchedulerAssist; // r9
   int v20; // eax
   bool v21; // zf
-  unsigned __int64 v23; // [rsp+20h] [rbp-158h]
+  __int64 *v23; // [rsp+20h] [rbp-158h]
   __int64 v24; // [rsp+28h] [rbp-150h]
   unsigned int v25; // [rsp+30h] [rbp-148h]
   __int128 v27[16]; // [rsp+40h] [rbp-138h] BYREF
@@ -53,10 +53,10 @@ __int64 __fastcall MiValidatePagefilePageHash(_QWORD *a1)
   v25 = 0;
   v6 = v2 + 6;
   v7 = ((unsigned __int64)((*((_DWORD *)v2 + 8) + *((_DWORD *)v2 + 11)) & 0xFFF) + v4 + 4095) >> 12;
-  v8 = (unsigned __int64)&v2[v7 + 6];
+  v8 = &v2[v7 + 6];
   v24 = 0LL;
   v23 = v8;
-  while ( (unsigned __int64)v6 < v8 )
+  while ( v6 < v8 )
   {
     v9 = *v6;
     v10 = 48 * *v6 - 0x220000000000LL;
@@ -124,7 +124,7 @@ __int64 __fastcall MiValidatePagefilePageHash(_QWORD *a1)
             SchedulerAssist[5] &= v20;
             if ( v21 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

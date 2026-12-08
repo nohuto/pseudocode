@@ -74,7 +74,7 @@ __int64 __fastcall CPinnedList::InternalModify(
 {
   struct _ITEMIDLIST *v6; // rsi
   ITEMIDLIST *v9; // rax
-  ITEMIDLIST *v10; // rax
+  struct _ITEMIDLIST *v10; // rax
   const WCHAR *v11; // rax
   int v12; // edi
   wil::details *v13; // rbx
@@ -172,7 +172,7 @@ __int64 __fastcall CPinnedList::InternalModify(
   }
   if ( (unsigned __int64)a3 >= 0x10000 )
   {
-    v10 = (ITEMIDLIST *)SHLogILFromFSIL((__int64)a3);
+    v10 = (struct _ITEMIDLIST *)SHLogILFromFSIL((__int64)a3);
     v66 = v10;
     if ( v10 )
     {

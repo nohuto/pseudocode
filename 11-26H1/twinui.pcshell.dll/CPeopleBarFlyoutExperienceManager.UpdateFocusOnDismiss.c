@@ -58,7 +58,7 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::UpdateFocusOnDismiss(CPeop
   }
   LODWORD(v14) = 0;
   v7 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-         v15,
+         (struct tagRECT *)v15,
          (__int64)this,
          (__int64)&v14);
   lambda_7bcbf056061a51ef99db996275205d7a_::operator()(v7);

@@ -52,7 +52,7 @@
  *     <none>
  */
 
-unsigned __int8 __fastcall MiInitializePageColorBase(__int64 a1, int a2, __int64 a3)
+unsigned __int8 __fastcall MiInitializePageColorBase(__int64 a1, int a2, LIST_ENTRY *a3)
 {
   struct _KPRCB *CurrentPrcb; // r10
   int NodeShiftedColor; // edx
@@ -68,16 +68,16 @@ unsigned __int8 __fastcall MiInitializePageColorBase(__int64 a1, int a2, __int64
     CurrentPrcb = (struct _KPRCB *)KiProcessorBlock[KeGetCurrentThread()->IdealProcessor];
     NodeShiftedColor = CurrentPrcb->NodeShiftedColor;
   }
-  *(_DWORD *)(a3 + 12) = NodeShiftedColor;
-  *(_DWORD *)(a3 + 8) = (1 << byte_140C65B4E) - 1;
+  HIDWORD(a3->Blink) = NodeShiftedColor;
+  LODWORD(a3->Blink) = (1 << byte_140C65B4E) - 1;
   if ( a1 && (result = *(_BYTE *)(a1 + 184) & 7, result < 2u) )
   {
-    *(_QWORD *)a3 = a1;
+    a3->Flink = (struct _LIST_ENTRY *)a1;
   }
   else
   {
     result = (_BYTE)CurrentPrcb + 80;
-    *(_QWORD *)a3 = &CurrentPrcb->PageColor;
+    a3->Flink = (struct _LIST_ENTRY *)&CurrentPrcb->PageColor;
   }
   return result;
 }

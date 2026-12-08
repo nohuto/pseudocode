@@ -188,7 +188,8 @@ LABEL_15:
         v61 = 0;
         v60 = a2;
         v58[3] = &v59;
-        v59 = (_DWORD *)__PAIR64__(a5, v15);
+        LODWORD(v59) = v15;
+        HIDWORD(v59) = a5;
         LODWORD(v58[2]) = 2;
         StandardAllocation = DxgkpExpandStackAndCreateStandardAllocation(
                                v23,
@@ -222,7 +223,8 @@ LABEL_16:
       LODWORD(v58[0]) |= 2u;
       v60 = a2;
       v58[3] = &v59;
-      v59 = (_DWORD *)__PAIR64__(a5, v15);
+      LODWORD(v59) = v15;
+      HIDWORD(v59) = a5;
       LODWORD(v58[2]) = 2;
       StandardAllocation = DxgkpExpandStackAndCreateStandardAllocation(
                              v23,

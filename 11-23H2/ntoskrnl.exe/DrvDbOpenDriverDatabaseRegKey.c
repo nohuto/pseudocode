@@ -30,15 +30,15 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
   int DatabaseNode; // eax
   int v12; // ebx
   struct _KTHREAD *CurrentThread; // rax
-  const UNICODE_STRING *v14; // rsi
+  UNICODE_STRING *v14; // rsi
   __int64 v15; // rcx
-  const UNICODE_STRING *v17[2]; // [rsp+50h] [rbp-28h] BYREF
+  UNICODE_STRING *v17[2]; // [rsp+50h] [rbp-28h] BYREF
 
   v17[0] = 0LL;
   v10 = 0;
   if ( wcsicmp(a2, L"*") )
   {
-    DatabaseNode = DrvDbFindDatabaseNode((__int64)a1, a2, v17);
+    DatabaseNode = DrvDbFindDatabaseNode((__int64)a1, a2, (const UNICODE_STRING **)v17);
     v12 = DatabaseNode;
     if ( DatabaseNode == -1073741772 )
     {
@@ -46,7 +46,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
       {
         return (unsigned int)v12;
       }
-      v12 = DrvDbCreateDatabaseNode(a1, a2, 0LL, 0LL, 0LL, 16, 0LL, 0LL, v17);
+      v12 = DrvDbCreateDatabaseNode((__int64)a1, a2, 0LL, 0, 0LL, 16, 0LL, 0LL, v17);
       if ( v12 < 0 )
       {
         return (unsigned int)v12;
@@ -60,7 +60,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
   }
   else
   {
-    v17[0] = a1[4];
+    v17[0] = (UNICODE_STRING *)a1[4];
   }
   CurrentThread = KeGetCurrentThread();
   v14 = v17[0];
@@ -90,7 +90,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   if ( v12 < 0 && v10 )
   {
-    DrvDbDestroyDatabaseNode((__int64)a1, (void *)v17[0]);
+    DrvDbDestroyDatabaseNode((__int64)a1, v17[0]);
   }
   return (unsigned int)v12;
 }

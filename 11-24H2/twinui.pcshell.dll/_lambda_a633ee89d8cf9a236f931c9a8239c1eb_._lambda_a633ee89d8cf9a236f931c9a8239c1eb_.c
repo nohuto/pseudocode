@@ -25,7 +25,7 @@ __int64 *__fastcall lambda_a633ee89d8cf9a236f931c9a8239c1eb_::_lambda_a633ee89d8
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 8LL))(v8);
   }
   a1[1] = *a3;
-  std::wstring::wstring((__int64)(a1 + 2), a4);
-  std::wstring::wstring((__int64)(a1 + 6), a5);
+  std::wstring::wstring((__int64)(a1 + 2), (_RTL_CRITICAL_SECTION *)a4);
+  std::wstring::wstring((__int64)(a1 + 6), (_RTL_CRITICAL_SECTION *)a5);
   return a1;
 }

@@ -50,10 +50,10 @@ __int64 __fastcall CRotationManagerSync::UnlockAutoRotation(CRotationManagerSync
           v8 = *((_DWORD *)this + 7);
           *((_DWORD *)this + 4) = v8;
         }
-        if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_Ld(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xBu,
             &WPP_5fb75948c05b34306fc66a79fd5d315e_Traceguids,
             *((_DWORD *)this + 8),

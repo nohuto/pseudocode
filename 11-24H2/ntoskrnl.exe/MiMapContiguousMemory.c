@@ -137,7 +137,7 @@ unsigned __int64 __fastcall MiMapContiguousMemory(
   {
     v14 = &qword_140E376E8;
   }
-  v15 = MiReservePtes(v14, (unsigned int)v9);
+  v15 = MiReservePtes((__int64)v14, v9);
   v16 = v15;
   if ( !v15 )
   {

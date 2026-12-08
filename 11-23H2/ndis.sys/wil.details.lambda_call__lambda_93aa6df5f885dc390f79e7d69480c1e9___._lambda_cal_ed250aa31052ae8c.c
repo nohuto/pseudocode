@@ -8,11 +8,11 @@
  */
 
 void __fastcall wil::details::lambda_call__lambda_93aa6df5f885dc390f79e7d69480c1e9___::_lambda_call__lambda_93aa6df5f885dc390f79e7d69480c1e9___(
-        __int64 a1)
+        KLockHolder *a1)
 {
-  if ( *(_BYTE *)(a1 + 16) )
+  if ( a1->m_Region.m_Entered )
   {
-    *(_BYTE *)(a1 + 16) = 0;
-    KLoader::DereferenceKModule(*(KPushLockBase **)a1, *(struct KModule **)(a1 + 8));
+    a1->m_Region.m_Entered = 0;
+    KLoader::DereferenceKModule(*(KPushLockBase **)&a1->m_State, (struct KModule *)a1->m_Lock);
   }
 }

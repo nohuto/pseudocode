@@ -65,14 +65,14 @@ __int64 CDCompShellTabThumbnail::RuntimeClassInitialize(
   struct tagSIZE *v44; // [rsp+E8h] [rbp+5Fh]
   struct tagRECT *v45; // [rsp+F0h] [rbp+67h]
   struct ISwitchThumbnailDeviceManager *v46; // [rsp+100h] [rbp+77h] BYREF
-  va_list va; // [rsp+100h] [rbp+77h]
-  struct ISwitchThumbnailFactory *v48; // [rsp+108h] [rbp+7Fh]
+  struct ISwitchThumbnailFactory *v47; // [rsp+108h] [rbp+7Fh]
   va_list va1; // [rsp+110h] [rbp+87h] BYREF
+  va_list va; // [rsp+100h] [rbp+77h]
 
   va_start(va1, a5);
   va_start(va, a5);
   v46 = va_arg(va1, struct ISwitchThumbnailDeviceManager *);
-  v48 = va_arg(va1, struct ISwitchThumbnailFactory *);
+  v47 = va_arg(va1, struct ISwitchThumbnailFactory *);
   v45 = a4;
   v44 = a3;
   v43 = a2;
@@ -229,7 +229,7 @@ __int64 CDCompShellTabThumbnail::RuntimeClassInitialize(
     }
     return v17;
   }
-  v34 = CDCompAbstractThumbnail::RuntimeClassInitialize((__m128i *)a1, &v37, a5, v7, v48);
+  v34 = CDCompAbstractThumbnail::RuntimeClassInitialize((__m128i *)a1, &v37, a5, v7, v47);
   v17 = v34;
   if ( v34 < 0 )
   {

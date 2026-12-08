@@ -32,7 +32,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         struct CMILMatrix *a6,
         CShape *a7)
 {
-  const struct CMILMatrix *v7; // rdi
+  struct CMILMatrix *v7; // rdi
   unsigned __int32 v8; // r15d
   struct CCompositionSurfaceInfo *v9; // rbx
   __int64 v11; // rsi
@@ -107,7 +107,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
     v55 = 0;
     v12 = *((_QWORD *)a5 + 1);
     v62 = 0LL;
-    (*(void (__fastcall **)(__int64, _BYTE *, struct D2D_RECT_F *))(v12 + 40))((__int64)a5 + 8, v54, &v62);
+    (*(void (__fastcall **)(char *, _BYTE *, struct D2D_RECT_F *))(v12 + 40))((char *)a5 + 8, v54, &v62);
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
       v13 = *(__int64 (__fastcall **)(struct ISwapChainRealization *))(*(_QWORD *)a5 + 152LL);
@@ -135,7 +135,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         (int)(v49 << 10) >> 11,
         v50 << 10 >> 11);
       v9 = *(struct CCompositionSurfaceInfo **)&v61.left;
-      v7 = *(const struct CMILMatrix **)&v60.left;
+      v7 = *(struct CMILMatrix **)&v60.left;
       v11 = *(_QWORD *)&v48.left;
     }
   }
@@ -143,8 +143,8 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
   {
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
-      v23 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
-                        (__int64)a5 + 16,
+      v23 = (_QWORD *)(*(__int64 (__fastcall **)(char *, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
+                        (char *)a5 + 16,
                         &v51);
       v24 = 8;
       goto LABEL_75;
@@ -383,8 +383,8 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         }
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
         {
-          v23 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
-                            (__int64)a5 + 16,
+          v23 = (_QWORD *)(*(__int64 (__fastcall **)(char *, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
+                            (char *)a5 + 16,
                             &v51);
           v24 = 3;
           goto LABEL_75;
@@ -392,8 +392,8 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
       }
       else if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
       {
-        v23 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
-                          (__int64)a5 + 16,
+        v23 = (_QWORD *)(*(__int64 (__fastcall **)(char *, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
+                          (char *)a5 + 16,
                           &v51);
         v24 = 2;
 LABEL_75:
@@ -406,8 +406,8 @@ LABEL_75:
     }
     else if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
-      v23 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
-                        (__int64)a5 + 16,
+      v23 = (_QWORD *)(*(__int64 (__fastcall **)(char *, const struct CVisual **))(*((_QWORD *)a5 + 2) + 24LL))(
+                        (char *)a5 + 16,
                         &v51);
       v24 = 1;
       goto LABEL_75;

@@ -20,7 +20,7 @@
 
 __int64 __fastcall MiReAcquireOutSwappedProcessCommit(char *Object)
 {
-  char *v2; // rbp
+  _MMSUPPORT_FULL *v2; // rbp
   _QWORD *SharedVm; // rax
   struct _KTHREAD *CurrentThread; // r12
   unsigned int v5; // edi
@@ -37,8 +37,8 @@ __int64 __fastcall MiReAcquireOutSwappedProcessCommit(char *Object)
   _KEVENT *Blink; // rcx
 
   KeForceAttachProcess((_KPROCESS *)Object, 0LL, 0);
-  v2 = Object + 1664;
-  SharedVm = MiGetSharedVm((__int64)(Object + 1664));
+  v2 = (_MMSUPPORT_FULL *)(Object + 1664);
+  SharedVm = MiGetSharedVm((_MMSUPPORT_FULL *)(Object + 1664));
   CurrentThread = KeGetCurrentThread();
   v5 = 0;
   v6 = SharedVm;
@@ -66,11 +66,11 @@ __int64 __fastcall MiReAcquireOutSwappedProcessCommit(char *Object)
   {
     MiLogOutswappedProcessCommitReacquire((__int64)Object, v9, 1, v8);
     _InterlockedOr((volatile signed __int32 *)Object + 543, 0x100u);
-    v10 = (LONG *)MiGetSharedVm((__int64)(Object + 1664));
+    v10 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)(Object + 1664));
     v11 = ExAcquireSpinLockExclusive(v10);
     v10[1] = 0;
     Object[1851] |= 0x60u;
-    MiUnlockWorkingSetExclusive((__int64)(Object + 1664), v11);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)(Object + 1664), v11);
     MiBeginProcessClean((__int64)CurrentThread, (__int64)Object);
     KeFreezeProcess((__int64)Object, 0);
     ObfReferenceObjectWithTag(Object, 'tlfD');
@@ -79,7 +79,7 @@ __int64 __fastcall MiReAcquireOutSwappedProcessCommit(char *Object)
     v12[3] = Object;
     *v12 = 0LL;
   }
-  v13 = (LONG *)MiGetSharedVm((__int64)v2);
+  v13 = (LONG *)MiGetSharedVm(v2);
   v14 = ExAcquireSpinLockExclusive(v13);
   v13[1] = 0;
   if ( (Object[1851] & 0x60) == 0x40 )
@@ -92,7 +92,7 @@ __int64 __fastcall MiReAcquireOutSwappedProcessCommit(char *Object)
     v6[1] = 0LL;
     v6[4] = 0LL;
   }
-  MiUnlockWorkingSetExclusive((__int64)v2, v14);
+  MiUnlockWorkingSetExclusive(v2, v14);
   KeForceDetachProcess(0LL, 0);
   Blink = (_KEVENT *)v15[1].List.Blink;
   if ( Blink )

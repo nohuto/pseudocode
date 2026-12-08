@@ -61,7 +61,7 @@ __int64 __fastcall AddFrameToWICBitmap(
               v15 = 0LL;
               if ( IsEqualGUID(&v18, a4) )
               {
-                Microsoft::WRL::ComPtr<IWICBitmapSource>::operator=((__int64 *)&v15, (__int64)a3);
+                Microsoft::WRL::ComPtr<IWICBitmapSource>::operator=((__int64 *)&v15, a3);
               }
               else
               {

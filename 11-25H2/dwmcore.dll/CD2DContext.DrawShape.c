@@ -54,7 +54,7 @@ __int64 __fastcall CD2DContext::DrawShape(
     v30 = 4LL;
     v24 = 3;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_DRAWEVENT_Start,
       v19,
       3u,
@@ -89,7 +89,7 @@ __int64 __fastcall CD2DContext::DrawShape(
     *((_DWORD *)this + 98) = a7;
   }
   v26 = v27;
-  if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT) )
+  if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT) )
   {
     v21 = *(_QWORD *)a3;
     *(_OWORD *)&v27.m11 = 0LL;
@@ -109,7 +109,7 @@ __int64 __fastcall CD2DContext::DrawShape(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McTemplateU0ffff_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT,
         v23,
         v27.m12,
@@ -130,7 +130,7 @@ __int64 __fastcall CD2DContext::DrawShape(
     v29 = &v24;
     v25 = 3;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"3",
       v20,
       3u,

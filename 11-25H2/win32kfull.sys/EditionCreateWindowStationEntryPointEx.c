@@ -269,7 +269,7 @@ LABEL_24:
       v35 = 2048;
     }
     LOBYTE(v36) = 0;
-    v39 = xxxCreateWindowStation((__int64)&v60, v36, a2, v55, a4, a5, (__int64)v14, (__int64)v65, a8, v35, v27, &v47);
+    v39 = xxxCreateWindowStation(&v60, v36, a2, v55, a4, a5, (__int64)v14, (__int64)v65, a8, v35, v27, &v47);
     v23 = 0LL;
     BugCheckParameter3 = 0LL;
     if ( v39 < 0 && (a9 & 2) != 0 )

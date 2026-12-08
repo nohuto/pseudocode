@@ -46,8 +46,8 @@ __int64 __fastcall TcpDisconnectTcb(LARGE_INTEGER *SpinLock, __int64 a2, char a3
   int v22; // eax
   int v23; // ebx
   KIRQL v24; // al
-  int v25; // r9d
-  int v26; // r14d
+  LONG v25; // r9d
+  LONG v26; // r14d
   LONG v27; // eax
   unsigned __int64 v28; // rcx
   KSPIN_LOCK *v29; // r14

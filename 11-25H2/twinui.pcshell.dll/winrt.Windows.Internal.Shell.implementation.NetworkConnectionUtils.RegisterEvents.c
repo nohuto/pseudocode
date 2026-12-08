@@ -26,7 +26,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::NetworkConnecti
   __int64 *v9; // rax
   __int64 v10; // rcx
   __int64 v11; // rax
-  __int64 v12; // [rsp+20h] [rbp-50h] BYREF
+  RTL_SRWLOCK v12; // [rsp+20h] [rbp-50h] BYREF
   __int64 v13; // [rsp+28h] [rbp-48h]
   _BYTE v14[24]; // [rsp+30h] [rbp-40h] BYREF
   _BYTE v15[12]; // [rsp+48h] [rbp-28h] BYREF
@@ -66,10 +66,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::NetworkConnecti
   v10 = *v9;
   *v9 = 0LL;
   v13 = v9[1];
-  v12 = 0LL;
+  v12.Ptr = 0LL;
   v18 = v10;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v12, (__int64 *)this + 6);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v18);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, &v18);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   v11 = v13;
   v13 = *((_QWORD *)this + 7);

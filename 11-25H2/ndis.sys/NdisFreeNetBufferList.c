@@ -52,7 +52,7 @@ void __stdcall NdisFreeNetBufferList(PNET_BUFFER_LIST NetBufferList)
       while ( v10 )
       {
         NetBufferList->Context->Offset += v10;
-        if ( ndisIsCurrentNblContextBlockPreallocated((__int64)NetBufferList) )
+        if ( ndisIsCurrentNblContextBlockPreallocated(NetBufferList) )
         {
           break;
         }

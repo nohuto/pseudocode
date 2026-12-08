@@ -10,7 +10,7 @@
 
 __int64 __fastcall SmProcessRegistrationRequest(unsigned __int64 a1, int a2, _DWORD *a3, char a4)
 {
-  __int64 v6; // rcx
+  unsigned __int64 v6; // rcx
   __int64 ProcessPartition; // rax
   KPROCESSOR_MODE v8; // r9
   __int64 result; // rax

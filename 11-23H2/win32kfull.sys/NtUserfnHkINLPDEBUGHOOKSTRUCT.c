@@ -20,7 +20,7 @@ __int64 __fastcall NtUserfnHkINLPDEBUGHOOKSTRUCT(int a1, unsigned __int64 a2, st
     a3 = (struct tagDEBUGHOOKINFO *)MmUserProbeAddress;
   }
   Address = *a3;
-  DebugHookLParamSize = GetDebugHookLParamSize(a2, (__int64)&Address);
+  DebugHookLParamSize = GetDebugHookLParamSize(a2, &Address);
   CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
   ProbeForRead((volatile void *)Address.lParam, DebugHookLParamSize, CurrentProcessWow64Process != 0 ? 1 : 4);
   return xxxCallNextHookEx(a1, a2, (__int64)&Address);

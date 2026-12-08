@@ -39,7 +39,7 @@ _DWORD *__fastcall IpSecLookupApplicableOverheadToTcpConnection(
   __int64 v18; // rcx
   __int64 v19; // rcx
   __int64 v20; // rax
-  int v21; // r8d
+  unsigned int v21; // r8d
   int *v22; // rax
   __int64 v23; // rcx
   __int64 v24; // rdi

@@ -48,7 +48,7 @@ __int64 __fastcall CCachedVisualImage::Snapshot(CCachedVisualImage *this)
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &VISUALTREEREMOTING_SKIP_RENDER_ON_SERVER,
         v4,
         1u,

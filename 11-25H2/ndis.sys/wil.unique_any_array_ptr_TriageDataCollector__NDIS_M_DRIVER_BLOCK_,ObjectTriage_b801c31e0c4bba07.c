@@ -21,15 +21,15 @@
  */
 
 void __fastcall wil::unique_any_array_ptr<TriageDataCollector<_NDIS_M_DRIVER_BLOCK>,ObjectTriageData<_NDIS_M_DRIVER_BLOCK>::TriageDataCollectorArrayDeleter,wil::empty_deleter,unsigned __int64>::reset(
-        __int64 a1)
+        TriageData *a1)
 {
-  void *v2; // rcx
+  TriageData_vtbl *v2; // rcx
 
-  v2 = *(void **)a1;
+  v2 = a1->__vftable;
   if ( v2 )
   {
     ExFreePoolWithTag(v2, 0);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
+    a1->__vftable = 0LL;
+    a1->m_triageDumpDataArray.__ptr_.__value_ = 0LL;
   }
 }

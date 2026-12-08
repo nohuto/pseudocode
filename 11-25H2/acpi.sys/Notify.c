@@ -38,7 +38,7 @@ __int64 __fastcall Notify(__int64 a1, __int64 a2)
       {
         _InterlockedIncrement((volatile signed __int32 *)(v6 + 112));
       }
-      v8 = ((__int64 (__fastcall *)(__int64, _QWORD, __int64, __int64, __int64 (__fastcall *)(), __int64))ghNotify)(
+      v8 = ghNotify(
              2LL,
              *(unsigned int *)(*(_QWORD *)(a2 + 80) + 56LL),
              *(_QWORD *)(a2 + 64) + 120LL,

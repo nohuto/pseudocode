@@ -176,7 +176,7 @@ __int64 __fastcall ndisMInitializeScatterGatherDmaInternal(
             a1->InfoFlags |= 4u;
             if ( LookasideList )
             {
-              ndisAssignSGListLookasideList((__int64)v18, (__int64)LookasideList);
+              ndisAssignSGListLookasideList(v18, (__int64)LookasideList);
             }
           }
           else

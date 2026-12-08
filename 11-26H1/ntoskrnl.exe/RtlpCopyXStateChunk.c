@@ -10,10 +10,10 @@
  *     memset_0
  */
 
-__int64 __fastcall RtlpCopyXStateChunk(char a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall RtlpCopyXStateChunk(char a1, __int64 a2, struct _CONTEXT_EX *a3, __int64 a4, struct _CONTEXT_EX *a5)
 {
   unsigned int v5; // r12d
-  unsigned int v7; // r11d
+  ULONG v7; // r11d
   _QWORD *v8; // rcx
   __int64 v9; // rbx
   unsigned int v10; // edi
@@ -31,8 +31,8 @@ __int64 __fastcall RtlpCopyXStateChunk(char a1, __int64 a2, __int64 a3, __int64 
   __int64 v23; // rdx
   __int64 v24; // r15
   int v25; // ecx
-  unsigned int v26; // [rsp+20h] [rbp-68h]
-  unsigned int v27; // [rsp+24h] [rbp-64h]
+  ULONG v26; // [rsp+20h] [rbp-68h]
+  ULONG Length; // [rsp+24h] [rbp-64h]
   unsigned __int64 v28; // [rsp+28h] [rbp-60h]
   _QWORD *v29; // [rsp+30h] [rbp-58h]
   unsigned __int64 *v30; // [rsp+38h] [rbp-50h]
@@ -40,18 +40,18 @@ __int64 __fastcall RtlpCopyXStateChunk(char a1, __int64 a2, __int64 a3, __int64 
   char v32; // [rsp+B0h] [rbp+28h]
 
   v5 = 64;
-  v27 = *(_DWORD *)(a3 + 20);
-  if ( v27 < 0x40 )
+  Length = a3->XState.Length;
+  if ( Length < 0x40 )
   {
     return 2147483653LL;
   }
-  v7 = *(_DWORD *)(a5 + 20);
+  v7 = a5->XState.Length;
   v26 = v7;
   if ( v7 < 0x40 )
   {
     return 2147483653LL;
   }
-  v8 = (_QWORD *)(a4 + *(int *)(a5 + 16));
+  v8 = (_QWORD *)(a4 + a5->XState.Offset);
   v29 = v8;
   v9 = *v8;
   if ( (*v8 & ~(SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledSupervisorFeatures) & 0xFFFFFFFFFFFFFFFCuLL) != 0 )
@@ -59,7 +59,7 @@ __int64 __fastcall RtlpCopyXStateChunk(char a1, __int64 a2, __int64 a3, __int64 
     return 3221225485LL;
   }
   v10 = 2;
-  v11 = (unsigned __int64 *)(a2 + *(int *)(a3 + 16));
+  v11 = (unsigned __int64 *)(a2 + a3->XState.Offset);
   v30 = v11;
   if ( (SharedUserData.XState.ControlFlags & 2) == 0 )
   {
@@ -152,7 +152,7 @@ LABEL_15:
 LABEL_33:
         if ( (v23 & v22) != 0 )
         {
-          if ( v19 > v27 || v20 > v7 )
+          if ( v19 > Length || v20 > v7 )
           {
             return 2147483653LL;
           }

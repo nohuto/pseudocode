@@ -24,20 +24,20 @@ __int64 __fastcall CImmersiveMonitorManager::GetMonitorArray(CImmersiveMonitorMa
   HRESULT (__fastcall *v6)(CEnumerableObjectCollection *, const struct _GUID *, void **); // rax
   HRESULT v7; // eax
   int v8; // ebx
-  unsigned int (__fastcall *v9)(CEnumerableObjectCollection *__hidden); // rax
+  __int64 (__fastcall *v9)(CEnumerableObjectCollection *); // rax
   int v10; // edi
   __int64 v11; // rsi
   int *v12; // rax
   int v13; // ecx
   __int64 v14; // rdx
-  __int64 (__fastcall *v15)(CEnumerableObjectCollection *__hidden, struct IUnknown *); // rax
+  __int64 (__fastcall *v15)(CEnumerableObjectCollection *, struct IUnknown *); // rax
   __int64 v16; // rdx
   _QWORD *v17; // rbp
   void (*v18)(void); // rax
   HRESULT (__fastcall *v19)(CEnumerableObjectCollection *, const struct _GUID *, void **); // rax
   HRESULT v20; // eax
   void *v21; // rcx
-  void *(__fastcall *v23)(CEnumerableObjectCollection *__hidden, unsigned int); // rax
+  CEnumerableObjectCollection *(__fastcall *v23)(CEnumerableObjectCollection *, char); // rax
   __int64 v24; // rsi
   _QWORD *v25; // r14
   __int64 (__fastcall *v26)(__int64); // rax
@@ -92,7 +92,7 @@ LABEL_39:
     v7 = v6((CEnumerableObjectCollection *)v5, &GUID_5632b1a4_e38a_400a_928a_d4cd63230295, &ppv);
   }
   v8 = v7;
-  v9 = *(unsigned int (__fastcall **)(CEnumerableObjectCollection *__hidden))(*(_QWORD *)v5 + 16LL);
+  v9 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *))(*(_QWORD *)v5 + 16LL);
   if ( v9 != CEnumerableObjectCollection::Release )
   {
     v9((CEnumerableObjectCollection *)v5);
@@ -100,10 +100,10 @@ LABEL_39:
   }
   if ( _InterlockedExchangeAdd(v5 + 6, 0xFFFFFFFF) == 1 )
   {
-    v23 = *(void *(__fastcall **)(CEnumerableObjectCollection *__hidden, unsigned int))(*(_QWORD *)v5 + 72LL);
+    v23 = *(CEnumerableObjectCollection *(__fastcall **)(CEnumerableObjectCollection *, char))(*(_QWORD *)v5 + 72LL);
     if ( v23 != CEnumerableObjectCollection::`vector deleting destructor' )
     {
-      v23((CEnumerableObjectCollection *)v5, 1u);
+      v23((CEnumerableObjectCollection *)v5, 1);
       goto LABEL_7;
     }
     *(_QWORD *)v5 = &CEnumerableObjectCollection::`vftable'{for `IObjectCollection'};
@@ -187,7 +187,7 @@ LABEL_7:
         break;
       }
       v14 = *(_QWORD *)(v11 + *((_QWORD *)v12 + 1));
-      v15 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *__hidden, struct IUnknown *))(*(_QWORD *)ppv + 40LL);
+      v15 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *, struct IUnknown *))(*(_QWORD *)ppv + 40LL);
       v16 = *(_QWORD *)(v14 + 16);
       if ( v15 == CEnumerableObjectCollection::AddObject )
       {

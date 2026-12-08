@@ -20,7 +20,10 @@ __int64 __fastcall CreationThreadDispatcher::RunSyncWithNoMessagePumping__lambda
   _QWORD v8[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v8, a1, a2);
+  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v8,
+         a1,
+         a2);
   CurrentThreadId = GetCurrentThreadId();
   v5 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_d01e05628e7c62b77a3bad017b515331___(
          v4,

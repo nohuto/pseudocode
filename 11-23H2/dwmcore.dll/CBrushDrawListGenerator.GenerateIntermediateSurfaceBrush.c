@@ -265,7 +265,7 @@ LABEL_43:
       v52 = CDrawingContext::PushOffScreenRenderingLayer(
               v50,
               (CDeviceManager *)&v86,
-              (float *)&v83,
+              (struct D2D_SIZE_F *)&v83,
               *(_DWORD *)(v51 + 8),
               2,
               &v78);

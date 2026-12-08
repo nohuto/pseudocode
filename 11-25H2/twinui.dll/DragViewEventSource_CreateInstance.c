@@ -23,7 +23,7 @@ __int64 __fastcall DragViewEventSource_CreateInstance(const struct _GUID *a1, vo
   {
     v4 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IDragViewEventSource,IDropOperationTargetPriv,Microsoft::WRL::FtmBase>>(
            (__int64)v8,
-           (__int64)&GUID_0aa6ac52_9f37_4e8a_a1ae_394b442c77e9,
+           &GUID_0aa6ac52_9f37_4e8a_a1ae_394b442c77e9,
            a2);
     v6 = v4;
     if ( v4 >= 0 )

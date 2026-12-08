@@ -44,7 +44,7 @@ void __fastcall __noreturn KiExecuteDpc(__int64 a1)
         __asm { clac }
       }
       _disable();
-      KiExecuteAllDpcs(a1, (unsigned __int64)CurrentThread, v10, 1u);
+      KiExecuteAllDpcs((struct _KPRCB *)a1, (unsigned __int64)CurrentThread, v10, 1u);
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
       if ( SchedulerAssist )

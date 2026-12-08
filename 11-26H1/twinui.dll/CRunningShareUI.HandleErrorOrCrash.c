@@ -57,7 +57,7 @@ __int64 __fastcall CRunningShareUI::HandleErrorOrCrash(RTL_SRWLOCK *this, const 
       FutureFileTime = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                          &this[v5 + 4].Ptr,
                          v7,
-                         0xFFFFFFFFFFFFFFFFuLL);
+                         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( FutureFileTime < 0 )
       {
         goto LABEL_21;
@@ -66,7 +66,7 @@ __int64 __fastcall CRunningShareUI::HandleErrorOrCrash(RTL_SRWLOCK *this, const 
     FutureFileTime = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                        &this[v5 + 7].Ptr,
                        *((_QWORD *)a2 + 4),
-                       0xFFFFFFFFFFFFFFFFuLL);
+                       (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( FutureFileTime < 0 )
     {
       goto LABEL_21;

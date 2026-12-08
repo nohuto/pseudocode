@@ -48,7 +48,7 @@ __int64 __fastcall PiPnpRtlCacheObjectBaseKey(__int64 a1, unsigned __int16 *a2, 
   PVOID P[2]; // [rsp+50h] [rbp-B0h] BYREF
   PVOID NodeOrParent; // [rsp+60h] [rbp-A0h] BYREF
   int *Buffer; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v34; // [rsp+70h] [rbp-90h]
+  _QWORD *v34; // [rsp+70h] [rbp-90h]
   int v35; // [rsp+80h] [rbp-80h] BYREF
   _BYTE v36[4]; // [rsp+84h] [rbp-7Ch] BYREF
   __int64 *v37; // [rsp+88h] [rbp-78h]
@@ -58,7 +58,7 @@ __int64 __fastcall PiPnpRtlCacheObjectBaseKey(__int64 a1, unsigned __int16 *a2, 
   int v41; // [rsp+E8h] [rbp-18h]
   int v42; // [rsp+ECh] [rbp-14h]
 
-  v34 = a1;
+  v34 = (_QWORD *)a1;
   if ( a3 >= 7 )
   {
     return 3221225659LL;
@@ -239,7 +239,7 @@ LABEL_37:
   {
 LABEL_38:
     v28 = v8 + 16;
-    if ( *v28 || (v13 = PnpOpenObjectRegKey(v34, (_DWORD)a2, a3, 0x2000000, 0, (__int64)v28), v13 >= 0) )
+    if ( *v28 || (v13 = PnpOpenObjectRegKey(v34, a2, a3, 0x2000000, 0, (__int64)v28), v13 >= 0) )
     {
       *a4 = *v28;
     }

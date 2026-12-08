@@ -10,24 +10,24 @@
  *     RoReferenceEx
  */
 
-__int64 EQoSDeleteQoSFlow()
+__int64 EQoSDeleteQoSFlow(__int64 a1)
 {
-  unsigned int v0; // ebx
-  __int64 v1; // r8
-  __int64 v2; // rdx
-  __int64 v4; // [rsp+38h] [rbp+10h] BYREF
+  unsigned int v1; // ebx
+  __int64 v2; // r8
+  __int64 v3; // rdx
+  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v0 = 0;
+  v1 = 0;
   if ( RoReferenceEx(&dword_14022FF40) )
   {
-    v2 = *(_QWORD *)(qword_14022FF38 + 8);
-    v4 = v1;
-    (*(void (__fastcall **)(__int64 *))(v2 + 24))(&v4);
+    v3 = *(_QWORD *)(qword_14022FF38 + 8);
+    v5 = v2;
+    (*(void (__fastcall **)(__int64 *))(v3 + 24))(&v5);
     EQoSDeReferenceQoSpContext((__int64)&EQoSPacerContext);
   }
   else
   {
     return (unsigned int)-1073741738;
   }
-  return v0;
+  return v1;
 }

@@ -16,7 +16,7 @@ __int64 __fastcall lambda_7e2780c5544860c2230bb0766c4bf63e_::operator()(_DWORD *
 {
   __int64 v2; // rcx
   __int64 v3; // rdi
-  __int64 v4; // rcx
+  _DWORD *v4; // rcx
   HWND Ancestor; // rax
   __int64 v7; // [rsp+20h] [rbp-48h] BYREF
   DWORD WindowThreadProcessId; // [rsp+28h] [rbp-40h] BYREF
@@ -25,7 +25,7 @@ __int64 __fastcall lambda_7e2780c5544860c2230bb0766c4bf63e_::operator()(_DWORD *
 
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)*a1 + 16,
-    *(_QWORD *)a1[1]);
+    *(struct IUnknown **)a1[1]);
   v2 = (int)*a1[2];
   if ( (*a1)[74] != (_DWORD)v2 )
   {
@@ -43,10 +43,10 @@ __int64 __fastcall lambda_7e2780c5544860c2230bb0766c4bf63e_::operator()(_DWORD *
         (unsigned int *)&v7 + 1,
         v7);
     }
-    v4 = (__int64)*a1;
+    v4 = *a1;
     if ( *a1[3] == 1 )
     {
-      GetWindowBand(v3, v4 + 492);
+      GetWindowBand(v3, (__int64)(v4 + 123));
       Rect = 0LL;
       GetWindowRect((HWND)v3, &Rect);
       *((float *)*a1 + 118) = (float)Rect.left;
@@ -70,7 +70,7 @@ __int64 __fastcall lambda_7e2780c5544860c2230bb0766c4bf63e_::operator()(_DWORD *
     }
     else
     {
-      LightweightPropertySet::PushLightweightPropertiesToWindow((LightweightPropertySet *)(v4 + 200), (HWND)v3);
+      LightweightPropertySet::PushLightweightPropertiesToWindow((LightweightPropertySet *)(v4 + 50), (HWND)v3);
     }
     if ( IsWindowVisible((HWND)v3) )
     {

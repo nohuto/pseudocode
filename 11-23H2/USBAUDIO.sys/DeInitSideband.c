@@ -11,13 +11,13 @@
  *     WPP_RECORDER_AND_TRACE_SF_d
  */
 
-__int64 __fastcall DeInitSideband(__int64 a1)
+__int64 __fastcall DeInitSideband(struct _KSDEVICE *a1)
 {
   NTSTATUS v2; // edi
   char v3; // bl
   char v4; // dl
   char v5; // r8
-  __int64 v6; // rbp
+  char *Context; // rbp
   __int64 v7; // rsi
   __int64 RemlockSize; // [rsp+20h] [rbp-48h]
 
@@ -46,20 +46,20 @@ __int64 __fastcall DeInitSideband(__int64 a1)
       0xEu,
       &WPP_608d84e01a553a93359f42cc4da58819_Traceguids);
   }
-  v6 = *(_QWORD *)(a1 + 16);
-  v7 = *(_QWORD *)(v6 + 864);
+  Context = (char *)a1->Context;
+  v7 = *((_QWORD *)Context + 108);
   if ( v7 )
   {
-    v2 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(v6 + 720), 0LL, File, 1u, 0x20u);
+    v2 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(Context + 720), 0LL, File, 1u, 0x20u);
     if ( v2 >= 0 )
     {
-      KeSetEvent((PRKEVENT)(v6 + 832), 0, 0);
+      KeSetEvent((PRKEVENT)(Context + 832), 0, 0);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 56LL))(v7);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 32LL))(v7);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 40LL))(v7);
       v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v7 + 64LL))(v7);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
-      IoReleaseRemoveLockAndWaitEx((PIO_REMOVE_LOCK)(v6 + 720), 0LL, 0x20u);
+      IoReleaseRemoveLockAndWaitEx((PIO_REMOVE_LOCK)(Context + 720), 0LL, 0x20u);
     }
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

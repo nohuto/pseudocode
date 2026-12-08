@@ -43,13 +43,13 @@ void __fastcall KiCheckForPendingQosUpdate(__int64 a1)
     {
       CurrentPrcb->PrcbFlagsReserved = v17.PrcbFlags & 0xFFFFFEFF;
     }
-    else if ( (unsigned __int8)PoSetProcessorQos((__int64)CurrentPrcb, v16) )
+    else if ( (unsigned __int8)PoSetProcessorQos(CurrentPrcb, v16) )
     {
       CurrentPrcb->PrcbFlagsReserved &= ~0x100u;
     }
     if ( (CurrentPrcb->PrcbFlagsReserved & 0x100) == 0 )
     {
-      KeUpdatePendingQosRequest((__int64)CurrentPrcb);
+      KeUpdatePendingQosRequest(CurrentPrcb);
     }
     if ( v18 )
     {
@@ -79,7 +79,7 @@ LABEL_21:
     if ( v5 != (unsigned __int8)CurrentPrcb->PrcbFlags.PrcbFlags )
     {
       v7 = CurrentPrcb->PrcbFlagsReserved & 0x100;
-      v8 = PoSetProcessorQos((__int64)CurrentPrcb, v5);
+      v8 = PoSetProcessorQos(CurrentPrcb, v5);
       v9.PrcbFlags = (volatile int)CurrentPrcb->PrcbFlags;
       if ( v8 )
       {
@@ -92,7 +92,7 @@ LABEL_21:
       CurrentPrcb->PrcbFlagsReserved = v10;
       if ( (v7 != 0) != ((v10 >> 8) & 1) )
       {
-        KeUpdatePendingQosRequest((__int64)CurrentPrcb);
+        KeUpdatePendingQosRequest(CurrentPrcb);
       }
     }
     if ( v6 )

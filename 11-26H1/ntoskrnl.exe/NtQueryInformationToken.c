@@ -1110,7 +1110,7 @@ LABEL_276:
     --v84->KernelApcDisable;
     v13 = (unsigned int *)Object;
     ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-    SepCopyTokenIntegrity((__int64)v13, (__int64)&Src);
+    SepCopyTokenIntegrity((__int64)v13, &Src);
     Sid = (unsigned __int8 *)Src.Sid;
     v86 = 4 * *((unsigned __int8 *)Src.Sid + 1) + 24;
     *v9 = v86;
@@ -1259,7 +1259,7 @@ LABEL_39:
                   ObfDereferenceObjectWithTag(v21, 'trhS');
                   return STATUS_BUFFER_TOO_SMALL;
                 }
-                SepConvertTokenPrivileges(v18, TokenInformation);
+                SepConvertTokenPrivileges(v18, (_SID_AND_ATTRIBUTES *)TokenInformation);
                 break;
               case TokenOwner:
                 result = SepReferenceTokenByHandle(

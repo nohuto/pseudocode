@@ -55,7 +55,7 @@ void __fastcall AppUsageTracker::UpdateViewEngagementState(
              a1);
       v9 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
              &v20,
-             (__int64)a2);
+             (struct IInspectable *)a2);
       v10 = *v8;
       *v8 = 0LL;
       v16[1] = v10;

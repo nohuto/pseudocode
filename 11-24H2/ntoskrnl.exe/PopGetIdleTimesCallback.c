@@ -11,7 +11,7 @@
 
 __int64 __fastcall PopGetIdleTimesCallback(struct _KPRCB *a1, __int64 a2, __int64 a3)
 {
-  signed __int64 *p_IdleSequenceNumber; // rdi
+  volatile unsigned __int64 *p_IdleSequenceNumber; // rdi
   signed __int64 v7; // rax
   signed __int64 v8; // rtt
   signed __int64 v9; // r13
@@ -48,7 +48,7 @@ __int64 __fastcall PopGetIdleTimesCallback(struct _KPRCB *a1, __int64 a2, __int6
   ULONG SpareLong0; // [rsp+C0h] [rbp+8h]
   unsigned int KernelTime; // [rsp+D8h] [rbp+20h]
 
-  p_IdleSequenceNumber = (signed __int64 *)&a1->PowerState.IdleSequenceNumber;
+  p_IdleSequenceNumber = &a1->PowerState.IdleSequenceNumber;
   if ( KeGetCurrentPrcb() == a1 )
   {
     v10 = 0;
@@ -58,12 +58,12 @@ __int64 __fastcall PopGetIdleTimesCallback(struct _KPRCB *a1, __int64 a2, __int6
   }
   else
   {
-    _m_prefetchw(p_IdleSequenceNumber);
+    _m_prefetchw((const void *)p_IdleSequenceNumber);
     v7 = *p_IdleSequenceNumber;
     do
     {
       v8 = v7;
-      v7 = _InterlockedCompareExchange64(p_IdleSequenceNumber, v7, v7);
+      v7 = _InterlockedCompareExchange64((volatile signed __int64 *)p_IdleSequenceNumber, v7, v7);
     }
     while ( v8 != v7 );
     v35 = v7;
@@ -108,10 +108,10 @@ __int64 __fastcall PopGetIdleTimesCallback(struct _KPRCB *a1, __int64 a2, __int6
           StateType = v25->State[i].StateType;
           if ( StateType == 1 )
           {
-LABEL_59:
+LABEL_58:
             v29 = (_DWORD *)(a2 + 32);
             v30 = (_QWORD *)(a2 + 8);
-            goto LABEL_60;
+            goto LABEL_59;
           }
           if ( v25->State[i].StateType )
           {
@@ -135,20 +135,20 @@ LABEL_59:
           v33 = v32 - 1;
           if ( !v33 )
           {
-            goto LABEL_59;
+            goto LABEL_58;
           }
           v34 = v33 - 1;
           if ( !v34 )
           {
-            goto LABEL_92;
+            goto LABEL_91;
           }
           if ( v34 == 1 )
           {
-            goto LABEL_90;
+            goto LABEL_89;
           }
           v29 = 0LL;
           v30 = 0LL;
-LABEL_60:
+LABEL_59:
           if ( i == v25->ActualState )
           {
             v36 = v30;
@@ -180,15 +180,15 @@ LABEL_60:
         }
         if ( StateType != 2 )
         {
-LABEL_90:
+LABEL_89:
           v29 = (_DWORD *)(a2 + 40);
           v30 = (_QWORD *)(a2 + 24);
-          goto LABEL_60;
+          goto LABEL_59;
         }
-LABEL_92:
+LABEL_91:
         v29 = (_DWORD *)(a2 + 36);
         v30 = (_QWORD *)(a2 + 16);
-        goto LABEL_60;
+        goto LABEL_59;
       }
     }
   }
@@ -236,7 +236,7 @@ LABEL_8:
       {
         a1->PowerState.PerfFeedback.StallCyclesLast = v13;
       }
-      PpmUpdatePerformanceFeedback((__int64)a1, 0, 0, 0, 0LL);
+      PpmUpdatePerformanceFeedback(a1, 0, 0, 0, 0LL);
       v9 = v35;
     }
     StallTime = a1->PowerState.PerfFeedback.StallTime;
@@ -256,14 +256,14 @@ LABEL_8:
   }
   if ( !v10 )
   {
-    goto LABEL_51;
+    goto LABEL_50;
   }
-  _m_prefetchw(p_IdleSequenceNumber);
+  _m_prefetchw((const void *)p_IdleSequenceNumber);
   v19 = *p_IdleSequenceNumber;
   do
   {
     v20 = v19;
-    v19 = _InterlockedCompareExchange64(p_IdleSequenceNumber, v19, v19);
+    v19 = _InterlockedCompareExchange64((volatile signed __int64 *)p_IdleSequenceNumber, v19, v19);
   }
   while ( v20 != v19 );
   if ( v9 != v19 )
@@ -299,7 +299,7 @@ LABEL_8:
   }
   else
   {
-LABEL_51:
+LABEL_50:
     v23 = KernelTime;
     v22 = SpareLong0;
   }

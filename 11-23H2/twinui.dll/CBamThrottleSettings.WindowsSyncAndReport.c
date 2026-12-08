@@ -27,7 +27,7 @@
 void __fastcall CBamThrottleSettings::WindowsSyncAndReport(LPARAM lParam, unsigned int a2, int a3)
 {
   unsigned int *InputBuffer; // r12
-  unsigned __int64 v7; // rdi
+  void *v7; // rdi
   int v8; // esi
   __int64 v9; // rcx
   NTSTATUS v10; // ebx
@@ -171,7 +171,7 @@ void __fastcall CBamThrottleSettings::WindowsSyncAndReport(LPARAM lParam, unsign
   void *v148; // [rsp+218h] [rbp+118h]
   int v149; // [rsp+220h] [rbp+120h]
   int v150; // [rsp+224h] [rbp+124h]
-  int *v151; // [rsp+228h] [rbp+128h]
+  unsigned int *v151; // [rsp+228h] [rbp+128h]
   __int64 v152; // [rsp+230h] [rbp+130h]
   _EVENT_DATA_DESCRIPTOR v153; // [rsp+238h] [rbp+138h] BYREF
   void *v154; // [rsp+248h] [rbp+148h]
@@ -212,7 +212,7 @@ void __fastcall CBamThrottleSettings::WindowsSyncAndReport(LPARAM lParam, unsign
   if ( (unsigned int)dword_180547CB8 > 5 )
   {
     v126 = a2;
-    v151 = (int *)&v126;
+    v151 = &v126;
     v152 = 4LL;
     *(_DWORD *)&EventDescriptor.Id = 184549376;
     *(_DWORD *)&EventDescriptor.Level = 261;
@@ -284,7 +284,7 @@ LABEL_9:
   *(_DWORD *)(lParam + 288) = 0;
   *(_QWORD *)(lParam + 296) = 0LL;
   *(_DWORD *)(lParam + 328) = a2;
-  EnumWindows(CBamThrottleSettings::s_EnumWindowsProc, lParam);
+  EnumWindows((WNDENUMPROC)CBamThrottleSettings::s_EnumWindowsProc, lParam);
   v12 = *(_QWORD *)(lParam + 208);
   v13 = ((v12 + 7) >> 3) * HIBYTE(v110);
   v11 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
@@ -302,7 +302,7 @@ LABEL_9:
   }
   if ( v13 > 8 )
   {
-    _BitScanReverse64(&v7, v13 - 1);
+    _BitScanReverse64((unsigned __int64 *)&v7, v13 - 1);
     v128[1] = v96;
     LOBYTE(v7) = v96 - 2;
   }
@@ -310,8 +310,8 @@ LABEL_9:
   {
     if ( (unsigned __int8)v7 <= 0x38u )
     {
-      v15 = 8LL << v7;
-      if ( (unsigned __int64)(8LL << v7) <= 0xFFFFFFFFFFFFFFFLL )
+      v15 = 8LL << (char)v7;
+      if ( (unsigned __int64)(8LL << (char)v7) <= 0xFFFFFFFFFFFFFFFLL )
       {
         v16 = operator new(16 * v15, (const struct std::nothrow_t *)&std::nothrow);
         if ( v16 )
@@ -321,7 +321,7 @@ LABEL_9:
             operator delete((__int64)v108, (const struct std::nothrow_t *)&std::nothrow);
           }
           v108 = v16;
-          LOBYTE(v110) = v7;
+          LOBYTE(v110) = (_BYTE)v7;
           if ( v15 )
           {
             v17 = 0LL;
@@ -345,7 +345,7 @@ LABEL_9:
             }
             v97 = v18;
             v18 = (void **)*v18;
-            v98 = (void ***)((char *)v108 + 16 * (((8LL << v7) - 1) & (unsigned __int64)v97[2]));
+            v98 = (void ***)((char *)v108 + 16 * (((8LL << (char)v7) - 1) & (unsigned __int64)v97[2]));
             v99 = (void ***)v98[1];
             if ( v99 )
             {
@@ -390,9 +390,9 @@ LABEL_30:
   {
     v10 = -2147024882;
     v11 = v122;
-    v7 = v112;
+    v7 = (void *)v112;
 LABEL_177:
-    Pointer = (PVOID)v7;
+    Pointer = v7;
     goto LABEL_125;
   }
   memset_0(v21, 0, v20);

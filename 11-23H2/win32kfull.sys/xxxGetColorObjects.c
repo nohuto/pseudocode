@@ -19,6 +19,6 @@ __int64 __fastcall xxxGetColorObjects(struct tagWND *a1, __int64 a2)
   }
   else
   {
-    return xxxDefWindowProc(a1);
+    return xxxDefWindowProc(a1, 311LL, a2, *(struct tagSCROLLINFO **)a1);
   }
 }

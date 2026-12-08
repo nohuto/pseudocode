@@ -59,7 +59,7 @@ __int64 __fastcall MiCreateNewSection(__int64 a1, __int64 a2)
   int v29; // r12d
   int v30; // esi
   __int64 v31; // rax
-  PFILE_OBJECT v32; // r13
+  struct _FILE_OBJECT *v32; // r13
   PMDL v33; // rbx
   struct _MDL *v34; // r15
   ULONG i; // esi
@@ -187,7 +187,7 @@ __int64 __fastcall MiCreateNewSection(__int64 a1, __int64 a2)
         {
           *(_DWORD *)(v16 + 56) |= 0x20000u;
         }
-        v17 = (_QWORD *)MiSectionCreated((_DWORD *)a1, (__int64)v12, v16, (__int64 *)MemoryDescriptorList[0]);
+        v17 = (_QWORD *)MiSectionCreated((_DWORD *)a1, v12, v16, (__int64 *)MemoryDescriptorList[0]);
         if ( (*(_DWORD *)a1 & 2) != 0 )
         {
           IoSetTopLevelIrp(*(PIRP *)(a1 + 184));
@@ -378,7 +378,7 @@ LABEL_49:
               v32 = FileObject;
               ImageRequiredSigningLevel = MiValidateSectionSigningPolicy(
                                             0,
-                                            (ULONG_PTR)FileObject,
+                                            FileObject,
                                             v16,
                                             *(_DWORD *)(a1 + 168),
                                             *(_QWORD *)(a1 + 160),
@@ -435,7 +435,7 @@ LABEL_54:
                     while ( Next );
                   }
                 }
-                v17 = (_QWORD *)MiReleaseImageSection((__int64)v32, v16);
+                v17 = (_QWORD *)MiReleaseImageSection(v32, v16);
 LABEL_18:
                 MiReleaseControlAreaWaiters(v17);
                 return (unsigned int)ImageRequiredSigningLevel;

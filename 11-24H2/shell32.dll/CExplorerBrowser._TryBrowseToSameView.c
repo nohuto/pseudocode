@@ -47,7 +47,7 @@ __int64 __fastcall CExplorerBrowser::_TryBrowseToSameView(CExplorerBrowser *this
             (*(void (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 37) + 56LL))(*((_QWORD *)this + 37), 3LL);
             ILFree(*((LPITEMIDLIST *)this + 39));
             *((_QWORD *)this + 39) = v8;
-            SafeRelease<IViewSettings>((__int64 *)this + 41);
+            SafeRelease<IViewSettings>((IUnknown *)this + 41);
             *((_QWORD *)this + 41) = ppv;
           }
         }

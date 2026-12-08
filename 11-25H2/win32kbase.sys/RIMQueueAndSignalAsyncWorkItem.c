@@ -21,61 +21,59 @@
 void __fastcall RIMQueueAndSignalAsyncWorkItem(struct RawInputManagerObject *a1, struct RIMAsyncWorkItem *a2)
 {
   WPP_TRACE_CONTROL_BLOCK *v4; // rdx
-  __int64 v5; // r8
-  char v6; // r15
-  char *v7; // rbx
-  struct RawInputManagerObject **v8; // rax
-  __int64 v9; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  char v12; // bl
-  char v13; // si
+  char v5; // r15
+  char *v6; // rbx
+  struct RawInputManagerObject **v7; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  char v10; // bl
+  char v11; // si
   __int64 UserSessionState; // rax
-  struct RIMAsyncWorkItem *v15; // r14
+  struct RIMAsyncWorkItem *v13; // r14
+  char v14; // r13
+  char v15; // r14
   char v16; // r13
-  char v17; // r14
-  char v18; // r13
+  __int64 v17; // rax
+  struct RIMAsyncWorkItem **v18; // rax
   __int64 v19; // rax
-  struct RIMAsyncWorkItem **v20; // rax
-  __int64 v21; // rax
-  __int64 v22; // [rsp+28h] [rbp-80h]
-  NTSTATUS v23; // [rsp+B0h] [rbp+8h]
-  unsigned __int64 *v24; // [rsp+C0h] [rbp+18h]
+  __int64 v20; // [rsp+28h] [rbp-80h]
+  NTSTATUS v21; // [rsp+B0h] [rbp+8h]
+  unsigned __int64 *v22; // [rsp+C0h] [rbp+18h]
 
-  v24 = (unsigned __int64 *)((char *)a1 + 352);
+  v22 = (unsigned __int64 *)((char *)a1 + 352);
   RIMLockExclusive((PULONG_PTR)a1 + 44);
-  v6 = 1;
+  v5 = 1;
   if ( *((_BYTE *)a1 + 10) )
   {
-    v15 = a2;
+    v13 = a2;
   }
   else
   {
-    v7 = (char *)a1 + 376;
-    v8 = (struct RawInputManagerObject **)*((_QWORD *)a1 + 48);
-    if ( *v8 != (struct RawInputManagerObject *)((char *)a1 + 376) )
+    v6 = (char *)a1 + 376;
+    v7 = (struct RawInputManagerObject **)*((_QWORD *)a1 + 48);
+    if ( *v7 != (struct RawInputManagerObject *)((char *)a1 + 376) )
     {
       goto LABEL_21;
     }
-    *(_QWORD *)a2 = v7;
-    *((_QWORD *)a2 + 1) = v8;
-    *v8 = a2;
+    *(_QWORD *)a2 = v6;
+    *((_QWORD *)a2 + 1) = v7;
+    *v7 = a2;
     *((_QWORD *)a1 + 48) = a2;
-    v23 = ZwReleaseSemaphore(*((HANDLE *)a1 + 46), 1, 0LL);
-    if ( v23 >= 0 )
+    v21 = ZwReleaseSemaphore(*((HANDLE *)a1 + 46), 1, 0LL);
+    if ( v21 >= 0 )
     {
       InputTraceLogging::RIM::QueueAsyncWorkItem(a1, a2);
-      v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
          && WPP_GLOBAL_Control->Level >= 4u;
-      v13 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( v12 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v11 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v10 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10, v11);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
         WPP_RECORDER_AND_TRACE_SF_qq(
           WPP_GLOBAL_Control->Logger,
-          v12,
-          v13,
+          v10,
+          v11,
           *(void **)(UserSessionState + 20520),
           4u,
           1u,
@@ -84,67 +82,67 @@ void __fastcall RIMQueueAndSignalAsyncWorkItem(struct RawInputManagerObject *a1,
           a1,
           a2);
       }
-      v15 = 0LL;
+      v13 = 0LL;
       goto LABEL_11;
     }
     v4 = WPP_GLOBAL_Control;
-    v17 = 0;
+    v15 = 0;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
-      v9 = WPP_GLOBAL_Control->Flags[0];
-      if ( (v9 & 1) != 0 && WPP_GLOBAL_Control->Level >= 2u )
+      v8 = WPP_GLOBAL_Control->Flags[0];
+      if ( (v8 & 1) != 0 && WPP_GLOBAL_Control->Level >= 2u )
       {
-        v17 = 1;
+        v15 = 1;
       }
     }
-    v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v17 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v16 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v15 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v19 = W32GetUserSessionState(v9, WPP_GLOBAL_Control, v5);
+      v17 = W32GetUserSessionState(v8, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_d(
         WPP_GLOBAL_Control->Logger,
-        v17,
-        v18,
-        *(void **)(v19 + 20520),
+        v15,
+        v16,
+        *(void **)(v17 + 20520),
         2u,
         1u,
         0xAu,
         (GUID *)&WPP_c0340dd3147d303657ef2ca4cfed9609_Traceguids,
-        v23);
+        v21);
     }
-    v15 = (struct RIMAsyncWorkItem *)*((_QWORD *)a1 + 48);
-    if ( *(char **)v15 != v7 || (v20 = (struct RIMAsyncWorkItem **)*((_QWORD *)v15 + 1), *v20 != v15) )
+    v13 = (struct RIMAsyncWorkItem *)*((_QWORD *)a1 + 48);
+    if ( *(char **)v13 != v6 || (v18 = (struct RIMAsyncWorkItem **)*((_QWORD *)v13 + 1), *v18 != v13) )
     {
 LABEL_21:
       __fastfail(3u);
     }
-    *((_QWORD *)a1 + 48) = v20;
-    *v20 = (struct RIMAsyncWorkItem *)v7;
+    *((_QWORD *)a1 + 48) = v18;
+    *v18 = (struct RIMAsyncWorkItem *)v6;
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
     || WPP_GLOBAL_Control->Level < 2u )
   {
-    v6 = 0;
+    v5 = 0;
   }
-  v16 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-  if ( v6 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  v14 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  if ( v5 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v4, v5);
+    v19 = W32GetUserSessionState(WPP_GLOBAL_Control, v4);
     WPP_RECORDER_AND_TRACE_SF_qqqDSd(
       WPP_GLOBAL_Control->Logger,
-      v6,
-      v16,
-      *(void **)(v21 + 20520),
+      v5,
+      v14,
+      *(void **)(v19 + 20520),
       2u,
-      v22,
+      v20,
       0xCu,
       (GUID *)&WPP_c0340dd3147d303657ef2ca4cfed9609_Traceguids);
   }
 LABEL_11:
-  RIMUnlockExclusive(v24);
-  if ( v15 )
+  RIMUnlockExclusive(v22);
+  if ( v13 )
   {
-    RIMFreeAsyncWorkItem((const struct RawInputManagerObject **)v15);
+    RIMFreeAsyncWorkItem((const struct RawInputManagerObject **)v13);
   }
 }

@@ -68,7 +68,7 @@ __int64 __fastcall PopIdleWakeNotifyDevicesActive(unsigned __int8 a1)
       SchedulerAssist[5] &= result;
       if ( v11 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

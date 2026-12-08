@@ -24,7 +24,7 @@
  */
 
 __int64 __fastcall AssocElemCreateForClass(
-        struct _GUID *a1,
+        const struct _GUID *a1,
         const unsigned __int16 *a2,
         const struct _GUID *a3,
         void **a4)

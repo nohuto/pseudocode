@@ -75,6 +75,6 @@ void __fastcall CDragDropHelper::_FreeDragData(CDragDropHelper *this)
   *((_QWORD *)this + 19) = 0LL;
   memset_0((char *)this + 208, 0, 0x414uLL);
   *((_DWORD *)this + 313) = 0;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   *((_BYTE *)this + 1260) = 0;
 }

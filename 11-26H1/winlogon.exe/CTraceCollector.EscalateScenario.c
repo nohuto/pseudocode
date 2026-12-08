@@ -87,15 +87,11 @@ __int64 __fastcall CTraceCollector::EscalateScenario(CTraceCollector *this, int 
             v6,
             v7);
     if ( v10 < 0
-      && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xBu,
-        (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids,
-        v10);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids, v10);
     }
     v11 = L"stableid\\LockScreenDiagnosticsStart\\complete";
   }
@@ -133,16 +129,16 @@ __int64 __fastcall CTraceCollector::EscalateScenario(CTraceCollector *this, int 
       WinlogonProvider::Instance();
       WinlogonProvider::TraceCollectedWhenLocked_(v30, v28, v12, a3);
     }
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v31 = "Start";
       if ( !a3 )
       {
         v31 = "Stop";
       }
-      WPP_SF_ds(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)"Stop", v29, v12, v31);
+      WPP_SF_ds(WPP_GLOBAL_Control->Logger, (__int64)"Stop", v29, v12, v31);
     }
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_SuppressHotkeyTraceCollectionErrorMsg>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SuppressHotkeyTraceCollectionErrorMsg>::GetImpl'::`2'::impl) )
     {
@@ -151,14 +147,11 @@ __int64 __fastcall CTraceCollector::EscalateScenario(CTraceCollector *this, int 
       {
         if ( LOBYTE(v38.Value) )
         {
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0xEu,
-              (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids);
           }
           goto LABEL_32;
         }
@@ -196,16 +189,16 @@ LABEL_32:
     }
     return 0LL;
   }
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v13 = "Start";
     if ( !a3 )
     {
       v13 = "Stop";
     }
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids, v13);
+    WPP_SF_s(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids, v13);
   }
   if ( a3 )
   {
@@ -261,7 +254,7 @@ LABEL_69:
   v46 = (struct TraceLoggingCorrelationVector *)*((_QWORD *)this + 10);
   LOBYTE(v38.Value) = 0;
   v43 = 0;
-  WinlogonProvider::TraceCollectedWhenLocked<TraceLoggingCorrelationVector *,long,bool>(&v46, &v43, (char *)&v38);
+  WinlogonProvider::TraceCollectedWhenLocked<TraceLoggingCorrelationVector *,long,bool>(&v46, &v43, &v38);
   if ( v42 == 1 )
   {
     v25 = UuidToStringW(v41 + 1, &StringUuid);

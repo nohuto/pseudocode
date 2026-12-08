@@ -41,7 +41,7 @@ __int64 __fastcall NvmeSetProtocolInfoFeatureData(__int64 a1, __int64 a2, __int6
   int v27; // r10d
   void *v28; // rax
   __int64 v29; // rcx
-  __int64 v30; // rdx
+  _IRP *v30; // rdx
   char v31[3]; // [rsp+31h] [rbp-37h] BYREF
   int v32; // [rsp+34h] [rbp-34h]
   size_t Size; // [rsp+38h] [rbp-30h]
@@ -55,7 +55,7 @@ __int64 __fastcall NvmeSetProtocolInfoFeatureData(__int64 a1, __int64 a2, __int6
   v32 = 0;
   v31[0] = 0;
   *(_OWORD *)v36 = 0LL;
-  result = NvmeProtocolSpecificRequestGetData(a3, 0, &v35, v31);
+  result = NvmeProtocolSpecificRequestGetData((PIRP)a3, 0, &v35, v31);
   if ( (int)result < 0 )
   {
     return result;
@@ -315,7 +315,7 @@ LABEL_77:
       goto LABEL_77;
     }
 LABEL_80:
-    v30 = (__int64)ExtendedCommand;
+    v30 = (_IRP *)ExtendedCommand;
     v22 = a1;
     _interlockedbittestandreset((volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256), 3u);
     NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, v30);

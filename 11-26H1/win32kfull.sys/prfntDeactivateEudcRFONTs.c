@@ -24,7 +24,7 @@ void __fastcall prfntDeactivateEudcRFONTs(struct PFE **a1, struct _LIST_ENTRY *a
   __int64 v11; // [rsp+70h] [rbp+18h] BYREF
   __int64 v12; // [rsp+78h] [rbp+20h] BYREF
 
-  v4 = *(_QWORD **)(W32GetSessionState(a1, a2) + 96);
+  v4 = *(_QWORD **)(W32GetSessionState(a1) + 96);
   v9 = v4[2540];
   GreAcquireSemaphoreCommon<17,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v9);
   v12 = v4[2541];
@@ -36,7 +36,7 @@ void __fastcall prfntDeactivateEudcRFONTs(struct PFE **a1, struct _LIST_ENTRY *a
     while ( v11 )
     {
       v10[0] = v11;
-      vDeactivateEudcRFONTsWorker(v7, a1, (__int64)v10, (__int64 *)a2);
+      vDeactivateEudcRFONTsWorker(v7, a1, (__int64)v10, a2);
       PffIterator::operator++(&v11);
     }
   }

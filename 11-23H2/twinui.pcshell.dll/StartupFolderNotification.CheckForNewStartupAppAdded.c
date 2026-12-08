@@ -68,7 +68,7 @@ void __fastcall StartupFolderNotification::CheckForNewStartupAppAdded(StartupFol
   __int128 v42; // [rsp+1C8h] [rbp+C8h]
   int v43; // [rsp+1D8h] [rbp+D8h]
   __int64 v44; // [rsp+1E0h] [rbp+E0h] BYREF
-  _QWORD v45[5]; // [rsp+1E8h] [rbp+E8h] BYREF
+  LPCWSTR v45[5]; // [rsp+1E8h] [rbp+E8h] BYREF
   LPCWSTR lpValueName[2]; // [rsp+210h] [rbp+110h] BYREF
   __int128 v47; // [rsp+220h] [rbp+120h]
   __int128 v48; // [rsp+230h] [rbp+130h] BYREF

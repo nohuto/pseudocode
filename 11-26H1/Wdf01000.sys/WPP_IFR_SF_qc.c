@@ -19,9 +19,19 @@ void WPP_IFR_SF_qc(
   va_list va; // [rsp+90h] [rbp+38h] BYREF
 
   va_start(va, flags);
-  if ( (word_1400C8D94 & 0x4000) != 0 && unk_1400C8D91 >= 5u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x4000) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 5u )
   {
-    FxWmiTraceMessage(unk_1400C8D80, 43LL, WPP_FxDmaTransactionBase_cpp_Traceguids, 0x1Bu, &flags, 8LL, va, 1LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      WPP_FxDmaTransactionBase_cpp_Traceguids,
+      0x1Bu,
+      &flags,
+      8LL,
+      va,
+      1LL,
+      0LL);
   }
   FxIFR(globals, 5u, 0xFu, WPP_FxDmaTransactionBase_cpp_Traceguids, 0x1Bu, &flags, 8LL, va, 1LL, 0LL);
 }

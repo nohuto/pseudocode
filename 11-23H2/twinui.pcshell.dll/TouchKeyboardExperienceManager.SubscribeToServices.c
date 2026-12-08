@@ -47,7 +47,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::SubscribeToServices(
     TouchKeyboardExperienceTelemetryLogger::TouchKeyboardExperienceManagerSubscribeToServices::TouchKeyboardExperienceManagerSubscribeToServices(
       (__int64)v24,
       v4);
-    Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 36, (__int64)a2);
+    Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 36, (__int64)a2);
     v5 = *((_QWORD *)this + 36);
     v6 = *(__int64 (__fastcall **)(__int64, SID *, GUID *, char *))(*(_QWORD *)v5 + 24LL);
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 41);

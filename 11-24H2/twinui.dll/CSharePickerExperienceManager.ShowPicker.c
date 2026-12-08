@@ -93,7 +93,7 @@ __int64 __fastcall CSharePickerExperienceManager::ShowPicker(CSharePickerExperie
   int v46; // [rsp+48h] [rbp-B8h] BYREF
   int v47; // [rsp+4Ch] [rbp-B4h] BYREF
   struct TraceLoggingCorrelationVector *v48; // [rsp+50h] [rbp-B0h] BYREF
-  const WCHAR *v49[3]; // [rsp+58h] [rbp-A8h] BYREF
+  HSTRING_HEADER v49; // [rsp+58h] [rbp-A8h] BYREF
   volatile signed __int32 *v50; // [rsp+70h] [rbp-90h] BYREF
   void *v51[2]; // [rsp+78h] [rbp-88h] BYREF
   size_t v52; // [rsp+88h] [rbp-78h]
@@ -374,14 +374,14 @@ LABEL_57:
   std::string::operator=(v51, (__int64)v40);
   std::string::_Tidy_deallocate((__int64)&v56);
 LABEL_61:
-  memset(v49, 0, sizeof(v49));
+  memset(&v49, 0, sizeof(v49));
   v41 = v51;
   if ( v53 > 0xF )
   {
     v41 = (void **)v51[0];
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-    v49,
+    &v49,
     L"%s %lf %lf %hs %d",
     L"Windows.Internal.ShellExperience.SharePicker",
     *((float *)this + 205),
@@ -398,7 +398,7 @@ LABEL_61:
     tip2::test_data_control<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>::~test_data_control<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>(&v50);
   }
   wil::com_ptr_t<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>,wil::err_returncode_policy>(&v45);
-  v42 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v56, v49);
+  v42 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v56, (const WCHAR **)&v49);
   v43 = CSingleViewShellExperience::SetArgs((HSTRING *)this + 48, (HSTRING)v42[1].Reserved.Reserved1);
   v7 = v43;
   if ( v43 < 0 )
@@ -410,7 +410,7 @@ LABEL_69:
       v44,
       (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
       (const char *)(unsigned int)v43);
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v49);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v49);
     goto LABEL_70;
   }
   v43 = CSingleViewShellExperience::Show(
@@ -422,7 +422,7 @@ LABEL_69:
     v44 = 686LL;
     goto LABEL_69;
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v49);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v49);
   std::string::_Tidy_deallocate((__int64)v51);
   return 0LL;
 }

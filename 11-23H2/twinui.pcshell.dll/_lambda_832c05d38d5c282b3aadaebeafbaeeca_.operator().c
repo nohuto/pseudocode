@@ -50,7 +50,7 @@ _DWORD *__fastcall _lambda_832c05d38d5c282b3aadaebeafbaeeca_::operator()(__int64
   }
   if ( v6 )
   {
-    return (_DWORD *)winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v6);
+    return (_DWORD *)winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v6);
   }
   return result;
 }

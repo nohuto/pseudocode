@@ -64,7 +64,7 @@ __int64 __fastcall CCursorState::UpdateHardwareCursor(__int64 a1, unsigned int *
       v27 = 4;
       v30 = 4;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_CURSOR_DESKTOP_VISIBILITY_CHANGED,
         a3,
         4u,
@@ -92,7 +92,7 @@ __int64 __fastcall CCursorState::UpdateHardwareCursor(__int64 a1, unsigned int *
         {
           if ( v13 != 1 && (Microsoft_Windows_Dwm_CoreEnableBits & 0x20000000) != 0 )
           {
-            v15 = (const EVENT_DESCRIPTOR *)&EVTDESC_CURSOR_HARDWARE_VISIBLE;
+            v15 = &EVTDESC_CURSOR_HARDWARE_VISIBLE;
 LABEL_24:
             McTemplateU0xq_EventWriteTransfer(
               (__int64)v14,

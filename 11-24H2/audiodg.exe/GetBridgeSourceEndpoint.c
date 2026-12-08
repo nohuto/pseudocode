@@ -14,14 +14,14 @@ __int64 __fastcall GetBridgeSourceEndpoint(__int64 a1, struct IBridgeSourceEndpo
   _QWORD *v4; // r14
   _QWORD *v5; // r12
   unsigned int v6; // esi
-  int (__fastcall ***v7)(_QWORD, GUID *, struct IBridgeSourceEndpointControl **); // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   __int64 v8; // rcx
   int v9; // eax
-  int (__fastcall *v10)(_QWORD, GUID *, struct IBridgeSourceEndpointControl **); // rdi
+  int (__fastcall *v10)(IUnknownVtbl *, GUID *, struct IUnknown *); // rdi
   struct IBridgeSourceEndpointControl *v11; // rax
   _RTL_CRITICAL_SECTION *v13; // [rsp+20h] [rbp-10h] BYREF
-  struct IBridgeSourceEndpointControl *v14; // [rsp+80h] [rbp+50h] BYREF
-  int (__fastcall ***v15)(_QWORD, GUID *, struct IBridgeSourceEndpointControl **); // [rsp+88h] [rbp+58h] BYREF
+  struct IUnknown v14; // [rsp+80h] [rbp+50h] BYREF
+  struct IUnknown v15; // [rsp+88h] [rbp+58h] BYREF
 
   EnterCriticalSection(&g_lockBridgeEndpointRegistry);
   v13 = &g_lockBridgeEndpointRegistry;
@@ -32,40 +32,40 @@ __int64 __fastcall GetBridgeSourceEndpoint(__int64 a1, struct IBridgeSourceEndpo
   {
     if ( *v4 == a1 )
     {
-      v15 = 0LL;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
-      v7 = 0LL;
-      v15 = 0LL;
+      v15.lpVtbl = 0LL;
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
+      lpVtbl = 0LL;
+      v15.lpVtbl = 0LL;
       v8 = v4[1];
       if ( v8 )
       {
-        v9 = (*(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v8 + 24LL))(
+        v9 = (*(__int64 (__fastcall **)(__int64, GUID *, struct IUnknown *))(*(_QWORD *)v8 + 24LL))(
                v8,
                &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-               (__int64 *)&v15);
-        v7 = v15;
+               &v15);
+        lpVtbl = v15.lpVtbl;
       }
       else
       {
         v9 = 0;
       }
-      if ( v9 >= 0 && v7 )
+      if ( v9 >= 0 && lpVtbl )
       {
-        v14 = 0LL;
-        v10 = **v7;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
-        if ( v10(v7, &GUID_ed9309d0_76d3_430a_a5b4_6ee21020fca5, &v14) >= 0 )
+        v14.lpVtbl = 0LL;
+        v10 = *(int (__fastcall **)(IUnknownVtbl *, GUID *, struct IUnknown *))lpVtbl->QueryInterface;
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
+        if ( v10(lpVtbl, &GUID_ed9309d0_76d3_430a_a5b4_6ee21020fca5, &v14) >= 0 )
         {
-          v11 = v14;
-          v14 = 0LL;
+          v11 = (struct IBridgeSourceEndpointControl *)v14.lpVtbl;
+          v14.lpVtbl = 0LL;
           *a2 = v11;
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
           goto LABEL_15;
         }
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
     }
     v4 += 2;
   }

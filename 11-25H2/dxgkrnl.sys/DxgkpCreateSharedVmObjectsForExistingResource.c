@@ -51,7 +51,7 @@ __int64 __fastcall DxgkpCreateSharedVmObjectsForExistingResource(
       0LL);
   }
   v10 = *(_QWORD *)(*((_QWORD *)a1 + 74) + 280LL);
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   LOBYTE(v21) = 0;
   LODWORD(v20) = 6;
   LODWORD(v19) = 512;

@@ -28,7 +28,7 @@ __int64 __fastcall HandleUnrecognizedFileSystem(HWND hwnd, struct IUnknown *a2, 
   unsigned int v12; // r13d
   int v13; // ebx
   __int64 v14; // r8
-  void *v15; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   __int64 v16; // r8
   bool v17; // zf
   BOOL v18; // ebx
@@ -64,13 +64,10 @@ __int64 __fastcall HandleUnrecognizedFileSystem(HWND hwnd, struct IUnknown *a2, 
       if ( pnButton )
       {
         v15 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xAu,
-            (__int64)&WPP_87a18d9fa93330302c1782f4e9546fbc_Traceguids,
-            v24);
+          WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_87a18d9fa93330302c1782f4e9546fbc_Traceguids, v24);
         }
         MessageBoxHelper::ShellMessageBoxTextScaled_unsigned_short___unsigned_short___((__int64)v15, hwnd, v14);
       }

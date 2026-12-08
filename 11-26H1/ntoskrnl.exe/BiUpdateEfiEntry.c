@@ -79,7 +79,7 @@ LABEL_2:
     goto LABEL_3;
   }
   v10 = (_BOOT_ENTRY *)P;
-  if ( !BiAreBootEntriesEqual(v2, P) )
+  if ( !BiAreBootEntriesEqual(v2, (PBOOT_ENTRY)P) )
   {
     BiLogMessage(2LL, (__int64)L"Updating BootEntry: %d '%ws'", (unsigned int)v2[2], (char *)v2 + (unsigned int)v2[4]);
     v7 = BiModifyBootEntry(v10);

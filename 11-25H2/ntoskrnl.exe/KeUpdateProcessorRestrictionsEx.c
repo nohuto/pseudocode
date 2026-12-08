@@ -49,7 +49,7 @@ char __fastcall KeUpdateProcessorRestrictionsEx(
   unsigned int v27; // [rsp+24h] [rbp-DCh]
   __int64 v29; // [rsp+30h] [rbp-D0h]
   __int64 v31; // [rsp+40h] [rbp-C0h]
-  __int64 v32; // [rsp+48h] [rbp-B8h]
+  unsigned __int16 *v32; // [rsp+48h] [rbp-B8h]
   __int64 v33; // [rsp+50h] [rbp-B0h] BYREF
   int *v34; // [rsp+58h] [rbp-A8h]
   struct _KAFFINITY_EX *v35; // [rsp+60h] [rbp-A0h]
@@ -102,7 +102,7 @@ char __fastcall KeUpdateProcessorRestrictionsEx(
     v10 = a5;
     v11 = KiDynamicHeteroCpuPolicy;
     v12 = 6LL;
-    v32 = (__int64)a5;
+    v32 = a5;
     v31 = 6LL;
     v13 = v9 + 46;
     v37 = 7LL;
@@ -152,7 +152,7 @@ char __fastcall KeUpdateProcessorRestrictionsEx(
         }
         KiCopyAffinityEx(&v45, v45.Size, v15);
 LABEL_19:
-        KeAndAffinityEx2(&v45, a2, (__int64)&v45);
+        KeAndAffinityEx2(&v45, a2, &v45);
         v16 = *v10;
         if ( (_WORD)v16 )
         {
@@ -185,7 +185,7 @@ LABEL_19:
               v11 = v34;
             }
             v12 = v31;
-            v10 = (unsigned __int16 *)v32;
+            v10 = v32;
           }
           else
           {
@@ -218,7 +218,7 @@ LABEL_19:
       ++v10;
       v22 = v37-- == 1;
       v31 = v12;
-      v32 = (__int64)v10;
+      v32 = v10;
     }
     while ( !v22 );
     v9 += 62;

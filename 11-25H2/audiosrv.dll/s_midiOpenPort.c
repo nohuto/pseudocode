@@ -17,7 +17,7 @@
 __int64 __fastcall s_midiOpenPort(RPC_BINDING_HANDLE BindingHandle, unsigned __int16 *a2, HANDLE *a3)
 {
   unsigned __int16 *v3; // r14
-  const unsigned __int16 *v5; // rbx
+  unsigned __int16 *v5; // rbx
   __int64 v7; // rsi
   _TP_TIMER **v8; // rax
   _TP_TIMER **v9; // r15

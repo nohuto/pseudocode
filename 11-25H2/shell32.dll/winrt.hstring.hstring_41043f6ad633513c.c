@@ -28,8 +28,8 @@
 
 struct winrt::impl::hstring_header **__fastcall winrt::hstring::hstring(
         struct winrt::impl::hstring_header **a1,
-        __int64 a2)
+        _SYSTEMTIME *a2)
 {
-  *a1 = winrt::impl::create_hstring_on_heap(*(winrt::impl **)a2, (winrt::impl *)*(unsigned int *)(a2 + 8));
+  *a1 = winrt::impl::create_hstring_on_heap(*(winrt::impl **)&a2->wYear, (winrt::impl *)*(unsigned int *)&a2->wHour);
   return a1;
 }

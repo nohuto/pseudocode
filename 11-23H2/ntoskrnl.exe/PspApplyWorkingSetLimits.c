@@ -60,7 +60,7 @@ LABEL_14:
   _InterlockedAnd((volatile signed __int32 *)(a1 + 1536), 0xFFFFFEFF);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140D0C4D0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140D0C4D0);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140D0C4D0);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140D0C4D0);
   while ( 1 )

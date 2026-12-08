@@ -9,6 +9,6 @@
 __int64 __fastcall CSourceViewSizePreference::GetAppUserModelId(CSourceViewSizePreference *this, unsigned __int16 **a2)
 {
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 8,
+           (RTL_SRWLOCK *)this + 8,
            a2);
 }

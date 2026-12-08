@@ -138,7 +138,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapter::InvokeInputAppRequestedShow(
     }
     if ( v16 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v21);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v21);
     }
     if ( v25 )
     {

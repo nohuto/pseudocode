@@ -58,7 +58,7 @@ LABEL_10:
       v4 = EnumShellItemsFromHIDADataObject(v10, a2);
       if ( v4 < 0 )
       {
-        v4 = EnumShellItemsFromHDROPDataObject((__int64 *)v10, a2);
+        v4 = EnumShellItemsFromHDROPDataObject(v10, a2);
       }
       v6 = v10;
       goto LABEL_10;

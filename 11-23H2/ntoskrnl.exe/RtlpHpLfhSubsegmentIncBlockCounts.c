@@ -33,16 +33,15 @@ __int64 __fastcall RtlpHpLfhSubsegmentIncBlockCounts(
   __int64 v19; // r8
   LONG *v20; // r14
   KIRQL v21; // bl
-  __int64 v23; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  bool v25; // zf
+  bool v24; // zf
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v29; // edx
-  signed __int16 v30; // tt
-  __int64 v31; // [rsp+68h] [rbp+10h]
-  KIRQL v32; // [rsp+88h] [rbp+30h]
+  int v28; // edx
+  signed __int16 v29; // tt
+  __int64 v30; // [rsp+68h] [rbp+10h]
+  KIRQL v31; // [rsp+88h] [rbp+30h]
 
   v7 = a6;
   if ( a6 )
@@ -55,11 +54,11 @@ __int64 __fastcall RtlpHpLfhSubsegmentIncBlockCounts(
   }
   v11 = *(_BYTE *)(a2 + 44);
   v12 = a3 >> v11;
-  v32 = v10;
+  v31 = v10;
   v13 = 2 * v12;
   v14 = (signed __int16 *)(2 * v12 + a2 + *(unsigned __int16 *)(a2 + 46));
   _m_prefetchw(v14);
-  LODWORD(v31) = 0;
+  LODWORD(v30) = 0;
   v15 = -1;
   v16 = 0;
   if ( v14 >= &v14[((a4 + a3 - 1) >> v11) - (unsigned int)v12 + 1] )
@@ -74,11 +73,11 @@ __int64 __fastcall RtlpHpLfhSubsegmentIncBlockCounts(
       v18 = *v14;
       while ( v18 > 0 )
       {
-        v30 = v18;
+        v29 = v18;
         v18 = _InterlockedCompareExchange16(v14, v18 + 1, v18);
-        if ( v30 == v18 )
+        if ( v29 == v18 )
         {
-          LODWORD(v19) = v31;
+          LODWORD(v19) = v30;
           goto LABEL_11;
         }
       }
@@ -86,7 +85,7 @@ __int64 __fastcall RtlpHpLfhSubsegmentIncBlockCounts(
       {
         v7 = 1;
         v10 = RtlpHpAcquireLockExclusive((LONG *)(a2 + 24), *(unsigned __int8 *)(a1 + 57));
-        v32 = v10;
+        v31 = v10;
         continue;
       }
       break;
@@ -95,7 +94,7 @@ __int64 __fastcall RtlpHpLfhSubsegmentIncBlockCounts(
     {
       ++v16;
       v19 = v13 >> 1;
-      v31 = v13 >> 1;
+      v30 = v13 >> 1;
       if ( v15 == -1 )
       {
         v15 = v13 >> 1;
@@ -103,7 +102,7 @@ __int64 __fastcall RtlpHpLfhSubsegmentIncBlockCounts(
     }
     else
     {
-      LODWORD(v19) = v31;
+      LODWORD(v19) = v30;
       --v16;
     }
     *v14 = v18 + 1;
@@ -131,23 +130,23 @@ LABEL_16:
           && (CurrentIrql = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) != 0)
           && CurrentIrql <= 0xFu )
         {
-          v21 = v32;
-          if ( v32 <= 0xFu && CurrentIrql >= 2u )
+          v21 = v31;
+          if ( v31 <= 0xFu && CurrentIrql >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v29 = ~(unsigned __int16)(-1LL << (v32 + 1));
-            v25 = (v29 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v29;
-            if ( v25 )
+            v28 = ~(unsigned __int16)(-1LL << (v31 + 1));
+            v24 = (v28 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v28;
+            if ( v24 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
         else
         {
-          v21 = v32;
+          v21 = v31;
         }
         __writecr8(v21);
       }
@@ -155,15 +154,15 @@ LABEL_16:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)v20);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v20);
         }
         KeAbPostRelease((ULONG_PTR)v20);
         CurrentThread = KeGetCurrentThread();
-        v25 = CurrentThread->SpecialApcDisable++ == -1;
-        if ( v25
+        v24 = CurrentThread->SpecialApcDisable++ == -1;
+        if ( v24
           && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(CurrentThread, v23);
+          KiCheckForKernelApcDelivery();
         }
       }
     }

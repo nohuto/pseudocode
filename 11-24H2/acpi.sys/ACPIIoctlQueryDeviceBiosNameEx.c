@@ -7,7 +7,7 @@
  *     memmove
  */
 
-__int64 __fastcall ACPIIoctlQueryDeviceBiosNameEx(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlQueryDeviceBiosNameEx(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
   bool v3; // cf
   int v6; // edi
@@ -17,7 +17,7 @@ __int64 __fastcall ACPIIoctlQueryDeviceBiosNameEx(ULONG_PTR a1, _IRP *a2, __int6
   unsigned __int64 v10; // rbx
   UNICODE_STRING Src; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = *(_DWORD *)(a3 + 16) < 8u;
+  v3 = a3->Parameters.Create.Options < 8;
   Src = 0LL;
   if ( v3 )
   {
@@ -38,7 +38,7 @@ __int64 __fastcall ACPIIoctlQueryDeviceBiosNameEx(ULONG_PTR a1, _IRP *a2, __int6
       if ( v6 >= 0 )
       {
         v9 = Src.Length + 2;
-        if ( *(_DWORD *)(a3 + 8) >= v9 )
+        if ( a3->Parameters.Read.Length >= v9 )
         {
           v10 = v9;
           memmove(a2->AssociatedIrp.MasterIrp, Src.Buffer, v9);

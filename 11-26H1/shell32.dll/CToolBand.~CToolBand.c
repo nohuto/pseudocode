@@ -20,5 +20,5 @@ void __fastcall CToolBand::~CToolBand(CToolBand *this)
   *((_QWORD *)this + 6) = &CToolbarBand::`vftable'{for `IServiceProvider'};
   *((_QWORD *)this + 7) = &CToolbarBand::`vftable'{for `IFolderBandToolbar'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

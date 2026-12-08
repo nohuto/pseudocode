@@ -82,7 +82,7 @@ LABEL_12:
     goto LABEL_14;
   }
   memmove(v17, v15, v16);
-  v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, void *, __int64, _QWORD, __int64 (__fastcall *)(), __int64))(v13 + 32))(
+  v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, void *, __int64, _QWORD, __int64 (__fastcall *)(__int64), __int64))(v13 + 32))(
          a2,
          *v11,
          v18,
@@ -98,7 +98,7 @@ LABEL_12:
     {
       *(_DWORD *)(a4 + 24) = *(_DWORD *)(a4 + 16);
       *(_WORD *)(a4 + 2) = 3;
-      v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, void *, __int64, _QWORD, __int64 (__fastcall *)(), __int64))(v13 + 32))(
+      v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, void *, __int64, _QWORD, __int64 (__fastcall *)(__int64), __int64))(v13 + 32))(
              a2,
              *v11,
              v18,

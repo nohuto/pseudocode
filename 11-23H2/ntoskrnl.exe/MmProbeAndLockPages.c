@@ -57,7 +57,7 @@ void __stdcall MmProbeAndLockPages(PMDL MemoryDescriptorList, KPROCESSOR_MODE Ac
   LOBYTE(v15) = AccessMode != 0;
   v6 = MiProbeAndLockPrepare(
          (__int64)v16,
-         (__int64)MemoryDescriptorList,
+         MemoryDescriptorList,
          (unsigned __int64)MemoryDescriptorList->StartVa + MemoryDescriptorList->ByteOffset,
          MemoryDescriptorList->ByteCount,
          v15,

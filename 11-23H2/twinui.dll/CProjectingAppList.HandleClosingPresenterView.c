@@ -30,7 +30,7 @@ __int64 __fastcall CProjectingAppList::HandleClosingPresenterView(
   __int64 v10; // rcx
   __int64 v11; // rcx
   ProjectionManagerTelemetry *v12; // rax
-  RTL_SRWLOCK v14; // rax
+  __int64 (__fastcall ****Ptr)(_QWORD, GUID *, __int64 *); // rax
   __int64 v15; // rbx
   __int64 (__fastcall *v16)(__int64, struct IUnknown **); // rsi
   __int64 v17; // rax
@@ -66,12 +66,9 @@ __int64 __fastcall CProjectingAppList::HandleClosingPresenterView(
   {
     goto LABEL_2;
   }
-  v14.Ptr = this->Ptr;
+  Ptr = (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this->Ptr;
   v30 = 0LL;
-  v9 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v14.Ptr + v31))(
-         *((_QWORD *)v14.Ptr + v31),
-         &GUID_d0dbbfe2_3d27_4669_8d17_966787361ffb,
-         &v30);
+  v9 = (**Ptr[v31])(Ptr[v31], &GUID_d0dbbfe2_3d27_4669_8d17_966787361ffb, &v30);
   if ( v9 < 0 )
   {
     goto LABEL_32;

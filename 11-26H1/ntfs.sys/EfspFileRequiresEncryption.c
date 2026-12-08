@@ -69,7 +69,7 @@ __int64 __fastcall EfspFileRequiresEncryption(
   _IRP *v43; // [rsp+E0h] [rbp-E8h]
   unsigned __int16 *v44; // [rsp+E8h] [rbp-E0h]
   UNICODE_STRING DestinationString; // [rsp+F0h] [rbp-D8h] BYREF
-  __int128 v46; // [rsp+100h] [rbp-C8h] BYREF
+  UNICODE_STRING v46; // [rsp+100h] [rbp-C8h] BYREF
   _EVENT_DATA_DESCRIPTOR v47[2]; // [rsp+110h] [rbp-B8h] BYREF
   UNICODE_STRING *v48; // [rsp+130h] [rbp-98h]
   __int64 v49; // [rsp+138h] [rbp-90h]
@@ -167,12 +167,12 @@ LABEL_17:
             RtlInitUnicodeString(&v41, L"EdpExcludedExtensions");
             v33 = v41;
             v40 = DestinationString;
-            if ( (int)EdppReadExclusions(&v40, &v33, (__int64)&v39, (__int64)&v42) >= 0 )
+            if ( (int)EdppReadExclusions(&v40, &v33, (__int64)&v39, &v42) >= 0 )
             {
               ExAcquireFastMutex(&stru_140097FD8);
               if ( !qword_140098010 )
               {
-                EdppBuildExclusionsList((__int64)&v42, &qword_140098010, (unsigned int *)&dword_140098018);
+                EdppBuildExclusionsList(&v42, &qword_140098010, (unsigned int *)&dword_140098018);
               }
               ExReleaseFastMutex(&stru_140097FD8);
             }
@@ -182,12 +182,12 @@ LABEL_17:
             RtlInitUnicodeString(&v41, L"EdpExcludedPaths");
             v42 = v41;
             v33 = DestinationString;
-            if ( (int)EdppReadExclusions(&v33, &v42, (__int64)&P, (__int64)&v46) >= 0 )
+            if ( (int)EdppReadExclusions(&v33, &v42, (__int64)&P, &v46) >= 0 )
             {
               ExAcquireFastMutex(&stru_140097FD8);
               if ( !qword_140098020 )
               {
-                EdppBuildExclusionsList((__int64)&v46, &qword_140098020, (unsigned int *)&dword_140098028);
+                EdppBuildExclusionsList(&v46, &qword_140098020, (unsigned int *)&dword_140098028);
               }
               ExReleaseFastMutex(&stru_140097FD8);
             }

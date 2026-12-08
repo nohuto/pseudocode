@@ -12,37 +12,35 @@ __int64 __fastcall ndisCoOidRequestToRequest(
         __int64 a2,
         __int64 a3,
         __int64 a4,
-        __int64 a5)
+        PNDIS_OID_REQUEST a5)
 {
-  _DWORD *Pool2; // rax
-  void *v10; // rbx
+  UINT *Pool2; // rax
+  UINT *v10; // rbx
   unsigned int v11; // esi
-  int v12; // edx
-  int v13; // edx
-  _DWORD *v14; // r14
-  int *v15; // r15
-  int v16; // ecx
+  NDIS_REQUEST_TYPE RequestType; // edx
+  __int32 v13; // edx
+  UINT *v14; // r14
+  UINT *v15; // r15
+  UINT v16; // ecx
 
-  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0xB0uLL, 'erDN');
+  Pool2 = (UINT *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0xB0uLL, 'erDN');
   v10 = Pool2;
   if ( Pool2 )
   {
     Pool2[6] |= 0x400u;
     *((_QWORD *)Pool2 + 1) = a5;
-    v12 = *(_DWORD *)(a5 + 4);
-    Pool2[8] = v12;
-    if ( v12 )
+    RequestType = a5->RequestType;
+    Pool2[8] = RequestType;
+    if ( RequestType )
     {
-      v13 = v12 - 1;
+      v13 = RequestType - 1;
       if ( !v13 )
       {
         v14 = Pool2 + 15;
-        Pool2[10] = *(_DWORD *)(a5 + 32);
+        Pool2[10] = a5->DATA.QUERY_INFORMATION.Oid;
         v15 = Pool2 + 16;
-        *((_QWORD *)Pool2 + 6) = *(_QWORD *)(a5 + 40);
-        Pool2[14] = *(_DWORD *)(a5 + 48);
-        Pool2[15] = *(_DWORD *)(a5 + 52);
-        Pool2[16] = *(_DWORD *)(a5 + 56);
+        *((_OWORD *)Pool2 + 3) = *(_OWORD *)&a5->DATA.METHOD_INFORMATION.InformationBuffer;
+        Pool2[16] = a5->DATA.QUERY_INFORMATION.BytesNeeded;
 LABEL_9:
         v11 = (*a1)(a2, a3, a4, Pool2);
         if ( v11 == 259 )
@@ -50,8 +48,8 @@ LABEL_9:
           return v11;
         }
         v16 = *v15;
-        *(_DWORD *)(a5 + 52) = *v14;
-        *(_DWORD *)(a5 + 56) = v16;
+        a5->DATA.QUERY_INFORMATION.BytesWritten = *v14;
+        a5->DATA.QUERY_INFORMATION.BytesNeeded = v16;
 LABEL_11:
         ExFreePoolWithTag(v10, 0);
         return v11;
@@ -63,12 +61,10 @@ LABEL_11:
       }
     }
     v15 = Pool2 + 16;
-    Pool2[10] = *(_DWORD *)(a5 + 32);
+    Pool2[10] = a5->DATA.QUERY_INFORMATION.Oid;
     v14 = Pool2 + 15;
-    *((_QWORD *)Pool2 + 6) = *(_QWORD *)(a5 + 40);
-    Pool2[14] = *(_DWORD *)(a5 + 48);
-    Pool2[15] = *(_DWORD *)(a5 + 52);
-    Pool2[16] = *(_DWORD *)(a5 + 56);
+    *((_OWORD *)Pool2 + 3) = *(_OWORD *)&a5->DATA.METHOD_INFORMATION.InformationBuffer;
+    Pool2[16] = a5->DATA.QUERY_INFORMATION.BytesNeeded;
     goto LABEL_9;
   }
   return (unsigned int)-1073741670;

@@ -24,7 +24,7 @@ __int64 __fastcall CSharePlatformHost::GenerateSourceDisplayString(
   result = GenerateStringWithSourceTitle(a3, a4, a5, 0, dword_1804447C0[a2], v9);
   if ( (int)result >= 0 )
   {
-    return _AllocString<CTCoAllocPolicy>(v8, v7, v9, a6);
+    return _AllocString<CTCoAllocPolicy>(v8, v7, v9, (HSTRING_HEADER *)a6);
   }
   return result;
 }

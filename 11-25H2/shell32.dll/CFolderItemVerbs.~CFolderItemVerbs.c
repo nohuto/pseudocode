@@ -28,7 +28,7 @@ void __fastcall CFolderItemVerbs::~CFolderItemVerbs(CFolderItemVerbs *this)
     DestroyMenu(v3);
   }
   *((_QWORD *)this + 8) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   *((_QWORD *)this + 3) = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

@@ -80,7 +80,7 @@ void __fastcall Control_MapTransfer(__int64 a1)
     }
     else
     {
-      v21 = MmMapLockedPagesSpecifyCache((PMDL)v20, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+      v21 = MmMapLockedPagesSpecifyCache((PMDL)v20, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
     }
     *(_QWORD *)(v9 + 80) = v21;
     if ( v21 )

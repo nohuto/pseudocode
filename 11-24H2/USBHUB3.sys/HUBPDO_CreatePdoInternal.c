@@ -98,7 +98,7 @@ __int64 __fastcall HUBPDO_CreatePdoInternal(_QWORD *a1, char a2)
   __int128 v78; // [rsp+178h] [rbp+70h]
   __int128 v79; // [rsp+188h] [rbp+80h]
   int (__fastcall *v80)(const void *); // [rsp+198h] [rbp+90h]
-  __int64 (__fastcall *v81)(); // [rsp+1A0h] [rbp+98h]
+  NTSTATUS (__fastcall *v81)(__int64); // [rsp+1A0h] [rbp+98h]
   _QWORD v82[18]; // [rsp+1A8h] [rbp+A0h] BYREF
   _QWORD v83[12]; // [rsp+238h] [rbp+130h] BYREF
   _QWORD v84[18]; // [rsp+298h] [rbp+190h] BYREF

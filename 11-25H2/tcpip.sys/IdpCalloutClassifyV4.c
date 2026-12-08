@@ -55,7 +55,7 @@ void __fastcall IdpCalloutClassifyV4(
         || !(unsigned int)IPSecIsInboundContextTunnel(v13))
        && (!(unsigned int)IPSecIsPacketContextInbound(v12) || !(unsigned int)IPSecIsInboundContextTunnel(v14))) )
     {
-      ArrivalIfLuid = IdpGetArrivalIfLuid((__int64)a3, (__int64)a1, v25);
+      ArrivalIfLuid = IdpGetArrivalIfLuid((NET_BUFFER_LIST *)a3, (__int64)a1, v25);
       LODWORD(v16) = ArrivalIfLuid;
       if ( ArrivalIfLuid )
       {

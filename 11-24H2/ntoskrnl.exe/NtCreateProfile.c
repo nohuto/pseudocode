@@ -23,7 +23,7 @@ NTSTATUS NtCreateProfile(
   USHORT PrimaryGroupThread; // ax
   SIZE_T Length; // [rsp+30h] [rbp-78h]
 
-  PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
+  PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
   if ( Affinity == -1LL )
   {
     KeQueryGroupAffinity(PrimaryGroupThread);

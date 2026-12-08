@@ -50,7 +50,7 @@ void __fastcall StartupFolderNotification::CheckForNewStartupAppAdded(StartupFol
   const WCHAR *v22; // rdx
   unsigned __int32 v23; // eax
   const WCHAR *v24; // rdx
-  _QWORD *v25; // rax
+  _RTL_CRITICAL_SECTION *v25; // rax
   STARTUPAPPINFO *v26; // rax
   int updated; // eax
   const WCHAR *v28; // rdx
@@ -214,10 +214,10 @@ void __fastcall StartupFolderNotification::CheckForNewStartupAppAdded(StartupFol
     {
       if ( a2 )
       {
-        v25 = std::filesystem::path::filename((std::filesystem *)(v8 + 4), v60);
-        std::wstring::wstring((__int64)lpValueName, (__int64)v25);
+        v25 = (_RTL_CRITICAL_SECTION *)std::filesystem::path::filename((std::filesystem *)(v8 + 4), v60);
+        std::wstring::wstring((__int64)lpValueName, v25);
         std::wstring::_Tidy_deallocate(v60);
-        std::wstring::wstring((__int64)v58, (__int64)(v8 + 4));
+        std::wstring::wstring((__int64)v58, (_RTL_CRITICAL_SECTION *)(v8 + 4));
         v42 = *((_QWORD *)this + 12);
         std::wstring::wstring(&v43, &pvData);
         v44 = *(_OWORD *)lpValueName;
@@ -238,7 +238,7 @@ void __fastcall StartupFolderNotification::CheckForNewStartupAppAdded(StartupFol
         v50 = *((_DWORD *)this + 14);
         v51 = 0;
         std::chrono::steady_clock::now(&v52);
-        std::wstring::wstring((__int64)v53, (__int64)this + 24);
+        std::wstring::wstring((__int64)v53, (_RTL_CRITICAL_SECTION *)((char *)this + 24));
         v26 = (STARTUPAPPINFO *)STARTUPAPPINFO::STARTUPAPPINFO((__int64)v41, (__int64)&v42);
         updated = StartupAppMonitor::UpdateNotificationMap(v26);
         if ( updated < 0 )

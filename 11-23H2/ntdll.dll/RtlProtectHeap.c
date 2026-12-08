@@ -108,7 +108,7 @@ void RtlProtectHeap(HANDLE HeapHandle, BOOLEAN MakeReadOnly)
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)&RtlpProcessHeapsListLock, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(&RtlpProcessHeapsListLock, LockSemaphore);
         }
       }
     }

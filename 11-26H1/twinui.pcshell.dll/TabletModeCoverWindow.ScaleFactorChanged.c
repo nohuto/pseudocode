@@ -18,7 +18,7 @@ void __fastcall TabletModeCoverWindow::ScaleFactorChanged(TabletModeCoverWindow 
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v4);
+  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v4);
   LODWORD(this) = (unsigned int)IUnknown_QueryService(
                                   *v2,
                                   &GUID_975d55f5_ce62_42c0_868a_eda817f3871e,

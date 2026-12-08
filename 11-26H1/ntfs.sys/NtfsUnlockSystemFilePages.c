@@ -85,7 +85,7 @@ char __fastcall NtfsUnlockSystemFilePages(__int64 a1, __int64 *a2, char a3, char
   v13 = 0LL;
   *(_QWORD *)(v11 + 48) = 0LL;
   NtfsFreeMdl(v12);
-  NtfsRepairGetVolumeId(a1, a2[24], 0, (__int64)&UnicodeString, v35);
+  NtfsRepairGetVolumeId(a1, a2[24], 0, &UnicodeString, v35);
   v14 = NtfsSystemFileName(a2[23]);
   v15 = (char *)&NtfsUnknownFile;
   if ( v14 )

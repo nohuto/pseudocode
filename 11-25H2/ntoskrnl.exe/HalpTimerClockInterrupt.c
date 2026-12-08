@@ -16,8 +16,8 @@
 
 char __fastcall HalpTimerClockInterrupt(__int64 a1)
 {
-  __int64 v1; // rdi
-  unsigned __int8 v2; // si
+  _KTRAP_FRAME *v1; // rdi
+  unsigned __int8 PreviousIrql; // si
   __int64 v3; // rax
   void (__fastcall *v4)(__int64); // rdx
   char *v5; // rbx
@@ -27,8 +27,8 @@ char __fastcall HalpTimerClockInterrupt(__int64 a1)
   _QWORD *v10; // rbx
   LARGE_INTEGER PerformanceCounter; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 136);
-  v2 = *(_BYTE *)(v1 + 41);
+  v1 = *(_KTRAP_FRAME **)(a1 + 136);
+  PreviousIrql = v1->PreviousIrql;
   if ( (*(_DWORD *)(HalpClockTimer + 224) & 0x10000) != 0 )
   {
     v3 = *(_QWORD *)(HalpClockTimer + 72) + *(_DWORD *)(HalpClockTimer + 80) * KeGetPcr()->Prcb.Number;
@@ -66,7 +66,7 @@ char __fastcall HalpTimerClockInterrupt(__int64 a1)
   }
   if ( (KeGetCurrentPrcb()->PendingTickFlags & 1) != 0 )
   {
-    KeClockInterruptNotify(v1, v2, 0);
+    KeClockInterruptNotify(v1, PreviousIrql, 0);
     if ( KeGetCurrentPrcb()->ClockOwner )
     {
       if ( *(_DWORD *)(HalpClockTimer + 60) - SharedUserData.InterruptTime.LowPart > 0x47868C00 )
@@ -100,14 +100,14 @@ char __fastcall HalpTimerClockInterrupt(__int64 a1)
       if ( SLODWORD(KeGetCurrentPrcb()->HalReserved[3]) > 0 && (KeGetCurrentPrcb()->HalReserved[3] & 1) == 0 )
       {
         LODWORD(v1) = KeGetPcr()->Prcb.Number;
-        v10 = (_QWORD *)(HalpCounterSetInfo + 24 * v1);
+        v10 = (_QWORD *)(HalpCounterSetInfo + 24LL * (_QWORD)v1);
         if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v10[2] >= 0x4C4B40uLL )
         {
           if ( (_QWORD *)*v10 != v10 )
           {
             guard_dispatch_icall_no_overrides(0LL, 0LL);
           }
-          HalpScanForProfilingCorruption(v1);
+          HalpScanForProfilingCorruption((unsigned int)v1);
           v10[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
         }
       }

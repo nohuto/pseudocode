@@ -62,7 +62,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
         char a6,
         struct CVisual *a7)
 {
-  __int64 v7; // r13
+  struct CVisual *v7; // r13
   char v9; // si
   COcclusionContext *v10; // rdi
   signed __int32 v13; // ebx
@@ -129,7 +129,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   __int64 v74; // rcx
   __int64 v75; // r9
   char v76; // r12
-  __int64 v77; // rcx
+  CVisual **v77; // rcx
   bool v78; // zf
   int v79; // eax
   int v80; // eax
@@ -199,7 +199,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   __int64 v145; // [rsp+128h] [rbp+20h]
   void *retaddr; // [rsp+200h] [rbp+F8h]
 
-  v7 = (__int64)a7;
+  v7 = a7;
   v126 = a3;
   v9 = 0;
   v10 = a4;
@@ -239,7 +239,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   }
   if ( !a7 )
   {
-    v7 = *((_QWORD *)a2 + 9);
+    v7 = (struct CVisual *)*((_QWORD *)a2 + 9);
   }
   v14 = *((_QWORD *)this + 25);
   v123 = (unsigned __int64 *)v7;
@@ -571,9 +571,9 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
       }
     }
     v61 = (float *)((char *)a2 + 80);
-    if ( v7 != *((_QWORD *)a2 + 9) )
+    if ( v7 != *((struct CVisual **)a2 + 9) )
     {
-      v61 = (float *)(v7 + 152);
+      v61 = (float *)((char *)v7 + 152);
     }
     v62 = v61[5];
     v63 = (v62 <= v61[4]) + 1;
@@ -715,7 +715,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
       }
       *((_BYTE *)this + 7937) = 1;
       *((_BYTE *)this + 193) = 0;
-      if ( dword_18044BDF0 && ((*(_BYTE *)(v7 + 107) & 5) != 0 || *(int *)(v7 + 264) > 0 || *(int *)(v7 + 268) > 0) )
+      if ( dword_18044BDF0 && ((*((_BYTE *)v7 + 107) & 5) != 0 || *((int *)v7 + 66) > 0 || *((int *)v7 + 67) > 0) )
       {
         v108 = DwmDbg::DbgString::DbgString((char **)&v125, (CDrawingContext *)((char *)this + 96));
         v109 = (const void *)*((_QWORD *)this + 25);
@@ -737,7 +737,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
           v114 = "Render-StartWalk-Normal";
         }
         v117 = DwmDbg::DbgString::DbgString((char **)&v143, v114);
-        DwmDbg::Backdrops::LogTreeWalkEtwEvent(v117, (const void *)v7, (__int64 *)a2, v115, v116);
+        DwmDbg::Backdrops::LogTreeWalkEtwEvent(v117, v7, (__int64 *)a2, v115, v116);
         if ( v119 )
         {
           operator delete(v119);
@@ -752,13 +752,13 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
         }
         v9 = v118;
       }
-      v77 = *((_QWORD *)this + 993);
+      v77 = (CVisual **)*((_QWORD *)this + 993);
       *((_QWORD *)this + 408) = v77;
       if ( v7 )
       {
-        if ( v7 != *(_QWORD *)(v77 + 72) )
+        if ( v7 != v77[9] )
         {
-          v104 = CVisualTree::EnsureAncestorTransforms((CVisual **)v77, (CVisual **)v7);
+          v104 = CVisualTree::EnsureAncestorTransforms(v77, (CVisual **)v7);
           v13 = v104;
           if ( v104 < 0 )
           {
@@ -773,9 +773,9 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
       }
       else
       {
-        v7 = *(_QWORD *)(v77 + 72);
+        v7 = v77[9];
       }
-      v13 = CVisualTreeIterator::WalkSubtree<CDrawingContext>((__int64)this + 3208, (_BYTE *)v7, v123, this, 3);
+      v13 = CVisualTreeIterator::WalkSubtree<CDrawingContext>((__int64)this + 3208, v7, v123, this, 3);
       if ( v13 < 0 )
       {
 LABEL_149:

@@ -14,7 +14,7 @@ void __stdcall CcInitializeCacheMap(
         PVOID LazyWriteContext)
 {
   CcInitializeCacheMapInternal(
-    (__int64)FileObject,
+    FileObject,
     (__m128i *)FileSizes,
     PinAccess,
     Callbacks,

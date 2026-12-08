@@ -24,7 +24,7 @@ void __fastcall KeyboardHosting::TextUIController::OnStoryboardCompleted(Keyboar
   std::_Ref_count_base *v4[2]; // [rsp+20h] [rbp-20h] BYREF
   struct tagRECT v5; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
-  __int64 v7; // [rsp+70h] [rbp+30h] BYREF
+  struct IUnknown v7; // [rsp+70h] [rbp+30h] BYREF
   char v8; // [rsp+78h] [rbp+38h] BYREF
   _RTL_CRITICAL_SECTION *v9; // [rsp+80h] [rbp+40h] BYREF
 
@@ -47,9 +47,9 @@ void __fastcall KeyboardHosting::TextUIController::OnStoryboardCompleted(Keyboar
     if ( *((_QWORD *)this + 61) )
     {
       winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-        (__int64 *)this + 61,
+        (struct IUnknown *)this + 61,
         v2);
-      v7 = 0LL;
+      v7.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 61, &v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     }
@@ -67,7 +67,7 @@ void __fastcall KeyboardHosting::TextUIController::OnStoryboardCompleted(Keyboar
         (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\textuicontroller.cpp",
         (const char *)(unsigned int)v3);
     }
-    LOBYTE(v7) = 0;
+    LOBYTE(v7.lpVtbl) = 0;
     v8 = 1;
     TouchKeyboardExperienceTelemetryLogger::StoryboardCompleted<unsigned int &,bool,bool>(
       (int *)this + 118,
@@ -86,7 +86,7 @@ void __fastcall KeyboardHosting::TextUIController::OnStoryboardCompleted(Keyboar
   if ( *((_BYTE *)this + 477) )
   {
     *((_BYTE *)this + 477) = 0;
-    LOBYTE(v7) = 0;
+    LOBYTE(v7.lpVtbl) = 0;
     v8 = 0;
     TouchKeyboardExperienceTelemetryLogger::StoryboardCompleted<unsigned int &,bool,bool>(
       (int *)this + 118,

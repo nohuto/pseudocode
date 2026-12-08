@@ -493,17 +493,14 @@ LABEL_81:
                   if ( PerMonitorComponents >= 0 )
                   {
 LABEL_98:
-                    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+                    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
                     {
-                      WPP_SF_(
-                        *((_QWORD *)WPP_GLOBAL_Control + 2),
-                        0xAu,
-                        &WPP_a0525cc0079a3d02a22c40122f663f82_Traceguids);
+                      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_a0525cc0079a3d02a22c40122f663f82_Traceguids);
                     }
                     if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
                     {
                       McGenEventWrite_EventWriteTransfer(
-                        &MICROSOFT_TWINUI_PUBLISHER_Context,
+                        MICROSOFT_TWINUI_PUBLISHER_Context,
                         &ImmersiveShell_AppManager_Reconstitution_Start,
                         v38,
                         1u,
@@ -643,7 +640,7 @@ LABEL_130:
                     if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
                     {
                       McGenEventWrite_EventWriteTransfer(
-                        &MICROSOFT_TWINUI_PUBLISHER_Context,
+                        MICROSOFT_TWINUI_PUBLISHER_Context,
                         &ImmersiveShell_AppManager_Reconstitution_Stop,
                         v40,
                         1u,
@@ -967,22 +964,21 @@ LABEL_215:
                                 if ( PerMonitorComponents >= 0 )
                                 {
                                   CApplicationManager::_FinalizeApplicationRecovery((CApplicationManager *)((char *)this - 88));
-                                  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-                                    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+                                  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
                                   {
                                     WPP_SF_(
-                                      *((_QWORD *)WPP_GLOBAL_Control + 2),
+                                      WPP_GLOBAL_Control->Logger,
                                       0xBu,
                                       &WPP_a0525cc0079a3d02a22c40122f663f82_Traceguids);
                                   }
                                   BYTE4(CApplicationManagerUtility::g_pIAMGlobals[13].Ptr) = 1;
                                   hstringHeader.Reserved.Reserved1 = (char *)this - 88;
-                                  Microsoft::WRL::ComPtr<CApplicationManager>::InternalAddRef((__int64 *)&hstringHeader);
+                                  Microsoft::WRL::ComPtr<CApplicationManager>::InternalAddRef(&hstringHeader);
                                   hstringHeader.Reserved.Reserved1 = (char *)this - 88;
-                                  Microsoft::WRL::ComPtr<CApplicationManager>::InternalAddRef((__int64 *)&hstringHeader);
+                                  Microsoft::WRL::ComPtr<CApplicationManager>::InternalAddRef(&hstringHeader);
                                   v72 = CIAMGlobals::QueueViewManagementTask__lambda_dd218d06e01812e8f78efc8b549ff05d___(
                                           v71,
-                                          (__int64 *)&hstringHeader);
+                                          &hstringHeader);
                                   if ( hstringHeader.Reserved.Reserved1 )
                                   {
                                     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IImmersiveApplicationManager,IImmersiveShellHookNotification,IImmersiveApplicationArrayService,IImmersiveApplicationArrayService2,IImmersiveApplicationVisibilityOverride,IIAMServiceProvider,ISpecialWindowMessageCallback,IImmersiveMonitorNotification,IApplicationManagerViewPosition,IImmersiveApplicationNotificationService,IImmersiveAppNotificationListeners,IImmersiveApplicationManagerInternal,IImmersiveApplicationManagerSafeForSyncCallouts,IImmersiveApplicationManagerSafeForSyncCallouts2,IApplicationStateChangeHandler,IImmersiveSessionIdleNotification,IRequestTrustedComponentForegroundControlInitialization,IAppSwitchingTestability,IImmersiveApplicationPresentation,IApplicationViewReconstitution,IApplicationViewSerialization,IPrivilegedOperationsConsumer,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectProviderForWindow,IImmersiveApplicationTerminator,IImmersiveApplicationTitleBarManager,IUncloakWindowService,IXamlIslandPopupManager,IWindowManagementShowMoveSizeEvents>::Release((__int64)hstringHeader.Reserved.Reserved1);

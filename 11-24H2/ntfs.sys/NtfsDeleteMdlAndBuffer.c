@@ -14,23 +14,26 @@
  *     <none>
  */
 
-void __fastcall NtfsDeleteMdlAndBuffer(__int64 a1, __int64 a2, void *a3)
+void __fastcall NtfsDeleteMdlAndBuffer(__int64 a1, PMDL a2, void *a3)
 {
   __int64 v6; // rax
   __int64 v7; // rax
 
   if ( a2 )
   {
-    if ( a2 != qword_140099C80 && a2 != qword_140099C98 && a2 != qword_140099CB0 && a2 != qword_140099CC8 )
+    if ( a2 != (PMDL)qword_140099C80
+      && a2 != (PMDL)qword_140099C98
+      && a2 != (PMDL)qword_140099CB0
+      && a2 != (PMDL)qword_140099CC8 )
     {
       v7 = *(_QWORD *)(a1 + 5512);
-      if ( a2 != *(_QWORD *)(v7 + 136) || v7 == -128 )
+      if ( a2 != *(PMDL *)(v7 + 136) || v7 == -128 )
       {
-        if ( (*(_BYTE *)(a2 + 10) & 1) != 0 )
+        if ( (a2->MdlFlags & 1) != 0 )
         {
-          MmUnmapLockedPages(*(PVOID *)(a2 + 24), (PMDL)a2);
+          MmUnmapLockedPages(a2->MappedSystemVa, a2);
         }
-        IoFreeMdl((PMDL)a2);
+        IoFreeMdl(a2);
       }
     }
   }

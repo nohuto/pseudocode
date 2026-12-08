@@ -16,7 +16,7 @@ void __fastcall CreativeFramework::Actions::AddTileToCollectionService::Revert(
 {
   const WCHAR *v2; // r8
   CreativeFramework::Actions::AddTileToCollectionService *v3; // rcx
-  struct WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollection *v4; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v4; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (const WCHAR *)((char *)this + 16);
   if ( *((_QWORD *)this + 5) >= 8uLL )
@@ -28,15 +28,19 @@ void __fastcall CreativeFramework::Actions::AddTileToCollectionService::Revert(
     (__int64 *)&v4,
     v2,
     *((_BYTE *)this + 184) & 1);
-  if ( v4 )
+  if ( v4.Reserved.Reserved1 )
   {
     if ( *((_BYTE *)this + 8) )
     {
-      CreativeFramework::Actions::AddTileToCollectionService::RemoveCollectionProperties(v3, v4);
+      CreativeFramework::Actions::AddTileToCollectionService::RemoveCollectionProperties(
+        v3,
+        (struct WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollection *)v4.Reserved.Reserved1);
     }
     else if ( (*((_BYTE *)this + 184) & 2) == 0 )
     {
-      CreativeFramework::Actions::AddTileToCollectionService::RemoveTileFromCollection(this, v4);
+      CreativeFramework::Actions::AddTileToCollectionService::RemoveTileFromCollection(
+        this,
+        (struct WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollection *)v4.Reserved.Reserved1);
     }
     CreativeFramework::Actions::AddTileToCollectionService::UpdateTileAliasSystem(
       this,
@@ -44,5 +48,5 @@ void __fastcall CreativeFramework::Actions::AddTileToCollectionService::Revert(
       + 22),
       0);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v4);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v4);
 }

@@ -17,7 +17,7 @@ char __fastcall UwpPrimaryAppProxy::HandleView(RTL_SRWLOCK *a1, struct IApplicat
   __int64 v8; // rdx
   UwpPrimaryAppProxy *v9; // rcx
   __int64 v10; // rcx
-  __int64 AppHostId; // rbp
+  PVOID AppHostId; // rbp
   __int64 v12; // rdx
   __int64 *v13; // rax
   __int64 v14; // rcx
@@ -28,7 +28,7 @@ char __fastcall UwpPrimaryAppProxy::HandleView(RTL_SRWLOCK *a1, struct IApplicat
 
   v19 = a4;
   if ( !(*((unsigned __int8 (__fastcall **)(RTL_SRWLOCK *))a1->Ptr + 1))(a1)
-    || (AppHostId = UwpPrimaryAppProxy::GetAppHostId(v9, a2), AppHostId == -1) )
+    || (AppHostId = (PVOID)UwpPrimaryAppProxy::GetAppHostId(v9, a2), AppHostId == (PVOID)-1LL) )
   {
     v10 = *(_QWORD *)(a4 + 56);
     if ( v10 )
@@ -44,7 +44,7 @@ LABEL_18:
   v16[1] = (__int64)&a1[5];
   if ( a1[6].Ptr != a1[7].Ptr )
   {
-    if ( a1[9].Ptr == (PVOID)AppHostId )
+    if ( a1[9].Ptr == AppHostId )
     {
       goto LABEL_7;
     }
@@ -59,7 +59,7 @@ LABEL_18:
     }
     return 0;
   }
-  a1[9].Ptr = (PVOID)AppHostId;
+  a1[9].Ptr = AppHostId;
 LABEL_7:
   v16[0] = (__int64)a2;
   UwpPrimaryAppProxy::FindAppView((__int64)a1, &v18, (struct IUnknown *)a2);

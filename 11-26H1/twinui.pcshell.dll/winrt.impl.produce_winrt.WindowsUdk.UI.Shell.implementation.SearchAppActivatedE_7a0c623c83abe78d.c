@@ -36,7 +36,7 @@ __int64 __fastcall winrt::impl::produce<winrt::WindowsUdk::UI::Shell::implementa
   }
   catch ( ... )
   {
-    return *(unsigned int *)winrt::to_hresult(&v7);
+    return (unsigned int)*winrt::to_hresult(&v7);
   }
   return result;
 }

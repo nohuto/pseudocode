@@ -53,12 +53,12 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
   int v29; // r8d
   __int64 v30; // rax
   unsigned __int64 v31; // rax
-  int v32; // eax
+  NTSTATUS Status; // eax
   char v33; // [rsp+30h] [rbp-B8h]
   char v34; // [rsp+31h] [rbp-B7h]
   unsigned int v35; // [rsp+34h] [rbp-B4h]
   unsigned int v36; // [rsp+38h] [rbp-B0h]
-  int *v37; // [rsp+40h] [rbp-A8h]
+  struct _IO_STATUS_BLOCK *v37; // [rsp+40h] [rbp-A8h]
   _KEVENT *v38; // [rsp+48h] [rbp-A0h]
   __int64 *v39; // [rsp+50h] [rbp-98h]
   __int64 v40; // [rsp+58h] [rbp-90h]
@@ -76,7 +76,7 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
   v33 = *((_BYTE *)a1 + 132);
   v34 = *((_BYTE *)a1 + 133);
   v38 = (_KEVENT *)a1[9];
-  v37 = (int *)a1[14];
+  v37 = (struct _IO_STATUS_BLOCK *)a1[14];
   v39 = (__int64 *)a1[3];
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( *((_BYTE *)a1 + 200) && !*((_BYTE *)a1 + 201) )
@@ -245,21 +245,21 @@ LABEL_14:
       v42[1] = 32LL;
       EtwTraceKernelEvent((int)v42, 1, 0x80020000, 5642, 5249282);
     }
-    *v37 = v33 != 0 ? 0x80000016 : 0;
+    v37->Status = v33 != 0 ? 0x80000016 : 0;
     v2 = MmFlushSection(v39, (unsigned __int64 *)a1 + 5, *((unsigned int *)a1 + 12), v38, v37, *((_DWORD *)a1 + 14));
     if ( v2 < 0 )
     {
-      v32 = *v37;
+      Status = v37->Status;
       if ( v33 )
       {
-        if ( v32 == -2147483626 )
+        if ( Status == STATUS_VERIFY_REQUIRED )
         {
-          *v37 = v2;
+          v37->Status = v2;
         }
       }
-      else if ( !v32 )
+      else if ( !Status )
       {
-        *v37 = v2;
+        v37->Status = v2;
       }
     }
   }

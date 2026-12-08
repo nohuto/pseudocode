@@ -163,7 +163,7 @@ __int64 __fastcall MmSetAddressRangeModifiedEx(unsigned __int64 a1, __int64 a2)
           v26[5] &= v27;
           if ( v16 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             LOBYTE(CurrentIrql) = v39;
           }
           v17 = v40;
@@ -267,8 +267,8 @@ LABEL_19:
     v8 += 4096LL;
   }
   while ( v6 <= v7 );
-  MiFlushTbList(&v43);
+  MiFlushTbList((__int64)&v43);
   MiUnlockPageTableInternal(v42, v41);
-  MiUnlockWorkingSetShared(v42, (unsigned __int8)v34[0]);
+  MiUnlockWorkingSetShared(v42, v34[0]);
   return (unsigned __int8)v2;
 }

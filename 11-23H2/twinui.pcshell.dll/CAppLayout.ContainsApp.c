@@ -13,7 +13,7 @@ _BOOL8 __fastcall CAppLayout::ContainsApp(RTL_SRWLOCK *this, struct IImmersiveAp
 {
   RTL_SRWLOCK *v4; // rsi
   __int64 v5; // r8
-  BOOL v6; // ebx
+  _BOOL8 v6; // rbx
   struct IImmersiveApplication *v8; // [rsp+50h] [rbp+8h] BYREF
   __int64 v9; // [rsp+58h] [rbp+10h] BYREF
   __int64 v10; // [rsp+60h] [rbp+18h] BYREF

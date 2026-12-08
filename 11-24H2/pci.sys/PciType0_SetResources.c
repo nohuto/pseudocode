@@ -25,7 +25,7 @@ __int64 __fastcall PciType0_SetResources(__int64 a1, __int64 a2)
   KIRQL v13; // r15
   unsigned int v14; // r8d
   __int64 v15; // rbx
-  unsigned int v16; // edx
+  __int64 v16; // rdx
   ULONG64 v17; // rax
   int v18; // ecx
   __int64 v19; // rbp
@@ -34,7 +34,7 @@ __int64 __fastcall PciType0_SetResources(__int64 a1, __int64 a2)
   KIRQL v22; // r15
   unsigned int v23; // r8d
   __int64 v24; // rbx
-  unsigned int v25; // edx
+  __int64 v25; // rdx
   ULONG64 InterruptTimePrecise; // rax
   __int64 v27; // rax
   __int64 result; // rax
@@ -179,7 +179,7 @@ LABEL_6:
     {
       v16 = v14 % PciCfgAccessLogSize;
       *(_DWORD *)(v10 + 36) = v14 + 1;
-      v15 = *(_QWORD *)(v10 + 40) + 48LL * v16;
+      v15 = *(_QWORD *)(v10 + 40) + 48LL * (unsigned int)v16;
       *(_DWORD *)v15 = 2;
       *(_DWORD *)(v15 + 10) = 1572880;
       *(_QWORD *)(v15 + 40) = retaddr;
@@ -244,7 +244,7 @@ LABEL_6:
     {
       v25 = v23 % PciCfgAccessLogSize;
       *(_DWORD *)(v19 + 36) = v23 + 1;
-      v24 = *(_QWORD *)(v19 + 40) + 48LL * v25;
+      v24 = *(_QWORD *)(v19 + 40) + 48LL * (unsigned int)v25;
       *(_DWORD *)v24 = 2;
       *(_DWORD *)(v24 + 10) = 262192;
       *(_QWORD *)(v24 + 40) = retaddr;

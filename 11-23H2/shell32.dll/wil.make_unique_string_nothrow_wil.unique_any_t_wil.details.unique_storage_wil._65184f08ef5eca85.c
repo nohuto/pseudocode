@@ -67,19 +67,23 @@
  */
 
 _QWORD *__fastcall wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-        _QWORD *a1,
+        CLSID *a1,
         char *a2,
         unsigned __int64 a3,
         const char *a4)
 {
   unsigned __int64 v4; // rbp
-  __int64 v7; // rbx
-  __int64 v8; // rax
+  unsigned __int64 v7; // rbx
+  unsigned __int64 v8; // rax
   char *v9; // rbx
   _WORD *v10; // rax
   _WORD *v11; // rdi
   size_t v12; // rbx
   _QWORD *result; // rax
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v4 = a3;
@@ -127,7 +131,7 @@ _QWORD *__fastcall wil::make_unique_string_nothrow<wil::unique_any_t<wil::detail
         if ( 2 * v4 + 2 < v12 )
         {
           memset_0(v10, 0, 2 * v4 + 2);
-          *(_DWORD *)_o__errno() = 34;
+          *(_DWORD *)_o__errno(v15, v14, v16, v17) = 34;
           invalid_parameter_noinfo();
         }
         else
@@ -143,7 +147,7 @@ _QWORD *__fastcall wil::make_unique_string_nothrow<wil::unique_any_t<wil::detail
     }
     v11[v4] = 0;
   }
-  result = a1;
-  *a1 = v11;
+  result = &a1->Data1;
+  *(_QWORD *)&a1->Data1 = v11;
   return result;
 }

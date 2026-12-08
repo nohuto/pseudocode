@@ -11,121 +11,125 @@
  *     _guard_dispatch_icall_nop
  */
 
-__int64 __fastcall CFlipToken::InitializeCompleted(__int64 a1, __int64 a2, char a3, int a4)
+__int64 __fastcall CFlipToken::InitializeCompleted(
+        __int64 a1,
+        const struct _D3DKMT_FLIPMODEL_PRESENTHISTORYTOKEN *a2,
+        char a3,
+        int a4)
 {
   int v7; // esi
   _DWORD *v8; // rcx
   __int64 v9; // rdx
-  int v10; // eax
-  unsigned int v11; // eax
-  unsigned int v12; // ebp
-  int v13; // ecx
-  int v14; // ecx
+  struct _D3DKMT_FLIPMODEL_PRESENTHISTORYTOKENFLAGS::$999A3466B180106FECC6453D6FF00F87::$CDA7573B07EF0A4513B0E43B6C419F7F Value; // eax
+  UINT NumRects; // eax
+  UINT v12; // ebp
+  D3DDDI_HDR_METADATA_TYPE HDRMetaDataType; // ecx
+  __int32 v14; // ecx
   int v16; // [rsp+48h] [rbp+20h] BYREF
 
   v16 = a4;
   v7 = CToken::Initialize(a1, 2);
   if ( v7 >= 0 )
   {
-    v7 = ValidateDXGIAlphaMode((*(_DWORD *)(a2 + 44) >> 7) & 3);
+    v7 = ValidateDXGIAlphaMode((a2->Flags.Value >> 7) & 3);
     if ( v7 >= 0 )
     {
-      *(_QWORD *)(a1 + 96) = *(_QWORD *)a2;
-      if ( *(_DWORD *)(a2 + 84) < *(_DWORD *)(a2 + 92) && *(_DWORD *)(a2 + 88) < *(_DWORD *)(a2 + 96) )
+      *(_QWORD *)(a1 + 96) = a2->FenceValue;
+      if ( a2->ScrollRect.left < a2->ScrollRect.right && a2->ScrollRect.top < a2->ScrollRect.bottom )
       {
         *(_DWORD *)(a1 + 52) = 1;
-        *(_OWORD *)(a1 + 56) = *(_OWORD *)(a2 + 84);
-        *(_QWORD *)(a1 + 72) = *(_QWORD *)(a2 + 100);
+        *(RECT *)(a1 + 56) = a2->ScrollRect;
+        *(POINT *)(a1 + 72) = a2->ScrollOffset;
       }
       v8 = (_DWORD *)(a1 + 188);
-      *(_DWORD *)(a1 + 112) = *(_DWORD *)(a2 + 40);
+      *(_DWORD *)(a1 + 112) = a2->FlipInterval;
       v9 = 6LL;
-      *(_DWORD *)(a1 + 108) = *(_DWORD *)(a2 + 108);
-      *(_DWORD *)(a1 + 104) = *(_DWORD *)(a2 + 28);
-      *(_DWORD *)(a1 + 212) = *(_DWORD *)(a2 + 788);
-      *(_BYTE *)(a1 + 116) = (*(_DWORD *)(a2 + 44) & 0x800000) != 0;
-      *(_BYTE *)(a1 + 118) = (*(_DWORD *)(a2 + 44) & 2) != 0;
-      *(_BYTE *)(a1 + 136) = (*(_DWORD *)(a2 + 44) & 8) != 0;
-      *(_BYTE *)(a1 + 137) = (*(_DWORD *)(a2 + 44) & 0x10) != 0;
-      *(_BYTE *)(a1 + 117) = (*(_DWORD *)(a2 + 44) & 0x20) != 0;
-      *(_BYTE *)(a1 + 138) = (*(_DWORD *)(a2 + 44) & 0x40) != 0;
-      *(_DWORD *)(a1 + 140) = (*(_DWORD *)(a2 + 44) >> 7) & 3;
-      *(_DWORD *)(a1 + 120) = *(_DWORD *)(a2 + 112);
-      *(_DWORD *)(a1 + 124) = *(_DWORD *)(a2 + 116);
-      *(_DWORD *)(a1 + 128) = *(_DWORD *)(a2 + 120);
-      *(_DWORD *)(a1 + 132) = *(_DWORD *)(a2 + 124);
-      *(_DWORD *)(a1 + 144) = *(_DWORD *)(a2 + 128);
-      *(_OWORD *)(a1 + 148) = *(_OWORD *)(a2 + 724);
-      *(_OWORD *)(a1 + 164) = *(_OWORD *)(a2 + 748);
-      *(_DWORD *)(a1 + 180) = *(_DWORD *)(a2 + 740);
-      *(_DWORD *)(a1 + 184) = *(_DWORD *)(a2 + 744);
-      *(_DWORD *)(a1 + 556) = *(_DWORD *)(a2 + 720);
-      *(_BYTE *)(a1 + 560) = (*(_DWORD *)(a2 + 44) & 0x2000) != 0;
-      *(_QWORD *)(a1 + 568) = *(_QWORD *)(a2 + 16);
-      *(_DWORD *)(a1 + 584) = *(_DWORD *)(a2 + 24);
-      *(_DWORD *)(a1 + 216) = *(_DWORD *)(a2 + 800);
-      *(_DWORD *)(a1 + 588) = *(_DWORD *)(a2 + 796);
-      *(_BYTE *)(a1 + 565) = (*(_DWORD *)(a2 + 44) & 0x8000000) != 0;
+      *(_DWORD *)(a1 + 108) = a2->PresentCount;
+      *(_DWORD *)(a1 + 104) = a2->SwapChainIndex;
+      *(_DWORD *)(a1 + 212) = a2->CustomDuration;
+      *(_BYTE *)(a1 + 116) = (a2->Flags.Value & 0x800000) != 0;
+      *(_BYTE *)(a1 + 118) = (a2->Flags.Value & 2) != 0;
+      *(_BYTE *)(a1 + 136) = (a2->Flags.Value & 8) != 0;
+      *(_BYTE *)(a1 + 137) = (a2->Flags.Value & 0x10) != 0;
+      *(_BYTE *)(a1 + 117) = (a2->Flags.Value & 0x20) != 0;
+      *(_BYTE *)(a1 + 138) = (a2->Flags.Value & 0x40) != 0;
+      *(_DWORD *)(a1 + 140) = (a2->Flags.Value >> 7) & 3;
+      *(FLOAT *)(a1 + 120) = a2->RevealColor[0];
+      *(FLOAT *)(a1 + 124) = a2->RevealColor[1];
+      *(FLOAT *)(a1 + 128) = a2->RevealColor[2];
+      *(FLOAT *)(a1 + 132) = a2->RevealColor[3];
+      *(_DWORD *)(a1 + 144) = a2->Rotation;
+      *(RECT *)(a1 + 148) = a2->SourceRect;
+      *(RECT *)(a1 + 164) = a2->TargetRect;
+      *(_DWORD *)(a1 + 180) = a2->DestWidth;
+      *(_DWORD *)(a1 + 184) = a2->DestHeight;
+      *(_DWORD *)(a1 + 556) = a2->Reserved;
+      *(_BYTE *)(a1 + 560) = (a2->Flags.Value & 0x2000) != 0;
+      *(_QWORD *)(a1 + 568) = a2->dxgContext;
+      *(_DWORD *)(a1 + 584) = a2->VidPnSourceId;
+      *(_DWORD *)(a1 + 216) = a2->ColorSpace;
+      *(_DWORD *)(a1 + 588) = a2->PlaneIndex;
+      *(_BYTE *)(a1 + 565) = (a2->Flags.Value & 0x8000000) != 0;
       do
       {
-        *v8 = *(_DWORD *)((char *)v8 + a2 - a1 + 576);
+        *v8 = *(_DWORD *)((char *)v8 + (_QWORD)a2 - a1 + 576);
         ++v8;
         --v9;
       }
       while ( v9 );
-      if ( !*(_QWORD *)(a2 + 32) )
+      if ( !a2->PresentLimitSemaphoreId )
       {
         *(_BYTE *)(a1 + 89) = 1;
       }
       *(_BYTE *)(a1 + 563) = a3;
-      v10 = *(_DWORD *)(a2 + 44);
-      if ( (v10 & 0x100000) != 0 )
+      Value = (struct _D3DKMT_FLIPMODEL_PRESENTHISTORYTOKENFLAGS::$999A3466B180106FECC6453D6FF00F87::$CDA7573B07EF0A4513B0E43B6C419F7F)a2->Flags.Value;
+      if ( (*(_DWORD *)&Value & 0x100000) != 0 )
       {
-        *(_QWORD *)(a1 + 576) = *(_QWORD *)(a2 + 64);
+        *(_QWORD *)(a1 + 576) = a2->confirmationCookie;
         *(_BYTE *)(a1 + 561) = 1;
       }
-      else if ( (v10 & 0x1000000) != 0 )
+      else if ( (*(_DWORD *)&Value & 0x1000000) != 0 )
       {
         *(_BYTE *)(a1 + 562) = 1;
       }
-      v11 = *(_DWORD *)(a2 + 804);
-      if ( v11 )
+      NumRects = a2->DirtyRegions.NumRects;
+      if ( NumRects )
       {
-        if ( v11 > 0x10 )
+        if ( NumRects > 0x10 )
         {
           v7 = -1073741811;
         }
         else
         {
           v12 = 0;
-          for ( *(_DWORD *)(a1 + 296) = v11; v12 < *(_DWORD *)(a2 + 804); ++v12 )
+          for ( *(_DWORD *)(a1 + 296) = NumRects; v12 < a2->DirtyRegions.NumRects; ++v12 )
           {
-            *(_OWORD *)(16LL * v12 + a1 + 300) = *(_OWORD *)(16LL * v12 + a2 + 808);
+            *(RECT *)(16LL * v12 + a1 + 300) = a2->DirtyRegions.Rects[v12];
             (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 80) + 40LL))(*(_QWORD *)(a1 + 80));
           }
         }
       }
       if ( *(_BYTE *)(a1 + 138) )
       {
-        v13 = *(_DWORD *)(a2 + 144);
-        *(_DWORD *)(a1 + 220) = v13;
-        v14 = v13 - 1;
+        HDRMetaDataType = a2->HDRMetaDataType;
+        *(_DWORD *)(a1 + 220) = HDRMetaDataType;
+        v14 = HDRMetaDataType - 1;
         if ( v14 )
         {
           if ( v14 == 1 )
           {
-            *(_OWORD *)(a1 + 224) = *(_OWORD *)(a2 + 148);
-            *(_OWORD *)(a1 + 240) = *(_OWORD *)(a2 + 164);
-            *(_OWORD *)(a1 + 256) = *(_OWORD *)(a2 + 180);
-            *(_OWORD *)(a1 + 272) = *(_OWORD *)(a2 + 196);
-            *(_QWORD *)(a1 + 288) = *(_QWORD *)(a2 + 212);
+            *(_OWORD *)(a1 + 224) = *(_OWORD *)a2->HDRMetaDataHDR10.RedPrimary;
+            *(_OWORD *)(a1 + 240) = *(_OWORD *)&a2->HDRMetaDataHDR10Plus.Data[16];
+            *(_OWORD *)(a1 + 256) = *(_OWORD *)&a2->HDRMetaDataHDR10Plus.Data[32];
+            *(_OWORD *)(a1 + 272) = *(_OWORD *)&a2->HDRMetaDataHDR10Plus.Data[48];
+            *(_QWORD *)(a1 + 288) = *(_QWORD *)&a2->HDRMetaDataHDR10Plus.Data[64];
           }
         }
         else
         {
-          *(_OWORD *)(a1 + 224) = *(_OWORD *)(a2 + 148);
-          *(_QWORD *)(a1 + 240) = *(_QWORD *)(a2 + 164);
-          *(_DWORD *)(a1 + 248) = *(_DWORD *)(a2 + 172);
+          *(_OWORD *)(a1 + 224) = *(_OWORD *)a2->HDRMetaDataHDR10.RedPrimary;
+          *(_QWORD *)(a1 + 240) = *(_QWORD *)&a2->HDRMetaDataHDR10Plus.Data[16];
+          *(_DWORD *)(a1 + 248) = a2->ScatterBlts.Blts[0].SourceRect.top;
         }
       }
     }

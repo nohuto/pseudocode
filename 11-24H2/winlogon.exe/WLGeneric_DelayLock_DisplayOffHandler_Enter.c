@@ -25,11 +25,11 @@ void __fastcall WLGeneric_DelayLock_DisplayOffHandler_Enter(struct _StateMachine
   v1 = *((_QWORD *)a1 + 1);
   v3 = 0LL;
   v4 = 0LL;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCCu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCCu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
   }
   CSession::SetSessionLocked(*(CSession **)(v1 + 16), 1);
   WlLockGetDelayLockInterval((struct _WLSM_GLOBAL_CONTEXT *)v1, &v7);

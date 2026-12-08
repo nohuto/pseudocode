@@ -36,15 +36,15 @@ __int64 __fastcall ThemeAppModelWrapper::GetThemePackFromExtension(
   int v21; // eax
   unsigned int i; // esi
   __int64 v23; // rbx
-  __int64 (__fastcall *v24)(__int64, _QWORD, struct Windows::Storage::IStorageFile **); // rdi
+  __int64 (__fastcall *v24)(__int64, _QWORD, RTL_SRWLOCK *); // rdi
   int v25; // eax
-  struct Windows::Storage::IStorageFile *v26; // rbx
-  __int64 (__fastcall *v27)(struct Windows::Storage::IStorageFile *, HSTRING *); // rdi
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v27)(PVOID, HSTRING *); // rdi
   int v28; // eax
   const WCHAR *StringRawBuffer; // rax
   const WCHAR *v30; // rax
   __int64 v32; // [rsp+30h] [rbp-30h] BYREF
-  struct Windows::Storage::IStorageFile *v33; // [rsp+38h] [rbp-28h] BYREF
+  RTL_SRWLOCK v33; // [rsp+38h] [rbp-28h] BYREF
   __int64 v34; // [rsp+40h] [rbp-20h] BYREF
   __int64 (__fastcall ***v35)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp-18h] BYREF
   struct Windows::Storage::IStorageFolder *v36[2]; // [rsp+50h] [rbp-10h] BYREF
@@ -152,9 +152,9 @@ LABEL_16:
           {
             goto LABEL_33;
           }
-          v33 = 0LL;
+          v33.Ptr = 0LL;
           v23 = v34;
-          v24 = *(__int64 (__fastcall **)(__int64, _QWORD, struct Windows::Storage::IStorageFile **))(*(_QWORD *)v34 + 48LL);
+          v24 = *(__int64 (__fastcall **)(__int64, _QWORD, RTL_SRWLOCK *))(*(_QWORD *)v34 + 48LL);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
           v25 = v24(v23, i, &v33);
           v5 = v25;
@@ -163,11 +163,11 @@ LABEL_16:
             break;
           }
           string = 0LL;
-          v26 = v33;
-          v27 = *(__int64 (__fastcall **)(struct Windows::Storage::IStorageFile *, HSTRING *))(*(_QWORD *)v33 + 48LL);
+          Ptr = v33.Ptr;
+          v27 = *(__int64 (__fastcall **)(PVOID, HSTRING *))(*(_QWORD *)v33.Ptr + 48LL);
           WindowsDeleteString(0LL);
           string = 0LL;
-          v28 = v27(v26, &string);
+          v28 = v27(Ptr, &string);
           v5 = v28;
           if ( v28 < 0 )
           {
@@ -185,8 +185,8 @@ LABEL_16:
             || (v30 = WindowsGetStringRawBuffer(string, 0LL),
                 CompareStringOrdinal(v30, -1, L".deskthemepack", -1, 0) == 2) )
           {
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v33);
-            *a2 = v33;
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v33);
+            *a2 = (struct Windows::Storage::IStorageFile *)v33.Ptr;
             WindowsDeleteString(string);
             string = 0LL;
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);

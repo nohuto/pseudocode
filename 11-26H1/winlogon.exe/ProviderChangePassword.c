@@ -20,11 +20,11 @@ __int64 __fastcall ProviderChangePassword(
   *a2 = -1073741823;
   *a3 = -1073741823;
   v7 = MprChangeNotifyHelper(v4, 0);
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_57c97c76b989318479744e17bf289154_Traceguids, v7);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_57c97c76b989318479744e17bf289154_Traceguids, v7);
   }
   if ( !v7 )
   {

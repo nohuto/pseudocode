@@ -61,7 +61,7 @@ __int64 __fastcall PopSaveHiberContext(char *Address)
   unsigned int v11; // r8d
   _DWORD *v12; // rcx
   _DWORD *v13; // rdx
-  RTL_BITMAP *v14; // rax
+  char *v14; // rax
   _IMAGE_NT_HEADERS64 *v15; // rcx
   __int64 v16; // rdx
   unsigned __int64 v17; // rdi
@@ -113,7 +113,7 @@ __int64 __fastcall PopSaveHiberContext(char *Address)
   _BYTE *v64; // [rsp+40h] [rbp-C8h]
   int v65; // [rsp+48h] [rbp-C0h] BYREF
   __int128 v66; // [rsp+50h] [rbp-B8h] BYREF
-  void *v67; // [rsp+60h] [rbp-A8h]
+  void (__fastcall *v67)(void *, void *, ULONG_PTR, ULONG); // [rsp+60h] [rbp-A8h]
   __m256i v68; // [rsp+68h] [rbp-A0h]
   __int128 v69; // [rsp+88h] [rbp-80h]
   __int128 v70; // [rsp+98h] [rbp-70h]
@@ -294,8 +294,8 @@ LABEL_31:
   if ( Address[493] )
   {
     *(_QWORD *)&v66 = v7;
-    *((_QWORD *)&v66 + 1) = &PopHiberNotificationDiscardMemoryCallback;
-    v67 = &PopHiberNotificationDiscardPhysicalMemoryCallback;
+    *((_QWORD *)&v66 + 1) = PopHiberNotificationDiscardMemoryCallback;
+    v67 = PopHiberNotificationDiscardPhysicalMemoryCallback;
     PopSstInvokeNotificationHandlers(0, (__int64)&v66);
   }
   ++*(_DWORD *)v7;
@@ -311,13 +311,13 @@ LABEL_31:
     }
     while ( v11 < *((_DWORD *)Address + 16) >> 5 );
   }
-  v14 = (RTL_BITMAP *)(Address + 48);
+  v14 = Address + 48;
   if ( !byte_140F0C841 )
   {
     RtlCopyBitMap((PRTL_BITMAP)Address + 4, (PRTL_BITMAP)Address + 3, 0);
-    v14 = (RTL_BITMAP *)(Address + 64);
+    v14 = Address + 64;
   }
-  RtlSetAllBits(v14);
+  RtlSetAllBits((PRTL_BITMAP)v14);
   *((_DWORD *)Address + 50) = 8;
   PopHibernateInProgress = 1;
   IoGetDumpHiberRanges(v15, *((_QWORD *)Address + 23));

@@ -49,7 +49,7 @@ __int64 __fastcall CmGetMatchingDevicePanelListWorker(
       CachedContextBaseKey = PnpCtxRegEnumKeyWithCallback(
                                a1,
                                v14,
-                               (__int64)&CmDevicePanelEnumSubkeyCallback,
+                               (__int64)CmDevicePanelEnumSubkeyCallback,
                                (__int64)Pool2);
       if ( CachedContextBaseKey >= 0 )
       {

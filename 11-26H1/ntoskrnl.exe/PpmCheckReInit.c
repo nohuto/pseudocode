@@ -89,7 +89,7 @@ __int64 (__fastcall **PpmCheckReInit())()
     PpmCheckArmed = 0;
     if ( PpmCheckTimerImplementation )
     {
-      KeCancelTimer2((__int64)&PpmCheckTimer);
+      KeCancelTimer2((_KTIMER2 *)&PpmCheckTimer);
     }
   }
   result = PpmCheckHomogeneousPipelines;

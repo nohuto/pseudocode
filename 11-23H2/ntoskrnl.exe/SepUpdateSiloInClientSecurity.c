@@ -16,9 +16,9 @@ __int64 __fastcall SepUpdateSiloInClientSecurity(__int64 a1, _EJOB *a2)
   _QWORD *v2; // r14
   __int64 v5; // rbx
   int v6; // esi
-  __int64 v7; // rbp
+  _EJOB *v7; // rbp
   PESILO pServerSilo; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+60h] [rbp+18h] BYREF
+  _SINGLE_LIST_ENTRY *v10; // [rsp+60h] [rbp+18h] BYREF
   __int64 v11; // [rsp+68h] [rbp+20h]
 
   v2 = *(_QWORD **)(a1 + 16);
@@ -36,11 +36,11 @@ __int64 __fastcall SepUpdateSiloInClientSecurity(__int64 a1, _EJOB *a2)
         v6 = SepCopyClientTokenAndSetSilo((__int64)v2, *(_DWORD *)(a1 + 4), a2, (PVOID *)&v10);
         if ( v6 >= 0 )
         {
-          v7 = v10;
+          v7 = (_EJOB *)v10;
           if ( ObpTraceFlags )
           {
-            ObpPushStackInfo(v10 - 48);
-            ObpPushStackInfo(v7 - 48);
+            ObpPushStackInfo(v10 - 6, 0, 1, 1953261124);
+            ObpPushStackInfo((_SINGLE_LIST_ENTRY *)&v7[-1].RundownWorkItem.Parameter, 1, 1, 1665361235);
           }
           *(_QWORD *)(a1 + 16) = v7;
           *(_BYTE *)(a1 + 24) = 0;

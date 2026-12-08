@@ -16,7 +16,10 @@
 __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
 {
   unsigned int v4; // esi
-  int v7; // r10d
+  unsigned int v7; // r10d
+  __int64 v8; // rdx
+  __int64 v9; // r8
+  __int64 v10; // r9
 
   v4 = 0;
   v7 = *(unsigned __int8 *)*a2;
@@ -30,7 +33,7 @@ __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
       *(_QWORD *)(a3 + 16) = 1LL;
       if ( (gDebugger & 0xD0) != 0 )
       {
-        ConPrintf("One");
+        ConPrintf("One", v7 - 1, 1LL, a4);
       }
     }
     else
@@ -59,7 +62,7 @@ __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
             *(_QWORD *)(a3 + 16) = (-(__int64)IsCompatableDSDTRevision() & 0xFFFFFFFF00000000uLL) + 0xFFFFFFFF;
             if ( (gDebugger & 0xD0) != 0 )
             {
-              ConPrintf("Ones");
+              ConPrintf("Ones", v8, v9, v10);
             }
           }
           else
@@ -86,7 +89,7 @@ __int64 __fastcall ParseIntObj(__int64 a1, const void **a2, __int64 a3, char a4)
   }
   else if ( (gDebugger & 0xD0) != 0 )
   {
-    ConPrintf("Zero");
+    ConPrintf("Zero", v7, 1LL, a4);
   }
   return v4;
 }

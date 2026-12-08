@@ -26,7 +26,7 @@ __int64 __fastcall CAppInstanceFolder::_ParseAsBarricadePage(
   v5 = PSCreateMemoryPropertyStore(&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, &ppv);
   if ( v5 >= 0 )
   {
-    v5 = IPropertyStore_SetBool((__int64)ppv, (__int64)&PKEY_IsBarricadePage, 1);
+    v5 = IPropertyStore_SetBool((struct IPropertyStore *)ppv, (__int64)&PKEY_IsBarricadePage, 1);
     if ( v5 >= 0 )
     {
       v7 = 31;

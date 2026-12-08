@@ -14,7 +14,7 @@
 CMenuStaticToolbar::CMenuStaticData *__fastcall CMenuStaticToolbar::CMenuStaticData::`scalar deleting destructor'(
         CMenuStaticToolbar::CMenuStaticData *this)
 {
-  SafeRelease<IViewSettings>((__int64 *)this);
+  SafeRelease<IViewSettings>((IUnknown *)this);
   operator delete(this, (const struct std::nothrow_t *)0x10);
   return this;
 }

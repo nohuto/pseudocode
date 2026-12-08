@@ -34,7 +34,7 @@ __int64 __fastcall CD2DContext::PushTarget(CD2DContext *this, struct ID2DContext
   _BYTE *v15; // rcx
   __int64 v16; // r8
   struct DrawingContextFlags *v17; // rdx
-  void (__fastcall *v18)(CDrawingContext *__hidden, struct DrawingContextFlags *); // r9
+  void (__fastcall *v18)(CDrawingContext *, struct DrawingContextFlags *); // r9
   unsigned int v19; // eax
   char *v20; // r8
   unsigned int v21; // edx
@@ -62,7 +62,7 @@ __int64 __fastcall CD2DContext::PushTarget(CD2DContext *this, struct ID2DContext
   __int64 v44; // rdx
   __int64 v45; // rax
   __int64 v46; // rax
-  __int64 v47; // rcx
+  CD2DContext *v47; // rcx
   unsigned int v48; // eax
   DWORD v49; // r9d
   signed __int32 v50; // r9d
@@ -172,7 +172,7 @@ LABEL_46:
     }
     v39 = *(_QWORD *)v35;
     v40 = v35 + 72;
-    if ( *(void (__fastcall **)(CDrawingContext *__hidden, struct DrawingContextFlags *))(**(_QWORD **)v35 + 24LL) == CDrawingContext::SaveDrawingContextFlags )
+    if ( *(void (__fastcall **)(CDrawingContext *, struct DrawingContextFlags *))(**(_QWORD **)v35 + 24LL) == CDrawingContext::SaveDrawingContextFlags )
     {
       *v40 = *(_DWORD *)(v39 + 7956);
       v35[76] = *(_BYTE *)(v39 + 7960);
@@ -263,7 +263,7 @@ LABEL_58:
   v15 = (_BYTE *)*((_QWORD *)this + 53);
   v16 = *(_QWORD *)v15;
   v17 = (struct DrawingContextFlags *)(v15 + 72);
-  v18 = *(void (__fastcall **)(CDrawingContext *__hidden, struct DrawingContextFlags *))(**(_QWORD **)v15 + 24LL);
+  v18 = *(void (__fastcall **)(CDrawingContext *, struct DrawingContextFlags *))(**(_QWORD **)v15 + 24LL);
   if ( v18 == CDrawingContext::SaveDrawingContextFlags )
   {
     *(_DWORD *)v17 = *(_DWORD *)(v16 + 7956);
@@ -357,12 +357,12 @@ LABEL_80:
           *(_DWORD *)v30 = -2005270480;
         }
       }
-      v47 = (__int64)this;
+      v47 = this;
       if ( !this )
       {
-        v47 = 16LL;
+        v47 = (CD2DContext *)16;
       }
-      CD2DContext::TempDisableHardwareProtection((CD2DContext *)v47);
+      CD2DContext::TempDisableHardwareProtection(v47);
     }
   }
   if ( v13 < 0 )

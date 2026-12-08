@@ -431,14 +431,7 @@ LABEL_458:
     v22 = *(_QWORD *)(FsContext + 528);
     if ( v22 && *(_DWORD *)(v22 + 4) == 128 )
     {
-      Status = NtfsDetermineTransactionType(
-                 (__int64)v21,
-                 (__int64)v152,
-                 FsContext,
-                 FsContext2,
-                 v16,
-                 (__int64 *)&v146,
-                 &v133);
+      Status = NtfsDetermineTransactionType((__int64)v21, v152, FsContext, FsContext2, v16, (__int64 *)&v146, &v133);
       if ( Status < 0 )
       {
         if ( !NtfsStatusDebugFlags
@@ -858,7 +851,12 @@ LABEL_41:
             {
               if ( (v133 & 0x100) == 0 )
               {
-                v66 = FsRtlCheckOplock((POPLOCK)(FsContext + 88), v4, v37, NtfsOplockComplete, NtfsPrePostIrp);
+                v66 = FsRtlCheckOplock(
+                        (POPLOCK)(FsContext + 88),
+                        v4,
+                        v37,
+                        (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                        (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
                 Status = v66;
                 v139 = v66;
                 if ( v66 )
@@ -1012,7 +1010,7 @@ LABEL_41:
                 v87 = *(_QWORD *)(FsContext + 528);
                 if ( v87 && (*(_DWORD *)(v87 + 24) & 0x40) != 0 && (_DWORD)v43 )
                 {
-                  NtfsFillIrpBuffer((__int64)v44, (__int64)v4, v145 - v41, v41 - v140, 0);
+                  NtfsFillIrpBuffer((__int64)v44, v4, v145 - v41, v41 - v140, 0);
                 }
                 v43 = v140;
                 v45 = v41 - v140;
@@ -1165,7 +1163,7 @@ LABEL_63:
                         }
                       }
                       *(_QWORD *)(v44[26] + 80LL) = 1LL;
-                      NtfsFillIrpBuffer((__int64)v44, (__int64)v4, v142, 0, 0);
+                      NtfsFillIrpBuffer((__int64)v44, v4, v142, 0, 0);
                       v4->IoStatus.Information = (unsigned int)v142;
                       Status = 0;
                       v139 = 0;
@@ -1406,7 +1404,7 @@ LABEL_78:
                         }
                         if ( Status >= 0 && v60 && !v59 )
                         {
-                          NtfsUpdateFileTimestampsForAccess((__int64)v61->FileObject, *(_QWORD *)(FsContext + 184), v50);
+                          NtfsUpdateFileTimestampsForAccess(v61->FileObject, *(_QWORD *)(FsContext + 184), v50);
                         }
                         NtfsCleanupTransaction((__int64)v57, Status, 0);
                       }
@@ -1464,7 +1462,7 @@ LABEL_441:
                       NtfsExtendedCompleteRequestInternal((__int64)v57, (__int64)v4, Status, v4 != 0LL, v6);
                       return (unsigned int)Status;
                     }
-                    NtfsFillIrpBuffer((__int64)v58, (__int64)v4, v56 - v142, v142, 0);
+                    NtfsFillIrpBuffer((__int64)v58, v4, v56 - v142, v142, 0);
                     v55 = BYTE1(v133);
 LABEL_77:
                     v56 = v135;
@@ -1521,7 +1519,7 @@ LABEL_116:
               }
               *(_QWORD *)(v44[26] + 80LL) = 1LL;
               v101 = v142;
-              NtfsFillIrpBuffer((__int64)v44, (__int64)v4, v142, 0, 0);
+              NtfsFillIrpBuffer((__int64)v44, v4, v142, 0, 0);
               v4->IoStatus.Information = v101;
               Status = 0;
               v139 = 0;
@@ -1604,7 +1602,7 @@ LABEL_562:
     v129 = NtfsVolumeDasdIo((__int64)v24, v4, FsContext, FsContext2, v125, BytesRead);
     if ( v129 >= 0 )
     {
-      NtfsUpdateFileTimestampsForAccess((__int64)v152, v151, FsContext2);
+      NtfsUpdateFileTimestampsForAccess(v152, v151, FsContext2);
     }
     if ( v144 && !v137 && v129 >= 0 )
     {

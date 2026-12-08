@@ -15,9 +15,15 @@
  *     TppRaiseInvalidParameter
  */
 
-__int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall TppAllocAlpcCompletion(
+        _QWORD *a1,
+        void *a2,
+        __int64 a3,
+        __int64 a4,
+        PTP_CALLBACK_ENVIRON a5,
+        char a6)
 {
-  int v9; // ebx
+  unsigned int Flags; // ebx
   _QWORD *Heap; // rax
   _QWORD *v11; // rdi
   _QWORD *v12; // rsi
@@ -33,13 +39,13 @@ __int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __in
 
   if ( a5 )
   {
-    v9 = *(_DWORD *)(a5 + 56);
+    Flags = a5->u.Flags;
   }
   else
   {
-    v9 = 0;
+    Flags = 0;
   }
-  if ( !a1 || !a3 || !a2 || (v9 & 0xFFFFFFFC) != 0 || NtCurrentPeb()->Ldr->ShutdownInProgress )
+  if ( !a1 || !a3 || !a2 || (Flags & 0xFFFFFFFC) != 0 || NtCurrentPeb()->Ldr->ShutdownInProgress )
   {
     TppRaiseInvalidParameter();
     return 3221225485LL;
@@ -52,7 +58,7 @@ __int64 __fastcall TppAllocAlpcCompletion(_QWORD *a1, void *a2, __int64 a3, __in
   {
     Heap[31] = retaddr;
     v12 = Heap + 9;
-    v13 = TppCleanupGroupMemberInitialize((__int64)(Heap + 9), a4, a5, v9, (__int64)TppAlpcpCleanupGroupMemberVFuncs);
+    v13 = TppCleanupGroupMemberInitialize((__int64)(Heap + 9), a4, a5, Flags, (__int64)TppAlpcpCleanupGroupMemberVFuncs);
     v19 = v13;
     if ( v13 >= 0 )
     {
@@ -107,7 +113,7 @@ LABEL_16:
         v19 = 0;
         if ( a5 )
         {
-          v12[4] = *(_QWORD *)(a5 + 48);
+          v12[4] = a5->FinalizationCallback;
         }
         if ( v12[2] )
         {

@@ -16,13 +16,13 @@ __int64 __fastcall InetResolveSockAddrToRemoteAddressAndAf(
         __int16 a3,
         __int64 a4,
         char a5,
-        __int64 a6,
+        SOCKADDR_IN6 *a6,
         _QWORD *a7,
         _QWORD *a8)
 {
   __int64 v8; // rsi
   unsigned int v10; // edi
-  _WORD *v11; // rbx
+  SOCKADDR_IN6 *v11; // rbx
   __int64 v12; // rax
   __int64 v13; // rcx
   KIRQL v15; // r14
@@ -36,14 +36,14 @@ __int64 __fastcall InetResolveSockAddrToRemoteAddressAndAf(
   v10 = 0;
   if ( !a3 || a5 )
   {
-    v11 = (_WORD *)a6;
-    if ( *(_WORD *)a6 == 23
-      && !*(_WORD *)(a6 + 8)
-      && !*(_WORD *)(a6 + 10)
-      && !*(_WORD *)(a6 + 12)
-      && !*(_WORD *)(a6 + 14)
-      && !*(_WORD *)(a6 + 16)
-      && *(_WORD *)(a6 + 18) == 0xFFFF )
+    v11 = a6;
+    if ( a6->sin6_family == 23
+      && !a6->sin6_addr.u.Word[0]
+      && !a6->sin6_addr.u.Word[1]
+      && !a6->sin6_addr.u.Word[2]
+      && !a6->sin6_addr.u.Word[3]
+      && !a6->sin6_addr.u.Word[4]
+      && a6->sin6_addr.u.Word[5] == 0xFFFF )
     {
       if ( !a5 )
       {
@@ -70,7 +70,7 @@ __int64 __fastcall InetResolveSockAddrToRemoteAddressAndAf(
       v12 = 20LL;
       goto LABEL_8;
     }
-    if ( a5 || *(_WORD *)(a4 + 24) != *(_WORD *)a6 )
+    if ( a5 || *(_WORD *)(a4 + 24) != a6->sin6_family )
     {
       *a7 = 0LL;
       return 3221225991LL;
@@ -79,8 +79,8 @@ __int64 __fastcall InetResolveSockAddrToRemoteAddressAndAf(
   }
   else
   {
-    v11 = (_WORD *)a6;
-    if ( a3 != *(_WORD *)a6 || a3 == 23 && *(_WORD *)a6 == 23 && IN6_IS_ADDR_V4MAPPED((const IN6_ADDR *)(a6 + 8)) )
+    v11 = a6;
+    if ( a3 != a6->sin6_family || a3 == 23 && a6->sin6_family == 23 && IN6_IS_ADDR_V4MAPPED(&a6->sin6_addr) )
     {
       v8 = 0LL;
     }
@@ -89,7 +89,7 @@ __int64 __fastcall InetResolveSockAddrToRemoteAddressAndAf(
   v12 = 8LL;
   v13 = 4LL;
 LABEL_8:
-  if ( *v11 != 23 )
+  if ( v11->sin6_family != 23 )
   {
     v12 = v13;
   }

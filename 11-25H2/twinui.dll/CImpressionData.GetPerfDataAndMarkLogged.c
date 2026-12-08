@@ -139,7 +139,7 @@ __int64 __fastcall CImpressionData::GetPerfDataAndMarkLogged(
   *v11 = *v28;
   *v10 = v29;
   v30 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-          (__int64 *)this + 21,
+          (RTL_SRWLOCK *)this + 21,
           v13);
   if ( v30 >= 0 )
   {

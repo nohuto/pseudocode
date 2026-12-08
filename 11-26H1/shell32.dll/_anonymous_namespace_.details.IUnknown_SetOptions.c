@@ -17,13 +17,13 @@ __int64 __fastcall anonymous_namespace_::details::IUnknown_SetOptions(
   int (__fastcall **v3)(_QWORD, GUID *, int *); // rax
   int v4; // eax
   unsigned int v5; // ebx
-  int v7[2]; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v3 = *a1;
-  *(_QWORD *)v7 = 0LL;
-  if ( (*v3)(a1, &GUID_470141a0_5186_11d2_bbb6_0060977b464c, v7) < 0
-    || (v4 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)v7 + 32LL))(*(_QWORD *)v7, a2), v5 = v4, v4 >= 0) )
+  v7.Ptr = 0LL;
+  if ( (*v3)(a1, &GUID_470141a0_5186_11d2_bbb6_0060977b464c, (int *)&v7) < 0
+    || (v4 = (*(__int64 (__fastcall **)(ULONGLONG, _QWORD))(*(_QWORD *)v7.Ptr + 32LL))(v7.Ptr, a2), v5 = v4, v4 >= 0) )
   {
     v5 = 0;
   }
@@ -35,6 +35,6 @@ __int64 __fastcall anonymous_namespace_::details::IUnknown_SetOptions(
       (__int64)"shell\\shell32\\rundlg.cpp",
       (const char *)(unsigned int)v4);
   }
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)v7);
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v7);
   return v5;
 }

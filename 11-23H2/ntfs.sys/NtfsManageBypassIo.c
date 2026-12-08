@@ -78,7 +78,7 @@ LABEL_81:
             v9 = 4718976;
             goto LABEL_24;
           }
-          Info = NtfsBypassIoEnableAndQuery((__int64)a1, (__int64)a2, 0);
+          Info = NtfsBypassIoEnableAndQuery((__int64)a1, a2, 0);
           break;
         case 4u:
           if ( CurrentStackLocation->Parameters.Read.Length < 0x18 )
@@ -169,7 +169,7 @@ LABEL_24:
       v9 = 4718955;
       goto LABEL_24;
     }
-    v6 = NtfsBypassIoEnableAndQuery((__int64)a1, (__int64)a2, 1);
+    v6 = NtfsBypassIoEnableAndQuery((__int64)a1, a2, 1);
     if ( (v6 & 0x80000000) == 0 )
     {
       NtfsTelemetryBypassIoEnable((__int64)a1, (__int64)a2);

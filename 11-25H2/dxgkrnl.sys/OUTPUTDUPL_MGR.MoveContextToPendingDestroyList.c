@@ -41,26 +41,29 @@ void __fastcall OUTPUTDUPL_MGR::MoveContextToPendingDestroyList(
   __int64 v7; // rdi
   ADAPTER_DISPLAY *v8; // rcx
   __int64 v11; // r15
-  __int64 v12; // rdx
-  __int64 v13; // rcx
   __int64 CurrentProcess; // rax
-  __int128 v15; // xmm0
+  __int128 v13; // xmm0
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
+  int CurrentProcessSessionId; // eax
   unsigned int CurrentThreadId; // eax
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  unsigned int v19; // r14d
+  unsigned int v20; // r14d
   OUTPUTDUPL_CONTEXT **i; // rdi
-  __int64 v21; // rbx
+  __int64 v22; // rbx
   unsigned int ProcessSessionId; // eax
-  OUTPUTDUPL_MGR *v24; // rcx
-  OUTPUTDUPL_CONTEXT *v25; // rcx
-  OUTPUTDUPL_CONTEXT **v26; // rax
-  __int64 v27; // rdx
-  _BYTE v28[16]; // [rsp+50h] [rbp-69h] BYREF
-  _BYTE v29[8]; // [rsp+60h] [rbp-59h] BYREF
-  __int64 v30; // [rsp+68h] [rbp-51h]
-  int v31; // [rsp+70h] [rbp-49h]
-  _OWORD v32[4]; // [rsp+80h] [rbp-39h] BYREF
+  OUTPUTDUPL_MGR *v25; // rcx
+  OUTPUTDUPL_CONTEXT *v26; // rcx
+  OUTPUTDUPL_CONTEXT **v27; // rax
+  __int64 v28; // rdx
+  __int64 v29; // [rsp+20h] [rbp-99h]
+  __int64 v30; // [rsp+28h] [rbp-91h]
+  _BYTE v31[16]; // [rsp+50h] [rbp-69h] BYREF
+  _BYTE v32[8]; // [rsp+60h] [rbp-59h] BYREF
+  __int64 v33; // [rsp+68h] [rbp-51h]
+  int v34; // [rsp+70h] [rbp-49h]
+  _OWORD v35[4]; // [rsp+80h] [rbp-39h] BYREF
 
   v7 = a2;
   v8 = *(ADAPTER_DISPLAY **)a1;
@@ -79,8 +82,8 @@ void __fastcall OUTPUTDUPL_MGR::MoveContextToPendingDestroyList(
       0LL,
       0LL);
   }
-  v31 = 0;
-  v30 = a1 + 24;
+  v34 = 0;
+  v33 = a1 + 24;
   if ( a1 != -24 && *(struct _KTHREAD **)(a1 + 32) == KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
@@ -96,26 +99,27 @@ void __fastcall OUTPUTDUPL_MGR::MoveContextToPendingDestroyList(
       0LL,
       0LL);
   }
-  DXGAUTOPUSHLOCK::AcquireExclusive((DXGAUTOPUSHLOCK *)v29);
+  DXGAUTOPUSHLOCK::AcquireExclusive((DXGAUTOPUSHLOCK *)v32);
   v11 = *(_QWORD *)(a1 + 16) + 72 * v7;
-  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v28, (struct DXGFASTMUTEX *const)v11, 0);
-  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v28);
-  memset(v32, 0, sizeof(v32));
-  LODWORD(v32[0]) = 15;
-  *((_QWORD *)&v32[0] + 1) = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
-  CurrentProcess = PsGetCurrentProcess(v13, v12);
-  v15 = *(_OWORD *)PsGetProcessImageFileName(CurrentProcess);
-  DWORD1(v32[2]) &= ~0x80000000;
-  v32[1] = v15;
-  DWORD1(v32[2]) = DWORD1(v32[2]) & 0x80000000 | PsGetCurrentProcessSessionId() & 0x7FFFFFFF;
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v31, (struct DXGFASTMUTEX *const)v11, 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v31);
+  memset(v35, 0, sizeof(v35));
+  LODWORD(v35[0]) = 15;
+  *((_QWORD *)&v35[0] + 1) = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
+  CurrentProcess = PsGetCurrentProcess();
+  v13 = *(_OWORD *)PsGetProcessImageFileName(CurrentProcess);
+  DWORD1(v35[2]) &= ~0x80000000;
+  v35[1] = v13;
+  CurrentProcessSessionId = PsGetCurrentProcessSessionId(v15, v14, v16, v17, v29, v30);
+  DWORD1(v35[2]) = DWORD1(v35[2]) & 0x80000000 | CurrentProcessSessionId & 0x7FFFFFFF;
   CurrentThreadId = (unsigned int)PsGetCurrentThreadId();
-  DWORD1(v32[0]) = 64;
-  v19 = 0;
-  LODWORD(v32[2]) = CurrentThreadId;
-  HIDWORD(v32[3]) = a6;
-  LODWORD(v32[3]) = 1;
-  DWORD1(v32[3]) = v7;
-  for ( i = *(OUTPUTDUPL_CONTEXT ***)(v11 + 48); v19 < *(_DWORD *)(a1 + 8); ++i )
+  DWORD1(v35[0]) = 64;
+  v20 = 0;
+  LODWORD(v35[2]) = CurrentThreadId;
+  HIDWORD(v35[3]) = a6;
+  LODWORD(v35[3]) = 1;
+  DWORD1(v35[3]) = v7;
+  for ( i = *(OUTPUTDUPL_CONTEXT ***)(v11 + 48); v20 < *(_DWORD *)(a1 + 8); ++i )
   {
     if ( *i )
     {
@@ -136,7 +140,7 @@ void __fastcall OUTPUTDUPL_MGR::MoveContextToPendingDestroyList(
       }
       if ( !a3 || OUTPUTDUPL_CONTEXT::GetProducerDevice(*i) == a3 )
       {
-        if ( !a4 || (v21 = *((_QWORD *)*i + 3), PsGetCurrentProcess(v18, v17) == v21) )
+        if ( !a4 || (v22 = *((_QWORD *)*i + 3), PsGetCurrentProcess() == v22) )
         {
           if ( !a5 || !*((_DWORD *)*i + 82) )
           {
@@ -160,34 +164,34 @@ void __fastcall OUTPUTDUPL_MGR::MoveContextToPendingDestroyList(
               if ( (*(_DWORD *)(v11 + 64))-- == 1 )
               {
                 ProcessSessionId = PsGetProcessSessionId(*((_QWORD *)*i + 3));
-                OUTPUTDUPL_MGR::NotifyDWMOfDDAChange(v24, ProcessSessionId);
+                OUTPUTDUPL_MGR::NotifyDWMOfDDAChange(v25, ProcessSessionId);
               }
             }
             OUTPUTDUPL_CONTEXT::MarkForPendingDestroy(*i);
-            v25 = *i;
-            v26 = (OUTPUTDUPL_CONTEXT **)(a1 + 56);
-            v27 = *(_QWORD *)(a1 + 56);
-            if ( *(_QWORD *)(v27 + 8) != a1 + 56 )
+            v26 = *i;
+            v27 = (OUTPUTDUPL_CONTEXT **)(a1 + 56);
+            v28 = *(_QWORD *)(a1 + 56);
+            if ( *(_QWORD *)(v28 + 8) != a1 + 56 )
             {
               __fastfail(3u);
             }
-            *(_QWORD *)v25 = v27;
-            *((_QWORD *)v25 + 1) = v26;
-            *(_QWORD *)(v27 + 8) = v25;
-            *v26 = v25;
+            *(_QWORD *)v26 = v28;
+            *((_QWORD *)v26 + 1) = v27;
+            *(_QWORD *)(v28 + 8) = v26;
+            *v27 = v26;
             *i = 0LL;
-            DWORD2(v32[3]) = v19;
+            DWORD2(v35[3]) = v20;
             OUTPUTDUPL_MGR::LogEtwAndDiagnostics(
               (DXGDIAGNOSTICS **)a1,
               1,
-              (struct _DXGK_DIAG_OUTPUTDUPL_HEADER *)v32,
+              (struct _DXGK_DIAG_OUTPUTDUPL_HEADER *)v35,
               1);
           }
         }
       }
     }
-    ++v19;
+    ++v20;
   }
-  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v28);
-  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v29);
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v31);
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v32);
 }

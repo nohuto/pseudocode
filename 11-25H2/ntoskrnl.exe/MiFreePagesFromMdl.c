@@ -113,7 +113,7 @@ char __fastcall MiFreePagesFromMdl(ULONG_PTR BugCheckParameter2, int a2, char a3
   {
     v4 &= ~1u;
     v31 = v4;
-    MiRetardMdl(BugCheckParameter2);
+    MiRetardMdl((struct _MDL *)BugCheckParameter2);
   }
   if ( (*(_BYTE *)(BugCheckParameter2 + 10) & 1) != 0 )
   {
@@ -130,7 +130,7 @@ char __fastcall MiFreePagesFromMdl(ULONG_PTR BugCheckParameter2, int a2, char a3
        + (unsigned __int64)*(unsigned int *)(BugCheckParameter2 + 40)
        + 4095) >> 12;
   v35 = v14;
-  if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     MiLogMdlRangeEvent(a4, (_QWORD *)(BugCheckParameter2 + 48), 633, v14, 1LL);
   }

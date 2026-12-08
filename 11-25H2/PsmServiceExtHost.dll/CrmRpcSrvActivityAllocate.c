@@ -79,7 +79,12 @@ __int64 __fastcall CrmRpcSrvActivityAllocate(
   v32 = 0;
   Key[0] = v11;
   Key[1] = a3;
-  v12 = (unsigned __int64 *)bsearch(Key, &CrmActivityToPolicyTable, 0x5DuLL, 0xCuLL, CrmActivityPolicyTableCompare);
+  v12 = (unsigned __int64 *)bsearch(
+                              Key,
+                              &CrmActivityToPolicyTable,
+                              0x5DuLL,
+                              0xCuLL,
+                              (_CoreCrtNonSecureSearchSortCompareFunction)CrmActivityPolicyTableCompare);
   if ( !v12 )
   {
     if ( (unsigned int)(v11 - 9) > 0x7C || a3 - 301 > 0x7C )

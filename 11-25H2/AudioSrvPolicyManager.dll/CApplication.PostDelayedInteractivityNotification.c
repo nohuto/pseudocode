@@ -28,11 +28,11 @@ __int64 __fastcall CApplication::PostDelayedInteractivityNotification(const wcha
   EnterCriticalSection((LPCRITICAL_SECTION)(this + 62));
   v10 = v5;
   CApplication::CleanupDelayedInteractivityNotification(this);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, this[3]);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x17u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, this[3]);
   }
   if ( this[67]
     || (v6 = (*(__int64 (__fastcall **)(struct CAudioThreadPool *, _QWORD, const wchar_t **))(*(_QWORD *)ThreadPool + 8LL))(
@@ -61,11 +61,11 @@ __int64 __fastcall CApplication::PostDelayedInteractivityNotification(const wcha
     }
     if ( v4 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, v4);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x18u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, v4);
       }
       AudPolicyLogError("CApplication::PostDelayedInteractivityNotification", 1455, v4);
     }

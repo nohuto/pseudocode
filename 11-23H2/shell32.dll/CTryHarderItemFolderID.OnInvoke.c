@@ -74,7 +74,7 @@ __int64 __fastcall CTryHarderItemFolderID::OnInvoke(CTryHarderItemFolderID *this
                                      0,
                                      1,
                                      v17,
-                                     v12,
+                                     (IUnknown *)v12,
                                      v13,
                                      (ITEMIDLIST **)&pv);
                 if ( SearchFolderName >= 0 )

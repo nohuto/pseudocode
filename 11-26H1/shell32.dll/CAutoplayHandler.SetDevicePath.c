@@ -10,7 +10,7 @@
 
 __int64 __fastcall CAutoplayHandler::SetDevicePath(LPVOID *this, const unsigned __int16 *a2)
 {
-  _QWORD *v2; // rbx
+  LPVOID *v2; // rbx
   __int64 v4; // rdx
   __int64 v5; // rcx
 

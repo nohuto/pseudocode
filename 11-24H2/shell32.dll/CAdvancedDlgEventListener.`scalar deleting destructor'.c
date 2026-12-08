@@ -13,7 +13,7 @@ CAdvancedDlgEventListener *__fastcall CAdvancedDlgEventListener::`scalar deletin
         char a2)
 {
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this, (const struct std::nothrow_t *)0x20);

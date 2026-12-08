@@ -10,7 +10,7 @@
  *     KiUpdateThreadHgsFeedback
  */
 
-unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2, unsigned __int64 i, char a4)
+unsigned __int64 __fastcall KiEndThreadCycleAccumulation(struct _KPRCB *a1, __int64 a2, unsigned __int64 i, char a4)
 {
   _QWORD *v4; // r13
   unsigned int v7; // r15d
@@ -24,11 +24,11 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2,
   __int64 v15; // r12
   signed __int64 v16; // rdx
   unsigned __int64 v17; // r11
-  char v18; // cl
+  unsigned __int8 QpcToTscIncrementShift; // cl
   unsigned __int64 v19; // rdx
-  __int64 v20; // r14
+  unsigned __int64 v20; // r14
   unsigned __int64 v21; // rdi
-  unsigned __int64 v22; // r8
+  unsigned __int64 StartCyclesQpc; // r8
   unsigned __int128 v23; // rax
   unsigned __int64 v24; // r8
   int v25; // r8d
@@ -45,9 +45,9 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2,
   _QWORD *v36; // rcx
   __int64 v37; // rdx
   __int64 v38; // r8
-  __int64 v39; // rcx
-  __int64 v40; // rax
-  unsigned int v41; // r9d
+  _PROC_PERF_DOMAIN *Domain; // rcx
+  _PROC_PERF_CONSTRAINT *Constraint; // rax
+  unsigned int CurrentFrequencyPercent; // r9d
   unsigned int j; // edx
   __int64 v43; // r9
   _BOOL8 v44; // rdx
@@ -91,13 +91,13 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2,
   unsigned __int64 v83; // r8
   signed __int32 v84[8]; // [rsp+0h] [rbp-68h] BYREF
   __int64 v85; // [rsp+70h] [rbp+8h]
-  _QWORD *v86; // [rsp+80h] [rbp+18h]
+  unsigned __int64 v86; // [rsp+80h] [rbp+18h]
 
-  v86 = (_QWORD *)i;
+  v86 = i;
   v4 = (_QWORD *)i;
-  *(_BYTE *)(a1 + 32) = 1;
+  a1->NestingLevel = 1;
   v7 = 0;
-  if ( *(_BYTE *)(a1 + 34652) )
+  if ( a1->CycleAccumulationInitialized )
   {
     v8 = HalpPerformanceCounter;
     v9 = 10000000LL;
@@ -282,28 +282,28 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2,
       }
       v17 = HalpTimerScaleCounter(v17, v10, v9);
     }
-    v18 = *(_BYTE *)(a1 + 172);
+    QpcToTscIncrementShift = a1->QpcToTscIncrementShift;
     v19 = v17;
-    if ( v18 )
+    if ( QpcToTscIncrementShift )
     {
-      v19 = v17 << v18;
+      v19 = v17 << QpcToTscIncrementShift;
     }
-    v20 = (v19 * (unsigned __int128)*(unsigned __int64 *)(a1 + 176)) >> 64;
-    v21 = v20 - *(_QWORD *)(a1 + 34560);
+    v20 = (v19 * (unsigned __int128)a1->QpcToTscIncrement) >> 64;
+    v21 = v20 - a1->StartCycles;
     if ( !KiTickAccumulationFromAccountingPeriods || !SharedUserData.QpcFrequency )
     {
       goto LABEL_35;
     }
-    v22 = *(_QWORD *)(a1 + 34680);
+    StartCyclesQpc = a1->StartCyclesQpc;
     if ( SharedUserData.QpcInterruptTimeIncrementShift )
     {
-      v23 = (v22 << SharedUserData.QpcInterruptTimeIncrementShift)
+      v23 = (StartCyclesQpc << SharedUserData.QpcInterruptTimeIncrementShift)
           * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
       v24 = v17 << SharedUserData.QpcInterruptTimeIncrementShift;
     }
     else
     {
-      v23 = v22 * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
+      v23 = StartCyclesQpc * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
       v24 = v17;
     }
     v25 = ((unsigned __int64)((((v24 * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement) >> 64)
@@ -317,15 +317,15 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2,
     if ( (*(_DWORD *)(a2 + 116) & 0x400) != 0
       || ((v17 >> 4) & 0x1F) >= (unsigned int)__popcnt(*(unsigned int *)(a2 + 1100)) )
     {
-      *(_DWORD *)(a1 + 34500) += v25;
+      a1->KernelTime += v25;
       *(_DWORD *)(a2 + 652) += v25;
     }
     else
     {
-      *(_DWORD *)(a1 + 34504) += v25;
+      a1->UserTime += v25;
       *(_DWORD *)(a2 + 732) += v25;
     }
-    if ( a2 == *(_QWORD *)(a1 + 24) )
+    if ( (_KTHREAD *)a2 == a1->IdleThread )
     {
       goto LABEL_35;
     }
@@ -336,7 +336,7 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(__int64 a1, __int64 a2,
         v26 = *(_QWORD *)(a2 + 104);
         if ( v26 )
         {
-          v27 = *(unsigned int *)(a1 + 216) + v26;
+          v27 = a1->ScbOffset + v26;
           if ( v27 )
           {
             if ( *(char *)(a2 + 195) >= 16 )
@@ -378,23 +378,23 @@ LABEL_33:
     if ( *(char *)(a2 + 195) < 8 )
     {
 LABEL_34:
-      *(_DWORD *)(a1 + 34540) += v25;
+      a1->AvailableTime += v25;
     }
 LABEL_35:
-    v4 = v86;
+    v4 = (_QWORD *)v86;
     goto LABEL_36;
   }
   v20 = 0LL;
   v21 = 0LL;
   v17 = 0LL;
 LABEL_36:
-  *(_QWORD *)(a1 + 34680) = v17;
-  *(_QWORD *)(a1 + 34560) = v20;
+  a1->StartCyclesQpc = v17;
+  a1->StartCycles = v20;
   v30 = v21 + *(_QWORD *)(a2 + 72);
   *(_QWORD *)(a2 + 72) = v30;
-  if ( a2 != *(_QWORD *)(a1 + 24) )
+  if ( (_KTHREAD *)a2 != a1->IdleThread )
   {
-    v31 = ((v21 * *(unsigned int *)(a1 + 34616)) >> 16) + *(unsigned int *)(a2 + 80);
+    v31 = ((v21 * a1->CpuCycleScalingFactor) >> 16) + *(unsigned int *)(a2 + 80);
     if ( v31 > 0xFFFFFFFF )
     {
       LODWORD(v31) = -1;
@@ -409,7 +409,7 @@ LABEL_36:
       v33 = *(_QWORD *)(a2 + 544);
       v34 = (*(_DWORD *)(v33 + 400) >> 13) & 0x3FFFF;
       _BitScanReverse(&v35, v34);
-      v36 = (_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 35952) + 8LL * (v35 - 2)) + 8LL * ((1 << v35) ^ v34) + 8)
+      v36 = (_QWORD *)(*(_QWORD *)(*((_QWORD *)a1->ExSaPageArray + v35 - 2) + 8LL * ((1 << v35) ^ v34) + 8)
                      + 8 * (((unsigned __int64)*(unsigned int *)(v33 + 400) >> 4) & 0x1FF));
       *v36 += v21;
       v32 &= ~0x80u;
@@ -417,7 +417,7 @@ LABEL_36:
     if ( (v32 & 0x10) != 0 )
     {
       v37 = 8LL * *(unsigned __int8 *)(a2 + 124) + 34568;
-      *(_QWORD *)(v37 + a1) += v21;
+      *(_QWORD *)((char *)&a1->MxCsr + v37) += v21;
       v32 &= ~0x10u;
     }
     if ( (v32 & 0x20) != 0 )
@@ -425,32 +425,32 @@ LABEL_36:
       v38 = *(_QWORD *)(a2 + 1672);
       if ( v38 )
       {
-        v39 = *(_QWORD *)(a1 + 35392);
-        if ( v39 && (v40 = *(_QWORD *)(a1 + 35400)) != 0 )
+        Domain = a1->PowerState.CheckContext.Domain;
+        if ( Domain && (Constraint = a1->PowerState.CheckContext.Constraint) != 0LL )
         {
-          v41 = *(_DWORD *)(v40 + 148);
-          if ( v41 == -1 )
+          CurrentFrequencyPercent = Constraint->CurrentFrequencyPercent;
+          if ( CurrentFrequencyPercent == -1 )
           {
-            v41 = *(_DWORD *)(v40 + 160);
+            CurrentFrequencyPercent = Constraint->LatestFrequencyPercent;
           }
-          else if ( v41 >= *(_DWORD *)(v39 + 536) )
+          else if ( CurrentFrequencyPercent >= Domain->GuaranteedPercent )
           {
-            v41 = *(_DWORD *)(v39 + 536);
+            CurrentFrequencyPercent = Domain->GuaranteedPercent;
           }
         }
         else
         {
-          v41 = 100;
+          CurrentFrequencyPercent = 100;
         }
         for ( j = 0; j < 3; ++j )
         {
-          if ( v41 <= *(unsigned __int16 *)(a1 + 2LL * j + 35604) )
+          if ( CurrentFrequencyPercent <= a1->PowerState.FrequencyBucketThresholds[j] )
           {
             break;
           }
         }
         v43 = j;
-        v44 = *(_BYTE *)(a1 + 35488) != 0;
+        v44 = a1->PowerState.ArchitecturalEfficiencyClass != 0;
         *(_QWORD *)(v38 + 8 * (v44 + 2 * v43)) += v21;
         v45 = *(_DWORD *)(v38 + 192);
         if ( KiTimelineBitmapTime > v45 )
@@ -503,9 +503,9 @@ LABEL_36:
     }
     if ( KiHgsPlusEnabled )
     {
-      KiUpdateThreadHgsFeedback((_BYTE *)a1, a2, v21, a4);
+      KiUpdateThreadHgsFeedback(a1, a2, v21, a4);
     }
-    if ( *(_QWORD *)(a1 + 34608) && *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40 && *(_BYTE *)(a2 + 516) < 7u )
+    if ( a1->CyclesByThreadType && *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40 && *(_BYTE *)(a2 + 516) < 7u )
     {
       v49 = *(_DWORD *)(a2 + 80);
       v50 = 0;
@@ -516,23 +516,23 @@ LABEL_36:
       LOBYTE(v50) = v49 >= KiDynamicHeteroCpuPolicyExpectedCycles;
       v51 = *(unsigned __int8 *)(a2 + 517)
           + KiHgsPlusConfiguration * (v50 + 2 * (unsigned int)*(unsigned __int8 *)(a2 + 516));
-      *(_QWORD *)(*(_QWORD *)(a1 + 34608) + 8 * v51) += v21;
+      a1->CyclesByThreadType[v51] += v21;
     }
     if ( (v32 & 0xBE) != 0 )
     {
       v53 = *(_QWORD *)(a2 + 104);
       if ( v53 )
       {
-        for ( k = (_QWORD *)(*(unsigned int *)(a1 + 216) + v53); k; k = (_QWORD *)k[55] )
+        for ( k = (_QWORD *)(a1->ScbOffset + v53); k; k = (_QWORD *)k[55] )
         {
           *k += v21;
         }
       }
       if ( (*(_BYTE *)(a2 + 2) & 8) != 0
         && *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40
-        && (*(_QWORD *)(*(_QWORD *)(a2 + 576) + 8LL * *(unsigned __int16 *)(*(_QWORD *)(a1 + 192) + 136LL) + 8) & *(_QWORD *)(*(_QWORD *)(a1 + 192) + 128LL)) != *(_QWORD *)(*(_QWORD *)(a1 + 192) + 128LL) )
+        && (*(_QWORD *)(*(_QWORD *)(a2 + 576) + 8LL * a1->SchedulerSubNode->Affinity.Group + 8) & a1->SchedulerSubNode->Affinity.Mask) != a1->SchedulerSubNode->Affinity.Mask )
       {
-        *(_QWORD *)(a1 + 34600) += v21;
+        a1->AffinitizedCycles += v21;
       }
       v55 = *(_QWORD *)(a2 + 360);
       if ( v55 )

@@ -156,7 +156,7 @@ void __fastcall XamlLauncher::ConsiderShowStartAutomatically(volatile signed __i
                       &v13)
         + 272) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>(&v13);
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)this + 16);
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)this + 16);
 LABEL_29:
         __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
           &v12,
@@ -173,9 +173,9 @@ LABEL_29:
         (const char *)(unsigned int)v8);
     }
     StartWindowTelemetry::AutomaticStartInvokeRequested(v9);
-    (*(void (__fastcall **)(volatile signed __int32 *, char *))(*(_QWORD *)this[47] + 184LL))(
+    (*(void (__fastcall **)(volatile signed __int32 *, volatile signed __int32 **))(*(_QWORD *)this[47] + 184LL))(
       this[47],
-      (char *)this + 136);
+      this + 17);
     XamlLauncher::ShowStartView((__int64)(this + 3), 0xFu, 0);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61317186>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61317186>::GetImpl'::`2'::impl) )
     {

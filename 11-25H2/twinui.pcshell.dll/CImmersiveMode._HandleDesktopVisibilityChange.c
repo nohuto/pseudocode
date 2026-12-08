@@ -88,9 +88,9 @@ void __fastcall CImmersiveMode::_HandleDesktopVisibilityChange(
   else
   {
     v17 = 1;
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_7be50b031803361a15ec72c7fdc37b59_Traceguids, v12);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_7be50b031803361a15ec72c7fdc37b59_Traceguids, v12);
     }
     *((_DWORD *)this + 94) = v12;
     CImmersiveMode::_UpdateFallbackWindow(this);
@@ -101,9 +101,9 @@ void __fastcall CImmersiveMode::_HandleDesktopVisibilityChange(
   }
   else
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), v7, v8, v11);
+      WPP_SF_l(WPP_GLOBAL_Control->Logger, v7, v8, v11);
     }
     *((_BYTE *)this + 380) = v11;
   }

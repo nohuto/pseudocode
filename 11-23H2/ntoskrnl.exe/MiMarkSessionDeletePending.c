@@ -33,7 +33,7 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
     *(_QWORD *)(a1 + 88) = a1 + 88;
     *(_WORD *)(a1 + 80) = 263;
     *(_BYTE *)(a1 + 82) = 6;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -50,7 +50,7 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
         SchedulerAssist[5] &= v8;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -59,7 +59,7 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
   }
   else
   {
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
     v3 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -76,7 +76,7 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
         v11[5] &= result;
         if ( v9 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v10);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
     }

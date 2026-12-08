@@ -24,7 +24,7 @@ char __fastcall KiIpiInterruptSubDispatch()
     __writecr8(0xEuLL);
   }
   *(_BYTE *)(v0 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 0);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 0);
   _enable();
   result = KiIpiProcessRequests((_KTRAP_FRAME *)(v0 - 128));
   _disable();

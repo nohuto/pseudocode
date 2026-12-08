@@ -9,12 +9,12 @@
 void __fastcall SmpRecordControlBlock(__int64 a1)
 {
   int v1; // eax
-  _RTL_SPLAY_LINKS *v2; // rdi
+  __int64 v2; // rdi
   int inserted; // eax
   _RTL_SPLAY_LINKS *v5; // rdx
 
   v1 = *(_DWORD *)(a1 + 4);
-  v2 = (_RTL_SPLAY_LINKS *)(a1 + 104);
+  v2 = a1 + 104;
   *(_QWORD *)(a1 + 112) = 0LL;
   *(_QWORD *)(a1 + 120) = 0LL;
   *(_QWORD *)(a1 + 104) = a1 + 104;
@@ -24,7 +24,7 @@ void __fastcall SmpRecordControlBlock(__int64 a1)
   v5 = SmpControlBlockRoot;
   if ( inserted )
   {
-    v5 = v2;
+    v5 = (_RTL_SPLAY_LINKS *)v2;
   }
   SmpControlBlockRoot = v5;
   RtlReleaseSRWLockExclusive(&SmpControlLock);

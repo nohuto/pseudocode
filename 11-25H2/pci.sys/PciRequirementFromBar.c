@@ -10,7 +10,7 @@
  *     PciGetLengthFromBar
  */
 
-__int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, __int64 a3, char *a4)
+__int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, _IO_RESOURCE_DESCRIPTOR *a3, char *a4)
 {
   __int64 v4; // rbp
   char v7; // si
@@ -32,21 +32,21 @@ __int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, __int64 a3, ch
   {
     if ( (a1 & 1) != 0 )
     {
-      *(_BYTE *)(a3 + 1) = 1;
+      a3->Type = 1;
       v8 = 1;
-      *(_WORD *)(a3 + 4) = 305;
+      a3->Flags = 305;
     }
     else
     {
-      *(_BYTE *)(a3 + 1) = 3;
+      a3->Type = 3;
       v8 = 3;
-      *(_WORD *)(a3 + 4) = 128;
+      a3->Flags = 128;
       if ( (a1 & 8) != 0 )
       {
-        *(_WORD *)(a3 + 4) = 132;
+        a3->Flags = 132;
       }
     }
-    *(_BYTE *)(a3 + 2) = 1;
+    a3->ShareDisposition = 1;
     if ( v8 != 3 || (v9 = a2, (a1 & 6) != 4) )
     {
       v9 = 0;
@@ -77,8 +77,8 @@ __int64 __fastcall PciRequirementFromBar(int a1, unsigned int a2, __int64 a3, ch
   }
   else
   {
-    *(_WORD *)a3 = 0;
-    *(_WORD *)(a3 + 4) = 0;
+    *(_WORD *)&a3->Option = 0;
+    a3->Flags = 0;
   }
   return 0LL;
 }

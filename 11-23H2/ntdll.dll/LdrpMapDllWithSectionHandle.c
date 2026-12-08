@@ -33,7 +33,7 @@ __int64 __fastcall LdrpMapDllWithSectionHandle(__int64 a1, void *a2)
   int v8; // r8d
   const UNICODE_STRING *v9; // rdx
   int LoadedDllByNameLockHeld; // eax
-  PIMAGE_NT_HEADERS v11; // r14
+  _IMAGE_NT_HEADERS64 *v11; // r14
   void *v12; // rcx
   char *v13; // rbp
   __int64 v14; // rax
@@ -128,7 +128,7 @@ __int64 __fastcall LdrpMapDllWithSectionHandle(__int64 a1, void *a2)
   }
   else
   {
-    v4 = LdrpCompleteMapModule(a1, (__int64)OutHeaders, v7);
+    v4 = LdrpCompleteMapModule(a1, OutHeaders, v7);
     if ( v4 >= 0 )
     {
       v4 = LdrpProcessMappedModule(v5, *(_DWORD *)(a1 + 32), 1);

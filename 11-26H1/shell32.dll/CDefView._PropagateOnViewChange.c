@@ -10,14 +10,14 @@
 void __fastcall CDefView::_PropagateOnViewChange(CDefView *this, unsigned int a2)
 {
   __int64 v2; // rdx
-  __int64 v3; // r9
-  __int64 v4; // rax
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknownVtbl *v3; // r9
+  struct IUnknownVtbl *v4; // rax
+  IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *((_DWORD *)this + 270) & a2;
   if ( (_DWORD)v2 )
   {
-    v3 = *((_QWORD *)this + 134);
+    v3 = (struct IUnknownVtbl *)*((_QWORD *)this + 134);
     v4 = 0LL;
     if ( v3 )
     {
@@ -27,8 +27,8 @@ void __fastcall CDefView::_PropagateOnViewChange(CDefView *this, unsigned int a2
         *((_QWORD *)this + 135) = 0LL;
         v4 = v3;
       }
-      v5 = v4;
-      (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v3 + 32LL))(v3, v2, 0xFFFFFFFFLL);
+      v5.lpVtbl = v4;
+      (*((void (__fastcall **)(struct IUnknownVtbl *, __int64, __int64))v3->QueryInterface + 4))(v3, v2, 0xFFFFFFFFLL);
       SafeRelease<IUpdatableItemSet>(&v5);
     }
   }

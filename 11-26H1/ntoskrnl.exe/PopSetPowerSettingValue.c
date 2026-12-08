@@ -245,7 +245,7 @@ LABEL_8:
   KeReleaseGuardedMutex(&PopSettingLock);
   if ( v34 )
   {
-    PoRegisterPowerSettingCallback(0LL, v7, PopTracePowerSettingChange, 0LL, 0LL);
+    PoRegisterPowerSettingCallback(0LL, v7, (PPOWER_SETTING_CALLBACK)PopTracePowerSettingChange, 0LL, 0LL);
   }
   ExFreePoolWithTag(Pool2, 'teSP');
   if ( (unsigned int)PopOsInitPhase >= 3 )

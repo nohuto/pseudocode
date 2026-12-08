@@ -11,16 +11,16 @@
 
 char __fastcall IopMcTryUnlockMdl(__int64 a1, signed __int64 a2)
 {
-  __int64 v3; // rax
+  struct _MDL *v3; // rax
   struct _MDL *v4; // rdi
 
   if ( !a2 )
   {
     return 0;
   }
-  v3 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 56), 0LL, a2);
-  v4 = (struct _MDL *)v3;
-  if ( a2 != v3 )
+  v3 = (struct _MDL *)_InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 56), 0LL, a2);
+  v4 = v3;
+  if ( (struct _MDL *)a2 != v3 )
   {
     return 0;
   }

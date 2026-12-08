@@ -24,7 +24,7 @@ __int64 __fastcall EtwpSendSessionNotification(__int64 a1, int a2, int a3)
   BYTE3(v8) = 1;
   memset_thunk_772440563353939046(&Notification, 0, 0x60uLL);
   LODWORD(Notification.Reserved2) = -1;
-  Notification.DestinationGuid = (GUID)SessionNotificationGuid;
+  Notification.DestinationGuid = SessionNotificationGuid;
   Notification.NotificationSize = 96;
   v6 = *(GUID *)(a1 + 44);
   Notification.NotificationType = EtwNotificationTypeSession;

@@ -34,7 +34,7 @@ void *__fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListe
   Block = a2;
   if ( *(_QWORD *)(a1 + 480) )
   {
-    std::wstring::wstring((__int64)a2, a1 + 464);
+    std::wstring::wstring((__int64)a2, (_RTL_CRITICAL_SECTION *)(a1 + 464));
   }
   else
   {
@@ -55,7 +55,7 @@ void *__fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListe
     v5 = std::operator+<unsigned short>((char *)v11, v10, L".json");
     std::wstring::operator=(a1 + 464, (__int64)v5);
     std::wstring::_Tidy_deallocate(v11);
-    std::wstring::wstring((__int64)a2, a1 + 464);
+    std::wstring::wstring((__int64)a2, (_RTL_CRITICAL_SECTION *)(a1 + 464));
     std::wstring::_Tidy_deallocate(v10);
     wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>((void **)&StringSid);
     v6 = Block;

@@ -48,7 +48,7 @@ void __fastcall MiRemoveFaultNode(__int64 a1, int a2)
     {
       v6 = &qword_140E2EE28;
     }
-    RtlAvlRemoveNode(v6, a1);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)v6, a1);
     ExReleaseSpinLockExclusiveFromDpcLevel(v5);
     *(_BYTE *)(a1 + 69) = 0;
     if ( CurrentIrql != 17 )

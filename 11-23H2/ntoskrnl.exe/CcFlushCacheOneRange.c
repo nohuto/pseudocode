@@ -17,11 +17,11 @@
 
 __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
 {
-  _KEVENT *v2; // r13
-  __int64 *v3; // rsi
+  __int64 v2; // r13
+  __int64 v3; // rsi
   __int64 v4; // r15
   char v5; // r12
-  int *v6; // r14
+  struct _IO_STATUS_BLOCK *v6; // r14
   unsigned int v7; // edi
   unsigned __int64 VirtualAddressIfMapped; // rcx
   unsigned int v9; // eax
@@ -32,7 +32,7 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
   __int64 result; // rax
   unsigned __int64 v15; // rax
   unsigned __int64 OldIrql; // rbx
-  int v17; // ecx
+  NTSTATUS Status; // ecx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -51,19 +51,19 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
 
   v30 = 0;
   v27 = 0LL;
-  v2 = (_KEVENT *)a1[9];
-  v3 = (__int64 *)a1[3];
+  v2 = a1[9];
+  v3 = a1[3];
   v4 = a1[2];
   v5 = *((_BYTE *)a1 + 132);
-  v6 = (int *)a1[14];
+  v6 = (struct _IO_STATUS_BLOCK *)a1[14];
   v28 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v24 = *a1;
   v25 = a1[1];
   v29 = *((_BYTE *)a1 + 133);
   v31 = 0LL;
-  v32 = v2;
-  v23 = v3;
+  v32 = (_KEVENT *)v2;
+  v23 = (__int64 *)v3;
   if ( *((_BYTE *)a1 + 192) && !*((_BYTE *)a1 + 193) )
   {
     a1[25] = a1[5];
@@ -130,7 +130,7 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
     {
       *(_QWORD *)(v24 + 1160) += v15;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -147,7 +147,7 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
         SchedulerAssist[5] &= v21;
         if ( v22 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -160,23 +160,23 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
     {
       CcPerfLogFlushSection(a1[21], v4, a1 + 5, *((_DWORD *)a1 + 12), *((_DWORD *)a1 + 14));
     }
-    *v6 = v5 != 0 ? 0x80000016 : 0;
+    v6->Status = v5 != 0 ? 0x80000016 : 0;
     result = MmFlushSection(v23, (unsigned __int64 *)a1 + 5, *((unsigned int *)a1 + 12), v13, v6, *((_DWORD *)a1 + 14));
     if ( (int)result < 0 )
     {
-      v17 = *v6;
+      Status = v6->Status;
       if ( v5 )
       {
-        if ( v17 != -2147483626 )
+        if ( Status != STATUS_VERIFY_REQUIRED )
         {
           return result;
         }
       }
-      else if ( v17 )
+      else if ( Status )
       {
         return result;
       }
-      *v6 = result;
+      v6->Status = result;
     }
   }
   return result;

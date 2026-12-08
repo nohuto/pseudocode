@@ -25,14 +25,14 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
   AutoBoost *v8; // rax
   void *v9; // rdx
   AutoBoost *v10; // rbx
-  __int64 *v11; // rax
+  unsigned __int64 v11; // rax
   unsigned __int64 v12; // r12
   size_t v13; // rbx
   unsigned int v14; // ebx
   unsigned __int64 v16; // rcx
   volatile void *v17; // rdx
-  char *v18; // rcx
-  __int64 *Pool2; // rax
+  volatile void *v18; // rcx
+  PVOID Pool2; // rax
   char v20; // [rsp+50h] [rbp+8h]
 
   v20 = 0;
@@ -80,7 +80,7 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
       v14 = -1073741790;
       goto LABEL_16;
     }
-    v11 = *(__int64 **)(a1 + 8);
+    v11 = *(_QWORD *)(a1 + 8);
     if ( (v6 & 1) != 0 )
     {
       if ( !v11 )
@@ -88,13 +88,13 @@ __int64 __fastcall PopBlackBoxUpdate(__int64 a1, char a2)
         goto LABEL_33;
       }
       v12 = *(_QWORD *)(a1 + 16);
-      v16 = (unsigned __int64)v11 + v12;
-      if ( (unsigned __int64)v11 + v12 < v12 )
+      v16 = v11 + v12;
+      if ( v11 + v12 < v12 )
       {
         v14 = -1073741675;
         goto LABEL_16;
       }
-      if ( v16 > *(unsigned __int64 *)((char *)&PopBlackBoxEntries + v5 + 96) )
+      if ( v16 > *(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 96) )
       {
 LABEL_33:
         v14 = -1073741811;
@@ -120,23 +120,23 @@ LABEL_33:
     {
       v12 = 0LL;
       v13 = 4096LL;
-      if ( (unsigned __int64)v11 < 0x1000 )
+      if ( v11 < 0x1000 )
       {
         v13 = *(_QWORD *)(a1 + 8);
       }
-      *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v5 + 96) = (__int64 (*)[2])v11;
-      *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v5 + 88) = (__int64 (*)[2])v13;
+      *(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 96) = v11;
+      *(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 88) = v13;
     }
-    if ( *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v5 + 80)
-      || (Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1000uLL, ' meM'),
-          (*(__int64 (**)[2])((char *)&PopBlackBoxEntries + v5 + 80) = (__int64 (*)[2])Pool2) != 0LL) )
+    if ( *(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 80)
+      || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1000uLL, ' meM'),
+          (*(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 80) = Pool2) != 0LL) )
     {
-      *(__int64 (**)[2])((char *)&PopBlackBoxEntries + v5 + 72) = (__int64 (*)[2])(*(_QWORD *)&SharedUserData.InterruptTime.LowPart
-                                                                                 - SharedUserData.InterruptTimeBias);
+      *(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 72) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart
+                                                         - SharedUserData.InterruptTimeBias;
       if ( v13 )
       {
         v17 = *(volatile void **)a1;
-        v18 = *(char **)((char *)&PopBlackBoxEntries + v5 + 80) + v12;
+        v18 = (volatile void *)(v12 + *(_QWORD *)((char *)&PopBlackBoxEntries + v5 + 80));
         if ( a2 )
         {
           RtlCopyFromUser(v18, v17, v13);

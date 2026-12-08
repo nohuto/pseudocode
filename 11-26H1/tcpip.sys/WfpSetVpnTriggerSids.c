@@ -52,8 +52,8 @@ __int64 WfpSetVpnTriggerSids(__int64 a1, __int64 a2, _QWORD *a3, ...)
   char v30; // [rsp+A0h] [rbp+48h]
   ULONG DestinationSidLength; // [rsp+B0h] [rbp+58h]
   __int64 v33; // [rsp+B8h] [rbp+60h] BYREF
-  va_list va; // [rsp+B8h] [rbp+60h]
   va_list va1; // [rsp+C0h] [rbp+68h] BYREF
+  va_list va; // [rsp+B8h] [rbp+60h]
 
   va_start(va1, a3);
   va_start(va, a3);

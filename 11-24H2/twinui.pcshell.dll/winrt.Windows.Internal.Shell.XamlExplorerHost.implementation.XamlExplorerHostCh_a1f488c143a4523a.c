@@ -20,7 +20,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
         __int64 a1,
         __int64 a2)
 {
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   __int64 *v5; // rbx
   _QWORD *v6; // rdi
   __int64 v7; // rcx
@@ -39,8 +39,8 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
   __int64 v21; // [rsp+80h] [rbp+20h] BYREF
   __int64 v22; // [rsp+90h] [rbp+30h] BYREF
 
-  v4 = (__int64 *)winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v21);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 32), v4);
+  v4 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v21);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 32), v4);
   if ( v21 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v21);

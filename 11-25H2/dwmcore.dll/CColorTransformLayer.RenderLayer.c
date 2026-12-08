@@ -31,7 +31,7 @@ __int64 __fastcall CColorTransformLayer::RenderLayer(CColorTransformLayer *this,
   __m128 v16; // xmm4
   __m128 v17; // xmm5
   __m128 v18; // xmm6
-  __int64 (__fastcall *v19)(__int64, __int64); // rax
+  __int64 (__fastcall *v19)(__int64, struct D2D_RECT_F *); // rax
   __int64 PixelFormatInfo; // rax
   struct ID2D1Effect *v21; // rdi
   signed __int32 v22; // eax
@@ -127,14 +127,14 @@ LABEL_24:
   v40 = _mm_shuffle_ps(v18, v18, 170).m128_u32[0];
   v42 = _mm_shuffle_ps(v15, v15, 85).m128_u32[0];
   v43 = _mm_shuffle_ps(v15, v15, 170).m128_u32[0];
-  v19 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v12 + 24LL);
+  v19 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *))(*(_QWORD *)v12 + 24LL);
   if ( v19 == CRenderTargetBitmap::GetPixelFormatInfo )
   {
-    PixelFormatInfo = CRenderTargetBitmap::GetPixelFormatInfo(v12, (__int64)&v38);
+    PixelFormatInfo = CRenderTargetBitmap::GetPixelFormatInfo(v12, &v38);
   }
   else
   {
-    PixelFormatInfo = v19(v12, (__int64)&v38);
+    PixelFormatInfo = v19(v12, &v38);
   }
   if ( *(_DWORD *)(PixelFormatInfo + 4) == 3 )
   {

@@ -43,7 +43,7 @@ __int64 __fastcall NtUserSetSysColors(__int64 a1, const volatile void *a2, const
   __int64 v20; // rcx
   const struct tagUIPI_INFO *v21; // r9
   char v22; // al
-  __int64 v23; // rcx
+  char *v23; // rcx
   __int64 v24; // rbx
   char *v25; // rax
   __int64 v26; // rcx
@@ -93,17 +93,17 @@ __int64 __fastcall NtUserSetSysColors(__int64 a1, const volatile void *a2, const
         {
           ExRaiseDatatypeMisalignment();
         }
-        v23 = (__int64)a2 + v24;
+        v23 = (char *)a2 + v24;
         if ( v24 )
         {
           if ( ((PsGetCurrentProcessWow64Process(v23) == 0 ? 3 : 0) & (unsigned __int8)a3) != 0 )
           {
             ExRaiseDatatypeMisalignment();
           }
-          v23 = (__int64)a3 + v24;
+          v23 = (char *)a3 + v24;
         }
       }
-      v25 = (char *)Win32AllocPoolWithQuotaZInitImpl(v23, 4 * v7, 1919120213LL);
+      v25 = (char *)Win32AllocPoolWithQuotaZInitImpl((__int64)v23, 4 * v7, 1919120213LL);
       v8 = v25;
       if ( !v25 )
       {

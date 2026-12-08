@@ -15,7 +15,7 @@
 __int64 __fastcall MiCleanSection(unsigned __int64 a1, unsigned __int8 a2, char a3)
 {
   int v5; // esi
-  BOOL v6; // r12d
+  _BOOL8 v6; // r12
   _QWORD *v8; // rcx
   __int128 *v9; // rdi
   KIRQL v10; // al

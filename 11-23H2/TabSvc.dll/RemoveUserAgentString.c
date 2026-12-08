@@ -16,11 +16,13 @@ __int64 __fastcall RemoveUserAgentString(REGSAM samDesired)
          L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\5.0\\User Agent\\Post Platform\\Tablet PC 2.0",
          samDesired,
          0);
-  if ( v1 && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( v1
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v3 = v1;
     WPP_SF_sD(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x15u,
       (__int64)&WPP_f79c4a7dc4b1377fcdf65dcd386ba367_Traceguids,
       "PENSERVICE_RemoveUserAgentString",

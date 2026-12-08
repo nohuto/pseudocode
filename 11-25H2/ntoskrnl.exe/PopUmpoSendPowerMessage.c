@@ -29,17 +29,20 @@
 
 __int64 __fastcall PopUmpoSendPowerMessage(_DWORD *Src, size_t Size, char a3)
 {
-  int v6; // ebp
+  __int64 v3; // r9
+  __int64 v7; // r15
+  int v8; // ebp
   _PORT_MESSAGE *ReceiveMessage; // rdi
-  NTSTATUS v8; // eax
-  NTSTATUS v9; // ebx
-  PVOID v11; // rcx
+  NTSTATUS v10; // eax
+  NTSTATUS v11; // ebx
+  PVOID v13; // rcx
   _ALPC_CONTEXT_ATTR *MessageAttribute; // rax
   ULONG_PTR BufferLength[2]; // [rsp+40h] [rbp-E8h] BYREF
   _ALPC_MESSAGE_ATTRIBUTES Buffer; // [rsp+50h] [rbp-D8h] BYREF
 
   BufferLength[0] = 0LL;
-  v6 = -1073741823;
+  v7 = v3;
+  v8 = -1073741823;
   ReceiveMessage = (_PORT_MESSAGE *)ExAllocatePool2(POOL_FLAG_PAGED, 0x1000uLL, 'opmU');
   if ( !ReceiveMessage )
   {
@@ -50,7 +53,7 @@ __int64 __fastcall PopUmpoSendPowerMessage(_DWORD *Src, size_t Size, char a3)
   {
     if ( Size > 0xFD8 )
     {
-      v9 = STATUS_BUFFER_OVERFLOW;
+      v11 = STATUS_BUFFER_OVERFLOW;
     }
     else
     {
@@ -63,52 +66,52 @@ __int64 __fastcall PopUmpoSendPowerMessage(_DWORD *Src, size_t Size, char a3)
         _InterlockedIncrement(&PopUmpoSyncEventInProgress);
         if ( PopUmpoSyncEventInProgress > 0 )
         {
-          v11 = PopConnectedUmpoProcess;
+          v13 = PopConnectedUmpoProcess;
         }
         else
         {
-          v11 = 0LL;
+          v13 = 0LL;
         }
         if ( *Src == 13 || *Src == 7 )
         {
-          v6 = PopPushPowerStateTransitionRecord((__int64)v11, (__int64)KeGetCurrentThread());
+          v8 = PopPushPowerStateTransitionRecord((__int64)v13, (__int64)KeGetCurrentThread());
         }
         memset_0(&Buffer, 0, 0xA0uLL);
         BufferLength[0] = 4096LL;
-        v9 = ZwAlpcSendWaitReceivePort(
-               PopAlpcClientPort,
-               0x20000u,
-               ReceiveMessage,
-               0LL,
-               ReceiveMessage,
-               BufferLength,
-               &Buffer,
-               0LL);
-        if ( v6 >= 0 )
+        v11 = ZwAlpcSendWaitReceivePort(
+                PopAlpcClientPort,
+                0x20000u,
+                ReceiveMessage,
+                0LL,
+                ReceiveMessage,
+                BufferLength,
+                &Buffer,
+                0LL);
+        if ( v8 >= 0 )
         {
           PoDelistPowerStateTransitionBlocker();
         }
         _InterlockedDecrement(&PopUmpoSyncEventInProgress);
-        if ( v9 < 0 )
+        if ( v11 < 0 )
         {
           goto LABEL_7;
         }
         MessageAttribute = (_ALPC_CONTEXT_ATTR *)AlpcGetMessageAttribute(&Buffer, 0x20000000u);
-        v8 = PopUmpoProcessMessage(ReceiveMessage, MessageAttribute);
+        v10 = PopUmpoProcessMessage(ReceiveMessage, MessageAttribute, v7);
       }
       else
       {
-        v8 = ZwAlpcSendWaitReceivePort(PopAlpcClientPort, 0x10000u, ReceiveMessage, 0LL, 0LL, 0LL, 0LL, 0LL);
+        v10 = ZwAlpcSendWaitReceivePort(PopAlpcClientPort, 0x10000u, ReceiveMessage, 0LL, 0LL, 0LL, 0LL, 0LL);
       }
-      v9 = v8;
+      v11 = v10;
     }
   }
   else
   {
-    v9 = STATUS_INVALID_PORT_HANDLE;
+    v11 = STATUS_INVALID_PORT_HANDLE;
   }
 LABEL_7:
   PopReleaseUmpoPushLock();
   ExFreePoolWithTag(ReceiveMessage, 0);
-  return (unsigned int)v9;
+  return (unsigned int)v11;
 }

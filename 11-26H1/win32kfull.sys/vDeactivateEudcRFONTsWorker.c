@@ -9,7 +9,7 @@
  *     ?prfntActive@PDEVOBJ@@QEBAPEAU_LIST_ENTRY@@XZ
  */
 
-__int64 __fastcall vDeactivateEudcRFONTsWorker(__int64 a1, _QWORD *a2, __int64 a3, __int64 *a4)
+__int64 __fastcall vDeactivateEudcRFONTsWorker(__int64 a1, _QWORD *a2, __int64 a3, struct _LIST_ENTRY *a4)
 {
   __int64 result; // rax
   int *i; // rbx
@@ -20,8 +20,8 @@ __int64 __fastcall vDeactivateEudcRFONTsWorker(__int64 a1, _QWORD *a2, __int64 a
   _LIST_ENTRY *v13; // r9
   _LIST_ENTRY *Blink; // rcx
   int v15; // eax
-  _QWORD *v16; // r9
-  __int64 v17; // rax
+  _LIST_ENTRY *v16; // r9
+  _LIST_ENTRY *Flink; // rax
   __int64 v18; // [rsp+30h] [rbp+8h] BYREF
 
   v18 = a1;
@@ -51,15 +51,15 @@ LABEL_15:
         {
           v15 = PDEVOBJ::cInactive((PDEVOBJ *)&v18);
           PDEVOBJ::cInactive((PDEVOBJ *)&v18, v15 - 1);
-          v17 = *a4;
-          if ( *(__int64 **)(*a4 + 8) != a4 )
+          Flink = a4->Flink;
+          if ( a4->Flink->Blink != a4 )
           {
             goto LABEL_15;
           }
-          *v16 = v17;
-          v16[1] = a4;
-          *(_QWORD *)(v17 + 8) = v16;
-          *a4 = (__int64)v16;
+          v16->Flink = Flink;
+          v16->Blink = a4;
+          Flink->Blink = v16;
+          a4->Flink = v16;
         }
         else
         {

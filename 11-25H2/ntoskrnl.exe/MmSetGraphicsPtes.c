@@ -73,13 +73,13 @@ LABEL_40:
         if ( (Flink & 0x70) == 0x30 )
         {
           v14 = 1;
-          MiLockAweVadsExclusive((__int64)CurrentThread);
+          MiLockAweVadsExclusive(CurrentThread);
           AwePageSizeFromVa = MiGetAwePageSizeFromVa(a1);
           if ( !AwePageSizeFromVa )
           {
             v19 = -1073741585;
 LABEL_38:
-            MiUnlockAweVadsExclusive((__int64)CurrentThread);
+            MiUnlockAweVadsExclusive(CurrentThread);
             goto LABEL_40;
           }
 LABEL_18:

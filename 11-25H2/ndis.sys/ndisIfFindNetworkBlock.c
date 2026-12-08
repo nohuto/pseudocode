@@ -16,15 +16,17 @@
 
 struct _NDIS_IF_NETWORK_BLOCK *__fastcall ndisIfFindNetworkBlock(const struct _GUID *a1)
 {
-  __int64 *i; // rbx
+  struct _NDIS_IF_NETWORK_BLOCK *i; // rbx
   int v3; // eax
 
-  for ( i = (__int64 *)qword_140132CD0; i != &qword_140132CD0; i = (__int64 *)*i )
+  for ( i = (struct _NDIS_IF_NETWORK_BLOCK *)qword_140132CD0;
+        i != (struct _NDIS_IF_NETWORK_BLOCK *)&qword_140132CD0;
+        i = *(struct _NDIS_IF_NETWORK_BLOCK **)i )
   {
-    v3 = ndisCompareGuid((__int64)(i + 4), (__int64)a1);
+    v3 = ndisCompareGuid((__int64)i + 32, a1);
     if ( !v3 )
     {
-      return (struct _NDIS_IF_NETWORK_BLOCK *)i;
+      return i;
     }
     if ( v3 > 0 )
     {

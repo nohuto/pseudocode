@@ -465,7 +465,7 @@
  *     HvlNotifyLongSpinWait
  */
 
-__int64 __fastcall KeYieldProcessorEx(unsigned int *a1)
+__int64 __fastcall KeYieldProcessorEx(_KSCHEDULING_GROUP_POLICY *a1)
 {
   __int64 result; // rax
   __int64 i; // rdx
@@ -473,7 +473,7 @@ __int64 __fastcall KeYieldProcessorEx(unsigned int *a1)
   __int64 v4; // r8
 
   if ( !a1
-    || (++*a1, (*a1 & HvlLongSpinCountMask) != 0)
+    || (++a1->Value, (a1->Value & HvlLongSpinCountMask) != 0)
     || (result = (unsigned int)HvlEnlightenments, (HvlEnlightenments & 0x40) == 0) )
   {
 LABEL_3:
@@ -493,17 +493,17 @@ LABEL_3:
           v4 = *(_QWORD *)(v3 + 36728);
           if ( !v4 )
           {
-            return HvlNotifyLongSpinWait(*a1);
+            return HvlNotifyLongSpinWait(a1->Value);
           }
           result = *(unsigned __int8 *)(v4 + 65);
           if ( !(_BYTE)result || !*(_BYTE *)(v4 + 64) )
           {
-            return HvlNotifyLongSpinWait(*a1);
+            return HvlNotifyLongSpinWait(a1->Value);
           }
         }
       }
       goto LABEL_3;
     }
   }
-  return HvlNotifyLongSpinWait(*a1);
+  return HvlNotifyLongSpinWait(a1->Value);
 }

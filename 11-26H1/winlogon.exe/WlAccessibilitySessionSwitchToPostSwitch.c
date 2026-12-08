@@ -13,22 +13,18 @@ void __fastcall WlAccessibilitySessionSwitchToPostSwitch(struct _WLSM_GLOBAL_CON
 {
   int started; // eax
 
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x6Eu, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x6Eu, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids);
   }
   started = WlAccessibilitypStartProcessInAtJob(a1, (char *)L"atbroker.exe /SessionTransit", a3, 0);
   if ( started
-    && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x6Fu,
-      (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids,
-      started);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x6Fu, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, started);
   }
 }

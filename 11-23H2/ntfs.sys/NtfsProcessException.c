@@ -96,8 +96,8 @@
 __int64 __fastcall NtfsProcessException(__int64 a1, _IRP *a2, unsigned int a3)
 {
   __int64 v3; // r14
-  __int64 v4; // r12
-  int v5; // esi
+  unsigned __int64 v4; // r12
+  unsigned int v5; // esi
   __int64 v6; // rdi
   unsigned int *v7; // r15
   _LIST_ENTRY *TopLevelIrpContext; // rax
@@ -157,7 +157,7 @@ __int64 __fastcall NtfsProcessException(__int64 a1, _IRP *a2, unsigned int a3)
   _QWORD *v63; // [rsp+90h] [rbp-78h]
   _QWORD *v64; // [rsp+98h] [rbp-70h] BYREF
   _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+A0h] [rbp-68h]
-  __int64 v66; // [rsp+A8h] [rbp-60h]
+  unsigned __int64 v66; // [rsp+A8h] [rbp-60h]
   __int64 v67; // [rsp+110h] [rbp+8h]
   unsigned int v70; // [rsp+120h] [rbp+18h]
   char v71; // [rsp+128h] [rbp+20h] BYREF

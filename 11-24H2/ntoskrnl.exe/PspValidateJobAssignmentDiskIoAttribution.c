@@ -6,7 +6,7 @@
  *     PspIsSetJobIoAttribution
  */
 
-bool __fastcall PspValidateJobAssignmentDiskIoAttribution(__int64 a1, __int64 a2, int a3)
+bool __fastcall PspValidateJobAssignmentDiskIoAttribution(_EJOB *a1, __int64 a2, int a3)
 {
   __int64 i; // rax
 
@@ -20,10 +20,10 @@ bool __fastcall PspValidateJobAssignmentDiskIoAttribution(__int64 a1, __int64 a2
     {
       if ( *(_DWORD *)(i + 1580) )
       {
-        return !*(_DWORD *)(a1 + 1580) && PspIsSetJobIoAttribution((unsigned __int64 *)a1, a2, 0) == 0;
+        return !a1->DiskIoAttributionRefCount && PspIsSetJobIoAttribution((unsigned __int64 *)a1, a2, 0) == 0;
       }
     }
     return 1;
   }
-  return !*(_DWORD *)(a1 + 1580) && PspIsSetJobIoAttribution((unsigned __int64 *)a1, a2, 0) == 0;
+  return !a1->DiskIoAttributionRefCount && PspIsSetJobIoAttribution((unsigned __int64 *)a1, a2, 0) == 0;
 }

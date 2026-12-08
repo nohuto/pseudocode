@@ -17,7 +17,7 @@ __int64 __fastcall CAnimatedTransitionVisual::Translate2D(
   float v6; // eax
   int *v7; // rax
   __int64 v8; // r8
-  int v9; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v9; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *((float *)a2 + 5);
   v3 = (float *)((char *)a2 + 24);

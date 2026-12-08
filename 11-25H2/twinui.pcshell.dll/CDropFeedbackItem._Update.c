@@ -19,7 +19,7 @@
 
 __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int64 *a3)
 {
-  int v3; // edi
+  ULONG v3; // edi
   int v5; // ecx
   unsigned int v8; // r14d
   int v9; // ecx
@@ -32,7 +32,7 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   HWND v16; // rdx
   __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 *v19; // rcx
+  _EVENT_DATA_DESCRIPTOR *v19; // rcx
   __int64 v20; // rcx
   __int64 v21; // rdx
   int v22; // r10d
@@ -42,12 +42,11 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   __int64 v26; // rcx
   __int64 v27; // rcx
   bool v29; // [rsp+40h] [rbp-39h] BYREF
-  __int64 v30; // [rsp+48h] [rbp-31h] BYREF
-  int v31; // [rsp+50h] [rbp-29h]
-  __int128 v32; // [rsp+60h] [rbp-19h] BYREF
-  struct tagRECT v33; // [rsp+70h] [rbp-9h] BYREF
+  _EVENT_DATA_DESCRIPTOR v30; // [rsp+48h] [rbp-31h] BYREF
+  __int128 v31; // [rsp+60h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR v32; // [rsp+70h] [rbp-9h] BYREF
   tagPOINT Points[2]; // [rsp+80h] [rbp+7h] BYREF
-  struct tagRECT v35; // [rsp+90h] [rbp+17h] BYREF
+  struct tagRECT v34; // [rsp+90h] [rbp+17h] BYREF
 
   v3 = 0;
   v5 = *(_DWORD *)(a1 + 68);
@@ -55,30 +54,30 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   if ( !v5 )
   {
     v29 = 0;
-    *((_QWORD *)&v32 + 1) = &v29;
-    *(_QWORD *)&v32 = a1;
+    *((_QWORD *)&v31 + 1) = &v29;
+    *(_QWORD *)&v31 = a1;
     if ( a2 == 6 )
     {
-      v30 = 0LL;
+      v30.Ptr = 0LL;
       Points[0] = (tagPOINT)a1;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)Points);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v30);
-      *(_QWORD *)&v33.left = a1;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v33.left);
-      *(_QWORD *)&v32 = a1;
-      *((_QWORD *)&v32 + 1) = &v29;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)Points);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
+      v32.Ptr = a1;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v32);
+      *(_QWORD *)&v31 = a1;
+      *((_QWORD *)&v31 + 1) = &v29;
       if ( (int)DCompThumbnailHelpers::DCompThumbnail_MakeAnimationHandler__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_56efceb929603a68680b7e7e2fb7301f___(
-                  &v32,
-                  (__int64 *)&v33.left,
+                  &v31,
+                  (__int64 *)&v32,
                   (__int64)a3,
                   &v30) >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD, __int64, __int64))(**(_QWORD **)(a1 + 184) + 128LL))(
+        (*(void (__fastcall **)(_QWORD, __int64, ULONGLONG))(**(_QWORD **)(a1 + 184) + 128LL))(
           *(_QWORD *)(a1 + 184),
           6LL,
-          v30);
+          v30.Ptr);
       }
-      v19 = (__int64 *)Points;
+      v19 = (_EVENT_DATA_DESCRIPTOR *)Points;
     }
     else
     {
@@ -94,10 +93,10 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
             - *(_DWORD *)(a1 + 124);
         v29 = v23 * v23 + (v24 + v22) * (v24 + v22) < 10;
         *(_OWORD *)(a1 + 140) = *(_OWORD *)(a1 + 124);
-        v33 = 0LL;
-        CDropFeedbackItem::_ZoomRect(a1, 1, &v33);
-        v25 = (unsigned int)(v33.bottom - v33.top);
-        if ( *(_DWORD *)(a1 + 132) - *(_DWORD *)(a1 + 124) != v33.right - v33.left
+        v32 = 0LL;
+        CDropFeedbackItem::_ZoomRect(a1, 1, (struct tagRECT *)&v32);
+        v25 = v32.Reserved - HIDWORD(v32.Ptr);
+        if ( *(_DWORD *)(a1 + 132) - *(_DWORD *)(a1 + 124) != v32.Size - LODWORD(v32.Ptr)
           || *(_DWORD *)(a1 + 136) - *(_DWORD *)(a1 + 128) != (_DWORD)v25 )
         {
           v3 = 1;
@@ -108,23 +107,23 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
           a2,
           0LL);
         Points[0] = (tagPOINT)a1;
-        Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)Points);
-        v30 = a1;
+        Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)Points);
+        v30.Ptr = a1;
         Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v30);
         v26 = *(_QWORD *)(a1 + 184);
-        v31 = v3;
+        v30.Size = v3;
         DCompThumbnailHelpers::DCompThumbnail_SetRectWithPreAndPostCallbacks__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_2d92cd2f02e6c81ca22f9b884cbeb9cb___(
           v26,
-          (__int64)&v33,
+          (__int64)&v32,
           a2,
-          &v32,
+          &v31,
           (__int64)&v30,
           a3);
-        v35 = 0LL;
-        CDropFeedbackItem::_ZoomRect(a1, 0, &v35);
+        v34 = 0LL;
+        CDropFeedbackItem::_ZoomRect(a1, 0, &v34);
         (*(void (__fastcall **)(_QWORD, struct tagRECT *, _QWORD, _QWORD))(**(_QWORD **)(a1 + 184) + 40LL))(
           *(_QWORD *)(a1 + 184),
-          &v35,
+          &v34,
           a2,
           0LL);
         *(_BYTE *)(a1 + 157) = 1;
@@ -134,33 +133,33 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
             v27,
             &DropFeedbackItem_Update_Info,
             *(unsigned int *)(a1 + 32),
-            v33.left,
-            v33.top,
-            v33.right,
-            v33.bottom);
+            v32.Ptr,
+            SBYTE4(v32.Ptr),
+            v32.Size,
+            v32.Type);
         }
         Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)Points);
         return v8;
       }
-      v30 = 0LL;
-      *(_QWORD *)&v33.left = a1;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v33.left);
+      v30.Ptr = 0LL;
+      v32.Ptr = a1;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v32);
       Points[0] = (tagPOINT)a1;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)Points);
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)Points);
       v20 = *(_QWORD *)(a1 + 184);
-      *((_QWORD *)&v32 + 1) = &v29;
-      *(_QWORD *)&v32 = a1;
+      *((_QWORD *)&v31 + 1) = &v29;
+      *(_QWORD *)&v31 = a1;
       DCompThumbnailHelpers::DCompThumbnail_SetOpacityWithPreAndPostCallbacks__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_d7ed0ff1ab0fb52f1367a70480edc44d___(
         v20,
         v21,
         a2,
-        &v32,
+        &v31,
         (__int64 *)Points,
         (__int64)a3);
-      v19 = (__int64 *)&v33;
+      v19 = &v32;
     }
-    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(v19);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v30);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)v19);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
     return v8;
   }
   v9 = v5 - 1;

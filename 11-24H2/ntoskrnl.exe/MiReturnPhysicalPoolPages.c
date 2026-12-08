@@ -29,7 +29,7 @@ __int64 __fastcall MiReturnPhysicalPoolPages(__int64 a1, char a2)
   __int64 DemandZeroPte; // rdi
   int v9; // r10d
   unsigned __int8 CurrentIrql; // r15
-  __int64 v11; // rdx
+  int v11; // edx
   __int64 *v12; // rsi
   __int64 v13; // r10
   unsigned int v14; // r14d
@@ -128,7 +128,7 @@ __int64 __fastcall MiReturnPhysicalPoolPages(__int64 a1, char a2)
       }
       else
       {
-        MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v12 + 0x44000000000LL) >> 4));
+        MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v12 + 0x44000000000LL) >> 4), 2);
         *(_QWORD *)&v23 = v23 + 1;
         ++*((_QWORD *)&v24 + 1);
         v13 = 0LL;
@@ -140,8 +140,7 @@ __int64 __fastcall MiReturnPhysicalPoolPages(__int64 a1, char a2)
       }
       if ( KiIrqlFlags != (_DWORD)v13 )
       {
-        LOBYTE(v11) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         LODWORD(v13) = 0;
       }
       __writecr8(CurrentIrql);
@@ -161,8 +160,7 @@ LABEL_14:
     }
     if ( KiIrqlFlags != (_DWORD)v13 )
     {
-      LOBYTE(v11) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
     if ( v6 )

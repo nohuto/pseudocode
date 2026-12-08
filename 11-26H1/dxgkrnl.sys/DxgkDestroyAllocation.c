@@ -54,7 +54,7 @@ __int64 __fastcall DxgkDestroyAllocation(volatile void *Source)
   {
     v19 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&ActivityId, 2006);
+  DXGETWPROFILER_BASE_PushProfilerEntry(&ActivityId, 2006);
   Current = DXGPROCESS::GetCurrent(v6, v5);
   if ( Current )
   {

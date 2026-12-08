@@ -80,12 +80,12 @@ PVOID __fastcall TcpTcbReceive(char *a1, unsigned __int64 a2, __int64 *a3, __int
   _QWORD *v31; // r14
   _QWORD *p_i; // r15
   _QWORD *v33; // rbx
-  __int64 (__fastcall *v34)(PVOID); // r12
+  void (__fastcall *v34)(unsigned int *, __int64, __int64); // r12
   unsigned __int64 v35; // r9
   const wchar_t *v36; // rdx
   _QWORD *v37; // rdi
   _QWORD *v38; // r13
-  __int64 (__fastcall *v39)(PVOID); // r9
+  void (__fastcall *v39)(unsigned int *, __int64, __int64); // r9
   __int64 v40; // r8
   volatile signed __int32 *v41; // rbx
   unsigned __int64 v42; // rbx
@@ -219,7 +219,7 @@ PVOID __fastcall TcpTcbReceive(char *a1, unsigned __int64 a2, __int64 *a3, __int
   __int64 v171; // [rsp+20h] [rbp-E0h]
   int v172[2]; // [rsp+28h] [rbp-D8h]
   int v173[2]; // [rsp+28h] [rbp-D8h]
-  int v174[2]; // [rsp+28h] [rbp-D8h]
+  __int64 v174; // [rsp+28h] [rbp-D8h]
   __int64 v175; // [rsp+30h] [rbp-D0h]
   __int64 v176; // [rsp+38h] [rbp-C8h]
   __int64 v177; // [rsp+40h] [rbp-C0h]
@@ -308,7 +308,7 @@ PVOID __fastcall TcpTcbReceive(char *a1, unsigned __int64 a2, __int64 *a3, __int
       v211 = 0LL;
       if ( (unk_1402338A3 & 0x10) != 0 )
       {
-        *(_QWORD *)v174 = *a3;
+        v174 = *a3;
         v211 = a2;
         McTemplateK0pqp_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
@@ -316,7 +316,7 @@ PVOID __fastcall TcpTcbReceive(char *a1, unsigned __int64 a2, __int64 *a3, __int
           (const GUID *)&v211,
           a2,
           2,
-          *(_QWORD *)v174);
+          v174);
       }
     }
     LODWORD(v13) = HIDWORD(KeGetPcr()[1].LockArray);
@@ -1423,7 +1423,7 @@ LABEL_39:
           McTemplateK0pzqqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, (__int64)L"normal", (const GUID *)&v217);
         }
       }
-      v39 = (__int64 (__fastcall *)(PVOID))v38[4];
+      v39 = (void (__fastcall *)(unsigned int *, __int64, __int64))v38[4];
       if ( (v37[9] & 8) != 0 )
       {
         if ( v34 != v39 )
@@ -1436,7 +1436,7 @@ LABEL_39:
             i = 0LL;
             p_i = &i;
           }
-          v34 = (__int64 (__fastcall *)(PVOID))v38[4];
+          v34 = (void (__fastcall *)(unsigned int *, __int64, __int64))v38[4];
         }
         v37[8] -= v37[3];
         *p_i = v37 + 5;
@@ -1480,7 +1480,7 @@ LABEL_39:
     {
       *p_i = 0LL;
       v43 = i;
-      v34(i);
+      ((void (__fastcall *)(_QWORD *))v34)(i);
       do
       {
         v44 = v43[5];

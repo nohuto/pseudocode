@@ -15,7 +15,7 @@
 _DWORD *__fastcall NtfsAllocateRestartTableFromIndex(__int64 a1, __int64 a2, unsigned int a3)
 {
   __int64 v3; // rsi
-  unsigned __int16 **v4; // r8
+  __int64 v4; // r8
   unsigned __int16 *v6; // rbx
   __int16 v8; // r9
   unsigned __int16 **v9; // rdi
@@ -33,7 +33,7 @@ _DWORD *__fastcall NtfsAllocateRestartTableFromIndex(__int64 a1, __int64 a2, uns
   unsigned __int16 v21; // ax
 
   v3 = a3;
-  v4 = (unsigned __int16 **)(a2 + 208);
+  v4 = a2 + 208;
   v6 = *(unsigned __int16 **)(a2 + 208);
   v8 = v6[3] & 1;
   if ( v8 )
@@ -44,9 +44,9 @@ _DWORD *__fastcall NtfsAllocateRestartTableFromIndex(__int64 a1, __int64 a2, uns
       {
         goto LABEL_13;
       }
-      v4 = (unsigned __int16 **)(a2 + 208);
+      v4 = a2 + 208;
     }
-    v9 = v4;
+    v9 = (unsigned __int16 **)v4;
   }
   else
   {

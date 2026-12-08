@@ -68,7 +68,9 @@ void __fastcall CVirtualTouchpadExperienceManager::DismissRequested__ResumeCoro_
       }
       goto LABEL_10;
     }
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v2 + 16), &_ImageBase.unused);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference(
+      (Microsoft::WRL::Details *)(2 * v2 + 16),
+      (volatile int *)&_ImageBase);
 LABEL_10:
     *(_QWORD *)(a1 + 24) = v1 + 880;
     *(_QWORD *)(a1 + 32) = 0LL;
@@ -89,7 +91,7 @@ LABEL_15:
       }
       LOBYTE(v5) = 1;
       winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-        (__int64 *)(a1 + 64),
+        (struct IUnknown *)(a1 + 64),
         v5);
       if ( *(_QWORD *)(a1 + 16) )
       {

@@ -17,7 +17,7 @@ __int64 __fastcall AMLIPauseInterpreter(_QWORD *a1)
   _QWORD *v5; // rax
 
   dword_14008BD48 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( a1[2] )
   {
     v3 = KeAcquireSpinLockRaiseToDpc(&SpinLock);

@@ -46,11 +46,11 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
   __int64 v10; // r10
   __int64 v11; // rdx
   unsigned __int64 v12; // rbx
-  __int64 NextThread; // rbx
+  _KTHREAD *NextThread; // rbx
   unsigned __int64 updated; // rax
   struct _KPRCB *v15; // rcx
   unsigned __int64 CycleTime; // r14
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   __int64 v18; // rdx
   unsigned __int64 v19; // rcx
   char v20; // r14
@@ -58,7 +58,7 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
   __int64 v22; // rdx
   __int64 v23; // r8
   unsigned int v24; // r8d
-  struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
+  _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
   char v26; // bl
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *RescheduleContextEntryForPrcb; // rax
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *v28; // r9
@@ -68,21 +68,20 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
   struct _SINGLE_LIST_ENTRY *Next; // rbx
   char v33; // r15
   unsigned int v34; // ebx
-  unsigned __int32 v35; // eax
-  __int64 v36; // rdx
-  unsigned __int32 v37; // ett
+  signed __int32 v35; // eax
+  signed __int32 v36; // ett
   unsigned int j; // r15d
   unsigned int i; // edx
-  struct _KI_RESCHEDULE_CONTEXT_ENTRY *v40; // r8
+  struct _KI_RESCHEDULE_CONTEXT_ENTRY *v39; // r8
+  char v40; // al
   char v41; // al
-  char v42; // al
-  unsigned __int64 v43; // [rsp+78h] [rbp+48h] BYREF
-  struct _SINGLE_LIST_ENTRY v44; // [rsp+80h] [rbp+50h] BYREF
-  unsigned __int64 v45; // [rsp+88h] [rbp+58h] BYREF
+  unsigned __int64 v42; // [rsp+78h] [rbp+48h] BYREF
+  struct _SINGLE_LIST_ENTRY v43; // [rsp+80h] [rbp+50h] BYREF
+  struct _SINGLE_LIST_ENTRY v44; // [rsp+88h] [rbp+58h] BYREF
 
   v2 = a1;
-  v44.Next = 0LL;
-  v43 = 0LL;
+  v43.Next = 0LL;
+  v42 = 0LL;
   if ( (a1 & 0xFFFFFFFC) != 0 )
   {
     return (unsigned int)-1073741811;
@@ -97,16 +96,15 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
   __writecr8(2uLL);
   if ( KiIrqlFlags )
   {
-    LOBYTE(a2) = 2;
-    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
+    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   v8 = KeGetCurrentPrcb();
   if ( (v8->ReadySummary || v8->SharedReadyQueue->ReadySummary)
     && ((v2 & 2) == 0
      || (*((_DWORD *)&CurrentThread->0 + 1) & 0x400000) == 0
-     || KiVpBackingThreadYieldExecution((__int64)CurrentThread)) )
+     || KiVpBackingThreadYieldExecution(CurrentThread)) )
   {
-    KiAbProcessPreContextSwitch(CurrentThread, 0LL);
+    KiAbProcessPreContextSwitch(CurrentThread, 0);
     v9 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
     {
@@ -125,12 +123,12 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
       }
       while ( CurrentThread->ThreadLock );
     }
-    KiAcquirePrcbLocksForIsolationUnit((__int64)v8, 1, &v43);
+    KiAcquirePrcbLocksForIsolationUnit(v8, 1, &v42);
     if ( !v8->NextThread )
     {
       StaticRescheduleContext = v8->StaticRescheduleContext;
-      memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-      KiStartRescheduleContext((__int64)StaticRescheduleContext, &v43, (__int64)CurrentThread);
+      memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
+      KiStartRescheduleContext(StaticRescheduleContext, &v42, (__int64)CurrentThread);
       if ( (v2 & 1) == 0 || (v26 = 0, CurrentThread->Priority >= 16) )
       {
         v26 = 1;
@@ -152,30 +150,30 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
       {
         for ( i = 0; i < StaticRescheduleContext->ProcessorCount; ++i )
         {
-          v40 = (_KI_RESCHEDULE_CONTEXT_ENTRY *)((char *)StaticRescheduleContext->ProcessorEntries + 32 * i + 8 * i);
-          if ( v40 != v28 )
+          v39 = (_KI_RESCHEDULE_CONTEXT_ENTRY *)((char *)StaticRescheduleContext->ProcessorEntries + 32 * i + 8 * i);
+          if ( v39 != v28 )
           {
-            v41 = v40->AllCompareThreadStateFlags;
+            v40 = v39->AllCompareThreadStateFlags;
             if ( v26 )
             {
-              v42 = v41 | 0x10;
+              v41 = v40 | 0x10;
             }
             else
             {
-              v42 = v41 | 8;
+              v41 = v40 | 8;
             }
-            v40->AllCompareThreadStateFlags = v42;
-            v40->___u5[0] |= 2u;
+            v39->AllCompareThreadStateFlags = v41;
+            v39->___u5[0] |= 2u;
           }
         }
       }
-      KiSearchForNewThreadsForRescheduleContext(&StaticRescheduleContext->ProcessorCount, (__int64 *)&v44);
-      v31 = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, v8, 0, &v44);
-      Next = v44.Next;
+      KiSearchForNewThreadsForRescheduleContext(&StaticRescheduleContext->ProcessorCount, (__int64 *)&v43);
+      v31 = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, v8, 0, &v43);
+      Next = v43.Next;
       v33 = v31;
-      if ( v31 || v44.Next )
+      if ( v31 || v43.Next )
       {
-        KiReleasePrcbLocksForIsolationUnit((__int64 *)&v43);
+        KiReleasePrcbLocksForIsolationUnit((__int64 *)&v42);
         CurrentThread->ThreadLock = 0LL;
         if ( v33 )
         {
@@ -187,11 +185,11 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
               0LL,
               0LL);
           }
-          KiFlushSoftwareInterruptBatch((char *)&v8->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&v8->DeferredDispatchInterrupts);
         }
         if ( Next )
         {
-          KiReadyDeferredReadyList(v8, (__int64 *)&v44);
+          KiReadyDeferredReadyList(v8, &v43);
         }
         v34 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
@@ -211,24 +209,24 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
           }
           while ( CurrentThread->ThreadLock );
         }
-        KiAcquirePrcbLocksForIsolationUnit((__int64)v8, 0, &v43);
+        KiAcquirePrcbLocksForIsolationUnit(v8, 0, &v42);
       }
     }
     v10 = 0LL;
     v11 = 0LL;
-    v12 = v43 & 0xFFFFFFFFFFFFFFFEuLL;
-    v45 = v43 & 0xFFFFFFFFFFFFFFFEuLL;
-    if ( (v43 & 1) != 0 )
+    v12 = v42 & 0xFFFFFFFFFFFFFFFEuLL;
+    v44.Next = (struct _SINGLE_LIST_ENTRY *)(v42 & 0xFFFFFFFFFFFFFFFEuLL);
+    if ( (v42 & 1) != 0 )
     {
-      if ( (v43 & 1) == 1 )
+      if ( (v42 & 1) == 1 )
       {
         v10 = *(_QWORD *)(v12 + 36440) + 8LL;
         v11 = **(unsigned __int8 **)(v12 + 36440);
       }
-      KzReleaseAdditionalPrcbLocks(v10, v11, (__int64 *)&v45, 1);
-      v43 = v12;
+      KzReleaseAdditionalPrcbLocks(v10, v11, &v44, 1);
+      v42 = v12;
     }
-    NextThread = (__int64)v8->NextThread;
+    NextThread = v8->NextThread;
     if ( NextThread )
     {
       if ( v8->NestingLevel )
@@ -241,7 +239,7 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
         updated = KiUpdateTotalCyclesCurrentThread(v8, (__int64)CurrentThread, 0LL);
         v15 = KeGetCurrentPrcb();
         CycleTime = updated;
-        SchedulerAssist = (unsigned __int32 *)v15->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)v15->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -249,28 +247,26 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
           do
           {
             v36 = v35;
-            LODWORD(v36) = v35 & 0xFFDFFFFF;
-            v37 = v35;
-            v35 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v35 & 0xFFDFFFFF, v35);
+            v35 = _InterlockedCompareExchange(SchedulerAssist, v35 & 0xFFDFFFFF, v35);
           }
-          while ( v37 != v35 );
+          while ( v36 != v35 );
           if ( (v35 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v15, v36, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)v15);
           }
         }
         _enable();
       }
-      v19 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)CurrentThread);
+      v19 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(CurrentThread);
       if ( (*((_DWORD *)&CurrentThread->0 + 1) & 0x20) != 0 )
       {
         _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 5u);
       }
       CurrentThread->QuantumTarget = v19;
-      v20 = KiComputeNewPriority((__int64)CurrentThread, v18, 1);
+      v20 = KiComputeNewPriority(CurrentThread, v18, 1);
       if ( !KiUpdateVPBackingThreadPriority((ULONG_PTR)CurrentThread, 0LL, v21, 0) )
       {
-        KiUpdateThreadPriority(0LL, v22, (__int64)CurrentThread, v20, 0);
+        KiUpdateThreadPriority(0LL, v22, CurrentThread, v20, 0);
       }
       CurrentThread->ThreadLock = 0LL;
       v8->NextThread = 0LL;
@@ -278,23 +274,22 @@ __int64 __fastcall KeYieldExecution(int a1, __int64 a2)
       KiUpdatePriorityMatrixForRunningTransition(v8, NextThread);
       CurrentThread->WaitReason = 33;
       CurrentThread->WaitIrql = CurrentIrql;
-      KiQueueReadyThread(v8, (__int64 *)&v43, (__int64)CurrentThread);
+      KiQueueReadyThread(v8, (__int64 *)&v42, (__int64)CurrentThread);
       LOBYTE(v24) = 1;
-      KiSwapContext((__int64)CurrentThread, NextThread, v24);
-      KiAbProcessPostContextSwitch(CurrentThread);
+      KiSwapContext((__int64)CurrentThread, (__int64)NextThread, v24);
+      KiAbProcessPostContextSwitch((__int64)CurrentThread);
       v3 = 0;
       goto LABEL_31;
     }
-    KiReleasePrcbLocksForIsolationUnit((__int64 *)&v43);
+    KiReleasePrcbLocksForIsolationUnit((__int64 *)&v42);
     CurrentThread->ThreadLock = 0LL;
-    KiAbProcessPostContextSwitch(CurrentThread);
+    KiAbProcessPostContextSwitch((__int64)CurrentThread);
   }
   v3 = 1073741860;
 LABEL_31:
   if ( KiIrqlFlags )
   {
-    LOBYTE(a2) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   return v3;

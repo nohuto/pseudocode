@@ -20,11 +20,11 @@ __int64 __fastcall xxxCopyAckIn(unsigned int *a1, __int64 *a2, struct tagDDECONV
   __int64 v4; // r15
   unsigned int v9; // ebx
   __int64 v10; // rdx
-  BOOL v11; // ecx
+  _BOOL8 v11; // rcx
   __int64 v12; // rdx
   struct tagINTDDEINFO *v13; // rsi
   __int64 v14; // rdx
-  struct tagXSTATE *v15; // rax
+  __int64 *v15; // rax
   __int64 v16; // rax
   unsigned int v18; // [rsp+70h] [rbp+18h] BYREF
 
@@ -38,7 +38,7 @@ __int64 __fastcall xxxCopyAckIn(unsigned int *a1, __int64 *a2, struct tagDDECONV
   }
   else
   {
-    v11 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+    LODWORD(v11) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
   }
   if ( !v11 || *((_QWORD *)a3 + 7) != v4 )
   {
@@ -66,11 +66,11 @@ __int64 __fastcall xxxCopyAckIn(unsigned int *a1, __int64 *a2, struct tagDDECONV
       RemovePublicObject(*(unsigned __int16 *)(*(_QWORD *)(v14 + 56) + 74LL), *(void **)(*(_QWORD *)(v14 + 56) + 48LL));
       *(_DWORD *)(*((_QWORD *)a3 + 7) + 64LL) &= ~0x2000u;
     }
-    v15 = Createpxs(0LL, 0LL, 0LL, v13, v18 | 0x200);
+    v15 = (__int64 *)Createpxs(0LL, 0LL, 0LL, v13, v18 | 0x200);
     if ( v15 )
     {
-      *((_QWORD *)v15 + 2) = *(_QWORD *)(*((_QWORD *)a3 + 6) + 16LL);
-      v16 = *(_QWORD *)v15;
+      v15[2] = *(_QWORD *)(*((_QWORD *)a3 + 6) + 16LL);
+      v16 = *v15;
       *a2 = v16;
       if ( v16 )
       {

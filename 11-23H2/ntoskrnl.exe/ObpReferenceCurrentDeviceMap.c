@@ -16,7 +16,7 @@
 
 volatile signed __int64 *__fastcall ObpReferenceCurrentDeviceMap(__int16 a1, signed __int64 **a2)
 {
-  __int64 v3; // r13
+  volatile signed __int64 *v3; // r13
   struct _KTHREAD *CurrentThread; // rdi
   __int64 Process; // rsi
   __int64 ProcessServerSilo; // rbx
@@ -24,7 +24,7 @@ volatile signed __int64 *__fastcall ObpReferenceCurrentDeviceMap(__int16 a1, sig
   signed __int64 *ServerSiloGlobals; // r8
   signed __int64 v10; // rdx
   signed __int64 v11; // rax
-  unsigned __int64 v12; // rdx
+  volatile signed __int64 *v12; // rdx
   _QWORD *v14; // rax
   void *v15; // rbx
   bool v16; // bp
@@ -61,12 +61,12 @@ volatile signed __int64 *__fastcall ObpReferenceCurrentDeviceMap(__int16 a1, sig
     v17[0] = 0LL;
     if ( SeGetTokenDeviceMap((__int64)v14, v17) >= 0 )
     {
-      v3 = v17[0];
+      v3 = (volatile signed __int64 *)v17[0];
     }
     ObfDereferenceObjectWithTag(v15, 'tlfD');
     if ( v3 )
     {
-      return (volatile signed __int64 *)v3;
+      return v3;
     }
   }
   if ( !v16 )
@@ -97,16 +97,16 @@ LABEL_4:
   while ( (v11 & 0xF) != 0 );
   if ( (v10 & 0xF) != 0 )
   {
-    v12 = v10 & 0xFFFFFFFFFFFFFFF0uLL;
+    v12 = (volatile signed __int64 *)(v10 & 0xFFFFFFFFFFFFFFF0uLL);
   }
   else
   {
 LABEL_21:
-    v12 = (unsigned __int64)ObpSlowReferenceDeviceMap(ServerSiloGlobals);
+    v12 = ObpSlowReferenceDeviceMap(ServerSiloGlobals);
   }
   if ( v12 || v16 )
   {
-    return (volatile signed __int64 *)v12;
+    return v12;
   }
   *a2 = 0LL;
   return ObpSetCurrentProcessDeviceMap();

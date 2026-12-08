@@ -16,12 +16,12 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
   winrt::Windows::Foundation::IUnknown *v4; // rax
   __int64 result; // rax
   __int64 v6; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v8; // [rsp+50h] [rbp+18h] BYREF
+  RTL_SRWLOCK v7; // [rsp+48h] [rbp+10h] BYREF
+  RTL_SRWLOCK v8; // [rsp+50h] [rbp+18h] BYREF
   char v9; // [rsp+58h] [rbp+20h] BYREF
 
-  v8 = a3;
-  v7 = a2;
+  v8.Ptr = (PVOID)a3;
+  v7.Ptr = (PVOID)a2;
   v3 = (__int64 *)(a1 + 8);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v6,

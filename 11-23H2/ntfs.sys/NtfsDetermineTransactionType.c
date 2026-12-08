@@ -10,7 +10,7 @@
 
 __int64 __fastcall NtfsDetermineTransactionType(
         __int64 a1,
-        __int64 a2,
+        _FILE_OBJECT *a2,
         __int64 a3,
         __int64 a4,
         char a5,
@@ -21,7 +21,7 @@ __int64 __fastcall NtfsDetermineTransactionType(
   __int64 v11; // rax
   __int64 result; // rax
   bool v13; // r15
-  __int64 v14; // rcx
+  __int64 ImageSectionObject; // rcx
   __int64 v15; // rcx
   int v16; // edx
   unsigned int v17; // r8d
@@ -46,7 +46,7 @@ __int64 __fastcall NtfsDetermineTransactionType(
       }
     }
   }
-  if ( *(_QWORD *)(a2 + 40) == *(_QWORD *)(a3 + 280) + 16LL )
+  if ( a2->SectionObjectPointer == (PSECTION_OBJECT_POINTERS)(*(_QWORD *)(a3 + 280) + 16LL) )
   {
     if ( !a5 && *(_QWORD *)(a1 + 392) )
     {
@@ -57,19 +57,19 @@ __int64 __fastcall NtfsDetermineTransactionType(
   }
   *a6 = 0LL;
   ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a3 + 512) + 64LL) + 136LL), 1u);
-  v13 = TxfCheckForDefaultReader(a2, a3, a6);
+  v13 = TxfCheckForDefaultReader((__int64)a2, a3, a6);
   if ( *a6 )
   {
     *a7 |= 0x20u;
   }
   ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a3 + 512) + 64LL) + 136LL));
-  v14 = *a6;
+  ImageSectionObject = *a6;
   if ( !*a6 )
   {
-    v14 = *(_QWORD *)(*(_QWORD *)(a2 + 40) + 40LL);
-    *a6 = v14;
+    ImageSectionObject = (__int64)a2->SectionObjectPointer[1].ImageSectionObject;
+    *a6 = ImageSectionObject;
   }
-  if ( !v14 )
+  if ( !ImageSectionObject )
   {
     if ( !v13 )
     {
@@ -82,7 +82,7 @@ __int64 __fastcall NtfsDetermineTransactionType(
     }
     return v7;
   }
-  ExAcquireFastMutex(*(PFAST_MUTEX *)(v14 + 256));
+  ExAcquireFastMutex(*(PFAST_MUTEX *)(ImageSectionObject + 256));
   v15 = *a6;
   v16 = *(_DWORD *)(*a6 + 8);
   if ( (v16 & 0x80020) == 0x80020 )

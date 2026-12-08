@@ -41,7 +41,7 @@ __int64 __fastcall NamespaceRestrictionHelper::KeyShouldAllowAccessToFolder(
   int ShouldAllowAccessToKnownFolder; // eax
   struct IShellItem *v16; // rbx
   char v17; // r13
-  unsigned __int16 *v18; // r14
+  void *v18; // r14
   NamespaceRestrictionHelper *v19; // r14
   int v20; // eax
   int v21; // eax
@@ -66,7 +66,7 @@ __int64 __fastcall NamespaceRestrictionHelper::KeyShouldAllowAccessToFolder(
   bool v40; // [rsp+31h] [rbp-50h] BYREF
   unsigned __int16 *v41; // [rsp+38h] [rbp-49h] BYREF
   LPCITEMIDLIST pidl1; // [rsp+40h] [rbp-41h] BYREF
-  unsigned __int16 *v43; // [rsp+48h] [rbp-39h] BYREF
+  void *v43; // [rsp+48h] [rbp-39h] BYREF
   NamespaceRestrictionHelper *v44; // [rsp+50h] [rbp-31h]
   struct _GUID v45; // [rsp+58h] [rbp-29h] BYREF
   char v46; // [rsp+68h] [rbp-19h]
@@ -130,13 +130,13 @@ LABEL_4:
     if ( !*(_DWORD *)a5 )
     {
       v16 = a2;
-      v43 = (unsigned __int16 *)a2;
+      v43 = a2;
       if ( a2 )
       {
         ((void (__fastcall *)(struct IShellItem *))a2->lpVtbl->AddRef)(a2);
       }
       v17 = 1;
-      v18 = (unsigned __int16 *)a2;
+      v18 = a2;
       while ( v18 )
       {
         v19 = v44;

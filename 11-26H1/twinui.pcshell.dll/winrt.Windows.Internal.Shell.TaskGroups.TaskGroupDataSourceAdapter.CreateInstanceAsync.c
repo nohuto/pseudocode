@@ -18,7 +18,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSou
   {
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>,
-      a1);
+      (struct IUnknown *)a1);
     _InterlockedDecrement64(&qword_180930B38);
   }
   else

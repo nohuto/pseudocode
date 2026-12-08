@@ -40,7 +40,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<AppAudioNotifications,std::wea
     *(_QWORD *)(a4 + 16) = 0LL;
     *(_QWORD *)(a4 + 24) = 7LL;
     *(_WORD *)a4 = 0;
-    v10 = std::wstring::wstring((__int64)v16, a3);
+    v10 = std::wstring::wstring((__int64)v16, (_RTL_CRITICAL_SECTION *)a3);
     v14[0] = *a2;
     v14[1] = a2[1];
     *a2 = 0LL;

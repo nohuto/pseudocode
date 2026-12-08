@@ -15,8 +15,8 @@ __int64 __fastcall CPostBootReminder_CreateInstance(__int64 a1, _DWORD *a2, __in
 {
   unsigned int v5; // edi
   __int64 v6; // rbx
-  _DWORD *v7; // rcx
-  _DWORD *v8; // rcx
+  GUID *v7; // rcx
+  GUID *v8; // rcx
   __int64 v9; // r8
   volatile int *v10; // rdx
   __int64 v12; // [rsp+20h] [rbp-18h] BYREF
@@ -35,7 +35,7 @@ __int64 __fastcall CPostBootReminder_CreateInstance(__int64 a1, _DWORD *a2, __in
     return v5;
   }
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *a3 = v6;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
@@ -56,7 +56,7 @@ __int64 __fastcall CPostBootReminder_CreateInstance(__int64 a1, _DWORD *a2, __in
     }
     else
     {
-      if ( InlineIsEqualGUID(a2, &GUID_7307055c_b24a_486b_9f25_163e597a28a9) )
+      if ( InlineIsEqualGUID((GUID *)a2, &GUID_7307055c_b24a_486b_9f25_163e597a28a9) )
       {
         *a3 = v9;
         v5 = 0;

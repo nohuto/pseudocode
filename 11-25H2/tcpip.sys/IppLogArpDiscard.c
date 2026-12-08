@@ -15,7 +15,7 @@ void __fastcall IppLogArpDiscard(
         __int64 a2,
         __int64 a3,
         __int64 a4,
-        _DWORD *a5,
+        IN_ADDR *a5,
         _DWORD *a6,
         __int64 a7,
         int a8,
@@ -25,7 +25,7 @@ void __fastcall IppLogArpDiscard(
   int v10; // esi
   int v12; // eax
   int v13; // edx
-  int v14; // ecx
+  unsigned int v14; // ecx
   int v15; // edx
   int v16; // edx
 
@@ -48,7 +48,16 @@ void __fastcall IppLogArpDiscard(
         {
           v13 = 0;
         }
-        McTemplateK0qqbr1qqq_EtwWriteTransfer((unsigned int)*a5, &NOISY_ARP_REQUEST_DROP, a3, v13, a3, a4, *a5, *a6, 3);
+        McTemplateK0qqbr1qqq_EtwWriteTransfer(
+          a5->S_un.S_addr,
+          &NOISY_ARP_REQUEST_DROP,
+          a3,
+          v13,
+          a3,
+          a4,
+          a5->S_un.S_addr,
+          *a6,
+          3);
       }
     }
     else if ( (unk_1402338A6 & 8) != 0 )
@@ -65,7 +74,16 @@ void __fastcall IppLogArpDiscard(
       {
         v16 = 0;
       }
-      McTemplateK0qqbr1qqq_EtwWriteTransfer((unsigned int)*a5, &ARP_REQUEST_DROP, a3, v16, a3, a4, *a5, *a6, a9);
+      McTemplateK0qqbr1qqq_EtwWriteTransfer(
+        a5->S_un.S_addr,
+        &ARP_REQUEST_DROP,
+        a3,
+        v16,
+        a3,
+        a4,
+        a5->S_un.S_addr,
+        *a6,
+        a9);
     }
   }
   else if ( (unk_1402338A6 & 8) != 0 )
@@ -83,7 +101,7 @@ void __fastcall IppLogArpDiscard(
     {
       v15 = 0;
     }
-    McTemplateK0qqbr1qqq_EtwWriteTransfer((unsigned int)*a5, &ARP_REPLY_DROP, a3, v15, a3, a4, *a5, v14, a9);
+    McTemplateK0qqbr1qqq_EtwWriteTransfer(a5->S_un.S_addr, &ARP_REPLY_DROP, a3, v15, a3, a4, a5->S_un.S_addr, v14, a9);
   }
   if ( a2 && byte_14022EB20 && (*(_DWORD *)(a2 + 1080) & 2) != 0 )
   {

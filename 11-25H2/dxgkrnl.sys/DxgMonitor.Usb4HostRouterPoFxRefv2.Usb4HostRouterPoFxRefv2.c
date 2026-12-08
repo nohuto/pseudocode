@@ -14,7 +14,7 @@ struct _LUID *__fastcall DxgMonitor::Usb4HostRouterPoFxRefv2::Usb4HostRouterPoFx
         struct _LUID a4,
         ULONG LowPart)
 {
-  unsigned int v6; // eax
+  ULONG v6; // eax
   __int64 v7; // r9
   struct _LUID v9; // [rsp+60h] [rbp+8h] BYREF
   __int64 v10; // [rsp+68h] [rbp+10h] BYREF

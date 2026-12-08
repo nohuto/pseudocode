@@ -60,7 +60,7 @@
 void __stdcall KeRevertToUserGroupAffinityThread(PGROUP_AFFINITY PreviousAffinity)
 {
   unsigned __int16 *p_Count; // rbp
-  PGROUP_AFFINITY v2; // r14
+  _GROUP_AFFINITY *v2; // r14
   struct _KTHREAD *CurrentThread; // rbx
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // r15
@@ -140,10 +140,10 @@ LABEL_7:
         UserIdealProcessor = CurrentThread->UserIdealProcessor;
         CurrentThread->MiscFlags &= ~8u;
       }
-      KiSetSystemAffinityThread(CurrentPrcb, p_Count, (__int64 *)v2, UserIdealProcessor, &v19);
+      KiSetSystemAffinityThread(CurrentPrcb, p_Count, v2, UserIdealProcessor, &v19);
       if ( (WORD2(PerfGlobalGroupMask[0]) & 0x1000) != 0 )
       {
-        EtwTraceThreadAffinity((__int64)CurrentThread, (__int64 *)PreviousAffinity);
+        EtwTraceThreadAffinity((__int64)CurrentThread, PreviousAffinity);
       }
       KiProcessDeferredReadyList((__int64)CurrentPrcb, &v19, CurrentIrql);
       return;

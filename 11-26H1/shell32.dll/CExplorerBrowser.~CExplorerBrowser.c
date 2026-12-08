@@ -53,19 +53,19 @@ void __fastcall CExplorerBrowser::~CExplorerBrowser(CExplorerBrowser *this)
   CoTaskMemFree(*((LPVOID *)this + 79));
   *((_QWORD *)this + 70) = 0LL;
   *(GUID *)((char *)this + 568) = DIID_DWebBrowserEvents2;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 150);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 84);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 150);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 84);
   v3 = (CPerfTrackProvider *)*((_QWORD *)this + 151);
   *((_QWORD *)this + 151) = 0LL;
   if ( v3 )
   {
     CPerfTrackProvider::Release(v3);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 83);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 83);
   CConnectionPoint::~CConnectionPoint((CExplorerBrowser *)((char *)this + 536));
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)this + 58);
   *((_QWORD *)this + 14) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 15);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 15);
   CProfferService::~CProfferService((CExplorerBrowser *)((char *)this + 64));
   CFSNotifyHelper::~CFSNotifyHelper(this);
 }

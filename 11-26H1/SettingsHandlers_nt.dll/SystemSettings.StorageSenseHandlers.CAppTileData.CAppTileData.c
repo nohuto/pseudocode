@@ -19,7 +19,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppTileData::CAppTileD
   *(_QWORD *)(a1 + 40) = -1LL;
   *(_DWORD *)(a1 + 48) = -1;
   *(_QWORD *)(a1 + 56) = a3;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 56));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)(a1 + 56));
   result = a1;
   *(_DWORD *)(a1 + 64) = a2;
   return result;

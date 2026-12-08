@@ -25,7 +25,7 @@ __int64 __fastcall MiCrcStillIntact(__int64 a1, __int64 a2, __int64 a3, int a4)
   int v15; // r11d
   __int64 v16; // rax
   ULONG_PTR *v18; // rax
-  unsigned int v19; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v19; // [rsp+70h] [rbp+8h] BYREF
   int v20; // [rsp+80h] [rbp+18h]
 
   v4 = *(_QWORD *)(a1 + 112);
@@ -39,7 +39,7 @@ __int64 __fastcall MiCrcStillIntact(__int64 a1, __int64 a2, __int64 a3, int a4)
     return 0LL;
   }
   v11 = (const __m128i *)(48 * ((v10 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL);
-  v19 = 0;
+  v19.Value = 0;
   while ( _interlockedbittestandset64(&v11[1].m128i_i32[2], 0x3FuLL) )
   {
     do

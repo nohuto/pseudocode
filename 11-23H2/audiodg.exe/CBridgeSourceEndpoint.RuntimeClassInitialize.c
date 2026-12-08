@@ -32,7 +32,7 @@ __int64 __fastcall CBridgeSourceEndpoint::RuntimeClassInitialize(
   int v17; // eax
   __int64 v18; // rcx
   __int64 v19; // rdx
-  __int64 v21; // [rsp+20h] [rbp-50h] BYREF
+  struct IUnknown v21; // [rsp+20h] [rbp-50h] BYREF
   void **v22; // [rsp+28h] [rbp-48h]
   struct tWAVEFORMATEX *v23; // [rsp+30h] [rbp-40h] BYREF
   char v24; // [rsp+38h] [rbp-38h]
@@ -43,9 +43,9 @@ __int64 __fastcall CBridgeSourceEndpoint::RuntimeClassInitialize(
   int v29; // [rsp+60h] [rbp-10h]
   int v30; // [rsp+64h] [rbp-Ch]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
-  __int64 v32; // [rsp+B0h] [rbp+40h] BYREF
+  struct IUnknown v32; // [rsp+B0h] [rbp+40h] BYREF
   __int64 v33; // [rsp+C0h] [rbp+50h] BYREF
-  _RTL_CRITICAL_SECTION *v34; // [rsp+C8h] [rbp+58h] BYREF
+  struct IUnknown v34; // [rsp+C8h] [rbp+58h] BYREF
 
   v33 = a3;
   v9 = (void **)((char *)this + 72);
@@ -111,17 +111,19 @@ LABEL_6:
     v13 = 105LL;
     goto LABEL_6;
   }
-  v21 = 0LL;
-  v34 = 0LL;
-  v32 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v34);
+  v21.lpVtbl = 0LL;
+  v34.lpVtbl = 0LL;
+  v32.lpVtbl = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v34);
   Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v21);
-  v17 = Microsoft::WRL::AsWeak<CBridgeSourceEndpoint>((__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this, &v32);
+  v17 = Microsoft::WRL::AsWeak<CBridgeSourceEndpoint>(
+          (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this,
+          (__int64 *)&v32);
   v11 = v17;
   if ( v17 >= 0 )
   {
     EnterCriticalSection(&g_lockBridgeEndpointRegistry);
-    v34 = &g_lockBridgeEndpointRegistry;
+    v34.lpVtbl = (IUnknownVtbl *)&g_lockBridgeEndpointRegistry;
     v19 = qword_1400D08C8;
     if ( qword_1400D08C8 == qword_1400D08D0 )
     {
@@ -134,7 +136,7 @@ LABEL_6:
     else
     {
       *(_QWORD *)qword_1400D08C8 = a3;
-      *(_QWORD *)(v19 + 8) = v32;
+      *(struct IUnknown *)(v19 + 8) = v32;
       Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef((__int64 *)(v19 + 8));
       qword_1400D08C8 += 16LL;
     }

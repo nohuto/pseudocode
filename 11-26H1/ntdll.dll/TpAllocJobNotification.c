@@ -49,7 +49,12 @@ __int64 __fastcall TpAllocJobNotification(_QWORD *a1, void *a2, __int64 a3, __in
   }
   memset_thunk_772440563353939046(Heap_0, 0, 0x128uLL);
   v12[31] = retaddr;
-  v13 = TppCleanupGroupMemberInitialize((__int64)(v12 + 9), a4, a5, v5, (__int64)TppJobpCleanupGroupMemberVFuncs);
+  v13 = TppCleanupGroupMemberInitialize(
+          (_TP_IO *)(v12 + 9),
+          a4,
+          (PTP_CALLBACK_ENVIRON)a5,
+          v5,
+          (__int64)TppJobpCleanupGroupMemberVFuncs);
   if ( v13 < 0 )
   {
 LABEL_18:
@@ -83,7 +88,7 @@ LABEL_18:
   v13 = ZwSetInformationJobObject(a2, 7u, JobObjectInformation, 0x10u);
   if ( v13 < 0 )
   {
-    TppCleanupGroupMemberDestroy(v12 + 9);
+    TppCleanupGroupMemberDestroy((_TP_IO *)(v12 + 9));
     goto LABEL_18;
   }
   TpAdjustBindingCount(v17, 1u);

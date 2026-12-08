@@ -26,7 +26,7 @@ __int64 __fastcall EtwpEnableDisableSpecialGuids(
   unsigned int *v14; // rcx
   char v15; // bp
   unsigned int i; // r8d
-  __int64 *v17; // r12
+  GUID *v17; // r12
   __int64 v18; // rsi
   unsigned int j; // edx
   unsigned int v20; // edx
@@ -41,10 +41,10 @@ __int64 __fastcall EtwpEnableDisableSpecialGuids(
   *a8 = 1;
   if ( a4 == 2 )
   {
-    v23 = SystemTraceControlGuid - *a2;
-    if ( SystemTraceControlGuid == *a2 )
+    v23 = *(_QWORD *)&SystemTraceControlGuid.Data1 - *a2;
+    if ( *(_QWORD *)&SystemTraceControlGuid.Data1 == *a2 )
     {
-      v23 = 0x3969A8086000829ALL - a2[1];
+      v23 = *(_QWORD *)SystemTraceControlGuid.Data4 - a2[1];
     }
     v24 = 0;
     if ( v23 || a1 != (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState )
@@ -80,10 +80,10 @@ LABEL_17:
   {
     if ( i >= 0xA )
     {
-      v22 = KernelRundownGuid - *a2;
-      if ( KernelRundownGuid == *a2 )
+      v22 = *(_QWORD *)&KernelRundownGuid.Data1 - *a2;
+      if ( *(_QWORD *)&KernelRundownGuid.Data1 == *a2 )
       {
-        v22 = 0xCDF584518E9C7793uLL - a2[1];
+        v22 = *(_QWORD *)KernelRundownGuid.Data4 - a2[1];
       }
       if ( v22 )
       {
@@ -104,18 +104,18 @@ LABEL_17:
         case 4:
           break;
         case 16:
-          return (unsigned int)EtwpLogFileNameRundown((__int64 *)a1, v9);
+          return (unsigned int)EtwpLogFileNameRundown(a1, v9);
         default:
           return (unsigned int)EtwpCheckLoggerAccessAndDoRundown(a1, LoggerId, v9, (unsigned __int8)v14);
       }
       LOBYTE(v14) = 1;
       return (unsigned int)EtwpCheckLoggerAccessAndDoRundown(a1, LoggerId, v9, (unsigned __int8)v14);
     }
-    v17 = (__int64 *)(&EtwpUmglProviders)[2 * i];
-    v18 = *v17 - *a2;
-    if ( *v17 == *a2 )
+    v17 = (&EtwpUmglProviders)[2 * i];
+    v18 = *(_QWORD *)&v17->Data1 - *a2;
+    if ( *(_QWORD *)&v17->Data1 == *a2 )
     {
-      v18 = v17[1] - a2[1];
+      v18 = *(_QWORD *)v17->Data4 - a2[1];
     }
     if ( !v18 )
     {
@@ -127,7 +127,7 @@ LABEL_17:
     if ( j >= a7 )
     {
       v20 = 0;
-      return EtwpEnableDisableUMGL((__int64)a1, v15, v9, a5, LOBYTE((&EtwpUmglProviders)[2 * i + 1]), v14, v20);
+      return EtwpEnableDisableUMGL(a1, v15, v9, a5, *((unsigned __int8 *)&(&EtwpUmglProviders)[2 * i] + 8), v14, v20);
     }
     if ( HIDWORD(a6[2 * j + 1]) == -2147483644 )
     {
@@ -136,5 +136,5 @@ LABEL_17:
   }
   v14 = (unsigned int *)a6[2 * j];
   v20 = LODWORD(a6[2 * j + 1]) >> 2;
-  return EtwpEnableDisableUMGL((__int64)a1, v15, v9, a5, LOBYTE((&EtwpUmglProviders)[2 * i + 1]), v14, v20);
+  return EtwpEnableDisableUMGL(a1, v15, v9, a5, *((unsigned __int8 *)&(&EtwpUmglProviders)[2 * i] + 8), v14, v20);
 }

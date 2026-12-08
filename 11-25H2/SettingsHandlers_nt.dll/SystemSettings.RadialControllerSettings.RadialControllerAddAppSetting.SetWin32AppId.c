@@ -31,7 +31,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerAdd
   const char *v13; // r9
   bool v14; // bl
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  void *v17; // [rsp+48h] [rbp+10h] BYREF
+  __int64 *v17; // [rsp+48h] [rbp+10h] BYREF
   HSTRING string; // [rsp+50h] [rbp+18h] BYREF
 
   v17 = a2;
@@ -58,8 +58,8 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerAdd
       v13);
     v14 = *wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator=(
              (void **)(a1 + 256),
-             &v17) == 0LL;
-    wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(&v17);
+             (void **)&v17) == 0LL;
+    wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v17);
     if ( !v14 )
     {
       v9 = 0;

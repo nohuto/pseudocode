@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   unsigned int v1; // ebx
   IImmersiveRawInputTouchNotification *v3; // rax
   __int64 v4; // rdi
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   volatile int *v7; // rdx
   IImmersiveRawInputTouchNotification *v8; // [rsp+30h] [rbp+8h] BYREF
 

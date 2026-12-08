@@ -36,12 +36,12 @@ BOOLEAN EtwTiLogAllocExecVm(__int64 a1, char a2, ...)
   unsigned __int64 v24; // [rsp+48h] [rbp-C0h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData[24]; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v26; // [rsp+228h] [rbp+120h] BYREF
-  va_list va; // [rsp+228h] [rbp+120h]
-  __int64 v28; // [rsp+230h] [rbp+128h] BYREF
-  va_list va1; // [rsp+230h] [rbp+128h]
-  __int64 v30; // [rsp+238h] [rbp+130h] BYREF
-  va_list va2; // [rsp+238h] [rbp+130h]
+  __int64 v27; // [rsp+230h] [rbp+128h] BYREF
+  __int64 v28; // [rsp+238h] [rbp+130h] BYREF
   va_list va3; // [rsp+240h] [rbp+138h] BYREF
+  va_list va; // [rsp+228h] [rbp+120h]
+  va_list va1; // [rsp+230h] [rbp+128h]
+  va_list va2; // [rsp+238h] [rbp+130h]
 
   va_start(va3, a2);
   va_start(va2, a2);
@@ -49,9 +49,9 @@ BOOLEAN EtwTiLogAllocExecVm(__int64 a1, char a2, ...)
   va_start(va, a2);
   v26 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v28 = va_arg(va2, _QWORD);
+  v27 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v30 = va_arg(va3, _QWORD);
+  v28 = va_arg(va3, _QWORD);
   result = EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0xFuLL);
   if ( result )
   {

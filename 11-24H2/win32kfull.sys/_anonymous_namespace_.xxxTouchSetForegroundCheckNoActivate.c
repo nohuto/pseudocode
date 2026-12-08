@@ -14,7 +14,7 @@
 
 char __fastcall anonymous_namespace_::xxxTouchSetForegroundCheckNoActivate(const struct tagWND *a1)
 {
-  struct tagWND *CompositionInputWindowUIOwner; // rbx
+  const struct tagWND *CompositionInputWindowUIOwner; // rbx
   char v2; // di
   const struct tagWND *v3; // rcx
   __int64 v4; // rdx
@@ -38,7 +38,7 @@ LABEL_11:
     }
     v2 = 1;
   }
-  if ( CompositionInputWindowUIOwner == (struct tagWND *)GetDesktopWindow((__int64)CompositionInputWindowUIOwner) )
+  if ( CompositionInputWindowUIOwner == (const struct tagWND *)GetDesktopWindow((__int64)CompositionInputWindowUIOwner) )
   {
     goto LABEL_11;
   }

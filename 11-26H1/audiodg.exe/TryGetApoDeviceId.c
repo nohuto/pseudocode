@@ -21,7 +21,7 @@ __int64 __fastcall TryGetApoDeviceId(const struct _GUID *a1, const unsigned __in
   __int64 v9; // rdx
   struct IPropertyStore *v11; // [rsp+20h] [rbp-40h] BYREF
   PROPVARIANT pvar; // [rsp+28h] [rbp-38h] BYREF
-  __int128 v13; // [rsp+40h] [rbp-20h] BYREF
+  struct _GUID v13; // [rsp+40h] [rbp-20h] BYREF
   int v14; // [rsp+50h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
 
@@ -32,10 +32,10 @@ __int64 __fastcall TryGetApoDeviceId(const struct _GUID *a1, const unsigned __in
     goto LABEL_10;
   }
   memset(&pvar, 0, sizeof(pvar));
-  v13 = 0uLL;
-  v13 = (__int128)*a1;
+  v13 = (struct _GUID)0LL;
+  v13 = *a1;
   v14 = 100;
-  v5 = ((__int64 (__fastcall *)(struct IPropertyStore *, __int128 *, PROPVARIANT *))v11->lpVtbl->GetValue)(
+  v5 = ((__int64 (__fastcall *)(struct IPropertyStore *, struct _GUID *, PROPVARIANT *))v11->lpVtbl->GetValue)(
          v11,
          &v13,
          &pvar);

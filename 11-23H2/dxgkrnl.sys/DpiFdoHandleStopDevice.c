@@ -25,7 +25,7 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, PIRP Irp)
+__int64 __fastcall DpiFdoHandleStopDevice(PDEVICE_OBJECT a1, _IRP *a2)
 {
   PVOID v4; // rdi
   NTSTATUS v5; // r15d
@@ -55,7 +55,7 @@ __int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, PIRP Irp)
   LODWORD(v20[3]) = 5;
   LOBYTE(v20[6]) = -1;
   v19[0].QuadPart = -300000000LL;
-  DpiFdoStopMiracastSession((__int64)a1, 1, v19, 0x82u);
+  DpiFdoStopMiracastSession(a1, 1, v19, 0x82u);
   KeEnterCriticalRegion();
   if ( *((_BYTE *)DeviceExtension + 484) )
   {
@@ -110,7 +110,7 @@ __int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, PIRP Irp)
     }
     else
     {
-      DpiRequestIoPowerState(*((_QWORD *)v4 + 3), 3, v9, 0);
+      DpiRequestIoPowerState(*((PDEVICE_OBJECT *)v4 + 3), 3, v9, 0);
     }
   }
   if ( *((_DWORD *)DeviceExtension + 126) )
@@ -155,7 +155,7 @@ __int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, PIRP Irp)
         {
           DpiEnableMsBddFallbackDriver((__int64)v20);
         }
-        if ( (struct _DEVICE_OBJECT *)qword_1C0140740 == a1 )
+        if ( (PDEVICE_OBJECT)qword_1C0140740 == a1 )
         {
           qword_1C0140740 = 0LL;
         }
@@ -174,7 +174,7 @@ __int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, PIRP Irp)
     else if ( v15 )
     {
       AcquireMiniportListMutex();
-      if ( (struct _DEVICE_OBJECT *)qword_1C0140740 == a1 )
+      if ( (PDEVICE_OBJECT)qword_1C0140740 == a1 )
       {
         qword_1C0140740 = 0LL;
       }
@@ -183,13 +183,13 @@ __int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, PIRP Irp)
     }
   }
   DxgkMiracastQueryMiracastSupportInternal(0LL);
-  CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( CurrentStackLocation->MinorFunction == 4 )
   {
-    ++Irp->CurrentLocation;
-    Irp->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
-    Irp->IoStatus.Status = 0;
-    v5 = IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 20), Irp);
+    ++a2->CurrentLocation;
+    a2->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
+    a2->IoStatus.Status = 0;
+    v5 = IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 20), a2);
   }
   if ( v4 )
   {

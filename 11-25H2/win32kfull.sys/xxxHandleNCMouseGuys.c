@@ -24,38 +24,44 @@
 
 void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2, int a3)
 {
-  unsigned int v4; // esi
-  int v5; // ebx
-  const struct tagWND *v6; // rdx
-  __int64 NonChildAncestor; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // rdx
-  char SysMenuItemState; // al
-  const struct tagWND *v11; // rdx
+  ULONG_PTR *v3; // r9
+  __int64 v4; // r14
+  ULONG_PTR *v5; // r15
+  unsigned int v7; // esi
+  unsigned int v8; // ebx
+  const struct tagWND *v9; // rdx
+  struct tagWND *NonChildAncestor; // rbx
+  __int64 v11; // rdx
   __int64 v12; // rdx
+  char SysMenuItemState; // al
+  const struct tagWND *v14; // rdx
+  __int64 v15; // rdx
   _QWORD *SysMenuPtr; // rax
-  __int64 v14; // rcx
+  __int64 v17; // rcx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-28h] BYREF
 
+  v4 = (unsigned int)a3;
+  v5 = v3;
   if ( a3 == 2 )
   {
-    v6 = (const struct tagWND *)(unsigned int)((_DWORD)a2 - 161);
-    if ( (_DWORD)v6 )
+    v9 = (const struct tagWND *)(unsigned int)((_DWORD)a2 - 161);
+    if ( (_DWORD)v9 )
     {
-      if ( (_DWORD)v6 != 2 )
+      if ( (_DWORD)v9 != 2 )
       {
         return;
       }
       if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x21) != 0
-        || WindowArrangement::MoveWithArrangementAllowed(a1, v6) && IsArranged(a1) )
+        || WindowArrangement::MoveWithArrangementAllowed(a1, v9) && IsArranged(a1) )
       {
-        goto LABEL_31;
+        v8 = 61728;
+        goto LABEL_33;
       }
       if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 1) == 0 )
       {
         return;
       }
-      v5 = 61488;
+      v8 = 61488;
     }
     else
     {
@@ -63,13 +69,15 @@ void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2,
       {
         return;
       }
-      NonChildAncestor = GetNonChildAncestor((__int64)a1);
-      Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, NonChildAncestor);
-      xxxActivateWindowWithOptions(NonChildAncestor, 0LL, 0LL, 0LL, 0);
-      v5 = 61456;
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v8);
+      NonChildAncestor = (struct tagWND *)GetNonChildAncestor((__int64)a1);
+      Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(
+        BugCheckParameter3,
+        (__int64)NonChildAncestor);
+      xxxActivateWindowWithOptions(NonChildAncestor, 0, 0, 0, 0);
+      v8 = 61456;
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v11);
     }
-    goto LABEL_35;
+    goto LABEL_37;
   }
   if ( a3 == 3 || a3 == 5 || a3 == 6 || a3 == 7 )
   {
@@ -79,48 +87,58 @@ void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2,
     }
     if ( a3 != 3 )
     {
-      if ( a3 != 5 && (unsigned int)(a3 - 6) > 1 )
+      if ( a3 != 5 )
       {
-        return;
+        if ( a3 == 6 )
+        {
+          v8 = 61568;
+        }
+        else
+        {
+          v8 = 61552;
+        }
+        goto LABEL_33;
       }
-      goto LABEL_31;
+      goto LABEL_24;
     }
     if ( (_DWORD)a2 != 163 )
     {
-      goto LABEL_31;
+LABEL_24:
+      v8 = 61584;
+      goto LABEL_33;
     }
-    v5 = 61536;
-LABEL_35:
+    v8 = 61536;
+LABEL_37:
     if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 8) != 0 )
     {
       if ( AreUserModeMenusEnabled() )
       {
-        SysMenuItemState = Menus::GetSysMenuItemState(a1, (unsigned __int16)v5 & 0xFFF0);
+        SysMenuItemState = Menus::GetSysMenuItemState(a1, (unsigned __int16)v8 & 0xFFF0);
       }
       else
       {
-        xxxSetSysMenu(a1, v9);
-        SysMenuPtr = (_QWORD *)xxxGetSysMenuPtr(a1, v12);
-        SysMenuItemState = GetMenuState(SysMenuPtr, (unsigned __int16)v5 & 0xFFF0);
+        xxxSetSysMenu(a1, v12);
+        SysMenuPtr = (_QWORD *)xxxGetSysMenuPtr(a1, v15);
+        SysMenuItemState = GetMenuState(SysMenuPtr, (unsigned __int16)v8 & 0xFFF0);
       }
       if ( (SysMenuItemState & 3) != 0 )
       {
-        if ( v5 != 61456 )
+        if ( v8 != 61456 )
         {
           return;
         }
-        v14 = *((_QWORD *)a1 + 5);
-        if ( (*(_BYTE *)(v14 + 30) & 4) == 0
-          || (*(_BYTE *)(v14 + 31) & 1) == 0
-          || !WindowArrangement::DragOperationFromMaximizedAllowed(a1, v11)
+        v17 = *((_QWORD *)a1 + 5);
+        if ( (*(_BYTE *)(v17 + 30) & 4) == 0
+          || (*(_BYTE *)(v17 + 31) & 1) == 0
+          || !WindowArrangement::DragOperationFromMaximizedAllowed(a1, v14)
           && !ShellWindowManagement::WindowSubjectToBehavior((__int64)a1, 4LL, 0, 1) )
         {
           return;
         }
       }
     }
-LABEL_31:
-    xxxSendTransformableMessageTimeout(a1, 0x112u, 0, 0, 0LL, 1, 1);
+LABEL_33:
+    xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)a1, 274LL, v4 | v8, v5, 0, 0, 0LL, 1, 1);
     return;
   }
   if ( (a3 == 12 || a3 == 15)
@@ -130,12 +148,12 @@ LABEL_31:
   {
     if ( IsWindowVerticallyMaximized((struct tagRECT *)a1) )
     {
-      v4 = 19;
+      v7 = 19;
     }
     else
     {
-      v4 = 18;
+      v7 = 18;
     }
-    xxxArrangeWindow(a1, (const struct tagWND *)v4);
+    xxxArrangeWindow(a1, (const struct tagWND *)v7);
   }
 }

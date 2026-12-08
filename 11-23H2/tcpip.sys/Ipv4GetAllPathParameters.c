@@ -19,7 +19,7 @@ __int64 __fastcall Ipv4GetAllPathParameters(__int64 a1)
   __int64 v2; // rdi
   __int64 v3; // rbx
   volatile signed __int32 *InterfaceForThread; // rax
-  unsigned int *v7; // r14
+  _LIST_ENTRY *v7; // r14
   int v8; // ebx
   _DWORD *v9; // r15
   char *AddressOnInterface; // rax
@@ -48,7 +48,7 @@ __int64 __fastcall Ipv4GetAllPathParameters(__int64 a1)
   else
   {
     InterfaceForThread = IppFindInterfaceForThread((__int64)&Ipv4Global, 0LL, 1, (_QWORD *)(v3 + 8));
-    v7 = (unsigned int *)InterfaceForThread;
+    v7 = (_LIST_ENTRY *)InterfaceForThread;
     if ( InterfaceForThread )
     {
       v9 = *(_DWORD **)InterfaceForThread;

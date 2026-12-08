@@ -14,7 +14,7 @@
 
 __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
         ULONG_PTR a1,
-        __int64 a2,
+        _IRP *a2,
         __int64 a3,
         POOL_FLAGS a4,
         volatile signed __int32 **a5,
@@ -26,22 +26,22 @@ __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
   unsigned int *v9; // rdi
   int v10; // r10d
   PVOID Pool2; // r12
-  unsigned int v12; // r15d
-  int *v15; // rsi
+  unsigned int Information; // r15d
+  _IRP *MasterIrp; // rsi
   __int64 *v16; // rbp
   int v17; // eax
   volatile signed __int32 *v18; // r13
   int v19; // ebx
   int v20; // eax
-  __int64 v21; // rax
+  __int64 Information_low; // rax
   _WORD *v22; // rsi
-  char *v23; // rax
+  unsigned int *v23; // rax
   __int64 v24; // rbp
   char *v25; // r14
   __int16 v26; // ax
   __int64 v27; // rax
   unsigned int *v28; // rax
-  _QWORD *v29; // rcx
+  unsigned __int64 *p_Information; // rcx
   HANDLE hHeap; // [rsp+78h] [rbp+10h] BYREF
   POOL_FLAGS v31; // [rsp+88h] [rbp+20h]
 
@@ -50,8 +50,8 @@ __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
   v9 = 0LL;
   v10 = *(_DWORD *)(a3 + 8);
   Pool2 = 0LL;
-  *(_QWORD *)(a2 + 56) = 0LL;
-  v12 = 0;
+  a2->IoStatus.Information = 0LL;
+  Information = 0;
   hHeap = 0LL;
   if ( v8 < 0x104 )
   {
@@ -61,14 +61,14 @@ __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
   {
     return 3221225507LL;
   }
-  v15 = *(int **)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v16 = *(__int64 **)(ACPIInternalGetDeviceExtension(a1) + 760);
   if ( !v16 )
   {
     return 3221225486LL;
   }
-  _strupr((char *)v15 + 4);
-  v17 = AMLIGetNameSpaceObject((_BYTE *)v15 + 4, v16, &hHeap, 1);
+  _strupr((char *)&MasterIrp->AllocationProcessorNumber);
+  v17 = AMLIGetNameSpaceObject(&MasterIrp->AllocationProcessorNumber, v16, &hHeap, 1);
   v18 = (volatile signed __int32 *)hHeap;
   v19 = v17;
   if ( v17 < 0 )
@@ -85,37 +85,37 @@ __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
   {
     goto LABEL_10;
   }
-  v20 = *v15;
-  if ( *v15 == 1097426241 )
+  v20 = *(_DWORD *)&MasterIrp->Type;
+  if ( *(_DWORD *)&MasterIrp->Type == 1097426241 )
   {
     goto LABEL_46;
   }
   if ( v20 == 1147757889 || v20 == 1164535105 )
   {
-    v12 = 1;
+    Information = 1;
     v28 = (unsigned int *)ExAllocatePool2(a4, 0x28uLL, 'ApcA');
     v9 = v28;
     if ( !v28 )
     {
       goto LABEL_10;
     }
-    v29 = v15 + 66;
-    if ( *v15 == 1147757889 )
+    p_Information = &MasterIrp[1].IoStatus.Information;
+    if ( *(_DWORD *)&MasterIrp->Type == 1147757889 )
     {
       *((_WORD *)v28 + 1) = 1;
-      *((_QWORD *)v28 + 2) = *v29;
+      *((_QWORD *)v28 + 2) = *p_Information;
     }
     else
     {
       *((_WORD *)v28 + 1) = 2;
-      v28[6] = v15[65];
-      *((_QWORD *)v28 + 4) = v29;
+      v28[6] = HIDWORD(MasterIrp[1].IoStatus.Pointer);
+      *((_QWORD *)v28 + 4) = p_Information;
     }
 LABEL_46:
     *a5 = v18;
     *a6 = Pool2;
     *a7 = v9;
-    *a8 = v12;
+    *a8 = Information;
     return 0LL;
   }
   if ( v20 != 1181312321 )
@@ -123,19 +123,19 @@ LABEL_46:
     v19 = -1073741585;
     goto LABEL_11;
   }
-  v21 = (unsigned int)v15[66];
-  if ( !(_DWORD)v21 )
+  Information_low = LODWORD(MasterIrp[1].IoStatus.Information);
+  if ( !(_DWORD)Information_low )
   {
     goto LABEL_46;
   }
-  v12 = v15[66];
-  v22 = v15 + 67;
-  v23 = (char *)ExAllocatePool2(a4, 40 * v21, 'ApcA');
-  v9 = (unsigned int *)v23;
+  Information = MasterIrp[1].IoStatus.Information;
+  v22 = (_WORD *)&MasterIrp[1].IoStatus.Information + 2;
+  v23 = (unsigned int *)ExAllocatePool2(a4, 40 * Information_low, 'ApcA');
+  v9 = v23;
   if ( v23 )
   {
     v24 = 0LL;
-    v25 = v23 + 24;
+    v25 = (char *)(v23 + 6);
     while ( 1 )
     {
       if ( *v22 == 4 )
@@ -179,7 +179,7 @@ LABEL_38:
       v22 = (_WORD *)((char *)v22 + v27 + 4);
       v24 = (unsigned int)(v24 + 1);
       v25 += 40;
-      if ( (unsigned int)v24 >= v12 )
+      if ( (unsigned int)v24 >= Information )
       {
         goto LABEL_46;
       }

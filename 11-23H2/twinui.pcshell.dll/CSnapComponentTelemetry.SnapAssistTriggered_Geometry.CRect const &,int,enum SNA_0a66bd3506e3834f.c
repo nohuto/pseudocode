@@ -35,7 +35,7 @@ char __fastcall CSnapComponentTelemetry::SnapAssistTriggered<Geometry::CRect con
         qword_18098EBC8 = (__int64)&IamTraceLogging::`vftable';
         atexit(_lambda_3442a9d6c0a6f0a8d43c13feb2a6d4f2_::_lambda_invoker_cdecl_);
         DWORD2(v11) = 0;
-        wil::details::static_lazy<TabletModeTelemetry>::Completer::~Completer((__int64)&v11);
+        wil::details::static_lazy<TabletModeTelemetry>::Completer::~Completer((struct tagRECT *)&v11);
       }
     }
     v8 = *a3;

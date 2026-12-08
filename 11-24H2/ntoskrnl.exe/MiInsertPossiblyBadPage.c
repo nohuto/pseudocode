@@ -25,7 +25,7 @@ __int64 __fastcall MiInsertPossiblyBadPage(ULONG_PTR BugCheckParameter2, int a2)
   __int64 v6; // rbp
   _BOOL8 v7; // rdi
   __int64 v8; // rdi
-  __int64 *v9; // rcx
+  _SLIST_ENTRY *v9; // rcx
   int v11; // [rsp+40h] [rbp+8h]
   int v12; // [rsp+50h] [rbp+18h] BYREF
 
@@ -47,13 +47,13 @@ __int64 __fastcall MiInsertPossiblyBadPage(ULONG_PTR BugCheckParameter2, int a2)
     v8 = MiPageSizes[(unsigned int)MiGetPfnPageSizeIndex(48 * BugCheckParameter2 - 0x220000000000LL)];
     if ( (*(_QWORD *)(v5 + 40) & 0x20000000000LL) != 0 )
     {
-      v9 = (__int64 *)(v5 + 16);
+      v9 = (_SLIST_ENTRY *)(v5 + 16);
       v11 = *(_DWORD *)(v5 + 32);
       BYTE2(v11) = BYTE2(v11) & 0xF8 | 5;
       *(_DWORD *)(v5 + 32) = v11;
       if ( a2 == 1 )
       {
-        *(_QWORD *)(v5 + 16) = *v9 & 0xFFFFFFFFFFFFFC1FuLL;
+        *(_QWORD *)(v5 + 16) = (unsigned __int64)v9->Next & 0xFFFFFFFFFFFFFC1FuLL;
       }
       else
       {
@@ -64,14 +64,14 @@ __int64 __fastcall MiInsertPossiblyBadPage(ULONG_PTR BugCheckParameter2, int a2)
     }
     else
     {
-      MiInsertPageInFreeOrZeroedList(BugCheckParameter2);
+      MiInsertPageInFreeOrZeroedList(BugCheckParameter2, a2);
       _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
   }
   else
   {
     v7 = (*(_DWORD *)(v5 + 32) & 0x40000000) != 0;
-    MiInsertPageInFreeOrZeroedList(BugCheckParameter2);
+    MiInsertPageInFreeOrZeroedList(BugCheckParameter2, a2);
     _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     return !v7;
   }

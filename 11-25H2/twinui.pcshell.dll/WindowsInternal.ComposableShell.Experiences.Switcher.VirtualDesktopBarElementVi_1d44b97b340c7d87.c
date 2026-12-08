@@ -48,10 +48,10 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
                                         v5,
                                         (__int64)&v14);
   a5 = Instance;
-  v10 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)Instance);
+  v10 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((struct IUnknown *)Instance);
   a5 = v10;
   __abi_winrt_ptr_dtor(Instance);
-  v11 = __abi_winrt_ptr_ctor((__int64)v10);
+  v11 = __abi_winrt_ptr_ctor((struct IUnknown *)v10);
   __abi_winrt_ptr_dtor(v10);
   __abi_winrt_ptr_dtor(v15);
   return v11;

@@ -28,7 +28,7 @@ __int64 __fastcall IpInvalidatePathCachedInformation(
   char *AddressInScope; // rax
   __int64 v13; // rbx
   unsigned int v14; // r9d
-  int v15; // edx
+  unsigned int v15; // edx
   int InterfaceScopeZoneInline; // eax
   int v17; // r9d
   int v18; // r8d

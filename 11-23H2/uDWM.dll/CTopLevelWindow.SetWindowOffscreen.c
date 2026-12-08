@@ -36,7 +36,7 @@ void __fastcall CTopLevelWindow::SetWindowOffscreen(CTopLevelWindow *this, char 
       {
         goto LABEL_7;
       }
-      v6 = (const EVENT_DESCRIPTOR *)&UdwmSystemAnimation_MoveOffscreen_Stop;
+      v6 = &UdwmSystemAnimation_MoveOffscreen_Stop;
       goto LABEL_6;
     }
     if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )

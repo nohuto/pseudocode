@@ -209,7 +209,7 @@ __int64 __fastcall NvmeNamespaceDeviceControlIrp(__int64 Context, PIRP Irp)
   }
   if ( LowPart == 2955532 )
   {
-    return NvmeNamespaceQueryFinalRemovePendingIoctl(Context, (__int64)Irp);
+    return NvmeNamespaceQueryFinalRemovePendingIoctl(Context, Irp);
   }
   if ( (*(_BYTE *)(Context + 112) & 2) == 0 )
   {
@@ -602,7 +602,7 @@ LABEL_96:
                 v86 = v85 - 15800;
                 if ( !v86 )
                 {
-                  v48 = NvmeNamespaceStorageSetPropertyIoctl(Context, (__int64)Irp, &v134);
+                  v48 = NvmeNamespaceStorageSetPropertyIoctl(Context, Irp, &v134);
                   goto LABEL_349;
                 }
                 v87 = v86 - 8;
@@ -615,7 +615,7 @@ LABEL_96:
                     {
                       goto LABEL_237;
                     }
-                    InfoIoctl = NvmeNamespacePersistentReserveOutIoctl(Context, (__int64)Irp);
+                    InfoIoctl = NvmeNamespacePersistentReserveOutIoctl(Context, Irp);
                   }
                   else
                   {
@@ -624,7 +624,7 @@ LABEL_96:
                 }
                 else
                 {
-                  InfoIoctl = NvmeNamespaceDataSetManagementIoctl(Context, (__int64)Irp);
+                  InfoIoctl = NvmeNamespaceDataSetManagementIoctl(Context, Irp);
                 }
               }
               else
@@ -634,12 +634,12 @@ LABEL_96:
             }
             else
             {
-              InfoIoctl = NvmeNamespaceStorageNotificationGetInfoIoctl(Context, (__int64)Irp);
+              InfoIoctl = NvmeNamespaceStorageNotificationGetInfoIoctl(Context, Irp);
             }
           }
           else
           {
-            InfoIoctl = NvmeNamespacePersistentReserveInIoctl(Context, (__int64)Irp);
+            InfoIoctl = NvmeNamespacePersistentReserveInIoctl(Context, Irp);
           }
         }
         else
@@ -654,7 +654,7 @@ LABEL_96:
     v89 = LowPart - 3002436;
     if ( !v89 )
     {
-      v48 = NvmeNamespaceStorageNotificationGetInfoIoctl(Context, (__int64)Irp);
+      v48 = NvmeNamespaceStorageNotificationGetInfoIoctl(Context, Irp);
       goto LABEL_349;
     }
     v90 = v89 - 12;
@@ -663,7 +663,7 @@ LABEL_96:
       InfoIoctl = NvmeAdapterMiniportPassthroughRequestIoctl(
                     *(_QWORD *)(*(_QWORD *)(Context + 16) + 128LL),
                     Context,
-                    (__int64)Irp);
+                    Irp);
       goto LABEL_114;
     }
     v91 = v90 - 432;
@@ -672,19 +672,19 @@ LABEL_96:
       v92 = v91 - 448;
       if ( !v92 )
       {
-        v48 = NvmeNamespaceStorageProtocolCommandIoctl(Context, (__int64)Irp, &v134);
+        v48 = NvmeNamespaceStorageProtocolCommandIoctl(Context, Irp, &v134);
         goto LABEL_349;
       }
       v93 = v92 - 2116;
       if ( !v93 )
       {
-        v48 = NvmeNamespaceFirmwareDownloadIoctl(Context, (__int64)Irp, &v134);
+        v48 = NvmeNamespaceFirmwareDownloadIoctl(Context, Irp, &v134);
         goto LABEL_349;
       }
       v94 = v93 - 4;
       if ( !v94 )
       {
-        v48 = NvmeNamespaceFirmwareActivateIoctl(Context, (__int64)Irp, v39, &v134);
+        v48 = NvmeNamespaceFirmwareActivateIoctl(Context, Irp, v39, &v134);
         goto LABEL_349;
       }
       v95 = v94 - 148;
@@ -694,11 +694,11 @@ LABEL_96:
         {
           goto LABEL_237;
         }
-        InfoIoctl = NvmeNamespaceSetQOSIoctl(Context, (__int64)Irp);
+        InfoIoctl = NvmeNamespaceSetQOSIoctl(Context, Irp);
       }
       else
       {
-        InfoIoctl = NvmeNamespaceAttributeManagementIoctl(Context, (__int64)Irp);
+        InfoIoctl = NvmeNamespaceAttributeManagementIoctl(Context, Irp);
       }
 LABEL_114:
       v40 = InfoIoctl;
@@ -999,11 +999,11 @@ LABEL_337:
                 {
                   goto LABEL_237;
                 }
-                InfoIoctl = NvmeNamespaceGetQOSIoctl(Context, (__int64)Irp);
+                InfoIoctl = NvmeNamespaceGetQOSIoctl(Context, Irp);
               }
               else
               {
-                InfoIoctl = NvmeNamespaceTelemetryIdIoctl(Context, (__int64)Irp);
+                InfoIoctl = NvmeNamespaceTelemetryIdIoctl(Context, Irp);
               }
             }
             else
@@ -1181,85 +1181,85 @@ LABEL_196:
                 v62 = &EventNonReadWriteRequestComplete;
                 goto LABEL_198;
               }
-              InfoIoctl = NvmeNamespaceSetLedState(Context, (__int64)Irp);
+              InfoIoctl = NvmeNamespaceSetLedState(Context, Irp);
             }
           }
           else
           {
-            InfoIoctl = NvmeNamespaceGetDeviceInternalLogIoctl(Context, (__int64)Irp);
+            InfoIoctl = NvmeNamespaceGetDeviceInternalLogIoctl(Context, Irp);
           }
         }
         else
         {
-          InfoIoctl = NvmeNamespacePowerCapIoctl(Context, (__int64)Irp);
+          InfoIoctl = NvmeNamespacePowerCapIoctl(Context, Irp);
         }
       }
       else
       {
-        InfoIoctl = NvmeNamespaceEnableIdlePower(Context, (__int64)Irp);
+        InfoIoctl = NvmeNamespaceEnableIdlePower(Context, Irp);
       }
     }
     else if ( (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(Context + 16) + 1048LL) + 24LL) & 0x40000000) != 0 )
     {
-      InfoIoctl = NvmeDumpStorageGetDumpInfoIoctl(Context, (__int64)Irp);
+      InfoIoctl = NvmeDumpStorageGetDumpInfoIoctl(Context, Irp);
     }
     else
     {
-      InfoIoctl = NvmeNativeDumpStorageGetDumpInfoIoctl(Context, (__int64)Irp);
+      InfoIoctl = NvmeNativeDumpStorageGetDumpInfoIoctl(Context, Irp);
     }
     goto LABEL_114;
   }
   if ( LowPart == 2954240 )
   {
-    v48 = NvmeNamespaceStorageQueryPropertyIoctl(Context, (__int64)Irp, &v134);
+    v48 = NvmeNamespaceStorageQueryPropertyIoctl(Context, Irp, &v134);
     goto LABEL_349;
   }
   v41 = LowPart - 266264;
   if ( !v41 )
   {
-    InfoIoctl = NvmeNamespaceScsiGetAddressIoctl(Context, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceScsiGetAddressIoctl(Context, Irp);
     goto LABEL_114;
   }
   v42 = v41 - 192508;
   if ( !v42 )
   {
-    InfoIoctl = NvmeNamespaceDiskVerifyIoctl(Context, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceDiskVerifyIoctl(Context, Irp);
     goto LABEL_114;
   }
   v43 = v42 - 16;
   if ( !v43 )
   {
-    InfoIoctl = NvmeNamespaceDiskIsWritableIoctl(Context, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceDiskIsWritableIoctl(Context, Irp);
     goto LABEL_114;
   }
   v44 = v43 - 16560;
   if ( !v44 )
   {
-    InfoIoctl = NvmeNamespaceDiskGetCacheInformationIoctl(Context, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceDiskGetCacheInformationIoctl(Context, Irp);
     goto LABEL_114;
   }
   v45 = v44 - 32772;
   if ( !v45 )
   {
-    InfoIoctl = NvmeNamespaceDiskSetCacheInformationIoctl(Context, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceDiskSetCacheInformationIoctl(Context, Irp);
     goto LABEL_114;
   }
   v46 = v45 - 2443048;
   if ( !v46 )
   {
 LABEL_208:
-    InfoIoctl = NvmeNamespaceStorageCheckVerifyIoctl(v38, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceStorageCheckVerifyIoctl(v38, Irp);
     goto LABEL_114;
   }
   v47 = v46 - 192;
   if ( !v47 )
   {
-    InfoIoctl = NvmeNamespaceManageBypassIO(Context, (__int64)Irp);
+    InfoIoctl = NvmeNamespaceManageBypassIO(Context, Irp);
     goto LABEL_114;
   }
   if ( v47 == 2872 )
   {
-    v48 = NvmeNamespaceInternalQueryPropertyIoctl(Context, (__int64)Irp, &v134);
+    v48 = NvmeNamespaceInternalQueryPropertyIoctl(Context, Irp, &v134);
 LABEL_349:
     v40 = v48;
 LABEL_350:

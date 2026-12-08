@@ -24,15 +24,15 @@ void __fastcall CVisualTree::BeginPreCompute(CVisualTree *this, __int64 a2, doub
   char v5; // bp
   __int64 v6; // rcx
   char *v7; // rdi
-  __int64 (__fastcall *v8)(); // rax
+  __int64 (__fastcall *v8)(__int64); // rax
   __int128 *v9; // rax
   __int128 v10; // xmm0
   float v11; // xmm6_4
-  float (__fastcall *v12)(CLegacyRenderTarget *__hidden); // rax
+  float (__fastcall *v12)(CLegacyRenderTarget *); // rax
   float v13; // xmm0_4
   char v14; // cl
   __int64 v15; // rax
-  struct ILiftedOverlayHost *(__fastcall *v16)(CDesktopTree *__hidden); // rax
+  struct ILiftedOverlayHost *(__fastcall *v16)(CDesktopTree *); // rax
   __int64 v17; // rcx
   int *v18; // rax
   _QWORD **v19; // rdi
@@ -59,7 +59,8 @@ void __fastcall CVisualTree::BeginPreCompute(CVisualTree *this, __int64 a2, doub
       *((_WORD *)this + 1315) = 0;
       *((_DWORD *)this + 648) = 1065353216;
       v6 = *((_QWORD *)this + 307);
-      if ( !((__int64)(*((_QWORD *)this + 307) - *((_QWORD *)this + 306)) >> 3) )
+      a2 = *((_QWORD *)this + 306);
+      if ( !((*((_QWORD *)this + 307) - a2) >> 3) )
       {
         goto LABEL_13;
       }
@@ -71,14 +72,14 @@ void __fastcall CVisualTree::BeginPreCompute(CVisualTree *this, __int64 a2, doub
         {
           v7 = *v24;
           *((_BYTE *)this + 2631) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)*v24 + 56LL))(*v24);
-          v8 = *(__int64 (__fastcall **)())(*(_QWORD *)v7 + 32LL);
+          v8 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)v7 + 32LL);
           if ( v8 == COffScreenRenderTarget::GetTreeBounds )
           {
             v9 = (__int128 *)(v7 + 196);
           }
           else
           {
-            v9 = (__int128 *)((__int64 (__fastcall *)(char *))v8)(v7);
+            v9 = (__int128 *)v8((__int64)v7);
           }
           v10 = *v9;
           v26 = *v9;
@@ -100,7 +101,7 @@ void __fastcall CVisualTree::BeginPreCompute(CVisualTree *this, __int64 a2, doub
           }
           *((_BYTE *)this + 2630) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v7 + 40LL))(v7);
           v11 = *((float *)this + 648);
-          v12 = *(float (__fastcall **)(CLegacyRenderTarget *__hidden))(*(_QWORD *)v7 + 48LL);
+          v12 = *(float (__fastcall **)(CLegacyRenderTarget *))(*(_QWORD *)v7 + 48LL);
           if ( v12 == CLegacyRenderTarget::GetInflationScale )
           {
             *(float *)&v10 = CMonitorTransform::GetInflationScale((CMonitorTransform *)(v7 + 30400), v7[19217]);
@@ -127,7 +128,7 @@ LABEL_13:
     }
     else
     {
-      v4(this);
+      ((void (__fastcall *)(CVisualTree *, __int64))v4)(this, a2);
     }
     *((_BYTE *)this + 2628) = 0;
   }
@@ -201,7 +202,7 @@ LABEL_41:
       *((_DWORD *)this + 570) = 0;
     }
   }
-  if ( (*(unsigned __int8 (__fastcall **)(CVisualTree *))(*(_QWORD *)this + 184LL))(this) )
+  if ( (*(unsigned __int8 (__fastcall **)(CVisualTree *, __int64))(*(_QWORD *)this + 184LL))(this, a2) )
   {
     v15 = (__int64)(*((_QWORD *)this + 649) - *((_QWORD *)this + 648)) >> 3;
     if ( v15 )
@@ -209,7 +210,7 @@ LABEL_41:
       *((_QWORD *)this + 649) -= 8 * v15;
     }
   }
-  v16 = *(struct ILiftedOverlayHost *(__fastcall **)(CDesktopTree *__hidden))(*(_QWORD *)this + 216LL);
+  v16 = *(struct ILiftedOverlayHost *(__fastcall **)(CDesktopTree *))(*(_QWORD *)this + 216LL);
   if ( v16 == CDesktopTree::GetLiftedOverlayHost )
   {
     v17 = *((_QWORD *)this + 564);

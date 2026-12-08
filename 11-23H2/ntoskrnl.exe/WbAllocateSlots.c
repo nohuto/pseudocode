@@ -16,7 +16,7 @@
 
 __int64 __fastcall WbAllocateSlots(__int64 a1, unsigned int a2, int a3, int a4)
 {
-  signed __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   __int64 v5; // r12
   struct _KTHREAD *CurrentThread; // rax
   __int64 v11; // rbp
@@ -32,14 +32,14 @@ __int64 __fastcall WbAllocateSlots(__int64 a1, unsigned int a2, int a3, int a4)
   char v21; // r14
   struct _KTHREAD *v22; // rcx
 
-  v4 = (signed __int64 *)(a1 + 1072);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 1072);
   v5 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
   v11 = KeAbPreAcquire(a1 + 1072, 0LL);
-  if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v4, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v4, 0, (__int64 *)v11, (__int64)v4);
+    ExfAcquirePushLockSharedEx((signed __int64 *)v4, 0, (__int64 *)v11, (__int64)v4);
   }
   v12 = 0LL;
   if ( v11 )
@@ -73,9 +73,9 @@ __int64 __fastcall WbAllocateSlots(__int64 a1, unsigned int a2, int a3, int a4)
 LABEL_10:
   a2 = -1;
 LABEL_13:
-  if ( _InterlockedCompareExchange64(v4, v12, 17LL) != 17 )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v4, v12, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v4);
+    ExfReleasePushLockShared((signed __int64 *)v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
   v16 = KeGetCurrentThread();
@@ -92,7 +92,7 @@ LABEL_13:
     v20 = v19;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v4, v19, (__int64)v4);
+      ExfAcquirePushLockExclusiveEx(&v4->Count, v19, (__int64)v4);
     }
     if ( v20 )
     {
@@ -107,7 +107,7 @@ LABEL_13:
       }
       *(_BYTE *)(a2 + a4 - 1 + a1 + 44) = 1;
     }
-    v21 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
+    v21 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v21 & 2) != 0 && (v21 & 4) == 0 )
     {
       ExfTryToWakePushLock(v4);

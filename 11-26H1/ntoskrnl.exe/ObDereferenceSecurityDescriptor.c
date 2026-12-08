@@ -36,93 +36,94 @@
 
 void __fastcall ObDereferenceSecurityDescriptor(__int64 a1, unsigned int a2)
 {
-  signed __int64 v4; // rax
-  __int64 v5; // rdi
-  signed __int64 v6; // r8
-  signed __int64 v7; // rtt
+  struct _KLOCK_ENTRIES *v2; // r9
+  signed __int64 v5; // rax
+  __int64 v6; // rdi
+  signed __int64 v7; // r8
+  signed __int64 v8; // rtt
   struct _KTHREAD *CurrentThread; // r12
-  __int64 v9; // r15
-  volatile signed __int64 *v10; // rbp
-  AutoBoost *v11; // rax
-  void *v12; // rdx
-  AutoBoost *v13; // r14
-  __int64 v14; // rax
-  __int64 *v15; // rbx
+  __int64 v10; // r15
+  volatile signed __int64 *v11; // rbp
+  AutoBoost *v12; // rax
+  void *v13; // rdx
+  AutoBoost *v14; // r14
+  __int64 v15; // rax
+  __int64 *v16; // rbx
   __int64 *i; // rdx
 
   _m_prefetchw((const void *)(a1 - 24));
-  v4 = *(_QWORD *)(a1 - 24);
-  v5 = a2;
+  v5 = *(_QWORD *)(a1 - 24);
+  v6 = a2;
   while ( 1 )
   {
-    v6 = v4 - a2;
-    if ( v6 <= 0 )
+    v7 = v5 - a2;
+    if ( v7 <= 0 )
     {
       break;
     }
-    v7 = v4;
-    v4 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 - 24), v6, v4);
-    if ( v7 == v4 )
+    v8 = v5;
+    v5 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 - 24), v7, v5);
+    if ( v8 == v5 )
     {
       return;
     }
   }
-  if ( v6 )
+  if ( v7 )
   {
     __fastfail(0xEu);
   }
   CurrentThread = KeGetCurrentThread();
-  v9 = 2LL * (*(_DWORD *)(a1 - 16) & 0x3FF);
+  v10 = 2LL * (*(_DWORD *)(a1 - 16) & 0x3FF);
   --CurrentThread->KernelApcDisable;
-  v10 = &ObsSecurityDescriptorCache[v9];
-  v11 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&ObsSecurityDescriptorCache[v9], 0LL);
-  v13 = v11;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)&ObsSecurityDescriptorCache[v9], 0LL) )
+  v11 = &ObsSecurityDescriptorCache[v10];
+  v12 = (AutoBoost *)KeAbPreAcquire((__int64)&ObsSecurityDescriptorCache[v10], 0LL, 0LL, v2);
+  v14 = v12;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)&ObsSecurityDescriptorCache[v10], 0LL) )
   {
     ExfAcquirePushLockExclusiveEx(
-      (unsigned __int64 *)&ObsSecurityDescriptorCache[v9],
-      v11,
-      (struct _KTHREAD *)&ObsSecurityDescriptorCache[v9]);
+      (unsigned __int64 *)&ObsSecurityDescriptorCache[v10],
+      v12,
+      (struct _KTHREAD *)&ObsSecurityDescriptorCache[v10]);
   }
-  if ( v13 )
+  if ( v14 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v13, v12);
+      AutoBoost::KiAbpPostAcquire(v14, v13);
     }
     else
     {
-      *((_BYTE *)v13 + 10) = 1;
+      *((_BYTE *)v14 + 10) = 1;
     }
   }
-  v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 - 24), -a2) - v5;
-  if ( v14 > 0 )
+  v15 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 - 24), -a2) - v6;
+  if ( v15 > 0 )
   {
-    if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock(&ObsSecurityDescriptorCache[v9]);
+      ExfTryToWakePushLock(&ObsSecurityDescriptorCache[v10]);
     }
-    KeAbPostRelease((ULONG_PTR)&ObsSecurityDescriptorCache[v9]);
+    KeAbPostRelease((ULONG_PTR)&ObsSecurityDescriptorCache[v10]);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
   }
   else
   {
-    if ( v14 )
+    if ( v15 )
     {
       __fastfail(0xEu);
     }
-    v15 = (__int64 *)(a1 - 32);
-    for ( i = &ObsSecurityDescriptorCache[v9 + 1]; (__int64 *)*i != v15; i = (__int64 *)*i )
+    v16 = (__int64 *)(a1 - 32);
+    for ( i = &ObsSecurityDescriptorCache[v10 + 1]; (__int64 *)*i != v16; i = (__int64 *)*i )
     {
       ;
     }
-    *i = *v15;
-    if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    *i = *v16;
+    if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock(&ObsSecurityDescriptorCache[v9]);
+      ExfTryToWakePushLock(&ObsSecurityDescriptorCache[v10]);
     }
-    KeAbPostRelease((ULONG_PTR)&ObsSecurityDescriptorCache[v9]);
+    KeAbPostRelease((ULONG_PTR)&ObsSecurityDescriptorCache[v10]);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
-    ExFreePoolWithTag(v15, 'cSbO');
+    ExFreePoolWithTag(v16, 'cSbO');
   }
 }

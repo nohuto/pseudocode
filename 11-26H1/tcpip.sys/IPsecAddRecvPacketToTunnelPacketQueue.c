@@ -62,8 +62,8 @@ __int64 __fastcall IPsecAddRecvPacketToTunnelPacketQueue(
       inserted = IPSecInsertPacketToPacketBatchQueue(
                    (__int64)v22,
                    v5,
-                   (__int64)&IPsecTunnelRecvPacketQueueWorker,
-                   (__int64)&IPsecTunnelRecvPacketQueueInlineWorker,
+                   (__int64)IPsecTunnelRecvPacketQueueWorker,
+                   (__int64)IPsecTunnelRecvPacketQueueInlineWorker,
                    CurrentIrql >= 2u,
                    0);
       if ( !inserted )

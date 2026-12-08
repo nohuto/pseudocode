@@ -229,7 +229,7 @@ void *PpmParkApplyPolicy()
               v30 = v26;
             }
             v73 = v30;
-            RtlOrAffinityEx(&v83, (struct _KAFFINITY_EX *)(v22 + 144), (__int64)&v83);
+            RtlOrAffinityEx(&v83, (struct _KAFFINITY_EX *)(v22 + 144), &v83);
             memset_0(v22 + 148, 0, 8LL * (unsigned __int16)*v29);
             *v29 = 1;
             v31 = *((_QWORD *)v22 + 4);
@@ -263,7 +263,7 @@ LABEL_22:
               }
               v31 = *(_QWORD *)&v22[4 * v32 + 16];
             }
-            RtlOrAffinityEx(&v82, (struct _KAFFINITY_EX *)(v22 + 144), (__int64)&v82);
+            RtlOrAffinityEx(&v82, (struct _KAFFINITY_EX *)(v22 + 144), &v82);
             v72 += v28;
             v12 = v81;
             v19 = v79;

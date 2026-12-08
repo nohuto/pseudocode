@@ -63,12 +63,12 @@ __int64 __fastcall ObpCreateHandle(
   PRKPROCESS v19; // r12
   int v20; // r15d
   char v21; // al
-  unsigned __int8 v22; // r12
+  char v22; // r12
   _DWORD *v23; // rcx
   __int64 v24; // rbx
   int v25; // r15d
   __int64 v26; // rax
-  int v27; // r15d
+  unsigned int v27; // r15d
   bool v28; // zf
   struct _OBJECT_TYPE *v29; // rbx
   int v30; // ebx
@@ -227,7 +227,7 @@ LABEL_41:
         if ( a4 )
         {
           v79 = (unsigned int *)ObpReferenceSecurityDescriptor((__int64)(a2 - 6));
-          v25 = SeComputeCreatorDeniedRights((struct _SECURITY_SUBJECT_CONTEXT *)(a4 + 32), a4, v64, v79);
+          v25 = SeComputeCreatorDeniedRights((struct _SECURITY_SUBJECT_CONTEXT *)(a4 + 32), (PACCESS_STATE)a4, v64, v79);
           if ( v79 )
           {
             ObpDereferenceSecurityDescriptorForObject((__int64)v79, (__int64)(a2 - 6));
@@ -417,9 +417,9 @@ LABEL_41:
                   ObHandleRevocationBlockAddObject(v52, (__int64)a2);
                 }
                 ExReleaseResourceLite(*(PERESOURCE *)(v49 + 48));
-                KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+                KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
                 ExReleaseResourceLite(*(PERESOURCE *)(v48 + 48));
-                KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+                KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
               }
               v38 = (unsigned __int64)v70;
             }
@@ -488,12 +488,12 @@ LABEL_41:
             v55 = (PVOID *)P[0];
           }
           ObfDereferenceObjectWithTag(Object[1], 'bCbO');
-          KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+          KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
           v39 = a11;
         }
         if ( (xmmword_140FC1C10 & 0x40) != 0 && v20 >= 0 )
         {
-          EtwpTraceHandle(4384, *v39, a2, (__int64)v73);
+          EtwpTraceHandle(4384, *v39, a2, v73);
         }
 LABEL_61:
         v16 = v68;

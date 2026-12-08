@@ -137,7 +137,7 @@ __int64 __fastcall HalpCreateMcaMemoryErrorRecord(__int64 a1, __int64 a2, __int6
   *(_DWORD *)(a3 + 348) = 39;
   *(_WORD *)(a3 + 352) = 768;
   *(_DWORD *)(a3 + 392) = 3;
-  *(_OWORD *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
+  *(GUID *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
   v26 = *(_DWORD *)(a2 + 8);
   if ( v26 + v24 > a4 )
   {

@@ -39,7 +39,7 @@ HDC __fastcall hdcOpenDCW(
 {
   int v8; // r13d
   struct _devicemodeW *v9; // r12
-  unsigned __int64 v11; // r14
+  HDC v11; // r14
   HDC MonitorDC; // rdi
   _BOOL8 v13; // rcx
   struct _MDEV *v14; // rbx
@@ -58,64 +58,61 @@ HDC __fastcall hdcOpenDCW(
   unsigned int v27; // r13d
   __int64 SessionState; // rax
   void *v30; // r15
-  __int64 v31; // rdx
-  __int64 v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 (*v35)(void); // rax
-  int v36; // eax
-  __int64 v37; // rbx
-  __int64 v38; // rdx
-  __int64 (__fastcall *v39)(__int64, __int64); // rax
-  struct _LDEV *v40; // rbx
-  HDEV v41; // rcx
-  signed __int32 v42; // ett
-  __int64 v43; // rcx
-  __int64 v44; // rax
+  __int64 v31; // rcx
+  __int64 (*v32)(void); // rax
+  int v33; // eax
+  __int64 v34; // rbx
+  __int64 v35; // rdx
+  __int64 (__fastcall *v36)(__int64, __int64); // rax
+  struct _LDEV *v37; // rbx
+  HDEV v38; // rcx
+  signed __int32 v39; // ett
+  __int64 v40; // rcx
+  __int64 v41; // rax
   __int64 UserSessionState; // r15
-  __int64 v46; // rax
-  __int64 v47; // rdx
-  __int64 v48; // r8
-  _QWORD *v49; // r8
-  _QWORD *v50; // rdx
-  void *v51; // [rsp+60h] [rbp-58h] BYREF
-  HDEV v52; // [rsp+68h] [rbp-50h] BYREF
-  struct _UNICODE_STRING v53; // [rsp+70h] [rbp-48h] BYREF
-  HDEV v54; // [rsp+C0h] [rbp+8h] BYREF
-  struct _devicemodeW *v55; // [rsp+C8h] [rbp+10h]
-  unsigned int v56; // [rsp+D0h] [rbp+18h]
+  __int64 v43; // rax
+  __int64 v44; // rdx
+  __int64 v45; // r8
+  _QWORD *v46; // r8
+  _QWORD *v47; // rdx
+  void *v48; // [rsp+60h] [rbp-58h] BYREF
+  HDEV v49; // [rsp+68h] [rbp-50h] BYREF
+  struct _UNICODE_STRING v50; // [rsp+70h] [rbp-48h] BYREF
+  HDEV v51; // [rsp+C0h] [rbp+8h] BYREF
+  struct _devicemodeW *v52; // [rsp+C8h] [rbp+10h]
+  unsigned int v53; // [rsp+D0h] [rbp+18h]
 
-  v56 = a3;
-  v55 = a2;
-  v54 = (HDEV)SourceString;
+  v53 = a3;
+  v52 = a2;
+  v51 = (HDEV)SourceString;
   v8 = a4;
   v9 = a2;
-  v11 = (unsigned __int64)a6;
+  v11 = a6;
   MonitorDC = 0LL;
   v13 = a6 != 0LL;
   LODWORD(a6) = a6 != 0LL;
   if ( !SourceString || v11 )
   {
-    v27 = v56;
+    v27 = v53;
     goto LABEL_19;
   }
   v14 = 0LL;
   HDEV = 0LL;
-  v53 = 0LL;
-  RtlInitUnicodeString(&v53, SourceString);
+  v50 = 0LL;
+  RtlInitUnicodeString(&v50, SourceString);
   v18 = a8;
-  if ( !a8 && v55 )
+  if ( !a8 && v52 )
   {
     UserSessionState = W32GetUserSessionState(v17, v16);
-    v46 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
+    v43 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
             (struct _FAST_ERESOURCE **)UserSessionState,
             1,
             0,
             (void (__fastcall *)(struct _FAST_ERESOURCE *, __int64))_lambda_63b61c2369133a205197eda5bd671ee7_::_lambda_invoker_cdecl_);
-    *(_QWORD *)(UserSessionState + 16) = v46;
-    if ( v46 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v46) )
+    *(_QWORD *)(UserSessionState + 16) = v43;
+    if ( v43 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v43) )
     {
-      DestroySharedUserCritDeferredUnlockList(UserSessionState + 20872, v47, v48);
+      DestroySharedUserCritDeferredUnlockList(UserSessionState + 20872, v44, v45);
       DestroyDeferredUnlockObjectAssignmentList((_QWORD *)(UserSessionState + 20928));
       DestroyDeferredUnlockObjectAssignmentList((_QWORD *)(UserSessionState + 20912));
     }
@@ -133,31 +130,31 @@ HDC __fastcall hdcOpenDCW(
   GreAcquireSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v21);
   if ( v18 )
   {
-    HDEV = (HDEV)DrvGetHDEV(&v53);
-    v9 = v55;
+    HDEV = (HDEV)DrvGetHDEV(&v50);
+    v9 = v52;
   }
   else
   {
-    v9 = v55;
-    if ( !v55 )
+    v9 = v52;
+    if ( !v52 )
     {
-      v22 = DrvGetHDEV(&v53);
+      v22 = DrvGetHDEV(&v50);
       HDEV = (HDEV)v22;
       v26 = v8 == 0;
-      v27 = v56;
-      if ( !v26 && !v56 )
+      v27 = v53;
+      if ( !v26 && !v53 )
       {
         MonitorDC = (HDC)UserGetMonitorDC(v22, v23);
       }
       goto LABEL_11;
     }
-    v14 = DrvCreateMDEV(&v53, v55, (void *)0xFFFFFFFFLL, 3u, 0LL, 0, 0, 0, 0LL);
+    v14 = DrvCreateMDEV(&v50, v52, (void *)0xFFFFFFFFLL, 3u, 0LL, 0, 0, 0, 0LL);
     if ( !v14 )
     {
-      v51 = 0LL;
-      if ( (unsigned int)UserGetCurrentDesktopId(&v51) )
+      v48 = 0LL;
+      if ( (unsigned int)UserGetCurrentDesktopId(&v48) )
       {
-        v14 = DrvCreateMDEV(&v53, v9, v51, 3u, 0LL, 0, 0, 0, 0LL);
+        v14 = DrvCreateMDEV(&v50, v9, v48, 3u, 0LL, 0, 0, 0, 0LL);
       }
     }
     if ( v14 )
@@ -165,15 +162,15 @@ HDC __fastcall hdcOpenDCW(
       HDEV = (HDEV)*((_QWORD *)v14 + 5);
     }
   }
-  v27 = v56;
+  v27 = v53;
 LABEL_11:
   if ( HDEV )
   {
     if ( MonitorDC || (MonitorDC = (HDC)GreCreateDisplayDC(HDEV, 0, 0)) != 0LL )
     {
-      v52 = HDEV;
+      v49 = HDEV;
       SessionState = W32GetSessionState(v24);
-      PDEVOBJ::vUnreferencePdevFast(&v52, *(HDEV **)(SessionState + 88));
+      PDEVOBJ::vUnreferencePdevFast(&v49, *(HDEV **)(SessionState + 88));
     }
     else if ( v14 )
     {
@@ -181,8 +178,8 @@ LABEL_11:
     }
     else
     {
-      v52 = HDEV;
-      PDEVOBJ::vUnreferencePdev(&v52);
+      v49 = HDEV;
+      PDEVOBJ::vUnreferencePdev(&v49);
     }
   }
   if ( v14 )
@@ -203,75 +200,74 @@ LABEL_19:
     v30 = a5;
     if ( a5 )
     {
-      if ( (v11 & -(__int64)(v11 != 0)) != 0 )
+      if ( ((unsigned __int64)v11 & -(__int64)(v11 != 0LL)) != 0 )
       {
         if ( v11
-          && ((v32 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v13, a2, a3, a4) + 24),
-               (v35 = *(__int64 (**)(void))(v32 + 1512)) == 0LL)
-            ? (v36 = -1073741637)
-            : (v36 = v35()),
-              v36 >= 0
-           && (v37 = *(_QWORD *)((v11 & -(__int64)(v11 != 0)) + 0x18),
-               v38 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v32, v31, v33, v34) + 24),
-               (v39 = *(__int64 (__fastcall **)(__int64, __int64))(v38 + 1520)) != 0LL)) )
+          && ((v31 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v13) + 24), (v32 = *(__int64 (**)(void))(v31 + 1512)) == 0LL)
+            ? (v33 = -1073741637)
+            : (v33 = v32()),
+              v33 >= 0
+           && (v34 = *(_QWORD *)(((unsigned __int64)v11 & -(__int64)(v11 != 0LL)) + 0x18),
+               v35 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v31) + 24),
+               (v36 = *(__int64 (__fastcall **)(__int64, __int64))(v35 + 1520)) != 0LL)) )
         {
-          LOBYTE(v38) = 2;
-          v40 = (struct _LDEV *)v39(v37, v38);
+          LOBYTE(v35) = 2;
+          v37 = (struct _LDEV *)v36(v34, v35);
         }
         else
         {
-          v40 = 0LL;
+          v37 = 0LL;
         }
-        if ( v40 )
+        if ( v37 )
         {
           PDEVOBJ::PDEVOBJ(
-            (PDEVOBJ *)&v54,
-            v40,
+            (PDEVOBJ *)&v51,
+            v37,
             v9,
-            (const unsigned __int16 *)v54,
-            *(const unsigned __int16 **)((v11 & -(__int64)(v11 != 0)) + 0x20),
-            *(unsigned __int16 **)((v11 & -(__int64)(v11 != 0)) + 8),
+            (const unsigned __int16 *)v51,
+            *(const unsigned __int16 **)(((unsigned __int64)v11 & -(__int64)(v11 != 0LL)) + 0x20),
+            *(unsigned __int16 **)(((unsigned __int64)v11 & -(__int64)(v11 != 0LL)) + 8),
             v30,
             0LL,
             0LL,
             (unsigned int)a6,
             0,
             0);
-          v41 = v54;
-          if ( v54 )
+          v38 = v51;
+          if ( v51 )
           {
-            _m_prefetchw(v54 + 10);
+            _m_prefetchw(v51 + 10);
             do
             {
-              v42 = *((_DWORD *)v41 + 10);
+              v39 = *((_DWORD *)v38 + 10);
             }
-            while ( v42 != _InterlockedCompareExchange((volatile signed __int32 *)v41 + 10, v42 | 0x80, v42) );
-            MonitorDC = (HDC)GreCreateDisplayDC(v54, v27, 1);
+            while ( v39 != _InterlockedCompareExchange((volatile signed __int32 *)v38 + 10, v39 | 0x80, v39) );
+            MonitorDC = (HDC)GreCreateDisplayDC(v51, v27, 1);
             a6 = MonitorDC;
             if ( MonitorDC )
             {
               if ( v11 )
               {
-                v49 = (_QWORD *)a7;
+                v46 = (_QWORD *)a7;
                 if ( a7 )
                 {
-                  v50 = (_QWORD *)a7;
+                  v47 = (_QWORD *)a7;
                   if ( a7 >= MmUserProbeAddress )
                   {
-                    v50 = (_QWORD *)MmUserProbeAddress;
+                    v47 = (_QWORD *)MmUserProbeAddress;
                   }
-                  *v50 = *v50;
-                  v43 = *((_QWORD *)v54 + 223);
-                  *v49 = v43;
+                  *v47 = *v47;
+                  v40 = *((_QWORD *)v51 + 223);
+                  *v46 = v40;
                 }
               }
             }
-            v44 = W32GetSessionState(v43);
-            PDEVOBJ::vUnreferencePdevFast(&v54, *(HDEV **)(v44 + 88));
+            v41 = W32GetSessionState(v40);
+            PDEVOBJ::vUnreferencePdevFast(&v51, *(HDEV **)(v41 + 88));
           }
           else if ( v11 && (int)IsUMPD_ldevUnloadImageSupported() >= 0 )
           {
-            UMPD_ldevUnloadImageWrap((__int64)v40);
+            UMPD_ldevUnloadImageWrap((__int64)v37);
           }
         }
         else

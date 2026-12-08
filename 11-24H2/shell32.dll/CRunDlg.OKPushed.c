@@ -39,7 +39,7 @@
 _BOOL8 __fastcall CRunDlg::OKPushed(CRunDlg *this)
 {
   char *v1; // r14
-  char *v2; // rdi
+  _BYTE *v2; // rdi
   unsigned __int8 Variant; // r15
   bool DoesUserTrustTextPrompt; // bl
   const unsigned __int16 *v6; // r9
@@ -76,7 +76,7 @@ _BOOL8 __fastcall CRunDlg::OKPushed(CRunDlg *this)
   wil::details::in1diag3 *retaddr; // [rsp+698h] [rbp+0h]
 
   v1 = (char *)this;
-  v2 = (char *)this;
+  v2 = this;
   v28 = (char *)this;
   v26[0] = (__int64)this;
   if ( (*((_BYTE *)this + 64) & 1) != 0 )

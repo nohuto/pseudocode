@@ -151,7 +151,7 @@ LABEL_17:
         CcMdlRead(FileObject, v20, v6, MdlChain, IoStatus);
         v24 = 1;
         v21 = v26;
-        NtfsUpdateFileTimestampsForAccess((__int64)FileObject, *v26, (__int64)FsContext2);
+        NtfsUpdateFileTimestampsForAccess(FileObject, *v26, (__int64)FsContext2);
         IoSetTopLevelIrp(0LL);
 LABEL_18:
         if ( *(_WORD *)v12 != 1794 )

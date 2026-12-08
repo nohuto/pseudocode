@@ -44,7 +44,7 @@ __int64 __fastcall CElevatableDiscImageMount::Eject(CElevatableDiscImageMount *t
     if ( TypeFromItem >= 0 )
     {
       memset(&VirtualStorageType, 0, sizeof(VirtualStorageType));
-      TypeFromItem = _GetStorageTypeForOpenVirtualDisk(DiskPathSizeInBytes, (__int64)&VirtualStorageType);
+      TypeFromItem = _GetStorageTypeForOpenVirtualDisk(DiskPathSizeInBytes, &VirtualStorageType);
       if ( TypeFromItem >= 0 )
       {
         v7 = OpenVirtualDisk(

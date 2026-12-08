@@ -9,7 +9,7 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall NdisTraceLoggingDeviceStarted(__int64 a1, __int64 a2, int a3)
+void __fastcall NdisTraceLoggingDeviceStarted(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2, int a3)
 {
   __int64 v3; // rcx
   __int64 v4; // r8
@@ -44,10 +44,10 @@ void __fastcall NdisTraceLoggingDeviceStarted(__int64 a1, __int64 a2, int a3)
          && (qword_140122708 & 0x200000000000LL) != 0
          && (qword_140122710 & 0x200000000000LL) == qword_140122710 )
   {
-    v11[0] = a1 + 4008;
-    LOBYTE(v12) = *(_BYTE *)(a1 + 33);
-    LOBYTE(v13) = *(_BYTE *)(a1 + 32);
-    v10 = NdisTraceLoggingDiscoverOperationalStatus(a1);
+    v11[0] = (__int64)&a1->InterfaceGuid;
+    LOBYTE(v12) = a1->MinorNdisVersion;
+    LOBYTE(v13) = a1->MajorNdisVersion;
+    v10 = NdisTraceLoggingDiscoverOperationalStatus((__int64)a1);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByRef<16>>(
       v3,
       byte_1401096F0,

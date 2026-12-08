@@ -12,21 +12,21 @@
  *     <none>
  */
 
-__int16 __fastcall LdrpGetBaseNameFromFullName(__int64 a1, __int64 a2)
+__int16 __fastcall LdrpGetBaseNameFromFullName(UNICODE_STRING *a1, UNICODE_STRING *a2)
 {
   unsigned __int16 v3; // ax
-  __int64 v5; // rcx
-  __int16 v6; // r9
+  wchar_t *Buffer; // rcx
+  wchar_t v6; // r9
   __int64 v7; // rdx
   __int16 result; // ax
 
-  v3 = *(_WORD *)a1 >> 1;
+  v3 = a1->Length >> 1;
   if ( v3 )
   {
-    v5 = *(_QWORD *)(a1 + 8);
+    Buffer = a1->Buffer;
     do
     {
-      v6 = *(_WORD *)(v5 + 2LL * v3 - 2);
+      v6 = Buffer[v3 - 1];
       if ( v6 == 92 )
       {
         break;
@@ -41,8 +41,8 @@ __int16 __fastcall LdrpGetBaseNameFromFullName(__int64 a1, __int64 a2)
   }
   v7 = v3;
   result = 2 * v3;
-  *(_QWORD *)(a2 + 8) = *(_QWORD *)(a1 + 8) + 2 * v7;
-  *(_WORD *)a2 = *(_WORD *)a1 - result;
-  *(_WORD *)(a2 + 2) = *(_WORD *)(a1 + 2) - result;
+  a2->Buffer = &a1->Buffer[v7];
+  a2->Length = a1->Length - result;
+  a2->MaximumLength = a1->MaximumLength - result;
   return result;
 }

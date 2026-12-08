@@ -15,9 +15,9 @@ char *__fastcall std::vector<unsigned int>::_Emplace_reallocate<unsigned int con
         _BYTE *a2,
         _DWORD *a3)
 {
-  __int64 v6; // rsi
-  __int64 v7; // rax
-  __int64 v8; // r12
+  signed __int64 v6; // rsi
+  signed __int64 v7; // rax
+  signed __int64 v8; // r12
   unsigned __int64 v9; // r15
   unsigned __int64 size_of; // rax
   char *v11; // rax

@@ -17,20 +17,20 @@ __int64 __fastcall CObservableItemSink::OnCancelled(CObservableItemSink *this, s
   __int64 v4; // rdi
   __int64 v5; // rbx
   unsigned int v6; // edi
-  struct IItem *v8; // [rsp+20h] [rbp-30h] BYREF
-  CObservableItemSink *v9; // [rsp+28h] [rbp-28h] BYREF
-  CObservableItemSink *v10; // [rsp+30h] [rbp-20h] BYREF
-  struct IItem *v11; // [rsp+38h] [rbp-18h] BYREF
+  struct IShellItem v8; // [rsp+20h] [rbp-30h] BYREF
+  struct IShellItem v9; // [rsp+28h] [rbp-28h] BYREF
+  struct IShellItem v10; // [rsp+30h] [rbp-20h] BYREF
+  struct IShellItem v11; // [rsp+38h] [rbp-18h] BYREF
   __int64 v12; // [rsp+40h] [rbp-10h] BYREF
 
-  v9 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v9);
-  v8 = a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v8);
-  v10 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
-  v11 = a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+  v9.lpVtbl = (struct IShellItemVtbl *)this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v9);
+  v8.lpVtbl = (struct IShellItemVtbl *)a2;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
+  v10.lpVtbl = (struct IShellItemVtbl *)this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
+  v11.lpVtbl = (struct IShellItemVtbl *)a2;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
   v4 = *((_QWORD *)this + 7);
   Microsoft::WRL::Details::Make_CDispatchNotification__lambda_6d63b24307e8dbf56959c6fde0623a82_____lambda_6d63b24307e8dbf56959c6fde0623a82__const___(
     &v12,

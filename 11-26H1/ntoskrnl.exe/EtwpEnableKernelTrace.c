@@ -29,7 +29,7 @@ __int64 __fastcall EtwpEnableKernelTrace(_DWORD *a1, _DWORD *a2, __int64 *a3, in
   unsigned int j; // esi
   __int128 v17; // [rsp+38h] [rbp-48h] BYREF
   __int128 v18; // [rsp+48h] [rbp-38h]
-  _OWORD v19[2]; // [rsp+58h] [rbp-28h] BYREF
+  _EXT_SET_PARAMETERS_V0 v19; // [rsp+58h] [rbp-28h] BYREF
 
   updated = 0;
   v8 = a1;
@@ -62,13 +62,13 @@ __int64 __fastcall EtwpEnableKernelTrace(_DWORD *a1, _DWORD *a2, __int64 *a3, in
   }
   if ( (a2[1] & 0x880000) != 0 )
   {
-    *(_QWORD *)&v19[0] = 0LL;
-    *((_QWORD *)&v19[0] + 1) = -1LL;
+    *(_QWORD *)&v19.Version = 0LL;
+    v19.NoWakeTolerance = -1LL;
     KeSetTimer2(
       (__int64)&EtwpMemInfoTimer,
       -10000LL * (unsigned int)EtwpMemInfoInterval,
       10000LL * (unsigned int)EtwpMemInfoInterval,
-      (__int64)v19);
+      &v19);
     v8 = a1;
   }
 LABEL_4:
@@ -86,13 +86,13 @@ LABEL_4:
     if ( (*a2 & 0x2000000) != 0 )
     {
       v10 = v17 | 0x2000000;
-      qword_140E02058 = (__int64)&EtwpTraceFileIo;
+      qword_140E02058 = (__int64)EtwpTraceFileIo;
       LODWORD(v17) = v17 | 0x2000000;
     }
     if ( (*a2 & 0x4000000) != 0 )
     {
       v10 |= 0x4000000u;
-      qword_140E02050 = (__int64)&EtwpTraceFileIo;
+      qword_140E02050 = (__int64)EtwpTraceFileIo;
       LODWORD(v17) = v10;
     }
     if ( (*a2 & 0x200) != 0 )
@@ -260,18 +260,18 @@ LABEL_22:
     }
     goto LABEL_61;
   }
-  updated = DbgSetDebugPrintCallback(EtwpTraceDebugPrint, 1u);
+  updated = DbgSetDebugPrintCallback((PDEBUG_PRINT_CALLBACK)EtwpTraceDebugPrint, 1u);
   if ( updated >= 0 )
   {
     LODWORD(v17) = v10 | 0x40000;
     goto LABEL_14;
   }
 LABEL_61:
-  memset(v19, 0, sizeof(v19));
+  memset(&v19, 0, 32);
   for ( k = 0LL; k != 8; ++k )
   {
-    *((_DWORD *)v19 + k) = a1[k] & ~a2[k];
+    *(&v19.Version + k) = a1[k] & ~a2[k];
   }
-  EtwpDisableKernelTrace(v19, (__int64)&v17, a3, a4);
+  EtwpDisableKernelTrace(&v19, (__int64)&v17, a3, a4);
   return (unsigned int)updated;
 }

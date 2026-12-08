@@ -20,20 +20,20 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall TransitionCoordinator::StopCoordination(__int64 a1, int a2)
 {
-  _QWORD *v4; // rsi
+  _QWORD *Ptr; // rsi
   _BYTE *v5; // rbx
   _DWORD *v6; // r8
   int v7; // eax
   unsigned int v8; // esi
-  _QWORD v10[2]; // [rsp+20h] [rbp-68h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+20h] [rbp-68h] BYREF
   _OWORD v11[2]; // [rsp+30h] [rbp-58h] BYREF
   _BYTE v12[48]; // [rsp+50h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
-  wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(a1 + 192, v10);
-  v4 = (_QWORD *)v10[0];
+  wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(a1 + 192, &v10);
+  Ptr = (_QWORD *)v10.Ptr;
   v5 = (_BYTE *)(a1 + 153);
-  if ( *(_QWORD *)v10[0] && *v5 )
+  if ( *(_QWORD *)v10.Ptr && *v5 )
   {
     v6 = *(_DWORD **)(a1 + 520);
     if ( *v6 == 1 )
@@ -52,7 +52,7 @@ __int64 __fastcall TransitionCoordinator::StopCoordination(__int64 a1, int a2)
         0LL,
         0);
     }
-    v7 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v4 + 32LL))(*v4);
+    v7 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*Ptr + 32LL))(*Ptr);
     v8 = v7;
     if ( v7 < 0 )
     {
@@ -76,6 +76,6 @@ __int64 __fastcall TransitionCoordinator::StopCoordination(__int64 a1, int a2)
   *v5 = 0;
   v8 = 0;
 LABEL_12:
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v10);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v10);
   return v8;
 }

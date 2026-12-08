@@ -17,7 +17,7 @@
 
 __int64 __fastcall PnpDispatchInstallerClass(__int64 a1, const WCHAR *a2, __int64 a3, int a4, __int64 a5)
 {
-  __int64 (__fastcall *v5)(); // r8
+  __int64 (__fastcall *v5)(__int64, __int64, int); // r8
   __int128 *v6; // rbx
   int v7; // r9d
   __int64 v8; // r9

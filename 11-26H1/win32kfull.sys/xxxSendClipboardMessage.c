@@ -24,14 +24,23 @@ void __fastcall xxxSendClipboardMessage(struct tagWINDOWSTATION *a1, unsigned in
     Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v2);
     if ( a2 == 775 )
     {
-      if ( !xxxSendTransformableMessageTimeout(v2, 0x307u, 2, 5000, (__int64)&v6, 1, 0) )
+      if ( !xxxSendTransformableMessageTimeout(
+              (_SLIST_HEADER **)v2,
+              775LL,
+              0LL,
+              0LL,
+              2u,
+              0x1388u,
+              (unsigned __int64 *)&v6,
+              1,
+              0) )
       {
         xxxSendNotifyMessage(v2, 0x307u, 0LL, 0LL, 1);
       }
     }
     else
     {
-      xxxSendTransformableMessageTimeout(v2, a2, 64, 0, (__int64)&v6, 1, 0);
+      xxxSendTransformableMessageTimeout((_SLIST_HEADER **)v2, a2, 0LL, 0LL, 0x40u, 0, (unsigned __int64 *)&v6, 1, 0);
     }
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v4);
   }

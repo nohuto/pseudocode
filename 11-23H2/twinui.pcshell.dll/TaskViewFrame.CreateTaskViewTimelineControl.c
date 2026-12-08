@@ -520,7 +520,7 @@ LABEL_33:
   *(_QWORD *)&v102[0] = v91;
   ApplyTheme(v91);
   __abi_winrt_ptr_dtor((__int64)v91);
-  if ( !LoadStringW(&_ImageBase, 0x5E8u, Buffer, 260) )
+  if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x5E8u, Buffer, 260) )
   {
     wil::details::in1diag3::_Throw_GetLastError(
       retaddr,

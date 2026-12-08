@@ -28,7 +28,7 @@ __int64 __fastcall DXG_GUEST_GLOBAL_VMBUS::VmBusSendOpmRequest(
   unsigned int v12; // eax
   struct DXGKVMB_COMMAND_BASE *v13; // rcx
   int v14; // edi
-  int v15; // eax
+  unsigned int v15; // eax
   unsigned int v16; // r8d
   void *v17; // rdx
   int v18; // r8d

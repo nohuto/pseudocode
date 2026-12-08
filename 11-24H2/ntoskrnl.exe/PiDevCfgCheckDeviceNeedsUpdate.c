@@ -25,7 +25,7 @@
 
 __int64 __fastcall PiDevCfgCheckDeviceNeedsUpdate(__int64 a1, unsigned int *a2)
 {
-  unsigned int v4; // ebx
+  int v4; // ebx
   int DeviceDriver; // edi
   char *v6; // r8
   unsigned __int16 *v7; // rdx

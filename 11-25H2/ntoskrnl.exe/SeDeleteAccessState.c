@@ -37,7 +37,7 @@
 
 LONG_PTR __fastcall SeDeleteAccessState(__int64 a1)
 {
-  unsigned __int64 v2; // r8
+  signed __int64 v2; // r8
   _KPROCESS *Process; // rdx
   LONG_PTR result; // rax
   LONG_PTR v5; // rtt
@@ -45,7 +45,7 @@ LONG_PTR __fastcall SeDeleteAccessState(__int64 a1)
   __int64 v7; // rax
   __int64 v8; // rax
 
-  SepDeleteAccessState(a1);
+  SepDeleteAccessState((struct _ACCESS_STATE *)a1);
   if ( SeTokenLeakTracking )
   {
     v7 = *(_QWORD *)(a1 + 48);
@@ -73,7 +73,7 @@ LONG_PTR __fastcall SeDeleteAccessState(__int64 a1)
   result = (LONG_PTR)Process[1].ActiveProcessors;
   do
   {
-    if ( (v2 ^ result) >= 0xF )
+    if ( (v2 ^ (unsigned __int64)result) >= 0xF )
     {
       result = ObfDereferenceObjectWithTag((PVOID)v2, 'uSeS');
       goto LABEL_7;
@@ -84,7 +84,7 @@ LONG_PTR __fastcall SeDeleteAccessState(__int64 a1)
   while ( v5 != result );
   if ( ObpTraceFlags )
   {
-    result = ObpPushStackInfo((int)v2 - 48);
+    ObpPushStackInfo(v2 - 48, 0, 1u, 0x75536553u);
   }
 LABEL_7:
   v6 = *(void **)(a1 + 32);

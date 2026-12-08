@@ -54,7 +54,7 @@ int __fastcall SeIsTokenAssignableToProcess(unsigned __int64 a1, char *a2)
   --CurrentThread->KernelApcDisable;
   v9 = 1;
   ExAcquireResourceSharedLite(*(PERESOURCE *)(v7 + 48), 1u);
-  SepCopyTokenIntegrity(v7, (__int64)Sid1);
+  SepCopyTokenIntegrity(v7, (_SID_AND_ATTRIBUTES *)Sid1);
   v15 = *(PSID *)(v7 + 1104);
   ExReleaseResourceLite(*(PERESOURCE *)(v7 + 48));
   KeLeaveCriticalRegion();
@@ -62,7 +62,7 @@ int __fastcall SeIsTokenAssignableToProcess(unsigned __int64 a1, char *a2)
   v10 = KeGetCurrentThread();
   --v10->KernelApcDisable;
   ExAcquireResourceSharedLite(*(PERESOURCE *)(a1 + 48), 1u);
-  SepCopyTokenIntegrity(a1, (__int64)Sid2);
+  SepCopyTokenIntegrity(a1, (_SID_AND_ATTRIBUTES *)Sid2);
   v11 = *(_DWORD *)(a1 + 192);
   v12 = *(_DWORD *)(a1 + 196);
   v14 = *(PSID *)(a1 + 1104);

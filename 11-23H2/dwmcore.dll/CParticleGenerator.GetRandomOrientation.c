@@ -7,7 +7,7 @@
  *     ?GetRandomUnitDir@@YA?AUfloat3@Numerics@Foundation@Windows@@AEAV?$mersenne_twister_engine@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$0PPPPPPPP@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@$0GMAHIJGF@@std@@AEBU1234@1_N@Z
  */
 
-__int64 __fastcall CParticleGenerator::GetRandomOrientation(__int64 a1, __int64 a2, unsigned int *a3)
+__int64 __fastcall CParticleGenerator::GetRandomOrientation(__int64 a1, struct D2D_MATRIX_3X2_F *a2, unsigned int *a3)
 {
   float v4; // xmm1_4
   float v6; // xmm6_4
@@ -16,7 +16,7 @@ __int64 __fastcall CParticleGenerator::GetRandomOrientation(__int64 a1, __int64 
   float v9; // xmm7_4
   float v10; // xmm0_4
   int v11; // xmm1_4
-  float v12; // xmm8_4
+  FLOAT v12; // xmm8_4
   float *RandomUnitDir; // rax
   __int64 v14; // xmm0_8
   __int64 result; // rax
@@ -44,12 +44,12 @@ __int64 __fastcall CParticleGenerator::GetRandomOrientation(__int64 a1, __int64 
   RandomUnitDir = GetRandomUnitDir(v19, a3, v18, v16, 1);
   v14 = *(_QWORD *)RandomUnitDir;
   *(float *)&RandomUnitDir = RandomUnitDir[2];
-  *(_DWORD *)a2 = v14;
+  LODWORD(a2->m11) = v14;
   v17 = (int)RandomUnitDir;
-  result = a2;
+  result = (__int64)a2;
   LODWORD(v14) = v17;
-  *(float *)(a2 + 12) = v12;
-  *(_DWORD *)(a2 + 8) = v14;
-  *(_DWORD *)(a2 + 4) = HIDWORD(v14);
+  a2->m22 = v12;
+  LODWORD(a2->m21) = v14;
+  a2->m12 = *((FLOAT *)&v14 + 1);
   return result;
 }

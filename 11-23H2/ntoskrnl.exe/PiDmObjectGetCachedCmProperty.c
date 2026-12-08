@@ -56,7 +56,7 @@ __int64 __fastcall PiDmObjectGetCachedCmProperty(
                              v12,
                              v11,
                              0LL,
-                             (__int64)&DEVPKEY_Device_ClassGuid,
+                             &DEVPKEY_Device_ClassGuid,
                              &v19,
                              &v20,
                              0x10u,
@@ -71,7 +71,7 @@ __int64 __fastcall PiDmObjectGetCachedCmProperty(
       }
       else
       {
-        CachedObjectProperty = PnpStringFromGuid((int *)&v20, (wchar_t *)v21);
+        CachedObjectProperty = PnpStringFromGuid(&v20, (wchar_t *)v21);
         if ( CachedObjectProperty >= 0 )
         {
           v13 = v21[0];

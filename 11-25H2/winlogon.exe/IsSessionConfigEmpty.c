@@ -290,11 +290,11 @@ LABEL_64:
   if ( !v21 )
   {
     cbData = 0;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x8Bu, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x8Bu, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids);
     }
     v42 = RegQueryValueExW(hKey, L"Configuration", 0LL, 0LL, 0LL, &cbData);
     v21 = v42;

@@ -10,7 +10,7 @@
 __int64 __fastcall WlRemindersiAddPostShell(struct _tagSHELLREMINDER *a1)
 {
   unsigned __int32 v2; // esi
-  CUser *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   unsigned __int16 v4; // dx
   const char *v5; // r9
   const BYTE *v6; // rcx
@@ -42,20 +42,15 @@ __int64 __fastcall WlRemindersiAddPostShell(struct _tagSHELLREMINDER *a1)
   if ( v2 )
   {
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v4 = 13;
       v5 = (const char *)L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\PostBootReminders";
 LABEL_6:
       dwOptions[0] = v2;
-      WPP_SF_Sl(
-        *((_QWORD *)v3 + 2),
-        v4,
-        (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids,
-        v5,
-        *(_QWORD *)dwOptions);
+      WPP_SF_Sl(v3->Logger, v4, (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids, v5, *(_QWORD *)dwOptions);
     }
   }
   else
@@ -64,9 +59,9 @@ LABEL_6:
     if ( v2 )
     {
       v3 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v4 = 14;
         v5 = (const char *)*((_QWORD *)a1 + 1);
@@ -134,12 +129,12 @@ LABEL_6:
       RegSetValueExW(phkResult, L"RetryInterval", 0, 4u, (const BYTE *)a1 + 68, 4u);
       RegSetValueExW(phkResult, L"RetryCount", 0, 4u, (const BYTE *)a1 + 72, 4u);
       RegSetValueExW(phkResult, L"TypeFlags", 0, 4u, (const BYTE *)a1 + 76, 4u);
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_SS(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xFu,
           (__int64)&WPP_45f944bba9fd33a68794881c2280ffd4_Traceguids,
           *((const char **)a1 + 2),

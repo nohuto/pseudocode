@@ -62,7 +62,7 @@ char MiShutdownSystem()
     dword_140C67F04 = 1;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)qword_140C6B938, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)qword_140C6B938);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)qword_140C6B938);
     }
     KeAbPostRelease((ULONG_PTR)qword_140C6B938);
     v4 = CurrentThread->SpecialApcDisable++ == -1;

@@ -28,7 +28,7 @@ __int64 __fastcall ApplicationViewHelpers::GetViewTitle(
         unsigned __int16 **a3)
 {
   __int64 (__fastcall **v3)(ApplicationViewHelpers *, GUID *, __int64 *); // rax
-  int (__fastcall *v6)(ApplicationViewHelpers *, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v6)(ApplicationViewHelpers *, GUID *, __int64 *); // rdi
   __int64 *v7; // rbx
   int v8; // eax
   unsigned int v9; // ebx
@@ -57,10 +57,10 @@ __int64 __fastcall ApplicationViewHelpers::GetViewTitle(
 
   v3 = *this;
   v26 = 0LL;
-  v6 = (int (__fastcall *)(ApplicationViewHelpers *, GUID *, __int64 *))*v3;
+  v6 = *v3;
   v7 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v26, &hWnd);
   Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease(v7);
-  if ( v6((ApplicationViewHelpers *)this, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v7) < 0 )
+  if ( (int)v6((ApplicationViewHelpers *)this, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v7) < 0 )
   {
     v13 = *this;
     hWnd = 0LL;

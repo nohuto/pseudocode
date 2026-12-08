@@ -28,18 +28,16 @@ __int64 __fastcall DXGGLOBAL::AdvancedColorPowerSettingsCallback(
   struct DXGGLOBAL *Global; // rbx
   int v9; // edi
   DXGADAPTERLISTLOCK *v10; // r15
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  DXGGLOBAL *v13; // rax
+  DXGGLOBAL *v11; // rax
   struct DXGSESSIONDATA *SessionData; // rbp
-  _QWORD *v15; // r14
-  _QWORD *v16; // rsi
-  _QWORD *v17; // rbx
-  signed __int64 v18; // rax
-  signed __int64 v19; // rtt
+  _QWORD *v13; // r14
+  _QWORD *v14; // rsi
+  _QWORD *v15; // rbx
+  signed __int64 v16; // rax
+  signed __int64 v17; // rtt
   int active; // eax
-  DXGGLOBAL *v21; // rcx
-  __int64 v23; // [rsp+90h] [rbp+18h] BYREF
+  DXGGLOBAL *v19; // rcx
+  __int64 v21; // [rsp+90h] [rbp+18h] BYREF
 
   if ( (unsigned int)ValueLength < 4 )
   {
@@ -73,67 +71,67 @@ __int64 __fastcall DXGGLOBAL::AdvancedColorPowerSettingsCallback(
     if ( v7 != *((_BYTE *)DXGGLOBAL::GetGlobal() + 305204) )
     {
       *((_BYTE *)DXGGLOBAL::GetGlobal() + 305204) = v7;
-      LOBYTE(v23) = 0;
+      LOBYTE(v21) = 0;
       Global = DXGGLOBAL::GetGlobal();
       v9 = 0;
       v10 = (struct DXGGLOBAL *)((char *)Global + 672);
-      if ( (PEPROCESS)PsGetCurrentProcess(v12, v11) == PsInitialSystemProcess )
+      if ( (PEPROCESS)PsGetCurrentProcess() == PsInitialSystemProcess )
       {
         SessionData = 0LL;
       }
       else
       {
-        v13 = DXGGLOBAL::GetGlobal();
-        SessionData = DXGGLOBAL::GetSessionData(v13);
+        v11 = DXGGLOBAL::GetGlobal();
+        SessionData = DXGGLOBAL::GetSessionData(v11);
       }
       DXGADAPTERLISTLOCK::AcquireShared(v10);
-      v15 = (_QWORD *)((char *)Global + 800);
-      v16 = (_QWORD *)*((_QWORD *)Global + 100);
+      v13 = (_QWORD *)((char *)Global + 800);
+      v14 = (_QWORD *)*((_QWORD *)Global + 100);
 LABEL_13:
-      while ( v16 != v15 && v16 && !v9 )
+      while ( v14 != v13 && v14 && !v9 )
       {
-        v17 = v16;
-        v16 = (_QWORD *)*v16;
-        _m_prefetchw(v17 + 3);
-        v18 = v17[3];
-        while ( v18 )
+        v15 = v14;
+        v14 = (_QWORD *)*v14;
+        _m_prefetchw(v15 + 3);
+        v16 = v15[3];
+        while ( v16 )
         {
-          v19 = v18;
-          v18 = _InterlockedCompareExchange64(v17 + 3, v18 + 1, v18);
-          if ( v19 == v18 )
+          v17 = v16;
+          v16 = _InterlockedCompareExchange64(v15 + 3, v16 + 1, v16);
+          if ( v17 == v16 )
           {
-            if ( v17[396] && DxgkpCanEnumerateAdapter(SessionData, (struct DXGADAPTER *)v17) )
+            if ( v15[396] && DxgkpCanEnumerateAdapter(SessionData, (struct DXGADAPTER *)v15) )
             {
               if ( (char *)FindDisplayModeResetNeededDueToHdrPowerPolicy == (char *)EnumAdaptersCallback )
               {
-                active = EnumAdaptersCallback((struct DXGADAPTER *)v17, &v23);
+                active = EnumAdaptersCallback((struct DXGADAPTER *)v15, &v21);
               }
               else if ( (char *)FindDisplayModeResetNeededDueToHdrPowerPolicy == (char *)CalcActivePathDisplayConfigBufferSizeCallback )
               {
-                active = CalcActivePathDisplayConfigBufferSizeCallback((struct DXGADAPTER *)v17, &v23);
+                active = CalcActivePathDisplayConfigBufferSizeCallback((struct DXGADAPTER *)v15, &v21);
               }
               else if ( (char *)FindDisplayModeResetNeededDueToHdrPowerPolicy == (char *)BtlPreAcquireSharedAccess__CCD_BTL_CONNECTIVITY_COLLECTOR::_AppendConnectedSetAdaptersCallback_0_1_ )
               {
                 active = BtlPreAcquireSharedAccess__CCD_BTL_CONNECTIVITY_COLLECTOR::_AppendConnectedSetAdaptersCallback_0_1_(
-                           (DXGADAPTER *)v17,
-                           (__int64)&v23);
+                           (DXGADAPTER *)v15,
+                           (__int64)&v21);
               }
               else
               {
-                active = FindDisplayModeResetNeededDueToHdrPowerPolicy((struct DXGADAPTER *)v17, &v23);
+                active = FindDisplayModeResetNeededDueToHdrPowerPolicy((struct DXGADAPTER *)v15, &v21);
               }
               v9 = active;
             }
-            DXGADAPTER::ReleaseReference((DXGADAPTER *)v17);
+            DXGADAPTER::ReleaseReference((DXGADAPTER *)v15);
             goto LABEL_13;
           }
         }
       }
       DXGADAPTERLISTLOCK::ReleaseShared(v10);
-      if ( v9 == -2147483622 && (_BYTE)v23 )
+      if ( v9 == -2147483622 && (_BYTE)v21 )
       {
         DXGGLOBAL::GetGlobal();
-        DXGGLOBAL::HdrPowerPolicyChangeCallout(v21);
+        DXGGLOBAL::HdrPowerPolicyChangeCallout(v19);
       }
     }
   }

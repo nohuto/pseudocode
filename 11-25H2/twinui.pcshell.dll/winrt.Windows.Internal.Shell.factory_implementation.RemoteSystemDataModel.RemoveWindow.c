@@ -31,7 +31,7 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   RTL_SRWLOCK *v5; // rbx
   PVOID Ptr; // rcx
   signed int v7; // eax
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   char v9; // bl
   bool v10; // si
   RTL_SRWLOCK *v12; // [rsp+20h] [rbp-48h] BYREF
@@ -57,7 +57,7 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   v4 = (const struct winrt::hstring *)std::optional<winrt::hstring>::value((__int64)v14);
   winrt::hstring::hstring((winrt::hstring *)&v19, v4);
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Remove(
-    (__int64 *)this + 19,
+    (struct IUnknown *)this + 19,
     (__int64 *)a2);
   v15 = v19;
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>::TryLookup(
@@ -91,9 +91,9 @@ LABEL_13:
     *((winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper **)this + 4),
     a2,
     (const struct winrt::hstring *)&v19);
-  v8 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
-         (__int64 *)&v20,
-         &v18);
+  v8 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
+                            (__int64 *)&v20,
+                            &v18);
   v9 = 1;
   v17 = 1;
   v10 = !(unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v8)

@@ -35,5 +35,5 @@ __int64 PopInitializeSystemIdleDetection()
   }
   dword_140E0B6B4 = 5;
   PopSystemIdleContext = 1;
-  return PopReleaseRwLock(&PopSystemIdleLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
 }

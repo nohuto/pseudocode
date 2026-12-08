@@ -27,7 +27,7 @@ char __fastcall KiInterruptSubDispatchNoLockNoEtw()
     __writecr8(SynchronizeIrql);
   }
   *(_BYTE *)(v0 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 1);
   _enable();
   v1->TrapFrame = (_KTRAP_FRAME *)(v0 - 128);
   result = KiCallInterruptServiceRoutine(v1, 0);

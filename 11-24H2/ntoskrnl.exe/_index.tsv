@@ -269,14 +269,14 @@ RtlpHpSegAlloc	0x22371C	.text	RtlpHpSegAlloc.c	d6b0a4c08ae2f2c2
 RtlpHpSegPageRangeAllocate	0x2238F0	.text	RtlpHpSegPageRangeAllocate.c	2b5f31974f016a0c
 RtlpHpSegSegmentAllocate	0x223BD8	.text	RtlpHpSegSegmentAllocate.c	1a8cce8b44456ca4
 RtlpHpSegPageRangeCountCommittedPages	0x223CE0	.text	RtlpHpSegPageRangeCountCommittedPages.c	43d8cdfa925b0bcc
-RtlpHpSegMgrCommit	0x223D44	.text	RtlpHpSegMgrCommit.c	387a38c257ed461d
+RtlpHpSegMgrCommit	0x223D44	.text	RtlpHpSegMgrCommit.c	e13e4be774c4b48d
 RtlpHpSegContextCompact	0x2240F0	.text	RtlpHpSegContextCompact.c	666965712e147083
 RtlpHpSegHeapCheckCommitLimit	0x2242C4	.text	RtlpHpSegHeapCheckCommitLimit.c	640944f7010e3c4d
 RtlpHpSegMgrCommitInitiate	0x22433C	.text	RtlpHpSegMgrCommitInitiate.c	68a7dda219fe37f6
 RtlSparseArrayElementAllocated	0x2244C4	.text	RtlSparseArrayElementAllocated.c	565b2bc554bd5576
 RtlpHpVaMgrCtxQuery	0x224520	.text	RtlpHpVaMgrCtxQuery.c	f276ea0e25baa05e
 RtlCSparseBitmapFindBitSetCapped	0x22460C	.text	RtlCSparseBitmapFindBitSetCapped.c	e85e183f47d40c2a
-RtlpHpAllocVA	0x224800	.text	RtlpHpAllocVA.c	7661561cb2f7c0a6
+RtlpHpAllocVA	0x224800	.text	RtlpHpAllocVA.c	3e52bd5bda08fa88
 MmMapIoSpaceEx	0x224990	.text	MmMapIoSpaceEx.c	2fb2231e095bdf71
 MiMapContiguousMemory	0x2249DC	.text	MiMapContiguousMemory.c	287c34f5260e363a
 MiGetPoolPages	0x224E9C	.text	MiGetPoolPages.c	941b3ba6a1cea0f8
@@ -375,14 +375,14 @@ CcFindBcb	0x23E960	.text	CcFindBcb.c	603fcf2a8187cf9d
 CcGetBcbListHeadLargeOffset	0x23EAF0	.text	CcGetBcbListHeadLargeOffset.c	20f85b5d9f6a9cf9
 ExIsResourceAcquiredSharedLite	0x23EC70	.text	ExIsResourceAcquiredSharedLite.c	9d25d3dd7fd03d97
 PfpPartitionDereferenceParent	0x23EE3C	.text	PfpPartitionDereferenceParent.c	d4f9cd26d3a37248
-PfpPartitionIterate	0x23EE60	.text	PfpPartitionIterate.c	544f02cb93ab14ad
+PfpPartitionIterate	0x23EE60	.text	PfpPartitionIterate.c	3169886e42cee96c
 PfLogFileDataAccess	0x23F1F0	.text	PfLogFileDataAccess.c	2be3023aff148feb
-PfFileInfoNotify	0x23F390	.text	PfFileInfoNotify.c	932ad2dbfb35b420
+PfFileInfoNotify	0x23F390	.text	PfFileInfoNotify.c	5d140ee7332bc06c
 KeReleaseInStackQueuedSpinLock	0x23FE40	.text	KeReleaseInStackQueuedSpinLock.c	f8b0b1969049e7ed
 ExReleaseRundownProtectionCacheAware	0x23FF50	.text	ExReleaseRundownProtectionCacheAware.c	ed732e509996e29c
 PsDereferencePartition	0x23FFD0	.text	PsDereferencePartition.c	fe7f0efa04c330f5
 PfpPartitionGetFirst	0x240030	.text	PfpPartitionGetFirst.c	b7bf7fcfd0db59ce
-PfSnLogPageFaultCommon	0x2401D0	.text	PfSnLogPageFaultCommon.c	b93c66cf0d745586
+PfSnLogPageFaultCommon	0x2401D0	.text	PfSnLogPageFaultCommon.c	ed7551a6e636eadb
 PfSnGetFileInformation	0x240370	.text	PfSnGetFileInformation.c	5de0b7ebe1d40f3f
 PfpPartitionReferenceParentSafe	0x2408B4	.text	PfpPartitionReferenceParentSafe.c	95bc5d9b0df34ec2
 PfSnTraceGetLogEntry	0x240900	.text	PfSnTraceGetLogEntry.c	8195dd6127536d16
@@ -585,7 +585,7 @@ MI_IS_PHYSICAL_ADDRESS	0x25BBA0	.text	MI_IS_PHYSICAL_ADDRESS.c	08d6aa182f33e1a2
 MiProbeAndLockPages	0x25BCF0	.text	MiProbeAndLockPages.c	81e89db7dfa3fe7b
 MiUnlockProbePacketWorkingSet	0x25C000	.text	MiUnlockProbePacketWorkingSet.c	7b6a9c3a7302aeb4
 MmProbeAndLockPages	0x25C190	.text	MmProbeAndLockPages.c	6395b707bcfa5ecd
-MiProbeAndLockPrepare	0x25C340	.text	MiProbeAndLockPrepare.c	800e2581b3ed2afd
+MiProbeAndLockPrepare	0x25C340	.text	MiProbeAndLockPrepare.c	264a8e3b60a64e48
 MiProbeAndLockPacket	0x25C620	.text	MiProbeAndLockPacket.c	b30dadcd41d3489f
 MiProbeLockFrame	0x25C9B0	.text	MiProbeLockFrame.c	7c52c931b4a2d3f3
 MiReferenceIoPages	0x25D004	.text	MiReferenceIoPages.c	69c77dff4435d75f
@@ -658,7 +658,7 @@ MiAddPageToInsertList	0x26B1C0	.text	MiAddPageToInsertList.c	b702f7bc9b2a6a57
 MiCanBatchHardFaultPages	0x26B670	.text	MiCanBatchHardFaultPages.c	695f13238a34d1f0
 MiEnqueuePageList	0x26B7B0	.text	MiEnqueuePageList.c	c0613a236f9fada1
 PopPluginComponentActive	0x26C070	.text	PopPluginComponentActive.c	ec5a2c9340872fad
-PopPepProcessEvent	0x26C1A0	.text	PopPepProcessEvent.c	d337a725b60a9b5b
+PopPepProcessEvent	0x26C1A0	.text	PopPepProcessEvent.c	c2f50bd73d8ca07d
 PopPepReleaseActivityLink	0x26D500	.text	PopPepReleaseActivityLink.c	84295480ee28d999
 PopPepTriggerActivity	0x26D620	.text	PopPepTriggerActivity.c	1e28cf14a1179b5e
 PopPepPromoteActivities	0x26D940	.text	PopPepPromoteActivities.c	3f6f2298c958a512
@@ -1096,7 +1096,7 @@ MiWriteValidPteNewProtection	0x2ACFE0	.text	MiWriteValidPteNewProtection.c	6ed3e
 MiReacquireWalkLocks	0x2AD170	.text	MiReacquireWalkLocks.c	5ec1231807b3c913
 MI_READ_PTE_LOCK_FREE	0x2AE070	.text	MI_READ_PTE_LOCK_FREE.c	e474824eb1d1cfa7
 MiResolveTransitionFault	0x2AE110	.text	MiResolveTransitionFault.c	eb27af2ef9fce695
-MiHandleTransitionFault	0x2AEFD0	.text	MiHandleTransitionFault.c	f87640e6b25e5154
+MiHandleTransitionFault	0x2AEFD0	.text	MiHandleTransitionFault.c	2b2cc32e5e09e407
 MiMakeTransitionPteValid	0x2AF530	.text	MiMakeTransitionPteValid.c	ce574952311fabd2
 MiReleasePageFileInfo	0x2AF7A0	.text	MiReleasePageFileInfo.c	f2dda1f4eea7696c
 MiUpdateProtectionMask	0x2AFDAC	.text	MiUpdateProtectionMask.c	068bcd217a00aa5e
@@ -1111,7 +1111,7 @@ MiCheckControlArea	0x2B1980	.text	MiCheckControlArea.c	8a4b2b8fddd8ce75
 MiReleaseControlAreaWaiters	0x2B1DC0	.text	MiReleaseControlAreaWaiters.c	b7412343042f92ad
 MiReturnCrossPartitionCharges	0x2B1FA0	.text	MiReturnCrossPartitionCharges.c	56985ef7fd0ca34f
 MiReturnResident	0x2B2060	.text	MiReturnResident.c	7ae8c9066799cfa8
-MiAddPageToFlushMdl	0x2B2100	.text	MiAddPageToFlushMdl.c	dd29008e286d1381
+MiAddPageToFlushMdl	0x2B2100	.text	MiAddPageToFlushMdl.c	e547b86047c85305
 MiAcquireNonPagedResources	0x2B2430	.text	MiAcquireNonPagedResources.c	da409fee6dd31b39
 MiChargeForWriteInProgressPage	0x2B2530	.text	MiChargeForWriteInProgressPage.c	ff9e364a2af26bc3
 MiChargeCommit	0x2B2680	.text	MiChargeCommit.c	140a30cc6a21091e
@@ -1148,7 +1148,7 @@ MiMigratePfn	0x2B9380	.text	MiMigratePfn.c	3a8d6441f1ed93c4
 MiGetPfnSlabType	0x2B9AA0	.text	MiGetPfnSlabType.c	c14b6cc7edc04d17
 MiLockStealSystemVm	0x2B9B00	.text	MiLockStealSystemVm.c	f7d05b3b1106e009
 MiFlushSingleTbEntry	0x2B9F00	.text	MiFlushSingleTbEntry.c	f31dddc9f21cffc8
-MiSystemVaTypeToVm	0x2BA320	.text	MiSystemVaTypeToVm.c	35fa2b8da3463df6
+MiSystemVaTypeToVm	0x2BA320	.text	MiSystemVaTypeToVm.c	5f54bbd30d073c2d
 MiGetSystemRegionType	0x2BA450	.text	MiGetSystemRegionType.c	c5b470651229ed95
 MiSynchronizeSystemVa	0x2BA488	.text	MiSynchronizeSystemVa.c	7d40120801c8b2f3
 MiUnlockStealVm	0x2BA710	.text	MiUnlockStealVm.c	c756a1f32eb0c334
@@ -1269,7 +1269,7 @@ IoBuildAsynchronousFsdRequest	0x2C95A0	.text	IoBuildAsynchronousFsdRequest.c	2fa
 IopBuildAsynchronousFsdRequest	0x2C95E0	.text	IopBuildAsynchronousFsdRequest.c	c85cdaf3ec5f0004
 IopAllocateIrpWithExtension	0x2C97D8	.text	IopAllocateIrpWithExtension.c	327a760d36d61d31
 VslValidateSecureImagePages	0x2C9840	.text	VslValidateSecureImagePages.c	d536603ad3678f24
-VslpLockPagesForTransfer	0x2C999C	.text	VslpLockPagesForTransfer.c	dac80acab589c91c
+VslpLockPagesForTransfer	0x2C999C	.text	VslpLockPagesForTransfer.c	0c9c2cdf66fb6732
 VslpLockMdlForTransfer	0x2C9C9C	.text	VslpLockMdlForTransfer.c	6a1e3eb40eed5d42
 MiGetWorkingSetInfo	0x2C9D38	.text	MiGetWorkingSetInfo.c	b7bd8027e17a2b04
 MiGetWorkingSetInfoEx	0x2C9EE0	.text	MiGetWorkingSetInfoEx.c	c107c677bf7a8019
@@ -1467,7 +1467,7 @@ RtlWalkFrameChain	0x2DBFB0	.text	RtlWalkFrameChain.c	a45544ff6d6cf2a6
 MmCanThreadFault	0x2DC080	.text	MmCanThreadFault.c	777951415bc8e7ef
 CcFetchDataForRead	0x2DC0F0	.text	CcFetchDataForRead.c	a06f47df2c09e2d4
 KiExpandKernelStackAndCalloutOnStackSegment	0x2DC250	.text	KiExpandKernelStackAndCalloutOnStackSegment.c	77da8243d2a0ea23
-EtwpTraceStackWalk	0x2DC730	.text	EtwpTraceStackWalk.c	c66c7ab8d8aad898
+EtwpTraceStackWalk	0x2DC730	.text	EtwpTraceStackWalk.c	00aaa9b948a2ee41
 ObfDereferenceObject	0x2DCD20	.text	ObfDereferenceObject.c	af0672f61408b239
 ExQueueWorkItem	0x2DCEF0	.text	ExQueueWorkItem.c	fb9101faae4086bd
 AlpcpSignalAndWait	0x2DCFF0	.text	AlpcpSignalAndWait.c	4f70c8f299c0ff0a
@@ -1481,7 +1481,7 @@ EtwpStackTraceDispatcher	0x2DDE10	.text	EtwpStackTraceDispatcher.c	6c8428bc900ba
 NtTraceEvent	0x2DE030	.text	NtTraceEvent.c	6426622c7c855a24
 EtwpTraceMessageVa	0x2DEC20	.text	EtwpTraceMessageVa.c	171d5e6f6a6fe10f
 EtwpLogSystemEventUnsafe	0x2DF880	.text	EtwpLogSystemEventUnsafe.c	456020b094790b88
-EtwpReserveTraceBuffer	0x2E0230	.text	EtwpReserveTraceBuffer.c	541efdb0e0e50967
+EtwpReserveTraceBuffer	0x2E0230	.text	EtwpReserveTraceBuffer.c	b14d961575af2071
 KeIsTraceCallbackAllowed	0x2E07DC	.text	KeIsTraceCallbackAllowed.c	e5cbb92d12d4327a
 EtwpReserveWithPmcCounters	0x2E0840	.text	EtwpReserveWithPmcCounters.c	59f4d2aea0dae77c
 HalpCollectPmcCounters	0x2E09F0	.text	HalpCollectPmcCounters.c	ed93042dbfb9e4d5
@@ -1508,7 +1508,7 @@ AuthzBasepMemAlloc	0x2E3700	.text	AuthzBasepMemAlloc.c	1620619b85f95d45
 SepMatchPackage	0x2E3730	.text	SepMatchPackage.c	14e92f39b07ff14d
 SepCanTokenMatchAllPackageSid	0x2E3800	.text	SepCanTokenMatchAllPackageSid.c	e8307e3243cc66e4
 AuthzBasepQuerySecurityAttributeAndValues	0x2E3A00	.text	AuthzBasepQuerySecurityAttributeAndValues.c	b3b46ac466574d7d
-AuthzBasepQueryTokenAttributeAndValues	0x2E3B78	.text	AuthzBasepQueryTokenAttributeAndValues.c	c47291a551336af2
+AuthzBasepQueryTokenAttributeAndValues	0x2E3B78	.text	AuthzBasepQueryTokenAttributeAndValues.c	e85a3a0f6e2e811e
 AuthzBasepIsValidExpression	0x2E3D00	.text	AuthzBasepIsValidExpression.c	32574e3d6fab0d4e
 AuthzBasepSupportSetOperation	0x2E3EBC	.text	AuthzBasepSupportSetOperation.c	9d92344158c00065
 AuthzBasepEvaluateExpression	0x2E3EE8	.text	AuthzBasepEvaluateExpression.c	577fe3ce3daac839
@@ -1654,7 +1654,7 @@ KiAbThreadRemoveBoostsSlow	0x2F6870	.text	KiAbThreadRemoveBoostsSlow.c	132ff89bc
 ObReferenceObjectSafeWithTag	0x2F6BA0	.text	ObReferenceObjectSafeWithTag.c	44e825c53466c815
 KiAbThreadRemoveBoosts	0x2F6BE0	.text	KiAbThreadRemoveBoosts.c	d6bc20f3a022d080
 ExAcquireFastResourceShared	0x2F6C00	.text	ExAcquireFastResourceShared.c	532fb47884d8cd8a
-ExpAcquireFastResourceSharedSlow	0x2F6F20	.text	ExpAcquireFastResourceSharedSlow.c	2ddf38648406eaef
+ExpAcquireFastResourceSharedSlow	0x2F6F20	.text	ExpAcquireFastResourceSharedSlow.c	f5d711a5c6e7c2cc
 ExAcquireResourceSharedLite	0x2F7880	.text	ExAcquireResourceSharedLite.c	ee2d4e41cb247504
 ExpAcquireResourceSharedLite	0x2F7D00	.text	ExpAcquireResourceSharedLite.c	62298c2fecfa7a36
 ExIsFastResourceHeldExclusive	0x2F9110	.text	ExIsFastResourceHeldExclusive.c	62593b94b9f4a501
@@ -1711,7 +1711,7 @@ KiAbProcessPreContextSwitch	0x3030E0	.text	KiAbProcessPreContextSwitch.c	a16fb87
 KeIsUserVaAccessAllowed	0x303400	.text	KeIsUserVaAccessAllowed.c	622455888faf37d0
 KiDirectSwitchThread	0x303430	.text	KiDirectSwitchThread.c	b5a5819b9a410c2c
 ?KiComputeGroupSchedulingRank@@YAXPEAU_KSCHEDULING_GROUP@@PEAU_KPRCB@@PEAT_KISOLATION_UNIT_LOCK_HANDLE@@PEAU_KSCB@@@Z	0x304844	.text	KiComputeGroupSchedulingRank.c	78552fdbfdc179cb
-KeInsertPriQueue	0x304A90	.text	KeInsertPriQueue.c	2d08252efac698a8
+KeInsertPriQueue	0x304A90	.text	KeInsertPriQueue.c	29adf2d762207262
 PsBoostThreadIoQoS	0x304C80	.text	PsBoostThreadIoQoS.c	227b084f28b3307b
 KiAbOwnerComputeCpuPriorityKey	0x304D50	.text	KiAbOwnerComputeCpuPriorityKey.c	5920dc3cb7f94510
 KiAbThreadInsertList	0x304DA0	.text	KiAbThreadInsertList.c	0a47c55585660860
@@ -1867,15 +1867,15 @@ RtlpLogHeapFailure	0x316BAC	.text	RtlpLogHeapFailure.c	0d0c9483dc1e176e
 ExpPoolTrackerChargeEntry	0x316C00	.text	ExpPoolTrackerChargeEntry.c	7baec1ba041f2912
 ExGetHeapFromType	0x316CD0	.text	ExGetHeapFromType.c	205846408ab583b3
 ExpAllocatePoolWithTagFromNode	0x316D60	.text	ExpAllocatePoolWithTagFromNode.c	19c09f76b3754c83
-ExAllocateHeapPool	0x316E20	.text	ExAllocateHeapPool.c	e8e947e002aa0a0f
+ExAllocateHeapPool	0x316E20	.text	ExAllocateHeapPool.c	278ff0770cc32f78
 ExpFreePoolChecks	0x31A8E0	.text	ExpFreePoolChecks.c	3755e8411d4f145e
 MmDeterminePoolType	0x31A9A0	.text	MmDeterminePoolType.c	e621ed66504525a8
 RtlpHpFreeHeap	0x31A9F0	.text	RtlpHpFreeHeap.c	859270fa360645bb
-ExFreeHeapPool	0x31AED0	.text	ExFreeHeapPool.c	d0280e2d2fd9f2e5
+ExFreeHeapPool	0x31AED0	.text	ExFreeHeapPool.c	a3d9df88716a3c06
 ExpRemovePoolTrackerExpansion	0x31C6F0	.text	ExpRemovePoolTrackerExpansion.c	0e1067b7d9dd3f8e
 ExpPoolTrackerReturnLimit	0x31C960	.text	ExpPoolTrackerReturnLimit.c	148a44005ea072ba
 RtlpHpVsContextFree	0x31CA20	.text	RtlpHpVsContextFree.c	a205278b590f0540
-ExGetHeapFromVA	0x31CC30	.text	ExGetHeapFromVA.c	686479ded7e3b7dd
+ExGetHeapFromVA	0x31CC30	.text	ExGetHeapFromVA.c	6809ca3cc3896710
 RtlCSparseBitmapBitmaskRead	0x31CCFC	.text	RtlCSparseBitmapBitmaskRead.c	f82340045d373fe8
 RtlpHpSegFreeInternal	0x31CD7C	.text	RtlpHpSegFreeInternal.c	045b864d75ba83b3
 RtlpHpVsSlotFreeList	0x31CEBC	.text	RtlpHpVsSlotFreeList.c	b517bc9eb0da0688
@@ -2014,9 +2014,9 @@ PfSnNameQueryWorker	0x32C9A0	.text	PfSnNameQueryWorker.c	276787ae1be22d8a
 ExReleaseSpinLockExclusive	0x32CA70	.text	ExReleaseSpinLockExclusive.c	45a3b88978391fe7
 ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented	0x32CAC4	.text	ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented.c	c2326387ce636e78
 MiSetExclusionWalkBounds	0x32CAF4	.text	MiSetExclusionWalkBounds.c	f960a5e775ab8839
-RtlpHpFreeVA	0x32CB54	.text	RtlpHpFreeVA.c	98701ad9ccd8a0b2
+RtlpHpFreeVA	0x32CB54	.text	RtlpHpFreeVA.c	299f2309231310ef
 MiDecommitSystemPageTables	0x32CBD4	.text	MiDecommitSystemPageTables.c	8037d118b1ea596b
-MiDeleteSystemPageTables	0x32CC90	.text	MiDeleteSystemPageTables.c	19504533a99a4ccb
+MiDeleteSystemPageTables	0x32CC90	.text	MiDeleteSystemPageTables.c	372087418b2ffd29
 MiIsCfgBitMapPageShared	0x32CD80	.text	MiIsCfgBitMapPageShared.c	7c589ad3130f3eb1
 MiPteNeedsCommitCharge	0x32CF30	.text	MiPteNeedsCommitCharge.c	c9788972c8419db3
 MiOutSwapWorkingSet	0x32CFE4	.text	MiOutSwapWorkingSet.c	83605099adc1f8a1
@@ -2148,7 +2148,7 @@ MiProcessSuitableForCombining	0x33F0D4	.text	MiProcessSuitableForCombining.c	a8e
 MiIsStoreProcess	0x33F120	.text	MiIsStoreProcess.c	7fabadb571eca9c9
 MiCreateSharedZeroPages	0x33F158	.text	MiCreateSharedZeroPages.c	6dd7ad2ed72f4517
 MiSharedVaToPartition	0x33F540	.text	MiSharedVaToPartition.c	1a66727824306367
-MiInitializeReadInProgressPfn	0x33F7D0	.text	MiInitializeReadInProgressPfn.c	453dbb30397bfaca
+MiInitializeReadInProgressPfn	0x33F7D0	.text	MiInitializeReadInProgressPfn.c	f57db1c33ea2f364
 MiFinishHardFault	0x33FD50	.text	MiFinishHardFault.c	a29a7447ddd5679c
 MiInPageSkipPage	0x340660	.text	MiInPageSkipPage.c	929855b888171955
 MiGetPageChainSmallPageProcess	0x340690	.text	MiGetPageChainSmallPageProcess.c	54ff78f0f0474903
@@ -2328,7 +2328,7 @@ IopUnloadSafeCompletion	0x356A80	.text	IopUnloadSafeCompletion.c	2c7c22e682f056b
 OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO	0x356C20	.text	OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO.c	85ec925991c28595
 KiTimer2Expiration	0x356C60	.text	KiTimer2Expiration.c	b21b63d9d304e8c3
 KiCheckAndRearmForceIdle	0x357038	.text	KiCheckAndRearmForceIdle.c	96423eee143246e8
-KiRemoveTimer2	0x357140	.text	KiRemoveTimer2.c	e6f615078e926406
+KiRemoveTimer2	0x357140	.text	KiRemoveTimer2.c	96b145d2d6c998df
 KiTraceSetTimer2	0x357308	.text	KiTraceSetTimer2.c	7a0d0aeefb063848
 KiUpdateTimer2Flags	0x3574E0	.text	KiUpdateTimer2Flags.c	f640ca99a6e77a2c
 KiFinalizeTimer2Disablement	0x357578	.text	KiFinalizeTimer2Disablement.c	2ab8799d76c882b5
@@ -2509,7 +2509,7 @@ KiStartInterruptCycleAccumulation	0x36C300	.text	KiStartInterruptCycleAccumulati
 KiEndIdleCycleAccumulation	0x36C360	.text	KiEndIdleCycleAccumulation.c	be24e6d1ec0ab351
 KiEndThreadCycleAccumulation	0x36CEE0	.text	KiEndThreadCycleAccumulation.c	0e22b45cd3db7da7
 KiCaptureTotalCyclesCurrentThread	0x36DA80	.text	KiCaptureTotalCyclesCurrentThread.c	b3a09378166645d3
-KiUpdateThreadHgsFeedback	0x36E680	.text	KiUpdateThreadHgsFeedback.c	3a9ebb5748ba5fda
+KiUpdateThreadHgsFeedback	0x36E680	.text	KiUpdateThreadHgsFeedback.c	31df33d4233e03a9
 KeQuerySystemTimePrecise	0x36E930	.text	KeQuerySystemTimePrecise.c	4ed29a69f4926bc8
 KiStartThreadCycleAccumulation	0x36EA20	.text	KiStartThreadCycleAccumulation.c	2b8b5b25697380c4
 KiUpdateTotalCyclesCurrentThread	0x36ED30	.text	KiUpdateTotalCyclesCurrentThread.c	777aa7ed77d1bca8
@@ -2827,7 +2827,7 @@ PspUnlockProcessListExclusive	0x38DED8	.text	PspUnlockProcessListExclusive.c	839
 ExReleaseCacheAwarePushLockExclusive	0x38DF40	.text	ExReleaseCacheAwarePushLockExclusive.c	e0be728265a03016
 CcReleaseBcbLockAndVacbLock	0x38DFB0	.text	CcReleaseBcbLockAndVacbLock.c	9f6ef0dceb921cd2
 ?SmStReleaseStoreLockExclusive@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@@Z	0x38E028	.text	SMKM_STORE_SM_TRAITS_.SmStReleaseStoreLockExclusive.c	ca0d8c747ad4e099
-?SmFeAddComplete@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KKK@Z	0x38E0A0	.text	SMKM_STORE_MGR_SM_TRAITS_.SmFeAddComplete.c	f5f8b4de3e0e871b
+?SmFeAddComplete@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KKK@Z	0x38E0A0	.text	SMKM_STORE_MGR_SM_TRAITS_.SmFeAddComplete.c	fd631f96197e7bd5
 ?StLockReleaseShared@@YAXPEAUVLOCK@@K@Z	0x38E4E0	.text	StLockReleaseShared.c	7e34ba100c8c8e82
 ?SmProcessIoCompletion@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KKJK@Z	0x38E540	.text	SMKM_STORE_MGR_SM_TRAITS_.SmProcessIoCompletion.c	4e0060b3b58df422
 ?BTreeSearchResultDeref@?$B_TREE@T_SM_PAGE_KEY@@USMKM_FRONTEND_ENTRY@?$SMKM_STORE_MGR@USM_TRAITS@@@@$0BAAA@UB_TREE_DUMMY_NODE_POOL@@U?$B_TREE_KEY_COMPARATOR@T_SM_PAGE_KEY@@@@@@SAXPEAU1@PEAUSEARCH_RESULT@1@@Z	0x38E980	.text	B_TREE__SM_PAGE_KEY,SMKM_STORE_MGR_SM_TRAITS_.SMKM_FRONTEND_ENTRY,4096,B_TREE_D_e10716eb83030d4e.c	594da79b9e75ac86
@@ -2849,7 +2849,7 @@ ExpSaAllocatorFree	0x390F90	.text	ExpSaAllocatorFree.c	dbf334a79c5aa4b1
 RtlpHpSegPageRangeShrink	0x391130	.text	RtlpHpSegPageRangeShrink.c	09cf0e13f8ca3ff6
 RtlpHpSegLockAcquire	0x391630	.text	RtlpHpSegLockAcquire.c	9392347939fe3fde
 RtlCSparseBitmapBitsClear	0x391654	.text	RtlCSparseBitmapBitsClear.c	bac72f05d52d3b3f
-RtlpHpSegMgrRelease	0x39198C	.text	RtlpHpSegMgrRelease.c	ded69f9f164d0072
+RtlpHpSegMgrRelease	0x39198C	.text	RtlpHpSegMgrRelease.c	19b776e014a62a97
 RtlpHpVsChunkFree	0x391B10	.text	RtlpHpVsChunkFree.c	12017aab27057605
 RtlpHpSegFreeRangeInsert	0x392510	.text	RtlpHpSegFreeRangeInsert.c	3337150304bb3242
 RtlRbInsertNodeEx	0x392700	.text	RtlRbInsertNodeEx.c	bd11f7bd3edd4a27
@@ -2914,22 +2914,22 @@ RtlpHpVsContextHandleContention	0x399B64	.text	RtlpHpVsContextHandleContention.c
 RtlpHpLfhSubsegmentPrefetch	0x399CA8	.text	RtlpHpLfhSubsegmentPrefetch.c	6602e15846517a6c
 RtlpHpAffinityMgrUpdateProcess	0x399D24	.text	RtlpHpAffinityMgrUpdateProcess.c	15b0c328b80b9d78
 RtlpHpAffinityMgrUpdateComplete	0x399EBC	.text	RtlpHpAffinityMgrUpdateComplete.c	ddae4afdee5c061f
-RtlpHpLargeAlloc	0x399EEC	.text	RtlpHpLargeAlloc.c	d76dbc7bdd04eded
+RtlpHpLargeAlloc	0x399EEC	.text	RtlpHpLargeAlloc.c	cfa003b6ed5c98ba
 RtlpHpMetadataAlloc	0x39A310	.text	RtlpHpMetadataAlloc.c	038582faa1d986ff
 RtlpHpLfhSubsegmentCreate	0x39A730	.text	RtlpHpLfhSubsegmentCreate.c	b1de54d8237a4a47
 RtlpCalculateSubsegmentSizeIndex	0x39A924	.text	RtlpCalculateSubsegmentSizeIndex.c	b01bf679243ba8d0
 RtlpHpLfhBucketComputeNewSubsegmentBlockCount	0x39A954	.text	RtlpHpLfhBucketComputeNewSubsegmentBlockCount.c	472bbece07aac415
-RtlpHpLargeFree	0x39AA2C	.text	RtlpHpLargeFree.c	b292c42c2653dbc5
+RtlpHpLargeFree	0x39AA2C	.text	RtlpHpLargeFree.c	52ff3dbbb6c7aa64
 RtlpHpLargeAllocGetMetadata	0x39AB74	.text	RtlpHpLargeAllocGetMetadata.c	104d51701cdff92c
 RtlpHpLargeLockAcquire	0x39ABD0	.text	RtlpHpLargeLockAcquire.c	2e70945726c22cb9
 RtlpHpMetadataFree	0x39ABF4	.text	RtlpHpMetadataFree.c	8a732a7f6871d213
 RtlpHpLargeLockRelease	0x39AD5C	.text	RtlpHpLargeLockRelease.c	90a6d24f3e8bd567
 RtlpHpSegMgrAllocate	0x39AD80	.text	RtlpHpSegMgrAllocate.c	ce38feac1503f5c0
-RtlpHpSegMgrReserve	0x39AE40	.text	RtlpHpSegMgrReserve.c	46f821230c58ba7c
+RtlpHpSegMgrReserve	0x39AE40	.text	RtlpHpSegMgrReserve.c	858bc791f633fab7
 RtlpHpSegMgrVaCtxAlloc	0x39AFD4	.text	RtlpHpSegMgrVaCtxAlloc.c	bdbf282b428795e7
-RtlpHpSegMgrVaCtxInsert	0x39B0C0	.text	RtlpHpSegMgrVaCtxInsert.c	1b0a79ac298e5155
-RtlpHpSegMgrVaCtxInitialize	0x39B15C	.text	RtlpHpSegMgrVaCtxInitialize.c	dba3b4416b365654
-RtlpHpSegMgrVaCtxFree	0x39B1C0	.text	RtlpHpSegMgrVaCtxFree.c	60928ee33eb29860
+RtlpHpSegMgrVaCtxInsert	0x39B0C0	.text	RtlpHpSegMgrVaCtxInsert.c	1599ee6202d0b4ed
+RtlpHpSegMgrVaCtxInitialize	0x39B15C	.text	RtlpHpSegMgrVaCtxInitialize.c	a504e15fed0b34db
+RtlpHpSegMgrVaCtxFree	0x39B1C0	.text	RtlpHpSegMgrVaCtxFree.c	bea453be83939f02
 RtlpHpSegMgrUnlock	0x39B338	.text	RtlpHpSegMgrUnlock.c	7337e2e91a734f29
 RtlpHpSegMgrLock	0x39B360	.text	RtlpHpSegMgrLock.c	6edb3a7a4d1fdf9e
 RtlpHpVaMgrCtxFree	0x39B384	.text	RtlpHpVaMgrCtxFree.c	0a6eb0fc41143003
@@ -3517,7 +3517,7 @@ CcForEachNumaNode	0x3DA288	.text	CcForEachNumaNode.c	86189a31f13c4f85
 CcInitializeQuickLWSThreadItem	0x3DA304	.text	CcInitializeQuickLWSThreadItem.c	299a37cd00418b87
 RtlFindNextForwardRunClear	0x3DA3D0	.text	RtlFindNextForwardRunClear.c	02d5674129a420da
 HalBuildScatterGatherListDmaThin	0x3DA4E0	.text	HalBuildScatterGatherListDmaThin.c	5a46aed88bfd35e1
-SepSidInToken	0x3DA830	.text	SepSidInToken.c	9cc8dc82a6469daa
+SepSidInToken	0x3DA830	.text	SepSidInToken.c	f731f5a5dbf296b5
 MiCopyToUserVa	0x3DAA88	.text	MiCopyToUserVa.c	54317776f7c9623e
 MiQueryLeafPte	0x3DAD80	.text	MiQueryLeafPte.c	1492c73ce1001982
 MiLocateCloneAddress	0x3DB2D4	.text	MiLocateCloneAddress.c	87f90b9462dd5ba7
@@ -3691,7 +3691,7 @@ HalpDmaAllocateScatterPagesFromContiguousPoolV2	0x3EA9E4	.text	HalpDmaAllocateSc
 HvpGrowDirtyVectors	0x3EAC48	.text	HvpGrowDirtyVectors.c	ea496ae541d21114
 RtlCopyBitMap	0x3EAE30	.text	RtlCopyBitMap.c	df282e0b042a36b8
 RtlpCopyBitMapTailToHead	0x3EB040	.text	RtlpCopyBitMapTailToHead.c	dc3c400f193ba402
-BgpFwFreeMemory	0x3EB200	.text	BgpFwFreeMemory.c	9b53b225b18efec2
+BgpFwFreeMemory	0x3EB200	.text	BgpFwFreeMemory.c	ee5a969732a4b637
 MiGetUltraHugeAlreadyActive	0x3EB2BC	.text	MiGetUltraHugeAlreadyActive.c	1ce3ebfd7624b582
 MiJoinHugeContext	0x3EB368	.text	MiJoinHugeContext.c	30e6405b4755dae8
 RaspFreeMemory	0x3EB504	.text	RaspFreeMemory.c	a05d3418acb23894
@@ -3719,7 +3719,7 @@ RtlLengthCurrentClearRunBackward	0x3ED8A8	.text	RtlLengthCurrentClearRunBackward
 MiRescanPageFileBitmapPortion	0x3ED938	.text	MiRescanPageFileBitmapPortion.c	7ccffbed9a30075f
 RtlFindNextClearRunUlong	0x3EDBE0	.text	RtlFindNextClearRunUlong.c	feef9a78aa215356
 MiRescanPagefileBitmaps	0x3EDDA8	.text	MiRescanPagefileBitmaps.c	f5fd47633bc00987
-BgpFwReserveAllocate	0x3EDE60	.text	BgpFwReserveAllocate.c	758907d81a26c0b4
+BgpFwReserveAllocate	0x3EDE60	.text	BgpFwReserveAllocate.c	1ab725e208a4ada8
 RaspRectangleCreate	0x3EDF00	.text	RaspRectangleCreate.c	f16fb86c65f53748
 MiInitializePagefileBitmapsCache	0x3EDF78	.text	MiInitializePagefileBitmapsCache.c	0dfcb08da1b105d9
 RaspInitializeGlyphData	0x3EE0E8	.text	RaspInitializeGlyphData.c	7d8f1b36eb46c1d3
@@ -3978,7 +3978,7 @@ SepSetProcessTrustLabelAceForToken	0x404CF0	.text	SepSetProcessTrustLabelAceForT
 RtlEqualSid	0x405020	.text	RtlEqualSid.c	85db0be2c92892ca
 KzRaiseIrql	0x405060	.text	KzRaiseIrql.c	1a8adf00aa1a59c8
 IopPopulateCopyWriteWorkerData	0x405098	.text	IopPopulateCopyWriteWorkerData.c	be1adbe09ffde843
-IopValidateAndGetWriteParameters	0x405180	.text	IopValidateAndGetWriteParameters.c	75502439916b2aea
+IopValidateAndGetWriteParameters	0x405180	.text	IopValidateAndGetWriteParameters.c	833ae593730e9bf9
 IopAllocateAndPopulateWriteIrp	0x405744	.text	IopAllocateAndPopulateWriteIrp.c	9efd207b918de6e0
 KiInsertPrcbWaitEntry	0x405B20	.text	KiInsertPrcbWaitEntry.c	a08de7bd4111cb03
 KeGetCurrentProcessorNumberEx	0x405BE0	.text	KeGetCurrentProcessorNumberEx.c	8362bd20340f0feb
@@ -4491,7 +4491,7 @@ HalpSetVirtualRtc	0x42A540	.text	HalpSetVirtualRtc.c	a0969a5edd1e836f
 WheaInitializeRecordHeader	0x42A600	.text	WheaInitializeRecordHeader.c	8a2ebf75aafbe247
 WheapGetTimestamp	0x42A66C	.text	WheapGetTimestamp.c	64c3cba66f1d50a6
 RtlTimeToTimeFields	0x42A700	.text	RtlTimeToTimeFields.c	479596a95dea740b
-RtlpTimeToTimeFields	0x42A720	.text	RtlpTimeToTimeFields.c	b8c7e7a7dc7abe13
+RtlpTimeToTimeFields	0x42A720	.text	RtlpTimeToTimeFields.c	b153436775916ed6
 RtlpTimeToTimeFieldsNoLeapSeconds	0x42AA60	.text	RtlpTimeToTimeFieldsNoLeapSeconds.c	00e8ed2662a14b87
 RtlTimeFieldsToTime	0x42ACC0	.text	RtlTimeFieldsToTime.c	176244a7270fa857
 RtlpTimeFieldsToTime	0x42ACD8	.text	RtlpTimeFieldsToTime.c	4d496614a7ea2d7e
@@ -4727,7 +4727,7 @@ RtlIntersectBitMapsEx	0x4367F0	.text	RtlIntersectBitMapsEx.c	c807f9c265ed9ad1
 PoIsHibernateInProgress	0x436850	.text	PoIsHibernateInProgress.c	b660244a36a9322c
 PopCaptureSleepStudyStatistics	0x436864	.text	PopCaptureSleepStudyStatistics.c	8212d1a908381b2a
 PopDiagTraceFxRundown	0x436E98	.text	PopDiagTraceFxRundown.c	452f7691a889ae5f
-PopCalculateCsSummary	0x437020	.text	PopCalculateCsSummary.c	8611a2b528ba2456
+PopCalculateCsSummary	0x437020	.text	PopCalculateCsSummary.c	9471683428188193
 PpmEventTraceProcessorIdleAccounting	0x437540	.text	PpmEventTraceProcessorIdleAccounting.c	2955920a46b7e914
 PpmTranslateIdleAccounting	0x437794	.text	PpmTranslateIdleAccounting.c	d3b23010f71152d6
 PopDiagTraceCsResiliencyExit	0x4379A4	.text	PopDiagTraceCsResiliencyExit.c	4aba65e10e06e46f
@@ -4740,7 +4740,7 @@ PpmSnapDripsAccountingSnapshot	0x437F8C	.text	PpmSnapDripsAccountingSnapshot.c	0
 PpmEventTraceDeliveredPerfChange	0x438070	.text	PpmEventTraceDeliveredPerfChange.c	2518c8cc2fd8d84f
 PpmConvertTimeTo	0x43823C	.text	PpmConvertTimeTo.c	aa80e732026f8099
 PopDiagTraceDripsHistogram	0x4382A0	.text	PopDiagTraceDripsHistogram.c	98c3c54b8bfa4ecd
-PopBatteryGetEnergyDrainFromDischage	0x4384F0	.text	PopBatteryGetEnergyDrainFromDischage.c	fd1cfa536b25bfd3
+PopBatteryGetEnergyDrainFromDischage	0x4384F0	.text	PopBatteryGetEnergyDrainFromDischage.c	9ae4828eca46a470
 PopBatteryCapacityToRate	0x438518	.text	PopBatteryCapacityToRate.c	0aa3d96fea4967db
 PpmIdleCaptureCsVetoAccounting	0x43853C	.text	PpmIdleCaptureCsVetoAccounting.c	6d265e5e329112e1
 ?BTreeIteratorFromSearchResult@?$B_TREE@KU_ST_HASH_ENTRY@?$ST_STORE@USM_TRAITS@@@@$0BAAA@UNP_CONTEXT@@UST_HASH_ENTRY_COMPARATOR@2@@@SAXPEAU1@PEAUITERATOR@1@PEAUSEARCH_RESULT@1@@Z	0x4386B0	.text	B_TREE_unsigned long,ST_STORE_SM_TRAITS_._ST_HASH_ENTRY,4096,NP_CONTEXT,ST_STOR_6d6a39b75556aa29.c	dee4afadb489ab63
@@ -4960,7 +4960,7 @@ KiSelectActiveTimerTable	0x445B50	.text	KiSelectActiveTimerTable.c	a329cef90d50d
 RtlSetBit	0x445B90	.text	RtlSetBit.c	b650d913ad3d1003
 _MapCmDevicePropertyToRegValue	0x445BB0	.text	_MapCmDevicePropertyToRegValue.c	8761cd564a4cde7a
 PpmGetIdleGenerationCounter	0x445D60	.text	PpmGetIdleGenerationCounter.c	a1ba7c826c6c3b23
-EtwpGetStackLookasideListEntry	0x445DC0	.text	EtwpGetStackLookasideListEntry.c	6e4642fb752a4389
+EtwpGetStackLookasideListEntry	0x445DC0	.text	EtwpGetStackLookasideListEntry.c	8e98442ca0fc7939
 RtlGetNextEntryHashTable	0x445E40	.text	RtlGetNextEntryHashTable.c	9ea7d4b51e88ba68
 FsRtlUninitializeLargeMcb	0x445E90	.text	FsRtlUninitializeLargeMcb.c	90057c6215126465
 FsRtlUninitializeBaseMcb	0x445ED0	.text	FsRtlUninitializeBaseMcb.c	d6bba773743f30da
@@ -5227,7 +5227,7 @@ LdrUnloadAlternateResourceModuleEx	0x4540C0	.text	LdrUnloadAlternateResourceModu
 LdrpResSearchResourceMappedFile	0x454274	.text	LdrpResSearchResourceMappedFile.c	49ea6ff271c5e500
 LdrpGetAlternateResourceModuleHandleEx	0x454910	.text	LdrpGetAlternateResourceModuleHandleEx.c	3ca53499336ff8f6
 LdrIsResItemExist	0x454AB8	.text	LdrIsResItemExist.c	2611cfe6f5c282c0
-LdrpGetRcConfig	0x454B38	.text	LdrpGetRcConfig.c	a4013624f182b758
+LdrpGetRcConfig	0x454B38	.text	LdrpGetRcConfig.c	de9e85866f261202
 LdrpLoadResourceFromAlternativeModule	0x454C74	.text	LdrpLoadResourceFromAlternativeModule.c	85d05cbe63044220
 LdrLoadAlternateResourceModuleEx	0x454DA8	.text	LdrLoadAlternateResourceModuleEx.c	1955a9af610bb16b
 LdrpGetFromMUIMemCache	0x454F24	.text	LdrpGetFromMUIMemCache.c	c3e63454ba927369
@@ -5919,7 +5919,7 @@ PopDirectedDripsSetDisengageReason	0x476FF0	.text	PopDirectedDripsSetDisengageRe
 PopQueueDirectedDripsWork	0x477054	.text	PopQueueDirectedDripsWork.c	e03ff55ae6f95b2a
 PpProcessClearProblem	0x47709C	.text	PpProcessClearProblem.c	608f48a93fd94a11
 KeCountSetBitsGroupAffinity	0x477130	.text	KeCountSetBitsGroupAffinity.c	0fecd5cebf75baaa
-RtlpHpSegSegmentInitialize	0x477140	.text	RtlpHpSegSegmentInitialize.c	43d23e72add1d22b
+RtlpHpSegSegmentInitialize	0x477140	.text	RtlpHpSegSegmentInitialize.c	9850d5c54e030f6f
 CmSiCreateEvent	0x4771FC	.text	CmSiCreateEvent.c	9566c4f335991cfc
 MmGetHighestPhysicalPage	0x4772D0	.text	MmGetHighestPhysicalPage.c	b699d4f9c05447aa
 VrpOriginalKeyNameParameterCleanup	0x4772F0	.text	VrpOriginalKeyNameParameterCleanup.c	c36c4bd50efde9fb
@@ -6214,7 +6214,7 @@ sub_140485854	0x485854	.text	sub_140485854.c	c2ae965e7a5d7766
 PopGetLegacyPowerRequestFlags	0x485908	.text	PopGetLegacyPowerRequestFlags.c	f1e7c64fdc0508a0
 KiCompressSoftParkRankList	0x48595C	.text	KiCompressSoftParkRankList.c	def7c6eb03af3e50
 MiMakePageBad	0x485A34	.text	MiMakePageBad.c	684a8201eadd5d48
-HalpCmciInitializeErrorPacket	0x485B40	.text	HalpCmciInitializeErrorPacket.c	1b78e5c97a21ad2e
+HalpCmciInitializeErrorPacket	0x485B40	.text	HalpCmciInitializeErrorPacket.c	c145da73175f8d62
 HalpCmcInitializeErrorPacketContents	0x485C18	.text	HalpCmcInitializeErrorPacketContents.c	8cbd829dec27c75c
 HalpWheaInitProcessorGenericSection	0x485C90	.text	HalpWheaInitProcessorGenericSection.c	9e6c14aaf67e37ea
 HaliWheaInitProcessorGenericSection	0x485CE8	.text	HaliWheaInitProcessorGenericSection.c	4e6a106f5a655588
@@ -6923,7 +6923,7 @@ IopCsqCancelRoutine	0x4A7040	.text	IopCsqCancelRoutine.c	ea59d892b2ce37b0
 HalpIumGetNextVariableName	0x4A70F0	.text	HalpIumGetNextVariableName.c	903e74f2fc1f627e
 PopDirectedDripsDiagPnpActionQueueAccountingUpdate	0x4A722C	.text	PopDirectedDripsDiagPnpActionQueueAccountingUpdate.c	440b9e0916f0fd42
 PopDirectedDripsDiagPnpActionQueueAccountingUpdateUnsafe	0x4A7278	.text	PopDirectedDripsDiagPnpActionQueueAccountingUpdateUnsafe.c	c8d852458f865f0b
-RtlpHpFixedVsFree	0x4A7320	.text	RtlpHpFixedVsFree.c	72ad948b16a85e0a
+RtlpHpFixedVsFree	0x4A7320	.text	RtlpHpFixedVsFree.c	34a8f1d0e13630a2
 BiZwQueryValueKey	0x4A74C4	.text	BiZwQueryValueKey.c	b7ab855722ceb204
 PopDeepSleepEvaluateCallback	0x4A7500	.text	PopDeepSleepEvaluateCallback.c	9aac5ef12d4689f2
 PopDiagTraceIdleResiliencyStart	0x4A75C0	.text	PopDiagTraceIdleResiliencyStart.c	5b64ce260d4ebbc1
@@ -7784,7 +7784,7 @@ MiProcessKernelCfgImage	0x4CF194	.text	MiProcessKernelCfgImage.c	1a9e0bfdf3cf999
 CmpUnlockKcbStackFlusherLocksExclusive	0x4CF234	.text	CmpUnlockKcbStackFlusherLocksExclusive.c	1ac1d56d155bd60f
 MiZeroAndFlushGoodCitizen	0x4CF278	.text	MiZeroAndFlushGoodCitizen.c	411eba2cd52fcfeb
 WdInstrExecuteAction	0x4CF378	.text	WdInstrExecuteAction.c	81fdf024ac9278a0
-PopTracePowerReconfig	0x4CF3FC	.text	PopTracePowerReconfig.c	cdeeafdacc1617a6
+PopTracePowerReconfig	0x4CF3FC	.text	PopTracePowerReconfig.c	5fe46fcf4a6dd2fd
 PpmEventTraceMultiClassHeteroResponseUpdate	0x4CF56C	.text	PpmEventTraceMultiClassHeteroResponseUpdate.c	ae25a7a3e3fe819d
 KiRcuStartGracePeriodEnumCallback	0x4CF698	.text	KiRcuStartGracePeriodEnumCallback.c	459717cee7d80162
 KeSetSystemMultipleGroupAffinityThread	0x4CF6D8	.text	KeSetSystemMultipleGroupAffinityThread.c	ece3f3fd89b57ba5
@@ -7911,7 +7911,7 @@ PspLockQuotaListExclusive	0x4D6AC8	.text	PspLockQuotaListExclusive.c	439d4183e8c
 MiRemovePteTracker	0x4D6B20	.text	MiRemovePteTracker.c	e3f96c8e03dde19c
 EtwpContextRegisterTracingDispatcher	0x4D6D14	.text	EtwpContextRegisterTracingDispatcher.c	a45e4339983d81ef
 PopDiagGetPowerSchemeInfo	0x4D6DC0	.text	PopDiagGetPowerSchemeInfo.c	ea058997a05af28b
-SepLogUnmatchedSessionFlagImpersonationAttempt	0x4D6E94	.text	SepLogUnmatchedSessionFlagImpersonationAttempt.c	7a8e57696c12727a
+SepLogUnmatchedSessionFlagImpersonationAttempt	0x4D6E94	.text	SepLogUnmatchedSessionFlagImpersonationAttempt.c	1a29549eb9b5b032
 KeCheckForTimer	0x4D702C	.text	KeCheckForTimer.c	d3929f347f56d85a
 IopErrorLogRequeueEntry	0x4D7200	.text	IopErrorLogRequeueEntry.c	18fa5fc3c1bf7c9a
 PopPluginRegisterCrashdumpDevice	0x4D7264	.text	PopPluginRegisterCrashdumpDevice.c	acda3770480edd25
@@ -8396,7 +8396,7 @@ RtlpLogHeapDecommit	0x4FB574	.text	RtlpLogHeapDecommit.c	6bf8fb203757592e
 RtlpLogHeapCommit	0x4FB5F4	.text	RtlpLogHeapCommit.c	284e1f9e310c39cb
 HalpTimerSwitchStallSource	0x4FB670	.text	HalpTimerSwitchStallSource.c	1109b37d86cc08c2
 ?StGetStats@?$ST_STORE@USM_TRAITS@@@@SAJPEAU1@PEAU_ST_WORK_ITEM@1@@Z	0x4FB6D8	.text	ST_STORE_SM_TRAITS_.StGetStats.c	4528d701dfc7c684
-IopLoadDriverImage	0x4FB77C	.text	IopLoadDriverImage.c	8a9cab1ffda20a9f
+IopLoadDriverImage	0x4FB77C	.text	IopLoadDriverImage.c	aa0d35c72d1d3f29
 MiFreeModifiedReservations	0x4FB998	.text	MiFreeModifiedReservations.c	03afab926a1c34f9
 RtlpHpVaMgrCtxAllocatorFind	0x4FBB04	.text	RtlpHpVaMgrCtxAllocatorFind.c	84b247bc2c6641b2
 SepValidateCAPID	0x4FBBA8	.text	SepValidateCAPID.c	186af73d7ab06004
@@ -9359,8 +9359,8 @@ HalpCmcIsDpcTimeRunningLow	0x542044	.text	HalpCmcIsDpcTimeRunningLow.c	7fc340114
 HalpCmcLogPollingTimeoutEvent	0x54209C	.text	HalpCmcLogPollingTimeoutEvent.c	c02e3db14ccc29ee
 HalpCreateErrorRecord	0x542120	.text	HalpCreateErrorRecord.c	10e939b5eb38701c
 HalpCreateMachineCheckErrorRecord	0x542170	.text	HalpCreateMachineCheckErrorRecord.c	479cb55961cd760c
-HalpCreateMcaMemoryErrorRecord	0x5422D8	.text	HalpCreateMcaMemoryErrorRecord.c	edb1b010f3e3e800
-HalpCreateMcaProcessorErrorRecord	0x542698	.text	HalpCreateMcaProcessorErrorRecord.c	a0662342043aa731
+HalpCreateMcaMemoryErrorRecord	0x5422D8	.text	HalpCreateMcaMemoryErrorRecord.c	d4e9484314fb7f3c
+HalpCreateMcaProcessorErrorRecord	0x542698	.text	HalpCreateMcaProcessorErrorRecord.c	43470efda161a09e
 HalpGetMcaExtendedLogStatusBlock	0x54294C	.text	HalpGetMcaExtendedLogStatusBlock.c	1716d6e4ad3bc197
 HalpHandleMachineCheck	0x542A28	.text	HalpHandleMachineCheck.c	158ab0b22aeb486c
 HalpMcaClearError	0x542AD8	.text	HalpMcaClearError.c	42ac3211d4e9a72d
@@ -9590,7 +9590,7 @@ HalpHvSetMachineCheckRecoveryState	0x54E598	.text	HalpHvSetMachineCheckRecoveryS
 HalpHvSetSleepStateProperty	0x54E5D0	.text	HalpHvSetSleepStateProperty.c	bbd46d5744d32245
 HalpHvStartVirtualProcessor	0x54E5F8	.text	HalpHvStartVirtualProcessor.c	0437af2aaf4ac831
 HalpHvVpStartEnabled	0x54E754	.text	HalpHvVpStartEnabled.c	2b90a4652217f836
-HalpRestoreHvEnlightenment	0x54E790	.text	HalpRestoreHvEnlightenment.c	271589a5e947be42
+HalpRestoreHvEnlightenment	0x54E790	.text	HalpRestoreHvEnlightenment.c	dd41416d86a8a62c
 HalpSaveAndDisableEnlightenment	0x54EB30	.text	HalpSaveAndDisableEnlightenment.c	4ceb1a97e24cb730
 HalpTimerMeasureProcessorsWorker	0x54EF70	.text	HalpTimerMeasureProcessorsWorker.c	43671869bb9723ab
 DefaultDisableMonitoring	0x54F190	.text	DefaultDisableMonitoring.c	112e7d45b2c7b650
@@ -10122,7 +10122,7 @@ HalpPicWriteEndOfInterrupt	0x56C190	.text	HalpPicWriteEndOfInterrupt.c	ca00adeae
 READ_PORT_USHORT_PAIR	0x56C1BC	.text	READ_PORT_USHORT_PAIR.c	3453adc92967a2e5
 HaliInitializePlatformDebugTriggers	0x56C200	.text	HaliInitializePlatformDebugTriggers.c	b47e53456e10fa6e
 HaliRunPlatformDebugTriggers	0x56C2B0	.text	HaliRunPlatformDebugTriggers.c	18f4d09669c1370b
-HaliAcpiSleep	0x56C360	.text	HaliAcpiSleep.c	026208ab7f2374fb
+HaliAcpiSleep	0x56C360	.text	HaliAcpiSleep.c	dcabc36ee418c664
 HaliCompleteAcpiAPSleep	0x56C920	.text	HaliCompleteAcpiAPSleep.c	88ae8df1aeec41ac
 HalpGetHibernateResumePc	0x56C9E4	.text	HalpGetHibernateResumePc.c	47daac0b528adb51
 HalpLbrConfigureProcessor	0x56CA00	.text	HalpLbrConfigureProcessor.c	a30197d81f3624fc
@@ -10918,7 +10918,7 @@ IoCapturePristineTriageDump	0x593068	.text	IoCapturePristineTriageDump.c	cfab100
 IoConfigureCrashDump	0x593264	.text	IoConfigureCrashDump.c	126c6be79888eca0
 IoDumpStackResumeCapable	0x59344C	.text	IoDumpStackResumeCapable.c	15a43cfb8723edbc
 IoFillDumpHeader	0x59347C	.text	IoFillDumpHeader.c	d1dabb609b3ffbfd
-IoFillTriageDumpBuffer	0x59377C	.text	IoFillTriageDumpBuffer.c	6449acb511b18e7f
+IoFillTriageDumpBuffer	0x59377C	.text	IoFillTriageDumpBuffer.c	82b2b57f29e63e98
 IoFreeDumpRange	0x593D60	.text	IoFreeDumpRange.c	aa8a8b319f19685d
 IoGetDumpHiberRanges	0x593E5C	.text	IoGetDumpHiberRanges.c	ac2e6aed6c5b98b1
 IoGetDumpStackTransferSizes	0x593FBC	.text	IoGetDumpStackTransferSizes.c	dac481e37daf87eb
@@ -10942,7 +10942,7 @@ IoWriteCrashDump	0x594C88	.text	IoWriteCrashDump.c	a2949bd44a7fa9b3
 IopAddBugcheckTriageDataFromParameters	0x595404	.text	IopAddBugcheckTriageDataFromParameters.c	be15a2e288acff92
 IopAddCodeRegion	0x595764	.text	IopAddCodeRegion.c	bcf2875466a22fd9
 IopAddPageDumpRange	0x59595C	.text	IopAddPageDumpRange.c	51ee905df9ba3eba
-IopAddPageRangeToPageMaps	0x595A60	.text	IopAddPageRangeToPageMaps.c	29f8b6cbc450d097
+IopAddPageRangeToPageMaps	0x595A60	.text	IopAddPageRangeToPageMaps.c	8398fe59332eb2f5
 IopAddPageToPageMap	0x595B44	.text	IopAddPageToPageMap.c	548e58b7115eee32
 IopAddRunTimeTriageDataBlocks	0x595BDC	.text	IopAddRunTimeTriageDataBlocks.c	9667839bd2b588e2
 IopBugCheckProgressEfiVariableServicesAvailable	0x595CB8	.text	IopBugCheckProgressEfiVariableServicesAvailable.c	b2dc80977cedc3b5
@@ -11467,12 +11467,12 @@ KiBugCheckProgress	0x5B54E0	.text	KiBugCheckProgress.c	e043965f0169fd18
 KiBugCheckProgressCpusFrozen	0x5B5634	.text	KiBugCheckProgressCpusFrozen.c	ea52ad3e5d380fdf
 KiBugCheckShouldEnterPostBugCheckDebugger	0x5B56F0	.text	KiBugCheckShouldEnterPostBugCheckDebugger.c	83f6bb8558e44824
 KiBugCheckUnicodeToAnsi	0x5B5754	.text	KiBugCheckUnicodeToAnsi.c	2f3bd84029d5631f
-KiBugCheckWriteCrashDump	0x5B5798	.text	KiBugCheckWriteCrashDump.c	d3d863abf34c5585
+KiBugCheckWriteCrashDump	0x5B5798	.text	KiBugCheckWriteCrashDump.c	40c30a6bbed3bf99
 KiBugcheckUnloadDebugSymbols	0x5B5804	.text	KiBugcheckUnloadDebugSymbols.c	fa1b41bcdac230db
 KiCheckForFreezeExecution	0x5B5830	.text	KiCheckForFreezeExecution.c	516fd36c8b987ff0
 KiCheckRangeOverlap	0x5B5948	.text	KiCheckRangeOverlap.c	e226e1ccbc046901
 KiCollectFullProcessName	0x5B5A00	.text	KiCollectFullProcessName.c	cdec7b55ba8e16ab
-KiCollectTriageDumpDataBlocks	0x5B5A48	.text	KiCollectTriageDumpDataBlocks.c	97d2157a17d786b7
+KiCollectTriageDumpDataBlocks	0x5B5A48	.text	KiCollectTriageDumpDataBlocks.c	94f21a608eb4b077
 KiDeduplicateTriageDumpDataArrays	0x5B5D98	.text	KiDeduplicateTriageDumpDataArrays.c	ab18b1585349f11e
 KiDisplayBlueScreen	0x5B5F9C	.text	KiDisplayBlueScreen.c	9d012d89a8bd094d
 KiDumpParameterImages	0x5B6330	.text	KiDumpParameterImages.c	4db923056ea2e3d2
@@ -11908,7 +11908,7 @@ KiAltContextProcessMcheckAltReturn	0x5CC530	.text	KiAltContextProcessMcheckAltRe
 KiAltContextWorkQueueAddItem	0x5CC608	.text	KiAltContextWorkQueueAddItem.c	5f5660f2cda3584c
 KiAltReturnDpcRoutine	0x5CC6F0	.text	KiAltReturnDpcRoutine.c	6bd3e1b3b4e289ce
 KiAltReturnWorkerRoutine	0x5CC710	.text	KiAltReturnWorkerRoutine.c	7ba1fbbacfcd27a3
-KiMcheckAlternateReturn	0x5CC760	.text	KiMcheckAlternateReturn.c	e93d3f2432aca689
+KiMcheckAlternateReturn	0x5CC760	.text	KiMcheckAlternateReturn.c	d08d1a41a7700be9
 KiMcheckFastForward	0x5CCB30	.text	KiMcheckFastForward.c	9bebfc6d14bd633c
 KiRestoreProcessorState	0x5CCE5C	.text	KiRestoreProcessorState.c	73c46162b5d943c7
 KiSaveProcessorState	0x5CCF20	.text	KiSaveProcessorState.c	d6841002ec523189
@@ -13765,7 +13765,7 @@ VmpFindNextPinnedPageStateHelper	0x655844	.text	VmpFindNextPinnedPageStateHelper
 VmpInsertMemoryRange	0x655A50	.text	VmpInsertMemoryRange.c	04474ba6f4412706
 VmpPinMemoryRange	0x655D30	.text	VmpPinMemoryRange.c	b31d5c58f0f005e7
 VmpRefDerefPinnedPages	0x656220	.text	VmpRefDerefPinnedPages.c	ef24c38ab4b1d97e
-VmpUnpinMemoryRangeHelper	0x6563D0	.text	VmpUnpinMemoryRangeHelper.c	63cf07757e026b20
+VmpUnpinMemoryRangeHelper	0x6563D0	.text	VmpUnpinMemoryRangeHelper.c	f8cf5437adcaecfe
 VmpUpdateCommitStateMemoryRange	0x656630	.text	VmpUpdateCommitStateMemoryRange.c	d7c235fe2b00800b
 VmpUpdatePinRangesForFirstPin	0x65680C	.text	VmpUpdatePinRangesForFirstPin.c	d74f1088ffb8bab3
 VmpVaRangeCheckPinnedGpaRanges	0x65690C	.text	VmpVaRangeCheckPinnedGpaRanges.c	0734b0e10c11274f
@@ -13865,7 +13865,7 @@ EtwpCoverageResetTimerCallback	0x65AD80	.text	EtwpCoverageResetTimerCallback.c	a
 EtwpStackDeleteProcessor	0x65ADB0	.text	EtwpStackDeleteProcessor.c	33ecba33875768a0
 EtwpStackInitializeProcessor	0x65ADF8	.text	EtwpStackInitializeProcessor.c	5fc9f74f86da6a3b
 EtwTimLogControlProtectionKernelModeReturnMismatch	0x65AEA4	.text	EtwTimLogControlProtectionKernelModeReturnMismatch.c	db7a41a81ad6f727
-EtwpBugCheckMultiPartCallback	0x65B3B0	.text	EtwpBugCheckMultiPartCallback.c	3318f257279dd6e0
+EtwpBugCheckMultiPartCallback	0x65B3B0	.text	EtwpBugCheckMultiPartCallback.c	767aeaf6e3c5fdf0
 PerfLogExecutiveResourceInitialize	0x65B608	.text	PerfLogExecutiveResourceInitialize.c	6ab80b9dfce5aa2e
 PerfLogExecutiveResourceSetOwnerPointer	0x65B6B0	.text	PerfLogExecutiveResourceSetOwnerPointer.c	a904907ecf995768
 EtwpAllocateKeyNameEntry	0x65B7D0	.text	EtwpAllocateKeyNameEntry.c	2df16d1fb0c39d93
@@ -14114,7 +14114,7 @@ WheapAttemptArchitecturalErrorRecovery	0x6672F0	.text	WheapAttemptArchitecturalE
 WheapAttemptErrorRecovery	0x667390	.text	WheapAttemptErrorRecovery.c	69fd1a89a05b93d1
 WheapIsErrorSourceTypeAddable	0x667408	.text	WheapIsErrorSourceTypeAddable.c	5df3a607c653c110
 WheapPersistPageForMemoryError	0x667438	.text	WheapPersistPageForMemoryError.c	311e915b65941ce2
-WheaAddErrorSourceDeviceDriverV1	0x667500	.text	WheaAddErrorSourceDeviceDriverV1.c	065cc9ddb08b3b43
+WheaAddErrorSourceDeviceDriverV1	0x667500	.text	WheaAddErrorSourceDeviceDriverV1.c	f1de033e38581a2e
 WheaAddHwErrorReportSectionDeviceDriver	0x6675C0	.text	WheaAddHwErrorReportSectionDeviceDriver.c	bffa046fadd38159
 WheaCreateHwErrorReportDeviceDriver	0x6676D0	.text	WheaCreateHwErrorReportDeviceDriver.c	8722fe48e1a777d3
 WheaHwErrorReportAbandonDeviceDriver	0x667700	.text	WheaHwErrorReportAbandonDeviceDriver.c	b21127d56b8e3a30
@@ -14133,7 +14133,7 @@ WheapErrDescIsDeviceDriver	0x667CD4	.text	WheapErrDescIsDeviceDriver.c	f226bfddc
 WheapErrorHandleIsValid	0x667CEC	.text	WheapErrorHandleIsValid.c	dc2659093f5e77a2
 WheapFreeDriverPacketBuffer	0x667D08	.text	WheapFreeDriverPacketBuffer.c	b9e798c0e5707317
 WheapGetPreallocatedPacketBuffer	0x667D84	.text	WheapGetPreallocatedPacketBuffer.c	112cf1e70534a234
-WheapInitErrorReportDeviceDriver	0x667E38	.text	WheapInitErrorReportDeviceDriver.c	9f6cfcd6f7a94db1
+WheapInitErrorReportDeviceDriver	0x667E38	.text	WheapInitErrorReportDeviceDriver.c	9b87d35d06787649
 WheaAttemptRowOffline	0x668100	.text	WheaAttemptRowOffline.c	d3734da7bf556532
 WheaGetCurrentProcessName	0x668310	.text	WheaGetCurrentProcessName.c	c736437b696df1a4
 WheaGetNotifyAllOfflinesPolicy	0x6683B0	.text	WheaGetNotifyAllOfflinesPolicy.c	e4747fd69ea1a096
@@ -14172,7 +14172,7 @@ WheapLogIpmiSELEvent	0x6699C0	.text	WheapLogIpmiSELEvent.c	25f22772c2904ffa
 WheapLogProcessTerminateEvent	0x669A9C	.text	WheapLogProcessTerminateEvent.c	eeda54fef495c4a9
 WheaPrmTranslateDimmAddress	0x669B40	.text	WheaPrmTranslateDimmAddress.c	e4231c635d92dd4e
 WheaPrmTranslatePhysicalAddress	0x669B80	.text	WheaPrmTranslatePhysicalAddress.c	718bba6e39fbf086
-WheapPrmInvokeHandler	0x669BBC	.text	WheapPrmInvokeHandler.c	48e691b347d92762
+WheapPrmInvokeHandler	0x669BBC	.text	WheapPrmInvokeHandler.c	95cb56e464bf289f
 WheapPrmTranslateDimmAddressIntel	0x669C00	.text	WheapPrmTranslateDimmAddressIntel.c	2f2b6438072811ed
 WheapPrmTranslatePhysicalAddressIntel	0x669E48	.text	WheapPrmTranslatePhysicalAddressIntel.c	e613c8043dfcc980
 WheaRegisterErrorSourceOverride	0x669F90	.text	WheaRegisterErrorSourceOverride.c	148cbc7a057ffa64
@@ -14498,7 +14498,7 @@ MiWalkResetCommitPte	0x678DF0	.text	MiWalkResetCommitPte.c	b870002ac4e93b77
 MmReleaseCommitForMemResetPages	0x678E8C	.text	MmReleaseCommitForMemResetPages.c	5da5707c238bc0b6
 MmSetCommitReleaseEligibility	0x679044	.text	MmSetCommitReleaseEligibility.c	a332f24b3138a128
 MiFreeLargeInitializationCodePages	0x679140	.text	MiFreeLargeInitializationCodePages.c	596bb612e2fa1272
-MiLockDriverPageRange	0x679220	.text	MiLockDriverPageRange.c	a7cf56a075aadef1
+MiLockDriverPageRange	0x679220	.text	MiLockDriverPageRange.c	b9e81b35586c8cc2
 MiProtectDriverSectionPte	0x679780	.text	MiProtectDriverSectionPte.c	14a730a055a62e85
 MmProtectDriverSection	0x679B40	.text	MmProtectDriverSection.c	6e7bfef2f51fa879
 MiGetInstructionPointer	0x679F48	.text	MiGetInstructionPointer.c	bc5aa7add6a0caf4
@@ -14514,7 +14514,7 @@ MiCreateInitialPfns	0x67A834	.text	MiCreateInitialPfns.c	061f2619490e3dad
 MiCreatePfnTemplate	0x67A8E4	.text	MiCreatePfnTemplate.c	bde72803017aa57b
 MxInstallMoreMemory	0x67AAC4	.text	MxInstallMoreMemory.c	e8a7a37ffdf45178
 MiAcquireRemoveMemoryResources	0x67AAF8	.text	MiAcquireRemoveMemoryResources.c	b6f2dcaac199e313
-MiComputeNodeMemory	0x67AB64	.text	MiComputeNodeMemory.c	8f08c9c27055ac80
+MiComputeNodeMemory	0x67AB64	.text	MiComputeNodeMemory.c	0f8b939363a2b245
 MiEnableNewPfns	0x67AE90	.text	MiEnableNewPfns.c	920e8606342b82ec
 MiEntireRangeAlreadyExists	0x67B120	.text	MiEntireRangeAlreadyExists.c	bbde9ae4be65c115
 MiFreeUnusedPfnPages	0x67B180	.text	MiFreeUnusedPfnPages.c	d8cfddec46b67d8e
@@ -15225,24 +15225,24 @@ BcpConvertBugDataToString	0x6A8F64	.text	BcpConvertBugDataToString.c	e30e8253e4a
 BcpConvertProgressToString	0x6A8FF4	.text	BcpConvertProgressToString.c	6e949ee4fc2b21e9
 BcpCursorLessThan	0x6A90D0	.text	BcpCursorLessThan.c	a2ab74bc882368e9
 BcpDisplayCriticalCharacter	0x6A90F8	.text	BcpDisplayCriticalCharacter.c	a7068b8beefaa844
-BcpDisplayCriticalString	0x6A91D4	.text	BcpDisplayCriticalString.c	0072429008c7e32e
-BcpDisplayCriticalStringCentered	0x6A9538	.text	BcpDisplayCriticalStringCentered.c	45d3971ea7319d11
-BcpDisplayErrorInformation	0x6A98F4	.text	BcpDisplayErrorInformation.c	d3a7c115b53994cb
-BcpDisplayErrorInformationModernized	0x6A9B5C	.text	BcpDisplayErrorInformationModernized.c	93fdd1262155ab26
-BcpDisplayProgress	0x6A9EFC	.text	BcpDisplayProgress.c	6055758d28f79395
-BcpDisplayProgressModernized	0x6AA10C	.text	BcpDisplayProgressModernized.c	e6350a94f8400a5b
-BcpGetCharacterMaxResourceProfile	0x6AA280	.text	BcpGetCharacterMaxResourceProfile.c	606e728eacef016a
-BcpGetComponentOffsets	0x6AA348	.text	BcpGetComponentOffsets.c	f5c6dab3bce31dd2
+BcpDisplayCriticalString	0x6A91D4	.text	BcpDisplayCriticalString.c	aed30d64b51e8775
+BcpDisplayCriticalStringCentered	0x6A9538	.text	BcpDisplayCriticalStringCentered.c	5cfaae8614e1cdf1
+BcpDisplayErrorInformation	0x6A98F4	.text	BcpDisplayErrorInformation.c	5802e538ac1f8434
+BcpDisplayErrorInformationModernized	0x6A9B5C	.text	BcpDisplayErrorInformationModernized.c	08a207c8be5d3c66
+BcpDisplayProgress	0x6A9EFC	.text	BcpDisplayProgress.c	c6caef8c70acdbc0
+BcpDisplayProgressModernized	0x6AA10C	.text	BcpDisplayProgressModernized.c	356cb08096e251bb
+BcpGetCharacterMaxResourceProfile	0x6AA280	.text	BcpGetCharacterMaxResourceProfile.c	ab711785fd798b27
+BcpGetComponentOffsets	0x6AA348	.text	BcpGetComponentOffsets.c	7a6cd1862258504f
 BcpGetDisplayType	0x6AA4C8	.text	BcpGetDisplayType.c	395353ae25e7e911
 BcpGetMaxResourceProfile	0x6AA508	.text	BcpGetMaxResourceProfile.c	91c0939c66d8893b
 BcpGetProgressMessages	0x6AA5C8	.text	BcpGetProgressMessages.c	f6850de39e42d274
 BcpPrintSpaces	0x6AA670	.text	BcpPrintSpaces.c	f06b0f536b988282
 BcpSanitizeDriverName	0x6AA71C	.text	BcpSanitizeDriverName.c	55fb03ffad3d0f49
 BcpSetCursorPosition	0x6AA7D0	.text	BcpSetCursorPosition.c	dabd03102c5853e8
-BgpDisplaySafeToPowerOffScreen	0x6AA7F4	.text	BgpDisplaySafeToPowerOffScreen.c	9fd6192b5eec8e41
+BgpDisplaySafeToPowerOffScreen	0x6AA7F4	.text	BgpDisplaySafeToPowerOffScreen.c	ad49805a44375091
 BgpFwDisplayBugCheckProgressUpdate	0x6AA89C	.text	BgpFwDisplayBugCheckProgressUpdate.c	8a84a5e10da1df36
-BgpFwDisplayBugCheckScreen	0x6AAA68	.text	BgpFwDisplayBugCheckScreen.c	f07e2e514a4cc255
-BgpFwDisplayBugCheckScreenModernized	0x6AADB8	.text	BgpFwDisplayBugCheckScreenModernized.c	d4dd451c785941cb
+BgpFwDisplayBugCheckScreen	0x6AAA68	.text	BgpFwDisplayBugCheckScreen.c	12e088914d83e479
+BgpFwDisplayBugCheckScreenModernized	0x6AADB8	.text	BgpFwDisplayBugCheckScreenModernized.c	1384982d79051d62
 Feature_50070238__private_IsEnabledDeviceUsageNoInline	0x6AB2B4	.text	Feature_50070238__private_IsEnabledDeviceUsageNoInline.c	a50693d7b0cf9991
 Feature_50070238__private_IsEnabledFallback	0x6AB2EC	.text	Feature_50070238__private_IsEnabledFallback.c	07e2b3ecb63e0a09
 BgpRasGetGlyphAdvanceWidth	0x6AB308	.text	BgpRasGetGlyphAdvanceWidth.c	5ae5117c0d9be8d3
@@ -16406,7 +16406,7 @@ EtwTraceWakeEvent	0x70E2C8	PAGE	EtwTraceWakeEvent.c	ead51f292e3e8bc3
 CmFcpIncrementChangeStamp	0x70E338	PAGE	CmFcpIncrementChangeStamp.c	9123a8548abac5cb
 PnpWaitForEmptyDeviceEventQueue	0x70E350	PAGE	PnpWaitForEmptyDeviceEventQueue.c	22b64cf5db27732a
 wil_details_BuildFeatureStateCacheFromQueryResults	0x70E37C	PAGE	wil_details_BuildFeatureStateCacheFromQueryResults.c	523931ce9fe43911
-IopCheckAndUpdateStopOnSymlinkEcp	0x70E3E4	PAGE	IopCheckAndUpdateStopOnSymlinkEcp.c	d22b0a689d8056f7
+IopCheckAndUpdateStopOnSymlinkEcp	0x70E3E4	PAGE	IopCheckAndUpdateStopOnSymlinkEcp.c	c879a85be7107a01
 PoGetThermalRequestSupport	0x70E470	PAGE	PoGetThermalRequestSupport.c	f65e5dc4ecf4b4a3
 PspConvertJobToMixed	0x70E49C	PAGE	PspConvertJobToMixed.c	229661de6a6dc04e
 PiDevCfgCopyDeviceProperties	0x70E4F0	PAGE	PiDevCfgCopyDeviceProperties.c	0c87b56d68a51d49
@@ -16466,7 +16466,7 @@ MiAllocateProcessExtension	0x70F9A8	PAGE	MiAllocateProcessExtension.c	6c46d6e03e
 CmFcpManagerComputeMinimumFeatureUsageFlushTimestampIncrement	0x70F9D0	PAGE	CmFcpManagerComputeMinimumFeatureUsageFlushTimestampIncrement.c	e2e51421df454519
 IopDestroyPassiveInterruptBlock	0x70F9F0	PAGE	IopDestroyPassiveInterruptBlock.c	51a46d1a80af4687
 NtWaitLowEventPair	0x70FA20	PAGE	NtWaitLowEventPair.c	2184d380dc26b686
-RtlpFcGetBufferManager	0x70FA30	PAGE	RtlpFcGetBufferManager.c	9f57ed829a83b64b
+RtlpFcGetBufferManager	0x70FA30	PAGE	RtlpFcGetBufferManager.c	9702fb85dee0a7eb
 PopSetShutdownMarker	0x70FA40	PAGE	PopSetShutdownMarker.c	1358056b6c0c0b48
 PopClearShutdownMarker	0x70FA54	PAGE	PopClearShutdownMarker.c	2d7c23faecc264c1
 PipReferenceDependencyNode	0x70FA64	PAGE	PipReferenceDependencyNode.c	1885e63ef7163a30
@@ -16486,7 +16486,7 @@ PsQueryThreadTerminationPort	0x7102E0	PAGE	PsQueryThreadTerminationPort.c	c92cef
 Phase1Initialization	0x710310	PAGE	Phase1Initialization.c	6eb5ad82cdd04b7f
 HalpTimerTraceTimingHardware	0x7103A0	PAGE	HalpTimerTraceTimingHardware.c	406988e64adfb203
 HalpAcpiRealTimeToUtcTime	0x710628	PAGE	HalpAcpiRealTimeToUtcTime.c	a3f4bc8ad27b225c
-HalpDmaAllocateChildAdapterV3	0x7106F0	PAGE	HalpDmaAllocateChildAdapterV3.c	b0f86a6471d4e537
+HalpDmaAllocateChildAdapterV3	0x7106F0	PAGE	HalpDmaAllocateChildAdapterV3.c	9896aeb1dd255c8f
 HalAssignSlotResources	0x710E80	PAGE	HalAssignSlotResources.c	9d9d109b13eac7ef
 HalGetAdapter	0x710EF0	PAGE	HalGetAdapter.c	053e859b24b53c16
 HalpGetAdapter	0x710F0C	PAGE	HalpGetAdapter.c	b53fb1c662a58631
@@ -16715,7 +16715,7 @@ FsRtlRegisterUncProviderEx2	0x71E330	PAGE	FsRtlRegisterUncProviderEx2.c	9f730e5c
 FsRtlpOpenDev	0x71E35C	PAGE	FsRtlpOpenDev.c	e544c32f12b2f390
 FsRtlpRegisterProviderWithMUP	0x71E424	PAGE	FsRtlpRegisterProviderWithMUP.c	956d2b402fd5da1f
 FsRtlpRegisterUncProvider	0x71E520	PAGE	FsRtlpRegisterUncProvider.c	541c215521ce7f47
-FsRtlCheckUpperOplock	0x71E640	PAGE	FsRtlCheckUpperOplock.c	f3d081ce202cdeb3
+FsRtlCheckUpperOplock	0x71E640	PAGE	FsRtlCheckUpperOplock.c	c2d72ad00a42fbbc
 FsRtlCurrentOplockH	0x71EB20	PAGE	FsRtlCurrentOplockH.c	bbb97675025da37d
 FsRtlOplockBreakH	0x71EB50	PAGE	FsRtlOplockBreakH.c	48cf01b54c5a9eae
 FsRtlUpperOplockFsctrl	0x71EB90	PAGE	FsRtlUpperOplockFsctrl.c	65bd13f78bab1571
@@ -17049,7 +17049,7 @@ IopQueryPassiveInterruptRegistryOptions	0x735C04	PAGE	IopQueryPassiveInterruptRe
 PpLastGoodDeleteFilesCallback	0x735D60	PAGE	PpLastGoodDeleteFilesCallback.c	4ea7059bc27afe89
 PiPagePathSetState	0x735E30	PAGE	PiPagePathSetState.c	20585b6e49896fbe
 PpPagePathAssign	0x735F78	PAGE	PpPagePathAssign.c	4c12b9402a930ac5
-PipApplyFunctionToServiceInstances	0x735F90	PAGE	PipApplyFunctionToServiceInstances.c	9e9c8a950c66ccd2
+PipApplyFunctionToServiceInstances	0x735F90	PAGE	PipApplyFunctionToServiceInstances.c	2297e8b04d21c699
 PipServiceInstanceToDeviceInstance	0x7361A0	PAGE	PipServiceInstanceToDeviceInstance.c	bfddf7755a29d884
 PnpSetRegistryDword	0x7362FC	PAGE	PnpSetRegistryDword.c	cff2950861629847
 PpSystemHiveLimitCallback	0x736360	PAGE	PpSystemHiveLimitCallback.c	2584a1c7c28dd215
@@ -17477,7 +17477,7 @@ AlpcpAllocateMessageFromExtendedTables	0x756650	PAGE	AlpcpAllocateMessageFromExt
 AlpcpGetPortNameInformation	0x756754	PAGE	AlpcpGetPortNameInformation.c	17c955c98dbd1a70
 AlpcpPortQueryServerInfo	0x75680C	PAGE	AlpcpPortQueryServerInfo.c	71b523a18baf1a4c
 AlpcpForceUnlinkSecureView	0x756C24	PAGE	AlpcpForceUnlinkSecureView.c	267049bcfb0e982d
-AlpcpInitSystem	0x756CEC	PAGE	AlpcpInitSystem.c	9a3c4fcbd06e66fb
+AlpcpInitSystem	0x756CEC	PAGE	AlpcpInitSystem.c	f596a38f6046e7ab
 AlpcRegisterLogRoutine	0x756FAC	PAGE	AlpcRegisterLogRoutine.c	9bc11ef34cbecc7a
 AlpcUnregisterLogRoutine	0x7570D4	PAGE	AlpcUnregisterLogRoutine.c	7887c285c1bfa69e
 AlpcpLogClosePort	0x7571B8	PAGE	AlpcpLogClosePort.c	ee66ad6782e24141
@@ -17930,7 +17930,7 @@ PopIdleWakeInitialize	0x775F68	PAGE	PopIdleWakeInitialize.c	9bec3e016e6d2d37
 PopActiveLockScreenPowerRequest	0x776060	PAGE	PopActiveLockScreenPowerRequest.c	432b8ba7f0cd0c9f
 PopAdaptiveClearInitialSystemPowerState	0x77608C	PAGE	PopAdaptiveClearInitialSystemPowerState.c	063841c6e8b6a832
 PopAdaptiveConsoleSessionOverrideClear	0x77611C	PAGE	PopAdaptiveConsoleSessionOverrideClear.c	5e3f9a0d91c003ca
-PopAdaptiveConsoleSessionOverrideTrigger	0x776194	PAGE	PopAdaptiveConsoleSessionOverrideTrigger.c	4c5226f0d5a1bfc6
+PopAdaptiveConsoleSessionOverrideTrigger	0x776194	PAGE	PopAdaptiveConsoleSessionOverrideTrigger.c	14ebd2618cfeda93
 PopAdaptiveGetSystemInitiatedRebootTargetBootEntry	0x7761CC	PAGE	PopAdaptiveGetSystemInitiatedRebootTargetBootEntry.c	0f786c8ee581ce24
 PopAdaptivePowerSettingCallback	0x7762D0	PAGE	PopAdaptivePowerSettingCallback.c	89f8fb5e05ca3b75
 PopAdaptiveSetSystemInitiatedRebootTargetStateOverride	0x776520	PAGE	PopAdaptiveSetSystemInitiatedRebootTargetStateOverride.c	0525acfbac51d23d
@@ -17950,7 +17950,7 @@ PopDripsWatchdogCallbackWorker	0x776E90	PAGE	PopDripsWatchdogCallbackWorker.c	f1
 PopDripsWatchdogCheckHwDivergence	0x777064	PAGE	PopDripsWatchdogCheckHwDivergence.c	4b2ac3ceeb25bebb
 PopDripsWatchdogDiagnosticWorker	0x777130	PAGE	PopDripsWatchdogDiagnosticWorker.c	92f5ea942fd94211
 PopDripsWatchdogStopTimer	0x777338	PAGE	PopDripsWatchdogStopTimer.c	7852b5d918c8fdac
-PopDripsWatchdogUpdateMetrics	0x777360	PAGE	PopDripsWatchdogUpdateMetrics.c	84e4ec9faa24fb8c
+PopDripsWatchdogUpdateMetrics	0x777360	PAGE	PopDripsWatchdogUpdateMetrics.c	a7d57c6284e64a31
 PopAdaptiveStandbyActionWorker	0x7774E0	PAGE	PopAdaptiveStandbyActionWorker.c	3782cb9d7504d115
 PopAdaptiveStandbyCalculateBatteryRegion	0x777658	PAGE	PopAdaptiveStandbyCalculateBatteryRegion.c	bc94de4a132a94b6
 PopAdaptiveStandbyCheckHibernateBudgetAction	0x777684	PAGE	PopAdaptiveStandbyCheckHibernateBudgetAction.c	a3f48402c83bf6d6
@@ -18033,7 +18033,7 @@ PpmHeteroRegisterWpsUpdatesSim	0x77D580	PAGE	PpmHeteroRegisterWpsUpdatesSim.c	89
 PpmHeteroRegisterWpsUpdatesIntel	0x77D5E0	PAGE	PpmHeteroRegisterWpsUpdatesIntel.c	d6a18eb42ab130e1
 PpmHeteroRegisterWpsUpdatesAmd	0x77D640	PAGE	PpmHeteroRegisterWpsUpdatesAmd.c	f1668c108b5b4f99
 PpmEventStaticPolicyRundownEx	0x77D7B8	PAGE	PpmEventStaticPolicyRundownEx.c	843af6e6ae4df142
-PpmEventTraceParkNodeRundownEx	0x77D98C	PAGE	PpmEventTraceParkNodeRundownEx.c	b0d0c8afe6cd3056
+PpmEventTraceParkNodeRundownEx	0x77D98C	PAGE	PpmEventTraceParkNodeRundownEx.c	23d9dfb17b27a5e7
 PopRecordPoBlackboxInformation	0x77DD08	PAGE	PopRecordPoBlackboxInformation.c	df02931cc20523b2
 PopDeepSleepWatchdogTakeAction	0x77DD28	PAGE	PopDeepSleepWatchdogTakeAction.c	3826d4172857614d
 PopDripsWatchdogTakeAction	0x77DE00	PAGE	PopDripsWatchdogTakeAction.c	d7ea2220ba7430d0
@@ -19073,7 +19073,7 @@ EtwpLoadMicroarchitecturalPmcs	0x7C1DF8	PAGE	EtwpLoadMicroarchitecturalPmcs.c	ab
 EtwpLoadMicroarchitecturalProfileGroup	0x7C2024	PAGE	EtwpLoadMicroarchitecturalProfileGroup.c	358eb06ad46d8577
 EtwpLoadMicroarchitecturalProfileSource	0x7C2338	PAGE	EtwpLoadMicroarchitecturalProfileSource.c	05786be1edec40d6
 EtwpMdlInit	0x7C2730	PAGE	EtwpMdlInit.c	da542643596519dc
-EtwpPreInitializeSiloState	0x7C276C	PAGE	EtwpPreInitializeSiloState.c	821f04f27ca2e503
+EtwpPreInitializeSiloState	0x7C276C	PAGE	EtwpPreInitializeSiloState.c	4b6ae9ba5db845e6
 EtwpRemoveMicroarchitecturalPmcFromPmcGroup	0x7C28F4	PAGE	EtwpRemoveMicroarchitecturalPmcFromPmcGroup.c	507b9d0699e6455f
 EtwpRemoveMicroarchitecturalPmcFromRegistry	0x7C2B7C	PAGE	EtwpRemoveMicroarchitecturalPmcFromRegistry.c	200f6018944bc46e
 EtwpUpdateContextRegisterTraceEvents	0x7C2C48	PAGE	EtwpUpdateContextRegisterTraceEvents.c	7ae02b5aa14a6b1c
@@ -19117,10 +19117,10 @@ EtwpFlushCoverage	0x7C5528	PAGE	EtwpFlushCoverage.c	8e9f9e6f043b7fa6
 EtwpInitializeCoverage	0x7C55E8	PAGE	EtwpInitializeCoverage.c	db38a354e60dc2d3
 EtwpInitializeStackLookasideList	0x7C5628	PAGE	EtwpInitializeStackLookasideList.c	0a1f186ffcb78fbf
 EtwTimLogBlockNonCetBinaries	0x7C5668	PAGE	EtwTimLogBlockNonCetBinaries.c	7bf085e2bf55fa99
-EtwTimLogControlProtectionUserModeReturnMismatch	0x7C5A84	PAGE	EtwTimLogControlProtectionUserModeReturnMismatch.c	1b8a0893c9522150
+EtwTimLogControlProtectionUserModeReturnMismatch	0x7C5A84	PAGE	EtwTimLogControlProtectionUserModeReturnMismatch.c	dee66d1881ab5131
 EtwTimLogProhibitLowILImageMap	0x7C62A4	PAGE	EtwTimLogProhibitLowILImageMap.c	ed657937dd870b48
 EtwTimLogProhibitNonMicrosoftBinaries	0x7C6600	PAGE	EtwTimLogProhibitNonMicrosoftBinaries.c	caa8fb292b6dfc4d
-EtwTimLogUserCetSetContextIpValidationFailure	0x7C69D0	PAGE	EtwTimLogUserCetSetContextIpValidationFailure.c	9c314b14d309a5af
+EtwTimLogUserCetSetContextIpValidationFailure	0x7C69D0	PAGE	EtwTimLogUserCetSetContextIpValidationFailure.c	82b2221e639e48b0
 EtwWmitraceWorker	0x7C6DEC	PAGE	EtwWmitraceWorker.c	7e6f0cd8b247c546
 EtwpPrepareWmitraceLoggerInfo	0x7C7114	PAGE	EtwpPrepareWmitraceLoggerInfo.c	32d1bd5417af651e
 EtwpSendBufferToDebugger	0x7C715C	PAGE	EtwpSendBufferToDebugger.c	78db7e2c574da667
@@ -19812,7 +19812,7 @@ MiActOnLargeKernelHalPages	0x803628	PAGE	MiActOnLargeKernelHalPages.c	89c96e428f
 MiBackSingleImageWithPagefile	0x803760	PAGE	MiBackSingleImageWithPagefile.c	7cf5f1e84b8e3397
 MiBackSystemImageWithPagefile	0x8037E4	PAGE	MiBackSystemImageWithPagefile.c	8d003a5bc7dcf9b3
 MiFreeBootDriverInitializationCode	0x803980	PAGE	MiFreeBootDriverInitializationCode.c	edd6f5e2b05b806b
-MiFreeInitializationCode	0x8039A0	PAGE	MiFreeInitializationCode.c	f3987645e4aeba88
+MiFreeInitializationCode	0x8039A0	PAGE	MiFreeInitializationCode.c	50dc677fb31d53ed
 MiImagePagable	0x803CD0	PAGE	MiImagePagable.c	55195a9139a2d922
 MiLockRegistryRecoverySection	0x803D10	PAGE	MiLockRegistryRecoverySection.c	df0a7e0954c5db02
 MiPrepareDriverPatchState	0x803D8C	PAGE	MiPrepareDriverPatchState.c	a4ef927c70f8155d
@@ -19906,7 +19906,7 @@ MmIssueMemoryListCommand	0x8099B0	PAGE	MmIssueMemoryListCommand.c	a6ad1b74b00208
 MmCommitDecommitSecuredMemory	0x809A04	PAGE	MmCommitDecommitSecuredMemory.c	f5b79e2a15464d5c
 MiAttemptPageFileExtension	0x809B2C	PAGE	MiAttemptPageFileExtension.c	b36517813e7647b1
 MiCreatePageFileSpaceBitmaps	0x809CBC	PAGE	MiCreatePageFileSpaceBitmaps.c	698f3024d045a74b
-MiCreatePagefile	0x809D30	PAGE	MiCreatePagefile.c	b81730c03bad7cc8
+MiCreatePagefile	0x809D30	PAGE	MiCreatePagefile.c	9221a8392d89d481
 MiCreatePagingFile	0x80A0F4	PAGE	MiCreatePagingFile.c	9d8e588a8b2c00ec
 MiDeletePagefile	0x80AC88	PAGE	MiDeletePagefile.c	1b276bc39a5cc502
 MiDeletePagingFiles	0x80AE34	PAGE	MiDeletePagingFiles.c	45a47adc1e952e61
@@ -20057,7 +20057,7 @@ MmStoreRegister	0x8197D8	PAGE	MmStoreRegister.c	75d31ca01c406d5c
 MiCreatePerNodeZeroingConductor	0x819B10	PAGE	MiCreatePerNodeZeroingConductor.c	859c16aa804209ed
 MiCreateZeroThreadContext	0x819C44	PAGE	MiCreateZeroThreadContext.c	84f25df922bf7392
 MiInitializeZeroEngines	0x819D84	PAGE	MiInitializeZeroEngines.c	d33bff99032759a0
-MiInitializeZeroingDomains	0x819F14	PAGE	MiInitializeZeroingDomains.c	36fc8a31f9952cd3
+MiInitializeZeroingDomains	0x819F14	PAGE	MiInitializeZeroingDomains.c	1247aa1e1e564715
 MiMakeSpaceForConductorListZeroThread	0x81A064	PAGE	MiMakeSpaceForConductorListZeroThread.c	b5397d4c2d9308c7
 MiNodeZeroConductor	0x81A150	PAGE	MiNodeZeroConductor.c	67c906ebb10f46fd
 MiRemoveConductorListZeroThread	0x81A2F0	PAGE	MiRemoveConductorListZeroThread.c	8bd61c419ec1cb7a
@@ -20673,7 +20673,7 @@ HashpHashBytes	0x84CD00	PAGE	HashpHashBytes.c	9047452c5831f05d
 HashpInitHash	0x84CD78	PAGE	HashpInitHash.c	71c2c078d5249d8f
 PopHibernateEvaluation	0x84CE20	PAGE	PopHibernateEvaluation.c	0e7337c65497043c
 PopEnableHiberFile	0x84CEC0	PAGE	PopEnableHiberFile.c	3eab8fd65b6641da
-PopBatteryUpdateCompositeInformation	0x84D440	PAGE	PopBatteryUpdateCompositeInformation.c	57417e3b4d841a84
+PopBatteryUpdateCompositeInformation	0x84D440	PAGE	PopBatteryUpdateCompositeInformation.c	b6611f83b793f1b3
 PopChangeCapability	0x84D5B8	PAGE	PopChangeCapability.c	04da6ce169aea613
 PopResetCurrentPolicies	0x84D5D4	PAGE	PopResetCurrentPolicies.c	2ac39d845d4728c4
 PopBatteryUpdateAlarms	0x84D6C8	PAGE	PopBatteryUpdateAlarms.c	6c3860b4deca1006
@@ -21492,7 +21492,7 @@ PspGetNextJobProcess	0x8BF060	PAGE	PspGetNextJobProcess.c	3902079ce04744cb
 PspQueryJobHierarchyProcessIdList	0x8BF15C	PAGE	PspQueryJobHierarchyProcessIdList.c	8090fba1fa77797c
 PspQueryJobHierarchyAccountingInformation	0x8BF25C	PAGE	PspQueryJobHierarchyAccountingInformation.c	76412cbd141f0293
 PspLockRootJobShared	0x8BF5A0	PAGE	PspLockRootJobShared.c	38428a4cc78f1659
-PspCallJobHierarchyCallbacks	0x8BF644	PAGE	PspCallJobHierarchyCallbacks.c	e07c63133db32c4b
+PspCallJobHierarchyCallbacks	0x8BF644	PAGE	PspCallJobHierarchyCallbacks.c	12a4454c1626b26b
 PspEnforceLimitsJobPreCallback	0x8BF820	PAGE	PspEnforceLimitsJobPreCallback.c	d3579996097e782f
 PspQueryRateControlHistory	0x8BF92C	PAGE	PspQueryRateControlHistory.c	17e49fe596bae551
 PspQueryProcessIdListCallback	0x8BFBF0	PAGE	PspQueryProcessIdListCallback.c	38c7d813885c6237
@@ -21622,7 +21622,7 @@ VrpPreOpenOrCreate	0x8CC720	PAGE	VrpPreOpenOrCreate.c	de0cd2920bf8c33f
 _CmGetDeviceParent	0x8CCC54	PAGE	_CmGetDeviceParent.c	9e97a9e5b9c73cda
 _CmIsRootDevice	0x8CCED0	PAGE	_CmIsRootDevice.c	314dcb0dcb8c8352
 DrvDbFindDatabaseNode	0x8CCF14	PAGE	DrvDbFindDatabaseNode.c	55af2a3e3916759c
-EtwpAcquireLoggerContext	0x8CCF98	PAGE	EtwpAcquireLoggerContext.c	71f50e6d724f7463
+EtwpAcquireLoggerContext	0x8CCF98	PAGE	EtwpAcquireLoggerContext.c	c28301a75d64cbaa
 EtwpAcquireLoggerContextByLoggerName	0x8CD128	PAGE	EtwpAcquireLoggerContextByLoggerName.c	3fa4b7b1eb0b2c89
 EtwpAcquireLoggerContextByLoggerId	0x8CD210	PAGE	EtwpAcquireLoggerContextByLoggerId.c	b64f950dfbfc5c81
 RtlEqualUnicodeString	0x8CD310	PAGE	RtlEqualUnicodeString.c	fedf345640e5cd47
@@ -21715,7 +21715,7 @@ ProbeForWrite	0x8D94B0	PAGE	ProbeForWrite.c	28dcb3d48506c7f1
 ExRaiseAccessViolation	0x8D9530	PAGE	ExRaiseAccessViolation.c	98db4b5fe63dfe60
 NtFsControlFile	0x8D9550	PAGE	NtFsControlFile.c	bb4f663c16639758
 NtWriteFile	0x8D95C0	PAGE	NtWriteFile.c	afebe69a410df58a
-IopWriteFile	0x8D9A40	PAGE	IopWriteFile.c	1a6882ff00a8908f
+IopWriteFile	0x8D9A40	PAGE	IopWriteFile.c	d9edd82c7016f1f2
 NtDeviceIoControlFile	0x8D9D10	PAGE	NtDeviceIoControlFile.c	a84a25ecbfbec719
 IopXxxControlFile	0x8D9D80	PAGE	IopXxxControlFile.c	1e05eac5834fc342
 PiCMFastIoDeviceDispatch	0x8DB680	PAGE	PiCMFastIoDeviceDispatch.c	15f145f3a56d39da
@@ -21897,7 +21897,7 @@ IoGetDevicePropertyData	0x8F0190	PAGE	IoGetDevicePropertyData.c	333875a1e4d0f183
 PnpGetDevicePropertyData	0x8F0280	PAGE	PnpGetDevicePropertyData.c	2c7a76b27ca1ba71
 IoDisconnectInterrupt	0x8F0440	PAGE	IoDisconnectInterrupt.c	9b744f29ed9753b8
 PnpTraceInterruptConnection	0x8F0610	PAGE	PnpTraceInterruptConnection.c	a55de95973c3e345
-IopConnectInterrupt	0x8F06F0	PAGE	IopConnectInterrupt.c	1d414e202f4fb10b
+IopConnectInterrupt	0x8F06F0	PAGE	IopConnectInterrupt.c	2591a0cfa76b63a1
 IopDestroyActiveConnectBlock	0x8F0B98	PAGE	IopDestroyActiveConnectBlock.c	cc95ad338da80035
 IopInitializeActiveConnectBlock	0x8F0CE8	PAGE	IopInitializeActiveConnectBlock.c	990564ce2985ef59
 IopConnectMessageBasedInterrupt	0x8F0DFC	PAGE	IopConnectMessageBasedInterrupt.c	bf337c2408011708
@@ -22173,8 +22173,8 @@ sub_14090C554	0x90C554	PAGE	sub_14090C554.c	785adeca55eae25f
 sub_14090C574	0x90C574	PAGE	sub_14090C574.c	7e98d8d8e1731f4b
 WbDisableTracing	0x90C668	PAGE	WbDisableTracing.c	5f7e86bb265668ad
 PsGetUserContextThread	0x90C6FC	PAGE	PsGetUserContextThread.c	ef9203cec331eac2
-PspSetContextThreadInternal	0x90C720	PAGE	PspSetContextThreadInternal.c	b04c7759823b76f1
-PspGetContextThreadInternal	0x90CA70	PAGE	PspGetContextThreadInternal.c	ef961c474988ac06
+PspSetContextThreadInternal	0x90C720	PAGE	PspSetContextThreadInternal.c	8e2b4eeb2c1ab912
+PspGetContextThreadInternal	0x90CA70	PAGE	PspGetContextThreadInternal.c	80647bee3b64e960
 RtlpWriteExtendedContext	0x90CD5C	PAGE	RtlpWriteExtendedContext.c	49e8b2e2c1224cf5
 WbCreateHeapExecutedBlock	0x90CEE8	PAGE	WbCreateHeapExecutedBlock.c	a7900f910a0ec3a8
 PspInitializeThunkContext	0x90D718	PAGE	PspInitializeThunkContext.c	ea1aaf461fd7e44f
@@ -22357,7 +22357,7 @@ NtOpenThread	0x91FE60	PAGE	NtOpenThread.c	e87c8516fd4759ed
 PsOpenThread	0x91FE90	PAGE	PsOpenThread.c	f5b1fa7d8853c27d
 NtRequestWaitReplyPort	0x920520	PAGE	NtRequestWaitReplyPort.c	148496b5f708f42e
 LpcSendWaitReceivePort	0x920630	PAGE	LpcSendWaitReceivePort.c	733ddc617ef15e1d
-AlpcpProcessSynchronousRequest	0x9206AC	PAGE	AlpcpProcessSynchronousRequest.c	da4d0808f09bbf71
+AlpcpProcessSynchronousRequest	0x9206AC	PAGE	AlpcpProcessSynchronousRequest.c	2b1ac5b17201cb9e
 AlpcpReceiveSynchronousReply	0x920BD0	PAGE	AlpcpReceiveSynchronousReply.c	5c1ae997f033bdcb
 AlpcpInsertMessagePendingQueue	0x920F10	PAGE	AlpcpInsertMessagePendingQueue.c	68ba81711200d1af
 AlpcpSignalPortAndUnlock	0x920FE8	PAGE	AlpcpSignalPortAndUnlock.c	8432a13811e34693
@@ -22499,19 +22499,19 @@ EtwpFindOrCreateGuidEntry	0x934B80	PAGE	EtwpFindOrCreateGuidEntry.c	cc9f96d4a8bc
 EtwpFindGuidEntryByGuid	0x934DC0	PAGE	EtwpFindGuidEntryByGuid.c	48cc58065f1df274
 EtwpReferenceGuidEntry	0x934EE0	PAGE	EtwpReferenceGuidEntry.c	7eec72ecd73162b6
 EtwpDeleteRegistrationObject	0x934F40	PAGE	EtwpDeleteRegistrationObject.c	a499921c792f21ee
-EtwpRegisterUMProvider	0x9352B0	PAGE	EtwpRegisterUMProvider.c	0c31f466cfd5ab2e
-EtwpGetGuidList	0x935F10	PAGE	EtwpGetGuidList.c	da4480c93039625c
+EtwpRegisterUMProvider	0x9352B0	PAGE	EtwpRegisterUMProvider.c	f2a58707e91bf97a
+EtwpGetGuidList	0x935F10	PAGE	EtwpGetGuidList.c	d676f7e2ea2960fc
 EtwpGetNextGuidEntry	0x936180	PAGE	EtwpGetNextGuidEntry.c	5e2ecf4d9a6823d5
 EtwpUnreferenceGuidEntry	0x936330	PAGE	EtwpUnreferenceGuidEntry.c	62d61017f2b35073
 EtwpApplyScopeFilters	0x936480	PAGE	EtwpApplyScopeFilters.c	ced74200d857b8f2
 EtwpTrackProviderRegistration	0x93669C	PAGE	EtwpTrackProviderRegistration.c	ba1072beced85073
 EtwpCopySchematizedFilters	0x93681C	PAGE	EtwpCopySchematizedFilters.c	b301631f80b189a5
-NtCreateSemaphore	0x9368E0	PAGE	NtCreateSemaphore.c	b83d61e6a70bc01c
-CmpCreateKeyBody	0x936C20	PAGE	CmpCreateKeyBody.c	bc7bbed5ed2e3c85
+NtCreateSemaphore	0x9368E0	PAGE	NtCreateSemaphore.c	9dba032c880d50ca
+CmpCreateKeyBody	0x936C20	PAGE	CmpCreateKeyBody.c	226a3f8f77a7f98d
 ObpFreeObjectNameBuffer	0x937260	PAGE	ObpFreeObjectNameBuffer.c	b3219e1dcb97b105
 EtwpFreeGuidEntry	0x9372F4	PAGE	EtwpFreeGuidEntry.c	67bf7b7d8dcfd203
-NtCreateMutant	0x9373E0	PAGE	NtCreateMutant.c	fcb6345e524d9901
-NtCreateWaitCompletionPacket	0x937710	PAGE	NtCreateWaitCompletionPacket.c	21bae5f251115f33
+NtCreateMutant	0x9373E0	PAGE	NtCreateMutant.c	0fc98e4618ed5427
+NtCreateWaitCompletionPacket	0x937710	PAGE	NtCreateWaitCompletionPacket.c	6d5394169eb3b22d
 ObReferenceObjectByName	0x937A10	PAGE	ObReferenceObjectByName.c	cc21299e06636b61
 SeCaptureSubjectContextEx	0x937CA0	PAGE	SeCaptureSubjectContextEx.c	91983a47520bff89
 SeDeleteAccessState	0x937DD0	PAGE	SeDeleteAccessState.c	ae2b77d658c1f10c
@@ -22578,8 +22578,8 @@ WmipUnreferenceEntry	0x93F3F8	PAGE	WmipUnreferenceEntry.c	7916fca607f5c10e
 WmipForwardWmiIrp	0x93F4E4	PAGE	WmipForwardWmiIrp.c	157ce29902c010e6
 WmipInsertStaticNames	0x93F794	PAGE	WmipInsertStaticNames.c	d0f5212033677824
 WmipStaticInstanceNameSize	0x93FA60	PAGE	WmipStaticInstanceNameSize.c	19bda1106f67e0f4
-PpmWmiDispatch	0x93FAD0	PAGE	PpmWmiDispatch.c	7f9210410c807fe2
-PpmWmiGetAllData	0x93FBA0	PAGE	PpmWmiGetAllData.c	08284af4d95d5bfc
+PpmWmiDispatch	0x93FAD0	PAGE	PpmWmiDispatch.c	7b7744750e2b4b2f
+PpmWmiGetAllData	0x93FBA0	PAGE	PpmWmiGetAllData.c	b96f045a8b04b469
 WmipPrepareWnodeSI	0x93FE70	PAGE	WmipPrepareWnodeSI.c	8156543557458d5f
 WmipPrepareForWnodeAD	0x940178	PAGE	WmipPrepareForWnodeAD.c	a38fd385195c043c
 WmipReferenceEntry	0x940328	PAGE	WmipReferenceEntry.c	d6fad2a3f70a23bb
@@ -22671,7 +22671,7 @@ MmSecureVirtualMemory	0x94A570	PAGE	MmSecureVirtualMemory.c	f13ccf56b7b5e784
 MmSecureVirtualMemoryEx	0x94A5A0	PAGE	MmSecureVirtualMemoryEx.c	2fc76d07b72b9798
 MiSecureVad	0x94A708	PAGE	MiSecureVad.c	2c860dd61ae4c238
 MiResidentPagesForSpan	0x94A8A0	PAGE	MiResidentPagesForSpan.c	9c684a42de319366
-MiAddSecureEntry	0x94A960	PAGE	MiAddSecureEntry.c	e1d3f34228011d65
+MiAddSecureEntry	0x94A960	PAGE	MiAddSecureEntry.c	eb1c670f4a698bdc
 MiCreatePlaceholderStorage	0x94AAAC	PAGE	MiCreatePlaceholderStorage.c	e1edcd25f649ab63
 MiAllocateVad	0x94AB74	PAGE	MiAllocateVad.c	ef799f9eabbe055d
 MiUpdateImageSystemWideBitmaps	0x94ACC8	PAGE	MiUpdateImageSystemWideBitmaps.c	29caba46aab22c33
@@ -23169,7 +23169,7 @@ CmpPromoteKey	0x981580	PAGE	CmpPromoteKey.c	a2552695265a562f
 CmpEnlistKeyBody	0x9817B0	PAGE	CmpEnlistKeyBody.c	2d49a466d0f3b3a9
 CmpIsKeyStackDeleted	0x9818D0	PAGE	CmpIsKeyStackDeleted.c	3933723693bcd4ec
 CmpPopulateKcbStack	0x9819A0	PAGE	CmpPopulateKcbStack.c	3612dec9ca96c6a1
-ObGetObjectSecurity	0x981A10	PAGE	ObGetObjectSecurity.c	287874a82185a338
+ObGetObjectSecurity	0x981A10	PAGE	ObGetObjectSecurity.c	2ae31c7b5ea54e0d
 ObpAdjustCreatorAccessState	0x981CE0	PAGE	ObpAdjustCreatorAccessState.c	b18e9412bd7dfdf7
 ObpReferenceSecurityDescriptorSlow	0x981EDC	PAGE	ObpReferenceSecurityDescriptorSlow.c	011169b89cb2401f
 SeAppendPrivileges	0x982010	PAGE	SeAppendPrivileges.c	1ec925158efea5f4
@@ -23336,7 +23336,7 @@ MiRelocateImageAgain	0x998B18	PAGE	MiRelocateImageAgain.c	1916fb6c36296882
 MiSelectImageBase	0x998D00	PAGE	MiSelectImageBase.c	737fe3a551320d4b
 MiReturnImageBase	0x999050	PAGE	MiReturnImageBase.c	3cc7588056e38712
 MiSwitchBaseAddress	0x99922C	PAGE	MiSwitchBaseAddress.c	690e568c0b76aa44
-MiRelocateImage	0x999364	PAGE	MiRelocateImage.c	03df14268be331ba
+MiRelocateImage	0x999364	PAGE	MiRelocateImage.c	65df59fc3fb463ef
 MiScanRelocationPage	0x999BC0	PAGE	MiScanRelocationPage.c	a2fbfdb76f86785c
 MiCreateFixupRecord	0x999D84	PAGE	MiCreateFixupRecord.c	a45ee4066a28447b
 MiObtainRelocationBits	0x999ECC	PAGE	MiObtainRelocationBits.c	3a25da3225c29653
@@ -23368,7 +23368,7 @@ NtSetCachedSigningLevel2	0x99F470	PAGE	NtSetCachedSigningLevel2.c	8f8e9d14097f54
 SeExamineSacl	0x99F780	PAGE	SeExamineSacl.c	adf4657444a2d32d
 SeExamineGlobalSacl	0x99F9E8	PAGE	SeExamineGlobalSacl.c	874b6a58d781ac55
 SepRmGlobalSaclFind	0x99FB24	PAGE	SepRmGlobalSaclFind.c	13545b4a405bcca3
-SeOpenObjectForDeleteAuditAlarmWithTransaction	0x99FC10	PAGE	SeOpenObjectForDeleteAuditAlarmWithTransaction.c	3f7e574bb721801d
+SeOpenObjectForDeleteAuditAlarmWithTransaction	0x99FC10	PAGE	SeOpenObjectForDeleteAuditAlarmWithTransaction.c	bb3c74ee45d61c2b
 NtPrivilegeObjectAuditAlarm	0x99FEC0	PAGE	NtPrivilegeObjectAuditAlarm.c	10ad53af8524e965
 NtPrivilegedServiceAuditAlarm	0x9A0180	PAGE	NtPrivilegedServiceAuditAlarm.c	5cb3edc6761f49fb
 NtOpenObjectAuditAlarm	0x9A0450	PAGE	NtOpenObjectAuditAlarm.c	f41773b6c31d0ff1
@@ -23713,7 +23713,7 @@ NtReadVirtualMemory	0x9C4C20	PAGE	NtReadVirtualMemory.c	e799200baf203615
 MiReadWriteVirtualMemory	0x9C4C50	PAGE	MiReadWriteVirtualMemory.c	b618a7daf1aa5e73
 EtwTiLogReadWriteVm	0x9C4F38	PAGE	EtwTiLogReadWriteVm.c	990b669dd8626623
 MmCopyVirtualMemory	0x9C5280	PAGE	MmCopyVirtualMemory.c	3455a4ed44ca1ef8
-MiCopyVirtualMemory	0x9C52C0	PAGE	MiCopyVirtualMemory.c	8e0dd03c46843e37
+MiCopyVirtualMemory	0x9C52C0	PAGE	MiCopyVirtualMemory.c	1572301fa59518ef
 MiDbgReadWriteEnclave	0x9C5CF0	PAGE	MiDbgReadWriteEnclave.c	c25533182f93f030
 VslDebugReadWriteSecureProcess	0x9C5DE0	PAGE	VslDebugReadWriteSecureProcess.c	1438cfbadccdbb19
 MiDbgReadWriteEnclaveUnaligned	0x9C5F3C	PAGE	MiDbgReadWriteEnclaveUnaligned.c	2d23c17685146a8f
@@ -23759,7 +23759,7 @@ EtwpRealtimeDeliverBuffer	0x9CA060	PAGE	EtwpRealtimeDeliverBuffer.c	0c8d0564bcd3
 EtwpRealtimeInjectEtwBuffer	0x9CA1F0	PAGE	EtwpRealtimeInjectEtwBuffer.c	0c04892e6384ade1
 EtwpFindUserBufferSpace	0x9CA3F4	PAGE	EtwpFindUserBufferSpace.c	4f648ed8282d1350
 EtwpFlushBufferToLogfile	0x9CA4E8	PAGE	EtwpFlushBufferToLogfile.c	f93e3b453dcf4b72
-EtwpSendSessionNotification	0x9CA708	PAGE	EtwpSendSessionNotification.c	d846b649dd9d889a
+EtwpSendSessionNotification	0x9CA708	PAGE	EtwpSendSessionNotification.c	dd2b6f81f9ea460a
 EtwpDisassociateConsumer	0x9CA7D0	PAGE	EtwpDisassociateConsumer.c	ad4c665f48a35b09
 EtwpRealtimeSaveBuffer	0x9CA828	PAGE	EtwpRealtimeSaveBuffer.c	1b64a3d6fff4f0ac
 EtwpRealtimeNotifyConsumers	0x9CAA7C	PAGE	EtwpRealtimeNotifyConsumers.c	cff6c36edc5a87e0
@@ -23768,7 +23768,7 @@ EtwpUpdateFileHeader	0x9CB0D8	PAGE	EtwpUpdateFileHeader.c	09bc1ea69f8c80ae
 EtwpAddLogHeader	0x9CB47C	PAGE	EtwpAddLogHeader.c	90343880a27bc4d6
 EtwpNotifyDisallowedGuidChange	0x9CBA34	PAGE	EtwpNotifyDisallowedGuidChange.c	0fcaf41443da0226
 EtwpAddNotificationEvent	0x9CBE5C	PAGE	EtwpAddNotificationEvent.c	aaccac8578b89148
-EtwpNotifyGuid	0x9CBF08	PAGE	EtwpNotifyGuid.c	5249be155106d96e
+EtwpNotifyGuid	0x9CBF08	PAGE	EtwpNotifyGuid.c	64547cc310a58cd2
 EtwpSendDataBlock	0x9CC328	PAGE	EtwpSendDataBlock.c	f95bb0085ef53e48
 EtwpQueueNotification	0x9CC504	PAGE	EtwpQueueNotification.c	87911bf19ffc76ac
 EtwpAddDataSource	0x9CC71C	PAGE	EtwpAddDataSource.c	3f0b18c957830538
@@ -24014,7 +24014,7 @@ PnpWatchdogTimerPause	0x9E7B0C	PAGE	PnpWatchdogTimerPause.c	6d748d0043d2cbf0
 PnpRecordBlackbox	0x9E7BC8	PAGE	PnpRecordBlackbox.c	f4531fab065b5b8a
 WdtpCancelTimer	0x9E7C10	PAGE	WdtpCancelTimer.c	af5326052235c025
 PnpRecordBlackboxPnpEventWorkerInformation	0x9E7C78	PAGE	PnpRecordBlackboxPnpEventWorkerInformation.c	9cc16df58b486178
-NtPowerInformation	0x9E7D20	PAGE	NtPowerInformation.c	d58c5066386781ab
+NtPowerInformation	0x9E7D20	PAGE	NtPowerInformation.c	58fb411c8e8a36b7
 HvWriteExternal	0x9E9EF0	PAGE	HvWriteExternal.c	1f9f198d99f79798
 HvFoldBackDirtyData	0x9EA150	PAGE	HvFoldBackDirtyData.c	df16a062950b8312
 NtFlushKey	0x9EA1F0	PAGE	NtFlushKey.c	34fe580bc4838a4f
@@ -24142,7 +24142,7 @@ PiAuVerifyAccessToObject	0x9F18E0	PAGE	PiAuVerifyAccessToObject.c	139c47552f10fa
 NtCancelIoFile	0x9F19F0	PAGE	NtCancelIoFile.c	bc40c3a7bacfaeab
 NtWaitForAlertByThreadId	0x9F1C10	PAGE	NtWaitForAlertByThreadId.c	174be30c5807c5fd
 MiCloneProcessAddressSpace	0x9F1C7C	PAGE	MiCloneProcessAddressSpace.c	458e6b7ff295e7d2
-MiMapViewOfImageSection	0x9F1FA8	PAGE	MiMapViewOfImageSection.c	f92cb3e67cef7361
+MiMapViewOfImageSection	0x9F1FA8	PAGE	MiMapViewOfImageSection.c	3a11950aae8fc09d
 PsIsImageNotifyEnabled	0x9F3000	PAGE	PsIsImageNotifyEnabled.c	8e3ca450154130aa
 RtlpWow64CtxFromAmd64	0x9F3024	PAGE	RtlpWow64CtxFromAmd64.c	d8d169d6c5c4fcbf
 PspWow64GetContextThread	0x9F333C	PAGE	PspWow64GetContextThread.c	88e9ec945d90ca50
@@ -24271,7 +24271,7 @@ SeQuerySecurityAttributesToken	0xA004C0	PAGE	SeQuerySecurityAttributesToken.c	5f
 PspProcessClose	0xA00580	PAGE	PspProcessClose.c	89a748b7cf3a0dfa
 PspRundownProcess	0xA0067C	PAGE	PspRundownProcess.c	a8c2f4918b7c93e5
 PiDmGetCacheKeys	0xA00704	PAGE	PiDmGetCacheKeys.c	1b62c8ea7c7e1cac
-EtwpValidateEnableNotification	0xA00754	PAGE	EtwpValidateEnableNotification.c	c285186023832acf
+EtwpValidateEnableNotification	0xA00754	PAGE	EtwpValidateEnableNotification.c	1e67f66388c88d94
 EtwpCheckNotificationAccess	0xA008E8	PAGE	EtwpCheckNotificationAccess.c	e7d848cef4a902dd
 EtwpValidateFilterDescriptors	0xA00978	PAGE	EtwpValidateFilterDescriptors.c	2c0f351f36fe0ee1
 EtwpAllocateFilter	0xA00ADC	PAGE	EtwpAllocateFilter.c	952f699cb7c3d36a
@@ -24491,7 +24491,7 @@ PiSwPnPInfoFree	0xA16AC0	PAGE	PiSwPnPInfoFree.c	039e1083b1d33846
 PiSwInterfaceCreate	0xA16B4C	PAGE	PiSwInterfaceCreate.c	79018891c0ae157c
 PiSwIrpStartCreate	0xA16BFC	PAGE	PiSwIrpStartCreate.c	71e04384ec014078
 PiSwFreeInterfaceList	0xA16D5C	PAGE	PiSwFreeInterfaceList.c	128990fe9064a9ad
-PiSwCompleteCreate	0xA16DA0	PAGE	PiSwCompleteCreate.c	34e19b051ddcb08e
+PiSwCompleteCreate	0xA16DA0	PAGE	PiSwCompleteCreate.c	1c54aa778681ca71
 PiSwInterfaceFree	0xA17274	PAGE	PiSwInterfaceFree.c	f1ccf37e68ecf642
 PiSwIrpStartCreateWorker	0xA172C4	PAGE	PiSwIrpStartCreateWorker.c	4cc5ca19578e0292
 PiSwDeviceCreate	0xA17818	PAGE	PiSwDeviceCreate.c	832c7089833af412
@@ -24620,7 +24620,7 @@ NtCloseObjectAuditAlarm	0xA25ED0	PAGE	NtCloseObjectAuditAlarm.c	e79a7433a7b17568
 PfSnIsSectionPrefetchedAfterPhase	0xA25F54	PAGE	PfSnIsSectionPrefetchedAfterPhase.c	5e10c2e9be558fc5
 LdrResFallbackLangList	0xA25F8C	PAGE	LdrResFallbackLangList.c	e38d8670054f8950
 SeTokenIsElevated	0xA2616C	PAGE	SeTokenIsElevated.c	73b2b20afc822262
-PerfLogImageUnload	0xA261DC	PAGE	PerfLogImageUnload.c	96d3259ee5705710
+PerfLogImageUnload	0xA261DC	PAGE	PerfLogImageUnload.c	115b982ac468fe55
 EtwpCoverageSamplerUnloadImage	0xA26470	PAGE	EtwpCoverageSamplerUnloadImage.c	1ab0ea4f40a064a0
 WmipIoControl	0xA26590	PAGE	WmipIoControl.c	f872a567fdf37746
 WmipQueryAllDataMultiple	0xA26ADC	PAGE	WmipQueryAllDataMultiple.c	7a4999c6590f028e
@@ -24633,7 +24633,7 @@ PspCreateUserContext	0xA27380	PAGE	PspCreateUserContext.c	38b032f51c81edea
 RtlGetOwnerSecurityDescriptor	0xA273F0	PAGE	RtlGetOwnerSecurityDescriptor.c	ba5d9b41757c5b2c
 PiPnpRtlGetFilteredDeviceInterfaceList	0xA27430	PAGE	PiPnpRtlGetFilteredDeviceInterfaceList.c	3d5889571e70aa6d
 LZNT1FindMatchMaximum	0xA275A0	PAGE	LZNT1FindMatchMaximum.c	e9214cc68928f503
-EtwpEnableDisableSpecialGuids	0xA2763C	PAGE	EtwpEnableDisableSpecialGuids.c	11eef1e6ee115755
+EtwpEnableDisableSpecialGuids	0xA2763C	PAGE	EtwpEnableDisableSpecialGuids.c	62e7492055527220
 EtwpEnableDisableUMGL	0xA2783C	PAGE	EtwpEnableDisableUMGL.c	6634e55cbe82caac
 EtwpCheckGuidAccessAndDoRundown	0xA279CC	PAGE	EtwpCheckGuidAccessAndDoRundown.c	24e4a226dd5b5fed
 EtwpCheckLoggerAccessAndDoRundown	0xA27AB0	PAGE	EtwpCheckLoggerAccessAndDoRundown.c	d59355124ac4f0fe
@@ -25163,7 +25163,7 @@ EtwpUpdateFileInfoDriverState	0xA4F19C	PAGE	EtwpUpdateFileInfoDriverState.c	7b8b
 RtlSetThreadPlaceholderCompatibilityMode	0xA4F2A0	PAGE	RtlSetThreadPlaceholderCompatibilityMode.c	abd0b6a8179ec3a9
 SepShouldSetDelinkFlags	0xA4F2EC	PAGE	SepShouldSetDelinkFlags.c	e54e8d536669bb75
 PiDcHandleObjectEvent	0xA4F348	PAGE	PiDcHandleObjectEvent.c	0c3d0a7e69106ee3
-PiDcHandleDeviceEvent	0xA4F398	PAGE	PiDcHandleDeviceEvent.c	f5af7369d75a7079
+PiDcHandleDeviceEvent	0xA4F398	PAGE	PiDcHandleDeviceEvent.c	298f4e29491735cd
 PiDcHandleInterfaceEvent	0xA4F568	PAGE	PiDcHandleInterfaceEvent.c	d8dc17786ca9ce1d
 PiDcHandleContainerEvent	0xA4F65C	PAGE	PiDcHandleContainerEvent.c	9f3c9112f10286e1
 PiDcGenerateConfigNotificationIfContainerRequiresConfiguration	0xA4F6D8	PAGE	PiDcGenerateConfigNotificationIfContainerRequiresConfiguration.c	83fb3e97ab681d21
@@ -25302,7 +25302,7 @@ WdipSemBuildScenarioInstance	0xA5D570	PAGE	WdipSemBuildScenarioInstance.c	429fd4
 WdipSemFastAllocate	0xA5D5E4	PAGE	WdipSemFastAllocate.c	8286c689736d8a0e
 PnpRegSzToString	0xA5D620	PAGE	PnpRegSzToString.c	8658f8b4399de495
 IopErrorLogThread	0xA5D660	PAGE	IopErrorLogThread.c	65442d3d2052a068
-EtwWriteErrorLogEntry	0xA5DA10	PAGE	EtwWriteErrorLogEntry.c	edfa31b1d154849d
+EtwWriteErrorLogEntry	0xA5DA10	PAGE	EtwWriteErrorLogEntry.c	2acf0bbf59b7adcf
 IopErrorLogConnectSession	0xA5DDC0	PAGE	IopErrorLogConnectSession.c	e268d874c1d7d970
 IopErrorLogQueueRequest	0xA5DE18	PAGE	IopErrorLogQueueRequest.c	664862d4d99e9d5f
 CmpUnblockHiveWrites	0xA5DE90	PAGE	CmpUnblockHiveWrites.c	c2cff077f970017e
@@ -25562,7 +25562,7 @@ DbgkpSendErrorMessage	0xA72D2C	PAGE	DbgkpSendErrorMessage.c	57eedccba5b58774
 DbgkpStartSystemErrorHandler	0xA7320C	PAGE	DbgkpStartSystemErrorHandler.c	32c11448b323c095
 TraceLoggingRegisterEx_EtwRegister_EtwSetInformation	0xA7333C	PAGE	TraceLoggingRegisterEx_EtwRegister_EtwSetInformation.c	41e4449896d5adae
 EtwRegister	0xA73400	PAGE	EtwRegister.c	0b9e6b68169f899a
-EtwpRegisterKMProvider	0xA73444	PAGE	EtwpRegisterKMProvider.c	ff86d3e083679aa8
+EtwpRegisterKMProvider	0xA73444	PAGE	EtwpRegisterKMProvider.c	29d9408fca7c9edb
 EtwpAddKmRegEntry	0xA73858	PAGE	EtwpAddKmRegEntry.c	8744bbd9b36402c3
 PpmEventTraceProfileSetting	0xA738EC	PAGE	PpmEventTraceProfileSetting.c	952ab1a5cabd198c
 PspUnlockJobListExclusive	0xA73A44	PAGE	PspUnlockJobListExclusive.c	685f3f0cf816767f
@@ -26213,7 +26213,7 @@ KeFreeCalloutStack	0xAA08D0	PAGE	KeFreeCalloutStack.c	8d579a7b18aef4bf
 MiCreateLargePageVad	0xAA0970	PAGE	MiCreateLargePageVad.c	ee127ec21e0f720d
 MiChargeProcessPhysicalPages	0xAA0AFC	PAGE	MiChargeProcessPhysicalPages.c	7162fbca1d851830
 EtwpStartTrace	0xAA0B28	PAGE	EtwpStartTrace.c	209109926bb4bd9e
-EtwpStartLogger	0xAA0BA0	PAGE	EtwpStartLogger.c	ee5f6cae1d9b40c8
+EtwpStartLogger	0xAA0BA0	PAGE	EtwpStartLogger.c	65342d213129e4a1
 DbgkpSectionToFileHandle	0xAA1C28	PAGE	DbgkpSectionToFileHandle.c	0f607c7ae0025b17
 MmGetFileNameForSection	0xAA1CDC	PAGE	MmGetFileNameForSection.c	781bf44819e54f7c
 PspDeleteThreadStateChange	0xAA1E30	PAGE	PspDeleteThreadStateChange.c	4674000ebd0445e9
@@ -26638,7 +26638,7 @@ PopUnlinkWakeSources	0xABE968	PAGE	PopUnlinkWakeSources.c	9184c53da21ef483
 PopFreeWakeSource	0xABE9BC	PAGE	PopFreeWakeSource.c	ab4bc27121b65fe2
 KsepCacheInsert	0xABEA4C	PAGE	KsepCacheInsert.c	9443447ebc2d6a06
 VrpJobContextDelete	0xABEB50	PAGE	VrpJobContextDelete.c	711e2b5dc19a009a
-MmCreateSpecialImageSection	0xABEB80	PAGE	MmCreateSpecialImageSection.c	14da4e828710a512
+MmCreateSpecialImageSection	0xABEB80	PAGE	MmCreateSpecialImageSection.c	6e078443660e821d
 RtlpFcConfigurationTypeToBufferType	0xABECFC	PAGE	RtlpFcConfigurationTypeToBufferType.c	efb62540e6a4c63a
 PopDiagTracePowerTransitionStart	0xABED18	PAGE	PopDiagTracePowerTransitionStart.c	f4161c96bc864331
 EtwWriteStartScenario	0xABEDD0	PAGE	EtwWriteStartScenario.c	76e0eadda1a05628
@@ -26709,7 +26709,7 @@ CmpFindKcbInHashEntryByCompressedName	0xAC41E0	PAGE	CmpFindKcbInHashEntryByCompr
 PspQueryComPlusRunUnderWoW	0xAC42CC	PAGE	PspQueryComPlusRunUnderWoW.c	15fb6d88f99ffcdd
 IopQuerySecureDeviceClassState	0xAC4384	PAGE	IopQuerySecureDeviceClassState.c	96ad17a41ec39aa2
 PspProcessRundownWorkerSingle	0xAC45F0	PAGE	PspProcessRundownWorkerSingle.c	ec1f3b2f0cd89084
-EtwpUpdateTrace	0xAC465C	PAGE	EtwpUpdateTrace.c	153a7f09df416068
+EtwpUpdateTrace	0xAC465C	PAGE	EtwpUpdateTrace.c	06e6c09e6c038716
 EtwpValidateFlagExtension	0xAC4B3C	PAGE	EtwpValidateFlagExtension.c	7b8424b413a4801e
 wil_details_UpdateFeatureConfiguredStates	0xAC4C04	PAGE	wil_details_UpdateFeatureConfiguredStates.c	d7a8747ab1f85f76
 PpmEventTraceProfileEnable	0xAC4CF4	PAGE	PpmEventTraceProfileEnable.c	d3f6b116e1b7ddf6
@@ -27135,7 +27135,7 @@ PopPowerAggregatorHandleActiveIntent	0xAE8E20	PAGE	PopPowerAggregatorHandleActiv
 PopIsInputSuppressionEngaged	0xAE8F14	PAGE	PopIsInputSuppressionEngaged.c	9d9d20480f2c34f1
 PopAccountBatteryEnergyChange	0xAE8FC0	PAGE	PopAccountBatteryEnergyChange.c	01d68a01b2b6234b
 PopAccountCbEnergyChange	0xAE97F0	PAGE	PopAccountCbEnergyChange.c	6dfba7b7fc58d464
-PopBatteryApplyCompositeState	0xAE9E40	PAGE	PopBatteryApplyCompositeState.c	097770c517bcecc6
+PopBatteryApplyCompositeState	0xAE9E40	PAGE	PopBatteryApplyCompositeState.c	2a1fa7efff5cef71
 PopBatteryQueryStatus	0xAEA5C0	PAGE	PopBatteryQueryStatus.c	e334f8768e2910ed
 PopBatteryWorker	0xAEA7C0	PAGE	PopBatteryWorker.c	c7615e684dc581d7
 PopCurrentSystemPowerSourceState	0xAEBFEC	PAGE	PopCurrentSystemPowerSourceState.c	e0c73888984b86bf
@@ -27368,7 +27368,7 @@ KiAllocateHeteroConfigBuffer	0xB6EDDC	PAGELK	KiAllocateHeteroConfigBuffer.c	539a
 KiApplyProcessorDpcLimits	0xB6F00C	PAGELK	KiApplyProcessorDpcLimits.c	02f01ede3e29b6c0
 KiCompleteKernelInit	0xB6F090	PAGELK	KiCompleteKernelInit.c	277be3a71c8b3b7f
 KiConfigureProcessorBlock	0xB6F3E8	PAGELK	KiConfigureProcessorBlock.c	e0ee7ab375f12fb9
-KiConfigureSchedulingInformation	0xB6F518	PAGELK	KiConfigureSchedulingInformation.c	82053d27c332851b
+KiConfigureSchedulingInformation	0xB6F518	PAGELK	KiConfigureSchedulingInformation.c	8fbb3341fb04400c
 KiFreeThreadCycleTable	0xB6F610	PAGELK	KiFreeThreadCycleTable.c	1bb223ece9ab5b7b
 KiInitPrcb	0xB6F644	PAGELK	KiInitPrcb.c	4e2edac7bee84ed1
 KiInitializeProcessor	0xB6FA0C	PAGELK	KiInitializeProcessor.c	59b6d878be11ef75
@@ -27665,9 +27665,9 @@ PopNotifyDevice	0xB876B0	PAGELK	PopNotifyDevice.c	a4f5c74080b1fae6
 PopTransitionSystemPowerStateEx	0xB87810	PAGELK	PopTransitionSystemPowerStateEx.c	961452d907532a6e
 ExAllocatePoolWithTag	0xB8B010	POOLCODE	ExAllocatePoolWithTag.c	590e149c6e4bcd22
 ExAllocatePool2	0xB8B0F0	POOLCODE	ExAllocatePool2.c	6e63f40a76f25750
-ExpAllocatePoolWithQuotaTag	0xB8B210	POOLCODE	ExpAllocatePoolWithQuotaTag.c	dd9ff26f199ec467
+ExpAllocatePoolWithQuotaTag	0xB8B210	POOLCODE	ExpAllocatePoolWithQuotaTag.c	705ba7fea7ce25ee
 ExFreePool	0xB8B850	POOLCODE	ExFreePool.c	d7d74af12ba36901
-ExFreePoolWithTag	0xB8B870	POOLCODE	ExFreePoolWithTag.c	449ae6d5cd83267c
+ExFreePoolWithTag	0xB8B870	POOLCODE	ExFreePoolWithTag.c	d4d70a4374eaf0b1
 ExpPoolFlagsToPoolType	0xB8D080	POOLCODE	ExpPoolFlagsToPoolType.c	8bd041d415c9fc4a
 ExpPoolTypeToPoolFlags	0xB8D1C0	POOLCODE	ExpPoolTypeToPoolFlags.c	48800d415844d299
 ExAllocatePool3	0xB8D270	POOLCODE	ExAllocatePool3.c	40ec8f5ff8946db6
@@ -29170,7 +29170,7 @@ BgpConsoleInitialize	0xBCA0B0	PAGEBGFX	BgpConsoleInitialize.c	1d6165eb25813ccc
 BgpConsoleScrollScreen	0xBCA314	PAGEBGFX	BgpConsoleScrollScreen.c	ec7c3be2c6425a1a
 BgpConsoleSetCursor	0xBCA520	PAGEBGFX	BgpConsoleSetCursor.c	36d27ea9622cdae7
 BgpConsoleSetTextColor	0xBCA5D0	PAGEBGFX	BgpConsoleSetTextColor.c	b08d84f4efbbf7f2
-BgpFwInitializeReservePool	0xBCA634	PAGEBGFX	BgpFwInitializeReservePool.c	d8c9d51d4ec42adf
+BgpFwInitializeReservePool	0xBCA634	PAGEBGFX	BgpFwInitializeReservePool.c	32cbcdaf986c1e78
 BgpFwLibraryDestroy	0xBCA678	PAGEBGFX	BgpFwLibraryDestroy.c	4efcbb8f973b3547
 BgpFwLibraryDisable	0xBCA724	PAGEBGFX	BgpFwLibraryDisable.c	dedbe18958a32dc4
 BgpFwReservePoolSwap	0xBCA828	PAGEBGFX	BgpFwReservePoolSwap.c	e105c62ee9774652
@@ -30125,7 +30125,7 @@ WheapInitializeEventing	0xC5E6B0	INIT	WheapInitializeEventing.c	dfa1c3d6ff4c779f
 WheapLoadPolicy	0xC5E7EC	INIT	WheapLoadPolicy.c	65743537988b68f9
 WheapOpenPolicyRegistryKey	0xC5E8E0	INIT	WheapOpenPolicyRegistryKey.c	e4dc4673ee190a4a
 CmInitBootFeatureConfigurations	0xC5EA54	INIT	CmInitBootFeatureConfigurations.c	2f4d7b60fe14a8ac
-CmInitSystem1	0xC5EA6C	INIT	CmInitSystem1.c	5c97303330a63b6c
+CmInitSystem1	0xC5EA6C	INIT	CmInitSystem1.c	bce86f7e641508bb
 CmIsLastKnownGoodBoot	0xC5F484	INIT	CmIsLastKnownGoodBoot.c	ab8be32c4f0ab402
 CmpAcquireSystemDriverHiveContext	0xC5F5B4	INIT	CmpAcquireSystemDriverHiveContext.c	97a381853092cc54
 CmpAddAliasEntry	0xC5F624	INIT	CmpAddAliasEntry.c	c06322e2ecf6b4b7
@@ -30416,7 +30416,7 @@ MiInsertRegistryPageInModifiedList	0xC7F070	INIT	MiInsertRegistryPageInModifiedL
 PnpInitializeBootStartDriver	0xC7F150	INIT	PnpInitializeBootStartDriver.c	bad721c22637308f
 IopInitializeBuiltinDriver	0xC7F2BC	INIT	IopInitializeBuiltinDriver.c	7bc75b3c6a37e8c8
 MiFreeBootDriverPages	0xC7F79C	INIT	MiFreeBootDriverPages.c	e9f4fcdfb76e7dd5
-PopSleepstudyInitialize	0xC7FAA0	INIT	PopSleepstudyInitialize.c	1add694a2dadb807
+PopSleepstudyInitialize	0xC7FAA0	INIT	PopSleepstudyInitialize.c	220bd4b06658dc62
 VslpRecordBootRanges	0xC7FD44	INIT	VslpRecordBootRanges.c	1ac536ea31dd4db3
 MiInitializeSystemVa	0xC7FE60	INIT	MiInitializeSystemVa.c	f18238ddda39de26
 MiInitializeTopLevelBitmap	0xC7FF10	INIT	MiInitializeTopLevelBitmap.c	fb3c0a4e335573ba

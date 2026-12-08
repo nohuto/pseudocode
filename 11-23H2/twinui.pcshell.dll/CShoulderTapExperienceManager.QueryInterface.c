@@ -11,6 +11,6 @@ __int64 __fastcall CShoulderTapExperienceManager::QueryInterface(__int64 this, _
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IShoulderTapExperienceManager>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

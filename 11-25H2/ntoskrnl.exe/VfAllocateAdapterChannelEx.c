@@ -36,7 +36,7 @@ __int64 __fastcall VfAllocateAdapterChannelEx(
   PVOID v15; // rax
   __int64 v17; // rbp
   __int64 v18; // r14
-  void *v19; // rax
+  __int64 (__fastcall *v19)(__int64, __int64, __int64, _DWORD *); // rax
   unsigned int v20; // ebp
   KIRQL v21; // al
   __int64 v22; // r9
@@ -78,7 +78,7 @@ __int64 __fastcall VfAllocateAdapterChannelEx(
       AdapterInformationInternal + 10,
       (PLIST_ENTRY)(v13 + 72),
       (PKSPIN_LOCK)&AdapterInformationInternal[11]);
-    v19 = &ViAdapterCallback;
+    v19 = ViAdapterCallback;
     if ( !a6 )
     {
       v19 = 0LL;

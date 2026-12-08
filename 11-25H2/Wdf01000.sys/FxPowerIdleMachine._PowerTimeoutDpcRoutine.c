@@ -13,18 +13,18 @@ void __fastcall FxPowerIdleMachine::_PowerTimeoutDpcRoutine(
         void *SystemArgument1,
         void *SystemArgument2)
 {
-  void (__fastcall *v5)(int (__fastcall **)(WDFDRIVER__ *, WDFDEVICE_INIT *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *DpcNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   char v6; // [rsp+20h] [rbp-18h]
   int (__fastcall *pDriverDeviceAdd)(WDFDRIVER__ *, WDFDEVICE_INIT *); // [rsp+48h] [rbp+10h] BYREF
 
   KeAcquireSpinLockAtDpcLevel(&Context->m_Lock.m_Lock);
   FxPowerIdleMachine::ProcessEventLocked(Context, PowerIdleEventTimerExpired);
   pDriverDeviceAdd = (int (__fastcall *)(WDFDRIVER__ *, WDFDEVICE_INIT *))Context[2].m_TagTracker->m_OwningObject->m_ChildEntry.Blink[11].Flink;
-  v5 = *(void (__fastcall **)(int (__fastcall **)(WDFDRIVER__ *, WDFDEVICE_INIT *), __int64, __int64, __int64, char))(unk_1400C8068 + 8LL);
-  if ( v5 )
+  DpcNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->DpcNotifyRoutine;
+  if ( DpcNotifyRoutine )
   {
     v6 = 2;
-    v5(&pDriverDeviceAdd, 8LL, 2164260864LL, 3938LL, v6);
+    DpcNotifyRoutine(&pDriverDeviceAdd, 8u, 2164260864u, 3938u, v6);
   }
   KeReleaseSpinLockFromDpcLevel(&Context->m_Lock.m_Lock);
 }

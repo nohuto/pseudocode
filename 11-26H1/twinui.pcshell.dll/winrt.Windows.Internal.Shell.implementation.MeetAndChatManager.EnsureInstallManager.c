@@ -56,7 +56,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChat
     wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v8, (RTL_SRWLOCK *)(a1 + 112));
     if ( !*(_QWORD *)(a1 + 232) )
     {
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 232), (__int64 *)&v7);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 232), &v7);
     }
     *a2 = *(_QWORD *)(a1 + 232);
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);

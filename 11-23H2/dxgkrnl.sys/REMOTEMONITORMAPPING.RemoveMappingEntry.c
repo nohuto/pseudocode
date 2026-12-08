@@ -15,7 +15,7 @@ void __fastcall REMOTEMONITORMAPPING::RemoveMappingEntry(struct _KTHREAD **this,
   int updated; // eax
   __int64 v5; // rbx
   struct _LUID v6; // rcx
-  struct REMOTEMONITORMAPPING::REMOTE_MONITOR_MAPPING_ENTRY **v7; // rax
+  struct _LUID **v7; // rax
 
   if ( this[3] != KeGetCurrentThread() )
   {
@@ -57,13 +57,11 @@ void __fastcall REMOTEMONITORMAPPING::RemoveMappingEntry(struct _KTHREAD **this,
       0LL);
   }
   v6 = *a2;
-  if ( *(struct _LUID **)(*(_QWORD *)a2 + 8LL) != a2
-    || (v7 = (struct REMOTEMONITORMAPPING::REMOTE_MONITOR_MAPPING_ENTRY **)a2[1],
-        *v7 != (struct REMOTEMONITORMAPPING::REMOTE_MONITOR_MAPPING_ENTRY *)a2) )
+  if ( *(struct _LUID **)(*(_QWORD *)a2 + 8LL) != a2 || (v7 = (struct _LUID **)a2[1], *v7 != a2) )
   {
     __fastfail(3u);
   }
-  *v7 = (struct REMOTEMONITORMAPPING::REMOTE_MONITOR_MAPPING_ENTRY *)v6;
+  *v7 = (struct _LUID *)v6;
   *(_QWORD *)(*(_QWORD *)&v6 + 8LL) = v7;
   operator delete(a2);
 }

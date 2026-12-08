@@ -61,7 +61,7 @@ __int64 __fastcall GetFxClsidsFromPropertyStore(
   LPCLSID pclsid; // [rsp+40h] [rbp-51h] BYREF
   PROPVARIANT lpsz; // [rsp+48h] [rbp-49h] BYREF
   struct _GUID v45; // [rsp+60h] [rbp-31h] BYREF
-  const unsigned __int16 *v46; // [rsp+70h] [rbp-21h]
+  unsigned __int16 *v46; // [rsp+70h] [rbp-21h]
   struct _GUID **v47; // [rsp+78h] [rbp-19h]
   unsigned int *v48; // [rsp+80h] [rbp-11h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+47h]
@@ -143,7 +143,7 @@ LABEL_12:
     v18 = 429LL;
     goto LABEL_33;
   }
-  if ( !(unsigned int)operator==((__int64)a4, (__int64)&unk_18019A910) )
+  if ( !(unsigned int)operator==(a4, &stru_18019A910) )
   {
     v24 = ((__int64 (__fastcall *)(struct IPropertyStore *, struct _tagpropertykey *, PROPVARIANT *))a2->lpVtbl->GetValue)(
             a2,
@@ -284,7 +284,7 @@ LABEL_36:
       goto LABEL_50;
     }
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&pv);
-    v10 = (unsigned __int16 *)v46;
+    v10 = v46;
 LABEL_48:
     ;
   }

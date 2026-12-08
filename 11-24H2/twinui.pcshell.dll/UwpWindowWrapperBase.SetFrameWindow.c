@@ -88,7 +88,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetFrameWindow(__int64 a1, __int64 a2, 
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xA9F,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
                            v11);
   }
   return result;

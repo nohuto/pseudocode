@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall lambda_029abab5a5354574d9f4afbbc91035ea_::operator()(char *a1)
 {
-  __int64 v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   int v3; // ebx
   __int64 v4; // rcx
   __int64 v6; // [rsp+20h] [rbp-20h] BYREF
@@ -28,13 +28,13 @@ __int64 __fastcall lambda_029abab5a5354574d9f4afbbc91035ea_::operator()(char *a1
   __int64 v12; // [rsp+78h] [rbp+38h] BYREF
 
   wil::MakeOrThrow<ClientWindowReadyForPresentationEventArgs,bool const &>(&v10, a1 + 16);
-  v2 = *(_QWORD *)a1;
+  v2 = *(RTL_SRWLOCK **)a1;
   v6 = v10;
   v12 = *((_QWORD *)a1 + 1);
   v3 = 0;
   v9 = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v11, (RTL_SRWLOCK *)(v2 + 160));
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v9, (volatile int *)(v2 + 152));
+  Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v11, v2 + 20);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v9, v2 + 19);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v11);
   if ( v9 )
   {
@@ -43,7 +43,7 @@ __int64 __fastcall lambda_029abab5a5354574d9f4afbbc91035ea_::operator()(char *a1
     v3 = Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_042b81dcc6f54f0383a437e9dffe2f01_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>>(
            v7,
            v9,
-           (RTL_SRWLOCK *)(v2 + 152));
+           v2 + 19);
   }
   Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v9);
   if ( v3 < 0 )

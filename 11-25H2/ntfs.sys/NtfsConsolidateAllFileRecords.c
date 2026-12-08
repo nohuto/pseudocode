@@ -66,7 +66,7 @@ __int64 __fastcall NtfsConsolidateAllFileRecords(__int64 a1)
   LARGE_INTEGER v18; // rcx
   unsigned __int8 v19; // di
   __int64 *v20; // rdx
-  __int64 *v21; // r8
+  _DWORD *v21; // r8
   int v22; // edi
   __int64 v23; // rdi
   __int16 *v24; // rdx
@@ -193,7 +193,7 @@ __int64 __fastcall NtfsConsolidateAllFileRecords(__int64 a1)
       NtfsRaiseStatusInternal(a1, 0xC00000BB, 0LL, 0LL, 225039LL);
     }
   }
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&UnicodeString, &v57);
+  NtfsRepairGetVolumeId(a1, v4, 1, &UnicodeString, &v57);
   NtfsAcquireSharedVcb(a1, v4, 1);
   v9 = v5 | 8;
   v54 = v9;

@@ -31,7 +31,7 @@ NTSTATUS PsSetLoadImageNotifyRoutineEx(PLOAD_IMAGE_NOTIFY_ROUTINE NotifyRoutine,
         ExFreePoolWithTag(v4, 0);
         goto LABEL_12;
       }
-      if ( ExCompareExchangeCallBack((signed __int64 *)&PspLoadImageNotifyRoutine.Ptr + i, v4, 0LL) )
+      if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspLoadImageNotifyRoutine.Ptr + i, v4, 0LL) )
       {
         break;
       }

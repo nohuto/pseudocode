@@ -77,14 +77,14 @@ __int64 __fastcall PpmTestAndLockProcessor(__int64 a1, unsigned __int16 *a2, uns
   }
   Number = KeGetPcr()->Prcb.Number;
   v13 = *(_QWORD *)(a1 + 34880);
-  KeInterlockedSetProcessorAffinityEx(v13 + 72, Number);
+  KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)(v13 + 72), Number);
   _m_prefetchw((const void *)(a1 + 34956));
   v14 = *(_DWORD *)(a1 + 34956);
   do
   {
     if ( HIBYTE(v14) - 4 > 1u )
     {
-      KeInterlockedClearProcessorAffinityEx(v13 + 72, Number);
+      KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)(v13 + 72), Number);
       return v8;
     }
     v15 = v14;

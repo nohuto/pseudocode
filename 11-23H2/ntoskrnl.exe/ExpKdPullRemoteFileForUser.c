@@ -272,7 +272,7 @@ LABEL_51:
             v26 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpSysDbgLock, 0xFFFFFFFFFFFFFFFFuLL);
             if ( (v26 & 2) != 0 && (v26 & 4) == 0 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)&ExpSysDbgLock);
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpSysDbgLock);
             }
             KeAbPostRelease((ULONG_PTR)&ExpSysDbgLock);
             KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

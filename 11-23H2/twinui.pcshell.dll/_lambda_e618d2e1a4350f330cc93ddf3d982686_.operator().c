@@ -44,7 +44,7 @@ __int64 __fastcall _lambda_e618d2e1a4350f330cc93ddf3d982686_::operator()(__int64
     }
     if ( result )
     {
-      result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v9);
+      result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v9);
     }
   }
   catch ( ... )

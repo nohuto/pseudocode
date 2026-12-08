@@ -61,16 +61,16 @@ volatile signed __int32 **winrt::Windows::Internal::Shell::SnapComponent::implem
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
   int v30; // [rsp+108h] [rbp+10h] BYREF
   volatile signed __int32 *v31; // [rsp+118h] [rbp+20h] BYREF
-  va_list va; // [rsp+118h] [rbp+20h]
-  __int128 *v33; // [rsp+120h] [rbp+28h]
-  __int64 v34; // [rsp+128h] [rbp+30h]
+  __int128 *v32; // [rsp+120h] [rbp+28h]
+  __int64 v33; // [rsp+128h] [rbp+30h]
   va_list va1; // [rsp+130h] [rbp+38h] BYREF
+  va_list va; // [rsp+118h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v31 = va_arg(va1, volatile signed __int32 *);
-  v33 = va_arg(va1, __int128 *);
-  v34 = va_arg(va1, _QWORD);
+  v32 = va_arg(va1, __int128 *);
+  v33 = va_arg(va1, _QWORD);
   v30 = a2;
   winrt::param::hstring::hstring((winrt::param::hstring *)v26, L"com.microsoft.windows.extensions.xaml.snaplayout");
   winrt::WindowsUdk::ApplicationModel::AppExtensions::XamlExtensions::GetForCategory(
@@ -93,7 +93,7 @@ volatile signed __int32 **winrt::Windows::Internal::Shell::SnapComponent::implem
       goto LABEL_20;
     }
     SnapFlyoutTelemetry::SnapFlyoutInstance_FactoryAvailable<unsigned int &>(&v30);
-    if ( (_DWORD)v34 == 1 )
+    if ( (_DWORD)v33 == 1 )
     {
       v31 = 0LL;
       (**v5)(
@@ -105,7 +105,7 @@ volatile signed __int32 **winrt::Windows::Internal::Shell::SnapComponent::implem
       {
         winrt::WindowsUdk::UI::Shell::SnapLayoutManager::CreateForWorkAreaRect(
           (const struct winrt::Windows::Foundation::Rect *)&v21,
-          v33);
+          v32);
         v31 = 0LL;
         if ( winrt::Windows::Foundation::operator==(&v21, (volatile signed __int32 **)va) )
         {
@@ -143,7 +143,7 @@ volatile signed __int32 **winrt::Windows::Internal::Shell::SnapComponent::implem
       v11 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20;
       goto LABEL_19;
     }
-    if ( (_DWORD)v34 != 2 )
+    if ( (_DWORD)v33 != 2 )
     {
       v18 = wil::verify_hresult<long>(0x80070057);
       wil::details::in1diag3::FailFast_Hr(
@@ -163,7 +163,7 @@ volatile signed __int32 **winrt::Windows::Internal::Shell::SnapComponent::implem
     winrt::check_hresult((signed int *)va, v12, (unsigned int *)v22);
     v25[0] = v20;
     *(_OWORD *)v22 = 0LL;
-    if ( winrt::Windows::Foundation::operator==((float *)v33, (float *)v22) )
+    if ( winrt::Windows::Foundation::operator==((float *)v32, (float *)v22) )
     {
       v31 = 0LL;
       *(_QWORD *)v22 = 0LL;
@@ -244,7 +244,7 @@ LABEL_20:
     wil::details::in1diag3::FailFast_CaughtException(
       retaddr,
       (void *)0x1BB,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapflyoutinstance.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyoutinstance.cpp",
       v9);
   }
   return result;

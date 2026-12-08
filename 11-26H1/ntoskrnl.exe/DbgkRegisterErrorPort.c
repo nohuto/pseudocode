@@ -104,7 +104,7 @@ __int64 __fastcall DbgkRegisterErrorPort(volatile void *Source, size_t Length)
       *v6 = (HANDLE)1;
       Process = CurrentThread->ApcState.Process;
       Silo = (PESILO)PsGetProcessServerSilo((__int64)Process);
-      ServerSiloGlobals = (char *)PsGetServerSiloGlobals((__int64)Silo);
+      ServerSiloGlobals = (char *)PsGetServerSiloGlobals(Silo);
       v11 = (unsigned __int64 *)(ServerSiloGlobals + 936);
       --CurrentThread->KernelApcDisable;
       v13 = (AutoBoost *)KeAbPreAcquire((__int64)(ServerSiloGlobals + 936), 0LL, 0LL, v12);
@@ -136,7 +136,7 @@ __int64 __fastcall DbgkRegisterErrorPort(volatile void *Source, size_t Length)
         ExfTryToWakePushLock((volatile signed __int64 *)v11);
       }
       KeAbPostRelease((ULONG_PTR)v11);
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
       v7 = 0;
       v6 = 0LL;
       if ( v16 )

@@ -17,7 +17,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegProp(
         __int64 a1,
         __int64 a2,
         char *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         unsigned int a7,
@@ -27,7 +27,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegProp(
   int *v9; // r15
   __int64 v11; // rsi
   unsigned int v13; // r14d
-  int v14; // r11d
+  unsigned int pid; // r11d
   DEVPROPKEY **v15; // rdx
   unsigned int i; // r8d
   DEVPROPKEY *v17; // r9
@@ -60,18 +60,18 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegProp(
   {
     v13 = 0;
   }
-  v14 = *(_DWORD *)(a4 + 16);
+  pid = a4->pid;
   v15 = &CmClassRegPropMap;
   for ( i = 0; i < 9; ++i )
   {
     v17 = *v15;
     v18 = v15;
-    if ( v14 == (*v15)->pid )
+    if ( pid == (*v15)->pid )
     {
-      v22 = *(_QWORD *)a4 - *(_QWORD *)&v17->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v17->fmtid.Data1 )
+      v22 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v17->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v17->fmtid.Data1 )
       {
-        v22 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v17->fmtid.Data4;
+        v22 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v17->fmtid.Data4;
       }
       if ( !v22 )
       {

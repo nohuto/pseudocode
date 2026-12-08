@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   BOOL IsEqualGUID; // eax
   const struct _GUID *v4; // rcx
-  _QWORD *v5; // r8
+  __int64 *v5; // r8
   unsigned int CanCastTo; // r9d
   const struct _GUID *v7; // rcx
   _QWORD *v8; // r8

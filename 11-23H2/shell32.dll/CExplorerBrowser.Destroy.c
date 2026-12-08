@@ -95,7 +95,7 @@ __int64 __fastcall CExplorerBrowser::Destroy(CExplorerBrowser *this)
   v9 = (struct _DPA *)*((_QWORD *)this + 54);
   if ( v9 )
   {
-    DPA_DestroyCallback(v9, DPA_ReleaseCB<IExplorerBrowserEvents>, 0LL);
+    DPA_DestroyCallback(v9, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IExplorerBrowserEvents>, 0LL);
     *((_QWORD *)this + 54) = 0LL;
   }
   LocalFree(*((HLOCAL *)this + 58));

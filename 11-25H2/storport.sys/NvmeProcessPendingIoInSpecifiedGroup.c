@@ -361,7 +361,7 @@ LABEL_189:
     KeLowerIrql(v13);
     if ( v12 )
     {
-      v23 = NvmeNamespaceProcessRequest(*(_QWORD *)(v10 + 24), (__int64)v16, v115);
+      v23 = NvmeNamespaceProcessRequest(*(_QWORD *)(v10 + 24), v16, v115);
       goto LABEL_168;
     }
     if ( IoGetIoAttributionHandle(v16, &IoAttributionHandle) >= 0 )
@@ -821,7 +821,7 @@ LABEL_125:
     if ( v113 )
     {
       FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v26 + 16), QuadPart);
-      FreeNVMeChainedIoSplitContext(*(_QWORD *)(v26 + 16), v37, v117, (__int64)v16);
+      FreeNVMeChainedIoSplitContext(*(_QWORD *)(v26 + 16), v37, v117, v16);
       if ( FeatureFixFUAForReadIoPerf )
       {
         v86 = IoGetIoPriorityHint(v16);

@@ -116,7 +116,7 @@ __int64 __fastcall CResultsFolder::GetUIObjectOf(
             }
             goto LABEL_20;
           }
-          if ( (**(int (__fastcall ***)(_QWORD, GUID *, void **))*a7)(
+          if ( (**(int (__fastcall ***)(void *, GUID *, void **))*a7)(
                  *a7,
                  &GUID_d7d31033_ccb5_40e3_8efa_a668f231003f,
                  &ppv) >= 0 )

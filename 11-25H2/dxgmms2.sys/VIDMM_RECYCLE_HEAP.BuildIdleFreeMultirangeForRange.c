@@ -26,7 +26,7 @@ struct VIDMM_RECYCLE_MULTIRANGE *__fastcall VIDMM_RECYCLE_HEAP::BuildIdleFreeMul
     *((_QWORD *)result + 8) = a2;
     *((_QWORD *)result + 9) = a2;
     *((_QWORD *)a2 + 17) = result;
-    VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 2, (__int64)result);
+    VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 2, (_LOOKASIDE_LIST_EX *)result);
     return v5;
   }
   return result;

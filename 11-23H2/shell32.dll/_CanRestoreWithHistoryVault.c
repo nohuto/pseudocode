@@ -39,7 +39,7 @@ __int64 __fastcall _CanRestoreWithHistoryVault(struct IUnknown *a1, struct IShel
   *a4 = 1;
   v12 = 0LL;
   if ( a2
-    && ((int (__fastcall *)(struct IShellItemArray *, int *))a2->lpVtbl->GetCount)(a2, &v19) >= 0
+    && ((int (__fastcall *)(struct IShellItemArray *, int *, __int64))a2->lpVtbl->GetCount)(a2, &v19, a3) >= 0
     && v19 == 1
     && ((int (__fastcall *)(struct IShellItemArray *, _QWORD, struct IShellItem **))a2->lpVtbl->GetItemAt)(
          a2,

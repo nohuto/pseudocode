@@ -87,7 +87,7 @@ __int64 __fastcall DrvSetDisplayConfig(
   __int64 v44; // rdi
   __int64 v45; // rcx
   __int64 v46; // rax
-  int v47; // edi
+  unsigned int v47; // edi
   __int64 v48; // rax
   __int64 v49; // rax
   __int64 v50; // rax
@@ -115,10 +115,10 @@ __int64 __fastcall DrvSetDisplayConfig(
   bool v72; // r13
   unsigned int v73; // ebx
   int v74; // ebx
-  int v75; // eax
+  unsigned int v75; // eax
   struct _DISPLAYCONFIG_CDS_REQUEST *v76; // rsi
   int v77; // eax
-  int v78; // esi
+  unsigned int v78; // esi
   int v79; // eax
   __int64 v80; // rcx
   unsigned int v81; // eax
@@ -161,7 +161,7 @@ __int64 __fastcall DrvSetDisplayConfig(
   char v118; // al
   struct _MDEV **v119; // rsi
   char *v120; // rdi
-  int v121; // edi
+  unsigned int v121; // edi
   int v122; // eax
   int v123; // eax
   int v124; // eax
@@ -204,10 +204,10 @@ __int64 __fastcall DrvSetDisplayConfig(
   bool v162; // [rsp+7Ch] [rbp-84h]
   char v163; // [rsp+7Dh] [rbp-83h]
   unsigned int v164; // [rsp+80h] [rbp-80h]
-  int v165; // [rsp+84h] [rbp-7Ch]
+  unsigned int v165; // [rsp+84h] [rbp-7Ch]
   unsigned int v166; // [rsp+88h] [rbp-78h]
   unsigned int v167; // [rsp+8Ch] [rbp-74h]
-  int v168; // [rsp+90h] [rbp-70h]
+  unsigned int v168; // [rsp+90h] [rbp-70h]
   unsigned __int16 v169; // [rsp+94h] [rbp-6Ch] BYREF
   unsigned int v170; // [rsp+98h] [rbp-68h]
   int v171; // [rsp+9Ch] [rbp-64h]
@@ -217,7 +217,7 @@ __int64 __fastcall DrvSetDisplayConfig(
   struct _MDEV **v175; // [rsp+B8h] [rbp-48h]
   struct DISPLAYCONFIG_PATH_INFO_INTERNAL *v176; // [rsp+C0h] [rbp-40h]
   int v177; // [rsp+C8h] [rbp-38h]
-  int v178; // [rsp+CCh] [rbp-34h]
+  unsigned int v178; // [rsp+CCh] [rbp-34h]
   struct _DISPLAYCONFIG_CDS_REQUEST *v179; // [rsp+D0h] [rbp-30h]
   _QWORD v180[6]; // [rsp+E0h] [rbp-20h] BYREF
   PVOID Buffer[2]; // [rsp+110h] [rbp+10h] BYREF

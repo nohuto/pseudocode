@@ -12,9 +12,9 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KeQueryBasePriorityThread(__int64 a1)
+__int64 __fastcall KeQueryBasePriorityThread(PETHREAD a1)
 {
-  __int64 v1; // rbp
+  _KPROCESS *Process; // rbp
   unsigned __int8 CurrentIrql; // r14
   signed __int32 v4; // eax
   signed __int32 v5; // ett
@@ -22,7 +22,7 @@ __int64 __fastcall KeQueryBasePriorityThread(__int64 a1)
   unsigned int v7; // edi
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  v1 = *(_QWORD *)(a1 + 544);
+  Process = a1->Process;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -31,29 +31,29 @@ __int64 __fastcall KeQueryBasePriorityThread(__int64 a1)
   }
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    _m_prefetchw((const void *)(v1 + 64));
-    v4 = *(_DWORD *)(v1 + 64) & 0x7FFFFFFF;
+    _m_prefetchw(&Process->ProcessLock);
+    v4 = Process->ProcessLock & 0x7FFFFFFF;
     while ( 1 )
     {
       v5 = v4;
-      v4 = _InterlockedCompareExchange((volatile signed __int32 *)(v1 + 64), v4 + 1, v4);
+      v4 = _InterlockedCompareExchange((volatile signed __int32 *)&Process->ProcessLock, v4 + 1, v4);
       if ( v5 == v4 )
       {
         break;
       }
       if ( v4 < 0 )
       {
-        ExpWaitForSpinLockSharedAndAcquire((signed __int32 *)(v1 + 64), 0xFFu);
+        ExpWaitForSpinLockSharedAndAcquire((signed __int32 *)&Process->ProcessLock, 0xFFu);
         break;
       }
     }
   }
   else
   {
-    ExpAcquireSpinLockSharedAtDpcLevelInstrumented((_DWORD *)(v1 + 64), 0xFFu);
+    ExpAcquireSpinLockSharedAtDpcLevelInstrumented(&Process->ProcessLock, 0xFFu);
   }
   v6 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -68,22 +68,22 @@ __int64 __fastcall KeQueryBasePriorityThread(__int64 a1)
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  v7 = *(char *)(a1 + 563) - *(char *)(v1 + 144);
-  if ( *(_BYTE *)(a1 + 645) )
+  v7 = a1->BasePriority - Process->BasePriority;
+  if ( a1->Saturation )
   {
-    v7 = 16 * *(char *)(a1 + 645);
+    v7 = 16 * a1->Saturation;
   }
-  *(_QWORD *)(a1 + 64) = 0LL;
+  a1->ThreadLock = 0LL;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
-    _InterlockedAnd((volatile signed __int32 *)(v1 + 64), 0xBFFFFFFF);
-    _InterlockedDecrement((volatile signed __int32 *)(v1 + 64));
+    _InterlockedAnd((volatile signed __int32 *)&Process->ProcessLock, 0xBFFFFFFF);
+    _InterlockedDecrement((volatile signed __int32 *)&Process->ProcessLock);
   }
   else
   {
-    ExpReleaseSpinLockSharedFromDpcLevelInstrumented((volatile signed __int32 *)(v1 + 64), retaddr);
+    ExpReleaseSpinLockSharedFromDpcLevelInstrumented((volatile signed __int32 *)&Process->ProcessLock, retaddr);
   }
   if ( KiIrqlFlags )
   {

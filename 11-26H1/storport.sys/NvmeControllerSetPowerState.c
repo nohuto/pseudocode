@@ -66,6 +66,6 @@ LABEL_10:
   *(_BYTE *)(v12 + 4136) = 2;
   *(_DWORD *)(v12 + 4140) = v13 ^ ((unsigned __int8)v13 ^ a2) & 0x1F;
   v14 = NvmeControllerProcessCommandSync((volatile signed __int32 *)a1, v5, 1);
-  NvmeControllerReclaimExtendedCommand(a1, (__int64)v5);
+  NvmeControllerReclaimExtendedCommand(a1, v5);
   return v14;
 }

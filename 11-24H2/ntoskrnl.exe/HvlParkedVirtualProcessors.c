@@ -30,19 +30,19 @@ __int64 HvlParkedVirtualProcessors()
   if ( (HvlEnlightenments & 0x80u) == 0 || (unsigned __int64)((HvlpFlags >> 8) & 0xF) + 3 >= 0xE )
   {
     v2 = HvlpAcquireHypercallPage((__int64)&v5, 1, (__int64)v8, 80LL);
-    v3 = HvlpAffinityToHvProcessorSet((__int64)&PpmPerfCoreParkingMask, v2, (v5 & 2) != 0 ? 64 : 4080);
+    v3 = HvlpAffinityToHvProcessorSet(&PpmPerfCoreParkingMask, v2, (v5 & 2) != 0 ? 64 : 4080);
     if ( v3 == -1 )
     {
       HvlpReleaseHypercallPage((unsigned int *)&v5);
       v4 = HvlpAcquireHypercallPage((__int64)&v5, 1, 0LL, 0LL);
-      v3 = HvlpAffinityToHvProcessorSet((__int64)&PpmPerfCoreParkingMask, v4, 0xFF0u);
+      v3 = HvlpAffinityToHvProcessorSet(&PpmPerfCoreParkingMask, v4, 0xFF0u);
     }
     HvcallInitiateHypercall(((v3 + 7) << 14) & 0x3FE0000 | 9u, v7, 0LL);
     return HvlpReleaseHypercallPage((unsigned int *)&v5);
   }
   else
   {
-    v0 = HvlpAffinityToHvProcessorSet((__int64)&PpmPerfCoreParkingMask, v8, 0x60u);
+    v0 = HvlpAffinityToHvProcessorSet(&PpmPerfCoreParkingMask, v8, 0x60u);
     return HvcallFastExtended(((v0 + 7) << 14) & 0x3FE0000 | 0x10009u, v8, v0 + 16, 0LL, 0);
   }
 }

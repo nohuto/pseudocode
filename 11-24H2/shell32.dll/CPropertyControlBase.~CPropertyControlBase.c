@@ -37,9 +37,9 @@ void __fastcall CPropertyControlBase::~CPropertyControlBase(CPropertyControlBase
   *((_DWORD *)this + 59) = 1;
   SafeDestroyWindow((HWND *)this + 16);
   SafeDestroyWindow((HWND *)this + 14);
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
-  SafeRelease<IViewSettings>((__int64 *)this + 40);
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 40);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
   v3 = (void *)*((_QWORD *)this + 27);
   if ( v3 )
   {
@@ -55,5 +55,5 @@ void __fastcall CPropertyControlBase::~CPropertyControlBase(CPropertyControlBase
   *((_QWORD *)v2 + 2) = &CSHAccessibleHWNDBase::`vftable'{for `IEnumVARIANT'};
   CSHAccessibleBase::~CSHAccessibleBase(v2);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

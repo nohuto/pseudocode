@@ -47,7 +47,7 @@ __int64 __fastcall MiReplenishCombineResources(__int64 a1)
       *(_QWORD *)(v9 + 8) = v7;
       ++*(_DWORD *)((v6 & 0xFFFFFFFFFFFFF000uLL) + 8);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

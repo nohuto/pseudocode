@@ -17,7 +17,7 @@ char PspInitializeSiloStructures()
 {
   PVOID Pool2; // rax
   unsigned int v2; // ecx
-  PVOID v3; // rcx
+  POBJECT_TYPE *v3; // rcx
   __int128 v4[8]; // [rsp+20h] [rbp-29h] BYREF
 
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x270uLL, 'GliS');

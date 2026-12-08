@@ -15,7 +15,7 @@ NTSTATUS __fastcall MiResolveMemoryEvent(__int64 a1, __int64 a2, __int64 a3, PVO
   NTSTATUS result; // eax
   PVOID Object; // [rsp+48h] [rbp+10h] BYREF
 
-  ThreadPartition = MiGetThreadPartition((__int64)KeGetCurrentThread());
+  ThreadPartition = MiGetThreadPartition(KeGetCurrentThread());
   Object = 0LL;
   *(_OWORD *)v7 = *(_OWORD *)&MiMemoryEventNames[8 * v6];
   *(_QWORD *)(v7 + 8) += 2LL;

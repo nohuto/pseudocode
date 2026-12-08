@@ -28,7 +28,7 @@ NTSTATUS __fastcall RaUnitHwFirmwareGetInfoIoctl(_QWORD *a1, __int64 a2)
   _DWORD *v14; // r14
   int v15; // eax
   int v16; // eax
-  int v17; // ebp
+  NTSTATUS v17; // ebp
   void *v18; // rcx
   unsigned int v19; // ecx
   __int64 v20; // rax
@@ -72,7 +72,7 @@ NTSTATUS __fastcall RaUnitHwFirmwareGetInfoIoctl(_QWORD *a1, __int64 a2)
   v6 = *(_QWORD *)(a2 + 24);
   if ( *(_DWORD *)(v4 + 16) < 0x10u )
   {
-    v17 = -1073741820;
+    v17 = STATUS_INFO_LENGTH_MISMATCH;
 LABEL_63:
     v8 = 0;
     goto LABEL_65;
@@ -80,7 +80,7 @@ LABEL_63:
   v7 = *(_DWORD *)(v4 + 8);
   if ( v7 < 0x38 )
   {
-    v17 = -1073741789;
+    v17 = STATUS_BUFFER_TOO_SMALL;
     goto LABEL_63;
   }
   if ( (*(_DWORD *)(v6 + 8) & 1) != 0 )
@@ -189,13 +189,13 @@ LABEL_63:
     {
       v17 = RaTranslateMiniportFirmwareInfoToHwFirmwareInfo(a2, (__int64)v14);
       v18 = v14;
-      if ( v17 == -1073741801 )
+      if ( v17 == STATUS_NO_MEMORY )
       {
         goto LABEL_19;
       }
     }
     v18 = v14;
-    if ( v17 != -1073741670 )
+    if ( v17 != STATUS_INSUFFICIENT_RESOURCES )
     {
 LABEL_16:
       v19 = *(_DWORD *)(v6 + 4);
@@ -212,7 +212,7 @@ LABEL_19:
     goto LABEL_20;
   }
   RaidLogAllocationFailure(v10, 64LL, 272LL, 1918067026, 0x80000000);
-  v17 = -1073741670;
+  v17 = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_65:
   *(_QWORD *)(a2 + 56) = 0LL;
 LABEL_20:

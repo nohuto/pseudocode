@@ -22,7 +22,7 @@ __int64 __fastcall CShellDriveProps::Init(void **this, struct IShellItem *a2)
   int v11; // eax
   unsigned int v12; // esi
   void *v13; // rcx
-  char *v14; // [rsp+20h] [rbp-48h] BYREF
+  void **v14; // [rsp+20h] [rbp-48h] BYREF
   LPITEMIDLIST v15; // [rsp+28h] [rbp-40h] BYREF
   char v16; // [rsp+30h] [rbp-38h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
@@ -58,7 +58,7 @@ LABEL_3:
   v12 = v11;
   if ( v11 >= 0 )
   {
-    v14 = (char *)(this + 5);
+    v14 = this + 5;
     v15 = 0LL;
     v16 = 1;
     v13 = this[4];
@@ -70,7 +70,7 @@ LABEL_3:
     ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                      (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this[3],
                                      (__int64)&GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
-                                     this + 4,
+                                     (_EVENT_DATA_DESCRIPTOR *)this + 2,
                                      &v15,
                                      v14);
     wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v14);

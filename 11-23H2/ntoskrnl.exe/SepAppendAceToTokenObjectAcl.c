@@ -57,12 +57,12 @@ __int64 __fastcall SepAppendAceToTokenObjectAcl(__int64 a1, int a2, _WORD *a3)
   bool v28; // zf
   signed __int64 v29; // rtt
   struct _KTHREAD *CurrentThread; // r15
-  unsigned __int64 *v32; // r14
-  char **v33; // rdi
+  _EX_RUNDOWN_REF *v32; // r14
+  _EX_RUNDOWN_REF *v33; // rdi
   signed __int64 v34; // rcx
   bool v35; // cc
   signed __int64 v36; // rcx
-  char *i; // rdx
+  _EX_RUNDOWN_REF *i; // rdx
   int v38; // ebx
   int v39; // [rsp+40h] [rbp-69h]
   SIZE_T NumberOfBytes; // [rsp+50h] [rbp-59h] BYREF
@@ -92,7 +92,7 @@ __int64 __fastcall SepAppendAceToTokenObjectAcl(__int64 a1, int a2, _WORD *a3)
   Ace = 0LL;
   v7 = ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ v6];
   AclRevision = 0;
-  if ( *(_UNKNOWN **)(v7 + 152) != &SeDefaultObjectMethod )
+  if ( *(__int64 (__fastcall **)(__int64, int, int *, void *, ULONG *, __int64 *, int, _DWORD *))(v7 + 152) != SeDefaultObjectMethod )
   {
     v41 = 447;
     LODWORD(NumberOfBytes) = ObpDefaultSecurityDescriptorLength;
@@ -220,7 +220,7 @@ LABEL_6:
   v18 = v13;
   if ( v16 )
   {
-    if ( !RtlFindAceBySid((__int64)v16, v5, 0LL) )
+    if ( !RtlFindAceBySid(v16, v5, 0LL) )
     {
       Acl = RtlQueryInformationAcl(v16, &AclInformation, 0xCu, AclSizeInformation);
       if ( Acl >= 0 )
@@ -294,10 +294,10 @@ LABEL_28:
         __fastfail(0xEu);
       }
       CurrentThread = KeGetCurrentThread();
-      v32 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v25 + 4));
+      v32 = (_EX_RUNDOWN_REF *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v25 + 4));
       --CurrentThread->KernelApcDisable;
-      v33 = (char **)(v32 + 1);
-      ExAcquirePushLockExclusiveEx(v32, 0);
+      v33 = v32 + 1;
+      ExAcquirePushLockExclusiveEx(&v32->Count, 0);
       v34 = _InterlockedExchangeAdd64((volatile signed __int64 *)v25 + 1, 0xFFFFFFFFFFFFFFFFuLL);
       v35 = v34 <= 1;
       v36 = v34 - 1;
@@ -307,14 +307,14 @@ LABEL_28:
         {
           __fastfail(0xEu);
         }
-        for ( i = *v33; i != v25; i = *(char **)i )
+        for ( i = (_EX_RUNDOWN_REF *)v33->Count; i != (_EX_RUNDOWN_REF *)v25; i = (_EX_RUNDOWN_REF *)i->Count )
         {
-          v33 = (char **)i;
+          v33 = i;
         }
-        *v33 = *(char **)v25;
+        v33->Count = *(unsigned __int64 *)v25;
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v32, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)v32);
+          ExfTryToWakePushLock(v32);
         }
         KeAbPostRelease((ULONG_PTR)v32);
         KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -324,7 +324,7 @@ LABEL_28:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v32, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)v32);
+          ExfTryToWakePushLock(v32);
         }
         KeAbPostRelease((ULONG_PTR)v32);
         KeLeaveCriticalRegionThread((__int64)CurrentThread);

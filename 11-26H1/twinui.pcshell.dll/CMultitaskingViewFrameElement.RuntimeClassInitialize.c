@@ -421,7 +421,7 @@ LABEL_47:
           {
             Point = 0LL;
             GetCursorPos(&Point);
-            Point = *Geometry::CPoint::ScreenToClient((tagPOINT *)&v69, *((HWND *)this + 59), (LONG *)&Point);
+            Point = *Geometry::CPoint::ScreenToClient((tagPOINT *)&v69, *((HWND *)this + 59), &Point);
             if ( Geometry::CRect::Contains((Geometry::CRect *)&v73, &Point) )
             {
               v65 = 0LL;

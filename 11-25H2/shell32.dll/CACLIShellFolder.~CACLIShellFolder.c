@@ -20,8 +20,8 @@ void __fastcall CACLIShellFolder::~CACLIShellFolder(CACLIShellFolder *this)
   *((_QWORD *)this + 4) = &CACLIShellFolder::`vftable'{for `IPersistFolder'};
   *((_QWORD *)this + 5) = &CACLIShellFolder::`vftable'{for `IPersistIDList'};
   *((_QWORD *)this + 6) = &CACLIShellFolder::`vftable'{for `ISetCancelObject'};
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   v2 = (ITEMIDLIST *)_InterlockedExchange64((volatile __int64 *)this + 10, 0LL);
   if ( v2 )
   {
@@ -37,5 +37,5 @@ void __fastcall CACLIShellFolder::~CACLIShellFolder(CACLIShellFolder *this)
   {
     CShellUrl::Release(v4);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 81);
+  SafeRelease<IViewSettings>((IUnknown *)this + 81);
 }

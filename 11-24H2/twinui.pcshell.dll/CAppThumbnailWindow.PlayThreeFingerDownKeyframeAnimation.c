@@ -28,10 +28,10 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(
         __int64 a4)
 {
   __int64 v5; // r8
-  __int64 *v6; // rax
+  struct IUnknown *v6; // rax
   char *v7; // rsi
   __int64 v8; // r8
-  __int64 *v9; // rax
+  struct IUnknown *v9; // rax
   char *v10; // rdi
   void (__fastcall ***v11)(_QWORD, void *, __int64 *); // rcx
   void (__fastcall ***v12)(_QWORD, void *, __int64 *); // rcx
@@ -59,11 +59,11 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(
     winrt::hstring::hstring((winrt::hstring *)&v20, L"Scale");
     CAppThumbnailWindow::CreateThreeFingerScaleAnimation((__int64)this, &v25, v5);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v20);
-    v6 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
-           (__int64 **)this + 48,
-           &v23);
+    v6 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
+                              (__int64 **)this + 48,
+                              &v23);
     v7 = (char *)this + 400;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 50, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"ThumbnailScale");
     winrt::impl::consume_Windows_UI_Composition_ICompositionPropertySet<winrt::Windows::UI::Composition::ICompositionPropertySet>::InsertScalar(
@@ -89,12 +89,12 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(
     winrt::param::hstring::hstring(
       (winrt::param::hstring *)v21,
       L"Matrix4x4.CreateFromScale(Vector3(m_dragScalePropertySet.ThumbnailScale, m_dragScalePropertySet.ThumbnailScale, 0.0f))");
-    v9 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
-           (__int64 **)this + 48,
-           &v23,
-           v21);
+    v9 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
+                              (__int64 **)this + 48,
+                              &v23,
+                              v21);
     v10 = (char *)this + 536;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 67, v9);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 67, v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     v11 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))v7;
     if ( *(_QWORD *)v7 )

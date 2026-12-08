@@ -58,14 +58,14 @@ __int64 __fastcall CDefView::_DestroyView(CDefView *this, int a2)
       {
         IUnknown_ProfferService(*v6, (__int64)&GUID_831d1dff_7f57_4720_87e4_cb57d6214428, 0LL);
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 179);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 179);
     }
     v8 = (IUnknown *)*((_QWORD *)this + 138);
     if ( v8 )
     {
       IUnknown_SetSite(v8, 0LL);
       (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 138) + 64LL))(*((_QWORD *)this + 138));
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 138);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 138);
     }
     v9 = *((_QWORD *)this + 173);
     if ( v9 )
@@ -125,7 +125,7 @@ __int64 __fastcall CDefView::_DestroyView(CDefView *this, int a2)
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 80);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 80);
   }
   return 0LL;
 }

@@ -21,10 +21,10 @@ __int64 __fastcall CCopyThread::DoAsyncCopy(CCopyThread *this)
          1);
   if ( v2 >= 0 )
   {
-    SafeRelease<IViewSettings>((__int64 *)this + 4);
+    SafeRelease<IViewSettings>((IUnknown *)this + 4);
     Microsoft::WRL::Details::SafeUnknownIncrementReference((CCopyThread *)((char *)this + 12), v3);
-    if ( SHCreateThread(CCopyThread::s_CopyThreadProc, this, 0xAu, 0LL)
-      || GetLastError() == 87 && SHCreateThread(CCopyThread::s_CopyThreadProc, this, 8u, 0LL) )
+    if ( SHCreateThread((LPTHREAD_START_ROUTINE)CCopyThread::s_CopyThreadProc, this, 0xAu, 0LL)
+      || GetLastError() == 87 && SHCreateThread((LPTHREAD_START_ROUTINE)CCopyThread::s_CopyThreadProc, this, 8u, 0LL) )
     {
       return 0;
     }

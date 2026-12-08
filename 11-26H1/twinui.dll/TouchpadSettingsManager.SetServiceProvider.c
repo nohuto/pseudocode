@@ -19,7 +19,7 @@ __int64 __fastcall TouchpadSettingsManager::SetServiceProvider(
 
   v3 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
          (__int64)this + 16,
-         v6);
+         (_EVENT_DATA_DESCRIPTOR *)v6);
   v4 = (__int64 *)std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)v3);
   Microsoft::WRL::ComPtr<ISwitchThumbnailDeviceManager>::operator=(v4, (__int64)a2);
   wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v6);

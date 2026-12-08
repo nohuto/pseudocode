@@ -27,7 +27,7 @@ void __fastcall RtlpHpLfhPrivateSlotListCompact(__int64 a1, __int64 a2, _DWORD *
   unsigned __int64 v14; // rcx
   unsigned __int64 v15; // rsi
   unsigned __int16 *v16; // rcx
-  _RTL_SRWLOCK v17; // rax
+  __int64 v17; // rax
   unsigned int v18; // ecx
   int v19; // eax
   unsigned int v20; // eax
@@ -90,10 +90,10 @@ LABEL_8:
         v3 = 1;
         RtlAcquireSRWLockExclusive(&RtlpHpEnvThreadSuspendOwnershipLock);
       }
-      v17.0 = *($2F38BEDF952D5DA5F266621B11247D04 *)a1;
+      v17 = *(_QWORD *)a1;
       v18 = *(_DWORD *)(v15 + 20);
       LODWORD(v28) = 0;
-      v19 = RtlpHpEnvThreadSuspend(v18, *(_QWORD *)(*(_QWORD *)&v17.0 + 56LL) + 20LL, &v27, &v28);
+      v19 = RtlpHpEnvThreadSuspend(v18, *(_QWORD *)(v17 + 56) + 20LL, &v27, &v28);
       if ( v19 )
       {
         ++a3[2];

@@ -52,7 +52,7 @@ __int64 __fastcall CLambdaCommandHandler::RuntimeClassInitialize_unsigned_int__l
   *(_QWORD *)(a1 + 40) = 0LL;
   *(_DWORD *)(a1 + 32) = a2;
   return TResourceStringAllocCopyEx<unsigned short *>(
-           &_ImageBase,
+           (HMODULE)&_ImageBase,
            a3,
            v12,
            (__int64 (__fastcall *)(__int64, SIZE_T, char **))ResourceStringAllocCopyExCoAlloc,

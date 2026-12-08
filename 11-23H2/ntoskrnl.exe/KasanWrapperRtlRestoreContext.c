@@ -9,7 +9,7 @@
  *     memset
  */
 
-char __fastcall KasanWrapperRtlRestoreContext(__int64 a1)
+char __fastcall KasanWrapperRtlRestoreContext(PCONTEXT a1)
 {
   _UNKNOWN **v1; // rax
   char *CurrentStackPointer; // rax
@@ -28,7 +28,7 @@ char __fastcall KasanWrapperRtlRestoreContext(__int64 a1)
   v12 = 0LL;
   if ( KasaniEnabled )
   {
-    LODWORD(v1) = *(_DWORD *)(a1 + 48) & 0x100001;
+    LODWORD(v1) = a1->ContextFlags & 0x100001;
     if ( (_DWORD)v1 == 1048577 )
     {
       CurrentStackPointer = KeGetCurrentStackPointer();
@@ -71,7 +71,7 @@ char __fastcall KasanWrapperRtlRestoreContext(__int64 a1)
           }
         }
       }
-      LOBYTE(v1) = KeQueryCurrentStackInformationEx(*(_QWORD *)(a1 + 152), &v11, (char **)BugCheckParameter3, &v12);
+      LOBYTE(v1) = KeQueryCurrentStackInformationEx(a1->Rsp, &v11, (char **)BugCheckParameter3, &v12);
       if ( (_BYTE)v1 )
       {
         if ( v11 )

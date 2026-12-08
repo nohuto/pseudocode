@@ -38,7 +38,7 @@ __int64 ViFaultsIsCurrentAppTarget()
       SchedulerAssist[5] &= v6;
       if ( v7 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -31,7 +31,7 @@ __int64 __fastcall MiProtectAweRegion(__int64 a1, __int64 a2, int a3, _DWORD *a4
   int v21; // [rsp+5Ch] [rbp-2Dh]
   __int64 v22; // [rsp+68h] [rbp-21h]
   unsigned __int64 v23; // [rsp+70h] [rbp-19h]
-  __int64 v24; // [rsp+88h] [rbp-1h]
+  _KPROCESS *v24; // [rsp+88h] [rbp-1h]
   char j; // [rsp+90h] [rbp+7h]
   volatile signed __int64 *v26; // [rsp+A0h] [rbp+17h]
   unsigned __int64 v27; // [rsp+B8h] [rbp+2Fh]
@@ -57,7 +57,7 @@ __int64 __fastcall MiProtectAweRegion(__int64 a1, __int64 a2, int a3, _DWORD *a4
       if ( v26 && (v10 & 0xFFF) != 0
         || (MiProtectAweUnlock((__int64)v17),
             MiLockWorkingSetShared(v24),
-            v26 = MiLockLowestValidPageTableEx(v24, v10, &v28, 0),
+            v26 = MiLockLowestValidPageTableEx((__int64)v24, v10, &v28, 0),
             v26 == (volatile signed __int64 *)(((v10 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL)) )
       {
         if ( (v20 & 1) != 0 && (v22 == 1 || !(((v10 >> 3) & 0x1FF) % v23)) )

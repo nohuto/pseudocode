@@ -8,28 +8,28 @@
  *     <none>
  */
 
-void __fastcall KzReleaseAdditionalPrcbLocks(__int64 a1, __int64 a2, __int64 *a3, int a4)
+void __fastcall KzReleaseAdditionalPrcbLocks(__int64 a1, __int64 a2, struct _SINGLE_LIST_ENTRY *a3, int a4)
 {
-  __int64 v4; // r10
+  __int64 Next; // r10
   __int64 v5; // r11
 
-  v4 = *a3;
+  Next = (__int64)a3->Next;
   LODWORD(v5) = 0;
   if ( (_DWORD)a2 )
   {
     a2 = (unsigned int)a2;
     do
     {
-      if ( v4 == *(_QWORD *)a1 )
+      if ( Next == *(_QWORD *)a1 )
       {
         v5 = (unsigned int)(v5 + 1);
         if ( (_DWORD)v5 == a4 )
         {
-          v4 = -1LL;
+          Next = -1LL;
         }
         else
         {
-          v4 = a3[v5];
+          Next = (__int64)a3[v5].Next;
         }
       }
       else

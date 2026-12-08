@@ -53,17 +53,12 @@ void __fastcall SharingUI::_SelectSharableItem(SharingUI *this, unsigned int a2)
          a2,
          v2);
   v7 = v5;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v20 = v5;
-    WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
-      0x1Bu,
-      (__int64)&WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids,
-      this,
-      v20);
+    WPP_SF_qd(WPP_GLOBAL_Control[2].Logger, 0x1Bu, (__int64)&WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this, v20);
   }
   if ( v7 < 0 )
   {
@@ -83,14 +78,14 @@ void __fastcall SharingUI::_SelectSharableItem(SharingUI *this, unsigned int a2)
   v24 = -1LL;
   v25 = -1LL;
   v7 = v11(v10, a2, &v26, &v23);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v22 = v26;
     v21 = v7;
     LODWORD(v19) = a2;
-    WPP_SF_qddd(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Cu, v12, this, v19, v21, v22);
+    WPP_SF_qddd(WPP_GLOBAL_Control[2].Logger, 0x1Cu, v12, this, v19, v21, v22);
   }
   if ( v7 < 0 )
   {

@@ -195,7 +195,7 @@ __int64 __fastcall NtfsConsolidateAllFileRecords(__int64 a1)
       NtfsRaiseStatusInternal(a1, -1073741637, 0, 0, 225033LL);
     }
   }
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&UnicodeString, (_BYTE *)&v56 + 1);
+  NtfsRepairGetVolumeId(a1, v4, 1, &UnicodeString, (_BYTE *)&v56 + 1);
   NtfsAcquireSharedVcb(a1, v4, 1);
   v6 |= 8u;
   v12 = *(_DWORD *)(v4 + 4);

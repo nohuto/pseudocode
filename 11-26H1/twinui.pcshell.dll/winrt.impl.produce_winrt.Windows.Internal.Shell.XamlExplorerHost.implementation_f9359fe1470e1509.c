@@ -14,8 +14,8 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
         __int64 a2)
 {
   __int64 v2; // rax
-  void (__fastcall ***v3)(_QWORD, __int64 *, __int64 *); // rcx
-  __int64 v5; // [rsp+20h] [rbp-28h] BYREF
+  void (__fastcall ***v3)(_QWORD, __int64 *, struct IUnknown *); // rcx
+  struct IUnknown v5; // [rsp+20h] [rbp-28h] BYREF
   __int64 v6; // [rsp+28h] [rbp-20h] BYREF
 
   v6 = a2;
@@ -24,8 +24,8 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
   {
     v2 = 8LL;
   }
-  v3 = *(void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v2;
-  v5 = 0LL;
+  v3 = *(void (__fastcall ****)(_QWORD, __int64 *, struct IUnknown *))v2;
+  v5.lpVtbl = 0LL;
   if ( v3 )
   {
     (**v3)(v3, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides>, &v5);

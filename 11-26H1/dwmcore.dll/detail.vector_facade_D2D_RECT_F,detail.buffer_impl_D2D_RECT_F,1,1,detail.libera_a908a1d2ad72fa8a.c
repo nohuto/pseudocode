@@ -25,7 +25,7 @@ __int64 __fastcall detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT
   __int64 result; // rax
   _OWORD *v11; // r15
   __int64 v12; // r8
-  __int64 v13; // r13
+  unsigned __int64 v13; // r13
   __int64 v14; // rax
   __int128 v15; // [rsp+20h] [rbp-40h] BYREF
   __int64 v16; // [rsp+30h] [rbp-30h]

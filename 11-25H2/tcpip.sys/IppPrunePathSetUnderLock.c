@@ -18,7 +18,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
   __int64 result; // rax
   _QWORD *v8; // rsi
   unsigned __int64 v9; // r15
-  _QWORD *v10; // r12
+  __int64 v10; // r12
   _QWORD *v11; // rcx
   unsigned int v12; // r13d
   unsigned int v13; // r14d
@@ -51,7 +51,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
       return result;
     }
     *(_DWORD *)(a2 + 340) = 0;
-    v10 = (_QWORD *)(a2 + 384);
+    v10 = a2 + 384;
     *(_DWORD *)(a2 + 332) = 0;
     v8 = *(_QWORD **)(a2 + 384);
   }
@@ -67,7 +67,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
       goto LABEL_31;
     }
     *v11 = v8;
-    v10 = (_QWORD *)(a2 + 384);
+    v10 = a2 + 384;
     v8[1] = v11;
     *(_QWORD *)(a2 + 408) = a2 + 400;
     *(_QWORD *)result = result;
@@ -78,7 +78,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
   {
     v27 = i;
     v15 = v8;
-    if ( i >= a3 || v8 == v10 )
+    if ( i >= a3 || v8 == (_QWORD *)v10 )
     {
       break;
     }

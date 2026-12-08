@@ -75,7 +75,7 @@ void __fastcall TxfRedoRenameStream(_LIST_ENTRY *a1, PRTL_AVL_TABLE *a2, __int64
   unsigned int v40; // [rsp+88h] [rbp-100h]
   int v41[2]; // [rsp+90h] [rbp-F8h] BYREF
   CLFS_LSN plsn1; // [rsp+98h] [rbp-F0h] BYREF
-  __int64 v43; // [rsp+A0h] [rbp-E8h] BYREF
+  PFILE_OBJECT v43; // [rsp+A0h] [rbp-E8h] BYREF
   __int64 v44; // [rsp+A8h] [rbp-E0h] BYREF
   __int64 v45; // [rsp+B0h] [rbp-D8h] BYREF
   UNICODE_STRING v46; // [rsp+B8h] [rbp-D0h] BYREF

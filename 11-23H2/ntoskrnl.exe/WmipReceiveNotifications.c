@@ -20,7 +20,7 @@
  *     WmipCopyFromEventQueues
  */
 
-__int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a3)
+__int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, IRP *a3)
 {
   unsigned int v3; // r15d
   __int64 v4; // r13
@@ -46,13 +46,13 @@ __int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a
   PVOID *v27; // rbx
   __int64 v28; // rdi
   unsigned int v29; // ecx
-  __int64 v30; // rcx
+  union _IRP::$66699B8BF83DC91F51A70E4C6E3F33A6 *p_Tail; // rcx
   unsigned int v31; // r9d
   _KEVENT **v32; // rdx
-  _KEVENT *v33; // rax
-  __int64 *p_WaitListHead; // rax
-  __int64 **v35; // r8
-  __int64 v36; // rax
+  struct _LIST_ENTRY *v33; // rax
+  struct _LIST_ENTRY *v34; // rax
+  struct _LIST_ENTRY *Blink; // r8
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   bool v37; // bl
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // cl
@@ -71,7 +71,7 @@ __int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a
   __int64 v52; // [rsp+68h] [rbp-98h]
   unsigned int v53; // [rsp+70h] [rbp-90h]
   unsigned int v54; // [rsp+74h] [rbp-8Ch]
-  _DWORD *v55; // [rsp+78h] [rbp-88h]
+  unsigned int *v55; // [rsp+78h] [rbp-88h]
   PVOID Object; // [rsp+80h] [rbp-80h] BYREF
   __int64 v57; // [rsp+88h] [rbp-78h]
   unsigned __int64 v58; // [rsp+90h] [rbp-70h]
@@ -192,7 +192,7 @@ LABEL_12:
   {
     v21 = (__int64 *)Pool2;
     v22 = v3;
-    v55 = Pool2;
+    v55 = (unsigned int *)Pool2;
     v52 = v3;
     do
     {
@@ -204,7 +204,7 @@ LABEL_12:
       }
       v21 += 2;
       --v22;
-      v55 = v21;
+      v55 = (unsigned int *)v21;
       v52 = v22;
     }
     while ( v22 );
@@ -212,47 +212,47 @@ LABEL_12:
   }
   if ( !((unsigned __int8)v46 | (unsigned __int8)v45) )
   {
-    v30 = a3 + 120;
+    p_Tail = &a3->Tail;
     v31 = 0;
     *(_QWORD *)&LockHandle.OldIrql = 0LL;
-    *(_QWORD *)(a3 + 128) = a3 + 120;
-    *(_QWORD *)(a3 + 120) = a3 + 120;
+    a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = &a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry;
+    a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = &a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry;
     LockHandle.LockQueue = 0LL;
     if ( v3 )
     {
       v32 = Pool2;
       do
       {
-        v33 = *v32;
-        *(_QWORD *)&v33[3].Header.Lock = a3;
-        p_WaitListHead = (__int64 *)&v33[3].Header.WaitListHead;
-        v35 = *(__int64 ***)(a3 + 128);
-        if ( *v35 != (__int64 *)v30 )
+        v33 = (struct _LIST_ENTRY *)*v32;
+        v33[4].Blink = (struct _LIST_ENTRY *)a3;
+        v34 = v33 + 5;
+        Blink = a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink;
+        if ( (union _IRP::$66699B8BF83DC91F51A70E4C6E3F33A6 *)Blink->Flink != p_Tail )
         {
           __fastfail(3u);
         }
-        *p_WaitListHead = v30;
+        v34->Flink = &p_Tail->Overlay.DeviceQueueEntry.DeviceListEntry;
         ++v31;
-        p_WaitListHead[1] = (__int64)v35;
+        v34->Blink = Blink;
         v32 += 2;
-        *v35 = p_WaitListHead;
-        *(_QWORD *)(a3 + 128) = p_WaitListHead;
+        Blink->Flink = v34;
+        a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = v34;
       }
       while ( v31 < v3 );
     }
-    v36 = *(_QWORD *)(a3 + 184);
+    CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
     v47 = STATUS_PENDING;
     v37 = 0;
-    *(_BYTE *)(v36 + 3) |= 1u;
+    CurrentStackLocation->Control |= 1u;
     KeAcquireInStackQueuedSpinLock(&WmipCancelSpinLock, &LockHandle);
-    _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)&WmipNotificationIrpCancel);
-    if ( *(_BYTE *)(a3 + 68) )
+    _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)WmipNotificationIrpCancel);
+    if ( a3->Cancel )
     {
       WmipClearIrpObjectList(a3);
       v47 = STATUS_CANCELLED;
-      v37 = _InterlockedExchange64((volatile __int64 *)(a3 + 104), 0LL) != 0;
+      v37 = _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, 0LL) != 0;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -276,9 +276,9 @@ LABEL_12:
     __writecr8(OldIrql);
     if ( v37 )
     {
-      *(_QWORD *)(a3 + 56) = 0LL;
-      *(_DWORD *)(a3 + 48) = -1073741536;
-      IofCompleteRequest((PIRP)a3, 0);
+      a3->IoStatus.Information = 0LL;
+      a3->IoStatus.Status = STATUS_CANCELLED;
+      IofCompleteRequest(a3, 0);
     }
     *v6 = 0;
     goto LABEL_45;

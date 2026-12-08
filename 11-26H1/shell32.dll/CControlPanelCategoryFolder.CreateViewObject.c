@@ -79,8 +79,8 @@ __int64 __fastcall CControlPanelCategoryFolder::CreateViewObject(IShellFolder *t
     ppva.psfvcb = (IShellFolderViewCB *)v12;
     QISearch(this, &stru_1805F0140, &GUID_000214e6_0000_0000_c000_000000000046, (void **)&ppva.pshf);
     v10 = SHCreateShellFolderView(&ppva, (IShellView **)ppv);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppva.pshf);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppva.psfvcb);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppva.pshf);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppva.psfvcb);
   }
   return v10;
 }

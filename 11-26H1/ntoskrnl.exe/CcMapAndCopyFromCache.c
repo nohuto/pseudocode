@@ -14,7 +14,7 @@
  */
 
 char __fastcall CcMapAndCopyFromCache(
-        __int64 a1,
+        PFILE_OBJECT a1,
         __int64 a2,
         unsigned int a3,
         char a4,
@@ -25,10 +25,10 @@ char __fastcall CcMapAndCopyFromCache(
         LARGE_INTEGER *a9)
 {
   __int64 v9; // rbx
-  __int64 v10; // rbp
+  PFILE_OBJECT v10; // rbp
   char *v12; // r12
   NTSTATUS v13; // esi
-  __int64 v14; // r14
+  _DWORD *SharedCacheMap; // r14
   int v15; // r13d
   __int64 VirtualAddress; // rax
   __int64 v17; // r15
@@ -45,7 +45,7 @@ char __fastcall CcMapAndCopyFromCache(
   v10 = a1;
   v12 = (char *)Destination;
   v13 = 0;
-  v14 = *(_QWORD *)(*(_QWORD *)(a1 + 40) + 8LL);
+  SharedCacheMap = a1->SectionObjectPointer->SharedCacheMap;
   while ( 1 )
   {
     *(_QWORD *)&v21.AvailableEntryBitmap = 0LL;
@@ -56,11 +56,17 @@ char __fastcall CcMapAndCopyFromCache(
     LODWORD(v21.Thread) = 0;
     v15 = 0;
     v24 = 0;
-    VirtualAddress = CcGetVirtualAddress(v14, v9, (__int64 **)&v21.AvailableEntryBitmap, &v21, 0, v12 == 0LL);
+    VirtualAddress = CcGetVirtualAddress(
+                       (__int64)SharedCacheMap,
+                       v9,
+                       (__int64 **)&v21.AvailableEntryBitmap,
+                       &v21,
+                       0,
+                       v12 == 0LL);
     v17 = *(_QWORD *)&v21.AvailableEntryBitmap;
     LockState = VirtualAddress;
     v21.Entries[0].LockState.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)VirtualAddress;
-    if ( (*(_DWORD *)(v14 + 152) & 8) != 0 )
+    if ( (SharedCacheMap[38] & 8) != 0 )
     {
       if ( !v25 )
       {
@@ -76,7 +82,7 @@ LABEL_19:
     }
     else
     {
-      if ( !CcFetchDataForRead(v10, &v23, a3, v25, &v24, *(__int64 **)&v21.AvailableEntryBitmap, a7, a8, a9) )
+      if ( !CcFetchDataForRead((__int64)v10, &v23, a3, v25, &v24, *(__int64 **)&v21.AvailableEntryBitmap, a7, a8, a9) )
       {
         goto LABEL_18;
       }
@@ -88,15 +94,15 @@ LABEL_19:
     v21.Entries[0].LockState.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)LODWORD(v21.Thread);
     if ( v12 )
     {
-      *(_QWORD *)(*(_QWORD *)(v14 + 512) + 344LL) += LODWORD(v21.Thread);
+      *(_QWORD *)(*((_QWORD *)SharedCacheMap + 64) + 344LL) += LODWORD(v21.Thread);
       if ( v15 )
       {
-        *(_QWORD *)(*(_QWORD *)(v14 + 512) + 352LL) += Thread_low;
+        *(_QWORD *)(*((_QWORD *)SharedCacheMap + 64) + 352LL) += Thread_low;
       }
     }
     else if ( v15 )
     {
-      *(_QWORD *)(*(_QWORD *)(v14 + 512) + 360LL) += LODWORD(v21.Thread);
+      *(_QWORD *)(*((_QWORD *)SharedCacheMap + 64) + 360LL) += LODWORD(v21.Thread);
     }
     if ( (unsigned int)Thread_low > a3 )
     {
@@ -104,7 +110,7 @@ LABEL_19:
     }
     if ( v12 )
     {
-      v13 = CcCopyBytesToUserBuffer(v12, LockState, (unsigned int)Thread_low, (*(_DWORD *)(v14 + 152) & 0x1000) != 0);
+      v13 = CcCopyBytesToUserBuffer(v12, LockState, (unsigned int)Thread_low, (SharedCacheMap[38] & 0x1000) != 0);
       if ( v13 < 0 )
       {
         goto LABEL_19;
@@ -123,12 +129,12 @@ LABEL_19:
   }
   if ( v13 < 0 )
   {
-    CcUpdateSharedCacheMapFlag(v14, 8, 1);
+    CcUpdateSharedCacheMapFlag((__int64)SharedCacheMap, 8, 1);
     RtlRaiseStatus(v13);
   }
-  if ( (*(_DWORD *)(v14 + 152) & 8) != 0 )
+  if ( (SharedCacheMap[38] & 8) != 0 )
   {
-    CcUpdateSharedCacheMapFlag(v14, 8, 0);
+    CcUpdateSharedCacheMapFlag((__int64)SharedCacheMap, 8, 0);
   }
   return 1;
 }

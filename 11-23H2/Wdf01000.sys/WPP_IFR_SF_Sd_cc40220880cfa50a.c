@@ -27,7 +27,7 @@ void __fastcall WPP_IFR_SF_Sd(
   v7 = L"<NULL>";
   v8 = -1LL;
   v10 = 14LL;
-  if ( (*(_DWORD *)&word_1C009FD34 & 0x20000) != 0 && unk_1C009FD31 >= 2u )
+  if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x20000) != 0 && WPP_GLOBAL_WDF_Control[0].Control.Level >= 2u )
   {
     if ( flags )
     {
@@ -56,7 +56,16 @@ void __fastcall WPP_IFR_SF_Sd(
       v11 = 10LL;
       v13 = L"NULL";
     }
-    FxWmiTraceMessage(unk_1C009FD20, 43LL, WPP_FxDeviceKm_cpp_Traceguids, 0x1Bu, v13, v11, &id, 4LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      WPP_FxDeviceKm_cpp_Traceguids,
+      0x1Bu,
+      v13,
+      v11,
+      &id,
+      4LL,
+      0LL);
   }
   if ( flags )
   {

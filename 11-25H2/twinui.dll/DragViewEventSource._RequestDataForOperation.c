@@ -42,8 +42,8 @@ __int64 __fastcall DragViewEventSource::_RequestDataForOperation(
   int v22; // [rsp+28h] [rbp-48h] BYREF
   __int64 v23; // [rsp+30h] [rbp-40h] BYREF
   RTL_SRWLOCK *v24; // [rsp+38h] [rbp-38h] BYREF
-  DragViewEventSource *v25; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v26; // [rsp+48h] [rbp-28h]
+  RTL_SRWLOCK *v25; // [rsp+40h] [rbp-30h] BYREF
+  struct _GUID v26; // [rsp+48h] [rbp-28h]
   int v27; // [rsp+58h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
@@ -118,9 +118,9 @@ LABEL_12:
       }
       v24 = this;
       Microsoft::WRL::ComPtr<DragViewEventSource>::InternalAddRef((__int64 *)&v24, v17);
-      v25 = (DragViewEventSource *)this;
+      v25 = this;
       Microsoft::WRL::ComPtr<DragViewEventSource>::InternalAddRef((__int64 *)&v25, v18);
-      v26 = (__int128)*a3;
+      v26 = *a3;
       v27 = 1;
       v19 = wil::details::RunWhenComplete_IUnknown_Windows::Foundation::IAsyncOperation_IInspectable_______lambda_1e9c5a6bd2abe7350e189927b7debfec___(
               v23,

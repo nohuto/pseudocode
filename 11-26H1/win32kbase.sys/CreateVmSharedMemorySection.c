@@ -37,7 +37,7 @@ __int64 __fastcall CreateVmSharedMemorySection(HANDLE *a1, unsigned int *a2, __i
                    L"\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\SharedMemory$\\");
       if ( appended >= 0 )
       {
-        appended = StringFromGuid(a2, (__int64)&Source);
+        appended = StringFromGuid(a2, &Source);
         if ( appended >= 0 )
         {
           appended = RtlAppendUnicodeStringToString(&Destination, &Source);

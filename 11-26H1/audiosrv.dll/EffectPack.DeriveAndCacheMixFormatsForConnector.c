@@ -477,7 +477,7 @@ LABEL_138:
       }
       if ( !memcmp_0(&Buf1, &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf, 0x10uLL) )
       {
-        wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v55, (__int64)v59);
+        wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v55, v59);
       }
       if ( v62 )
       {
@@ -561,7 +561,7 @@ LABEL_138:
     Block[0] = 0LL;
     Block[1] = 0LL;
     v33 = v54;
-    v34 = (int *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 182, v54);
+    v34 = (int *)gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)((char *)this + 1456), v54);
     if ( CEndpointCharacteristics::AreEnhancementsEnabled(*((CEndpointCharacteristics **)this + 198))
       || (v35 = 0, v33 == eKeywordDetectorConnector) )
     {

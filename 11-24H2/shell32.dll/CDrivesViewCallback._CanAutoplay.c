@@ -12,5 +12,5 @@ __int64 __fastcall CDrivesViewCallback::_CanAutoplay(
         __int64 a3,
         int *a4)
 {
-  return CDrivesViewCallback::_CheckMountPointTasks((__int64)a2, 1, a4);
+  return CDrivesViewCallback::_CheckMountPointTasks(a2, 1, a4);
 }

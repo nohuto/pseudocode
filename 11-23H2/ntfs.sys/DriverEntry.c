@@ -39,7 +39,7 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
   int v2; // ebx
   int v3; // r12d
   _QWORD *v5; // r13
-  int CalloutStack; // edi
+  NTSTATUS CalloutStack; // edi
   unsigned int v7; // r8d
   int v8; // esi
   PVOID PoolWithTag; // rax
@@ -125,7 +125,7 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
   v5 = NtfsReserveStackRead;
   if ( !NtfsFlushReserveStacks )
   {
-    CalloutStack = -1073741670;
+    CalloutStack = STATUS_INSUFFICIENT_RESOURCES;
     if ( !NtfsStatusDebugFlags )
     {
 LABEL_33:
@@ -247,7 +247,7 @@ LABEL_6:
   Source2 = PoolWithTag;
   if ( !PoolWithTag )
   {
-    CalloutStack = -1073741670;
+    CalloutStack = STATUS_INSUFFICIENT_RESOURCES;
     if ( !NtfsStatusDebugFlags )
     {
       goto LABEL_33;
@@ -335,7 +335,7 @@ LABEL_6:
                                     'JftN');
   if ( !NtfsRegistryPath.Buffer )
   {
-    CalloutStack = -1073741670;
+    CalloutStack = STATUS_INSUFFICIENT_RESOURCES;
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000009A, 0x1A0461u);
@@ -651,10 +651,10 @@ LABEL_6:
   {
     if ( !NtfsStatusDebugFlags
       || (unsigned int)CalloutStack >= 0xFFFFFFED
-      || CalloutStack == -1073741802
+      || CalloutStack == STATUS_MORE_PROCESSING_REQUIRED
       || (unsigned int)(CalloutStack + 2147483643) <= 1
-      || CalloutStack == -1073741807
-      || CalloutStack == -1073741608 )
+      || CalloutStack == STATUS_END_OF_FILE
+      || CalloutStack == STATUS_CANT_WAIT )
     {
       goto LABEL_166;
     }
@@ -728,7 +728,7 @@ LABEL_6:
   qword_1C00A8048 = v36;
   if ( !v36 )
   {
-    CalloutStack = -1073741670;
+    CalloutStack = STATUS_INSUFFICIENT_RESOURCES;
     if ( !NtfsStatusDebugFlags )
     {
       goto LABEL_166;
@@ -763,7 +763,7 @@ LABEL_166:
   qword_1C00A8160 = ExAllocateTimer((PEXT_CALLBACK)NtfsUsnTimeOutDpc, 0LL, 8u);
   if ( !qword_1C00A8160 )
   {
-    CalloutStack = -1073741670;
+    CalloutStack = STATUS_INSUFFICIENT_RESOURCES;
     if ( !NtfsStatusDebugFlags )
     {
       goto LABEL_166;

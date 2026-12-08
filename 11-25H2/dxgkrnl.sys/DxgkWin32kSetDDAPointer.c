@@ -32,8 +32,8 @@ __int64 __fastcall DxgkWin32kSetDDAPointer(__int64 a1, const struct _DXGKARG_SET
   struct DISPLAY_SOURCE *PrimaryDisplaySource; // r13
   const struct _DXGKARG_SETPOINTERSHAPE *RetainedDDACursorShape; // rbx
   int v5; // r14d
-  unsigned int Width; // ecx
-  unsigned int Height; // edx
+  UINT Width; // ecx
+  UINT Height; // edx
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
   struct DXGSESSIONDATA *v10; // rdi

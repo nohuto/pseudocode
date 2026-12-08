@@ -15,9 +15,9 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRe
 {
   __int64 v3; // r11
   __int64 v4; // r10
-  __int64 v5; // rax
+  ULONGLONG Ptr; // rax
   __int64 v6; // r9
-  __int64 *v7; // rcx
+  ULONGLONG *v7; // rcx
   _QWORD *v8; // r8
   _QWORD *v9; // rax
   __int64 v10; // rax
@@ -27,9 +27,9 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRe
   __int64 v15; // rdi
   _BYTE *v16; // rdx
   __int64 v17; // rcx
-  __int64 v18; // [rsp+38h] [rbp+10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+38h] [rbp+10h] BYREF
 
-  v18 = a2;
+  v18.Ptr = a2;
   std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v18);
   v4 = *(_QWORD *)(v3 + 16);
   if ( !*(_BYTE *)(*(_QWORD *)v3 + 25LL) )
@@ -40,46 +40,46 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRe
     }
     else
     {
-      v5 = v18;
-      v4 = *(_QWORD *)(v18 + 16);
-      if ( v18 != v3 )
+      Ptr = v18.Ptr;
+      v4 = *(_QWORD *)(v18.Ptr + 16);
+      if ( v18.Ptr != v3 )
       {
-        *(_QWORD *)(*(_QWORD *)v3 + 8LL) = v18;
-        *(_QWORD *)v5 = *(_QWORD *)v3;
-        if ( v5 == *(_QWORD *)(v3 + 16) )
+        *(_QWORD *)(*(_QWORD *)v3 + 8LL) = v18.Ptr;
+        *(_QWORD *)Ptr = *(_QWORD *)v3;
+        if ( Ptr == *(_QWORD *)(v3 + 16) )
         {
-          v6 = v5;
+          v6 = Ptr;
         }
         else
         {
-          v6 = *(_QWORD *)(v5 + 8);
+          v6 = *(_QWORD *)(Ptr + 8);
           if ( !*(_BYTE *)(v4 + 25) )
           {
             *(_QWORD *)(v4 + 8) = v6;
           }
           *(_QWORD *)v6 = v4;
-          *(_QWORD *)(v5 + 16) = *(_QWORD *)(v3 + 16);
-          *(_QWORD *)(*(_QWORD *)(v3 + 16) + 8LL) = v5;
+          *(_QWORD *)(Ptr + 16) = *(_QWORD *)(v3 + 16);
+          *(_QWORD *)(*(_QWORD *)(v3 + 16) + 8LL) = Ptr;
         }
         if ( *(_QWORD *)(*a1 + 8LL) == v3 )
         {
-          *(_QWORD *)(*a1 + 8LL) = v5;
+          *(_QWORD *)(*a1 + 8LL) = Ptr;
         }
         else
         {
-          v7 = *(__int64 **)(v3 + 8);
+          v7 = *(ULONGLONG **)(v3 + 8);
           if ( *v7 == v3 )
           {
-            *v7 = v5;
+            *v7 = Ptr;
           }
           else
           {
-            v7[2] = v5;
+            v7[2] = Ptr;
           }
         }
-        *(_QWORD *)(v5 + 8) = *(_QWORD *)(v3 + 8);
-        v12 = *(_BYTE *)(v5 + 24);
-        *(_BYTE *)(v5 + 24) = *(_BYTE *)(v3 + 24);
+        *(_QWORD *)(Ptr + 8) = *(_QWORD *)(v3 + 8);
+        v12 = *(_BYTE *)(Ptr + 24);
+        *(_BYTE *)(Ptr + 24) = *(_BYTE *)(v3 + 24);
         *(_BYTE *)(v3 + 24) = v12;
         goto LABEL_23;
       }

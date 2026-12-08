@@ -26,24 +26,24 @@ _QWORD *__fastcall wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_p
         _QWORD *a2)
 {
   __int64 (__fastcall ***v2)(__int64, int *, __int64); // rcx
-  __int64 (__fastcall *v4)(__int64, int *, __int64); // rax
+  __int64 (__fastcall *v4)(__int64, GUID *, __int64); // rax
   int Interface; // eax
   int v7; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v2 = *a1;
   *a2 = 0LL;
-  v4 = **v2;
+  v4 = (__int64 (__fastcall *)(__int64, GUID *, __int64))**v2;
   if ( v4 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
                   (__int64)v2,
-                  (int *)&GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5,
+                  &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5,
                   (__int64)a2);
   }
   else
   {
-    Interface = v4((__int64)v2, (int *)&GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5, (__int64)a2);
+    Interface = v4((__int64)v2, &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5, (__int64)a2);
   }
   if ( Interface < 0 )
   {

@@ -15,9 +15,9 @@
  *     xxxSendMessage
  */
 
-__int64 __fastcall xxxAppAdjustDpiCandidateRect(struct tagWND *a1, unsigned __int16 a2, _DWORD *a3, _DWORD *a4)
+__int64 __fastcall xxxAppAdjustDpiCandidateRect(struct tagWND *a1, unsigned __int16 a2, RECT *a3, RECT *a4)
 {
-  __int64 v5; // r13
+  unsigned __int64 v5; // r13
   unsigned int v8; // edi
   __int64 v9; // rdx
   int v10; // r10d
@@ -31,16 +31,15 @@ __int64 __fastcall xxxAppAdjustDpiCandidateRect(struct tagWND *a1, unsigned __in
   __int64 v18; // rax
   __int64 v20; // [rsp+40h] [rbp-58h]
   __int64 v21; // [rsp+48h] [rbp-50h]
-  int v22; // [rsp+60h] [rbp-38h] BYREF
-  int v23; // [rsp+64h] [rbp-34h]
+  void *v22; // [rsp+60h] [rbp-38h] BYREF
 
   v5 = a2;
   v8 = 0;
   if ( IsWindowBroadcastingDpiToChildrenX(a1) )
   {
-    v10 = a3[2] - *a3;
-    v23 = a3[3] - a3[1];
-    v22 = v10;
+    v10 = a3->right - a3->left;
+    HIDWORD(v22) = a3->bottom - a3->top;
+    LODWORD(v22) = v10;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
       || (v11 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -67,10 +66,10 @@ __int64 __fastcall xxxAppAdjustDpiCandidateRect(struct tagWND *a1, unsigned __in
         (GUID *)&WPP_21fc1c1969cc3ad38ca5330f358cc0e0_Traceguids,
         v13,
         v5,
-        v22,
-        v23);
+        (_DWORD)v22,
+        HIDWORD(v22));
     }
-    if ( xxxSendMessage(a1, 740LL, v5, &v22) )
+    if ( xxxSendMessage((_SLIST_HEADER **)a1, 740LL, v5, &v22) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -86,8 +85,8 @@ __int64 __fastcall xxxAppAdjustDpiCandidateRect(struct tagWND *a1, unsigned __in
       if ( v16 || v17 )
       {
         v18 = W32GetUserSessionState(WPP_GLOBAL_Control, v15);
-        LODWORD(v21) = v23;
-        LODWORD(v20) = v22;
+        LODWORD(v21) = HIDWORD(v22);
+        LODWORD(v20) = (_DWORD)v22;
         WPP_RECORDER_AND_TRACE_SF_DD(
           WPP_GLOBAL_Control->Logger,
           v16,
@@ -101,10 +100,10 @@ __int64 __fastcall xxxAppAdjustDpiCandidateRect(struct tagWND *a1, unsigned __in
           v21);
       }
       v8 = 1;
-      a4[1] = a3[1];
-      *a4 = *a3;
-      a4[2] = v22 + *a3;
-      a4[3] = v23 + a3[1];
+      a4->top = a3->top;
+      a4->left = a3->left;
+      a4->right = (_DWORD)v22 + a3->left;
+      a4->bottom = HIDWORD(v22) + a3->top;
     }
   }
   return v8;

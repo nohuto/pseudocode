@@ -58,7 +58,7 @@ __int64 __fastcall VrpPostOpenOrCreate(__int64 *a1, void *a2)
   PVOID OldContext; // [rsp+30h] [rbp-59h] BYREF
   __int64 v41; // [rsp+38h] [rbp-51h]
   GUID ActivityId; // [rsp+40h] [rbp-49h] BYREF
-  _BYTE v43[32]; // [rsp+50h] [rbp-39h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v43[2]; // [rsp+50h] [rbp-39h] BYREF
   int *v44; // [rsp+70h] [rbp-19h]
   __int64 v45; // [rsp+78h] [rbp-11h]
   __int64 v46; // [rsp+80h] [rbp-9h]
@@ -220,7 +220,13 @@ LABEL_63:
       v45 = 2LL;
       LODWORD(OldContext) = v16;
       v50 = 4LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E0A6B0, &dword_14005AD5C, &ActivityId, 0LL, 5, v43);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E0A6B0,
+        (unsigned __int8 *)&dword_14005AD5C,
+        &ActivityId,
+        0LL,
+        5u,
+        v43);
     }
     if ( v5 )
     {
@@ -285,7 +291,13 @@ LABEL_31:
         v45 = 2LL;
         LODWORD(OldContext) = v16;
         v50 = 4LL;
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140E0A6B0, byte_14005AE95, &ActivityId, 0LL, 5, v43);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140E0A6B0,
+          (unsigned __int8 *)byte_14005AE95,
+          &ActivityId,
+          0LL,
+          5u,
+          v43);
       }
     }
     else

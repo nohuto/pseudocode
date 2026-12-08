@@ -31,7 +31,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
   unsigned __int64 v2; // rbp
   __int64 v3; // r13
   ULONG_PTR v4; // r12
-  unsigned __int64 v5; // r15
+  ULONG_PTR v5; // r15
   unsigned __int64 v6; // rbx
   int v7; // edx
   unsigned __int64 v8; // rbx
@@ -53,7 +53,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
   __int64 v24; // rax
   __int64 v25; // rax
   _KLOCK_QUEUE_HANDLE *v26; // r8
-  _QWORD *v27; // rax
+  struct _KLOCK_ENTRY *v27; // rax
   __int64 v28; // rcx
   _KPROCESS *v29; // rax
   unsigned __int64 KernelWaitTime; // rcx
@@ -81,7 +81,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
   int v52; // ecx
   __int64 v53; // rax
   unsigned __int64 v54; // rax
-  volatile signed __int64 *v55; // rdx
+  signed __int64 *v55; // rdx
   signed __int64 i; // rcx
   char v57; // si
   __int64 v58; // rcx
@@ -143,7 +143,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
         LOBYTE(v9) = 2;
         KiRaiseIrqlProcessIrqlFlags(v14, v9);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         _m_prefetchw(v12);
         v15 = *v12 & 0x7FFFFFFF;
@@ -205,9 +205,9 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
       CurrentPrcb->SelfmapLockHandle[v25].LockQueue.Lock = (unsigned __int64 *volatile)v23;
       v26 = &CurrentPrcb->SelfmapLockHandle[v25];
       v26->LockQueue.Next = 0LL;
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v27 = (_QWORD *)_InterlockedExchange64(v23, (__int64)v26);
+        v27 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v23, (__int64)v26);
         if ( v27 )
         {
           KxWaitForLockOwnerShip((__int64)v26, v27);
@@ -239,7 +239,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL));
+                KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL));
                 v34 = *v35;
               }
               while ( (((unsigned __int32)*v35 >> v33) & 1) != 0 );
@@ -297,7 +297,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL));
+                KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL));
                 v19 = *(_QWORD *)v8;
               }
               while ( (*(_QWORD *)v8 & 0x1000000000000000LL) != 0 );
@@ -371,8 +371,7 @@ signed __int64 __fastcall MiAcquireCachedPageLocks(__int64 a1, ULONG_PTR a2)
       }
       if ( v41 )
       {
-        v39 = (v39 >> 18) & 7;
-        v41 += 40LL * (unsigned int)v39;
+        v41 += 40 * ((v39 >> 18) & 7);
       }
     }
     else
@@ -483,7 +482,7 @@ LABEL_87:
     }
     v58 = (*(_QWORD *)(v49 + 40) >> 43) & 0x3FFLL;
     v59 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v58);
-    if ( !v57 || (unsigned int)MiChargeCommit(*((_QWORD *)qword_140E2EF88 + v58), 1LL, 4LL, v39) )
+    if ( !v57 || (unsigned int)MiChargeCommit(*((ULONG_PTR **)qword_140E2EF88 + v58), 1uLL, 4) )
     {
       if ( v59 == &MiSystemPartition )
       {
@@ -546,7 +545,7 @@ LABEL_105:
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL));
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL));
         }
         while ( *(__int64 *)(v49 + 24) < 0 );
       }
@@ -566,7 +565,7 @@ LABEL_105:
         if ( v54 < 0xFFFF800000000000uLL
           || (result = ((v54 >> 39) & 0x1FF) - 256, *((_BYTE *)&MiState + result + 46320) != 4) )
         {
-          v55 = (volatile signed __int64 *)(*(_QWORD *)(v49 + 8) | 0x8000000000000000uLL);
+          v55 = (signed __int64 *)(*(_QWORD *)(v49 + 8) | 0x8000000000000000uLL);
           result = *v55;
           if ( (*v55 & 0x20) == 0 )
           {
@@ -595,7 +594,7 @@ LABEL_105:
 LABEL_76:
     MiReleaseCachedPageLocks(v3);
     v5 = a2;
-    MmAccessFault(2, a2);
+    MmAccessFault(2uLL, a2, 0, 0LL);
     v4 = *(_QWORD *)(((unsigned __int64)&v68 & 0xFFFFFFFFFFFFFFC0uLL) + 8);
   }
 }

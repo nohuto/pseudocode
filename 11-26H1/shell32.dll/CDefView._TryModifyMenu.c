@@ -54,7 +54,7 @@ __int64 __fastcall CDefView::_TryModifyMenu(
       ItemObject = (**(__int64 (__fastcall ***)(__int64, const struct _GUID *, void **))v13)(v13, a4, a5);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v14);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v14);
 LABEL_4:
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
     if ( ItemObject >= 0 )

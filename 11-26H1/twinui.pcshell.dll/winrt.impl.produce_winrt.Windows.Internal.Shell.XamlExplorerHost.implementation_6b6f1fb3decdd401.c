@@ -28,7 +28,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
       *(_BYTE *)(v2 + 104) = 1;
       SetWindowSubclass(
         *(HWND *)(v2 + 80),
-        winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow_WASDK::s_WndProc,
+        (SUBCLASSPROC)winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow_WASDK::s_WndProc,
         0LL,
         v2);
     }

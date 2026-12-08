@@ -16,13 +16,12 @@
 __int64 __fastcall MiDeleteEnclavePage(unsigned __int64 a1, int a2)
 {
   int v2; // esi
-  __int64 v3; // rdi
+  ULONG_PTR v3; // rdi
   __int64 v4; // rbx
   unsigned __int8 CurrentIrql; // si
   int v6; // r10d
-  __int64 v7; // rdx
   __int64 result; // rax
-  unsigned int v9; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+58h] [rbp+10h] BYREF
 
   v2 = a2;
   v3 = (*(_QWORD *)a1 >> 12) & 0xFFFFFFFFFFLL;
@@ -35,12 +34,12 @@ __int64 __fastcall MiDeleteEnclavePage(unsigned __int64 a1, int a2)
   if ( v2 )
   {
     CurrentIrql = 17;
-    v9 = 0;
+    v8.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v9);
+        KeYieldProcessorEx(&v8);
       }
       while ( *(__int64 *)(v4 + 24) < 0 );
     }
@@ -57,12 +56,12 @@ __int64 __fastcall MiDeleteEnclavePage(unsigned __int64 a1, int a2)
       LOBYTE(a2) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
     }
-    v9 = 0;
+    v8.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v9);
+        KeYieldProcessorEx(&v8);
       }
       while ( *(__int64 *)(v4 + 24) < 0 );
     }
@@ -79,15 +78,14 @@ __int64 __fastcall MiDeleteEnclavePage(unsigned __int64 a1, int a2)
   *(_DWORD *)(v4 + 32) = v6 & 0xFFEFFFFF;
   *(_QWORD *)(v4 + 24) = (*(_QWORD *)(v4 + 24) - 1LL) ^ (*(_QWORD *)(v4 + 24) ^ (*(_QWORD *)(v4 + 24) - 1LL)) & 0xC000000000000000uLL;
   *(_DWORD *)(v4 + 32) &= 0xFFFF0000;
-  MiInsertPageInFreeOrZeroedList(v3, 256LL);
+  MiInsertPageInFreeOrZeroedList(v3, 256);
   result = 0x7FFFFFFFFFFFFFFFLL;
   _InterlockedAnd64((volatile signed __int64 *)(v4 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( CurrentIrql < 2u )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v7) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

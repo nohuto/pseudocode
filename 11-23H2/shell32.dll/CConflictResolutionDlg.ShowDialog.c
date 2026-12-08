@@ -44,7 +44,7 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
   int v16; // eax
   HLOCAL v18; // [rsp+30h] [rbp-D0h] BYREF
   HLOCAL hMem; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v20[6]; // [rsp+40h] [rbp-C0h] BYREF
+  struct CONFIRM_CONFLICT_ITEM v20; // [rsp+40h] [rbp-C0h] BYREF
   TASKDIALOGCONFIG pTaskConfig; // [rsp+70h] [rbp-90h] BYREF
   int pnButton; // [rsp+110h] [rbp+10h] BYREF
   BOOL pfVerificationFlagChecked; // [rsp+114h] [rbp+14h] BYREF
@@ -61,13 +61,18 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
     {
       if ( *((_DWORD *)a1 + 3) == 6 )
       {
-        inited = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, __int64 *))a2->lpVtbl->GetItem)(
+        inited = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, struct CONFIRM_CONFLICT_ITEM *))a2->lpVtbl->GetItem)(
                    a2,
                    0LL,
-                   v20);
+                   &v20);
         if ( inited >= 0 )
         {
-          inited = SHFormatResMessageArgAlloc(g_hinst, 0x4285u, (WCHAR *)&v18, v20[1], v20[2]);
+          inited = SHFormatResMessageArgAlloc(
+                     g_hinst,
+                     0x4285u,
+                     (WCHAR *)&v18,
+                     v20.pszOriginalName,
+                     v20.pszAlternateName);
           if ( inited >= 0 )
           {
             hMem = 0LL;
@@ -79,8 +84,8 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
             pTaskConfig.dwCommonButtons = 6;
             pTaskConfig.pszWindowTitle = (PCWSTR)17028;
             pTaskConfig.pszMainInstruction = (PCWSTR)v18;
-            if ( (*(int (__fastcall **)(__int64, __int64, LPCDLGTEMPLATEW *))(*(_QWORD *)v20[0] + 48LL))(
-                   v20[0],
+            if ( ((int (__fastcall *)(IShellItem2 *, __int64, LPCDLGTEMPLATEW *))v20.pShellItem->lpVtbl->GetAttributes)(
+                   v20.pShellItem,
                    541065216LL,
                    &hDialogTemplate) < 0
               || (pTaskConfig.pszContent = (PCWSTR)17041, (_DWORD)hDialogTemplate != 0x20000000) )
@@ -129,7 +134,7 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
             LocalFree(hMem);
             LocalFree(v18);
           }
-          FreeConfirmConflictItem(v20);
+          FreeConfirmConflictItem(&v20);
         }
       }
       else

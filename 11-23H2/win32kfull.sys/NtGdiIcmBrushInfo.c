@@ -26,7 +26,7 @@ __int64 __fastcall NtGdiIcmBrushInfo(
   unsigned int *v15; // rcx
   unsigned int BitmapBitsSize; // eax
   unsigned int v17; // r11d
-  ULONG64 v18; // rdx
+  unsigned __int64 v18; // rdx
   unsigned int *v19; // rdx
   struct tagBITMAPINFO *v20; // rax
   __int64 v21; // r8
@@ -145,7 +145,7 @@ __int64 __fastcall NtGdiIcmBrushInfo(
         v15 = (unsigned int *)MmUserProbeAddress;
       }
       v25 = *v15;
-      BitmapBitsSize = GreGetBitmapBitsSize(result);
+      BitmapBitsSize = GreGetBitmapBitsSize((struct tagBITMAPINFO *)result);
       if ( BitmapBitsSize && BitmapBitsSize <= v17 )
       {
         if ( (a4 & 3) != 0 )

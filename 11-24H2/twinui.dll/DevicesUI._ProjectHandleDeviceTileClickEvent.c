@@ -36,23 +36,19 @@ void __fastcall DevicesUI::_ProjectHandleDeviceTileClickEvent(
   int v14; // esi
   volatile signed __int32 *v15[42]; // [rsp+30h] [rbp-178h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
-      0x18u,
-      (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids,
-      a5 + 8);
+    WPP_SF_S(WPP_GLOBAL_Control[2].Logger, 0x18u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, a5 + 8);
   }
   if ( DevicesUI::_ShouldInitiateRePairForTappedProjectDevice((DevicesUI *)this, a5 + 8) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x19u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x19u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
     }
     DevicesUI::_BeginProjectDeviceRePair(this, (wchar_t *)a5 + 8);
   }
@@ -65,11 +61,11 @@ void __fastcall DevicesUI::_ProjectHandleDeviceTileClickEvent(
     }
     if ( v8 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Au, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x1Au, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
       }
       v9 = 0;
       v10 = CcdGetDisplayProjectionMode() - 1;
@@ -103,9 +99,9 @@ void __fastcall DevicesUI::_ProjectHandleDeviceTileClickEvent(
       wil::ActivityBase<DisplayLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<DisplayLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v15);
       v15[0] = (volatile signed __int32 *)&DisplayTelemetry::TopologyChangeActivity::`vftable';
       DisplayTelemetry::TopologyChangeActivity::StartActivity((DisplayTelemetry::TopologyChangeActivity *)v15);
-      v14 = (*(__int64 (__fastcall **)(const unsigned __int16 *, char *))(*(_QWORD *)this[93] + 112LL))(
+      v14 = (*(__int64 (__fastcall **)(const unsigned __int16 *, const wchar_t *))(*(_QWORD *)this[93] + 112LL))(
               this[93],
-              (char *)a5 + 16);
+              a5 + 8);
       if ( v14 >= 0 )
       {
         DevicesUI::_HandleProjectConnectionChanged((DevicesUI *)this);
@@ -116,11 +112,11 @@ void __fastcall DevicesUI::_ProjectHandleDeviceTileClickEvent(
         v14);
       DisplayTelemetry::TopologyChangeActivity::~TopologyChangeActivity(v15);
     }
-    else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+           && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Bu, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x1Bu, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
     }
   }
 }

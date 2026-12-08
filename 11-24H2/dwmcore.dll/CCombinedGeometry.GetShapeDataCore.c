@@ -20,7 +20,7 @@ __int64 __fastcall CCombinedGeometry::GetShapeDataCore(
   CGeometry *v8; // rcx
   CGeometry *v9; // rcx
   signed __int32 v10; // eax
-  struct CShape *v11; // rbx
+  CRectanglesShape *v11; // rbx
   signed __int32 ShapeData; // eax
   signed __int32 v14; // eax
   CRectanglesShape *v15; // [rsp+30h] [rbp-20h] BYREF

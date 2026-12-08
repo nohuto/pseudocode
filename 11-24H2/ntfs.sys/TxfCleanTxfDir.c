@@ -273,7 +273,7 @@ LABEL_27:
       }
       else
       {
-        NtfsDecodeFileObject(a1, (__int64)FileObject, &v39, &v48, &v53, v54, 1);
+        NtfsDecodeFileObject(a1, FileObject, &v39, &v48, &v53, v54, 1);
         if ( *((_BYTE *)v8 + 24) )
         {
           v26 = v48;

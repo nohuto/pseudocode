@@ -17,7 +17,7 @@ void __fastcall RmpCpuSetManagerReleaseClientContext(struct _RM_CPU_SET_CLIENT_C
   struct _RM_CPU_SET_MANAGER *v1; // rsi
   _QWORD *i; // rdi
   _QWORD *j; // rdi
-  _QWORD *v5; // rcx
+  _LIST_ENTRY *v5; // rcx
 
   v1 = *(struct _RM_CPU_SET_MANAGER **)a1;
   for ( i = (_QWORD *)((char *)a1 + 24); (_QWORD *)*i != i; RmpCpuSetManagerReleaseAllocation((_QWORD *)(*i - 64LL)) )

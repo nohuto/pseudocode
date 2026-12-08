@@ -15,47 +15,49 @@ NTSTATUS __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,
         __int64 a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6)
+        __int64 a6,
+        __int64 a7,
+        __int64 a8)
 {
   NTSTATUS result; // eax
   unsigned __int8 AggregateFieldTypes; // al
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+30h] [rbp-39h] BYREF
-  unsigned int v9; // [rsp+40h] [rbp-29h]
+  unsigned int v11; // [rsp+40h] [rbp-29h]
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+50h] [rbp-19h] BYREF
-  unsigned __int8 *v11; // [rsp+60h] [rbp-9h]
-  int v12; // [rsp+68h] [rbp-1h]
-  int v13; // [rsp+6Ch] [rbp+3h]
-  __int64 v14; // [rsp+70h] [rbp+7h]
-  int v15; // [rsp+78h] [rbp+Fh]
-  int v16; // [rsp+7Ch] [rbp+13h]
-  __int64 v17; // [rsp+80h] [rbp+17h]
-  int v18; // [rsp+88h] [rbp+1Fh]
-  int v19; // [rsp+8Ch] [rbp+23h]
-  __int64 v20; // [rsp+90h] [rbp+27h]
-  int v21; // [rsp+98h] [rbp+2Fh]
-  int v22; // [rsp+9Ch] [rbp+33h]
+  unsigned __int8 *v13; // [rsp+60h] [rbp-9h]
+  int v14; // [rsp+68h] [rbp-1h]
+  int v15; // [rsp+6Ch] [rbp+3h]
+  __int64 v16; // [rsp+70h] [rbp+7h]
+  int v17; // [rsp+78h] [rbp+Fh]
+  int v18; // [rsp+7Ch] [rbp+13h]
+  __int64 v19; // [rsp+80h] [rbp+17h]
+  int v20; // [rsp+88h] [rbp+1Fh]
+  int v21; // [rsp+8Ch] [rbp+23h]
+  __int64 v22; // [rsp+90h] [rbp+27h]
+  int v23; // [rsp+98h] [rbp+2Fh]
+  int v24; // [rsp+9Ch] [rbp+33h]
 
-  v22 = 0;
-  v19 = 0;
-  v16 = 0;
-  v20 = a6;
-  v17 = a5;
-  v18 = 4;
-  v15 = 4;
+  v24 = 0;
+  v21 = 0;
+  v18 = 0;
+  v22 = a6;
+  v19 = a5;
+  v20 = 4;
+  v17 = 4;
   *(_DWORD *)&EventDescriptor.Id = *a2 << 24;
   *(_DWORD *)&EventDescriptor.Level = *(unsigned __int16 *)(a2 + 1);
   EventDescriptor.Keyword = *(_QWORD *)(a2 + 3);
   UserData.Ptr = (ULONGLONG)off_1C027E3E0;
-  v21 = 8;
-  v14 = a4;
+  v23 = 8;
+  v16 = a4;
   UserData.Size = *(unsigned __int16 *)off_1C027E3E0;
-  v12 = *(unsigned __int16 *)(a2 + 11);
-  v11 = a2 + 11;
+  v14 = *(unsigned __int16 *)(a2 + 11);
+  v13 = a2 + 11;
   UserData.Reserved = 2;
-  v13 = 1;
-  v9 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
+  v15 = 1;
+  v11 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
   result = STATUS_INVALID_PARAMETER;
-  if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1C027E400 == TlgAggregateInternalRegisteredProviderEtwCallback )
+  if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1C027E400 == TlgAggregateInternalRegisteredProviderEtwCallback )
   {
     AggregateFieldTypes = ExtractAggregateFieldTypes(
                             (__int64)TlgAggregateInternalRegisteredProviderEtwCallback,

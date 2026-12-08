@@ -23,7 +23,7 @@ __int64 *__fastcall std::vector<std::pair<CVisual const *,CVisualTreePath const>
   __int64 *v2; // rbx
   __int64 **v3; // r13
   _OWORD *v4; // rsi
-  __int128 *v5; // r15
+  __int64 v5; // r15
   __int128 *v6; // r14
   unsigned __int64 v7; // rdi
   _OWORD *v8; // r12
@@ -64,9 +64,9 @@ __int64 *__fastcall std::vector<std::pair<CVisual const *,CVisualTreePath const>
   v2[3] = (__int64)(v2 + 8);
   v2[1] = (__int64)(v2 + 4);
   v2[2] = (__int64)(v2 + 4);
-  v5 = (__int128 *)a2[2];
+  v5 = a2[2];
   v6 = (__int128 *)a2[1];
-  v7 = v5 - v6;
+  v7 = (v5 - (__int64)v6) >> 4;
   v28 = v7;
   if ( v7 > 2 )
   {
@@ -138,7 +138,7 @@ __int64 *__fastcall std::vector<std::pair<CVisual const *,CVisualTreePath const>
     v2 = v30;
   }
   v2[2] += 16 * v7;
-  while ( v6 != v5 )
+  while ( v6 != (__int128 *)v5 )
   {
     v13 = *v6++;
     *v8++ = v13;

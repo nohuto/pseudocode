@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::emplace<std::wstring &,std::shared_ptr<PenWorkspace::Discover::AppUsageData> &>(
         _QWORD *a1,
-        __int64 a2,
+        HSTRING_HEADER *a2,
         _QWORD *a3,
         _QWORD *a4)
 {
@@ -54,8 +54,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Pen
     v10);
   if ( *((_QWORD *)&v16 + 1) )
   {
-    *(_QWORD *)a2 = *((_QWORD *)&v16 + 1);
-    *(_BYTE *)(a2 + 8) = 0;
+    a2->Reserved.Reserved1 = (PVOID)*((_QWORD *)&v16 + 1);
+    a2->Reserved.Reserved2[8] = 0;
   }
   else
   {
@@ -89,12 +89,12 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Pen
                          (__int64)(v13 + 2),
                          v10);
     }
-    *(_QWORD *)a2 = std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::_Insert_new_node_before(
-                      a1,
-                      v10,
-                      v16,
-                      v13);
-    *(_BYTE *)(a2 + 8) = 1;
+    a2->Reserved.Reserved1 = std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::_Insert_new_node_before(
+                               a1,
+                               v10,
+                               v16,
+                               v13);
+    a2->Reserved.Reserved2[8] = 1;
   }
-  return a2;
+  return (__int64)a2;
 }

@@ -29,9 +29,9 @@ NTSTATUS __fastcall ExpConvertSignatureName(
   int v12; // r12d
   wchar_t *Pool2; // rax
   WCHAR *v14; // rdi
-  NTSTATUS v15; // r12d
-  int OutputNT; // eax
-  int v17; // ebx
+  int v15; // r12d
+  NTSTATUS OutputNT; // eax
+  NTSTATUS v17; // ebx
   __int64 v18; // [rsp+20h] [rbp-69h]
   char v19[8]; // [rsp+40h] [rbp-49h] BYREF
   int v20; // [rsp+48h] [rbp-41h] BYREF
@@ -101,7 +101,7 @@ NTSTATUS __fastcall ExpConvertSignatureName(
       {
         if ( a1 != 1 )
         {
-          v17 = -1073741811;
+          v17 = STATUS_INVALID_PARAMETER;
           goto LABEL_26;
         }
         OutputNT = ExpCreateOutputARC((__int64)a2, a3, (const UNICODE_STRING *)P, Src);

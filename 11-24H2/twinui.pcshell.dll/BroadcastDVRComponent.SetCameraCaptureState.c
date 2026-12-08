@@ -29,13 +29,13 @@ __int64 __fastcall BroadcastDVRComponent::SetCameraCaptureState(BroadcastDVRComp
   char v18; // [rsp+40h] [rbp-10h]
   char v19; // [rsp+41h] [rbp-Fh]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  volatile signed __int32 *v21; // [rsp+70h] [rbp+20h] BYREF
+  BroadcastDVRComponent *v21; // [rsp+70h] [rbp+20h] BYREF
 
   if ( !*((_BYTE *)this + 432) || !IsAllowedSku() || !BroadcastDVRComponent::IsMRPInstalled(v8) )
   {
     return 0LL;
   }
-  v21 = (volatile signed __int32 *)this;
+  v21 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v21);
   v17[0] = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)v17);
@@ -44,11 +44,11 @@ __int64 __fastcall BroadcastDVRComponent::SetCameraCaptureState(BroadcastDVRComp
   v19 = a4;
   v9 = *((_DWORD *)this + 60);
   v10 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_7cbe6e2ff7edb54ea653482a2b025563_____lambda_7cbe6e2ff7edb54ea653482a2b025563___(
-          &v21,
+          (volatile signed __int32 **)&v21,
           (__int64)v17);
   v11 = (__int64)*v10;
   *v10 = 0LL;
-  v12 = v21;
+  v12 = (volatile signed __int32 *)v21;
   if ( v21 )
   {
     v21 = 0LL;

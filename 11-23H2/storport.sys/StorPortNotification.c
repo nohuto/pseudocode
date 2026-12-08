@@ -113,28 +113,28 @@ void StorPortNotification(unsigned int a1, __int64 a2, ...)
   __int64 v82; // [rsp+78h] [rbp-50h]
   __int64 retaddr; // [rsp+C8h] [rbp+0h]
   ULONG64 *v85; // [rsp+E0h] [rbp+18h] BYREF
-  va_list va; // [rsp+E0h] [rbp+18h]
-  _PROCESSOR_NUMBER *v87; // [rsp+E8h] [rbp+20h]
-  wchar_t *v88; // [rsp+F0h] [rbp+28h]
-  wchar_t *v89; // [rsp+F8h] [rbp+30h]
-  __int64 v90; // [rsp+100h] [rbp+38h]
-  int *v91; // [rsp+108h] [rbp+40h]
-  __int64 v92; // [rsp+110h] [rbp+48h]
-  void *v93; // [rsp+118h] [rbp+50h]
-  int *v94; // [rsp+120h] [rbp+58h]
+  _PROCESSOR_NUMBER *v86; // [rsp+E8h] [rbp+20h]
+  wchar_t *v87; // [rsp+F0h] [rbp+28h]
+  wchar_t *v88; // [rsp+F8h] [rbp+30h]
+  __int64 v89; // [rsp+100h] [rbp+38h]
+  int *v90; // [rsp+108h] [rbp+40h]
+  __int64 v91; // [rsp+110h] [rbp+48h]
+  void *v92; // [rsp+118h] [rbp+50h]
+  int *v93; // [rsp+120h] [rbp+58h]
   va_list va1; // [rsp+128h] [rbp+60h] BYREF
+  va_list va; // [rsp+E0h] [rbp+18h]
 
   va_start(va1, a2);
   va_start(va, a2);
   v85 = va_arg(va1, ULONG64 *);
-  v87 = va_arg(va1, _PROCESSOR_NUMBER *);
+  v86 = va_arg(va1, _PROCESSOR_NUMBER *);
+  v87 = va_arg(va1, wchar_t *);
   v88 = va_arg(va1, wchar_t *);
-  v89 = va_arg(va1, wchar_t *);
-  v90 = va_arg(va1, _QWORD);
-  v91 = va_arg(va1, int *);
-  v92 = va_arg(va1, _QWORD);
-  v93 = va_arg(va1, void *);
-  v94 = va_arg(va1, int *);
+  v89 = va_arg(va1, _QWORD);
+  v90 = va_arg(va1, int *);
+  v91 = va_arg(va1, _QWORD);
+  v92 = va_arg(va1, void *);
+  v93 = va_arg(va1, int *);
   v2 = (_QWORD *)a2;
   v80 = 0LL;
   v4 = 0LL;
@@ -269,19 +269,19 @@ LABEL_48:
         }
         break;
       case 0x1002u:
-        v13 = v89;
+        v13 = v88;
         if ( v85 )
         {
-          *(_DWORD *)v13 = KeInsertQueueDpc((PRKDPC)v85, v87, v88);
+          *(_DWORD *)v13 = KeInsertQueueDpc((PRKDPC)v85, v86, v87);
         }
         break;
       case 0x1006u:
         if ( StorEtwLoggingEnabled )
         {
           v7 = (__int128 **)v85;
-          if ( v87 )
+          if ( v86 )
           {
-            v8 = v87->Number == 40 ? *(_QWORD *)&v87[24].Group : *(_QWORD *)&v87[12].Group;
+            v8 = v86->Number == 40 ? *(_QWORD *)&v86[24].Group : *(_QWORD *)&v86[12].Group;
             if ( v8 )
             {
               if ( (byte_1C0093A01 & 1) != 0 || (byte_1C0093A03 & 2) != 0 )
@@ -306,7 +306,7 @@ LABEL_48:
         {
           if ( a1 == 4096 )
           {
-            v44 = v87;
+            v44 = v86;
             *v44 = (_PROCESSOR_NUMBER)(unsigned __int8)StorEnablePassiveInitialization((__int64)v2, (__int64)v85);
           }
           else
@@ -342,13 +342,13 @@ LABEL_48:
                 break;
               case 6u:
                 v27 = (__int128 **)v85;
-                v28 = (unsigned int)v87;
+                v28 = (unsigned int)v86;
                 if ( v4 )
                 {
                   if ( (Microsoft_Windows_StorPortEnableBits & 2) != 0 )
                   {
                     v37 = *(_DWORD *)(v4 + 56);
-                    LODWORD(v73) = (_DWORD)v87;
+                    LODWORD(v73) = (_DWORD)v86;
                     LODWORD(Dpc) = v37;
                     McTemplateK0pqq_EtwWriteTransfer(0x1C0000000LL, &EventRequestTimerCall, (__int64)v2, v2, Dpc, v73);
                   }
@@ -385,14 +385,14 @@ LABEL_48:
                 }
                 break;
               case 8u:
-                v38 = (char)v87;
+                v38 = (char)v86;
                 v39 = 0;
                 v40 = v85;
                 v41 = 0;
-                if ( (_BYTE)v87 != 0xFF )
+                if ( (_BYTE)v86 != 0xFF )
                 {
-                  v39 = (char)v88;
-                  v41 = (char)v89;
+                  v39 = (char)v87;
+                  v41 = (char)v88;
                 }
                 if ( v85 )
                 {
@@ -436,7 +436,7 @@ LABEL_48:
               case 0xDu:
                 KeBugCheckEx(0xF7u, 0LL, 0LL, 0LL, 0LL);
               case 0xEu:
-                RaidHandleTraceNotifyType(0x1C0000000LL, (int)v85, v87);
+                RaidHandleTraceNotifyType(0x1C0000000LL, (int)v85, v86);
                 break;
               case 0xFu:
                 StorpGetExtendedTable((__int64)v2, (__int128 **)v85);
@@ -451,9 +451,9 @@ LABEL_48:
         {
           case 0x1001u:
             v46 = v85;
-            if ( v85 && v87 )
+            if ( v85 && v86 )
             {
-              KeInitializeDpc((PRKDPC)v85, (PKDEFERRED_ROUTINE)v87, v2);
+              KeInitializeDpc((PRKDPC)v85, (PKDEFERRED_ROUTINE)v86, v2);
               KeInitializeSpinLock(v46 + 8);
             }
             goto LABEL_37;
@@ -461,8 +461,8 @@ LABEL_48:
             v14 = (__int64 *)*(v2 - 2);
             v15 = 0LL;
             v16 = (int)v85;
-            v17 = v87;
-            v18 = v88;
+            v17 = v86;
+            v18 = v87;
             if ( !v14 )
             {
               goto LABEL_135;
@@ -481,9 +481,9 @@ LABEL_135:
             if ( (unsigned int)((_DWORD)v85 - 2) > 1 )
             {
 LABEL_56:
-              if ( v88 )
+              if ( v87 )
               {
-                *(_DWORD *)v88 = (_DWORD)v85;
+                *(_DWORD *)v87 = (_DWORD)v85;
                 v19 = v16 - 1;
                 if ( v19 )
                 {
@@ -535,20 +535,20 @@ LABEL_56:
           case 0x1005u:
             if ( v4 )
             {
-              v52 = v87;
-              v53 = v89;
-              v54 = v90;
-              v55 = (int)v88;
+              v52 = v86;
+              v53 = v88;
+              v54 = v89;
+              v55 = (int)v87;
               v56 = (int)v85;
-              v57 = v91;
-              v79 = (int)v88;
-              p_Group = v89;
-              v82 = v90;
-              if ( v87 && v87->Group == 1 )
+              v57 = v90;
+              v79 = (int)v87;
+              p_Group = v88;
+              v82 = v89;
+              if ( v86 && v86->Group == 1 )
               {
-                Group = v87[2].Group;
-                Group_high = HIBYTE(v87[2].Group);
-                Number = v87[2].Number;
+                Group = v86[2].Group;
+                Group_high = HIBYTE(v86[2].Group);
+                Number = v86[2].Number;
               }
               else
               {
@@ -560,7 +560,7 @@ LABEL_56:
               if ( (Microsoft_Windows_StorPortEnableBits & 2) != 0 )
               {
                 v61 = *(_DWORD *)(v4 + 56);
-                LODWORD(v77) = (_DWORD)v88;
+                LODWORD(v77) = (_DWORD)v87;
                 LOBYTE(v76) = Number;
                 LOBYTE(v75) = Group_high;
                 LOBYTE(v74) = Group;
@@ -568,7 +568,7 @@ LABEL_56:
                 LODWORD(Dpc) = v61;
                 McTemplateK0pqquuuqpp_EtwWriteTransfer(
                   Number,
-                  (unsigned int)v88,
+                  (unsigned int)v87,
                   0LL,
                   v2,
                   Dpc,
@@ -577,8 +577,8 @@ LABEL_56:
                   v75,
                   v76,
                   v77,
-                  v89,
-                  v90);
+                  v88,
+                  v89);
                 LOBYTE(Number) = v78;
                 v55 = v79;
                 v53 = p_Group;
@@ -623,10 +623,10 @@ LABEL_56:
             }
             goto LABEL_37;
           case 0x1007u:
-            v63 = v88;
-            p_Group = &v87->Group;
+            v63 = v87;
+            p_Group = &v86->Group;
             v79 = 0;
-            if ( v4 && v85 && *(_WORD *)v85 == 1 && ((unsigned __int64)v87 & 0xFFFFFFFFFFFFFFF8uLL) == 0 )
+            if ( v4 && v85 && *(_WORD *)v85 == 1 && ((unsigned __int64)v86 & 0xFFFFFFFFFFFFFFF8uLL) == 0 )
             {
               LOWORD(v79) = *((_WORD *)v85 + 4);
               BYTE2(v79) = *((_BYTE *)v85 + 10);
@@ -676,12 +676,12 @@ LABEL_56:
             goto LABEL_37;
           case 0x1009u:
             v47 = (_KDPC *)v85;
-            v48 = (int)v89;
+            v48 = (int)v88;
             if ( v85 )
             {
-              if ( v87 )
+              if ( v86 )
               {
-                KeInitializeDpc((PRKDPC)v85, (PKDEFERRED_ROUTINE)v87, v88);
+                KeInitializeDpc((PRKDPC)v85, (PKDEFERRED_ROUTINE)v86, v87);
                 if ( v48 )
                 {
                   KeSetImportanceDpc(v47, v48);
@@ -691,12 +691,12 @@ LABEL_56:
             goto LABEL_37;
           case 0x100Au:
             v49 = (_KDPC *)v85;
-            v50 = (char)v89;
+            v50 = (char)v88;
             if ( v85 )
             {
-              if ( v87 )
+              if ( v86 )
               {
-                KeInitializeThreadedDpc((PRKDPC)v85, (PKDEFERRED_ROUTINE)v87, v88);
+                KeInitializeThreadedDpc((PRKDPC)v85, (PKDEFERRED_ROUTINE)v86, v87);
                 if ( v50 )
                 {
                   KeSetImportanceDpc(v49, HighImportance);
@@ -705,22 +705,22 @@ LABEL_56:
             }
             goto LABEL_37;
           case 0x100Bu:
-            if ( v85 && v87 )
+            if ( v85 && v86 )
             {
-              KeSetTargetProcessorDpcEx((PKDPC)v85, v87);
+              KeSetTargetProcessorDpcEx((PKDPC)v85, v86);
             }
             goto LABEL_37;
           case 0x100Cu:
-            if ( v4 && v88 )
+            if ( v4 && v87 )
             {
-              StorpMarkDeviceFailed(v4, (__int64)v85, (int)v87, 0xFFFF, v88, 0, 0LL, 0, 0LL);
+              StorpMarkDeviceFailed(v4, (__int64)v85, (int)v86, 0xFFFF, v87, 0, 0LL, 0, 0LL);
             }
             goto LABEL_37;
           case 0x100Du:
-            v57 = v94;
-            if ( v4 && (_WORD)v88 && v89 )
+            v57 = v93;
+            if ( v4 && (_WORD)v87 && v88 )
             {
-              StorpMarkDeviceFailed(v4, (__int64)v85, (int)v87, (__int16)v88, v89, v90, v91, v92, v93);
+              StorpMarkDeviceFailed(v4, (__int64)v85, (int)v86, (__int16)v87, v88, v89, v90, v91, v92);
               v62 = 0;
             }
             else

@@ -21,7 +21,7 @@ __int64 __fastcall CmGetInstallerClassCompoundFilters(
         unsigned int *a8)
 {
   const DEVPROPKEY *v12; // r14
-  HANDLE v13; // rdx
+  void *v13; // rdx
   __int64 v14; // rcx
   int v15; // eax
   unsigned int *v16; // r12
@@ -95,7 +95,7 @@ LABEL_2:
                                                 a1,
                                                 (__int64)a2,
                                                 Handle,
-                                                (__int64)v12,
+                                                v12,
                                                 a5,
                                                 (__int64)a6,
                                                 v18,

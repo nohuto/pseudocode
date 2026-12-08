@@ -28,7 +28,7 @@ char __fastcall PropertySetHelper::LookupHString<Windows::Foundation::Collection
   v5 = 0;
   *a3 = 0LL;
   v9 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
   v10 = L"PackageFullName";
   v6 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v11, &v10);
   if ( PropertySetHelper::Lookup<Windows::Foundation::Collections::IMapView<HSTRING__ *,IInspectable *>>(
@@ -48,6 +48,6 @@ char __fastcall PropertySetHelper::LookupHString<Windows::Foundation::Collection
     }
     v5 = 1;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
   return v5;
 }

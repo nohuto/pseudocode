@@ -17,11 +17,9 @@ __int64 __fastcall CapabilityUtils::DeviceInterfaceClassGuidFromCapabilitySid(
   int v5; // ebx
   unsigned int v6; // ebx
   UUID *p_Uuid; // rdi
-  __int64 v8; // rcx
+  PVOID Reserved1; // rcx
   RPC_WSTR StringUuid; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+30h] [rbp-30h]
-  __int64 v13; // [rsp+38h] [rbp-28h]
+  HSTRING_HEADER v11; // [rsp+28h] [rbp-38h] BYREF
   UUID Uuid; // [rsp+40h] [rbp-20h] BYREF
 
   *a2 = 0LL;
@@ -42,20 +40,16 @@ __int64 __fastcall CapabilityUtils::DeviceInterfaceClassGuidFromCapabilitySid(
     }
     else
     {
-      v11 = 0LL;
-      v12 = 0LL;
-      v13 = 0LL;
+      memset(&v11, 0, sizeof(v11));
       v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
              &v11,
              L"{%s}",
              StringUuid);
       if ( v5 >= 0 )
       {
-        v8 = v11;
-        v11 = 0LL;
-        v13 = 0LL;
-        v12 = 0LL;
-        *a2 = v8;
+        Reserved1 = v11.Reserved.Reserved1;
+        memset(&v11, 0, sizeof(v11));
+        *a2 = Reserved1;
       }
       RpcStringFreeW(&StringUuid);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);

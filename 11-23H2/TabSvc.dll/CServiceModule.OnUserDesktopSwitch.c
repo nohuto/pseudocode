@@ -24,11 +24,12 @@ void __fastcall CServiceModule::OnUserDesktopSwitch(CServiceModule *this, struct
   _DWORD v12[6]; // [rsp+30h] [rbp-30h] BYREF
   _DWORD v13[6]; // [rsp+48h] [rbp-18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v11 = *((_DWORD *)a2 + 1);
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x79u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnUserDesktopSwitch",
@@ -73,10 +74,11 @@ void __fastcall CServiceModule::OnUserDesktopSwitch(CServiceModule *this, struct
   v13[4] = 0;
   v13[3] = 1;
   CServiceModule::StartPenProcessAsUser((HANDLE *)this, v10, a2, (const struct CPenProcessStartInfo *)v13);
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x7Au,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnUserDesktopSwitch");

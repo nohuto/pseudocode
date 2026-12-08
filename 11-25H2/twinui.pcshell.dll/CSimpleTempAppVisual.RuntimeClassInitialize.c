@@ -45,7 +45,7 @@ __int64 __fastcall CSimpleTempAppVisual::RuntimeClassInitialize(
   }
   *((_QWORD *)this + 5) = v5;
   v8 = *(void (__fastcall **)(struct ITemporaryAppVisual *, GUID *, __int64 *))(*(_QWORD *)a2 + 48LL);
-  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 3);
+  v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 3);
   v8(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v9);
   return 0LL;
 }

@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CImmersiveWindowMe
   CImmersiveWindowMessageService *v2; // rax
   char *v3; // rbx
   int inited; // edi
-  __int64 (__fastcall *v5)(char *, __int64, void **); // rax
+  __int64 (__fastcall *v5)(char *, GUID *, void **); // rax
   int Interface; // eax
 
   *a1 = 0LL;
@@ -43,17 +43,17 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CImmersiveWindowMe
   }
   else
   {
-    v5 = **(__int64 (__fastcall ***)(char *, __int64, void **))v3;
+    v5 = **(__int64 (__fastcall ***)(char *, GUID *, void **))v3;
     if ( v5 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IImmersiveWindowMessageService,IObjectWithWindow,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IImmersiveWindowMessageService,IObjectWithWindow,Microsoft::WRL::FtmBase>::QueryInterface(
                     v3,
-                    (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+                    &GUID_00000000_0000_0000_c000_000000000046,
                     a1);
     }
     else
     {
-      Interface = v5(v3, (__int64)&GUID_00000000_0000_0000_c000_000000000046, a1);
+      Interface = v5(v3, &GUID_00000000_0000_0000_c000_000000000046, a1);
     }
     inited = Interface;
     (*(void (__fastcall **)(char *))(*(_QWORD *)v3 + 16LL))(v3);

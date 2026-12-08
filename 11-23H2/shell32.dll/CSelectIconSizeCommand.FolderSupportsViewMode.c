@@ -16,7 +16,7 @@ char __fastcall CSelectIconSizeCommand::FolderSupportsViewMode(IUnknown **this)
   HRESULT v2; // eax
   int v3; // eax
   bool v4; // zf
-  bool v5; // bl
+  char v5; // bl
   int v7; // [rsp+20h] [rbp-28h]
   void *v8; // [rsp+28h] [rbp-20h] BYREF
   void *ppvOut; // [rsp+30h] [rbp-18h] BYREF

@@ -29,7 +29,7 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
         __int64 a3)
 {
   _WORD *v4; // r15
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // r13
   int v7; // ebx
   winrt::impl::implements_delegate_base **v8; // rax

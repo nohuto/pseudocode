@@ -19,7 +19,7 @@
 PVOID __fastcall TcpCloseTcbWorkQueueRoutine(_QWORD *a1)
 {
   int *v2; // rax
-  __int64 v3; // rbx
+  _QWORD *v3; // rbx
   PVOID result; // rax
   int v5; // ebp
   PKSPIN_LOCK v6; // rsi
@@ -38,15 +38,15 @@ PVOID __fastcall TcpCloseTcbWorkQueueRoutine(_QWORD *a1)
   do
   {
     v2 = (int *)a1[51];
-    v3 = (__int64)(a1 - 87);
+    v3 = a1 - 87;
     a1 = (_QWORD *)*a1;
     if ( !v2 )
     {
       goto LABEL_4;
     }
-    if ( *(_BYTE *)(v3 + 133) )
+    if ( *((_BYTE *)v3 + 133) )
     {
-      v8 = *(__int64 **)(v3 + 32);
+      v8 = (__int64 *)v3[4];
       if ( v8 )
       {
         v9 = *v8;
@@ -56,8 +56,8 @@ PVOID __fastcall TcpCloseTcbWorkQueueRoutine(_QWORD *a1)
         v9 = 0LL;
       }
       CompartmentContext = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, *v2);
-      InetReleasePort(*CompartmentContext, *(_WORD *)(v3 + 116), v3 + 824, v9);
-      if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(v3 + 804) < 0) )
+      InetReleasePort(*CompartmentContext, *((_WORD *)v3 + 58), (__int64)(v3 + 103), v9);
+      if ( dword_140229424 && (!TcpipTraceFiltersExist || *((char *)v3 + 804) < 0) )
       {
         LockHandle.LockQueue = 0LL;
         if ( (unk_1402338A6 & 0x10) != 0 )
@@ -67,7 +67,7 @@ PVOID __fastcall TcpCloseTcbWorkQueueRoutine(_QWORD *a1)
         }
       }
     }
-    else if ( *(_BYTE *)(v3 + 130) )
+    else if ( *((_BYTE *)v3 + 130) )
     {
       v5 = *v2;
       v6 = TcpCompartmentSet;
@@ -83,15 +83,15 @@ PVOID __fastcall TcpCloseTcbWorkQueueRoutine(_QWORD *a1)
         CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v6, v5, 0);
         RtlReleaseScalableReadLock((__int64)v6, v16, v15[0]);
       }
-      InetReleaseWeakReferencePort(**((_QWORD **)CompartmentUnderLock + 4), *(_WORD *)(v3 + 116));
-      if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(v3 + 804) < 0) )
+      InetReleaseWeakReferencePort(**((_QWORD **)CompartmentUnderLock + 4), *((_WORD *)v3 + 58));
+      if ( dword_140229424 && (!TcpipTraceFiltersExist || *((char *)v3 + 804) < 0) )
       {
         LockHandle.LockQueue = 0LL;
         if ( (unk_1402338A6 & 0x10) != 0 )
         {
           LODWORD(v14) = 1;
 LABEL_14:
-          LOWORD(v13) = __ROR2__(*(_WORD *)(v3 + 116), 8);
+          LOWORD(v13) = __ROR2__(*((_WORD *)v3 + 58), 8);
           LockHandle.LockQueue.Lock = 0LL;
           LockHandle.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)v3;
           McTemplateK0phqp_EtwWriteTransfer(
@@ -106,15 +106,15 @@ LABEL_14:
       }
     }
 LABEL_4:
-    if ( *(_BYTE *)(v3 + 131) )
+    if ( *((_BYTE *)v3 + 131) )
     {
-      v10 = *(_QWORD *)(v3 + 64);
+      v10 = v3[8];
       memset(&LockHandle, 0, sizeof(LockHandle));
       v11 = TcpGetAndWriteLockPartition(v10, &LockHandle);
-      TcpRemoveTcbTuple(v3, (__int64)v11);
+      TcpRemoveTcbTuple((__int64)v3, (__int64)v11);
       KeReleaseInStackQueuedSpinLock(&LockHandle);
     }
-    result = TcpDereferenceTcb(v3);
+    result = TcpDereferenceTcb((__int64)v3);
   }
   while ( a1 );
   return result;

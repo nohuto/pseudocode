@@ -35,7 +35,7 @@ __int64 __fastcall LinkNodepRestoreIrqRoutingWorker(__int64 a1, unsigned int a2,
     {
       v15 = *(_DWORD *)(v8 + 32);
       *((_DWORD *)a4 + 2) = v15;
-      a2 = LinkNodepRunSrsAsync(*(_QWORD *)(v8 + 600), v15, (__int64)&LinkNodepRestoreIrqRoutingWorker, (__int64)a4);
+      a2 = LinkNodepRunSrsAsync(*(_QWORD *)(v8 + 600), v15, (__int64)LinkNodepRestoreIrqRoutingWorker, (__int64)a4);
       v12 = a2 == 259;
     }
     else
@@ -46,7 +46,7 @@ __int64 __fastcall LinkNodepRestoreIrqRoutingWorker(__int64 a1, unsigned int a2,
       {
         goto LABEL_5;
       }
-      a2 = AMLIAsyncEvalObject(v9, 0LL, 0, 0LL, &LinkNodepRestoreIrqRoutingWorker, (__int64)a4);
+      a2 = AMLIAsyncEvalObject(v9, 0LL, 0, 0LL, LinkNodepRestoreIrqRoutingWorker, (__int64)a4);
       AMLIDereferenceHandleEx(v10);
       v12 = a2 == 259;
     }

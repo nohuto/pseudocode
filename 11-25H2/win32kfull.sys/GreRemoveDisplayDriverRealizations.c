@@ -66,7 +66,7 @@ void __fastcall GreRemoveDisplayDriverRealizations(__int64 a1, __int64 a2)
   if ( a1 )
   {
     v28 = a1;
-    v3 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96);
+    v3 = *(_QWORD *)(W32GetSessionState(a1) + 96);
     GrepAcquirePushLockCommon<0,1,void (*)(W32_PUSH_LOCK *,unsigned long)>(v4, (unsigned __int64 *)(v3 + 13496));
     v6 = Gre::Base::Globals(v5);
     v29 = v6;

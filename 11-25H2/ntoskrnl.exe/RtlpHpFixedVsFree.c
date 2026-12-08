@@ -15,15 +15,14 @@ void __fastcall RtlpHpFixedVsFree(__int64 a1, unsigned __int64 a2, unsigned int 
   unsigned __int64 v4; // rdi
   __int64 v7; // r15
   char v8; // bp
-  __int64 v9; // rax
-  __int64 *v10; // rdx
-  __int64 v11; // r9
-  __int64 *v12; // r10
+  unsigned __int64 *v9; // rax
+  unsigned __int64 *v10; // rdx
+  unsigned __int64 v11; // r9
+  unsigned __int64 *v12; // r10
   bool v13; // zf
   bool i; // zf
   __int64 v15; // rax
-  unsigned __int64 v16; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-20h]
+  _RTL_BITMAP_EX v16; // [rsp+30h] [rbp-28h] BYREF
 
   v3 = (unsigned __int64)a3 >> 12;
   v4 = (a2 - a1) >> 12;
@@ -36,16 +35,16 @@ void __fastcall RtlpHpFixedVsFree(__int64 a1, unsigned __int64 a2, unsigned int 
   {
     v8 = RtlpHpAcquireLockExclusive((int *)(a1 + 24), *(unsigned __int8 *)(a1 + 32));
   }
-  v9 = a1 ^ *(_QWORD *)(a1 + 56);
-  v16 = *(_QWORD *)(a1 + 48);
-  v17 = v9;
-  if ( v4 >= v16 )
+  v9 = (unsigned __int64 *)(a1 ^ *(_QWORD *)(a1 + 56));
+  v16.SizeOfBitMap = *(_QWORD *)(a1 + 48);
+  v16.Buffer = v9;
+  if ( v4 >= v16.SizeOfBitMap )
   {
     goto LABEL_13;
   }
   if ( v3 <= 1 )
   {
-    if ( v3 == 1 && _bittest64((const signed __int64 *)(v17 + 8 * (v4 >> 6)), v4 & 0x3F) )
+    if ( v3 == 1 && _bittest64((const signed __int64 *)&v16.Buffer[v4 >> 6], v4 & 0x3F) )
     {
       goto LABEL_7;
     }
@@ -53,13 +52,13 @@ LABEL_13:
     RtlpLogHeapFailure(8, a1, a2, v7, 0LL, 0LL);
     __fastfail(0x32u);
   }
-  if ( v16 - v4 < v3 )
+  if ( v16.SizeOfBitMap - v4 < v3 )
   {
     goto LABEL_13;
   }
-  v10 = (__int64 *)(v17 + 8 * (v4 >> 6));
+  v10 = &v16.Buffer[v4 >> 6];
   v11 = *v10;
-  v12 = (__int64 *)(v17 + 8 * ((v4 + v3 - 1) >> 6));
+  v12 = &v16.Buffer[(v4 + v3 - 1) >> 6];
   if ( v10 == v12 )
   {
     v13 = ((0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v3) << v4) & v11) == 0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v3) << v4;
@@ -85,7 +84,7 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_7:
-  RtlClearBitsEx((__int64)&v16, v4, v3);
+  RtlClearBitsEx(&v16, v4, v3);
   if ( (*(_DWORD *)(a1 + 20) & 0x8000000) == 0 )
   {
     RtlpHpReleaseLockExclusive(a1 + 24, *(unsigned __int8 *)(a1 + 32), v8);

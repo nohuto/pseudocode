@@ -38,7 +38,7 @@ __int64 __fastcall NtfsQueryAllocatedRanges(__int64 a1, _IRP *a2)
   _QWORD *v16; // rbx
   _QWORD *v17; // rdi
   PNAMED_PIPE_CREATE_PARAMETERS Parameters; // rcx
-  __int64 *v19; // rax
+  _QWORD *p_NamedPipeType; // rax
   __int64 v20; // r14
   __int64 v21; // r12
   __int64 v22; // r8
@@ -198,7 +198,7 @@ LABEL_132:
   Length = CurrentStackLocation->Parameters.Read.Length;
   v78 = CurrentStackLocation->Parameters.Read.Length;
   v63 = v78;
-  v16 = NtfsMapUserBuffer((__int64)v2, 16);
+  v16 = NtfsMapUserBuffer(v2, 16);
   v60 = v16;
   v17 = v16 - 2;
   v59 = v16 - 2;
@@ -218,11 +218,11 @@ LABEL_132:
     v56 = -1073741592;
     goto LABEL_57;
   }
-  v19 = (__int64 *)CurrentStackLocation->Parameters.CreatePipe.Parameters;
-  v20 = *v19;
+  p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
+  v20 = *p_NamedPipeType;
   v65 = v20;
   v72 = v20;
-  v21 = v19[1];
+  v21 = p_NamedPipeType[1];
   v70 = v21;
   if ( v21 < 0 || v20 < 0 || v21 > 0x7FFFFFFFFFFFFFFFLL - v20 )
   {
@@ -331,11 +331,7 @@ LABEL_57:
           NtfsReleaseFcbEx(a1, *(_QWORD *)(FsContext + 184), 0);
           v48 = *(_BYTE *)(v57 + 488);
           v66 = v46 << v48;
-          NtfsFlushCacheOnNewStack(
-            *(_QWORD *)(FsContext + 288) + 16LL,
-            (__int64)&v66,
-            v61 << v48,
-            (unsigned int *)&a2->IoStatus);
+          NtfsFlushCacheOnNewStack(*(_QWORD *)(FsContext + 288) + 16LL, (__int64)&v66, v61 << v48, &a2->IoStatus);
           NtfsAcquireExclusiveScbEx((_QWORD *)a1, FsContext, 0);
           v53 = 1;
           NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&a2->IoStatus.0);

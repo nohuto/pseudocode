@@ -38,7 +38,7 @@ void __fastcall NtfsZeroDaxRangeMultiThread(
   unsigned int i; // ebx
   char *v27; // rdx
   char *v28; // rcx
-  int v29; // edx
+  unsigned int v29; // edx
   __int64 v30; // rcx
   unsigned __int64 v31; // [rsp+38h] [rbp-90h]
   unsigned __int64 v32; // [rsp+40h] [rbp-88h]
@@ -199,7 +199,7 @@ void __fastcall NtfsZeroDaxRangeMultiThread(
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a2, v38, 0x50D4Au);
       v29 = v38;
     }
-    NtfsRaiseStatusInternal(a2, v29, 0, 0, 331082LL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a2, v29, 0LL, 0LL, 331082LL);
   }
   if ( a6 )
   {

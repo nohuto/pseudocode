@@ -44,7 +44,7 @@ void __fastcall HmgpThreadUnrestrictHandle(unsigned int a1)
 
   v1 = a1;
   v25 = 0;
-  SessionState = W32GetSessionState();
+  SessionState = W32GetSessionState(a1);
   v27 = 0LL;
   v3 = 0LL;
   v4 = *(_QWORD *)(SessionState + 88);

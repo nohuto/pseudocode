@@ -24,13 +24,12 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(
   CAudioStream ***v9; // rdx
   char *v10; // rax
   std::_Ref_count_base *v11; // rbx
-  int v12; // [rsp+20h] [rbp-38h]
-  __int64 v13; // [rsp+28h] [rbp-30h] BYREF
-  std::_Ref_count_base *v14; // [rsp+30h] [rbp-28h]
+  __int64 v12; // [rsp+28h] [rbp-30h] BYREF
+  std::_Ref_count_base *v13; // [rsp+30h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  CAudioStream **v17; // [rsp+70h] [rbp+18h] BYREF
+  CAudioStream **v16; // [rsp+70h] [rbp+18h] BYREF
 
-  v17 = (CAudioStream **)a3;
+  v16 = (CAudioStream **)a3;
   v3 = (CAudioStream **)a3;
   v4 = a2;
   *a2 = 0LL;
@@ -48,8 +47,8 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(
         std::vector<Sarm::CSpatialAudioResourceManager::AppPolicyChangeSubscription>::_Emplace_reallocate<Sarm::CSpatialAudioResourceManager::AppPolicyChangeSubscription>(
           (void **)a1 + 1,
           (__int64)v9,
-          (__int64 *)&v17);
-        v3 = v17;
+          (__int64 *)&v16);
+        v3 = v16;
       }
       else
       {
@@ -71,22 +70,21 @@ _QWORD *__fastcall CPdcActivationClient::AcquirePdcTimerActivation(
       {
         v11 = 0LL;
       }
-      v13 = (__int64)v11 + 16;
-      v14 = v11;
-      std::shared_ptr<std::function<void (void)>>::operator=(v4, &v13);
-      if ( v14 )
+      v12 = (__int64)v11 + 16;
+      v13 = v11;
+      std::shared_ptr<std::function<void (void)>>::operator=(v4, &v12);
+      if ( v13 )
       {
-        std::_Ref_count_base::_Decref(v14);
+        std::_Ref_count_base::_Decref(v13);
       }
     }
     catch ( std::bad_alloc )
     {
       wil::details::in1diag3::Log_Hr(
         retaddr,
-        (void *)0x38,
-        (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\pdcactivationclient.cpp",
-        (const char *)0x8007000ELL,
-        v12);
+        56LL,
+        (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\pdcactivationclient.cpp",
+        (const char *)0x8007000ELL);
       return a2;
     }
   }

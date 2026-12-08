@@ -18,7 +18,11 @@
  *     SepConstructMandatoryAccessControlList
  */
 
-__int64 __fastcall SepGetMandatoryAccessControlList(__int64 a1, struct _KTHREAD *a2, _QWORD *a3, struct _KTHREAD **a4)
+__int64 __fastcall SepGetMandatoryAccessControlList(
+        struct _SECURITY_SUBJECT_CONTEXT *a1,
+        struct _KTHREAD *a2,
+        _QWORD *a3,
+        struct _KTHREAD **a4)
 {
   struct _KTHREAD **v4; // rbx
   __int64 v6; // r14
@@ -27,16 +31,16 @@ __int64 __fastcall SepGetMandatoryAccessControlList(__int64 a1, struct _KTHREAD 
   ULONG_PTR v10; // rax
   ULONG_PTR v11; // rbp
   int v12; // edi
-  __int64 v13; // rbx
+  PERESOURCE *PrimaryToken; // rbx
   PEPROCESS v14; // rax
-  PEPROCESS v15; // rdi
+  struct _KTHREAD *v15; // rdi
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v17; // rax
+  PERESOURCE v17; // rax
   __int64 v18; // rax
   __int64 v19; // rcx
   __int64 v20; // rdx
   struct _KTHREAD *v21; // rax
-  __int64 v22; // r15
+  PERESOURCE v22; // r15
   __int64 v23; // rax
   __int64 v24; // rcx
   __int64 v25; // rdx
@@ -73,16 +77,16 @@ __int64 __fastcall SepGetMandatoryAccessControlList(__int64 a1, struct _KTHREAD 
       goto LABEL_42;
     }
 LABEL_9:
-    v13 = v10;
+    PrimaryToken = (PERESOURCE *)v10;
     goto LABEL_10;
   }
-  v13 = *(_QWORD *)(a1 + 16);
+  PrimaryToken = (PERESOURCE *)a1->PrimaryToken;
   v11 = 0LL;
   v9 = 0LL;
   if ( v8 == PsThreadType )
   {
     v14 = IoThreadToProcess(a2);
-    v15 = v14;
+    v15 = (struct _KTHREAD *)v14;
     if ( v14 )
     {
       v10 = PsReferencePrimaryTokenWithTag((__int64)v14, 0x746C6644u);
@@ -92,21 +96,21 @@ LABEL_9:
         v12 = -1073741700;
         goto LABEL_41;
       }
-      v9 = (struct _KTHREAD *)v15;
+      v9 = v15;
       goto LABEL_9;
     }
   }
 LABEL_10:
   v12 = 0;
-  if ( *(_QWORD *)(v13 + 1176) )
+  if ( PrimaryToken[147] )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(v13 + 48), 1u);
-    v17 = *(_QWORD *)(v13 + 1464);
+    ExAcquireResourceSharedLite(PrimaryToken[6], 1u);
+    v17 = PrimaryToken[183];
     if ( v17 )
     {
-      v18 = *(_QWORD *)(v17 + 56);
+      v18 = *(_QWORD *)&v17->OwnerEntry.0;
       if ( v18 )
       {
         v19 = *(unsigned __int8 *)(v6 + v18);
@@ -117,29 +121,29 @@ LABEL_10:
           {
             *a3 = v20;
 LABEL_17:
-            ExReleaseResourceLite(*(PERESOURCE *)(v13 + 48));
+            ExReleaseResourceLite(PrimaryToken[6]);
             KeLeaveCriticalRegion();
             goto LABEL_41;
           }
         }
       }
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v13 + 48));
+    ExReleaseResourceLite(PrimaryToken[6]);
     KeLeaveCriticalRegion();
     v21 = KeGetCurrentThread();
     --v21->KernelApcDisable;
-    ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v13 + 48), 1u);
+    ExAcquireResourceExclusiveLite(PrimaryToken[6], 1u);
     _InterlockedOr(v35, 0);
-    v22 = *(_QWORD *)(v13 + 1464);
+    v22 = PrimaryToken[183];
     if ( !v22 )
     {
       _InterlockedOr(v35, 0);
-      ExReleaseResourceLite(*(PERESOURCE *)(v13 + 48));
+      ExReleaseResourceLite(PrimaryToken[6]);
       KeLeaveCriticalRegion();
       v12 = -1073741823;
       goto LABEL_41;
     }
-    v23 = *(_QWORD *)(v22 + 56);
+    v23 = *(_QWORD *)&v22->OwnerEntry.0;
     if ( v23 )
     {
       v24 = *(unsigned __int8 *)(v6 + v23);
@@ -154,7 +158,7 @@ LABEL_17:
         }
       }
     }
-    v12 = SepConstructMandatoryAccessControlList(v13, (__int64)a2, (ACL **)&P);
+    v12 = SepConstructMandatoryAccessControlList((__int64)PrimaryToken, (__int64)a2, (ACL **)&P);
     if ( v12 < 0 )
     {
       v33 = P;
@@ -168,7 +172,7 @@ LABEL_27:
         _InterlockedOr(v35, 0);
         goto LABEL_17;
       }
-      v27 = *(unsigned __int8 **)(v22 + 56);
+      v27 = *(unsigned __int8 **)&v22->OwnerEntry.0;
       if ( !v27 )
       {
         Pool2 = (unsigned __int8 *)ExAllocatePool2(POOL_FLAG_PAGED, 0x110uLL, 'MOeS');
@@ -183,14 +187,14 @@ LABEL_30:
         memset_0(Pool2, 255, 0x100uLL);
         v27[256] = 0;
         *((_QWORD *)v27 + 33) = 0LL;
-        *(_QWORD *)(v22 + 56) = v27;
+        *(_QWORD *)&v22->OwnerEntry.0 = v27;
       }
       v29 = v27[256];
       if ( (_BYTE)v29 == 0xFF )
       {
         ExFreePoolWithTag(v26, 0);
         _InterlockedOr(v35, 0);
-        ExReleaseResourceLite(*(PERESOURCE *)(v13 + 48));
+        ExReleaseResourceLite(PrimaryToken[6]);
         KeLeaveCriticalRegion();
         v12 = -1073741670;
         goto LABEL_41;
@@ -215,7 +219,7 @@ LABEL_30:
       v33 = 0LL;
     }
     _InterlockedOr(v35, 0);
-    ExReleaseResourceLite(*(PERESOURCE *)(v13 + 48));
+    ExReleaseResourceLite(PrimaryToken[6]);
     KeLeaveCriticalRegion();
     if ( v33 )
     {

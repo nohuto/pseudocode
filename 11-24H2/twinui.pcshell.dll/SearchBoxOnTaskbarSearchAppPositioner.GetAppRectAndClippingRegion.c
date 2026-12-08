@@ -56,7 +56,7 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetAppRectAndClippingR
   __int64 v36; // rdx
   __int64 v37; // rcx
   __int64 v38; // rax
-  float v40[8]; // [rsp+30h] [rbp-D0h] BYREF
+  _OWORD v40[2]; // [rsp+30h] [rbp-D0h] BYREF
   _OWORD v41[5]; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v42; // [rsp+A0h] [rbp-60h]
   RECT rcSrc2; // [rsp+B0h] [rbp-50h] BYREF
@@ -76,7 +76,7 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetAppRectAndClippingR
   __int128 v57; // [rsp+180h] [rbp+80h]
   tagRECT rcDst; // [rsp+190h] [rbp+90h] BYREF
 
-  *(_QWORD *)v40 = a2;
+  *(_QWORD *)&v40[0] = a2;
   v55 = 0;
   memset_0(&v50, 0, 0x48uLL);
   v56 = 0LL;
@@ -98,13 +98,13 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetAppRectAndClippingR
   MulDiv(642, SDWORD2(v47), 96);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_56546130>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_56546130>::GetImpl'::`2'::impl) )
   {
-    GetSearchSize(v40, v46, SDWORD2(v47));
-    v13 = (int)v40[1];
+    GetSearchSize((float *)v40, v46, SDWORD2(v47));
+    v13 = (int)*((float *)v40 + 1);
     v14 = DWORD2(v47);
   }
   else
   {
-    *(_OWORD *)v40 = v46[0];
+    v40[0] = v46[0];
     v15 = DWORD2(v47);
     DefaultStartSearchAppPopupHeight = SearchBoxOnTaskbarSearchAppPositioner::GetDefaultStartSearchAppPopupHeight(
                                          a1,

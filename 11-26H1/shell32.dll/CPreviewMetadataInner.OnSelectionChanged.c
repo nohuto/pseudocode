@@ -10,7 +10,7 @@
 __int64 __fastcall CPreviewMetadataInner::OnSelectionChanged(CPreviewMetadataInner *this)
 {
   *((_DWORD *)this + 29) = -1;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 15);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 15);
   *((_DWORD *)this + 28) = 1;
   CPreviewMetadataInner::_RefreshMetadata((CPreviewMetadataInner *)((char *)this - 232));
   return 0LL;

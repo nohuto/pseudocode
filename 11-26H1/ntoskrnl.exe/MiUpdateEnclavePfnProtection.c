@@ -10,10 +10,10 @@ __int64 __fastcall MiUpdateEnclavePfnProtection(__int64 a1, unsigned int a2)
 {
   __int64 v2; // rdi
   __int64 result; // rax
-  unsigned int v5; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = a2;
-  v5 = 0;
+  v5.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
   {
     do

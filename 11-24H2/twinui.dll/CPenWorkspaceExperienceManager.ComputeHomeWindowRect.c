@@ -16,7 +16,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
         int a3,
         int a4,
         int a5,
-        _DWORD *a6,
+        struct tagRECT *a6,
         int a7,
         HMONITOR a8,
         struct tagRECT *a9)
@@ -26,15 +26,15 @@ __int64 __fastcall CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
   __int64 v15; // r9
   int v16; // r14d
   int v17; // r8d
-  int v18; // eax
+  LONG v18; // eax
   HMONITOR v19; // rdx
-  int v20; // edx
+  LONG v20; // edx
   int v21; // ebx
   int IsThreadRTL; // eax
-  _DWORD *v23; // rcx
-  int v24; // eax
+  struct tagRECT *v23; // rcx
+  LONG v24; // eax
   int v25; // eax
-  int v26; // ecx
+  LONG v26; // ecx
   int v27; // edx
   int v28; // ecx
   unsigned __int8 v30; // [rsp+38h] [rbp-18h]
@@ -65,7 +65,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
   if ( *((_BYTE *)a1 + 660) )
   {
     v17 = a7;
-    v18 = (a6[2] - *a6 - a4) / 2;
+    v18 = (a6->right - a6->left - a4) / 2;
 LABEL_5:
     v19 = a8;
     *(_DWORD *)a2 = v18;
@@ -76,7 +76,7 @@ LABEL_5:
   if ( !a3 )
   {
     v23 = a6;
-    v24 = a7 + *a6;
+    v24 = a7 + a6->left;
     goto LABEL_18;
   }
   v21 = a3 - 1;
@@ -88,18 +88,18 @@ LABEL_5:
       v17 = a7;
       if ( IsThreadRTL )
       {
-        v18 = a7 + *a6;
+        v18 = a7 + a6->left;
       }
       else
       {
-        v18 = a6[2] - a4 - a7;
+        v18 = a6->right - a4 - a7;
       }
       goto LABEL_5;
     }
     v23 = a6;
-    v24 = a6[2] - a4 - a7;
+    v24 = a6->right - a4 - a7;
 LABEL_18:
-    v27 = v23[3] - a5;
+    v27 = v23->bottom - a5;
     *(_DWORD *)a2 = v24;
     v20 = v27 - a7;
     goto LABEL_19;
@@ -108,13 +108,13 @@ LABEL_18:
   v14 = (unsigned int)a7;
   if ( v25 )
   {
-    v26 = a7 + *a6;
+    v26 = a7 + a6->left;
   }
   else
   {
-    v26 = a6[2] - a4 - a7;
+    v26 = a6->right - a4 - a7;
   }
-  v20 = a7 + a6[1];
+  v20 = a7 + a6->top;
   *(_DWORD *)a2 = v26;
 LABEL_19:
   *(_DWORD *)(a2 + 4) = v20;

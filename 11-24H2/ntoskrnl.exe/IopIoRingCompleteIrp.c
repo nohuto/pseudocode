@@ -26,7 +26,7 @@ void __fastcall IopIoRingCompleteIrp(PIRP Irp, ULONG_PTR a2, KPRIORITY a3)
   {
     v3 = (volatile signed __int64 *)(Irp->Overlay.AllocationSize.QuadPart & 0xFFFFFFFFFFFFFFF9uLL);
   }
-  IopProcessBufferedIoCompletion((__int64)Irp);
+  IopProcessBufferedIoCompletion(Irp);
   if ( a2 )
   {
     *(_DWORD *)(a2 + 56) = Irp->IoStatus.Status;
@@ -34,7 +34,7 @@ void __fastcall IopIoRingCompleteIrp(PIRP Irp, ULONG_PTR a2, KPRIORITY a3)
   IopUpdateIrpTransferCount((__int64)Irp, v3);
   if ( (Irp->Flags & 0x2000) != 0 )
   {
-    IopDequeueIrpFromFileObject((__int64)Irp, a2);
+    IopDequeueIrpFromFileObject(Irp, a2);
   }
   else
   {

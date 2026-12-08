@@ -34,7 +34,7 @@ __int64 __fastcall PnpDispatchInterfaceClass(_QWORD *a1, WCHAR *a2, __int64 a3, 
   unsigned int v20; // ebp
   unsigned __int64 v21; // r12
   _DWORD *v22; // r13
-  __int64 v23; // r14
+  const DEVPROPKEY *v23; // r14
   unsigned int InterfaceClassMappedPropertyFromRegValue; // ecx
   __int64 v25; // rdx
   unsigned int InterfaceClass; // eax
@@ -158,7 +158,7 @@ LABEL_20:
   v20 = *(_DWORD *)(a5 + 40);
   v21 = *(_QWORD *)(a5 + 32);
   v22 = *(_DWORD **)(a5 + 24);
-  v23 = *(_QWORD *)(a5 + 16);
+  v23 = *(const DEVPROPKEY **)(a5 + 16);
   InterfaceClassMappedPropertyFromRegValue = -1073741802;
   *v19 = 0;
   v30 = v18;
@@ -167,12 +167,12 @@ LABEL_20:
     while ( !(_DWORD)v8 )
     {
       if ( &DEVPKEY_DeviceInterfaceClass_DefaultInterface
-        && *(_DWORD *)(v23 + 16) == DEVPKEY_DeviceInterfaceClass_DefaultInterface.pid )
+        && v23->pid == DEVPKEY_DeviceInterfaceClass_DefaultInterface.pid )
       {
-        v25 = *(_QWORD *)v23 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
-        if ( *(_QWORD *)v23 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
+        v25 = *(_QWORD *)&v23->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
+        if ( *(_QWORD *)&v23->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
         {
-          v25 = *(_QWORD *)(v23 + 8) - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
+          v25 = *(_QWORD *)v23->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
         }
         if ( !v25 )
         {
@@ -197,12 +197,12 @@ LABEL_20:
     }
     for ( i = 0; !i; i = 1 )
     {
-      if ( *(_DWORD *)(v23 + 16) == DEVPKEY_NAME.pid )
+      if ( v23->pid == DEVPKEY_NAME.pid )
       {
-        v29 = *(_QWORD *)v23 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
-        if ( *(_QWORD *)v23 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
+        v29 = *(_QWORD *)&v23->fmtid.Data1 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
+        if ( *(_QWORD *)&v23->fmtid.Data1 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
         {
-          v29 = *(_QWORD *)(v23 + 8) - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
+          v29 = *(_QWORD *)v23->fmtid.Data4 - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
         }
         if ( !v29 )
         {

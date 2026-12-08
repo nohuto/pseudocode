@@ -98,7 +98,7 @@ LABEL_14:
   {
     if ( (_InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(Host + 72));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(Host + 72));
     }
     KeAbPostRelease(Host + 72);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -125,7 +125,7 @@ LABEL_14:
   v17 = _InterlockedExchangeAdd64(v11, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v17 & 2) != 0 && (v17 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(Host + 72));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(Host + 72));
   }
   KeAbPostRelease(Host + 72);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

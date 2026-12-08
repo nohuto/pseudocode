@@ -85,7 +85,7 @@ __int64 __fastcall DXGDISPLAYMANAGEROBJECT::AcquireTargetOwnership(
   }
   else
   {
-    WdLogSingleEntry0(2LL);
+    WdLogSingleEntry0(2LL, a2, a3, a4);
     WdLogGlobalForLineNumber = 174;
     DxgkLogInternalTriageEvent(
       0LL,

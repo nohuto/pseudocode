@@ -121,7 +121,7 @@ LABEL_11:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x750,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiostream.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiostream.cpp",
                            v13);
   }
   return result;

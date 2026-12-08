@@ -32,7 +32,7 @@ void __fastcall Utils::ProtocolLauncher::LaunchAppWithProgIdAndUriWithOpenWithSu
   __int64 v10; // rcx
   __int64 v11; // r8
   __int64 v12; // r9
-  HINSTANCE v13; // [rsp+30h] [rbp-D0h] BYREF
+  RTL_SRWLOCK v13; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD *v14; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v15; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v16; // [rsp+48h] [rbp-B8h] BYREF
@@ -68,10 +68,10 @@ void __fastcall Utils::ProtocolLauncher::LaunchAppWithProgIdAndUriWithOpenWithSu
   winrt::impl::as_IServiceProvider__anonymous_namespace_::ShellExecuteSite_0_(
     &v13,
     (__int64 (__fastcall ***)(_QWORD, const IID *, __int64 *))v6);
-  pExecInfo.hInstApp = v13;
-  if ( v13 )
+  pExecInfo.hInstApp = (HINSTANCE)v13.Ptr;
+  if ( v13.Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v13);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v13);
   }
   if ( !ShellExecuteExW(&pExecInfo) )
   {

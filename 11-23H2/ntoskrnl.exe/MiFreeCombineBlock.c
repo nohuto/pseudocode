@@ -19,7 +19,7 @@ __int64 __fastcall MiFreeCombineBlock(unsigned __int64 *a1)
   unsigned __int64 v2; // r14
   __int64 v4; // rsi
   bool v5; // zf
-  _QWORD *v6; // rax
+  unsigned __int64 **v6; // rax
   unsigned __int64 v7; // rcx
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
@@ -64,7 +64,7 @@ __int64 __fastcall MiFreeCombineBlock(unsigned __int64 *a1)
         SchedulerAssist[5] &= v20;
         if ( v5 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -104,7 +104,7 @@ __int64 __fastcall MiFreeCombineBlock(unsigned __int64 *a1)
   }
   else
   {
-    v6 = (_QWORD *)(v4 + 72);
+    v6 = (unsigned __int64 **)(v4 + 72);
     v7 = *(_QWORD *)(v4 + 72);
     if ( *(_QWORD *)(v7 + 8) != v4 + 72 )
     {
@@ -116,7 +116,7 @@ LABEL_23:
     *(_QWORD *)(v7 + 8) = a1;
     *v6 = a1;
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -133,7 +133,7 @@ LABEL_23:
       v22[5] &= result;
       if ( v5 )
       {
-        result = KiRemoveSystemWorkPriorityKick(v21);
+        KiRemoveSystemWorkPriorityKick((__int64)v21);
       }
     }
   }

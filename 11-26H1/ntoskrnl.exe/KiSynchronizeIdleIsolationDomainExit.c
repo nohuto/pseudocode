@@ -18,7 +18,7 @@ _KCORE_CONTROL_BLOCK *KiSynchronizeIdleIsolationDomainExit()
   __int64 v6; // [rsp+20h] [rbp-48h] BYREF
   int v7; // [rsp+28h] [rbp-40h]
   __int64 v8; // [rsp+2Ch] [rbp-3Ch]
-  unsigned int v9; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+70h] [rbp+8h] BYREF
 
   CurrentPrcb = KeGetCurrentPrcb();
   result = CurrentPrcb->CoreControlBlock;
@@ -26,7 +26,7 @@ _KCORE_CONTROL_BLOCK *KiSynchronizeIdleIsolationDomainExit()
   if ( CoreControlBlockShadow->TotalProcessors != 1 )
   {
     CoreControlBlockIndex = CurrentPrcb->CoreControlBlockIndex;
-    v9 = 0;
+    v9.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)CoreControlBlockShadow, 0LL) )
     {
       do

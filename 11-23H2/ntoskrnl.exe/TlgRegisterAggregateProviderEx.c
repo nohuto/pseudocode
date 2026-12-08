@@ -86,7 +86,7 @@ LABEL_14:
     v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140CF86C0, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v14 & 2) != 0 && (v14 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140CF86C0);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140CF86C0);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140CF86C0);
     return 0LL;

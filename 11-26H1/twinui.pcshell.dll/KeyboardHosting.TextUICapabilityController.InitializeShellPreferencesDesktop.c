@@ -46,7 +46,7 @@ void __fastcall KeyboardHosting::TextUICapabilityController::InitializeShellPref
   int v30; // eax
   wchar_t *v31; // r8
   int v32; // eax
-  const WCHAR *v33; // rax
+  wchar_t *v33; // rax
   int v34; // eax
   int v35; // eax
   int v36; // eax
@@ -56,7 +56,7 @@ void __fastcall KeyboardHosting::TextUICapabilityController::InitializeShellPref
   int v40; // eax
   int v41; // [rsp+20h] [rbp-40h] BYREF
   double v42; // [rsp+28h] [rbp-38h] BYREF
-  const WCHAR *v43; // [rsp+30h] [rbp-30h] BYREF
+  wchar_t *v43; // [rsp+30h] [rbp-30h] BYREF
   wchar_t v44[12]; // [rsp+38h] [rbp-28h] BYREF
   unsigned __int64 v45; // [rsp+50h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
@@ -401,10 +401,10 @@ void __fastcall KeyboardHosting::TextUICapabilityController::InitializeShellPref
     v33 = v44;
     if ( v45 > 7 )
     {
-      v33 = *(const WCHAR **)v44;
+      v33 = *(wchar_t **)v44;
     }
     v43 = v33;
-    TouchKeyboardExperienceTelemetryLogger::OverriddenMonitorSizeFound<unsigned short const *>(&v43);
+    TouchKeyboardExperienceTelemetryLogger::OverriddenMonitorSizeFound<unsigned short const *>((const WCHAR **)&v43);
     std::wstring::_Tidy_deallocate((__int64)v44);
   }
   v34 = (*(__int64 (__fastcall **)(_QWORD, const WCHAR *, const WCHAR *))(**((_QWORD **)this + 8) + 8LL))(

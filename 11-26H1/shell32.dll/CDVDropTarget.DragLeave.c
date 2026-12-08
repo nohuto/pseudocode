@@ -40,7 +40,7 @@ __int64 __fastcall CDVDropTarget::DragLeave(CDVDropTarget *this)
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v4 + 144LL))(v4, 0LL);
   }
   DefViewTelemetry::DVDropTargetDragLeave<IItem * &>((__int64 *)this + 1);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
   result = 0LL;
   *((_DWORD *)this + 4) = -1;
   return result;

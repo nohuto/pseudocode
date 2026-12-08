@@ -102,7 +102,7 @@ __int64 __fastcall MiUnlinkNodeLargePageHelper(_QWORD *a1, __int64 a2, unsigned 
     {
       v16 = 1;
     }
-    else if ( v14 < 0x20 && (_UNKNOWN *)v9 == &MiSystemPartition )
+    else if ( v14 < 0x20 && (unsigned __int16 *)v9 == MiSystemPartition )
     {
       v16 = 0;
     }
@@ -134,7 +134,7 @@ __int64 __fastcall MiUnlinkNodeLargePageHelper(_QWORD *a1, __int64 a2, unsigned 
   if ( (*(_BYTE *)(a2 + 34) & 8) != 0 )
   {
     MiPageListCollision(a2, 1, 0);
-    MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(a2 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a2 + 16));
     v8 = v37;
     v7 = a3;
   }

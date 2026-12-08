@@ -36,7 +36,7 @@ void __fastcall AutoBoost::KiAbpCrossThreadDelete(AutoBoost *this, void *a2, str
   __int64 v20; // rdx
   struct _SINGLE_LIST_ENTRY *v21; // r9
   struct _KTHREAD *v22; // rdx
-  unsigned int v23; // [rsp+A0h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+A0h] [rbp+18h] BYREF
 
   if ( !AutoBoost::KiAbpThreadAreAllEntriesFree((AutoBoost *)a2, (struct _KTHREAD *)a2) )
   {
@@ -51,7 +51,7 @@ void __fastcall AutoBoost::KiAbpCrossThreadDelete(AutoBoost *this, void *a2, str
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)v4);
     }
     v6 = (__int64 *)*((_QWORD *)a2 + 142);
-    v23 = 0;
+    v23.Value = 0;
     v7 = *v6;
     for ( i = (unsigned __int16)(*(_WORD *)(*v6 + 8) | *(_WORD *)(*v6 + 10)) ^ (unsigned __int16)((1LL << *(_BYTE *)(*v6 + 14))
                                                                                                 - 1);
@@ -86,7 +86,7 @@ void __fastcall AutoBoost::KiAbpCrossThreadDelete(AutoBoost *this, void *a2, str
           AutoBoost::KiAbpUnboostThread((volatile signed __int32 *)a2, v20, (__int64)v21, v21);
           _InterlockedOr16((volatile signed __int16 *)(v7 + 12), 1 << (*(_BYTE *)(v11 + v7 + 52) & 0x7F));
           _InterlockedOr((volatile signed __int32 *)a2 + 128, 4u);
-          v23 = 0;
+          v23.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)a2 + 16, 0LL) )
           {
             do
@@ -102,7 +102,7 @@ void __fastcall AutoBoost::KiAbpCrossThreadDelete(AutoBoost *this, void *a2, str
               *((_BYTE *)a2 + 730) = 1;
               CurrentPrcb = KeGetCurrentPrcb();
               KiInsertQueueApc((__int64)a2 + 648);
-              KiSignalThreadForApc((__int64)CurrentPrcb, (__int64)a2 + 648, CurrentIrql, 0);
+              KiSignalThreadForApc(CurrentPrcb, (__int64)a2 + 648, CurrentIrql, 0);
               v15 = 1;
             }
           }
@@ -115,7 +115,7 @@ void __fastcall AutoBoost::KiAbpCrossThreadDelete(AutoBoost *this, void *a2, str
           *((_QWORD *)a2 + 8) = 0LL;
           if ( v15 )
           {
-            KiExitDispatcher((__int64)CurrentPrcb, 0LL, 0, 0, CurrentIrql);
+            KiExitDispatcher(CurrentPrcb, 0LL, 0, 0, CurrentIrql);
             return;
           }
           break;

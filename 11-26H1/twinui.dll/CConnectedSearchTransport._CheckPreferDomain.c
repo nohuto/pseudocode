@@ -31,7 +31,7 @@ __int64 __fastcall CConnectedSearchTransport::_CheckPreferDomain(
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (LPVOID *)&v12,
          (__int64)a2,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( v4 < 0 )
   {
     goto LABEL_14;

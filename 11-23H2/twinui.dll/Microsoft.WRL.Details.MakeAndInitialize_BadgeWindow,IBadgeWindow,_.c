@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BadgeWindow,IBadge
   int v3; // edi
   void **v4; // rbx
   volatile int *v5; // rdx
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   volatile int *v7; // rdx
   BadgeWindow *v9; // [rsp+30h] [rbp+8h] BYREF
   void *v10; // [rsp+38h] [rbp+10h] BYREF

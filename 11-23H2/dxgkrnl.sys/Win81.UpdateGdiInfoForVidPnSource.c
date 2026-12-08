@@ -33,10 +33,10 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
         __int64 a6)
 {
   _OWORD *v6; // r12
-  Win81 *v7; // r13
+  const struct _DXGDMM_INTERFACE *v7; // r13
   __int64 v8; // r14
   DXGPROCESS *Current; // rax
-  __int64 (__fastcall *v12)(Win81 *, unsigned __int64 *, struct D3DKMDT_HVIDPN__ **); // rax
+  __int64 (__fastcall *v12)(const struct _DXGDMM_INTERFACE *, unsigned __int64 *, struct D3DKMDT_HVIDPN__ **); // rax
   int v13; // eax
   __int64 v14; // rsi
   DpiInternal *v15; // rdi
@@ -120,7 +120,7 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
   __int64 v93; // [rsp+120h] [rbp+20h]
   int v94; // [rsp+128h] [rbp+28h]
   _OWORD v95[6]; // [rsp+130h] [rbp+30h] BYREF
-  _OWORD *v96; // [rsp+190h] [rbp+90h]
+  __int64 v96; // [rsp+190h] [rbp+90h]
   __int128 v97; // [rsp+198h] [rbp+98h]
   __int128 v98; // [rsp+1A8h] [rbp+A8h]
   _BYTE v99[96]; // [rsp+1C0h] [rbp+C0h] BYREF
@@ -131,7 +131,7 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
   v7 = a2;
   v8 = (unsigned int)a3;
   v81 = (unsigned int)a3;
-  v96 = (_OWORD *)a6;
+  v96 = a6;
   v76 = a4;
   v84 = a2;
   Current = DXGPROCESS::GetCurrent((__int64)this, (__int64)a2);
@@ -150,7 +150,7 @@ __int64 __fastcall Win81::UpdateGdiInfoForVidPnSource(
       0LL);
     return 3221225659LL;
   }
-  v12 = (__int64 (__fastcall *)(Win81 *, unsigned __int64 *, struct D3DKMDT_HVIDPN__ **))*((_QWORD *)this + 6);
+  v12 = (__int64 (__fastcall *)(const struct _DXGDMM_INTERFACE *, unsigned __int64 *, struct D3DKMDT_HVIDPN__ **))*((_QWORD *)this + 6);
   v79 = 0LL;
   v91 = 0LL;
   v92 = 0LL;
@@ -619,7 +619,7 @@ LABEL_68:
     v72 = v21;
     if ( v21 >= v83 )
     {
-      v6 = v96;
+      v6 = (_OWORD *)v96;
       goto LABEL_93;
     }
   }

@@ -17,7 +17,7 @@ NTSTATUS __fastcall SmmUnmapSection(PVOID a1, __int64 a2)
   }
   else
   {
-    CurrentProcess = PsGetCurrentProcess(a1, a2);
+    CurrentProcess = PsGetCurrentProcess();
     result = MmUnmapViewOfSection(CurrentProcess, (__int64)a1);
   }
   if ( result < 0 )

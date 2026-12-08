@@ -257,14 +257,14 @@ NTSTATUS NtWaitForWorkViaWorkerFactory(
       v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v11, (__int64)&LockHandle);
       if ( v13 )
       {
-        KxWaitForLockOwnerShip((__int64)&LockHandle, v13);
+        KxWaitForLockOwnerShip(&LockHandle, v13);
       }
     }
     v14 = v96;
     v111 = v96;
     if ( *(_BYTE *)(*((_QWORD *)v96 + 2) + 33LL) )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -353,7 +353,7 @@ LABEL_46:
 LABEL_48:
           if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
           {
-            KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+            KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
             goto LABEL_51;
           }
           _m_prefetchw(&LockHandle);
@@ -367,7 +367,7 @@ LABEL_48:
             {
               goto LABEL_51;
             }
-            Next = KxWaitForLockChainValid((__int64 *)&LockHandle);
+            Next = KxWaitForLockChainValid(&LockHandle);
           }
           LockHandle.LockQueue.Next = 0LL;
           Lock = (unsigned __int8)LockHandle.LockQueue.Lock;
@@ -411,10 +411,7 @@ LABEL_51:
                 *v24 = v51 | 0x400;
                 ObpTraceObjectReferenceIfActive((__int64)(v7 - 48), 1, 1953261124);
                 ObpIncrPointerCount((volatile signed __int64 *)v7 - 6);
-                KeRegisterObjectNotification(
-                  *(_QWORD *)(v32 + 8),
-                  (__int64)&ExpWorkerFactoryManagerQueue,
-                  (__int64)(v7 + 616));
+                KeRegisterObjectNotification(*(_KTIMER **)(v32 + 8), &ExpWorkerFactoryManagerQueue, (__int64)(v7 + 616));
               }
               goto LABEL_48;
             }
@@ -429,7 +426,7 @@ LABEL_51:
       }
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
       {
-        KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+        KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
         goto LABEL_26;
       }
       _m_prefetchw(&LockHandle);
@@ -443,7 +440,7 @@ LABEL_51:
         {
           goto LABEL_26;
         }
-        v17 = KxWaitForLockChainValid((__int64 *)&LockHandle);
+        v17 = KxWaitForLockChainValid(&LockHandle);
       }
       LockHandle.LockQueue.Next = 0LL;
       v54 = (unsigned __int8)LockHandle.LockQueue.Lock;
@@ -691,7 +688,7 @@ LABEL_26:
         v23 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v21, (__int64)&LockHandle);
         if ( v23 )
         {
-          KxWaitForLockOwnerShip((__int64)&LockHandle, v23);
+          KxWaitForLockOwnerShip(&LockHandle, v23);
         }
       }
       if ( v10 != 258 )

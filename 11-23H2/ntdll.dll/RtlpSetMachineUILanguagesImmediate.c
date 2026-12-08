@@ -10,7 +10,7 @@
  *     ZwSetValueKey
  */
 
-__int64 __fastcall RtlpSetMachineUILanguagesImmediate(__int64 a1)
+__int64 __fastcall RtlpSetMachineUILanguagesImmediate(_UNICODE_STRING *a1)
 {
   NTSTATUS v2; // ebx
   __int64 v3; // rdx
@@ -34,7 +34,7 @@ __int64 __fastcall RtlpSetMachineUILanguagesImmediate(__int64 a1)
   if ( v2 >= 0 )
   {
     RtlInitUnicodeString(&DestinationString, L"PreferredUILanguages");
-    v2 = ZwSetValueKey(KeyHandle, &DestinationString, 0, 7u, *(PVOID *)(a1 + 8), *(unsigned __int16 *)(a1 + 2));
+    v2 = ZwSetValueKey(KeyHandle, &DestinationString, 0, 7u, a1->Buffer, a1->MaximumLength);
     if ( v2 >= 0 && OpenGlobalizationUserSettingsKey(0x2000000u, v3, &v9) >= 0 )
     {
       RtlInitUnicodeString(&DestinationString, L"Control Panel\\Desktop\\MuiCached");
@@ -47,7 +47,7 @@ __int64 __fastcall RtlpSetMachineUILanguagesImmediate(__int64 a1)
       if ( v2 >= 0 )
       {
         RtlInitUnicodeString(&DestinationString, L"MachinePreferredUILanguages");
-        v2 = ZwSetValueKey(Handle, &DestinationString, 0, 7u, *(PVOID *)(a1 + 8), *(unsigned __int16 *)(a1 + 2));
+        v2 = ZwSetValueKey(Handle, &DestinationString, 0, 7u, a1->Buffer, a1->MaximumLength);
       }
     }
   }

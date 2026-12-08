@@ -32,7 +32,7 @@ PCONTROLLER_OBJECT __stdcall IoCreateController(ULONG Size)
   v5[1] = 0LL;
   v5[2] = 0LL;
   v8 = 0LL;
-  if ( (int)ObCreateObjectEx(0, (_DWORD *)IoControllerObjectType, (__int64)v5, 0, v4, Size + 72, 0, 0, &Object, 0LL) >= 0
+  if ( (int)ObCreateObjectEx(0, (POBJECT_TYPE)IoControllerObjectType, (__int64)v5, 0, v4, Size + 72, 0, 0, &Object, 0LL) >= 0
     && (int)ObInsertObjectEx(Object, 0LL, 3, 1, 0, (__int64)&Object, (__int64)&Handle) >= 0 )
   {
     ObCloseHandle(Handle, 0);

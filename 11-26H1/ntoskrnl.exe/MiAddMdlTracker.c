@@ -112,7 +112,7 @@ void __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int64 a2, int a3
           }
           v13 = 0;
 LABEL_10:
-          RtlAvlInsertNodeEx((__int64 *)Flink, (unsigned __int64)v15, v13, v9);
+          RtlAvlInsertNodeEx(Flink, (unsigned __int64)v15, v13, v9);
           Flink[1].Flink = (struct _LIST_ENTRY *)((char *)Flink[1].Flink + a2);
           v14 = (LONG *)&Flink[1].Blink;
           if ( v12 == 17 )

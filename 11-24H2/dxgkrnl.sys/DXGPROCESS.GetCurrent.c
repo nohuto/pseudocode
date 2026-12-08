@@ -458,7 +458,7 @@ struct DXGPROCESS *DXGPROCESS::GetCurrent(void)
 {
   __int64 CurrentProcess; // rax
   __int64 ProcessDxgProcess; // rax
-  __int64 v2; // rbx
+  struct DXGPROCESS *v2; // rbx
   struct DXGPROCESS *result; // rax
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rdi
@@ -466,10 +466,10 @@ struct DXGPROCESS *DXGPROCESS::GetCurrent(void)
 
   CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
-  v2 = ProcessDxgProcess;
+  v2 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( ProcessDxgProcess && (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) == 0 )
   {
-    return (struct DXGPROCESS *)v2;
+    return v2;
   }
   Current = DXGTHREAD::GetCurrent();
   if ( Current )
@@ -477,7 +477,7 @@ struct DXGPROCESS *DXGPROCESS::GetCurrent(void)
     result = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
     if ( !result )
     {
-      return (struct DXGPROCESS *)v2;
+      return v2;
     }
   }
   else
@@ -490,7 +490,7 @@ struct DXGPROCESS *DXGPROCESS::GetCurrent(void)
       WdLogSingleEntry0(2LL);
       WdLogGlobalForLineNumber = 3012;
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Failed to find DXGPROCESS", 3012LL, 0LL, 0LL, 0LL, 0LL);
-      return (struct DXGPROCESS *)v2;
+      return v2;
     }
   }
   return result;

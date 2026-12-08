@@ -107,41 +107,41 @@
  *     memcpy_0
  */
 
-__int64 __fastcall std::wstring::wstring(__int64 a1, __int64 a2)
+__int64 __fastcall std::wstring::wstring(__int64 a1, _RTL_CRITICAL_SECTION *a2)
 {
   void *v2; // rax
-  _OWORD *v3; // rsi
-  unsigned __int64 v5; // rdi
+  _OWORD *p_Type; // rsi
+  unsigned __int64 OwningThread; // rdi
   __int64 v6; // rbp
   __int64 v8; // rdx
   __int64 v9; // rcx
 
   v2 = 0LL;
-  v3 = (_OWORD *)a2;
+  p_Type = a2;
   *(_OWORD *)a1 = 0LL;
   *(_QWORD *)(a1 + 16) = 0LL;
   *(_QWORD *)(a1 + 24) = 0LL;
-  v5 = *(_QWORD *)(a2 + 16);
-  if ( *(_QWORD *)(a2 + 24) > 7uLL )
+  OwningThread = (unsigned __int64)a2->OwningThread;
+  if ( a2->LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
   {
-    v3 = *(_OWORD **)a2;
+    p_Type = &a2->DebugInfo->Type;
   }
   v6 = 0x7FFFFFFFFFFFFFFELL;
-  if ( v5 > 0x7FFFFFFFFFFFFFFELL )
+  if ( OwningThread > 0x7FFFFFFFFFFFFFFELL )
   {
     std::_Xlen_string();
   }
   *(_QWORD *)(a1 + 24) = 7LL;
-  if ( v5 > 7 )
+  if ( OwningThread > 7 )
   {
-    if ( (v5 | 7) > 0x7FFFFFFFFFFFFFFELL )
+    if ( (OwningThread | 7) > 0x7FFFFFFFFFFFFFFELL )
     {
       v9 = -2LL;
     }
     else
     {
-      v6 = v5 | 7;
-      if ( (v5 | 7) < 0xA )
+      v6 = OwningThread | 7;
+      if ( (OwningThread | 7) < 0xA )
       {
         v6 = 10LL;
       }
@@ -163,12 +163,12 @@ __int64 __fastcall std::wstring::wstring(__int64 a1, __int64 a2)
     v2 = (void *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v9);
 LABEL_14:
     *(_QWORD *)a1 = v2;
-    *(_QWORD *)(a1 + 16) = v5;
+    *(_QWORD *)(a1 + 16) = OwningThread;
     *(_QWORD *)(a1 + 24) = v6;
-    memcpy_0(v2, v3, 2 * v5 + 2);
+    memcpy_0(v2, p_Type, 2 * OwningThread + 2);
     return a1;
   }
-  *(_QWORD *)(a1 + 16) = v5;
-  *(_OWORD *)a1 = *v3;
+  *(_QWORD *)(a1 + 16) = OwningThread;
+  *(_OWORD *)a1 = *p_Type;
   return a1;
 }

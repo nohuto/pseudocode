@@ -23,45 +23,44 @@ __int64 __fastcall lambda_437fa58503517304dd979000588ba553_::operator()(_QWORD *
   IUnknown *v6; // rbx
   HRESULT v7; // eax
   __int64 v8; // rdx
-  __int64 v10; // [rsp+20h] [rbp-40h] BYREF
-  int v11; // [rsp+28h] [rbp-38h]
-  unsigned int v12; // [rsp+30h] [rbp-30h] BYREF
+  struct tagRECT v10; // [rsp+20h] [rbp-40h] BYREF
+  unsigned int v11; // [rsp+30h] [rbp-30h] BYREF
   IUnknown *punk[2]; // [rsp+38h] [rbp-28h] BYREF
-  int v14; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v15[2]; // [rsp+50h] [rbp-10h] BYREF
+  int v13; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v14[2]; // [rsp+50h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
   void *ppvOut; // [rsp+80h] [rbp+20h] BYREF
-  IUnknown *v18; // [rsp+88h] [rbp+28h] BYREF
-  __int64 v19; // [rsp+90h] [rbp+30h] BYREF
+  IUnknown *v17; // [rsp+88h] [rbp+28h] BYREF
+  struct IObjectArray *v18; // [rsp+90h] [rbp+30h] BYREF
 
-  v19 = 0LL;
+  v18 = 0LL;
   v2 = *(__int64 **)(*a1 + 40LL);
   v3 = *v2;
-  v19 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v3 + 112))(v2, &v19);
+  v18 = 0LL;
+  v4 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v3 + 112))(v2, &v18);
   v5 = v4;
   if ( v4 >= 0 )
   {
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-      (__int64)&v10,
-      v19);
+      &v10,
+      v18);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-      (__int64)&v12,
+      (__int64)&v11,
       (__int64)&v10,
       0);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-      (__int64)&v14,
+      (__int64)&v13,
       (__int64)&v10,
-      v11);
+      v10.right);
     while ( 1 )
     {
-      if ( v12 == v14 && punk[1] == (IUnknown *)v15[1] )
+      if ( v11 == v13 && punk[1] == (IUnknown *)v14[1] )
       {
         goto LABEL_11;
       }
       v6 = punk[0];
-      v18 = punk[0];
-      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v18);
+      v17 = punk[0];
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
       ppvOut = 0LL;
       v7 = IUnknown_QueryService(
              v6,
@@ -83,18 +82,18 @@ __int64 __fastcall lambda_437fa58503517304dd979000588ba553_::operator()(_QWORD *
       if ( *(_DWORD *)a1[1] )
       {
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v18);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v17);
 LABEL_11:
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v15);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v14);
         Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)punk);
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v10.left);
         v5 = 0;
         goto LABEL_15;
       }
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v18);
-      ++v12;
-      details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v12);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v17);
+      ++v11;
+      details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v11);
     }
     v8 = 900LL;
 LABEL_14:
@@ -104,10 +103,10 @@ LABEL_14:
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewgesturehandler.cpp",
       (const char *)(unsigned int)v7);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v18);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v15);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v17);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v14);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)punk);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v10.left);
   }
   else
   {
@@ -118,6 +117,6 @@ LABEL_14:
       (const char *)(unsigned int)v4);
   }
 LABEL_15:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v19);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v18);
   return v5;
 }

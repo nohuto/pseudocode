@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CGridTelemetryCont
   __int64 *v6; // rax
   __int64 *v7; // rsi
   unsigned int v8; // ebx
-  __int64 v9; // rbx
+  struct IWeakReference *v9; // rbx
 
   *a1 = 0LL;
   v6 = (__int64 *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CGridTelemetryCont
     *v7 = (__int64)&CGridTelemetryController::`vftable';
     v7[2] = 0LL;
     v7[3] = 0LL;
-    v9 = *a2;
+    v9 = (struct IWeakReference *)*a2;
     Microsoft::WRL::ComPtr<ISwitchItemController>::operator=(v7 + 2, *a3);
     Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=(v7 + 3, v9);
     v8 = (*(__int64 (__fastcall **)(__int64 *, GUID *, _QWORD *))*v7)(

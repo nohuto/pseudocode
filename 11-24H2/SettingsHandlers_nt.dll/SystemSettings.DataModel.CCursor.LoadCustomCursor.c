@@ -42,7 +42,7 @@ __int64 __fastcall SystemSettings::DataModel::CCursor::LoadCustomCursor(SystemSe
   __int64 v23; // [rsp+28h] [rbp-19h] BYREF
   __int64 v24; // [rsp+30h] [rbp-11h] BYREF
   __int64 v25; // [rsp+38h] [rbp-9h] BYREF
-  volatile signed __int64 *v26; // [rsp+40h] [rbp-1h] BYREF
+  SystemSettings::DataModel::CCursor *v26; // [rsp+40h] [rbp-1h] BYREF
   SystemSettings::DataModel::CCursor *v27; // [rsp+48h] [rbp+7h] BYREF
   HSTRING_HEADER string; // [rsp+50h] [rbp+Fh] BYREF
   __int64 v29; // [rsp+68h] [rbp+27h]
@@ -147,7 +147,7 @@ LABEL_11:
   }
   v27 = this;
   Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v27);
-  v26 = (volatile signed __int64 *)this;
+  v26 = this;
   Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v26);
   v19 = v25;
   Microsoft::WRL::Details::Make__StartOperationAndThenAgileCallback_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile____Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____lambda_81db17fcd1b8711e7a5cc9d800d1f50c____::_2_::FTMEventDelegate__lambda_81db17fcd1b8711e7a5cc9d800d1f50c___(
@@ -168,7 +168,7 @@ LABEL_11:
   }
   if ( v26 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,SystemSettings::DataModel::ISettingItem,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>::Release(v26);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,SystemSettings::DataModel::ISettingItem,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>::Release((volatile signed __int64 *)v26);
   }
   if ( v21 >= 0 )
   {

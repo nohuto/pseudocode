@@ -23,7 +23,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
   __int64 v6; // rdx
   CLockScreenApplicationManagerBase *v7; // rcx
   __int64 v8; // r8
-  _QWORD *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   USHORT v10; // dx
   struct IWICBitmapDecoder *ppv; // [rsp+20h] [rbp-40h]
   LPVOID *ppva; // [rsp+20h] [rbp-40h]
@@ -57,10 +57,11 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
                    (LPVOID *)&v18);
     if ( Instance_0 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x23u,
           (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
           Instance_0);
@@ -71,11 +72,12 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
     Instance_0 = LoadImageWithWIC(v18, (__int64)pv, 0, &v17, ppv);
     if ( Instance_0 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(ppva) = Instance_0;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x22u,
           &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
           (const wchar_t *)pv,
@@ -102,14 +104,15 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
           goto LABEL_16;
         }
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
         {
           goto LABEL_16;
         }
         v10 = 32;
         LODWORD(ppva) = Instance_0;
 LABEL_15:
-        WPP_SF_Sd(v9[2], v10, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, (const wchar_t *)pv, ppva);
+        WPP_SF_Sd(v9->Logger, v10, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, (const wchar_t *)pv, ppva);
 LABEL_16:
         ((void (__fastcall *)(struct IWICBitmapSource *, __int64, __int64))v17->lpVtbl->Release)(v17, v6, v8);
 LABEL_20:
@@ -122,7 +125,7 @@ LABEL_24:
     }
     v8 = (unsigned int)Instance_0;
     v9 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
     {
       goto LABEL_16;
     }

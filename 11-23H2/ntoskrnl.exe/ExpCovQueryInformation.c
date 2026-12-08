@@ -27,7 +27,7 @@ __int64 __fastcall ExpCovQueryInformation(unsigned __int64 a1, unsigned int a2, 
   unsigned int *v3; // r15
   SIZE_T v4; // rdi
   unsigned int *Pool2; // rsi
-  __int64 v8; // rax
+  unsigned __int64 v8; // rax
   int v9; // ebx
   struct _KTHREAD *CurrentThread; // rax
   unsigned int Buffer; // r13d

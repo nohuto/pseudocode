@@ -21,9 +21,9 @@
 
 char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
 {
-  unsigned __int64 v2; // rdi
-  unsigned __int64 v3; // rsi
-  unsigned __int64 v5; // rbx
+  ULONG_PTR v2; // rdi
+  ULONG_PTR v3; // rsi
+  ULONG_PTR v5; // rbx
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR v7; // r9
   __int64 v8; // rbx
@@ -74,7 +74,7 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
           }
           *v11 = ValidPte;
           MiWritePteShadow((__int64)v11);
-          goto LABEL_28;
+          goto LABEL_27;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
           && (ValidPte & 1) != 0 )
@@ -88,7 +88,7 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
     {
       MiWriteTopLevelPxe(v11, ValidPte);
     }
-LABEL_28:
+LABEL_27:
     ContainingPageTable = MiGetContainingPageTable((unsigned __int64)v11);
     MiLockAndIncrementShareCount(ContainingPageTable);
     LOBYTE(CurrentThread) = MiInitializeLargeNonPagedPoolLeafFrames(v2, v16);

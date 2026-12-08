@@ -63,14 +63,14 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
   __int64 v33; // r8
   __int64 v34; // r9
   __int64 v35; // r10
-  _QWORD *ii; // rcx
+  _EX_RUNDOWN_REF *ii; // rcx
   __int64 *ProcessHotPatchContext; // r14
   __int64 v38; // rsi
   __int64 *jj; // rsi
   __int64 v40; // r12
   int v41; // ecx
   __int64 v42; // r8
-  __int64 v43; // rbx
+  _EX_RUNDOWN_REF *v43; // rbx
   int v44; // [rsp+28h] [rbp-E0h]
   int v45; // [rsp+30h] [rbp-D8h]
   int v46; // [rsp+48h] [rbp-C0h] BYREF
@@ -412,10 +412,10 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
       }
     }
     MmReleaseLoadLock((__int64)CurrentThread);
-    for ( ii = 0LL; ; ii = (_QWORD *)v43 )
+    for ( ii = 0LL; ; ii = v43 )
     {
       result = (_EX_RUNDOWN_REF *)PsGetNextProcess(ii);
-      v43 = (__int64)result;
+      v43 = result;
       if ( !result )
       {
         break;
@@ -423,10 +423,10 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
       if ( ExAcquireRundownProtection_0(result + 139) )
       {
         KiStackAttachProcess((_KPROCESS *)v43, 0, (__int64)v69);
-        ProcessHotPatchContext = MiGetProcessHotPatchContext(v43, 0);
+        ProcessHotPatchContext = MiGetProcessHotPatchContext((__int64)v43, 0);
         if ( ProcessHotPatchContext )
         {
-          MiFillLogProcessInfo(v43 + 1664, &v68, &v67);
+          MiFillLogProcessInfo((__int64)&v43[208], &v68, &v67);
           --CurrentThread->SpecialApcDisable;
           v38 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL);
           if ( _InterlockedCompareExchange64(ProcessHotPatchContext + 2, 17LL, 0LL) )
@@ -490,7 +490,7 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
           }
         }
         KiUnstackDetachProcess((__int64 *)v69, 0);
-        ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v43 + 1112));
+        ExReleaseRundownProtection_0(v43 + 139);
       }
     }
   }

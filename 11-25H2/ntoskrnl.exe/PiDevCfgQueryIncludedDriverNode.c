@@ -156,7 +156,7 @@ LABEL_38:
         *(_QWORD *)(v22 + 376) = v22 + 368;
         *(_QWORD *)(v22 + 368) = v22 + 368;
         if ( RtlCreateUnicodeString(v23, v8)
-          && PnpDuplicateUnicodeString(v22 + 56, (__int64)&UnicodeString)
+          && PnpDuplicateUnicodeString((UNICODE_STRING *)(v22 + 56), &UnicodeString)
           && RtlCreateUnicodeString((PUNICODE_STRING)(v22 + 88), a3) )
         {
           *(_DWORD *)(v22 + 104) = a4;
@@ -285,7 +285,7 @@ LABEL_35:
     goto LABEL_45;
   }
 LABEL_5:
-  if ( PnpDuplicateUnicodeString((__int64)&UnicodeString, a1 + 56) )
+  if ( PnpDuplicateUnicodeString(&UnicodeString, (UNICODE_STRING *)(a1 + 56)) )
   {
     v12 = PnpCtxRegOpenKey(*(__int64 *)&PiPnpRtlCtx, *(_QWORD *)(a1 + 16), 0LL, 0, 0x20019u, &Handle);
     v9 = v12;

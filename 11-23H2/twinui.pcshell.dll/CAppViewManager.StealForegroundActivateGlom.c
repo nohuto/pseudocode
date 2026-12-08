@@ -20,7 +20,7 @@ __int64 __fastcall CAppViewManager::StealForegroundActivateGlom(
   char v6; // si
   RTL_SRWLOCK *v7; // rbx
   unsigned int v8; // r8d
-  _QWORD *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   struct IImmersiveApplicationInternal *v11; // [rsp+58h] [rbp+38h] BYREF
   struct IUnknown *v12; // [rsp+60h] [rbp+40h] BYREF
   PSRWLOCK v13; // [rsp+68h] [rbp+48h]
@@ -40,11 +40,11 @@ __int64 __fastcall CAppViewManager::StealForegroundActivateGlom(
   if ( (*(unsigned __int8 (__fastcall **)(struct IImmersiveApplicationInternal *))(*(_QWORD *)v11 + 416LL))(v11) )
   {
     v9 = WPP_GLOBAL_Control;
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) == 0 || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_14;
     }
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x22u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
   }
   else
   {
@@ -57,9 +57,9 @@ __int64 __fastcall CAppViewManager::StealForegroundActivateGlom(
     }
     else
     {
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x21u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x21u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
       }
       AnotherGlom = -2147024891;
     }
@@ -74,9 +74,9 @@ LABEL_14:
   }
   if ( v6 )
   {
-    if ( (*((_BYTE *)v9 + 28) & 1) != 0 && *((_BYTE *)v9 + 25) >= 4u )
+    if ( (v9->Flags[0] & 1) != 0 && v9->Level >= 4u )
     {
-      WPP_SF_(v9[2], 0x23u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
+      WPP_SF_(v9->Logger, 0x23u, &WPP_29b7c553b8593986cdf6175cf369b117_Traceguids);
     }
     (*(void (__fastcall **)(PVOID))(*(_QWORD *)CApplicationManagerUtility::g_pIAMGlobals[21].Ptr + 24LL))(CApplicationManagerUtility::g_pIAMGlobals[21].Ptr);
     AnotherGlom = CAppViewManager::_TrySwitchToApplication(

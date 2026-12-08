@@ -74,7 +74,7 @@ LABEL_11:
                   a2);
     if ( CanCastTo >= 0 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a2 + 8LL))(*a2);
     }
   }
   if ( CanCastTo < 0 )

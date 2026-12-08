@@ -29,7 +29,7 @@ void __fastcall CGlobalRudeWindowManager::~CGlobalRudeWindowManager(CGlobalRudeW
     *((_QWORD *)this + 100) = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 784);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 784));
   std::_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>::~_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>((__int64)this + 720);
   std::_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>::~_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>((__int64)this + 656);
   SmartCookie::Unregister((CGlobalRudeWindowManager *)((char *)this + 520));

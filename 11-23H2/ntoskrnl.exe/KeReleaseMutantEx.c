@@ -35,7 +35,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, int a
   char v14; // r14
   __int64 *v15; // rsi
   int v16; // ecx
-  volatile signed __int32 v17; // eax
+  int v17; // eax
   __int64 v18; // rdx
   _QWORD *v19; // rcx
   _QWORD *v20; // rdi
@@ -44,7 +44,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, int a
   _QWORD *v23; // rcx
   char v24; // cl
   bool v25; // zf
-  __int64 v26; // rax
+  struct _SINGLE_LIST_ENTRY *Next; // rax
   __int64 result; // rax
   char v28; // di
   unsigned __int8 v29; // al
@@ -53,13 +53,13 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, int a
   int v32; // eax
   unsigned int SessionId; // eax
   int v34; // [rsp+30h] [rbp-88h]
-  __int64 v35; // [rsp+38h] [rbp-80h]
-  __int64 v36; // [rsp+40h] [rbp-78h] BYREF
+  struct _KPRCB *v35; // [rsp+38h] [rbp-80h]
+  struct _SINGLE_LIST_ENTRY *v36; // [rsp+40h] [rbp-78h] BYREF
   __int64 v37; // [rsp+48h] [rbp-70h]
   __int128 v38; // [rsp+50h] [rbp-68h]
   __int64 v39; // [rsp+60h] [rbp-58h]
   int v40; // [rsp+C0h] [rbp+8h] BYREF
-  int v41; // [rsp+C8h] [rbp+10h]
+  unsigned int v41; // [rsp+C8h] [rbp+10h]
   int v42; // [rsp+D0h] [rbp+18h]
   int *v43; // [rsp+D8h] [rbp+20h]
 
@@ -88,7 +88,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, int a
     SchedulerAssist[5] |= v11;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v35 = (__int64)CurrentPrcb;
+  v35 = CurrentPrcb;
   KiAcquireKobjectLockSafe((volatile signed __int32 *)BugCheckParameter2);
   v13 = *(_DWORD *)(BugCheckParameter2 + 4);
   v34 = v13;
@@ -118,7 +118,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, int a2, int a
           v31[5] &= v32;
           if ( v25 )
           {
-            KiRemoveSystemWorkPriorityKick(v30);
+            KiRemoveSystemWorkPriorityKick((__int64)v30);
           }
         }
       }
@@ -190,7 +190,7 @@ LABEL_36:
     switch ( v24 )
     {
       case 1:
-        if ( (unsigned __int8)KiTryUnwaitThread(v35, v22, *(unsigned __int16 *)(v22 + 18), &v36) )
+        if ( (unsigned __int8)KiTryUnwaitThread((__int64)v35, v22, *(unsigned __int16 *)(v22 + 18), (__int64 *)&v36) )
         {
           goto LABEL_28;
         }
@@ -211,7 +211,7 @@ LABEL_28:
         KeInsertQueueDpc(*(PRKDPC *)(v22 + 24), (PVOID)BugCheckParameter2, (PVOID)v22);
         break;
       default:
-        KiTryUnwaitThread(v35, v22, 256LL, 0LL);
+        KiTryUnwaitThread((__int64)v35, v22, 256LL, 0LL);
         break;
     }
   }
@@ -227,18 +227,18 @@ LABEL_38:
   {
     if ( v36 )
     {
-      v26 = *(_QWORD *)(v35 + 11528);
-      if ( v26 )
+      Next = v35->DeferredReadyListHead.Next;
+      if ( Next )
       {
-        if ( v36 == v26 - 216 )
+        if ( v36 == &Next[-27] )
         {
-          KeAbPreWakeupThread(v36, BugCheckParameter2, CurrentThread->Priority);
+          KeAbPreWakeupThread((__int64)v36, BugCheckParameter2, CurrentThread->Priority);
         }
       }
     }
   }
 LABEL_44:
-  KiExitDispatcher(v35, (v42 & 2) != 0 ? 3 : 0, 1, v41, v37);
+  KiExitDispatcher(v35, (v42 & 2) != 0 ? 3 : 0, (_PROCESSOR_NUMBER)1, v41, v37);
   if ( v7 )
   {
     if ( (struct _KTHREAD *)v6 != CurrentThread )

@@ -26,15 +26,11 @@ void __fastcall CSession::AsyncSwitchDesktop(__int64 a1, int a2, unsigned int a3
     v8 = TpAllocWork(v3, (PTP_WORK_CALLBACK)SwitchDesktopWorkerCallback, &qword_1400E4DD8, 0LL);
     if ( v8 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x34u,
-          (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids,
-          v8);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x34u, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids, v8);
       }
       CSession::SwitchDesktop(a1, a2, 0LL, a3, 0);
       return;
@@ -44,10 +40,10 @@ void __fastcall CSession::AsyncSwitchDesktop(__int64 a1, int a2, unsigned int a3
   dword_1400E4DE0 = a2;
   dword_1400E4DE4 = a3;
   TpPostWork(*v3);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x35u, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x35u, (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids);
   }
 }

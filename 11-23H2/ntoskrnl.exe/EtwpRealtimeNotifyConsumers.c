@@ -17,7 +17,7 @@
 
 __int64 __fastcall EtwpRealtimeNotifyConsumers(__int64 a1)
 {
-  volatile signed __int64 *v1; // rbp
+  _EX_RUNDOWN_REF *v1; // rbp
   unsigned int MaxTrackingEventBufferSize; // eax
   int v4; // r14d
   _DWORD *Pool2; // rax
@@ -30,7 +30,7 @@ __int64 __fastcall EtwpRealtimeNotifyConsumers(__int64 a1)
   char v12; // al
   int v14; // r12d
 
-  v1 = (volatile signed __int64 *)(a1 + 688);
+  v1 = (_EX_RUNDOWN_REF *)(a1 + 688);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 688), 0);
   MaxTrackingEventBufferSize = EtwpGetMaxTrackingEventBufferSize(a1);
   v4 = MaxTrackingEventBufferSize;
@@ -77,7 +77,7 @@ __int64 __fastcall EtwpRealtimeNotifyConsumers(__int64 a1)
     v6 = 0LL;
     v11 = -2147483622;
   }
-  v12 = _InterlockedExchangeAdd64(v1, 0xFFFFFFFFFFFFFFFFuLL);
+  v12 = _InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v12 & 2) != 0 && (v12 & 4) == 0 )
   {
     ExfTryToWakePushLock(v1);

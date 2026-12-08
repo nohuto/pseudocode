@@ -18,6 +18,6 @@ void __stdcall CcMdlWriteComplete(PFILE_OBJECT FileObject, PLARGE_INTEGER FileOf
     || !FastIoDispatch->MdlWriteComplete
     || !(unsigned __int8)guard_dispatch_icall_no_overrides(FileObject) )
   {
-    CcMdlWriteComplete2((__int64)FileObject, (__int64 *)FileOffset, MdlChain);
+    CcMdlWriteComplete2(FileObject, (__int64 *)FileOffset, MdlChain);
   }
 }

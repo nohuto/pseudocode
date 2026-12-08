@@ -8,14 +8,14 @@
  *     <none>
  */
 
-__int64 __fastcall LdrpEventAddUnicodeString(__int64 a1, _WORD *a2, unsigned int a3, _DWORD *a4)
+__int64 __fastcall LdrpEventAddUnicodeString(_UNICODE_STRING *a1, _WORD *a2, unsigned int a3, _DWORD *a4)
 {
   int v4; // ebx
-  __int64 v6; // r10
+  wchar_t *Buffer; // r10
   unsigned __int64 v7; // r11
   unsigned __int64 v8; // rcx
   int v9; // r8d
-  __int64 v10; // r10
+  signed __int64 v10; // r10
   __int16 v11; // ax
   _WORD *v12; // rax
   int v13; // edx
@@ -24,15 +24,15 @@ __int64 __fastcall LdrpEventAddUnicodeString(__int64 a1, _WORD *a2, unsigned int
   __int64 result; // rax
 
   v4 = 0;
-  if ( a1 && *(_WORD *)a1 )
+  if ( a1 && a1->Length )
   {
-    v6 = *(_QWORD *)(a1 + 8);
+    Buffer = a1->Buffer;
     v7 = (unsigned __int64)a3 >> 1;
     if ( v7 )
     {
       v8 = (unsigned __int64)a3 >> 1;
       v9 = 0;
-      v10 = v6 - (_QWORD)a2;
+      v10 = (char *)Buffer - (char *)a2;
       do
       {
         if ( !(2147483646 - v7 + v8) )

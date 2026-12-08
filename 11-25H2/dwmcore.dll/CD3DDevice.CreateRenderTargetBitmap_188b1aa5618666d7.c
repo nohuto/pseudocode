@@ -42,7 +42,7 @@ __int64 __fastcall CD3DDevice::CreateRenderTargetBitmap(
     }
     else
     {
-      RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)a1, (__int64 *)v16, a4, a5, a6, a7, a8);
+      RenderTargetBitmap = CD3DDevice::CreateRenderTargetBitmap((__int64)a1, v16, a4, a5, a6, a7, a8);
       v11 = RenderTargetBitmap;
       if ( RenderTargetBitmap >= 0 )
       {

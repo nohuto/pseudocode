@@ -33,7 +33,7 @@ struct winrt::impl::shared_hstring_header **__fastcall winrt::Windows::Internal:
     0,
     0);
   std::wstring::operator std::basic_string_view<unsigned short>(v7, v3);
-  winrt::hstring::hstring(a1, (__int64)v3);
+  winrt::hstring::hstring(a1, (HSTRING_HEADER *)v3);
   std::wstring::_Tidy_deallocate((__int64)v7);
   return a1;
 }

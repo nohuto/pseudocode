@@ -17,12 +17,12 @@
 __int64 *__fastcall std::shared_ptr<wil::srwlock>::operator=(__int64 *a1, _QWORD *a2)
 {
   __int64 *v3; // rax
-  _QWORD v5[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v5; // [rsp+20h] [rbp-18h] BYREF
 
   v3 = std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
-         v5,
+         &v5,
          a2);
   std::shared_ptr<ViewInfoAuto>::swap(v3, a1);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v5);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v5);
   return a1;
 }

@@ -19,7 +19,7 @@
 LRESULT __fastcall CShellFolderSet::s_WndProc(HWND hWnd, UINT Msg, HANDLE hChange, LPITEMIDLIST *dwProcId)
 {
   LONG_PTR WindowLongPtrW; // rdi
-  __int64 v9; // rbx
+  LRESULT v9; // rbx
   __int64 *v11; // rcx
   __int64 v12; // rax
   LONG_PTR v13; // rdx
@@ -62,7 +62,7 @@ LABEL_8:
         *(_QWORD *)(WindowLongPtrW + 80));
       return v9;
     }
-    DPA_EnumCallback(*(HDPA *)(WindowLongPtrW + 104), DPA_ReleaseCB<IShellItem>, 0LL);
+    DPA_EnumCallback(*(HDPA *)(WindowLongPtrW + 104), (PFNDAENUMCALLBACK)DPA_ReleaseCB<IShellItem>, 0LL);
     v9 = 0LL;
     if ( *(_QWORD *)(WindowLongPtrW + 104) )
     {

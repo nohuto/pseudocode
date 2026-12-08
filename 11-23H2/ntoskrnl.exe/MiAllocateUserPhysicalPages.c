@@ -394,7 +394,7 @@ LABEL_65:
         }
         else
         {
-          IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread((__int64)CurrentThread);
+          IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread(CurrentThread);
           v36 = BYTE1(v111[6]);
         }
         v37 = IdealNodeNumberThread;
@@ -558,7 +558,7 @@ LABEL_119:
                     break;
                   }
                 }
-                v56 = MiLockAwePagesShared(v84, (__int64)CurrentThread);
+                v56 = MiLockAwePagesShared(v84, CurrentThread);
                 if ( v88 < *(_QWORD *)(v84 + 24) )
                 {
                   v58 = *(_QWORD *)(v84 + 32);
@@ -573,7 +573,7 @@ LABEL_119:
                     v99 = v59;
                   }
                   while ( v59 != v60 );
-                  MiUnlockAweVadsShared((__int64)CurrentThread, v56);
+                  MiUnlockAweVadsShared(CurrentThread, v56);
                   v83 = (_KPROCESS *)Object;
                   if ( !v93 )
                   {
@@ -608,7 +608,7 @@ LABEL_119:
                   goto LABEL_142;
                 }
                 v57 = CurrentThread;
-                MiUnlockAweVadsShared((__int64)CurrentThread, v56);
+                MiUnlockAweVadsShared(CurrentThread, v56);
                 if ( !v93 )
                 {
                   UNLOCK_ADDRESS_SPACE_SHARED((__int64)v57, (__int64)v83);

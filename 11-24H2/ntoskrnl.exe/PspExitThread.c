@@ -119,7 +119,7 @@ __int64 __fastcall PspExitThread(int a1)
   Process = BugCheckParameter4->Process;
   v3 = (ULONG_PTR)Process;
   PspClearProcessThreadCidRefs(
-    (__int64)BugCheckParameter4,
+    BugCheckParameter4,
     *(_QWORD *)&BugCheckParameter4[1].CurrentRunTime,
     (ULONG_PTR)BugCheckParameter4);
   v4 = (ULONG_PTR)BugCheckParameter4->ApcState.Process;
@@ -129,7 +129,7 @@ __int64 __fastcall PspExitThread(int a1)
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0LL);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0);
   }
   __writecr8(0LL);
   if ( (*((_DWORD *)&BugCheckParameter4[1].SwapListEntry + 3) & 1) != 0 )
@@ -142,7 +142,7 @@ __int64 __fastcall PspExitThread(int a1)
   }
   if ( BugCheckParameter4[1].ApcState.ApcListHead[1].Flink )
   {
-    KeSetThreadChargeOnlySchedulingGroup((__int64)BugCheckParameter4, 0LL);
+    KeSetThreadChargeOnlySchedulingGroup(BugCheckParameter4, 0LL);
     ObfDereferenceObjectWithTag(BugCheckParameter4[1].ApcState.ApcListHead[1].Flink, 'yQsP');
     BugCheckParameter4[1].ApcState.ApcListHead[1].Flink = 0LL;
   }
@@ -157,7 +157,7 @@ __int64 __fastcall PspExitThread(int a1)
   }
   v6 = 0;
   BugCheckParameter4[1].Timer.DueTime.LowPart = a1;
-  if ( (PerfGlobalGroupMask & 2) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 2) != 0 )
   {
     EtwTraceThread((__int64)BugCheckParameter4, 0LL, 0);
   }
@@ -244,7 +244,7 @@ __int64 __fastcall PspExitThread(int a1)
         ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(v3);
         PspCatchCriticalBreak(
           (__int64)"Critical thread 0x%p (in %s) exited\n",
-          (ULONG_PTR)BugCheckParameter4,
+          BugCheckParameter4,
           (const char *)(v3 + 824),
           ProcessServerSilo,
           a1);
@@ -335,7 +335,7 @@ __int64 __fastcall PspExitThread(int a1)
   if ( Teb )
   {
     BugCheckParameter4->Teb = 0LL;
-    PspLockUnlockTebAccessExclusive((__int64)BugCheckParameter4, (__int64)BugCheckParameter4);
+    PspLockUnlockTebAccessExclusive((__int64)BugCheckParameter4, BugCheckParameter4);
     if ( (BugCheckParameter4->MiscFlags & 0x400) == 0 && (*(_DWORD *)(v3 + 500) & 0x40000008) == 0 )
     {
       if ( (*(_DWORD *)(&BugCheckParameter4[1].SwapListEntry + 1) & 2) != 0 )
@@ -384,7 +384,7 @@ __int64 __fastcall PspExitThread(int a1)
   {
     PspExitLastThread(3, 0, v3, (LARGE_INTEGER *)BugCheckParameter4, 0);
   }
-  KeRundownApcQueues((__int64)BugCheckParameter4);
+  KeRundownApcQueues(BugCheckParameter4);
   if ( BugCheckParameter4->SchedulerApc.SystemArgument2 && PspLegoNotifyRoutine )
   {
     guard_dispatch_icall_no_overrides(BugCheckParameter4);

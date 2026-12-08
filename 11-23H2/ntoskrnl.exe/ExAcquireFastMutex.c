@@ -216,7 +216,7 @@ void __stdcall ExAcquireFastMutex(PFAST_MUTEX FastMutex)
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
   if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)FastMutex, (__int64)CurrentThread)) != 0 )
+    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)FastMutex, CurrentThread)) != 0 )
   {
     _BitScanForward(&v5, AbEntrySummary);
     v12 = v5;
@@ -235,7 +235,7 @@ void __stdcall ExAcquireFastMutex(PFAST_MUTEX FastMutex)
       while ( v11 != v10 );
       if ( (v10 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -255,7 +255,7 @@ void __stdcall ExAcquireFastMutex(PFAST_MUTEX FastMutex)
   __writecr8(1uLL);
   if ( !_interlockedbittestandreset(&FastMutex->Count, 0) )
   {
-    ExpAcquireFastMutexContended((__int64)FastMutex, (__int64 *)v2);
+    ExpAcquireFastMutexContended(FastMutex, (__int64 *)v2);
   }
   if ( v2 )
   {

@@ -17,8 +17,8 @@ __int64 *__fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISetti
         __int64 *a2,
         __int64 *a3)
 {
-  __int64 v6; // rsi
-  __int64 v7; // rax
+  signed __int64 v6; // rsi
+  signed __int64 v7; // rax
   __int64 v8; // r12
   __int64 v9; // r15
   unsigned __int64 size_of; // rax
@@ -48,7 +48,7 @@ __int64 *__fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISetti
   try
   {
     *v13 = *a3;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v13);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)v13);
     v19 = v13;
     v14 = a1[1];
     v15 = v12;

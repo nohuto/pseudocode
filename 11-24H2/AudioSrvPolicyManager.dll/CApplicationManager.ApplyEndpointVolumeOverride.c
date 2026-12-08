@@ -32,11 +32,11 @@ __int64 __fastcall CApplicationManager::ApplyEndpointVolumeOverride(
   v11 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v18 = v11;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_dS(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, a3, a2);
+    WPP_SF_dS(WPP_GLOBAL_Control->Logger, 0x30u, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, a3, a2);
   }
   *a4 = 0;
   v12 = a5;

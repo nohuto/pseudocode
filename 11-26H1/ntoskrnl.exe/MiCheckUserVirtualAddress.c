@@ -28,7 +28,7 @@ __int64 __fastcall MiCheckUserVirtualAddress(unsigned __int64 a1, __int64 a2, in
   int v19; // r10d
   __int64 v20; // r11
   __int64 v21[9]; // [rsp+20h] [rbp-48h] BYREF
-  void *retaddr; // [rsp+68h] [rbp+0h]
+  __int64 retaddr; // [rsp+68h] [rbp+0h]
 
   v5 = 0;
   v21[0] = 0LL;
@@ -41,7 +41,7 @@ __int64 __fastcall MiCheckUserVirtualAddress(unsigned __int64 a1, __int64 a2, in
     v10 = a1 & 0xFFFFFFFFFFFFF000uLL;
     if ( (a1 & 0xFFFFFFFFFFFFF000uLL) == 0x7FFE0000 )
     {
-      result = qword_140E2D9E8;
+      result = qword_140E2D9E8[0];
       *a4 = 1;
       return result;
     }
@@ -61,7 +61,7 @@ __int64 __fastcall MiCheckUserVirtualAddress(unsigned __int64 a1, __int64 a2, in
   {
     if ( !a3 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         _m_prefetchw((const void *)(a2 + 64));
         v14 = *(_DWORD *)(a2 + 64) & 0x7FFFFFFF;
@@ -106,7 +106,7 @@ LABEL_27:
     if ( !a3 )
     {
       v17 = (volatile signed __int32 *)(a2 + 64);
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         _InterlockedAnd(v17, 0xBFFFFFFF);
         _InterlockedDecrement(v17);

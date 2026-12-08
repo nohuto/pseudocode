@@ -91,44 +91,43 @@ HKL __fastcall xxxLoadKeyboardLayoutEx(
   ULONG_PTR v54; // rdx
   __int64 v55; // rdx
   __int64 v56; // rcx
-  __int64 v57; // r8
   __int64 UserSessionState; // rax
-  __int64 v59; // r8
-  struct tagTHREADINFO *v60; // rax
-  __int64 v61; // rax
-  HANDLE v62; // rbx
-  PVOID v63; // rax
-  unsigned int v64; // ebx
-  struct tagKBDFILE *v65; // rax
-  __int64 v66; // r8
-  __int64 v67; // rcx
-  __int64 v68; // rbx
-  __int64 v69; // rdx
-  __int64 v70; // r8
+  __int64 v58; // r8
+  struct tagTHREADINFO *v59; // rax
+  __int64 v60; // rax
+  HANDLE v61; // rbx
+  PVOID v62; // rax
+  unsigned int v63; // ebx
+  struct tagKBDFILE *v64; // rax
+  __int64 v65; // r8
+  __int64 v66; // rcx
+  __int64 v67; // rbx
+  __int64 v68; // rdx
+  __int64 v69; // r8
   int inited; // [rsp+44h] [rbp-8Dh]
-  void *v72; // [rsp+50h] [rbp-81h] BYREF
-  void *v73; // [rsp+58h] [rbp-79h]
-  ULONG_PTR v74; // [rsp+60h] [rbp-71h] BYREF
-  __int64 v75; // [rsp+68h] [rbp-69h]
-  unsigned int v76; // [rsp+70h] [rbp-61h]
-  unsigned int v77; // [rsp+74h] [rbp-5Dh]
+  void *v71; // [rsp+50h] [rbp-81h] BYREF
+  void *v72; // [rsp+58h] [rbp-79h]
+  ULONG_PTR v73; // [rsp+60h] [rbp-71h] BYREF
+  __int64 v74; // [rsp+68h] [rbp-69h]
+  unsigned int v75; // [rsp+70h] [rbp-61h]
+  unsigned int v76; // [rsp+74h] [rbp-5Dh]
   PVOID Buffer; // [rsp+78h] [rbp-59h] BYREF
   PCWSTR SourceString; // [rsp+80h] [rbp-51h]
   ULONG_PTR BugCheckParameter3; // [rsp+88h] [rbp-49h] BYREF
-  __int64 v81; // [rsp+90h] [rbp-41h]
+  __int64 v80; // [rsp+90h] [rbp-41h]
   UNICODE_STRING DestinationString; // [rsp+98h] [rbp-39h] BYREF
-  __int128 v83; // [rsp+A8h] [rbp-29h] BYREF
-  __int128 v84; // [rsp+B8h] [rbp-19h]
+  __int128 v82; // [rsp+A8h] [rbp-29h] BYREF
+  __int128 v83; // [rsp+B8h] [rbp-19h]
 
-  v76 = a5;
+  v75 = a5;
   v11 = 0LL;
   SourceString = a7;
-  v77 = a4;
-  v74 = a3;
-  v72 = a2;
+  v76 = a4;
+  v73 = a3;
+  v71 = a2;
   Buffer = 0LL;
+  v82 = 0LL;
   v83 = 0LL;
-  v84 = 0LL;
   DestinationString = 0LL;
   if ( !a8 || a1 && (*((_DWORD *)a1 + 8) & 4) != 0 )
   {
@@ -149,8 +148,8 @@ HKL __fastcall xxxLoadKeyboardLayoutEx(
     v17 = a9;
     if ( (a9 & 0x40000000) != 0 )
     {
-      v62 = *(HANDLE *)(W32GetUserSessionState(v14, v13, v15) + 64672);
-      if ( PsGetThreadProcessId(*(PETHREAD *)v16) != v62 )
+      v61 = *(HANDLE *)(W32GetUserSessionState(v14, v13) + 64672);
+      if ( PsGetThreadProcessId(*(PETHREAD *)v16) != v61 )
       {
         UserSetLastError(1004);
         return 0LL;
@@ -174,8 +173,8 @@ LABEL_9:
       {
         return 0LL;
       }
-      inited = ApiSetEditionInitSystemCharsetInfoForLayout((__int64)SourceString, (__int64)&v83);
-      KeyboardLayoutFile = (char **)LoadKeyboardLayoutFile(v72, v77, v76, v25, a6 + 290, 0, 0);
+      inited = ApiSetEditionInitSystemCharsetInfoForLayout((__int64)SourceString, (__int64)&v82);
+      KeyboardLayoutFile = (char **)LoadKeyboardLayoutFile(v71, v76, v75, v25, a6 + 290, 0, 0);
       if ( KeyboardLayoutFile )
       {
         LOBYTE(v27) = 13;
@@ -183,45 +182,45 @@ LABEL_9:
         v21 = v28;
         if ( v28 )
         {
-          v73 = KeyboardLayoutFile;
-          v72 = (void *)(v28 + 56);
-          HMAssignmentLock((__int64)&v72, 1LL, v30);
+          v72 = KeyboardLayoutFile;
+          v71 = (void *)(v28 + 56);
+          HMAssignmentLock((__int64)&v71, 1LL, v30);
           v31 = *(unsigned int *)a6;
           if ( (_DWORD)v31 )
           {
-            v63 = Win32AllocPoolZInitImpl(256LL, 8 * v31, 1953198933LL);
-            *(_QWORD *)(v21 + 96) = v63;
-            if ( v63 )
+            v62 = Win32AllocPoolZInitImpl(256LL, 8 * v31, 1953198933LL);
+            *(_QWORD *)(v21 + 96) = v62;
+            if ( v62 )
             {
-              v64 = 0;
+              v63 = 0;
               if ( *(_DWORD *)a6 )
               {
                 do
                 {
-                  if ( *(_QWORD *)&a6[8 * v64 + 324] )
+                  if ( *(_QWORD *)&a6[8 * v63 + 324] )
                   {
-                    a6[36 * v64 + 33] = 0;
-                    v65 = LoadKeyboardLayoutFile(
-                            *(void **)&a6[8 * v64 + 324],
-                            *(unsigned int *)&a6[8 * v64 + 328],
-                            *(unsigned int *)&a6[8 * v64 + 330],
-                            (const unsigned __int16 *)(2LL * v64),
-                            &a6[36 * v64 + 2],
-                            *(_DWORD *)&a6[36 * v64 + 34],
-                            *(_DWORD *)&a6[36 * v64 + 36]);
-                    if ( !v65 )
+                    a6[36 * v63 + 33] = 0;
+                    v64 = LoadKeyboardLayoutFile(
+                            *(void **)&a6[8 * v63 + 324],
+                            *(unsigned int *)&a6[8 * v63 + 328],
+                            *(unsigned int *)&a6[8 * v63 + 330],
+                            (const unsigned __int16 *)(2LL * v63),
+                            &a6[36 * v63 + 2],
+                            *(_DWORD *)&a6[36 * v63 + 34],
+                            *(_DWORD *)&a6[36 * v63 + 36]);
+                    if ( !v64 )
                     {
                       break;
                     }
-                    v67 = *(_QWORD *)(v21 + 96);
-                    v73 = v65;
-                    v72 = (void *)(v67 + 8LL * v23);
-                    HMAssignmentLock((__int64)&v72, 0LL, v66);
+                    v66 = *(_QWORD *)(v21 + 96);
+                    v72 = v64;
+                    v71 = (void *)(v66 + 8LL * v23);
+                    HMAssignmentLock((__int64)&v71, 0LL, v65);
                     ++v23;
                   }
-                  ++v64;
+                  ++v63;
                 }
-                while ( v64 < *(_DWORD *)a6 );
+                while ( v63 < *(_DWORD *)a6 );
                 v17 = a9;
               }
               *(_DWORD *)(v21 + 88) = v23;
@@ -241,9 +240,9 @@ LABEL_9:
             *(_DWORD *)(v21 + 32) |= 0x80000000;
           }
           v35 = *(void **)(v21 + 56);
-          v72 = (void *)(v21 + 48);
-          v73 = v35;
-          HMAssignmentLock((__int64)&v72, 1LL, v34);
+          v71 = (void *)(v21 + 48);
+          v72 = v35;
+          HMAssignmentLock((__int64)&v71, 1LL, v34);
           v37 = *(_QWORD *)(v21 + 48);
           v38 = *((_DWORD *)a6 + 195);
           v39 = v37;
@@ -265,9 +264,9 @@ LABEL_9:
           *(_QWORD *)(v21 + 80) = Buffer;
           if ( inited )
           {
-            *(_WORD *)(v21 + 72) = WORD2(v83);
-            *(_DWORD *)(v21 + 64) = HIDWORD(v84);
-            *(_DWORD *)(v21 + 68) = v83;
+            *(_WORD *)(v21 + 72) = WORD2(v82);
+            *(_DWORD *)(v21 + 64) = HIDWORD(v83);
+            *(_DWORD *)(v21 + 68) = v82;
           }
           else
           {
@@ -349,22 +348,22 @@ LABEL_9:
 LABEL_41:
     BugCheckParameter3 = *(_QWORD *)(v16 + 448);
     *(_QWORD *)(v16 + 448) = &BugCheckParameter3;
-    v81 = v21;
+    v80 = v21;
     _InterlockedIncrement((volatile signed __int32 *)(v21 + 8));
-    v54 = v74;
-    if ( v74 )
+    v54 = v73;
+    if ( v73 )
     {
-      v68 = HKLtoPKL(v16, v74);
-      if ( v68 )
+      v67 = HKLtoPKL(v16, v73);
+      if ( v67 )
       {
-        v74 = *(_QWORD *)(v16 + 448);
-        *(_QWORD *)(v16 + 448) = &v74;
-        v75 = v68;
-        _InterlockedIncrement((volatile signed __int32 *)(v68 + 8));
-        xxxSetPKLinThreads((struct tagKL *)v21, (struct tagKL *)v68);
-        xxxInternalUnloadKeyboardLayout(a1, (struct tagKL *)v68, 0x80000000);
-        Win32HMThreadLockBase<tagKL,0,1>::ManualUnlock<void>(&v74);
-        Win32HMThreadLockBase<tagKL,0,1>::~Win32HMThreadLockBase<tagKL,0,1>(&v74);
+        v73 = *(_QWORD *)(v16 + 448);
+        *(_QWORD *)(v16 + 448) = &v73;
+        v74 = v67;
+        _InterlockedIncrement((volatile signed __int32 *)(v67 + 8));
+        xxxSetPKLinThreads((struct tagKL *)v21, (struct tagKL *)v67);
+        xxxInternalUnloadKeyboardLayout(a1, (struct tagKL *)v67, 0x80000000);
+        Win32HMThreadLockBase<tagKL,0,1>::ManualUnlock<void>(&v73);
+        Win32HMThreadLockBase<tagKL,0,1>::~Win32HMThreadLockBase<tagKL,0,1>(&v73);
       }
     }
     if ( (v17 & 8) != 0 )
@@ -386,23 +385,23 @@ LABEL_41:
     if ( (v17 & 0x40000000) != 0 )
     {
       SetGlobalKeyboardTableInfo(v21, v54, (__int64)KbdLayoutListHead);
-      UserSessionState = W32GetUserSessionState(v56, v55, v57);
-      v75 = v21;
-      v74 = UserSessionState + 15280;
-      HMAssignmentLock((__int64)&v74, 0LL, v59);
+      UserSessionState = W32GetUserSessionState(v56, v55);
+      v74 = v21;
+      v73 = UserSessionState + 15280;
+      HMAssignmentLock((__int64)&v73, 0LL, v58);
       xxxSetPKLinThreads((struct tagKL *)v21, 0LL);
     }
-    if ( v17 < 0 && !*(_QWORD *)(W32GetUserSessionState(v19, v54, KbdLayoutListHead) + 15280) )
+    if ( v17 < 0 && !*(_QWORD *)(W32GetUserSessionState(v19, v54) + 15280) )
     {
-      SetGlobalKeyboardTableInfo(v21, v69, v70);
+      SetGlobalKeyboardTableInfo(v21, v68, v69);
     }
-    v60 = PtiCurrent();
-    v61 = Win32HM_UnlockFromThread<0>((ULONG_PTR)v60, &BugCheckParameter3);
-    v81 = 0LL;
+    v59 = PtiCurrent();
+    v60 = Win32HM_UnlockFromThread<0>((ULONG_PTR)v59, &BugCheckParameter3);
+    v80 = 0LL;
     BugCheckParameter3 = -1LL;
-    if ( v61 )
+    if ( v60 )
     {
-      return *(HKL *)(v61 + 40);
+      return *(HKL *)(v60 + 40);
     }
     return 0LL;
   }

@@ -64,10 +64,7 @@ char __fastcall PpmEventTraceParkNodeRundown(__int16 a1, __int64 a2)
         memset_0(&v17.8, 0, sizeof(v17.8));
         for ( i = 0;
               i < *(unsigned __int8 *)(a2 + 10);
-              RtlOrAffinityEx(
-                &v17,
-                (struct _KAFFINITY_EX *)(624LL * i++ + *(_QWORD *)(a2 + 1256) + 288LL),
-                (__int64)&v17) )
+              RtlOrAffinityEx(&v17, (struct _KAFFINITY_EX *)(624LL * i++ + *(_QWORD *)(a2 + 1256) + 288LL), &v17) )
         {
           ;
         }
@@ -96,7 +93,7 @@ LABEL_13:
           *(_QWORD *)&UserData->Size = 2LL;
           PpmEventAddAffinityMaskAsSubset(
             0LL,
-            (_WORD *)(a2 + 16),
+            (struct _KAFFINITY_EX *)(a2 + 16),
             (__int64)v31,
             (__int64)v32,
             (__int64)UserData,
@@ -106,7 +103,7 @@ LABEL_13:
             v13);
           PpmEventAddAffinityMaskAsSubset(
             (_WORD *)(a2 + 16),
-            (_WORD *)(a2 + 280),
+            (struct _KAFFINITY_EX *)(a2 + 280),
             (__int64)v31,
             (__int64)v32,
             (__int64)UserData,
@@ -132,7 +129,7 @@ LABEL_13:
             &v14);
           PpmEventAddAffinityMaskAsSubset(
             (_WORD *)(a2 + 16),
-            (_WORD *)(a2 + 808),
+            (struct _KAFFINITY_EX *)(a2 + 808),
             (__int64)v31,
             (__int64)v32,
             (__int64)UserData,

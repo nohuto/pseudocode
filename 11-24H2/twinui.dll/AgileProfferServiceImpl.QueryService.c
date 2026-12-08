@@ -31,17 +31,17 @@ __int64 __fastcall AgileProfferServiceImpl::QueryService(
   __int64 v12; // rcx
   __int64 result; // rax
   __int64 v14; // rbx
-  _QWORD *v15; // rax
-  __int64 v16; // rsi
-  int (*v17)(CImmersiveShellComponent *__hidden, const struct _GUID *, const struct _GUID *, void **); // rax
-  __int64 (__fastcall *v18)(CImmersiveShellComponent *__hidden, const struct _GUID *, const struct _GUID *, void **); // rax
+  IUnknown ***v15; // rax
+  IUnknown **v16; // rsi
+  HRESULT (__fastcall *lpVtbl)(CImmersiveShellComponent *, const struct _GUID *, struct _GUID *, void **); // rax
+  __int64 (__fastcall *v18)(CImmersiveShellComponent *, const struct _GUID *, const struct _GUID *, void **); // rax
   int Service; // edi
   const char *v20; // r9
   __int64 v21; // rax
   GUID *v22; // rdi
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 (__fastcall *v25)(CImmersiveShellComponentWithSite *__hidden, const struct _GUID *, const struct _GUID *, void **); // rax
+  IUnknown *v23; // rdx
+  unsigned __int64 v24; // rcx
+  HRESULT (__fastcall *v25)(IUnknown **, const struct _GUID *, const struct _GUID *, void **); // rax
   IUnknown *v26; // rax
   int v27; // [rsp+20h] [rbp-58h]
   GUID v28; // [rsp+30h] [rbp-48h]
@@ -98,19 +98,21 @@ LABEL_7:
     {
       ReleaseSRWLockShared(v9);
     }
-    v15 = wil::com_query<IServiceProvider,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(&v32, &v30);
+    v15 = (IUnknown ***)wil::com_query<IServiceProvider,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(
+                          &v32,
+                          &v30);
     v16 = *v15;
-    v17 = *(int (**)(CImmersiveShellComponent *__hidden, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)*v15 + 24LL);
-    if ( v17 == CImmersiveShellComponent::QueryService )
+    lpVtbl = (HRESULT (__fastcall *)(CImmersiveShellComponent *, const struct _GUID *, struct _GUID *, void **))(**v15)[3].lpVtbl;
+    if ( lpVtbl == CImmersiveShellComponent::QueryService )
     {
-      v18 = *(__int64 (__fastcall **)(CImmersiveShellComponent *__hidden, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)(v16 - 8) + 72LL);
+      v18 = (__int64 (__fastcall *)(CImmersiveShellComponent *, const struct _GUID *, const struct _GUID *, void **))(*(v16 - 1))[9].lpVtbl;
       if ( v18 == CImmersiveShellComponent::v_QueryService )
       {
         *a4 = 0LL;
       }
       else
       {
-        Service = v18((CImmersiveShellComponent *)(v16 - 8), guidService, a3, a4);
+        Service = v18((CImmersiveShellComponent *)(v16 - 1), guidService, a3, a4);
         if ( Service >= 0 )
         {
 LABEL_18:
@@ -146,44 +148,44 @@ LABEL_18:
       v22 = guidService;
       while ( 1 )
       {
-        if ( v8 >= *(_QWORD *)(v16 + 24) )
+        if ( v8 >= (unsigned __int64)v16[3] )
         {
-          v25 = *(__int64 (__fastcall **)(CImmersiveShellComponentWithSite *__hidden, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)(v16 - 8) + 96LL);
+          v25 = (HRESULT (__fastcall *)(IUnknown **, const struct _GUID *, const struct _GUID *, void **))(*(v16 - 1))[12].lpVtbl;
           if ( v25 == CImmersiveShellComponentWithSite::v_DelegatingQueryService )
           {
-            v26 = (IUnknown *)Microsoft::WRL::ComPtr<IUnknown>::Get(v16 - 16);
+            v26 = (IUnknown *)Microsoft::WRL::ComPtr<IUnknown>::Get((__int64)(v16 - 2));
             Service = IUnknown_QueryService(v26, v22, a3, a4);
           }
           else
           {
-            Service = v25((CImmersiveShellComponentWithSite *)(v16 - 8), guidService, a3, a4);
+            Service = v25(v16 - 1, guidService, a3, a4);
           }
           goto LABEL_18;
         }
-        v23 = *(_QWORD *)(v16 + 16);
-        v24 = *(_QWORD *)&guidService->Data1 - *(_QWORD *)(v21 + v23);
-        if ( *(_QWORD *)&guidService->Data1 == *(_QWORD *)(v21 + v23) )
+        v23 = v16[2];
+        v24 = *(_QWORD *)&guidService->Data1 - (unsigned __int64)v23[v21].lpVtbl;
+        if ( *(IUnknownVtbl **)&guidService->Data1 == v23[v21].lpVtbl )
         {
-          v24 = *(_QWORD *)guidService->Data4 - *(_QWORD *)(v21 + v23 + 8);
+          v24 = *(_QWORD *)guidService->Data4 - (unsigned __int64)v23[v21 + 1].lpVtbl;
         }
         if ( !v24 )
         {
           break;
         }
         ++v8;
-        v21 += 32LL;
+        v21 += 4LL;
       }
-      guidService = *(GUID **)(32 * v8 + v23 + 16);
+      guidService = (GUID *)v23[4 * v8 + 2].lpVtbl;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&guidService);
       if ( Microsoft::WRL::operator==<IUnknown>(&guidService) )
       {
-        Microsoft::WRL::ComPtr<ISwitchThumbnailDeviceManager>::operator=((__int64 *)&guidService, v16 - 8);
+        Microsoft::WRL::ComPtr<ISwitchThumbnailDeviceManager>::operator=((__int64 *)&guidService, (__int64)(v16 - 1));
       }
       Service = Microsoft::WRL::ComPtr<IUnknown>::CopyTo((CInputHostLayout **)&guidService, a3, (__int64 *)a4);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&guidService);
       goto LABEL_18;
     }
-    Service = ((__int64 (__fastcall *)(__int64, struct _GUID *, struct _GUID *, void **))v17)(v16, a2, a3, a4);
+    Service = lpVtbl((CImmersiveShellComponent *)v16, a2, a3, a4);
     goto LABEL_18;
   }
   catch ( ... )
@@ -191,7 +193,7 @@ LABEL_18:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x4D,
-                           (unsigned int)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
+                           (__int64)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
                            v20);
   }
   return result;

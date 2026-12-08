@@ -131,7 +131,7 @@ char __fastcall ExAcquireFastResourceExclusive(ULONG_PTR BugCheckParameter2, __i
   }
   if ( v6 )
   {
-    ExpAcquireFastResourceExclusiveSlow((signed __int64 *)BugCheckParameter2, v14, CurrentThread, v13, v8);
+    ExpAcquireFastResourceExclusiveSlow((PERESOURCE)BugCheckParameter2, v14, CurrentThread, v13, v8);
     return 1;
   }
   if ( v13 )

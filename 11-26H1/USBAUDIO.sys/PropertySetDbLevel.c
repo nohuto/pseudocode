@@ -20,7 +20,7 @@ __int64 __fastcall PropertySetDbLevel(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   char v9; // dl
   __int64 v10; // r9
   const KSFILTER_DESCRIPTOR *Descriptor; // rax
-  __int64 Context; // r10
+  struct _KSDEVICE *Context; // r10
   __int64 v13; // r15
   __int64 v14; // r14
   char v15; // dl
@@ -34,7 +34,7 @@ __int64 __fastcall PropertySetDbLevel(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   unsigned int v24; // [rsp+C0h] [rbp+8h]
   unsigned int v25; // [rsp+C8h] [rbp+10h] BYREF
   _LIST_ENTRY *v26; // [rsp+D0h] [rbp+18h]
-  __int64 v27; // [rsp+D8h] [rbp+20h]
+  struct _KSDEVICE *v27; // [rsp+D8h] [rbp+20h]
 
   v26 = a3;
   Flink = (int)a3->Flink;
@@ -64,7 +64,7 @@ __int64 __fastcall PropertySetDbLevel(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   {
     v10 = *(unsigned int *)(a2 + 24);
     Descriptor = FilterFromIrp->Descriptor;
-    Context = (__int64)FilterFromIrp->Context;
+    Context = (struct _KSDEVICE *)FilterFromIrp->Context;
     v27 = Context;
     v13 = (__int64)&Descriptor->NodeDescriptors[7 * v10];
     v14 = *(_QWORD *)(v13 + 128);
@@ -84,7 +84,7 @@ __int64 __fastcall PropertySetDbLevel(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
         (GUID *)&WPP_b83ba1dee83736acd1729b525419a2d7_Traceguids);
       Context = v27;
     }
-    if ( *(_DWORD *)(*(_QWORD *)(Context + 16) + 536LL) == 1 )
+    if ( *((_DWORD *)Context->Context + 134) == 1 )
     {
       if ( v24 < *(_DWORD *)(v13 + 92) )
       {
@@ -100,7 +100,7 @@ __int64 __fastcall PropertySetDbLevel(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
         }
         v19 = v26;
         LODWORD(v26->Flink) = v18;
-        v7 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _LIST_ENTRY *, unsigned int, int, unsigned int *))(v13 + 136))(
+        v7 = (*(__int64 (__fastcall **)(struct _KSDEVICE *, __int64, _QWORD, _LIST_ENTRY *, unsigned int, int, unsigned int *))(v13 + 136))(
                Context,
                v13,
                CurrentStackLocation->Parameters.Read.Length,

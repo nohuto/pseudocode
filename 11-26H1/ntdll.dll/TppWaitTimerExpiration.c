@@ -17,7 +17,7 @@ char __fastcall TppWaitTimerExpiration(unsigned __int64 a1)
   {
     if ( v2 != STATUS_CANCELLED && v2 != STATUS_PENDING )
     {
-      TppRaiseHandleStatus(v2, *(_QWORD *)(a1 + 360), a1);
+      TppRaiseHandleStatus(v2, *(_QWORD *)(a1 + 360), (PTP_WAIT)a1);
     }
     return 0;
   }

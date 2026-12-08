@@ -11,7 +11,7 @@
 __int64 __fastcall SmcProcessResizeRequest(unsigned __int64 a1, int a2, char a3)
 {
   __int64 result; // rax
-  __int64 v5; // rcx
+  unsigned __int64 v5; // rcx
   int v6; // eax
   __int64 ProcessPartition; // rax
   __int128 v8; // [rsp+20h] [rbp-28h] BYREF

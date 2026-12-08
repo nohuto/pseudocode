@@ -22,7 +22,7 @@ _QWORD *__fastcall GetWallpaperAttributes(_QWORD *a1)
 {
   unsigned int active; // eax
   _QWORD *v4; // rbx
-  LPVOID v5; // rax
+  void *v5; // rax
   __int64 v6; // rcx
   void *v7; // rbx
   signed int v8; // eax

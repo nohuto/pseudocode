@@ -24,12 +24,12 @@ __int64 __fastcall MiDecrementAweMapCount(__int64 a1, unsigned __int64 a2, char 
   unsigned __int64 v15; // rbx
   unsigned __int64 v16; // rdx
   unsigned __int64 v17; // rcx
-  unsigned __int64 v18; // rdx
+  unsigned __int64 *v18; // rdx
   signed __int32 v19[8]; // [rsp+0h] [rbp-78h] BYREF
   __int64 v20; // [rsp+20h] [rbp-58h]
   __int128 v21; // [rsp+28h] [rbp-50h] BYREF
   unsigned __int64 v22; // [rsp+80h] [rbp+8h]
-  unsigned int v24; // [rsp+90h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v24; // [rsp+90h] [rbp+18h] BYREF
 
   v22 = *(_QWORD *)(a1 + 16);
   v20 = *(_QWORD *)(a1 + 32);
@@ -88,7 +88,7 @@ LABEL_6:
               {
                 goto LABEL_38;
               }
-              v24 = 0;
+              v24.Value = 0;
               _InterlockedOr(v19, 0);
               while ( _bittest(&KiTbFlushTimeStamp, 0) )
               {
@@ -144,12 +144,12 @@ LABEL_23:
         {
           *(_DWORD *)(v8 + 32) = *(_DWORD *)(v8 + 32) & 0xFFF8FFFF | 0x50000;
         }
-        v18 = (unsigned __int64)*a4;
+        v18 = *a4;
         if ( !*a4 )
         {
           a4[1] = (unsigned __int64 *)v8;
         }
-        *(_QWORD *)v8 = (v18 >> 3) ^ (*(_QWORD *)v8 ^ (v18 >> 3)) & 0xFFFFF00000000001uLL;
+        *(_QWORD *)v8 = ((unsigned __int64)v18 >> 3) ^ (*(_QWORD *)v8 ^ ((unsigned __int64)v18 >> 3)) & 0xFFFFF00000000001uLL;
         *a4 = (unsigned __int64 *)v8;
       }
 LABEL_16:

@@ -23,7 +23,7 @@ bool __fastcall CItemAncestorIterator::Next(CItemAncestorIterator *this, struct 
   __int16 *v12; // rdi
   __int16 v13; // bx
   HRESULT v14; // eax
-  __int64 v16; // [rsp+30h] [rbp-38h] BYREF
+  struct IShellFolder *v16; // [rsp+30h] [rbp-38h] BYREF
 
   *a2 = 0LL;
   v4 = 0;
@@ -57,7 +57,8 @@ LABEL_9:
         v10 = *v9;
         v5 = (IShellFolder **)((char *)this + 24);
         *v9 = 0;
-        v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, GUID *, __int64 *))(**((_QWORD **)this + 3) + 40LL))(
+        v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, GUID *, struct IShellFolder **))(**((_QWORD **)this + 3)
+                                                                                                 + 40LL))(
                 *((_QWORD *)this + 3),
                 v8,
                 0LL,
@@ -68,7 +69,7 @@ LABEL_9:
         {
           Microsoft::WRL::ComPtr<IShellFolder>::operator=((__int64 *)this + 3, v16);
           v4 = 1;
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+          ((void (__fastcall *)(struct IShellFolder *))v16->lpVtbl->Release)(v16);
         }
         **((_WORD **)this + 2) = v10;
         if ( v4 )

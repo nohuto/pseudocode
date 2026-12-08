@@ -15,7 +15,7 @@ __int64 *__fastcall CreateCustomToolKeysData(__int64 *a1, _DWORD **a2)
   char v4; // di
   char v5; // si
   __int64 v6; // r9
-  _DWORD *i; // rax
+  unsigned int *i; // rax
   wchar_t Buffer[64]; // [rsp+30h] [rbp-98h] BYREF
 
   v3 = 0;
@@ -36,9 +36,9 @@ __int64 *__fastcall CreateCustomToolKeysData(__int64 *a1, _DWORD **a2)
         v3 = 1;
         continue;
       }
-      if ( (unsigned int)(*i - 160) >= 2 )
+      if ( *i - 160 >= 2 )
       {
-        v6 = (unsigned int)*i;
+        v6 = *i;
         continue;
       }
     }

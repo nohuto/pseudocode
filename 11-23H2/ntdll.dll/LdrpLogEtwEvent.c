@@ -62,10 +62,10 @@ int __fastcall LdrpLogEtwEvent(__int16 a1, __int64 a2, char a3, char a4, unsigne
       v6[41] = a4;
       if ( v7 )
       {
-        LdrpEventAddUnicodeString((__int64)a5, (_WORD *)v6 + 21, v7, v15);
+        LdrpEventAddUnicodeString((_UNICODE_STRING *)a5, (_WORD *)v6 + 21, v7, v15);
         if ( a6 )
         {
-          LdrpEventAddUnicodeString((__int64)a6, &v6[v15[0] + 42], v7 - v15[0], v15);
+          LdrpEventAddUnicodeString((_UNICODE_STRING *)a6, &v6[v15[0] + 42], v7 - v15[0], v15);
         }
       }
     }

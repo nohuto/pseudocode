@@ -65,7 +65,7 @@ __int64 __fastcall CGeometry::GetShapeData(CGeometry *this, const struct D2D_SIZ
   __int64 v30; // rcx
   signed __int32 v31; // ebx
   __int64 v32; // rdx
-  void (__fastcall ***v33)(_QWORD, __int64); // rcx
+  CShape *v33; // rcx
   __int64 v34; // r8
   int *v35; // r9
   CShape *v36; // rcx
@@ -139,7 +139,7 @@ __int64 __fastcall CGeometry::GetShapeData(CGeometry *this, const struct D2D_SIZ
         {
           if ( *((_BYTE *)a3 + 8) && *(_QWORD *)a3 )
           {
-            (***(void (__fastcall ****)(_QWORD, __int64))a3)(*(_QWORD *)a3, 1LL);
+            (***(void (__fastcall ****)(_QWORD, __int64, struct CShapePtr *, int *))a3)(*(_QWORD *)a3, 1LL, a3, a4);
           }
           *(_QWORD *)a3 = v22;
           *((_BYTE *)a3 + 8) = 0;
@@ -152,10 +152,11 @@ __int64 __fastcall CGeometry::GetShapeData(CGeometry *this, const struct D2D_SIZ
     {
       v28 = a2;
     }
-    v29 = (*(__int64 (__fastcall **)(CGeometry *, const struct D2D_SIZE_F *, struct CShapePtr *))(*(_QWORD *)this + 216LL))(
+    v29 = (*(__int64 (__fastcall **)(CGeometry *, const struct D2D_SIZE_F *, struct CShapePtr *, int *))(*(_QWORD *)this + 216LL))(
             this,
             v28,
-            a3);
+            a3,
+            a4);
     v31 = v29;
     v7 = v29;
     if ( v29 < 0 )
@@ -195,10 +196,10 @@ __int64 __fastcall CGeometry::GetShapeData(CGeometry *this, const struct D2D_SIZ
       v38 = v57;
       if ( *((_BYTE *)a3 + 8) )
       {
-        v33 = *(void (__fastcall ****)(_QWORD, __int64))a3;
+        v33 = *(CShape **)a3;
         if ( *(_QWORD *)a3 )
         {
-          (**v33)(v33, 1LL);
+          (**(void (__fastcall ***)(CShape *, __int64))v33)(v33, 1LL);
         }
       }
       *(_QWORD *)a3 = v38;

@@ -48,7 +48,7 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
   __int64 v27; // r11
   unsigned int v28; // ecx
   __int64 v29; // rdx
-  __int64 (__fastcall *v30)(); // rax
+  __int64 (__fastcall *v30)(__int64); // rax
   unsigned int v31; // eax
   ULONG v32; // ecx
   __int16 *result; // rax
@@ -561,7 +561,7 @@ LABEL_15:
     v29 = v87;
     DWORD2(v88[2]) = v87;
     *(_QWORD *)&v88[2] = v28;
-    v30 = *(__int64 (__fastcall **)())(v26 + 8);
+    v30 = *(__int64 (__fastcall **)(__int64))(v26 + 8);
     if ( v30 == IpNlpChecksumDatagram )
     {
       if ( !v23 || v28 == 1 )
@@ -591,7 +591,7 @@ LABEL_15:
     }
     else
     {
-      v31 = ((__int64 (__fastcall *)(_OWORD *))v30)(v88);
+      v31 = v30((__int64)v88);
     }
     if ( v31 == 0xFFFF )
     {

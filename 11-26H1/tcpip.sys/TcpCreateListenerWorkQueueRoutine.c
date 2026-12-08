@@ -30,7 +30,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
 {
   _QWORD *result; // rax
   _QWORD *v2; // rbx
-  unsigned __int64 v3; // r13
+  _QWORD *v3; // r13
   _QWORD *v4; // r14
   volatile signed __int32 **v5; // rsi
   volatile signed __int32 **v6; // rdi
@@ -108,24 +108,23 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
   __int64 v78; // [rsp+40h] [rbp-69h]
   char v79[8]; // [rsp+48h] [rbp-61h]
   char v80[8]; // [rsp+50h] [rbp-59h]
-  char v81; // [rsp+60h] [rbp-49h] BYREF
-  int v82; // [rsp+64h] [rbp-45h] BYREF
-  __int64 v83; // [rsp+70h] [rbp-39h]
-  __int64 v84; // [rsp+78h] [rbp-31h] BYREF
-  __int64 v85; // [rsp+80h] [rbp-29h] BYREF
-  _QWORD *v86; // [rsp+88h] [rbp-21h]
-  unsigned __int128 v87; // [rsp+90h] [rbp-19h] BYREF
-  unsigned __int128 v88; // [rsp+A0h] [rbp-9h] BYREF
+  int v81[3]; // [rsp+60h] [rbp-49h] BYREF
+  __int64 v82; // [rsp+70h] [rbp-39h]
+  __int64 v83; // [rsp+78h] [rbp-31h] BYREF
+  __int64 v84; // [rsp+80h] [rbp-29h] BYREF
+  _QWORD *v85; // [rsp+88h] [rbp-21h]
+  unsigned __int128 v86; // [rsp+90h] [rbp-19h] BYREF
+  unsigned __int128 v87; // [rsp+A0h] [rbp-9h] BYREF
 
   result = a1;
   do
   {
     v2 = result;
-    v3 = (unsigned __int64)(result - 19);
+    v3 = result - 19;
     v4 = result;
     v5 = (volatile signed __int32 **)result;
     v6 = (volatile signed __int32 **)result;
-    v86 = (_QWORD *)*result;
+    v85 = (_QWORD *)*result;
     v7 = *(result - 11);
     if ( v7 )
     {
@@ -141,7 +140,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
       *(v6 - 7) = (volatile signed __int32 *)v10;
       InetReferenceCompartmentAf(v12, v10);
       v13 = (PEPROCESS *)(v2 - 12);
-      v83 = *((_QWORD *)v6[3] + 31);
+      v82 = *((_QWORD *)v6[3] + 31);
     }
     else
     {
@@ -154,7 +153,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
         ThreadObjectCompartmentId = NdisGetProcessObjectCompartmentId((__int64)*(v6 - 12));
       }
       v11 = (__int64 *)(v6 - 13);
-      v82 = ThreadObjectCompartmentId;
+      v81[1] = ThreadObjectCompartmentId;
       v13 = (PEPROCESS *)(v4 - 12);
       v40 = InetFindAndReferenceCompartmentAf((__int64)*(v6 - 13), ThreadObjectCompartmentId);
       *(v6 - 7) = (volatile signed __int32 *)v40;
@@ -167,23 +166,23 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
         Endpoint = -1073741564;
         if ( dword_14022C424 )
         {
-          v88 = 0LL;
+          v87 = 0LL;
           if ( (unk_140236824 & 0x40) != 0 )
           {
             ProcessId = (unsigned int)PsGetProcessId(*v13);
             v42 = *v13;
             v43 = ProcessId;
-            v88 = v3;
+            v87 = (unsigned __int64)v3;
             ProcessStartKey = PsGetProcessStartKey(v42);
             *(_DWORD *)v79 = *(unsigned __int16 *)(*v11 + 24);
-            LODWORD(v78) = v82;
+            LODWORD(v78) = v81[1];
             LODWORD(v77) = v43;
             *(_DWORD *)v75 = -1073741564;
             LODWORD(a) = 0;
             McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
               MICROSOFT_TCPIP_PROVIDER_Context,
               &TCP_LISTENER_ACTIVATION_FAILED_COMPARTMENT_V1,
-              (const GUID *)&v88,
+              (const GUID *)&v87,
               v3,
               a,
               0LL,
@@ -195,7 +194,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
           }
         }
       }
-      v83 = 0LL;
+      v82 = 0LL;
       if ( Endpoint < 0 )
       {
         goto LABEL_21;
@@ -216,7 +215,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
     else
     {
       Endpoint = InetInspectCreateEndpoint(
-                   v3,
+                   (unsigned __int64)v3,
                    0LL,
                    *(_WORD *)(*v11 + 24),
                    1,
@@ -224,7 +223,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
                    *v13,
                    (struct _KTHREAD *)*v9,
                    (__int64)(v5 + 16),
-                   v3,
+                   (__int64)v3,
                    v5 - 8);
       if ( Endpoint < 0 )
       {
@@ -233,13 +232,13 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
         KeLowerIrql(v45);
         if ( dword_14022C424 )
         {
-          v87 = 0LL;
+          v86 = 0LL;
           if ( (unk_140236824 & 0x40) != 0 )
           {
             v46 = (unsigned int)PsGetProcessId(*v13);
             v47 = *v13;
             v48 = v46;
-            v87 = v3;
+            v86 = (unsigned __int64)v3;
             *(_QWORD *)v80 = PsGetProcessStartKey(v47);
             *(_DWORD *)v79 = *(unsigned __int16 *)(*v11 + 24);
             LODWORD(v78) = 0;
@@ -249,7 +248,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
             McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
               MICROSOFT_TCPIP_PROVIDER_Context,
               &TCP_LISTENER_ACTIVATION_FAILED_INSPECTION1_V1,
-              (const GUID *)&v87,
+              (const GUID *)&v86,
               v3,
               a,
               0LL,
@@ -281,7 +280,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
         InetReferenceLocalAddressAf((__int64)*(v6 - 5), v18);
       }
       v19 = v6[3];
-      v20 = v83;
+      v20 = v82;
       v21 = *((_DWORD *)v6 - 30) ^ (*((_DWORD *)v19 + 4) ^ *((_DWORD *)v6 - 30)) & 8;
       *((_DWORD *)v6 - 30) = v21;
       *((_WORD *)v6 - 15) = *((_WORD *)v19 + 57);
@@ -296,17 +295,17 @@ LABEL_15:
         v25 = 0LL;
         if ( dword_14022C424 )
         {
-          v87 = 0LL;
+          v86 = 0LL;
           if ( (unk_140236826 & 0x10) != 0 )
           {
             *(_QWORD *)v76 = v6[3];
             LODWORD(v74) = 0;
             LOWORD(a) = __ROR2__(*((_WORD *)v6 - 15), 8);
-            *(_QWORD *)&v87 = v3;
+            *(_QWORD *)&v86 = v3;
             McTemplateK0phqp_EtwWriteTransfer(
               MICROSOFT_TCPIP_PROVIDER_Context,
               &TCP_REPLACE_PORT,
-              (const GUID *)&v87,
+              (const GUID *)&v86,
               v3,
               a,
               v74,
@@ -337,7 +336,7 @@ LABEL_15:
           v66 = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, v63);
           v65 = InetAcquirePortFromReservation(
                   *v66,
-                  v83,
+                  v82,
                   v62,
                   *v13,
                   (_KTHREAD *)*v9,
@@ -372,11 +371,11 @@ LABEL_15:
           }
           if ( dword_14022C424 )
           {
-            v87 = 0LL;
+            v86 = 0LL;
             if ( (unk_140236824 & 0x40) != 0 )
             {
               v67 = *v11;
-              *(_QWORD *)&v87 = v3;
+              *(_QWORD *)&v86 = v3;
               *(_DWORD *)v79 = 0;
               LODWORD(v78) = 0;
               LODWORD(v77) = 0;
@@ -385,7 +384,7 @@ LABEL_15:
               McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_LISTENER_BIND_FAILED_PORT_V1,
-                (const GUID *)&v87,
+                (const GUID *)&v86,
                 v3,
                 a,
                 v68,
@@ -401,16 +400,16 @@ LABEL_15:
         {
           if ( dword_14022C424 )
           {
-            v87 = 0LL;
+            v86 = 0LL;
             if ( (unk_140236826 & 0x10) != 0 )
             {
               LODWORD(v74) = 0;
               LOWORD(a) = __ROR2__(*((_WORD *)v6 - 15), 8);
-              *(_QWORD *)&v87 = v3;
+              *(_QWORD *)&v86 = v3;
               McTemplateK0phqp_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_ACQUIRE_PORT,
-                (const GUID *)&v87,
+                (const GUID *)&v86,
                 v3,
                 a,
                 v74,
@@ -426,30 +425,30 @@ LABEL_15:
     v50 = *v11;
     v51 = (*((_BYTE *)v6 + 122) & 2) != 0;
     aa = (SOCKADDR_IN6 *)v5[7];
-    LOWORD(v82) = 0;
-    v81 = 0;
-    v85 = 0LL;
+    LOWORD(v81[1]) = 0;
+    LOBYTE(v81[0]) = 0;
     v84 = 0LL;
+    v83 = 0LL;
     Endpoint = InetResolveSockAddrToLocalAddressAndAf(
                  (__int64)&TcpInetTransport,
                  v50,
                  v49,
                  v51,
                  aa,
-                 &v82,
-                 &v81,
-                 &v84,
-                 &v85);
+                 &v81[1],
+                 v81,
+                 &v83,
+                 &v84);
     if ( Endpoint >= 0 )
     {
-      v58 = v85;
-      if ( !v85 || (unsigned int)(*(_DWORD *)(v85 + 24) - 3) > 1 )
+      v58 = v84;
+      if ( !v84 || (unsigned int)(*(_DWORD *)(v84 + 24) - 3) > 1 )
       {
-        v60 = v82;
+        v60 = v81[1];
         v61 = *v11;
-        v20 = v83;
-        *((_WORD *)v6 - 16) = v82;
-        v83 = v20;
+        v20 = v82;
+        *((_WORD *)v6 - 16) = v81[1];
+        v82 = v20;
         if ( v60 != *(_WORD *)(v61 + 24) )
         {
           if ( v60 )
@@ -462,8 +461,8 @@ LABEL_15:
             }
           }
         }
-        v29 = v81;
-        *(v6 - 5) = (volatile signed __int32 *)v84;
+        v29 = v81[0];
+        *(v6 - 5) = (volatile signed __int32 *)v83;
         v30 = *((_DWORD *)v6 - 30);
         *(v6 - 6) = (volatile signed __int32 *)v58;
         v31 = v30 ^ ((unsigned __int8)v30 ^ (unsigned __int8)(8 * v29)) & 8;
@@ -474,8 +473,8 @@ LABEL_15:
         v22 = v31 & 0xFFFFFFDF | (v33 != 0 ? 0x20 : 0);
         goto LABEL_15;
       }
-      v59 = v84;
-      InetDereferenceLocalAddressAf(v84, v85);
+      v59 = v83;
+      InetDereferenceLocalAddressAf(v83, v84);
       if ( v59 != *v11 )
       {
         InetDereferenceAf(v59);
@@ -484,13 +483,13 @@ LABEL_15:
     }
     else if ( dword_14022C424 )
     {
-      v87 = 0LL;
+      v86 = 0LL;
       if ( (unk_140236824 & 0x40) != 0 )
       {
         v52 = (unsigned int)PsGetProcessId(*v13);
         v53 = *v13;
         v54 = v52;
-        v87 = v3;
+        v86 = (unsigned __int64)v3;
         PsGetProcessStartKey(v53);
         v55 = SOCKADDR_SIZE(*(_WORD *)(*v11 + 24));
         *(_DWORD *)v79 = v56;
@@ -501,7 +500,7 @@ LABEL_15:
         McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
           &TCP_LISTENER_BIND_FAILED_RESOLUTION_V1,
-          (const GUID *)&v87,
+          (const GUID *)&v86,
           v3,
           a,
           v6 + 7,
@@ -519,7 +518,8 @@ LABEL_21:
     }
     if ( Endpoint >= 0
       && (v28 = (__int64)*(v6 - 8)) != 0
-      && (Endpoint = InetInspectListen(v3, v25, v3, v28, (__int64)*(v6 - 6), *((_WORD *)v6 - 15)), Endpoint < 0) )
+      && (Endpoint = InetInspectListen((__int64)v3, v25, (__int64)v3, v28, (__int64)*(v6 - 6), *((_WORD *)v6 - 15)),
+          Endpoint < 0) )
     {
       v38 = KfRaiseIrql(2u);
       if ( (*(_DWORD *)(v6 - 15) & 8) != 0 )
@@ -535,10 +535,10 @@ LABEL_21:
       TcpRecentFailureTrace(v70, v71, 0, 0LL, *v13, Endpoint, 0, 3u);
       if ( dword_14022C424 )
       {
-        v87 = 0LL;
+        v86 = 0LL;
         if ( (unk_140236824 & 0x40) != 0 )
         {
-          *(_QWORD *)&v87 = v3;
+          *(_QWORD *)&v86 = v3;
           *(_DWORD *)v79 = 0;
           LODWORD(v78) = 0;
           LODWORD(v77) = 0;
@@ -547,7 +547,7 @@ LABEL_21:
           McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
             &TCP_LISTENER_ACTIVATION_FAILED_INSPECTION2_V1,
-            (const GUID *)&v87,
+            (const GUID *)&v86,
             v3,
             a,
             v71,
@@ -564,10 +564,10 @@ LABEL_21:
     {
       goto LABEL_28;
     }
-    TcpCreateListenerInspectComplete(v3, Endpoint);
+    TcpCreateListenerInspectComplete((__int64)v3, Endpoint);
 LABEL_28:
-    result = v86;
+    result = v85;
   }
-  while ( v86 );
+  while ( v85 );
   return result;
 }

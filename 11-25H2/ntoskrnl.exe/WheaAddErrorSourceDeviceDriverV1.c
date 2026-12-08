@@ -29,7 +29,7 @@ NTSTATUS WheaAddErrorSourceDeviceDriverV1(
   HIDWORD(Configurationa.Uninitialize) = Uninitialize_high;
   *(_OWORD *)&Configurationa.SourceGuid.Data4[4] = v10;
   Configurationa.MaxSectionDataLength = MaxDataLength;
-  Configurationa.CreatorId = (GUID)DEFAULT_DEVICE_DRIVER_CREATOR_GUID;
+  Configurationa.CreatorId = DEFAULT_DEVICE_DRIVER_CREATOR_GUID;
   Configurationa.MaxSectionsPerReport = 1;
   Configurationa.PartitionId = CPER_EMPTY_GUID;
   Configurationa.Version = 2;

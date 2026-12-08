@@ -15,7 +15,7 @@
 
 __int64 __fastcall RaProcessDFxPendingIrp(__int64 a1, __int64 a2)
 {
-  __int64 v2; // r8
+  _DEVICE_OBJECT *v2; // r8
   int v3; // ebx
   int *v4; // rcx
   int v6; // eax
@@ -28,7 +28,7 @@ __int64 __fastcall RaProcessDFxPendingIrp(__int64 a1, __int64 a2)
   int *v13; // rax
   __int64 v14; // rdx
   __int64 v15; // rdx
-  __int64 (__fastcall *v16)(__int64, __int64); // rax
+  __int64 (__fastcall *v16)(_DEVICE_OBJECT *, __int64); // rax
   unsigned __int64 v17; // rdx
   char v18; // r15
   _BYTE *v19; // r9
@@ -58,7 +58,7 @@ __int64 __fastcall RaProcessDFxPendingIrp(__int64 a1, __int64 a2)
   unsigned int v44; // [rsp+6Ch] [rbp+3h]
   GUID Guid; // [rsp+70h] [rbp+7h] BYREF
 
-  v2 = a1;
+  v2 = (_DEVICE_OBJECT *)a1;
   v3 = 0;
   v4 = *(int **)(a1 + 64);
   v6 = *v4;
@@ -73,7 +73,7 @@ LABEL_21:
       v15 = *(_QWORD *)(v8 + 8);
       if ( v15 )
       {
-        v16 = *(__int64 (__fastcall **)(__int64, __int64))(v15 + 8LL * **(unsigned __int8 **)(a2 + 184) + 112);
+        v16 = *(__int64 (__fastcall **)(_DEVICE_OBJECT *, __int64))(v15 + 8LL * **(unsigned __int8 **)(a2 + 184) + 112);
         if ( v16 )
         {
           return v16(v2, a2);

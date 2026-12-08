@@ -39,7 +39,7 @@ void __fastcall PopBatteryRemove(__int64 a1)
     PopBatteryQueueWork(3u);
   }
   PopBatteryQueueWork(8u);
-  PopReleaseRwLock((signed __int64 *)&PopCB);
+  PopReleaseRwLock((UNICODE_STRING *)&PopCB);
   if ( !--dword_140F0C530 )
   {
     PopAcquirePolicyLock();

@@ -54,7 +54,7 @@ HWND __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
     if ( !a3 )
     {
       Point.x = -2147467259;
-      DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[43],long>(v10, (int *)&Point);
+      DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[43],long>(v10, &Point);
       return 0LL;
     }
   }

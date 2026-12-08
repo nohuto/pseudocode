@@ -19,7 +19,7 @@ _QWORD *__fastcall std::make_shared<Win32AppInfo,std::wstring &>(_QWORD *a1, __i
   v6[2] = 1;
   v6[3] = 1;
   *(_QWORD *)v6 = &std::_Ref_count_obj2<Win32AppInfo>::`vftable';
-  std::wstring::wstring((__int64)(v6 + 4), a2);
+  std::wstring::wstring((__int64)(v6 + 4), (_RTL_CRITICAL_SECTION *)a2);
   *((_QWORD *)v6 + 6) = 0LL;
   *((_QWORD *)v6 + 7) = 0LL;
   v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);

@@ -18,7 +18,7 @@ _QWORD *__fastcall winrt::Windows::UI::Notifications::ToastNotificationManager::
   {
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Notifications::ToastNotificationManager,winrt::Windows::UI::Notifications::IToastNotificationManagerStatics2>,
-      a1);
+      (struct IUnknown *)a1);
     _InterlockedDecrement64(&qword_180931958);
   }
   else

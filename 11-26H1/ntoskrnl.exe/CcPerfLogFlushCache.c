@@ -27,7 +27,7 @@ __int64 __fastcall CcPerfLogFlushCache(__int64 a1, __int64 a2, _QWORD *a3, int a
   {
     v12 = CcReferenceSharedCacheMapFileObject(a2);
     *((_QWORD *)&v14 + 1) = *(_QWORD *)(v12 + 24);
-    ObFastDereferenceObjectDeferDelete((signed __int64 *)(a2 + 96), v12, 0x63536343u);
+    ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(a2 + 96), v12, 0x63536343u);
     if ( a3 )
     {
       *(_QWORD *)&v15 = *a3;
@@ -52,7 +52,7 @@ __int64 __fastcall CcPerfLogFlushCache(__int64 a1, __int64 a2, _QWORD *a3, int a
     }
     v17[1] = 40LL;
     v17[0] = &v14;
-    return EtwTraceKernelEvent((unsigned int)v17, 1, -2147352576, 5641, 5249282);
+    EtwTraceKernelEvent((__int64)v17, 1u, 0x80020000, 5641, 0x501902u);
   }
   return result;
 }

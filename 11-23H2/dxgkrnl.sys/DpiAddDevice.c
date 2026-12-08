@@ -47,7 +47,7 @@ __int64 __fastcall DpiAddDevice(_DRIVER_OBJECT *ClientIdentificationAddress, PDE
   __int64 started; // r14
   __int64 v11; // r8
   char v12; // cl
-  const UNICODE_STRING *p_DriverName; // rdi
+  UNICODE_STRING *p_DriverName; // rdi
   wchar_t *UnicodeSubstring; // rax
   PDRIVER_OBJECT v15; // r14
   char v16; // cl
@@ -537,9 +537,9 @@ LABEL_92:
   DeviceExtension[2694] = v125;
   DeviceExtension[2695] = v120;
   *((_DWORD *)DeviceExtension + 680) = 0;
-  *((_QWORD *)DeviceExtension + 36) = &DpiFdoHandleStartDevice;
-  *((_QWORD *)DeviceExtension + 59) = &DpiFdoHandleSurpriseRemoval;
-  *((_QWORD *)DeviceExtension + 49) = &DpiFdoHandleFilterResources;
+  *((_QWORD *)DeviceExtension + 36) = DpiFdoHandleStartDevice;
+  *((_QWORD *)DeviceExtension + 59) = DpiFdoHandleSurpriseRemoval;
+  *((_QWORD *)DeviceExtension + 49) = DpiFdoHandleFilterResources;
   if ( !byte_1C0140491 && !DeviceExtension[480] )
   {
     *((_QWORD *)DeviceExtension + 40) = DpiFdoHandleStopDevice;
@@ -547,7 +547,7 @@ LABEL_92:
   v46 = TargetDevice;
   *(_QWORD *)(DeviceExtension + 500) = v157;
   *((_DWORD *)DeviceExtension + 127) = v158;
-  DeviceRegistryPaths = DpiGetDeviceRegistryPaths((__int64)DeviceObjecta, v46, v40);
+  DeviceRegistryPaths = DpiGetDeviceRegistryPaths(DeviceObjecta, v46, v40);
   started = DeviceRegistryPaths;
   if ( DeviceRegistryPaths < 0 )
   {
@@ -562,7 +562,7 @@ LABEL_92:
   {
     if ( *(_QWORD *)(v40 + 232) )
     {
-      v50 = DpiAcpiRegisterAcpiCallbacks((__int64)DeviceObjecta);
+      v50 = DpiAcpiRegisterAcpiCallbacks(DeviceObjecta);
       v51 = (unsigned __int8)v122;
       if ( v50 >= 0 )
       {
@@ -920,12 +920,12 @@ LABEL_210:
     0xB8u,
     4u,
     (__int64)(DeviceExtension + 672));
-  AgpStatus = DpiGetAgpStatus((__int64)DeviceObjecta);
+  AgpStatus = DpiGetAgpStatus(DeviceObjecta);
   if ( AgpStatus >= 0 && !*((_QWORD *)DeviceExtension + 85) )
   {
     WdLogSingleEntry1(3LL, AgpStatus);
   }
-  LODWORD(started) = DpiGetVgaStatus((__int64)DeviceObjecta);
+  LODWORD(started) = DpiGetVgaStatus(DeviceObjecta);
   v66 = DeviceExtension[1152];
   if ( (int)started < 0 )
   {
@@ -1011,7 +1011,7 @@ LABEL_214:
     else if ( *((_DWORD *)DeviceExtension + 5) == 3 )
     {
       LODWORD(started) = 0;
-      *((_QWORD *)DeviceObjecta->DeviceExtension + 43) = &DpiLdaHandleQueryDeviceRelations;
+      *((_QWORD *)DeviceObjecta->DeviceExtension + 43) = DpiLdaHandleQueryDeviceRelations;
     }
   }
 LABEL_227:
@@ -1019,9 +1019,7 @@ LABEL_227:
   DeviceExtension[57] = v117;
   KeWaitForSingleObject((PVOID)(v84 + 72), Executive, 0, 0, 0LL);
   v111 = 1;
-  if ( !v7
-    || !*((_DWORD *)v7 + 126)
-    || (v85 = DpiLdaLinkDeviceToChain((__int64)DeviceObjecta), LODWORD(started) = v85, v85 >= 0) )
+  if ( !v7 || !*((_DWORD *)v7 + 126) || (v85 = DpiLdaLinkDeviceToChain(DeviceObjecta), LODWORD(started) = v85, v85 >= 0) )
   {
     v88 = *(char ***)(v84 + 64);
     if ( *v88 != (char *)(v84 + 56) )
@@ -1220,7 +1218,7 @@ LABEL_274:
         --*(_DWORD *)(v98 + 128);
         if ( v7 && *((_DWORD *)v7 + 126) )
         {
-          DpiLdaUnLinkDeviceFromChain((__int64)DeviceObjecta);
+          DpiLdaUnLinkDeviceFromChain(DeviceObjecta);
         }
         KeReleaseMutex(v21, 0);
         LOBYTE(v11) = v110;
@@ -1256,7 +1254,7 @@ LABEL_30:
             }
             if ( (_BYTE)v3 == 1 )
             {
-              DpiAcpiUnregisterAcpiCallbacks((__int64)DeviceObjecta);
+              DpiAcpiUnregisterAcpiCallbacks(DeviceObjecta);
             }
             v24 = (void (__fastcall *)(_QWORD))*((_QWORD *)v7 + 73);
             if ( v24 )

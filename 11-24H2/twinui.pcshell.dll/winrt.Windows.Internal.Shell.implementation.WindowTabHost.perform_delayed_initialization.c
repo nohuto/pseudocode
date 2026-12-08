@@ -36,17 +36,17 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   signed int v14; // eax
   signed int v15; // [rsp+20h] [rbp-58h] BYREF
   __int64 (__fastcall ***v16)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-50h] BYREF
-  __int64 (__fastcall ***v17)(_QWORD, void *, const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *(__fastcall **)(const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *, __int64 *)); // [rsp+30h] [rbp-48h] BYREF
-  __int64 v18; // [rsp+38h] [rbp-40h] BYREF
+  __int64 (__fastcall ***v17)(_QWORD, void *, struct IUnknown *); // [rsp+30h] [rbp-48h] BYREF
+  struct IUnknown v18; // [rsp+38h] [rbp-40h] BYREF
   _QWORD v19[2]; // [rsp+40h] [rbp-38h] BYREF
   unsigned int v20; // [rsp+50h] [rbp-28h] BYREF
   __int128 v21; // [rsp+58h] [rbp-20h]
   char v22; // [rsp+A0h] [rbp+28h] BYREF
-  const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *(__fastcall *v23)(const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *, __int64 *); // [rsp+A8h] [rbp+30h] BYREF
+  struct IUnknown v23; // [rsp+A8h] [rbp+30h] BYREF
   signed int v24; // [rsp+B0h] [rbp+38h] BYREF
   signed int v25; // [rsp+B8h] [rbp+40h] BYREF
 
-  LODWORD(v23) = 0;
+  LODWORD(v23.lpVtbl) = 0;
   if ( *((_QWORD *)this + 12) )
   {
     if ( *((_DWORD *)this + 62) )
@@ -55,7 +55,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     }
     winrt::Windows::Internal::Shell::implementation::WindowTabHost::InitializeDataAsync((__int64)this - 48, &v22);
     winrt::impl::call_factory_cast<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataModel (*)(winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics const &),winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataModel,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics,_lambda_ca8bd2610b0f0373fab456524c49e747_>(&v18);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 69, &v18);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 69, &v18);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     v19[1] = &qword_1809487B8;
     _InterlockedIncrement64(&qword_1809487B8);
@@ -70,14 +70,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
              v19);
       winrt::check_hresult(&v24, v2, &v20);
       v16 = (__int64 (__fastcall ***)(_QWORD, __int64 *, __int64 *))v19[0];
-      LODWORD(v23) = 29;
+      LODWORD(v23.lpVtbl) = 29;
       _InterlockedDecrement64(&qword_1809487B8);
       v5 = 29;
     }
     else
     {
       _InterlockedDecrement64(&qword_1809487B8);
-      v23 = _lambda_ca8bd2610b0f0373fab456524c49e747_::_lambda_invoker_cdecl_;
+      v23.lpVtbl = (IUnknownVtbl *)_lambda_ca8bd2610b0f0373fab456524c49e747_::_lambda_invoker_cdecl_;
       winrt::impl::factory_cache_entry<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::call<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Internal::ComposableShell::Multitasking::IDataSourceAdapter> (*)(winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics const &)>(
         0LL,
         (__int64)&v16,
@@ -95,7 +95,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     }
     winrt::impl::check_status_canceled((winrt::impl *)v7, v8);
     v17 = 0LL;
-    LODWORD(v23) = v6 | 0x80;
+    LODWORD(v23.lpVtbl) = v6 | 0x80;
     v9 = v16;
     v20 = 0;
     v21 = 0LL;
@@ -103,7 +103,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     v12 = winrt::put_abi((winrt *)&v17, v11);
     v13 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64 *, __int64 *), void **))v10)(v9, v12);
     winrt::check_hresult(&v25, v13, &v20);
-    v23 = 0LL;
+    v23.lpVtbl = 0LL;
     if ( v17 )
     {
       v20 = 0;
@@ -114,7 +114,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
               &v23);
       winrt::check_hresult(&v15, v14, &v20);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, (__int64 *)&v23);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 70, &v23);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);

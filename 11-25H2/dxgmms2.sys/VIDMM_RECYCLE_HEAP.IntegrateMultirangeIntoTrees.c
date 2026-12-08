@@ -335,7 +335,7 @@ LABEL_5:
   v14 = (_QWORD **)v53;
   v15 = (_LOOKASIDE_LIST_EX *)(v53 - 23);
   v15->L.Future[0] = 3;
-  VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 2, (__int64)v15);
+  VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 2, v15);
   v16 = *v14;
   v17 = *v14;
   v18 = VIDMM_RECYCLE_MULTIRANGE::MergeWithNeighborsIfPossible(v15);
@@ -346,7 +346,7 @@ LABEL_5:
       v19 = (_LOOKASIDE_LIST_EX *)(v17 - 23);
       v20 = *((_DWORD *)v17 - 24);
       *((_DWORD *)v17 - 24) = 3;
-      VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v20, (__int64)(v17 - 23));
+      VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v20, (_LOOKASIDE_LIST_EX *)(v17 - 23));
       v17 = (_QWORD *)*v17;
       VIDMM_RECYCLE_MULTIRANGE::MergeWithNeighborsIfPossible(v19);
     }

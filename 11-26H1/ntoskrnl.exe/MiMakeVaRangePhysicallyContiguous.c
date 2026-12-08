@@ -37,7 +37,7 @@ __int64 __fastcall MiMakeVaRangePhysicallyContiguous(__int64 a1, unsigned __int6
   unsigned int v16; // ecx
   _QWORD v18[2]; // [rsp+30h] [rbp-68h] BYREF
   __int64 v19; // [rsp+40h] [rbp-58h]
-  unsigned int v20; // [rsp+B0h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+B0h] [rbp+18h] BYREF
 
   v18[0] = a4;
   v19 = MiPageSizes[a3];
@@ -45,7 +45,7 @@ __int64 __fastcall MiMakeVaRangePhysicallyContiguous(__int64 a1, unsigned __int6
   v5 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v6 = ((((v19 << 12) + a2 - 1) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v7 = 0LL;
-  v9 = MiLockWorkingSetShared(a1);
+  v9 = MiLockWorkingSetShared((_KPROCESS *)a1);
   while ( v5 <= v6 )
   {
     if ( v7 )
@@ -92,7 +92,7 @@ LABEL_8:
     if ( (v11[2].m128i_i8[2] & 7) == 6 )
     {
       MiTradeActivePage(v11, (unsigned __int64)v12, (__int64)(v5 << 25) >> 16, 0, 0);
-      v20 = 0;
+      v20.Value = 0;
       while ( _interlockedbittestandset64(&v11[1].m128i_i32[2], 0x3FuLL) )
       {
         do
@@ -130,7 +130,7 @@ LABEL_8:
       }
       LOBYTE(v8) = v9;
       MiUnlockWorkingSetShared(a1, v8);
-      MiLockWorkingSetShared(a1);
+      MiLockWorkingSetShared((_KPROCESS *)a1);
     }
     v5 += 8LL;
   }

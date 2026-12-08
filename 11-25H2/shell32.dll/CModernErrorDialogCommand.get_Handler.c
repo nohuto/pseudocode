@@ -13,7 +13,7 @@ __int64 __fastcall CModernErrorDialogCommand::get_Handler(
   struct IPopupCommandHandler **v2; // rbx
 
   v2 = (struct IPopupCommandHandler **)((char *)this + 16);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 2);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 2);
   *a2 = *v2;
   return 0LL;
 }

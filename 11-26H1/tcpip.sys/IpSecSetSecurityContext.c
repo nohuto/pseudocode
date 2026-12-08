@@ -19,16 +19,16 @@
  *     WPP_SF_sd
  */
 
-__int64 __fastcall IpSecSetSecurityContext(__int64 a1, __int64 a2)
+__int64 __fastcall IpSecSetSecurityContext(NET_BUFFER_LIST *a1, __int64 a2)
 {
   _QWORD *v4; // rax
   _QWORD *v5; // rsi
   bool v6; // bp
-  unsigned int v7; // edx
+  ULONG v7; // edx
   int v9; // eax
   __int64 v10; // rbp
 
-  v4 = (_QWORD *)WfpNblInfoGet(a1);
+  v4 = (_QWORD *)WfpNblInfoGet((__int64)a1);
   v5 = v4;
   if ( v4 )
   {
@@ -38,20 +38,20 @@ __int64 __fastcall IpSecSetSecurityContext(__int64 a1, __int64 a2)
       goto LABEL_3;
     }
   }
-  v9 = WfpNblInfoAlloc(a1);
+  v9 = WfpNblInfoAlloc((__int64)a1);
   v10 = v9;
   if ( !v9 )
   {
     v6 = v5 == MmBadPointer;
-    v5 = (_QWORD *)WfpNblInfoGet(a1);
+    v5 = (_QWORD *)WfpNblInfoGet((__int64)a1);
 LABEL_3:
     v5[3] = a2;
-    v7 = *(_DWORD *)(a1 + 136) | 0x400000;
+    v7 = a1->Flags | 0x400000;
     if ( !a2 )
     {
-      v7 = *(_DWORD *)(a1 + 136) & 0xFFBFFFFF;
+      v7 = a1->Flags & 0xFFBFFFFF;
     }
-    *(_DWORD *)(a1 + 136) = v7;
+    a1->Flags = v7;
     if ( v6 )
     {
       v5[1] = MmBadPointer;
@@ -62,7 +62,7 @@ LABEL_3:
     }
     else
     {
-      WfpNblInfoDestroyIfUnused(a1);
+      WfpNblInfoDestroyIfUnused((__int64)a1);
     }
     return 0LL;
   }

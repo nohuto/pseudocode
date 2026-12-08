@@ -152,7 +152,7 @@ LABEL_22:
           *(_DWORD *)(v6 + 28) = 0;
           *(_QWORD *)(a1 + 256) = 0LL;
           winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
-            (__int64 *)(v6 + 48),
+            (IUnknownVtbl *)(v6 + 48),
             (__int64 *)(a1 + 256));
           if ( *(_QWORD *)(a1 + 256) )
           {

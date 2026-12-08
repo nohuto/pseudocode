@@ -12,11 +12,11 @@
  *     ExAcquireResourceSharedLite
  */
 
-BOOLEAN __fastcall PspLockJobShared(__int64 a1, __int64 a2)
+BOOLEAN __fastcall PspLockJobShared(_EJOB *a1, struct _KTHREAD *a2)
 {
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
-  return ExAcquireResourceSharedLite((PERESOURCE)(a1 + 56), 1u);
+  return ExAcquireResourceSharedLite(&a1->JobLock, 1u);
 }

@@ -14,13 +14,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   __int64 v1; // rcx
   const char *v2; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v4; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = *((_QWORD *)this + 5);
   try
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v1 + 72LL))(v1);
-    if ( v4 )
+    if ( v4.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v4);
     }

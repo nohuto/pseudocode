@@ -33,7 +33,7 @@ void __fastcall CDCompositionInteropVisual::~CDCompositionInteropVisual(CDCompos
       (**(void (__fastcall ***)(__int64, __int64))v3)(v3, 1LL);
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 32);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 32);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 31);
   CVisual::~CVisual(this);
 }

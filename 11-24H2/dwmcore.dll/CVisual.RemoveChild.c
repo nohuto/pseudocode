@@ -26,10 +26,10 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
   __int64 v4; // rbx
   struct CVisual *v5; // r15
   CVisual *v6; // rsi
-  struct CVisual *v7; // r14
-  unsigned __int64 v8; // rax
-  unsigned __int64 v9; // rbx
-  __int64 v10; // rdx
+  __int64 v7; // rdx
+  unsigned __int64 *v8; // r14
+  unsigned __int64 v9; // rax
+  unsigned __int64 v10; // rbx
   unsigned int v11; // r13d
   float *v12; // rcx
   CComposition *v13; // rbx
@@ -56,47 +56,47 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
   struct CProcessAttribution *(__fastcall *v34)(CWindowNode *); // rax
   struct CProcessAttribution *v35; // rax
   __int64 v36; // rax
-  int v37; // r8d
-  int v38; // edx
+  unsigned int v37; // eax
+  unsigned int v38; // ecx
   __int64 v39; // rax
   __int64 (__fastcall *v40)(CResource *); // rax
   HANDLE ProcessHeap; // rax
   unsigned __int64 v42; // rcx
-  __int64 v43; // r8
-  unsigned __int64 v44; // r12
-  __int64 v45; // r14
-  __int64 v46; // rcx
-  unsigned __int64 v47; // rdx
-  CResource *v48; // rcx
-  void (__fastcall *v49)(CResource *, _QWORD, __int64); // rax
-  unsigned __int64 v50; // rbx
-  unsigned __int64 v51; // r14
-  __int64 v52; // r12
-  __int64 v53; // rbp
+  unsigned __int64 v43; // r12
+  __int64 v44; // r14
+  __int64 v45; // rcx
+  unsigned __int64 v46; // rdx
+  CResource *v47; // rcx
+  void (__fastcall *v48)(CResource *, _QWORD, __int64); // rax
+  unsigned __int64 v49; // rbx
+  unsigned __int64 v50; // r14
+  __int64 v51; // r12
+  __int64 v52; // rbp
   unsigned __int64 Count; // rax
-  CResource *v55; // rcx
-  void (__fastcall *v56)(CResource *, _QWORD, CVisual *); // rax
-  __int64 v57; // rbx
-  CVisual *v58; // rax
-  int v61; // [rsp+70h] [rbp+18h]
-  struct CManipulationManager *v62; // [rsp+78h] [rbp+20h] BYREF
+  CResource *v54; // rcx
+  void (__fastcall *v55)(CResource *, _QWORD, CVisual *); // rax
+  unsigned __int64 v56; // rbx
+  CVisual *v57; // rax
+  int v60; // [rsp+70h] [rbp+18h]
+  struct CManipulationManager *v61; // [rsp+78h] [rbp+20h] BYREF
 
   v4 = *((_QWORD *)this + 10);
   v5 = a2;
   v6 = this;
+  v7 = v4 & 2;
   if ( (v4 & 2) != 0 )
   {
-    v7 = (struct CVisual *)(v4 & 0xFFFFFFFFFFFFFFFCuLL);
-    v8 = *(_QWORD *)(v4 & 0xFFFFFFFFFFFFFFFCuLL);
+    v8 = (unsigned __int64 *)(v4 & 0xFFFFFFFFFFFFFFFCuLL);
+    v9 = *(_QWORD *)(v4 & 0xFFFFFFFFFFFFFFFCuLL);
   }
   else
   {
-    v8 = v4 & 1;
-    v7 = (struct CVisual *)(v4 & 0xFFFFFFFFFFFFFFFCuLL);
+    v9 = v4 & 1;
+    v8 = (unsigned __int64 *)(v4 & 0xFFFFFFFFFFFFFFFCuLL);
   }
-  if ( v8 == 1 )
+  if ( v9 == 1 )
   {
-    if ( a2 != v7 )
+    if ( v5 != (struct CVisual *)v8 )
     {
       return;
     }
@@ -104,66 +104,66 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
   }
   else
   {
-    if ( !v8 )
+    if ( !v9 )
     {
       return;
     }
     v42 = 0LL;
-    v43 = 0LL;
+    a3 = 0LL;
     do
     {
-      if ( a2 == *((struct CVisual **)v7 + v43 + 2) )
+      if ( v5 == (struct CVisual *)v8[a3 + 2] )
       {
         break;
       }
       v42 = (unsigned int)(v42 + 1);
-      v43 = (unsigned int)v42;
+      a3 = (unsigned int)v42;
     }
-    while ( (unsigned int)v42 < v8 );
-    if ( v42 >= v8 )
+    while ( (unsigned int)v42 < v9 );
+    if ( v42 >= v9 )
     {
       return;
     }
     if ( (v4 & 2) != 0 )
     {
-      v9 = *(_QWORD *)v7;
+      v10 = *v8;
     }
     else
     {
-      v9 = v4 & 1;
+      v10 = v4 & 1;
     }
-    if ( v42 < v9 )
+    if ( v42 < v10 )
     {
-      v10 = 1LL;
-      if ( v9 - v42 <= 1 )
+      v7 = 1LL;
+      if ( v10 - v42 <= 1 )
       {
-        v10 = v9 - v42;
+        v7 = v10 - v42;
       }
-      if ( v9 == v10 )
+      if ( v10 == v7 )
       {
-        if ( v9 > 1 && v7 )
+        if ( v10 > 1 && v8 )
         {
           ProcessHeap = GetProcessHeap();
-          HeapFree(ProcessHeap, 0, v7);
+          HeapFree(ProcessHeap, 0, v8);
         }
         *((_QWORD *)v6 + 10) = 0LL;
       }
       else
       {
-        v50 = v9 - v10;
-        if ( v50 == 1 )
+        v49 = v10 - v7;
+        if ( v49 == 1 )
         {
-          v57 = *((_QWORD *)v7 + (v10 & (v42 - 1)) + 2);
-          operator delete(v7);
-          *((_QWORD *)v6 + 10) = v57 | 1;
+          v56 = v8[(v7 & (v42 - 1)) + 2];
+          operator delete(v8);
+          *((_QWORD *)v6 + 10) = v56 | 1;
         }
         else
         {
-          if ( v42 < v50 )
+          if ( v42 < v49 )
           {
-            memmove_0((char *)v7 + 8 * v42 + 16, (char *)v7 + 8 * v42 + 8 * v10 + 16, 8 * (v50 - v42));
+            memmove_0(&v8[v42 + 2], &v8[v42 + 2 + v7], 8 * (v49 - v42));
           }
-          *(_QWORD *)v7 = v50;
+          *v8 = v49;
         }
       }
     }
@@ -171,7 +171,7 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
   if ( (*((_BYTE *)v5 + 106) & 0x40) != 0 )
   {
     v11 = 17;
-    v61 = 17;
+    v60 = 17;
     if ( (*((_BYTE *)v6 + 96) & 4) == 0 )
     {
       v12 = (float *)((char *)v5 + 152);
@@ -182,19 +182,19 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
       else
       {
         v11 = 21;
-        v61 = 21;
+        v60 = 21;
       }
     }
     if ( (*((_BYTE *)v5 + 105) & 0x20) != 0 )
     {
-      v62 = 0LL;
+      v61 = 0LL;
       v13 = (CComposition *)*((_QWORD *)v6 + 3);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v62);
-      ManipulationManager = CComposition::GetManipulationManager(v13, &v62);
-      v15 = v62;
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v61);
+      ManipulationManager = CComposition::GetManipulationManager(v13, &v61);
+      v15 = v61;
       if ( ManipulationManager >= 0 )
       {
-        CManipulationManager::QueueMidManipulationUpdate((__int64)v62, 3u, (__int64)v5);
+        CManipulationManager::QueueMidManipulationUpdate((__int64)v61, 3u, (__int64)v5);
       }
       if ( v15 )
       {
@@ -202,7 +202,7 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
       }
     }
     v16 = *((_QWORD *)v6 + 3);
-    v62 = v5;
+    v61 = v5;
     if ( !*(_BYTE *)(v16 + 6514) )
     {
       v17 = (_DWORD *)*((_QWORD *)v5 + 29);
@@ -237,8 +237,8 @@ void __fastcall CVisual::RemoveChild(CVisual *this, struct CVisual *a2, __int64 
 LABEL_98:
         std::vector<wil::com_ptr_t<CVisual,wil::err_returncode_policy>>::_Emplace_one_at_back<CVisual * &>(
           (__int64 **)(v16 + 6536),
-          (__int64 *)&v62);
-        *((_BYTE *)v62 + 96) |= 0x20u;
+          (__int64 *)&v61);
+        *((_BYTE *)v61 + 96) |= 0x20u;
       }
     }
     v24 = (_QWORD *)((char *)v6 + 32);
@@ -256,53 +256,53 @@ LABEL_98:
     v28 = CCaptureRenderTarget::NotifyOnChanged;
     if ( (_DWORD)v25 )
     {
-      v51 = 0LL;
-      v52 = (unsigned int)v25;
-      v53 = 16LL;
+      v50 = 0LL;
+      v51 = (unsigned int)v25;
+      v52 = 16LL;
       do
       {
         Count = CPtrArray<CVisual>::GetCount((_QWORD *)v6 + 4);
-        if ( v51 >= Count )
+        if ( v50 >= Count )
         {
-          v55 = 0LL;
+          v54 = 0LL;
         }
         else if ( Count == 1 )
         {
-          v55 = (CResource *)(*v24 & 0xFFFFFFFFFFFFFFFCuLL);
+          v54 = (CResource *)(*v24 & 0xFFFFFFFFFFFFFFFCuLL);
         }
         else
         {
           _mm_lfence();
-          v55 = *(CResource **)((*v24 & 0xFFFFFFFFFFFFFFFCuLL) + v53);
+          v54 = *(CResource **)((*v24 & 0xFFFFFFFFFFFFFFFCuLL) + v52);
         }
-        if ( v55 != *((CResource **)v6 + 11) )
+        if ( v54 != *((CResource **)v6 + 11) )
         {
-          v56 = *(void (__fastcall **)(CResource *, _QWORD, CVisual *))(*(_QWORD *)v55 + 80LL);
-          if ( (char *)v56 == (char *)v26 )
+          v55 = *(void (__fastcall **)(CResource *, _QWORD, CVisual *))(*(_QWORD *)v54 + 80LL);
+          if ( (char *)v55 == (char *)v26 )
           {
-            CVisualSurface::NotifyOnChanged(v55, 0, v6);
+            CVisualSurface::NotifyOnChanged(v54, 0, v6);
           }
-          else if ( (char *)v56 == (char *)v27 )
+          else if ( (char *)v55 == (char *)v27 )
           {
-            CCachedVisualImage::NotifyOnChanged(v55, 0, v6);
+            CCachedVisualImage::NotifyOnChanged(v54, 0, v6);
           }
-          else if ( (char *)v56 == (char *)v28 )
+          else if ( (char *)v55 == (char *)v28 )
           {
-            CCaptureRenderTarget::NotifyOnChanged((__int64)v55, 0LL, (__int64)v6);
+            CCaptureRenderTarget::NotifyOnChanged((__int64)v54, 0LL, (__int64)v6);
           }
           else
           {
-            v56(v55, 0LL, v6);
+            v55(v54, 0LL, v6);
           }
           v26 = CVisualSurface::NotifyOnChanged;
           v28 = CCaptureRenderTarget::NotifyOnChanged;
           v27 = CCachedVisualImage::NotifyOnChanged;
         }
-        ++v51;
-        v53 += 8LL;
-        --v52;
+        ++v50;
+        v52 += 8LL;
+        --v51;
       }
-      while ( v52 );
+      while ( v51 );
     }
     v29 = *(struct CProcessAttribution *(__fastcall **)(CWindowNode *))(*(_QWORD *)v6 + 160LL);
     if ( v29 == CResource::GetProcessAttributionNoRef )
@@ -326,7 +326,7 @@ LABEL_98:
     if ( (v11 & 0xC) != 0 )
     {
       v11 = v11 & 0xFFFFFF73 | 0x80;
-      v61 = v11;
+      v60 = v11;
       if ( ProcessAttributionNoRef )
       {
         ++*((_DWORD *)ProcessAttributionNoRef + 7);
@@ -353,59 +353,59 @@ LABEL_98:
         }
         if ( (_DWORD)v33 )
         {
-          v44 = 0LL;
-          v62 = (struct CManipulationManager *)(unsigned int)v33;
-          v45 = 16LL;
+          v43 = 0LL;
+          v61 = (struct CManipulationManager *)(unsigned int)v33;
+          v44 = 16LL;
           do
           {
-            v46 = *(_QWORD *)(v32 + 32);
-            if ( (v46 & 2) != 0 )
+            v45 = *(_QWORD *)(v32 + 32);
+            if ( (v45 & 2) != 0 )
             {
-              v47 = *(_QWORD *)(v46 & 0xFFFFFFFFFFFFFFFCuLL);
+              v46 = *(_QWORD *)(v45 & 0xFFFFFFFFFFFFFFFCuLL);
             }
             else
             {
-              v47 = *(_QWORD *)(v32 + 32) & 1LL;
+              v46 = *(_QWORD *)(v32 + 32) & 1LL;
             }
-            if ( v44 >= v47 )
+            if ( v43 >= v46 )
             {
-              v48 = 0LL;
+              v47 = 0LL;
             }
-            else if ( v47 == 1 )
+            else if ( v46 == 1 )
             {
-              v48 = (CResource *)(v46 & 0xFFFFFFFFFFFFFFFCuLL);
+              v47 = (CResource *)(v45 & 0xFFFFFFFFFFFFFFFCuLL);
             }
             else
             {
               _mm_lfence();
-              v48 = *(CResource **)((*(_QWORD *)(v32 + 32) & 0xFFFFFFFFFFFFFFFCuLL) + v45);
+              v47 = *(CResource **)((*(_QWORD *)(v32 + 32) & 0xFFFFFFFFFFFFFFFCuLL) + v44);
             }
-            if ( v48 != *(CResource **)(v32 + 88) )
+            if ( v47 != *(CResource **)(v32 + 88) )
             {
-              v49 = *(void (__fastcall **)(CResource *, _QWORD, __int64))(*(_QWORD *)v48 + 80LL);
-              if ( (char *)v49 == (char *)CVisualSurface::NotifyOnChanged )
+              v48 = *(void (__fastcall **)(CResource *, _QWORD, __int64))(*(_QWORD *)v47 + 80LL);
+              if ( (char *)v48 == (char *)CVisualSurface::NotifyOnChanged )
               {
-                CVisualSurface::NotifyOnChanged(v48, 0, (CMaskBrush *)v32);
+                CVisualSurface::NotifyOnChanged(v47, 0, (CMaskBrush *)v32);
               }
-              else if ( (char *)v49 == (char *)CCachedVisualImage::NotifyOnChanged )
+              else if ( (char *)v48 == (char *)CCachedVisualImage::NotifyOnChanged )
               {
-                CCachedVisualImage::NotifyOnChanged(v48, 0, (CMaskBrush *)v32);
+                CCachedVisualImage::NotifyOnChanged(v47, 0, (CMaskBrush *)v32);
               }
-              else if ( (char *)v49 == (char *)CCaptureRenderTarget::NotifyOnChanged )
+              else if ( (char *)v48 == (char *)CCaptureRenderTarget::NotifyOnChanged )
               {
-                CCaptureRenderTarget::NotifyOnChanged((__int64)v48, 0LL, v32);
+                CCaptureRenderTarget::NotifyOnChanged((__int64)v47, 0LL, v32);
               }
               else
               {
-                v49(v48, 0LL, v32);
+                v48(v47, 0LL, v32);
               }
             }
-            ++v44;
-            v45 += 8LL;
-            v62 = (struct CManipulationManager *)((char *)v62 - 1);
+            ++v43;
+            v44 += 8LL;
+            v61 = (struct CManipulationManager *)((char *)v61 - 1);
           }
-          while ( v62 );
-          v11 = v61;
+          while ( v61 );
+          v11 = v60;
         }
         v34 = *(struct CProcessAttribution *(__fastcall **)(CWindowNode *))(*(_QWORD *)v32 + 160LL);
         if ( v34 == CResource::GetProcessAttributionNoRef )
@@ -435,38 +435,40 @@ LABEL_98:
       v6 = this;
       v5 = a2;
     }
-    v37 = *((_DWORD *)v5 + 66) + 1;
+    v37 = *((_DWORD *)v5 + 66);
+    v38 = *((_DWORD *)v5 + 67);
+    a3 = v37 + 1;
     if ( (*((_BYTE *)v5 + 107) & 1) == 0 )
     {
-      v37 = *((_DWORD *)v5 + 66);
+      a3 = v37;
     }
-    v38 = *((_DWORD *)v5 + 67) + 1;
+    v7 = v38 + 1;
     if ( (*((_BYTE *)v5 + 107) & 4) == 0 )
     {
-      v38 = *((_DWORD *)v5 + 67);
+      v7 = v38;
     }
-    if ( v37 || v38 )
+    if ( (_DWORD)a3 || (_DWORD)v7 )
     {
-      v58 = v6;
+      v57 = v6;
       do
       {
-        *((_DWORD *)v6 + 66) -= v37;
-        *((_DWORD *)v6 + 67) -= v38;
+        *((_DWORD *)v6 + 66) -= a3;
+        *((_DWORD *)v6 + 67) -= v7;
         if ( (*((_BYTE *)v6 + 106) & 0x40) == 0 )
         {
           break;
         }
         v6 = (CVisual *)*((_QWORD *)v6 + 11);
-        if ( v58 )
+        if ( v57 )
         {
-          v58 = (CVisual *)*((_QWORD *)v58 + 11);
-          if ( v58 )
+          v57 = (CVisual *)*((_QWORD *)v57 + 11);
+          if ( v57 )
           {
-            v58 = (CVisual *)*((_QWORD *)v58 + 11);
+            v57 = (CVisual *)*((_QWORD *)v57 + 11);
           }
         }
       }
-      while ( v6 != v58 );
+      while ( v6 != v57 );
     }
   }
   v39 = *(_QWORD *)v5;
@@ -478,6 +480,6 @@ LABEL_98:
   }
   else
   {
-    v40(v5);
+    ((void (__fastcall *)(struct CVisual *, __int64, __int64, const char *))v40)(v5, v7, a3, a4);
   }
 }

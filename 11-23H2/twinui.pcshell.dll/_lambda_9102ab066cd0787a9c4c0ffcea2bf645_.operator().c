@@ -22,13 +22,13 @@
 void __fastcall _lambda_9102ab066cd0787a9c4c0ffcea2bf645_::operator()(
         void (__fastcall ***a1)(_QWORD, __int64 *, __int64 *))
 {
-  void (__fastcall **v2)(_QWORD, __int64 *, __int64 *); // rbx
+  void (__fastcall ****v2)(_QWORD, __int64 *, __int64 *); // rbx
   __int64 v3; // rax
   _QWORD *v4; // rax
   __int64 v5; // r8
   __int64 v6; // rcx
   __int64 *v7; // rax
-  void (__fastcall **v8)(_QWORD, __int64 *, __int64 *); // rbx
+  void (__fastcall ****v8)(_QWORD, __int64 *, __int64 *); // rbx
   __int64 v9; // rax
   __int64 *v10; // rax
   __int64 v11; // r8
@@ -72,11 +72,11 @@ void __fastcall _lambda_9102ab066cd0787a9c4c0ffcea2bf645_::operator()(
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v23);
   }
-  v2 = *a1;
+  v2 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))*a1;
   v3 = 0LL;
   if ( *a1 )
   {
-    (*((void (__fastcall **)(void (__fastcall **)(_QWORD, __int64 *, __int64 *)))*v2 + 1))(v2);
+    ((void (__fastcall *)(void (__fastcall ****)(_QWORD, __int64 *, __int64 *)))(*v2)[1])(v2);
     v3 = (__int64)v2;
   }
   v21 = v3;
@@ -94,22 +94,22 @@ void __fastcall _lambda_9102ab066cd0787a9c4c0ffcea2bf645_::operator()(
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>::unconditional_release_ref(&v21);
   }
   v7 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::ShowRequested(
-         (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v2 + 12,
+         v2 + 12,
          v18,
          v5,
          &v14);
   __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)*a1 + 13,
     v7);
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v18);
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v18);
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v14);
-  v8 = *a1;
+  v8 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))*a1;
   v15 = 0LL;
   v9 = 0LL;
   if ( v8 )
   {
     v15 = v8;
-    (*((void (__fastcall **)(void (__fastcall **)(_QWORD, __int64 *, __int64 *)))*v8 + 1))(v8);
+    ((void (__fastcall *)(void (__fastcall ****)(_QWORD, __int64 *, __int64 *)))(*v8)[1])(v8);
     v9 = (__int64)v8;
   }
   v15 = 0LL;
@@ -129,7 +129,7 @@ void __fastcall _lambda_9102ab066cd0787a9c4c0ffcea2bf645_::operator()(
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>::unconditional_release_ref(&v22);
   }
   v13 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::DismissRequested(
-          (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v8 + 12,
+          v8 + 12,
           v19,
           v11,
           &v16);

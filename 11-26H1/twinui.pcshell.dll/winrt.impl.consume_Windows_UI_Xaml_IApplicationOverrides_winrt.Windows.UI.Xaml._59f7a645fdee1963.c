@@ -12,9 +12,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-signed int *__fastcall winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnFileActivated(
+signed int *winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnFileActivated(
         __int64 *a1,
-        __int64 *a2)
+        __int64 *a2,
+        ...)
 {
   __int64 v2; // rcx
   __int64 v3; // rdx

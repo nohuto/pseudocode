@@ -297,7 +297,7 @@ LABEL_3:
   if ( v9 != -1LL )
   {
 LABEL_4:
-    RtlSetBitsEx((__int64)a1, v9, a2);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)a1, v9, a2);
   }
   return v9;
 }

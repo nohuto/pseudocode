@@ -115,7 +115,7 @@ LABEL_2:
   }
   v24 = 0;
   RtlpSanitizeContext(ContextRecord);
-  if ( (((unsigned __int64)qword_1801E04F8 >> 60) & 3) == 1 )
+  if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) == 1 )
   {
     v25 = 1048651;
     v26 = 2048;
@@ -262,7 +262,7 @@ LABEL_2:
           RtlpCopyContext((__int64)v48, (__int64)v7);
           v34 = (enum _EXCEPTION_DISPOSITION (*)(struct _EXCEPTION_RECORD *, void *, struct _CONTEXT *, void *))RtlVirtualUnwind(2u, v33, (ULONG64)v19, FunctionEntry, v17, &HandlerData, &EstablisherFrame, 0LL);
           v40 = v34;
-          if ( (((unsigned __int64)qword_1801E04F8 >> 12) & 3) == 1 )
+          if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 12) & 3) == 1 )
           {
             if ( v34 != v57 || (v20 = EstablisherFrame, EstablisherFrame != v54) || HandlerData != v58 )
             {

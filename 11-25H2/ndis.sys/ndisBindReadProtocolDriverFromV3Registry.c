@@ -81,7 +81,7 @@ LABEL_28:
   {
     goto LABEL_15;
   }
-  netsetupBuildObjectPath(4LL, (int *)&v17, 0, 1, v18);
+  netsetupBuildObjectPath(4LL, &v17, 0, 1, v18);
   Handle = 0LL;
   v8 = KRegKey::Open((KRegKey *)&Handle, 1u, v18, 0LL);
   if ( v8 == -1073741772 )
@@ -90,7 +90,7 @@ LABEL_28:
     {
       goto LABEL_13;
     }
-    netsetupBuildObjectPath(4LL, (int *)&v17, 1, 1, v18);
+    netsetupBuildObjectPath(4LL, &v17, 1, 1, v18);
     v8 = KRegKey::Open((KRegKey *)&Handle, 1u, v18, 0LL);
   }
   if ( v8 < 0 )

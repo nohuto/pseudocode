@@ -23,8 +23,8 @@ void ***__fastcall CCursorState::ColorConvertBitmap(void ***a1, __int64 a2)
   int v7; // eax
   int v8; // eax
   int v9; // eax
-  __int64 *v10; // rcx
-  __int64 v11; // rax
+  void **v10; // rcx
+  __int64 (__fastcall **v11)(void **, _DWORD *, __int64, __int64 *); // rax
   int v12; // eax
   int v13; // eax
   const char *v14; // r9
@@ -102,10 +102,10 @@ void ***__fastcall CCursorState::ColorConvertBitmap(void ***a1, __int64 a2)
       (const char *)(unsigned int)v9,
       v20);
   }
-  v10 = (__int64 *)(*a1 + 3);
-  v11 = *v10;
+  v10 = *a1 + 3;
+  v11 = (__int64 (__fastcall **)(void **, _DWORD *, __int64, __int64 *))*v10;
   v27 = 0LL;
-  v12 = (*(__int64 (__fastcall **)(__int64 *, _DWORD *, __int64, __int64 *))(v11 + 24))(v10, v30, 2LL, &v27);
+  v12 = v11[3](v10, v30, 2LL, &v27);
   if ( v12 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(

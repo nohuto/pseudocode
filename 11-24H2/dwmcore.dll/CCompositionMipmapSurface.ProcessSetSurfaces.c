@@ -36,7 +36,7 @@ __int64 __fastcall CCompositionMipmapSurface::ProcessSetSurfaces(
   unsigned int v25; // [rsp+20h] [rbp-58h]
   _DWORD v26[18]; // [rsp+30h] [rbp-48h] BYREF
   int v27; // [rsp+80h] [rbp+8h]
-  unsigned int v30; // [rsp+A0h] [rbp+28h]
+  unsigned int v29; // [rsp+A0h] [rbp+28h]
 
   v6 = a2;
   if ( *((unsigned int *)a3 + 2) <= (unsigned __int64)((__int64)(*((_QWORD *)this + 13) - *((_QWORD *)this + 12)) >> 5) )
@@ -66,8 +66,8 @@ __int64 __fastcall CCompositionMipmapSurface::ProcessSetSurfaces(
       v17 = a4[2 * v16 + 2];
       v18 = a4[2 * v16 + 3];
       v19 = (unsigned int)a4[2 * v16];
-      v30 = a4[2 * v16 + 4];
-      v26[2] = v30;
+      v29 = a4[2 * v16 + 4];
+      v26[2] = v29;
       v27 = a4[2 * v16 + 5];
       v26[3] = v27;
       v26[0] = v17;
@@ -79,7 +79,7 @@ __int64 __fastcall CCompositionMipmapSurface::ProcessSetSurfaces(
         v14 = (__int64)v15;
         if ( *(struct CResource **)(v21 + v20) != v15
           || !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(
-                (unsigned int *)(v21 + v20 + 8),
+                (RECT *)(v21 + v20 + 8),
                 v26) )
         {
           *(_BYTE *)(v21 + v20 + 24) = 1;
@@ -94,7 +94,7 @@ __int64 __fastcall CCompositionMipmapSurface::ProcessSetSurfaces(
       j = (unsigned int)(j + 1);
       *(_DWORD *)(v22 + v23 + 8) = v17;
       *(_DWORD *)(v22 + v23 + 12) = v18;
-      *(_DWORD *)(v22 + v23 + 16) = v30;
+      *(_DWORD *)(v22 + v23 + 16) = v29;
       *(_DWORD *)(v22 + v23 + 20) = v27;
     }
     return 0;

@@ -11,7 +11,7 @@ char __fastcall ExpressBridgeExecuteHotPlugCommands(__int64 a1, int a2, __int64 
 {
   _IO_REMOVE_LOCK ***v3; // rax
   char v4; // bl
-  bool v8; // di
+  char v8; // di
   _IO_REMOVE_LOCK *v9; // r14
   _IO_REMOVE_LOCK *v10; // r13
   __int16 v11; // r8

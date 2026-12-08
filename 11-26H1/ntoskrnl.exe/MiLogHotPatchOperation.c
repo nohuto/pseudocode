@@ -50,7 +50,7 @@ char __fastcall MiLogHotPatchOperation(
   unsigned int *p_ProcessId; // [rsp+A0h] [rbp-60h]
   __int64 v38; // [rsp+A8h] [rbp-58h]
   _BYTE v39[16]; // [rsp+B0h] [rbp-50h] BYREF
-  const CHAR **v40; // [rsp+C0h] [rbp-40h]
+  int *v40; // [rsp+C0h] [rbp-40h]
   __int64 v41; // [rsp+C8h] [rbp-38h]
   int *v42; // [rsp+D0h] [rbp-30h]
   __int64 v43; // [rsp+D8h] [rbp-28h]
@@ -77,7 +77,7 @@ char __fastcall MiLogHotPatchOperation(
   __int64 v64; // [rsp+178h] [rbp+78h]
   __int64 v65; // [rsp+180h] [rbp+80h]
   _DWORD v66[2]; // [rsp+188h] [rbp+88h] BYREF
-  const CHAR **v67; // [rsp+190h] [rbp+90h]
+  int *v67; // [rsp+190h] [rbp+90h]
   __int64 v68; // [rsp+198h] [rbp+98h]
   unsigned int *v69; // [rsp+1A0h] [rbp+A0h]
   __int64 v70; // [rsp+1A8h] [rbp+A8h]
@@ -101,7 +101,7 @@ char __fastcall MiLogHotPatchOperation(
         p_ProcessId = &ProcessId;
         v38 = 4LL;
         tlgCreate1Sz_char((__int64)v39, v34);
-        v40 = &v34;
+        v40 = (int *)&v34;
         v16 = (unsigned __int8 *)&word_14005BD2A;
         LODWORD(v34) = a8;
         v42 = &v33;
@@ -125,7 +125,7 @@ char __fastcall MiLogHotPatchOperation(
         v65 = *((_QWORD *)a7 + 1);
         v66[0] = *a7;
         v25 = *(_DWORD *)(a2 + 16);
-        v67 = (const CHAR **)&v25;
+        v67 = &v25;
         v19 = (*(_DWORD *)(a2 + 68) >> 1) & 1;
         v41 = 4LL;
         v24 = v19;
@@ -152,7 +152,7 @@ char __fastcall MiLogHotPatchOperation(
       p_ProcessId = &v24;
       v38 = 4LL;
       tlgCreate1Sz_char((__int64)v39, v34);
-      v40 = (const CHAR **)&v25;
+      v40 = &v25;
       v16 = (unsigned __int8 *)&unk_14005BE80;
       v25 = a8;
       v42 = &v26;
@@ -176,7 +176,7 @@ char __fastcall MiLogHotPatchOperation(
       v65 = *((_QWORD *)a7 + 1);
       v66[0] = *a7;
       LODWORD(v34) = *(_DWORD *)(a2 + 16);
-      v67 = &v34;
+      v67 = (int *)&v34;
       v17 = (*(_DWORD *)(a2 + 68) >> 1) & 1;
       v41 = 4LL;
       ProcessId = v17;

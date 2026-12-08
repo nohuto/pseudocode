@@ -29,7 +29,7 @@ char __fastcall MiMapLockedPagesInUserSpaceHelper(
   _KPROCESS *Process; // r14
   ULONG_PTR v11; // rsi
   unsigned int v12; // ebp
-  __int64 p_Blink; // r14
+  _KPROCESS *v13; // r14
   int v14; // ebx
   unsigned __int64 v15; // rdi
   unsigned __int8 v16; // r13
@@ -42,7 +42,7 @@ char __fastcall MiMapLockedPagesInUserSpaceHelper(
   _QWORD v24[3]; // [rsp+20h] [rbp-48h] BYREF
   int v25; // [rsp+38h] [rbp-30h]
   int v26; // [rsp+3Ch] [rbp-2Ch]
-  __int64 v28; // [rsp+78h] [rbp+10h]
+  unsigned __int64 v28; // [rsp+78h] [rbp+10h]
 
   v26 = 0;
   v8 = a6;
@@ -72,10 +72,10 @@ char __fastcall MiMapLockedPagesInUserSpaceHelper(
   {
     v12 |= 8u;
   }
-  p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+  v13 = (_KPROCESS *)((char *)Process + 1024);
   v14 = (*(_DWORD *)(v8 + 48) >> 12) & 0x7F;
   v15 = 0LL;
-  v16 = MiLockWorkingSetShared(p_Blink);
+  v16 = MiLockWorkingSetShared(v13);
   v28 = a2 - ((a1 >> 9) & 0x7FFFFFFFF8LL) + 0x98000000000LL;
   do
   {
@@ -100,7 +100,7 @@ char __fastcall MiMapLockedPagesInUserSpaceHelper(
     }
     if ( (v11 & 0xFFF) == 0 )
     {
-      MiUnlockPageTable(p_Blink, v15);
+      MiUnlockPageTable((__int64)v13, v15);
 LABEL_19:
       v15 = ((v11 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       MiMakeSystemAddressValid(v11, v14, v16, 0);
@@ -111,21 +111,21 @@ LABEL_19:
     MiInsertPhysicalPteMapping((__int64)v24);
     v11 += 8LL;
     if ( (v11 & 0x78) == 0
-      && ((unsigned int)MiWorkingSetIsContended(p_Blink, 0)
-       || (unsigned int)MiPageTableLockIsContended(p_Blink, v15)
+      && ((unsigned int)MiWorkingSetIsContended((__int64)v13, 0)
+       || (unsigned int)MiPageTableLockIsContended((__int64)v13, v15)
        || KeShouldYieldProcessor()) )
     {
-      MiUnlockPageTable(p_Blink, v15);
-      MiUnlockWorkingSetShared(p_Blink, v16);
+      MiUnlockPageTable((__int64)v13, v15);
+      MiUnlockWorkingSetShared((__int64)v13, v16);
       v15 = 0LL;
-      MiLockWorkingSetShared(p_Blink);
+      MiLockWorkingSetShared(v13);
     }
     --a5;
   }
   while ( a5 );
   if ( v15 )
   {
-    MiUnlockPageTable(p_Blink, v15);
+    MiUnlockPageTable((__int64)v13, v15);
   }
-  return MiUnlockWorkingSetShared(p_Blink, v16);
+  return MiUnlockWorkingSetShared((__int64)v13, v16);
 }

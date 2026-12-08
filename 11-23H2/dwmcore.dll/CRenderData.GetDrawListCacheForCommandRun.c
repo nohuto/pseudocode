@@ -22,7 +22,7 @@ __int64 __fastcall CRenderData::GetDrawListCacheForCommandRun(
   signed __int32 Cache; // eax
   __int64 v8; // rcx
   unsigned __int32 v9; // ebx
-  struct CDrawingContext *v10; // r8
+  const struct IDeviceTarget **v10; // r8
   CDrawListCache *v11; // rdi
   CDrawListCache *v12; // rcx
   signed __int32 v14; // eax
@@ -37,9 +37,9 @@ __int64 __fastcall CRenderData::GetDrawListCacheForCommandRun(
     v9 = Cache;
     if ( Cache >= 0 )
     {
-      v10 = (struct CDrawingContext *)a2;
+      v10 = a2;
       v11 = v17;
-      if ( CContent::IsDrawListCacheDirty(this, (__int64)v17, v10, &v16, 0LL) )
+      if ( CContent::IsDrawListCacheDirty(this, (__int64)v17, (struct CDrawingContext *)v10, &v16, 0LL) )
       {
         CDrawListCache::Invalidate(v11);
       }

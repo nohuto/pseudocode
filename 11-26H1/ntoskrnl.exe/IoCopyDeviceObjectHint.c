@@ -34,7 +34,7 @@ __int64 __fastcall IoCopyDeviceObjectHint(__int64 a1, __int64 a2)
     v5 = *(_QWORD **)(v4 + 16);
     if ( v5 )
     {
-      result = IopGetSetSpecificExtension(a2, 1, 0x20u, 1, &v6, 0LL);
+      result = IopGetSetSpecificExtension((struct _FILE_OBJECT *)a2, 1, 0x20u, 1, &v6, 0LL);
       if ( !(_DWORD)result )
       {
         *v6 = *v5;

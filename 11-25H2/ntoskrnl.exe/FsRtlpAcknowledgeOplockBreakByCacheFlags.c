@@ -34,7 +34,7 @@
 __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
         __int64 *a1,
         __int64 a2,
-        __int64 a3,
+        PIRP a3,
         unsigned int a4,
         __int64 *a5,
         int a6)
@@ -57,9 +57,9 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   struct _FILE_OBJECT *v24; // rcx
   int v25; // eax
   int v26; // r13d
-  __int64 v27; // rcx
+  struct _IRP *v27; // rcx
   char v28; // di
-  __int64 v29; // rcx
+  struct _IRP *v29; // rcx
   PVOID ***v30; // r10
   PVOID ****v31; // rcx
   __int64 v32; // rax
@@ -71,7 +71,7 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   __int64 v38; // r9
   int v39; // eax
   char v40; // cl
-  __int64 v41; // r8
+  struct _IRP *v41; // r8
   __int64 *v42; // rcx
   __int64 *v43; // [rsp+88h] [rbp-228h] BYREF
   char v44; // [rsp+90h] [rbp-220h]
@@ -98,7 +98,7 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   __int64 *v65; // [rsp+F0h] [rbp-1C0h] BYREF
   PVOID **v66; // [rsp+F8h] [rbp-1B8h] BYREF
   __int64 *v67; // [rsp+100h] [rbp-1B0h] BYREF
-  __int64 v68; // [rsp+110h] [rbp-1A0h]
+  struct _IRP *MasterIrp; // [rsp+110h] [rbp-1A0h]
   struct _KTHREAD *CurrentThread; // [rsp+118h] [rbp-198h]
   struct _KTHREAD *v70; // [rsp+120h] [rbp-190h]
   struct _EVENT_DATA_DESCRIPTOR v71; // [rsp+128h] [rbp-188h] BYREF
@@ -109,7 +109,7 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   int *v76; // [rsp+168h] [rbp-148h]
   __int64 v77; // [rsp+170h] [rbp-140h]
   struct _EVENT_DATA_DESCRIPTOR v78[2]; // [rsp+178h] [rbp-138h] BYREF
-  unsigned int *v79; // [rsp+198h] [rbp-118h]
+  __int64 **v79; // [rsp+198h] [rbp-118h]
   __int64 v80; // [rsp+1A0h] [rbp-110h]
   int *v81; // [rsp+1A8h] [rbp-108h]
   __int64 v82; // [rsp+1B0h] [rbp-100h]
@@ -144,7 +144,7 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   if ( (unsigned int)dword_140E06C50 > 5 )
   {
     v62 = a4;
-    v79 = &v62;
+    v79 = (__int64 **)&v62;
     v80 = 4LL;
     v64 = a6;
     v81 = &v64;
@@ -160,8 +160,8 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   }
   if ( !a1 )
   {
-    *(_DWORD *)(a3 + 48) = -1073741597;
-    IofCompleteRequest((PIRP)a3, 1);
+    a3->IoStatus.Status = STATUS_INVALID_OPLOCK_PROTOCOL;
+    IofCompleteRequest(a3, 1);
     return 3221225699LL;
   }
   ExAcquireFastMutexUnsafe((PFAST_MUTEX)a1[19]);
@@ -171,12 +171,12 @@ __int64 __fastcall FsRtlpAcknowledgeOplockBreakByCacheFlags(
   {
 LABEL_9:
     v45 = -1073741597;
-    *(_DWORD *)(a3 + 48) = -1073741597;
-    IofCompleteRequest((PIRP)a3, 1);
+    a3->IoStatus.Status = STATUS_INVALID_OPLOCK_PROTOCOL;
+    IofCompleteRequest(a3, 1);
     goto LABEL_109;
   }
-  v68 = *(_QWORD *)(a3 + 24);
-  v12 = *(_DWORD *)(v68 + 8) & 4;
+  MasterIrp = a3->AssociatedIrp.MasterIrp;
+  v12 = (__int64)MasterIrp->MdlAddress & 4;
   v44 = v12 != 0;
   if ( v12 )
   {
@@ -245,7 +245,7 @@ LABEL_19:
           if ( (unsigned int)dword_140E06C50 > 5 )
           {
             v65 = (__int64 *)v19[2];
-            v79 = (unsigned int *)&v65;
+            v79 = &v65;
             v80 = 8LL;
             v61 = v43;
             v81 = (int *)&v61;
@@ -265,8 +265,8 @@ LABEL_19:
           v53 = 0LL;
           v43[1] = 0LL;
           *((_DWORD *)v43 + 36) |= 0x1000000u;
-          *(_DWORD *)(a3 + 48) = 0;
-          IofCompleteRequest((PIRP)a3, 1);
+          a3->IoStatus.Status = 0;
+          IofCompleteRequest(a3, 1);
 LABEL_104:
           if ( v48 )
           {
@@ -308,22 +308,32 @@ LABEL_104:
       }
       if ( v40 )
       {
-        v41 = *(_QWORD *)(a3 + 24);
-        *(_OWORD *)v41 = 0LL;
-        *(_QWORD *)(v41 + 16) = 0LL;
-        *(_DWORD *)(v41 + 4) = (*((_DWORD *)v43 + 36) >> 12) & 7;
-        *(_DWORD *)(v41 + 8) = (v43[18] & 0x200000 | ((unsigned __int64)(v43[18] & 0x100000 | (*((_DWORD *)v43 + 36) >> 1) & 0x200000) >> 1)) >> 19;
-        *(_DWORD *)(v41 + 12) |= 1u;
-        *(_QWORD *)(a3 + 56) = 24LL;
-        *(_DWORD *)(a3 + 48) = -2147483602;
-        IofCompleteRequest((PIRP)a3, 1);
+        v41 = a3->AssociatedIrp.MasterIrp;
+        *(_OWORD *)&v41->Type = 0LL;
+        *(_QWORD *)&v41->Flags = 0LL;
+        *(_DWORD *)(&v41->Size + 1) = (*((_DWORD *)v43 + 36) >> 12) & 7;
+        LODWORD(v41->MdlAddress) = (v43[18] & 0x200000 | ((unsigned __int64)(v43[18] & 0x100000 | (*((_DWORD *)v43 + 36) >> 1) & 0x200000) >> 1)) >> 19;
+        HIDWORD(v41->MdlAddress) |= 1u;
+        a3->IoStatus.Information = 24LL;
+        a3->IoStatus.Status = STATUS_CANNOT_GRANT_REQUESTED_OPLOCK;
+        IofCompleteRequest(a3, 1);
         v45 = -2147483602;
         goto LABEL_109;
       }
       FsRtlpModifyThreadPriorities((__int64)v43, 0LL, 0);
       FsRtlpClearOwner((__int64)v43, 0LL);
       *((_BYTE *)v43 + 32) = 0;
-      v45 = FsRtlpGrantAnyOplockFromExclusive((PVOID *)v43, a3, v14, a4, (_QWORD **)v61, v44, &v53, &v48, &v49, a6);
+      v45 = FsRtlpGrantAnyOplockFromExclusive(
+              (PVOID *)v43,
+              (__int64)a3,
+              v14,
+              a4,
+              (_QWORD **)v61,
+              v44,
+              &v53,
+              &v48,
+              &v49,
+              a6);
       Pool2 = v53;
       goto LABEL_104;
     }
@@ -368,19 +378,19 @@ LABEL_40:
       v26 = a6;
       if ( (a4 & 0x7000) > 0x3000 && ((__int64 *)v43[11] != v43 + 11 || !FsRtlpOplockUpperLowerCompatible(a4, a6)) )
       {
-        v29 = *(_QWORD *)(a3 + 24);
-        *(_OWORD *)v29 = 0LL;
-        *(_QWORD *)(v29 + 16) = 0LL;
-        *(_DWORD *)(v29 + 4) = 3;
+        v29 = a3->AssociatedIrp.MasterIrp;
+        *(_OWORD *)&v29->Type = 0LL;
+        *(_QWORD *)&v29->Flags = 0LL;
+        *(_DWORD *)(&v29->Size + 1) = 3;
         if ( (__int64 *)v43[11] != v43 + 11 )
         {
           v26 = 1;
         }
-        *(_DWORD *)(v29 + 8) = v26;
-        *(_DWORD *)(v29 + 12) |= 1u;
-        *(_QWORD *)(a3 + 56) = 24LL;
-        *(_DWORD *)(a3 + 48) = -2147483602;
-        IofCompleteRequest((PIRP)a3, 1);
+        LODWORD(v29->MdlAddress) = v26;
+        HIDWORD(v29->MdlAddress) |= 1u;
+        a3->IoStatus.Information = 24LL;
+        a3->IoStatus.Status = STATUS_CANNOT_GRANT_REQUESTED_OPLOCK;
+        IofCompleteRequest(a3, 1);
         v45 = -2147483602;
         goto LABEL_54;
       }
@@ -443,8 +453,8 @@ LABEL_27:
     {
       FsRtlpComputeShareableOplockState((__int64)v43);
       v45 = 0;
-      *(_DWORD *)(a3 + 48) = 0;
-      IofCompleteRequest((PIRP)a3, 1);
+      a3->IoStatus.Status = 0;
+      IofCompleteRequest(a3, 1);
 LABEL_76:
       FsRtlpModifyThreadPriorities((__int64)v43, i, 0);
       FsRtlpClearOwner((__int64)v43, i);
@@ -475,10 +485,10 @@ LABEL_65:
     }
     else
     {
-      *v43 = a3;
-      *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
+      *v43 = (__int64)a3;
+      a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
       v45 = 259;
-      *(_QWORD *)(a3 + 56) = v43;
+      a3->IoStatus.Information = (ULONG_PTR)v43;
       CurrentThread = KeGetCurrentThread();
       v43[2] = (__int64)CurrentThread->ApcState.Process;
       v35 = KeGetCurrentThread();
@@ -501,15 +511,15 @@ LABEL_65:
       FsRtlpOplockPerfMoveData(v37 + 72, (__int64)(v43 + 21));
       FsRtlpOplockMoveAckTimeout((__int64 *)(v38 + 88), v43 + 23);
       *((_DWORD *)v43 + 36) = v43[18] & 0x20 | a4 | 0x40;
-      *(_BYTE *)(a3 + 69) = KeAcquireQueuedSpinLock(7uLL);
-      if ( *(_BYTE *)(a3 + 68) )
+      a3->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+      if ( a3->Cancel )
       {
-        FsRtlpCancelExclusiveIrp(a3, 1, v44 ^ 1);
+        FsRtlpCancelExclusiveIrp((__int64)a3, 1, v44 ^ 1);
       }
       else
       {
-        _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)FsRtlpExclusiveIrpCancelRoutine);
-        KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(a3 + 69));
+        _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)FsRtlpExclusiveIrpCancelRoutine);
+        KeReleaseQueuedSpinLock(7uLL, a3->CancelIrql);
       }
       i = v60;
       Pool2 = v53;
@@ -521,19 +531,19 @@ LABEL_65:
   {
     goto LABEL_56;
   }
-  v27 = *(_QWORD *)(a3 + 24);
-  *(_OWORD *)v27 = 0LL;
-  *(_QWORD *)(v27 + 16) = 0LL;
-  *(_DWORD *)(v27 + 4) = 3;
+  v27 = a3->AssociatedIrp.MasterIrp;
+  *(_OWORD *)&v27->Type = 0LL;
+  *(_QWORD *)&v27->Flags = 0LL;
+  *(_DWORD *)(&v27->Size + 1) = 3;
   if ( (__int64 *)v43[11] != v43 + 11 )
   {
     v26 = 0;
   }
-  *(_DWORD *)(v27 + 8) = v26;
-  *(_DWORD *)(v27 + 12) |= 1u;
-  *(_QWORD *)(a3 + 56) = 24LL;
-  *(_DWORD *)(a3 + 48) = -2147483602;
-  IofCompleteRequest((PIRP)a3, 1);
+  LODWORD(v27->MdlAddress) = v26;
+  HIDWORD(v27->MdlAddress) |= 1u;
+  a3->IoStatus.Information = 24LL;
+  a3->IoStatus.Status = STATUS_CANNOT_GRANT_REQUESTED_OPLOCK;
+  IofCompleteRequest(a3, 1);
   v45 = -2147483602;
   v28 = 1;
 LABEL_82:

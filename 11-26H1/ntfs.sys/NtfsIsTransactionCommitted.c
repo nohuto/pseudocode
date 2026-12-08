@@ -22,8 +22,8 @@ char NtfsIsTransactionCommitted(__int64 a1, __int64 a2, int a3, ...)
   _WORD *v9; // r8
   unsigned __int16 *v11[19]; // [rsp+40h] [rbp-98h] BYREF
   __int64 v12; // [rsp+F8h] [rbp+20h] BYREF
-  va_list va; // [rsp+F8h] [rbp+20h]
   va_list va1; // [rsp+100h] [rbp+28h] BYREF
+  va_list va; // [rsp+F8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

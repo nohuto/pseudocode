@@ -16,7 +16,7 @@
 PVOID __fastcall HashTableAllocator(SIZE_T NumberOfBytes, void *a2)
 {
   NSInstrumentation::CLeakTrackingAllocator *v2; // rdi
-  SIZE_T v3; // rbx
+  unsigned __int64 v3; // rbx
   int v4; // eax
   __int64 Pool2; // rbx
   _QWORD *v7; // rax

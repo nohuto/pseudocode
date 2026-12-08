@@ -38,7 +38,7 @@ __int64 __fastcall GreGetStringBitmapW(__int64 a1, unsigned __int16 *a2, __int64
   __int64 v16; // r8
   __int64 v17; // r9
   UINT v18; // r14d
-  UINT v19; // edi
+  unsigned int v19; // edi
   unsigned int v20; // ebx
   int IsEnabledDeviceUsage; // eax
   size_t v22; // r8

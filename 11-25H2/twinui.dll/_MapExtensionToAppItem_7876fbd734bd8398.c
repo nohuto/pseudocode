@@ -16,7 +16,7 @@
 
 __int64 __fastcall _MapExtensionToAppItem(struct IExtensionListItem *a1, struct IShellItem *a2, struct IShellItem **a3)
 {
-  HRESULT AppIdForExtensionListItem; // ebx
+  int AppIdForExtensionListItem; // ebx
   struct IShellItem *v6; // rax
   IShellItem *v7; // rcx
   __int64 *v9; // [rsp+30h] [rbp-30h] BYREF

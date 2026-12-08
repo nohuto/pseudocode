@@ -24,7 +24,7 @@ __int64 __fastcall DpiBrightness3GetNitRanges(
 
   v3 = a1[8];
   KeWaitForSingleObject((PVOID)(v3 + 4544), Executive, 0, 0, 0LL);
-  v7 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+  v7 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   v9 = v7;
   if ( v7 >= 0 )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall DpiBrightness3GetNitRanges(
     {
       v9 = -1073741637;
     }
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v8);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v8);
   }
   else
   {

@@ -25,7 +25,7 @@ __int64 __fastcall DxgkpPopulateFile(const WCHAR *a1, _WORD *a2, int a3)
   char *v12; // rax
   NTSTATUS v13; // ebx
   NTSTATUS v14; // eax
-  const wchar_t *v15; // rbx
+  _WORD *v15; // rbx
   int FileVersion; // eax
   const WCHAR *v17; // rdi
   int v18; // eax

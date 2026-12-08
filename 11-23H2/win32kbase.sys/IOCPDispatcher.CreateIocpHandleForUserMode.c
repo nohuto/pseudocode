@@ -11,7 +11,7 @@
 
 void *__fastcall IOCPDispatcher::CreateIocpHandleForUserMode(IOCPDispatcher *this)
 {
-  __int64 v1; // rdi
+  HANDLE *v1; // rdi
   void **v2; // rbx
   NTSTATUS v3; // edx
   char v5; // al
@@ -21,23 +21,16 @@ void *__fastcall IOCPDispatcher::CreateIocpHandleForUserMode(IOCPDispatcher *thi
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3824);
   }
-  if ( !*(_QWORD *)(v1 + 2904) )
+  if ( !v1[363] )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3827);
   }
-  v2 = (void **)(v1 + 2912);
-  if ( *(_QWORD *)(v1 + 2912) )
+  v2 = v1 + 364;
+  if ( v1[364] )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3829);
   }
-  v3 = ZwDuplicateObject(
-         (HANDLE)0xFFFFFFFFFFFFFFFFLL,
-         *(HANDLE *)(v1 + 2904),
-         (HANDLE)0xFFFFFFFFFFFFFFFFLL,
-         (PHANDLE)(v1 + 2912),
-         0,
-         0,
-         2u);
+  v3 = ZwDuplicateObject((HANDLE)0xFFFFFFFFFFFFFFFFLL, v1[363], (HANDLE)0xFFFFFFFFFFFFFFFFLL, v1 + 364, 0, 0, 2u);
   if ( v3 < 0 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

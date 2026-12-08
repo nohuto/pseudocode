@@ -25,17 +25,17 @@
  *     ?ndisMDereferenceOpenLocked@@YAXPEAU_NDIS_OPEN_BLOCK@@W4_NDIS_OPEN_REFTAG@@@Z
  */
 
-void __fastcall ndisMDereferenceOpenUnlocked(__int64 a1, unsigned __int8 a2)
+void __fastcall ndisMDereferenceOpenUnlocked(struct _NDIS_OPEN_BLOCK *a1, unsigned __int8 a2)
 {
-  __int64 v2; // rbp
+  _NDIS_MINIPORT_BLOCK *MiniportHandle; // rbp
   KIRQL v5; // al
   KIRQL v6; // bl
 
-  v2 = *(_QWORD *)(a1 + 16);
-  v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 96));
-  *(_QWORD *)(v2 + 520) = KeGetCurrentThread();
+  MiniportHandle = a1->MiniportHandle;
+  v5 = KeAcquireSpinLockRaiseToDpc(&MiniportHandle->Lock);
+  MiniportHandle->MiniportThread = KeGetCurrentThread();
   v6 = v5;
-  ndisMDereferenceOpenLocked(a1, a2);
-  *(_QWORD *)(v2 + 520) = 0LL;
-  KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 96), v6);
+  ndisMDereferenceOpenLocked((__int64)a1, a2);
+  MiniportHandle->MiniportThread = 0LL;
+  KeReleaseSpinLock(&MiniportHandle->Lock, v6);
 }

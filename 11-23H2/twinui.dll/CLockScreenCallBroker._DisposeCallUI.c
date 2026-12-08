@@ -52,11 +52,14 @@ void __fastcall CLockScreenCallBroker::_DisposeCallUI(CLockScreenCallBroker *thi
               v4,
               &GUID_8bd75dbc_6b52_49d0_8544_1f2f8c1d2926,
               &v8,
-              (int *)&SystemTimeAsFileTime) < 0 )
+              &SystemTimeAsFileTime) < 0 )
   {
     goto LABEL_10;
   }
-  ThreadpoolTimer = CreateThreadpoolTimer(CLockScreenCallBroker::s_DeferredCallUIDisconnectTimerCallback, v3, 0LL);
+  ThreadpoolTimer = CreateThreadpoolTimer(
+                      (PTP_TIMER_CALLBACK)CLockScreenCallBroker::s_DeferredCallUIDisconnectTimerCallback,
+                      v3,
+                      0LL);
   if ( ThreadpoolTimer )
   {
     SystemTimeAsFileTime.dwLowDateTime = -300000000;

@@ -14,15 +14,11 @@ void __fastcall CMonitorManager::CleanupMonitorRestartTimer(CMonitorManager *thi
   _TP_TIMER *v2; // rdi
   LPCRITICAL_SECTION v3[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x39u,
-      (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x39u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, this);
   }
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v3, (struct _RTL_CRITICAL_SECTION *)((char *)this + 256));
   v2 = (_TP_TIMER *)*((_QWORD *)this + 37);
@@ -30,15 +26,11 @@ void __fastcall CMonitorManager::CleanupMonitorRestartTimer(CMonitorManager *thi
   ATL::CCritSecLock::~CCritSecLock(v3);
   if ( v2 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Au,
-        (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-        this);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x3Au, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, this);
     }
     SetThreadpoolTimer(v2, 0LL, 0, 0);
     WaitForThreadpoolTimerCallbacks(v2, 1);

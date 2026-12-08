@@ -82,56 +82,51 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
   __int64 (__fastcall ***v30)(__int64, __int64 *, __int64 *); // rcx
   void *v31; // rbx
   int v33; // [rsp+20h] [rbp-E0h]
-  __int64 (__fastcall ***v34)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v35; // [rsp+50h] [rbp-B0h] BYREF
-  struct IUnknown *v36; // [rsp+58h] [rbp-A8h] BYREF
-  volatile signed __int32 *v37; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v38; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v39; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v40; // [rsp+78h] [rbp-88h] BYREF
-  __int128 v41; // [rsp+80h] [rbp-80h] BYREF
-  _BYTE *v42; // [rsp+90h] [rbp-70h]
-  __int128 v43; // [rsp+98h] [rbp-68h] BYREF
-  _BYTE *v44; // [rsp+A8h] [rbp-58h]
-  __int128 v45; // [rsp+B0h] [rbp-50h] BYREF
-  volatile signed __int32 **v46; // [rsp+C0h] [rbp-40h]
-  __int64 v47; // [rsp+C8h] [rbp-38h] BYREF
-  __int64 v48; // [rsp+D0h] [rbp-30h] BYREF
-  volatile signed __int32 *v49; // [rsp+D8h] [rbp-28h] BYREF
-  __m128i *v50; // [rsp+E0h] [rbp-20h] BYREF
-  __m128i *v51; // [rsp+E8h] [rbp-18h] BYREF
-  __int128 *v52; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v53; // [rsp+F8h] [rbp-8h] BYREF
+  struct IInspectableVtbl v34; // [rsp+48h] [rbp-B8h] BYREF
+  struct IUnknown v35; // [rsp+78h] [rbp-88h] BYREF
+  __int128 v36; // [rsp+80h] [rbp-80h] BYREF
+  _BYTE *v37; // [rsp+90h] [rbp-70h]
+  __int128 v38; // [rsp+98h] [rbp-68h] BYREF
+  _BYTE *v39; // [rsp+A8h] [rbp-58h]
+  __int128 v40; // [rsp+B0h] [rbp-50h] BYREF
+  volatile signed __int32 **v41; // [rsp+C0h] [rbp-40h]
+  __int64 v42; // [rsp+C8h] [rbp-38h] BYREF
+  __int64 v43; // [rsp+D0h] [rbp-30h] BYREF
+  HRESULT (__stdcall *v44)(IInspectable *, ULONG *, IID **); // [rsp+D8h] [rbp-28h] BYREF
+  __m128i *v45; // [rsp+E0h] [rbp-20h] BYREF
+  __m128i *v46; // [rsp+E8h] [rbp-18h] BYREF
+  __int128 *v47; // [rsp+F0h] [rbp-10h] BYREF
+  RTL_SRWLOCK v48; // [rsp+F8h] [rbp-8h] BYREF
   LPVOID pv; // [rsp+100h] [rbp+0h] BYREF
-  unsigned int v55; // [rsp+108h] [rbp+8h]
-  HWND v56; // [rsp+110h] [rbp+10h] BYREF
-  __int64 *v57; // [rsp+118h] [rbp+18h] BYREF
-  int v58; // [rsp+120h] [rbp+20h]
-  LPVOID v59; // [rsp+128h] [rbp+28h] BYREF
-  int v60; // [rsp+130h] [rbp+30h]
-  __int64 v61; // [rsp+138h] [rbp+38h] BYREF
-  int v62; // [rsp+140h] [rbp+40h]
-  __int128 v63; // [rsp+150h] [rbp+50h]
-  __int128 v64; // [rsp+160h] [rbp+60h]
-  __int128 v65; // [rsp+170h] [rbp+70h]
-  __int64 v66; // [rsp+180h] [rbp+80h] BYREF
-  __int128 v67; // [rsp+188h] [rbp+88h]
-  __int128 v68; // [rsp+1A0h] [rbp+A0h] BYREF
-  __int128 v69; // [rsp+1B0h] [rbp+B0h] BYREF
-  __int64 *v70; // [rsp+1C0h] [rbp+C0h]
-  __int64 *v71; // [rsp+1C8h] [rbp+C8h]
-  __int64 *v72; // [rsp+1D0h] [rbp+D0h]
-  __int128 v73; // [rsp+1E0h] [rbp+E0h] BYREF
-  _QWORD v74[4]; // [rsp+1F0h] [rbp+F0h] BYREF
-  _QWORD v75[4]; // [rsp+210h] [rbp+110h] BYREF
-  _QWORD v76[12]; // [rsp+230h] [rbp+130h] BYREF
+  unsigned int v50; // [rsp+108h] [rbp+8h]
+  HWND v51; // [rsp+110h] [rbp+10h] BYREF
+  struct IUnknown *v52; // [rsp+118h] [rbp+18h] BYREF
+  int v53; // [rsp+120h] [rbp+20h]
+  LPVOID v54; // [rsp+128h] [rbp+28h] BYREF
+  int v55; // [rsp+130h] [rbp+30h]
+  __int64 v56; // [rsp+138h] [rbp+38h] BYREF
+  int v57; // [rsp+140h] [rbp+40h]
+  __int128 v58; // [rsp+150h] [rbp+50h]
+  __int128 v59; // [rsp+160h] [rbp+60h]
+  __int128 v60; // [rsp+170h] [rbp+70h]
+  __int64 v61; // [rsp+180h] [rbp+80h] BYREF
+  __int128 v62; // [rsp+188h] [rbp+88h]
+  __int128 v63; // [rsp+1A0h] [rbp+A0h] BYREF
+  __int128 v64; // [rsp+1B0h] [rbp+B0h] BYREF
+  __int64 *v65; // [rsp+1C0h] [rbp+C0h]
+  __int64 *v66; // [rsp+1C8h] [rbp+C8h]
+  __int64 *v67; // [rsp+1D0h] [rbp+D0h]
+  __int128 v68; // [rsp+1E0h] [rbp+E0h] BYREF
+  _QWORD v69[4]; // [rsp+1F0h] [rbp+F0h] BYREF
+  _QWORD v70[4]; // [rsp+210h] [rbp+110h] BYREF
+  _QWORD v71[12]; // [rsp+230h] [rbp+130h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+298h] [rbp+198h]
-  __int64 v78; // [rsp+2A0h] [rbp+1A0h] BYREF
-  winrt::Windows::Foundation::Collections::ValueSet *v79; // [rsp+2A8h] [rbp+1A8h]
-  __int64 v80; // [rsp+2B0h] [rbp+1B0h] BYREF
-  __int64 (__fastcall ***v81)(CWin32ApplicationView *, struct _GUID *, void **); // [rsp+2B8h] [rbp+1B8h] BYREF
+  __int64 v73; // [rsp+2A0h] [rbp+1A0h] BYREF
+  winrt::Windows::Foundation::Collections::ValueSet *v74; // [rsp+2A8h] [rbp+1A8h]
+  __int64 v75; // [rsp+2B0h] [rbp+1B0h] BYREF
+  __int64 (__fastcall ***v76)(CWin32ApplicationView *, struct _GUID *, void **); // [rsp+2B8h] [rbp+1B8h] BYREF
 
-  v79 = a2;
+  v74 = a2;
   v3 = 0;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_60761441>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60761441>::GetImpl'::`2'::impl);
   v4 = (__int64 **)(a1 + 64);
@@ -150,14 +145,14 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
         0);
     }
   }
-  v36 = 0LL;
+  v34.Release = 0LL;
   v6 = *v4;
   v7 = **v4;
-  v36 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64 *, GUID *, struct IUnknown **))(v7 + 24))(
+  v34.Release = 0LL;
+  v8 = (*(__int64 (__fastcall **)(__int64 *, GUID *, ULONG (__stdcall **)(IInspectable *)))(v7 + 24))(
          v6,
          &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-         &v36);
+         &v34.Release);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -168,41 +163,41 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
       v33);
   }
   wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
-    (winrt *)&v53,
-    v36);
-  v45 = 0LL;
-  v46 = 0LL;
-  v43 = 0LL;
-  v44 = 0LL;
+    (winrt *)&v48,
+    (struct IUnknown *)v34.Release);
+  v40 = 0LL;
   v41 = 0LL;
-  v42 = 0LL;
+  v38 = 0LL;
+  v39 = 0LL;
+  v36 = 0LL;
+  v37 = 0LL;
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-    &v53,
-    &v40);
-  v57 = &v40;
+    &v48,
+    (RECT *)&v35);
+  v52 = &v35;
   v9 = 0;
-  v58 = 0;
-  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v40);
-  LODWORD(v78) = NetworkConnectivityLevel;
-  v11 = (volatile signed __int32 **)*((_QWORD *)&v45 + 1);
-  v12 = (_BYTE *)*((_QWORD *)&v43 + 1);
-  v13 = (_BYTE *)*((_QWORD *)&v41 + 1);
-  v14 = v42;
+  v53 = 0;
+  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v35);
+  LODWORD(v73) = NetworkConnectivityLevel;
+  v11 = (volatile signed __int32 **)*((_QWORD *)&v40 + 1);
+  v12 = (_BYTE *)*((_QWORD *)&v38 + 1);
+  v13 = (_BYTE *)*((_QWORD *)&v36 + 1);
+  v14 = v37;
   while ( v9 != NetworkConnectivityLevel )
   {
     winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>>::operator*(
-      (__int64)&v57,
-      (winrt *)&v39);
-    v81 = 0LL;
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v81);
+      (__int64)&v52,
+      (winrt *)&v34.GetTrustLevel);
+    v76 = 0LL;
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v76);
     v15 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
-            &v39,
-            &v48);
-    v16 = (__int64 (__fastcall ****)(AppViewDataSourceHelpers *, GUID *, ApplicationViewWrapper **, void **))winrt::Windows::Foundation::IUnknown::as<IInspectable>((__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v15, &v47);
+            (__int64 *)&v34.GetTrustLevel,
+            &v43);
+    v16 = (__int64 (__fastcall ****)(AppViewDataSourceHelpers *, GUID *, ApplicationViewWrapper **, void **))winrt::Windows::Foundation::IUnknown::as<IInspectable>((__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v15, &v42);
     ApplicationViewForItemData = AppViewDataSourceHelpers::GetApplicationViewForItemData(
                                    *v16,
                                    v17,
-                                   (struct _GUID *)&v81,
+                                   (struct _GUID *)&v76,
                                    v18);
     v21 = ApplicationViewForItemData;
     if ( ApplicationViewForItemData < 0 )
@@ -214,54 +209,59 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
         (const char *)(unsigned int)ApplicationViewForItemData);
     }
     v22 = v21 >= 0;
-    if ( v47 )
+    if ( v42 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v47);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v42);
     }
-    if ( v48 )
+    if ( v43 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v48);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v43);
     }
     if ( v22 )
     {
-      WindowForView = ApplicationViewHelpers::GetWindowForView(v81, v20);
+      WindowForView = ApplicationViewHelpers::GetWindowForView(v76, v20);
       if ( WindowForView )
       {
-        v49 = 0LL;
-        LODWORD(v66) = 0;
-        v67 = 0LL;
-        v24 = (*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v39 + 56LL))(v39, &v49);
-        winrt::check_hresult((signed int *)&v80, v24, (unsigned int *)&v66);
-        v37 = v49;
+        v44 = 0LL;
+        LODWORD(v61) = 0;
+        v62 = 0LL;
+        v24 = (*(__int64 (__fastcall **)(HRESULT (__stdcall *)(IInspectable *, TrustLevel *), HRESULT (__stdcall **)(IInspectable *, ULONG *, IID **)))(*(_QWORD *)v34.GetTrustLevel + 56LL))(
+                v34.GetTrustLevel,
+                &v44);
+        winrt::check_hresult((signed int *)&v75, v24, (unsigned int *)&v61);
+        v34.GetIids = v44;
         v3 |= 2u;
-        if ( v11 == v46 )
+        if ( v11 == v41 )
         {
-          std::vector<winrt::hstring>::_Emplace_reallocate<winrt::hstring>((volatile signed __int32 ***)&v45, v11, &v37);
-          v11 = (volatile signed __int32 **)*((_QWORD *)&v45 + 1);
+          std::vector<winrt::hstring>::_Emplace_reallocate<winrt::hstring>(
+            (volatile signed __int32 ***)&v40,
+            v11,
+            (volatile signed __int32 **)&v34.GetIids);
+          v11 = (volatile signed __int32 **)*((_QWORD *)&v40 + 1);
         }
         else
         {
-          v37 = 0LL;
-          *v11++ = v49;
-          *((_QWORD *)&v45 + 1) = v11;
+          v34.GetIids = 0LL;
+          *v11++ = (volatile signed __int32 *)v44;
+          *((_QWORD *)&v40 + 1) = v11;
         }
-        winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
-        v56 = WindowForView;
-        if ( v12 == v44 )
+        winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v34.GetIids);
+        v51 = WindowForView;
+        if ( v12 == v39 )
         {
-          std::vector<__int64>::_Emplace_reallocate<__int64>((__int64)&v43, v12, &v56);
-          v12 = (_BYTE *)*((_QWORD *)&v43 + 1);
+          std::vector<__int64>::_Emplace_reallocate<__int64>((__int64)&v38, v12, &v51);
+          v12 = (_BYTE *)*((_QWORD *)&v38 + 1);
         }
         else
         {
           *(_QWORD *)v12 = WindowForView;
           v12 += 8;
-          *((_QWORD *)&v43 + 1) = v12;
+          *((_QWORD *)&v38 + 1) = v12;
         }
-        v38 = 0LL;
-        v25 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **), __int64 *))(*v81)[23])(
-                v81,
-                &v38);
+        v34.GetRuntimeClassName = 0LL;
+        v25 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **), HRESULT (__stdcall **)(IInspectable *, HSTRING *)))(*v76)[23])(
+                v76,
+                &v34.GetRuntimeClassName);
         if ( v25 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -272,40 +272,43 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
         }
         if ( v13 == v14 )
         {
-          std::vector<unsigned __int64>::_Emplace_reallocate<unsigned __int64 const &>((const void **)&v41, v13, &v38);
-          v13 = (_BYTE *)*((_QWORD *)&v41 + 1);
-          v14 = v42;
+          std::vector<unsigned __int64>::_Emplace_reallocate<unsigned __int64 const &>(
+            (const void **)&v36,
+            v13,
+            &v34.GetRuntimeClassName);
+          v13 = (_BYTE *)*((_QWORD *)&v36 + 1);
+          v14 = v37;
         }
         else
         {
-          *(_QWORD *)v13 = v38;
+          *(_QWORD *)v13 = v34.GetRuntimeClassName;
           v13 += 8;
-          *((_QWORD *)&v41 + 1) = v13;
+          *((_QWORD *)&v36 + 1) = v13;
         }
       }
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v81);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v39);
-    v58 = ++v9;
-    NetworkConnectivityLevel = v78;
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v76);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v34.GetTrustLevel);
+    v53 = ++v9;
+    NetworkConnectivityLevel = v73;
   }
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v40);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
   winrt::Windows::Foundation::Collections::ValueSet::ValueSet((winrt::Windows::Foundation::Collections::ValueSet *)&v34);
   winrt::com_array<winrt::hstring>::com_array<winrt::hstring>(
     (__int64)&pv,
-    (const struct winrt::hstring *)v45,
+    (const struct winrt::hstring *)v40,
     (const struct winrt::hstring *)v11);
-  *(_QWORD *)&v63 = pv;
-  DWORD2(v63) = v55;
-  v73 = v63;
-  v50 = (__m128i *)&v73;
-  v72 = &qword_18095BA88;
+  *(_QWORD *)&v58 = pv;
+  DWORD2(v58) = v50;
+  v68 = v58;
+  v45 = (__m128i *)&v68;
+  v67 = &qword_18095BA88;
   _InterlockedIncrement64(&qword_18095BA88);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics> )
   {
     _lambda_ee1a3feb73dd4935dd100918ed2c0202_::operator()(
-      &v50,
-      &v78,
+      &v45,
+      &v73,
       &winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics>);
     _InterlockedDecrement64(&qword_18095BA88);
   }
@@ -314,39 +317,39 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
     _InterlockedDecrement64(&qword_18095BA88);
     winrt::impl::factory_cache_entry<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics>::call<_lambda_ee1a3feb73dd4935dd100918ed2c0202_ &>(
       v26,
-      &v78,
-      &v50);
+      &v73,
+      &v45);
   }
-  winrt::param::hstring::hstring((winrt::param::hstring *)v74, L"Names");
+  winrt::param::hstring::hstring((winrt::param::hstring *)v69, L"Names");
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     &v34,
-    v74,
-    &v78);
-  v27 = v79;
-  if ( v78 )
+    v69,
+    (struct IInspectableVtbl *)&v73);
+  v27 = v74;
+  if ( v73 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v78);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v73);
   }
   v28 = pv;
   if ( pv )
   {
     std::_Destroy_range<winrt::hstring *,winrt::hstring *>(
       (volatile signed __int32 **)pv,
-      (volatile signed __int32 **)pv + v55);
+      (volatile signed __int32 **)pv + v50);
     CoTaskMemFree_0(v28);
   }
-  winrt::com_array<__int64>::com_array<__int64>((__int64)&v59, (const void *)v43, *((__int64 *)&v43 + 1));
-  *(_QWORD *)&v64 = v59;
-  DWORD2(v64) = v60;
-  v68 = v64;
-  v51 = (__m128i *)&v68;
-  v70 = &qword_18095BA88;
+  winrt::com_array<__int64>::com_array<__int64>((__int64)&v54, (const void *)v38, *((__int64 *)&v38 + 1));
+  *(_QWORD *)&v59 = v54;
+  DWORD2(v59) = v55;
+  v63 = v59;
+  v46 = (__m128i *)&v63;
+  v65 = &qword_18095BA88;
   _InterlockedIncrement64(&qword_18095BA88);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics> )
   {
     _lambda_abe40cbdb7caebe50819356cf855957b_::operator()(
-      &v51,
-      &v35,
+      &v46,
+      &v34.AddRef,
       &winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics>);
     _InterlockedDecrement64(&qword_18095BA88);
   }
@@ -355,34 +358,34 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
     _InterlockedDecrement64(&qword_18095BA88);
     winrt::impl::factory_cache_entry<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics>::call<_lambda_abe40cbdb7caebe50819356cf855957b_ &>(
       v29,
-      &v35,
-      &v51);
+      &v34.AddRef,
+      &v46);
   }
-  winrt::param::hstring::hstring((winrt::param::hstring *)v75, L"Ids");
+  winrt::param::hstring::hstring((winrt::param::hstring *)v70, L"Ids");
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     &v34,
-    v75,
-    &v35);
-  if ( v35 )
+    v70,
+    (struct IInspectableVtbl *)&v34.AddRef);
+  if ( v34.AddRef )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v35);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v34.AddRef);
   }
-  if ( v59 )
+  if ( v54 )
   {
-    CoTaskMemFree_0(v59);
+    CoTaskMemFree_0(v54);
   }
-  winrt::com_array<__int64>::com_array<__int64>((__int64)&v61, (const void *)v41, *((__int64 *)&v41 + 1));
-  *(_QWORD *)&v65 = v61;
-  DWORD2(v65) = v62;
-  v69 = v65;
-  v52 = &v69;
-  v71 = &qword_18095BA88;
+  winrt::com_array<__int64>::com_array<__int64>((__int64)&v56, (const void *)v36, *((__int64 *)&v36 + 1));
+  *(_QWORD *)&v60 = v56;
+  DWORD2(v60) = v57;
+  v64 = v60;
+  v47 = &v64;
+  v66 = &qword_18095BA88;
   _InterlockedIncrement64(&qword_18095BA88);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics> )
   {
     _lambda_af6693df7b983eb879383cdda77839b2_::operator()(
-      &v52,
-      &v80,
+      &v47,
+      &v75,
       (__int64)&winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics>);
     _InterlockedDecrement64(&qword_18095BA88);
   }
@@ -391,42 +394,42 @@ winrt::Windows::Foundation::Collections::ValueSet *__fastcall SwitcherCommanding
     _InterlockedDecrement64(&qword_18095BA88);
     winrt::impl::factory_cache_entry<winrt::Windows::Foundation::PropertyValue,winrt::Windows::Foundation::IPropertyValueStatics>::call<_lambda_af6693df7b983eb879383cdda77839b2_ &>(
       v30,
-      &v80,
-      &v52);
+      &v75,
+      &v47);
   }
-  winrt::param::hstring::hstring((winrt::param::hstring *)v76, L"LastActivationTimestamps");
+  winrt::param::hstring::hstring((winrt::param::hstring *)v71, L"LastActivationTimestamps");
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     &v34,
-    v76,
-    &v80);
-  if ( v80 )
+    v71,
+    (struct IInspectableVtbl *)&v75);
+  if ( v75 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v80);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v75);
   }
-  winrt::com_array<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>::~com_array<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>((__int64)&v61);
+  winrt::com_array<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>::~com_array<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>((__int64)&v56);
   winrt::Windows::Foundation::Collections::ValueSet::ValueSet(v27);
-  winrt::param::hstring::hstring((winrt::param::hstring *)&v66, L"Result");
+  winrt::param::hstring::hstring((winrt::param::hstring *)&v61, L"Result");
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v27,
-    &v66,
+    &v61,
     &v34);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v34);
-  std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>::~_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>((__int64)&v41);
-  if ( (_QWORD)v43 )
+  std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>::~_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>((__int64)&v36);
+  if ( (_QWORD)v38 )
   {
     std::_Deallocate<16,0>(
-      (void *)v43,
-      (const struct std::nothrow_t *)((unsigned __int64)&v44[-v43] & 0xFFFFFFFFFFFFFFF8uLL));
+      (void *)v38,
+      (const struct std::nothrow_t *)((unsigned __int64)&v39[-v38] & 0xFFFFFFFFFFFFFFF8uLL));
   }
-  v31 = (void *)v45;
-  if ( (_QWORD)v45 )
+  v31 = (void *)v40;
+  if ( (_QWORD)v40 )
   {
     std::_Destroy_range<winrt::hstring *,winrt::hstring *>(
-      (volatile signed __int32 **)v45,
-      *((volatile signed __int32 ***)&v45 + 1));
-    std::_Deallocate<16,0>(v31, (const struct std::nothrow_t *)(((char *)v46 - (_BYTE *)v31) & 0xFFFFFFFFFFFFFFF8uLL));
+      (volatile signed __int32 **)v40,
+      *((volatile signed __int32 ***)&v40 + 1));
+    std::_Deallocate<16,0>(v31, (const struct std::nothrow_t *)(((char *)v41 - (_BYTE *)v31) & 0xFFFFFFFFFFFFFFF8uLL));
   }
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v53);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v36);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v48);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v34.Release);
   return v27;
 }

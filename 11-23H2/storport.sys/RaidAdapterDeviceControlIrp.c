@@ -395,7 +395,7 @@ LABEL_6:
           }
           goto LABEL_206;
         case 0x2D5000u:
-          LockingObjectMetadata = RaidAdapterStorageResetBusIoctl(a1, (__int64)Irp);
+          LockingObjectMetadata = RaidAdapterStorageResetBusIoctl(a1, Irp);
           goto LABEL_22;
         case 0x2D5014u:
           if ( !RaIsDeviceDFxPoweredDown(*(_QWORD *)(a1 + 8))
@@ -506,7 +506,7 @@ LABEL_37:
               goto LABEL_22;
             }
 LABEL_206:
-            inserted = RaInsertDFxQueue(*(_QWORD **)(a1 + 8), (__int64)Irp);
+            inserted = RaInsertDFxQueue(*(_QWORD **)(a1 + 8), Irp);
             if ( !inserted )
             {
               inserted = 259;

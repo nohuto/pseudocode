@@ -57,7 +57,7 @@ LONG_PTR __fastcall PopHandleCancelQueryRemove(char *Context)
            0,
            *((PVOID *)Context + 26),
            PnpDriverObject,
-           PopCoolingExtensionPnpNotification,
+           (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)PopCoolingExtensionPnpNotification,
            Context,
            &P) >= 0 )
     {
@@ -66,7 +66,7 @@ LONG_PTR __fastcall PopHandleCancelQueryRemove(char *Context)
     }
   }
   v5 = 0LL;
-  PopReleaseRwLock((signed __int64 *)Context + 4);
+  PopReleaseRwLock((UNICODE_STRING *)Context + 2);
   PopOrphanCoolingExtension((__int64)Context);
   PopAcquireRwLockExclusive((unsigned __int64 *)Context + 4);
 LABEL_10:
@@ -76,7 +76,7 @@ LABEL_10:
     *((_QWORD *)Context + 9) = v5;
     v5 = 0LL;
   }
-  result = PopReleaseRwLock((signed __int64 *)Context + 4);
+  result = PopReleaseRwLock((UNICODE_STRING *)Context + 2);
   if ( v6 )
   {
     result = PnpUnregisterPlugPlayNotification(v6, 1);

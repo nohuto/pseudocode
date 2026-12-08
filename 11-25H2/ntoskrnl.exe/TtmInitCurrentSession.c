@@ -87,7 +87,7 @@ LABEL_3:
     if ( PoRegisterPowerSettingCallback(
            0LL,
            &GUID_VIDEO_DIM_TIMEOUT,
-           TtmpTerminal0PowerSettingCallback,
+           (PPOWER_SETTING_CALLBACK)TtmpTerminal0PowerSettingCallback,
            (PVOID)v4,
            (PVOID *)(v4 + 248)) >= 0 )
     {
@@ -96,7 +96,7 @@ LABEL_3:
     if ( PoRegisterPowerSettingCallback(
            0LL,
            &GUID_CONSOLE_VIDEO_TIMEOUT,
-           TtmpTerminal0PowerSettingCallback,
+           (PPOWER_SETTING_CALLBACK)TtmpTerminal0PowerSettingCallback,
            (PVOID)v4,
            (PVOID *)(v4 + 256)) >= 0 )
     {

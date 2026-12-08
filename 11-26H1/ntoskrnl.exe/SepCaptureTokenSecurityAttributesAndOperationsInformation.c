@@ -19,7 +19,7 @@ __int64 __fastcall SepCaptureTokenSecurityAttributesAndOperationsInformation(__i
   unsigned int *ULong64FromUser; // rax
   unsigned int *v7; // rdi
   __int64 v8; // rax
-  __int64 v9; // rbx
+  _TOKEN_SECURITY_ATTRIBUTES_INFORMATION *v9; // rbx
   unsigned int ULongFromUser; // r14d
   __int64 result; // rax
   int v12; // ebx
@@ -52,7 +52,7 @@ __int64 __fastcall SepCaptureTokenSecurityAttributesAndOperationsInformation(__i
   }
   ProbeForRead(ULong64FromUser, 1uLL, 4u);
   v8 = RtlReadULong64FromUser(a1);
-  v9 = v8;
+  v9 = (_TOKEN_SECURITY_ATTRIBUTES_INFORMATION *)v8;
   ULongFromUser = 0;
   if ( v8 )
   {

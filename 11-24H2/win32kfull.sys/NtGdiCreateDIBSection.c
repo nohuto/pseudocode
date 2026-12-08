@@ -92,7 +92,7 @@ LABEL_11:
     }
     if ( v36 )
     {
-      BitmapBitsSize = GreGetBitmapBitsSize((__int64)v36);
+      BitmapBitsSize = GreGetBitmapBitsSize(v36);
       RegionSize = BitmapBitsSize;
       if ( !BitmapBitsSize )
       {

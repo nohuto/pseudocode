@@ -14,7 +14,7 @@
 
 _QWORD *__fastcall MiDoneWithThisPageGetAnother(__int64 *a1, __int64 a2, __int64 a3, unsigned __int8 a4)
 {
-  __int64 v4; // rsi
+  _MMSUPPORT_FULL *v4; // rsi
   __int64 v5; // rdx
   signed __int32 v9; // eax
   unsigned int v10; // ebp
@@ -23,18 +23,18 @@ _QWORD *__fastcall MiDoneWithThisPageGetAnother(__int64 *a1, __int64 a2, __int64
   KIRQL v13; // al
   __int64 Page; // rax
   _QWORD *result; // rax
-  __int128 v16; // [rsp+20h] [rbp-28h] BYREF
+  LIST_ENTRY v16; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = a2 + 1664;
+  v4 = (_MMSUPPORT_FULL *)(a2 + 1664);
   v5 = *a1;
   v16 = 0LL;
   if ( v5 != -1 )
   {
     MiFinishLastForkPageTable((__int64)a1, v5);
   }
-  MiInitializePageColorBase(v4, 0, (__int64)&v16);
-  v9 = _InterlockedExchangeAdd((volatile signed __int32 *)v16, 1u);
-  v10 = HIDWORD(v16) | v9 & DWORD2(v16);
+  MiInitializePageColorBase((__int64)v4, 0, &v16);
+  v9 = _InterlockedExchangeAdd((volatile signed __int32 *)v16.Flink, 1u);
+  v10 = HIDWORD(v16.Blink) | v9 & (__int64)v16.Blink;
   v11 = *(_QWORD **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(a3 + 1838));
   while ( 1 )
   {

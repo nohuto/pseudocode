@@ -29,7 +29,7 @@ void __fastcall MiStoreUpdatePagefileHash(__int64 a1, __int64 a2, __int64 a3, un
   _DWORD *SchedulerAssist; // r9
   int v20; // eax
   bool v21; // zf
-  _QWORD *v22; // [rsp+30h] [rbp-58h]
+  __int64 v22; // [rsp+30h] [rbp-58h]
   int v23; // [rsp+90h] [rbp+8h]
   unsigned __int8 v24; // [rsp+98h] [rbp+10h]
 
@@ -38,7 +38,7 @@ void __fastcall MiStoreUpdatePagefileHash(__int64 a1, __int64 a2, __int64 a3, un
   v6 = 0;
   v23 = 0;
   v7 = 0;
-  v22 = (_QWORD *)(a3 + 48);
+  v22 = a3 + 48;
   v8 = 0LL;
   v9 = 0;
   v10 = a3;
@@ -93,7 +93,7 @@ void __fastcall MiStoreUpdatePagefileHash(__int64 a1, __int64 a2, __int64 a3, un
         {
           v8 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v14 + 40) >> 43) & 0x3FFLL));
         }
-        v5 = v22;
+        v5 = (_QWORD *)v22;
       }
       if ( v11 == v12 && v13 == v7 )
       {
@@ -114,7 +114,7 @@ void __fastcall MiStoreUpdatePagefileHash(__int64 a1, __int64 a2, __int64 a3, un
       v10 = a3;
       ++v5;
       ++v9;
-      v22 = v5;
+      v22 = (__int64)v5;
       ++v7;
     }
     while ( v9 < a4 );

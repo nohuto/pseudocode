@@ -43,7 +43,7 @@ __int64 __fastcall MiRelockProtoPoolPage(__int64 a1, unsigned __int8 *a2)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)((unsigned __int64)v14 & 0xFFFFFFFFFFFFFFC0uLL));
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)v14 & 0xFFFFFFFFFFFFFFC0uLL));
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }
@@ -56,7 +56,7 @@ __int64 __fastcall MiRelockProtoPoolPage(__int64 a1, unsigned __int8 *a2)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)((unsigned __int64)v14 & 0xFFFFFFFFFFFFFFC0uLL));
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)v14 & 0xFFFFFFFFFFFFFFC0uLL));
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }
@@ -97,7 +97,7 @@ __int64 __fastcall MiRelockProtoPoolPage(__int64 a1, unsigned __int8 *a2)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)((unsigned __int64)v14 & 0xFFFFFFFFFFFFFFC0uLL));
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)v14 & 0xFFFFFFFFFFFFFFC0uLL));
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }

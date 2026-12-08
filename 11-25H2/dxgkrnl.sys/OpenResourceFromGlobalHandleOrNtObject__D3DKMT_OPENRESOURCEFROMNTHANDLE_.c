@@ -113,13 +113,13 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
   __int64 Source; // [rsp+88h] [rbp-3C0h] BYREF
   __int64 v77; // [rsp+90h] [rbp-3B8h]
   void *v78; // [rsp+98h] [rbp-3B0h]
-  _BYTE v79[16]; // [rsp+A0h] [rbp-3A8h] BYREF
+  char v79[16]; // [rsp+A0h] [rbp-3A8h] BYREF
   char v80[8]; // [rsp+B0h] [rbp-398h] BYREF
   __int64 v81; // [rsp+B8h] [rbp-390h]
   char v82; // [rsp+C0h] [rbp-388h]
   void *v83; // [rsp+C8h] [rbp-380h]
   DXGSHAREDRESOURCE *v84; // [rsp+D0h] [rbp-378h] BYREF
-  _QWORD *v85; // [rsp+D8h] [rbp-370h]
+  ULONG64 v85; // [rsp+D8h] [rbp-370h]
   struct DXGPROCESS *v86; // [rsp+E0h] [rbp-368h]
   _EX_RUNDOWN_REF *v87; // [rsp+E8h] [rbp-360h] BYREF
   _BYTE v88[24]; // [rsp+F0h] [rbp-358h] BYREF
@@ -131,8 +131,8 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
   _BYTE v94[160]; // [rsp+360h] [rbp-E8h] BYREF
 
   Source = a3;
-  v85 = (_QWORD *)a1;
-  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
+  v85 = a1;
+  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode(a1, a2);
   v67 = CurrentThreadPreviousMode;
   Current = DXGPROCESS::GetCurrent();
   v86 = Current;
@@ -496,9 +496,9 @@ LABEL_112:
 LABEL_57:
         if ( v67 == 1 )
         {
-          v34 = v85;
-          v35 = v85 + 10;
-          if ( (unsigned __int64)(v85 + 10) >= MmUserProbeAddress )
+          v34 = (_QWORD *)v85;
+          v35 = (volatile void *)(v85 + 80);
+          if ( v85 + 80 >= MmUserProbeAddress )
           {
             v35 = (volatile void *)MmUserProbeAddress;
           }
@@ -541,7 +541,7 @@ LABEL_57:
             RtlCopyVolatileMemory(v42, &Source, 8uLL);
             v37 = (unsigned int)(v69 + 1);
             v11 = v70;
-            v34 = v85;
+            v34 = (_QWORD *)v85;
           }
           if ( v9[8] )
           {

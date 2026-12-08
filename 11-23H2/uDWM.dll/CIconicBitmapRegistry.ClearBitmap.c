@@ -17,9 +17,9 @@ void __fastcall CIconicBitmapRegistry::ClearBitmap(CIconicBitmapRegistry *this, 
 {
   CWindowIconic *v3; // rdi
   __int64 v4; // rcx
-  struct CWindowData *v5; // [rsp+38h] [rbp+10h] BYREF
+  CWindowIconic **v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v5 = (struct CWindowData *)a2;
+  v5 = a2;
   if ( (unsigned __int64)a2 >= 0xFFFFFFFFFFFFFFFEuLL )
   {
     v3 = (CWindowIconic *)*((_QWORD *)this + 12);

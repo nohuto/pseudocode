@@ -44,7 +44,7 @@ struct CPointerInputFrame *__fastcall CTouchProcessor::CommitRimCompleteFrame(
   USHORT v14; // ax
   char v15; // dl
   char *v16; // rcx
-  KPROCESSOR_MODE v17; // r8
+  _BOOL8 v17; // r8
   int v18; // r9d
   __int64 v19; // r12
   __int64 v20; // r8

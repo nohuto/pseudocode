@@ -357,7 +357,16 @@ char __fastcall WindowActions::xxxInterceptMigrateWindow(
         v67);
     }
     v72.kinds |= 0x100u;
-    LOBYTE(v22) = xxxSendTransformableMessageTimeout(a1, 0x346u, 0, 0, 0LL, 1, 1);
+    LOBYTE(v22) = xxxSendTransformableMessageTimeout(
+                    (const struct tagTHREADINFO **)a1,
+                    838LL,
+                    0LL,
+                    (ULONG_PTR *)&v72,
+                    0,
+                    0,
+                    0LL,
+                    1u,
+                    1);
   }
   else
   {

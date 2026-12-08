@@ -11,15 +11,15 @@
  *     <none>
  */
 
-__int64 __fastcall IopGetDeviceAttachmentBase(__int64 a1)
+__int64 __fastcall IopGetDeviceAttachmentBase(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rdx
-  __int64 i; // rcx
+  struct _DEVICE_OBJECT *v1; // rdx
+  PDEVICE_OBJECT i; // rcx
 
   v1 = a1;
-  for ( i = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 48LL); i; i = *(_QWORD *)(*(_QWORD *)(i + 312) + 48LL) )
+  for ( i = a1->DeviceObjectExtension->AttachedTo; i; i = i->DeviceObjectExtension->AttachedTo )
   {
     v1 = i;
   }
-  return v1;
+  return (__int64)v1;
 }

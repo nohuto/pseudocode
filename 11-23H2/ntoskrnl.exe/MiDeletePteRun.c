@@ -120,7 +120,7 @@ __int64 __fastcall MiDeletePteRun(__int64 a1, __int64 a2)
   int v74; // [rsp+64h] [rbp-9Ch]
   ULONG_PTR BugCheckParameter3; // [rsp+68h] [rbp-98h] BYREF
   unsigned __int64 v76; // [rsp+70h] [rbp-90h] BYREF
-  ULONG_PTR v77; // [rsp+78h] [rbp-88h]
+  __int64 v77; // [rsp+78h] [rbp-88h]
   int v78; // [rsp+80h] [rbp-80h] BYREF
   int v79; // [rsp+84h] [rbp-7Ch] BYREF
   int v80; // [rsp+88h] [rbp-78h] BYREF
@@ -767,7 +767,7 @@ LABEL_261:
           {
             v95[1] = 24LL;
             v95[0] = &v92;
-            EtwTraceKernelEvent((unsigned int)v95, 1, 536870913, 631, 289413892);
+            EtwTraceKernelEvent((__int64)v95, 1u, 0x20000001u, 631, 289413892);
             v74 = 0;
           }
           v13 = v81;

@@ -159,7 +159,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowRemoved(
     LODWORD(v22) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x324,
-                     (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
+                     (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
                      v8);
     return (unsigned int)v22;
   }

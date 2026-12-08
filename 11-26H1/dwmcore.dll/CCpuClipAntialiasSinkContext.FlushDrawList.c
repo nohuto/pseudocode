@@ -406,7 +406,7 @@ LABEL_45:
     v42 = v66;
     v41 = v67;
   }
-  v47 = CCpuClipAntialiasSinkContext::ProcessRenderCommands_RenderPass(v42, v41, (unsigned int)v3, &v62);
+  v47 = CCpuClipAntialiasSinkContext::ProcessRenderCommands_RenderPass((__int64)v42, (__int64)v41, v3, &v62);
   v44 = v47;
   if ( v47 >= 0 )
   {

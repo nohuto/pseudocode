@@ -30,7 +30,7 @@ __int64 __fastcall TcpEnumerateListeners(
   struct $::$38AB66A4EA7C49F20D686D738A108FEA::$013671E5920392F7B68C675C97F9F7D8 v14; // r9d
   __int64 v15; // r9
   __int64 v16; // rdx
-  __int64 v17; // rsi
+  unsigned __int64 v17; // rsi
   bool v18; // al
   unsigned __int64 v19; // rcx
   signed __int64 v20; // rax

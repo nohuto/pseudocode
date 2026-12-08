@@ -21,11 +21,11 @@ __int64 __fastcall CApplicationManager::OnBCMStartupGracePeriodExpired(_RTL_CRIT
   v4 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v6 = v4;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x35u, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, a2[3]);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x35u, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, a2[3]);
   }
   CApplication::CleanupBCMStartupLatencyGracePeriod((CApplication *)a2);
   CApplicationManager::ApplyPBMPolicy(v3, (struct CApplication *)a2, 0xD1u, 0);

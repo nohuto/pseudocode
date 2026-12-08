@@ -15,7 +15,7 @@
 void __fastcall NvmePnpAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO_WORKITEM *Context)
 {
   void *DeviceExtension; // rsi
-  __int64 v4; // rdi
+  PIO_WORKITEM v4; // rdi
   int started; // ebp
   __int64 v6; // rcx
   int v7; // ebx
@@ -51,9 +51,9 @@ void __fastcall NvmePnpAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
   GUID Guid; // [rsp+68h] [rbp-50h] BYREF
 
   DeviceExtension = DeviceObject->DeviceExtension;
-  v4 = (__int64)Context[1];
+  v4 = Context[1];
   NvmeAdapterAcquireRemoveLock((__int64)DeviceExtension);
-  started = NvmeAdapterStartDevice((__int64)DeviceExtension, v4);
+  started = NvmeAdapterStartDevice((__int64)DeviceExtension, (__int64)v4);
   ExReleaseRundownProtectionCacheAware(*((PEX_RUNDOWN_REF_CACHE_AWARE *)DeviceExtension + 19));
   v7 = 0;
   if ( started < 0 && (byte_14017652A & 1) != 0 )
@@ -71,15 +71,15 @@ void __fastcall NvmePnpAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
   IoUninitializeWorkItem(*Context);
   ExFreePoolWithTag(Context, 'IWaR');
   v8 = StorEtwLoggingEnabled == 0;
-  *(_BYTE *)(v4 + 141) = -84;
-  *(_DWORD *)(v4 + 48) = started;
+  *((_BYTE *)v4 + 141) = -84;
+  *((_DWORD *)v4 + 12) = started;
   if ( v8 )
   {
     goto LABEL_69;
   }
   Guid = 0LL;
   IoGetActivityIdIrp((PIRP)v4, &Guid);
-  v10 = *(_QWORD *)(v4 + 184);
+  v10 = *((_QWORD *)v4 + 23);
   if ( *(_BYTE *)v10 == 14 )
   {
     if ( (byte_140176522 & 8) == 0 )
@@ -99,12 +99,12 @@ void __fastcall NvmePnpAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
     {
       if ( (byte_140176522 & 0x40) != 0 )
       {
-        v11 = *(int **)(v4 + 56);
+        v11 = (int *)*((_QWORD *)v4 + 7);
         if ( v11 )
         {
           v7 = *v11;
         }
-        LODWORD(v31) = *(_DWORD *)(v4 + 48);
+        LODWORD(v31) = *((_DWORD *)v4 + 12);
         LODWORD(v30) = v7;
         McTemplateK0pqd_EtwWriteTransfer(v9, v10, &Guid, v4, v30, v31);
       }
@@ -116,7 +116,7 @@ void __fastcall NvmePnpAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
     }
     v12 = &EventPnpRequestComplete;
 LABEL_68:
-    LODWORD(v30) = *(_DWORD *)(v4 + 48);
+    LODWORD(v30) = *((_DWORD *)v4 + 12);
     McTemplateK0pd_EtwWriteTransfer(v9, v12, &Guid, v4, v30);
     goto LABEL_69;
   }
@@ -296,7 +296,7 @@ LABEL_64:
       LOBYTE(v33) = v17;
       LOBYTE(v32) = v14;
       LOBYTE(v31) = v26;
-      LODWORD(v30) = *(_DWORD *)(v4 + 48);
+      LODWORD(v30) = *((_DWORD *)v4 + 12);
       McTemplateK0pduuuuup_EtwWriteTransfer(v9, v13, &Guid, v4, v30, v31, v32, v33, v7, v29, v4);
     }
   }

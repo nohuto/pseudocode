@@ -22,7 +22,7 @@ __int64 __fastcall SmKmStoreAdd(__int64 a1, __int64 a2, __int64 a3, int *a4)
   __int64 v5; // r13
   unsigned __int64 v7; // rdi
   unsigned __int64 v8; // r15
-  unsigned __int64 *v9; // rbp
+  _EX_RUNDOWN_REF *v9; // rbp
   struct _KTHREAD *v10; // rax
   struct _KTHREAD *v11; // rax
   volatile signed __int64 *v12; // rbp
@@ -75,7 +75,7 @@ __int64 __fastcall SmKmStoreAdd(__int64 a1, __int64 a2, __int64 a3, int *a4)
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 416), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 416));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 416));
       }
       KeAbPostRelease(a1 + 416);
       KeLeaveCriticalRegion();
@@ -90,7 +90,7 @@ __int64 __fastcall SmKmStoreAdd(__int64 a1, __int64 a2, __int64 a3, int *a4)
     {
       goto LABEL_35;
     }
-    v9 = (unsigned __int64 *)(v7 + 16);
+    v9 = (_EX_RUNDOWN_REF *)(v7 + 16);
     while ( *(_QWORD *)v7 )
     {
 LABEL_6:
@@ -104,12 +104,12 @@ LABEL_6:
     }
     v10 = KeGetCurrentThread();
     --v10->KernelApcDisable;
-    ExAcquirePushLockExclusiveEx(v9, 0);
+    ExAcquirePushLockExclusiveEx(&v9->Count, 0);
     if ( *(_QWORD *)v7 )
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v9);
+        ExfTryToWakePushLock(v9);
       }
       KeAbPostRelease((ULONG_PTR)v9);
       KeLeaveCriticalRegion();
@@ -149,7 +149,7 @@ LABEL_12:
       ++*(_DWORD *)(a1 + 424);
       if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 416));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 416));
       }
       KeAbPostRelease(a1 + 416);
       KeLeaveCriticalRegion();
@@ -171,7 +171,7 @@ LABEL_12:
       ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(v7 + 8));
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v7 + 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v7 + 16));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v7 + 16));
       }
       KeAbPostRelease(v7 + 16);
       KeLeaveCriticalRegion();
@@ -181,13 +181,13 @@ LABEL_12:
     {
       if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 416));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 416));
       }
       KeAbPostRelease(a1 + 416);
       KeLeaveCriticalRegion();
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v7 + 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v7 + 16));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v7 + 16));
       }
       KeAbPostRelease(v7 + 16);
       KeLeaveCriticalRegion();

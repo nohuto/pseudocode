@@ -343,8 +343,8 @@ LABEL_68:
   {
     KiCopyAffinityEx(&v56, v56.Size, &v57);
   }
-  KiCopyGroupMasksToAffinityEx((char *)a2, (char *)KiNonParkedCpuSets, v5);
-  if ( (unsigned int)KeAndAffinityEx2(&v56, a2, (__int64)a2) )
+  KiCopyGroupMasksToAffinityEx(a2, (char *)KiNonParkedCpuSets, v5);
+  if ( (unsigned int)KeAndAffinityEx2(&v56, a2, a2) )
   {
     KiCopyAffinityEx(&v56, v56.Size, a2);
   }

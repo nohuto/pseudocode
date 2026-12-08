@@ -15,7 +15,7 @@ __int64 __fastcall winrt::com_ptr<IImmersiveMonitor>::copy_ref(__int64 *a1, __in
   {
     if ( *a1 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
     }
     *a1 = a2;
     return Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(a1);

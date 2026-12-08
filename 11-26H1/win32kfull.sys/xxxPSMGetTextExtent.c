@@ -18,7 +18,7 @@
 __int64 __fastcall xxxPSMGetTextExtent(Gre::Base *a1, __int16 *a2, unsigned int a3, struct tagSIZE *a4)
 {
   struct tagTHREADINFO *v8; // r15
-  WCHAR *p_SourceString; // rdi
+  __int16 *p_SourceString; // rdi
   unsigned __int64 v10; // rax
   unsigned int v11; // edi
   __int64 v12; // rdx
@@ -34,12 +34,12 @@ __int64 __fastcall xxxPSMGetTextExtent(Gre::Base *a1, __int16 *a2, unsigned int 
   *(_OWORD *)BugCheckParameter2 = 0LL;
   if ( a3 < 0xFF )
   {
-    p_SourceString = &SourceString;
+    p_SourceString = (__int16 *)&SourceString;
 LABEL_3:
     v10 = (unsigned __int64)GetPrefixCount(a2, a3, (__int64)p_SourceString, a3) >> 16;
     if ( (_WORD)v10 )
     {
-      a2 = (__int16 *)p_SourceString;
+      a2 = p_SourceString;
     }
     v11 = a3 - (unsigned __int16)v10;
     if ( !(_WORD)v10 )
@@ -61,7 +61,7 @@ LABEL_3:
     return 1LL;
   }
   v14 = Win32AllocPoolZInit(2LL * (int)(a3 + 1), 1953657685LL);
-  p_SourceString = (WCHAR *)v14;
+  p_SourceString = (__int16 *)v14;
   if ( v14 )
   {
     Win32RawLockedItemBase<unsigned short,&void Win32FreePool(void *),1,1,1>::ManualLock<void>(

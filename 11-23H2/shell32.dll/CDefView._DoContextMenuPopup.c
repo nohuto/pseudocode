@@ -247,7 +247,7 @@ __int64 __fastcall CDefView::_DoContextMenuPopup(
           &v104.bottom,
           &v104.left,
           &v104.right,
-          (int *)&v94,
+          &v94,
           &v94.y,
           v88);
       }
@@ -445,9 +445,9 @@ LABEL_81:
           ((void (__fastcall *)(IUnknown *, __int64, __int64))v92->lpVtbl[2].QueryInterface)(v92, a1, 2LL);
         }
         IUnknown_SetSite(*(IUnknown **)(a1 + 632), 0LL);
-        SafeRelease<IContextMenu>((__int64 *)(a1 + 632));
+        SafeRelease<IContextMenu>((IUnknown *)(a1 + 632));
         IUnknown_SetSite(*(IUnknown **)(a1 + 640), 0LL);
-        SafeRelease<IContextMenu>((__int64 *)(a1 + 640));
+        SafeRelease<IContextMenu>((IUnknown *)(a1 + 640));
         v47 = punk;
         *(_QWORD *)(a1 + 640) = punk;
         ((void (__fastcall *)(IUnknown *))v47->lpVtbl->AddRef)(v47);

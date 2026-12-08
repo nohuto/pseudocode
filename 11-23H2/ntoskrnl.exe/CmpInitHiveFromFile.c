@@ -37,7 +37,7 @@ __int64 __fastcall CmpInitHiveFromFile(
         void *a10)
 {
   BOOLEAN UnloadRundown; // r15
-  int v14; // edx
+  unsigned int v14; // edx
   int v15; // eax
   unsigned int v16; // ebx
   char v18; // r13
@@ -46,7 +46,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   ULONG_PTR v21; // rcx
   int v22; // ebx
   void *i; // [rsp+30h] [rbp-D0h]
-  __int64 v24; // [rsp+40h] [rbp-C0h]
+  void *v24; // [rsp+40h] [rbp-C0h]
   char v25[8]; // [rsp+60h] [rbp-A0h] BYREF
   ULONG_PTR v26; // [rsp+68h] [rbp-98h] BYREF
   unsigned int v27; // [rsp+70h] [rbp-90h] BYREF
@@ -56,7 +56,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   HANDLE Handle[2]; // [rsp+88h] [rbp-78h] BYREF
   HANDLE v32[2]; // [rsp+98h] [rbp-68h]
   __int64 v33; // [rsp+A8h] [rbp-58h]
-  __int64 v34; // [rsp+B0h] [rbp-50h]
+  void *v34; // [rsp+B0h] [rbp-50h]
   _QWORD *v35; // [rsp+B8h] [rbp-48h]
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+C0h] [rbp-40h] BYREF
   __int128 FileInformation; // [rsp+D0h] [rbp-30h] BYREF
@@ -77,7 +77,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   v30 = a4;
   v35 = a3;
   v27 = a2;
-  v34 = (__int64)a6;
+  v34 = a6;
   FileInformation = 0LL;
   v39 = 0LL;
   v38 = 0LL;
@@ -96,12 +96,12 @@ __int64 __fastcall CmpInitHiveFromFile(
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140C04390, (unsigned __int8 *)byte_140037F0D, 0LL, 0LL, 4u, v41);
   }
   v14 = a2;
-  v24 = (__int64)a10;
+  v24 = a10;
   v25[0] = *a4;
-  for ( i = a6; ; i = (void *)v34 )
+  for ( i = a6; ; i = v34 )
   {
     v29 = 0LL;
-    v15 = CmpOpenHiveFiles(a1, v14, a5, (int *)&v28, v25, Handle, i, (int *)&v29, v24);
+    v15 = CmpOpenHiveFiles(a1, v14, a5, (int *)&v28, v25, Handle, i, (int *)&v29, (__int64)v24);
     v16 = v15;
     if ( v15 < 0 )
     {
@@ -185,7 +185,7 @@ LABEL_7:
       ZwClose(v32[0]);
     }
     v14 = v27;
-    v24 = (__int64)a10;
+    v24 = a10;
     v25[0] = *v30;
   }
   UnloadRundown = CmpAcquireHiveLoadUnloadRundown();

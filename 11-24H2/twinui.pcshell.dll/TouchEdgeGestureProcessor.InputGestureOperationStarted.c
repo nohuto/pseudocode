@@ -69,7 +69,7 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
   __int64 v26; // rdx
   __int64 v27; // r8
   const char *v28; // r9
-  __int64 *v29; // rax
+  struct IUnknown *v29; // rax
   __int64 v30; // rax
   wil *v31; // rcx
   __int64 v32; // rdi
@@ -84,7 +84,7 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
   wil *v41; // [rsp+40h] [rbp-168h] BYREF
   int v42[2]; // [rsp+48h] [rbp-160h] BYREF
   __int64 v43; // [rsp+50h] [rbp-158h] BYREF
-  __int64 (__fastcall *v44)(); // [rsp+58h] [rbp-150h] BYREF
+  __int64 (__fastcall *v44)(__int64, __int64); // [rsp+58h] [rbp-150h] BYREF
   volatile signed __int32 *v45; // [rsp+60h] [rbp-148h] BYREF
   __int64 v46; // [rsp+68h] [rbp-140h] BYREF
   __int64 v47; // [rsp+70h] [rbp-138h]
@@ -186,7 +186,9 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
       }
       *((_QWORD *)this + 12) = v64;
       CurrentImmersiveMonitor = TouchGestureHelper::GetCurrentImmersiveMonitor(v42, *(_QWORD *)this, (float *)this + 24);
-      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 1, CurrentImmersiveMonitor);
+      winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
+        (RTL_SRWLOCK *)this + 1,
+        CurrentImmersiveMonitor);
       if ( *(_QWORD *)v42 )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v42);
@@ -240,10 +242,10 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
         tip2::test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>::~test_data_control<tip2::details::merged_data<_tip_TouchEdgeGestureTest,_tip_TouchEdgeGestureTest>>(&v51);
         LODWORD(v64) = anonymous_namespace_::TouchEdgeGestureTypeToEdgeLocation(*((_DWORD *)this + 22), v26, v27, v28);
         *(_QWORD *)v42 = 0LL;
-        v29 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
-                (__int64 **)a2,
-                &v50);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v42, v29);
+        v29 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
+                                   (__int64 **)a2,
+                                   &v50);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v42, v29);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v50);
         v30 = lambda_e144cef1f387178a308841941c02025f_::_lambda_e144cef1f387178a308841941c02025f_(
                 (__int64)&v57,
@@ -301,8 +303,8 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted(
         v44 =  winrt::impl::abi<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator,void>::type::`vcall'{72,{flat}};
         winrt::capture<IImmersiveMonitor,winrt::com_ptr<IImmersiveMonitorManager> &,long (IImmersiveMonitorManager::*)(HMONITOR__ *,_GUID const &,_GUID const &,void * *),std::nullptr_t,_GUID const &>(
           &v49,
-          this,
-          &v44,
+          (__int64 *)this,
+          (__int64 (__fastcall **)(__int64, __int64, GUID *, void *, __int64 *))&v44,
           &v64);
         v38 = v49;
         v39 = *(void (__fastcall **)(__int64, volatile signed __int32 *))(*(_QWORD *)v49 + 72LL);

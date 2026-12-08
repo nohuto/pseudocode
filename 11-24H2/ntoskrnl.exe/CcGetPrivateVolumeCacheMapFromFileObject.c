@@ -7,39 +7,39 @@
  *     <none>
  */
 
-__int64 *__fastcall CcGetPrivateVolumeCacheMapFromFileObject(_QWORD *a1, __int64 a2)
+__int64 *__fastcall CcGetPrivateVolumeCacheMapFromFileObject(PFILE_OBJECT a1, __int64 a2)
 {
-  __int64 v3; // rax
-  __int64 v4; // rax
-  __int64 v6; // rax
-  __int64 v7; // rcx
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
+  PVOID SharedCacheMap; // rax
+  PVPB Vpb; // rax
+  PDEVICE_OBJECT DeviceObject; // rcx
   __int64 *i; // rax
   __int64 *v9; // rdx
   __int64 *j; // rax
 
   if ( CcEnablePerVolumeLazyWriter )
   {
-    v3 = a1[5];
-    if ( v3 )
+    SectionObjectPointer = a1->SectionObjectPointer;
+    if ( SectionObjectPointer )
     {
-      v4 = *(_QWORD *)(v3 + 8);
-      if ( v4 )
+      SharedCacheMap = SectionObjectPointer->SharedCacheMap;
+      if ( SharedCacheMap )
       {
-        return *(__int64 **)(v4 + 600);
+        return (__int64 *)*((_QWORD *)SharedCacheMap + 75);
       }
     }
-    v6 = a1[2];
-    if ( v6 )
+    Vpb = a1->Vpb;
+    if ( Vpb )
     {
-      v7 = *(_QWORD *)(v6 + 8);
+      DeviceObject = Vpb->DeviceObject;
     }
     else
     {
-      v7 = a1[1];
+      DeviceObject = a1->DeviceObject;
     }
     for ( i = (__int64 *)CcVolumeCacheMapList; i != &CcVolumeCacheMapList; i = (__int64 *)*i )
     {
-      if ( *(i - 1) == v7 )
+      if ( (PDEVICE_OBJECT)*(i - 1) == DeviceObject )
       {
         v9 = i + 24;
         for ( j = (__int64 *)i[24]; j != v9; j = (__int64 *)*j )

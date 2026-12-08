@@ -6,27 +6,30 @@
  *     memset_0
  */
 
-__int64 (__fastcall *__fastcall KiInitializeProcessAvailableCpuState(__int64 a1, __int64 a2, __int64 a3))()
+__int64 (__fastcall *__fastcall KiInitializeProcessAvailableCpuState(
+        _KPROCESS_AVAILABLE_CPU_STATE *a1,
+        __int64 a2,
+        __int64 a3))()
 {
-  __int64 v3; // rbx
+  _KI_AVAILABLE_CPUS_WORK_ITEM *p_WorkItem; // rbx
   __int64 (__fastcall *result)(); // rax
 
-  v3 = a1 + 56;
-  *(_OWORD *)a1 = 0LL;
-  *(_QWORD *)(a1 + 16) = 0LL;
-  *(_QWORD *)(a1 + 48) = 0LL;
-  *(_QWORD *)(a1 + 32) = 0LL;
-  *(_QWORD *)(a1 + 24) = a2;
-  *(_QWORD *)(a1 + 48) = a1 + 40;
-  *(_QWORD *)(a1 + 40) = a1 + 40;
-  memset_0((void *)(a1 + 56), 0, 0x40uLL);
-  *(_QWORD *)v3 = 0LL;
-  *(_QWORD *)(v3 + 16) = KiAvailableCpusWorkItemCallbackWrapper;
-  result = KiAvailableCpusProcessWorkItemCallback;
-  *(_QWORD *)(v3 + 24) = v3;
-  *(_QWORD *)(v3 + 32) = 0LL;
-  *(_DWORD *)(v3 + 40) = 0;
-  *(_QWORD *)(v3 + 48) = KiAvailableCpusProcessWorkItemCallback;
-  *(_QWORD *)(v3 + 56) = a3;
+  p_WorkItem = &a1->WorkItem;
+  *(_OWORD *)&a1->SequenceNumber.AsULong64 = 0LL;
+  a1->ForceParkSequenceNumber = 0LL;
+  a1->SubscriptionList.Blink = 0LL;
+  a1->SubscriptionLock.Value = 0LL;
+  a1->Affinity = (_KAFFINITY_EX *)a2;
+  a1->SubscriptionList.Blink = &a1->SubscriptionList;
+  a1->SubscriptionList.Flink = &a1->SubscriptionList;
+  memset_0(&a1->WorkItem, 0, sizeof(a1->WorkItem));
+  p_WorkItem->ExWorkItem.List.Flink = 0LL;
+  p_WorkItem->ExWorkItem.WorkerRoutine = (void (__fastcall *)(void *))KiAvailableCpusWorkItemCallbackWrapper;
+  result = (__int64 (__fastcall *)())KiAvailableCpusProcessWorkItemCallback;
+  p_WorkItem->ExWorkItem.Parameter = p_WorkItem;
+  p_WorkItem->RundownRef.Count = 0LL;
+  p_WorkItem->WorkState.AllFields = 0;
+  p_WorkItem->Callback = (void (__fastcall *)(void *))KiAvailableCpusProcessWorkItemCallback;
+  p_WorkItem->Context = (void *)a3;
   return result;
 }

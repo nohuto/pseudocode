@@ -133,7 +133,7 @@ LABEL_9:
         *((_QWORD *)v20 + 4) = *((_QWORD *)v21 + 4);
         ++*(_DWORD *)(v5 + 4);
         RtlStringCchCopyExW((NTSTRSAFE_PWSTR)(v5 + 8), 0x100uLL, v13, 0LL, 0LL, 0x900u);
-        PnpCtxRegEnumKeyWithCallback(a1, Handle, (__int64)&DrvDbGetObjectSubKeyCallback, v5);
+        PnpCtxRegEnumKeyWithCallback(a1, Handle, (__int64)DrvDbGetObjectSubKeyCallback, v5);
         *(_QWORD *)(a4 + 536) = *(_QWORD *)(v5 + 536);
         *(_DWORD *)(a4 + 544) = *(_DWORD *)(v5 + 544);
         *(_DWORD *)(a4 + 548) = *(_DWORD *)(v5 + 548);

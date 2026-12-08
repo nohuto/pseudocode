@@ -28,7 +28,7 @@ __int64 __fastcall PspSetCreateThreadNotifyRoutine(__int64 a1, unsigned int a2)
       ExFreePoolWithTag(v3, 0);
       return 3221225626LL;
     }
-    if ( ExCompareExchangeCallBack((signed __int64 *)&PspCreateThreadNotifyRoutine.Ptr + i, v3, 0LL) )
+    if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateThreadNotifyRoutine.Ptr + i, v3, 0LL) )
     {
       break;
     }

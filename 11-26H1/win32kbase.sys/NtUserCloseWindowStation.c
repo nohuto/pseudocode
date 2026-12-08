@@ -11,30 +11,29 @@
 BOOL NtUserCloseWindowStation(HWINSTA WindowStationHandle)
 {
   BOOL v1; // ebx
-  __int64 v3; // rcx
-  __int64 (__fastcall *v5)(HWINSTA); // rax
-  NTSTATUS v6; // edi
-  ULONG v7; // eax
+  __int64 (__fastcall *v4)(HWINSTA); // rax
+  NTSTATUS v5; // edi
+  ULONG v6; // eax
   PVOID Object; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = 0;
   Object = 0LL;
   if ( (int)ValidateHwinsta(WindowStationHandle, 1, 0, &Object) >= 0 )
   {
-    v5 = *(__int64 (__fastcall **)(HWINSTA))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v3) + 48) + 752LL);
-    if ( v5 )
+    v4 = *(__int64 (__fastcall **)(HWINSTA))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 752LL);
+    if ( v4 )
     {
-      v6 = v5(WindowStationHandle);
+      v5 = v4(WindowStationHandle);
     }
     else
     {
-      v6 = STATUS_NOT_SUPPORTED;
+      v5 = STATUS_NOT_SUPPORTED;
     }
     ObfDereferenceObject(Object);
-    if ( v6 < 0 )
+    if ( v5 < 0 )
     {
-      v7 = RtlNtStatusToDosError(v6);
-      UserSetLastError(v7);
+      v6 = RtlNtStatusToDosError(v5);
+      UserSetLastError(v6);
     }
     else
     {

@@ -183,7 +183,14 @@ char __fastcall PpmIdleExecuteTransition(
     }
     else
     {
-      KiSetClockTimer(BugCheckParameter4, a7, v22 + a7, 0, 5, v21, *(_BYTE *)(v14 + 716) == (unsigned __int8)v21);
+      KiSetClockTimer(
+        (struct _KPRCB *)BugCheckParameter4,
+        a7,
+        v22 + a7,
+        0,
+        5,
+        v21,
+        *(_BYTE *)(v14 + 716) == (unsigned __int8)v21);
       v21 = 0;
     }
   }
@@ -568,7 +575,7 @@ LABEL_25:
         {
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
         }
-        KiCancelClockTimer(BugCheckParameter4, 5, 0);
+        KiCancelClockTimer((struct _KPRCB *)BugCheckParameter4, 5, 0);
         if ( KiIrqlFlags )
         {
           KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
@@ -577,7 +584,7 @@ LABEL_25:
       }
       else
       {
-        KiCancelClockTimer(BugCheckParameter4, 5, 0);
+        KiCancelClockTimer((struct _KPRCB *)BugCheckParameter4, 5, 0);
       }
       *(_QWORD *)(BugCheckParameter4 + 34928) = -1LL;
     }
@@ -625,7 +632,7 @@ LABEL_25:
     v47 = *(_QWORD *)(BugCheckParameter4 + 34880);
     if ( v16 < 0 || (int)PpmTraceExitLatency(v31, a2, v28, v32, v81, PerformanceCounter.QuadPart) < 0 )
     {
-      PpmCancelExitLatencyTrace(BugCheckParameter4);
+      PpmCancelExitLatencyTrace((struct _KPRCB *)BugCheckParameter4);
     }
     else
     {

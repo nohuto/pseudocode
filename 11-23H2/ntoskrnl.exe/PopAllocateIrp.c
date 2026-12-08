@@ -158,7 +158,7 @@ LABEL_12:
           *(_QWORD *)(v31 + 8) = v28;
           *v28 = v31;
           qword_140C3D5F8 = v31;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {

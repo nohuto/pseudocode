@@ -60,7 +60,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootProviderAct
       v10 = *((_QWORD *)this + 6);
       *((_QWORD *)this + 6) = 0LL;
       v14 = v10;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v22);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, &v22);
       v11 = winrt::weak_ref<winrt::Windows::Internal::Shell::INetworkConnectionUtils>::get(&v14, &v18);
       _revoke_impl___event_revoker_UISnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEA_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension_Shell_UI_WindowsUdk_3__Z(
         (__int64)this + 48,

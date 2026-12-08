@@ -23,7 +23,7 @@ __int64 __fastcall CMenuSite::SetDeskBarSite(CMenuSite *this, struct IUnknown *a
   v2 = (CMenuSite *)((char *)this - 8);
   if ( a2 )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
     phwnd = 0LL;
     IUnknown_GetWindow(a2, &phwnd);
     if ( phwnd )
@@ -47,7 +47,7 @@ __int64 __fastcall CMenuSite::SetDeskBarSite(CMenuSite *this, struct IUnknown *a
       DestroyWindow(v6);
       *((_QWORD *)this + 7) = 0LL;
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
   }
   v7 = *((_QWORD *)this + 7) == 0LL ? 0x80004005 : 0;
   CMenuSite::Release(v2);

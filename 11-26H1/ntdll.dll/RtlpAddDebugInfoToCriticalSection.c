@@ -25,7 +25,7 @@ void __fastcall RtlpAddDebugInfoToCriticalSection(__int64 a1)
   _QWORD *v5; // r15
   PRTL_SRWLOCK v6; // rbp
   __int64 v7; // rdi
-  volatile signed __int64 v8; // rbx
+  __int64 v8; // rbx
   _QWORD *v9; // rcx
   unsigned int k; // eax
   _QWORD *v12; // rcx
@@ -71,7 +71,7 @@ void __fastcall RtlpAddDebugInfoToCriticalSection(__int64 a1)
     LODWORD(v7) = 0;
     goto LABEL_9;
   }
-  v13 = RtlStdLogStackTrace(RtlpStackTraceDatabase, 2LL);
+  v13 = RtlStdLogStackTrace((__int64)RtlpStackTraceDatabase, 2);
   v14 = v13;
   if ( !v13 )
   {

@@ -43,7 +43,7 @@ __int64 __fastcall ndisReadLwfById(int a1, __int128 *a2)
   v16 = 0;
   v9 = v2;
   Handle = 0LL;
-  netsetupBuildObjectPath(3, (__int64)a2, a1, 1, v17);
+  netsetupBuildObjectPath(3, (struct _GUID *)a2, a1, 1, v17);
   FilterAltitude = KRegKey::Open((KRegKey *)&Handle, 1u, v17, 0LL);
   if ( FilterAltitude )
   {

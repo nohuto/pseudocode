@@ -81,7 +81,7 @@ void __fastcall lambda_6853a53403c5e70a089bec5311ff3126_::operator()(HWND *a1, _
     wil::details::in1diag3::FailFast_CaughtException(
       retaddr,
       (void *)0x99,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\guidedsnapassistcontrol.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\guidedsnapassistcontrol.cpp",
       v5);
   }
 }

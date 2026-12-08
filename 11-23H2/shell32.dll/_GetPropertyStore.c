@@ -36,7 +36,7 @@ __int64 __fastcall _GetPropertyStore(
       v14 = 0LL;
       v15 = 0LL;
       v16 = 0LL;
-      v8 = GetPropertyKeysFromChangeArray((__int64)a2, &pv);
+      v8 = GetPropertyKeysFromChangeArray(a2, &pv);
       if ( v8 >= 0 )
       {
         v9 = (*(__int64 (__fastcall **)(__int64, LPVOID, _QWORD, __int64, GUID *, struct IPropertyStore **))(*(_QWORD *)v11 + 80LL))(

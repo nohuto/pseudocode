@@ -25,9 +25,9 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   char v5; // al
   unsigned __int8 v6; // al
   __int64 v7; // r8
-  PVOID *v8; // rcx
-  PVOID *v9; // rdx
-  PVOID *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK **v9; // rdx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   int v11; // r9d
   __int64 v12; // rbx
   __int64 v14; // [rsp+30h] [rbp-20h] BYREF
@@ -41,12 +41,12 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   v2 = 0;
   EnterCriticalSection(&DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock);
   v20 = &DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x1Eu,
       (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
       *((_DWORD *)CallbackContext + 12));
@@ -67,11 +67,11 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   CallbackContext[80] = v5;
   if ( v5 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x22u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x22u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     *(_WORD *)(CallbackContext + 81) = 0;
     CallbackContext[83] = 0;
@@ -81,11 +81,11 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
       v4);
     goto LABEL_31;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Fu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x1Fu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
   }
   v18 = 0;
   CallbackContext[81] = 0;
@@ -110,23 +110,19 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   {
     v6 = IsMiracastSupported();
     CallbackContext[83] = v6;
-    v8 = (PVOID *)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
     v9 = &WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x20u,
-          (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
-          v6);
-        v8 = (PVOID *)WPP_GLOBAL_Control;
+        WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x20u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, v6);
+        v8 = WPP_GLOBAL_Control;
       }
-      if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 108) & 1) != 0 && *((_BYTE *)v8 + 105) >= 4u )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8[2].Flags[0] & 1) != 0 && v8[2].Level >= 4u )
       {
         WPP_SF_lSl(
-          (TRACEHANDLE)v8[12],
+          v8[2].Logger,
           (__int64)v9,
           v7,
           (unsigned __int8)CallbackContext[81],
@@ -146,21 +142,21 @@ LABEL_31:
     {
       goto LABEL_42;
     }
-    v10 = (PVOID *)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    v10 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x23u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
-      v10 = (PVOID *)WPP_GLOBAL_Control;
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x23u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      v10 = WPP_GLOBAL_Control;
     }
     if ( *((_QWORD *)CallbackContext + 11) )
     {
       goto LABEL_42;
     }
-    if ( v10 != &WPP_GLOBAL_Control && (*((_BYTE *)v10 + 108) & 1) != 0 && *((_BYTE *)v10 + 105) >= 4u )
+    if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10[2].Flags[0] & 1) != 0 && v10[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v10[12], 0x24u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v10[2].Logger, 0x24u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     v2 = DevicesCharmProjectionManager::RegisterForWnfNotificationsUnderLock((PWNF_USER_SUBSCRIPTION *)CallbackContext);
     if ( v2 >= 0 )
@@ -168,15 +164,11 @@ LABEL_31:
 LABEL_42:
       v11 = *((_DWORD *)CallbackContext + 12) + 1;
       *((_DWORD *)CallbackContext + 12) = v11;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x25u,
-          (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
-          v11);
+        WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x25u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, v11);
       }
     }
   }
@@ -184,11 +176,11 @@ LABEL_42:
   Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::~SyncLockCriticalSection(&v20);
   if ( v12 != v3 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x26u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x26u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     Microsoft::WRL::EventSource<IDevicesCharmProjectionManagerEventHandlerAdapter,Microsoft::WRL::InvokeModeOptions<-2>>::InvokeAll<>((__int64)(CallbackContext + 56));
   }

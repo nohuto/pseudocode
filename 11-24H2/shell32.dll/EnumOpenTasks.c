@@ -125,7 +125,7 @@ __int64 __fastcall EnumOpenTasks(struct IUnknown *a1, struct IUICommand **a2)
                                  (void **)a2);
     }
     CoTaskMemFree(*(LPVOID *)v19.Data4);
-    SafeRelease<IViewSettings>((__int64 *)&v20);
+    SafeRelease<IViewSettings>((IUnknown *)&v20);
   }
   else
   {

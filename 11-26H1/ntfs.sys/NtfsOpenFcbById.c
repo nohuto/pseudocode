@@ -176,7 +176,7 @@ __int64 __fastcall NtfsOpenFcbById(__int64 a1, _IRP *a2, __int64 a3, __int64 a4,
   {
     v18 = *(_QWORD *)(a1 + 104);
     v19 = (v7 & 0xFFFFFFFFFFFFLL) << *(_DWORD *)(v18 + 492);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v18 + 48) + 184LL), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v18 + 48) + 184LL), 0LL, 0);
     v68 = 1;
     v21 = *(_QWORD *)(a1 + 104);
     if ( v19 >= *(_QWORD *)(*(_QWORD *)(v21 + 48) + 32LL) )
@@ -273,7 +273,7 @@ __int64 __fastcall NtfsOpenFcbById(__int64 a1, _IRP *a2, __int64 a3, __int64 a4,
   }
   if ( (v26 & 0x20100) != 0 && *(_DWORD *)(v12 + 8) != 3 )
   {
-    v27 = NtfsEffectiveMode((__int64)v9);
+    v27 = NtfsEffectiveMode(v9);
     v28 = *(_QWORD *)(v11 + 176);
     v29 = *(_BYTE *)(v28 + 19);
     v71 = 0;
@@ -393,7 +393,7 @@ LABEL_84:
 LABEL_74:
   if ( (v72 & 1) != 0 )
   {
-    v15 = NtfsHandlePagingFile(a1, (__int64)v9, v12);
+    v15 = NtfsHandlePagingFile(a1, v9, v12);
     if ( v15 < 0 )
     {
 LABEL_165:
@@ -595,7 +595,7 @@ LABEL_109:
     }
     goto LABEL_166;
   }
-  NtfsEncryptionCreateCallback(a1, (__int64)v9, v63, *(_QWORD *)(v11 + 112), 0LL, v11, 0);
+  NtfsEncryptionCreateCallback(a1, v9, v63, *(_QWORD *)(v11 + 112), 0LL, v11, 0);
   v24 = 0;
 LABEL_167:
   if ( v24 )

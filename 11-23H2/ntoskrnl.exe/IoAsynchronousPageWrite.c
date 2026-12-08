@@ -102,7 +102,7 @@ NTSTATUS __fastcall IoAsynchronousPageWrite(
   {
     IoSetDiskIoAttributionFromThread((__int64)Irp, CurrentThread);
   }
-  IopQueueThreadIrp((__int64)Irp);
+  IopQueueThreadIrp(Irp);
   if ( a7 )
   {
     StRtlIoStorInfoSetNvCachePriority((__int64)Irp, a7);
@@ -127,7 +127,7 @@ NTSTATUS __fastcall IoAsynchronousPageWrite(
         SchedulerAssist[5] &= v27;
         if ( v28 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

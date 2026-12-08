@@ -10,15 +10,15 @@
  *     ?IsEmpty@@YA_NAEBUD2D_RECT_F@@@Z
  */
 
-char __fastcall CDrawingContext::CalcLocalSpaceClippedBounds(__int64 a1, _OWORD *a2, __int64 a3)
+char __fastcall CDrawingContext::CalcLocalSpaceClippedBounds(__int64 a1, _OWORD *a2, _EVENT_DATA_DESCRIPTOR *a3)
 {
   CMILMatrix *TopByReference; // rax
   char result; // al
-  __int64 v7; // rdx
+  ULONGLONG v7; // rdx
   __int128 v8; // [rsp+20h] [rbp-28h] BYREF
   float v9[6]; // [rsp+30h] [rbp-18h] BYREF
 
-  *(_OWORD *)a3 = *a2;
+  *a3 = *(_EVENT_DATA_DESCRIPTOR *)a2;
   *(_OWORD *)v9 = 0LL;
   CDrawingContext::GetClipBoundsWorld(a1, v9);
   v8 = 0LL;
@@ -26,27 +26,27 @@ char __fastcall CDrawingContext::CalcLocalSpaceClippedBounds(__int64 a1, _OWORD 
   result = CMILMatrix::Get2DBoundsUsing2DInverse(TopByReference, v9, (float *)&v8);
   if ( result )
   {
-    if ( *(float *)&v8 > *(float *)a3 )
+    if ( *(float *)&v8 > *(float *)&a3->Ptr )
     {
-      *(_DWORD *)a3 = v8;
+      LODWORD(a3->Ptr) = v8;
     }
-    if ( *((float *)&v8 + 1) > *(float *)(a3 + 4) )
+    if ( *((float *)&v8 + 1) > *((float *)&a3->Ptr + 1) )
     {
-      *(_DWORD *)(a3 + 4) = DWORD1(v8);
+      HIDWORD(a3->Ptr) = DWORD1(v8);
     }
-    if ( *(float *)(a3 + 8) > *((float *)&v8 + 2) )
+    if ( *(float *)&a3->Size > *((float *)&v8 + 2) )
     {
-      *(_DWORD *)(a3 + 8) = DWORD2(v8);
+      a3->Size = DWORD2(v8);
     }
-    if ( *(float *)(a3 + 12) > *((float *)&v8 + 3) )
+    if ( *(float *)&a3->Reserved > *((float *)&v8 + 3) )
     {
-      *(_DWORD *)(a3 + 12) = HIDWORD(v8);
+      a3->Reserved = HIDWORD(v8);
     }
     result = IsEmpty((const struct D2D_RECT_F *)a3);
     if ( result )
     {
-      *(_QWORD *)(a3 + 8) = v7;
-      *(_QWORD *)a3 = v7;
+      *(_QWORD *)&a3->Size = v7;
+      a3->Ptr = v7;
     }
   }
   return result;

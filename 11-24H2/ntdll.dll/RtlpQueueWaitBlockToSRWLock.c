@@ -13,7 +13,7 @@
 __int64 __fastcall RtlpQueueWaitBlockToSRWLock(__int64 a1, volatile signed __int64 *a2)
 {
   int v2; // ebp
-  unsigned __int64 v3; // rax
+  volatile unsigned __int64 v3; // rax
   unsigned __int8 v4; // r14
   _BYTE *v7; // rbx
   char v8; // bp

@@ -53,7 +53,7 @@ __int64 __fastcall CMarshaledInterface::_Unmarshal(
   IStream *v8; // rcx
   HRESULT InterfaceAndReleaseStream; // eax
   __int64 v11; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+50h] [rbp+18h] BYREF
+  struct IShellItem v12; // [rsp+50h] [rbp+18h] BYREF
 
   *a3 = 0LL;
   v5 = *(_QWORD *)this;
@@ -69,11 +69,11 @@ __int64 __fastcall CMarshaledInterface::_Unmarshal(
     }
     else
     {
-      v12 = v5;
+      v12.lpVtbl = (struct IShellItemVtbl *)v5;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
-      v12 = 0LL;
+      v12.lpVtbl = 0LL;
       v11 = v5;
-      Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v12);
+      Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v12);
     }
     *a3 = 0LL;
     if ( *(_DWORD *)(v5 + 24) == 2 )

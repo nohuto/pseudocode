@@ -19,7 +19,7 @@
 void __fastcall ADAPTER_RENDER::DestroyDevice(DXGADAPTER **this, struct DXGDEVICE *a2, PERESOURCE **a3)
 {
   __int64 v6; // rdx
-  struct _KTHREAD *CurrentThread; // rax
+  DXGADAPTER *CurrentThread; // rax
   struct DXGPROCESS_RENDER_ADAPTER_INFO *RenderAdapterInfo; // rax
   struct DXGPROCESS_RENDER_ADAPTER_INFO *v9; // rsi
   ADAPTER_DISPLAY *v10; // rcx

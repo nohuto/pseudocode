@@ -107,7 +107,7 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::IsI
     v6 = (*(unsigned int (__fastcall **)(char *, LPVOID))(*((_QWORD *)v16[0] + 2) + 72LL))((char *)v16[0] + 16, pv[0]) == 0;
     if ( v11 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v16);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v16);
     }
     v12 = pv[0];
     pv[0] = 0LL;
@@ -118,7 +118,7 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::IsI
   }
   if ( v7 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&punk);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&punk);
   }
   v13 = (const unsigned __int16 **)PinRequestContext::RequestorBestAvailableAppId(v24, &v18);
   PinManagerTelemetry::PinManagerIsItemPinned::Stop((PinManagerTelemetry::PinManagerIsItemPinned *)v26, *v13, v6);

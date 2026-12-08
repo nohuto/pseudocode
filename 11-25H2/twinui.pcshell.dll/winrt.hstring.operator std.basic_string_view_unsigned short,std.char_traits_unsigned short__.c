@@ -38,20 +38,19 @@
  *     <none>
  */
 
-_QWORD *__fastcall winrt::hstring::operator std::basic_string_view<unsigned short>(__int64 *a1, _QWORD *a2)
+_QWORD *__fastcall winrt::hstring::operator std::basic_string_view<unsigned short>(RTL_SRWLOCK *a1, HSTRING_HEADER *a2)
 {
-  __int64 v2; // r8
+  unsigned int *Ptr; // r8
 
-  v2 = *a1;
-  if ( *a1 )
+  Ptr = (unsigned int *)a1->Ptr;
+  if ( a1->Ptr )
   {
-    *a2 = *(_QWORD *)(v2 + 16);
-    a2[1] = *(unsigned int *)(v2 + 4);
+    a2->Reserved.Reserved1 = (PVOID)*((_QWORD *)Ptr + 2);
+    *(_QWORD *)&a2->Reserved.Reserved2[8] = Ptr[1];
   }
   else
   {
-    a2[1] = 0LL;
-    *a2 = &pvData;
+    *(_OWORD *)&a2->Reserved.Reserved1 = (unsigned __int64)&pvData;
   }
-  return a2;
+  return &a2->Reserved.Reserved1;
 }

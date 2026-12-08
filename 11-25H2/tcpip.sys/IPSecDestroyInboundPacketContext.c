@@ -19,8 +19,8 @@ void __fastcall IPSecDestroyInboundPacketContext(_QWORD *Entry)
   void *v2; // rcx
   __int64 v3; // rdi
   char *v4; // rdi
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  volatile signed __int32 *v5; // [rsp+30h] [rbp+8h] BYREF
+  volatile signed __int32 *v6; // [rsp+38h] [rbp+10h] BYREF
   PVOID v7; // [rsp+40h] [rbp+18h] BYREF
 
   v5 = 0LL;
@@ -40,10 +40,10 @@ void __fastcall IPSecDestroyInboundPacketContext(_QWORD *Entry)
       &v7);
     Entry[34] = 0LL;
   }
-  v6 = Entry[1];
+  v6 = (volatile signed __int32 *)Entry[1];
   if ( (*(_DWORD *)Entry & 8) != 0 )
   {
-    v5 = Entry[70];
+    v5 = (volatile signed __int32 *)Entry[70];
     v4 = (char *)qword_14022D8F0 + 128 * (unsigned __int64)(unsigned int)(HIDWORD(KeGetPcr()[1].LockArray) + 1);
     if ( !v4[176] )
     {

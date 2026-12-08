@@ -13,9 +13,9 @@ void __fastcall CMetadataExtractorWorkItem::~CMetadataExtractorWorkItem(CMetadat
   __int64 v2; // rcx
 
   *(_QWORD *)this = &CMetadataExtractorWorkItem::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
-  SafeRelease<IViewSettings>((__int64 *)this + 12);
-  SafeRelease<IViewSettings>((__int64 *)this + 21);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 12);
+  SafeRelease<IViewSettings>((IUnknown *)this + 21);
   CoTaskMemFree(*((LPVOID *)this + 16));
   CoTaskMemFree(*((LPVOID *)this + 17));
   ILFree(*((LPITEMIDLIST *)this + 19));
@@ -31,7 +31,7 @@ void __fastcall CMetadataExtractorWorkItem::~CMetadataExtractorWorkItem(CMetadat
         1LL);
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 13);
+  SafeRelease<IViewSettings>((IUnknown *)this + 13);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 9);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 8);
   *(_QWORD *)this = &CFrameWorkItem::`vftable';

@@ -13,11 +13,11 @@
 __int64 __fastcall CThumbnailAnimatedVisual::Scale2D(struct tagPOINT *this, const struct TA_TRANSFORM_2D *a2)
 {
   int v2; // ebx
-  int v3; // eax
-  LONG v6; // ebp
+  LONG v3; // eax
+  int v6; // ebp
   LONG y; // esi
   LONG v8; // eax
-  int v9; // esi
+  LONG v9; // esi
   _DWORD *v10; // rax
   struct tagPOINT v12; // [rsp+40h] [rbp+8h] BYREF
 

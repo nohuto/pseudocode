@@ -27,23 +27,18 @@ ULONG __fastcall AUDIOSERVER_rundown(__int64 a1)
   }
   ActivityId = v2;
   EtwEventActivityIdControl(4u, &ActivityId);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, a1);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x15u, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, a1);
   }
   v3 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IUnknown>::Release((volatile signed __int64 *)a1);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x16u,
-      (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids,
-      a1,
-      v3);
+    WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x16u, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, a1, v3);
   }
   v4 = g_ADGProcess;
   EnterCriticalSection(g_ADGProcess);

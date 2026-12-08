@@ -20,24 +20,24 @@
  *     memmove
  */
 
-__int64 __fastcall EtwpQueryProcessCommandLine(__int64 a1, __int64 a2)
+__int64 __fastcall EtwpQueryProcessCommandLine(__int64 a1, UNICODE_STRING *a2)
 {
-  _QWORD *v3; // r14
-  _WORD *v4; // rsi
+  wchar_t **p_Buffer; // r14
+  wchar_t *Buffer; // rsi
   __int64 v5; // rcx
   unsigned __int64 v6; // rcx
   unsigned __int64 v7; // rdx
   unsigned __int16 v8; // bx
-  unsigned __int16 v9; // ax
-  _WORD *Pool2; // rax
+  unsigned __int16 MaximumLength; // ax
+  wchar_t *Pool2; // rax
   __int64 v11; // rcx
   void *Src[2]; // [rsp+30h] [rbp-48h]
   __m128i v15; // [rsp+40h] [rbp-38h]
 
   *(_OWORD *)Src = 0LL;
-  *(_WORD *)a2 = 0;
-  v3 = (_QWORD *)(a2 + 8);
-  v4 = *(_WORD **)(a2 + 8);
+  a2->Length = 0;
+  p_Buffer = &a2->Buffer;
+  Buffer = a2->Buffer;
   v5 = *(_QWORD *)(*(_QWORD *)(a1 + 1360) + 32LL);
   if ( v5 )
   {
@@ -81,41 +81,41 @@ __int64 __fastcall EtwpQueryProcessCommandLine(__int64 a1, __int64 a2)
   }
   if ( v8 )
   {
-    v9 = *(_WORD *)(a2 + 2);
-    if ( v9 )
+    MaximumLength = a2->MaximumLength;
+    if ( MaximumLength )
     {
-      if ( v8 >= v9 )
+      if ( v8 >= MaximumLength )
       {
-        v8 = *(_WORD *)(a2 + 2);
+        v8 = a2->MaximumLength;
       }
     }
     else
     {
-      Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v8, 'PwtE');
-      v4 = Pool2;
+      Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v8, 'PwtE');
+      Buffer = Pool2;
       if ( !Pool2 )
       {
         return (unsigned int)-1073741670;
       }
-      *v3 = Pool2;
-      *(_WORD *)(a2 + 2) = v8;
+      *p_Buffer = Pool2;
+      a2->MaximumLength = v8;
     }
-    memmove(v4, Src[1], v8);
+    memmove(Buffer, Src[1], v8);
     if ( v8 >> 1 )
     {
       v11 = v8 >> 1;
       do
       {
-        if ( !*v4 )
+        if ( !*Buffer )
         {
-          *v4 = 32;
+          *Buffer = 32;
         }
-        ++v4;
+        ++Buffer;
         --v11;
       }
       while ( v11 );
     }
-    *(_WORD *)a2 = v8;
+    a2->Length = v8;
   }
   return 0;
 }

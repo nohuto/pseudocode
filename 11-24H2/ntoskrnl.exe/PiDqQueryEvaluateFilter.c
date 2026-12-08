@@ -13,12 +13,12 @@
  *     ZwClose
  */
 
-__int64 __fastcall PiDqQueryEvaluateFilter(__int64 a1, __int64 a2, bool *a3)
+__int64 __fastcall PiDqQueryEvaluateFilter(struct _SECURITY_SUBJECT_CONTEXT *a1, __int64 a2, bool *a3)
 {
-  __int64 v3; // rax
+  unsigned int *ProcessAuditId; // rax
   PVOID **v6; // rdi
   PVOID *Pool2; // r14
-  __int64 v9; // rax
+  _DWORD *v9; // rax
   unsigned int v10; // r8d
   _DWORD *v11; // r9
   int v12; // eax
@@ -32,7 +32,7 @@ __int64 __fastcall PiDqQueryEvaluateFilter(__int64 a1, __int64 a2, bool *a3)
   int v21; // [rsp+90h] [rbp+30h] BYREF
   PVOID P; // [rsp+A0h] [rbp+40h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 24);
+  ProcessAuditId = (unsigned int *)a1->ProcessAuditId;
   v21 = 0;
   v6 = 0LL;
   *(_OWORD *)Handle = 0LL;
@@ -40,17 +40,17 @@ __int64 __fastcall PiDqQueryEvaluateFilter(__int64 a1, __int64 a2, bool *a3)
   v19 = 0LL;
   P = 0LL;
   v20 = 0LL;
-  Pool2 = (PVOID *)ExAllocatePool2(POOL_FLAG_PAGED, 48LL * *(unsigned int *)(v3 + 80), 'XpnP');
+  Pool2 = (PVOID *)ExAllocatePool2(POOL_FLAG_PAGED, 48LL * ProcessAuditId[20], 'XpnP');
   if ( Pool2 )
   {
-    LODWORD(Handle[1]) = *(_DWORD *)(*(_QWORD *)(a1 + 24) + 80LL);
+    LODWORD(Handle[1]) = *((_DWORD *)a1->ProcessAuditId + 20);
     *(_QWORD *)&v19 = Pool2;
     *(_QWORD *)&v20 = a2;
     *((_QWORD *)&v20 + 1) = a1;
     PiPnpRtlBeginOperation((__int64 **)&P);
-    v9 = *(_QWORD *)(a1 + 24);
-    v10 = *(_DWORD *)(v9 + 80);
-    v11 = *(_DWORD **)(v9 + 88);
+    v9 = a1->ProcessAuditId;
+    v10 = v9[20];
+    v11 = (_DWORD *)*((_QWORD *)v9 + 11);
     if ( v10 )
     {
       if ( (*v11 & 0xFF00000) != 0 )

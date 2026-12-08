@@ -39,7 +39,7 @@ __int64 __fastcall MiAllocateFileExtents(
         int a5,
         __int64 a6)
 {
-  unsigned __int64 v8; // r9
+  ULONG_PTR v8; // r9
   unsigned int *inserted; // r12
   unsigned __int64 v10; // r8
   __int64 v11; // r15
@@ -60,7 +60,7 @@ __int64 __fastcall MiAllocateFileExtents(
   _QWORD *v26; // rdi
   __int64 v27; // r8
   int v29; // eax
-  __int64 v30; // r13
+  ULONG_PTR v30; // r13
   __int128 *v31; // rcx
   char v32; // dl
   void *v33; // rcx

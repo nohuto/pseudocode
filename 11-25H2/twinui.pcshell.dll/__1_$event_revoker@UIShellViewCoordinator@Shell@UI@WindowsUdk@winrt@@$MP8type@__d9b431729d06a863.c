@@ -48,7 +48,7 @@ void __fastcall __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_wi
 
   if ( *a1 )
   {
-    v2 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(a1, &v3);
+    v2 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get((HSTRING_HEADER *)a1, &v3);
     _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
       (__int64)a1,
       v2);

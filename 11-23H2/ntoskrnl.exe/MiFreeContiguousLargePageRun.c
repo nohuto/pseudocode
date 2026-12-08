@@ -107,7 +107,7 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
                 SchedulerAssist[5] &= v19;
                 if ( v20 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }
@@ -154,7 +154,7 @@ unsigned __int64 __fastcall MiFreeContiguousLargePageRun(__int64 a1, unsigned __
       {
         MiReturnCommit(v7, v23);
         v24 = v23;
-        if ( (_UNKNOWN *)v7 != &MiSystemPartition )
+        if ( (unsigned __int16 *)v7 != MiSystemPartition )
         {
           goto LABEL_42;
         }

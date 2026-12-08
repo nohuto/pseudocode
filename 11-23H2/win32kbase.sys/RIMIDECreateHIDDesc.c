@@ -70,7 +70,7 @@ __int64 __fastcall RIMIDECreateHIDDesc(__int64 a1, unsigned __int64 a2, _OWORD *
   char v35; // dl
   char v36; // dl
   int v37; // kr00_4
-  __int64 v38; // r12
+  _OWORD *v38; // r12
   __int64 v39; // r15
   unsigned int v40; // eax
   int v41; // eax
@@ -514,7 +514,7 @@ LABEL_80:
     }
 LABEL_120:
     v39 = v60;
-    v38 = (__int64)v62;
+    v38 = v62;
     goto LABEL_115;
   }
   v33 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -543,7 +543,7 @@ LABEL_109:
   *(_QWORD *)(a2 + 464) = v32;
   if ( HIWORD(v37) == 13 && ((unsigned __int16)(v37 - 1) <= 1u || (unsigned __int16)(v37 - 4) <= 1u) )
   {
-    v38 = (__int64)v62;
+    v38 = v62;
     v39 = v60;
     v77 = v74;
     *(_QWORD *)&v79 = Src;
@@ -566,7 +566,7 @@ LABEL_109:
     v80 = v84[3];
     LOBYTE(v41) = RIMIsInteractiveCtrl(&v77);
     v39 = v60;
-    v38 = (__int64)v62;
+    v38 = v62;
     if ( v41 )
     {
       *(_DWORD *)(a2 + 200) |= 0x100u;
@@ -601,7 +601,7 @@ LABEL_115:
       goto LABEL_126;
     }
   }
-  v46 = RIMIDEAllocateInjectedInfo(v38);
+  v46 = RIMIDEAllocateInjectedInfo((__int64)v38);
   *(_QWORD *)(a2 + 384) = v46;
   if ( !v46 )
   {

@@ -40,7 +40,7 @@ __int64 __fastcall CCDBurn::_AddStreamToJolietImage(
   UINT v20; // eax
   BSTR v21; // rax
   OLECHAR *v22; // rbx
-  bool v23; // r14
+  _BOOL8 v23; // r14
   bool v24; // r14
   __int64 v25; // rdx
   bool v26; // r14
@@ -196,8 +196,14 @@ LABEL_48:
     }
     if ( GetFileAttributesExW(pszPathOut, GetFileExInfoStandard, FileInformation) )
     {
-      v23 = (int)FileTimeToVariantTime(&v38, (_FILETIME *)&bstrString) >= 0
-         && (*(int (__fastcall **)(__int64))(*(_QWORD *)v35 + 80LL))(v35) >= 0;
+      if ( (int)FileTimeToVariantTime(&v38, (_FILETIME *)&bstrString) < 0 )
+      {
+        LOBYTE(v23) = 0;
+      }
+      else
+      {
+        v23 = (*(int (__fastcall **)(__int64))(*(_QWORD *)v35 + 80LL))(v35) >= 0;
+      }
       v24 = (int)FileTimeToVariantTime(&v39, (_FILETIME *)&bstrString) >= 0
          && (*(int (__fastcall **)(__int64))(*(_QWORD *)v35 + 96LL))(v35) >= 0
          && v23;

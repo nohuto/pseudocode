@@ -24,7 +24,7 @@ __int64 __fastcall TxfFreezeRmForSnapshot(_DWORD *a1, __int64 a2, char a3)
   __int64 v7; // r12
   PERESOURCE *v8; // r13
   char v9; // r14
-  PERESOURCE *v10; // rcx
+  __int64 v10; // rcx
   unsigned int v11; // r8d
   __int64 v12; // rax
   __int64 v13; // r8
@@ -64,7 +64,7 @@ __int64 __fastcall TxfFreezeRmForSnapshot(_DWORD *a1, __int64 a2, char a3)
   v9 = 1;
   if ( _InterlockedCompareExchange((volatile signed __int32 *)(a2 + 132), 4, 4) == 2 )
   {
-    v10 = v8;
+    v10 = (__int64)v8;
   }
   else
   {
@@ -84,7 +84,7 @@ LABEL_8:
       NtfsStatusTraceAndDebugInternal(0LL, v5, v11);
       goto LABEL_9;
     }
-    v10 = (PERESOURCE *)(a2 + 160);
+    v10 = a2 + 160;
   }
   if ( !a3 )
   {
@@ -105,7 +105,7 @@ LABEL_8:
   }
   v35 = 0;
   v27 = 1;
-  v8 = v10;
+  v8 = (PERESOURCE *)v10;
 LABEL_17:
   KeClearEvent((PRKEVENT)(*(_QWORD *)(a2 + 24) + 1488LL));
   ExReleaseResourceLite(*v8);

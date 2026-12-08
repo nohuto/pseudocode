@@ -332,7 +332,11 @@ __int64 __fastcall CNineGridDrawListBrush::EnumerateBrushes(
           *(_QWORD *)&v135[24] = v140.m128i_i64[0];
           *(_DWORD *)&v135[20] = v138.m128i_i32[3];
           *(_DWORD *)&v135[32] = v140.m128i_i32[3];
-          Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v135, (float *)&v124 + 1, (float *)&v124, &v129.left);
+          Matrix3x3::Get2DScaleDimensionsWithPerspective(
+            (__int64)v135,
+            (struct D2D_SIZE_F *)((char *)&v124 + 4),
+            (float *)&v124,
+            &v129.left);
           v9 = *((float *)&v124 + 1);
           v10 = *(float *)&v124;
           v128 = v124;

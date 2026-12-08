@@ -25,7 +25,7 @@ __int64 __fastcall ActivateApplicationForExperienceWithPropertySet(
         __int64 a6)
 {
   int v9; // eax
-  unsigned __int16 *v10; // rcx
+  const WCHAR *v10; // rcx
   int v11; // eax
   unsigned int v12; // ebx
   int v13; // eax
@@ -49,7 +49,7 @@ __int64 __fastcall ActivateApplicationForExperienceWithPropertySet(
   v17 = -1LL;
   v18 = -1LL;
   v9 = ParseAppUserModelId(a1, 0LL, &v16);
-  v10 = (unsigned __int16 *)a1;
+  v10 = (const WCHAR *)a1;
   if ( v9 >= 0 )
   {
     v10 = v16;

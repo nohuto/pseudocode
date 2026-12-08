@@ -9,12 +9,12 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-char __fastcall KeRemoveQueueEntry(__int64 a1, _QWORD *a2)
+char __fastcall KeRemoveQueueEntry(__int64 a1, struct _KWAIT_BLOCK *a2)
 {
   char v4; // bp
   unsigned __int8 CurrentIrql; // si
-  __int64 v6; // rcx
-  _QWORD *v7; // rax
+  struct _LIST_ENTRY *Flink; // rcx
+  struct _LIST_ENTRY *Blink; // rax
 
   v4 = 0;
   CurrentIrql = KeGetCurrentIrql();
@@ -24,17 +24,18 @@ char __fastcall KeRemoveQueueEntry(__int64 a1, _QWORD *a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
-  if ( *a2 )
+  if ( a2->WaitListEntry.Flink )
   {
     --*(_DWORD *)(a1 + 4);
-    v6 = *a2;
-    if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v7 = (_QWORD *)a2[1], (_QWORD *)*v7 != a2) )
+    Flink = a2->WaitListEntry.Flink;
+    if ( (struct _KWAIT_BLOCK *)a2->WaitListEntry.Flink->Blink != a2
+      || (Blink = a2->WaitListEntry.Blink, (struct _KWAIT_BLOCK *)Blink->Flink != a2) )
     {
       __fastfail(3u);
     }
-    *v7 = v6;
+    Blink->Flink = Flink;
     v4 = 1;
-    *(_QWORD *)(v6 + 8) = v7;
+    Flink->Blink = Blink;
   }
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
   if ( KiIrqlFlags )

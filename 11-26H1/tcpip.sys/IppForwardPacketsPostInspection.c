@@ -81,7 +81,7 @@ char __fastcall IppForwardPacketsPostInspection(int *a1, __int64 a2, _DWORD *a3,
         }
         else
         {
-          DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_QWORD *)(*(_QWORD *)(a4 + 8) + 8LL), 0x28u, 1);
+          DataBufferIfSafe = NetioGetDataBufferIfSafe(*(PNET_BUFFER *)(*(_QWORD *)(a4 + 8) + 8LL), 0x28u, 1);
           if ( DataBufferIfSafe )
           {
             *(_DWORD *)DataBufferIfSafe = *(_DWORD *)DataBufferIfSafe & 0xFFFF3FF0 | _byteswap_ulong(v33 << 22);

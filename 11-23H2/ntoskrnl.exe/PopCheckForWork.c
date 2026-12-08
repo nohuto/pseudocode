@@ -55,7 +55,7 @@ __int64 PopCheckForWork()
           SchedulerAssist[5] &= result;
           if ( v4 )
           {
-            result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

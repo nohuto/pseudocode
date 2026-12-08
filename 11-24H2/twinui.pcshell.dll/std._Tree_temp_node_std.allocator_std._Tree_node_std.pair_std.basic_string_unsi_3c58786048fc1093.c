@@ -29,7 +29,7 @@ _QWORD *__fastcall std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair
   v9 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   a1[1] = v9;
   v10 = v9 + 32;
-  std::wstring::wstring((__int64)(v9 + 32), a4);
+  std::wstring::wstring((__int64)(v9 + 32), (_RTL_CRITICAL_SECTION *)a4);
   *((_QWORD *)v10 + 4) = 0LL;
   *((_QWORD *)v10 + 5) = 0LL;
   *((_QWORD *)v10 + 4) = *a5;

@@ -17,15 +17,15 @@ __int64 __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULON
   unsigned int v4; // eax
   ULONG_PTR v5; // rsi
   __int64 *v8; // rdi
-  __int64 *v9; // r12
+  _RTL_BITMAP_EX *v9; // r12
   ULONG_PTR v10; // rbx
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
-  _QWORD *v13; // rcx
-  __int64 v14; // rcx
-  __int64 *v15; // r8
-  __int64 v16; // r9
-  __int64 *v17; // rdx
+  ULONG_PTR *v13; // rcx
+  unsigned __int64 *Buffer; // rcx
+  unsigned __int64 *v15; // r8
+  unsigned __int64 v16; // r9
+  unsigned __int64 *v17; // rdx
   bool i; // zf
   bool v19; // zf
   __int64 v20; // rax
@@ -46,7 +46,7 @@ __int64 __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULON
 LABEL_34:
       KeBugCheckEx(0x1Au, 0x5201uLL, BugCheckParameter2, 0LL, 0LL);
     }
-    v13 = (_QWORD *)(qword_140C65B60 + 104);
+    v13 = (ULONG_PTR *)(qword_140C65B60 + 104);
     while ( BugCheckParameter2 < *(v13 - 1) || BugCheckParameter2 >= *v13 )
     {
       ++v4;
@@ -62,44 +62,44 @@ LABEL_34:
   {
     v8 = MiSystemVaToDynamicBitmap(a3);
   }
-  v9 = v8;
+  v9 = (_RTL_BITMAP_EX *)v8;
   v10 = (BugCheckParameter2 - v8[4]) >> 21;
   if ( (_DWORD)BugCheckParameter4 == 13 )
   {
-    v9 = (__int64 *)&v23;
+    v9 = (_RTL_BITMAP_EX *)&v23;
     v20 = v8[2];
     *((_QWORD *)&v23 + 1) = v8[1];
     *(_QWORD *)&v23 = v20;
   }
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v8 + 8, &LockHandle);
-  if ( v10 >= *v9 )
+  if ( v10 >= v9->SizeOfBitMap )
   {
     goto LABEL_29;
   }
   if ( v5 <= 1 )
   {
-    if ( v5 == 1 && _bittest64((const signed __int64 *)(v9[1] + 8 * (v10 >> 6)), v10 & 0x3F) )
+    if ( v5 == 1 && _bittest64((const signed __int64 *)&v9->Buffer[v10 >> 6], v10 & 0x3F) )
     {
       goto LABEL_9;
     }
 LABEL_29:
     KeBugCheckEx(0x1Au, 0x2104uLL, BugCheckParameter2, BugCheckParameter3, BugCheckParameter4);
   }
-  if ( *v9 - v10 < v5 )
+  if ( v9->SizeOfBitMap - v10 < v5 )
   {
     goto LABEL_29;
   }
-  v14 = v9[1];
-  v15 = (__int64 *)(v14 + 8 * (v10 >> 6));
+  Buffer = v9->Buffer;
+  v15 = &Buffer[v10 >> 6];
   v16 = *v15;
-  v17 = (__int64 *)(v14 + 8 * ((v10 + v5 - 1) >> 6));
+  v17 = &Buffer[(v10 + v5 - 1) >> 6];
   if ( v15 == v17 )
   {
     v19 = ((0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v5) << v10) & v16) == 0xFFFFFFFFFFFFFFFFuLL >> (64 - (unsigned __int8)v5) << v10;
   }
   else
   {
-    for ( i = ((-1LL << v10) & v16) == -1LL << v10; ; i = *v15 == -1 )
+    for ( i = ((-1LL << v10) & v16) == -1LL << v10; ; i = *v15 == -1LL )
     {
       if ( !i )
       {
@@ -117,7 +117,7 @@ LABEL_29:
     goto LABEL_29;
   }
 LABEL_9:
-  RtlClearBitsEx((__int64)v9, v10, v5);
+  RtlClearBitsEx(v9, v10, v5);
   if ( (_DWORD)BugCheckParameter4 == 13 )
   {
     LODWORD(BugCheckParameter4) = 9;
@@ -135,7 +135,7 @@ LABEL_9:
   {
     qword_140C66DC8 += BugCheckParameter3;
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -152,7 +152,7 @@ LABEL_9:
       SchedulerAssist[5] &= result;
       if ( i )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

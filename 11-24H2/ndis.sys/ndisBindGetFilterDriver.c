@@ -22,8 +22,8 @@ struct NDIS_BIND_FILTER_DRIVER **__fastcall ndisBindGetFilterDriver(
   __int64 v9; // rbp
   __int64 v10; // rbx
   __int64 v11; // rcx
-  __int64 *v12; // rcx
-  __int64 *v14; // rcx
+  KRef<NDIS_BIND_FILTER_DRIVER> *v12; // rcx
+  KRef<NDIS_BIND_FILTER_DRIVER> *v14; // rcx
   struct NDIS_BIND_FILTER_DRIVER *v15; // rbx
   struct NDIS_BIND_FILTER_DRIVER *v16; // rcx
   PULONG_PTR v17; // rdi
@@ -62,11 +62,11 @@ struct NDIS_BIND_FILTER_DRIVER **__fastcall ndisBindGetFilterDriver(
     {
       if ( a3 && !ndisBindReadFilterDriverConfiguration(v19) )
       {
-        v14 = (__int64 *)&v19;
+        v14 = (KRef<NDIS_BIND_FILTER_DRIVER> *)&v19;
         goto LABEL_23;
       }
       v19 = 0LL;
-      v12 = (__int64 *)&v19;
+      v12 = (KRef<NDIS_BIND_FILTER_DRIVER> *)&v19;
       *a1 = (struct NDIS_BIND_FILTER_DRIVER *)v10;
 LABEL_11:
       KRef<NDIS_BIND_FILTER_DRIVER>::unref(v12);
@@ -74,14 +74,14 @@ LABEL_11:
       KeLeaveCriticalRegion();
       return a1;
     }
-    KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v19);
+    KRef<NDIS_BIND_FILTER_DRIVER>::unref((KRef<NDIS_BIND_FILTER_DRIVER> *)&v19);
     ++v8;
   }
   v21 = 0LL;
   if ( !KRef<NDIS_BIND_FILTER_DRIVER>::allocate<>((__int64 *)&v21) )
   {
     *a1 = 0LL;
-    v12 = (__int64 *)&v21;
+    v12 = (KRef<NDIS_BIND_FILTER_DRIVER> *)&v21;
     goto LABEL_11;
   }
   v15 = v21;
@@ -96,14 +96,14 @@ LABEL_11:
     *(_QWORD *)(v17[4] + 8LL * *((unsigned int *)v17 + 7)) = v15;
     _InterlockedIncrement((volatile signed __int32 *)&v15[1].DriverReady);
     v18 = v21;
-    v14 = (__int64 *)&v21;
+    v14 = (KRef<NDIS_BIND_FILTER_DRIVER> *)&v21;
     ++*((_DWORD *)v17 + 7);
     *a1 = v18;
     v21 = 0LL;
   }
   else
   {
-    v14 = (__int64 *)&v21;
+    v14 = (KRef<NDIS_BIND_FILTER_DRIVER> *)&v21;
 LABEL_23:
     *a1 = 0LL;
   }

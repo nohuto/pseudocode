@@ -28,7 +28,7 @@ __int64 __fastcall IovAttachDeviceToDeviceStack(__int64 a1, __int64 a2)
       if ( CallbackStorage )
       {
         *(_QWORD *)&DriverExtension[1].ServiceKeyName.Length = CallbackStorage;
-        if ( ViDifCaptureDriverEntry((__int64)v4) )
+        if ( ViDifCaptureDriverEntry(v4) )
         {
           ViDifCaptureIoCallbacks(v4);
         }

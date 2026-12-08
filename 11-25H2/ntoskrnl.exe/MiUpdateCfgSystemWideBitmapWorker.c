@@ -143,7 +143,7 @@ LABEL_9:
             }
             else
             {
-              RtlSetBitsEx((__int64)&BitMapHeader, v23, 2uLL);
+              RtlSetBitsEx(&BitMapHeader, v23, 2uLL);
             }
           }
           ImageExtensionRva = BugCheckParameter3[0];

@@ -156,7 +156,7 @@ __int64 __fastcall CD3DDevice::CreateLegacyRemotingSwapChain(
           wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(&v30);
           v15 = CD3DDevice::CreateRenderTargetBitmap(
                   (__int64)this,
-                  (__int64 *)v31,
+                  v31,
                   *((_DWORD *)a4 + 1),
                   *((_DWORD *)a4 + 2),
                   *((_DWORD *)a5 + 2),

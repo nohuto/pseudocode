@@ -36,21 +36,21 @@ __int64 __fastcall HolographicPositioner::_IsSelfActivation(
   __int64 (__fastcall ***v18)(_QWORD, _QWORD, _QWORD); // rbx
   __int64 (__fastcall *v19)(_QWORD, GUID *, __int64 *); // rdi
   __int64 *v20; // rax
-  __int64 v21; // rbx
-  __int64 (__fastcall *v22)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v22)(IUnknownVtbl *, __int64 *); // rdi
   int v23; // eax
   __int64 (__fastcall *v24)(struct IApplicationView *, GUID *, __int64 *); // rbx
   __int64 *v25; // rax
-  __int64 v26; // rbx
-  __int64 (__fastcall *v27)(__int64, __int64 *); // rdi
+  IUnknownVtbl *v26; // rbx
+  __int64 (__fastcall *v27)(IUnknownVtbl *, __int64 *); // rdi
   int v28; // eax
   __int64 (__fastcall ***v29)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-60h] BYREF
   __int64 v30; // [rsp+28h] [rbp-58h] BYREF
-  __int64 v31; // [rsp+30h] [rbp-50h] BYREF
+  struct IUnknown v31; // [rsp+30h] [rbp-50h] BYREF
   unsigned int v32; // [rsp+38h] [rbp-48h] BYREF
   int v33; // [rsp+3Ch] [rbp-44h] BYREF
   __int64 v34; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v35; // [rsp+48h] [rbp-38h] BYREF
+  struct IUnknown v35; // [rsp+48h] [rbp-38h] BYREF
   struct Windows::Foundation::Collections::IPropertySet *v36; // [rsp+50h] [rbp-30h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+58h] [rbp-28h] BYREF
   HSTRING string; // [rsp+70h] [rbp-10h] BYREF
@@ -109,7 +109,7 @@ LABEL_8:
       goto LABEL_8;
     }
   }
-  v31 = 0LL;
+  v31.lpVtbl = 0LL;
   v18 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v29;
   v19 = **v29;
   v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v31);
@@ -117,15 +117,15 @@ LABEL_8:
   if ( v12 < 0 )
   {
 LABEL_23:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v31);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v31);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v29);
     goto LABEL_8;
   }
   v30 = 0LL;
-  v21 = v31;
-  v22 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v31 + 24LL);
+  lpVtbl = v31.lpVtbl;
+  v22 = (__int64 (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v31.lpVtbl->QueryInterface + 3);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
-  v23 = v22(v21, &v30);
+  v23 = v22(lpVtbl, &v30);
   v12 = v23;
   if ( v23 < 0 )
   {
@@ -138,19 +138,19 @@ LABEL_22:
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
     goto LABEL_23;
   }
-  v35 = 0LL;
+  v35.lpVtbl = 0LL;
   v24 = **a2;
   v25 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v35);
   v12 = v24((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v25);
   if ( v12 < 0 )
   {
 LABEL_21:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v35);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v35);
     goto LABEL_22;
   }
   v34 = 0LL;
-  v26 = v35;
-  v27 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v35 + 24LL);
+  v26 = v35.lpVtbl;
+  v27 = (__int64 (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v35.lpVtbl->QueryInterface + 3);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v34);
   v28 = v27(v26, &v34);
   v12 = v28;
@@ -170,9 +170,9 @@ LABEL_21:
     *a4 = 1;
   }
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v34);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v35);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v35);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v31);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v31);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v29);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
   return 0LL;

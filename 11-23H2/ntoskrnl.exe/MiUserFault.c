@@ -62,10 +62,10 @@ __int64 __fastcall MiUserFault(unsigned __int64 a1)
   char v28; // bl
   unsigned int v29; // r13d
   _QWORD *v30; // rdx
-  __int64 v31; // rdi
-  __int64 v32; // rdx
-  __int64 v33; // rdi
-  __int64 v34; // rdx
+  _MMSUPPORT_FULL *v31; // rdi
+  unsigned __int8 v32; // dl
+  _MMSUPPORT_FULL *v33; // rdi
+  unsigned __int8 v34; // dl
   unsigned __int64 v35; // rax
   __int64 v36; // rbx
   unsigned __int64 v37; // rcx
@@ -267,25 +267,25 @@ LABEL_20:
   if ( v17 < 0 )
   {
 LABEL_62:
-    v33 = *(_QWORD *)(a1 + 56);
+    v33 = *(_MMSUPPORT_FULL **)(a1 + 56);
     if ( *(_QWORD *)(a1 + 72) )
     {
       if ( *(_WORD *)(a1 + 66) )
       {
         MiEmptyDeferredWorkingSetEntries(a1 + 56);
       }
-      MiUnlockPageTableInternal(v33, *(_QWORD *)(a1 + 72));
+      MiUnlockPageTableInternal((__int64)v33, *(_QWORD *)(a1 + 72));
       *(_BYTE *)(a1 + 69) |= 2u;
       *(_QWORD *)(a1 + 72) = 0LL;
     }
-    v34 = *(unsigned __int8 *)(a1 + 68);
+    v34 = *(_BYTE *)(a1 + 68);
     if ( (*(_BYTE *)(a1 + 69) & 1) != 0 )
     {
       MiUnlockWorkingSetExclusive(v33, v34);
     }
     else
     {
-      MiUnlockWorkingSetShared(v33, v34);
+      MiUnlockWorkingSetShared((__int64)v33, v34);
     }
     return valid;
   }
@@ -550,25 +550,25 @@ LABEL_102:
   {
     goto LABEL_34;
   }
-  v31 = *(_QWORD *)(a1 + 56);
+  v31 = *(_MMSUPPORT_FULL **)(a1 + 56);
   if ( *(_QWORD *)(a1 + 72) )
   {
     if ( *(_WORD *)(a1 + 66) )
     {
       MiEmptyDeferredWorkingSetEntries(a1 + 56);
     }
-    MiUnlockPageTableInternal(v31, *(_QWORD *)(a1 + 72));
+    MiUnlockPageTableInternal((__int64)v31, *(_QWORD *)(a1 + 72));
     *(_BYTE *)(a1 + 69) |= 2u;
     *(_QWORD *)(a1 + 72) = 0LL;
   }
-  v32 = *(unsigned __int8 *)(a1 + 68);
+  v32 = *(_BYTE *)(a1 + 68);
   if ( (*(_BYTE *)(a1 + 69) & 1) != 0 )
   {
     MiUnlockWorkingSetExclusive(v31, v32);
   }
   else
   {
-    MiUnlockWorkingSetShared(v31, v32);
+    MiUnlockWorkingSetShared((__int64)v31, v32);
   }
   if ( v28 == 2 )
   {

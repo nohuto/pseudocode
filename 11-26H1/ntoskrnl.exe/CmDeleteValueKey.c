@@ -123,7 +123,7 @@ __int64 __fastcall CmDeleteValueKey(__int64 a1, unsigned __int16 *a2, unsigned _
   __int64 v64; // r8
   int v65; // eax
   int v66; // eax
-  unsigned __int8 **v67; // rcx
+  unsigned __int16 *v67; // rcx
   unsigned int v68; // eax
   ULONG_PTR v69; // rdx
   __int64 SecurityCacheEntryForKcbStack; // rdi
@@ -146,7 +146,7 @@ __int64 __fastcall CmDeleteValueKey(__int64 a1, unsigned __int16 *a2, unsigned _
   PPRIVILEGE_SET Privileges[2]; // [rsp+A0h] [rbp-60h]
   int v88; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v89; // [rsp+B8h] [rbp-48h] BYREF
-  unsigned __int8 **v90; // [rsp+C0h] [rbp-40h]
+  unsigned __int16 *v90; // [rsp+C0h] [rbp-40h]
   void **v91; // [rsp+C8h] [rbp-38h] BYREF
   char *v92; // [rsp+D0h] [rbp-30h]
   char *v93; // [rsp+D8h] [rbp-28h] BYREF
@@ -162,7 +162,7 @@ __int64 __fastcall CmDeleteValueKey(__int64 a1, unsigned __int16 *a2, unsigned _
   v95 = a3;
   v94[1] = v94;
   v5 = a1;
-  v90 = (unsigned __int8 **)a2;
+  v90 = a2;
   v94[0] = v94;
   v82 = 0;
   v86 = 0LL;
@@ -272,7 +272,7 @@ LABEL_8:
         goto LABEL_68;
       }
       CmpTransEnlistUowInKcb(UnitOfWork, v6);
-      started = CmpTransEnlistUowInCmTrans(v55, (__int64)v10);
+      started = CmpTransEnlistUowInCmTrans(v55, (struct _KLOCK_ENTRIES *)v10);
       v8 = 1;
       if ( started < 0 )
       {
@@ -371,7 +371,7 @@ LABEL_27:
     NameInListWithStatus = CmpFindNameInListWithStatus(
                              *(_QWORD *)&v12[1].Privilege[0].Luid.HighPart,
                              (int *)&v12[14],
-                             v90,
+                             (unsigned __int8 **)v90,
                              0LL,
                              (unsigned int *)&v83 + 1,
                              &v83);
@@ -407,7 +407,7 @@ LABEL_25:
   v16 = CmpFindNameInListWithStatus(
           *(_QWORD *)&v12[1].Privilege[0].Luid.HighPart,
           (int *)(CellFlat + 36),
-          v90,
+          (unsigned __int8 **)v90,
           0LL,
           (unsigned int *)&v83 + 1,
           &v83);
@@ -618,11 +618,11 @@ LABEL_60:
     v67 = v90;
     *(_QWORD *)(v33 + 4) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
     *(_QWORD *)(v6 + 168) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-    v68 = *(unsigned __int16 *)v67;
+    v68 = *v67;
     if ( *(_DWORD *)(v33 + 60) < v68 )
     {
       *(_DWORD *)(v33 + 60) = v68;
-      *(_WORD *)(v6 + 178) = *(_WORD *)v67;
+      *(_WORD *)(v6 + 178) = *v67;
     }
 LABEL_53:
     if ( (*(_DWORD *)(v6 + 184) & 0x400000) == 0 && (*(_DWORD *)(v6 + 8) & 8) != 0 )
@@ -784,7 +784,7 @@ LABEL_68:
         0LL,
         (__int64)v92,
         0LL,
-        (unsigned __int16 *)v90,
+        v90,
         (volatile signed __int64 *)v5,
         v95,
         (__int64)v97,

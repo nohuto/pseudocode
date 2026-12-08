@@ -33,7 +33,7 @@ __int64 __fastcall CVisual::OnChanged(CVisual *a1, int a2, __int64 a3)
   __int64 v3; // r14
   int v4; // r13d
   __int64 v5; // r15
-  __int16 *v6; // rdx
+  IMAGE_DOS_HEADER *v6; // rdx
   int v7; // esi
   char v8; // r14
   __int64 v9; // rcx
@@ -67,20 +67,20 @@ __int64 __fastcall CVisual::OnChanged(CVisual *a1, int a2, __int64 a3)
   _QWORD **v38; // rdi
   _QWORD *n; // rbx
   __int64 v40; // rbx
-  __int16 *v41; // rcx
+  IMAGE_DOS_HEADER *v41; // rcx
   __int64 v42; // r9
   __int64 v43; // r9
   int (__fastcall **v44)(__int64, GUID *, __int64 *); // rax
   __int64 v45; // rax
   _BYTE *v46; // r8
   __int64 i; // rdx
-  __int16 **v48; // rdx
-  __int16 *v49; // rax
+  IMAGE_DOS_HEADER **v48; // rdx
+  IMAGE_DOS_HEADER *v49; // rax
   __int64 v50; // rax
   _BYTE *v51; // r8
   __int64 j; // rdx
-  __int16 **v53; // rdx
-  __int16 *v54; // rax
+  IMAGE_DOS_HEADER **v53; // rdx
+  IMAGE_DOS_HEADER *v54; // rax
   unsigned __int64 v55; // r15
   unsigned __int64 *v56; // rax
   __int64 v57; // r8
@@ -115,7 +115,7 @@ __int64 __fastcall CVisual::OnChanged(CVisual *a1, int a2, __int64 a3)
   HANDLE CurrentThread; // rax
   struct CTransform3D *Transform3DEffectNoRef; // rbx
   CHAR Response[8]; // [rsp+60h] [rbp-A0h] BYREF
-  __int16 *v89; // [rsp+68h] [rbp-98h]
+  IMAGE_DOS_HEADER *v89; // [rsp+68h] [rbp-98h]
   int (__fastcall ***v90)(__int64, GUID *, __int64 *); // [rsp+70h] [rbp-90h] BYREF
   BOOL v91; // [rsp+78h] [rbp-88h]
   __int64 v92; // [rsp+80h] [rbp-80h] BYREF
@@ -145,7 +145,7 @@ __int64 __fastcall CVisual::OnChanged(CVisual *a1, int a2, __int64 a3)
   v5 = (__int64)a1;
   if ( a2 != 5 )
   {
-    v6 = _ImageBase;
+    v6 = &_ImageBase;
     if ( v4 >= 1 )
     {
       switch ( v4 )
@@ -168,7 +168,7 @@ LABEL_4:
           v7 = 2;
 LABEL_5:
           if ( (*(_BYTE *)(v5 + 96) & 0x10) == 0
-            && (*(unsigned __int8 (__fastcall **)(__int64, __int16 *))(*(_QWORD *)v5 + 248LL))(v5, v6) )
+            && (*(unsigned __int8 (__fastcall **)(__int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v5 + 248LL))(v5, v6) )
           {
             v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v5 + 256LL))(v5);
             LOBYTE(v6) = v8
@@ -202,7 +202,7 @@ LABEL_16:
     {
       goto LABEL_30;
     }
-    v11 = (*(__int64 (__fastcall **)(__int64, __int16 *))(*(_QWORD *)v9 + 240LL))(v9, v6);
+    v11 = (*(__int64 (__fastcall **)(__int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v9 + 240LL))(v9, v6);
     v12 = *(_QWORD *)(v5 + 256);
     v13 = 0;
     v14 = 0;
@@ -237,7 +237,7 @@ LABEL_16:
             v18 = *(_QWORD *)(v16 + 72);
             if ( v18 )
             {
-              v6 = *(__int16 **)(v18 + 208);
+              v6 = *(IMAGE_DOS_HEADER **)(v18 + 208);
               v13 = *(_BYTE *)(v18 + 198);
               v10 = *(_BYTE *)(v18 + 196);
               v14 = *(_BYTE *)(v18 + 197);
@@ -403,7 +403,7 @@ LABEL_30:
         v20 = *(_DWORD *)Response;
         v3 = (__int64)v90;
       }
-      v22 = (*(__int64 (__fastcall **)(__int64, __int16 *))(*(_QWORD *)v5 + 160LL))(v5, v6);
+      v22 = (*(__int64 (__fastcall **)(__int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v5 + 160LL))(v5, v6);
       *(_BYTE *)(v5 + 96) |= v20;
       v23 = v22;
       if ( (v20 & 0xC) != 0 )
@@ -481,7 +481,7 @@ LABEL_30:
       v40 = *(_QWORD *)(v5 + 240);
       if ( v40 )
       {
-        v89 = *(__int16 **)(v5 + 240);
+        v89 = *(IMAGE_DOS_HEADER **)(v5 + 240);
         if ( *(int *)(v40 + 8) < 0 && (IsDebuggerPresent() || (unsigned int)IsKernelDebuggerPresent()) )
         {
           while ( 1 )
@@ -529,7 +529,7 @@ LABEL_30:
                 Response);
               __debugbreak();
             }
-            v6 = _ImageBase;
+            v6 = &_ImageBase;
             switch ( Response[0] )
             {
               case 'B':
@@ -563,7 +563,7 @@ LABEL_177:
 LABEL_71:
         _InterlockedIncrement((volatile signed __int32 *)(v40 + 8));
         v41 = v89;
-        if ( (__int16 *)v3 == v89 )
+        if ( (IMAGE_DOS_HEADER *)v3 == v89 )
         {
           *(_QWORD *)(v5 + 584) = 0LL;
           v42 = *(_QWORD *)(v5 + 232);
@@ -585,18 +585,18 @@ LABEL_71:
             }
             else
             {
-              v48 = (__int16 **)(v45 + 15 + v42 + 8 * i - (((_BYTE)v45 + 15) & 7));
+              v48 = (IMAGE_DOS_HEADER **)(v45 + 15 + v42 + 8 * i - (((_BYTE)v45 + 15) & 7));
             }
             v6 = *v48;
             if ( v6 )
             {
-              v49 = *(__int16 **)v6;
-              if ( *(__int16 **)v6 != v6 )
+              v49 = *(IMAGE_DOS_HEADER **)&v6->e_magic;
+              if ( *(IMAGE_DOS_HEADER **)&v6->e_magic != v6 )
               {
                 do
                 {
-                  *((_QWORD *)v49 - 14) = 0LL;
-                  v49 = *(__int16 **)v49;
+                  *(_QWORD *)&v49[-2].e_sp = 0LL;
+                  v49 = *(IMAGE_DOS_HEADER **)&v49->e_magic;
                 }
                 while ( v49 != v6 );
                 v41 = v89;
@@ -623,18 +623,18 @@ LABEL_71:
             }
             else
             {
-              v53 = (__int16 **)(v50 + 15 + v43 + 8 * j - (((_BYTE)v50 + 15) & 7));
+              v53 = (IMAGE_DOS_HEADER **)(v50 + 15 + v43 + 8 * j - (((_BYTE)v50 + 15) & 7));
             }
             v6 = *v53;
             if ( v6 )
             {
-              v54 = *(__int16 **)v6;
-              if ( *(__int16 **)v6 != v6 )
+              v54 = *(IMAGE_DOS_HEADER **)&v6->e_magic;
+              if ( *(IMAGE_DOS_HEADER **)&v6->e_magic != v6 )
               {
                 do
                 {
-                  *((_BYTE *)v54 - 199) = 1;
-                  v54 = *(__int16 **)v54;
+                  HIBYTE(v54[-4].e_res2[8]) = 1;
+                  v54 = *(IMAGE_DOS_HEADER **)&v54->e_magic;
                 }
                 while ( v54 != v6 );
                 v41 = v89;
@@ -644,7 +644,7 @@ LABEL_71:
         }
         if ( v41 )
         {
-          (*(void (__fastcall **)(__int16 *, __int16 *))(*(_QWORD *)v41 + 16LL))(v41, v6);
+          (*(void (__fastcall **)(IMAGE_DOS_HEADER *, IMAGE_DOS_HEADER *))(*(_QWORD *)&v41->e_magic + 16LL))(v41, v6);
         }
       }
       if ( CVisual::GetTransform3DEffectNoRef((CVisual *)v5) )

@@ -88,7 +88,7 @@ __int64 __fastcall MiCopyOnWrite(
   __int64 v20; // r10
   int v21; // r11d
   int WsleProtection; // eax
-  unsigned int v23; // r9d
+  int v23; // r9d
   unsigned int v24; // ebx
   char v25; // cl
   __int64 v26; // rbx
@@ -211,13 +211,13 @@ LABEL_20:
       DWORD2(v68) = DWORD2(v68) & 0xFFF3FFFF | ((BYTE2(v56) & 0xC0) << 12);
       v23 = DWORD2(v68);
       v24 = v23 ^ (unsigned __int8)(v23 ^ (_InterlockedExchangeAdd((volatile signed __int32 *)v68, 1u)
-                                         % (unsigned int)dword_140E2DD40[HIWORD(v23) & 3]));
+                                         % (unsigned int)dword_140E2DD40[BYTE2(v23) & 3]));
       if ( ((_DWORD)v59[23] & 0xF) != 0
         || (unsigned __int8)MiGetCurrentSlabIdentity((__int64)KeGetCurrentThread()) == 0xFF )
       {
         goto LABEL_24;
       }
-      SlabPage = MiGetSlabPage(v64, 8, v24, 16, (__int64)v74, 0);
+      SlabPage = MiGetSlabPage(v64, 8, v24, 0x10u, (__int64 *)v74, 0);
       if ( SlabPage == -1LL )
       {
         if ( *(_QWORD *)v74 )
@@ -294,7 +294,7 @@ LABEL_27:
     ContainingPageTable = MiGetContainingPageTable((unsigned __int64)a2);
     MiSetPfnContainingFrame(v26, ContainingPageTable);
     EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
-    if ( (DWORD1(PerfGlobalGroupMask) & 0x8000001) != 0 )
+    if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
     {
       v15 |= 4u;
     }
@@ -354,7 +354,7 @@ LABEL_27:
       v76 = 0;
       v74 = &v71;
       v75 = 32;
-      EtwTraceKernelEvent((unsigned int)&v74, 1, 671088641, 642, 290462468);
+      EtwTraceKernelEvent((char *)&v74, 1u, 0x28000001u, 642, 290462468);
     }
     __incgsdword(0x2E94u);
     v32 = 256;

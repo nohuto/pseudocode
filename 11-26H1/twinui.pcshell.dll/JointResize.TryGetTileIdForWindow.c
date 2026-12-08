@@ -108,7 +108,7 @@ __int64 *__fastcall JointResize::TryGetTileIdForWindow(__int64 a1, __int64 *a2, 
         &pszPath,
         (__int64 **)&v17);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&dwProcessId, (__int64 *)&pszPath);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&dwProcessId, (struct IUnknown *)&pszPath);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&pszPath);
     v14 = dwProcessId;
     dwProcessId = 0LL;

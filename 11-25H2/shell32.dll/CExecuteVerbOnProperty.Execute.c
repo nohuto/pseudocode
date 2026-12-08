@@ -151,7 +151,7 @@ LABEL_19:
         }
 LABEL_20:
         v11 = this[5];
-        SafeRelease<IViewSettings>(v24);
+        SafeRelease<IViewSettings>((IUnknown *)v24);
         if ( v11 )
         {
           ((void (__fastcall *)(IPropertyBag *, GUID *, __int64 *))v11->lpVtbl->QueryInterface)(

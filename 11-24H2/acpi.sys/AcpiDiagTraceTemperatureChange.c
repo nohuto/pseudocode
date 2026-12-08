@@ -25,7 +25,7 @@ void __fastcall AcpiDiagTraceTemperatureChange(__int64 a1, __int64 a2)
   RtlInitUnicodeString(&DestinationString, 0LL);
   if ( AcpiDiagHandle
     && EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_TEMPERATURE_CHANGE)
-    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a2 + 760), (__int64)&DestinationString, 1) >= 0 )
+    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a2 + 760), &DestinationString, 1) >= 0 )
   {
     v4 = DestinationString.Length >> 1;
     UserData.Ptr = (unsigned __int64)&v4;

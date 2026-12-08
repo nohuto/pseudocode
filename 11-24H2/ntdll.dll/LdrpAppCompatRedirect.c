@@ -11,7 +11,7 @@
 __int64 __fastcall LdrpAppCompatRedirect(__int64 a1, _OWORD *a2, __int64 a3, UNICODE_STRING *a4, int a5)
 {
   unsigned int v9; // ebx
-  _OWORD *v11; // r8
+  __int64 v11; // r8
   wchar_t *Buffer; // rax
   _BYTE v13[8]; // [rsp+30h] [rbp-38h] BYREF
   unsigned __int16 v14[12]; // [rsp+38h] [rbp-30h] BYREF
@@ -20,15 +20,15 @@ __int64 __fastcall LdrpAppCompatRedirect(__int64 a1, _OWORD *a2, __int64 a3, UNI
   if ( g_ShimsEnabled || g_ShimsLoading )
   {
     v9 = a5;
-    v11 = a2;
+    v11 = (__int64)a2;
     v13[0] = 0;
     if ( a5 < 0 )
     {
-      v11 = (_OWORD *)a1;
+      v11 = a1;
     }
-    ((void (__fastcall *)(unsigned __int16 *, _BYTE *, _OWORD *))(__ROR8__(
-                                                                    g_pfnSE_LdrResolveDllName,
-                                                                    64 - (SharedUserData.Cookie & 0x3F)) ^ SharedUserData.Cookie))(
+    ((void (__fastcall *)(unsigned __int16 *, _BYTE *, __int64))(__ROR8__(
+                                                                   g_pfnSE_LdrResolveDllName,
+                                                                   64 - (SharedUserData.Cookie & 0x3F)) ^ SharedUserData.Cookie))(
       v14,
       v13,
       v11);

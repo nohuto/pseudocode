@@ -17,96 +17,97 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CBitBucketIncremen
         __int64 *a1,
         __int64 *a2,
         __int64 *a3,
-        int *a4)
+        int *a4,
+        __int64 a5)
 {
-  void *v8; // rax
-  __int64 v9; // rbx
-  unsigned int v10; // edi
-  int v11; // ebp
-  __int64 v12; // rdi
-  __int64 v13; // rax
-  CBitBucket *v14; // rcx
-  __int64 v15; // rcx
-  _DWORD *v16; // rcx
-  volatile int *v17; // rdx
-  void *v19; // [rsp+60h] [rbp+8h] BYREF
+  void *v9; // rax
+  __int64 v10; // rbx
+  unsigned int v11; // edi
+  int v12; // ebp
+  __int64 v13; // rdi
+  __int64 v14; // rax
+  CBitBucket *v15; // rcx
+  __int64 v16; // rcx
+  GUID *v17; // rcx
+  volatile int *v18; // rdx
+  void *v20; // [rsp+60h] [rbp+8h] BYREF
 
   *a1 = 0LL;
-  v8 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v9 = (__int64)v8;
-  v19 = v8;
-  if ( v8 )
+  v9 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v10 = (__int64)v9;
+  v20 = v9;
+  if ( v9 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPopupCommand>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPopupCommand>((__int64)v8);
-    *(_QWORD *)v9 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IEnumIDList>::`vftable';
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPopupCommand>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPopupCommand>((__int64)v9);
+    *(_QWORD *)v10 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IEnumIDList>::`vftable';
     if ( Microsoft::WRL::Details::ModuleBase::module_ )
     {
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
                                                                            + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
     }
-    *(_QWORD *)v9 = &CBitBucketIncrementalEnum::`vftable';
-    *(_QWORD *)(v9 + 16) = 0LL;
-    *(_DWORD *)(v9 + 28) = 0;
-    *(_QWORD *)(v9 + 32) = 0LL;
-    *(_QWORD *)(v9 + 40) = 0LL;
-    *(_DWORD *)(v9 + 48) = GetTickCount();
-    *(_QWORD *)(v9 + 52) = 0LL;
-    v19 = 0LL;
-    v11 = *a4;
-    v12 = *a3;
-    v13 = *a2;
-    if ( *(_QWORD *)(v9 + 16) != *a2 )
+    *(_QWORD *)v10 = &CBitBucketIncrementalEnum::`vftable';
+    *(_QWORD *)(v10 + 16) = 0LL;
+    *(_DWORD *)(v10 + 28) = 0;
+    *(_QWORD *)(v10 + 32) = 0LL;
+    *(_QWORD *)(v10 + 40) = 0LL;
+    *(_DWORD *)(v10 + 48) = GetTickCount();
+    *(_QWORD *)(v10 + 52) = 0LL;
+    v20 = 0LL;
+    v12 = *a4;
+    v13 = *a3;
+    v14 = *a2;
+    if ( *(_QWORD *)(v10 + 16) != *a2 )
+    {
+      if ( v14 )
+      {
+        _InterlockedIncrement((volatile signed __int32 *)(v14 + 80));
+      }
+      v15 = *(CBitBucket **)(v10 + 16);
+      *(_QWORD *)(v10 + 16) = v14;
+      if ( v15 )
+      {
+        CBitBucket::Release(v15);
+      }
+    }
+    if ( *(_QWORD *)(v10 + 32) != v13 )
     {
       if ( v13 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)(v13 + 80));
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 8LL))(v13);
       }
-      v14 = *(CBitBucket **)(v9 + 16);
-      *(_QWORD *)(v9 + 16) = v13;
-      if ( v14 )
+      v16 = *(_QWORD *)(v10 + 32);
+      *(_QWORD *)(v10 + 32) = v13;
+      if ( v16 )
       {
-        CBitBucket::Release(v14);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
       }
     }
-    if ( *(_QWORD *)(v9 + 32) != v12 )
-    {
-      if ( v12 )
-      {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
-      }
-      v15 = *(_QWORD *)(v9 + 32);
-      *(_QWORD *)(v9 + 32) = v12;
-      if ( v15 )
-      {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
-      }
-    }
-    *(_DWORD *)(v9 + 24) = v11;
+    *(_DWORD *)(v10 + 24) = v12;
     *a1 = 0LL;
     if ( InlineIsEqualGUID(&GUID_000214f2_0000_0000_c000_000000000046, &GUID_00000000_0000_0000_c000_000000000046) )
     {
-      *a1 = v9;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
-      v10 = 0;
+      *a1 = v10;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10);
+      v11 = 0;
     }
-    else if ( InlineIsEqualGUID(v16, v16) )
+    else if ( InlineIsEqualGUID(v17, v17) )
     {
-      *a1 = v9;
-      v10 = 0;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
+      *a1 = v10;
+      v11 = 0;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10);
     }
     else
     {
-      v10 = -2147467262;
+      v11 = -2147467262;
     }
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IRowsetEvents>::Release(
-      v9,
-      v17);
+      v10,
+      v18);
   }
   else
   {
-    v10 = -2147024882;
+    v11 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v19);
-  return v10;
+  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v20);
+  return v11;
 }

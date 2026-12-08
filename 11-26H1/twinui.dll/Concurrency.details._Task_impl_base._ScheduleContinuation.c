@@ -27,7 +27,7 @@ void __fastcall Concurrency::details::_Task_impl_base::_ScheduleContinuation(
   Concurrency::details::_Task_impl_base **v9; // rax
   __int64 v10; // rdx
   Concurrency::details::_Task_impl_base **v11; // rax
-  _BYTE v12[24]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v12; // [rsp+20h] [rbp-18h] BYREF
   std::_Mutex_base *v13; // [rsp+40h] [rbp+8h] BYREF
 
   v4 = 0;
@@ -58,28 +58,28 @@ void __fastcall Concurrency::details::_Task_impl_base::_ScheduleContinuation(
       {
         return;
       }
-      v7 = (__int64 *)(*(__int64 (__fastcall **)(struct Concurrency::details::_ContinuationTaskHandleBase *, _BYTE *))(*(_QWORD *)a2 + 16LL))(
+      v7 = (__int64 *)(*(__int64 (__fastcall **)(struct Concurrency::details::_ContinuationTaskHandleBase *, HSTRING_HEADER *))(*(_QWORD *)a2 + 16LL))(
                         a2,
-                        v12);
+                        &v12);
       Concurrency::details::_Task_impl_base::_CancelWithExceptionHolder(*v7, (__int64)this + 16, v8);
     }
     else
     {
-      v9 = (Concurrency::details::_Task_impl_base **)(*(__int64 (__fastcall **)(struct Concurrency::details::_ContinuationTaskHandleBase *, _BYTE *))(*(_QWORD *)a2 + 16LL))(
+      v9 = (Concurrency::details::_Task_impl_base **)(*(__int64 (__fastcall **)(struct Concurrency::details::_ContinuationTaskHandleBase *, HSTRING_HEADER *))(*(_QWORD *)a2 + 16LL))(
                                                        a2,
-                                                       v12);
+                                                       &v12);
       LOBYTE(v10) = 1;
       Concurrency::details::_Task_impl_base::_Cancel(*v9, v10);
     }
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v12);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v12);
     (**(void (__fastcall ***)(struct Concurrency::details::_ContinuationTaskHandleBase *, __int64))a2)(a2, 1LL);
   }
   else
   {
-    v11 = (Concurrency::details::_Task_impl_base **)(*(__int64 (__fastcall **)(struct Concurrency::details::_ContinuationTaskHandleBase *, _BYTE *))(*(_QWORD *)a2 + 16LL))(
+    v11 = (Concurrency::details::_Task_impl_base **)(*(__int64 (__fastcall **)(struct Concurrency::details::_ContinuationTaskHandleBase *, HSTRING_HEADER *))(*(_QWORD *)a2 + 16LL))(
                                                       a2,
-                                                      v12);
+                                                      &v12);
     Concurrency::details::_Task_impl_base::_ScheduleContinuationTask(*v11, a2);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v12);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v12);
   }
 }

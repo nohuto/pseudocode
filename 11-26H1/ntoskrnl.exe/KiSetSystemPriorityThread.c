@@ -25,9 +25,9 @@ void __fastcall KiSetSystemPriorityThread(ULONG_PTR BugCheckParameter1, int a2)
   unsigned int v5; // edi
   char v6; // cl
   struct _KPRCB *CurrentPrcb; // rdi
-  char v8; // si
   struct _SINGLE_LIST_ENTRY *Next; // rbx
-  __int64 v10; // rdx
+  char v9; // si
+  struct _KTHREAD *v10; // rdx
   struct _SINGLE_LIST_ENTRY v11; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = 31;
@@ -72,31 +72,32 @@ void __fastcall KiSetSystemPriorityThread(ULONG_PTR BugCheckParameter1, int a2)
   *(_DWORD *)(BugCheckParameter1 + 856) |= 1 << v2;
   if ( *(char *)(BugCheckParameter1 + 195) < v2 )
   {
-    KiSetPriorityThread(BugCheckParameter1, &v11, v2);
+    KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, &v11, v2);
   }
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
+  Next = v11.Next;
   if ( v11.Next )
   {
-    v8 = 0;
+    v9 = 0;
     v11.Next = v11.Next->Next;
     do
     {
-      KiDeferredReadySingleThread(CurrentPrcb);
+      KiDeferredReadySingleThread(CurrentPrcb, Next - 27, &v11, 0LL);
       Next = v11.Next;
-      ++v8;
+      ++v9;
       if ( v11.Next )
       {
         v11.Next = v11.Next->Next;
       }
-      if ( (v8 & 0xF) == 0 )
+      if ( (v9 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( Next );
   }
-  KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+  KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
   LOBYTE(v10) = CurrentIrql;
-  KiCheckForThreadDispatch(CurrentPrcb, v10);
+  KiCheckForThreadDispatch((__int64)CurrentPrcb, v10);
 }

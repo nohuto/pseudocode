@@ -27,7 +27,7 @@ __int64 __fastcall KeEnumerateQueueApc(__int64 a1, __int64 a2, __int64 a3, char 
   {
     v7 = 1;
   }
-  KiAcquireThreadLockRaiseToDpc(a1, &v11);
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, &v11);
   do
   {
     v8 = (_QWORD **)(a1 + 16LL * v4 + 152);
@@ -38,5 +38,5 @@ __int64 __fastcall KeEnumerateQueueApc(__int64 a1, __int64 a2, __int64 a3, char 
     ++v4;
   }
   while ( v4 <= v7 );
-  return KiReleaseThreadLockLowerIrql(a1, v11);
+  return KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v11);
 }

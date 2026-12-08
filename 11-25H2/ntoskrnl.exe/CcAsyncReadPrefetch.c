@@ -13,7 +13,7 @@
 char __fastcall CcAsyncReadPrefetch(__int64 a1)
 {
   __int64 v1; // rbx
-  _QWORD *v2; // rsi
+  struct _FILE_OBJECT *v2; // rsi
   __int64 v3; // rdi
   PVOID *v4; // r14
   unsigned int v5; // r13d
@@ -23,7 +23,7 @@ char __fastcall CcAsyncReadPrefetch(__int64 a1)
   struct _KTHREAD *v9; // r15
   __int64 v10; // r11
   __int64 v11; // r12
-  _DWORD *v12; // rbx
+  _DWORD *PrivateCacheMap; // rbx
   int v14; // [rsp+28h] [rbp-80h]
   unsigned int v15; // [rsp+B0h] [rbp+8h]
   int v16; // [rsp+B8h] [rbp+10h]
@@ -32,7 +32,7 @@ char __fastcall CcAsyncReadPrefetch(__int64 a1)
 
   v16 = 0;
   v1 = *(_QWORD *)(a1 + 16);
-  v2 = *(_QWORD **)(a1 + 32);
+  v2 = *(struct _FILE_OBJECT **)(a1 + 32);
   v17 = *(_QWORD *)(a1 + 24);
   v3 = *(unsigned int *)(a1 + 40);
   v4 = *(PVOID **)(a1 + 48);
@@ -79,21 +79,21 @@ char __fastcall CcAsyncReadPrefetch(__int64 a1)
   {
     ++CcNumberAsyncReadCacheHits;
   }
-  v12 = (_DWORD *)v2[6];
+  PrivateCacheMap = v2->PrivateCacheMap;
   if ( CcEnableReadAheadInAsyncRead && v16 )
   {
-    if ( !v12 )
+    if ( !PrivateCacheMap )
     {
       return 1;
     }
-    if ( (*v12 & 0x20000) == 0 )
+    if ( (*PrivateCacheMap & 0x20000) == 0 )
     {
       CcScheduleReadAheadNuma(v2, (int *)&v17, v3, v9, v11);
     }
   }
-  if ( v12 )
+  if ( PrivateCacheMap )
   {
-    CcUpdateReadHistory((__int64)v2, &v17, v3);
+    CcUpdateReadHistory(v2, &v17, v3);
   }
   return 1;
 }

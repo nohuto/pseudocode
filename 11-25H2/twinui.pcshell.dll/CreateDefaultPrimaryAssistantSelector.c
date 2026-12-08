@@ -19,7 +19,7 @@ void *__fastcall CreateDefaultPrimaryAssistantSelector(__int64 a1, __int64 a2, _
   void *v7[4]; // [rsp+40h] [rbp-78h] BYREF
   _BYTE v8[64]; // [rsp+60h] [rbp-58h] BYREF
 
-  std::wstring::wstring((__int64)v7, a2);
+  std::wstring::wstring((__int64)v7, (_RTL_CRITICAL_SECTION *)a2);
   std::function<bool (void)>::function<bool (void)>((__int64)v8, a3);
   qword_1809616A8 = 0LL;
   qword_1809616A8 = (__int64)std::_Global_new<std::_Func_impl_no_alloc<_lambda_32a16802dc2acd5fc9b6056989a84251_,std::optional<AssistantAppExtension>,std::vector<AssistantAppExtension> const &>,_lambda_32a16802dc2acd5fc9b6056989a84251_>((__int64)v7);

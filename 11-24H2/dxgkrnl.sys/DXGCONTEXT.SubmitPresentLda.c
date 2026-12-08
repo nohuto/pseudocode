@@ -48,7 +48,7 @@ __int64 __fastcall DXGCONTEXT::SubmitPresentLda(
   unsigned int *v22; // r13
   __int64 v23; // r13
   _EX_RUNDOWN_REF **AllocationSafe; // rax
-  __int64 v25; // rdx
+  ULONG_PTR v25; // rdx
   struct VIDMM_ALLOC **v26; // r13
   __int64 v27; // r10
   unsigned int v28; // r8d

@@ -15,10 +15,15 @@
  *     <none>
  */
 
-__int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        _EVENT_DATA_DESCRIPTOR *a5)
 {
   int v6; // eax
-  __int64 v8; // rax
+  _EVENT_DATA_DESCRIPTOR *v8; // rax
   _PROCESSOR_NUMBER ProcNumber; // [rsp+30h] [rbp+8h] BYREF
 
   ProcNumber = 0;
@@ -27,7 +32,7 @@ __int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(__int64 a1, __int64 a
   {
     *(_DWORD *)a4 = *(_DWORD *)(a1 + 72);
     v8 = a5;
-    *(_DWORD *)(a5 + 8) = 4;
+    a5->Size = 4;
   }
   else
   {
@@ -39,9 +44,9 @@ __int64 __fastcall ProcLibGetEventDescriptorAndProcessorId(__int64 a1, __int64 a
     *(_WORD *)a4 = ProcNumber.Group;
     *(_BYTE *)(a4 + 2) = ProcNumber.Number;
     v8 = a5;
-    *(_DWORD *)(a5 + 8) = 3;
+    a5->Size = 3;
   }
-  *(_DWORD *)(v8 + 12) = 0;
-  *(_QWORD *)v8 = a4;
+  v8->Reserved = 0;
+  v8->Ptr = a4;
   return a3;
 }

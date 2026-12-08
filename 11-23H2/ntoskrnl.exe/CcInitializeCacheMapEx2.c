@@ -15,7 +15,7 @@ void CcInitializeCacheMapEx2(
         ULONG Flags)
 {
   CcInitializeCacheMapInternal(
-    (__int64)FileObject,
+    FileObject,
     (__m128i *)FileSizes,
     PinAccess,
     0LL,

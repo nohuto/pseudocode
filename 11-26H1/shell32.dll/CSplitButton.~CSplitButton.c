@@ -15,9 +15,9 @@ void __fastcall CSplitButton::~CSplitButton(CSplitButton *this)
   *((_QWORD *)this + 25) = &CControlPanelPage::`vftable'{for `IUnknown'};
   *((_QWORD *)this + 26) = &CSplitButton::`vftable'{for `CElementWithSite'};
   *((_QWORD *)this + 28) = &CSplitButton::`vftable'{for `DirectUI::IElementListener'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 31);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 31);
   ILFree(*((LPITEMIDLIST *)this + 32));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 27);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 27);
   v2 = *((_QWORD *)this + 33);
   *((_QWORD *)this + 33) = 0LL;
   if ( v2 )

@@ -13,7 +13,7 @@ void __fastcall DeviceHierarchy::_SetTitleAndLinks(DeviceHierarchy *this, unsign
 {
   unsigned __int16 v6; // ax
   __int64 Descendent; // rax
-  _QWORD v8[5]; // [rsp+20h] [rbp-28h] BYREF
+  HSTRING_HEADER v8; // [rsp+20h] [rbp-28h] BYREF
 
   v6 = StrToID((__int64)L"eLinksContainer");
   Descendent = DirectUI::Element::FindDescendent((__int64)this, v6);
@@ -21,13 +21,15 @@ void __fastcall DeviceHierarchy::_SetTitleAndLinks(DeviceHierarchy *this, unsign
   {
     DirectUI::Element::SetLayoutPos(Descendent, a3 != 0 ? 3 : -3);
   }
-  memset(v8, 0, 24);
+  memset(&v8, 0, sizeof(v8));
   if ( (int)Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
-              (__int64)v8,
-              &_ImageBase,
+              (__int64)&v8,
+              (HINSTANCE)&_ImageBase,
               a2) >= 0 )
   {
-    (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 29) + 32LL))(*((_QWORD *)this + 29), v8[0]);
+    (*(void (__fastcall **)(_QWORD, PVOID))(**((_QWORD **)this + 29) + 32LL))(
+      *((_QWORD *)this + 29),
+      v8.Reserved.Reserved1);
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v8);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v8);
 }

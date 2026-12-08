@@ -26,9 +26,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Services:
   int v12; // edi
   Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl *v13; // rax
   __int64 v14; // r9
-  __int64 v15; // rbx
+  PVOID Reserved1; // rbx
   Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl *v17; // [rsp+40h] [rbp-18h] BYREF
-  __int64 v18; // [rsp+60h] [rbp+8h] BYREF
+  HSTRING_HEADER v18; // [rsp+60h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v11 = (Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl *)operator new(
@@ -38,15 +38,15 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Services:
   if ( v11 )
   {
     v13 = Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl::TargetedContentTriggerImpl(v11);
-    v18 = 0LL;
+    v18.Reserved.Reserved1 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl>::Attach(
-      &v18,
+      (__int64 *)&v18,
       (__int64)v13);
     v17 = 0LL;
     v14 = *a4;
-    v15 = v18;
+    Reserved1 = v18.Reserved.Reserved1;
     v12 = Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl::RuntimeClassInitialize(
-            v18,
+            (__int64)v18.Reserved.Reserved1,
             *a2,
             *a3,
             v14,
@@ -55,11 +55,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Services:
             *a7);
     if ( v12 >= 0 )
     {
-      if ( v15 )
+      if ( Reserved1 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 8LL))(v15);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)Reserved1 + 8LL))(Reserved1);
       }
-      *a1 = v15;
+      *a1 = (__int64)Reserved1;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
       v12 = 0;
     }

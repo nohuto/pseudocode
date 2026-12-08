@@ -17,7 +17,7 @@ char CmpThreadInfoLogStack()
 {
   __int64 v0; // rbx
   __int64 v1; // rcx
-  void (__fastcall *v2)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // rax
+  void (__fastcall *v2)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *); // rax
   unsigned __int64 v3; // rdx
   const GUID *ActivityId; // r10
   __int64 v5; // r11
@@ -52,10 +52,10 @@ char CmpThreadInfoLogStack()
   v1 = 0LL;
   do
   {
-    v2 = (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))Callers[v1];
+    v2 = (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))Callers[v1];
     if ( (char *)v2 >= PsNtosImageBase && (unsigned __int64)v2 <= PsNtosImageEnd )
     {
-      v2 = (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))((char *)v2 - (unsigned __int64)PsNtosImageBase);
+      v2 = (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))((char *)v2 - (unsigned __int64)PsNtosImageBase);
       v29[v1] = v2;
     }
     ++v1;
@@ -86,7 +86,7 @@ char CmpThreadInfoLogStack()
       v25 = v5;
       v19 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
       v2 = TlgAggregateInternalRegisteredProviderEtwCallback;
-      if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_140C043B8 == TlgAggregateInternalRegisteredProviderEtwCallback )
+      if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_140C043B8 == TlgAggregateInternalRegisteredProviderEtwCallback )
       {
         v6 = (unsigned __int8)ActivityId;
         v7 = byte_140036D39;

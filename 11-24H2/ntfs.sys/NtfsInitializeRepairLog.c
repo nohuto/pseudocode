@@ -293,16 +293,7 @@ LABEL_25:
                     if ( v41[5] )
                     {
                       *(_DWORD *)v30 = 0;
-                      v23 = NtfsLookupExternalAttribute(
-                              a1,
-                              v22,
-                              v21,
-                              (__int64)v20,
-                              0LL,
-                              0,
-                              0LL,
-                              *(size_t *)v30,
-                              (__int64)v41);
+                      v23 = NtfsLookupExternalAttribute(a1, v22, v21, v20, 0LL, 0, 0LL, *(size_t *)v30, (__int64)v41);
                     }
                     else
                     {

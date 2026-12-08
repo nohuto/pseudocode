@@ -13,6 +13,6 @@ __int64 *__fastcall wistd::__function::__func__lambda_2ac7e78171f5987cb68832f690
   *a2 = &off_1807920F8;
   a2[1] = *(_QWORD *)(a1 + 8);
   return wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-           a2 + 2,
+           (HSTRING_HEADER *)(a2 + 2),
            (__int64 *)(a1 + 16));
 }

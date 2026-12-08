@@ -11,7 +11,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher,IUwpWindowEventDispatcherInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IViewEventDispatcherDesktopExtension,IViewEventDispatcherCrashRecovery,IWindowDispatcherConnectedStandby,Microsoft::WRL::Implements<Windows::Internal::Shell::ViewManagerInterop::IForegroundManager,Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcherCrashRecovery>,IViewManagerControl,IImmersiveShellHookNotification,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<3>,IPrivilegedOperationsConsumer,IImmersiveSessionIdleNotification,Windows::Internal::Shell::Popups::IPopupClientBroker,INtUserViewWrapperCollection,Windows::Internal::Shell::ViewManagerInterop::IWindowEventDispatcherHostTermination>,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   int v3; // eax
@@ -25,65 +25,65 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   int v12; // eax
 
   *a3 = 0LL;
-  if ( !*a2 )
+  if ( !a2->Data1 )
   {
-    if ( a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-      && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
     {
       v3 = *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4];
       goto LABEL_5;
     }
 LABEL_6:
     a1 += 8LL;
-    if ( *a2 != 56
-      || a2[1] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2
-      || a2[2] != *(_DWORD *)GUID_00000038_0000_0000_c000_000000000046.Data4
-      || a2[3] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data4[4] )
+    if ( a2->Data1 != 56
+      || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000038_0000_0000_c000_000000000046.Data4
+      || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data4[4] )
     {
       v4 = a1 + 8;
-      if ( *a2 == -1073500785
-        && a2[1] == *(_DWORD *)&GUID_c003ad8f_609c_4f72_980c_76060cb652ab.Data2
-        && a2[2] == *(_DWORD *)GUID_c003ad8f_609c_4f72_980c_76060cb652ab.Data4
-        && a2[3] == *(_DWORD *)&GUID_c003ad8f_609c_4f72_980c_76060cb652ab.Data4[4] )
+      if ( a2->Data1 == -1073500785
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_c003ad8f_609c_4f72_980c_76060cb652ab.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_c003ad8f_609c_4f72_980c_76060cb652ab.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_c003ad8f_609c_4f72_980c_76060cb652ab.Data4[4] )
       {
         goto LABEL_74;
       }
       v4 += 8LL;
-      if ( *a2 == 573863684
-        && a2[1] == *(_DWORD *)&GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a.Data2
-        && a2[2] == *(_DWORD *)GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a.Data4
-        && a2[3] == *(_DWORD *)&GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a.Data4[4] )
+      if ( a2->Data1 == 573863684
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a.Data4[4] )
       {
         goto LABEL_74;
       }
       v4 += 8LL;
-      if ( *a2 == 1489087544
-        && a2[1] == *(_DWORD *)&GUID_58c1ac38_4edf_4ada_aa81_375958b4c848.Data2
-        && a2[2] == *(_DWORD *)GUID_58c1ac38_4edf_4ada_aa81_375958b4c848.Data4
-        && a2[3] == *(_DWORD *)&GUID_58c1ac38_4edf_4ada_aa81_375958b4c848.Data4[4] )
+      if ( a2->Data1 == 1489087544
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_58c1ac38_4edf_4ada_aa81_375958b4c848.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_58c1ac38_4edf_4ada_aa81_375958b4c848.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_58c1ac38_4edf_4ada_aa81_375958b4c848.Data4[4] )
       {
         goto LABEL_74;
       }
       v4 += 8LL;
-      if ( *a2 == -249330968
-        && a2[1] == *(_DWORD *)&GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c.Data2
-        && a2[2] == *(_DWORD *)GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c.Data4
-        && a2[3] == *(_DWORD *)&GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c.Data4[4] )
+      if ( a2->Data1 == -249330968
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c.Data4[4] )
       {
         goto LABEL_74;
       }
       v4 += 8LL;
-      if ( *a2 == -214933634
-        && a2[1] == *(_DWORD *)&GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data2
-        && a2[2] == *(_DWORD *)GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data4
-        && a2[3] == *(_DWORD *)&GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data4[4] )
+      if ( a2->Data1 == -214933634
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data4[4] )
       {
         goto LABEL_74;
       }
-      if ( *a2 == 1943455045
-        && a2[1] == *(_DWORD *)&GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data2
-        && a2[2] == *(_DWORD *)GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data4
-        && a2[3] == *(_DWORD *)&GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data4[4] )
+      if ( a2->Data1 == 1943455045
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data4[4] )
       {
         *a3 = v4 + 8;
         CanCastTo = 0;
@@ -97,32 +97,32 @@ LABEL_6:
         goto LABEL_51;
       }
       v6 = v4 + 24;
-      if ( *a2 == 51241642
-        && a2[1] == *(_DWORD *)&GUID_030de2aa_3f4c_47de_9c7b_0bada6462586.Data2
-        && a2[2] == *(_DWORD *)GUID_030de2aa_3f4c_47de_9c7b_0bada6462586.Data4
-        && a2[3] == *(_DWORD *)&GUID_030de2aa_3f4c_47de_9c7b_0bada6462586.Data4[4]
-        || (v6 = v4 + 32, *a2 == 1260763374)
-        && a2[1] == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data2
-        && a2[2] == *(_DWORD *)GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4
-        && a2[3] == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4[4]
-        || (v6 = v4 + 40, *a2 == -62389853)
-        && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
-        && a2[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
-        && a2[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
+      if ( a2->Data1 == 51241642
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_030de2aa_3f4c_47de_9c7b_0bada6462586.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_030de2aa_3f4c_47de_9c7b_0bada6462586.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_030de2aa_3f4c_47de_9c7b_0bada6462586.Data4[4]
+        || (v6 = v4 + 32, a2->Data1 == 1260763374)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4[4]
+        || (v6 = v4 + 40, a2->Data1 == -62389853)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
       {
         *a3 = v6;
 LABEL_49:
         CanCastTo = 0;
         goto LABEL_51;
       }
-      if ( (v8 = v4 + 80, *a2 == -428157847)
-        && a2[1] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data2
-        && a2[2] == *(_DWORD *)GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4
-        && a2[3] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4[4]
-        || (v8 = v6 + 48, *a2 == 1834041537)
-        && a2[1] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
-        && a2[2] == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
-        && a2[3] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
+      if ( (v8 = v4 + 80, a2->Data1 == -428157847)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4[4]
+        || (v8 = v6 + 48, a2->Data1 == 1834041537)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
       {
         *a3 = v8;
         CanCastTo = 0;
@@ -178,25 +178,25 @@ LABEL_80:
     CanCastTo = 0;
     goto LABEL_52;
   }
-  if ( *a2 != -1350114592 )
+  if ( a2->Data1 != -1350114592 )
   {
-    if ( *a2 == -168860621
-      && a2[1] == *(_DWORD *)&GUID_f5ef6433_2dc3_4aeb_b387_7c6cba1c012e.Data2
-      && a2[2] == *(_DWORD *)GUID_f5ef6433_2dc3_4aeb_b387_7c6cba1c012e.Data4
-      && a2[3] == *(_DWORD *)&GUID_f5ef6433_2dc3_4aeb_b387_7c6cba1c012e.Data4[4] )
+    if ( a2->Data1 == -168860621
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_f5ef6433_2dc3_4aeb_b387_7c6cba1c012e.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_f5ef6433_2dc3_4aeb_b387_7c6cba1c012e.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_f5ef6433_2dc3_4aeb_b387_7c6cba1c012e.Data4[4] )
     {
       goto LABEL_80;
     }
     goto LABEL_6;
   }
-  if ( a2[1] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-    || a2[2] != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
+  if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
   {
     goto LABEL_6;
   }
   v3 = *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4];
 LABEL_5:
-  if ( a2[3] != v3 )
+  if ( *(_DWORD *)&a2->Data4[4] != v3 )
   {
     goto LABEL_6;
   }

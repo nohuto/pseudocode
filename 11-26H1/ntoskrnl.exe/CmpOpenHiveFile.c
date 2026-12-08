@@ -76,7 +76,7 @@ __int64 __fastcall CmpOpenHiveFile(
   ULONG FileAttributes; // [rsp+70h] [rbp-90h]
   ULONG ShareAccess; // [rsp+74h] [rbp-8Ch]
   PACCESS_TOKEN Token; // [rsp+78h] [rbp-88h] BYREF
-  PCUNICODE_STRING v42; // [rsp+80h] [rbp-80h]
+  UNICODE_STRING *v42; // [rsp+80h] [rbp-80h]
   SECURITY_IMPERSONATION_LEVEL ImpersonationLevel; // [rsp+88h] [rbp-78h] BYREF
   int InputBuffer; // [rsp+8Ch] [rbp-74h] BYREF
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+90h] [rbp-70h] BYREF
@@ -387,7 +387,7 @@ LABEL_33:
   *v54 = v27;
   *v55 = Information;
 LABEL_34:
-  v11 = (UNICODE_STRING *)v42;
+  v11 = v42;
 LABEL_35:
   if ( DestinationString.Buffer && DestinationString.Buffer != v11->Buffer )
   {

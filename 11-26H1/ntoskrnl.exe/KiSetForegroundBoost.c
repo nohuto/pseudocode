@@ -9,37 +9,37 @@
  *     Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline
  */
 
-__int64 __fastcall KiSetForegroundBoost(__int64 a1)
+__int64 __fastcall KiSetForegroundBoost(struct _KTHREAD *a1)
 {
   __int64 result; // rax
-  int v3; // edx
+  int BasePriority; // edx
   int v4; // ecx
   char v5; // r8
   int v6; // ecx
 
-  result = *(unsigned int *)(a1 + 120);
+  result = *((unsigned int *)&a1->MiscFlags + 1);
   if ( (result & 8) == 0 )
   {
-    *(_WORD *)(a1 + 518) = *(_WORD *)(a1 + 518) & 0xFFF0 | PsPrioritySeparation & 0xF;
+    a1->PriorityDecrement = a1->PriorityDecrement & 0xFFF0 | PsPrioritySeparation & 0xF;
     result = Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline();
     if ( (_DWORD)result )
     {
-      result = (unsigned int)*(char *)(a1 + 870);
-      if ( *(_BYTE *)(a1 + 870) )
+      result = (unsigned int)a1->DecayBoost;
+      if ( a1->DecayBoost )
       {
-        v3 = *(char *)(a1 + 563);
-        v4 = *(_WORD *)(a1 + 518) & 0xF;
-        v5 = v4 + v3;
-        if ( v4 + v3 >= 16 )
+        BasePriority = a1->BasePriority;
+        v4 = a1->PriorityDecrement & 0xF;
+        v5 = v4 + BasePriority;
+        if ( v4 + BasePriority >= 16 )
         {
           v5 = 15;
         }
-        v6 = v3 + result + v4;
+        v6 = BasePriority + result + v4;
         if ( v6 >= 16 )
         {
           LOBYTE(v6) = 15;
         }
-        *(_BYTE *)(a1 + 870) = v6 - v5;
+        a1->DecayBoost = v6 - v5;
       }
     }
   }

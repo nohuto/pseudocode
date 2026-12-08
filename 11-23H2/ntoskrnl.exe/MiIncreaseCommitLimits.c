@@ -69,7 +69,7 @@ __int64 __fastcall MiIncreaseCommitLimits(__int64 a1, unsigned __int64 a2, __int
       *(_DWORD *)(a1 + 17048) = v10 + 1;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v19);
+  KxReleaseQueuedSpinLock(&v19);
   OldIrql = v19.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -83,7 +83,7 @@ __int64 __fastcall MiIncreaseCommitLimits(__int64 a1, unsigned __int64 a2, __int
       SchedulerAssist[5] &= v17;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

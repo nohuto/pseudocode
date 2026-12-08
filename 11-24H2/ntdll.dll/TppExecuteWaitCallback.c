@@ -73,7 +73,7 @@ int __fastcall TppExecuteWaitCallback(PTP_CALLBACK_INSTANCE Instance, PTP_WAIT W
   if ( !RaceDll )
   {
 LABEL_3:
-    TppCleanupGroupMemberCallbackProlog((__int64)Instance, (__int64)Wait);
+    TppCleanupGroupMemberCallbackProlog((__int64)Instance, Wait);
 LABEL_4:
     v7 = (_BYTE *)(&SharedUserData + 902);
     SharedData = NtCurrentPeb()->SharedData;

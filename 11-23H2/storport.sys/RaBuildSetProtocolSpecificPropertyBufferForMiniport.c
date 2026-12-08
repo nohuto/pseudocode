@@ -10,16 +10,16 @@
 
 __int64 __fastcall RaBuildSetProtocolSpecificPropertyBufferForMiniport(
         _QWORD *a1,
-        __int64 a2,
+        _IRP *a2,
         _QWORD *a3,
         unsigned int *a4)
 {
   __int64 v4; // r14
-  _DWORD *v6; // r15
+  _MDL **p_MdlAddress; // r15
   _DWORD *v7; // rsi
   unsigned int v8; // edi
-  __int64 v9; // r13
-  size_t v10; // r12
+  __int64 IrpCount; // r13
+  size_t SystemBuffer_high; // r12
   __int64 v11; // rbp
   unsigned int v12; // eax
   unsigned int v13; // ecx
@@ -28,11 +28,11 @@ __int64 __fastcall RaBuildSetProtocolSpecificPropertyBufferForMiniport(
   int v17; // eax
 
   v4 = a1[8];
-  v6 = (_DWORD *)(*(_QWORD *)(a2 + 24) + 8LL);
+  p_MdlAddress = &a2->AssociatedIrp.MasterIrp->MdlAddress;
   v7 = 0LL;
   v8 = 0;
-  v9 = *(unsigned int *)(*(_QWORD *)(a2 + 24) + 24LL);
-  v10 = *(unsigned int *)(*(_QWORD *)(a2 + 24) + 28LL);
+  IrpCount = (unsigned int)a2->AssociatedIrp.MasterIrp->AssociatedIrp.IrpCount;
+  SystemBuffer_high = HIDWORD(a2->AssociatedIrp.MasterIrp->AssociatedIrp.SystemBuffer);
   if ( *(_DWORD *)v4 == 1431193940 )
   {
     v11 = *(_QWORD *)(v4 + 24);
@@ -45,18 +45,18 @@ __int64 __fastcall RaBuildSetProtocolSpecificPropertyBufferForMiniport(
   {
     v4 = 0LL;
   }
-  v12 = v10 + 80;
-  if ( (unsigned int)v9 < 0x28 )
+  v12 = SystemBuffer_high + 80;
+  if ( (unsigned int)IrpCount < 0x28 )
   {
     if ( v12 < 0x50 )
     {
       goto LABEL_9;
     }
-    v8 = v10 + 80;
+    v8 = SystemBuffer_high + 80;
   }
   else
   {
-    v13 = v9 - 40;
+    v13 = IrpCount - 40;
     if ( v12 < 0x50 )
     {
 LABEL_10:
@@ -91,17 +91,20 @@ LABEL_9:
     v7[6] = v8 - 28;
     v7[7] = 72;
     v7[8] = 72;
-    v7[9] = *v6;
-    v7[10] = v6[1];
-    v7[11] = v6[2];
-    v7[12] = v6[3];
-    v7[16] = v6[7];
-    v7[17] = v6[8];
-    v7[18] = v6[9];
-    v7[19] = v6[10];
-    v7[13] = (unsigned int)v9 >= 0x40 ? 0x44 : 0;
-    v7[14] = v10;
-    memmove((char *)v7 + ((unsigned int)v9 >= 0x40 ? 104LL : 36LL), (char *)v6 + v9, v10);
+    v7[9] = *(_DWORD *)p_MdlAddress;
+    v7[10] = *((_DWORD *)p_MdlAddress + 1);
+    v7[11] = *((_DWORD *)p_MdlAddress + 2);
+    v7[12] = *((_DWORD *)p_MdlAddress + 3);
+    v7[16] = *((_DWORD *)p_MdlAddress + 7);
+    v7[17] = *((_DWORD *)p_MdlAddress + 8);
+    v7[18] = *((_DWORD *)p_MdlAddress + 9);
+    v7[19] = *((_DWORD *)p_MdlAddress + 10);
+    v7[13] = (unsigned int)IrpCount >= 0x40 ? 0x44 : 0;
+    v7[14] = SystemBuffer_high;
+    memmove(
+      (char *)v7 + ((unsigned int)IrpCount >= 0x40 ? 104LL : 36LL),
+      (char *)p_MdlAddress + IrpCount,
+      SystemBuffer_high);
   }
   else
   {

@@ -9,11 +9,11 @@
 
 void __fastcall DisplayMessage_Callback(void *a1, const char *a2)
 {
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_e1dc21bc84db3e6219d285eac6928ca4_Traceguids, a2);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_e1dc21bc84db3e6219d285eac6928ca4_Traceguids, a2);
   }
   WlDisplayStatus(a2, 0, 0x10u);
 }

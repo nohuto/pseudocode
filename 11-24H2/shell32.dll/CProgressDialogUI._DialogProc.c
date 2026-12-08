@@ -355,7 +355,7 @@ LABEL_62:
           SetWindowLongPtrW(hWnd, 0, 1LL);
           return (unsigned int)lpVtbl;
         }
-        SafeRelease<IViewSettings>((__int64 *)this + 33);
+        SafeRelease<IViewSettings>((IUnknown *)this + 33);
         if ( pStm )
         {
           CoGetInterfaceAndReleaseStream(pStm, &GUID_00000000_0000_0000_c000_000000000046, (LPVOID *)this + 33);

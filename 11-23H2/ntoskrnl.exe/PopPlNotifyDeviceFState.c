@@ -156,7 +156,7 @@ __int64 __fastcall PopPlNotifyDeviceFState(__int64 a1, unsigned int a2, unsigned
           SchedulerAssist[5] &= result;
           if ( v25 )
           {
-            result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

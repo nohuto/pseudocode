@@ -18,7 +18,7 @@ void __fastcall CMergedRectBase<4>::Add(__int64 a1, float *a2)
   _OWORD *v8; // rbp
   float *v9; // rsi
   float *v10; // rdx
-  float *v11; // rcx
+  _EVENT_DATA_DESCRIPTOR *v11; // rcx
   double v12; // xmm0_8
   float v13; // xmm4_4
   float v14; // xmm5_4
@@ -34,7 +34,7 @@ void __fastcall CMergedRectBase<4>::Add(__int64 a1, float *a2)
   unsigned int v24; // r8d
   _BYTE *v25; // r9
   __int64 v26; // rsi
-  float *v27; // rdx
+  _EVENT_DATA_DESCRIPTOR *v27; // rdx
   unsigned int v28; // eax
   _BYTE *v29; // rax
   float v30[10]; // [rsp+20h] [rbp-28h] BYREF
@@ -110,7 +110,9 @@ void __fastcall CMergedRectBase<4>::Add(__int64 a1, float *a2)
                 goto LABEL_29;
               }
             }
-            TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v20, v27);
+            TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+              (_EVENT_DATA_DESCRIPTOR *)v20,
+              v27);
             *(_BYTE *)(v26 + a1 + 72) = 0;
             v18 = 1;
             --*(_DWORD *)(a1 + 80);
@@ -147,7 +149,9 @@ LABEL_4:
       if ( *(_DWORD *)(a1 + 80) == 4 )
       {
         *(_OWORD *)v30 = *v8;
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v30, v10);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+          (_EVENT_DATA_DESCRIPTOR *)v30,
+          (_EVENT_DATA_DESCRIPTOR *)v10);
         TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::AreaUnsafe((__int64)v30);
         TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::AreaUnsafe((__int64)v9);
         v12 = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::AreaUnsafe((__int64)a2);
@@ -175,8 +179,8 @@ LABEL_4:
     return;
   }
   v10 = a2;
-  v11 = (float *)(16LL * v4 + a1 + 8);
+  v11 = (_EVENT_DATA_DESCRIPTOR *)(16LL * v4 + a1 + 8);
 LABEL_12:
-  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v11, v10);
+  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v11, (_EVENT_DATA_DESCRIPTOR *)v10);
   ++*(_DWORD *)(a1 + 76);
 }

@@ -134,7 +134,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnTabtipRegistryChanged(
           return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                                  retaddr,
                                  (void *)0x1297,
-                                 (unsigned int)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
+                                 (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
                                  v8);
         }
       }

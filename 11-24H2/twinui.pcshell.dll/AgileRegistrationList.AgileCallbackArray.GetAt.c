@@ -20,12 +20,12 @@
 __int64 __fastcall AgileRegistrationList::AgileCallbackArray::GetAt(
         AgileRegistrationList::AgileCallbackArray *this,
         unsigned int a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   __int64 v4; // r10
   __int64 v5; // rcx
-  __int64 (__fastcall *v6)(); // rax
+  __int64 (__fastcall *v6)(__int64, const struct _GUID *, void **); // rax
   int Interface; // eax
   const char *v9; // r9
   int *v10; // rdx
@@ -47,7 +47,7 @@ __int64 __fastcall AgileRegistrationList::AgileCallbackArray::GetAt(
   else
   {
     v5 = *(_QWORD *)(v4 + 8LL * a2);
-    v6 = *(__int64 (__fastcall **)())(*(_QWORD *)v5 + 24LL);
+    v6 = *(__int64 (__fastcall **)(__int64, const struct _GUID *, void **))(*(_QWORD *)v5 + 24LL);
     if ( (char *)v6 == (char *)winrt::implements<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::immersive_shell_component,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton,winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent,IApplicationViewChangeListener,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::QueryInterface )
     {
       Interface = winrt::implements<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::immersive_shell_component,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton,winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent,IApplicationViewChangeListener,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::QueryInterface(
@@ -55,11 +55,11 @@ __int64 __fastcall AgileRegistrationList::AgileCallbackArray::GetAt(
                     a3,
                     (__int64 *)a4);
     }
-    else if ( v6 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>::QueryInterface )
+    else if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>>(
                     v5,
-                    (int *)a3,
+                    (GUID *)a3,
                     a4);
     }
     else if ( (char *)v6 == (char *)winrt::implements<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::immersive_shell_component,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton,winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent,IApplicationViewChangeListener,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::QueryInterface )
@@ -71,7 +71,7 @@ __int64 __fastcall AgileRegistrationList::AgileCallbackArray::GetAt(
     }
     else
     {
-      Interface = ((__int64 (__fastcall *)(__int64, struct _GUID *, void **))v6)(v5, a3, a4);
+      Interface = v6(v5, a3, a4);
     }
     if ( Interface < 0 )
     {
@@ -90,7 +90,7 @@ __int64 __fastcall AgileRegistrationList::AgileCallbackArray::GetAt(
         v10[14] = wil::details::in1diag3::Return_CaughtException(
                     *((wil::details::in1diag3 **)v10 + 5),
                     (void *)0x68,
-                    (unsigned int)"desktop\\internal\\shell\\inc\\private\\agileregistrationlist.h",
+                    (__int64)"desktop\\internal\\shell\\inc\\private\\agileregistrationlist.h",
                     v9);
         return v13;
       }

@@ -8,22 +8,22 @@
 
 void __fastcall IppFragmentGroupNetBufferListsComplete(_QWORD *a1, __int64 a2, char a3)
 {
-  _QWORD *v4; // rsi
+  _NET_BUFFER_LIST *Alignment; // rsi
   __int64 v5; // rbx
   __int64 v6; // rbp
-  __int64 v7; // rcx
+  _NET_BUFFER_LIST *v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rax
 
   if ( a1 )
   {
-    v4 = a1;
+    Alignment = (_NET_BUFFER_LIST *)a1;
     do
     {
-      v5 = (__int64)v4;
-      v6 = (__int64)v4;
-      v7 = (__int64)v4;
-      v4 = (_QWORD *)*v4;
+      v5 = (__int64)Alignment;
+      v6 = (__int64)Alignment;
+      v7 = Alignment;
+      Alignment = (_NET_BUFFER_LIST *)Alignment->Link.Alignment;
       NetioRestoreNetBufferList(v7);
       ExFreePoolWithTag(*(PVOID *)(v5 + 88), 0);
       if ( *(_QWORD *)(v5 + 288) )
@@ -34,6 +34,6 @@ void __fastcall IppFragmentGroupNetBufferListsComplete(_QWORD *a1, __int64 a2, c
       LOBYTE(v8) = a3;
       NetioFreeNetBufferAndNetBufferList(v6, v8);
     }
-    while ( v4 );
+    while ( Alignment );
   }
 }

@@ -26,7 +26,7 @@ const struct tagPOINTER_INFO *__fastcall CTouchProcessor::GetPointerInfo(struct 
   _QWORD *FrameById; // rax
   _QWORD *v14; // rsi
   CPointerInfoNode *v15; // rdi
-  char *v16; // rbx
+  const struct tagPOINTER_INFO *v16; // rbx
   char v17; // dl
   CInpLockGuard *v19; // [rsp+40h] [rbp-28h] BYREF
   int v20; // [rsp+48h] [rbp-20h]
@@ -159,11 +159,11 @@ LABEL_47:
       0x13Au,
       (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
   }
-  v16 = (char *)v15 + 168;
+  v16 = (const struct tagPOINTER_INFO *)((char *)v15 + 168);
 LABEL_59:
   if ( !v20 )
   {
     CInpLockGuard::UnLock((PERESOURCE *)v19);
   }
-  return (const struct tagPOINTER_INFO *)v16;
+  return v16;
 }

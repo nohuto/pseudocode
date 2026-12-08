@@ -25,7 +25,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
         const struct winrt::hstring *a2,
         __int64 a3)
 {
-  __int64 *v3; // rsi
+  RTL_SRWLOCK *v3; // rsi
   unsigned int *v5; // r14
   unsigned int *v6; // rdi
   unsigned int *v7; // rbx
@@ -44,7 +44,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   void (__fastcall ***v21)(_QWORD, __int64 *, __int64 *); // [rsp+A0h] [rbp+50h] BYREF
   volatile signed __int32 *v22; // [rsp+A8h] [rbp+58h] BYREF
 
-  v3 = (__int64 *)a2;
+  v3 = (RTL_SRWLOCK *)a2;
   v18 = 0LL;
   v5 = 0LL;
   v19 = 0LL;
@@ -75,11 +75,11 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
         *v8++ = *v9;
         *((_QWORD *)&v18 + 1) = v8;
       }
-      v3 = (__int64 *)a2;
+      v3 = (RTL_SRWLOCK *)a2;
     }
     else
     {
-      v3 = (__int64 *)a2;
+      v3 = (RTL_SRWLOCK *)a2;
       winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::DeleteProcessId(this[4], *v9, a2);
     }
     v7 = *(unsigned int **)v7;
@@ -97,7 +97,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     tip2::tip_test<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::operator->(
       (volatile signed __int32 **)&v21,
       (__int64 *)&v22);
-    winrt::hstring::operator std::basic_string_view<unsigned short>(v3, Src);
+    winrt::hstring::operator std::basic_string_view<unsigned short>(v3, (HSTRING_HEADER *)Src);
     std::wstring::assign((void **)(v14 + 272), Src[0], (unsigned __int64)Src[1]);
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v22);
     *(_QWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::operator->(

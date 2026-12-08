@@ -12,7 +12,7 @@ void __fastcall Ndis::BindStack::GarbageCollectDeadBindings(Ndis::BindStack *thi
 {
   __int64 m_numElements; // rsi
   unsigned __int64 v3; // rbx
-  __int64 *v4; // rdx
+  wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK> > *v4; // rdx
 
   m_numElements = this->Filters.m_numElements;
   if ( this->Filters.m_numElements )
@@ -28,7 +28,7 @@ void __fastcall Ndis::BindStack::GarbageCollectDeadBindings(Ndis::BindStack *thi
       {
         wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(v4);
         Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::moveElements(
-          (__int64)&this->Filters,
+          &this->Filters,
           v3 + 1,
           v3,
           this->Filters.m_numElements - v3 - 1);

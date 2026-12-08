@@ -16,12 +16,12 @@
  *     NtfsUpdateQuotaDefaults
  */
 
-__int64 __fastcall NtfsCommonSetVolumeInfo(_DWORD *a1, __int64 a2)
+__int64 __fastcall NtfsCommonSetVolumeInfo(_DWORD *a1, PIRP a2)
 {
   unsigned int v4; // ebx
-  __int64 v5; // rdx
-  int v6; // r15d
-  __int128 *v7; // r13
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  ULONG Options; // r15d
+  _IRP *MasterIrp; // r13
   int v8; // r12d
   __int64 v9; // rsi
   int v10; // ecx
@@ -46,10 +46,17 @@ __int64 __fastcall NtfsCommonSetVolumeInfo(_DWORD *a1, __int64 a2)
   v27 = 0LL;
   v26 = 0LL;
   v4 = -1073741437;
-  v5 = *(_QWORD *)(a2 + 184);
-  v6 = *(_DWORD *)(v5 + 16);
-  v7 = *(__int128 **)(a2 + 24);
-  v8 = NtfsDecodeFileObject((__int64)a1, *(_QWORD *)(v5 + 48), &v22, &v27, &v26, &v25, 1);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  v8 = NtfsDecodeFileObject(
+         (__int64)a1,
+         CurrentStackLocation->FileObject,
+         &v22,
+         (_IO_STATUS_BLOCK *)&v27,
+         &v26,
+         &v25,
+         1);
   v9 = v22;
   v10 = *(_DWORD *)(v22 + 4);
   if ( (v10 & 0x2000000) != 0 )
@@ -59,7 +66,7 @@ __int64 __fastcall NtfsCommonSetVolumeInfo(_DWORD *a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC00000A2, 0x2401D1u);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741662, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741662, a2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       v11 = 2359762;
@@ -72,7 +79,7 @@ LABEL_6:
   if ( (v10 & 0x8000021) == 1 )
   {
 LABEL_19:
-    if ( v8 != 4 && (v8 != 6 || v6 != 6 || v26 != *(_QWORD *)(v22 + 136)) )
+    if ( v8 != 4 && (v8 != 6 || Options != 6 || v26 != *(_QWORD *)(v22 + 136)) )
     {
       if ( (!a1 || (a1[4] & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -95,7 +102,7 @@ LABEL_19:
           v13 + 32,
           v27,
           *(_QWORD *)(*(_QWORD *)(v26 + 184) + 8LL),
-          v6,
+          Options,
           v26);
       }
       v4 = -1073741790;
@@ -103,7 +110,7 @@ LABEL_19:
       {
         NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC0000022, 0x24020Fu);
       }
-      NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741790, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v11 = 2359824;
@@ -111,7 +118,7 @@ LABEL_19:
       }
       return v4;
     }
-    NtfsAcquireExclusiveVcb((__int64)a1, v22, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v22, 1);
     v15 = *(_DWORD *)(v9 + 4);
     if ( (v15 & 0x8000021) != 1 )
     {
@@ -135,7 +142,7 @@ LABEL_19:
       v16 = 2359857;
       goto LABEL_41;
     }
-    if ( v8 != 4 && (v6 != 6 || (v17 = *(_QWORD *)(v9 + 136)) == 0 || v27 != *(_QWORD *)(v17 + 184)) )
+    if ( v8 != 4 && (Options != 6 || (v17 = *(_QWORD *)(v9 + 136)) == 0 || v27 != *(_QWORD *)(v17 + 184)) )
     {
       if ( (!a1 || (a1[4] & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -167,7 +174,7 @@ LABEL_19:
           v18 + 32,
           v27,
           *(_QWORD *)(*(_QWORD *)(v26 + 184) + 8LL),
-          v6,
+          Options,
           v26);
       }
       v4 = -1073741790;
@@ -180,15 +187,15 @@ LABEL_41:
       NtfsStatusTraceAndDebugInternal(0LL, v4, v16);
       goto LABEL_68;
     }
-    switch ( v6 )
+    switch ( Options )
     {
-      case 2:
-        v21 = NtfsSetFsLabelInfo(a1, v9, v7);
+      case 2u:
+        v21 = NtfsSetFsLabelInfo(a1, v9, MasterIrp);
         break;
-      case 6:
+      case 6u:
         if ( *(_QWORD *)(v9 + 136) )
         {
-          NtfsUpdateQuotaDefaults(a1, v9, (__int64)v7);
+          NtfsUpdateQuotaDefaults(a1, v9, (__int64)MasterIrp);
           v4 = 0;
         }
         else
@@ -196,8 +203,8 @@ LABEL_41:
           v4 = -1073741811;
         }
         goto LABEL_67;
-      case 8:
-        v21 = NtfsSetFsVolumeObjectIdInfo((__int64)a1, v9, v7);
+      case 8u:
+        v21 = NtfsSetFsVolumeObjectIdInfo((__int64)a1, v9, (__int128 *)&MasterIrp->Type);
         break;
       default:
         v4 = -1073741811;
@@ -225,7 +232,7 @@ LABEL_68:
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, v4, 0x240288u);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v4, a2 != 0, (v4 & 0x80000000) == 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, v4, a2 != 0LL, (v4 & 0x80000000) == 0);
     return v4;
   }
   if ( (v10 & 0x20) == 0 )
@@ -237,7 +244,7 @@ LABEL_68:
       {
         NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC000026E, 0x2401EFu);
       }
-      NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741202, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741202, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v11 = 2359792;
@@ -252,7 +259,7 @@ LABEL_68:
   {
     NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC0000189, 0x2401E3u);
   }
-  NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741431, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741431, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     v11 = 2359780;

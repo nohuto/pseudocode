@@ -14,7 +14,7 @@ __int64 __fastcall WlAccessibilitypAclKeyForUser(HKEY hKey, void *a2)
   void *SecurityDescriptor; // rax
   void *v4; // rdi
   unsigned __int32 v5; // ebx
-  CMachine *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   PSID v9; // [rsp+28h] [rbp-40h] BYREF
   int v10; // [rsp+30h] [rbp-38h]
@@ -43,9 +43,9 @@ __int64 __fastcall WlAccessibilitypAclKeyForUser(HKEY hKey, void *a2)
     if ( v5 )
     {
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v7 = 12;
         goto LABEL_6;
@@ -60,13 +60,13 @@ __int64 __fastcall WlAccessibilitypAclKeyForUser(HKEY hKey, void *a2)
   {
     v5 = 14;
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v7 = 11;
 LABEL_6:
-      WPP_SF_d(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v5);
+      WPP_SF_d(v6->Logger, v7, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v5);
     }
   }
   if ( v4 )

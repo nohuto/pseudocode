@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt::Windows::ApplicationModel::AppInfo>::Package(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        _QWORD *a2,
+        struct IUnknown *a2,
         __int64 a3)
 {
   __int64 (__fastcall ***v4)(_QWORD, void *, __int64 *); // rcx
@@ -24,7 +24,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt
   __int128 v11; // [rsp+30h] [rbp-10h]
   __int64 v12; // [rsp+60h] [rbp+20h] BYREF
   __int64 v13; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v14; // [rsp+78h] [rbp+38h] BYREF
+  IUnknownVtbl *v14; // [rsp+78h] [rbp+38h] BYREF
 
   v14 = 0LL;
   v4 = *a1;
@@ -49,7 +49,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt
   }
   v10 = 0;
   v11 = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v6 + 48LL))(v6, &v14);
+  v7 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl **, __int64))(*(_QWORD *)v6 + 48LL))(v6, &v14, a3);
   if ( v7 < 0 )
   {
     winrt::throw_hresult(v7, &v10, v8);
@@ -58,6 +58,6 @@ _QWORD *__fastcall winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
   }
-  *a2 = v14;
-  return a2;
+  a2->lpVtbl = v14;
+  return &a2->lpVtbl;
 }

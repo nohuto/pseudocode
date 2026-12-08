@@ -27,10 +27,10 @@ signed int *__fastcall lambda_d61b288df26b99e0330e99e4b6525b65_::operator()(__in
   __int64 *v12; // rbx
   __int64 *v13; // rax
   __int64 v14[2]; // [rsp+20h] [rbp-10h] BYREF
-  __int64 *v15; // [rsp+60h] [rbp+30h] BYREF
+  struct IUnknown v15; // [rsp+60h] [rbp+30h] BYREF
   int v16; // [rsp+68h] [rbp+38h] BYREF
   int v17; // [rsp+6Ch] [rbp+3Ch]
-  __int64 v18; // [rsp+78h] [rbp+48h] BYREF
+  struct IUnknown v18; // [rsp+78h] [rbp+48h] BYREF
 
   v17 = HIDWORD(a2);
   v5 = 0;
@@ -51,7 +51,7 @@ signed int *__fastcall lambda_d61b288df26b99e0330e99e4b6525b65_::operator()(__in
       v8 = 1;
     }
   }
-  if ( (v5 & 1) != 0 && v15 )
+  if ( (v5 & 1) != 0 && v15.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
   }
@@ -81,7 +81,7 @@ signed int *__fastcall lambda_d61b288df26b99e0330e99e4b6525b65_::operator()(__in
       a1 + 1,
       &v15);
     v12 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-            &v15,
+            (__int64 **)&v15,
             v14);
     v13 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
             a3,
@@ -93,15 +93,15 @@ signed int *__fastcall lambda_d61b288df26b99e0330e99e4b6525b65_::operator()(__in
     result = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_IEvaluateItemEventArgs<winrt::Windows::Internal::ComposableShell::Multitasking::IEvaluateItemEventArgs>::EvaluationState(
                (__int64 *)a3,
                (unsigned int *)&v16);
-    if ( v18 )
+    if ( v18.lpVtbl )
     {
-      result = (signed int *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v18);
+      result = (signed int *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v18);
     }
     if ( v14[0] )
     {
       result = (signed int *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v14);
     }
-    if ( v15 )
+    if ( v15.lpVtbl )
     {
       return (signed int *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
     }

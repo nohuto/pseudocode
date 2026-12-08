@@ -87,7 +87,7 @@ __int64 __fastcall GrepSelectBitmap(__int64 a1, XDCOBJ *a2, __int64 a3, char a4)
   __int64 v52; // r9
   int v53; // eax
   _BOOL8 v54; // r8
-  __int64 v55; // rdx
+  DC *v55; // rdx
   unsigned int v56; // ecx
   int v57; // ecx
   unsigned int v58; // ecx
@@ -288,13 +288,13 @@ LABEL_58:
       }
       v53 = *((_DWORD *)v21 + 28);
       v54 = (v53 & 0x4000) != 0 || (v53 & 0x800010) != 0 && (*(_DWORD *)(v22 + 40) & 1) != 0;
-      v55 = *(_QWORD *)a2;
+      v55 = *(DC **)a2;
       v56 = *(_DWORD *)(*(_QWORD *)a2 + 36LL) | 0x200;
       if ( !v54 )
       {
         v56 = *(_DWORD *)(*(_QWORD *)a2 + 36LL) & 0xFFFFFDFF;
       }
-      *(_DWORD *)(v55 + 36) = v56;
+      *((_DWORD *)v55 + 9) = v56;
       v57 = *(_DWORD *)(*(_QWORD *)a2 + 36LL);
       if ( (v57 & 0x200) != 0 && (*((_DWORD *)v21 + 28) & 0x200) != 0 )
       {
@@ -305,7 +305,7 @@ LABEL_58:
         v58 = v57 & 0xFFFF7FFF;
       }
       *(_DWORD *)(*(_QWORD *)a2 + 36LL) = v58;
-      if ( !SURFACE::bIsDefault(v21, v55, v54, 512LL) )
+      if ( !SURFACE::bIsDefault(v21, (__int64)v55, v54, 512LL) )
       {
         HmgIncrementShareReferenceCount(v21);
         ++*((_DWORD *)v21 + 42);

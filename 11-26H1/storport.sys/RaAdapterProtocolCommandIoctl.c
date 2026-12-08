@@ -54,7 +54,7 @@ LABEL_8:
     *(_QWORD *)(a2 + 56) = 0LL;
     goto LABEL_9;
   }
-  ProtocolCommandEffects = RaValidateProtocolCommandIoctl(a1[1], a2);
+  ProtocolCommandEffects = RaValidateProtocolCommandIoctl(a1[1], (_IRP *)a2);
   if ( ProtocolCommandEffects < 0 )
   {
     goto LABEL_8;

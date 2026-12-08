@@ -9,7 +9,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::Foundation::ITypedEventHandler_impl_Windows::Foundation::Internal::AggregateType_Windows::System::UserWatcher___Windows::System::IUserWatcher____Windows::Foundation::Internal::AggregateType_Windows::System::UserChangedEventArgs___Windows::System::IUserChangedEventArgs_____::___Windows::System::IUserWatcher___Windows::System::IUserChangedEventArgs____::DelegateInvokeHelper_Microsoft::WRL::Implements_Microsoft::WRL::RuntimeClassFlags_2__Windows::Foundation::ITypedEventHandler_Windows::System::UserWatcher___Windows::System::UserChangedEventArgs____Microsoft::WRL::FtmBase___lambda_aaa9b3e3e77bc6900f26072d6eeeed96___1_Windows::System::IUserWatcher___Windows::System::IUserChangedEventArgs___::DelegateInvokeHelper_Microsoft::WRL::Implements_Microsoft::WRL::RuntimeClassFlags_2__Windows::Foundation::ITypedEventHandler_Windows::System::UserWatcher___Windows::System::UserChangedEventArgs____Microsoft::WRL::FtmBase___lambda_aaa9b3e3e77bc6900f26072d6eeeed96___1_Windows::System::IUserWatcher___Windows::System::IUserChangedEventArgs___(
         __int64 a1,
-        _QWORD *a2)
+        HSTRING_HEADER *a2)
 {
   _QWORD *v4; // rsi
 
@@ -24,12 +24,12 @@ __int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Wind
     (*(void (__fastcall **)(Microsoft::WRL::Details *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_ + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
   }
   *(_QWORD *)(a1 + 64) = 0LL;
-  if ( (_QWORD *)(a1 + 64) != a2 )
+  if ( (HSTRING_HEADER *)(a1 + 64) != a2 )
   {
-    *(_QWORD *)(a1 + 64) = *a2;
-    *a2 = 0LL;
+    *(_QWORD *)(a1 + 64) = a2->Reserved.Reserved1;
+    a2->Reserved.Reserved1 = 0LL;
   }
-  *(_QWORD *)(a1 + 72) = a2[1];
+  *(_QWORD *)(a1 + 72) = *(_QWORD *)&a2->Reserved.Reserved2[8];
   *(_QWORD *)a1 = off_18017D788;
   *v4 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::System::UserWatcher *,Windows::System::UserChangedEventArgs *>,Microsoft::WRL::FtmBase>>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
   return a1;

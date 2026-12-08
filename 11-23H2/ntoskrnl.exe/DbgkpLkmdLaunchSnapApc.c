@@ -33,7 +33,7 @@ __int64 __fastcall DbgkpLkmdLaunchSnapApc(__int64 a1, __int64 a2, __int64 a3, __
   *((_QWORD *)PoolWithTag + 12) = a1;
   *((_QWORD *)PoolWithTag + 14) = a4;
   KeInitializeEvent((PRKEVENT)PoolWithTag + 5, NotificationEvent, 0);
-  KeInitializeApc((__int64)v9, a3, 0, (__int64)DbgkpLkmdSnapThreadApc, 0LL, 0LL, 0, 0LL);
+  KeInitializeApc((__int64)v9, (struct _KTHREAD *)a3, 0, (__int64)DbgkpLkmdSnapThreadApc, 0LL, 0LL, 0, 0LL);
   if ( (unsigned __int8)KeInsertQueueApc((__int64)v9, (__int64)v9, (__int64)v11, 2) )
   {
     Timeout.QuadPart = -50000000LL;

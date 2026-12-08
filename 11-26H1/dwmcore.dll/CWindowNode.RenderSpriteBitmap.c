@@ -48,7 +48,7 @@ __int64 __fastcall CWindowNode::RenderSpriteBitmap(
   struct D2D_RECT_F v28; // [rsp+40h] [rbp-C0h] BYREF
   char v29; // [rsp+50h] [rbp-B0h]
   const struct CShape *v30; // [rsp+58h] [rbp-A8h] BYREF
-  __int128 v31; // [rsp+60h] [rbp-A0h] BYREF
+  struct D2D_RECT_F v31; // [rsp+60h] [rbp-A0h] BYREF
   char v32; // [rsp+70h] [rbp-90h]
   _BYTE v33[64]; // [rsp+80h] [rbp-80h] BYREF
   int v34; // [rsp+C0h] [rbp-40h]
@@ -62,7 +62,7 @@ __int64 __fastcall CWindowNode::RenderSpriteBitmap(
   v10 = v4 & 1;
   v31 = 0LL;
   v28 = 0LL;
-  EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, 0, (__int64 *)this + 110, (int *)&v31, 0LL);
+  EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, 0, (__int64 *)this + 110, &v31, 0LL);
   if ( EffectiveBounds < 0 )
   {
     v12 = 1337LL;
@@ -86,7 +86,7 @@ LABEL_3:
     CMILMatrix::Transform2DBoundsHelper<0>((__int64)v33, &v28, &v27.left);
     for ( i = 0LL; i < 16; i += 4LL )
     {
-      *(float *)((char *)&v28.left + i) = (float)*(int *)((char *)&v31 + i);
+      *(float *)((char *)&v28.left + i) = (float)*(int *)((char *)&v31.left + i);
     }
     if ( v28.left > v27.left )
     {
@@ -153,10 +153,10 @@ LABEL_42:
       {
         *(_QWORD *)&v27.left = 0LL;
         CRectanglesShape::CRectanglesShape((CRectanglesShape *)v35, (const __m128i *)&v28);
-        *((_QWORD *)&v31 + 1) = 0LL;
-        *(_QWORD *)&v31 = &v27;
+        *(_QWORD *)&v31.right = 0LL;
+        *(_QWORD *)&v31.left = &v27;
         v32 = 1;
-        EffectiveBounds = CShape::Combine((CShape *)v35, v22, (char *)v17, 0LL, 1, (struct CShape **)&v31 + 1);
+        EffectiveBounds = CShape::Combine((CShape *)v35, v22, (char *)v17, 0LL, 1, (struct CShape **)&v31.right);
         wil::details::out_param_t<std::unique_ptr<CShape>>::~out_param_t<std::unique_ptr<CShape>>((__int64)&v31);
         if ( EffectiveBounds < 0 )
         {

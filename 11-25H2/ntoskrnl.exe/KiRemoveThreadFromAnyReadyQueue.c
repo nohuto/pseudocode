@@ -21,7 +21,7 @@ unsigned __int8 __fastcall KiRemoveThreadFromAnyReadyQueue(struct _KPRCB *a1, __
   }
   if ( *(int *)(a3 + 536) >= 0 )
   {
-    return KiRemoveThreadFromReadyQueue((__int64)a1, (_QWORD *)(a3 + 216), a4);
+    return KiRemoveThreadFromReadyQueue(a1, (_QWORD *)(a3 + 216), a4);
   }
   if ( (*(_DWORD *)(a3 + 120) & 0x400000) != 0 )
   {

@@ -37,7 +37,7 @@ __int64 __fastcall DxgkGetPathsModality(__int64 a1, _DWORD *a2, unsigned __int16
   const wchar_t *v16; // r9
   unsigned int i; // edi
   __int64 v18; // r14
-  int *v19; // r15
+  _DWORD *v19; // r15
   int v20; // [rsp+50h] [rbp-B0h] BYREF
   __int128 v21; // [rsp+58h] [rbp-A8h]
   __int64 v22; // [rsp+68h] [rbp-98h]

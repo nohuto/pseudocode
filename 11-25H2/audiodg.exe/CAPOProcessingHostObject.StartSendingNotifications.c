@@ -13,7 +13,7 @@
 __int64 __fastcall CAPOProcessingHostObject::StartSendingNotifications(_RTL_CRITICAL_SECTION *this)
 {
   _RTL_CRITICAL_SECTION *v2; // rbx
-  __int64 *v3; // rax
+  PROPVARIANT *v3; // rax
   const char *v4; // r9
   __int64 result; // rax
   __int64 v6; // [rsp+20h] [rbp-18h] BYREF
@@ -39,8 +39,8 @@ __int64 __fastcall CAPOProcessingHostObject::StartSendingNotifications(_RTL_CRIT
     }
     else
     {
-      v3 = std::make_shared<CSerialWorkQueue,>(&v6);
-      std::shared_ptr<CSerialWorkQueue>::operator=(&this[2].DebugInfo, v3);
+      v3 = (PROPVARIANT *)std::make_shared<CSerialWorkQueue,>(&v6);
+      std::shared_ptr<CSerialWorkQueue>::operator=((PROPVARIANT *)&this[2], v3);
       if ( v7 )
       {
         std::_Ref_count_base::_Decref(v7);
@@ -73,7 +73,7 @@ __int64 __fastcall CAPOProcessingHostObject::StartSendingNotifications(_RTL_CRIT
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x60,
-                           (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\apoprocessinghostobject.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\apoprocessinghostobject.cpp",
                            v4);
   }
   return result;

@@ -46,7 +46,7 @@ void __stdcall IoCancelFileOpen(PDEVICE_OBJECT DeviceObject, PFILE_OBJECT FileOb
   IrpMustSucceed->Flags = 1028;
   CurrentStackLocation[-1].MajorFunction = 18;
   CurrentStackLocation[-1].FileObject = FileObject;
-  IopQueueThreadIrp((__int64)IrpMustSucceed);
+  IopQueueThreadIrp(IrpMustSucceed);
   if ( IoCallDriver(DeviceObject, IrpMustSucceed) == STATUS_PENDING )
   {
     KeWaitForSingleObject(&Event, UserRequest, 0, 0, 0LL);
@@ -57,6 +57,6 @@ void __stdcall IoCancelFileOpen(PDEVICE_OBJECT DeviceObject, PFILE_OBJECT FileOb
   FileObject->Flags |= 0x200000u;
   if ( FileObject->FileObjectExtension )
   {
-    IopCloseFileObjectExtension((__int64)FileObject);
+    IopCloseFileObjectExtension(FileObject);
   }
 }

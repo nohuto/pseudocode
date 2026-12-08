@@ -90,7 +90,7 @@ BOOLEAN __fastcall WdipTimeoutCheckRoutine(__int64 a1, __int64 a2, __int64 a3, s
     || (v15 = WdipSemPushLock,
         v15 != _InterlockedCompareExchange64((volatile signed __int64 *)&WdipSemPushLock, v14, WdipSemPushLock)) )
   {
-    ExfReleasePushLock(&WdipSemPushLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&WdipSemPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&WdipSemPushLock);
   KeLeaveCriticalRegion();

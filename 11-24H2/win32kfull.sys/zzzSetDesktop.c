@@ -17,7 +17,7 @@ __int64 __fastcall zzzSetDesktop(__int64 a1, __int64 a2, void *a3)
 {
   void **v6; // r15
   PVOID *v7; // r13
-  _QWORD *v8; // r12
+  __int64 *v8; // r12
   _OWORD *v9; // r14
   __int64 v10; // rcx
   __int64 v11; // r8
@@ -25,7 +25,7 @@ __int64 __fastcall zzzSetDesktop(__int64 a1, __int64 a2, void *a3)
   _QWORD *v13; // rax
   __int64 v14; // rdx
   _OWORD *v15; // rax
-  _OWORD *v16; // rcx
+  __int64 v16; // rcx
   _QWORD *DesktopView; // rax
   __int64 v18; // rdx
   __int64 v19; // rcx
@@ -69,7 +69,7 @@ __int64 __fastcall zzzSetDesktop(__int64 a1, __int64 a2, void *a3)
   }
   v7 = (PVOID *)*v6;
   Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v26, *v6);
-  v8 = (_QWORD *)(a1 + 488);
+  v8 = (__int64 *)(a1 + 488);
   v9 = *(_OWORD **)(a1 + 488);
   if ( *v6 )
   {
@@ -83,7 +83,7 @@ __int64 __fastcall zzzSetDesktop(__int64 a1, __int64 a2, void *a3)
     v22[1] = v23;
     if ( v23 != v22 )
     {
-      v8 = (_QWORD *)(a1 + 488);
+      v8 = (__int64 *)(a1 + 488);
     }
   }
   LockObjectAssignment(a1 + 496, a2);
@@ -100,8 +100,8 @@ __int64 __fastcall zzzSetDesktop(__int64 a1, __int64 a2, void *a3)
       *(_QWORD *)(v14 + 8) = v12;
       *v13 = v12;
       v15 = DesktopAllocInternal(a2, 0x30u, v11, 0);
-      *v8 = v15;
-      v16 = (_OWORD *)(a1 + 1104);
+      *v8 = (__int64)v15;
+      v16 = a1 + 1104;
       if ( !v15 )
       {
         *v8 = v16;
@@ -115,7 +115,7 @@ LABEL_36:
   *(_QWORD *)(a1 + 512) = *(_QWORD *)(W32GetUserSessionState(v10) + 50432);
   v15 = (_OWORD *)(a1 + 1104);
   *v8 = a1 + 1104;
-  v16 = (_OWORD *)(a1 + 1104);
+  v16 = a1 + 1104;
 LABEL_10:
   if ( v9 )
   {
@@ -125,7 +125,7 @@ LABEL_10:
       v15[1] = v9[1];
       v15[2] = v9[2];
     }
-    if ( v9 != v16 )
+    if ( v9 != (_OWORD *)v16 )
     {
       RtlFreeHeap(v7[17], 0, v9);
     }

@@ -28,16 +28,11 @@ __int64 __fastcall CMuteSoftware::SetMuteValue(CMuteSoftware *this, int a2)
   char *v16; // [rsp+B0h] [rbp+18h]
 
   v4 = 0;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x1Au,
-      (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids,
-      this,
-      a2);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids, this, a2);
   }
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 56));
   v16 = (char *)this + 56;
@@ -65,15 +60,11 @@ __int64 __fastcall CMuteSoftware::SetMuteValue(CMuteSoftware *this, int a2)
       goto LABEL_17;
     }
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x1Bu,
-      (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x1Bu, (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids, this);
   }
   _InterlockedExchange((volatile __int32 *)this + 24, 1);
   v8 = (*(__int64 (__fastcall **)(struct IAudioService *))(*(_QWORD *)g_AudioService + 128LL))(g_AudioService);

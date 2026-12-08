@@ -29,7 +29,7 @@
  */
 
 __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         _QWORD *a2)
 {
   int v3; // ebx
@@ -39,12 +39,14 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   __int64 v8; // [rsp+30h] [rbp-18h]
 
   *a2 = 0LL;
-  if ( *a1 )
+  if ( a1->Ptr )
   {
     v6 = 0LL;
     v7 = 0LL;
     v8 = 0LL;
-    v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(&v6, a1);
+    v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
+           &v6,
+           (__int64 *)a1);
     if ( v3 >= 0 )
     {
       v4 = v6;

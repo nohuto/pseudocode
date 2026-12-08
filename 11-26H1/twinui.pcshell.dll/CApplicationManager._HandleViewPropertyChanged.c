@@ -283,7 +283,7 @@ LABEL_26:
           punk = 0LL;
           v52 = 32;
           v29 = *(void (__fastcall **)(char *, GUID *, __int64 *))(*((_QWORD *)this + 6) + 32LL);
-          v30 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+          v30 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
           v29((char *)this + 48, &GUID_00000000_0000_0000_c000_000000000046, v30);
           v31 = IUnknown_QueryService(
                   punk,

@@ -12,17 +12,21 @@
 
 void __fastcall CDrawListBatchManager::~CDrawListBatchManager(volatile signed __int32 **this)
 {
-  char *v2; // rdi
+  volatile signed __int32 *v2; // rdi
   volatile signed __int32 *v3; // rcx
   volatile signed __int32 *v4; // rcx
 
   CDrawListBatchManager::DestroyDeviceResources((CDrawListBatchManager *)this);
-  v2 = (char *)this[17];
+  v2 = this[17];
   if ( v2 )
   {
     *(_QWORD *)v2 = &CBatchOptimizer::`vftable';
-    `vector destructor iterator'(v2 + 80, 520LL, 8LL, (void (__fastcall *)(char *))SharedStateLayer::~SharedStateLayer);
-    operator delete(v2);
+    `vector destructor iterator'(
+      (char *)v2 + 80,
+      520LL,
+      8LL,
+      (void (__fastcall *)(char *))SharedStateLayer::~SharedStateLayer);
+    operator delete((void *)v2);
   }
   v3 = this[16];
   if ( v3 )

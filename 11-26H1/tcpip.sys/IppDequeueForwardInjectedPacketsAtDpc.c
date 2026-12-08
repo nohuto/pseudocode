@@ -16,9 +16,9 @@ unsigned int __fastcall IppDequeueForwardInjectedPacketsAtDpc(unsigned int a1)
 {
   char *v1; // rsi
   __int64 v2; // rdi
-  _QWORD *v3; // rbx
+  _QWORD **v3; // rbx
   char *v4; // rsi
-  _QWORD *v5; // rbx
+  _QWORD **v5; // rbx
   unsigned int result; // eax
   _QWORD *v7; // rbx
   void *v8; // rcx
@@ -29,18 +29,18 @@ unsigned int __fastcall IppDequeueForwardInjectedPacketsAtDpc(unsigned int a1)
 
   v1 = (char *)ForwardInjectionPerProcessorState;
   v2 = 112LL * a1;
-  v3 = (char *)ForwardInjectionPerProcessorState + v2 + 80;
+  v3 = (_QWORD **)((char *)ForwardInjectionPerProcessorState + v2 + 80);
   if ( *v3 )
   {
-    IppFragmentPackets((unsigned int)&Ipv4Global);
+    IppFragmentPackets((__int64)&Ipv4Global, *v3);
     *v3 = 0LL;
     *(_QWORD *)&v1[v2 + 88] = v3;
   }
   v4 = (char *)ForwardInjectionPerProcessorState;
-  v5 = (char *)ForwardInjectionPerProcessorState + v2 + 96;
+  v5 = (_QWORD **)((char *)ForwardInjectionPerProcessorState + v2 + 96);
   if ( *v5 )
   {
-    IppFragmentPackets((unsigned int)&Ipv6Global);
+    IppFragmentPackets((__int64)&Ipv6Global, *v5);
     *v5 = 0LL;
     *(_QWORD *)&v4[v2 + 104] = v5;
   }

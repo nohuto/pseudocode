@@ -12,11 +12,11 @@
  */
 
 void __fastcall IppIndicateArpPacketsToIpsServiceChain(
-        __int64 a1,
+        _LIST_ENTRY *a1,
         char a2,
         __int64 a3,
         const UCHAR *a4,
-        _DWORD *a5,
+        IN_ADDR *a5,
         char a6,
         _QWORD *a7)
 {
@@ -27,20 +27,20 @@ void __fastcall IppIndicateArpPacketsToIpsServiceChain(
   _BYTE *v14; // r9
   unsigned __int64 v15; // rcx
   unsigned __int16 v16; // dx
-  unsigned int *v17; // r12
+  _LIST_ENTRY *Flink; // r12
   unsigned __int16 v18; // r8
-  unsigned int *v19; // rbx
-  __int64 v20; // r14
-  unsigned int **v21; // r12
+  _LIST_ENTRY *v19; // rbx
+  _LIST_ENTRY *v20; // r14
+  _LIST_ENTRY *v21; // r12
   _BYTE *v22; // rcx
   _QWORD *v23; // r10
   KIRQL v24; // [rsp+60h] [rbp-A0h]
   KIRQL CurrentIrql; // [rsp+61h] [rbp-9Fh]
   __int128 v27; // [rsp+78h] [rbp-88h] BYREF
   __int64 v28; // [rsp+88h] [rbp-78h]
-  __int64 v29; // [rsp+90h] [rbp-70h]
-  unsigned int **v30; // [rsp+98h] [rbp-68h]
-  unsigned int *v31; // [rsp+A0h] [rbp-60h]
+  _LIST_ENTRY *v29; // [rsp+90h] [rbp-70h]
+  _LIST_ENTRY *Blink; // [rsp+98h] [rbp-68h]
+  _LIST_ENTRY *v31; // [rsp+A0h] [rbp-60h]
   _QWORD *v32; // [rsp+A8h] [rbp-58h]
   _BYTE v33[968]; // [rsp+B0h] [rbp-50h] BYREF
 
@@ -70,7 +70,7 @@ void __fastcall IppIndicateArpPacketsToIpsServiceChain(
       v13 = 2;
     }
   }
-  if ( a4 && a5 && Ipv4AddressType(a4) == NlatUnicast && *(_DWORD *)a4 == *a5 )
+  if ( a4 && a5 && Ipv4AddressType(a4) == NlatUnicast && *(_DWORD *)a4 == a5->S_un.S_addr )
   {
     v13 |= 0x10u;
   }
@@ -81,12 +81,12 @@ void __fastcall IppIndicateArpPacketsToIpsServiceChain(
   }
   v14 = &v33[48];
   v15 = *a7;
-  v30 = *(unsigned int ***)(a1 + 8);
+  Blink = a1->Blink;
   v16 = -1;
-  v17 = v30[12];
+  Flink = Blink[6].Flink;
   v18 = 0;
-  v31 = v17;
-  v19 = *(unsigned int **)v17;
+  v31 = Flink;
+  v19 = Flink->Flink;
   *(_QWORD *)&v33[8] = v29;
   *(_QWORD *)&v33[96] = 0x800000000LL;
   *(_DWORD *)v33 = 1918062665;
@@ -103,14 +103,14 @@ void __fastcall IppIndicateArpPacketsToIpsServiceChain(
   *(_QWORD *)&v33[56] = v15;
   *(_OWORD *)&v33[64] = v15;
   *(_OWORD *)&v33[80] = 0LL;
-  if ( v19 != v17 )
+  if ( v19 != Flink )
   {
     do
     {
-      v20 = *((_QWORD *)v19 + 2);
-      if ( *(_QWORD *)(*(_QWORD *)(v20 + 80) + 24LL) )
+      v20 = v19[1].Flink;
+      if ( v20[5].Flink[1].Blink )
       {
-        v21 = v30;
+        v21 = Blink;
         while ( 1 )
         {
           *(_WORD *)&v33[32] = ++v16;
@@ -128,12 +128,12 @@ void __fastcall IppIndicateArpPacketsToIpsServiceChain(
             *((_QWORD *)v22 + 2) = v23;
             if ( *((_QWORD *)&v27 + 1) )
             {
-              (*(void (__fastcall **)(_QWORD, _BYTE *, _QWORD, _QWORD, _QWORD, __int128 *, __int64, const UCHAR *, _DWORD *, int))(*(_QWORD *)(v20 + 80) + 24LL))(
-                *(_QWORD *)(v20 + 88),
+              ((void (__fastcall *)(_LIST_ENTRY *, _BYTE *, _LIST_ENTRY *, _QWORD, _LIST_ENTRY *, __int128 *, __int64, const UCHAR *, IN_ADDR *, int))v20[5].Flink[1].Blink)(
+                v20[5].Blink,
                 v33,
-                **v21,
-                *((unsigned int *)v21 + 2),
-                *((_QWORD *)v19 + 3),
+                v21->Flink->Flink,
+                LODWORD(v21->Blink),
+                v19[1].Blink,
                 &v27,
                 a3,
                 a4,
@@ -147,13 +147,13 @@ void __fastcall IppIndicateArpPacketsToIpsServiceChain(
         }
         v18 = *(_WORD *)&v33[36];
         v16 = -1;
-        v17 = v31;
+        Flink = v31;
         *(_WORD *)&v33[32] = -1;
         *(_WORD *)&v33[34] = *(_WORD *)&v33[36];
       }
-      v19 = *(unsigned int **)v19;
+      v19 = v19->Flink;
     }
-    while ( v19 != v17 );
+    while ( v19 != Flink );
     v11 = CurrentIrql;
     v12 = v24;
     v8 = v32;

@@ -47,7 +47,7 @@ __int64 __fastcall CSettingsManager::_InitializeFamilySafety(CSettingsManager *t
   if ( ActivationFactory >= 0 )
   {
     memset(&StringSid, 0, sizeof(StringSid));
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&StringSid);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
     *(_QWORD *)&StringSid.Reserved.Reserved2[8] = -1LL;
     *(_QWORD *)&StringSid.Reserved.Reserved2[16] = -1LL;
     ActivationFactory = GetCurrentUserSidString((LPWSTR *)&StringSid);
@@ -82,7 +82,7 @@ __int64 __fastcall CSettingsManager::_InitializeFamilySafety(CSettingsManager *t
       }
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pUnk);
     }
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&StringSid);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
   }
   if ( ActivationFactory == -2147221164 )
   {

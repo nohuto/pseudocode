@@ -50,7 +50,7 @@ __int64 __fastcall CommitLibraryChanges(IUnknown *punk, __int64 a2, struct IShel
                  (void **)&v19);
     if ( Instance >= 0 )
     {
-      SetLibraryPinState((__int64)v19, 1);
+      SetLibraryPinState((struct IUnknown *)v19, 1);
       v7 = (struct IShellItem **)(a2 + 24);
       goto LABEL_5;
     }
@@ -115,7 +115,7 @@ LABEL_23:
             EnumShellBrowsers((__int64 (__fastcall *)(LONGLONG, __int64))_NavigateBrowserLayoutCallback, (__int64)v15);
           }
         }
-        SafeRelease<IViewSettings>((__int64 *)&v20);
+        SafeRelease<IViewSettings>((IUnknown *)&v20);
         v12 = Instance < 0;
       }
       if ( v12

@@ -28,7 +28,7 @@ void __fastcall rimProcessInput(__int64 a1, __int64 a2, __int64 a3, __m128i *a4,
   int v11; // ecx
   int v12; // ecx
   int v13; // edi
-  size_t v14; // rax
+  unsigned __int64 v14; // rax
   unsigned __int64 v15; // rdx
   __int64 v16; // rcx
   int v17; // eax
@@ -122,7 +122,7 @@ LABEL_6:
         v30 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
         if ( v25 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v15, a3);
+          UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v15);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v25,
@@ -148,7 +148,7 @@ LABEL_6:
       {
         v22 = *(_QWORD *)(a2 + 16);
       }
-      RtlWriteULong64ToUser(*(_QWORD **)(a1 + 864), v22);
+      RtlWriteULong64ToUser(*(WPP_TRACE_CONTROL_BLOCK **)(a1 + 864), v22);
       RtlCopyToUser(*(volatile void **)(a1 + 872), &Size, 0x10uLL);
       RtlCopyToUser(**(volatile void ***)(a1 + 880), v5, Size.m128i_u64[1]);
       if ( a5 )

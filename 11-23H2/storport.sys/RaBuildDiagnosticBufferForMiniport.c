@@ -7,11 +7,11 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaBuildDiagnosticBufferForMiniport(_QWORD *a1, __int64 a2, int a3, _QWORD *a4, _DWORD *a5)
+__int64 __fastcall RaBuildDiagnosticBufferForMiniport(_QWORD *a1, _IRP *a2, int a3, _QWORD *a4, _DWORD *a5)
 {
   __int64 v5; // rdi
   unsigned int v6; // ebx
-  __int64 v7; // r15
+  _IRP *MasterIrp; // r15
   __int64 v9; // rbp
   int v10; // r14d
   unsigned __int64 v11; // rax
@@ -22,7 +22,7 @@ __int64 __fastcall RaBuildDiagnosticBufferForMiniport(_QWORD *a1, __int64 a2, in
 
   v5 = a1[8];
   v6 = 0;
-  v7 = *(_QWORD *)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   if ( *(_DWORD *)v5 == 1431193940 )
   {
     v9 = *(_QWORD *)(v5 + 24);
@@ -63,8 +63,8 @@ __int64 __fastcall RaBuildDiagnosticBufferForMiniport(_QWORD *a1, __int64 a2, in
       v14[3] = v15;
       *(_QWORD *)(v14 + 1) = 0x47414944524F5453LL;
       v14[7] = 44;
-      v14[10] = *(_DWORD *)(v7 + 16);
-      v14[9] = *(_DWORD *)(v7 + 12);
+      v14[10] = MasterIrp->Flags;
+      v14[9] = HIDWORD(MasterIrp->MdlAddress);
       v14[8] = v10 + 40;
       v14[15] = v10;
       *a4 = v14;

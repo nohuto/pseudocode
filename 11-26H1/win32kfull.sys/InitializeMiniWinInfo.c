@@ -14,18 +14,18 @@
 void __fastcall InitializeMiniWinInfo(const struct tagWND *const a1, struct tagMINIWINDOWINFO *a2)
 {
   char *v2; // rdi
-  __m128i *v4; // rbp
+  struct tagRECT *v4; // rbp
   _OWORD *v6; // rcx
   _OWORD *v7; // rax
   _DWORD *v8; // rcx
-  __int64 v9; // rbx
+  signed __int64 v9; // rbx
   __int64 v10; // rdx
   _QWORD *CurrentThreadWin32Thread; // rax
   __int64 v12; // rcx
   unsigned __int16 ScaledLogPixels; // di
 
   v2 = (char *)a1 + 40;
-  v4 = (__m128i *)((char *)a2 + 16);
+  v4 = (struct tagRECT *)((char *)a2 + 16);
   *(_OWORD *)a2 = *(_OWORD *)(*((_QWORD *)a1 + 5) + 88LL);
   *((_OWORD *)a2 + 1) = *(_OWORD *)(*((_QWORD *)a1 + 5) + 104LL);
   *((_DWORD *)a2 + 8) = *(_DWORD *)(*((_QWORD *)a1 + 5) + 28LL);
@@ -67,8 +67,8 @@ void __fastcall InitializeMiniWinInfo(const struct tagWND *const a1, struct tagM
     if ( (_WORD)v12 != 96 )
     {
       ScaledLogPixels = GreGetScaledLogPixels(v12);
-      ScaleDPIRect(a2, (__m128i *)a2, ScaledLogPixels, 0x60u, 0LL, 0LL);
-      ScaleDPIRect(v4, v4, ScaledLogPixels, 0x60u, 0LL, 0LL);
+      ScaleDPIRect((struct tagRECT *)a2, (__m128i *)a2, ScaledLogPixels, 0x60u, 0LL, 0LL);
+      ScaleDPIRect(v4, (__m128i *)v4, ScaledLogPixels, 0x60u, 0LL, 0LL);
     }
   }
 }

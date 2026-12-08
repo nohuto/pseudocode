@@ -20,18 +20,18 @@ __int64 __fastcall VirtualDesktopPersistence_CreateInstance(
   int v4; // eax
   int v5; // ebx
   volatile int *v6; // rdx
-  volatile int *v7; // rcx
+  struct _GUID *v7; // rcx
   const struct _GUID *v8; // rcx
   volatile int *v9; // rcx
   volatile int *v10; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   struct IVirtualDesktopRegistryHelpers *v13; // [rsp+30h] [rbp+8h] BYREF
-  volatile int *v14; // [rsp+38h] [rbp+10h] BYREF
+  struct _GUID *v14; // [rsp+38h] [rbp+10h] BYREF
 
   v13 = a1;
   *a3 = 0LL;
   v14 = 0LL;
-  Microsoft::WRL::ComPtr<VirtualDesktopPersistence>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<VirtualDesktopPersistence>::InternalRelease((volatile int **)&v14);
   v4 = Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopPersistence,VirtualDesktopPersistence,IVirtualDesktopRegistryHelpers * &>(
          &v14,
          (__int64 *)&v13);
@@ -41,15 +41,15 @@ __int64 __fastcall VirtualDesktopPersistence_CreateInstance(
     *a3 = 0LL;
     if ( InlineIsEqualGUID(&GUID_f7ed6698_3d52_49ee_a98b_c9f3cdbb3eba, &GUID_00000000_0000_0000_c000_000000000046) )
     {
-      v10 = v14;
-      *a3 = (void *)v14;
+      v10 = (volatile int *)v14;
+      *a3 = v14;
       (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v10 + 8LL))(v10);
       v5 = 0;
     }
     else if ( InlineIsEqualGUID(v8, v8) )
     {
-      v9 = v14;
-      *a3 = (void *)v14;
+      v9 = (volatile int *)v14;
+      *a3 = v14;
       v5 = 0;
       (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v9 + 8LL))(v9);
     }
@@ -65,7 +65,7 @@ __int64 __fastcall VirtualDesktopPersistence_CreateInstance(
         (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktoppersistence.cpp",
         (const char *)(unsigned int)v5);
     }
-    Microsoft::WRL::ComPtr<VirtualDesktopPersistence>::InternalRelease(&v14);
+    Microsoft::WRL::ComPtr<VirtualDesktopPersistence>::InternalRelease((volatile int **)&v14);
   }
   else
   {
@@ -79,7 +79,7 @@ __int64 __fastcall VirtualDesktopPersistence_CreateInstance(
     {
       v14 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IVirtualDesktopPersistence>::Release(
-        (__int64)v7,
+        v7,
         v6);
     }
   }

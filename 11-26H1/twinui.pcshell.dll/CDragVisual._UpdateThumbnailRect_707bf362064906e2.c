@@ -16,7 +16,7 @@ char __fastcall CDragVisual::_UpdateThumbnailRect(CDragVisual *this, const struc
   char v5; // bl
 
   v5 = 0;
-  if ( !Geometry::operator==(a2, (_DWORD *)this + 60) )
+  if ( !Geometry::operator==(a2, (struct tagRECT *)this + 15) )
   {
     v5 = 1;
     *v2 = *v3;

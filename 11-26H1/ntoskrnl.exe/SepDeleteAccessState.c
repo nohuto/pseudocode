@@ -13,46 +13,46 @@
  *     SeDeassignSecurity
  */
 
-void __fastcall SepDeleteAccessState(__int64 a1)
+void __fastcall SepDeleteAccessState(struct _ACCESS_STATE *a1)
 {
-  __int64 v2; // rdi
-  void *v3; // rcx
-  void *v4; // rcx
+  PVOID AuxData; // rdi
+  wchar_t *Buffer; // rcx
+  wchar_t *v4; // rcx
   __int64 v5; // rcx
 
-  v2 = *(_QWORD *)(a1 + 72);
-  if ( *(_BYTE *)(a1 + 11) )
+  AuxData = a1->AuxData;
+  if ( a1->PrivilegesAllocated )
   {
-    ExFreePoolWithTag(*(PVOID *)v2, 0);
+    ExFreePoolWithTag(*(PVOID *)AuxData, 0);
   }
-  v3 = *(void **)(a1 + 136);
-  if ( v3 )
+  Buffer = a1->ObjectName.Buffer;
+  if ( Buffer )
   {
-    ExFreePoolWithTag(v3, 0);
+    ExFreePoolWithTag(Buffer, 0);
   }
-  v4 = *(void **)(a1 + 152);
+  v4 = a1->ObjectTypeName.Buffer;
   if ( v4 )
   {
     ExFreePoolWithTag(v4, 0);
   }
-  if ( v2 )
+  if ( AuxData )
   {
-    if ( *(_QWORD *)(v2 + 48) && (*(_DWORD *)(a1 + 12) & 0x4000000) == 0 )
+    if ( *((_QWORD *)AuxData + 6) && (a1->Flags & 0x4000000) == 0 )
     {
-      SeDeassignSecurity((PSECURITY_DESCRIPTOR *)(v2 + 48));
+      SeDeassignSecurity((PSECURITY_DESCRIPTOR *)AuxData + 6);
     }
-    if ( *(_QWORD *)(v2 + 72) )
+    if ( *((_QWORD *)AuxData + 9) )
     {
-      v5 = *(_QWORD *)(v2 + 80);
+      v5 = *((_QWORD *)AuxData + 10);
       if ( v5 )
       {
-        if ( *(_QWORD *)(v2 + 56) )
+        if ( *((_QWORD *)AuxData + 7) )
         {
           guard_dispatch_icall_no_overrides(v5);
         }
-        if ( *(_QWORD *)(v2 + 64) )
+        if ( *((_QWORD *)AuxData + 8) )
         {
-          guard_dispatch_icall_no_overrides(*(_QWORD *)(v2 + 80));
+          guard_dispatch_icall_no_overrides(*((_QWORD *)AuxData + 10));
         }
       }
     }

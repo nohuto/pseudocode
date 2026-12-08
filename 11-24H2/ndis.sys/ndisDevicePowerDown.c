@@ -176,7 +176,7 @@ void __fastcall ndisDevicePowerDown(_QWORD *a1)
     {
       SetMiniportDeviceState = ndisPmInitializeMiniport(v2);
     }
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&v2->MiniportOwner);
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&v2->MiniportOwner);
     if ( SetMiniportDeviceState )
     {
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

@@ -216,7 +216,7 @@ LABEL_45:
   }
   CPushLock::ReleaseLock(v20);
   v41 = 0LL;
-  if ( !(unsigned int)UserGetRedirectedWindowOrigin(a1, (__int64)&v41)
+  if ( !(unsigned int)UserGetRedirectedWindowOrigin(a1, (struct _POINTL *)&v41)
     || !(unsigned int)RGNOBJ::bOffset((__int64)&v33, (__int64)&v41) )
   {
     v7 = -1;

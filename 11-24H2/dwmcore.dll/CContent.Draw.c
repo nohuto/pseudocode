@@ -77,7 +77,7 @@ __int64 __fastcall CContent::Draw(CContent *this, struct CDrawingContext *a2, st
   int v30; // esi
   int v31; // esi
   CDrawListCache *v32; // rbx
-  CReconstructableDrawListEntry_UVx2 *(__fastcall *v33)(CReconstructableDrawListEntry_UVx2 *, char); // rax
+  CDrawListCache *(__fastcall *v33)(CDrawListCache *, char); // rax
   __int64 (__fastcall *v35)(CPrimitiveGroupDrawListGenerator **, struct CDrawingContext *, const struct D2D_SIZE_F *, struct CDrawListCache *); // rax
   int DrawList; // eax
   signed __int32 v37; // eax
@@ -571,8 +571,8 @@ LABEL_49:
             (const char *)0x8007029CLL);
         }
         v32 = v61;
-        v33 = *(CReconstructableDrawListEntry_UVx2 *(__fastcall **)(CReconstructableDrawListEntry_UVx2 *, char))(*(_QWORD *)v61 + 16LL);
-        if ( (char *)v33 == (char *)CDrawListEntry::`scalar deleting destructor' )
+        v33 = *(CDrawListCache *(__fastcall **)(CDrawListCache *, char))(*(_QWORD *)v61 + 16LL);
+        if ( v33 == CDrawListEntry::`scalar deleting destructor' )
         {
           CDrawListEntry::~CDrawListEntry(v61);
           CThreadLocalObjectCache<CDrawListEntry,CDrawListEntry>::Free(v32);
@@ -582,7 +582,7 @@ LABEL_49:
           CReconstructableDrawListEntry::~CReconstructableDrawListEntry(v61);
           CThreadLocalObjectCache<CReconstructableDrawListEntry_UVx2,CReconstructableDrawListEntry_UVx2>::Free(v32);
         }
-        else if ( (char *)v33 == (char *)CDrawListCache::`scalar deleting destructor' )
+        else if ( v33 == CDrawListCache::`scalar deleting destructor' )
         {
           CDrawListCache::~CDrawListCache(v61);
           CThreadLocalObjectCache<CDrawListCache,CDrawListCache>::Free(v32);

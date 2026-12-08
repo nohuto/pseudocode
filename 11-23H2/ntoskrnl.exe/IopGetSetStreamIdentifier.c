@@ -11,12 +11,12 @@
  *     KxReleaseSpinLock
  */
 
-__int64 __fastcall IopGetSetStreamIdentifier(__int64 a1, unsigned int a2, __int64 a3, _QWORD *a4, char a5)
+__int64 __fastcall IopGetSetStreamIdentifier(PFILE_OBJECT a1, unsigned int a2, __int64 a3, _QWORD *a4, char a5)
 {
   unsigned int v5; // ebx
   __int64 result; // rax
   _QWORD *v10; // rdi
-  KSPIN_LOCK *v11; // r15
+  KSPIN_LOCK *p_IrpListLock; // r15
   unsigned __int64 v12; // r14
   _QWORD *v13; // rax
   unsigned __int8 v14; // al
@@ -45,7 +45,7 @@ __int64 __fastcall IopGetSetStreamIdentifier(__int64 a1, unsigned int a2, __int6
   v5 = 0;
   v35[0] = 0LL;
   v34 = 0LL;
-  result = IopGetSetSpecificExtension(a1, 4u, 0x10u, a5, &v34, v35);
+  result = IopGetSetSpecificExtension((__int64)a1, 4u, 0x10u, a5, &v34, v35);
   if ( (int)result < 0 )
   {
     goto LABEL_47;
@@ -59,8 +59,8 @@ LABEL_47:
     *a4 = 0LL;
     return result;
   }
-  v11 = (KSPIN_LOCK *)(a1 + 184);
-  v12 = KeAcquireSpinLockRaiseToDpc(v11);
+  p_IrpListLock = &a1->IrpListLock;
+  v12 = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
   v13 = (_QWORD *)*v10;
   if ( !*v10 )
   {
@@ -75,7 +75,7 @@ LABEL_47:
       if ( a5 )
       {
         *a4 = 0LL;
-        KxReleaseSpinLock((volatile signed __int64 *)v11);
+        KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
         if ( (_DWORD)KiIrqlFlags )
         {
           CurrentIrql = KeGetCurrentIrql();
@@ -100,7 +100,7 @@ LABEL_47:
       else
       {
         *a4 = v13[2];
-        KxReleaseSpinLock((volatile signed __int64 *)v11);
+        KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
         if ( (_DWORD)KiIrqlFlags )
         {
           v24 = KeGetCurrentIrql();
@@ -123,7 +123,7 @@ LABEL_47:
     }
     v13 = (_QWORD *)*v13;
   }
-  KxReleaseSpinLock((volatile signed __int64 *)v11);
+  KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
   if ( (_DWORD)KiIrqlFlags )
   {
     v14 = KeGetCurrentIrql();
@@ -152,7 +152,7 @@ LABEL_47:
     result = 3221225626LL;
     goto LABEL_47;
   }
-  v28 = KeAcquireSpinLockRaiseToDpc(v11);
+  v28 = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
   v29 = (_QWORD *)v10[1];
   if ( (_QWORD *)*v29 != v10 )
   {
@@ -165,7 +165,7 @@ LABEL_47:
   Pool2[3] = a3;
   Pool2[2] = Pool2 + 4;
   *a4 = Pool2 + 4;
-  KxReleaseSpinLock((volatile signed __int64 *)v11);
+  KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
   if ( (_DWORD)KiIrqlFlags )
   {
     v30 = KeGetCurrentIrql();

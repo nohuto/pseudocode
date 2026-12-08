@@ -34,7 +34,7 @@ __int64 __fastcall EDPNotificationHost::WindowShowEnterpriseIndicatorChanged(RTL
   {
     details::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>(
       (__int64)&v8,
-      (__int64)v15);
+      v15);
     details::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>::Iterator::Iterator(
       (__int64)&v10,
       (__int64)&v8,

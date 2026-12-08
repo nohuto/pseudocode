@@ -17,8 +17,8 @@
 __int64 __fastcall PopFxRegisterPluginEx(unsigned __int16 *a1, __int64 a2, unsigned __int16 *a3)
 {
   unsigned __int16 v4; // cx
-  _WORD *v7; // rax
-  __int16 v8; // ax
+  unsigned __int16 *v7; // rax
+  unsigned __int16 v8; // ax
   char *Pool2; // rax
   _QWORD *v10; // rsi
   int v11; // ebx
@@ -110,7 +110,7 @@ LABEL_11:
       v15 = _InterlockedExchangeAdd64((volatile signed __int64 *)&PopFxPluginLock, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v15 & 2) != 0 && (v15 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&PopFxPluginLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxPluginLock);
       }
       KeAbPostRelease((ULONG_PTR)&PopFxPluginLock);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

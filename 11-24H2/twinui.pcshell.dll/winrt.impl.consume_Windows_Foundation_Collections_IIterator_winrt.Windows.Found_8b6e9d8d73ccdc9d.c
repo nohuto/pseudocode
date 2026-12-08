@@ -16,7 +16,7 @@ __int64 *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterato
 {
   __int64 v2; // rcx
   signed int v3; // eax
-  __int64 v5; // [rsp+20h] [rbp-38h] BYREF
+  struct IUnknown v5; // [rsp+20h] [rbp-38h] BYREF
   unsigned int v6; // [rsp+28h] [rbp-30h] BYREF
   __int128 v7; // [rsp+30h] [rbp-28h]
   _BYTE v8[8]; // [rsp+40h] [rbp-18h] BYREF
@@ -29,8 +29,8 @@ __int64 *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterato
   winrt::check_hresult((signed int *)&v5, v3, &v6);
   if ( !v8[0] )
   {
-    v5 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v5);
+    v5.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   }
   return a1;

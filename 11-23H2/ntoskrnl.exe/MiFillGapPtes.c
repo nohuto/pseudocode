@@ -14,7 +14,7 @@ _BOOL8 __fastcall MiFillGapPtes(__int64 a1, unsigned __int64 *a2, int a3)
 {
   __int64 v4; // rbp
   char v6; // al
-  unsigned __int64 v7; // rcx
+  unsigned __int64 *v7; // rcx
   unsigned __int64 ValidPte; // rax
   unsigned __int64 v9; // rbx
   int v10; // ebp
@@ -24,13 +24,13 @@ _BOOL8 __fastcall MiFillGapPtes(__int64 a1, unsigned __int64 *a2, int a3)
   v6 = MI_READ_PTE_LOCK_FREE((unsigned __int64)a2);
   if ( (v6 & 1) == 0 )
   {
-    v7 = (unsigned __int64)a2;
+    v7 = a2;
     if ( (_DWORD)v4 )
     {
       v7 = 0LL;
     }
     ValidPte = MiMakeValidPte(
-                 v7,
+                 (unsigned __int64)v7,
                  *(_QWORD *)(*(_QWORD *)(a1 + 168) + 8 * v4),
                  (_DWORD)v4 != 0 ? -1476395004 : 536870913);
     v9 = ValidPte;

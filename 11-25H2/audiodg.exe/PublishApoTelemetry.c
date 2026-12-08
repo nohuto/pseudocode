@@ -67,7 +67,7 @@ __int64 __fastcall PublishApoTelemetry(const unsigned __int16 *a1, struct _GUID 
   __int64 v39; // rax
   __int64 v40; // rax
   struct IPropertyStore *v41; // rbx
-  __int64 v42; // rdi
+  const unsigned __int16 *v42; // rdi
   struct IPropertyStore *v43; // rbx
   struct IPropertyStore *v44; // rbx
   struct IPropertyStore *v45; // rbx
@@ -102,7 +102,7 @@ __int64 __fastcall PublishApoTelemetry(const unsigned __int16 *a1, struct _GUID 
   __int64 *v74; // [rsp+250h] [rbp-30h] BYREF
   int (__fastcall ***v75)(_QWORD, GUID *, __int64 *); // [rsp+258h] [rbp-28h] BYREF
   LPVOID ppv; // [rsp+260h] [rbp-20h] BYREF
-  __int64 v77; // [rsp+268h] [rbp-18h] BYREF
+  const unsigned __int16 *v77; // [rsp+268h] [rbp-18h] BYREF
   __int128 v78; // [rsp+270h] [rbp-10h] BYREF
   PROPVARIANT v79; // [rsp+280h] [rbp+0h] BYREF
   void *v80; // [rsp+298h] [rbp+18h] BYREF
@@ -212,7 +212,7 @@ __int64 __fastcall PublishApoTelemetry(const unsigned __int16 *a1, struct _GUID 
   wil::details::in1diag3 *retaddr; // [rsp+758h] [rbp+4D8h]
 
   v107 = a2;
-  v77 = (__int64)a1;
+  v77 = a1;
   wil::CoInitializeEx(v66);
   ppv = 0LL;
   v3 = CoCreateInstance(
@@ -337,7 +337,7 @@ LABEL_3:
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnableNoDelaySWDIdRetrieval>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnableNoDelaySWDIdRetrieval>::GetImpl'::`2'::impl) )
     {
       *(_OWORD *)&v72.vt = 0LL;
-      std::shared_ptr<CSerialWorkQueue>::operator=(&v78, (__int64 *)&v72);
+      std::shared_ptr<CSerialWorkQueue>::operator=((PROPVARIANT *)&v78, &v72);
       if ( v72.hVal.QuadPart )
       {
         std::_Ref_count_base::_Decref((std::_Ref_count_base *)v72.hVal.QuadPart);
@@ -352,13 +352,13 @@ LABEL_3:
         *((_QWORD *)v17 + 2) = 0LL;
         *(_QWORD *)&v72.vt = v17 + 4;
         v72.hVal.QuadPart = (LONGLONG)v17;
-        std::shared_ptr<CSerialWorkQueue>::operator=(&v78, (__int64 *)&v72);
+        std::shared_ptr<CSerialWorkQueue>::operator=((PROPVARIANT *)&v78, &v72);
         if ( v72.hVal.QuadPart )
         {
           std::_Ref_count_base::_Decref((std::_Ref_count_base *)v72.hVal.QuadPart);
         }
       }
-      InstanceIdFromMMDeviceId = mmdDevGetInstanceIdFromMMDeviceId(v77, v78);
+      InstanceIdFromMMDeviceId = mmdDevGetInstanceIdFromMMDeviceId((__int64)v77, v78);
       if ( InstanceIdFromMMDeviceId < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -374,7 +374,7 @@ LABEL_3:
       v19 = (__int64)v74;
       v69 = *(LPVOID *)(*v74 + 168);
       *(_OWORD *)&v72.vt = 0LL;
-      std::shared_ptr<CSerialWorkQueue>::operator=(&v79, (__int64 *)&v72);
+      std::shared_ptr<CSerialWorkQueue>::operator=(&v79, &v72);
       if ( v72.hVal.QuadPart )
       {
         std::_Ref_count_base::_Decref((std::_Ref_count_base *)v72.hVal.QuadPart);
@@ -390,7 +390,7 @@ LABEL_3:
         *((_QWORD *)v21 + 2) = 0LL;
         *(_QWORD *)&v72.vt = v21 + 4;
         v72.hVal.QuadPart = (LONGLONG)v21;
-        std::shared_ptr<CSerialWorkQueue>::operator=(&v79, (__int64 *)&v72);
+        std::shared_ptr<CSerialWorkQueue>::operator=(&v79, &v72);
         if ( v72.hVal.QuadPart )
         {
           std::_Ref_count_base::_Decref((std::_Ref_count_base *)v72.hVal.QuadPart);
@@ -400,7 +400,7 @@ LABEL_3:
       if ( ((int (__fastcall *)(__int64, __int64, _QWORD))v69)(v19, v20, 0LL) >= 0 )
       {
         *(_OWORD *)&v72.vt = 0LL;
-        std::shared_ptr<CSerialWorkQueue>::operator=(&v78, (__int64 *)&v72);
+        std::shared_ptr<CSerialWorkQueue>::operator=((PROPVARIANT *)&v78, &v72);
         if ( v72.hVal.QuadPart )
         {
           std::_Ref_count_base::_Decref((std::_Ref_count_base *)v72.hVal.QuadPart);
@@ -415,7 +415,7 @@ LABEL_3:
           *((_QWORD *)v22 + 2) = 0LL;
           *(_QWORD *)&v72.vt = v22 + 4;
           v72.hVal.QuadPart = (LONGLONG)v22;
-          std::shared_ptr<CSerialWorkQueue>::operator=(&v78, (__int64 *)&v72);
+          std::shared_ptr<CSerialWorkQueue>::operator=((PROPVARIANT *)&v78, &v72);
           if ( v72.hVal.QuadPart )
           {
             std::_Ref_count_base::_Decref((std::_Ref_count_base *)v72.hVal.QuadPart);
@@ -439,7 +439,7 @@ LABEL_3:
             (const char *)(unsigned int)InstanceIdFromInterfaceId);
         }
       }
-      wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((__int64)&v79);
+      wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>(&v79);
     }
     v67 = 0LL;
     v68 = 0LL;
@@ -709,7 +709,7 @@ LABEL_122:
             0LL);
           v42 = v77;
           GetModuleInfo(
-            v77,
+            (__int64)v77,
             1u,
             &pclsid,
             (struct IComCatalog *)v69,
@@ -729,7 +729,7 @@ LABEL_122:
             &v102,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             2u,
             &v175,
             (struct IComCatalog *)v69,
@@ -749,7 +749,7 @@ LABEL_122:
             &v99,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             3u,
             &v174,
             (struct IComCatalog *)v69,
@@ -769,7 +769,7 @@ LABEL_122:
             &v96,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             1u,
             &v183,
             (struct IComCatalog *)v69,
@@ -789,7 +789,7 @@ LABEL_122:
             &v93,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             2u,
             &v182,
             (struct IComCatalog *)v69,
@@ -809,7 +809,7 @@ LABEL_122:
             &v90,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             1u,
             &v181,
             (struct IComCatalog *)v69,
@@ -829,7 +829,7 @@ LABEL_122:
             &v87,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             2u,
             &v180,
             (struct IComCatalog *)v69,
@@ -849,7 +849,7 @@ LABEL_122:
             &v84,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             1u,
             &v179,
             (struct IComCatalog *)v69,
@@ -869,7 +869,7 @@ LABEL_122:
             &v81,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             2u,
             &v178,
             (struct IComCatalog *)v69,
@@ -889,7 +889,7 @@ LABEL_122:
             (void **)&v109,
             0LL);
           GetModuleInfo(
-            v42,
+            (__int64)v42,
             3u,
             &v177,
             (struct IComCatalog *)v69,
@@ -898,9 +898,9 @@ LABEL_122:
             (unsigned __int16 **)&v106,
             &v57,
             v51);
-          GetCompositeModuleInfo(v42, 1u, (__int64 *)&v124, (struct IComCatalog *)v69, (__int64)&v130, v68);
-          GetCompositeModuleInfo(v42, 2u, (__int64 *)&v122, (struct IComCatalog *)v69, (__int64)&v128, v68);
-          GetCompositeModuleInfo(v42, 3u, (__int64 *)&v120, (struct IComCatalog *)v69, (__int64)&v126, v68);
+          GetCompositeModuleInfo((__int64)v42, 1u, (__int64 *)&v124, (struct IComCatalog *)v69, (__int64)&v130, v68);
+          GetCompositeModuleInfo((__int64)v42, 2u, (__int64 *)&v122, (struct IComCatalog *)v69, (__int64)&v128, v68);
+          GetCompositeModuleInfo((__int64)v42, 3u, (__int64 *)&v120, (struct IComCatalog *)v69, (__int64)&v126, v68);
           v9 = v105;
           v10 = v104;
           v11 = v103;
@@ -1055,14 +1055,14 @@ LABEL_122:
       (void **)&v68,
       &v69,
       (__int64)&v57,
-      (__int64 *)&pvar,
-      (__int64 *)&v113,
-      (__int64 *)&v112,
-      (__int64 *)&v118,
-      (__int64 *)&v114);
+      &pvar,
+      &v113,
+      &v112,
+      &v118,
+      &v114);
   }
   ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v74);
-  wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((__int64)&v78);
+  wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((PROPVARIANT *)&v78);
   if ( (_QWORD)v126 )
   {
     std::_Deallocate<16,0>((void *)v126, v115 - v126);

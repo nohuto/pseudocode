@@ -12,7 +12,7 @@ char __fastcall COcclusionContext::CalcNodeWorldBounds(__m128 **a1, __int64 a2, 
   __m128 *v5; // rax
   unsigned int v6; // eax
   int v7; // eax
-  char *v8; // rcx
+  __m128 *v8; // rcx
   __m128 v9; // xmm0
   float v10; // xmm1_4
   bool v11; // cc
@@ -58,7 +58,7 @@ char __fastcall COcclusionContext::CalcNodeWorldBounds(__m128 **a1, __int64 a2, 
     v7 = *((_DWORD *)a1 + 8);
     v26 = 0LL;
     v25 = 0LL;
-    v8 = v7 ? (char *)a1[3] + 68 * (unsigned int)(v7 - 1) : (char *)&CMILMatrix::Identity;
+    v8 = v7 ? (__m128 *)((char *)a1[3] + 68 * (unsigned int)(v7 - 1)) : (__m128 *)&CMILMatrix::Identity;
     CMILMatrix::Transform3DBoundsHelper<1>((__int64)v8, v27.m128_f32, v25.m128_f32);
     v9 = v25;
     v10 = _mm_shuffle_ps(v25, v25, 170).m128_f32[0];

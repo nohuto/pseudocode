@@ -531,12 +531,7 @@ LABEL_24:
     lambda_f6ebec3e651697f256945acc2e6958ab_::operator()((__int64)&v58);
     return v31;
   }
-  v48 = Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
-          (__int64)ppv,
-          (__int64)v56,
-          *((_QWORD *)this + 62),
-          *v29,
-          (tagRECT *)v74);
+  v48 = Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(ppv, v56, *((_QWORD *)this + 62), *v29, (tagRECT *)v74);
   v3 = v48;
   if ( v48 < 0 )
   {

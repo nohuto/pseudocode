@@ -15,14 +15,14 @@ __int64 __fastcall XamlAllUpViewController::GetVirtualDesktopCollectionForSwitch
 {
   __int64 v1; // rcx
   __int64 v3; // rbx
-  __int64 v4; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v4; // [rsp+38h] [rbp+10h]
 
   v1 = *(_QWORD *)(a1 + 192);
   if ( !v1 )
   {
     return 0LL;
   }
-  v4 = Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread(v1);
+  v4 = (struct IUnknown *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread(v1);
   v3 = __abi_winrt_ptr_ctor(v4);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
   return v3;

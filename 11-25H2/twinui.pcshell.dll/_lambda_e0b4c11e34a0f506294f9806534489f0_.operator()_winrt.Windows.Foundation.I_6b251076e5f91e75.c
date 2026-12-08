@@ -20,7 +20,7 @@ void __fastcall _lambda_e0b4c11e34a0f506294f9806534489f0_::operator()<winrt::Win
   __int64 v6; // [rsp+30h] [rbp-10h] BYREF
   const WCHAR *v7; // [rsp+38h] [rbp-8h] BYREF
   int v8; // [rsp+60h] [rbp+20h] BYREF
-  int v9; // [rsp+68h] [rbp+28h] BYREF
+  struct IUnknown v9; // [rsp+68h] [rbp+28h] BYREF
 
   if ( *a3 == 1 )
   {
@@ -30,7 +30,7 @@ void __fastcall _lambda_e0b4c11e34a0f506294f9806534489f0_::operator()<winrt::Win
     if ( v6 )
     {
       v8 = CopilotHotkeyManager::m_launchResultToLaunchSuccessTypeMap[(unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View(&v6)];
-      v9 = *(_DWORD *)(a1 + 40);
+      LODWORD(v9.lpVtbl) = *(_DWORD *)(a1 + 40);
       v4 = (const WCHAR *)(a1 + 8);
       if ( *(_QWORD *)(a1 + 32) > 7uLL )
       {
@@ -49,7 +49,7 @@ void __fastcall _lambda_e0b4c11e34a0f506294f9806534489f0_::operator()<winrt::Win
   else if ( *a3 == 3 )
   {
     v8 = 0;
-    v9 = *(_DWORD *)(a1 + 40);
+    LODWORD(v9.lpVtbl) = *(_DWORD *)(a1 + 40);
     v5 = (const WCHAR *)(a1 + 8);
     if ( *(_QWORD *)(a1 + 32) > 7uLL )
     {

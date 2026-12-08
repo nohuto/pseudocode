@@ -17,9 +17,9 @@
  *     TxfTryEnterFlushSyncRegion
  */
 
-void __fastcall TxfFlushUndoPriorToDiskWrite(_DWORD *a1, __int64 a2, unsigned __int64 a3, unsigned __int64 a4)
+void __fastcall TxfFlushUndoPriorToDiskWrite(_DWORD *a1, PFILE_OBJECT a2, unsigned __int64 a3, unsigned __int64 a4)
 {
-  __int64 v7; // r12
+  _QWORD *FsContext; // r12
   __int64 *v8; // r14
   __int64 v9; // rax
   __int64 v10; // r8
@@ -61,7 +61,7 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(_DWORD *a1, __int64 a2, unsigned __
   int v46; // [rsp+E8h] [rbp-50h]
 
   v42[1] = a1;
-  v7 = *(_QWORD *)(a2 + 24);
+  FsContext = a2->FsContext;
   MatchData = 0LL;
   v44 = 0LL;
   v45 = 0LL;
@@ -77,22 +77,22 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(_DWORD *a1, __int64 a2, unsigned __
   v31 = 0;
   v8 = 0LL;
   v37 = 0LL;
-  v9 = TxfCurrentWritableVersion(*(_QWORD *)(v7 + 528), 0, 1);
+  v9 = TxfCurrentWritableVersion(FsContext[66], 0, 1);
   v11 = v9;
   v39 = v9;
   if ( v9 && (*(_DWORD *)(v9 + 8) & 1) == 0 )
   {
-    v12 = *(_QWORD *)(*(_QWORD *)(v7 + 184) + 320LL);
+    v12 = *(_QWORD *)(FsContext[23] + 320LL);
     v38 = v12;
     v8 = (__int64 *)(v12 + 280);
     v37 = v12 + 280;
     LfsFlushToLsn(*(_QWORD *)(*(_QWORD *)(v12 + 16) + 232LL), *(_QWORD *)(v12 + 360));
-    if ( *(_BYTE *)(v7 + 460) )
+    if ( *((_BYTE *)FsContext + 460) )
     {
       v17 = a3;
-      v18 = -*(_DWORD *)(v7 + 452);
+      v18 = -*((_DWORD *)FsContext + 113);
       a3 &= v18;
-      a4 = (v18 & (v17 + *(_DWORD *)(v7 + 452) - 1 + a4)) - a3;
+      a4 = (v18 & (v17 + *((_DWORD *)FsContext + 113) - 1 + a4)) - a3;
     }
     *(_QWORD *)&MatchData = a3 >> 12;
     DWORD2(v44) = (a4 + 4095) >> 12;
@@ -102,7 +102,7 @@ void __fastcall TxfFlushUndoPriorToDiskWrite(_DWORD *a1, __int64 a2, unsigned __
     {
       v15 = (const CLFS_LSN *)RtlEnumerateGenericTableLikeADirectory(
                                 (PRTL_AVL_TABLE)(v11 + 152),
-                                TxfMatchPageRange,
+                                (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                                 &MatchData,
                                 i,
                                 &RestartKey,

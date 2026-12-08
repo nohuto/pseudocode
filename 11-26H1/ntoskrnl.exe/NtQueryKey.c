@@ -279,7 +279,7 @@ LABEL_24:
         *(_QWORD *)&v35 = *(_QWORD *)&v49[32];
         *((_QWORD *)&v35 + 1) = (unsigned int)v5;
         v36 = &v24;
-        v9 = KeExpandKernelStackAndCallout(CmQueryKeyCallout, &Parameter, 0x4800uLL);
+        v9 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmQueryKeyCallout, &Parameter, 0x4800uLL);
         if ( v9 >= 0 )
         {
           v9 = Parameter;
@@ -328,7 +328,7 @@ LABEL_62:
   }
   if ( v21 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
   }
   if ( v27 )
   {

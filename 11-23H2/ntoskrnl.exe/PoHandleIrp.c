@@ -26,7 +26,7 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
   int v11; // eax
   char v12; // si
   unsigned __int64 v14; // rbx
-  __int64 v15; // rcx
+  IRP *v15; // rcx
   unsigned __int64 OldIrql; // rbp
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -60,13 +60,13 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
       KeAcquireInStackQueuedSpinLock(&PopIrpLock, &LockHandle);
       PopIrpLockThread = (__int64)KeGetCurrentThread();
       _InterlockedAnd((volatile signed __int32 *)(v7 + 296), 0xFFFF7FFF);
-      v15 = *(_QWORD *)(v7 + 264);
+      v15 = *(IRP **)(v7 + 264);
       if ( v15 )
       {
         PopEnableIrpWatchdog(v15);
       }
       PopIrpLockThread = 0LL;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -83,7 +83,7 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
           SchedulerAssist[5] &= v20;
           if ( v21 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -94,7 +94,7 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
       _m_prefetchw((const void *)(v7 + 296));
       if ( (_InterlockedOr((volatile signed __int32 *)(v7 + 296), 0) & 0x8000) != 0 )
       {
-        PopDiagTraceDIrpAfterSx((__int64)Irp);
+        PopDiagTraceDIrpAfterSx(Irp);
       }
     }
 LABEL_16:
@@ -106,7 +106,7 @@ LABEL_16:
     }
     goto LABEL_8;
   }
-  PoDeviceReleaseIrp((__int64)Irp, *(_BYTE *)(v5 + 184), v8);
+  PoDeviceReleaseIrp(Irp, *(_BYTE *)(v5 + 184), v8);
   v10 = (_DWORD *)(DeviceObject + 48);
   v11 = *(_DWORD *)(DeviceObject + 48);
   if ( (v11 & 0x8000) != 0 || (v11 & 0x2000) != 0 && KeGetCurrentIrql() == 2 )
@@ -115,7 +115,7 @@ LABEL_16:
   }
   v12 = 0;
 LABEL_8:
-  PoDeviceAcquireIrp((__int64)Irp, CurrentStackLocation->MinorFunction, DeviceObject);
+  PoDeviceAcquireIrp(Irp, CurrentStackLocation->MinorFunction, DeviceObject);
   if ( !v12 )
   {
     return v12;
@@ -133,7 +133,7 @@ LABEL_17:
   PopIrpLockThread = (__int64)KeGetCurrentThread();
   PopDispatchQuerySetIrp(Irp);
   PopIrpLockThread = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v14 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -147,7 +147,7 @@ LABEL_17:
       v24[5] &= v25;
       if ( v21 )
       {
-        KiRemoveSystemWorkPriorityKick(v23);
+        KiRemoveSystemWorkPriorityKick((__int64)v23);
       }
     }
   }

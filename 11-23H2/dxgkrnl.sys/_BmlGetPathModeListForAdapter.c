@@ -33,13 +33,12 @@ __int64 __fastcall BmlGetPathModeListForAdapter(
   int PathModeListForPath; // edi
   int v19; // r15d
   __int64 v20; // r8
-  struct DMMVIDPN *v21; // rbx
+  _LIST_ENTRY *Flink; // rbx
   struct BML_VIDPN_PATH_ORDER *v22; // rcx
   unsigned __int8 v23; // al
   bool v24; // zf
   int v25; // eax
-  struct DMMVIDPN *v27; // [rsp+90h] [rbp+50h] BYREF
-  __int64 v28; // [rsp+98h] [rbp+58h] BYREF
+  _LIST_ENTRY v27; // [rsp+90h] [rbp+50h] BYREF
 
   v9 = a8;
   *(_BYTE *)a8 = 0;
@@ -50,29 +49,29 @@ __int64 __fastcall BmlGetPathModeListForAdapter(
   v14 = *(_QWORD *)(a4 + 2920);
   a8 = 0LL;
   v15 = *(struct VIDPN_MGR **)(v14 + 104);
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v28, (__int64)v15);
-  v27 = 0LL;
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v27.Blink, (__int64)v15);
+  v27.Flink = 0LL;
   ClientVidPn = VIDPN_MGR::CreateClientVidPn(v15, (__int64 *)&v27);
   PathModeListForPath = ClientVidPn;
   if ( ClientVidPn >= 0 )
   {
     v19 = a6;
     v20 = a3;
-    v21 = v27;
-    PathModeListForPath = BmlPreparePathOrderAndVidPn((__int64 *)&a8, (__int64)v27, v20, a1, a2, a6, a7);
+    Flink = v27.Flink;
+    PathModeListForPath = BmlPreparePathOrderAndVidPn((__int64 *)&a8, (__int64)v27.Flink, v20, a1, a2, a6, a7);
     if ( PathModeListForPath >= 0 )
     {
       v22 = a8;
       v23 = *(_BYTE *)a8;
       if ( *(_BYTE *)a8 <= 1u
         || (*(_BYTE *)a8 = v23 - 1,
-            PathModeListForPath = BmlFunctionalizeVidPn(a8, v21),
+            PathModeListForPath = BmlFunctionalizeVidPn(a8, (struct DMMVIDPN *)Flink),
             ++*(_BYTE *)a8,
             v22 = a8,
             v23 = *(_BYTE *)a8,
             PathModeListForPath >= 0) )
       {
-        PathModeListForPath = BmlGetPathModeListForPath(v22, (__int64)v21, v23 - 1, a9);
+        PathModeListForPath = BmlGetPathModeListForPath(v22, (__int64)Flink, v23 - 1, a9);
       }
       else
       {
@@ -80,12 +79,12 @@ __int64 __fastcall BmlGetPathModeListForAdapter(
         *(_BYTE *)v9 = 1;
         if ( !v24 )
         {
-          if ( v21 )
+          if ( Flink )
           {
-            v25 = BmlLogDiagnosticsPacket((struct _KTHREAD **)v15, v19, (__int64)v21, (unsigned __int8 *)v22);
+            v25 = BmlLogDiagnosticsPacket((struct _KTHREAD **)v15, v19, (__int64)Flink, (unsigned __int8 *)v22);
             if ( v25 < 0 )
             {
-              WdLogSingleEntry3(3LL, (__int64)v21, (__int64)a8, v25);
+              WdLogSingleEntry3(3LL, (__int64)Flink, (__int64)a8, v25);
             }
           }
         }
@@ -96,8 +95,8 @@ __int64 __fastcall BmlGetPathModeListForAdapter(
   {
     *(_QWORD *)(WdLogNewEntry5_WdTrace(v17) + 24) = ClientVidPn;
   }
-  auto_rc<DMMVIDPN>::reset((__int64 *)&v27, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v28 + 40));
+  auto_rc<DMMVIDPN>::reset(&v27, 0LL);
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)&v27.Blink[2].Blink);
   if ( a8 )
   {
     operator delete(a8);

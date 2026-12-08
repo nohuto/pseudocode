@@ -14,36 +14,32 @@ __int64 __fastcall FeedbackApp::NativeUtils::GetScreenshotsRootFolder(
         unsigned __int16 **a2)
 {
   int v3; // ebx
-  LPCWSTR v4; // rdi
+  PVOID Reserved1; // rdi
   signed int Error; // eax
-  LPCWSTR lpPathName; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v8; // [rsp+28h] [rbp-28h]
-  __int64 v9; // [rsp+30h] [rbp-20h]
+  HSTRING_HEADER lpPathName; // [rsp+20h] [rbp-30h] BYREF
   PWSTR ppszPath; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+40h] [rbp-10h]
-  __int64 v12; // [rsp+48h] [rbp-8h]
+  __int64 v9; // [rsp+40h] [rbp-10h]
+  __int64 v10; // [rsp+48h] [rbp-8h]
 
   *(_QWORD *)this = 0LL;
   ppszPath = 0LL;
-  v11 = 0LL;
-  v12 = 0LL;
+  v9 = 0LL;
+  v10 = 0LL;
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&ppszPath);
-  v11 = -1LL;
-  v12 = -1LL;
+  v9 = -1LL;
+  v10 = -1LL;
   v3 = SHGetKnownFolderPath(&FOLDERID_Pictures, 0xC000u, 0LL, &ppszPath);
   if ( v3 >= 0 )
   {
-    lpPathName = 0LL;
-    v8 = 0LL;
-    v9 = 0LL;
+    memset(&lpPathName, 0, sizeof(lpPathName));
     v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
            &lpPathName,
            L"%s\\Feedback",
            ppszPath);
     if ( v3 >= 0 )
     {
-      v4 = lpPathName;
-      if ( CreateDirectoryW(lpPathName, 0LL) )
+      Reserved1 = lpPathName.Reserved.Reserved1;
+      if ( CreateDirectoryW((LPCWSTR)lpPathName.Reserved.Reserved1, 0LL) )
       {
         Error = 0;
       }
@@ -58,10 +54,8 @@ __int64 __fastcall FeedbackApp::NativeUtils::GetScreenshotsRootFolder(
       }
       if ( v3 >= 0 )
       {
-        lpPathName = 0LL;
-        v9 = 0LL;
-        v8 = 0LL;
-        *(_QWORD *)this = v4;
+        memset(&lpPathName, 0, sizeof(lpPathName));
+        *(_QWORD *)this = Reserved1;
       }
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpPathName);

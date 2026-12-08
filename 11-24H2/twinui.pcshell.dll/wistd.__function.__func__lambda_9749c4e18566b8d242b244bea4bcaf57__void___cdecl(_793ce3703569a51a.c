@@ -14,8 +14,7 @@ __int64 __fastcall wistd::__function::__func__lambda_9749c4e18566b8d242b244bea4b
   char v2; // di
   volatile int *v3; // rbx
   __int64 v5; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v6; // [rsp+28h] [rbp-20h] BYREF
-  char v7; // [rsp+30h] [rbp-18h]
+  HSTRING_HEADER v6; // [rsp+28h] [rbp-20h] BYREF
 
   v2 = *a2;
   v5 = *(_QWORD *)(a1 + 8);
@@ -23,6 +22,6 @@ __int64 __fastcall wistd::__function::__func__lambda_9749c4e18566b8d242b244bea4b
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
     &v6,
     (__int64 *)(a1 + 16));
-  v7 = v2;
+  v6.Reserved.Reserved2[8] = v2;
   return CreationThreadDispatcher::RunAsync__lambda_5fb34dca825284ea67ff945056291927___(v3, (volatile int *)&v5);
 }

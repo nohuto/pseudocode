@@ -34,10 +34,10 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
   int v26; // eax
   int v27; // edx
   char v28; // r8
-  _QWORD *v29; // rax
+  __int64 *v29; // rax
   int v30; // r8d
   __int64 v31; // rdx
-  _QWORD *v32; // r8
+  __int64 **v32; // r8
   _KMUTANT *v33; // rcx
   void *v34; // rcx
   bool v35; // zf
@@ -232,12 +232,12 @@ LABEL_61:
   v26 = *(_DWORD *)(v9 + 436);
   v27 = v26 + 4;
   v28 = v26 ^ (v26 + 4);
-  v29 = (_QWORD *)(v9 + 416);
+  v29 = (__int64 *)(v9 + 416);
   v30 = v27 ^ v28 & 3;
   v31 = a2 + 192;
   *(_DWORD *)(v9 + 436) = v30;
-  v32 = *(_QWORD **)(a2 + 200);
-  if ( *v32 != a2 + 192 )
+  v32 = *(__int64 ***)(a2 + 200);
+  if ( *v32 != (__int64 *)(a2 + 192) )
   {
     goto LABEL_56;
   }

@@ -30,7 +30,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   char v17; // dl
   unsigned int v18; // r14d
   unsigned int v19; // r9d
-  int v20; // esi
+  unsigned int v20; // esi
   __int64 v21; // rbp
   _DWORD *v22; // r12
   _DWORD *v23; // rdx
@@ -43,13 +43,13 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   unsigned __int64 v30; // rdx
   unsigned int v31; // ebx
   unsigned __int64 v32; // rdx
-  _DWORD *v33; // r9
+  unsigned int *v33; // r9
   unsigned int v34; // r8d
   LONGLONG v35; // rdx
   int v36; // r8d
   int v37; // ecx
   PIRP v38; // rax
-  _DWORD *v39; // r8
+  unsigned int *v39; // r8
   __int64 v40; // rcx
   int v41; // r9d
   __int64 v42; // rax
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   _DWORD *v45; // r8
   unsigned int v46; // edx
   int v47; // eax
-  int v48; // r9d
+  unsigned int v48; // r9d
   _DWORD *v49; // rcx
   int v51; // ecx
   unsigned int v52; // eax
@@ -70,7 +70,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   __int64 v58; // [rsp+30h] [rbp-A8h]
   __int64 v59; // [rsp+38h] [rbp-A0h]
   __int64 v60; // [rsp+40h] [rbp-98h]
-  int v61; // [rsp+50h] [rbp-88h]
+  unsigned int v61; // [rsp+50h] [rbp-88h]
   __int16 v62; // [rsp+54h] [rbp-84h]
   unsigned int v63; // [rsp+58h] [rbp-80h]
   __int64 v64; // [rsp+60h] [rbp-78h]
@@ -118,7 +118,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
     else
     {
       v74 = *(_DWORD *)(a3 + 436);
-      NtfsAllocateCompressionBuffer(a1, a3, (__int64)a2, v8, &v74, 0);
+      NtfsAllocateCompressionBuffer(a1, a3, a2, v8, &v74, 0);
       v22 = (_DWORD *)(v8 + 76);
       *(_DWORD *)(v8 + 76) = v18;
     }
@@ -243,8 +243,12 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC1461u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 176) + 8, *(_QWORD *)(a3 + 176), 791649LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          (_LIST_ENTRY *)a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a3 + 176) + 8LL),
+          *(_LIST_ENTRY **)(a3 + 176),
+          791649LL);
       }
       if ( v25 == v31 || (_BYTE)a8 )
       {
@@ -268,16 +272,16 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
       v39 = a7;
       *(_QWORD *)(*(_QWORD *)(v8 + 80) + 16LL * *a7 + 8) = v38;
       v40 = *(_QWORD *)(v8 + 80);
-      if ( !*(_QWORD *)(v40 + 16LL * (unsigned int)*v39 + 8) )
+      if ( !*(_QWORD *)(v40 + 16LL * *v39 + 8) )
       {
 LABEL_67:
         v13 = v61;
         break;
       }
       v41 = v67;
-      *(_DWORD *)(v40 + 16LL * (unsigned int)*v39) = v67;
+      *(_DWORD *)(v40 + 16LL * *v39) = v67;
       v42 = *(_QWORD *)(v8 + 80);
-      v43 = 2LL * (unsigned int)*v39;
+      v43 = 2LL * *v39;
       v70 = a4;
       *(_DWORD *)(v42 + 8 * v43 + 4) = v31;
       v44 = *v39 + 1;

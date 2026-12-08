@@ -9,7 +9,7 @@
  *     DpiMiracastStopMiracastSessionSync
  */
 
-void __fastcall DxgkMiracastEnforceInactiveMonitorPolicy(_DWORD *a1)
+void __fastcall DxgkMiracastEnforceInactiveMonitorPolicy(GUID *a1)
 {
   int *v1; // rbp
   __int64 i; // rbx
@@ -26,7 +26,7 @@ void __fastcall DxgkMiracastEnforceInactiveMonitorPolicy(_DWORD *a1)
     if ( (unsigned int)(*(_DWORD *)(i + 408) - 1) <= 1 )
     {
       v4 = *(_QWORD *)(*(_QWORD *)(i + 432) + 64LL);
-      if ( *(_DWORD *)(v4 + 2696) == *a1 && *(_DWORD *)(v4 + 2700) == a1[1] )
+      if ( *(_DWORD *)(v4 + 2696) == a1->Data1 && *(_DWORD *)(v4 + 2700) == *(_DWORD *)&a1->Data2 )
       {
         *(_BYTE *)(i + 589) = 1;
       }

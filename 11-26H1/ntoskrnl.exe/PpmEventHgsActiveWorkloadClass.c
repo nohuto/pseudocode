@@ -43,7 +43,7 @@ void __fastcall PpmEventHgsActiveWorkloadClass(__int64 a1, ULONGLONG a2, ULONGLO
       {
         PpmEventAddAffinityMaskAsSubset(
           0LL,
-          (_WORD *)(a1 + 16),
+          (struct _KAFFINITY_EX *)(a1 + 16),
           (__int64)v19,
           (__int64)v22,
           (__int64)UserData,

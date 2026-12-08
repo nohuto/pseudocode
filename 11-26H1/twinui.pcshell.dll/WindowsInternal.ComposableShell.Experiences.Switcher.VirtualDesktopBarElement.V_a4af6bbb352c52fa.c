@@ -18,16 +18,16 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
         void **a4)
 {
   int ActivationFactoryByPCWSTR; // eax
-  __int64 (__fastcall ***v5)(_QWORD, __int64, __int64 *); // rsi
-  __int64 v6; // rbx
-  __int64 v7; // rdi
+  struct IUnknown *v5; // rsi
+  struct IUnknown *v6; // rbx
+  struct IUnknown *v7; // rdi
   __int64 v8; // rbx
   __int64 v10; // [rsp+20h] [rbp-10h] BYREF
   int v11; // [rsp+28h] [rbp-8h]
   int v12; // [rsp+2Ch] [rbp-4h]
-  __int64 v13; // [rsp+50h] [rbp+20h] BYREF
-  __int64 (__fastcall ***v14)(_QWORD, __int64, __int64 *); // [rsp+58h] [rbp+28h]
-  __int64 v15; // [rsp+60h] [rbp+30h]
+  struct IUnknown *v13; // [rsp+50h] [rbp+20h] BYREF
+  struct IUnknown *v14; // [rsp+58h] [rbp+28h]
+  struct IUnknown *v15; // [rsp+60h] [rbp+30h]
 
   v10 = 53LL;
   v11 = 192;
@@ -39,17 +39,17 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
                                 (void **)&v13,
                                 a4);
   __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
-  v5 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewTimelineViewModelPublicNonVirtuals::ListViewModel::get(v13);
+  v5 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewTimelineViewModelPublicNonVirtuals::ListViewModel::get((__int64)v13);
   v14 = v5;
-  v6 = __abi_winrt_cast_to(
-         1,
-         v5,
-         (__int64)&_uuidof__AVVirtualDesktopBarElement_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  v6 = (struct IUnknown *)__abi_winrt_cast_to(
+                            1,
+                            v5,
+                            (__int64)&_uuidof__AVVirtualDesktopBarElement_Switcher_Experiences_ComposableShell_WindowsInternal__);
   v15 = v6;
-  v7 = __abi_winrt_ptr_ctor(v6);
+  v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(v6);
   v15 = v7;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v5);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v5);
   v8 = __abi_winrt_ptr_ctor(v7);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v13);

@@ -28,7 +28,7 @@ __int64 __fastcall CSharePointView::DestroyViewWindow(CSharePointView *this)
   {
     IUnknown_ProfferService(v2, (__int64)&IID_IFolderView, 0LL);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 237);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 237);
   if ( *((_QWORD *)this + 238) )
   {
     CDPA<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned<_ITEMIDLIST_ABSOLUTE>>::DestroyCallback((struct _DPA **)this + 238);

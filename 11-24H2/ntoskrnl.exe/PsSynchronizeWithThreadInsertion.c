@@ -10,27 +10,27 @@
  *     PspLockUnlockThreadSecurityExclusiveUnsafe
  */
 
-_QWORD *__fastcall PsSynchronizeWithThreadInsertion(__int64 a1, __int64 a2)
+_QWORD *__fastcall PsSynchronizeWithThreadInsertion(__int64 a1, struct _KTHREAD *a2)
 {
   _QWORD *result; // rax
 
   if ( (unsigned int)Feature_ThreadLockGuardedRegion__private_IsEnabledDeviceUsageNoInline() )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   else
   {
-    --*(_WORD *)(a2 + 484);
+    --a2->KernelApcDisable;
   }
   PspLockUnlockThreadSecurityExclusiveUnsafe(a1);
   result = (_QWORD *)Feature_ThreadLockGuardedRegion__private_IsEnabledDeviceUsageNoInline();
   if ( !(_DWORD)result )
   {
-    return KiLeaveCriticalRegionUnsafe(a2);
+    return KiLeaveCriticalRegionUnsafe((__int64)a2);
   }
-  if ( (*(_WORD *)(a2 + 486))++ == 0xFFFF )
+  if ( a2->SpecialApcDisable++ == -1 )
   {
-    result = (_QWORD *)(a2 + 152);
+    result = &a2->152;
     if ( (_QWORD *)*result != result )
     {
       return (_QWORD *)KiCheckForKernelApcDelivery();

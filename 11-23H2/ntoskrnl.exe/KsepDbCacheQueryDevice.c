@@ -19,7 +19,7 @@ __int64 __fastcall KsepDbCacheQueryDevice(PCWSTR SourceString, const WCHAR *a2, 
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v11; // rcx
   _QWORD *v12; // rcx
-  volatile signed __int64 *v13; // rdi
+  _EX_RUNDOWN_REF *v13; // rdi
   _QWORD v15[10]; // [rsp+30h] [rbp-58h] BYREF
 
   DeviceData = -1073741275;
@@ -34,7 +34,7 @@ __int64 __fastcall KsepDbCacheQueryDevice(PCWSTR SourceString, const WCHAR *a2, 
   {
     DeviceData = KsepDbCacheQueryDeviceData((__int64)v12, a2, a3, a4, a5);
   }
-  v13 = (volatile signed __int64 *)qword_140C64E38;
+  v13 = (_EX_RUNDOWN_REF *)qword_140C64E38;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)qword_140C64E38, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v13);

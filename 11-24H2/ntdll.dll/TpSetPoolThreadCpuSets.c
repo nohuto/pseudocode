@@ -31,7 +31,7 @@ __int64 __fastcall TpSetPoolThreadCpuSets(__int64 a1, void *a2, int a3)
     BitMapHeader.SizeOfBitMap = v7;
     BitMapHeader.Buffer = (unsigned int *)a2;
     *(_DWORD *)(a1 + 440) = RtlNumberOfSetBits(&BitMapHeader);
-    TppAdjustRunningThreadGoalWithLock(a1);
+    TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
   }
   RtlReleaseSRWLockExclusive(v6);
   return (unsigned int)v8;

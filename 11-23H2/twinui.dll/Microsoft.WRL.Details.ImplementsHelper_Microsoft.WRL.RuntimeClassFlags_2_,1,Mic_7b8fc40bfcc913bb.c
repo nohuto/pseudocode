@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   unsigned int CanCastTo; // r11d
   BOOL IsEqualGUID; // eax
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _QWORD *v7; // r8
   __int64 v8; // r9
   _QWORD *v9; // r8
@@ -24,11 +24,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
-                a2,
+                (struct _GUID *)a2,
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_3a67c20b_df2d_4437_a761_0c41b441ac25);
+    IsEqualGUID = InlineIsEqualGUID((GUID *)a2, &GUID_3a67c20b_df2d_4437_a761_0c41b441ac25);
     CanCastTo = 0;
     if ( IsEqualGUID )
     {

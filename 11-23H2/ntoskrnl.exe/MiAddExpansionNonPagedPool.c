@@ -86,7 +86,7 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
           SchedulerAssist[5] &= v16;
           if ( v17 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

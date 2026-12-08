@@ -48,7 +48,7 @@ __int64 __fastcall AdjustCcdDatabasePermissions(void *a1, const WCHAR *a2, unsig
   PSECURITY_DESCRIPTOR v34; // rbx
   NTSTATUS v35; // eax
   NTSTATUS v36; // eax
-  unsigned int *v37; // rbx
+  WCHAR *v37; // rbx
   unsigned int v38; // r14d
   PVOID v39; // rax
   NTSTATUS v40; // eax
@@ -60,7 +60,7 @@ __int64 __fastcall AdjustCcdDatabasePermissions(void *a1, const WCHAR *a2, unsig
   HANDLE Handle; // [rsp+70h] [rbp-39h] BYREF
   ULONG Length; // [rsp+78h] [rbp-31h] BYREF
   PACL Dacl; // [rsp+80h] [rbp-29h] BYREF
-  unsigned int *v49; // [rsp+88h] [rbp-21h] BYREF
+  WCHAR *v49; // [rsp+88h] [rbp-21h] BYREF
   ULONG AcesBufferSize; // [rsp+90h] [rbp-19h] BYREF
   ULONG Size; // [rsp+94h] [rbp-15h] BYREF
   ULONG Size_4; // [rsp+98h] [rbp-11h] BYREF
@@ -73,7 +73,7 @@ __int64 __fastcall AdjustCcdDatabasePermissions(void *a1, const WCHAR *a2, unsig
 
   if ( a3 > 5 )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2);
     WdLogGlobalForLineNumber = 2502;
     return 0LL;
   }
@@ -347,8 +347,8 @@ LABEL_58:
   while ( (_DWORD)v41 == -2147483643 || (_DWORD)v41 == -1073741789 );
   if ( (int)v41 >= 0 )
   {
-    *((_WORD *)v37 + ((unsigned __int64)v37[3] >> 1) + 8) = 0;
-    AdjustCcdDatabasePermissions(Handle, v37 + 4, a3 + 1, a4);
+    v37[((unsigned __int64)*((unsigned int *)v37 + 3) >> 1) + 8] = 0;
+    AdjustCcdDatabasePermissions(Handle, v37 + 8, a3 + 1, a4);
 LABEL_69:
     ++v7;
     goto LABEL_58;

@@ -17,7 +17,7 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::ReferenceFrameFromP
   char v4; // bl
   char v5; // dl
   char v6; // r8
-  volatile signed __int32 *v7; // rdi
+  const struct CPointerInputFrame *v7; // rdi
   CTouchProcessor *v8; // rcx
   struct CPointerMsgData *NonConstMsgData; // rax
   char v10; // dl
@@ -55,7 +55,7 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::ReferenceFrameFromP
   NonConstMsgData = CTouchProcessor::GetNonConstMsgData(v8, (__int64)a2);
   if ( NonConstMsgData )
   {
-    v7 = CTouchProcessor::ReferenceFrame(this, *((_DWORD *)NonConstMsgData + 7));
+    v7 = (const struct CPointerInputFrame *)CTouchProcessor::ReferenceFrame(this, *((_DWORD *)NonConstMsgData + 7));
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -80,5 +80,5 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::ReferenceFrameFromP
       (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
   }
   CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v12);
-  return (const struct CPointerInputFrame *)v7;
+  return v7;
 }

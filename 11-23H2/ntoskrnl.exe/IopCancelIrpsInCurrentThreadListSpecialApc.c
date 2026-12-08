@@ -118,7 +118,7 @@ LONG __fastcall IopCancelIrpsInCurrentThreadListSpecialApc(__int64 a1, __int64 a
     __writecr8(v8);
     if ( v7 )
     {
-      KeAlertThread((__int64)CurrentThread, 0);
+      KeAlertThread(CurrentThread, 0);
     }
   }
   return KeSetEvent((PRKEVENT)(a1 + 104), 0, 0);

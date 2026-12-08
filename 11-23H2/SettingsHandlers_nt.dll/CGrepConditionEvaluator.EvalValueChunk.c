@@ -49,7 +49,7 @@ __int64 __fastcall CGrepConditionEvaluator::EvalValueChunk(
     {
       PSGetPropertyKeyFromName(*((PCWSTR *)this + 19), &ppropkey);
     }
-    if ( (unsigned int)operator==((__int64)&v22, (__int64)&ppropkey) )
+    if ( (unsigned int)operator==((__int64)&v22, &ppropkey) )
     {
       v8 = (__int64 *)((char *)this + 200);
       if ( !*((_QWORD *)this + 25) )
@@ -101,8 +101,8 @@ LABEL_29:
     }
     else
     {
-      if ( !(unsigned int)operator==((__int64)&v22, (__int64)&PKEY_FullText)
-        && !(unsigned int)operator==((__int64)&v22, (__int64)&PKEY_ForceFullText) )
+      if ( !(unsigned int)operator==((__int64)&v22, &PKEY_FullText)
+        && !(unsigned int)operator==((__int64)&v22, &PKEY_ForceFullText) )
       {
         goto LABEL_29;
       }

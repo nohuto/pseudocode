@@ -15,8 +15,8 @@ void __fastcall Win81::CalculateMinMaxOverride(Win81 *this, __int64 a2, struct t
   int v8; // r8d
   _DWORD *v9; // r9
   int v10; // [rsp+3Ch] [rbp+14h]
-  __int64 v11; // [rsp+40h] [rbp+18h]
-  __int64 v12; // [rsp+48h] [rbp+20h] BYREF
+  struct tagSIZE v11; // [rsp+40h] [rbp+18h]
+  struct tagSIZE v12; // [rsp+48h] [rbp+20h] BYREF
 
   v10 = HIDWORD(a2);
   *(_DWORD *)a3.cx = 0;
@@ -30,8 +30,8 @@ void __fastcall Win81::CalculateMinMaxOverride(Win81 *this, __int64 a2, struct t
       for ( j = 4; j > (unsigned int)i; j = v8 - 1 )
       {
         v7 = dword_14010B060[j];
-        LODWORD(v11) = 100 * v4 / v7;
-        HIDWORD(v11) = 100 * v10 / v7;
+        v11.cx = 100 * v4 / v7;
+        v11.cy = 100 * v10 / v7;
         v12 = v11;
         if ( Win81::operator>=(&v12, dword_1400AF3E0) )
         {

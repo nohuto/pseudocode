@@ -63,7 +63,7 @@ void __fastcall s_SetTileTooltip(struct DirectUI::Element *a1)
       v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (LPVOID *)&v13,
               v9,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     }
     if ( v11 >= 0 )
     {

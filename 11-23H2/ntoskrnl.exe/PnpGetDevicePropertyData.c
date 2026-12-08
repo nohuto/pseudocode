@@ -12,8 +12,8 @@
  */
 
 __int64 __fastcall PnpGetDevicePropertyData(
-        __int64 a1,
-        __int64 a2,
+        PDEVICE_OBJECT a1,
+        const DEVPROPKEY *a2,
         LCID a3,
         __int64 a4,
         unsigned int a5,
@@ -21,11 +21,11 @@ __int64 __fastcall PnpGetDevicePropertyData(
         ULONG *a7,
         int *a8)
 {
-  __int64 v11; // rbx
+  _QWORD *DeviceNode; // rbx
   wchar_t *Buffer; // rax
   unsigned int ObjectProperty; // ebx
   __int64 v15; // rax
-  unsigned int *v16; // rdx
+  ULONG *InterruptContext; // rdx
   UNICODE_STRING String; // [rsp+60h] [rbp-108h] BYREF
   _BYTE v18[176]; // [rsp+70h] [rbp-F8h] BYREF
 
@@ -35,8 +35,8 @@ __int64 __fastcall PnpGetDevicePropertyData(
   {
     return (unsigned int)-1073741808;
   }
-  v11 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
-  if ( !v11 || !*(_QWORD *)(v11 + 48) )
+  DeviceNode = a1->DeviceObjectExtension->DeviceNode;
+  if ( !DeviceNode || !DeviceNode[6] )
   {
     return (unsigned int)-1073741808;
   }
@@ -56,24 +56,24 @@ __int64 __fastcall PnpGetDevicePropertyData(
   }
   ObjectProperty = PnpGetObjectProperty(
                      *(__int64 *)&PiPnpRtlCtx,
-                     *(_QWORD *)(v11 + 48),
+                     DeviceNode[6],
                      1LL,
                      0LL,
                      Buffer,
-                     a2,
+                     (__int64)a2,
                      a8,
                      a6,
                      a5,
                      a7,
                      0);
-  if ( *(_DWORD *)(a2 + 16) != 2 )
+  if ( a2->pid != 2 )
   {
     goto LABEL_7;
   }
-  v15 = *(_QWORD *)a2 - *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1;
-  if ( *(_QWORD *)a2 == *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1 )
+  v15 = *(_QWORD *)&a2->fmtid.Data1 - *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1;
+  if ( *(_QWORD *)&a2->fmtid.Data1 == *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1 )
   {
-    v15 = *(_QWORD *)(a2 + 8) - *(_QWORD *)INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data4;
+    v15 = *(_QWORD *)a2->fmtid.Data4 - *(_QWORD *)INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data4;
   }
   if ( v15 )
   {
@@ -88,22 +88,22 @@ LABEL_7:
   {
     if ( !ObjectProperty )
     {
-      PnpCompareInterruptInformation(a1, a6, *a7);
+      PnpCompareInterruptInformation((__int64)a1, a6, *a7);
     }
     return ObjectProperty;
   }
-  v16 = *(unsigned int **)(*(_QWORD *)(a1 + 312) + 88LL);
-  if ( !v16 )
+  InterruptContext = (ULONG *)a1->DeviceObjectExtension->InterruptContext;
+  if ( !InterruptContext )
   {
     return (unsigned int)-1073741772;
   }
   if ( a7 )
   {
-    *a7 = *v16;
+    *a7 = *InterruptContext;
   }
-  if ( a5 >= *v16 )
+  if ( a5 >= *InterruptContext )
   {
-    memmove(a6, v16 + 1, *v16);
+    memmove(a6, InterruptContext + 1, *InterruptContext);
     return 0;
   }
   else

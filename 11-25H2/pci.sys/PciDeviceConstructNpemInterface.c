@@ -59,14 +59,26 @@ __int64 __fastcall PciDeviceConstructNpemInterface(
   memset(a4, 0, v5);
   *a4 = v5;
   a4[1] = a3;
-  PciGetDriverProxyEndpoint((_QWORD *)a4 + 2, (__int64)PciNpemControlInterface_Reference);
-  PciGetDriverProxyEndpoint((_QWORD *)a4 + 3, (__int64)PciNpemControlInterface_Dereference);
-  PciGetDriverProxyEndpoint((_QWORD *)a4 + 4, (__int64)PciNpemControlInterface_SetNpemSupportState);
-  PciGetDriverProxyEndpoint((_QWORD *)a4 + 5, (__int64)PciNpemControlInterface_QueryStandardCapabilities);
-  PciGetDriverProxyEndpoint((_QWORD *)a4 + 6, (__int64)PciNpemControlInterface_SetStandardControl);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a4 + 8),
+    (__int64)PciNpemControlInterface_Reference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a4 + 12),
+    (__int64)PciNpemControlInterface_Dereference);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a4 + 16),
+    (__int64)PciNpemControlInterface_SetNpemSupportState);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a4 + 20),
+    (__int64)PciNpemControlInterface_QueryStandardCapabilities);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a4 + 24),
+    (__int64)PciNpemControlInterface_SetStandardControl);
   if ( a3 >= 2u )
   {
-    PciGetDriverProxyEndpoint((_QWORD *)a4 + 7, (__int64)PciNpemControlInterface_QueryNpemControl);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)a4 + 1,
+      (__int64)PciNpemControlInterface_QueryNpemControl);
   }
   return 0LL;
 }

@@ -19,10 +19,10 @@
  *     TxfShutdownVolume
  */
 
-__int64 __fastcall NtfsLockVolume(unsigned int *a1, __int64 a2)
+__int64 __fastcall NtfsLockVolume(unsigned int *a1, PIRP a2)
 {
   char v3; // r15
-  __int64 v4; // r13
+  _IO_STACK_LOCATION *CurrentStackLocation; // r13
   _FILE_OBJECT *v5; // rbx
   _QWORD *FsContext; // rdi
   unsigned __int16 *FsContext2; // rcx
@@ -53,8 +53,8 @@ __int64 __fastcall NtfsLockVolume(unsigned int *a1, __int64 a2)
   BYTE2(v25) = 0;
   v3 = 0;
   LOWORD(v25) = 0;
-  v4 = *(_QWORD *)(a2 + 184);
-  v5 = *(_FILE_OBJECT **)(v4 + 48);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v5 = CurrentStackLocation->FileObject;
   FileObject = v5;
   FsContext = v5->FsContext;
   if ( FsContext )
@@ -76,7 +76,7 @@ __int64 __fastcall NtfsLockVolume(unsigned int *a1, __int64 a2)
   }
   if ( FsContext2 && _bittest16((const signed __int16 *)FsContext2 + 52, 9u) )
   {
-    if ( *(_DWORD *)(v4 - 48) )
+    if ( CurrentStackLocation[-1].Parameters.Read.ByteOffset.LowPart )
     {
       CcWaitForCurrentLazyWriterActivity();
     }
@@ -89,7 +89,7 @@ __int64 __fastcall NtfsLockVolume(unsigned int *a1, __int64 a2)
     {
       NtfsRaiseStatusInternal((__int64)a1, -1073741608, 0, 0, 1182873LL);
     }
-    NtfsAcquireExclusiveVcb((__int64)a1, v8, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v8, 1);
     ExAcquireFastMutexUnsafe((PFAST_MUTEX)(v8 + 6256));
     *(_BYTE *)(v8 + 5521) = 1;
     HIDWORD(v26) = (*(_DWORD *)(v8 + 6436) & 1) == 0;
@@ -117,12 +117,17 @@ LABEL_33:
       }
       else
       {
-        NtfsAcquireCheckpointSynchronization(a1, v8, 82LL);
+        NtfsAcquireCheckpointSynchronization((__int64)a1, v8, 82);
         BYTE1(v25) = 1;
-        NtfsAcquireExclusiveVcb((__int64)a1, v8, 1);
+        NtfsAcquireExclusiveVcb((GUID *)a1, v8, 1);
         v3 = 1;
         LOBYTE(v16) = 1;
-        v14 = NtfsLockVolumeInternal(a1, v8, *(_QWORD *)(v4 + 48), v16, (_DWORD *)(v4 - 48));
+        v14 = NtfsLockVolumeInternal(
+                a1,
+                v8,
+                (__int64)CurrentStackLocation->FileObject,
+                v16,
+                &CurrentStackLocation[-1].Parameters.Read.ByteOffset);
       }
 LABEL_34:
       if ( BYTE1(v25) )
@@ -133,7 +138,7 @@ LABEL_34:
       {
         if ( !v3 )
         {
-          NtfsAcquireExclusiveVcb((__int64)a1, v8, 0);
+          NtfsAcquireExclusiveVcb((GUID *)a1, v8, 0);
         }
         NtfsUpdateDeleteNotificationVolumeSetting((__int64)a1, v8);
         ExAcquireFastMutexUnsafe((PFAST_MUTEX)(v8 + 6256));
@@ -176,7 +181,7 @@ LABEL_34:
       {
         NtfsStatusTraceAndDebugInternal((__int64)a1, v14, 0x120D44u);
       }
-      NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v14, a2 != 0, v14 >= 0);
+      NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, v14, a2 != 0LL, v14 >= 0);
       return (unsigned int)v14;
     }
     if ( (a1[4] & 0x100000) == 0 && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -245,7 +250,7 @@ LABEL_34:
   {
     NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC0000022, 0x120C6Du);
   }
-  NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741790, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0x120C6Eu);

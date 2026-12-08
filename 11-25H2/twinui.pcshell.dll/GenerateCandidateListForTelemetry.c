@@ -33,14 +33,14 @@ _QWORD *__fastcall GenerateCandidateListForTelemetry(_QWORD *a1, __int64 *a2)
   __int64 v13; // rax
   unsigned int v14; // r15d
   int NetworkConnectivityLevel; // eax
-  _OWORD *v16; // rbx
+  char **v16; // rbx
   __int64 v17; // rdx
   __int64 v18; // [rsp+20h] [rbp-168h] BYREF
   int v19; // [rsp+28h] [rbp-160h]
   int v20; // [rsp+2Ch] [rbp-15Ch]
   __int64 v21; // [rsp+30h] [rbp-158h] BYREF
   volatile signed __int32 *v22; // [rsp+38h] [rbp-150h] BYREF
-  _OWORD *v23; // [rsp+40h] [rbp-148h]
+  char **v23; // [rsp+40h] [rbp-148h]
   const void *v24; // [rsp+48h] [rbp-140h] BYREF
   __int128 v25; // [rsp+50h] [rbp-138h]
   _BYTE v26[16]; // [rsp+60h] [rbp-128h] BYREF
@@ -49,14 +49,14 @@ _QWORD *__fastcall GenerateCandidateListForTelemetry(_QWORD *a1, __int64 *a2)
   _BYTE v29[104]; // [rsp+F8h] [rbp-90h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+0h]
 
-  v23 = a1;
+  v23 = (char **)a1;
   v4 = 0;
   v19 = 0;
   try
   {
     std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>((__int64)v26);
     v14 = 0;
-    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(a2);
+    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((struct IUnknown *)a2);
     v20 = NetworkConnectivityLevel;
     while ( v14 != NetworkConnectivityLevel )
     {
@@ -120,13 +120,13 @@ _QWORD *__fastcall GenerateCandidateListForTelemetry(_QWORD *a1, __int64 *a2)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xF3,
-      (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
+      (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
       v5);
     v16 = v23;
-    *v23 = 0LL;
-    *((_QWORD *)v16 + 2) = 0LL;
-    *((_QWORD *)v16 + 3) = 0LL;
-    std::wstring::_Construct<1,wchar_t const *>((char **)v16, v17, 0LL);
+    *(_OWORD *)v23 = 0LL;
+    v16[2] = 0LL;
+    v16[3] = 0LL;
+    std::wstring::_Construct<1,wchar_t const *>(v16, v17, 0LL);
     return v16;
   }
   return result;

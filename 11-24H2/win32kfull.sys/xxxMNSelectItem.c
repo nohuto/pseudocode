@@ -85,7 +85,7 @@ struct tagITEM *__fastcall xxxMNSelectItem(__int64 **a1, __int64 a2, int a3)
   ULONG_PTR v50[2]; // [rsp+C8h] [rbp-9h] BYREF
   ULONG_PTR v51[2]; // [rsp+D8h] [rbp+7h] BYREF
   ULONG_PTR v52[2]; // [rsp+E8h] [rbp+17h] BYREF
-  ULONG_PTR v53[2]; // [rsp+F8h] [rbp+27h] BYREF
+  RECT v53; // [rsp+F8h] [rbp+27h] BYREF
 
   v4 = a3;
   SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v44, a2);
@@ -226,7 +226,7 @@ LABEL_49:
     SmartObjStackRefBase<tagPOPUPMENU>::operator=(v41, v33);
     if ( *(_QWORD *)v41[0] && *(_QWORD *)(*(_QWORD *)v41[0] + 8LL) )
     {
-      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v53, *(_QWORD *)(*(_QWORD *)v41[0] + 8LL));
+      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v53, *(_QWORD *)(*(_QWORD *)v41[0] + 8LL));
       Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(v52, *(_QWORD *)(*(_QWORD *)v41[0] + 16LL));
       Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v51, *(_QWORD *)(*(_QWORD *)v41[0] + 40LL));
       v35 = *(_DWORD *)(*(_QWORD *)v41[0] + 80LL);
@@ -240,7 +240,7 @@ LABEL_49:
       SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v42, v36);
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v51, v37);
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v52, v38);
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v53, v39);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v53, v39);
     }
     goto LABEL_49;
   }

@@ -37,7 +37,7 @@ __int64 __fastcall NtUserGetUniformSpaceMapping(__int64 a1, volatile void *a2, _
     v11 = *(_QWORD *)(v7 + 88);
     if ( v11 )
     {
-      UserSessionState = W32GetUserSessionState(v9, v8, v10);
+      UserSessionState = W32GetUserSessionState(v9, v8);
       if ( (unsigned int)DrvGetUniformSpaceMapping(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 16LL), v11, &v15) )
       {
         v4 = 1;

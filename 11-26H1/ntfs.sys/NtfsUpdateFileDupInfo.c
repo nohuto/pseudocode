@@ -34,7 +34,7 @@ char __fastcall NtfsUpdateFileDupInfo(__int64 a1, __int64 a2, unsigned int *a3)
   char v18; // cl
   char v19; // r8
   __int64 *k; // rcx
-  _QWORD *v21; // rdx
+  __int64 v21; // rdx
   _QWORD *i; // rcx
   __int64 v23; // rdi
   int v24; // r15d
@@ -55,8 +55,8 @@ char __fastcall NtfsUpdateFileDupInfo(__int64 a1, __int64 a2, unsigned int *a3)
   v7 = *(_QWORD *)(*(_QWORD *)(a2 + 96) + 48LL);
   if ( v7 )
   {
-    v21 = (_QWORD *)(a1 + 152);
-    for ( i = *(_QWORD **)(a1 + 152); i != v21; i = (_QWORD *)*i )
+    v21 = a1 + 152;
+    for ( i = *(_QWORD **)(a1 + 152); i != (_QWORD *)v21; i = (_QWORD *)*i )
     {
       v23 = (__int64)(i - 10);
       if ( i - 10 == *(_QWORD **)(v7 + 184) )

@@ -75,7 +75,7 @@ void __fastcall wil::details::ReportUsageToService(
         int a7,
         unsigned __int8 a8)
 {
-  __int16 *v12; // r9
+  IMAGE_DOS_HEADER *v12; // r9
   unsigned int v13; // ebx
   __int64 v14; // rdx
   signed __int32 i; // ecx

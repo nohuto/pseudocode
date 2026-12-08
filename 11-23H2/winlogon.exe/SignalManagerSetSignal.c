@@ -32,7 +32,7 @@ __int64 __fastcall SignalManagerSetSignal(
   char *LockSemaphore; // rax
   char *v13; // r14
   DWORD LastError; // eax
-  CUser *v15; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   unsigned __int16 v16; // dx
   int v17; // r9d
   _QWORD *v18; // rax
@@ -45,11 +45,11 @@ __int64 __fastcall SignalManagerSetSignal(
   v8 = 0;
   v22 = 0LL;
   v23 = 0LL;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, a2);
   }
   RtlEnterCriticalSection(CriticalSection);
   if ( !SetEvent(CriticalSection[1].DebugInfo) )
@@ -57,9 +57,9 @@ __int64 __fastcall SignalManagerSetSignal(
     LastError = GetLastError();
     v8 = LastError;
     v15 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_36;
     }
@@ -77,12 +77,12 @@ __int64 __fastcall SignalManagerSetSignal(
   }
   if ( (*(_BYTE *)(a3 + 8) & 2) != 0 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       WPP_SF_LL(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x12u,
         (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids,
         v6,
@@ -120,16 +120,16 @@ __int64 __fastcall SignalManagerSetSignal(
     }
     v8 = 14;
     v15 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_36;
     }
     v16 = 19;
     v17 = 14;
 LABEL_25:
-    WPP_SF_l(*((_QWORD *)v15 + 2), v16, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, v17);
+    WPP_SF_l(v15->Logger, v16, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, v17);
     goto LABEL_36;
   }
   v11 = 24 * v6;
@@ -139,17 +139,12 @@ LABEL_25:
 LABEL_10:
   *(_QWORD *)((char *)CriticalSection[1].LockSemaphore + v11 + 16) = 0LL;
 LABEL_11:
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     LODWORD(v20) = *(_DWORD *)((char *)CriticalSection[1].OwningThread + v9);
-    WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x14u,
-      (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids,
-      v6,
-      v20);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, v6, v20);
   }
 LABEL_36:
   RtlLeaveCriticalSection(CriticalSection);

@@ -15,8 +15,8 @@ NTSTATUS __fastcall RaidAdapterSetPowerIrp(__int64 a1, _IRP *a2, __int64 a3)
   int LowPart; // ebx
   unsigned int Options; // ebp
   const char *v8; // r14
-  int v9; // eax
-  int v10; // ebx
+  NTSTATUS v9; // eax
+  NTSTATUS v10; // ebx
   const char *v12; // rax
   _IO_STACK_LOCATION *v13; // rax
 
@@ -52,12 +52,12 @@ NTSTATUS __fastcall RaidAdapterSetPowerIrp(__int64 a1, _IRP *a2, __int64 a3)
   }
   if ( Options == 1 )
   {
-    v9 = RaidAdapterSetDevicePowerIrp(a1, (__int64)a2);
+    v9 = RaidAdapterSetDevicePowerIrp(a1, a2);
 LABEL_6:
     v10 = v9;
     goto LABEL_7;
   }
-  v10 = -1073741823;
+  v10 = STATUS_UNSUCCESSFUL;
 LABEL_7:
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0

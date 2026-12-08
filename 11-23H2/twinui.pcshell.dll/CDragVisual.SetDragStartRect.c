@@ -22,7 +22,7 @@ void __fastcall CDragVisual::SetDragStartRect(CDragVisual *this, struct tagRECT 
   HWND v7; // rdx
   __int128 v8; // xmm1
   __int64 v9; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v10[2]; // [rsp+38h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+38h] [rbp-40h] BYREF
   tagPOINT Points[2]; // [rsp+48h] [rbp-30h] BYREF
   __int128 v12; // [rsp+58h] [rbp-20h] BYREF
 
@@ -45,7 +45,7 @@ void __fastcall CDragVisual::SetDragStartRect(CDragVisual *this, struct tagRECT 
   {
     v9 = *((_QWORD *)this + 6);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v9);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v10, &v9, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v10, &v9, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v9);
     if ( !(*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 11) + 48LL))(*((_QWORD *)this + 11)) )
     {
@@ -56,6 +56,6 @@ void __fastcall CDragVisual::SetDragStartRect(CDragVisual *this, struct tagRECT 
         0LL);
     }
     CDragVisual::_UpdateThumbnail((__int64)this - 24, 3u, 9, 0, 0LL);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v10);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v10);
   }
 }

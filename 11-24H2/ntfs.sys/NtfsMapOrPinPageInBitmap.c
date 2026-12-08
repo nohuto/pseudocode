@@ -70,8 +70,12 @@ void __fastcall NtfsMapOrPinPageInBitmap(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x505E9u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v10 + 184) + 8, *(_QWORD *)(v10 + 184), 329193LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(v10 + 184) + 8LL),
+        *(_LIST_ENTRY **)(v10 + 184),
+        329193LL);
     }
     if ( (*(_DWORD *)(v10 + 512) & 1) != 0 )
     {
@@ -79,8 +83,7 @@ void __fastcall NtfsMapOrPinPageInBitmap(
     }
     if ( !CcPinRead(*(PFILE_OBJECT *)(v10 + 280), &FileOffset, v14, *(_DWORD *)(a1 + 12) & 1, Bcb, &Buffer) )
     {
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329219LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329219LL);
     }
   }
   else
@@ -100,13 +103,16 @@ void __fastcall NtfsMapOrPinPageInBitmap(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x5051Cu);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v10 + 184) + 8, *(_QWORD *)(v10 + 184), 328988LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(v10 + 184) + 8LL),
+        *(_LIST_ENTRY **)(v10 + 184),
+        328988LL);
     }
     if ( !CcMapData(*(PFILE_OBJECT *)(v10 + 280), &FileOffset, v14, 1u, Bcb, &Buffer) )
     {
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329015LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329015LL);
     }
   }
   RtlInitializeBitMap(BitMapHeader, (PULONG)Buffer, v8);

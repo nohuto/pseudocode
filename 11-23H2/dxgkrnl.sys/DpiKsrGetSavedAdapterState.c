@@ -7,65 +7,65 @@
  *     DpiKsrIsSoftBoot
  */
 
-__int64 __fastcall DpiKsrGetSavedAdapterState(__int64 a1)
+__int64 __fastcall DpiKsrGetSavedAdapterState(struct _DEVICE_OBJECT *a1, __int64 a2, __int64 a3)
 {
-  _QWORD *v1; // rbx
-  _DWORD *v2; // rdx
-  _QWORD *v3; // r8
-  _QWORD *v4; // r10
-  _DWORD *v5; // r11
-  __int64 v7; // rax
-  unsigned int v8; // r8d
-  unsigned int v9; // r9d
-  __int64 v10; // rcx
-  __int64 v11; // rdx
-  unsigned int v12; // eax
+  _QWORD *DeviceExtension; // rbx
+  _DWORD *v4; // rdx
+  _QWORD *v5; // r8
+  _QWORD *v6; // r10
+  _DWORD *v7; // r11
+  __int64 v9; // rax
+  unsigned int v10; // r8d
+  unsigned int v11; // r9d
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  unsigned int v14; // eax
 
-  v1 = *(_QWORD **)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   if ( !DpiKsrIsSoftBoot() )
   {
     return 3221225473LL;
   }
-  v7 = qword_1C01409A0;
-  *v3 = 0LL;
-  v8 = 0;
-  *v2 = 0;
-  v9 = *(_DWORD *)(v7 + 4);
-  v10 = v7 + 29;
-  if ( v9 )
+  v9 = qword_1C01409A0;
+  *v5 = 0LL;
+  v10 = 0;
+  *v4 = 0;
+  v11 = *(_DWORD *)(v9 + 4);
+  v12 = v9 + 29;
+  if ( v11 )
   {
     while ( 1 )
     {
-      v11 = *(_QWORD *)v10 - v1[600];
-      if ( *(_QWORD *)v10 == v1[600] )
+      v13 = *(_QWORD *)v12 - DeviceExtension[600];
+      if ( *(_QWORD *)v12 == DeviceExtension[600] )
       {
-        v11 = *(_QWORD *)(v10 + 8) - v1[601];
+        v13 = *(_QWORD *)(v12 + 8) - DeviceExtension[601];
       }
-      if ( !v11 )
+      if ( !v13 )
       {
         break;
       }
-      ++v8;
-      v10 += *(unsigned int *)(v10 + 28) + 32LL;
-      if ( v8 >= v9 )
+      ++v10;
+      v12 += *(unsigned int *)(v12 + 28) + 32LL;
+      if ( v10 >= v11 )
       {
         return 0LL;
       }
     }
-    if ( !*(_BYTE *)(v10 + 24) )
+    if ( !*(_BYTE *)(v12 + 24) )
     {
-      v1[334] = *(_QWORD *)(v10 + 16);
-      v12 = *(_DWORD *)(qword_1C01409A0 + 8);
-      if ( v12 >= *(_DWORD *)(qword_1C01409A0 + 4) )
+      DeviceExtension[334] = *(_QWORD *)(v12 + 16);
+      v14 = *(_DWORD *)(qword_1C01409A0 + 8);
+      if ( v14 >= *(_DWORD *)(qword_1C01409A0 + 4) )
       {
         WdLogSingleEntry1(2LL, -1073741823LL);
         return 3221225473LL;
       }
-      *(_DWORD *)(qword_1C01409A0 + 8) = v12 + 1;
-      *(_BYTE *)(v10 + 24) = 1;
+      *(_DWORD *)(qword_1C01409A0 + 8) = v14 + 1;
+      *(_BYTE *)(v12 + 24) = 1;
     }
-    *v4 = v10 + 32;
-    *v5 = *(_DWORD *)(v10 + 28);
+    *v6 = v12 + 32;
+    *v7 = *(_DWORD *)(v12 + 28);
   }
   return 0LL;
 }

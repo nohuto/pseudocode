@@ -88,7 +88,7 @@ LABEL_19:
       if ( (_BYTE)v7 )
       {
         std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-          (__int64 *)this + 68,
+          (RTL_SRWLOCK *)this + 68,
           (__int64)&v24,
           v21);
         v13 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
@@ -103,7 +103,7 @@ LABEL_19:
             if ( v21[0] )
             {
               v14 = *std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-                       (__int64 *)this + 68,
+                       (RTL_SRWLOCK *)this + 68,
                        (__int64)&v24,
                        v21);
               v24 = v14;

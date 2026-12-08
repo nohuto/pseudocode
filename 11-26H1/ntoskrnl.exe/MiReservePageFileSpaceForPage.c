@@ -29,7 +29,7 @@ __int64 __fastcall MiReservePageFileSpaceForPage(_WORD *a1, unsigned __int64 a2,
   unsigned int v7; // r13d
   ULONG_PTR BugCheckParameter4; // r11
   unsigned __int64 v9; // rbp
-  int v10; // r12d
+  unsigned int v10; // r12d
   __int64 v11; // r14
   unsigned __int64 PteShadow; // rbx
   unsigned __int64 v13; // rdx
@@ -53,7 +53,7 @@ __int64 __fastcall MiReservePageFileSpaceForPage(_WORD *a1, unsigned __int64 a2,
   unsigned __int8 v32; // r11
   _DWORD *SubsectionFromPte; // rdx
   unsigned __int8 v34; // r11
-  unsigned int v35; // [rsp+30h] [rbp-58h] BYREF
+  _KSCHEDULING_GROUP_POLICY v35; // [rsp+30h] [rbp-58h] BYREF
   __int64 v36[10]; // [rsp+38h] [rbp-50h] BYREF
   int v38; // [rsp+98h] [rbp+10h]
   BOOL v39; // [rsp+A0h] [rbp+18h]
@@ -92,7 +92,7 @@ LABEL_3:
         if ( ((unsigned __int8)a3 & (unsigned __int8)BugCheckParameter4) == 0 )
         {
           v39 = BugCheckParameter4;
-          v35 = 0;
+          v35.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 24), 0x3FuLL) )
           {
             do
@@ -316,7 +316,7 @@ LABEL_32:
             *(_QWORD *)(v11 + 16) = v22;
             if ( v18 )
             {
-              MiInsertPageInList(v11, 8LL);
+              MiInsertPageInList(v11, 8u);
             }
           }
           else

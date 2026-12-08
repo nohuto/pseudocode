@@ -24,7 +24,7 @@ __int64 __fastcall MiFillUserPhysicalMdl(__int64 a1, __int64 a2, unsigned __int6
   __int64 v16; // rsi
   unsigned __int64 v17; // r12
   __int64 v18; // rbx
-  unsigned int v19; // [rsp+78h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v19; // [rsp+78h] [rbp+10h] BYREF
   unsigned __int64 v20; // [rsp+88h] [rbp+20h]
 
   v20 = a4;
@@ -69,7 +69,7 @@ __int64 __fastcall MiFillUserPhysicalMdl(__int64 a1, __int64 a2, unsigned __int6
       *v14 = v16;
       v18 = 48 * v16 - 0x220000000000LL;
       ++v14;
-      v19 = 0;
+      v19.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v18 + 24), 0x3FuLL) )
       {
         do

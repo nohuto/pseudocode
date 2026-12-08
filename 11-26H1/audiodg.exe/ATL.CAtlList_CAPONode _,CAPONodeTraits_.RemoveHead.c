@@ -14,7 +14,7 @@
 __int64 __fastcall ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveHead(__int64 **a1)
 {
   __int64 *v1; // rdx
-  __int64 v3; // rcx
+  __int64 *v3; // rcx
   __int64 v4; // rbx
   bool v5; // zf
 
@@ -23,12 +23,12 @@ __int64 __fastcall ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveHead(__int64 
   {
     ATL::AtlThrowImpl(-2147467259);
   }
-  v3 = *v1;
+  v3 = (__int64 *)*v1;
   v4 = v1[2];
   *a1 = (__int64 *)*v1;
   if ( v3 )
   {
-    *(_QWORD *)(v3 + 8) = 0LL;
+    v3[1] = 0LL;
   }
   else
   {
@@ -40,7 +40,7 @@ __int64 __fastcall ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveHead(__int64 
   a1[4] = v1;
   if ( v5 )
   {
-    ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)a1);
+    ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)a1);
   }
   return v4;
 }

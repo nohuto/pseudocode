@@ -20,6 +20,6 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<st
   a1[1] = 0LL;
   v5 = std::_Allocate<16,std::_Default_allocate_traits,0>(48LL);
   a1[1] = v5;
-  std::wstring::wstring((__int64)v5 + 16, a3);
+  std::wstring::wstring((__int64)v5 + 16, (_RTL_CRITICAL_SECTION *)a3);
   return a1;
 }

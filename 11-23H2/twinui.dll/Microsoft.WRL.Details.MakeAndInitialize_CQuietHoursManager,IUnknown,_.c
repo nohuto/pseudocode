@@ -22,9 +22,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CQuietHoursManager
   CQuietHoursManager *v3; // rax
   __int64 v4; // rbx
   int CanCastTo; // edi
-  _DWORD *v6; // rdx
+  struct _GUID *v6; // rdx
   struct IUnknown *AsSite; // rax
-  _DWORD *v9; // r11
+  GUID *v9; // r11
   struct IUnknown *v10; // r8
   _DWORD *v11; // r11
   CQuietHoursManager *v12; // [rsp+30h] [rbp+8h] BYREF

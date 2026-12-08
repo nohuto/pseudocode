@@ -153,7 +153,7 @@ void __fastcall CDefView::~CDefView(CDefView *this)
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
   }
   SafeRelease<IShellIconOverlay>((__int64 *)this + 83);
-  SafeRelease<IContextMenu>((__int64 *)this + 79);
+  SafeRelease<IContextMenu>((IUnknown *)this + 79);
   SafeRelease<ITrackEvents>((__int64 *)this + 167);
   v8 = (void *)*((_QWORD *)this + 92);
   if ( v8 )
@@ -164,7 +164,7 @@ void __fastcall CDefView::~CDefView(CDefView *this)
   v9 = (struct _DSA *)*((_QWORD *)this + 115);
   if ( v9 )
   {
-    DSA_DestroyCallback(v9, CDefView::s_DSAFreeDelaySelectCB, 0LL);
+    DSA_DestroyCallback(v9, (PFNDAENUMCALLBACK)CDefView::s_DSAFreeDelaySelectCB, 0LL);
     *((_QWORD *)this + 115) = 0LL;
   }
   SafeRelease<IObjectCollection>((__int64 *)this + 157);
@@ -193,7 +193,7 @@ void __fastcall CDefView::~CDefView(CDefView *this)
     v12 = (struct _DSA *)*((_QWORD *)this + 102);
     if ( v12 )
     {
-      DSA_DestroyCallback(v12, CCopyItemCachedData::s_DataDestroy, (void *)1);
+      DSA_DestroyCallback(v12, (PFNDAENUMCALLBACK)CCopyItemCachedData::s_DataDestroy, (void *)1);
       *((_QWORD *)this + 102) = 0LL;
     }
     DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 824));

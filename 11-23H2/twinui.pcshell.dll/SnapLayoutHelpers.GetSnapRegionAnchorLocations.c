@@ -12,32 +12,32 @@
  *     <none>
  */
 
-__int64 __fastcall SnapLayoutHelpers::GetSnapRegionAnchorLocations(_DWORD *a1, _DWORD *a2, int a3)
+__int64 __fastcall SnapLayoutHelpers::GetSnapRegionAnchorLocations(tagRECT *a1, _DWORD *a2, int a3)
 {
   unsigned int v3; // ebx
-  BOOL v6; // r9d
-  unsigned int v7; // eax
-  int v8; // ecx
-  unsigned int v9; // eax
+  _BOOL8 v6; // r9
+  unsigned __int32 v7; // eax
+  BOOL v8; // ecx
+  unsigned __int32 v9; // eax
   unsigned int v10; // edx
   __int64 result; // rax
 
   v3 = 2 * a3;
-  v6 = a3 + a1[1] - a2[1] <= (unsigned int)(2 * a3);
-  v7 = a3 + a1[3] - a2[3];
+  v6 = a3 + a1->top - a2[1] <= (unsigned int)(2 * a3);
+  v7 = a3 + a1->bottom - a2[3];
   v8 = v6 | 4;
   if ( v7 > 2 * a3 )
   {
     v8 = v6;
   }
-  v9 = a3 + *a1 - *a2;
+  v9 = a3 + a1->left - *a2;
   v10 = v8 | 2;
   if ( v9 > v3 )
   {
     v10 = v8;
   }
   result = v10 | 8;
-  if ( a3 + a1[2] - a2[2] > v3 )
+  if ( a3 + a1->right - a2[2] > v3 )
   {
     return v10;
   }

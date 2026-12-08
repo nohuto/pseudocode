@@ -278,7 +278,7 @@ char __fastcall KeInitSystem(int a1)
       __writemsr(0x122u, v2);
     }
     KiTsxSupported = KiDetectTsx();
-    KiRcuSystemInitialize((__int64)CurrentPrcb);
+    KiRcuSystemInitialize(CurrentPrcb);
     v3 = 0;
     if ( CurrentPrcb->SchedulerAssist )
     {
@@ -302,7 +302,7 @@ char __fastcall KeInitSystem(int a1)
       KiIrqlFlags |= 1u;
     }
     KeInitializeCatRegisters();
-    v4 = KeInitializeTimerTable((__int64)CurrentPrcb);
+    v4 = KeInitializeTimerTable(CurrentPrcb);
     if ( v4 < 0 )
     {
       KeBugCheckEx(0x31u, v4, 1uLL, 0LL, 0LL);

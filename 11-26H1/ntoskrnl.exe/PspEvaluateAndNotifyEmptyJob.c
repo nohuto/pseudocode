@@ -16,7 +16,7 @@ void __fastcall PspEvaluateAndNotifyEmptyJob(PRKEVENT Event, char a2, char a3)
   struct _KTHREAD *CurrentThread; // rsi
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobExclusive((__int64)Event, (__int64)CurrentThread);
+  PspLockJobExclusive((__int64)Event, CurrentThread);
   if ( a2 )
   {
     --LODWORD(Event[60].Header.WaitListHead.Blink);
@@ -41,5 +41,5 @@ void __fastcall PspEvaluateAndNotifyEmptyJob(PRKEVENT Event, char a2, char a3)
       }
     }
   }
-  PspUnlockJobExclusive((__int64)Event, (__int64)CurrentThread);
+  PspUnlockJobExclusive((__int64)Event, CurrentThread);
 }

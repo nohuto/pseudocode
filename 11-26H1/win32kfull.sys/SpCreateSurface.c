@@ -15,11 +15,11 @@
  *     GreDwmUseDeviceBitmaps
  */
 
-__int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, unsigned int *a3)
+__int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, struct tagSIZE *a3)
 {
   Gre::Base *v6; // rcx
   unsigned int v7; // edi
-  unsigned int v8; // eax
+  LONG cy; // eax
   __int64 v10; // r8
   __int64 v11; // [rsp+20h] [rbp-E0h]
   __int64 v12; // [rsp+38h] [rbp-C8h]
@@ -37,11 +37,11 @@ __int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, unsigned int *a3)
   __int64 v24; // [rsp+1B8h] [rbp+B8h] BYREF
 
   v24 = a2;
-  if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState() + 96) + 96LL) && (unsigned int)GreDwmUseDeviceBitmaps(v6)
+  if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState(a1) + 96) + 96LL) && (unsigned int)GreDwmUseDeviceBitmaps(v6)
     || (unsigned int)bRemoteDriverNeedsDeviceBitmaps((struct PDEVOBJ *)&v24) )
   {
     DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v23, (struct PDEVOBJ *)&v24);
-    CreateCompatibleSurface((__int64)v21, a2, 6, 0LL, *a3, a3[1], 1u, 0, 1, 1, 0, 0, 0, 0, 0, 0LL);
+    CreateCompatibleSurface((__int64)v21, a2, 6, 0LL, a3->cx, a3->cy, 1u, 0, 1, 1, 0, 0, 0, 0, 0, 0LL);
     if ( v22 )
     {
       SURFREF::vSetPID((SURFREF *)v21, 0LL, v10);
@@ -64,8 +64,8 @@ __int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, unsigned int *a3)
   LODWORD(v14) = 0;
   LODWORD(v13) = 1;
   LODWORD(v12) = 1;
-  v18[1] = *a3;
-  v8 = a3[1];
+  v18[1] = a3->cx;
+  cy = a3->cy;
   LODWORD(v11) = 0;
   v15 = 0LL;
   v16 = 0;
@@ -73,7 +73,7 @@ __int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, unsigned int *a3)
   v18[3] = 0;
   v20 = 2049LL;
   v18[0] = 6;
-  v18[2] = v8;
+  v18[2] = cy;
   v19 = 0LL;
   if ( (unsigned int)SURFMEM::bCreateDIB((__int64)&v15, (__int64)v18, 0LL, 0LL, v11, 0LL, 0LL, v12, v13, v14) )
   {

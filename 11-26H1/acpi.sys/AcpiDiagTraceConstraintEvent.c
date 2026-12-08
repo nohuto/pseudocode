@@ -36,11 +36,11 @@ void __fastcall AcpiDiagTraceConstraintEvent(
   {
     if ( EtwEventEnabled(AcpiDiagHandle, a3) )
     {
-      if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&v14, 1) >= 0 )
+      if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &v14, 1) >= 0 )
       {
         v8 = *(__int64 **)(a2 + 760);
         v16 = v14.Length >> 1;
-        if ( (int)ACPIAmliBuildObjectPathnameUnicode(v8, (__int64)&DestinationString, 1) >= 0 )
+        if ( (int)ACPIAmliBuildObjectPathnameUnicode(v8, &DestinationString, 1) >= 0 )
         {
           UserData = a5;
           v10 = DestinationString.Length >> 1;

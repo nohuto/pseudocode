@@ -33,7 +33,7 @@ _UNKNOWN **__fastcall UpdateSpriteArea(
   __int64 v22; // r8
   LONG v23; // ecx
   int v24; // esi
-  __int64 v25; // rdi
+  Gre::Base *v25; // rdi
   __int64 v26; // rdx
   __int64 v27; // rcx
   __int64 UserSessionState; // rax
@@ -120,7 +120,7 @@ _UNKNOWN **__fastcall UpdateSpriteArea(
       v35,
       v36,
       v37);
-    v25 = (__int64)v46;
+    v25 = v46;
     GreBitBltInternal(
       a4,
       v50[0],
@@ -155,7 +155,7 @@ _UNKNOWN **__fastcall UpdateSpriteArea(
       (struct tagRECT *)v50);
     GreSelectVisRgn((__int64)a4, v47, 4LL);
     GreOffsetRgn(v47, v42, v41);
-    result = (_UNKNOWN **)GreSelectBitmap(v25, v48);
+    result = (_UNKNOWN **)GreSelectBitmap((__int64)v25, v48);
     if ( v13 )
     {
       return (_UNKNOWN **)GreSelectBitmap((__int64)a4, v13);

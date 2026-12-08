@@ -35,7 +35,7 @@ __int64 __fastcall HalpCreateMcaMemoryErrorRecord(__int64 a1, __int64 a2, __int6
   __int64 v22; // r15
   unsigned __int8 CpuVendor; // al
   int v24; // edx
-  __int128 v25; // xmm6
+  GUID v25; // xmm6
   int v26; // eax
   size_t v27; // r8
   unsigned int v28; // r13d
@@ -123,7 +123,7 @@ __int64 __fastcall HalpCreateMcaMemoryErrorRecord(__int64 a1, __int64 a2, __int6
   *(_QWORD *)(v21 + a3 + 1) |= 1uLL;
   *(_BYTE *)(v21 + a3 + 13) = -1;
   *(_DWORD *)(a3 + 344) = v21;
-  *(_OWORD *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
+  *(GUID *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
   *(_DWORD *)(a3 + 348) = 39;
   *(_WORD *)(a3 + 352) = 768;
   *(_DWORD *)(a3 + 392) = 3;
@@ -182,7 +182,7 @@ LABEL_22:
   *(_DWORD *)(a3 + 420) = v35;
   v22 = a3 + 488;
   *(_WORD *)(a3 + 424) = 768;
-  *(_OWORD *)(a3 + 432) = v25;
+  *(GUID *)(a3 + 432) = v25;
   *(_DWORD *)(a3 + 464) = *(_DWORD *)(a2 + 20);
 LABEL_28:
   v32 = *(_DWORD *)(a2 + 8);

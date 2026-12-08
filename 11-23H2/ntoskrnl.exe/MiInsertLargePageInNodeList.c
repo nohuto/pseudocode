@@ -173,7 +173,7 @@ unsigned __int64 __fastcall MiInsertLargePageInNodeList(__int64 a1)
   if ( (v66 & 2) == 0 )
   {
     v14 = (volatile signed __int32 *)(v12 + 23104);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
     {
       ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented((int *)(v12 + 23104), 0xFFu);
     }
@@ -352,7 +352,7 @@ LABEL_77:
         v72 = --v39;
       }
       while ( v39 );
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v36 = v71;
     }
     goto LABEL_77;
@@ -369,7 +369,7 @@ LABEL_58:
         KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v7 + 15872), &LockHandle);
         KeSetEvent(v34, 0, 0);
         ++v34[1].Header.LockNV;
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         break;
       case 0x420uLL:
         v33 = 15944LL;
@@ -399,7 +399,7 @@ LABEL_83:
   if ( (v66 & 2) == 0 )
   {
     v44 = (_DWORD *)(v12 + 23104);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v44, retaddr);
     }
@@ -455,7 +455,7 @@ LABEL_90:
               SchedulerAssist[5] &= v53;
               if ( v54 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -493,7 +493,7 @@ LABEL_90:
               v59[5] &= v58;
               if ( v54 )
               {
-                KiRemoveSystemWorkPriorityKick(v57);
+                KiRemoveSystemWorkPriorityKick((__int64)v57);
               }
             }
           }
@@ -519,7 +519,7 @@ LABEL_90:
           v64[5] &= v63;
           if ( v54 )
           {
-            KiRemoveSystemWorkPriorityKick(v62);
+            KiRemoveSystemWorkPriorityKick((__int64)v62);
           }
         }
       }

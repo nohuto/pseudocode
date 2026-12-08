@@ -12,13 +12,13 @@
 __int64 __fastcall CDynamicStorage::_EnsureDirectory(void **this)
 {
   HRESULT UniqueName; // ebx
-  void **ppv; // rdi
+  IUnknown *ppv; // rdi
   LPITEMIDLIST ppidl; // [rsp+30h] [rbp-288h] BYREF
   _QWORD v6[10]; // [rsp+40h] [rbp-278h] BYREF
   WCHAR pszPath[264]; // [rsp+90h] [rbp-228h] BYREF
 
   UniqueName = 0;
-  ppv = this + 5;
+  ppv = (IUnknown *)(this + 5);
   if ( !this[5] )
   {
     UniqueName = -2147467259;
@@ -36,17 +36,18 @@ __int64 __fastcall CDynamicStorage::_EnsureDirectory(void **this)
                          L"dynastg",
                          2u,
                          &GUID_0000000b_0000_0000_c000_000000000046,
-                         ppv);
+                         (void **)&ppv->lpVtbl);
           if ( UniqueName < 0
             || (memset_0(v6, 0, sizeof(v6)),
-                UniqueName = (*(__int64 (__fastcall **)(void *, _QWORD *, _QWORD))(*(_QWORD *)*ppv + 136LL))(
-                               *ppv,
+                UniqueName = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, _QWORD *, _QWORD))ppv->lpVtbl->QueryInterface
+                              + 17))(
+                               ppv->lpVtbl,
                                v6,
                                0LL),
                 UniqueName < 0) )
           {
-            SafeRelease<IViewSettings>((__int64 *)this + 6);
-            SafeRelease<IViewSettings>((__int64 *)ppv);
+            SafeRelease<IViewSettings>((IUnknown *)this + 6);
+            SafeRelease<IViewSettings>(ppv);
           }
           else
           {

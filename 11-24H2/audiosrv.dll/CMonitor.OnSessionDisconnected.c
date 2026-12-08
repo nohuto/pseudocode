@@ -17,11 +17,11 @@ __int64 __fastcall CMonitor::OnSessionDisconnected(CMonitor *this, enum AudioSes
   _TP_WORK *ThreadpoolWork; // rax
   signed int LastError; // eax
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x20u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x20u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids);
   }
   v4 = operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
   v5 = v4;
@@ -50,15 +50,11 @@ LABEL_16:
   {
     LastError = (unsigned __int16)LastError | 0x80070000;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x21u,
-      (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, LastError);
   }
 LABEL_17:
   free(v5);

@@ -62,7 +62,7 @@ LABEL_2:
   if ( v3 < 0 )
   {
     LOBYTE(ppvObj) = 1;
-    if ( (int)GetIconOverlayManagerImpl((struct IUnknown *)ppvObj, &ppvObja) >= 0 )
+    if ( (int)GetIconOverlayManagerImpl((struct IUnknown *)ppvObj, (struct IUnknown *)&ppvObja) >= 0 )
     {
       v11 = ppvObja;
       if ( (*(int (__fastcall **)(void *, _QWORD, __int64, void **, int, int))(*(_QWORD *)ppvObja + 32LL))(

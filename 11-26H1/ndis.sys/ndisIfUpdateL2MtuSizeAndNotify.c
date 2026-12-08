@@ -19,6 +19,6 @@ void __fastcall ndisIfUpdateL2MtuSizeAndNotify(struct _NDIS_IF_BLOCK *a1, unsign
     v3[1] = &a1->ifMtu;
     v4 = 4;
     v5 = 544;
-    ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)v3, 1);
+    ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)v3, 1);
   }
 }

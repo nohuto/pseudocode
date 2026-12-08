@@ -68,10 +68,11 @@ __int64 __fastcall CUserFilesDescriptionEnum::Next(__int64 **this, __int64 a2, s
                     (LPCWCH *)&v15,
                     &v16) >= 0 )
         {
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
           {
             WPP_SF_S(
-              *((_QWORD *)WPP_GLOBAL_Control + 12),
+              WPP_GLOBAL_Control[2].Logger,
               0x59u,
               (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids,
               v21);
@@ -117,11 +118,11 @@ __int64 __fastcall CUserFilesDescriptionEnum::Next(__int64 **this, __int64 a2, s
           if ( ObjectCollectionFromMessagePayload < 0 )
           {
 LABEL_20:
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
             {
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 12),
+                WPP_GLOBAL_Control[2].Logger,
                 0x5Au,
                 (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids,
                 ObjectCollectionFromMessagePayload);

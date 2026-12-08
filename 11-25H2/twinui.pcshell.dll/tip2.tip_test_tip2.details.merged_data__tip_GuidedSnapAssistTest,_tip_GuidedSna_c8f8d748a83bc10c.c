@@ -24,6 +24,6 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssi
     wil::com_ptr_t<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>,wil::err_returncode_policy>::reset(a1);
   }
   v5 = tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::ensure_data(a1);
-  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), a2);
+  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), (GUID *)a2);
   return a2;
 }

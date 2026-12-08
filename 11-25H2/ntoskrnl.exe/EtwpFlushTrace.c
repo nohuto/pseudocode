@@ -19,7 +19,7 @@
  *     RtlFreeAnsiString
  */
 
-__int64 __fastcall EtwpFlushTrace(__int64 a1, __int64 a2)
+__int64 __fastcall EtwpFlushTrace(struct _ETW_SILODRIVERSTATE *a1, __int64 a2)
 {
   __int64 result; // rax
   __int64 v5; // rdx
@@ -31,8 +31,8 @@ __int64 __fastcall EtwpFlushTrace(__int64 a1, __int64 a2)
   unsigned __int16 *v11; // rbp
   UNICODE_STRING v12; // xmm0
   unsigned int v13; // eax
-  __int64 v14; // rcx
-  int v15; // eax
+  _PERFINFO_GROUPMASK *v14; // rcx
+  unsigned int v15; // eax
   int v16; // eax
   __int64 v17; // rcx
   UNICODE_STRING UnicodeString; // [rsp+20h] [rbp-38h] BYREF
@@ -45,7 +45,7 @@ __int64 __fastcall EtwpFlushTrace(__int64 a1, __int64 a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    LoggerInfoFromContext = EtwpAcquireLoggerContext(a1, v5, &v19);
+    LoggerInfoFromContext = EtwpAcquireLoggerContext((__int64)a1, v5, &v19);
     if ( LoggerInfoFromContext < 0 )
     {
 LABEL_30:
@@ -103,10 +103,10 @@ LABEL_30:
         v8 = v19;
         if ( (v13 & 0x2000000) != 0 )
         {
-          v14 = a1 + 32LL * *((unsigned __int8 *)v19 + 818) + 4556;
+          v14 = &a1->SystemLoggerSettings.EtwpGroupMasks[*((unsigned __int8 *)v19 + 818)];
           if ( v14 )
           {
-            v15 = *(_DWORD *)(v14 + 4);
+            v15 = v14->Masks[1];
             if ( (v15 & 4) != 0 && (v15 & 0x100) != 0 )
             {
               EtwpCCSwapStop(v19[50], 0);

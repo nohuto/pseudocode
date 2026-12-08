@@ -127,7 +127,7 @@ __int64 __fastcall CPipeInstance::CreateStreamPipeInstance(
   __int128 v100; // [rsp+D8h] [rbp-110h]
   int v101; // [rsp+E8h] [rbp-100h]
   GUID v102; // [rsp+F0h] [rbp-F8h] BYREF
-  struct IDeviceGraphObjectCache *v103; // [rsp+100h] [rbp-E8h]
+  struct IAudioMediaType *v103; // [rsp+100h] [rbp-E8h]
   struct CPipeInstance **v104; // [rsp+108h] [rbp-E0h]
   GUID v105; // [rsp+110h] [rbp-D8h] BYREF
   long *v106; // [rsp+120h] [rbp-C8h] BYREF
@@ -139,7 +139,7 @@ __int64 __fastcall CPipeInstance::CreateStreamPipeInstance(
   try
   {
     pAudioFormat = a4;
-    v103 = a1;
+    v103 = (struct IAudioMediaType *)a1;
     v104 = a6;
     v8 = 0;
     v75[0] = 0;
@@ -548,7 +548,7 @@ LABEL_39:
                     (*(void (__fastcall **)(__int64))(*(_QWORD *)v50 + 16LL))(v50);
                     *((_QWORD *)v47 + 19) = 0LL;
                   }
-                  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v47 + 30, (__int64)v103);
+                  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v47 + 30, v103);
                   *(_QWORD *)v47 = 0LL;
                   *((_DWORD *)v47 + 2) = 1;
                   *((_BYTE *)v47 + 316) = *((_DWORD *)a2 + 47) != 0;
@@ -674,15 +674,11 @@ LABEL_108:
     v49 = v75[0];
     if ( v75[0] < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x13u,
-          (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids,
-          v75[0]);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v75[0]);
       }
       AudDGTraceLoggingErrorHelper("CPipeInstance::CreateStreamPipeInstance", 883, v49);
     }

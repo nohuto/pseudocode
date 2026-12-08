@@ -100,7 +100,7 @@ __int64 __fastcall CDVDropTarget::DragOver(CDVDropTarget *this, int a2, struct _
     &v28);
   if ( v28 && (v9[888] & 1) != 0 && (IListControl_GetItemState(*((HWND **)v9 + 162), &v28) & 1) != 0 )
   {
-    SafeRelease<IViewSettings>((__int64 *)&v28);
+    SafeRelease<IViewSettings>((IUnknown *)&v28);
     v29 = -1;
   }
   if ( (v6 & 0x13) == 0 )
@@ -163,7 +163,7 @@ LABEL_36:
       }
       else
       {
-        SafeRelease<IViewSettings>((__int64 *)this + 1);
+        SafeRelease<IViewSettings>((IUnknown *)this + 1);
         *((_DWORD *)this + 4) = -1;
       }
     }
@@ -241,7 +241,7 @@ LABEL_36:
   }
   v14 = a4;
 LABEL_50:
-  SafeRelease<IViewSettings>((__int64 *)&v28);
+  SafeRelease<IViewSettings>((IUnknown *)&v28);
   v29 = -1;
   if ( (unsigned int)CDefView::_IsInsertMarkView((struct IViewSettings **)v9) )
   {
@@ -260,7 +260,7 @@ LABEL_50:
       v19 = 0LL;
     }
     (*(void (__fastcall **)(_QWORD, struct IItem **))(**((_QWORD **)v9 + 162) + 144LL))(*((_QWORD *)v9 + 162), v19);
-    SafeRelease<IViewSettings>((__int64 *)v33);
+    SafeRelease<IViewSettings>((IUnknown *)v33);
     LODWORD(v33[1]) = -1;
     if ( !(unsigned int)CDefView::IsMoveInSameFolder((CDefView *)(v9 + 8))
       && GetKeyState(18) >= 0

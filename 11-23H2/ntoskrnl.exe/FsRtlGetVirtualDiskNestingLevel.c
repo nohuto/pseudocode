@@ -54,7 +54,7 @@ NTSTATUS __stdcall FsRtlGetVirtualDiskNestingLevel(
   *(_OWORD *)&v16.DefaultTimeout.LowPart = 0LL;
   v11 = IopBuildDeviceIoControlRequest(
           0x2D1190u,
-          (__int64)DeviceObject,
+          DeviceObject,
           &v16,
           8u,
           (__int64)&v16.DefaultTimeout,

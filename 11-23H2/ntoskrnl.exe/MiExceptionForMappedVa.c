@@ -11,14 +11,14 @@
 __int64 __fastcall MiExceptionForMappedVa(unsigned __int64 a1)
 {
   unsigned int v2; // ebx
-  char *AnyMultiplexedVm; // rsi
-  char v4; // al
+  _KPROCESS *AnyMultiplexedVm; // rsi
+  unsigned __int8 v4; // al
   _QWORD *v5; // rdx
   unsigned __int64 v6; // r8
 
   v2 = 0;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-  v4 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
+  v4 = MiLockWorkingSetShared(AnyMultiplexedVm);
   v5 = P;
   while ( v5 )
   {
@@ -40,7 +40,6 @@ __int64 __fastcall MiExceptionForMappedVa(unsigned __int64 a1)
   {
     v2 = 1;
   }
-  LOBYTE(v5) = v4;
-  MiUnlockWorkingSetShared(AnyMultiplexedVm, v5);
+  MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v4);
   return v2;
 }

@@ -25,44 +25,43 @@ __int64 __fastcall CAppViewManager::_PrepareToSwitchAsyncWorker(
         int a4,
         struct IAsyncCallback *a5)
 {
-  __int64 v9; // rcx
-  int v10; // ebx
-  char v12; // [rsp+40h] [rbp-C0h] BYREF
-  _BYTE v13[7]; // [rsp+41h] [rbp-BFh] BYREF
-  struct IImmersiveApplicationInternal *v14; // [rsp+48h] [rbp-B8h] BYREF
-  RTL_SRWLOCK *v15[2]; // [rsp+50h] [rbp-B0h] BYREF
-  volatile signed __int32 *v16[42]; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v8; // rcx
+  char v11; // [rsp+40h] [rbp-C0h] BYREF
+  _BYTE v12[7]; // [rsp+41h] [rbp-BFh] BYREF
+  struct IImmersiveApplicationInternal *v13; // [rsp+48h] [rbp-B8h] BYREF
+  RTL_SRWLOCK *v14[2]; // [rsp+50h] [rbp-B0h] BYREF
+  volatile signed __int32 *v15[42]; // [rsp+60h] [rbp-A0h] BYREF
 
   wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (__int64)v16,
+    (__int64)v15,
     (__int64)"PrepareToSwitchAsyncWorker");
-  v16[0] = (volatile signed __int32 *)&CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::`vftable';
-  CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::StartActivity((CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker *)v16);
-  v12 = 0;
-  v13[0] = 0;
-  v14 = 0LL;
-  CIAMGlobals::AcquireExclusive(v9, v15);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
-  v10 = CAppViewManager::_PrepareToSwitchHelper(a1, a2, a3, a4, 0LL, (__int64 *)&v14, &v12, v13);
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v15);
-  if ( v10 >= 0 && v12 )
+  v15[0] = (volatile signed __int32 *)&CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::`vftable';
+  CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::StartActivity((CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker *)v15);
+  v11 = 0;
+  v12[0] = 0;
+  v13 = 0LL;
+  CIAMGlobals::AcquireExclusive(v8, v14);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+  LODWORD(a2) = CAppViewManager::_PrepareToSwitchHelper(a1, a2, a3, a4, 0LL, (__int64 *)&v13, &v11, v12);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v14);
+  if ( (int)a2 >= 0 && v11 )
   {
     (*(void (__fastcall **)(PVOID))(*(_QWORD *)CApplicationManagerUtility::g_pIAMGlobals[21].Ptr + 24LL))(CApplicationManagerUtility::g_pIAMGlobals[21].Ptr);
     CAppViewManager::_TrySwitchToApplication(
       (IUnknown **)a1,
-      (void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, __int64 *))v14,
+      (void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, __int64 *))v13,
       0LL);
   }
   if ( a5 )
   {
-    CAppViewManager::_s_QueueCallback(v14, (IUnknown *)a5, v10);
+    CAppViewManager::_s_QueueCallback(v13, (IUnknown *)a5, (int)a2);
   }
-  if ( v10 >= 0 )
+  if ( (int)a2 >= 0 )
   {
-    v10 = v13[0] != 0;
+    a2 = (HWND)(v12[0] != 0);
   }
-  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v16, v10);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
-  CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::~PrepareToSwitchAsyncWorker(v16);
-  return (unsigned int)v10;
+  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v15, (int)a2);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+  CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::~PrepareToSwitchAsyncWorker(v15);
+  return (unsigned int)a2;
 }

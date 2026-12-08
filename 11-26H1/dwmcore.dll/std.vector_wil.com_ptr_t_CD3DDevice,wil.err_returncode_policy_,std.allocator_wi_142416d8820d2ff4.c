@@ -9,21 +9,21 @@
 
 CD3DDevice **__fastcall std::vector<wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>>::emplace_back<CD3DDevice * &>(
         __int64 a1,
-        __int64 *a2)
+        _EVENT_DATA_DESCRIPTOR *a2)
 {
-  __int64 v3; // rcx
+  CD3DDevice **v3; // rcx
 
   if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
   {
     return std::vector<wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>>::_Emplace_reallocate<CD3DDevice * &>(
              (CD3DDevice ***)a1,
              *(CD3DDevice ***)(a1 + 8),
-             a2);
+             (__int64 *)a2);
   }
   wil::com_ptr_t<CShadowMaskProducer,wil::err_returncode_policy>::com_ptr_t<CShadowMaskProducer,wil::err_returncode_policy>(
     *(_QWORD **)(a1 + 8),
-    *a2);
-  v3 = *(_QWORD *)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = v3 + 8;
-  return (CD3DDevice **)v3;
+    a2->Ptr);
+  v3 = *(CD3DDevice ***)(a1 + 8);
+  *(_QWORD *)(a1 + 8) = v3 + 1;
+  return v3;
 }

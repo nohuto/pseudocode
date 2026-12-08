@@ -59,7 +59,7 @@ __int64 __fastcall CPickerController::_MapFolderToPreferredLocation(
         pbc = 0LL;
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pbc);
         if ( (int)GetParsingBindCtxFromItem(v13, 0LL, &pbc) >= 0
-          && (int)BindCtx_AddObjectParam_1((__int64)pbc, (__int64)L"Parse Translate Aliases", 0LL) < 0 )
+          && (int)BindCtx_AddObjectParam_1(pbc, (__int64)L"Parse Translate Aliases", 0LL) < 0 )
         {
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pbc);
         }

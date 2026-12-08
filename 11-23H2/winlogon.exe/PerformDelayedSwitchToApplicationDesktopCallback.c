@@ -20,7 +20,7 @@ void __fastcall PerformDelayedSwitchToApplicationDesktopCallback(
         int WaitResult)
 {
   int v6; // esi
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   _FILETIME *v8; // rcx
   __int64 v9; // rbx
   _FILETIME v10; // rcx
@@ -35,20 +35,16 @@ void __fastcall PerformDelayedSwitchToApplicationDesktopCallback(
 
   v6 = *(_DWORD *)(*((_QWORD *)Context + 2) + 368LL);
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Au,
-        (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids,
-        WaitResult);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x3Au, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, WaitResult);
       v7 = WPP_GLOBAL_Control;
     }
-    if ( v7 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v7 + 7) & 0x1000) != 0 && *((_BYTE *)v7 + 25) >= 4u )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x1000) != 0 && v7->Level >= 4u )
     {
-      WPP_SF_l(*((_QWORD *)v7 + 2), 0x3Bu, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v6);
+      WPP_SF_l(v7->Logger, 0x3Bu, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v6);
     }
   }
   v8 = (_FILETIME *)(*((_QWORD *)Context + 2) + 72LL);
@@ -101,11 +97,11 @@ void __fastcall PerformDelayedSwitchToApplicationDesktopCallback(
     }
   }
   if ( v17
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Cu, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v17);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x3Cu, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v17);
   }
   PerformPostOOBEWorkIfNecessary((struct _WLSM_GLOBAL_CONTEXT *)Context, v14);
 }

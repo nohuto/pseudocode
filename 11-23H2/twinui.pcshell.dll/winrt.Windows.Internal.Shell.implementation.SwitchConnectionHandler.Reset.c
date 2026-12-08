@@ -11,11 +11,11 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectionHandler::Reset(
         winrt::Windows::Internal::Shell::implementation::SwitchConnectionHandler *this)
 {
-  __int64 v2; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v2; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = 0LL;
-  winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)this + 19, &v2);
-  if ( v2 )
+  v2.Ptr = 0LL;
+  winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)this + 19, (__int64 *)&v2);
+  if ( v2.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v2);
   }

@@ -35,17 +35,17 @@
 void __fastcall GrepDeleteOneGdiObject(_ERESOURCE **a1, struct HOBJ__ *a2, struct OBJECT *a3)
 {
   __int64 v6; // rax
-  __int64 v7; // rcx
-  int v8; // ecx
-  int v9; // ecx
-  int v10; // ecx
+  unsigned int v7; // ecx
+  unsigned int v8; // ecx
+  unsigned int v9; // ecx
+  unsigned int v10; // ecx
   int *v11; // rcx
   int v12; // eax
   int v13; // eax
   __int64 v14; // rax
   __int64 v15; // r8
-  int v16; // ecx
-  int v17; // ecx
+  unsigned int v16; // ecx
+  unsigned int v17; // ecx
   _ERESOURCE *v18; // rbx
   __int64 v19; // r8
   struct _GRETHREAD *v20; // rax
@@ -56,19 +56,18 @@ void __fastcall GrepDeleteOneGdiObject(_ERESOURCE **a1, struct HOBJ__ *a2, struc
   __int64 v26; // rcx
   LARGE_INTEGER *v27; // rbx
   int (*v28)(void); // rax
-  __int64 v29; // rcx
-  void (__fastcall *v30)(struct OBJECT *); // rax
-  struct OBJECT *v31; // rcx
-  _QWORD v32[4]; // [rsp+40h] [rbp-30h] BYREF
-  int *v33; // [rsp+60h] [rbp-10h]
-  int *v34; // [rsp+90h] [rbp+20h] BYREF
+  void (__fastcall *v29)(struct OBJECT *); // rax
+  struct OBJECT *v30; // rcx
+  _QWORD v31[4]; // [rsp+40h] [rbp-30h] BYREF
+  int *v32; // [rsp+60h] [rbp-10h]
+  int *v33; // [rsp+90h] [rbp+20h] BYREF
 
   v6 = ((__int64 (__fastcall *)(_ERESOURCE *, struct OBJECT *))a1[1]->SystemResourcesList.Flink->Blink)(a1[1], a3);
   v7 = ((unsigned int)a2 >> 16) & 0x1F;
   *(_BYTE *)(v6 + 15) &= ~1u;
-  if ( (unsigned int)v7 <= 9 )
+  if ( v7 <= 9 )
   {
-    if ( (_DWORD)v7 == 9 )
+    if ( v7 == 9 )
     {
       bDeleteColorSpace((__int64)a1, (__int64)a2, 0);
     }
@@ -94,12 +93,12 @@ void __fastcall GrepDeleteOneGdiObject(_ERESOURCE **a1, struct HOBJ__ *a2, struc
                   v18 = *a1 + 3;
                   GreAcquireSemaphoreInternal(v18);
                   GrepAcquireLockValidate<13>();
-                  EPALOBJ::EPALOBJ((EPALOBJ *)&v34, (HPALETTE)a2);
-                  if ( v34 )
+                  EPALOBJ::EPALOBJ((EPALOBJ *)&v33, (HPALETTE)a2);
+                  if ( v33 )
                   {
-                    XEPALOBJ::apalResetColorTable((XEPALOBJ *)&v34);
+                    XEPALOBJ::apalResetColorTable((XEPALOBJ *)&v33);
                     SessionState = W32GetSessionState(v22);
-                    HmgDecrementShareReferenceCount(*(_QWORD *)(SessionState + 88), v34);
+                    HmgDecrementShareReferenceCount(*(_QWORD *)(SessionState + 88), v33);
                   }
                   if ( v18 )
                   {
@@ -135,30 +134,30 @@ void __fastcall GrepDeleteOneGdiObject(_ERESOURCE **a1, struct HOBJ__ *a2, struc
           }
           else
           {
-            SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v34, a1);
-            UnexpectedThreadTerminationHandler<SURFREF>::UnexpectedThreadTerminationHandler<SURFREF>((__int64)v32);
-            SURFREF::vLock((SURFREF *)v32, (HSURF)a2);
-            v11 = v33;
-            v12 = v33[28];
+            SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v33, a1);
+            UnexpectedThreadTerminationHandler<SURFREF>::UnexpectedThreadTerminationHandler<SURFREF>((__int64)v31);
+            SURFREF::vLock((SURFREF *)v31, (HSURF)a2);
+            v11 = v32;
+            v12 = v32[28];
             if ( v12 >= 0 || (v12 & 0x40000) != 0 )
             {
-              v13 = SURFACE::bDeleteSurface((__int64)v33, (__int64)a1, 0, 0);
-              v11 = v33;
+              v13 = SURFACE::bDeleteSurface((__int64)v32, (__int64)a1, 0, 0);
+              v11 = v32;
               if ( v13 )
               {
                 v11 = 0LL;
               }
-              v33 = v11;
+              v32 = v11;
             }
             if ( v11 )
             {
               v14 = W32GetSessionState(v11);
-              HmgDecrementShareReferenceCount(*(_QWORD *)(v14 + 88), v33);
+              HmgDecrementShareReferenceCount(*(_QWORD *)(v14 + 88), v32);
             }
-            PopThreadGuardedObject(v32);
+            PopThreadGuardedObject(v31);
             GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
               (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-              (__int64)v34,
+              (__int64)v33,
               v15);
           }
         }
@@ -184,34 +183,34 @@ void __fastcall GrepDeleteOneGdiObject(_ERESOURCE **a1, struct HOBJ__ *a2, struc
     }
     return;
   }
-  switch ( (_DWORD)v7 )
+  switch ( v7 )
   {
-    case 0x10:
+    case 0x10u:
       bDeleteBrush(a2, 1, 0);
       return;
-    case 0xA:
+    case 0xAu:
       bDeleteFont((__int64)a2, 0);
       return;
-    case 0x12:
+    case 0x12u:
       if ( !*((_DWORD *)a1 + 778) )
       {
         return;
       }
-      v30 = *(void (__fastcall **)(struct OBJECT *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 24) + 2312LL);
-      if ( !v30 )
+      v29 = *(void (__fastcall **)(struct OBJECT *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2312LL);
+      if ( !v29 )
       {
         return;
       }
-      v31 = a3;
+      v30 = a3;
 LABEL_52:
-      v30(v31);
+      v29(v30);
       return;
-    case 0x15:
+    case 0x15u:
       if ( !*((_DWORD *)a1 + 778) )
       {
         return;
       }
-      v28 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 24) + 2368LL);
+      v28 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2368LL);
       if ( !v28 )
       {
         return;
@@ -220,14 +219,14 @@ LABEL_52:
       {
         return;
       }
-      v30 = *(void (__fastcall **)(struct OBJECT *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v29) + 24) + 2376LL);
-      if ( !v30 )
+      v29 = *(void (__fastcall **)(struct OBJECT *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2376LL);
+      if ( !v29 )
       {
         return;
       }
-      v31 = a2;
+      v30 = a2;
       goto LABEL_52;
-    case 0x1C:
+    case 0x1Cu:
       EngDeleteDriverObj((HDRVOBJ)a2, 1, 1);
       break;
   }

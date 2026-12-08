@@ -376,7 +376,7 @@ LABEL_134:
         LODWORD(v167) = v78 >> 3;
         if ( !(v78 >> 3) )
         {
-          ExpFreeOwnerEntry((__int64)p_OwnerEntry);
+          ExpFreeOwnerEntry(p_OwnerEntry);
           v16 = Resource->ActiveEntries <= 1;
           v79 = 0LL;
           ContentionCount = Resource->ContentionCount;
@@ -507,7 +507,7 @@ LABEL_154:
                       v131 = *(_BYTE *)(v129 + 16);
                       if ( v131 == 1 )
                       {
-                        v132 = KiTryUnwaitThread((__int64)CurrentPrcb, v129, *(unsigned __int16 *)(v129 + 18), 0LL);
+                        v132 = KiTryUnwaitThread(CurrentPrcb, v129, *(unsigned __int16 *)(v129 + 18), 0LL);
                         v126 = v169;
                         v115 = v132 == 0;
                         p_NestingLevel = v167;
@@ -544,7 +544,7 @@ LABEL_154:
                         }
                         else
                         {
-                          KiTryUnwaitThread((__int64)CurrentPrcb, v129, 256LL, 0LL);
+                          KiTryUnwaitThread(CurrentPrcb, v129, 256LL, 0LL);
                         }
                         v126 = v169;
                         p_NestingLevel = v167;
@@ -573,7 +573,7 @@ LABEL_154:
                   {
                     v135 = 1;
                   }
-                  KiExitDispatcher((unsigned __int64)v133, 0, v87, v135, (unsigned __int8)v173);
+                  KiExitDispatcher(v133, 0, v87, v135, (unsigned __int8)v173);
                 }
                 v88 = 65602;
                 LODWORD(v167) = 0;
@@ -1048,7 +1048,7 @@ LABEL_51:
                 v113 = *(_BYTE *)(v76 + 16);
                 if ( v113 == 1 )
                 {
-                  v114 = KiTryUnwaitThread((__int64)v172, v76, *(unsigned __int16 *)(v76 + 18), 0LL);
+                  v114 = KiTryUnwaitThread(v172, v76, *(unsigned __int16 *)(v76 + 18), 0LL);
                   v74 = p_IdleThread;
                   v115 = v114 == 0;
                   v73 = v168;
@@ -1085,7 +1085,7 @@ LABEL_51:
                   }
                   else
                   {
-                    KiTryUnwaitThread((__int64)v172, v76, 256LL, 0LL);
+                    KiTryUnwaitThread(v172, v76, 256LL, 0LL);
                   }
                   v73 = v168;
                   v74 = p_IdleThread;
@@ -1113,7 +1113,7 @@ LABEL_51:
             {
               LOBYTE(WaiterPriority) = 1;
             }
-            KiExitDispatcher((unsigned __int64)v116, 0, v34, WaiterPriority, (unsigned __int8)v173);
+            KiExitDispatcher(v116, 0, v34, WaiterPriority, (unsigned __int8)v173);
           }
           v35 = 65570;
           v9 = 0;

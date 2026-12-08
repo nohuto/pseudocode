@@ -32,7 +32,7 @@ void __fastcall vDynamicSwitchPalettes(struct SURFACE *a1, struct PDEV *a2, stru
   __int64 v20; // [rsp+90h] [rbp+30h] BYREF
   char v21; // [rsp+98h] [rbp+38h] BYREF
 
-  v6 = SGDGetSessionState(a1);
+  v6 = SGDGetSessionState();
   v7 = *((_QWORD *)a2 + 222);
   v8 = *(_QWORD *)(v6 + 24);
   v9 = *((_QWORD *)a1 + 16);

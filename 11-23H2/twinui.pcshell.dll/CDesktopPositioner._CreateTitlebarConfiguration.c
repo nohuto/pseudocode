@@ -28,18 +28,18 @@ __int64 __fastcall CDesktopPositioner::_CreateTitlebarConfiguration(
   bool v6; // zf
   int v7; // eax
   _DWORD *v8; // rcx
-  _DWORD *v9; // r9
+  GUID *v9; // r9
   const struct _GUID *v10; // rdx
   int v11; // ebx
   __int64 v13; // rdx
   int CanCastTo; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile int *v16; // [rsp+30h] [rbp+8h] BYREF
+  CDesktopPositioner *v16; // [rsp+30h] [rbp+8h] BYREF
 
-  v16 = (volatile int *)this;
+  v16 = this;
   *a3 = 0LL;
   Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((__int64 *)&v16);
-  v5 = v16;
+  v5 = (volatile int *)v16;
   if ( !v16 )
   {
     v11 = -2147024882;
@@ -80,7 +80,7 @@ LABEL_18:
       *a3 = (struct IApplicationViewTitlebarConfiguration *)v5;
       v11 = 0;
 LABEL_8:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(struct IApplicationViewTitlebarConfiguration *))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_9;
     }
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v5 + 2), v10, (void **)a3);
@@ -102,6 +102,6 @@ LABEL_9:
   }
   v11 = 0;
 LABEL_11:
-  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v16);
+  Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease((volatile int **)&v16);
   return (unsigned int)v11;
 }

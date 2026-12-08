@@ -39,7 +39,7 @@ __int64 __fastcall VoiceAssistantPositioner::CacheViewToManage(VoiceAssistantPos
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v16);
+    v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v16);
     v7 = IUnknown_QueryService(
            *v6,
            &GUID_ff62716a_0bd0_4105_a6ec_83b09d864267,

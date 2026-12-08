@@ -15,62 +15,62 @@
  *     PopSetNewPolicyValue
  */
 
-__int64 __fastcall PopUmpoProcessPowerMessage(__int64 a1, __int64 a2)
+__int64 __fastcall PopUmpoProcessPowerMessage(_PORT_MESSAGE *a1, __int64 a2)
 {
-  int v2; // r11d
+  int DoNotUseThisField_low; // r11d
   char v3; // al
   __int64 v4; // r8
-  __int64 v5; // r9
+  unsigned __int64 ClientViewSize; // r9
   int v6; // r10d
   __int64 v7; // rcx
   __int64 result; // rax
 
-  switch ( *(_DWORD *)a1 )
+  switch ( a1->u1.Length )
   {
-    case 4:
-      result = PopSetNewPolicyValue(a1 + 8);
+    case 4u:
+      result = PopSetNewPolicyValue((__int64)&a1->8);
       if ( (int)result < 0 )
       {
         return result;
       }
       break;
-    case 7:
-      if ( *(_BYTE *)(a1 + 20) )
+    case 7u:
+      if ( *((_BYTE *)&a1->DoNotUseThisField + 12) )
       {
-        PfIoPowerEventNotify(*(_DWORD *)(a1 + 12), a2, 1);
+        PfIoPowerEventNotify(HIDWORD(a1->DoNotUseThisField), a2, 1);
       }
       break;
-    case 8:
-      PopPowerRequestHandleRequestOverrideQueryResponse((int *)(a1 + 8));
+    case 8u:
+      PopPowerRequestHandleRequestOverrideQueryResponse((int *)&a1->8);
       break;
-    case 0xA:
-      if ( *(_BYTE *)(a1 + 8) )
+    case 0xAu:
+      if ( LOBYTE(a1->DoNotUseThisField) )
       {
         PopPowerRequestNotificationsBegin();
       }
       PopPowerRequestOverrideInitialize();
       PopAcquireRwLockExclusive((struct _KTHREAD *)&PopPowerAggregatorLock);
       PopPowerAggregatorUmpoInitialized = 1;
-      PopPowerAggregatorScheduleWorker((__int64)&PopPowerAggregatorContext);
+      PopPowerAggregatorScheduleWorker((__int64)PopPowerAggregatorContext);
       PopReleaseRwLock((signed __int64 *)&PopPowerAggregatorLock);
       if ( (_QWORD)xmmword_140E67C10 )
       {
         guard_dispatch_icall_no_overrides(v7);
       }
       break;
-    case 0x12:
-      v2 = *(_DWORD *)(a1 + 8);
-      v3 = *(_BYTE *)(a1 + 12);
-      v4 = *(_QWORD *)(a1 + 24);
-      v5 = *(_QWORD *)(a1 + 32);
-      v6 = *(_DWORD *)(a1 + 16);
-      if ( v2 )
+    case 0x12u:
+      DoNotUseThisField_low = LODWORD(a1->DoNotUseThisField);
+      v3 = BYTE4(a1->DoNotUseThisField);
+      v4 = *(_QWORD *)&a1->MessageId;
+      ClientViewSize = a1->ClientViewSize;
+      v6 = *((_DWORD *)&a1->DoNotUseThisField + 2);
+      if ( DoNotUseThisField_low )
       {
-        if ( v2 == 1 )
+        if ( DoNotUseThisField_low == 1 )
         {
           *(_BYTE *)(a2 + 2) = v3;
           *(_QWORD *)(a2 + 48) = v4;
-          *(_QWORD *)(a2 + 56) = v5;
+          *(_QWORD *)(a2 + 56) = ClientViewSize;
           *(_DWORD *)(a2 + 12) = v6;
         }
       }
@@ -78,14 +78,14 @@ __int64 __fastcall PopUmpoProcessPowerMessage(__int64 a1, __int64 a2)
       {
         *(_BYTE *)a2 = v3;
         *(_QWORD *)(a2 + 32) = v4;
-        *(_QWORD *)(a2 + 40) = v5;
+        *(_QWORD *)(a2 + 40) = ClientViewSize;
         *(_DWORD *)(a2 + 8) = v6;
       }
       break;
     default:
-      if ( (unsigned int)(*(_DWORD *)a1 - 19) <= 1 )
+      if ( a1->u1.Length - 19 <= 1 )
       {
-        PopAdaptiveStandbyHandlePowerMessage(a1);
+        PopAdaptiveStandbyHandlePowerMessage((__int64)a1);
       }
       break;
   }

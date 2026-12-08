@@ -30,7 +30,12 @@ __int64 __fastcall ShellDragUIOverride::GetCaption(ShellDragUIOverride *this, un
   v5 = -2147467259;
   v13 = 0LL;
   v12 = 0;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0xD6D8u, a3, (const unsigned __int16 **)&v13, &v12)
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0xD6D8u,
+         a3,
+         (const unsigned __int16 **)&v13,
+         &v12)
     && (v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                (LPVOID *)&v8,
                (__int64)v13,

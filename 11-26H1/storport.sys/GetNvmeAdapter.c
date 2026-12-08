@@ -21,7 +21,7 @@
  *     <none>
  */
 
-_DWORD *__fastcall GetNvmeAdapter(__int64 a1)
+_DWORD *__fastcall GetNvmeAdapter(_DEVICE_OBJECT *a1)
 {
   _DWORD *result; // rax
 
@@ -29,7 +29,7 @@ _DWORD *__fastcall GetNvmeAdapter(__int64 a1)
   {
     return 0LL;
   }
-  result = *(_DWORD **)(a1 + 64);
+  result = a1->DeviceExtension;
   if ( *result != 1314275652 )
   {
     return 0LL;

@@ -123,7 +123,7 @@ __int64 __fastcall CAudioDeviceGraph::Initialize(
   __int64 v94; // [rsp+F0h] [rbp-D8h] BYREF
   __int64 v95; // [rsp+F8h] [rbp-D0h] BYREF
   __int64 v96; // [rsp+100h] [rbp-C8h] BYREF
-  _RTL_RUN_ONCE *v97; // [rsp+108h] [rbp-C0h] BYREF
+  CAudioDeviceGraph *v97; // [rsp+108h] [rbp-C0h] BYREF
   int v98; // [rsp+110h] [rbp-B8h]
   __int64 v99; // [rsp+118h] [rbp-B0h] BYREF
   int v100; // [rsp+120h] [rbp-A8h]
@@ -292,7 +292,7 @@ LABEL_51:
   if ( __std_init_once_begin_initialize(&`AudioDgTelemetryProvider::Instance'::`2'::wrapper, 0, &fPending, &Context)
     && fPending )
   {
-    v97 = &`AudioDgTelemetryProvider::Instance'::`2'::wrapper;
+    v97 = (CAudioDeviceGraph *)&`AudioDgTelemetryProvider::Instance'::`2'::wrapper;
     Context = &qword_1400D06A0;
     qword_1400D06A0 = (__int64)&AudioDgTelemetryProvider::`vftable';
     qword_1400D06B8 = (__int64)&`AudioDgTelemetryProvider::StaticHandle::StaticHandle'::`2'::__hInner;
@@ -321,7 +321,7 @@ LABEL_51:
     }
     goto LABEL_64;
   }
-  v97 = (_RTL_RUN_ONCE *)this;
+  v97 = this;
   LOBYTE(v98) = 1;
   v80 = 0LL;
   v22 = CPipeInstance::CreateDevicePipeInstance(*v15, *((struct IUnknown **)this + 42), (__int64)a2, &v80);
@@ -654,7 +654,7 @@ LABEL_36:
   v88 = 0LL;
   if ( __std_init_once_begin_initialize(&`AudioDgTelemetryProvider::Instance'::`2'::wrapper, 0, v86, &v88) && v86[0] )
   {
-    v97 = &`AudioDgTelemetryProvider::Instance'::`2'::wrapper;
+    v97 = (CAudioDeviceGraph *)&`AudioDgTelemetryProvider::Instance'::`2'::wrapper;
     v88 = &qword_1400D06A0;
     qword_1400D06A0 = (__int64)&AudioDgTelemetryProvider::`vftable';
     qword_1400D06B8 = (__int64)&`AudioDgTelemetryProvider::StaticHandle::StaticHandle'::`2'::__hInner;

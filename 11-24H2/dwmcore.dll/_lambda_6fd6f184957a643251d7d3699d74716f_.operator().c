@@ -17,86 +17,87 @@ int __fastcall lambda_6fd6f184957a643251d7d3699d74716f_::operator()(
         __int64 a3,
         __int64 a4,
         int a5,
-        char a6)
+        char a6,
+        __int64 a7)
 {
-  __int64 v6; // r10
-  int v7; // esi
-  __int64 v8; // rax
-  unsigned int v9; // edx
-  __int64 v10; // rcx
-  __int64 v11; // rax
-  DWORD v12; // edi
-  unsigned int v13; // eax
-  bool v15; // [rsp+50h] [rbp-31h] BYREF
-  char v16; // [rsp+51h] [rbp-30h] BYREF
-  bool v17[2]; // [rsp+52h] [rbp-2Fh] BYREF
-  int v18; // [rsp+54h] [rbp-2Dh] BYREF
-  int v19; // [rsp+58h] [rbp-29h] BYREF
-  __int64 v20; // [rsp+60h] [rbp-21h] BYREF
-  __int128 v21; // [rsp+68h] [rbp-19h] BYREF
-  __int64 v22; // [rsp+78h] [rbp-9h]
+  __int64 v7; // r10
+  int v8; // esi
+  __int64 v9; // rax
+  unsigned int v10; // edx
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  DWORD v13; // edi
+  unsigned int v14; // eax
+  bool v16; // [rsp+50h] [rbp-31h] BYREF
+  char v17; // [rsp+51h] [rbp-30h] BYREF
+  bool v18[2]; // [rsp+52h] [rbp-2Fh] BYREF
+  int v19; // [rsp+54h] [rbp-2Dh] BYREF
+  int v20; // [rsp+58h] [rbp-29h] BYREF
+  __int64 v21; // [rsp+60h] [rbp-21h] BYREF
+  __int128 v22; // [rsp+68h] [rbp-19h] BYREF
+  __int64 v23; // [rsp+78h] [rbp-9h]
   void *retaddr; // [rsp+C8h] [rbp+47h]
 
-  v6 = a2 + 16;
-  LODWORD(v22) = a3;
-  v7 = a3;
-  *((_QWORD *)&v21 + 1) = a4;
-  HIDWORD(v22) = *(_DWORD *)(a2 + 8);
-  v8 = *(unsigned int *)(a2 + 40);
-  LOWORD(v21) = (a6 & 4) != 0;
-  WORD1(v21) = (a6 & 2) != 0;
-  DWORD1(v21) = a6 & 1;
-  v9 = v8 + 1;
-  if ( (int)v8 + 1 < (unsigned int)v8 )
+  v7 = a2 + 16;
+  LODWORD(v23) = a3;
+  v8 = a3;
+  *((_QWORD *)&v22 + 1) = a4;
+  HIDWORD(v23) = *(_DWORD *)(a2 + 8);
+  v9 = *(unsigned int *)(a2 + 40);
+  LOWORD(v22) = (a6 & 4) != 0;
+  WORD1(v22) = (a6 & 2) != 0;
+  DWORD1(v22) = a6 & 1;
+  v10 = v9 + 1;
+  if ( (int)v9 + 1 < (unsigned int)v9 )
   {
-    v12 = -2147024362;
-    v13 = 181;
+    v13 = -2147024362;
+    v14 = 181;
     LODWORD(a4) = -2147024362;
     goto LABEL_12;
   }
-  if ( v9 > *(_DWORD *)(v6 + 20) )
+  if ( v10 > *(_DWORD *)(v7 + 20) )
   {
-    LODWORD(v11) = DynArrayImpl<0>::AddMultipleAndSet(v6, 0x18u, 1, &v21);
-    v12 = v11;
-    a4 = (unsigned int)v11;
-    if ( (int)v11 >= 0 )
+    LODWORD(v12) = DynArrayImpl<0>::AddMultipleAndSet(v7, 0x18u, 1, &v22);
+    v13 = v12;
+    a4 = (unsigned int)v12;
+    if ( (int)v12 >= 0 )
     {
       goto LABEL_4;
     }
-    v13 = 192;
+    v14 = 192;
 LABEL_12:
-    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, a4, v13, 0LL);
-    ModuleFailFastForHRESULT(v12, retaddr);
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, a4, v14, 0LL);
+    ModuleFailFastForHRESULT(v13, retaddr);
   }
-  v10 = 3 * v8;
-  v11 = *(_QWORD *)v6;
-  *(_OWORD *)(v11 + 8 * v10) = v21;
-  *(_QWORD *)(v11 + 8 * v10 + 16) = v22;
-  *(_DWORD *)(v6 + 24) = v9;
+  v11 = 3 * v9;
+  v12 = *(_QWORD *)v7;
+  *(_OWORD *)(v12 + 8 * v11) = v22;
+  *(_QWORD *)(v12 + 8 * v11 + 16) = v23;
+  *(_DWORD *)(v7 + 24) = v10;
 LABEL_4:
   if ( (unsigned int)dword_18044BD48 > 5 && (qword_18044BD58 & 1) != 0 )
   {
-    v11 = qword_18044BD60 & 1;
-    if ( v11 == qword_18044BD60 )
+    v12 = qword_18044BD60 & 1;
+    if ( v12 == qword_18044BD60 )
     {
-      v18 = HIDWORD(v22);
-      v20 = *((_QWORD *)&v21 + 1);
-      v15 = (a6 & 4) != 0;
-      v16 = a6 & 1;
-      v17[0] = (a6 & 2) != 0;
-      v19 = v7;
-      LODWORD(v11) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
-                       v10,
+      v19 = HIDWORD(v23);
+      v21 = *((_QWORD *)&v22 + 1);
+      v16 = (a6 & 4) != 0;
+      v17 = a6 & 1;
+      v18[0] = (a6 & 2) != 0;
+      v20 = v8;
+      LODWORD(v12) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
+                       v11,
                        byte_180419A7F,
                        a3,
                        a4,
-                       (__int64)&v19,
-                       (__int64)v17,
-                       (__int64)&v16,
-                       (__int64)&v15,
                        (__int64)&v20,
-                       (__int64)&v18);
+                       (__int64)v18,
+                       (__int64)&v17,
+                       (__int64)&v16,
+                       (__int64)&v21,
+                       (__int64)&v19);
     }
   }
-  return v11;
+  return v12;
 }

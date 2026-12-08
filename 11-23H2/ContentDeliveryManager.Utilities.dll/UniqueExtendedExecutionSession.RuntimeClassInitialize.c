@@ -56,7 +56,7 @@ __int64 __fastcall UniqueExtendedExecutionSession::RuntimeClassInitialize(struct
   v28[0] = &CDMUtilsUnlockTelemetry::ExtendedExecutionRequested::`vftable';
   CDMUtilsUnlockTelemetry::ExtendedExecutionRequested::StartActivity((CDMUtilsUnlockTelemetry::ExtendedExecutionRequested *)v28);
   v2 = this + 8;
-  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::reset((__int64 *)&this[8]);
+  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::reset(this + 8);
   v27 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,
@@ -152,7 +152,7 @@ LABEL_25:
       133LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\unlockactionhelper.cpp",
       (const char *)(unsigned int)v16);
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v23);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v23);
     if ( v10 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
@@ -187,7 +187,7 @@ LABEL_25:
       138LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\unlockactionhelper.cpp",
       (const char *)0x8000FFFFLL);
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v23);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v23);
     if ( v10 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
@@ -195,7 +195,7 @@ LABEL_25:
     goto LABEL_25;
   }
   wil::ActivityBase<CDMUtilsUnlockLogging,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v28, v21);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v23);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v23);
   if ( v10 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);

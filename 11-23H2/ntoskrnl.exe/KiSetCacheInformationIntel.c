@@ -19,7 +19,7 @@ __int64 KiSetCacheInformationIntel()
   CurrentPrcb->CacheCount = 0;
   if ( (unsigned int)result <= 0x7FFFFFFC )
   {
-    return KiSetStandardizedCacheInformation((__int64)CurrentPrcb, 4u);
+    return KiSetStandardizedCacheInformation(CurrentPrcb, 4u);
   }
   return result;
 }

@@ -17,7 +17,7 @@ void __fastcall BadgeWindow::RegisterWindowClass(BadgeWindow *this)
   v2.cbWndExtra = 8;
   v2.hCursor = CursorW;
   v2.lpfnWndProc = (WNDPROC)CWRLImpWndProc<BadgeWindow>::s_WndProcBase;
-  v2.hInstance = &_ImageBase;
+  v2.hInstance = (HINSTANCE)&_ImageBase;
   v2.lpszClassName = L"BadgeWindow";
   RegisterClassExW(&v2);
 }

@@ -7,30 +7,30 @@
  *     PsGetNextProcessThread
  */
 
-_QWORD *__fastcall ExpGetNextProcessThread(char *a1, _QWORD *a2)
+_QWORD *__fastcall ExpGetNextProcessThread(PEPROCESS a1, _QWORD *a2)
 {
-  _QWORD *v2; // rbx
-  _QWORD *v4; // rcx
-  _QWORD *v5; // rax
+  struct _LIST_ENTRY **p_Blink; // rbx
+  _LIST_ENTRY *p_ThreadListHead; // rcx
+  _LIST_ENTRY *Flink; // rax
 
   if ( a1 != PsIdleProcess )
   {
     return PsGetNextProcessThread((__int64)a1, a2);
   }
-  v4 = a1 + 48;
-  v2 = 0LL;
+  p_ThreadListHead = &a1->ThreadListHead;
+  p_Blink = 0LL;
   if ( a2 )
   {
-    v5 = (_QWORD *)a2[95];
+    Flink = (_LIST_ENTRY *)a2[95];
   }
   else
   {
-    v5 = (_QWORD *)*v4;
+    Flink = p_ThreadListHead->Flink;
   }
-  if ( v5 != v4 )
+  if ( Flink != p_ThreadListHead )
   {
-    v2 = v5 - 95;
+    p_Blink = &Flink[-48].Blink;
     KeSynchronizeWithDynamicProcessors();
   }
-  return v2;
+  return p_Blink;
 }

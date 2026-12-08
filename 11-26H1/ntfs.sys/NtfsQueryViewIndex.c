@@ -100,19 +100,19 @@ __int64 __fastcall NtfsQueryViewIndex(_QWORD *StartContext, PIRP Irp, __int64 a3
   __int64 v72; // [rsp+F0h] [rbp-268h]
   _QWORD *v73; // [rsp+F8h] [rbp-260h]
   unsigned int v74; // [rsp+100h] [rbp-258h]
-  __int64 (__fastcall *v75)(); // [rsp+108h] [rbp-250h]
+  __int64 (__fastcall *v75)(__int64, __int64, _QWORD); // [rsp+108h] [rbp-250h]
   int v76; // [rsp+110h] [rbp-248h]
   unsigned int v77; // [rsp+114h] [rbp-244h]
   __int64 v78[3]; // [rsp+118h] [rbp-240h] BYREF
   __int64 v79; // [rsp+130h] [rbp-228h] BYREF
   PVOID P; // [rsp+138h] [rbp-220h]
   __int64 v81; // [rsp+140h] [rbp-218h]
-  __int64 (__fastcall *v82)(); // [rsp+148h] [rbp-210h]
+  void *v82; // [rsp+148h] [rbp-210h]
   _DWORD *v83; // [rsp+150h] [rbp-208h] BYREF
   __int64 v84; // [rsp+158h] [rbp-200h] BYREF
   _IO_STACK_LOCATION *v85; // [rsp+160h] [rbp-1F8h]
   __int64 v86; // [rsp+168h] [rbp-1F0h] BYREF
-  __int64 *p_FileObject; // [rsp+170h] [rbp-1E8h]
+  PFILE_OBJECT *p_FileObject; // [rsp+170h] [rbp-1E8h]
   RTL_AVL_TABLE *v88; // [rsp+178h] [rbp-1E0h]
   PIRP v89; // [rsp+180h] [rbp-1D8h]
   PIRP v90; // [rsp+188h] [rbp-1D0h]
@@ -169,7 +169,7 @@ __int64 __fastcall NtfsQueryViewIndex(_QWORD *StartContext, PIRP Irp, __int64 a3
   v11 = CurrentStackLocation->Flags & 1;
   v76 = CurrentStackLocation->Flags & 2;
   P = 0LL;
-  p_FileObject = (__int64 *)&CurrentStackLocation->FileObject;
+  p_FileObject = &CurrentStackLocation->FileObject;
   if ( (CurrentStackLocation->FileObject->Flags & 2) == 0 )
   {
     Source = 0LL;
@@ -179,7 +179,7 @@ __int64 __fastcall NtfsQueryViewIndex(_QWORD *StartContext, PIRP Irp, __int64 a3
     v50 = 1;
   }
   v55 = (__int64 *)(v60 + 184);
-  NtfsAcquireSharedFcb((__int64)StartContext, *(_QWORD *)(v60 + 184), v60, 0);
+  NtfsAcquireSharedFcb((GUID *)StartContext, *(_QWORD *)(v60 + 184), v60, 0);
   if ( (*(_DWORD *)(v60 + 512) & 0x10000) != 0 )
   {
     v12 = -1073741202;
@@ -207,7 +207,7 @@ LABEL_8:
       v88 = v17;
       v54 = 72;
       v56 = 16;
-      v75 = NtOfsCollateUlongs;
+      v75 = (__int64 (__fastcall *)(__int64, __int64, _QWORD))NtOfsCollateUlongs;
       v82 = NtOfsCollateUlongs;
       if ( FileName && (*(_BYTE *)FileName & 3) != 0 )
       {
@@ -225,7 +225,7 @@ LABEL_8:
       v81 = v66;
       v54 = 56;
       v56 = 4;
-      v75 = NtOfsCollateUlong;
+      v75 = (__int64 (__fastcall *)(__int64, __int64, _QWORD))NtOfsCollateUlong;
       v82 = NtOfsCollateUlong;
       if ( FileName && *(_WORD *)FileName != 4 )
       {
@@ -251,7 +251,7 @@ LABEL_8:
       v88 = v15;
       v54 = 16;
       v56 = 12;
-      v75 = NtOfsCollateUlongs;
+      v75 = (__int64 (__fastcall *)(__int64, __int64, _QWORD))NtOfsCollateUlongs;
       v82 = NtOfsCollateUlongs;
       if ( FileName && (*(_BYTE *)FileName & 3) != 0 )
       {
@@ -318,7 +318,7 @@ LABEL_129:
   v51 = 1;
   *(_QWORD *)&v93[0] = &v79;
   v20 = Irp;
-  v69 = (char *)NtfsMapUserBuffer((__int64)Irp, 16);
+  v69 = (char *)NtfsMapUserBuffer(Irp, 16);
   if ( Irp->MdlAddress )
   {
     RequestorMode = 0;
@@ -349,7 +349,7 @@ LABEL_129:
           goto LABEL_57;
         }
         v72 = v66;
-        NtfsAcquireSharedFcb((__int64)StartContext, *(_QWORD *)(v66 + 184), v66, 0);
+        NtfsAcquireSharedFcb((GUID *)StartContext, *(_QWORD *)(v66 + 184), v66, 0);
         v48 = 1;
         NextViewIsoEntry = TxfGetNextViewIsoEntry(Table, (int **)&v65, &v84, (__int64)v93);
         v24 = (int *)NextViewIsoEntry;
@@ -378,18 +378,7 @@ LABEL_57:
         {
           goto LABEL_106;
         }
-        TxfBiasIndexResults(
-          v24,
-          StartContext[50],
-          (__int64 (__fastcall *)(__int64, __int64, _QWORD))v75,
-          (__int64)v65,
-          v84,
-          &v58,
-          v71,
-          v83,
-          &v61,
-          v78,
-          &v64);
+        TxfBiasIndexResults(v24, StartContext[50], v75, (__int64)v65, v84, &v58, v71, v83, &v61, v78, &v64);
         v21 = (const void **)v78[0];
       }
       while ( !v78[0] );

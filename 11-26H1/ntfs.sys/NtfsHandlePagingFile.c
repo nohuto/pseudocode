@@ -13,9 +13,9 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsHandlePagingFile(__int64 a1, _IRP *a2, __int64 a3)
 {
-  __int64 v5; // r8
+  _IO_STACK_LOCATION *CurrentStackLocation; // r8
   char v6; // cl
   int v7; // r9d
   unsigned __int16 v8; // cx
@@ -33,10 +33,10 @@ __int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
   int v21; // [rsp+20h] [rbp-58h]
   int v22; // [rsp+30h] [rbp-48h]
   int v23; // [rsp+50h] [rbp-28h]
-  int v24; // [rsp+58h] [rbp-20h]
+  int Flags; // [rsp+58h] [rbp-20h]
 
-  v5 = *(_QWORD *)(a2 + 184);
-  v6 = *(_BYTE *)(v5 + 2) & 2;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v6 = CurrentStackLocation->Flags & 2;
   if ( v6 && (v7 = *(_DWORD *)(a3 + 4), (v7 & 4) == 0) || (v7 = *(_DWORD *)(a3 + 4), (v7 & 4) != 0) && !v6 )
   {
     if ( *(_DWORD *)(a3 + 20) )
@@ -70,7 +70,7 @@ __int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
           v12 = 0;
         }
         v13 = v12 >> 1;
-        v24 = *(unsigned __int8 *)(v5 + 2);
+        Flags = CurrentStackLocation->Flags;
         v23 = v7;
         v22 = v13;
         v21 = *(unsigned __int16 *)(v10 + 7872) >> 1;
@@ -86,7 +86,7 @@ __int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
           a3,
           *(_QWORD *)(a3 + 8),
           v23,
-          v24);
+          Flags);
       }
       if ( !NtfsStatusDebugFlags )
       {

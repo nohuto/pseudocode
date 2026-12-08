@@ -13,7 +13,7 @@
 __int64 __fastcall NtfsWalkDownTreeOnDisk(
         __int64 a1,
         void *a2,
-        __int64 a3,
+        PIRP a3,
         __int64 a4,
         __int64 a5,
         PLARGE_INTEGER AllocationSize)
@@ -74,7 +74,7 @@ __int64 __fastcall NtfsWalkDownTreeOnDisk(
     v45 = 512;
     *(_DWORD *)(a1 + 4) = v10 | 0x200;
   }
-  if ( !a3 || !*(_BYTE *)(a3 + 68) )
+  if ( !a3 || !a3->Cancel )
   {
     v11 = ObOpenObjectByPointer(a2, 0x200u, 0LL, 0, (POBJECT_TYPE)IoFileObjectType, 0, &Handle);
     v34 = v11;
@@ -83,7 +83,7 @@ __int64 __fastcall NtfsWalkDownTreeOnDisk(
       goto LABEL_95;
     }
 LABEL_10:
-    if ( a3 && *(_BYTE *)(a3 + 68) )
+    if ( a3 && a3->Cancel )
     {
       v11 = -1073741536;
       if ( !NtfsStatusDebugFlags )
@@ -186,14 +186,14 @@ LABEL_25:
         if ( v11 >= 0 )
         {
           v21 = 0;
-          while ( !a3 || !*(_BYTE *)(a3 + 68) )
+          while ( !a3 || !a3->Cancel )
           {
             v22 = *((_QWORD *)Src + v9 - 1);
             v23 = *(_DWORD *)(v22 + 16);
             if ( v23 != *(_DWORD *)(v22 + 12) )
             {
 LABEL_52:
-              while ( !a3 || !*(_BYTE *)(a3 + 68) )
+              while ( !a3 || !a3->Cancel )
               {
                 v26 = v23;
                 v27 = *(_DWORD *)(v23 + v22 + 80);

@@ -19,13 +19,12 @@ __int64 __fastcall MiMakeProtoPrivate(__int64 a1, char a2, unsigned __int64 a3)
   unsigned __int64 CloneAddress; // rax
   __int64 v10; // rcx
   int v11; // ebp
-  __int64 v12; // rdx
-  __int64 v14; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v13; // [rsp+60h] [rbp+18h] BYREF
 
   v4 = 0;
   v5 = 0LL;
-  v14 = MI_READ_PTE_LOCK_FREE(a3);
-  v8 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v14) >> 12) & 0xFFFFFFFFFFLL)
+  v13 = MI_READ_PTE_LOCK_FREE(a3);
+  v8 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v13) >> 12) & 0xFFFFFFFFFFLL)
      - 0x220000000000LL;
   if ( _bittest64((const signed __int64 *)(v8 + 40), 0x28u) || *(__int64 *)(v8 + 8) <= 0 )
   {
@@ -43,8 +42,7 @@ __int64 __fastcall MiMakeProtoPrivate(__int64 a1, char a2, unsigned __int64 a3)
   else
   {
     MiUnlockPageTableInternal(a1, ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-    LOBYTE(v12) = a2;
-    MiUnlockWorkingSetShared(a1, v12);
+    MiUnlockWorkingSetShared(a1, a2);
     MiCopyOnWriteCheckConditions(a1, v11);
     return 2LL;
   }

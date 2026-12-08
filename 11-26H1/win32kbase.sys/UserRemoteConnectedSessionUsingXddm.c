@@ -19,13 +19,12 @@ __int64 __fastcall UserRemoteConnectedSessionUsingXddm(__int64 a1, __int64 a2, _
 {
   __int64 v3; // rdx
   __int64 v4; // rcx
-  __int64 v5; // r8
-  unsigned int v6; // ebx
+  unsigned int v5; // ebx
 
-  v6 = 0;
+  v5 = 0;
   if ( (unsigned int)UserIsRemoteAndNotDisconnectConnection(a1, a2, a3) )
   {
-    return *(_DWORD *)(W32GetUserSessionState(v4, v3, v5) + 70072) == 0;
+    return *(_DWORD *)(W32GetUserSessionState(v4, v3) + 70072) == 0;
   }
-  return v6;
+  return v5;
 }

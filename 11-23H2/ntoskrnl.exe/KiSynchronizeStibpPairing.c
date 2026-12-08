@@ -47,7 +47,7 @@ __int64 __fastcall KiSynchronizeStibpPairing(__int64 a1)
   memset(&v13[1], 0, 0x104uLL);
   KeAddProcessorAffinityEx((unsigned __int16 *)v13, *(_DWORD *)(v5 + 36));
   KiIpiSendPacket(0, (unsigned __int16 *)v13, (__int64)KiSynchronizeStibpPairingTarget, 0LL, 0LL, 0LL);
-  KiIpiStallOnPacketTargetsPrcb(v6, a1);
+  KiIpiStallOnPacketTargetsPrcb(v6, (struct _KPRCB *)a1);
   if ( (_DWORD)KiIrqlFlags )
   {
     v7 = KeGetCurrentIrql();
@@ -60,7 +60,7 @@ __int64 __fastcall KiSynchronizeStibpPairing(__int64 a1)
       v9[5] &= v10;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

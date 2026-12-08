@@ -42,7 +42,7 @@ __int64 __fastcall GetNewMonitor(struct tagWND *a1, RECT *a2, _OWORD *a3)
   struct tagRECT *v21; // r12
   _OWORD *v22; // rax
   struct tagMONITOR *v24; // rax
-  struct tagMONITOR *v25; // rax
+  __int64 v25; // rax
   __int64 v26; // rdx
   unsigned __int64 v27; // rcx
   bool v28; // zf
@@ -183,8 +183,8 @@ LABEL_18:
         memset_0(v37, 0, sizeof(v37));
         if ( (unsigned int)GetMonitorTransform(v7, a1, (__int64)v37) )
         {
-          TransformVector(v37, &v36.left, &v36.top, 0LL, 0);
-          TransformVector(v37, &v36.right, &v36.bottom, v31, (unsigned int)v31 & v33);
+          TransformVector(v37, (struct tagPOINT *)&v36, &v36.top, 0LL, 0);
+          TransformVector(v37, (struct tagPOINT *)&v36.right, &v36.bottom, v31, (unsigned int)v31 & v33);
         }
         TransformRectAroundCursor(
           (struct MOVESIZEDATA *)v8,
@@ -204,14 +204,14 @@ LABEL_18:
       }
       if ( (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF) == 2 )
       {
-        v25 = (struct tagMONITOR *)MonitorFromRect(&v38, 2u, 0);
+        v25 = MonitorFromRect(&v38, 2u, 0);
         v18 = (__m128i)v38;
       }
       else
       {
-        v25 = _MonitorFromWindowInternal(a1, 2u, 1);
+        v25 = (__int64)_MonitorFromWindowInternal(a1, 2u, 1);
       }
-      InheritedMonitor = (__int64)v25;
+      InheritedMonitor = v25;
     }
 LABEL_24:
     v22 = a3;

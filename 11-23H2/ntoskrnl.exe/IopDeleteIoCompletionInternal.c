@@ -39,7 +39,7 @@ void __fastcall IopDeleteIoCompletionInternal(KSPIN_LOCK *a1, char a2)
   {
     v4 = 1;
   }
-  v5 = KeRundownQueueEx((unsigned __int64)a1, v4);
+  v5 = KeRundownQueueEx((PRKQUEUE)a1, v4);
   v6 = v5;
   if ( v5 )
   {
@@ -72,7 +72,7 @@ void __fastcall IopDeleteIoCompletionInternal(KSPIN_LOCK *a1, char a2)
   }
   if ( a2 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&v16);
+    KxReleaseQueuedSpinLock(&v16);
     OldIrql = v16.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

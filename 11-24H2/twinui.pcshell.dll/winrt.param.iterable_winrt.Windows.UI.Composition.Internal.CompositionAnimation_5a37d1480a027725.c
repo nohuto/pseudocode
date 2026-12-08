@@ -17,10 +17,10 @@ __int64 __fastcall winrt::param::iterable<winrt::Windows::UI::Composition::Inter
         __int64 a1,
         void (__fastcall ****a2)(_QWORD, __int64 *, __int64 *))
 {
-  __int64 v2; // rax
+  IUnknownVtbl *v2; // rax
   void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // rcx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
+  IUnknownVtbl *v7; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = 0LL;
   *(_QWORD *)a1 = 0LL;
@@ -33,11 +33,11 @@ __int64 __fastcall winrt::param::iterable<winrt::Windows::UI::Composition::Inter
     (**v4)(
       v4,
       &winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>>,
-      &v7);
+      (__int64 *)&v7);
     v2 = v7;
   }
-  v6 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a1, &v6);
+  v6.lpVtbl = v2;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   return a1;
 }

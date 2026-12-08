@@ -178,7 +178,7 @@ LABEL_35:
       *(_DWORD *)a2 &= ~4u;
       LODWORD(v23) = 4;
       BYTE5(v23) = 0;
-      PspFreezeJobTree(a1, &v23);
+      PspFreezeJobTree(a1, (__int64)&v23);
       LODWORD(v17) = 262;
     }
   }

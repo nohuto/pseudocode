@@ -63,7 +63,7 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
     v5 = AttachedDevice;
     if ( (*(_DWORD *)(BugCheckParameter1 + 80) & 0x240000) == 0 )
     {
-      IopCloseFile(0LL, BugCheckParameter1, 1LL, 1LL, 0LL);
+      IopCloseFile(0LL, (struct _FILE_OBJECT *)BugCheckParameter1, 1LL, 1LL, 0LL);
     }
     KeInitializeEvent(&Event, SynchronizationEvent, 0);
     if ( (*(_DWORD *)(BugCheckParameter1 + 80) & 0x4000000) == 0 )

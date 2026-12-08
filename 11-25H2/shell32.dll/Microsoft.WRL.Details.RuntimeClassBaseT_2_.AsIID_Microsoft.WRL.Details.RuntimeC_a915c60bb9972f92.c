@@ -13,7 +13,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,IShouldSwitchToDesktop,ILayoutPreferencesOnAppLaunch,IExecuteCommandHost,ILocalCopyDownloadSettings,IWakeOnRPCCalls,ILaunchTargetMonitor,IUpdateViewValueSet,Microsoft::WRL::FtmBase>>(
         Microsoft::WRL::Details *a1,
-        _DWORD *a2,
+        GUID *a2,
         Microsoft::WRL::Details **a3)
 {
   Microsoft::WRL::Details *v3; // rcx
@@ -23,19 +23,18 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   void (*v8)(void); // rax
 
   *a3 = 0LL;
-  if ( *a2
-    || a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 != __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    if ( *a2 == -62389853
-      && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
-      && a2[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
-      && a2[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4]
-      || (a1 = (Microsoft::WRL::Details *)((char *)a1 + 40), *a2 == 1834041537)
-      && a2[1] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
-      && a2[2] == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
-      && a2[3] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
+    if ( a2->Data1 == -62389853
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4]
+      || (a1 = (Microsoft::WRL::Details *)((char *)a1 + 40), a2->Data1 == 1834041537)
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
     {
       *a3 = a1;
       CanCastTo = 0;
@@ -43,14 +42,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     else
     {
       v3 = (Microsoft::WRL::Details *)((char *)a1 + 8);
-      if ( *a2 == 594609810
-        && a2[1] == *(_DWORD *)&GUID_23710692_92e0_4a33_a781_a81596a4cd7d.Data2
-        && a2[2] == *(_DWORD *)GUID_23710692_92e0_4a33_a781_a81596a4cd7d.Data4
-        && a2[3] == *(_DWORD *)&GUID_23710692_92e0_4a33_a781_a81596a4cd7d.Data4[4]
-        || (v3 = (Microsoft::WRL::Details *)((char *)v3 + 8), *a2 == -450586034)
-        && a2[1] == *(_DWORD *)&GUID_e5249a4e_d659_4443_a969_cb3fb223848c.Data2
-        && a2[2] == *(_DWORD *)GUID_e5249a4e_d659_4443_a969_cb3fb223848c.Data4
-        && a2[3] == *(_DWORD *)&GUID_e5249a4e_d659_4443_a969_cb3fb223848c.Data4[4] )
+      if ( a2->Data1 == 594609810
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_23710692_92e0_4a33_a781_a81596a4cd7d.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_23710692_92e0_4a33_a781_a81596a4cd7d.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_23710692_92e0_4a33_a781_a81596a4cd7d.Data4[4]
+        || (v3 = (Microsoft::WRL::Details *)((char *)v3 + 8), a2->Data1 == -450586034)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_e5249a4e_d659_4443_a969_cb3fb223848c.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_e5249a4e_d659_4443_a969_cb3fb223848c.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_e5249a4e_d659_4443_a969_cb3fb223848c.Data4[4] )
       {
         *a3 = v3;
         CanCastTo = 0;

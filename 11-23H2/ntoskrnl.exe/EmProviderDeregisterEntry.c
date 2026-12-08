@@ -15,7 +15,7 @@ signed __int32 __fastcall EmProviderDeregisterEntry(char *P)
   EmpProviderDeregisterEntry(P);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EmpDatabaseLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EmpDatabaseLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpDatabaseLock);
   }
   return KeAbPostRelease((ULONG_PTR)&EmpDatabaseLock);
 }

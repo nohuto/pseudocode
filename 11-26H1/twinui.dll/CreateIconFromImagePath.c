@@ -95,7 +95,7 @@ LABEL_10:
         {
           v21 = 11411LL;
         }
-        return (unsigned int)LoadIconWithScaleDown(&_ImageBase, (PCWSTR)v21, v7, v7, phico);
+        return (unsigned int)LoadIconWithScaleDown((HINSTANCE)&_ImageBase, (PCWSTR)v21, v7, v7, phico);
       }
       v21 = 11412LL;
       v22 = 11415LL;
@@ -104,7 +104,7 @@ LABEL_10:
     {
       v21 = v22;
     }
-    return (unsigned int)LoadIconWithScaleDown(&_ImageBase, (PCWSTR)v21, v7, v7, phico);
+    return (unsigned int)LoadIconWithScaleDown((HINSTANCE)&_ImageBase, (PCWSTR)v21, v7, v7, phico);
   }
   v36 = 0LL;
   v37 = 0LL;

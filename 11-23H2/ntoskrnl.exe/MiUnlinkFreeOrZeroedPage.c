@@ -195,7 +195,7 @@ LABEL_81:
     }
     v21 = *((_DWORD *)v20 + 2);
     a2 = v18 + 88 * (v19 + v13);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
     {
       ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented((int *)(a2 + 32), 0xFFu);
     }
@@ -305,7 +305,7 @@ LABEL_20:
   v57 = *(_BYTE *)(v14 + 15781);
   if ( v21 != -1 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented((_DWORD *)(a2 + 32), retaddr);
       v16 = v53;
@@ -357,7 +357,7 @@ LABEL_20:
       {
         v28 = 1;
       }
-      else if ( v27 < 0x20 && (_UNKNOWN *)v14 == &MiSystemPartition )
+      else if ( v27 < 0x20 && (unsigned __int16 *)v14 == MiSystemPartition )
       {
         v28 = 0;
       }

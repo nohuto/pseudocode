@@ -12,5 +12,5 @@ __int64 __fastcall wistd::__function::__func__lambda_1411f56df151c03fef4c519adb8
 {
   *a2 = &off_180796228;
   a2[1] = *(_QWORD *)(a1 + 8);
-  return Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2 + 1);
+  return Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)(a2 + 1));
 }

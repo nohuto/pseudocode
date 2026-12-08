@@ -54,7 +54,7 @@ void __fastcall DeviceStop(__int64 a1, __int64 a2, __int64 a3)
     ExitIrpThreadAndQueue(v3);
   }
   KeWaitForSingleObject((PVOID)(v3 + 752), Executive, 0, 0, 0LL);
-  DeInitSideband(a1);
+  DeInitSideband((struct _KSDEVICE *)a1);
   KeReleaseMutex((PRKMUTEX)(v3 + 752), 0);
   v10 = *(void **)(v3 + 992);
   if ( v10 )

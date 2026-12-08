@@ -107,10 +107,7 @@ NTSTATUS RtlAddResourceAttributeAce(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(
-          (unsigned __int64)AttributeInfo->Attribute.pAttributeV1,
-          v33,
-          &Size);
+  v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(AttributeInfo->Attribute.pAttributeV1, v33, &Size);
   if ( v11 == STATUS_BUFFER_TOO_SMALL )
   {
     Heap_0 = (unsigned int *)RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, NtdllBaseTag + 1310720, Size);
@@ -119,10 +116,7 @@ NTSTATUS RtlAddResourceAttributeAce(
     {
       return STATUS_NO_MEMORY;
     }
-    v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(
-            (unsigned __int64)AttributeInfo->Attribute.pAttributeV1,
-            Heap_0,
-            &Size);
+    v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(AttributeInfo->Attribute.pAttributeV1, Heap_0, &Size);
   }
   else
   {

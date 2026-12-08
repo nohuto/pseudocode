@@ -60,72 +60,73 @@ __int64 __fastcall CBtAudioResourceManagerBase::RestoreDisplacedPrimaryProfileSt
   unsigned __int128 v16; // kr00_16
   int v17; // eax
   __int64 *v18; // rdi
-  __int64 (__fastcall ***v19)(_QWORD, GUID *, __int64 *); // rax
-  __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64 *); // r12
-  int v21; // eax
-  int v22; // r12d
-  int v23; // eax
-  __int64 *v24; // rax
+  unsigned __int128 v19; // kr10_16
+  __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64 *); // rax
+  __int64 (__fastcall ***v21)(_QWORD, GUID *, __int64 *); // r12
+  int v22; // eax
+  int v23; // r12d
+  int v24; // eax
+  __int64 *v25; // rax
   int EndpointCharacteristicsDescriptor; // eax
-  int v26; // r14d
-  __int64 *v27; // rdi
-  __int64 *v28; // rbx
-  __int64 *v29; // rdi
-  __int64 *v30; // rbx
-  __int64 *v31; // rdi
-  __int64 *v32; // rbx
-  __int64 *v33; // rdi
-  __int64 *v34; // rbx
+  int v27; // r14d
+  __int64 *v28; // rdi
+  __int64 *v29; // rbx
+  __int64 *v30; // rdi
+  __int64 *v31; // rbx
+  __int64 *v32; // rdi
+  __int64 *v33; // rbx
+  __int64 *v34; // rdi
+  __int64 *v35; // rbx
   int SaDeviceWrapper; // eax
-  __int64 (__fastcall *v36)(struct IDeviceGraphManager *, __int64, __int64, _BOOL8, _QWORD); // rbx
-  _BOOL8 v37; // r9
-  int v38; // eax
-  __int64 *v39; // rdi
-  __int64 *v40; // rbx
-  __int64 *v41; // rdi
-  __int64 *v42; // rbx
+  __int64 (__fastcall *v37)(struct IDeviceGraphManager *, __int64, __int64, _BOOL8, _QWORD); // rbx
+  _BOOL8 v38; // r9
+  int v39; // eax
+  __int64 *v40; // rdi
+  __int64 *v41; // rbx
+  __int64 *v42; // rdi
+  __int64 *v43; // rbx
   SaDeviceParams **j; // rbx
   int PrimaryProfileRenderSaDeviceWithDefaultParameters; // eax
-  int v45; // esi
-  char v46; // al
-  int v47; // eax
-  __int64 *v48; // rdi
-  __int64 *v49; // rbx
-  __int64 *v50; // rdi
-  __int64 *v51; // rbx
-  struct AudioSrvTelemetryProvider *v53; // rax
-  __int64 v54; // r8
-  __int64 v55; // r9
-  __int64 *v56; // rdi
-  __int64 *v57; // rbx
-  __int64 *v58; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 (__fastcall ***v59)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp-A0h] BYREF
-  SaDeviceParams **v60; // [rsp+68h] [rbp-98h] BYREF
-  SaDeviceParams **v61; // [rsp+70h] [rbp-90h] BYREF
-  _RTL_CRITICAL_SECTION *v62; // [rsp+78h] [rbp-88h] BYREF
+  int v46; // esi
+  char v47; // al
+  int v48; // eax
+  __int64 *v49; // rdi
+  __int64 *v50; // rbx
+  __int64 *v51; // rdi
+  __int64 *v52; // rbx
+  struct AudioSrvTelemetryProvider *v54; // rax
+  __int64 v55; // r8
+  __int64 v56; // r9
+  __int64 *v57; // rdi
+  __int64 *v58; // rbx
+  __int64 *v59; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 (__fastcall ***v60)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp-A0h] BYREF
+  SaDeviceParams **v61; // [rsp+68h] [rbp-98h] BYREF
+  SaDeviceParams **v62; // [rsp+70h] [rbp-90h] BYREF
+  _RTL_CRITICAL_SECTION *v63; // [rsp+78h] [rbp-88h] BYREF
   double *p_TimeSec; // [rsp+80h] [rbp-80h] BYREF
-  __int64 v64; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v65; // [rsp+90h] [rbp-70h] BYREF
-  int v66[2]; // [rsp+98h] [rbp-68h] BYREF
-  __int128 v67; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v68; // [rsp+B0h] [rbp-50h]
-  unsigned __int128 v69; // [rsp+B8h] [rbp-48h] BYREF
-  __int64 v70; // [rsp+C8h] [rbp-38h]
-  __int64 v71; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 v72; // [rsp+D8h] [rbp-28h] BYREF
-  __int64 v73; // [rsp+E0h] [rbp-20h] BYREF
-  __int64 v74; // [rsp+E8h] [rbp-18h] BYREF
+  __int64 v65; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v66; // [rsp+90h] [rbp-70h] BYREF
+  int v67[2]; // [rsp+98h] [rbp-68h] BYREF
+  unsigned __int128 v68; // [rsp+A0h] [rbp-60h] BYREF
+  __int64 v69; // [rsp+B0h] [rbp-50h]
+  unsigned __int128 v70; // [rsp+B8h] [rbp-48h] BYREF
+  __int64 v71; // [rsp+C8h] [rbp-38h]
+  __int64 v72; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 v73; // [rsp+D8h] [rbp-28h] BYREF
+  __int64 v74; // [rsp+E0h] [rbp-20h] BYREF
+  __int64 v75; // [rsp+E8h] [rbp-18h] BYREF
   double TimeSec; // [rsp+F0h] [rbp-10h] BYREF
-  struct CEndpointStore *v76; // [rsp+F8h] [rbp-8h] BYREF
-  EffectPack *v77[2]; // [rsp+100h] [rbp+0h] BYREF
-  __int64 v78; // [rsp+110h] [rbp+10h]
-  __int128 v79; // [rsp+118h] [rbp+18h] BYREF
-  __int64 v80; // [rsp+128h] [rbp+28h]
-  LARGE_INTEGER v81; // [rsp+130h] [rbp+30h] BYREF
+  struct CEndpointStore *v77; // [rsp+F8h] [rbp-8h] BYREF
+  EffectPack *v78[2]; // [rsp+100h] [rbp+0h] BYREF
+  __int64 v79; // [rsp+110h] [rbp+10h]
+  __int128 v80; // [rsp+118h] [rbp+18h] BYREF
+  __int64 v81; // [rsp+128h] [rbp+28h]
+  LARGE_INTEGER v82; // [rsp+130h] [rbp+30h] BYREF
   LARGE_INTEGER PerformanceCount; // [rsp+138h] [rbp+38h] BYREF
   LARGE_INTEGER Frequency; // [rsp+140h] [rbp+40h] BYREF
-  _OWORD v84[2]; // [rsp+148h] [rbp+48h] BYREF
-  __int64 v85; // [rsp+168h] [rbp+68h]
+  _OWORD v85[2]; // [rsp+148h] [rbp+48h] BYREF
+  __int64 v86; // [rsp+168h] [rbp+68h]
   wil::details::in1diag3 *retaddr; // [rsp+1A8h] [rbp+A8h]
 
   if ( !*((_QWORD *)this + 7) )
@@ -134,11 +135,11 @@ __int64 __fastcall CBtAudioResourceManagerBase::RestoreDisplacedPrimaryProfileSt
   }
   v2 = 0;
   PerformanceCount.QuadPart = 0LL;
-  v81.QuadPart = 0LL;
+  v82.QuadPart = 0LL;
   QueryPerformanceFrequency(&Frequency);
-  CQPCStopWatch::Start(&v81);
-  v76 = 0LL;
-  EndpointStore = CEndpointStoreCache::GetEndpointStore(v3, *((const unsigned __int16 **)this + 7), &v76);
+  CQPCStopWatch::Start(&v82);
+  v77 = 0LL;
+  EndpointStore = CEndpointStoreCache::GetEndpointStore(v3, *((const unsigned __int16 **)this + 7), &v77);
   v5 = EndpointStore;
   if ( EndpointStore < 0 )
   {
@@ -149,39 +150,39 @@ __int64 __fastcall CBtAudioResourceManagerBase::RestoreDisplacedPrimaryProfileSt
       (const char *)(unsigned int)EndpointStore);
     goto LABEL_103;
   }
-  v6 = v76;
-  (*(void (__fastcall **)(_QWORD, _RTL_CRITICAL_SECTION **))(**((_QWORD **)v76 + 13) + 128LL))(
-    *((_QWORD *)v76 + 13),
-    &v62);
+  v6 = v77;
+  (*(void (__fastcall **)(_QWORD, _RTL_CRITICAL_SECTION **))(**((_QWORD **)v77 + 13) + 128LL))(
+    *((_QWORD *)v77 + 13),
+    &v63);
   v7 = (SaDeviceParams *)*((_QWORD *)this + 13);
   *((_QWORD *)this + 13) = 0LL;
-  v60 = (SaDeviceParams **)v7;
+  v61 = (SaDeviceParams **)v7;
   for ( i = v7; i; i = *(SaDeviceParams **)i )
   {
-    v71 = 0LL;
-    if ( (int)Microsoft::WRL::WeakRef::As<IInspectable>((_QWORD *)i + 1, &v71) >= 0 && v71 )
+    v72 = 0LL;
+    if ( (int)Microsoft::WRL::WeakRef::As<IInspectable>((_QWORD *)i + 1, &v72) >= 0 && v72 )
     {
-      v72 = 0LL;
+      v73 = 0LL;
       if ( (int)Microsoft::WRL::ComPtr<IInspectable>::As<IStreamGroupProxy>(
-                  (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v71,
-                  &v72) >= 0 )
+                  (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v72,
+                  &v73) >= 0 )
       {
-        v74 = 0LL;
-        v9 = v72;
-        v10 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v72 + 224LL);
-        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
-        v11 = v10(v9, &v74);
+        v75 = 0LL;
+        v9 = v73;
+        v10 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v73 + 224LL);
+        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v75);
+        v11 = v10(v9, &v75);
         v5 = v11;
         if ( v11 < 0 )
         {
           v12 = 375LL;
           goto LABEL_17;
         }
-        if ( v74 )
+        if ( v75 )
         {
           v11 = (*(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64))(*(_QWORD *)g_DeviceGraphManager + 40LL))(
                   g_DeviceGraphManager,
-                  v72);
+                  v73);
           v5 = v11;
           if ( v11 < 0 )
           {
@@ -192,27 +193,27 @@ LABEL_17:
               v12,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
               (const char *)(unsigned int)v11);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v75);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v73);
             Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v72);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v71);
-            std::forward_list<DisplacedStreamGroup>::clear(&v60);
-            wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v62);
+            std::forward_list<DisplacedStreamGroup>::clear(&v61);
+            wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v63);
             goto LABEL_103;
           }
         }
-        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
+        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v75);
       }
-      Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v72);
+      Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v73);
     }
-    Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v71);
+    Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v72);
   }
-  v58 = 0LL;
-  v61 = 0LL;
-  v69 = 0LL;
+  v59 = 0LL;
+  v62 = 0LL;
   v70 = 0LL;
+  v71 = 0LL;
   v13 = (*(__int64 (__fastcall **)(_QWORD, unsigned __int128 *))(**((_QWORD **)v6 + 13) + 112LL))(
           *((_QWORD *)v6 + 13),
-          &v69);
+          &v70);
   if ( v13 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -220,20 +221,20 @@ LABEL_17:
       390LL,
       (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
       (const char *)(unsigned int)v13);
-    v14 = (__int64 *)v69;
+    v14 = (__int64 *)v70;
 LABEL_40:
     if ( v14 )
     {
-      std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v14, *((__int64 **)&v69 + 1));
-      std::_Deallocate<16,0>((char *)v69, (const struct std::nothrow_t *)((v70 - v69) & 0xFFFFFFFFFFFFFFF8uLL));
+      std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v14, *((__int64 **)&v70 + 1));
+      std::_Deallocate<16,0>((char *)v70, (const struct std::nothrow_t *)((v71 - v70) & 0xFFFFFFFFFFFFFFF8uLL));
     }
-    *(_OWORD *)v77 = 0LL;
-    v78 = 0LL;
+    *(_OWORD *)v78 = 0LL;
+    v79 = 0LL;
     EndpointCharacteristicsDescriptor = GetEndpointCharacteristicsDescriptor(
                                           *((const unsigned __int16 **)this + 7),
                                           0,
-                                          (struct EndpointCharacteristicsDescriptor *)v77);
-    v26 = EndpointCharacteristicsDescriptor;
+                                          (struct EndpointCharacteristicsDescriptor *)v78);
+    v27 = EndpointCharacteristicsDescriptor;
     if ( EndpointCharacteristicsDescriptor < 0 )
     {
       wil::details::in1diag3::Return_Hr(
@@ -241,49 +242,49 @@ LABEL_40:
         439LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
         (const char *)(unsigned int)EndpointCharacteristicsDescriptor);
-      EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v77);
-      std::forward_list<DisplacedStreamGroup>::clear(&v61);
-      v27 = v58;
-      v58 = 0LL;
-      if ( v27 )
+      EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v78);
+      std::forward_list<DisplacedStreamGroup>::clear(&v62);
+      v28 = v59;
+      v59 = 0LL;
+      if ( v28 )
       {
         do
         {
-          v28 = (__int64 *)*v27;
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v27 + 1);
-          std::_Deallocate<16,0>((char *)v27, (const struct std::nothrow_t *)0x10);
-          v27 = v28;
+          v29 = (__int64 *)*v28;
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v28 + 1);
+          std::_Deallocate<16,0>((char *)v28, (const struct std::nothrow_t *)0x10);
+          v28 = v29;
         }
-        while ( v28 );
+        while ( v29 );
       }
       goto LABEL_66;
     }
-    memset(v84, 0, sizeof(v84));
-    v85 = 0LL;
+    memset(v85, 0, sizeof(v85));
+    v86 = 0LL;
     while ( v7 )
     {
       p_TimeSec = 0LL;
       if ( (int)Microsoft::WRL::WeakRef::As<IInspectable>((_QWORD *)v7 + 1, (__int64 *)&p_TimeSec) >= 0 && p_TimeSec )
       {
-        v65 = 0LL;
+        v66 = 0LL;
         if ( (int)Microsoft::WRL::ComPtr<IInspectable>::As<IStreamGroupProxy>(
                     (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&p_TimeSec,
-                    &v65) >= 0 )
+                    &v66) >= 0 )
         {
-          v73 = 0LL;
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v73);
+          v74 = 0LL;
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
           SaDeviceWrapper = CBtAudioResourceManagerBase::GetSaDeviceWrapper(
                               (__int64)this,
-                              v77,
+                              v78,
                               *((_QWORD *)v7 + 2),
                               0,
                               0,
-                              (__int64)v84,
+                              (__int64)v85,
                               (__int64)v7 + 24,
                               0LL,
                               0LL,
-                              (__int64)&v73);
-          v26 = SaDeviceWrapper;
+                              (__int64)&v74);
+          v27 = SaDeviceWrapper;
           if ( SaDeviceWrapper < 0 )
           {
             wil::details::in1diag3::Return_Hr(
@@ -291,90 +292,90 @@ LABEL_40:
               455LL,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
               (const char *)(unsigned int)SaDeviceWrapper);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v73);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v65);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v66);
             Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&p_TimeSec);
-            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v77);
-            std::forward_list<DisplacedStreamGroup>::clear(&v61);
-            v41 = v58;
-            v58 = 0LL;
-            if ( v41 )
+            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v78);
+            std::forward_list<DisplacedStreamGroup>::clear(&v62);
+            v42 = v59;
+            v59 = 0LL;
+            if ( v42 )
             {
               do
               {
-                v42 = (__int64 *)*v41;
-                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v41 + 1);
-                std::_Deallocate<16,0>((char *)v41, (const struct std::nothrow_t *)0x10);
-                v41 = v42;
+                v43 = (__int64 *)*v42;
+                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v42 + 1);
+                std::_Deallocate<16,0>((char *)v42, (const struct std::nothrow_t *)0x10);
+                v42 = v43;
               }
-              while ( v42 );
+              while ( v43 );
             }
             goto LABEL_66;
           }
           v2 = 1;
-          (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v73 + 80LL))(v73, *((_QWORD *)v7 + 2));
-          v36 = *(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64, _BOOL8, _QWORD))(*(_QWORD *)g_DeviceGraphManager + 32LL);
-          v37 = (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v65 + 240LL))(v65) == 0;
-          v38 = v36(g_DeviceGraphManager, v65, v73, v37, 0LL);
-          v26 = v38;
-          if ( v38 < 0 )
+          (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v74 + 80LL))(v74, *((_QWORD *)v7 + 2));
+          v37 = *(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64, _BOOL8, _QWORD))(*(_QWORD *)g_DeviceGraphManager + 32LL);
+          v38 = (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v66 + 240LL))(v66) == 0;
+          v39 = v37(g_DeviceGraphManager, v66, v74, v38, 0LL);
+          v27 = v39;
+          if ( v39 < 0 )
           {
             wil::details::in1diag3::Return_Hr(
               retaddr,
               463LL,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
-              (const char *)(unsigned int)v38);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v73);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v65);
+              (const char *)(unsigned int)v39);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v66);
             Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&p_TimeSec);
-            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v77);
-            std::forward_list<DisplacedStreamGroup>::clear(&v61);
-            v39 = v58;
-            v58 = 0LL;
-            if ( v39 )
+            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v78);
+            std::forward_list<DisplacedStreamGroup>::clear(&v62);
+            v40 = v59;
+            v59 = 0LL;
+            if ( v40 )
             {
               do
               {
-                v40 = (__int64 *)*v39;
-                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v39 + 1);
-                std::_Deallocate<16,0>((char *)v39, (const struct std::nothrow_t *)0x10);
-                v39 = v40;
+                v41 = (__int64 *)*v40;
+                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v40 + 1);
+                std::_Deallocate<16,0>((char *)v40, (const struct std::nothrow_t *)0x10);
+                v40 = v41;
               }
-              while ( v40 );
+              while ( v41 );
             }
             goto LABEL_66;
           }
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v73);
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v74);
         }
-        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v65);
+        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v66);
       }
       Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&p_TimeSec);
       v7 = *(SaDeviceParams **)v7;
     }
-    std::forward_list<DisplacedStreamGroup>::clear(&v60);
-    for ( j = v61; j; j = (SaDeviceParams **)*j )
+    std::forward_list<DisplacedStreamGroup>::clear(&v61);
+    for ( j = v62; j; j = (SaDeviceParams **)*j )
     {
-      v59 = 0LL;
-      if ( (int)Microsoft::WRL::WeakRef::As<IInspectable>(j + 1, (__int64 *)&v59) >= 0 && v59 )
+      v60 = 0LL;
+      if ( (int)Microsoft::WRL::WeakRef::As<IInspectable>(j + 1, (__int64 *)&v60) >= 0 && v60 )
       {
-        v64 = 0LL;
-        if ( (int)Microsoft::WRL::ComPtr<IInspectable>::As<IStreamGroupProxy>(&v59, &v64) >= 0 )
+        v65 = 0LL;
+        if ( (int)Microsoft::WRL::ComPtr<IInspectable>::As<IStreamGroupProxy>(&v60, &v65) >= 0 )
         {
-          if ( ((*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v64 + 192LL))(v64) == 2
-             || (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v64 + 192LL))(v64) == 3)
-            && (unsigned int)EffectPack::HardwareLoopbackEnabled(v77[1]) )
+          if ( ((*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v65 + 192LL))(v65) == 2
+             || (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v65 + 192LL))(v65) == 3)
+            && (unsigned int)EffectPack::HardwareLoopbackEnabled(v78[1]) )
           {
             LODWORD(i) = 2;
           }
-          *(_QWORD *)v66 = 0LL;
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v66);
+          *(_QWORD *)v67 = 0LL;
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v67);
           PrimaryProfileRenderSaDeviceWithDefaultParameters = CBtAudioResourceManagerBase::CreatePrimaryProfileRenderSaDeviceWithDefaultParameters(
                                                                 this,
-                                                                v77,
+                                                                v78,
                                                                 (unsigned int)i,
                                                                 (__int64)(j + 3),
-                                                                (__int64)v66);
-          v45 = PrimaryProfileRenderSaDeviceWithDefaultParameters;
+                                                                (__int64)v67);
+          v46 = PrimaryProfileRenderSaDeviceWithDefaultParameters;
           if ( PrimaryProfileRenderSaDeviceWithDefaultParameters < 0 )
           {
             wil::details::in1diag3::Return_Hr(
@@ -382,121 +383,121 @@ LABEL_40:
               484LL,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
               (const char *)(unsigned int)PrimaryProfileRenderSaDeviceWithDefaultParameters);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v66);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v64);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v59);
-            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v77);
-            std::forward_list<DisplacedStreamGroup>::clear(&v61);
-            v50 = v58;
-            v58 = 0LL;
-            if ( v50 )
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v67);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v65);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v60);
+            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v78);
+            std::forward_list<DisplacedStreamGroup>::clear(&v62);
+            v51 = v59;
+            v59 = 0LL;
+            if ( v51 )
             {
               do
               {
-                v51 = (__int64 *)*v50;
-                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v50 + 1);
-                std::_Deallocate<16,0>((char *)v50, (const struct std::nothrow_t *)0x10);
-                v50 = v51;
+                v52 = (__int64 *)*v51;
+                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v51 + 1);
+                std::_Deallocate<16,0>((char *)v51, (const struct std::nothrow_t *)0x10);
+                v51 = v52;
               }
-              while ( v51 );
+              while ( v52 );
             }
             goto LABEL_102;
           }
           v2 = 1;
-          (*(void (__fastcall **)(_QWORD, SaDeviceParams *))(**(_QWORD **)v66 + 80LL))(*(_QWORD *)v66, j[2]);
+          (*(void (__fastcall **)(_QWORD, SaDeviceParams *))(**(_QWORD **)v67 + 80LL))(*(_QWORD *)v67, j[2]);
           i = *(SaDeviceParams **)(*(_QWORD *)g_DeviceGraphManager + 32LL);
-          v46 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v64 + 240LL))(v64);
-          v47 = ((__int64 (__fastcall *)(struct IDeviceGraphManager *, __int64, _QWORD, bool, _QWORD))i)(
+          v47 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v65 + 240LL))(v65);
+          v48 = ((__int64 (__fastcall *)(struct IDeviceGraphManager *, __int64, _QWORD, bool, _QWORD))i)(
                   g_DeviceGraphManager,
-                  v64,
-                  *(_QWORD *)v66,
-                  v46 == 0,
+                  v65,
+                  *(_QWORD *)v67,
+                  v47 == 0,
                   0LL);
-          v45 = v47;
+          v46 = v48;
           LODWORD(i) = 0;
-          if ( v47 < 0 )
+          if ( v48 < 0 )
           {
             wil::details::in1diag3::Return_Hr(
               retaddr,
               492LL,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
-              (const char *)(unsigned int)v47);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v66);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v64);
-            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v59);
-            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v77);
-            std::forward_list<DisplacedStreamGroup>::clear(&v61);
-            v48 = v58;
-            v58 = 0LL;
-            if ( v48 )
+              (const char *)(unsigned int)v48);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v67);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v65);
+            Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v60);
+            EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v78);
+            std::forward_list<DisplacedStreamGroup>::clear(&v62);
+            v49 = v59;
+            v59 = 0LL;
+            if ( v49 )
             {
               do
               {
-                v49 = (__int64 *)*v48;
-                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v48 + 1);
-                std::_Deallocate<16,0>((char *)v48, (const struct std::nothrow_t *)0x10);
-                v48 = v49;
+                v50 = (__int64 *)*v49;
+                Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v49 + 1);
+                std::_Deallocate<16,0>((char *)v49, (const struct std::nothrow_t *)0x10);
+                v49 = v50;
               }
-              while ( v49 );
+              while ( v50 );
             }
 LABEL_102:
-            std::forward_list<DisplacedStreamGroup>::clear(&v60);
-            wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v62);
-            v5 = v45;
+            std::forward_list<DisplacedStreamGroup>::clear(&v61);
+            wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v63);
+            v5 = v46;
             goto LABEL_103;
           }
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v66);
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v67);
         }
-        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v64);
+        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v65);
       }
-      Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v59);
+      Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&v60);
     }
     if ( v2 )
     {
       QueryPerformanceCounter(&PerformanceCount);
-      v53 = AudioSrvTelemetryProvider::Instance();
-      if ( **((_DWORD **)v53 + 1) > 4u && tlgKeywordOn(*((_QWORD *)v53 + 1), 0x400000004000LL) )
+      v54 = AudioSrvTelemetryProvider::Instance();
+      if ( **((_DWORD **)v54 + 1) > 4u && tlgKeywordOn(*((_QWORD *)v54 + 1), 0x400000004000LL) )
       {
-        TimeSec = CQPCStopWatch::GetTimeSec((CQPCStopWatch *)&v81);
-        v59 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 8);
+        TimeSec = CQPCStopWatch::GetTimeSec((CQPCStopWatch *)&v82);
+        v60 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 8);
         p_TimeSec = (double *)*((_QWORD *)this + 7);
-        v71 = 0x1000000LL;
+        v72 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
-          v54,
-          byte_1801A4EA3,
-          v54,
           v55,
-          (__int64)&v71,
+          byte_1801A4EA3,
+          v55,
+          v56,
+          (__int64)&v72,
           (const WCHAR **)&p_TimeSec,
-          (const WCHAR **)&v59,
+          (const WCHAR **)&v60,
           (__int64)&TimeSec);
       }
     }
-    EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v77);
-    std::forward_list<DisplacedStreamGroup>::clear(&v61);
-    v56 = v58;
-    v58 = 0LL;
-    if ( v56 )
+    EndpointCharacteristicsDescriptor::~EndpointCharacteristicsDescriptor((EndpointCharacteristicsDescriptor *)v78);
+    std::forward_list<DisplacedStreamGroup>::clear(&v62);
+    v57 = v59;
+    v59 = 0LL;
+    if ( v57 )
     {
       do
       {
-        v57 = (__int64 *)*v56;
-        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v56 + 1);
-        std::_Deallocate<16,0>((char *)v56, (const struct std::nothrow_t *)0x10);
-        v56 = v57;
+        v58 = (__int64 *)*v57;
+        Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v57 + 1);
+        std::_Deallocate<16,0>((char *)v57, (const struct std::nothrow_t *)0x10);
+        v57 = v58;
       }
-      while ( v57 );
+      while ( v58 );
     }
-    std::forward_list<DisplacedStreamGroup>::clear(&v60);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v62);
-    wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v76);
+    std::forward_list<DisplacedStreamGroup>::clear(&v61);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v63);
+    wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v77);
     return 0LL;
   }
-  v15 = *((_QWORD *)&v69 + 1);
-  v16 = v69;
-  v65 = v16 >> 64;
+  v15 = *((_QWORD *)&v70 + 1);
+  v16 = v70;
+  v66 = v16 >> 64;
   v14 = (__int64 *)v16;
-  if ( (_QWORD)v69 == *((_QWORD *)&v69 + 1) )
+  if ( (_QWORD)v70 == *((_QWORD *)&v70 + 1) )
   {
 LABEL_39:
     v2 = 0;
@@ -507,16 +508,16 @@ LABEL_39:
 LABEL_37:
     if ( ++v14 == (__int64 *)v15 )
     {
-      v14 = (__int64 *)v69;
+      v14 = (__int64 *)v70;
       goto LABEL_39;
     }
   }
-  v67 = 0LL;
   v68 = 0LL;
-  v17 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int128 *))(**((_QWORD **)v6 + 13) + 120LL))(
+  v69 = 0LL;
+  v17 = (*(__int64 (__fastcall **)(_QWORD, __int64, unsigned __int128 *))(**((_QWORD **)v6 + 13) + 120LL))(
           *((_QWORD *)v6 + 13),
           *v14,
-          &v67);
+          &v68);
   if ( v17 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -525,209 +526,210 @@ LABEL_37:
       (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
       (const char *)(unsigned int)v17);
 LABEL_33:
-    v18 = (__int64 *)v67;
+    v18 = (__int64 *)v68;
     goto LABEL_34;
   }
-  *(_QWORD *)v66 = *((_QWORD *)&v67 + 1);
-  v18 = (__int64 *)v67;
-  if ( (_QWORD)v67 == *((_QWORD *)&v67 + 1) )
+  v19 = v68;
+  *(_QWORD *)v67 = v19 >> 64;
+  v18 = (__int64 *)v19;
+  if ( (_QWORD)v68 == *((_QWORD *)&v68 + 1) )
   {
 LABEL_34:
     if ( v18 )
     {
-      std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v18, *((__int64 **)&v67 + 1));
-      std::_Deallocate<16,0>((char *)v67, (const struct std::nothrow_t *)((v68 - v67) & 0xFFFFFFFFFFFFFFF8uLL));
+      std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v18, *((__int64 **)&v68 + 1));
+      std::_Deallocate<16,0>((char *)v68, (const struct std::nothrow_t *)((v69 - v68) & 0xFFFFFFFFFFFFFFF8uLL));
     }
     LODWORD(i) = 0;
     goto LABEL_37;
   }
   while ( 1 )
   {
-    v19 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))operator new(
+    v20 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))operator new(
                                                                  0x70uLL,
                                                                  (const struct std::nothrow_t *)&std::nothrow);
-    v20 = v19;
-    if ( v19 )
+    v21 = v20;
+    if ( v20 )
     {
-      memset_0(v19, 0, 0x70uLL);
+      memset_0(v20, 0, 0x70uLL);
     }
     else
     {
-      v20 = 0LL;
+      v21 = 0LL;
     }
-    v59 = v20;
-    if ( !v20 )
+    v60 = v21;
+    if ( !v21 )
     {
       break;
     }
     (*(void (__fastcall **)(__int64, __int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)*v14 + 72LL))(
       *v14,
-      v20);
-    v79 = 0LL;
+      v21);
     v80 = 0LL;
-    v21 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)*v14 + 240LL))(*v14, &v79);
-    v22 = v21;
-    if ( v21 < 0 )
+    v81 = 0LL;
+    v22 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)*v14 + 240LL))(*v14, &v80);
+    v23 = v22;
+    if ( v22 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         419LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
-        (const char *)(unsigned int)v21);
-      std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v79);
-      std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v59);
-      if ( (_QWORD)v67 )
+        (const char *)(unsigned int)v22);
+      std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v80);
+      std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v60);
+      if ( (_QWORD)v68 )
       {
         std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(
-          (__int64 *)v67,
-          *((__int64 **)&v67 + 1));
-        std::_Deallocate<16,0>((char *)v67, (const struct std::nothrow_t *)((v68 - v67) & 0xFFFFFFFFFFFFFFF8uLL));
-        v67 = 0LL;
+          (__int64 *)v68,
+          *((__int64 **)&v68 + 1));
+        std::_Deallocate<16,0>((char *)v68, (const struct std::nothrow_t *)((v69 - v68) & 0xFFFFFFFFFFFFFFF8uLL));
         v68 = 0LL;
+        v69 = 0LL;
       }
-      if ( (_QWORD)v69 )
+      if ( (_QWORD)v70 )
       {
         std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(
-          (__int64 *)v69,
-          *((__int64 **)&v69 + 1));
-        std::_Deallocate<16,0>((char *)v69, (const struct std::nothrow_t *)((v70 - v69) & 0xFFFFFFFFFFFFFFF8uLL));
-        v69 = 0LL;
+          (__int64 *)v70,
+          *((__int64 **)&v70 + 1));
+        std::_Deallocate<16,0>((char *)v70, (const struct std::nothrow_t *)((v71 - v70) & 0xFFFFFFFFFFFFFFF8uLL));
         v70 = 0LL;
+        v71 = 0LL;
       }
-      std::forward_list<DisplacedStreamGroup>::clear(&v61);
-      v31 = v58;
-      v58 = 0LL;
-      if ( v31 )
+      std::forward_list<DisplacedStreamGroup>::clear(&v62);
+      v32 = v59;
+      v59 = 0LL;
+      if ( v32 )
       {
         do
         {
-          v32 = (__int64 *)*v31;
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v31 + 1);
-          std::_Deallocate<16,0>((char *)v31, (const struct std::nothrow_t *)0x10);
-          v31 = v32;
+          v33 = (__int64 *)*v32;
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v32 + 1);
+          std::_Deallocate<16,0>((char *)v32, (const struct std::nothrow_t *)0x10);
+          v32 = v33;
         }
-        while ( v32 );
+        while ( v33 );
       }
       goto LABEL_59;
     }
-    v23 = (*(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64))(*(_QWORD *)g_DeviceGraphManager
+    v24 = (*(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64))(*(_QWORD *)g_DeviceGraphManager
                                                                                     + 40LL))(
             g_DeviceGraphManager,
             *v18,
             *v14);
-    v22 = v23;
-    if ( v23 < 0 )
+    v23 = v24;
+    if ( v24 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         421LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
-        (const char *)(unsigned int)v23);
-      std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v79);
-      std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v59);
-      if ( (_QWORD)v67 )
+        (const char *)(unsigned int)v24);
+      std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v80);
+      std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v60);
+      if ( (_QWORD)v68 )
       {
         std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(
-          (__int64 *)v67,
-          *((__int64 **)&v67 + 1));
-        std::_Deallocate<16,0>((char *)v67, (const struct std::nothrow_t *)((v68 - v67) & 0xFFFFFFFFFFFFFFF8uLL));
-        v67 = 0LL;
+          (__int64 *)v68,
+          *((__int64 **)&v68 + 1));
+        std::_Deallocate<16,0>((char *)v68, (const struct std::nothrow_t *)((v69 - v68) & 0xFFFFFFFFFFFFFFF8uLL));
         v68 = 0LL;
+        v69 = 0LL;
       }
-      if ( (_QWORD)v69 )
+      if ( (_QWORD)v70 )
       {
         std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(
-          (__int64 *)v69,
-          *((__int64 **)&v69 + 1));
-        std::_Deallocate<16,0>((char *)v69, (const struct std::nothrow_t *)((v70 - v69) & 0xFFFFFFFFFFFFFFF8uLL));
-        v69 = 0LL;
+          (__int64 *)v70,
+          *((__int64 **)&v70 + 1));
+        std::_Deallocate<16,0>((char *)v70, (const struct std::nothrow_t *)((v71 - v70) & 0xFFFFFFFFFFFFFFF8uLL));
         v70 = 0LL;
+        v71 = 0LL;
       }
-      std::forward_list<DisplacedStreamGroup>::clear(&v61);
-      v29 = v58;
-      v58 = 0LL;
-      if ( v29 )
+      std::forward_list<DisplacedStreamGroup>::clear(&v62);
+      v30 = v59;
+      v59 = 0LL;
+      if ( v30 )
       {
         do
         {
-          v30 = (__int64 *)*v29;
-          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v29 + 1);
-          std::_Deallocate<16,0>((char *)v29, (const struct std::nothrow_t *)0x10);
-          v29 = v30;
+          v31 = (__int64 *)*v30;
+          Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v30 + 1);
+          std::_Deallocate<16,0>((char *)v30, (const struct std::nothrow_t *)0x10);
+          v30 = v31;
         }
-        while ( v30 );
+        while ( v31 );
       }
 LABEL_59:
-      std::forward_list<DisplacedStreamGroup>::clear(&v60);
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v62);
-      v5 = v22;
+      std::forward_list<DisplacedStreamGroup>::clear(&v61);
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v63);
+      v5 = v23;
       goto LABEL_103;
     }
     TimeSec = 0.0;
     p_TimeSec = &TimeSec;
-    v24 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&p_TimeSec);
-    Microsoft::WRL::AsWeak<IStreamGroupProxy>((__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v18, v24);
+    v25 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&p_TimeSec);
+    Microsoft::WRL::AsWeak<IStreamGroupProxy>((__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v18, v25);
     std::forward_list<DisplacedStreamGroup>::emplace_front<Microsoft::WRL::WeakRef &,std::unique_ptr<SaDeviceParams> &,std::vector<wil::com_ptr_t<IUnknown,wil::err_returncode_policy>> &>(
-      &v61,
+      &v62,
       (__int64 *)&TimeSec,
-      (__int64 *)&v59,
-      (__int64 *)&v79);
+      (__int64 *)&v60,
+      (__int64 *)&v80);
     std::forward_list<Microsoft::WRL::ComPtr<IStreamGroupProxy>>::emplace_front<Microsoft::WRL::ComPtr<IStreamGroupProxy> &>(
-      &v58,
+      &v59,
       v18);
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)&TimeSec);
-    std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v79);
-    std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v59);
-    if ( ++v18 == *(__int64 **)v66 )
+    std::vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>::~vector<wil::com_ptr_t<CAudioStream,wil::err_returncode_policy>>((__int64)&v80);
+    std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v60);
+    if ( ++v18 == *(__int64 **)v67 )
     {
-      v15 = v65;
+      v15 = v66;
       goto LABEL_33;
     }
   }
-  v26 = -2147024882;
+  v27 = -2147024882;
   wil::details::in1diag3::Return_Hr(
     retaddr,
     410LL,
     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
     (const char *)0x8007000ELL);
-  std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v59);
-  if ( (_QWORD)v67 )
+  std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)&v60);
+  if ( (_QWORD)v68 )
   {
     std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(
-      (__int64 *)v67,
-      *((__int64 **)&v67 + 1));
-    std::_Deallocate<16,0>((char *)v67, (const struct std::nothrow_t *)((v68 - v67) & 0xFFFFFFFFFFFFFFF8uLL));
-    v67 = 0LL;
+      (__int64 *)v68,
+      *((__int64 **)&v68 + 1));
+    std::_Deallocate<16,0>((char *)v68, (const struct std::nothrow_t *)((v69 - v68) & 0xFFFFFFFFFFFFFFF8uLL));
     v68 = 0LL;
+    v69 = 0LL;
   }
-  if ( (_QWORD)v69 )
+  if ( (_QWORD)v70 )
   {
     std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(
-      (__int64 *)v69,
-      *((__int64 **)&v69 + 1));
-    std::_Deallocate<16,0>((char *)v69, (const struct std::nothrow_t *)((v70 - v69) & 0xFFFFFFFFFFFFFFF8uLL));
-    v69 = 0LL;
+      (__int64 *)v70,
+      *((__int64 **)&v70 + 1));
+    std::_Deallocate<16,0>((char *)v70, (const struct std::nothrow_t *)((v71 - v70) & 0xFFFFFFFFFFFFFFF8uLL));
     v70 = 0LL;
+    v71 = 0LL;
   }
-  std::forward_list<DisplacedStreamGroup>::clear(&v61);
-  v33 = v58;
-  v58 = 0LL;
-  if ( v33 )
+  std::forward_list<DisplacedStreamGroup>::clear(&v62);
+  v34 = v59;
+  v59 = 0LL;
+  if ( v34 )
   {
     do
     {
-      v34 = (__int64 *)*v33;
-      Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v33 + 1);
-      std::_Deallocate<16,0>((char *)v33, (const struct std::nothrow_t *)0x10);
-      v33 = v34;
+      v35 = (__int64 *)*v34;
+      Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v34 + 1);
+      std::_Deallocate<16,0>((char *)v34, (const struct std::nothrow_t *)0x10);
+      v34 = v35;
     }
-    while ( v34 );
+    while ( v35 );
   }
 LABEL_66:
-  std::forward_list<DisplacedStreamGroup>::clear(&v60);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v62);
-  v5 = v26;
+  std::forward_list<DisplacedStreamGroup>::clear(&v61);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v63);
+  v5 = v27;
 LABEL_103:
-  wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v76);
+  wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v77);
   return v5;
 }

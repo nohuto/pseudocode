@@ -44,17 +44,16 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
   __int64 v15; // rdx
   _RTL_RUN_ONCE *DesktopWallpaperHelper; // rax
   const unsigned __int16 *v17; // rdx
-  unsigned int v18; // r9d
-  __int64 *v19; // rax
-  __int64 v22; // [rsp+30h] [rbp-A8h]
-  __int64 *v24; // [rsp+38h] [rbp-A0h]
-  __int64 *v26; // [rsp+50h] [rbp-88h]
-  __int64 v28; // [rsp+58h] [rbp-80h]
+  __int64 *v18; // rax
+  __int64 v21; // [rsp+30h] [rbp-A8h]
+  __int64 v23; // [rsp+38h] [rbp-A0h]
+  __int64 v25; // [rsp+50h] [rbp-88h]
+  __int64 v27; // [rsp+58h] [rbp-80h]
   _BYTE pExceptionObject[48]; // [rsp+70h] [rbp-68h] BYREF
 
   v1 = a1;
   v2 = a1 + 8;
-  v22 = a1 + 8;
+  v21 = a1 + 8;
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -79,12 +78,12 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
       `winrt::resume_background'::`2'::awaitable::await_suspend(v4, (void (*)(void *, void *))v1, v3);
       return;
     case 4:
-      v28 = a1 + 40;
+      v27 = a1 + 40;
       *(_QWORD *)(a1 + 40) = *(_QWORD *)(a1 + 688);
       v6 = (__int64 *)(a1 + 48);
-      v26 = (__int64 *)(a1 + 48);
+      v25 = a1 + 48;
       v7 = (__int64 *)(a1 + 24);
-      v24 = (__int64 *)(a1 + 24);
+      v23 = a1 + 24;
       wil::com_ptr_t<IWeakReference,wil::err_failfast_policy>::try_query<IUnknown>(
         (__int64 *)(a1 + 24),
         (_QWORD *)(a1 + 48));
@@ -111,25 +110,24 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
           catch ( ... )
           {
             DesktopWallpaperHelper = SystemSettings::Personalization::PersonalizePreview::GetDesktopWallpaperHelper(*(_RTL_RUN_ONCE **)(a1 + 744));
-            if ( SystemSettings::Personalization::DesktopWallpaperHelper::GetTranscodedWallpaperPath(
-                   (SystemSettings::Personalization::DesktopWallpaperHelper *)DesktopWallpaperHelper,
-                   v17,
-                   (unsigned __int16 *)(a1 + 96),
-                   v18) >= 0
+            if ( (int)SystemSettings::Personalization::DesktopWallpaperHelper::GetTranscodedWallpaperPath(
+                        (SystemSettings::Personalization::DesktopWallpaperHelper *)DesktopWallpaperHelper,
+                        v17,
+                        (unsigned __int16 *)(a1 + 96)) >= 0
               && PathFileExistsW((LPCWSTR)(a1 + 96)) )
             {
-              v19 = anonymous_namespace_::LoadPreviewThumbnail(
+              v18 = anonymous_namespace_::LoadPreviewThumbnail(
                       (SystemSettings::Personalization *)(a1 + 624),
                       (const WCHAR *)(a1 + 96),
                       *(_QWORD *)(a1 + 784));
-              winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 56), v19);
+              winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 56), v18);
               _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)(a1 + 624));
               *(_BYTE *)(a1 + 64) = 1;
-              v7 = v24;
+              v7 = (__int64 *)v23;
               v9 = v1 + 64;
               v8 = (_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)(v1 + 56);
-              v6 = v26;
-              v2 = v22;
+              v6 = (__int64 *)v25;
+              v2 = v21;
               v1 = a1;
               goto LABEL_10;
             }
@@ -150,7 +148,7 @@ void __fastcall SystemSettings::Personalization::PersonalizePreview::LoadPreview
         }
 LABEL_10:
         *(_QWORD *)(v1 + 648) = *(_QWORD *)(v2 + 736);
-        *(_QWORD *)(v1 + 656) = v28;
+        *(_QWORD *)(v1 + 656) = v27;
         *(_QWORD *)(v1 + 664) = v8;
         *(_QWORD *)(v1 + 672) = v9;
         if ( lambda_293c2385fd278731afa2f49593fd6e2c_::operator()(v1 + 648) )

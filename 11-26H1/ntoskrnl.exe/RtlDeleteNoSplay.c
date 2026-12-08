@@ -26,7 +26,7 @@ void __stdcall RtlDeleteNoSplay(PRTL_SPLAY_LINKS Links, PRTL_SPLAY_LINKS *Root)
     {
       *Root = v9;
     }
-    SwapSplayLinks((__int64 *)v9, (__int64 *)Links);
+    SwapSplayLinks(v9, Links);
   }
   LeftChild = Links->LeftChild;
   if ( LeftChild || (LeftChild = Links->RightChild) != 0LL )

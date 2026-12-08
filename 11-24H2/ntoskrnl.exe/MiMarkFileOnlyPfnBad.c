@@ -20,7 +20,7 @@ __int64 __fastcall MiMarkFileOnlyPfnBad(ULONG_PTR BugCheckParameter2, unsigned i
   _QWORD *Pool; // rsi
   char v5; // di
   unsigned __int8 v6; // dl
-  __int64 v7; // rcx
+  ULONG_PTR v7; // rcx
   int v9; // [rsp+40h] [rbp+8h]
 
   Pool = MiAllocatePool(0x40uLL, 0x20uLL, 1816291661);

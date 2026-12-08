@@ -40,7 +40,7 @@ __int64 __fastcall ObCreateObjectTypeEx(PCUNICODE_STRING SourceString, _DWORD *S
   unsigned int v13; // ecx
   __int16 v15; // ax
   unsigned int v17; // edi
-  _BYTE *v18; // rbx
+  struct _OBJECT_TYPE *v18; // rbx
   UNICODE_STRING v19; // xmm6
   __int128 v20; // xmm0
   __int128 v21; // xmm1
@@ -56,7 +56,7 @@ __int64 __fastcall ObCreateObjectTypeEx(PCUNICODE_STRING SourceString, _DWORD *S
   int v31; // r15d
   ULONG v32; // r8d
   wchar_t *v33; // rdx
-  unsigned __int16 v34; // r13
+  __int64 v34; // r13
   PVOID Pool2; // rax
   PVOID v36; // r13
   char *v37; // r8
@@ -157,13 +157,13 @@ LABEL_24:
   }
   DestinationString_8.MaximumLength = SourceString->MaximumLength;
   RtlCopyUnicodeString(&DestinationString_8, SourceString);
-  v18 = ObpTypeObjectType;
+  v18 = (struct _OBJECT_TYPE *)ObpTypeObjectType;
   v19 = DestinationString_8;
   if ( !ObpTypeObjectType )
   {
     v20 = *(_OWORD *)Src;
     v68 = 2;
-    v18 = v66;
+    v18 = (struct _OBJECT_TYPE *)v66;
     v21 = *((_OWORD *)Src + 1);
     v77 = 1416258127;
     v69 = v20;
@@ -184,9 +184,9 @@ LABEL_24:
   }
   memset_0(&v61, 0, 0x40uLL);
   LODWORD(v61) = 16;
-  *(_QWORD *)((char *)&v62 + 4) = *((_QWORD *)v18 + 13);
+  *(_QWORD *)((char *)&v62 + 4) = *(_QWORD *)&v18->TypeInfo.DefaultPagedPoolCharge;
   HIDWORD(v62) = 2048;
-  inited = ObpAllocateObject(&v61, 0, (__int64)v18, &DestinationString_8, 224, &DestinationString, 0LL);
+  inited = ObpAllocateObject(&v61, 0, v18, &DestinationString_8, 224, &DestinationString, 0LL);
   if ( inited < 0 )
   {
     ObpReleaseLookupContext((__int64)&P_8);
@@ -218,14 +218,14 @@ LABEL_24:
     v50 = 1;
     BytesInMultiByteString = 0;
     RtlUnicodeToMultiByteSize(&BytesInMultiByteString, v33, v32);
-    v34 = ((BytesInMultiByteString + 3) & 0xFFFC) + 1;
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v34, 'nTbO');
+    v34 = (unsigned __int16)(((BytesInMultiByteString + 3) & 0xFFFC) + 1);
+    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned __int16)v34, 'nTbO');
     v59 = Pool2;
     if ( !Pool2 )
     {
       goto LABEL_45;
     }
-    memset_0(Pool2, 0, v34);
+    memset_0(Pool2, 0, (unsigned __int16)v34);
     *(_QWORD *)&v58.Length = 0LL;
     v58.MaximumLength = v34;
     v36 = v59;

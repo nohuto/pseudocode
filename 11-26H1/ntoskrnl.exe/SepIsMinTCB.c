@@ -22,7 +22,7 @@ __int64 __fastcall SepIsMinTCB(
         char *a6,
         unsigned __int8 *a7)
 {
-  PESILO CurrentServerSilo; // rax
+  _EJOB *CurrentServerSilo; // rax
   volatile signed __int64 *ServerSiloGlobals; // rsi
   __int16 v13; // bp
   unsigned int v14; // ecx
@@ -44,7 +44,7 @@ __int64 __fastcall SepIsMinTCB(
 
   String1 = 0LL;
   CurrentServerSilo = PsGetCurrentServerSilo();
-  ServerSiloGlobals = (volatile signed __int64 *)PsGetServerSiloGlobals((__int64)CurrentServerSilo);
+  ServerSiloGlobals = (volatile signed __int64 *)PsGetServerSiloGlobals(CurrentServerSilo);
   if ( !_InterlockedCompareExchange64(ServerSiloGlobals + 96, 0LL, 0LL) )
   {
     v15 = SepSetSystemPaths((__int64)(ServerSiloGlobals + 92));

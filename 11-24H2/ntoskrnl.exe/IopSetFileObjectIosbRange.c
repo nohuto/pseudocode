@@ -194,7 +194,7 @@ LABEL_59:
   Pool2[5] = 0LL;
   ObfReferenceObjectWithTag(Process, 'pCoI');
   v3[4] = Process;
-  v4 = IopAllocateFileObjectExtension(a1, &v23, 0);
+  v4 = IopAllocateFileObjectExtension((PFILE_OBJECT)a1, &v23, 0);
   if ( v4 < 0 )
   {
 LABEL_57:

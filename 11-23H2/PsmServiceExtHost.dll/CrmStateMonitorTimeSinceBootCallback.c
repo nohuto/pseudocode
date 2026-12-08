@@ -32,11 +32,11 @@ void __fastcall CrmStateMonitorTimeSinceBootCallback(
   *(_RTL_SRWLOCK *)Context[5].Ptr = Context[8];
   for ( i = (_RTL_SRWLOCK *)Context[3].Ptr; i != &Context[3]; i = (_RTL_SRWLOCK *)i->Ptr )
   {
-    ((void (__fastcall *)(_RTL_SRWLOCK *, _QWORD, _RTL_SRWLOCK *))i[-1].Ptr)(&i[-1], LODWORD(Context->Ptr), &Context[8]);
+    ((void (__fastcall *)(_RTL_SRWLOCK *, _QWORD, _RTL_SRWLOCK *))i[-1].Ptr)(&i[-1], LODWORD(Context->Ptr), Context + 8);
   }
   LODWORD(Context[2].Ptr) = 0;
   RtlReleaseSRWLockExclusive(Context + 1);
-  CrmLogStateMonitorStateSet((int *)Context, (__int64)v13);
+  CrmLogStateMonitorStateSet(Context, (__int64)v13);
   v7 = SystemInformation[0];
   v8 = SystemInformation[1];
   v9 = 20000000 * (__int64)v5->Ptr;

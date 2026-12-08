@@ -10,5 +10,5 @@
 void __fastcall CISFBand::_ReleaseMenuPopup(CISFBand *this, struct IMenuPopup **a2)
 {
   IUnknown_SetSite((IUnknown *)*a2, 0LL);
-  SafeRelease<IViewSettings>((__int64 *)a2);
+  SafeRelease<IViewSettings>((IUnknown *)a2);
 }

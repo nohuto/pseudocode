@@ -25,11 +25,13 @@ __int64 __fastcall AutoGameProfile::_Tokenize(char *a1, const wchar_t *a2, __int
   __int64 *v18; // rcx
   __int64 v19; // rdx
   __int64 *v20; // rcx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   wchar_t *String; // [rsp+20h] [rbp-38h] BYREF
   wchar_t *Context; // [rsp+28h] [rbp-30h] BYREF
-  wchar_t *v23; // [rsp+30h] [rbp-28h] BYREF
+  wchar_t *v25; // [rsp+30h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  int v25; // [rsp+78h] [rbp+20h] BYREF
+  int v27; // [rsp+78h] [rbp+20h] BYREF
 
   wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
     &String,
@@ -44,16 +46,16 @@ __int64 __fastcall AutoGameProfile::_Tokenize(char *a1, const wchar_t *a2, __int
     {
       for ( i = 0; ; ++i )
       {
-        v25 = i;
-        v23 = v9;
+        v27 = i;
+        v25 = v9;
         v13 = a3[7];
         if ( !v13 )
         {
           std::_Xbad_function_call();
           __debugbreak();
-          return AutoGameProfile::_Tokenize_::_1_::dtor_0();
+          return AutoGameProfile::_Tokenize_::_1_::dtor_0(v22, v21);
         }
-        v14 = (*(__int64 (__fastcall **)(__int64, wchar_t **, int *))(*(_QWORD *)v13 + 16LL))(v13, &v23, &v25);
+        v14 = (*(__int64 (__fastcall **)(__int64, wchar_t **, int *))(*(_QWORD *)v13 + 16LL))(v13, &v25, &v27);
         if ( v14 < 0 )
         {
           break;

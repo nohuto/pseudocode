@@ -35,102 +35,100 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
 {
   volatile signed __int32 **v2; // rax
   signed int v3; // eax
-  __int64 *v4; // rax
-  volatile signed __int32 *v5; // rbx
-  __int64 *v6; // rax
+  RTL_SRWLOCK *v4; // rax
+  void **Ptr; // rbx
+  RTL_SRWLOCK *v6; // rax
   const struct winrt::hstring *v7; // rbx
   _QWORD *v8; // rax
   __int64 *v9; // rax
-  _DWORD *v10; // rax
-  _DWORD *v11; // [rsp+20h] [rbp-39h] BYREF
-  volatile signed __int32 *v12; // [rsp+28h] [rbp-31h] BYREF
-  __int128 Src; // [rsp+30h] [rbp-29h] BYREF
-  volatile signed __int32 *v14; // [rsp+40h] [rbp-19h] BYREF
-  unsigned int v15; // [rsp+48h] [rbp-11h] BYREF
-  __int128 v16; // [rsp+50h] [rbp-9h]
-  _BYTE v17[56]; // [rsp+60h] [rbp+7h] BYREF
-  __int64 v18[3]; // [rsp+98h] [rbp+3Fh] BYREF
-  volatile signed __int32 *v19; // [rsp+C8h] [rbp+6Fh] BYREF
-  volatile signed __int32 *v20; // [rsp+D0h] [rbp+77h] BYREF
-  _DWORD *v21; // [rsp+D8h] [rbp+7Fh] BYREF
+  IUnknownVtbl *v10; // rax
+  IUnknownVtbl *v11; // [rsp+20h] [rbp-39h] BYREF
+  RECT v12; // [rsp+28h] [rbp-31h] BYREF
+  unsigned __int64 v13; // [rsp+38h] [rbp-21h]
+  RECT v14[2]; // [rsp+40h] [rbp-19h] BYREF
+  _BYTE v15[56]; // [rsp+60h] [rbp+7h] BYREF
+  __int64 v16[3]; // [rsp+98h] [rbp+3Fh] BYREF
+  RTL_SRWLOCK v17; // [rsp+C8h] [rbp+6Fh] BYREF
+  RTL_SRWLOCK v18; // [rsp+D0h] [rbp+77h] BYREF
+  struct IUnknown v19; // [rsp+D8h] [rbp+7Fh] BYREF
 
-  v20 = 0LL;
-  v2 = tip2::tip_test<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::ensure_data(&v20);
-  tip2::details::shared_data<1,0,0>::start((__int64)(*v2 + 2), &Src);
+  v18.Ptr = 0LL;
+  v2 = tip2::tip_test<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::ensure_data((volatile signed __int32 **)&v18);
+  tip2::details::shared_data<1,0,0>::start((__int64)(*v2 + 2), (GUID *)&v12.right);
   tip2::test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-    (struct wil::details::IFailureCallback *)v17,
-    (__int64 *)&v20);
-  wil::com_ptr_t<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>,wil::err_returncode_policy>(&v20);
+    (struct wil::details::IFailureCallback *)v15,
+    (__int64 *)&v18);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v18);
   v11 = 0LL;
-  v15 = 0;
-  v16 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, _DWORD **))(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData
-                                                     + 64LL))(
+  v14[0].right = 0;
+  v14[1] = 0LL;
+  v3 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl **))(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData
+                                                           + 64LL))(
          winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData,
          &v11);
-  winrt::check_hresult((signed int *)&v19, v3, &v15);
-  v21 = v11;
-  if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v21) )
+  winrt::check_hresult((signed int *)&v17, v3, (unsigned int *)&v14[0].right);
+  v19.lpVtbl = v11;
+  if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v19) )
   {
     winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::UI::Shell::WindowTabView>,winrt::Windows::Internal::UI::Shell::WindowTabView>::GetAt(
-      (__int64 *)&v21,
-      (winrt *)&v19,
+      (__int64 *)&v19,
+      (winrt *)&v17,
       0);
     tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-      (__int64 *)&v20,
-      v18);
-    v4 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-           (__int64 *)&v19,
-           &v12);
-    v5 = v20;
-    winrt::hstring::operator std::basic_string_view<unsigned short>(v4, &Src);
-    std::wstring::assign((void **)v5 + 34, (void *)Src, *((unsigned __int64 *)&Src + 1));
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
-    v6 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-           (__int64 *)&v19,
-           &v12);
-    winrt::hstring::operator std::basic_string_view<unsigned short>(v6, &Src);
-    std::wstring::assign((void **)v5 + 38, (void *)Src, *((unsigned __int64 *)&Src + 1));
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
-    tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::close(&v20);
+      &v18,
+      v16);
+    v4 = (RTL_SRWLOCK *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                          &v17,
+                          &v12);
+    Ptr = (void **)v18.Ptr;
+    winrt::hstring::operator std::basic_string_view<unsigned short>(v4, (HSTRING_HEADER *)&v12.right);
+    std::wstring::assign(Ptr + 34, *(void **)&v12.right, v13);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12);
+    v6 = (RTL_SRWLOCK *)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
+                          &v17,
+                          &v12);
+    winrt::hstring::operator std::basic_string_view<unsigned short>(v6, (HSTRING_HEADER *)&v12.right);
+    std::wstring::assign(Ptr + 38, *(void **)&v12.right, v13);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12);
+    tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::close((volatile signed __int32 **)&v18);
     v7 = (const struct winrt::hstring *)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                                          (__int64 *)&v19,
-                                          &Src);
+                                          &v17,
+                                          &v12.right);
     v8 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-           (__int64 *)&v19,
-           &v14);
+           &v17,
+           v14);
     v9 = (__int64 *)winrt::make<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::hstring,winrt::hstring>(
                       (unsigned __int64 *)&v11,
                       (__int64)v8,
                       v7);
     winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::LaunchRemoteSystemSettingsAsync(&v12, v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&Src);
-    v10 = operator new(24LL);
-    *(_QWORD *)&Src = v10;
-    v10[2] = 1;
-    *((_QWORD *)v10 + 2) = this;
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v14);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12.right);
+    v10 = (IUnknownVtbl *)operator new(24LL);
+    *(_QWORD *)&v12.right = v10;
+    LODWORD(v10->AddRef) = 1;
+    v10->Release = (ULONG (__cdecl *)(IUnknown *))this;
     _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-    *(_QWORD *)v10 = off_1807D5CC0;
+    v10->QueryInterface = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))off_1807D5CC0;
     v11 = v10;
     winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>,winrt::WindowsUdk::UI::StartScreen::TileCollection>::Completed(
-      (__int64 *)&v12,
+      (__int64 *)&v12.left,
       (__int64 *)&v11);
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v11);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
-    tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(&v20);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v19);
+    tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>((volatile signed __int32 **)&v18);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
   }
   else
   {
     tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-      (__int64 *)&v19,
-      v18);
-    *((_BYTE *)v19 + 337) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(&v19);
-    tip2::details::shared_data<1,0,0>::complete_without_lock(v18[0] + 8);
+      &v17,
+      v16);
+    *((_BYTE *)v17.Ptr + 337) = 1;
+    tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>((volatile signed __int32 **)&v17);
+    tip2::details::shared_data<1,0,0>::complete_without_lock(v16[0] + 8);
   }
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
-  tip2::test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>((__int64)v17);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v19);
+  tip2::test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>((__int64)v15);
 }

@@ -176,7 +176,7 @@ LABEL_6:
       *(_DWORD *)(v3 + 12) |= 1u;
       v18 = PoRegisterForEffectivePowerModeNotifications(
               2u,
-              DlrmEffectivePowerModeCallback,
+              (PPO_EFFECTIVE_POWER_MODE_CALLBACK)DlrmEffectivePowerModeCallback,
               *(PVOID *)(a1 + 6224),
               (PO_EPM_HANDLE *)(v3 + 64),
               *(PDEVICE_OBJECT *)(a1 + 8));

@@ -91,7 +91,7 @@ ULONG __stdcall KeRemoveQueueEx(
   unsigned __int8 v62; // bl
   struct _LIST_ENTRY *v63; // rcx
   struct _LIST_ENTRY *v64; // rax
-  unsigned int v65; // [rsp+30h] [rbp-68h] BYREF
+  _KSCHEDULING_GROUP_POLICY v65; // [rsp+30h] [rbp-68h] BYREF
   struct _SINGLE_LIST_ENTRY v66; // [rsp+38h] [rbp-60h] BYREF
   LONGLONG v67; // [rsp+40h] [rbp-58h]
   struct _SINGLE_LIST_ENTRY v68[2]; // [rsp+48h] [rbp-50h] BYREF
@@ -128,7 +128,7 @@ ULONG __stdcall KeRemoveQueueEx(
     CurrentThread->WaitIrql = CurrentIrql;
     v11 = 0;
   }
-  KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+  KiRcuCheckQuiescent(KeGetCurrentPrcb());
   if ( Timeout )
   {
     if ( Timeout->HighPart < 0 )
@@ -155,7 +155,7 @@ ULONG __stdcall KeRemoveQueueEx(
   {
     if ( Queue->Header.SignalState && Queue->CurrentCount <= Queue->MaximumCount )
     {
-      v65 = 0;
+      v65.Value = 0;
       while ( _interlockedbittestandset(&Queue->Header.Lock, 7u) )
       {
         do
@@ -207,7 +207,7 @@ ULONG __stdcall KeRemoveQueueEx(
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)&BugCheckParameter2);
+                KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter2);
               }
               while ( CurrentThread->ThreadLock );
             }
@@ -325,7 +325,7 @@ LABEL_102:
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&BugCheckParameter2);
+            KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter2);
           }
           while ( CurrentThread->ThreadLock );
         }
@@ -358,7 +358,7 @@ LABEL_109:
   }
 LABEL_10:
   v14 = v71;
-  v65 = v70;
+  v65.Value = v70;
   while ( 1 )
   {
     v15 = CurrentThread->WaitIrql;
@@ -419,9 +419,9 @@ LABEL_10:
     if ( v14 )
     {
       v24 = CurrentThread->Alerted;
-      if ( _bittest(&v24, v65) )
+      if ( _bittest(&v24, v65.Value) )
       {
-        v24 &= ~(1 << v65);
+        v24 &= ~(1 << SLOBYTE(v65.Value));
       }
       else
       {
@@ -495,7 +495,7 @@ LABEL_45:
       p_QueueListEntry = &CurrentThread->QueueListEntry;
       if ( v26 )
       {
-        KiActivateWaiterQueueWithNoLocks((__int64)CurrentThread, v26, &CurrentThread->QueueListEntry.Flink);
+        KiActivateWaiterQueueWithNoLocks(CurrentThread, v26, &CurrentThread->QueueListEntry.Flink);
       }
       CurrentThread->Queue = (_DISPATCHER_HEADER *volatile)v20;
       _InterlockedIncrement((volatile signed __int32 *)(v20 + 40));

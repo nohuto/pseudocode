@@ -21,12 +21,12 @@ __int64 __fastcall DragViewEventSource::DragLeave(RTL_SRWLOCK *this, struct IDra
   int OperationId; // eax
   unsigned int v5; // edi
   int v7; // eax
-  __int64 Ptr; // rbx
+  PVOID Ptr; // rbx
   unsigned int v9; // [rsp+20h] [rbp-60h] BYREF
   struct IDragDropArgsPriv *v10; // [rsp+28h] [rbp-58h] BYREF
   int v11; // [rsp+30h] [rbp-50h] BYREF
   __int64 v12; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v13; // [rsp+40h] [rbp-40h] BYREF
+  PVOID v13; // [rsp+40h] [rbp-40h] BYREF
   RTL_SRWLOCK *v14[3]; // [rsp+48h] [rbp-38h] BYREF
   char v15; // [rsp+60h] [rbp-20h]
   struct _GUID v16; // [rsp+68h] [rbp-18h] BYREF
@@ -70,15 +70,15 @@ __int64 __fastcall DragViewEventSource::DragLeave(RTL_SRWLOCK *this, struct IDra
       return v5;
     }
     wil::AcquireSRWLockExclusive(v14, this + 9);
-    Ptr = (__int64)this[6].Ptr;
+    Ptr = this[6].Ptr;
     v13 = Ptr;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v13);
     v5 = -2147023728;
     if ( Ptr )
     {
-      v5 = (*(__int64 (__fastcall **)(__int64, struct _GUID *, __int64))(*(_QWORD *)Ptr + 40LL))(Ptr, &v16, v12);
+      v5 = (*(__int64 (__fastcall **)(PVOID, struct _GUID *, __int64))(*(_QWORD *)Ptr + 40LL))(Ptr, &v16, v12);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v14);
     if ( (v5 & 0x80000000) != 0 )
     {

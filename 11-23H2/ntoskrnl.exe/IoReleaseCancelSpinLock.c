@@ -17,7 +17,7 @@ void __stdcall IoReleaseCancelSpinLock(KIRQL Irql)
   bool v6; // zf
 
   v1 = Irql;
-  KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 112);
+  KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 112));
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();

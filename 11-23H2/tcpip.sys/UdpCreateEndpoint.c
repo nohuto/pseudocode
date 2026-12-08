@@ -38,7 +38,7 @@ __int64 __fastcall UdpCreateEndpoint(
   __int64 v14; // rcx
   char *Pool2; // rdi
   __int64 v16; // r9
-  PVOID ClientProcess; // rax
+  void *ClientProcess; // rax
   _KTHREAD *v18; // r13
   struct _KTHREAD *CurrentThread; // rcx
   int ProcessObjectCompartmentId; // eax
@@ -108,7 +108,7 @@ __int64 __fastcall UdpCreateEndpoint(
     _InterlockedAdd(dword_1C0221598, 1u);
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  v12 = *((_QWORD *)&UdpInetTransport + v10 + 59);
+  v12 = UdpInetTransport[v10 + 59];
   if ( v12 )
   {
     v13 = *(_QWORD *)(v12 + 16);
@@ -157,7 +157,7 @@ __int64 __fastcall UdpCreateEndpoint(
     }
     else
     {
-      ClientProcess = (PVOID)InetGetClientProcess();
+      ClientProcess = (void *)InetGetClientProcess();
     }
     *((_QWORD *)Pool2 + 5) = ClientProcess;
     ObfReferenceObject(ClientProcess);

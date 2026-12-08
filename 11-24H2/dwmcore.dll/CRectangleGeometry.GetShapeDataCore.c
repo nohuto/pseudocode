@@ -80,7 +80,7 @@ __int64 __fastcall CRectangleGeometry::GetShapeDataCore(
   LPVOID v53; // rbx
   _QWORD *v54; // rax
   void *v55; // rcx
-  CPolygonShape *v56; // rcx
+  CRectanglesShape *v56; // rcx
   unsigned __int64 v57; // r14
   _OWORD *v58; // r11
   unsigned __int64 v59; // rax

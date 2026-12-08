@@ -31,7 +31,7 @@ void __fastcall KeyboardHosting::SystemEnvironmentObserver::Unregister(
     (HWINEVENTHOOK *)this + 13,
     0LL);
   wil::details::unique_storage<wil::details::resource_policy<void *,int (void *),&int UnregisterWaitUntilOOBECompleted(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::reset(
-    (__int64 *)this + 11,
+    (struct IInspectable *)this + 11,
     0LL);
   wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::reset(
     (wil::details::registry_watcher_state **)this + 9,

@@ -22,7 +22,7 @@
 void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *ExceptionRecord)
 {
   int ExceptionCode; // eax
-  __int64 v5; // rcx
+  ULONG64 CfgBitMap; // rcx
   unsigned __int64 v6; // rbp
   void *v7; // r14
   PVOID v8; // rbp
@@ -44,7 +44,9 @@ void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RE
   if ( !ExceptionRecord )
   {
 LABEL_23:
-    if ( !qword_1801E0508 || (byte_1801E04EC & 1) != 0 || RtlGuardIsValidStackPointer(ContextRecord->Rsp) )
+    if ( !LdrSystemDllInitBlock.CfgBitMap
+      || (LdrSystemDllInitBlock.Flags & 1) != 0
+      || RtlGuardIsValidStackPointer(ContextRecord->Rsp) )
     {
       goto LABEL_26;
     }
@@ -69,7 +71,7 @@ LABEL_23:
     }
     else if ( ExceptionCode == -1073741785 )
     {
-      if ( (((unsigned __int64)qword_1801E04F8 >> 60) & 3) != 1 )
+      if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
       {
         Key = 0;
         if ( LdrControlFlowGuardEnforced() )
@@ -114,25 +116,25 @@ LABEL_23:
     }
     goto LABEL_23;
   }
-  v5 = qword_1801E0508;
+  CfgBitMap = LdrSystemDllInitBlock.CfgBitMap;
   v6 = ExceptionRecord->ExceptionInformation[0];
-  if ( qword_1801E0508 && (byte_1801E04EC & 1) == 0 )
+  if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
   {
     if ( RtlGuardIsValidStackPointer(*(_QWORD *)(v6 + 16)) )
     {
-      v5 = qword_1801E0508;
+      CfgBitMap = LdrSystemDllInitBlock.CfgBitMap;
       goto LABEL_7;
     }
 LABEL_45:
     __fastfail(0xDu);
   }
 LABEL_7:
-  if ( (((unsigned __int64)qword_1801E04F8 >> 60) & 3) != 1 )
+  if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
   {
     Key = 0;
-    if ( v5 )
+    if ( CfgBitMap )
     {
-      if ( (byte_1801E04EC & 1) == 0 )
+      if ( (LdrSystemDllInitBlock.Flags & 1) == 0 )
       {
         v7 = *(void **)(v6 + 80);
         v8 = (PVOID)*((_QWORD *)&xmmword_1801DD450 + 1);

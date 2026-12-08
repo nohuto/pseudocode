@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::factory_cache_entry<winrt::Windows::System::Disp
         __int64 a2,
         void (__fastcall **a3)(__int64, __int64 *))
 {
-  void (__fastcall ***v6)(_QWORD, _QWORD, _QWORD); // [rsp+20h] [rbp-39h] BYREF
+  void (__fastcall ***v6)(_QWORD, __int64 *, __int64 *); // [rsp+20h] [rbp-39h] BYREF
   signed int v7; // [rsp+28h] [rbp-31h] BYREF
   __int64 v8; // [rsp+30h] [rbp-29h] BYREF
   void (__fastcall ***v9)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-21h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall winrt::impl::factory_cache_entry<winrt::Windows::System::Disp
     (__int64)&winrt::impl::guid_v<winrt::Windows::System::IDispatcherQueueStatics>,
     (__int64)&v9);
   winrt::check_hresult(&v10, v7, &v12);
-  v6 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v9;
+  v6 = v9;
   if ( v9 && (v15 = 0LL, (**v9)(v9, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v15), (v8 = v15) != 0) )
   {
     winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v8);

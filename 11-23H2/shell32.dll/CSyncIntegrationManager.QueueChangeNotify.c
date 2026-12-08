@@ -20,9 +20,9 @@ __int64 __fastcall CSyncIntegrationManager::QueueChangeNotify(
   signed int LastError; // eax
   DWORD v7; // [rsp+20h] [rbp-18h] BYREF
   void *v8; // [rsp+28h] [rbp-10h]
-  __int64 (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp+8h] BYREF
+  struct ISyncStatusCacheEntry *v9; // [rsp+40h] [rbp+8h] BYREF
 
-  v9 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+  v9 = a2;
   v3 = -2147467259;
   Microsoft::WRL::ComPtr<Windows::UI::ViewManagement::IActivationViewSwitcher>::InternalAddRef((__int64 *)&v9);
   v4 = (void *)*((_QWORD *)this + 21);
@@ -30,7 +30,7 @@ __int64 __fastcall CSyncIntegrationManager::QueueChangeNotify(
   v7 = WaitForSingleObjectEx(v4, 0x1F4u, 0);
   if ( Microsoft::WRL::Wrappers::Details::SyncLockWithStatusT<Microsoft::WRL::Wrappers::HandleTraits::MutexTraits>::IsLocked((__int64)&v7) )
   {
-    v3 = AddEntryToArray((_QWORD *)this + 11, &v9);
+    v3 = AddEntryToArray((_QWORD *)this + 11, (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v9);
     if ( !ReleaseMutex(v4) )
     {
       LastError = GetLastError();

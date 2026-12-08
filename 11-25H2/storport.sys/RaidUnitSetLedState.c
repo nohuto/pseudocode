@@ -16,7 +16,7 @@ NTSTATUS __fastcall RaidUnitSetLedState(__int64 a1, __int64 a2)
   int v3; // ebx
   __int64 v4; // rsi
   unsigned int v7; // eax
-  int v9; // r14d
+  NTSTATUS v9; // r14d
   __int64 v10; // rdx
   int v11; // ecx
   int v12; // ecx
@@ -83,7 +83,7 @@ NTSTATUS __fastcall RaidUnitSetLedState(__int64 a1, __int64 a2)
   }
   else
   {
-    v9 = -1073741811;
+    v9 = STATUS_INVALID_PARAMETER;
   }
   v15 = StorEtwLoggingEnabled == 0;
   *(_BYTE *)(a2 + 141) = -84;

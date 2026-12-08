@@ -47,7 +47,7 @@ __int64 __fastcall CApplicationTargetingTracker::HandleActivation(
     v11 = (__int64 *)(a1 + 32);
 LABEL_16:
     *(_DWORD *)(a1 + 24) = v9;
-    Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(v11, (__int64)a4);
+    Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(v11, a4);
     goto LABEL_8;
   }
   if ( v9 == 1 )

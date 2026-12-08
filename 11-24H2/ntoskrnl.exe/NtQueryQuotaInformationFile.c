@@ -322,7 +322,7 @@ LABEL_72:
     KeInitializeEvent(v40, SynchronizationEvent, 0);
     v55[0] = 0;
   }
-  IopResetEvent((__int64)v32);
+  IopResetEvent(v32);
   DeviceObject = IoGetRelatedDeviceObject(v32);
   v41 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
   Irp = v41;

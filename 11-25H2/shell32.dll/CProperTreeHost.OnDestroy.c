@@ -39,8 +39,8 @@ void __fastcall CProperTreeHost::OnDestroy(CProperTreeHost *this)
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 52) + 16LL))(*((_QWORD *)this + 52));
     *((_QWORD *)this + 52) = 0LL;
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 69);
-  SafeRelease<IViewSettings>((__int64 *)this + 70);
+  SafeRelease<IViewSettings>((IUnknown *)this + 69);
+  SafeRelease<IViewSettings>((IUnknown *)this + 70);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 62);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 72);
   *((_BYTE *)this + 424) = 1;

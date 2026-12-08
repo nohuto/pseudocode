@@ -12,12 +12,12 @@
 __int64 __fastcall PspRemoveEnclaveThreadWait(__int64 a1, __int64 *a2, unsigned int a3)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v4; // rsi
+  _EX_RUNDOWN_REF *v4; // rsi
   __int64 v7; // rcx
   __int64 **v8; // rax
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (volatile signed __int64 *)(a1 + 112);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 112);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 112), 0);
   v7 = *a2;
@@ -34,7 +34,7 @@ __int64 __fastcall PspRemoveEnclaveThreadWait(__int64 a1, __int64 *a2, unsigned 
   {
     a3 = *((_DWORD *)a2 + 10);
   }
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

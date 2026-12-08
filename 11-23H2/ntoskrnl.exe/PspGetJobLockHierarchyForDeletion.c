@@ -15,7 +15,7 @@ int __fastcall PspGetJobLockHierarchyForDeletion(__int64 a1, __int64 a2)
   __int64 v7; // rax
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobAssignment((__int64)CurrentThread);
+  PspLockJobAssignment(CurrentThread);
   v5 = *(_QWORD *)(a1 + 1288);
   v6 = 0;
   if ( v5 )
@@ -28,5 +28,5 @@ int __fastcall PspGetJobLockHierarchyForDeletion(__int64 a1, __int64 a2)
   *(_QWORD *)(a2 + 8 * v7 + 8) = a1;
   *(_BYTE *)(a2 + 8 * v7 + 16) = 0;
   *(_DWORD *)a2 = v6 + 1;
-  return PspUnlockJobAssignment((__int64)CurrentThread);
+  return PspUnlockJobAssignment(CurrentThread);
 }

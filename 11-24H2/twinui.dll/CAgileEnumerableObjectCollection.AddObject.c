@@ -20,7 +20,7 @@ __int64 __fastcall CAgileEnumerableObjectCollection::AddObject(
         struct IUnknown *a2)
 {
   __int64 v3; // rsi
-  volatile signed __int32 *v4; // r14
+  struct IUnknown *v4; // r14
   char v5; // bp
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int v7; // eax
@@ -62,7 +62,7 @@ LABEL_42:
   if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
   {
     v7 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface(
-           (__int64)a2,
+           a2,
            &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
            &v28);
   }
@@ -77,7 +77,7 @@ LABEL_42:
   {
     v5 = 0;
     BYTE8(v25) = 0;
-    v4 = (volatile signed __int32 *)a2;
+    v4 = a2;
     *(_QWORD *)&v25 = a2;
     ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
     v23 = v28;
@@ -109,7 +109,7 @@ LABEL_42:
     }
     else
     {
-      v4 = v10;
+      v4 = (struct IUnknown *)v10;
       *(_QWORD *)&v25 = v10;
       v5 = 1;
       BYTE8(v25) = 1;
@@ -230,11 +230,11 @@ LABEL_27:
 LABEL_32:
   if ( v5 )
   {
-    XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release(v4);
+    XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release((volatile signed __int32 *)v4);
   }
   else if ( v4 )
   {
-    (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v4 + 16LL))(v4);
+    ((void (__fastcall *)(struct IUnknown *))v4->lpVtbl->Release)(v4);
   }
   return (unsigned int)v11;
 }

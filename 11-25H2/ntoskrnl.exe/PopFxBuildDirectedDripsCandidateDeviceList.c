@@ -19,7 +19,7 @@ __int64 __fastcall PopFxBuildDirectedDripsCandidateDeviceList(_QWORD *a1)
   __int64 *v6; // rax
   __int64 *v7; // rdi
   ULONG_PTR i; // rdi
-  _QWORD *v9; // rcx
+  _QWORD **v9; // rcx
   _QWORD *v10; // rax
 
   a1[1] = a1;
@@ -53,9 +53,9 @@ __int64 __fastcall PopFxBuildDirectedDripsCandidateDeviceList(_QWORD *a1)
     if ( (_InterlockedCompareExchange((volatile signed __int32 *)(i + 864), 0, 0) & 0x40) != 0 )
     {
       PopFxReferenceDevice(i, 3);
-      v9 = (_QWORD *)a1[1];
+      v9 = (_QWORD **)a1[1];
       v10 = (_QWORD *)(i + 912);
-      if ( (_QWORD *)*v9 != a1 )
+      if ( *v9 != a1 )
       {
         __fastfail(3u);
       }

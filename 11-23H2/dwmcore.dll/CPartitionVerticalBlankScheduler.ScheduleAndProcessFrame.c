@@ -152,7 +152,7 @@ __int64 __fastcall CPartitionVerticalBlankScheduler::ScheduleAndProcessFrame(CPa
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Stop,
       v16,
       1u,
@@ -165,7 +165,7 @@ __int64 __fastcall CPartitionVerticalBlankScheduler::ScheduleAndProcessFrame(CPa
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Start,
       v16,
       1u,

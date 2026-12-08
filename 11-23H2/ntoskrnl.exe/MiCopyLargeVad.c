@@ -70,7 +70,7 @@ __int64 __fastcall MiCopyLargeVad(ULONG_PTR a1, __int64 a2, __int64 a3)
   v11 = MiMapUserLargePages(a3, 0, 0, 0LL);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a3 + 40), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a3 + 40));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a3 + 40));
   }
   KeAbPostRelease(a3 + 40);
   KiUnstackDetachProcess((__int64 *)v27, 0);

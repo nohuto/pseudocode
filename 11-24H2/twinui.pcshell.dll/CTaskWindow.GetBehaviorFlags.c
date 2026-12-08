@@ -22,11 +22,10 @@ __int64 __fastcall CTaskWindow::GetBehaviorFlags(HWND *a1)
     {
       PropW = (unsigned int)GetPropW(a1[4], (LPCWSTR)HIWORD(CApplicationManagerUtility::g_pIAMGlobals[13].Ptr));
       v2 = PropW;
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v7 = PropW;
-        WPP_SF_qD(*(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL), v4, v5, a1[4], v7);
+        WPP_SF_qD(WPP_GLOBAL_Control->Logger, v4, v5, a1[4], v7);
       }
     }
   }

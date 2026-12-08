@@ -12,18 +12,18 @@
  *     <none>
  */
 
-bool __fastcall IppIsEphemeralAddressCandidate(int *a1, int *a2)
+bool __fastcall IppIsEphemeralAddressCandidate(int *a1, IN_ADDR *a2)
 {
   bool result; // al
-  int v3; // eax
+  ULONG S_addr; // eax
 
   result = 0;
-  if ( a1 == &Ipv4Global && *(_BYTE *)a2 == 127 )
+  if ( a1 == &Ipv4Global && a2->S_un.S_un_b.s_b1 == 127 )
   {
-    v3 = *a2;
-    if ( *a2 != `IppIsEphemeralAddressCandidate'::`2'::LoopbackBroadcast2
-      && v3 != in4addr_loopback
-      && v3 != `IppIsEphemeralAddressCandidate'::`2'::LoopbackBroadcast1 )
+    S_addr = a2->S_un.S_addr;
+    if ( a2->S_un.S_addr != `IppIsEphemeralAddressCandidate'::`2'::LoopbackBroadcast2
+      && S_addr != in4addr_loopback
+      && S_addr != `IppIsEphemeralAddressCandidate'::`2'::LoopbackBroadcast1 )
     {
       return 1;
     }

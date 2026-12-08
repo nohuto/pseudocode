@@ -38,7 +38,7 @@ NTSTATUS IoRecordIoAttribution(PVOID OpaqueHandle, IO_ATTRIBUTION_INFORMATION *A
         continue;
       }
     }
-    v7 = IopRecordIoAttribution(i, (__int64)AttributionInformation, 0);
+    v7 = IopRecordIoAttribution(i, AttributionInformation, 0);
     if ( v7 < 0 )
     {
       goto LABEL_10;

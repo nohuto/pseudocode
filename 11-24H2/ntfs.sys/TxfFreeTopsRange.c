@@ -8,6 +8,7 @@
  *     NtfsAcquireScbPagingResourceExclusive
  */
 
+// local variable allocation has failed, the output may be wrong!
 BOOLEAN __fastcall TxfFreeTopsRange(__int64 a1, __int64 a2, unsigned __int64 *a3, unsigned int a4, char a5)
 {
   unsigned __int64 v5; // r15

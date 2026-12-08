@@ -52,7 +52,7 @@ __int64 __fastcall PspSiloInitializeUserSharedData(PESILO Silo)
     v4 = MmMapViewInSessionSpace(Section, &MappedBase, &ViewSize);
     if ( v4 >= 0 )
     {
-      ServerSiloGlobals = PsGetServerSiloGlobals((__int64)Silo);
+      ServerSiloGlobals = PsGetServerSiloGlobals(Silo);
       ServerSiloGlobals[161] = MappedBase;
       ServerSiloGlobals[162] = v3;
       v6 = PsAttachSiloToCurrentThread(Silo);

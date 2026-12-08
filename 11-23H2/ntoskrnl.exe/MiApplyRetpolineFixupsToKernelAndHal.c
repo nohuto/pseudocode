@@ -22,17 +22,17 @@ __int64 __fastcall MiApplyRetpolineFixupsToKernelAndHal(__int64 a1)
   unsigned int v6; // esi
   int updated; // ecx
   char *v9; // rbx
-  PIMAGE_NT_HEADERS v10; // rax
+  _IMAGE_NT_HEADERS64 *v10; // rax
   const char *v11; // rax
   unsigned int v12; // edx
   unsigned __int64 v13; // rbx
   __int64 v14; // r12
-  PIMAGE_NT_HEADERS v15; // rbx
+  _IMAGE_NT_HEADERS64 *v15; // rbx
   const char *v16; // rax
   int v17; // esi
   __int64 *v18; // r14
   unsigned int v19; // r13d
-  __int64 v20; // rcx
+  _IMAGE_NT_HEADERS64 *v20; // rcx
   __int64 v21; // rbx
   const char *v22; // rax
   PVOID v23; // r9
@@ -52,7 +52,7 @@ __int64 __fastcall MiApplyRetpolineFixupsToKernelAndHal(__int64 a1)
     && (v26 = v3,
         v9 = *(char **)(v3 + 48),
         v10 = RtlImageNtHeader(v9),
-        v11 = RtlLookupImageSectionByName((__int64)v10, "RETPOL"),
+        v11 = RtlLookupImageSectionByName(v10, "RETPOL"),
         v12 = *((_DWORD *)v11 + 2),
         Base = &v9[*((unsigned int *)v11 + 3)],
         dword_140C65940 = (v12 >> 12) + ((v12 & 0xFFF) != 0),
@@ -76,7 +76,7 @@ __int64 __fastcall MiApplyRetpolineFixupsToKernelAndHal(__int64 a1)
   {
     v14 = v26;
     v15 = RtlImageNtHeader(*(PVOID *)(v26 + 48));
-    v16 = RtlLookupImageSectionByName((__int64)v15, "INITKDBG");
+    v16 = RtlLookupImageSectionByName(v15, "INITKDBG");
     v17 = 0;
     v18 = &v26;
     LODWORD(v28) = *((_DWORD *)v16 + 3);
@@ -85,7 +85,7 @@ __int64 __fastcall MiApplyRetpolineFixupsToKernelAndHal(__int64 a1)
     while ( 1 )
     {
       v29 = v15;
-      v20 = (__int64)v15;
+      v20 = v15;
       v21 = *v18;
       v22 = RtlLookupImageSectionByName(v20, "MINIEX");
       v23 = Base;

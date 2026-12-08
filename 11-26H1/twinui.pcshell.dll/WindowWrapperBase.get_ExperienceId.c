@@ -23,7 +23,7 @@ __int64 __fastcall WindowWrapperBase::get_ExperienceId(WindowWrapperBase *this, 
   v2 = (char *)this - 8;
   (*(void (__fastcall **)(_QWORD, RTL_SRWLOCK **))(**((_QWORD **)this + 34) + 208LL))(*((_QWORD *)this + 34), &v8);
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v7,
+                     (struct tagRECT *)v7,
                      (__int64)v2,
                      (__int64)&v9);
   CurrentThreadId = GetCurrentThreadId();

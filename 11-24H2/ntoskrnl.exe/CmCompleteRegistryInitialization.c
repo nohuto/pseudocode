@@ -91,7 +91,7 @@ __int64 __fastcall CmCompleteRegistryInitialization(__int16 a1)
     PoClearTransitionMarker();
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopThermalStateTransitionContext);
     byte_140F0BE54 = 1;
-    PopReleaseRwLock(&PopThermalStateTransitionContext);
+    PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
     PopQueueWorkItem((__int64)&PopThermalStateTransitionWorkItem, DelayedWorkQueue);
     PopCancelIgnoreBatteryStatusChange();
     *(_QWORD *)(*((_QWORD *)PsGetCurrentServerSiloGlobals() + 128) + 8LL) = 1LL;

@@ -10,7 +10,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection2,IVirtualDesktopCollectionInternal,VirtualDesktopNotificationBase<IVirtualDesktopNotification>,Microsoft::WRL::FtmBase>>(
         char *a1,
-        __int64 a2,
+        GUID *a2,
         void **a3)
 {
   int v3; // eax
@@ -18,44 +18,41 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( !*(_DWORD *)a2 )
+  if ( !a2->Data1 )
   {
-    if ( *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-      && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
     {
       v3 = *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4];
       goto LABEL_5;
     }
 LABEL_6:
     a1 += 8;
-    if ( *(_DWORD *)a2 != 56
-      || *(_DWORD *)(a2 + 4) != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2
-      || *(_DWORD *)(a2 + 8) != *(_DWORD *)GUID_00000038_0000_0000_c000_000000000046.Data4
-      || *(_DWORD *)(a2 + 12) != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data4[4] )
+    if ( a2->Data1 != 56
+      || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000038_0000_0000_c000_000000000046.Data4
+      || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data4[4] )
     {
       v4 = a1 + 8;
-      if ( *(_DWORD *)a2 == -1901624736
-        && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_8ea78260_a133_5dea_a6b2_fb70c9265c04.Data2
-        && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_8ea78260_a133_5dea_a6b2_fb70c9265c04.Data4
-        && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_8ea78260_a133_5dea_a6b2_fb70c9265c04.Data4[4]
-        || (v4 += 8, *(_DWORD *)a2 == 1348183614)
-        && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_505ba63e_e2d2_4612_bf9e_378fc429a542.Data2
-        && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_505ba63e_e2d2_4612_bf9e_378fc429a542.Data4
-        && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_505ba63e_e2d2_4612_bf9e_378fc429a542.Data4[4]
-        || (v4 += 8, *(_DWORD *)a2 == -1176114867)
-        && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade.Data2
-        && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade.Data4
-        && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade.Data4[4] )
+      if ( a2->Data1 == -1901624736
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_8ea78260_a133_5dea_a6b2_fb70c9265c04.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_8ea78260_a133_5dea_a6b2_fb70c9265c04.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_8ea78260_a133_5dea_a6b2_fb70c9265c04.Data4[4]
+        || (v4 += 8, a2->Data1 == 1348183614)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_505ba63e_e2d2_4612_bf9e_378fc429a542.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_505ba63e_e2d2_4612_bf9e_378fc429a542.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_505ba63e_e2d2_4612_bf9e_378fc429a542.Data4[4]
+        || (v4 += 8, a2->Data1 == -1176114867)
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade.Data4[4] )
       {
         *a3 = v4;
         CanCastTo = 0;
       }
       else
       {
-        CanCastTo = Microsoft::WRL::FtmBase::CanCastTo(
-                      (Microsoft::WRL::FtmBase *)(v4 + 8),
-                      (const struct _GUID *)a2,
-                      a3);
+        CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v4 + 8), a2, a3);
       }
       if ( CanCastTo < 0 )
       {
@@ -70,25 +67,25 @@ LABEL_26:
     (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     return (unsigned int)CanCastTo;
   }
-  if ( *(_DWORD *)a2 != -1350114592 )
+  if ( a2->Data1 != -1350114592 )
   {
-    if ( *(_DWORD *)a2 == -694110848
-      && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489.Data2
-      && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489.Data4
-      && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489.Data4[4] )
+    if ( a2->Data1 == -694110848
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489.Data4[4] )
     {
       goto LABEL_25;
     }
     goto LABEL_6;
   }
-  if ( *(_DWORD *)(a2 + 4) != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-    || *(_DWORD *)(a2 + 8) != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
+  if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
   {
     goto LABEL_6;
   }
   v3 = *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4];
 LABEL_5:
-  if ( *(_DWORD *)(a2 + 12) != v3 )
+  if ( *(_DWORD *)&a2->Data4[4] != v3 )
   {
     goto LABEL_6;
   }

@@ -40,7 +40,7 @@ __int64 __fastcall CCursorVisual::RenderContent(CComposition **this, struct CDra
   int v22; // [rsp+5Ch] [rbp-Dh]
   _QWORD v23[2]; // [rsp+60h] [rbp-9h] BYREF
   char v24; // [rsp+70h] [rbp+7h]
-  _BYTE v25[16]; // [rsp+78h] [rbp+Fh] BYREF
+  struct tagRECT v25; // [rsp+78h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
   v5 = CVisual::RenderContent((CVisual *)this, a2, a3);
@@ -161,7 +161,7 @@ LABEL_21:
         v18 = 0;
       }
       CCursorState::EnsureCompositionResources(this[88]);
-      SnappedShapeRect = (const struct D2D_RECT_F *)CCursorState::GetSnappedShapeRect((__int64)this[88], (__int64)v25);
+      SnappedShapeRect = (const struct D2D_RECT_F *)CCursorState::GetSnappedShapeRect((__int64)this[88], &v25);
       v13 = CDrawingContext::DrawBitmapRealization(
               a2,
               *(_QWORD *)(v17 + 128),

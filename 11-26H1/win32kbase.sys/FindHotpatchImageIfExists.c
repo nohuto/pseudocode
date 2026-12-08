@@ -31,6 +31,6 @@ int *__fastcall FindHotpatchImageIfExists(int *a1, unsigned int a2, int a3, _QWO
   {
     v9 = 3;
   }
-  LOGGED_NTSTATUS::LOGGED_NTSTATUS(a1, -1073741823, v9);
+  LOGGED_NTSTATUS::LOGGED_NTSTATUS((LUID *)a1, -1073741823, v9);
   return a1;
 }

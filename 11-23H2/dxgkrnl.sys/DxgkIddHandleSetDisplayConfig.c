@@ -54,12 +54,12 @@ void __fastcall DxgkIddHandleSetDisplayConfig(__int64 a1, unsigned int a2, unsig
   int v21; // eax
   __int64 v22; // rbx
   const wchar_t *v23; // r9
-  _DWORD *v24; // r8
+  unsigned int *v24; // r8
   unsigned int v25; // ebx
   int v26; // eax
   struct DXGGLOBAL *Global; // rax
   __int64 v28; // rdx
-  _DWORD *v29; // rcx
+  unsigned int *v29; // rcx
   unsigned int v30; // esi
   __int64 v31; // rbx
   int v32; // eax
@@ -83,7 +83,7 @@ void __fastcall DxgkIddHandleSetDisplayConfig(__int64 a1, unsigned int a2, unsig
   int v50; // eax
   ULONG MessageId; // eax
   char v52; // [rsp+50h] [rbp-B0h] BYREF
-  _DWORD *v53; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned int *v53; // [rsp+58h] [rbp-A8h] BYREF
   char v54; // [rsp+60h] [rbp-A0h] BYREF
   struct _LUID *v55[2]; // [rsp+68h] [rbp-98h] BYREF
   unsigned int v56; // [rsp+78h] [rbp-88h] BYREF
@@ -100,9 +100,9 @@ void __fastcall DxgkIddHandleSetDisplayConfig(__int64 a1, unsigned int a2, unsig
   union _LARGE_INTEGER v67; // [rsp+D0h] [rbp-30h] BYREF
   unsigned __int64 v68; // [rsp+D8h] [rbp-28h] BYREF
   struct _LUID v69; // [rsp+E0h] [rbp-20h] BYREF
-  int v70; // [rsp+E8h] [rbp-18h]
+  unsigned int v70; // [rsp+E8h] [rbp-18h]
   __int64 v71; // [rsp+F0h] [rbp-10h] BYREF
-  int v72; // [rsp+F8h] [rbp-8h]
+  unsigned int v72; // [rsp+F8h] [rbp-8h]
   unsigned int v73; // [rsp+FCh] [rbp-4h]
   __int64 *v74[2]; // [rsp+100h] [rbp+0h] BYREF
   unsigned int **v75[2]; // [rsp+110h] [rbp+10h] BYREF
@@ -150,7 +150,7 @@ LABEL_8:
     WdLogSingleEntry2(2LL, (unsigned int)v13, -1073741811LL);
     v11 = L"IddSetDisplayConfig has too many paths (0x%I64x), returning 0x%I64x.";
     v10 = -1073741811;
-    v9 = (unsigned int)*v53;
+    v9 = *v53;
     goto LABEL_5;
   }
   v9 = v4;
@@ -159,7 +159,7 @@ LABEL_8:
     v10 = -1073741789;
     WdLogSingleEntry3(2LL, v9, *a3, -1073741789LL);
     v11 = L"Input buffer (size = 0x%I64x) was too small for 0x%I64x paths of DXGK_IDD_PATH_CONFIG, returning 0x%I64x.";
-    v12 = (unsigned int)*v53;
+    v12 = *v53;
     v14 = -1073741789LL;
     goto LABEL_8;
   }
@@ -286,13 +286,13 @@ LABEL_82:
                   *a4 = v33;
                   if ( v33 < 0 )
                   {
-                    WdLogSingleEntry3(2LL, (unsigned int)v53[v31 + 3], v30, v33);
+                    WdLogSingleEntry3(2LL, v53[v31 + 3], v30, v33);
                     DxgkLogInternalTriageEvent(
                       0LL,
                       0x40000LL,
                       0xFFFFFFFFLL,
                       L"Failed to set monitor size override on target 0x%I64x on path 0x%I64x, (Status = 0x%I64x).",
-                      (unsigned int)v53[v31 + 3],
+                      v53[v31 + 3],
                       v30,
                       *a4,
                       0LL,
@@ -316,13 +316,13 @@ LABEL_82:
                     *a4 = v35;
                     if ( v35 < 0 )
                     {
-                      WdLogSingleEntry3(2LL, (unsigned int)v53[v31 + 3], v30, v35);
+                      WdLogSingleEntry3(2LL, v53[v31 + 3], v30, v35);
                       DxgkLogInternalTriageEvent(
                         0LL,
                         0x40000LL,
                         0xFFFFFFFFLL,
                         L"Failed to set monitor mapping override on target 0x%I64x on path 0x%I64x, (Status = 0x%I64x).",
-                        (unsigned int)v53[v31 + 3],
+                        v53[v31 + 3],
                         v30,
                         *a4,
                         0LL,
@@ -336,13 +336,13 @@ LABEL_82:
                     goto LABEL_39;
                   }
                 }
-                WdLogSingleEntry3(2LL, (unsigned int)v53[v31 + 3], v30, v32);
+                WdLogSingleEntry3(2LL, v53[v31 + 3], v30, v32);
                 DxgkLogInternalTriageEvent(
                   0LL,
                   0x40000LL,
                   0xFFFFFFFFLL,
                   L"Failed to set monitor DPI override on target 0x%I64x on path 0x%I64x, (Status = 0x%I64x).",
-                  (unsigned int)v53[v31 + 3],
+                  v53[v31 + 3],
                   v30,
                   *a4,
                   0LL,
@@ -409,7 +409,7 @@ LABEL_39:
                 }
                 memset(v83, 0, 0x48uLL);
                 v45 = 216 * *v53 + 80;
-                v46 = (char *)operator new[](216LL * (unsigned int)*v53 + 96, 0x4B677844u, POOL_FLAG_PAGED);
+                v46 = (char *)operator new[](216LL * *v53 + 96, 0x4B677844u, POOL_FLAG_PAGED);
                 if ( v46 )
                 {
                   v63 = (ReferenceCounted *)v46;

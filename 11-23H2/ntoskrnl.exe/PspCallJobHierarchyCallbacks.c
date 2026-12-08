@@ -35,11 +35,11 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(
   {
     if ( (a6 & 4) != 0 )
     {
-      PspLockJobExclusive(a1, (__int64)CurrentThread);
+      PspLockJobExclusive(a1, CurrentThread);
     }
     else
     {
-      PspLockJobShared(a1, (__int64)CurrentThread);
+      PspLockJobShared((_EJOB *)a1, CurrentThread);
     }
   }
   if ( !a2 || (v12 = a2(a1, a5), v12 >= 0) )
@@ -59,7 +59,7 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(
   }
   if ( (a6 & 1) == 0 )
   {
-    PspUnlockJob(a1, (__int64)CurrentThread);
+    PspUnlockJob(a1, CurrentThread);
   }
   if ( v12 < 0 )
   {

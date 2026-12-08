@@ -17,7 +17,7 @@
 __int64 __fastcall MiCleanSection(__int64 a1, char a2, char a3)
 {
   bool v3; // zf
-  BOOL v4; // r12d
+  _BOOL8 v4; // r12
   unsigned __int64 v6; // rsi
   LONG *v8; // r15
   int v9; // edi
@@ -75,7 +75,7 @@ __int64 __fastcall MiCleanSection(__int64 a1, char a2, char a3)
         SchedulerAssist[5] &= v14;
         if ( v3 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -129,7 +129,7 @@ LABEL_17:
       v21[5] &= v20;
       if ( v3 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
   }

@@ -33,7 +33,7 @@
 
 __int64 __fastcall MiMapLockedPagesInUserSpace(
         _QWORD *a1,
-        __int64 a2,
+        PMDL a2,
         __int16 a3,
         int a4,
         unsigned __int64 a5,
@@ -49,7 +49,7 @@ __int64 __fastcall MiMapLockedPagesInUserSpace(
   int CurrentProcessorColor; // eax
   _BYTE *PoolMm; // rax
   ULONG_PTR v16; // rbx
-  unsigned __int64 *v17; // r14
+  PMDL v17; // r14
   __int64 v18; // rax
   __int64 v19; // r9
   int updated; // eax
@@ -86,7 +86,7 @@ __int64 __fastcall MiMapLockedPagesInUserSpace(
     return 3221225793LL;
   }
   v9 = a6;
-  v10 = ((a3 & 0xFFF) + (unsigned __int64)*(unsigned int *)(a2 + 40) + 4095) >> 12;
+  v10 = ((a3 & 0xFFF) + (unsigned __int64)a2->ByteCount + 4095) >> 12;
   a7 = a6 & 0x20000000;
   if ( (a6 & 0x20000000) != 0 )
   {
@@ -115,7 +115,7 @@ __int64 __fastcall MiMapLockedPagesInUserSpace(
     return 3221225626LL;
   }
   MiInitializeQuotaTracker(PoolMm + 68, Process, 0);
-  v17 = (unsigned __int64 *)(a2 + 48);
+  v17 = a2 + 1;
   *(_QWORD *)(v18 + 16) = -2LL;
   *(_QWORD *)(v18 + 40) = v19;
   updated = MiUpdateProtectionMask(((v9 >> 31) & 0xFFFFFFFD) + 4, a4);
@@ -143,7 +143,7 @@ __int64 __fastcall MiMapLockedPagesInUserSpace(
       if ( MiIsVaRangeAvailable(Process, v7, v25, 0LL, v24) )
       {
 LABEL_11:
-        v27 = v17;
+        v27 = (unsigned __int64 *)v17;
         v45 = v25 + v7;
         v44 = v7 >> 12;
         v46 = v25 + v7 - 1;
@@ -219,7 +219,7 @@ LABEL_11:
         if ( MiAddSecureEntry(v16, v7, v35, v36, 0) )
         {
           MiUnlockAndDereferenceVad(v16);
-          *a1 = v7 + *(unsigned int *)(a2 + 44);
+          *a1 = v7 + a2->ByteOffset;
           return 0LL;
         }
         MiDeleteVad(v16, 0LL, 0);
@@ -240,21 +240,21 @@ LABEL_11:
   v31 = v39;
 LABEL_30:
   UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)v42, Process);
-  if ( v31 && v17 <= v31 )
+  if ( v31 && v17 <= (PMDL)v31 )
   {
     do
     {
-      if ( MiIsPfn(*v17) )
+      if ( MiIsPfn((unsigned __int64)v17->Next) )
       {
-        MiDoubleUnlockMdlPage(48 * *v17 - 0x220000000000LL, 0);
+        MiDoubleUnlockMdlPage(48 * (__int64)v17->Next - 0x220000000000LL, 0);
       }
       else
       {
-        MiDereferenceIoPages(1, *v17, 1uLL);
+        MiDereferenceIoPages(1, (__int64)v17->Next, 1uLL);
       }
-      ++v17;
+      v17 = (PMDL)((char *)v17 + 8);
     }
-    while ( v17 <= v31 );
+    while ( v17 <= (PMDL)v31 );
   }
   ExFreePoolWithTag((PVOID)v16, 0);
   return (unsigned int)inserted;

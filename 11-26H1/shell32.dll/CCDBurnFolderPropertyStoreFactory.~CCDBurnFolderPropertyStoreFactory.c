@@ -13,5 +13,5 @@ void __fastcall CCDBurnFolderPropertyStoreFactory::~CCDBurnFolderPropertyStoreFa
   *(_QWORD *)this = &CCDBurnFolderPropertyStoreFactory::`vftable';
   ILFree(*((LPITEMIDLIST *)this + 2));
   SafeRelease<CCDBurnFolder>((CMergedFolder **)this + 3);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
 }

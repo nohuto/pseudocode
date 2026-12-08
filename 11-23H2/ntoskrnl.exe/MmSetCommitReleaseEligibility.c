@@ -28,7 +28,7 @@ __int64 __fastcall MmSetCommitReleaseEligibility(__int64 a1, int a2)
     v2 = 1;
     KiStackAttachProcess((_KPROCESS *)a1, 0, (__int64)v11);
   }
-  SharedVm = (LONG *)MiGetSharedVm(a1 + 1664);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)(a1 + 1664));
   v6 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   v7 = *(_DWORD *)(a1 + 1848);
@@ -49,7 +49,7 @@ __int64 __fastcall MmSetCommitReleaseEligibility(__int64 a1, int a2)
     *(_BYTE *)(a1 + 1851) = v9;
     v8 = 0;
   }
-  MiUnlockWorkingSetExclusive(a1 + 1664, v6);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)(a1 + 1664), v6);
   if ( v2 )
   {
     KiUnstackDetachProcess((__int64 *)v11, 0);

@@ -50,7 +50,7 @@ __int64 *__fastcall CopilotHotkeyManager::AppendTimestampToUri(__int64 *a1, __in
   }
   else
   {
-    std::wstring::wstring((__int64)a1, (__int64)a2);
+    std::wstring::wstring((__int64)a1, (_RTL_CRITICAL_SECTION *)a2);
   }
   return a1;
 }

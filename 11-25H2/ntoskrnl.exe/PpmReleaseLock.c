@@ -60,13 +60,12 @@ LONG __fastcall PpmReleaseLock(__int64 *a1)
   __int64 v1; // rbx
   LONG result; // eax
   struct _KTHREAD *CurrentThread; // rbx
-  __int64 v4; // r8
+  unsigned __int8 v4; // al
   unsigned __int8 v5; // al
-  unsigned __int8 v6; // al
-  unsigned int v7; // eax
-  int v8; // eax
-  unsigned __int8 v9; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+48h] [rbp+10h] BYREF
+  unsigned int v6; // eax
+  int v7; // eax
+  unsigned __int8 v8; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+48h] [rbp+10h] BYREF
 
   v1 = *a1;
   *a1 = 0LL;
@@ -74,32 +73,31 @@ LONG __fastcall PpmReleaseLock(__int64 *a1)
   if ( v1 )
   {
     CurrentThread = KeGetCurrentThread();
-    v10 = 0LL;
-    v9 = 0;
-    KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, &v9);
-    v5 = CurrentThread->PriorityFloorCounts[22];
-    if ( !v5 )
+    v9 = 0LL;
+    v8 = 0;
+    KiAcquireThreadLockRaiseToDpc(CurrentThread, &v8);
+    v4 = CurrentThread->PriorityFloorCounts[22];
+    if ( !v4 )
     {
       KeBugCheckEx(0x157u, (ULONG_PTR)CurrentThread, 0x16uLL, 2uLL, 0LL);
     }
-    v6 = v5 - 1;
-    CurrentThread->PriorityFloorCounts[22] = v6;
-    if ( !v6 )
+    v5 = v4 - 1;
+    CurrentThread->PriorityFloorCounts[22] = v5;
+    if ( !v5 )
     {
-      v7 = CurrentThread->PriorityFloorSummary ^ 0x400000;
-      CurrentThread->PriorityFloorSummary = v7;
-      if ( v7 < 0x400000 && CurrentThread->Priority <= 31 )
+      v6 = CurrentThread->PriorityFloorSummary ^ 0x400000;
+      CurrentThread->PriorityFloorSummary = v6;
+      if ( v6 < 0x400000 && CurrentThread->Priority <= 31 )
       {
-        v8 = KiComputeThreadPriority((__int64)CurrentThread, 0, 0);
-        if ( v8 < CurrentThread->Priority )
+        v7 = KiComputeThreadPriority(CurrentThread, 0, 0);
+        if ( v7 < CurrentThread->Priority )
         {
-          KiSetPriorityThread((__int64)CurrentThread, &v10, v8);
+          KiSetPriorityThread(CurrentThread, &v9, v7);
         }
       }
     }
     CurrentThread->ThreadLock = 0LL;
-    LOBYTE(v4) = v9;
-    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v10, v4);
+    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v9, v8);
     return KeLeaveCriticalRegionThread();
   }
   return result;

@@ -25,7 +25,7 @@
  *     SetOrClrWF
  */
 
-ULONG_PTR __fastcall SfnPOWERBROADCAST(struct tagWND *a1, int a2, ULONG_PTR a3, _DWORD *a4, __int64 a5, __int64 a6)
+ULONG_PTR SfnPOWERBROADCAST(struct tagWND *a1, int a2, ULONG_PTR a3, _DWORD *a4, __int64 a5, __int64 a6, ...)
 {
   unsigned int v9; // ebx
   struct tagTHREADINFO *v10; // rax

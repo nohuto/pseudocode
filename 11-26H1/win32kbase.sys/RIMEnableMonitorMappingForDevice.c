@@ -204,7 +204,7 @@ __int64 __fastcall RIMEnableMonitorMappingForDevice(char *a1, char *a2, int a3, 
               }
               if ( a3 )
               {
-                RtlWriteULong64ToUser(a4, v24);
+                RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a4, v24);
               }
               else
               {

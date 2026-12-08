@@ -59,7 +59,7 @@
  *     <none>
  */
 
-void __fastcall PciGetDriverProxyEndpoint(_QWORD *a1, __int64 a2)
+void __fastcall PciGetDriverProxyEndpoint(_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *a1, __int64 a2)
 {
-  *a1 = a2;
+  a1->WorkerRoutine = (PDRIVER_PROXY_HOTSWAP_WORKER_ROUTINE)a2;
 }

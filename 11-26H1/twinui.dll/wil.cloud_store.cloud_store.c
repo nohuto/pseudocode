@@ -21,7 +21,7 @@ __int64 __fastcall wil::cloud_store::cloud_store(__int64 a1)
   WCHAR *v5; // [rsp+38h] [rbp-30h] BYREF
   __int64 v6; // [rsp+40h] [rbp-28h] BYREF
   void *v7; // [rsp+48h] [rbp-20h]
-  _QWORD v8[3]; // [rsp+50h] [rbp-18h] BYREF
+  HSTRING_HEADER v8; // [rsp+50h] [rbp-18h] BYREF
   __int64 v9; // [rsp+90h] [rbp+28h] BYREF
   __int64 v10; // [rsp+98h] [rbp+30h] BYREF
 
@@ -38,20 +38,20 @@ __int64 __fastcall wil::cloud_store::cloud_store(__int64 a1)
     &v9,
     &v5,
     &v10);
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v8);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v8);
   std::shared_ptr<wil::details::shared_cloud_store_state>::_Set_ptr_rep_and_enable_shared<wil::details::shared_cloud_store_state>(
-    v8,
+    &v8,
     v2 + 16,
     v2);
   std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
     (_QWORD *)a1,
-    v8);
+    &v8);
   *(_DWORD *)(a1 + 16) = 0;
   wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>>::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>>((_QWORD *)(a1 + 24));
   if ( wil::details::g_pfnFailFastInLoaderCallout )
   {
     wil::details::g_pfnFailFastInLoaderCallout();
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v8);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v8);
   return a1;
 }

@@ -28,7 +28,7 @@ NTSTATUS __stdcall KeAddTriageDumpDataBlock(
   v4 = 0;
   v6 = *(char **)&MaxDataSize;
   if ( !KtriageDumpDataArray
-    || !KiValidateTriageDumpDataArray((__int64)KtriageDumpDataArray, *(__int64 *)&MaxDataSize, 0)
+    || !KiValidateTriageDumpDataArray(KtriageDumpDataArray, *(__int64 *)&MaxDataSize, 0)
     || !KiIsAddressRangeValid((__int64)v6, (__int64)Address) )
   {
     return STATUS_INVALID_PARAMETER;

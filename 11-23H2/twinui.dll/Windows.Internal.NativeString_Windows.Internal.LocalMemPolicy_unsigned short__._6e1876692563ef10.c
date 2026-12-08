@@ -18,34 +18,34 @@ __int64 Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsign
         __int64 a3,
         ...)
 {
-  const void *v4; // rdi
+  PVOID Reserved1; // rdi
   int v5; // ebx
   int v6; // eax
   unsigned __int16 v8; // [rsp+30h] [rbp-38h] BYREF
   unsigned __int16 *v9; // [rsp+38h] [rbp-30h] BYREF
-  _QWORD v10[5]; // [rsp+40h] [rbp-28h] BYREF
+  HSTRING_HEADER v10; // [rsp+40h] [rbp-28h] BYREF
   va_list va; // [rsp+A8h] [rbp+40h] BYREF
 
   va_start(va, a3);
-  v4 = 0LL;
-  memset(v10, 0, 24);
+  Reserved1 = 0LL;
+  memset(&v10, 0, sizeof(v10));
   v5 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(a2, a3, a3, (const unsigned __int16 **)&v9, &v8) )
   {
     v6 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
-           (__int64)v10,
+           (__int64)&v10,
            (char *)v9,
            v8);
-    v4 = (const void *)v10[0];
+    Reserved1 = v10.Reserved.Reserved1;
     v5 = v6;
   }
   if ( v5 >= 0 )
   {
     v5 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_InitializeHelper<_lambda_f4fd2d72ce92a84e59df66f4c628c6bd_>(
            a1,
-           v4,
+           Reserved1,
            va);
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v10);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v10);
   return (unsigned int)v5;
 }

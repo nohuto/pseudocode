@@ -12,10 +12,10 @@
 
 __int64 *__fastcall winrt::impl::as<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,0>(
         __int64 *a1,
-        volatile signed __int64 *a2)
+        IUnknownVtbl *a2)
 {
   signed int v2; // ebx
-  volatile signed __int64 v5; // rax
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   unsigned int v7; // [rsp+28h] [rbp-20h] BYREF
   __int128 v8; // [rsp+30h] [rbp-18h]
   signed int v9; // [rsp+58h] [rbp+10h] BYREF
@@ -24,10 +24,10 @@ __int64 *__fastcall winrt::impl::as<SystemSettings::Keyboard::TouchKeyboardTapIn
   v2 = 0;
   if ( a2 )
   {
-    v5 = *a2;
+    QueryInterface = a2->QueryInterface;
     v7 = 0;
     v8 = 0LL;
-    v10 = (*(__int64 (__fastcall **)(volatile signed __int64 *, __int64 *))(v5 + 48))(
+    v10 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 *))QueryInterface + 6))(
             a2,
             &winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>);
     if ( v10 )
@@ -37,7 +37,7 @@ __int64 *__fastcall winrt::impl::as<SystemSettings::Keyboard::TouchKeyboardTapIn
     else
     {
       v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemStateChangedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemStateChangedEventArgs>::query_interface_common(
-             a2,
+             (volatile signed __int64 *)a2,
              &winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>,
              &v10);
     }

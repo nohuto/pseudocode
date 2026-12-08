@@ -47,7 +47,7 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1, __int64 a2)
   ULONG64 v25; // rdx
   __int64 v26; // rax
   __int64 v27; // rdx
-  __int64 v28; // rcx
+  struct tagWND *v28; // rcx
   __int64 v29; // rdx
   __int64 v30; // rcx
   __int64 v31; // [rsp+28h] [rbp-A0h]
@@ -159,10 +159,10 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1, __int64 a2)
           *(_DWORD *)(v2[59] + 524) = v25;
           v26 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v25);
           tagQ::LockFocusWnd(v2[59], v26, 0LL);
-          v28 = *(_QWORD *)(v5 + 1680);
+          v28 = *(struct tagWND **)(v5 + 1680);
           if ( v28 )
           {
-            PostMessage(v28, 840LL, 2LL, v24);
+            PostMessage(v28, 0x348u, 2LL, v24);
           }
           v29 = *(_QWORD *)(W32GetUserSessionState(v28, v27) + 20064);
           if ( v29 == v2[59] )

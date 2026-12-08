@@ -17,15 +17,11 @@ void __fastcall CMuteHardware::ProviderFinalRelease(CMuteHardware *this)
   if ( *((_QWORD *)this + 6) && *((_DWORD *)this + 16) )
   {
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xDu,
-        (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids,
-        this);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
     }
     (*(void (__fastcall **)(_QWORD, CMuteHardware *))(*(_QWORD *)*v1 + 120LL))(*v1, this);
     *((_DWORD *)this + 16) = 0;

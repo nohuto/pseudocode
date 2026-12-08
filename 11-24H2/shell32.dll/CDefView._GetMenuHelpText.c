@@ -14,7 +14,7 @@
 
 void __fastcall CDefView::_GetMenuHelpText(CDefView *this, const WCHAR *a2, char *a3, unsigned int cwchBuf)
 {
-  __int64 *v4; // rdi
+  IUnknown *v4; // rdi
   __int64 v8; // r8
   int v10; // edx
   __int64 v11; // r8
@@ -38,19 +38,19 @@ void __fastcall CDefView::_GetMenuHelpText(CDefView *this, const WCHAR *a2, char
       {
         if ( (unsigned int)((_DWORD)a2 - 31744) <= 0x2F )
         {
-          v4 = (__int64 *)*((_QWORD *)this + 183);
+          v4 = (IUnknown *)*((_QWORD *)this + 183);
           v10 = 31744;
         }
       }
       else
       {
-        v4 = (__int64 *)*((_QWORD *)this + 83);
+        v4 = (IUnknown *)*((_QWORD *)this + 83);
         v10 = 30977;
       }
     }
     else
     {
-      v4 = (__int64 *)*((_QWORD *)this + 82);
+      v4 = (IUnknown *)*((_QWORD *)this + 82);
     }
     ContextMenu_GetCommandStringHelp(v4, (_DWORD)a2 - v10, a3, cwchBuf);
     return;

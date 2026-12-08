@@ -44,7 +44,7 @@ void __fastcall PciBus_WakeStateM(__int64 a1, __int64 a2, __int64 a3)
   if ( *(_DWORD *)(a1 + 320) == 3
     && ((*(_DWORD *)(*(_QWORD *)(a1 + 168) + 72LL) & 4) != 0
      || (PciSystemWideHackFlags & 0x80u) != 0LL
-     || (TestOscOverride & 4) != 0)
+     || (TestOscOverride[0] & 4) != 0)
     && *(_QWORD *)(a1 + 176) )
   {
     v5 = 1;

@@ -164,7 +164,7 @@ LABEL_10:
   *(_QWORD *)(a1 + 64) = 0LL;
   if ( CurrentPrcb )
   {
-    return KiDeferredReadyThread((__int64)CurrentPrcb, a1);
+    return KiDeferredReadyThread(CurrentPrcb, a1);
   }
   return result;
 }

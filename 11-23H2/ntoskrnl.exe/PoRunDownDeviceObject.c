@@ -70,7 +70,7 @@ void __fastcall PoRunDownDeviceObject(struct _DEVICE_OBJECT *a1)
         SchedulerAssist[5] &= v11;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

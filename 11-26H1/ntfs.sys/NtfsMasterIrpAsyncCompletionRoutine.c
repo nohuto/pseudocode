@@ -39,12 +39,12 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   __int64 v7; // rdx
   char v8; // r14
   GUID *StartContext; // r13
-  NTSTATUS v11; // ecx
+  int v11; // ecx
   unsigned int v12; // r10d
   PFILE_OBJECT FileObject; // r9
   __int64 v14; // rcx
   __int64 v15; // rdi
-  __int64 p_Flags; // r14
+  ULONG *p_Flags; // r14
   void *v17; // rcx
   _MDL *v18; // rax
   void *v19; // rcx
@@ -73,7 +73,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   __int64 v43; // rax
   _ERESOURCE *v44; // rcx
   __int64 v45; // rcx
-  int v46; // eax
+  NTSTATUS v46; // eax
   __int64 v47; // rax
   ERESOURCE_THREAD v48; // rdx
   PIRP TopLevelIrp; // rax
@@ -81,7 +81,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   char Data1; // cl
   _IO_STACK_LOCATION *v52; // r9
   ULONG LowPart; // eax
-  LOCK_OPERATION v54; // r8d
+  _BOOL8 v54; // r8
   ULONG Options; // r9d
   __int64 v56; // rcx
   __int64 v57; // r14
@@ -107,7 +107,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   unsigned int v77; // r8d
   _IO_STACK_LOCATION *v78; // rax
   unsigned int v79; // r14d
-  _MDL *MdlAddress; // rcx
+  PMDL MdlAddress; // rcx
   PVOID MappedSystemVa; // rax
   __int64 v82; // rdx
   KSPIN_LOCK **v83; // r14
@@ -125,8 +125,8 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   unsigned __int16 v95; // r8
   unsigned __int16 v96; // dx
   bool v97; // cf
-  int Status; // eax
-  signed int v99; // r13d
+  NTSTATUS Status; // eax
+  int v99; // r13d
   char v100; // al
   _QWORD *v101; // r8
   int inserted; // eax
@@ -197,7 +197,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   v11 = a2->IoStatus.Status;
   if ( v11 < 0 || (unsigned int)(v11 - 1073741834) <= 1 )
   {
-    if ( (*(_DWORD *)a3 & 0x42) != 0 || v11 != STATUS_VERIFY_REQUIRED && FsRtlIsTotalDeviceFailure(v11) )
+    if ( (*(_DWORD *)a3 & 0x42) != 0 || v11 != -2147483626 && FsRtlIsTotalDeviceFailure(v11) )
     {
       if ( (*(_DWORD *)a3 & 2) != 0
         && a2->IoStatus.Status == STATUS_INSUFFICIENT_RESOURCES
@@ -320,11 +320,11 @@ LABEL_12:
   {
     if ( StartContext )
     {
-      p_Flags = *(_QWORD *)StartContext[6].Data4;
+      p_Flags = *(ULONG **)StartContext[6].Data4;
     }
     else
     {
-      p_Flags = (__int64)&a2->Tail.Overlay.CurrentStackLocation->DeviceObject[1].Flags;
+      p_Flags = &a2->Tail.Overlay.CurrentStackLocation->DeviceObject[1].Flags;
     }
     if ( !*(_QWORD *)(v15 + 48) )
     {
@@ -335,7 +335,7 @@ LABEL_12:
       }
       if ( v17 != (void *)qword_140099B78 && v17 != (void *)qword_140099B90 && v17 != (void *)qword_140099BC0 )
       {
-        v82 = *(_QWORD *)(p_Flags + 5512);
+        v82 = *((_QWORD *)p_Flags + 689);
         if ( v17 == *(void **)(v82 + 128) )
         {
           _InterlockedExchange64((volatile __int64 *)(v82 + 8), 0LL);
@@ -364,7 +364,7 @@ LABEL_167:
         && v74 != (PMDL)qword_140099B98
         && v74 != (PMDL)qword_140099BC8 )
       {
-        v94 = *(_QWORD *)(p_Flags + 5512);
+        v94 = *((_QWORD *)p_Flags + 689);
         if ( v74 != *(PMDL *)(v94 + 136) || v94 == -128 )
         {
           if ( (v74->MdlFlags & 1) != 0 )
@@ -385,7 +385,7 @@ LABEL_167:
         }
         goto LABEL_167;
       }
-      v76 = *(_QWORD *)(p_Flags + 5512);
+      v76 = *((_QWORD *)p_Flags + 689);
       if ( v75 == *(void **)(v76 + 128) )
       {
         _InterlockedExchange64((volatile __int64 *)(v76 + 8), 0LL);
@@ -414,7 +414,7 @@ LABEL_18:
       }
       else
       {
-        v20 = *(_QWORD *)(p_Flags + 5512);
+        v20 = *((_QWORD *)p_Flags + 689);
         if ( v19 == *(void **)(v20 + 128) )
         {
           _InterlockedExchange64((volatile __int64 *)(v20 + 8), 0LL);
@@ -815,7 +815,7 @@ LABEL_67:
         {
           goto LABEL_97;
         }
-        v54 = IoWriteAccess;
+        LODWORD(v54) = 1;
         break;
       case 13:
         if ( BYTE1(StartContext[2].Data1) )
@@ -827,7 +827,7 @@ LABEL_67:
         {
           goto LABEL_97;
         }
-        v54 = IoWriteAccess;
+        LODWORD(v54) = 1;
         break;
       case 20:
         Options = v52->Parameters.Create.Options;
@@ -835,14 +835,14 @@ LABEL_67:
         {
           goto LABEL_97;
         }
-        v54 = IoWriteAccess;
+        LODWORD(v54) = 1;
         goto LABEL_96;
       default:
         goto LABEL_97;
     }
     Options = v52->Parameters.Read.Length;
 LABEL_96:
-    NtfsLockUserBuffer((__int64)StartContext, a2, v54, Options);
+    NtfsLockUserBuffer((__int64)StartContext, a2, (LOCK_OPERATION)v54, Options);
 LABEL_97:
     a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
 LABEL_98:
@@ -873,7 +873,14 @@ LABEL_98:
       ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
       ObjectAttributes.ObjectName = 0LL;
       *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-      v89 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, &ObjectAttributes, 0LL, 0LL, NtfsFspDispatch, StartContext);
+      v89 = PsCreateSystemThread(
+              &ThreadHandle,
+              0x1FFFFFu,
+              &ObjectAttributes,
+              0LL,
+              0LL,
+              (PKSTART_ROUTINE)NtfsFspDispatch,
+              StartContext);
       v93 = v89;
       if ( v89 < 0 )
       {

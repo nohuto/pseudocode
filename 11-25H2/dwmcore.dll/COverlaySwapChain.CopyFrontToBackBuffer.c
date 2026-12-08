@@ -145,7 +145,7 @@ __int64 __fastcall COverlaySwapChain::CopyFrontToBackBuffer(COverlaySwapChain *t
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_COPYFRONTTOBACKBUFFEREVENT_Start,
         v16,
         1u,
@@ -264,7 +264,7 @@ LABEL_21:
       v49 = 4;
       v52 = 4;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_COPYFRONTTOBACKBUFFEREVENT_Stop,
         v37,
         3u,

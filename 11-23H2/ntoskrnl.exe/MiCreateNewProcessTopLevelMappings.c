@@ -22,7 +22,7 @@ void __fastcall MiCreateNewProcessTopLevelMappings(__int64 a1, __int64 a2)
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
   MiCopyTopLevelMappings(a1, a2);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

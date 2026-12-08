@@ -110,7 +110,7 @@ NTSTATUS __stdcall PsImpersonateClient(
       return 0;
     }
     CurrentThread = KeGetCurrentThread();
-    PspLockThreadSecurityExclusive((__int64)Thread, (__int64)CurrentThread);
+    PspLockThreadSecurityExclusive((__int64)Thread, CurrentThread);
     if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 8) != 0 )
     {
       v7 = Thread[1].WaitBlock[1].Thread;
@@ -156,7 +156,7 @@ LABEL_11:
 LABEL_12:
     v16 = KeGetCurrentThread();
     v17 = v9 & 0xFFFFFFFFFFFFFFF8uLL | v12 & 3 | (4LL * (EffectiveOnly & 1));
-    PspLockThreadSecurityExclusive((__int64)Thread, (__int64)v16);
+    PspLockThreadSecurityExclusive((__int64)Thread, v16);
     if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 8) != 0 )
     {
       v7 = Thread[1].WaitBlock[1].Thread;
@@ -212,7 +212,7 @@ LABEL_5:
       while ( v15 != ActiveProcessors );
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v13 - 48);
+        ObpPushStackInfo(v13 - 48, 0, 1u, 0x746C6644u);
       }
 LABEL_10:
       if ( v6 )
@@ -364,7 +364,7 @@ LABEL_38:
   while ( v28 != v27 );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v13 - 48);
+    ObpPushStackInfo(v13 - 48, 0, 1u, 0x746C6644u);
   }
   return v25;
 }

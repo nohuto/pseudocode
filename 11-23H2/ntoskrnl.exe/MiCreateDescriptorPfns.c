@@ -142,7 +142,7 @@ LABEL_2:
             MiWritePteShadow((__int64)v16);
           }
           ContainingPageTable = MiGetContainingPageTable((unsigned __int64)v16);
-          MiLockAndDecrementShareCount(48 * ContainingPageTable - 0x220000000000LL, 0);
+          MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * ContainingPageTable - 0x220000000000LL), 0);
 LABEL_36:
           LOBYTE(v5) = MiInitializeNewPfns(i, 1uLL, a3, 0, 0x100u, 0LL, 0LL);
           goto LABEL_7;

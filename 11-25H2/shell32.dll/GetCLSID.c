@@ -10,16 +10,16 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall GetCLSID(__int64 a1, __int64 *a2)
+__int64 __fastcall GetCLSID(__int64 a1, struct IShellItem *a2)
 {
-  __int64 v4; // rax
+  struct IShellItemVtbl *lpVtbl; // rax
   __int64 v6; // [rsp+30h] [rbp-28h] BYREF
   __int128 v7; // [rsp+38h] [rbp-20h] BYREF
 
   v7 = 0LL;
-  v4 = *a2;
+  lpVtbl = a2->lpVtbl;
   v6 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, _QWORD, const GUID *, GUID *, __int64 *))(v4 + 24))(
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))lpVtbl->BindToHandler)(
          a2,
          0LL,
          &BHID_SFObject,
@@ -33,7 +33,10 @@ LABEL_9:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v6);
     return a1;
   }
-  if ( (*(int (__fastcall **)(__int64 *, const PROPERTYKEY *, __int128 *))(*a2 + 112))(a2, &PKEY_NamespaceCLSID, &v7) < 0 )
+  if ( ((int (__fastcall *)(struct IShellItem *, const PROPERTYKEY *, __int128 *))a2->lpVtbl[1].GetAttributes)(
+         a2,
+         &PKEY_NamespaceCLSID,
+         &v7) < 0 )
   {
     *(_BYTE *)(a1 + 16) = 0;
     goto LABEL_9;

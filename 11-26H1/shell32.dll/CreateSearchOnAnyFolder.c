@@ -42,7 +42,7 @@ __int64 __fastcall CreateSearchOnAnyFolder(
   LPVOID v21; // [rsp+30h] [rbp-D0h] BYREF
   LPITEMIDLIST v22; // [rsp+38h] [rbp-C8h] BYREF
   struct _GUID *v23; // [rsp+40h] [rbp-C0h] BYREF
-  struct IUnknown *v24; // [rsp+48h] [rbp-B8h] BYREF
+  IUnknown v24; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v25; // [rsp+50h] [rbp-B0h] BYREF
   void *ppv; // [rsp+58h] [rbp-A8h] BYREF
   LPCITEMIDLIST pidl; // [rsp+60h] [rbp-A0h] BYREF
@@ -76,14 +76,14 @@ __int64 __fastcall CreateSearchOnAnyFolder(
                           &v25);
       if ( NonFilteredRoot >= 0 )
       {
-        v24 = 0LL;
-        (**(void (__fastcall ***)(__int64, GUID *, struct IUnknown **))v25)(
+        v24.lpVtbl = 0LL;
+        (**(void (__fastcall ***)(__int64, GUID *, IUnknown *))v25)(
           v25,
           &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449,
           &v24);
         memset_0(v28, 0, 0xB0uLL);
         v21 = 0LL;
-        v31 = (unsigned int)FolderMustForceFullText(v24) != 0 ? 2 : 0;
+        v31 = (unsigned int)FolderMustForceFullText((struct IUnknown *)v24.lpVtbl) != 0 ? 2 : 0;
         if ( (**(int (__fastcall ***)(__int64, GUID *, LPVOID *))v25)(
                v25,
                &GUID_9838aab6_32fd_455a_823d_83cfe06e4d48,
@@ -149,7 +149,7 @@ __int64 __fastcall CreateSearchOnAnyFolder(
                                       &v22);
                   if ( NonFilteredRoot >= 0 )
                   {
-                    if ( v24 )
+                    if ( v24.lpVtbl )
                     {
                       appended = CloneChildFilters(a1, v22, a7);
                     }
@@ -168,9 +168,9 @@ __int64 __fastcall CreateSearchOnAnyFolder(
             }
             CoTaskMemFree(pv);
           }
-          SafeRelease<IUpdatableItemSet>((__int64 *)v37);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)v37);
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v24);
+        SafeRelease<IUpdatableItemSet>(&v24);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v25 + 16LL))(v25);
       }
       (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);

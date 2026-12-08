@@ -42,14 +42,14 @@ __int64 __fastcall CApplyDateChange::ApplyToPropVariant(
         FileTime = 0LL,
         !SystemTimeToFileTime(&v8, &FileTime))
     && ResultFromKnownLastError() < 0
-    || (result = InitPropVariantFromFileTimeEx(&FileTime, (__int64)a2, 257, (__int64)a3), (int)result < 0) )
+    || (result = InitPropVariantFromFileTimeEx(&FileTime, (__int64)a2, 257, a3), (int)result < 0) )
   {
 LABEL_10:
     pftOut = (FILETIME)*((_QWORD *)this + 4);
     v6 = *((_QWORD *)this + 5) + (pftOut.dwLowDateTime | (HIDWORD(*(unsigned __int64 *)&pftOut) << 32));
     pftOut.dwLowDateTime += *((_DWORD *)this + 10);
     pftOut.dwHighDateTime = HIDWORD(v6);
-    result = InitPropVariantFromFileTimeEx(&pftOut, (__int64)a2, 257, (__int64)a3);
+    result = InitPropVariantFromFileTimeEx(&pftOut, (__int64)a2, 257, a3);
     *((_QWORD *)this + 5) += 10LL;
   }
   return result;

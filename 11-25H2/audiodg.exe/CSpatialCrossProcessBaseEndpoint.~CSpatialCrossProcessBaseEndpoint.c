@@ -18,7 +18,7 @@
 void __fastcall CSpatialCrossProcessBaseEndpoint::~CSpatialCrossProcessBaseEndpoint(
         CSpatialCrossProcessBaseEndpoint *this)
 {
-  __int64 *v2; // rsi
+  struct IUnknown *v2; // rsi
   __int64 v3; // rdx
   __int64 v4; // r8
   void *v5; // rcx
@@ -30,8 +30,8 @@ void __fastcall CSpatialCrossProcessBaseEndpoint::~CSpatialCrossProcessBaseEndpo
   *((_QWORD *)this + 1) = &CSpatialCrossProcessBaseEndpoint::`vftable'{for `IAudioEndpointRT'};
   *((_QWORD *)this + 2) = &CSpatialCrossProcessBaseEndpoint::`vftable'{for `ISpatialAudioProcessBlockRT'};
   *((_QWORD *)this + 3) = &CSpatialCrossProcessBaseEndpoint::`vftable'{for `ISpatialAudioCrossProcessResourceControl'};
-  v2 = (__int64 *)((char *)this + 776);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 97);
+  v2 = (struct IUnknown *)((char *)this + 776);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)this + 97);
   v5 = (void *)*((_QWORD *)this + 14);
   if ( v5 )
   {

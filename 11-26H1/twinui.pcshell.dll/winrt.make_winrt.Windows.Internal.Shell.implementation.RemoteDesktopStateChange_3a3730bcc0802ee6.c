@@ -8,11 +8,11 @@
  */
 
 _QWORD *__fastcall winrt::make<winrt::Windows::Internal::Shell::implementation::RemoteDesktopStateChangedEventArgs,winrt::guid,enum winrt::Windows::Internal::Shell::CloudPCState &>(
-        _QWORD *a1,
+        struct IUnknown *a1,
         __int128 *a2,
         int *a3)
 {
-  _QWORD *v6; // rcx
+  __int64 v6; // rcx
   _QWORD *result; // rax
   void *v8; // [rsp+40h] [rbp+8h]
 
@@ -21,8 +21,8 @@ _QWORD *__fastcall winrt::make<winrt::Windows::Internal::Shell::implementation::
     (__int64)v8,
     a2,
     *a3);
-  *a1 = v6 + 2;
-  result = a1;
-  *v6 = &winrt::Windows::Internal::Shell::implementation::RemoteDesktopStateChangedEventArgs::`vftable';
+  a1->lpVtbl = (IUnknownVtbl *)(v6 + 16);
+  result = &a1->lpVtbl;
+  *(_QWORD *)v6 = &winrt::Windows::Internal::Shell::implementation::RemoteDesktopStateChangedEventArgs::`vftable';
   return result;
 }

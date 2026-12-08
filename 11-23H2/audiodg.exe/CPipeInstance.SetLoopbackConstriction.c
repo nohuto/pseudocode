@@ -18,15 +18,11 @@ __int64 __fastcall CPipeInstance::SetLoopbackConstriction(CPipeInstance *this, _
     v2 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 22) + 24LL))(*((_QWORD *)this + 22), a2);
     if ( v2 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x35u,
-          (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids,
-          v2);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x35u, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids, v2);
       }
       AudDGTraceLoggingErrorHelper("CPipeInstance::SetLoopbackConstriction", 4276, v2);
     }

@@ -14,23 +14,26 @@
 __int64 __fastcall wil::cx_safe_cast<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,IInspectable *>(
         __int64 *a1)
 {
-  __int64 (__fastcall ***v1)(_QWORD, _QWORD, _QWORD); // rax
-  __int64 v2; // rsi
-  __int64 v3; // rdi
+  struct IUnknown *v1; // rax
+  struct IUnknown *v2; // rsi
+  struct IUnknown *v3; // rdi
   int v4; // eax
   __int64 v5; // rbx
-  __int64 v7; // [rsp+40h] [rbp+8h] BYREF
-  __int64 (__fastcall ***v8)(_QWORD, _QWORD, _QWORD); // [rsp+48h] [rbp+10h]
-  __int64 v9; // [rsp+50h] [rbp+18h]
+  struct IUnknown *v7; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown *v8; // [rsp+48h] [rbp+10h]
+  struct IUnknown *v9; // [rsp+50h] [rbp+18h]
 
-  v1 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))__abi_winrt_ptr_ctor(*a1);
-  v2 = (__int64)v1;
+  v1 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)*a1);
+  v2 = v1;
   v8 = v1;
   v3 = 0LL;
   v7 = 0LL;
   if ( v1 )
   {
-    v4 = (**v1)(v1, &_uuidof__AUISwitchItem_Multitasking_ComposableShell_Internal_Windows__, &v7);
+    v4 = ((__int64 (__fastcall *)(struct IUnknown *, void *, struct IUnknown **))v1->lpVtbl->QueryInterface)(
+           v1,
+           &_uuidof__AUISwitchItem_Multitasking_ComposableShell_Internal_Windows__,
+           &v7);
     __abi_ThrowIfFailed(v4);
     v3 = v7;
   }

@@ -12,6 +12,6 @@ void __fastcall CHolographicSlate::~CHolographicSlate(CHolographicSlate *this)
 {
   *(_QWORD *)this = &CHolographicSlate::`vftable';
   CHolographicSlate::UnbindWindow(this);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 3);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 3);
   CBaseObject::~CBaseObject(this);
 }

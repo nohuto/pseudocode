@@ -20,10 +20,10 @@
 __int64 __fastcall AMLIRegEventHandler(unsigned int a1, __int64 a2, __int64 a3, __int64 a4)
 {
   _DWORD *v4; // r14
-  unsigned __int64 v5; // rbx
+  const void *v5; // rbx
   _DWORD *inited; // rax
   __int64 result; // rax
-  unsigned __int64 v11; // r15
+  const void *v11; // r15
   int v12; // ebx
   int v13; // ebx
   int v14; // ebx
@@ -46,12 +46,12 @@ __int64 __fastcall AMLIRegEventHandler(unsigned int a1, __int64 a2, __int64 a3, 
   unsigned int v31; // ebx
 
   v4 = 0LL;
-  v5 = a1;
+  v5 = (const void *)a1;
   dword_14008BD48 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( !g_SimulatorCallbackObject )
   {
-    v11 = a1;
+    v11 = (const void *)a1;
 LABEL_7:
     if ( (unsigned int)v5 <= 0xB )
     {
@@ -62,7 +62,7 @@ LABEL_7:
       }
       if ( (unsigned int)v5 > 6 )
       {
-        v20 = v5 - 7;
+        v20 = (_DWORD)v5 - 7;
         if ( v20 )
         {
           v21 = v20 - 1;
@@ -90,25 +90,25 @@ LABEL_7:
       {
         if ( (_DWORD)v5 != 6 )
         {
-          v12 = v5 - 1;
+          v12 = (_DWORD)v5 - 1;
           if ( v12 )
           {
             v13 = v12 - 1;
             if ( !v13 )
             {
-              v16 = &ghNotify;
+              v16 = (__int64 *)&ghNotify;
               goto LABEL_17;
             }
             v14 = v13 - 1;
             if ( !v14 )
             {
-              v16 = &ghFatal;
+              v16 = (__int64 *)&ghFatal;
               goto LABEL_17;
             }
             v15 = v14 - 1;
             if ( !v15 )
             {
-              v16 = &ghValidateTable;
+              v16 = (__int64 *)&ghValidateTable;
               goto LABEL_17;
             }
             if ( v15 == 1 )
@@ -122,7 +122,7 @@ LABEL_42:
             v31 = -1072431091;
             LogError(-1072431091);
             AcpiDiagTraceAmlError(0LL, -1072431091);
-            PrintDebugMessage(0xA4u, (const void *)v11, 0LL, 0LL, 0LL);
+            PrintDebugMessage(0xA4u, v11, 0LL, 0LL, 0LL);
 LABEL_55:
             if ( g_SimulatorCallbackObject )
             {
@@ -150,13 +150,13 @@ LABEL_55:
       v17 = RegRSAccess(a2, a3, a4, v19);
       goto LABEL_53;
     }
-    v23 = v5 - 12;
+    v23 = (_DWORD)v5 - 12;
     if ( v23 )
     {
       v24 = v23 - 1;
       if ( !v24 )
       {
-        v16 = &ghMapTable;
+        v16 = (__int64 *)&ghMapTable;
         goto LABEL_17;
       }
       v25 = v24 - 1;
@@ -180,7 +180,7 @@ LABEL_55:
       v28 = v27 - 1;
       if ( !v28 )
       {
-        v16 = &ghQueryDLMSupportHandler;
+        v16 = (__int64 *)&ghQueryDLMSupportHandler;
         goto LABEL_17;
       }
       v29 = v28 - 1;

@@ -172,7 +172,7 @@ NdisFreeCloneNetBufferList	0x11D20	.text	NdisFreeCloneNetBufferList.c	f5aadb58b7
 ??$ndisIterativeDPInvokeHandlerOnTracker@$02$$A6AXPEAXPEAU_NET_BUFFER_LIST@@K@Z@@YAXPEAXP6AX0PEAU_NET_BUFFER_LIST@@K@Z0PEAU_NDIS_ITERATIVE_DATA_PATH_TRACKER_ENTRY@@@Z	0x131C8	.text	ndisIterativeDPInvokeHandlerOnTracker_3,void (void _,_NET_BUFFER_LIST _,unsigned long)_.c	e1b8d8d9518fcdfb
 ?ndisIsFilterVerified@@YA_NPEAU_NDIS_FILTER_BLOCK@@@Z	0x13244	.text	ndisIsFilterVerified.c	8d080de4d09f6368
 ??$ndisIterativeDPAddNblsToTracker@$02@@YAXPEAU_NDIS_ITERATIVE_DATA_PATH_TRACKER_ENTRY@@PEAU_NET_BUFFER_LIST@@KKK@Z	0x1325C	.text	ndisIterativeDPAddNblsToTracker_3_.c	d96e370259378d6f
-?ndisNblTrackerTransferOwnershipInternal@@YAXPEAU_NET_BUFFER_LIST@@PEAUNDIS_NBL_TRACKER_HANDLE__@@1W4_NDIS_NBL_TRACKER_OWNERSHIP_EVENT@@K@Z	0x13284	.text	ndisNblTrackerTransferOwnershipInternal.c	43ca75874bc31cf4
+?ndisNblTrackerTransferOwnershipInternal@@YAXPEAU_NET_BUFFER_LIST@@PEAUNDIS_NBL_TRACKER_HANDLE__@@1W4_NDIS_NBL_TRACKER_OWNERSHIP_EVENT@@K@Z	0x13284	.text	ndisNblTrackerTransferOwnershipInternal.c	6296ea970cda2782
 ?ndisSourceHandleFromOwner@@YAPEAXT_NDIS_NBL_TRACKER_OWNER@@@Z	0x1339C	.text	ndisSourceHandleFromOwner.c	6c0169a09ca8324e
 ?ndisNblTrackerTransferOneNbl@@YAXPEAU_NET_BUFFER_LIST@@T_NDIS_NBL_TRACKER_OWNER@@PEAUNDIS_NBL_TRACKER_HANDLE__@@1PEAXPEA_J4@Z	0x133B8	.text	ndisNblTrackerTransferOneNbl.c	cf61614d15410d96
 NdisMSendNetBufferListsComplete	0x13430	.text	NdisMSendNetBufferListsComplete.c	374e05141b7c3f2b
@@ -740,8 +740,8 @@ wil_details_FeatureStateCache_TryEnableDeviceUsageFastPath	0x368C0	.text	wil_det
 wil_details_GetCurrentFeatureEnabledState	0x36914	.text	wil_details_GetCurrentFeatureEnabledState.c	9f7523344c496aed
 wil_details_MapReportingKind	0x36A70	.text	wil_details_MapReportingKind.c	4f4c1f90d78bc84b
 ??$ndisCallNextDatapathHandler@$01AEAPEAXAEAP6AXPEAXPEAU_NET_BUFFER_LIST@@KKK@ZAEAPEAXAEAPEAU1@AEAKAEAKAEAK@@YAXAEAPEAXAEAP6AXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z0AEAPEAU0@AEAK55@Z	0x36B10	.text	ndisCallNextDatapathHandler_2,void _ &,void (_&)(void _,_NET_BUFFER_LIST _,unsi_5dda9dd489cf3c27.c	90129d5a5a4d8e8e
-??$ndisInvokeIterativeDatapath@$01$$A6AXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z@@YAXPEAU_NET_BUFFER_LIST@@KKKPEAU_NDIS_OBJECT_HEADER@@PEAXP6AX20KKK@Z@Z	0x36B5C	.text	ndisInvokeIterativeDatapath_2,void (void _,_NET_BUFFER_LIST _,unsigned long,uns_509e826abc948d6b.c	f6493a2628676289
-??$ndisInvokeIterativeDatapath@$0A@$$A6AXPEAXPEAU_NET_BUFFER_LIST@@KK@Z@@YAXPEAU_NET_BUFFER_LIST@@KKKPEAU_NDIS_OBJECT_HEADER@@PEAXP6AX20KK@Z@Z	0x36C64	.text	ndisInvokeIterativeDatapath_0,void (void _,_NET_BUFFER_LIST _,unsigned long,unsigned long)_.c	f82a26416abc33a8
+??$ndisInvokeIterativeDatapath@$01$$A6AXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z@@YAXPEAU_NET_BUFFER_LIST@@KKKPEAU_NDIS_OBJECT_HEADER@@PEAXP6AX20KKK@Z@Z	0x36B5C	.text	ndisInvokeIterativeDatapath_2,void (void _,_NET_BUFFER_LIST _,unsigned long,uns_509e826abc948d6b.c	2b7f608337be5276
+??$ndisInvokeIterativeDatapath@$0A@$$A6AXPEAXPEAU_NET_BUFFER_LIST@@KK@Z@@YAXPEAU_NET_BUFFER_LIST@@KKKPEAU_NDIS_OBJECT_HEADER@@PEAXP6AX20KK@Z@Z	0x36C64	.text	ndisInvokeIterativeDatapath_0,void (void _,_NET_BUFFER_LIST _,unsigned long,unsigned long)_.c	e4c3dacdbe1861ac
 ??$ndisIterativeDPAddNblsToTracker@$01@@YAXPEAU_NDIS_ITERATIVE_DATA_PATH_TRACKER_ENTRY@@PEAU_NET_BUFFER_LIST@@KKK@Z	0x36D64	.text	ndisIterativeDPAddNblsToTracker_2_.c	69ffc1f817051aed
 ??$ndisIterativeDPAddNblsToTracker@$0A@@@YAXPEAU_NDIS_ITERATIVE_DATA_PATH_TRACKER_ENTRY@@PEAU_NET_BUFFER_LIST@@KKK@Z	0x36E00	.text	ndisIterativeDPAddNblsToTracker_0_.c	f3b1e4ea23046234
 ??$ndisIterativeDPGetNumNbls@$01@@YAKPEAU_NET_BUFFER_LIST@@@Z	0x36E60	.text	ndisIterativeDPGetNumNbls_2_.c	87d03d577c0c2b14
@@ -823,7 +823,7 @@ WPP_RECORDER_SF_Dq	0x3DC08	.text	WPP_RECORDER_SF_Dq_f9597615535b4905.c	0f0865dc5
 ndisGetMiniportIndicateList	0x3E4A0	.text	ndisGetMiniportIndicateList.c	ddb5b63aa2f9ca4b
 ?ndisMIndicateReceiveNblsWithThrottling@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x3E590	.text	ndisMIndicateReceiveNblsWithThrottling.c	7172a5e24cb40f03
 ndisMPeriodicPendingReceives	0x3E626	.text	ndisMPeriodicPendingReceives.c	8c7586b053efefb3
-ndisMQueueReceiveNetBufferLists	0x3E796	.text	ndisMQueueReceiveNetBufferLists.c	28325d8a177153db
+ndisMQueueReceiveNetBufferLists	0x3E796	.text	ndisMQueueReceiveNetBufferLists.c	c3a6b983e7d38a31
 ?ndisPeriodicReceivesGetMaxNblCount@@YAKPEAU_NDIS_MINIPORT_BLOCK@@@Z	0x3E820	.text	ndisPeriodicReceivesGetMaxNblCount.c	115e88a2aea565cc
 ndisPeriodicReceivesGetTimerPeriod	0x3E878	.text	ndisPeriodicReceivesGetTimerPeriod.c	35bc3d2540ecb7ac
 ndisPeriodicReceivesTimer	0x3E890	.text	ndisPeriodicReceivesTimer.c	14ba4159e2d6996f
@@ -1097,7 +1097,7 @@ _lambda_41733bf2d8819ac48e8a92fbe4ca966a_::operator()	0x649A8	.text	_lambda_4173
 ?ndisFInvokeCancelOidRequest@@YAXPEAU_NDIS_FILTER_BLOCK@@PEAX@Z	0x6514C	.text	ndisFInvokeCancelOidRequest.c	f7eec463004aa226
 ?ndisFIsLoopbackNetBuffer@@YAXPEAU_NDIS_FILTER_BLOCK@@PEAU_NET_BUFFER@@PEAU_NET_BUFFER_LIST@@PEAE3@Z	0x65210	.text	ndisFIsLoopbackNetBuffer.c	37fc08e6921b0c4f
 ?ndisFLoopbackNetBufferLists@@YAXPEAU_NDIS_FILTER_BLOCK@@PEAU_NET_BUFFER_LIST@@KKPEAPEAU2@@Z	0x65400	.text	ndisFLoopbackNetBufferLists.c	79189610a55e62ba
-?ndisFakeFilterReceiveHandler@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x65540	.text	ndisFakeFilterReceiveHandler.c	d8b292436cad4032
+?ndisFakeFilterReceiveHandler@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x65540	.text	ndisFakeFilterReceiveHandler.c	7a82e36537ea8d60
 ?ndisFakeFilterSendHandler@@YAXPEAXPEAU_NET_BUFFER_LIST@@KK@Z	0x65600	.text	ndisFakeFilterSendHandler.c	4ec5f4b7d7f57d71
 ?ndisFilterCancelSendNetBufferLists@@YAXPEAX0@Z	0x656D0	.text	ndisFilterCancelSendNetBufferLists.c	9b0f29f76db04e07
 ?ndisFilterCancelSendNetBufferListsInternal@@YAXPEAX@Z	0x65720	.text	ndisFilterCancelSendNetBufferListsInternal.c	abf374ac2c365564
@@ -1818,7 +1818,7 @@ NdisOpenNDKAdapter	0x9E040	.text	NdisOpenNDKAdapter.c	6554c6751e5ab821
 ndisNdkPcwAddCounter	0x9E0A0	.text	ndisNdkPcwAddCounter.c	d7133bb4cca51fb1
 ndisNdkPcwEnumerateInstances	0x9E220	.text	ndisNdkPcwEnumerateInstances.c	9a36e27db2542e3a
 ?ndisMDispatchReceiveNetBufferLists@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x9E330	.text	ndisMDispatchReceiveNetBufferLists.c	fded8fc28a21dbbe
-?ndisMDummyReceiveNetBufferLists@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x9EBE0	.text	ndisMDummyReceiveNetBufferLists.c	f65c7d600d4a58e7
+?ndisMDummyReceiveNetBufferLists@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x9EBE0	.text	ndisMDummyReceiveNetBufferLists.c	7d38cd31e7c450c6
 ?ndisReturnQueuedLowPowerNbls@@YAXPEAU_NDIS_MINIPORT_BLOCK@@E@Z	0x9EC60	.text	ndisReturnQueuedLowPowerNbls.c	03243dd3447cca1c
 ?ndisTraceRcv@@YAXPEAU_NDIS_MINIPORT_BLOCK@@_KI@Z	0x9ED2C	.text	ndisTraceRcv.c	9ab0e1b77b7a1468
 NdisMonitorReceiveDrop	0x9EDE0	.text	NdisMonitorReceiveDrop.c	926988add00c3674
@@ -2838,7 +2838,7 @@ _lambda_3ed15a572a362cb111cc1d3010d8268d_::operator()	0x11CEE4	PAGE	_lambda_3ed1
 ?ReadGuid@NetSetupPropertyBag@@QEAAJAEBU_NETSETUPPROPKEY@@AEAU_GUID@@@Z	0x11D014	PAGE	NetSetupPropertyBag.ReadGuid.c	54b0b9847bdd17f9
 ?ndisBindGetProtocolDriver@@YA?AV?$KRef@UNDIS_BIND_PROTOCOL_DRIVER@@@@PEAU_UNICODE_STRING@@_N1@Z	0x11D0A0	PAGE	ndisBindGetProtocolDriver.c	9023eaf7d324c57b
 ?ndisBindReadProtocolDriverConfiguration@@YA_NPEAUNDIS_BIND_PROTOCOL_DRIVER@@_N@Z	0x11D230	PAGE	ndisBindReadProtocolDriverConfiguration.c	a9357508a3cfce78
-?ndisBindReadProtocolDriverFromV3Registry@@YA_NPEAUNDIS_BIND_PROTOCOL_DRIVER@@@Z	0x11D264	PAGE	ndisBindReadProtocolDriverFromV3Registry.c	ca14818956c2cb86
+?ndisBindReadProtocolDriverFromV3Registry@@YA_NPEAUNDIS_BIND_PROTOCOL_DRIVER@@@Z	0x11D264	PAGE	ndisBindReadProtocolDriverFromV3Registry.c	541045a98470bdae
 KRegKey::QueryValueBlob__lambda_e39947f20d62f6dadaee29d84cf27eb0___	0x11D460	PAGE	KRegKey.QueryValueBlob__lambda_e39947f20d62f6dadaee29d84cf27eb0___.c	ca4d12476d16b6f8
 ?ReadNetworkInterfaceV2@BindRegistry@Ndis@@YAJAEAVKRegKey@@0AEAUNdisNetworkInterfacePersistedState@@@Z	0x11D558	PAGE	Ndis.BindRegistry.ReadNetworkInterfaceV2.c	1fc8c170a0c40fe7
 ?ReadString@NetSetupPropertyBag@@QEAAJAEBU_NETSETUPPROPKEY@@AEAV?$unique_ptr@UKString@Rtl@@U?$default_delete@UKString@Rtl@@@wistd@@@wistd@@@Z	0x11D8B0	PAGE	NetSetupPropertyBag.ReadString.c	6a4fe77adb45cdb9
@@ -2947,7 +2947,7 @@ _lambda_12a273c170595e0055a0ec70dd7bc2f3_::_lambda_invoker_cdecl_	0x121880	PAGE	
 ?ndisPublishSleepStudyCustomDataCsTraffic@@YAX_KPEBU_GUID@@PEAU_NDIS_MINIPORT_CS_TRAFFIC_STATS@@2@Z	0x12ABB0	PAGE	ndisPublishSleepStudyCustomDataCsTraffic.c	63fe2ebf33cfe433
 ndisPublishSleepStudyNapsCustomData	0x12AC98	PAGE	ndisPublishSleepStudyNapsCustomData.c	df941c48c8146cea
 ndisPublishSleepStudyNapsOidCustomData	0x12AEAC	PAGE	ndisPublishSleepStudyNapsOidCustomData.c	78ea5b42900218f1
-ndisPublishSleepStudyNicAutoPowerSaverCustomData	0x12AFC0	PAGE	ndisPublishSleepStudyNicAutoPowerSaverCustomData.c	0aee905aa8d87b6d
+ndisPublishSleepStudyNicAutoPowerSaverCustomData	0x12AFC0	PAGE	ndisPublishSleepStudyNicAutoPowerSaverCustomData.c	77f9f45f391e30ec
 ?ndisPublishSleepStudyNicAutoPowerSaverStats@@YAXPEAU_NDIS_MINIPORT_BLOCK@@_KPEBU_GUID@@@Z	0x12B10C	PAGE	ndisPublishSleepStudyNicAutoPowerSaverStats.c	e036cc54f28d0588
 ?ndisRequestNicQuiet@@YAJPEAU_NDIS_MINIPORT_BLOCK@@E@Z	0x12B2E4	PAGE	ndisRequestNicQuiet.c	1b627d8881e76b7f
 ?ndisWaitForEvent@@YAXPEAU_KEVENT@@@Z	0x12B4CC	PAGE	ndisWaitForEvent.c	dbf757f30405f93e

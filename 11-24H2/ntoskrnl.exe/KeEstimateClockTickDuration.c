@@ -78,7 +78,7 @@ int *__fastcall KeEstimateClockTickDuration(
   v13 = 0LL;
   if ( IsEnabledNoReportingNoInline && KiClockTimerPerCpuTickScheduling )
   {
-    ClockTimerEarliestDeadline = KiGetClockTimerEarliestDeadline(a1, 0);
+    ClockTimerEarliestDeadline = KiGetClockTimerEarliestDeadline((struct _KPRCB *)a1, 0);
     v24 = ClockTimerEarliestDeadline;
     if ( ClockTimerEarliestDeadline >= 7 )
     {
@@ -98,7 +98,7 @@ LABEL_8:
   LODWORD(v25) = v16;
   if ( *(_BYTE *)(a1 + 33) == (_BYTE)v13 )
   {
-    KiGetNextTimerExpirationDueTime(a1, 0, a6, v19, v20, a5, &v27, (int *)&v25, v13);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 0, a6, v19, v20, a5, &v27, (int *)&v25, v13);
     v17 = Feature_Servicing_Kernel_ClockTickIdleEstimateFix__private_IsEnabledNoReportingNoInline();
     v11 = v27;
     v13 = 0LL;
@@ -127,7 +127,7 @@ LABEL_8:
       a2 = v13;
       goto LABEL_25;
     }
-    KiGetNextTimerExpirationDueTime(a1, 1, a6, v19, v20, a5, &v27, (int *)&v25, v13);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 1, a6, v19, v20, a5, &v27, (int *)&v25, v13);
     v13 = 0LL;
     v11 = v27;
     if ( a6 + (unsigned int)KiLastRequestedTimeIncrement >= v27 )

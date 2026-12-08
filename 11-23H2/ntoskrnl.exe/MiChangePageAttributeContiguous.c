@@ -36,7 +36,7 @@ unsigned __int64 __fastcall MiChangePageAttributeContiguous(__int64 a1, __int64 
   unsigned int v15; // ecx
   char v16; // al
   unsigned int v17; // ecx
-  unsigned __int64 *v18; // rcx
+  _SLIST_ENTRY *v18; // rcx
   LOGICAL ShouldYieldProcessor; // eax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -170,7 +170,7 @@ unsigned __int64 __fastcall MiChangePageAttributeContiguous(__int64 a1, __int64 
           SchedulerAssist[5] &= v23;
           if ( v24 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
           v7 = 0LL;
         }
@@ -180,11 +180,11 @@ unsigned __int64 __fastcall MiChangePageAttributeContiguous(__int64 a1, __int64 
     while ( v9 < v8 );
     result = v28;
   }
-  v18 = (unsigned __int64 *)(result + 16);
+  v18 = (_SLIST_ENTRY *)(result + 16);
   if ( !v5 )
   {
     return MiSetOriginalPtePfnFromFreeList(v18);
   }
-  *v18 &= 0xFFFFFFFFFFFFFC1FuLL;
+  v18->Next = (_SLIST_ENTRY *)((unsigned __int64)v18->Next & 0xFFFFFFFFFFFFFC1FuLL);
   return result;
 }

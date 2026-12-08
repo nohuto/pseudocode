@@ -16,7 +16,7 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, enum DEVICE_SCAL
 {
   COLORREF v9; // edi
   const struct tagRECT *v10; // r8
-  struct Geometry::CRect *v11; // rbx
+  HDC v11; // rbx
   __int64 Color; // rax
   __int64 v13; // r8
   struct Geometry::CRect *GlyphFont; // [rsp+30h] [rbp-18h] BYREF
@@ -27,9 +27,9 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, enum DEVICE_SCAL
     GDIHelpers::FillRectARGB(hdc, a2, v10, v9);
   }
   GDIHelpers::FillRectARGB(hdc, a3, v10, v9);
-  v11 = (struct Geometry::CRect *)h;
+  v11 = h;
   GlyphFont = 0LL;
-  if ( h || (GlyphFont = (struct Geometry::CRect *)JointDivider_LoadGlyphFont(a4), (v11 = GlyphFont) != 0LL) )
+  if ( h || (GlyphFont = (struct Geometry::CRect *)JointDivider_LoadGlyphFont(a4), (v11 = (HDC)GlyphFont) != 0LL) )
   {
     Color = CImmersiveColor::GetColor(0xDBu);
     v13 = 59247LL;
@@ -37,7 +37,7 @@ void __fastcall JointDivider_Paint(HDC hdc, RECT *a2, RECT *a3, enum DEVICE_SCAL
     {
       LOWORD(v13) = -6268;
     }
-    GDIHelpers::RenderCenteredGlyph(hdc, (HDC)v11, (const struct tagRECT *)v13, v9, Color & 0xFFFFFF, a3);
+    GDIHelpers::RenderCenteredGlyph(hdc, v11, (const struct tagRECT *)v13, v9, Color & 0xFFFFFF, a3);
   }
   wil::details::unique_storage<wil::details::resource_policy<HFONT__ *,int (*)(void *),&int DeleteObject(void *),wistd::integral_constant<unsigned __int64,0>,HFONT__ *,HFONT__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HFONT__ *,int (*)(void *),&int DeleteObject(void *),wistd::integral_constant<unsigned __int64,0>,HFONT__ *,HFONT__ *,0,std::nullptr_t>>((void **)&GlyphFont);
 }

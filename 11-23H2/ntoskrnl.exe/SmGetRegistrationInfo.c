@@ -14,11 +14,11 @@
 __int64 __fastcall SmGetRegistrationInfo(__int64 a1, KPROCESSOR_MODE a2, __int64 a3)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v4; // rbp
+  _EX_RUNDOWN_REF *v4; // rbp
   int v8; // edi
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (volatile signed __int64 *)(a1 + 1992);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 1992);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 1992), 0);
   if ( (*(_DWORD *)(a1 + 1976) & 8) != 0 )
@@ -33,7 +33,7 @@ __int64 __fastcall SmGetRegistrationInfo(__int64 a1, KPROCESSOR_MODE a2, __int64
       *(_DWORD *)(a1 + 1976) |= 8u;
     }
   }
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

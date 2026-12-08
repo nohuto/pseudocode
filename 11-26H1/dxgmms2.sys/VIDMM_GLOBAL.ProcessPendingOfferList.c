@@ -17,24 +17,24 @@
 void __fastcall VIDMM_GLOBAL::ProcessPendingOfferList(struct _KTHREAD **this)
 {
   struct _KTHREAD **v2; // rbp
-  VIDMM_GLOBAL *v3; // rsi
+  struct _KTHREAD **v3; // rsi
   __int64 v4; // rcx
   __int64 v5; // r8
-  VIDMM_GLOBAL *v6; // rbx
+  struct _KTHREAD **v6; // rbx
   unsigned __int64 *v7; // rcx
   unsigned __int64 *v8; // rcx
   signed __int64 v9; // rbx
   __int64 v10; // rbx
   struct _KTHREAD *v11; // rax
   char v12; // r12
-  VIDMM_GLOBAL *v13; // rbx
+  struct _KTHREAD **v13; // rbx
   struct VIDMM_GLOBAL_ALLOC *v14; // r15
-  VIDMM_GLOBAL *v15; // r14
+  struct _KTHREAD **v15; // r14
   __int64 v16; // r8
   __int64 v17; // rbp
   __int64 v18; // rcx
   __int64 v19; // rcx
-  VIDMM_GLOBAL **v20; // rcx
+  struct _KTHREAD ***v20; // rcx
   char v21[8]; // [rsp+50h] [rbp-48h] BYREF
   PULONG_PTR PushLock; // [rsp+58h] [rbp-40h]
   int v23; // [rsp+60h] [rbp-38h]
@@ -46,7 +46,7 @@ void __fastcall VIDMM_GLOBAL::ProcessPendingOfferList(struct _KTHREAD **this)
   v2 = this + 5031;
   v23 = 0;
   PushLock = (PULONG_PTR)(this + 5031);
-  v3 = (VIDMM_GLOBAL *)(this + 4989);
+  v3 = this + 4989;
   if ( this != (struct _KTHREAD **)-40248LL && this[5032] == KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
@@ -62,7 +62,7 @@ void __fastcall VIDMM_GLOBAL::ProcessPendingOfferList(struct _KTHREAD **this)
       0LL);
   }
   DXGAUTOPUSHLOCK::AcquireShared((DXGAUTOPUSHLOCK *)v21);
-  v6 = *(VIDMM_GLOBAL **)v3;
+  v6 = (struct _KTHREAD **)*v3;
   if ( v23 == 1 )
   {
     v7 = PushLock;
@@ -88,16 +88,16 @@ LABEL_8:
     {
       v12 = 0;
       DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v21, v2);
-      if ( *(VIDMM_GLOBAL **)v3 != v3 )
+      if ( *v3 != (struct _KTHREAD *)v3 )
       {
         v12 = 1;
         VIDMM_GLOBAL::StartPreparation((__int64)this, 0xFFFFFFFF, 0LL, 0LL, 0x3E9u);
-        v13 = *(VIDMM_GLOBAL **)v3;
+        v13 = (struct _KTHREAD **)*v3;
         while ( v13 != v3 )
         {
-          v14 = (VIDMM_GLOBAL *)((char *)v13 - 272);
+          v14 = (struct VIDMM_GLOBAL_ALLOC *)(v13 - 34);
           v15 = v13;
-          v13 = *(VIDMM_GLOBAL **)v13;
+          v13 = (struct _KTHREAD **)*v13;
           VIDMM_GLOBAL::RemoveAllocationFromOfferList((VIDMM_GLOBAL *)this, v14);
           v17 = *(_QWORD *)v14;
           v18 = *(unsigned __int16 *)(*((_QWORD *)v14 + 49) + 8LL);
@@ -109,15 +109,15 @@ LABEL_8:
             }
             v19 = *((_QWORD *)this[5041] + ((*(_DWORD *)(v17 + 60) >> 2) & 0x3F));
             (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v19 + 376LL))(v19, v17);
-            v20 = (VIDMM_GLOBAL **)this[4992];
-            if ( *v20 != (VIDMM_GLOBAL *)(this + 4991) )
+            v20 = (struct _KTHREAD ***)this[4992];
+            if ( *v20 != this + 4991 )
             {
               __fastfail(3u);
             }
-            *(_QWORD *)v15 = this + 4991;
-            *((_QWORD *)v15 + 1) = v20;
+            *v15 = (struct _KTHREAD *)(this + 4991);
+            v15[1] = (struct _KTHREAD *)v20;
             *v20 = v15;
-            this[4992] = v15;
+            this[4992] = (struct _KTHREAD *)v15;
           }
         }
       }

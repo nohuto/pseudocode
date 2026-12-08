@@ -18,7 +18,7 @@ void __fastcall ADAPTER_DISPLAY::OnMonitorConnectionChanged(
 {
   unsigned int v3; // edi
   struct _LUID *v5; // rdx
-  DXGADAPTER *v6; // rcx
+  PERESOURCE *v6; // rcx
   struct DXGGLOBAL *Global; // rax
   __int64 v8; // rdi
   int v9; // eax
@@ -32,9 +32,9 @@ void __fastcall ADAPTER_DISPLAY::OnMonitorConnectionChanged(
   {
     ADAPTER_DISPLAY::MarkCommitVidPnOnModeChange(this, v3, 1);
   }
-  v6 = (DXGADAPTER *)this[2];
+  v6 = this[2];
   v11 = 0;
-  if ( (*((_DWORD *)v6 + 111) & 0x100) != 0 && DXGADAPTER::IsAdapterSessionized(v6, v5, &v11, 0LL) )
+  if ( (*((_DWORD *)v6 + 111) & 0x100) != 0 && DXGADAPTER::IsAdapterSessionized((DXGADAPTER *)v6, v5, &v11, 0LL) )
   {
     Global = DXGGLOBAL::GetGlobal();
     v8 = v11;

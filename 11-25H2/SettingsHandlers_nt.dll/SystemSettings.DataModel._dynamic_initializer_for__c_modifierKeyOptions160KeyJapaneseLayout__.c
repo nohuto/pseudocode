@@ -65,9 +65,9 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_modifierKeyOptions160
   v2[6] = *((_OWORD *)&_ImageBase + 227139);
   v2[7] = *((_OWORD *)&_ImageBase + 227140);
   v2[8] = *((_OWORD *)&_ImageBase + 227141);
-  v2[9] = *((_OWORD *)&word_180000010 + 227141);
-  *((_QWORD *)v2 + 20) = *(_QWORD *)&word_18000001C[1817130];
-  *((_DWORD *)v2 + 42) = *(_DWORD *)&word_180000028[1817128];
+  v2[9] = *((_OWORD *)&_ImageBase + 227142);
+  *((_QWORD *)v2 + 20) = *((_QWORD *)&_ImageBase + 454286);
+  *((_DWORD *)v2 + 42) = *((_DWORD *)&_ImageBase + 908574);
   *((_WORD *)v2 + 86) = 0;
   dword_18042B010 = 3;
   byte_18042B014 = 1;
@@ -88,7 +88,7 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_modifierKeyOptions160
   v3[7] = *((_OWORD *)&_ImageBase + 227130);
   v3[8] = *((_OWORD *)&_ImageBase + 227131);
   *((_QWORD *)v3 + 18) = *((_QWORD *)&_ImageBase + 454264);
-  *((_WORD *)v3 + 76) = *(&_ImageBase + 1817060);
+  *((_WORD *)v3 + 76) = *((_WORD *)&_ImageBase + 1817060);
   *((_WORD *)v3 + 77) = 0;
   dword_18042B038 = 4;
   byte_18042B03C = 0;

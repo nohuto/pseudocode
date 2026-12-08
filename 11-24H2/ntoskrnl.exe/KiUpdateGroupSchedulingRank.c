@@ -133,7 +133,7 @@ LABEL_5:
       }
       if ( (*(_BYTE *)&v8->0 & 4) != 0 && !a2->GroupSchedulingOverQuota )
       {
-        KeInterlockedSetProcessorAffinityEx((__int64)KiGroupSchedulingOverQuotaMask, a2->Number);
+        KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, a2->Number);
         v23 = KiClockTimerPerCpuTickScheduling == 0;
         a2->GroupSchedulingOverQuota = 1;
         if ( !v23 )
@@ -144,7 +144,7 @@ LABEL_5:
           {
             KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
           }
-          KiSetClockTimerDeadlineNoWake((__int64)a2, 4);
+          KiSetClockTimerDeadlineNoWake(a2, 4);
           if ( KiIrqlFlags )
           {
             KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

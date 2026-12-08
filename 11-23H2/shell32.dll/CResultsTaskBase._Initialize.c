@@ -136,7 +136,7 @@ __int64 __fastcall CResultsTaskBase::_Initialize(
           LODWORD(pv) = 1;
           Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 9);
           v12 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                  (__int64 *)this + 9,
+                  (struct IUnknown *)this + 9,
                   &GUID_342ecf84_d6d8_4eb5_9283_91a59d8a01f8,
                   &v32,
                   (int *)&pv);

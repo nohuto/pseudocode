@@ -21,7 +21,7 @@ void __fastcall NvmeControllerDeleteNvmeNamespace(_KEVENT **a1)
   _KEVENT *v2; // rcx
   _LIST_ENTRY *Flink; // rcx
   __int64 *v4; // rdx
-  _IO_WORKITEM *v5; // rcx
+  _LIST_ENTRY *v5; // rcx
   _LIST_ENTRY *Blink; // rcx
   _LIST_ENTRY *v7; // rcx
   _EX_RUNDOWN_REF_CACHE_AWARE *v8; // rcx
@@ -55,10 +55,10 @@ void __fastcall NvmeControllerDeleteNvmeNamespace(_KEVENT **a1)
     NvmeControllerFreeExtendedCommand((__int64)(*a1)->Header.WaitListHead.Blink, v4);
     *(_QWORD *)&(*a1)[22].Header.Lock = 0LL;
   }
-  v5 = (_IO_WORKITEM *)(*a1)[22].Header.WaitListHead.Flink;
+  v5 = (*a1)[22].Header.WaitListHead.Flink;
   if ( v5 )
   {
-    IoFreeWorkItem(v5);
+    IoFreeWorkItem((PIO_WORKITEM)v5);
     (*a1)[22].Header.WaitListHead.Flink = 0LL;
   }
   Blink = (*a1)[7].Header.WaitListHead.Blink;

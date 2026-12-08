@@ -13,7 +13,7 @@ __int64 __fastcall WlAccessibilityOnStartOSK(struct _WLSM_GLOBAL_CONTEXT *a1, in
   unsigned int v4; // ebx
   __int64 v5; // r8
   int started; // eax
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   HKEY hKey; // [rsp+50h] [rbp+18h] BYREF
 
   hKey = 0LL;
@@ -30,15 +30,11 @@ __int64 __fastcall WlAccessibilityOnStartOSK(struct _WLSM_GLOBAL_CONTEXT *a1, in
     goto LABEL_8;
   }
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x53u,
-      (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids,
-      started);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x53u, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids, started);
 LABEL_8:
     v7 = WPP_GLOBAL_Control;
   }
@@ -47,9 +43,9 @@ LABEL_8:
     RegCloseKey(hKey);
     v7 = WPP_GLOBAL_Control;
   }
-  if ( v7 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v7 + 7) & 0x40000) != 0 && *((_BYTE *)v7 + 25) >= 4u )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x40000) != 0 && v7->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)v7 + 2), 0x54u, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids, v4);
+    WPP_SF_d(v7->Logger, 0x54u, (__int64)&WPP_2d3d423c4cde33b404e7eac433d862bb_Traceguids, v4);
   }
   return v4;
 }

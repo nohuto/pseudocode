@@ -7,7 +7,7 @@
  *     PfTReplaceCurrentBuffer
  */
 
-unsigned __int64 __fastcall PfpLogPageAccess(__int64 a1, _DWORD *a2, _BYTE *a3, __int64 a4, int a5)
+unsigned __int64 __fastcall PfpLogPageAccess(__int64 a1, _SLIST_ENTRY *a2, _BYTE *a3, __int64 a4, int a5)
 {
   unsigned __int64 v5; // rdi
   __int16 v6; // bp
@@ -67,12 +67,12 @@ unsigned __int64 __fastcall PfpLogPageAccess(__int64 a1, _DWORD *a2, _BYTE *a3, 
   v5 = 0LL;
   v6 = -1;
   v61 = -1;
-  if ( (*a2 & 0x1FF) == 0 )
+  if ( ((__int64)a2->Next & 0x1FF) == 0 )
   {
     goto LABEL_9;
   }
   v62 = 0;
-  v10 = *(_QWORD *)(a4 - 8LL * (*a2 & 0x1FF));
+  v10 = *(_QWORD *)(a4 - 8LL * ((__int64)a2->Next & 0x1FF));
   v11 = v10 & 0xFFFFFFFFFFFFFFFCuLL;
   v12 = 0;
   while ( 1 )
@@ -390,15 +390,15 @@ LABEL_22:
         v5 += 16LL;
       }
       v31 = *(_QWORD *)v5;
-      if ( (*a2 & 0x1FF) != 0 )
+      if ( ((__int64)a2->Next & 0x1FF) != 0 )
       {
         v32 = v31 & 0xFFFFFFFFFFFFFFFCuLL;
         *(_QWORD *)v5 = v32;
-        v33 = ((unsigned __int8)v32 ^ (unsigned __int8)((unsigned __int64)(unsigned int)*a2 >> 7)) & 4 ^ v32;
+        v33 = ((unsigned __int8)v32 ^ (unsigned __int8)((unsigned __int64)LODWORD(a2->Next) >> 7)) & 4 ^ v32;
         *(_QWORD *)v5 = v33;
-        v34 = ((unsigned __int8)v33 ^ (unsigned __int8)((unsigned __int64)(unsigned int)*a2 >> 7)) & 8 ^ v33;
+        v34 = ((unsigned __int8)v33 ^ (unsigned __int8)((unsigned __int64)LODWORD(a2->Next) >> 7)) & 8 ^ v33;
         *(_QWORD *)v5 = v34;
-        v35 = v34 & 0xF | (16LL * (unsigned int)(*(_QWORD *)a2 >> 12));
+        v35 = v34 & 0xF | (16LL * (unsigned int)((unsigned __int64)a2->Next >> 12));
         *(_WORD *)(v5 + 10) = v6;
         *(_QWORD *)v5 = v35;
         *(_WORD *)(v5 + 8) = v61;
@@ -407,9 +407,9 @@ LABEL_22:
       {
         v37 = v31 & 0xFFFFFFFFFFFFFFFCuLL | 1;
         *(_QWORD *)v5 = v37;
-        v38 = (8 * v25) | (((unsigned __int8)v37 ^ (unsigned __int8)((unsigned __int64)(unsigned int)*a2 >> 7)) & 4 ^ v37) & 0xFFFFFFFFFFFFFFE7uLL;
+        v38 = (8 * v25) | (((unsigned __int8)v37 ^ (unsigned __int8)((unsigned __int64)LODWORD(a2->Next) >> 7)) & 4 ^ v37) & 0xFFFFFFFFFFFFFFE7uLL;
         *(_QWORD *)v5 = v38;
-        *(_QWORD *)v5 = *(_QWORD *)a2 ^ (*a2 ^ (unsigned int)v38) & 0xFFF;
+        *(_QWORD *)v5 = (__int64)a2->Next ^ (LODWORD(a2->Next) ^ (unsigned int)v38) & 0xFFF;
         if ( v25 == 2 )
         {
           *(_WORD *)(v5 + 10) = v6;

@@ -21,19 +21,21 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 *__fastcall wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(__int64 *a1, __int64 a2)
+__int64 *__fastcall wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+        struct IControlChangeNotifyVtbl *a1,
+        struct IControlChangeNotify *a2)
 {
-  __int64 v3; // rdi
+  HRESULT (__stdcall *QueryInterface)(IControlChangeNotify *, const IID *const, void **); // rdi
 
-  v3 = *a1;
-  *a1 = a2;
+  QueryInterface = a1->QueryInterface;
+  a1->QueryInterface = (HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **))a2;
   if ( a2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(struct IControlChangeNotify *))a2->lpVtbl->AddRef)(a2);
   }
-  if ( v3 )
+  if ( QueryInterface )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+    (*(void (__fastcall **)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **)))(*(_QWORD *)QueryInterface + 16LL))(QueryInterface);
   }
-  return a1;
+  return (__int64 *)a1;
 }

@@ -19,7 +19,7 @@ __int64 __fastcall TaskCondEval_RegkeyExists(struct INamedPropertyStore *a1, int
 
   v3 = 0;
   pv = 0LL;
-  String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"Regkey", (PWSTR *)&pv);
+  String = INamedPropertyStore_GetString(a1, (__int64)L"Regkey", (PWSTR *)&pv);
   if ( String >= 0 )
   {
     v7 = 0LL;

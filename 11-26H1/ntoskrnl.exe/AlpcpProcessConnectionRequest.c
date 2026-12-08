@@ -259,7 +259,7 @@ __int64 __fastcall AlpcpProcessConnectionRequest(
             }
             v27 = a3 + 24;
           }
-          AlpcpGetDataFromMessage(v23, v27, a8);
+          AlpcpGetDataFromMessage((_KTHREAD *)v23, v27, a8);
           v24 = (unsigned int)v33;
         }
         else
@@ -279,7 +279,7 @@ __int64 __fastcall AlpcpProcessConnectionRequest(
         }
         if ( v37 )
         {
-          AlpcpExposeAttributes(v26, a2, v23, v30, (__int64)v37, a8);
+          AlpcpExposeAttributes(v26, a2, (_KTHREAD *)v23, v30, (__int64)v37, a8);
         }
         AlpcpUnlockMessage(v23);
       }

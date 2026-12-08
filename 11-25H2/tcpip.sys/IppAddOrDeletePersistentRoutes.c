@@ -117,7 +117,7 @@ void __fastcall IppAddOrDeletePersistentRoutes(__int64 a1, __int64 a2, int a3, i
                 goto LABEL_29;
               }
             }
-            if ( !HasPrefix(**(char ***)(a2 + 16), (char *)(v13 + v37 + 40), *(_DWORD *)(a2 + 188)) )
+            if ( !HasPrefix(**(IN_ADDR ***)(a2 + 16), (IN6_ADDR *)(v13 + v37 + 40), *(_DWORD *)(a2 + 188)) )
             {
               goto LABEL_29;
             }

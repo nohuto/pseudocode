@@ -110,7 +110,7 @@ __int64 __fastcall CCursorVisual::GetContentBounds(CVisual *this, float *a2, dou
     v54 = &v55;
     if ( CCursorState::HasVisibleShape(v9) )
     {
-      SnappedShapeRect = (unsigned int *)CCursorState::GetSnappedShapeRect(v10, (__int64)&v52);
+      SnappedShapeRect = (unsigned int *)CCursorState::GetSnappedShapeRect(v10, &v52);
       v12 = (const struct tagRECT *)PixelAlign((int *)&v42, SnappedShapeRect, a3);
       v13 = CRegion::TryAddRectangle((FastRegion::CRegion **)&v54, v12);
       if ( v13 < 0 )

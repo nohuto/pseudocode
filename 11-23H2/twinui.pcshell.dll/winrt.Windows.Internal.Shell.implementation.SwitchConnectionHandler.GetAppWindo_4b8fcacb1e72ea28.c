@@ -31,9 +31,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
   char *RemoteSystem; // rax
   winrt::Windows::Internal::Shell::implementation::RemoteSystem *v11; // r14
   __int64 v12; // rcx
-  int *v13; // rax
+  GUID *v13; // rax
   __int64 v14; // rcx
-  int *v15; // rax
+  GUID *v15; // rax
   void **v16; // rcx
   volatile signed __int32 **v17; // rdi
   volatile signed __int32 *v18; // rbx
@@ -58,10 +58,10 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
     {
       v20 = (struct winrt::impl::hstring_header *)*((_QWORD *)i + 3);
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v20);
-      v15 = (int *)lambda_d0d4ed4ae20f08bb1b2e1f4766442458_::operator()_winrt::com_ptr_IVirtualDesktop___(
-                     v14,
-                     &v27,
-                     (__int64 *)&v20);
+      v15 = (GUID *)lambda_d0d4ed4ae20f08bb1b2e1f4766442458_::operator()_winrt::com_ptr_IVirtualDesktop___(
+                      v14,
+                      &v27,
+                      (__int64 *)&v20);
       winrt::guid::convert<1,_GUID>((__int64)&v22, v15);
       *(_OWORD *)(a2 + 4) = v22;
       *(_BYTE *)a2 = 1;
@@ -89,10 +89,10 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
       {
         v21 = *((_QWORD *)i + 3);
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v21);
-        v13 = (int *)lambda_d0d4ed4ae20f08bb1b2e1f4766442458_::operator()_winrt::com_ptr_IVirtualDesktop___(
-                       v12,
-                       &v27,
-                       &v21);
+        v13 = (GUID *)lambda_d0d4ed4ae20f08bb1b2e1f4766442458_::operator()_winrt::com_ptr_IVirtualDesktop___(
+                        v12,
+                        &v27,
+                        &v21);
         winrt::guid::convert<1,_GUID>((__int64)&v22, v13);
         *(_OWORD *)(a2 + 4) = v22;
         *(_BYTE *)a2 = 1;

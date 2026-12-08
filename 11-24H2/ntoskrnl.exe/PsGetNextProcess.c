@@ -40,16 +40,12 @@
 __int64 *__fastcall PsGetNextProcess(_QWORD *Object)
 {
   struct _KTHREAD *CurrentThread; // r14
-  __int64 v3; // rbp
+  __int64 *v3; // rbp
   __int64 *v4; // rdi
   int v5; // r15d
   __int64 *v6; // rbx
   __int64 *v7; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  bool v12; // zf
+  bool v8; // zf
 
   CurrentThread = KeGetCurrentThread();
   v3 = 0LL;
@@ -85,13 +81,13 @@ __int64 *__fastcall PsGetNextProcess(_QWORD *Object)
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspActiveProcessLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&PspActiveProcessLock);
+    ExfReleasePushLockShared((signed __int64 *)&PspActiveProcessLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspActiveProcessLock);
-  v12 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v8 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v8 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v9, v8, v10, v11);
+    KiCheckForKernelApcDelivery();
   }
   if ( Object )
   {
@@ -101,5 +97,5 @@ __int64 *__fastcall PsGetNextProcess(_QWORD *Object)
   {
     return v4;
   }
-  return (__int64 *)v3;
+  return v3;
 }

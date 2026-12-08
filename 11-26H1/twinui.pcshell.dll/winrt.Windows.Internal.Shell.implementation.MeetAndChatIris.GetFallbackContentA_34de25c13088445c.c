@@ -41,11 +41,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatIris
   signed int v12; // eax
   __int64 v13; // rcx
   _QWORD *v14; // rbx
-  __int64 *v15; // rax
+  struct IUnknown *v15; // rax
   __int64 v16; // rdx
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v17; // rcx
   const struct winrt::impl::slim_source_location *v18; // rax
-  __int64 *View; // rax
+  struct IUnknown *View; // rax
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v20; // rcx
   _BYTE pExceptionObject[136]; // [rsp+60h] [rbp-88h] BYREF
   __int64 *v22; // [rsp+F8h] [rbp+10h]
@@ -137,9 +137,9 @@ LABEL_13:
           winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 104));
           v13 = *(_QWORD *)(a1 + 88) + 8LL;
         }
-        View = winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
-                 (__int64 **)(a1 + 40),
-                 (_QWORD *)(a1 + 136));
+        View = (struct IUnknown *)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
+                                    (__int64 **)(a1 + 40),
+                                    (_QWORD *)(a1 + 136));
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 - 8), View);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 136));
         v20 = *(winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **)(a1 + 48);
@@ -159,9 +159,9 @@ LABEL_13:
       }
       else
       {
-        v15 = winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
-                (__int64 **)(a1 + 40),
-                (_QWORD *)(a1 + 144));
+        v15 = (struct IUnknown *)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
+                                   (__int64 **)(a1 + 40),
+                                   (_QWORD *)(a1 + 144));
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 - 8), v15);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 144));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 40));

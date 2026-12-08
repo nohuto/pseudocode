@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
   signed int v8; // eax
   char *v9; // r15
   char *v10; // rsi
-  __int64 v11; // rdi
+  PVOID Ptr; // rdi
   __int64 *v12; // rcx
   __int64 v13; // rax
   int v14; // eax
@@ -38,7 +38,7 @@ void __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
   void (__fastcall *v16)(__int64, __int64, _QWORD); // rsi
   _QWORD *v17; // rax
   __int64 v18; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-28h] BYREF
+  RTL_SRWLOCK v19; // [rsp+28h] [rbp-28h] BYREF
   __int64 v20; // [rsp+30h] [rbp-20h] BYREF
   char *v21; // [rsp+38h] [rbp-18h]
   LPVOID pv; // [rsp+40h] [rbp-10h] BYREF
@@ -80,7 +80,7 @@ void __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
   v9 = (char *)pv;
   v10 = (char *)pv + 4 * v23;
   v21 = v10;
-  v11 = v19;
+  Ptr = v19.Ptr;
   while ( v9 != v10 )
   {
     v26 = 0LL;
@@ -98,7 +98,7 @@ void __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
       {
         v15 = *((_QWORD *)this + 4);
         v16 = *(void (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v15 + 32LL);
-        v17 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v11 + 24LL))(v11, &v20);
+        v17 = (_QWORD *)(*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)Ptr + 24LL))(Ptr, &v20);
         v16(v15, v26, *v17);
         Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v20);
         v10 = v21;
@@ -123,7 +123,7 @@ void __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v18);
   }
-  if ( v11 )
+  if ( Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
   }

@@ -33,7 +33,7 @@ void __fastcall KiProcessPendingForegroundBoosts(
   __int64 v16; // rdi
   int v17; // [rsp+20h] [rbp-20h] BYREF
   _QWORD *v18; // [rsp+28h] [rbp-18h] BYREF
-  __int128 v19; // [rsp+30h] [rbp-10h] BYREF
+  _EXT_SET_PARAMETERS_V0 v19; // [rsp+30h] [rbp-10h] BYREF
 
   v18 = 0LL;
   v4 = 0LL;
@@ -72,8 +72,8 @@ void __fastcall KiProcessPendingForegroundBoosts(
   KxReleaseSpinLock((volatile signed __int64 *)&qword_140C425D8);
   if ( v7 )
   {
-    *((_QWORD *)&v19 + 1) = -1LL;
-    KeSetTimer2((__int64)&KiForegroundState, -150000LL * (KiForegroundBoostTicks - v5), 0LL, (__int64)&v19);
+    v19.NoWakeTolerance = -1LL;
+    KeSetTimer2((__int64)&KiForegroundState, -150000LL * (KiForegroundBoostTicks - v5), 0LL, &v19);
   }
   while ( v4 )
   {
@@ -112,10 +112,10 @@ void __fastcall KiProcessPendingForegroundBoosts(
       }
       if ( (v9 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( v10 );
   }
-  KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+  KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
 }

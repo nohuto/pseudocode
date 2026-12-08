@@ -118,19 +118,19 @@ __int64 __fastcall UserKSTInitialize(void *a1, void *a2)
       IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
         (IOCPDispatcher *)gpKSTIOCPDispatcher,
         *((void **)gpKernelSensorThread + 9),
-        lambda_41d3d8e444f2107bdec37176a1b6496a_::_lambda_invoker_cdecl_,
+        (void (*)(void *))lambda_41d3d8e444f2107bdec37176a1b6496a_::_lambda_invoker_cdecl_,
         0LL);
       IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
         (IOCPDispatcher *)gpKSTIOCPDispatcher,
         *((void **)gpKernelSensorThread + 10),
-        lambda_8c448fb33d037e95b4f6f526a46cb96d_::_lambda_invoker_cdecl_,
+        (void (*)(void *))lambda_8c448fb33d037e95b4f6f526a46cb96d_::_lambda_invoker_cdecl_,
         0LL);
       IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
         (IOCPDispatcher *)gpKSTIOCPDispatcher,
         *((void **)gpKernelSensorThread + 11),
-        lambda_c9e4fec9532ca8e5b5101c78de254c3e_::_lambda_invoker_cdecl_,
+        (void (*)(void *))lambda_c9e4fec9532ca8e5b5101c78de254c3e_::_lambda_invoker_cdecl_,
         0LL);
-      if ( qword_1C028E2C0 && (unsigned int)qword_1C028E2C0() )
+      if ( qword_1C028E2C0 && (unsigned int)qword_1C028E2C0(v8) )
       {
         v13 = SGDGetUserSessionState(v8);
         CBaseInput::HandleTSRequest(*(CBaseInput **)(v13 + 3272), 0);

@@ -93,7 +93,7 @@ __int64 __fastcall CWindowList::SyncWindowData(CWindowList *this, struct IDwmWin
   int *v55; // r9
   int v56; // eax
   CWindowData *v57; // [rsp+30h] [rbp-68h] BYREF
-  CWindowData **Buffer; // [rsp+38h] [rbp-60h] BYREF
+  _QWORD *Buffer; // [rsp+38h] [rbp-60h] BYREF
   _RTL_CRITICAL_SECTION *v59; // [rsp+40h] [rbp-58h] BYREF
 
   *((_QWORD *)a3 + 4) = (*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)a2 + 16LL))(a2);
@@ -358,7 +358,7 @@ LABEL_20:
   }
   if ( v34 && !v32 )
   {
-    Buffer = (CWindowData **)a3;
+    Buffer = a3;
     RtlDeleteElementGenericTable((PRTL_GENERIC_TABLE)((char *)this + 424), &Buffer);
   }
 LABEL_25:

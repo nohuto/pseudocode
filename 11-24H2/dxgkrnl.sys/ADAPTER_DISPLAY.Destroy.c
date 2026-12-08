@@ -49,7 +49,7 @@ void __fastcall ADAPTER_DISPLAY::Destroy(ADAPTER_DISPLAY **this, __int64 a2)
 
   if ( this[44] != (ADAPTER_DISPLAY *)(this + 44) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2);
     WdLogGlobalForLineNumber = 5398;
     DxgkLogInternalTriageEvent(
       0LL,

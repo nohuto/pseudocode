@@ -21,25 +21,24 @@ __int64 __fastcall std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstr
   __int64 *v9; // rax
   _QWORD *v10; // rax
   __int64 v11; // rbx
-  _QWORD v13[2]; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-20h]
+  __int64 v13[2]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v14[5]; // [rsp+30h] [rbp-28h] BYREF
 
   v3 = *a1;
-  v15 = 0LL;
+  v14[1] = 0LL;
   v7 = *(_QWORD *)(v3 + 8);
-  v14 = v7;
+  v14[0] = v7;
   while ( !*(_BYTE *)(v7 + 25) )
   {
-    v14 = v7;
+    v14[0] = v7;
     v8 = std::operator<<unsigned short>((const wchar_t *)(v7 + 32), a3);
     if ( v8 )
     {
-      LODWORD(v15) = 0;
+      LODWORD(v14[1]) = 0;
     }
     else
     {
-      LODWORD(v15) = 1;
+      LODWORD(v14[1]) = 1;
       v3 = v7;
     }
     v9 = (__int64 *)(v7 + 16);
@@ -65,7 +64,7 @@ __int64 __fastcall std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstr
     std::_Tree_temp_node<std::allocator<std::_Tree_node<std::wstring,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::wstring,void *>>>((__int64)v13);
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Insert_node(
                       a1,
-                      (__int64)&v14,
+                      (__int64)v14,
                       v11);
     *(_BYTE *)(a2 + 8) = 1;
   }

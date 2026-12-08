@@ -74,7 +74,7 @@ LABEL_9:
   v24 = a3;
   AddressOf = Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::ReleaseAndGetAddressOf((__int64 *)this + 6);
   v17 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-          AddressOf,
+          (struct IUnknown *)AddressOf,
           &GUID_f2153260_232e_4474_9d0a_9f2ab153441d,
           &v24,
           &v25);
@@ -88,7 +88,7 @@ LABEL_9:
         v24 = a2,
         v20 = Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::ReleaseAndGetAddressOf((__int64 *)this + 4),
         result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                   v20,
+                   (struct IUnknown *)v20,
                    &GUID_00000000_0000_0000_c000_000000000046,
                    &v24,
                    &v25),
@@ -99,7 +99,7 @@ LABEL_9:
           v24 = a4,
           v21 = Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::ReleaseAndGetAddressOf((__int64 *)this + 7),
           result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                     v21,
+                     (struct IUnknown *)v21,
                      &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
                      &v24,
                      &v25),
@@ -113,7 +113,7 @@ LABEL_9:
       v24 = (struct IUnknown *)a5;
       v22 = Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::ReleaseAndGetAddressOf((__int64 *)this + 5);
       result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                 v22,
+                 (struct IUnknown *)v22,
                  &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9,
                  &v24,
                  &v25);

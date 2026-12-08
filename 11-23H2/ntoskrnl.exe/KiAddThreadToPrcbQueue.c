@@ -27,7 +27,7 @@ char __fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
   _QWORD *v11; // rdx
   __int64 v12; // rdx
   _WORD *v13; // rcx
-  unsigned int v14; // ebx
+  int v14; // ebx
   __int64 v15; // rax
   __int64 v16; // rcx
   __int64 v17; // rdi
@@ -55,7 +55,7 @@ char __fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
   if ( (*(_DWORD *)(a2 + 120) & 0x400000) != 0 )
   {
     v9 = 0;
-    if ( (unsigned int)KiReadGuestSchedulerAssistPriority(a2, 0LL) != *(_DWORD *)(a2 + 1024) )
+    if ( (unsigned int)KiReadGuestSchedulerAssistPriority((struct _KTHREAD *)a2, 0LL) != *(_DWORD *)(a2 + 1024) )
     {
       KxAcquireSpinLock(&KiUpdateVpThreadPriorityLock);
       v10 = (_QWORD *)(a2 + 1008);
@@ -127,7 +127,7 @@ char __fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v14);
+        HvlNotifyLongSpinWait();
       }
       else
       {

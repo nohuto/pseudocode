@@ -21,7 +21,7 @@ __int64 __fastcall CFSDropTarget::DragLeave(CFSDropTarget *this)
   v1 = g_cfDropDescription;
   *((_BYTE *)this + 128) = 1;
   RemoveDescriptionFromDataObject(*((struct IDataObject **)this + 6), v1);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   *((_BYTE *)this + 128) = 0;
   v3 = *tip2::tip_test<tip2::details::merged_data<_tip_FileSystemDropTargetTest,_tip_FileSystemDropTargetTest>>::ensure_data((volatile signed __int32 **)this + 20);
   v6 = v3;

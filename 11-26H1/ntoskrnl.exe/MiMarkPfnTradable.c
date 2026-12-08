@@ -12,7 +12,7 @@ __int64 __fastcall MiMarkPfnTradable(__int64 a1)
 {
   unsigned __int8 CurrentIrql; // bl
   __int64 result; // rax
-  unsigned int v4; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v4; // [rsp+30h] [rbp+8h] BYREF
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -23,7 +23,7 @@ __int64 __fastcall MiMarkPfnTradable(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v4 = 0;
+  v4.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
   {
     do

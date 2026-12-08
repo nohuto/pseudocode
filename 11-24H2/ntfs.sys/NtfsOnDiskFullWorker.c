@@ -35,7 +35,7 @@ void __fastcall NtfsOnDiskFullWorker(__int64 a1, _QWORD *P)
     v10[0] = 0LL;
   }
   NtfsFillVcbVolumeGuid(a1);
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&UnicodeString, v7);
+  NtfsRepairGetVolumeId(a1, v4, 1, &UnicodeString, v7);
   if ( (Microsoft_Windows_NtfsEnableBits & 0x10) != 0 )
   {
     v6 = *(_BYTE *)(v4 + 488);

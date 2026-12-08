@@ -101,7 +101,7 @@ __int64 __fastcall WindowEventDispatcher::AppViewActivationRequested(
   bool v35; // sf
   char v36; // al
   __int64 *CachedView; // rax
-  __int64 *v38; // rax
+  HSTRING_HEADER *v38; // rax
   int v39; // eax
   char *v40; // rbx
   int v41; // eax
@@ -132,10 +132,10 @@ __int64 __fastcall WindowEventDispatcher::AppViewActivationRequested(
   __int64 v66; // rax
   const WCHAR *v67; // rdi
   const WCHAR *v68; // rax
-  __int64 *EventRegistration; // rax
+  HSTRING_HEADER *EventRegistration; // rax
   _QWORD *v70; // rdi
   __int64 *v71; // rax
-  __int64 *v72; // rax
+  HSTRING_HEADER *v72; // rax
   __int64 v73; // r8
   _QWORD *Reserved1; // rdi
   __int64 v75; // rcx
@@ -439,9 +439,9 @@ __int64 __fastcall WindowEventDispatcher::AppViewActivationRequested(
     v32 = v107;
     if ( v107 )
     {
-      v38 = (__int64 *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(*(_QWORD *)v107 + 264LL))(
-                         v107,
-                         &hstringHeader);
+      v38 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(*(_QWORD *)v107 + 264LL))(
+                                v107,
+                                &hstringHeader);
       std::shared_ptr<KBViewInfo>::operator=(&v133, v38);
       if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
       {
@@ -599,7 +599,11 @@ LABEL_53:
       {
         v67 = (const WCHAR *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *))(v66 + 280))(v32);
         v68 = (const WCHAR *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *))(*(_QWORD *)v32 + 272LL))(v32);
-        EventRegistration = WindowEventDispatcher::GetEventRegistration((__int64)v3 - 16, &v132, v68, v67);
+        EventRegistration = (HSTRING_HEADER *)WindowEventDispatcher::GetEventRegistration(
+                                                (__int64)v3 - 16,
+                                                &v132,
+                                                v68,
+                                                v67);
         std::shared_ptr<KBViewInfo>::operator=(&v133, EventRegistration);
         if ( *(_QWORD *)&v132.Reserved.Reserved2[8] )
         {
@@ -607,15 +611,15 @@ LABEL_53:
         }
         v70 = std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(v128, &v133);
         v71 = wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-                (__int64 *)&v132,
+                &v132,
                 (__int64 *)&v107);
         WindowEventDispatcher::CacheWindowWrapper((__int64)v3 - 16, v71, (__int64)v70, 0LL);
       }
       else
       {
-        v72 = (__int64 *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(v66 + 264))(
-                           v32,
-                           &v132);
+        v72 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(v66 + 264))(
+                                  v32,
+                                  &v132);
         std::shared_ptr<KBViewInfo>::operator=(&v133, v72);
         if ( *(_QWORD *)&v132.Reserved.Reserved2[8] )
         {
@@ -676,7 +680,7 @@ LABEL_53:
       v110 = 0LL;
       v79 = Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForNavigationRequest,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs,Windows::Foundation::Collections::IPropertySet *>(
               (__int64 *)&v110,
-              (__int64 *)&hstringHeader);
+              &hstringHeader);
       if ( v79 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -935,7 +939,7 @@ LABEL_126:
     Microsoft::WRL::Wrappers::SRWLock::LockShared(&v108, (RTL_SRWLOCK *)v3 + 57);
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v107);
     *(_OWORD *)&hstringHeader.Reserved.Reserved1 = 0LL;
-    std::shared_ptr<KBViewInfo>::operator=(&v133, (__int64 *)&hstringHeader);
+    std::shared_ptr<KBViewInfo>::operator=(&v133, &hstringHeader);
     if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
     {
       std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&hstringHeader.Reserved.Reserved2[8]);

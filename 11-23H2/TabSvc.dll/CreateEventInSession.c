@@ -20,10 +20,11 @@ HANDLE __fastcall CreateEventInSession(unsigned int a1, PCWSTR SourceString, __i
   _UNICODE_STRING DestinationString; // [rsp+38h] [rbp-60h] BYREF
   _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+48h] [rbp-50h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x10u,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE_CreateEventInSession");
@@ -42,15 +43,10 @@ HANDLE __fastcall CreateEventInSession(unsigned int a1, PCWSTR SourceString, __i
     v10 = NtCreateEvent(&EventHandle, 0x1F0003u, &ObjectAttributes, (EVENT_TYPE)(a4 == 0), 0);
     if ( v10 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
       {
-        WPP_SF_sSd(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
-          0x11u,
-          v11,
-          "PENSERVICE_CreateEventInSession",
-          SourceString,
-          v10);
+        WPP_SF_sSd(WPP_GLOBAL_Control->Logger, 0x11u, v11, "PENSERVICE_CreateEventInSession", SourceString, v10);
       }
       EventHandle = 0LL;
     }
@@ -59,10 +55,10 @@ HANDLE __fastcall CreateEventInSession(unsigned int a1, PCWSTR SourceString, __i
   result = EventHandle;
   if ( !EventHandle )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x12u,
         (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
         "PENSERVICE_CreateEventInSession");
@@ -70,10 +66,11 @@ HANDLE __fastcall CreateEventInSession(unsigned int a1, PCWSTR SourceString, __i
     result = OpenEventInSession(a1, SourceString);
     EventHandle = result;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x13u,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE_CreateEventInSession");

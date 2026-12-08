@@ -144,7 +144,7 @@ LABEL_8:
         v13 = Microsoft::WRL::Details::MakeAndInitialize<CTemplateDownloadTask,CTemplateDownloadTask,CConnectedSearchTransport *,unsigned int,bool,unsigned short const * &,IConnectedSearchLogger *>(
                 &v25,
                 &v32,
-                (int *)&v28,
+                &v28,
                 v24,
                 &v30,
                 &v31);

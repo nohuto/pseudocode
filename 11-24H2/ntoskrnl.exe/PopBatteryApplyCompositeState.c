@@ -136,7 +136,7 @@ char __fastcall PopBatteryApplyCompositeState(__int64 a1, int a2, int a3)
   xmmword_140F0C560 = *(_OWORD *)a1;
   unk_140F0C570 = *(_OWORD *)(a1 + 16);
   *(_QWORD *)((char *)&xmmword_140F0C574 + 12) = *(_QWORD *)(a1 + 32);
-  dword_140F0C588 = *(_DWORD *)(a1 + 40);
+  HIDWORD(qword_140F0C584) = *(_DWORD *)(a1 + 40);
   dword_140F0C58C = a2;
   if ( v34 )
   {
@@ -203,7 +203,7 @@ char __fastcall PopBatteryApplyCompositeState(__int64 a1, int a2, int a3)
   PopCheckCachedPowerSourceStateUpdates();
   PopAccountCbEnergyChange();
   PopBatteryTraceSystemBatteryStatus(0);
-  PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
   if ( HIDWORD(qword_140F0C59C) )
   {
     PopRecalculateCBTriggerLevels(v17);
@@ -336,7 +336,7 @@ char __fastcall PopBatteryApplyCompositeState(__int64 a1, int a2, int a3)
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
     BYTE10(PopBsdPowerTransition) = BYTE10(PopBsdPowerTransition) & 0x3F | ((_BYTE)v21 << 6);
     PopBsdHandleRequest(1);
-    PopReleaseRwLock(&PopBsdUpdateLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   }
   if ( v33 )
   {

@@ -47,7 +47,7 @@ __int64 __fastcall TabletModeDragPattern::GenerateStringWithMap(
   memset(v30, 0, sizeof(v30));
   v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
           v30,
-          &_ImageBase,
+          (HMODULE)&_ImageBase,
           a5);
   v12 = v11;
   if ( v11 >= 0 )
@@ -80,7 +80,7 @@ LABEL_7:
     {
       WindowTitleWithMap = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                              &v21,
-                             &_ImageBase,
+                             (HMODULE)&_ImageBase,
                              0x7D1u);
       v12 = WindowTitleWithMap;
       if ( WindowTitleWithMap < 0 )
@@ -117,7 +117,7 @@ LABEL_14:
     {
       v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
               &v24,
-              &_ImageBase,
+              (HMODULE)&_ImageBase,
               0x7D1u);
       v12 = v15;
       if ( v15 < 0 )

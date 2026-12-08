@@ -24,7 +24,7 @@ __int64 __fastcall KeyboardHosting::TextUIViewRegistry::AddOrUpdateViewInfosByPr
         unsigned int a3)
 {
   unsigned int v6; // r13d
-  int v7; // edi
+  unsigned int v7; // edi
   unsigned int v8; // esi
   const wchar_t *v9; // r14
   const wchar_t **i; // rax
@@ -39,7 +39,7 @@ __int64 __fastcall KeyboardHosting::TextUIViewRegistry::AddOrUpdateViewInfosByPr
   __int64 v20; // r8
   __int64 v21; // r9
   unsigned int v22; // [rsp+60h] [rbp-9h] BYREF
-  int v23; // [rsp+64h] [rbp-5h] BYREF
+  unsigned int v23; // [rsp+64h] [rbp-5h] BYREF
   unsigned int v24; // [rsp+68h] [rbp-1h] BYREF
   RTL_SRWLOCK *v25; // [rsp+70h] [rbp+7h] BYREF
   unsigned int PrimaryViewId_NoLock; // [rsp+78h] [rbp+Fh] BYREF
@@ -86,7 +86,7 @@ __int64 __fastcall KeyboardHosting::TextUIViewRegistry::AddOrUpdateViewInfosByPr
     }
     for ( j = 0; j < 0x20; ++j )
     {
-      if ( _bittest(&v7, j) )
+      if ( _bittest((const int *)&v7, j) )
       {
         LODWORD(v31) = j;
         for ( k = (_DWORD *)*((_QWORD *)v9 + 3); k != *((_DWORD **)v9 + 4); ++k )

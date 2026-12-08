@@ -36,7 +36,7 @@ __int64 __fastcall CBrush::GenerateDrawList(
         struct CDrawListCache *a4)
 {
   CBrushRenderingGraph *v4; // rax
-  __int64 (__fastcall *v7)(CNineGridBrush *, struct CDrawingContext *, const struct D2D_SIZE_F *, struct CDrawListBrush **); // rax
+  __int64 (__fastcall *v7)(CNineGridBrush *__hidden, struct CDrawingContext *, const struct D2D_SIZE_F *, struct CDrawListBrush **); // rax
   signed __int32 LayoutGeometryDrawListBrush; // eax
   CSurfaceDrawListBrush *v11; // r8
   signed __int32 v12; // ebx
@@ -44,7 +44,7 @@ __int64 __fastcall CBrush::GenerateDrawList(
   CDrawListPrimitive0 *(__fastcall *v14)(CDrawListPrimitive0 *, char); // rax
   CBrushRenderingGraph *v15; // rax
   FLOAT height; // xmm1_4
-  __int64 (__fastcall *v17)(CColorBrush *, struct CBrushDrawListGenerator *); // rax
+  __int64 (__fastcall *v17)(CSurfaceBrush *, struct CBrushDrawListGenerator *); // rax
   signed __int32 BrushParameters; // eax
   CDrawListPrimitive0 *(__fastcall *v19)(CDrawListPrimitive0 *, char); // rax
   signed __int32 DrawList; // eax
@@ -82,7 +82,7 @@ __int64 __fastcall CBrush::GenerateDrawList(
   v34 = 0LL;
   *(_QWORD *)&v39.right = 0LL;
   *(_QWORD *)&v39.left = &v34;
-  v7 = (__int64 (__fastcall *)(CNineGridBrush *, struct CDrawingContext *, const struct D2D_SIZE_F *, struct CDrawListBrush **))*((_QWORD *)v4 + 44);
+  v7 = (__int64 (__fastcall *)(CNineGridBrush *__hidden, struct CDrawingContext *, const struct D2D_SIZE_F *, struct CDrawListBrush **))*((_QWORD *)v4 + 44);
   v40 = 1;
   if ( v7 == CBrush::CreateLayoutGeometryDrawListBrush )
   {
@@ -175,7 +175,7 @@ __int64 __fastcall CBrush::GenerateDrawList(
     v15 = *this;
     height = a3->height;
     HIDWORD(v45) = LODWORD(a3->width);
-    v17 = (__int64 (__fastcall *)(CColorBrush *, struct CBrushDrawListGenerator *))*((_QWORD *)v15 + 42);
+    v17 = (__int64 (__fastcall *)(CSurfaceBrush *, struct CBrushDrawListGenerator *))*((_QWORD *)v15 + 42);
     *(_QWORD *)&v46 = LODWORD(height);
     DWORD2(v45) = 0;
     *((_QWORD *)&v46 + 1) = 0x3F8000003F800000LL;

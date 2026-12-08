@@ -14,11 +14,11 @@
 
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForNavigationRequest,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs,Windows::Foundation::Collections::IPropertySet *>(
         _QWORD *a1,
-        __int64 *a2)
+        HSTRING_HEADER *a2)
 {
   ViewEventArgsForNavigationRequest *v4; // rax
   ViewEventArgsForNavigationRequest *v5; // rax
-  __int64 v6; // rdx
+  PVOID Reserved1; // rdx
   __int64 v7; // rbx
   __int64 *v8; // rcx
   unsigned int v9; // edi
@@ -31,11 +31,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForNa
     v5 = ViewEventArgsForNavigationRequest::ViewEventArgsForNavigationRequest(v4);
     v11 = 0LL;
     Microsoft::WRL::ComPtr<ViewEventArgsForNavigationRequest>::Attach(&v11, (__int64)v5);
-    v6 = *a2;
+    Reserved1 = a2->Reserved.Reserved1;
     v7 = v11;
     v8 = (__int64 *)(v11 + 56);
     *(_DWORD *)(v11 + 48) = 2;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPropertySet>::operator=(v8, v6);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPropertySet>::operator=(v8, (__int64)Reserved1);
     v9 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForNavigationRequest>>(
            v7,
            &GUID_96c11dea_68de_44ef_a7f7_3aa869663d57,

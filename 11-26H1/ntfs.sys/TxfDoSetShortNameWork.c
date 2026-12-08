@@ -120,7 +120,7 @@ __int64 __fastcall TxfDoSetShortNameWork(
   unsigned int v78; // eax
   __int16 v79; // ax
   unsigned __int16 v80; // ax
-  void *v81; // rcx
+  __int64 v81; // rcx
   __int16 *v82; // rax
   __int64 v83; // rbx
   __int16 *v84; // rax
@@ -144,7 +144,7 @@ __int64 __fastcall TxfDoSetShortNameWork(
   __int64 v104; // [rsp+B8h] [rbp-1B0h] BYREF
   PVOID v105; // [rsp+C0h] [rbp-1A8h] BYREF
   PHANDLE v106; // [rsp+C8h] [rbp-1A0h]
-  void *v107; // [rsp+D0h] [rbp-198h]
+  __int64 v107; // [rsp+D0h] [rbp-198h]
   CLFS_LSN *v108; // [rsp+D8h] [rbp-190h]
   __int64 v109; // [rsp+E0h] [rbp-188h]
   int v110[4]; // [rsp+E8h] [rbp-180h] BYREF
@@ -260,7 +260,7 @@ LABEL_51:
           v33 = *(_QWORD *)(v10 + 104);
           if ( v32 )
           {
-            NtfsAcquireExclusiveVcb(v10, v33, 1);
+            NtfsAcquireExclusiveVcb((GUID *)v10, v33, 1);
           }
           else
           {
@@ -629,12 +629,12 @@ LABEL_166:
             }
             else
             {
-              v81 = (void *)(a3 + *(unsigned __int16 *)(a3 + 102));
+              v81 = a3 + *(unsigned __int16 *)(a3 + 102);
             }
             v107 = v81;
             LOWORD(v100[0]) = 0;
             HIWORD(v100[0]) = (unsigned __int8)(v80 >> 1);
-            v101 = v81;
+            v101 = (void *)v81;
             v82 = TxfLookupIsoName(*(_QWORD *)(v64 + 528), v100, 0, 0LL, &v99);
             v83 = a2;
             if ( (*(_DWORD *)(a2 + 16) & 8) == 0 )

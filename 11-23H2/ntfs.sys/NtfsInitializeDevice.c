@@ -36,7 +36,7 @@ NTSTATUS __fastcall NtfsInitializeDevice(
   _LIST_ENTRY *v14; // rcx
   PDEVICE_OBJECT v15; // rax
   int PhysicalBytesPerSectorForAtomicity; // ecx
-  signed int v17; // ebx
+  int v17; // ebx
   _LIST_ENTRY *Flink; // r13
   __int64 v19; // rdx
   unsigned int LogicalBytesPerSector; // ecx

@@ -44,7 +44,7 @@ __int64 __fastcall CDefView::_CreateAttribCondition(
   {
     if ( a4 == 1 )
     {
-      v9 = SHCreateNotConditionEx(v11, (__int64)a2, (__int64)&GUID_0fc988d4_c935_4b97_a973_46282ea175c8, a6);
+      v9 = SHCreateNotConditionEx(v11, a2, (__int64)&GUID_0fc988d4_c935_4b97_a973_46282ea175c8, a6);
     }
     else
     {

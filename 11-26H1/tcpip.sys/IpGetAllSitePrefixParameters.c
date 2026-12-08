@@ -32,18 +32,16 @@ __int64 __fastcall IpGetAllSitePrefixParameters(__int64 a1)
   __int128 v17; // [rsp+20h] [rbp-58h] BYREF
   __int128 v18; // [rsp+30h] [rbp-48h]
   __int64 v19; // [rsp+40h] [rbp-38h]
-  __int128 v20; // [rsp+48h] [rbp-30h] BYREF
-  __int64 v21; // [rsp+58h] [rbp-20h]
+  _KLOCK_QUEUE_HANDLE v20; // [rsp+48h] [rbp-30h] BYREF
 
   v1 = *(_QWORD *)(a1 + 16);
   v2 = *(_QWORD *)(a1 + 56);
   v4 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
-  v21 = 0LL;
   v19 = 0LL;
-  v20 = 0LL;
+  memset(&v20, 0, sizeof(v20));
   v17 = 0LL;
   v18 = 0LL;
-  IppGetThreadCompartmentInfo(v4, (__int64)&v20);
+  IppGetThreadCompartmentInfo(v4, &v20);
   NextCompartment = (int *)IppGetNextCompartment(v4, 0, &v20);
   v6 = *(_DWORD *)(a1 + 32);
   if ( v6 )

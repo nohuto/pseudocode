@@ -58,7 +58,7 @@ LABEL_7:
   if ( (CmpHiveListHeadLock & 2) != 0
     || v7 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpHiveListHeadLock, v8, CmpHiveListHeadLock) )
   {
-    ExfReleasePushLock(&CmpHiveListHeadLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpHiveListHeadLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpHiveListHeadLock);
   if ( P )

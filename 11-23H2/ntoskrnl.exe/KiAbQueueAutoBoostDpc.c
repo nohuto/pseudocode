@@ -20,14 +20,14 @@
  *     KiInsertQueueDpc
  */
 
-__int64 __fastcall KiAbQueueAutoBoostDpc(__int64 a1)
+__int64 __fastcall KiAbQueueAutoBoostDpc(struct _KPRCB *a1)
 {
   __int64 result; // rax
 
-  if ( !*(_QWORD *)(a1 + 35744) )
+  if ( !a1->AbDpc.DeferredContext )
   {
-    result = KiInsertQueueDpc(a1 + 35712, a1, 0LL, 0LL, 0);
-    *(_QWORD *)(a1 + 35744) = 1LL;
+    result = KiInsertQueueDpc((ULONG_PTR)&a1->AbDpc, (__int64)a1, 0LL, 0LL, 0);
+    a1->AbDpc.DeferredContext = (PVOID)1;
   }
   return result;
 }

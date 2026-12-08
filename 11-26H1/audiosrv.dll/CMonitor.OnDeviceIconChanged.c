@@ -22,12 +22,12 @@ void __fastcall CMonitor::OnDeviceIconChanged(CMonitor *this, struct IMMDevice *
   memset(&pvar, 0, sizeof(pvar));
   v8 = 0LL;
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v6, (struct _RTL_CRITICAL_SECTION *)((char *)this + 32));
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_qD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x1Cu,
       (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
       this,
@@ -50,15 +50,11 @@ void __fastcall CMonitor::OnDeviceIconChanged(CMonitor *this, struct IMMDevice *
                  0LL),
           v5 < 0) )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x1Du,
-          (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-          v5);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, v5);
       }
     }
     PropVariantClear(&pvar);

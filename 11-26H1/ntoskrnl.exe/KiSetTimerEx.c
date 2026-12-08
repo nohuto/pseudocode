@@ -74,7 +74,7 @@ __int64 __fastcall KiSetTimerEx(unsigned __int64 a1, __int64 a2, int a3, unsigne
   _KPROCESS *Process; // rdx
   bool v14; // al
   unsigned int v15; // r9d
-  __int64 v16; // r8
+  struct _KDPC *v16; // r8
   unsigned int v18; // [rsp+70h] [rbp+8h] BYREF
   char v19; // [rsp+80h] [rbp+18h]
 
@@ -91,7 +91,7 @@ __int64 __fastcall KiSetTimerEx(unsigned __int64 a1, __int64 a2, int a3, unsigne
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v12 = KiCancelTimer(a1, 0);
+  v12 = KiCancelTimer((PKTIMER)a1, 0);
   v14 = 0;
   if ( !KiGlobalTimerResolutionRequests )
   {
@@ -119,23 +119,23 @@ __int64 __fastcall KiSetTimerEx(unsigned __int64 a1, __int64 a2, int a3, unsigne
     _InterlockedCompareExchange8((volatile signed __int8 *)(a1 + 59), 2, 1);
   }
   v15 = v18;
-  v16 = a5;
+  v16 = (struct _KDPC *)a5;
   *(_DWORD *)(a1 + 4) = 0;
-  if ( !KiInsertTimerTable((__int64)CurrentPrcb, a1, v16, v15, 0LL) )
+  if ( !KiInsertTimerTable(CurrentPrcb, (PKTIMER)a1, v16, v15, 0LL) )
   {
 LABEL_17:
-    KiTimerWaitTest((__int64)CurrentPrcb, a1, 0LL);
+    KiTimerWaitTest(CurrentPrcb, (PKTIMER)a1, 0LL);
     goto LABEL_18;
   }
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
-    KiTraceSetTimer(a1, a5, 0);
+    KiTraceSetTimer((PKTIMER)a1, a5, 0);
   }
   else
   {
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
   }
 LABEL_18:
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
   return v12;
 }

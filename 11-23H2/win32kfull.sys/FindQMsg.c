@@ -26,7 +26,7 @@ __int64 *__fastcall FindQMsg(
   _QWORD *v12; // rbx
   __int64 v13; // rbp
   __int64 v14; // rsi
-  _QWORD *v15; // r14
+  _QWORD **v15; // r14
   int v16; // eax
   unsigned int v17; // ecx
   __int64 v18; // rcx
@@ -50,7 +50,7 @@ __int64 *__fastcall FindQMsg(
       if ( (unsigned __int64)(unsigned __int16)v13 < *(_QWORD *)(gpsi + 8LL) )
       {
         v14 = gSharedInfo[1] + LODWORD(gSharedInfo[2]) * (unsigned int)(unsigned __int16)v13;
-        v15 = (_QWORD *)HMPkheFromPhe(v14);
+        v15 = (_QWORD **)HMPkheFromPhe(v14);
         LOWORD(v13) = WORD1(v13) & 0x7FFF;
         if ( ((WORD1(v13) & 0x7FFF) == *(_WORD *)(v14 + 26)
            || (_WORD)v13 == 0x7FFF
@@ -58,7 +58,7 @@ __int64 *__fastcall FindQMsg(
           && (*(_BYTE *)(v14 + 25) & 1) == 0
           && *(_BYTE *)(v14 + 24) == 1 )
         {
-          v12 = (_QWORD *)*v15;
+          v12 = *v15;
           if ( *v15 )
           {
             goto LABEL_7;

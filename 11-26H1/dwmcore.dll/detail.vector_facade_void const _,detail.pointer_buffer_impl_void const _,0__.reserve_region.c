@@ -30,7 +30,7 @@ unsigned __int64 __fastcall detail::vector_facade<void const *,detail::pointer_b
         __int64 a2,
         void *a3)
 {
-  unsigned __int64 v3; // r14
+  __int64 v3; // r14
   unsigned __int64 v6; // rdi
   __int64 v7; // rax
   __int64 v8; // r15
@@ -150,7 +150,7 @@ LABEL_40:
       ModuleFailFastForHRESULT(0x8000FFFF, retaddr);
     }
   }
-  v3 = (unsigned __int64)a1;
+  v3 = (__int64)a1;
 LABEL_17:
   stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v23, v3 + 8 * v11, 1LL);
   v21 = v23;

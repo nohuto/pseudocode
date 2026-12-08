@@ -28,7 +28,7 @@ void __fastcall UndockedSearchAppExperienceManager::RevokeShellViewButtonBoundsC
     v4 = 0LL;
     *v1 = 0LL;
     v5 = v2;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 113, &v4);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 113, &v4);
     v3 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::ITaskbarLayout>::get(&v5, &v6);
     _revoke_impl___event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BGI_AA_impl_winrt__AEAAXUIPackageCatalog_ApplicationModel_Windows_3__Z(
       (__int64)v1,

@@ -108,7 +108,7 @@ __int64 __fastcall SegLibCreateMultiNbNblClone(
   int v89; // eax
   ULONG v90; // ebx
   __int64 v91; // rax
-  __int16 v92; // cx
+  unsigned __int16 v92; // cx
   __int64 v93; // rax
   __int64 v94; // rdx
   void *v95; // rdx
@@ -294,7 +294,7 @@ LABEL_10:
   v153[10] = v18;
   v26 = 0LL;
   v27 = 0;
-  v28 = SegLibPvtLsoInitialize((__int64)MaximumLength, (__int64)OriginalNetBufferList, v138, v24, v13, v14, v16);
+  v28 = SegLibPvtLsoInitialize((__int64)MaximumLength, OriginalNetBufferList, v138, v24, v13, v14, v16);
   if ( v28 < 0 )
   {
 LABEL_76:

@@ -44,7 +44,7 @@ __int64 __fastcall DxgkQueryProtectedSessionInfoFromNtHandle(ULONG64 a1)
   __int64 v32; // [rsp+98h] [rbp-40h]
   PVOID Object; // [rsp+F8h] [rbp+20h] BYREF
 
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() != 1 )
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) != 1 )
   {
     WdLogSingleEntry1(1LL, 535LL);
     DxgkLogInternalTriageEvent(

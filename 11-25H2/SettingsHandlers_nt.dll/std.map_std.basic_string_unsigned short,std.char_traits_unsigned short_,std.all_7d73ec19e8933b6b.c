@@ -48,7 +48,7 @@ __int64 __fastcall std::map<std::wstring,unsigned long>::_Try_emplace<std::wstri
       std::_Throw_tree_length_error();
     }
     v8 = *a1;
-    *(_QWORD *)&v12 = a1;
+    v12 = (unsigned __int64)a1;
     size_of = std::_Get_size_of_n<72>(1uLL);
     v10 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     std::wstring::wstring((__int64)(v10 + 4), (__int64)a3);

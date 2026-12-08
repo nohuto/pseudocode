@@ -10,7 +10,7 @@ NTSTATUS __fastcall RaidUnitAddAclToVmDevices(__int64 a1)
 {
   void *v2; // rcx
   NTSTATUS result; // eax
-  NTSTATUS Acl; // ebx
+  int Acl; // ebx
   ULONG v5; // ebx
   ULONG v6; // ebx
   _ACL *Pool; // rax
@@ -56,7 +56,7 @@ NTSTATUS __fastcall RaidUnitAddAclToVmDevices(__int64 a1)
       }
       else
       {
-        Acl = STATUS_INSUFFICIENT_RESOURCES;
+        Acl = -1073741670;
       }
     }
     ZwClose(Handle);

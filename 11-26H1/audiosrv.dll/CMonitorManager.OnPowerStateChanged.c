@@ -17,7 +17,7 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
 {
   __int64 v4; // rcx
   _QWORD *v5; // rax
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   __int64 v7; // rbx
   const wchar_t *v8; // r9
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+30h] [rbp-18h] BYREF
@@ -25,11 +25,11 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
   __int64 v11; // [rsp+50h] [rbp+8h] BYREF
   _QWORD *v12; // [rsp+60h] [rbp+18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, a2);
   }
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)this + 72);
   v10 = 0;
@@ -38,12 +38,14 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
   v12 = v5;
   while ( v5 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v4, &v12);
+    Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                     v4,
+                                                     &v12);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v11, *Next);
     v7 = v11;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v8 = (const wchar_t *)(v11 + 136);
       if ( *(_QWORD *)(v11 + 160) > 7uLL )
@@ -51,7 +53,7 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
         v8 = *(const wchar_t **)v8;
       }
       WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x31u,
         (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
         v8,

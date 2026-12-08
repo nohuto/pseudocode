@@ -191,10 +191,10 @@ __int64 __fastcall WfpProcessInTransportStackIndication(
   {
     goto LABEL_16;
   }
-  ProfileIdFromInterface = WfpGetProfileIdFromInterface((int **)a7, v30, 0LL, 0LL, (__int64)v27);
+  ProfileIdFromInterface = WfpGetProfileIdFromInterface((int **)a7, v30, 0LL, 0LL, v27);
   if ( v26 && (v26[6] & 0x10) != 0 )
   {
-    v32 = WfpPreprocessInboundTransportIndication((__int64)v27, v18, a11, a10, (unsigned int *)&a12, &v96, &v97);
+    v32 = WfpPreprocessInboundTransportIndication(v27, v18, a11, a10, (unsigned int *)&a12, &v96, &v97);
     v82 = v32;
     v33 = v32;
     if ( !v32 )
@@ -215,7 +215,7 @@ LABEL_16:
   }
   if ( (unsigned int)(*(_DWORD *)(a5 + 24) - 1) > 1 && !v33 )
   {
-    v39 = WfpPreprocessInboundMcastBcastIndication((__int64)v27, a10, a12);
+    v39 = WfpPreprocessInboundMcastBcastIndication(v27, a10, a12);
     v82 = v39;
     if ( !v39 )
     {
@@ -227,7 +227,7 @@ LABEL_16:
   v40 = a13;
   if ( (*(_BYTE *)(a13 + 16) & 0x10) != 0 && v26 && (v26[6] & 0x10) != 0 )
   {
-    ProcessIcmpErrorClassify(v19, (__int64)v26, a13, (__int64)v27, a10, a12, (int *)&v78);
+    ProcessIcmpErrorClassify(v19, (__int64)v26, a13, v27, a10, a12, (int *)&v78);
     v23 = (unsigned int)v78;
     goto LABEL_16;
   }
@@ -290,7 +290,7 @@ LABEL_75:
     v43 = (int)a17;
     goto LABEL_78;
   }
-  if ( !(unsigned int)IsICMPError(v19, a16, (__int64)v27, a16 == 0LL, (__int64)&v81) )
+  if ( !(unsigned int)IsICMPError(v19, a16, v27, a16 == 0LL, (__int64)&v81) )
   {
     goto LABEL_75;
   }
@@ -400,7 +400,7 @@ LABEL_106:
                  a12,
                  v52,
                  0,
-                 (int *)&v78) )
+                 (SCOPE_ID *)&v78) )
           {
             v27->Flags |= 0x2000000u;
             TlShimReleaseLayerCache((__int64)&v83);
@@ -514,7 +514,7 @@ LABEL_175:
       }
       inserted = v84;
     }
-    v58 = IsInboundTransportClassifyNeeded((unsigned __int16)v79, (__int64)v27, v22);
+    v58 = IsInboundTransportClassifyNeeded((unsigned __int16)v79, v27, v22);
     if ( v58 )
     {
       inserted = WfpAleQueryOrInsertEndpointHandle((__int64)v26);

@@ -11,11 +11,11 @@
  *     KiSetThreadQosLevelUnsafe
  */
 
-void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall KeApplyWobBamQos(struct _KPRCB *a1, struct _KTHREAD *a2, __int64 a3, __int64 a4)
 {
   unsigned int v7; // edi
-  unsigned int v8; // ecx
-  unsigned int v9; // ecx
+  unsigned int ThreadFlags2; // ecx
+  unsigned int PrcbFlags; // ecx
   unsigned int v10; // edx
   struct _KPRCB *v11; // rcx
   signed __int32 *SchedulerAssist; // r8
@@ -33,19 +33,19 @@ void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 
   v22 = 0LL;
   v21 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a2->ThreadLock, 0LL) )
   {
     do
     {
       KeYieldProcessorEx(&v21);
     }
-    while ( *(_QWORD *)(a2 + 64) );
+    while ( a2->ThreadLock );
   }
   v7 = (unsigned __int8)*(_DWORD *)(a3 + 512);
-  v8 = (unsigned __int8)*(_DWORD *)(a2 + 512);
-  if ( v7 != v8 && (v7 == 3 || v8 == 3 || v7 < v8) )
+  ThreadFlags2 = (unsigned __int8)a2->ThreadFlags2;
+  if ( v7 != ThreadFlags2 && (v7 == 3 || ThreadFlags2 == 3 || v7 < ThreadFlags2) )
   {
-    CurrentPrcb = (struct _KPRCB *)a1;
+    CurrentPrcb = a1;
     if ( !a1 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
@@ -56,7 +56,7 @@ void __fastcall KeApplyWobBamQos(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
     {
       goto LABEL_27;
     }
-    v16 = *(_DWORD *)(a2 + 120) >> 1;
+    v16 = *((_DWORD *)&a2->0 + 1) >> 1;
     v23 = CurrentPrcb;
     if ( (v16 & 1) != 0 )
     {
@@ -80,7 +80,7 @@ LABEL_27:
     {
       if ( KeHeteroSystem )
       {
-        (*Prcbs)->PriorityState[64].AllFields ^= (*(_BYTE *)(a2 + 512) ^ (*Prcbs)->PriorityState[64].AllFields) & 7;
+        (*Prcbs)->PriorityState[64].AllFields ^= (LOBYTE(a2->ThreadFlags2) ^ (*Prcbs)->PriorityState[64].AllFields) & 7;
       }
       ++Prcbs;
       --v20;
@@ -89,13 +89,13 @@ LABEL_27:
     goto LABEL_27;
   }
 LABEL_4:
-  *(_QWORD *)(a2 + 64) = 0LL;
+  a2->ThreadLock = 0LL;
   _disable();
-  v9 = (unsigned __int8)*(_DWORD *)(a1 + 236);
-  v10 = (unsigned __int8)*(_DWORD *)(a2 + 512);
-  if ( v10 != v9 && (v10 == 3 || v9 == 3 || v10 < v9) )
+  PrcbFlags = (unsigned __int8)a1->PrcbFlags.PrcbFlags;
+  v10 = (unsigned __int8)a2->ThreadFlags2;
+  if ( v10 != PrcbFlags && (v10 == 3 || PrcbFlags == 3 || v10 < PrcbFlags) )
   {
-    KeCheckAndApplyBamQos(a1, a2, a3, a4);
+    KeCheckAndApplyBamQos(a1, (__int64)a2, a3, a4);
   }
   v11 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v11->SchedulerAssist;

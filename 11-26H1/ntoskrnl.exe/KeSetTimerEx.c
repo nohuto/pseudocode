@@ -48,7 +48,7 @@ BOOLEAN __stdcall KeSetTimerEx(PKTIMER Timer, LARGE_INTEGER DueTime, LONG Period
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v8);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v13 = KiCancelTimer((unsigned __int64)Timer, 0);
+  v13 = KiCancelTimer(Timer, 0);
   v15 = 0;
   if ( !KiGlobalTimerResolutionRequests )
   {
@@ -77,21 +77,21 @@ BOOLEAN __stdcall KeSetTimerEx(PKTIMER Timer, LARGE_INTEGER DueTime, LONG Period
   }
   v16 = v18;
   Timer->Header.SignalState = 0;
-  if ( !KiInsertTimerTable((__int64)CurrentPrcb, (__int64)Timer, (__int64)Dpc, v16, 0LL) )
+  if ( !KiInsertTimerTable(CurrentPrcb, Timer, Dpc, v16, 0LL) )
   {
 LABEL_17:
-    KiTimerWaitTest((__int64)CurrentPrcb, (__int64)Timer, 0LL);
+    KiTimerWaitTest(CurrentPrcb, Timer, 0LL);
     goto LABEL_18;
   }
   if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
-    KiTraceSetTimer((__int64)Timer, (__int64)Dpc, 0);
+    KiTraceSetTimer(Timer, (__int64)Dpc, 0);
   }
   else
   {
     _InterlockedAnd(&Timer->Header.Lock, 0xFFFFFF7F);
   }
 LABEL_18:
-  KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
   return v13;
 }

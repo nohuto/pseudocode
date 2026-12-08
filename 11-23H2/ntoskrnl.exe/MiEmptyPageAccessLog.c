@@ -29,7 +29,7 @@ void __fastcall MiEmptyPageAccessLog(_SLIST_ENTRY *a1)
   unsigned int SessionId; // eax
   unsigned int v5; // r10d
   unsigned __int64 v6; // rbx
-  unsigned __int64 v7; // r12
+  __int64 *v7; // r12
   _SLIST_ENTRY *Next; // rsi
   __int64 *v9; // r14
   unsigned __int64 v10; // rcx
@@ -92,7 +92,7 @@ void __fastcall MiEmptyPageAccessLog(_SLIST_ENTRY *a1)
   v6 = 0LL;
   while ( 2 )
   {
-    v7 = (unsigned __int64)(&v2[4].Next + 1);
+    v7 = (__int64 *)(&v2[4].Next + 1);
     Next = v2->Next;
     v9 = (__int64 *)(&v2[2].Next[-1].Next + 1);
     v43 = v2->Next;
@@ -136,7 +136,7 @@ void __fastcall MiEmptyPageAccessLog(_SLIST_ENTRY *a1)
         }
 LABEL_12:
         v5 = v45;
-        if ( (unsigned __int64)--v9 < v7 )
+        if ( --v9 < v7 )
         {
           Next = (_SLIST_ENTRY *)v43;
           goto LABEL_14;
@@ -208,7 +208,7 @@ LABEL_14:
 LABEL_19:
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v25 - 48);
+        ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v25 - 48), 1, 1, 1666411853);
       }
       if ( !v25 )
       {
@@ -235,7 +235,7 @@ LABEL_47:
             SchedulerAssist[5] &= v38;
             if ( v39 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -266,7 +266,7 @@ LABEL_40:
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v25 - 48);
+          ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v25 - 48), 0, 1, 1666411853);
         }
       }
       *v19++ = v26;

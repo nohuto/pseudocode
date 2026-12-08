@@ -6,11 +6,11 @@
  *     KeInsertQueueDpc
  */
 
-char __fastcall KiRegisterBugcheckRecoveryCallback(__int64 a1)
+char __fastcall KiRegisterBugcheckRecoveryCallback(PKBUGCHECK_REASON_CALLBACK_RECORD a1)
 {
   signed __int32 v1; // eax
 
-  if ( *(_DWORD *)(a1 + 40) == 1023 )
+  if ( a1->Reason == 1023 )
   {
     v1 = _InterlockedIncrement(&KiRecoveryCallbackCount);
     if ( v1 == 1 )

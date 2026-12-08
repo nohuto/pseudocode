@@ -11,27 +11,27 @@
  *     PopReleaseRwLock
  */
 
-__int64 __fastcall PoIssueCoalescingNotification(__int64 a1)
+__int64 __fastcall PoIssueCoalescingNotification(__int64 a1, __int64 a2)
 {
   signed __int64 *i; // rbx
-  _EX_RUNDOWN_REF *v2; // rdi
-  char v4; // [rsp+20h] [rbp-18h]
+  _EX_RUNDOWN_REF *v3; // rdi
+  __int16 v5; // [rsp+20h] [rbp-18h]
 
-  v4 = *(_BYTE *)(a1 + 32);
+  v5 = *(unsigned __int8 *)(a1 + 32);
   PopAcquireRwLockShared(&PopCoalRegistrationListLock);
   for ( i = (signed __int64 *)PopCoalRegistrationList;
         i != (signed __int64 *)&PopCoalRegistrationList;
         i = (signed __int64 *)*i )
   {
-    v2 = ExReferenceCallBackBlock(i + 2);
-    if ( v2 )
+    v3 = ExReferenceCallBackBlock(i + 2);
+    if ( v3 )
     {
-      if ( *((_BYTE *)i - 16) != v4 )
+      if ( *((_BYTE *)i - 16) != (_BYTE)v5 )
       {
-        guard_dispatch_icall_no_overrides(v2);
+        guard_dispatch_icall_no_overrides(v3);
       }
-      ExDereferenceCallBackBlock(i + 2, v2);
+      ExDereferenceCallBackBlock(i + 2, v3);
     }
   }
-  return PopReleaseRwLock(&PopCoalRegistrationListLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopCoalRegistrationListLock);
 }

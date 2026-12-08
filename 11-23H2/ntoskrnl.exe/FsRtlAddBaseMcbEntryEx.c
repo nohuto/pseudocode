@@ -69,7 +69,7 @@ NTSTATUS __stdcall FsRtlAddBaseMcbEntryEx(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
   v7 = Vbn;
   if ( Vbn >= 0 && Lbn >= 0 && SectorCount > 0 )
   {
-    if ( FsRtlFindLargeIndex((__int64)Mcb, Vbn, (int *)&v54) )
+    if ( FsRtlFindLargeIndex(Mcb, Vbn, (int *)&v54) )
     {
       Mapping = Mcb->Mapping;
       v10 = v54;
@@ -78,7 +78,7 @@ NTSTATUS __stdcall FsRtlAddBaseMcbEntryEx(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
       v12 = Mapping[2 * v54 + 1];
       if ( v12 == -1 )
       {
-        if ( FsRtlFindLargeIndex((__int64)Mcb, v11, (int *)&v55) )
+        if ( FsRtlFindLargeIndex(Mcb, v11, (int *)&v55) )
         {
           v17 = v55 - 1;
           if ( v10 == (_DWORD)v17 )
@@ -152,7 +152,7 @@ NTSTATUS __stdcall FsRtlAddBaseMcbEntryEx(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
       v22 = Mcb->Mapping;
       if ( v22[2 * PairCount - 2] > v7 )
       {
-        if ( FsRtlFindLargeIndex((__int64)Mcb, v7, (int *)&v54) )
+        if ( FsRtlFindLargeIndex(Mcb, v7, (int *)&v54) )
         {
           v23 = v54;
           v53 = v5 + v7;
@@ -173,7 +173,7 @@ NTSTATUS __stdcall FsRtlAddBaseMcbEntryEx(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
               }
               if ( v27 < v7 && v24 < v26 )
               {
-                if ( FsRtlAddEntry((__int64)Mcb, v54, 2) )
+                if ( FsRtlAddEntry(Mcb, v54, 2) )
                 {
                   v28 = (unsigned int)(v23 + 1);
                   *((_DWORD *)Mcb->Mapping + 2 * v23 + 1) = -1;
@@ -217,14 +217,14 @@ NTSTATUS __stdcall FsRtlAddBaseMcbEntryEx(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
                     v22[2 * v54 - 2] += v5;
                     return 0;
                   }
-                  if ( FsRtlAddEntry((__int64)Mcb, 0, 1) )
+                  if ( FsRtlAddEntry(Mcb, 0, 1) )
                   {
                     *((_DWORD *)Mcb->Mapping + 1) = v6;
                     *(_DWORD *)Mcb->Mapping = v5;
                     return 0;
                   }
                 }
-                else if ( FsRtlAddEntry((__int64)Mcb, v54, 1) )
+                else if ( FsRtlAddEntry(Mcb, v54, 1) )
                 {
                   *((_DWORD *)Mcb->Mapping + 2 * v23 + 1) = v6;
                   *((_DWORD *)Mcb->Mapping + 2 * v23) = v53;
@@ -257,7 +257,7 @@ LABEL_72:
                   *((_DWORD *)Mcb->Mapping + 2 * (unsigned int)(v23 + 1) + 1) = v6;
                   return 0;
                 }
-                if ( FsRtlAddEntry((__int64)Mcb, v54, 1) )
+                if ( FsRtlAddEntry(Mcb, v54, 1) )
                 {
                   *((_DWORD *)Mcb->Mapping + 2 * v23 + 1) = -1;
                   *((_DWORD *)Mcb->Mapping + 2 * v23) = v7;
@@ -301,7 +301,7 @@ LABEL_72:
                     v41 = 1;
                     v42 = 0;
 LABEL_89:
-                    FsRtlRemoveLargeEntry((__int64)Mcb, v42, v41);
+                    FsRtlRemoveLargeEntry(Mcb, v42, v41);
                     return 0;
                   }
                   v41 = 2;
@@ -387,7 +387,7 @@ LABEL_106:
     }
     if ( !v7 || v21 && *((_DWORD *)Mcb->Mapping + 2 * v21 - 2) == v7 )
     {
-      if ( !FsRtlAddEntry((__int64)Mcb, v21, 1) )
+      if ( !FsRtlAddEntry(Mcb, v21, 1) )
       {
         return STATUS_INSUFFICIENT_RESOURCES;
       }
@@ -395,7 +395,7 @@ LABEL_106:
     }
     else
     {
-      if ( !FsRtlAddEntry((__int64)Mcb, v21, 2) )
+      if ( !FsRtlAddEntry(Mcb, v21, 2) )
       {
         return STATUS_INSUFFICIENT_RESOURCES;
       }

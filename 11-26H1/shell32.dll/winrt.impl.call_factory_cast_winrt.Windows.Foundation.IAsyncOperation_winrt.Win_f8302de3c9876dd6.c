@@ -17,9 +17,9 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Foun
   __int64 *v5; // [rsp+28h] [rbp-40h]
   unsigned int v6; // [rsp+30h] [rbp-38h] BYREF
   __int128 v7; // [rsp+38h] [rbp-30h]
-  __int64 (__fastcall *v8)(const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *); // [rsp+48h] [rbp-20h] BYREF
+  void (__fastcall *v8)(__int64, __int64 *); // [rsp+48h] [rbp-20h] BYREF
 
-  v8 = (__int64 (__fastcall *)(const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *))a1;
+  v8 = a1;
   v5 = &qword_18072A348;
   _InterlockedIncrement64(&qword_18072A348);
   if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Services::Iris::IrisService,winrt::WindowsUdk::Services::Iris::IIrisServiceStatics> )
@@ -27,7 +27,8 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Foun
     v8 = 0LL;
     v6 = 0;
     v7 = 0LL;
-    v2 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Services::Iris::IrisService,winrt::WindowsUdk::Services::Iris::IIrisServiceStatics> + 48LL))(
+    v2 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Services::Iris::IrisService,winrt::WindowsUdk::Services::Iris::IIrisServiceStatics>
+                                                    + 48LL))(
            winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Services::Iris::IrisService,winrt::WindowsUdk::Services::Iris::IIrisServiceStatics>,
            &v8);
     winrt::check_hresult(&v4, v2, &v6);
@@ -37,11 +38,11 @@ void (__fastcall *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Foun
   else
   {
     _InterlockedDecrement64(&qword_18072A348);
-    v8 = _lambda_bb63c1a24b77accf0d831775b1dbb5b6_::_lambda_invoker_cdecl_;
+    v8 = (void (__fastcall *)(__int64, __int64 *))_lambda_bb63c1a24b77accf0d831775b1dbb5b6_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::WindowsUdk::Services::Iris::IrisService,winrt::WindowsUdk::Services::Iris::IIrisServiceStatics>::call<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::Services::Iris::IrisService> (*)(winrt::WindowsUdk::Services::Iris::IIrisServiceStatics const &)>(
       0LL,
       (__int64)a1,
-      (void (__fastcall **)(__int64, __int64 *))&v8);
+      &v8);
   }
   return a1;
 }

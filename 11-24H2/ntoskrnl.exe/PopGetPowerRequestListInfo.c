@@ -105,6 +105,6 @@ LABEL_19:
     v7 = -1073741670;
   }
 LABEL_6:
-  PopReleaseRwLock(&PopPowerRequestLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
   return (unsigned int)v7;
 }

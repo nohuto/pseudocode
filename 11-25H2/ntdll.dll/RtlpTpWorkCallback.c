@@ -46,7 +46,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, __int64 a2)
   __int128 v21; // [rsp+70h] [rbp-68h]
   __int128 v22; // [rsp+80h] [rbp-58h]
   __int64 v23; // [rsp+90h] [rbp-48h]
-  _RTL_SRWLOCK *SRWLock; // [rsp+E8h] [rbp+10h]
+  PRTL_SRWLOCK SRWLock; // [rsp+E8h] [rbp+10h]
   void (**v25)(PRTL_SRWLOCK); // [rsp+F0h] [rbp+18h]
 
   v19[0] = 72LL;
@@ -86,7 +86,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, __int64 a2)
     RtlpTpImpersonate(v8);
   }
   v9 = *(void (**)(PRTL_SRWLOCK))(a2 + 56);
-  SRWLock = *(_RTL_SRWLOCK **)(a2 + 64);
+  SRWLock = *(PRTL_SRWLOCK *)(a2 + 64);
   v10 = *(_ACTIVATION_CONTEXT **)(a2 + 72);
   ThreadInformation[1] = v10;
   v11 = *(void **)(a2 + 80);
@@ -112,7 +112,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, __int64 a2)
   }
   if ( v10 != (_ACTIVATION_CONTEXT *)-1LL )
   {
-    RtlActivateActivationContextUnsafeFast((__int64)v19, (__int64)v10);
+    RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v19, (__int64)v10);
   }
   if ( RtlGetCurrentServiceSessionId() )
   {
@@ -155,7 +155,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, __int64 a2)
   }
   else
   {
-    ((void (__fastcall *)(_RTL_SRWLOCK *))v9)(SRWLock);
+    ((void (__fastcall *)(PRTL_SRWLOCK))v9)(SRWLock);
   }
   if ( v10 != (_ACTIVATION_CONTEXT *)-1LL )
   {

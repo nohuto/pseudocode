@@ -32,7 +32,7 @@ __int64 __fastcall AcquirePortReservationWithFlags(
   unsigned __int16 v10; // bx
   bool v11; // di
   unsigned __int16 Exclusion; // r15
-  __int16 v13; // cx
+  unsigned __int16 v13; // cx
   __int64 v14; // rdx
   __int64 v15; // rcx
   __int64 v16; // r8
@@ -54,7 +54,7 @@ __int64 __fastcall AcquirePortReservationWithFlags(
   unsigned __int16 v33[2]; // [rsp+88h] [rbp-19h] BYREF
   int Flink; // [rsp+8Ch] [rbp-15h]
   int v35; // [rsp+90h] [rbp-11h]
-  __int16 v36; // [rsp+120h] [rbp+7Fh]
+  unsigned __int16 v36; // [rsp+120h] [rbp+7Fh]
 
   v7 = a6;
   v9 = a3;

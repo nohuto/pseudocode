@@ -14,7 +14,7 @@ __int16 __fastcall Ipv4pUpdateTosFieldOnFwdPkt(__int64 a1, char a2)
   char v5; // cl
   unsigned __int8 v6; // al
 
-  DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL), 0x14u, 1);
+  DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_NET_BUFFER **)(*(_QWORD *)(a1 + 8) + 8LL), 0x14u, 1);
   result = 0;
   if ( DataBufferIfSafe )
   {

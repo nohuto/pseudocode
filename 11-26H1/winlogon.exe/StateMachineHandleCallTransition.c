@@ -33,15 +33,11 @@ __int64 __fastcall StateMachineHandleCallTransition(__int64 a1, __int64 a2, __in
   }
   if ( *(_QWORD *)(v10 + 8) )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Du,
-        (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids,
-        a2);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids, a2);
     }
     return (*(__int64 (__fastcall **)(__int64))(v10 + 8))(a2);
   }

@@ -100,7 +100,7 @@ __int64 __fastcall WindowEventDispatcher::AppViewActivationRequested(
   bool v35; // sf
   char v36; // al
   __int64 *CachedView; // rax
-  __int64 *v38; // rax
+  HSTRING_HEADER *v38; // rax
   int v39; // eax
   int v40; // eax
   __int64 v41; // rbx
@@ -130,10 +130,10 @@ __int64 __fastcall WindowEventDispatcher::AppViewActivationRequested(
   __int64 v65; // rax
   const WCHAR *v66; // rdi
   const WCHAR *v67; // rax
-  __int64 *EventRegistration; // rax
+  HSTRING_HEADER *EventRegistration; // rax
   _QWORD *v69; // rdi
   __int64 *v70; // rax
-  __int64 *v71; // rax
+  HSTRING_HEADER *v71; // rax
   __int64 v72; // r8
   _QWORD *Reserved1; // rdi
   __int64 v74; // rcx
@@ -438,9 +438,9 @@ __int64 __fastcall WindowEventDispatcher::AppViewActivationRequested(
     v32 = v106;
     if ( v106 )
     {
-      v38 = (__int64 *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(*(_QWORD *)v106 + 264LL))(
-                         v106,
-                         &hstringHeader);
+      v38 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(*(_QWORD *)v106 + 264LL))(
+                                v106,
+                                &hstringHeader);
       std::shared_ptr<KBViewInfo>::operator=(&v132, v38);
       if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
       {
@@ -598,7 +598,7 @@ LABEL_53:
       {
         v66 = (const WCHAR *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *))(v65 + 280))(v32);
         v67 = (const WCHAR *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *))(*(_QWORD *)v32 + 272LL))(v32);
-        EventRegistration = WindowEventDispatcher::GetEventRegistration((__int64)v4, &v131, v67, v66);
+        EventRegistration = (HSTRING_HEADER *)WindowEventDispatcher::GetEventRegistration((__int64)v4, &v131, v67, v66);
         std::shared_ptr<KBViewInfo>::operator=(&v132, EventRegistration);
         if ( *(_QWORD *)&v131.Reserved.Reserved2[8] )
         {
@@ -606,15 +606,15 @@ LABEL_53:
         }
         v69 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(v127, &v132);
         v70 = wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-                (__int64 *)&v131,
+                &v131,
                 (__int64 *)&v106);
         WindowEventDispatcher::CacheWindowWrapper((__int64)v4, v70, (__int64)v69, 0LL);
       }
       else
       {
-        v71 = (__int64 *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(v65 + 264))(
-                           v32,
-                           &v131);
+        v71 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IWindowWrapperInternal *, HSTRING_HEADER *))(v65 + 264))(
+                                  v32,
+                                  &v131);
         std::shared_ptr<KBViewInfo>::operator=(&v132, v71);
         if ( *(_QWORD *)&v131.Reserved.Reserved2[8] )
         {
@@ -675,7 +675,7 @@ LABEL_53:
       v109 = 0LL;
       v78 = Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForNavigationRequest,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs,Windows::Foundation::Collections::IPropertySet *>(
               &v109,
-              (__int64 *)&hstringHeader);
+              &hstringHeader);
       if ( v78 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -936,7 +936,7 @@ LABEL_126:
     Microsoft::WRL::Wrappers::SRWLock::LockShared(&v107, (RTL_SRWLOCK *)this + 57);
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v106);
     *(_OWORD *)&hstringHeader.Reserved.Reserved1 = 0LL;
-    std::shared_ptr<KBViewInfo>::operator=(&v132, (__int64 *)&hstringHeader);
+    std::shared_ptr<KBViewInfo>::operator=(&v132, &hstringHeader);
     if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
     {
       std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&hstringHeader.Reserved.Reserved2[8]);

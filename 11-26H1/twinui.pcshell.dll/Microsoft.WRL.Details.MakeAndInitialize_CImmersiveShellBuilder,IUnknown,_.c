@@ -38,7 +38,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CImmersiveShellBui
     v3[1] = &CImmersiveShellBuilder::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveShellBuilder2>'};
     v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IImmersiveShellBuilder,IImmersiveShellBuilder2>>(
            (__int64)v3,
-           (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+           &GUID_00000000_0000_0000_c000_000000000046,
            a1);
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IMessageProxyReconnectAdapter,IMessageProxyListener>::Release(
       (__int64)v3,

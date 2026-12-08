@@ -66,9 +66,9 @@ __int64 __fastcall TxfCheckPathComponent(
   __int64 v51; // [rsp+A8h] [rbp-40h]
   __int16 *v53; // [rsp+F8h] [rbp+10h] BYREF
   __int64 v54; // [rsp+100h] [rbp+18h]
-  void **v55; // [rsp+108h] [rbp+20h]
+  unsigned __int16 *v55; // [rsp+108h] [rbp+20h]
 
-  v55 = (void **)a4;
+  v55 = a4;
   v54 = a3;
   v14 = a3;
   v15 = 0;
@@ -276,7 +276,7 @@ LABEL_24:
         {
           v37 = (const void *)*((_QWORD *)v20 + 1);
         }
-        memmove(v55[1], v37, *(unsigned __int16 *)v55);
+        memmove(*((void **)v55 + 1), v37, *v55);
       }
 LABEL_94:
       v15 = -1;
@@ -381,7 +381,7 @@ LABEL_52:
       {
         v38 = (const void *)*((_QWORD *)v20 + 1);
       }
-      memmove(v55[1], v38, *(unsigned __int16 *)v55);
+      memmove(*((void **)v55 + 1), v38, *v55);
     }
     *a11 = *((_QWORD *)v26 + 2);
     goto LABEL_94;

@@ -8,22 +8,22 @@
  */
 
 char *__fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::emplace_back<ATL::CComPtr<ISessionInternalEvents> &,int>(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 *a2,
         int *a3)
 {
-  if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
+  if ( *(HANDLE *)&a1->LockCount == a1->OwningThread )
   {
     return std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::_Emplace_reallocate<ATL::CComPtr<ISessionInternalEvents> &,int>(
              (__int64 **)a1,
-             *(__int64 **)(a1 + 8),
+             *(__int64 **)&a1->LockCount,
              a2,
              a3);
   }
   else
   {
     return (char *)std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::_Emplace_back_with_unused_capacity<ATL::CComPtr<ISessionInternalEvents> &,int>(
-                     a1,
+                     (__int64)a1,
                      a2,
                      a3);
   }

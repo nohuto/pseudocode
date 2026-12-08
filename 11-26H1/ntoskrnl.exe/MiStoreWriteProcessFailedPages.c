@@ -43,7 +43,7 @@ unsigned __int64 __fastcall MiStoreWriteProcessFailedPages(__int64 a1)
   unsigned int v26; // edx
   __int64 v27; // rax
   _DWORD *SubsectionFromPte; // rax
-  unsigned int v29; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v29; // [rsp+80h] [rbp+8h] BYREF
   __int64 v30; // [rsp+88h] [rbp+10h]
   __int64 v31; // [rsp+90h] [rbp+18h]
   unsigned __int64 v32; // [rsp+98h] [rbp+20h]
@@ -71,7 +71,7 @@ unsigned __int64 __fastcall MiStoreWriteProcessFailedPages(__int64 a1)
     v12 = (v10 & 4) != 0 ? 0x20 : 0;
     for ( i = (int)v6 + 1 < *v7 ? v6 + 1 : 0; ; i = 0 )
     {
-      v29 = 0;
+      v29.Value = 0;
       if ( v11 - i != -1 )
       {
         v14 = v10 - 4LL * ((v10 & 4) != 0);
@@ -138,7 +138,7 @@ LABEL_14:
         LOBYTE(v20) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v20);
       }
-      v29 = 0;
+      v29.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
       {
         do

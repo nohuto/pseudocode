@@ -48,8 +48,8 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
       }
       ExpWorkerFactoryDeferredThreadCreation();
       KeRegisterObjectNotification(
-        (__int64)&ExpWorkerFactoryThreadCreationTimer,
-        (__int64)&ExpWorkerFactoryManagerQueue,
+        &ExpWorkerFactoryThreadCreationTimer,
+        &ExpWorkerFactoryManagerQueue,
         (__int64)&ExpWorkerFactoryThreadCreationBlock);
     }
     if ( LODWORD(v1[3].Flink) )
@@ -73,9 +73,9 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
       else
       {
         v6 = 0;
-        KeRegisterObjectNotification((__int64)&v2[26].Blink, (__int64)&ExpWorkerFactoryManagerQueue, (__int64)&v2[35]);
+        KeRegisterObjectNotification((_KTIMER *)&v2[26].Blink, &ExpWorkerFactoryManagerQueue, (__int64)&v2[35]);
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -113,7 +113,7 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
       }
       else
       {
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v8 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

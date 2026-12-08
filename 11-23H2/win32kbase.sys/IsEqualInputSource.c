@@ -8,18 +8,18 @@
  *     <none>
  */
 
-bool __fastcall IsEqualInputSource(_DWORD *a1, _DWORD *a2)
+bool __fastcall IsEqualInputSource(_DWORD *a1, struct tagPOINT *a2)
 {
-  char v2; // r8
+  bool v2; // r8
 
   v2 = 0;
   if ( !a1 || !a2 )
   {
     return 0;
   }
-  if ( *a1 == *a2 )
+  if ( *a1 == a2->x )
   {
-    return a1[1] == a2[1];
+    return a1[1] == a2->y;
   }
   return v2;
 }

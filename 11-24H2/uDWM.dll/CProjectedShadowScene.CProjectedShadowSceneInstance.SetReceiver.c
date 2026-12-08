@@ -15,22 +15,22 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::SetRece
         struct Windows::UI::Composition::IVisual *a2)
 {
   __int64 v4; // rdi
-  __int64 (__fastcall *v5)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v5)(__int64, RTL_SRWLOCK *); // rbx
   int v6; // eax
   unsigned int v7; // ebx
   _QWORD *v8; // rsi
-  __int64 v9; // rcx
-  __int64 v11; // rcx
+  PVOID v9; // rcx
+  PVOID Ptr; // rcx
   __int64 v12; // rdi
   __int64 (__fastcall *v13)(__int64, char *); // rbx
   int v14; // eax
   __int64 v15; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v17; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v17; // [rsp+40h] [rbp+8h] BYREF
 
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   v4 = *((_QWORD *)this + 12);
-  v5 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v4 + 120LL);
+  v5 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v4 + 120LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v17);
   v6 = v5(v4, &v17);
   v7 = v6;
@@ -41,18 +41,18 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::SetRece
       256LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\projectedshadowscene.cpp",
       (const char *)(unsigned int)v6);
-    v11 = v17;
-    if ( v17 )
+    Ptr = v17.Ptr;
+    if ( v17.Ptr )
     {
-      v17 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+      v17.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
     return v7;
   }
   v8 = (_QWORD *)((char *)this + 104);
   if ( Microsoft::WRL::operator!=<Windows::UI::Composition::ICompositionProjectedShadowReceiver>((_QWORD *)this + 13) )
   {
-    v14 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v17 + 64LL))(v17, *v8);
+    v14 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v17.Ptr + 64LL))(v17.Ptr, *v8);
     v7 = v14;
     if ( v14 < 0 )
     {
@@ -66,13 +66,13 @@ LABEL_14:
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v17);
       return v7;
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 13);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 13);
   }
   if ( a2 )
   {
     v12 = *((_QWORD *)this + 11);
     v13 = *(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v12 + 64LL);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 13);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 13);
     v14 = v13(v12, (char *)this + 104);
     v7 = v14;
     if ( v14 < 0 )
@@ -91,7 +91,7 @@ LABEL_14:
       }
       else
       {
-        v14 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v17 + 48LL))(v17, *v8);
+        v14 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v17.Ptr + 48LL))(v17.Ptr, *v8);
         v7 = v14;
         if ( v14 >= 0 )
         {
@@ -103,11 +103,11 @@ LABEL_14:
     goto LABEL_14;
   }
 LABEL_4:
-  v9 = v17;
-  if ( v17 )
+  v9 = v17.Ptr;
+  if ( v17.Ptr )
   {
-    v17 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    v17.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v9 + 16LL))(v9);
   }
   return 0LL;
 }

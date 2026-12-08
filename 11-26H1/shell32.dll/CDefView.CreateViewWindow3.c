@@ -55,7 +55,7 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   __int64 v17; // rcx
   unsigned int v18; // esi
   __int64 v19; // rcx
-  enum FOLDERVIEWMODE v20; // ecx
+  enum FOLDERVIEWMODE Size; // ecx
   unsigned int v21; // eax
   __int64 v22; // r8
   __int64 v23; // r9
@@ -64,7 +64,7 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   LONG bottom; // ebx
   LONG right; // r15d
   DWORD v28; // r13d
-  int Y; // eax
+  ULONG Y; // eax
   int nHeight; // ebx
   int nWidth; // r15d
   HWND Window; // rbx
@@ -88,9 +88,8 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   HCURSOR v50[2]; // [rsp+70h] [rbp-49h] BYREF
   ULONG_PTR ulCookie; // [rsp+80h] [rbp-39h] BYREF
   HINSTANCE hInstance; // [rsp+88h] [rbp-31h] BYREF
-  DWORD value[2]; // [rsp+90h] [rbp-29h] BYREF
-  void *ppv; // [rsp+98h] [rbp-21h] BYREF
-  int v55; // [rsp+A0h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR value; // [rsp+90h] [rbp-29h] BYREF
+  int v54; // [rsp+A0h] [rbp-19h] BYREF
   void *ppvOut; // [rsp+A8h] [rbp-11h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+3Fh]
 
@@ -100,11 +99,11 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   {
     IUnknown_SetSite(*((IUnknown **)this + 116), (IUnknown *)this);
     IUnknown_SetSite(*((IUnknown **)this + 173), (IUnknown *)this);
-    v55 = 0;
+    v54 = 0;
     v14 = *((_QWORD *)this + 116);
     if ( v14
-      && (*(int (__fastcall **)(__int64, __int64, _QWORD, int *))(*(_QWORD *)v14 + 24LL))(v14, 100LL, 0LL, &v55) >= 0
-      && v55 )
+      && (*(int (__fastcall **)(__int64, __int64, _QWORD, int *))(*(_QWORD *)v14 + 24LL))(v14, 100LL, 0LL, &v54) >= 0
+      && v54 )
     {
       return 2147942405LL;
     }
@@ -123,7 +122,7 @@ __int64 __fastcall CDefView::CreateViewWindow3(
         *((_QWORD *)this + 89));
     }
     CAutoWaitCursor::CAutoWaitCursor((CAutoWaitCursor *)v50, *((struct IUnknown **)this + 80));
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 171);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 171);
     IUnknown_QueryService(
       *((IUnknown **)this + 80),
       &IID_ITrackEvents,
@@ -167,7 +166,7 @@ __int64 __fastcall CDefView::CreateViewWindow3(
     {
       if ( !a8 || IsEqualGUID(a8, &VID_DefaultView) )
       {
-        v20 = a7;
+        Size = a7;
         if ( (unsigned int)(a7 - 1) <= 7 )
         {
           goto LABEL_17;
@@ -175,12 +174,12 @@ __int64 __fastcall CDefView::CreateViewWindow3(
       }
       else
       {
-        LODWORD(ppv) = 0;
-        if ( (int)ViewModeFromSVID(v19, (__int64)&ppv) >= 0 )
+        value.Size = 0;
+        if ( (int)ViewModeFromSVID(v19, (__int64)&value.Size) >= 0 )
         {
-          v20 = (int)ppv;
+          Size = value.Size;
 LABEL_17:
-          v21 = LogicalViewModeFromViewMode(v20);
+          v21 = LogicalViewModeFromViewMode(Size);
           (*(void (__fastcall **)(__int64, _QWORD, __int64))(v22 + 56))(v23, v21, 0xFFFFFFFFLL);
         }
       }
@@ -192,9 +191,9 @@ LABEL_17:
     hInstance = g_hinst;
     v25 = (HWND)*((_QWORD *)this + 89);
     hWndParent = v25;
-    LODWORD(ppv) = a9->top;
+    value.Size = a9->top;
     bottom = a9->bottom;
-    value[0] = a9->left;
+    LODWORD(value.Ptr) = a9->left;
     right = a9->right;
     v28 = (GetWindowLongW(v25, -20) & 0x400000) != 0 ? 0x400000 : 0;
     ulCookie = 0LL;
@@ -202,20 +201,20 @@ LABEL_17:
     {
       goto LABEL_91;
     }
-    Y = (int)ppv;
-    nHeight = bottom - (_DWORD)ppv;
-    nWidth = right - value[0];
+    Y = value.Size;
+    nHeight = bottom - value.Size;
+    nWidth = right - LODWORD(value.Ptr);
     if ( g_hActCtx != (HANDLE)-3LL )
     {
       DelayLoadCC();
-      Y = (int)ppv;
+      Y = value.Size;
     }
     Window = CreateWindowExW(
                v28,
                L"SHELLDLL_DefView",
                0LL,
                0x46010000u,
-               value[0],
+               value.Ptr,
                Y,
                nWidth,
                nHeight,
@@ -303,19 +302,19 @@ LABEL_92:
                 v39 = &unk_180724740;
                 v18 = 3;
 LABEL_45:
-                *(_QWORD *)value = 0LL;
+                value.Ptr = 0LL;
                 if ( (int)CreateSortColumnArray(
                             0LL,
                             (__int64)v39,
                             v18,
                             (__int64)&GUID_6dfc60fb_f2e9_459b_beb5_288f1a7c7d54,
-                            (__int64)value) >= 0 )
+                            (__int64)&value) >= 0 )
                 {
-                  (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 173) + 88LL))(
+                  (*(void (__fastcall **)(_QWORD, ULONGLONG))(**((_QWORD **)this + 173) + 88LL))(
                     *((_QWORD *)this + 173),
-                    *(_QWORD *)value);
+                    value.Ptr);
                 }
-                wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)value);
+                wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&value);
                 goto LABEL_51;
             }
           }
@@ -361,12 +360,12 @@ LABEL_61:
             (char *)this + 800);
           if ( (*((_DWORD *)this + 222) & 0x10000000) == 0 )
           {
-            *(_QWORD *)value = 0LL;
+            value.Ptr = 0LL;
             if ( IUnknown_QueryService(
                    *((IUnknown **)this + 18),
                    (const GUID *const)&SID_SNoViewDropTarget,
                    &GUID_00000000_0000_0000_c000_000000000046,
-                   (void **)value) < 0 )
+                   (void **)&value) < 0 )
             {
               v44 = (HWND)*((_QWORD *)this + 91);
               if ( v44 )
@@ -385,7 +384,7 @@ LABEL_61:
               *((_DWORD *)this + 222) &= ~0x200u;
               *((_DWORD *)this + 222) |= v46;
             }
-            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)value);
+            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&value);
           }
           PostMessageW(*((HWND *)this + 90), 0x4A5u, 0LL, 0LL);
           v47 = *((_QWORD *)this + 116);
@@ -422,16 +421,19 @@ LABEL_61:
       }
       goto LABEL_92;
     }
-    ppv = 0LL;
+    *(_QWORD *)&value.Size = 0LL;
     if ( SHGetViewStatePropertyBag(
            *((LPCITEMIDLIST *)this + 101),
            L"Shell",
            5u,
            &GUID_55272a00_42cb_11ce_8135_00aa004bb851,
-           &ppv) >= 0 )
+           (void **)&value.Size) >= 0 )
     {
-      value[0] = 0;
-      DWORD = PSPropertyBag_ReadDWORD((IPropertyBag *)ppv, L"SearchContentViewFirstUseApplied", value);
+      LODWORD(value.Ptr) = 0;
+      DWORD = PSPropertyBag_ReadDWORD(
+                *(IPropertyBag **)&value.Size,
+                L"SearchContentViewFirstUseApplied",
+                (DWORD *)&value);
       if ( DWORD == -2147024894 )
       {
         goto LABEL_58;
@@ -444,14 +446,14 @@ LABEL_61:
           (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DefView.cpp",
           (const char *)(unsigned int)DWORD);
       }
-      else if ( !value[0] )
+      else if ( !LODWORD(value.Ptr) )
       {
 LABEL_58:
         (*(void (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 173) + 56LL))(
           *((_QWORD *)this + 173),
           5LL,
           0xFFFFFFFFLL);
-        v41 = PSPropertyBag_WriteDWORD((IPropertyBag *)ppv, L"SearchContentViewFirstUseApplied", 1u);
+        v41 = PSPropertyBag_WriteDWORD(*(IPropertyBag **)&value.Size, L"SearchContentViewFirstUseApplied", 1u);
         if ( v41 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -462,7 +464,7 @@ LABEL_58:
         }
       }
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppv);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&value.Size);
     goto LABEL_61;
   }
   return 2147549183LL;

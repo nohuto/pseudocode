@@ -82,7 +82,7 @@ __int64 __fastcall ExpReleaseFastResourceExclusive(ULONG_PTR BugCheckParameter2,
         *(_QWORD *)(v9 + 8) = v10;
         *v8 = 0LL;
         *(_QWORD *)(a2 + 64) = 0LL;
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v13 = 0;
         if ( v33 )
         {
@@ -115,7 +115,7 @@ __int64 __fastcall ExpReleaseFastResourceExclusive(ULONG_PTR BugCheckParameter2,
               v29[5] &= v30;
               if ( v26 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -134,7 +134,7 @@ LABEL_25:
     }
     KeAcquireInStackQueuedSpinLockAtDpcLevel(v7, &LockHandle);
     ExpRotateFastOwnerEntrySublistHead(BugCheckParameter2, a2, v5);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v20 = *(_QWORD *)a2;
     v21 = *(_QWORD **)(a2 + 8);
     if ( *(_QWORD *)(*(_QWORD *)a2 + 8LL) != a2 || *v21 != a2 )
@@ -167,7 +167,7 @@ LABEL_25:
       v24[5] &= v25;
       if ( v26 )
       {
-        KiRemoveSystemWorkPriorityKick(v23);
+        KiRemoveSystemWorkPriorityKick((__int64)v23);
       }
     }
   }

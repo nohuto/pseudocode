@@ -302,7 +302,7 @@ LABEL_10:
         1u,
         *(void **)(a2 + 16),
         0LL,
-        &DEVPKEY_Device_MigrationRank,
+        (const DEVPROPKEY *)&DEVPKEY_Device_MigrationRank,
         9,
         v19 + 92,
         8u,

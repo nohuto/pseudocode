@@ -139,7 +139,7 @@ BOOLEAN __stdcall ExAcquireResourceSharedLite(PERESOURCE Resource, BOOLEAN Wait)
     {
       if ( (Flag & 1) == 0 )
       {
-        return ExpAcquireResourceSharedLite((__int64)Resource, Wait);
+        return ExpAcquireResourceSharedLite(Resource, Wait);
       }
       CurrentIrql = KeGetCurrentIrql();
       CurrentThread = KeGetCurrentThread();
@@ -198,5 +198,5 @@ LABEL_12:
   {
     return ExpFastResourceLegacyAcquireShared(Resource, Wait);
   }
-  return ExpAcquireResourceSharedLite((__int64)Resource, Wait);
+  return ExpAcquireResourceSharedLite(Resource, Wait);
 }

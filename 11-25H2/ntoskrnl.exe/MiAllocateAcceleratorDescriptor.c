@@ -24,7 +24,7 @@ __int64 __fastcall MiAllocateAcceleratorDescriptor(__int64 a1, int a2, int a3, _
   int v8; // r12d
   int v9; // r13d
   __int64 i; // rsi
-  _QWORD *v11; // r15
+  __int64 v11; // r15
   _QWORD *j; // r14
   bool v13; // zf
   ULONG_PTR v14; // r9
@@ -59,13 +59,13 @@ __int64 __fastcall MiAllocateAcceleratorDescriptor(__int64 a1, int a2, int a3, _
         goto LABEL_15;
       }
       ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(*(_QWORD *)(a1 + 208) + 15280LL));
-      v11 = (_QWORD *)(a1 + 120);
-      for ( j = *(_QWORD **)(a1 + 120); j != v11 && j[3] != i; j = (_QWORD *)*j )
+      v11 = a1 + 120;
+      for ( j = *(_QWORD **)(a1 + 120); j != (_QWORD *)v11 && j[3] != i; j = (_QWORD *)*j )
       {
         ;
       }
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(*(_QWORD *)(a1 + 208) + 15280LL));
-      v13 = j == v11;
+      v13 = j == (_QWORD *)v11;
       v5 = a3;
       if ( v13 )
       {

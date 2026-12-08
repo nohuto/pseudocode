@@ -41,7 +41,7 @@ __int64 __fastcall MmStealTopLevelPage(unsigned __int64 a1)
   {
     v6 = *(_QWORD *)(a1 + 32);
     ++dword_140EF5368;
-    v7 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a1 + 32), 0LL, 0x80000000LL);
+    v7 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a1 + 32), 0LL, 0x80000000);
     BugCheckParameter2 = (ULONG_PTR *)(v7
                                      + 8
                                      * (((((*(_QWORD *)(a1 + 8) >> 9) & 0x7FFFFFFFF8uLL) - 0x98000000000LL) >> 3) & 0x1FF));
@@ -87,6 +87,6 @@ __int64 __fastcall MmStealTopLevelPage(unsigned __int64 a1)
     }
     v5 = 1;
   }
-  MiUnlockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink, 0x11u);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink, 0x11u);
   return v5;
 }

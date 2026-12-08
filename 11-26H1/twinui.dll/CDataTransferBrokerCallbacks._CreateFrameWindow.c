@@ -23,7 +23,7 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_CreateFrameWindow(
   __int64 (__fastcall *v11)(LPVOID, __int64, __int64, struct IPopupWindow **); // rdi
   struct IPopupWindow *v12; // rbx
   __int64 (__fastcall *v13)(struct IPopupWindow *, GUID *, __int64 *); // rdi
-  __int64 v14; // rbx
+  HWND v14; // rbx
   char *v15; // rax
   __int64 v16; // rdx
   __int64 v17; // r8
@@ -100,14 +100,14 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_CreateFrameWindow(
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v22);
     }
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    v14 = (__int64)*a3;
+    v14 = *a3;
     v15 = DebugStringPopupHwnd((__int64 *)this + 29);
     LODWORD(ppv) = v8;
-    WPP_SF_qdsq(*((_QWORD *)WPP_GLOBAL_Control + 12), v16, v17, this, ppv, v15, v14);
+    WPP_SF_qdsq(WPP_GLOBAL_Control[2].Logger, v16, v17, this, ppv, v15, v14);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v24);
   return (unsigned int)v8;

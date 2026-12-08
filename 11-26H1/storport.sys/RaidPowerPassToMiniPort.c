@@ -11,10 +11,10 @@
  *     WPP_SF_qqqq
  */
 
-__int64 __fastcall RaidPowerPassToMiniPort(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall RaidPowerPassToMiniPort(PDEVICE_OBJECT a1, _IRP *a2, __int64 a3)
 {
-  __int64 v3; // rbx
-  __int64 v4; // rbp
+  char *DeviceExtension; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbp
   __int64 v8; // rcx
   _WORD *v9; // rdi
   __int64 v10; // rdx
@@ -30,15 +30,15 @@ __int64 __fastcall RaidPowerPassToMiniPort(__int64 a1, __int64 a2, __int64 a3)
   __int64 v21; // [rsp+30h] [rbp-48h]
   _QWORD v22[4]; // [rsp+40h] [rbp-38h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 64);
-  v4 = *(_QWORD *)(a2 + 184);
+  DeviceExtension = (char *)a1->DeviceExtension;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v22[0] = 0LL;
-  if ( *(_DWORD *)v3 == 1431193940 )
+  if ( *(_DWORD *)DeviceExtension == 1431193940 )
   {
-    v3 = *(_QWORD *)(v3 + 24);
+    DeviceExtension = (char *)*((_QWORD *)DeviceExtension + 3);
   }
-  v8 = *(_QWORD *)(v3 + 4616);
-  v9 = (_WORD *)(v3 + 4448);
+  v8 = *((_QWORD *)DeviceExtension + 577);
+  v9 = DeviceExtension + 4448;
   if ( v8 )
   {
     goto LABEL_4;
@@ -52,89 +52,89 @@ __int64 __fastcall RaidPowerPassToMiniPort(__int64 a1, __int64 a2, __int64 a3)
       0x3Bu,
       (__int64)&WPP_e3b6a2d25f5f37aeeda4be65bc0b3b93_Traceguids,
       a2,
-      v3 + 4448,
-      v3);
+      DeviceExtension + 4448,
+      DeviceExtension);
   }
-  RaInitializePower(v3, a2);
-  v8 = *(_QWORD *)(v3 + 4616);
+  RaInitializePower((__int64)DeviceExtension, (__int64)a2);
+  v8 = *((_QWORD *)DeviceExtension + 577);
   if ( v8 )
   {
 LABEL_4:
     v22[2] = v8 + 48;
     v10 = v8 + 1200;
-    *(_BYTE *)(v3 + 4624) = 1;
+    DeviceExtension[4624] = 1;
     v22[3] = v8 + 944;
-    v11 = *(_BYTE *)(v3 + 4625) != 0;
+    v11 = DeviceExtension[4625] != 0;
     v22[1] = v8 + 1200;
     v12 = v11 ? 2304 : 256;
-    if ( *(_DWORD *)v3 == 1314275652 )
+    if ( *(_DWORD *)DeviceExtension == 1314275652 )
     {
-      v13 = v3 + 274;
+      v13 = (__int64)(DeviceExtension + 274);
     }
     else
     {
-      v13 = v3 + 482;
-      if ( *(_DWORD *)v3 != 1094997074 )
+      v13 = (__int64)(DeviceExtension + 482);
+      if ( *(_DWORD *)DeviceExtension != 1094997074 )
       {
         v13 = 98LL;
       }
     }
-    v14 = (_QWORD *)(v3 + 4504);
+    v14 = DeviceExtension + 4504;
     if ( *(_BYTE *)v13 == 1 )
     {
-      *(_DWORD *)(v3 + 4472) = v12;
-      *(_QWORD *)(v3 + 4544) = 0LL;
-      *(_QWORD *)(v3 + 4528) = a2;
+      *((_DWORD *)DeviceExtension + 1118) = v12;
+      *((_QWORD *)DeviceExtension + 568) = 0LL;
+      *((_QWORD *)DeviceExtension + 566) = a2;
       *v9 = 8;
-      *(_BYTE *)(v3 + 4450) = 40;
-      *(_DWORD *)(v3 + 4456) = 1397899864;
-      *(_DWORD *)(v3 + 4460) = 1;
-      *(_DWORD *)(v3 + 4464) = 168;
-      *(_DWORD *)(v3 + 4468) = 36;
-      *(_WORD *)(v3 + 4484) = 2;
-      *(_DWORD *)(v3 + 4488) = *(_DWORD *)(v3 + 5672);
-      *(_DWORD *)(v3 + 4568) = 144;
-      *(_DWORD *)(v3 + 4500) = 128;
-      *(_QWORD *)(v3 + 4512) = 0LL;
-      *(_DWORD *)(v3 + 4508) = 0;
+      DeviceExtension[4450] = 40;
+      *((_DWORD *)DeviceExtension + 1114) = 1397899864;
+      *((_DWORD *)DeviceExtension + 1115) = 1;
+      *((_DWORD *)DeviceExtension + 1116) = 168;
+      *((_DWORD *)DeviceExtension + 1117) = 36;
+      *((_WORD *)DeviceExtension + 2242) = 2;
+      *((_DWORD *)DeviceExtension + 1122) = *((_DWORD *)DeviceExtension + 1418);
+      *((_DWORD *)DeviceExtension + 1142) = 144;
+      *((_DWORD *)DeviceExtension + 1125) = 128;
+      *((_QWORD *)DeviceExtension + 564) = 0LL;
+      *((_DWORD *)DeviceExtension + 1127) = 0;
       *(_DWORD *)v14 = 1;
-      *(_WORD *)(v3 + 4576) = 1;
-      *(_DWORD *)(v3 + 4580) = 4;
-      *(_WORD *)(v3 + 4578) = *(_WORD *)(v3 + 56);
-      *(_WORD *)(v3 + 4584) = 0;
-      *(_BYTE *)(v3 + 4586) = 0;
-      v15 = *(unsigned int *)(v3 + 4568);
+      *((_WORD *)DeviceExtension + 2288) = 1;
+      *((_DWORD *)DeviceExtension + 1145) = 4;
+      *((_WORD *)DeviceExtension + 2289) = *((_WORD *)DeviceExtension + 28);
+      *((_WORD *)DeviceExtension + 2292) = 0;
+      DeviceExtension[4586] = 0;
+      v15 = *((unsigned int *)DeviceExtension + 1142);
       *(_DWORD *)((char *)v9 + v15) = 97;
       *(_DWORD *)((char *)v9 + v15 + 4) = 12;
-      *(_DWORD *)((char *)v9 + v15 + 16) = *(_DWORD *)(v4 + 32);
-      *(_DWORD *)((char *)v9 + v15 + 12) = *(_DWORD *)(v4 + 24);
+      *(_DWORD *)((char *)v9 + v15 + 16) = CurrentStackLocation->Parameters.Create.EaLength;
+      *(_DWORD *)((char *)v9 + v15 + 12) = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
       *((_BYTE *)v9 + v15 + 8) = 1;
     }
     else
     {
-      *(_QWORD *)(v3 + 4496) = 0LL;
-      *(_BYTE *)(v3 + 4450) = 36;
-      *(_QWORD *)(v3 + 4472) = 0LL;
-      *(_DWORD *)(v3 + 4464) = 0;
+      *((_QWORD *)DeviceExtension + 562) = 0LL;
+      DeviceExtension[4450] = 36;
+      *((_QWORD *)DeviceExtension + 559) = 0LL;
+      *((_DWORD *)DeviceExtension + 1116) = 0;
       *v9 = 88;
-      *(_DWORD *)(v3 + 4512) = *(_DWORD *)(v4 + 32);
-      *(_DWORD *)(v3 + 4456) = *(_DWORD *)(v4 + 24);
-      *(_DWORD *)(v3 + 4460) = v12;
-      *(_DWORD *)(v3 + 4468) = *(_DWORD *)(v3 + 5672);
-      *(_DWORD *)(v3 + 4452) = 1;
+      *((_DWORD *)DeviceExtension + 1128) = CurrentStackLocation->Parameters.Create.EaLength;
+      *((_DWORD *)DeviceExtension + 1114) = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+      *((_DWORD *)DeviceExtension + 1115) = v12;
+      *((_DWORD *)DeviceExtension + 1117) = *((_DWORD *)DeviceExtension + 1418);
+      *((_DWORD *)DeviceExtension + 1113) = 1;
     }
-    v16 = *(_BYTE *)(v3 + 4450);
+    v16 = DeviceExtension[4450];
     v17 = 316LL;
-    v18 = *(_DWORD *)v3;
+    v18 = *(_DWORD *)DeviceExtension;
     if ( v16 == 40 )
     {
       if ( v18 != 1314275652 )
       {
         v17 = 524LL;
       }
-      if ( ((*(_DWORD *)(v17 + v3) + 7) & 0xFFFFFFF8) != 0 )
+      if ( ((*(_DWORD *)&DeviceExtension[v17] + 7) & 0xFFFFFFF8) != 0 )
       {
-        *(_QWORD *)(v3 + 4552) = v10;
+        *((_QWORD *)DeviceExtension + 569) = v10;
       }
     }
     else
@@ -143,7 +143,7 @@ LABEL_4:
       {
         v17 = 524LL;
       }
-      if ( ((*(_DWORD *)(v17 + v3) + 7) & 0xFFFFFFF8) != 0 )
+      if ( ((*(_DWORD *)&DeviceExtension[v17] + 7) & 0xFFFFFFF8) != 0 )
       {
         *v14 = v10;
       }
@@ -154,18 +154,18 @@ LABEL_4:
     {
       if ( v16 == 40 )
       {
-        v14 = (_QWORD *)(v3 + 4552);
+        v14 = DeviceExtension + 4552;
       }
       WPP_SF_qqqq(
         WPP_GLOBAL_Control->Logger,
         0x3Du,
         (__int64)&WPP_e3b6a2d25f5f37aeeda4be65bc0b3b93_Traceguids,
         a2,
-        v3 + 4448,
+        DeviceExtension + 4448,
         *v14,
-        v3);
+        DeviceExtension);
     }
-    started = RaAdapterStartPowerIo(a1, a2, v3 + 4448, (__int64)v22, a3);
+    started = RaAdapterStartPowerIo((__int64)a1, (__int64)a2, (__int64)(DeviceExtension + 4448), (__int64)v22, a3);
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
       && WPP_GLOBAL_Control->Level >= 4u )
@@ -176,8 +176,8 @@ LABEL_4:
         0x3Eu,
         (__int64)&WPP_e3b6a2d25f5f37aeeda4be65bc0b3b93_Traceguids,
         a2,
-        v3 + 4448,
-        v3,
+        DeviceExtension + 4448,
+        DeviceExtension,
         v21);
     }
     return started;
@@ -193,8 +193,8 @@ LABEL_4:
         0x3Cu,
         (__int64)&WPP_e3b6a2d25f5f37aeeda4be65bc0b3b93_Traceguids,
         a2,
-        v3 + 4448,
-        v3);
+        DeviceExtension + 4448,
+        DeviceExtension);
     }
     return 3221225495LL;
   }

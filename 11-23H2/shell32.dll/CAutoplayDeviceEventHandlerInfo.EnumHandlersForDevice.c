@@ -159,7 +159,7 @@ __int64 __fastcall CAutoplayDeviceEventHandlerInfo::EnumHandlersForDevice(
                                             &v35);
                     if ( AutoplayHandlerList >= 0 )
                     {
-                      AutoplayHandlerList = (*(__int64 (__fastcall **)(_QWORD, struct _FILETIME))(*(_QWORD *)*a7 + 48LL))(
+                      AutoplayHandlerList = (*(__int64 (__fastcall **)(struct IAutoplayHandlerList *, struct _FILETIME))(*(_QWORD *)*a7 + 48LL))(
                                               *a7,
                                               v35);
                     }

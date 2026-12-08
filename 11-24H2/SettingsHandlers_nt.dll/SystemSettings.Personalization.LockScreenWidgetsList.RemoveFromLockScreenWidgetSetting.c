@@ -39,14 +39,14 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
   volatile signed __int32 *v11; // r15
   __int64 v12; // rax
   int v13; // eax
-  __int64 v14; // rax
+  _QWORD *v14; // rax
   int v15; // eax
   unsigned int j; // ebx
   int v17; // eax
   const char *v18; // r9
   int v19; // [rsp+20h] [rbp-68h] BYREF
-  const WCHAR *v20; // [rsp+28h] [rbp-60h] BYREF
-  const WCHAR *v21; // [rsp+30h] [rbp-58h] BYREF
+  volatile signed __int32 *v20; // [rsp+28h] [rbp-60h] BYREF
+  RTL_SRWLOCK v21; // [rsp+30h] [rbp-58h] BYREF
   void *v22[4]; // [rsp+38h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
@@ -86,7 +86,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
       v10 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
               *v5,
               i,
-              (volatile signed __int32 **)&v20);
+              &v20);
       if ( v10 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -96,7 +96,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
           (const char *)(unsigned int)v10,
           v19);
       }
-      v11 = (volatile signed __int32 *)v20;
+      v11 = v20;
       if ( v20 )
       {
         v12 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)v20, (__int64)v22);
@@ -129,19 +129,21 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
         v7 = 1;
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
         {
-          v14 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)v11, (__int64)v22);
-          if ( *(_QWORD *)(v14 + 24) > 7uLL )
+          v14 = (_QWORD *)SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(
+                            (__int64)v11,
+                            (__int64)v22);
+          if ( v14[3] > 7uLL )
           {
-            v14 = *(_QWORD *)v14;
+            v14 = (_QWORD *)*v14;
           }
-          v21 = (const WCHAR *)v14;
-          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>(&v21);
+          v21.Ptr = v14;
+          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>((const WCHAR **)&v21);
           std::wstring::_Tidy_deallocate(v22);
         }
         else
         {
-          v21 = winrt::hstring::c_str(a2);
-          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>(&v21);
+          v21.Ptr = (PVOID)winrt::hstring::c_str(a2);
+          PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetRemoved<unsigned short const *>((const WCHAR **)&v21);
         }
         if ( v20 )
         {
@@ -176,7 +178,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
         v17 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                 *v5,
                 j,
-                (volatile signed __int32 **)&v20);
+                &v20);
         if ( v17 < 0 )
         {
           wil::details::in1diag3::Throw_Hr(
@@ -186,8 +188,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::RemoveFr
             (const char *)(unsigned int)v17,
             v19);
         }
-        v21 = v20;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v21);
+        v21.Ptr = (PVOID)v20;
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v21);
         SystemSettings::Personalization::SetPositionPropertyForWidget((volatile signed __int32 *)&v21, j);
         if ( v20 )
         {

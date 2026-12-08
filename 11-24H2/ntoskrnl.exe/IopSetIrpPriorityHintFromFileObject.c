@@ -6,9 +6,9 @@
  *     <none>
  */
 
-__int64 __fastcall IopSetIrpPriorityHintFromFileObject(__int64 a1, __int64 a2)
+__int64 __fastcall IopSetIrpPriorityHintFromFileObject(PFILE_OBJECT a1, PIRP a2)
 {
-  __int64 v2; // rax
+  _DWORD *FileObjectExtension; // rax
   struct _KTHREAD *CurrentThread; // rdx
   int v5; // eax
   unsigned __int64 v6; // rcx
@@ -16,11 +16,11 @@ __int64 __fastcall IopSetIrpPriorityHintFromFileObject(__int64 a1, __int64 a2)
   __int64 result; // rax
   int v9; // ecx
 
-  v2 = *(_QWORD *)(a1 + 208);
-  if ( v2 && (v9 = *(_DWORD *)(v2 + 88)) != 0 )
+  FileObjectExtension = a1->FileObjectExtension;
+  if ( FileObjectExtension && (v9 = FileObjectExtension[22]) != 0 )
   {
-    result = *(_DWORD *)(a2 + 16) & 0xFFF1FFFF;
-    *(_DWORD *)(a2 + 16) = result | (v9 << 17);
+    result = a2->Flags & 0xFFF1FFFF;
+    a2->Flags = result | (v9 << 17);
   }
   else
   {
@@ -42,8 +42,8 @@ __int64 __fastcall IopSetIrpPriorityHintFromFileObject(__int64 a1, __int64 a2)
         v5 = 2;
       }
     }
-    result = *(_DWORD *)(a2 + 16) & 0xFFF1FFFF | ((v5 << 17) + 0x20000);
-    *(_DWORD *)(a2 + 16) = result;
+    result = a2->Flags & 0xFFF1FFFF | ((v5 << 17) + 0x20000);
+    a2->Flags = result;
   }
   return result;
 }

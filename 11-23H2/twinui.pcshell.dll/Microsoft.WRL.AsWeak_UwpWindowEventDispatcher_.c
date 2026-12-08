@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::AsWeak<UwpWindowEventDispatcher>(__int64 a1, 
   _DWORD *v4; // rcx
   _DWORD *v5; // rcx
   _DWORD *v6; // rcx
-  _DWORD *v7; // r9
+  GUID *v7; // r9
   int CanCastTo; // edi
   __int64 v9; // rdx
   __int64 v11; // rdi

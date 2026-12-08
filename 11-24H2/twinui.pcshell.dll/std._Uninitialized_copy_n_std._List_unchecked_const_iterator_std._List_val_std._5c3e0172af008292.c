@@ -11,13 +11,14 @@
 void **__fastcall std::_Uninitialized_copy_n<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
         _QWORD *a1,
         __int64 a2,
-        void **a3)
+        void **a3,
+        __int64 a4)
 {
   __int64 i; // rsi
 
   for ( i = a2; i; --i )
   {
-    std::wstring::wstring((__int64)a3, (__int64)(a1 + 2));
+    std::wstring::wstring((__int64)a3, (_RTL_CRITICAL_SECTION *)(a1 + 2));
     a3 += 4;
     a1 = (_QWORD *)*a1;
   }

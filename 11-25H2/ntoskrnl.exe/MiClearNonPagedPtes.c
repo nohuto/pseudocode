@@ -24,7 +24,7 @@ __int64 __fastcall MiClearNonPagedPtes(ULONG_PTR LeafVa, __int64 a2, int a3, int
 {
   int v7; // r14d
   char v8; // r12
-  unsigned __int64 v9; // r15
+  ULONG_PTR v9; // r15
   int v11; // eax
   __int64 i; // rdx
   int v13; // esi
@@ -49,7 +49,7 @@ __int64 __fastcall MiClearNonPagedPtes(ULONG_PTR LeafVa, __int64 a2, int a3, int
   int v32; // [rsp+A4h] [rbp-64h]
   unsigned int *v33; // [rsp+B8h] [rbp-50h]
   ULONG_PTR v34; // [rsp+C0h] [rbp-48h]
-  unsigned __int64 v35; // [rsp+C8h] [rbp-40h]
+  ULONG_PTR v35; // [rsp+C8h] [rbp-40h]
   __int64 (__fastcall *v36)(__int64, unsigned __int64 *, int); // [rsp+140h] [rbp+38h]
   __int64 (__fastcall *v37)(__int64); // [rsp+148h] [rbp+40h]
   _BYTE *v38; // [rsp+150h] [rbp+48h]
@@ -77,7 +77,7 @@ __int64 __fastcall MiClearNonPagedPtes(ULONG_PTR LeafVa, __int64 a2, int a3, int
   }
   else
   {
-    v31 = MiLockWorkingSetShared((__int64)dword_140E38600);
+    v31 = MiLockWorkingSetShared((_KPROCESS *)dword_140E38600);
   }
   if ( LeafVa <= v9 )
   {

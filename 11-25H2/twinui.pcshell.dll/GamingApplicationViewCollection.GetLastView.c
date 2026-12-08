@@ -19,7 +19,7 @@ __int64 *__fastcall GamingApplicationViewCollection::GetLastView(RTL_SRWLOCK *a1
   if ( ((char *)a1[1].Ptr - (char *)a1->Ptr) >> 3 )
   {
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      a2,
+      (HSTRING_HEADER *)a2,
       (__int64 *)a1[1].Ptr - 1);
   }
   else

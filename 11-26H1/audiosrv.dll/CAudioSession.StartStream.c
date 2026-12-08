@@ -71,17 +71,12 @@ __int64 __fastcall CAudioSession::StartStream(CAudioSession *this, struct CAudio
   }
   if ( ++*((_DWORD *)this + 50) == 1 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v10 = 1;
-      WPP_SF_qD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x2Du,
-        (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
-        this,
-        v10);
+      WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0x2Du, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids, this, v10);
     }
     if ( v4 )
     {

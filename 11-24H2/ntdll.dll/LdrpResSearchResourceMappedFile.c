@@ -37,18 +37,18 @@ NTSTATUS __fastcall LdrpResSearchResourceMappedFile(
   PVOID v11; // rsi
   _BYTE *v12; // rcx
   unsigned __int16 v13; // r12
-  int v14; // ebx
+  ULONG v14; // ebx
   int v15; // r13d
-  int v16; // r14d
+  ULONG v16; // r14d
   bool v17; // di
   SIZE_T v18; // rbx
   NTSTATUS result; // eax
   __int64 v20; // r12
   bool v21; // bl
-  int MessageInAlternateModule; // esi
+  NTSTATUS MessageInAlternateModule; // esi
   unsigned int v23; // edi
   unsigned __int16 *v24; // r10
-  int v25; // r11d
+  ULONG v25; // r11d
   unsigned __int64 *v26; // rax
   PIMAGE_NT_HEADERS v27; // rdx
   PIMAGE_RESOURCE_DIRECTORY v28; // r9
@@ -64,7 +64,7 @@ NTSTATUS __fastcall LdrpResSearchResourceMappedFile(
   LANGID v38; // cx
   NTSTATUS v39; // eax
   SIZE_T v40; // rdx
-  int v41; // eax
+  NTSTATUS v41; // eax
   unsigned __int8 *v42; // rcx
   unsigned __int64 v43; // r8
   unsigned int v44; // r13d
@@ -77,7 +77,7 @@ NTSTATUS __fastcall LdrpResSearchResourceMappedFile(
   PVOID BaseAddress; // [rsp+88h] [rbp-3B0h] BYREF
   PVOID DllHandlea; // [rsp+90h] [rbp-3A8h]
   SIZE_T Size; // [rsp+98h] [rbp-3A0h]
-  int v54; // [rsp+A0h] [rbp-398h]
+  ULONG v54; // [rsp+A0h] [rbp-398h]
   unsigned __int64 v55; // [rsp+A8h] [rbp-390h] BYREF
   unsigned __int64 *v56; // [rsp+B0h] [rbp-388h]
   unsigned int *v57; // [rsp+B8h] [rbp-380h]
@@ -91,7 +91,7 @@ NTSTATUS __fastcall LdrpResSearchResourceMappedFile(
   _UNICODE_STRING LocaleName; // [rsp+100h] [rbp-338h] BYREF
   _QWORD v66[2]; // [rsp+110h] [rbp-328h] BYREF
   __int64 v67; // [rsp+120h] [rbp-318h]
-  _WORD v68[2]; // [rsp+130h] [rbp-308h] BYREF
+  unsigned __int16 v68[2]; // [rsp+130h] [rbp-308h] BYREF
   _WORD v69[262]; // [rsp+134h] [rbp-304h]
   _WORD Src[88]; // [rsp+340h] [rbp-F8h] BYREF
 
@@ -220,7 +220,7 @@ NTSTATUS __fastcall LdrpResSearchResourceMappedFile(
         v16 |= 4u;
       }
       v18 = Size;
-      result = LdrResFallbackLangList((_DWORD)v11, Size, v13, v16, (__int64)v68);
+      result = LdrResFallbackLangList(v11, Size, v13, v16, v68);
       if ( result < 0 && (a3 & 0x1000) != 0 )
       {
         return result;
@@ -354,7 +354,7 @@ LABEL_20:
           if ( MessageInAlternateModule < 0 )
           {
             *v56 = 0LL;
-            if ( MessageInAlternateModule == -1073741701 )
+            if ( MessageInAlternateModule == STATUS_INVALID_IMAGE_FORMAT )
             {
               goto LABEL_41;
             }
@@ -386,7 +386,7 @@ LABEL_20:
             if ( v44 >= *v31 || !v63 )
             {
               *v31 = v44 + 1;
-              MessageInAlternateModule = -1073741789;
+              MessageInAlternateModule = STATUS_BUFFER_TOO_SMALL;
               v45 = -1073741789;
               v32 = (_BYTE *)(&SharedUserData + 901);
               v33 = (_BYTE *)(&SharedUserData + 900);
@@ -413,7 +413,7 @@ LABEL_49:
       {
         if ( *(_DWORD *)&v69[4 * v23 + 2] == 10 )
         {
-          MessageInAlternateModule = -1073741811;
+          MessageInAlternateModule = STATUS_INVALID_PARAMETER;
           v45 = -1073741811;
           goto LABEL_49;
         }
@@ -448,7 +448,7 @@ LABEL_49:
         {
           goto LABEL_49;
         }
-        MessageInAlternateModule = -1073020927;
+        MessageInAlternateModule = STATUS_MUI_FILE_NOT_FOUND;
         v45 = -1073020927;
         ++v23;
       }
@@ -458,13 +458,13 @@ LABEL_49:
         {
           goto LABEL_49;
         }
-        MessageInAlternateModule = -1073741811;
+        MessageInAlternateModule = STATUS_INVALID_PARAMETER;
         v45 = -1073741811;
         ++v23;
       }
     }
   }
-  MessageInAlternateModule = -1073741686;
+  MessageInAlternateModule = STATUS_RESOURCE_TYPE_NOT_FOUND;
   v45 = -1073741686;
 LABEL_41:
   v32 = (_BYTE *)(&SharedUserData + 901);

@@ -22,16 +22,17 @@ bool __fastcall WindowsInternal::TextInputSettings::GetDWORDSetting(
 {
   unsigned int v7; // r10d
   __int64 v8; // rax
-  _QWORD v10[4]; // [rsp+30h] [rbp-48h] BYREF
+  _BOOL8 v9; // rbx
+  _QWORD v11[4]; // [rsp+30h] [rbp-48h] BYREF
 
-  std::wstring::wstring(v10);
-  WindowsInternal::TextInputSettings::GetRegistryPathFromMethodId(v7, (__int64)v10);
-  v8 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v10);
-  LOBYTE(this) = (*(int (__fastcall **)(WindowsInternal::TextInputSettings *, __int64, __int64, const wchar_t *))(*(_QWORD *)this + 32LL))(
-                   this,
-                   v8,
-                   a3,
-                   a4) >= 0;
-  std::wstring::_Tidy_deallocate((__int64)v10);
-  return (char)this;
+  std::wstring::wstring(v11);
+  WindowsInternal::TextInputSettings::GetRegistryPathFromMethodId(v7, (__int64)v11);
+  v8 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v11);
+  v9 = (*(int (__fastcall **)(WindowsInternal::TextInputSettings *, __int64, __int64, const wchar_t *))(*(_QWORD *)this + 32LL))(
+         this,
+         v8,
+         a3,
+         a4) >= 0;
+  std::wstring::_Tidy_deallocate((__int64)v11);
+  return v9;
 }

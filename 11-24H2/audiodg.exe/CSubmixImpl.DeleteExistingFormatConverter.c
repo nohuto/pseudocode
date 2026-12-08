@@ -26,7 +26,7 @@ __int64 __fastcall CSubmixImpl::DeleteExistingFormatConverter(CSubmixImpl *this)
   int v9; // eax
   unsigned int v10; // ebx
   _QWORD *v11; // rax
-  __int64 *v12; // rax
+  _RTL_CRITICAL_SECTION **v12; // rax
   int v13; // eax
   CPipeInstance *v14; // rcx
   int v15; // eax
@@ -66,7 +66,9 @@ LABEL_13:
     v17 = v11;
     while ( v11 )
     {
-      v12 = ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetNext(v6, &v17);
+      v12 = (_RTL_CRITICAL_SECTION **)ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetNext(
+                                        v6,
+                                        &v17);
       wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
         &v18,
         *v12);

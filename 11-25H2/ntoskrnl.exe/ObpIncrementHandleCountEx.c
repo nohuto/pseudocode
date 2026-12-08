@@ -116,37 +116,34 @@ __int64 __fastcall ObpIncrementHandleCountEx(
   signed __int64 v80; // rax
   signed __int64 v81; // rdx
   signed __int64 v82; // rtt
-  __int64 v83; // rdx
-  __int64 v84; // r8
-  __int64 v85; // r9
-  struct _KTHREAD *v86; // rcx
-  __int64 v87; // [rsp+28h] [rbp-D0h]
-  char v88; // [rsp+40h] [rbp-B8h]
-  unsigned int v89; // [rsp+44h] [rbp-B4h]
-  int v90; // [rsp+48h] [rbp-B0h] BYREF
-  unsigned int v91; // [rsp+4Ch] [rbp-ACh]
-  int *v92; // [rsp+50h] [rbp-A8h]
-  __int64 v93; // [rsp+58h] [rbp-A0h]
-  int v94; // [rsp+60h] [rbp-98h]
-  __int64 v95; // [rsp+68h] [rbp-90h]
-  unsigned __int64 v96; // [rsp+70h] [rbp-88h]
+  struct _KTHREAD *v83; // rcx
+  __int64 v84; // [rsp+28h] [rbp-D0h]
+  char v85; // [rsp+40h] [rbp-B8h]
+  unsigned int v86; // [rsp+44h] [rbp-B4h]
+  int v87; // [rsp+48h] [rbp-B0h] BYREF
+  unsigned int v88; // [rsp+4Ch] [rbp-ACh]
+  int *v89; // [rsp+50h] [rbp-A8h]
+  __int64 v90; // [rsp+58h] [rbp-A0h]
+  int v91; // [rsp+60h] [rbp-98h]
+  __int64 v92; // [rsp+68h] [rbp-90h]
+  unsigned __int64 v93; // [rsp+70h] [rbp-88h]
   _KAPC_STATE ApcState; // [rsp+78h] [rbp-80h] BYREF
 
   v7 = a7;
   v8 = a4 - 48;
-  v91 = a1;
+  v88 = a1;
   memset(&ApcState, 0, sizeof(ApcState));
-  v92 = a2;
-  v96 = (unsigned __int8)((unsigned __int16)(a4 - 48) >> 8);
-  v93 = a4;
-  v10 = ObTypeIndexTable[*(unsigned __int8 *)(a4 - 48 + 24) ^ (unsigned __int8)ObHeaderCookie ^ v96];
+  v89 = a2;
+  v93 = (unsigned __int8)((unsigned __int16)(a4 - 48) >> 8);
+  v90 = a4;
+  v10 = ObTypeIndexTable[*(unsigned __int8 *)(a4 - 48 + 24) ^ (unsigned __int8)ObHeaderCookie ^ v93];
   v11 = 1;
   if ( (a6 & 0x400) == 0 )
   {
     v11 = a5;
   }
   CurrentThread = KeGetCurrentThread();
-  v94 = v11;
+  v91 = v11;
   --CurrentThread->KernelApcDisable;
   v13 = KeAbPreAcquire(v8 + 16, 0LL);
   v14 = v13;
@@ -160,14 +157,14 @@ __int64 __fastcall ObpIncrementHandleCountEx(
   }
   v15 = *(_BYTE *)(v8 + 27);
   v16 = 0LL;
-  v89 = 0;
+  v86 = 0;
   v17 = v15 & 1;
-  v88 = v15 & 1;
+  v85 = v15 & 1;
   if ( (*(_BYTE *)(v8 + 26) & 8) != 0 )
   {
     v16 = v8 - ObpInfoMaskToOffset[*(_BYTE *)(v8 + 26) & 0xF];
   }
-  v95 = v16;
+  v92 = v16;
   if ( !v17 )
   {
     goto LABEL_21;
@@ -175,7 +172,7 @@ __int64 __fastcall ObpIncrementHandleCountEx(
   *(_BYTE *)(v8 + 27) = v15 & 0xFE;
   if ( !v16 )
   {
-    v75 = ObTypeIndexTable[*(unsigned __int8 *)(v8 + 24) ^ (unsigned __int8)ObHeaderCookie ^ (unsigned __int64)(unsigned __int8)v96];
+    v75 = ObTypeIndexTable[*(unsigned __int8 *)(v8 + 24) ^ (unsigned __int8)ObHeaderCookie ^ (unsigned __int64)(unsigned __int8)v93];
     v18 = *(_DWORD *)(v75 + 104);
     v19 = *(_DWORD *)(v75 + 108);
     v21 = 0;
@@ -186,7 +183,7 @@ __int64 __fastcall ObpIncrementHandleCountEx(
   if ( a7 || (v20 = *(_QWORD *)(v8 + 40)) != 0 && (v7 = v20 & 0xFFFFFFFFFFFFFFF0uLL) != 0 )
   {
     v46 = 0;
-    v89 = 0;
+    v86 = 0;
     if ( *(_BYTE *)v7 != 1 )
     {
       v28 = -1073741736;
@@ -235,12 +232,12 @@ __int64 __fastcall ObpIncrementHandleCountEx(
     if ( v49 )
     {
       v46 = (4 * *(unsigned __int8 *)(v49 + 1) + 11) & 0xFFFFFFFC;
-      v89 = v46;
+      v86 = v46;
     }
     if ( v51 )
     {
       v46 += (*(unsigned __int16 *)(v51 + 2) + 3) & 0xFFFFFFFC;
-      v89 = v46;
+      v86 = v46;
     }
     if ( v46 )
     {
@@ -251,12 +248,12 @@ __int64 __fastcall ObpIncrementHandleCountEx(
         goto LABEL_14;
       }
       v52 = *(_QWORD *)(a3 + 760);
-      if ( (int)PspChargeQuota(v52, 0LL, 1, v46) < 0 )
+      if ( (int)PspChargeQuota((_KSCHEDULING_GROUP *)v52, 0LL, 1, v46) < 0 )
       {
         *(_QWORD *)(v16 + 16) = 0LL;
         goto LABEL_139;
       }
-      v46 = v89;
+      v46 = v86;
       _InterlockedIncrement((volatile signed __int32 *)(v52 + 512));
       *(_QWORD *)(v16 + 16) = v52;
       if ( !v52 )
@@ -269,7 +266,7 @@ LABEL_139:
     *(_DWORD *)(v16 + 8) = v46;
   }
 LABEL_14:
-  v21 = v89;
+  v21 = v86;
 LABEL_15:
   v22 = v19;
   v23 = v18;
@@ -280,12 +277,12 @@ LABEL_15:
   else
   {
     v24 = *(_QWORD *)(a3 + 760);
-    if ( v23 && (int)PspChargeQuota(*(_QWORD *)(a3 + 760), 0LL, 1, (unsigned int)v23) < 0 )
+    if ( v23 && (int)PspChargeQuota(*(_KSCHEDULING_GROUP **)(a3 + 760), 0LL, 1, (unsigned int)v23) < 0 )
     {
       *(_QWORD *)(v8 + 32) = 0LL;
       goto LABEL_55;
     }
-    if ( v22 && (int)PspChargeQuota(v24, 0LL, 0, v22) < 0 )
+    if ( v22 && (int)PspChargeQuota((_KSCHEDULING_GROUP *)v24, 0LL, 0, v22) < 0 )
     {
       if ( v23 )
       {
@@ -293,9 +290,9 @@ LABEL_15:
       }
       *(_QWORD *)(v8 + 32) = 0LL;
 LABEL_55:
-      if ( v95 )
+      if ( v92 )
       {
-        v39 = *(void **)(v95 + 16);
+        v39 = *(void **)(v92 + 16);
         if ( v39 )
         {
           PsReturnSharedPoolQuota(v39, v21, 0LL);
@@ -312,7 +309,7 @@ LABEL_55:
       goto LABEL_55;
     }
   }
-  v17 = v88;
+  v17 = v85;
 LABEL_21:
   v25 = *(_BYTE *)(v8 + 27);
   v26 = 0LL;
@@ -382,7 +379,7 @@ LABEL_132:
       goto LABEL_42;
     }
   }
-  if ( (_BYTE)v94 && (*(_BYTE *)(v8 + 27) & 4) != 0 )
+  if ( (_BYTE)v91 && (*(_BYTE *)(v8 + 27) & 4) != 0 )
   {
     v28 = -1073741790;
     goto LABEL_43;
@@ -397,10 +394,10 @@ LABEL_132:
     goto LABEL_43;
   }
   v29 = (*(_BYTE *)(v10 + 66) & 0x10) == 0;
-  v90 = 0;
+  v87 = 0;
   if ( !v29 )
   {
-    v28 = ObpLockHandleDataBaseEntry(v8, (_DWORD *)a3, &v90);
+    v28 = ObpLockHandleDataBaseEntry(v8, (_DWORD *)a3, &v87);
     if ( v28 < 0 )
     {
       goto LABEL_43;
@@ -426,33 +423,33 @@ LABEL_132:
   KeAbPostRelease(v8 + 16);
   KeLeaveCriticalRegionThread();
   v56 = 0;
-  v57 = v91;
+  v57 = v88;
   v58 = 0LL;
-  if ( (_KPROCESS *)a3 != KeGetCurrentThread()->ApcState.Process && v91 != 3 )
+  if ( (_KPROCESS *)a3 != KeGetCurrentThread()->ApcState.Process && v88 != 3 )
   {
     v56 = 1;
     ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(a3);
     v58 = PsAttachSiloToCurrentThread(ProcessServerSilo);
     KeStackAttachProcess((PRKPROCESS)a3, &ApcState);
-    v57 = v91;
+    v57 = v88;
   }
   v59 = *(__int64 (__fastcall **)(__int64, char, __int64, __int64, int *))(v10 + 120);
   if ( (char *)v59 == (char *)PspProcessOpen )
   {
-    LODWORD(v87) = v90;
-    v60 = PspProcessOpen(v57, a5, a3, v93, v92, v87);
+    LODWORD(v84) = v87;
+    v60 = PspProcessOpen(v57, a5, a3, v90, v89, v84);
   }
   else if ( (char *)v59 == (char *)MiSectionOpen )
   {
-    v60 = MiSectionOpen(v57, a5, a3, v93);
+    v60 = MiSectionOpen(v57, a5, a3, v90);
   }
   else if ( v59 == PspThreadOpen )
   {
-    v60 = PspThreadOpen(v57, a5, a3, v93, v92);
+    v60 = PspThreadOpen(v57, a5, a3, v90, v89);
   }
   else
   {
-    v60 = guard_dispatch_icall_no_overrides(v57, a5, a3, v93, v92, v90);
+    v60 = guard_dispatch_icall_no_overrides(v57, a5, a3, v90, v89, v87);
   }
   v28 = v60;
   if ( v56 )
@@ -551,7 +548,7 @@ LABEL_29:
     }
     KeAbPostRelease(v8 + 16);
     KeLeaveCriticalRegionThread();
-    if ( !v91 && (*(_BYTE *)(v8 + 26) & 1) != 0 )
+    if ( !v88 && (*(_BYTE *)(v8 + 26) & 1) != 0 )
     {
       v40 = (__int64 *)(v8 - 32);
       if ( v8 != 32 )
@@ -590,11 +587,11 @@ LABEL_29:
           ExfReleasePushLock((_QWORD *)(v10 + 184));
         }
         KeAbPostRelease(v10 + 184);
-        v86 = KeGetCurrentThread();
-        v29 = v86->SpecialApcDisable++ == -1;
-        if ( v29 && ($782CF2A81CAEA01CE164638178FA3227 *)v86->ApcState.ApcListHead[0].Flink != &v86->152 )
+        v83 = KeGetCurrentThread();
+        v29 = v83->SpecialApcDisable++ == -1;
+        if ( v29 && ($782CF2A81CAEA01CE164638178FA3227 *)v83->ApcState.ApcListHead[0].Flink != &v83->152 )
         {
-          KiCheckForKernelApcDelivery(v86, v83, v84, v85);
+          KiCheckForKernelApcDelivery();
         }
       }
     }

@@ -37,7 +37,7 @@ __int64 __fastcall tip::tip_test<winrt::TransitionScreenUI::implementation::_tip
                                  &v14);
   v10 = (__int64)v5 + 16;
   v11 = v5;
-  std::shared_ptr<KBViewInfo>::operator=(a1, &v10);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v10);
   if ( v11 )
   {
     std::_Ref_count_base::_Decref(v11);
@@ -48,7 +48,7 @@ __int64 __fastcall tip::tip_test<winrt::TransitionScreenUI::implementation::_tip
     v7 = (std::_Ref_count_base *)std::_Ref_count_obj2<tip::details::test_merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>::_Ref_count_obj2<tip::details::test_merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>((__int64)v6);
     v12 = (__int64)v7 + 16;
     v13 = v7;
-    std::shared_ptr<KBViewInfo>::operator=(a1, &v12);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v12);
     if ( v13 )
     {
       std::_Ref_count_base::_Decref(v13);

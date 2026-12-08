@@ -37,7 +37,7 @@ void __fastcall MiNodeZeroConductor(unsigned int *P)
   KeSetActualBasePriorityThread((ULONG_PTR)CurrentThread, 12);
   v3 = *((_QWORD *)P + 6);
   v4 = *(_QWORD *)(v3 + 16) + 57216LL * P[14];
-  MiLockDynamicMemoryExclusive(v3, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive(v3, CurrentThread);
   if ( (ULONG *)v3 != &MiSystemPartition )
   {
     MiLockDynamicMemoryNestedExclusive();
@@ -47,7 +47,7 @@ void __fastcall MiNodeZeroConductor(unsigned int *P)
   {
     MiUnlockDynamicMemoryNestedExclusive();
   }
-  MiUnlockDynamicMemoryExclusive(v3, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive(v3, CurrentThread);
   *((_QWORD *)P + 5) = P + 8;
   *((_QWORD *)P + 4) = P + 8;
   KeInitializeEvent((PRKEVENT)P, SynchronizationEvent, 0);

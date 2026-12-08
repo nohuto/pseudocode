@@ -33,7 +33,7 @@ __int64 InitCreateObjectDirectory()
       0x13u,
       (GUID *)&WPP_169ed334ae81372bb981068a10849f93_Traceguids);
   }
-  RtlInitUnicodeString(&DestinationString, &szWindowStationDirectory);
+  RtlInitUnicodeString(&DestinationString, szWindowStationDirectory);
   ObjectAttributes.RootDirectory = 0LL;
   ObjectAttributes.SecurityQualityOfService = 0LL;
   ObjectAttributes.ObjectName = &DestinationString;

@@ -23,7 +23,7 @@ __int64 __fastcall DpiBrightness3GetCaps(_QWORD *a1, unsigned int a2, struct _DX
 
   v3 = a1[8];
   KeWaitForSingleObject((PVOID)(v3 + 4544), Executive, 0, 0, 0LL);
-  v7 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+  v7 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
   v8 = v7;
   if ( v7 >= 0 )
   {
@@ -59,7 +59,7 @@ __int64 __fastcall DpiBrightness3GetCaps(_QWORD *a1, unsigned int a2, struct _DX
     {
       v8 = -1073741637;
     }
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v9);
+    DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v9);
   }
   else
   {

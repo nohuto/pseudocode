@@ -88,7 +88,7 @@ __int64 __fastcall NtfsGetVolumeBitmap(__int64 a1, __int64 a2)
   v9 = *(unsigned int *)(v4 + 16);
   v10 = *(_QWORD **)(v4 + 32);
   v11 = *(unsigned int *)(v4 + 8);
-  Address = NtfsMapUserBuffer(a2, 16);
+  Address = NtfsMapUserBuffer((PIRP)a2, 16);
   if ( v8 && _bittest16((const signed __int16 *)(v8 + 104), 9u) )
   {
     if ( (unsigned int)v11 >= 0x18 )
@@ -110,7 +110,7 @@ __int64 __fastcall NtfsGetVolumeBitmap(__int64 a1, __int64 a2)
           v15 = *(_QWORD *)(v7 + 72);
           v43 = v15;
           v40 = v15;
-          NtfsAcquireSharedFcb(a1, *(_QWORD *)(v15 + 184), v15, 0);
+          NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v15 + 184), v15, 0);
           NtfsReleaseVcb(a1, v7);
           v16 = *(_DWORD *)(v15 + 512);
           if ( (v16 & 0x10000) != 0 )

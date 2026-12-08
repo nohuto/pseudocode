@@ -17,11 +17,11 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
   int AgileReference; // edi
   __int64 *v5; // rax
   IAgileReference **v6; // rdi
-  __int64 v7; // rax
+  IUnknownVtbl *v7; // rax
   signed __int32 v8; // ecx
   signed __int32 v10[8]; // [rsp+0h] [rbp-38h] BYREF
-  __int64 v11; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-10h] BYREF
+  struct IUnknown v11; // [rsp+20h] [rbp-18h] BYREF
+  struct IUnknown v12; // [rsp+28h] [rbp-10h] BYREF
   signed __int32 v13; // [rsp+50h] [rbp+18h] BYREF
   __int64 *v14; // [rsp+58h] [rbp+20h] BYREF
 
@@ -37,7 +37,7 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
     v6 = (IAgileReference **)v5;
     if ( a2 )
     {
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v5);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)v5);
       AgileReference = RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_cb786404_f2e8_5e0b_bf12_39e31483cfae, a2, v6);
       if ( AgileReference < 0 )
       {
@@ -46,10 +46,10 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
     }
     else
     {
-      v7 = *v5;
-      v12 = 0LL;
+      v7 = (IUnknownVtbl *)*v5;
+      v12.lpVtbl = 0LL;
       *v6 = 0LL;
-      v11 = v7;
+      v11.lpVtbl = v7;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
       AgileReference = 0;

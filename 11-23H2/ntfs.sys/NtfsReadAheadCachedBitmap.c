@@ -14,10 +14,10 @@
 
 void __fastcall NtfsReadAheadCachedBitmap(_LIST_ENTRY *a1, __int64 a2, __int64 a3)
 {
-  _QWORD *v6; // rsi
+  __int64 v6; // rsi
   _QWORD *i; // rbx
   bool v8; // r13
-  __int64 v9; // rbx
+  signed __int64 v9; // rbx
   ULONG ClearRuns; // eax
   ULONG NextForwardRunClear; // eax
   ULONG FromIndex; // [rsp+40h] [rbp-288h] BYREF
@@ -34,8 +34,8 @@ void __fastcall NtfsReadAheadCachedBitmap(_LIST_ENTRY *a1, __int64 a2, __int64 a
   FromIndex = 0;
   v15 = 0LL;
   Bcb = 0LL;
-  v6 = (_QWORD *)(a2 + 512);
-  for ( i = *(_QWORD **)(a2 + 512); i != v6; i = (_QWORD *)*i )
+  v6 = a2 + 512;
+  for ( i = *(_QWORD **)(a2 + 512); i != (_QWORD *)v6; i = (_QWORD *)*i )
   {
     v17 = 0LL;
     do

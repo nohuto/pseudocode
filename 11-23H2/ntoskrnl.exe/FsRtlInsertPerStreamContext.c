@@ -58,8 +58,7 @@ NTSTATUS __stdcall FsRtlInsertPerStreamContext(
       v9 = 0LL;
       _disable();
       AbEntrySummary = v8->AbEntrySummary;
-      if ( v8->AbEntrySummary
-        || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)PerStreamContext, (__int64)v8)) != 0 )
+      if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)PerStreamContext, v8)) != 0 )
       {
         _BitScanForward(&v11, AbEntrySummary);
         v27 = v11;

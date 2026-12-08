@@ -27,7 +27,7 @@ __int64 __fastcall TileUtils::ConvertFileUriToFilePath(LPCWSTR pwzURI, unsigned 
     v5 = ((__int64 (__fastcall *)(IUri *, BSTR *))ppURI->lpVtbl->GetPath)(ppURI, &bstrString);
     if ( v5 >= 0 )
     {
-      v5 = _AllocString<CTCoAllocPolicy>(v7, v6, bstrString, a2);
+      v5 = _AllocString<CTCoAllocPolicy>(v7, v6, bstrString, (HSTRING_HEADER *)a2);
       SysFreeString(bstrString);
     }
   }

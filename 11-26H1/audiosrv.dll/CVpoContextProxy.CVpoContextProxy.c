@@ -20,7 +20,7 @@ CVpoContextProxy *__fastcall CVpoContextProxy::CVpoContextProxy(
     (*(void (__fastcall **)(struct ISubmixProxy *))(*(_QWORD *)a2 + 8LL))(a2);
   }
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    (_QWORD *)this + 1,
+    (struct _GUID *)((char *)this + 8),
     (__int64)a3);
   *((_QWORD *)this + 2) = a4;
   if ( a4 )

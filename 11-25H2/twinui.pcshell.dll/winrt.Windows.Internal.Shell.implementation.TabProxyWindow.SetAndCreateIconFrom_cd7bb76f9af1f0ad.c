@@ -23,7 +23,7 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetAndCreateIconFromGlyphAsync__ResumeCoro_1(
         char *a1)
 {
-  HDC v1; // rbx
+  char *v1; // rbx
   __int64 v2; // rcx
   __int64 *v3; // rcx
   __int64 *v4; // rax
@@ -47,7 +47,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
 
   try
   {
-    v1 = (HDC)a1;
+    v1 = a1;
     switch ( *((_WORD *)a1 + 4) )
     {
       case 0xFFFF:
@@ -57,7 +57,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
         winrt::implements<CopilotHotkeyManager,winrt::immersive_shell_component,IImmersiveWindowMessageNotification,IApplicationViewChangeListener>::get_strong(
           *(_QWORD *)(a1 + 161),
           (__int64 *)a1 + 2);
-        *((_BYTE *)v1 + 24) = 0;
+        v1[24] = 0;
         *((_WORD *)v1 + 4) = 4;
         `winrt::resume_background'::`2'::awaitable::await_suspend(v2, v1);
         return;
@@ -78,7 +78,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
         }
         *((_WORD *)v1 + 4) = 6;
         winrt::impl::signal_awaiter::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,KeyboardHosting::TextUIController *,winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs>::promise_type>(
-          (winrt::impl::signal_awaiter *)(v1 + 8),
+          (winrt::impl::signal_awaiter *)(v1 + 32),
           (__int64)v1);
         return;
       case 5:
@@ -90,7 +90,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
         goto LABEL_33;
       case 6:
 LABEL_12:
-        v6 = winrt::impl::signal_awaiter::await_resume((winrt::impl::signal_awaiter *)(v1 + 8));
+        v6 = winrt::impl::signal_awaiter::await_resume((winrt::impl::signal_awaiter *)(v1 + 32));
         winrt::impl::signal_awaiter::~signal_awaiter((_TP_WAIT **)v1 + 4);
         if ( v6 )
         {
@@ -99,12 +99,12 @@ LABEL_12:
             (_QWORD *)v1 + 12,
             v7,
             v8);
-          v9 = (UINT *)(v1 + 26);
+          v9 = (UINT *)(v1 + 104);
           *((_DWORD *)v1 + 26) = 0;
-          v10 = (UINT *)(v1 + 27);
+          v10 = (UINT *)(v1 + 108);
           *((_DWORD *)v1 + 27) = 0;
           v11 = MonitorFromWindow(0LL, 1u);
-          if ( (unsigned int)GetDpiForMonitorInternal((__int64)v11, 0LL, (__int64)(v1 + 26), (__int64)(v1 + 27)) )
+          if ( (unsigned int)GetDpiForMonitorInternal((__int64)v11, 0LL, (__int64)(v1 + 104), (__int64)(v1 + 108)) )
           {
             *((_DWORD *)v1 + 28) = GetSystemMetricsForDpi(49, *v9);
             *((_DWORD *)v1 + 29) = GetSystemMetricsForDpi(50, *v10);
@@ -113,27 +113,27 @@ LABEL_12:
             try
             {
               *((_DWORD *)v1 + 31) = SystemMetricsForDpi;
-              v15 = *(_QWORD *)((char *)v1 + 161);
+              v15 = *(_QWORD *)(v1 + 161);
               winrt::Windows::Internal::Shell::implementation::TabProxyWindow::GetIconFromGlyphForSize(
                 v15,
-                v1 + 32,
+                (HDC)v1 + 32,
                 *((_QWORD *)v1 + 14));
-              v16 = (LPARAM *)(v1 + 34);
+              v16 = (LPARAM *)(v1 + 136);
               winrt::Windows::Internal::Shell::implementation::TabProxyWindow::GetIconFromGlyphForSize(
                 v15,
-                v1 + 34,
+                (HDC)v1 + 34,
                 *((_QWORD *)v1 + 15));
               if ( *((_QWORD *)v1 + 16) )
               {
                 SendMessageW(*(HWND *)(v15 + 32), 0x80u, 0LL, *((_QWORD *)v1 + 16));
-                v17 = (__int64 *)(v1 + 4);
+                v17 = (__int64 *)(v1 + 16);
                 wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,HICON__ *,0,std::nullptr_t>>>::swap(
                   (HICON *)(*((_QWORD *)v1 + 2) + 88LL),
                   (HICON *)v1 + 16);
               }
               else
               {
-                v17 = (__int64 *)(v1 + 4);
+                v17 = (__int64 *)(v1 + 16);
               }
               if ( *v16 )
               {
@@ -141,7 +141,7 @@ LABEL_12:
                 wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,HICON__ *,0,std::nullptr_t>>>::swap(
                   (HICON *)(*v17 + 96),
                   (HICON *)v1 + 17);
-                v16 = (LPARAM *)(v1 + 34);
+                v16 = (LPARAM *)(v1 + 136);
               }
               wil::details::unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,HICON__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,HICON__ *,0,std::nullptr_t>>((HICON *)v16);
               wil::details::unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,HICON__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,HICON__ *,0,std::nullptr_t>>((HICON *)v1 + 16);
@@ -151,10 +151,10 @@ LABEL_12:
               wil::details::in1diag3::Log_CaughtException(
                 retaddr,
                 (void *)0x1CF,
-                (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
+                (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
                 v19);
               v17 = (__int64 *)(a1 + 16);
-              v1 = (HDC)a1;
+              v1 = a1;
             }
             v20 = (wil::details *)*((_QWORD *)v1 + 12);
             if ( v20 )
@@ -181,8 +181,8 @@ LABEL_12:
         }
         else
         {
-          *((_BYTE *)v1 + 88) = 1;
-          WindowTabHostTelemetry::WindowTabHostIconTimeout<bool>((char *)v1 + 88);
+          v1[88] = 1;
+          WindowTabHostTelemetry::WindowTabHostIconTimeout<bool>(v1 + 88);
           if ( *((_QWORD *)v1 + 2) )
           {
             winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v1 + 2);
@@ -209,6 +209,6 @@ LABEL_33:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -22,6 +22,7 @@ __int64 __fastcall KiTraceSetTimer2(__int64 a1, char a2, int a3)
   char v13; // cl
   char v14; // dl
   char v15; // cl
+  __int64 result; // rax
   _QWORD *v17; // [rsp+30h] [rbp-50h] BYREF
   int v18; // [rsp+38h] [rbp-48h]
   int v19; // [rsp+3Ch] [rbp-44h]
@@ -79,5 +80,6 @@ __int64 __fastcall KiTraceSetTimer2(__int64 a1, char a2, int a3)
   v19 = 0;
   v17 = v20;
   v18 = 56;
-  return EtwTraceKernelEvent((unsigned int)&v17, 1, 1073872896, 3944, 6298370);
+  EtwTraceKernelEvent((__int64)&v17, 1u, 0x40020000u, 3944, 6298370);
+  return result;
 }

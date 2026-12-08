@@ -11,14 +11,20 @@
  *     PsGetCurrentSilo
  */
 
-char __fastcall IopFastQueryNetworkAttributes(_DWORD *a1, int a2, char a3, int a4, __int64 a5, __int64 a6)
+char __fastcall IopFastQueryNetworkAttributes(
+        POBJECT_ATTRIBUTES a1,
+        int a2,
+        char a3,
+        int a4,
+        PIO_STATUS_BLOCK a5,
+        __int64 a6)
 {
-  int v10; // ebx
+  NTSTATUS v10; // ebx
   HANDLE Handle[2]; // [rsp+40h] [rbp-C0h] BYREF
   _DWORD v13[6]; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v14; // [rsp+68h] [rbp-98h]
+  ULONG_PTR v14; // [rsp+68h] [rbp-98h]
   int v15; // [rsp+70h] [rbp-90h]
-  _DWORD *v16; // [rsp+80h] [rbp-80h]
+  POBJECT_ATTRIBUTES v16; // [rsp+80h] [rbp-80h]
   int v17; // [rsp+90h] [rbp-70h]
   __int16 v18; // [rsp+96h] [rbp-6Ah]
   int v19; // [rsp+A4h] [rbp-5Ch]
@@ -51,7 +57,7 @@ char __fastcall IopFastQueryNetworkAttributes(_DWORD *a1, int a2, char a3, int a
   v26 = 0LL;
   if ( !a3 )
   {
-    a1[6] |= 0x200u;
+    a1->Attributes |= 0x200u;
   }
   CurrentSilo = PsGetCurrentSilo();
   v10 = ObOpenObjectByNameEx(a1, (__int64)IoFileObjectType, a3, 0LL, a2, (__int64)v13, CurrentSilo, Handle);
@@ -61,17 +67,17 @@ char __fastcall IopFastQueryNetworkAttributes(_DWORD *a1, int a2, char a3, int a
   }
   if ( v15 == -1096154543 )
   {
-    *(_DWORD *)a5 = v13[4];
-    *(_QWORD *)(a5 + 8) = v14;
+    a5->Status = v13[4];
+    a5->Information = v14;
   }
   else
   {
     if ( v10 >= 0 )
     {
       ObCloseHandle(Handle[0], a3);
-      v10 = -1073741788;
+      v10 = STATUS_OBJECT_TYPE_MISMATCH;
     }
-    *(_DWORD *)a5 = v10;
+    a5->Status = v10;
   }
   return 1;
 }

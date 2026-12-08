@@ -60,11 +60,11 @@ __int64 __fastcall PipProcessDevNodeTree(
         char a7)
 {
   char v7; // r14
-  int v8; // r15d
-  int v9; // edi
-  int v10; // ebx
+  unsigned int v8; // r15d
+  __int64 v9; // rdi
+  __int64 v10; // rbx
   char *v11; // r13
-  PVOID *v12; // rsi
+  __int64 v12; // rsi
   bool v13; // al
   char v14; // al
   unsigned __int8 v15; // r12
@@ -83,7 +83,7 @@ __int64 __fastcall PipProcessDevNodeTree(
   ULONG_PTR v28; // rax
   ULONG_PTR v30; // rax
   ULONG_PTR v31; // rax
-  int UnicodeString; // ebx
+  int v32; // ebx
   struct _KTHREAD *CurrentThread; // rax
   _QWORD *v34; // rax
   _QWORD *v35; // rbx
@@ -110,26 +110,24 @@ __int64 __fastcall PipProcessDevNodeTree(
   char v56; // [rsp+44h] [rbp-34h]
   unsigned int v57; // [rsp+48h] [rbp-30h]
   unsigned int v58; // [rsp+4Ch] [rbp-2Ch]
-  PVOID *v59; // [rsp+50h] [rbp-28h]
+  __int64 v59; // [rsp+50h] [rbp-28h]
   ULONG_PTR v60; // [rsp+58h] [rbp-20h]
   UNICODE_STRING DestinationString; // [rsp+60h] [rbp-18h] BYREF
-  char *v62; // [rsp+C0h] [rbp+48h]
-  int v63; // [rsp+C8h] [rbp+50h]
+  __int64 v62; // [rsp+C0h] [rbp+48h]
   __int64 v64; // [rsp+D0h] [rbp+58h]
-  int v65; // [rsp+D8h] [rbp+60h]
+  unsigned int v65; // [rsp+D8h] [rbp+60h]
 
   v65 = a4;
   v64 = a3;
-  v63 = a2;
-  v62 = (char *)Buffer;
+  v62 = Buffer;
   v7 = a7;
   v54 = 0;
   v8 = a4;
-  v59 = (PVOID *)Buffer;
+  v59 = Buffer;
   v9 = a3;
   v10 = a2;
   v11 = (char *)Buffer;
-  v12 = (PVOID *)Buffer;
+  v12 = Buffer;
   DestinationString = 0LL;
   if ( a2 && !*(_BYTE *)(a2 + 28) && (_DWORD)a4 != 1 && !a7 )
   {
@@ -139,7 +137,7 @@ __int64 __fastcall PipProcessDevNodeTree(
     {
       v11 = (char *)IopRootDeviceNode;
     }
-    v62 = v11;
+    v62 = (__int64)v11;
   }
   v14 = 1;
   LOBYTE(Buffer) = 0;
@@ -172,7 +170,7 @@ __int64 __fastcall PipProcessDevNodeTree(
       }
       if ( v55 )
       {
-        v46 = PipProcessDevNodeTree((_DWORD)IopRootDeviceNode, v10, v9, v8, 0, 0, 1);
+        v46 = PipProcessDevNodeTree((__int64)IopRootDeviceNode, v10, v9, v8, 0, 0, 1);
         LODWORD(Buffer) = (unsigned __int8)v58;
         if ( v46 == -1073741106 )
         {
@@ -382,7 +380,7 @@ LABEL_90:
         }
       }
       while ( !PnpDeviceCompletionQueueIsEmpty() );
-      v11 = v62;
+      v11 = (char *)v62;
       v17 = v60;
       v7 = a7;
       if ( v21 != -1073741106 )
@@ -539,7 +537,7 @@ LABEL_80:
         v26 = v21;
         goto LABEL_148;
       }
-      v10 = v63;
+      v10 = a2;
       v12 = v59;
       v8 = v65;
 LABEL_82:
@@ -554,15 +552,15 @@ LABEL_82:
         }
         while ( !PnpDeviceCompletionQueueIsEmpty() );
       }
-      PipProcessDevNodeTree((_DWORD)IopRootDeviceNode, v10, v64, v8, a5, a6, 1);
-      UnicodeString = IopAllocateUnicodeString((__int64)&DestinationString, *((_WORD *)v11 + 20));
-      if ( UnicodeString < 0 )
+      PipProcessDevNodeTree((__int64)IopRootDeviceNode, v10, v64, v8, a5, a6, 1);
+      v32 = IopAllocateUnicodeString(&DestinationString, *((_WORD *)v11 + 20));
+      if ( v32 < 0 )
       {
-        ObfDereferenceObject(v12[4]);
-        return (unsigned int)UnicodeString;
+        ObfDereferenceObject(*(PVOID *)(v12 + 32));
+        return (unsigned int)v32;
       }
       RtlCopyUnicodeString(&DestinationString, (PCUNICODE_STRING)(v11 + 40));
-      ObfDereferenceObject(v12[4]);
+      ObfDereferenceObject(*(PVOID *)(v12 + 32));
       ExReleaseResourceLite(&IopDeviceTreeLock);
       ExReleaseResourceLite(&PiEngineLock);
       KeLeaveCriticalRegion();
@@ -591,12 +589,12 @@ LABEL_82:
       v11 = *(char **)(v36 + 40);
       v14 = v53;
       v17 = (ULONG_PTR)v11;
-      v62 = v11;
-      v12 = (PVOID *)v11;
+      v62 = (__int64)v11;
+      v12 = (__int64)v11;
       v60 = (ULONG_PTR)v11;
-      v59 = (PVOID *)v11;
+      v59 = (__int64)v11;
 LABEL_59:
-      v10 = v63;
+      v10 = a2;
     }
     while ( v56 );
     v9 = v64;
@@ -604,7 +602,7 @@ LABEL_59:
   while ( (_BYTE)a3 );
   if ( !v7 )
   {
-    ObfDereferenceObject(v12[4]);
+    ObfDereferenceObject(*(PVOID *)(v12 + 32));
   }
   return v57;
 }

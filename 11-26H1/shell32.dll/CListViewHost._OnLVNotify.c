@@ -733,7 +733,7 @@ LABEL_115:
           }
           *((_QWORD *)CallbackContext + 5) = 0LL;
           v49[6] = 0LL;
-          if ( !EtwEventRegister((LPCGUID)&Buf1, tlgEnableCallback, v49, v49 + 4) )
+          if ( !EtwEventRegister((LPCGUID)&Buf1, (PENABLECALLBACK)tlgEnableCallback, v49, v49 + 4) )
           {
             EtwEventSetInformation(v49[4], EventProviderSetTraits, (PVOID)v49[1], *(unsigned __int16 *)v49[1]);
           }
@@ -1090,7 +1090,7 @@ LABEL_152:
         }
         *((_QWORD *)CallbackContext + 5) = 0LL;
         v34[6] = 0LL;
-        if ( !EtwEventRegister((LPCGUID)&Buf1, tlgEnableCallback, v34, v34 + 4) )
+        if ( !EtwEventRegister((LPCGUID)&Buf1, (PENABLECALLBACK)tlgEnableCallback, v34, v34 + 4) )
         {
           EtwEventSetInformation(v34[4], EventProviderSetTraits, (PVOID)v34[1], *(unsigned __int16 *)v34[1]);
         }

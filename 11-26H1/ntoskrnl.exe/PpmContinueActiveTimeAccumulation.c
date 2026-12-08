@@ -8,25 +8,25 @@
  *     PpmUpdatePerformanceFeedback
  */
 
-char __fastcall PpmContinueActiveTimeAccumulation(__int64 a1, __int64 a2)
+char __fastcall PpmContinueActiveTimeAccumulation(struct _KPRCB *a1, __int64 a2)
 {
-  char v3; // cl
+  unsigned __int8 QpcToTscIncrementShift; // cl
   __int64 v4; // r8
   unsigned __int64 v5; // rdi
   unsigned __int64 v6; // rsi
   unsigned __int64 v7; // rcx
   unsigned __int64 v8; // r9
   unsigned __int64 v9; // r11
-  unsigned __int64 v10; // rcx
+  unsigned __int64 CyclesLast; // rcx
 
-  v3 = *(_BYTE *)(a1 + 172);
+  QpcToTscIncrementShift = a1->QpcToTscIncrementShift;
   v4 = a2;
-  if ( v3 )
+  if ( QpcToTscIncrementShift )
   {
-    v4 = a2 << v3;
+    v4 = a2 << QpcToTscIncrementShift;
   }
-  v5 = ((unsigned __int64)v4 * (unsigned __int128)*(unsigned __int64 *)(a1 + 176)) >> 64;
-  if ( _bittest64((const signed __int64 *)(a1 + 36960), 0x27u) )
+  v5 = ((unsigned __int64)v4 * (unsigned __int128)a1->QpcToTscIncrement) >> 64;
+  if ( _bittest64((const signed __int64 *)&a1->FeatureBits, 0x27u) )
   {
     v6 = __readmsr(0xDB2u);
   }
@@ -34,16 +34,16 @@ char __fastcall PpmContinueActiveTimeAccumulation(__int64 a1, __int64 a2)
   {
     v6 = 0LL;
   }
-  v7 = a2 - *(_QWORD *)(a1 + 35144);
-  _InterlockedAdd64((volatile signed __int64 *)(a1 + 35160), v7);
-  if ( _bittest64((const signed __int64 *)(a1 + 36960), 0x27u) )
+  v7 = a2 - a1->PowerState.PerfFeedback.LastUpdateTime;
+  _InterlockedAdd64(&a1->PowerState.PerfFeedback.UnaccountedTime, v7);
+  if ( _bittest64((const signed __int64 *)&a1->FeatureBits, 0x27u) )
   {
     if ( v7 )
     {
-      v8 = v5 - *(_QWORD *)(a1 + 35112);
-      if ( v5 != *(_QWORD *)(a1 + 35112) )
+      v8 = v5 - a1->PowerState.PerfFeedback.CyclesLast;
+      if ( v5 != a1->PowerState.PerfFeedback.CyclesLast )
       {
-        v9 = v6 - *(_QWORD *)(a1 + 35224);
+        v9 = v6 - a1->PowerState.PerfFeedback.StallCyclesLast;
         if ( v8 != v9 )
         {
           if ( is_mul_ok(v7, v9) )
@@ -57,18 +57,18 @@ char __fastcall PpmContinueActiveTimeAccumulation(__int64 a1, __int64 a2)
         }
       }
     }
-    *(_QWORD *)(a1 + 35232) += v7;
+    a1->PowerState.PerfFeedback.StallTime += v7;
   }
-  v10 = *(_QWORD *)(a1 + 35112);
-  *(_QWORD *)(a1 + 35144) = a2;
-  if ( v5 > v10 )
+  CyclesLast = a1->PowerState.PerfFeedback.CyclesLast;
+  a1->PowerState.PerfFeedback.LastUpdateTime = a2;
+  if ( v5 > CyclesLast )
   {
-    *(_QWORD *)(a1 + 35120) = v5 + *(_QWORD *)(a1 + 35120) - v10;
+    a1->PowerState.PerfFeedback.CyclesActive = v5 + a1->PowerState.PerfFeedback.CyclesActive - CyclesLast;
   }
-  *(_QWORD *)(a1 + 35112) = v5;
-  if ( _bittest64((const signed __int64 *)(a1 + 36960), 0x27u) )
+  a1->PowerState.PerfFeedback.CyclesLast = v5;
+  if ( _bittest64((const signed __int64 *)&a1->FeatureBits, 0x27u) )
   {
-    *(_QWORD *)(a1 + 35224) = v6;
+    a1->PowerState.PerfFeedback.StallCyclesLast = v6;
   }
-  return PpmUpdatePerformanceFeedback(a1, 0, 0, 0, 0LL);
+  return PpmUpdatePerformanceFeedback((__int64)a1, 0, 0, 0, 0LL);
 }

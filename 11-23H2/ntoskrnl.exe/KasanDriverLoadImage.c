@@ -20,7 +20,7 @@ __int64 __fastcall KasanDriverLoadImage(__int64 a1, int a2)
 {
   unsigned __int64 v2; // rbx
   unsigned __int64 v4; // rdi
-  _DWORD *v5; // rcx
+  _IMAGE_NT_HEADERS64 *v5; // rcx
   const char *v6; // rax
   unsigned __int64 v8; // rdx
   unsigned __int64 v9; // rsi
@@ -68,13 +68,15 @@ __int64 __fastcall KasanDriverLoadImage(__int64 a1, int a2)
   {
     return 0LL;
   }
-  v5 = (_DWORD *)(v2 + *(unsigned int *)(v2 + 60));
+  v5 = (_IMAGE_NT_HEADERS64 *)(v2 + *(unsigned int *)(v2 + 60));
   if ( (unsigned __int64)v5 < v2
-    || v2 <= 0x7FFFFFFEFFFFLL && ((_DWORD *)((char *)v5 + 263) < v5 || (unsigned __int64)v5 + 263 > 0x7FFFFFFEFFFFLL) )
+    || v2 <= 0x7FFFFFFEFFFFLL
+    && ((_IMAGE_NT_HEADERS64 *)((char *)&v5->OptionalHeader.DataDirectory[15].Size + 3) < v5
+     || (unsigned __int64)&v5->OptionalHeader.DataDirectory[15].Size + 3 > 0x7FFFFFFEFFFFLL) )
   {
     return 0LL;
   }
-  if ( *v5 != 17744 )
+  if ( v5->Signature != 17744 )
   {
     return 0LL;
   }
@@ -82,7 +84,7 @@ __int64 __fastcall KasanDriverLoadImage(__int64 a1, int a2)
   {
     return 0LL;
   }
-  v6 = RtlLookupImageSectionByName((__int64)v5, "KASAN");
+  v6 = RtlLookupImageSectionByName(v5, "KASAN");
   if ( !v6 )
   {
     return 0LL;
@@ -251,13 +253,13 @@ __int64 __fastcall KasanDriverLoadImage(__int64 a1, int a2)
         {
           if ( !v34 )
           {
-            goto LABEL_79;
+            goto LABEL_78;
           }
           v34 ^= Root;
         }
         if ( !v34 )
         {
-LABEL_79:
+LABEL_78:
           v32 = 0;
           break;
         }
@@ -269,13 +271,13 @@ LABEL_79:
         {
           if ( !v34 )
           {
-            goto LABEL_73;
+            goto LABEL_72;
           }
           v34 ^= Root;
         }
         if ( !v34 )
         {
-LABEL_73:
+LABEL_72:
           v32 = 1;
           break;
         }
@@ -284,7 +286,7 @@ LABEL_73:
     }
   }
   RtlRbInsertNodeEx(&KasanDriverUnloadInfos, (PRTL_BALANCED_NODE)Root, v32, v19);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     KiReleaseSpinLockInstrumented((volatile signed __int64 *)&KasanDriverUnloadInfosLock, retaddr);
   }
@@ -307,7 +309,7 @@ LABEL_73:
       SchedulerAssist[5] &= v38;
       if ( v39 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

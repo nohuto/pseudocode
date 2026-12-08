@@ -36,7 +36,7 @@ bool __fastcall RaIsDeviceDFxPoweredDown(__int64 a1)
   }
   if ( v2 == 1314275652 )
   {
-    v5 = *((_QWORD *)GetNvmeAdapter(a1) + 20);
+    v5 = *((_QWORD *)GetNvmeAdapter((_DEVICE_OBJECT *)a1) + 20);
     if ( !v5 )
     {
       return 0;
@@ -48,7 +48,7 @@ bool __fastcall RaIsDeviceDFxPoweredDown(__int64 a1)
   {
     return 0;
   }
-  v7 = *((_QWORD *)GetNvmeNamespace(a1) + 16);
+  v7 = *((_QWORD *)GetNvmeNamespace((_DEVICE_OBJECT *)a1) + 16);
   if ( !v7 )
   {
     return 0;

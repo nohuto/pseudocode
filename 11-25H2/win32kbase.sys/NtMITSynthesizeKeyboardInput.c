@@ -156,7 +156,7 @@ LABEL_17:
   v7 = 1;
   if ( a3 )
   {
-    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
+    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(v19);
     ProbeForWrite(a3, 0x100uLL, CurrentProcessWow64Process != 0 ? 1 : 4);
     v35 = 0;
     v26 = 0;

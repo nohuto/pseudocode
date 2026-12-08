@@ -81,10 +81,7 @@ LABEL_3:
       }
       (*(void (__fastcall **)(void *))(*(_QWORD *)v12 + 16LL))(v12);
 LABEL_11:
-      DUI_WalkIUnknownElements(
-        *(struct DirectUI::Element **)(a1 + 112),
-        (void (__fastcall *)(struct IUnknown *))DUI_SendNavigateAwayToUnknown,
-        0LL);
+      DUI_WalkIUnknownElements(*(struct DirectUI::Element **)(a1 + 112), DUI_SendNavigateAwayToUnknown, 0LL);
       goto LABEL_12;
     }
     if ( *(_DWORD *)(a1 + 296) )
@@ -113,7 +110,7 @@ LABEL_12:
       (void (__fastcall *)(struct IUnknown *))DUI_SetSiteOnUnknown,
       0LL);
     IUnknown_Set((IUnknown **)(a1 - 16 + 8), a4);
-    SafeRelease<IViewSettings>((__int64 *)(a1 + 312));
+    SafeRelease<IViewSettings>((IUnknown *)(a1 + 312));
     DUI_WalkIUnknownElements(
       *(struct DirectUI::Element **)(a1 + 112),
       (void (__fastcall *)(struct IUnknown *))DUI_SetSiteOnUnknown,

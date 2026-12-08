@@ -20,7 +20,7 @@ __int64 __fastcall RawEndSendMessages(PMDL *Entry, __int64 a2, char a3)
   __int64 v12; // rdx
 
   v3 = (volatile signed __int32 *)Entry[1];
-  NetioRestoreNetBufferList(a2);
+  NetioRestoreNetBufferList((PNET_BUFFER_LIST)a2);
   v7 = *Entry;
   if ( *Entry )
   {

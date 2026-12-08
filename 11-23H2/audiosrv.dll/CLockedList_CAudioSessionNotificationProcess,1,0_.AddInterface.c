@@ -33,7 +33,7 @@ __int64 __fastcall CLockedList<CAudioSessionNotificationProcess,1,0>::AddInterfa
   {
     v7 = 1;
     std::vector<CLockedList<CAudioSessionNotificationProcess,1,0>::LockedListEntry,std::allocator<CLockedList<CAudioSessionNotificationProcess,1,0>::LockedListEntry>>::emplace_back<CAudioSessionNotificationProcess &,int>(
-      (__int64)&lpCriticalSection[1],
+      lpCriticalSection + 1,
       a2,
       &v7);
   }

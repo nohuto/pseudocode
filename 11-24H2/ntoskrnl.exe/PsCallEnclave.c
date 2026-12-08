@@ -186,7 +186,7 @@ LABEL_40:
       PsDereferenceVsmEnclave(v42);
       return (unsigned int)EnclaveReturnFrame;
     }
-    BaseTrapFrame = (unsigned __int64 *)PsGetBaseTrapFrame((__int64)CurrentThread, 0LL);
+    BaseTrapFrame = (unsigned __int64 *)PsGetBaseTrapFrame(CurrentThread, 0LL);
     v43 = BaseTrapFrame;
     --CurrentThread->SpecialApcDisable;
     EnclaveReturnFrame = RtlPrepareEnclaveCall(
@@ -410,7 +410,7 @@ LABEL_39:
               {
                 v40[10] = 1;
               }
-              RtlAvlRemoveNode((unsigned __int64 *)v42 + 13, v16);
+              RtlAvlRemoveNode((struct _LIST_ENTRY *)((char *)v42 + 104), v16);
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v39, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
                 ExfTryToWakePushLock((volatile signed __int64 *)v39);

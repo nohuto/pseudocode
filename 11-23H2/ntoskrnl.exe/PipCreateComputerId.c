@@ -19,8 +19,8 @@ __int64 __fastcall PipCreateComputerId(void *a1, void *a2, unsigned __int16 **a3
   unsigned int v5; // ebp
   unsigned __int16 v9; // bx
   unsigned int v10; // r8d
-  _WORD **v11; // rdx
-  _WORD *v12; // rax
+  unsigned __int16 **v11; // rdx
+  unsigned __int16 *v12; // rax
   unsigned __int16 v13; // cx
   unsigned __int16 v14; // bx
   PVOID Pool2; // rax
@@ -84,7 +84,7 @@ __int64 __fastcall PipCreateComputerId(void *a1, void *a2, unsigned __int16 **a3
       Class5Guid = RtlGenerateClass5Guid(&NamespaceGuid, Data, v14 - 2, Guid);
       if ( Class5Guid >= 0 )
       {
-        Class5Guid = PnpStringFromGuid((int *)Guid, SourceString);
+        Class5Guid = PnpStringFromGuid(Guid, SourceString);
         if ( Class5Guid >= 0 )
         {
           RtlInitUnicodeString(&DestinationString, SourceString);

@@ -19,14 +19,12 @@ struct _MDEV *__fastcall InitVideo(__int64 a1)
   __int16 v1; // di
   int v2; // ebx
   __int64 v4; // rcx
-  __int64 v5; // rcx
-  unsigned __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v9; // rcx
-  struct _MDEV *v10; // [rsp+98h] [rbp+10h] BYREF
+  unsigned __int64 v5; // rdx
+  __int64 v6; // rcx
+  struct _MDEV *v8; // [rsp+98h] [rbp+10h] BYREF
 
   v1 = gProtocolType;
-  v10 = 0LL;
+  v8 = 0LL;
   v2 = 0;
   if ( (int)DrvInitConsole(a1) < 0 )
   {
@@ -37,10 +35,10 @@ struct _MDEV *__fastcall InitVideo(__int64 a1)
     gProtocolType = -1;
     *(_DWORD *)(SGDGetUserSessionState(v4) + 508) = 0xFFFF;
     v2 = 1;
-    *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v9) + 24) + 1232LL) = 0;
+    *(_DWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 1232LL) = 0;
   }
   DispBrokerUpdateKernelDisplayPolicies();
-  if ( (int)DrvSetDisplayConfig(0, 0LL, 0x98Fu, 0x802u, 0LL, 0, 0LL, 0LL, 0LL, &v10, 0LL, 0LL, 0LL, 0LL, a1, 0LL) < 0 )
+  if ( (int)DrvSetDisplayConfig(0, 0LL, 0x98Fu, 0x802u, 0LL, 0, 0LL, 0LL, 0LL, &v8, 0LL, 0LL, 0LL, 0LL, a1, 0LL) < 0 )
   {
     return 0LL;
   }
@@ -48,11 +46,11 @@ struct _MDEV *__fastcall InitVideo(__int64 a1)
   {
     UpdateExternalMonitorConnectedStatus(1);
   }
-  *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v5) + 24) + 1232LL) = 0;
-  *((_QWORD *)gpDispInfo + 5) = *(_QWORD *)v10;
-  *((_QWORD *)gpDispInfo + 2) = v10;
+  *(_DWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 1232LL) = 0;
+  *((_QWORD *)gpDispInfo + 5) = *(_QWORD *)v8;
+  *((_QWORD *)gpDispInfo + 2) = v8;
   GreUpdateSharedDevCaps(*((_QWORD *)gpDispInfo + 5));
-  if ( !(unsigned int)InitUserScreen(v7, v6) )
+  if ( !(unsigned int)InitUserScreen(v6, v5) )
   {
     return 0LL;
   }
@@ -72,5 +70,5 @@ struct _MDEV *__fastcall InitVideo(__int64 a1)
     }
   }
   gdwHydraHint |= 4u;
-  return v10;
+  return v8;
 }

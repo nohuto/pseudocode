@@ -23,7 +23,7 @@ __int64 __fastcall PublishToAllPublishers(
   int v10; // eax
   HLOCAL v11; // rbp
   int v12; // eax
-  _QWORD *v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   unsigned __int16 v14; // dx
   HLOCAL hMem[2]; // [rsp+40h] [rbp-268h] BYREF
   unsigned __int16 v17[264]; // [rsp+50h] [rbp-258h] BYREF
@@ -33,7 +33,8 @@ __int64 __fastcall PublishToAllPublishers(
   if ( PublicationIdentifier < 0 )
   {
     v13 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
     {
       return v8;
     }
@@ -41,12 +42,13 @@ __int64 __fastcall PublishToAllPublishers(
     goto LABEL_28;
   }
   hMem[0] = 0LL;
-  PublicationIdentifier = GetMessagePayload((unsigned __int8 *)a2, (__int64 *)a3, 1u, hMem);
+  PublicationIdentifier = GetMessagePayload((unsigned __int8 *)a2, a3, 1u, hMem);
   v8 = PublicationIdentifier;
   if ( PublicationIdentifier < 0 )
   {
     v13 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
     {
       return v8;
     }
@@ -65,26 +67,23 @@ __int64 __fastcall PublishToAllPublishers(
   v8 = v10;
   if ( v10 == -2147483638 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 2) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x2Bu, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x2Bu, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids);
     }
     v8 = 0;
   }
   else if ( v10 < 0
-         && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 2) != 0 )
+         && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control[2].Flags[0] & 2) != 0 )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
-      0x2Cu,
-      (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
-      v10);
+    WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x2Cu, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, v10);
   }
   LocalFree(v9);
   if ( (v8 & 0x80000000) == 0 )
   {
-    PublicationIdentifier = GetMessagePayload((unsigned __int8 *)a2, (__int64 *)a3, 0, hMem);
+    PublicationIdentifier = GetMessagePayload((unsigned __int8 *)a2, a3, 0, hMem);
     v8 = PublicationIdentifier;
     if ( PublicationIdentifier >= 0 )
     {
@@ -99,26 +98,23 @@ __int64 __fastcall PublishToAllPublishers(
               L"Explorer");
       v8 = v12;
       if ( v12 < 0
-        && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 2) != 0 )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 2) != 0 )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x2Eu,
-          (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
-          v12);
+        WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x2Eu, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, v12);
       }
       LocalFree(v11);
       return v8;
     }
     v13 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
     {
       return v8;
     }
     v14 = 47;
 LABEL_28:
-    WPP_SF_d(v13[12], v14, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, PublicationIdentifier);
+    WPP_SF_d(v13[2].Logger, v14, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, PublicationIdentifier);
   }
   return v8;
 }

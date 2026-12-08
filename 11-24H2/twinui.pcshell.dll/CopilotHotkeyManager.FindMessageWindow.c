@@ -47,7 +47,7 @@ bool __fastcall CopilotHotkeyManager::FindMessageWindow(
         }
         else
         {
-          v9 = (void **)std::wstring::wstring((__int64)v11, (__int64)a2);
+          v9 = (void **)std::wstring::wstring((__int64)v11, (_RTL_CRITICAL_SECTION *)a2);
           if ( CopilotHotkeyManager::IsTargetAppWindow(v6, v9) )
           {
             *((_QWORD *)a2 + 5) = v6;

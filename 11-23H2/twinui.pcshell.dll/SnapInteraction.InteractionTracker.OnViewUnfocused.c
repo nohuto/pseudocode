@@ -27,7 +27,7 @@ void __fastcall SnapInteraction::InteractionTracker::OnViewUnfocused(RTL_SRWLOCK
   }
   if ( v5 == a1[9].Ptr )
   {
-    std::shared_ptr<PeoplePaneViewInfo>::reset(&a1[9].Ptr);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)&a1[9]);
   }
   if ( v7 )
   {

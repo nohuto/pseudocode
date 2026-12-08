@@ -53,7 +53,7 @@ __int64 __fastcall DrvFunctionalizeDisplayConfig(
   __int64 v33; // [rsp+48h] [rbp-29h] BYREF
   void **v34; // [rsp+50h] [rbp-21h] BYREF
   int v35; // [rsp+58h] [rbp-19h]
-  _QWORD v36[4]; // [rsp+60h] [rbp-11h] BYREF
+  PVOID v36[4]; // [rsp+60h] [rbp-11h] BYREF
   PVOID Object[8]; // [rsp+80h] [rbp+Fh] BYREF
   bool v39; // [rsp+E0h] [rbp+6Fh] BYREF
 
@@ -257,12 +257,12 @@ LABEL_18:
               v29[37 * v28 + 7] |= 0x4000000000uLL;
             }
             v30 = DxDdGetDxgkWin32kInterface(v18);
-            v24 = (*(__int64 (__fastcall **)(_QWORD, PVOID, _QWORD, __int64, __int64))(v30 + 712))(
+            v24 = (*(__int64 (__fastcall **)(_QWORD, PVOID, _QWORD, char *, char *))(v30 + 712))(
                     v19,
                     Object[0],
                     v28,
-                    (__int64)a2 - 192,
-                    (__int64)a2 - 196);
+                    (char *)a2 - 192,
+                    (char *)a2 - 196);
             goto LABEL_21;
           }
           WdLogSingleEntry1(2LL, *((unsigned int *)a2 - 50));

@@ -24,10 +24,10 @@
 __int64 __fastcall CmValidateDeviceInterfaceName(__int64 a1, const WCHAR *a2)
 {
   int v3; // esi
-  _WORD *v4; // rbx
+  const WCHAR *v4; // rbx
   unsigned __int64 Length; // r8
   _QWORD *v6; // rdx
-  _WORD *i; // rax
+  const WCHAR *i; // rax
   unsigned __int64 v8; // rbx
   NTSTATUS inited; // ebx
   WCHAR *v11; // rcx

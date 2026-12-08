@@ -12,7 +12,7 @@ volatile signed __int32 **__fastcall tip2::start<tip2::tip_test<tip2::details::m
         volatile signed __int32 **a1)
 {
   volatile signed __int32 **v2; // rax
-  __int128 v4; // [rsp+20h] [rbp-18h] BYREF
+  IID v4; // [rsp+20h] [rbp-18h] BYREF
 
   *a1 = 0LL;
   v2 = tip2::tip_test<tip2::details::merged_data<_tip_DiscImageMountTipTest,_tip_DiscImageMountTipTest>>::ensure_data(a1);

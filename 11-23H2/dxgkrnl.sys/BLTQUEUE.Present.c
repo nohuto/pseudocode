@@ -457,7 +457,7 @@ LABEL_86:
   {
     LOBYTE(v30) = 1;
     BLTENTRY::Cleanup((_EX_RUNDOWN_REF **)v24, v30, v31);
-    BLTQUEUE::InsertQueueHead((__int64)this, (__int64 *)v60, (__int64)v24, 1LL);
+    BLTQUEUE::InsertQueueHead((__int64)this, v60, (__int64)v24, 1LL);
     goto LABEL_25;
   }
   BLTQUEUE::InsertQueueTail((__int64)this, (__int64)this + 216, (__int64)v24, 0LL);

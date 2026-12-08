@@ -51,7 +51,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBitmapRealization(
         bool a5)
 {
   __int64 v5; // rax
-  bool (__fastcall *v9)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v9)(CRectanglesShape *, unsigned int *); // rax
   void (__fastcall *v10)(struct IBitmapRealization *); // rax
   int v11; // et0
   _OWORD *v12; // rsi
@@ -104,7 +104,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBitmapRealization(
   CSurfaceDrawListBrush *v60; // rdi
   _QWORD *v61; // rsi
   _QWORD *v62; // r13
-  __int64 v63; // rax
+  signed __int64 v63; // rax
   const void *v64; // rcx
   const void *v65; // rcx
   const void *v66; // rcx
@@ -180,7 +180,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBitmapRealization(
   v5 = *(_QWORD *)a3;
   v105 = a4;
   v102[0] = 0;
-  v9 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(v5 + 64);
+  v9 = *(char (__fastcall **)(CRectanglesShape *, unsigned int *))(v5 + 64);
   if ( v9 == CRectanglesShape::IsRectangles )
   {
     v102[0] = (__int64)(*((_QWORD *)a3 + 3) - *((_QWORD *)a3 + 2)) >> 4;

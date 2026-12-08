@@ -210,8 +210,8 @@ LABEL_42:
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v38);
     return (unsigned int)AgileReference;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)&pUnk[34], (__int64)pUnk);
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)&pUnk[41], (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=(pUnk + 34, pUnk);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=(pUnk + 41, (__int64)a2);
   v11 = (HMODULE *)&pUnk[97];
   LibraryW = LoadLibraryW(L"user32.DLL");
   wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::reset(
@@ -331,7 +331,7 @@ LABEL_50:
   __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)&pUnk[103],
     v24);
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((__int64 *)&hstringHeader);
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(&hstringHeader);
   if ( ppAgileReference )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&ppAgileReference);

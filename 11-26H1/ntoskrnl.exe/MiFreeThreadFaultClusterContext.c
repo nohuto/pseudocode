@@ -18,36 +18,38 @@
 
 void __fastcall MiFreeThreadFaultClusterContext(struct _KTHREAD *BugCheckParameter2, __int64 a2)
 {
-  unsigned __int64 v3; // rsi
-  __int64 v4; // rdi
-  __int64 v5; // r15
-  _QWORD *v6; // r14
-  signed __int16 v7; // r13
+  struct _KLOCK_ENTRIES *v2; // r9
+  unsigned __int64 v4; // rsi
+  __int64 v5; // rdi
+  __int64 v6; // r15
+  _QWORD *v7; // r14
+  signed __int16 v8; // r13
   unsigned __int8 CurrentIrql; // r12
-  signed __int64 v9; // rax
-  signed __int64 v10; // rtt
+  signed __int64 v10; // rax
+  signed __int64 v11; // rtt
   struct _KTHREAD *CurrentThread; // rdi
-  __int64 v12; // rsi
-  __int16 v13; // dx
-  signed __int16 v14; // ax
-  signed __int16 v15; // tt
-  unsigned __int16 v16; // ax
+  AutoBoost *v13; // rsi
+  __int16 v14; // dx
+  signed __int16 v15; // ax
+  signed __int16 v16; // tt
+  unsigned __int16 v17; // ax
   unsigned __int16 *SListFaultAddress; // rcx
-  int v18; // esi
-  bool v19; // zf
-  AutoBoost *v20; // rax
-  AutoBoost *v21; // rsi
-  __int64 v22; // rax
-  _QWORD *v23; // rcx
-  unsigned int v24; // [rsp+60h] [rbp+8h] BYREF
-  unsigned __int64 v25; // [rsp+68h] [rbp+10h]
+  int v19; // esi
+  struct _KLOCK_ENTRIES *v20; // r9
+  bool v21; // zf
+  AutoBoost *v22; // rax
+  AutoBoost *v23; // rsi
+  __int64 v24; // rax
+  _QWORD *v25; // rcx
+  _KSCHEDULING_GROUP_POLICY v26; // [rsp+60h] [rbp+8h] BYREF
+  unsigned __int64 v27; // [rsp+68h] [rbp+10h]
 
-  v3 = *(_QWORD *)(a2 + 40);
-  v4 = a2;
-  v5 = a2 - 48 * (v3 >> 60);
-  v25 = v3 >> 60;
-  v6 = (_QWORD *)(v5 - 32);
-  v7 = (1 << ((WORD1(*(_QWORD *)(v5 - 8)) & 0xF) + 1)) - 1;
+  v4 = *(_QWORD *)(a2 + 40);
+  v5 = a2;
+  v6 = a2 - 48 * (v4 >> 60);
+  v27 = v4 >> 60;
+  v7 = (_QWORD *)(v6 - 32);
+  v8 = (1 << ((WORD1(*(_QWORD *)(v6 - 8)) & 0xF) + 1)) - 1;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -58,115 +60,118 @@ void __fastcall MiFreeThreadFaultClusterContext(struct _KTHREAD *BugCheckParamet
     LOBYTE(a2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
   }
-  v24 = 0;
+  v26.Value = 0;
 LABEL_6:
-  v9 = *(_QWORD *)(v4 + 40);
+  v10 = *(_QWORD *)(v5 + 40);
   do
   {
-    if ( (v9 & 1) != 0 )
+    if ( (v10 & 1) != 0 )
     {
-      KeYieldProcessorEx(&v24);
+      KeYieldProcessorEx(&v26);
       goto LABEL_6;
     }
-    v10 = v9;
-    v9 = _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 40), v9 | 1, v9);
+    v11 = v10;
+    v10 = _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 40), v10 | 1, v10);
   }
-  while ( v10 != v9 );
-  *(_QWORD *)(v4 + 40) = v3 & 0xF000000000000000uLL | 1;
-  _InterlockedAdd64((volatile signed __int64 *)(v4 + 40), 0xFFFFFFFFFFFFFFFFuLL);
+  while ( v11 != v10 );
+  *(_QWORD *)(v5 + 40) = v4 & 0xF000000000000000uLL | 1;
+  _InterlockedAdd64((volatile signed __int64 *)(v5 + 40), 0xFFFFFFFFFFFFFFFFuLL);
   if ( KiIrqlFlags )
   {
-    LOBYTE(a2) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v12 = KeAbPreAcquire(BugCheckParameter2, 0LL);
+  v13 = (AutoBoost *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL, v2);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&BugCheckParameter2->Header.Lock, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(BugCheckParameter2, 0LL, v12, BugCheckParameter2);
+    ExfAcquirePushLockSharedEx(
+      (unsigned __int64 *)BugCheckParameter2,
+      0,
+      v13,
+      (struct _KLOCK_ENTRIES *)BugCheckParameter2);
   }
-  if ( v12 )
+  if ( v13 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      *(_BYTE *)(v12 + 33) |= 2u;
+      *((_BYTE *)v13 + 33) |= 2u;
     }
     else
     {
-      *(_BYTE *)(v12 + 10) = 1;
+      *((_BYTE *)v13 + 10) = 1;
     }
   }
-  v13 = 1 << v25;
-  _m_prefetchw((const void *)(v5 - 8));
-  v14 = *(_WORD *)(v5 - 8);
+  v14 = 1 << v27;
+  _m_prefetchw((const void *)(v6 - 8));
+  v15 = *(_WORD *)(v6 - 8);
   do
   {
-    v15 = v14;
-    v14 = _InterlockedCompareExchange16((volatile signed __int16 *)(v5 - 8), v13 | v14, v14);
+    v16 = v15;
+    v15 = _InterlockedCompareExchange16((volatile signed __int16 *)(v6 - 8), v14 | v15, v15);
   }
-  while ( v15 != v14 );
-  v16 = v13 | v14;
-  if ( v16 == v7 )
+  while ( v16 != v15 );
+  v17 = v14 | v15;
+  if ( v17 == v8 )
   {
-    if ( v7 == _InterlockedCompareExchange16((volatile signed __int16 *)(v5 - 8), 0, v7) )
+    if ( v8 == _InterlockedCompareExchange16((volatile signed __int16 *)(v6 - 8), 0, v8) )
     {
-      v18 = 1;
+      v19 = 1;
     }
     else
     {
-      v6 = 0LL;
-      v18 = 0;
+      v7 = 0LL;
+      v19 = 0;
     }
   }
   else
   {
     SListFaultAddress = (unsigned __int16 *)BugCheckParameter2->SListFaultAddress;
-    v18 = 0;
-    if ( !SListFaultAddress || (unsigned int)__popcnt(v16) < (unsigned int)__popcnt(SListFaultAddress[12]) )
+    v19 = 0;
+    if ( !SListFaultAddress || (unsigned int)__popcnt(v17) < (unsigned int)__popcnt(SListFaultAddress[12]) )
     {
-      BugCheckParameter2->SListFaultAddress = v6;
+      BugCheckParameter2->SListFaultAddress = v7;
     }
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&BugCheckParameter2->Header.Lock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(BugCheckParameter2);
+    ExfReleasePushLockShared((unsigned __int64 *)BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
-  v19 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v19 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v21 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v21 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
     KiCheckForKernelApcDelivery();
   }
-  if ( v18 )
+  if ( v19 )
   {
     --CurrentThread->SpecialApcDisable;
-    v20 = (AutoBoost *)KeAbPreAcquire(BugCheckParameter2, 0LL);
-    v21 = v20;
+    v22 = (AutoBoost *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL, v20);
+    v23 = v22;
     if ( _interlockedbittestandset64(&BugCheckParameter2->Header.Lock, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)BugCheckParameter2, v20, BugCheckParameter2);
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)BugCheckParameter2, v22, BugCheckParameter2);
     }
-    if ( v21 )
+    if ( v23 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        *((_BYTE *)v21 + 33) |= 2u;
+        *((_BYTE *)v23 + 33) |= 2u;
       }
       else
       {
-        *((_BYTE *)v21 + 10) = 1;
+        *((_BYTE *)v23 + 10) = 1;
       }
     }
-    v22 = *v6;
-    if ( *(_QWORD **)(*v6 + 8LL) != v6 || (v23 = (_QWORD *)v6[1], (_QWORD *)*v23 != v6) )
+    v24 = *v7;
+    if ( *(_QWORD **)(*v7 + 8LL) != v7 || (v25 = (_QWORD *)v7[1], (_QWORD *)*v25 != v7) )
     {
       __fastfail(3u);
     }
-    *v23 = v22;
-    *(_QWORD *)(v22 + 8) = v23;
-    if ( BugCheckParameter2->SListFaultAddress == v6 )
+    *v25 = v24;
+    *(_QWORD *)(v24 + 8) = v25;
+    if ( BugCheckParameter2->SListFaultAddress == v7 )
     {
       BugCheckParameter2->SListFaultAddress = 0LL;
     }
@@ -175,11 +180,11 @@ LABEL_6:
       ExfTryToWakePushLock((volatile signed __int64 *)&BugCheckParameter2->Header.Lock);
     }
     KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
-    v19 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v19 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v21 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v21 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
       KiCheckForKernelApcDelivery();
     }
-    ExFreePoolWithTag(v6, 0);
+    ExFreePoolWithTag(v7, 0);
   }
 }

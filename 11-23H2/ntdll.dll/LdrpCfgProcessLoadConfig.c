@@ -16,11 +16,11 @@
  *     ZwProtectVirtualMemory
  */
 
-int __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int16 *a2, __int64 a3)
+int __fastcall LdrpCfgProcessLoadConfig(__int64 a1, PIMAGE_NT_HEADERS a2, __int64 a3)
 {
-  __int64 (__fastcall **v6)(); // r12
-  __int64 (__fastcall **v7)(); // r13
-  __int64 v8; // rdx
+  void (__fastcall **v6)(unsigned __int64); // r12
+  void (__fastcall **v7)(); // r13
+  char *v8; // rdx
   size_t v9; // r14
   int v10; // ecx
   int v11; // esi
@@ -47,11 +47,11 @@ int __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int16 *a2, __int6
   ULONG NewProtection; // [rsp+40h] [rbp-89h] BYREF
   ULONG_PTR RegionSize; // [rsp+48h] [rbp-81h] BYREF
   PVOID BaseAddress; // [rsp+50h] [rbp-79h] BYREF
-  __int64 (__fastcall **v35)(); // [rsp+58h] [rbp-71h] BYREF
-  __int64 (__fastcall **v36)(); // [rsp+60h] [rbp-69h] BYREF
-  __int64 (__fastcall **v37)(); // [rsp+68h] [rbp-61h] BYREF
-  __int64 (__fastcall **v38)(); // [rsp+70h] [rbp-59h] BYREF
-  __int64 (__fastcall **v39)(); // [rsp+78h] [rbp-51h]
+  void (__fastcall **v35)(unsigned __int64); // [rsp+58h] [rbp-71h] BYREF
+  void (__fastcall **v36)(); // [rsp+60h] [rbp-69h] BYREF
+  void (__fastcall **v37)(); // [rsp+68h] [rbp-61h] BYREF
+  void (__fastcall **v38)(unsigned __int64); // [rsp+70h] [rbp-59h] BYREF
+  char (__fastcall **v39)(__int64); // [rsp+78h] [rbp-51h]
   _OWORD Base[6]; // [rsp+80h] [rbp-49h] BYREF
 
   v39 = 0LL;
@@ -94,21 +94,21 @@ int __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int16 *a2, __int6
     }
     if ( v13 )
     {
-      v8 = (__int64)a2 + a2[10] + 24;
+      v8 = (char *)&a2->OptionalHeader + a2->FileHeader.SizeOfOptionalHeader;
       v15 = 0;
-      if ( a2[3] )
+      if ( a2->FileHeader.NumberOfSections )
       {
-        while ( (unsigned int)(*(_DWORD *)(v13 + 12) - *(_DWORD *)(v8 + 12)) >= *(_DWORD *)(v8 + 8) )
+        while ( (unsigned int)(*(_DWORD *)(v13 + 12) - *((_DWORD *)v8 + 3)) >= *((_DWORD *)v8 + 2) )
         {
           ++v15;
-          v8 += 40LL;
-          if ( v15 >= a2[3] )
+          v8 += 40;
+          if ( v15 >= a2->FileHeader.NumberOfSections )
           {
             goto LABEL_14;
           }
         }
-        BaseAddress = (PVOID)(*(_QWORD *)(a1 + 48) + *(unsigned int *)(v8 + 12));
-        RegionSize = *(unsigned int *)(v8 + 8);
+        BaseAddress = (PVOID)(*(_QWORD *)(a1 + 48) + *((unsigned int *)v8 + 3));
+        RegionSize = *((unsigned int *)v8 + 2);
         LdrpMakePermanentImageCommit((__int64)BaseAddress, RegionSize);
         ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 2u, &NewProtection);
       }
@@ -124,7 +124,7 @@ LABEL_14:
     v31 = *(_QWORD *)(a3 + 304);
     result = LdrpAddLoadConfigFptrToBatch(
                (__int64)Base,
-               v8,
+               (__int64)v8,
                &NumOfElements,
                a1,
                (unsigned __int64 *)&v31,
@@ -134,11 +134,13 @@ LABEL_14:
       return result;
     }
     v9 = NumOfElements;
-    v39 = (__int64 (__fastcall **)())v31;
+    v39 = (char (__fastcall **)(__int64))v31;
   }
-  if ( LdrControlFlowGuardEnforced() && (a2[47] & 0x4000) != 0 && (*(_DWORD *)(a3 + 144) & 0x100) != 0 )
+  if ( LdrControlFlowGuardEnforced()
+    && (a2->OptionalHeader.DllCharacteristics & 0x4000) != 0
+    && (*(_DWORD *)(a3 + 144) & 0x100) != 0 )
   {
-    v38 = *(__int64 (__fastcall ***)())(a3 + 112);
+    v38 = *(void (__fastcall ***)(unsigned __int64))(a3 + 112);
     result = LdrpAddLoadConfigFptrToBatch(
                (__int64)Base,
                v16,
@@ -165,7 +167,7 @@ LABEL_14:
     v22 = 1;
     if ( *(_DWORD *)a3 >= 0x130u )
     {
-      v35 = *(__int64 (__fastcall ***)())(a3 + 280);
+      v35 = *(void (__fastcall ***)(unsigned __int64))(a3 + 280);
       result = LdrpAddLoadConfigFptrToBatch(
                  (__int64)Base,
                  v20,
@@ -177,7 +179,7 @@ LABEL_14:
       {
         return result;
       }
-      v36 = *(__int64 (__fastcall ***)())(a3 + 288);
+      v36 = *(void (__fastcall ***)())(a3 + 288);
       result = LdrpAddLoadConfigFptrToBatch(
                  (__int64)Base,
                  v23,
@@ -189,7 +191,7 @@ LABEL_14:
       {
         return result;
       }
-      v37 = *(__int64 (__fastcall ***)())(a3 + 296);
+      v37 = *(void (__fastcall ***)())(a3 + 296);
       result = LdrpAddLoadConfigFptrToBatch(
                  (__int64)Base,
                  v25,
@@ -202,7 +204,7 @@ LABEL_14:
         return result;
       }
     }
-    v7 = (__int64 (__fastcall **)())v31;
+    v7 = (void (__fastcall **)())v31;
     v6 = v38;
     v9 = NumOfElements;
   }
@@ -210,7 +212,7 @@ LABEL_14:
   {
     v22 = 0;
   }
-  qsort(Base, v9, 0x10uLL, LdrpSortLoadConfigFptrs);
+  qsort(Base, v9, 0x10uLL, (_CoreCrtNonSecureSearchSortCompareFunction)LdrpSortLoadConfigFptrs);
   if ( !v9 )
   {
 LABEL_31:
@@ -221,7 +223,7 @@ LABEL_31:
        || v35
        && *v35 != LdrpValidateUserCallTarget
        && *v35 != LdrpValidateUserCallTargetES
-       && *v35 != LdrpValidateUserCallTargetXFG
+       && (char *)*v35 != (char *)LdrpValidateUserCallTargetXFG
        || v36
        && *v36 != LdrpDispatchUserCallTarget
        && *v36 != LdrpDispatchUserCallTargetES

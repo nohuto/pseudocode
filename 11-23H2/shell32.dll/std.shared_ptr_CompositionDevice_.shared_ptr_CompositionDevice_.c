@@ -49,18 +49,17 @@
  *     <none>
  */
 
-_QWORD *__fastcall std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(_QWORD *a1, _QWORD *a2)
+_QWORD *__fastcall std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(tagRECT *a1, _QWORD *a2)
 {
   __int64 v2; // rax
 
-  *a1 = 0LL;
-  a1[1] = 0LL;
+  *(_QWORD *)&a1->left = 0LL;
+  *(_QWORD *)&a1->right = 0LL;
   v2 = a2[1];
   if ( v2 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v2 + 8));
   }
-  *a1 = *a2;
-  a1[1] = a2[1];
-  return a1;
+  *a1 = *(tagRECT *)a2;
+  return &a1->left;
 }

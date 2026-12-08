@@ -74,7 +74,7 @@ __int64 __fastcall BLTQUEUE::Present(
   struct tagRECT *v37; // rbx
   __int64 v38; // rax
   const wchar_t *v39; // r9
-  _LIST_ENTRY *v40; // rcx
+  struct DXGDEVICE *v40; // rcx
   struct DXGPROCESS *v41; // rax
   _EX_RUNDOWN_REF *v42; // rbx
   D3DKMT_HANDLE hDestination; // edx
@@ -94,13 +94,13 @@ __int64 __fastcall BLTQUEUE::Present(
   __int64 v57; // [rsp+B8h] [rbp-60h] BYREF
   _BYTE v58[88]; // [rsp+C0h] [rbp-58h] BYREF
   BLTQUEUE *v59; // [rsp+120h] [rbp+8h] BYREF
-  struct DXGCONTEXT *v60; // [rsp+128h] [rbp+10h]
+  struct DXGDEVICE **v60; // [rsp+128h] [rbp+10h]
   struct _D3DKMT_PRESENT *v61; // [rsp+130h] [rbp+18h]
   struct _DXGKARG_PRESENT *v62; // [rsp+138h] [rbp+20h]
 
   v62 = a4;
   v61 = a3;
-  v60 = (struct DXGCONTEXT *)a2;
+  v60 = a2;
   v59 = this;
   v5 = a3;
   v51 = -1;
@@ -374,9 +374,9 @@ LABEL_50:
                            0LL);
       if ( (int)Current >= 0 )
       {
-        v40 = (_LIST_ENTRY *)a2[2];
+        v40 = a2[2];
         v20[70] = (_LIST_ENTRY *)*((_QWORD *)this + 369);
-        v20[71] = v40;
+        v20[71] = (_LIST_ENTRY *)v40;
         DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v56, (BLTQUEUE *)((char *)this + 832), 0);
         DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v56);
         v41 = DXGPROCESS::GetCurrent();

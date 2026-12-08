@@ -411,7 +411,7 @@ LABEL_92:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200000) != 0 )
   {
     McTemplateU0q_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_EFFECTBRUSH_DRAW_IGNORE_INVALID_INPUT,
       (unsigned int)IntermediateSurfaceBrush);
   }

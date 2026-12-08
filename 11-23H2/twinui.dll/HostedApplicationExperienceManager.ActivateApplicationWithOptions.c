@@ -71,9 +71,9 @@ __int64 __fastcall HostedApplicationExperienceManager::ActivateApplicationWithOp
   HANDLE hObject; // [rsp+90h] [rbp-78h] BYREF
   std::_Ref_count_base *v45[2]; // [rsp+98h] [rbp-70h] BYREF
   std::_Ref_count_base *v46[2]; // [rsp+A8h] [rbp-60h] BYREF
-  int v47; // [rsp+B8h] [rbp-50h] BYREF
-  int v48; // [rsp+C0h] [rbp-48h] BYREF
-  int v49; // [rsp+C8h] [rbp-40h] BYREF
+  _FILETIME v47; // [rsp+B8h] [rbp-50h] BYREF
+  _FILETIME v48; // [rsp+C0h] [rbp-48h] BYREF
+  _FILETIME v49; // [rsp+C8h] [rbp-40h] BYREF
   LPVOID pv; // [rsp+D0h] [rbp-38h] BYREF
   LPVOID v51; // [rsp+D8h] [rbp-30h] BYREF
   IUnknown *v52; // [rsp+E0h] [rbp-28h] BYREF
@@ -198,7 +198,7 @@ LABEL_64:
     goto LABEL_61;
   }
   v40 = 0LL;
-  v47 = 2;
+  v47.dwLowDateTime = 2;
   v54 = a4;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v40);
   v25 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -223,7 +223,7 @@ LABEL_63:
     goto LABEL_64;
   }
   v41 = 0LL;
-  v48 = 2;
+  v48.dwLowDateTime = 2;
   v55 = a5;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v41);
   v26 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -246,7 +246,7 @@ LABEL_30:
   v43 = 0LL;
   if ( a7 )
   {
-    v49 = 2;
+    v49.dwLowDateTime = 2;
     v52 = a7;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v43);
     v28 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

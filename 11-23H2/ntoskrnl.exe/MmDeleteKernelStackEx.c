@@ -24,15 +24,15 @@
  *     RtlpInterlockedPushEntrySList
  */
 
-void __fastcall MmDeleteKernelStackEx(ULONG_PTR a1, int a2, __int64 a3)
+void __fastcall MmDeleteKernelStackEx(ULONG_PTR a1, int a2, struct _KTHREAD *a3)
 {
   char v4; // r15
   int v6; // esi
   unsigned int v7; // edi
   unsigned int v8; // edi
   ULONG_PTR v9; // r9
-  unsigned __int64 v10; // r14
-  _QWORD *v11; // r13
+  ULONG_PTR v10; // r14
+  unsigned __int16 *v11; // r13
   __int64 v12; // rax
   signed __int64 v13; // rcx
   signed __int64 v14; // rsi
@@ -73,7 +73,7 @@ void __fastcall MmDeleteKernelStackEx(ULONG_PTR a1, int a2, __int64 a3)
   _DWORD *v49; // r8
   int v50; // eax
   __int64 v51; // [rsp+30h] [rbp-58h] BYREF
-  _QWORD *v52; // [rsp+38h] [rbp-50h]
+  unsigned __int16 *v52; // [rsp+38h] [rbp-50h]
   __int64 v53; // [rsp+40h] [rbp-48h]
   int v54; // [rsp+90h] [rbp+8h] BYREF
   int v55; // [rsp+98h] [rbp+10h]
@@ -94,7 +94,7 @@ void __fastcall MmDeleteKernelStackEx(ULONG_PTR a1, int a2, __int64 a3)
   {
     v7 = (unsigned __int8)byte_140C6857C;
   }
-  if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 && (a2 & 2) != 0 )
+  if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 && (a2 & 2) != 0 )
   {
     MiLogKernelStackEvent(a1 - (v7 << 12), v7, 0);
   }
@@ -123,11 +123,11 @@ void __fastcall MmDeleteKernelStackEx(ULONG_PTR a1, int a2, __int64 a3)
   v10 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000008LL;
   if ( a3 )
   {
-    v11 = *(_QWORD **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(*(_QWORD *)(a3 + 544) + 1838LL));
+    v11 = *(unsigned __int16 **)(qword_140C67488 + 8LL * a3->Process[1].IdealProcessor[25]);
   }
   else
   {
-    v11 = &MiSystemPartition;
+    v11 = MiSystemPartition;
   }
   v52 = v11;
   if ( v6 )
@@ -172,7 +172,7 @@ void __fastcall MmDeleteKernelStackEx(ULONG_PTR a1, int a2, __int64 a3)
 LABEL_32:
     for ( i = (unsigned int)v15; ; i = 0LL )
     {
-      v26 = (int *)(v11[2] + 32 * (794LL * v16 + i + 725));
+      v26 = (int *)(*((_QWORD *)v11 + 2) + 32 * (794LL * v16 + i + 725));
       if ( *(unsigned __int16 *)v26 < v26[4] )
       {
         break;
@@ -217,7 +217,7 @@ LABEL_32:
           v49[5] &= v50;
           if ( v37 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -236,7 +236,7 @@ LABEL_32:
         v45[5] &= v46;
         if ( v37 )
         {
-          KiRemoveSystemWorkPriorityKick(v44);
+          KiRemoveSystemWorkPriorityKick((__int64)v44);
         }
       }
     }
@@ -290,7 +290,7 @@ LABEL_49:
         v35[5] &= v36;
         if ( v37 )
         {
-          KiRemoveSystemWorkPriorityKick(v34);
+          KiRemoveSystemWorkPriorityKick((__int64)v34);
         }
       }
     }
@@ -324,7 +324,7 @@ LABEL_49:
       v41[5] &= v42;
       if ( v37 )
       {
-        KiRemoveSystemWorkPriorityKick(v40);
+        KiRemoveSystemWorkPriorityKick((__int64)v40);
       }
     }
   }
@@ -332,7 +332,7 @@ LABEL_49:
   if ( v19 != -32LL
     || (v20 = KeGetCurrentPrcb(), LODWORD(v15) = 1, v20->SchedulerSubNode->Affinity.Reserved[0] != v16)
     || v20->CachedStack
-    || v11 != (_QWORD *)&MiSystemPartition
+    || v11 != MiSystemPartition
     || (v21 = (__int64)(v10 << 25) >> 16,
         *(_QWORD *)(v21 + 4064) = qword_140C69990 ^ v21,
         *(_DWORD *)(v21 + 4088) = 1,

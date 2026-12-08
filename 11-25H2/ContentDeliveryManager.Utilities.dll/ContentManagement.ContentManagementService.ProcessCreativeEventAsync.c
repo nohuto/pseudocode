@@ -146,7 +146,7 @@ LABEL_14:
     v17 = v33;
   }
   v55 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v55);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v55);
   v19 = string;
   StringRawBuffer = (ContentManagement *)WindowsGetStringRawBuffer(string, 0LL);
   EventCacheIfNeeded = ContentManagement::GetEventCacheIfNeeded(StringRawBuffer, (unsigned __int16 *)&v55, v21);
@@ -158,7 +158,7 @@ LABEL_14:
       354LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
       (const char *)(unsigned int)EventCacheIfNeeded);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v55);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v55);
     goto LABEL_14;
   }
   v23 = a7;
@@ -219,7 +219,7 @@ LABEL_14:
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v55);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v55);
   Windows::Internal::String::~String(&v33);
   Windows::Internal::String::~String(&v31);
   Windows::Internal::String::~String(&string);

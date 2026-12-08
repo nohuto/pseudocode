@@ -56,7 +56,7 @@ void __fastcall LdrpLogEtwDllSearchResults(int a1, __int64 a2)
     *((_DWORD *)Heap + 9) = *(_DWORD *)(*(_QWORD *)(a2 + 16) + 24LL);
     *((_DWORD *)Heap + 10) = a1;
     *((_DWORD *)Heap + 11) = *(_DWORD *)(a2 + 36);
-    LdrpEventAddUnicodeString(a2, (_WORD *)Heap + 24, 0x214u, (int *)&v29);
+    LdrpEventAddUnicodeString((_UNICODE_STRING *)a2, (_WORD *)Heap + 24, 0x214u, (int *)&v29);
     v7 = v29;
     v8 = (_BYTE *)(&SharedUserData + 900);
     v9 = RtlGetCurrentServiceSessionId() ? (char *)NtCurrentPeb()->SharedData + 554 : (_BYTE *)(&SharedUserData + 900);
@@ -77,17 +77,17 @@ void __fastcall LdrpLogEtwDllSearchResults(int a1, __int64 a2)
         v16 = v14 + 36;
         *((_DWORD *)v14 + 8) = a1;
         *((_WORD *)v14 + 3) = 5333;
-        LdrpEventAddUnicodeString((__int64)&UnicodeString, (_WORD *)v14 + 18, 0xC78u, (int *)&v29);
+        LdrpEventAddUnicodeString(&UnicodeString, (_WORD *)v14 + 18, 0xC78u, (int *)&v29);
         v17 = 3192 - v29;
         v18 = v29 + 4;
         v19 = &v16[2 * ((unsigned __int64)v29 >> 1)];
-        LdrpEventAddUnicodeString((__int64)&v26, v19, 3192 - v29, (int *)&v29);
+        LdrpEventAddUnicodeString(&v26, v19, 3192 - v29, (int *)&v29);
         v20 = v17 - v29;
         v21 = v29 + v18;
         v22 = &v19[2 * ((unsigned __int64)v29 >> 1)];
-        LdrpEventAddUnicodeString((__int64)&v28, v22, v20, (int *)&v29);
+        LdrpEventAddUnicodeString(&v28, v22, v20, (int *)&v29);
         v23 = v29 + v21;
-        LdrpEventAddUnicodeString((__int64)&v27, &v22[2 * ((unsigned __int64)v29 >> 1)], v20 - v29, (int *)&v29);
+        LdrpEventAddUnicodeString(&v27, &v22[2 * ((unsigned __int64)v29 >> 1)], v20 - v29, (int *)&v29);
         v24 = v29 + v23;
         if ( RtlGetCurrentServiceSessionId() )
         {

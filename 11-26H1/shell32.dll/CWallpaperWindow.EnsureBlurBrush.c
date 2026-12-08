@@ -39,20 +39,20 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
   __int64 v8; // rbx
   void (__fastcall ***v9)(_QWORD, void *, _QWORD); // rcx
   __int64 v10; // rdx
-  void (__fastcall ***v11)(_QWORD, void *, __int64 *); // rcx
+  void (__fastcall ***v11)(_QWORD, void *, struct IUnknown *); // rcx
   __int64 v12; // rbx
   __int64 *v13; // rax
   __int64 *v14; // rax
-  void (__fastcall ***v15)(_QWORD, void *, __int64 *); // [rsp+20h] [rbp-58h] BYREF
+  void (__fastcall ***v15)(_QWORD, void *, struct IUnknown *); // [rsp+20h] [rbp-58h] BYREF
   __int64 v16; // [rsp+28h] [rbp-50h] BYREF
   __int64 v17; // [rsp+30h] [rbp-48h] BYREF
   __int64 v18[4]; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v19; // [rsp+58h] [rbp-20h] BYREF
-  void (__fastcall ***v20)(_QWORD, void *, __int64 *); // [rsp+60h] [rbp-18h] BYREF
+  struct IUnknown v19; // [rsp+58h] [rbp-20h] BYREF
+  void (__fastcall ***v20)(_QWORD, void *, struct IUnknown *); // [rsp+60h] [rbp-18h] BYREF
 
   v20 = 0LL;
   v2 = 1;
-  LODWORD(v19) = 1;
+  LODWORD(v19.lpVtbl) = 1;
   v3 = (__int64 *)((char *)this + 136);
   v4 = (char *)this + 64;
   if ( !winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 17, &v20)
@@ -96,7 +96,7 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v20);
     CWallpaperWindow::UpdateBlurSize(this);
     CreateCompositionEffect<winrt::Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect,Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect>(&v20);
-    LODWORD(v19) = 0;
+    LODWORD(v19.lpVtbl) = 0;
     winrt::impl::consume_Microsoft_Internal_UI_Composition_Effects_IGaussianBlurEffect<winrt::Microsoft::Internal::UI::Composition::Effects::IGaussianBlurEffect>::Optimization(
       (__int64 *)&v20,
       (unsigned int *)&v19);
@@ -105,10 +105,10 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
       (__int64 *)&v20,
       v10);
     winrt::param::hstring::hstring((winrt::param::hstring *)v18, L"source");
-    v11 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))winrt::Windows::UI::Composition::CompositionEffectSourceParameter::CompositionEffectSourceParameter(
-                                                                (winrt::Windows::UI::Composition::CompositionEffectSourceParameter *)&v16,
-                                                                (const struct winrt::param::hstring *)v18);
-    v19 = 0LL;
+    v11 = *(void (__fastcall ****)(_QWORD, void *, struct IUnknown *))winrt::Windows::UI::Composition::CompositionEffectSourceParameter::CompositionEffectSourceParameter(
+                                                                        (winrt::Windows::UI::Composition::CompositionEffectSourceParameter *)&v16,
+                                                                        (const struct winrt::param::hstring *)v18);
+    v19.lpVtbl = 0LL;
     if ( v11 )
     {
       (**v11)(v11, &winrt::impl::guid_v<winrt::Windows::Graphics::Effects::IGraphicsEffectSource>, &v19);
@@ -119,7 +119,7 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v19);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v16);
     v12 = *((_QWORD *)this + 8);
-    v19 = 0LL;
+    v19.lpVtbl = 0LL;
     if ( v20 )
     {
       (**v20)(v20, &winrt::impl::guid_v<winrt::Windows::Graphics::Effects::IGraphicsEffect>, &v19);
@@ -127,7 +127,7 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
     v13 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateEffectFactory(
             (__int64 **)(v12 + 16),
             &v17,
-            &v19);
+            (__int64 *)&v19);
     v14 = winrt::impl::consume_Windows_UI_Composition_ICompositionCapabilitiesStatics<winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics>::GetForCurrentView(
             v13,
             &v16);
@@ -135,7 +135,7 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v16);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v17);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v19);
-    v19 = 0LL;
+    v19.lpVtbl = 0LL;
     if ( v15 )
     {
       (**v15)(v15, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionBrush>, &v19);
@@ -144,7 +144,7 @@ void __fastcall CWallpaperWindow::EnsureBlurBrush(CWallpaperWindow *this)
     winrt::impl::consume_Windows_UI_Composition_ICompositionEffectBrush<winrt::Windows::UI::Composition::ICompositionEffectBrush>::SetSourceParameter(
       (__int64 **)v3,
       v18,
-      &v19);
+      (__int64 *)&v19);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v19);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v20);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v15);

@@ -66,7 +66,7 @@ __int64 __fastcall ndisPnPIrpSurpriseRemoval(
       a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
     }
     a2->SurpriseRemovalWorkItem.Workitem.Parameter = &a2->SurpriseRemovalWorkItem;
-    a2->SurpriseRemovalWorkItem.Workitem.WorkerRoutine = ndisQueuedPnPIrpSurpriseRemoval;
+    a2->SurpriseRemovalWorkItem.Workitem.WorkerRoutine = (void (__fastcall *)(void *))ndisQueuedPnPIrpSurpriseRemoval;
     a2->SurpriseRemovalWorkItem.Workitem.List.Flink = 0LL;
     a2->SurpriseRemovalWorkItem.Irp = a3;
     ExQueueWorkItem(&a2->SurpriseRemovalWorkItem.Workitem, CustomPriorityWorkQueue|RealTimeWorkQueue|0x8);

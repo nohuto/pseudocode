@@ -10,12 +10,18 @@
  *     RtlCopyVolatileMemory
  */
 
-__int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, char *a6)
+__int64 __fastcall KiSelectIdleProcessor(
+        struct _KAFFINITY_EX *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        char *a6)
 {
   __int64 v6; // r13
   __int64 v7; // r15
   __int64 v11; // rax
-  __int64 v12; // rcx
+  unsigned __int64 v12; // rcx
   unsigned __int64 v13; // rsi
   unsigned __int64 v14; // rbx
   __int64 v15; // r8
@@ -24,7 +30,7 @@ __int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __in
   __int64 v18; // rdx
   unsigned __int8 v20; // r9
   __int64 v21; // r10
-  __int64 v22; // r9
+  unsigned __int64 v22; // r9
   unsigned __int64 v23; // r11
   unsigned __int64 v24; // r9
   __int64 v25; // rax
@@ -44,13 +50,13 @@ __int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __in
     goto LABEL_2;
   }
   v21 = *(unsigned __int16 *)(a4 + 136);
-  if ( (unsigned __int16)v21 >= *a1 )
+  if ( (unsigned __int16)v21 >= a1->Count )
   {
     v22 = 0LL;
   }
   else
   {
-    v22 = *(_QWORD *)&a1[4 * v21 + 4];
+    v22 = a1->Bitmap[v21];
   }
   v23 = *(_QWORD *)(a4 + 128);
   v24 = v23 & v22;
@@ -67,13 +73,13 @@ __int64 __fastcall KiSelectIdleProcessor(_WORD *a1, __int64 a2, __int64 a3, __in
 LABEL_2:
     memset_0(Destination, 0, sizeof(Destination));
     v11 = *(unsigned __int16 *)(a4 + 136);
-    if ( (unsigned __int16)v11 >= *a1 )
+    if ( (unsigned __int16)v11 >= a1->Count )
     {
       v12 = 0LL;
     }
     else
     {
-      v12 = *(_QWORD *)&a1[4 * v11 + 4];
+      v12 = a1->Bitmap[v11];
     }
     v13 = *(_QWORD *)(a4 + 8);
     v14 = v12 & v13 & *(_QWORD *)(a4 + 8LL * *((int *)a6 + 1) + 16);

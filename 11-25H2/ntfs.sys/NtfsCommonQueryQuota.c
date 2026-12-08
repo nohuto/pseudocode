@@ -21,7 +21,7 @@
 __int64 __fastcall NtfsCommonQueryQuota(_LIST_ENTRY *a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // r12
-  __int64 FileObject; // rdx
+  _FILE_OBJECT *FileObject; // rdx
   SIZE_T Length; // rdi
   unsigned int *QuadPart; // r15
   ULONG EaLength; // r13d
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsCommonQueryQuota(_LIST_ENTRY *a1, _IRP *a2)
   P = 0LL;
   v22 = 0;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  FileObject = (__int64)CurrentStackLocation->FileObject;
+  FileObject = CurrentStackLocation->FileObject;
   Length = CurrentStackLocation->Parameters.Read.Length;
   v26 = CurrentStackLocation->Parameters.Read.Length;
   QuadPart = (unsigned int *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
@@ -127,7 +127,7 @@ LABEL_45:
         v24 = Flags & 2;
         LOBYTE(v34) = (Flags & 2) != 0;
         LOBYTE(v35) = Flags & 4;
-        PoolWithTag = (unsigned int *)NtfsMapUserBuffer((__int64)a2, 16);
+        PoolWithTag = (unsigned int *)NtfsMapUserBuffer(a2, 16);
         v29 = PoolWithTag;
         v14 = PoolWithTag;
         v30 = PoolWithTag;

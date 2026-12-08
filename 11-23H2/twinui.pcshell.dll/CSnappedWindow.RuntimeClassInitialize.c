@@ -40,7 +40,7 @@ __int64 __fastcall CSnappedWindow::RuntimeClassInitialize(
 
   v6 = (__int64 (__fastcall ****)(ApplicationViewHelpers *, GUID *, __int64 *))((char *)this + 32);
   Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)this + 4, (__int64)a3);
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 3, (__int64)a2);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 3, (__int64)a2);
   v7 = 0;
   v19 = 0LL;
   v8 = *(int (__fastcall **)(struct IApplicationView *, __int64 *))(*(_QWORD *)a3 + 264LL);

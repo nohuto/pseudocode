@@ -150,7 +150,7 @@ LABEL_16:
   *v10 = v3;
 LABEL_17:
   PopIrpLockThread = 0LL;
-  result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (unsigned int)KxReleaseQueuedSpinLock(&LockHandle);
   v14 = (unsigned int)KiIrqlFlags;
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
@@ -169,15 +169,15 @@ LABEL_17:
       SchedulerAssist[5] &= result;
       if ( v24 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
   if ( v3 )
   {
-    PopDiagTraceIrpStart(v14, (__int64)v3);
-    PopEnableIrpWatchdog((__int64)v3);
+    PopDiagTraceIrpStart(v14, v3);
+    PopEnableIrpWatchdog(v3);
     return IofCallDriver(v7, v3);
   }
   return result;

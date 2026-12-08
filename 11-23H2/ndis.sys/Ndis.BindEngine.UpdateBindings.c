@@ -58,7 +58,7 @@ void __fastcall Ndis::BindEngine::UpdateBindings(Ndis::BindEngine *this, struct 
     {
       ndisSelectiveSuspendStop(m_miniport, 8);
     }
-    if ( !Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire((__int64)&m_miniport->MiniportOwner, 2) )
+    if ( !Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire(&m_miniport->MiniportOwner, 2) )
     {
       v6 = 1;
       m_miniport->PmInterruptedByPnp = 1;
@@ -68,7 +68,7 @@ void __fastcall Ndis::BindEngine::UpdateBindings(Ndis::BindEngine *this, struct 
       }
       if ( !m_miniport->DoNotBlockOnMiniportLock )
       {
-        Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire((__int64)&m_miniport->MiniportOwner, 2);
+        Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(&m_miniport->MiniportOwner, 2);
       }
     }
     do

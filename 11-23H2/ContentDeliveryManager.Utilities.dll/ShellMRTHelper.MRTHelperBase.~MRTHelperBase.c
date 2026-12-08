@@ -13,7 +13,7 @@ void __fastcall ShellMRTHelper::MRTHelperBase::~MRTHelperBase(ShellMRTHelper::MR
 {
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 72);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 48);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 2);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 1);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 16));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 8));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)this);
 }

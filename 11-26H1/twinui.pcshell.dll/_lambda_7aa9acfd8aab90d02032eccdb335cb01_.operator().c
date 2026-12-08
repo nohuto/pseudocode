@@ -24,7 +24,7 @@ __int64 __fastcall _lambda_7aa9acfd8aab90d02032eccdb335cb01_::operator()(__int64
   _DWORD v10[2]; // [rsp+30h] [rbp-10h] BYREF
   __int64 v11; // [rsp+38h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
-  __int64 v13; // [rsp+70h] [rbp+30h] BYREF
+  struct IUnknown v13; // [rsp+70h] [rbp+30h] BYREF
   unsigned int v14; // [rsp+78h] [rbp+38h] BYREF
   __int64 v15; // [rsp+80h] [rbp+40h] BYREF
 
@@ -33,7 +33,7 @@ __int64 __fastcall _lambda_7aa9acfd8aab90d02032eccdb335cb01_::operator()(__int64
   v3 = v2;
   if ( v2 >= 0 )
   {
-    LOBYTE(v13) = 0;
+    LOBYTE(v13.lpVtbl) = 0;
     winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
       &v15,
       (__int64)&v13);
@@ -43,15 +43,15 @@ __int64 __fastcall _lambda_7aa9acfd8aab90d02032eccdb335cb01_::operator()(__int64
       a1 + 16);
     for ( i = 0; i < v14; ++i )
     {
-      v13 = 0LL;
+      v13.lpVtbl = 0LL;
       v7 = *(_QWORD *)(a1 + 8);
       v8 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v7 + 32LL);
       v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v13);
       if ( v8(v7, i, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade, v9) >= 0 )
       {
-        (*(void (__fastcall **)(__int64, __int64, _QWORD, _QWORD))a1)(v13, v11, v10[1], v10[0]);
+        (*(void (__fastcall **)(IUnknownVtbl *, __int64, _QWORD, _QWORD))a1)(v13.lpVtbl, v11, v10[1], v10[0]);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
     }
     return 0LL;
   }

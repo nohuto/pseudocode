@@ -1146,7 +1146,7 @@ ndisStackExpansionDpc	0x76230	.text	ndisStackExpansionDpc.c	3f1d6a5bc82374e3
 ?ndisPnPAddDevice@@YAJPEAU_DRIVER_OBJECT@@PEAU_DEVICE_OBJECT@@PEAXPEAPEAX@Z	0x76300	.text	ndisPnPAddDevice.c	19ec0c44ff197f78
 ?ndisOidPreSetPortAuthentication@@YAEPEAU_NDIS_REQ_TRACKER@@@Z	0x76740	.text	ndisOidPreSetPortAuthentication.c	b2aa533d6458691a
 ?ndisCreateNdisSupportedOidList@@YAHPEAU_NDIS_MINIPORT_BLOCK@@@Z	0x76B00	.text	ndisCreateNdisSupportedOidList.c	3e0830d4542f3e21
-?ndisMDummyReceiveNetBufferLists@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x76D70	.text	ndisMDummyReceiveNetBufferLists.c	81f581e30f7988f5
+?ndisMDummyReceiveNetBufferLists@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x76D70	.text	ndisMDummyReceiveNetBufferLists.c	2e5b591d65ef26c1
 ?ndisFreePacketPoolInternal@@YAXPEAXE@Z	0x76DF0	.text	ndisFreePacketPoolInternal.c	767fef375ef0da18
 WPP_RECORDER_SF_qq_guid_qd	0x76F50	.text	WPP_RECORDER_SF_qq_guid_qd.c	94f9232c6f8572db
 NdisRegisterDeviceEx	0x770A0	.text	NdisRegisterDeviceEx.c	4dbfae65e98d2597
@@ -1620,8 +1620,8 @@ NdisIMCancelInitializeDeviceInstance	0x97230	.text	NdisIMCancelInitializeDeviceI
 NdisIMGetBindingContext	0x97300	.text	NdisIMGetBindingContext.c	5fb045f090bca088
 NdisIMInitializeDeviceInstance	0x973B0	.text	NdisIMInitializeDeviceInstance.c	64ca40068d5adb02
 NdisIMInitializeDeviceInstanceEx	0x973D0	.text	NdisIMInitializeDeviceInstanceEx.c	17a1853fdacd75d0
-NdisIMVBusDeviceAdd	0x975C0	.text	NdisIMVBusDeviceAdd.c	3f38b9662339f8b6
-NdisIMVBusDeviceRemove	0x976E0	.text	NdisIMVBusDeviceRemove.c	826a59b2998a0539
+NdisIMVBusDeviceAdd	0x975C0	.text	NdisIMVBusDeviceAdd.c	ed66f8ffafc019a3
+NdisIMVBusDeviceRemove	0x976E0	.text	NdisIMVBusDeviceRemove.c	94482bdf31f38ea9
 WPP_RECORDER_SF_qZq	0x977FC	.text	WPP_RECORDER_SF_qZq.c	396ba42fabdb486d
 _lambda_f57a5082c6497a0052959e1defd60ec1_::_lambda_invoker_cdecl_	0x97970	.text	_lambda_f57a5082c6497a0052959e1defd60ec1_._lambda_invoker_cdecl_.c	c2beac8a7f663555
 _lambda_a9dd5264e0189848e9a848b082d8b6a6_::_lambda_invoker_cdecl_	0x979A0	.text	_lambda_a9dd5264e0189848e9a848b082d8b6a6_._lambda_invoker_cdecl_.c	1d440d617b0ee5a2
@@ -1641,7 +1641,7 @@ ndisFIndicateNicSwitchCapabilitiesChange	0x980C4	.text	ndisFIndicateNicSwitchCap
 ndisFIndicateReceiveFilterCapabilitiesChange	0x98238	.text	ndisFIndicateReceiveFilterCapabilitiesChange.c	771e26fdcffbeda3
 ndisFIndicateSriovCapabilitiesChange	0x983A8	.text	ndisFIndicateSriovCapabilitiesChange.c	94c6973d9420c80d
 ?ndisFInvokeCancelOidRequest@@YAXPEAU_NDIS_FILTER_BLOCK@@PEAX@Z	0x98528	.text	ndisFInvokeCancelOidRequest.c	b00a470757de91ff
-?ndisFakeFilterReceiveHandler@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x985F0	.text	ndisFakeFilterReceiveHandler.c	1ba96842e7bdc7ad
+?ndisFakeFilterReceiveHandler@@YAXPEAXPEAU_NET_BUFFER_LIST@@KKK@Z	0x985F0	.text	ndisFakeFilterReceiveHandler.c	2a7c6e6bf8c5286c
 ?ndisFakeFilterSendHandler@@YAXPEAXPEAU_NET_BUFFER_LIST@@KK@Z	0x986D0	.text	ndisFakeFilterSendHandler.c	f393b5afbdd3cc7f
 ?ndisFilterCancelSendNetBufferListsInternal@@YAXPEAX@Z	0x987C0	.text	ndisFilterCancelSendNetBufferListsInternal.c	977db773c3dd57e3
 ?ndisSetAllFilterDefaultParameters@@YAHPEBU_UNICODE_STRING@@00E@Z	0x987EC	.text	ndisSetAllFilterDefaultParameters.c	996899af5814b544
@@ -3074,7 +3074,7 @@ WppTraceCallback	0x149E40	PAGE	WppTraceCallback.c	f7915f308cab89be
 ?ndisDriverVerifierNdisFlagEnabled@@YA_NXZ	0x14A0EC	PAGE	ndisDriverVerifierNdisFlagEnabled.c	3ebafbbe3f7a67de
 _lambda_9290c0fce5c4450c26ce3c7312f90185_::_lambda_invoker_cdecl_	0x14A130	PAGE	_lambda_9290c0fce5c4450c26ce3c7312f90185_._lambda_invoker_cdecl_.c	8f3241849cd0b2d5
 _lambda_ecdb32753e2b7a1d37d87608ec168c64_::_lambda_invoker_cdecl_	0x14A170	PAGE	_lambda_ecdb32753e2b7a1d37d87608ec168c64_._lambda_invoker_cdecl_.c	0fcd0271c91534c7
-?ndisVBusDetachComplete@@YAXPEAX@Z	0x14A1C0	PAGE	ndisVBusDetachComplete.c	b68109435210e4a8
+?ndisVBusDetachComplete@@YAXPEAX@Z	0x14A1C0	PAGE	ndisVBusDetachComplete.c	34ae7d170d8c64ec
 ?ndisVBusNmrClientAttachProvider@@YAJPEAX0PEBU_NPI_REGISTRATION_INSTANCE@@@Z	0x14A220	PAGE	ndisVBusNmrClientAttachProvider.c	8d62c2b6feab4e0a
 ?ReportTimeout@NdisWatchdogState@@QEAAXXZ	0x14A334	PAGE	NdisWatchdogState.ReportTimeout.c	4bff725926f1164a
 ?ndisDisarmWatchdog@@YAXPEAUNDISWATCHDOG__@@@Z	0x14A3D0	PAGE	ndisDisarmWatchdog.c	d789e01d2fb06ec3
@@ -3536,7 +3536,7 @@ ndisIfSetFilterIfInfoInRegistry	0x16B7D0	PAGE	ndisIfSetFilterIfInfoInRegistry.c	
 ?ndisEnumerateFilterInstances@@YA_NPEAU_NDIS_MINIPORT_BLOCK@@AEAV?$KArray@E$00@Rtl@@@Z	0x16B970	PAGE	ndisEnumerateFilterInstances.c	2ad54a0face9c026
 ?ndisFInvokeDevicePnPEventNotify@@_Y2PAGE@@AXPEAU_NDIS_FILTER_BLOCK@@PEAU_NET_DEVICE_PNP_EVENT@@@Z	0x16BA60	PAGE	ndisFInvokeDevicePnPEventNotify.c	a5156e3ba0830bda
 ?ndisIfCreateInterface@@YAJPEAU_NDIS_IF_NETWORK_BLOCK@@EPEAU_NDIS_NSI_COMPARTMENT_RW@@PEBT_NET_LUID_LH@@PEBU_GUID@@PEBUNdisNetworkInterfacePersistedState@@PEAU_NDIS_FILTER_BLOCK@@W4NdisIfBlockSource@@@Z	0x16BB40	PAGE	ndisIfCreateInterface.c	b5c44df10cc3471e
-ndisPublishSleepStudyNicAutoPowerSaverCustomData	0x16BFB0	PAGE	ndisPublishSleepStudyNicAutoPowerSaverCustomData.c	1eb29e0f0fd4566d
+ndisPublishSleepStudyNicAutoPowerSaverCustomData	0x16BFB0	PAGE	ndisPublishSleepStudyNicAutoPowerSaverCustomData.c	38f12995c978fc34
 ?ndisPublishSleepStudyCustomDataCsTraffic@@YAX_KPEBU_GUID@@PEAU_NDIS_MINIPORT_CS_TRAFFIC_STATS@@2@Z	0x16C110	PAGE	ndisPublishSleepStudyCustomDataCsTraffic.c	b4876d35f1892e5d
 ?ndisPublishSleepStudyCustomData@@YAX_KPEBU_GUID@@PEB_W0@Z	0x16C200	PAGE	ndisPublishSleepStudyCustomData.c	5f525390b55bbe29
 ?ndisFInvokeRestart@@YAHPEAU_NDIS_FILTER_BLOCK@@PEAU_NDIS_FILTER_RESTART_PARAMETERS@@@Z	0x16C390	PAGE	ndisFInvokeRestart.c	c7f6826492d6a9ed

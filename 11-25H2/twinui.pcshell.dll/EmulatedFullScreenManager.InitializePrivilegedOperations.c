@@ -8,7 +8,7 @@
 
 __int64 __fastcall EmulatedFullScreenManager::InitializePrivilegedOperations(
         EmulatedFullScreenManager *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IUnknown *a3)
 {
   return InitializePrivilegedOperationsHelper<Microsoft::WRL::ComPtr<IPrivilegedPresentationOperations>,>(

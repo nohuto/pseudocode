@@ -12,9 +12,9 @@
  *     WfpReleaseSmallReadLock
  */
 
-__int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int16 *a2, int a3, __int64 *a4, _BYTE *a5)
+__int64 __fastcall WfpQueryRealNextHopInterface(int a1, IN6_ADDR *a2, int a3, __int64 *a4, _LOCK_STATE_EX *a5)
 {
-  __int16 v5; // r12
+  USHORT v5; // r12
   int v10; // ebx
   BOOLEAN v11; // r15
   __int64 v12; // rcx
@@ -22,10 +22,10 @@ __int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int16 *a2, int a3, __i
   PVOID *i; // rdx
   _OWORD v16[5]; // [rsp+20h] [rbp-58h] BYREF
 
-  v5 = *a2;
+  v5 = a2->u.Word[0];
   memset(v16, 0, 32);
   v10 = 0;
-  v11 = IN6_IS_ADDR_ISATAP((const IN6_ADDR *)a2);
+  v11 = IN6_IS_ADDR_ISATAP(a2);
   WfpAcquireSmallReadLock(v12, (__int64)v16);
   for ( i = (PVOID *)gWfpNexthopIfMap; i != &gWfpNexthopIfMap; i = (PVOID *)*i )
   {
@@ -35,7 +35,7 @@ __int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int16 *a2, int a3, __i
       {
         continue;
       }
-      if ( *((_DWORD *)i + 5) == *(_DWORD *)(a2 + 1) )
+      if ( *((_DWORD *)i + 5) == *(_DWORD *)&a2->u.Word[1] )
       {
         goto LABEL_10;
       }
@@ -43,8 +43,8 @@ __int64 __fastcall WfpQueryRealNextHopInterface(int a1, __int16 *a2, int a3, __i
     if ( a1 == 13
       && v11
       && *((_DWORD *)i + 4) == 13
-      && *(PVOID *)((char *)i + 28) == *((PVOID *)a2 + 1)
-      && *(PVOID *)((char *)i + 20) == *(PVOID *)a2
+      && *(PVOID *)((char *)i + 28) == *(PVOID *)&a2->u.Word[4]
+      && *(PVOID *)((char *)i + 20) == *(PVOID *)a2->u.Byte
       && *((_DWORD *)i + 9) == a3 )
     {
 LABEL_10:
@@ -56,7 +56,7 @@ LABEL_10:
         __fastfail(0xEu);
       }
       LOBYTE(v13) = *((_BYTE *)i + 48);
-      *a5 = v13;
+      a5->OldIrql = v13;
       break;
     }
   }

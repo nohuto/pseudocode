@@ -49,10 +49,11 @@ void __fastcall CPenProcess::CreateWatchDogThread(CPenProcess *this)
         *((_QWORD *)this + 141) = Thread;
         if ( !Thread )
         {
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x26u,
               (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
               "PENSERVICE_CPenProcess::CreateWatchDogThread");

@@ -31,8 +31,8 @@ __int64 __fastcall Fl48pReceiveArpPackets(__int64 a1, __int64 *a2, unsigned __in
   char *v18; // r12
   __int16 v19; // cx
   __int64 v20; // r13
-  __int64 v21; // rax
-  __int64 v23; // r15
+  __int64 *v21; // rax
+  __int64 *v23; // r15
   int v24; // eax
   UINT AlignOffset[2]; // [rsp+20h] [rbp-E8h]
   __int64 *v27; // [rsp+58h] [rbp-B0h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall Fl48pReceiveArpPackets(__int64 a1, __int64 *a2, unsigned __in
       if ( DataLength < v9 )
       {
         FlpLogPacketDiscardWithType(a1, (__int64)v27, 1LL, 1, 4, DataLength, 7u, -536854521);
-        v21 = (__int64)v27;
+        v21 = v27;
       }
       else
       {
@@ -99,7 +99,7 @@ __int64 __fastcall Fl48pReceiveArpPackets(__int64 a1, __int64 *a2, unsigned __in
               *(UINT **)AlignOffset,
               &v27);
           }
-          v21 = (__int64)v27;
+          v21 = v27;
           v11 = a1 + 152;
           if ( !v27 )
           {
@@ -108,7 +108,7 @@ __int64 __fastcall Fl48pReceiveArpPackets(__int64 a1, __int64 *a2, unsigned __in
         }
         else
         {
-          v23 = (__int64)v27;
+          v23 = v27;
           if ( unk_140236826 < 0 )
           {
             McTemplateK0qqqqqq_EtwWriteTransfer(
@@ -125,12 +125,12 @@ __int64 __fastcall Fl48pReceiveArpPackets(__int64 a1, __int64 *a2, unsigned __in
           if ( v23 && byte_140231D10 && (*(_DWORD *)(a1 + 208) & 2) != 0 )
           {
             v24 = FlpDiscardToPktMonDropReason(13);
-            PktMonClientNblDrop(v11, v23, 7u, 0LL, 1, 1u, v24, -536854521);
+            PktMonClientNblDrop(v11, (__int64)v23, 7u, 0LL, 1, 1u, v24, -536854521);
           }
-          v21 = (__int64)v27;
+          v21 = v27;
         }
       }
-      *v10 = v21;
+      *v10 = (__int64)v21;
       v10 = v27;
 LABEL_12:
       v9 = v28;

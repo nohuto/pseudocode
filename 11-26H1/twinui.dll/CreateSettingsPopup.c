@@ -9,15 +9,15 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _EVENT_DATA_DESCRIPTOR *a3)
 {
   HRESULT v6; // ebx
   LPVOID v7; // rbx
-  __int64 (__fastcall *v8)(LPVOID, _QWORD, __int64 *); // rdi
-  __int64 v10; // [rsp+70h] [rbp+40h] BYREF
+  __int64 (__fastcall *v8)(LPVOID, _QWORD, ULONGLONG *); // rdi
+  ULONGLONG v10; // [rsp+70h] [rbp+40h] BYREF
   LPVOID ppv; // [rsp+78h] [rbp+48h] BYREF
 
-  *a3 = 0LL;
+  a3->Ptr = 0LL;
   v10 = 0LL;
   ppv = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
@@ -28,22 +28,22 @@ __int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _QWORD *a3)
     if ( v6 >= 0 )
     {
       v7 = ppv;
-      v8 = *(__int64 (__fastcall **)(LPVOID, _QWORD, __int64 *))(*(_QWORD *)ppv + 88LL);
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v10);
+      v8 = *(__int64 (__fastcall **)(LPVOID, _QWORD, ULONGLONG *))(*(_QWORD *)ppv + 88LL);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);
       v6 = v8(v7, 0LL, &v10);
       if ( v6 >= 0 )
       {
         if ( a1 )
         {
-          (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v10 + 32LL))(v10, a1);
+          (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v10 + 32LL))(v10, a1);
         }
-        (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v10 + 144LL))(v10, a2);
-        *a3 = v10;
+        (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v10 + 144LL))(v10, a2);
+        a3->Ptr = v10;
         v10 = 0LL;
       }
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);
   return (unsigned int)v6;
 }

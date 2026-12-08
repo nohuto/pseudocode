@@ -6,18 +6,18 @@
  *     memmove
  */
 
-__int64 __fastcall PortQueryInterfaceFdoQdr(__int64 a1, __int64 a2, int *a3)
+__int64 __fastcall PortQueryInterfaceFdoQdr(__int64 a1, _IRP *a2, int *a3)
 {
-  __int64 v3; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v4; // ebx
-  unsigned __int16 *v6; // r10
+  unsigned __int16 *QuadPart; // r10
   int v7; // r8d
-  _DWORD *v8; // rcx
+  int *v8; // rcx
 
-  v3 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = 0;
-  v6 = *(unsigned __int16 **)(v3 + 24);
-  if ( !v6 )
+  QuadPart = (unsigned __int16 *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+  if ( !QuadPart )
   {
     return (unsigned int)-1073741811;
   }
@@ -25,13 +25,13 @@ __int64 __fastcall PortQueryInterfaceFdoQdr(__int64 a1, __int64 a2, int *a3)
   {
     return (unsigned int)-1073741670;
   }
-  if ( *(_WORD *)(v3 + 16) < 0x18u )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x18u )
   {
     return (unsigned int)-1073741811;
   }
   v7 = *a3;
-  v8 = v6 + 4;
-  if ( *v6 < (unsigned int)(8 * v7 + 16) )
+  v8 = (int *)(QuadPart + 4);
+  if ( *QuadPart < (unsigned int)(8 * v7 + 16) )
   {
     *v8 = v7;
     return (unsigned int)-2147483643;

@@ -30,21 +30,20 @@ __int64 __fastcall MiValidatePagefilePageHash(__int64 a1)
   unsigned int v14; // eax
   unsigned __int64 v15; // rdx
   __int64 v16; // r10
-  __int64 v17; // rdx
-  unsigned int v19; // [rsp+20h] [rbp-178h] BYREF
-  __int64 v20; // [rsp+28h] [rbp-170h]
-  unsigned __int64 v21; // [rsp+30h] [rbp-168h]
-  __int128 v22[16]; // [rsp+40h] [rbp-158h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+20h] [rbp-178h] BYREF
+  __int64 v19; // [rsp+28h] [rbp-170h]
+  unsigned __int64 v20; // [rsp+30h] [rbp-168h]
+  __int128 v21[16]; // [rsp+40h] [rbp-158h] BYREF
 
   v1 = (__int64 *)(a1 + 320);
   v2 = (*(_DWORD *)(a1 + 304) + *(_DWORD *)(a1 + 316)) & 0xFFF;
   v3 = *(_QWORD *)(a1 + 88) + 4095LL;
-  v20 = 0LL;
+  v19 = 0LL;
   v4 = 0;
   v5 = 0;
   LODWORD(v6) = 0;
-  v21 = a1 + 320 + 8 * ((unsigned __int64)(v3 + v2) >> 12);
-  if ( a1 + 320 < v21 )
+  v20 = a1 + 320 + 8 * ((unsigned __int64)(v3 + v2) >> 12);
+  if ( a1 + 320 < v20 )
   {
     while ( 1 )
     {
@@ -56,7 +55,7 @@ __int64 __fastcall MiValidatePagefilePageHash(__int64 a1)
       }
 LABEL_30:
       ++v5;
-      if ( (unsigned __int64)++v1 >= v21 )
+      if ( (unsigned __int64)++v1 >= v20 )
       {
         return v4;
       }
@@ -70,12 +69,12 @@ LABEL_30:
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v10);
     }
-    v19 = 0;
+    v18.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v19);
+        KeYieldProcessorEx(&v18);
       }
       while ( *(__int64 *)(v9 + 24) < 0 );
     }
@@ -97,7 +96,6 @@ LABEL_30:
             goto LABEL_16;
           }
 LABEL_25:
-          v17 = 2LL;
           if ( CurrentIrql != 17 )
           {
             _InterlockedAnd64((volatile signed __int64 *)(v9 + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -105,8 +103,7 @@ LABEL_25:
             {
               if ( KiIrqlFlags )
               {
-                LOBYTE(v17) = CurrentIrql;
-                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
               }
               __writecr8(CurrentIrql);
             }
@@ -129,25 +126,25 @@ LABEL_16:
       v15 = HIDWORD(v12);
       if ( (_DWORD)v15 )
       {
-        v16 = v20;
-        if ( !v20 )
+        v16 = v19;
+        if ( !v19 )
         {
           v16 = *(_QWORD *)(*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v9 + 40) >> 43) & 0x3FFLL))
                           + 8LL * ((unsigned __int8)HIBYTE(*(_WORD *)(v9 + 16)) >> 4)
                           + 22304);
-          v20 = v16;
+          v19 = v16;
         }
         if ( v5 >= (unsigned int)v6 )
         {
-          v6 = (__int64)(v21 - (_QWORD)v1) >> 3;
+          v6 = (__int64)(v20 - (_QWORD)v1) >> 3;
           if ( (unsigned int)v6 > 0x10 )
           {
             LODWORD(v6) = 16;
           }
-          MiObtainPagefileHashes(v16, v15, v6, (__int64)v22);
+          MiObtainPagefileHashes(v16, v15, v6, (__int64)v21);
           v5 = 0;
         }
-        if ( MiArePagefileContentsCorrupted(v8, &v22[v5], 1) )
+        if ( MiArePagefileContentsCorrupted(v8, &v21[v5], 1) )
         {
           if ( v9 == *(_QWORD *)(a1 + 256) )
           {

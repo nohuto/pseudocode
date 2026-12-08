@@ -11,13 +11,19 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoCreateChildDescriptor(__int64 a1, int a2, char a3, int *a4, __int64 a5, int a6)
+__int64 __fastcall DpiFdoCreateChildDescriptor(
+        __int64 a1,
+        int a2,
+        char a3,
+        int *a4,
+        _DXGK_CHILD_CAPABILITIES *a5,
+        int a6)
 {
   unsigned int v10; // edi
   char *Pool2; // rax
   char *v12; // rbx
   int v13; // ecx
-  __int16 v14; // ax
+  USHORT DescriptorLength; // ax
   _KMUTANT *v15; // rax
   __int64 v16; // rcx
   int v17; // edx
@@ -35,23 +41,23 @@ __int64 __fastcall DpiFdoCreateChildDescriptor(__int64 a1, int a2, char a3, int 
       *((_DWORD *)v12 + 6) = a2;
       v12[67] = a3;
       *((_DWORD *)v12 + 5) = a6;
-      *(_OWORD *)(v12 + 4) = *(_OWORD *)a5;
+      *(_DXGK_CHILD_CAPABILITIES *)(v12 + 4) = *a5;
       if ( v13 == 3 )
       {
         v13 = 1;
-        *((_DWORD *)v12 + 22) = *(_DWORD *)a5;
-        v14 = *(_WORD *)(a5 + 4);
+        *((_DWORD *)v12 + 22) = a5->Type.Other.MustBeZero;
+        DescriptorLength = a5->Type.IntegratedDisplayChild.DescriptorLength;
         *((_DWORD *)v12 + 1) = 0x80000000;
         *((_DWORD *)v12 + 2) = 1;
         v12[12] = 0;
       }
       else
       {
-        v14 = 0;
+        DescriptorLength = 0;
         *(_DWORD *)(v12 + 94) = 0;
       }
       *(_DWORD *)v12 = v13;
-      *((_WORD *)v12 + 46) = v14;
+      *((_WORD *)v12 + 46) = DescriptorLength;
       *((_DWORD *)v12 + 17) = 1;
       v15 = (_KMUTANT *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x38uLL, 'trpD');
       *((_QWORD *)v12 + 9) = v15;
@@ -67,7 +73,7 @@ __int64 __fastcall DpiFdoCreateChildDescriptor(__int64 a1, int a2, char a3, int 
           v16 = *(_QWORD *)(a1 + 24);
           ++*(_DWORD *)(a1 + 3616);
           if ( DpiFdoIsMsBddAnchoredDevice(v16)
-            && (!v17 || IsInternalVideoOutput(*(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)a5)) )
+            && (!v17 || IsInternalVideoOutput(a5->Type.VideoOutput.InterfaceTechnology)) )
           {
             dword_14016B2A4 = a2;
           }

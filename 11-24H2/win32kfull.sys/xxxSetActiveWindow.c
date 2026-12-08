@@ -27,7 +27,7 @@ struct tagWND *__fastcall xxxSetActiveWindow(struct tagWND *a1, __int64 a2)
   {
     return 0LL;
   }
-  xxxActivateWindowWithOptions(a1, 0LL, 0LL, 1LL, 0);
+  xxxActivateWindowWithOptions(a1, 0LL, 0, 1, 0);
   LOBYTE(v7) = 1;
   return (struct tagWND *)HMValidateHandleNoSecure(v5, v7);
 }

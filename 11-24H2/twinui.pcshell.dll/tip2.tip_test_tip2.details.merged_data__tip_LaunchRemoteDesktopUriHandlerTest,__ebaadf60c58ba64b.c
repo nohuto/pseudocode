@@ -44,6 +44,6 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_LaunchRemoteDe
     }
     wil::com_ptr_t<tip2::details::merged_data<_tip_LaunchRemoteDesktopUriHandlerTest,_tip_LaunchRemoteDesktopUriHandlerTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_LaunchRemoteDesktopUriHandlerTest,_tip_LaunchRemoteDesktopUriHandlerTest>,wil::err_returncode_policy>(&v10);
   }
-  tip2::details::shared_data<1,0,0>::start(*a1 + 8, a2);
+  tip2::details::shared_data<1,0,0>::start(*a1 + 8, (GUID *)a2);
   return a2;
 }

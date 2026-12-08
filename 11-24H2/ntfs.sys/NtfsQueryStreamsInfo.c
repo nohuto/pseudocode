@@ -41,7 +41,7 @@ __int64 __fastcall NtfsQueryStreamsInfo(_LIST_ENTRY *a1, __int64 a2, __int64 a3,
   UNICODE_STRING *v32; // [rsp+90h] [rbp-2A8h] BYREF
   __int64 v33; // [rsp+98h] [rbp-2A0h] BYREF
   __int64 v34; // [rsp+A0h] [rbp-298h] BYREF
-  _DWORD *v35; // [rsp+A8h] [rbp-290h]
+  unsigned int *v35; // [rsp+A8h] [rbp-290h]
   void *Src[2]; // [rsp+B0h] [rbp-288h] BYREF
   UNICODE_STRING DestinationString; // [rsp+C0h] [rbp-278h] BYREF
   unsigned int v38; // [rsp+D0h] [rbp-268h]

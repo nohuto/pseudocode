@@ -24,9 +24,9 @@
  *     KiUpdateThreadHgsFeedback
  */
 
-unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64 a2, unsigned __int64 i)
+unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(struct _KPRCB *a1, __int64 a2, unsigned __int64 i)
 {
-  __int64 v4; // rbp
+  struct _KPRCB *v4; // rbp
   unsigned int v5; // r14d
   __int64 v6; // rsi
   __int64 v7; // r12
@@ -39,11 +39,11 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
   __int64 v14; // r9
   signed __int64 v15; // rdx
   unsigned __int64 v16; // r11
-  char v17; // cl
+  unsigned __int8 QpcToTscIncrementShift; // cl
   unsigned __int64 v18; // rdx
-  __int64 v19; // r13
+  unsigned __int64 v19; // r13
   unsigned __int64 v20; // rdi
-  unsigned __int64 v21; // r8
+  unsigned __int64 StartCyclesQpc; // r8
   unsigned __int128 v22; // rax
   unsigned __int64 v23; // r8
   unsigned __int64 v24; // rbx
@@ -62,9 +62,9 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
   _QWORD *v37; // rcx
   __int64 v38; // rdx
   __int64 v39; // r9
-  __int64 v40; // rcx
-  __int64 v41; // rax
-  unsigned int v42; // r8d
+  _PROC_PERF_DOMAIN *Domain; // rcx
+  _PROC_PERF_CONSTRAINT *Constraint; // rax
+  unsigned int CurrentFrequencyPercent; // r8d
   unsigned int j; // edx
   _BOOL8 v44; // rdx
   unsigned int v45; // ecx
@@ -83,18 +83,18 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
   __int64 v58; // r9
   signed __int64 v59; // rsi
   unsigned __int64 v60; // rdi
-  char v61; // cl
+  unsigned __int8 v61; // cl
   unsigned __int64 v62; // rdx
   unsigned __int64 v63; // r8
   unsigned __int64 v64; // rbx
-  __int64 v65; // rsi
-  __int64 v66; // r11
+  unsigned __int64 v65; // rsi
+  unsigned __int64 v66; // r11
   unsigned __int128 v67; // rax
   unsigned __int64 v68; // r8
   int v69; // edx
-  __int64 v70; // rcx
-  __int64 v71; // rax
-  unsigned int v72; // r8d
+  _PROC_PERF_DOMAIN *v70; // rcx
+  _PROC_PERF_CONSTRAINT *v71; // rax
+  unsigned int LatestFrequencyPercent; // r8d
   unsigned int m; // edx
   __int64 v74; // rdx
   __int64 v75; // rax
@@ -110,7 +110,7 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
   unsigned int v86; // r11d
   unsigned __int64 v87; // rax
   __int64 v88; // rdx
-  int v89; // ecx
+  unsigned int v89; // ecx
   unsigned int v90; // r11d
   unsigned __int32 v91; // ecx
   __int64 (__fastcall *v92)(__int64, _QWORD, unsigned __int64, unsigned __int64); // rax
@@ -159,12 +159,12 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
   __int64 v136; // [rsp+98h] [rbp+20h]
 
   v131 = (_QWORD *)i;
-  *(_BYTE *)(a1 + 32) = 1;
+  a1->NestingLevel = 1;
   v4 = a1;
   v5 = 0;
   v6 = -1LL;
   v7 = 1LL;
-  if ( *(_BYTE *)(a1 + 34652) )
+  if ( a1->CycleAccumulationInitialized )
   {
     v8 = HalpPerformanceCounter;
     if ( *(_DWORD *)(HalpPerformanceCounter + 228) == 5 )
@@ -353,26 +353,26 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
       }
       v16 = HalpTimerScaleCounter(v16, v9, v106);
     }
-    v17 = *(_BYTE *)(v4 + 172);
+    QpcToTscIncrementShift = v4->QpcToTscIncrementShift;
     v18 = v16;
-    if ( v17 )
+    if ( QpcToTscIncrementShift )
     {
-      v18 = v16 << v17;
+      v18 = v16 << QpcToTscIncrementShift;
     }
-    v19 = (v18 * (unsigned __int128)*(unsigned __int64 *)(v4 + 176)) >> 64;
-    v20 = v19 - *(_QWORD *)(v4 + 34560);
+    v19 = (v18 * (unsigned __int128)v4->QpcToTscIncrement) >> 64;
+    v20 = v19 - v4->StartCycles;
     if ( KiTickAccumulationFromAccountingPeriods && SharedUserData.QpcFrequency )
     {
-      v21 = *(_QWORD *)(v4 + 34680);
+      StartCyclesQpc = v4->StartCyclesQpc;
       if ( SharedUserData.QpcInterruptTimeIncrementShift )
       {
-        v22 = (v21 << SharedUserData.QpcInterruptTimeIncrementShift)
+        v22 = (StartCyclesQpc << SharedUserData.QpcInterruptTimeIncrementShift)
             * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
         v23 = v16 << SharedUserData.QpcInterruptTimeIncrementShift;
       }
       else
       {
-        v22 = v21 * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
+        v22 = StartCyclesQpc * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
         v23 = v16;
       }
       v24 = *((_QWORD *)&v22 + 1);
@@ -385,20 +385,20 @@ unsigned __int64 __fastcall KiUpdateTotalCyclesCurrentThread(__int64 a1, __int64
         if ( (*(_DWORD *)(a2 + 116) & 0x400) != 0
           || (i = __popcnt(*(unsigned int *)(a2 + 1100)), ((v16 >> 4) & 0x1F) >= (unsigned int)i) )
         {
-          *(_DWORD *)(v4 + 34500) += v26;
+          v4->KernelTime += v26;
           *(_DWORD *)(a2 + 652) += v26;
         }
         else
         {
-          *(_DWORD *)(v4 + 34504) += v26;
+          v4->UserTime += v26;
           *(_DWORD *)(a2 + 732) += v26;
         }
-        if ( a2 != *(_QWORD *)(v4 + 24) )
+        if ( (_KTHREAD *)a2 != v4->IdleThread )
         {
           if ( *(char *)(a2 + 195) < 16
             && *(_QWORD *)(a2 + 104)
             && (v27 = *(_QWORD *)(a2 + 104)) != 0
-            && (v28 = *(unsigned int *)(v4 + 216) + v27) != 0
+            && (v28 = v4->ScbOffset + v27) != 0
             && *(char *)(a2 + 195) < 16
             && (*(_DWORD *)(a2 + 120) & 0x200) == 0 )
           {
@@ -434,7 +434,7 @@ LABEL_33:
               goto LABEL_35;
             }
           }
-          *(_DWORD *)(v4 + 34540) += v26;
+          v4->AvailableTime += v26;
         }
       }
     }
@@ -446,14 +446,14 @@ LABEL_33:
     v16 = 0LL;
   }
 LABEL_35:
-  *(_QWORD *)(v4 + 34680) = v16;
-  *(_QWORD *)(v4 + 34560) = v19;
+  v4->StartCyclesQpc = v16;
+  v4->StartCycles = v19;
   v31 = v20 + *(_QWORD *)(a2 + 72);
   *(_QWORD *)(a2 + 72) = v31;
   v129 = v31;
-  if ( a2 != *(_QWORD *)(v4 + 24) )
+  if ( (_KTHREAD *)a2 != v4->IdleThread )
   {
-    v32 = ((v20 * *(unsigned int *)(v4 + 34616)) >> 16) + *(unsigned int *)(a2 + 80);
+    v32 = ((v20 * v4->CpuCycleScalingFactor) >> 16) + *(unsigned int *)(a2 + 80);
     if ( v32 > 0xFFFFFFFF )
     {
       LODWORD(v32) = -1;
@@ -469,15 +469,14 @@ LABEL_35:
       v35 = (*(_DWORD *)(v34 + 400) >> 13) & 0x3FFFF;
       _BitScanReverse(&v36, v35);
       i = ((unsigned __int64)*(unsigned int *)(v34 + 400) >> 4) & 0x1FF;
-      v37 = (_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v4 + 35952) + 8LL * (v36 - 2)) + 8LL * ((1 << v36) ^ v35) + 8)
-                     + 8 * i);
+      v37 = (_QWORD *)(*(_QWORD *)(*((_QWORD *)v4->ExSaPageArray + v36 - 2) + 8LL * ((1 << v36) ^ v35) + 8) + 8 * i);
       *v37 += v20;
       v33 &= ~0x80u;
     }
     if ( (v33 & 0x10) != 0 )
     {
       v38 = 8LL * *(unsigned __int8 *)(a2 + 124) + 34568;
-      *(_QWORD *)(v38 + v4) += v20;
+      *(_QWORD *)((char *)&v4->MxCsr + v38) += v20;
       v33 &= ~0x10u;
     }
     if ( (v33 & 0x20) != 0 )
@@ -485,32 +484,32 @@ LABEL_35:
       v39 = *(_QWORD *)(a2 + 1672);
       if ( v39 )
       {
-        v40 = *(_QWORD *)(v4 + 35392);
-        if ( v40 && (v41 = *(_QWORD *)(v4 + 35400)) != 0 )
+        Domain = v4->PowerState.CheckContext.Domain;
+        if ( Domain && (Constraint = v4->PowerState.CheckContext.Constraint) != 0LL )
         {
-          v42 = *(_DWORD *)(v41 + 148);
-          if ( v42 == -1 )
+          CurrentFrequencyPercent = Constraint->CurrentFrequencyPercent;
+          if ( CurrentFrequencyPercent == -1 )
           {
-            v42 = *(_DWORD *)(v41 + 160);
+            CurrentFrequencyPercent = Constraint->LatestFrequencyPercent;
           }
-          else if ( v42 >= *(_DWORD *)(v40 + 536) )
+          else if ( CurrentFrequencyPercent >= Domain->GuaranteedPercent )
           {
-            v42 = *(_DWORD *)(v40 + 536);
+            CurrentFrequencyPercent = Domain->GuaranteedPercent;
           }
         }
         else
         {
-          v42 = 100;
+          CurrentFrequencyPercent = 100;
         }
         for ( j = 0; j < 3; ++j )
         {
-          if ( v42 <= *(unsigned __int16 *)(v4 + 2LL * j + 35604) )
+          if ( CurrentFrequencyPercent <= v4->PowerState.FrequencyBucketThresholds[j] )
           {
             break;
           }
         }
         i = j;
-        v44 = *(_BYTE *)(v4 + 35488) != 0;
+        v44 = v4->PowerState.ArchitecturalEfficiencyClass != 0;
         *(_QWORD *)(v39 + 8 * (v44 + 2 * i)) += v20;
         v45 = *(_DWORD *)(v39 + 192);
         if ( KiTimelineBitmapTime > v45 )
@@ -562,9 +561,9 @@ LABEL_35:
     }
     if ( KiHgsPlusEnabled )
     {
-      KiUpdateThreadHgsFeedback((_BYTE *)v4, a2, v20, 0);
+      KiUpdateThreadHgsFeedback(v4, a2, v20, 0);
     }
-    if ( *(_QWORD *)(v4 + 34608) && *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40 && *(_BYTE *)(a2 + 516) < 7u )
+    if ( v4->CyclesByThreadType && *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40 && *(_BYTE *)(a2 + 516) < 7u )
     {
       v49 = *(_DWORD *)(a2 + 80);
       i = *(unsigned __int8 *)(a2 + 516);
@@ -575,24 +574,24 @@ LABEL_35:
       }
       LOBYTE(v50) = v49 >= KiDynamicHeteroCpuPolicyExpectedCycles;
       v51 = (unsigned int)*(unsigned __int8 *)(a2 + 517) + KiHgsPlusConfiguration * (v50 + 2 * (_DWORD)i);
-      *(_QWORD *)(*(_QWORD *)(v4 + 34608) + 8 * v51) += v20;
+      v4->CyclesByThreadType[v51] += v20;
     }
     if ( (v33 & 0xBE) != 0 )
     {
       v80 = *(_QWORD *)(a2 + 104);
       if ( v80 )
       {
-        for ( k = (_QWORD *)(*(unsigned int *)(v4 + 216) + v80); k; k = (_QWORD *)k[55] )
+        for ( k = (_QWORD *)(v4->ScbOffset + v80); k; k = (_QWORD *)k[55] )
         {
           *k += v20;
         }
       }
       if ( (*(_BYTE *)(a2 + 2) & 8) != 0 && *(_UNKNOWN **)(a2 + 544) != &unk_140FCAF40 )
       {
-        i = *(_QWORD *)(v4 + 192);
+        i = (unsigned __int64)v4->SchedulerSubNode;
         if ( (*(_QWORD *)(*(_QWORD *)(a2 + 576) + 8LL * *(unsigned __int16 *)(i + 136) + 8) & *(_QWORD *)(i + 128)) != *(_QWORD *)(i + 128) )
         {
-          *(_QWORD *)(v4 + 34600) += v20;
+          v4->AffinitizedCycles += v20;
         }
       }
       v82 = *(_QWORD *)(a2 + 360);
@@ -630,7 +629,7 @@ LABEL_35:
   {
     *v131 = v19;
   }
-  if ( *(_BYTE *)(v4 + 34652) )
+  if ( v4->CycleAccumulationInitialized )
   {
     v52 = HalpPerformanceCounter;
     if ( *(_DWORD *)(HalpPerformanceCounter + 228) == 5 )
@@ -816,16 +815,16 @@ LABEL_35:
       }
       v60 = HalpTimerScaleCounter(v60, v53, v105);
     }
-    v61 = *(_BYTE *)(v4 + 172);
+    v61 = v4->QpcToTscIncrementShift;
     v62 = v60;
     if ( v61 )
     {
       v62 = v60 << v61;
     }
-    v63 = *(_QWORD *)(v4 + 34680);
+    v63 = v4->StartCyclesQpc;
     v64 = v60 - v63;
-    v65 = (v62 * (unsigned __int128)*(unsigned __int64 *)(v4 + 176)) >> 64;
-    v66 = v65 - *(_QWORD *)(v4 + 34560);
+    v65 = (v62 * (unsigned __int128)v4->QpcToTscIncrement) >> 64;
+    v66 = v65 - v4->StartCycles;
     if ( KiTickAccumulationFromAccountingPeriods && SharedUserData.QpcFrequency )
     {
       if ( SharedUserData.QpcInterruptTimeIncrementShift )
@@ -845,9 +844,9 @@ LABEL_35:
                                * (unsigned __int128)(unsigned __int64)KiMaximumIncrementReciprocal) >> 64) >> KiMaximumIncrementShiftCount);
       if ( v69 )
       {
-        v89 = v69 + *(_DWORD *)(v4 + 34500);
-        *(_DWORD *)(v4 + 34512) += v69;
-        *(_DWORD *)(v4 + 34500) = v89;
+        v89 = v69 + v4->KernelTime;
+        v4->InterruptTime += v69;
+        v4->KernelTime = v89;
       }
     }
   }
@@ -858,36 +857,36 @@ LABEL_35:
     v66 = 0LL;
     v64 = 0LL;
   }
-  *(_QWORD *)(v4 + 34688) += v64;
-  *(_QWORD *)(v4 + 34808) += v66;
+  v4->CycleTimeQpc += v64;
+  v4->CycleTime += v66;
   if ( (*(_BYTE *)(a2 + 2) & 0x20) != 0 )
   {
-    v70 = *(_QWORD *)(v4 + 35392);
-    if ( v70 && (v71 = *(_QWORD *)(v4 + 35400)) != 0 )
+    v70 = v4->PowerState.CheckContext.Domain;
+    if ( v70 && (v71 = v4->PowerState.CheckContext.Constraint) != 0LL )
     {
-      v72 = *(_DWORD *)(v71 + 148);
-      if ( v72 == -1 )
+      LatestFrequencyPercent = v71->CurrentFrequencyPercent;
+      if ( LatestFrequencyPercent == -1 )
       {
-        v72 = *(_DWORD *)(v71 + 160);
+        LatestFrequencyPercent = v71->LatestFrequencyPercent;
       }
-      else if ( v72 >= *(_DWORD *)(v70 + 536) )
+      else if ( LatestFrequencyPercent >= v70->GuaranteedPercent )
       {
-        v72 = *(_DWORD *)(v70 + 536);
+        LatestFrequencyPercent = v70->GuaranteedPercent;
       }
     }
     else
     {
-      v72 = 100;
+      LatestFrequencyPercent = 100;
     }
     for ( m = 0; m < 3; ++m )
     {
-      if ( v72 <= *(unsigned __int16 *)(v4 + 2LL * m + 35604) )
+      if ( LatestFrequencyPercent <= v4->PowerState.FrequencyBucketThresholds[m] )
       {
         break;
       }
     }
-    v74 = 8 * ((*(_BYTE *)(v4 + 35488) != 0) + 2LL * m) + 34816;
-    *(_QWORD *)(v74 + v4) += v66;
+    v74 = 8 * ((v4->PowerState.ArchitecturalEfficiencyClass != 0) + 2LL * m) + 34816;
+    *(_QWORD *)((char *)&v4->MxCsr + v74) += v66;
   }
   if ( (*(_BYTE *)(a2 + 2) & 0x40) != 0 )
   {
@@ -897,8 +896,8 @@ LABEL_35:
       *(_BYTE *)(v75 + 64) = 1;
     }
   }
-  *(_QWORD *)(v4 + 34680) = v60;
-  *(_QWORD *)(v4 + 34560) = v65;
+  v4->StartCyclesQpc = v60;
+  v4->StartCycles = v65;
   if ( (*(_BYTE *)(a2 + 2) & 2) != 0 )
   {
     v76 = *(_QWORD *)(a2 + 360);
@@ -922,11 +921,11 @@ LABEL_35:
       }
     }
   }
-  v78 = *(_BYTE *)(v4 + 6) == 0;
-  *(_BYTE *)(v4 + 32) = 0;
+  v78 = v4->InterruptRequest == 0;
+  v4->NestingLevel = 0;
   if ( !v78 )
   {
-    *(_BYTE *)(v4 + 6) = 0;
+    v4->InterruptRequest = 0;
     HalRequestSoftwareInterrupt(2);
   }
   return v129;

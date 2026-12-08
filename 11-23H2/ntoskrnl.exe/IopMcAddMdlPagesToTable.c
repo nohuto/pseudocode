@@ -11,7 +11,7 @@
  *     RtlAvlInsertNodeEx
  */
 
-__int64 __fastcall IopMcAddMdlPagesToTable(__int64 a1, __int64 a2)
+__int64 __fastcall IopMcAddMdlPagesToTable(__int64 a1, PMDL a2)
 {
   __int64 v2; // r8
   __int64 v3; // rsi
@@ -42,9 +42,9 @@ __int64 __fastcall IopMcAddMdlPagesToTable(__int64 a1, __int64 a2)
   __int64 result; // rax
   int v30; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *(_DWORD *)(a2 + 44) & 0xFFF;
-  v3 = *(unsigned int *)(a2 + 40) + 4095LL;
-  *(_QWORD *)(a1 + 88) = a2 + 48;
+  v2 = a2->ByteOffset & 0xFFF;
+  v3 = a2->ByteCount + 4095LL;
+  *(_QWORD *)(a1 + 88) = a2 + 1;
   v4 = 0;
   v5 = (unsigned __int64)(v2 + v3) >> 12;
   if ( (_DWORD)v5 )

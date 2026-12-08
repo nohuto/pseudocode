@@ -33,7 +33,7 @@ void __fastcall COverlayContext::DeriveDesktopPlaneAttributes(COverlayContext *t
   __int64 v18; // rbx
   bool v19; // zf
   _DWORD *v20; // rax
-  __int128 v21; // [rsp+20h] [rbp-49h] BYREF
+  struct tagRECT v21; // [rsp+20h] [rbp-49h] BYREF
   struct tagRECT v22; // [rsp+38h] [rbp-31h] BYREF
   int *v23; // [rsp+50h] [rbp-19h] BYREF
   int v24; // [rsp+58h] [rbp-11h] BYREF
@@ -44,7 +44,7 @@ void __fastcall COverlayContext::DeriveDesktopPlaneAttributes(COverlayContext *t
         v17 = *(_QWORD *)this,
         v18 = *(_QWORD *)v16,
         v22 = *(struct tagRECT *)(*(_QWORD *)v16 + 68LL),
-        v21 = *(_OWORD *)((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v17 + 160LL))(v17) + 20),
+        v21 = *(struct tagRECT *)((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v17 + 160LL))(v17) + 20),
         TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(&v22, &v21))
     && *(_BYTE *)(v18 + 179) )
   {
@@ -68,7 +68,7 @@ void __fastcall COverlayContext::DeriveDesktopPlaneAttributes(COverlayContext *t
     v9 = *(_DWORD *)(v7 + 8);
     *((_DWORD *)this + 2747) = v9;
     v10 = (__int64 (__fastcall ***)(_QWORD, __int128 *))(v8 + 8 + *(int *)(*(_QWORD *)(v8 + 8) + 12LL));
-    v11 = (**v10)(v10, &v21);
+    v11 = (**v10)(v10, (__int128 *)&v21.left);
     v12 = ConvertSDRBoostToSDRWhiteLevel(*(float *)(v11 + 16), v9);
     v13 = *(_QWORD **)this;
     *((_DWORD *)this + 2754) = v12;

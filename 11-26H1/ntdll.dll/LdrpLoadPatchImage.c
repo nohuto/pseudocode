@@ -54,7 +54,7 @@ __int64 __fastcall LdrpLoadPatchImage(void *a1)
       a1,
       v5);
   }
-  LdrpFreeUnicodeString((__int64)&v8);
+  LdrpFreeUnicodeString(&v8);
   LdrpReleaseDllPath(v9);
   if ( BaseAddress )
   {

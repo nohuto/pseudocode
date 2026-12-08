@@ -45,8 +45,8 @@ bool NtfsZeroData(__int64 a1, unsigned __int64 a2, PFILE_OBJECT FileObject, char
   bool v25; // cc
   LARGE_INTEGER v26; // rax
   bool v27; // di
-  __int64 v28; // rcx
-  signed __int64 v29; // r8
+  unsigned __int64 v28; // rcx
+  char *v29; // r8
   bool HasEOFLockWaiters; // al
   __int64 v31; // rcx
   LARGE_INTEGER v32; // rax
@@ -60,7 +60,7 @@ bool NtfsZeroData(__int64 a1, unsigned __int64 a2, PFILE_OBJECT FileObject, char
   BOOLEAN v40; // di
   __int64 v41; // rcx
   BOOLEAN v42; // al
-  LONGLONG QuadPart; // r8
+  char *QuadPart; // r8
   char *v44; // rcx
   char v46; // [rsp+41h] [rbp-97h]
   BOOLEAN Wait; // [rsp+44h] [rbp-94h]
@@ -71,7 +71,7 @@ bool NtfsZeroData(__int64 a1, unsigned __int64 a2, PFILE_OBJECT FileObject, char
   int v52; // [rsp+68h] [rbp-70h] BYREF
   __int64 v53; // [rsp+70h] [rbp-68h]
   int v54[8]; // [rsp+78h] [rbp-60h] BYREF
-  signed __int64 v55; // [rsp+98h] [rbp-40h]
+  char *v55; // [rsp+98h] [rbp-40h]
   va_list va; // [rsp+110h] [rbp+38h] BYREF
 
   va_start(va, a6);
@@ -158,17 +158,17 @@ LABEL_19:
         {
           if ( v24 <= 0x40000000 )
           {
-            QuadPart = v49.QuadPart;
+            QuadPart = (char *)v49.QuadPart;
           }
           else
           {
-            QuadPart = StartOffset.QuadPart + 0x40000000;
+            QuadPart = (char *)(StartOffset.QuadPart + 0x40000000);
           }
-          EndOffset.QuadPart = QuadPart;
+          EndOffset.QuadPart = (LONGLONG)QuadPart;
           v44 = &a4[v17];
-          if ( QuadPart <= (__int64)&a4[v17] )
+          if ( (__int64)QuadPart <= (__int64)&a4[v17] )
           {
-            v44 = (char *)QuadPart;
+            v44 = QuadPart;
           }
           NtfsZeroDaxRange(a1, a2, (__int64)v7, (char *)StartOffset.QuadPart, v44, a6, &v52, (__int64 *)va);
         }
@@ -217,25 +217,25 @@ LABEL_19:
       }
       v27 = 0;
       v28 = -v14 & (unsigned __int64)&a4[v14 - 1];
-      v29 = StartOffset.QuadPart;
+      v29 = (char *)StartOffset.QuadPart;
       if ( StartOffset.QuadPart != v28 )
       {
         v55 = 0LL;
         v27 = StartOffset.QuadPart == v49.QuadPart;
         if ( StartOffset.QuadPart > (__int64)&a4[a5] )
         {
-          v29 = (signed __int64)&a4[a5];
+          v29 = &a4[a5];
         }
         v55 = v29;
         if ( (*(_DWORD *)(a1 + 16) & 0x20000000) != 0 )
         {
-          if ( v29 > *(_QWORD *)(a2 + 32) )
+          if ( (__int64)v29 > *(_QWORD *)(a2 + 32) )
           {
-            v29 = *(_QWORD *)(a2 + 32);
+            v29 = *(char **)(a2 + 32);
           }
           v55 = v29;
         }
-        NtfsUpdateVdlAndSnapshot(v28, a2, v29);
+        NtfsUpdateVdlAndSnapshot(v28, a2, (signed __int64)v29);
         NtfsCheckpointCurrentTransaction(a1);
       }
     }
@@ -309,7 +309,7 @@ LABEL_19:
     else
     {
       NtfsPurgeFileRecordCache(a1);
-      NtfsAcquireExclusiveScbEx(a1, a2, 0LL);
+      NtfsAcquireExclusiveScbEx((_QWORD *)a1, a2, 0);
       v38 = 1;
       v46 = 1;
     }

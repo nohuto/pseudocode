@@ -11,5 +11,5 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupLis
         __int64 a2)
 {
   *(_QWORD *)(a2 + 104) = *(_QWORD *)(a2 + 64) + 48LL;
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(__int64 **)(a2 + 104));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(RTL_SRWLOCK **)(a2 + 104));
 }

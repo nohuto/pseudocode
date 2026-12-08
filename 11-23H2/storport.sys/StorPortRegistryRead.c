@@ -55,7 +55,7 @@ char __fastcall StorPortRegistryRead(
     RtlInitAnsiString(&DestinationString, SourceString);
     if ( RtlAnsiStringToUnicodeString(&UnicodeString, &DestinationString, 1u) >= 0 )
     {
-      v17 = PortMiniportRegistryRead((__int64)&Destination, (__int64)&UnicodeString, a4, (__int64)v11);
+      v17 = PortMiniportRegistryRead(&Destination, &UnicodeString, a4, (__int64)v11);
       if ( v17 < 0 )
       {
         if ( v17 == -1073741789 )

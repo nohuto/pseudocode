@@ -44,7 +44,7 @@ __int64 __fastcall BackStack::ApplyLayoutOnTargetChangedToLauncher(BackStack *th
         {
           v16 = 0LL;
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v16);
-          v9 = BackStack::SwitchToCustomLayoutHelper(v8, (__int64)ppvOut.lpVtbl, v12, 6, &v16);
+          v9 = BackStack::SwitchToCustomLayoutHelper(v8, ppvOut.lpVtbl, v12, 6, &v16);
           v5 = v9;
           if ( v9 >= 0 )
           {

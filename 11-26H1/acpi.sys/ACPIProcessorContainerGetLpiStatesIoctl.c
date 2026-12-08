@@ -56,7 +56,7 @@ __int64 __fastcall ACPIProcessorContainerGetLpiStatesIoctl(PIRP Irp, __int64 a2)
           v6 = ACPIProcessorContainerFillIoctlBuffer(
                  (__int64 **)&AcpiProcessorContainerRootList,
                  -1,
-                 (__int64)MasterIrp,
+                 MasterIrp,
                  &v12,
                  *(_DWORD *)(a2 + 8));
           if ( v6 >= 0 )

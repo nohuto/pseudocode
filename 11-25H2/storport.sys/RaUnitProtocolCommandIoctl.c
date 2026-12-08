@@ -17,7 +17,7 @@ NTSTATUS __fastcall RaUnitProtocolCommandIoctl(__int64 a1, _IRP *a2)
   int v2; // ebx
   _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   _IRP *v5; // rdi
-  int ProtocolCommandEffects; // r14d
+  NTSTATUS ProtocolCommandEffects; // r14d
   bool v8; // zf
   unsigned __int64 v9; // rcx
   __int64 v10; // rdx
@@ -56,7 +56,7 @@ NTSTATUS __fastcall RaUnitProtocolCommandIoctl(__int64 a1, _IRP *a2)
   v33[0] = 0;
   if ( CurrentStackLocation->Parameters.Create.Options < 0x10 )
   {
-    ProtocolCommandEffects = -1073741820;
+    ProtocolCommandEffects = STATUS_INFO_LENGTH_MISMATCH;
   }
   else
   {
@@ -66,7 +66,7 @@ NTSTATUS __fastcall RaUnitProtocolCommandIoctl(__int64 a1, _IRP *a2)
       a2->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
       return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), a2);
     }
-    ProtocolCommandEffects = RaValidateProtocolCommandIoctl(*(_QWORD *)(a1 + 8), (__int64)a2);
+    ProtocolCommandEffects = RaValidateProtocolCommandIoctl(*(_QWORD *)(a1 + 8), a2);
     if ( ProtocolCommandEffects >= 0 )
     {
       ProtocolCommandEffects = RaGetProtocolCommandEffects(*(_QWORD **)(a1 + 8), v5, &v32, v33);

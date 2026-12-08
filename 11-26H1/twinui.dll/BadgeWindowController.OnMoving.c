@@ -27,7 +27,7 @@ __int64 __fastcall BadgeWindowController::OnMoving(
   struct wil::details::IFailureCallback *v9; // rax
   int v11; // [rsp+20h] [rbp-E0h] BYREF
   int v12; // [rsp+24h] [rbp-DCh] BYREF
-  _QWORD v13[3]; // [rsp+28h] [rbp-D8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+28h] [rbp-D8h] BYREF
   __int128 v14; // [rsp+40h] [rbp-C0h] BYREF
   volatile signed __int32 *v15[42]; // [rsp+50h] [rbp-B0h] BYREF
   volatile signed __int32 *v16[42]; // [rsp+1A0h] [rbp+A0h] BYREF
@@ -35,10 +35,10 @@ __int64 __fastcall BadgeWindowController::OnMoving(
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 392,
-    v13);
+    &v13);
   *(_OWORD *)a3 = 0LL;
   v14 = *(_OWORD *)a2;
-  valid = BadgeWindowController::EnsureValidBadgeRect(v6, *(_QWORD *)v13[0], &v14, a3);
+  valid = BadgeWindowController::EnsureValidBadgeRect(v6, *(_QWORD *)v13.Ptr, &v14, a3);
   v8 = valid;
   if ( valid >= 0 )
   {
@@ -69,6 +69,6 @@ __int64 __fastcall BadgeWindowController::OnMoving(
       (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowcontroller.cpp",
       (const char *)(unsigned int)valid);
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v13);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v13);
   return v8;
 }

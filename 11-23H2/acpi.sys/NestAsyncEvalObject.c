@@ -20,7 +20,7 @@
 
 __int64 __fastcall NestAsyncEvalObject(__int64 a1, __int64 a2, unsigned int a3, __int64 a4, __int64 a5, __int64 a6)
 {
-  unsigned __int64 v7; // rbp
+  const void *v7; // rbp
   __int64 ThreadCurrentContext; // rsi
   KIRQL v11; // r10
   unsigned int v12; // edi
@@ -33,7 +33,7 @@ __int64 __fastcall NestAsyncEvalObject(__int64 a1, __int64 a2, unsigned int a3, 
   __int64 v19; // rax
   __int64 v20; // rdi
 
-  v7 = a3;
+  v7 = (const void *)a3;
   NewIrql = KeAcquireSpinLockRaiseToDpc(&SpinLock);
   ThreadCurrentContext = GetThreadCurrentContext();
   KeReleaseSpinLock(&SpinLock, v11);
@@ -127,7 +127,7 @@ LABEL_23:
           {
             LogError(-1072431093);
             AcpiDiagTraceAmlError(ThreadCurrentContext, -1072431093);
-            PrintDebugMessage(108, (const void *)v7, (const void *)*(unsigned int *)(v15 + 60), 0LL, 0LL);
+            PrintDebugMessage(108, v7, (const void *)*(unsigned int *)(v15 + 60), 0LL, 0LL);
           }
         }
       }

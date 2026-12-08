@@ -17,7 +17,7 @@ void __fastcall CExecuteItem::~CExecuteItem(CExecuteItem *this)
 {
   CoTaskMemFree(*((LPVOID *)this + 24));
   CoTaskMemFree(*((LPVOID *)this + 25));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 21);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 22);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 23);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 21);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 22);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 23);
 }

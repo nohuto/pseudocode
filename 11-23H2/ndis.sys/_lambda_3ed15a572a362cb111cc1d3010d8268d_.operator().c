@@ -23,7 +23,7 @@ __int64 __fastcall lambda_3ed15a572a362cb111cc1d3010d8268d_::operator()(int *a1,
   wchar_t v11[256]; // [rsp+50h] [rbp-B0h] BYREF
 
   v2 = *a1;
-  netsetupBuildObjectPath(2, (__int64)a2, *a1, 1, v11);
+  netsetupBuildObjectPath(2, a2, *a1, 1, v11);
   v9 = 0LL;
   v4 = KRegKey::Open((KRegKey *)&v9, 1u, v11, 0LL);
   if ( v4 < 0 )
@@ -42,7 +42,7 @@ __int64 __fastcall lambda_3ed15a572a362cb111cc1d3010d8268d_::operator()(int *a1,
     }
     goto LABEL_13;
   }
-  netsetupBuildObjectPath(2, (__int64)a2, v2, 3, v11);
+  netsetupBuildObjectPath(2, a2, v2, 3, v11);
   Handle = 0LL;
   v5 = KRegKey::Open((KRegKey *)&Handle, 1u, v11, 0LL);
   if ( (int)(v5 + 0x80000000) >= 0 && v5 != -1073741772 )

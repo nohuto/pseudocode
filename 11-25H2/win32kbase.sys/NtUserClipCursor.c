@@ -87,7 +87,7 @@ BOOL NtUserClipCursor(const RECT *lpRect)
                                *(__int64 *)&v23.left,
                                CurrentThreadDpiAwarenessContext,
                                0);
-      LogicalToPhysicalDPIRect((__int64)&v24, &v24, CurrentThreadDpiAwarenessContext, (__int64 *)&v23.left);
+      LogicalToPhysicalDPIRect(&v24, &v24, CurrentThreadDpiAwarenessContext, (__int64 *)&v23.left);
       v17 = *(CCursorClip **)(W32GetUserSessionState(v16, v15) + 37424);
       v23 = v24;
       CCursorClip::SetClip(v17, &v23);

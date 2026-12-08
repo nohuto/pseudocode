@@ -20,10 +20,9 @@ void __fastcall MiChangePagesPartitionId(__int16 **a1, unsigned __int64 a2, unsi
   __int64 v9; // rbp
   __int64 v10; // rbx
   unsigned __int8 CurrentIrql; // r12
-  __int64 v12; // rdx
-  __int64 v13; // rbp
+  __int64 v12; // rbp
   int PfnPageSizeIndex; // eax
-  unsigned int v15; // [rsp+88h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+88h] [rbp+20h] BYREF
 
   if ( a4 )
   {
@@ -39,7 +38,6 @@ void __fastcall MiChangePagesPartitionId(__int16 **a1, unsigned __int64 a2, unsi
   v9 = (unsigned __int16)**a1;
   v10 = 48 * a2 - 0x220000000000LL;
   CurrentIrql = KeGetCurrentIrql();
-  v12 = 2LL;
   if ( CurrentIrql != 2 )
   {
     __writecr8(2uLL);
@@ -48,15 +46,15 @@ void __fastcall MiChangePagesPartitionId(__int16 **a1, unsigned __int64 a2, unsi
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v13 = v9 << 43;
+  v12 = v9 << 43;
   do
   {
-    v15 = 0;
+    v14.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v15);
+        KeYieldProcessorEx(&v14);
       }
       while ( *(__int64 *)(v10 + 24) < 0 );
     }
@@ -75,15 +73,14 @@ LABEL_18:
     {
       MiMoveBadPageChargesCrossPartition(v10, (__int64)a1[1], (ULONG_PTR *)*a1);
     }
-    *(_QWORD *)(v10 + 40) = v13 ^ (*(_QWORD *)(v10 + 40) ^ v13) & 0xFFE007FFFFFFFFFFuLL;
+    *(_QWORD *)(v10 + 40) = v12 ^ (*(_QWORD *)(v10 + 40) ^ v12) & 0xFFE007FFFFFFFFFFuLL;
     _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     v10 += 48LL;
   }
   while ( v10 != 48 * (a3 + a2) - 0x220000000000LL );
   if ( KiIrqlFlags )
   {
-    LOBYTE(v12) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   MiUpdatePartitionChildPageCounts((__int64)*a1, (__int64)a1[1], a2, a3);

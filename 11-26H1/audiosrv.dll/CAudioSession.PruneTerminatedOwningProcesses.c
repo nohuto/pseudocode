@@ -102,7 +102,7 @@ void __fastcall CAudioSession::PruneTerminatedOwningProcesses(CAudioSession *thi
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x7F7,
-      (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
       v5);
   }
 }

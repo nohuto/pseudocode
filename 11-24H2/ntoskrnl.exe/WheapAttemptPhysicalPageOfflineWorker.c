@@ -17,6 +17,6 @@ LONG __fastcall WheapAttemptPhysicalPageOfflineWorker(__int64 a1)
                            *(_BYTE *)(a1 + 17),
                            *(_BYTE *)(a1 + 18),
                            *(_BYTE *)(a1 + 19),
-                           *(_QWORD *)(a1 + 48));
+                           *(_WHEA_RECOVERY_CONTEXT **)(a1 + 48));
   return KeSetEvent((PRKEVENT)(a1 + 24), 0, 0);
 }

@@ -30,7 +30,7 @@ PVOID __fastcall NtfsMapCompressionContext(__int64 a1, __int64 a2)
     result = *(PVOID *)(a1 + 56);
     if ( !result )
     {
-      return NtfsMapUserBufferNoRaise(a2, v5);
+      return NtfsMapUserBufferNoRaise((_IRP *)a2, v5);
     }
   }
   return result;

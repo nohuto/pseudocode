@@ -36,7 +36,7 @@ char __fastcall COverlayContext::IsCustomPresentDurationSupported(
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x2000000) != 0 )
       {
         McTemplateU0qqqq_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &CustomDurationRejectPlaneFullscreenTest,
           *((unsigned int *)a2 + 17),
           *((_DWORD *)a2 + 18),
@@ -51,7 +51,7 @@ char __fastcall COverlayContext::IsCustomPresentDurationSupported(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x2000000) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &CustomDurationRejectDesktopPlaneEnabledTest,
         0LL,
         1u,

@@ -251,7 +251,7 @@ LABEL_12:
             }
             else
             {
-              m_DirectedTransitionsSupported = unk_1400C809A;
+              m_DirectedTransitionsSupported = FxLibraryGlobals.WdfDirectedPowerTransitionEnabled;
               if ( this->m_Globals->WdfBindInfo->Version.Minor >= 0x1F )
               {
                 m_DirectedTransitionsSupported = 1;

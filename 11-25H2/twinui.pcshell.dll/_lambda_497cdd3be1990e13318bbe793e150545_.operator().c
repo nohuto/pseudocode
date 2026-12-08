@@ -22,21 +22,21 @@ __int64 __fastcall lambda_497cdd3be1990e13318bbe793e150545_::operator()(_QWORD *
   __int64 v10; // rbx
   __int64 (__fastcall *v11)(__int64, _QWORD, GUID *, __int64 *); // rdi
   __int64 *v12; // rax
-  __int64 v13; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int64 v14; // rcx
-  __int64 v15; // rcx
-  __int64 v16; // [rsp+30h] [rbp-18h] BYREF
+  IUnknownVtbl *v15; // rcx
+  struct IUnknown v16; // [rsp+30h] [rbp-18h] BYREF
   __int64 v17; // [rsp+38h] [rbp-10h] BYREF
   unsigned int v18; // [rsp+80h] [rbp+38h] BYREF
   unsigned int v19; // [rsp+88h] [rbp+40h] BYREF
   __int64 v20; // [rsp+90h] [rbp+48h] BYREF
-  __int64 v21; // [rsp+98h] [rbp+50h] BYREF
+  struct IUnknown v21; // [rsp+98h] [rbp+50h] BYREF
 
   v19 = 0;
   result = (*(__int64 (__fastcall **)(_QWORD, unsigned int *))(*(_QWORD *)a1[1] + 24LL))(a1[1], &v19);
   for ( i = 0; i < v19; ++i )
   {
-    v16 = 0LL;
+    v16.lpVtbl = 0LL;
     v4 = a1[1];
     v5 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v4 + 32LL);
     v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v16);
@@ -54,7 +54,7 @@ __int64 __fastcall lambda_497cdd3be1990e13318bbe793e150545_::operator()(_QWORD *
         result = v9(v8, j, &GUID_8b14e88b_5663_4caf_b196_c31479262831, &v20);
         if ( (int)result >= 0 )
         {
-          v21 = 0LL;
+          v21.lpVtbl = 0LL;
           v10 = v20;
           v11 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v20 + 24LL);
           v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v21);
@@ -62,18 +62,18 @@ __int64 __fastcall lambda_497cdd3be1990e13318bbe793e150545_::operator()(_QWORD *
           if ( (int)result >= 0 )
           {
             v17 = 0LL;
-            (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v21 + 32LL))(v21, &v17);
-            result = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64))(*(_QWORD *)v16 + 24LL))(
-                       v16,
+            (*((void (__fastcall **)(IUnknownVtbl *, __int64 *))v21.lpVtbl->QueryInterface + 4))(v21.lpVtbl, &v17);
+            result = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64, _QWORD, __int64))v16.lpVtbl->QueryInterface + 3))(
+                       v16.lpVtbl,
                        v20,
                        *((unsigned int *)a1 + 4),
                        v17);
           }
-          v13 = v21;
-          if ( v21 )
+          lpVtbl = v21.lpVtbl;
+          if ( v21.lpVtbl )
           {
-            v21 = 0LL;
-            result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+            v21.lpVtbl = 0LL;
+            result = (*((__int64 (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
           }
         }
         v14 = v20;
@@ -84,11 +84,11 @@ __int64 __fastcall lambda_497cdd3be1990e13318bbe793e150545_::operator()(_QWORD *
         }
       }
     }
-    v15 = v16;
-    if ( v16 )
+    v15 = v16.lpVtbl;
+    if ( v16.lpVtbl )
     {
-      v16 = 0LL;
-      result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+      v16.lpVtbl = 0LL;
+      result = (*((__int64 (__fastcall **)(IUnknownVtbl *))v15->QueryInterface + 2))(v15);
     }
   }
   return result;

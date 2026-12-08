@@ -41,12 +41,11 @@ void __fastcall MiUnlockFaultPageTable(__int64 a1)
   __int64 v19; // r9
   __int64 v20; // rcx
   struct _KPRCB *v21; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   char v23; // cl
-  unsigned __int32 v24; // eax
-  __int64 v25; // rdx
-  unsigned __int32 v26; // ett
-  signed __int32 v27[8]; // [rsp+0h] [rbp-38h] BYREF
+  signed __int32 v24; // eax
+  signed __int32 v25; // ett
+  signed __int32 v26[8]; // [rsp+0h] [rbp-38h] BYREF
   __int64 retaddr; // [rsp+38h] [rbp+0h]
 
   v1 = *(_QWORD *)(a1 + 16);
@@ -95,7 +94,7 @@ void __fastcall MiUnlockFaultPageTable(__int64 a1)
         v10 = (volatile signed __int32 *)(v7 + 4 * v8);
         if ( (v9 & 0x3FFFFFFF) != 0 )
         {
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
           {
             _InterlockedAnd(v10, 0xBFFFFFFF);
             _InterlockedDecrement(v10);
@@ -111,7 +110,7 @@ void __fastcall MiUnlockFaultPageTable(__int64 a1)
           {
             KeBugCheckEx(0x10u, (ULONG_PTR)v10, 0x100uLL, 0LL, 0LL);
           }
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
           {
             *v10 = 0;
           }
@@ -145,7 +144,7 @@ void __fastcall MiUnlockFaultPageTable(__int64 a1)
       v13 = 2LL;
     }
     v14 = (volatile signed __int64 **)&CurrentPrcb->SelfmapLockHandle[v13];
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
     {
       KiReleaseQueuedSpinLockInstrumented(v14, retaddr);
       goto LABEL_10;
@@ -167,13 +166,13 @@ LABEL_10:
     v16 = (__int64)v14[1];
     if ( (((unsigned __int8)v16 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v15 + 8), v16)) & 4) != 0 )
     {
-      _InterlockedOr(v27, 0);
+      _InterlockedOr(v26, 0);
       v17 = KeDisableInterrupts();
       KiHaltOnAddressWakeEntireList(v20, _InterlockedExchange64((volatile __int64 *)(v19 + 8 * v18 + 15867712), 0LL));
       if ( v17 )
       {
         v21 = KeGetCurrentPrcb();
-        SchedulerAssist = (unsigned __int32 *)v21->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)v21->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -181,14 +180,12 @@ LABEL_10:
           do
           {
             v25 = v24;
-            LODWORD(v25) = v24 & 0xFFDFFFFF;
-            v26 = v24;
-            v24 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v24 & 0xFFDFFFFF, v24);
+            v24 = _InterlockedCompareExchange(SchedulerAssist, v24 & 0xFFDFFFFF, v24);
           }
-          while ( v26 != v24 );
+          while ( v25 != v24 );
           if ( (v24 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v21, v25, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)v21);
           }
         }
         _enable();

@@ -26,9 +26,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
         winrt::Windows::Internal::Shell::implementation::WindowTabHost *this)
 {
   unsigned int v2; // r12d
-  __int64 *TileNotifications; // rax
+  struct IUnknown *TileNotifications; // rax
   const char *v4; // r9
-  __int64 *v5; // rax
+  struct IUnknown *v5; // rax
   int v6; // r14d
   unsigned int v7; // r15d
   __int64 v8; // rbx
@@ -65,11 +65,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     try
     {
       v30 = 0LL;
-      TileNotifications = winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
-                            (__int64 **)this + 54,
-                            &v31,
-                            *((_QWORD *)this + 56),
-                            &v30);
+      TileNotifications = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
+                                               (__int64 **)this + 54,
+                                               &v31,
+                                               *((_QWORD *)this + 56),
+                                               &v30);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v22, TileNotifications);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
@@ -79,21 +79,21 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x1A9,
-        (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+        (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
         v4);
       LODWORD(v30) = *((_DWORD *)v28 + 3);
-      WindowTabHostTelemetry::WindowTabHostFindTileNotificationsFailed<winrt::hresult>(&v30);
+      WindowTabHostTelemetry::WindowTabHostFindTileNotificationsFailed<winrt::hresult>((int *)&v30);
       goto LABEL_21;
     }
   }
   else
   {
     v30 = 0LL;
-    v5 = winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
-           (__int64 **)this + 54,
-           &v31,
-           *((_QWORD *)this + 56),
-           &v30);
+    v5 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
+                              (__int64 **)this + 54,
+                              &v31,
+                              *((_QWORD *)this + 56),
+                              &v30);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v22, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);

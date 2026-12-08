@@ -51,7 +51,7 @@ __int64 __fastcall ndisReferenceOpenByHandle(__int64 a1, unsigned __int8 a2)
       KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 232));
       if ( (*(_DWORD *)(a1 + 224) & 0x8000) == 0 )
       {
-        v3 = ndisMTryReferenceOpen(a1, v4);
+        v3 = ndisMTryReferenceOpen((struct _NDIS_OPEN_BLOCK *)a1, v4);
       }
       KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)(a1 + 232));
       break;

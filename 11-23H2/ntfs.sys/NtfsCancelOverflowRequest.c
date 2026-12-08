@@ -9,7 +9,7 @@
 
 void __fastcall NtfsCancelOverflowRequest(__int64 a1, _IRP *a2)
 {
-  __int64 Information; // r14
+  ULONG_PTR Information; // r14
   bool v5; // r12
   __int64 v6; // rsi
   KIRQL v7; // r8

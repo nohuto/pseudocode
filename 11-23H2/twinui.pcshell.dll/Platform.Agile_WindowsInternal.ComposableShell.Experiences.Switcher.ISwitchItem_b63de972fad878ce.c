@@ -18,7 +18,7 @@ __int64 __fastcall Platform::Agile<WindowsInternal::ComposableShell::Experiences
 {
   unsigned int (__fastcall *v4)(_QWORD **, GUID *, __int64 *); // rbx
   Platform::Details *v5; // rcx
-  struct IUnknown *ObjectContext; // rax
+  IUnknown *ObjectContext; // rax
   HRESULT ContextToken; // eax
   __int64 v9; // [rsp+38h] [rbp+10h] BYREF
 
@@ -32,7 +32,7 @@ __int64 __fastcall Platform::Agile<WindowsInternal::ComposableShell::Experiences
     {
       *(_DWORD *)(a1 + 24) = 0;
       ObjectContext = Platform::Details::GetObjectContext(v5);
-      Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)(a1 + 8), (__int64)ObjectContext);
+      Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)(a1 + 8), ObjectContext);
       ContextToken = CoGetContextToken((ULONG_PTR *)(a1 + 16));
       if ( ContextToken < 0 )
       {

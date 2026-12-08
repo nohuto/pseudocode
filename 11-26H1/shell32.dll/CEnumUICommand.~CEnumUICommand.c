@@ -16,7 +16,7 @@ void __fastcall CEnumUICommand::~CEnumUICommand(CEnumUICommand *this)
 
   *(_QWORD *)this = &CEnumUICommand::`vftable'{for `IEnumUICommand'};
   *((_QWORD *)this + 1) = &CEnumUICommand::`vftable'{for `IEnumExplorerCommand'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
   CDPA_Base<tagWVTASKITEM const,CTContainer_PolicyUnOwned<tagWVTASKITEM const>>::Destroy((struct _DPA **)this + 4);
   if ( *((_QWORD *)this + 5) )
   {

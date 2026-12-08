@@ -86,7 +86,7 @@ __int64 __fastcall CCategoryEnum::_CreateIDList(
         }
         ILFree(v4);
       }
-      SafeRelease<IViewSettings>((__int64 *)&pidl);
+      SafeRelease<IViewSettings>((IUnknown *)&pidl);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
       goto LABEL_25;
     }

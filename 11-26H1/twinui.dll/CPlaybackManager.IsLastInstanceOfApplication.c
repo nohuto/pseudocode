@@ -36,7 +36,7 @@ __int64 __fastcall CPlaybackManager::IsLastInstanceOfApplication(
   __int64 (__fastcall ***v21)(_QWORD, _QWORD, _QWORD); // rcx
   __int64 v22; // rcx
   int (__fastcall ***v23)(_QWORD, _QWORD, _QWORD); // rcx
-  CPlaybackManager *v24; // r13
+  RTL_SRWLOCK *v24; // r13
   IUnknown **v25; // rax
   unsigned int v26; // ebx
   void *v27; // rbx
@@ -65,18 +65,18 @@ __int64 __fastcall CPlaybackManager::IsLastInstanceOfApplication(
   void *ppvOut; // [rsp+78h] [rbp-39h] BYREF
   void *v52; // [rsp+80h] [rbp-31h] BYREF
   struct IImmersiveApplication *v53; // [rsp+88h] [rbp-29h] BYREF
-  CPlaybackManager *v54; // [rsp+90h] [rbp-21h] BYREF
+  RTL_SRWLOCK *v54; // [rsp+90h] [rbp-21h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+98h] [rbp-19h] BYREF
   HSTRING string; // [rsp+B0h] [rbp-1h] BYREF
 
-  v54 = this;
+  v54 = (RTL_SRWLOCK *)this;
   v53 = a4;
   ppvOut = 0LL;
   *a5 = 1;
   v46 = 0LL;
   v47 = 0;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v44);
+  v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v44);
   v9 = IUnknown_QueryService(
          *v8,
          &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -177,7 +177,7 @@ __int64 __fastcall CPlaybackManager::IsLastInstanceOfApplication(
   v52 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v52);
   v24 = v54;
-  v25 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)v54, &v53);
+  v25 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(v54, &v53);
   v26 = (unsigned int)IUnknown_QueryService(
                         *v25,
                         &GUID_be47f3f2_56c0_40dd_a5ad_ba88325ea0ce,
@@ -221,7 +221,7 @@ __int64 __fastcall CPlaybackManager::IsLastInstanceOfApplication(
   }
   v50 = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v50);
-  v34 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)v24, &v54);
+  v34 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(v24, &v54);
   v35 = (unsigned int)IUnknown_QueryService(
                         *v34,
                         &GUID_b424c6f2_89a8_4bf1_8946_41454468d78c,

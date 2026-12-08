@@ -11,7 +11,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::ChainInterfaces<ImmersiveShellComponentCreator,IImmersiveComponentCreator,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         _QWORD *a3)
 {
   const struct _GUID *v4; // rcx
@@ -21,21 +21,20 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( !*(_DWORD *)a2
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
     *a3 = a1;
-    (*(void (__fastcall **)(__int64, __int64, _QWORD *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
+    (*(void (__fastcall **)(__int64, GUID *, _QWORD *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
     return 0LL;
   }
-  if ( InlineIsEqualGUID((const struct _GUID *)a2, &GUID_17f0c53d_fae4_44a6_9dc6_ff79f1b092c1)
+  if ( InlineIsEqualGUID(a2, &GUID_17f0c53d_fae4_44a6_9dc6_ff79f1b092c1)
     || InlineIsEqualGUID(v4, &GUID_329e4902_ae76_4a2c_a557_e9c4aa2ab9d8) )
   {
     *v5 = v6;
     CanCastTo = 0;
-LABEL_10:
+LABEL_9:
     (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v5 + 8LL))(*v5);
     return (unsigned int)CanCastTo;
   }
@@ -45,7 +44,7 @@ LABEL_10:
                 v5);
   if ( CanCastTo >= 0 )
   {
-    goto LABEL_10;
+    goto LABEL_9;
   }
   return (unsigned int)CanCastTo;
 }

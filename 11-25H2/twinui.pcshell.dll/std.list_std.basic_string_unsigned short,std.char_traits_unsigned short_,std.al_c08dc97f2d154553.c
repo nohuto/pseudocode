@@ -20,7 +20,7 @@ _QWORD *__fastcall std::list<std::wstring>::_Emplace<std::wstring const &>(__int
     std::_Xlength_error((__int64)"list too long");
   }
   v8 = std::_Allocate<16,std::_Default_allocate_traits,0>(48LL);
-  std::wstring::wstring((__int64)(v8 + 2), a3);
+  std::wstring::wstring((__int64)(v8 + 2), (_RTL_CRITICAL_SECTION *)a3);
   ++*(_QWORD *)(a1 + 8);
   v6 = *(_QWORD **)(a2 + 8);
   *v8 = a2;

@@ -27,8 +27,8 @@
 
 void __fastcall MiUnlockStealVm(__int64 a1)
 {
-  __int64 v1; // rdi
-  __int64 v3; // rdx
+  _MMSUPPORT_FULL *v1; // rdi
+  unsigned __int8 v3; // dl
   _OWORD *v4; // rcx
   __int64 v5; // rax
   struct _KTHREAD *CurrentThread; // rbx
@@ -59,18 +59,18 @@ void __fastcall MiUnlockStealVm(__int64 a1)
   __int128 v31; // [rsp+2Ch] [rbp-7Ch]
   _OWORD v32[3]; // [rsp+40h] [rbp-68h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 24);
+  v1 = *(_MMSUPPORT_FULL **)(a1 + 24);
   if ( v1 )
   {
     MiUnlockFaultPageTable(a1 + 24);
-    v3 = *(unsigned __int8 *)(a1 + 36);
+    v3 = *(_BYTE *)(a1 + 36);
     if ( (*(_BYTE *)(a1 + 37) & 1) != 0 )
     {
       MiUnlockWorkingSetExclusive(v1, v3);
     }
     else
     {
-      MiUnlockWorkingSetShared(v1, v3);
+      MiUnlockWorkingSetShared((__int64)v1, v3);
     }
     *(_QWORD *)(a1 + 24) = 0LL;
   }
@@ -131,8 +131,8 @@ void __fastcall MiUnlockStealVm(__int64 a1)
             {
               break;
             }
-            KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
-            KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, v29);
+            KiReleaseThreadLockLowerIrql(CurrentThread, 0);
+            KiAcquireThreadLockRaiseToDpc(CurrentThread, v29);
           }
           if ( !CurrentThread->ApcStateIndex
             || (CurrentThread->ApcState.InProgressFlags & 1) != 0

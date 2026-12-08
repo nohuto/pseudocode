@@ -87,15 +87,11 @@ __int64 __fastcall CTraceCollector::EscalateScenario(CTraceCollector *this, int 
             v6,
             v7);
     if ( v11 < 0
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xBu,
-        (__int64)&WPP_abfaf5d95e39352a834a652a81db3ae3_Traceguids,
-        v11);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_abfaf5d95e39352a834a652a81db3ae3_Traceguids, v11);
     }
     v12 = L"stableid\\LockScreenDiagnosticsStart\\complete";
   }
@@ -137,16 +133,16 @@ __int64 __fastcall CTraceCollector::EscalateScenario(CTraceCollector *this, int 
         _lambda_f797ced12571d8b6384b94fd58acdc96_::_lambda_invoker_cdecl_);
       WinlogonProvider::TraceCollectedWhenLocked_(v35, v32, v15, a3);
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v36 = "Start";
       if ( !a3 )
       {
         v36 = "Stop";
       }
-      WPP_SF_ds(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)"Stop", v34, v15, v36);
+      WPP_SF_ds(WPP_GLOBAL_Control->Logger, (__int64)"Stop", v34, v15, v36);
     }
     String = AllocAndLoadString(0x1773u, 0LL);
     v41 = String;
@@ -166,16 +162,16 @@ __int64 __fastcall CTraceCollector::EscalateScenario(CTraceCollector *this, int 
     v17 = 183LL;
     goto LABEL_61;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v16 = "Start";
     if ( !a3 )
     {
       v16 = "Stop";
     }
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_abfaf5d95e39352a834a652a81db3ae3_Traceguids, v16);
+    WPP_SF_s(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_abfaf5d95e39352a834a652a81db3ae3_Traceguids, v16);
   }
   if ( !a3 )
   {

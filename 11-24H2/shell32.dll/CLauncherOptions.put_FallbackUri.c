@@ -73,7 +73,7 @@ LABEL_12:
     if ( *((struct Windows::Foundation::IUriRuntimeClass **)this + 32) != a2 )
     {
       string = (HSTRING)a2;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&string);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&string);
       string = (HSTRING)*((_QWORD *)this + 32);
       *((_QWORD *)this + 32) = a2;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);

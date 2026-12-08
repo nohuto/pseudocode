@@ -83,7 +83,7 @@ __int64 __fastcall KiSrcuNotifyWorkerDpcRoutine(__int64 a1, __int64 a2, ULONG_PT
   }
   else
   {
-    KiSrcuNotifyGracePeriodStartedOnCpu(a2, (__int64)CurrentPrcb);
+    KiSrcuNotifyGracePeriodStartedOnCpu(a2, CurrentPrcb);
   }
   return KiSrcuNotifyWorkerSelectAndQueue(a3, a4);
 }

@@ -20,7 +20,7 @@ char __fastcall std::all_of_winrt::Windows::Foundation::Collections::IIterator_w
   __int64 v4; // rsi
   void (__fastcall ***v6)(_QWORD, const IID *, __int64 *); // [rsp+20h] [rbp-40h] BYREF
   __int64 v7; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v8; // [rsp+30h] [rbp-30h] BYREF
+  struct IInspectable v8; // [rsp+30h] [rbp-30h] BYREF
   __int64 (__fastcall ***v9)(_QWORD, void *, _QWORD **); // [rsp+38h] [rbp-28h] BYREF
   __int64 v10[4]; // [rsp+40h] [rbp-20h] BYREF
 
@@ -45,9 +45,9 @@ char __fastcall std::all_of_winrt::Windows::Foundation::Collections::IIterator_w
     {
       winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(v10);
     }
-    if ( v8 )
+    if ( v8.lpVtbl )
     {
-      winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v8);
+      winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)&v8);
     }
     if ( v9 )
     {

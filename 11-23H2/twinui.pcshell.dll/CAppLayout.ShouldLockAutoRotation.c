@@ -10,7 +10,7 @@
 _BOOL8 __fastcall CAppLayout::ShouldLockAutoRotation(RTL_SRWLOCK *this)
 {
   RTL_SRWLOCK *v2; // rdi
-  BOOL v3; // ebx
+  _BOOL8 v3; // rbx
 
   v2 = this + 2;
   AcquireSRWLockShared(this + 2);

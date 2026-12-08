@@ -9,7 +9,7 @@
 
 __int64 TcpTemplatesInit()
 {
-  unsigned __int64 v0; // rbx
+  __int64 v0; // rbx
   int v1; // edi
   _BYTE v3[24]; // [rsp+20h] [rbp-48h] BYREF
   __int64 (__fastcall *v4)(int, int, int, int, __int64, int, __int64); // [rsp+38h] [rbp-30h]
@@ -23,14 +23,13 @@ __int64 TcpTemplatesInit()
   v5 = RawInitializeClient;
   while ( 1 )
   {
-    *(_OWORD *)v3 = **(_OWORD **)((char *)&TemplateCalloutKeys + v0);
+    *(GUID *)v3 = *TemplateCalloutKeys[v0];
     v1 = FwpsCalloutRegisterWithoutDevice0((__int64)v3, 0LL);
     if ( v1 < 0 )
     {
       break;
     }
-    v0 += 8LL;
-    if ( v0 >= 0x20 )
+    if ( (unsigned __int64)++v0 >= 4 )
     {
       return (unsigned int)v1;
     }

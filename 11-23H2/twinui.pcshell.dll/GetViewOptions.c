@@ -16,7 +16,7 @@ __int64 __fastcall GetViewOptions(__int64 a1, __m128 *a2, __int64 a3, int a4)
 {
   int v5; // eax
   int v6; // eax
-  void *v7; // rbx
+  const void *v7; // rbx
   signed __int64 v8; // rdi
   const void *v9; // rdx
   char *v10; // rbx
@@ -69,7 +69,7 @@ __int64 __fastcall GetViewOptions(__int64 a1, __m128 *a2, __int64 a3, int a4)
           (__m128)_xmm);
   if ( v17 != (void **)a3 )
   {
-    v7 = *(void **)a3;
+    v7 = *(const void **)a3;
     v8 = *(_QWORD *)(a3 + 8) - *(_QWORD *)a3;
     if ( v8 >> 4 )
     {

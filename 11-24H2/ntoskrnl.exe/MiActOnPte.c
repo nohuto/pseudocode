@@ -53,19 +53,19 @@ __int64 __fastcall MiActOnPte(
   unsigned __int64 v11; // r15
   _KPROCESS *Process; // rsi
   unsigned __int64 v14; // rax
-  __int64 v15; // r8
+  unsigned __int64 v15; // r8
   char v16; // cl
   __int16 v17; // dx
   __int16 v18; // r10
-  __int64 v19; // r9
+  unsigned __int64 v19; // r9
   unsigned __int64 v20; // rax
-  __int64 v22; // r8
+  unsigned __int64 v22; // r8
   __int64 v23; // r10
   __int64 v24; // rax
   __int64 v25; // rax
   __int64 v26; // rax
   __int64 v27; // r14
-  __int64 v28; // rcx
+  unsigned __int64 v28; // rcx
   unsigned __int64 v29; // rsi
   unsigned __int64 v30; // rbx
   _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *IdealProcessorAssignmentBlock; // rax

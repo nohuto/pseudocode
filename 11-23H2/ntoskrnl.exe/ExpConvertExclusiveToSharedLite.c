@@ -10,11 +10,11 @@
  *     KxReleaseQueuedSpinLock
  */
 
-__int64 __fastcall ExpConvertExclusiveToSharedLite(__int64 a1)
+__int64 __fastcall ExpConvertExclusiveToSharedLite(PERESOURCE a1)
 {
-  int v2; // ebp
-  volatile signed __int32 *v3; // rax
-  char v4; // si
+  ULONG NumberOfSharedWaiters; // ebp
+  volatile signed __int32 *SharedWaiters; // rax
+  UCHAR WaiterPriority; // si
   unsigned __int64 OldIrql; // rdi
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // al
@@ -26,16 +26,16 @@ __int64 __fastcall ExpConvertExclusiveToSharedLite(__int64 a1)
   volatile signed __int32 *v13; // [rsp+50h] [rbp+8h] BYREF
 
   memset(&v12, 0, sizeof(v12));
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), &v12);
-  v2 = *(_DWORD *)(a1 + 72);
-  *(_DWORD *)(a1 + 72) = 0;
-  *(_WORD *)(a1 + 26) &= ~0x80u;
-  v3 = *(volatile signed __int32 **)(a1 + 32);
-  *(_QWORD *)(a1 + 32) = 0LL;
-  *(_DWORD *)(a1 + 64) += v2;
-  v4 = *(_BYTE *)(a1 + 27);
-  v13 = v3;
-  KxReleaseQueuedSpinLock((signed __int64)&v12);
+  KeAcquireInStackQueuedSpinLock(&a1->SpinLock, &v12);
+  NumberOfSharedWaiters = a1->NumberOfSharedWaiters;
+  a1->NumberOfSharedWaiters = 0;
+  a1->Flag &= ~0x80u;
+  SharedWaiters = (volatile signed __int32 *)a1->SharedWaiters;
+  a1->SharedWaiters = 0LL;
+  a1->ActiveEntries += NumberOfSharedWaiters;
+  WaiterPriority = a1->WaiterPriority;
+  v13 = SharedWaiters;
+  KxReleaseQueuedSpinLock(&v12);
   OldIrql = v12.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -49,15 +49,15 @@ __int64 __fastcall ExpConvertExclusiveToSharedLite(__int64 a1)
       SchedulerAssist[5] &= v10;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
   result = KeWakeWaitChain(&v13, 0, 0);
-  if ( v2 && v4 )
+  if ( NumberOfSharedWaiters && WaiterPriority )
   {
-    result = ExpApplyPriorityBoost(a1, 65280, (__int64)KeGetCurrentThread());
+    result = ExpApplyPriorityBoost((__int64)a1, 65280, KeGetCurrentThread());
   }
   __incgsdword(0x8A74u);
   return result;

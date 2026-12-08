@@ -73,7 +73,7 @@ struct _LIST_ENTRY *__fastcall MiObtainReferencedSecureVad(unsigned __int64 *a1,
   }
   if ( ((__int64)Address[3].Flink & 1) != 0 )
   {
-    MiWaitForVadDeletion(Address);
+    MiWaitForVadDeletion((__int64)Address);
     MiUnlockAndDereferenceVad((ULONG_PTR)Address);
     *a2 = (*(_DWORD *)(BugCheckParameter4 + 500) & 0x20) != 0 ? -1073741558 : -1073741664;
     return 0LL;

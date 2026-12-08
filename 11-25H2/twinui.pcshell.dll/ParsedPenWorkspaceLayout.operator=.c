@@ -13,7 +13,7 @@ __int64 **__fastcall ParsedPenWorkspaceLayout::operator=(__int64 **a1, __int64 *
 {
   void *v4; // r8
   __int64 *v5; // rdi
-  __int64 v6; // rbp
+  __int64 *v6; // rbp
   __int64 *v7; // rdx
   __int64 *v8; // rcx
 
@@ -21,8 +21,8 @@ __int64 **__fastcall ParsedPenWorkspaceLayout::operator=(__int64 **a1, __int64 *
   {
     CTSimpleArray<Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>>>::RemoveAll((__int64)a1);
     v5 = *a2;
-    v6 = (__int64)&(*a2)[(_QWORD)a2[1]];
-    while ( v5 != (__int64 *)v6 )
+    v6 = &(*a2)[(_QWORD)a2[1]];
+    while ( v5 != v6 )
     {
       v7 = a1[1];
       if ( v7 != a1[3]

@@ -88,7 +88,7 @@ void __fastcall StartupFolderNotification::CheckForNewStartupAppAdded(StartupFol
   __int64 v59; // [rsp+1B8h] [rbp+B0h]
   int v60; // [rsp+1C0h] [rbp+B8h]
   int v61; // [rsp+1C4h] [rbp+BCh]
-  __int64 v62; // [rsp+1C8h] [rbp+C0h] BYREF
+  RTL_SRWLOCK v62; // [rsp+1C8h] [rbp+C0h] BYREF
   __int128 v63; // [rsp+1D0h] [rbp+C8h] BYREF
   __int64 v64; // [rsp+1E0h] [rbp+D8h]
   __int64 v65; // [rsp+1E8h] [rbp+E0h]

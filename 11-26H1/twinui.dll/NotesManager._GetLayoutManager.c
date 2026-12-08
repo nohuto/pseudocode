@@ -23,7 +23,7 @@ __int64 __fastcall NotesManager::_GetLayoutManager(NotesManager *this, struct II
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 32, &v12);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 4, &v12);
   v5 = IUnknown_QueryService(
          *v4,
          (const GUID *const)&SID_IImmersiveMonitorService,

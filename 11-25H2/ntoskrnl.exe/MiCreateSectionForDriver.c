@@ -27,7 +27,7 @@ __int64 __fastcall MiCreateSectionForDriver(UNICODE_STRING *p_DestinationString,
   int v9; // r10d
   unsigned __int16 Length; // bx
   __int64 v11; // rcx
-  unsigned __int16 *p_Length; // rsi
+  UNICODE_STRING *v12; // rsi
   unsigned __int8 *v13; // rdi
   __int64 v14; // r14
   NTSTATUS v15; // ebx
@@ -60,7 +60,7 @@ __int64 __fastcall MiCreateSectionForDriver(UNICODE_STRING *p_DestinationString,
       if ( (NtGlobalFlag2 & 8) != 0 )
       {
         DestinationString.Length = 176;
-        if ( (int)MiGetBaseNameFromImageFileName(&p_DestinationString->Length, (__int64)&Source) < 0 )
+        if ( (int)MiGetBaseNameFromImageFileName(&p_DestinationString->Length, &Source) < 0 )
         {
           Length = Source.Length;
         }
@@ -86,7 +86,7 @@ __int64 __fastcall MiCreateSectionForDriver(UNICODE_STRING *p_DestinationString,
       {
         Length = Source.Length;
       }
-      p_Length = &p_DestinationString->Length;
+      v12 = p_DestinationString;
       if ( Pool2 )
       {
         KeComputeSha256((const __m128i *)p_DestinationString->Buffer, p_DestinationString->Length, v26);
@@ -108,13 +108,13 @@ __int64 __fastcall MiCreateSectionForDriver(UNICODE_STRING *p_DestinationString,
         }
         p_DestinationString = &DestinationString;
       }
-      if ( (int)KdPullRemoteFile(p_Length, (__int64)p_DestinationString) < 0 )
+      if ( (int)KdPullRemoteFile(&v12->Length, (__int64)p_DestinationString) < 0 )
       {
-        p_DestinationString = (UNICODE_STRING *)p_Length;
+        p_DestinationString = v12;
       }
       else
       {
-        DbgPrintEx(0x66u, 2u, "MmLoadSystemImage: Pulled %wZ from kd\n", p_Length);
+        DbgPrintEx(0x66u, 2u, "MmLoadSystemImage: Pulled %wZ from kd\n", v12);
       }
     }
     ObjectAttributes.Length = 48;

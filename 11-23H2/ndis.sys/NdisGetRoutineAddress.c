@@ -29,7 +29,7 @@ PVOID __stdcall NdisGetRoutineAddress(PNDIS_STRING NdisRoutineName)
   }
   else
   {
-    ExportedRoutineByName = FindExportedRoutineByName(*((char **)ndisDriverObject + 3), (__int64)&DestinationString);
+    ExportedRoutineByName = FindExportedRoutineByName(*((char **)ndisDriverObject + 3), &DestinationString);
   }
   v3 = ExportedRoutineByName;
   RtlFreeAnsiString(&DestinationString);

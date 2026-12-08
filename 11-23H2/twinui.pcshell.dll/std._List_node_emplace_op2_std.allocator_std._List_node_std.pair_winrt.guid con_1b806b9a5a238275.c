@@ -25,6 +25,6 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<st
   a1[1] = v8;
   *((_OWORD *)v8 + 1) = *a3;
   *((_QWORD *)v8 + 4) = *a4;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)v8 + 4);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)v8 + 2);
   return a1;
 }

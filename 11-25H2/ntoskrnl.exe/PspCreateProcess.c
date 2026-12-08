@@ -25,7 +25,7 @@
 NTSTATUS __fastcall PspCreateProcess(
         _QWORD *a1,
         int a2,
-        __int64 a3,
+        PCOBJECT_ATTRIBUTES a3,
         ULONG_PTR a4,
         KPROCESSOR_MODE AccessMode,
         unsigned int a6,
@@ -33,26 +33,26 @@ NTSTATUS __fastcall PspCreateProcess(
         void *a8,
         void *a9)
 {
-  __int64 v11; // rax
-  int v12; // eax
+  PUNICODE_STRING ObjectName; // rax
+  ULONG Attributes; // eax
   int v13; // eax
   NTSTATUS result; // eax
   PVOID v15; // r12
-  int ProcessProtectionRequirementsFromImage; // esi
+  NTSTATUS ProcessProtectionRequirementsFromImage; // esi
   _BYTE *v17; // r14
   __int64 v18; // rdx
   char v19; // bl
   char v20; // al
   const void **v21; // rdx
   int v22; // eax
-  int v23; // ebx
+  NTSTATUS v23; // ebx
   char v24; // al
   unsigned __int8 v25; // [rsp+80h] [rbp-238h] BYREF
   char v26; // [rsp+81h] [rbp-237h] BYREF
   char v27; // [rsp+82h] [rbp-236h] BYREF
   char v28[5]; // [rsp+83h] [rbp-235h] BYREF
   __int16 v29[2]; // [rsp+88h] [rbp-230h] BYREF
-  int v30; // [rsp+8Ch] [rbp-22Ch]
+  unsigned int v30; // [rsp+8Ch] [rbp-22Ch]
   PVOID SystemArgument1; // [rsp+90h] [rbp-228h] BYREF
   PVOID v32; // [rsp+98h] [rbp-220h] BYREF
   int v33; // [rsp+A0h] [rbp-218h]
@@ -63,7 +63,7 @@ NTSTATUS __fastcall PspCreateProcess(
   PVOID v38; // [rsp+C8h] [rbp-1F0h]
   HANDLE v39; // [rsp+D0h] [rbp-1E8h]
   struct _ACCESS_STATE v40[2]; // [rsp+E0h] [rbp-1D8h] BYREF
-  int v41; // [rsp+260h] [rbp-58h]
+  ULONG v41; // [rsp+260h] [rbp-58h]
   KPROCESSOR_MODE v42; // [rsp+264h] [rbp-54h]
   __int64 v43; // [rsp+268h] [rbp-50h]
 
@@ -100,17 +100,17 @@ NTSTATUS __fastcall PspCreateProcess(
     }
     if ( a3 )
     {
-      if ( *(_QWORD *)(a3 + 8) )
+      if ( a3->RootDirectory )
       {
         return STATUS_INVALID_PARAMETER;
       }
-      v11 = *(_QWORD *)(a3 + 16);
-      if ( !v11
-        || !*(_QWORD *)(v11 + 8)
-        || !*(_WORD *)v11
-        || *(_DWORD *)(a3 + 24) != 512
-        || *(_QWORD *)(a3 + 32)
-        || *(_QWORD *)(a3 + 40) )
+      ObjectName = a3->ObjectName;
+      if ( !ObjectName
+        || !ObjectName->Buffer
+        || !ObjectName->Length
+        || a3->Attributes != 512
+        || a3->SecurityDescriptor
+        || a3->SecurityQualityOfService )
       {
         return STATUS_INVALID_PARAMETER;
       }
@@ -130,24 +130,24 @@ NTSTATUS __fastcall PspCreateProcess(
   {
     if ( AccessMode )
     {
-      if ( (a3 & 3) != 0 )
+      if ( ((unsigned __int8)a3 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v12 = *(_DWORD *)(a3 + 24);
-      v41 = v12;
+      Attributes = a3->Attributes;
+      v41 = Attributes;
     }
     else
     {
-      v12 = *(_DWORD *)(a3 + 24);
+      Attributes = a3->Attributes;
     }
     if ( AccessMode )
     {
-      v13 = v12 & 0x1DF2;
+      v13 = Attributes & 0x1DF2;
     }
     else
     {
-      v13 = v12 & 0x11FF2;
+      v13 = Attributes & 0x11FF2;
     }
     v41 = v13;
   }
@@ -212,7 +212,7 @@ LABEL_69:
         if ( v25 > 1u || (v19 = v26) != 0 )
         {
 LABEL_46:
-          ProcessProtectionRequirementsFromImage = -1073741637;
+          ProcessProtectionRequirementsFromImage = STATUS_NOT_SUPPORTED;
           goto LABEL_68;
         }
 LABEL_50:
@@ -236,7 +236,7 @@ LABEL_53:
           {
             if ( a3 )
             {
-              v21 = *(const void ***)(a3 + 16);
+              v21 = (const void **)a3->ObjectName;
             }
             else
             {
@@ -261,7 +261,7 @@ LABEL_53:
             v22 = PspAllocateProcess(
                     (ULONG_PTR)v17,
                     AccessMode,
-                    a3,
+                    (__int64)a3,
                     v19,
                     v25,
                     v27,

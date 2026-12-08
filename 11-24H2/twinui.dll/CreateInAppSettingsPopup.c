@@ -7,16 +7,16 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CreateInAppSettingsPopup(__int64 a1, __int64 a2, __int64 a3, __int64 *a4)
+__int64 __fastcall CreateInAppSettingsPopup(__int64 a1, __int64 a2, __int64 a3, _EVENT_DATA_DESCRIPTOR *a4)
 {
   HRESULT v7; // ebx
   LPVOID v8; // rbx
-  __int64 (__fastcall *v9)(LPVOID, __int64, _QWORD, __int64 *); // rdi
-  __int64 v10; // rax
-  __int64 v12; // [rsp+70h] [rbp+40h] BYREF
+  __int64 (__fastcall *v9)(LPVOID, __int64, _QWORD, ULONGLONG *); // rdi
+  ULONGLONG v10; // rax
+  ULONGLONG v12; // [rsp+70h] [rbp+40h] BYREF
   LPVOID ppv; // [rsp+78h] [rbp+48h] BYREF
 
-  *a4 = 0LL;
+  a4->Ptr = 0LL;
   v12 = 0LL;
   ppv = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
@@ -27,23 +27,23 @@ __int64 __fastcall CreateInAppSettingsPopup(__int64 a1, __int64 a2, __int64 a3, 
     if ( v7 >= 0 )
     {
       v8 = ppv;
-      v9 = *(__int64 (__fastcall **)(LPVOID, __int64, _QWORD, __int64 *))(*(_QWORD *)ppv + 104LL);
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
+      v9 = *(__int64 (__fastcall **)(LPVOID, __int64, _QWORD, ULONGLONG *))(*(_QWORD *)ppv + 104LL);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
       v7 = v9(v8, a1, 0LL, &v12);
       if ( v7 >= 0 )
       {
         if ( a2 )
         {
-          (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v12 + 32LL))(v12, a2);
+          (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v12 + 32LL))(v12, a2);
         }
-        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v12 + 144LL))(v12, 0LL);
+        (*(void (__fastcall **)(ULONGLONG, _QWORD))(*(_QWORD *)v12 + 144LL))(v12, 0LL);
         v10 = v12;
         v12 = 0LL;
-        *a4 = v10;
+        a4->Ptr = v10;
       }
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
   return (unsigned int)v7;
 }

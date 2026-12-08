@@ -67,11 +67,11 @@ __int64 __fastcall CAutoplayDeviceHandler::_TryInitializeCustomEvent(char **this
     }
     rguid = *v6;
     StringFromGUID2(&rguid, sz, 39);
-    ObjectProperties = (*(__int64 (__fastcall **)(__int64, OLECHAR *, const WCHAR *, char *))(*(_QWORD *)v18 + 32LL))(
+    ObjectProperties = (*(__int64 (__fastcall **)(__int64, OLECHAR *, const WCHAR *, char **))(*(_QWORD *)v18 + 32LL))(
                          v18,
                          sz,
                          L"CustomEvent",
-                         (char *)this + 40);
+                         this + 5);
     if ( ObjectProperties >= 0 )
     {
       v8 = -1LL;
@@ -85,11 +85,11 @@ __int64 __fastcall CAutoplayDeviceHandler::_TryInitializeCustomEvent(char **this
       if ( ObjectProperties >= 0 )
       {
         v10 = (LPVOID *)(this + 3);
-        if ( (*(int (__fastcall **)(__int64, OLECHAR *, const WCHAR *, char *))(*(_QWORD *)v18 + 32LL))(
+        if ( (*(int (__fastcall **)(__int64, OLECHAR *, const WCHAR *, char **))(*(_QWORD *)v18 + 32LL))(
                v18,
                sz,
                L"Label",
-               (char *)this + 24) >= 0
+               this + 3) >= 0
           && SHLoadIndirectString((PCWSTR)*v10, pszOutBuf, 0x104u, 0LL) >= 0 )
         {
           CoTaskMemFree(*v10);
@@ -100,11 +100,11 @@ __int64 __fastcall CAutoplayDeviceHandler::_TryInitializeCustomEvent(char **this
           while ( pszOutBuf[v8] );
           _AllocStringWorker<CTCoAllocPolicy>(v12, v11, pszOutBuf, v8, v15, this + 3);
         }
-        (*(void (__fastcall **)(__int64, OLECHAR *, const WCHAR *, char *))(*(_QWORD *)v18 + 32LL))(
+        (*(void (__fastcall **)(__int64, OLECHAR *, const WCHAR *, char **))(*(_QWORD *)v18 + 32LL))(
           v18,
           sz,
           L"Icon",
-          (char *)this + 32);
+          this + 4);
       }
     }
   }

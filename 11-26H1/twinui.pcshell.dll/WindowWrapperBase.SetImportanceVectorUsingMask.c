@@ -24,7 +24,7 @@ __int64 __fastcall WindowWrapperBase::SetImportanceVectorUsingMask(__int64 a1, i
   v12 = a3;
   v11 = a2;
   v3 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v9,
+         (HSTRING_HEADER *)v9,
          (__int64)&v11,
          a1 - 32,
          (__int64)&v12);

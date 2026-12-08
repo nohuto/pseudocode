@@ -40,8 +40,8 @@ __int64 __fastcall GrepRectBlt(__int64 **a1, struct ERECTL *a2)
   int v19; // ecx
   int v20; // r9d
   int v21; // r9d
-  _DWORD *v22; // rcx
-  __int128 v23; // xmm0
+  struct _RECTL *v22; // rcx
+  struct _RECTL v23; // xmm0
   __int64 *v24; // rax
   __int64 *v25; // rcx
   unsigned int v26; // edi
@@ -79,7 +79,7 @@ __int64 __fastcall GrepRectBlt(__int64 **a1, struct ERECTL *a2)
   __int64 v59; // [rsp+320h] [rbp+220h]
   __int64 v60; // [rsp+330h] [rbp+230h]
   __int64 *v61; // [rsp+340h] [rbp+240h]
-  __int128 v62; // [rsp+370h] [rbp+270h]
+  struct _RECTL v62; // [rsp+370h] [rbp+270h]
   __int64 v63; // [rsp+3A8h] [rbp+2A8h]
   int v64; // [rsp+3B0h] [rbp+2B0h]
   int v65; // [rsp+3B4h] [rbp+2B4h]
@@ -194,14 +194,14 @@ LABEL_30:
   {
     if ( ERECTL::bEmpty((ERECTL *)(v16 + 135)) )
     {
-      *(_OWORD *)v22 = *(_OWORD *)a2;
+      *v22 = *(struct _RECTL *)a2;
     }
     else
     {
       ERECTL::operator|=(v22, a2);
     }
   }
-  v23 = *(_OWORD *)a2;
+  v23 = *(struct _RECTL *)a2;
   v24 = a1[2];
   v64 = v21;
   v62 = v23;

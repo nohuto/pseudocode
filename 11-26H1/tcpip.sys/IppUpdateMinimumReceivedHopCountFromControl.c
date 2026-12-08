@@ -22,7 +22,7 @@ void __fastcall IppUpdateMinimumReceivedHopCountFromControl(__int64 a1, __int64 
       if ( v6 )
       {
         if ( *v4 != 1634496585
-          || !HasPrefix(*(_BYTE **)(a3 + 264), *(_BYTE **)(a3 + 248), v4[47])
+          || !HasPrefix(*(_BYTE **)(a3 + 264), *(IN6_ADDR **)(a3 + 248), v4[47])
           || (v6 = 31, v5 > 0x1Fu) )
         {
           *(_BYTE *)(a2 + 451) = v6;

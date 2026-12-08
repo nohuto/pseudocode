@@ -22,7 +22,7 @@ _OWORD *__fastcall StorProcessNVMeUnitEnumerator(_QWORD *a1, __int64 a2)
   __int64 v13; // rcx
   char v14; // al
   _OWORD *result; // rax
-  _QWORD *v16; // rdx
+  _QWORD **v16; // rdx
 
   v3 = *(_QWORD *)(a2 + 8);
   v5 = *(_BYTE *)(a2 + 93);
@@ -96,8 +96,8 @@ _OWORD *__fastcall StorProcessNVMeUnitEnumerator(_QWORD *a1, __int64 a2)
       a1[7] = 0LL;
     }
     ++result;
-    v16 = (_QWORD *)a1[16];
-    if ( (_QWORD *)*v16 != a1 + 15 )
+    v16 = (_QWORD **)a1[16];
+    if ( *v16 != a1 + 15 )
     {
       __fastfail(3u);
     }

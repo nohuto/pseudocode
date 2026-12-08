@@ -33,7 +33,7 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
   RTL_SRWLOCK *v12; // rsi
   signed __int32 v13; // eax
   signed __int32 v14; // edx
-  volatile signed __int32 *v15; // rbx
+  WindowManagementEvents *v15; // rbx
   int v16; // r8d
   int v17; // r8d
   int v18; // r15d
@@ -54,14 +54,14 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
   int v33; // r8d
   __int64 v34; // rcx
   __int64 v35; // rdi
-  void (__fastcall *v36)(__int64, _QWORD, volatile signed __int32 **); // rbx
+  void (__fastcall *v36)(__int64, _QWORD, WindowManagementEvents **); // rbx
   __int64 v37; // rcx
   __int64 v38; // rcx
   __int64 v39; // r15
-  int (__fastcall *v40)(__int64, _QWORD, volatile signed __int32 **); // rdi
+  int (__fastcall *v40)(__int64, _QWORD, WindowManagementEvents **); // rdi
   __int64 v41; // rcx
   __int64 v42; // rcx
-  void (__fastcall *v43)(__int64, _QWORD, volatile signed __int32 **); // rbx
+  void (__fastcall *v43)(__int64, _QWORD, WindowManagementEvents **); // rbx
   __int64 *v44; // rcx
   __int64 v45; // rax
   int v46; // r8d
@@ -77,7 +77,7 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
   __int128 v56; // [rsp+80h] [rbp-19h]
   __int128 v57; // [rsp+90h] [rbp-9h] BYREF
   _OWORD v58[5]; // [rsp+A0h] [rbp+7h] BYREF
-  volatile signed __int32 *v59; // [rsp+108h] [rbp+6Fh] BYREF
+  WindowManagementEvents *v59; // [rsp+108h] [rbp+6Fh] BYREF
   WindowManagementEvents *v60; // [rsp+110h] [rbp+77h] BYREF
   WindowManagementEvents *v61; // [rsp+118h] [rbp+7Fh] BYREF
 
@@ -124,20 +124,20 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
             v59 = 0LL;
             AcquireSRWLockExclusive((PSRWLOCK)this + 31);
             Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
-              &v59,
+              (volatile signed __int32 **)&v59,
               (volatile signed __int32 **)this + 30);
             if ( this != (WindowManagementEvents *)-248LL )
             {
               ReleaseSRWLockExclusive((PSRWLOCK)this + 31);
             }
-            v20 = v59;
+            v20 = (volatile signed __int32 *)v59;
             if ( v59 )
             {
               *(_QWORD *)&v53 = &v60;
               *((_QWORD *)&v53 + 1) = v54;
               Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_dd17c1921db611ab3d09c1997ea689ff_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2 *,Windows::Internal::Shell::WindowManagementEvents::WindowArrangementEventArgs>>(
                 (__int64 **)&v53,
-                v59,
+                (volatile signed __int32 *)v59,
                 (RTL_SRWLOCK *)this + 30);
               Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v20);
             }
@@ -195,13 +195,13 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
         v35 = *((_QWORD *)this + 20);
         if ( v35 )
         {
-          v36 = *(void (__fastcall **)(__int64, _QWORD, volatile signed __int32 **))(*(_QWORD *)v35 + 48LL);
+          v36 = *(void (__fastcall **)(__int64, _QWORD, WindowManagementEvents **))(*(_QWORD *)v35 + 48LL);
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v59);
           v36(v35, *(_QWORD *)a2, &v59);
           v15 = v59;
         }
-        (*(void (__fastcall **)(_QWORD, _QWORD, volatile signed __int32 *, _QWORD, _DWORD))(**((_QWORD **)this + 24)
-                                                                                          + 40LL))(
+        (*(void (__fastcall **)(_QWORD, _QWORD, WindowManagementEvents *, _QWORD, _DWORD))(**((_QWORD **)this + 24)
+                                                                                         + 40LL))(
           *((_QWORD *)this + 24),
           *(_QWORD *)a2,
           v15,
@@ -220,14 +220,14 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
           return;
         }
         v59 = 0LL;
-        v40 = *(int (__fastcall **)(__int64, _QWORD, volatile signed __int32 **))(*(_QWORD *)v39 + 48LL);
+        v40 = *(int (__fastcall **)(__int64, _QWORD, WindowManagementEvents **))(*(_QWORD *)v39 + 48LL);
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v59);
         if ( v40(v39, *(_QWORD *)a2, &v59) >= 0 )
         {
           v41 = *((_QWORD *)this + 23);
           if ( v41 )
           {
-            (*(void (__fastcall **)(__int64, volatile signed __int32 *, _QWORD, _QWORD, _WORD))(*(_QWORD *)v41 + 24LL))(
+            (*(void (__fastcall **)(__int64, WindowManagementEvents *, _QWORD, _QWORD, _WORD))(*(_QWORD *)v41 + 24LL))(
               v41,
               v59,
               *((_QWORD *)a2 + 2),
@@ -237,7 +237,7 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
           v42 = *((_QWORD *)this + 25);
           if ( v42 )
           {
-            (*(void (__fastcall **)(__int64, volatile signed __int32 *, _QWORD, _QWORD))(*(_QWORD *)v42 + 24LL))(
+            (*(void (__fastcall **)(__int64, WindowManagementEvents *, _QWORD, _QWORD))(*(_QWORD *)v42 + 24LL))(
               v42,
               v59,
               *((_QWORD *)a2 + 2),
@@ -256,7 +256,7 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
       v47 = *((_QWORD *)this + 20);
       if ( v47 )
       {
-        v43 = *(void (__fastcall **)(__int64, _QWORD, volatile signed __int32 **))(*(_QWORD *)v47 + 48LL);
+        v43 = *(void (__fastcall **)(__int64, _QWORD, WindowManagementEvents **))(*(_QWORD *)v47 + 48LL);
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v59);
         v43(v47, *(_QWORD *)a2, &v59);
         v15 = v59;
@@ -265,7 +265,7 @@ void __fastcall WindowManagementEvents::OnShellWindowManagementNotify(
       v45 = *v44;
       v46 = *((_DWORD *)a2 + 5);
       v53 = *(_OWORD *)((char *)a2 + 24);
-      (*(void (__fastcall **)(__int64 *, _QWORD, volatile signed __int32 *, _QWORD, int, __int128 *))(v45 + 32))(
+      (*(void (__fastcall **)(__int64 *, _QWORD, WindowManagementEvents *, _QWORD, int, __int128 *))(v45 + 32))(
         v44,
         *(_QWORD *)a2,
         v15,
@@ -359,7 +359,7 @@ LABEL_86:
           *(_DWORD *)&v54[16] = (unsigned __int8)v49;
           v55 = *(_OWORD *)v54;
           *(_QWORD *)&v56 = (unsigned __int8)v49;
-          v59 = (volatile signed __int32 *)this;
+          v59 = this;
           *(_QWORD *)&v53 = &v59;
           *((_QWORD *)&v53 + 1) = &v55;
           Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2 *,Windows::Internal::Shell::WindowManagementEvents::DragSizeInfoEventArgs>,Microsoft::WRL::InvokeModeOptions<-2>>::DoInvoke<_lambda_aabaf7662d0161c689091777dc4330b3_>(

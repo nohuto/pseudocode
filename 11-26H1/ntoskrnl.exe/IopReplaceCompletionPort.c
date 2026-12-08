@@ -10,36 +10,36 @@
  *     ObfReferenceObjectWithTag
  */
 
-__int64 __fastcall IopReplaceCompletionPort(__int64 a1, void *a2, __int64 a3)
+__int64 __fastcall IopReplaceCompletionPort(PFILE_OBJECT a1, void *a2, __int64 a3)
 {
-  KSPIN_LOCK *v3; // rbp
+  KSPIN_LOCK *p_IrpListLock; // rbp
   unsigned int v7; // edi
   KIRQL v8; // al
-  __int64 v9; // rcx
+  PIO_COMPLETION_CONTEXT CompletionContext; // rcx
   KIRQL v10; // r14
 
-  v3 = (KSPIN_LOCK *)(a1 + 184);
+  p_IrpListLock = &a1->IrpListLock;
   v7 = -1073741823;
-  v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 184));
-  v9 = *(_QWORD *)(a1 + 176);
+  v8 = KeAcquireSpinLockRaiseToDpc(&a1->IrpListLock);
+  CompletionContext = a1->CompletionContext;
   v10 = v8;
-  if ( v9 && *(_QWORD *)(a1 + 192) == a1 + 192 && !*(_QWORD *)(v9 + 16) )
+  if ( CompletionContext && a1->IrpList.Flink == &a1->IrpList && !CompletionContext[1].Port )
   {
-    ObfDereferenceObjectWithTag(*(PVOID *)v9, 'tlfD');
-    *(_DWORD *)(a1 + 80) &= 0xF1FFFFFF;
+    ObfDereferenceObjectWithTag(CompletionContext->Port, 'tlfD');
+    a1->Flags &= 0xF1FFFFFF;
     if ( a2 )
     {
       ObfReferenceObjectWithTag(a2, 'tlfD');
-      **(_QWORD **)(a1 + 176) = a2;
-      *(_QWORD *)(*(_QWORD *)(a1 + 176) + 8LL) = a3;
+      a1->CompletionContext->Port = a2;
+      a1->CompletionContext->Key = (PVOID)a3;
     }
     else
     {
-      ExFreePoolWithTag(*(PVOID *)(a1 + 176), 0);
-      *(_QWORD *)(a1 + 176) = 0LL;
+      ExFreePoolWithTag(a1->CompletionContext, 0);
+      a1->CompletionContext = 0LL;
     }
     v7 = 0;
   }
-  KeReleaseSpinLock(v3, v10);
+  KeReleaseSpinLock(p_IrpListLock, v10);
   return v7;
 }

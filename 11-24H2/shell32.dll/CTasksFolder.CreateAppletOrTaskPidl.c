@@ -23,7 +23,7 @@ __int64 __fastcall CTasksFolder::CreateAppletOrTaskPidl(
 {
   __int64 v8; // r15
   int ItemID; // ebx
-  const struct CControlPanelItem *v11; // r8
+  const ITEMIDLIST **v11; // r8
   const WCHAR *v12; // r8
   const ITEMIDLIST *v13; // r8
   __int64 v14; // rdx
@@ -44,14 +44,14 @@ __int64 __fastcall CTasksFolder::CreateAppletOrTaskPidl(
   if ( ItemID >= 0 )
   {
     v23 = 0;
-    v11 = (const struct CControlPanelItem *)a3;
+    v11 = a3;
     v21 = 0LL;
     v22 = 0LL;
     if ( !a3 )
     {
-      v11 = (const struct CControlPanelItem *)*((_QWORD *)a4 + 4);
+      v11 = (const ITEMIDLIST **)*((_QWORD *)a4 + 4);
     }
-    ItemID = IPropertyStore_SetString((__int64 *)ppv, (__int64)&DEVPKEY_NAME, (__int64)v11);
+    ItemID = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&DEVPKEY_NAME, (__int64)v11);
     if ( ItemID < 0 )
     {
       goto LABEL_21;
@@ -63,7 +63,7 @@ __int64 __fastcall CTasksFolder::CreateAppletOrTaskPidl(
       {
         v12 = (const WCHAR *)*((_QWORD *)a4 + 5);
       }
-      ItemID = IPropertyStore_SetString((__int64 *)ppv, (__int64)&PKEY_Keywords, (__int64)v12);
+      ItemID = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&PKEY_Keywords, (__int64)v12);
       if ( ItemID < 0 )
       {
         goto LABEL_21;
@@ -78,12 +78,12 @@ __int64 __fastcall CTasksFolder::CreateAppletOrTaskPidl(
       {
         goto LABEL_21;
       }
-      ItemID = IPropertyStore_SetString((__int64 *)ppv, (__int64)&unk_18068D090, (__int64)(a3 + 130));
+      ItemID = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&unk_18068D090, (__int64)(a3 + 130));
       if ( ItemID < 0 )
       {
         goto LABEL_21;
       }
-      ItemID = IPropertyStore_SetString((__int64 *)ppv, (__int64)&unk_18068D0A8, (__int64)a3);
+      ItemID = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&unk_18068D0A8, (__int64)a3);
       if ( ItemID < 0 )
       {
         goto LABEL_21;
@@ -102,7 +102,7 @@ __int64 __fastcall CTasksFolder::CreateAppletOrTaskPidl(
       v21 = *(_OWORD *)a4;
       LOBYTE(v23) = v16;
       v22 = v17;
-      ItemID = IPropertyStore_SetString((__int64 *)ppv, (__int64)&stru_18068D0D8, v18);
+      ItemID = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&stru_18068D0D8, v18);
       if ( ItemID < 0 )
       {
         goto LABEL_21;
@@ -116,7 +116,7 @@ __int64 __fastcall CTasksFolder::CreateAppletOrTaskPidl(
       {
         goto LABEL_20;
       }
-      v15 = IPropertyStore_SetString((__int64 *)ppv, (__int64)&unk_18068D0A8, (__int64)a5);
+      v15 = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&unk_18068D0A8, (__int64)a5);
     }
     ItemID = v15;
     if ( v15 < 0 )

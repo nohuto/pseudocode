@@ -175,7 +175,7 @@ LABEL_22:
     *(_QWORD *)v7 = 0LL;
     *(_BYTE *)(v7 + 34) = v21 & 0xF8 | 5;
     *v17 = ZeroPte;
-    MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v7 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v7 + 16));
     if ( v32 )
     {
       *v17 = MiUpdatePageFileHighInPte(*v17, 4294967293LL);
@@ -209,7 +209,7 @@ LABEL_22:
         v25[5] &= v26;
         if ( v27 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -13,7 +13,7 @@
 bool __fastcall EtwpTrackDecodeGuidForSession(__int64 a1, __int64 a2)
 {
   __int64 v2; // r15
-  volatile signed __int64 *v3; // rsi
+  _EX_RUNDOWN_REF *v3; // rsi
   __int64 v4; // r14
   bool v6; // bl
   _QWORD *i; // rdx
@@ -24,7 +24,7 @@ bool __fastcall EtwpTrackDecodeGuidForSession(__int64 a1, __int64 a2)
   __int64 v13; // rcx
 
   v2 = *(_QWORD *)(a2 + 104);
-  v3 = (volatile signed __int64 *)(a1 + 688);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 688);
   v4 = *(_QWORD *)(a2 + 32);
   v6 = 0;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 688), 0);
@@ -69,7 +69,7 @@ bool __fastcall EtwpTrackDecodeGuidForSession(__int64 a1, __int64 a2)
   }
   v6 = v13 == 0;
 LABEL_11:
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

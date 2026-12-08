@@ -28,7 +28,7 @@ __int64 __fastcall CFindMyMouseVisual::AnimateOut(CFindMyMouseVisual *this, __in
   __int64 v10; // [rsp+28h] [rbp-50h] BYREF
   _BYTE v11[72]; // [rsp+30h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  __int64 v14; // [rsp+90h] [rbp+18h] BYREF
+  struct IUnknown v14; // [rsp+90h] [rbp+18h] BYREF
   __int64 v15; // [rsp+98h] [rbp+20h] BYREF
 
   if ( *(_QWORD *)(a2 + 56) )
@@ -38,7 +38,7 @@ __int64 __fastcall CFindMyMouseVisual::AnimateOut(CFindMyMouseVisual *this, __in
       winrt::impl::consume_Windows_UI_Composition_ICompositionObject<winrt::Windows::UI::Composition::SpriteVisual>::Compositor(
         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))this + 23,
         &v9);
-      LODWORD(v14) = 1;
+      LODWORD(v14.lpVtbl) = 1;
       winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateScopedBatch(
         &v9,
         &v15,
@@ -52,7 +52,7 @@ __int64 __fastcall CFindMyMouseVisual::AnimateOut(CFindMyMouseVisual *this, __in
         &v15,
         &v10,
         (__int64)&v14);
-      if ( v14 )
+      if ( v14.lpVtbl )
       {
         winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v14);
       }
@@ -64,13 +64,13 @@ __int64 __fastcall CFindMyMouseVisual::AnimateOut(CFindMyMouseVisual *this, __in
     }
     catch ( ... )
     {
-      LODWORD(v14) = wil::details::in1diag3::Return_CaughtException(
-                       retaddr,
-                       (void *)0xAE,
-                       (unsigned int)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
-                       v7);
+      LODWORD(v14.lpVtbl) = wil::details::in1diag3::Return_CaughtException(
+                              retaddr,
+                              (void *)0xAE,
+                              (__int64)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
+                              v7);
       std::_Func_class<void,>::_Tidy(a2, v8);
-      return (unsigned int)v14;
+      return LODWORD(v14.lpVtbl);
     }
   }
   else

@@ -15,7 +15,7 @@ void __fastcall KiAddProcessorToGroupSchedulingDatabase(struct _KPRCB *a1)
   __int64 v2; // rcx
   unsigned int v3; // edi
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
-  unsigned int v5; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+50h] [rbp+8h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   KiInitializeProcessorGroupSchedulingData(a1);
@@ -23,7 +23,7 @@ void __fastcall KiAddProcessorToGroupSchedulingDatabase(struct _KPRCB *a1)
   KeAcquireInStackQueuedSpinLock(&KiSchedulingGroupLock, &LockHandle);
   if ( KiGroupSchedulingEnabled )
   {
-    v5 = 0;
+    v5.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
     {
       do

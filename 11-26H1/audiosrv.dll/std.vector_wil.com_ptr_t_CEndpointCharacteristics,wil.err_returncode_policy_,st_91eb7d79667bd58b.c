@@ -11,7 +11,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CEndpointCharacteristics,wil::err
         __int64 a1,
         __int64 *a2)
 {
-  __int64 v3; // rcx
+  __int64 *v3; // rcx
 
   if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
   {
@@ -21,9 +21,9 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CEndpointCharacteristics,wil::err
              a2);
   }
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    *(_QWORD **)(a1 + 8),
+    *(struct _GUID **)(a1 + 8),
     *a2);
-  v3 = *(_QWORD *)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = v3 + 8;
-  return (__int64 *)v3;
+  v3 = *(__int64 **)(a1 + 8);
+  *(_QWORD *)(a1 + 8) = v3 + 1;
+  return v3;
 }

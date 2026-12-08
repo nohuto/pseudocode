@@ -10,7 +10,7 @@
 
 __int64 __fastcall CTemplateBackground::_ConnectToView(CTemplateBackground *this, BOOL a2)
 {
-  __int64 *v4; // rbx
+  IUnknown *v4; // rbx
   HRESULT v5; // esi
   IUnknown *v7; // rcx
   IUnknown *punkTarget; // [rsp+30h] [rbp-28h] BYREF
@@ -50,7 +50,7 @@ __int64 __fastcall CTemplateBackground::_ConnectToView(CTemplateBackground *this
   }
   else
   {
-    v4 = (__int64 *)((char *)this + 256);
+    v4 = (IUnknown *)((char *)this + 256);
     v5 = ConnectToConnectionPoint(
            (IUnknown *)(((unsigned __int64)this + 232) & -(__int64)(this != 0LL)),
            &DIID_DShellFolderViewEvents,
@@ -58,7 +58,7 @@ __int64 __fastcall CTemplateBackground::_ConnectToView(CTemplateBackground *this
            *((IUnknown **)this + 32),
            (DWORD *)this + 60,
            0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 31);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 31);
     SafeRelease<IUpdatableItemSet>(v4);
   }
   return (unsigned int)v5;

@@ -17,7 +17,7 @@
 
 void __fastcall MiProtectAweValidPte(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
 {
-  __int64 v6; // rdx
+  unsigned __int64 v6; // rdx
   int v7; // ecx
   int v8; // eax
   int v9; // eax
@@ -26,11 +26,11 @@ void __fastcall MiProtectAweValidPte(__int64 a1, unsigned __int64 a2, unsigned _
   unsigned __int64 i; // r14
   unsigned int v13; // r14d
   int v14; // ebp
-  __int64 v15; // rbx
+  unsigned __int64 v15; // rbx
   __int64 TransitionPte; // rax
-  __int64 v17; // rbx
+  unsigned __int64 v17; // rbx
   unsigned __int64 ValidPte; // rax
-  __int64 v19; // r9
+  unsigned __int64 v19; // r9
   __int64 *ProcessorFlushList; // rax
   __int64 v21; // rdx
   __int64 v22; // rcx
@@ -99,7 +99,7 @@ LABEL_10:
   }
   if ( v14 )
   {
-    MiRewritePteWithLockBit(*(_QWORD *)(a1 + 104), 0LL, a2, v19);
+    MiRewritePteWithLockBit(*(_QWORD *)(a1 + 104), 0, a2, v19);
   }
   if ( !*(_QWORD *)(a1 + 120) )
   {

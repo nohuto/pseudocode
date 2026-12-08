@@ -24,22 +24,21 @@ __int64 __fastcall DynamicAudioEndpointManager::GetRule(
   int v8; // eax
   unsigned int v9; // ebx
   __int64 v10; // rax
-  __int64 (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *QueryInterface)(IControlChangeNotify *, const IID *const, void **); // rbx
   __int64 v12; // rcx
   int v13; // eax
   __int64 v14; // rdx
   RTL_SRWLOCK *v16; // [rsp+20h] [rbp-30h] BYREF
   __int64 v17; // [rsp+28h] [rbp-28h] BYREF
-  __int64 (__fastcall ***v18)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-20h] BYREF
-  char v19[24]; // [rsp+38h] [rbp-18h] BYREF
+  struct IControlChangeNotifyVtbl v18; // [rsp+30h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  __int64 v21; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v22; // [rsp+80h] [rbp+30h] BYREF
+  __int64 v20; // [rsp+70h] [rbp+20h] BYREF
+  RTL_SRWLOCK v21; // [rsp+80h] [rbp+30h] BYREF
 
-  v22 = a3;
+  v21.Ptr = (PVOID)a3;
   v6 = (RTL_SRWLOCK *)g_DynamicAudioEndpointManager;
-  v18 = 0LL;
-  v21 = 0LL;
+  v18.QueryInterface = 0LL;
+  v20 = 0LL;
   v17 = 0LL;
   v7 = *(__int64 (__fastcall **)(struct IAudioPolicyManager *, void *, __int64 *))(*(_QWORD *)g_PolicyManager + 32LL);
   wil::com_ptr_t<IAudioProcess,wil::err_returncode_policy>::reset(&v17);
@@ -51,26 +50,29 @@ __int64 __fastcall DynamicAudioEndpointManager::GetRule(
     v16 = v6 + 2;
     v10 = std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_emplace<__int64 const &,>(
             &v6[81].Ptr,
-            (__int64)v19,
-            &v22);
+            (__int64)&v18.AddRef,
+            &v21);
     wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
-      (__int64 *)&v18,
-      *(_QWORD *)(*(_QWORD *)v10 + 40LL));
-    v11 = v18;
-    if ( v18 )
+      &v18,
+      *(struct IControlChangeNotify **)(*(_QWORD *)v10 + 40LL));
+    QueryInterface = v18.QueryInterface;
+    if ( v18.QueryInterface )
     {
-      v12 = v21;
-      v21 = 0LL;
+      v12 = v20;
+      v20 = 0LL;
       if ( v12 )
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
       }
-      v13 = (**v11)(v11, &GUID_950f62ca_d61d_43ce_893e_dbf6fe56fbf3, &v21);
+      v13 = (**(__int64 (__fastcall ***)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **), GUID *, __int64 *))QueryInterface)(
+              QueryInterface,
+              &GUID_950f62ca_d61d_43ce_893e_dbf6fe56fbf3,
+              &v20);
       v9 = v13;
       if ( v13 >= 0 )
       {
-        v13 = (*(__int64 (__fastcall **)(__int64, __int64, struct _DynamicRoutingRule *))(*(_QWORD *)v21 + 88LL))(
-                v21,
+        v13 = (*(__int64 (__fastcall **)(__int64, __int64, struct _DynamicRoutingRule *))(*(_QWORD *)v20 + 88LL))(
+                v20,
                 v17,
                 a4);
         v9 = v13;
@@ -109,7 +111,7 @@ __int64 __fastcall DynamicAudioEndpointManager::GetRule(
   }
 LABEL_13:
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v17);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v21);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v20);
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v18);
   return v9;
 }

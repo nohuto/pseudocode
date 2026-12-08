@@ -38,8 +38,7 @@ LABEL_15:
   }
   if ( (v2 & 1) != 0 )
   {
-    LOBYTE(a2) = 1;
-    PsBoostThreadIoEx(v4, a2, 0LL, 0LL);
+    PsBoostThreadIoEx(v4, 1, 0, 0LL);
     *(_DWORD *)(a1 + 8) &= ~1u;
     v2 = *(_DWORD *)(a1 + 8);
   }
@@ -53,7 +52,7 @@ LABEL_15:
   {
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v4 - 48);
+      ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v4 - 48), 0, 1, 1953261124);
     }
     v6 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 - 48), 0xFFFFFFFFFFFFFFFFuLL);
     v7 = v6 <= 1;

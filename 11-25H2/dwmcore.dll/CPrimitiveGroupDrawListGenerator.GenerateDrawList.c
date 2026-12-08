@@ -367,7 +367,11 @@ LABEL_8:
     v146 = v138;
     v145 = HIDWORD(v136);
     v147 = HIDWORD(v138);
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v142, (float *)&v132 + 1, (float *)&v132 + 2, 0LL);
+    Matrix3x3::Get2DScaleDimensionsWithPerspective(
+      (__int64)&v142,
+      (struct D2D_SIZE_F *)((char *)&v132 + 4),
+      (float *)&v132 + 2,
+      0LL);
   }
   CDrawingContext::GetCpuClip(a2, (struct CCpuClip *)v152);
   v15 = CMILRefCountImpl::AddReference;

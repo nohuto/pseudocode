@@ -82,7 +82,7 @@ __int64 __fastcall NvmeControllerGetChangedNamespaceListLog(_SLIST_HEADER *Syste
   }
   if ( ExtendedCommand )
   {
-    NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+    NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   }
   return (unsigned int)DmaBuffer;
 }

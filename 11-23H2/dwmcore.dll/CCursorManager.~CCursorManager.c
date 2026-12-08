@@ -9,13 +9,13 @@
 
 void __fastcall CCursorManager::~CCursorManager(_RTL_CRITICAL_SECTION *this)
 {
-  void **p_DebugInfo; // rbx
+  _RTL_CRITICAL_SECTION *v1; // rbx
 
-  p_DebugInfo = (void **)&this[1].DebugInfo;
+  v1 = this + 1;
   std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,Microsoft::BamoImpl::BufferStream *>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned __int64 const,Microsoft::BamoImpl::BufferStream *>,void *>>>(
     (__int64)&this[1],
     (__int64)&this[1],
     (__int64)this[1].DebugInfo->CriticalSection);
-  std::_Deallocate<16,0>(*p_DebugInfo, 0x30uLL);
+  std::_Deallocate<16,0>(v1->DebugInfo, 0x30uLL);
   DeleteCriticalSection(this);
 }

@@ -46,7 +46,7 @@ void __fastcall GamingOverlayExperienceManager::ShellReadyCallback(GamingOverlay
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Gamepad_NexusImprovements>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Gamepad_NexusImprovements>::GetImpl'::`2'::impl) )
   {
     v2 = xblib::singleton_with_factory<NexusPolicyManager,xblib::singleton_initialize_factory<NexusPolicyManager>>::Instance((__int64 *)v13);
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)this + 130, v2);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)((char *)this + 1040), (HSTRING_HEADER *)v2);
     v3 = v13[1];
     if ( v13[1] )
     {

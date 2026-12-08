@@ -67,7 +67,7 @@ void __fastcall TxfRedoRemoveAttr(_LIST_ENTRY *a1, PRTL_AVL_TABLE *a2, __int64 a
   unsigned int v47; // [rsp+90h] [rbp-E8h]
   int v48; // [rsp+94h] [rbp-E4h] BYREF
   __int64 v49; // [rsp+98h] [rbp-E0h] BYREF
-  __int64 v50; // [rsp+A0h] [rbp-D8h] BYREF
+  PFILE_OBJECT v50; // [rsp+A0h] [rbp-D8h] BYREF
   __int64 v51; // [rsp+A8h] [rbp-D0h] BYREF
   int *v52; // [rsp+B0h] [rbp-C8h] BYREF
   __int64 v53; // [rsp+B8h] [rbp-C0h] BYREF

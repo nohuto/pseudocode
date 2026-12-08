@@ -15,7 +15,7 @@ void __fastcall RtlGuardCheckImageBase(PVOID BaseAddress, char a2)
   __int128 v5; // [rsp+20h] [rbp-28h] BYREF
   __int64 v6; // [rsp+30h] [rbp-18h]
 
-  if ( qword_1801E0508 && (byte_1801E04EC & 1) == 0 )
+  if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
   {
     v4 = (PVOID)*((_QWORD *)&xmmword_1801DD450 + 1);
     v6 = 0LL;

@@ -20,13 +20,13 @@ void (__fastcall ***__fastcall Util::ReadContentsFromFile(
   size_t v4; // rsi
   void (__fastcall **v5)(_QWORD, __int64 *, __int64 *); // rcx
   signed int v6; // eax
-  __int64 v7; // rbx
+  PVOID Ptr; // rbx
   signed int v8; // eax
   unsigned int *v10; // [rsp+28h] [rbp-18h] BYREF
   void *v11[2]; // [rsp+30h] [rbp-10h] BYREF
   unsigned int v12; // [rsp+78h] [rbp+38h] BYREF
   void (__fastcall **v13)(_QWORD, __int64 *, __int64 *); // [rsp+80h] [rbp+40h] BYREF
-  __int64 v14; // [rsp+88h] [rbp+48h] BYREF
+  RTL_SRWLOCK v14; // [rsp+88h] [rbp+48h] BYREF
 
   v4 = *a2;
   v12 = *a2;
@@ -61,13 +61,13 @@ void (__fastcall ***__fastcall Util::ReadContentsFromFile(
   winrt::impl::as<Windows::Storage::Streams::IBufferByteAccess,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v14,
     (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))*a1);
-  v7 = v14;
-  v8 = (*(__int64 (__fastcall **)(__int64, void **))(*(_QWORD *)v14 + 24LL))(v14, v11);
+  Ptr = v14.Ptr;
+  v8 = (*(__int64 (__fastcall **)(PVOID, void **))(*(_QWORD *)v14.Ptr + 24LL))(v14.Ptr, v11);
   if ( v8 < 0 )
   {
     winrt::throw_hresult(v8);
   }
-  if ( v7 )
+  if ( Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v14);
   }

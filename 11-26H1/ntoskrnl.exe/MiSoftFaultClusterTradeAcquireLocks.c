@@ -16,7 +16,7 @@ __int64 MiSoftFaultClusterTradeAcquireLocks(__int64 a1, ULONG_PTR a2, unsigned _
   unsigned __int64 *v3; // rsi
   __int64 v6; // rbx
   __int64 v7; // rdi
-  unsigned int v9; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+40h] [rbp+8h] BYREF
   va_list va; // [rsp+58h] [rbp+20h] BYREF
 
   va_start(va, a3);
@@ -29,7 +29,7 @@ __int64 MiSoftFaultClusterTradeAcquireLocks(__int64 a1, ULONG_PTR a2, unsigned _
     MiLockProtoPoolPage(a2, 0LL);
     if ( !MiIsProtoPoolPfnInNonPagedPool(v7) )
     {
-      v9 = 0;
+      v9.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
       {
         do
@@ -42,7 +42,7 @@ __int64 MiSoftFaultClusterTradeAcquireLocks(__int64 a1, ULONG_PTR a2, unsigned _
       _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
   }
-  v9 = 0;
+  v9.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
   {
     do

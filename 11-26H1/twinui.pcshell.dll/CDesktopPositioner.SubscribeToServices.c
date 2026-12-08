@@ -1503,7 +1503,7 @@ __int64 __fastcall CDesktopPositioner::SubscribeToServices(CDesktopPositioner *t
       goto LABEL_3;
     }
     v12 = v3->lpVtbl->QueryService;
-    v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v4 + 31);
+    v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v4 + 31);
     v7 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v12)(
            v3,
            &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
@@ -2295,7 +2295,7 @@ LABEL_1587:
                   }
                   v1255 = 0LL;
                   dword_18092E2E8 = v111;
-                  ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+                  ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
                   v126 = 0LL;
                   if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
                   {

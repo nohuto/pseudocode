@@ -49,7 +49,7 @@ __int64 __fastcall CConnectedSearchShellService::GetHomeRegion(
     if ( ActivationFactory >= 0 )
     {
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      ActivationFactory = _AllocString<CTCoAllocPolicy>(v9, v8, StringRawBuffer, a2);
+      ActivationFactory = _AllocString<CTCoAllocPolicy>(v9, v8, StringRawBuffer, (HSTRING_HEADER *)a2);
     }
     Windows::Internal::String::~String(&string);
   }

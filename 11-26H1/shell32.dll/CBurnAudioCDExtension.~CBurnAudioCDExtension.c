@@ -17,5 +17,5 @@ void __fastcall CBurnAudioCDExtension::~CBurnAudioCDExtension(CBurnAudioCDExtens
   *((_QWORD *)this + 5) = &CBurnAudioCDExtension::`vftable'{for `INamespaceWalkCB'};
   DSA_Destroy(*((HDSA *)this + 11));
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

@@ -51,7 +51,7 @@ __int64 __fastcall CPartitionVerticalBlankScheduler::UpdateTimes(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_UPDATE_TIMES_Start,
       a3,
       1u,
@@ -137,7 +137,7 @@ LABEL_10:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_UPDATE_TIMES_Stop,
       v22,
       1u,

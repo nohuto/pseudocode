@@ -32,7 +32,7 @@ __int64 __fastcall CExecuteItem::Execute(IUnknown **this)
   __int64 *v7; // rax
   __int64 v8; // rdx
   UINT MenuDefaultItem; // eax
-  LPWSTR v10; // rax
+  IUnknown *v10; // rax
   const CHAR *v11; // rcx
   IUnknown *v12; // rdi
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
@@ -276,9 +276,9 @@ LABEL_51:
 LABEL_17:
         if ( (unsigned __int64)this[2] >= 0x10000 )
         {
-          v10 = ppwsz;
+          v10 = (IUnknown *)ppwsz;
           *((_DWORD *)this + 1) |= 0x4000u;
-          this[8] = (IUnknown *)v10;
+          this[8] = v10;
         }
       }
       else if ( MenuDefaultItem == -1 )

@@ -22,7 +22,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectFromGpuInternal(
         int a2,
         __int64 a3)
 {
-  void **v4; // rsi
+  unsigned int *p_hContext; // rsi
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 CurrentProcess; // rax
@@ -69,7 +69,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectFromGpuInternal(
   _BYTE v49[16]; // [rsp+F0h] [rbp-38h] BYREF
   unsigned int v50; // [rsp+100h] [rbp-28h]
 
-  v4 = (void **)a1;
+  p_hContext = &a1->hContext;
   v35 = -1;
   v36 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -147,17 +147,17 @@ LABEL_6:
   v44 = 0LL;
   if ( !a2 )
   {
-    if ( *((_DWORD *)v4 + 1) )
+    if ( p_hContext[1] )
     {
 LABEL_35:
-      v38 = *(_DWORD *)v4;
+      v38 = *p_hContext;
       v21 = SignalSynchronizationObjectInternal(
-              *((_DWORD *)v4 + 1),
-              (unsigned int *)v4[1],
+              p_hContext[1],
+              *((unsigned int **)p_hContext + 1),
               0,
               1u,
               &v38,
-              (unsigned __int64 *)v4[2],
+              *((unsigned __int64 **)p_hContext + 2),
               0LL,
               0LL,
               v12,
@@ -196,13 +196,13 @@ LABEL_35:
         return 0LL;
       }
     }
-    WdLogSingleEntry2(2LL, *(unsigned int *)v4, -1073741811LL);
+    WdLogSingleEntry2(2LL, *p_hContext, -1073741811LL);
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"hContext 0x%I64x can't signal zero object, returning 0x%I64x",
-      *(unsigned int *)v4,
+      *p_hContext,
       -1073741811LL,
       0LL,
       0LL,
@@ -222,15 +222,15 @@ LABEL_58:
     McTemplateK0q_EtwWriteTransfer(v31, &EventProfilerExit, v32, v35);
     return 3221225485LL;
   }
-  if ( (unsigned __int64)v4 >= MmUserProbeAddress )
+  if ( (unsigned __int64)p_hContext >= MmUserProbeAddress )
   {
-    v4 = (void **)MmUserProbeAddress;
+    p_hContext = (unsigned int *)MmUserProbeAddress;
   }
-  *(_OWORD *)Src = *(_OWORD *)v4;
-  v41 = *((_OWORD *)v4 + 1);
-  v42 = *((_OWORD *)v4 + 2);
-  v43 = *((_OWORD *)v4 + 3);
-  v44 = *((_OWORD *)v4 + 4);
+  *(_OWORD *)Src = *(_OWORD *)p_hContext;
+  v41 = *((_OWORD *)p_hContext + 1);
+  v42 = *((_OWORD *)p_hContext + 2);
+  v43 = *((_OWORD *)p_hContext + 3);
+  v44 = *((_OWORD *)p_hContext + 4);
   if ( !HIDWORD(Src[0]) )
   {
     WdLogSingleEntry2(2LL, LODWORD(Src[0]), -1073741811LL);
@@ -289,7 +289,7 @@ LABEL_15:
     }
     memmove(Pool2, v16, v15);
     Src[1] = P;
-    v4 = Src;
+    p_hContext = (unsigned int *)Src;
     v47 = Src;
     goto LABEL_35;
   }

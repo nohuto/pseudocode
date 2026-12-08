@@ -162,7 +162,7 @@ LABEL_3:
     v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_SpinLock, (__int64)&LockHandle);
     if ( v13 )
     {
-      KxWaitForLockOwnerShip((__int64)&LockHandle, v13);
+      KxWaitForLockOwnerShip(&LockHandle, v13);
     }
   }
   while ( 1 )
@@ -170,11 +170,11 @@ LABEL_3:
 LABEL_16:
     if ( !Resource->ActiveEntries )
     {
-      v37 = ExpTryAcquireResourceShared((__int64)Resource);
+      v37 = ExpTryAcquireResourceShared(Resource);
       v68 = Resource->OwnerEntry.TableSize & 7;
       Resource->OwnerEntry.OwnerThread = CurrentThread;
       Resource->OwnerEntry.TableSize = v68 | 8;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -209,7 +209,7 @@ LABEL_16:
         v29 = Resource->OwnerEntry.TableSize + 8;
         Resource->OwnerEntry.TableSize = v29;
         v30 = v29 >> 3;
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v31 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -241,7 +241,7 @@ LABEL_19:
       {
         if ( v14 )
         {
-          EmptyEntry = ExpFindEmptyEntry((__int64)Resource, &LockHandle);
+          EmptyEntry = ExpFindEmptyEntry(Resource, &LockHandle);
           v16 = EmptyEntry;
           if ( !EmptyEntry )
           {
@@ -262,7 +262,7 @@ LABEL_19:
         *(_QWORD *)&v78 = CurrentThread;
         v80 = 0LL;
         RtlInsertHeadCircularList((__int64 *)&Resource->SharedWaiters, &v77);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v51 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -293,13 +293,13 @@ LABEL_19:
           KeAcquireInStackQueuedSpinLock(p_SpinLock, &LockHandle);
           do
           {
-            v56 = ExpFindCurrentThread((__int64)Resource, CurrentThread, &LockHandle, 1, 1, 0);
+            v56 = ExpFindCurrentThread(Resource, CurrentThread, &LockHandle, 1, 1, 0);
           }
           while ( !v56 );
           v57 = v56[1] & 7;
           *v56 = CurrentThread;
           *((_DWORD *)v56 + 2) = v57 | 8;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           v58 = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -323,7 +323,7 @@ LABEL_19:
         {
           v8 = *(unsigned __int8 *)(CurrentThread + 1120);
         }
-        ExpBoostIoAfterAcquire((__int64)Resource, CurrentThread, v8);
+        ExpBoostIoAfterAcquire(Resource, CurrentThread, v8);
         __incgsdword(0x8AC4u);
         __incgsdword(0x8A64u);
         if ( !v82 )
@@ -335,7 +335,7 @@ LABEL_19:
       }
       else
       {
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v63 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -443,7 +443,7 @@ LABEL_40:
   if ( p_OwnerEntry >= v27 || (v21 = p_OwnerEntry) == 0LL )
   {
 LABEL_42:
-    ExpExpandResourceOwnerTable((__int64)Resource, &LockHandle);
+    ExpExpandResourceOwnerTable(Resource, &LockHandle);
     goto LABEL_16;
   }
 LABEL_56:
@@ -473,7 +473,7 @@ LABEL_57:
   v41 = v39 >> 3;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+    KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
   }
   else
   {
@@ -488,7 +488,7 @@ LABEL_57:
       {
         goto LABEL_70;
       }
-      Next = KxWaitForLockChainValid((__int64 *)&LockHandle);
+      Next = KxWaitForLockChainValid(&LockHandle);
     }
     LockHandle.LockQueue.Next = 0LL;
     Lock = (unsigned __int8)LockHandle.LockQueue.Lock;

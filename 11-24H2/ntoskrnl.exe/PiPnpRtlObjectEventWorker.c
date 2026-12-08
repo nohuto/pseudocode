@@ -130,10 +130,11 @@ void __fastcall PiPnpRtlObjectEventWorker(unsigned __int16 *a1, int a2, int a3, 
           }
           v16 = *(__int128 **)(a4 + 16);
           v17 = *(const wchar_t **)(a4 + 8);
+          DWORD1(v48) = a5;
+          v18 = *((_DWORD *)v16 + 4);
           v19 = *v16;
-          LODWORD(P) = *((_DWORD *)v16 + 4);
-          v18 = (int)P;
-          *(_QWORD *)&v48 = __PAIR64__(a5, (unsigned int)P);
+          LODWORD(P) = v18;
+          LODWORD(v48) = v18;
           v47 = v19;
           *((_QWORD *)&v48 + 1) = v17;
           while ( (unsigned int)v14 < v15[19] )

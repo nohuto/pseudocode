@@ -57,7 +57,7 @@ LABEL_4:
       pInit = v10;
       if ( v10 )
       {
-        v11 = (void *)CStreamWithLayoutType::CStreamWithLayoutType((__int64)v10, *((_DWORD *)this + 5), (__int64)v9);
+        v11 = (void *)CStreamWithLayoutType::CStreamWithLayoutType((__int64)v10, *((_DWORD *)this + 5), v9);
       }
       else
       {

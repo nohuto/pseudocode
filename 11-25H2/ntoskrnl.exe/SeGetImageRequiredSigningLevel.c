@@ -12,7 +12,7 @@
 __int64 __fastcall SeGetImageRequiredSigningLevel(__int64 Object, __int64 a2, __int64 a3, char a4, char *a5)
 {
   int v5; // ebp
-  PVOID v6; // r15
+  void *v6; // r15
   char v7; // di
   char v8; // si
   _KPROCESS *Process; // r14
@@ -22,14 +22,14 @@ __int64 __fastcall SeGetImageRequiredSigningLevel(__int64 Object, __int64 a2, __
   BOOLEAN IsUntrustedObject[70]; // [rsp+32h] [rbp-46h] BYREF
 
   v5 = 0;
-  v6 = (PVOID)Object;
+  v6 = (void *)Object;
   v7 = a3;
   v12 = 0;
   v13 = 0;
   IsUntrustedObject[0] = 0;
   if ( qword_140F050D0 )
   {
-    return (unsigned int)guard_dispatch_icall_no_overrides(Object, a2, a3);
+    return (unsigned int)guard_dispatch_icall_no_overrides(Object, a2, a3, a4, a5);
   }
   else
   {

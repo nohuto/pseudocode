@@ -63,7 +63,7 @@ int __fastcall MiGetPageChain(__int64 a1)
   unsigned int v25; // r12d
   unsigned int v26; // eax
   unsigned __int64 v27; // r12
-  __int64 v28; // rdx
+  unsigned __int8 v28; // dl
   _QWORD *v29; // r12
   __int64 v30; // rax
   signed __int64 v31; // rdx
@@ -89,7 +89,7 @@ int __fastcall MiGetPageChain(__int64 a1)
   __int64 Page; // rax
   unsigned __int64 Phase0Mapping; // r12
   unsigned __int64 *v53; // rdi
-  int v54; // r9d
+  __int64 v54; // r9
   signed __int32 v56[8]; // [rsp+0h] [rbp-A9h] BYREF
   unsigned __int8 v57; // [rsp+30h] [rbp-79h] BYREF
   unsigned __int8 v58; // [rsp+31h] [rbp-78h]
@@ -193,7 +193,7 @@ int __fastcall MiGetPageChain(__int64 a1)
       v54 = (v5 & 0x1000) != 0;
       if ( (v5 & 1) != 0 )
       {
-        v54 = ((v5 & 0x1000) != 0) + 16;
+        LODWORD(v54) = ((v5 & 0x1000) != 0) + 16;
       }
       SlabPage = MiGetSlabPage(*(_QWORD *)a1, v16, v15, v54, *(__int64 **)(a1 + 72), 0);
       v59 = SlabPage;
@@ -256,7 +256,7 @@ LABEL_13:
         v57 = 17;
         if ( KeGetCurrentPrcb()->MmInternal )
         {
-          v27 = MiMapPageInHyperSpaceWorker(v59, &v57, 0x80000000LL);
+          v27 = MiMapPageInHyperSpaceWorker(v59, &v57, 0x80000000);
           KeZeroPages((__m128i *)v27, 0x1000uLL);
           v28 = v57;
           v58 = v57;
@@ -269,14 +269,14 @@ LABEL_13:
             --v30;
           }
           while ( v30 );
-          if ( (_BYTE)v28 != 17 )
+          if ( v28 != 17 )
           {
             if ( KiIrqlFlags )
             {
               KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v28);
-              LOBYTE(v28) = v58;
+              v28 = v58;
             }
-            __writecr8((unsigned __int8)v28);
+            __writecr8(v28);
           }
         }
         else

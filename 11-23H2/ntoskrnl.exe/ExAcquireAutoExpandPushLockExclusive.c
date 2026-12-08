@@ -46,7 +46,7 @@ ULONG __fastcall ExAcquireAutoExpandPushLockExclusive(ULONG_PTR BugCheckParamete
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
     if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)CurrentThread)) != 0 )
+      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, CurrentThread)) != 0 )
     {
       _BitScanForward(&v6, AbEntrySummary);
       v13 = v6;
@@ -65,7 +65,7 @@ ULONG __fastcall ExAcquireAutoExpandPushLockExclusive(ULONG_PTR BugCheckParamete
         while ( v12 != v11 );
         if ( (v11 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -84,7 +84,7 @@ ULONG __fastcall ExAcquireAutoExpandPushLockExclusive(ULONG_PTR BugCheckParamete
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(BugCheckParameter2, v2, BugCheckParameter2);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)BugCheckParameter2, (__int64 *)v2, BugCheckParameter2);
   }
   result = *(_DWORD *)(BugCheckParameter2 + 8);
   if ( (result & 1) != 0 )

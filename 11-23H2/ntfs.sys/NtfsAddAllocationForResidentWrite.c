@@ -129,7 +129,7 @@ char __fastcall NtfsAddAllocationForResidentWrite(
     *(_QWORD *)(a4 + 456) = v15;
     if ( (*(_DWORD *)(a1 + 12) & 8) == 0 && !a8 )
     {
-      v17 = NtfsMapUserBufferNoRaise(a2, 16);
+      v17 = NtfsMapUserBufferNoRaise((_IRP *)a2, 16);
       if ( v17 )
       {
         PoolWithTag = 0LL;

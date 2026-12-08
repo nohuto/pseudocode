@@ -19,8 +19,8 @@ __int64 __fastcall MiGetWorkingSetInfoEx(__int64 a1, int a2, _QWORD *a3, unsigne
   __int64 v8; // rbx
   int v9; // r12d
   int v10; // eax
-  __int64 v11; // rdx
-  unsigned __int64 v12; // rcx
+  unsigned __int64 v11; // rcx
+  __int64 v12; // rdx
   unsigned __int64 v13; // rax
   __int64 v14; // rcx
   unsigned int v15; // ebx
@@ -53,17 +53,17 @@ LABEL_9:
     v20[19] = MiQueryLeafPte;
     LODWORD(v20[0]) = 32774;
     v20[21] = &v17;
-    HIBYTE(v20[0]) = MiLockWorkingSetShared(a1);
+    HIBYTE(v20[0]) = MiLockWorkingSetShared((_KPROCESS *)a1);
     if ( v8 && (*(_DWORD *)(v8 + 1124) & 0x20) != 0 )
     {
       v15 = -1073741558;
       goto LABEL_18;
     }
-    v12 = *(_QWORD *)(a1 + 128);
+    v11 = *(_QWORD *)(a1 + 128);
     if ( a2 >= 0 )
     {
-      v12 -= *(_QWORD *)(a1 + 136);
-      if ( !v12 )
+      v11 -= *(_QWORD *)(a1 + 136);
+      if ( !v11 )
       {
         goto LABEL_36;
       }
@@ -81,20 +81,19 @@ LABEL_16:
           *a3 = v14;
         }
 LABEL_18:
-        LOBYTE(v11) = HIBYTE(v20[0]);
-        MiUnlockWorkingSetShared(a1, v11);
+        MiUnlockWorkingSetShared(a1, HIBYTE(v20[0]));
         if ( v9 )
         {
           KiUnstackDetachProcess((__int64 *)v21, 0);
         }
         return v15;
       }
-      v11 = 16LL;
+      v12 = 2LL;
       v13 = (a4 - 48) >> 5;
     }
     else
     {
-      if ( !v12 )
+      if ( !v11 )
       {
 LABEL_25:
         *a3 = v18;
@@ -102,15 +101,14 @@ LABEL_26:
         v15 = 0;
         goto LABEL_18;
       }
-      v11 = 16LL;
       if ( a4 < 0x10 )
       {
         goto LABEL_16;
       }
-      v11 = 8LL;
+      v12 = 1LL;
       v13 = (a4 - 16) >> 3;
     }
-    if ( v12 <= v13 + 1 )
+    if ( v11 <= v13 + 1 )
     {
       if ( (*(_BYTE *)(a1 + 184) & 7) == 2 )
       {
@@ -118,9 +116,9 @@ LABEL_26:
       }
       v20[3] = a1;
       *((_QWORD *)&v18 + 1) = v13 + 1;
-      *((_QWORD *)&v17 + 1) = &a3[(unsigned __int64)v11 / 8];
+      *((_QWORD *)&v17 + 1) = &a3[v12];
       v19 = v8;
-      if ( (unsigned int)MiWalkPageTables(v20) != 5 )
+      if ( (unsigned int)MiWalkPageTables((__int64)v20) != 5 )
       {
         if ( a2 < 0 )
         {

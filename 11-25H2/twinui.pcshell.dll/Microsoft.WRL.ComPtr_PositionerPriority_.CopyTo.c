@@ -11,11 +11,11 @@
 __int64 __fastcall Microsoft::WRL::ComPtr<PositionerPriority>::CopyTo(_QWORD ***a1, __int64 a2, _QWORD *a3)
 {
   _QWORD **v3; // rcx
-  __int64 (__fastcall *v4)(_QWORD **, GUID *); // rax
+  __int64 (__fastcall *v4)(__int64, GUID *, _QWORD *); // rax
 
   v3 = *a1;
-  v4 = (__int64 (__fastcall *)(_QWORD **, GUID *))**v3;
-  if ( (char *)v4 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IShellPositionerPriority,IShellPositionerPriorityPersistence>::QueryInterface )
+  v4 = (__int64 (__fastcall *)(__int64, GUID *, _QWORD *))**v3;
+  if ( v4 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IShellPositionerPriority,IShellPositionerPriorityPersistence>::QueryInterface )
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IShellPositionerPriority,IShellPositionerPriorityPersistence>::QueryInterface(
              (__int64)v3,
@@ -24,6 +24,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<PositionerPriority>::CopyTo(_QWORD ***
   }
   else
   {
-    return v4(v3, &GUID_9579607f_b1e9_4350_b203_d2784a62a5cb);
+    return v4((__int64)v3, &GUID_9579607f_b1e9_4350_b203_d2784a62a5cb, a3);
   }
 }

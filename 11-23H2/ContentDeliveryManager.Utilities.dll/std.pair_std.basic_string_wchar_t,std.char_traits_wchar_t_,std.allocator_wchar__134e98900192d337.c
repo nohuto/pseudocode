@@ -14,7 +14,7 @@ __int64 __fastcall std::pair<std::wstring const,std::shared_ptr<CreativeFramewor
 {
   std::wstring::wstring(a1, (void **)a2);
   std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>(
-    (_QWORD *)(a1 + 32),
+    (HSTRING_HEADER *)(a1 + 32),
     (__int64 *)(a2 + 32));
   return a1;
 }

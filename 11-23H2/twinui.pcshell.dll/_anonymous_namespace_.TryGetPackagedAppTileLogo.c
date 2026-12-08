@@ -33,7 +33,7 @@
 // Hidden C++ exception states: #wind=14
 __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, __int128 *a2, __int128 *a3)
 {
-  __int64 (__fastcall ***v4)(_QWORD, GUID *, __int64 *); // rbx
+  PVOID Ptr; // rbx
   void **v5; // rax
   void **v6; // rax
   __int64 v7; // r8
@@ -46,14 +46,14 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
   __int64 v14; // rbx
   void (__fastcall ***v15)(_QWORD, __int64 *, __int64 *); // rcx
   __int64 *v17; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 (__fastcall ***v18)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v18; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v19; // [rsp+40h] [rbp-C0h] BYREF
   __int64 *v20; // [rsp+48h] [rbp-B8h] BYREF
   unsigned int LogoTileTheme; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v22; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v23; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v24; // [rsp+68h] [rbp-98h] BYREF
-  __int64 (__fastcall *v25)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+70h] [rbp-90h] BYREF
+  void (__fastcall *v25)(__int64, __int64 *); // [rsp+70h] [rbp-90h] BYREF
   __int128 v26; // [rsp+80h] [rbp-80h] BYREF
   _QWORD *v27[3]; // [rsp+98h] [rbp-68h] BYREF
   __int128 v28; // [rsp+B0h] [rbp-50h] BYREF
@@ -73,17 +73,22 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
   LPVOID pv; // [rsp+188h] [rbp+88h] BYREF
   unsigned __int16 *v43; // [rsp+190h] [rbp+90h] BYREF
 
-  v25 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))a1;
+  v25 = (void (__fastcall *)(__int64, __int64 *))a1;
   v26 = *a3;
   v35 = *a2;
   TryGetAppsFolderItem(&v18, (SecondaryTileIdentifierHelpers **)&v35, (__int64)&v26);
-  v4 = v18;
-  if ( v18 )
+  Ptr = v18.Ptr;
+  if ( v18.Ptr )
   {
     v40 = 0LL;
     v43 = 0LL;
     pv = 0LL;
-    if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v40, v18, 1u, (__int64)&unk_18082D4D0, 2u) >= 0 )
+    if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(
+                &v40,
+                (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v18.Ptr,
+                1u,
+                (__int64)&unk_18082D4D0,
+                2u) >= 0 )
     {
       v5 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v43);
       v28 = PKEY_Tile_SmallLogoPath;
@@ -156,11 +161,11 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
           else
           {
             _InterlockedAdd64(&qword_180992008, 0xFFFFFFFFFFFFFFFFuLL);
-            v25 = _lambda_2c5e623d648e9cd1534cf2538beff36d_::_lambda_invoker_cdecl_;
+            v25 = (void (__fastcall *)(__int64, __int64 *))_lambda_2c5e623d648e9cd1534cf2538beff36d_::_lambda_invoker_cdecl_;
             winrt::impl::factory_cache_entry<winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::LogoOptions,winrt::Windows::Foundation::IActivationFactory>::call<winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::LogoOptions (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
               v11,
               (__int64)&v39,
-              (void (__fastcall **)(__int64, __int64 *))&v25);
+              &v25);
           }
           winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_LogoLoading_ILogoOptions<winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::ILogoOptions>::IsUnplated(
             &v39,
@@ -232,7 +237,7 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
               CoTaskMemFree(v43);
             }
             Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v40);
-            winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v18);
+            winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
             return a1;
           }
           if ( v39 )
@@ -247,7 +252,7 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
           {
             winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v17);
           }
-          v4 = v18;
+          Ptr = v18.Ptr;
         }
       }
     }
@@ -261,9 +266,9 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
     }
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v40);
   }
-  if ( v4 )
+  if ( Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v18);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
   }
   *(_BYTE *)(a1 + 16) = 0;
   return a1;

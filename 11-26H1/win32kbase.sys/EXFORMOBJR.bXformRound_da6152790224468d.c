@@ -19,5 +19,5 @@ char __fastcall EXFORMOBJR::bXformRound(
   v5[2] = 0LL;
   v5[1] = a4;
   v6 = 0;
-  return EXFORMOBJR::bXformRound((__int64)this, v5, (unsigned int *)a3, a4);
+  return EXFORMOBJR::bXformRound((__int64)this, v5, a3, a4);
 }

@@ -27,7 +27,7 @@ __int64 __fastcall PopPowerAggregatorPowerSettingCallback(
   {
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);
     dword_140F09CC8 = *Value;
-    PopReleaseRwLock(&PopPowerAggregatorLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   }
   else
   {

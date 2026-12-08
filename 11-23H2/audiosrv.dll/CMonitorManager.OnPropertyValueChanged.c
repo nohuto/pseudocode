@@ -26,14 +26,14 @@ __int64 __fastcall CMonitorManager::OnPropertyValueChanged(
   __int64 v13; // rax
   DWORD pid; // eax
   _TP_WORK *ThreadpoolWork; // rax
-  CAudioSessionManager *v16; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v16; // rcx
   signed int LastError; // eax
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S_guid_D(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)a2, (__int64)a3, a2, (__int64)a3, a3->pid);
+    WPP_SF_S_guid_D(WPP_GLOBAL_Control->Logger, (__int64)a2, (__int64)a3, a2, (__int64)a3, a3->pid);
   }
   v6 = 0LL;
   while ( 1 )
@@ -114,22 +114,20 @@ LABEL_20:
     v12 = (unsigned __int16)LastError | 0x80070000;
   }
   v16 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v12);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x25u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v12);
     goto LABEL_20;
   }
 LABEL_21:
   if ( v12 < 0 )
   {
 LABEL_29:
-    if ( v16 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v16 + 7) & 0x800000) != 0
-      && *((_BYTE *)v16 + 25) >= 2u )
+    if ( v16 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v16->Flags[0] & 0x800000) != 0 && v16->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)v16 + 2), 0x26u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v12);
+      WPP_SF_d(v16->Logger, 0x26u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v12);
     }
   }
   if ( v11 )

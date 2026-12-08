@@ -45,7 +45,7 @@ LABEL_8:
           *v4 = *v6;
           *v6 = v4;
           _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
-          KiAbQueueAutoBoostDpc((__int64)CurrentPrcb);
+          KiAbQueueAutoBoostDpc(CurrentPrcb);
         }
       }
     }

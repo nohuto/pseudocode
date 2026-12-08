@@ -27,13 +27,13 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   __int64 **v16; // rcx
   volatile int *v17; // rdx
   volatile int *v18; // rdx
-  __int64 v19; // [rsp+20h] [rbp-10h] BYREF
+  RTL_SRWLOCK v19; // [rsp+20h] [rbp-10h] BYREF
   RTL_SRWLOCK *v20; // [rsp+28h] [rbp-8h] BYREF
   Microsoft::WRL::Details::EventTargetArray *v21; // [rsp+60h] [rbp+30h] BYREF
   RTL_SRWLOCK *v22; // [rsp+78h] [rbp+48h] BYREF
 
   *a4 = 0LL;
-  v19 = 0LL;
+  v19.Ptr = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v22, (RTL_SRWLOCK *)(a1 + 16));
   v8 = *(_QWORD **)a1;
   v21 = 0LL;
@@ -66,8 +66,8 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
     *a4 = a2;
     Microsoft::WRL::Details::EventTargetArray::AddTail(v16, a2, a3);
     Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v20, (RTL_SRWLOCK *)(a1 + 8));
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v19, (volatile int *)a1);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)a1, (volatile int *)&v21);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v19, (RTL_SRWLOCK *)a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((RTL_SRWLOCK *)a1, (RTL_SRWLOCK *)&v21);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v20);
     if ( v21 )
     {
@@ -76,9 +76,11 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
         v17);
     }
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v22);
-    if ( v19 )
+    if ( v19.Ptr )
     {
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v19, v18);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+        (__int64)v19.Ptr,
+        v18);
     }
     return 0LL;
   }

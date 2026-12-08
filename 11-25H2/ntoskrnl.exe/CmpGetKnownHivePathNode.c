@@ -27,7 +27,7 @@ bool __fastcall CmpGetKnownHivePathNode(
   WORD1(v13) = *(_WORD *)(a5 + 2) - 36;
   LOWORD(v13) = *(_WORD *)a5 - 36;
   String1 = 0LL;
-  if ( !CmpGetNextName((__int16 *)&v13, (__int64)&String1, (bool *)&a5) )
+  if ( !CmpGetNextName((__int16 *)&v13, &String1, (bool *)&a5) )
   {
     return 0;
   }

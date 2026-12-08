@@ -17,10 +17,10 @@ __int64 __fastcall MiWriteUselessChildPte(__int64 a1, __int64 *a2)
   __int64 v2; // rbx
   int v5; // r11d
   __int64 result; // rax
-  unsigned int v7; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 328);
-  v7 = 0;
+  v7.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 24), 0x3FuLL) )
   {
     do

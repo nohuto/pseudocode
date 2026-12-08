@@ -13,7 +13,7 @@
 TouchEdgeGestureProcessor *__fastcall TouchEdgeGestureProcessor::TouchEdgeGestureProcessor(
         TouchEdgeGestureProcessor *this)
 {
-  __int64 v3; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v3; // [rsp+38h] [rbp+10h] BYREF
 
   *(_QWORD *)this = 0LL;
   *((_QWORD *)this + 1) = 0LL;

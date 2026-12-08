@@ -19,8 +19,8 @@ NTSTATUS __fastcall FxPkgIo::Dispatch(FxPkgIo *this, _IRP *Irp)
   m_Globals = this->m_Globals;
   if ( m_Globals->FxTrackDriverForMiniDumpLog )
   {
-    *(_FX_DRIVER_GLOBALS *volatile *)((char *)&stru_1C009FEF8.m_DriverUsage->FxDriverGlobals
-                                    + stru_1C009FEF8.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = m_Globals;
+    *(_FX_DRIVER_GLOBALS *volatile *)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = m_Globals;
   }
   if ( this->m_Globals->FxVerboseOn )
   {

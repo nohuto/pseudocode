@@ -53,11 +53,12 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(__int64 a1, unsigned in
   if ( a2[1] != *a2 )
   {
     EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v21);
+    v11 = (CursorApiRouter *)(a2[1] - 1);
     if ( a2[1] == 1 )
     {
       if ( *a2 == 2 )
       {
-        CursorApiRouter::DestroyGreTrailsTimerIfExists((CursorApiRouter *)(a2[1] - 1));
+        CursorApiRouter::DestroyGreTrailsTimerIfExists(v11);
         GreSetPointer(0LL, *(_DWORD *)a1, 0, 0);
         if ( a3 != 1 )
         {
@@ -68,9 +69,9 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(__int64 a1, unsigned in
     else if ( a2[1] == 2 && *a2 == 1 )
     {
       CursorApiRouter::HideCursorOnDesktop((CursorApiRouter *)a1);
-      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v11, v10) )
+      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v13, v12) )
       {
-        CursorApiRouter::EnsureGreTrailsTimer(v13, v12);
+        CursorApiRouter::EnsureGreTrailsTimer(v11, v10);
       }
       if ( a3 != 1 )
       {
@@ -79,7 +80,7 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(__int64 a1, unsigned in
     }
     if ( (_BYTE)v21 )
     {
-      UserSessionSwitchLeaveCrit();
+      UserSessionSwitchLeaveCrit(v11, v10);
     }
     v14 = IsInputProcessingActivated();
     v17 = IsRemoteConnection(v16, v15);

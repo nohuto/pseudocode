@@ -32,7 +32,7 @@ __int64 __fastcall AlpcpCreateReserve(unsigned __int64 *Object, unsigned __int64
   int v11; // eax
   int v12; // esi
   volatile signed __int64 *v13; // rbx
-  __int64 v14; // rax
+  unsigned __int64 v14; // rax
   __int64 v15; // rax
   ULONG_PTR BugCheckParameter2; // [rsp+68h] [rbp+10h] BYREF
   ULONG_PTR v18; // [rsp+78h] [rbp+20h] BYREF

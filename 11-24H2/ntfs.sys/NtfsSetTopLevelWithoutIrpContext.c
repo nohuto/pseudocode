@@ -6,14 +6,14 @@
  *     <none>
  */
 
-char __fastcall NtfsSetTopLevelWithoutIrpContext(__int64 a1)
+char __fastcall NtfsSetTopLevelWithoutIrpContext(PIRP a1)
 {
-  if ( *(_QWORD *)(a1 + 32) )
+  if ( a1->ThreadListEntry.Flink )
   {
     return 0;
   }
-  *(_BYTE *)(a1 + 2) = 1;
-  *(_DWORD *)(a1 + 4) = 1397118030;
-  IoSetTopLevelIrp((PIRP)a1);
+  LOBYTE(a1->Size) = 1;
+  *(_DWORD *)(&a1->Size + 1) = 1397118030;
+  IoSetTopLevelIrp(a1);
   return 1;
 }

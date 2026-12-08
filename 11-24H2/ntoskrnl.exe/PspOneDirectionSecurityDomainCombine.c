@@ -21,7 +21,7 @@ char __fastcall PspOneDirectionSecurityDomainCombine(__int64 Object)
   void *v2; // rcx
   int v3; // eax
   PEPROCESS v4; // rdi
-  _DWORD *v5; // rbx
+  _GENERIC_MAPPING *v5; // rbx
   __int64 v6; // rax
   signed __int64 v7; // rax
   signed __int32 v9[8]; // [rsp+8h] [rbp-100h] BYREF
@@ -56,7 +56,7 @@ LABEL_15:
   v4 = Process;
   if ( SLODWORD(Process[4].ThreadListHead.Flink) >= 0 )
   {
-    v5 = (_DWORD *)PsProcessType + 19;
+    v5 = (_GENERIC_MAPPING *)((char *)PsProcessType + 76);
     memset(&SubjectContext[1], 0, 32);
     SeCaptureSubjectContextEx(0LL, Process, (PSECURITY_SUBJECT_CONTEXT)&SubjectContext[1]);
     v3 = SepCreateAccessStateFromSubjectContext(&SubjectContext[1], &PassedAccessState, v13, 40, v5);

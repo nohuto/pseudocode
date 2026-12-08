@@ -42,7 +42,7 @@ __int64 __fastcall CmpDoFileWrite(__int64 a1, void *a2, __int64 a3, __int64 a4, 
   PVOID v28; // [rsp+60h] [rbp-58h]
   int v29; // [rsp+C0h] [rbp+8h]
   char v31; // [rsp+D0h] [rbp+18h]
-  char v34; // [rsp+F0h] [rbp+38h]
+  char v33; // [rsp+F0h] [rbp+38h]
 
   ByteOffset.QuadPart = 0LL;
   v6 = a4;
@@ -59,7 +59,7 @@ __int64 __fastcall CmpDoFileWrite(__int64 a1, void *a2, __int64 a3, __int64 a4, 
       v26 = CmpSetPriorityThread((ULONG_PTR)KeGetCurrentThread(), 4);
       v31 = 1;
     }
-    v34 = CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), 1);
+    v33 = CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), 1);
     v13 = 0;
 LABEL_5:
     if ( v13 >= a5 )
@@ -165,7 +165,7 @@ LABEL_28:
       CmpSetIoPriorityThread((LegacyAutoBoost *)KeGetCurrentThread(), v29, v11, v12);
       CmpSetPriorityThread((ULONG_PTR)KeGetCurrentThread(), v26);
     }
-    CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), v34);
+    CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), v33);
     for ( k = 0; k < 0x40; ++k )
     {
       if ( !*(_QWORD *)&Pool[8 * k] )

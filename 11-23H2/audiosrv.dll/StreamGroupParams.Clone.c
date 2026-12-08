@@ -32,7 +32,7 @@ __int64 __fastcall StreamGroupParams::Clone(
   __int64 v18; // [rsp+68h] [rbp+20h]
 
   wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-    &pv,
+    (struct _tagpropertykey *)&pv,
     *(char **)this,
     0xFFFFFFFFFFFFFFFFuLL,
     a4);

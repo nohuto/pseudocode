@@ -16,7 +16,7 @@ __int64 __fastcall BlockOnCompletionAndGetResults<Windows::ApplicationModel::Sto
   __int64 v5; // r8
   __int64 result; // rax
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   result = WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem *>,Windows::Foundation::IAsyncOperation<Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem *>>(
              a1,
              v4,

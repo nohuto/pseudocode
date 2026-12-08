@@ -45,7 +45,7 @@ void __fastcall lambda_95528747bebe02d956eab525d53e8eb3_::operator()(
     *(_BYTE *)(v5 + 456) = 0;
     *(_BYTE *)(v5 + 458) = 0;
     v13 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v5 + 296), &v13);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v5 + 296), &v13);
     if ( v13 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);

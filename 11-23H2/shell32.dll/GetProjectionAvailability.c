@@ -944,7 +944,7 @@ LABEL_4:
       v818 = 0LL;
       CDSA_Base<_AdapterInfo>::Create((HDSA *)&v818);
       v13 = _BuildDisplayIndex(
-              (__int64)v7,
+              v7,
               v14,
               numPathArrayElements,
               (struct _DSA **)&v818,

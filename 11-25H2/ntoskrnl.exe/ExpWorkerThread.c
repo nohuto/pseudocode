@@ -317,7 +317,7 @@ LABEL_65:
         }
       }
 LABEL_69:
-      KeSetUserAffinityThread((__int64)CurrentThread, &v44);
+      KeSetUserAffinityThread(CurrentThread, &v44);
     }
 LABEL_70:
     if ( CurrentThread[1].WaitBlock[1].WaitListEntry.Flink )

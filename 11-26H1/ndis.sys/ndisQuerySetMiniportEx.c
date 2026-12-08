@@ -121,7 +121,7 @@ __int64 __fastcall ndisQuerySetMiniportEx(
 LABEL_25:
     if ( v9 && a4 )
     {
-      ndisMDereferenceOpenUnlocked(*(_QWORD *)&a3->NdisReserved[32], 6u);
+      ndisMDereferenceOpenUnlocked(*(struct _NDIS_OPEN_BLOCK **)&a3->NdisReserved[32], 6u);
     }
     goto LABEL_20;
   }

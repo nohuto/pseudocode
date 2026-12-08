@@ -46,7 +46,7 @@ __int64 __fastcall DXGADAPTER::DeleteRegistryKey(DXGADAPTER *this, struct _UNICO
   memset(&KeyInformation, 0, sizeof(KeyInformation));
   if ( *((_BYTE *)this + 210) )
   {
-    WdLogSingleEntry0(4LL, a2);
+    WdLogSingleEntry0(4LL, a2, a3);
     WdLogGlobalForLineNumber = 12845;
   }
   else

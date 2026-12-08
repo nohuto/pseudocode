@@ -9,8 +9,8 @@
 
 void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3,
+        RECT *a2,
+        RECT *a3,
         int a4,
         char a5,
         int *a6,
@@ -47,8 +47,8 @@ void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
     }
     goto LABEL_5;
   }
-  SystemMetrics = a2[2] - *a2;
-  v13 = a2[3] - a2[1];
+  SystemMetrics = a2->right - a2->left;
+  v13 = a2->bottom - a2->top;
   v14 = a4 - 1;
   if ( v14 && (v15 = v14 - 1) != 0 )
   {
@@ -57,19 +57,19 @@ void __fastcall CWallpaperRenderer::_GetOffsetAndTileMode(
     {
       if ( v16 != 1 )
       {
-        *a6 = (SystemMetrics - *(_DWORD *)(a3 + 4)) / 2;
-        v17 = (v13 - *(_DWORD *)(a3 + 8)) / 2;
+        *a6 = (SystemMetrics - a3->top) / 2;
+        v17 = (v13 - a3->right) / 2;
 LABEL_17:
         *a7 = v17;
         return;
       }
 LABEL_5:
-      *a6 = (SystemMetrics - *(_DWORD *)(a3 + 4)) / 2;
+      *a6 = (SystemMetrics - a3->top) / 2;
       if ( a5 || *v8 != 3 )
       {
         v10 = 3;
       }
-      *a7 = (v13 - *(_DWORD *)(a3 + 8)) / v10;
+      *a7 = (v13 - a3->right) / v10;
       if ( *v8 == 3 && *(_QWORD *)(a1 + 16) )
       {
         *a6 += rcDst.left;
@@ -82,8 +82,8 @@ LABEL_5:
       v17 = v19 + GetSystemMetrics(77);
       goto LABEL_17;
     }
-    *a6 = (SystemMetrics - *(_DWORD *)(a3 + 4)) / 2;
-    *a7 = (v13 - *(_DWORD *)(a3 + 8)) / 3;
+    *a6 = (SystemMetrics - a3->top) / 2;
+    *a7 = (v13 - a3->right) / 3;
   }
   else
   {

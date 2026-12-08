@@ -13,7 +13,7 @@
 
 void __fastcall CcReapPrivateVolumeCachemap(_KEVENT *P)
 {
-  __int64 Flink; // rsi
+  struct _LIST_ENTRY *Flink; // rsi
 
   DbgPrintEx(
     0x7Fu,
@@ -25,7 +25,7 @@ void __fastcall CcReapPrivateVolumeCachemap(_KEVENT *P)
     HIDWORD(P[1].Header.WaitListHead.Blink[13].Flink),
     P,
     P[1].Header.LockNV);
-  Flink = (__int64)P[1].Header.WaitListHead.Flink;
+  Flink = P[1].Header.WaitListHead.Flink;
   if ( BYTE5(P[48].Header.WaitListHead.Blink) && BYTE4(P[51].Header.WaitListHead.Flink) )
   {
     KeSetEvent(P + 35, 0, 0);
@@ -33,10 +33,10 @@ void __fastcall CcReapPrivateVolumeCachemap(_KEVENT *P)
   while ( P[25].Header.WaitListHead.Flink != &P[25].Header.WaitListHead
        || !CcIsDirtyCachemapListEmptyForVolume((__int64)P) )
   {
-    CcDeleteSectionsForPartition((_QWORD **)&P[26].Header.WaitListHead.Blink, Flink);
-    CcDeleteSectionsForPartition(&P[25].Header.WaitListHead, Flink);
+    CcDeleteSectionsForPartition((_QWORD **)&P[26].Header.WaitListHead.Blink, (__int64)Flink);
+    CcDeleteSectionsForPartition(&P[25].Header.WaitListHead, (__int64)Flink);
   }
-  CcPostDeferredWrites(Flink, (__int64)P);
+  CcPostDeferredWrites((__int64)Flink, (__int64)P);
   DbgPrintEx(
     0x7Fu,
     2u,

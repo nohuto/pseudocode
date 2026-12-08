@@ -22,8 +22,8 @@ void __fastcall UdpQueryUroPerformanceCounters(_QWORD *a1, _QWORD *a2)
   *a1 = 0LL;
   *a2 = 0LL;
   v5 = MaximumProcessorCount;
-  v6 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 2u);
-  v7 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 0x17u);
+  v6 = InetFindAndReferenceAf((__int64)UdpInetTransport, 2u);
+  v7 = InetFindAndReferenceAf((__int64)UdpInetTransport, 0x17u);
   v8 = 0;
   for ( i = v7; v8 < v5; ++v8 )
   {

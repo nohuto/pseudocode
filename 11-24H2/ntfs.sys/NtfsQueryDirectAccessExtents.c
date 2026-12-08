@@ -73,7 +73,7 @@ __int64 __fastcall NtfsQueryDirectAccessExtents(__int64 a1, _IRP *a2)
     FsContext2 = 0LL;
     v24 = 1;
   }
-  v9 = NtfsEffectiveMode((__int64)a2);
+  v9 = NtfsEffectiveMode(a2);
   if ( v9 )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -187,7 +187,7 @@ LABEL_62:
     Length = CurrentStackLocation->Parameters.Read.Length;
     if ( CurrentStackLocation->Parameters.Create.Options >= 0x18 && Length >= 8 )
     {
-      v20 = NtfsMapUserBuffer((__int64)a2, 16);
+      v20 = NtfsMapUserBuffer(a2, 16);
       v22[0] = 1;
       Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
       v29 = *(_OWORD *)&Parameters->NamedPipeType;

@@ -95,7 +95,7 @@ NTSTATUS __stdcall NtOpenObjectAuditAlarm(
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   GenerateAlarm[1] = PreviousMode;
   SeCaptureSubjectContext(&SubjectContext);
-  if ( !SeCheckAuditPrivilege((__int64 *)&SubjectContext, PreviousMode) )
+  if ( !SeCheckAuditPrivilege(&SubjectContext, PreviousMode) )
   {
     v29 = STATUS_PRIVILEGE_NOT_HELD;
     goto LABEL_49;

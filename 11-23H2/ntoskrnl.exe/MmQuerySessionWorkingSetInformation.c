@@ -12,7 +12,7 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
 {
   unsigned int v4; // esi
   int v5; // edi
-  unsigned __int64 *v6; // rbp
+  __int64 v6; // rbp
   __int64 *v7; // r8
   unsigned __int64 *v8; // r9
   unsigned __int64 v9; // rdx
@@ -31,7 +31,7 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
   memset(&v20, 0, sizeof(v20));
   v4 = 0;
   v5 = 0;
-  v6 = (unsigned __int64 *)(a1 + 40LL * (unsigned int)*a2);
+  v6 = a1 + 40LL * (unsigned int)*a2;
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &v20);
   v7 = (__int64 *)qword_140C699C0;
   if ( (__int64 *)qword_140C699C0 != &qword_140C699C0 )
@@ -39,7 +39,7 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
     v8 = (unsigned __int64 *)(a1 + 32);
     do
     {
-      if ( v8 - 4 == v6 )
+      if ( v8 - 4 == (unsigned __int64 *)v6 )
       {
         v4 = -1073741820;
       }
@@ -70,7 +70,7 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
     }
     while ( v7 != &qword_140C699C0 );
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v20);
+  KxReleaseQueuedSpinLock(&v20);
   OldIrql = v20.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -84,7 +84,7 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
       SchedulerAssist[5] &= v17;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

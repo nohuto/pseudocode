@@ -93,7 +93,7 @@ __int64 __fastcall CRemoveLocationTask::s_RemoveLocation(LPCITEMIDLIST *lpThread
               {
                 SHChangeNotify(16, 0x3000u, lpThreadParameter[1], 0LL);
               }
-              SafeRelease<IViewSettings>((__int64 *)&v14);
+              SafeRelease<IViewSettings>((IUnknown *)&v14);
               (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
             }
           }

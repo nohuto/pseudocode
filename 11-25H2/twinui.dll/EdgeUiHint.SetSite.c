@@ -14,16 +14,17 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall EdgeUiHint::SetSite(EdgeUiHint *this, struct IUnknown *a2, __int64 a3, __int64 a4)
 {
+  struct IUnknown *v4; // rbx
   struct IUnknown **v6; // rsi
   char v7; // al
   struct IUnknown *v8; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  int v12; // eax
-  unsigned int v13; // ebp
+  __int64 v10; // rcx
+  int v11; // eax
+  unsigned int v12; // ebp
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v15; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
 
+  v4 = a2;
   v6 = (struct IUnknown **)((char *)this + 16);
   if ( !*((_QWORD *)this + 2) && a2 )
   {
@@ -39,17 +40,25 @@ LABEL_3:
       return 0LL;
     }
 LABEL_4:
-    if ( *v6 != a2 )
+    if ( *v6 != v4 )
     {
-      if ( a2 )
+      if ( v4 )
       {
-        ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
+        ((void (__fastcall *)(struct IUnknown *, struct IUnknown *, __int64, __int64))v4->lpVtbl->AddRef)(
+          v4,
+          a2,
+          a3,
+          a4);
       }
       v8 = *v6;
-      *v6 = a2;
+      *v6 = v4;
       if ( v8 )
       {
-        ((void (__fastcall *)(struct IUnknown *))v8->lpVtbl->Release)(v8);
+        ((void (__fastcall *)(struct IUnknown *, struct IUnknown *, __int64, __int64))v8->lpVtbl->Release)(
+          v8,
+          a2,
+          a3,
+          a4);
       }
     }
     return 0LL;
@@ -60,8 +69,8 @@ LABEL_4:
     1u,
     a3,
     a4);
-  v11 = *((_QWORD *)this + 10);
-  if ( !v11 )
+  v10 = *((_QWORD *)this + 10);
+  if ( !v10 )
   {
     if ( *((_QWORD *)this + 6) )
     {
@@ -69,27 +78,27 @@ LABEL_4:
     }
     goto LABEL_4;
   }
-  LOBYTE(v10) = 1;
-  v12 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v11 + 40LL))(v11, v10);
-  v13 = v12;
-  if ( v12 >= 0 )
+  LOBYTE(a2) = 1;
+  v11 = (*(__int64 (__fastcall **)(__int64, struct IUnknown *))(*(_QWORD *)v10 + 40LL))(v10, a2);
+  v12 = v11;
+  if ( v11 >= 0 )
   {
-    v15 = 0LL;
+    v14 = 0LL;
     if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputHintHost>(
                 (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v6,
-                &v15) >= 0 )
+                &v14) >= 0 )
     {
-      (*(void (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v15 + 32LL))(
-        v15,
+      (*(void (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v14 + 32LL))(
+        v14,
         ((unsigned __int64)this + 24) & -(__int64)(this != 0LL));
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
     goto LABEL_4;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
     112LL,
     (__int64)"shell\\twinui\\edgeui\\lib\\edgeuihint.cpp",
-    (const char *)(unsigned int)v12);
-  return v13;
+    (const char *)(unsigned int)v11);
+  return v12;
 }

@@ -37,7 +37,7 @@ CaptureBitsResponse *__fastcall CaptureBitsResponse::CaptureBitsResponse(
   }
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)this + 6,
-    (__int64)a4);
+    (struct ID3D11Texture2D *)a4);
   *((_QWORD *)this + 7) = a8;
   *((_QWORD *)this + 8) = 0LL;
   COcclusionContext::COcclusionContext((CaptureBitsResponse *)((char *)this + 72));
@@ -57,7 +57,7 @@ CaptureBitsResponse *__fastcall CaptureBitsResponse::CaptureBitsResponse(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_RTCAPTURE_Start,
       v11,
       v12,

@@ -13,7 +13,7 @@
 __int64 __fastcall CHyperlinkPropertyControl::_EnsureMarkup(const WCHAR **this, HFONT a2)
 {
   __int64 result; // rax
-  _QWORD *v3; // rdi
+  const WCHAR **v3; // rdi
   HWND Font; // rax
   const WCHAR *v6; // rdx
   int v7; // [rsp+20h] [rbp-18h]
@@ -37,7 +37,7 @@ __int64 __fastcall CHyperlinkPropertyControl::_EnsureMarkup(const WCHAR **this, 
       {
         v6 = this[43];
       }
-      return (*(__int64 (__fastcall **)(_QWORD, const WCHAR *))(*(_QWORD *)*v3 + 72LL))(*v3, v6);
+      return (*(__int64 (__fastcall **)(const WCHAR *, const WCHAR *))(*(_QWORD *)*v3 + 72LL))(*v3, v6);
     }
   }
   return result;

@@ -12,7 +12,7 @@ NTSTATUS IoGetCopyInformationExtension(PIRP Irp, PCOPY_INFORMATION CopyInformati
   _OWORD *v3; // r9
   NTSTATUS result; // eax
 
-  if ( !IopIrpHasExtensionType((__int64)Irp, 9u) )
+  if ( !IopIrpHasExtensionType(Irp, 9u) )
   {
     return STATUS_NOT_FOUND;
   }

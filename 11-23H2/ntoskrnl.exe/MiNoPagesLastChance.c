@@ -248,7 +248,7 @@ LABEL_13:
                   v40[5] &= v41;
                   if ( v36 )
                   {
-                    KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                    KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
                 }
               }
@@ -300,7 +300,7 @@ LABEL_51:
           v34[5] &= v35;
           if ( v36 )
           {
-            KiRemoveSystemWorkPriorityKick(v33);
+            KiRemoveSystemWorkPriorityKick((__int64)v33);
           }
         }
       }

@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v6; // r8
   unsigned int CanCastTo; // r9d
   __int64 v8; // r10
-  _DWORD *v9; // r11
+  struct _GUID *v9; // r11
   __int64 v10; // rbx
   struct _GUID *v11; // rdx
 

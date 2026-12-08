@@ -55,7 +55,7 @@ __int64 __fastcall CNewMenu::_InitMenuPopup(void **this, HMENU a2)
   struct INewItemAdvisor *Advisor; // r13
   int NewMenuEntries; // eax
   int v11; // r12d
-  __int64 v12; // r8
+  void *v12; // r8
   void *v13; // rdx
   signed int v14; // ebx
   char v15; // bl
@@ -177,7 +177,7 @@ __int64 __fastcall CNewMenu::_InitMenuPopup(void **this, HMENU a2)
     v49 = 1;
     v11 = v54[0];
     v47 = *(_QWORD *)v54;
-    v12 = (__int64)this[14];
+    v12 = this[14];
     if ( !v12 && !*(_QWORD *)v54 )
     {
 LABEL_8:
@@ -228,7 +228,7 @@ LABEL_8:
       wil::ActivityBase<FileExplorerLogging,1,70368744177664,5,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityData<FileExplorerLogging,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<FileExplorerLogging,_TlgReflectorTag_Param0IsProviderType>((__int64)v59);
       return v5;
     }
-    NewMenuExtIterator::NewMenuExtIterator((void **)v52, (__int64)&v53, v12);
+    NewMenuExtIterator::NewMenuExtIterator((void **)v52, (__int64)&v53, (__int64)v12);
     v41 = (CNewMenu *)1;
     v19 = 0LL;
     v43 = 0;

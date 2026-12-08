@@ -11,7 +11,7 @@
 
 void __fastcall MiCachedPageNotifyPf(_RTL_BITMAP_EX *a1)
 {
-  __int64 v2; // rsi
+  unsigned __int64 v2; // rsi
 
   if ( a1[8].SizeOfBitMap )
   {

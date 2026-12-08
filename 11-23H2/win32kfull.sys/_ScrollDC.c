@@ -22,7 +22,7 @@ _BOOL8 __fastcall ScrollDC(
   HRGN v8; // rdi
   struct tagWND *v12; // rax
   struct tagWND *v13; // rbx
-  BOOL v14; // r14d
+  _BOOL8 v14; // r14
   __int64 v15; // rax
   int v16; // ecx
   int v17; // r9d
@@ -42,7 +42,7 @@ _BOOL8 __fastcall ScrollDC(
       v8 = 0LL;
     }
   }
-  v14 = InternalScrollDC(v12, a1, a2, a3, a4, a5, v8, a6, a7, 1) != 0;
+  v14 = (unsigned int)InternalScrollDC(v12, a1, a2, a3, a4, a5, v8, a6, a7, 1) != 0;
   GreLockVisRgnSharedOrExclusive(*(_QWORD *)(gpDispInfo + 40LL), 0LL);
   if ( v13 && *(_QWORD *)(gpDispInfo + 32LL) )
   {

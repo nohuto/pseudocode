@@ -41,12 +41,11 @@ __int64 __fastcall IopDecrementDeviceObjectRef(ULONG_PTR BugCheckParameter2, cha
   bool v18; // di
   __int64 v19; // rcx
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v23; // eax
-  __int64 v24; // rdx
-  unsigned __int32 v25; // ett
-  __int64 v26; // rcx
-  signed __int32 v27[8]; // [rsp+0h] [rbp-38h] BYREF
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v23; // eax
+  signed __int32 v24; // ett
+  __int64 v25; // rcx
+  signed __int32 v26[8]; // [rsp+0h] [rbp-38h] BYREF
   __int64 retaddr; // [rsp+38h] [rbp+0h]
 
   v6 = 0;
@@ -75,10 +74,10 @@ __int64 __fastcall IopDecrementDeviceObjectRef(ULONG_PTR BugCheckParameter2, cha
   *(_DWORD *)(BugCheckParameter2 + 4) = v12;
   if ( v12 < 0 )
   {
-    v26 = *(_QWORD *)(BugCheckParameter2 + 8);
-    if ( v26 )
+    v25 = *(_QWORD *)(BugCheckParameter2 + 8);
+    if ( v25 )
     {
-      IoAddTriageDumpDataBlock(v26, (PVOID)0x150);
+      IoAddTriageDumpDataBlock(v25, (PVOID)0x150);
       IoAddTriageDumpDataBlock(
         *(_QWORD *)(*(_QWORD *)(BugCheckParameter2 + 8) + 64LL),
         (PVOID)*(unsigned __int16 *)(*(_QWORD *)(BugCheckParameter2 + 8) + 56LL));
@@ -104,13 +103,13 @@ LABEL_12:
     v15 = (__int64)v13[1];
     if ( (((unsigned __int8)v15 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v14 + 8), v15)) & 4) != 0 )
     {
-      _InterlockedOr(v27, 0);
+      _InterlockedOr(v26, 0);
       v18 = KeDisableInterrupts();
       KiHaltOnAddressWakeEntireList(v19, _InterlockedExchange64((volatile __int64 *)(v17 + 8 * v16), 0LL));
       if ( v18 )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -118,14 +117,12 @@ LABEL_12:
           do
           {
             v24 = v23;
-            LODWORD(v24) = v23 & 0xFFDFFFFF;
-            v25 = v23;
-            v23 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v23 & 0xFFDFFFFF, v23);
+            v23 = _InterlockedCompareExchange(SchedulerAssist, v23 & 0xFFDFFFFF, v23);
           }
-          while ( v25 != v23 );
+          while ( v24 != v23 );
           if ( (v23 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb, v24, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();

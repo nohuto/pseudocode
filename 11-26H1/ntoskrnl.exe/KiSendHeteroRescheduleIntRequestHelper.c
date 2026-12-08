@@ -22,7 +22,7 @@ __int64 __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _
   int v5; // r15d
   __int64 v6; // rsi
   unsigned __int8 v7; // r14
-  char *v8; // rcx
+  _KSOFTWARE_INTERRUPT_BATCH *v8; // rcx
   _QWORD *v9; // rdi
   __int64 v10; // rax
   _QWORD *v11; // rbx
@@ -47,7 +47,7 @@ __int64 __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _
   unsigned __int64 *v31; // r8
   int v32; // r14d
   __int64 v33; // rsi
-  __int64 v34; // rbx
+  struct _KPRCB *v34; // rbx
   int v35; // eax
   volatile __int64 *v36; // r15
   __int64 v37; // rsi
@@ -63,7 +63,7 @@ __int64 __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _
   __int64 v47; // rsi
   __int64 v48; // rax
   __int64 v49; // rax
-  _QWORD *v50; // rdx
+  struct _KLOCK_ENTRY *v50; // rdx
   __int64 v51; // rcx
   volatile __int64 *v52; // rcx
   unsigned __int8 v53; // al
@@ -71,7 +71,7 @@ __int64 __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _
   unsigned __int64 v55; // [rsp+20h] [rbp-58h] BYREF
   int v56; // [rsp+28h] [rbp-50h]
   int v57; // [rsp+2Ch] [rbp-4Ch]
-  char *v58; // [rsp+30h] [rbp-48h]
+  __int64 v58; // [rsp+30h] [rbp-48h]
   __int64 v59; // [rsp+38h] [rbp-40h]
   __int128 v60; // [rsp+40h] [rbp-38h] BYREF
   __int128 v61; // [rsp+50h] [rbp-28h] BYREF
@@ -84,8 +84,8 @@ __int64 __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _
   v7 = 0;
   v59 = 0LL;
   v63 = 0;
-  v8 = (char *)(a4 + 13912);
-  v58 = (char *)(a4 + 13912);
+  v8 = (_KSOFTWARE_INTERRUPT_BATCH *)(a4 + 13912);
+  v58 = a4 + 13912;
   v9 = a3;
   v10 = a4;
   v11 = a2;
@@ -174,7 +174,7 @@ LABEL_7:
             v20 = *(_DWORD *)(v19 + 84);
           }
           if ( v20 >= KiDynamicHeteroCpuPolicyExpectedCycles
-            && KiCheckPreferredHeteroProcessor(*(_QWORD *)(v16 + 8), v16, 0) )
+            && KiCheckPreferredHeteroProcessor(*(_QWORD *)(v16 + 8), (struct _KPRCB *)v16, 0) )
           {
             if ( !a2 )
             {
@@ -195,7 +195,7 @@ LABEL_7:
               {
                 do
                 {
-                  KeYieldProcessorEx((unsigned int *)&v55);
+                  KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v55);
                 }
                 while ( *(_QWORD *)(v19 + 64) );
               }
@@ -224,9 +224,9 @@ LABEL_57:
                       {
                         continue;
                       }
-                      v34 = KiProcessorBlock[v33];
+                      v34 = (struct _KPRCB *)KiProcessorBlock[v33];
                       KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v60 + 1);
-                      if ( v19 == *(_QWORD *)(v34 + 8) )
+                      if ( (_KTHREAD *)v19 == v34->CurrentThread )
                       {
                         goto LABEL_71;
                       }
@@ -253,9 +253,9 @@ LABEL_60:
                     v37 = *(unsigned int *)(v19 + 536);
                     if ( (int)v37 >= 0 )
                     {
-                      v34 = KiProcessorBlock[v37];
+                      v34 = (struct _KPRCB *)KiProcessorBlock[v37];
                       KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v60 + 1);
-                      if ( v19 == *(_QWORD *)(v34 + 16) )
+                      if ( (_KTHREAD *)v19 == v34->NextThread )
                       {
                         goto LABEL_71;
                       }
@@ -269,7 +269,7 @@ LABEL_60:
                   v47 = *(unsigned int *)(v19 + 536);
                   if ( (int)v47 >= 0 )
                   {
-                    v34 = KiProcessorBlock[v47];
+                    v34 = (struct _KPRCB *)KiProcessorBlock[v47];
                     KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v60 + 1);
                     if ( *(_BYTE *)(v19 + 388) == 1 && *(_DWORD *)(v19 + 536) == (_DWORD)v47 )
                     {
@@ -285,7 +285,7 @@ LABEL_60:
                   {
                     v62 = *(volatile signed __int64 **)(v49 + 36616);
                     *((_QWORD *)&v61 + 1) = 0LL;
-                    v50 = (_QWORD *)_InterlockedExchange64(v36, (__int64)&v61 + 8);
+                    v50 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v36, (__int64)&v61 + 8);
                     if ( v50 )
                     {
                       KxWaitForLockOwnerShip((__int64)&v61 + 8, v50);
@@ -298,7 +298,7 @@ LABEL_60:
                     {
                       do
                       {
-                        KeYieldProcessorEx((unsigned int *)&v55);
+                        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v55);
                       }
                       while ( *v36 );
                     }
@@ -326,11 +326,11 @@ LABEL_71:
                             v41 = v54;
                           }
                           if ( (unsigned int)v41 >= KiDynamicHeteroCpuPolicyExpectedCycles
-                            && KiCheckPreferredHeteroProcessor(v19, v16, 0)
+                            && KiCheckPreferredHeteroProcessor(v19, (struct _KPRCB *)v16, 0)
                             && !_interlockedbittestandset((volatile signed __int32 *)(v19 + 120), 0xCu) )
                           {
 LABEL_80:
-                            v45 = (__int64)v58;
+                            v45 = v58;
                             *(_BYTE *)(v16 + 14649) = 1;
                             KiAddProcessorToSoftwareInterruptBatch(v45, v16);
                             v63 = 1;
@@ -346,7 +346,7 @@ LABEL_80:
                           v41 = v44;
                         }
                         if ( (unsigned int)v41 >= KiDynamicHeteroCpuPolicyExpectedCycles
-                          && KiCheckPreferredHeteroProcessor(v19, v16, 0) )
+                          && KiCheckPreferredHeteroProcessor(v19, (struct _KPRCB *)v16, 0) )
                         {
                           goto LABEL_80;
                         }
@@ -373,7 +373,7 @@ LABEL_80:
                   {
                     goto LABEL_61;
                   }
-                  v51 = KxWaitForLockChainValid((__int64 *)&v61 + 1);
+                  v51 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)((char *)&v61 + 8));
                 }
                 *((_QWORD *)&v61 + 1) = 0LL;
                 v52 = (volatile __int64 *)(v51 + 8);
@@ -433,7 +433,7 @@ LABEL_20:
     }
     v11 = a2;
     v9 = a3;
-    v8 = v58;
+    v8 = (_KSOFTWARE_INTERRUPT_BATCH *)v58;
     v6 = v59;
     v7 = v63;
     v5 = v57;

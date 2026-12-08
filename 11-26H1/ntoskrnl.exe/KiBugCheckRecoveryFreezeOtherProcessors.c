@@ -46,7 +46,7 @@ __int64 __fastcall KiBugCheckRecoveryFreezeOtherProcessors(unsigned int a1)
   {
     CurrentPrcb = KeGetCurrentPrcb();
     v4 = v1 == 0;
-    KiSetDebuggerOwner((__int64)CurrentPrcb);
+    KiSetDebuggerOwner(CurrentPrcb);
     *(_QWORD *)&v16.Count = 2097153LL;
     memset_0(&v16.8, 0, sizeof(v16.8));
     RtlpCopyAffinityEx(&v16, v16.Size, &KeActiveProcessors);

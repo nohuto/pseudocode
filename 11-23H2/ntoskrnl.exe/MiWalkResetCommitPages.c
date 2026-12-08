@@ -27,14 +27,14 @@ __int64 __fastcall MiWalkResetCommitPages(__int64 a1)
   Process = KeGetCurrentThread()->ApcState.Process;
   v9[21] = &v8;
   Process = (_KPROCESS *)((char *)Process + 1664);
-  v9[19] = &MiWalkResetCommitPte;
+  v9[19] = MiWalkResetCommitPte;
   v5 = *(unsigned int *)(a1 + 24) | v3;
   LODWORD(v9[0]) = 7;
   v6 = ((*(unsigned int *)(a1 + 28) | (unsigned __int64)(v2 << 32)) << 12) | 0xFFF;
   v9[4] = v5 << 12;
   v9[5] = v6;
   v9[3] = Process;
-  HIBYTE(v9[0]) = MiLockWorkingSetShared((__int64)Process);
+  HIBYTE(v9[0]) = MiLockWorkingSetShared(Process);
   MiWalkPageTables((__int64)v9);
   MiUnlockWorkingSetShared((__int64)Process, HIBYTE(v9[0]));
   return v8;

@@ -29,7 +29,7 @@ __int64 MiInitializeNonPagedPoolThresholds()
     v0 = qword_140C6F790;
   }
   MiState[0] = v0;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -46,7 +46,7 @@ __int64 MiInitializeNonPagedPoolThresholds()
       SchedulerAssist[5] &= v6;
       if ( v7 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

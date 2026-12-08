@@ -15,11 +15,11 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall SearchAppDesktopExperienceView::RuntimeClassInitialize(
         __int64 a1,
-        __int64 a2,
+        struct IServiceProvider *a2,
         __int64 a3,
         __int64 *a4)
 {
-  __int64 (__fastcall *v7)(__int64, GUID *, GUID *, __int64 *); // rbx
+  HRESULT (__cdecl *QueryService)(IServiceProvider *, const GUID *const, const IID *const, void **); // rbx
   int v8; // ebx
   __int64 v9; // rdx
   __int64 v10; // rcx
@@ -38,9 +38,13 @@ __int64 __fastcall SearchAppDesktopExperienceView::RuntimeClassInitialize(
   *(_DWORD *)(a1 + 172) = 1134559232;
   *(_DWORD *)(a1 + 176) = 1143209984;
   v16 = 0LL;
-  v7 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64 *))(*(_QWORD *)a2 + 24LL);
+  QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
-  v8 = v7(a2, &IID_IImmersiveWindowMessageService, &GUID_fc62ce95_8396_401a_b74f_88df0d75e112, &v16);
+  v8 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
+         a2,
+         &IID_IImmersiveWindowMessageService,
+         &GUID_fc62ce95_8396_401a_b74f_88df0d75e112,
+         &v16);
   if ( v8 < 0 )
   {
     v9 = 320LL;
@@ -79,7 +83,7 @@ LABEL_3:
     v9 = 322LL;
     goto LABEL_3;
   }
-  Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 96), a2);
+  Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 96), (__int64)a2);
   v8 = (***(__int64 (__fastcall ****)(_QWORD, __int64, _QWORD))(a1 + 88))(
          *(_QWORD *)(a1 + 88),
          (a1 + 56) & -(__int64)(a1 != 0),

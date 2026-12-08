@@ -25,7 +25,7 @@ char __fastcall AleHasRedirectRecordForFlow(PKSPIN_LOCK SpinLock, SOCKADDR *b, _
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( SpinLock[86] )
   {
-    v8 = AlepComputeRedirectRecordSignature((unsigned __int8 *)b);
+    v8 = AlepComputeRedirectRecordSignature(b);
     AleAcquireEndpointLockEx(SpinLock, &LockHandle, (__int64)"AleHasRedirectRecordForFlow");
     if ( !v8 )
     {

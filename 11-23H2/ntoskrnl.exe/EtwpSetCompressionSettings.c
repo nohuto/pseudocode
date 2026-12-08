@@ -17,7 +17,7 @@ __int64 __fastcall EtwpSetCompressionSettings(unsigned int *a1)
   _QWORD *CurrentServerSiloGlobals; // rax
   unsigned int *v4; // rax
   unsigned int *v5; // rsi
-  volatile signed __int64 *v6; // rdi
+  _EX_RUNDOWN_REF *v6; // rdi
 
   v2 = 0;
   CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
@@ -25,12 +25,12 @@ __int64 __fastcall EtwpSetCompressionSettings(unsigned int *a1)
   v5 = v4;
   if ( v4 )
   {
-    v6 = (volatile signed __int64 *)(v4 + 286);
+    v6 = (_EX_RUNDOWN_REF *)(v4 + 286);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)v4 + 143, 0);
     v5[294] = a1[1];
     v5[293] = a1[2];
     v5[295] = a1[3];
-    if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v6);
     }

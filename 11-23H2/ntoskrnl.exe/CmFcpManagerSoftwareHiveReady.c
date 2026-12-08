@@ -39,7 +39,7 @@ _QWORD *__fastcall CmFcpManagerSoftwareHiveReady(__int64 a1)
   CmFcpManagerDrainUsageNotifications(a1, 0);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 328), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 328));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 328));
   }
   KeAbPostRelease(a1 + 328);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

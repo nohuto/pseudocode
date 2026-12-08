@@ -24,7 +24,7 @@ void CmpUnlockGlobalKeyLockTracker()
     || (v1 = CmpKeyLockTracker,
         v1 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpKeyLockTracker, v0, CmpKeyLockTracker)) )
   {
-    ExfReleasePushLock(&CmpKeyLockTracker);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpKeyLockTracker);
   }
   KeAbPostRelease((ULONG_PTR)&CmpKeyLockTracker);
   KeLeaveCriticalRegion();

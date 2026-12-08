@@ -58,7 +58,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnEventQueued(
   HSTRING_HEADER *v20; // rax
   __int64 v21; // r8
   char v22; // al
-  char v23; // al
+  __int64 v23; // rax
   int v24; // eax
   HSTRING_HEADER *v25; // rax
   __int64 v26; // r8
@@ -171,9 +171,9 @@ __int64 __fastcall CActionCenterExperienceManager::OnEventQueued(
       {
         *(_QWORD *)((char *)this + 60) = v50;
       }
-      v23 = *((_BYTE *)this + 632);
+      v23 = *((unsigned __int8 *)this + 632);
       *((_BYTE *)this + 632) = 0;
-      if ( v23 )
+      if ( (_BYTE)v23 )
       {
         if ( *((ExperienceManagerUtils ***)this + 78) == a2 )
         {

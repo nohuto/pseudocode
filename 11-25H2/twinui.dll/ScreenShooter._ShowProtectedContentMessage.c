@@ -68,7 +68,7 @@ __int64 __fastcall ScreenShooter::_ShowProtectedContentMessage(ScreenShooter *th
         ProtectedContentMessage = -2147467259;
         LOWORD(v18) = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x1BD3u,
                v4,
                (const unsigned __int16 **)&v19,
@@ -93,7 +93,7 @@ __int64 __fastcall ScreenShooter::_ShowProtectedContentMessage(ScreenShooter *th
             ProtectedContentMessage = -2147467259;
             LOWORD(v18) = 0;
             if ( Windows::Internal::ResourceString::FindAndSize(
-                   &_ImageBase,
+                   (HINSTANCE)&_ImageBase,
                    0x1BD1u,
                    v7,
                    (const unsigned __int16 **)&v12,

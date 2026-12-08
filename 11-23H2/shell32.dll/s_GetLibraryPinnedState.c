@@ -10,7 +10,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall s_GetLibraryPinnedState(__int64 a1, char *a2)
+__int64 __fastcall s_GetLibraryPinnedState(struct IShellItem *a1, char *a2)
 {
   int v3; // ebx
   char v4; // al
@@ -18,7 +18,7 @@ __int64 __fastcall s_GetLibraryPinnedState(__int64 a1, char *a2)
   __int64 v7; // [rsp+38h] [rbp-20h] BYREF
 
   v7 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)a1 + 24LL))(
+  v3 = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))a1->lpVtbl->BindToHandler)(
          a1,
          0LL,
          &BHID_SFObject,

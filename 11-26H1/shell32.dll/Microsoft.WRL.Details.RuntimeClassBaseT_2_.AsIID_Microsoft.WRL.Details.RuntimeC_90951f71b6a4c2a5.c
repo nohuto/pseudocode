@@ -16,9 +16,9 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   __int64 v3; // r9
   int v4; // r11d
   int v6; // ebx
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   __int64 v8; // r9
-  _QWORD *v9; // r8
+  __int64 *v9; // r8
   __int64 v10; // r9
   __int64 v11; // r11
 
@@ -38,7 +38,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
     return 0LL;
   }
-  if ( !InlineIsEqualGUID(a2, &GUID_8e282aae_ace9_4821_83ad_849c1d08939d) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_8e282aae_ace9_4821_83ad_849c1d08939d) )
   {
     if ( InlineIsEqualGUID(v7, &GUID_7307055c_b24a_486b_9f25_163e597a28a9) )
     {

@@ -16,11 +16,11 @@
  *     ExAcquireResourceExclusiveLite
  */
 
-BOOLEAN __fastcall PspLockJobExclusive(__int64 a1, __int64 a2)
+BOOLEAN __fastcall PspLockJobExclusive(__int64 a1, struct _KTHREAD *a2)
 {
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   return ExAcquireResourceExclusiveLite((PERESOURCE)(a1 + 56), 1u);
 }

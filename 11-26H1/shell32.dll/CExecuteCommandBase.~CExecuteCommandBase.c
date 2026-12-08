@@ -20,9 +20,9 @@ void __fastcall CExecuteCommandBase::~CExecuteCommandBase(CExecuteCommandBase *t
   *((_QWORD *)this + 4) = &CHelpExecute::`vftable'{for `IObjectWithSelection'};
   Str_SetPtrW((LPWSTR *)this + 9, 0LL);
   Str_SetPtrW((LPWSTR *)this + 10, 0LL);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

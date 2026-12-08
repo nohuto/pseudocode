@@ -16,7 +16,7 @@ __int64 __fastcall MiSharePagesCleanup(__int64 *a1)
 {
   __int64 v1; // rax
   __int64 v3; // rdi
-  unsigned __int64 v4; // rdx
+  __int64 v4; // rdx
   __int64 v5; // r14
   _QWORD *v6; // rsi
   __int64 v7; // rbp
@@ -46,7 +46,7 @@ __int64 __fastcall MiSharePagesCleanup(__int64 *a1)
   }
   if ( (v8 & 2) != 0 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
     *((_DWORD *)a1 + 5) &= ~2u;
     v8 = *((_DWORD *)a1 + 5);
   }

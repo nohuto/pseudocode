@@ -58,6 +58,6 @@ LABEL_7:
     *a1 = 1;
   }
 LABEL_9:
-  AppModelFreeUnicodeString((__int64)&DestinationString);
+  AppModelFreeUnicodeString(&DestinationString);
   return (unsigned int)v2;
 }

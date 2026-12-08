@@ -14,11 +14,13 @@ bool __fastcall _lambda_33ac1ac6cab788319b85d1175a3a86fc_::operator()(
         const struct _GUID *a3)
 {
   bool v4; // bl
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v6 = 0LL;
+  v6.lpVtbl = 0LL;
   v4 = (unsigned int)GetZoneIdentifierFlags(a2, &v6, a3)
-    && (*(int (__fastcall **)(__int64, const struct _GUID *))(*(_QWORD *)v6 + 24LL))(v6, a3) >= 0;
+    && (*((int (__fastcall **)(struct IUnknownVtbl *, const struct _GUID *))v6.lpVtbl->QueryInterface + 3))(
+         v6.lpVtbl,
+         a3) >= 0;
   SafeRelease<IUpdatableItemSet>(&v6);
   return v4;
 }

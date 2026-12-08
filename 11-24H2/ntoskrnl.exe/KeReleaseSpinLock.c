@@ -480,7 +480,7 @@ void __stdcall KeReleaseSpinLock(PKSPIN_LOCK SpinLock, KIRQL NewIrql)
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = NewIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)SpinLock, 0LL);
   }
@@ -490,7 +490,7 @@ void __stdcall KeReleaseSpinLock(PKSPIN_LOCK SpinLock, KIRQL NewIrql)
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
   }
   __writecr8(v2);
 }

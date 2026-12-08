@@ -39,16 +39,16 @@ void __fastcall CItemHandlerCache::_OnFSNotify(
   IUnknown *v13; // rbx
   ULONG (__stdcall *AddRef)(IUnknown *); // rdi
   __int64 v15; // rdx
-  _QWORD *v16; // rdi
-  LPCVOID v17; // rbx
-  void *v18; // rcx
+  struct IShellItemVtbl *v16; // rdi
+  ULONG (__stdcall *v17)(IShellItem *); // rbx
+  ULONG (__stdcall *v18)(IShellItem *); // rcx
   __int64 v19; // rdx
   __int64 v20; // rcx
   __int64 v21; // r8
   void *v22; // rcx
   LPITEMIDLIST v23; // rcx
   HDSA hdsa; // [rsp+20h] [rbp-69h] BYREF
-  _QWORD *v25; // [rsp+28h] [rbp-61h] BYREF
+  struct IShellItem v25; // [rsp+28h] [rbp-61h] BYREF
   int v26; // [rsp+30h] [rbp-59h]
   __int64 v27; // [rsp+34h] [rbp-55h]
   int v28; // [rsp+3Ch] [rbp-4Dh]
@@ -63,7 +63,7 @@ void __fastcall CItemHandlerCache::_OnFSNotify(
   int dwItem1_2; // [rsp+7Ah] [rbp-Fh]
   __int16 dwItem1_6; // [rsp+7Eh] [rbp-Bh]
   int v39; // [rsp+80h] [rbp-9h]
-  _QWORD *v40; // [rsp+88h] [rbp-1h] BYREF
+  struct IShellItemVtbl *v40; // [rsp+88h] [rbp-1h] BYREF
   LPCWSTR pszPrefix; // [rsp+90h] [rbp+7h] BYREF
   __int64 v42; // [rsp+98h] [rbp+Fh]
   __int64 v43; // [rsp+A0h] [rbp+17h]
@@ -142,14 +142,14 @@ void __fastcall CItemHandlerCache::_OnFSNotify(
                       v16 = v40;
                       if ( v40 )
                       {
-                        v17 = dwItem2;
+                        v17 = (ULONG (__stdcall *)(IShellItem *))dwItem2;
                         dwItem2 = 0LL;
-                        v18 = (void *)v40[1];
-                        v40[1] = 0LL;
+                        v18 = v40->AddRef;
+                        v40->AddRef = 0LL;
                         CoTaskMemFree(v18);
-                        v16[1] = v17;
-                        v25 = v16;
-                        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v25);
+                        v16->AddRef = v17;
+                        v25.lpVtbl = v16;
+                        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v25);
                         v26 = a2;
                         v27 = v34;
                         v28 = v35;
@@ -158,15 +158,15 @@ void __fastcall CItemHandlerCache::_OnFSNotify(
                           v19,
                           v21,
                           (__int64)&v25);
-                        if ( v25 )
+                        if ( v25.lpVtbl )
                         {
-                          (*(void (__fastcall **)(_QWORD *))(*v25 + 16LL))(v25);
+                          (*((void (__fastcall **)(struct IShellItemVtbl *))v25.lpVtbl->QueryInterface + 2))(v25.lpVtbl);
                         }
                       }
                       if ( v16 )
                       {
                         v40 = 0LL;
-                        (*(void (__fastcall **)(_QWORD *))(*v16 + 16LL))(v16);
+                        (*((void (__fastcall **)(struct IShellItemVtbl *))v16->QueryInterface + 2))(v16);
                       }
                     }
                     else

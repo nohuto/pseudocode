@@ -95,7 +95,7 @@ __int64 __fastcall CProperTreeHost::ValidateTreeRoot(CProperTreeHost *this)
   char v56; // [rsp+F8h] [rbp-70h]
   void **v57; // [rsp+100h] [rbp-68h] BYREF
   _BYTE v58[40]; // [rsp+108h] [rbp-60h] BYREF
-  __int64 v59; // [rsp+130h] [rbp-38h] BYREF
+  tagRECT v59; // [rsp+130h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+0h]
 
   v2 = (_QWORD *)((char *)this + 608);

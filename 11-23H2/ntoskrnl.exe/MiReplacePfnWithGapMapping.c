@@ -21,7 +21,7 @@ void __fastcall MiReplacePfnWithGapMapping(volatile signed __int64 *a1, int a2)
 {
   unsigned __int64 ValidPte; // rbx
   char v5; // al
-  unsigned __int64 v6; // rbx
+  volatile signed __int64 v6; // rbx
   int v7; // esi
   bool v8; // zf
   _QWORD v9[24]; // [rsp+20h] [rbp-D8h] BYREF

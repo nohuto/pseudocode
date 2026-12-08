@@ -40,7 +40,7 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
   __int64 *v4; // rcx
   int v5; // eax
   void **v6; // r8
-  __int64 *v7; // rax
+  struct IUnknown *v7; // rax
   __int64 *v8; // r12
   __int64 *v9; // r14
   int v10; // eax
@@ -101,10 +101,10 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
              (_QWORD *)(v1 + 32)) )
       {
         winrt::param::hstring::hstring((winrt::param::hstring *)(v1 + 48), L"windows.gaming:///home");
-        v7 = (__int64 *)winrt::Windows::Foundation::Uri::Uri(
-                          (winrt::Windows::Foundation::Uri *)(v1 + 40),
-                          (const struct winrt::param::hstring *)(v1 + 48));
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v1 + 425), v7);
+        v7 = (struct IUnknown *)winrt::Windows::Foundation::Uri::Uri(
+                                  (winrt::Windows::Foundation::Uri *)(v1 + 40),
+                                  (const struct winrt::param::hstring *)(v1 + 48));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v1 + 425), v7);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v1 + 40));
       }
       v8 = (__int64 *)(v1 + 80);

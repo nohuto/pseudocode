@@ -46,23 +46,23 @@ __int64 CMultitaskingViewFrameElement::CreateContentDimmingLayerThumbnail(
   __int64 v28; // [rsp+98h] [rbp+48h] BYREF
   __int64 v29; // [rsp+A8h] [rbp+58h]
   struct IDCompThumbnail **v30; // [rsp+B0h] [rbp+60h] BYREF
-  va_list va; // [rsp+B0h] [rbp+60h]
-  __int64 v32; // [rsp+B8h] [rbp+68h] BYREF
-  va_list va1; // [rsp+B8h] [rbp+68h]
+  __int64 v31; // [rsp+B8h] [rbp+68h] BYREF
   va_list va2; // [rsp+C0h] [rbp+70h] BYREF
+  va_list va; // [rsp+B0h] [rbp+60h]
+  va_list va1; // [rsp+B8h] [rbp+68h]
 
   va_start(va2, a4);
   va_start(va1, a4);
   va_start(va, a4);
   v30 = va_arg(va1, struct IDCompThumbnail **);
   va_copy(va2, va1);
-  v32 = va_arg(va2, _QWORD);
+  v31 = va_arg(va2, _QWORD);
   v29 = a4;
   v28 = a2;
   v6 = v30;
   *v30 = 0LL;
-  v7 = (_QWORD *)v32;
-  *(_QWORD *)v32 = 0LL;
+  v7 = (_QWORD *)v31;
+  *(_QWORD *)v31 = 0LL;
   v8 = (float *)(a1 + 348);
   if ( *(_DWORD *)(a1 + 356) )
   {
@@ -73,9 +73,9 @@ __int64 CMultitaskingViewFrameElement::CreateContentDimmingLayerThumbnail(
       v10 = *(_QWORD *)(a1 + 488);
       v11 = *(__int64 (__fastcall **)(__int64, struct IDCompThumbnail *, _QWORD, __int64, GUID *, struct IDCompThumbnail ***))(*(_QWORD *)v10 + 104LL);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)va);
-      v32 = 0x100000001LL;
+      v31 = 0x100000001LL;
       Color = CImmersiveColor::GetColor(0xABu);
-      v13 = v11(v10, a3, Color, v32, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, (struct IDCompThumbnail ***)va);
+      v13 = v11(v10, a3, Color, v31, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, (struct IDCompThumbnail ***)va);
       v14 = v13;
       if ( v13 >= 0 )
       {
@@ -91,16 +91,16 @@ __int64 CMultitaskingViewFrameElement::CreateContentDimmingLayerThumbnail(
           v20 = *(_QWORD *)(a1 + 488);
           v21 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, GUID *, __int64 *))(*(_QWORD *)v20 + 72LL);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
-          LODWORD(v32) = 1;
-          HIDWORD(v32) = v19;
-          v22 = v21(v20, v29, v32, 3LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v28);
+          LODWORD(v31) = 1;
+          HIDWORD(v31) = v19;
+          v22 = v21(v20, v29, v31, 3LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v28);
           v14 = v22;
           if ( v22 >= 0 )
           {
             v23 = winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
                     (__int64 *)va1,
                     a1);
-            (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(), _QWORD *))(*(_QWORD *)v28 + 80LL))(
+            (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(ID2D1RenderTarget *, __int64 *, __int64), _QWORD *))(*(_QWORD *)v28 + 80LL))(
               v28,
               LambdaCustomPaintProc__lambda_5e9c18940e8e88d162ff7728dae26002__ID2D1DeviceContext_,
               v23);

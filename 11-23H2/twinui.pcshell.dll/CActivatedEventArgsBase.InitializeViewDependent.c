@@ -12,17 +12,17 @@
 __int64 __fastcall CActivatedEventArgsBase::InitializeViewDependent(__int64 a1, int a2, int a3, __int64 a4, char a5)
 {
   RTL_SRWLOCK *v9; // rdi
-  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+40h] [rbp+8h] BYREF
 
   v9 = (RTL_SRWLOCK *)(a1 + 128);
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 128));
   if ( a4 && *(_QWORD *)(a1 + 72) != a4 )
   {
-    v11 = a4;
+    v11.Ptr = a4;
     Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v11);
-    v11 = *(_QWORD *)(a1 + 72);
+    v11.Ptr = *(_QWORD *)(a1 + 72);
     *(_QWORD *)(a1 + 72) = a4;
-    Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease(&v11);
+    Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease((__int64 *)&v11);
   }
   *(_DWORD *)(a1 + 60) = a2;
   *(_BYTE *)(a1 + 96) = a5;

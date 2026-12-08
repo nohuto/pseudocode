@@ -75,7 +75,7 @@ __int64 __fastcall CEndpointInstance::CreateSpatialStreamEndpointInstance(
   __int128 v52; // [rsp+98h] [rbp-70h] BYREF
   struct ICrossProcessMemory **v53; // [rsp+A8h] [rbp-60h]
   struct CEndpointInstance **v54; // [rsp+B0h] [rbp-58h]
-  _QWORD *v55; // [rsp+B8h] [rbp-50h]
+  struct ICrossProcessEvent **v55; // [rsp+B8h] [rbp-50h]
   int v56; // [rsp+C8h] [rbp-40h] BYREF
   __int128 v57; // [rsp+D0h] [rbp-38h]
   __int128 v58; // [rsp+E0h] [rbp-28h]

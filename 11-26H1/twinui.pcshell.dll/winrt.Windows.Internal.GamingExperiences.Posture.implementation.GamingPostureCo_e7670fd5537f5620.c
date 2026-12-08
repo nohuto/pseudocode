@@ -27,14 +27,14 @@
 char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureConfiguration::HasGamingAppCapability(
         const struct winrt::hstring *a1)
 {
-  __int64 *v1; // rdi
+  const struct winrt::hstring *v1; // rdi
   __int64 **v2; // rax
   __int64 **v3; // rax
   const unsigned __int16 *v4; // rax
   unsigned int EffectivePackageStatusForUserSid; // eax
   signed int v6; // eax
   const char *v7; // r9
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   __int64 **v9; // rax
   __int64 **v10; // rax
   volatile signed __int32 **v11; // rax
@@ -47,11 +47,11 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
   unsigned int CapabilitySidCount; // [rsp+20h] [rbp-E8h]
   int CapabilitySidCounta; // [rsp+20h] [rbp-E8h]
   volatile signed __int32 *v21; // [rsp+60h] [rbp-A8h] BYREF
-  PSID **v22; // [rsp+68h] [rbp-A0h] BYREF
+  struct IUnknown v22; // [rsp+68h] [rbp-A0h] BYREF
   DWORD CapabilityGroupSidCount; // [rsp+70h] [rbp-98h] BYREF
   char v24; // [rsp+74h] [rbp-94h]
   struct IUnknown v25; // [rsp+78h] [rbp-90h] BYREF
-  PSID **p_CapabilitySids; // [rsp+80h] [rbp-88h] BYREF
+  struct IUnknown v26; // [rsp+80h] [rbp-88h] BYREF
   DWORD v27; // [rsp+88h] [rbp-80h] BYREF
   char v28; // [rsp+8Ch] [rbp-7Ch]
   PSID *CapabilitySids; // [rsp+90h] [rbp-78h] BYREF
@@ -62,15 +62,15 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
   __int64 v34; // [rsp+C0h] [rbp-48h] BYREF
   __int128 v35; // [rsp+C8h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+0h]
-  volatile signed __int32 *v37; // [rsp+110h] [rbp+8h] BYREF
+  const struct winrt::hstring *v37; // [rsp+110h] [rbp+8h] BYREF
   int v38; // [rsp+118h] [rbp+10h] BYREF
-  __int64 v39; // [rsp+120h] [rbp+18h] BYREF
+  struct IUnknown v39; // [rsp+120h] [rbp+18h] BYREF
   __int64 (__fastcall ***v40)(_QWORD, void *, _QWORD **); // [rsp+128h] [rbp+20h] BYREF
 
-  v37 = (volatile signed __int32 *)a1;
+  v37 = a1;
   try
   {
-    v1 = (__int64 *)a1;
+    v1 = a1;
     v34 = *(_QWORD *)a1;
     winrt::Windows::ApplicationModel::AppInfo::GetFromAppUserModelId((const struct winrt::param::hstring *)&v40, &v34);
     v2 = (__int64 **)winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt::Windows::ApplicationModel::AppInfo>::Package(
@@ -78,9 +78,9 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
                        &v22);
     v3 = (__int64 **)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                        v2,
-                       &p_CapabilitySids);
+                       &v26);
     winrt::impl::consume_Windows_Internal_Tiles_ITile<winrt::Windows::Internal::Tiles::ITile>::AppSpecifiedId(v3, &v21);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&p_CapabilitySids);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v26);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
     v38 = 0;
     v4 = winrt::hstring::c_str((winrt::hstring *)&v21);
@@ -114,12 +114,12 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
           (void *)0x213,
           (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
           v7);
-        v1 = (__int64 *)v37;
+        v1 = v37;
       }
-      v34 = *v1;
-      v8 = (__int64 *)winrt::Windows::ApplicationModel::AppInfo::GetFromAppUserModelId(
-                        (const struct winrt::param::hstring *)&v37,
-                        &v34);
+      v34 = *(_QWORD *)v1;
+      v8 = (struct IUnknown *)winrt::Windows::ApplicationModel::AppInfo::GetFromAppUserModelId(
+                                (const struct winrt::param::hstring *)&v37,
+                                &v34);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v40, v8);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v37);
       v9 = (__int64 **)winrt::impl::consume_Windows_ApplicationModel_IAppInfo2<winrt::Windows::ApplicationModel::AppInfo>::Package(
@@ -137,13 +137,13 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
         *v11 = 0LL;
         winrt::handle_type<winrt::impl::hstring_traits>::attach(&v21, v12);
       }
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v37);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v39);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
     }
     v31 = 0LL;
     v32 = 0LL;
-    v22 = (PSID **)&v31;
+    v22.lpVtbl = (IUnknownVtbl *)&v31;
     CapabilityGroupSidCount = 0;
     v24 = 1;
     wil::unique_any_array_ptr<void *,wil::function_deleter<void * (*)(void *),&void * LocalFree(void *)>,wil::details::unique_any_array_deleter<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>>>,unsigned __int64>::reset((__int64)&v31);
@@ -171,17 +171,17 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
     }
     if ( v24 )
     {
-      v22[1] = (PSID *)CapabilityGroupSidCount;
+      v22.lpVtbl->AddRef = (ULONG (__cdecl *)(IUnknown *))CapabilityGroupSidCount;
     }
     CapabilityGroupSids[0] = 0LL;
     CapabilityGroupSids[1] = 0LL;
     CapabilitySids = 0LL;
     v30 = 0LL;
-    p_CapabilitySids = &CapabilitySids;
+    v26.lpVtbl = (IUnknownVtbl *)&CapabilitySids;
     v27 = 0;
     v28 = 1;
     wil::unique_any_array_ptr<void *,wil::function_deleter<void * (*)(void *),&void * LocalFree(void *)>,wil::details::unique_any_array_deleter<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>>>,unsigned __int64>::reset((__int64)&CapabilitySids);
-    v22 = CapabilityGroupSids;
+    v22.lpVtbl = (IUnknownVtbl *)CapabilityGroupSids;
     CapabilityGroupSidCount = 0;
     v24 = 1;
     wil::unique_any_array_ptr<void *,wil::function_deleter<void * (*)(void *),&void * LocalFree(void *)>,wil::details::unique_any_array_deleter<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>>>,unsigned __int64>::reset((__int64)CapabilityGroupSids);
@@ -200,11 +200,11 @@ char __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
     }
     if ( v24 )
     {
-      v22[1] = (PSID *)CapabilityGroupSidCount;
+      v22.lpVtbl->AddRef = (ULONG (__cdecl *)(IUnknown *))CapabilityGroupSidCount;
     }
     if ( v28 )
     {
-      p_CapabilitySids[1] = (PSID *)v27;
+      v26.lpVtbl->AddRef = (ULONG (__cdecl *)(IUnknown *))v27;
     }
     v16 = 0;
   }

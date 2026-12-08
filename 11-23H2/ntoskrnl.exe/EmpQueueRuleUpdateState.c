@@ -48,7 +48,7 @@ signed __int32 __fastcall EmpQueueRuleUpdateState(__int64 a1, __int64 a2)
 LABEL_9:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EmpEvaluationQueueLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EmpEvaluationQueueLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpEvaluationQueueLock);
   }
   return KeAbPostRelease((ULONG_PTR)&EmpEvaluationQueueLock);
 }

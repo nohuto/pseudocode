@@ -57,7 +57,7 @@ void __stdcall RtlUnwindEx(
   unsigned __int64 v12; // rdi
   unsigned int v13; // eax
   ULONG64 v14; // r14
-  PCONTEXT_EX v15; // rsi
+  _CONTEXT_EX *v15; // rsi
   int ContextFlags; // ecx
   int v17; // eax
   int P1Home; // eax
@@ -82,7 +82,7 @@ void __stdcall RtlUnwindEx(
   struct _CONTEXT *v37; // rax
   struct _EXCEPTION_RECORD *v38; // rsi
   int ExceptionCode; // eax
-  __int64 v40; // rdx
+  ULONG64 CfgBitMap; // rdx
   unsigned __int64 v41; // rbx
   void *v42; // rdi
   int v43; // ebx
@@ -169,7 +169,7 @@ LABEL_2:
   }
   RtlpSanitizeContext(ContextRecord);
   v50 = 1048587;
-  if ( ((*((_QWORD *)&xmmword_1801F04F0 + 1) >> 60) & 3) != 1 )
+  if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
   {
     goto LABEL_103;
   }
@@ -411,8 +411,8 @@ LABEL_16:
             2,
             ImageBase,
             v22,
-            (unsigned int *)v15,
-            (__int64)v34,
+            v15,
+            v34,
             0LL,
             &HandlerData,
             (__int64 *)&EstablisherFrame,
@@ -483,7 +483,7 @@ LABEL_16:
           RtlpCopyContext((__int64)v86, (__int64)v78);
           v49 = RtlVirtualUnwind(2u, v23, v47, v48, v34, &HandlerData, &EstablisherFrame, 0LL);
           v75 = (__int64)v49;
-          if ( ((*((_QWORD *)&xmmword_1801F04F0 + 1) >> 12) & 3) == 1 )
+          if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 12) & 3) == 1 )
           {
             if ( v49 != (PEXCEPTION_ROUTINE)v95
               || (v25 = EstablisherFrame, EstablisherFrame != v92)
@@ -518,7 +518,7 @@ LABEL_16:
           p_Key->FltSave.MxCsr = v35;
           if ( p_Key->FltSave.ControlWord != 639 || (p_Key->FltSave.StatusWord & 0xB880) != 0 || p_Key->FltSave.TagWord )
           {
-            RtlpSaveX87State((__int64)p_Key);
+            RtlpSaveX87State(p_Key);
           }
           v25 = EstablisherFrame;
         }
@@ -559,26 +559,26 @@ LABEL_49:
     ExceptionCode = v38->ExceptionCode;
     if ( v38->ExceptionCode == -2147483610 )
     {
-      v40 = qword_1801F0508;
+      CfgBitMap = LdrSystemDllInitBlock.CfgBitMap;
       v41 = v38->ExceptionInformation[0];
-      if ( qword_1801F0508 && (dword_1801F04EC & 1) == 0 )
+      if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
       {
         if ( RtlGuardIsValidStackPointer(*(_QWORD *)(v41 + 16)) )
         {
-          v40 = qword_1801F0508;
+          CfgBitMap = LdrSystemDllInitBlock.CfgBitMap;
           goto LABEL_57;
         }
 LABEL_89:
         __fastfail(0xDu);
       }
 LABEL_57:
-      if ( ((*((_QWORD *)&xmmword_1801F04F0 + 1) >> 60) & 3) != 1 )
+      if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
       {
         v42 = *(void **)(v41 + 80);
         Key = 0;
-        if ( v40 )
+        if ( CfgBitMap )
         {
-          if ( (dword_1801F04EC & 1) == 0 )
+          if ( (LdrSystemDllInitBlock.Flags & 1) == 0 )
           {
             v85 = 0LL;
             *(_OWORD *)BaseOfImage = 0LL;
@@ -608,7 +608,7 @@ LABEL_57:
                           *((const void **)Config + 22),
                           v45,
                           (unsigned int)((Config[36] >> 28) + 4),
-                          RtlpTargetCompare,
+                          (_CoreCrtSecureSearchSortCompareFunction)RtlpTargetCompare,
                           0LL) )
                   {
                     goto LABEL_99;
@@ -628,7 +628,7 @@ LABEL_57:
                       RtlpProtectedPolicies,
                       (unsigned int)RtlpProtectedPoliciesActiveCount,
                       0x18uLL,
-                      RtlpCompareProtectedPolicyEntry);
+                      (_CoreCrtNonSecureSearchSortCompareFunction)RtlpCompareProtectedPolicyEntry);
               if ( !v70 )
               {
                 RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
@@ -668,13 +668,15 @@ LABEL_99:
       }
       else if ( ExceptionCode == -1073741785 )
       {
-        if ( ((*((_QWORD *)&xmmword_1801F04F0 + 1) >> 60) & 3) != 1 )
+        if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
         {
           RtlGuardCheckExceptionHandler((PVOID)p_Key->Rip, 0, 0LL);
         }
         goto LABEL_83;
       }
-      if ( qword_1801F0508 && (dword_1801F04EC & 1) == 0 && !RtlGuardIsValidStackPointer(p_Key->Rsp) )
+      if ( LdrSystemDllInitBlock.CfgBitMap
+        && (LdrSystemDllInitBlock.Flags & 1) == 0
+        && !RtlGuardIsValidStackPointer(p_Key->Rsp) )
       {
         goto LABEL_89;
       }

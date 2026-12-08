@@ -9,7 +9,7 @@
 
 __int64 __fastcall SHILTranslateGlobalEvent(int a1, const struct _ITEMIDLIST_RELATIVE *a2, LPITEMIDLIST *a3)
 {
-  LPITEMIDLIST v5; // rax
+  ITEMIDLIST *v5; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   *a3 = 0LL;

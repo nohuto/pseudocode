@@ -9,7 +9,7 @@
  *     KiInitializeSchedulerSubNode
  */
 
-__int64 __fastcall KiConfigureInitialNodes(__int64 a1)
+__int64 __fastcall KiConfigureInitialNodes(struct _KPRCB *a1)
 {
   int IsEnabledNoReportingNoInline; // eax
   unsigned __int64 v3; // rcx
@@ -49,12 +49,12 @@ __int64 __fastcall KiConfigureInitialNodes(__int64 a1)
   qword_140FD1B60 = (__int64)word_140E15AC0;
   qword_140E15B90 = (__int64)&unk_140E16E78;
   KiAllocateProcessorNumber(0, (__int64)&v8);
-  KiAssignProcessorNumberToPrcb(a1, (char *)&v8, 0);
+  KiAssignProcessorNumberToPrcb((__int64)a1, (char *)&v8, 0);
   qword_140E15B60 |= 1uLL;
   v5 = &unk_140FD06C8;
   qword_140E15B10 |= 1uLL;
   v6 = &unk_140FDC1F8;
-  *(_BYTE *)(a1 + 35) = 1;
+  a1->IdleState = 1;
   LODWORD(result) = 1;
   qword_140FC9830[0] |= 1uLL;
   do

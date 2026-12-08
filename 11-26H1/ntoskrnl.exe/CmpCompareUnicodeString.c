@@ -12,31 +12,31 @@
  *     RtlUpcaseUnicodeChar
  */
 
-__int64 __fastcall CmpCompareUnicodeString(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall CmpCompareUnicodeString(UNICODE_STRING *a1, UNICODE_STRING *a2, char a3)
 {
-  WCHAR *v3; // r14
+  wchar_t *Buffer; // r14
   int v4; // r13d
-  WCHAR *v5; // r15
+  wchar_t *v5; // r15
   int v6; // r12d
   unsigned __int16 v7; // si
   unsigned __int16 i; // bp
   WCHAR v9; // di
   WCHAR v10; // bx
 
-  v3 = *(WCHAR **)(a1 + 8);
+  Buffer = a1->Buffer;
   v4 = a3 & 1;
-  v5 = *(WCHAR **)(a2 + 8);
+  v5 = a2->Buffer;
   v6 = a3 & 2;
-  v7 = *(_WORD *)a1 >> 1;
-  for ( i = *(_WORD *)a2 >> 1; ; --i )
+  v7 = a1->Length >> 1;
+  for ( i = a2->Length >> 1; ; --i )
   {
     if ( !v7 || !i )
     {
       return v7 - (unsigned int)i;
     }
-    v9 = *v3;
+    v9 = *Buffer;
     v10 = *v5;
-    if ( *v3 != *v5 )
+    if ( *Buffer != *v5 )
     {
       if ( !v4 && v9 >= 0x61u )
       {
@@ -65,7 +65,7 @@ __int64 __fastcall CmpCompareUnicodeString(__int64 a1, __int64 a2, char a3)
         break;
       }
     }
-    ++v3;
+    ++Buffer;
     ++v5;
     --v7;
   }

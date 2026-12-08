@@ -112,9 +112,9 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
   CpuVendor = a4->CpuVendor;
   if ( CpuVendor == 2 || ((CpuVendor - 1) & 0xFD) == 0 )
   {
-    KiSetHardwareSpeculationControlFeatures((__int64)a4, BugCheckParameter1);
+    KiSetHardwareSpeculationControlFeatures(a4, BugCheckParameter1);
   }
-  KiCheckMicrocode((__int64)a4);
+  KiCheckMicrocode(a4);
   memset_0(v46, 0, 0x200uLL);
   _fxsave(v46);
   if ( a5 )
@@ -193,7 +193,7 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
         __writecr3(v16);
       }
     }
-    KiConfigureProcessorBlock((__int64)a4);
+    KiConfigureProcessorBlock(a4);
     KiInitializeTopologyStructures((ULONG_PTR)a4);
     v17 = 65471;
     v18 = 65471;
@@ -204,8 +204,8 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
     KiMxCsrMask = v18;
     KeCompactServiceTable((__int64)KiServiceTable, (__int64)&KiArgumentTable, KiServiceLimit, 0, 0x40000000);
   }
-  KiInitializeCoreControlBlock((__int64)&a4->LocalCoreControlBlock, &a4->LocalCoreControlBlockShadow.Lock);
-  KiAddProcessorToCoreControlBlock(&a4->LocalCoreControlBlock.ProcessorCount, (ULONG_PTR)a4);
+  KiInitializeCoreControlBlock(&a4->LocalCoreControlBlock, &a4->LocalCoreControlBlockShadow.Lock);
+  KiAddProcessorToCoreControlBlock(&a4->LocalCoreControlBlock.ProcessorCount, a4);
   KiSetCacheInformation();
   PoInitializePrcb((char *)a4);
   a4->ProcessorProfileControlArea = 0LL;
@@ -232,8 +232,8 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
       BugCheckParameter1 = v21 | 0x80000000000000LL;
     }
   }
-  KiSetControlEnforcement((__int64)a4, &BugCheckParameter1);
-  KiCheckEnqueueStoreFeaturePresence((__int64)a4, &BugCheckParameter1);
+  KiSetControlEnforcement(a4, &BugCheckParameter1);
+  KiCheckEnqueueStoreFeaturePresence(a4, &BugCheckParameter1);
   v22 = BugCheckParameter1;
   if ( a5 )
   {
@@ -248,10 +248,10 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
     }
     if ( *p_CpuVendor == 2 && a4->CpuType == 6 && a4->CpuModel == 23 && a4->CpuStepping == 10 )
     {
-      KeGetTopologyIdForProcessor((__int64)a4, 4);
+      KeGetTopologyIdForProcessor(a4, 4);
       for ( i = 0LL; (unsigned int)i < (unsigned int)KeNumberProcessors_0; i = (unsigned int)(v30 + 1) )
       {
-        TopologyIdForProcessor = KeGetTopologyIdForProcessor(KiProcessorBlock[i], 4);
+        TopologyIdForProcessor = KeGetTopologyIdForProcessor((struct _KPRCB *)KiProcessorBlock[i], 4);
         if ( v31 == TopologyIdForProcessor )
         {
           v26 = v29;
@@ -401,7 +401,7 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
   }
   if ( a5 )
   {
-    KiStartPrcbThreads((__int64)a4);
+    KiStartPrcbThreads(a4);
     if ( !HalInitSystem(1uLL, 0LL) )
     {
       KeBugCheck(0x5Cu);
@@ -415,7 +415,7 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
   {
     KiConfigureAmdTprLowerInterruptDelayWorkaround((ULONG_PTR)a4, a5);
   }
-  KiCompleteKernelInit((__int64)a4, v32, a5);
+  KiCompleteKernelInit(a4, v32, a5);
   v34 = KiBootProcessorsStarted;
   *(_QWORD *)(v33 + 136) = 0LL;
   v35 = 0;
@@ -446,7 +446,7 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
   }
   if ( a5 )
   {
-    KiInitializeProcessorCycleAccumulation((__int64)a4);
+    KiInitializeProcessorCycleAccumulation(a4);
   }
   if ( KiClockTimerPerCpuTickScheduling )
   {

@@ -9,7 +9,7 @@
 __int64 __fastcall SystemSettings::Personalization::WorkAroundForegroundBugServiceProvider::QueryService(
         SystemSettings::Personalization::WorkAroundForegroundBugServiceProvider *this,
         const struct _GUID *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   *a4 = 0LL;

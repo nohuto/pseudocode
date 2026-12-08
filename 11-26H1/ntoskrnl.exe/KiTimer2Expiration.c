@@ -19,7 +19,7 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3, char a4, __int64 a5)
+unsigned __int64 __fastcall KiTimer2Expiration(struct _KPRCB *a1, ULONGLONG a2, char a3, char a4, __int64 a5)
 {
   unsigned __int64 result; // rax
   int v10; // ebx
@@ -60,7 +60,7 @@ unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3
   {
     v34 = &v33;
     v33 = &v33;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)&KiTimer2CollectionLock, 0LL) )
       {
@@ -78,13 +78,13 @@ unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3
     }
     else
     {
-      if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+      if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
       {
         *(_QWORD *)&v37 = a2;
         v36[0] = &v37;
         BYTE8(v37) = 1;
         v36[1] = 16LL;
-        EtwTraceKernelEvent((unsigned int)v36, 1, 1073872896, 3920, 1538);
+        EtwTraceKernelEvent((__int64)v36, 1u, 0x40020000u, 3920, 0x602u);
       }
       v10 = 1;
       v11 = (a3 != 0) + 3;
@@ -159,7 +159,7 @@ unsigned __int64 __fastcall KiTimer2Expiration(__int64 a1, ULONGLONG a2, char a3
     }
     while ( v10 < v11 );
     v16 = 0;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd64((volatile signed __int64 *)&KiTimer2CollectionLock, 0LL);
     }
@@ -212,13 +212,13 @@ LABEL_20:
       {
         v16 = 1;
       }
-      KiExpireTimer2(v23, a1, a2, v18);
+      KiExpireTimer2(v23, (__int64)a1, a2, v18);
       goto LABEL_20;
     }
 LABEL_23:
-    if ( *(_QWORD *)(a1 + 11656) )
+    if ( a1->DeferredReadyListHead.Next )
     {
-      KiProcessThreadWaitList(a1, 1LL, 0LL, 2LL);
+      KiProcessThreadWaitList(a1, 1, 0, 2);
     }
     v24 = qword_140F279E8;
     if ( qword_140F27A00 < (unsigned __int64)qword_140F279E8 )

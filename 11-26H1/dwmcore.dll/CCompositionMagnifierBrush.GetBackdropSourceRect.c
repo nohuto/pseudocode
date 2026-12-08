@@ -26,7 +26,7 @@ float *__fastcall CCompositionMagnifierBrush::GetBackdropSourceRect(
   float v10; // xmm6_4
   float v11; // xmm7_4
   FLOAT v12; // xmm1_4
-  float width; // xmm1_4
+  FLOAT width; // xmm1_4
   float height; // xmm2_4
   __int64 v15; // r14
   gsl::details *v16; // xmm8_8

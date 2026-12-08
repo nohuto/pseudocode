@@ -87,11 +87,11 @@ __int64 __fastcall CPickerHostContext::AddHostedAppInteractivityNotification(
   if ( (int)result < 0 )
   {
 LABEL_11:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, &WPP_1c004e7844a83aef02453228989ecd61_Traceguids, v11);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_1c004e7844a83aef02453228989ecd61_Traceguids, v11);
     }
     AudPolicyLogError("CPickerHostContext::AddHostedAppInteractivityNotification", 205, v11);
     return v11;

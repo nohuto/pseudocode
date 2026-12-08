@@ -18,35 +18,40 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall EffectPack::AddInternalVoiceProcessingMode(__int64 a1, __int64 a2, struct _GUID *a3, int a4)
+__int64 __fastcall EffectPack::AddInternalVoiceProcessingMode(
+        __int64 a1,
+        __int64 a2,
+        struct _GUID *a3,
+        int a4,
+        __int64 a5)
 {
-  __int64 v7; // rcx
-  unsigned __int64 *v9; // rcx
-  __int64 *v10; // rax
-  unsigned __int64 *v11; // rdi
-  SystemEffectDescriptor *v12; // rax
-  struct _GUID v13; // xmm0
-  int v14; // ebx
-  SystemEffectDescriptor *v15; // rax
-  __int64 *v16; // rax
-  int v17; // ebp
-  __int64 *v18; // rax
-  int v19; // esi
-  __int64 v20; // rax
-  __int64 v21; // rax
-  __int64 v22; // rdx
+  __int64 v8; // rcx
+  unsigned __int64 *v10; // rcx
+  __int64 *v11; // rax
+  unsigned __int64 *v12; // rdi
+  SystemEffectDescriptor *v13; // rax
+  struct _GUID v14; // xmm0
+  int v15; // ebx
+  SystemEffectDescriptor *v16; // rax
+  __int64 *v17; // rax
+  int v18; // ebp
+  __int64 *v19; // rax
+  int v20; // esi
+  struct _GUID *v21; // rax
+  struct _GUID *v22; // rax
   __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 *v25; // rax
-  __int64 v26; // rax
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  struct _GUID v29; // [rsp+40h] [rbp-98h] BYREF
-  __int64 v30[8]; // [rsp+50h] [rbp-88h] BYREF
-  struct _GUID v31; // [rsp+90h] [rbp-48h] BYREF
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 *v26; // rax
+  struct _GUID *v27; // rax
+  __int64 v28; // rax
+  __int64 v29; // rdx
+  struct _GUID v30; // [rsp+40h] [rbp-98h] BYREF
+  __int64 v31[8]; // [rsp+50h] [rbp-88h] BYREF
+  struct _GUID v32; // [rsp+90h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
 
-  if ( (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 1288) + 56LL))(*(_QWORD *)(a1 + 1288)) != 1 )
+  if ( (*(unsigned int (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 1288) + 56LL))(*(_QWORD *)(a1 + 1288), a2) != 1 )
   {
     return 0LL;
   }
@@ -54,114 +59,118 @@ __int64 __fastcall EffectPack::AddInternalVoiceProcessingMode(__int64 a1, __int6
   {
     goto LABEL_29;
   }
-  v9 = (unsigned __int64 *)(a1 + 1392);
+  v10 = (unsigned __int64 *)(a1 + 1392);
   if ( !**(_DWORD **)(a1 + 1320) )
   {
-    v16 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v9, 0LL);
-    v17 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(
-            v16,
+    v17 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v10, 0LL);
+    v18 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(
+            v17,
             &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf);
-    v18 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
-    v19 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(
-            v18,
+    v19 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
+    v20 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(
+            v19,
             &GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3);
     if ( *(_QWORD *)(a1 + 1312) )
     {
       **(_DWORD **)(a1 + 1320) = 1;
-      v20 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
-      ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(v20);
-      v21 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
+      v21 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                              (unsigned __int64 *)(a1 + 1392),
+                              0LL);
+      ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(v21);
+      v22 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                              (unsigned __int64 *)(a1 + 1392),
+                              0LL);
       if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                            v21,
+                            v22,
                             &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )
       {
-        v22 = 2760LL;
+        v23 = 2760LL;
         goto LABEL_13;
       }
       if ( *(_QWORD *)(a1 + 1424) )
       {
         **(_DWORD **)(a1 + 1432) = 1;
-        if ( v17 != -1 )
+        if ( v18 != -1 )
         {
           goto LABEL_6;
         }
-        v24 = gsl::span<CAudioSignalProcessingModeMap,-1>::operator[]((unsigned __int64 *)(a1 + 1536), 0LL);
-        if ( v19 == -1 )
+        v25 = gsl::span<CAudioSignalProcessingModeMap,-1>::operator[]((unsigned __int64 *)(a1 + 1536), 0LL);
+        if ( v20 == -1 )
         {
           if ( (unsigned int)ATL::CSimpleMap<_GUID,_GUID,ATL::CSimpleMapEqualHelper<_GUID,_GUID>>::Add(
+                               v25,
                                v24,
-                               v23,
                                &GUID_00000000_0000_0000_0000_000000000000) )
           {
             goto LABEL_6;
           }
-          v22 = 2775LL;
+          v23 = 2775LL;
         }
         else
         {
           if ( (unsigned int)ATL::CSimpleMap<_GUID,_GUID,ATL::CSimpleMapEqualHelper<_GUID,_GUID>>::Add(
+                               v25,
                                v24,
-                               v23,
                                &GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3) )
           {
             goto LABEL_6;
           }
-          v22 = 2771LL;
+          v23 = 2771LL;
         }
 LABEL_13:
-        v14 = -2147024882;
+        v15 = -2147024882;
         goto LABEL_14;
       }
     }
 LABEL_29:
-    _o_terminate(v7);
+    _o_terminate(v8);
     __debugbreak();
     JUMPOUT(0x1800B1EACLL);
   }
-  v10 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v9, 0LL);
+  v11 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v10, 0LL);
   if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(
-                       v10,
+                       v11,
                        &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) != -1 )
   {
     goto LABEL_6;
   }
-  v25 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
+  v26 = (__int64 *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
   if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Remove(
-                        v25,
+                        v26,
                         &GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3) )
   {
-    v14 = -2147418113;
-    v22 = 2784LL;
+    v15 = -2147418113;
+    v23 = 2784LL;
     goto LABEL_14;
   }
-  v26 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
+  v27 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(a1 + 1392), 0LL);
   if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                        v26,
+                        v27,
                         &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )
   {
-    v22 = 2785LL;
+    v23 = 2785LL;
     goto LABEL_13;
   }
-  v27 = gsl::span<CAudioSignalProcessingModeMap,-1>::operator[]((unsigned __int64 *)(a1 + 1536), 0LL);
+  v28 = gsl::span<CAudioSignalProcessingModeMap,-1>::operator[]((unsigned __int64 *)(a1 + 1536), 0LL);
   if ( !(unsigned int)ATL::CSimpleMap<_GUID,_GUID,ATL::CSimpleMapEqualHelper<_GUID,_GUID>>::Add(
-                        v27,
                         v28,
+                        v29,
                         &GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3) )
   {
-    v22 = 2787LL;
+    v23 = 2787LL;
     goto LABEL_13;
   }
 LABEL_6:
-  v11 = (unsigned __int64 *)(a1 + 1168);
-  v31 = GUID_73fb9979_623f_41a6_bf1c_ba817c519c4f;
-  v12 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)(a1 + 1168), 0LL);
-  v13 = *a3;
-  v30[7] = 0LL;
-  v29 = v13;
-  v14 = SystemEffectDescriptor::CreateOverridingChain(v12, &v29, 1u, (__int64)&v31, 2, 0, v30);
-  if ( v14 < 0 )
+  v12 = (unsigned __int64 *)(a1 + 1168);
+  v32 = GUID_73fb9979_623f_41a6_bf1c_ba817c519c4f;
+  v13 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)(a1 + 1168), 0LL);
+  v14 = *a3;
+  v31[7] = 0LL;
+  v30 = v14;
+  v15 = SystemEffectDescriptor::CreateOverridingChain(v13, &v30, 1u, (__int64)&v32, 2, 0, v31);
+  if ( v15 < 0 )
   {
-    v22 = 2793LL;
+    v23 = 2793LL;
   }
   else
   {
@@ -169,20 +178,20 @@ LABEL_6:
     {
       return 0LL;
     }
-    v15 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](v11, 0LL);
-    v31 = *a3;
-    v14 = SystemEffectDescriptor::AddEnhancementsDisabledProcessingMode(v15, &v31);
-    if ( v14 >= 0 )
+    v16 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](v12, 0LL);
+    v32 = *a3;
+    v15 = SystemEffectDescriptor::AddEnhancementsDisabledProcessingMode(v16, &v32);
+    if ( v15 >= 0 )
     {
       return 0LL;
     }
-    v22 = 2798LL;
+    v23 = 2798LL;
   }
 LABEL_14:
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v22,
+    v23,
     (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-    (const char *)(unsigned int)v14);
-  return (unsigned int)v14;
+    (const char *)(unsigned int)v15);
+  return (unsigned int)v15;
 }

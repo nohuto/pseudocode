@@ -41,12 +41,12 @@ __int64 __fastcall FlowUIBase::OnEntryRemoved(FlowUIBase *this, const struct _GU
   __int64 v22; // [rsp+38h] [rbp-30h] BYREF
   _EVENT_DATA_DESCRIPTOR v23; // [rsp+40h] [rbp-28h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v4 = GuidRepA(a2);
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xFu, v5, v4);
+    WPP_SF_s(WPP_GLOBAL_Control[2].Logger, 0xFu, v5, v4);
   }
   if ( *((_DWORD *)this + 74) == 1 )
   {

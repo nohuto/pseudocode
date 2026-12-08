@@ -14,12 +14,12 @@ void __fastcall EffectPack::~EffectPack(EffectPack *this)
   std::_Ref_count_base *v2; // rcx
 
   SystemEffectDescriptor::~SystemEffectDescriptor((EffectPack *)((char *)this + 1648));
-  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)this + 1632);
+  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((struct _GUID *)this + 102);
   `eh vector destructor iterator'(
     (char *)this + 1552,
     16LL,
     4LL,
-    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::~CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>);
+    (void (*)(void *))ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::~CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>);
   `eh vector destructor iterator'(
     (char *)this + 1440,
     24LL,
@@ -29,7 +29,7 @@ void __fastcall EffectPack::~EffectPack(EffectPack *this)
     (char *)this + 1328,
     16LL,
     4LL,
-    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::~CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>);
+    (void (*)(void *))ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::~CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>);
   v2 = (std::_Ref_count_base *)*((_QWORD *)this + 160);
   if ( v2 )
   {
@@ -39,7 +39,7 @@ void __fastcall EffectPack::~EffectPack(EffectPack *this)
     (char *)this + 1224,
     8LL,
     4LL,
-    std::forward_list<std::pair<_GUID,bool>>::~forward_list<std::pair<_GUID,bool>>);
+    (void (*)(void *))std::forward_list<std::pair<_GUID,bool>>::~forward_list<std::pair<_GUID,bool>>);
   `eh vector destructor iterator'(
     (char *)this + 768,
     96LL,

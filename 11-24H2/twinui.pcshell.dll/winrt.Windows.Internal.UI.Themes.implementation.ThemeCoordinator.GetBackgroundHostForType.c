@@ -48,7 +48,7 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
   int v17; // [rsp+28h] [rbp-D8h] BYREF
   __int64 v18; // [rsp+30h] [rbp-D0h] BYREF
   RTL_SRWLOCK *v19; // [rsp+38h] [rbp-C8h] BYREF
-  float v20[4]; // [rsp+40h] [rbp-C0h] BYREF
+  _QWORD *v20[2]; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v21; // [rsp+50h] [rbp-B0h]
   RTL_SRWLOCK *v22; // [rsp+58h] [rbp-A8h] BYREF
   volatile signed __int32 *v23[42]; // [rsp+60h] [rbp-A0h] BYREF
@@ -91,15 +91,15 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
       v18 = *(unsigned int *)(a1 + 216);
       *(_DWORD *)(a1 + 216) = v18 + 1;
       v6 = (RTL_SRWLOCK *)operator new(360LL);
-      *(_QWORD *)v20 = v6;
+      v20[0] = &v6->Ptr;
       SharedDesktopBackgroundVisualHost::SharedDesktopBackgroundVisualHost((SharedDesktopBackgroundVisualHost *)v6, v10);
       v6->Ptr = &SharedDesktopBackgroundVisualHost::`vftable';
-      *(_QWORD *)v20 = 0LL;
-      winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>((_QWORD **)v20);
+      v20[0] = 0LL;
+      winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>(v20);
       winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>((_QWORD **)&v19);
-      *(_QWORD *)v20 = 0LL;
+      v20[0] = 0LL;
       v19 = v6;
-      winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>((_QWORD **)v20);
+      winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>(v20);
       if ( v17 )
       {
         v11 = v18;
@@ -116,7 +116,7 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
       winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref((__int64 *)(*(_QWORD *)v12 + 40LL), (__int64)v6);
       if ( v17 == 1 )
       {
-        GetPrimaryMonitorSize(v20);
+        GetPrimaryMonitorSize((float *)v20);
         SharedDesktopBackgroundVisualHost::Size(v6, (const struct winrt::Windows::Foundation::Size *)v20);
       }
     }

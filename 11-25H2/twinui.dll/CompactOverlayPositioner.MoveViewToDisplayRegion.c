@@ -33,7 +33,7 @@ __int64 __fastcall CompactOverlayPositioner::MoveViewToDisplayRegion(
   __int64 (__fastcall *v14)(struct IApplicationView *, __int64 *); // rbx
   int v15; // eax
   __int64 v16; // rdx
-  struct IUnknown *v17; // r8
+  struct IApplicationView *v17; // r8
   struct IImmersiveMonitor *v18; // rdx
   CompactOverlayPositioner *v19; // rcx
   int CompactOverlayWindowPositions; // edi
@@ -144,7 +144,7 @@ LABEL_10:
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v35);
     v31 = 0LL;
     v32 = 0LL;
-    v17 = (struct IUnknown *)a2;
+    v17 = a2;
     v18 = v28;
     v19 = this;
   }
@@ -169,7 +169,7 @@ LABEL_10:
   CompactOverlayWindowPositions = CompactOverlayPositioner::GetCompactOverlayWindowPositions(
                                     (__int64)v19,
                                     (__int64)v18,
-                                    v17,
+                                    (struct IUnknown *)v17,
                                     &v31);
   if ( CompactOverlayWindowPositions < 0 )
   {

@@ -60,7 +60,7 @@ __int64 __fastcall AlpcpSignalAndWait(
       {
         v20 = 1;
       }
-      KeReleaseSemaphoreEx(v13 + 1304, 1, 1, a4, v20, 0LL);
+      KeReleaseSemaphoreEx((_KSEMAPHORE *)(v13 + 1304), 1, 1, a4, v20, 0LL);
     }
     else
     {

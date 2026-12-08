@@ -76,7 +76,7 @@ void __fastcall CControlCenterExperienceManager::OnVisibilityChanged(HSTRING *th
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v19);
   v14 = this;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    v15,
+    (HSTRING_HEADER *)v15,
     &v18);
   v7 = *((_DWORD *)this + 117);
   v8 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b959cc7d3c94daadbba7e8631760d391_____lambda_b959cc7d3c94daadbba7e8631760d391___(
@@ -124,7 +124,7 @@ void __fastcall CControlCenterExperienceManager::OnVisibilityChanged(HSTRING *th
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x5E3,
-        (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
+        (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
         v13);
     }
   }

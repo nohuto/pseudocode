@@ -21,10 +21,10 @@ unsigned __int8 *__fastcall xxxClientLoadMenu(__int64 a1, char **a2)
 {
   __int64 v4; // r9
   unsigned __int8 *v5; // rdi
-  unsigned __int16 v6; // ax
+  __int16 v6; // ax
   int v7; // ebx
   __int64 *v8; // rcx
-  __int64 v9; // rbx
+  unsigned __int8 *v9; // rbx
   unsigned __int8 *result; // rax
   _BYTE v11[4]; // [rsp+30h] [rbp-298h] BYREF
   int v12; // [rsp+34h] [rbp-294h] BYREF
@@ -96,7 +96,7 @@ unsigned __int8 *__fastcall xxxClientLoadMenu(__int64 a1, char **a2)
       v8 = (__int64 *)MmUserProbeAddress;
     }
     v17 = *v8;
-    v9 = HMValidateHandleNoRip(v17, 2);
+    v9 = (unsigned __int8 *)HMValidateHandleNoRip(v17, 2);
     goto LABEL_12;
   }
 LABEL_19:
@@ -111,5 +111,5 @@ LABEL_12:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v15);
   }
-  return (unsigned __int8 *)v9;
+  return v9;
 }

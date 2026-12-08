@@ -37,7 +37,7 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::Initialize(
 
   v14 = a3;
   v13 = a4;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 48, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 48, a2);
   Reserved1 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v15, &v13)[1].Reserved.Reserved1;
   v7 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v16, &v14);
   HostExperiencePriorityManipulator = CSingleViewShellExperience::RuntimeClassInitialize(

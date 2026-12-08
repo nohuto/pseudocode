@@ -36,7 +36,7 @@ void __fastcall DXGSESSIONDATA::~DXGSESSIONDATA(DXGSESSIONDATA *this, __int64 a2
   v4 = *((_QWORD *)this + 2344);
   if ( v4 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+    (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v4 + 8LL))(v4, a2, a3);
     *((_QWORD *)this + 2344) = 0LL;
   }
   v5 = (OUTPUTDUPL_SESSION_MGR *)*((_QWORD *)this + 1);
@@ -55,13 +55,13 @@ void __fastcall DXGSESSIONDATA::~DXGSESSIONDATA(DXGSESSIONDATA *this, __int64 a2
   *((_QWORD *)this + 2318) = 0LL;
   if ( *((_DWORD *)this + 4742) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 3604;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"0 == m_cVailGuestReference", 3604LL, 0LL, 0LL, 0LL, 0LL);
   }
   if ( *((_QWORD *)this + 2372) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 3605;
     DxgkLogInternalTriageEvent(
       0LL,
@@ -76,7 +76,7 @@ void __fastcall DXGSESSIONDATA::~DXGSESSIONDATA(DXGSESSIONDATA *this, __int64 a2
   }
   if ( *((DXGSESSIONDATA **)this + 2323) != (DXGSESSIONDATA *)((char *)this + 18584) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 3610;
     DxgkLogInternalTriageEvent(
       0LL,
@@ -91,7 +91,7 @@ void __fastcall DXGSESSIONDATA::~DXGSESSIONDATA(DXGSESSIONDATA *this, __int64 a2
   }
   if ( *((DXGSESSIONDATA **)this + 2325) != (DXGSESSIONDATA *)((char *)this + 18600) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 3611;
     DxgkLogInternalTriageEvent(
       0LL,
@@ -110,7 +110,7 @@ void __fastcall DXGSESSIONDATA::~DXGSESSIONDATA(DXGSESSIONDATA *this, __int64 a2
   }
   if ( *((_WORD *)this + 9321) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 3618;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_NumDeviceInBatch == 0", 3618LL, 0LL, 0LL, 0LL, 0LL);
   }

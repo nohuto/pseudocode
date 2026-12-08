@@ -105,7 +105,7 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(_QWORD *a1, int a2, __in
   const char *v95; // [rsp+220h] [rbp+38h] BYREF
   __int64 v96; // [rsp+228h] [rbp+40h] BYREF
   __int64 v97; // [rsp+230h] [rbp+48h] BYREF
-  const char *v98; // [rsp+238h] [rbp+50h] BYREF
+  _QWORD *v98; // [rsp+238h] [rbp+50h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+240h] [rbp+58h] BYREF
   const char *v100; // [rsp+250h] [rbp+68h] BYREF
   __int64 v101; // [rsp+258h] [rbp+70h] BYREF
@@ -113,7 +113,7 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(_QWORD *a1, int a2, __in
   void *v103; // [rsp+278h] [rbp+90h]
   int v104; // [rsp+280h] [rbp+98h]
   int v105; // [rsp+284h] [rbp+9Ch]
-  void **v106; // [rsp+288h] [rbp+A0h]
+  _QWORD **v106; // [rsp+288h] [rbp+A0h]
   __int64 v107; // [rsp+290h] [rbp+A8h]
   __int64 *v108; // [rsp+298h] [rbp+B0h]
   __int64 v109; // [rsp+2A0h] [rbp+B8h]
@@ -162,9 +162,9 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(_QWORD *a1, int a2, __in
   __int64 v152; // [rsp+3E0h] [rbp+1F8h]
   int *v153; // [rsp+3E8h] [rbp+200h]
   __int64 v154; // [rsp+3F0h] [rbp+208h]
-  _QWORD *v155; // [rsp+3F8h] [rbp+210h]
+  _QWORD **v155; // [rsp+3F8h] [rbp+210h]
   __int64 v156; // [rsp+400h] [rbp+218h]
-  _QWORD *v157; // [rsp+408h] [rbp+220h]
+  _QWORD **v157; // [rsp+408h] [rbp+220h]
   __int64 v158; // [rsp+410h] [rbp+228h]
   __int64 *v159; // [rsp+418h] [rbp+230h]
   __int64 v160; // [rsp+420h] [rbp+238h]
@@ -444,7 +444,7 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(_QWORD *a1, int a2, __in
           v63[0] = a3;
           v32 = InputTraceLogging::ContactPopulationSourceToString(a6);
           v97 = v37;
-          v98 = (const char *)a1;
+          v98 = a1;
           v186 = &v66;
           v187 = v34;
           v184 = &v65;
@@ -584,7 +584,7 @@ char __fastcall InputTraceLogging::RIM::PopulateContact(_QWORD *a1, int a2, __in
           v112 = 0;
           v108 = &v97;
           v110 = v32;
-          v106 = (void **)&v98;
+          v106 = &v98;
           UserData.Ptr = (ULONGLONG)off_1402ABEF0;
           *(_DWORD *)&EventDescriptor.Level = 4;
           v109 = 8LL;

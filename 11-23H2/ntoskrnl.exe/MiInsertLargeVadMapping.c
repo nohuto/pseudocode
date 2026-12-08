@@ -55,7 +55,7 @@ __int64 __fastcall MiInsertLargeVadMapping(
   v13 = v24[0];
   if ( a3 != 1 )
   {
-    SharedVm = (volatile signed __int32 *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+    SharedVm = (volatile signed __int32 *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
     if ( !(unsigned int)TRY_ACQUIRE_EXLOCK_SHARED_TO_EXCLUSIVE(SharedVm) )
     {
       return 0LL;
@@ -91,7 +91,7 @@ LABEL_12:
   }
   if ( a3 != 1 )
   {
-    v18 = (volatile signed __int32 *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+    v18 = (volatile signed __int32 *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
     v21 = 1;
     v22 = _InterlockedCompareExchange(v18, 1, 0x80000000);
     if ( v22 != 0x80000000 )

@@ -10,42 +10,42 @@
  *     <none>
  */
 
-__int64 __fastcall PciResourceFromBar(int a1, int a2, __int64 a3, __int64 a4)
+__int64 __fastcall PciResourceFromBar(int a1, int a2, _IO_RESOURCE_DESCRIPTOR *a3, _CM_PARTIAL_RESOURCE_DESCRIPTOR *a4)
 {
-  char v4; // r10
+  unsigned __int8 Type; // r10
   unsigned int v5; // ecx
 
-  v4 = *(_BYTE *)(a3 + 1);
-  *(_BYTE *)a4 = v4;
-  if ( !*(_BYTE *)(a3 + 1) )
+  Type = a3->Type;
+  a4->Type = Type;
+  if ( !a3->Type )
   {
     return 0LL;
   }
-  *(_WORD *)(a4 + 2) = *(_WORD *)(a3 + 4);
-  *(_BYTE *)(a4 + 1) = *(_BYTE *)(a3 + 2);
-  *(_DWORD *)(a4 + 12) = *(_DWORD *)(a3 + 8);
-  *(_QWORD *)(a4 + 4) = 0LL;
-  if ( v4 == 1 )
+  a4->Flags = a3->Flags;
+  a4->ShareDisposition = a3->ShareDisposition;
+  a4->u.Generic.Length = a3->u.Port.Length;
+  a4->u.Generic.Start.QuadPart = 0LL;
+  if ( Type == 1 )
   {
     v5 = a1 & 0xFFFFFFFC;
   }
   else
   {
-    if ( ((v4 - 3) & 0xFB) != 0 )
+    if ( ((Type - 3) & 0xFB) != 0 )
     {
       goto LABEL_8;
     }
     if ( (a1 & 6) == 4 )
     {
-      *(_DWORD *)(a4 + 8) = a2;
+      a4->u.Generic.Start.HighPart = a2;
     }
     v5 = a1 & 0xFFFFFFF0;
   }
-  *(_DWORD *)(a4 + 4) = v5;
+  a4->u.Generic.Start.LowPart = v5;
 LABEL_8:
-  if ( !*(_QWORD *)(a4 + 4) )
+  if ( !a4->u.Generic.Start.QuadPart )
   {
-    *(_BYTE *)a4 = 0;
+    a4->Type = 0;
   }
   return 0LL;
 }

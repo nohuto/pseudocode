@@ -40,7 +40,7 @@ void __fastcall xxxImeWindowPosChanged(struct tagSMWP *a1, __int64 a2)
   __int64 v23; // rcx
   __int64 *i; // rax
   __int64 v25; // rdx
-  struct tagWND *v26; // r15
+  __int64 v26; // r15
   __int16 *v27; // rcx
   __int16 v28; // bx
   ULONG64 *v29; // rax
@@ -154,25 +154,25 @@ LABEL_11:
         {
           v50 = i;
           if ( *i == 1
-            || (v26 = (struct tagWND *)ValidateHwnd(*i),
+            || (v26 = ValidateHwnd(*i),
                 (_InterlockedCompareExchange((volatile signed __int32 *)(v10 + 536), 0, 0) & 1) != 0) )
           {
             FreeHwndList(v55);
             return;
           }
-          if ( v26 && *((_QWORD *)v26 + 2) == v10 )
+          if ( v26 && *(_QWORD *)(v26 + 16) == v10 )
           {
-            if ( (*(_WORD *)(*((_QWORD *)v26 + 5) + 42LL) & 0x1000) != 0 )
+            if ( (*(_WORD *)(*(_QWORD *)(v26 + 40) + 42LL) & 0x1000) != 0 )
             {
               MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTellMeIf", 0x20000, 938);
             }
-            if ( (*(_WORD *)(*((_QWORD *)v26 + 5) + 42LL) & 0x1000) == 0
-              && (v27 = *(__int16 **)(*((_QWORD *)v26 + 17) + 8LL),
+            if ( (*(_WORD *)(*(_QWORD *)(v26 + 40) + 42LL) & 0x1000) == 0
+              && (v27 = *(__int16 **)(*(_QWORD *)(v26 + 136) + 8LL),
                   v28 = *v27,
                   v28 == *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v27) + 21056) + 898LL)) )
             {
-              v30 = *((_QWORD *)v26 + 5);
-              v29 = *(_DWORD *)(v30 + 248) ? (ULONG64 *)*((_QWORD *)v26 + 35) : *(ULONG64 **)(v30 + 296);
+              v30 = *(_QWORD *)(v26 + 40);
+              v29 = *(_DWORD *)(v30 + 248) ? *(ULONG64 **)(v26 + 280) : *(ULONG64 **)(v30 + 296);
             }
             else
             {
@@ -213,7 +213,7 @@ LABEL_44:
         {
           goto LABEL_29;
         }
-        Win32HMThreadLockAlways<tagHOOK>::Win32HMThreadLockAlways<tagHOOK>(v56, v10, (__int64)v26);
+        Win32HMThreadLockAlways<tagHOOK>::Win32HMThreadLockAlways<tagHOOK>(v56, v10, v26);
         Win32HMOptionalThreadLock<tagWND>::Win32HMOptionalThreadLock<tagWND>(&BugCheckParameter3, v10, (__int64)v32);
         do
         {
@@ -235,7 +235,16 @@ LABEL_44:
             {
               if ( (~*(_BYTE *)(v43 + 32) & 3) != 0 )
               {
-                xxxSendTransformableMessageTimeout(v26, 0x287u, 0, 0, 0LL, 1, 1);
+                xxxSendTransformableMessageTimeout(
+                  (const struct tagTHREADINFO **)v26,
+                  647LL,
+                  6uLL,
+                  0LL,
+                  0,
+                  0,
+                  0LL,
+                  1u,
+                  1);
                 v44 = v59;
               }
               break;

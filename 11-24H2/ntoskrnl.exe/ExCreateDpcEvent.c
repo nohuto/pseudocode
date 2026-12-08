@@ -26,7 +26,7 @@ __int64 __fastcall ExCreateDpcEvent(_QWORD *a1, _QWORD *a2, __int64 a3)
   {
     return 3221225626LL;
   }
-  v8 = ObCreateObject(0, ExEventObjectType, 0LL, 0, 0, 24, 0, 0, &Object);
+  v8 = ObCreateObject(0, (POBJECT_TYPE)ExEventObjectType, 0LL, 0, 0, 24, 0, 0, &Object);
   if ( v8 >= 0 )
   {
     v9 = Object;

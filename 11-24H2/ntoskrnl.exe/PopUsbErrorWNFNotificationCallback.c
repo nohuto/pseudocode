@@ -53,7 +53,7 @@ __int64 __fastcall PopUsbErrorWNFNotificationCallback(__int64 a1)
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopWeakChargerLock);
       PopWeakChargerNotificationUsbStack = v2;
       PopBatteryQueueWork(0x40u);
-      PopReleaseRwLock(&PopWeakChargerLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopWeakChargerLock);
     }
     else
     {

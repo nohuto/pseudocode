@@ -21,7 +21,7 @@ void __fastcall CVolumeControlBase::RecalcMasterFromChannelLevels(CVolumeControl
   __int64 v2; // rax
   double v3; // xmm0_8
   unsigned int v4; // esi
-  CAudioSessionManager *v5; // rbx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rbx
   float i; // xmm6_4
   float v7; // xmm1_4
   CVolumeUnit *v8; // rax
@@ -31,17 +31,12 @@ void __fastcall CVolumeControlBase::RecalcMasterFromChannelLevels(CVolumeControl
   __int64 v12; // [rsp+20h] [rbp-38h]
   int v13; // [rsp+20h] [rbp-38h]
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v13 = *((_DWORD *)this + 29);
-    WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x10u,
-      (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
-      this,
-      v13);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this, v13);
   }
   v2 = ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[]((_QWORD *)this + 10, 0LL);
   v3 = pow(10.0, *(float *)(v2 + 4) / 20.0);
@@ -50,9 +45,7 @@ void __fastcall CVolumeControlBase::RecalcMasterFromChannelLevels(CVolumeControl
   v5 = WPP_GLOBAL_Control;
   for ( i = v3; v4 < *((_DWORD *)this + 29); ++v4 )
   {
-    if ( v5 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v5 + 7) & 0x10000) != 0
-      && *((_BYTE *)v5 + 25) >= 4u )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10000) != 0 && v5->Level >= 4u )
     {
       v8 = (CVolumeUnit *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                             (_QWORD *)this + 10,
@@ -60,7 +53,7 @@ void __fastcall CVolumeControlBase::RecalcMasterFromChannelLevels(CVolumeControl
       Wiper = CVolumeUnit::GetWiper(v8);
       LODWORD(v12) = v4;
       WPP_SF_qdg(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x11u,
         (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
         this,
@@ -82,11 +75,9 @@ void __fastcall CVolumeControlBase::RecalcMasterFromChannelLevels(CVolumeControl
       i = v11;
     }
   }
-  if ( v5 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)v5 + 7) & 0x10000) != 0
-    && *((_BYTE *)v5 + 25) >= 4u )
+  if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10000) != 0 && v5->Level >= 4u )
   {
     LODWORD(v12) = *((_DWORD *)this + 28);
-    WPP_SF_qdg(*((_QWORD *)v5 + 2), 0x12u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this, v12, i);
+    WPP_SF_qdg(v5->Logger, 0x12u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this, v12, i);
   }
 }

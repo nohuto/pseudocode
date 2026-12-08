@@ -19,7 +19,7 @@ __int64 __fastcall WindowingEnvironmentManager::GetWindowingEnvironmentConfigByT
   _QWORD *v9; // rbx
   const char *v10; // r9
   __int64 result; // rax
-  __int64 (__fastcall *v12)(Microsoft::WRL::FtmBase *, __int64, void **); // rax
+  __int64 (__fastcall *v12)(Microsoft::WRL::FtmBase *, GUID *, void **); // rax
   int v13; // eax
   Microsoft::WRL::FtmBase *v14; // rbx
   int v15; // [rsp+20h] [rbp-38h]
@@ -67,17 +67,17 @@ __int64 __fastcall WindowingEnvironmentManager::GetWindowingEnvironmentConfigByT
       {
         ReleaseSRWLockShared(v6);
       }
-      v12 = **(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, __int64, void **))v14;
+      v12 = **(__int64 (__fastcall ***)(Microsoft::WRL::FtmBase *, GUID *, void **))v14;
       if ( v12 == Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IWindowingEnvironmentConfig,IWindowingEnvironmentConfigInternal>> )
       {
         v13 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IWindowingEnvironmentConfig,IWindowingEnvironmentConfigInternal>>(
                 v14,
-                (__int64)&GUID_3c32be79_d44b_4c43_b19b_12f70e686f35,
+                &GUID_3c32be79_d44b_4c43_b19b_12f70e686f35,
                 a3);
       }
       else
       {
-        v13 = v12(v14, (__int64)&GUID_3c32be79_d44b_4c43_b19b_12f70e686f35, a3);
+        v13 = v12(v14, &GUID_3c32be79_d44b_4c43_b19b_12f70e686f35, a3);
       }
       if ( v13 < 0 )
       {
@@ -97,7 +97,7 @@ __int64 __fastcall WindowingEnvironmentManager::GetWindowingEnvironmentConfigByT
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x86,
-                           (unsigned int)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
+                           (__int64)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
                            v10);
   }
   return result;

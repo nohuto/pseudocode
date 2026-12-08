@@ -12,7 +12,7 @@ BOOLEAN __fastcall NtfsCheckCompressAndAcquirePagingResource(__int64 a1, __int64
   BOOLEAN v3; // di
   __int64 v4; // rbx
   __int64 v5; // rsi
-  char v6; // cl
+  BOOLEAN v6; // cl
   __int64 v7; // rcx
 
   v3 = a3;

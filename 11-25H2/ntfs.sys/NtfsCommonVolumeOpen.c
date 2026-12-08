@@ -37,14 +37,14 @@
  *     TxfParkRequest
  */
 
-__int64 __fastcall NtfsCommonVolumeOpen(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsCommonVolumeOpen(__int64 a1, _IRP *a2)
 {
   FILE_OBJECT *v4; // rdi
-  __int64 v5; // r15
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
   PFILE_OBJECT v6; // r12
   int v7; // r9d
   int v8; // ebx
-  char v9; // si
+  _BOOL8 v9; // rsi
   unsigned int v10; // r8d
   __int64 v11; // rcx
   __int64 v12; // rax
@@ -80,10 +80,10 @@ __int64 __fastcall NtfsCommonVolumeOpen(__int64 a1, __int64 a2)
   unsigned int v42; // eax
   __int64 v43; // rcx
   _IRP *v44; // r15
-  __int64 v45; // rdi
+  _IRP *v45; // rdi
   KPROCESSOR_MODE v46; // al
   __int64 v47; // rcx
-  BOOL v48; // eax
+  _BOOL8 v48; // rax
   char v50; // [rsp+80h] [rbp-1C8h]
   char v51; // [rsp+82h] [rbp-1C6h]
   NTSTATUS LogFileInformation; // [rsp+84h] [rbp-1C4h]
@@ -118,7 +118,7 @@ __int64 __fastcall NtfsCommonVolumeOpen(__int64 a1, __int64 a2)
   __int128 v81; // [rsp+180h] [rbp-C8h]
   CLFS_INFORMATION pinfoBuffer; // [rsp+190h] [rbp-B8h] BYREF
 
-  v61 = (_IRP *)a2;
+  v61 = a2;
   v70 = a1;
   v4 = 0LL;
   v55 = 0LL;
@@ -132,12 +132,12 @@ __int64 __fastcall NtfsCommonVolumeOpen(__int64 a1, __int64 a2)
   v56 = 0;
   v58 = 0;
   v57 = 0;
-  v5 = *(_QWORD *)(a2 + 184);
-  v6 = *(PFILE_OBJECT *)(v5 + 48);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v6 = CurrentStackLocation->FileObject;
   FileObject[0] = v6;
   v78 = v6;
   *(_DWORD *)(a1 + 496) = 26;
-  v7 = *(unsigned __int8 *)(v5 + 19);
+  v7 = BYTE3(CurrentStackLocation->Parameters.QueryEa.EaList);
   if ( ((v7 - 1) & 0xFFFFFFFD) != 0 )
   {
     if ( !_bittest((const signed __int32 *)(a1 + 16), 0x14u)
@@ -150,7 +150,7 @@ __int64 __fastcall NtfsCommonVolumeOpen(__int64 a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0xA1629u);
     }
-    v9 = 1;
+    LOBYTE(v9) = 1;
 LABEL_8:
     LogFileInformation = STATUS_ACCESS_DENIED;
 LABEL_9:
@@ -159,8 +159,8 @@ LABEL_156:
     v44 = v61;
     goto LABEL_157;
   }
-  v9 = 1;
-  if ( (*(_DWORD *)(v5 + 16) & 1) != 0 )
+  LOBYTE(v9) = 1;
+  if ( (CurrentStackLocation->Parameters.Create.Options & 1) != 0 )
   {
     v8 = -1073741811;
     if ( !NtfsStatusDebugFlags )
@@ -174,7 +174,7 @@ LABEL_13:
     NtfsStatusTraceAndDebugInternal(0LL, v8, v10);
     goto LABEL_14;
   }
-  if ( TxfGetTransactionFromFileObject(*(_FILE_OBJECT **)(v5 + 48), 0LL) )
+  if ( TxfGetTransactionFromFileObject(CurrentStackLocation->FileObject, 0LL) )
   {
     v8 = -1072103334;
     if ( !NtfsStatusDebugFlags )
@@ -199,7 +199,7 @@ LABEL_13:
   v13 = *(_QWORD *)(a1 + 96);
   v55 = v13;
   *(_QWORD *)&v77 = v13;
-  if ( (*(_BYTE *)(v5 + 26) & 6) != 0 )
+  if ( (*((_BYTE *)&CurrentStackLocation->Parameters.QuerySecurity + 18) & 6) != 0 )
   {
     NtfsAcquireSharedVcb(a1, v13, 1);
   }
@@ -261,12 +261,21 @@ LABEL_13:
   }
   v65 = *(__int64 **)(*(_QWORD *)(v13 + 192) + 184LL);
   NtfsAcquireExclusiveFcb(a1, (__int64)v65, 0LL, 0);
-  NtfsAccessCheck(a1, 0LL, v65, 0LL, a2, *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 184) + 8LL) + 16LL), 0, 0, 0);
+  NtfsAccessCheck(
+    a1,
+    0LL,
+    v65,
+    0LL,
+    a2,
+    *(_DWORD *)(a2->Tail.Overlay.CurrentStackLocation->Parameters.WMI.ProviderId + 16),
+    0,
+    0,
+    0);
   NtfsReleaseFcbEx(a1, (__int64)v65, 0);
   v4 = 0LL;
   v51 = 0;
-  v19 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v5 + 8) + 8LL) + 20LL);
-  if ( (*(_BYTE *)(v5 + 26) & 6) != 0 )
+  v19 = *(_DWORD *)(*(_QWORD *)(CurrentStackLocation->Parameters.WMI.ProviderId + 8) + 20LL);
+  if ( (*((_BYTE *)&CurrentStackLocation->Parameters.QuerySecurity + 18) & 6) != 0 )
   {
     if ( (v19 & 7) != 0 )
     {
@@ -279,10 +288,10 @@ LABEL_13:
     v58 = 1;
     if ( FsRtlAreVolumeStartupApplicationsComplete() )
     {
-      *(_WORD *)(v5 + 26) &= ~1u;
+      CurrentStackLocation->Parameters.Create.ShareAccess &= ~1u;
     }
   }
-  if ( (*(_BYTE *)(v5 + 26) & 1) == 0 )
+  if ( (*((_BYTE *)&CurrentStackLocation->Parameters.QuerySecurity + 18) & 1) == 0 )
   {
     v20 = 0;
     v64 = 0;
@@ -361,7 +370,7 @@ LABEL_73:
       goto LABEL_9;
     }
   }
-  v27 = NtfsFlushVolume(a1);
+  v27 = NtfsFlushVolume((_LIST_ENTRY *)a1, v55, 7u);
   v8 = v27;
   LogFileInformation = v27;
   if ( v27 == -1073741797 || v27 == -1073741774 || v27 == -1073741566 )
@@ -372,7 +381,7 @@ LABEL_73:
   v28 = (char)v4;
   v29 = *(_DWORD *)(v77 + 260);
   v30 = *(_DWORD *)(v77 + 268);
-  if ( (*(_BYTE *)(v5 + 26) & 1) != 0 )
+  if ( (*((_BYTE *)&CurrentStackLocation->Parameters.QuerySecurity + 18) & 1) != 0 )
   {
     if ( *(_DWORD *)(v55 + 264) != v29 - v30 )
     {
@@ -435,7 +444,7 @@ LABEL_73:
       v26 = 661424;
       goto LABEL_72;
     }
-    v35 = NtfsFlushVolume(a1);
+    v35 = NtfsFlushVolume((_LIST_ENTRY *)a1, v55, 7u);
     v8 = v35;
     LogFileInformation = v35;
     if ( v35 == -1073741797 || v35 == -1073741774 || v35 == -1073741566 )
@@ -447,7 +456,7 @@ LABEL_73:
     v28 = 0;
     v36 = *(_DWORD *)(v77 + 260);
     v37 = *(_DWORD *)(v77 + 268);
-    if ( (*(_BYTE *)(v5 + 26) & 1) != 0 )
+    if ( (*((_BYTE *)&CurrentStackLocation->Parameters.QuerySecurity + 18) & 1) != 0 )
     {
       if ( *(_DWORD *)(v55 + 264) != v36 - v37 )
       {
@@ -535,7 +544,7 @@ LABEL_131:
   v51 = 1;
   v8 = NtfsOpenAttribute(
          a1,
-         v5,
+         (__int64)CurrentStackLocation,
          v55,
          0LL,
          (__int64)v65,
@@ -556,14 +565,14 @@ LABEL_131:
     v4 = 0LL;
     goto LABEL_156;
   }
-  if ( (*(_BYTE *)(v5 + 26) & 7) == 1
-    && (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v5 + 8) + 8LL) + 20LL) & 1) != 0
+  if ( (*((_BYTE *)&CurrentStackLocation->Parameters.QuerySecurity + 18) & 7) == 1
+    && (*(_DWORD *)(*(_QWORD *)(CurrentStackLocation->Parameters.WMI.ProviderId + 8) + 20LL) & 1) != 0
     && (*(_DWORD *)(v55 + 4) & 0x2000000) == 0 )
   {
     _InterlockedAdd((volatile signed __int32 *)(v55 + 272), 1u);
     SetFlagInterlocked((unsigned int *)(v63 + 8), 0x80000u);
   }
-  v43 = *(_QWORD *)(*(_QWORD *)(v5 + 8) + 8LL);
+  v43 = *(_QWORD *)(CurrentStackLocation->Parameters.WMI.ProviderId + 8);
   if ( (*(_BYTE *)(v43 + 20) & 3) == 3 )
   {
     *(_WORD *)(v63 + 104) |= 0x200u;
@@ -571,17 +580,20 @@ LABEL_131:
   }
   else
   {
-    v45 = (__int64)v61;
-    if ( NtfsCanAdministerVolume(v43, (__int64)v61, (__int64)v65, 0LL, 0LL) )
+    v45 = v61;
+    if ( NtfsCanAdministerVolume(v43, v61, (__int64)v65, 0LL, 0LL) )
     {
       *(_WORD *)(v63 + 104) |= 0x200u;
-      v44 = (_IRP *)v45;
+      v44 = v45;
       v4 = 0LL;
       goto LABEL_141;
     }
-    v46 = NtfsEffectiveMode((__int64)v61);
+    v46 = NtfsEffectiveMode(v61);
     v4 = 0LL;
-    if ( NtfsPrivilegeCheck(28, (_SECURITY_SUBJECT_CONTEXT *)(*(_QWORD *)(*(_QWORD *)(v5 + 8) + 8LL) + 32LL), v46) )
+    if ( NtfsPrivilegeCheck(
+           28,
+           (_SECURITY_SUBJECT_CONTEXT *)(*(_QWORD *)(CurrentStackLocation->Parameters.WMI.ProviderId + 8) + 32LL),
+           v46) )
     {
       *(_WORD *)(v63 + 104) |= 0x200u;
     }
@@ -596,7 +608,7 @@ LABEL_131:
         v44 = v61;
         if ( NtfsCanAdministerVolume(
                v47,
-               (__int64)v61,
+               v61,
                (__int64)v65,
                (volatile signed __int32 *)SecurityDescriptor,
                (ACCESS_MASK *)FileObject) )

@@ -16,9 +16,8 @@ __int64 __fastcall MiDoubleUnlockMdlPage(__int64 a1, int a2)
 {
   unsigned __int8 CurrentIrql; // bl
   unsigned int v4; // edi
-  __int64 v5; // rdx
   __int64 result; // rax
-  unsigned int v7; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+58h] [rbp+10h] BYREF
 
   if ( a2 )
   {
@@ -54,12 +53,12 @@ __int64 __fastcall MiDoubleUnlockMdlPage(__int64 a1, int a2)
       LOBYTE(a2) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
     }
-    v7 = 0;
+    v6.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v7);
+        KeYieldProcessorEx(&v6);
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }
@@ -71,8 +70,7 @@ __int64 __fastcall MiDoubleUnlockMdlPage(__int64 a1, int a2)
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v5) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

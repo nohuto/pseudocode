@@ -145,7 +145,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
   __int64 KernelTime; // r13
   __int64 *v13; // rax
   __int64 *v14; // rdi
-  __int64 v15; // rax
+  unsigned __int64 v15; // rax
   signed __int64 v16; // r14
   __int64 v17; // rsi
   __int128 v18; // rt0

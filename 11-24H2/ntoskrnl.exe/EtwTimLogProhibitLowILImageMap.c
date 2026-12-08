@@ -24,7 +24,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   ULONG v9; // edi
   int v10; // eax
   const wchar_t *v11; // rcx
-  int v12; // eax
+  int Length; // eax
   __int16 v13; // cx
   int v14; // eax
   int v15; // eax
@@ -39,15 +39,15 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   ULONG UserDataCount; // r12d
   const EVENT_DESCRIPTOR *v25; // rdi
   int v26; // r14d
-  void *v27; // rdi
+  wchar_t *v27; // rdi
   _WORD v28[2]; // [rsp+48h] [rbp-C0h] BYREF
   int v29; // [rsp+4Ch] [rbp-BCh] BYREF
   __int16 v30; // [rsp+50h] [rbp-B8h] BYREF
   int v31; // [rsp+54h] [rbp-B4h] BYREF
   unsigned __int64 v32; // [rsp+58h] [rbp-B0h] BYREF
-  __int128 v33; // [rsp+60h] [rbp-A8h] BYREF
+  UNICODE_STRING v33; // [rsp+60h] [rbp-A8h] BYREF
   unsigned __int64 v34; // [rsp+70h] [rbp-98h] BYREF
-  _BYTE v35[32]; // [rsp+78h] [rbp-90h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v35[2]; // [rsp+78h] [rbp-90h] BYREF
   int *v36; // [rsp+98h] [rbp-70h]
   __int64 v37; // [rsp+A0h] [rbp-68h]
   _DWORD *v38; // [rsp+A8h] [rbp-60h]
@@ -56,7 +56,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   _DWORD v41[2]; // [rsp+C0h] [rbp-48h] BYREF
   _DWORD *v42; // [rsp+C8h] [rbp-40h]
   __int64 v43; // [rsp+D0h] [rbp-38h]
-  void *v44; // [rsp+D8h] [rbp-30h]
+  wchar_t *v44; // [rsp+D8h] [rbp-30h]
   _DWORD v45[2]; // [rsp+E0h] [rbp-28h] BYREF
   unsigned __int64 *v46; // [rsp+E8h] [rbp-20h]
   __int64 v47; // [rsp+F0h] [rbp-18h]
@@ -70,7 +70,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   int v55; // [rsp+134h] [rbp+2Ch]
   int *v56; // [rsp+138h] [rbp+30h]
   __int64 v57; // [rsp+140h] [rbp+38h]
-  const wchar_t *v58; // [rsp+148h] [rbp+40h]
+  wchar_t *Buffer; // [rsp+148h] [rbp+40h]
   int v59; // [rsp+150h] [rbp+48h]
   int v60; // [rsp+154h] [rbp+4Ch]
   _QWORD v61[20]; // [rsp+158h] [rbp+50h] BYREF
@@ -105,23 +105,23 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   v53 = v11;
   v54 = v10;
   v55 = 0;
-  EtwpQueryProcessCommandLine(a2, (__int64)&v33);
+  EtwpQueryProcessCommandLine(a2, &v33);
   v57 = 2LL;
   v56 = &v29;
-  if ( (_WORD)v33 )
+  if ( v33.Length )
   {
-    v58 = (const wchar_t *)*((_QWORD *)&v33 + 1);
-    v12 = (unsigned __int16)v33;
-    v13 = (unsigned __int16)v33 >> 1;
+    Buffer = v33.Buffer;
+    Length = v33.Length;
+    v13 = v33.Length >> 1;
   }
   else
   {
-    v58 = L"(null)";
-    v12 = 12;
+    Buffer = L"(null)";
+    Length = 12;
     v13 = 6;
   }
   LOWORD(v29) = v13;
-  v59 = v12;
+  v59 = Length;
   v60 = 0;
   v14 = EtwpTiFillProcessIdentity(v61, a2, &v32);
   v15 = EtwpTiFillThreadIdentity((__int64)(&UserData + (unsigned int)(v14 + 4)), (__int64)KeGetCurrentThread());
@@ -163,7 +163,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   {
     EtwWrite(EtwSecurityMitigationsRegHandle, v25, 0LL, UserDataCount, &UserData);
   }
-  v27 = (void *)*((_QWORD *)&v33 + 1);
+  v27 = v33.Buffer;
   if ( (unsigned int)dword_140E091B0 > 5 && tlgKeywordOn((__int64)&dword_140E091B0, 0x400000000000LL) )
   {
     v31 = v26;
@@ -173,7 +173,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
     v40 = v4[1];
     v41[0] = *(unsigned __int16 *)v4;
     v42 = v45;
-    v45[0] = (unsigned __int16)v33;
+    v45[0] = v33.Length;
     v34 = v32;
     v46 = &v34;
     v48 = v51;
@@ -187,7 +187,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
     v47 = 8LL;
     v49 = 2LL;
     v51[1] = 0;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E091B0, word_14005521A, 0LL, 0LL, 10, v35);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E091B0, (unsigned __int8 *)word_14005521A, 0LL, 0LL, 0xAu, v35);
   }
   if ( v27 )
   {

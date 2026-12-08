@@ -10,11 +10,11 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::CalculateTaskbarSearch
         __int64 a1,
         __int64 a2,
         _DWORD *a3,
-        _DWORD *a4,
+        struct tagRECT *a4,
         char a5)
 {
   bool v5; // zf
-  int v9; // ebx
+  LONG v9; // ebx
   int InnerSearchBoxOffset; // eax
   int v11; // r8d
   int v12; // ecx
@@ -29,15 +29,15 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::CalculateTaskbarSearch
   {
     if ( a5 )
     {
-      v9 = a4[2] - a3[17];
+      v9 = a4->right - a3[17];
     }
     else
     {
-      v9 = a3[15] - *a4;
+      v9 = a3[15] - a4->left;
     }
     InnerSearchBoxOffset = anonymous_namespace_::GetInnerSearchBoxOffset((__int64)a3);
     v11 = a3[14];
-    v12 = a3[16] - a4[1];
+    v12 = a3[16] - a4->top;
     *(float *)a2 = (float)((float)(v9 - InnerSearchBoxOffset) * 96.0) / (float)v11;
     v13 = _mm_cvtsi32_si128(MulDiv(v12, 96, v11));
     v14 = a3[17] - a3[15];

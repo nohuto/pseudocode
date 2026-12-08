@@ -18,7 +18,7 @@ __int64 __fastcall ndisMOidRequest(KSPIN_LOCK *a1, struct _NDIS_OID_REQUEST *a2)
 {
   unsigned __int8 v4; // si
   KIRQL v5; // r14
-  void **i; // rax
+  KSPIN_LOCK **i; // rax
   KSPIN_LOCK *v7; // rax
   __int64 v8; // rdx
   struct _NDIS_MINIPORT_BLOCK *v9; // rsi
@@ -44,9 +44,9 @@ __int64 __fastcall ndisMOidRequest(KSPIN_LOCK *a1, struct _NDIS_OID_REQUEST *a2)
       6);
   }
   v5 = KeAcquireSpinLockRaiseToDpc(&ndisGlobalOpenListLock);
-  for ( i = (void **)&ndisGlobalOpenList; ; i = (void **)(v7 + 48) )
+  for ( i = (KSPIN_LOCK **)&ndisGlobalOpenList; ; i = (KSPIN_LOCK **)(v7 + 48) )
   {
-    v7 = (KSPIN_LOCK *)*i;
+    v7 = *i;
     if ( !v7 )
     {
       break;
@@ -56,7 +56,7 @@ __int64 __fastcall ndisMOidRequest(KSPIN_LOCK *a1, struct _NDIS_OID_REQUEST *a2)
       KeAcquireSpinLockAtDpcLevel(a1 + 29);
       if ( (a1[28] & 0x8000) == 0 )
       {
-        v4 = ndisMTryReferenceOpen((__int64)a1, 6u);
+        v4 = ndisMTryReferenceOpen((struct _NDIS_OPEN_BLOCK *)a1, 6u);
       }
       KeReleaseSpinLockFromDpcLevel(a1 + 29);
       break;
@@ -91,7 +91,7 @@ __int64 __fastcall ndisMOidRequest(KSPIN_LOCK *a1, struct _NDIS_OID_REQUEST *a2)
         if ( a2->DATA.QUERY_INFORMATION.InformationBufferLength < 4 )
         {
           v13 = -1073676266;
-          ndisMDereferenceOpenUnlocked((__int64)a1, 6u);
+          ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)a1, 6u);
           return v13;
         }
         v15 = *(_DWORD *)a2->DATA.QUERY_INFORMATION.InformationBuffer;
@@ -107,7 +107,7 @@ __int64 __fastcall ndisMOidRequest(KSPIN_LOCK *a1, struct _NDIS_OID_REQUEST *a2)
         NdisMIndicateStatusEx(v9, &StatusIndication);
         v13 = 0;
 LABEL_35:
-        ndisMDereferenceOpenUnlocked((__int64)a1, 6u);
+        ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)a1, 6u);
         return v13;
       }
       if ( a2->DATA.QUERY_INFORMATION.Oid == 66066 )

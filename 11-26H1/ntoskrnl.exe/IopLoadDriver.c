@@ -267,7 +267,7 @@ LABEL_43:
           v19 = 0LL;
           do
           {
-            v18[v19 + 14] = &IopInvalidDeviceRequest;
+            v18[v19 + 14] = IopInvalidDeviceRequest;
             v19 = ReturnLength + 1;
             ReturnLength = v19;
           }
@@ -284,7 +284,7 @@ LABEL_43:
           v18[5] = v59;
           v18[3] = BaseOfImage;
           *((_DWORD *)v18 + 8) = v20->OptionalHeader.SizeOfImage;
-          DriverNameFromKeyNode = ObInsertObjectEx(v18, 0LL, 0, 0LL, (__int64)&Handle);
+          DriverNameFromKeyNode = ObInsertObjectEx(v18, 0LL, 1, 0, 0, 0LL, (__int64 *)&Handle);
           ExReleaseResourceLite(&IopDriverLoadResource);
           if ( DriverNameFromKeyNode >= 0 )
           {
@@ -364,7 +364,7 @@ LABEL_43:
                 {
                   if ( !v24[v30 + 14] )
                   {
-                    v24[v31 + 14] = &IopInvalidDeviceRequest;
+                    v24[v31 + 14] = IopInvalidDeviceRequest;
                     v29 = ReturnLength;
                   }
                   ReturnLength = ++v29;
@@ -428,7 +428,7 @@ LABEL_70:
     else if ( IopCheckIfNotNativeDriver(v16, &DestinationString) )
     {
       DriverNameFromKeyNode = ((_BYTE)v4 != 0) - 1073740949;
-      IopLogBlockedDriverEvent((__int64)&DestinationString, v39, DriverNameFromKeyNode);
+      IopLogBlockedDriverEvent(&DestinationString, v39, DriverNameFromKeyNode);
     }
     ExReleaseResourceLite(&IopDriverLoadResource);
     IopBootLog(&DestinationString, 0);

@@ -52,7 +52,7 @@ _QWORD *__fastcall IopDeviceObjectFromSymbolicName(__int64 a1)
                                v8,
                                (__int64)&v8,
                                0);
-            PnpUnicodeStringToWstrFree(v10, a1);
+            PnpUnicodeStringToWstrFree(v10, (UNICODE_STRING *)a1);
             if ( ObjectProperty >= 0 && v9 == 18 && RtlInitUnicodeStringEx(&DestinationString, v4) >= 0 )
             {
               v1 = PnpDeviceObjectFromDeviceInstanceWithTag((__int64)&DestinationString, 0x746C6644u);

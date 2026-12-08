@@ -18,16 +18,16 @@
  */
 
 __int64 __fastcall EtwpQueryPartitionRegistryInformation(
-        _OWORD *a1,
+        GUID *a1,
         PVOID *a2,
         _WORD *a3,
         _DWORD *a4,
         _QWORD *a5,
-        _OWORD *a6)
+        GUID *a6)
 {
   int v10; // ebx
   ULONG v11; // ebx
-  CHAR *Pool2; // rax
+  PVOID Pool2; // rax
   NTSTATUS v13; // eax
   ULONG UTF8StringActualByteCount[2]; // [rsp+38h] [rbp-D0h] BYREF
   WCHAR *KeyHandle; // [rsp+40h] [rbp-C8h] BYREF
@@ -42,12 +42,12 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformation(
   int v25; // [rsp+C8h] [rbp-40h] BYREF
   UNICODE_STRING *p_UnicodeStringSource_8; // [rsp+D0h] [rbp-38h]
   _RTL_QUERY_REGISTRY_TABLE QueryTable; // [rsp+E8h] [rbp-20h] BYREF
-  void *v28; // [rsp+120h] [rbp+18h]
+  __int64 (__fastcall *v28)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+120h] [rbp+18h]
   const wchar_t *v29; // [rsp+130h] [rbp+28h]
   int *v30; // [rsp+138h] [rbp+30h]
   int v31; // [rsp+140h] [rbp+38h]
   ULONG *v32; // [rsp+148h] [rbp+40h]
-  void *v33; // [rsp+158h] [rbp+50h]
+  __int64 (__fastcall *v33)(__int64, int, const WCHAR *, unsigned int, __int64, __int64); // [rsp+158h] [rbp+50h]
   const wchar_t *v34; // [rsp+168h] [rbp+60h]
   int *v35; // [rsp+170h] [rbp+68h]
   int v36; // [rsp+178h] [rbp+70h]
@@ -73,9 +73,9 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformation(
     memset_0(&QueryTable, 0, 0xE0uLL);
     v22 = a4;
     v31 = 1;
-    QueryTable.QueryRoutine = (int (__fastcall *)(wchar_t *, unsigned int, void *, unsigned int, void *, void *))&EtwpQueryRegistryCallback;
+    QueryTable.QueryRoutine = (int (__fastcall *)(wchar_t *, unsigned int, void *, unsigned int, void *, void *))EtwpQueryRegistryCallback;
     QueryTable.EntryContext = &v21;
-    v28 = &EtwpQueryRegistryCallback;
+    v28 = EtwpQueryRegistryCallback;
     QueryTable.Name = L"ContainerType";
     v23 = 1;
     QueryTable.DefaultType = 4;
@@ -87,7 +87,7 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformation(
     v35 = &v25;
     v34 = L"ContainerCorrelationId";
     v37 = UTF8StringActualByteCount;
-    v33 = &EtwpQueryRegistryCallback;
+    v33 = EtwpQueryRegistryCallback;
     v36 = 1;
     v25 = 1;
     p_UnicodeStringSource_8 = &UnicodeStringSource_8;
@@ -95,7 +95,7 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformation(
     if ( v10 >= 0 )
     {
       *a5 = 0LL;
-      if ( (unsigned int)StringToGuidNoBrackets(&KeyHandle_8.Length, (__int64)a1) )
+      if ( (unsigned int)StringToGuidNoBrackets(&KeyHandle_8.Length, a1) )
       {
         *a1 = NullGuid;
       }
@@ -110,14 +110,16 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformation(
         v11 = UTF8StringActualByteCount[1];
         if ( UTF8StringActualByteCount[1] < 0xFFFF )
         {
-          Pool2 = (CHAR *)ExAllocatePool2(
-                            POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED,
-                            UTF8StringActualByteCount[1],
-                            'awtE');
+          Pool2 = ExAllocatePool2(POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED, UTF8StringActualByteCount[1], 'awtE');
           *a2 = Pool2;
           if ( Pool2 )
           {
-            v13 = RtlUnicodeToUTF8N(Pool2, v11, &UTF8StringActualByteCount[1], KeyHandle_8.Buffer, KeyHandle_8.Length);
+            v13 = RtlUnicodeToUTF8N(
+                    (PCHAR)Pool2,
+                    v11,
+                    &UTF8StringActualByteCount[1],
+                    KeyHandle_8.Buffer,
+                    KeyHandle_8.Length);
             if ( !v13 || v13 == STATUS_SOME_NOT_MAPPED )
             {
               *a3 = UTF8StringActualByteCount[1];
@@ -130,7 +132,7 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformation(
           }
         }
       }
-      v10 = StringToGuidNoBrackets(&UnicodeStringSource_8.Length, (__int64)a6);
+      v10 = StringToGuidNoBrackets(&UnicodeStringSource_8.Length, a6);
       if ( v10 )
       {
         *a6 = NullGuid;

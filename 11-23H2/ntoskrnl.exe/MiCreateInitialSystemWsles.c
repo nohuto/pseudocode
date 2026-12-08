@@ -16,7 +16,7 @@
 _BOOL8 MiCreateInitialSystemWsles()
 {
   char *AnyMultiplexedVm; // rax
-  __int64 v1; // rsi
+  _MMSUPPORT_FULL *v1; // rsi
   int v2; // edx
   LONG *SharedVm; // rbx
   KIRQL v4; // al
@@ -28,12 +28,12 @@ _BOOL8 MiCreateInitialSystemWsles()
   MiInitializeLargePfnList(v7);
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
   v6[5] = -1LL;
-  v1 = (__int64)AnyMultiplexedVm;
+  v1 = (_MMSUPPORT_FULL *)AnyMultiplexedVm;
   v6[3] = AnyMultiplexedVm;
   v6[21] = v7;
   LODWORD(v6[0]) = v2;
   v6[19] = MiCreatePteWsle;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)AnyMultiplexedVm);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)AnyMultiplexedVm);
   v4 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   HIBYTE(v6[0]) = v4;

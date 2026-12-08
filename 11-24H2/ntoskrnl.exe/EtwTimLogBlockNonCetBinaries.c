@@ -23,8 +23,8 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   unsigned __int16 v11; // ax
   int v12; // eax
   const wchar_t *v13; // rcx
-  int v14; // r15d
-  void *v15; // rsi
+  int Length; // r15d
+  wchar_t *Buffer; // rsi
   __int16 v16; // ax
   int v17; // ecx
   int v18; // r8d
@@ -50,8 +50,8 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   unsigned __int64 v38; // [rsp+68h] [rbp-A0h] BYREF
   unsigned __int64 v39; // [rsp+70h] [rbp-98h] BYREF
   __int64 v40; // [rsp+78h] [rbp-90h] BYREF
-  __int128 v41; // [rsp+80h] [rbp-88h] BYREF
-  _BYTE v42[32]; // [rsp+98h] [rbp-70h] BYREF
+  UNICODE_STRING v41; // [rsp+80h] [rbp-88h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v42[2]; // [rsp+98h] [rbp-70h] BYREF
   int *v43; // [rsp+B8h] [rbp-50h]
   __int64 v44; // [rsp+C0h] [rbp-48h]
   _DWORD *v45; // [rsp+C8h] [rbp-40h]
@@ -60,7 +60,7 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   _DWORD v48[2]; // [rsp+E0h] [rbp-28h] BYREF
   _DWORD *v49; // [rsp+E8h] [rbp-20h]
   __int64 v50; // [rsp+F0h] [rbp-18h]
-  void *v51; // [rsp+F8h] [rbp-10h]
+  wchar_t *v51; // [rsp+F8h] [rbp-10h]
   _DWORD v52[2]; // [rsp+100h] [rbp-8h] BYREF
   unsigned __int64 *v53; // [rsp+108h] [rbp+0h]
   __int64 v54; // [rsp+110h] [rbp+8h]
@@ -82,7 +82,7 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   int v70; // [rsp+194h] [rbp+8Ch]
   int *v71; // [rsp+198h] [rbp+90h]
   __int64 v72; // [rsp+1A0h] [rbp+98h]
-  const wchar_t *v73; // [rsp+1A8h] [rbp+A0h]
+  wchar_t *v73; // [rsp+1A8h] [rbp+A0h]
   int v74; // [rsp+1B0h] [rbp+A8h]
   int v75; // [rsp+1B4h] [rbp+ACh]
   _QWORD v76[22]; // [rsp+1B8h] [rbp+B0h] BYREF
@@ -121,16 +121,16 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   v68 = v13;
   v70 = 0;
   v69 = v12;
-  EtwpQueryProcessCommandLine(a2, (__int64)&v41);
-  v14 = (unsigned __int16)v41;
-  v15 = (void *)*((_QWORD *)&v41 + 1);
+  EtwpQueryProcessCommandLine(a2, &v41);
+  Length = v41.Length;
+  Buffer = v41.Buffer;
   v72 = 2LL;
   v71 = &v32;
-  if ( (_WORD)v41 )
+  if ( v41.Length )
   {
-    v73 = (const wchar_t *)*((_QWORD *)&v41 + 1);
-    v16 = (unsigned __int16)v41 >> 1;
-    v17 = (unsigned __int16)v41;
+    v73 = v41.Buffer;
+    v16 = v41.Length >> 1;
+    v17 = v41.Length;
   }
   else
   {
@@ -211,8 +211,8 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
     v65 = &v40;
     v48[1] = 0;
     v50 = 2LL;
-    v51 = v15;
-    v52[0] = v14;
+    v51 = Buffer;
+    v52[0] = Length;
     v52[1] = 0;
     v54 = 8LL;
     v56 = 2LL;
@@ -222,10 +222,10 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
     v64 = 4LL;
     v40 = 0x1000000LL;
     v66 = 8LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E091B0, byte_14005506D, 0LL, 0LL, 14, v42);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E091B0, (unsigned __int8 *)byte_14005506D, 0LL, 0LL, 0xEu, v42);
   }
-  if ( v15 )
+  if ( Buffer )
   {
-    ExFreePoolWithTag(v15, 0);
+    ExFreePoolWithTag(Buffer, 0);
   }
 }

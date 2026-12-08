@@ -27,10 +27,11 @@ __int64 __fastcall RGNOBJ::bMerge(RGNOBJ *this, struct RGNOBJ *a2, struct RGNOBJ
   {
     v7 = *qword_1402ACAE8;
     v8 = v6 & -(__int64)(v4 != 0);
-    v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*qword_1402ACAE8 + 144LL))(
+    v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, unsigned __int8))(*qword_1402ACAE8 + 144LL))(
            v8,
            (*(_QWORD *)a2 + 24LL) & -(__int64)(*(_QWORD *)a2 != 0LL),
-           (*(_QWORD *)a3 + 24LL) & -(__int64)(*(_QWORD *)a3 != 0LL));
+           (*(_QWORD *)a3 + 24LL) & -(__int64)(*(_QWORD *)a3 != 0LL),
+           a4);
     if ( !(*(unsigned int (__fastcall **)(__int64))(v7 + 176))(v8) )
     {
       GrepCaptureLiveMemoryDump(0x190u, 64LL, v8, 0LL, 0LL, 0);

@@ -21,7 +21,7 @@ __int64 __fastcall CLockedList<ATL::CComPtr<ISessionInternalEvents>,0,0>::AddInt
   v7 = lpCriticalSection;
   v5 = 1;
   std::vector<CLockedList<ATL::CComPtr<ISessionInternalEvents>,0,0>::LockedListEntry,std::allocator<CLockedList<ATL::CComPtr<ISessionInternalEvents>,0,0>::LockedListEntry>>::emplace_back<ATL::CComPtr<ISessionInternalEvents> &,int>(
-    (__int64)&lpCriticalSection[1],
+    lpCriticalSection + 1,
     a2,
     &v5);
   if ( lpCriticalSection )

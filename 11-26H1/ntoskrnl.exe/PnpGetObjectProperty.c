@@ -43,41 +43,40 @@ __int64 __fastcall PnpGetObjectProperty(
   __int64 v17; // r14
   __int64 v18; // r15
   int v19; // eax
-  int v20; // ebx
+  int GenericStoreProperty; // ebx
   PVOID v21; // rcx
   __int64 *v23; // r13
   SIZE_T *v24; // rcx
   int v25; // eax
-  int GenericStoreProperty; // eax
-  __int64 v27; // [rsp+28h] [rbp-E0h]
-  __int64 v28; // [rsp+58h] [rbp-B0h]
-  int v29; // [rsp+60h] [rbp-A8h]
-  int *v30; // [rsp+68h] [rbp-A0h]
-  ULONG *v31; // [rsp+70h] [rbp-98h]
+  __int64 v26; // [rsp+28h] [rbp-E0h]
+  __int64 v27; // [rsp+58h] [rbp-B0h]
+  int v28; // [rsp+60h] [rbp-A8h]
+  int *v29; // [rsp+68h] [rbp-A0h]
+  ULONG *v30; // [rsp+70h] [rbp-98h]
   HANDLE Handle; // [rsp+78h] [rbp-90h] BYREF
-  __int64 v33; // [rsp+80h] [rbp-88h]
-  _WORD *v34; // [rsp+88h] [rbp-80h]
-  _QWORD v35[2]; // [rsp+98h] [rbp-70h] BYREF
-  __int64 v36; // [rsp+A8h] [rbp-60h]
-  _WORD *v37; // [rsp+B0h] [rbp-58h]
-  __int64 v38; // [rsp+B8h] [rbp-50h]
-  int *v39; // [rsp+C0h] [rbp-48h]
-  __int64 *v40; // [rsp+C8h] [rbp-40h]
-  int v41; // [rsp+D0h] [rbp-38h]
-  int v42; // [rsp+D4h] [rbp-34h]
+  DEVPROPKEY *v32; // [rsp+80h] [rbp-88h]
+  _WORD *v33; // [rsp+88h] [rbp-80h]
+  _QWORD v34[2]; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v35; // [rsp+A8h] [rbp-60h]
+  _WORD *v36; // [rsp+B0h] [rbp-58h]
+  DEVPROPKEY *v37; // [rsp+B8h] [rbp-50h]
+  int *v38; // [rsp+C0h] [rbp-48h]
+  __int64 *v39; // [rsp+C8h] [rbp-40h]
+  int v40; // [rsp+D0h] [rbp-38h]
+  int v41; // [rsp+D4h] [rbp-34h]
   SIZE_T *p_NumberOfBytes; // [rsp+D8h] [rbp-30h]
-  int v44; // [rsp+E0h] [rbp-28h]
-  int v45; // [rsp+E4h] [rbp-24h]
-  _QWORD v46[5]; // [rsp+E8h] [rbp-20h] BYREF
-  int v47; // [rsp+110h] [rbp+8h]
-  ULONG *v48; // [rsp+118h] [rbp+10h]
-  int v49; // [rsp+120h] [rbp+18h]
+  int v43; // [rsp+E0h] [rbp-28h]
+  int v44; // [rsp+E4h] [rbp-24h]
+  _QWORD v45[5]; // [rsp+E8h] [rbp-20h] BYREF
+  int v46; // [rsp+110h] [rbp+8h]
+  ULONG *v47; // [rsp+118h] [rbp+10h]
+  int v48; // [rsp+120h] [rbp+18h]
   SIZE_T NumberOfBytes; // [rsp+170h] [rbp+68h] BYREF
-  __int64 v51; // [rsp+178h] [rbp+70h]
-  unsigned int v52; // [rsp+180h] [rbp+78h]
+  __int64 v50; // [rsp+178h] [rbp+70h]
+  unsigned int v51; // [rsp+180h] [rbp+78h]
 
-  v52 = a4;
-  v51 = a3;
+  v51 = a4;
+  v50 = a3;
   v11 = a9;
   v12 = a4;
   LODWORD(NumberOfBytes) = a2;
@@ -97,29 +96,29 @@ __int64 __fastcall PnpGetObjectProperty(
       *v11 = Pool2;
       if ( !Pool2 )
       {
-        v20 = -1073741670;
+        GenericStoreProperty = -1073741670;
         goto LABEL_12;
       }
     }
     v17 = *(_QWORD *)&PiPnpRtlCtx;
-    v36 = a5;
-    v37 = a6;
-    v38 = a7;
-    v39 = a8;
-    v40 = (__int64 *)*v11;
+    v35 = a5;
+    v36 = a6;
+    v37 = (DEVPROPKEY *)a7;
+    v38 = a8;
+    v39 = (__int64 *)*v11;
     LODWORD(NumberOfBytes) = 0;
-    v35[0] = 0LL;
-    v35[1] = 0LL;
-    v42 = 0;
-    v45 = 0;
+    v34[0] = 0LL;
+    v34[1] = 0LL;
+    v41 = 0;
+    v44 = 0;
     v18 = *(_QWORD *)(*(_QWORD *)&PiPnpRtlCtx + 488LL);
     p_NumberOfBytes = &NumberOfBytes;
-    v44 = a11;
-    v41 = v15;
+    v43 = a11;
+    v40 = v15;
     if ( v18 )
     {
-      LODWORD(v27) = 1;
-      v19 = guard_dispatch_icall_no_overrides(*(__int64 *)&PiPnpRtlCtx, v13, v12, 8LL, v27, v35);
+      LODWORD(v26) = 1;
+      v19 = guard_dispatch_icall_no_overrides(*(__int64 *)&PiPnpRtlCtx, v13, v12, 8LL, v26, v34);
       if ( v19 == -1073741822 )
       {
         v18 = 0LL;
@@ -128,7 +127,7 @@ __int64 __fastcall PnpGetObjectProperty(
       {
         if ( v19 == -1073741536 )
         {
-          v20 = v35[0];
+          GenericStoreProperty = v34[0];
           goto LABEL_10;
         }
         if ( v19 )
@@ -137,24 +136,24 @@ __int64 __fastcall PnpGetObjectProperty(
         }
       }
     }
-    v29 = v44;
+    v28 = v43;
     Handle = 0LL;
-    if ( (_WORD)v44 )
+    if ( (_WORD)v43 )
     {
-      v20 = -1073741811;
+      GenericStoreProperty = -1073741811;
       goto LABEL_26;
     }
-    v23 = v40;
+    v23 = v39;
     v24 = p_NumberOfBytes;
-    v33 = v38;
-    v34 = v37;
-    v28 = v36;
-    v31 = (ULONG *)p_NumberOfBytes;
-    v30 = v39;
-    if ( v40 )
+    v32 = v37;
+    v33 = v36;
+    v27 = v35;
+    v30 = (ULONG *)p_NumberOfBytes;
+    v29 = v38;
+    if ( v39 )
     {
-      LODWORD(a9) = v41;
-      if ( !v41 )
+      LODWORD(a9) = v40;
+      if ( !v40 )
       {
         v23 = 0LL;
       }
@@ -163,98 +162,86 @@ __int64 __fastcall PnpGetObjectProperty(
     {
       LODWORD(a9) = 0;
     }
-    *v39 = 0;
+    *v38 = 0;
     *(_DWORD *)v24 = 0;
-    memset_0(v46, 0, 0x40uLL);
+    memset_0(v45, 0, 0x40uLL);
     if ( v12 - 1 > 0xA )
     {
-      v20 = -1073741811;
+      GenericStoreProperty = -1073741811;
     }
     else if ( *(_QWORD *)(v17 + 8LL * (int)v12 + 296) )
     {
-      v46[0] = v28;
-      v46[1] = v34;
-      v46[2] = v33;
-      v46[3] = v30;
-      v47 = (int)a9;
-      v48 = v31;
-      v49 = v29;
-      v46[4] = v23;
-      v20 = guard_dispatch_icall_no_overrides(v17, v51, v12, 8LL, v46);
-      if ( v20 == -1073741802 )
+      v45[0] = v27;
+      v45[1] = v33;
+      v45[2] = v32;
+      v45[3] = v29;
+      v46 = (int)a9;
+      v47 = v30;
+      v48 = v28;
+      v45[4] = v23;
+      GenericStoreProperty = guard_dispatch_icall_no_overrides(v17, v50, v12, 8LL, v45);
+      if ( GenericStoreProperty == -1073741802 )
       {
-        if ( v28 )
+        if ( v27 )
         {
-          GenericStoreProperty = PnpGetGenericStoreProperty(v17, v28, v34, v33, v30, (__int64)v23, (int)a9, v31);
+          goto LABEL_37;
         }
-        else
-        {
-          v20 = PnpOpenObjectRegKey(v17, v51, v52, 33554433, 0, (__int64)&Handle);
-          if ( v20 < 0 )
-          {
-            goto LABEL_23;
-          }
-          GenericStoreProperty = PnpGetGenericStoreProperty(
-                                   v17,
-                                   (__int64)Handle,
-                                   v34,
-                                   v33,
-                                   v30,
-                                   (__int64)v23,
-                                   (int)a9,
-                                   v31);
-        }
-        v20 = GenericStoreProperty;
+        GenericStoreProperty = PnpOpenObjectRegKey(v17, v50, v51, 33554433, 0, (__int64)&Handle);
         if ( GenericStoreProperty >= 0 )
         {
-          v20 = PnpValidatePropertyData(v23, *v31, *v30);
+          v27 = (__int64)Handle;
+LABEL_37:
+          GenericStoreProperty = PnpGetGenericStoreProperty(v17, v27, v33, v32, v29, (__int64)v23, (int)a9, v30);
+          if ( GenericStoreProperty >= 0 )
+          {
+            GenericStoreProperty = PnpValidatePropertyData(v23, *v30, *v29);
+          }
         }
       }
     }
     else
     {
-      v20 = -1073741822;
+      GenericStoreProperty = -1073741822;
     }
-LABEL_23:
     if ( Handle )
     {
       ZwClose(Handle);
     }
-    v13 = v51;
+    v13 = v50;
 LABEL_26:
     if ( v18 )
     {
-      LODWORD(v35[0]) = v20;
-      LODWORD(v27) = 2;
-      v25 = guard_dispatch_icall_no_overrides(v17, v13, v52, 8LL, v27, v35);
+      LODWORD(v34[0]) = GenericStoreProperty;
+      LODWORD(v26) = 2;
+      v25 = guard_dispatch_icall_no_overrides(v17, v13, v51, 8LL, v26, v34);
       if ( v25 != -1073741822 )
       {
         if ( v25 == -1073741536 )
         {
-          v20 = v35[0];
+          GenericStoreProperty = v34[0];
         }
         else if ( v25 )
         {
 LABEL_30:
-          v20 = -1073741595;
+          GenericStoreProperty = -1073741595;
           goto LABEL_12;
         }
       }
     }
 LABEL_10:
-    if ( v20 != -1073741789 )
+    if ( GenericStoreProperty != -1073741789 )
     {
       break;
     }
-    v12 = v52;
+    v12 = v51;
   }
-  if ( v20 < 0 )
+  if ( GenericStoreProperty < 0 )
   {
 LABEL_12:
     v21 = *v11;
     if ( !*v11 )
     {
-      return (unsigned int)v20;
+      return (unsigned int)GenericStoreProperty;
     }
     goto LABEL_13;
   }
@@ -272,5 +259,5 @@ LABEL_13:
       *v11 = 0LL;
     }
   }
-  return (unsigned int)v20;
+  return (unsigned int)GenericStoreProperty;
 }

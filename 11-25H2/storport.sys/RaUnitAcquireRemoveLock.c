@@ -24,7 +24,7 @@
  *     RaUnitCheckRemoveStateForDisabled
  */
 
-__int64 __fastcall RaUnitAcquireRemoveLock(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall RaUnitAcquireRemoveLock(__int64 a1, _IRP *a2, char a3)
 {
   __int64 v3; // r11
   unsigned __int64 v4; // r9
@@ -35,7 +35,7 @@ __int64 __fastcall RaUnitAcquireRemoveLock(__int64 a1, __int64 a2, char a3)
   int v9; // eax
   int v10; // ebx
   int v12; // eax
-  __int64 v13; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
 
   v3 = a1;
   v4 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
@@ -68,13 +68,14 @@ LABEL_4:
   {
     if ( a2 )
     {
-      v13 = *(_QWORD *)(a2 + 184);
-      if ( *(_BYTE *)v13 == 27 )
+      CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+      if ( CurrentStackLocation->MajorFunction == 27 )
       {
         v10 = 0;
         goto LABEL_9;
       }
-      if ( *(_BYTE *)v13 == 14 && *(_DWORD *)(v13 + 24) == 266276 )
+      if ( CurrentStackLocation->MajorFunction == 14
+        && CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 266276 )
       {
         v10 = 0;
         goto LABEL_9;

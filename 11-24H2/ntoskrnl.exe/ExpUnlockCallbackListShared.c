@@ -8,7 +8,7 @@
  *     KiCheckForKernelApcDelivery
  */
 
-_QWORD *__fastcall ExpUnlockCallbackListShared(__int64 a1)
+_QWORD *__fastcall ExpUnlockCallbackListShared(struct _KTHREAD *a1)
 {
   signed __int64 v2; // r8
   ULONG_PTR v3; // rtt
@@ -27,9 +27,9 @@ _QWORD *__fastcall ExpUnlockCallbackListShared(__int64 a1)
     ExfReleasePushLock(&ExpCallbackListLock);
   }
   result = (_QWORD *)KeAbPostRelease((ULONG_PTR)&ExpCallbackListLock);
-  if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF )
+  if ( a1->SpecialApcDisable++ == -1 )
   {
-    result = (_QWORD *)(a1 + 152);
+    result = &a1->152;
     if ( (_QWORD *)*result != result )
     {
       return (_QWORD *)KiCheckForKernelApcDelivery();

@@ -40,7 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CImageDownloadTask
     v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)v10 + 8,
            v11,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v9 < 0 )
     {
       if ( v13 )

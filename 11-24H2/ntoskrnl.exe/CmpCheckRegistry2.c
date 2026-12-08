@@ -55,7 +55,7 @@ __int64 __fastcall CmpCheckRegistry2(
   int v37; // r9d
   int v38; // eax
   int v39; // r12d
-  BOOL v40; // r15d
+  _BOOL8 v40; // r15
   int v41; // eax
   __int64 v42; // rax
   int v43; // eax
@@ -116,11 +116,11 @@ __int64 __fastcall CmpCheckRegistry2(
           v39 = a2 & 0x20000;
           if ( (a2 & 0x20000) != 0 )
           {
-            v40 = 0;
+            LODWORD(v40) = 0;
           }
           else if ( BYTE2(NlsMbOemCodePageTag) )
           {
-            v40 = 1;
+            LODWORD(v40) = 1;
           }
           else
           {
@@ -171,7 +171,7 @@ LABEL_65:
               }
               v38 = 48;
               v39 = a2 & 0x20000;
-              v40 = 0;
+              LODWORD(v40) = 0;
               goto LABEL_84;
             }
           }

@@ -17,7 +17,7 @@
 __int64 __fastcall CDuckingManager::AddDuckingNotification(CDuckingManager *this, wchar_t *a2, __int64 a3, __int64 a4)
 {
   int v5; // r15d
-  PVOID *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   int v9; // ebx
   CDuckingNotification *v10; // rax
   volatile int *v11; // rdx
@@ -36,14 +36,14 @@ __int64 __fastcall CDuckingManager::AddDuckingNotification(CDuckingManager *this
   v20 = 0LL;
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   v22 = 0LL;
-  v8 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v15) = a3;
-    WPP_SF_Sdi(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)a2, a3, a2, v15, a4);
-    v8 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_Sdi(WPP_GLOBAL_Control->Logger, (__int64)a2, a3, a2, v15, a4);
+    v8 = WPP_GLOBAL_Control;
   }
   if ( *((_BYTE *)this + 448) == 1 )
   {
@@ -76,11 +76,11 @@ __int64 __fastcall CDuckingManager::AddDuckingNotification(CDuckingManager *this
   if ( v9 < 0 )
   {
 LABEL_10:
-    v8 = (PVOID *)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
 LABEL_11:
-    if ( v8 != &WPP_GLOBAL_Control && (*((_DWORD *)v8 + 7) & 0x8000000) != 0 && *((_BYTE *)v8 + 25) >= 2u )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x8000000) != 0 && v8->Level >= 2u )
     {
-      WPP_SF_d((TRACEHANDLE)v8[2], 0xBu, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v9);
+      WPP_SF_d(v8->Logger, 0xBu, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v9);
     }
     AudPolicyLogError("CDuckingManager::AddDuckingNotification", 397, v9);
   }

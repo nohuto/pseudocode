@@ -14,7 +14,7 @@ __int64 __fastcall CReportWindowVisibilityChange::s_DiscoverOwnedWindowsProc(HWN
   HWND Window; // rax
   void *v9; // r8
   __int64 v10; // rdx
-  _QWORD *v11; // rdx
+  HWND *v11; // rdx
   int v12; // [rsp+48h] [rbp+10h] BYREF
 
   v12 = 0;
@@ -40,7 +40,7 @@ __int64 __fastcall CReportWindowVisibilityChange::s_DiscoverOwnedWindowsProc(HWN
                       v10 + 1,
                       v9) >= 0 )
           {
-            v11 = (_QWORD *)(*(_QWORD *)(a2 + 16) + 8 * (*(_QWORD *)(a2 + 24))++);
+            v11 = (HWND *)(*(_QWORD *)(a2 + 16) + 8 * (*(_QWORD *)(a2 + 24))++);
             if ( v11 )
             {
               *v11 = a1;

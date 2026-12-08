@@ -19,7 +19,7 @@
  *     WmipCopyFromEventQueues
  */
 
-__int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a3)
+__int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, IRP *a3)
 {
   int v3; // r13d
   unsigned int v4; // r12d
@@ -40,17 +40,17 @@ __int64 __fastcall WmipReceiveNotifications(unsigned int *a1, int *a2, __int64 a
   __int64 v22; // r9
   unsigned int v23; // eax
   __int64 v24; // rax
-  char *v25; // r8
+  unsigned int *v25; // r8
   int v26; // edi
   int v27; // ebx
   int v28; // ebx
   __int64 v29; // rax
-  char *v30; // r8
+  unsigned int *v30; // r8
   int v31; // edi
-  __int64 v32; // rcx
+  union _IRP::$66699B8BF83DC91F51A70E4C6E3F33A6 *p_Tail; // rcx
   unsigned int v33; // edx
-  _QWORD *v34; // r8
-  _QWORD *v35; // r9
+  struct _LIST_ENTRY *v34; // r8
+  struct _LIST_ENTRY *Blink; // r9
   bool v36; // bl
   unsigned int j; // ebx
   unsigned int v38; // [rsp+40h] [rbp-C0h] BYREF
@@ -198,13 +198,13 @@ LABEL_26:
           else
           {
             v29 = 0LL;
-            v30 = (char *)a1;
+            v30 = a1;
             v39 = 0LL;
             if ( (_BYTE)v43 )
             {
               WmipCopyFromEventQueues((__int64)Pool2, v5, (char *)a1, v22, &v38, &v39, 1);
               v29 = v39;
-              v30 = (char *)a1 + v38;
+              v30 = (unsigned int *)((char *)a1 + v38);
               v31 = v6 - v38;
             }
             else
@@ -213,7 +213,7 @@ LABEL_26:
             }
             if ( (_BYTE)v40 )
             {
-              WmipCopyFromEventQueues((__int64)Pool2, v5, v30, v22, &v38, &v39, 0);
+              WmipCopyFromEventQueues((__int64)Pool2, v5, (char *)v30, v22, &v38, &v39, 0);
               v31 -= v38;
               v29 = v39;
             }
@@ -245,13 +245,13 @@ LABEL_26:
         else
         {
           v24 = 0LL;
-          v25 = (char *)a1;
+          v25 = a1;
           v39 = 0LL;
           if ( (_BYTE)v43 )
           {
             WmipCopyFromEventQueues((__int64)Pool2, v5, (char *)a1, v22, &v38, &v39, 1);
             v24 = v39;
-            v25 = (char *)a1 + v38;
+            v25 = (unsigned int *)((char *)a1 + v38);
             v26 = v6 - v38;
           }
           else
@@ -260,7 +260,7 @@ LABEL_26:
           }
           if ( (_BYTE)v40 )
           {
-            WmipCopyFromEventQueues((__int64)Pool2, v5, v25, v22, &v38, &v39, 0);
+            WmipCopyFromEventQueues((__int64)Pool2, v5, (char *)v25, v22, &v38, &v39, 0);
             v26 -= v38;
             v24 = v39;
           }
@@ -276,42 +276,42 @@ LABEL_26:
     }
     else
     {
-      v32 = a3 + 120;
+      p_Tail = &a3->Tail;
       v33 = 0;
       *(_QWORD *)&LockHandle.OldIrql = 0LL;
-      *(_QWORD *)(a3 + 128) = a3 + 120;
-      *(_QWORD *)(a3 + 120) = a3 + 120;
-      for ( LockHandle.LockQueue = 0LL; v33 < v5; *(_QWORD *)(a3 + 128) = v34 + 10 )
+      a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = &a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry;
+      a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = &a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry;
+      for ( LockHandle.LockQueue = 0LL; v33 < v5; a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = v34 + 5 )
       {
-        v34 = *(_QWORD **)&Pool2[16 * v33];
-        v34[9] = a3;
-        v35 = *(_QWORD **)(a3 + 128);
-        if ( *v35 != v32 )
+        v34 = *(struct _LIST_ENTRY **)&Pool2[16 * v33];
+        v34[4].Blink = (struct _LIST_ENTRY *)a3;
+        Blink = a3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink;
+        if ( (union _IRP::$66699B8BF83DC91F51A70E4C6E3F33A6 *)Blink->Flink != p_Tail )
         {
           __fastfail(3u);
         }
-        v34[11] = v35;
-        v34[10] = v32;
+        v34[5].Blink = Blink;
+        v34[5].Flink = &p_Tail->Overlay.DeviceQueueEntry.DeviceListEntry;
         ++v33;
-        *v35 = v34 + 10;
+        Blink->Flink = v34 + 5;
       }
       v36 = 0;
       v12 = 259;
-      *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
+      a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
       KeAcquireInStackQueuedSpinLock(&WmipCancelSpinLock, &LockHandle);
-      _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)WmipNotificationIrpCancel);
-      if ( *(_BYTE *)(a3 + 68) )
+      _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)WmipNotificationIrpCancel);
+      if ( a3->Cancel )
       {
         WmipClearIrpObjectList(a3);
         v12 = -1073741536;
-        v36 = _InterlockedExchange64((volatile __int64 *)(a3 + 104), 0LL) != 0;
+        v36 = _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, 0LL) != 0;
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       if ( v36 )
       {
-        *(_DWORD *)(a3 + 48) = -1073741536;
-        *(_QWORD *)(a3 + 56) = 0LL;
-        IofCompleteRequest((PIRP)a3, 0);
+        a3->IoStatus.Status = STATUS_CANCELLED;
+        a3->IoStatus.Information = 0LL;
+        IofCompleteRequest(a3, 0);
       }
       *v46 = 0;
     }

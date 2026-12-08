@@ -81,11 +81,11 @@ __int64 __fastcall GetNameAndScopeFromFolderWithSearchRoot(
       IUnknown_Set(a6, v15);
       IUnknown_Set(a7, v16);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppunk);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v19);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppunk);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v19);
 LABEL_11:
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v15);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v16);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v15);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v16);
   }
   return (unsigned int)SearchFolderName;
 }

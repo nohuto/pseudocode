@@ -20,10 +20,6 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
   __int64 *v7; // rbx
   _DWORD *v8; // rbx
   bool v9; // zf
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
@@ -56,7 +52,7 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
   v9 = CurrentThread->SpecialApcDisable++ == -1;
   if ( v9 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v11, v10, v12, v13);
+    KiCheckForKernelApcDelivery();
   }
   if ( v8 )
   {

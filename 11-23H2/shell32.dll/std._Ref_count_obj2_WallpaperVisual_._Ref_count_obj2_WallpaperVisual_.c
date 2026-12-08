@@ -16,27 +16,28 @@ __int64 __fastcall std::_Ref_count_obj2<WallpaperVisual>::_Ref_count_obj2<Wallpa
         int *a5,
         int *a6,
         int *a7,
-        int *a8)
+        int *a8,
+        __int64 a9)
 {
-  int v9; // xmm3_4
-  int v10; // xmm2_4
-  int v11; // xmm1_4
-  int v12; // xmm0_4
-  __int64 *v13; // rax
-  unsigned int v14; // r9d
-  _DWORD *v15; // r11
-  unsigned int v16; // xmm4_4
-  _QWORD v18[3]; // [rsp+50h] [rbp-18h] BYREF
+  int v10; // xmm3_4
+  int v11; // xmm2_4
+  int v12; // xmm1_4
+  int v13; // xmm0_4
+  __int64 *v14; // rax
+  unsigned int v15; // r9d
+  _DWORD *v16; // r11
+  unsigned int v17; // xmm4_4
+  _QWORD v19[3]; // [rsp+50h] [rbp-18h] BYREF
 
   *(_OWORD *)a1 = 0LL;
   *(_DWORD *)(a1 + 8) = 1;
   *(_DWORD *)(a1 + 12) = 1;
   *(_QWORD *)a1 = &std::_Ref_count_obj2<WallpaperVisual>::`vftable';
-  v9 = *a8;
-  v10 = *a7;
-  v11 = *a6;
-  v12 = *a5;
-  v13 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v18, a3);
-  WallpaperVisual::WallpaperVisual((__int64 *)(a1 + 16), v15, v13, v14, v12, v11, v10, v9, v16);
+  v10 = *a8;
+  v11 = *a7;
+  v12 = *a6;
+  v13 = *a5;
+  v14 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)v19, a3);
+  WallpaperVisual::WallpaperVisual((__int64 *)(a1 + 16), v16, v14, v15, v13, v12, v11, v10, v17);
   return a1;
 }

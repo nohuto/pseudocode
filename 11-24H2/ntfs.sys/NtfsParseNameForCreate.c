@@ -19,7 +19,7 @@ char __fastcall NtfsParseNameForCreate(
         _DWORD *a8)
 {
   __int16 *v9; // rsi
-  _OWORD *v11; // r12
+  _WORD *v11; // r12
   __int64 v12; // rcx
   int Length; // edx
   unsigned __int16 v14; // r14
@@ -33,7 +33,7 @@ char __fastcall NtfsParseNameForCreate(
   USHORT v22; // si
   __int64 v23; // rdx
   char v24; // al
-  int v25; // ecx
+  __int64 v25; // rcx
   _WORD *v26; // rax
   int v27; // r10d
   bool v29; // zf
@@ -112,7 +112,7 @@ char __fastcall NtfsParseNameForCreate(
       v21 = v47[0];
       if ( !v24 )
       {
-        v25 = 3 - ((_BYTE)a7 != 0);
+        LODWORD(v25) = 3 - ((_BYTE)a7 != 0);
         goto LABEL_8;
       }
       if ( LODWORD(v47[0]) != 1 )
@@ -141,18 +141,18 @@ char __fastcall NtfsParseNameForCreate(
     }
     if ( (v47[0] & 8) != 0 )
     {
-      v25 = 5;
+      LODWORD(v25) = 5;
     }
     else
     {
-      v25 = 1;
+      LODWORD(v25) = 1;
       if ( (v47[0] & 1) == 0 )
       {
-        v25 = 4;
+        LODWORD(v25) = 4;
       }
     }
 LABEL_8:
-    if ( v25 == 4 )
+    if ( (_DWORD)v25 == 4 )
     {
       if ( a2->Length || v49 )
       {
@@ -182,12 +182,12 @@ LABEL_18:
       }
       goto LABEL_19;
     }
-    if ( v25 == 2 || v25 == 3 || v25 == 5 )
+    if ( (_DWORD)v25 == 2 || (_DWORD)v25 == 3 || (_DWORD)v25 == 5 )
     {
       return 0;
     }
     v9 = (__int16 *)a3;
-    if ( v25 )
+    if ( (_DWORD)v25 )
     {
       goto LABEL_18;
     }
@@ -276,7 +276,7 @@ LABEL_55:
   }
   if ( (v21 & 4) != 0 )
   {
-    *v11 = *(_OWORD *)&v47[5];
+    *(_OWORD *)v11 = *(_OWORD *)&v47[5];
   }
   if ( (v21 & 2) != 0 )
   {
@@ -320,15 +320,15 @@ LABEL_24:
   *a5 = v14;
   v32 = *v9;
   *(_WORD *)a4 = *v9;
-  if ( *(_WORD *)v11 || (*(_DWORD *)(v31 + 156) & 0x8000) != 0 )
+  if ( *v11 || (*(_DWORD *)(v31 + 156) & 0x8000) != 0 )
   {
-    v33 = v32 + *(_WORD *)v11 + 2;
+    v33 = v32 + *v11 + 2;
     *(_WORD *)a4 = v33;
     if ( (*(_DWORD *)(v31 + 156) & 0x8000) != 0 )
     {
       *(_WORD *)a4 = v30 + v33 + 2;
     }
   }
-  *(_WORD *)(v31 + 64) = *(_WORD *)v11;
+  *(_WORD *)(v31 + 64) = *v11;
   return 1;
 }

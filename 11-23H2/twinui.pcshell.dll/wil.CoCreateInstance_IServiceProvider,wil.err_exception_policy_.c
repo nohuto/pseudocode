@@ -17,7 +17,7 @@ __int64 *__fastcall wil::CoCreateInstance<IServiceProvider,wil::err_exception_po
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   *a1 = 0LL;
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(a1);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)a1);
   Instance = CoCreateInstance(rclsid, 0LL, 4u, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa, (LPVOID *)a1);
   if ( Instance < 0 )
   {

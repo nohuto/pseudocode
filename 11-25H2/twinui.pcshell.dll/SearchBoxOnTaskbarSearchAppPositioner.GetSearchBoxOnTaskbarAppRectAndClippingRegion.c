@@ -110,13 +110,7 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetSearchBoxOnTaskbarA
   v26 = 0LL;
   v27 = 0LL;
   v22 = rcDst;
-  SearchBoxOnTaskbarSearchAppPositioner::GetSearchBoxOnTaskbarClippingRegion(
-    v14,
-    (unsigned int *)&v22,
-    a3,
-    a5,
-    v23,
-    (__int64)&v26);
+  SearchBoxOnTaskbarSearchAppPositioner::GetSearchBoxOnTaskbarClippingRegion(v14, &v22, a3, a5, v23, (__int64)&v26);
   v23[2] = 0LL;
   v24 = 0;
   *(tagRECT *)a2 = v22;

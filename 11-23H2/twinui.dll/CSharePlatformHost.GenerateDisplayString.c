@@ -23,7 +23,7 @@ __int64 __fastcall CSharePlatformHost::GenerateDisplayString(__int64 a1, int a2,
   v9 = 0LL;
   v4 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          dword_1804DFD30[a2],
          (__int64)a3,
          (const unsigned __int16 **)&v11,

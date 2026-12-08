@@ -9,12 +9,12 @@
  *     <none>
  */
 
-__int64 __fastcall RealPredecessor(_QWORD *a1)
+__int64 __fastcall RealPredecessor(_RTL_BALANCED_LINKS *a1)
 {
   __int64 result; // rax
-  _QWORD *v2; // rdx
+  _RTL_BALANCED_LINKS *Parent; // rdx
 
-  result = a1[1];
+  result = (__int64)a1->LeftChild;
   if ( result )
   {
     while ( *(_QWORD *)(result + 16) )
@@ -26,17 +26,17 @@ __int64 __fastcall RealPredecessor(_QWORD *a1)
   {
     while ( 1 )
     {
-      v2 = (_QWORD *)*a1;
-      if ( *(_QWORD **)(*a1 + 8LL) != a1 )
+      Parent = a1->Parent;
+      if ( a1->Parent->LeftChild != a1 )
       {
         break;
       }
-      a1 = (_QWORD *)*a1;
+      a1 = a1->Parent;
     }
     result = 0LL;
-    if ( (_QWORD *)v2[2] == a1 && (_QWORD *)*v2 != v2 )
+    if ( Parent->RightChild == a1 && Parent->Parent != Parent )
     {
-      return *a1;
+      return (__int64)a1->Parent;
     }
   }
   return result;

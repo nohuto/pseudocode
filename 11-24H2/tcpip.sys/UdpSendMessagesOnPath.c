@@ -92,7 +92,7 @@ __int64 __fastcall UdpSendMessagesOnPath(
   _QWORD *v61; // r8
   volatile signed __int64 *v62; // rdi
   __int64 v63; // rax
-  __int64 (__fastcall *v64)(); // rax
+  void (__fastcall *v64)(unsigned __int16 **); // rax
   void (__fastcall *v65)(volatile signed __int64 *); // rax
   __int64 v66; // r14
   __int64 (__fastcall *v68)(__int64); // rax
@@ -192,7 +192,7 @@ __int64 __fastcall UdpSendMessagesOnPath(
     v32 = 0LL;
     goto LABEL_95;
   }
-  if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable() )
+  if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable(0LL, a2) )
   {
     v71 = *(_QWORD *)a5;
     if ( *(_BYTE *)(*(_QWORD *)(*(_QWORD *)a5 + 8LL) + 88LL) )
@@ -817,14 +817,14 @@ LABEL_40:
     v63 = *(_QWORD *)(a4 + 48);
     v135[1] = 0LL;
     v135[0] = a5;
-    v64 = *(__int64 (__fastcall **)())(v63 + 72);
+    v64 = *(void (__fastcall **)(unsigned __int16 **))(v63 + 72);
     if ( v64 == IpNlpLeavePath )
     {
       IppDereferencePath(a5);
     }
     else
     {
-      ((void (__fastcall *)(__int64 *))v64)(v135);
+      v64((unsigned __int16 **)v135);
     }
   }
   if ( v62 )

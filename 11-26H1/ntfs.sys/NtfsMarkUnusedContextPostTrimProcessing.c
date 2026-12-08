@@ -30,7 +30,7 @@
 
 char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
 {
-  _QWORD **v2; // r13
+  _QWORD *v2; // r13
   char v3; // r15
   char v4; // di
   __int64 v5; // rdx
@@ -83,7 +83,7 @@ char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
   LONGLONG v52; // rax
   LONGLONG v53; // rsi
   __int64 v54; // rcx
-  LPCGUID v56; // rsi
+  GUID *v56; // rsi
   char v57; // r14
   ULONG_PTR v58; // r15
   __int64 v59; // rcx
@@ -104,7 +104,7 @@ char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
   LONGLONG v75; // [rsp+68h] [rbp-370h] BYREF
   LONGLONG v76; // [rsp+70h] [rbp-368h] BYREF
   ULONG v77; // [rsp+78h] [rbp-360h]
-  _QWORD *v78; // [rsp+80h] [rbp-358h]
+  __int64 v78; // [rsp+80h] [rbp-358h]
   LPCGUID OriginalId; // [rsp+88h] [rbp-350h] BYREF
   _QWORD *v80; // [rsp+90h] [rbp-348h]
   LONGLONG v81; // [rsp+98h] [rbp-340h] BYREF
@@ -130,10 +130,10 @@ char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
   LPCGUID ActivityId[3]; // [rsp+158h] [rbp-280h] BYREF
   _BYTE v102[560]; // [rsp+170h] [rbp-268h] BYREF
 
-  v2 = (_QWORD **)a1;
+  v2 = (_QWORD *)a1;
   v86 = (_QWORD *)a1;
   v97 = a1;
-  v78 = (_QWORD *)a1;
+  v78 = a1;
   v70 = 0;
   Vbn = 0LL;
   Lbn = 0LL;
@@ -152,7 +152,7 @@ char __fastcall NtfsMarkUnusedContextPostTrimProcessing(__int64 a1, BOOLEAN a2)
   }
   while ( 1 )
   {
-    v9 = *v2;
+    v9 = (_QWORD *)*v2;
     v80 = v9;
     if ( v9 == (_QWORD *)a1 )
     {
@@ -491,13 +491,13 @@ LABEL_100:
       McTemplateK0pq_EtwWriteTransfer(v7, &WORKITEM_COMPLETE, ActivityId[0], v8, (__int64)SectorCount);
     }
     IoClearActivityIdThread(OriginalId);
-    v2 = (_QWORD **)v86;
-    if ( v73 <= 0 || (a1 = (__int64)v78, (_QWORD *)*v86 == v78) || *(_BYTE *)(v11 + 1544) )
+    v2 = v86;
+    if ( v73 <= 0 || (a1 = v78, *v86 == v78) || *(_BYTE *)(v11 + 1544) )
     {
       memset(v99, 0, sizeof(v99));
       v100 = 0LL;
       memset(v102, 0, 0x228uLL);
-      v56 = (LPCGUID)v102;
+      v56 = (GUID *)v102;
       OriginalId = (LPCGUID)v102;
       v57 = 0;
       v58 = NtfsInitializeTopLevelIrp((__int64)v99, 0, v11);
@@ -519,10 +519,10 @@ LABEL_100:
           ExReleaseResourceLite(v63);
           memset(v102, 0, 0x228uLL);
           NtfsInitializeIrpContextInternal(0LL, 1, 0, (GUID **)&OriginalId);
-          v56 = OriginalId;
+          v56 = (GUID *)OriginalId;
           NtfsSetIrpContextVcb((__int64)OriginalId, v11);
           NtfsUpdateIrpContextWithTopLevel(v64, v58);
-          NtfsAcquireExclusiveVcb((__int64)v56, v11, 1);
+          NtfsAcquireExclusiveVcb(v56, v11, 1);
           v57 = 1;
           NtfsAcquireResourceExclusive(v65, *(_QWORD *)(v11 + 1576), 1u);
           NtfsDecrementCloseCounts(0LL, *(_QWORD *)(v11 + 1576), 0LL, 1, 1, 1, 0LL);
@@ -548,7 +548,7 @@ LABEL_100:
       ExReleaseResourceLite(v61);
       v3 = 0;
       v72 = 0;
-      a1 = (__int64)v78;
+      a1 = v78;
       if ( v57 )
       {
         *(_QWORD *)(v11 + 1576) = 0LL;
@@ -558,7 +558,7 @@ LABEL_100:
         }
         NtfsReleaseVcbCheckDelete((__int64)v56, v11);
         NtfsCleanupIrpContext((__int64)v56, 0);
-        a1 = (__int64)v78;
+        a1 = v78;
       }
     }
     v4 = 1;

@@ -56,7 +56,7 @@ char __fastcall NvmeProcessIoForResetRecovery(__int64 a1, _IRP *a2, unsigned int
         return v14;
       }
       FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(a1 + 16), QuadPart);
-      FreeNVMeChainedIoSplitContext(*(_QWORD *)(a1 + 16), v5, QuadPart, (__int64)a2);
+      FreeNVMeChainedIoSplitContext(*(_QWORD *)(a1 + 16), v5, QuadPart, a2);
     }
     v15 = FeatureFixFUAForReadIoPerf == 0;
     a2->IoStatus.Information = 0LL;

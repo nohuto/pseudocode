@@ -70,7 +70,7 @@ void __fastcall VIDMM_MEMORY_SEGMENT::TransferToSystem(
   __int64 v19; // rcx
   __int64 v20; // r8
   bool IsAllocationRotated; // al
-  __int64 (__fastcall *v22)(struct _MDL *, struct _MDL *, char *); // rax
+  void *v22; // rax
   int v23; // eax
   int v24; // eax
   __int64 v25; // rcx
@@ -109,7 +109,7 @@ void __fastcall VIDMM_MEMORY_SEGMENT::TransferToSystem(
   __int64 v58; // r8
   unsigned __int8 v59; // [rsp+50h] [rbp-168h] BYREF
   bool v60; // [rsp+51h] [rbp-167h] BYREF
-  __int64 (__fastcall *v61)(struct _MDL *, struct _MDL *, char *); // [rsp+58h] [rbp-160h]
+  __int64 v61; // [rsp+58h] [rbp-160h]
   int v62; // [rsp+60h] [rbp-158h]
   size_t Size; // [rsp+68h] [rbp-150h]
   void *v64; // [rsp+70h] [rbp-148h] BYREF
@@ -202,7 +202,7 @@ void __fastcall VIDMM_MEMORY_SEGMENT::TransferToSystem(
       McTemplateK0pqqt_EtwWriteTransfer(v12, v14, v15, v7);
     }
   }
-  LOBYTE(v17) = *((_BYTE *)v7 + 47) != 0 ? (unsigned __int8)v61 : 0;
+  LOBYTE(v17) = *((_BYTE *)v7 + 47) != 0 ? v61 : 0;
   if ( (*((_DWORD *)v7 + 8) & 8) != 0
     || (*((_DWORD *)v7 + 7) & 0x200) == 0
     || VidMmIsAllocationRotated(v7)
@@ -295,9 +295,9 @@ LABEL_52:
       v71.CurrentStartOffset = *((_QWORD *)a2 + 10);
       LODWORD(v71.CurrentSize) = 0;
       Size = (size_t)&v71;
-      v22 = (__int64 (__fastcall *)(struct _MDL *, struct _MDL *, char *))VIDMM_MEMORY_SEGMENT::RotateCopyCallback;
+      v22 = VIDMM_MEMORY_SEGMENT::RotateCopyCallback;
     }
-    v61 = v22;
+    v61 = (__int64)v22;
     v17 = 2;
   }
   else
@@ -309,7 +309,7 @@ LABEL_52:
   {
     v23 = 1;
   }
-  v24 = VidMmRotateLegacyAllocation(*((_QWORD *)this + 1), a2, v17, 0LL, (__int64)v61, Size, v23);
+  v24 = VidMmRotateLegacyAllocation(*((_QWORD *)this + 1), a2, v17, 0LL, v61, Size, v23);
   if ( v24 == -1073741558 )
   {
     *((_DWORD *)v7 + 6) |= 0x20000u;
@@ -407,7 +407,7 @@ LABEL_68:
         {
           *((_DWORD *)v7 + 6) |= 0x20000u;
         }
-        v35 = (_DWORD)v61 + 1;
+        v35 = v61 + 1;
         LODWORD(v33) = v67;
         v29 = v62;
         v31 = Size;

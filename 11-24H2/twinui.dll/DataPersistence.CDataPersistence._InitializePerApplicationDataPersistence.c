@@ -17,7 +17,7 @@
 
 void __fastcall DataPersistence::CDataPersistence::_InitializePerApplicationDataPersistence(RTL_SRWLOCK *this)
 {
-  HKEY *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   DWORD v3; // edx
   DWORD i; // r14d
   char v5; // bl
@@ -26,7 +26,7 @@ void __fastcall DataPersistence::CDataPersistence::_InitializePerApplicationData
   unsigned __int16 **v8; // r8
   const unsigned __int16 *v9; // r8
   HKEY v10; // rcx
-  HKEY v11; // rcx
+  HKEY Ptr; // rcx
   HKEY v12; // rcx
   DWORD Type; // [rsp+50h] [rbp-B0h] BYREF
   DWORD cchValueName; // [rsp+54h] [rbp-ACh] BYREF
@@ -49,7 +49,7 @@ void __fastcall DataPersistence::CDataPersistence::_InitializePerApplicationData
   hKey = 0LL;
   if ( CreateShellSessionKey((__int64)this, &hKey) >= 0 )
   {
-    v2 = (HKEY *)&this[22];
+    v2 = this + 22;
     if ( !RegCreateKeyExW(
             hKey,
             L"ImmersiveShell\\PersistedApplicationData\\Volatile",
@@ -68,9 +68,9 @@ void __fastcall DataPersistence::CDataPersistence::_InitializePerApplicationData
       Type = 0;
       for ( i = 0; ; v3 = i )
       {
-        v11 = *v2;
+        Ptr = (HKEY)v2->Ptr;
         cchValueName = 512;
-        if ( RegEnumValueW(v11, v3, applicationUserModelId, &cchValueName, 0LL, &Type, 0LL, 0LL) )
+        if ( RegEnumValueW(Ptr, v3, applicationUserModelId, &cchValueName, 0LL, &Type, 0LL, 0LL) )
         {
           break;
         }
@@ -112,7 +112,7 @@ void __fastcall DataPersistence::CDataPersistence::_InitializePerApplicationData
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&packageFullName);
             if ( v5 )
             {
-              v10 = *v2;
+              v10 = (HKEY)v2->Ptr;
               v16 = 0;
               if ( SHRegGetDWORD(v10, 0LL, applicationUserModelId, &v16) >= 0 )
               {

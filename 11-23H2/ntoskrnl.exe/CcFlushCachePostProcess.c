@@ -55,7 +55,7 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
     {
       *(_DWORD *)(a1 + 128) = -1073741740;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -72,7 +72,7 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
         SchedulerAssist[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

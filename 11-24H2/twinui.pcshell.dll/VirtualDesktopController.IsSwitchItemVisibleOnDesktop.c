@@ -25,9 +25,9 @@ __int64 __fastcall VirtualDesktopController::IsSwitchItemVisibleOnDesktop(
         __int64 (__fastcall ***a3)(struct Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *, GUID *, struct IApplicationView **),
         unsigned __int8 *a4)
 {
-  winrt::impl::implements_delegate_base *v8; // rbx
-  _QWORD **v9; // rcx
-  __int64 (__fastcall *v10)(__int64, _DWORD *, struct IApplicationView **); // rax
+  struct Windows::Internal::ComposableShell::Multitasking::ISwitchItem *v8; // rbx
+  __int64 (__fastcall ***v9)(__int64, GUID *, struct IApplicationView **); // rcx
+  __int64 (__fastcall *v10)(__int64, GUID *, struct IApplicationView **); // rax
   char v11; // di
   __int64 (__fastcall *v12)(struct Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *, GUID *, struct IApplicationView **); // rdi
   int v13; // eax
@@ -63,23 +63,23 @@ __int64 __fastcall VirtualDesktopController::IsSwitchItemVisibleOnDesktop(
   winrt::Windows::Foundation::IUnknown::add_ref(&v31);
   v32 = (struct IApplicationView *)&v31;
   v27 = 0LL;
-  v9 = (_QWORD **)*winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
-                     (__int64 *)&v31,
-                     v29);
+  v9 = (__int64 (__fastcall ***)(__int64, GUID *, struct IApplicationView **))*winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
+                                                                                 (__int64 *)&v31,
+                                                                                 v29);
   if ( v9 )
   {
     v32 = 0LL;
-    v10 = (__int64 (__fastcall *)(__int64, _DWORD *, struct IApplicationView **))**v9;
+    v10 = **v9;
     if ( (char *)v10 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IObjectProvider,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IObjectProvider,Microsoft::WRL::FtmBase>::QueryInterface(
         (__int64)v9,
-        winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
+        (GUID *)winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>,
         &v32);
     }
     else
     {
-      v10((__int64)v9, winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v32);
+      v10((__int64)v9, (GUID *)winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>, &v32);
     }
     v27 = v32;
     if ( v32 )

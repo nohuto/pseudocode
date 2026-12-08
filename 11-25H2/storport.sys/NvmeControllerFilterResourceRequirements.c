@@ -20,7 +20,7 @@ __int64 __fastcall NvmeControllerFilterResourceRequirements(void *a1, unsigned i
   unsigned int v9; // r13d
   void *v10; // r12
   char v11; // r14
-  _BYTE *v12; // rdx
+  char *v12; // rdx
   _BYTE *v13; // rdx
   __int64 v14; // r8
   unsigned int v15; // ecx
@@ -51,7 +51,7 @@ __int64 __fastcall NvmeControllerFilterResourceRequirements(void *a1, unsigned i
   unsigned int v40; // r15d
   unsigned int v41; // edi
   unsigned int v42; // r8d
-  __int64 v43; // rcx
+  unsigned int *v43; // rcx
   __int64 v44; // rdx
   unsigned int v45; // r9d
   int v46; // r14d
@@ -160,9 +160,9 @@ __int64 __fastcall NvmeControllerFilterResourceRequirements(void *a1, unsigned i
         {
           goto LABEL_57;
         }
-        v43 = (__int64)&a2[8 * v41++ + 10];
+        v43 = &a2[8 * v41++ + 10];
       }
-      while ( !IsPci3MsiInterrupt(v43) );
+      while ( !IsPci3MsiInterrupt((__int64)v43) );
       *(unsigned int *)((char *)a2 + v44 + 48) = v45;
       *(_WORD *)((char *)a2 + v44 + 44) |= 4u;
       *(unsigned int *)((char *)a2 + v44 + 52) = v45;

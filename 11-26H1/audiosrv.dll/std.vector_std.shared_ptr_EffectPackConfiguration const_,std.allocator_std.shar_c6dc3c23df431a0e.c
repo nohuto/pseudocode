@@ -13,7 +13,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<EffectPackConfiguration const>>::
 {
   char *v3; // rcx
   __int64 v4; // r9
-  __int64 v5; // rcx
+  _QWORD *v5; // rcx
 
   v3 = (char *)a1[1];
   if ( v3 == (char *)a1[2] )
@@ -24,7 +24,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<EffectPackConfiguration const>>::
              a2);
   }
   std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(v3, a2);
-  v5 = *(_QWORD *)(v4 + 8);
-  *(_QWORD *)(v4 + 8) = v5 + 16;
-  return (_QWORD *)v5;
+  v5 = *(_QWORD **)(v4 + 8);
+  *(_QWORD *)(v4 + 8) = v5 + 2;
+  return v5;
 }

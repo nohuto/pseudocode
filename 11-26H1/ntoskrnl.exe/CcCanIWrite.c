@@ -36,7 +36,7 @@ BOOLEAN __stdcall CcCanIWrite(PFILE_OBJECT FileObject, ULONG BytesToWrite, BOOLE
 {
   __int64 v5; // r13
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v7; // rdx
+  struct _KLOCK_ENTRY *v7; // rdx
   __int64 v8; // rdx
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   _QWORD *SharedCacheMap; // rbx
@@ -125,7 +125,7 @@ BOOLEAN __stdcall CcCanIWrite(PFILE_OBJECT FileObject, ULONG BytesToWrite, BOOLE
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v7 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&LockHandle);
+    v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&LockHandle);
     if ( v7 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v7);
@@ -135,7 +135,7 @@ BOOLEAN __stdcall CcCanIWrite(PFILE_OBJECT FileObject, ULONG BytesToWrite, BOOLE
   {
     KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, (volatile __int64 *)&CcMasterLock);
   }
-  v8 = CcReferencePartitionFromFileObject((__int64)FileObject);
+  v8 = CcReferencePartitionFromFileObject(FileObject);
   v41 = v8;
   if ( CcEnablePerVolumeLazyWriter )
   {
@@ -206,7 +206,7 @@ LABEL_19:
   ListHead = v13;
   v45 = (_BYTE *)v14;
   v39 = 1;
-  IsFileObjectDirectMapped = CcIsFileObjectDirectMapped((__int64)FileObject);
+  IsFileObjectDirectMapped = CcIsFileObjectDirectMapped(FileObject);
   if ( !byte_140F884E1 )
   {
     v16 = FileObject->SectionObjectPointer;
@@ -250,7 +250,7 @@ LABEL_32:
             || ListHead->Flink == ListHead
             || (v22 = 0, CcAzure_LargeWriteSize) && BytesToWrite && BytesToWrite >= CcAzure_LargeWriteSize )
           {
-            CanIWriteStream = CcCanIWriteStreamEx(v18, v12, (__int64)FileObject, BytesToWrite, 0, 0, &v37);
+            CanIWriteStream = CcCanIWriteStreamEx(v18, v12, FileObject, BytesToWrite, 0, 0, &v37);
             v21 = v37;
             v22 = CanIWriteStream;
             if ( CanIWriteStream && !v37 )
@@ -266,7 +266,7 @@ LABEL_32:
           }
           if ( (xmmword_140FC1C10 & 0x20000) != 0 )
           {
-            CcPerfLogCanWriteFail((__int64)FileObject, BytesToWrite, *(_QWORD *)(v18 + 1056), *(_QWORD *)(v18 + 1080));
+            CcPerfLogCanWriteFail(FileObject, BytesToWrite, *(_QWORD *)(v18 + 1056), *(_QWORD *)(v18 + 1080));
             v19 = k;
             v20 = (KSPIN_LOCK *)(v18 + 832);
           }

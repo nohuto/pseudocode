@@ -8,41 +8,41 @@
  *     SeSinglePrivilegeCheckEx
  */
 
-__int64 __fastcall CmpSetAccessStateForBackupRestore(_DWORD *a1, char a2, __int64 a3, char a4)
+__int64 __fastcall CmpSetAccessStateForBackupRestore(struct _ACCESS_STATE *a1, char a2, __int64 a3, char a4)
 {
-  _DWORD *v4; // rbx
-  _DWORD *v9; // r14
+  ACCESS_MASK *p_PreviouslyGrantedAccess; // rbx
+  ACCESS_MASK *v9; // r14
 
-  v4 = a1 + 5;
-  a1[5] = 0;
-  if ( (unsigned __int8)SeSinglePrivilegeCheckEx(*(_QWORD *)&SeBackupPrivilege, (__int64)(a1 + 8), a2) )
+  p_PreviouslyGrantedAccess = &a1->PreviouslyGrantedAccess;
+  a1->PreviouslyGrantedAccess = 0;
+  if ( (unsigned __int8)SeSinglePrivilegeCheckEx(*(_QWORD *)&SeBackupPrivilege, &a1->SubjectSecurityContext, a2) )
   {
-    a1[3] |= 2u;
-    v9 = a1 + 5;
-    *v4 |= 0x1020019u;
+    a1->Flags |= 2u;
+    v9 = &a1->PreviouslyGrantedAccess;
+    *p_PreviouslyGrantedAccess |= 0x1020019u;
   }
   else
   {
-    v9 = v4;
+    v9 = p_PreviouslyGrantedAccess;
   }
-  if ( (unsigned __int8)SeSinglePrivilegeCheckEx(*(_QWORD *)&SeRestorePrivilege, (__int64)(a1 + 8), a2) )
+  if ( (unsigned __int8)SeSinglePrivilegeCheckEx(*(_QWORD *)&SeRestorePrivilege, &a1->SubjectSecurityContext, a2) )
   {
-    a1[3] |= 4u;
-    *v4 |= 0x10F0006u;
+    a1->Flags |= 4u;
+    *p_PreviouslyGrantedAccess |= 0x10F0006u;
   }
   else
   {
-    v9 = v4;
+    v9 = p_PreviouslyGrantedAccess;
   }
   if ( a4 )
   {
-    a1[6] = *v4;
+    a1->OriginalDesiredAccess = *p_PreviouslyGrantedAccess;
   }
   if ( !*v9 )
   {
     return 3221225506LL;
   }
-  SepAdjustAccessStateForConstraints((__int64)CmKeyObjectType, a3, 1, (__int64)a1);
-  a1[4] = a1[6] & ~*v9;
+  SepAdjustAccessStateForConstraints((__int64)CmKeyObjectType, a3, 1, a1);
+  a1->RemainingDesiredAccess = a1->OriginalDesiredAccess & ~*v9;
   return 0LL;
 }

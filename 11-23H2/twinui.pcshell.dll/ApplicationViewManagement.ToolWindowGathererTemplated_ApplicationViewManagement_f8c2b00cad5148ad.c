@@ -98,7 +98,7 @@ __int64 __fastcall ApplicationViewManagement::ToolWindowGathererTemplated<Applic
     lParam[2] = (LPARAM)v17;
     ApplicationViewManagement::AssociatedWindowWin32Calls::EnumThreadWindows(
       WindowThreadProcessId,
-      EnumWindowsHelpers::LambdaEnumWindowsProc<_lambda_df7356024bf744f3615be68a3ea90a6d_>,
+      (WNDENUMPROC)EnumWindowsHelpers::LambdaEnumWindowsProc<_lambda_df7356024bf744f3615be68a3ea90a6d_>,
       (LPARAM)lParam);
     ApplicationViewManagement::ToolWindowGathererTemplated<ApplicationViewManagement::AssociatedWindowWin32Calls>::QuadShadowWindowGatherer::Finalize(
       (__int64)v27,

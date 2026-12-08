@@ -131,7 +131,7 @@ void __fastcall KiApcInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, _
     v13 = KeGetCurrentThread();
     if ( (v13->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v13);
+      KiCopyCounters(v13);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

@@ -129,7 +129,7 @@ __int64 __fastcall zzzChangeStates(struct tagWND *a1, struct tagSMWP *a2)
   __int16 v76; // dx
   int v77; // eax
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v79; // rcx
+  __int64 *v79; // rcx
   char v80; // bl
   __int64 v81; // rdx
   __int64 v82; // rcx
@@ -168,8 +168,8 @@ __int64 __fastcall zzzChangeStates(struct tagWND *a1, struct tagSMWP *a2)
   __int64 v116; // [rsp+C0h] [rbp-40h]
   _BYTE v117[8]; // [rsp+C8h] [rbp-38h] BYREF
   __int64 v118; // [rsp+D0h] [rbp-30h]
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+D8h] [rbp-28h] BYREF
-  ULONG_PTR v120[2]; // [rsp+E8h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+D8h] [rbp-28h] BYREF
+  RECT v120; // [rsp+E8h] [rbp-18h] BYREF
   tagRECT v121; // [rsp+F8h] [rbp-8h] BYREF
   tagRECT rcDst; // [rsp+108h] [rbp+8h] BYREF
   RECT v123; // [rsp+118h] [rbp+18h] BYREF
@@ -185,7 +185,7 @@ __int64 __fastcall zzzChangeStates(struct tagWND *a1, struct tagSMWP *a2)
   v116 = 0LL;
   v111 = a2;
   AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v115);
-  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v120, (__int64)v2);
+  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v120, (__int64)v2);
   v6 = *((_QWORD *)v4 + 5);
   v7 = *((_DWORD *)v4 + 7) - 1;
   v104 = v7;
@@ -563,7 +563,7 @@ LABEL_94:
         }
       }
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v9);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v9);
     v77 = *(_DWORD *)(v6 + 32);
     if ( (v77 & 0x40) == 0 )
     {
@@ -595,10 +595,10 @@ LABEL_94:
     if ( (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 16) + 464LL) + 12LL) & 0x40) != 0 )
     {
       IsEnabledDeviceUsageNoInline = Feature_StartGlassModern__private_IsEnabledDeviceUsageNoInline();
-      v79 = *(_QWORD *)(*(_QWORD *)(v9 + 16) + 464LL);
+      v79 = *(__int64 **)(*(_QWORD *)(v9 + 16) + 464LL);
       if ( IsEnabledDeviceUsageNoInline )
       {
-        zzzSetStartGlass(v79, 5000LL);
+        zzzSetStartGlass((__int64)v79, 5000LL);
       }
       else
       {
@@ -708,7 +708,7 @@ LABEL_156:
     {
       SelectWindowRgn((struct tagWND *)v9, v94, ((*(_DWORD *)(v6 + 32) >> 3) & 1) == 0);
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v94);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v94);
 LABEL_161:
     v6 += 168LL;
     v104 = --v7;
@@ -721,7 +721,7 @@ LABEL_161:
   }
   LODWORD(v3) = updated;
 LABEL_165:
-  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v120, v5);
+  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v120, v5);
   if ( v115[0] )
   {
     --*(_DWORD *)(v116 + 28);

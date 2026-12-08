@@ -114,11 +114,11 @@ __int64 __fastcall NtfsSetAllocationInfo(__int64 a1, _FILE_OBJECT *a2, __int64 a
   int v75[38]; // [rsp+D8h] [rbp-98h] BYREF
   signed int v78; // [rsp+198h] [rbp+28h]
   signed int v79; // [rsp+198h] [rbp+28h]
-  char v81; // [rsp+1A0h] [rbp+30h]
+  char v80; // [rsp+1A0h] [rbp+30h]
 
   v8 = *(_QWORD *)(a4 + 176);
   v67 = 0;
-  v81 = 0;
+  v80 = 0;
   v9 = 0;
   NewFileSize.QuadPart = 0LL;
   memset(v75, 0, 0x58uLL);
@@ -150,7 +150,7 @@ __int64 __fastcall NtfsSetAllocationInfo(__int64 a1, _FILE_OBJECT *a2, __int64 a
   {
     if ( v12.QuadPart < *(_QWORD *)(a4 + 32) )
     {
-      result = NtfsPrepareToShrinkFileSize(a1, (__int64)a2, a4, v12.QuadPart);
+      result = NtfsPrepareToShrinkFileSize(a1, a2, a4, v12.QuadPart);
       if ( (_DWORD)result )
       {
         return result;
@@ -395,7 +395,7 @@ LABEL_39:
             if ( v72 != v13->AllocationSize.QuadPart )
             {
               a2->Flags |= 0x2000u;
-              v81 = 1;
+              v80 = 1;
             }
             if ( v9 )
             {
@@ -461,12 +461,12 @@ LABEL_44:
               }
             }
             v32 = a2;
-            NtfsUpdateScbFromFileObject((__int64)a2, a4, 1);
+            NtfsUpdateScbFromFileObject(a2, a4, 1);
             if ( (*(_DWORD *)(v8 + 4) & 0x10) != 0 )
             {
               NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v8, 0LL);
             }
-            if ( v81 )
+            if ( v80 )
             {
               ClearFlagInterlocked((_DWORD *)(a4 + 192), 4);
             }

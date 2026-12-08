@@ -20,15 +20,14 @@ __int64 ReferenceDwmApiPort()
   __int64 v4; // rbx
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
+  __int64 v8; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
 
   if ( (unsigned int)GET_USERCRIT_DISPOSITION() )
   {
-    UserSessionState = W32GetUserSessionState(v1, v0, v2);
+    UserSessionState = W32GetUserSessionState(v1, v0);
     v4 = *(_QWORD *)(UserSessionState + 71840);
     if ( v4 )
     {
@@ -38,13 +37,13 @@ __int64 ReferenceDwmApiPort()
   else
   {
     EnterSharedCrit(0LL, 1LL, v2);
-    v9 = W32GetUserSessionState(v7, v6, v8);
-    v4 = *(_QWORD *)(v9 + 71840);
+    v8 = W32GetUserSessionState(v7, v6);
+    v4 = *(_QWORD *)(v8 + 71840);
     if ( v4 )
     {
-      ObfReferenceObject(*(PVOID *)(v9 + 71840));
+      ObfReferenceObject(*(PVOID *)(v8 + 71840));
     }
-    UserSessionSwitchLeaveCritWithNonPaged(v11, v10, v12);
+    UserSessionSwitchLeaveCritWithNonPaged(v10, v9, v11);
   }
   return v4;
 }

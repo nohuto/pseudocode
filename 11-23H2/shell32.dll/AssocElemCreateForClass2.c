@@ -14,7 +14,7 @@
 
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall AssocElemCreateForClass2(
-        struct _GUID *a1,
+        const struct _GUID *a1,
         const unsigned __int16 *a2,
         unsigned int a3,
         const struct _GUID *a4,

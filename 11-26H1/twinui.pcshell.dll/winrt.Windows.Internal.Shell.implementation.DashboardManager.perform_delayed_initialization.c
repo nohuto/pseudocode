@@ -34,7 +34,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   __int64 v3; // r8
   __int64 v4; // r8
   __int64 v5; // rcx
-  __int64 *v6; // rbx
+  struct IUnknown *v6; // rbx
   LSTATUS USValueW; // eax
   DashboardTaskbarSettings *v8; // rcx
   char v9[8]; // [rsp+40h] [rbp-C0h] BYREF
@@ -74,9 +74,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::Foundation::IInspectable_winrt::hstring_::TypedEventHandler_winrt::Windows::Foundation::IInspectable_winrt::hstring___lambda_d5b01ac3cd59fca883f981d906b097ab___(
     &v10,
     &v12);
-  v6 = DashboardTaskbarSettings::SubscribeToDaSettingChanged(v14, &v10);
+  v6 = (struct IUnknown *)DashboardTaskbarSettings::SubscribeToDaSettingChanged(v14, &v10);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 37, v6);
-  *((_QWORD *)this + 38) = v6[1];
+  *((struct IUnknown *)this + 38) = v6[1];
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v14);
   if ( v10 )
   {

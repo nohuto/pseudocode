@@ -29,29 +29,31 @@ __int64 __fastcall SfnDWORD(__int64 *a1, __int64 a2, __int64 a3, __int64 a4, __i
   __int64 v14; // rcx
   __int64 v15; // rcx
   int v16; // esi
-  BOOL v17; // r14d
+  _BOOL8 v17; // r14
   char v18; // bl
-  int v19; // ebx
-  __int64 v20; // rdx
-  __int64 v21; // rax
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  int v21; // ebx
+  __int64 v22; // rdx
+  __int64 v23; // rax
   __int64 result; // rax
-  __int128 v23; // [rsp+48h] [rbp-A0h]
-  __int64 v24; // [rsp+58h] [rbp-90h]
+  __int128 v25; // [rsp+48h] [rbp-A0h]
+  __int64 v26; // [rsp+58h] [rbp-90h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+60h] [rbp-88h] BYREF
-  __int64 v26; // [rsp+70h] [rbp-78h] BYREF
-  int v27; // [rsp+78h] [rbp-70h]
-  int v28; // [rsp+7Ch] [rbp-6Ch]
-  __int64 v29; // [rsp+80h] [rbp-68h]
-  __int64 v30; // [rsp+88h] [rbp-60h]
-  __int64 v31; // [rsp+90h] [rbp-58h]
-  __int64 v32; // [rsp+98h] [rbp-50h]
-  __int64 v33; // [rsp+A0h] [rbp-48h]
+  __int64 v28; // [rsp+70h] [rbp-78h] BYREF
+  int v29; // [rsp+78h] [rbp-70h]
+  int v30; // [rsp+7Ch] [rbp-6Ch]
+  __int64 v31; // [rsp+80h] [rbp-68h]
+  __int64 v32; // [rsp+88h] [rbp-60h]
+  __int64 v33; // [rsp+90h] [rbp-58h]
+  __int64 v34; // [rsp+98h] [rbp-50h]
+  __int64 v35; // [rsp+A0h] [rbp-48h]
   volatile void *Source; // [rsp+F0h] [rbp+8h] BYREF
-  int v35; // [rsp+F8h] [rbp+10h] BYREF
+  int v37; // [rsp+F8h] [rbp+10h] BYREF
 
   v8 = a2;
   Source = 0LL;
-  v35 = 0;
+  v37 = 0;
   CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
   if ( CurrentThreadWin32Thread )
   {
@@ -69,17 +71,17 @@ __int64 __fastcall SfnDWORD(__int64 *a1, __int64 a2, __int64 a3, __int64 a4, __i
   {
     v12 = 0LL;
   }
-  v28 = 0;
-  v26 = v12;
-  v27 = v8;
-  v29 = a3;
-  v30 = a4;
-  v31 = Destination;
-  v32 = a6;
+  v30 = 0;
+  v28 = v12;
+  v29 = v8;
+  v31 = a3;
+  v32 = a4;
+  v33 = Destination;
+  v34 = a6;
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a1);
   v13 = *(_QWORD *)(v11 + 528);
-  v23 = *(_OWORD *)(v13 + 64);
-  v24 = *(_QWORD *)(v13 + 80);
+  v25 = *(_OWORD *)(v13 + 64);
+  v26 = *(_QWORD *)(v13 + 80);
   *(_QWORD *)(v13 + 72) = v12;
   if ( a1 )
   {
@@ -100,15 +102,15 @@ __int64 __fastcall SfnDWORD(__int64 *a1, __int64 a2, __int64 a3, __int64 a4, __i
   }
   *(_QWORD *)(*(_QWORD *)(v11 + 528) + 80LL) = v15;
   v16 = GET_USERCRIT_DISPOSITION();
-  v17 = 1;
+  LODWORD(v17) = 1;
   if ( v16 )
   {
     v18 = *((_BYTE *)PtiCurrent() + 1796);
-    UserSessionSwitchLeaveCrit();
+    UserSessionSwitchLeaveCrit(v20, v19);
     v17 = v18 != 1;
   }
   EtwTraceBeginCallback(2LL);
-  v19 = KeUserModeCallback(2LL, (__int64)&v26, 48LL, (__int64)&Source, (__int64)&v35);
+  v21 = KeUserModeCallback(2LL, (__int64)&v28, 48LL, (__int64)&Source, (__int64)&v37);
   EtwTraceEndCallback(2LL);
   if ( v16 )
   {
@@ -121,17 +123,17 @@ __int64 __fastcall SfnDWORD(__int64 *a1, __int64 a2, __int64 a3, __int64 a4, __i
       EnterCrit(0LL, v17);
     }
   }
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v20);
-  v21 = *(_QWORD *)(v11 + 528);
-  *(_OWORD *)(v21 + 64) = v23;
-  *(_QWORD *)(v21 + 80) = v24;
-  if ( v19 < 0 || v35 != 24 )
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v22);
+  v23 = *(_QWORD *)(v11 + 528);
+  *(_OWORD *)(v23 + 64) = v25;
+  *(_QWORD *)(v23 + 80) = v26;
+  if ( v21 < 0 || v37 != 24 )
   {
     return 0LL;
   }
   Destination = 0LL;
   RtlCopyFromUser(&Destination, Source, 8uLL);
   result = Destination;
-  v33 = Destination;
+  v35 = Destination;
   return result;
 }

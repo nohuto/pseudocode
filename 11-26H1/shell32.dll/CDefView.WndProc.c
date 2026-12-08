@@ -67,7 +67,7 @@ LRESULT __fastcall CDefView::WndProc(CDefView *this, HWND a2, __int64 a3, unsign
 {
   UINT v6; // r14d
   unsigned int v8; // r13d
-  __int64 v9; // r12
+  LRESULT v9; // r12
   int v10; // eax
   HWND v11; // rcx
   __int64 SysColorBrush; // rax
@@ -146,16 +146,16 @@ LRESULT __fastcall CDefView::WndProc(CDefView *this, HWND a2, __int64 a3, unsign
               case 2:
                 CDefView::_DestroyView(this, 0);
                 IUnknown_SetSite(*((IUnknown **)this + 82), 0LL);
-                SafeRelease<IUpdatableItemSet>((__int64 *)this + 82);
+                SafeRelease<IUpdatableItemSet>((IUnknown *)this + 82);
                 IUnknown_SetSite(*((IUnknown **)this + 183), 0LL);
-                SafeRelease<IUpdatableItemSet>((__int64 *)this + 183);
+                SafeRelease<IUpdatableItemSet>((IUnknown *)this + 183);
                 if ( (*((_BYTE *)this + 888) & 8) != 0 )
                 {
                   ChangeClipboardChain(hWndRemove, *((HWND *)this + 115));
                   *((_DWORD *)this + 222) &= ~8u;
                   *((_QWORD *)this + 115) = 0LL;
                 }
-                SafeRelease<IUpdatableItemSet>((__int64 *)this + 100);
+                SafeRelease<IUpdatableItemSet>((IUnknown *)this + 100);
                 CDefView::SetAutomationObject((CDefView *)((char *)this + 24), 0LL);
                 goto LABEL_224;
               case 5:

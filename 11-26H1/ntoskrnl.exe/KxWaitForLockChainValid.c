@@ -45,7 +45,7 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KxWaitForLockChainValid(__int64 *a1)
+__int64 __fastcall KxWaitForLockChainValid(_KLOCK_QUEUE_HANDLE *a1)
 {
   unsigned int v2; // ebx
   __int64 result; // rax
@@ -63,8 +63,8 @@ __int64 __fastcall KxWaitForLockChainValid(__int64 *a1)
     {
       _mm_pause();
     }
-    result = *a1;
+    result = (__int64)a1->LockQueue.Next;
   }
-  while ( !*a1 );
+  while ( !a1->LockQueue.Next );
   return result;
 }

@@ -142,16 +142,7 @@ BOOLEAN CcCopyReadEx(
     v15 = v38;
     v8 = v46;
   }
-  v24 = CcMapAndCopyFromCache(
-          (__int64)FileObject,
-          FileOffset->QuadPart,
-          v8,
-          Wait,
-          v19,
-          &v44,
-          (v22 >> 18) & 7,
-          v15,
-          &v45);
+  v24 = CcMapAndCopyFromCache(FileObject, FileOffset->QuadPart, v8, Wait, v19, &v44, (v22 >> 18) & 7, v15, &v45);
   if ( !v24 )
   {
     __incgsdword(0x2F58u);

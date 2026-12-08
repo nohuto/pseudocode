@@ -22,7 +22,7 @@ void __fastcall VirtualDesktopSwitcherHost::InitializeXamlIsland(VirtualDesktopS
                     7,
                     (const struct winrt::Windows::Foundation::Rect *)&v3);
   this = (VirtualDesktopSwitcherHost *)((char *)this + 224);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintOpacity(
     (__int64 *)this,

@@ -58,7 +58,15 @@ void SymCryptEcDhSecretAgreementSelftest()
   {
     SymCryptFatal(1179209811LL, v6, v7, v8);
   }
-  if ( (unsigned int)SymCryptEckeySetValue((unsigned int)qword_140020440, 32, (unsigned int)eckey1, 64, 2, 2, 8448, v5) )
+  if ( (unsigned int)SymCryptEckeySetValue(
+                       (unsigned __int8 *)qword_140020440,
+                       32LL,
+                       (unsigned __int8 *)eckey1,
+                       0x40uLL,
+                       2,
+                       2,
+                       8448,
+                       v5) )
   {
     SymCryptFatal(1179209811LL, v10, v11, v12);
   }
@@ -68,7 +76,15 @@ void SymCryptEcDhSecretAgreementSelftest()
   {
     SymCryptFatal(1179209811LL, v14, v15, v16);
   }
-  if ( (unsigned int)SymCryptEckeySetValue((unsigned int)qword_1400206F0, 32, (unsigned int)eckey2, 64, 2, 2, 8448, v13) )
+  if ( (unsigned int)SymCryptEckeySetValue(
+                       (unsigned __int8 *)qword_1400206F0,
+                       32LL,
+                       (unsigned __int8 *)eckey2,
+                       0x40uLL,
+                       2,
+                       2,
+                       8448,
+                       v13) )
   {
     SymCryptFatal(1179209811LL, v18, v19, v20);
   }

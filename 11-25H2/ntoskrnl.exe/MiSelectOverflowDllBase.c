@@ -28,11 +28,7 @@ __int64 __fastcall MiSelectOverflowDllBase(__int64 a1, unsigned __int64 a2)
   signed __int8 v14; // cf
   __int64 *v15; // rbx
   __int64 v16; // rbx
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  $782CF2A81CAEA01CE164638178FA3227 *v21; // rcx
-  unsigned int v23; // ecx
+  unsigned int v19; // ecx
 
   v3 = ((*(_DWORD *)(a1 + 8) << 12) + 0xFFFF) & 0xFFFF0000;
   v4 = (unsigned int)v3;
@@ -81,22 +77,19 @@ __int64 __fastcall MiSelectOverflowDllBase(__int64 a1, unsigned __int64 a2)
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2D8A8);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140E2D8A8);
-    if ( CurrentThread->SpecialApcDisable++ == -1 )
+    if ( CurrentThread->SpecialApcDisable++ == -1
+      && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      v21 = &CurrentThread->152;
-      if ( ($782CF2A81CAEA01CE164638178FA3227 *)v21->ApcState.ApcListHead[0].Flink != v21 )
-      {
-        KiCheckForKernelApcDelivery(v21, v17, v18, v19);
-      }
+      KiCheckForKernelApcDelivery();
     }
     return v16;
   }
-  v23 = (unsigned __int8)ExGenRandom(1) << 16;
+  v19 = (unsigned __int8)ExGenRandom(1) << 16;
   if ( a2 >= 0x1010000
     && (!(_DWORD)v3 || (unsigned int)v3 + a2 - 1 >= a2)
     && a2 + ((v3 - 1) & -(__int64)((_DWORD)v3 != 0)) <= 0x7FFFFFFEFFFFLL )
   {
-    return a2 - v23;
+    return a2 - v19;
   }
-  return v23 + 0x10000LL;
+  return v19 + 0x10000LL;
 }

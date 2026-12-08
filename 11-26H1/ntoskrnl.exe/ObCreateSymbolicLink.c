@@ -44,7 +44,7 @@ __int64 __fastcall ObCreateSymbolicLink(__int64 *a1, int a2, _QWORD *a3, __int64
   _QWORD *v29; // [rsp+70h] [rbp-D8h]
   __int64 v30; // [rsp+78h] [rbp-D0h] BYREF
   __int64 *v31; // [rsp+80h] [rbp-C8h]
-  volatile void *v32; // [rsp+88h] [rbp-C0h]
+  _QWORD *v32; // [rsp+88h] [rbp-C0h]
   __int64 v33; // [rsp+90h] [rbp-B8h]
   struct _EVENT_DATA_DESCRIPTOR v34[6]; // [rsp+A0h] [rbp-A8h] BYREF
 

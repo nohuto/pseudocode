@@ -33,7 +33,7 @@
 NTSTATUS NtSetSystemTime(PLARGE_INTEGER SystemTime, PLARGE_INTEGER PreviousTime)
 {
   _QWORD *CurrentServerSiloGlobals; // rsi
-  char PreviousMode; // bl
+  KPROCESSOR_MODE PreviousMode; // bl
   NTSTATUS v7; // ebx
   unsigned __int8 v8; // di
   LARGE_INTEGER v9; // rax

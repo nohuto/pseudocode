@@ -27,10 +27,10 @@ void __fastcall KiProcessPendingForegroundBoosts(
   __int64 *v10; // rdi
   __int64 v11; // rdi
   unsigned int v12; // esi
-  __int64 v13; // [rsp+20h] [rbp-38h] BYREF
+  struct _SINGLE_LIST_ENTRY v13; // [rsp+20h] [rbp-38h] BYREF
   __int128 v14; // [rsp+28h] [rbp-30h] BYREF
 
-  v13 = 0LL;
+  v13.Next = 0LL;
   v4 = 0LL;
   v14 = 0LL;
   KxAcquireSpinLock(&qword_140F23118);
@@ -86,7 +86,7 @@ void __fastcall KiProcessPendingForegroundBoosts(
       }
       while ( *(_QWORD *)(v11 + 64) );
     }
-    KiApplyForegroundBoostThread(v11, &v13);
+    KiApplyForegroundBoostThread(v11, (__int64 *)&v13);
     *(_QWORD *)(v11 + 64) = 0LL;
     _InterlockedAdd16((volatile signed __int16 *)(v11 + 868), 0xFFFFu);
   }

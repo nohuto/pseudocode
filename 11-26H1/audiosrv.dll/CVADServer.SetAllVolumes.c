@@ -20,15 +20,11 @@ __int64 __fastcall CVADServer::SetAllVolumes(_RTL_CRITICAL_SECTION *this, unsign
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v16; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x12u,
-      (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, this);
   }
   v8 = this + 5;
   EnterCriticalSection(this + 5);

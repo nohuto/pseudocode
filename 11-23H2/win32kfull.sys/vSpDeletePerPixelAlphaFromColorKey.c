@@ -46,7 +46,7 @@ void __fastcall vSpDeletePerPixelAlphaFromColorKey(struct _SURFOBJ *a1, int a2, 
     v22 = cy;
     if ( a3 )
     {
-      ERECTL::operator*=((int *)&v20, &a3->left);
+      ERECTL::operator*=((int *)&v20, (XLATEOBJ *)a3);
       cy = v22;
       cx = v21;
       v11 = HIDWORD(v20);

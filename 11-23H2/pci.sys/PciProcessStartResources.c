@@ -10,18 +10,18 @@
  *     PciProcessInterruptDescriptor
  */
 
-__int64 __fastcall PciProcessStartResources(__int64 a1, _DWORD *a2, __int64 a3, char *a4, void *a5)
+__int64 __fastcall PciProcessStartResources(__int64 a1, PCM_RESOURCE_LIST a2, __int64 a3, char *a4, void *a5)
 {
   unsigned int v6; // r12d
   _QWORD *v7; // rbp
-  __int64 v8; // rdx
-  unsigned __int8 *v9; // rdi
-  _BYTE *v10; // rbx
+  __int64 Count; // rdx
+  _CM_PARTIAL_RESOURCE_DESCRIPTOR *PartialDescriptors; // rdi
+  _CM_PARTIAL_RESOURCE_DESCRIPTOR *v10; // rbx
   char *v11; // r13
   __int64 v12; // r14
-  unsigned int v13; // r15d
+  unsigned int i; // r15d
   int v14; // ebx
-  unsigned int v15; // eax
+  unsigned int Type; // eax
   __int64 v16; // r9
   const signed __int16 *v17; // rcx
   char *v18; // r8
@@ -45,66 +45,63 @@ __int64 __fastcall PciProcessStartResources(__int64 a1, _DWORD *a2, __int64 a3, 
   }
   v7 = a5;
   memset(a5, 0, 0x68uLL);
-  if ( *a2 != 1 )
+  if ( a2->Count != 1 )
   {
     return 3221225485LL;
   }
-  v8 = (unsigned int)a2[4];
-  v9 = (unsigned __int8 *)(a2 + 5);
-  v10 = a2 + 5;
+  Count = a2->List[0].PartialResourceList.Count;
+  PartialDescriptors = a2->List[0].PartialResourceList.PartialDescriptors;
+  v10 = a2->List[0].PartialResourceList.PartialDescriptors;
   v11 = 0LL;
   v27 = 0LL;
   v12 = 0LL;
-  v13 = 0;
-  if ( a2 + 5 < &a2[5 * v8 + 5] )
+  for ( i = 0; v10 < &a2->List[0].PartialResourceList.PartialDescriptors[Count]; ++v10 )
   {
-    do
+    if ( v10->Type == 2 )
     {
-      if ( *v10 == 2 )
+      if ( !v11 )
       {
-        if ( !v11 )
+        InterruptConnectionData = PciGetInterruptConnectionData(a1, &v27);
+        v11 = v27;
+        v20 = InterruptConnectionData;
+        if ( InterruptConnectionData < 0 )
         {
-          InterruptConnectionData = PciGetInterruptConnectionData(a1, &v27);
-          v11 = v27;
-          v20 = InterruptConnectionData;
-          if ( InterruptConnectionData < 0 )
-          {
-            goto LABEL_36;
-          }
-          v7 = a5;
-        }
-        v20 = PciProcessInterruptDescriptor(a1, v11, (__int64)v10, v13, (__int64)v7);
-        if ( v20 < 0 )
-        {
-LABEL_36:
-          v24 = a5;
-          if ( *(_DWORD *)a5 == 3 )
-          {
-            v25 = (void *)*((_QWORD *)a5 + 2);
-            if ( v25 )
-            {
-              MmUnmapIoSpace(v25, v6);
-              v24[2] = 0LL;
-            }
-          }
-          goto LABEL_21;
+          goto LABEL_36;
         }
         v7 = a5;
-        ++v13;
       }
-      v8 = (unsigned int)a2[4];
-      v10 += 20;
+      v20 = PciProcessInterruptDescriptor(a1, v11, (__int64)v10, i, (__int64)v7);
+      if ( v20 < 0 )
+      {
+LABEL_36:
+        v24 = a5;
+        if ( *(_DWORD *)a5 == 3 )
+        {
+          v25 = (void *)*((_QWORD *)a5 + 2);
+          if ( v25 )
+          {
+            MmUnmapIoSpace(v25, v6);
+            v24[2] = 0LL;
+          }
+        }
+        goto LABEL_21;
+      }
+      v7 = a5;
+      ++i;
     }
-    while ( v10 < (_BYTE *)&a2[5 * v8 + 5] );
+    Count = a2->List[0].PartialResourceList.Count;
   }
-  if ( v9 < (unsigned __int8 *)&a2[5 * (unsigned int)v8 + 5] )
+  if ( PartialDescriptors < &a2->List[0].PartialResourceList.PartialDescriptors[(unsigned int)Count] )
   {
     v14 = 139;
     v28 -= (__int64)a2;
     do
     {
-      v15 = *v9;
-      if ( (unsigned __int8)v15 <= 7u && _bittest(&v14, v15) && !PciIsVgaResource((char *)v9) && (unsigned int)v12 < 0xD )
+      Type = PartialDescriptors->Type;
+      if ( (unsigned __int8)Type <= 7u
+        && _bittest(&v14, Type)
+        && !PciIsVgaResource((char *)PartialDescriptors)
+        && (unsigned int)v12 < 0xD )
       {
         v17 = (const signed __int16 *)(32LL * (unsigned int)v12 + a1 + 492);
         while ( !*((_BYTE *)v17 - 3) || _bittest16(v17, 0xCu) )
@@ -118,16 +115,20 @@ LABEL_36:
         }
         v18 = v29;
         v19 = 5 * v12;
-        *(_OWORD *)&v29[4 * v19] = *(_OWORD *)v9;
-        *(_DWORD *)&v18[4 * v19 + 16] = *((_DWORD *)v9 + 4);
-        if ( !*((_DWORD *)v9 + 3) )
+        *(_OWORD *)&v29[4 * v19] = *(_OWORD *)&PartialDescriptors->Type;
+        *(_DWORD *)&v18[4 * v19 + 16] = *((_DWORD *)&PartialDescriptors->u.Memory48 + 3);
+        if ( !PartialDescriptors->u.Generic.Length )
         {
           v18[20 * v12] = 0;
         }
         if ( *(_DWORD *)v7 == 3 && *((unsigned __int8 *)v7 + 8) == (_DWORD)v12 )
         {
           v6 = 16 * *(_DWORD *)(a1 + 1044);
-          v23 = MmMapIoSpaceEx((PHYSICAL_ADDRESS)(*(_QWORD *)&v9[v16 + 4] + *((unsigned int *)v7 + 3)), v6, 0x204u);
+          v23 = MmMapIoSpaceEx(
+                  (PHYSICAL_ADDRESS)(*(__int64 *)((char *)&PartialDescriptors->u.Generic.Start.QuadPart + v16)
+                                   + *((unsigned int *)v7 + 3)),
+                  v6,
+                  0x204u);
           v7[2] = v23;
           if ( !v23 )
           {
@@ -138,9 +139,9 @@ LABEL_36:
         v12 = (unsigned int)(v12 + 1);
       }
 LABEL_19:
-      v9 += 20;
+      ++PartialDescriptors;
     }
-    while ( v9 < (unsigned __int8 *)&a2[5 * a2[4] + 5] );
+    while ( PartialDescriptors < &a2->List[0].PartialResourceList.PartialDescriptors[a2->List[0].PartialResourceList.Count] );
   }
   v20 = 0;
 LABEL_21:

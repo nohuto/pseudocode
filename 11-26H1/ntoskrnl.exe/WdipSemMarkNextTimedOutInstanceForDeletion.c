@@ -70,7 +70,7 @@ __int64 __fastcall WdipSemMarkNextTimedOutInstanceForDeletion(
   if ( (qword_140F04BB8 & 2) != 0
     || v11 != _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140F04BB8, v12, qword_140F04BB8) )
   {
-    ExfReleasePushLock(&qword_140F04BB8);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&qword_140F04BB8);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140F04BB8);
   KeLeaveCriticalRegion();

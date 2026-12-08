@@ -42,7 +42,7 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::GetSortedAppList(RTL
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0xEA,
-          (unsigned int)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
+          (__int64)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
           v8);
         v2 = a2;
         goto LABEL_9;

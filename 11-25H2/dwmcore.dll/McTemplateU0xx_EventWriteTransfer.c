@@ -32,18 +32,18 @@ ULONG McTemplateU0xx_EventWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, 
   va_list v7; // [rsp+50h] [rbp-28h]
   int v8; // [rsp+58h] [rbp-20h]
   int v9; // [rsp+5Ch] [rbp-1Ch]
-  va_list va; // [rsp+90h] [rbp+18h]
-  __int64 v11; // [rsp+90h] [rbp+18h] BYREF
+  __int64 v10; // [rsp+90h] [rbp+18h] BYREF
   va_list va1; // [rsp+98h] [rbp+20h] BYREF
+  va_list va; // [rsp+90h] [rbp+18h]
 
   va_start(va1, a2);
   va_start(va, a2);
-  v11 = va_arg(va1, _QWORD);
+  v10 = va_arg(va1, _QWORD);
   va_copy(v4, va);
   v6 = 0;
   v5 = 8;
   va_copy(v7, va1);
   v9 = 0;
   v8 = 8;
-  return McGenEventWrite_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, a2, v11, 3u, &v3);
+  return McGenEventWrite_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, a2, v10, 3u, &v3);
 }

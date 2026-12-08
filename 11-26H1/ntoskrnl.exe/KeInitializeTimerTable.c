@@ -12,18 +12,18 @@
  *     KiInitializeTimer2Data
  */
 
-__int64 __fastcall KeInitializeTimerTable(__int64 a1)
+__int64 __fastcall KeInitializeTimerTable(struct _KPRCB *a1)
 {
   unsigned int i; // edx
   unsigned __int64 v3; // rax
-  unsigned __int64 v4; // r11
+  char *v4; // r11
   __int64 v5; // r8
   __int64 v6; // rcx
   __int64 v8; // rdi
   PVOID Pool2; // rdx
   __int64 v10; // rcx
 
-  if ( !*(_DWORD *)(a1 + 36) )
+  if ( !a1->Number )
   {
     if ( KiSerializeTimerExpiration )
     {
@@ -34,14 +34,14 @@ __int64 __fastcall KeInitializeTimerTable(__int64 a1)
     }
     else
     {
-      KiSerializeTimerExpiration = (unsigned __int8)guard_dispatch_icall_no_overrides(a1) != 0;
+      KiSerializeTimerExpiration = (unsigned __int8)guard_dispatch_icall_no_overrides((__int64)a1) != 0;
     }
     KiInitializeTimer2Data();
   }
-  if ( !KiPendingTimerBitmaps[2 * *(unsigned __int8 *)(a1 + 208) + 1] )
+  if ( !KiPendingTimerBitmaps[2 * a1->Group + 1] )
   {
     v8 = 0x4000LL;
-    if ( *(_BYTE *)(a1 + 208) )
+    if ( a1->Group )
     {
       if ( KiSerializeTimerExpiration )
       {
@@ -64,33 +64,33 @@ __int64 __fastcall KeInitializeTimerTable(__int64 a1)
         v8 = 32LL;
       }
     }
-    v10 = 2LL * *(unsigned __int8 *)(a1 + 208);
+    v10 = 2LL * a1->Group;
     KiPendingTimerBitmaps[v10] = 8 * v8;
     KiPendingTimerBitmaps[v10 + 1] = (__int64)Pool2;
   }
-  *(_DWORD *)(a1 + 14656) = SharedUserData.TickCount.LowPart;
-  KeInitializeDpc((PRKDPC)(a1 + 33904), (PKDEFERRED_ROUTINE)KiTimerExpirationDpc, 0LL);
-  if ( !*(_QWORD *)(a1 + 33960) )
+  a1->LastTick = SharedUserData.TickCount.LowPart;
+  KeInitializeDpc(&a1->TimerExpirationDpc, (PKDEFERRED_ROUTINE)KiTimerExpirationDpc, 0LL);
+  if ( !a1->TimerExpirationDpc.DpcData )
   {
-    *(_WORD *)(a1 + 33906) = *(_DWORD *)(a1 + 36) + 2048;
+    a1->TimerExpirationDpc.Number = a1->Number + 2048;
   }
   for ( i = 0; i < 2; ++i )
   {
     v3 = (unsigned __int64)i << 13;
-    v4 = v3 + a1 + 17288;
+    v4 = (char *)&a1->TimerTable.TimerEntries[0][0].Entry + v3;
     v5 = 0LL;
     do
     {
       v6 = v5++;
       v6 *= 32LL;
-      *(_QWORD *)(v3 + a1 + v6 + 17280) = 0LL;
-      *(_QWORD *)(v3 + a1 + v6 + 17296) = v6 + v4;
-      *(_QWORD *)(v3 + a1 + v6 + 17288) = v6 + v4;
-      *(_DWORD *)(v3 + a1 + v6 + 17308) = -1;
-      *(_DWORD *)(v6 + v3 + a1 + 17304) = 0;
+      *(unsigned __int64 *)((char *)&a1->TimerTable.TimerEntries[0][0].Lock + v3 + v6) = 0LL;
+      *(struct _LIST_ENTRY **)((char *)&a1->TimerTable.TimerEntries[0][0].Entry.Blink + v3 + v6) = (struct _LIST_ENTRY *)&v4[v6];
+      *(struct _LIST_ENTRY **)((char *)&a1->TimerTable.TimerEntries[0][0].Entry.Flink + v3 + v6) = (struct _LIST_ENTRY *)&v4[v6];
+      *(unsigned int *)((char *)&a1->TimerTable.TimerEntries[0][0].Time.HighPart + v3 + v6) = -1;
+      *(unsigned int *)((char *)&a1->TimerTable.TimerEntries[0][0].Time.LowPart + v3 + v6) = 0;
     }
     while ( v5 != 256 );
   }
-  KiInitializeForceIdle(a1);
+  KiInitializeForceIdle((__int64)a1);
   return 0LL;
 }

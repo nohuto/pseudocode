@@ -14,7 +14,7 @@
 char __fastcall NtfsRestartDeleteSimpleRoot(__int64 a1, unsigned __int16 *a2, __int64 a3, unsigned __int64 a4, char a5)
 {
   __int64 v5; // rbx
-  __int64 v7; // rdi
+  unsigned __int64 v7; // rdi
   __int64 v10; // rcx
   int v11; // r8d
   unsigned int v12; // r15d

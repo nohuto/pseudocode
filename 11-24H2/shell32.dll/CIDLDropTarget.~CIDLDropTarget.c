@@ -16,5 +16,5 @@ void __fastcall CIDLDropTarget::~CIDLDropTarget(CIDLDropTarget *this)
   *((_QWORD *)this + 1) = &CIDLDropTarget::`vftable'{for `CObjectWithSite'};
   ILFree(*((LPITEMIDLIST *)this + 5));
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
 }

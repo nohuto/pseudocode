@@ -8,7 +8,7 @@
  *     NdisConvertNtStatusToNdisStatus
  */
 
-__int64 __fastcall ndisRegisterCommonOpenTriageData(__int64 a1, __int64 a2, TriageData *a3)
+__int64 __fastcall ndisRegisterCommonOpenTriageData(struct _NDIS_OPEN_BLOCK *a1, __int64 a2, TriageData *a3)
 {
   int v3; // eax
   int v5; // [rsp+20h] [rbp-29h] BYREF
@@ -40,6 +40,6 @@ __int64 __fastcall ndisRegisterCommonOpenTriageData(__int64 a1, __int64 a2, Tria
   v15 = 1;
   v17 = 1;
   v18 = EmbeddedPointerDataCollector<_NDIS_COMMON_OPEN_BLOCK,NDIS_BIND_PROTOCOL_LINK *,856>::AddTriageBlocks;
-  v3 = ObjectTriageData<_NDIS_COMMON_OPEN_BLOCK>::Make((_LIST_ENTRY *)a1, (__int64)&v5, a3, (TriageData **)(a1 + 1024));
+  v3 = ObjectTriageData<_NDIS_COMMON_OPEN_BLOCK>::Make((_LIST_ENTRY *)a1, (__int64)&v5, a3, &a1->Triage);
   return NdisConvertNtStatusToNdisStatus(v3);
 }

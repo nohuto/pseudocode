@@ -17,7 +17,7 @@
 NTSTATUS LdrAddRefDll(ULONG Flags, PVOID DllHandle)
 {
   char v3; // si
-  char *v4; // rdi
+  _LDR_DATA_TABLE_ENTRY *v4; // rdi
   unsigned __int64 Root; // rcx
   __int64 v6; // rdx
   unsigned __int64 v7; // rax
@@ -35,7 +35,7 @@ NTSTATUS LdrAddRefDll(ULONG Flags, PVOID DllHandle)
   }
   if ( DllHandle == LdrpSystemDllBase )
   {
-    v4 = (char *)LdrpNtDllDataTableEntry;
+    v4 = (_LDR_DATA_TABLE_ENTRY *)LdrpNtDllDataTableEntry;
     goto LABEL_17;
   }
   v4 = 0LL;
@@ -80,7 +80,7 @@ LABEL_14:
     goto LABEL_15;
   }
   v6 = *(_QWORD *)(Root - 48);
-  v4 = (char *)(Root - 200);
+  v4 = (_LDR_DATA_TABLE_ENTRY *)(Root - 200);
   if ( *(_DWORD *)(v6 + 24) != -1 && (*(_DWORD *)(*(_QWORD *)v6 - 56LL) & 0x20) == 0 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(Root + 76));
@@ -94,13 +94,13 @@ LABEL_17:
   }
   if ( (v3 & 1) != 0 )
   {
-    Count = LdrpPinModule((__int64)v4);
+    Count = LdrpPinModule(v4);
   }
   else
   {
     Count = LdrpIncrementModuleLoadCount((__int64)v4);
   }
   v9 = Count;
-  LdrpDereferenceModule(v4);
+  LdrpDereferenceModule((char *)v4);
   return v9;
 }

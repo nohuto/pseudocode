@@ -20,7 +20,7 @@ void __fastcall WPP_IFR_SF_sd(
   const char *v7; // rbx
   __int64 v8; // rdi
   __int64 v12; // rsi
-  int v13; // eax
+  unsigned int v13; // eax
   unsigned __int64 v14; // r11
   __int64 v15; // rax
   __int64 v16; // rcx
@@ -30,11 +30,11 @@ void __fastcall WPP_IFR_SF_sd(
   v7 = _a2;
   v8 = -1LL;
   v12 = 5LL;
-  v13 = *(&WPP_GLOBAL_WDF_Control.Characteristics + 16 * ((unsigned __int64)id >> 16) + (((id - 1) >> 5) & 0x7FF));
-  if ( _bittest(&v13, (id - 1) & 0x1F) )
+  v13 = WPP_GLOBAL_WDF_Control[(unsigned __int64)id >> 16].Control.Flags[((id - 1) >> 5) & 0x7FF];
+  if ( _bittest((const int *)&v13, (id - 1) & 0x1F) )
   {
     v14 = (unsigned __int64)id >> 16 << 6;
-    if ( *((_BYTE *)&WPP_GLOBAL_WDF_Control.Flags + v14 + 1) >= 2u )
+    if ( *(&WPP_GLOBAL_WDF_Control[0].Control.Level + v14) >= 2u )
     {
       if ( _a2 )
       {
@@ -56,7 +56,7 @@ void __fastcall WPP_IFR_SF_sd(
         v17 = "NULL";
       }
       FxWmiTraceMessage(
-        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control.CurrentIrp + v14),
+        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control[0].Control.Logger + v14),
         43LL,
         _a1,
         traceGuid,

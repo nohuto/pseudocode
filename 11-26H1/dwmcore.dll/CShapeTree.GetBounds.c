@@ -8,14 +8,14 @@
  *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
  */
 
-__int64 __fastcall CShapeTree::GetBounds(__int64 a1, float *a2, float *a3)
+__int64 __fastcall CShapeTree::GetBounds(__int64 a1, struct D2D_SIZE_F *a2, float *a3)
 {
   unsigned __int32 v6; // esi
-  __int64 v7; // xmm0_8
+  struct D2D_SIZE_F v7; // xmm0_8
   signed __int32 v8; // eax
   float v9; // xmm1_4
-  float v10; // xmm2_4
-  float v11; // xmm5_4
+  float width; // xmm2_4
+  float height; // xmm5_4
   float v12; // xmm4_4
   float v13; // xmm3_4
   float v14; // xmm0_4
@@ -28,12 +28,12 @@ __int64 __fastcall CShapeTree::GetBounds(__int64 a1, float *a2, float *a3)
   int v22; // [rsp+58h] [rbp-28h]
   __int64 v23; // [rsp+5Ch] [rbp-24h]
   int v24; // [rsp+64h] [rbp-1Ch]
-  __int64 v25; // [rsp+68h] [rbp-18h]
+  struct D2D_SIZE_F v25; // [rsp+68h] [rbp-18h]
 
   v6 = 0;
   if ( *(_BYTE *)(a1 + 96) )
   {
-    v7 = *(_QWORD *)a2;
+    v7 = *a2;
     v23 = 0LL;
     v21 = 0LL;
     v24 = 0;
@@ -62,8 +62,8 @@ __int64 __fastcall CShapeTree::GetBounds(__int64 a1, float *a2, float *a3)
     goto LABEL_18;
   }
   v9 = *a3;
-  v10 = *a2;
-  v11 = a2[1];
+  width = a2->width;
+  height = a2->height;
   if ( *a3 < 0.0 )
   {
     *a3 = 0.0;
@@ -76,16 +76,16 @@ __int64 __fastcall CShapeTree::GetBounds(__int64 a1, float *a2, float *a3)
     v12 = 0.0;
   }
   v13 = a3[2];
-  if ( v13 > v10 )
+  if ( v13 > width )
   {
-    a3[2] = v10;
-    v13 = v10;
+    a3[2] = width;
+    v13 = width;
   }
   v14 = a3[3];
-  if ( v14 > v11 )
+  if ( v14 > height )
   {
-    a3[3] = v11;
-    v14 = v11;
+    a3[3] = height;
+    v14 = height;
   }
   if ( v13 <= v9 || v14 <= v12 )
   {

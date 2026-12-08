@@ -18,15 +18,15 @@ __int64 __fastcall CAutoDestItemsList::v_AddItemToDestItemCollection(CAutoDestIt
 {
   const char *v4; // r9
   __int64 result; // rax
-  struct IShellItem2 *v6; // [rsp+20h] [rbp-28h] BYREF
+  struct IShellItem v6; // [rsp+20h] [rbp-28h] BYREF
   __int64 v7; // [rsp+28h] [rbp-20h] BYREF
   int v8; // [rsp+30h] [rbp-18h]
   __int64 v9; // [rsp+34h] [rbp-14h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v11; // [rsp+50h] [rbp+8h] BYREF
 
-  v6 = a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v6);
+  v6.lpVtbl = (struct IShellItemVtbl *)a2;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v6);
   try
   {
     v7 = 0LL;

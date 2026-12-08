@@ -8,6 +8,6 @@
 
 __int64 __fastcall CFilePickerController::SetSaveResult(CFilePickerController *this, struct IShellItem *a2)
 {
-  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 35, (__int64)a2);
+  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 35, a2);
   return 0LL;
 }

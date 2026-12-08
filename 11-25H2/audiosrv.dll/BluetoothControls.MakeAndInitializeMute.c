@@ -28,11 +28,11 @@ __int64 __fastcall BluetoothControls::MakeAndInitializeMute(
   volatile int *v15; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
   struct IMMDevice *v17; // [rsp+78h] [rbp+38h] BYREF
-  unsigned __int16 *v18; // [rsp+80h] [rbp+40h] BYREF
+  struct IMMDevice *v18; // [rsp+80h] [rbp+40h] BYREF
   struct IControlChangeNotify *v19; // [rsp+88h] [rbp+48h] BYREF
 
   v19 = a4;
-  v18 = (unsigned __int16 *)a3;
+  v18 = a3;
   v17 = a2;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_50650673>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_50650673>::GetImpl'::`2'::impl) )
   {
@@ -97,6 +97,6 @@ LABEL_4:
   return Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothMute,IMuteControlHandler,IMMDevice * &,unsigned short const * &,IControlChangeNotify * &>(
            this,
            &v17,
-           &v18,
+           (unsigned __int16 **)&v18,
            (__int64 *)&v19);
 }

@@ -9,29 +9,29 @@
  *     IopQueueThreadIrp
  */
 
-char __fastcall IopQueueIrpForServiceTail(__int64 a1, __int64 a2, char a3)
+char __fastcall IopQueueIrpForServiceTail(PIRP a1, struct _FILE_OBJECT *a2, char a3)
 {
-  int v5; // edx
+  ULONG Flags; // edx
   int v6; // ecx
   char v7; // r8
   char result; // al
 
-  v5 = *(_DWORD *)(a1 + 16);
-  v6 = v5 & 0x200000;
-  if ( (a3 || *(_QWORD *)(a1 + 88)) && !v6 )
+  Flags = a1->Flags;
+  v6 = Flags & 0x200000;
+  if ( (a3 || a1->Overlay.AllocationSize.QuadPart) && !v6 )
   {
-    if ( (*(_DWORD *)(a2 + 80) & 2) != 0 )
+    if ( (a2->Flags & 2) != 0 )
     {
-      *(_BYTE *)(a1 + 71) |= 2u;
+      a1->AllocationFlags |= 2u;
     }
-    return IopQueueThreadIrp(a1);
+    return IopQueueThreadIrp((__int64)a1);
   }
   if ( v6 )
   {
     v7 = 0;
     goto LABEL_10;
   }
-  if ( *(_QWORD *)(a1 + 96) && !*(_QWORD *)(a1 + 80) && *(_QWORD *)(a2 + 176) )
+  if ( a1->Overlay.AsynchronousParameters.UserApcContext && !a1->UserEvent && a2->CompletionContext )
   {
     v7 = 1;
 LABEL_10:
@@ -40,24 +40,24 @@ LABEL_10:
     {
       return result;
     }
-    return IopQueueThreadIrp(a1);
+    return IopQueueThreadIrp((__int64)a1);
   }
-  if ( (v5 & 0x10) != 0 )
+  if ( (Flags & 0x10) != 0 )
   {
-    return IopQueueThreadIrp(a1);
+    return IopQueueThreadIrp((__int64)a1);
   }
-  if ( *(_QWORD *)(a2 + 176) )
+  if ( a2->CompletionContext )
   {
-    return IopQueueThreadIrp(a1);
+    return IopQueueThreadIrp((__int64)a1);
   }
-  if ( !*(_QWORD *)(a2 + 208) )
+  if ( !a2->FileObjectExtension )
   {
-    return IopQueueThreadIrp(a1);
+    return IopQueueThreadIrp((__int64)a1);
   }
   result = IopIsIosbInLockedRange(a2, a1);
   if ( !result )
   {
-    return IopQueueThreadIrp(a1);
+    return IopQueueThreadIrp((__int64)a1);
   }
   return result;
 }

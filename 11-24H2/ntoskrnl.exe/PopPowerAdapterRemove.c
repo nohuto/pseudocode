@@ -48,6 +48,6 @@ void __fastcall PopPowerAdapterRemove(__int64 a1)
         &v4);
     }
     PopBatteryQueueWork(8u);
-    PopReleaseRwLock((signed __int64 *)&PopCB);
+    PopReleaseRwLock((UNICODE_STRING *)&PopCB);
   }
 }

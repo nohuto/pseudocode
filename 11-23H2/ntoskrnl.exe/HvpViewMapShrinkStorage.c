@@ -19,10 +19,10 @@ struct _PRIVILEGE_SET *__fastcall HvpViewMapShrinkStorage(ULONG_PTR a1, int a2)
   struct _PRIVILEGE_SET *p_Privileges; // rbx
   __int64 v5; // r8
   ULONG_PTR v7; // rdi
-  unsigned __int64 v8; // rbx
-  unsigned __int64 v9; // rax
+  ULONG_PTR v8; // rbx
+  ULONG_PTR v9; // rax
   __int64 v10; // r14
-  unsigned __int64 *Luid; // rax
+  ULONG_PTR *Luid; // rax
   __int64 v12; // rax
   void *v13; // r8
   __int64 v14; // rax
@@ -74,7 +74,7 @@ struct _PRIVILEGE_SET *__fastcall HvpViewMapShrinkStorage(ULONG_PTR a1, int a2)
       if ( *(_QWORD *)(v8 + 40) == *(_QWORD *)(v8 + 48) )
       {
         RtlRbRemoveNode((PRTL_RB_TREE)v7, (PRTL_BALANCED_NODE)v8);
-        Luid = (unsigned __int64 *)Privileges.Privilege[0].Luid;
+        Luid = (ULONG_PTR *)Privileges.Privilege[0].Luid;
         if ( **(struct _PRIVILEGE_SET ***)&Privileges.Privilege[0].Luid != &Privileges )
         {
           goto LABEL_22;

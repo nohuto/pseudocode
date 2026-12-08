@@ -25,7 +25,7 @@ __int64 __fastcall CAPOWrapperClient::IsOutputFormatSupported(
     *((const struct _tlgProvider_t **)v8 + 1),
     "SystemEffect_IsOutputFormatSupported",
     (const char *)this + 124);
-  LODWORD(this) = CAPOWrapperClient::IsAudioFormatSupported((__int64)this - 8, 1LL, (__int64)a2, (__int64)a3, a4);
+  LODWORD(this) = CAPOWrapperClient::IsAudioFormatSupported((__int64)this - 8, 1LL, a2, a3, a4);
   CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
   return (unsigned int)this;
 }

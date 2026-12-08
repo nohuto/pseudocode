@@ -31,7 +31,7 @@ void __fastcall CMenuAgent::Reset(CMenuAgent *this, void *a2)
     SendMessageW(qword_18072AAB8, 0x1403u, 0LL, 0LL);
     qword_18072AAB8 = 0LL;
     hWnd = 0LL;
-    SafeRelease<IUpdatableItemSet>(&qword_18072AAD0);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&qword_18072AAD0);
     SafeRelease<CTrackPopupBar>((CBaseBar **)&qword_18072AAC8);
     if ( g_menuagent )
     {

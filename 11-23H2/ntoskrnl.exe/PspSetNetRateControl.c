@@ -74,7 +74,7 @@ __int64 __fastcall PspSetNetRateControl(void *Src, size_t Size, _QWORD *Object)
       BYTE4(v20) = BYTE12(v21);
     }
     CurrentThread = KeGetCurrentThread();
-    PspLockRootJobExclusive((__int64)Object, (__int64)CurrentThread, &v16);
+    PspLockRootJobExclusive((__int64)Object, CurrentThread, &v16);
     PspLockJobConditionally((__int64)Object, &v16);
     v10 = *((_DWORD *)Object + 384);
     v11 = v10 & 0x2000000;
@@ -160,7 +160,7 @@ LABEL_39:
     {
 LABEL_42:
       PspUnlockJobConditionally((__int64)Object, &v16);
-      PspUnlockJob(v16, (__int64)CurrentThread);
+      PspUnlockJob(v16, CurrentThread);
       return (unsigned int)v5;
     }
 LABEL_40:

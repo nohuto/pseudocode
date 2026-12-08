@@ -11,9 +11,9 @@
  *     <none>
  */
 
-__int64 __fastcall KeSelectIdealProcessor(__int64 a1, _WORD *a2, __int64 a3, unsigned int a4)
+__int64 __fastcall KeSelectIdealProcessor(_GROUP_AFFINITY *a1, _WORD *a2, __int64 a3, unsigned int a4)
 {
-  __int64 v4; // r10
+  unsigned __int64 Mask; // r10
   __int64 *v7; // rbx
   unsigned __int16 v9; // r8
   unsigned int i; // ecx
@@ -26,27 +26,27 @@ __int64 __fastcall KeSelectIdealProcessor(__int64 a1, _WORD *a2, __int64 a3, uns
   __int64 j; // rcx
   __int64 k; // rcx
   __int64 v19; // rdx
-  __int64 v20; // rax
+  __int64 Group; // rax
   int v21; // edx
   __int64 v23; // rax
   __int64 v24; // rcx
   __int64 v25; // rax
   unsigned __int64 v26; // rcx
 
-  v4 = *(_QWORD *)a1;
-  v7 = &KiGroupBlock[4 * *(unsigned __int16 *)(a1 + 8)];
-  if ( (*(_QWORD *)a1 & ~v7[3]) != 0 )
+  Mask = a1->Mask;
+  v7 = &KiGroupBlock[4 * a1->Group];
+  if ( (a1->Mask & ~v7[3]) != 0 )
   {
-    v4 = *(_QWORD *)a1 & ~v7[3];
+    Mask = a1->Mask & ~v7[3];
   }
   v9 = 0;
   if ( a3 && (KiCacheAwareScheduling & 4) != 0 )
   {
     for ( i = 0; i < a4; ++i )
     {
-      if ( (*(_QWORD *)(a3 + 8LL * i) & v4) != 0 )
+      if ( (*(_QWORD *)(a3 + 8LL * i) & Mask) != 0 )
       {
-        v4 &= *(_QWORD *)(a3 + 8LL * i);
+        Mask &= *(_QWORD *)(a3 + 8LL * i);
         break;
       }
     }
@@ -67,7 +67,7 @@ __int64 __fastcall KeSelectIdealProcessor(__int64 a1, _WORD *a2, __int64 a3, uns
     v16 |= v15;
     v15 *= 2LL;
   }
-  for ( k = ~(v14 | (v14 - 1)) & j; (k & v4) == 0; k = v15 & ~v16 )
+  for ( k = ~(v14 | (v14 - 1)) & j; (k & Mask) == 0; k = v15 & ~v16 )
   {
     v23 = v15 | v16;
     v24 = ~(v15 | v16);
@@ -83,18 +83,18 @@ __int64 __fastcall KeSelectIdealProcessor(__int64 a1, _WORD *a2, __int64 a3, uns
       v15 = v25;
     }
   }
-  _BitScanForward64((unsigned __int64 *)&v19, v4 & k);
+  _BitScanForward64((unsigned __int64 *)&v19, Mask & k);
   *a2 = (unsigned __int8)v19;
-  v20 = *(unsigned __int16 *)(a1 + 8);
-  if ( (_WORD)v20 || (_BYTE)v19 )
+  Group = a1->Group;
+  if ( (_WORD)Group || (_BYTE)v19 )
   {
-    if ( (unsigned __int16)v20 >= (unsigned __int16)KiActiveGroups || (unsigned __int8)v19 >= 0x40u )
+    if ( (unsigned __int16)Group >= (unsigned __int16)KiActiveGroups || (unsigned __int8)v19 >= 0x40u )
     {
       return (unsigned __int16)-1;
     }
     else
     {
-      v21 = *((_DWORD *)qword_140F23818 + 64 * v20 + (unsigned __int8)v19);
+      v21 = *((_DWORD *)qword_140F23818 + 64 * Group + (unsigned __int8)v19);
       if ( !v21 )
       {
         LOWORD(v21) = -1;

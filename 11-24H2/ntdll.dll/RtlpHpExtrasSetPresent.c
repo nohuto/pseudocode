@@ -20,10 +20,11 @@ void __fastcall RtlpHpExtrasSetPresent(_RTL_SRWLOCK *a1, unsigned __int64 a2)
   char v10; // r9
   unsigned __int8 v11; // dl
   unsigned __int64 v12; // rax
-  __int64 v13; // rax
+  unsigned __int64 v13; // rdx
+  __int64 v14; // rax
   unsigned __int64 Metadata; // rbx
-  unsigned __int64 v15; // rdx
-  unsigned int v16; // ecx
+  unsigned __int64 v16; // rdx
+  unsigned int v17; // ecx
 
   if ( (_WORD)a2 )
   {
@@ -31,8 +32,8 @@ void __fastcall RtlpHpExtrasSetPresent(_RTL_SRWLOCK *a1, unsigned __int64 a2)
   }
   else
   {
-    v13 = RtlCSparseBitmapBitmaskRead((__int64)&unk_1801D3950, 2 * ((a2 - qword_1801D3948) >> 20));
-    if ( !v13 || (v4 = v13 - 1, v4 == 2) )
+    v14 = RtlCSparseBitmapBitmaskRead((__int64)&unk_1801D3950, 2 * ((a2 - qword_1801D3948) >> 20));
+    if ( !v14 || (v4 = v14 - 1, v4 == 2) )
     {
       RtlAcquireSRWLockShared(a1 + 8);
       Metadata = RtlpHpLargeAllocGetMetadata((__int64)a1, a2);
@@ -63,30 +64,29 @@ void __fastcall RtlpHpExtrasSetPresent(_RTL_SRWLOCK *a1, unsigned __int64 a2)
     v12 = (v9 & v5->Value) + ((__int64)(v9 - (v9 & v5->Value)) >> 5 << *(_BYTE *)&v5[1].0);
     if ( v11 == 8 )
     {
-      *(_WORD *)(((unsigned __int16)qword_1801D2F48 ^ *(unsigned __int16 *)(v12 + 40) ^ (unsigned __int64)(unsigned __int16)(v12 >> 12))
-               + a2
-               - 2) |= 0x4000u;
+      v13 = (unsigned __int16)qword_1801D2F48 ^ *(unsigned __int16 *)(v12 + 40) ^ (unsigned __int64)(unsigned __int16)(v12 >> 12);
+      *(_WORD *)(v13 + a2 - 2) |= 0x4000u;
     }
     else
     {
-      v15 = a2 - 16;
+      v16 = a2 - 16;
       if ( (*(_BYTE *)(v5[4].Value + 4) & 1) != 0 )
       {
         if ( (a2 & 0xFFF) == 0 )
         {
-          v15 = a2 - 32;
+          v16 = a2 - 32;
         }
-        v16 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v15) ^ *(unsigned __int16 *)(v15 + 2)) - 16;
-        if ( ((v15 + 32) & 0xFFF) == 0 )
+        v17 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v16) ^ *(unsigned __int16 *)(v16 + 2)) - 16;
+        if ( ((v16 + 32) & 0xFFF) == 0 )
         {
-          v16 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v15) ^ *(unsigned __int16 *)(v15 + 2)) - 32;
+          v17 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v16) ^ *(unsigned __int16 *)(v16 + 2)) - 32;
         }
       }
       else
       {
-        v16 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v15) ^ *(unsigned __int16 *)(v15 + 2)) - 16;
+        v17 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v16) ^ *(unsigned __int16 *)(v16 + 2)) - 16;
       }
-      *(_WORD *)(v16 + a2 - 2) |= 0x4000u;
+      *(_WORD *)(v17 + a2 - 2) |= 0x4000u;
     }
   }
 }

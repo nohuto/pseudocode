@@ -18,8 +18,8 @@ void __fastcall CDVDropTarget::ReleaseCurrentDropTarget(CDVDropTarget *this)
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 40LL))(v2);
-    SafeRelease<IViewSettings>((__int64 *)this + 5);
+    SafeRelease<IViewSettings>((IUnknown *)this + 5);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 30);
+  SafeRelease<IViewSettings>((IUnknown *)this + 30);
   *((_DWORD *)this + 62) = -1;
 }

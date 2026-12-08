@@ -14,6 +14,6 @@ __int64 __fastcall PopPowerAggregatorHandleIntent(unsigned int a1, _DWORD *a2, u
 
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);
   v8 = PopPowerAggregatorHandleIntentUnsafe((_QWORD *)a1, a2, a3, a4);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   return v8;
 }

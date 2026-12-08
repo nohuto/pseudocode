@@ -26,7 +26,7 @@ void __fastcall MiFreeCombinePool(__int64 a1)
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 88), &LockHandle);
   v2 = *(_QWORD **)(a1 + 24);
   *(_QWORD *)(a1 + 24) = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

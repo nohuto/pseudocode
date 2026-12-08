@@ -20,7 +20,7 @@
 __int64 __fastcall MiDecommitLockNewPageTable(__int64 a1)
 {
   bool v1; // zf
-  __int64 v3; // rcx
+  _KPROCESS *v3; // rcx
   int v4; // ecx
   char v5; // r13
   unsigned __int64 v6; // rdi
@@ -49,16 +49,16 @@ __int64 __fastcall MiDecommitLockNewPageTable(__int64 a1)
   char *v29; // [rsp+50h] [rbp-C8h]
   unsigned __int64 v30; // [rsp+58h] [rbp-C0h]
   __int64 v31; // [rsp+60h] [rbp-B8h]
-  __int64 (__fastcall *v32)(); // [rsp+E0h] [rbp-38h]
+  __int64 (__fastcall *v32)(__int64); // [rsp+E0h] [rbp-38h]
   __int128 *v33; // [rsp+E8h] [rbp-30h]
   ULONG_PTR v34; // [rsp+120h] [rbp+8h] BYREF
 
   v1 = *(_DWORD *)(a1 + 40) == 6;
-  v3 = *(_QWORD *)(a1 + 32);
+  v3 = *(_KPROCESS **)(a1 + 32);
   if ( v1 && KeGetCurrentIrql() == 2 )
   {
     *(_BYTE *)(a1 + 44) = 2;
-    MiLockWorkingSetSharedAtDpc(v3);
+    MiLockWorkingSetSharedAtDpc((__int64)v3);
   }
   else
   {
@@ -137,7 +137,7 @@ LABEL_14:
       v32 = MiGetNextPageTableTail;
       v30 = v6;
       v31 = v7;
-      MiWalkPageTables(&v26);
+      MiWalkPageTables((__int64)&v26);
       v11 = v25;
       v12 = *((_QWORD *)&v25 + 1);
     }

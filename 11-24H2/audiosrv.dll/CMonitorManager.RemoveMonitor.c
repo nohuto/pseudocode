@@ -23,9 +23,9 @@
 // Hidden C++ exception states: #wind=3
 void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorManager::CaptureMonitor *a2, char a3)
 {
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   _QWORD *v7; // rdi
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   CMonitorManager::CaptureMonitor *v9; // rbx
   __int64 v10; // rax
   __int64 v11; // rax
@@ -36,11 +36,11 @@ void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorMa
 
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v13, (struct _RTL_CRITICAL_SECTION *)((char *)this + 72));
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Cu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x5Cu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
   }
   if ( *((_QWORD *)this + 16) )
   {
@@ -48,7 +48,9 @@ void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorMa
     v15 = v7;
     while ( 1 )
     {
-      Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext((__int64)v6, &v15);
+      Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                       (__int64)v6,
+                                                       &v15);
       ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v14, *Next);
       v9 = v14;
       if ( v14 == a2 )
@@ -94,15 +96,11 @@ void __fastcall CMonitorManager::RemoveMonitor(CMonitorManager *this, CMonitorMa
       {
         CMonitor::Stop(v12);
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x5Du,
-          (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-          v9);
+        WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x5Du, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v9);
       }
       CMonitorManager::CaptureMonitor::Uninitialize(v9);
     }

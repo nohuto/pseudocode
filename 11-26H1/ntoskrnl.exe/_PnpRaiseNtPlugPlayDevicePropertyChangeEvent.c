@@ -31,7 +31,7 @@ char __fastcall PnpRaiseNtPlugPlayDevicePropertyChangeEvent(__int64 a1, const wc
   __int64 v3; // rax
   __int64 v5; // rbx
   int v6; // eax
-  __int64 v7; // rdx
+  const DEVPROPKEY *v7; // rdx
 
   LOBYTE(v3) = a3 - 1;
   if ( (unsigned int)(a3 - 1) <= 0x1D )

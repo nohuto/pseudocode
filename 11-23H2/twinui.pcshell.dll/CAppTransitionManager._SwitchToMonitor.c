@@ -34,7 +34,7 @@ __int64 __fastcall CAppTransitionManager::_SwitchToMonitor(CAppTransitionManager
       || (*(int (__fastcall **)(__int64, struct IImmersiveMonitor *, int *))(*(_QWORD *)v10 + 96LL))(v10, a2, &v12) >= 0
       && !v12 )
     {
-      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 22, (__int64)a2);
+      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 22, (__int64)a2);
     }
     return 0LL;
   }

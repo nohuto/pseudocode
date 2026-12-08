@@ -19,7 +19,7 @@ __int64 PopFanSxEntry()
     PopAcquireRwLockExclusive((unsigned __int64 *)(i + 400));
     PopFanUpdateStatistics(i);
     *(_BYTE *)(i + 200) = 1;
-    PopReleaseRwLock((signed __int64 *)(i + 400));
+    PopReleaseRwLock((UNICODE_STRING *)(i + 400));
   }
-  return PopReleaseRwLock(&PopPolicyDeviceLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
 }

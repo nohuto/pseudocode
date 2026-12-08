@@ -162,7 +162,7 @@ __int64 __fastcall KiInsertQueueDpc(
   v41 = 0;
   v39 = 0;
   v8 = 0LL;
-  v52 = (DWORD1(PerfGlobalGroupMask) & 0x40000) != 0;
+  v52 = (DWORD1(PerfGlobalGroupMask[0]) & 0x40000) != 0;
   v9 = 0;
   CurrentIrql = KeGetCurrentIrql();
   v42 = CurrentIrql;
@@ -207,7 +207,7 @@ __int64 __fastcall KiInsertQueueDpc(
   {
     v13 = v12 + 13120;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     KiAcquireSpinLockInstrumented((volatile signed __int32 *)(v13 + 16));
   }
@@ -330,7 +330,7 @@ LABEL_28:
   {
     _InterlockedAnd(a4, ~((a5 << 24) | 0x80));
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     KiReleaseSpinLockInstrumented((volatile signed __int64 *)(v13 + 16), retaddr);
     v15 = v39;
@@ -422,7 +422,7 @@ LABEL_40:
       }
       else if ( *(_QWORD *)(v12 + 8) != *(_QWORD *)(v12 + 24) || *(_BYTE *)(v12 + 7) )
       {
-        KiHvEnlightenedGuestPriorityKick((__int64)CurrentPrcb, v12, KiVpThreadSystemWorkPriority);
+        KiHvEnlightenedGuestPriorityKick(CurrentPrcb, v12, KiVpThreadSystemWorkPriority);
         v29 = KeGetCurrentPrcb();
         ++v29->SynchCounters.IpiSendSoftwareInterruptCount;
         HalSendSoftwareInterrupt(Number, 2);
@@ -442,7 +442,7 @@ LABEL_47:
       v36[5] &= v37;
       if ( v38 )
       {
-        KiRemoveSystemWorkPriorityKick(v35);
+        KiRemoveSystemWorkPriorityKick((__int64)v35);
       }
     }
   }

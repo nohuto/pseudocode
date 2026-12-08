@@ -13,9 +13,9 @@ void __fastcall std::_Flist_node<wil::com_ptr_t<CEndpointStore,wil::err_returnco
         __int64 a1,
         _QWORD *a2)
 {
-  volatile signed __int32 *v2; // rcx
+  _RTL_CRITICAL_SECTION *v2; // rcx
 
-  v2 = (volatile signed __int32 *)a2[1];
+  v2 = (_RTL_CRITICAL_SECTION *)a2[1];
   if ( v2 )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v2);

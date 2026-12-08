@@ -20,7 +20,7 @@ __int64 __fastcall xxxGetUpdateRect(struct tagWND *a1, _OWORD *a2, int a3)
   _DWORD *v9; // r8
   int v10; // edx
   int v11; // ecx
-  __int64 DesktopWindow; // rax
+  struct tagWND *DesktopWindow; // rax
   int v13; // r9d
   int v14; // r8d
   __int64 v15; // rax
@@ -95,10 +95,10 @@ LABEL_17:
     }
     if ( (unsigned int)IntersectWithParents((__int64)a1, (signed int *)&v29) )
     {
-      DesktopWindow = GetDesktopWindow((__int64)a1);
+      DesktopWindow = (struct tagWND *)GetDesktopWindow((__int64)a1);
       v13 = v29;
       v14 = DWORD2(v29);
-      if ( a1 != (struct tagWND *)DesktopWindow )
+      if ( a1 != DesktopWindow )
       {
         v15 = *((_QWORD *)a1 + 5);
         v16 = *(_DWORD *)(v15 + 104);

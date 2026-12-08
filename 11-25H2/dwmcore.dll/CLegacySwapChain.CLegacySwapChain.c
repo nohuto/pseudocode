@@ -37,7 +37,7 @@ __int64 __fastcall CLegacySwapChain::CLegacySwapChain(
   *(_QWORD *)(a1 + 280) = &CLegacyStereoSwapChain::`vftable';
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)(a1 + 288),
-    a3);
+    (struct ID3D11Texture2D *)a3);
   *(_QWORD *)(a1 + 296) = 0LL;
   *(_QWORD *)(a1 + 304) = a1 + 328;
   *(_QWORD *)(a1 + 312) = a1 + 328;

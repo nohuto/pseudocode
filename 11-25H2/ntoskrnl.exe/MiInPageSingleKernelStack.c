@@ -28,7 +28,7 @@ _QWORD *__fastcall MiInPageSingleKernelStack(ULONG_PTR BugCheckParameter3, __int
   __int64 v5; // rdx
   ULONG_PTR v6; // r14
   unsigned __int64 v7; // rbx
-  void *v8; // r12
+  _QWORD *v8; // r12
   __int64 DemandZeroPte; // rax
   __int64 v10; // rdx
   __int64 v11; // rax
@@ -48,7 +48,7 @@ _QWORD *__fastcall MiInPageSingleKernelStack(ULONG_PTR BugCheckParameter3, __int
   _QWORD *result; // rax
   unsigned __int8 v26; // [rsp+30h] [rbp-D0h]
   int v27; // [rsp+34h] [rbp-CCh]
-  __int64 v29; // [rsp+40h] [rbp-C0h]
+  unsigned __int64 v29; // [rsp+40h] [rbp-C0h]
   _BOOL8 BugCheckParameter1; // [rsp+50h] [rbp-B0h]
   ULONG *v31; // [rsp+58h] [rbp-A8h]
   __int16 v33; // [rsp+70h] [rbp-90h] BYREF

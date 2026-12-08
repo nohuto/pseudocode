@@ -53,8 +53,8 @@ __int64 MiInitializeMirroring()
     }
     ++v0;
   }
-  MiLockDynamicMemoryExclusive((__int64)&MiSystemPartition, (__int64)CurrentThread);
-  memmove(&qword_140E2F0B8, Src, 0x40uLL);
+  MiLockDynamicMemoryExclusive((__int64)&MiSystemPartition, CurrentThread);
+  memmove(qword_140E2F0B8, Src, 0x40uLL);
   if ( (dword_140FC0214 & 1) != 0 )
   {
     for ( j = 0; j < 2; ++j )
@@ -65,6 +65,6 @@ __int64 MiInitializeMirroring()
       }
     }
   }
-  MiUnlockDynamicMemoryExclusive((__int64)&MiSystemPartition, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)&MiSystemPartition, CurrentThread);
   return 1LL;
 }

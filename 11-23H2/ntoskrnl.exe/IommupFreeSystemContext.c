@@ -33,7 +33,7 @@ void __fastcall IommupFreeSystemContext(__int64 a1)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&IommupSystemContextListPushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&IommupSystemContextListPushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommupSystemContextListPushLock);
     }
     KeAbPostRelease((ULONG_PTR)&IommupSystemContextListPushLock);
     if ( v2 )

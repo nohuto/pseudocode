@@ -53,7 +53,7 @@ NTSTATUS WheaAddErrorSource(PWHEA_ERROR_SOURCE_DESCRIPTOR ErrorSource, PVOID Con
 
   memset_0(v30, 0, 0x3CCuLL);
   v4 = 7LL;
-  if ( WheapIsErrorSourceTypeAddable((__int64)ErrorSource) )
+  if ( WheapIsErrorSourceTypeAddable(ErrorSource) )
   {
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x430uLL, 'aehW');
     v7 = (__int64)Pool2;

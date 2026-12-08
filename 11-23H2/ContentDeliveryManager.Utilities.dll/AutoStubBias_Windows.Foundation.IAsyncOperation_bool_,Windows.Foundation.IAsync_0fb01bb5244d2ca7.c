@@ -28,5 +28,5 @@ __int64 __fastcall AutoStubBias<Windows::Foundation::IAsyncOperation<bool>,Windo
     (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(**(_QWORD **)a1 + 40LL))(*(_QWORD *)a1, 0LL, 0LL, 0LL);
     CoReleaseMarshalData(*(LPSTREAM *)a1);
   }
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)a1);
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1);
 }

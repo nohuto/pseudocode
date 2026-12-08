@@ -7,37 +7,37 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall FindNodeOrParent(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall FindNodeOrParent(PRTL_AVL_TABLE a1, __int64 a2, _QWORD *a3)
 {
-  __int64 i; // rbx
-  int v7; // eax
+  _RTL_BALANCED_LINKS *i; // rbx
+  _RTL_GENERIC_COMPARE_RESULTS v7; // eax
 
-  if ( !*(_DWORD *)(a1 + 44) )
+  if ( !a1->NumberGenericTableElements )
   {
     return 0LL;
   }
-  for ( i = *(_QWORD *)(a1 + 16); ; i = *(_QWORD *)(i + 16) )
+  for ( i = a1->BalancedRoot.RightChild; ; i = i->RightChild )
   {
     while ( 1 )
     {
-      v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(a1 + 72))(a1, a2, i + 32);
+      v7 = a1->CompareRoutine(a1, (void *)a2, &i[1]);
       if ( v7 )
       {
         break;
       }
-      if ( !*(_QWORD *)(i + 8) )
+      if ( !i->LeftChild )
       {
         *a3 = i;
         return 2LL;
       }
-      i = *(_QWORD *)(i + 8);
+      i = i->LeftChild;
     }
-    if ( v7 != 1 )
+    if ( v7 != GenericGreaterThan )
     {
       *a3 = i;
       return 1LL;
     }
-    if ( !*(_QWORD *)(i + 16) )
+    if ( !i->RightChild )
     {
       break;
     }

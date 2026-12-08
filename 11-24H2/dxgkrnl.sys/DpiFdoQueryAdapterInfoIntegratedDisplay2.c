@@ -19,8 +19,8 @@
 __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 a2)
 {
   __int64 *v2; // r14
-  __int64 v4; // r15
-  __int64 v5; // r13
+  struct _DEVICE_OBJECT *v4; // r15
+  struct _DEVICE_OBJECT *v5; // r13
   DXGADAPTER *v6; // rcx
   __int64 v7; // r8
   __int16 v8; // kr00_2
@@ -28,7 +28,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
   int DeviceDescriptor; // ebx
   __int64 v11; // r8
   char v12; // dl
-  __int64 v13; // rcx
+  struct _DEVICE_OBJECT *v13; // rcx
   DXGADAPTER *v14; // rcx
   int v15; // eax
   __int64 v16; // r8
@@ -61,7 +61,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
   __int64 v43; // r8
   int v44; // eax
   char v45; // cl
-  __int64 v47; // [rsp+30h] [rbp-99h] BYREF
+  struct _DEVICE_OBJECT *v47; // [rsp+30h] [rbp-99h] BYREF
   __int16 v48; // [rsp+38h] [rbp-91h]
   int v49; // [rsp+40h] [rbp-89h] BYREF
   int v50; // [rsp+44h] [rbp-85h]
@@ -77,9 +77,9 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
   int v60; // [rsp+138h] [rbp+6Fh] BYREF
 
   v2 = *(__int64 **)(a1 + 64);
-  v4 = a1;
+  v4 = (struct _DEVICE_OBJECT *)a1;
   v60 = *(_DWORD *)(a2 + 24);
-  v5 = a1;
+  v5 = (struct _DEVICE_OBJECT *)a1;
   v52 = a1;
   LOBYTE(v59) = 0;
   v6 = (DXGADAPTER *)v2[504];
@@ -315,7 +315,7 @@ LABEL_24:
   if ( v9 >= 0 )
   {
     v8 = v53;
-    v5 = v52;
+    v5 = (struct _DEVICE_OBJECT *)v52;
     LOBYTE(v59) = v53;
     goto LABEL_7;
   }
@@ -324,7 +324,7 @@ LABEL_24:
   if ( HIBYTE(v53) )
   {
     v12 = v53;
-    v13 = v52;
+    v13 = (struct _DEVICE_OBJECT *)v52;
 LABEL_5:
     DpiReleaseCoreSyncAccessSafe(v13, v12, v11);
   }

@@ -8,10 +8,10 @@
 
 void __fastcall ANCHORED_ICON_FOR_MOVE::~ANCHORED_ICON_FOR_MOVE(ANCHORED_ICON_FOR_MOVE *this)
 {
-  __int64 *v2; // rcx
+  IUnknown *v2; // rcx
 
-  v2 = (__int64 *)((char *)this + 16);
-  if ( *v2 )
+  v2 = (IUnknown *)((char *)this + 16);
+  if ( v2->lpVtbl )
   {
     SafeRelease<IUpdatableItemSet>(v2);
     *((_DWORD *)this + 6) = -1;

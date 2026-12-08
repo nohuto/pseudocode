@@ -101,7 +101,7 @@ __int64 __fastcall LdrpInitializeNode(__int64 a1)
       v18 = 0LL;
       v19 = 0LL;
       v20 = 0LL;
-      RtlActivateActivationContextUnsafeFast((__int64)v16, *(_QWORD *)(i - 24));
+      RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v16, *(_QWORD *)(i - 24));
       if ( *(_WORD *)(i - 50) )
       {
         LdrpCallTlsInitializers(1u, i - 160);

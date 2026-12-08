@@ -205,7 +205,7 @@ LABEL_31:
     *((_BYTE *)this + 548) = 1;
     FirstViewType = KeyboardHosting::TextUIViewInfo::GetFirstViewType((__int64)a2);
     started = KeyboardHosting::_anonymous_namespace_::StartAnimationTelemetryForInputViewKeyMoment(&v35, FirstViewType);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, started);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 70, started);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
   }
   else

@@ -23,9 +23,9 @@
 __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(CAppThumbnailWindow *this)
 {
   __int64 v2; // r8
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   __int64 v4; // r8
-  __int64 *v5; // rax
+  struct IUnknown *v5; // rax
   char *v6; // rdi
   void (__fastcall ***v7)(_QWORD, void *, __int64 *); // rcx
   void (__fastcall ***v8)(_QWORD, void *, __int64 *); // rcx
@@ -47,9 +47,9 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(CAp
     winrt::hstring::hstring((winrt::hstring *)&v20, L"Scale");
     CAppThumbnailWindow::CreateThreeFingerScaleAnimation((__int64)this, &v19, v2);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v20);
-    v3 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
-           (__int64 **)this + 48,
-           &v18);
+    v3 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
+                              (__int64 **)this + 48,
+                              &v18);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, v3);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     winrt::param::hstring::hstring((winrt::param::hstring *)v16, L"ThumbnailScale");
@@ -71,10 +71,10 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerDownKeyframeAnimation(CAp
     winrt::param::hstring::hstring(
       (winrt::param::hstring *)v16,
       L"Matrix4x4.CreateFromScale(Vector3(m_dragScalePropertySet.ThumbnailScale, m_dragScalePropertySet.ThumbnailScale, 0.0f))");
-    v5 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
-           (__int64 **)this + 48,
-           &v18,
-           v16);
+    v5 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
+                              (__int64 **)this + 48,
+                              &v18,
+                              v16);
     v6 = (char *)this + 536;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 67, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);

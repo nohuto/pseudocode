@@ -32,7 +32,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
   _QWORD *result; // rax
   _QWORD *v2; // rsi
   __int64 v3; // rcx
-  __int64 v4; // r15
+  _QWORD *v4; // r15
   __int64 v5; // rdx
   __int64 v6; // rdx
   __int64 v7; // rcx
@@ -138,7 +138,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
   {
     v2 = result;
     v3 = *(result - 11);
-    v4 = (__int64)(result - 18);
+    v4 = result - 18;
     v102 = (_QWORD *)*result;
     if ( v3 )
     {
@@ -265,7 +265,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
     else
     {
       Endpoint = InetInspectCreateEndpoint(
-                   v4,
+                   (__int64)v4,
                    0LL,
                    *(_WORD *)(*v11 + 24),
                    1,
@@ -273,7 +273,7 @@ _QWORD *__fastcall TcpCreateListenerWorkQueueRoutine(_QWORD *a1)
                    *v15,
                    *v16,
                    (__int64)(v2 + 16),
-                   v4,
+                   (__int64)v4,
                    v2 - 8);
       if ( Endpoint < 0 )
       {
@@ -575,7 +575,7 @@ LABEL_21:
     {
       goto LABEL_29;
     }
-    Endpoint = WfpAleAuthorizeListen(*(v2 - 8), *(v2 - 6), *((_WORD *)v2 - 15), v29, v4);
+    Endpoint = WfpAleAuthorizeListen(*(v2 - 8), *(v2 - 6), *((_WORD *)v2 - 15), v29, (__int64)v4);
     if ( dword_1C021B774 )
     {
       v103 = 0LL;
@@ -645,7 +645,7 @@ LABEL_29:
         goto LABEL_31;
       }
     }
-    TcpCreateListenerInspectComplete(v4, Endpoint);
+    TcpCreateListenerInspectComplete((__int64)v4, Endpoint);
 LABEL_31:
     result = v102;
   }

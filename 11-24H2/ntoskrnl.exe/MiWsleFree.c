@@ -40,7 +40,7 @@ __int64 __fastcall MiWsleFree(__int64 a1, unsigned __int64 a2, char a3, unsigned
   unsigned __int64 v17; // r8
   __int64 v18; // r10
   __int64 v19; // rbp
-  __int64 v20; // rax
+  unsigned __int64 v20; // rax
   __int64 *v21; // r11
   __int64 v22; // r9
   __int64 v23; // rax
@@ -50,7 +50,7 @@ __int64 __fastcall MiWsleFree(__int64 a1, unsigned __int64 a2, char a3, unsigned
   __int64 v27; // rcx
   __int64 v28; // r15
   __int64 v29; // rbp
-  __int64 v30; // rax
+  unsigned __int64 v30; // rax
   unsigned __int64 v31; // r8
   __int64 *v32; // r11
   __int64 v33; // r9
@@ -190,7 +190,7 @@ LABEL_78:
     {
       v46 = *((_QWORD *)qword_140E30108 + ((*(_QWORD *)(v8 + 40) >> 43) & 0x3FFLL));
     }
-    MiInsertPageInFreeOrZeroedList((v8 + 0x220000000000LL) / 48);
+    MiInsertPageInFreeOrZeroedList((v8 + 0x220000000000LL) / 48, ((v5 & 4) != 0LL) + 1);
     _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     v8 = 48 * ContainingPageTable - 0x220000000000LL;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
@@ -270,7 +270,7 @@ LABEL_78:
         v19 = ((unsigned int)v16[1] >> 3) & 0x1FF;
         if ( !v17 )
         {
-          v20 = MiMapPageInHyperSpaceWorker(v16[5] & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+          v20 = MiMapPageInHyperSpaceWorker(v16[5] & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
           v18 = v47;
           v17 = v20;
         }
@@ -351,7 +351,7 @@ LABEL_78:
       {
         MiReleasePageFileInfo(v25, v51, 1);
       }
-      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((v8 + 0x220000000000LL) >> 4));
+      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((v8 + 0x220000000000LL) >> 4), 2);
     }
     else
     {
@@ -411,7 +411,7 @@ LABEL_78:
         v28 = 48 * v48 - 0x220000000000LL;
         v50 = *(_QWORD *)(v8 + 16) >> 5;
         v29 = ((unsigned int)*(_QWORD *)(v28 + 8) >> 3) & 0x1FF;
-        v30 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(v28 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+        v30 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(v28 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
         v31 = v30;
         v32 = (__int64 *)(v30 + 8 * v29);
         v33 = ((unsigned __int64)*v32 >> 12) & 0xFFFFFFFFFFLL;
@@ -483,7 +483,7 @@ LABEL_78:
         {
           MiReleasePageFileInfo(v36, v52, 1);
         }
-        MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((48 * v48) >> 4));
+        MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((48 * v48) >> 4), 2);
       }
       else
       {

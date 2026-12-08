@@ -28,7 +28,7 @@ void __fastcall CDragVisual::_OnMouseMove(CDragVisual *this, struct tagPOINT a2)
 
   *(_QWORD *)&rc.left = this;
   v12 = a2;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&rc.left);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&rc);
   if ( v12 == *(_QWORD *)((char *)this + 292) )
   {
     goto LABEL_21;

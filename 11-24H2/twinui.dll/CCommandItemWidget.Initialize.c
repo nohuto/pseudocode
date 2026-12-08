@@ -15,11 +15,11 @@ __int64 __fastcall CCommandItemWidget::Initialize(
         const unsigned __int16 *a4)
 {
   __int128 v9; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v10[4]; // [rsp+40h] [rbp-28h] BYREF
+  HSTRING_HEADER v10; // [rsp+40h] [rbp-28h] BYREF
 
-  memset(v10, 0, 24);
+  memset(&v10, 0, sizeof(v10));
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-    v10,
+    &v10,
     L"%s%u",
     L"eApplicationAccountCommandLink",
     (unsigned int)(a3 + 1));
@@ -29,8 +29,8 @@ __int64 __fastcall CCommandItemWidget::Initialize(
                   (__int64)this,
                   a3,
                   (__int64)a4,
-                  v10[0],
+                  (__int64)v10.Reserved.Reserved1,
                   &v9);
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v10);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v10);
   return (unsigned int)a2;
 }

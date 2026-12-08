@@ -30,14 +30,14 @@ __int64 __fastcall PciScanBusCompletion(__int64 a1)
   char v14; // [rsp+40h] [rbp-C0h] BYREF
   _BYTE v15[3]; // [rsp+41h] [rbp-BFh] BYREF
   unsigned __int8 v16[4]; // [rsp+44h] [rbp-BCh] BYREF
-  _KEVENT *v17; // [rsp+48h] [rbp-B8h]
+  __int64 v17; // [rsp+48h] [rbp-B8h]
   _BYTE v18[288]; // [rsp+50h] [rbp-B0h] BYREF
 
   *(_WORD *)v16 = 0;
   memset(v18, 0, sizeof(v18));
   KeEnterCriticalRegion();
   v2 = (_KEVENT *)(a1 + 168);
-  v17 = (_KEVENT *)(a1 + 168);
+  v17 = a1 + 168;
   KeWaitForSingleObject((PVOID)(a1 + 168), Executive, 0, 0, 0LL);
   v4 = *(_QWORD *)(a1 + 152);
   if ( v4 )
@@ -53,7 +53,7 @@ LABEL_13:
       v4 = *(_QWORD *)(v4 + 152);
       if ( !v4 )
       {
-        v2 = v17;
+        v2 = (_KEVENT *)v17;
         goto LABEL_15;
       }
     }

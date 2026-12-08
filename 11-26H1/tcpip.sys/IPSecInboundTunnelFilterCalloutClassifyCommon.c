@@ -60,8 +60,8 @@ __int64 IPSecInboundTunnelFilterCalloutClassifyCommon(
   unsigned int v29; // ebx
   __int64 v30; // rax
   int v31; // eax
-  int v32; // eax
-  int *v33; // r10
+  int *v32; // r10
+  int v33; // [rsp+30h] [rbp-71h]
   int v34; // [rsp+68h] [rbp-39h] BYREF
   int v35; // [rsp+6Ch] [rbp-35h] BYREF
   __int128 v36; // [rsp+70h] [rbp-31h] BYREF
@@ -69,8 +69,8 @@ __int64 IPSecInboundTunnelFilterCalloutClassifyCommon(
   __int128 v38; // [rsp+88h] [rbp-19h] BYREF
   int v39; // [rsp+98h] [rbp-9h]
   _DWORD *v42; // [rsp+128h] [rbp+87h] BYREF
-  va_list va; // [rsp+128h] [rbp+87h]
   va_list va1; // [rsp+130h] [rbp+8Fh] BYREF
+  va_list va; // [rsp+128h] [rbp+87h]
 
   va_start(va1, a8);
   va_start(va, a8);
@@ -243,25 +243,14 @@ LABEL_4:
       v36 = 0LL;
       GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a2, &v35, &v38, &v36, &v34, (_DWORD **)va);
       v31 = WfpErrorToNtStatus(v13);
-      IpsecReportPacketDropToPktMon(
-        (__int64)a5,
-        v31,
-        v35,
-        0,
-        1,
-        (__int64)&v38,
-        (__int64)&v36,
-        v34,
-        (__int16)v42,
-        1,
-        -536838131);
+      IpsecReportPacketDropToPktMon(a5, v31, v35, 0, 1, (__int64)&v38, (__int64)&v36, v34, (__int16)v42, 1, -536838131);
     }
     if ( a8 && *(_DWORD *)(a8 + 88) )
     {
       a2 = 0LL;
     }
-    v32 = WfpErrorToNtStatus(v13);
-    result = IPSecFireDiagEvent(v33, (__int16 *)a2, *a6, 1, v29, v32, (__int64)a5);
+    v33 = WfpErrorToNtStatus(v13);
+    result = IPSecFireDiagEvent(v32, (__int16 *)a2, *a6, 1, v29, v33, (__int64)a5);
     if ( a3 )
     {
       *(_BYTE *)(a3 + 392) = 1;

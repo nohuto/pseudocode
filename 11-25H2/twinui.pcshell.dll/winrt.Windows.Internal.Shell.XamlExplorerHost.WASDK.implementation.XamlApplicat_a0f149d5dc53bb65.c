@@ -46,7 +46,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlAp
   volatile signed __int32 *v11; // rcx
   volatile signed __int32 *v13; // [rsp+28h] [rbp-E0h] BYREF
   __int128 v14; // [rsp+30h] [rbp-D8h] BYREF
-  winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK *v15; // [rsp+40h] [rbp-C8h]
+  volatile signed __int32 **v15; // [rsp+40h] [rbp-C8h]
   void **v16; // [rsp+48h] [rbp-C0h] BYREF
   _BYTE v17[48]; // [rsp+50h] [rbp-B8h] BYREF
   volatile signed __int32 *v18; // [rsp+80h] [rbp-88h] BYREF
@@ -55,7 +55,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlAp
   volatile signed __int32 *v21; // [rsp+1A0h] [rbp+98h] BYREF
   char v22[48]; // [rsp+1A8h] [rbp+A0h] BYREF
 
-  v15 = (winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK *)this;
+  v15 = this;
   winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,>::XamlApplication_WASDK_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,>((__int64 *)this);
   *this = (volatile signed __int32 *)&winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::`vftable';
   this[6] = 0LL;

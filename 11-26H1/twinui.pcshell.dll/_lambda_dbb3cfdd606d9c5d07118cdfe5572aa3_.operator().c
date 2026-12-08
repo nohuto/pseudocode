@@ -64,7 +64,7 @@ bool __fastcall lambda_dbb3cfdd606d9c5d07118cdfe5572aa3_::operator()(IUnknown **
       v14 = 0LL;
       v3 = ppvOut;
       v4 = *(__int64 (__fastcall **)(void *, ApplicationViewHelpers **))(*(_QWORD *)ppvOut + 80LL);
-      winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v14);
+      winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)&v14);
       v5 = v4(v3, &v14);
       if ( v5 < 0 )
       {
@@ -129,7 +129,7 @@ bool __fastcall lambda_dbb3cfdd606d9c5d07118cdfe5572aa3_::operator()(IUnknown **
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v11);
       }
-      winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v14);
+      winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)&v14);
     }
   }
   TouchEdgeGestureTelemetry::IsUWPFullScreenExclusiveMode<bool &>((char *)&v19);

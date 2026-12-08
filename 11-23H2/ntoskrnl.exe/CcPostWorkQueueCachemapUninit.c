@@ -72,7 +72,7 @@ LABEL_22:
     __fastfail(0xEu);
   }
 LABEL_5:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

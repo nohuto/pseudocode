@@ -250,7 +250,7 @@ LABEL_35:
     LODWORD(v41) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x1DD,
-                     (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
+                     (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
                      v5);
     return (unsigned int)v41;
   }

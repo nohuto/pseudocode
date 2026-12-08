@@ -20,7 +20,8 @@ __int64 __fastcall ViewEventArgsForShowAsViewMode::RuntimeClassInitialize(
         __int64 a9,
         __int64 a10,
         __int64 a11,
-        __int64 a12)
+        __int64 a12,
+        __int64 a13)
 {
   *(_DWORD *)(a1 + 48) = 14;
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 56), a11);
@@ -35,6 +36,6 @@ __int64 __fastcall ViewEventArgsForShowAsViewMode::RuntimeClassInitialize(
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 160), a10);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 168),
-    a12);
+    (struct IUnknown *)a12);
   return 0LL;
 }

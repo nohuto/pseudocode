@@ -84,7 +84,7 @@ __int64 __fastcall PopAdaptiveStandbyPowerSettingCallback(
       PopAdaptiveStandbyUpdateRegions((__int64)&xmmword_140F07E44);
     }
   }
-  PopReleaseRwLock(&PopAdaptiveStandbyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
     v18 = 0;

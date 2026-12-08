@@ -11,7 +11,7 @@
 __int64 __fastcall CButton::CancelCrossfade(CButton *this)
 {
   int *v2; // rax
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *((_QWORD *)this + 36) )
   {

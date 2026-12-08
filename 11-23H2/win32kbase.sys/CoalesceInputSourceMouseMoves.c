@@ -20,7 +20,7 @@ LABEL_3:
       *((_DWORD *)a1 + 106) = a2[1];
       return;
     }
-    if ( !IsEqualInputSource((_DWORD *)a1 + 105, a2) )
+    if ( !IsEqualInputSource((_DWORD *)a1 + 105, (struct tagPOINT *)a2) )
     {
       if ( (*((_DWORD *)a1 + 106) & 0xFFFFFFFB) != 0 )
       {

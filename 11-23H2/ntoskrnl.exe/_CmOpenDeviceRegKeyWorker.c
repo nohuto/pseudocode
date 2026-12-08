@@ -166,7 +166,7 @@ LABEL_56:
       }
       if ( (unsigned __int8)a3 != 16 || (a3 & 0xF00) != 0 )
       {
-        DeviceRegKeySecurityDescriptor = CmOpenDeviceRegKey(a1, (_DWORD)a2, 16, 0, 1, 0, (__int64)&Handle, 0LL);
+        DeviceRegKeySecurityDescriptor = CmOpenDeviceRegKey(a1, a2, 16, 0, 1, 0, (__int64)&Handle, 0LL);
         if ( DeviceRegKeySecurityDescriptor < 0 )
         {
           goto LABEL_41;

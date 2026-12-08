@@ -13,7 +13,7 @@ __int64 __fastcall CLaunchActivatedEventArgs::get_TileActivatedInfo(
   struct Windows::ApplicationModel::Activation::ITileActivatedInfo **v2; // rbx
 
   v2 = (struct Windows::ApplicationModel::Activation::ITileActivatedInfo **)((char *)this + 64);
-  Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)this + 8);
+  Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)this + 4);
   *a2 = *v2;
   return 0LL;
 }

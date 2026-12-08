@@ -28,7 +28,7 @@
 
 __int64 __fastcall HvlFlushRangeListTb(
         __int64 a1,
-        __int64 a2,
+        volatile _KAFFINITY_EX *a2,
         char a3,
         unsigned int a4,
         unsigned __int8 a5,
@@ -97,7 +97,7 @@ __int64 __fastcall HvlFlushRangeListTb(
   v56 = a1;
   if ( a2 && (HvlpFlags & 0x80) != 0 && (unsigned __int16)KiActiveGroups > 1u )
   {
-    HvlpFlushRangeListTbEx(a1, a2, a3, a4, a5, a6, a7);
+    HvlpFlushRangeListTbEx(a1, (__int64)a2, a3, a4, a5, a6, a7);
     return a5;
   }
   v10 = 0LL;
@@ -118,7 +118,7 @@ __int64 __fastcall HvlFlushRangeListTb(
     }
     if ( a2 )
     {
-      v12 = *(_QWORD *)(a2 + 8);
+      v12 = a2->Bitmap[0];
       v54 = v12;
       if ( !HvlpVirtualProcessorsIdentityMapped )
       {

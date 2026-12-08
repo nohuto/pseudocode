@@ -23,13 +23,13 @@ __int64 __fastcall CItemTile::CreateResolutionItemsItf(
   unsigned int v7; // ecx
   unsigned int i; // edi
   __int64 v9; // rdx
-  const WCHAR *v10; // r8
+  const WCHAR *pszAlternateName; // r8
   __int64 v11; // rcx
   unsigned __int64 v12; // r9
   int Instance; // eax
   int v15; // [rsp+20h] [rbp-78h]
   unsigned int v16; // [rsp+30h] [rbp-68h] BYREF
-  __int64 v17[6]; // [rsp+38h] [rbp-60h] BYREF
+  struct CONFIRM_CONFLICT_ITEM v17; // [rsp+38h] [rbp-60h] BYREF
 
   v4 = 0;
   v5 = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, unsigned int *))a1->lpVtbl->GetCount)(a1, &v16);
@@ -41,22 +41,25 @@ __int64 __fastcall CItemTile::CreateResolutionItemsItf(
       v7 = v16;
       for ( i = 0; i < v16; ++i )
       {
-        if ( ((int (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, __int64 *))a1->lpVtbl->GetItem)(a1, i, v17) >= 0 )
+        if ( ((int (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, struct CONFIRM_CONFLICT_ITEM *))a1->lpVtbl->GetItem)(
+               a1,
+               i,
+               &v17) >= 0 )
         {
-          v10 = (const WCHAR *)v17[2];
+          pszAlternateName = v17.pszAlternateName;
           v11 = (__int64)&v6[2 * i];
           *(_DWORD *)(v11 + 8) = i;
-          if ( v10 )
+          if ( pszAlternateName )
           {
             v12 = -1LL;
             do
             {
               ++v12;
             }
-            while ( v10[v12] );
-            _AllocStringWorker<CTCoAllocPolicy>(v11, v9, v10, v12, v15, &v6[2 * i]);
+            while ( pszAlternateName[v12] );
+            _AllocStringWorker<CTCoAllocPolicy>(v11, v9, pszAlternateName, v12, v15, &v6[2 * i]);
           }
-          FreeConfirmConflictItem(v17);
+          FreeConfirmConflictItem(&v17);
         }
         v7 = v16;
       }

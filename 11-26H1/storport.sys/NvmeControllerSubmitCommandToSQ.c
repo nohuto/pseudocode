@@ -24,7 +24,7 @@ __int64 __fastcall NvmeControllerSubmitCommandToSQ(
   __int64 v12; // rdi
   __int64 v13; // rax
   __int64 v14; // rax
-  signed __int64 v15; // r8
+  _IRP *v15; // r8
   ULONG v16; // esi
   int v17; // ebp
   unsigned int v18; // edi
@@ -61,7 +61,7 @@ __int64 __fastcall NvmeControllerSubmitCommandToSQ(
   unsigned int v49; // ecx
   __int64 v50; // rax
   __int64 v51; // rax
-  signed __int64 v52; // r8
+  _IRP *v52; // r8
   int v53; // ebp
   __int64 v54; // rax
   _DWORD *v55; // rcx
@@ -115,7 +115,7 @@ __int64 __fastcall NvmeControllerSubmitCommandToSQ(
       }
     }
     v14 = *(_QWORD *)a2;
-    v15 = a2;
+    v15 = (_IRP *)a2;
     v16 = a4;
     v17 = *(_DWORD *)(v14 + 4256) & 1;
     StorPushRequestToDeviceQueue(*(_QWORD *)(v12 + 1024), a4, v15);
@@ -317,7 +317,7 @@ LABEL_52:
         }
       }
       v51 = *(_QWORD *)a2;
-      v52 = a2;
+      v52 = (_IRP *)a2;
       v16 = a4;
       v53 = *(_DWORD *)(v51 + 4256) & 1;
       StorPushRequestToDeviceQueue(*(_QWORD *)(v12 + 1024), a4, v52);

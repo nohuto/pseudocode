@@ -31,7 +31,7 @@
 void __fastcall TxfTransSetAttrSizes(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, CLFS_LSN *a6, int a7)
 {
   BOOLEAN v9; // r14
-  CLFS_LSN *v10; // rbx
+  __int64 v10; // rbx
   BOOLEAN v11; // al
   CLFS_LSN *v12; // rcx
   NTSTATUS v13; // ebx
@@ -86,7 +86,7 @@ void __fastcall TxfTransSetAttrSizes(__int64 a1, __int64 a2, __int64 a3, __int64
   __int64 *v62; // rdx
   signed __int64 v63; // r9
   signed __int64 v64; // r8
-  __int64 *v65; // rsi
+  signed __int64 *v65; // rsi
   __int64 *v66; // r10
   __int64 *v67; // r14
   __int64 v68; // rcx
@@ -95,7 +95,7 @@ void __fastcall TxfTransSetAttrSizes(__int64 a1, __int64 a2, __int64 a3, __int64
   signed __int64 v71; // r8
   char v72; // r13
   CLFS_LSN *v73; // rsi
-  _QWORD *v74; // rdx
+  CLFS_LSN *v74; // rdx
   __int64 v75; // r9
   int v76; // eax
   __int64 v77; // rcx
@@ -158,12 +158,12 @@ void __fastcall TxfTransSetAttrSizes(__int64 a1, __int64 a2, __int64 a3, __int64
   }
   else
   {
-    v10 = (CLFS_LSN *)(a3 + 104);
+    v10 = a3 + 104;
     v11 = ClfsLsnNull((const CLFS_LSN *)(a3 + 104));
     v12 = a6;
     if ( !v11 )
     {
-      v12 = v10;
+      v12 = (CLFS_LSN *)v10;
     }
     plsn1 = v12;
     a3 = (__int64)Src;
@@ -720,7 +720,7 @@ LABEL_188:
       }
     }
     *v51 = v34;
-    v65 = (__int64 *)(FsContext + 448);
+    v65 = (signed __int64 *)(FsContext + 448);
     if ( *((_QWORD *)FsContext + 56) > v34 )
     {
       *v65 = v34;
@@ -805,7 +805,7 @@ LABEL_212:
   {
     v73 = plsn1;
   }
-  v74 = (_QWORD *)((unsigned __int64)v73 & -(__int64)(ClfsLsnLess(*v15 + 32, v73) != 0));
+  v74 = (CLFS_LSN *)((unsigned __int64)v73 & -(__int64)(ClfsLsnLess(*v15 + 32, v73) != 0));
   if ( !v73 || (v76 = 1, ((*v15)->Internal & 0x10000000000000LL) != 0) )
   {
     v76 = 0;

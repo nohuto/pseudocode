@@ -80,7 +80,7 @@ LABEL_12:
         v1 = 0LL;
         while ( v9 != &qword_140121B28 )
         {
-          if ( (int)ndisCompareGuid((__int64)(v9 + 4), (__int64)v4) > 0 )
+          if ( (int)ndisCompareGuid((__int64)(v9 + 4), v4) > 0 )
           {
             v1 = (char *)v9;
             break;

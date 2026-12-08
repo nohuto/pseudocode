@@ -31,7 +31,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   const void *v11[2]; // [rsp+20h] [rbp-98h] BYREF
   struct winrt::impl::shared_hstring_header *v12[2]; // [rsp+30h] [rbp-88h] BYREF
   struct winrt::impl::shared_hstring_header *v13; // [rsp+40h] [rbp-78h] BYREF
-  volatile signed __int32 *v14; // [rsp+48h] [rbp-70h] BYREF
+  struct IUnknown v14; // [rsp+48h] [rbp-70h] BYREF
   void *v15[4]; // [rsp+50h] [rbp-68h] BYREF
   void *v16[4]; // [rsp+70h] [rbp-48h] BYREF
 
@@ -58,8 +58,8 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   std::wstring::assign((char *)this + 216, v11[0], (unsigned __int64)v11[1]);
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v12);
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v13);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v14);
   std::wstring::_Tidy_deallocate(v16);
-  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 33, (__int64 *)a3);
+  winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 33, a3);
   return 0LL;
 }

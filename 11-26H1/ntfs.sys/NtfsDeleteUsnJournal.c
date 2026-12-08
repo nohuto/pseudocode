@@ -277,9 +277,9 @@ LABEL_11:
       goto LABEL_184;
     }
     DestinationString = *(UNICODE_STRING *)&MasterIrp->Type;
-    NtfsAcquireCheckpointSynchronization(a1, v14, 18LL);
+    NtfsAcquireCheckpointSynchronization(a1, v14, 18);
     v59 = 1;
-    NtfsAcquireExclusiveVcb(a1, v14, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v14, 1);
     v63 = 1;
     v77 = *(_OWORD *)(v14 + 1896);
     v78 = *(_OWORD *)(v14 + 1912);
@@ -342,7 +342,7 @@ LABEL_63:
         NtfsSetVolumeInformationFlags(a1, v14, 0x10u, 0x10u, 1, 0LL);
         NtfsCheckpointCurrentTransaction(a1);
         ClearFlagInterlocked((unsigned int *)(v14 + 4), 0x80000);
-        NtfsFlushVolume(a1);
+        NtfsFlushVolume((unsigned int *)a1, v14, 0x20u);
         v68 = v26;
         if ( v26 )
         {
@@ -457,7 +457,7 @@ LABEL_63:
           KeAcquireGuardedMutex((PKGUARDED_MUTEX)(v14 + 576));
           v58 = 1;
         }
-        NtfsPostSpecial(a1, v14, NtfsDeleteUsnSpecial, (_QWORD *)(v14 + 2144), 13);
+        NtfsPostSpecial(a1, v14, (__int64 (__fastcall *)(int))NtfsDeleteUsnSpecial, (_QWORD *)(v14 + 2144), 13);
       }
     }
     if ( (*(_DWORD *)(v14 + 4) & 0x100000) != 0 && ((__int64)MasterIrp->MdlAddress & 2) != 0 )
@@ -469,7 +469,7 @@ LABEL_63:
       }
       v4 = 259;
       v64 = 259;
-      if ( NtfsSetCancelRoutine((__int64)v2, (__int64)NtfsCancelDeleteUsnJournal, 0LL, 1) )
+      if ( NtfsSetCancelRoutine(v2, (__int64)NtfsCancelDeleteUsnJournal, 0LL, 1) )
       {
         p_ListEntry = ($5F940F69EA830676E291F339BE65BA6D *)&v2->Tail.Overlay.ListEntry;
         v38 = *(_LIST_ENTRY **)(v14 + 1968);
@@ -502,7 +502,7 @@ LABEL_126:
 LABEL_127:
     if ( NtfsTelemetryGuard(0x800u) )
     {
-      NtfsTelemetryUsnDelete(a1, v14, (__int64 *)&DestinationString, (__int64 *)&v77, v62, v61, v4);
+      NtfsTelemetryUsnDelete(a1, v14, &DestinationString, (__int64 *)&v77, v62, v61, v4);
     }
     if ( v39 )
     {
@@ -551,7 +551,7 @@ LABEL_127:
       {
         NtfsFillVcbVolumeGuid(a1);
       }
-      NtfsRepairGetVolumeId(a1, v14, 0, (__int64)&DestinationString, &v60);
+      NtfsRepairGetVolumeId(a1, v14, 0, &DestinationString, &v60);
       if ( !DestinationString.Length )
       {
         RtlInitUnicodeString(&DestinationString, L"??");

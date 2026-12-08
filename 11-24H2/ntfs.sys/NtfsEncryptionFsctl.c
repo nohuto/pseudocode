@@ -134,7 +134,7 @@ __int64 __fastcall NtfsEncryptionFsctl(__int64 a1, _IRP *a2)
     {
       ExReleaseResourceLite(*(PERESOURCE *)(v26 + 136));
 LABEL_9:
-      Address = NtfsMapUserBuffer((__int64)a2, 16);
+      Address = NtfsMapUserBuffer(a2, 16);
       Length = v4->Parameters.Read.Length;
       Parameters = v4->Parameters.CreatePipe.Parameters;
       v38 = Parameters;

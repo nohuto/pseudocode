@@ -51,16 +51,16 @@ __int64 __fastcall USBType1ChangePowerState(__int64 a1, int a2)
       v11 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 112));
       *(_BYTE *)(v2 + 45) = 0;
       KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 112), v11);
-      v5 = USBHwDataPipeReset(a1);
+      v5 = USBHwDataPipeReset((PKSPIN)a1);
       if ( v5 >= 0 )
       {
-        return (unsigned int)USBHwSelectStreamingAudioInterface(a1, *(unsigned __int8 **)(v6 + 144));
+        return (unsigned int)USBHwSelectStreamingAudioInterface((PKSPIN)a1, *(unsigned __int8 **)(v6 + 144));
       }
     }
   }
   else
   {
-    v5 = USBHwSelectStreamingAudioInterface(a1, *(unsigned __int8 **)(v6 + 136));
+    v5 = USBHwSelectStreamingAudioInterface((PKSPIN)a1, *(unsigned __int8 **)(v6 + 136));
     if ( v5 >= 0 )
     {
       v12 = *(_QWORD *)(v2 + 152);
@@ -72,7 +72,7 @@ __int64 __fastcall USBType1ChangePowerState(__int64 a1, int a2)
       {
         v13 = *(_DWORD *)(v2 + 104);
       }
-      v5 = USBType1SetSampleRate(a1, v13);
+      v5 = USBType1SetSampleRate((PKSPIN)a1, v13);
       if ( v5 < 0 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

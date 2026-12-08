@@ -27,9 +27,9 @@ __int64 __fastcall CExecuteItem::Execute(IUnknown **this)
   const CHAR *v5; // rcx
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
   IUnknown *v7; // r15
-  _QWORD *v8; // rbx
-  _QWORD *v9; // rax
-  _QWORD *v10; // rdi
+  struct IShellItem *v8; // rbx
+  struct IShellItem *v9; // rax
+  struct IShellItem *v10; // rdi
   UINT MenuDefaultItem; // eax
   const CHAR *v13; // rcx
   IUnknown *v14; // rdi
@@ -52,7 +52,7 @@ __int64 __fastcall CExecuteItem::Execute(IUnknown **this)
   HRESULT (__stdcall *v31)(IUnknown *, const IID *const, void **); // rdi
   int v32; // eax
   int v33; // eax
-  void *v34; // [rsp+40h] [rbp-40h] BYREF
+  struct IShellItem *v34; // [rsp+40h] [rbp-40h] BYREF
   int v35[2]; // [rsp+48h] [rbp-38h] BYREF
   IUnknown *pUnk; // [rsp+50h] [rbp-30h] BYREF
   LPWSTR v37; // [rsp+58h] [rbp-28h] BYREF
@@ -81,13 +81,13 @@ LABEL_26:
       v34 = 0LL;
       QueryInterface = punk->lpVtbl->QueryInterface;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v34);
-      if ( ((int (__fastcall *)(IUnknown *, GUID *, void **))QueryInterface)(
+      if ( ((int (__fastcall *)(IUnknown *, GUID *, struct IShellItem **))QueryInterface)(
              punk,
              &GUID_649e2263_dc09_466f_9d66_3eb133ee8f81,
              &v34) >= 0 )
       {
         v37 = ppwsz;
-        (*(void (__fastcall **)(void *, LPWSTR *, __int64))(*(_QWORD *)v34 + 24LL))(v34, &v37, 1LL);
+        ((void (__fastcall *)(struct IShellItem *, LPWSTR *, __int64))v34->lpVtbl->BindToHandler)(v34, &v37, 1LL);
       }
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v34);
     }
@@ -96,29 +96,29 @@ LABEL_26:
     v7 = this[22];
     punkSite = 0LL;
     v8 = 0LL;
-    v9 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+    v9 = (struct IShellItem *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
     v10 = v9;
     v34 = v9;
     if ( v9 )
     {
       Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IServiceProvider>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IServiceProvider>(v9);
-      *v10 = off_180650570;
-      v10[3] = v7;
+      v10->lpVtbl = (struct IShellItemVtbl *)off_180650570;
+      v10[3].lpVtbl = (struct IShellItemVtbl *)v7;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v10 + 3);
       v8 = v10;
       v34 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IPopupCommandHandler::___IPopupWindow___IPopupCommand____::DelegateInvokeHelper_IPopupCommandHandler__lambda_ec1faf3780b50c0982032afb3f78ef2c__const____1_IPopupWindow___IPopupCommand_____::_MakeAllocator_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IPopupCommandHandler::___IPopupWindow___IPopupCommand____::DelegateInvokeHelper_IPopupCommandHandler__lambda_ec1faf3780b50c0982032afb3f78ef2c__const____1_IPopupWindow___IPopupCommand_____(&v34);
+    Microsoft::WRL::Details::MakeAllocator_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IPopupCommandHandler::___IPopupWindow___IPopupCommand____::DelegateInvokeHelper_IPopupCommandHandler__lambda_ec1faf3780b50c0982032afb3f78ef2c__const____1_IPopupWindow___IPopupCommand_____::_MakeAllocator_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IPopupCommandHandler::___IPopupWindow___IPopupCommand____::DelegateInvokeHelper_IPopupCommandHandler__lambda_ec1faf3780b50c0982032afb3f78ef2c__const____1_IPopupWindow___IPopupCommand_____((void **)&v34);
     if ( !v8 )
     {
       v3 = -2147024882;
       goto LABEL_25;
     }
-    v3 = (*(__int64 (__fastcall **)(_QWORD *, GUID *, IUnknown **))*v8)(
+    v3 = ((__int64 (__fastcall *)(struct IShellItem *, GUID *, IUnknown **))v8->lpVtbl->QueryInterface)(
            v8,
            &GUID_00000000_0000_0000_c000_000000000046,
            &punkSite);
-    (*(void (__fastcall **)(_QWORD *))(*v8 + 16LL))(v8);
+    ((void (__fastcall *)(struct IShellItem *))v8->lpVtbl->Release)(v8);
     if ( v3 < 0 )
     {
 LABEL_25:
@@ -262,11 +262,14 @@ LABEL_23:
   v27 = pUnk;
   v28 = pUnk->lpVtbl->QueryInterface;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v34);
-  if ( ((int (__fastcall *)(IUnknown *, GUID *, void **))v28)(v27, &GUID_e157c3a1_a532_4de2_9480_1452b7426eee, &v34) >= 0 )
+  if ( ((int (__fastcall *)(IUnknown *, GUID *, struct IShellItem **))v28)(
+         v27,
+         &GUID_e157c3a1_a532_4de2_9480_1452b7426eee,
+         &v34) >= 0 )
   {
     if ( v34 )
     {
-      v29 = (*(__int64 (__fastcall **)(void *, LPWSTR))(*(_QWORD *)v34 + 24LL))(v34, ppwsz);
+      v29 = ((__int64 (__fastcall *)(struct IShellItem *, LPWSTR))v34->lpVtbl->BindToHandler)(v34, ppwsz);
       v17 = v29;
       if ( v29 < 0 )
       {

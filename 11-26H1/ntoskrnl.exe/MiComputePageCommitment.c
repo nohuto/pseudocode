@@ -30,7 +30,7 @@ __int64 __fastcall MiComputePageCommitment(
         _QWORD *a5)
 {
   int v6; // ecx
-  __int64 p_Blink; // rbx
+  _KPROCESS *v7; // rbx
   unsigned __int64 v8; // rbp
   unsigned __int64 v9; // r13
   int v10; // edi
@@ -63,7 +63,7 @@ __int64 __fastcall MiComputePageCommitment(
   v33 = 0;
   v6 = *(_DWORD *)(a3 + 48);
   Process = KeGetCurrentThread()->ApcState.Process;
-  p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+  v7 = (_KPROCESS *)((char *)Process + 1024);
   ActiveProcessors = Process[2].ActiveProcessors;
   v8 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v9 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -81,7 +81,7 @@ __int64 __fastcall MiComputePageCommitment(
   {
     *a4 = 0LL;
   }
-  v13 = MiLockWorkingSetShared(p_Blink);
+  v13 = MiLockWorkingSetShared(v7);
   v32 = v13;
 LABEL_6:
   if ( v8 <= v9 )
@@ -183,13 +183,13 @@ LABEL_23:
         v16 += 8LL;
         if ( (v16 & 0xFFF) == 0 || v8 > v9 )
         {
-          p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+          v7 = (_KPROCESS *)((char *)Process + 1024);
           MiUnlockPageTableInternal((__int64)&Process[2].ReadyListHead.Blink, v31);
           if ( MiWorkingSetIsContended((__int64)&Process[2].ReadyListHead.Blink, 0) || KeShouldYieldProcessor() )
           {
             LOBYTE(v12) = v32;
-            MiUnlockWorkingSetShared(p_Blink, v12);
-            v13 = MiLockWorkingSetShared(p_Blink);
+            MiUnlockWorkingSetShared((__int64)v7, v12);
+            v13 = MiLockWorkingSetShared(v7);
             v32 = v13;
           }
           else
@@ -202,6 +202,6 @@ LABEL_23:
     }
   }
   LOBYTE(v12) = v13;
-  MiUnlockWorkingSetShared(p_Blink, v12);
+  MiUnlockWorkingSetShared((__int64)v7, v12);
   return v11;
 }

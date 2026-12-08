@@ -18,20 +18,20 @@
  *     strncpy_s
  */
 
-void __fastcall PspCatchCriticalBreak(__int64 a1, ULONG_PTR a2, const char *a3, _EJOB *a4, int a5)
+void __fastcall PspCatchCriticalBreak(__int64 a1, struct _KTHREAD *a2, const char *a3, _EJOB *a4, int a5)
 {
   __int64 v8; // rdx
   const CHAR *v9; // r8
   char v10; // al
   char v11; // bl
-  _KPROCESS *v12; // rdi
-  _KPROCESS *Process; // rbp
+  _KPROCESS *Process; // rdi
+  _KPROCESS *v13; // rbp
   void *ServerSiloGlobals; // rbx
   CHAR Response[8]; // [rsp+30h] [rbp-68h] BYREF
   _KAPC_STATE ApcState; // [rsp+38h] [rbp-60h] BYREF
 
   memset(&ApcState, 0, sizeof(ApcState));
-  if ( (int)PsGetServerSiloState((__int64)a4) < 2 )
+  if ( (int)PsGetServerSiloState(a4) < 2 )
   {
     if ( !(_BYTE)KdDebuggerEnabled )
     {
@@ -72,25 +72,25 @@ LABEL_15:
     if ( !v10 )
     {
 LABEL_16:
-      v11 = *(_BYTE *)a2 & 0x7F;
+      v11 = a2->Header.Type & 0x7F;
       if ( v11 == 6 )
       {
-        v12 = *(_KPROCESS **)(a2 + 544);
+        Process = a2->Process;
       }
       else
       {
-        v12 = (_KPROCESS *)a2;
+        Process = (_KPROCESS *)a2;
       }
       if ( PsIsHostSilo(a4) )
       {
-        Process = KeGetCurrentThread()->ApcState.Process;
-        if ( v12 != Process )
+        v13 = KeGetCurrentThread()->ApcState.Process;
+        if ( Process != v13 )
         {
-          KeStackAttachProcess(v12, &ApcState);
+          KeStackAttachProcess(Process, &ApcState);
         }
-        KeBugCheckEx(0xEFu, a2, v11 == 6, (ULONG_PTR)Process, 0LL);
+        KeBugCheckEx(0xEFu, (ULONG_PTR)a2, v11 == 6, (ULONG_PTR)v13, 0LL);
       }
-      ServerSiloGlobals = PsGetServerSiloGlobals((__int64)a4);
+      ServerSiloGlobals = PsGetServerSiloGlobals(a4);
       if ( !_InterlockedCompareExchange((volatile signed __int32 *)ServerSiloGlobals + 335, 1, 0) )
       {
         strncpy_s((char *)ServerSiloGlobals + 1348, 0xFuLL, a3, 0xFFFFFFFFFFFFFFFFuLL);

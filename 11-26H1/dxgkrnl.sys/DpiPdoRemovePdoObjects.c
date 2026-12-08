@@ -26,7 +26,7 @@ __int64 __fastcall DpiPdoRemovePdoObjects(__int64 a1, char a2, struct _DXGK_DISP
   KeEnterCriticalRegion();
   v7 = (_ERESOURCE *)(v3 + 3440);
   ExAcquireResourceExclusiveLite((PERESOURCE)(v3 + 3440), 1u);
-  v8 = DpiAcquireCoreSyncAccessSafe(a1, 1);
+  v8 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 1);
   v10 = (_QWORD *)(v3 + 3600);
   v11 = *(_QWORD **)(v3 + 3600);
   v12 = v8 >= 0;
@@ -46,11 +46,11 @@ __int64 __fastcall DpiPdoRemovePdoObjects(__int64 a1, char a2, struct _DXGK_DISP
   }
   if ( a2 )
   {
-    DpiPdoDestroyPendingPdoObjects(a1);
+    DpiPdoDestroyPendingPdoObjects((PDEVICE_OBJECT)a1);
   }
   if ( v12 )
   {
-    DpiReleaseCoreSyncAccessSafe(a1, 1, v9);
+    DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 1, v9);
   }
   ExReleaseResourceLite(v7);
   KeLeaveCriticalRegion();

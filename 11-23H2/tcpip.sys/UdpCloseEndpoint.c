@@ -101,7 +101,7 @@ __int64 __fastcall UdpCloseEndpoint(__int64 a1, _QWORD *a2)
   __int64 v46; // rcx
   _QWORD **v47; // rbx
   __int64 v48; // rdi
-  __int64 (__fastcall *v49)(PVOID); // rax
+  void (__fastcall *v49)(PVOID); // rax
   void *v50; // rcx
   void *v51; // rcx
   __int64 v52; // rcx
@@ -121,7 +121,7 @@ __int64 __fastcall UdpCloseEndpoint(__int64 a1, _QWORD *a2)
   __int64 v66; // rax
   _QWORD *v67; // rdi
   __int64 v68; // rax
-  __int64 (__fastcall *v69)(); // rax
+  __int64 (__fastcall *v69)(__int64 *); // rax
   __int64 v70; // rcx
   __int64 v71; // r8
   __int64 v72; // rbx
@@ -749,7 +749,7 @@ LABEL_231:
             v48 = v20[28];
             if ( v48 )
             {
-              v49 = *(__int64 (__fastcall **)(PVOID))(*(_QWORD *)(v20[4] + 48LL) + 264LL);
+              v49 = *(void (__fastcall **)(PVOID))(*(_QWORD *)(v20[4] + 48LL) + 264LL);
               if ( v49 == IpNlpCleanupSessionInfo )
               {
                 if ( *(_QWORD *)v48 )
@@ -861,7 +861,7 @@ LABEL_231:
               v67 = *(_QWORD **)(v66 + 40);
               v68 = *(_QWORD *)(v66 + 48);
               v137[0] = v67;
-              v69 = *(__int64 (__fastcall **)())(v68 + 224);
+              v69 = *(__int64 (__fastcall **)(__int64 *))(v68 + 224);
               if ( v69 == IpNlpDereferenceCompartment )
               {
                 if ( _InterlockedExchangeAdd(
@@ -889,14 +889,14 @@ LABEL_231:
                 {
                   IoQueueWorkItem(
                     *(PIO_WORKITEM *)(v65 + 128),
-                    IppCleanupCompartmentWorkerRoutine,
+                    (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
                     DelayedWorkQueue,
                     (PVOID)v65);
                 }
               }
               else
               {
-                ((void (__fastcall *)(_QWORD *))v69)(v137);
+                v69(v137);
               }
             }
             v70 = v20[4];

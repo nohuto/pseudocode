@@ -53,7 +53,7 @@ __int64 __fastcall CGlobalSurfaceManager::ProcessSurfaceUpdates(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSSURFACEUPDATES_Start,
       v8,
       1u,
@@ -90,7 +90,7 @@ LABEL_8:
                                        (CGlobalSurfaceManager *)((char *)this + 16),
                                        *(struct _LUID *)(v15 + 4));
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::operator=(
-        (__int64 *)&v22,
+        &v22,
         (__int64)CompositionSurfaceInfoByLuid);
       if ( v22.Ptr )
       {
@@ -117,7 +117,7 @@ LABEL_8:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McTemplateU0qq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSSURFACEUPDATES_Stop,
       v5,
       v4);

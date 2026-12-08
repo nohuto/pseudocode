@@ -15,11 +15,13 @@ __int64 __fastcall lambda_2e9bf3ec7a08e51d050b1a86621a2de7_::operator()(__int64 
 {
   __int64 v1; // rdi
   _QWORD *v2; // rax
-  __int64 v4[5]; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown *v4[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  v4[0] = Platform::Details::ResolveWeakReference((__int64)&_uuidof__AVXamlAltTabViewController__, a1);
+  v4[0] = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                               (__int64)&_uuidof__AVXamlAltTabViewController__,
+                               a1);
   v1 = __abi_winrt_ptr_ctor(v4[0]);
-  v4[1] = v1;
+  v4[1] = (struct IUnknown *)v1;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4[0]);
   if ( v1 )
   {
@@ -29,9 +31,9 @@ __int64 __fastcall lambda_2e9bf3ec7a08e51d050b1a86621a2de7_::operator()(__int64 
     (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v2 + 24LL))(*v2);
     if ( v4[0] )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v4[0] + 16LL))(v4[0]);
+      ((void (__fastcall *)(struct IUnknown *))v4[0]->lpVtbl->Release)(v4[0]);
     }
     _revoke___factory_event_revoker_UICompositionTargetStatics3_Media_Xaml_UI_Windows_winrt___MP8type___abi_UICompositionTargetStatics3_Media_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)(v1 + 320));
   }
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v1);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v1);
 }

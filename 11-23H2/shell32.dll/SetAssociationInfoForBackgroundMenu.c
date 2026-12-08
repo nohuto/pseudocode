@@ -111,7 +111,7 @@ LABEL_24:
       (const char *)(unsigned int)v10);
     goto LABEL_25;
   }
-  v12 = IsShellItemUnderStorageProviderAndShowsState((__int64 *)v18, &v16);
+  v12 = IsShellItemUnderStorageProviderAndShowsState((struct IShellItem *)v18, &v16);
   if ( v12 >= 0 )
   {
     if ( (_BYTE)v16 )

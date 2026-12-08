@@ -122,7 +122,8 @@ __int64 __fastcall WfpInspectReceiveControlShimV6(
   v67 = 0LL;
   v65[0] = 4097;
   memset(v64, 0, sizeof(v64));
-  v64[5] = __PAIR64__(a13, a12);
+  LODWORD(v64[5]) = a12;
+  HIDWORD(v64[5]) = a13;
   LODWORD(v64[0]) = 3076;
   v20 = *(int ***)(a4 + 8);
   v21 = **v20;
@@ -187,7 +188,7 @@ __int64 __fastcall WfpInspectReceiveControlShimV6(
   {
     if ( a11 )
     {
-      ProfileIdFromPacketInbound = WfpGetProfileIdFromPacketInbound(a7, a14 != 0, a11);
+      ProfileIdFromPacketInbound = WfpGetProfileIdFromPacketInbound(a7, a14 != 0, (NET_BUFFER_LIST *)a11);
     }
     goto LABEL_61;
   }
@@ -281,7 +282,11 @@ LABEL_83:
       }
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)v25 + 8, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem((PIO_WORKITEM)v25[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v25);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)v25[16],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          v25);
       }
     }
     if ( v31 )
@@ -294,7 +299,11 @@ LABEL_83:
       }
       if ( _InterlockedExchangeAdd(v31 + 38, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem(*((PIO_WORKITEM *)v31 + 18), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v31);
+        IoQueueWorkItem(
+          *((PIO_WORKITEM *)v31 + 18),
+          (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+          DelayedWorkQueue,
+          (PVOID)v31);
       }
     }
     v37 = 0LL;
@@ -370,7 +379,11 @@ LABEL_88:
       }
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)v41 + 8, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem((PIO_WORKITEM)v41[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v41);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)v41[16],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          v41);
       }
     }
     if ( v37 )
@@ -383,7 +396,11 @@ LABEL_88:
       }
       if ( _InterlockedExchangeAdd(v37 + 38, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem(*((PIO_WORKITEM *)v37 + 18), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v37);
+        IoQueueWorkItem(
+          *((PIO_WORKITEM *)v37 + 18),
+          (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+          DelayedWorkQueue,
+          (PVOID)v37);
       }
     }
     v29 = v49;

@@ -14,11 +14,11 @@ char __fastcall winrt::impl::call_factory_cast<bool (*)(winrt::WindowsUdk::Syste
   signed int v1; // eax
   unsigned int v3; // [rsp+20h] [rbp-28h] BYREF
   __int128 v4; // [rsp+28h] [rbp-20h]
-  char (__fastcall *v5)(__int64 *); // [rsp+50h] [rbp+8h] BYREF
+  __int64 (__fastcall *v5)(__int64 *); // [rsp+50h] [rbp+8h] BYREF
   signed int v6; // [rsp+58h] [rbp+10h] BYREF
   __int64 *v7; // [rsp+60h] [rbp+18h]
 
-  v5 = (char (__fastcall *)(__int64 *))a1;
+  v5 = a1;
   v7 = &qword_180930668;
   _InterlockedIncrement64(&qword_180930668);
   if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7> )
@@ -26,8 +26,8 @@ char __fastcall winrt::impl::call_factory_cast<bool (*)(winrt::WindowsUdk::Syste
     LOBYTE(v5) = 0;
     v3 = 0;
     v4 = 0LL;
-    v1 = (*(__int64 (__fastcall **)(__int64, char (__fastcall **)(__int64 *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>
-                                                                             + 48LL))(
+    v1 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(__int64 *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>
+                                                                                + 48LL))(
            winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>,
            &v5);
     winrt::check_hresult(&v6, v1, &v3);
@@ -37,9 +37,9 @@ char __fastcall winrt::impl::call_factory_cast<bool (*)(winrt::WindowsUdk::Syste
   else
   {
     _InterlockedDecrement64(&qword_180930668);
-    v5 = winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::IsSystemProvided;
+    v5 = (__int64 (__fastcall *)(__int64 *))winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::IsSystemProvided;
     return winrt::impl::factory_cache_entry<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>::call<bool (*)(winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 const &)>(
              0LL,
-             (__int64 (__fastcall **)(__int64 *))&v5);
+             &v5);
   }
 }

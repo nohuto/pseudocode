@@ -17,8 +17,8 @@ __int64 __fastcall CActivationBasedCollection<Microsoft::WRL::ComPtr<IClassicWin
 {
   unsigned int v7; // esi
   unsigned __int64 i; // rdi
-  __int64 (__fastcall ***v9)(__int64, __int64, HWND **); // rbx
-  __int64 (__fastcall *v10)(__int64, __int64, HWND **); // rax
+  __int64 (__fastcall ***v9)(__int64, GUID *, HWND **); // rbx
+  __int64 (__fastcall *v10)(__int64, GUID *, HWND **); // rax
   int v11; // eax
   HWND *v12; // rcx
   bool (__fastcall *v13)(HWND *, HWND); // rax
@@ -34,10 +34,10 @@ __int64 __fastcall CActivationBasedCollection<Microsoft::WRL::ComPtr<IClassicWin
   for ( i = 0LL; i < *(_QWORD *)(a1 + 16); ++i )
   {
     v19 = 0LL;
-    v9 = *(__int64 (__fastcall ****)(__int64, __int64, HWND **))(*(_QWORD *)(a1 + 8) + 8 * i);
+    v9 = *(__int64 (__fastcall ****)(__int64, GUID *, HWND **))(*(_QWORD *)(a1 + 8) + 8 * i);
     if ( v9 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, HWND **)))(*v9)[1])(v9);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, HWND **)))(*v9)[1])(v9);
     }
     v18 = 0LL;
     v10 = **v9;
@@ -50,7 +50,7 @@ __int64 __fastcall CActivationBasedCollection<Microsoft::WRL::ComPtr<IClassicWin
     }
     else
     {
-      v11 = v10((__int64)v9, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v18);
+      v11 = v10((__int64)v9, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v18);
     }
     v12 = v18;
     if ( v11 >= 0
@@ -72,7 +72,7 @@ __int64 __fastcall CActivationBasedCollection<Microsoft::WRL::ComPtr<IClassicWin
       v18 = 0LL;
       (*((void (__fastcall **)(HWND *))*v12 + 2))(v12);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, HWND **)))(*v9)[2])(v9);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, HWND **)))(*v9)[2])(v9);
     if ( !v16 )
     {
       *a4 = i;

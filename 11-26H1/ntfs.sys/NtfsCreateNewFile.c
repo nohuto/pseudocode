@@ -88,8 +88,8 @@ __int64 __fastcall NtfsCreateNewFile(
         LONGLONG a10,
         __int64 a11)
 {
-  __int64 v11; // r12
-  __int64 v13; // rsi
+  LONGLONG v11; // r12
+  LONGLONG v13; // rsi
   int OwnerId; // r13d
   __int64 v15; // r15
   __int64 result; // rax
@@ -256,7 +256,7 @@ __int64 __fastcall NtfsCreateNewFile(
   char v177; // [rsp+98h] [rbp-2D0h] BYREF
   char v178; // [rsp+99h] [rbp-2CFh]
   int v179; // [rsp+9Ch] [rbp-2CCh] BYREF
-  unsigned __int32 v180; // [rsp+A0h] [rbp-2C8h]
+  int v180; // [rsp+A0h] [rbp-2C8h]
   BOOLEAN OwnerDefaulted[4]; // [rsp+A4h] [rbp-2C4h] BYREF
   unsigned int v182; // [rsp+A8h] [rbp-2C0h] BYREF
   int v183; // [rsp+ACh] [rbp-2BCh]
@@ -485,7 +485,7 @@ LABEL_37:
     if ( ((*(_DWORD *)(v30 + 4) & 0x100) != 0 && v11 != *(_QWORD *)(v15 + 32) || ((a8 - 128) & 0xFFFFFFDF) != 0)
       && (*(int *)(v30 + 176) >= 0
        || _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v30 + 320) + 132LL), 4, 4)
-       || (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)a6, 0LL) < 0) )
+       || (int)TxfConvertMungedNameToTxfFileId(0LL, a6, 0LL) < 0) )
     {
       if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -548,7 +548,7 @@ LABEL_37:
       v38 = 0;
       v196 = 0;
     }
-    NtfsAccessCheck(a1, v13, *(_QWORD **)(v11 + 184), 0LL, (__int64)Irp, v38, 1, 1, 0);
+    NtfsAccessCheck(a1, v13, *(_QWORD **)(v11 + 184), 0LL, Irp, v38, 1, 1, 0);
     v40 = v36[4] | v36[5];
     v36[5] = v40;
     if ( (v40 & 0x2000000) != 0 )
@@ -561,7 +561,14 @@ LABEL_37:
     v191 = NtfsCacheSharedSecurityForCreate((_QWORD *)a1, *(_QWORD *)(v11 + 184));
     if ( !*(_WORD *)(v11 + 656) )
     {
-      NtfsBuildNormalizedNameWithTxfIsolation(a1, *(_QWORD *)(v11 + 184), v11, 0, 0LL, 0LL, (_OWORD *)(v11 + 656));
+      NtfsBuildNormalizedNameWithTxfIsolation(
+        a1,
+        *(_QWORD *)(v11 + 184),
+        v11,
+        0,
+        0LL,
+        0LL,
+        (UNICODE_STRING *)(v11 + 656));
     }
     v42 = Name;
     v43 = Name->Length + *(unsigned __int16 *)(v11 + 656);
@@ -842,7 +849,14 @@ LABEL_123:
               if ( byte_1400999C0 )
               {
                 *(_OWORD *)P = 0LL;
-                NtfsBuildNormalizedNameWithTxfIsolation(a1, *(_QWORD *)(v13 + 96), 0LL, 0, 0LL, 0LL, P);
+                NtfsBuildNormalizedNameWithTxfIsolation(
+                  a1,
+                  *(_QWORD *)(v13 + 96),
+                  0LL,
+                  0,
+                  0LL,
+                  0LL,
+                  (UNICODE_STRING *)P);
                 if ( P[1] )
                 {
                   v71 = ((__int64 (__fastcall *)(_QWORD, PIRP, _QWORD, PVOID *, char *))qword_140099978)(
@@ -1421,7 +1435,7 @@ LABEL_418:
         }
         if ( *(int *)(*(_QWORD *)(v11 + 184) + 176LL) < 0 )
         {
-          v119 = TxfConvertMungedNameToTxfFileId(0LL, (__int64)Name, 0LL);
+          v119 = TxfConvertMungedNameToTxfFileId(0LL, Name, 0LL);
           v115 = 0;
           if ( v119 < 0
             || (*(_DWORD *)(a1 + 436) & 0x80008) == 0
@@ -1536,7 +1550,7 @@ LABEL_418:
         NtfsAssignSecurity(
           (_QWORD *)a1,
           *(_QWORD *)(v195 + 184),
-          (__int64)Irp,
+          Irp,
           v53,
           (LARGE_INTEGER *)v193,
           Bcb,
@@ -1608,7 +1622,7 @@ LABEL_418:
             (__int64)v53,
             (_FILE_FULL_EA_INFORMATION *)MasterIrp,
             *(_DWORD *)(*(_QWORD *)(v13 + 176) + 32LL),
-            (__int64)&Irp->IoStatus);
+            &Irp->IoStatus);
         }
         v134 = *(_QWORD *)(v13 + 224);
         if ( v134 && _bittest16((const signed __int16 *)(v134 + 2), 9u) )
@@ -1660,7 +1674,7 @@ LABEL_418:
         *(_QWORD *)(v13 + 96) = v53;
         NtfsEncryptionCreateCallback(
           a1,
-          (__int64)v138,
+          v138,
           *(_QWORD *)(v13 + 104),
           *(_QWORD *)(v13 + 112),
           *(_QWORD *)(v11 + 184),

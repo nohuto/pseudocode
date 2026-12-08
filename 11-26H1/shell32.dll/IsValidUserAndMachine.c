@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=5
 __int64 __fastcall IsValidUserAndMachine(const unsigned __int16 *a1, LPCWCH lpString1)
 {
-  HRESULT NamedPropertyStoreForComputer; // ebx
+  int NamedPropertyStoreForComputer; // ebx
   LONG lVal; // edi
   int FailIf; // esi
   bool v7; // di

@@ -68,12 +68,12 @@ __int64 __fastcall VrpCreateNamespaceNode(
   }
   VrpStripTrailingCharacters(a2);
   VrpStripTrailingCharacters(a4);
-  VrpGetNextToken(a2, &v36, (__int64)&String1);
+  VrpGetNextToken(a2, &v36, &String1);
   if ( !RtlEqualUnicodeString(&String1, &VrpRegistryString, 1u) )
   {
     return (unsigned int)-1073741811;
   }
-  VrpGetNextToken(a2, &v36, (__int64)&String1);
+  VrpGetNextToken(a2, &v36, &String1);
   Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x48uLL, 'geRV');
   v14 = Pool2;
   if ( !Pool2 )
@@ -107,7 +107,7 @@ __int64 __fastcall VrpCreateNamespaceNode(
       memmove(v20, *((const void **)a4 + 1), *a4);
       *((_WORD *)v14 + 32) = VrpCountPathComponents((unsigned __int16 *)v14);
       *((_WORD *)v14 + 33) = VrpCountPathComponents((unsigned __int16 *)v14 + 12);
-      VrpGetNextToken(a2, &v36, (__int64)&String1);
+      VrpGetNextToken(a2, &v36, &String1);
       if ( !String1.Length )
       {
 LABEL_16:
@@ -141,7 +141,7 @@ LABEL_16:
         {
           do
           {
-            VrpGetNextToken((unsigned __int16 *)v14, &v36, (__int64)&String1);
+            VrpGetNextToken((unsigned __int16 *)v14, &v36, &String1);
             --v25;
           }
           while ( v25 );

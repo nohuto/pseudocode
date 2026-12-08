@@ -36,7 +36,7 @@ struct WindowMargins::CWindowMarginProp *__fastcall WindowMargins::CheckForChang
   char v6; // si
   char v7; // di
   __int64 v8; // rdx
-  __int64 v9; // rsi
+  struct WindowMargins::CWindowMarginProp *v9; // rsi
   __int64 v10; // rdi
   char v11; // bp
   char v12; // bl
@@ -106,7 +106,7 @@ struct WindowMargins::CWindowMarginProp *__fastcall WindowMargins::CheckForChang
       v29);
   }
   result = WindowMargins::CWindowMarginProp::GetOrCreate(a1, a2);
-  v9 = (__int64)result;
+  v9 = result;
   if ( !result )
   {
     return result;
@@ -137,9 +137,9 @@ LABEL_27:
     {
       WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) + 272LL);
     }
-    v13 = *WindowMargins::CWindowMarginProp::CalculateWindowMargins(v9, &v38, a1, WindowDpiLastNotify, 1);
+    v13 = *WindowMargins::CWindowMarginProp::CalculateWindowMargins((__int64)v9, &v38, a1, WindowDpiLastNotify, 1);
     v38 = v13;
-    *(_QWORD *)(v9 + 44) = v13;
+    *(_QWORD *)((char *)v9 + 44) = v13;
     goto LABEL_19;
   }
   v10 = *(_QWORD *)((char *)result + 44);
@@ -174,7 +174,7 @@ LABEL_27:
   {
     goto LABEL_27;
   }
-  CWindowProp::RemoveAndDeleteProp((CWindowProp *)v9);
+  CWindowProp::RemoveAndDeleteProp(v9);
 LABEL_19:
   if ( __PAIR32__(WORD1(v37), v10) == (_DWORD)v13 )
   {

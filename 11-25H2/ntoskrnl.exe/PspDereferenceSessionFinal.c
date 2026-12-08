@@ -31,17 +31,17 @@ void PspDereferenceSessionFinal()
   CurrentThread = KeGetCurrentThread();
   Process = CurrentThread->ApcState.Process;
   CycleTime = Process[1].CycleTime;
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   *(_DWORD *)(CycleTime + 4) |= 2u;
   if ( *(_DWORD *)(CycleTime + 52) )
   {
     KeInitializeGate(CycleTime + 56, 0);
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
-    KeWaitForGate(CycleTime + 56, 18LL);
+    PspUnlockProcessListExclusive(CurrentThread);
+    KeWaitForGate(CycleTime + 56, 18, 0);
   }
   else
   {
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
   }
   if ( *(_QWORD *)(CycleTime + 40) )
   {
@@ -61,7 +61,7 @@ void PspDereferenceSessionFinal()
   if ( Process[1].ReadyListHead.Flink )
   {
     v5 = KeGetCurrentThread();
-    PspLockProcessListExclusive((__int64)v5);
+    PspLockProcessListExclusive(v5);
     Flink = p_ReadyListHead->Flink;
     if ( p_ReadyListHead->Flink->Blink != p_ReadyListHead
       || (Blink = Process[1].ReadyListHead.Blink, Blink->Flink != p_ReadyListHead) )
@@ -70,7 +70,7 @@ void PspDereferenceSessionFinal()
     }
     Blink->Flink = Flink;
     Flink->Blink = Blink;
-    PspUnlockProcessListExclusive((__int64)v5);
+    PspUnlockProcessListExclusive(v5);
     p_ReadyListHead->Flink = 0LL;
   }
   v8 = *(void **)(CycleTime + 160);

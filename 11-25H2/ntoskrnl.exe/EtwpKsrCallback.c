@@ -16,7 +16,7 @@ void __fastcall EtwpKsrCallback(PVOID CallbackContext, PVOID Argument1, PVOID Ar
   int v3; // edi
   bool v4; // al
   unsigned int v5; // esi
-  __int64 i; // rax
+  struct _ETW_SILODRIVERSTATE *i; // rax
   unsigned int *v7; // rax
   unsigned int *v8; // rbx
   __int64 v9; // rbp
@@ -50,7 +50,7 @@ LABEL_9:
   v4 = !v3 || v3 == 3;
   EtwpKsrPrepared = v4;
   v5 = 0;
-  for ( i = EtwpHostSiloState; v5 < *(_DWORD *)(EtwpHostSiloState + 16); ++v5 )
+  for ( i = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState; v5 < *(_DWORD *)(EtwpHostSiloState + 16); ++v5 )
   {
     v7 = EtwpAcquireLoggerContextByLoggerId(i, v5, 0);
     v8 = v7;
@@ -76,6 +76,6 @@ LABEL_9:
       }
       EtwpReleaseLoggerContext(v8, v10);
     }
-    i = EtwpHostSiloState;
+    i = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
   }
 }

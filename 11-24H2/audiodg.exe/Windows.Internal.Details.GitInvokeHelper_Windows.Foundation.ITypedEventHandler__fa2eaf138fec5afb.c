@@ -15,17 +15,17 @@ __int64 __fastcall Windows::Internal::Details::GitInvokeHelper<Windows::Foundati
 {
   __int64 v6; // rcx
   int v7; // ebx
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
 
-  v9 = 0LL;
+  v9.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
   if ( *(_QWORD *)(a1 + 48) )
   {
-    v9 = 0LL;
+    v9.lpVtbl = 0LL;
     v6 = *(_QWORD *)(a1 + 48);
     if ( v6 )
     {
-      v7 = (*(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v6 + 24LL))(
+      v7 = (*(__int64 (__fastcall **)(__int64, GUID *, struct IUnknown *))(*(_QWORD *)v6 + 24LL))(
              v6,
              &GUID_610c5f91_da25_52b0_ae7d_2d3a45cdf4ef,
              &v9);
@@ -36,12 +36,15 @@ __int64 __fastcall Windows::Internal::Details::GitInvokeHelper<Windows::Foundati
     }
     if ( v7 >= 0 )
     {
-      v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v9 + 24LL))(v9, a2, a3);
+      v7 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64, __int64))v9.lpVtbl->QueryInterface + 3))(
+             v9.lpVtbl,
+             a2,
+             a3);
     }
   }
   else
   {
-    v9 = 0LL;
+    v9.lpVtbl = 0LL;
     v7 = -2147024809;
   }
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);

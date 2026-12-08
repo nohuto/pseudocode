@@ -29,7 +29,7 @@ char __fastcall KiIntSteerLogProc(char a1)
   {
     v1 = &PPM_ETW_INTERRUPT_STEERING_PROC_RUNDOWN;
   }
-  result = KiIntSteerEtwEventEnabled((__int64)v1);
+  result = KiIntSteerEtwEventEnabled(v1);
   if ( result )
   {
     v3 = KeActiveProcessors.Bitmap[0];

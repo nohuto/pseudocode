@@ -35,7 +35,7 @@ __int64 __fastcall MmEnoughMemoryForWrite(__int64 *a1)
     {
       v14 = 1;
     }
-    v15 = MiLockSectionControlArea(a1, v14, &v16);
+    v15 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a1, v14, &v16);
     v3 = v15;
     if ( !v15 )
     {

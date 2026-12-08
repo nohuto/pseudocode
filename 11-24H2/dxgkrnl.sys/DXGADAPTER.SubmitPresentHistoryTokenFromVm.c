@@ -80,7 +80,7 @@ __int64 __fastcall DXGADAPTER::SubmitPresentHistoryTokenFromVm(
   signed __int64 v23; // rtt
   __int64 v25; // rdx
   __int64 v26; // rax
-  __int64 *v27; // rcx
+  PVOID *v27; // rcx
   __int64 v28; // rdi
   __int64 v29; // rdx
   __int64 v30; // r9
@@ -260,7 +260,7 @@ LABEL_11:
           0LL,
           0LL,
           0LL);
-        v27 = &v116;
+        v27 = (PVOID *)&v116;
         v116 = 64245557LL;
         v117 = 0;
 LABEL_18:
@@ -287,7 +287,7 @@ LABEL_124:
             0LL,
             0LL,
             0LL);
-          v27 = (__int64 *)Entry;
+          v27 = Entry;
           LODWORD(Entry[0]) = 64245557;
           *(PVOID *)((char *)Entry + 4) = (PVOID)1;
           goto LABEL_18;

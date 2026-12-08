@@ -10,7 +10,7 @@
 __int64 __fastcall ITEM_IMAGE_RESULT::DestroyCB(__int64 *p, void *pData)
 {
   ITEM_ENTRY::DestroyCB(p, 0LL);
-  SafeRelease<IViewSettings>(p + 6);
-  SafeRelease<IViewSettings>(p + 7);
+  SafeRelease<IViewSettings>((IUnknown *)p + 6);
+  SafeRelease<IViewSettings>((IUnknown *)p + 7);
   return 1LL;
 }

@@ -32,7 +32,7 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::_Ge
   struct IInspectable *v2; // r12
   unsigned int v4; // r13d
   void *v5; // rax
-  __int64 v6; // rbx
+  void *v6; // rbx
   int ResourceStringById; // edi
   HSTRING v8; // rbx
   HSTRING *v9; // r8
@@ -57,27 +57,27 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::_Ge
   unsigned __int16 **v29; // [rsp+50h] [rbp-10h] BYREF
   struct IInspectable *v30; // [rsp+A8h] [rbp+48h] BYREF
   void *v31; // [rsp+B0h] [rbp+50h] BYREF
-  __int64 v32; // [rsp+B8h] [rbp+58h] BYREF
+  RTL_SRWLOCK v32; // [rsp+B8h] [rbp+58h] BYREF
 
   v30 = (struct IInspectable *)a2;
   v2 = (struct IInspectable *)a2;
   v4 = 0;
   *a2 = 0LL;
-  v32 = 0LL;
+  v32.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v32);
-  v32 = 0LL;
+  v32.Ptr = 0LL;
   v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v31 = v5;
   v6 = 0LL;
   if ( v5 )
   {
-    v6 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
+    v6 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
     v31 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v31);
   if ( v6 )
   {
-    v32 = v6;
+    v32.Ptr = v6;
     ResourceStringById = 0;
   }
   else
@@ -108,7 +108,7 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::_Ge
       if ( ResourceStringById >= 0 )
       {
         ResourceStringById = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                               v32,
+                               (__int64)v32.Ptr,
                                0,
                                (__int64)v27,
                                1);
@@ -133,7 +133,7 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::_Ge
     {
 LABEL_44:
       ResourceStringById = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                             v32,
+                             (__int64)v32.Ptr,
                              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                              v2);
     }
@@ -241,7 +241,7 @@ LABEL_44:
           if ( ResourceStringById >= 0 )
           {
             ResourceStringById = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                                   v32,
+                                   (__int64)v32.Ptr,
                                    0,
                                    (__int64)v30,
                                    1);

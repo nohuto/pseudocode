@@ -66,7 +66,11 @@ __int64 __fastcall CLayoutFolder::CompareIDs(unsigned __int64 this, __int64 a2, 
                           (const struct _ITEMIDLIST_RELATIVE *)v18,
                           (const struct _ITEMIDLIST_RELATIVE *)pidl)) == 0) )
             {
-              v8 = ILCompareRelIDs((__int64 *)(this & -(__int64)(this != 40)), &a3->mkid.cb, &a4->mkid.cb, a2);
+              v8 = ILCompareRelIDs(
+                     (struct IShellFolder2 *)(this & -(__int64)(this != 40)),
+                     &a3->mkid.cb,
+                     &a4->mkid.cb,
+                     a2);
             }
           }
           ILFree(pidl);

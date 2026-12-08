@@ -20,7 +20,7 @@ int __fastcall detail::buffer_impl<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POI
   unsigned __int64 v7; // r8
   unsigned __int64 v8; // rbp
   __int64 v9; // rbx
-  _QWORD *v10; // rdi
+  void *v10; // rdi
   _QWORD *v11; // rbx
   __int64 v12; // rsi
   HANDLE v13; // rax
@@ -74,7 +74,7 @@ int __fastcall detail::buffer_impl<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POI
     }
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v19, (__int64)v2, v6);
     v9 = a1[1];
-    v10 = (_QWORD *)*a1;
+    v10 = (void *)*a1;
     v21 = v19;
     v22 = v20;
     stdext::checked_array_iterator<char *>::_Verify_offset((__int64)&v21, (v9 - (__int64)v10) >> 4);

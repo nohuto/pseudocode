@@ -67,7 +67,7 @@ __int64 __fastcall MiMarkSystemVaAllocated(int a1, __int64 a2, __int64 a3, int a
       {
         --v7;
       }
-      RtlClearBitsEx((__int64)v9, v12, v7);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)v9, v12, v7);
       v7 = -(__int64)v7;
       goto LABEL_31;
     }
@@ -108,7 +108,7 @@ LABEL_25:
       else if ( v7 == 1 && !_bittest64((const signed __int64 *)(v9[1] + 8 * (v12 >> 6)), v12 & 0x3F) )
       {
 LABEL_26:
-        RtlSetBitsEx((__int64)v9, v12, v7);
+        RtlSetBitsEx((_RTL_BITMAP_EX *)v9, v12, v7);
 LABEL_31:
         _InterlockedAdd64((volatile signed __int64 *)&MiState + v5 + 6105, v7);
         goto LABEL_32;

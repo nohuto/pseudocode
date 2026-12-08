@@ -62,7 +62,7 @@ __int64 __fastcall sub_1409076D8(__int64 a1, __int64 a2)
     --CurrentThread->SpecialApcDisable;
     *((_DWORD *)v21 + 24) = 1048577;
     v4 = v21;
-    ContextThreadInternal = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), (__int64)(v21 + 6), 0, 1, 1);
+    ContextThreadInternal = PspGetContextThreadInternal(KeGetCurrentThread(), (__int64)(v21 + 6), 0, 1, 1);
     if ( ContextThreadInternal >= 0 )
     {
       v4[37] = *((_QWORD *)&v19 + 1);

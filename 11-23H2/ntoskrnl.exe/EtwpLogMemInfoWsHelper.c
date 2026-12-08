@@ -27,13 +27,16 @@ NTSTATUS __fastcall EtwpLogMemInfoWsHelper(__int64 a1, _DWORD *a2)
   v6 = v2;
   if ( a1 )
   {
-    return EtwpLogKernelEvent((unsigned int)&UserData, *(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 2, 637, 4200452);
+    EtwpLogKernelEvent(&UserData, *(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 2u, 637, 4200452);
   }
-  EtwTraceKernelEvent((unsigned int)&UserData, 2, 545259520, 637, 4200452);
-  result = EtwpHostSiloState + 4540;
-  if ( EtwpHostSiloState != -4540 && (*(_DWORD *)(EtwpHostSiloState + 4544) & 0x800000) != 0 )
+  else
   {
-    return EtwWrite(EtwpMemoryProvRegHandle, &THREATINT_PROTECTVM_REMOTE, 0LL, 2u, &UserData);
+    EtwTraceKernelEvent((__int64)&UserData, 2u, 0x20800000u, 637, 4200452);
+    result = EtwpHostSiloState + 4540;
+    if ( EtwpHostSiloState != -4540 && (*(_DWORD *)(EtwpHostSiloState + 4544) & 0x800000) != 0 )
+    {
+      return EtwWrite(EtwpMemoryProvRegHandle, &THREATINT_PROTECTVM_REMOTE, 0LL, 2u, &UserData);
+    }
   }
   return result;
 }

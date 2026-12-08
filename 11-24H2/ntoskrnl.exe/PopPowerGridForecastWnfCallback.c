@@ -108,7 +108,7 @@ __int64 __fastcall PopPowerGridForecastWnfCallback(__int64 a1)
       v6[3] = v18;
       v6[4] = v19;
       *((_QWORD *)v6 + 10) = v20;
-      PopReleaseRwLock((signed __int64 *)&PopCB);
+      PopReleaseRwLock((UNICODE_STRING *)&PopCB);
       PopBatteryQueueWork(0x200u);
     }
     else

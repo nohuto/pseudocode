@@ -34,7 +34,7 @@
 void __fastcall MiInitializeSystemPageTable(__int64 a1, int a2, unsigned __int64 a3, __int64 a4)
 {
   __int64 v4; // rcx
-  volatile unsigned __int64 v5; // rbx
+  unsigned __int64 v5; // rbx
   char v9; // si
   __int64 v10; // rdi
   __int64 v11; // r13
@@ -42,9 +42,9 @@ void __fastcall MiInitializeSystemPageTable(__int64 a1, int a2, unsigned __int64
   __int64 ContainingPageTable; // r12
   unsigned int v14; // r8d
   ULONG_PTR ValidPte; // rdi
-  volatile unsigned __int64 v16; // rbx
+  unsigned __int64 v16; // rbx
   __int16 v17; // r9
-  unsigned __int64 v18; // rsi
+  __int64 v18; // rsi
   __int64 v19; // rbx
   __int64 v20; // rcx
   __int64 *ProcessorFlushList; // rax
@@ -137,7 +137,7 @@ LABEL_4:
   }
   if ( a2 == 3 && (MiFlags & 0x30) != 0 && (v9 & 2) == 0 )
   {
-    v23 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE((__int64)PsInitialSystemProcess, a3);
+    v23 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE(PsInitialSystemProcess, a3);
     v16 = *(_QWORD *)a3;
     ContainingPageTable = v23;
   }

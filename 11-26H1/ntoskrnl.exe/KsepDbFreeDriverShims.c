@@ -23,15 +23,15 @@ void __fastcall KsepDbFreeDriverShims(_QWORD *a1, unsigned int a2)
       v5 = 10 * i;
       if ( a1[10 * i + 5] )
       {
-        KsepStringFree((__int64)&a1[v5 + 4]);
+        KsepStringFree((UNICODE_STRING *)&a1[v5 + 4]);
       }
       if ( a1[v5 + 3] )
       {
-        KsepStringFree((__int64)&a1[v5 + 2]);
+        KsepStringFree((UNICODE_STRING *)&a1[v5 + 2]);
       }
       if ( a1[v5 + 7] )
       {
-        KsepStringFree((__int64)&a1[v5 + 6]);
+        KsepStringFree((UNICODE_STRING *)&a1[v5 + 6]);
       }
     }
     KsepPoolFreePaged(a1);

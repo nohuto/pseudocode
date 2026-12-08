@@ -47,9 +47,9 @@
 // Hidden C++ exception states: #wind=19
 void __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, struct IUnknown *a2, unsigned int a3)
 {
-  void *v6; // r13
+  struct IUnknown *v6; // r13
   CWin32ApplicationView *v7; // rax
-  __int64 Instance; // rax
+  struct IUnknown *Instance; // rax
   CWin32ApplicationView *v9; // r14
   int v10; // ebx
   CWin32ApplicationView *v11; // r15
@@ -74,9 +74,9 @@ void __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, struct 
   int v30; // [rsp+20h] [rbp-E0h] BYREF
   volatile signed __int32 *v31; // [rsp+28h] [rbp-D8h] BYREF
   int v32; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v33; // [rsp+38h] [rbp-C8h] BYREF
+  struct IUnknown *v33; // [rsp+38h] [rbp-C8h] BYREF
   struct IUnknown *v34; // [rsp+40h] [rbp-C0h]
-  CWin32ApplicationView *VirtualDesktopCollectionForSwitchItem; // [rsp+48h] [rbp-B8h] BYREF
+  struct IUnknown *VirtualDesktopCollectionForSwitchItem; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v36; // [rsp+50h] [rbp-B0h] BYREF
   CWin32ApplicationView *v37; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v38; // [rsp+60h] [rbp-A0h] BYREF
@@ -87,15 +87,15 @@ void __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, struct 
   void **v43; // [rsp+A0h] [rbp-60h] BYREF
   _BYTE v44[48]; // [rsp+A8h] [rbp-58h] BYREF
   volatile signed __int32 *v45; // [rsp+D8h] [rbp-28h]
-  __int128 v46; // [rsp+E0h] [rbp-20h] BYREF
-  __int128 v47; // [rsp+F0h] [rbp-10h] BYREF
+  GUID v46; // [rsp+E0h] [rbp-20h] BYREF
+  struct tagRECT v47; // [rsp+F0h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+48h]
 
   v30 = 0;
-  VirtualDesktopCollectionForSwitchItem = (CWin32ApplicationView *)XamlAllUpViewController::GetVirtualDesktopCollectionForSwitchItem(a1);
-  v6 = (void *)__abi_winrt_ptr_ctor((__int64)VirtualDesktopCollectionForSwitchItem);
+  VirtualDesktopCollectionForSwitchItem = (struct IUnknown *)XamlAllUpViewController::GetVirtualDesktopCollectionForSwitchItem(a1);
+  v6 = (struct IUnknown *)__abi_winrt_ptr_ctor(VirtualDesktopCollectionForSwitchItem);
   v42[2] = v6;
-  __abi_winrt_ptr_dtor(VirtualDesktopCollectionForSwitchItem);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)VirtualDesktopCollectionForSwitchItem);
   if ( !v6 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -105,11 +105,11 @@ void __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, struct 
       (const char *)0x8000FFFFLL,
       v30);
   }
-  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v6);
+  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v6);
   __abi_winrt_ptr_dtor(v7);
   if ( a3 == 1504 )
   {
-    Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(*(_QWORD *)(a1 + 200));
+    Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(*(_QWORD *)(a1 + 200));
     v9 = (CWin32ApplicationView *)Instance;
     v33 = Instance;
     v10 = 1;
@@ -121,9 +121,9 @@ void __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, struct 
     v12 = (CWin32ApplicationView *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v6);
     v37 = v12;
     v30 = 2;
-    Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
-                 (__int64)v12,
-                 a3);
+    Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
+                                    (__int64)v12,
+                                    a3);
     v11 = (CWin32ApplicationView *)Instance;
     v33 = Instance;
     v10 = 6;
@@ -209,7 +209,7 @@ LABEL_32:
     &v38);
   if ( v33 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v33);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v33);
   }
   v31 = 0LL;
   v22 = (unsigned int *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
@@ -253,7 +253,7 @@ LABEL_32:
   v30 = 3;
   v27 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
           &v38,
-          &v46);
+          (struct tagRECT *)&v46);
   TaskGroupsTraceLoggingProvider::TaskGroupInteracted<winrt::guid,enum TaskGroupSwitcherSurface,enum TaskGroupInteractionKind>(
     v27,
     &v30,

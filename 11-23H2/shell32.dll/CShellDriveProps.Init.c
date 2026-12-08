@@ -66,7 +66,7 @@ __int64 __fastcall CShellDriveProps::Init(CShellDriveProps *this, struct IShellI
       ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                        *((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 3),
                                        (__int64)&GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
-                                       (_QWORD *)this + 4,
+                                       (_EVENT_DATA_DESCRIPTOR *)this + 2,
                                        &v18,
                                        (char *)this + 40);
       if ( v19 )

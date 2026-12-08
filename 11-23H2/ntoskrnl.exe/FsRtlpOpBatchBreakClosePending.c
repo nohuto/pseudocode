@@ -12,7 +12,7 @@
  *     ObfDereferenceObject
  */
 
-__int64 __fastcall FsRtlpOpBatchBreakClosePending(__int64 a1, __int64 a2, IRP *a3)
+__int64 __fastcall FsRtlpOpBatchBreakClosePending(__int64 a1, struct _IO_STACK_LOCATION *a2, IRP *a3)
 {
   unsigned int v6; // edi
   int v8; // eax
@@ -23,7 +23,7 @@ __int64 __fastcall FsRtlpOpBatchBreakClosePending(__int64 a1, __int64 a2, IRP *a
   if ( a1 )
   {
     ExAcquireFastMutexUnsafe(*(PFAST_MUTEX *)(a1 + 152));
-    if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a2 + 48) && (v8 = *(_DWORD *)(a1 + 144), (v8 & 0x700) != 0) )
+    if ( *(PFILE_OBJECT *)(a1 + 8) == a2->FileObject && (v8 = *(_DWORD *)(a1 + 144), (v8 & 0x700) != 0) )
     {
       if ( (v8 & 0x82) != 0 )
       {

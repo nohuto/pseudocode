@@ -15,7 +15,7 @@ HANDLE MmSecureVirtualMemoryEx(PVOID Address, SIZE_T Size, ULONG ProbeMode, ULON
 {
   char v4; // r15
   char *v8; // rsi
-  __int64 v9; // rax
+  ULONG_PTR v9; // rax
   ULONG_PTR v10; // rdi
   ULONG_PTR v11; // rcx
   ULONG v12; // r9d
@@ -43,7 +43,7 @@ HANDLE MmSecureVirtualMemoryEx(PVOID Address, SIZE_T Size, ULONG ProbeMode, ULON
   }
   if ( ProbeMode == 1 || ProbeMode != -2147483647 && (ProbeMode == 2 || ProbeMode == 4) )
   {
-    v9 = MiObtainReferencedVadEx((unsigned __int64)Address & 0xFFFFFFFFFFFFF000uLL, 0LL, &v15);
+    v9 = MiObtainReferencedVadEx((unsigned __int64)Address & 0xFFFFFFFFFFFFF000uLL, 0, &v15);
     v10 = v9;
     if ( v9 )
     {

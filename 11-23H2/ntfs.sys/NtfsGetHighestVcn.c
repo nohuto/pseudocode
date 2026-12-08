@@ -21,13 +21,13 @@ __int64 __fastcall NtfsGetHighestVcn(
 {
   __int64 v6; // rsi
   _BYTE *v7; // rdi
-  __int64 v11; // rbx
+  _LIST_ENTRY *v11; // rbx
   int v12; // eax
   __int64 v13; // r9
   unsigned int v14; // r8d
   char *v15; // rdx
   __int64 v17; // rax
-  int v18; // ebp
+  __int64 *v18; // rbp
   __int64 v19; // rdi
   __int64 v20; // [rsp+68h] [rbp+10h] BYREF
 
@@ -35,7 +35,7 @@ __int64 __fastcall NtfsGetHighestVcn(
   v7 = a4;
   if ( (unsigned __int64)a4 < a3 )
   {
-    LODWORD(v11) = 0;
+    v11 = 0LL;
     do
     {
       v12 = (char)*v7;
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsGetHighestVcn(
         {
           v17 = 0LL;
         }
-        v18 = (int)a5;
+        v18 = (__int64 *)a5;
         v19 = v6 + 176;
         if ( !v6 )
         {
@@ -72,10 +72,9 @@ __int64 __fastcall NtfsGetHighestVcn(
         }
         if ( v6 )
         {
-          v11 = *(_QWORD *)v19;
+          v11 = *(_LIST_ENTRY **)v19;
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v18, v11, 71289LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(a1, 0xC0000102, v18, v11, 71289LL);
       }
       memmove(&v20, v15, v12 & 0xF);
       a2 += v20;

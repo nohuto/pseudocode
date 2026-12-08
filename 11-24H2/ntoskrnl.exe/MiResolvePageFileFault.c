@@ -107,7 +107,7 @@ __int64 MiResolvePageFileFault(__int64 a1, unsigned __int64 a2, ...)
   unsigned int v55; // eax
   __int64 v56; // rdx
   __int64 v57; // rax
-  unsigned __int64 v58; // r14
+  unsigned __int64 *v58; // r14
   volatile signed __int64 v59; // r13
   char v60; // bl
   __int64 v61; // r9
@@ -118,7 +118,7 @@ __int64 MiResolvePageFileFault(__int64 a1, unsigned __int64 a2, ...)
   int v66; // r9d
   ULONG_PTR v67; // rcx
   _QWORD *v68; // rdi
-  _QWORD *v69; // rcx
+  __int64 v69; // rcx
   unsigned __int64 v70; // rdx
   unsigned int v71; // r12d
   unsigned int PagingFileOffset; // eax
@@ -133,7 +133,7 @@ __int64 MiResolvePageFileFault(__int64 a1, unsigned __int64 a2, ...)
   unsigned int v81; // eax
   unsigned int v82; // r10d
   unsigned int v83; // r13d
-  unsigned __int64 v84; // r11
+  __int64 v84; // r11
   __int64 v85; // rdi
   __int64 v86; // r15
   unsigned __int64 v87; // rax
@@ -197,7 +197,7 @@ __int64 MiResolvePageFileFault(__int64 a1, unsigned __int64 a2, ...)
   unsigned __int64 v146; // [rsp+B8h] [rbp-50h]
   __int64 v147; // [rsp+C0h] [rbp-48h]
   struct _LIST_ENTRY *Address; // [rsp+C8h] [rbp-40h] BYREF
-  unsigned __int64 v149; // [rsp+D0h] [rbp-38h]
+  __int64 v149; // [rsp+D0h] [rbp-38h]
   int v150; // [rsp+D8h] [rbp-30h]
   __int128 v151; // [rsp+E0h] [rbp-28h]
   unsigned __int64 v152; // [rsp+F0h] [rbp-18h]
@@ -215,14 +215,14 @@ __int64 MiResolvePageFileFault(__int64 a1, unsigned __int64 a2, ...)
   unsigned __int64 v164; // [rsp+1B0h] [rbp+A8h]
   unsigned int v166; // [rsp+208h] [rbp+100h]
   ULONG_PTR v168; // [rsp+218h] [rbp+110h] BYREF
-  va_list va; // [rsp+218h] [rbp+110h]
-  volatile signed __int64 **v170; // [rsp+220h] [rbp+118h]
+  volatile signed __int64 **v169; // [rsp+220h] [rbp+118h]
   va_list va1; // [rsp+228h] [rbp+120h] BYREF
+  va_list va; // [rsp+218h] [rbp+110h]
 
   va_start(va1, a2);
   va_start(va, a2);
   v168 = va_arg(va1, _QWORD);
-  v170 = va_arg(va1, volatile signed __int64 **);
+  v169 = va_arg(va1, volatile signed __int64 **);
   v2 = *(_QWORD *)a1;
   v3 = *(_QWORD *)(a1 + 56);
   v4 = 0;
@@ -1120,8 +1120,8 @@ LABEL_68:
   v36 = v44;
   v138 = v44;
 LABEL_78:
-  v58 = v141 - 8LL * v36;
-  v59 = v31[((__int64)(a2 - v58) >> 3) + 40];
+  v58 = (unsigned __int64 *)(v141 - 8LL * v36);
+  v59 = v31[((__int64)(a2 - (_QWORD)v58) >> 3) + 40];
   v60 = v50 & (v134 >> 4);
   if ( v60 )
   {
@@ -1129,7 +1129,7 @@ LABEL_78:
   }
   else
   {
-    v61 = (__int64)(v58 << 25) >> 16;
+    v61 = (__int64)((_QWORD)v58 << 25) >> 16;
   }
   *v42 = 0LL;
   v62 = v36 << 12;
@@ -1143,7 +1143,7 @@ LABEL_78:
     v115 = MiReduceMdl((__int64)v42);
     if ( v115 )
     {
-      v58 += 8 * v115;
+      v58 += v115;
       if ( !v60 )
       {
         *((_QWORD *)v42 + 4) += v115 << 12;
@@ -1156,7 +1156,7 @@ LABEL_78:
     *((_WORD *)v42 + 5) = 16450;
     v63 = v138;
   }
-  v64 = MI_READ_PTE_LOCK_FREE(v58);
+  v64 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v58);
   if ( v63 == 1 )
   {
     v135 = v134 & 0xF8 | (*((_DWORD *)v31 + 48) >> 11) & 7 | 8;
@@ -1166,7 +1166,7 @@ LABEL_78:
     v135 = v134 & 0xDF;
   }
   LOBYTE(v150) = v135;
-  MiInitializeReadInProgressPfn(v146, (_QWORD *)v31 + 40, v63, (unsigned __int64 *)v58, (__int64)v31, v135);
+  MiInitializeReadInProgressPfn(v146, (_QWORD *)v31 + 40, v63, v58, (__int64)v31, v135);
   if ( (v29 & 0x10) != 0 )
   {
     if ( qword_140E2DD00 )
@@ -1209,7 +1209,7 @@ LABEL_78:
   v68 = (_QWORD *)v151;
   while ( 1 )
   {
-    v69 = v68;
+    v69 = (__int64)v68;
     if ( !v68 )
     {
       break;
@@ -1224,7 +1224,7 @@ LABEL_78:
   {
     MiReturnFaultCharges((__int64)v136, v149 - v166, v144);
   }
-  *v170 = v31;
+  *v169 = v31;
   v103 = (unsigned int)MiGetPagingFileOffset(v64);
   LODWORD(v160) = v103;
   v104 = *(_QWORD *)&v136[2 * ((unsigned __int16)v64 >> 12) + 4632];

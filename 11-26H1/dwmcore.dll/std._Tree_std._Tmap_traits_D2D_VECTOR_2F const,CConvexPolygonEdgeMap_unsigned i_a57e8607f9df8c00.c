@@ -29,7 +29,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolyg
   unsigned __int64 *v19; // rax
   char v20; // al
   __int128 v22; // [rsp+20h] [rbp-38h]
-  __int64 v23; // [rsp+60h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = *a1;
   if ( *(_BYTE *)(a3 + 25) )
@@ -54,8 +54,8 @@ LABEL_36:
   {
     if ( v10 )
     {
-      v23 = a3;
-      v11 = *std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>>,std::_Iterator_base0>::operator--(&v23);
+      v23.Ptr = a3;
+      v11 = *std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>>,std::_Iterator_base0>::operator--((__int64 *)&v23);
       if ( CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v12, (float *)(v11 + 28), a4) )
       {
         v13 = *(_BYTE *)(*(_QWORD *)(v11 + 16) + 25LL) == 0;
@@ -110,7 +110,7 @@ LABEL_18:
     }
     if ( CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v8, v9, a4) )
     {
-      v23 = a3;
+      v23.Ptr = a3;
       v14 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v23);
       v16 = *v14;
       if ( !*(_BYTE *)(*v14 + 25LL)

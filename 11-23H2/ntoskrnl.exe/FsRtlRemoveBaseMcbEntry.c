@@ -71,7 +71,7 @@ BOOLEAN __stdcall FsRtlRemoveBaseMcbEntry(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
     p_Mapping = &Mcb->Mapping;
     while ( 1 )
     {
-      if ( !FsRtlFindLargeIndex((__int64)Mcb, v5, (int *)&v43) )
+      if ( !FsRtlFindLargeIndex(Mcb, v5, (int *)&v43) )
       {
         return 1;
       }
@@ -113,7 +113,7 @@ BOOLEAN __stdcall FsRtlRemoveBaseMcbEntry(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
             return 1;
           }
         }
-        if ( FsRtlAddEntry((__int64)Mcb, v43, 1) )
+        if ( FsRtlAddEntry(Mcb, v43, 1) )
         {
           *((_DWORD *)*p_Mapping + 2 * v8 + 1) = -1;
           *((_DWORD *)*p_Mapping + 2 * v8) = v4 + v5;
@@ -131,7 +131,7 @@ BOOLEAN __stdcall FsRtlRemoveBaseMcbEntry(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
         {
           return 1;
         }
-        if ( !FsRtlAddEntry((__int64)Mcb, v43, 2) )
+        if ( !FsRtlAddEntry(Mcb, v43, 2) )
         {
           return 0;
         }
@@ -165,7 +165,7 @@ BOOLEAN __stdcall FsRtlRemoveBaseMcbEntry(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG 
         }
         else
         {
-          if ( !FsRtlAddEntry((__int64)Mcb, v36, 1) )
+          if ( !FsRtlAddEntry(Mcb, v36, 1) )
           {
             return 0;
           }
@@ -209,7 +209,7 @@ LABEL_17:
           v17 = 2;
           v18 = v43 - 1;
 LABEL_16:
-          FsRtlRemoveLargeEntry((__int64)Mcb, v18, v17);
+          FsRtlRemoveLargeEntry(Mcb, v18, v17);
           goto LABEL_17;
         }
       }

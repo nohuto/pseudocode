@@ -16,7 +16,7 @@ __int64 __fastcall Windows::Media::Devices::AudioDeviceModulesManager::add_Modul
 {
   int v6; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct IUnknown *v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
 
   if ( !a2 )
   {
@@ -29,18 +29,18 @@ LABEL_8:
       (const char *)(unsigned int)v6);
     return (unsigned int)v6;
   }
-  v9 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v9);
+  v9.lpVtbl = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v9);
   v6 = Windows::Internal::Details::CreateGitHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>,Windows::Internal::GitPtrSupportsAgile<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>>>(
          a2,
          &v9);
   if ( v6 >= 0 )
   {
-    if ( v9 )
+    if ( v9.lpVtbl )
     {
       v6 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>,Microsoft::WRL::InvokeModeOptions<-2>>::AddInternal(
              a1 + 80,
-             v9,
+             (struct IUnknown *)v9.lpVtbl,
              a2->lpVtbl[1].QueryInterface,
              a3);
     }
@@ -49,7 +49,7 @@ LABEL_8:
       v6 = -2147024809;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v9);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v9);
   if ( v6 < 0 )
   {
     goto LABEL_8;

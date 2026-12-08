@@ -15,14 +15,14 @@ __int64 __fastcall NtfsNonCachedNonAlignedIo(_LIST_ENTRY *a1, _IRP *a2, __int64 
   _LIST_ENTRY *Flink; // rax
   _LIST_ENTRY *v12; // rcx
   PVOID Blink; // rax
-  LARGE_INTEGER v14; // r9
+  __int64 v14; // r9
   unsigned int v15; // edi
   ULONG64 BugCheckOnFailure; // [rsp+20h] [rbp-68h]
   PVOID UserBuffer; // [rsp+A0h] [rbp+18h]
 
   v9 = *(_DWORD *)(*(_QWORD *)(a3 + 184) + 364LL);
   NtfsLockUserBuffer((__int64)a1, a2, IoWriteAccess, a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length);
-  NtfsBuildAlignedMdl(a1, (__int64)a2, a3, a4, a5, v9, &a1[12].Blink[2].Flink);
+  NtfsBuildAlignedMdl(a1, a2, a3, a4, a5, v9, &a1[12].Blink[2].Flink);
   MdlAddress = a2->MdlAddress;
   UserBuffer = a2->UserBuffer;
   Flink = a1[12].Blink[2].Flink;
@@ -40,9 +40,9 @@ __int64 __fastcall NtfsNonCachedNonAlignedIo(_LIST_ENTRY *a1, _IRP *a2, __int64 
     }
     a2->UserBuffer = Blink;
   }
-  v14.QuadPart = a4 & -v9;
-  LODWORD(BugCheckOnFailure) = (-v9 & (a4 + a5 + v9 - 1)) - v14.LowPart;
-  v15 = NtfsNonCachedIo((PETHREAD)a1, a2, a3, v14, BugCheckOnFailure, 0);
+  v14 = a4 & -v9;
+  LODWORD(BugCheckOnFailure) = (-v9 & (a4 + a5 + v9 - 1)) - v14;
+  v15 = NtfsNonCachedIo((PETHREAD)a1, a2, a3, (LARGE_INTEGER)v14, BugCheckOnFailure, 0);
   if ( v15 != 259 )
   {
     a2->MdlAddress = MdlAddress;

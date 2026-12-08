@@ -11,7 +11,7 @@
 void __fastcall CDWriteText::~CDWriteText(CDWriteText *this)
 {
   std::wstring::~wstring((__int64)this + 192);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 23);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 22);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 23);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 22);
   CSpriteVisual::~CSpriteVisual(this);
 }

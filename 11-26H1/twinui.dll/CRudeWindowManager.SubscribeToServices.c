@@ -23,7 +23,7 @@ __int64 __fastcall CRudeWindowManager::SubscribeToServices(CRudeWindowManager *t
   HRESULT (__cdecl *v10)(IServiceProvider *, const GUID *const, const IID *const, void **); // rbx
   int v11; // eax
   _QWORD *v12; // rax
-  _BYTE v14[24]; // [rsp+30h] [rbp-18h] BYREF
+  HSTRING_HEADER v14; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v16; // [rsp+50h] [rbp+8h] BYREF
 
@@ -69,9 +69,9 @@ LABEL_3:
   v6 = v11;
   if ( v11 >= 0 )
   {
-    v12 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)v16 + 24LL))(v16, v14);
+    v12 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, HSTRING_HEADER *))(*(_QWORD *)v16 + 24LL))(v16, &v14);
     std::shared_ptr<wil::srwlock>::operator=((__int64 *)this + 26, v12);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v14);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v14);
     *((_DWORD *)this + 44) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v16 + 32LL))(v16);
     v6 = 0;
   }

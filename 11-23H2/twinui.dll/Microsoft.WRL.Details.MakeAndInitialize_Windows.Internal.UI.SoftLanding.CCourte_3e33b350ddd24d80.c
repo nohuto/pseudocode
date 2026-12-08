@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic *v4; // rax
   __int64 v5; // rbx
   volatile int *v6; // rdx
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   volatile int *v8; // rdx
   Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic *v10; // [rsp+30h] [rbp+8h] BYREF
   Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic *v11; // [rsp+38h] [rbp+10h] BYREF

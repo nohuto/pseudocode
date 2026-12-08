@@ -148,7 +148,7 @@ __int64 __fastcall SpFillPath(
 LABEL_35:
         v22 = OffFillPath(
                 (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, BRUSHOBJ *, POINTL *, MIX, FLONG))v21,
-                (int *)&v25,
+                &v25,
                 v11,
                 this,
                 v20,

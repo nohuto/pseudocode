@@ -136,7 +136,7 @@ void __fastcall ndisDetachFilterInner(struct _NDIS_MINIPORT_BLOCK *a1, _NDIS_FIL
         this->FilterFriendlyName->Buffer);
     }
     ndisFilterWaitForPnPComplete(this);
-    PktMonClientComponentUnregister((__int64 *)&this->PktMonComp);
+    PktMonClientComponentUnregister(&this->PktMonComp);
     ndisMakeWatchdog(
       (struct NDISWATCHDOG__ **)&WnodeEventItem,
       (unsigned int *)&this->Header.Type,

@@ -41,7 +41,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete
     case 2:
       winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
         (__int64 **)(a1 + 169),
-        (_QWORD *)(a1 + 16));
+        (struct IUnknown *)(a1 + 16));
       *(_QWORD *)(a1 + 144) = a1 - 112;
       v3 = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::DeleteAsync(
              (__int64 **)(a1 + 169),

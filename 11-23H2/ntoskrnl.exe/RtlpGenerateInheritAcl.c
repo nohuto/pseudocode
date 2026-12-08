@@ -88,7 +88,7 @@ LABEL_5:
                      a9,
                      v22,
                      (int *)&v25,
-                     (__int64)v20,
+                     v20,
                      v26,
                      &v27);
           if ( (_DWORD)result == -1073741789 )

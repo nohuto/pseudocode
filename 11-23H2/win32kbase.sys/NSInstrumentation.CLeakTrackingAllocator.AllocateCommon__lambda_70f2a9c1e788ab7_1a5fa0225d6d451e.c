@@ -22,7 +22,7 @@ PVOID __fastcall NSInstrumentation::CLeakTrackingAllocator::AllocateCommon__lamb
 {
   int v4; // eax
   unsigned __int64 v6; // r14
-  __int64 v8; // rbx
+  NSInstrumentation::CLeakTrackingAllocator *v8; // rbx
   __int128 v9; // xmm0
   __int64 v10; // xmm1_8
   __int64 v12; // xmm1_8
@@ -39,7 +39,7 @@ PVOID __fastcall NSInstrumentation::CLeakTrackingAllocator::AllocateCommon__lamb
   v21 = a2;
   v4 = *(_DWORD *)a1;
   v6 = a3;
-  v8 = (__int64)a1;
+  v8 = a1;
   if ( !*(_DWORD *)a1 )
   {
     v9 = *a4;
@@ -61,7 +61,7 @@ LABEL_3:
       v18 = v12;
       v20 = a2 + 16;
       UntrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64 = NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64_(
-                                                                                         v8,
+                                                                                         (__int64)v8,
                                                                                          (__int64)&v17,
                                                                                          &v20);
       TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64 = (__int64)UntrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64;
@@ -71,7 +71,7 @@ LABEL_3:
             UntrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64 == (_QWORD *)-16LL) )
       {
         NSInstrumentation::CPointerHashTable::LookupInterlockedDecrement(
-          *(NSInstrumentation::CPointerHashTable **)(v8 + 8),
+          *((NSInstrumentation::CPointerHashTable **)v8 + 1),
           v6);
       }
       return (PVOID)TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64;
@@ -83,7 +83,7 @@ LABEL_3:
     if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(a1, a3, &v20) )
     {
       v9 = *a4;
-      a1 = (NSInstrumentation::CLeakTrackingAllocator *)v8;
+      a1 = v8;
       v10 = *((_QWORD *)a4 + 2);
       goto LABEL_3;
     }
@@ -97,7 +97,7 @@ LABEL_3:
     v17 = *a4;
     v18 = v16;
     TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeTrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64___(
-                                                                                              v8,
+                                                                                              (__int64)v8,
                                                                                               (__int64)&v17,
                                                                                               &v21);
     if ( TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64 )
@@ -107,7 +107,7 @@ LABEL_3:
         && (unsigned __int64)(TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64 & 0xFFF) + 16 < 0x1000 )
       {
         if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
-               v8,
+               (__int64)v8,
                (unsigned __int64 *)TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64,
                v20,
                BackTrace) )
@@ -116,14 +116,14 @@ LABEL_3:
         }
       }
       else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
-                  v8,
+                  (__int64)v8,
                   TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64,
                   v20,
                   BackTrace) )
       {
         return (PVOID)TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64;
       }
-      _InterlockedIncrement64((volatile signed __int64 *)(v8 + 136));
+      _InterlockedIncrement64((volatile signed __int64 *)v8 + 17);
       _lambda_fbf80a8de0504b0922e6810f5f982d9a_::_lambda_invoker_cdecl_<void *>((PVOID)TrackedAllocation__lambda_70f2a9c1e788ab7a3937d193d982bb8e__unsigned___int64);
     }
   }

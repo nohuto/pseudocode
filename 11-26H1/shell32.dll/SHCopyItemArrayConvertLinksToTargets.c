@@ -29,9 +29,9 @@ __int64 __fastcall SHCopyItemArrayConvertLinksToTargets(
     EstimatedCount = IShellItemArray_GetEstimatedCount(a1, &v10);
     if ( EstimatedCount >= 0 && v10 )
     {
-      if ( _IsThereAnyLink((__int64)a1, a4) )
+      if ( _IsThereAnyLink(a1, a4) )
       {
-        return (unsigned int)_ResolveItemArray((__int64)a1, a2, a4, a5);
+        return (unsigned int)_ResolveItemArray(a1, a2, a4, a5);
       }
       else
       {

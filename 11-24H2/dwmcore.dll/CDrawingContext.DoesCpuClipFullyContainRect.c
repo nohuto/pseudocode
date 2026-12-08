@@ -18,169 +18,169 @@
  *     __security_check_cookie
  */
 
-char __fastcall CDrawingContext::DoesCpuClipFullyContainRect(_QWORD *a1, struct D2D_RECT_F *a2)
+char __fastcall CDrawingContext::DoesCpuClipFullyContainRect(_QWORD *a1, struct D2D_RECT_F *a2, __int64 a3)
 {
-  __int64 v2; // rax
-  struct Windows::Foundation::Numerics::float4x4 *v7; // r8
-  __int64 v8; // r10
-  __m128 v9; // xmm0
-  __int128 v10; // xmm1
-  __int128 v11; // xmm0
-  __int128 v12; // xmm1
-  bool v13; // al
-  __m128 *v14; // r9
-  __int64 v15; // r10
-  __int64 v16; // rax
-  unsigned __int64 v17; // rbx
-  char v18; // bl
-  struct Windows::Foundation::Numerics::float4x4 *v19; // r8
-  __int64 v20; // r10
-  float v21; // xmm1_4
-  float v22; // xmm3_4
-  float v23; // xmm4_4
-  float v24; // xmm2_4
-  float v25; // xmm5_4
-  __m128 v26; // xmm0
-  float v27; // xmm6_4
-  __m128 v28; // xmm1
-  __m128 v29; // xmm0
-  __m128 v30; // xmm1
+  __int64 v3; // rax
+  struct Windows::Foundation::Numerics::float4x4 *v8; // r8
+  __int64 v9; // r10
+  __m128 v10; // xmm0
+  __int128 v11; // xmm1
+  __int128 v12; // xmm0
+  __int128 v13; // xmm1
+  bool v14; // al
+  __m128 *v15; // r9
+  __int64 v16; // r10
+  __int64 v17; // rax
+  unsigned __int64 v18; // rbx
+  char v19; // bl
+  struct Windows::Foundation::Numerics::float4x4 *v20; // r8
+  __int64 v21; // r10
+  float v22; // xmm1_4
+  float v23; // xmm3_4
+  float v24; // xmm4_4
+  float v25; // xmm2_4
+  float v26; // xmm5_4
+  __m128 v27; // xmm0
+  float v28; // xmm6_4
+  __m128 v29; // xmm1
+  __m128 v30; // xmm0
   __m128 v31; // xmm1
   __m128 v32; // xmm1
-  bool v33; // al
-  __m128 v34; // [rsp+20h] [rbp-E0h] BYREF
-  __m256i v35; // [rsp+30h] [rbp-D0h] BYREF
-  __m256i v36; // [rsp+50h] [rbp-B0h]
-  __int128 v37; // [rsp+70h] [rbp-90h]
-  int v38; // [rsp+80h] [rbp-80h]
-  __int64 v39; // [rsp+84h] [rbp-7Ch]
-  char v40; // [rsp+8Ch] [rbp-74h]
-  __m128 v41; // [rsp+90h] [rbp-70h] BYREF
-  __m256i v42; // [rsp+A0h] [rbp-60h]
-  __int128 v43; // [rsp+C0h] [rbp-40h]
-  __int32 v44; // [rsp+D0h] [rbp-30h]
-  _BYTE v45[64]; // [rsp+E0h] [rbp-20h] BYREF
-  int v46; // [rsp+120h] [rbp+20h]
-  struct D2D_RECT_F v47; // [rsp+130h] [rbp+30h] BYREF
-  struct D2D_RECT_F v48; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v49; // [rsp+150h] [rbp+50h]
+  __m128 v33; // xmm1
+  bool v34; // al
+  __m128 v35; // [rsp+20h] [rbp-E0h] BYREF
+  __m256i v36; // [rsp+30h] [rbp-D0h] BYREF
+  __m256i v37; // [rsp+50h] [rbp-B0h]
+  __int128 v38; // [rsp+70h] [rbp-90h]
+  int v39; // [rsp+80h] [rbp-80h]
+  __int64 v40; // [rsp+84h] [rbp-7Ch]
+  char v41; // [rsp+8Ch] [rbp-74h]
+  __m128 v42; // [rsp+90h] [rbp-70h] BYREF
+  __m256i v43; // [rsp+A0h] [rbp-60h]
+  __int128 v44; // [rsp+C0h] [rbp-40h]
+  __int32 v45; // [rsp+D0h] [rbp-30h]
+  _BYTE v46[64]; // [rsp+E0h] [rbp-20h] BYREF
+  int v47; // [rsp+120h] [rbp+20h]
+  struct D2D_RECT_F v48; // [rsp+130h] [rbp+30h] BYREF
+  struct D2D_RECT_F v49; // [rsp+140h] [rbp+40h] BYREF
+  __int64 v50; // [rsp+150h] [rbp+50h]
 
-  v2 = a1[94];
-  if ( v2 == a1[93] || !*(_QWORD *)(v2 - 176) )
+  v3 = a1[94];
+  if ( v3 == a1[93] || !*(_QWORD *)(v3 - 176) )
   {
     return 0;
   }
-  v46 = 0;
+  v47 = 0;
   if ( !IsPure2DRect((__int64)a2) && !CMILMatrix::ProducesUniformZ<1>(a1[94] - 84LL) )
   {
     return 0;
   }
-  v8 = a1[94];
-  v9 = *(__m128 *)(v8 - 84);
-  v10 = *(_OWORD *)(v8 - 68);
-  v44 = *(_DWORD *)(v8 - 20);
-  v41 = v9;
-  v11 = *(_OWORD *)(v8 - 52);
-  *(_OWORD *)v42.m256i_i8 = v10;
-  v12 = *(_OWORD *)(v8 - 36);
-  *(_OWORD *)&v42.m256i_u64[2] = v11;
-  v43 = v12;
-  v13 = Windows::Foundation::Numerics::invert((Windows::Foundation::Numerics *)&v41, &v41, v7);
-  LOWORD(v44) = v44 & 0xC003;
-  if ( !v13 )
+  v9 = a1[94];
+  v10 = *(__m128 *)(v9 - 84);
+  v11 = *(_OWORD *)(v9 - 68);
+  v45 = *(_DWORD *)(v9 - 20);
+  v42 = v10;
+  v12 = *(_OWORD *)(v9 - 52);
+  *(_OWORD *)v43.m256i_i8 = v11;
+  v13 = *(_OWORD *)(v9 - 36);
+  *(_OWORD *)&v43.m256i_u64[2] = v12;
+  v44 = v13;
+  v14 = Windows::Foundation::Numerics::invert((Windows::Foundation::Numerics *)&v42, &v42, v8);
+  LOWORD(v45) = v45 & 0xC003;
+  if ( !v14 )
   {
-    if ( COERCE_FLOAT(*(_DWORD *)(v15 - 44) & _xmm) >= 0.000081380211 )
+    if ( COERCE_FLOAT(*(_DWORD *)(v16 - 44) & _xmm) >= 0.000081380211 )
     {
       return 0;
     }
-    if ( !CMILMatrix::IsPure2DUniformZ<1>(v15 - 84) )
+    if ( !CMILMatrix::IsPure2DUniformZ<1>(v16 - 84) )
     {
       return 0;
     }
-    v21 = *(float *)(v20 - 84);
-    v22 = *(float *)(v20 - 68);
-    v23 = *(float *)(v20 - 64);
-    v24 = *(float *)(v20 - 80);
-    v25 = *(float *)(v20 - 36);
-    *(_OWORD *)&v35.m256i_u64[1] = 0LL;
-    *(__int64 *)((char *)&v36.m256i_i64[1] + 4) = 1065353216LL;
-    v34.m128_u64[1] = 0LL;
-    v26 = (__m128)v34.m128_u64[0];
-    v36.m256i_i32[2] = 0;
-    v27 = *(float *)(v20 - 32);
-    v26.m128_f32[0] = v21;
-    v28 = *(__m128 *)v35.m256i_i8;
-    v29 = _mm_shuffle_ps(v26, v26, 225);
-    v28.m128_f32[0] = v22;
-    v35.m256i_i64[3] = 1065353216LL;
-    v30 = _mm_shuffle_ps(v28, v28, 225);
-    v29.m128_f32[0] = v24;
-    v30.m128_f32[0] = v23;
-    *(__m128 *)v35.m256i_i8 = _mm_shuffle_ps(v30, v30, 225);
-    v36.m256i_i16[8] = 10248;
+    v22 = *(float *)(v21 - 84);
+    v23 = *(float *)(v21 - 68);
+    v24 = *(float *)(v21 - 64);
+    v25 = *(float *)(v21 - 80);
+    v26 = *(float *)(v21 - 36);
+    *(_OWORD *)&v36.m256i_u64[1] = 0LL;
+    *(__int64 *)((char *)&v37.m256i_i64[1] + 4) = 1065353216LL;
+    v35.m128_u64[1] = 0LL;
+    v27 = (__m128)v35.m128_u64[0];
+    v37.m256i_i32[2] = 0;
+    v28 = *(float *)(v21 - 32);
+    v27.m128_f32[0] = v22;
+    v29 = *(__m128 *)v36.m256i_i8;
+    v30 = _mm_shuffle_ps(v27, v27, 225);
+    v29.m128_f32[0] = v23;
+    v36.m256i_i64[3] = 1065353216LL;
+    v31 = _mm_shuffle_ps(v29, v29, 225);
+    v30.m128_f32[0] = v25;
+    v31.m128_f32[0] = v24;
+    *(__m128 *)v36.m256i_i8 = _mm_shuffle_ps(v31, v31, 225);
+    v37.m256i_i16[8] = 10248;
+    v43 = v36;
+    v32 = *(__m128 *)v37.m256i_i8;
+    v45 = v37.m256i_i32[4];
+    v35 = _mm_shuffle_ps(v30, v30, 225);
+    v32.m128_f32[0] = v26;
     v42 = v35;
-    v31 = *(__m128 *)v36.m256i_i8;
-    v44 = v36.m256i_i32[4];
-    v34 = _mm_shuffle_ps(v29, v29, 225);
-    v31.m128_f32[0] = v25;
-    v41 = v34;
-    v32 = _mm_shuffle_ps(v31, v31, 225);
-    v32.m128_f32[0] = v27;
-    *(__m128 *)v36.m256i_i8 = _mm_shuffle_ps(v32, v32, 225);
-    v43 = *(_OWORD *)v36.m256i_i8;
-    v33 = Windows::Foundation::Numerics::invert((Windows::Foundation::Numerics *)&v41, &v41, v19);
-    LOWORD(v44) = v44 & 0xC003;
-    if ( !v33 )
+    v33 = _mm_shuffle_ps(v32, v32, 225);
+    v33.m128_f32[0] = v28;
+    *(__m128 *)v37.m256i_i8 = _mm_shuffle_ps(v33, v33, 225);
+    v44 = *(_OWORD *)v37.m256i_i8;
+    v34 = Windows::Foundation::Numerics::invert((Windows::Foundation::Numerics *)&v42, &v42, v20);
+    LOWORD(v45) = v45 & 0xC003;
+    if ( !v34 )
     {
       return 0;
     }
   }
-  CMILMatrix::Multiply(v14, &v41, (struct CMILMatrix *)v45);
-  v47 = 0LL;
+  CMILMatrix::Multiply(v15, &v42, (struct CMILMatrix *)v46);
+  v48 = 0LL;
   if ( IsPure2DRect((__int64)a2) )
   {
-    CMILMatrix::Transform2DBoundsHelper<0>((__int64)v45, a2, &v47.left);
+    CMILMatrix::Transform2DBoundsHelper<0>((__int64)v46, a2, &v48.left);
   }
   else
   {
+    v50 = 0LL;
     v49 = 0LL;
-    v48 = 0LL;
-    CMILMatrix::Transform3DBoundsHelper<0>((__int64)v45, &a2->left, &v48.left);
-    v47 = v48;
+    CMILMatrix::Transform3DBoundsHelper<0>((__int64)v46, &a2->left, &v49.left);
+    v48 = v49;
   }
-  v35.m256i_i64[0] = 0LL;
-  v35.m256i_i8[8] = 0;
-  v38 = 0;
-  CShapePtr::~CShapePtr((CRectanglesShape **)&v35);
-  BYTE1(v38) = BYTE1(v38) & 0xC0 | 0x29;
-  v16 = a1[94];
-  *(_OWORD *)&v35.m256i_u64[2] = _xmm;
-  *(_OWORD *)v36.m256i_i8 = _xmm;
-  v40 = 0;
-  v34 = 0uLL;
-  v39 = 1LL;
+  v36.m256i_i64[0] = 0LL;
+  v36.m256i_i8[8] = 0;
+  v39 = 0;
+  CShapePtr::~CShapePtr((CRectanglesShape **)&v36);
+  BYTE1(v39) = BYTE1(v39) & 0xC0 | 0x29;
+  v17 = a1[94];
   *(_OWORD *)&v36.m256i_u64[2] = _xmm;
-  v37 = *(__int128 *)&_xmm.r;
-  LOBYTE(v38) = -86;
-  if ( v16 == a1[93] || !*(_QWORD *)(v16 - 176) )
+  *(_OWORD *)v37.m256i_i8 = _xmm;
+  v41 = 0;
+  v35 = 0uLL;
+  v40 = 1LL;
+  *(_OWORD *)&v37.m256i_u64[2] = _xmm;
+  v38 = *(__int128 *)&_xmm.r;
+  LOBYTE(v39) = -86;
+  if ( v17 == a1[93] || !*(_QWORD *)(v17 - 176) )
   {
-    v17 = 0LL;
+    v18 = 0LL;
   }
   else
   {
-    v17 = *(_QWORD *)(a1[337] - 40LL);
+    v18 = *(_QWORD *)(a1[337] - 40LL);
   }
-  CShapePtr::~CShapePtr((CRectanglesShape **)&v35);
-  *(_OWORD *)&v35.m256i_u64[2] = _xmm;
-  *(_OWORD *)v36.m256i_i8 = _xmm;
-  BYTE1(v38) = BYTE1(v38) & 0xC0 | 0x29;
-  v40 = 0;
-  v34 = (__m128)v17;
-  v39 = 1LL;
+  CShapePtr::~CShapePtr((CRectanglesShape **)&v36);
   *(_OWORD *)&v36.m256i_u64[2] = _xmm;
-  v37 = *(__int128 *)&_xmm.r;
-  LOBYTE(v38) = -86;
-  v18 = CCpuClip::FullyContains(&v34, &v47, 0LL);
-  CShapePtr::~CShapePtr((CRectanglesShape **)&v35);
-  return v18;
+  *(_OWORD *)v37.m256i_i8 = _xmm;
+  BYTE1(v39) = BYTE1(v39) & 0xC0 | 0x29;
+  v41 = 0;
+  v35 = (__m128)v18;
+  v40 = 1LL;
+  *(_OWORD *)&v37.m256i_u64[2] = _xmm;
+  v38 = *(__int128 *)&_xmm.r;
+  LOBYTE(v39) = -86;
+  v19 = CCpuClip::FullyContains(&v35, &v48, 0LL);
+  CShapePtr::~CShapePtr((CRectanglesShape **)&v36);
+  return v19;
 }

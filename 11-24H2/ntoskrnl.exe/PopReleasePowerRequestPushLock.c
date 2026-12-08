@@ -10,5 +10,5 @@
 
 __int64 PopReleasePowerRequestPushLock()
 {
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

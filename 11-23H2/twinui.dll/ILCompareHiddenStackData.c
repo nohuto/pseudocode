@@ -33,7 +33,7 @@ __int64 __fastcall ILCompareHiddenStackData(const ITEMIDLIST *a1, const ITEMIDLI
       v7 = *(_OWORD *)((char *)v4 + 12);
       v11 = *((_DWORD *)v4 + 7);
       v10 = v7;
-      LOBYTE(v6) = (unsigned int)operator==((__int64)&v10, (__int64)&PKEY_Null) == 0;
+      LOBYTE(v6) = (unsigned int)operator==((__int64)&v10, &PKEY_Null) == 0;
     }
   }
   else if ( v5 )
@@ -41,7 +41,7 @@ __int64 __fastcall ILCompareHiddenStackData(const ITEMIDLIST *a1, const ITEMIDLI
     v8 = *(_OWORD *)((char *)v5 + 12);
     v11 = *((_DWORD *)v5 + 7);
     v10 = v8;
-    return (unsigned int)((unsigned int)operator==((__int64)&v10, (__int64)&PKEY_Null) != 0) - 1;
+    return (unsigned int)((unsigned int)operator==((__int64)&v10, &PKEY_Null) != 0) - 1;
   }
   return v6;
 }

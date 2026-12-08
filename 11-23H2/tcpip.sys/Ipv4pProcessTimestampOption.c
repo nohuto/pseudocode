@@ -12,7 +12,7 @@
 char __fastcall Ipv4pProcessTimestampOption(__int64 a1, unsigned __int8 *a2, _BYTE *a3)
 {
   unsigned int v3; // ebx
-  _BYTE *v4; // rsi
+  unsigned __int8 *v4; // rsi
   unsigned __int8 v5; // bp
   unsigned int MillisecondsFromMidnight; // eax
   unsigned __int32 v11; // r14d

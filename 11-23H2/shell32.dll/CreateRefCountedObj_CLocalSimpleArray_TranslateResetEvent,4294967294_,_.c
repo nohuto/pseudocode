@@ -26,6 +26,6 @@ __int64 *__fastcall CreateRefCountedObj<CLocalSimpleArray<TranslateResetEvent,42
     v2 = 0LL;
   }
   *a1 = (__int64)v2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
   return a1;
 }

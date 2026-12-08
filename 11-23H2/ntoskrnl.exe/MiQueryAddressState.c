@@ -50,10 +50,10 @@ __int64 __fastcall MiQueryAddressState(
         _QWORD *a9,
         _DWORD *a10)
 {
-  unsigned __int64 *v11; // rsi
+  _KPROCESS *v11; // rsi
   __int64 v12; // rcx
   __int16 v13; // ax
-  __int64 v14; // rdx
+  unsigned __int64 v14; // rdx
   unsigned __int64 v15; // r13
   __int64 v16; // rdi
   __int64 v17; // r14
@@ -91,7 +91,7 @@ __int64 __fastcall MiQueryAddressState(
   ULONG_PTR v49; // r10
   unsigned int v50; // r8d
   __int64 v51; // rax
-  __int64 v52; // r12
+  unsigned __int64 v52; // r12
   __int16 v53; // di
   _QWORD *v54; // r14
   __int64 v55; // rdi
@@ -108,7 +108,7 @@ __int64 __fastcall MiQueryAddressState(
   __int64 v66; // rdx
   ULONG_PTR v67; // rcx
   unsigned __int64 v68; // r8
-  __int64 v69; // r12
+  _KPROCESS *v69; // r12
   unsigned __int64 v70; // rbx
   unsigned __int64 v71; // rdi
   int v72; // r15d
@@ -175,7 +175,7 @@ __int64 __fastcall MiQueryAddressState(
   __int64 v134; // [rsp+68h] [rbp-98h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+70h] [rbp-90h]
   unsigned __int64 v136; // [rsp+78h] [rbp-88h]
-  unsigned __int64 *v137; // [rsp+80h] [rbp-80h]
+  _KPROCESS *v137; // [rsp+80h] [rbp-80h]
   __int64 v138; // [rsp+88h] [rbp-78h] BYREF
   int v139; // [rsp+90h] [rbp-70h]
   int v140; // [rsp+94h] [rbp-6Ch] BYREF
@@ -189,8 +189,8 @@ __int64 __fastcall MiQueryAddressState(
   _WORD *v148; // [rsp+D0h] [rbp-30h]
   __int128 v149; // [rsp+D8h] [rbp-28h] BYREF
   _DWORD *v150; // [rsp+E8h] [rbp-18h]
-  __int64 v151; // [rsp+F0h] [rbp-10h]
-  __int64 v152; // [rsp+F8h] [rbp-8h]
+  unsigned __int64 v151; // [rsp+F0h] [rbp-10h]
+  unsigned __int64 v152; // [rsp+F8h] [rbp-8h]
   __int64 v153; // [rsp+100h] [rbp+0h]
   _QWORD v154[22]; // [rsp+110h] [rbp+10h] BYREF
 
@@ -199,11 +199,11 @@ __int64 __fastcall MiQueryAddressState(
   v148 = a8;
   v146 = a9;
   BugCheckParameter2 = a4;
-  v11 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v11 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v150 = a10;
   ProtoPteAddress = 0LL;
   v138 = 0LL;
-  v12 = *((unsigned __int16 *)v11 + 87);
+  v12 = HIWORD(v11->Affinity.StaticBitmap[10]);
   v137 = v11;
   v13 = **(_WORD **)(qword_140C67488 + 8 * v12);
   *a10 = 1;
@@ -221,7 +221,7 @@ __int64 __fastcall MiQueryAddressState(
   v129 = 0LL;
   v16 = 0LL;
   v143 = 0LL;
-  v17 = v14 << 25 >> 16;
+  v17 = (__int64)(v14 << 25) >> 16;
   v153 = v17;
 LABEL_2:
   v141 = v14;
@@ -273,7 +273,7 @@ LABEL_2:
     HIBYTE(v154[0]) = a3;
     v154[4] = v19;
     v154[5] = v17;
-    MiWalkPageTables(v154);
+    MiWalkPageTables((__int64)v154);
     v23 = v149;
     v24 = *((_QWORD *)&v149 + 1);
   }
@@ -409,9 +409,9 @@ LABEL_13:
         v11 = v137;
         MiUnlockPageTableInternal((__int64)v137, v136);
         v136 = 0LL;
-        MiUnlockWorkingSetShared(v11, a3);
+        MiUnlockWorkingSetShared((__int64)v11, a3);
         MiFaultInPagedPool(v31);
-        MiLockWorkingSetShared((__int64)v11);
+        MiLockWorkingSetShared(v11);
         v14 = v142;
         v16 = v143;
         v17 = v153;
@@ -659,13 +659,13 @@ LABEL_124:
           }
           goto LABEL_184;
         }
-        v69 = (__int64)v137;
+        v69 = v137;
         if ( v136 )
         {
           MiUnlockPageTableInternal((__int64)v137, v136);
           v136 = 0LL;
         }
-        MiUnlockWorkingSetShared(v69, a3);
+        MiUnlockWorkingSetShared((__int64)v69, a3);
         v70 = (__int64)(v24 - v15) >> 3;
         v71 = (__int64)(*(_QWORD *)(v55 + 8)
                       + 8 * (*(unsigned int *)(v55 + 44) - (unsigned __int64)(*(_DWORD *)(v55 + 52) & 0x3FFFFFFF))
@@ -836,7 +836,7 @@ LABEL_115:
     v34 = (__int64)v137;
     if ( v136 )
     {
-      v35 = *((_BYTE *)v137 + 184);
+      v35 = v137->Affinity.StaticBitmap[12];
       v140 = 0;
       v36 = v35 & 7;
       if ( v136 == 0xFFFFF6FB7DBEDF68uLL )
@@ -1046,7 +1046,7 @@ LABEL_174:
         while ( v93 != v92 );
         if ( (v92 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v90);
+          KiRemoveSystemWorkPriorityKick((__int64)v90);
         }
       }
       _enable();
@@ -1067,7 +1067,7 @@ LABEL_174:
     v81 = 6;
   }
 LABEL_136:
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x4000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x4000000) != 0 )
   {
     EtwTraceShouldYieldProcessor(v81, DpcWatchdogCount, DpcTimeCount);
   }

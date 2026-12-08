@@ -98,10 +98,9 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   ULONG_PTR ulCookie; // [rsp+80h] [rbp-39h] BYREF
   HINSTANCE hInstance; // [rsp+88h] [rbp-31h] BYREF
   DWORD value; // [rsp+90h] [rbp-29h] BYREF
-  void *ppvOut; // [rsp+98h] [rbp-21h] BYREF
-  __int64 v64; // [rsp+A0h] [rbp-19h] BYREF
-  void *v65; // [rsp+A8h] [rbp-11h] BYREF
-  void *v66; // [rsp+B0h] [rbp-9h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppvOut; // [rsp+98h] [rbp-21h] BYREF
+  void *v64; // [rsp+A8h] [rbp-11h] BYREF
+  void *v65; // [rsp+B0h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+3Fh]
 
   v59 = a10;
@@ -113,16 +112,16 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   }
   IUnknown_SetSite(*((IUnknown **)this + 116), (IUnknown *)this);
   IUnknown_SetSite(*((IUnknown **)this + 173), (IUnknown *)this);
-  LODWORD(v64) = 0;
+  ppvOut.Size = 0;
   v13 = (struct IUnknown *)*((_QWORD *)this + 116);
   v14 = CBaseShellFolderViewCB::MessageSFVCB;
   if ( v13 )
   {
     QueryInterface = (__int64 (__fastcall *)(struct IUnknown *, __int64, struct _GUID *, unsigned __int16 **))v13->lpVtbl[1].QueryInterface;
     v16 = QueryInterface == CBaseShellFolderViewCB::MessageSFVCB
-        ? CBaseShellFolderViewCB::MessageSFVCB(v13, 100LL, 0LL, (unsigned __int16 **)&v64)
-        : QueryInterface(v13, 100LL, 0LL, (unsigned __int16 **)&v64);
-    if ( v16 >= 0 && (_DWORD)v64 )
+        ? CBaseShellFolderViewCB::MessageSFVCB(v13, 100LL, 0LL, (unsigned __int16 **)&ppvOut.Size)
+        : QueryInterface(v13, 100LL, 0LL, (unsigned __int16 **)&ppvOut.Size);
+    if ( v16 >= 0 && ppvOut.Size )
     {
       return 2147942405LL;
     }
@@ -147,9 +146,9 @@ __int64 __fastcall CDefView::CreateViewWindow3(
       ((void (__fastcall *)(struct IUnknown *, __int64, _QWORD, unsigned __int16 **))v20)(v19, 46LL, 0LL, v21);
     }
   }
-  LODWORD(v65) = 0;
+  LODWORD(v64) = 0;
   CAutoWaitCursor::CAutoWaitCursor((CAutoWaitCursor *)&v57, *((struct IUnknown **)this + 80));
-  SafeRelease<IViewSettings>((__int64 *)this + 171);
+  SafeRelease<IViewSettings>((IUnknown *)this + 171);
   IUnknown_QueryService(
     *((IUnknown **)this + 80),
     &IID_ITrackEvents,
@@ -158,11 +157,15 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   TrackOperation((IUnknown *)this, L"CreateViewWindow", 0, 0);
   v22 = (IUnknown *)*((_QWORD *)this + 80);
   *((_DWORD *)this + 310) = 0;
-  ppvOut = 0LL;
-  if ( IUnknown_QueryService(v22, &IID_IBrowserProgressAggregator, &GUID_18140cbd_aa23_4384_a38d_6a8d3e2be505, &ppvOut) >= 0 )
+  ppvOut.Ptr = 0LL;
+  if ( IUnknown_QueryService(
+         v22,
+         &IID_IBrowserProgressAggregator,
+         &GUID_18140cbd_aa23_4384_a38d_6a8d3e2be505,
+         (void **)&ppvOut) >= 0 )
   {
-    (*(void (__fastcall **)(void *, char *))(*(_QWORD *)ppvOut + 24LL))(ppvOut, (char *)this + 1240);
-    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+    (*(void (__fastcall **)(ULONGLONG, char *))(*(_QWORD *)ppvOut.Ptr + 24LL))(ppvOut.Ptr, (char *)this + 1240);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)ppvOut.Ptr + 16LL))(ppvOut.Ptr);
   }
   (***((void (__fastcall ****)(_QWORD, GUID *, char *))this + 78))(
     *((_QWORD *)this + 78),
@@ -176,12 +179,12 @@ __int64 __fastcall CDefView::CreateViewWindow3(
     a2,
     &GUID_000214f1_0000_0000_c000_000000000046,
     (char *)this + 648);
-  v66 = 0LL;
+  v65 = 0LL;
   *((_DWORD *)this + 378) = IUnknown_QueryService(
                               *((IUnknown **)this + 18),
                               (const GUID *const)&SID_TouchViewController,
                               &GUID_00000000_0000_0000_c000_000000000046,
-                              &v66) == 0;
+                              &v65) == 0;
   *((_DWORD *)this + 362) |= a5;
   CDefView::_ApplySettings(this, 0, 0);
   v23 = (struct IUnknown *)*((_QWORD *)this + 116);
@@ -233,8 +236,8 @@ LABEL_26:
   hWndParent = (HWND)*v18;
   value = a9->top;
   nHeight = a9->bottom - value;
-  LODWORD(ppvOut) = a9->left;
-  nWidth = a9->right - (_DWORD)ppvOut;
+  LODWORD(ppvOut.Ptr) = a9->left;
+  nWidth = a9->right - LODWORD(ppvOut.Ptr);
   v34 = GetWindowLongW(hWndParent, -20) & 0x400000;
   ulCookie = 0LL;
   if ( SHActivateContext(&ulCookie) )
@@ -248,7 +251,7 @@ LABEL_26:
                L"SHELLDLL_DefView",
                0LL,
                0x46010000u,
-               (int)ppvOut,
+               ppvOut.Ptr,
                value,
                nWidth,
                nHeight,
@@ -341,7 +344,7 @@ LABEL_26:
                   v45 = &unk_180742EA0;
                   v25 = 3;
 LABEL_58:
-                  ppvOut = 0LL;
+                  ppvOut.Ptr = 0LL;
                   if ( (int)CreateSortColumnArray(
                               0LL,
                               (__int64)v45,
@@ -349,11 +352,11 @@ LABEL_58:
                               (__int64)&GUID_6dfc60fb_f2e9_459b_beb5_288f1a7c7d54,
                               (__int64)&ppvOut) >= 0 )
                   {
-                    (*(void (__fastcall **)(_QWORD, void *))(**((_QWORD **)this + 173) + 88LL))(
+                    (*(void (__fastcall **)(_QWORD, ULONGLONG))(**((_QWORD **)this + 173) + 88LL))(
                       *((_QWORD *)this + 173),
-                      ppvOut);
+                      ppvOut.Ptr);
                   }
-                  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppvOut);
+                  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&ppvOut);
                   goto LABEL_64;
               }
             }
@@ -375,7 +378,7 @@ LABEL_64:
 LABEL_74:
         if ( (unsigned int)CDefView::_IsCollectionProvider(this) )
         {
-          InitialCollection = (int)v65;
+          InitialCollection = (int)v64;
         }
         else
         {
@@ -402,12 +405,12 @@ LABEL_74:
               (char *)this + 800);
             if ( (*((_DWORD *)this + 222) & 0x10000000) == 0 )
             {
-              v65 = 0LL;
+              v64 = 0LL;
               if ( IUnknown_QueryService(
                      *((IUnknown **)this + 18),
                      (const GUID *const)&SID_SNoViewDropTarget,
                      &GUID_00000000_0000_0000_c000_000000000046,
-                     &v65) < 0 )
+                     &v64) < 0 )
               {
                 v50 = (HWND)*((_QWORD *)this + 91);
                 if ( v50 )
@@ -421,7 +424,7 @@ LABEL_74:
                 *((_DWORD *)this + 222) &= ~0x200u;
                 *((_DWORD *)this + 222) |= v51 << 9;
               }
-              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v65);
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v64);
             }
             PostMessageW(*((HWND *)this + 90), 0x4A5u, 0LL, 0LL);
             v52 = (struct IUnknown *)*((_QWORD *)this + 116);
@@ -465,16 +468,16 @@ LABEL_74:
         }
         goto LABEL_108;
       }
-      ppvOut = 0LL;
+      ppvOut.Ptr = 0LL;
       if ( SHGetViewStatePropertyBag(
              *((LPCITEMIDLIST *)this + 101),
              L"Shell",
              5u,
              &GUID_55272a00_42cb_11ce_8135_00aa004bb851,
-             &ppvOut) >= 0 )
+             (void **)&ppvOut) >= 0 )
       {
         value = 0;
-        v46 = PSPropertyBag_ReadDWORD((IPropertyBag *)ppvOut, L"SearchContentViewFirstUseApplied", &value);
+        v46 = PSPropertyBag_ReadDWORD((IPropertyBag *)ppvOut.Ptr, L"SearchContentViewFirstUseApplied", &value);
         if ( v46 == -2147024894 )
         {
           goto LABEL_71;
@@ -494,7 +497,7 @@ LABEL_71:
             *((_QWORD *)this + 173),
             5LL,
             0xFFFFFFFFLL);
-          v47 = PSPropertyBag_WriteDWORD((IPropertyBag *)ppvOut, L"SearchContentViewFirstUseApplied", 1u);
+          v47 = PSPropertyBag_WriteDWORD((IPropertyBag *)ppvOut.Ptr, L"SearchContentViewFirstUseApplied", 1u);
           if ( v47 < 0 )
           {
             wil::details::in1diag3::_Log_Hr(
@@ -511,9 +514,9 @@ LABEL_71:
   }
   InitialCollection = -2147467259;
 LABEL_108:
-  if ( v66 )
+  if ( v65 )
   {
-    (*(void (__fastcall **)(void *))(*(_QWORD *)v66 + 16LL))(v66);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v65 + 16LL))(v65);
   }
   if ( v57 )
   {

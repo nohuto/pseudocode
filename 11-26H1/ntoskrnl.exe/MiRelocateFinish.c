@@ -17,7 +17,7 @@ __int64 __fastcall MiRelocateFinish(__int64 **a1, __int64 a2)
   __int64 *v2; // rsi
   __int64 v5; // rbx
   unsigned __int64 v6; // r13
-  __int64 v7; // r14
+  __int64 *v7; // r14
   __int64 v8; // rbp
   struct _KTHREAD *CurrentThread; // r15
   int SessionId; // ecx
@@ -27,19 +27,19 @@ __int64 __fastcall MiRelocateFinish(__int64 **a1, __int64 a2)
   int v15; // [rsp+30h] [rbp-68h]
   int v16; // [rsp+34h] [rbp-64h]
   __int64 v17; // [rsp+38h] [rbp-60h]
-  __int64 (__fastcall *v18)(); // [rsp+40h] [rbp-58h]
+  __int64 (__fastcall *v18)(__int64); // [rsp+40h] [rbp-58h]
 
   v2 = *a1;
   v5 = **a1;
   v6 = (*a1)[12] & 0xFFFFFFFFFFFFFFF8uLL;
-  v7 = (__int64)a1[7];
+  v7 = a1[7];
   v8 = *(_QWORD *)(v5 + 56);
   *((_DWORD *)a1 + 8) |= 0x20u;
   CurrentThread = KeGetCurrentThread();
-  MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v7);
+  MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v7);
   *(_QWORD *)(v6 + 32) = v7;
   *(_QWORD *)(v5 + 32) = a2;
-  *(_QWORD *)v8 += *(_QWORD *)(v7 + 40);
+  *(_QWORD *)v8 += v7[5];
   MiMarkImageActive((__int64)v2);
   if ( (v2[7] & 0x800) != 0 )
   {
@@ -49,7 +49,7 @@ __int64 __fastcall MiRelocateFinish(__int64 **a1, __int64 a2)
     && (*((_DWORD *)v2 + 23) & 0xC0000) != 0
     && (v12 = SeSetImageBaseAddress(*(_QWORD *)(v6 + 40) & 0xFFFFFFFFFFFFFFF8uLL, a2), v12 < 0) )
   {
-    MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v7);
+    MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v7);
   }
   else
   {
@@ -76,7 +76,7 @@ __int64 __fastcall MiRelocateFinish(__int64 **a1, __int64 a2)
     {
       v12 = 0;
     }
-    MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v7);
+    MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v7);
     if ( v12 >= 0 && !_bittest((const signed __int32 *)a1 + 8, 8u) )
     {
       *(_BYTE *)(v8 + 51) |= 4u;

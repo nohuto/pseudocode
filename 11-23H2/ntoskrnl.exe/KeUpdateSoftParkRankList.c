@@ -44,7 +44,7 @@ __int64 KeUpdateSoftParkRankList()
   int v25; // eax
   bool v26; // zf
   int v27; // [rsp+28h] [rbp-E0h] BYREF
-  __int128 i; // [rsp+30h] [rbp-D8h] BYREF
+  _GROUP_AFFINITY i; // [rsp+30h] [rbp-D8h] BYREF
   __int128 v29; // [rsp+40h] [rbp-C8h] BYREF
   __int64 v30; // [rsp+50h] [rbp-B8h]
   _DWORD v31[64]; // [rsp+58h] [rbp-B0h] BYREF
@@ -61,10 +61,10 @@ __int64 KeUpdateSoftParkRankList()
     v3 = *(_QWORD *)(KiSubNodes + 8LL * v2);
     if ( v3 )
     {
-      KiQuerySubNodeActiveAffinity(*(_QWORD *)(KiSubNodes + 8LL * v2), (__int64)&i, 0LL);
+      KiQuerySubNodeActiveAffinity(*(_QWORD *)(KiSubNodes + 8LL * v2), &i, 0LL);
       memset(v31, 255, sizeof(v31));
-      LOWORD(v30) = WORD4(i);
-      *((_QWORD *)&v29 + 1) = i;
+      LOWORD(v30) = i.Group;
+      *((_QWORD *)&v29 + 1) = i.Mask;
       *(_QWORD *)&v29 = 0LL;
       while ( !(unsigned int)KeEnumerateNextProcessor(&v27, (unsigned __int16 **)&v29) )
       {
@@ -164,7 +164,7 @@ __int64 KeUpdateSoftParkRankList()
             v24[5] &= v25;
             if ( v26 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

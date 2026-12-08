@@ -42,7 +42,7 @@ void __fastcall CDefView::DoExpandedContextMenu(
     if ( tip::tip_test<_tip_ContextMenuSelectionTest>::operator bool((__int64 *)v17) )
     {
       v8 = tip::tip_test<_tip_ContextMenuSelectionTest>::ensure_data(v17);
-      v9 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v15, v8);
+      v9 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)v15, v8);
       v10 = *v9;
       *v9 = *((_QWORD *)this + 140);
       v11 = *((_QWORD *)this + 141);

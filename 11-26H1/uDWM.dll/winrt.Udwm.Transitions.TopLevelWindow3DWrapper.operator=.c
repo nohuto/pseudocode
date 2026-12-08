@@ -24,7 +24,7 @@ __int64 *__fastcall winrt::Udwm::Transitions::TopLevelWindow3DWrapper::operator=
   {
     if ( *a1 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(a1);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)a1);
     }
     v4 = *a2;
     *a2 = 0LL;

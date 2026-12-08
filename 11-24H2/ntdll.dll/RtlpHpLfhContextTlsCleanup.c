@@ -11,7 +11,7 @@ void __fastcall RtlpHpLfhContextTlsCleanup(_RTL_SRWLOCK *a1, __int64 a2)
 {
   _RTL_SRWLOCK *v4; // rdi
   __int64 v5; // rbp
-  __int64 v6; // rdx
+  _RTL_SRWLOCK *v6; // rdx
   unsigned __int8 v7; // [rsp+4Ch] [rbp+14h]
 
   v7 = BYTE4(a2);
@@ -24,10 +24,10 @@ void __fastcall RtlpHpLfhContextTlsCleanup(_RTL_SRWLOCK *a1, __int64 a2)
     {
       if ( v4->0 )
       {
-        v6 = (__int64)&a1[8 * (unsigned __int64)LOWORD(v4->Value)];
-        if ( *(_WORD *)(v6 + 4) )
+        v6 = &a1[8 * (unsigned __int64)LOWORD(v4->Value)];
+        if ( WORD2(v6->Ptr) )
         {
-          RtlpHpLfhPrivateSlotShutdown((__int64)a1, v6, a2, 0);
+          RtlpHpLfhPrivateSlotShutdown((__int64)a1, (__int64)v6, a2, 0);
         }
       }
       v4 = (_RTL_SRWLOCK *)((char *)v4 + 2);

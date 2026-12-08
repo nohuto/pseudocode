@@ -21,7 +21,7 @@ void __fastcall MANAGEDPRIMARIESTRACKER::AcquireWin32kDwmStateAndPDevLocks(MANAG
   struct DXGSESSIONDATA *SessionData; // rax
   __int64 v4; // rax
   unsigned int v5; // edx
-  __int64 v6; // rcx
+  ADAPTER_DISPLAY *v6; // rcx
 
   if ( !*(_QWORD *)this )
   {
@@ -66,8 +66,8 @@ void __fastcall MANAGEDPRIMARIESTRACKER::AcquireWin32kDwmStateAndPDevLocks(MANAG
   (*(void (**)(void))(*(_QWORD *)(*((_QWORD *)this + 1) + 88LL) + 176LL))();
   v4 = *((_QWORD *)this + 1);
   v5 = *((_DWORD *)this + 104) | 1;
-  v6 = *(_QWORD *)this;
+  v6 = *(ADAPTER_DISPLAY **)this;
   *((_DWORD *)this + 104) = v5;
-  (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)(v4 + 88) + 192LL))(*(_QWORD *)(v6 + 16), v5 >> 3);
+  (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)(v4 + 88) + 192LL))(*((_QWORD *)v6 + 2), v5 >> 3);
   *((_DWORD *)this + 104) |= 2u;
 }

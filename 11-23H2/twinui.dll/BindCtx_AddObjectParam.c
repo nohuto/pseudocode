@@ -9,7 +9,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall BindCtx_AddObjectParam(__int64 a1, __int64 a2, CDummyUnknown *a3)
+__int64 __fastcall BindCtx_AddObjectParam(LPBC a1, __int64 a2, CDummyUnknown *a3)
 {
   CDummyUnknown *v4; // rax
   unsigned int v5; // ebx
@@ -20,7 +20,7 @@ __int64 __fastcall BindCtx_AddObjectParam(__int64 a1, __int64 a2, CDummyUnknown 
   v7 = v4;
   if ( v4 && (v7 = CDummyUnknown::CDummyUnknown(v4)) != 0LL )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, const unsigned __int16 *, CDummyUnknown *))(*(_QWORD *)a1 + 72LL))(
+    v5 = ((__int64 (__fastcall *)(LPBC, const unsigned __int16 *, CDummyUnknown *))a1->lpVtbl->RegisterObjectParam)(
            a1,
            L"BindToLocalStream",
            v7);

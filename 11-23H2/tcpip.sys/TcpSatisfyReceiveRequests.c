@@ -31,7 +31,7 @@ __int64 __fastcall TcpSatisfyReceiveRequests(
   __int64 v14; // r15
   unsigned __int64 v15; // r14
   __int64 v16; // r8
-  __int64 *v17; // r15
+  __int64 v17; // r15
   char *v18; // rdx
   __int64 result; // rax
   __int64 v20; // rbx
@@ -212,7 +212,7 @@ LABEL_17:
     if ( !*(_DWORD *)(v8[1] + 24) || v12 == -1LL )
     {
       v16 = v46;
-      v17 = (__int64 *)*v8;
+      v17 = *v8;
       v18 = (char *)qword_1C0223158 + 64 * (unsigned __int64)v46;
       *v8 = 0LL;
       if ( *((_QWORD *)v18 + 5) )
@@ -256,7 +256,7 @@ LABEL_17:
         }
         TcpTimerUpdateNextExpirationTick((PKSPIN_LOCK)((char *)TimerTable + v23), v26);
       }
-      v8 = v17;
+      v8 = (__int64 *)v17;
       if ( !v17 )
       {
         break;

@@ -76,7 +76,7 @@ char __fastcall AlpcpExposeTokenAttribute(__int64 a1, __int64 a2, _QWORD *a3, _D
     goto LABEL_18;
   }
   v9 = *(_QWORD *)(a2 + 24);
-  LOBYTE(v8) = *(_DWORD *)(a1 + 416) & 6;
+  v8 = *(_DWORD *)(a1 + 416) & 6;
   if ( (_BYTE)v8 != 2 )
   {
     return v8;

@@ -26,12 +26,12 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
 {
   RTL_SRWLOCK *v4; // rsi
   __int64 (*v5)(void); // rbx
-  struct IApplicationFrameWrapper **v6; // r12
+  RTL_SRWLOCK *v6; // r12
   int v7; // eax
   unsigned int v8; // ebx
   const char *v9; // r9
   __int64 result; // rax
-  struct IApplicationFrameWrapper *v11; // rcx
+  struct IApplicationFrameWrapper *Ptr; // rcx
   int v12; // eax
   unsigned int v13; // ebx
   int v14; // eax
@@ -65,14 +65,14 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
   __int64 v43; // [rsp+C0h] [rbp+8h] BYREF
   _BYTE *v44; // [rsp+D0h] [rbp+18h] BYREF
-  __int64 v45; // [rsp+D8h] [rbp+20h] BYREF
+  RTL_SRWLOCK v45; // [rsp+D8h] [rbp+20h] BYREF
 
   v4 = this + 22;
   AcquireSRWLockExclusive(this + 22);
   v41 = v4;
   v5 = *(__int64 (**)(void))(*(_QWORD *)this[4].Ptr + 24LL);
-  v6 = (struct IApplicationFrameWrapper **)&this[5];
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&this[5]);
+  v6 = this + 5;
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(this + 5);
   try
   {
     v7 = v5();
@@ -81,57 +81,49 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
     {
       if ( a2 )
       {
-        v11 = *v6;
-        if ( *v6 )
+        Ptr = (struct IApplicationFrameWrapper *)v6->Ptr;
+        if ( v6->Ptr )
         {
-          *a2 = v11;
-          (*(void (__fastcall **)(struct IApplicationFrameWrapper *))(*(_QWORD *)v11 + 8LL))(v11);
+          *a2 = Ptr;
+          (*(void (__fastcall **)(struct IApplicationFrameWrapper *))(*(_QWORD *)Ptr + 8LL))(Ptr);
         }
         else
         {
           *a2 = 0LL;
         }
       }
-      v45 = 0LL;
-      v12 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, __int64 *))(*(_QWORD *)*v6 + 32LL))(*v6, &v45);
+      v45.Ptr = 0LL;
+      v12 = (*(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)v6->Ptr + 32LL))(v6->Ptr, &v45);
       v13 = v12;
       if ( v12 >= 0 )
       {
-        v14 = (*(__int64 (__fastcall **)(__int64, const unsigned __int16 *, __int64))(*(_QWORD *)v45 + 72LL))(
-                v45,
+        v14 = (*(__int64 (__fastcall **)(PVOID, const unsigned __int16 *, __int64))(*(_QWORD *)v45.Ptr + 72LL))(
+                v45.Ptr,
                 L"Microsoft.XboxGamingOverlay_8wekyb3d8bbwe!App",
                 1LL);
         v15 = v14;
         if ( v14 >= 0 )
         {
-          v16 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, __int64))(*(_QWORD *)*v6 + 120LL))(
-                  *v6,
-                  1LL);
+          v16 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v6->Ptr + 120LL))(v6->Ptr, 1LL);
           v17 = v16;
           if ( v16 >= 0 )
           {
-            v18 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, __int64))(*(_QWORD *)*v6 + 48LL))(
-                    *v6,
-                    4LL);
+            v18 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v6->Ptr + 48LL))(v6->Ptr, 4LL);
             v19 = v18;
             if ( v18 >= 0 )
             {
-              v20 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, PVOID))(*(_QWORD *)*v6 + 104LL))(
-                      *v6,
-                      this[3].Ptr);
+              v20 = (*(__int64 (__fastcall **)(PVOID, PVOID))(*(_QWORD *)v6->Ptr + 104LL))(v6->Ptr, this[3].Ptr);
               v21 = v20;
               if ( v20 >= 0 )
               {
-                v22 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, _QWORD))(*(_QWORD *)*v6 + 128LL))(
-                        *v6,
-                        0LL);
+                v22 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v6->Ptr + 128LL))(v6->Ptr, 0LL);
                 v23 = v22;
                 if ( v22 >= 0 )
                 {
                   winrt::impl::as<winrt::Windows::Internal::Shell::ViewManagerInterop::IClientWindowState,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
                     &v43,
                     (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))this[3].Ptr);
-                  *(_QWORD *)&v38 = &winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::OnClientWindowReadyForPresentationChanged;
+                  *(_QWORD *)&v38 = winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::OnClientWindowReadyForPresentationChanged;
                   DWORD2(v38) = 0;
                   winrt::impl::root_implements<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager,winrt::Windows::Internal::Shell::Animations::EdgeAnimationRelationshipManager>::get_weak<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager>(
                     (volatile signed __int64 *)this,
@@ -165,7 +157,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
                     winrt::throw_hresult(v27);
                   }
                   this[21].Ptr = v44;
-                  v28 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v45 + 24LL))(v45, &v37);
+                  v28 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)v45.Ptr + 24LL))(v45.Ptr, &v37);
                   v30 = v28;
                   if ( v28 >= 0 )
                   {
@@ -214,7 +206,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
                     }
                     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v38);
                     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v43);
-                    if ( v45 )
+                    if ( v45.Ptr )
                     {
                       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
                     }
@@ -233,7 +225,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
                       (const char *)(unsigned int)v28);
                     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v38);
                     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v43);
-                    if ( v45 )
+                    if ( v45.Ptr )
                     {
                       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
                     }
@@ -251,7 +243,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
                     280LL,
                     (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
                     (const char *)(unsigned int)v22);
-                  if ( v45 )
+                  if ( v45.Ptr )
                   {
                     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
                   }
@@ -269,7 +261,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
                   277LL,
                   (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
                   (const char *)(unsigned int)v20);
-                if ( v45 )
+                if ( v45.Ptr )
                 {
                   winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
                 }
@@ -287,7 +279,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
                 274LL,
                 (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
                 (const char *)(unsigned int)v18);
-              if ( v45 )
+              if ( v45.Ptr )
               {
                 winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
               }
@@ -305,7 +297,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
               271LL,
               (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
               (const char *)(unsigned int)v16);
-            if ( v45 )
+            if ( v45.Ptr )
             {
               winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
             }
@@ -323,7 +315,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
             268LL,
             (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
             (const char *)(unsigned int)v14);
-          if ( v45 )
+          if ( v45.Ptr )
           {
             winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
           }
@@ -341,7 +333,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
           252LL,
           (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\gamebarwindowcontrol.cpp",
           (const char *)(unsigned int)v12);
-        if ( v45 )
+        if ( v45.Ptr )
         {
           winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v45);
         }

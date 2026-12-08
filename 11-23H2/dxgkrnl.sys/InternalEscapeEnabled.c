@@ -8,7 +8,7 @@
 
 unsigned __int8 __fastcall InternalEscapeEnabled(__int64 a1, __int64 a2)
 {
-  char v2; // bl
+  unsigned __int8 v2; // bl
 
   v2 = 0;
   if ( g_OSTestSigningEnabled || DxgkpIsDrtEnabled(a1, a2) )

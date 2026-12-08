@@ -49,7 +49,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
   LPVOID pv[2]; // [rsp+30h] [rbp-89h] BYREF
   __int64 v15; // [rsp+40h] [rbp-79h]
   volatile signed __int32 *v16; // [rsp+48h] [rbp-71h] BYREF
-  __int128 v17; // [rsp+50h] [rbp-69h] BYREF
+  GUID v17; // [rsp+50h] [rbp-69h] BYREF
   _RTL_CRITICAL_SECTION *v18; // [rsp+60h] [rbp-59h] BYREF
   void **v19; // [rsp+68h] [rbp-51h] BYREF
   _BYTE v20[48]; // [rsp+70h] [rbp-49h] BYREF
@@ -83,7 +83,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
                     &v27)
       + 272) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_InputSwitcherHideTest,_tip_InputSwitcherHideTest>>::~test_data_control<tip2::details::merged_data<_tip_InputSwitcherHideTest,_tip_InputSwitcherHideTest>>(&v27);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v5 + 24));
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v5 + 24));
     }
     else
     {
@@ -93,7 +93,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
                     &v27)
       + 272) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_InputSwitcherShowTest,_tip_InputSwitcherShowTest>>::~test_data_control<tip2::details::merged_data<_tip_InputSwitcherShowTest,_tip_InputSwitcherShowTest>>(&v27);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v5 + 16));
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v5 + 16));
     }
     std::deque<winrt::Windows::Internal::Shell::implementation::InputSwitcherAsyncAction>::pop_front((_QWORD *)(a1 + 136));
   }

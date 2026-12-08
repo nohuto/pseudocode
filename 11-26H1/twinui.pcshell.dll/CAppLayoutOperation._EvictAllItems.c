@@ -68,7 +68,7 @@ __int64 __fastcall CAppLayoutOperation::_EvictAllItems(__int64 a1, struct IUnkno
       v14 = v23;
       v22 = 0LL;
       v15 = (*v23)[6];
-      v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v22);
+      v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v22);
       v17 = v15(v14, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v16);
       v13 = v17;
       if ( v17 < 0 )
@@ -127,7 +127,7 @@ LABEL_22:
                   0LL),
           v13 >= 0) )
     {
-      v13 = CAppLayoutOperation::_FinalizeLayout(a1, 1LL);
+      v13 = CAppLayoutOperation::_FinalizeLayout((CAppLayoutOperation *)a1, 1);
       if ( v13 >= 0 )
       {
         if ( a4 )

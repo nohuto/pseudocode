@@ -9,34 +9,34 @@
  *     KeSelectNodeForAffinity
  */
 
-__int64 __fastcall KiSetIdealNodeProcessByGroup(__int64 a1, __int64 a2, unsigned __int16 a3)
+__int64 __fastcall KiSetIdealNodeProcessByGroup(struct _KPROCESS *a1, __int64 a2, unsigned __int16 a3)
 {
-  unsigned __int16 *v3; // rsi
+  _KAFFINITY_EX *Affinity; // rsi
   __int64 v4; // rbx
   unsigned __int64 v6; // rsi
   struct _KSCHEDULER_SUBNODE *v7; // r10
   __int64 v8; // r8
   struct _KSCHEDULER_SUBNODE *v9; // r9
-  __int64 v10; // rdi
+  _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *IdealProcessorAssignmentBlock; // rdi
   __int64 result; // rax
   struct _GROUP_AFFINITY v12; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = *(unsigned __int16 **)(a1 + 80);
+  Affinity = a1->Affinity;
   v4 = a3;
   v12 = 0LL;
   v12.Group = a3;
-  if ( a3 >= *v3 )
+  if ( a3 >= Affinity->Count )
   {
     v6 = 0LL;
   }
   else
   {
-    v6 = *(_QWORD *)&v3[4 * a3 + 4];
+    v6 = Affinity->Bitmap[a3];
   }
   v12.Mask = v6;
   if ( !a2 )
   {
-    a2 = KeSelectNodeForAffinity((__int64)&v12);
+    a2 = KeSelectNodeForAffinity(&v12);
   }
   v7 = 0LL;
   v8 = 0LL;
@@ -50,11 +50,11 @@ __int64 __fastcall KiSetIdealNodeProcessByGroup(__int64 a1, __int64 a2, unsigned
       break;
     }
   }
-  v10 = *(_QWORD *)(a1 + 184);
-  *(_WORD *)(v10 + 2 * v4 + 144) = *(_WORD *)a2;
+  IdealProcessorAssignmentBlock = a1->IdealProcessorAssignmentBlock;
+  IdealProcessorAssignmentBlock->IdealNode[v4] = *(_WORD *)a2;
   v12.Mask = v6 & v7->Affinity.Mask;
   result = KiSelectIdealProcessorForProcess(v7, &v12);
-  *(_WORD *)(v10 + 2 * v4 + 80) = result;
-  *(_WORD *)(v10 + 2 * v4 + 16) = result;
+  IdealProcessorAssignmentBlock->IdealProcessor[v4] = result;
+  IdealProcessorAssignmentBlock->ThreadSeed[v4] = result;
   return result;
 }

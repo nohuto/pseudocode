@@ -22,7 +22,7 @@
 __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::PopulateAvailableToolList(
         SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot *this)
 {
-  __int64 *v2; // r14
+  RTL_SRWLOCK *v2; // r14
   struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *v3; // rax
   __int64 v4; // rbx
   unsigned int v5; // ebx
@@ -38,7 +38,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   HSTRING_HEADER v16; // [rsp+48h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
-  v2 = (__int64 *)((char *)this + 280);
+  v2 = (RTL_SRWLOCK *)((char *)this + 280);
   if ( *((_QWORD *)this + 35) )
   {
     return 0LL;
@@ -49,7 +49,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
     702,
     "PopulateAvailableToolList");
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v2);
-  *v2 = 0LL;
+  v2->Ptr = 0LL;
   v3 = (struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v14 = v3;
   v4 = 0LL;
@@ -61,7 +61,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v14);
   if ( v4 )
   {
-    *v2 = v4;
+    v2->Ptr = (PVOID)v4;
     v5 = 0;
   }
   else
@@ -102,7 +102,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
         if ( (!*((_BYTE *)this + 248) || v12 != -1) && v12 != 8 )
         {
           Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
-            *v2,
+            (__int64)v2->Ptr,
             0,
             (__int64)v14,
             1);

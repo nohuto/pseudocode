@@ -46,7 +46,7 @@ void __fastcall TcpTcbSend(PKSPIN_LOCK SpinLock, KIRQL a2, unsigned int a3, unsi
   int v11; // eax
   _DWORD *v12; // rdx
   int v13; // r8d
-  int v14; // edi
+  __int64 v14; // rdi
   int v15; // r12d
   int v16; // eax
   __int16 v17; // dx

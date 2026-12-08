@@ -29,7 +29,7 @@ NTSTATUS __fastcall MmPrefetchVirtualMemory(char *Handle, unsigned __int64 a2, _
   struct _KTHREAD *CurrentThread; // r12
   _DWORD *p_LockNV; // rsi
   unsigned __int64 SessionVm; // rax
-  int v12; // edi
+  NTSTATUS v12; // edi
   NTSTATUS result; // eax
   _KPROCESS *v14; // rax
   ULONG_PTR BugCheckParameter1; // [rsp+40h] [rbp-49h] BYREF
@@ -68,12 +68,12 @@ NTSTATUS __fastcall MmPrefetchVirtualMemory(char *Handle, unsigned __int64 a2, _
       return STATUS_INVALID_PARAMETER_1;
     }
     if ( (int)ObpReferenceObjectByHandleWithTag(
-                (int)Handle,
+                (ULONG_PTR)Handle,
                 8,
-                (int)PsProcessType,
+                (__int64)PsProcessType,
                 0,
                 'fPmM',
-                (__int64)&BugCheckParameter1,
+                &BugCheckParameter1,
                 0LL,
                 0LL) >= 0 )
     {

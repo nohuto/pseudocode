@@ -442,7 +442,7 @@ void __stdcall ExReleaseSpinLockExclusive(PEX_SPIN_LOCK SpinLock, KIRQL OldIrql)
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = OldIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *SpinLock = 0;
   }
@@ -452,7 +452,7 @@ void __stdcall ExReleaseSpinLockExclusive(PEX_SPIN_LOCK SpinLock, KIRQL OldIrql)
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
   }
   __writecr8(v2);
 }

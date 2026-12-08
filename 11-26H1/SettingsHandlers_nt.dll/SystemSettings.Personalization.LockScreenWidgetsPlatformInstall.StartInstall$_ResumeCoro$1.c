@@ -160,7 +160,7 @@ LABEL_45:
           *((_QWORD *)Block + 24) = Block + 128;
           *((_QWORD *)Block + 27) = v4;
           v8 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-                 (_QWORD *)Block + 28,
+                 (MenuItem *)Block + 28,
                  (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 27);
           v9 = *v8;
           *v8 = 0LL;
@@ -172,7 +172,7 @@ LABEL_45:
           *((_QWORD *)Block + 23) = Block + 128;
           *((_QWORD *)Block + 40) = v4;
           v10 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-                  (_QWORD *)Block + 41,
+                  (MenuItem *)Block + 41,
                   (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 40);
           v11 = *v10;
           *v10 = 0LL;
@@ -229,7 +229,7 @@ LABEL_11:
           *((_QWORD *)Block + 66) = Block + 464;
           *((_QWORD *)Block + 69) = v4;
           v18 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-                  (_QWORD *)Block + 70,
+                  (MenuItem *)Block + 70,
                   (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 69);
           v19 = *v18;
           *v18 = 0LL;
@@ -241,7 +241,7 @@ LABEL_11:
           *((_QWORD *)Block + 65) = Block + 464;
           *((_QWORD *)Block + 81) = v4;
           v20 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-                  (_QWORD *)Block + 82,
+                  (MenuItem *)Block + 82,
                   (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 81);
           v21 = *v20;
           *v20 = 0LL;
@@ -320,7 +320,7 @@ LABEL_26:
             *((_QWORD *)Block + 108) = Block + 800;
             *((_QWORD *)Block + 111) = v4;
             v41 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-                    (_QWORD *)Block + 112,
+                    (MenuItem *)Block + 112,
                     (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 111);
             v42 = *v41;
             *v41 = 0LL;
@@ -332,7 +332,7 @@ LABEL_26:
             *((_QWORD *)Block + 107) = Block + 800;
             *((_QWORD *)Block + 123) = v4;
             v43 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-                    (_QWORD *)Block + 124,
+                    (MenuItem *)Block + 124,
                     (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))Block + 123);
             v44 = *v43;
             *v43 = 0LL;
@@ -425,6 +425,6 @@ LABEL_43:
   catch ( ... )
   {
     *((_WORD *)Block + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

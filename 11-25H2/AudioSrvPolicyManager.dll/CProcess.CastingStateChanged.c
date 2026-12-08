@@ -29,11 +29,11 @@ void __fastcall CProcess::CastingStateChanged(__int64 a1, int a2)
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x31u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x31u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
       }
       *(_DWORD *)(a1 + 548) = 0;
     }

@@ -34,7 +34,7 @@ void __fastcall ndisBindUnbindPeriodicReceives(__int64 a1, int a2)
         ++*(_DWORD *)(a1 + 3216);
         if ( !*(_DWORD *)(a1 + 464) && byte_1401204C1 == 1 && dword_1401204C4 != -1 && !*(_DWORD *)(a1 + 3168) )
         {
-          ndisReceiveQueueingOn(a1);
+          ndisReceiveQueueingOn((struct _NDIS_MINIPORT_BLOCK *)a1);
         }
         goto LABEL_17;
       case 3:
@@ -48,7 +48,7 @@ void __fastcall ndisBindUnbindPeriodicReceives(__int64 a1, int a2)
         {
           goto LABEL_17;
         }
-        ndisReceiveQueueingOff(a1);
+        ndisReceiveQueueingOff((struct _NDIS_MINIPORT_BLOCK *)a1);
         ndisEmptyPeriodicReceivesQueue((struct _NDIS_MINIPORT_BLOCK *)a1, 1);
         v6 = qword_1401204D8;
         if ( qword_1401204D8 == (void *)a1 )

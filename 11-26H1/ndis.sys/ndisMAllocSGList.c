@@ -92,7 +92,7 @@ LABEL_10:
             v7,
             v27,
             v11,
-            ndisMProcessSGList,
+            (void (__fastcall *)(_DEVICE_OBJECT *, _IRP *, _SCATTER_GATHER_LIST *, void *))ndisMProcessSGList,
             a2,
             v24);
     LODWORD(NumberOfBytes) = v15;
@@ -106,7 +106,7 @@ LABEL_10:
           v7,
           v27,
           v11,
-          ndisMProcessSGList,
+          (void (__fastcall *)(_DEVICE_OBJECT *, _IRP *, _SCATTER_GATHER_LIST *, void *))ndisMProcessSGList,
           a2,
           1u,
           v9,
@@ -155,7 +155,7 @@ LABEL_12:
         *(_QWORD *)&a2->MacReserved[a2->Private.NdisPacketOobOffset + 24] = v4;
         LOBYTE(v24) = 1;
         v22 = KfRaiseIrql(2u);
-        v19 = (*(__int64 (__fastcall **)(_QWORD, _DEVICE_OBJECT *, PNDIS_BUFFER, char *, _DWORD, void (__fastcall *)(struct _DEVICE_OBJECT *, struct _IRP *, struct _SCATTER_GATHER_LIST *, void *), struct _NDIS_PACKET *, int))(*(_QWORD *)(*v31 + 8LL) + 88LL))(
+        v19 = (*(__int64 (__fastcall **)(_QWORD, _DEVICE_OBJECT *, PNDIS_BUFFER, char *, _DWORD, void (__fastcall *)(struct _DEVICE_OBJECT *, struct _IRP *, struct _SCATTER_GATHER_LIST *, struct _NDIS_PACKET *), struct _NDIS_PACKET *, int))(*(_QWORD *)(*v31 + 8LL) + 88LL))(
                 *v31,
                 *v26,
                 v4,

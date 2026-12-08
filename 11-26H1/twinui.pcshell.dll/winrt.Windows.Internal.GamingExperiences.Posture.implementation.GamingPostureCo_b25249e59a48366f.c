@@ -310,7 +310,7 @@ LABEL_10:
         *(_DWORD *)(tip2::test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::operator->((__int64)v12)
                   + 284) = -2147024875;
         tip2::test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::~test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>((volatile signed __int32 **)(a1 + 360));
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 208));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 208));
         v13 = (const char *)(unsigned int)wil::verify_hresult<long>(0x8007000A);
         wil::details::in1diag3::Throw_Hr(
           retaddr,
@@ -354,7 +354,7 @@ LABEL_24:
         *(_DWORD *)(tip2::test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::operator->((__int64)v18)
                   + 284) = -2147019873;
         tip2::test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::~test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>((volatile signed __int32 **)(a1 + 392));
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 208));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 208));
         v19 = (const char *)(unsigned int)wil::verify_hresult<long>(0x8007139F);
         wil::details::in1diag3::Throw_Hr(
           retaddr,
@@ -461,7 +461,7 @@ LABEL_155:
             *(_DWORD *)(tip2::test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::operator->((__int64)v98)
                       + 284) = v97;
             tip2::test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::~test_data_control<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>((volatile signed __int32 **)(a1 + 1584));
-            tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 208));
+            tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 208));
             if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_59673563>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59673563>::GetImpl'::`2'::impl) )
             {
               std::_Optional_destruct_base<wil::ActivityThreadWatcher,0>::reset((wil::ActivityThreadWatcher *)(a1 + 32));
@@ -476,7 +476,7 @@ LABEL_155:
           }
         }
         std::_Optional_destruct_base<wil::ActivityThreadWatcher,0>::reset((wil::ActivityThreadWatcher *)(a1 + 32));
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 208));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 208));
         wil::com_ptr_t<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>,wil::err_returncode_policy>((volatile signed __int32 **)(a1 + 208));
         std::_Optional_destruct_base<wil::ActivityThreadWatcher,0>::~_Optional_destruct_base<wil::ActivityThreadWatcher,0>((wil::ActivityThreadWatcher *)(a1 + 32));
         if ( *(_QWORD *)(a1 + 16) )

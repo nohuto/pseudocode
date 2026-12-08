@@ -9,11 +9,11 @@
  *     ExAcquirePushLockSharedEx
  */
 
-void __fastcall PspLockJobMemoryLimitsShared(__int64 a1, __int64 a2)
+void __fastcall PspLockJobMemoryLimitsShared(PEJOB a1, struct _KTHREAD *a2)
 {
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
-  ExAcquirePushLockSharedEx((PULONG_PTR)(a1 + 1248), 0);
+  ExAcquirePushLockSharedEx((PULONG_PTR)&a1->MemoryLimitsLock, 0);
 }

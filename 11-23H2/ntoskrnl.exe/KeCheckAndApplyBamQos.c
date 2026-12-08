@@ -12,15 +12,15 @@
  *     PoSetProcessorQoS
  */
 
-__int64 __fastcall KeCheckAndApplyBamQos(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall KeCheckAndApplyBamQos(struct _KPRCB *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   __int64 result; // rax
   volatile signed __int32 *SchedulerAssist; // r8
-  unsigned int *v7; // rdi
+  _KPRCBFLAG *p_PrcbFlags; // rdi
   int v8; // edx
   int v9; // ebp
   char v10; // al
-  unsigned int v11; // ecx
+  volatile int PrcbFlags; // ecx
   unsigned int v12; // ecx
   struct _KPRCB *CurrentPrcb; // rcx
   _DWORD *v14; // r8
@@ -37,16 +37,16 @@ __int64 __fastcall KeCheckAndApplyBamQos(__int64 a1, __int64 a2, __int64 a3, __i
     {
       _InterlockedOr(SchedulerAssist, 0x200000u);
     }
-    v7 = (unsigned int *)(a1 + 236);
-    result = (unsigned __int8)*(_DWORD *)(a1 + 236);
+    p_PrcbFlags = &a1->PrcbFlags;
+    result = (unsigned __int8)a1->PrcbFlags.PrcbFlags;
     v8 = (unsigned __int8)*(_DWORD *)(a2 + 512);
     if ( v8 != (_DWORD)result )
     {
-      v9 = *(_DWORD *)(a1 + 236) & 0x300;
+      v9 = a1->PrcbFlags.PrcbFlags & 0x300;
       v10 = PoSetProcessorQoS(a1, v8, (__int64)SchedulerAssist, a4);
-      v11 = *v7;
-      v12 = v10 ? v11 & 0xFFFFFCFF : v11 & 0xFFFFFCFF | 0x100;
-      *v7 = v12;
+      PrcbFlags = p_PrcbFlags->PrcbFlags;
+      v12 = v10 ? PrcbFlags & 0xFFFFFCFF : PrcbFlags & 0xFFFFFCFF | 0x100;
+      p_PrcbFlags->PrcbFlags = v12;
       result = v9 != 0;
       if ( (_DWORD)result != ((v12 & 0x300) != 0) )
       {
@@ -69,7 +69,7 @@ __int64 __fastcall KeCheckAndApplyBamQos(__int64 a1, __int64 a2, __int64 a3, __i
         while ( v15 != (_DWORD)result );
         if ( (result & 0x200000) != 0 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

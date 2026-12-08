@@ -13,7 +13,7 @@
  *     PnpNotifyDriverCallback
  */
 
-__int64 __fastcall PipKsrNotifyDrivers(_QWORD *a1)
+__int64 __fastcall PipKsrNotifyDrivers(GUID *a1)
 {
   unsigned int v2; // esi
   PVOID *v3; // rdi
@@ -21,7 +21,7 @@ __int64 __fastcall PipKsrNotifyDrivers(_QWORD *a1)
   struct _KTHREAD *CurrentThread; // rax
   __int64 v6; // rax
   __int64 v7; // rax
-  __int128 v8; // xmm0
+  GUID v8; // xmm0
   int v9; // eax
   __int64 v10; // rax
   __int64 v11; // rax
@@ -48,26 +48,26 @@ __int64 __fastcall PipKsrNotifyDrivers(_QWORD *a1)
       {
         goto LABEL_21;
       }
-      v6 = *a1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1;
-      if ( *a1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1 )
+      v6 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1;
+      if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1 )
       {
-        v6 = a1[1] - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_CANCEL.Data4;
+        v6 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_CANCEL.Data4;
       }
       if ( !v6 && !*((_BYTE *)v3 + 80) )
       {
         goto LABEL_21;
       }
-      v7 = *a1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1;
-      if ( *a1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1 )
+      v7 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1;
+      if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1 )
       {
-        v7 = a1[1] - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_PREPARE.Data4;
+        v7 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_PREPARE.Data4;
       }
       if ( v7 || !*((_BYTE *)v3 + 80) )
       {
-        v8 = *(_OWORD *)a1;
+        v8 = *a1;
         v15 = 0;
         *(_DWORD *)v16 = 1310721;
-        *(_OWORD *)&v16[4] = v8;
+        *(GUID *)&v16[4] = v8;
         v9 = PnpNotifyDriverCallback((__int64)v3, (__int64)v16, &v15);
         if ( v9 < 0 )
         {
@@ -75,17 +75,17 @@ __int64 __fastcall PipKsrNotifyDrivers(_QWORD *a1)
         }
         else
         {
-          v10 = *a1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1;
-          if ( *a1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1 )
+          v10 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1;
+          if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1 )
           {
-            v10 = a1[1] - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_PREPARE.Data4;
+            v10 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_PREPARE.Data4;
           }
           if ( v10 )
           {
-            v11 = *a1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1;
-            if ( *a1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1 )
+            v11 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1;
+            if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_CANCEL.Data1 )
             {
-              v11 = a1[1] - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_CANCEL.Data4;
+              v11 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_CANCEL.Data4;
             }
             if ( !v11 )
             {
@@ -111,19 +111,19 @@ LABEL_21:
       v2 = v15;
       if ( v15 < 0 )
       {
-        v12 = *a1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1;
-        if ( *a1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1 )
+        v12 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1;
+        if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_PREPARE.Data1 )
         {
-          v12 = a1[1] - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_PREPARE.Data4;
+          v12 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_PREPARE.Data4;
         }
         if ( !v12 )
         {
           break;
         }
-        v13 = *a1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_FINALIZE.Data1;
-        if ( *a1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_FINALIZE.Data1 )
+        v13 = *(_QWORD *)&a1->Data1 - *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_FINALIZE.Data1;
+        if ( *(_QWORD *)&a1->Data1 == *(_QWORD *)&GUID_KERNEL_SOFT_RESTART_FINALIZE.Data1 )
         {
-          v13 = a1[1] - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_FINALIZE.Data4;
+          v13 = *(_QWORD *)a1->Data4 - *(_QWORD *)GUID_KERNEL_SOFT_RESTART_FINALIZE.Data4;
         }
         if ( !v13 )
         {

@@ -16,7 +16,7 @@ NTSTATUS PsCreateSiloContext(
         PVOID *ReturnedSiloContext)
 {
   PESILO *v5; // rbx
-  _DWORD *v9; // rdx
+  POBJECT_TYPE *v9; // rdx
   NTSTATUS v10; // r9d
   void *v11; // r8
   PVOID *v12; // rax
@@ -39,7 +39,7 @@ NTSTATUS PsCreateSiloContext(
     v9 = PsSiloContextNonPagedType;
   }
   v16 = 256;
-  v10 = ObCreateObjectEx(0, v9, 0LL, 0, v14, Size, 0, 0, &v15, &v16);
+  v10 = ObCreateObjectEx(0, (POBJECT_TYPE)v9, 0LL, 0, v14, Size, 0, 0, &v15, &v16);
   if ( v10 >= 0 )
   {
     v11 = v15;

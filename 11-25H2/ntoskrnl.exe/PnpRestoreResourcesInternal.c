@@ -21,7 +21,7 @@ __int64 __fastcall PnpRestoreResourcesInternal(__int64 a1)
   _DWORD *v4; // rbx
   int BestConfiguration; // esi
   __int64 v6; // rbx
-  _DWORD *v7; // rbx
+  struct _CM_RESOURCE_LIST *v7; // rbx
   ULONG v8; // eax
   __int128 v9; // [rsp+20h] [rbp-50h] BYREF
   __int64 v10; // [rsp+30h] [rbp-40h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall PnpRestoreResourcesInternal(__int64 a1)
     {
       ExFreePoolWithTag(v15, 0);
     }
-    v7 = *(_DWORD **)(a1 + 416);
+    v7 = *(struct _CM_RESOURCE_LIST **)(a1 + 416);
     v8 = PnpDetermineResourceListSize(v7);
     IopWriteAllocatedResourcesToRegistry(a1, v7, v8);
   }

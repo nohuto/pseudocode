@@ -37,7 +37,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
   __int64 v14; // rsi
   int (__fastcall *v15)(__int64, __int64, GUID *, __int64 *); // rbx
   __int64 *v16; // rax
-  __int64 v17; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int64 v18; // rcx
   int (__fastcall *v19)(__int64, __int64, GUID *, __int64 *); // rbx
   __int64 *v20; // rax
@@ -56,14 +56,14 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
   struct BroadcastDVRActiveAppInfo *v33; // rbx
   char v34; // cl
   int v35; // r10d
-  BOOL v36; // eax
-  int v37; // ecx
+  _BOOL8 v36; // rax
+  BOOL v37; // ecx
   int v38; // edx
   int v39; // r8d
   int v40; // ecx
   unsigned int v41; // r9d
   __int64 v42; // [rsp+30h] [rbp-39h] BYREF
-  __int64 v43; // [rsp+38h] [rbp-31h] BYREF
+  struct IUnknown v43; // [rsp+38h] [rbp-31h] BYREF
   __int64 v44; // [rsp+40h] [rbp-29h] BYREF
   struct IApplicationView *v45; // [rsp+48h] [rbp-21h] BYREF
   struct BroadcastDVRActiveAppInfo *v46; // [rsp+50h] [rbp-19h] BYREF
@@ -110,11 +110,11 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
     if ( v52 == 8 )
     {
       v48 = 0LL;
-      v43 = 0LL;
+      v43.lpVtbl = 0LL;
       v15 = *(int (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v14 + 24LL);
       v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v43);
       if ( v15(v14, 1LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v16) >= 0
-        && (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v43 + 32LL))(v43, &v48) >= 0
+        && (*((int (__fastcall **)(IUnknownVtbl *, __int64 *))v43.lpVtbl->QueryInterface + 4))(v43.lpVtbl, &v48) >= 0
         && v7
         && v48 != *(_QWORD *)v7 )
       {
@@ -124,7 +124,7 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
         if ( v19(v14, 5LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v20) >= 0 )
         {
           v50 = 0LL;
-          (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v43 + 32LL))(v43, &v50);
+          (*((void (__fastcall **)(IUnknownVtbl *, __int64 *))v43.lpVtbl->QueryInterface + 4))(v43.lpVtbl, &v50);
           *(_QWORD *)(v7 + 8) = v50;
         }
         if ( *(_BYTE *)(v7 + 16) )
@@ -183,11 +183,11 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
           v8 = v47;
         }
       }
-      v17 = v43;
-      if ( v43 )
+      lpVtbl = v43.lpVtbl;
+      if ( v43.lpVtbl )
       {
-        v43 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v17 + 16LL))(v17);
+        v43.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
       }
     }
     else if ( v52 == 6 )
@@ -207,13 +207,13 @@ void __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __int6
                     (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v45,
                     &v44) >= 0 )
         {
-          LODWORD(v43) = 0;
+          LODWORD(v43.lpVtbl) = 0;
           v31 = v44;
           v32 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v44 + 24LL);
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v42);
           if ( v32(v31, &v42) >= 0
-            && (*(int (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v42 + 104LL))(v42, v30, &v43) >= 0
-            && (_DWORD)v43 )
+            && (*(int (__fastcall **)(__int64, __int64, struct IUnknown *))(*(_QWORD *)v42 + 104LL))(v42, v30, &v43) >= 0
+            && LODWORD(v43.lpVtbl) )
           {
             break;
           }

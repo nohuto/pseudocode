@@ -42,7 +42,7 @@ __int64 __fastcall ParseField(
   void *v21; // rax
   __int64 v22; // r9
   unsigned int v23; // eax
-  int v24; // ecx
+  unsigned int v24; // ecx
   unsigned __int8 *v25; // rax
   bool v26; // r12
   unsigned __int8 *v27; // r15

@@ -314,7 +314,7 @@ LABEL_8:
     {
       *(_QWORD *)&v58.left = 0LL;
       wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset((CGlobalDrawingContext **)&v58);
-      v43 = (const struct RenderTargetInfo *)(*((__int64 (__fastcall **)(char *))this[3] + 2))((char *)this + 24);
+      v43 = (const struct RenderTargetInfo *)(*((__int64 (__fastcall **)(const struct CVisualTree **))this[3] + 2))(this + 3);
       if ( (int)CCachedVisualImage::GetRenderTargetBitmap(v40, v43, (struct IRenderTargetBitmap **)&v58) >= 0 )
       {
         v44 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)&v58.left + 144LL))(*(_QWORD *)&v58.left);

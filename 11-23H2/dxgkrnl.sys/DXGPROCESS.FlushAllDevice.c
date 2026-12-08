@@ -10,7 +10,7 @@
 
 void __fastcall DXGPROCESS::FlushAllDevice(struct _KTHREAD **this, const struct DXGADAPTER *a2)
 {
-  char *v4; // rax
+  struct _KTHREAD **v4; // rax
   struct _KTHREAD *v5; // rbx
   _QWORD *Current; // rax
   _QWORD v7[2]; // [rsp+50h] [rbp-18h] BYREF
@@ -48,7 +48,7 @@ void __fastcall DXGPROCESS::FlushAllDevice(struct _KTHREAD **this, const struct 
       0LL,
       0LL);
   }
-  v4 = (char *)(this + 40);
+  v4 = this + 40;
   v5 = this[40];
   v7[0] = v4;
   while ( 1 )

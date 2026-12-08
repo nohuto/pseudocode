@@ -34,16 +34,16 @@ void __fastcall AppViewDataSourceAdapter::OnTaskGroupsSwitchItemCollectionChange
   RTL_SRWLOCK *v11; // [rsp+28h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   __int64 v13; // [rsp+50h] [rbp+20h] BYREF
-  __int64 *v14; // [rsp+58h] [rbp+28h] BYREF
+  const struct winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource *v14; // [rsp+58h] [rbp+28h] BYREF
   __int64 (__fastcall ***v15)(_QWORD, void *, __int64 *); // [rsp+68h] [rbp+38h] BYREF
 
-  v14 = (__int64 *)a2;
+  v14 = a2;
   wil::AcquireSRWLockExclusive(&v11, this + 17);
   winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
     a3,
     &v14);
   v5 = winrt::impl::consume_Windows_Internal_Tiles_ITile<winrt::Windows::Internal::Tiles::ITile>::AppSpecifiedId(
-         &v14,
+         (__int64 **)&v14,
          &v13);
   winrt::Windows::Foundation::IUnknown::as<winrt::Windows::Internal::Shell::TaskGroups::TaskGroup>(
     (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v5,

@@ -81,7 +81,12 @@ __int64 __fastcall NtfsCallStorageDriver(
   {
     *(_QWORD *)&Parameter[0] = a2;
     *((_QWORD *)&Parameter[0] + 1) = a3;
-    v17 = KeExpandKernelStackAndCalloutEx(NtfsStorageDriverCallout, Parameter, 0x6000uLL, 0, Context);
+    v17 = KeExpandKernelStackAndCalloutEx(
+            (PEXPAND_STACK_CALLOUT)NtfsStorageDriverCallout,
+            Parameter,
+            0x6000uLL,
+            0,
+            Context);
     v15 = v20;
     v14 = v17;
   }

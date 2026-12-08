@@ -12,7 +12,7 @@
 void __fastcall KiSrcuStartGracePeriod(KSPIN_LOCK *a1, KSPIN_LOCK *a2)
 {
   KIRQL v4; // al
-  __int64 v5; // rdx
+  KSPIN_LOCK v5; // rdx
   KSPIN_LOCK **v6; // r8
 
   v4 = KeAcquireSpinLockRaiseToDpc(a1 + 5);

@@ -25,11 +25,11 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_c9c
   _QWORD **v5; // r10
   unsigned int v6; // edi
   volatile int *v7; // rbx
-  _QWORD *v8; // r15
+  volatile int ***v8; // r15
   __int64 *i; // r14
   int v10; // eax
   __int64 v11; // rsi
-  __int64 v12; // rdi
+  PVOID v12; // rdi
   RTL_SRWLOCK *v13; // r12
   _QWORD *Ptr; // rax
   Microsoft::WRL::Details::EventTargetArray *v15; // r14
@@ -41,21 +41,21 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_c9c
   volatile int *v21; // rdx
   int v22; // r15d
   volatile int *v23; // rdx
-  PVOID v24; // rax
+  _QWORD *v24; // rax
   __int64 *v25; // r15
   volatile int **v26; // r12
   unsigned __int64 v27; // rbx
   __int64 v28; // rcx
   __int64 *v29; // rdx
-  __int64 v30; // rcx
+  PVOID v30; // rcx
   __int64 v31; // rcx
   Microsoft::WRL::Details::EventTargetArray *v33; // [rsp+20h] [rbp-50h] BYREF
-  _QWORD *v34; // [rsp+28h] [rbp-48h]
+  volatile int ***v34; // [rsp+28h] [rbp-48h]
   __int64 *v35; // [rsp+30h] [rbp-40h]
   unsigned __int64 v36; // [rsp+38h] [rbp-38h]
   volatile int *v37; // [rsp+40h] [rbp-30h] BYREF
   volatile int *v38; // [rsp+48h] [rbp-28h]
-  volatile int *v39; // [rsp+50h] [rbp-20h] BYREF
+  RTL_SRWLOCK v39; // [rsp+50h] [rbp-20h] BYREF
   __int64 v40; // [rsp+58h] [rbp-18h] BYREF
   volatile int *v41; // [rsp+60h] [rbp-10h]
   char v42; // [rsp+68h] [rbp-8h] BYREF
@@ -69,13 +69,13 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_c9c
   v38 = 0LL;
   if ( a2 )
   {
-    v39 = a2;
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v39, a2);
-    v39 = 0LL;
+    v39.Ptr = (PVOID)a2;
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v39, a2);
+    v39.Ptr = 0LL;
     v7 = v4;
     v38 = v4;
   }
-  v8 = (_QWORD *)*((_QWORD *)v7 + 4);
+  v8 = (volatile int ***)*((_QWORD *)v7 + 4);
   for ( i = (__int64 *)*((_QWORD *)v7 + 2); ; ++i )
   {
     v35 = i;
@@ -128,7 +128,7 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_c9c
         LODWORD(v45) = Microsoft::WRL::Details::EventTargetArray::RuntimeClassInitialize(v33, v36);
         if ( (int)v45 >= 0 )
         {
-          Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v33, v21);
+          Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((RTL_SRWLOCK *)&v33, v21);
           v15 = v20;
           if ( v20 )
           {
@@ -170,8 +170,8 @@ LABEL_29:
         }
         v24 = a3->Ptr;
         v45 = (volatile int **)*((_QWORD *)a3->Ptr + 4);
-        v25 = (__int64 *)*((_QWORD *)v24 + 2);
-        if ( v25 == *((__int64 **)v24 + 3) )
+        v25 = (__int64 *)v24[2];
+        if ( v25 == (__int64 *)v24[3] )
         {
           goto LABEL_54;
         }
@@ -237,15 +237,15 @@ LABEL_54:
           v12 = 0LL;
           if ( &v42 != (char *)a3 )
           {
-            v12 = (__int64)a3->Ptr;
+            v12 = a3->Ptr;
             a3->Ptr = 0LL;
           }
-          v30 = (__int64)a3->Ptr;
+          v30 = a3->Ptr;
           a3->Ptr = v15;
           if ( v30 )
           {
             Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
-              v30,
+              (__int64)v30,
               a2);
           }
           if ( a3 != (RTL_SRWLOCK *)-8LL )
@@ -260,7 +260,7 @@ LABEL_54:
         if ( v12 )
         {
           Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
-            v12,
+            (__int64)v12,
             a2);
         }
         i = v35;
@@ -280,7 +280,7 @@ LABEL_54:
       }
       if ( (unsigned int)IsErrorPropagationEnabled() )
       {
-        v45 = (volatile int **)*v8;
+        v45 = *v8;
         v44 = 0LL;
         if ( (int)RoGetMatchingRestrictedErrorInfo(v6, (__int64)&v44) >= 0 && (int)RoReportFailedDelegate(*i, v44) >= 0 )
         {

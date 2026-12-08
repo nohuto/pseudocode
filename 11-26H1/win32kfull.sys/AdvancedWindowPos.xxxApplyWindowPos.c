@@ -143,58 +143,60 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
   __int64 *v102; // rdx
   __int64 v103; // rcx
   __int64 v104; // rax
-  char v105; // si
-  char v106; // di
-  __int64 v107; // rax
-  __int64 v108; // rdx
-  __int64 v109; // [rsp+40h] [rbp-C0h]
-  __int64 v110; // [rsp+48h] [rbp-B8h]
-  __int64 v111; // [rsp+50h] [rbp-B0h]
-  __int64 v112; // [rsp+58h] [rbp-A8h]
-  __int64 v113; // [rsp+60h] [rbp-A0h]
-  __int64 v114; // [rsp+68h] [rbp-98h]
-  char v115; // [rsp+80h] [rbp-80h]
-  char v116; // [rsp+81h] [rbp-7Fh]
-  char v117; // [rsp+82h] [rbp-7Eh]
-  unsigned int v118; // [rsp+84h] [rbp-7Ch]
-  int v119; // [rsp+84h] [rbp-7Ch]
-  char v120; // [rsp+88h] [rbp-78h]
+  __int64 v105; // rbx
+  char v106; // si
+  char v107; // di
+  __int64 v108; // rax
+  __int64 v109; // rdx
+  __int64 v110; // rdx
+  __int64 v111; // [rsp+40h] [rbp-C0h]
+  __int64 v112; // [rsp+48h] [rbp-B8h]
+  __int64 v113; // [rsp+50h] [rbp-B0h]
+  __int64 v114; // [rsp+58h] [rbp-A8h]
+  __int64 v115; // [rsp+60h] [rbp-A0h]
+  __int64 v116; // [rsp+68h] [rbp-98h]
+  char v117; // [rsp+80h] [rbp-80h]
+  char v118; // [rsp+81h] [rbp-7Fh]
+  char v119; // [rsp+82h] [rbp-7Eh]
+  unsigned int v120; // [rsp+84h] [rbp-7Ch]
+  int v121; // [rsp+84h] [rbp-7Ch]
+  char v122; // [rsp+88h] [rbp-78h]
   int WindowState; // [rsp+8Ch] [rbp-74h]
-  int v122; // [rsp+90h] [rbp-70h]
+  int v124; // [rsp+90h] [rbp-70h]
   LONG right; // [rsp+A8h] [rbp-58h]
-  int v126; // [rsp+ACh] [rbp-54h]
-  int v127; // [rsp+B0h] [rbp-50h]
-  int v128; // [rsp+B4h] [rbp-4Ch]
+  int v128; // [rsp+ACh] [rbp-54h]
+  int v129; // [rsp+B0h] [rbp-50h]
+  int v130; // [rsp+B4h] [rbp-4Ch]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+B8h] [rbp-48h] BYREF
-  struct tagRECT v130; // [rsp+C8h] [rbp-38h]
-  ULONG_PTR v131[2]; // [rsp+D8h] [rbp-28h] BYREF
-  _QWORD v132[3]; // [rsp+E8h] [rbp-18h] BYREF
-  int v133; // [rsp+100h] [rbp+0h]
-  char v134; // [rsp+104h] [rbp+4h]
-  __int128 v135; // [rsp+108h] [rbp+8h]
+  struct tagRECT v132; // [rsp+C8h] [rbp-38h]
+  ULONG_PTR v133[2]; // [rsp+D8h] [rbp-28h] BYREF
+  _QWORD v134[3]; // [rsp+E8h] [rbp-18h] BYREF
+  int v135; // [rsp+100h] [rbp+0h]
+  char v136; // [rsp+104h] [rbp+4h]
+  __int128 v137; // [rsp+108h] [rbp+8h]
 
   bottom = a2->bottom;
   v5 = 1;
-  v128 = bottom & 0x10;
+  v130 = bottom & 0x10;
   v6 = bottom & 1;
-  v127 = bottom & 1;
-  v122 = bottom & 8;
+  v129 = bottom & 1;
+  v124 = bottom & 8;
   v7 = bottom & 2;
   v8 = bottom & 0x20;
   v9 = 0;
-  v126 = v7;
+  v128 = v7;
   v10 = this;
-  if ( (bottom & 4) != 0 || (v115 = 0, (bottom & 8) != 0) )
+  if ( (bottom & 4) != 0 || (v117 = 0, (bottom & 8) != 0) )
   {
-    v115 = 1;
+    v117 = 1;
   }
-  if ( (bottom & 0x40) != 0 || (v116 = 1, IsRectEmptyInl(a2 + 1)) )
+  if ( (bottom & 0x40) != 0 || (v118 = 1, IsRectEmptyInl(a2 + 1)) )
   {
-    v116 = v9;
+    v118 = v9;
   }
-  if ( (bottom & 0x100) != 0 || (v117 = 1, IsRectEmptyInl(a2 + 1)) )
+  if ( (bottom & 0x100) != 0 || (v119 = 1, IsRectEmptyInl(a2 + 1)) )
   {
-    v117 = v9;
+    v119 = v9;
   }
   right = a2->right;
   if ( right == 3 )
@@ -209,12 +211,12 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
     v11 = (a2->bottom & 0x200) << 7;
   }
   v13 = v12 != 0 ? 1048640 : 64;
-  v118 = v13;
+  v120 = v13;
   if ( v6 )
   {
     v11 |= 0x10u;
     v13 = (unsigned int)v13 | 0x10;
-    v118 = v13;
+    v120 = v13;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
       || (v14 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -238,13 +240,13 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
         4u,
         0x35u,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
-      v13 = v118;
+      v13 = v120;
     }
     if ( v7 )
     {
       v11 |= 0x40u;
       v13 = (unsigned int)v13 | 4;
-      v118 = v13;
+      v120 = v13;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
         || (v17 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -299,7 +301,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids,
         v22);
     }
-    xxxSetForegroundWindowWithOptions(v10, 31LL, 0LL);
+    xxxSetForegroundWindowWithOptions((__int64)v10, 31LL, 0, 0);
   }
   if ( (*((_DWORD *)v10 + 96) & 0x10) != 0 )
   {
@@ -333,9 +335,9 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
   }
   v32 = 0LL;
   BugCheckParameter3[0] = 0LL;
-  if ( v115 )
+  if ( v117 )
   {
-    if ( v116 )
+    if ( v118 )
     {
       v33 = 18;
     }
@@ -348,7 +350,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
     v34 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v120 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v122 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v34 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
       v35 = (_DWORD *)*((_QWORD *)v32 + 5);
@@ -357,19 +359,19 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
       v38 = v35[7];
       v39 = v35[9];
       v40 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
-      LODWORD(v110) = v36;
-      LODWORD(v109) = v38;
+      LODWORD(v112) = v36;
+      LODWORD(v111) = v38;
       WPP_RECORDER_AND_TRACE_SF_dddddd(
         WPP_GLOBAL_Control->Logger,
         v34,
-        v120,
+        v122,
         *(void **)(v40 + 70528),
         4u,
         4u,
         0x39u,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids,
-        v109,
-        v110,
+        v111,
+        v112,
         v39,
         v37,
         v39 - v38,
@@ -379,7 +381,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
     v10 = this;
   }
   v41 = 0LL;
-  if ( v122 )
+  if ( v124 )
   {
     v41 = a2 + 1;
     v11 |= 8u;
@@ -409,19 +411,19 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
     }
   }
   v45 = PtiCurrent();
-  Win32HM_LockIntoThread<1>((__int64)v45, (__int64)v32, (__int64 *)v131);
-  v132[1] = v41;
-  v134 = 0;
+  Win32HM_LockIntoThread<1>((__int64)v45, (__int64)v32, (__int64 *)v133);
+  v134[1] = v41;
+  v136 = 0;
   left = (unsigned int)a2[2].left;
   v47 = 0LL;
   if ( right == 1 )
   {
     v47 = v32;
   }
-  v132[2] = *(_QWORD *)&a2->left;
-  v132[0] = v47;
-  v133 = left;
-  v135 = 0LL;
+  v134[2] = *(_QWORD *)&a2->left;
+  v134[0] = v47;
+  v135 = left;
+  v137 = 0LL;
   if ( right == 2 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -448,11 +450,11 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
         0x3Bu,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
     }
-    if ( v126 )
+    if ( v128 )
     {
       v11 |= 0x40u;
     }
-    anonymous_namespace_::xxxAwpMinMaximizeEx((__int64)v10, v127 + 6, v11, (__int64)v132);
+    anonymous_namespace_::xxxAwpMinMaximizeEx((__int64)v10, v129 + 6, v11, (__int64)v134);
     LODWORD(v51) = 0;
   }
   else if ( right == 1 )
@@ -484,7 +486,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
       v66 = (struct tagMONITOR *)&WPP_RECORDER_INITIALIZED;
     }
-    if ( v115 )
+    if ( v117 )
     {
       v64 |= 4u;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -511,14 +513,14 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
           0x3Du,
           (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
       }
-      if ( !v122 )
+      if ( !v124 )
       {
         AdvancedWindowPos::xxxMigrateCheckpoint(v10, v32, v66);
       }
     }
-    anonymous_namespace_::xxxAwpMinMaximizeEx((__int64)v10, 3u, v64, (__int64)v132);
+    anonymous_namespace_::xxxAwpMinMaximizeEx((__int64)v10, 3u, v64, (__int64)v134);
     LODWORD(v51) = 0;
-    if ( v122 )
+    if ( v124 )
     {
       v74 = W32GetUserSessionState(v73, v72);
       Prop = (CHECKPOINT *)GetProp((__int64)v10, *(unsigned __int16 *)(v74 + 42518), 1u);
@@ -533,11 +535,11 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
   else
   {
     v77 = v11 | 0x80;
-    v78 = v118 | 0x80000;
-    v119 = v118 | 0x80000;
-    if ( v116 )
+    v78 = v120 | 0x80000;
+    v121 = v120 | 0x80000;
+    if ( v118 )
     {
-      v119 = v78 | 0x800000;
+      v121 = v78 | 0x800000;
       v77 |= 0x200u;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -563,11 +565,11 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
           0x3Eu,
           (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
       }
-      v78 = v119;
+      v78 = v121;
     }
-    if ( v117 )
+    if ( v119 )
     {
-      v119 = v78 | 0x400000;
+      v121 = v78 | 0x400000;
       v77 |= 0x100u;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -595,7 +597,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
       }
     }
     v85 = a2;
-    v130 = a2[1];
+    v132 = a2[1];
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
       || (v86 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -607,17 +609,17 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
     {
       v87 = 0;
     }
-    v88 = v130.bottom;
-    v89 = v130.right;
+    v88 = v132.bottom;
+    v89 = v132.right;
     if ( v86 || v87 )
     {
       v90 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
-      LODWORD(v114) = v130.bottom - v130.top;
-      LODWORD(v113) = v130.right - v130.left;
-      LODWORD(v112) = v130.bottom;
-      LODWORD(v111) = v130.right;
-      LODWORD(v110) = v130.top;
-      LODWORD(v109) = v130.left;
+      LODWORD(v116) = v132.bottom - v132.top;
+      LODWORD(v115) = v132.right - v132.left;
+      LODWORD(v114) = v132.bottom;
+      LODWORD(v113) = v132.right;
+      LODWORD(v112) = v132.top;
+      LODWORD(v111) = v132.left;
       WPP_RECORDER_AND_TRACE_SF_dddddd(
         WPP_GLOBAL_Control->Logger,
         v86,
@@ -627,12 +629,12 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
         4u,
         0x40u,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids,
-        v109,
-        v110,
         v111,
         v112,
         v113,
-        v114);
+        v114,
+        v115,
+        v116);
       v85 = a2;
     }
     if ( WindowState )
@@ -665,7 +667,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
             (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
         }
       }
-      if ( BugCheckParameter3[0] && !v122 )
+      if ( BugCheckParameter3[0] && !v124 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -715,7 +717,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
           (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids,
           v100);
       }
-      anonymous_namespace_::xxxAwpMinMaximizeEx((__int64)this, 9u, v77, (__int64)v132);
+      anonymous_namespace_::xxxAwpMinMaximizeEx((__int64)this, 9u, v77, (__int64)v134);
       LODWORD(v51) = 0;
       v52 = this;
       goto LABEL_98;
@@ -729,39 +731,45 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
       {
         v104 = HMValidateHandleNoSecure(v103, 1);
         LOWORD(v51) = 0;
+        v105 = v104;
         if ( v104 )
         {
           Win32HMThreadLockBase<tagWND,0,1>::ManualLock<void>(BugCheckParameter3, v104);
           LOWORD(v51) = 0;
         }
       }
-      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v105 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      else
       {
         v105 = v51;
       }
-      if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-        || (v106 = 1, WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v51) )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
+        || (v106 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
         v106 = v51;
       }
-      if ( v105 || v106 )
+      if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+        || (v107 = 1, WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v51) )
       {
-        v107 = W32GetUserSessionState(WPP_GLOBAL_Control, v102);
+        v107 = v51;
+      }
+      if ( v106 || v107 )
+      {
+        v108 = W32GetUserSessionState(WPP_GLOBAL_Control, v102);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v105,
           v106,
-          *(void **)(v107 + 70528),
+          v107,
+          *(void **)(v108 + 70528),
           5u,
           4u,
           0x44u,
           (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
       }
+      v109 = v105;
       v52 = this;
-      xxxSetWindowPos(this, v89 - v130.left, v88 - v130.top, v119);
-      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v108);
+      xxxSetWindowPos(this, v109, v132.left, v132.top, v89 - v132.left, v88 - v132.top, v121);
+      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v110);
       LODWORD(v51) = 0;
       goto LABEL_98;
     }
@@ -785,11 +793,11 @@ LABEL_98:
     v59 = AdvancedWindowPos::GetWindowState(v52);
     v60 = AdvancedWindowPos::GetStateString(v59);
     v63 = W32GetUserSessionState(v62, v61);
-    LODWORD(v114) = v58 - v57;
-    LODWORD(v113) = v56;
-    LODWORD(v112) = v58;
-    LODWORD(v111) = v55;
-    LODWORD(v110) = v57;
+    LODWORD(v116) = v58 - v57;
+    LODWORD(v115) = v56;
+    LODWORD(v114) = v58;
+    LODWORD(v113) = v55;
+    LODWORD(v112) = v57;
     WPP_RECORDER_AND_TRACE_SF_sdddddd(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -800,17 +808,17 @@ LABEL_98:
       0x45u,
       (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids,
       v60,
-      v110,
-      v111,
       v112,
       v113,
       v114,
+      v115,
+      v116,
       v56 - v55);
     LODWORD(v51) = 0;
   }
-  if ( v128 != (_DWORD)v51 )
+  if ( v130 != (_DWORD)v51 )
   {
-    ShellWindowPos::NotifyPosAndStateApplied(this, WindowState, &a2[1].left, v133);
+    ShellWindowPos::NotifyPosAndStateApplied(this, WindowState, &a2[1].left, v135);
   }
-  Win32HMThreadLockBase<tagKL,1,0>::~Win32HMThreadLockBase<tagKL,1,0>(v131);
+  Win32HMThreadLockBase<tagKL,1,0>::~Win32HMThreadLockBase<tagKL,1,0>(v133);
 }

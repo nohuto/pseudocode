@@ -30,10 +30,10 @@ void __fastcall CPreviewTitleAreaInner::~CPreviewTitleAreaInner(CPreviewTitleAre
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 33);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 36);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 38);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 35);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 33);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 36);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 38);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 35);
   if ( *((_BYTE *)this + 249) )
   {
     v4 = *((_QWORD *)this + 30);
@@ -46,7 +46,7 @@ void __fastcall CPreviewTitleAreaInner::~CPreviewTitleAreaInner(CPreviewTitleAre
         1LL);
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 30);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 30);
   *(_QWORD *)this = &CElementWithSite::`vftable'{for `DirectUI::Element'};
   *((_QWORD *)this + 25) = &CControlPanelPage::`vftable'{for `IUnknown'};
   *((_QWORD *)this + 26) = &CPreviewBackground::`vftable';

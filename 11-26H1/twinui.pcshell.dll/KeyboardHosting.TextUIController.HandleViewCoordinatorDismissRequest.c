@@ -68,7 +68,7 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorDismissR
     }
     LOBYTE(v12) = v14;
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-      (__int64 *)a2,
+      (struct IUnknown *)a2,
       v12);
     winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run(&v16);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
@@ -76,7 +76,7 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorDismissR
   else
   {
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-      (__int64 *)a2,
+      (struct IUnknown *)a2,
       0LL);
   }
 }

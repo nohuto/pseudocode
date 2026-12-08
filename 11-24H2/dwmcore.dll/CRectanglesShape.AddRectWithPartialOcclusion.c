@@ -19,21 +19,21 @@ _OWORD *__fastcall CRectanglesShape::AddRectWithPartialOcclusion(__int64 a1, flo
   float v10; // xmm3_4
   float v11; // xmm4_4
   float v12; // xmm1_4
-  _QWORD *v13; // r14
+  unsigned __int64 *v13; // r14
   __int64 v14; // rdi
   unsigned __int64 v15; // rsi
   unsigned __int64 v16; // r15
   char *v17; // rax
   __int64 v18; // r8
   _OWORD *result; // rax
-  __int64 v20; // r9
+  unsigned __int64 v20; // r9
   unsigned __int64 v21; // rbx
   unsigned __int64 v22; // rbx
   __int64 v23; // rax
   __int64 v24; // rcx
   __int64 v25; // rdi
   unsigned __int64 v26; // rdx
-  _QWORD *v27; // r9
+  __int64 v27; // r9
   __int64 v28; // rcx
   unsigned __int64 v29; // rdx
   __m128i v30; // [rsp+38h] [rbp-19h] BYREF
@@ -82,7 +82,7 @@ _OWORD *__fastcall CRectanglesShape::AddRectWithPartialOcclusion(__int64 a1, flo
   }
   else
   {
-    v13 = (_QWORD *)(a1 + 16);
+    v13 = (unsigned __int64 *)(a1 + 16);
     v14 = *(_QWORD *)(a1 + 24);
     v15 = *(_QWORD *)(a1 + 16);
     v16 = (__int64)(v14 - v15) >> 4;
@@ -131,7 +131,7 @@ _OWORD *__fastcall CRectanglesShape::AddRectWithPartialOcclusion(__int64 a1, flo
       }
       v4 = 16 * v21;
       v28 = v4 >> 4;
-      v25 = (v13[1] - v20 - v4) >> 4;
+      v25 = (__int64)(v13[1] - v20 - v4) >> 4;
       v29 = v25 + (v4 >> 4);
       if ( v29 <= v15 )
       {
@@ -141,7 +141,7 @@ LABEL_20:
       std::_Xoverflow_error((__int64)"overflow");
       __debugbreak();
 LABEL_21:
-      v27 = v13;
+      v27 = (__int64)v13;
       v18 = v15 + 16 * v16;
       if ( v26 != v16 )
       {
@@ -157,10 +157,10 @@ LABEL_21:
           (const void *)(v15 + 16 * v26),
           v18,
           &v31);
-        v27 = (_QWORD *)(a1 + 16);
+        v27 = a1 + 16;
       }
       v13[1] -= 16 * v25;
-      v13 = v27;
+      v13 = (unsigned __int64 *)v27;
     }
     if ( v29 != v15 )
     {

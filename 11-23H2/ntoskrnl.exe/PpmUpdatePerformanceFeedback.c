@@ -13,27 +13,27 @@
  *     PpmPerfFeedbackCounterRead
  */
 
-char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, char a3, char a4, __int64 *a5)
+char __fastcall PpmUpdatePerformanceFeedback(struct _KPRCB *a1, unsigned __int8 a2, char a3, char a4, __int64 *a5)
 {
   unsigned int v5; // r15d
   __int64 v8; // rcx
   __int64 v9; // rdx
   char v11; // r14
-  __int64 v12; // rbp
+  unsigned __int64 v12; // rbp
   char v13; // r8
-  __int64 v14; // rax
+  _PROC_FEEDBACK_COUNTER **Counters; // rax
   __int64 *v15; // rbx
   volatile signed __int32 *SchedulerAssist; // rcx
   bool v18; // r12
-  __int64 v19; // r13
-  _QWORD *v20; // r14
+  unsigned __int64 v19; // r13
+  unsigned __int64 *ScaledTime; // r14
   __int64 v21; // rcx
-  __int64 v22; // rcx
-  int v23; // edx
-  int v24; // r8d
+  unsigned __int64 v22; // rcx
+  unsigned int UserTime; // edx
+  unsigned int KernelTime; // r8d
   unsigned int v25; // eax
   unsigned int v26; // r9d
-  __int64 v27; // rcx
+  unsigned __int64 UnaccountedKernelTime; // rcx
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *v29; // r8
   signed __int32 v30; // eax
@@ -55,10 +55,10 @@ char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, cha
   v9 = 0LL;
   PpmStatsForProcessor = 0LL;
   v33 = 0LL;
-  if ( *(_DWORD *)(a1 + 33824) == 3 )
+  if ( a1->PowerState.Hypervisor == ProcHypervisorHvCounters )
   {
     v11 = 1;
-    v12 = *(_QWORD *)(*(_QWORD *)(a1 + 34512) + 8LL * DWORD2(xmmword_140D17B78)) >> 1;
+    v12 = a1->StatisticsPage[DWORD2(xmmword_140D17B78)] >> 1;
   }
   else
   {
@@ -66,17 +66,18 @@ char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, cha
     v12 = 0LL;
   }
   if ( a2
-    || (*(_QWORD *)(a1 + 33736)
-     || *(_QWORD *)(a1 + 33760)
-     && (*(_DWORD *)(a1 + 33096) != *(_DWORD *)(a1 + 33776) || *(_DWORD *)(a1 + 33092) != *(_DWORD *)(a1 + 33780))
-     || a3 && v12 != *(_QWORD *)(a1 + 33784))
-    && (!a4 || !*(_BYTE *)(a1 + 33818)) )
+    || (a1->PowerState.PerfFeedback.UnaccountedTime
+     || a1->PowerState.PerfFeedback.UnaccountedKernelTime
+     && (a1->UserTime != a1->PowerState.PerfFeedback.UserTimeLast
+      || a1->KernelTime != a1->PowerState.PerfFeedback.KernelTimeLast)
+     || a3 && v12 != a1->PowerState.PerfFeedback.IdleGenerationNumberLast)
+    && (!a4 || !a1->PowerState.PerfFeedback.CounterReadOptimize) )
   {
     v13 = 0;
-    v14 = a1 + 33704;
+    Counters = a1->PowerState.PerfFeedback.Counters;
     do
     {
-      if ( *(_QWORD *)v14 && *(_BYTE *)(*(_QWORD *)v14 + 32LL) )
+      if ( *Counters && (*Counters)->Affinitized )
       {
         if ( a3 )
         {
@@ -85,7 +86,7 @@ char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, cha
         v13 = 1;
       }
       LODWORD(v8) = v8 + 1;
-      v14 += 8LL;
+      ++Counters;
     }
     while ( (unsigned int)v8 < 2 );
     if ( v13 || a2 || !a4 )
@@ -97,63 +98,63 @@ char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, cha
         _InterlockedOr(SchedulerAssist, 0x200000u);
       }
       v18 = (v37 & 0x200) != 0;
-      KxAcquireSpinLock((PKSPIN_LOCK)(a1 + 33680));
-      v19 = _InterlockedExchange64((volatile __int64 *)(a1 + 33736), 0LL);
+      KxAcquireSpinLock(&a1->PowerState.PerfFeedback.Lock);
+      v19 = _InterlockedExchange64(&a1->PowerState.PerfFeedback.UnaccountedTime, 0LL);
       if ( v11 )
       {
         v35 = 0LL;
-        PpmStatsForProcessor = HvlGetPpmStatsForProcessor((struct _KPRCB *)a1, &v35, &v34);
+        PpmStatsForProcessor = HvlGetPpmStatsForProcessor(a1, &v35, &v34);
         v33 = v35;
-        v19 = PpmStatsForProcessor - v35 - *(_QWORD *)(a1 + 33792);
-        *(_QWORD *)(a1 + 33792) = PpmStatsForProcessor - v35;
+        v19 = PpmStatsForProcessor - v35 - a1->PowerState.PerfFeedback.HvActiveTimeLast;
+        a1->PowerState.PerfFeedback.HvActiveTimeLast = PpmStatsForProcessor - v35;
       }
-      *(_QWORD *)(a1 + 33728) += v19;
-      v20 = (_QWORD *)(a1 + 33744);
+      a1->PowerState.PerfFeedback.UnscaledTime += v19;
+      ScaledTime = a1->PowerState.PerfFeedback.ScaledTime;
       do
       {
-        v21 = *(v20 - 5);
+        v21 = *(ScaledTime - 5);
         if ( v21 )
         {
           PpmPerfFeedbackCounterRead(v21, a2, &v40);
           v22 = v19 * v40;
-          *v20 += v22;
-          if ( v5 == *(unsigned __int8 *)(a1 + 33816) )
+          *ScaledTime += v22;
+          if ( v5 == a1->PowerState.PerfFeedback.KernelTimesIndex )
           {
-            *(_QWORD *)(a1 + 33760) += v22;
+            a1->PowerState.PerfFeedback.UnaccountedKernelTime += v22;
           }
         }
         ++v5;
-        ++v20;
+        ++ScaledTime;
       }
       while ( v5 < 2 );
-      if ( *(_BYTE *)(a1 + 33816) == 2 )
+      if ( a1->PowerState.PerfFeedback.KernelTimesIndex == 2 )
       {
-        *(_QWORD *)(a1 + 33760) += 100 * v19;
+        a1->PowerState.PerfFeedback.UnaccountedKernelTime += 100 * v19;
       }
-      v23 = *(_DWORD *)(a1 + 33096);
-      v24 = *(_DWORD *)(a1 + 33092);
-      v25 = v24 - *(_DWORD *)(a1 + 33780);
-      v26 = v25 + v23 - *(_DWORD *)(a1 + 33776);
+      UserTime = a1->UserTime;
+      KernelTime = a1->KernelTime;
+      v25 = KernelTime - a1->PowerState.PerfFeedback.KernelTimeLast;
+      v26 = v25 + UserTime - a1->PowerState.PerfFeedback.UserTimeLast;
       if ( v26 )
       {
-        v27 = *(_QWORD *)(a1 + 33760);
-        *(_QWORD *)(a1 + 33760) = 0LL;
-        *(_DWORD *)(a1 + 33776) = v23;
-        *(_DWORD *)(a1 + 33780) = v24;
+        UnaccountedKernelTime = a1->PowerState.PerfFeedback.UnaccountedKernelTime;
+        a1->PowerState.PerfFeedback.UnaccountedKernelTime = 0LL;
+        a1->PowerState.PerfFeedback.UserTimeLast = UserTime;
+        a1->PowerState.PerfFeedback.KernelTimeLast = KernelTime;
         if ( v25 )
         {
           v40 = v25 / v26;
-          *(_QWORD *)(a1 + 33768) += v27 * (v25 / v26);
+          a1->PowerState.PerfFeedback.PerformanceScaledKernelTime += UnaccountedKernelTime * (v25 / v26);
         }
       }
-      *(_QWORD *)(a1 + 33784) = v12;
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+      a1->PowerState.PerfFeedback.IdleGenerationNumberLast = v12;
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
       {
-        KiReleaseSpinLockInstrumented((volatile signed __int64 *)(a1 + 33680), retaddr);
+        KiReleaseSpinLockInstrumented((volatile signed __int64 *)&a1->PowerState.PerfFeedback, retaddr);
       }
       else
       {
-        _InterlockedAnd64((volatile signed __int64 *)(a1 + 33680), 0LL);
+        _InterlockedAnd64((volatile signed __int64 *)&a1->PowerState.PerfFeedback, 0LL);
       }
       if ( v18 )
       {
@@ -171,7 +172,7 @@ char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, cha
           while ( v31 != v30 );
           if ( (v30 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
@@ -191,7 +192,7 @@ char __fastcall PpmUpdatePerformanceFeedback(__int64 a1, unsigned __int8 a2, cha
     if ( !v8 )
     {
       v36[0] = 0LL;
-      v32 = HvlGetPpmStatsForProcessor((struct _KPRCB *)a1, v36, &v34);
+      v32 = HvlGetPpmStatsForProcessor(a1, v36, &v34);
       v9 = v36[0];
       v8 = v32;
     }

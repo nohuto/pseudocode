@@ -58,7 +58,7 @@ __int64 __fastcall DifExInitializeResourceLiteWrapper(_QWORD *a1)
       }
     }
   }
-  LODWORD(v12) = ExInitializeResourceLite2(a1, -1);
+  LODWORD(v12) = ExInitializeResourceLite2((_ERESOURCE *)a1, -1);
   if ( v3 )
   {
     if ( (v7 = 0, !VfDifRunningWithoutReboot) && (VfOptionFlags & 0x800) == 0

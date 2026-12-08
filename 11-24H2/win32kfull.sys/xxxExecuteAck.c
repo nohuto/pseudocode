@@ -19,7 +19,7 @@ __int64 __fastcall xxxExecuteAck(unsigned int *a1, __int64 *a2, struct tagDDECON
   __int64 v10; // rdx
   BOOL v11; // ecx
   struct tagINTDDEINFO *v12; // r9
-  struct tagXSTATE *v13; // rax
+  __int64 *v13; // rax
   __int64 v14; // rdx
   __int64 v15; // rax
   unsigned int v16; // [rsp+50h] [rbp+8h] BYREF
@@ -59,12 +59,12 @@ __int64 __fastcall xxxExecuteAck(unsigned int *a1, __int64 *a2, struct tagDDECON
     *((_QWORD *)v12 + 3) = 0LL;
     *((_DWORD *)v12 + 10) = 0;
     *a1 |= 0x80000000;
-    v13 = Createpxs(0LL, 0LL, 0LL, v12, 0x201u);
+    v13 = (__int64 *)Createpxs(0LL, 0LL, 0LL, v12, 0x201u);
     if ( v13 )
     {
       v14 = *(_QWORD *)(*((_QWORD *)a3 + 6) + 16LL);
-      *((_QWORD *)v13 + 2) = v14;
-      v15 = *(_QWORD *)v13;
+      v13[2] = v14;
+      v15 = *v13;
       *a2 = v15;
       if ( v15 )
       {

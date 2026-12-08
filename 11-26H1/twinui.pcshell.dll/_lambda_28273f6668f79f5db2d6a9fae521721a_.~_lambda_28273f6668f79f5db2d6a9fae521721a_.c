@@ -12,5 +12,5 @@ void __fastcall _lambda_28273f6668f79f5db2d6a9fae521721a_::~_lambda_28273f6668f7
         volatile int **this)
 {
   Microsoft::WRL::ComPtr<CreationThreadDispatcher>::InternalRelease(this + 3);
-  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)(this + 1));
+  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((tagRECT *)(this + 1));
 }

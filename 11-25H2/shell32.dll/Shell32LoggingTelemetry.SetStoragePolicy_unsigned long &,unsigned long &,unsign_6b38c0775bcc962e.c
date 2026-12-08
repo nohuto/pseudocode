@@ -13,7 +13,7 @@ int __fastcall Shell32LoggingTelemetry::SetStoragePolicy<unsigned long &,unsigne
         int *a2,
         int *a3,
         int *a4,
-        int *a5,
+        _FILETIME *a5,
         char *a6,
         char *a7,
         char *a8)
@@ -22,11 +22,11 @@ int __fastcall Shell32LoggingTelemetry::SetStoragePolicy<unsigned long &,unsigne
   __int64 v13; // r9
   char v14; // r11
   char v15; // dl
-  int v16; // ecx
+  DWORD dwLowDateTime; // ecx
   char v18; // [rsp+78h] [rbp+7h] BYREF
   char v19; // [rsp+79h] [rbp+8h] BYREF
   _BYTE v20[2]; // [rsp+7Ah] [rbp+9h] BYREF
-  int v21; // [rsp+7Ch] [rbp+Bh] BYREF
+  DWORD v21; // [rsp+7Ch] [rbp+Bh] BYREF
   int v22; // [rsp+80h] [rbp+Fh] BYREF
   int v23; // [rsp+84h] [rbp+13h] BYREF
   int v24; // [rsp+88h] [rbp+17h] BYREF
@@ -40,13 +40,13 @@ int __fastcall Shell32LoggingTelemetry::SetStoragePolicy<unsigned long &,unsigne
     v14 = *a8;
     v19 = *a7;
     v15 = *a6;
-    v16 = *a5;
+    dwLowDateTime = a5->dwLowDateTime;
     v22 = *a4;
     v23 = *a3;
     v24 = *a2;
     v25 = *a1;
     v20[0] = v15;
-    v21 = v16;
+    v21 = dwLowDateTime;
     v18 = v14;
     LODWORD(v12) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>>(
                      (__int64)v12,

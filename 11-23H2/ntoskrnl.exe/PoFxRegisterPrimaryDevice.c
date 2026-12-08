@@ -26,7 +26,7 @@ __int64 __fastcall PoFxRegisterPrimaryDevice(_QWORD *Object, __int64 a2, _QWORD 
 
   if ( Object && a2 && *(_DWORD *)a2 == 1 )
   {
-    v6 = PopFxConvertV1Components(a2 + 80, *(_DWORD *)(a2 + 4));
+    v6 = PopFxConvertV1Components((PO_FX_COMPONENT_V1 *)(a2 + 80), *(_DWORD *)(a2 + 4));
     if ( v6 )
     {
       v7 = *(_QWORD *)(a2 + 16);

@@ -38,7 +38,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
 {
   char v7; // r13
   __int64 v8; // r14
-  char v9; // r9
+  _BOOL8 v9; // r9
   int v10; // ebx
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR v12; // rbx

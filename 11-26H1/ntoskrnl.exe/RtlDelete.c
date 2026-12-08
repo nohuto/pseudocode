@@ -17,21 +17,21 @@
 
 PRTL_SPLAY_LINKS __stdcall RtlDelete(PRTL_SPLAY_LINKS Links)
 {
-  __int64 *LeftChild; // rcx
+  _RTL_SPLAY_LINKS *LeftChild; // rcx
   PRTL_SPLAY_LINKS result; // rax
   _RTL_SPLAY_LINKS *v4; // rcx
   _RTL_SPLAY_LINKS *Parent; // rcx
   __int64 v6; // rdx
   __int64 v7; // rdx
 
-  LeftChild = (__int64 *)Links->LeftChild;
+  LeftChild = Links->LeftChild;
   if ( LeftChild && Links->RightChild )
   {
-    for ( ; LeftChild[2]; LeftChild = (__int64 *)LeftChild[2] )
+    for ( ; LeftChild->RightChild; LeftChild = LeftChild->RightChild )
     {
       ;
     }
-    SwapSplayLinks(LeftChild, (__int64 *)Links);
+    SwapSplayLinks(LeftChild, Links);
   }
   result = Links->LeftChild;
   if ( result || (result = Links->RightChild) != 0LL )

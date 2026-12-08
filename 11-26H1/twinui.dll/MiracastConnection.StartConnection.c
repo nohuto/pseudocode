@@ -33,11 +33,11 @@ void __fastcall MiracastConnection::StartConnection(MiracastConnection *this, un
   v3 = a2;
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 104));
   v12 = v2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_qS(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xCu, v5, this, *((_QWORD *)this + 10));
+    WPP_SF_qS(WPP_GLOBAL_Control[2].Logger, 0xCu, v5, this, *((_QWORD *)this + 10));
   }
   Buf1 = (__int128)GUID_NULL;
   if ( SHRegGetGUID(

@@ -34,25 +34,25 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(
   volatile unsigned __int8 v17; // di
   int v18; // eax
   unsigned __int64 v19; // rcx
-  __int64 v20; // rdx
+  ULONGLONG Ptr; // rdx
   int v21; // eax
   int v22; // ecx
   unsigned __int8 *v23; // rax
   unsigned int v24; // edi
-  __int64 *v25; // r15
+  ULONGLONG *v25; // r15
   __int64 v26; // rsi
-  __int64 v27; // rcx
+  _KPRCB *v27; // rcx
   int v28; // edx
   unsigned int v29; // esi
   unsigned int v30; // edi
   __int64 v31; // r15
-  __int64 v32; // rcx
+  _KPRCB *v32; // rcx
   unsigned __int8 v33; // al
   __int64 v34; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v35; // [rsp+38h] [rbp-38h] BYREF
-  _OWORD v36[2]; // [rsp+40h] [rbp-30h] BYREF
+  ULONGLONG v35; // [rsp+38h] [rbp-38h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v36[2]; // [rsp+40h] [rbp-30h] BYREF
   __int64 v37; // [rsp+60h] [rbp-10h]
-  __int64 v38; // [rsp+B0h] [rbp+40h] BYREF
+  ULONGLONG v38; // [rsp+B0h] [rbp+40h] BYREF
   __int64 v39; // [rsp+C8h] [rbp+58h] BYREF
 
   v4 = (*((_DWORD *)&a1->0 + 1) & 0x400000) == 0;
@@ -61,7 +61,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(
   {
     _InterlockedOr((volatile signed __int32 *)a1->SchedulerAssist, 0x100000u);
   }
-  v7 = KiReadGuestSchedulerAssistPriority((__int64)a1, &v34);
+  v7 = KiReadGuestSchedulerAssistPriority(a1, &v34);
   SchedulerAssistPriorityFloor = a1->SchedulerAssistPriorityFloor;
   v9 = v7;
   if ( v7 != SchedulerAssistPriorityFloor )
@@ -99,7 +99,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(
   v14 = v13;
   if ( v13 != Priority )
   {
-    KiSetPriorityThread((unsigned __int64)a1, a2, v13);
+    KiSetPriorityThread(a1, a2, v13);
   }
   BamQosLevelFromAssistPage = a1->BamQosLevelFromAssistPage;
   if ( !(_BYTE)BamQosLevelFromAssistPage )
@@ -126,15 +126,15 @@ LABEL_21:
   }
   memset(v36, 0, sizeof(v36));
   v37 = 0LL;
-  v18 = KiAcquireThreadStateLockForWrite((__int64)a1, (__int64 *)v36);
-  v20 = *(_QWORD *)&v36[0];
+  v18 = KiAcquireThreadStateLockForWrite((__int64)a1, v36);
+  Ptr = v36[0].Ptr;
   a1->BamQosLevel = v17;
   v21 = v18 - 2;
   if ( v21 )
   {
     if ( v21 == 1 )
     {
-      v35 = v20;
+      v35 = Ptr;
       v28 = (*((_DWORD *)&a1->0 + 1) >> 1) & 1;
       v39 = 0LL;
       LODWORD(v38) = 0;
@@ -146,8 +146,8 @@ LABEL_21:
         v31 = v39;
         do
         {
-          v32 = *(_QWORD *)(v31 + 8LL * v30);
-          *(_BYTE *)(*(_QWORD *)(v32 + 56) + 64LL) ^= (a1->BamQosLevel ^ *(_BYTE *)(*(_QWORD *)(v32 + 56) + 64LL)) & 7;
+          v32 = *(_KPRCB **)(v31 + 8LL * v30);
+          v32->PriorityState[64].AllFields ^= (a1->BamQosLevel ^ v32->PriorityState[64].AllFields) & 7;
           KiUpdateThreadQosGroupingSummaries(v32);
           ++v30;
         }
@@ -156,10 +156,10 @@ LABEL_21:
     }
     goto LABEL_36;
   }
-  if ( !*(_QWORD *)(v20 + 16) )
+  if ( !*(_QWORD *)(Ptr + 16) )
   {
     v22 = *((_DWORD *)&a1->0 + 1) >> 1;
-    v38 = v20;
+    v38 = Ptr;
     v19 = v22 & 1;
     if ( (_DWORD)v19 )
     {
@@ -167,9 +167,9 @@ LABEL_21:
       {
         goto LABEL_36;
       }
-      v23 = *(unsigned __int8 **)(v20 + 36632);
+      v23 = *(unsigned __int8 **)(Ptr + 36632);
       v24 = *v23;
-      v25 = (__int64 *)(v23 + 8);
+      v25 = (ULONGLONG *)(v23 + 8);
       if ( !(_BYTE)v24 )
       {
         goto LABEL_36;
@@ -183,8 +183,8 @@ LABEL_21:
     v26 = 0LL;
     do
     {
-      v27 = v25[v26];
-      *(_BYTE *)(*(_QWORD *)(v27 + 56) + 64LL) ^= (a1->BamQosLevel ^ *(_BYTE *)(*(_QWORD *)(v27 + 56) + 64LL)) & 7;
+      v27 = (_KPRCB *)v25[v26];
+      v27->PriorityState[64].AllFields ^= (a1->BamQosLevel ^ v27->PriorityState[64].AllFields) & 7;
       KiUpdateThreadQosGroupingSummaries(v27);
       v26 = (unsigned int)(v26 + 1);
     }

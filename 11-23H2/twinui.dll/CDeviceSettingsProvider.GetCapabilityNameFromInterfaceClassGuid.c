@@ -55,7 +55,7 @@ __int64 __fastcall CDeviceSettingsProvider::GetCapabilityNameFromInterfaceClassG
   }
   else
   {
-    if ( !LoadStringW(&_ImageBase, 0x15C6u, Buffer, 260) )
+    if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x15C6u, Buffer, 260) )
     {
       LastError = GetLastError();
       HaveProperty = LastError;

@@ -36,12 +36,12 @@ int __fastcall WlAccessibilitySwitchDesktop(__int64 a1, DWORD a2, unsigned int a
     result = WlAccessibilityOnDesktopSwitch((struct _WLSM_GLOBAL_CONTEXT *)a1, a2 == 0);
     if ( result )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         return WPP_SF_l(
-                 *((_QWORD *)WPP_GLOBAL_Control + 2),
+                 WPP_GLOBAL_Control->Logger,
                  0x6Au,
                  (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids,
                  result);

@@ -24,7 +24,7 @@ __int64 __fastcall CGlobalRudeWindowManager::DisplaySettingsChange(__int64 a1)
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x193,
-                           (unsigned int)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
+                           (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
                            v2);
   }
   return result;

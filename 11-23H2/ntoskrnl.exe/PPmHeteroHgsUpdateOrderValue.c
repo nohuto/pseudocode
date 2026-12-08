@@ -49,7 +49,7 @@ char __fastcall PPmHeteroHgsUpdateOrderValue(__int64 a1, __int64 a2, unsigned in
   v8 = a1;
   if ( (unsigned int)KeIsEmptyAffinityEx((_WORD *)a1) )
   {
-    v32 = qword_140C0BE78;
+    v32 = qword_140C0BE78[0];
     v31 = (unsigned __int16 *)&PpmCheckRegistered;
     v33 = 0;
     while ( !(unsigned int)KeEnumerateNextProcessor(&v29, &v31) )

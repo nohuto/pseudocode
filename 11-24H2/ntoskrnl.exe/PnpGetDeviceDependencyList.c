@@ -33,10 +33,10 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
   __int64 v20; // rax
   __int64 v21; // r10
   __int64 v22; // r10
-  _QWORD *v23; // rax
-  _QWORD *v24; // r13
-  _QWORD *v25; // r12
-  unsigned __int16 *v26; // r12
+  UNICODE_STRING *v23; // rax
+  UNICODE_STRING *v24; // r13
+  UNICODE_STRING *v25; // r12
+  UNICODE_STRING *v26; // r12
   wchar_t *v27; // r15
   NTSTRSAFE_PWSTR pszDest; // [rsp+30h] [rbp-38h] BYREF
   size_t cchDest; // [rsp+38h] [rbp-30h] BYREF
@@ -44,7 +44,7 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
   __int64 *v31; // [rsp+48h] [rbp-20h]
   __int64 v32; // [rsp+50h] [rbp-18h]
   STRSAFE_PCNZWCH psz[2]; // [rsp+58h] [rbp-10h] BYREF
-  _QWORD *v34; // [rsp+B0h] [rbp+48h]
+  UNICODE_STRING *v34; // [rsp+B0h] [rbp+48h]
 
   v5 = *(_QWORD *)(a1 + 32);
   v6 = a2;
@@ -122,15 +122,15 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
     }
     else
     {
-      v23 = (_QWORD *)(v19 + 56);
-      v24 = *(_QWORD **)(v19 + 56);
-      v34 = (_QWORD *)(v19 + 56);
+      v23 = (UNICODE_STRING *)(v19 + 56);
+      v24 = *(UNICODE_STRING **)(v19 + 56);
+      v34 = (UNICODE_STRING *)(v19 + 56);
       while ( v24 != v23 )
       {
         v25 = v24;
-        v24 = (_QWORD *)*v24;
-        v26 = (unsigned __int16 *)(v25 + 2);
-        v9 = PnpUnicodeStringToWstr(psz, 0LL, v26);
+        v24 = *(UNICODE_STRING **)&v24->Length;
+        v26 = v25 + 1;
+        v9 = PnpUnicodeStringToWstr(psz, 0LL, &v26->Length);
         if ( v9 < 0 )
         {
           goto LABEL_5;
@@ -140,7 +140,7 @@ __int64 __fastcall PnpGetDeviceDependencyList(__int64 a1, int a2, wchar_t *a3, u
         if ( v9 < 0 )
         {
 LABEL_34:
-          PnpUnicodeStringToWstrFree(v27, (__int64)v26);
+          PnpUnicodeStringToWstrFree(v27, v26);
           PnpReleaseDependencyRelationsLock();
           goto LABEL_8;
         }
@@ -157,7 +157,7 @@ LABEL_34:
           ++pszDest;
           --cchDest;
         }
-        PnpUnicodeStringToWstrFree(v27, (__int64)v26);
+        PnpUnicodeStringToWstrFree(v27, v26);
         v23 = v34;
       }
       if ( v9 < 0 )

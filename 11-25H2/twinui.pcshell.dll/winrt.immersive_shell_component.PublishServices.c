@@ -23,7 +23,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
 {
   RTL_SRWLOCK *v5; // rdi
   RTL_SRWLOCK *v6; // rsi
-  __int64 v7; // rbx
+  PVOID Ptr; // rbx
   const char *v8; // r9
   RTL_SRWLOCK *v9; // r8
   void *v10; // rcx
@@ -31,7 +31,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
   void *v12; // rdx
   __int64 i; // rsi
   __int64 v14; // r14
-  __int64 v15; // rdi
+  PVOID v15; // rdi
   void (__fastcall ***v16)(_QWORD, const IID *, __int64 *); // rcx
   int v17; // eax
   const char *v18; // r9
@@ -39,16 +39,16 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
   signed int v20; // eax
   int v21; // [rsp+20h] [rbp-88h]
   RTL_SRWLOCK *v22; // [rsp+30h] [rbp-78h] BYREF
-  __int64 v23; // [rsp+38h] [rbp-70h] BYREF
+  PVOID v23; // [rsp+38h] [rbp-70h] BYREF
   __int128 v24; // [rsp+40h] [rbp-68h] BYREF
-  PVOID Ptr; // [rsp+50h] [rbp-58h]
+  PVOID v25; // [rsp+50h] [rbp-58h]
   RTL_SRWLOCK *v26[2]; // [rsp+58h] [rbp-50h] BYREF
   char v27; // [rsp+68h] [rbp-40h]
   unsigned int v28; // [rsp+70h] [rbp-38h] BYREF
   __int128 v29; // [rsp+78h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
   __int64 v31; // [rsp+B0h] [rbp+8h] BYREF
-  __int64 v32; // [rsp+C8h] [rbp+20h] BYREF
+  RTL_SRWLOCK v32; // [rsp+C8h] [rbp+20h] BYREF
 
   v5 = this - 2;
   try
@@ -64,27 +64,27 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
     }
     if ( v6 )
     {
-      v32 = 0LL;
+      v32.Ptr = 0LL;
       v28 = 0;
       v29 = 0LL;
-      v20 = (*(__int64 (__fastcall **)(RTL_SRWLOCK *, const IID *, __int64 *))v6->Ptr)(
+      v20 = (*(__int64 (__fastcall **)(RTL_SRWLOCK *, const IID *, RTL_SRWLOCK *))v6->Ptr)(
               v6,
               &winrt::impl::guid_v<IServiceProvider>,
               &v32);
       winrt::check_hresult((signed int *)&v31, v20, &v28);
-      v7 = v32;
+      Ptr = v32.Ptr;
     }
     else
     {
-      v7 = 0LL;
+      Ptr = 0LL;
     }
-    v23 = v7;
+    v23 = Ptr;
     if ( v6 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v22);
     }
     v24 = 0LL;
-    Ptr = 0LL;
+    v25 = 0LL;
     AcquireSRWLockExclusive(this + 8);
     v9 = this + 4;
     if ( &v24 != (__int128 *)&this[4] )
@@ -95,8 +95,8 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
       v11 = (void *)*((_QWORD *)&v24 + 1);
       *((RTL_SRWLOCK *)&v24 + 1) = this[5];
       this[5].Ptr = v11;
-      v12 = Ptr;
-      Ptr = this[6].Ptr;
+      v12 = v25;
+      v25 = this[6].Ptr;
       this[6].Ptr = v12;
     }
     if ( this != (RTL_SRWLOCK *)-64LL )
@@ -109,11 +109,11 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
     v14 = *((_QWORD *)&v24 + 1);
     for ( i = v24; i != v14; i += 32LL )
     {
-      v15 = v7;
-      v32 = v7;
-      if ( v7 )
+      v15 = Ptr;
+      v32.Ptr = Ptr;
+      if ( Ptr )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 8LL))(Ptr);
       }
       v16 = *(void (__fastcall ****)(_QWORD, const IID *, __int64 *))(i + 16);
       if ( v16 )
@@ -123,7 +123,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
         if ( v31 )
         {
           winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(&v32, &v31);
-          v15 = v32;
+          v15 = v32.Ptr;
           if ( v31 )
           {
             winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v31);
@@ -138,7 +138,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
           (__int64)"shellcommon\\internal\\shell\\inc\\winrt/immersive_shell_component.h",
           v8);
       }
-      v17 = ((__int64 (__fastcall *)(struct IProfferService *, __int64, __int64, __int64))a3->lpVtbl->ProfferService)(
+      v17 = ((__int64 (__fastcall *)(struct IProfferService *, __int64, PVOID, __int64))a3->lpVtbl->ProfferService)(
               a3,
               i,
               v15,
@@ -152,7 +152,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
           (const char *)(unsigned int)v17,
           v21);
       }
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v32);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v32);
     }
     v27 = 0;
     _lambda_bf0c31f178687dd5d0af47a31b5c5700_::operator()(v26);
@@ -163,13 +163,13 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
         *((__int64 **)&v24 + 1));
       std::_Deallocate<16,0>(
         (void *)v24,
-        (const struct std::nothrow_t *)(((unsigned __int64)Ptr - v24) & 0xFFFFFFFFFFFFFFE0uLL));
+        (const struct std::nothrow_t *)(((unsigned __int64)v25 - v24) & 0xFFFFFFFFFFFFFFE0uLL));
       v24 = 0LL;
-      Ptr = 0LL;
+      v25 = 0LL;
     }
-    if ( v7 )
+    if ( Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v23);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v23);
     }
     result = 0LL;
   }
@@ -178,7 +178,7 @@ __int64 __fastcall winrt::immersive_shell_component::PublishServices(
     LODWORD(v31) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x14D,
-                     (unsigned int)"shellcommon\\internal\\shell\\inc\\winrt/immersive_shell_component.h",
+                     (__int64)"shellcommon\\internal\\shell\\inc\\winrt/immersive_shell_component.h",
                      v18);
     return (unsigned int)v31;
   }

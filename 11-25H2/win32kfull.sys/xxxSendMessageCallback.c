@@ -215,7 +215,16 @@ __int64 __fastcall xxxSendMessageCallback(
         *(_QWORD *)&v50 = a6;
         v27 = v49;
       }
-      return xxxInterSendMsgEx((struct tagWND *)a1, v9, 0, a1[2], (__int64)v27, a8, a9);
+      return xxxInterSendMsgEx(
+               (_SLIST_HEADER **)a1,
+               v9,
+               (unsigned __int64)v47,
+               (void **)v46,
+               0,
+               (_SLIST_HEADER *)a1[2],
+               (__int64)v27,
+               a8,
+               a9);
     }
     SharedUserCritOnly::DomainShared<DLT_HOOK>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v55);
     v29 = v47;
@@ -327,5 +336,5 @@ LABEL_29:
     LODWORD(v50) = a7;
     v11 = v49;
   }
-  return xxxBroadcastMessage(0, v9, (_DWORD)a3, a4, v12, (union tagBROADCASTMSG *)v11, a8);
+  return xxxBroadcastMessage(0LL, v9, a3, (ULONG_PTR *)a4, v12, (union tagBROADCASTMSG *)v11, a8);
 }

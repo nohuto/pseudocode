@@ -9,6 +9,6 @@
 
 void __fastcall CUsersLibrariesDropTarget::_Reset(CUsersLibrariesDropTarget *this)
 {
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
 }

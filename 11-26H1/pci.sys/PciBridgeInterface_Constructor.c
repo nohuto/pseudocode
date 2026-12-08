@@ -202,7 +202,7 @@ __int64 __fastcall PciBridgeInterface_Constructor(__int64 a1, __int64 a2, __int6
     {
       a5[322] = 1;
     }
-    PciGetDriverProxyWrappedEndpoint((_QWORD *)a5 + 188, (__int64)&PciBridgeQueryFpgaControlInterface);
+    PciGetDriverProxyWrappedEndpoint((_QWORD *)a5 + 188, (__int64)PciBridgeQueryFpgaControlInterface);
     PciGetDriverProxyWrappedEndpoint((_QWORD *)a5 + 189, (__int64)PciBridgeInterface_ControlErrorReporting);
     PciGetDriverProxyWrappedEndpoint((_QWORD *)a5 + 190, (__int64)PciBridgeInterface_ControlAer);
     PciGetDriverProxyWrappedEndpoint((_QWORD *)a5 + 191, (__int64)PciBridgeQueryNpemControlInterface);

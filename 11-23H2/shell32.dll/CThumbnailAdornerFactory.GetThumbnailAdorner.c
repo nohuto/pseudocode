@@ -43,7 +43,7 @@ __int64 __fastcall CThumbnailAdornerFactory::GetThumbnailAdorner(
   struct IImageListImageDecorator *v21; // [rsp+48h] [rbp-B8h] BYREF
   struct IImageListImageDecorator *v22; // [rsp+50h] [rbp-B0h] BYREF
   struct IImageListImageDecorator *v23; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v24; // [rsp+60h] [rbp-A0h] BYREF
+  struct IPropertyStore *v24; // [rsp+60h] [rbp-A0h] BYREF
   struct IShellItem2 *v25; // [rsp+68h] [rbp-98h] BYREF
   _BYTE v26[8]; // [rsp+70h] [rbp-90h] BYREF
   struct $D321FDA48A4D82B6F6ABB6499405B63E v27; // [rsp+78h] [rbp-88h] BYREF
@@ -130,7 +130,7 @@ __int64 __fastcall CThumbnailAdornerFactory::GetThumbnailAdorner(
         pv = 0LL;
         CoTaskMemFree(v18);
       }
-      ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v24);
+      ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v24);
     }
   }
   else if ( v22 )

@@ -11,7 +11,7 @@
 
 int __fastcall MxMarkActiveDriverBits(unsigned __int64 *a1, _QWORD *a2, unsigned __int64 a3, __int64 a4, int a5)
 {
-  unsigned __int64 v5; // rdi
+  unsigned __int64 *v5; // rdi
   unsigned __int64 v6; // r15
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // rbp
@@ -23,31 +23,31 @@ int __fastcall MxMarkActiveDriverBits(unsigned __int64 *a1, _QWORD *a2, unsigned
   unsigned __int64 v15; // rsi
   unsigned __int64 v16; // rcx
   unsigned __int64 v18; // [rsp+70h] [rbp+8h]
-  int v19; // [rsp+88h] [rbp+20h]
+  __int64 v19; // [rsp+88h] [rbp+20h]
 
   v19 = a4;
-  v5 = (unsigned __int64)a2;
+  v5 = a2;
   v6 = a3;
   if ( (unsigned __int64)a2 < *(_QWORD *)(a4 + 16LL * a5) )
   {
-    v5 = *(_QWORD *)(a4 + 16LL * a5);
+    v5 = *(unsigned __int64 **)(a4 + 16LL * a5);
   }
   v8 = *(_QWORD *)(a4 + 16LL * a5 + 8);
   if ( a3 > v8 )
   {
     v6 = *(_QWORD *)(a4 + 16LL * a5 + 8);
   }
-  if ( v5 <= v6 )
+  if ( (unsigned __int64)v5 <= v6 )
   {
     v9 = 0LL;
     v10 = a5 - 1;
     do
     {
-      v8 = *(_QWORD *)v5;
-      if ( (*(_QWORD *)v5 & 1) != 0 )
+      v8 = *v5;
+      if ( (*v5 & 1) != 0 )
       {
         ++v9;
-        v11 = (__int64)(v5 << 25) >> 16;
+        v11 = (__int64)((_QWORD)v5 << 25) >> 16;
         if ( a5 == 1 )
         {
           v12 = (v11 << 25 >> 16) - a1[4];
@@ -70,14 +70,14 @@ int __fastcall MxMarkActiveDriverBits(unsigned __int64 *a1, _QWORD *a2, unsigned
         }
         else
         {
-          LODWORD(v8) = MxMarkActiveDriverBits((_DWORD)a1, (__int64)(v5 << 25) >> 16, (int)v11 + 4088, a4, v10);
+          LODWORD(v8) = MxMarkActiveDriverBits(a1, (_QWORD *)((__int64)((_QWORD)v5 << 25) >> 16), v11 + 4088, a4, v10);
         }
         v10 = a5 - 1;
       }
-      LODWORD(a4) = v19;
-      v5 += 8LL;
+      a4 = v19;
+      ++v5;
     }
-    while ( v5 <= v6 );
+    while ( (unsigned __int64)v5 <= v6 );
     if ( v9 )
     {
       _InterlockedAdd64(&qword_140E36A60, v9);

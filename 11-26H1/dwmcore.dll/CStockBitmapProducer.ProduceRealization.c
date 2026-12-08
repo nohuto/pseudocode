@@ -22,7 +22,7 @@ __int64 __fastcall CStockBitmapProducer::ProduceRealization(
         struct CCachedImageProducer::CCachedRealization **a3)
 {
   __int64 v6; // rax
-  __int64 GetPrivateData; // rdi
+  HRESULT (__stdcall *GetPrivateData)(ID3D11Texture2D *, const GUID *const, UINT *, void *); // rdi
   struct RenderTargetInfo *v8; // rbx
   struct ID3D11Texture2DVtbl *v9; // rdx
   int v10; // eax
@@ -42,10 +42,10 @@ __int64 __fastcall CStockBitmapProducer::ProduceRealization(
   int v25; // [rsp+6Ch] [rbp-14h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
-  (*(void (__fastcall **)(__int64, _BYTE *))(*((_QWORD *)a2->GetDevice + 1) + 24LL))((__int64)a2->GetDevice + 8, v24);
+  (*(void (__fastcall **)(char *, _BYTE *))(*((_QWORD *)a2->GetDevice + 1) + 24LL))((char *)a2->GetDevice + 8, v24);
   v25 = 1;
   v6 = (*((__int64 (__fastcall **)(ULONG (__stdcall **)(ID3D11Texture2D *)))a2->Release + 2))(&a2->Release);
-  GetPrivateData = (__int64)a2->GetPrivateData;
+  GetPrivateData = a2->GetPrivateData;
   v8 = (struct RenderTargetInfo *)v6;
   v19 = 0LL;
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v19);
@@ -54,7 +54,7 @@ __int64 __fastcall CStockBitmapProducer::ProduceRealization(
   v20.lpVtbl = v9;
   v23 = 16;
   v10 = CD3DDevice::CreateRenderTargetBitmap(
-          GetPrivateData,
+          (__int64)GetPrivateData,
           (const struct CResourceTag *)&v22,
           &v20,
           (struct PixelFormatInfo *)v24,

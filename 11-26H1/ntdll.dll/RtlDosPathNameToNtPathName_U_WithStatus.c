@@ -20,14 +20,14 @@ NTSTATUS RtlDosPathNameToNtPathName_U_WithStatus(
   v9.m128i_i64[0] = 0LL;
   if ( !DosFileName )
   {
-    return RtlpDosPathNameToRelativeNtPathName(0, &v9, 0LL, &NtFileName->Length, 0LL, FilePart, (__int64)RelativeName);
+    return RtlpDosPathNameToRelativeNtPathName(0, &v9, 0LL, &NtFileName->Length, 0LL, FilePart, RelativeName);
   }
   v7 = wcslen(DosFileName);
   if ( v7 <= 0x7FFE )
   {
     v9.m128i_i16[0] = 2 * v7;
     v9.m128i_i16[1] = 2 * v7 + 2;
-    return RtlpDosPathNameToRelativeNtPathName(0, &v9, 0LL, &NtFileName->Length, 0LL, FilePart, (__int64)RelativeName);
+    return RtlpDosPathNameToRelativeNtPathName(0, &v9, 0LL, &NtFileName->Length, 0LL, FilePart, RelativeName);
   }
   return STATUS_NAME_TOO_LONG;
 }

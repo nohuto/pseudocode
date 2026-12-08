@@ -61,7 +61,7 @@ NTSTATUS NtQueryEaFile(
   IRP *v32; // rax
   IRP *Irp; // rdi
   ULONG *p_Flags; // r12
-  PIO_STATUS_BLOCK v35; // rax
+  struct _IO_STATUS_BLOCK *v35; // rax
   struct _KEVENT *v36; // rcx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // r15
   struct _DEVICE_OBJECT *v38; // rcx
@@ -185,7 +185,7 @@ LABEL_39:
           else
           {
             *p_Flags = 4;
-            v35 = (PIO_STATUS_BLOCK)&v61;
+            v35 = (struct _IO_STATUS_BLOCK *)&v61;
             v36 = (struct _KEVENT *)v56;
           }
           Irp->UserEvent = v36;
@@ -218,7 +218,7 @@ LABEL_39:
                   (unsigned __int64)Mdl,
                   v49,
                   1,
-                  (__int64)DeviceObject,
+                  DeviceObject,
                   CurrentStackLocation[-1].MajorFunction);
                 v38 = DeviceObject;
                 v40 = Length;

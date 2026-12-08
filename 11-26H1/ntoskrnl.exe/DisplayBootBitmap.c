@@ -86,7 +86,7 @@ int __fastcall DisplayBootBitmap(__int64 a1)
   if ( !byte_140E0F738 )
   {
     ThreadHandle = 0LL;
-    result = PsCreateSystemThread(&ThreadHandle, 0, 0LL, 0LL, 0LL, InbvRotateGuiBootDisplay, 0LL);
+    result = PsCreateSystemThread(&ThreadHandle, 0, 0LL, 0LL, 0LL, (PKSTART_ROUTINE)InbvRotateGuiBootDisplay, 0LL);
     if ( result >= 0 )
     {
       result = ZwClose(ThreadHandle);

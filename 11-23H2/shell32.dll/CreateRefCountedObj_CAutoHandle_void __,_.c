@@ -19,6 +19,6 @@ __int64 *__fastcall CreateRefCountedObj<CAutoHandle<void *>,>(__int64 *a1)
     *v2 = &CRefCountedObject<CAutoHandle<void *>>::`vftable';
   }
   *a1 = (__int64)v2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
   return a1;
 }

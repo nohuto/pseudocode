@@ -42,7 +42,7 @@ __int64 __fastcall lambda_b9cda27381f1c2822b5891287c7ae9fb_::operator()(__int64 
     *(_QWORD *)&v13 = &v15;
     *((_QWORD *)&v13 + 1) = &v16;
     v10 = v16;
-    v11 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(*(_QWORD *)(a1 + 8) + 48LL, &v17);
+    v11 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(*(_QWORD *)(a1 + 8) + 48LL), &v17);
     v7 = ShellPositionerHelpers::PerformCallbackOnView__lambda_8e49eb23e53275827bbc57e9d0e032f7___(*v11, v10, &v13);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
     if ( v7 >= 0 )

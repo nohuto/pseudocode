@@ -6,7 +6,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-bool __fastcall IopCheckIrpCancelled(__int64 a1, __int64 a2)
+bool __fastcall IopCheckIrpCancelled(__int64 a1, PIRP a2)
 {
   bool v2; // di
   unsigned __int8 CurrentIrql; // bl
@@ -21,7 +21,7 @@ bool __fastcall IopCheckIrpCancelled(__int64 a1, __int64 a2)
   __writecr8(1uLL);
   if ( !*(_DWORD *)(a1 + 4) )
   {
-    v2 = *(_BYTE *)(a2 + 68) == 1;
+    v2 = a2->Cancel == 1;
   }
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -35,7 +35,7 @@ bool __fastcall IopCheckIrpCancelled(__int64 a1, __int64 a2)
       SchedulerAssist[5] &= v7;
       if ( v8 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -35,13 +35,13 @@ void __fastcall EtwTraceProcess(PEPROCESS Process, __int16 a2)
   *(_OWORD *)P = 0LL;
   if ( a2 == 770 )
   {
-    if ( (PerfGlobalGroupMask & 0xC004) != 0 )
+    if ( (PerfGlobalGroupMask[0] & 0xC004) != 0 )
     {
       v6 = IoSetThreadHardErrorMode(0);
-      EtwpEnumerateAddressSpace(Process, 0LL, &PerfGlobalGroupMask);
+      EtwpEnumerateAddressSpace(Process, 0LL, PerfGlobalGroupMask);
       IoSetThreadHardErrorMode(v6);
     }
-    if ( (PerfGlobalGroupMask & 8) != 0 )
+    if ( (PerfGlobalGroupMask[0] & 8) != 0 )
     {
       EtwpLogProcessPerfCtrs((__int64)Process);
     }

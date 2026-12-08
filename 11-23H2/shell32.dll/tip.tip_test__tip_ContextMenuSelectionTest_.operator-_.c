@@ -13,7 +13,7 @@ _QWORD *__fastcall tip::tip_test<_tip_ContextMenuSelectionTest>::operator->(_QWO
   _QWORD *v3; // rax
 
   v3 = tip::tip_test<_tip_ContextMenuSelectionTest>::ensure_data(a1);
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(a2, v3);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)a2, v3);
   tip::details::test_common_data<1>::begin_update(*a2 + 8LL);
   return a2;
 }

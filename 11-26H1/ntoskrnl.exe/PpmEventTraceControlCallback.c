@@ -182,7 +182,7 @@ void __fastcall PpmEventTraceControlCallback(
             }
             PpmEventHgsContainmentPolicyChange(v15, v12, v13, v11, v15, 1);
             PpmHeteroHgsGetWpsHint(v10 + PpmParkNodes, &v33, &v27);
-            PpmEventHgsContainmentHwUpdate((__int64)&v33, (__int64)&v27, 1);
+            PpmEventHgsContainmentHwUpdate(&v33, (__int64)&v27, 1);
           }
           if ( PpmHeteroWpsContainmentMaskDetectionState )
           {
@@ -263,11 +263,7 @@ void __fastcall PpmEventTraceControlCallback(
         PpmEventProcessorVetoRundown(v25);
         PpmEventTraceProcessorIdle(v25);
       }
-      PopExecuteOnTargetProcessors(
-        (__int64)&KeActiveProcessors,
-        (__int64)PpmEventTraceProcessorIdleAccounting,
-        0LL,
-        0LL);
+      PopExecuteOnTargetProcessors(&KeActiveProcessors, (__int64)PpmEventTraceProcessorIdleAccounting, 0LL, 0LL);
       PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
       if ( (unsigned __int8)PoEnergyEstimationEnabled() )
       {

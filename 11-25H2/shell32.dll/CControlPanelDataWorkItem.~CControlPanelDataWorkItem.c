@@ -11,8 +11,8 @@
 void __fastcall CControlPanelDataWorkItem::~CControlPanelDataWorkItem(CControlPanelDataWorkItem *this)
 {
   *(_QWORD *)this = &CControlPanelDataWorkItem::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 16);
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 16);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   IBDATA::Release(*((IBDATA **)this + 12));
   IBDATA::Release(*((IBDATA **)this + 13));
   CControlPanelTasks::Release(*((CControlPanelTasks **)this + 14));

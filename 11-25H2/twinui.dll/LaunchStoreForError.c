@@ -92,27 +92,25 @@ __int64 __fastcall LaunchStoreForError(
   __int64 v66; // [rsp+98h] [rbp-68h] BYREF
   __int64 v67; // [rsp+A0h] [rbp-60h] BYREF
   HSTRING v68; // [rsp+A8h] [rbp-58h] BYREF
-  LPCWSTR lpFile; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v70; // [rsp+B8h] [rbp-48h]
-  __int64 v71; // [rsp+C0h] [rbp-40h]
-  __int64 v72; // [rsp+C8h] [rbp-38h] BYREF
-  const WCHAR *v73; // [rsp+D0h] [rbp-30h] BYREF
+  HSTRING_HEADER lpFile; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v70; // [rsp+C8h] [rbp-38h] BYREF
+  const WCHAR *v71; // [rsp+D0h] [rbp-30h] BYREF
   UINT32 packageFamilyNameLength; // [rsp+D8h] [rbp-28h] BYREF
-  int v75; // [rsp+DCh] [rbp-24h] BYREF
-  void *v76; // [rsp+E0h] [rbp-20h] BYREF
-  int v77; // [rsp+E8h] [rbp-18h]
-  __int64 v78; // [rsp+F0h] [rbp-10h] BYREF
-  RoVariant *v79; // [rsp+F8h] [rbp-8h]
-  struct IInspectable *v80; // [rsp+100h] [rbp+0h] BYREF
+  int v73; // [rsp+DCh] [rbp-24h] BYREF
+  void *v74; // [rsp+E0h] [rbp-20h] BYREF
+  int v75; // [rsp+E8h] [rbp-18h]
+  __int64 v76; // [rsp+F0h] [rbp-10h] BYREF
+  RoVariant *v77; // [rsp+F8h] [rbp-8h]
+  struct IInspectable *v78; // [rsp+100h] [rbp+0h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+108h] [rbp+8h] BYREF
-  __int64 v82; // [rsp+120h] [rbp+20h]
-  HSTRING_HEADER v83; // [rsp+128h] [rbp+28h] BYREF
-  __int64 v84; // [rsp+140h] [rbp+40h]
+  __int64 v80; // [rsp+120h] [rbp+20h]
+  HSTRING_HEADER v81; // [rsp+128h] [rbp+28h] BYREF
+  __int64 v82; // [rsp+140h] [rbp+40h]
   WCHAR packageFamilyName[72]; // [rsp+150h] [rbp+50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+228h] [rbp+128h]
 
   v63 = a3;
-  v73 = a2;
+  v71 = a2;
   v10 = 0;
   packageFamilyNameLength = 65;
   v11 = PackageFamilyNameFromFullName(a2, &packageFamilyNameLength, packageFamilyName);
@@ -152,16 +150,16 @@ LABEL_9:
   }
 LABEL_10:
   v15 = 0;
-  v72 = 0LL;
-  v82 = 0LL;
+  v70 = 0LL;
+  v80 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,
     L"Windows.Internal.StateRepository.Package",
     0x29u,
     0x28u);
   v16 = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackageStatics>>(
-          v82,
-          &v72);
+          v80,
+          &v70);
   v14 = v16;
   if ( v16 < 0 )
   {
@@ -171,14 +169,14 @@ LABEL_10:
       (__int64)"shell\\twinui\\activationerrorpopup\\lib\\desktopstoreremediationhandler.cpp",
       (const char *)(unsigned int)v16);
 LABEL_89:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v72);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v70);
     return v14;
   }
   v59 = 0LL;
-  v17 = v72;
-  v18 = *(__int64 (__fastcall **)(__int64, PVOID, __int64 *))(*(_QWORD *)v72 + 176LL);
+  v17 = v70;
+  v18 = *(__int64 (__fastcall **)(__int64, PVOID, __int64 *))(*(_QWORD *)v70 + 176LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v59);
-  v19 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, &v73);
+  v19 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, &v71);
   v20 = v18(v17, v19[1].Reserved.Reserved1, &v59);
   v14 = v20;
   if ( v20 < 0 )
@@ -220,9 +218,7 @@ LABEL_88:
   {
     if ( !v10 && !v23 )
     {
-      lpFile = 0LL;
-      v70 = 0LL;
-      v71 = 0LL;
+      memset(&lpFile, 0, sizeof(lpFile));
       v26 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
               &lpFile,
               L"msxbox://remediation/?PFN=%s&PN=%s&appUserModelId=%s&errorCode=%d&appxState=%d",
@@ -245,7 +241,7 @@ LABEL_88:
         goto LABEL_88;
       }
       CoInitializeEx(0LL, 6u);
-      v27 = ShellExecuteW(0LL, L"open", lpFile, 0LL, 0LL, 1);
+      v27 = ShellExecuteW(0LL, L"open", (LPCWSTR)lpFile.Reserved.Reserved1, 0LL, 0LL, 1);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpFile);
       v15 = -2147467259;
       if ( (unsigned __int64)v27 > 0x20 )
@@ -282,9 +278,7 @@ LABEL_88:
       }
     }
   }
-  lpFile = 0LL;
-  v70 = 0LL;
-  v71 = 0LL;
+  memset(&lpFile, 0, sizeof(lpFile));
   if ( v10 )
   {
     v29 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
@@ -329,7 +323,11 @@ LABEL_87:
   }
   ppv = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
-  v31 = SHCreateItemFromParsingName(lpFile, 0LL, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv);
+  v31 = SHCreateItemFromParsingName(
+          (PCWSTR)lpFile.Reserved.Reserved1,
+          0LL,
+          &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+          &ppv);
   v14 = v31;
   if ( v31 < 0 )
   {
@@ -391,13 +389,13 @@ LABEL_83:
     goto LABEL_84;
   }
   v67 = 0LL;
-  v82 = 0LL;
+  v80 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,
     L"Windows.Foundation.ExtensionCatalog",
     0x24u,
     0x23u);
-  v35 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Foundation::IExtensionCatalog>>(v82, &v67);
+  v35 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Foundation::IExtensionCatalog>>(v80, &v67);
   v14 = v35;
   if ( v35 < 0 )
   {
@@ -414,16 +412,16 @@ LABEL_82:
   v36 = v67;
   v37 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64 *))(*(_QWORD *)v67 + 56LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v64);
-  v82 = 0LL;
+  v80 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,
     L"Microsoft.WindowsStore_8wekyb3d8bbwe",
     0x25u,
     0x24u);
-  v38 = v82;
-  v84 = 0LL;
-  Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v83, L"Windows.Protocol", 0x11u, 0x10u);
-  v39 = v37(v36, v84, v38, &v64);
+  v38 = v80;
+  v82 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v81, L"Windows.Protocol", 0x11u, 0x10u);
+  v39 = v37(v36, v82, v38, &v64);
   v14 = v39;
   if ( v39 < 0 )
   {
@@ -439,8 +437,8 @@ LABEL_81:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v64);
     goto LABEL_82;
   }
-  v78 = 0LL;
-  v73 = 0LL;
+  v76 = 0LL;
+  v71 = 0LL;
   v57[0] = 0;
   while ( 1 )
   {
@@ -485,33 +483,33 @@ LABEL_81:
         (const char *)(unsigned int)v47);
       goto LABEL_73;
     }
-    v76 = 0LL;
-    v77 = 0;
+    v74 = 0LL;
+    v75 = 0;
     v48 = v63;
     v49 = *(unsigned int (__fastcall **)(LPCWSTR, __int64, struct IInspectable **))(*(_QWORD *)v63 + 48LL);
-    v79 = (RoVariant *)&v76;
+    v77 = (RoVariant *)&v74;
+    v78 = 0LL;
     v80 = 0LL;
-    v82 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"Name", 5u, 4u);
-    LODWORD(v48) = v49(v48, v82, &v80) >> 31;
-    v82 = 0LL;
-    RoVariant::Attach(v79, v80);
+    LODWORD(v48) = v49(v48, v80, &v78) >> 31;
+    v80 = 0LL;
+    RoVariant::Attach(v77, v78);
     if ( (unsigned __int8)v48 != 1 )
     {
       break;
     }
 LABEL_68:
-    RoVariant::~RoVariant((RoVariant *)&v76);
+    RoVariant::~RoVariant((RoVariant *)&v74);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v63);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v66);
     (*(void (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)v64 + 64LL))(v64, v57);
   }
   v68 = 0LL;
-  v83.Reserved.Reserved1 = v76;
-  *(_DWORD *)&v83.Reserved.Reserved2[8] = v77;
+  v81.Reserved.Reserved1 = v74;
+  *(_DWORD *)&v81.Reserved.Reserved2[8] = v75;
   WindowsDeleteString(0LL);
   v68 = 0LL;
-  v50 = RoVariant::Accessor::GetString((RoVariant::Accessor *)&v83, &v68);
+  v50 = RoVariant::Accessor::GetString((RoVariant::Accessor *)&v81, &v68);
   v14 = v50;
   if ( v50 < 0 )
   {
@@ -522,7 +520,7 @@ LABEL_68:
       (const char *)(unsigned int)v50);
     WindowsDeleteString(v68);
     v68 = 0LL;
-    RoVariant::~RoVariant((RoVariant *)&v76);
+    RoVariant::~RoVariant((RoVariant *)&v74);
 LABEL_73:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v63);
 LABEL_76:
@@ -535,20 +533,20 @@ LABEL_76:
     WindowsDeleteString(v68);
     goto LABEL_68;
   }
-  (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v66 + 48LL))(v66, &v78);
-  (*(void (__fastcall **)(__int64, const WCHAR **))(*(_QWORD *)v66 + 64LL))(v66, &v73);
+  (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v66 + 48LL))(v66, &v76);
+  (*(void (__fastcall **)(__int64, const WCHAR **))(*(_QWORD *)v66 + 64LL))(v66, &v71);
   WindowsDeleteString(v68);
   v68 = 0LL;
-  RoVariant::~RoVariant((RoVariant *)&v76);
+  RoVariant::~RoVariant((RoVariant *)&v74);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v63);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v66);
 LABEL_70:
-  v75 = 0;
+  v73 = 0;
   v52 = v65;
   v53 = *(__int64 (__fastcall **)(LPVOID, const WCHAR *, __int64, _QWORD, __int64, void *, int, unsigned __int64, int *))(*(_QWORD *)v65 + 120LL);
-  v82 = 0LL;
+  v80 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"Windows.Protocol", 0x11u, 0x10u);
-  LODWORD(v52) = v53(v52, v73, v78, 0LL, v82, v62, 0x80000, a6, &v75);
+  LODWORD(v52) = v53(v52, v71, v76, 0LL, v80, v62, 0x80000, a6, &v73);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v64);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v65);
@@ -566,6 +564,6 @@ LABEL_78:
   WindowsDeleteString(string);
   string = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v59);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v72);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v70);
   return a1;
 }

@@ -15,22 +15,22 @@ __int64 __fastcall CDropFeedback::GetSimpleTempAppVisualArray(
         struct ITemporaryAppVisualArray **a2)
 {
   int Instance; // eax
-  struct ITemporaryAppVisualArray *v5; // rdi
+  struct ITemporaryAppVisualArray *Ptr; // rdi
   int v6; // r14d
   unsigned int v7; // r15d
   __int64 v8; // rsi
   int (__fastcall *v9)(__int64, _QWORD, GUID *, int (__fastcall ****)(_QWORD, GUID *, struct ITemporaryAppVisual **)); // rbx
   int (__fastcall ***v10)(_QWORD, _QWORD, _QWORD); // rbx
   int (__fastcall *v11)(_QWORD, GUID *, struct ITemporaryAppVisual **); // rsi
-  struct ITemporaryAppVisualArray *v13[2]; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+30h] [rbp-10h] BYREF
   unsigned int v14; // [rsp+88h] [rbp+48h] BYREF
   int (__fastcall ***v15)(_QWORD, GUID *, struct ITemporaryAppVisual **); // [rsp+90h] [rbp+50h] BYREF
   struct ITemporaryAppVisual *v16; // [rsp+98h] [rbp+58h] BYREF
 
   *a2 = 0LL;
-  v13[0] = 0LL;
-  Instance = CTempAppVisualArray::CreateInstance(this, (struct IProfferService *)v13);
-  v5 = v13[0];
+  v13.Ptr = 0LL;
+  Instance = CTempAppVisualArray::CreateInstance(this, (struct IProfferService *)&v13);
+  Ptr = (struct ITemporaryAppVisualArray *)v13.Ptr;
   v6 = Instance;
   if ( Instance >= 0 )
   {
@@ -56,7 +56,7 @@ __int64 __fastcall CDropFeedback::GetSimpleTempAppVisualArray(
           Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v16);
           if ( v11(v10, &GUID_114ed843_c914_443d_9588_6ffb643e73d0, &v16) >= 0 )
           {
-            v6 = CSimpleTempAppVisual_CreateAndAddToArray(v16, v5);
+            v6 = CSimpleTempAppVisual_CreateAndAddToArray(v16, Ptr);
           }
           Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v16);
         }
@@ -76,15 +76,15 @@ __int64 __fastcall CDropFeedback::GetSimpleTempAppVisualArray(
 LABEL_12:
       v6 = CSimpleTempAppVisual_CreateAndAddToArray(
              (struct ITemporaryAppVisual *)((unsigned __int64)&this[-1] & -(__int64)(this != (const struct _GUID *)48)),
-             v5);
+             Ptr);
       if ( v6 >= 0 )
       {
-        (*(void (__fastcall **)(struct ITemporaryAppVisualArray *, unsigned int *))(*(_QWORD *)v5 + 24LL))(v5, &v14);
+        (*(void (__fastcall **)(struct ITemporaryAppVisualArray *, unsigned int *))(*(_QWORD *)Ptr + 24LL))(Ptr, &v14);
         if ( v14 )
         {
-          Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)v13);
+          Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v13);
           v6 = 0;
-          *a2 = v5;
+          *a2 = Ptr;
         }
         else
         {
@@ -93,9 +93,9 @@ LABEL_12:
       }
     }
   }
-  if ( v5 )
+  if ( Ptr )
   {
-    (*(void (__fastcall **)(struct ITemporaryAppVisualArray *))(*(_QWORD *)v5 + 16LL))(v5);
+    (*(void (__fastcall **)(struct ITemporaryAppVisualArray *))(*(_QWORD *)Ptr + 16LL))(Ptr);
   }
   return (unsigned int)v6;
 }

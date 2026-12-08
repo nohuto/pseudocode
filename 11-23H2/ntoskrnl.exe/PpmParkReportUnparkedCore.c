@@ -8,27 +8,27 @@
  *     PpmEventCoreParkingStateChange
  */
 
-_BYTE *__fastcall PpmParkReportUnparkedCore(__int64 a1)
+_BYTE *__fastcall PpmParkReportUnparkedCore(struct _KPRCB *a1)
 {
-  int v2; // edx
+  unsigned int Number; // edx
   _BYTE *result; // rax
 
-  KeTransitionProcessorParkState(a1, 0);
-  v2 = *(_DWORD *)(a1 + 36);
-  *(_BYTE *)(a1 + 34060) = 0;
-  KeInterlockedClearProcessorAffinityEx((__int64)PpmPerfCoreParkingMask, v2);
-  if ( *(_BYTE *)(a1 + 33659) )
+  KeTransitionProcessorParkState((__int64)a1, 0);
+  Number = a1->Number;
+  a1->PowerState.Parked = 0;
+  KeInterlockedClearProcessorAffinityEx((__int64)PpmPerfCoreParkingMask, Number);
+  if ( a1->PowerState.SoftParked )
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)PpmParkSoftParkingMask, *(_DWORD *)(a1 + 36));
-    *(_BYTE *)(a1 + 33659) = 0;
+    KeInterlockedClearProcessorAffinityEx((__int64)PpmParkSoftParkingMask, a1->Number);
+    a1->PowerState.SoftParked = 0;
   }
-  PpmEventCoreParkingStateChange(a1);
-  result = *(_BYTE **)(a1 + 33600);
+  PpmEventCoreParkingStateChange((__int64)a1);
+  result = &a1->PowerState.IdleStates->InterfaceVersion;
   if ( result )
   {
     if ( *result == 1 )
     {
-      *(_BYTE *)(a1 + 33669) = 1;
+      a1->PowerState.IdlePolicy.ForceLightIdle = 1;
     }
   }
   return result;

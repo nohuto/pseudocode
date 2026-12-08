@@ -111,7 +111,7 @@ LABEL_8:
         goto LABEL_14;
       }
     }
-    LdrpFreeUnicodeString(v2 + 72);
+    LdrpFreeUnicodeString((UNICODE_STRING *)(v2 + 72));
     v10 = String1;
     *(UNICODE_STRING *)(v2 + 72) = v14;
     *(UNICODE_STRING *)(v2 + 88) = v10;
@@ -150,7 +150,7 @@ LABEL_14:
   *(_DWORD *)&v18.Length = 0x1000000;
   v18.Buffer = v19;
   v19[0] = 0;
-  LdrpFreeUnicodeString((__int64)&v14);
+  LdrpFreeUnicodeString(&v14);
   if ( v21 )
   {
     RtlReleasePath(Path[0]);

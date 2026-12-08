@@ -64,7 +64,7 @@ _QWORD *__fastcall EtwpNotifyDisallowedGuidChange(_DWORD *a1, __int64 a2, int a3
   __m256i *v49; // [rsp+C8h] [rbp+20h]
 
   v41 = 0LL;
-  result = EtwpFindGuidEntryByGuid(*(_QWORD *)(a2 + 1360), a1, 0);
+  result = EtwpFindGuidEntryByGuid(*(_QWORD *)(a2 + 1360), (GUID *)a1, 0);
   v45 = result;
   v7 = result;
   if ( result )

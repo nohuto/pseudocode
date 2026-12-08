@@ -44,8 +44,8 @@
  *     ProbeForRead_0
  */
 
-__int64 __fastcall RtlReadULongFromUser(unsigned int *a1)
+__int64 __fastcall RtlReadULongFromUser(D3DKMT_OFFER_FLAGS *a1)
 {
   ProbeForRead_0(a1, 4uLL, 1u);
-  return *a1;
+  return a1->Value;
 }

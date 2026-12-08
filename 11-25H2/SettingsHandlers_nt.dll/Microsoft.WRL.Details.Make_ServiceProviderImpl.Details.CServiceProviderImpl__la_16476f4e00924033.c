@@ -15,28 +15,28 @@ _QWORD *__fastcall Microsoft::WRL::Details::Make_ServiceProviderImpl::Details::C
         __int64 *a2,
         void *a3)
 {
-  void *v5; // rax
-  _QWORD *v6; // rbx
+  RTL_SRWLOCK *v5; // rax
+  RTL_SRWLOCK *v6; // rbx
   __int64 v7; // rsi
   void *v9; // [rsp+40h] [rbp+18h] BYREF
 
   v9 = a3;
   *a1 = 0LL;
-  v5 = operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = (RTL_SRWLOCK *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
   v9 = v5;
   v6 = v5;
   if ( v5 )
   {
     v7 = *a2;
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IExtensionStateManager>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IExtensionStateManager>((__int64)v5);
-    *v6 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IServiceProvider>::`vftable';
+    v6->Ptr = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IServiceProvider>::`vftable';
     if ( Microsoft::WRL::Details::ModuleBase::module_ )
     {
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
                                                                            + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
     }
-    *v6 = off_18032A408;
-    v6[3] = v7;
+    v6->Ptr = off_18032A408;
+    v6[3].Ptr = (PVOID)v7;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v6 + 3);
     if ( *a1 )
     {

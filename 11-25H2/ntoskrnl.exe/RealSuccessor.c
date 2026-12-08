@@ -8,13 +8,13 @@
  *     <none>
  */
 
-_QWORD *__fastcall RealSuccessor(_QWORD *a1)
+_QWORD *__fastcall RealSuccessor(_RTL_BALANCED_LINKS *a1)
 {
   _QWORD *result; // rax
   _QWORD *i; // rcx
-  _QWORD *j; // rdx
+  _RTL_BALANCED_LINKS *j; // rdx
 
-  result = (_QWORD *)a1[2];
+  result = &a1->RightChild->Parent;
   if ( result )
   {
     for ( i = (_QWORD *)result[1]; i; i = (_QWORD *)i[1] )
@@ -24,14 +24,14 @@ _QWORD *__fastcall RealSuccessor(_QWORD *a1)
   }
   else
   {
-    for ( j = (_QWORD *)*a1; (_QWORD *)j[2] == a1; j = (_QWORD *)*j )
+    for ( j = a1->Parent; j->RightChild == a1; j = j->Parent )
     {
       a1 = j;
     }
     result = 0LL;
-    if ( (_QWORD *)j[1] == a1 )
+    if ( j->LeftChild == a1 )
     {
-      return j;
+      return &j->Parent;
     }
   }
   return result;

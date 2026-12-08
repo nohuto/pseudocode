@@ -78,7 +78,7 @@ void __fastcall TouchEdgeGripperWindow::StartDismissAnimation(
          &v19,
          &v18,
          (unsigned int *)&v15);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, v8);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 19, v8);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   v17 = 0LL;
   v9 = 0LL;

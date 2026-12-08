@@ -85,7 +85,7 @@ __int64 __fastcall TlShimDiscoverPhysicalNexthopInterface(__int64 a1, __int16 a2
       return (unsigned int)-1073741822;
   }
   LockState.OldIrql = 0;
-  v28 = WfpQueryRealNextHopInterface(v11, (__int64)v12, v10, (__int64 *)&Context, &LockState);
+  v28 = WfpQueryRealNextHopInterface(v11, v12, v10, (__int64 *)&Context, &LockState);
   if ( v28 == -1073741275 )
   {
     v14 = -1073741790;

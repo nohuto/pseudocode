@@ -19,9 +19,9 @@ char __fastcall MiProcessWsInSwapFault(__int64 a1, ULONG_PTR a2, unsigned __int6
   __int64 v9; // rcx
   __int64 PteShadow; // rax
   char result; // al
-  unsigned int v12; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+68h] [rbp+10h] BYREF
 
-  v12 = 0;
+  v12.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 24), 0x3FuLL) )
   {
     do

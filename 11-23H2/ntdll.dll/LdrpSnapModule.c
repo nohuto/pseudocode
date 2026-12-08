@@ -746,7 +746,7 @@ LABEL_97:
         v4 = 0LL;
         v35 = 0;
         v74 = *(_QWORD *)(v50 + 48);
-        if ( !qword_18019C3C8 || (dword_18019C3AC & 1) != 0 )
+        if ( !unk_18019C3C8 || (unk_18019C3AC & 1) != 0 )
         {
           goto LABEL_105;
         }

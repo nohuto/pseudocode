@@ -14,16 +14,16 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall lambda_fc741a4743938d06b405cea5fdae9784_::operator()(HANDLE *a1)
 {
-  __int64 v2; // rdi
+  HANDLE v2; // rdi
   _QWORD *v3; // rax
   _QWORD *v4; // rbx
-  _QWORD *v6; // [rsp+30h] [rbp+8h] BYREF
+  HANDLE v6; // [rsp+30h] [rbp+8h] BYREF
 
   if ( WaitForSingleObject(a1[1], 0x1B7740u) == 258 )
   {
     CAppManagerTelemetry::RotationManagerSuppressionTimeout();
   }
-  v2 = (__int64)*a1;
+  v2 = *a1;
   v6 = *a1;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v6);
   v3 = operator new(24LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -47,7 +47,7 @@ __int64 __fastcall lambda_fc741a4743938d06b405cea5fdae9784_::operator()(HANDLE *
   v6 = v4;
   if ( v2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    (*(void (__fastcall **)(HANDLE))(*(_QWORD *)v2 + 16LL))(v2);
   }
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   if ( !v4

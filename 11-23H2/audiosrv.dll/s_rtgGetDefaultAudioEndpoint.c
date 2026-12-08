@@ -90,7 +90,7 @@ __int64 __fastcall s_rtgGetDefaultAudioEndpoint(__int64 a1, int a2, int a3, _QWO
   v51 = 0LL;
   if ( (unsigned int)v11 >= 0x3E8 )
   {
-    ThreadpoolTimer = CreateThreadpoolTimer(CWatchdogTimer<1>::TimerCallback, pv, 0LL);
+    ThreadpoolTimer = CreateThreadpoolTimer((PTP_TIMER_CALLBACK)CWatchdogTimer<1>::TimerCallback, pv, 0LL);
     pv[0] = ThreadpoolTimer;
     if ( ThreadpoolTimer )
     {

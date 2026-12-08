@@ -81,5 +81,5 @@ __int64 __fastcall PopSnapSystemIdleContext(_QWORD *a1, unsigned int *a2)
     }
     while ( v11 );
   }
-  return PopReleaseRwLock(&PopSystemIdleLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
 }

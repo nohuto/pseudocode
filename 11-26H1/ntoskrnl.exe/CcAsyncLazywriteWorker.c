@@ -26,7 +26,7 @@ void __fastcall CcAsyncLazywriteWorker(__int64 a1)
   __int64 v3; // r12
   __int64 v4; // r15
   unsigned __int8 CurrentIrql; // r14
-  _QWORD *v6; // rdx
+  struct _KLOCK_ENTRY *v6; // rdx
   char v7; // si
   __int64 v8; // r9
   __int64 v9; // r10
@@ -87,7 +87,7 @@ LABEL_3:
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v3 + 832), (__int64)&LockHandle);
+    v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v3 + 832), (__int64)&LockHandle);
     if ( v6 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v6);

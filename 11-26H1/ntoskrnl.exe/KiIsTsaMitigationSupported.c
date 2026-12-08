@@ -8,11 +8,11 @@
  *     SpcIsHyperVCr3RspErrataPresent
  */
 
-_BOOL8 __fastcall KiIsTsaMitigationSupported(__int64 a1)
+_BOOL8 __fastcall KiIsTsaMitigationSupported(struct _KPRCB *a1)
 {
   unsigned int i; // ecx
 
-  if ( !SpcIsHyperVCr3RspErrataPresent(a1) )
+  if ( !SpcIsHyperVCr3RspErrataPresent((__int64)a1) )
   {
     if ( _bittest64((const signed __int64 *)&KeFeatureBits2, 0x2Cu) )
     {
@@ -22,9 +22,9 @@ _BOOL8 __fastcall KiIsTsaMitigationSupported(__int64 a1)
     {
       for ( i = 0; i < 0xF; ++i )
       {
-        if ( *((_DWORD *)&KiVerwClearErrataVersions + 4 * i) == *(_DWORD *)(a1 + 1928) )
+        if ( *((_DWORD *)&KiVerwClearErrataVersions + 4 * i) == a1->ProcessorSignature )
         {
-          return *(_QWORD *)(a1 + 36968) >= *((_QWORD *)&KiVerwClearErrataVersions + 2 * i + 1);
+          return a1->UpdateSignature.QuadPart >= *((_QWORD *)&KiVerwClearErrataVersions + 2 * i + 1);
         }
       }
     }

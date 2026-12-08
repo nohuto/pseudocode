@@ -20,9 +20,9 @@ __int64 __fastcall CMultitaskingViewTaskCallback__lambda_017e4516d3db66192a06ba5
   *(_DWORD *)(a1 + 48) = *(_DWORD *)a2;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 56),
-    *(_QWORD *)(a2 + 8));
+    *(struct IInspectable **)(a2 + 8));
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-    (__int64 *)(a1 + 64),
+    (HSTRING_HEADER *)(a1 + 64),
     (__int64 *)(a2 + 16));
   std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>((_QWORD *)(a1 + 72), (_QWORD *)(a2 + 24));
   tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(

@@ -165,7 +165,7 @@ __int64 __fastcall CDefFolderMenu::QueryContextMenu(
   LODWORD(v53) = v12 & 1;
   if ( (v12 & 1) == 0 )
   {
-    SafeRelease<IViewSettings>((__int64 *)this + 12);
+    SafeRelease<IViewSettings>((IUnknown *)this + 12);
     CDefFolderMenu::_InitDropTarget((CDefFolderMenu *)((char *)this - 16));
   }
   v26 = uIDAdjust;

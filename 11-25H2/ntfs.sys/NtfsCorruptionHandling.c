@@ -54,12 +54,12 @@ __int64 __fastcall NtfsCorruptionHandling(__int64 a1, _IRP *a2)
   unsigned int Flink_high; // r9d
   __int64 v30; // rdx
   __int64 v31; // rax
-  __int64 v32; // rcx
+  char *v32; // rcx
   unsigned int v33; // r9d
   __int64 v34; // rdx
   __int64 v35; // rax
   unsigned int v36; // ecx
-  __int64 v37; // rax
+  ULONG_PTR v37; // rax
   int v39; // r9d
   __int64 v40; // rax
   unsigned __int16 v41; // cx
@@ -76,7 +76,7 @@ __int64 __fastcall NtfsCorruptionHandling(__int64 a1, _IRP *a2)
   int v52; // [rsp+84h] [rbp-54h]
   _IRP *v53; // [rsp+88h] [rbp-50h]
   __int64 v54; // [rsp+90h] [rbp-48h]
-  __int64 v56; // [rsp+F0h] [rbp+18h] BYREF
+  char *v56; // [rsp+F0h] [rbp+18h] BYREF
   ULONG v57; // [rsp+F8h] [rbp+20h] BYREF
 
   v53 = a2;
@@ -345,7 +345,7 @@ LABEL_212:
               {
                 goto LABEL_161;
               }
-              v32 = (__int64)p_ThreadListEntry + (unsigned int)v30;
+              v32 = (char *)p_ThreadListEntry + (unsigned int)v30;
               while ( 1 )
               {
                 v56 = v32;
@@ -353,24 +353,24 @@ LABEL_212:
                 {
                   break;
                 }
-                if ( *(_WORD *)v32 == 1 && !*(_DWORD *)(v32 + 4) )
+                if ( *(_WORD *)v32 == 1 && !*((_DWORD *)v32 + 1) )
                 {
-                  v27 = *(_DWORD *)(v32 + 8);
+                  v27 = *((_DWORD *)v32 + 2);
                   v52 = v27;
                   break;
                 }
                 v33 = HIDWORD(MasterIrp->ThreadListEntry.Flink);
-                v34 = (unsigned int)v32 + *(unsigned __int16 *)(v32 + 2) - (_DWORD)p_ThreadListEntry;
+                v34 = (unsigned int)v32 + *((unsigned __int16 *)v32 + 1) - (_DWORD)p_ThreadListEntry;
                 if ( v33 < (int)v34 + 4
                   || (v35 = 1LL,
                       v33 < (unsigned int)v32
-                          + *(unsigned __int16 *)(v32 + 2)
+                          + *((unsigned __int16 *)v32 + 1)
                           + *(unsigned __int16 *)((char *)&p_ThreadListEntry->Flink + v34 + 2)
                           - (_DWORD)p_ThreadListEntry) )
                 {
                   v35 = 0LL;
                 }
-                v32 = (__int64)p_ThreadListEntry + v34;
+                v32 = (char *)p_ThreadListEntry + v34;
                 if ( !v35 )
                 {
 LABEL_161:
@@ -451,8 +451,8 @@ LABEL_161:
         {
           NtfsStatusTraceAndDebugInternal(0LL, VolumeCorruptionState, 0x12791Cu);
         }
-        v25 = v56 + 24;
-        *(_DWORD *)&MasterIrp->Type = v56 + 24;
+        v25 = (_DWORD)v56 + 24;
+        *(_DWORD *)&MasterIrp->Type = (_DWORD)v56 + 24;
         if ( v25 < v24 )
         {
           v24 = v25;

@@ -14,38 +14,38 @@ __int64 __fastcall lambda_0e153ef6b42f99a28055a976238d06b8_::operator()(
         __int64 *a1,
         Windows::Internal::CResultBase *a2)
 {
-  CAddToLockScreenOperation *v4; // rax
-  CAddToLockScreenOperation *v5; // rbx
+  HSTRING_HEADER *v4; // rax
+  HSTRING_HEADER *v5; // rbx
   const WCHAR *StringRawBuffer; // rax
   __int64 v7; // rcx
   __int64 v8; // rdx
   int v9; // edi
   int v11; // [rsp+40h] [rbp+18h] BYREF
 
-  v4 = (CAddToLockScreenOperation *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
+  v4 = (HSTRING_HEADER *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
   v5 = v4;
   if ( v4 )
   {
-    *((_DWORD *)v4 + 2) = 0;
-    *(_QWORD *)v4 = &CAddToLockScreenOperation::`vftable';
-    *((_QWORD *)v4 + 2) = 0LL;
-    *((_QWORD *)v4 + 3) = 0LL;
+    *(_DWORD *)&v4->Reserved.Reserved2[8] = 0;
+    v4->Reserved.Reserved1 = &CAddToLockScreenOperation::`vftable';
+    *(_QWORD *)&v4->Reserved.Reserved2[16] = 0LL;
+    v4[1].Reserved.Reserved1 = 0LL;
     StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)(a1[1] + 8), 0LL);
     v7 = *a1;
-    *((_QWORD *)v5 + 2) = *a1;
-    v9 = _AllocString<CTCoAllocPolicy>(v7, v8, StringRawBuffer, (_QWORD *)v5 + 3);
+    *(_QWORD *)&v5->Reserved.Reserved2[16] = *a1;
+    v9 = _AllocString<CTCoAllocPolicy>(v7, v8, StringRawBuffer, v5 + 1);
     if ( v9 >= 0 )
     {
       v11 = 0;
       v9 = CAddToLockScreenOperation::SetAsAlarm(
-             v5,
+             (CAddToLockScreenOperation *)v5,
              (enum Windows::ApplicationModel::Background::AlarmAccessStatus *)&v11);
       if ( v9 >= 0 )
       {
         *((_DWORD *)a2 + 4) = v11;
       }
     }
-    CAddToLockScreenOperation::`scalar deleting destructor'((LPVOID *)v5, 1);
+    CAddToLockScreenOperation::`scalar deleting destructor'(&v5->Reserved.Reserved1, 1);
   }
   else
   {

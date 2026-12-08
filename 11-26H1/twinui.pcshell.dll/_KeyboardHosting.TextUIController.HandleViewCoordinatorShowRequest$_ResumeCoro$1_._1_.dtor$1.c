@@ -11,5 +11,5 @@ void __fastcall KeyboardHosting::TextUIController::HandleViewCoordinatorShowRequ
         __int64 a2)
 {
   *(_QWORD *)(a2 + 96) = *(_QWORD *)(a2 + 192) + 24LL;
-  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(*(_QWORD *)(a2 + 96));
+  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(*(tagRECT **)(a2 + 96));
 }

@@ -179,7 +179,7 @@ LABEL_15:
     v14 = InetResolveSetSockOptSs(
             SpinLock + 21,
             SpinLock[7],
-            (__int64)&RawInetTransport,
+            (__int64)RawInetTransport,
             v13,
             (v12 & 0x10) != 0,
             a4,

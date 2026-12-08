@@ -17,7 +17,7 @@ __int64 __fastcall CManageLibraryLocationBase::_ChangeDefaultSave(__int64 a1, __
   struct IShellItem *v10; // rdx
   int v11; // r8d
 
-  if ( !a4 && !(unsigned int)IsValidSaveLocation(a2) )
+  if ( !a4 && !(unsigned int)IsValidSaveLocation((struct IShellItem *)a2) )
   {
     return (unsigned int)-2147467259;
   }

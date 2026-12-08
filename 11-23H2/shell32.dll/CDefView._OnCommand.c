@@ -121,7 +121,7 @@ __int64 __fastcall CDefView::_OnCommand(CDefView *this, __int64 a2, const struct
   _BOOL8 v61; // r8
   struct _tagpropertykey *v62; // rdx
   __int64 v63; // r8
-  unsigned int v64; // r14d
+  _BOOL8 v64; // r14
   unsigned int v65; // r10d
   int *v66; // rcx
   __int64 v67; // rdx
@@ -194,7 +194,7 @@ __int64 __fastcall CDefView::_OnCommand(CDefView *this, __int64 a2, const struct
           }
           IUnknown_SetSite((IUnknown *)v69, 0LL);
           ((void (__fastcall *)(struct IContextMenu *))v69->lpVtbl->Release)(v69);
-          SafeRelease<IContextMenu>((__int64 *)this + 79);
+          SafeRelease<IContextMenu>((IUnknown *)this + 79);
         }
         return 0LL;
       }
@@ -224,7 +224,7 @@ __int64 __fastcall CDefView::_OnCommand(CDefView *this, __int64 a2, const struct
         v72.fMask = 0x4000000;
         CDefView::_InvokeContextMenu(this, *v8, &v72);
         IUnknown_SetSite((IUnknown *)*v8, 0LL);
-        SafeRelease<IContextMenu>((__int64 *)this + 179);
+        SafeRelease<IContextMenu>((IUnknown *)this + 179);
       }
     }
     if ( v7 > 0x7037 )

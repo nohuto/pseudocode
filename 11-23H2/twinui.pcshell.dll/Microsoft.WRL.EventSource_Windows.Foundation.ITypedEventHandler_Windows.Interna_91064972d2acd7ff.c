@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   v5 = 0LL;
   v9 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v7, (RTL_SRWLOCK *)(a1 + 8));
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v9, (volatile int *)a1);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v9, (RTL_SRWLOCK *)a1);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v7);
   if ( v9 )
   {

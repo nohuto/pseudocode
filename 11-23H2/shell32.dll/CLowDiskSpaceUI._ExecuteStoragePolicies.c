@@ -50,26 +50,25 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
   int v33; // [rsp+4Ch] [rbp-5Dh] BYREF
   unsigned int v34; // [rsp+50h] [rbp-59h] BYREF
   FILETIME FileTime2; // [rsp+58h] [rbp-51h] BYREF
-  DWORD pcbData; // [rsp+60h] [rbp-49h] BYREF
-  unsigned int v37; // [rsp+64h] [rbp-45h] BYREF
-  unsigned int v38; // [rsp+68h] [rbp-41h] BYREF
-  unsigned int v39; // [rsp+6Ch] [rbp-3Dh] BYREF
+  _FILETIME pcbData; // [rsp+60h] [rbp-49h] BYREF
+  unsigned int v37; // [rsp+68h] [rbp-41h] BYREF
+  unsigned int v38; // [rsp+6Ch] [rbp-3Dh] BYREF
   _FILETIME SystemTimeAsFileTime; // [rsp+70h] [rbp-39h] BYREF
-  unsigned int v41; // [rsp+78h] [rbp-31h] BYREF
+  unsigned int v40; // [rsp+78h] [rbp-31h] BYREF
   FILETIME FileTime1; // [rsp+80h] [rbp-29h] BYREF
-  __int64 v43; // [rsp+88h] [rbp-21h] BYREF
-  int v44; // [rsp+90h] [rbp-19h]
-  unsigned int v45; // [rsp+94h] [rbp-15h]
-  __int64 v46; // [rsp+98h] [rbp-11h]
+  __int64 v42; // [rsp+88h] [rbp-21h] BYREF
+  int v43; // [rsp+90h] [rbp-19h]
+  unsigned int v44; // [rsp+94h] [rbp-15h]
+  __int64 v45; // [rsp+98h] [rbp-11h]
   _SYSTEMTIME SystemTime; // [rsp+A0h] [rbp-9h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   v34 = 0;
   FileTime2.dwLowDateTime = 0;
   v31 = 0;
-  v39 = 0;
-  v41 = 0;
   v38 = 0;
+  v40 = 0;
+  v37 = 0;
   v8 = 0;
   v28 = 0;
   v9 = 0;
@@ -87,7 +86,7 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
   }
   *a4 = 0;
   dwLowDateTime = FileTime2.dwLowDateTime;
-  pcbData = ShouldExecuteStoragePolicies;
+  pcbData.dwLowDateTime = ShouldExecuteStoragePolicies;
   if ( ShouldExecuteStoragePolicies < 0 )
   {
     v9 = FileTime2.dwLowDateTime == 0;
@@ -96,17 +95,17 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
             HKEY_CURRENT_USER,
             L"Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
             L"OptinToastFired",
-            &v39);
+            &v38);
   FileTime2.dwLowDateTime = SHRegGetDWORD(
                               HKEY_CURRENT_USER,
                               L"Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
                               L"FirstLaunchToastFired",
-                              &v41);
+                              &v40);
   SystemTimeAsFileTime.dwLowDateTime = SHRegGetDWORD(
                                          HKEY_CURRENT_USER,
                                          L"Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
                                          L"OptOutButtonClicked",
-                                         &v38);
+                                         &v37);
   GetSystemTime(&SystemTime);
   v14 = (CLowDiskSpaceUI *)*((unsigned __int16 *)this + 33);
   if ( SystemTime.wDay != (_WORD)v14 )
@@ -122,7 +121,7 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
     if ( !FileTime2.dwLowDateTime )
     {
       FileTime2.dwLowDateTime = 0;
-      pcbData = 4;
+      pcbData.dwLowDateTime = 4;
       ValueW = RegGetValueW(
                  HKEY_LOCAL_MACHINE,
                  L"Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters",
@@ -130,7 +129,7 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
                  0x10u,
                  0LL,
                  &FileTime2,
-                 &pcbData);
+                 (LPDWORD)&pcbData);
       v18 = ValueW < 0;
       if ( ValueW > 0 )
       {
@@ -144,11 +143,11 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
         return 2147500037LL;
       }
     }
-    v45 = v34;
-    v46 = 8LL;
-    v37 = 0;
-    v43 = 24LL;
-    v44 = 0;
+    v44 = v34;
+    v45 = 8LL;
+    pcbData.dwHighDateTime = 0;
+    v42 = 24LL;
+    v43 = 0;
     GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
     _RegSetKeyValueWithSDDL(
       HKEY_CURRENT_USER,
@@ -158,8 +157,8 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
       (BYTE *)&SystemTimeAsFileTime,
       8u);
     v8 = 2;
-    pcbData = TriggerStoragePolicies((__int64)&v43);
-    StoragePolicySettings = GetStoragePolicySettings(11LL, 0LL, (__int64)&v37);
+    pcbData.dwLowDateTime = TriggerStoragePolicies((__int64)&v42);
+    StoragePolicySettings = GetStoragePolicySettings(11LL, 0LL, (__int64)&pcbData.dwHighDateTime);
     v21 = StoragePolicySettings;
     if ( StoragePolicySettings < 0 )
     {
@@ -170,13 +169,13 @@ __int64 __fastcall CLowDiskSpaceUI::_ExecuteStoragePolicies(
         (const char *)(unsigned int)StoragePolicySettings);
       return v21;
     }
-    if ( (pcbData & 0x80000000) != 0 )
+    if ( (pcbData.dwLowDateTime & 0x80000000) != 0 )
     {
       v31 = 1;
     }
     else
     {
-      if ( v45 >= v34 || v37 )
+      if ( v44 >= v34 || pcbData.dwHighDateTime )
       {
         v9 = 1;
 LABEL_25:
@@ -199,20 +198,20 @@ LABEL_25:
   {
     goto LABEL_49;
   }
-  v37 = 0;
+  pcbData.dwHighDateTime = 0;
   v8 = 3;
-  if ( (DWORD < 0 || !v39)
-    && ((FileTime2.dwLowDateTime & 0x80000000) != 0 || !v41)
+  if ( (DWORD < 0 || !v38)
+    && ((FileTime2.dwLowDateTime & 0x80000000) != 0 || !v40)
     && (SHRegGetDWORD(
           HKEY_CURRENT_USER,
           L"Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
           L"StoragePoliciesNotified",
-          &v37) < 0
-     || v37 != 1) )
+          &pcbData.dwHighDateTime) < 0
+     || pcbData.dwHighDateTime != 1) )
   {
     goto LABEL_49;
   }
-  if ( (SystemTimeAsFileTime.dwLowDateTime & 0x80000000) == 0 && v38 )
+  if ( (SystemTimeAsFileTime.dwLowDateTime & 0x80000000) == 0 && v37 )
   {
     goto LABEL_49;
   }
@@ -272,8 +271,8 @@ LABEL_49:
     goto LABEL_51;
   }
   v8 = 7;
-  pcbData = CLowDiskSpaceUI::_DoStorageSenseToast((__int64)this, 2);
-  if ( (pcbData & 0x80000000) == 0 )
+  pcbData.dwLowDateTime = CLowDiskSpaceUI::_DoStorageSenseToast((__int64)this, 2);
+  if ( (pcbData.dwLowDateTime & 0x80000000) == 0 )
   {
     GetSystemTimeAsFileTime(&FileTime2);
     _RegSetKeyValueWithSDDL(
@@ -299,11 +298,11 @@ LABEL_51:
   v30[0] = v27;
   v29 = v8;
   Shell32LoggingTelemetry::SetStoragePolicy<unsigned long &,unsigned long &,unsigned long &,unsigned long &,long &,unsigned char,unsigned char,unsigned char &>(
-    (int *)&v39,
     (int *)&v38,
+    (int *)&v37,
     &v33,
     &v32,
-    (int *)&pcbData,
+    &pcbData,
     v30,
     &v29,
     &v28);

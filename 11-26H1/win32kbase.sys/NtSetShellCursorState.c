@@ -53,7 +53,7 @@ __int64 __fastcall NtSetShellCursorState(__int64 a1, _BYTE *a2, unsigned int a3)
   __int64 v30; // r8
   __int64 MouseProcessor; // rax
   double v32; // xmm0_8
-  volatile void *Address; // [rsp+68h] [rbp+10h]
+  _BYTE *Address; // [rsp+68h] [rbp+10h]
 
   Address = a2;
   v3 = a3;
@@ -117,7 +117,7 @@ LABEL_12:
     }
     CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(v16, v15);
     ProbeForRead(Address, 16 * v3, CurrentProcessWow64Process != 0 ? 1 : 4);
-    memmove(v5, (const void *)Address, v14);
+    memmove(v5, Address, v14);
   }
   else if ( Address )
   {

@@ -27,7 +27,7 @@ __int64 __fastcall _GetHashFromConnectedSearchSuggestion(
   int v11; // eax
   unsigned int v12; // eax
   int v13; // ebx
-  void *v14; // rcx
+  LPWSTR *p_pszPath; // rcx
   __int64 *v15; // rax
   int PCSettingsCommandStringFromItem; // eax
   unsigned __int16 *v17; // rcx
@@ -42,16 +42,12 @@ __int64 __fastcall _GetHashFromConnectedSearchSuggestion(
   unsigned __int16 *v27; // [rsp+58h] [rbp-11h] BYREF
   __int64 v28; // [rsp+60h] [rbp-9h]
   __int64 v29; // [rsp+68h] [rbp-1h]
-  unsigned __int16 *v30; // [rsp+70h] [rbp+7h] BYREF
-  __int64 v31; // [rsp+78h] [rbp+Fh]
-  __int64 v32; // [rsp+80h] [rbp+17h]
-  PCWSTR pszPath[3]; // [rsp+88h] [rbp+1Fh] BYREF
-  __int64 *v34; // [rsp+E8h] [rbp+7Fh] BYREF
+  HSTRING_HEADER v30; // [rsp+70h] [rbp+7h] BYREF
+  HSTRING_HEADER pszPath; // [rsp+88h] [rbp+1Fh] BYREF
+  __int64 *v32; // [rsp+E8h] [rbp+7Fh] BYREF
 
   *a4 = 0LL;
-  v30 = 0LL;
-  v31 = 0LL;
-  v32 = 0LL;
+  memset(&v30, 0, sizeof(v30));
   lpsz = 0LL;
   *(_QWORD *)cchLength = 0LL;
   v26 = 0LL;
@@ -110,20 +106,24 @@ __int64 __fastcall _GetHashFromConnectedSearchSuggestion(
                 a1,
                 v20);
       }
-      v14 = v22;
+      p_pszPath = v22;
     }
     else
     {
-      memset(pszPath, 0, sizeof(pszPath));
+      memset(&pszPath, 0, sizeof(pszPath));
       v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-              pszPath,
+              &pszPath,
               L"shell:::{5ED4F38C-D3FF-4D61-B506-6820320AEBFE}\\%s",
               lpsz);
       if ( v13 >= 0 )
       {
-        v34 = 0LL;
-        v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>((__int64 *)&v34);
-        v13 = SHCreateItemFromParsingName(pszPath[0], 0LL, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)v15);
+        v32 = 0LL;
+        v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>((__int64 *)&v32);
+        v13 = SHCreateItemFromParsingName(
+                (PCWSTR)pszPath.Reserved.Reserved1,
+                0LL,
+                &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
+                (void **)v15);
         if ( v13 >= 0 )
         {
           v27 = 0LL;
@@ -132,7 +132,7 @@ __int64 __fastcall _GetHashFromConnectedSearchSuggestion(
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
           v28 = -1LL;
           v29 = -1LL;
-          PCSettingsCommandStringFromItem = GetPCSettingsCommandStringFromItem(0, v34, &v27);
+          PCSettingsCommandStringFromItem = GetPCSettingsCommandStringFromItem(0, v32, &v27);
           v17 = L"PC Setting";
           if ( PCSettingsCommandStringFromItem >= 0 )
           {
@@ -145,9 +145,9 @@ __int64 __fastcall _GetHashFromConnectedSearchSuggestion(
                   v18);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
         }
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v34);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v32);
       }
-      v14 = pszPath;
+      p_pszPath = (LPWSTR *)&pszPath;
     }
   }
   else
@@ -182,16 +182,14 @@ __int64 __fastcall _GetHashFromConnectedSearchSuggestion(
               v9);
     }
     v13 = v11;
-    v14 = &v27;
+    p_pszPath = &v27;
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v14);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)p_pszPath);
 LABEL_20:
   if ( v13 >= 0 )
   {
-    *a4 = v30;
-    v30 = 0LL;
-    v32 = 0LL;
-    v31 = 0LL;
+    *a4 = (unsigned __int16 *)v30.Reserved.Reserved1;
+    memset(&v30, 0, sizeof(v30));
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpsz);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);

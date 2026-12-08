@@ -35,7 +35,7 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
   char v9; // r15
   struct _KPRCB *CurrentPrcb; // rbx
   _QWORD *v11; // r14
-  ULONG_PTR CurrentThread; // r14
+  struct _KTHREAD *CurrentThread; // r14
   __int64 NextThread; // r13
   struct _KPRCB *v14; // rcx
   signed __int32 *v15; // r8
@@ -95,13 +95,13 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
   char v69; // r12
   struct _KPRCB *v70; // r14
   _QWORD *v71; // r15
-  ULONG_PTR v72; // r13
+  struct _KTHREAD *v72; // r13
   __int64 v73; // r12
   struct _KPRCB *v74; // rcx
   signed __int32 *v75; // r8
   signed __int32 v76; // eax
   signed __int32 v77; // ett
-  char v78; // al
+  unsigned __int8 v78; // al
   unsigned __int8 v79; // r14
   unsigned int v80; // r8d
   unsigned __int8 v81; // al
@@ -180,24 +180,24 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
             }
             if ( (v31 & 0xF) == 0 )
             {
-              KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
             }
           }
           while ( v32 );
         }
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
         v98 = 0LL;
         if ( CurrentIrql < 2u )
         {
-          CurrentThread = (ULONG_PTR)CurrentPrcb->CurrentThread;
+          CurrentThread = CurrentPrcb->CurrentThread;
           if ( CurrentPrcb->NextThread )
           {
-            KiAbProcessContextSwitch((__int64)CurrentPrcb->CurrentThread, 0);
+            KiAbProcessContextSwitch(CurrentPrcb->CurrentThread, 0);
             KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v98);
             NextThread = (__int64)CurrentPrcb->NextThread;
             CurrentPrcb->NextThread = 0LL;
             _disable();
-            KiEndThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL);
+            KiEndThreadCycleAccumulation(CurrentPrcb, (__int64)CurrentThread, 0LL);
             v33 = KeGetCurrentPrcb();
             v34 = (signed __int32 *)v33->SchedulerAssist;
             if ( v34 )
@@ -227,7 +227,7 @@ void __fastcall KeSetThreadSchedulerAssist(ULONG_PTR BugCheckParameter1, __int64
             goto LABEL_37;
           }
 LABEL_38:
-          v20 = (*(_DWORD *)(CurrentThread + 116) & 0x40) == 0;
+          v20 = (CurrentThread->MiscFlags & 0x40) == 0;
           goto LABEL_39;
         }
       }
@@ -285,24 +285,24 @@ LABEL_38:
             }
             if ( (v9 & 0xF) == 0 )
             {
-              KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
             }
           }
           while ( v11 );
         }
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
         v97 = 0LL;
         if ( CurrentIrql < 2u )
         {
-          CurrentThread = (ULONG_PTR)CurrentPrcb->CurrentThread;
+          CurrentThread = CurrentPrcb->CurrentThread;
           if ( CurrentPrcb->NextThread )
           {
-            KiAbProcessContextSwitch((__int64)CurrentPrcb->CurrentThread, 0);
+            KiAbProcessContextSwitch(CurrentPrcb->CurrentThread, 0);
             KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v97);
             NextThread = (__int64)CurrentPrcb->NextThread;
             CurrentPrcb->NextThread = 0LL;
             _disable();
-            KiEndThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL);
+            KiEndThreadCycleAccumulation(CurrentPrcb, (__int64)CurrentThread, 0LL);
             v14 = KeGetCurrentPrcb();
             v15 = (signed __int32 *)v14->SchedulerAssist;
             if ( v15 )
@@ -331,11 +331,11 @@ LABEL_38:
             v18 = &v97;
 LABEL_37:
             *(_BYTE *)(NextThread + 388) = 2;
-            *(_BYTE *)(CurrentThread + 390) = CurrentIrql;
-            *(_BYTE *)(CurrentThread + 643) = 32;
+            CurrentThread->WaitIrql = CurrentIrql;
+            CurrentThread->WaitReason = 32;
             KiQueueReadyThread(CurrentPrcb, v18, CurrentThread);
             LOBYTE(v19) = CurrentIrql;
-            v20 = (unsigned __int8)KiSwapContext(CurrentThread, NextThread, v19) == 0;
+            v20 = (unsigned __int8)KiSwapContext((__int64)CurrentThread, NextThread, v19) == 0;
 LABEL_39:
             if ( !v20 )
             {
@@ -355,7 +355,7 @@ LABEL_39:
                 }
               }
               __writecr8(1uLL);
-              *(_DWORD *)(CurrentThread + 116) &= ~0x40u;
+              CurrentThread->MiscFlags &= ~0x40u;
               KiDeliverApc(0, 0LL, 0LL);
             }
             if ( (_DWORD)KiIrqlFlags )
@@ -420,12 +420,12 @@ LABEL_115:
     v101 = v41;
     if ( v41 >= 7
       || (*(_BYTE *)(BugCheckParameter1 + 1122) = v41,
-          KiCheckAssistDataForBamQosLevelOverride(BugCheckParameter1, &v101),
+          KiCheckAssistDataForBamQosLevelOverride((struct _KTHREAD *)BugCheckParameter1, &v101),
           v101 == (unsigned __int8)*(_DWORD *)(BugCheckParameter1 + 512)) )
     {
 LABEL_107:
       *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-      KeCheckAndApplyBamQos((__int64)v40, BugCheckParameter1, a3, (__int64)a4);
+      KeCheckAndApplyBamQos(v40, BugCheckParameter1, a3, (__int64)a4);
       if ( (_DWORD)KiIrqlFlags )
       {
         v47 = KeGetCurrentIrql();
@@ -446,7 +446,7 @@ LABEL_107:
       goto LABEL_115;
     }
     KiAcquirePrcbLocksForIsolationUnit((__int64)v40, 0, &v92);
-    KiSetThreadQosLevelUnsafe(BugCheckParameter1, v101);
+    KiSetThreadQosLevelUnsafe((struct _KTHREAD *)BugCheckParameter1, v101);
     if ( !v40->NextThread )
     {
       v42 = *(_DWORD *)(BugCheckParameter1 + 120) >> 1;
@@ -612,12 +612,12 @@ LABEL_162:
                 }
                 if ( (v69 & 0xF) == 0 )
                 {
-                  KiFlushSoftwareInterruptBatch((__int64)&v70->DeferredDispatchInterrupts);
+                  KiFlushSoftwareInterruptBatch(&v70->DeferredDispatchInterrupts);
                 }
               }
               while ( v71 );
             }
-            KiFlushSoftwareInterruptBatch((__int64)&v70->DeferredDispatchInterrupts);
+            KiFlushSoftwareInterruptBatch(&v70->DeferredDispatchInterrupts);
             v99 = 0LL;
             if ( (unsigned __int8)v102 >= 2u )
             {
@@ -628,15 +628,15 @@ LABEL_162:
             }
             else
             {
-              v72 = (ULONG_PTR)v70->CurrentThread;
+              v72 = v70->CurrentThread;
               if ( v70->NextThread )
               {
-                KiAbProcessContextSwitch((__int64)v70->CurrentThread, 0);
+                KiAbProcessContextSwitch(v70->CurrentThread, 0);
                 KiAcquirePrcbLocksForIsolationUnit((__int64)v70, 0, &v99);
                 v73 = (__int64)v70->NextThread;
                 v70->NextThread = 0LL;
                 _disable();
-                KiEndThreadCycleAccumulation((__int64)v70, v72, 0LL);
+                KiEndThreadCycleAccumulation(v70, (__int64)v72, 0LL);
                 v74 = KeGetCurrentPrcb();
                 v75 = (signed __int32 *)v74->SchedulerAssist;
                 if ( v75 )
@@ -664,12 +664,12 @@ LABEL_162:
                 }
                 v78 = v102;
                 *(_BYTE *)(v73 + 388) = 2;
-                *(_BYTE *)(v72 + 390) = v78;
-                *(_BYTE *)(v72 + 643) = 32;
+                v72->WaitIrql = v78;
+                v72->WaitReason = 32;
                 KiQueueReadyThread(v70, &v99, v72);
                 v79 = v102;
                 LOBYTE(v80) = v102;
-                if ( (unsigned __int8)KiSwapContext(v72, v73, v80) )
+                if ( (unsigned __int8)KiSwapContext((__int64)v72, v73, v80) )
                 {
                   if ( (_DWORD)KiIrqlFlags )
                   {
@@ -687,13 +687,13 @@ LABEL_162:
                     }
                   }
                   __writecr8(1uLL);
-                  *(_DWORD *)(v72 + 116) &= ~0x40u;
+                  v72->MiscFlags &= ~0x40u;
                   KiDeliverApc(0, 0LL, 0LL);
                 }
               }
               else
               {
-                if ( (*(_DWORD *)(v72 + 116) & 0x40) != 0 )
+                if ( (v72->MiscFlags & 0x40) != 0 )
                 {
                   if ( (_DWORD)KiIrqlFlags )
                   {
@@ -711,7 +711,7 @@ LABEL_162:
                     }
                   }
                   __writecr8(1uLL);
-                  *(_DWORD *)(v72 + 116) &= ~0x40u;
+                  v72->MiscFlags &= ~0x40u;
                   KiDeliverApc(0, 0LL, 0LL);
                 }
                 v79 = v102;

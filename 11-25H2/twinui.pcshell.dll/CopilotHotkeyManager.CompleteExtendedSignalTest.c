@@ -16,12 +16,12 @@
 
 void __fastcall CopilotHotkeyManager::CompleteExtendedSignalTest(CopilotHotkeyManager *this)
 {
-  __int64 *v2; // rbx
+  IUnknown *v2; // rbx
   volatile signed __int32 *v3; // [rsp+30h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID63706612>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID63706612>::GetImpl'::`2'::impl);
-  v2 = (__int64 *)((char *)this + 568);
-  if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool(v2) )
+  v2 = (IUnknown *)((char *)this + 568);
+  if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)v2) )
   {
     tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(v2);
     wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)v2);

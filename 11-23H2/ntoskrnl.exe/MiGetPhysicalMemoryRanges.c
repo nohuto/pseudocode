@@ -42,13 +42,13 @@ _QWORD *__fastcall MiGetPhysicalMemoryRanges(__int64 a1, char a2)
   if ( (a2 & 1) != 0 || (unsigned __int16 *)a1 != MiSystemPartition )
   {
     v19 = 1;
-    MiLockDynamicMemoryShared(a1, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared(a1, CurrentThread);
     if ( (unsigned __int16 *)a1 != MiSystemPartition )
     {
       while ( *(_QWORD *)(a1 + 17040) && !*(_QWORD *)(a1 + 96) )
       {
-        MiUnlockDynamicMemoryShared(a1, (__int64)CurrentThread);
-        MiLockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared(a1, CurrentThread);
+        MiLockDynamicMemoryExclusive(a1, CurrentThread);
         if ( *(_QWORD *)(a1 + 17040) )
         {
           if ( !*(_QWORD *)(a1 + 96) )
@@ -57,12 +57,12 @@ _QWORD *__fastcall MiGetPhysicalMemoryRanges(__int64 a1, char a2)
           }
           if ( *(_QWORD *)(a1 + 17040) && !*(_QWORD *)(a1 + 96) )
           {
-            MiUnlockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+            MiUnlockDynamicMemoryExclusive(a1, CurrentThread);
             return 0LL;
           }
         }
-        MiUnlockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
-        MiLockDynamicMemoryShared(a1, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryExclusive(a1, CurrentThread);
+        MiLockDynamicMemoryShared(a1, CurrentThread);
       }
     }
   }
@@ -114,7 +114,7 @@ _QWORD *__fastcall MiGetPhysicalMemoryRanges(__int64 a1, char a2)
   }
   if ( v19 )
   {
-    MiUnlockDynamicMemoryShared(a1, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared(a1, CurrentThread);
   }
   if ( v8 )
   {

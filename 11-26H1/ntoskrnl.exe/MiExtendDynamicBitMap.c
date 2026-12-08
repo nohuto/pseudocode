@@ -64,7 +64,7 @@ __int64 __fastcall MiExtendDynamicBitMap(__int64 a1, unsigned __int64 *a2, __int
         }
         _InterlockedAdd64((volatile signed __int64 *)(a1 + 40), v10);
       }
-      RtlClearBitsEx((__int64)a2, v11, v10);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)a2, v11, v10);
       if ( *a2 == v8 )
       {
         if ( (unsigned int)MiSystemVaPreserveGuardPage(a1, a4) )

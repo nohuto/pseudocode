@@ -25,7 +25,7 @@ __int64 __fastcall SymCryptTwistedEdwardsAdd(__int64 a1, __int64 a2, __int64 a3,
   __int64 v19; // rbp
   __int64 v20; // rdi
   __int64 v21; // rsi
-  _DWORD *v23; // [rsp+30h] [rbp-D8h]
+  _KTIMER *v23; // [rsp+30h] [rbp-D8h]
   __int64 v26; // [rsp+58h] [rbp-B0h]
   __int64 v27; // [rsp+60h] [rbp-A8h]
   _QWORD v28[4]; // [rsp+80h] [rbp-88h] BYREF
@@ -35,7 +35,7 @@ __int64 __fastcall SymCryptTwistedEdwardsAdd(__int64 a1, __int64 a2, __int64 a3,
 
   memset_0(v28, 0, 0x40uLL);
   v10 = *(_QWORD *)(a1 + 616);
-  v23 = (_DWORD *)v10;
+  v23 = (_KTIMER *)v10;
   v11 = (unsigned int)SymCryptSizeofModElementFromModulus(v10);
   for ( i = 0LL; i != 8; ++i )
   {

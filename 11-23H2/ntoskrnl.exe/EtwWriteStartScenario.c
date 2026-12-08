@@ -48,7 +48,7 @@ __int64 __fastcall EtwWriteStartScenario(
               ProviderIdFromHandle >= 0) )
         {
           ProviderIdFromHandle = EtwWrite((REGHANDLE)RegHandle, EventDescriptor, OutputBuffer, UserDataCount, UserData);
-          WdipStartEndScenario(&v12, OutputBuffer, (__int16 *)EventDescriptor, 10);
+          WdipStartEndScenario(&v12, OutputBuffer, EventDescriptor, 10);
         }
       }
     }

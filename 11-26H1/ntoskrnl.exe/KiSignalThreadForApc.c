@@ -21,13 +21,13 @@
  *     KiSignalThread
  */
 
-void __fastcall KiSignalThreadForApc(__int64 a1, __int64 a2, char a3, char a4)
+void __fastcall KiSignalThreadForApc(struct _KPRCB *a1, __int64 a2, char a3, char a4)
 {
-  __int64 v4; // rbx
+  _KTHREAD *v4; // rbx
   char v5; // al
-  int v6; // eax
-  char v7; // al
-  char v8; // dl
+  LONG SpareLong; // eax
+  volatile unsigned __int8 State; // al
+  _KWAIT_STATUS_REGISTER v8; // dl
   int v9; // ecx
   bool v10; // al
   __int64 v11; // r8
@@ -37,18 +37,18 @@ void __fastcall KiSignalThreadForApc(__int64 a1, __int64 a2, char a3, char a4)
   int v15; // [rsp+20h] [rbp-28h] BYREF
   __int128 v16; // [rsp+24h] [rbp-24h]
 
-  v4 = *(_QWORD *)(a2 + 8);
-  if ( *(char *)(a2 + 80) == *(unsigned __int8 *)(v4 + 586) )
+  v4 = *(_KTHREAD **)(a2 + 8);
+  if ( *(char *)(a2 + 80) == v4->ApcStateIndex )
   {
     v5 = *(_BYTE *)(a2 + 81);
-    if ( v4 == *(_QWORD *)(a1 + 8) )
+    if ( v4 == a1->CurrentThread )
     {
       if ( !v5 )
       {
-        v6 = *(_DWORD *)(v4 + 484);
-        if ( !v6 || !*(_QWORD *)(a2 + 48) && !HIWORD(v6) )
+        SpareLong = v4->WaitBlock[3].SpareLong;
+        if ( !SpareLong || !*(_QWORD *)(a2 + 48) && !HIWORD(SpareLong) )
         {
-          *(_BYTE *)(v4 + 193) = 1;
+          v4->ApcState.KernelApcPending = 1;
           if ( a3 )
           {
             v16 = 0LL;
@@ -72,35 +72,35 @@ void __fastcall KiSignalThreadForApc(__int64 a1, __int64 a2, char a3, char a4)
           }
           else
           {
-            *(_DWORD *)(v4 + 116) |= 0x40u;
+            v4->MiscFlags |= 0x40u;
           }
         }
       }
     }
     else if ( v5 )
     {
-      if ( (a4 & 1) == 0 && *(_BYTE *)(v4 + 388) == 5 && *(_BYTE *)(v4 + 391) == 1 )
+      if ( (a4 & 1) == 0 && v4->WaitBlockFill6[68] == 5 && v4->WaitMode == 1 )
       {
-        v8 = *(_BYTE *)(v4 + 112);
-        if ( (unsigned __int8)((v8 & 7) - 3) > 1u
-          && ((*(_DWORD *)(v4 + 116) & 0x10) != 0 || (*(_BYTE *)(v4 + 194) & 2) != 0) )
+        v8.Flags = (unsigned __int8)v4->WaitRegister;
+        if ( (unsigned __int8)((v8.Flags & 7) - 3) > 1u
+          && ((v4->MiscFlags & 0x10) != 0 || (v4->ApcState.UserApcPendingAll & 2) != 0) )
         {
-          *(_BYTE *)(v4 + 112) = v8 | 0x40;
-          if ( KiSignalThread(a1, v4, 192LL, 0LL) )
+          v4->WaitRegister.Flags = v8.Flags | 0x40;
+          if ( KiSignalThread((__int64)a1, (__int64)v4, 192LL, 0LL) )
           {
-            *(_BYTE *)(v4 + 194) |= 2u;
+            v4->ApcState.UserApcPendingAll |= 2u;
           }
         }
       }
     }
     else
     {
-      *(_BYTE *)(v4 + 193) = 1;
+      v4->ApcState.KernelApcPending = 1;
       _InterlockedOr(v14, 0);
-      v7 = *(_BYTE *)(v4 + 388);
-      if ( v7 == 2 )
+      State = v4->State;
+      if ( State == 2 )
       {
-        v9 = *(_DWORD *)(v4 + 536) & 0x7FFFFFFF;
+        v9 = v4->NextProcessor & 0x7FFFFFFF;
         if ( (a4 & 2) != 0 )
         {
           KiRequestApcInterruptSynchronously(v9);
@@ -115,13 +115,13 @@ void __fastcall KiSignalThreadForApc(__int64 a1, __int64 a2, char a3, char a4)
         }
       }
       else if ( (a4 & 1) == 0
-             && v7 == 5
-             && !*(_BYTE *)(v4 + 390)
-             && !*(_WORD *)(v4 + 486)
-             && (!*(_QWORD *)(a2 + 48) || !*(_WORD *)(v4 + 484) && !*(_BYTE *)(v4 + 192)) )
+             && State == 5
+             && !v4->WaitIrql
+             && !v4->SpecialApcDisable
+             && (!*(_QWORD *)(a2 + 48) || !v4->KernelApcDisable && !v4->ApcState.InProgressFlags) )
       {
-        KiSignalThread(a1, v4, 256LL, 0LL);
-        *(_BYTE *)(v4 + 112) |= 0x20u;
+        KiSignalThread((__int64)a1, (__int64)v4, 256LL, 0LL);
+        v4->WaitRegister.Flags |= 0x20u;
       }
     }
   }

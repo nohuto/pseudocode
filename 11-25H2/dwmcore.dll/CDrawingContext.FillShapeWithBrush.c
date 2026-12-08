@@ -28,7 +28,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
         const struct CShape *a2,
         struct ID2D1Brush *a3)
 {
-  __int64 (__fastcall *v4)(CPathSegmentsShape *, const struct CMILMatrix *, struct ID2D1Geometry **); // rax
+  __int64 (__fastcall *v4)(CRoundedRectangleShape *__hidden, const struct CMILMatrix *, struct ID2D1Geometry **); // rax
   signed __int32 v5; // r12d
   CDrawingContext *v6; // rbx
   signed __int32 D2DGeometry; // eax
@@ -99,7 +99,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
   _QWORD *v75; // [rsp+168h] [rbp+60h]
   __int64 v76; // [rsp+170h] [rbp+68h]
 
-  v4 = *(__int64 (__fastcall **)(CPathSegmentsShape *, const struct CMILMatrix *, struct ID2D1Geometry **))(*(_QWORD *)a2 + 24LL);
+  v4 = *(__int64 (__fastcall **)(CRoundedRectangleShape *__hidden, const struct CMILMatrix *, struct ID2D1Geometry **))(*(_QWORD *)a2 + 24LL);
   v5 = 0;
   v6 = 0LL;
   v47 = 0LL;
@@ -232,7 +232,7 @@ LABEL_6:
     v70 = &v49;
     v71 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_DRAWEVENT_Start,
       v24,
       3u,
@@ -263,7 +263,7 @@ LABEL_6:
     *(_DWORD *)(v19 + 408) = v20;
   }
   v57 = v55;
-  v27 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT);
+  v27 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT);
   v28 = v54[1];
   if ( !v27 )
   {
@@ -291,7 +291,7 @@ LABEL_6:
       v64 = 4LL;
       v66 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT,
         v35,
         5u,
@@ -321,7 +321,7 @@ LABEL_20:
       v75 = &v54[1];
       v76 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         (const EVENT_DESCRIPTOR *)"3",
         v38,
         3u,

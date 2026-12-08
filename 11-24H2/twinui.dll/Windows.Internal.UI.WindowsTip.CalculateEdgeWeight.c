@@ -12,20 +12,20 @@
  */
 
 __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
-        __int64 a1,
-        __int64 a2,
+        struct IUIAutomation *a1,
+        struct IUIAutomationElement *a2,
         __int64 a3,
         int a4,
         tagRECT *lprcDst)
 {
-  __int64 v7; // rdi
+  struct IUIAutomationElement *v7; // rdi
   int v9; // eax
   unsigned int v10; // ebx
-  __int64 (__fastcall *v11)(__int64, __int64 *); // rbx
+  HRESULT (__stdcall *get_ControlViewWalker)(IUIAutomation *, IUIAutomationTreeWalker **); // rbx
   int v12; // eax
   float v13; // xmm6_4
   __int64 v14; // rbx
-  int (__fastcall *v15)(__int64, __int64, __int64 *); // rsi
+  int (__fastcall *v15)(__int64, struct IUIAutomationElement *, __int64 *); // rsi
   int v16; // r14d
   int v17; // r14d
   int v18; // r14d
@@ -50,7 +50,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
   __int64 v38; // [rsp+38h] [rbp-51h] BYREF
   int v39; // [rsp+40h] [rbp-49h] BYREF
   __int64 v40; // [rsp+48h] [rbp-41h] BYREF
-  __int64 v41; // [rsp+50h] [rbp-39h] BYREF
+  struct IUIAutomationElement *v41; // [rsp+50h] [rbp-39h] BYREF
   RECT rcSrc; // [rsp+58h] [rbp-31h] BYREF
   RECT rc; // [rsp+68h] [rbp-21h] BYREF
   __int128 v44; // [rsp+78h] [rbp-11h] BYREF
@@ -59,16 +59,18 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
   v7 = a2;
   rcSrc = 0LL;
   v44 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)a2 + 344LL))(a2, &v44);
+  v9 = ((__int64 (__fastcall *)(struct IUIAutomationElement *, __int128 *))a2->lpVtbl->get_CurrentBoundingRectangle)(
+         a2,
+         &v44);
   v10 = v9;
   if ( v9 >= 0 )
   {
     v41 = v7;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v41);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v41);
     v40 = 0LL;
-    v11 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 112LL);
+    get_ControlViewWalker = a1->lpVtbl->get_ControlViewWalker;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
-    v12 = v11(a1, &v40);
+    v12 = ((__int64 (__fastcall *)(struct IUIAutomation *, __int64 *))get_ControlViewWalker)(a1, &v40);
     v10 = v12;
     if ( v12 >= 0 )
     {
@@ -78,7 +80,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
       while ( 1 )
       {
         v14 = v40;
-        v15 = *(int (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v40 + 24LL);
+        v15 = *(int (__fastcall **)(__int64, struct IUIAutomationElement *, __int64 *))(*(_QWORD *)v40 + 24LL);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v38);
         if ( v15(v14, v7, &v38) < 0 || !v38 )
         {
@@ -92,10 +94,14 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
           rcSrc.right += (int)(float)((float)(rc.right - DWORD2(v44)) / v13);
           rcSrc.bottom += (int)(float)((float)(rc.bottom - HIDWORD(v44)) / v13);
         }
-        Microsoft::WRL::ComPtr<IUIAutomationElement>::operator=(&v41, &v38);
+        Microsoft::WRL::ComPtr<IUIAutomationElement>::operator=((__int64 *)&v41, &v38);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v38);
         v13 = v13 * 10.0;
-        if ( (*(int (__fastcall **)(__int64, __int64, __int64, int *))(*(_QWORD *)a1 + 24LL))(a1, a3, v38, &v39) >= 0 )
+        if ( ((int (__fastcall *)(struct IUIAutomation *, __int64, __int64, int *))a1->lpVtbl->CompareElements)(
+               a1,
+               a3,
+               v38,
+               &v39) >= 0 )
         {
           if ( v39 )
           {
@@ -255,7 +261,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
         (const char *)(unsigned int)v12);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41);
   }
   else
   {

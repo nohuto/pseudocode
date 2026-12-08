@@ -76,7 +76,7 @@ LABEL_65:
   }
   RtlpSanitizeContext(ContextRecord);
   v10 = 1048587;
-  if ( (((unsigned __int64)qword_18019C3B8 >> 60) & 3) == 1 )
+  if ( ((unk_18019C3B8 >> 60) & 3) == 1 )
   {
     v10 = 1048651;
     if ( (ContextRecord->ContextFlags & 0x100040) == 0x100040
@@ -230,7 +230,7 @@ LABEL_65:
                                    (PULONG64)&HandlerData,
                                    0LL);
           HandlerData.FloatingContext[5] = v31;
-          if ( (((unsigned __int64)qword_18019C3B8 >> 12) & 3) == 1 )
+          if ( ((unk_18019C3B8 >> 12) & 3) == 1 )
           {
             if ( v31 != (struct _M128A *)HandlerData.IntegerContext[3]
               || (v20 = HandlerData.FloatingContext[0],

@@ -36,7 +36,7 @@ __int64 __fastcall CComposition::ClearCaches(CComposition *this, __int64 a2, __i
     v20 = &v18;
     v21 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_CLEAR_D2D_CACHES_Start,
       a3,
       2u,
@@ -103,7 +103,7 @@ __int64 __fastcall CComposition::ClearCaches(CComposition *this, __int64 a2, __i
     v20 = &v18;
     LODWORD(v18) = v3 != 0;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_CLEAR_D2D_CACHES_Stop,
       v16,
       2u,

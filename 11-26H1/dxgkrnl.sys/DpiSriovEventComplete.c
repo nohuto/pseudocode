@@ -6,20 +6,20 @@
  *     ?VgpuTrace@@YAXEJPEAXPEBG1ZZ
  */
 
-__int64 __fastcall DpiSriovEventComplete(__int64 a1, int a2, __int64 a3, unsigned int a4)
+__int64 __fastcall DpiSriovEventComplete(struct _DEVICE_OBJECT *a1, int a2, __int64 a3, unsigned int a4)
 {
-  void *v5; // rdi
+  PVOID DeviceExtension; // rdi
   unsigned int v8; // ebx
 
-  v5 = *(void **)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   if ( bTracingEnabled )
   {
-    VgpuTrace(1LL, 0, v5, L"DpiSriovEventComplete", 0LL);
+    VgpuTrace(1LL, 0, DeviceExtension, L"DpiSriovEventComplete", 0LL);
   }
   if ( a4 >= 4 && a3 )
   {
     v8 = 0;
-    if ( !*((_BYTE *)v5 + (a2 != 0 ? 0x20 : 0) + 5524) )
+    if ( !*((_BYTE *)DeviceExtension + (a2 != 0 ? 0x20 : 0) + 5524) )
     {
       v8 = -1073741811;
       WdLogSingleEntry1(2LL, -1073741811LL);
@@ -34,7 +34,7 @@ __int64 __fastcall DpiSriovEventComplete(__int64 a1, int a2, __int64 a3, unsigne
   }
   if ( bTracingEnabled )
   {
-    VgpuTrace(0LL, v8, v5, L"DpiSriovEventComplete", 0LL);
+    VgpuTrace(0LL, v8, DeviceExtension, L"DpiSriovEventComplete", 0LL);
   }
   return v8;
 }

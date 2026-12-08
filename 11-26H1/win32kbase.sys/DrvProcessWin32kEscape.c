@@ -36,36 +36,35 @@ __int64 __fastcall DrvProcessWin32kEscape(struct _D3DKMT_ESCAPE *a1)
   __int64 DxgkWin32kInterface; // rax
   __int64 v12; // rcx
   NTSTATUS CurrentDpiInfoFromHDC; // eax
-  __int64 v14; // rcx
-  __int64 (*v15)(void); // rax
-  __int64 (__fastcall *v16)(char *); // rax
+  __int64 (*v14)(void); // rax
+  __int64 (__fastcall *v15)(char *); // rax
+  __int64 v16; // rcx
   __int64 v17; // rcx
-  __int64 v18; // rcx
   _QWORD *UserSessionState; // rbx
-  __int64 v20; // rax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  __int64 v21; // r8
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // r8
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-48h] BYREF
-  UNICODE_STRING v27; // [rsp+40h] [rbp-38h] BYREF
-  struct _D3DKMT_ESCAPE *v28; // [rsp+80h] [rbp+8h] BYREF
-  char *v29; // [rsp+88h] [rbp+10h]
-  UINT *v30; // [rsp+90h] [rbp+18h]
+  UNICODE_STRING v26; // [rsp+40h] [rbp-38h] BYREF
+  struct _D3DKMT_ESCAPE *v27; // [rsp+80h] [rbp+8h] BYREF
+  char *v28; // [rsp+88h] [rbp+10h]
+  UINT *v29; // [rsp+90h] [rbp+18h]
 
-  v28 = a1;
+  v27 = a1;
   v2 = 0;
   v3 = 0LL;
-  v29 = 0LL;
+  v28 = 0LL;
   p_PrivateDriverDataSize = (int *)&a1->PrivateDriverDataSize;
-  v30 = &a1->PrivateDriverDataSize;
+  v29 = &a1->PrivateDriverDataSize;
   PrivateDriverDataSize = a1->PrivateDriverDataSize;
   if ( (_DWORD)PrivateDriverDataSize )
   {
     v6 = (char *)PALLOCMEM(PrivateDriverDataSize, 0x706D7447u);
     v3 = v6;
-    v29 = v6;
+    v28 = v6;
     if ( !v6 )
     {
       WdLogSingleEntry1(6LL, (unsigned int)*p_PrivateDriverDataSize);
@@ -77,36 +76,36 @@ __int64 __fastcall DrvProcessWin32kEscape(struct _D3DKMT_ESCAPE *a1)
   Type = a1->Type;
   if ( (int)Type > 1030 )
   {
-    v17 = (unsigned int)(Type - 1031);
+    v16 = (unsigned int)(Type - 1031);
     switch ( (_DWORD)Type )
     {
       case 0x407:
         if ( gbOSTestSigningEnabled
-          || (unsigned int)DxgkEngIsDwmProcess(v17)
+          || (unsigned int)DxgkEngIsDwmProcess(v16)
           || !(unsigned int)GreIsInLowBox()
-          || (LOBYTE(v28) = 0,
+          || (LOBYTE(v27) = 0,
               DestinationString = 0LL,
-              v27 = 0LL,
+              v26 = 0LL,
               RtlInitUnicodeString(&DestinationString, L"shellExperienceComposer"),
-              RtlInitUnicodeString(&v27, L"shellDisplayManagement"),
-              (int)RtlCapabilityCheckForSingleSessionSku(0LL, (__int64)&DestinationString, (__int64)&v28) >= 0)
-          && (_BYTE)v28
-          || (int)RtlCapabilityCheckForSingleSessionSku(0LL, (__int64)&v27, (__int64)&v28) >= 0 && (_BYTE)v28 )
+              RtlInitUnicodeString(&v26, L"shellDisplayManagement"),
+              (int)RtlCapabilityCheckForSingleSessionSku(0LL, (__int64)&DestinationString, (__int64)&v27) >= 0)
+          && (_BYTE)v27
+          || (int)RtlCapabilityCheckForSingleSessionSku(0LL, (__int64)&v26, (__int64)&v27) >= 0 && (_BYTE)v27 )
         {
           if ( *p_PrivateDriverDataSize == 24 )
           {
             if ( *((_DWORD *)v3 + 5) < 4u )
             {
-              UserSessionState = (_QWORD *)W32GetUserSessionState(v17, Type);
-              v20 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
+              UserSessionState = (_QWORD *)W32GetUserSessionState(v16, Type);
+              v19 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
                       UserSessionState,
                       1,
                       0,
                       (void (__fastcall *)(_QWORD, __int64))_lambda_63b61c2369133a205197eda5bd671ee7_::_lambda_invoker_cdecl_);
-              UserSessionState[2] = v20;
-              if ( v20 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v20) )
+              UserSessionState[2] = v19;
+              if ( v19 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v19) )
               {
-                DestroySharedUserCritDeferredUnlockList((__int64)(UserSessionState + 2607), v21, v22);
+                DestroySharedUserCritDeferredUnlockList((__int64)(UserSessionState + 2607), v20, v21);
                 DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2614);
                 DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2612);
               }
@@ -117,7 +116,7 @@ __int64 __fastcall DrvProcessWin32kEscape(struct _D3DKMT_ESCAPE *a1)
                 (UUID *)(v3 + 4),
                 (int *)v3);
               v2 = 0;
-              UserSessionSwitchLeaveCritWithNonPaged(v24, v23, v25);
+              UserSessionSwitchLeaveCritWithNonPaged(v23, v22, v24);
             }
             else
             {
@@ -155,7 +154,7 @@ __int64 __fastcall DrvProcessWin32kEscape(struct _D3DKMT_ESCAPE *a1)
         CurrentDpiInfoFromHDC = DrvCollectColorProfileForUser(v3, *p_PrivateDriverDataSize);
         goto LABEL_25;
     }
-    v18 = (unsigned int)(Type - 1037);
+    v17 = (unsigned int)(Type - 1037);
     if ( (_DWORD)Type == 1037 )
     {
       if ( gbOSTestSigningEnabled )
@@ -166,8 +165,8 @@ __int64 __fastcall DrvProcessWin32kEscape(struct _D3DKMT_ESCAPE *a1)
         }
         *(_QWORD *)&DestinationString.Length = 0LL;
         DestinationString.Buffer = 0LL;
-        LOBYTE(v18) = *v3;
-        DrvSetMonitorsDimState(v18, (__int128 *)&DestinationString);
+        LOBYTE(v17) = *v3;
+        DrvSetMonitorsDimState(v17, (__int128 *)&DestinationString);
         v2 = 0;
         goto LABEL_75;
       }
@@ -213,11 +212,10 @@ LABEL_38:
       {
         goto LABEL_13;
       }
-      v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable((unsigned int)(Type - 1024)) + 24);
-      v15 = *(__int64 (**)(void))(v14 + 1056);
-      if ( v15 )
+      v14 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1056LL);
+      if ( v14 )
       {
-        v2 = v15();
+        v2 = v14();
       }
       else
       {
@@ -227,13 +225,13 @@ LABEL_38:
       {
         goto LABEL_78;
       }
-      v16 = *(__int64 (__fastcall **)(char *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14) + 24) + 1064LL);
-      if ( !v16 )
+      v15 = *(__int64 (__fastcall **)(char *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 1064LL);
+      if ( !v15 )
       {
         v2 = -1073741637;
         goto LABEL_75;
       }
-      CurrentDpiInfoFromHDC = v16(v3);
+      CurrentDpiInfoFromHDC = v15(v3);
       goto LABEL_25;
     case 0x401:
       v2 = -1073741637;

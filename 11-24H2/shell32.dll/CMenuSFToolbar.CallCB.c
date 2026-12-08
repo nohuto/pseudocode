@@ -120,7 +120,7 @@ LABEL_9:
     goto LABEL_9;
   }
 LABEL_13:
-  SafeRelease<IViewSettings>((__int64 *)ppv);
+  SafeRelease<IViewSettings>((IUnknown *)ppv);
   ILFree((LPITEMIDLIST)pidl);
   ILFree(v23);
   return (unsigned int)v14;

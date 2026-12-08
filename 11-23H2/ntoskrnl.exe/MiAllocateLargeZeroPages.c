@@ -31,10 +31,10 @@
 
 __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
 {
-  char *v2; // r14
+  _DWORD *v2; // r14
   unsigned int v3; // ecx
   int v4; // edx
-  char *v5; // r8
+  _QWORD *v5; // r8
   __int64 *v6; // r15
   int v7; // r13d
   unsigned int v8; // ebp
@@ -63,7 +63,7 @@ __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
   __int64 v31; // rcx
   int v32; // [rsp+40h] [rbp-138h]
   int v33; // [rsp+44h] [rbp-134h]
-  char *v34; // [rsp+48h] [rbp-130h] BYREF
+  __int64 v34; // [rsp+48h] [rbp-130h] BYREF
   __int64 v35; // [rsp+50h] [rbp-128h] BYREF
   int v36; // [rsp+58h] [rbp-120h]
   _DWORD v37[32]; // [rsp+5Ch] [rbp-11Ch] BYREF
@@ -145,7 +145,7 @@ __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
             v20 = MiPfnBestZeroAttribute(v11, v33);
             MiChangePageAttributeContiguous(0xAAAAAAAAAAAAAAABuLL * ((v11 + 0x220000000000LL) >> 4), v15, v20, 0);
           }
-          v2 = v34;
+          v2 = (_DWORD *)v34;
           if ( v34 )
           {
 LABEL_34:
@@ -157,7 +157,7 @@ LABEL_34:
             if ( v32 )
             {
               PageChains = MiCreatePageChains(*((_QWORD *)a1 + 1), a1[8], v33);
-              v34 = PageChains;
+              v34 = (__int64)PageChains;
               v2 = PageChains;
               if ( PageChains )
               {
@@ -180,7 +180,7 @@ LABEL_23:
 LABEL_41:
               __fastfail(3u);
             }
-            v2 = v34;
+            v2 = (_DWORD *)v34;
             *(_QWORD *)v11 = v17;
             *(_QWORD *)(v11 + 8) = v18;
             *v18 = v11;
@@ -218,18 +218,12 @@ LABEL_41:
       result = *a1;
       if ( (result & 0x10) == 0 )
       {
-        v34 = v5;
+        v34 = (__int64)v5;
         MiFindLargePageMemory(a1, (unsigned __int64 *)&v34);
-        result = (__int64)v34;
-        i = 0LL;
-        if ( v34 )
+        result = v34;
+        for ( i = 0LL; result; result = *(_QWORD *)result )
         {
-          do
-          {
-            i = (unsigned __int64 *)result;
-            result = *(_QWORD *)result;
-          }
-          while ( result );
+          i = (unsigned __int64 *)result;
         }
         for ( ; i; result = MiAssemblePfnList(v31, v28, j) )
         {

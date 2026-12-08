@@ -37,13 +37,7 @@ __int64 __fastcall SearchAppDesktopExperienceView::RuntimeClassInitialize(
     TwinUI::Cortana::CCortanaWNFService::~CCortanaWNFService(v8);
     operator delete(v8);
   }
-  v9 = SearchAppDesktopExperienceView::RuntimeClassInitialize(
-         (__int64)this,
-         (__int64)a2,
-         (__int64)a3,
-         (void **)v12,
-         v7,
-         0LL);
+  v9 = SearchAppDesktopExperienceView::RuntimeClassInitialize((__int64)this, a2, (__int64)a3, (void **)v12, v7, 0LL);
   v10 = v9;
   if ( v9 >= 0 )
   {

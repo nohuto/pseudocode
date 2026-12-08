@@ -13,7 +13,7 @@
  */
 
 _QWORD *__fastcall KiGetNextTimerExpirationDueTime(
-        __int64 a1,
+        struct _KPRCB *a1,
         char a2,
         unsigned __int64 a3,
         char a4,
@@ -24,7 +24,7 @@ _QWORD *__fastcall KiGetNextTimerExpirationDueTime(
         _QWORD *a9)
 {
   char v10; // cl
-  __int64 v12; // rax
+  _KTHREAD *NextThread; // rax
   char v14; // r8
   unsigned __int64 v15; // rbx
   int v16; // edi
@@ -53,19 +53,19 @@ _QWORD *__fastcall KiGetNextTimerExpirationDueTime(
   v32 = 0LL;
   v30 = 0LL;
   v33 = 0;
-  v12 = *(_QWORD *)(a1 + 16);
+  NextThread = a1->NextThread;
   v14 = 0;
   v31 = -1LL;
   v15 = 0LL;
   v28 = 0;
-  if ( v12 )
+  if ( NextThread )
   {
     v16 = 1;
 LABEL_47:
     v10 = v33;
     goto LABEL_48;
   }
-  if ( *(_BYTE *)(a1 + 33) || KiSerializeTimerExpiration || (v16 = 2, PoSkipTickMode != 2) )
+  if ( a1->ClockOwner || KiSerializeTimerExpiration || (v16 = 2, PoSkipTickMode != 2) )
   {
     if ( a4 )
     {
@@ -78,7 +78,7 @@ LABEL_47:
     {
       v17 = 0;
       v16 = 4;
-      NextTimerDueTime = KiFindNextTimerDueTime(a1, a3, a2, &v31);
+      NextTimerDueTime = KiFindNextTimerDueTime((__int64)a1, a3, a2, &v31);
       NextWakeTimeForDeepSleep = v31;
       v15 = NextTimerDueTime;
     }
@@ -98,7 +98,7 @@ LABEL_47:
           LOWORD(v19) = v19 + 1;
         }
       }
-      else if ( (unsigned int)KeCheckProcessorAffinityEx(KiGroupSchedulingOverQuotaMask, *(_DWORD *)(a1 + 36)) )
+      else if ( (unsigned int)KeCheckProcessorAffinityEx(KiGroupSchedulingOverQuotaMask, a1->Number) )
       {
 LABEL_16:
         v20 = KiGenerationEndTick * KeMaximumIncrement;
@@ -109,7 +109,7 @@ LABEL_16:
         }
       }
     }
-    if ( *(_BYTE *)(a1 + 33) )
+    if ( a1->ClockOwner )
     {
       KiGetNextTimer2ExpirationDueTime(a4, a6, &v30, &v32, v29);
       if ( v30 < v15 )
@@ -186,7 +186,7 @@ LABEL_16:
         }
       }
     }
-    if ( !*(_BYTE *)(a1 + 33) || (LOBYTE(v20) = a5, (v26 = guard_dispatch_icall_no_overrides(v20, v19, v21, v22)) == 0) )
+    if ( !a1->ClockOwner || (LOBYTE(v20) = a5, (v26 = guard_dispatch_icall_no_overrides(v20, v19, v21, v22)) == 0) )
     {
       v14 = v28;
       goto LABEL_47;

@@ -54,7 +54,7 @@ unsigned __int64 __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigne
   __int64 v31; // r8
   int v32; // edx
   bool v33; // r9
-  __int64 v34; // rcx
+  struct _KPRCB *v34; // rcx
   char v35; // [rsp+40h] [rbp-C0h] BYREF
   char v36; // [rsp+41h] [rbp-BFh] BYREF
   char v37; // [rsp+42h] [rbp-BEh] BYREF
@@ -182,14 +182,7 @@ unsigned __int64 __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigne
     }
     else
     {
-      KiSetClockTimer(
-        (__int64)CurrentPrcb,
-        0LL,
-        -(__int64)(unsigned int)KeQuantumEndTimerIncrement,
-        KeMinimumIncrement,
-        3,
-        1,
-        0);
+      KiSetClockTimer(CurrentPrcb, 0LL, -(__int64)(unsigned int)KeQuantumEndTimerIncrement, KeMinimumIncrement, 3, 1, 0);
     }
     if ( KiIrqlFlags )
     {
@@ -203,7 +196,7 @@ unsigned __int64 __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigne
     if ( !KiSchedulerForegroundBoostDecayPolicy
       && (signed int)(CurrentPrcb->NormalPriorityReadyScanTick - SharedUserData.TickCount.LowPart) < 0 )
     {
-      if ( (unsigned int)KiShouldScanSharedReadyQueue((__int64)CurrentPrcb)
+      if ( (unsigned int)KiShouldScanSharedReadyQueue(CurrentPrcb)
         && (CurrentPrcb->SharedReadyQueue->ReadySummary & 0x300) != 0
         || KiShouldScanLocalReadyQueue(v34) && (CurrentPrcb->ReadySummary & 0x300) != 0 )
       {
@@ -227,7 +220,7 @@ unsigned __int64 __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigne
     {
       goto LABEL_14;
     }
-    result = KiCheckPreferredHeteroProcessor(CurrentThread, (__int64)CurrentPrcb, 1);
+    result = KiCheckPreferredHeteroProcessor(CurrentThread, CurrentPrcb, 1);
     if ( (_DWORD)result )
     {
       goto LABEL_14;
@@ -311,7 +304,7 @@ LABEL_14:
     {
       KiRaiseIrqlProcessIrqlFlags(v20, 15);
     }
-    KiSetClockTimer((__int64)CurrentPrcb, v13, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 4, v19, 0);
+    KiSetClockTimer(CurrentPrcb, v13, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 4, v19, 0);
     if ( KiIrqlFlags )
     {
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
@@ -366,7 +359,7 @@ LABEL_14:
   }
   if ( (signed int)(CurrentPrcb->ReadyScanTick - SharedUserData.TickCount.LowPart) < 0 )
   {
-    result = KiShouldScanSharedReadyQueue((__int64)CurrentPrcb);
+    result = KiShouldScanSharedReadyQueue(CurrentPrcb);
     if ( !(_DWORD)result || (result = CurrentPrcb->SharedReadyQueue->ReadySummary, (result & 0x7FFE) == 0) )
     {
       if ( (CurrentPrcb->ReadySummary & 0x7FFE) == 0 )

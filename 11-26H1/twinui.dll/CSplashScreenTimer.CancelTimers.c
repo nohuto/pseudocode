@@ -12,22 +12,22 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CSplashScreenTimer::CancelTimers(CSplashScreenTimer *this)
 {
-  __int64 *v2; // rbx
+  ULONGLONG Ptr; // rbx
   HWND v3; // rcx
-  __int64 *v5[3]; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-18h] BYREF
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 24,
-    v5);
-  v2 = v5[0];
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v5[0]);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v2 + 1);
+    &v5);
+  Ptr = v5.Ptr;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v5.Ptr);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(Ptr + 8));
   v3 = (HWND)*((_QWORD *)this + 11);
   if ( v3 )
   {
     DestroyWindow(v3);
     *((_QWORD *)this + 11) = 0LL;
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v5);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v5);
   return 0LL;
 }

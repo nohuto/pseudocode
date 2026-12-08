@@ -84,7 +84,7 @@ LABEL_12:
         v1 = 0LL;
         if ( (__int64 *)qword_1C00F5DB8 != &qword_1C00F5DB8 )
         {
-          while ( (int)ndisCompareGuid((__int64)(v9 + 4), (__int64)v4) <= 0 )
+          while ( (int)ndisCompareGuid((__int64)(v9 + 4), v4) <= 0 )
           {
             v9 = (__int64 *)*v9;
             if ( v9 == &qword_1C00F5DB8 )

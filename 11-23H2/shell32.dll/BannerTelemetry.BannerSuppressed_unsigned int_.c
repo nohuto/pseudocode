@@ -11,15 +11,15 @@
  *     _tlgWriteTransfer_EtwEventWriteTransfer
  */
 
-char __fastcall BannerTelemetry::BannerSuppressed<unsigned int>(int *a1)
+char __fastcall BannerTelemetry::BannerSuppressed<unsigned int>(struct tagSIZE *a1)
 {
   __int64 *v2; // rax
   _DWORD *v3; // rcx
   __int64 v4; // rcx
-  int v5; // eax
-  int v7; // [rsp+30h] [rbp-48h] BYREF
+  LONG cx; // eax
+  LONG v7; // [rsp+30h] [rbp-48h] BYREF
   _EVENT_DATA_DESCRIPTOR v8; // [rsp+38h] [rbp-40h] BYREF
-  int *v9; // [rsp+58h] [rbp-20h]
+  LONG *v9; // [rsp+58h] [rbp-20h]
   int v10; // [rsp+60h] [rbp-18h]
   int v11; // [rsp+64h] [rbp-14h]
 
@@ -32,9 +32,9 @@ char __fastcall BannerTelemetry::BannerSuppressed<unsigned int>(int *a1)
     LOBYTE(v2) = tlgKeywordOn((__int64)v3, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
-      v5 = *a1;
+      cx = a1->cx;
       v11 = 0;
-      v7 = v5;
+      v7 = cx;
       v10 = 4;
       v9 = &v7;
       LOBYTE(v2) = tlgWriteTransfer_EtwEventWriteTransfer(v4, (unsigned __int8 *)dword_180761CDE, 0LL, 0LL, 3u, &v8);

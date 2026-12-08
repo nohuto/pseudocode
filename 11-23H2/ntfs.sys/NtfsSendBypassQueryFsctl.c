@@ -47,7 +47,7 @@ __int64 __fastcall NtfsSendBypassQueryFsctl(__int64 a1, _FILE_OBJECT *a2, _WORD 
     CurrentStackLocation[-1].FileObject = a2;
     v10->UserIosb = (PIO_STATUS_BLOCK)&v18;
     v12 = v10->Tail.Overlay.CurrentStackLocation;
-    v12[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsDsmMapOrAllocationCompletionRoutine;
+    v12[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsDsmMapOrAllocationCompletionRoutine;
     v12[-1].Context = &Event;
     v12[-1].Control = -32;
     --v10->CurrentLocation;

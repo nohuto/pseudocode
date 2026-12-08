@@ -32,7 +32,7 @@ __int64 __fastcall MiCopyToCfgBitMap(
         __int64 a10)
 {
   ULONG_PTR v10; // r15
-  unsigned __int64 v11; // r14
+  char *v11; // r14
   ULONG_PTR v12; // r11
   unsigned int v13; // edx
   ULONG_PTR v14; // r10
@@ -74,22 +74,22 @@ __int64 __fastcall MiCopyToCfgBitMap(
   __int64 v51; // [rsp+120h] [rbp+20h]
   char *v52; // [rsp+128h] [rbp+28h]
   unsigned int v53; // [rsp+130h] [rbp+30h]
-  __int64 v54; // [rsp+138h] [rbp+38h]
+  unsigned __int64 v54; // [rsp+138h] [rbp+38h]
   char *v55; // [rsp+140h] [rbp+40h]
   __int64 v56; // [rsp+148h] [rbp+48h]
   ULONG_PTR BugCheckParameter2; // [rsp+150h] [rbp+50h]
   _RTL_BITMAP_EX BitMapHeader; // [rsp+158h] [rbp+58h] BYREF
   __int64 v59; // [rsp+168h] [rbp+68h]
   __int64 v60; // [rsp+170h] [rbp+70h]
-  unsigned __int64 v61; // [rsp+178h] [rbp+78h]
+  char *v61; // [rsp+178h] [rbp+78h]
   size_t v62; // [rsp+180h] [rbp+80h]
 
   v50 = a4;
   v10 = a2;
   v54 = a2;
   v60 = a1;
-  v11 = (unsigned __int64)Src;
-  v61 = (unsigned __int64)Src;
+  v11 = Src;
+  v61 = Src;
   BitMapHeader = 0LL;
   if ( a2 > 1 && !a4 )
   {
@@ -115,7 +115,7 @@ __int64 __fastcall MiCopyToCfgBitMap(
   }
   if ( v10 > 1 )
   {
-    Pool = (char *)MiAllocatePool(0x40uLL, v14);
+    Pool = (char *)MiAllocatePool(0x40uLL, v14, 1700030797);
     v52 = Pool;
     v12 = v10;
     if ( Pool )
@@ -207,7 +207,7 @@ LABEL_7:
           }
           else
           {
-            RtlClearBitsEx((__int64)&BitMapHeader, v41, 2uLL);
+            RtlClearBitsEx(&BitMapHeader, v41, 2uLL);
           }
           v36 = v45 + 1;
           v45 = v36;
@@ -262,14 +262,14 @@ LABEL_7:
                 }
                 else
                 {
-                  RtlSetBitsEx((__int64)&BitMapHeader, v29, 2uLL);
+                  RtlSetBitsEx(&BitMapHeader, v29, 2uLL);
                 }
               }
             }
             v25 = MiImageCfgEnumRvaListNext(v26, a8);
           }
           while ( v25 );
-          v11 = (unsigned __int64)Src;
+          v11 = Src;
           v10 = v54;
           if ( !v25 )
           {
@@ -340,16 +340,16 @@ LABEL_18:
   {
     if ( v19 < 0 )
     {
-      if ( v16 == (char *)v11 || v19 == -1073741818 )
+      if ( v16 == v11 || v19 == -1073741818 )
       {
         return (unsigned int)v19;
       }
-      v31 = v11 & 0xFFFFFFFFFFFFF000uLL;
+      v31 = (unsigned __int64)v11 & 0xFFFFFFFFFFFFF000uLL;
       v32 = (unsigned __int64)&v16[-v31] & 0xFFFFFFFFFFFFF000uLL;
     }
     else
     {
-      v31 = v61 & 0xFFFFFFFFFFFFF000uLL;
+      v31 = (unsigned __int64)v61 & 0xFFFFFFFFFFFFF000uLL;
       v32 = (v18 & 0xFFFFFFFFFFFFF000uLL) + (v62 & 0xFFFFFFFFFFFFF000uLL);
     }
     MiEliminateZeroPages((__int64)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink, v31, v32);

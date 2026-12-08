@@ -23,7 +23,7 @@ __int64 __fastcall SysMmCreateAdapter(
         struct _DEVICE_OBJECT *a1,
         struct _DEVICE_OBJECT *const *a2,
         unsigned int a3,
-        struct _DXGK_PHYSICAL_MEMORY_RANGE *a4,
+        const struct _DXGK_PHYSICAL_MEMORY_RANGE *a4,
         unsigned int a5,
         unsigned int a6,
         const struct SYSMM_ADAPTER_CREATE_PARAMS *a7,
@@ -41,7 +41,7 @@ __int64 __fastcall SysMmCreateAdapter(
   __int64 v20; // rdx
   int HardwareReservedRanges; // ebx
   __int64 v22; // r8
-  __int64 v23; // rax
+  struct _DEVICE_OBJECT *v23; // rax
   __int64 v24; // r8
   __int64 v25; // r9
   int v26; // eax
@@ -138,7 +138,7 @@ __int64 __fastcall SysMmCreateAdapter(
       v22 = 0LL;
       do
       {
-        v23 = (__int64)*a2;
+        v23 = *a2;
         v22 += 24LL;
         ++a2;
         *(_QWORD *)(v22 + *(_QWORD *)(v15 + 392) - 8) = v23;

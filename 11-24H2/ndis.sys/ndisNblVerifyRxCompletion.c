@@ -34,7 +34,7 @@ void __fastcall ndisNblVerifyRxCompletion(
   Alignment = a1;
   for ( i = 0; Alignment; i |= ~v10 )
   {
-    verifySingleRxNbl((ULONG_PTR)Alignment, (ULONG_PTR)a3);
+    verifySingleRxNbl(Alignment, (ULONG_PTR)a3);
     v10 = WORD1(Alignment->NetBufferListInfo[14]);
     Alignment = (const struct _NET_BUFFER_LIST *)Alignment->Link.Alignment;
     v7 |= v10;

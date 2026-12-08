@@ -11,12 +11,12 @@
  *     PspIsProcessInJob
  */
 
-__int64 __fastcall PspGetJobAssignmentDisposition(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4)
+__int64 __fastcall PspGetJobAssignmentDisposition(_EJOB *a1, __int64 a2, __int64 a3, _DWORD *a4)
 {
   unsigned int v4; // ebx
   _EX_RUNDOWN_REF *v8; // r14
-  __int64 v10; // rax
-  __int64 v11; // rcx
+  _EJOB *v10; // rax
+  _EJOB *v11; // rcx
   __int64 v12; // rcx
   __int64 v13; // r8
   _DWORD *v14; // r9
@@ -33,7 +33,7 @@ __int64 __fastcall PspGetJobAssignmentDisposition(__int64 a1, __int64 a2, __int6
       }
       else if ( *(_QWORD *)(a2 + 1296) )
       {
-        if ( (unsigned int)PspIsProcessInJob(a2, a1) == 292 )
+        if ( (unsigned int)PspIsProcessInJob(a2, (__int64)a1) == 292 )
         {
           *a4 = 2;
         }
@@ -42,9 +42,9 @@ __int64 __fastcall PspGetJobAssignmentDisposition(__int64 a1, __int64 a2, __int6
           v10 = a1;
           if ( a1 )
           {
-            while ( v10 != *(_QWORD *)(a2 + 1296) )
+            while ( v10 != *(_EJOB **)(a2 + 1296) )
             {
-              v10 = *(_QWORD *)(v10 + 1288);
+              v10 = v10->ParentJob;
               if ( !v10 )
               {
                 goto LABEL_11;
@@ -55,7 +55,7 @@ __int64 __fastcall PspGetJobAssignmentDisposition(__int64 a1, __int64 a2, __int6
           else
           {
 LABEL_11:
-            if ( PsIsJobParentImmutable(a1) || *(_DWORD *)(a1 + 212) )
+            if ( PsIsJobParentImmutable(a1) || a1->TotalProcesses )
             {
               if ( PspIsJobMovable(v11) )
               {

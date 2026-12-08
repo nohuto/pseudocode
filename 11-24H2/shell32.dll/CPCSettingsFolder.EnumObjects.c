@@ -11,7 +11,7 @@
 __int64 __fastcall CPCSettingsFolder::EnumObjects(CPCSettingsFolder *this, HWND a2, char a3, struct IEnumIDList **a4)
 {
   unsigned int v6; // ebx
-  __int64 v7; // rbp
+  struct ISearchFolderItemFactory *v7; // rbp
   int v8; // edi
   char IsPCSettingsEnabled; // bl
   __int64 v10; // rcx
@@ -21,7 +21,7 @@ __int64 __fastcall CPCSettingsFolder::EnumObjects(CPCSettingsFolder *this, HWND 
   v6 = 1;
   if ( (a3 & 0x40) != 0 && (unsigned int)SHWindowsPolicy((__int64)&POLID_NoControlPanel) != 1 )
   {
-    v7 = *((_QWORD *)this + 15);
+    v7 = (struct ISearchFolderItemFactory *)*((_QWORD *)this + 15);
     if ( v7 )
     {
       v8 = *((_DWORD *)this + 24);

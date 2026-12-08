@@ -176,15 +176,11 @@ LABEL_8:
     else
     {
       if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-        && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xCu,
-          (__int64)&WPP_ad74f306bfe33f421203cd208d411976_Traceguids,
-          a2);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_ad74f306bfe33f421203cd208d411976_Traceguids, a2);
       }
       v20 = (unsigned __int64)&this[1];
       Path = CVolumeSoftware::Make(
@@ -236,15 +232,11 @@ LABEL_8:
       if ( !v21->lpVtbl )
       {
         if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-          && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xDu,
-            (__int64)&WPP_ad74f306bfe33f421203cd208d411976_Traceguids,
-            a2);
+          WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_ad74f306bfe33f421203cd208d411976_Traceguids, a2);
         }
         Path = CMuteSoftware::Make(
                  v36,
@@ -305,15 +297,11 @@ LABEL_8:
     if ( !lpVtbl )
     {
       if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-        && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xEu,
-          (__int64)&WPP_ad74f306bfe33f421203cd208d411976_Traceguids,
-          a2);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_ad74f306bfe33f421203cd208d411976_Traceguids, a2);
       }
       v32 = (CMeterControlBase *)operator new[](0x50uLL, (const struct std::nothrow_t *)&std::nothrow);
       v33 = v32;

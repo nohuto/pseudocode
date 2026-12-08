@@ -20,7 +20,7 @@ ULONG NtGetCurrentProcessorNumber(void)
   CurrentThread = KeGetCurrentThread();
   v6 = 0LL;
   GroupIndex = KeGetCurrentPrcb()->GroupIndex;
-  KeQueryPrimaryGroupAffinityThread((__int64)CurrentThread, (__int64)&v6);
+  KeQueryPrimaryGroupAffinityThread(CurrentThread, (__int64)&v6);
   v2 = v6;
   if ( !_bittest64(&v2, GroupIndex) )
   {

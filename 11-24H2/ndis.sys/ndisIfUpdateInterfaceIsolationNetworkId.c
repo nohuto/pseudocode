@@ -24,6 +24,6 @@ __int64 __fastcall ndisIfUpdateInterfaceIsolationNetworkId(struct _NDIS_IF_BLOCK
   v9[0] = 0LL;
   v9[1] = &a1->NetworkGuid;
   v9[2] = 16LL;
-  ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)v9, 0);
+  ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)v9, 0);
   return 0LL;
 }

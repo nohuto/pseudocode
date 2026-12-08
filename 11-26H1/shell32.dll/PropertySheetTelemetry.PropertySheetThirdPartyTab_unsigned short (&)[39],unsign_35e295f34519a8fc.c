@@ -13,14 +13,14 @@ char __fastcall PropertySheetTelemetry::PropertySheetThirdPartyTab<unsigned shor
         __int64 *a2,
         __int64 *a3,
         __int64 *a4,
-        int *a5,
+        const GUID *a5,
         __int64 a6)
 {
   const struct _tlgProvider_t *v10; // rax
   __int64 v11; // r8
   __int64 v12; // r9
   __int64 v13; // r10
-  int v14; // ecx
+  unsigned int Data1; // ecx
   __int64 v16; // [rsp+60h] [rbp-19h] BYREF
   __int64 v17; // [rsp+68h] [rbp-11h] BYREF
   __int64 v18; // [rsp+70h] [rbp-9h] BYREF
@@ -38,11 +38,11 @@ char __fastcall PropertySheetTelemetry::PropertySheetThirdPartyTab<unsigned shor
       v18 = a6;
       v17 = 50331648LL;
       v22 = a1;
-      v14 = *a5;
+      Data1 = a5->Data1;
       v19 = *a4;
       v20 = *a3;
       v21 = *a2;
-      LODWORD(v16) = v14;
+      LODWORD(v16) = Data1;
       LOBYTE(v10) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
                       v13,
                       (unsigned __int8 *)dword_1806A0118,

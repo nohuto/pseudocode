@@ -41,7 +41,7 @@ __int64 __fastcall NtUserGetUpdatedClipboardFormats(__int64 a1, unsigned int a2,
   int v23; // eax
   __int64 v25; // [rsp+20h] [rbp-88h] BYREF
   int v26; // [rsp+28h] [rbp-80h]
-  int v27; // [rsp+4Ch] [rbp-5Ch]
+  unsigned int v27; // [rsp+4Ch] [rbp-5Ch]
   __int64 v28; // [rsp+50h] [rbp-58h] BYREF
   unsigned int v29; // [rsp+58h] [rbp-50h]
   __int64 v30; // [rsp+60h] [rbp-48h] BYREF

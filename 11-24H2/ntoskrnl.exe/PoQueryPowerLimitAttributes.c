@@ -34,6 +34,6 @@ NTSTATUS PoQueryPowerLimitAttributes(
   {
     v4 = STATUS_BUFFER_TOO_SMALL;
   }
-  PopReleaseRwLock((signed __int64 *)(v8 + 32));
+  PopReleaseRwLock((UNICODE_STRING *)(v8 + 32));
   return v4;
 }

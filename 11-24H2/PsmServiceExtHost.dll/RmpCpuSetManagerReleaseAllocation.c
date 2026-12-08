@@ -32,7 +32,7 @@ void __fastcall RmpCpuSetManagerReleaseAllocation(_QWORD *P)
   {
     ;
   }
-  CempListEntryRemoveAndClear(P + 8);
+  CempListEntryRemoveAndClear((_LIST_ENTRY *)P + 4);
   RmpObjectRelease((char *)P);
   RmpObjectTableRemoveObject((_RTL_SRWLOCK *)(v1 + 24), (struct _RM_OBJECT_HEADER *)P);
   RmpObjectRelease((char *)P);

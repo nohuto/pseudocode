@@ -29,12 +29,12 @@ __int64 __fastcall RtlpHpFixedHeapCreate(
   int v15; // eax
   int v16; // r9d
   unsigned __int64 v18; // [rsp+30h] [rbp-89h] BYREF
-  _QWORD v19[2]; // [rsp+38h] [rbp-81h] BYREF
+  _RTL_BITMAP_EX v19; // [rsp+38h] [rbp-81h] BYREF
   __int128 v20; // [rsp+48h] [rbp-71h] BYREF
   __int128 v21; // [rsp+58h] [rbp-61h]
   __int128 v22; // [rsp+68h] [rbp-51h]
   __int128 v23; // [rsp+78h] [rbp-41h] BYREF
-  __int64 (__fastcall *v24)(); // [rsp+88h] [rbp-31h]
+  __int64 (__fastcall *v24)(__int64, __int64, unsigned int); // [rsp+88h] [rbp-31h]
   void (*v25)(__int64, __int64, __int64, __int64, __int64); // [rsp+90h] [rbp-29h]
   __int64 v26; // [rsp+98h] [rbp-21h]
   __int128 MemoryInformation; // [rsp+A0h] [rbp-19h] BYREF
@@ -88,7 +88,7 @@ __int64 __fastcall RtlpHpFixedHeapCreate(
       v7 = *((_QWORD *)&v21 + 1);
     }
   }
-  v11 = (unsigned __int64)&RtlpHpFixedHeapCommitRoutine;
+  v11 = (unsigned __int64)RtlpHpFixedHeapCommitRoutine;
   if ( a2 )
   {
     v11 = a2;
@@ -116,9 +116,9 @@ __int64 __fastcall RtlpHpFixedHeapCreate(
   *(_DWORD *)(v10 + 16) = -857879331;
   *(_DWORD *)(v10 + 20) = v15;
   *(_QWORD *)v10 = v12;
-  v19[0] = v12;
-  v19[1] = v10 + 256;
-  RtlSetBitsEx((__int64)v19, 0LL, (v13 + 4351) >> 12);
+  v19.SizeOfBitMap = v12;
+  v19.Buffer = (unsigned __int64 *)(v10 + 256);
+  RtlSetBitsEx(&v19, 0LL, (v13 + 4351) >> 12);
   *(_QWORD *)(v10 + 48) = v12;
   *(_QWORD *)(v10 + 56) = v10 ^ (v10 + 256);
   v16 = *(_DWORD *)(v10 + 32);

@@ -73,7 +73,7 @@ LABEL_14:
         *(_DWORD *)&v7[v9 + 32] = Ndis::BindState::GetPauseReasons(*v12);
         *(_DWORD *)&v7[v9 + 36] = (*v12)->m_LastErrorCode;
         ++v10;
-        *(_DWORD *)&v7[v9 + 40] = *(_DWORD *)(Ndis::BindState::GetAllBindContexts((__int64)*v12) + 4);
+        *(_DWORD *)&v7[v9 + 40] = *(_DWORD *)(Ndis::BindState::GetAllBindContexts(*v12) + 4);
         v9 += 44LL;
       }
       v6 = v17;

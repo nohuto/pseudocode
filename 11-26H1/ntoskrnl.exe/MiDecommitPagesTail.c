@@ -65,7 +65,7 @@ void __fastcall MiDecommitPagesTail(__int64 a1, int a2)
     {
       if ( a2 == 1 )
       {
-        MiUnlockWorkingSetExclusive(*(_QWORD *)(a1 + 32), *(_BYTE *)(a1 + 101));
+        MiUnlockWorkingSetExclusive(*(_MMSUPPORT_FULL **)(a1 + 32), *(_BYTE *)(a1 + 101));
       }
     }
     else

@@ -15,11 +15,14 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CStartExperienceManager::QueryInterface(CStartExperienceManager *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CStartExperienceManager::QueryInterface(
+        CStartExperienceManager *this,
+        const struct _GUID *a2,
+        void **a3)
 {
   _DWORD *v4; // rcx
   void *v5; // r8
-  _DWORD *v6; // rdx
+  GUID *v6; // rdx
   _DWORD *v7; // rcx
   __int64 v8; // r8
   _DWORD *v9; // r9
@@ -57,7 +60,7 @@ LABEL_12:
     if ( CanCastTo >= 0 )
     {
 LABEL_13:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     }
   }
   return (unsigned int)CanCastTo;

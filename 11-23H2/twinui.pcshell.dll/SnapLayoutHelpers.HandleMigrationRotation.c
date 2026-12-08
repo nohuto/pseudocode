@@ -22,39 +22,39 @@ __int64 __fastcall SnapLayoutHelpers::HandleMigrationRotation(
   bool v13; // r9
   bool v14; // al
   int v15; // ebx
-  int v16; // eax
+  LONG v16; // eax
   unsigned int v17; // edx
   int v18; // r9d
   int v19; // r8d
   int v20; // ecx
-  int v21; // eax
+  LONG v21; // eax
   int v22; // r8d
   int v23; // r9d
   int v24; // ecx
   unsigned int v25; // edx
-  int v26; // eax
+  LONG v26; // eax
   int v27; // r8d
   int v28; // r9d
   int v29; // ecx
   unsigned int v30; // edx
-  int v31; // eax
+  LONG v31; // eax
   int v32; // r9d
   int v33; // r8d
   int v34; // ecx
   unsigned int v35; // edx
-  int v36; // eax
+  LONG v36; // eax
   unsigned int v37; // edx
   int v38; // r9d
   int v39; // r8d
   int v40; // ecx
-  int v41; // eax
+  LONG v41; // eax
   unsigned int v42; // edx
   int v43; // r9d
   int v44; // r8d
   int v45; // ecx
-  __int128 v46; // xmm0
+  tagRECT v46; // xmm0
   __int64 result; // rax
-  __int128 v48; // [rsp+30h] [rbp-20h] BYREF
+  tagRECT v48; // [rsp+30h] [rbp-20h] BYREF
 
   v8 = a4[3] - a4[1];
   v10 = a4[2] - *a4;
@@ -70,20 +70,20 @@ __int64 __fastcall SnapLayoutHelpers::HandleMigrationRotation(
     v18 = *v11 - v17;
     v19 = a4[2] - *a4;
     v20 = *a3 - *a4;
-    DWORD2(v48) = v16;
+    v48.right = v16;
     v21 = SnapLayoutHelpers::RotateWindowExtent(v20, v17, v19, v18, 0, a6);
     v22 = a4[3] - a4[1];
     v23 = a5[2] - *a5;
     v24 = a4[3] - a3[3];
     v25 = *a5;
-    DWORD1(v48) = v21;
+    v48.top = v21;
     v26 = SnapLayoutHelpers::RotateWindowExtent(v24, v25, v22, v23, 0, a6);
     v27 = a4[2] - *a4;
     v28 = *v11 - a5[1];
     v29 = a4[2] - a3[2];
     v30 = *v11;
-    LODWORD(v48) = v26;
-    HIDWORD(v48) = SnapLayoutHelpers::RotateWindowExtent(v29, v30, v27, v28, 1, a6);
+    v48.left = v26;
+    v48.bottom = SnapLayoutHelpers::RotateWindowExtent(v29, v30, v27, v28, 1, a6);
 LABEL_13:
     a2 = dword_1808A3E90[(unsigned int)SnapLayoutHelpers::GetSnapRegionAnchorLocations(&v48, a5, v15)];
     goto LABEL_14;
@@ -96,26 +96,26 @@ LABEL_13:
     v33 = a4[2] - *a4;
     v34 = *a3 - *a4;
     v35 = *v11;
-    LODWORD(v48) = v31;
+    v48.left = v31;
     v36 = SnapLayoutHelpers::RotateWindowExtent(v34, v35, v33, v32, 1, a6);
     v37 = a5[2];
     v38 = v37 - *a5;
     v39 = a4[3] - a4[1];
     v40 = a4[3] - a3[3];
-    HIDWORD(v48) = v36;
+    v48.bottom = v36;
     v41 = SnapLayoutHelpers::RotateWindowExtent(v40, v37, v39, v38, 1, a6);
     v42 = a5[1];
     v43 = *v11 - v42;
     v44 = a4[2] - *a4;
     v45 = a4[2] - a3[2];
-    DWORD2(v48) = v41;
-    DWORD1(v48) = SnapLayoutHelpers::RotateWindowExtent(v45, v42, v44, v43, 0, a6);
+    v48.right = v41;
+    v48.top = SnapLayoutHelpers::RotateWindowExtent(v45, v42, v44, v43, 0, a6);
     goto LABEL_13;
   }
 LABEL_14:
   v46 = v48;
   *(_DWORD *)(a1 + 16) = a2;
   result = a1;
-  *(_OWORD *)a1 = v46;
+  *(tagRECT *)a1 = v46;
   return result;
 }

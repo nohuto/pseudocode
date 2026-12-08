@@ -201,7 +201,7 @@ LABEL_58:
   Pool2[5] = 0LL;
   ObfReferenceObjectWithTag(Object, 'pCoI');
   v3[4] = Object;
-  FileObjectExtension = IopAllocateFileObjectExtension(a1, v26);
+  FileObjectExtension = IopAllocateFileObjectExtension((PFILE_OBJECT)a1, v26);
   if ( FileObjectExtension < 0 )
   {
 LABEL_56:
@@ -212,7 +212,7 @@ LABEL_56:
     FileObjectExtension = IopSetTypeSpecificFoExtension(v26[0], 2u, (signed __int64)v3);
     if ( FileObjectExtension == -1073741823 )
     {
-      v18 = IopGetFileObjectExtension(a1, v17, 0LL);
+      v18 = IopGetFileObjectExtension((PFILE_OBJECT)a1, v17, 0LL);
       v19 = v18;
       if ( (_KPROCESS *)v3[4] == Object )
       {

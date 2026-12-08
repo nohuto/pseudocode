@@ -36,6 +36,6 @@ __int64 __fastcall NvmeControllerIoSubmissionQueueDelete(_SLIST_HEADER *SystemAr
   *(_BYTE *)(QuadPart + 4096) = 0;
   *(_WORD *)(QuadPart + 4136) = a2;
   v8 = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, v5, 1);
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v5);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v5);
   return v8;
 }

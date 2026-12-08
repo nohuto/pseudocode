@@ -57,7 +57,7 @@ void __fastcall TcpContinueCreateAndConnect(__int64 a1, int a2, int a3)
   __int64 v20; // rax
   __int64 v21; // r8
   __int64 v22; // rax
-  __int64 (__fastcall *v23)(); // rax
+  __int64 (__fastcall *v23)(__int64 *); // rax
   __int64 v24; // rax
   KSPIN_LOCK *v25; // rcx
   __int64 v26; // rcx
@@ -409,7 +409,7 @@ LABEL_27:
     v21 = *(_QWORD *)(v20 + 40);
     v22 = *(_QWORD *)(v20 + 48);
     v129[0] = v21;
-    v23 = *(__int64 (__fastcall **)())(v22 + 224);
+    v23 = *(__int64 (__fastcall **)(__int64 *))(v22 + 224);
     if ( v23 == IpNlpDereferenceCompartment )
     {
       if ( _InterlockedExchangeAdd(
@@ -424,12 +424,16 @@ LABEL_27:
       }
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v19 + 32), 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem(*(PIO_WORKITEM *)(v19 + 128), IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, (PVOID)v19);
+        IoQueueWorkItem(
+          *(PIO_WORKITEM *)(v19 + 128),
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          (PVOID)v19);
       }
     }
     else
     {
-      ((void (__fastcall *)(_QWORD *))v23)(v129);
+      v23(v129);
     }
   }
   if ( (Microsoft_Windows_TCPIPEnableBits & 2) != 0 && updated >= 0 )

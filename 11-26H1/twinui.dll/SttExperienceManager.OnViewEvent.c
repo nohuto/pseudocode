@@ -68,7 +68,7 @@ __int64 __fastcall SttExperienceManager::OnViewEvent(
   __int64 v49; // [rsp+28h] [rbp-70h] BYREF
   __int128 v50; // [rsp+30h] [rbp-68h] BYREF
   __int128 v51; // [rsp+40h] [rbp-58h] BYREF
-  _BYTE v52[72]; // [rsp+50h] [rbp-48h] BYREF
+  HSTRING_HEADER v52[3]; // [rsp+50h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
   int v54; // [rsp+A0h] [rbp+8h] BYREF
   __int64 v55; // [rsp+B0h] [rbp+18h] BYREF
@@ -288,7 +288,10 @@ __int64 __fastcall SttExperienceManager::OnViewEvent(
     DWORD2(v50) = 0;
     v51 = v50;
     *(_QWORD *)&v50 = this;
-    v39 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_((__int64)v52, &v50, &v51);
+    v39 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
+            v52,
+            (HSTRING_HEADER *)&v50,
+            &v51);
     Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>,_lambda_e43dc2e1fa0304aa9de44a3a56da83c1_>(
       (volatile int **)&v50,
       v39);

@@ -13,7 +13,7 @@ __int64 __fastcall CRearrangeBehavior::AddGestureProvider(CRearrangeBehavior *th
   void *v4; // r8
   unsigned __int64 i; // rcx
   int v7; // edx
-  _QWORD *v8; // r8
+  struct IGestureProvider **v8; // r8
 
   v2 = (_QWORD *)((char *)this + 72);
   v3 = 0;
@@ -33,7 +33,7 @@ __int64 __fastcall CRearrangeBehavior::AddGestureProvider(CRearrangeBehavior *th
                v4),
         v7 >= 0) )
   {
-    v8 = (_QWORD *)(*v2 + 8 * v2[1]++);
+    v8 = (struct IGestureProvider **)(*v2 + 8 * v2[1]++);
     if ( v8 )
     {
       *v8 = a2;

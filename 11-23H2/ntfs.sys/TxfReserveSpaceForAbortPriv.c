@@ -80,54 +80,48 @@ void __fastcall TxfReserveSpaceForAbortPriv(_LIST_ENTRY *a1, __int64 a2, __int64
   v18 = *(_QWORD *)(v17 + 6448);
   if ( v18 > *(_QWORD *)(v17 + 8416) )
   {
-    goto LABEL_26;
+    *(_QWORD *)(v17 + 8416) = v18;
   }
-  while ( 1 )
+  v19 = *(_QWORD *)(a2 + 16);
+  v20 = *(_QWORD *)(v19 + 304) - *(_QWORD *)(v19 + 6448) - (*(__int64 *)(v19 + 328) >> 8) - *(_QWORD *)(v19 + 328);
+  if ( v20 <= 0 )
   {
-    v19 = *(_QWORD *)(a2 + 16);
-    v20 = *(_QWORD *)(v19 + 304) - *(_QWORD *)(v19 + 6448) - (*(__int64 *)(v19 + 328) >> 8) - *(_QWORD *)(v19 + 328);
-    if ( v20 <= 0 )
+    v20 = 0LL;
+  }
+  do
+  {
+    v21 = *(_QWORD *)(v19 + 8424);
+    v22 = v21;
+    if ( v20 < v21 )
     {
-      v20 = 0LL;
+      v22 = _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 8424), v20, v21);
+      v19 = *(_QWORD *)(a2 + 16);
     }
-    do
+  }
+  while ( v22 != v21 );
+  do
+  {
+    v23 = *(_QWORD *)(v19 + 8432);
+    v24 = v23;
+    if ( v20 > v23 )
     {
-      v21 = *(_QWORD *)(v19 + 8424);
-      v22 = v21;
-      if ( v20 < v21 )
-      {
-        v22 = _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 8424), v20, v21);
-        v19 = *(_QWORD *)(a2 + 16);
-      }
+      v24 = _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 8432), v20, v23);
+      v19 = *(_QWORD *)(a2 + 16);
     }
-    while ( v22 != v21 );
-    do
-    {
-      v23 = *(_QWORD *)(v19 + 8432);
-      v24 = v23;
-      if ( v20 > v23 )
-      {
-        v24 = _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 8432), v20, v23);
-        v19 = *(_QWORD *)(a2 + 16);
-      }
-    }
-    while ( v24 != v23 );
-    v25 = *(_QWORD *)(v19 + 304) - *(_QWORD *)(v19 + 6448) - *(_QWORD *)(v19 + 328);
-    ExReleaseFastMutexUnsafe((PFAST_MUTEX)(v19 + 6456));
-    *(_QWORD *)(a3 + 360) += a4;
-    v26 = v25 + 0x400000;
-    if ( v26 >= 0 || !a1 )
-    {
-      break;
-    }
+  }
+  while ( v24 != v23 );
+  v25 = *(_QWORD *)(v19 + 304) - *(_QWORD *)(v19 + 6448) - *(_QWORD *)(v19 + 328);
+  ExReleaseFastMutexUnsafe((PFAST_MUTEX)(v19 + 6456));
+  *(_QWORD *)(a3 + 360) += a4;
+  v26 = v25 + 0x400000;
+  if ( v26 < 0 && a1 )
+  {
     NtfsAllocateDiskFullContext((__int64)a1, -v26 << *(_BYTE *)(*(_QWORD *)(a2 + 16) + 488LL));
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC000007F, 0x318A11u);
     }
-    v17 = NtfsRaiseStatusInternal((_DWORD)a1, -1073741697, 0, 0, 3246609LL);
-LABEL_26:
-    *(_QWORD *)(v17 + 8416) = v18;
+    NtfsRaiseStatusInternal(a1, 0xC000007F, 0LL, 0LL, 3246609LL);
   }
   ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a3 + 24) + 80LL));
 }

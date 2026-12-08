@@ -207,7 +207,7 @@ __int64 __fastcall CapabilityUtils::GetCustomDeviceClassFriendlyName(
             ObjectProperties = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                  &v28,
                                  v22,
-                                 0xFFFFFFFFFFFFFFFFuLL);
+                                 (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
             if ( ObjectProperties >= 0 )
             {
               *a4 = v28;
@@ -244,12 +244,17 @@ LABEL_42:
     v24 = 0LL;
     StringSid = 0LL;
     *(_WORD *)v27 = 0;
-    if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x15CCu, v14, &StringSid, (unsigned __int16 *)v27) )
+    if ( Windows::Internal::ResourceString::FindAndSize(
+           (HINSTANCE)&_ImageBase,
+           0x15CCu,
+           v14,
+           &StringSid,
+           (unsigned __int16 *)v27) )
     {
       v25 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               &v28,
               (__int64)StringSid,
-              *(unsigned __int16 *)v27);
+              (IRawElementProviderSimple *)*(unsigned __int16 *)v27);
       v24 = v28;
       ObjectProperties = v25;
     }

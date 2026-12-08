@@ -76,7 +76,7 @@ unsigned __int64 __fastcall RtlpHpTagReAllocateHeap(__int64 a1, char *BaseAddres
   struct _TEB *v52; // rbx
   NTSTATUS v53; // r14d
   __int64 v54; // r9
-  int v55; // eax
+  unsigned __int64 v55; // rax
   SIZE_T v56; // [rsp+30h] [rbp-D0h]
   unsigned __int64 v57; // [rsp+30h] [rbp-D0h]
   unsigned __int16 v58; // [rsp+38h] [rbp-C8h]
@@ -159,7 +159,7 @@ LABEL_42:
         if ( v30 )
         {
           Heap = RtlpSetupExtendedBlock(a1, v27, (__int64)v31, v33, v29, v30);
-          RtlpCallInterceptRoutine(v30, a1, Heap, 6, (__int64)v31);
+          RtlpCallInterceptRoutine(v30, (HANDLE)a1, Heap, 6, (__int64)v31);
           goto LABEL_46;
         }
 LABEL_45:
@@ -173,7 +173,7 @@ LABEL_46:
       {
         RtlSizeHeap(v20, 0, BaseAddress);
         v55 = RtlpSetupExtendedBlock(a1, v27, (__int64)BaseAddress, v54, v29, v30);
-        RtlpCallInterceptRoutine(v30, a1, v55, 6, (__int64)BaseAddress);
+        RtlpCallInterceptRoutine(v30, (HANDLE)a1, v55, 6, (__int64)BaseAddress);
       }
       v28 = v57;
       goto LABEL_74;
@@ -285,7 +285,7 @@ LABEL_74:
     {
       v44 = 0LL;
     }
-    if ( (int)RtlpCallInterceptRoutine(v30, a1, (_DWORD)BaseAddress, 5, (__int64)v44) >= 0 )
+    if ( (int)RtlpCallInterceptRoutine(v30, (HANDLE)a1, (unsigned __int64)BaseAddress, 5, (__int64)v44) >= 0 )
     {
       v45 = *(_BYTE *)(v4 + 15);
       if ( v45 == 4 )

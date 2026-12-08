@@ -97,7 +97,11 @@ void __fastcall ADAPTER_RENDER::DisconnectFromDisplayAdapters(ADAPTER_RENDER *th
       WorkItem = IoAllocateWorkItem(*((PDEVICE_OBJECT *)a2 + 27));
       if ( WorkItem )
       {
-        IoQueueWorkItemEx(WorkItem, DisconnectFromDisplayAdaptersWorkItem, DelayedWorkQueue, (PVOID)v3);
+        IoQueueWorkItemEx(
+          WorkItem,
+          (PIO_WORKITEM_ROUTINE_EX)DisconnectFromDisplayAdaptersWorkItem,
+          DelayedWorkQueue,
+          (PVOID)v3);
       }
     }
   }

@@ -19,11 +19,11 @@ __int64 __fastcall MiActOnMirrorHugeRangeBitmap(unsigned __int64 **a1, int a2, u
   }
   if ( v3 == 1 )
   {
-    RtlSetBitsEx((__int64)a1[1], a2 & 0x3FFFFF, a3);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)a1[1], a2 & 0x3FFFFF, a3);
   }
   else if ( v3 == 2 )
   {
-    RtlClearBitsEx((__int64)a1[1], a2 & 0x3FFFFF, a3);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)a1[1], a2 & 0x3FFFFF, a3);
   }
   return 0LL;
 }

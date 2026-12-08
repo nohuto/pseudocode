@@ -447,7 +447,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
             RtlCopyVolatileMemory(Destination, TraceHandle, 0x10uLL);
           }
           CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
-          GuidEntryByGuid = EtwpFindGuidEntryByGuid(CurrentServerSiloGlobals[104], Destination, 0);
+          GuidEntryByGuid = EtwpFindGuidEntryByGuid(CurrentServerSiloGlobals[104], (GUID *)Destination, 0);
           v47 = GuidEntryByGuid;
           if ( GuidEntryByGuid )
           {
@@ -491,7 +491,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                 }
                 if ( (v53 & 2) != 0 || (v55 = v47[83], v55 != _InterlockedCompareExchange64(v47 + 83, v54, v53)) )
                 {
-                  ExfReleasePushLock(v47 + 83);
+                  ExfReleasePushLock((struct _LIST_ENTRY *)(v47 + 83));
                 }
                 KeAbPostRelease((ULONG_PTR)(v47 + 83));
                 KeLeaveCriticalRegion();
@@ -549,7 +549,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                   }
                   if ( (v60 & 2) != 0 || (v62 = v47[83], v62 != _InterlockedCompareExchange64(v47 + 83, v61, v60)) )
                   {
-                    ExfReleasePushLock(v47 + 83);
+                    ExfReleasePushLock((struct _LIST_ENTRY *)(v47 + 83));
                   }
                   KeAbPostRelease((ULONG_PTR)(v47 + 83));
                   KeLeaveCriticalRegion();

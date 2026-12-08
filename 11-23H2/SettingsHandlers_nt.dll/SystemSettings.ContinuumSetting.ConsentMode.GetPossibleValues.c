@@ -21,10 +21,10 @@ __int64 __fastcall SystemSettings::ContinuumSetting::ConsentMode::GetPossibleVal
 {
   int inited; // ebx
   void *v5; // rax
-  __int64 v6; // rdi
+  void *Ptr; // rdi
   unsigned int v7; // r14d
   HSTRING_HEADER *v8; // rax
-  __int64 v10; // [rsp+20h] [rbp-40h] BYREF
+  RTL_SRWLOCK v10; // [rsp+20h] [rbp-40h] BYREF
   void *v11; // [rsp+28h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-30h] BYREF
 
@@ -36,27 +36,27 @@ __int64 __fastcall SystemSettings::ContinuumSetting::ConsentMode::GetPossibleVal
   }
   if ( *((_BYTE *)this + 288) )
   {
-    v10 = 0LL;
+    v10.Ptr = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v10);
-    v10 = 0LL;
+    v10.Ptr = 0LL;
     inited = 0;
     v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v11 = v5;
-    v6 = 0LL;
+    Ptr = 0LL;
     if ( v5 )
     {
-      v6 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>((__int64)v5);
+      Ptr = (void *)Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>((__int64)v5);
       v11 = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v11);
-    if ( v6 )
+    if ( Ptr )
     {
-      v10 = v6;
+      v10.Ptr = Ptr;
     }
     else
     {
       inited = -2147024882;
-      v6 = v10;
+      Ptr = v10.Ptr;
     }
     if ( inited >= 0 )
     {
@@ -67,7 +67,7 @@ __int64 __fastcall SystemSettings::ContinuumSetting::ConsentMode::GetPossibleVal
                &hstringHeader,
                (const WCHAR **)this + 3 * v7 + 30);
         inited = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::InsertAtInternal(
-                   v6,
+                   (__int64)Ptr,
                    0,
                    (HSTRING)v8[1].Reserved.Reserved1,
                    1);
@@ -76,10 +76,10 @@ __int64 __fastcall SystemSettings::ContinuumSetting::ConsentMode::GetPossibleVal
         {
           goto LABEL_14;
         }
-        v6 = v10;
+        Ptr = v10.Ptr;
       }
       inited = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<HSTRING__ *>,Windows::Foundation::Collections::IIterable<HSTRING__ *>,Windows::Foundation::Collections::IObservableVector<HSTRING__ *>>,Microsoft::WRL::FtmBase>>(
-                 v6,
+                 (__int64)Ptr,
                  &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                  a2);
     }

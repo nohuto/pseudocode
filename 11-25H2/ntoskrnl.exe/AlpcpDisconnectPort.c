@@ -24,13 +24,13 @@
 
 __int64 __fastcall AlpcpDisconnectPort(char *Object, char a2)
 {
-  ULONG_PTR **v2; // r12
+  char **v2; // r12
   __int64 *v5; // rax
   __int64 *v6; // rdi
   int v7; // eax
   volatile signed __int64 *v8; // rdi
   ULONG_PTR *v9; // r15
-  ULONG_PTR *v10; // r14
+  char *v10; // r14
   int v11; // edi
   int v12; // edi
   int v13; // edi
@@ -40,7 +40,7 @@ __int64 __fastcall AlpcpDisconnectPort(char *Object, char a2)
   __int128 v18; // [rsp+30h] [rbp-10h] BYREF
   __int64 v19; // [rsp+70h] [rbp+30h]
 
-  v2 = (ULONG_PTR **)*((_QWORD *)Object + 2);
+  v2 = (char **)*((_QWORD *)Object + 2);
   v18 = 0LL;
   AlpcpLockBlobExclusive((__int64)v2);
   v5 = KeAbPreAcquire((__int64)(Object + 352), 0LL);
@@ -79,12 +79,12 @@ __int64 __fastcall AlpcpDisconnectPort(char *Object, char a2)
     {
       if ( ((*((_DWORD *)Object + 104) >> 1) & 3) == 2 )
       {
-        v9 = *v2;
-        v10 = (ULONG_PTR *)Object;
+        v9 = (ULONG_PTR *)*v2;
+        v10 = Object;
       }
       else
       {
-        v9 = v2[2];
+        v9 = (ULONG_PTR *)v2[2];
         v10 = *v2;
       }
       v19 = (__int64)v10;
@@ -113,7 +113,7 @@ LABEL_20:
       }
       while ( v13 | (unsigned int)AlpcpCancelMessagesByRequestor((__int64)Object, v9, v9 + 26, 4, (__int64)&v18) );
       ObfDereferenceObject(v9);
-      v10 = (ULONG_PTR *)v19;
+      v10 = (char *)v19;
       while ( 1 )
       {
         v14 = v18;

@@ -94,7 +94,7 @@ __int64 __fastcall HvAnalyzeLogFiles(
   ULONG *p_Reserved; // [rsp+120h] [rbp+20h]
   int v73; // [rsp+128h] [rbp+28h]
   int v74; // [rsp+12Ch] [rbp+2Ch]
-  _QWORD *v75; // [rsp+130h] [rbp+30h]
+  _DWORD **v75; // [rsp+130h] [rbp+30h]
   int v76; // [rsp+138h] [rbp+38h]
   int v77; // [rsp+13Ch] [rbp+3Ch]
 
@@ -140,7 +140,13 @@ LABEL_11:
         *(_QWORD *)&v57 = &v51;
         v51 = 0x1000000LL;
         *((_QWORD *)&v57 + 1) = 8LL;
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, byte_140057D21, 0LL, 0LL, 3, v56);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140E09FD8,
+          (unsigned __int8 *)byte_140057D21,
+          0LL,
+          0LL,
+          3u,
+          v56);
         v24 = qword_140E09FF0;
         v23 = dword_140E09FD8;
       }
@@ -258,7 +264,7 @@ LABEL_9:
       *(_QWORD *)&v57 = &v51;
       *((_QWORD *)&v57 + 1) = 8LL;
       v51 = 0x1000000LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, byte_140057CA5, 0LL, 0LL, 3, v56);
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09FD8, (unsigned __int8 *)byte_140057CA5, 0LL, 0LL, 3u, v56);
     }
     return 3221225804LL;
   }
@@ -284,7 +290,13 @@ LABEL_9:
     v70 = 1;
     v73 = 4;
     v76 = 4;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09FD8, qword_140057C48, 0LL, 0LL, 7, v62);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E09FD8,
+      (unsigned __int8 *)qword_140057C48,
+      0LL,
+      0LL,
+      7u,
+      (PEVENT_DATA_DESCRIPTOR)v62);
   }
   LOBYTE(v8) = a3;
   HvpDetermineLogFileApplicationOrder(v56, (__int64)v8);

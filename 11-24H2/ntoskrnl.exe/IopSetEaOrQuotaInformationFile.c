@@ -31,7 +31,7 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
   SIZE_T v5; // rbx
   _KEVENT *v9; // r15
   KPROCESSOR_MODE PreviousMode; // si
-  __int64 v11; // rcx
+  unsigned __int64 v11; // rcx
   __int64 result; // rax
   struct _FILE_OBJECT *v13; // r14
   char v14; // di
@@ -129,7 +129,7 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
         KeInitializeEvent(Pool2, SynchronizationEvent, 0);
         a5 = 0;
 LABEL_20:
-        IopResetEvent((__int64)v13);
+        IopResetEvent(v13);
         DeviceObject = IoGetRelatedDeviceObject(v13);
         v21 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
         Irp = v21;

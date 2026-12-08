@@ -60,7 +60,7 @@ __int64 __fastcall PiDqQueryEnumObject(struct _SECURITY_SUBJECT_CONTEXT *a1, __i
   }
   if ( *((_QWORD *)a1->ProcessAuditId + 11) )
   {
-    EvaluateFilter = PiDqQueryEvaluateFilter((__int64)a1, *(_QWORD *)(a2 + 16), (bool *)&v13);
+    EvaluateFilter = PiDqQueryEvaluateFilter(a1, *(_QWORD *)(a2 + 16), (bool *)&v13);
     AddObjectToResultSet = EvaluateFilter;
     if ( EvaluateFilter == -1073741772 )
     {

@@ -40,7 +40,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
         __int64 a12)
 {
   PVOID v12; // r15
-  __int64 v13; // rsi
+  __int64 *v13; // rsi
   __int64 v14; // rdi
   int v18; // r12d
   _DWORD *v19; // rax
@@ -73,21 +73,21 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   int v47; // edi
   int v48; // esi
   int v49; // ebx
-  char ProcessStartKey; // al
-  __int64 v51; // rdx
-  IN_ADDR *v52; // rbx
-  IN_ADDR *v53; // rax
+  __int64 v50; // rdx
+  IN_ADDR *v51; // rbx
+  IN_ADDR *v52; // rax
   ADDRESS_FAMILY s_w1; // cx
-  UCHAR v55; // al
-  int v56; // r8d
-  __int64 v57; // r9
+  UCHAR v54; // al
+  int v55; // r8d
+  __int64 v56; // r9
+  __int64 v57; // [rsp+20h] [rbp-F0h]
   __int64 v58; // [rsp+20h] [rbp-F0h]
-  __int64 v59; // [rsp+20h] [rbp-F0h]
+  __int64 v59; // [rsp+28h] [rbp-E8h]
   __int64 v60; // [rsp+28h] [rbp-E8h]
-  __int64 v61; // [rsp+28h] [rbp-E8h]
-  __int64 v62; // [rsp+30h] [rbp-E0h]
-  __int64 v63; // [rsp+38h] [rbp-D8h]
-  __int64 v64; // [rsp+48h] [rbp-C8h]
+  __int64 v61; // [rsp+30h] [rbp-E0h]
+  __int64 v62; // [rsp+38h] [rbp-D8h]
+  __int64 v63; // [rsp+48h] [rbp-C8h]
+  char ProcessStartKey; // [rsp+60h] [rbp-B0h]
   KIRQL NewIrql; // [rsp+90h] [rbp-80h]
   unsigned int v66; // [rsp+94h] [rbp-7Ch]
   ULONG Length[2]; // [rsp+98h] [rbp-78h]
@@ -103,7 +103,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   __int64 v78; // [rsp+1A0h] [rbp+90h]
 
   v12 = 0LL;
-  v13 = (__int64)a5;
+  v13 = a5;
   v14 = a4;
   v18 = a1;
   LockHandle.LockQueue.Next = a7;
@@ -111,7 +111,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   {
     goto LABEL_24;
   }
-  if ( !(unsigned __int8)NetioNcmFastCheckIsAoAcCapable()
+  if ( !(unsigned __int8)NetioNcmFastCheckIsAoAcCapable(a1, a2, a3)
     || !a5
     || (v32 = *a5, !*(_BYTE *)(*(_QWORD *)(*a5 + 8) + 88LL)) )
   {
@@ -218,15 +218,15 @@ LABEL_5:
               v24 = 0LL;
               *v20 = 0LL;
             }
-            LOBYTE(v60) = 0;
-            LODWORD(v58) = *(_DWORD *)(a10 + 24);
+            LOBYTE(v59) = 0;
+            LODWORD(v57) = *(_DWORD *)(a10 + 24);
             VirtualAddress = (__int64 *)NetioAllocateAndReferenceNetBufferAndNetBufferList(
                                           (__int64)RawSendMessagesDatagramsComplete,
                                           (__int64)v20,
                                           v24,
                                           0LL,
-                                          v58,
-                                          v60);
+                                          v57,
+                                          v59);
             v25 = VirtualAddress;
             if ( !VirtualAddress )
             {
@@ -253,44 +253,44 @@ LABEL_22:
             if ( unk_140236822 < 0 )
             {
               NewIrql = KfRaiseIrql(2u);
-              v52 = InetFormatLocalSockAddrAtDispatchLevel(
+              v51 = InetFormatLocalSockAddrAtDispatchLevel(
                       *(_QWORD *)(a2 + 56),
                       *(_QWORD *)(a2 + 56) != v14,
                       *(_QWORD *)(a2 + 112),
                       0);
-              v53 = InetFormatSockAddrAtDispatchLevel(
+              v52 = InetFormatSockAddrAtDispatchLevel(
                       *(_WORD *)(*(_QWORD *)(a2 + 56) + 24LL),
                       *(_QWORD *)(a2 + 56) != v14,
                       1,
-                      *(const IN_ADDR **)(v13 + 16),
-                      *(SCOPE_ID *)(v13 + 8),
+                      (const IN_ADDR *)v13[2],
+                      (SCOPE_ID)v13[1],
                       0);
               if ( dword_14022C424 )
               {
                 v76 = 0LL;
                 if ( unk_140236822 < 0 )
                 {
-                  s_w1 = v53->S_un.S_un_w.s_w1;
+                  s_w1 = v52->S_un.S_un_w.s_w1;
                   *(_QWORD *)&v76.Data1 = a2;
                   SOCKADDR_SIZE(s_w1);
-                  v55 = SOCKADDR_SIZE(v52->S_un.S_un_w.s_w1);
-                  LODWORD(v64) = v56;
+                  v54 = SOCKADDR_SIZE(v51->S_un.S_un_w.s_w1);
                   LODWORD(v63) = v55;
-                  LODWORD(v62) = *(_DWORD *)(a10 + 24);
-                  LODWORD(v61) = v66;
-                  LODWORD(v59) = *(_DWORD *)(a2 + 64);
+                  LODWORD(v62) = v54;
+                  LODWORD(v61) = *(_DWORD *)(a10 + 24);
+                  LODWORD(v60) = v66;
+                  LODWORD(v58) = *(_DWORD *)(a2 + 64);
                   McTemplateK0pqqqqbr4qbr6_EtwWriteTransfer(
                     MICROSOFT_TCPIP_PROVIDER_Context,
                     &RAW_ENDPOINT_SEND_MESSAGES,
                     &v76,
                     a2,
-                    v59,
+                    v58,
+                    v60,
                     v61,
                     v62,
+                    v51,
                     v63,
-                    v52,
-                    v64,
-                    v57);
+                    v56);
                 }
               }
               KeLowerIrql(NewIrql);
@@ -307,7 +307,7 @@ LABEL_22:
                   v41 = *(_QWORD *)v41;
                 }
                 while ( v41 );
-                v13 = (__int64)a5;
+                v13 = a5;
                 v26 = (_DWORD *)(a2 + 64);
               }
               else
@@ -326,7 +326,7 @@ LABEL_22:
               (__int64)LockHandle.LockQueue.Next,
               a8,
               a9,
-              v13,
+              (__int64)v13,
               0LL,
               *v26,
               *(_QWORD *)(a2 + 88),
@@ -392,7 +392,7 @@ LABEL_24:
         ProcessStartKey = PsGetProcessStartKey(*(PEPROCESS *)(a2 + 72));
         McTemplateK0qpqbr2qbr4qqqx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
-          v51,
+          v50,
           (const GUID *)&LockHandle,
           3,
           a2,
@@ -400,17 +400,17 @@ LABEL_24:
           (__int64)VirtualAddressa,
           v48,
           (__int64)Lengtha,
-          v64,
+          v63,
           v46,
           v47,
           ProcessStartKey);
         v14 = a4;
-        v13 = (__int64)a5;
+        v13 = a5;
       }
     }
   }
 LABEL_25:
-  InetLeavePathAf(v14, v13);
+  InetLeavePathAf(v14, (__int64)v13);
 LABEL_26:
   v30 = a6;
   if ( a6 )

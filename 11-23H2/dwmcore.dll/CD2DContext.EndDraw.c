@@ -24,7 +24,7 @@ __int64 __fastcall CD2DContext::EndDraw(CD2DContext *this)
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McTemplateU0qq_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Start,
         17,
         0);
@@ -50,7 +50,7 @@ __int64 __fastcall CD2DContext::EndDraw(CD2DContext *this)
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McTemplateU0qq_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Stop,
         17,
         0);

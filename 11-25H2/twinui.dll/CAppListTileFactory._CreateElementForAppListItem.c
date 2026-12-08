@@ -18,12 +18,12 @@ __int64 __fastcall CAppListTileFactory::_CreateElementForAppListItem(__int64 a1,
   int v10; // ebx
   __int64 v11; // rax
   __int64 (__fastcall *v12)(__int64 *, struct IPropertyStore **); // rbx
-  __int64 v13; // rdi
+  struct IWICBitmapSource *v13; // rdi
   __int64 v14; // rax
-  __int64 (__fastcall *v15)(__int64 *, __int64 *); // rbx
+  __int64 (__fastcall *v15)(__int64 *, struct IWICBitmapSource **); // rbx
   struct IShellItem *v17; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v18; // [rsp+38h] [rbp-8h] BYREF
-  __int64 v19; // [rsp+78h] [rbp+38h] BYREF
+  RTL_SRWLOCK *v18; // [rsp+38h] [rbp-8h] BYREF
+  struct IWICBitmapSource *v19; // [rsp+78h] [rbp+38h] BYREF
   struct IPropertyStore *v20; // [rsp+88h] [rbp+48h] BYREF
 
   *a4 = 0LL;
@@ -47,29 +47,27 @@ __int64 __fastcall CAppListTileFactory::_CreateElementForAppListItem(__int64 a1,
       {
         v13 = v19;
         v18 = 0LL;
-        v10 = ElementCast<CAppListTileElement>(v19, &v18);
+        v10 = ElementCast<CAppListTileElement>((__int64)v19, &v18);
         if ( v10 < 0 )
         {
           goto LABEL_8;
         }
         v14 = *a2;
         v19 = 0LL;
-        v15 = *(__int64 (__fastcall **)(__int64 *, __int64 *))(v14 + 24);
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+        v15 = *(__int64 (__fastcall **)(__int64 *, struct IWICBitmapSource **))(v14 + 24);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
         v10 = v15(a2, &v19);
         if ( v10 >= 0 )
         {
-          Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-            (__int64 *)(v18 + 432),
-            v19);
+          Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(v18 + 54, v19);
           v10 = 0;
-          *a4 = v13;
+          *a4 = (__int64)v13;
         }
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
         if ( v10 < 0 )
         {
 LABEL_8:
-          DirectUI::Element::Destroy(v13, 0LL);
+          DirectUI::Element::Destroy((__int64)v13, 0LL);
         }
       }
     }

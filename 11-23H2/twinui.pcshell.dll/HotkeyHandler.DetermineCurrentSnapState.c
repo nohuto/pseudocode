@@ -34,7 +34,7 @@ __int64 __fastcall HotkeyHandler::DetermineCurrentSnapState(__int64 a1, __int64 
   bool v22; // cc
   SnapRectHelpers *v23; // [rsp+20h] [rbp-30h] BYREF
   __int128 v24; // [rsp+28h] [rbp-28h] BYREF
-  _DWORD v25[4]; // [rsp+38h] [rbp-18h] BYREF
+  tagRECT v25; // [rsp+38h] [rbp-18h] BYREF
 
   v3 = 0;
   if ( (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)a2 + 96LL))(a2) )
@@ -50,7 +50,7 @@ __int64 __fastcall HotkeyHandler::DetermineCurrentSnapState(__int64 a1, __int64 
   {
     return 15LL;
   }
-  (*(void (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)a2 + 48LL))(a2, v25);
+  (*(void (__fastcall **)(__int64, tagRECT *))(*(_QWORD *)a2 + 48LL))(a2, &v25);
   v24 = 0LL;
   (*(void (__fastcall **)(__int64, SnapRectHelpers **))(*(_QWORD *)a2 + 64LL))(a2, &v23);
   if ( (*(int (__fastcall **)(SnapRectHelpers *, __int128 *))(*(_QWORD *)v23 + 88LL))(v23, &v24) < 0 )
@@ -58,9 +58,9 @@ __int64 __fastcall HotkeyHandler::DetermineCurrentSnapState(__int64 a1, __int64 
     goto LABEL_17;
   }
   v7 = SnapRectHelpers::ComputeOcclusionErrorThresholdForMonitor(v23, v6);
-  SnapRegionAnchorLocations = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v25, &v24, v7);
+  SnapRegionAnchorLocations = SnapLayoutHelpers::GetSnapRegionAnchorLocations(&v25, &v24, v7);
   v9 = SnapRegionAnchorLocations;
-  v10 = (float)(v25[2] - v25[0]) / (float)(DWORD2(v24) - v24);
+  v10 = (float)(v25.right - v25.left) / (float)(DWORD2(v24) - v24);
   v11 = 10;
   if ( SnapRegionAnchorLocations > 10 )
   {
@@ -99,7 +99,7 @@ __int64 __fastcall HotkeyHandler::DetermineCurrentSnapState(__int64 a1, __int64 
       v12 = 12;
       v21 = 2;
     }
-    v22 = (float)((float)(v25[3] - v25[1]) / (float)(HIDWORD(v24) - DWORD1(v24))) <= 0.34999999;
+    v22 = (float)((float)(v25.bottom - v25.top) / (float)(HIDWORD(v24) - DWORD1(v24))) <= 0.34999999;
 LABEL_33:
     if ( !v22 )
     {

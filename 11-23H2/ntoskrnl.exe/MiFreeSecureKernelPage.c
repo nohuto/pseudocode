@@ -58,7 +58,7 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
         SchedulerAssist[5] &= result;
         if ( v15 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -91,7 +91,7 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
         v19[5] &= result;
         if ( v15 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v18);
+          KiRemoveSystemWorkPriorityKick((__int64)v18);
         }
       }
     }

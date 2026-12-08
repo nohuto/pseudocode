@@ -10,7 +10,7 @@
  */
 
 __int64 __fastcall PciFpbResourceDescriptorFindNextConsecutiveRange(
-        __int64 a1,
+        RTL_BITMAP *a1,
         unsigned __int64 a2,
         unsigned __int64 *a3,
         char a4)
@@ -18,22 +18,22 @@ __int64 __fastcall PciFpbResourceDescriptorFindNextConsecutiveRange(
   unsigned __int64 v6; // rcx
   __int64 v7; // rax
   __int64 result; // rax
-  RTL_BITMAP *v9; // rcx
+  unsigned int **p_Buffer; // rcx
   __int64 *v10; // [rsp+20h] [rbp-18h] BYREF
   ULONG StartingRunIndex; // [rsp+40h] [rbp+8h] BYREF
 
   StartingRunIndex = 0;
   v10 = 0LL;
-  if ( *(_DWORD *)a1 == 1 )
+  if ( a1->SizeOfBitMap == 1 )
   {
-    v9 = (RTL_BITMAP *)(a1 + 8);
+    p_Buffer = &a1->Buffer;
     if ( a4 )
     {
-      LODWORD(result) = RtlFindLastBackwardRunClear(v9, a2, &StartingRunIndex);
+      LODWORD(result) = RtlFindLastBackwardRunClear((PRTL_BITMAP)p_Buffer, a2, &StartingRunIndex);
     }
     else
     {
-      LODWORD(result) = RtlFindNextForwardRunClear(v9, a2, &StartingRunIndex);
+      LODWORD(result) = RtlFindNextForwardRunClear((PRTL_BITMAP)p_Buffer, a2, &StartingRunIndex);
     }
     if ( (_DWORD)result )
     {
@@ -42,8 +42,7 @@ __int64 __fastcall PciFpbResourceDescriptorFindNextConsecutiveRange(
     }
     return 0LL;
   }
-  if ( (unsigned int)(*(_DWORD *)a1 - 2) > 1
-    || !PciFpbGetFirstMemoryRangeStartAtHint((__int64 **)(a1 + 8), a2, &v10, a4) )
+  if ( a1->SizeOfBitMap - 2 > 1 || !PciFpbGetFirstMemoryRangeStartAtHint((__int64 **)&a1->Buffer, a2, &v10, a4) )
   {
     return 0LL;
   }

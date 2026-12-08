@@ -30,12 +30,11 @@ char __fastcall MiClearPfnImageVerified(ULONG_PTR a1, char a2)
   char v8; // r8
   __int16 v9; // ax
   __int16 v10; // r9
-  __int64 v11; // rdx
-  __int128 v12[4]; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v13; // [rsp+80h] [rbp+8h] BYREF
+  __int128 v11[4]; // [rsp+30h] [rbp-48h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+80h] [rbp+8h] BYREF
 
   result = (*(_QWORD *)(a1 + 40) >> 60) & 7;
-  v12[0] = 0LL;
+  v11[0] = 0LL;
   if ( result == 3 )
   {
     CurrentIrql = 17;
@@ -44,12 +43,12 @@ char __fastcall MiClearPfnImageVerified(ULONG_PTR a1, char a2)
     {
       if ( (a2 & 0x40) != 0 )
       {
-        v13 = 0;
+        v12.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx(&v13);
+            KeYieldProcessorEx(&v12);
           }
           while ( *(__int64 *)(a1 + 24) < 0 );
         }
@@ -65,12 +64,12 @@ char __fastcall MiClearPfnImageVerified(ULONG_PTR a1, char a2)
         {
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
         }
-        v13 = 0;
+        v12.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx(&v13);
+            KeYieldProcessorEx(&v12);
           }
           while ( *(__int64 *)(a1 + 24) < 0 );
         }
@@ -78,7 +77,7 @@ char __fastcall MiClearPfnImageVerified(ULONG_PTR a1, char a2)
     }
     if ( (a2 & 8) != 0 )
     {
-      PagePrivilege = MiGetPagePrivilege(a1, 1, (unsigned __int64)v12);
+      PagePrivilege = MiGetPagePrivilege(a1, 1, (unsigned __int64)v11);
       v8 = PagePrivilege;
       if ( PagePrivilege )
       {
@@ -101,7 +100,7 @@ char __fastcall MiClearPfnImageVerified(ULONG_PTR a1, char a2)
         {
           v10 = v9;
         }
-        if ( (int)KeSetPagePrivilege((__int64)(a1 + 0x220000000000LL) / 48, 0LL, v12, v10) < 0 )
+        if ( (int)KeSetPagePrivilege((__int64)(a1 + 0x220000000000LL) / 48, 0LL, v11, v10) < 0 )
         {
           KeBugCheckEx(0x1Au, 0x5150BuLL, (__int64)(a1 + 0x220000000000LL) / 48, 0LL, 0LL);
         }
@@ -116,8 +115,7 @@ char __fastcall MiClearPfnImageVerified(ULONG_PTR a1, char a2)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v11) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         result = CurrentIrql;
         __writecr8(CurrentIrql);

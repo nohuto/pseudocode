@@ -10,7 +10,7 @@
 void __fastcall NvmeNamespaceCleanupSanitizeContext(__int64 a1)
 {
   _IO_WORKITEM *v2; // rcx
-  __int64 v3; // rdx
+  _IRP *v3; // rdx
 
   v2 = *(_IO_WORKITEM **)(a1 + 632);
   if ( v2 )
@@ -18,7 +18,7 @@ void __fastcall NvmeNamespaceCleanupSanitizeContext(__int64 a1)
     IoFreeWorkItem(v2);
     *(_QWORD *)(a1 + 632) = 0LL;
   }
-  v3 = *(_QWORD *)(a1 + 616);
+  v3 = *(_IRP **)(a1 + 616);
   if ( v3 )
   {
     NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), v3);

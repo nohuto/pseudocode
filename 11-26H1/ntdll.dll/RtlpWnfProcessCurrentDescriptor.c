@@ -26,10 +26,10 @@ void __fastcall RtlpWnfProcessCurrentDescriptor(_WNF_STATE_NAME *OldSubscription
   int v12; // eax
   __int64 v13; // rax
   int v14; // eax
-  ULONG64 *v15; // rdi
+  _WNF_STATE_NAME *v15; // rdi
   __int64 **v16; // r14
   __int64 *i; // rax
-  ULONG64 *v18; // rax
+  _WNF_STATE_NAME *v18; // rax
   int v19; // ecx
   void *v20; // r8
 
@@ -141,26 +141,26 @@ LABEL_11:
     {
       *((_DWORD *)i + 37) = 0;
     }
-    v18 = *(ULONG64 **)(v10 + 96);
+    v18 = *(_WNF_STATE_NAME **)(v10 + 96);
     if ( !v18 )
     {
       break;
     }
     *(_QWORD *)(v10 + 96) = 0LL;
-    OldSubscriptionId = (_WNF_STATE_NAME *)v18;
+    OldSubscriptionId = v18;
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v10 + 32));
     if ( v15 )
     {
       RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v15);
     }
-    v15 = (ULONG64 *)OldSubscriptionId;
+    v15 = OldSubscriptionId;
     *a4 = 0;
   }
   if ( *a4 )
   {
     *(_QWORD *)(v10 + 96) = OldSubscriptionId;
     *(_DWORD *)(v10 + 92) = 2;
-    if ( OldSubscriptionId == (_WNF_STATE_NAME *)v15 )
+    if ( OldSubscriptionId == v15 )
     {
       v15 = 0LL;
     }

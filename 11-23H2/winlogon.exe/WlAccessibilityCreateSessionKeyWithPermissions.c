@@ -34,15 +34,11 @@ __int64 __fastcall WlAccessibilityCreateSessionKeyWithPermissions(struct _WLSM_G
         HeapFree(ProcessHeap, 0, (LPVOID)lpSubKey),
         (v5 = v6) != 0) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_l(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x35u,
-        (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids,
-        v5);
+      WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x35u, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, v5);
     }
     return v5;
   }
@@ -51,15 +47,11 @@ __int64 __fastcall WlAccessibilityCreateSessionKeyWithPermissions(struct _WLSM_G
     v8 = *((_QWORD *)a1 + 4);
     if ( v8 && (v6 = WlAccessibilitypAclKeyForUser(hKey, *(void **)(v8 + 160))) != 0 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_l(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x36u,
-          (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids,
-          v6);
+        WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x36u, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, v6);
       }
     }
     else

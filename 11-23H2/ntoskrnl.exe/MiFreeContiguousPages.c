@@ -27,7 +27,7 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
   unsigned __int64 v4; // rbx
   __int64 v5; // rsi
   unsigned __int64 v6; // r12
-  __int64 v7; // rdi
+  unsigned __int64 v7; // rdi
   unsigned __int8 v8; // al
   __int16 v9; // cx
   unsigned __int64 v10; // r15
@@ -87,7 +87,7 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
           SchedulerAssist[5] &= result;
           if ( v14 )
           {
-            result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -112,8 +112,8 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
   if ( v4 )
   {
     MiReturnCommit(v5, v4);
-    result = (__int64)&MiSystemPartition;
-    if ( (_UNKNOWN *)v5 != &MiSystemPartition )
+    result = (__int64)MiSystemPartition;
+    if ( (unsigned __int16 *)v5 != MiSystemPartition )
     {
       goto LABEL_40;
     }

@@ -51,7 +51,7 @@ NTSTATUS TpAllocIoCompletion(
       v12 = TppCleanupGroupMemberInitialize(
               (__int64)Heap,
               (__int64)Context,
-              (__int64)CallbackEnviron,
+              CallbackEnviron,
               Flags,
               (__int64)&TppIopCleanupGroupMemberVFuncs);
       v17 = v12;

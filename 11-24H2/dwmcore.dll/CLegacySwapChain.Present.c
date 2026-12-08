@@ -189,7 +189,7 @@ LABEL_12:
     v28 = 4LL;
     v30 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_PRESENT,
       v14,
       4u,

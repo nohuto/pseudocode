@@ -27,7 +27,7 @@ __int64 __fastcall CPinnedList::GetState(
   if ( a2 )
   {
     v9 = 0LL;
-    DataObjectFromShellItemArray = CreateDataObjectFromShellItemArray((__int64)a2, (__int64)a2, (void **)&v9);
+    DataObjectFromShellItemArray = CreateDataObjectFromShellItemArray(a2, (__int64)a2, (void **)&v9);
     if ( DataObjectFromShellItemArray >= 0 )
     {
       DataObjectFromShellItemArray = IShellExtInit_Initialize(this - 5, 0LL, v9, 0LL);

@@ -12,17 +12,17 @@
  *     <none>
  */
 
-char __fastcall KiCheckPrcbAffinityEx(_WORD *a1, __int64 a2)
+char __fastcall KiCheckPrcbAffinityEx(_WORD *a1, struct _KPRCB *a2)
 {
-  __int64 v2; // rax
+  __int64 Group; // rax
 
-  v2 = *(unsigned __int8 *)(a2 + 208);
-  if ( (unsigned __int16)v2 >= *a1 )
+  Group = a2->Group;
+  if ( (unsigned __int16)Group >= *a1 )
   {
     return 0;
   }
   else
   {
-    return (*(_QWORD *)&a1[4 * v2 + 4] >> *(_BYTE *)(a2 + 209)) & 1;
+    return (*(_QWORD *)&a1[4 * Group + 4] >> a2->GroupIndex) & 1;
   }
 }

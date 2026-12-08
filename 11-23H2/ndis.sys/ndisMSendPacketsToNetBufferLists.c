@@ -63,7 +63,7 @@ void __fastcall ndisMSendPacketsToNetBufferLists(_QWORD *a1, struct _NDIS_PACKET
         {
           if ( (*(_DWORD *)(v12 + 56) & 1) != 0 )
           {
-            PktMonClientNblLogNdis(v7 + 984, v10, v9, 2LL);
+            PktMonClientNblLogNdis((_PKTMON_EDGE_CONTEXT *)(v7 + 984), v10, v9, 2LL);
           }
         }
       }

@@ -96,7 +96,7 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   }
   if ( Priority != v9 )
   {
-    KiSetQuantumTargetThread((__int64)Thread, (__int64)CurrentPrcb, v7);
+    KiSetQuantumTargetThread(Thread, CurrentPrcb, v7);
   }
   BasePriority = Thread->BasePriority;
   if ( BasePriority >= 16 )
@@ -157,8 +157,8 @@ LABEL_16:
   }
 LABEL_22:
   Thread->ThreadLock = 0LL;
-  KiProcessDeferredReadyList(CurrentPrcb, &v21, CurrentIrql);
-  if ( (WORD2(PerfGlobalGroupMask) & 0x2000) != 0 )
+  KiProcessDeferredReadyList((__int64)CurrentPrcb, &v21, CurrentIrql);
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x2000) != 0 )
   {
     if ( v4 )
     {

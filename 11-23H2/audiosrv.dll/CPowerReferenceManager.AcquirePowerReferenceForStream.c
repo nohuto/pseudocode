@@ -70,7 +70,7 @@ _QWORD **__fastcall CPowerReferenceManager::AcquirePowerReferenceForStream(__int
   __int128 v45; // [rsp+40h] [rbp-248h] BYREF
   int v46; // [rsp+50h] [rbp-238h]
   __int64 v47; // [rsp+58h] [rbp-230h]
-  struct _Mtx_internal_imp_t *v48; // [rsp+60h] [rbp-228h]
+  __int64 v48; // [rsp+60h] [rbp-228h]
   _QWORD **v49; // [rsp+68h] [rbp-220h]
   __int64 v50; // [rsp+70h] [rbp-218h] BYREF
   std::_Ref_count_base *v51; // [rsp+78h] [rbp-210h]
@@ -264,7 +264,7 @@ LABEL_20:
   if ( v20 )
   {
     v33 = (struct _Mtx_internal_imp_t *)(a1 + 664);
-    v48 = (struct _Mtx_internal_imp_t *)(a1 + 664);
+    v48 = a1 + 664;
     v34 = _Mtx_lock((_Mtx_t)(a1 + 664));
     if ( v34 )
     {
@@ -314,7 +314,7 @@ LABEL_20:
           if ( v37 )
           {
             _InterlockedIncrement(v37 + 2);
-            v33 = v48;
+            v33 = (struct _Mtx_internal_imp_t *)v48;
             v37 = (volatile signed __int32 *)*((_QWORD *)&v45 + 1);
             v36 = (CXvmPowerReferenceManager *)v45;
           }

@@ -46,7 +46,7 @@ ULONG_PTR __fastcall SfnINLPDELETEITEMSTRUCT(
   __int128 v27; // [rsp+A8h] [rbp-60h]
   __int128 v28; // [rsp+B8h] [rbp-50h]
   __int64 v29; // [rsp+C8h] [rbp-40h]
-  __int64 v30; // [rsp+D0h] [rbp-38h]
+  ULONG_PTR v30; // [rsp+D0h] [rbp-38h]
   volatile void *Source; // [rsp+110h] [rbp+8h] BYREF
   int v32; // [rsp+118h] [rbp+10h] BYREF
 

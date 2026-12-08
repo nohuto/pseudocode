@@ -17,7 +17,7 @@
 
 void __fastcall ObClearProcessDeviceMap(__int64 a1)
 {
-  __int64 ProcessServerSilo; // rax
+  _EJOB *ProcessServerSilo; // rax
   char *ServerSiloGlobals; // rax
   struct _KTHREAD *CurrentThread; // rdx
   unsigned __int64 *v5; // rdi
@@ -29,7 +29,7 @@ void __fastcall ObClearProcessDeviceMap(__int64 a1)
 
   if ( *(_QWORD *)(a1 + 792) )
   {
-    ProcessServerSilo = PsGetProcessServerSilo(a1);
+    ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(a1);
     ServerSiloGlobals = (char *)PsGetServerSiloGlobals(ProcessServerSilo);
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;

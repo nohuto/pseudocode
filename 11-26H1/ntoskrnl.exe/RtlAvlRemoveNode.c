@@ -60,14 +60,14 @@
  *     RtlpTreeDoubleRotateNodes
  */
 
-char __fastcall RtlAvlRemoveNode(__int64 *a1, __int64 a2)
+char __fastcall RtlAvlRemoveNode(struct _LIST_ENTRY *a1, __int64 a2)
 {
   __int64 v2; // r14
   __int64 v3; // rbp
-  __int64 v4; // rdi
+  struct _LIST_ENTRY *v4; // rdi
   __int64 v6; // rax
   unsigned __int64 v7; // rbx
-  __int64 v8; // rcx
+  __int64 Flink; // rcx
   char v9; // bp
   _BYTE *v10; // r14
   char v11; // si
@@ -75,7 +75,7 @@ char __fastcall RtlAvlRemoveNode(__int64 *a1, __int64 a2)
   __int64 v13; // r12
   unsigned __int64 v14; // r12
   bool v15; // zf
-  __int64 v16; // rdi
+  signed __int64 v16; // rdi
   int v17; // r12d
   __int64 v18; // r15
   unsigned __int64 v19; // rcx
@@ -103,10 +103,10 @@ char __fastcall RtlAvlRemoveNode(__int64 *a1, __int64 a2)
 
   v2 = *(_QWORD *)a2;
   v3 = *(_QWORD *)(a2 + 8);
-  v4 = v3;
+  v4 = (struct _LIST_ENTRY *)v3;
   if ( *(_QWORD *)a2 )
   {
-    v4 = *(_QWORD *)a2;
+    v4 = *(struct _LIST_ENTRY **)a2;
   }
   v6 = -v2;
   if ( (-(__int64)(v2 != 0) & v3) != 0 )
@@ -200,11 +200,11 @@ char __fastcall RtlAvlRemoveNode(__int64 *a1, __int64 a2)
     }
     else
     {
-      if ( *a1 != a2 )
+      if ( a1->Flink != (struct _LIST_ENTRY *)a2 )
       {
-        RtlpRbReportFatalError(*a1, a2, (__int64)a1);
+        RtlpRbReportFatalError((__int64)a1->Flink, a2, (__int64)a1);
       }
-      *a1 = v16;
+      a1->Flink = (struct _LIST_ENTRY *)v16;
     }
     while ( 1 )
     {
@@ -235,7 +235,7 @@ LABEL_11:
         v39 = *(_BYTE *)(*v24 + 16) & 3;
         if ( v39 == ((unsigned __int8)v9 ^ 2) )
         {
-          v6 = RtlpTreeDoubleRotateNodes(a1, v7, v25, v9 == 1);
+          v6 = RtlpTreeDoubleRotateNodes((__int64 *)a1, v7, v25, v9 == 1);
           *v10 &= 0xFCu;
           v7 = v6;
           v35 = *(_BYTE *)(v25 + 16);
@@ -286,11 +286,11 @@ LABEL_11:
           }
           else
           {
-            if ( *a1 != v7 )
+            if ( a1->Flink != (struct _LIST_ENTRY *)v7 )
             {
-              RtlpRbReportFatalError(*a1, v7, (__int64)a1);
+              RtlpRbReportFatalError((__int64)a1->Flink, v7, (__int64)a1);
             }
-            *a1 = v25;
+            a1->Flink = (struct _LIST_ENTRY *)v25;
           }
           *(_QWORD *)(v25 + 16) ^= (*(_QWORD *)(v25 + 16) ^ v28) & 0xFFFFFFFFFFFFFFFCuLL;
           v30 = *(_QWORD *)(v25 + 8 * v40);
@@ -336,12 +336,12 @@ LABEL_11:
   v7 = *(_QWORD *)(a2 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
   if ( v4 )
   {
-    v8 = *(_QWORD *)(v4 + 16);
-    if ( v8 != a2 )
+    Flink = (__int64)v4[1].Flink;
+    if ( Flink != a2 )
     {
-      RtlpRbReportFatalError(v8, a2, v4);
+      RtlpRbReportFatalError(Flink, a2, (__int64)v4);
     }
-    *(_QWORD *)(v4 + 16) = v7;
+    v4[1].Flink = (struct _LIST_ENTRY *)v7;
   }
   if ( v7 )
   {
@@ -361,10 +361,10 @@ LABEL_11:
     }
     goto LABEL_11;
   }
-  if ( *a1 != a2 )
+  if ( a1->Flink != (struct _LIST_ENTRY *)a2 )
   {
-    RtlpRbReportFatalError(*a1, a2, (__int64)a1);
+    RtlpRbReportFatalError((__int64)a1->Flink, a2, (__int64)a1);
   }
-  *a1 = v4;
+  a1->Flink = v4;
   return v6;
 }

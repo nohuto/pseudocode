@@ -19,37 +19,37 @@
 
 __int64 __fastcall KfdDispatchDevCtl(__int64 a1, _IRP *a2)
 {
-  unsigned int *p_MajorFunction; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   ULONG_PTR *p_Information; // rdi
   _IRP *MasterIrp; // rsi
-  int LayerStatistics; // ebx
-  ULONG_PTR v7; // r12
-  unsigned int v8; // r15d
-  unsigned int v9; // r14d
+  NTSTATUS LayerStatistics; // ebx
+  ULONG_PTR Length; // r12
+  ULONG Options; // r15d
+  unsigned int LowPart; // r14d
   __int64 v10; // rcx
-  int Statistics; // eax
+  NTSTATUS Statistics; // eax
   _DWORD *v13; // rax
   int v14; // eax
-  int inited; // eax
+  NTSTATUS inited; // eax
   __int64 v16; // r8
   unsigned int *v17; // [rsp+68h] [rbp+38h] BYREF
 
-  p_MajorFunction = (unsigned int *)&a2->Tail.Overlay.CurrentStackLocation->MajorFunction;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   p_Information = &a2->IoStatus.Information;
   MasterIrp = a2->AssociatedIrp.MasterIrp;
   LayerStatistics = 0;
   LODWORD(v17) = 0;
-  v7 = p_MajorFunction[2];
-  v8 = p_MajorFunction[4];
-  a2->IoStatus.Information = v7;
-  v9 = p_MajorFunction[6];
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  a2->IoStatus.Information = Length;
+  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   if ( (unsigned int)NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread()) == 1 )
   {
     goto LABEL_2;
   }
   v10 = 0LL;
   v13 = &gFwppContainerAllowedIoctls;
-  while ( *v13 != v9 )
+  while ( *v13 != LowPart )
   {
     v10 = (unsigned int)(v10 + 1);
     ++v13;
@@ -64,75 +64,75 @@ LABEL_33:
   if ( v14 )
   {
 LABEL_2:
-    if ( v9 <= 0x12803C )
+    if ( LowPart <= 0x12803C )
     {
-      if ( v9 == 1212476 )
+      if ( LowPart == 1212476 )
       {
         if ( (unsigned int)FwppBfeStateGetResetCount0(v10, 4LL, 0LL) == 1 )
         {
           goto LABEL_15;
         }
-        Statistics = IoctlKfdResetState((__int64)MasterIrp, (unsigned int)v7, (__int64)p_Information, (__int64)a2);
+        Statistics = IoctlKfdResetState((__int64)MasterIrp, (unsigned int)Length, (__int64)p_Information, (__int64)a2);
       }
       else
       {
-        if ( v9 <= 0x12801C )
+        if ( LowPart <= 0x12801C )
         {
-          if ( v9 != 1212444 && v9 != 1196100 )
+          if ( LowPart != 1212444 && LowPart != 1196100 )
           {
-            switch ( v9 )
+            switch ( LowPart )
             {
               case 0x124048u:
               case 0x12404Cu:
               case 0x124050u:
-                Statistics = IoctlKfdSetBfeEngineSd(v9, (__int64)MasterIrp, v8);
+                Statistics = IoctlKfdSetBfeEngineSd(LowPart, (__int64)MasterIrp, Options);
                 goto LABEL_14;
               case 0x128004u:
-                Statistics = IoctlKfdAddIndex((__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+                Statistics = IoctlKfdAddIndex((__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
                 goto LABEL_14;
               case 0x128008u:
-                Statistics = IoctlKfdDeleteIndex((__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+                Statistics = IoctlKfdDeleteIndex((__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
                 goto LABEL_14;
               case 0x128018u:
-                Statistics = IoctlKfdBatchUpdate((__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+                Statistics = IoctlKfdBatchUpdate((__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
                 goto LABEL_14;
             }
 LABEL_68:
-            LayerStatistics = -1073741811;
+            LayerStatistics = STATUS_INVALID_PARAMETER;
             goto LABEL_15;
           }
 LABEL_27:
-          Statistics = FwppDispatchDevCtl0(v9, (__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+          Statistics = FwppDispatchDevCtl0(LowPart, (__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
           goto LABEL_14;
         }
-        switch ( v9 )
+        switch ( LowPart )
         {
           case 0x128020u:
             goto LABEL_27;
           case 0x128028u:
-            Statistics = IoctlKfdAddCache((__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+            Statistics = IoctlKfdAddCache((__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
             goto LABEL_14;
           case 0x12802Cu:
-            Statistics = IoctlKfdDeleteCache((__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+            Statistics = IoctlKfdDeleteCache((__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
             goto LABEL_14;
           case 0x128030u:
             Statistics = IoctlKfdCommitTransaction(
                            (__int64)MasterIrp,
-                           (unsigned int)v7,
+                           (unsigned int)Length,
                            (__int64)p_Information,
                            (__int64)a2);
             goto LABEL_14;
           case 0x128034u:
-            Statistics = IoctlKfdAbortTransaction((__int64)MasterIrp, v8, (__int64)p_Information, (__int64)a2);
+            Statistics = IoctlKfdAbortTransaction((__int64)MasterIrp, Options, (__int64)p_Information, (__int64)a2);
             goto LABEL_14;
         }
-        if ( v9 != 1212472 )
+        if ( LowPart != 1212472 )
         {
           goto LABEL_68;
         }
         LayerStatistics = IoctlKfdQueryLayerStatistics(
                             (__int64)MasterIrp,
-                            (unsigned int)v7,
+                            (unsigned int)Length,
                             (__int64)p_Information,
                             (__int64)a2);
         if ( LayerStatistics < 0 )
@@ -145,9 +145,9 @@ LABEL_14:
       LayerStatistics = Statistics;
       goto LABEL_15;
     }
-    if ( v9 > 0x12806C )
+    if ( LowPart > 0x12806C )
     {
-      switch ( v9 )
+      switch ( LowPart )
       {
         case 0x128070u:
           Statistics = WfpVpnUninitNrptTriggers(p_Information, 0);
@@ -157,7 +157,7 @@ LABEL_14:
           goto LABEL_14;
         case 0x128078u:
           v17 = 0LL;
-          LayerStatistics = WfpSetConfigureParametersDecodeHelper((__int64)MasterIrp, v8, (__int64)&v17);
+          LayerStatistics = WfpSetConfigureParametersDecodeHelper((__int64)MasterIrp, Options, (__int64)&v17);
           if ( LayerStatistics < 0 )
           {
             goto LABEL_15;
@@ -166,7 +166,7 @@ LABEL_14:
           break;
         case 0x12807Cu:
           v17 = 0LL;
-          LayerStatistics = WfpSetVpnTriggerSecurityDescriptorDecodeHelper((__int64)MasterIrp, v8, (__int64)&v17);
+          LayerStatistics = WfpSetVpnTriggerSecurityDescriptorDecodeHelper((__int64)MasterIrp, Options, (__int64)&v17);
           if ( LayerStatistics < 0 )
           {
             goto LABEL_15;
@@ -187,11 +187,11 @@ LABEL_14:
     }
     else
     {
-      switch ( v9 )
+      switch ( LowPart )
       {
         case 0x12806Cu:
           v17 = 0LL;
-          LayerStatistics = WfpNrptTriggerDecodeHelper((__int64)MasterIrp, v8, (__int64)&v17);
+          LayerStatistics = WfpNrptTriggerDecodeHelper((__int64)MasterIrp, Options, (__int64)&v17);
           if ( LayerStatistics < 0 )
           {
             goto LABEL_15;
@@ -202,7 +202,7 @@ LABEL_14:
           goto LABEL_27;
         case 0x128058u:
           v17 = 0LL;
-          LayerStatistics = WfpSetVpnTriggerSidsDecodeHelper((__int64)MasterIrp, v8, (__int64)&v17);
+          LayerStatistics = WfpSetVpnTriggerSidsDecodeHelper((__int64)MasterIrp, Options, (__int64)&v17);
           if ( LayerStatistics < 0 )
           {
             goto LABEL_15;
@@ -214,7 +214,7 @@ LABEL_14:
           goto LABEL_14;
         case 0x128060u:
           v17 = 0LL;
-          LayerStatistics = WfpSetVpnTriggerFilePathsDecodeHelper((__int64)MasterIrp, v8, (__int64)&v17);
+          LayerStatistics = WfpSetVpnTriggerFilePathsDecodeHelper((__int64)MasterIrp, Options, (__int64)&v17);
           if ( LayerStatistics < 0 )
           {
             goto LABEL_15;
@@ -226,7 +226,7 @@ LABEL_14:
           goto LABEL_14;
         case 0x128068u:
           v17 = 0LL;
-          LayerStatistics = WfpSetDisconnectDecodeHelper((__int64)MasterIrp, v8, (__int64)&v17);
+          LayerStatistics = WfpSetDisconnectDecodeHelper((__int64)MasterIrp, Options, (__int64)&v17);
           if ( LayerStatistics < 0 )
           {
             goto LABEL_15;

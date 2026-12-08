@@ -20,8 +20,8 @@ __int64 __fastcall _OnContainerNavigate__QIXamlSwitcherWindowInteractionEvents__
         void **a4)
 {
   unsigned int v4; // esi
-  _QWORD **v6; // rdi
-  __int64 (__fastcall *v7)(_QWORD **, GUID *, __int64 *); // rbx
+  struct IUnknown *v6; // rdi
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
   int v8; // eax
   int v9; // eax
   _QWORD *v10; // rax
@@ -32,11 +32,14 @@ __int64 __fastcall _OnContainerNavigate__QIXamlSwitcherWindowInteractionEvents__
 
   v4 = a2;
   v14 = 0LL;
-  v6 = (_QWORD **)Windows::UI::Core::CoreWindow::GetForCurrentThread(a1, a2, a3, a4);
+  v6 = (struct IUnknown *)Windows::UI::Core::CoreWindow::GetForCurrentThread(a1, a2, a3, a4);
   *(_QWORD *)v12 = v6;
-  v7 = (__int64 (__fastcall *)(_QWORD **, GUID *, __int64 *))**v6;
+  QueryInterface = v6->lpVtbl->QueryInterface;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
-  v8 = v7(v6, &GUID_45d64a29_a63e_4cb6_b498_5781d298cb4f, &v14);
+  v8 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))QueryInterface)(
+         v6,
+         &GUID_45d64a29_a63e_4cb6_b498_5781d298cb4f,
+         &v14);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -46,7 +49,7 @@ __int64 __fastcall _OnContainerNavigate__QIXamlSwitcherWindowInteractionEvents__
       (const char *)(unsigned int)v8,
       v12[0]);
   }
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v6);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
   v15 = 0LL;
   v9 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v14 + 24LL))(v14, &v15);
   if ( v9 < 0 )

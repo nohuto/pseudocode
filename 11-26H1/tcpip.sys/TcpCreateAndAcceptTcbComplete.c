@@ -27,18 +27,18 @@
 void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, unsigned int *a2, __int64 a3)
 {
   __int64 v6; // rdi
-  KSPIN_LOCK v7; // rax
+  __int64 v7; // rax
   char v8; // r15
   int v9; // eax
   unsigned __int64 v10; // rcx
   PKSPIN_LOCK *v11; // rax
   KSPIN_LOCK *v12; // rsi
   int v13; // r12d
-  KSPIN_LOCK v14; // rax
+  ULONG_PTR v14; // rax
   int v15; // edi
   ADDRESS_FAMILY v16; // r14
   HANDLE ProcessId; // rax
-  KSPIN_LOCK v18; // r9
+  __int64 v18; // r9
   char v19; // r13
   int v20; // ecx
   const IN_ADDR *v21; // r9
@@ -52,7 +52,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, unsigned int *a2
   IN_ADDR *v29; // rax
   int v30; // ecx
   ADDRESS_FAMILY v31; // di
-  KSPIN_LOCK v32; // r10
+  __int64 v32; // r10
   ADDRESS_FAMILY v33; // si
   char v34; // r14
   IN_ADDR *v35; // rax

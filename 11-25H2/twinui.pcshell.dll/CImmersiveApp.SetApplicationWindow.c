@@ -45,9 +45,9 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
   CImmersiveAppTelemetry::SetApplicationWindow::StartActivity(
     (CImmersiveAppTelemetry::SetApplicationWindow *)v18,
     *(const unsigned __int16 **)(a1 + 464));
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sdq(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, v8, *(const wchar_t **)(a1 + 464), *(_DWORD *)(a1 + 472), a2);
+    WPP_SF_Sdq(WPP_GLOBAL_Control->Logger, 0xAu, v8, *(const wchar_t **)(a1 + 464), *(_DWORD *)(a1 + 472), a2);
   }
   if ( *(_BYTE *)(a1 + 608) )
   {
@@ -59,11 +59,11 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
   if ( a2 != ApplicationWindow
     || CImmersiveApp::CImmersiveWindowCollection::IsApplicationWindowGhost((CImmersiveApp::CImmersiveWindowCollection *)(a1 + 176)) )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v17) = *(_DWORD *)(a1 + 472);
       WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
         *(const wchar_t **)(a1 + 464),
@@ -90,12 +90,12 @@ __int64 __fastcall CImmersiveApp::SetApplicationWindow(__int64 a1, HWND a2, int 
     }
     if ( !a3 && a2 == ApplicationWindow && (*(_BYTE *)(a1 + 380) & 0x20) != 0 )
     {
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v15 = *(_QWORD *)(a1 + 328);
         LODWORD(v17) = *(_DWORD *)(v15 + 584);
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x1Bu,
           &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
           *(const wchar_t **)(v15 + 576),

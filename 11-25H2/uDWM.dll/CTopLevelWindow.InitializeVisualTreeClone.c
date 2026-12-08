@@ -63,11 +63,11 @@ __int64 __fastcall CTopLevelWindow::InitializeVisualTreeClone(__int64 a1, __int6
   __int64 v42; // rax
   __int64 v43; // rdx
   __int64 v44; // rdi
-  __int64 (__fastcall *v45)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v45)(__int64, RTL_SRWLOCK *); // rbx
   signed __int32 v46; // eax
   signed __int32 v47; // eax
   unsigned int v48; // [rsp+20h] [rbp-38h]
-  __int64 v49; // [rsp+60h] [rbp+8h] BYREF
+  RTL_SRWLOCK v49; // [rsp+60h] [rbp+8h] BYREF
 
   *(_BYTE *)(a1 + 200) = *(_BYTE *)(a1 + 200) & 0xEF | (8 * (a3 & 2));
   v5 = CContainerVisual::InitializeVisualTreeClone(a1, (CContainerVisual *)a2, a3);
@@ -241,9 +241,9 @@ LABEL_54:
     Microsoft::WRL::ComPtr<CSpriteVisual>::operator=(
       (CBaseObject **)(a2 + 288),
       *(CMILRefCountBase **)(v20 + *(_QWORD *)(v18 + 152) + v43));
-    v49 = 0LL;
+    v49.Ptr = 0LL;
     v44 = *(_QWORD *)(*(_QWORD *)(a1 + 288) + 144LL);
-    v45 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v44 + 48LL);
+    v45 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v44 + 48LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v49);
     v46 = v45(v44, &v49);
     v6 = v46;
@@ -253,9 +253,9 @@ LABEL_54:
     }
     else
     {
-      v47 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*(_QWORD *)(a2 + 288) + 144LL) + 56LL))(
+      v47 = (*(__int64 (__fastcall **)(_QWORD, PVOID))(**(_QWORD **)(*(_QWORD *)(a2 + 288) + 144LL) + 56LL))(
               *(_QWORD *)(*(_QWORD *)(a2 + 288) + 144LL),
-              v49);
+              v49.Ptr);
       v6 = v47;
       if ( v47 >= 0 )
       {

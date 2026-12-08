@@ -10,6 +10,6 @@
 void __fastcall ATL::CAtlMap<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,Microsoft::WRL::ComPtr<IWeakReference>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>,ATL::CElementTraits<Microsoft::WRL::ComPtr<IWeakReference>>>::CPair::~CPair(
         _QWORD *a1)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)a1 + 1);
   ATL::CStringData::Release((ATL::CStringData *)(*a1 - 24LL));
 }

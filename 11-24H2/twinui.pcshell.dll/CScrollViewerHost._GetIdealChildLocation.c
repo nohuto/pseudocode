@@ -22,7 +22,7 @@ __int64 __fastcall CScrollViewerHost::_GetIdealChildLocation(__int64 a1, _DWORD 
   a2[1] = 0;
   a2[2] = v2;
   a2[3] = v3;
-  v4 = (_OWORD *)RelativeMargins::ApplyMargins((double *)(a1 + 416), (__int64)v8, a2);
+  v4 = (_OWORD *)RelativeMargins::ApplyMargins((double *)(a1 + 416), (tagRECT *)v8, a2);
   *(_OWORD *)v5 = *v4;
   *(_DWORD *)v5 += v6[99];
   *(_DWORD *)(v5 + 8) -= v6[100];

@@ -12,14 +12,14 @@
 
 char __fastcall VfDifCaptureDriverEntry(struct _DRIVER_OBJECT *a1)
 {
-  unsigned __int64 DriverInit; // rcx
+  PDRIVER_INITIALIZE DriverInit; // rcx
   _QWORD *Node; // rax
   PVOID Pool2; // rax
 
-  DriverInit = (unsigned __int64)a1->DriverInit;
+  DriverInit = a1->DriverInit;
   if ( DriverInit )
   {
-    Node = VfTargetDriversGetNode(DriverInit);
+    Node = VfTargetDriversGetNode((unsigned __int64)DriverInit);
     if ( Node )
     {
       Node[6] = a1;
@@ -35,6 +35,6 @@ char __fastcall VfDifCaptureDriverEntry(struct _DRIVER_OBJECT *a1)
     return 0;
   }
   *(_QWORD *)&a1->DriverExtension[1].ServiceKeyName.Length = Pool2;
-  ViDifCaptureDriverEntry((__int64)a1);
+  ViDifCaptureDriverEntry(a1);
   return 1;
 }

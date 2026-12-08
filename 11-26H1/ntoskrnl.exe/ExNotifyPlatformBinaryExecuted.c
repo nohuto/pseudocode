@@ -48,7 +48,7 @@ void __fastcall ExNotifyPlatformBinaryExecuted(__int64 a1, __int64 a2, __int64 a
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpPlatformBinaryLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpPlatformBinaryLock);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( v9 )
   {
     ExFreePoolWithTag(v9, 'TBPW');

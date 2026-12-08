@@ -104,8 +104,8 @@ __int64 __fastcall EtwpNotifyGuid(__int64 a1, __int64 a2, char a3)
       }
       v9 = 128;
       v10 = 0;
-      v27 = EtwpCheckGuidAccess((unsigned int *)PrivateLoggerSecurityGuid, 0x80u, 0LL);
-      *(_OWORD *)(a2 + 40) = PrivateLoggerNotificationGuid;
+      v27 = EtwpCheckGuidAccess(&PrivateLoggerSecurityGuid.Data1, 0x80u, 0LL);
+      *(GUID *)(a2 + 40) = PrivateLoggerNotificationGuid;
       v29 = v27 < 0;
     }
     else
@@ -116,7 +116,7 @@ __int64 __fastcall EtwpNotifyGuid(__int64 a1, __int64 a2, char a3)
     v11 = *(_DWORD *)(a2 + 32);
     *(_DWORD *)(a2 + 20) = 0;
     v30 = v11;
-    GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (_DWORD *)(a2 + 40), v10);
+    GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (GUID *)(a2 + 40), v10);
     v13 = GuidEntryByGuid;
     if ( !GuidEntryByGuid )
     {

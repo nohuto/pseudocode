@@ -309,7 +309,7 @@ LABEL_11:
   }
   else
   {
-    RtlInitFunctionOverrideCapabilities((signed __int64 *)&stru_140C65A40);
+    RtlInitFunctionOverrideCapabilities(&stru_140C65A40);
   }
   MiInitializeDecayPfns();
   if ( ((unsigned __int8)&stru_140C683A0 & 0xF) != 0 )
@@ -367,7 +367,7 @@ LABEL_28:
     byte_140C68002 = 19;
     return 0;
   }
-  if ( !(unsigned int)MmInitializeProcessor((__int64)KeGetCurrentPrcb()) )
+  if ( !(unsigned int)MmInitializeProcessor(KeGetCurrentPrcb()) )
   {
     byte_140C68002 = 10;
     return 0;

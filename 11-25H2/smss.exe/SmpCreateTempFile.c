@@ -9,7 +9,7 @@
  *     SmpQueryFileExists
  */
 
-NTSTATUS __fastcall SmpCreateTempFile(__int64 a1, __int64 a2, _UNICODE_STRING *a3)
+NTSTATUS __fastcall SmpCreateTempFile(_UNICODE_STRING *a1, __int64 a2, _UNICODE_STRING *a3)
 {
   unsigned int i; // ebx
   NTSTATUS result; // eax
@@ -21,7 +21,7 @@ NTSTATUS __fastcall SmpCreateTempFile(__int64 a1, __int64 a2, _UNICODE_STRING *a
   for ( i = 0; i < 0x64; ++i )
   {
     LODWORD(v8) = (unsigned __int16)(((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) + i);
-    result = RtlStringCbPrintfW(pszDest, 0x208uLL, L"%s\\%s%4.4x.tmp", *(_QWORD *)(a1 + 8), a2, v8);
+    result = RtlStringCbPrintfW(pszDest, 0x208uLL, L"%s\\%s%4.4x.tmp", a1->Buffer, a2, v8);
     if ( result < 0 )
     {
       return result;

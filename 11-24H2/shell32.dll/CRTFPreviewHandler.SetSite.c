@@ -12,7 +12,7 @@ __int64 __fastcall CRTFPreviewHandler::SetSite(CRTFPreviewHandler *this, struct 
   void (__fastcall ***v3)(_QWORD, GUID *, char *); // rcx
 
   IUnknown_Set((IUnknown **)this + 8, a2);
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
   v3 = (void (__fastcall ***)(_QWORD, GUID *, char *))*((_QWORD *)this + 8);
   if ( v3 )
   {

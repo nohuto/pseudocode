@@ -40,7 +40,7 @@ __int64 __fastcall PfGenerateTrace(__int64 a1, int a2)
     ObfReferenceObject(*(PVOID *)a1);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PfTGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PfTGlobals);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PfTGlobals);
     }
     KeAbPostRelease((ULONG_PTR)&PfTGlobals);
     KeLeaveCriticalRegion();
@@ -58,7 +58,7 @@ __int64 __fastcall PfGenerateTrace(__int64 a1, int a2)
     v5 = -1073741177;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PfTGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PfTGlobals);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PfTGlobals);
     }
     KeAbPostRelease((ULONG_PTR)&PfTGlobals);
     KeLeaveCriticalRegion();

@@ -12,7 +12,7 @@ _BOOL8 __fastcall IoIsKernelPagingRead(__int64 a1)
   __int64 v2; // rcx
   __int16 v3; // dx
 
-  HasExtensionType = IopIrpHasExtensionType(a1, 8u);
+  HasExtensionType = IopIrpHasExtensionType((PIRP)a1, 8u);
   LOBYTE(v3) = 0;
   if ( HasExtensionType )
   {

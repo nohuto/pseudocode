@@ -63,6 +63,6 @@ bool __fastcall Mobility::Pinning::IsInRestrictedRegion(Mobility::Pinning *this)
   v6 = CompareStringOrdinal(StringRawBuffer, -1, L"CN", -1, 1) == 2;
   WindowsDeleteString(string);
   string = 0LL;
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v10);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v10);
   return v6;
 }

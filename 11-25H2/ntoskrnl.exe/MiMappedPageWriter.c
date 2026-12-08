@@ -24,7 +24,7 @@ __int64 __fastcall MiMappedPageWriter(__int64 a1)
   struct _KTHREAD *CurrentThread; // rbp
   KPRIORITY v3; // eax
   PVOID *p_Object; // rcx
-  char *v5; // rdx
+  __int64 v5; // rdx
   __int64 v6; // r8
   unsigned int v7; // r14d
   unsigned __int64 v8; // rax
@@ -50,12 +50,12 @@ __int64 __fastcall MiMappedPageWriter(__int64 a1)
   *((_DWORD *)&CurrentThread[1].SwapListEntry + 3) |= 2u;
   p_Object = &Object;
   v18 = v3;
-  v5 = (char *)(a1 + 7312);
+  v5 = a1 + 7312;
   v6 = 16LL;
   do
   {
-    *p_Object = v5;
-    v5 += 24;
+    *p_Object = (PVOID)v5;
+    v5 += 24LL;
     ++p_Object;
     --v6;
   }
@@ -109,7 +109,7 @@ LABEL_19:
               _InterlockedDecrement((volatile signed __int32 *)(a1 + 672));
               if ( (Pool[5] & 1) != 0 )
               {
-                MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+                MiLockPartitionMappedWriter(a1, CurrentThread);
                 v17 = (_QWORD *)v12[1];
                 if ( (_QWORD *)*v17 != v12 )
                 {
@@ -120,7 +120,7 @@ LABEL_33:
                 Pool[1] = v17;
                 *v17 = Pool;
                 v12[1] = Pool;
-                MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+                MiUnlockPartitionMappedWriter(a1, CurrentThread);
               }
               else
               {
@@ -134,7 +134,7 @@ LABEL_33:
         }
       }
       Pool = 0LL;
-      MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+      MiLockPartitionMappedWriter(a1, CurrentThread);
       v12 = (_QWORD *)(a1 + 680);
       v13 = *(__int64 **)(a1 + 680);
       if ( v13 == (__int64 *)(a1 + 680) )
@@ -156,7 +156,7 @@ LABEL_33:
         *v12 = v14;
         *(_QWORD *)(v14 + 8) = v12;
       }
-      MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+      MiUnlockPartitionMappedWriter(a1, CurrentThread);
       if ( Pool )
       {
         goto LABEL_19;

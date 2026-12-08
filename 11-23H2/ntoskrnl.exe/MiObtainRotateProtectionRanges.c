@@ -16,9 +16,9 @@ __int64 __fastcall MiObtainRotateProtectionRanges(ULONG_PTR a1, unsigned __int64
   _KPROCESS *Process; // r14
   unsigned __int8 v10; // r12
   int v11; // eax
-  _QWORD *Pool; // rax
-  _QWORD *v13; // rcx
-  _QWORD *v14; // rax
+  __int64 *Pool; // rax
+  __int64 *v13; // rcx
+  __int64 **v14; // rax
   _QWORD *v15; // rcx
   __int64 v16; // rax
   int v18; // [rsp+50h] [rbp-10h] BYREF
@@ -34,7 +34,7 @@ __int64 __fastcall MiObtainRotateProtectionRanges(ULONG_PTR a1, unsigned __int64
   v21 = 0;
   v22 = 0;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v10 = MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  v10 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1664));
   while ( a2 <= a3 )
   {
     MiQueryAddressState(a2, a3, v10, a1, 0LL, &v22, &v19, &v21, &v20, &v18);
@@ -44,7 +44,7 @@ __int64 __fastcall MiObtainRotateProtectionRanges(ULONG_PTR a1, unsigned __int64
       v7 = -1073741755;
       break;
     }
-    Pool = MiAllocatePool(64LL, 0x28uLL, 0x6252694Du);
+    Pool = (__int64 *)MiAllocatePool(64LL, 0x28uLL, 0x6252694Du);
     v13 = Pool;
     if ( !Pool )
     {
@@ -54,14 +54,14 @@ __int64 __fastcall MiObtainRotateProtectionRanges(ULONG_PTR a1, unsigned __int64
     Pool[2] = a2;
     Pool[3] = v20;
     *((_DWORD *)Pool + 8) = v22;
-    v14 = *(_QWORD **)(a4 + 8);
-    if ( *v14 != a4 )
+    v14 = *(__int64 ***)(a4 + 8);
+    if ( *v14 != (__int64 *)a4 )
     {
 LABEL_16:
       __fastfail(3u);
     }
     *v13 = a4;
-    v13[1] = v14;
+    v13[1] = (__int64)v14;
     *v14 = v13;
     a2 = v20;
     *(_QWORD *)(a4 + 8) = v13;

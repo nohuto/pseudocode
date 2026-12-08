@@ -30,27 +30,23 @@ __int64 __fastcall ShutdownWindowsWrapper(struct _WLSM_GLOBAL_CONTEXT *a1, UINT 
     UserData.Size = 4;
     EtwEventWrite(g_TraceRegHandle, &WLEvt_ShutdownWindows_Start, 1u, &UserData);
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x2000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_D(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x50u,
-      (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
-      uFlags);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x50u, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, uFlags);
   }
   RecordBlackboxInfo(L"ExitWindowsEx", 1, a1);
   if ( !ExitWindowsEx(uFlags, 0) )
   {
     LastError = GetLastError();
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x2000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       v7 = LastError;
       WPP_SF_DD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x51u,
         (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
         uFlags,

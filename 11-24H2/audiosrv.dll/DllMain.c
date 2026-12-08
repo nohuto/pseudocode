@@ -11,8 +11,8 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
 {
   BOOL v3; // edi
   const struct wil::FailureInfo *v4; // rdx
-  _QWORD *v5; // rsi
-  __int64 v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rsi
+  __int64 UmRegistrationHandle; // rcx
   __int64 v8; // [rsp+40h] [rbp-B8h] BYREF
   _BYTE v9[160]; // [rsp+50h] [rbp-A8h] BYREF
 
@@ -62,19 +62,19 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
       g_hAEWMITraceHandle = 0LL;
     }
     v5 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
       while ( v5 )
       {
-        v6 = v5[1];
-        if ( v6 )
+        UmRegistrationHandle = v5->UmRegistrationHandle;
+        if ( UmRegistrationHandle )
         {
-          EtwUnregisterTraceGuids(v6);
-          v5[1] = 0LL;
+          EtwUnregisterTraceGuids(UmRegistrationHandle);
+          v5->UmRegistrationHandle = 0LL;
         }
-        v5 = (_QWORD *)*v5;
+        v5 = v5->Next;
       }
-      WPP_GLOBAL_Control = &WPP_GLOBAL_Control;
+      WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control;
     }
   }
   return v3;

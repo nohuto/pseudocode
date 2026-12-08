@@ -12,7 +12,7 @@
 __int64 __fastcall NvmeGetIdentifyNamespaceData(_SLIST_HEADER *a1, __int64 a2, __int64 a3, __int64 a4, int a5)
 {
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
-  __int64 v9; // rdi
+  _IRP *v9; // rdi
   _IRP *v11; // rdx
   __int64 QuadPart; // rax
   unsigned int v13; // ebx
@@ -22,7 +22,7 @@ __int64 __fastcall NvmeGetIdentifyNamespaceData(_SLIST_HEADER *a1, __int64 a2, _
     return 3221225485LL;
   }
   ExtendedCommand = NvmeControllerGetExtendedCommand(a1);
-  v9 = (__int64)ExtendedCommand;
+  v9 = (_IRP *)ExtendedCommand;
   if ( !ExtendedCommand )
   {
     return 3221225626LL;

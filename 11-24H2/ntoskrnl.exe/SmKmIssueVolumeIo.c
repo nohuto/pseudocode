@@ -9,9 +9,14 @@
  *     MmMdlPageContentsState
  */
 
-__int64 __fastcall SmKmIssueVolumeIo(__int64 a1, __int64 a2, LARGE_INTEGER *a3, IO_COMPLETION_ROUTINE *a4, void *a5)
+__int64 __fastcall SmKmIssueVolumeIo(
+        struct _SMKM_FILE_INFO *a1,
+        __int64 a2,
+        LARGE_INTEGER *a3,
+        IO_COMPLETION_ROUTINE *a4,
+        void *a5)
 {
-  struct _DEVICE_OBJECT *v5; // rbp
+  PDEVICE_OBJECT VolumeDeviceObject; // rbp
   IRP *Irp; // rbx
   struct _MDL *v12; // rsi
   __int64 v13; // r9
@@ -22,7 +27,7 @@ __int64 __fastcall SmKmIssueVolumeIo(__int64 a1, __int64 a2, LARGE_INTEGER *a3, 
   ULONG v18; // r8d
   struct _IO_STACK_LOCATION *v19; // r8
 
-  v5 = *(struct _DEVICE_OBJECT **)(a1 + 24);
+  VolumeDeviceObject = a1->VolumeDeviceObject;
   if ( (*(_QWORD *)a2 & 1) != 0 )
   {
     v12 = *(struct _MDL **)(a2 + 8);
@@ -30,7 +35,7 @@ __int64 __fastcall SmKmIssueVolumeIo(__int64 a1, __int64 a2, LARGE_INTEGER *a3, 
   }
   else
   {
-    Irp = IoAllocateIrp(v5->StackSize, 0);
+    Irp = IoAllocateIrp(VolumeDeviceObject->StackSize, 0);
     if ( !Irp )
     {
       return 3221225626LL;
@@ -54,7 +59,7 @@ __int64 __fastcall SmKmIssueVolumeIo(__int64 a1, __int64 a2, LARGE_INTEGER *a3, 
   Irp->Tail.Overlay.Thread = KeGetCurrentThread();
   Irp->UserIosb = &Irp->IoStatus;
   Irp->RequestorMode = 0;
-  Irp->Tail.Overlay.OriginalFileObject = *(PFILE_OBJECT *)(a1 + 8);
+  Irp->Tail.Overlay.OriginalFileObject = a1->FileObject;
   CurrentStackLocation[-1].MajorFunction = 4 - ((*(_DWORD *)(a2 + 32) & 1) != 0);
   v18 = *(_DWORD *)(a2 + 16);
   CurrentStackLocation[-1].Parameters.Read.ByteOffset = *a3;
@@ -64,6 +69,6 @@ __int64 __fastcall SmKmIssueVolumeIo(__int64 a1, __int64 a2, LARGE_INTEGER *a3, 
   v19[-1].CompletionRoutine = a4;
   v19[-1].Context = a5;
   v19[-1].Control = -32;
-  IofCallDriver(v5, Irp);
+  IofCallDriver(VolumeDeviceObject, Irp);
   return 259LL;
 }

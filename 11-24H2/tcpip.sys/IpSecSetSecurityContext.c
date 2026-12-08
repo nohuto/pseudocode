@@ -19,14 +19,14 @@
  *     WPP_SF_sd
  */
 
-__int64 __fastcall IpSecSetSecurityContext(__int64 a1, __int64 a2)
+__int64 __fastcall IpSecSetSecurityContext(NET_BUFFER_LIST *a1, __int64 a2)
 {
   PVOID v4; // rax
   bool v5; // dl
   __int64 v6; // r8
   PVOID v7; // rbp
-  int v8; // ecx
-  unsigned int v9; // ecx
+  ULONG Flags; // ecx
+  ULONG v9; // ecx
   int v11; // eax
   __int64 v12; // rdi
 
@@ -38,16 +38,16 @@ __int64 __fastcall IpSecSetSecurityContext(__int64 a1, __int64 a2)
   {
 LABEL_3:
     *(_QWORD *)(v6 + 24) = a2;
-    v8 = *(_DWORD *)(a1 + 136);
+    Flags = a1->Flags;
     if ( a2 )
     {
-      v9 = v8 | 0x400000;
+      v9 = Flags | 0x400000;
     }
     else
     {
-      v9 = v8 & 0xFFBFFFFF;
+      v9 = Flags & 0xFFBFFFFF;
     }
-    *(_DWORD *)(a1 + 136) = v9;
+    a1->Flags = v9;
     if ( v5 )
     {
       *(_QWORD *)(v6 + 8) = MmBadPointer;
@@ -58,11 +58,11 @@ LABEL_3:
     }
     else
     {
-      WfpNblInfoDestroyIfUnused(a1);
+      WfpNblInfoDestroyIfUnused((__int64)a1);
     }
     return 0LL;
   }
-  v11 = WfpNblInfoAlloc(a1);
+  v11 = WfpNblInfoAlloc((__int64)a1);
   v12 = v11;
   if ( !v11 )
   {

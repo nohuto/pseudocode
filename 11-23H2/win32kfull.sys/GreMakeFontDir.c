@@ -86,7 +86,7 @@ __int64 __fastcall GreMakeFontDir(__int64 a1, __int64 a2, __int64 a3)
         v14 = v13;
         if ( v13 )
         {
-          v3 = GreFillFontDir((__int64)v13, v6, a2);
+          v3 = GreFillFontDir(v13, v6, a2);
           v15 = *(void (__fastcall **)(struct _IFIMETRICS *, unsigned __int64))(v8 + 3000);
           if ( v15 )
           {

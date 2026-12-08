@@ -199,7 +199,7 @@ LABEL_33:
               if ( (v31 & 2) != 0
                 || (v33 = *(_QWORD *)v26, v33 != _InterlockedCompareExchange64((volatile signed __int64 *)v26, v32, v31)) )
               {
-                ExfReleasePushLock((_QWORD *)v26);
+                ExfReleasePushLock((struct _LIST_ENTRY *)v26);
               }
               KeAbPostRelease(v26);
               KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

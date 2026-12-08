@@ -64,7 +64,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   NTSTATUS v24; // ecx
   __int64 v25; // rax
   signed int v26; // edx
-  PFILE_OBJECT v27; // r15
+  _FILE_OBJECT *v27; // r15
   __int16 *v28; // r15
   PFILE_OBJECT v29; // r14
   int v30; // r8d
@@ -121,7 +121,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   __int64 v82; // [rsp+110h] [rbp-60h]
   _IO_STACK_LOCATION *v83; // [rsp+120h] [rbp-50h]
   UNICODE_STRING DestinationString; // [rsp+128h] [rbp-48h] BYREF
-  PIRP Irp; // [rsp+180h] [rbp+10h]
+  _IRP *Irp; // [rsp+180h] [rbp+10h]
   char v86; // [rsp+188h] [rbp+18h]
 
   Irp = a2;
@@ -276,7 +276,7 @@ LABEL_198:
     v71 = 1;
     if ( (*(_DWORD *)(v8 + 4) & 1) != 0 )
     {
-      NtfsFlushVolume(a1);
+      NtfsFlushVolume((_LIST_ENTRY *)a1, v8, 5u);
       goto LABEL_94;
     }
     if ( NtfsStatusDebugFlags )
@@ -508,7 +508,7 @@ LABEL_40:
     {
       NtfsWriteFileSizes(a1, (__int64)FsContext, 0LL, 1, 1, 1);
     }
-    NtfsUpdateScbFromFileObject((__int64)v27, (__int64)FsContext, 1);
+    NtfsUpdateScbFromFileObject(v27, (__int64)FsContext, 1);
     if ( CurrentStackLocation->MinorFunction != 4 || (*(_DWORD *)(v9 + 184) & 0x5FFFFF8F) != 0 )
     {
       if ( (*(_DWORD *)(v9 + 4) & 0x10) != 0 )
@@ -811,14 +811,14 @@ LABEL_244:
       *((_QWORD *)v60 + 3) = v81[0];
     }
     v61 = Irp->Tail.Overlay.CurrentStackLocation;
-    v61[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsFlushCompletionRoutine;
+    v61[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsFlushCompletionRoutine;
     v61[-1].Context = v60;
     v61[-1].Control = -32;
   }
   else
   {
     v65 = Irp->Tail.Overlay.CurrentStackLocation;
-    v65[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsFlushCompletionRoutine;
+    v65[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsFlushCompletionRoutine;
     v65[-1].Context = (PVOID)v74;
     v65[-1].Control = -32;
   }

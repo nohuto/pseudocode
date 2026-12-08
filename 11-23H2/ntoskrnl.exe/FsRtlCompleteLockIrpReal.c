@@ -18,7 +18,7 @@ NTSTATUS *__fastcall FsRtlCompleteLockIrpReal(
         IRP *a3,
         NTSTATUS a4,
         NTSTATUS *a5,
-        __int64 a6)
+        PFILE_OBJECT a6)
 {
   NTSTATUS v6; // ebx
   NTSTATUS *result; // rax
@@ -28,7 +28,7 @@ NTSTATUS *__fastcall FsRtlCompleteLockIrpReal(
   {
     if ( a6 )
     {
-      *(_QWORD *)(a6 + 120) = 0LL;
+      a6->LastLock = 0LL;
     }
     a3->IoStatus.Status = a4;
     v6 = a1(a2, a3);

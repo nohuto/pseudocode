@@ -70,7 +70,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
     }
     wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
       &v16,
-      *(_QWORD *)(*((_QWORD *)this + 27) + 8 * v7));
+      *(RTL_SRWLOCK **)(*((_QWORD *)this + 27) + 8 * v7));
     Aumid = (__int64 *)SystemSettings::DataModel::CopilotHWKeyAppItem::getAumid(v16, (winrt::hstring *)&v17);
     v9 = std::wstring::wstring((__int64)&v21, Aumid);
     v18.Ptr = (PVOID)SystemSettings::Personalization::GetAumidForTelemetry(v9);
@@ -125,7 +125,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
         winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
           &v17,
           &v16,
-          (__int64 *)&v18);
+          &v18);
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v16);
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v18);
       }

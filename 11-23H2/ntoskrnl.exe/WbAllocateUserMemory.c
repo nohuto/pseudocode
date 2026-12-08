@@ -22,7 +22,7 @@ __int64 __fastcall WbAllocateUserMemory(__int64 a1, unsigned int a2, __int64 *a3
   PVOID *v7; // rdi
   int MemoryBlock; // esi
   struct _KTHREAD *CurrentThread; // rax
-  signed __int64 *v10; // rbx
+  _EX_RUNDOWN_REF *v10; // rbx
   __int64 v11; // rdi
   int v12; // edi
   struct _KTHREAD *v13; // rax
@@ -48,12 +48,12 @@ __int64 __fastcall WbAllocateUserMemory(__int64 a1, unsigned int a2, __int64 *a3
     goto LABEL_20;
   }
   CurrentThread = KeGetCurrentThread();
-  v10 = (signed __int64 *)(a1 + 224);
+  v10 = (_EX_RUNDOWN_REF *)(a1 + 224);
   --CurrentThread->SpecialApcDisable;
   v11 = KeAbPreAcquire(a1 + 224, 0LL);
-  if ( _InterlockedCompareExchange64(v10, 17LL, 0LL) )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v10, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v10, 0, (__int64 *)v11, (__int64)v10);
+    ExfAcquirePushLockSharedEx((signed __int64 *)v10, 0, (__int64 *)v11, (__int64)v10);
   }
   if ( v11 )
   {
@@ -77,9 +77,9 @@ __int64 __fastcall WbAllocateUserMemory(__int64 a1, unsigned int a2, __int64 *a3
       break;
     }
   }
-  if ( _InterlockedCompareExchange64(v10, 0LL, 17LL) != 17 )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v10, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v10);
+    ExfReleasePushLockShared((signed __int64 *)v10);
   }
   KeAbPostRelease((ULONG_PTR)v10);
   v13 = KeGetCurrentThread();
@@ -112,14 +112,14 @@ __int64 __fastcall WbAllocateUserMemory(__int64 a1, unsigned int a2, __int64 *a3
     v20 = v18;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v10, v18, (__int64)v10);
+      ExfAcquirePushLockExclusiveEx(&v10->Count, v18, (__int64)v10);
     }
     if ( v20 )
     {
       *((_BYTE *)v20 + 18) = 1;
     }
     MemoryBlock = sub_140707B74(a1 + 184, (__int64)BaseAddress, v19, (__int64)BaseAddress[4], 8u, 0xFFFFFFFF);
-    v21 = _InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL);
+    v21 = _InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v21 & 2) != 0 && (v21 & 4) == 0 )
     {
       ExfTryToWakePushLock(v10);

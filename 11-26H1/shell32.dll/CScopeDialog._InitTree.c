@@ -120,7 +120,7 @@ __int64 __fastcall CScopeDialog::_InitTree(CScopeDialog *this)
                                v12,
                                0LL);
                 }
-                SafeRelease<IUpdatableItemSet>((__int64 *)v13);
+                SafeRelease<IUpdatableItemSet>((IUnknown *)v13);
                 (*(void (__fastcall **)(void *))(*(_QWORD *)v12 + 16LL))(v12);
               }
               ILFree(ppidl);
@@ -148,7 +148,7 @@ __int64 __fastcall CScopeDialog::_InitTree(CScopeDialog *this)
                                  *((_QWORD *)this + 23),
                                  0LL);
                   }
-                  SafeRelease<IUpdatableItemSet>((__int64 *)&ppidl);
+                  SafeRelease<IUpdatableItemSet>((IUnknown *)&ppidl);
                   if ( Instance >= 0 )
                   {
 LABEL_22:

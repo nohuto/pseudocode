@@ -30,25 +30,25 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
   int v5; // esi
   __int64 **v6; // rax
   _QWORD *v7; // rax
-  bool v8; // bl
+  char v8; // bl
   __int64 *v10; // rax
   __int64 *v11; // rax
   bool v12; // bl
-  __int64 *v13; // rax
+  struct IUnknown *v13; // rax
   struct IUnknown v14; // [rsp+20h] [rbp-88h] BYREF
   __int64 *v15; // [rsp+28h] [rbp-80h] BYREF
   volatile signed __int32 *v16; // [rsp+30h] [rbp-78h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-70h] BYREF
-  __int64 v18; // [rsp+40h] [rbp-68h] BYREF
+  struct IUnknown v17; // [rsp+38h] [rbp-70h] BYREF
+  struct IUnknown v18; // [rsp+40h] [rbp-68h] BYREF
   unsigned __int64 v19; // [rsp+48h] [rbp-60h] BYREF
   __int64 v20[4]; // [rsp+50h] [rbp-58h] BYREF
   _QWORD v21[4]; // [rsp+70h] [rbp-38h] BYREF
-  void (__fastcall ***v22)(_QWORD, __int64 *, __int64 *); // [rsp+B0h] [rbp+8h] BYREF
+  struct IUnknown v22; // [rsp+B0h] [rbp+8h] BYREF
   __int64 *v23; // [rsp+C8h] [rbp+20h] BYREF
 
-  HIDWORD(v22) = HIDWORD(this);
+  HIDWORD(v22.lpVtbl) = HIDWORD(this);
   v5 = 0;
-  LODWORD(v22) = 0;
+  LODWORD(v22.lpVtbl) = 0;
   v6 = (__int64 **)winrt::Windows::Management::Deployment::PackageManager::PackageManager(&v14);
   v20[0] = *(_QWORD *)a2;
   v21[0] = 0LL;
@@ -56,7 +56,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
     v6,
     &v23,
     v21,
-    v20);
+    (HSTRING_HEADER *)v20);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
   if ( *(_DWORD *)a3 || *((_WORD *)a3 + 2) || *((_WORD *)a3 + 3) )
   {
@@ -81,9 +81,9 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
       if ( v12 )
       {
-        v13 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                &v15,
-                &v18);
+        v13 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                                   &v15,
+                                   &v18);
         winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
           v13,
           &v19);
@@ -107,7 +107,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
   }
   else
   {
-    v22 = 0LL;
+    v22.lpVtbl = 0LL;
     v7 = winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
            &v23,
            &v14);

@@ -643,7 +643,7 @@ __int64 __fastcall NtfsMarkHandle(_LIST_ENTRY *Context, PIRP Irp)
         v11 = 1204959;
         goto LABEL_399;
       }
-      NtfsDecodeFileObject((__int64)Context, (__int64)Object, &v75, &v85, &v84, &v79, 0);
+      NtfsDecodeFileObject((__int64)Context, (PFILE_OBJECT)Object, &v75, &v85, &v84, &v79, 0);
       ObfDereferenceObject(Object);
       if ( !v79 || !_bittest16((const signed __int16 *)(v79 + 104), 9u) )
       {
@@ -1140,7 +1140,7 @@ LABEL_282:
                 (POPLOCK)(FsContext + 88),
                 Irp,
                 Context,
-                NtfsOplockComplete,
+                (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
                 (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
         v10 = v64;
         v70 = v64;

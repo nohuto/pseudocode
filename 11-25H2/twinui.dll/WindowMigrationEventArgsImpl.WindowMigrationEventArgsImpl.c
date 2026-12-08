@@ -18,7 +18,8 @@ __int64 __fastcall WindowMigrationEventArgsImpl::WindowMigrationEventArgsImpl(
         int a7,
         _OWORD *a8,
         int a9,
-        int a10)
+        int a10,
+        __int64 a11)
 {
   Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::ApplicationModel::Contacts::Internal::IContactServiceDescription>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::ApplicationModel::Contacts::Internal::IContactServiceDescription>(a1);
   *(_QWORD *)a1 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<1>,Windows::Internal::Shell::WindowManagementEvents::IWindowMigrationEventArgs>::`vftable'{for `Windows::Internal::Shell::WindowManagementEvents::IWindowMigrationEventArgs'};

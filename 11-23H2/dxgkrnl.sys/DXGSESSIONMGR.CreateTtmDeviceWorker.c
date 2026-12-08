@@ -17,7 +17,7 @@
 void __fastcall DXGSESSIONMGR::CreateTtmDeviceWorker(CTTMDEVICE *this)
 {
   __int64 v2; // rsi
-  _QWORD *v3; // rcx
+  CTTMDEVICE **v3; // rcx
   __int64 v4; // rdx
   unsigned __int64 *v5; // rcx
   int v6; // eax
@@ -50,8 +50,8 @@ void __fastcall DXGSESSIONMGR::CreateTtmDeviceWorker(CTTMDEVICE *this)
   }
   else
   {
-    v3 = *(_QWORD **)(v2 + 368);
-    if ( *v3 != v2 + 360 )
+    v3 = *(CTTMDEVICE ***)(v2 + 368);
+    if ( *v3 != (CTTMDEVICE *)(v2 + 360) )
     {
       __fastfail(3u);
     }

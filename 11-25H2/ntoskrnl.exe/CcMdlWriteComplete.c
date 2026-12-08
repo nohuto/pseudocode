@@ -24,6 +24,6 @@ void __stdcall CcMdlWriteComplete(PFILE_OBJECT FileObject, PLARGE_INTEGER FileOf
                            MdlChain,
                            RelatedDeviceObject) )
   {
-    CcMdlWriteComplete2((__int64)FileObject, (__int64 *)FileOffset, MdlChain);
+    CcMdlWriteComplete2(FileObject, (__int64 *)FileOffset, MdlChain);
   }
 }

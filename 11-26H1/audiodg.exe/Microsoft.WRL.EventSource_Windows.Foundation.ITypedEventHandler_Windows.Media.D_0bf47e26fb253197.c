@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
 {
   RTL_SRWLOCK *v2; // rbx
   volatile int *v5; // rdx
-  RTL_SRWLOCK v6; // rax
+  PVOID Ptr; // rax
   struct IUnknown **v7; // rcx
   __int64 v8; // r14
   __int64 v9; // r14
@@ -25,13 +25,13 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   struct IUnknown **v13; // rsi
   void **v14; // r12
   Microsoft::WRL::Details::EventTargetArray *v15; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v16; // [rsp+70h] [rbp+18h] BYREF
+  RTL_SRWLOCK v16; // [rsp+70h] [rbp+18h] BYREF
   __int64 v17; // [rsp+78h] [rbp+20h] BYREF
 
   v2 = a1 + 2;
-  v16 = 0LL;
+  v16.Ptr = 0LL;
   AcquireSRWLockExclusive(a1 + 2);
-  v6.Ptr = a1->Ptr;
+  Ptr = a1->Ptr;
   if ( !a1->Ptr )
   {
     if ( v2 )
@@ -40,8 +40,8 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
     }
     return 0LL;
   }
-  v7 = (struct IUnknown **)*((_QWORD *)v6.Ptr + 2);
-  v8 = *((_QWORD *)v6.Ptr + 3) - (_QWORD)v7;
+  v7 = (struct IUnknown **)*((_QWORD *)Ptr + 2);
+  v8 = *((_QWORD *)Ptr + 3) - (_QWORD)v7;
   v15 = 0LL;
   v9 = (v8 >> 3) - 1;
   v17 = v9;
@@ -60,16 +60,18 @@ LABEL_23:
       {
         ReleaseSRWLockExclusive(v2);
       }
-      if ( v16 )
+      if ( v16.Ptr )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v16, v5);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+          (__int64)v16.Ptr,
+          v5);
       }
       return 0LL;
     }
 LABEL_21:
     AcquireSRWLockExclusive(a1 + 1);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, (volatile int *)a1);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)a1, (volatile int *)&v15);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(a1, (RTL_SRWLOCK *)&v15);
     if ( a1 != (RTL_SRWLOCK *)-8LL )
     {
       ReleaseSRWLockExclusive(a1 + 1);

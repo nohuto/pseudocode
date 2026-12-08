@@ -32,17 +32,17 @@ int __fastcall TppWorkPost(_RTL_SRWLOCK *BaseAddress, volatile signed __int32 **
   signed __int64 v10; // rax
   unsigned __int64 v11; // rbx
   unsigned __int64 v12; // rdi
-  signed __int64 v13; // rax
+  signed __int64 Exchange; // rax
   int v14; // edx
   int v15; // ett
   unsigned __int8 *v16; // rcx
   _DWORD *SharedData; // rdx
   _BYTE *v18; // rdx
   _DWORD *v19; // rdx
-  __int64 v20; // rdi
+  _TP_POOL *v20; // rdi
   int v21; // ecx
   __int64 Value_low; // r8
-  signed __int32 v23; // eax
+  signed __int32 NodeStatus; // eax
   __int64 j; // rdx
   _RTL_SRWLOCK *v25; // r14
   _RTL_SRWLOCK *v26; // rbx
@@ -50,7 +50,7 @@ int __fastcall TppWorkPost(_RTL_SRWLOCK *BaseAddress, volatile signed __int32 **
   char *v28; // r8
   volatile signed __int32 **v29; // rcx
   _RTL_SRWLOCK **v30; // rax
-  LOGICAL (__fastcall *v31)(__int64); // rax
+  __int64 (__fastcall *v31)(_RTL_SRWLOCK *); // rax
   signed __int32 v32; // edx
   signed __int32 v33; // ett
   unsigned int ActiveProcessorCount; // eax
@@ -58,18 +58,17 @@ int __fastcall TppWorkPost(_RTL_SRWLOCK *BaseAddress, volatile signed __int32 **
   __int64 *ThreadPoolData; // rax
   __int64 v37; // rax
   int v38; // ecx
-  signed __int64 v39; // rdx
-  signed __int64 v40; // rtt
-  signed __int64 v42; // [rsp+20h] [rbp-B8h]
+  signed __int64 v39; // rtt
+  signed __int64 v41; // [rsp+20h] [rbp-B8h]
   _DWORD Fields[2]; // [rsp+40h] [rbp-98h] BYREF
-  __int64 v44; // [rsp+48h] [rbp-90h]
-  __int128 v45; // [rsp+50h] [rbp-88h]
-  unsigned __int64 v46; // [rsp+60h] [rbp-78h]
-  _RTL_SRWLOCK *v47; // [rsp+68h] [rbp-70h]
-  unsigned __int64 v48; // [rsp+70h] [rbp-68h]
-  unsigned __int64 v49; // [rsp+78h] [rbp-60h]
-  unsigned __int64 v50; // [rsp+80h] [rbp-58h]
-  __int128 v51; // [rsp+90h] [rbp-48h]
+  __int64 v43; // [rsp+48h] [rbp-90h]
+  __int128 v44; // [rsp+50h] [rbp-88h]
+  unsigned __int64 v45; // [rsp+60h] [rbp-78h]
+  _RTL_SRWLOCK *v46; // [rsp+68h] [rbp-70h]
+  unsigned __int64 v47; // [rsp+70h] [rbp-68h]
+  unsigned __int64 v48; // [rsp+78h] [rbp-60h]
+  unsigned __int64 v49; // [rsp+80h] [rbp-58h]
+  __int128 v50; // [rsp+90h] [rbp-48h]
 
   v3 = 0;
   _m_prefetchw(&BaseAddress[7]);
@@ -130,20 +129,23 @@ int __fastcall TppWorkPost(_RTL_SRWLOCK *BaseAddress, volatile signed __int32 **
     }
   }
   _m_prefetchw(&BaseAddress[29]);
-  LODWORD(v13) = BaseAddress[29].0;
+  LODWORD(Exchange) = BaseAddress[29].0;
   do
   {
-    v14 = v13 & 1;
-    v15 = v13;
-    LODWORD(v13) = _InterlockedCompareExchange((volatile signed __int32 *)&BaseAddress[29], (v13 + 2) & 0xFFFFFFFE, v13);
+    v14 = Exchange & 1;
+    v15 = Exchange;
+    LODWORD(Exchange) = _InterlockedCompareExchange(
+                          (volatile signed __int32 *)&BaseAddress[29],
+                          (Exchange + 2) & 0xFFFFFFFE,
+                          Exchange);
   }
-  while ( v15 != (_DWORD)v13 );
+  while ( v15 != (_DWORD)Exchange );
   if ( !v14 )
   {
-    return v13;
+    return Exchange;
   }
   _InterlockedAdd((volatile signed __int32 *)BaseAddress, 2u);
-  v51 = 0LL;
+  v50 = 0LL;
   BaseAddress[16].0 = *($2F38BEDF952D5DA5F266621B11247D04 *)NtCurrentTeb()->WorkingOnBehalfTicket;
   v16 = (_BYTE *)(&SharedUserData + 902);
   SharedData = NtCurrentPeb()->SharedData;
@@ -157,15 +159,15 @@ int __fastcall TppWorkPost(_RTL_SRWLOCK *BaseAddress, volatile signed __int32 **
   }
   if ( *v18 )
   {
-    v46 = BaseAddress[18].Value;
-    v47 = BaseAddress + 25;
-    v48 = BaseAddress[10].Value;
-    v49 = BaseAddress[11].Value;
-    v50 = BaseAddress[13].Value;
+    v45 = BaseAddress[18].Value;
+    v46 = BaseAddress + 25;
+    v47 = BaseAddress[10].Value;
+    v48 = BaseAddress[11].Value;
+    v49 = BaseAddress[13].Value;
     Fields[0] = 0;
     Fields[1] = 471859200;
+    v43 = 0LL;
     v44 = 0LL;
-    v45 = 0LL;
     v19 = NtCurrentPeb()->SharedData;
     if ( v19 && *v19 )
     {
@@ -173,39 +175,39 @@ int __fastcall TppWorkPost(_RTL_SRWLOCK *BaseAddress, volatile signed __int32 **
     }
     NtTraceEvent((HANDLE)*v16, 0x20402u, 0x28u, Fields);
   }
-  v20 = BaseAddress[18].Value;
+  v20 = (_TP_POOL *)BaseAddress[18].Value;
   v21 = (int)BaseAddress[24].0;
   if ( !v20 )
   {
-    v20 = TppPoolpGlobalPool;
+    v20 = (_TP_POOL *)TppPoolpGlobalPool;
   }
-  if ( (PVOID)v20 == TppPoolpSerializedPool )
+  if ( v20 == TppPoolpSerializedPool )
   {
     v21 = 1;
   }
   Value_low = LODWORD(BaseAddress[26].Value);
-  _m_prefetchw((const void *)(v20 + 428));
-  v23 = *(_DWORD *)(v20 + 428);
+  _m_prefetchw((const void *)&v20->NodeStatus);
+  NodeStatus = v20->NodeStatus;
   do
   {
-    if ( v23 == -2 )
+    if ( NodeStatus == -2 )
     {
       v32 = Value_low;
       goto LABEL_49;
     }
-    if ( v23 == (_DWORD)Value_low || v23 == -1 )
+    if ( NodeStatus == (_DWORD)Value_low || NodeStatus == -1 )
     {
       break;
     }
     v32 = -1;
 LABEL_49:
-    v33 = v23;
-    v23 = _InterlockedCompareExchange((volatile signed __int32 *)(v20 + 428), v32, v23);
+    v33 = NodeStatus;
+    NodeStatus = _InterlockedCompareExchange(&v20->NodeStatus, v32, NodeStatus);
   }
-  while ( v33 != v23 );
+  while ( v33 != NodeStatus );
   j = v21;
   v25 = BaseAddress + 27;
-  v26 = (_RTL_SRWLOCK *)(*(_QWORD *)(v20 + 8LL * v21 + 16) + 24 * Value_low);
+  v26 = (_RTL_SRWLOCK *)&v20->TaskQueue[v21][Value_low];
   v27 = (volatile signed __int32 *)&v26[2];
   v28 = (char *)NtCurrentTeb()->SchedulerSharedDataSlot;
   if ( v28 )
@@ -237,72 +239,71 @@ LABEL_49:
   *v30 = v25;
   v26[1].Value = (unsigned __int64)v25;
   RtlReleaseSRWLockExclusive(v26 + 2);
-  if ( !v20 || (ActiveProcessorCount = *(_DWORD *)(v20 + 440)) == 0 )
+  if ( !v20 || (ActiveProcessorCount = v20->SelectedCpuSetCount) == 0 )
   {
     ActiveProcessorCount = SharedUserData.ActiveProcessorCount;
   }
-  if ( *(_DWORD *)(v20 + 424) != ActiveProcessorCount )
+  if ( v20->LastProcCount != ActiveProcessorCount )
   {
-    RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(v20 + 72));
+    RtlAcquireSRWLockExclusive(&v20->Lock);
     TppAdjustRunningThreadGoalWithLock(v20);
-    RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v20 + 72));
+    RtlReleaseSRWLockExclusive(&v20->Lock);
   }
   v35 = 0;
   ThreadPoolData = (__int64 *)NtCurrentTeb()->ThreadPoolData;
   if ( ThreadPoolData )
   {
     v37 = *ThreadPoolData;
-    if ( *(_QWORD *)(v37 + 48) == v20 && *(_DWORD *)(v37 + 128) == 3 )
+    if ( *(_TP_POOL **)(v37 + 48) == v20 && *(_DWORD *)(v37 + 128) == 3 )
     {
       *(_DWORD *)(v37 + 128) = 4;
       v35 = 1;
     }
   }
-  _m_prefetchw((const void *)(v20 + 8));
-  v13 = *(_QWORD *)(v20 + 8);
-  LODWORD(v42) = v13;
+  _m_prefetchw((const void *)&v20->QueueState);
+  Exchange = v20->QueueState.Exchange;
+  LODWORD(v41) = Exchange;
   do
   {
-    HIDWORD(v42) = HIDWORD(v13) + 1;
-    if ( (v42 & 0xFFFF0000) != 0 || v35 )
+    if ( (v41 & 0xFFFF0000) != 0 || v35 )
     {
       v38 = 0;
     }
     else
     {
       v38 = 1;
-      LODWORD(v42) = (unsigned __int16)v42 | ((v42 & 0xFFFF0000) + 0x10000);
+      LODWORD(v41) = (unsigned __int16)v41 | ((v41 & 0xFFFF0000) + 0x10000);
     }
-    v39 = v42;
-    v40 = v13;
-    v13 = _InterlockedCompareExchange64((volatile signed __int64 *)(v20 + 8), v42, v13);
-    LODWORD(v42) = v13;
+    v39 = Exchange;
+    HIDWORD(v41) = HIDWORD(Exchange) + 1;
+    Exchange = _InterlockedCompareExchange64(&v20->QueueState.Exchange, v41, Exchange);
+    LODWORD(v41) = Exchange;
   }
-  while ( v40 != v13 );
+  while ( v39 != Exchange );
   if ( v38 )
   {
-    LODWORD(v13) = NtReleaseWorkerFactoryWorker(*(HANDLE *)(v20 + 56));
+    LODWORD(Exchange) = NtReleaseWorkerFactoryWorker(v20->WorkerFactory);
   }
   if ( _InterlockedExchangeAdd((volatile signed __int32 *)BaseAddress, 0xFFFFFFFF) == 1 )
   {
-    v31 = *(LOGICAL (__fastcall **)(__int64))BaseAddress[1].Value;
+    v31 = *(__int64 (__fastcall **)(_RTL_SRWLOCK *))BaseAddress[1].Value;
     if ( (char *)v31 == (char *)TppSimplepFree )
     {
-      TppCleanupGroupMemberDestroy(BaseAddress, v39);
-      LODWORD(v13) = RtlFreeHeap(NtCurrentPeb()->ProcessHeap, TppHeapTag + 0x200000, BaseAddress);
+      TppCleanupGroupMemberDestroy(BaseAddress);
+      LODWORD(Exchange) = RtlFreeHeap(NtCurrentPeb()->ProcessHeap, TppHeapTag + 0x200000, BaseAddress);
     }
-    else if ( v31 == TppFreeWait )
+    else if ( (char *)v31 == (char *)TppFreeWait )
     {
-      LODWORD(v13) = TppFreeWait((__int64)BaseAddress);
+      LODWORD(Exchange) = TppFreeWait((__int64)BaseAddress);
     }
-    else if ( v31 == TppAlpcpFree )
+    else if ( (char *)v31 == (char *)TppAlpcpFree )
     {
-      LODWORD(v13) = TppAlpcpFree((__int64)BaseAddress);
+      LODWORD(Exchange) = TppAlpcpFree((__int64)BaseAddress);
     }
     else
     {
-      LODWORD(v13) = v31((__int64)BaseAddress);
+      LODWORD(Exchange) = v31(BaseAddress);
     }
   }
-  return v13;
+  return Exchange;
 }

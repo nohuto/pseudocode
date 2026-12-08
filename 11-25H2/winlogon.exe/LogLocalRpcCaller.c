@@ -29,15 +29,11 @@ __int64 LogLocalRpcCaller(void)
   }
   if ( v1 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xA4u,
-        (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xA4u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, LastError);
     }
   }
   else
@@ -58,12 +54,12 @@ __int64 LogLocalRpcCaller(void)
                                0LL);
         LastError = InformationProcess | 0x10000000;
         if ( InformationProcess >= 0
-          && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+          && WPP_GLOBAL_Control->Level >= 5u )
         {
           WPP_SF_DS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xA2u,
             (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
             dwProcessId,
@@ -76,12 +72,12 @@ __int64 LogLocalRpcCaller(void)
     else
     {
       LastError = GetLastError();
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         WPP_SF_dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xA3u,
           (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
           dwProcessId,

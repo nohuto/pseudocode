@@ -101,5 +101,5 @@ NTSTATUS __stdcall IoGetDeviceInterfaces(
     }
     v5 = (const UNICODE_STRING *)(DeviceNode + 40);
   }
-  return IopGetDeviceInterfaces((int *)InterfaceClassGuid, v5, Flags, 0, SymbolicLinkList, 0LL);
+  return IopGetDeviceInterfaces(InterfaceClassGuid, v5, Flags, 0, SymbolicLinkList, 0LL);
 }

@@ -42,7 +42,7 @@ __int64 __fastcall PermissionsUI::Initialize(PermissionsUI *this, const unsigned
     if ( *((_DWORD *)this + 50) == -2147024875 )
     {
       *((_DWORD *)this + 50) = CDUIResourceManager::InitThread(
-                                 (__int64)&g_PermissionsDUIResourceManager,
+                                 (__int64)g_PermissionsDUIResourceManager,
                                  *((_DWORD *)this + 51),
                                  *((_BYTE *)this + 208) & 2);
     }
@@ -54,7 +54,7 @@ __int64 __fastcall PermissionsUI::Initialize(PermissionsUI *this, const unsigned
       {
         if ( (int)DirectUI::Element::Initialize((__int64)this, 0LL, 0LL, 0LL) >= 0 )
         {
-          ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)&g_PermissionsDUIResourceManager);
+          ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)g_PermissionsDUIResourceManager);
           if ( ParserForThread )
           {
             DirectUI::DUIXmlParser::CreateElement(
@@ -74,7 +74,7 @@ __int64 __fastcall PermissionsUI::Initialize(PermissionsUI *this, const unsigned
           v15 = 0LL;
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                       (__int64)&v13,
-                      &_ImageBase,
+                      (HINSTANCE)&_ImageBase,
                       5551LL) >= 0 )
           {
             DUI_SetDescendentElementTextAndAccName(this, L"eApplicationVersion", v13, v11);
@@ -88,7 +88,7 @@ __int64 __fastcall PermissionsUI::Initialize(PermissionsUI *this, const unsigned
           v15 = 0LL;
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                       (__int64)&v13,
-                      &_ImageBase,
+                      (HINSTANCE)&_ImageBase,
                       5552LL) >= 0 )
           {
             DUI_SetDescendentElementTextAndAccName(this, L"eApplicationPublisher", v13, v12);

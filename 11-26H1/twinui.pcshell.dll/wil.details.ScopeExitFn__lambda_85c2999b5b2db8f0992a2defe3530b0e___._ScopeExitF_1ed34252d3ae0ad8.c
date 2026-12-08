@@ -17,5 +17,5 @@ __int64 __fastcall wil::details::ScopeExitFn__lambda_85c2999b5b2db8f0992a2defe35
     *(_BYTE *)(a1 + 8) = 0;
     WindowsInternal::ComposableShell::Experiences::Switcher::AnimationCompletedEventHandler::Invoke(*(_QWORD *)a1);
   }
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(_QWORD *)a1);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(struct IUnknown **)a1);
 }

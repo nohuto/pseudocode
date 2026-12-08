@@ -23,7 +23,7 @@
 bool __fastcall KiEnterLongDpcProcessing(struct _KPRCB *a1, unsigned __int64 a2)
 {
   char v2; // r14
-  __int64 v3; // r12
+  unsigned __int64 v3; // r12
   __int64 v4; // r13
   unsigned int v5; // ebx
   struct _KPRCB *CurrentPrcb; // r8
@@ -78,10 +78,10 @@ bool __fastcall KiEnterLongDpcProcessing(struct _KPRCB *a1, unsigned __int64 a2)
   unsigned __int64 v56; // rax
   __int64 v57; // rcx
   int v58; // ecx
-  char v59; // al
+  __int64 v59; // rax
   __int64 v60; // rbx
   __int64 v61; // rcx
-  char v62; // al
+  __int64 v62; // rax
   bool v63; // cl
   int v64; // r15d
   __int64 v65; // rcx
@@ -95,7 +95,7 @@ bool __fastcall KiEnterLongDpcProcessing(struct _KPRCB *a1, unsigned __int64 a2)
   unsigned __int64 v73; // rax
   __int64 v74; // rcx
   int v75; // ecx
-  char v76; // al
+  __int64 v76; // rax
   __int64 v77; // r15
   __int64 v78; // rcx
   char v79; // al
@@ -112,7 +112,7 @@ bool __fastcall KiEnterLongDpcProcessing(struct _KPRCB *a1, unsigned __int64 a2)
   unsigned __int64 v90; // rcx
   unsigned __int64 *v91; // r8
   int v92; // edx
-  __int64 v93; // rsi
+  _KSOFTWARE_INTERRUPT_BATCH *v93; // rsi
   _QWORD *v94; // rdi
   char v95; // r9
   unsigned __int64 v96; // rcx
@@ -228,7 +228,7 @@ LABEL_22:
     {
       if ( (_KTHREAD *)v3 != v20
         && *(char *)(v3 + 195) >= 16
-        && (unsigned int)KiAffinityContainsProcessorsOtherThanSelf(v4, *(_WORD **)(v3 + 576)) )
+        && (unsigned int)KiAffinityContainsProcessorsOtherThanSelf((struct _KPRCB *)v4, *(_WORD **)(v3 + 576)) )
       {
         v5 = 2;
       }
@@ -360,7 +360,7 @@ LABEL_88:
                   KiInsertDeferredReadyList((__int64)&v100, v74);
                 }
                 v75 = *(_DWORD *)(v47 + 120);
-                v76 = v71[4] & 0xC4;
+                v76 = (_BYTE)v71[4] & 0xC4;
                 *((_BYTE *)v71 + 33) &= ~1u;
                 v71[2] = v47;
                 v71[3] = v47;
@@ -449,7 +449,7 @@ LABEL_88:
                 KiInsertDeferredReadyList((__int64)&v100, v57);
               }
               v58 = *(_DWORD *)(v47 + 120);
-              v59 = v54[4] & 0xC4;
+              v59 = (_BYTE)v54[4] & 0xC4;
               *((_BYTE *)v54 + 33) &= ~1u;
               v54[2] = v47;
               v54[3] = v47;
@@ -471,7 +471,7 @@ LABEL_88:
                 *(_BYTE *)(v61 + 565) = 1;
                 KiInsertDeferredReadyList((__int64)&v100, v61);
               }
-              v62 = v54[4] & 0xC5;
+              v62 = (_BYTE)v54[4] & 0xC5;
               v63 = (*(_DWORD *)(v60 + 120) & 2) != 0;
               v54[2] = v60;
               *((_BYTE *)v54 + 32) = v62 | (2 * v63) | 5;
@@ -542,13 +542,13 @@ LABEL_135:
 LABEL_150:
         if ( v5 < 8 )
         {
-          v93 = v4 + 12760;
+          v93 = (_KSOFTWARE_INTERRUPT_BATCH *)(v4 + 12760);
         }
         else
         {
           KiCompleteRescheduleContext(v113, v4);
-          v93 = v4 + 12760;
-          KiFlushSoftwareInterruptBatch(v4 + 12760);
+          v93 = (_KSOFTWARE_INTERRUPT_BATCH *)(v4 + 12760);
+          KiFlushSoftwareInterruptBatch((_KSOFTWARE_INTERRUPT_BATCH *)(v4 + 12760));
         }
         v94 = v100;
         if ( v100 )

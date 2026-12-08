@@ -29,13 +29,14 @@ void __fastcall ShellWindowPos::_anonymous_namespace_::xxxSnapArrangeWindow(Wind
   __int64 v10; // rcx
   __int64 v11; // rax
   HWND v12; // r8
-  char v13; // bl
-  __int64 v14; // rdx
-  __int64 v15; // rcx
+  __int64 v13; // rbp
+  char v14; // bl
+  __int64 v15; // rdx
+  __int64 v16; // rcx
   __int64 UserSessionState; // rax
-  __int64 v17; // rdx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-48h] BYREF
-  __int128 v19; // [rsp+50h] [rbp-38h] BYREF
+  __int64 v18; // rdx
+  RECT BugCheckParameter3; // [rsp+40h] [rbp-48h] BYREF
+  __int128 v20; // [rsp+50h] [rbp-38h] BYREF
 
   if ( IsRectEmptyInl(a2) )
   {
@@ -43,6 +44,7 @@ void __fastcall ShellWindowPos::_anonymous_namespace_::xxxSnapArrangeWindow(Wind
     if ( v10 )
     {
       v11 = HMValidateHandleNoSecure(v10, 1);
+      v13 = v11;
       if ( v11 )
       {
         if ( (*((_DWORD *)this + 96) & 0x10) != 0 )
@@ -51,23 +53,23 @@ void __fastcall ShellWindowPos::_anonymous_namespace_::xxxSnapArrangeWindow(Wind
         }
         else
         {
-          v13 = *(_BYTE *)(*(_QWORD *)(v11 + 40) + 24LL);
-          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v11);
-          UserSessionState = W32GetUserSessionState(v15, v14);
-          *((_QWORD *)&v19 + 1) = 0LL;
-          LOBYTE(v19) = 0;
+          v14 = *(_BYTE *)(*(_QWORD *)(v11 + 40) + 24LL);
+          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v11);
+          UserSessionState = W32GetUserSessionState(v16, v15);
+          *((_QWORD *)&v20 + 1) = 0LL;
+          LOBYTE(v20) = 0;
           ++*(_DWORD *)(UserSessionState + 58088);
-          AtomicExecutionCheck::Arm((AtomicExecutionCheck *)&v19);
-          xxxSetWindowPos(this, 0, 0, ((~v13 & 8) << 18) | 0x62413);
-          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v19);
+          AtomicExecutionCheck::Arm((AtomicExecutionCheck *)&v20);
+          xxxSetWindowPos(this, v13, 0, 0, 0, 0, ((~v14 & 8) << 18) | 0x62413);
+          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v20);
           zzzEndDeferWinEventNotify();
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v17);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v18);
         }
       }
     }
     else
     {
-      xxxSetForegroundWindowWithOptions(this, 31LL, 0LL);
+      xxxSetForegroundWindowWithOptions((__int64)this, 31LL, 0, 0);
     }
     if ( (a2[1].bottom & 0x20) == 0 )
     {
@@ -80,11 +82,11 @@ void __fastcall ShellWindowPos::_anonymous_namespace_::xxxSnapArrangeWindow(Wind
     v7 = (*(_DWORD *)(v4 + 28) >> 4) & 1;
     v8 = v7 | 2;
     v9 = (*((_BYTE *)v5 + 28) & 1) == 0;
-    v19 = *v5;
+    v20 = *v5;
     if ( v9 )
     {
       v8 = v7;
     }
-    WindowArrangement::xxxSetSnapArrangementPos((__int64)this, (__int64)&v19, v8, v6);
+    WindowArrangement::xxxSetSnapArrangementPos((__int64)this, (__int64)&v20, v8, v6);
   }
 }

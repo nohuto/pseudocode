@@ -32,46 +32,47 @@ __int64 __fastcall MiCommitPageTablesForVad(__int64 a1, unsigned __int64 a2, uns
   __int64 v14; // r10
   int v15; // edx
   __int64 v16; // r11
-  __int64 v17; // rax
+  unsigned __int64 *v17; // rax
   unsigned __int64 v18; // rdi
   __int64 v19; // r8
   __int64 v20; // r15
   __int64 v21; // rbp
   unsigned __int64 v22; // rsi
-  __int64 v23; // r14
+  unsigned __int64 *v23; // r14
   __int64 v24; // r12
   __int64 v25; // r13
   unsigned __int64 v26; // rbx
-  int v27; // r9d
-  unsigned __int64 v28; // rdx
-  __int64 v29; // rax
+  signed __int64 *v27; // rcx
+  int v28; // r9d
+  unsigned __int64 v29; // rdx
   __int64 v30; // rax
-  unsigned __int64 v31; // rcx
-  bool v32; // al
-  int v33; // [rsp+20h] [rbp-88h]
-  __int64 v34; // [rsp+28h] [rbp-80h]
-  int v35; // [rsp+30h] [rbp-78h]
-  __int64 v36; // [rsp+38h] [rbp-70h]
-  ULONG_PTR v37; // [rsp+40h] [rbp-68h]
-  unsigned __int64 v38; // [rsp+48h] [rbp-60h]
-  unsigned __int64 v39; // [rsp+50h] [rbp-58h]
-  unsigned __int64 v40; // [rsp+58h] [rbp-50h]
-  __int64 i; // [rsp+60h] [rbp-48h]
-  __int64 v43; // [rsp+C8h] [rbp+20h] BYREF
+  __int64 v31; // rax
+  unsigned __int64 v32; // rcx
+  bool v33; // al
+  int v34; // [rsp+20h] [rbp-88h]
+  __int64 v35; // [rsp+28h] [rbp-80h]
+  int v36; // [rsp+30h] [rbp-78h]
+  __int64 v37; // [rsp+38h] [rbp-70h]
+  ULONG_PTR v38; // [rsp+40h] [rbp-68h]
+  unsigned __int64 v39; // [rsp+48h] [rbp-60h]
+  unsigned __int64 v40; // [rsp+50h] [rbp-58h]
+  unsigned __int64 v41; // [rsp+58h] [rbp-50h]
+  unsigned __int64 *i; // [rsp+60h] [rbp-48h]
+  __int64 v44; // [rsp+C8h] [rbp+20h] BYREF
 
   Process = KeGetCurrentThread()->ApcState.Process;
-  v37 = (ULONG_PTR)Process;
+  v38 = (ULONG_PTR)Process;
   if ( *(_QWORD *)(a1 + 16) == -2LL && MiVadPureReserve(a1) )
   {
-    v29 = *(unsigned int *)(a1 + 52);
-    LODWORD(v29) = v29 & 0x7FFFFFFF;
-    if ( !(v29 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31)) )
+    v30 = *(unsigned int *)(a1 + 52);
+    LODWORD(v30) = v30 & 0x7FFFFFFF;
+    if ( !(v30 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31)) )
     {
       return 0LL;
     }
     result = MiChargeFullProcessCommitment(
                (ULONG_PTR)Process,
-               v29 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31));
+               v30 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31));
     if ( (int)result >= 0 )
     {
       return 0LL;
@@ -80,43 +81,43 @@ __int64 __fastcall MiCommitPageTablesForVad(__int64 a1, unsigned __int64 a2, uns
   else
   {
     v5 = 0;
-    v38 = (unsigned int)(a3 >> 21);
+    v39 = (unsigned int)(a3 >> 21);
     v6 = (unsigned int)(a2 >> 21);
-    v43 = 0LL;
-    v40 = v6;
+    v44 = 0LL;
+    v41 = v6;
     v7 = v6;
-    v8 = v38;
+    v8 = v39;
     v9 = KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[28];
     while ( 1 )
     {
       v10 = 2 - v5;
       v11 = *(_QWORD *)(v9 + 16 * (v10 + 32) + 48);
-      result = MiMakeHyperRangeAccessible(v11 + (v7 >> 3), v11 + (v8 >> 3), &v43);
+      result = MiMakeHyperRangeAccessible(v11 + (v7 >> 3), v11 + (v8 >> 3), &v44);
       if ( (int)result < 0 )
       {
         break;
       }
       ++v5;
-      *(_QWORD *)(v9 + 8 * v10 + 600) += v43;
+      *(_QWORD *)(v9 + 8 * v10 + 600) += v44;
       v7 >>= 9;
       v8 >>= 9;
       if ( v5 >= 2 )
       {
-        v39 = Process[1].ActiveProcessors.StaticBitmap[28];
+        v40 = Process[1].ActiveProcessors.StaticBitmap[28];
         MiVadPageTableChargeLevel(a1);
         v13 = MiVadLeafPagesPrecharged(a1);
         v15 = 0;
-        v35 = v13;
-        v36 = v14;
-        v17 = v16 + 584;
-        LODWORD(v43) = 0;
-        for ( i = v16 + 584; ; v17 = i )
+        v36 = v13;
+        v37 = v14;
+        v17 = (unsigned __int64 *)(v16 + 584);
+        LODWORD(v44) = 0;
+        for ( i = (unsigned __int64 *)(v16 + 584); ; v17 = i )
         {
-          v33 = v15;
-          v18 = v38;
+          v34 = v15;
+          v18 = v39;
           v19 = 0LL;
           v20 = 0LL;
-          v34 = 0LL;
+          v35 = 0LL;
           v21 = 0LL;
           v22 = v6;
           v23 = v17;
@@ -127,37 +128,38 @@ __int64 __fastcall MiCommitPageTablesForVad(__int64 a1, unsigned __int64 a2, uns
             v26 = v22;
             if ( v22 > v18 )
             {
-              v27 = v43;
+              v28 = v44;
             }
             else
             {
               do
               {
-                if ( _bittest64(*(const signed __int64 **)(v23 + 8), v26) )
+                v27 = (signed __int64 *)v23[1];
+                if ( _bittest64(v27, v26) )
                 {
-                  v27 = v43;
+                  v28 = v44;
                 }
                 else
                 {
                   ++v24;
                   if ( v15 )
                   {
-                    v27 = v43;
+                    v28 = v44;
                     if ( v21 >= v14 )
                     {
-                      _bittestandset64(*(signed __int64 **)(v23 + 8), v26);
+                      _bittestandset64(v27, v26);
                     }
                   }
                   else
                   {
-                    LODWORD(v43) = 1;
-                    if ( !(unsigned int)MmGetMinWsPagePriority() && (v26 == v22 || (v26 & 7) == 0) )
+                    LODWORD(v44) = 1;
+                    if ( !(unsigned int)MmGetMinWsPagePriority(v27) && (v26 == v22 || (v26 & 7) == 0) )
                     {
-                      v32 = RtlAreBitsClearEx((unsigned __int64 *)v23, v26 & 0xFFFFFFFFFFFFFFF8uLL, 8uLL);
-                      v15 = v33;
-                      v27 = v43;
-                      v14 = v36;
-                      if ( v32 )
+                      v33 = RtlAreBitsClearEx(v23, v26 & 0xFFFFFFFFFFFFFFF8uLL, 8uLL);
+                      v15 = v34;
+                      v28 = v44;
+                      v14 = v37;
+                      if ( v33 )
                       {
                         ++v25;
                       }
@@ -167,56 +169,56 @@ __int64 __fastcall MiCommitPageTablesForVad(__int64 a1, unsigned __int64 a2, uns
                 ++v26;
               }
               while ( v26 <= v18 );
-              v19 = v34;
+              v19 = v35;
               if ( v24 && v21 >= v14 )
               {
-                v19 = v24 + v34;
-                v34 += v24;
+                v19 = v24 + v35;
+                v35 += v24;
               }
             }
             v20 += v25;
             v22 >>= 9;
             v18 >>= 9;
             ++v21;
-            v23 -= 16LL;
+            v23 -= 2;
           }
           while ( v21 < 3 );
           if ( v15 )
           {
             break;
           }
-          v28 = v20 + v19;
-          if ( !v35 && !MiVadPureReserve(a1) )
+          v29 = v20 + v19;
+          if ( !v36 && !MiVadPureReserve(a1) )
           {
-            v30 = *(unsigned int *)(a1 + 52);
-            LODWORD(v30) = v30 & 0x7FFFFFFF;
-            v31 = v30 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31);
-            if ( v31 != 0x7FFFFFFFELL )
+            v31 = *(unsigned int *)(a1 + 52);
+            LODWORD(v31) = v31 & 0x7FFFFFFF;
+            v32 = v31 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31);
+            if ( v32 != 0x7FFFFFFFELL )
             {
-              v28 += v31;
+              v29 += v32;
             }
           }
-          if ( v28 )
+          if ( v29 )
           {
-            result = MiChargeFullProcessCommitment(v37, v28);
+            result = MiChargeFullProcessCommitment(v38, v29);
             if ( (int)result < 0 )
             {
               return result;
             }
-            v19 = v34;
-            v27 = v43;
-            v14 = v36;
+            v19 = v35;
+            v28 = v44;
+            v14 = v37;
           }
-          if ( !v27 )
+          if ( !v28 )
           {
             return 0LL;
           }
-          *(_QWORD *)(v39 + 288) += v19;
+          *(_QWORD *)(v40 + 288) += v19;
           if ( v20 )
           {
-            MiUpdateChargedWsles(v37 + 1664);
+            MiUpdateChargedWsles(v38 + 1664);
           }
-          v6 = v40;
+          v6 = v41;
           v15 = 1;
         }
         return 0LL;

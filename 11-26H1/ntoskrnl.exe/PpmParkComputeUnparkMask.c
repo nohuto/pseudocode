@@ -92,11 +92,11 @@ void __fastcall PpmParkComputeUnparkMask(
   struct _KAFFINITY_EX *v56; // r8
   struct _KAFFINITY_EX *v57; // r8
   struct _KAFFINITY_EX *v58; // r8
-  __int64 Prcb; // r13
+  struct _KPRCB *Prcb; // r13
   bool v60; // zf
   struct _KAFFINITY_EX *v61; // rdx
-  __int64 v62; // rcx
-  __int64 v63; // r8
+  __int64 Group; // rcx
+  unsigned __int64 GroupSetMember; // r8
   unsigned __int16 v64; // cx
   unsigned int FirstSetRightAffinity; // eax
   int v66; // ecx
@@ -108,7 +108,7 @@ void __fastcall PpmParkComputeUnparkMask(
   __int16 v72; // ax
   int v73; // eax
   __int64 v74; // rcx
-  __int64 v75; // rax
+  unsigned __int64 CoreProcessorSet; // rax
   unsigned __int16 v76; // cx
   unsigned __int16 v77; // cx
   unsigned __int16 v78; // cx
@@ -286,7 +286,7 @@ void __fastcall PpmParkComputeUnparkMask(
   }
   RtlpCopyAffinityEx(v100, v100->Size, v34);
   v94 = *((_BYTE *)&v124[2].StaticBitmap[21] + (_QWORD)v123 + 6);
-  RtlAndAffinityEx(&v122->Count, &v33->Count, (__int64)v118);
+  RtlAndAffinityEx(&v122->Count, &v33->Count, v118);
   memset_0(&a9->8, 0, 8LL * a9->Count);
   v35 = v125;
   a9->Count = 1;
@@ -300,25 +300,25 @@ void __fastcall PpmParkComputeUnparkMask(
       PpmEventParkNodePreference(v33, a5, a7, v109, v105, v108);
       memset_0(&v137.8, 0, 8LL * v137.Count);
       v137.Count = 1;
-      RtlOrAffinityEx(a7, v109, (__int64)&v137);
-      RtlSubtractAffinityEx(v105, &v137, (__int64)v105);
-      RtlSubtractAffinityEx(v108, &v137, (__int64)v108);
+      RtlOrAffinityEx(a7, v109, &v137);
+      RtlSubtractAffinityEx(v105, &v137, v105);
+      RtlSubtractAffinityEx(v108, &v137, v108);
     }
-    RtlSubtractAffinityEx(v33, a7, (__int64)v114);
+    RtlSubtractAffinityEx(v33, a7, v114);
     v36 = v114;
-    RtlSubtractAffinityEx(v114, v109, (__int64)v114);
-    RtlSubtractAffinityEx(v36, v105, (__int64)v36);
-    RtlSubtractAffinityEx(v36, v108, (__int64)v36);
+    RtlSubtractAffinityEx(v114, v109, v114);
+    RtlSubtractAffinityEx(v36, v105, v36);
+    RtlSubtractAffinityEx(v36, v108, v36);
     RtlpCopyAffinityEx(a9, a9->Size, v33);
     v37 = v121;
     v38 = 0;
-    if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v109->Count, (__int64)v121) )
+    if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v109->Count, v121) )
     {
       *a11 |= 0x200u;
       v38 = 0;
       goto LABEL_23;
     }
-    if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v108->Count, (__int64)v121) )
+    if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v108->Count, v121) )
     {
       *a11 |= 0x400u;
       goto LABEL_23;
@@ -335,7 +335,7 @@ void __fastcall PpmParkComputeUnparkMask(
           v100->Size,
           (struct _KAFFINITY_EX *)(264LL * *(int *)(*(_QWORD *)(v110 + 1240) + 4LL) + *(_QWORD *)(v110 + 1240) + 16LL));
       }
-      if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v100->Count, (__int64)v37) )
+      if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v100->Count, v37) )
       {
 LABEL_23:
         RtlpCopyAffinityEx(v23, v23->Size, v37);
@@ -344,9 +344,9 @@ LABEL_23:
         memset_0(&v97->8, 0, 8LL * v97->Count);
         v97->Count = 1;
         RtlpCopyAffinityEx(v20, v20->Size, v23);
-        RtlAndAffinityEx(&v118->Count, v126, (__int64)v115);
-        RtlSubtractAffinityEx(v111, v118, (__int64)v113);
-        RtlAndAffinityEx(&v113->Count, v126, (__int64)v113);
+        RtlAndAffinityEx(&v118->Count, v126, v115);
+        RtlSubtractAffinityEx(v111, v118, v113);
+        RtlAndAffinityEx(&v113->Count, v126, v113);
         v93 = 0;
         v92[0] = -1;
         memset_0((void *)(v120 + 8), 0, 8LL * *(unsigned __int16 *)v120);
@@ -426,7 +426,7 @@ LABEL_43:
               return;
             }
           }
-          if ( (unsigned int)RtlAndAffinityEx(&v20->Count, &v115->Count, (__int64)v99) )
+          if ( (unsigned int)RtlAndAffinityEx(&v20->Count, &v115->Count, v99) )
           {
             v47 = v99;
             *v17 |= 0x20000u;
@@ -519,54 +519,54 @@ LABEL_64:
             v116,
             0LL);
           v53 = v99;
-          RtlAndAffinityEx(&v106->Count, &v107->Count, (__int64)v99);
+          RtlAndAffinityEx(&v106->Count, &v107->Count, v99);
           v54 = PpmParkSeedToIndex(&v53->Count, *(_QWORD *)v117);
           LODWORD(v112) = v54;
-          v55 = RtlAndAffinityEx(&v20->Count, &v113->Count, (__int64)v99);
+          v55 = RtlAndAffinityEx(&v20->Count, &v113->Count, v99);
           v56 = v99;
           if ( v55 )
           {
             *v17 |= 0x1000u;
             RtlpCopyAffinityEx(v20, v20->Size, v56);
           }
-          if ( !*(_BYTE *)(v117 + 16) && (unsigned int)RtlSubtractAffinityEx(v20, v118, (__int64)v56) )
+          if ( !*(_BYTE *)(v117 + 16) && (unsigned int)RtlSubtractAffinityEx(v20, v118, v56) )
           {
             v57 = v99;
             *v17 |= 0x2000u;
             RtlpCopyAffinityEx(v20, v20->Size, v57);
           }
-          if ( (unsigned int)RtlAndAffinityEx(&v20->Count, &v106->Count, (__int64)v99) )
+          if ( (unsigned int)RtlAndAffinityEx(&v20->Count, &v106->Count, v99) )
           {
             v58 = v99;
             *v17 |= 0x1000000u;
             RtlpCopyAffinityEx(v20, v20->Size, v58);
           }
           NextProcessorIndex = KeFindNextProcessorIndexEx(&v20->Count, v54);
-          Prcb = KeGetPrcb(NextProcessorIndex);
+          Prcb = (struct _KPRCB *)KeGetPrcb(NextProcessorIndex);
           memset_0(v131, 0, 8LL * v96->Count);
           v60 = PpmParkCoreMask == 0;
           v61 = v96;
           v96->Count = 1;
-          v62 = *(unsigned __int8 *)(Prcb + 208);
+          Group = Prcb->Group;
           if ( v60 )
           {
-            v63 = *(_QWORD *)(Prcb + 200);
+            GroupSetMember = Prcb->GroupSetMember;
           }
           else
           {
-            v63 = *(_QWORD *)(Prcb + 36640);
+            GroupSetMember = Prcb->CoreProcessorSet;
           }
-          if ( (_BYTE)v62 )
+          if ( (_BYTE)Group )
           {
-            if ( v61->Size <= (unsigned __int16)v62 )
+            if ( v61->Size <= (unsigned __int16)Group )
             {
               goto LABEL_82;
             }
-            v61->Count = v62 + 1;
+            v61->Count = Group + 1;
           }
-          v61->Bitmap[v62] |= v63;
+          v61->Bitmap[Group] |= GroupSetMember;
 LABEL_82:
-          RtlSubtractAffinityEx(a9, v61, (__int64)a9);
+          RtlSubtractAffinityEx(a9, v61, a9);
           if ( v93 < a5 )
           {
             if ( v127 && *(_DWORD *)(v110 + 1192) == 3 )
@@ -600,7 +600,7 @@ LABEL_82:
           }
           else
           {
-            RtlOrAffinityEx(v125, v96, (__int64)v125);
+            RtlOrAffinityEx(v125, v96, v125);
             RtlpCopyAffinityEx(&v137, v137.Size, v96);
             if ( PpmParkNewSoftParkRankList && PpmParkOldSoftParkRankList )
             {
@@ -662,7 +662,7 @@ LABEL_102:
           v38 = 0;
           memset_0(&v20->8, 0, 8LL * v20->Count);
           v20->Count = 1;
-          RtlSubtractAffinityEx(v23, (struct _KAFFINITY_EX *)(Prcb + 36048), (__int64)v23);
+          RtlSubtractAffinityEx(v23, &Prcb->PackageProcessorSet, v23);
           KeGetTopologySiblingAffinityForProcessor(Prcb, 5, &v137.Count);
           if ( !(_BYTE)v98 )
           {
@@ -686,7 +686,7 @@ LABEL_109:
             {
               goto LABEL_110;
             }
-            RtlSubtractAffinityEx(&v137, v96, (__int64)&v137);
+            RtlSubtractAffinityEx(&v137, v96, &v137);
 LABEL_122:
             PpmParkBuildTopologyCandidates(v95, &v137, a9);
             goto LABEL_110;
@@ -715,7 +715,7 @@ LABEL_110:
           {
             if ( !(unsigned int)Feature_Servicing_PpmParkTopologyPolicy__private_IsEnabledDeviceUsageNoInline() )
             {
-              RtlSubtractAffinityEx(&v137, v96, (__int64)&v137);
+              RtlSubtractAffinityEx(&v137, v96, &v137);
 LABEL_125:
               PpmParkBuildTopologyCandidates(v97, &v137, a9);
             }
@@ -730,23 +730,23 @@ LABEL_117:
 LABEL_126:
           if ( v94 && v94 == 3 )
           {
-            if ( (unsigned int)v37->Count <= *(unsigned __int8 *)(Prcb + 208) )
+            if ( (unsigned int)v37->Count <= Prcb->Group )
             {
               goto LABEL_135;
             }
-            v74 = *(unsigned __int8 *)(Prcb + 208);
-            v75 = *(_QWORD *)(Prcb + 200);
+            v74 = Prcb->Group;
+            CoreProcessorSet = Prcb->GroupSetMember;
           }
           else
           {
-            if ( (unsigned int)v37->Count <= *(unsigned __int8 *)(Prcb + 208) )
+            if ( (unsigned int)v37->Count <= Prcb->Group )
             {
               goto LABEL_135;
             }
-            v74 = *(unsigned __int8 *)(Prcb + 208);
-            v75 = *(_QWORD *)(Prcb + 36640);
+            v74 = Prcb->Group;
+            CoreProcessorSet = Prcb->CoreProcessorSet;
           }
-          v37->Bitmap[v74] &= ~v75;
+          v37->Bitmap[v74] &= ~CoreProcessorSet;
 LABEL_135:
           v76 = 0;
           if ( !v20->Count )
@@ -779,29 +779,29 @@ LABEL_141:
             else
             {
 LABEL_144:
-              if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v109->Count, (__int64)v37) )
+              if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v109->Count, v37) )
               {
                 v79 = 512;
               }
-              else if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v108->Count, (__int64)v37) )
+              else if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v108->Count, v37) )
               {
                 v79 = 1024;
               }
               else if ( (PpmHeteroHgsContainmentState & 8) != 0 )
               {
-                if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v100->Count, (__int64)v37) )
+                if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v100->Count, v37) )
                 {
                   goto LABEL_156;
                 }
                 v79 = 0x400000;
               }
-              else if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v114->Count, (__int64)v37) )
+              else if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v114->Count, v37) )
               {
                 v79 = 2048;
               }
               else
               {
-                if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v105->Count, (__int64)v37) )
+                if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v105->Count, v37) )
                 {
                   goto LABEL_156;
                 }
@@ -850,7 +850,7 @@ LABEL_164:
                 case 1:
                   if ( (unsigned int)Feature_RoundRobinPolicyUpdate__private_IsEnabledDeviceUsageNoInline() )
                   {
-                    RtlSubtractAffinityEx(v23, &v137, (__int64)v83);
+                    RtlSubtractAffinityEx(v23, &v137, v83);
                   }
                   else
                   {
@@ -860,7 +860,7 @@ LABEL_170:
                   }
                   break;
                 case 2:
-                  RtlSubtractAffinityEx(&v137, v96, (__int64)&v137);
+                  RtlSubtractAffinityEx(&v137, v96, &v137);
                   goto LABEL_170;
                 default:
 LABEL_172:
@@ -875,7 +875,7 @@ LABEL_172:
             }
             if ( (unsigned int)RtlpAndAffinityExNoResult(v23, v83) )
             {
-              RtlAndAffinityEx(&v23->Count, v84, (__int64)v23);
+              RtlAndAffinityEx(&v23->Count, v84, v23);
             }
             KeGetTopologySiblingAffinityForProcessor(Prcb, 2, &v137.Count);
             if ( (unsigned int)Feature_Servicing_PpmParkTopologyPolicy__private_IsEnabledDeviceUsageNoInline() )
@@ -914,7 +914,7 @@ LABEL_184:
                 case 1:
                   if ( (unsigned int)Feature_RoundRobinPolicyUpdate__private_IsEnabledDeviceUsageNoInline() )
                   {
-                    RtlSubtractAffinityEx(v23, &v137, (__int64)v88);
+                    RtlSubtractAffinityEx(v23, &v137, v88);
                   }
                   else
                   {
@@ -924,7 +924,7 @@ LABEL_190:
                   }
                   break;
                 case 2:
-                  RtlSubtractAffinityEx(&v137, v96, (__int64)&v137);
+                  RtlSubtractAffinityEx(&v137, v96, &v137);
                   goto LABEL_190;
                 default:
 LABEL_192:
@@ -939,7 +939,7 @@ LABEL_192:
             }
             if ( (unsigned int)RtlpAndAffinityExNoResult(v23, v88) )
             {
-              RtlAndAffinityEx(&v23->Count, v89, (__int64)v23);
+              RtlAndAffinityEx(&v23->Count, v89, v23);
             }
             v37 = v121;
 LABEL_197:
@@ -963,13 +963,13 @@ LABEL_198:
       }
       v39 = 0x400000;
     }
-    else if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v114->Count, (__int64)v121) )
+    else if ( (unsigned int)RtlAndAffinityEx(&a9->Count, &v114->Count, v121) )
     {
       v39 = 2048;
     }
     else
     {
-      if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v105->Count, (__int64)v121) )
+      if ( !(unsigned int)RtlAndAffinityEx(&a9->Count, &v105->Count, v121) )
       {
         goto LABEL_23;
       }

@@ -40,7 +40,7 @@ DWORD RtlVirtualUnwind2(
            (__int64)ContextRecord,
            (char *)MachineFrameUnwound,
            HandlerData,
-           (__int64 *)EstablisherFrame,
+           (struct _KNONVOLATILE_CONTEXT_POINTERS *)EstablisherFrame,
            (__int64 *)HandlerRoutine,
            (__int64)v18,
            0);

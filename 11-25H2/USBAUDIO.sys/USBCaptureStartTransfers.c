@@ -10,7 +10,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_qd
  */
 
-__int64 __fastcall USBCaptureStartTransfers(__int64 a1, char a2)
+__int64 __fastcall USBCaptureStartTransfers(PKSPIN a1, char a2)
 {
   int v4; // edi
   _KMUTANT *v5; // r14
@@ -20,7 +20,7 @@ __int64 __fastcall USBCaptureStartTransfers(__int64 a1, char a2)
   __int64 v10; // [rsp+20h] [rbp-48h]
 
   v4 = 0;
-  v5 = *(_KMUTANT **)(*(_QWORD *)(a1 + 16) + 152LL);
+  v5 = (_KMUTANT *)*((_QWORD *)a1->Context + 19);
   KeWaitForSingleObject(&v5[3], Executive, 0, 0, 0LL);
   if ( a2 )
   {

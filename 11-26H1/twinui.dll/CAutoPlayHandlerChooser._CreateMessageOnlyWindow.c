@@ -18,7 +18,19 @@ __int64 __fastcall CAutoPlayHandlerChooser::_CreateMessageOnlyWindow(
   if ( !*(_QWORD *)(dwNewLong + 224) )
   {
     CAutoPlayHandlerChooser::_RegisterFrameClassName((const unsigned __int16 *)dwNewLong, a2);
-    Window = CreateWindowExW(0, L"AutoplayHandlerChooser", 0LL, 0, 0, 0, 0, 0, HWND_MESSAGE, 0LL, &_ImageBase, 0LL);
+    Window = CreateWindowExW(
+               0,
+               L"AutoplayHandlerChooser",
+               0LL,
+               0,
+               0,
+               0,
+               0,
+               0,
+               HWND_MESSAGE,
+               0LL,
+               (HINSTANCE)&_ImageBase,
+               0LL);
     *(_QWORD *)(dwNewLong + 224) = Window;
     if ( Window )
     {

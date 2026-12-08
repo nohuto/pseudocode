@@ -23,7 +23,7 @@ __int64 __fastcall MiCreateKernelHalSlabRange(unsigned __int64 a1, unsigned __in
   unsigned int v9; // ebx
   unsigned int v10; // eax
   __int64 result; // rax
-  unsigned int v12; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = (_QWORD *)(((a1 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL);
   v3 = ((a2 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL;
@@ -47,7 +47,7 @@ __int64 __fastcall MiCreateKernelHalSlabRange(unsigned __int64 a1, unsigned __in
       v8 = 512;
       do
       {
-        v12 = 0;
+        v12.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
         {
           do

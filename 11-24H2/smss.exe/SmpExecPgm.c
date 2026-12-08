@@ -119,7 +119,7 @@ LABEL_5:
   {
     v13 = 0LL;
   }
-  Session = SmpSbCreateSession(v9, (void *)v6, (__int128 *)(a1 + 48), a4, v13);
+  Session = SmpSbCreateSession(v9, (void *)v6, (_RTL_USER_PROCESS_INFORMATION *)(a1 + 48), a4, v13);
   v15 = Session;
   if ( v11 && Session >= 0 )
   {

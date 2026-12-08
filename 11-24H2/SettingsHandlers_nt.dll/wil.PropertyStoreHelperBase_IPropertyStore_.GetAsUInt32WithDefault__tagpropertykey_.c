@@ -8,22 +8,22 @@
 
 __int64 __fastcall wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(
         _QWORD *a1,
-        __int128 *a2,
+        PROPERTYKEY *a2,
         __int64 a3,
         ULONG *a4)
 {
-  int v5; // eax
+  DWORD pid; // eax
   int FailIf; // ebx
-  __int128 v8; // [rsp+20h] [rbp-48h] BYREF
-  int v9; // [rsp+30h] [rbp-38h]
+  GUID fmtid; // [rsp+20h] [rbp-48h] BYREF
+  DWORD v9; // [rsp+30h] [rbp-38h]
   PROPVARIANT propvarIn; // [rsp+40h] [rbp-28h] BYREF
 
-  v8 = *a2;
+  fmtid = a2->fmtid;
   propvarIn.vt = 0;
-  v5 = *((_DWORD *)a2 + 4);
+  pid = a2->pid;
   *a4 = 0;
-  v9 = v5;
-  FailIf = CPropertyStoreHelperBase<IPropertyStore>::GetFailIfEmpty<_tagpropertykey>(a1, (__int64)&v8, &propvarIn);
+  v9 = pid;
+  FailIf = CPropertyStoreHelperBase<IPropertyStore>::GetFailIfEmpty<_tagpropertykey>(a1, (__int64)&fmtid, &propvarIn);
   if ( FailIf >= 0 )
   {
     *a4 = 0;

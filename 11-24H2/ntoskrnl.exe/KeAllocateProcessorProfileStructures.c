@@ -83,7 +83,7 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v17) )
+    if ( KiIsIntelPebsSupported(KeGetCurrentPrcb(), v17) )
     {
       v19 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v18 + 36504);
       if ( v19 )

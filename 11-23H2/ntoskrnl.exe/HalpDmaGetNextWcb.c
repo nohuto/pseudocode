@@ -12,7 +12,7 @@ __int64 *__fastcall HalpDmaGetNextWcb(__int64 a1)
 {
   volatile signed __int64 *v1; // rbp
   KIRQL v3; // al
-  _QWORD *v4; // rdx
+  __int64 *v4; // rdx
   __int64 *v5; // rbx
   unsigned __int64 v6; // rdi
   __int64 v7; // rax
@@ -25,7 +25,7 @@ __int64 *__fastcall HalpDmaGetNextWcb(__int64 a1)
   v1 = (volatile signed __int64 *)(a1 + 184);
   v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 184));
   *(_QWORD *)(a1 + 360) = 0LL;
-  v4 = (_QWORD *)(a1 + 192);
+  v4 = (__int64 *)(a1 + 192);
   v5 = *(__int64 **)(a1 + 192);
   v6 = v3;
   if ( v5 == (__int64 *)(a1 + 192) )
@@ -36,7 +36,7 @@ __int64 *__fastcall HalpDmaGetNextWcb(__int64 a1)
   else
   {
     v7 = *v5;
-    if ( (_QWORD *)v5[1] != v4 || *(__int64 **)(v7 + 8) != v5 )
+    if ( (__int64 *)v5[1] != v4 || *(__int64 **)(v7 + 8) != v5 )
     {
       __fastfail(3u);
     }

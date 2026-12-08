@@ -38,7 +38,7 @@ void __fastcall HalpDmaSyncMapBuffersWithEmergencyResources(
   PVOID v21; // rbp
   unsigned int v22; // esi
   int v23; // r8d
-  int v24; // edx
+  unsigned int v24; // edx
   __int16 v25; // r8
   __int64 v26; // rcx
   unsigned __int64 v27; // rcx
@@ -165,7 +165,7 @@ void __fastcall HalpDmaSyncMapBuffersWithEmergencyResources(
     v12->StartVa = (PVOID)v27;
     v12->ByteOffset = v28;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

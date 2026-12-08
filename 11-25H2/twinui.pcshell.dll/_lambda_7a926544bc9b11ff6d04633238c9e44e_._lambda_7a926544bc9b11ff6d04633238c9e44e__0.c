@@ -14,11 +14,11 @@ __int64 __fastcall lambda_7a926544bc9b11ff6d04633238c9e44e_::_lambda_7a926544bc9
         double a4)
 {
   __int64 v6; // rax
-  __int64 v7; // rdx
+  struct IInspectable *v7; // rdx
   __int64 result; // rax
 
-  v6 = __abi_winrt_ptr_ctor(a2);
-  v7 = *a3;
+  v6 = __abi_winrt_ptr_ctor((struct IUnknown *)a2);
+  v7 = (struct IInspectable *)*a3;
   *(_QWORD *)a1 = v6;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 8),

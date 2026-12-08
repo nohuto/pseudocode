@@ -23,7 +23,7 @@ NTSTATUS __fastcall PspSiloInitializeSystemRootSymlink(PESILO Silo)
   wchar_t *Pool2; // rax
   wchar_t *v6; // rdi
   _EJOB *v7; // rbx
-  NTSTATUS v8; // esi
+  int v8; // esi
   UNICODE_STRING DestinationString; // [rsp+20h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-30h] BYREF
   USHORT pusResult; // [rsp+88h] [rbp+28h] BYREF
@@ -33,7 +33,7 @@ NTSTATUS __fastcall PspSiloInitializeSystemRootSymlink(PESILO Silo)
   LinkHandle = 0LL;
   memset(&ObjectAttributes, 0, 44);
   DestinationString = 0LL;
-  v2 = (const UNICODE_STRING *)((char *)PsGetServerSiloGlobals((__int64)Silo) + 1232);
+  v2 = (const UNICODE_STRING *)((char *)PsGetServerSiloGlobals(Silo) + 1232);
   result = RtlUShortAdd(0x14u, v2->Length, &pusResult);
   if ( result >= 0 )
   {

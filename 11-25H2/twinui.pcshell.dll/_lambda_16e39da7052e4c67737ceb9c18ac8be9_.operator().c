@@ -366,7 +366,7 @@ __int64 __fastcall lambda_16e39da7052e4c67737ceb9c18ac8be9_::operator()(__int64 
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xE4,
-                           (unsigned int)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentconfig.cpp",
+                           (__int64)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentconfig.cpp",
                            v32);
   }
   return result;

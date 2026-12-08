@@ -8,7 +8,7 @@
  *     ExReleaseResourceLite
  */
 
-__int64 __fastcall PspLockRootJobShared(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall PspLockRootJobShared(__int64 a1, struct _KTHREAD *a2, _QWORD *a3)
 {
   __int64 i; // rax
   __int64 result; // rax
@@ -16,7 +16,7 @@ __int64 __fastcall PspLockRootJobShared(__int64 a1, __int64 a2, _QWORD *a3)
 
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   for ( i = *(_QWORD *)(a1 + 1296); ; i = *(_QWORD *)(a1 + 1296) )
   {

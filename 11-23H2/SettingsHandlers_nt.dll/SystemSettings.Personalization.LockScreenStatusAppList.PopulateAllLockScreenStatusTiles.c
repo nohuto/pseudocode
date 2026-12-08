@@ -21,7 +21,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::Pop
         SystemSettings::Personalization::LockScreenStatusAppList *this,
         char a2)
 {
-  __int64 *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   int v5; // ebx
   __int64 v6; // rdx
   void *v7; // rax
@@ -45,15 +45,15 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::Pop
   __int64 v25; // [rsp+80h] [rbp+30h] BYREF
   void *v26; // [rsp+88h] [rbp+38h] BYREF
 
-  v3 = (__int64 *)((char *)this + 264);
-  if ( !a2 && *v3 )
+  v3 = (RTL_SRWLOCK *)((char *)this + 264);
+  if ( !a2 && v3->Ptr )
   {
     return 0LL;
   }
-  if ( !*v3 )
+  if ( !v3->Ptr )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v3);
-    *v3 = 0LL;
+    v3->Ptr = 0LL;
     v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v26 = v7;
     v8 = 0LL;
@@ -65,7 +65,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::Pop
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v26);
     if ( v8 )
     {
-      *v3 = v8;
+      v3->Ptr = (PVOID)v8;
       v5 = 0;
     }
     else
@@ -151,7 +151,7 @@ LABEL_31:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
     return (unsigned int)v5;
   }
-  v5 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear((_DWORD *)*v3);
+  v5 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v3->Ptr);
   if ( v5 >= 0 )
   {
     goto LABEL_15;

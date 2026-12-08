@@ -42,7 +42,7 @@ __int64 __fastcall VIDPN_MGR::BuildSetTimingsPathInfoFromClientVidPn(
         void **a8,
         void **a9)
 {
-  PVOID v9; // rsi
+  void *v9; // rsi
   int v10; // r13d
   unsigned int v14; // ebx
   DMMVIDPNTOPOLOGY *v15; // rbx
@@ -55,13 +55,13 @@ __int64 __fastcall VIDPN_MGR::BuildSetTimingsPathInfoFromClientVidPn(
   SIZE_T v22; // rax
   unsigned __int64 v23; // kr00_8
   SIZE_T v24; // rax
-  unsigned int *v25; // rax
+  PVOID v25; // rax
   unsigned int *v26; // r9
   unsigned __int64 v27; // r11
   unsigned int *v28; // r14
   unsigned __int64 v29; // rdx
   DMMVIDPNTOPOLOGY *v30; // rcx
-  int v31; // eax
+  unsigned int v31; // eax
   unsigned int *v32; // r8
   unsigned int v33; // edi
   unsigned int v34; // ebx
@@ -294,10 +294,10 @@ __int64 __fastcall VIDPN_MGR::BuildSetTimingsPathInfoFromClientVidPn(
   {
     v24 = -1LL;
   }
-  v25 = (unsigned int *)operator new[](v24, 0x4E506456u, POOL_FLAG_PAGED);
+  v25 = operator new[](v24, 0x4E506456u, POOL_FLAG_PAGED);
   v27 = 0LL;
   v174 = v25;
-  v28 = v25;
+  v28 = (unsigned int *)v25;
   if ( !v25 )
   {
     v14 = -1073741801;

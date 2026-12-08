@@ -7,7 +7,7 @@
  */
 
 void __fastcall ApplyRangeColorKey<GpCCR>(
-        __int64 a1,
+        const struct WICRect *a1,
         unsigned int a2,
         __int64 a3,
         __int64 a4,
@@ -15,22 +15,22 @@ void __fastcall ApplyRangeColorKey<GpCCR>(
         unsigned __int8 *a6,
         __int64 a7)
 {
-  int v7; // r10d
+  INT v7; // r10d
   __int64 v9; // rsi
-  int v10; // edx
+  INT v10; // edx
   _BYTE *v11; // rcx
   unsigned __int8 v12; // al
   unsigned __int8 v13; // al
   unsigned __int8 v14; // al
 
   v7 = 0;
-  if ( *(int *)(a1 + 12) > 0 )
+  if ( a1->Height > 0 )
   {
     v9 = a2;
     do
     {
       v10 = 0;
-      if ( *(int *)(a1 + 8) > 0 )
+      if ( a1->Width > 0 )
       {
         v11 = (_BYTE *)(a4 + 3);
         do
@@ -56,11 +56,11 @@ void __fastcall ApplyRangeColorKey<GpCCR>(
           v11 += 4;
           ++v10;
         }
-        while ( v10 < *(_DWORD *)(a1 + 8) );
+        while ( v10 < a1->Width );
       }
       a4 += v9;
       ++v7;
     }
-    while ( v7 < *(_DWORD *)(a1 + 12) );
+    while ( v7 < a1->Height );
   }
 }

@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall IconNameTable::WriteIcons(LPVOID *this, struct IStream *a2, unsigned __int16 *a3)
 {
-  IconNameTable *v4; // r15
+  LPVOID *v4; // r15
   int v5; // eax
   int v6; // ebx
   __int64 v7; // rcx
@@ -46,7 +46,7 @@ __int64 __fastcall IconNameTable::WriteIcons(LPVOID *this, struct IStream *a2, u
   unsigned __int64 i; // r14
   unsigned __int16 *v33; // rdi
   int v34; // ecx
-  __int64 v35; // rax
+  LPCWSTR *v35; // rax
   LPWSTR ExtensionW; // rax
   const wchar_t *v37; // r9
   int v38; // eax
@@ -55,7 +55,7 @@ __int64 __fastcall IconNameTable::WriteIcons(LPVOID *this, struct IStream *a2, u
   bool v41; // si
   void *v42; // r15
   int v43; // edx
-  __int64 v44; // rax
+  _QWORD *v44; // rax
   __int64 v45; // r10
   int v46; // ecx
   int v47; // eax
@@ -67,7 +67,7 @@ __int64 __fastcall IconNameTable::WriteIcons(LPVOID *this, struct IStream *a2, u
   wil *cotaskmem_string_nothrow; // rax
   int v54; // eax
   unsigned int v55; // ebx
-  __int64 *v56; // r12
+  struct IStream *v56; // r12
   __int64 v57; // rcx
   unsigned __int16 *v58; // rax
   __int64 v59; // rdx
@@ -101,8 +101,8 @@ __int64 __fastcall IconNameTable::WriteIcons(LPVOID *this, struct IStream *a2, u
   unsigned __int16 *v87; // [rsp+30h] [rbp-D0h] BYREF
   LPVOID v88; // [rsp+38h] [rbp-C8h] BYREF
   LPVOID v89; // [rsp+40h] [rbp-C0h] BYREF
-  IconNameTable *v90; // [rsp+48h] [rbp-B8h]
-  __int64 *v91; // [rsp+50h] [rbp-B0h]
+  LPVOID *v90; // [rsp+48h] [rbp-B8h]
+  struct IStream *v91; // [rsp+50h] [rbp-B0h]
   unsigned __int64 v92; // [rsp+58h] [rbp-A8h]
   LPVOID *v93; // [rsp+60h] [rbp-A0h]
   __int64 v94; // [rsp+68h] [rbp-98h]
@@ -115,9 +115,9 @@ __int64 __fastcall IconNameTable::WriteIcons(LPVOID *this, struct IStream *a2, u
   unsigned __int16 v101[256]; // [rsp+A0h] [rbp-60h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2E8h] [rbp+1E8h]
 
-  v91 = (__int64 *)a2;
-  v4 = (IconNameTable *)this;
-  v90 = (IconNameTable *)this;
+  v91 = a2;
+  v4 = this;
+  v90 = this;
   pv = this[2];
   if ( a2 )
   {
@@ -292,7 +292,7 @@ LABEL_24:
   }
   for ( i = 0LL; ; i = v92 )
   {
-    if ( i >= *((_QWORD *)v4 + 2) )
+    if ( i >= (unsigned __int64)v4[2] )
     {
       return 0LL;
     }
@@ -301,8 +301,8 @@ LABEL_24:
     v97 = 0LL;
     v93 = &v97;
     v95 = 1;
-    v34 = *(_DWORD *)(*((_QWORD *)v4 + 4) + 4 * i);
-    v35 = *((_QWORD *)v4 + 3);
+    v34 = *((_DWORD *)v4[4] + i);
+    v35 = (LPCWSTR *)v4[3];
     v94 = 0LL;
     pv = 0LL;
     if ( (v34 & 2) != 0 )
@@ -311,7 +311,7 @@ LABEL_24:
     }
     else
     {
-      ExtensionW = PathFindExtensionW(*(LPCWSTR *)(v35 + 8 * i));
+      ExtensionW = PathFindExtensionW(v35[i]);
       v37 = L"no_ext";
       if ( *ExtensionW )
       {
@@ -389,9 +389,9 @@ LABEL_24:
 LABEL_58:
     pv = 0LL;
     v4 = v90;
-    v43 = *(_DWORD *)(*((_QWORD *)v90 + 4) + 4 * i);
-    v44 = *((_QWORD *)v90 + 3);
-    v45 = *(_QWORD *)(v44 + 8 * i);
+    v43 = *((_DWORD *)v90[4] + i);
+    v44 = v90[3];
+    v45 = v44[i];
     if ( (v43 & 1) != 0 )
     {
       v46 = 124;
@@ -429,11 +429,7 @@ LABEL_58:
     }
     else
     {
-      wil::make_cotaskmem_string_nothrow(
-        (wil *)&v88,
-        *(const unsigned __int16 **)(v44 + 8 * i),
-        0xFFFFFFFFFFFFFFFFuLL,
-        v39);
+      wil::make_cotaskmem_string_nothrow((wil *)&v88, (const unsigned __int16 *)v44[i], 0xFFFFFFFFFFFFFFFFuLL, v39);
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator=(
         &pv,
         &v88);
@@ -482,7 +478,11 @@ LABEL_65:
         v80 = v79 + 1;
         v100 = v80;
         v98 = 0;
-        v81 = (*(__int64 (__fastcall **)(__int64 *, __int64 *, __int64, int *))(*v91 + 32))(v91, &v100, 8LL, &v98);
+        v81 = ((__int64 (__fastcall *)(struct IStream *, __int64 *, __int64, int *))v91->lpVtbl->Write)(
+                v91,
+                &v100,
+                8LL,
+                &v98);
         v49 = v81;
         if ( v81 < 0 )
         {
@@ -502,7 +502,11 @@ LABEL_65:
           goto LABEL_109;
         }
         v99 = 0;
-        v83 = (*(__int64 (__fastcall **)(__int64 *, void *, unsigned __int64, int *))(*v56 + 32))(v56, v50, v82, &v99);
+        v83 = ((__int64 (__fastcall *)(struct IStream *, void *, unsigned __int64, int *))v56->lpVtbl->Write)(
+                v56,
+                v50,
+                v82,
+                &v99);
         v49 = v83;
         if ( v83 < 0 )
         {

@@ -18,7 +18,7 @@ NTSTATUS __stdcall NtOpenProcess(
   return PsOpenProcess(
            (unsigned __int64)ProcessHandle,
            DesiredAccess,
-           (__int64)ObjectAttributes,
+           ObjectAttributes,
            ClientId,
            PreviousMode,
            PreviousMode);

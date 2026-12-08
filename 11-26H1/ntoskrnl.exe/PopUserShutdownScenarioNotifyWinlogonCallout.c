@@ -10,7 +10,7 @@
 
 void __fastcall PopUserShutdownScenarioNotifyWinlogonCallout(__int64 a1, __int64 a2)
 {
-  __int128 v2; // [rsp+20h] [rbp-18h] BYREF
+  _EXT_SET_PARAMETERS_V0 v2; // [rsp+20h] [rbp-18h] BYREF
 
   if ( PopUserShutdownTaskClient )
   {
@@ -21,7 +21,7 @@ void __fastcall PopUserShutdownScenarioNotifyWinlogonCallout(__int64 a1, __int64
       SleepstudyHelperBlockerActiveReference(PopUserShutdownPoBlockerHandle);
     }
     v2 = 0LL;
-    if ( (unsigned __int8)KeSetTimer2((__int64)&PopUserShutdownCalloutDelayTimer, -900000000LL, 0LL, (__int64)&v2) )
+    if ( (unsigned __int8)KeSetTimer2((__int64)&PopUserShutdownCalloutDelayTimer, -900000000LL, 0LL, &v2) )
     {
       PdcTaskClientRequest(PopUserShutdownTaskClient, 0LL);
       if ( PopUserShutdownPoBlockerHandle )

@@ -39,7 +39,7 @@ BOOL __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   __int64 v18; // [rsp+70h] [rbp-10h] BYREF
 
   v4 = (__int64 *)winrt::Microsoft::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Microsoft::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v18);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 56), v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 56), v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   v18 = 0LL;
   winrt::Microsoft::UI::EnsureInteropImplLoaded();
@@ -48,7 +48,7 @@ BOOL __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   v5 = winrt::Microsoft::UI::s_impl(*(_QWORD *)(a1 + 96), &v18);
   winrt::check_hresult(&v13, v5, &v15);
   winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(
-    (__int64 *)(a1 + 56),
+    (struct IUnknown *)(a1 + 56),
     &v18);
   v6 = winrt::impl::consume_Windows_UI_Internal_Input_IInputSiteStatics<winrt::Windows::UI::Internal::Input::IInputSiteStatics>::GetForCurrentProcess(
          (__int64 *)(a1 + 56),

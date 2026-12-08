@@ -44,7 +44,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
         unsigned __int64 a6,
         unsigned __int64 a7)
 {
-  VIDMM_PROCESS *v7; // r15
+  struct VIDMM_PROCESS *v7; // r15
   __int64 v9; // r12
   _QWORD *v11; // rcx
   __int64 v12; // rax
@@ -54,7 +54,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
   _QWORD *v16; // r9
   __int64 v17; // rcx
   __int64 v18; // r8
-  __int128 v19; // xmm0
+  struct _D3DGPU_PHYSICAL_ADDRESS v19; // xmm0
   __int64 v20; // rdx
   void *v21; // rcx
   UINT v22; // eax
@@ -142,7 +142,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
         v17 = v16[9];
       }
       v18 = *((unsigned int *)this + v9 + 414);
-      v19 = (__int128)*a3;
+      v19 = *a3;
       *((_QWORD *)this + v9 + 335) = v18 + v17;
       v20 = *((unsigned int *)this + v9 + 542);
       v59.pDmaBuffer = (void *)(v18 + v17);
@@ -157,7 +157,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
       v59.Transfer.Source.SegmentAddress.QuadPart = a7;
       v59.DmaBufferWriteOffset = v18;
       v59.Operation = DXGK_OPERATION_FLUSH_TLB;
-      *(_OWORD *)&v59.Transfer.hAllocation = v19;
+      v59.FlushTlb.RootPageTableAddress = v19;
       if ( VIDMM_GLOBAL::IsGpuVaPagingHistoryEnabled(this)
         && (VIDMM_GLOBAL::GpuVaPagingHistoryFreEnabled || *((_QWORD *)this + 5123)) )
       {

@@ -21,7 +21,7 @@ _QWORD *__fastcall MiReleaseAddMemoryLocks(__int64 a1)
     {
       MiUnlockDynamicMemoryNestedExclusive();
     }
-    result = MiUnlockDynamicMemoryExclusive(*(_QWORD *)(a1 + 48), (__int64)CurrentThread);
+    result = MiUnlockDynamicMemoryExclusive(*(_QWORD *)(a1 + 48), CurrentThread);
     *(_BYTE *)(a1 + 44) = 0;
   }
   return result;

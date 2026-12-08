@@ -45,7 +45,7 @@ __int64 __fastcall PopPowerAggregatorHandleModernStandbyIntent(__int64 a1, __int
       PopCurrentPowerState(&v10);
       PopAcquireRwLockShared(&PopAdaptiveStandbyLock);
       v7 = qword_140F07E9C;
-      PopReleaseRwLock(&PopAdaptiveStandbyLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
       if ( !v7
         && !(_BYTE)v10
         && DWORD2(v10)

@@ -181,7 +181,7 @@ LABEL_31:
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (LPVOID *)&v26,
          (__int64)pszPath,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v5 = v9;
   if ( v9 < 0 )
   {

@@ -41,7 +41,7 @@ NTSTATUS RtlMultiAppendUnicodeStringBuffer(
   }
   p_ByteBuffer = &Buffer->ByteBuffer;
   if ( Buffer != (PRTL_UNICODE_STRING_BUFFER)-16LL && v9 <= Buffer->ByteBuffer.Size
-    || (result = RtlpEnsureBufferSize(0, (__int64)&Buffer->ByteBuffer, v9), result >= 0) )
+    || (result = RtlpEnsureBufferSize(0, &Buffer->ByteBuffer, v9), result >= 0) )
   {
     v11 = (wchar_t *)p_ByteBuffer->Buffer;
     v12 = 0;

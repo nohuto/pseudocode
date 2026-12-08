@@ -18,9 +18,9 @@ __int64 NtfsPerformVerifyDiskRead(__int64 a1, __int64 a2, void *a3, ...)
   _MDL *MdlAddress; // rcx
   _KEVENT Object[2]; // [rsp+40h] [rbp-38h] BYREF
   LARGE_INTEGER StartingOffset; // [rsp+98h] [rbp+20h] BYREF
-  va_list va; // [rsp+98h] [rbp+20h]
   __int64 Length; // [rsp+A0h] [rbp+28h]
   va_list va1; // [rsp+A8h] [rbp+30h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -34,7 +34,7 @@ __int64 NtfsPerformVerifyDiskRead(__int64 a1, __int64 a2, void *a3, ...)
   {
     v6->Tail.Overlay.CurrentStackLocation[-1].Flags |= 2u;
     CurrentStackLocation = v6->Tail.Overlay.CurrentStackLocation;
-    CurrentStackLocation[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsDsmMapOrAllocationCompletionRoutine;
+    CurrentStackLocation[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsDsmMapOrAllocationCompletionRoutine;
     CurrentStackLocation[-1].Context = Object;
     CurrentStackLocation[-1].Control = -32;
     NtfsCallStorageDriver(a1, *(_DEVICE_OBJECT **)(a2 + 224), v7, a2, 0LL, (PVOID)NtfsReserveStackStorage, 0LL);

@@ -69,8 +69,8 @@ __int64 __fastcall CControlPanelFolder::CreateViewObject(
         &GUID_000214e6_0000_0000_c000_000000000046,
         &pcsfv.pshf);
       v8 = SHCreateShellFolderView(&pcsfv, a4);
-      SafeRelease<IViewSettings>((__int64 *)&pcsfv.pshf);
-      SafeRelease<IViewSettings>((__int64 *)&pcsfv.psfvcb);
+      SafeRelease<IViewSettings>((IUnknown *)&pcsfv.pshf);
+      SafeRelease<IViewSettings>((IUnknown *)&pcsfv.psfvcb);
     }
   }
   else if ( IsEqualGUID(v7, &IID_IContextMenu) )

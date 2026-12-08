@@ -26,7 +26,7 @@ void __fastcall AstLogDeviceCreated(char *a1, int a2, int a3)
   UNICODE_STRING DestinationString; // [rsp+48h] [rbp-79h] BYREF
   POOL_EXTENDED_PARAMETER ExtendedParameters; // [rsp+58h] [rbp-69h] BYREF
   __int64 v16; // [rsp+68h] [rbp-59h] BYREF
-  _BYTE v17[32]; // [rsp+78h] [rbp-49h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v17[2]; // [rsp+78h] [rbp-49h] BYREF
   __int64 *v18; // [rsp+98h] [rbp-29h]
   __int64 v19; // [rsp+A0h] [rbp-21h]
   _DWORD *v20; // [rsp+A8h] [rbp-19h]
@@ -90,7 +90,7 @@ LABEL_8:
     v13 = a3;
     v27 = 4LL;
     *(_QWORD *)&DestinationString.Length = a1;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140C038E0, byte_14002C8C1, 0LL, 0LL, 8, v17);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140C038E0, (unsigned __int8 *)byte_14002C8C1, 0LL, 0LL, 8u, v17);
   }
   if ( v9 )
   {

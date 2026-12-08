@@ -36,7 +36,7 @@ __int64 (__fastcall **__fastcall winrt::impl::call_factory_cast<winrt::Windows::
   else
   {
     _InterlockedDecrement64(&qword_1807643D8);
-    v8 = _lambda_bb63c1a24b77accf0d831775b1dbb5b6_::_lambda_invoker_cdecl_;
+    v8 = (__int64 (__fastcall *)(const struct winrt::Windows::UI::Composition::ICompositionCapabilitiesStatics *))_lambda_bb63c1a24b77accf0d831775b1dbb5b6_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::WindowsUdk::Services::Iris::IrisService,winrt::WindowsUdk::Services::Iris::IIrisServiceStatics>::call<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::Services::Iris::IrisService> (*)(winrt::WindowsUdk::Services::Iris::IIrisServiceStatics const &)>(
       0LL,
       (__int64)a1,

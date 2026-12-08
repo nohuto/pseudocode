@@ -23,14 +23,14 @@ _DWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_Tran
         _QWORD *a6,
         __int64 a7,
         char a8,
-        int *a9)
+        POINT *a9)
 {
   __int64 *v10; // rcx
   __int64 v12; // rax
   __int64 v13; // r9
-  __int64 (__fastcall *v14)(__int64 *, _QWORD, _QWORD, __int64, _QWORD, __int64, char, int, _DWORD *); // rax
+  __int64 (__fastcall *v14)(__int64 *, _QWORD, _QWORD, __int64, _QWORD, __int64, char, LONG, _DWORD *); // rax
   signed int v15; // eax
-  int v18; // [rsp+38h] [rbp-40h]
+  LONG x; // [rsp+38h] [rbp-40h]
   unsigned int v19; // [rsp+50h] [rbp-28h] BYREF
   __int128 v20; // [rsp+58h] [rbp-20h]
 
@@ -39,10 +39,10 @@ _DWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_Tran
   v12 = *v10;
   v19 = 0;
   v13 = *a5;
-  v14 = *(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64, _QWORD, __int64, char, int, _DWORD *))(v12 + 56);
-  v18 = *a9;
+  v14 = *(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64, _QWORD, __int64, char, LONG, _DWORD *))(v12 + 56);
+  x = a9->x;
   v20 = 0LL;
-  v15 = v14(v10, *a3, *a4, v13, *a6, a7, a8, v18, a2);
+  v15 = v14(v10, *a3, *a4, v13, *a6, a7, a8, x, a2);
   winrt::check_hresult((signed int *)&a9, v15, &v19);
   return a2;
 }

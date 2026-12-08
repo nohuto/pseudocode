@@ -16,85 +16,86 @@
 __int64 __fastcall MiIsRangeFullyCommitted(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
 {
   _QWORD *ProtoPteAddress; // rbx
-  __int64 v6; // r15
+  struct _KLOCK_ENTRIES *v6; // r9
+  __int64 v7; // r15
   struct _KTHREAD *CurrentThread; // rsi
-  unsigned int v8; // r14d
-  __int64 v9; // rdi
-  struct _KTHREAD *v10; // rdi
-  void *v11; // rdx
-  AutoBoost *v12; // rbp
-  __int64 v13; // rdx
-  unsigned __int64 v14; // rcx
-  __int64 v17; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v18; // [rsp+68h] [rbp+10h] BYREF
+  unsigned int v9; // r14d
+  __int64 v10; // rdi
+  unsigned __int64 *v11; // rdi
+  void *v12; // rdx
+  AutoBoost *v13; // rbp
+  __int64 v14; // rdx
+  unsigned __int64 v15; // rcx
+  __int64 v18; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v19; // [rsp+68h] [rbp+10h] BYREF
 
+  v19 = 0LL;
   v18 = 0LL;
-  v17 = 0LL;
-  ProtoPteAddress = (_QWORD *)MiGetProtoPteAddress(a1, a2 >> 12, 2, &v18);
+  ProtoPteAddress = (_QWORD *)MiGetProtoPteAddress(a1, a2 >> 12, 2, &v19);
   if ( !ProtoPteAddress )
   {
     return 0LL;
   }
-  v6 = MiGetProtoPteAddress(a1, a3 >> 12, 2, &v17);
-  if ( !v6 )
+  v7 = MiGetProtoPteAddress(a1, a3 >> 12, 2, &v18);
+  if ( !v7 )
   {
     return 0LL;
   }
   CurrentThread = KeGetCurrentThread();
-  v8 = 1;
-  v9 = ***(_QWORD ***)(a1 + 80);
+  v9 = 1;
+  v10 = ***(_QWORD ***)(a1 + 80);
   --CurrentThread->SpecialApcDisable;
-  v10 = (struct _KTHREAD *)(v9 + 40);
-  v12 = (AutoBoost *)KeAbPreAcquire(v10, 0LL);
-  if ( _InterlockedCompareExchange64((volatile signed __int64 *)&v10->Header.Lock, 17LL, 0LL) )
+  v11 = (unsigned __int64 *)(v10 + 40);
+  v13 = (AutoBoost *)KeAbPreAcquire((__int64)v11, 0LL, 0LL, v6);
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v11, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v10, 0LL, v12, v10);
+    ExfAcquirePushLockSharedEx(v11, 0, v13, (struct _KLOCK_ENTRIES *)v11);
   }
-  if ( v12 )
+  if ( v13 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v12, v11);
+      AutoBoost::KiAbpPostAcquire(v13, v12);
     }
     else
     {
-      *((_BYTE *)v12 + 10) = 1;
+      *((_BYTE *)v13 + 10) = 1;
     }
   }
-  v13 = v18;
+  v14 = v19;
   while ( 1 )
   {
-    v14 = v13 == v17 ? v6 : *(_QWORD *)(v13 + 8) + 8LL * (unsigned int)(*(_DWORD *)(v13 + 44) - 1);
-    while ( (unsigned __int64)ProtoPteAddress <= v14 )
+    v15 = v14 == v18 ? v7 : *(_QWORD *)(v14 + 8) + 8LL * (unsigned int)(*(_DWORD *)(v14 + 44) - 1);
+    while ( (unsigned __int64)ProtoPteAddress <= v15 )
     {
       if ( !*ProtoPteAddress )
       {
-        v8 = 0;
+        v9 = 0;
         break;
       }
       ++ProtoPteAddress;
     }
-    if ( v13 == v17 )
+    if ( v14 == v18 )
     {
       break;
     }
-    v13 = *(_QWORD *)(v13 + 16);
-    ProtoPteAddress = *(_QWORD **)(v13 + 8);
+    v14 = *(_QWORD *)(v14 + 16);
+    ProtoPteAddress = *(_QWORD **)(v14 + 8);
     if ( !ProtoPteAddress )
     {
-      v8 = 0;
+      v9 = 0;
       break;
     }
   }
-  if ( _InterlockedCompareExchange64((volatile signed __int64 *)&v10->Header.Lock, 0LL, 17LL) != 17 )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v11, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v10);
+    ExfReleasePushLockShared(v11);
   }
-  KeAbPostRelease((ULONG_PTR)v10);
+  KeAbPostRelease((ULONG_PTR)v11);
   if ( CurrentThread->SpecialApcDisable++ == -1
     && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
     KiCheckForKernelApcDelivery();
   }
-  return v8;
+  return v9;
 }

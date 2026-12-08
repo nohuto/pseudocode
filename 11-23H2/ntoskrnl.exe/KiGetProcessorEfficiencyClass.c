@@ -16,17 +16,17 @@
  *     <none>
  */
 
-bool __fastcall KiGetProcessorEfficiencyClass(__int64 a1)
+bool __fastcall KiGetProcessorEfficiencyClass(struct _KPRCB *a1)
 {
-  char v1; // al
+  unsigned __int8 ArchitecturalEfficiencyClass; // al
 
   if ( KeHeteroSystem )
   {
-    v1 = *(_BYTE *)(a1 + 34056);
+    ArchitecturalEfficiencyClass = a1->PowerState.ArchitecturalEfficiencyClass;
   }
   else
   {
-    v1 = *(_BYTE *)(a1 + 34059);
+    ArchitecturalEfficiencyClass = a1->PowerState.EarlyBootArchitecturalEfficiencyClass;
   }
-  return v1 != 0;
+  return ArchitecturalEfficiencyClass != 0;
 }

@@ -12,7 +12,7 @@ void __fastcall CAnimatedTransitionVisual::OnGraphicsDeviceLost(CAnimatedTransit
 {
   __int64 *v2; // rcx
   int *v3; // rax
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)this + 320);
   if ( *v2 )

@@ -24,7 +24,7 @@ __int64 __fastcall CPinnedList::ItemChangeNotify(
         const ITEMIDLIST *a2,
         const struct _ITEMIDLIST_ABSOLUTE *a3)
 {
-  const struct _ITEMIDLIST_RELATIVE *v3; // rdi
+  const struct _ITEMIDLIST_ABSOLUTE *v3; // rdi
   const ITEMIDLIST *v4; // r14
   int v6; // ebx
   LPITEMIDLIST v7; // rax
@@ -62,7 +62,7 @@ __int64 __fastcall CPinnedList::ItemChangeNotify(
     v25 = v9;
     if ( v9 )
     {
-      v3 = (const struct _ITEMIDLIST_RELATIVE *)v9;
+      v3 = (const struct _ITEMIDLIST_ABSOLUTE *)v9;
     }
     v10 = 0LL;
     lpString1 = 0LL;

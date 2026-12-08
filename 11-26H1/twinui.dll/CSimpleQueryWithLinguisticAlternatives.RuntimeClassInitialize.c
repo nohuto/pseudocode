@@ -16,16 +16,16 @@ __int64 __fastcall CSimpleQueryWithLinguisticAlternatives::RuntimeClassInitializ
         const unsigned __int16 *const *a5,
         unsigned int a6)
 {
-  _QWORD *v6; // rsi
+  LPVOID *v6; // rsi
   int v10; // r12d
   __int64 v11; // rbp
   _QWORD *v12; // rdx
   __int64 v13; // rcx
   int v14; // ebx
   void *v15; // r8
-  __int64 v16; // rdx
-  void *v17; // r14
-  LPVOID pv; // [rsp+50h] [rbp+8h] BYREF
+  LPVOID v16; // rdx
+  PVOID Reserved1; // r14
+  HSTRING_HEADER pv; // [rsp+50h] [rbp+8h] BYREF
 
   v6 = this + 10;
   v10 = (int)a3;
@@ -38,29 +38,30 @@ __int64 __fastcall CSimpleQueryWithLinguisticAlternatives::RuntimeClassInitializ
   {
     while ( (unsigned int)v11 < a6 )
     {
-      pv = 0LL;
+      pv.Reserved.Reserved1 = 0LL;
       v14 = _AllocString<CTCoAllocPolicy>(v13, (__int64)v12, a5[v11], &pv);
       if ( v14 >= 0 )
       {
         v16 = v6[1];
         v14 = 0;
-        v17 = pv;
+        Reserved1 = pv.Reserved.Reserved1;
         if ( v16 != v6[3]
           || (v14 = CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::_EnsureCapacity(
                       (__int64)v6,
-                      v16 + 1,
+                      (unsigned __int64)v16 + 1,
                       v15),
               v14 >= 0) )
         {
-          v12 = (_QWORD *)(*v6 + 8 * v6[1]++);
+          v6[1] = (char *)v6[1] + 1;
+          v12 = (char *)*v6 + 8 * ((__int64)v6[1] - 1);
           if ( v12 )
           {
-            *v12 = v17;
+            *v12 = Reserved1;
           }
         }
         if ( v14 < 0 )
         {
-          CoTaskMemFree(v17);
+          CoTaskMemFree(Reserved1);
           return (unsigned int)v14;
         }
       }
@@ -73,7 +74,7 @@ __int64 __fastcall CSimpleQueryWithLinguisticAlternatives::RuntimeClassInitializ
     v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             this + 6,
             (__int64)a2,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v14 >= 0 )
     {
       *((_DWORD *)this + 18) = v10;

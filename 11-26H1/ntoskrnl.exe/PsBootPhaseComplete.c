@@ -29,7 +29,7 @@ __int64 __fastcall PsBootPhaseComplete(__int64 a1, __int64 a2, __int64 a3)
   __int64 v11; // rcx
   __int64 v12; // r8
   __int64 v13; // r9
-  __int64 v14; // rax
+  _EJOB *v14; // rax
   _BYTE *ServerSiloGlobals; // rbx
   __int64 result; // rax
   HANDLE KeyHandle; // [rsp+40h] [rbp-C0h] BYREF
@@ -147,7 +147,7 @@ __int64 __fastcall PsBootPhaseComplete(__int64 a1, __int64 a2, __int64 a3)
     }
   }
   PsCpuFairShareEnabled = PspIsDfssEnabled();
-  v14 = HalSystemVectorDispatchEntry(v11, v10, v12, v13);
+  v14 = (_EJOB *)HalSystemVectorDispatchEntry(v11, v10, v12, v13);
   ServerSiloGlobals = PsGetServerSiloGlobals(v14);
   ServerSiloGlobals[1016] = PspQueryForwardersEnabled();
   result = PspGlobalFlags & 0xFFFFFFF3 | 4;

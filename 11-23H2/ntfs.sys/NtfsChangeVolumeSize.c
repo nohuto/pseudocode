@@ -331,7 +331,7 @@ LABEL_401:
   }
   if ( (unsigned int)NtfsDecodeFileObject(
                        v5,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)v126,
                        &v158,
                        (__int64)&v134,
@@ -1082,7 +1082,7 @@ LABEL_321:
                       v119,
                       (__int64)&v164);
                   }
-                  NtfsRepairGetVolumeId(v5, v14, 1, (__int64)P, v122);
+                  NtfsRepairGetVolumeId(v5, v14, 1, (UNICODE_STRING *)P, v122);
                   if ( (v123 & 0x80000000) != 0 )
                   {
                     if ( (Microsoft_Windows_NtfsEnableBits & 0x10000000) != 0 )

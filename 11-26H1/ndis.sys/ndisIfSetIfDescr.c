@@ -21,9 +21,9 @@ __int64 __fastcall ndisIfSetIfDescr(const WCHAR *a1)
   unsigned __int64 v4; // rbx
   KIRQL v5; // r12
   struct _NDIS_IF_BLOCK *InterfaceByNetLuid; // rax
-  __int64 v7; // rdi
+  struct _NDIS_IF_BLOCK *v7; // rdi
   _IF_COUNTED_STRING_LH *p_ifDescr; // rbx
-  unsigned __int16 v9; // ax
+  WCHAR v9; // ax
   KIRQL v10; // bl
   UNICODE_STRING String2; // [rsp+40h] [rbp-40h] BYREF
   UNICODE_STRING DestinationString; // [rsp+50h] [rbp-30h] BYREF
@@ -52,12 +52,12 @@ __int64 __fastcall ndisIfSetIfDescr(const WCHAR *a1)
     v4 = (*(_DWORD *)a1 & 0xFFFFFF | ((unsigned __int64)a1[2] << 24)) << 24;
     v5 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
     InterfaceByNetLuid = ndisIfFindInterfaceByNetLuid((union _NET_LUID_LH)v4);
-    v7 = (__int64)InterfaceByNetLuid;
+    v7 = InterfaceByNetLuid;
     p_ifDescr = &InterfaceByNetLuid->ifDescr;
     if ( InterfaceByNetLuid )
     {
       NdisReferenceWithTag((struct _NDIS_REFCOUNT_BLOCK *)InterfaceByNetLuid->RefCountTracker, 0xDu);
-      ++*(_DWORD *)(v7 + 1304);
+      ++v7->Ref;
       KeReleaseSpinLock(&ndisIfListLock, v5);
       if ( p_ifDescr->Length )
       {
@@ -92,10 +92,10 @@ __int64 __fastcall ndisIfSetIfDescr(const WCHAR *a1)
     KeReleaseSpinLock(&ndisIfListLock, v5);
     if ( !updated && v3 )
     {
-      if ( *(_BYTE *)(v7 + 1393) )
+      if ( v7->bNdisIsProvider )
       {
         updated = ndisIfUpdatePersistedInterfaceInfo(
-                    (unsigned __int8 *)(v7 + 1312),
+                    (unsigned __int8 *)&v7->NetLuid,
                     516,
                     520,
                     (unsigned __int8 *)p_ifDescr);
@@ -109,7 +109,7 @@ __int64 __fastcall ndisIfSetIfDescr(const WCHAR *a1)
     if ( v7 )
     {
       v10 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
-      IFBLOCK_DECREMENT_REF((struct _NDIS_IF_BLOCK *)v7, 0xDu);
+      IFBLOCK_DECREMENT_REF(v7, 0xDu);
       KeReleaseSpinLock(&ndisIfListLock, v10);
     }
   }

@@ -22,7 +22,7 @@ __int64 __fastcall NvmeNativeDumpCreateDumpAdapterInfo(
   _QWORD *v8; // rdi
   _QWORD *v9; // r11
   _BYTE *v10; // r14
-  _QWORD *v13; // r9
+  __int64 v13; // r9
   _QWORD *v14; // r8
   unsigned int v15; // esi
   char v16; // r12
@@ -47,7 +47,7 @@ __int64 __fastcall NvmeNativeDumpCreateDumpAdapterInfo(
   _DEVICE_OBJECT *v35; // rcx
   __int64 v36; // rax
   UNICODE_STRING *v37; // rax
-  UNICODE_STRING **v38; // rcx
+  _QWORD *v38; // rcx
   _BYTE *v39; // rax
   void *v40; // rcx
   UNICODE_STRING *v42[8]; // [rsp+28h] [rbp-40h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall NvmeNativeDumpCreateDumpAdapterInfo(
   v9 = a6;
   v10 = a7;
   *a4 = 0LL;
-  v13 = (_QWORD *)(a3 + 40);
+  v13 = a3 + 40;
   v45 = 0;
   v14 = *(_QWORD **)(a3 + 40);
   v15 = 0;
@@ -68,7 +68,7 @@ __int64 __fastcall NvmeNativeDumpCreateDumpAdapterInfo(
   v17 = 0LL;
   *v9 = 0LL;
   *v10 = 0;
-  if ( v14 != v13 )
+  if ( v14 != (_QWORD *)v13 )
   {
     do
     {
@@ -85,7 +85,7 @@ __int64 __fastcall NvmeNativeDumpCreateDumpAdapterInfo(
       v14 = (_QWORD *)*v14;
       v18 = 0LL;
     }
-    while ( v14 != v13 );
+    while ( v14 != (_QWORD *)v13 );
     if ( v18 )
     {
       *v9 = v18[7];
@@ -229,7 +229,7 @@ LABEL_36:
       {
 LABEL_30:
         v37 = v42[0];
-        v38 = (UNICODE_STRING **)a6;
+        v38 = a6;
         v15 = 0;
         v16 = v45;
         v17 = 0LL;

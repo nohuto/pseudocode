@@ -15,7 +15,7 @@ void __fastcall __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_wi
         __int64 *a1)
 {
   __int64 *v2; // rax
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v3; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *a1 )
   {

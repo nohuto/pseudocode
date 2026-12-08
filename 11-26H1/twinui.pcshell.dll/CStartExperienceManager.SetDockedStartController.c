@@ -66,7 +66,7 @@ __int64 __fastcall CStartExperienceManager::SetDockedStartController(
       {
         *(_QWORD *)v22 = (char *)this - 40;
         wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-          &v23,
+          (HSTRING_HEADER *)&v23,
           &v27);
         winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController_winrt::Windows::Foundation::IInspectable___lambda_e8acd3da8907bc09803c0f3f7d573f7e___(
           &v26,
@@ -86,7 +86,7 @@ __int64 __fastcall CStartExperienceManager::SetDockedStartController(
         }
         *(_QWORD *)v22 = (char *)this - 40;
         wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-          &v23,
+          (HSTRING_HEADER *)&v23,
           &v27);
       }
       catch ( ... )
@@ -149,7 +149,7 @@ __int64 __fastcall CStartExperienceManager::SetDockedStartController(
     {
       *(_QWORD *)v22 = (char *)this - 40;
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        &v23,
+        (HSTRING_HEADER *)&v23,
         &v27);
       winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController_winrt::Windows::Foundation::IInspectable___lambda_6922bc968e18934a611f51f671f9d54d___(
         &v26,
@@ -169,7 +169,7 @@ __int64 __fastcall CStartExperienceManager::SetDockedStartController(
       }
       *(_QWORD *)v22 = (char *)this - 40;
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        &v23,
+        (HSTRING_HEADER *)&v23,
         &v27);
       winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController_winrt::Windows::Foundation::IInspectable___lambda_10e3bb397f774182aaf7105e5e0f1f8a___(
         &v26,
@@ -192,7 +192,7 @@ __int64 __fastcall CStartExperienceManager::SetDockedStartController(
   }
   *(_QWORD *)v22 = (char *)this - 40;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    &v23,
+    (HSTRING_HEADER *)&v23,
     &v27);
   v6 = Windows::Internal::ComTaskPool::QueueTask__lambda_202d7a74e62ac920877a732861f560d9___(v5, v22);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);

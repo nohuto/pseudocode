@@ -12,7 +12,7 @@ void __fastcall CISFMenuCallback::~CISFMenuCallback(CISFMenuCallback *this)
   *(_QWORD *)this = &CISFMenuCallback::`vftable'{for `IShellMenuCallback'};
   *((_QWORD *)this + 1) = &CISFMenuCallback::`vftable'{for `CObjectWithSite'};
   ILFree(*((LPITEMIDLIST *)this + 6));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

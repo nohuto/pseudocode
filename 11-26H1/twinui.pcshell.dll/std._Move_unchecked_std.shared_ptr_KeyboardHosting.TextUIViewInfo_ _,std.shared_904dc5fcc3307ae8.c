@@ -16,7 +16,7 @@ _QWORD *__fastcall std::_Move_unchecked<std::shared_ptr<KeyboardHosting::TextUIV
 
   for ( i = a1; i != a2; i += 2 )
   {
-    std::shared_ptr<KBViewInfo>::operator=(a3, i);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)a3, (HSTRING_HEADER *)i);
     a3 += 2;
   }
   return a3;

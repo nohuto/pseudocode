@@ -122,7 +122,7 @@ LABEL_20:
   {
     return (unsigned __int32)-1073741701;
   }
-  Config = LdrpCfgProcessLoadConfig(a1, (unsigned __int64)v8, (__int64)OutHeaders);
+  Config = LdrpCfgProcessLoadConfig(a1, v8, (__int64)OutHeaders);
   if ( (Config & 0x80000000) == 0 )
   {
     *(_DWORD *)(a1 + 104) |= 0x2000u;

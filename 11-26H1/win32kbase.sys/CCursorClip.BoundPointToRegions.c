@@ -14,7 +14,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_dddddddddddd
  */
 
-char __fastcall CCursorClip::BoundPointToRegions(__int64 a1, POINT a2, char a3, __int64 a4)
+char __fastcall CCursorClip::BoundPointToRegions(__int64 a1, POINT a2, char a3, POINT *a4)
 {
   RECT v4; // xmm0
   char v9; // r15
@@ -22,13 +22,13 @@ char __fastcall CCursorClip::BoundPointToRegions(__int64 a1, POINT a2, char a3, 
   __int64 v11; // rdx
   __int64 v12; // r8
   char v13; // di
-  struct tagPOINT v14; // rax
+  POINT v14; // rax
   __int64 v15; // r8
   _OWORD *v16; // rax
   __int128 v17; // xmm0
   __int64 v18; // rdx
   int v19; // r9d
-  int v20; // eax
+  LONG y; // eax
   __int64 UserSessionState; // rax
   __int64 v22; // [rsp+20h] [rbp-89h]
   __int64 v23; // [rsp+28h] [rbp-81h]
@@ -39,11 +39,11 @@ char __fastcall CCursorClip::BoundPointToRegions(__int64 a1, POINT a2, char a3, 
   _QWORD v28[9]; // [rsp+B8h] [rbp+Fh] BYREF
   struct tagPOINT v29; // [rsp+110h] [rbp+67h] BYREF
   POINT v30; // [rsp+118h] [rbp+6Fh]
-  struct tagPOINT v31; // [rsp+128h] [rbp+7Fh]
+  POINT v31; // [rsp+128h] [rbp+7Fh]
 
   v30 = a2;
   v4 = *(RECT *)(a1 + 48);
-  *(POINT *)a4 = a2;
+  *a4 = a2;
   rc = v4;
   if ( PtInRect(&rc, a2) )
   {
@@ -58,7 +58,7 @@ char __fastcall CCursorClip::BoundPointToRegions(__int64 a1, POINT a2, char a3, 
     v26 = 1;
     v15 = 1LL;
 LABEL_21:
-    if ( InputConfig::Mouse::RegionFromPoint(*(_QWORD *)a4, v28, v15) )
+    if ( InputConfig::Mouse::RegionFromPoint((__int64)*a4, v28, v15) )
     {
       v16 = (_OWORD *)v28[0];
       *(_OWORD *)(a1 + 48) = *(_OWORD *)v28[0];
@@ -80,7 +80,7 @@ LABEL_21:
     goto LABEL_23;
   }
   CLockedInputSpace::CLockedInputSpace((CLockedInputSpace *)v28, v11, v12);
-  InputConfig::Mouse::RegionFromPoint(*(_QWORD *)a4, v28, 0LL);
+  InputConfig::Mouse::RegionFromPoint((__int64)*a4, v28, 0LL);
   v13 = 1;
   v26 = 1;
   if ( v28[0] )
@@ -96,8 +96,8 @@ LABEL_21:
   {
     v9 = 1;
   }
-  v14 = *(struct tagPOINT *)a4;
-  v29 = *(struct tagPOINT *)a4;
+  v14 = *a4;
+  v29 = *a4;
   if ( !v28[0]
     && (a3 & 4) != 0
     && CCursorClip::DeadzoneJumping::ApplyDeadZoneJumpIfNeeded(
@@ -112,29 +112,29 @@ LABEL_21:
   {
     goto LABEL_17;
   }
-  if ( (a3 & 1) != 0 && CCursorClip::ApplySpeedBumpAndCornerLock((CCursorClip *)a1, (struct tagPOINT *)a4) )
+  if ( (a3 & 1) != 0 && CCursorClip::ApplySpeedBumpAndCornerLock((CCursorClip *)a1, a4) )
   {
-    InputTraceLogging::Cursor::SpeedBumpCornerLock((const struct tagPOINT *)a4);
+    InputTraceLogging::Cursor::SpeedBumpCornerLock(a4);
     goto LABEL_18;
   }
 LABEL_17:
-  *(struct tagPOINT *)a4 = v29;
+  *a4 = v29;
 LABEL_18:
-  if ( !PtInRect(&rc, *(POINT *)a4) )
+  if ( !PtInRect(&rc, *a4) )
   {
     v15 = 0LL;
     goto LABEL_21;
   }
 LABEL_23:
   ExReleaseResourceAndLeaveCriticalRegion(*(PERESOURCE *)v28[1]);
-  v31 = *(struct tagPOINT *)a4;
-  CCursorClip::ClipPointToRect(v31, (const struct tagRECT *)(a1 + 48), (struct tagPOINT *)a4);
+  v31 = *a4;
+  CCursorClip::ClipPointToRect(v31, (const struct tagRECT *)(a1 + 48), a4);
   LOBYTE(v29.x) = 0;
   if ( v9 )
   {
     if ( !v10 )
     {
-      if ( v19 != *(_DWORD *)a4 || (v20 = *(_DWORD *)(a4 + 4), LOBYTE(v29.x) = 0, v31.y != v20) )
+      if ( v19 != a4->x || (y = a4->y, LOBYTE(v29.x) = 0, v31.y != y) )
       {
         LOBYTE(v29.x) = 1;
       }

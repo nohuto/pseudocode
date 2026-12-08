@@ -30,13 +30,13 @@ __int64 __fastcall CApplicationManager::_HandleViewEvent(
 {
   __int64 v6; // r8
   int *v7; // r9
-  int (__fastcall *v9)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct IPresentationRequestedArgs **); // rbx
+  int (__fastcall *v9)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
   int (__fastcall *v10)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
   __int64 *p_ppvOut; // rcx
   const struct CTaskWindowFinder *v12; // rax
-  int (__fastcall *v13)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
+  int (__fastcall *v13)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
   int (__fastcall *v14)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
-  int (__fastcall *v15)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, void **); // rbx
+  int (__fastcall *v15)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
   int (__fastcall *v16)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
   struct Windows::Foundation::Collections::IPropertySet *v17; // r8
   int (__fastcall *v18)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **); // rbx
@@ -217,9 +217,11 @@ LABEL_32:
       goto LABEL_32;
     case 0:
       v38 = 0LL;
-      v13 = (int (__fastcall *)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **))(*a3)[7];
+      v13 = (*a3)[7];
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v38);
-      if ( v13((struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3, &v38) >= 0 )
+      if ( ((int (__fastcall *)(int (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **), struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **))v13)(
+             a3,
+             &v38) >= 0 )
       {
         CApplicationManager::_HandleViewCreation(
           this,
@@ -230,9 +232,11 @@ LABEL_32:
       goto LABEL_32;
     case 1:
       ppvOut = 0LL;
-      v15 = (int (__fastcall *)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, void **))(*a3)[7];
+      v15 = (*a3)[7];
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&ppvOut);
-      if ( v15((struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3, &ppvOut) >= 0 )
+      if ( ((int (__fastcall *)(int (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **), void **))v15)(
+             a3,
+             &ppvOut) >= 0 )
       {
         v38 = 0LL;
         v16 = **a3;
@@ -253,9 +257,11 @@ LABEL_32:
       goto LABEL_32;
     case 2:
       v26 = 0LL;
-      v9 = (int (__fastcall *)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct IPresentationRequestedArgs **))(*a3)[7];
+      v9 = (*a3)[7];
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v26);
-      if ( v9((struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3, &v26) >= 0 )
+      if ( ((int (__fastcall *)(int (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView **), struct IPresentationRequestedArgs **))v9)(
+             a3,
+             &v26) >= 0 )
       {
         v38 = 0LL;
         v10 = **a3;

@@ -29,7 +29,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::Time
     if ( v1[8].Ptr )
     {
       v3 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v1[8], &v3);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1 + 8, &v3);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
       try
       {

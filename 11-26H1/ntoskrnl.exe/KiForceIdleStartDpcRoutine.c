@@ -28,7 +28,7 @@ void __fastcall KiForceIdleStartDpcRoutine(
   {
     do
     {
-      KeYieldProcessorEx(v9);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)v9);
     }
     while ( KiForceIdleLock );
   }

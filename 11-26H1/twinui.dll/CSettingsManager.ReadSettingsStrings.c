@@ -76,7 +76,7 @@ __int64 __fastcall CSettingsManager::ReadSettingsStrings(
       v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              (LPVOID *)&v20,
              (__int64)pvData,
-             0xFFFFFFFFFFFFFFFFuLL);
+             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( v9 < 0 )
       {
         goto LABEL_23;
@@ -109,7 +109,7 @@ __int64 __fastcall CSettingsManager::ReadSettingsStrings(
       v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (LPVOID *)&v17,
               (__int64)pvData,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       v8 = v17;
       v9 = v14;
     }

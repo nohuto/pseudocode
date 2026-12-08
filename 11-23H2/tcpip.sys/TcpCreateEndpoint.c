@@ -42,7 +42,7 @@ __int64 __fastcall TcpCreateEndpoint(
   __int64 v21; // rcx
   char *v22; // rdi
   __int64 v23; // r9
-  PEPROCESS v24; // rax
+  void *v24; // rax
   _KTHREAD *v25; // r12
   struct _KTHREAD *CurrentThread; // rcx
   int ThreadObjectCompartmentId; // eax
@@ -97,7 +97,7 @@ __int64 __fastcall TcpCreateEndpoint(
     _InterlockedAdd(dword_1C0222198, 1u);
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  v13 = *((_QWORD *)&TcpInetTransport + v11 + 59);
+  v13 = TcpInetTransport[v11 + 59];
   if ( v13 )
   {
     v14 = *(_QWORD *)(v13 + 16);
@@ -174,7 +174,7 @@ __int64 __fastcall TcpCreateEndpoint(
   }
   else
   {
-    v24 = (PEPROCESS)InetGetClientProcess();
+    v24 = (void *)InetGetClientProcess();
   }
   *((_QWORD *)v22 + 4) = v24;
   ObfReferenceObject(v24);

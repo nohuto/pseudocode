@@ -31,7 +31,7 @@ __int64 __fastcall CPickerController::_Initialize(CPickerController *this, const
   const unsigned __int16 *v19; // r8
   __int64 v21; // [rsp+20h] [rbp-18h]
 
-  AcceleratorsW = LoadAcceleratorsW(&_ImageBase, (LPCWSTR)0x3E9);
+  AcceleratorsW = LoadAcceleratorsW((HINSTANCE)&_ImageBase, (LPCWSTR)0x3E9);
   v5 = (HACCEL)*((_QWORD *)this + 65);
   *((_QWORD *)this + 65) = 0LL;
   v6 = AcceleratorsW;

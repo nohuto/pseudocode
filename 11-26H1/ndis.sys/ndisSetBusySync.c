@@ -19,6 +19,6 @@ void __fastcall ndisSetBusySync(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int a2
   }
   else
   {
-    ndisWdfSetBusySync((__int64)a1, a2, a3);
+    ndisWdfSetBusySync(a1, a2, a3);
   }
 }

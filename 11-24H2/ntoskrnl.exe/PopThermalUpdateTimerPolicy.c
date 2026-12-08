@@ -25,9 +25,9 @@ __int64 __fastcall PopThermalUpdateTimerPolicy(char a1)
       {
         IoCancelIrp((PIRP)i[7]);
       }
-      PopReleaseRwLock((signed __int64 *)i + 54);
+      PopReleaseRwLock((UNICODE_STRING *)i + 27);
     }
-    return PopReleaseRwLock(&PopPolicyDeviceLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   }
   return result;
 }

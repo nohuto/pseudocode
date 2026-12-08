@@ -53,7 +53,7 @@ __int64 __fastcall RFONTOBJ::bFindRFONT(
   v11 = a5;
   v12 = 0;
   LODWORD(a5) = 0;
-  a5 = *(HDEV *)(*(_QWORD *)(W32GetSessionState(this, a2) + 96) + 20328LL);
+  a5 = *(HDEV *)(*(_QWORD *)(W32GetSessionState(this) + 96) + 20328LL);
   GreAcquireSemaphoreCommon<18,void (*)(HSEMAPHORE__ *)>(
     (void (__fastcall *)(__int64))GreAcquireSemaphoreInternal,
     (__int64)a5);

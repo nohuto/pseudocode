@@ -13,7 +13,7 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
 {
   ULONG_PTR v1; // r15
   char v2; // r14
-  void *v3; // r12
+  struct _FILE_OBJECT *v3; // r12
   char v4; // di
   int v6; // edx
   __int64 result; // rax
@@ -36,7 +36,7 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
 
   v1 = *((_QWORD *)a1 + 8);
   v2 = 0;
-  v3 = (void *)*((_QWORD *)a1 + 7);
+  v3 = (struct _FILE_OBJECT *)*((_QWORD *)a1 + 7);
   v4 = 0;
   if ( (*(_DWORD *)(v1 + 56) & 0x800) != 0 && (*a1 & 0x100000) != 0 )
   {
@@ -142,7 +142,7 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
     {
       v19 = ((unsigned int)v18 >> 1) & 7;
       LOBYTE(v18) = (unsigned __int8)v18 >> 4;
-      v20 = ((__int64 (__fastcall *)(_QWORD, __int64, __int64, __int64, _QWORD, void *))qword_140C37A98)(
+      v20 = ((__int64 (__fastcall *)(_QWORD, __int64, __int64, __int64, _QWORD, struct _FILE_OBJECT *))qword_140C37A98)(
               v14,
               v8,
               v18,
@@ -183,16 +183,7 @@ LABEL_43:
       v4 = v22 | 8;
     }
   }
-  result = MiValidateSectionSigningPolicy(
-             1u,
-             (ULONG_PTR)v3,
-             v1,
-             a1[42],
-             *((_QWORD *)a1 + 20),
-             v14,
-             v4,
-             *((_BYTE *)a1 + 24),
-             v2);
+  result = MiValidateSectionSigningPolicy(1u, v3, v1, a1[42], *((_QWORD *)a1 + 20), v14, v4, *((_BYTE *)a1 + 24), v2);
   if ( (int)result < 0 )
   {
     dword_140C658D0 = 15;

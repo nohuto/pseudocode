@@ -7,7 +7,7 @@
  *     ??2@YAPEAX_K@Z
  */
 
-_QWORD *__fastcall std::make_shared<CRegion,>(_QWORD *a1)
+_QWORD *__fastcall std::make_shared<CRegion,>(struct tagRECT *a1)
 {
   _DWORD *v2; // rax
   _DWORD *v3; // rdx
@@ -26,7 +26,7 @@ _QWORD *__fastcall std::make_shared<CRegion,>(_QWORD *a1)
   {
     v3 = 0LL;
   }
-  a1[1] = v3;
-  *a1 = v3 + 4;
-  return a1;
+  *(_QWORD *)&a1->right = v3;
+  *(_QWORD *)&a1->left = v3 + 4;
+  return &a1->left;
 }

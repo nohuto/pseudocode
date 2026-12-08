@@ -9,12 +9,12 @@
 
 __int64 __fastcall utl::basic_string<unsigned short,utl::char_traits<unsigned short>,utl::allocator<unsigned short>>::_Reinit(
         __int64 a1,
-        __int64 *a2,
+        EVENT_DESCRIPTOR *a2,
         __int64 a3)
 {
   _QWORD *v3; // rsi
   __int64 v7; // r8
-  __int64 v8; // rcx
+  ULONGLONG v8; // rcx
   __int64 result; // rax
 
   v3 = (_QWORD *)(a1 + 16);
@@ -22,9 +22,9 @@ __int64 __fastcall utl::basic_string<unsigned short,utl::char_traits<unsigned sh
   {
     operator delete(*(void **)a1);
   }
-  v7 = *a2;
-  v8 = a2[1] - 1;
-  *(_QWORD *)a1 = *a2;
+  v7 = *(_QWORD *)&a2->Id;
+  v8 = a2->Keyword - 1;
+  *(_QWORD *)a1 = *(_QWORD *)&a2->Id;
   result = v7 + 2 * a3;
   *(_QWORD *)(a1 + 8) = result;
   *v3 = v7 + 2 * v8;

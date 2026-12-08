@@ -7,71 +7,71 @@
  *     DpiIsPowerRuntimeDStateTransition
  */
 
-__int64 __fastcall DpiLdaPowerDownAllAdaptersInChain(__int64 a1, __int64 a2)
+__int64 __fastcall DpiLdaPowerDownAllAdaptersInChain(PDEVICE_OBJECT a1, PIRP a2)
 {
-  _DWORD *v2; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   int v3; // edi
-  __int64 v4; // rcx
+  PDEVICE_OBJECT *DeviceExtension; // rcx
   bool v5; // r12
-  __int64 v6; // r14
-  unsigned int v7; // ebx
-  unsigned int v8; // r13d
-  __int64 v9; // rbp
-  __int64 v10; // rax
+  __int64 LowPart; // r14
+  ULONG Length; // ebx
+  unsigned int EaLength; // r13d
+  PDEVICE_OBJECT *v9; // rbp
+  PDEVICE_OBJECT v10; // rax
   char IsPowerRuntimeDStateTransition; // al
   __int64 i; // rsi
   POWER_STATE v13; // r10d
   __int64 v14; // r15
   char v16; // [rsp+60h] [rbp+8h]
 
-  v2 = *(_DWORD **)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
-  v4 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (PDEVICE_OBJECT *)a1->DeviceExtension;
   v5 = 0;
-  v6 = (int)v2[6];
-  v7 = v2[2];
-  v8 = v2[8];
-  if ( *(_BYTE *)(v4 + 508) == 1 )
+  LowPart = (int)CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  EaLength = CurrentStackLocation->Parameters.Create.EaLength;
+  if ( *((_BYTE *)DeviceExtension + 508) == 1 )
   {
-    v9 = v4;
-    v5 = *(_DWORD *)(v4 + 236) == 2;
+    v9 = DeviceExtension;
+    v5 = *((_DWORD *)DeviceExtension + 59) == 2;
   }
   else
   {
-    v10 = *(_QWORD *)(v4 + 2832);
+    v10 = DeviceExtension[354];
     if ( !v10 )
     {
       v3 = DpiFdoSetAdapterPowerState(
-             *(PDEVICE_OBJECT *)(v4 + 24),
-             (POWER_STATE)v6,
-             (unsigned __int16)v7 >> 12,
-             HIWORD(v7) & 0xF,
-             v8);
+             DeviceExtension[3],
+             (POWER_STATE)LowPart,
+             (unsigned __int16)Length >> 12,
+             HIWORD(Length) & 0xF,
+             EaLength);
       if ( v3 < 0 )
       {
-        WdLogSingleEntry1(3LL, v6);
+        WdLogSingleEntry1(3LL, LowPart);
         WdLogGlobalForLineNumber = 420;
       }
       return (unsigned int)v3;
     }
-    v9 = *(_QWORD *)(v10 + 64);
+    v9 = (PDEVICE_OBJECT *)v10->DeviceExtension;
   }
-  IsPowerRuntimeDStateTransition = DpiIsPowerRuntimeDStateTransition(v4);
+  IsPowerRuntimeDStateTransition = DpiIsPowerRuntimeDStateTransition((__int64)DeviceExtension);
   v16 = IsPowerRuntimeDStateTransition;
-  for ( i = 0LL; (unsigned int)i < *(_DWORD *)(v9 + 2840); i = (unsigned int)(i + 1) )
+  for ( i = 0LL; (unsigned int)i < *((_DWORD *)v9 + 710); i = (unsigned int)(i + 1) )
   {
-    v13.SystemState = v6;
-    v14 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 2832) + 8 * i) + 64LL);
+    v13.SystemState = LowPart;
+    v14 = *(_QWORD *)(*((_QWORD *)&v9[354]->Type + i) + 64LL);
     if ( !IsPowerRuntimeDStateTransition )
     {
-      v13.SystemState = *(SYSTEM_POWER_STATE *)(v14 + 4LL * ((unsigned __int16)v7 >> 12) + 1336);
+      v13.SystemState = *(SYSTEM_POWER_STATE *)(v14 + 4LL * ((unsigned __int16)Length >> 12) + 1336);
     }
     v3 = DpiFdoSetAdapterPowerState(
            *(PDEVICE_OBJECT *)(v14 + 24),
            v13,
-           (unsigned __int16)v7 >> 12,
-           HIWORD(v7) & 0xF,
-           v8);
+           (unsigned __int16)Length >> 12,
+           HIWORD(Length) & 0xF,
+           EaLength);
     if ( v3 < 0 )
     {
       v3 = -1071774666;

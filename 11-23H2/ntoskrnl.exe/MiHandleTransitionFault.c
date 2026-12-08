@@ -97,7 +97,7 @@ __int64 __fastcall MiHandleTransitionFault(
     a1[14] = TransitionHeatBatch;
     if ( TransitionHeatBatch )
     {
-      goto LABEL_54;
+      goto LABEL_53;
     }
     v18 = a5;
   }
@@ -113,12 +113,7 @@ LABEL_16:
       v26 = *((_QWORD *)BugCheckParameter4 + 5);
       if ( (v26 & 0x20000000000000LL) != 0 )
       {
-LABEL_24:
-        v29 = *((_QWORD *)BugCheckParameter4 + 3);
-        ++*((_WORD *)BugCheckParameter4 + 16);
-        *((_QWORD *)BugCheckParameter4 + 3) = v29 & 0xC000000000000000uLL | 1;
-        *((_BYTE *)BugCheckParameter4 + 34) = *((_BYTE *)BugCheckParameter4 + 34) & 0xF8 | 6;
-        return 0LL;
+        goto LABEL_24;
       }
       v27 = a5;
       if ( a5 > 0x7FFFFFFEFFFFLL || *((_WORD *)BugCheckParameter4 + 16) )
@@ -145,9 +140,9 @@ LABEL_24:
           {
             if ( ((_DWORD)v17[6] & 0x200000) != 0 )
             {
-              goto LABEL_68;
+              goto LABEL_67;
             }
-LABEL_63:
+LABEL_62:
             v34 = MiIdealClusterPage(
                     a1,
                     (__int64)v17,
@@ -173,27 +168,32 @@ LABEL_63:
                 MiUnlockProtoPoolPage((__int64)v8, 0x11u);
               }
             }
-            goto LABEL_68;
+            goto LABEL_67;
           }
           if ( ((_DWORD)v17[6] & 0x200000) != 0 )
           {
-            goto LABEL_63;
+            goto LABEL_62;
           }
         }
       }
-LABEL_68:
+LABEL_67:
       if ( (_BYTE)v38 )
       {
 LABEL_23:
         if ( !v19 )
         {
-          goto LABEL_70;
+          goto LABEL_69;
         }
-        goto LABEL_24;
+LABEL_24:
+        v29 = *((_QWORD *)BugCheckParameter4 + 3);
+        ++*((_WORD *)BugCheckParameter4 + 16);
+        *((_QWORD *)BugCheckParameter4 + 3) = v29 & 0xC000000000000000uLL | 1;
+        *((_BYTE *)BugCheckParameter4 + 34) = *((_BYTE *)BugCheckParameter4 + 34) & 0xF8 | 6;
+        return 0LL;
       }
       if ( !v19 )
       {
-LABEL_70:
+LABEL_69:
         v35 = *v7;
         if ( *v7 )
         {
@@ -213,7 +213,7 @@ LABEL_22:
       goto LABEL_23;
     }
     MiDiscardTransitionPteEx((ULONG_PTR)BugCheckParameter4, 0);
-LABEL_54:
+LABEL_53:
     _InterlockedAnd64((volatile signed __int64 *)BugCheckParameter4 + 3, 0x7FFFFFFFFFFFFFFFuLL);
     if ( v8 )
     {
@@ -246,21 +246,21 @@ LABEL_14:
     {
       goto LABEL_14;
     }
-LABEL_44:
+LABEL_43:
     if ( !v21 )
     {
-      goto LABEL_50;
+      goto LABEL_49;
     }
-    goto LABEL_45;
+    goto LABEL_44;
   }
   if ( !Address )
   {
     MiLockVadTree(1);
     v21 = MiLocateAddress(a5);
     MiUnlockVadTree(1, 0x11u);
-    goto LABEL_44;
+    goto LABEL_43;
   }
-LABEL_45:
+LABEL_44:
   v33 = *((_DWORD *)v21 + 12);
   if ( (v33 & 0x70) == 0x20
     && ((v33 & 0xF80) == 0x80
@@ -269,7 +269,7 @@ LABEL_45:
   {
     goto LABEL_14;
   }
-LABEL_50:
+LABEL_49:
   _InterlockedAnd64((volatile signed __int64 *)BugCheckParameter4 + 3, 0x7FFFFFFFFFFFFFFFuLL);
   if ( a3 )
   {

@@ -7,27 +7,27 @@
  *     <none>
  */
 
-__int64 __fastcall CCursorState::GetSnappedShapeRect(__int64 a1, __int64 a2)
+__int64 __fastcall CCursorState::GetSnappedShapeRect(__int64 a1, struct tagRECT *a2)
 {
   __int64 result; // rax
   float v3; // xmm3_4
   float v4; // xmm2_4
   float v5; // xmm1_4
-  float v6; // xmm3_4
-  float v7; // xmm0_4
-  float v8; // xmm2_4
+  LONG v6; // xmm3_4
+  LONG v7; // xmm0_4
+  LONG v8; // xmm2_4
 
-  result = a2;
+  result = (__int64)a2;
   v3 = *(float *)(a1 + 224);
   v4 = *(float *)(a1 + 220);
   v5 = v3;
-  *(_OWORD *)a2 = *(_OWORD *)(a1 + 136);
-  v6 = v3 + *(float *)(a2 + 12);
-  v7 = v4 + *(float *)a2;
-  v8 = v4 + *(float *)(a2 + 8);
-  *(float *)(a2 + 4) = v5 + *(float *)(a2 + 4);
-  *(float *)(a2 + 12) = v6;
-  *(float *)a2 = v7;
-  *(float *)(a2 + 8) = v8;
+  *a2 = *(struct tagRECT *)(a1 + 136);
+  *(float *)&v6 = v3 + *(float *)&a2->bottom;
+  *(float *)&v7 = v4 + *(float *)&a2->left;
+  *(float *)&v8 = v4 + *(float *)&a2->right;
+  *(float *)&a2->top = v5 + *(float *)&a2->top;
+  a2->bottom = v6;
+  a2->left = v7;
+  a2->right = v8;
   return result;
 }

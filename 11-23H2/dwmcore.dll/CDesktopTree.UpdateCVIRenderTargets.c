@@ -77,9 +77,9 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(
   __int128 v46; // [rsp+90h] [rbp-70h] BYREF
   _BYTE *v47; // [rsp+A0h] [rbp-60h] BYREF
   const struct CVisualTree **v48; // [rsp+A8h] [rbp-58h]
-  _BYTE *v49; // [rsp+B0h] [rbp-50h]
+  _EVENT_DATA_DESCRIPTOR *v49; // [rsp+B0h] [rbp-50h]
   _BYTE v50[32]; // [rsp+B8h] [rbp-48h] BYREF
-  _BYTE v51[16]; // [rsp+D8h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v51; // [rsp+D8h] [rbp-28h] BYREF
   _EVENT_DATA_DESCRIPTOR v52; // [rsp+E8h] [rbp-18h] BYREF
   _EVENT_DATA_DESCRIPTOR v53; // [rsp+F8h] [rbp-8h] BYREF
 
@@ -94,7 +94,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_RENDER_CVIPASS_Start,
       v7,
       1u,
@@ -115,7 +115,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(
     v52.Ptr = 0LL;
     *(_QWORD *)&v52.Size = a1;
     v48 = (const struct CVisualTree **)v50;
-    v49 = v51;
+    v49 = &v51;
     v16 = (_EVENT_DATA_DESCRIPTOR *)detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::reserve_region(
                                       (__int64 *)&v47,
                                       0LL,
@@ -159,7 +159,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(
           goto LABEL_21;
         }
         v29 = *DwmDbg::DbgString::DbgString((char **)&v39, (const struct MilRectF *)&v45);
-        Bounds = (const struct MilRectF *)CDirtyRegion::GetBounds((__int64)a1 + 104, (__int64)v51);
+        Bounds = (const struct MilRectF *)CDirtyRegion::GetBounds((__int64)a1 + 104, &v51);
         v31 = *DwmDbg::DbgString::DbgString((char **)&v38, Bounds);
         v32 = DwmDbg::DbgString::DbgString((char **)&lpMem, v36);
         v33 = (void **)DwmDbg::DbgString::DbgString(
@@ -188,7 +188,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(
       {
         goto LABEL_21;
       }
-      v20 = (float *)CDirtyRegion::GetBounds((__int64)a1 + 104, (__int64)&v53);
+      v20 = (float *)CDirtyRegion::GetBounds((__int64)a1 + 104, &v53);
       if ( TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesIntersectUnsafe(v20, (float *)&v45)
         && TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesIntersectUnsafe(v4, (float *)&v45) )
       {
@@ -246,7 +246,7 @@ LABEL_21:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_RENDER_CVIPASS_Stop,
       v7,
       1u,

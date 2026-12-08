@@ -20,15 +20,14 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
   __int64 result; // rax
   unsigned __int64 v6; // rdi
   unsigned __int8 CurrentIrql; // r14
-  __int64 v8; // rdx
-  __int128 v9; // [rsp+30h] [rbp-78h] BYREF
-  __int64 v10; // [rsp+40h] [rbp-68h]
-  _OWORD v11[2]; // [rsp+48h] [rbp-60h] BYREF
+  __int128 v8; // [rsp+30h] [rbp-78h] BYREF
+  __int64 v9; // [rsp+40h] [rbp-68h]
+  _OWORD v10[2]; // [rsp+48h] [rbp-60h] BYREF
 
-  v10 = 0LL;
   v9 = 0LL;
-  memset(v11, 0, sizeof(v11));
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+  v8 = 0LL;
+  memset(v10, 0, sizeof(v10));
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     v2 = *(_QWORD *)(a1 + 96);
     v3 = 1;
@@ -55,30 +54,29 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
     }
     if ( v3 )
     {
-      EtwGetKernelTraceTimestamp((unsigned __int64 *)v11, 0x40020000u);
+      EtwGetKernelTraceTimestamp((unsigned __int64 *)v10, 0x40020000u);
     }
     guard_dispatch_icall_no_overrides(v4);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v8) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);
   }
   if ( v3 )
   {
-    *((_QWORD *)&v9 + 1) = v6;
-    *(_QWORD *)&v9 = 0x7E35C6C7F3DD7277LL
+    *((_QWORD *)&v8 + 1) = v6;
+    *(_QWORD *)&v8 = 0x7E35C6C7F3DD7277LL
                    * (KiWaitNever ^ __ROR8__(
                                       KiWaitAlways ^ _byteswap_uint64(KiWaitAlways ^ a1) ^ _byteswap_uint64(__ROL8__(KiWaitNever ^ v2, KiWaitNever) ^ a1),
                                       KiWaitNever));
-    v10 = 0x7E35C6C7F3DD7277LL * (KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ v4), KiWaitNever));
+    v9 = 0x7E35C6C7F3DD7277LL * (KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ v4), KiWaitNever));
     if ( !v6 )
     {
-      EtwGetKernelTraceTimestamp((unsigned __int64 *)v11, 0x40020000u);
+      EtwGetKernelTraceTimestamp((unsigned __int64 *)v10, 0x40020000u);
     }
-    return EtwTraceTimedEvent(3948, 0x40020000u, (__int64)&v9, 24, 5246466, (__int64)v11);
+    return EtwTraceTimedEvent(3948, 0x40020000u, (__int64)&v8, 24, 5246466, (__int64)v10);
   }
   return result;
 }

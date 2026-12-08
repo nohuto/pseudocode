@@ -19,7 +19,7 @@ __int64 __fastcall PopPowerAggregatorModernStandbyExitStateHandler(__int64 a1)
   else
   {
     PoModernStandbyActionInProgress = 0;
-    PopReleaseRwLock(&PopPowerAggregatorLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
     PdcPoPerfOverride();
     PopPdcDisengagePhases();
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);

@@ -10,14 +10,14 @@
 
 void __fastcall DXGDEVICE::RemoveResourceFromDeviceList(struct _KTHREAD **this, struct DXGRESOURCE *a2)
 {
-  char *v2; // rbx
+  struct _KTHREAD **v2; // rbx
   __int64 v5; // rcx
   __int64 v6; // r8
   __int64 v7; // rcx
   __int64 v8; // rcx
   int v9; // r9d
 
-  v2 = (char *)(this + 30);
+  v2 = this + 30;
   if ( this != (struct _KTHREAD **)-240LL && this[31] == KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 1453LL);
@@ -45,7 +45,7 @@ void __fastcall DXGDEVICE::RemoveResourceFromDeviceList(struct _KTHREAD **this, 
     }
     ExAcquirePushLockExclusiveEx((PULONG_PTR)v2, 0);
   }
-  *((_QWORD *)v2 + 1) = KeGetCurrentThread();
+  v2[1] = KeGetCurrentThread();
   if ( a2 == this[7] || *((_QWORD *)a2 + 4) )
   {
     v7 = *((_QWORD *)a2 + 5);
@@ -77,7 +77,7 @@ void __fastcall DXGDEVICE::RemoveResourceFromDeviceList(struct _KTHREAD **this, 
       this[7] = (struct _KTHREAD *)*((_QWORD *)a2 + 5);
     }
   }
-  *((_QWORD *)v2 + 1) = 0LL;
+  v2[1] = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)v2, 0);
   KeLeaveCriticalRegion();
 }

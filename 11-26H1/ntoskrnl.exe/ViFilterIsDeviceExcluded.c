@@ -7,24 +7,24 @@
  *     RtlEqualUnicodeString
  */
 
-_BOOL8 __fastcall ViFilterIsDeviceExcluded(__int64 a1)
+_BOOL8 __fastcall ViFilterIsDeviceExcluded(PDEVICE_OBJECT a1)
 {
-  __int64 v2; // rcx
+  char *DriverSection; // rcx
   const UNICODE_STRING *v3; // rbx
 
-  if ( *(PDRIVER_OBJECT *)(a1 + 8) != VfFilterDriverObject )
+  if ( a1->DriverObject != VfFilterDriverObject )
   {
     if ( !HviIsAnyHypervisorPresent() )
     {
       return 0LL;
     }
-    v2 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 40LL);
-    if ( !v2 )
+    DriverSection = (char *)a1->DriverObject->DriverSection;
+    if ( !DriverSection )
     {
       return 0LL;
     }
-    v3 = (const UNICODE_STRING *)(v2 + 88);
-    if ( !RtlEqualUnicodeString(&VfVidName, (PCUNICODE_STRING)(v2 + 88), 1u)
+    v3 = (const UNICODE_STRING *)(DriverSection + 88);
+    if ( !RtlEqualUnicodeString(&VfVidName, (PCUNICODE_STRING)(DriverSection + 88), 1u)
       && !RtlEqualUnicodeString(&VfSynth3DvscName, v3, 1u) )
     {
       return RtlEqualUnicodeString(&VfSynth3DvspName, v3, 1u) != 0;

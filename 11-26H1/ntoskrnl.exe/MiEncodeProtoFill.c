@@ -24,7 +24,7 @@ __int64 __fastcall MiEncodeProtoFill(unsigned __int64 a1, unsigned __int64 a2, _
   v5 = 0LL;
   v6 = 0LL;
   v7 = v4 + 8 * (a2 >> 9);
-  v12 = MiLockWorkingSetShared((__int64)&unk_140E37440);
+  v12 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E37440);
   v9 = v12;
   if ( v4 >= v7 )
   {
@@ -83,6 +83,6 @@ LABEL_5:
   }
 LABEL_15:
   LOBYTE(v8) = v9;
-  MiUnlockWorkingSetShared(&unk_140E37440, v8);
+  MiUnlockWorkingSetShared((__int64)&unk_140E37440, v8);
   return v5;
 }

@@ -13,11 +13,11 @@ __int64 __fastcall CAudioSession::GetVolume(_RTL_CRITICAL_SECTION *this, float *
 
   v2 = this + 20;
   EnterCriticalSection(this + 20);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sg(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, v5, &this[18].DebugInfo->Type, *(float *)&this[21].DebugInfo);
+    WPP_SF_Sg(WPP_GLOBAL_Control->Logger, 0xFu, v5, &this[18].DebugInfo->Type, *(float *)&this[21].DebugInfo);
   }
   *a2 = *(float *)&this[21].DebugInfo;
   if ( v2 )

@@ -10,11 +10,11 @@
 // Hidden C++ exception states: #wind=1
 int SystemSettings::DataModel::_dynamic_initializer_for__c_cursorModeItems__()
 {
-  std::wstring::wstring((__int64)&unk_180385110, L"SystemSettings_Accessibility_Narrator_CursorMode_Normal");
+  std::wstring::wstring((__int64)byte_180385110, L"SystemSettings_Accessibility_Narrator_CursorMode_Normal");
   dword_180385130 = 2;
   byte_180385134 = 1;
   std::wstring::wstring((__int64)&unk_180385138, L"SystemSettings_Accessibility_Narrator_CursorMode_Advanced");
   dword_180385158 = 1;
   byte_18038515C = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_cursorModeItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_cursorModeItems__);
 }

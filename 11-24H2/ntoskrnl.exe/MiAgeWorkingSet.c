@@ -26,7 +26,7 @@ __int64 __fastcall MiAgeWorkingSet(__int64 a1, char a2, int a3, unsigned int a4)
   unsigned __int64 v17; // r8
   _QWORD *v18; // rcx
   _QWORD *v19; // rdx
-  int v20; // ecx
+  _BOOL8 v20; // rcx
   __int64 v21; // rax
   __int64 v22; // rcx
   int v24; // [rsp+28h] [rbp-E0h] BYREF
@@ -40,7 +40,7 @@ __int64 __fastcall MiAgeWorkingSet(__int64 a1, char a2, int a3, unsigned int a4)
   __int64 v32; // [rsp+98h] [rbp-70h]
   __int64 v33; // [rsp+A8h] [rbp-60h]
   __int64 (__fastcall *v35)(__int64, __int64, int); // [rsp+120h] [rbp+18h]
-  __int64 (__fastcall *v36)(); // [rsp+128h] [rbp+20h]
+  __int64 (__fastcall *v36)(__int64); // [rsp+128h] [rbp+20h]
   int *v37; // [rsp+130h] [rbp+28h]
 
   memset_0(&v24, 0, 0x50uLL);
@@ -99,7 +99,7 @@ LABEL_12:
         }
         if ( _bittest64(&MiFlags, 0x24u) )
         {
-          v20 = (*(_DWORD *)(a1 + 184) >> 11) & 1;
+          LODWORD(v20) = (*(_DWORD *)(a1 + 184) >> 11) & 1;
           goto LABEL_12;
         }
       }

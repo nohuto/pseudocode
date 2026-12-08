@@ -50,7 +50,7 @@
 void __fastcall LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync__ResumeCoro_1(__int64 a1)
 {
   _WORD *v2; // r12
-  __int64 *v3; // rbx
+  IUnknown *v3; // rbx
   void **v4; // rdi
   void **v5; // r14
   __int64 v6; // rcx
@@ -58,9 +58,9 @@ void __fastcall LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync__R
   __int64 v8; // rdx
   winrt::Windows::Foundation::IUnknown *VolumeToInstallPackageAsync; // rax
   __int64 v10; // rbx
-  bool v11; // r13
+  _BOOL8 v11; // r13
   bool v12; // bl
-  __int64 *v13; // r15
+  IUnknown *v13; // r15
   volatile signed __int32 **v14; // rcx
   _QWORD *v15; // rax
   __int64 v16; // rbx
@@ -90,7 +90,7 @@ LABEL_24:
       case 0:
         goto LABEL_24;
       case 2:
-        v3 = (__int64 *)(a1 + 16);
+        v3 = (IUnknown *)(a1 + 16);
         tip2::start<tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>>((volatile signed __int32 **)(a1 + 16));
         tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
           (volatile signed __int32 **)(a1 + 16),
@@ -147,13 +147,13 @@ LABEL_11:
             (winrt *)(a1 + 104));
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncAction>::~notify_awaiter<winrt::Windows::Foundation::IAsyncAction>((volatile __int64 **)(a1 + 72));
           winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 64));
-          v11 = 0;
+          LOBYTE(v11) = 0;
           *(_QWORD *)(a1 + 112) = 0LL;
           v12 = winrt::Windows::Foundation::operator!=(
                   (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 104),
                   (_QWORD *)(a1 + 112));
           winrt::Windows::Foundation::IUnknown::release_ref((winrt::Windows::Foundation::IUnknown *)(a1 + 112));
-          v13 = (__int64 *)(a1 + 16);
+          v13 = (IUnknown *)(a1 + 16);
           v14 = (volatile signed __int32 **)(a1 + 16);
           if ( v12 )
           {
@@ -213,7 +213,7 @@ LABEL_16:
             v17 = *winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
                      (_QWORD *)(a1 + 288),
                      (_DWORD *)(a1 + 312));
-            v13 = (__int64 *)(a1 + 16);
+            v13 = (IUnknown *)(a1 + 16);
             *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
                            (volatile signed __int32 **)(a1 + 16),
                            (__int64 *)(a1 + 304))

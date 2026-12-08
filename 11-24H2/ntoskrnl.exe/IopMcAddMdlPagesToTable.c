@@ -23,7 +23,7 @@ void __fastcall IopMcAddMdlPagesToTable(ULONG_PTR BugCheckParameter2, __int64 a2
   unsigned __int64 v10; // r10
   bool v11; // r8
   __int64 v12; // rdx
-  unsigned __int64 v13; // r9
+  ULONG_PTR v13; // r9
   unsigned __int64 v14; // r11
   __int64 v15; // rdx
   unsigned __int64 v16; // r8

@@ -13,12 +13,12 @@
  *     KiShouldRearmClockTimer
  */
 
-char __fastcall KiCancelClockTimer(__int64 a1, int a2, char a3)
+char __fastcall KiCancelClockTimer(struct _KPRCB *a1, int a2, char a3)
 {
   char result; // al
   char v6; // [rsp+30h] [rbp-68h] BYREF
   int v7; // [rsp+34h] [rbp-64h] BYREF
-  _BYTE v8[32]; // [rsp+40h] [rbp-58h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v8[2]; // [rsp+40h] [rbp-58h] BYREF
   int *v9; // [rsp+60h] [rbp-38h]
   int v10; // [rsp+68h] [rbp-30h]
   int v11; // [rsp+6Ch] [rbp-2Ch]
@@ -27,7 +27,7 @@ char __fastcall KiCancelClockTimer(__int64 a1, int a2, char a3)
   int v14; // [rsp+7Ch] [rbp-1Ch]
 
   result = 2 * a2;
-  *(_BYTE *)(a1 + 16LL * a2 + 36388) &= ~1u;
+  a1->ClockTimerState.ClockTimerEntries[a2].TypeFlags &= ~1u;
   if ( (unsigned int)dword_140C02F98 > 5 )
   {
     v11 = 0;
@@ -38,14 +38,20 @@ char __fastcall KiCancelClockTimer(__int64 a1, int a2, char a3)
     v10 = 4;
     v6 = a3;
     v13 = 1;
-    result = tlgWriteTransfer_EtwWriteTransfer(&dword_140C02F98, byte_14002D743, 0LL, 0LL, 4, v8);
+    result = tlgWriteTransfer_EtwWriteTransfer(
+               (__int64)&dword_140C02F98,
+               (unsigned __int8 *)byte_14002D743,
+               0LL,
+               0LL,
+               4u,
+               v8);
   }
   if ( a3 )
   {
     result = KiShouldRearmClockTimer(a1, 1);
     if ( result )
     {
-      *(_DWORD *)(a1 + 36368) = 2;
+      a1->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
       return KiSetNextClockTickDueTime(1);
     }
   }

@@ -6,25 +6,25 @@
  *     memset_0
  */
 
-BOOLEAN __fastcall AslUnicodeStringFree(__int64 a1)
+BOOLEAN __fastcall AslUnicodeStringFree(UNICODE_STRING *a1)
 {
-  void *v2; // rcx
+  PWCH Buffer; // rcx
   BOOLEAN result; // al
-  void *v4; // r8
+  PWCH v4; // r8
 
   if ( a1 )
   {
-    v2 = *(void **)(a1 + 8);
-    if ( v2 )
+    Buffer = a1->Buffer;
+    if ( Buffer )
     {
-      result = (unsigned __int8)memset_0(v2, 66, *(unsigned __int16 *)(a1 + 2));
-      v4 = *(void **)(a1 + 8);
+      result = (unsigned __int8)memset_0(Buffer, 66, a1->MaximumLength);
+      v4 = a1->Buffer;
       if ( v4 )
       {
         result = RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v4);
       }
     }
-    *(_OWORD *)a1 = 0LL;
+    *a1 = 0LL;
   }
   return result;
 }

@@ -17,5 +17,5 @@ __int64 PopResetIdlePhaseWatchdogDiagnosticContext()
     ExFreePoolWithTag(qword_140F08678, 'gidP');
     qword_140F08678 = 0LL;
   }
-  return PopReleaseRwLock((signed __int64 *)&xmmword_140F08668);
+  return PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F08668);
 }

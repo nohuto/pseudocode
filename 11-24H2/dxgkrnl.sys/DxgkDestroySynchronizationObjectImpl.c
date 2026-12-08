@@ -37,7 +37,7 @@ __int64 __fastcall DxgkDestroySynchronizationObjectImpl(
         int a2,
         __int64 a3)
 {
-  const struct _D3DKMT_DESTROYSYNCHRONIZATIONOBJECT *v4; // rbx
+  unsigned int *p_hSyncObject; // rbx
   struct DXGPROCESS *Current; // rdi
   __int64 v6; // rbx
   unsigned int v7; // eax
@@ -68,7 +68,7 @@ __int64 __fastcall DxgkDestroySynchronizationObjectImpl(
   int v33; // edx
   __int64 v34; // rcx
   __int64 v35; // r8
-  D3DKMT_HANDLE Destination; // [rsp+50h] [rbp-148h] BYREF
+  unsigned int Destination; // [rsp+50h] [rbp-148h] BYREF
   int v37; // [rsp+58h] [rbp-140h] BYREF
   __int64 v38; // [rsp+60h] [rbp-138h]
   char v39; // [rsp+68h] [rbp-130h]
@@ -79,7 +79,7 @@ __int64 __fastcall DxgkDestroySynchronizationObjectImpl(
   _BYTE v44[24]; // [rsp+B8h] [rbp-E0h] BYREF
   _BYTE v45[160]; // [rsp+D0h] [rbp-C8h] BYREF
 
-  v4 = a1;
+  p_hSyncObject = &a1->hSyncObject;
   v37 = -1;
   v38 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
@@ -125,15 +125,15 @@ LABEL_40:
   Destination = 0;
   if ( a2 )
   {
-    if ( (unsigned __int64)v4 >= MmUserProbeAddress )
+    if ( (unsigned __int64)p_hSyncObject >= MmUserProbeAddress )
     {
-      v4 = (const struct _D3DKMT_DESTROYSYNCHRONIZATIONOBJECT *)MmUserProbeAddress;
+      p_hSyncObject = (unsigned int *)MmUserProbeAddress;
     }
-    RtlCopyVolatileMemory(&Destination, v4, 4uLL);
+    RtlCopyVolatileMemory(&Destination, p_hSyncObject, 4uLL);
   }
   else
   {
-    Destination = v4->hSyncObject;
+    Destination = *p_hSyncObject;
   }
   v6 = 0LL;
   DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v42, (struct _KTHREAD **)Current);

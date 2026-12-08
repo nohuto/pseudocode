@@ -33,7 +33,7 @@ NTSTATUS NtLockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T R
   NTSTATUS result; // eax
   __int64 v11; // rbx
   NTSTATUS v12; // edi
-  __int64 v13; // rsi
+  _KPROCESS *v13; // rsi
   unsigned __int64 v14; // r15
   unsigned __int64 v15; // rbx
   unsigned __int64 v16; // r14
@@ -99,7 +99,7 @@ LABEL_34:
     MiLockUnlockVmCleanup((__int64)&v34);
     return v12;
   }
-  v13 = v41;
+  v13 = (_KPROCESS *)v41;
   v14 = v37 & 0xFFFFFFFFFFFFF000uLL;
   v28 = v37 & 0xFFFFFFFFFFFFF000uLL;
   v15 = (((v11 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL;
@@ -138,7 +138,7 @@ LABEL_34:
     {
       if ( v43 )
       {
-        MiUnlockPageTableInternal(v13, v43);
+        MiUnlockPageTableInternal((__int64)v13, v43);
         v43 = 0LL;
       }
       if ( (v35 & 4) != 0 )
@@ -254,10 +254,10 @@ LABEL_32:
   v24 = v43;
   if ( v43 )
   {
-    MiUnlockPageTableInternal(v13, v43);
+    MiUnlockPageTableInternal((__int64)v13, v43);
   }
   LOBYTE(v24) = v42;
-  MiUnlockWorkingSetShared(v13, v24);
+  MiUnlockWorkingSetShared((__int64)v13, v24);
   MiLockUnlockVmCleanup((__int64)&v34);
   v25 = v37 & 0xFFFFFFFFFFFFF000uLL;
   if ( PreviousMode )

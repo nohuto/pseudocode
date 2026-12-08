@@ -48,14 +48,7 @@ __int64 __fastcall NtfsDefragFile(__int64 a1, PIRP Irp)
   v25 = 0LL;
   *(_DWORD *)(a1 + 12) |= 0x401u;
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)&v29,
-    &v30,
-    (__int64)v23,
-    (__int64)&v22,
-    1);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v29, &v30, (__int64)v23, (__int64)&v22, 1);
   if ( !v22 || !_bittest16((const signed __int16 *)(v22 + 104), 9u) )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -151,7 +144,7 @@ __int64 __fastcall NtfsDefragFile(__int64 a1, PIRP Irp)
     }
     if ( *((_QWORD *)Object + 2) == *(_QWORD *)(v5 + 248) )
     {
-      v14 = NtfsDecodeFileObject(a1, (__int64)Object, (__int64)&v29, &v30, (__int64)v23, (__int64)&v22, 0);
+      v14 = NtfsDecodeFileObject(a1, (PFILE_OBJECT)Object, (__int64)&v29, &v30, (__int64)v23, (__int64)&v22, 0);
       if ( ((v14 - 2) & 0xFFFFFFFA) != 0
         || v14 == 7
         || (*(_DWORD *)(v30 + 4) & 4) != 0

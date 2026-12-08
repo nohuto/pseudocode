@@ -52,7 +52,7 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3)
       SchedulerAssist[5] &= result;
       if ( v14 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

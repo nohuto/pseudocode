@@ -26,7 +26,7 @@ __int64 __fastcall AppActivationPropertySetHelpers::ConditionallyNotifyUAOfLaunc
   int v10; // eax
   _BYTE v11[8]; // [rsp+20h] [rbp-50h] BYREF
   LPWSTR ppwsz; // [rsp+28h] [rbp-48h] BYREF
-  __int64 (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-40h] BYREF
+  const unsigned __int16 *v13; // [rsp+30h] [rbp-40h] BYREF
   LPWSTR v14; // [rsp+38h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+40h] [rbp-30h] BYREF
   HSTRING string; // [rsp+58h] [rbp-18h] BYREF
@@ -34,7 +34,7 @@ __int64 __fastcall AppActivationPropertySetHelpers::ConditionallyNotifyUAOfLaunc
 
   LODWORD(ppwsz) = 0;
   v5 = 0;
-  v13 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+  v13 = a2;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v13);
   v11[0] = 0;
   string = 0LL;
@@ -48,7 +48,7 @@ __int64 __fastcall AppActivationPropertySetHelpers::ConditionallyNotifyUAOfLaunc
     v3 = 1;
     LODWORD(ppwsz) = 1;
     if ( (int)Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned char>(
-                &v13,
+                (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v13,
                 (__int64)string,
                 v7,
                 v11) < 0 )

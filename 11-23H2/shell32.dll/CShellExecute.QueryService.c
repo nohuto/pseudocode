@@ -20,7 +20,7 @@ HRESULT __fastcall CShellExecute::QueryService(CShellExecute *this, GUID *guidSe
 {
   CShellExecute *v7; // rbp
   unsigned int v8; // ebx
-  int CanCastTo; // esi
+  HRESULT CanCastTo; // esi
   __int64 v10; // rax
   __int64 v11; // rax
   __int64 v12; // rax
@@ -207,7 +207,7 @@ LABEL_91:
                         a4);
           if ( CanCastTo >= 0 )
           {
-            (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+            (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
           }
         }
       }
@@ -235,7 +235,7 @@ LABEL_91:
       *a4 = (void *)v24;
       CanCastTo = 0;
 LABEL_54:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
       goto LABEL_55;
     }
     if ( *(_QWORD *)&a3->Data1 == __PAIR64__(

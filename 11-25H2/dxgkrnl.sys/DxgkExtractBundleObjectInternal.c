@@ -33,59 +33,57 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
   __int64 v19; // r8
   __int64 v20; // rcx
   __int64 v21; // r8
-  __int64 v22; // rdx
-  char v23; // r12
-  __int64 v24; // rcx
-  unsigned int v25; // eax
-  _KPROCESS *v26; // r13
-  unsigned int v27; // r13d
-  ACCESS_MASK v28; // r9d
-  int v29; // eax
+  char v22; // r12
+  unsigned int v23; // eax
+  _KPROCESS *v24; // r13
+  unsigned int v25; // r13d
+  ACCESS_MASK v26; // r9d
+  int v27; // eax
   __int64 ObjectType; // rax
-  void *v31; // rcx
+  void *v29; // rcx
   NTSTATUS inserted; // eax
-  unsigned __int64 *v33; // rsi
-  size_t v34; // r8
-  void *v35; // rcx
-  unsigned int *v36; // rcx
-  _OWORD *v37; // rcx
+  unsigned __int64 *v31; // rsi
+  size_t v32; // r8
+  void *v33; // rcx
+  unsigned int *v34; // rcx
+  _OWORD *v35; // rcx
   unsigned int i; // r15d
-  HANDLE v39; // rcx
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  char v42; // [rsp+50h] [rbp-1C8h]
-  char v43; // [rsp+52h] [rbp-1C6h]
-  int v44; // [rsp+58h] [rbp-1C0h] BYREF
-  __int64 v45; // [rsp+60h] [rbp-1B8h]
-  char v46; // [rsp+68h] [rbp-1B0h]
+  HANDLE v37; // rcx
+  __int64 v38; // rcx
+  __int64 v39; // r8
+  char v40; // [rsp+50h] [rbp-1C8h]
+  char v41; // [rsp+52h] [rbp-1C6h]
+  int v42; // [rsp+58h] [rbp-1C0h] BYREF
+  __int64 v43; // [rsp+60h] [rbp-1B8h]
+  char v44; // [rsp+68h] [rbp-1B0h]
   ACCESS_MASK AccessMask; // [rsp+70h] [rbp-1A8h] BYREF
   PRKPROCESS PROCESS; // [rsp+78h] [rbp-1A0h]
   __int128 Destination; // [rsp+80h] [rbp-198h] BYREF
   void *Src[2]; // [rsp+90h] [rbp-188h]
-  __int128 v51; // [rsp+A0h] [rbp-178h]
-  __int64 v52; // [rsp+B0h] [rbp-168h]
+  __int128 v49; // [rsp+A0h] [rbp-178h]
+  __int64 v50; // [rsp+B0h] [rbp-168h]
   PVOID Object; // [rsp+B8h] [rbp-160h] BYREF
   _OBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+C0h] [rbp-158h] BYREF
-  HANDLE *v55; // [rsp+C8h] [rbp-150h]
-  ULONG64 v56; // [rsp+D0h] [rbp-148h]
-  PVOID v57; // [rsp+D8h] [rbp-140h]
-  _KPROCESS *v58; // [rsp+E0h] [rbp-138h]
+  HANDLE *v53; // [rsp+C8h] [rbp-150h]
+  ULONG64 v54; // [rsp+D0h] [rbp-148h]
+  PVOID v55; // [rsp+D8h] [rbp-140h]
+  _KPROCESS *v56; // [rsp+E0h] [rbp-138h]
   _KAPC_STATE ApcState; // [rsp+E8h] [rbp-130h] BYREF
-  _DWORD v60[16]; // [rsp+120h] [rbp-F8h] BYREF
-  HANDLE v61[16]; // [rsp+160h] [rbp-B8h] BYREF
+  _DWORD v58[16]; // [rsp+120h] [rbp-F8h] BYREF
+  HANDLE v59[16]; // [rsp+160h] [rbp-B8h] BYREF
 
   v4 = a4;
-  v56 = a4;
+  v54 = a4;
   PROCESS = a3;
   v6 = a1;
-  v43 = a1;
-  v58 = a3;
-  v44 = -1;
-  v45 = 0LL;
+  v41 = a1;
+  v56 = a3;
+  v42 = -1;
+  v43 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v46 = 1;
-    v44 = 2158;
+    v44 = 1;
+    v42 = 2158;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, (__int64)a3, 2158);
@@ -93,15 +91,15 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
   }
   else
   {
-    v46 = 0;
+    v44 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v44, 2158);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v42, 2158);
   Destination = 0LL;
   *(_OWORD *)Src = 0LL;
-  v51 = 0LL;
-  v52 = 0LL;
+  v49 = 0LL;
+  v50 = 0LL;
   v7 = 0;
-  v42 = 0;
+  v40 = 0;
   if ( v6 == 1 )
   {
     v8 = (const volatile void *)v4;
@@ -115,8 +113,8 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
   {
     Destination = *(_OWORD *)v4;
     *(_OWORD *)Src = *(_OWORD *)(v4 + 16);
-    v51 = *(_OWORD *)(v4 + 32);
-    v52 = *(_QWORD *)(v4 + 48);
+    v49 = *(_OWORD *)(v4 + 32);
+    v50 = *(_QWORD *)(v4 + 48);
   }
   v9 = DWORD2(Destination);
   if ( DWORD2(Destination) > 0x10 )
@@ -146,9 +144,9 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
       goto LABEL_32;
     }
     v7 = 1;
-    v42 = 1;
+    v40 = 1;
   }
-  memset(v60, 0, sizeof(v60));
+  memset(v58, 0, sizeof(v58));
   if ( !v7 )
   {
     v11 = Src[0];
@@ -161,15 +159,15 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
         {
           *(_BYTE *)MmUserProbeAddress = 0;
         }
-        memmove(v60, v11, 4 * v9);
+        memmove(v58, v11, 4 * v9);
       }
       else
       {
-        memmove(v60, Src[0], 4LL * DWORD2(Destination));
+        memmove(v58, Src[0], 4LL * DWORD2(Destination));
       }
     }
   }
-  memset(v61, 0, sizeof(v61));
+  memset(v59, 0, sizeof(v59));
   HandleInformation = 0LL;
   Object = 0LL;
   v13 = ObReferenceObjectByHandle(
@@ -181,15 +179,15 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
           &HandleInformation);
   v10 = v13;
   v14 = (__int128 *)Object;
-  v57 = Object;
+  v55 = Object;
   if ( v13 == STATUS_OBJECT_TYPE_MISMATCH )
   {
     WdLogSingleEntry2(3LL, Destination, -1073741788LL);
     WdLogGlobalForLineNumber = 2728;
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v44);
-    if ( v46 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v42);
+    if ( v44 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v15, &EventProfilerExit, v16, v44);
+      McTemplateK0q_EtwWriteTransfer(v15, &EventProfilerExit, v16, v42);
     }
     return 3221225508LL;
   }
@@ -198,12 +196,12 @@ __int64 __fastcall DxgkExtractBundleObjectInternal(__int64 a1, KPROCESSOR_MODE a
     WdLogSingleEntry2(3LL, Destination, v13);
     WdLogGlobalForLineNumber = 2735;
 LABEL_32:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v44);
-    if ( v46 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v42);
+    if ( v44 )
     {
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v18, &EventProfilerExit, v19, v44);
+        McTemplateK0q_EtwWriteTransfer(v18, &EventProfilerExit, v19, v42);
       }
     }
     return (unsigned int)v10;
@@ -213,26 +211,25 @@ LABEL_32:
     WdLogSingleEntry1(3LL, Destination);
     WdLogGlobalForLineNumber = 2742;
     ObfDereferenceObject(v14);
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v44);
-    if ( v46 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v42);
+    if ( v44 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v20, &EventProfilerExit, v21, v44);
+      McTemplateK0q_EtwWriteTransfer(v20, &EventProfilerExit, v21, v42);
     }
     return (unsigned int)-1073741811;
   }
   ExAcquirePushLockExclusiveEx((PULONG_PTR)Object + 29, 0);
   memset(&ApcState, 0, sizeof(ApcState));
-  v23 = 0;
-  v24 = *((unsigned int *)v14 + 6);
+  v22 = 0;
   if ( v7 )
   {
-    v25 = *((_DWORD *)v14 + 6);
-    DWORD2(Destination) = v25;
+    v23 = *((_DWORD *)v14 + 6);
+    DWORD2(Destination) = v23;
   }
   else
   {
-    v25 = DWORD2(Destination);
-    if ( DWORD2(Destination) != (_DWORD)v24 )
+    v23 = DWORD2(Destination);
+    if ( DWORD2(Destination) != *((_DWORD *)v14 + 6) )
     {
       v10 = -1073741811;
       WdLogSingleEntry4(3LL, DWORD2(Destination), *((unsigned int *)v14 + 6), Destination, -1073741811LL);
@@ -248,22 +245,22 @@ LABEL_32:
       WdLogSingleEntry2(3LL, Destination, -1073741811LL);
       WdLogGlobalForLineNumber = 2783;
 LABEL_92:
-      if ( v61[0] )
+      if ( v59[0] )
       {
-        if ( v23 )
+        if ( v22 )
         {
           KeStackAttachProcess(PROCESS, &ApcState);
         }
-        for ( i = 0; i < *((_DWORD *)v14 + 6); v61[i++] = 0LL )
+        for ( i = 0; i < *((_DWORD *)v14 + 6); v59[i++] = 0LL )
         {
-          v39 = v61[i];
-          if ( !v39 )
+          v37 = v59[i];
+          if ( !v37 )
           {
             break;
           }
-          ObCloseHandle(v39, 1);
+          ObCloseHandle(v37, 1);
         }
-        if ( v23 )
+        if ( v22 )
         {
           KeUnstackDetachProcess(&ApcState);
         }
@@ -274,54 +271,54 @@ LABEL_92:
     }
     if ( !Src[0] )
     {
-      memmove(v60, v14 + 10, 4LL * *((unsigned int *)v14 + 6));
+      memmove(v58, v14 + 10, 4LL * *((unsigned int *)v14 + 6));
     }
-    v26 = PROCESS;
-    if ( PROCESS && v26 != (_KPROCESS *)PsGetCurrentProcess(v24, v22) )
+    v24 = PROCESS;
+    if ( PROCESS && v24 != (_KPROCESS *)PsGetCurrentProcess() )
     {
-      KeStackAttachProcess(v26, &ApcState);
-      v23 = 1;
+      KeStackAttachProcess(v24, &ApcState);
+      v22 = 1;
     }
     if ( (unsigned int)Feature_2394844473__private_IsEnabledDeviceUsageNoInline() && !*((_BYTE *)v14 + 242) )
     {
       *((_BYTE *)v14 + 241) = 1;
     }
-    v27 = 0;
+    v25 = 0;
     if ( *((_DWORD *)v14 + 6) )
     {
       while ( 1 )
       {
-        v28 = v60[v27];
-        AccessMask = v28;
-        v29 = *((_DWORD *)v14 + 5);
-        if ( _bittest(&v29, v27) )
+        v26 = v58[v25];
+        AccessMask = v26;
+        v27 = *((_DWORD *)v14 + 5);
+        if ( _bittest(&v27, v25) )
         {
-          if ( (v28 & 0xF0000000) != 0 )
+          if ( (v26 & 0xF0000000) != 0 )
           {
-            ObjectType = ObGetObjectType(*((_QWORD *)v14 + v27 + 4));
+            ObjectType = ObGetObjectType(*((_QWORD *)v14 + v25 + 4));
             RtlMapGenericMask(&AccessMask, (PGENERIC_MAPPING)(ObjectType + 76));
-            v28 = AccessMask;
+            v26 = AccessMask;
           }
-          v28 &= HandleInformation.GrantedAccess;
-          AccessMask = v28;
+          v26 &= HandleInformation.GrantedAccess;
+          AccessMask = v26;
         }
-        v55 = &v61[v27];
-        v31 = (void *)*((_QWORD *)v14 + v27 + 4);
+        v53 = &v59[v25];
+        v29 = (void *)*((_QWORD *)v14 + v25 + 4);
         if ( *((_BYTE *)v14 + 242) )
         {
-          inserted = ObOpenObjectByPointer(v31, 0, 0LL, v28, 0LL, 0, &v61[v27]);
+          inserted = ObOpenObjectByPointer(v29, 0, 0LL, v26, 0LL, 0, &v59[v25]);
         }
         else
         {
-          ObfReferenceObject(v31);
-          inserted = ObInsertObject(*((PVOID *)v14 + v27 + 4), 0LL, AccessMask, 0, 0LL, &v61[v27]);
+          ObfReferenceObject(v29);
+          inserted = ObInsertObject(*((PVOID *)v14 + v25 + 4), 0LL, AccessMask, 0, 0LL, &v59[v25]);
         }
         v10 = inserted;
         if ( inserted < 0 )
         {
           break;
         }
-        if ( ObIsKernelHandle(*v55) )
+        if ( ObIsKernelHandle(*v53) )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 2889;
@@ -336,17 +333,17 @@ LABEL_92:
             0LL,
             0LL);
         }
-        if ( ++v27 >= *((_DWORD *)v14 + 6) )
+        if ( ++v25 >= *((_DWORD *)v14 + 6) )
         {
           goto LABEL_72;
         }
       }
-      WdLogSingleEntry3(3LL, *((_QWORD *)v14 + v27 + 4), *((unsigned __int8 *)v14 + 242), inserted);
+      WdLogSingleEntry3(3LL, *((_QWORD *)v14 + v25 + 4), *((unsigned __int8 *)v14 + 242), inserted);
       WdLogGlobalForLineNumber = 2883;
 LABEL_72:
-      v7 = v42;
+      v7 = v40;
     }
-    if ( v23 )
+    if ( v22 )
     {
       KeUnstackDetachProcess(&ApcState);
     }
@@ -357,54 +354,54 @@ LABEL_72:
       goto LABEL_92;
     }
     *(_WORD *)((char *)v14 + 241) = 257;
-    v25 = DWORD2(Destination);
-    v4 = v56;
+    v23 = DWORD2(Destination);
+    v4 = v54;
   }
-  v51 = *v14;
-  v52 = *((_QWORD *)v14 + 2);
-  if ( v43 == 1 )
+  v49 = *v14;
+  v50 = *((_QWORD *)v14 + 2);
+  if ( v41 == 1 )
   {
-    v33 = (unsigned __int64 *)MmUserProbeAddress;
+    v31 = (unsigned __int64 *)MmUserProbeAddress;
     if ( v7 )
     {
-      v36 = (unsigned int *)(v4 + 8);
-      if ( v4 + 12 > MmUserProbeAddress || v4 + 12 <= (unsigned __int64)v36 )
+      v34 = (unsigned int *)(v4 + 8);
+      if ( v4 + 12 > MmUserProbeAddress || v4 + 12 <= (unsigned __int64)v34 )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
-        v25 = DWORD2(Destination);
-        v33 = (unsigned __int64 *)MmUserProbeAddress;
+        v23 = DWORD2(Destination);
+        v31 = (unsigned __int64 *)MmUserProbeAddress;
       }
-      *v36 = v25;
+      *v34 = v23;
     }
     else
     {
-      v34 = 8LL * v25;
-      v35 = Src[1];
-      if ( (char *)Src[1] + v34 > (void *)MmUserProbeAddress || (char *)Src[1] + v34 <= Src[1] )
+      v32 = 8LL * v23;
+      v33 = Src[1];
+      if ( (char *)Src[1] + v32 > (void *)MmUserProbeAddress || (char *)Src[1] + v32 <= Src[1] )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
-        v33 = (unsigned __int64 *)MmUserProbeAddress;
+        v31 = (unsigned __int64 *)MmUserProbeAddress;
       }
-      memmove(v35, v61, v34);
+      memmove(v33, v59, v32);
     }
-    v37 = (_OWORD *)(v4 + 32);
-    if ( v4 + 56 > *v33 || v4 + 56 <= (unsigned __int64)v37 )
+    v35 = (_OWORD *)(v4 + 32);
+    if ( v4 + 56 > *v31 || v4 + 56 <= (unsigned __int64)v35 )
     {
-      *(_BYTE *)*v33 = 0;
+      *(_BYTE *)*v31 = 0;
     }
-    *v37 = v51;
-    *(_QWORD *)(v4 + 48) = v52;
+    *v35 = v49;
+    *(_QWORD *)(v4 + 48) = v50;
   }
   else if ( !v7 )
   {
-    memmove(Src[1], v61, 8LL * v25);
+    memmove(Src[1], v59, 8LL * v23);
   }
   ExReleasePushLockExclusiveEx((PULONG_PTR)v14 + 29, 0);
   ObfDereferenceObject(v14);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v44);
-  if ( v46 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v42);
+  if ( v44 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v40, &EventProfilerExit, v41, v44);
+    McTemplateK0q_EtwWriteTransfer(v38, &EventProfilerExit, v39, v42);
   }
   return 0LL;
 }

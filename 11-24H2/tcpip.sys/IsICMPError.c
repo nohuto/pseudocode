@@ -8,9 +8,9 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall IsICMPError(__int16 a1, unsigned __int8 *DataBuffer, __int64 a3, int a4, __int64 a5)
+__int64 __fastcall IsICMPError(__int16 a1, unsigned __int8 *DataBuffer, NET_BUFFER_LIST *a3, int a4, __int64 a5)
 {
-  _NET_BUFFER *v9; // rcx
+  NET_BUFFER *FirstNetBuffer; // rcx
   unsigned int v10; // ebp
   unsigned int v11; // ecx
   __int64 *p_Storage; // r8
@@ -20,9 +20,9 @@ __int64 __fastcall IsICMPError(__int16 a1, unsigned __int8 *DataBuffer, __int64 
 
   if ( a4 )
   {
-    NetioRetreatNetBufferList(a3, 8LL, 0LL);
+    NetioRetreatNetBufferList((__int64)a3, 8LL, 0LL);
   }
-  v9 = *(_NET_BUFFER **)(a3 + 8);
+  FirstNetBuffer = a3->FirstNetBuffer;
   Storage = 0LL;
   v15 = 0LL;
   *(_DWORD *)a5 = 0;
@@ -31,7 +31,7 @@ __int64 __fastcall IsICMPError(__int16 a1, unsigned __int8 *DataBuffer, __int64 
   {
     if ( a1 == 2 )
     {
-      if ( v9->DataLength < 8 )
+      if ( FirstNetBuffer->DataLength < 8 )
       {
         goto LABEL_7;
       }
@@ -39,13 +39,13 @@ __int64 __fastcall IsICMPError(__int16 a1, unsigned __int8 *DataBuffer, __int64 
     }
     else
     {
-      if ( a1 != 23 || v9->DataLength < 8 )
+      if ( a1 != 23 || FirstNetBuffer->DataLength < 8 )
       {
         goto LABEL_7;
       }
       p_Storage = &v15;
     }
-    DataBuffer = (unsigned __int8 *)NdisGetDataBuffer(v9, 8u, p_Storage, 4u, 0);
+    DataBuffer = (unsigned __int8 *)NdisGetDataBuffer(FirstNetBuffer, 8u, p_Storage, 4u, 0);
     if ( !DataBuffer )
     {
       goto LABEL_7;
@@ -85,7 +85,7 @@ __int64 __fastcall IsICMPError(__int16 a1, unsigned __int8 *DataBuffer, __int64 
 LABEL_7:
   if ( a4 )
   {
-    NetioAdvanceNetBufferList(a3, 8LL);
+    NetioAdvanceNetBufferList((__int64)a3, 8LL);
   }
   return v10;
 }

@@ -19,14 +19,14 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectInternal(
         int a2,
         __int64 a3)
 {
-  bool v3; // r15
-  const struct _D3DKMT_WAITFORSYNCHRONIZATIONOBJECT2 *v5; // rbx
+  char v3; // r15
+  _OWORD *p_hContext; // rbx
   __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rcx
   struct DXGPROCESS *Current; // rsi
-  D3DKMT_HANDLE *v11; // rbx
+  _OWORD *v11; // rbx
   __int64 v12; // rdx
   int v13; // ebx
   __int64 v14; // rcx
@@ -37,7 +37,7 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectInternal(
   __int64 v20; // rax
   __int64 v21; // rcx
   __int64 v22; // r8
-  D3DKMT_HANDLE *v23; // rbx
+  _OWORD *v23; // rbx
   __int64 v24; // rcx
   __int64 v25; // r8
   __int64 v26; // rcx
@@ -49,7 +49,7 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectInternal(
   unsigned int v32[52]; // [rsp+80h] [rbp-108h] BYREF
 
   v3 = a3;
-  v5 = a1;
+  p_hContext = &a1->hContext;
   v28 = -1;
   v29 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -95,40 +95,40 @@ LABEL_12:
   memset(v32, 0, 0xC8uLL);
   if ( !a2 )
   {
-    *(_OWORD *)v32 = *(_OWORD *)&v5->hContext;
-    *(_OWORD *)&v32[4] = *(_OWORD *)&v5->ObjectHandleArray[2];
-    *(_OWORD *)&v32[8] = *(_OWORD *)&v5->ObjectHandleArray[6];
-    *(_OWORD *)&v32[12] = *(_OWORD *)&v5->ObjectHandleArray[10];
-    *(_OWORD *)&v32[16] = *(_OWORD *)&v5->ObjectHandleArray[14];
-    *(_OWORD *)&v32[20] = *(_OWORD *)&v5->ObjectHandleArray[18];
-    *(_OWORD *)&v32[24] = *(_OWORD *)&v5->ObjectHandleArray[22];
-    *(_OWORD *)&v32[28] = *(_OWORD *)&v5->ObjectHandleArray[26];
-    v11 = &v5->ObjectHandleArray[30];
-    *(_OWORD *)&v32[32] = *(_OWORD *)v11;
-    *(_OWORD *)&v32[36] = *((_OWORD *)v11 + 1);
-    *(_OWORD *)&v32[40] = *((_OWORD *)v11 + 2);
-    *(_OWORD *)&v32[44] = *((_OWORD *)v11 + 3);
+    *(_OWORD *)v32 = *p_hContext;
+    *(_OWORD *)&v32[4] = p_hContext[1];
+    *(_OWORD *)&v32[8] = p_hContext[2];
+    *(_OWORD *)&v32[12] = p_hContext[3];
+    *(_OWORD *)&v32[16] = p_hContext[4];
+    *(_OWORD *)&v32[20] = p_hContext[5];
+    *(_OWORD *)&v32[24] = p_hContext[6];
+    *(_OWORD *)&v32[28] = p_hContext[7];
+    v11 = p_hContext + 8;
+    *(_OWORD *)&v32[32] = *v11;
+    *(_OWORD *)&v32[36] = v11[1];
+    *(_OWORD *)&v32[40] = v11[2];
+    *(_OWORD *)&v32[44] = v11[3];
     *(_QWORD *)&v32[48] = *((_QWORD *)v11 + 8);
     v12 = *(_QWORD *)v32;
     goto LABEL_6;
   }
-  if ( (unsigned __int64)v5 >= MmUserProbeAddress )
+  if ( (unsigned __int64)p_hContext >= MmUserProbeAddress )
   {
-    v5 = (const struct _D3DKMT_WAITFORSYNCHRONIZATIONOBJECT2 *)MmUserProbeAddress;
+    p_hContext = (_OWORD *)MmUserProbeAddress;
   }
-  *(_OWORD *)v32 = *(_OWORD *)&v5->hContext;
-  *(_OWORD *)&v32[4] = *(_OWORD *)&v5->ObjectHandleArray[2];
-  *(_OWORD *)&v32[8] = *(_OWORD *)&v5->ObjectHandleArray[6];
-  *(_OWORD *)&v32[12] = *(_OWORD *)&v5->ObjectHandleArray[10];
-  *(_OWORD *)&v32[16] = *(_OWORD *)&v5->ObjectHandleArray[14];
-  *(_OWORD *)&v32[20] = *(_OWORD *)&v5->ObjectHandleArray[18];
-  *(_OWORD *)&v32[24] = *(_OWORD *)&v5->ObjectHandleArray[22];
-  *(_OWORD *)&v32[28] = *(_OWORD *)&v5->ObjectHandleArray[26];
-  v23 = &v5->ObjectHandleArray[30];
-  *(_OWORD *)&v32[32] = *(_OWORD *)v23;
-  *(_OWORD *)&v32[36] = *((_OWORD *)v23 + 1);
-  *(_OWORD *)&v32[40] = *((_OWORD *)v23 + 2);
-  *(_OWORD *)&v32[44] = *((_OWORD *)v23 + 3);
+  *(_OWORD *)v32 = *p_hContext;
+  *(_OWORD *)&v32[4] = p_hContext[1];
+  *(_OWORD *)&v32[8] = p_hContext[2];
+  *(_OWORD *)&v32[12] = p_hContext[3];
+  *(_OWORD *)&v32[16] = p_hContext[4];
+  *(_OWORD *)&v32[20] = p_hContext[5];
+  *(_OWORD *)&v32[24] = p_hContext[6];
+  *(_OWORD *)&v32[28] = p_hContext[7];
+  v23 = p_hContext + 8;
+  *(_OWORD *)&v32[32] = *v23;
+  *(_OWORD *)&v32[36] = v23[1];
+  *(_OWORD *)&v32[40] = v23[2];
+  *(_OWORD *)&v32[44] = v23[3];
   *(_QWORD *)&v32[48] = *((_QWORD *)v23 + 8);
   v12 = *(_QWORD *)v32;
   if ( v32[1] )

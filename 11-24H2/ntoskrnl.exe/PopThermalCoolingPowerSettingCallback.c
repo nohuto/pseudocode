@@ -32,6 +32,6 @@ __int64 __fastcall PopThermalCoolingPowerSettingCallback(_QWORD *a1, int *a2, in
     PopCoolingMode = v7;
     PopThermalZoneUpdateCoolingPolicy();
   }
-  PopReleaseRwLock(&PopThermalLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopThermalLock);
   return 0LL;
 }

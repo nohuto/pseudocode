@@ -22,9 +22,9 @@ __int64 __fastcall ObservableObjectArray::_RemoveItem(RTL_SRWLOCK *a1, struct IU
   RTL_SRWLOCK *v7; // rsi
   __int64 v8; // rdx
   int v9; // edi
-  unsigned __int64 v10; // rdi
+  void *v10; // rdi
   unsigned int v11; // ebx
-  char *Ptr; // r8
+  _BYTE *Ptr; // r8
   int v14; // eax
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   PVOID v16; // [rsp+50h] [rbp+8h] BYREF
@@ -44,7 +44,7 @@ __int64 __fastcall ObservableObjectArray::_RemoveItem(RTL_SRWLOCK *a1, struct IU
   {
     goto LABEL_4;
   }
-  v10 = (unsigned __int64)v16;
+  v10 = v16;
   if ( v16 >= a1[3].Ptr )
   {
     v9 = -2147316575;
@@ -58,10 +58,10 @@ LABEL_4:
     goto LABEL_5;
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v7->Ptr + (_QWORD)v16);
-  Ptr = (char *)a1[3].Ptr;
-  if ( (char *)v10 != Ptr - 1 )
+  Ptr = a1[3].Ptr;
+  if ( v10 != Ptr - 1 )
   {
-    memmove_0((char *)v7->Ptr + 8 * v10, (char *)v7->Ptr + 8 * v10 + 8, 8LL * (_QWORD)&Ptr[-v10] - 8);
+    memmove_0((char *)v7->Ptr + 8 * (_QWORD)v10, (char *)v7->Ptr + 8 * (_QWORD)v10 + 8, 8 * (Ptr - (_BYTE *)v10) - 8);
   }
   --a1[3].Ptr;
   v14 = ObservableObjectArray::_FireNotification(

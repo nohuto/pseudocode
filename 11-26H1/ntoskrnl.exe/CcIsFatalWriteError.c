@@ -13,7 +13,7 @@
 
 bool __fastcall CcIsFatalWriteError(__int64 a1, NTSTATUS a2)
 {
-  char v5; // bl
+  bool v5; // bl
   ULONG_PTR v6; // rax
   int v7; // esi
 
@@ -28,7 +28,7 @@ bool __fastcall CcIsFatalWriteError(__int64 a1, NTSTATUS a2)
   }
   v6 = CcReferenceSharedCacheMapFileObject(a1);
   v7 = *(_DWORD *)(*(_QWORD *)(v6 + 8) + 52LL) & 0x10;
-  ObFastDereferenceObjectDeferDelete((signed __int64 *)(a1 + 96), v6, 0x63536343u);
+  ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(a1 + 96), v6, 0x63536343u);
   if ( (a2 == STATUS_FILE_LOCK_CONFLICT
      || !v7 && a2 != STATUS_FILE_INVALID && a2 != STATUS_FILE_CORRUPT_ERROR && a2 != STATUS_VOLUME_DISMOUNTED)
     && a2 != STATUS_NO_SUCH_DEVICE )

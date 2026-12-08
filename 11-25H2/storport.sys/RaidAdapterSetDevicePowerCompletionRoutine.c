@@ -55,7 +55,7 @@ void __fastcall RaidAdapterSetDevicePowerCompletionRoutine(
   unsigned int v39; // [rsp+68h] [rbp-60h]
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 
-  RaidAdapter = GetRaidAdapter(DeviceObject);
+  RaidAdapter = GetRaidAdapter((_DEVICE_OBJECT *)DeviceObject);
   v7 = RaidAdapter;
   if ( v8 == 1 )
   {

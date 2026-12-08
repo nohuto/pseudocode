@@ -13,7 +13,7 @@
 
 _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_PMC>::GetCachedFeatureEnabledState(
         wil::details *a1,
-        _QWORD *a2)
+        struct tagRECT *a2)
 {
   int v3; // eax
   int v4; // eax
@@ -24,15 +24,15 @@ _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_PMC>::Ge
   int v9; // ebx
   int v10; // ebx
   int v11; // eax
-  signed __int32 i; // edx
+  LONG i; // edx
   bool v13; // zf
-  signed __int32 v14; // ecx
+  LONG v14; // ecx
   signed __int32 v15; // eax
   enum FEATURE_CHANGE_TIME v17; // [rsp+48h] [rbp+10h] BYREF
 
-  *a2 = 0LL;
+  *(_QWORD *)&a2->left = 0LL;
   v3 = *(_DWORD *)Feature_PMC__descriptor;
-  *(_DWORD *)a2 = *(_DWORD *)Feature_PMC__descriptor;
+  a2->left = *(_DWORD *)Feature_PMC__descriptor;
   if ( (v3 & 6) != 6 )
   {
     v4 = wil::details::EnsureSubscribedToFeatureConfigurationChanges(a1);
@@ -60,20 +60,20 @@ _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_PMC>::Ge
     {
       v10 = v9 | 0x40;
     }
-    for ( i = *(_DWORD *)a2; ; i = v15 )
+    for ( i = a2->left; ; i = v15 )
     {
       v13 = v17 == FEATURE_CHANGE_TIME_READ;
       v14 = i;
-      *(_DWORD *)a2 = i;
+      a2->left = i;
       if ( !v13 && (i & 2) == 0 )
       {
         v14 = ((i | 0x40000) ^ ((unsigned __int16)v10 ^ (unsigned __int16)i) & 0x180 ^ (v10 ^ (i | 0x40000) ^ ((unsigned __int16)v10 ^ (unsigned __int16)i) & 0x180) & 0x40 | 1) ^ ((unsigned __int16)v10 ^ ((unsigned __int16)(i ^ (v10 ^ i) & 0x180 ^ (v10 ^ i ^ (v10 ^ i) & 0x180) & 0x40) | 1)) & 0x800 | 2;
-        *(_DWORD *)a2 = v14;
+        a2->left = v14;
       }
       if ( (i & 4) == 0 )
       {
         v14 = (v10 ^ v14) & 0x400 ^ v14 | 4;
-        *(_DWORD *)a2 = v14;
+        a2->left = v14;
       }
       v15 = _InterlockedCompareExchange((volatile signed __int32 *)Feature_PMC__descriptor, v14, i);
       if ( i == v15 )
@@ -88,10 +88,10 @@ _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_PMC>::Ge
         3,
         v5);
     }
-    if ( (*(_BYTE *)a2 & 2) == 0 )
+    if ( (a2->left & 2) == 0 )
     {
-      *(_DWORD *)a2 = (*(_DWORD *)a2 ^ ((unsigned __int16)v10 ^ (unsigned __int16)*(_DWORD *)a2) & 0x180 ^ (v10 ^ *(_DWORD *)a2 ^ ((unsigned __int16)v10 ^ (unsigned __int16)*(_DWORD *)a2) & 0x180) & 0x40 | 1) ^ ((unsigned __int16)v10 ^ (*(_WORD *)a2 ^ ((unsigned __int16)v10 ^ (unsigned __int16)*(_DWORD *)a2) & 0x180 ^ ((unsigned __int16)v10 ^ *(_WORD *)a2 ^ ((unsigned __int16)v10 ^ (unsigned __int16)*(_DWORD *)a2) & 0x180) & 0x40 | 1)) & 0x800;
+      a2->left = (a2->left ^ ((unsigned __int16)v10 ^ (unsigned __int16)a2->left) & 0x180 ^ (v10 ^ a2->left ^ ((unsigned __int16)v10 ^ (unsigned __int16)a2->left) & 0x180) & 0x40 | 1) ^ ((unsigned __int16)v10 ^ (LOWORD(a2->left) ^ ((unsigned __int16)v10 ^ (unsigned __int16)a2->left) & 0x180 ^ ((unsigned __int16)v10 ^ LOWORD(a2->left) ^ ((unsigned __int16)v10 ^ (unsigned __int16)a2->left) & 0x180) & 0x40 | 1)) & 0x800;
     }
   }
-  return a2;
+  return &a2->left;
 }

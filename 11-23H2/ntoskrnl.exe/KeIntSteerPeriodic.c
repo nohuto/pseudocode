@@ -81,7 +81,7 @@ __int64 __fastcall KeIntSteerPeriodic(char *a1, __int64 a2, __int64 a3, __int64 
     v12 = 0LL;
   }
   *(_QWORD *)&v22 = v12;
-  KiCopyAffinityEx((__int64)&KiIntSteerMask, HIWORD(KiIntSteerMask), v8);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)&KiIntSteerMask, HIWORD(KiIntSteerMask), v8);
   KiIntSteerCalculateDistribution(a1, (__int64)&v24, (__int64 *)&v23, (__int64 *)&v22);
   KiIntSteerLogStatus(0);
   KiIntSteerDistributeInterrupts(v14, v13, v15);

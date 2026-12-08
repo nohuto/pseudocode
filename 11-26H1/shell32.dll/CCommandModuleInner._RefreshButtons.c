@@ -27,7 +27,7 @@ __int64 __fastcall CCommandModuleInner::_RefreshButtons(CCommandModuleInner *thi
     }
     v8 = 0;
     DirectUI::Element::StartDefer((__int64)this, (__int64)&v8);
-    SafeRelease<IUpdatableItemSet>((__int64 *)(*((_QWORD *)this + 36) + 40LL));
+    SafeRelease<IUpdatableItemSet>((IUnknown *)(*((_QWORD *)this + 36) + 40LL));
     CCommandModuleInner::_CreateButtons(this);
     DirectUI::Element::RemoveLocalValue((__int64)this, (__int64)DirectUI::Element::HeightProp);
     DirectUI::Element::RemoveLocalValue((__int64)this, (__int64)DirectUI::Element::LayoutPosProp);

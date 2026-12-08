@@ -18,7 +18,7 @@ volatile int *__fastcall CEndpointStoreCache::FindFirstEndpoint(__int64 a1, vola
   void **v5; // rsi
   _QWORD *i; // rbx
   void **v7; // rdi
-  volatile signed __int32 *v8; // r10
+  _RTL_CRITICAL_SECTION *v8; // r10
   void **v9; // rbx
   _QWORD *j; // rbx
   __int64 v11; // rcx
@@ -62,7 +62,7 @@ volatile int *__fastcall CEndpointStoreCache::FindFirstEndpoint(__int64 a1, vola
       std::_Flist_insert_after_op2<std::allocator<std::_Flist_node<wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>,void *>>>::~_Flist_insert_after_op2<std::allocator<std::_Flist_node<wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>,void *>>>((__int64)&v23);
       goto LABEL_14;
     }
-    v8 = (volatile signed __int32 *)v7[1];
+    v8 = (_RTL_CRITICAL_SECTION *)v7[1];
     a1 = i[1];
     v7[1] = (void *)a1;
     if ( a1 )

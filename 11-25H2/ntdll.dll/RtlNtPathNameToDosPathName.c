@@ -123,7 +123,7 @@ LABEL_12:
   p_Size = (unsigned __int16 *)&Path->ByteBuffer.Size;
   if ( Path == (PRTL_UNICODE_STRING_BUFFER)-16LL || v13 > *(_QWORD *)p_Size )
   {
-    if ( (int)RtlpEnsureBufferSize(0, (__int64)&Path->ByteBuffer, v13) < 0 )
+    if ( (int)RtlpEnsureBufferSize(0, &Path->ByteBuffer, v13) < 0 )
     {
       return STATUS_NO_MEMORY;
     }

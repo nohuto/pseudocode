@@ -14,11 +14,11 @@
 void **__fastcall PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFromShellItem(
         void **a1,
         __int64 (__fastcall ***a2)(_QWORD, GUID *, __int64 *),
-        __int64 a3)
+        const PROPERTYKEY *a3)
 {
   void **v5; // rax
-  __int128 v7; // [rsp+30h] [rbp-48h] BYREF
-  int v8; // [rsp+40h] [rbp-38h]
+  GUID fmtid; // [rsp+30h] [rbp-48h] BYREF
+  DWORD pid; // [rsp+40h] [rbp-38h]
   void **v9; // [rsp+50h] [rbp-28h]
   __int64 v10; // [rsp+58h] [rbp-20h] BYREF
 
@@ -28,9 +28,12 @@ void **__fastcall PiiSafeShellitemParsingNameProperties::TryGetStringPropertyFro
   if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v10, a2, 8u) >= 0 )
   {
     v5 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put(a1);
-    v7 = *(_OWORD *)a3;
-    v8 = *(_DWORD *)(a3 + 16);
-    wil::PropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(&v10, &v7, (LARGE_INTEGER *)v5);
+    fmtid = a3->fmtid;
+    pid = a3->pid;
+    wil::PropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(
+      &v10,
+      (__int128 *)&fmtid,
+      (LARGE_INTEGER *)v5);
   }
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v10);
   return a1;

@@ -85,7 +85,7 @@ LABEL_32:
         {
           while ( (int)CFolderItemsMultiLevel::_EnsureItem((HDPA *)this, v14, (struct _ITEMIDLIST_RELATIVE **)&pv) < 0
                || (unsigned int)ILCompareRelIDs(
-                                  *(_QWORD *)(*((_QWORD *)this + 11) + 104LL),
+                                  *(struct IShellFolder2 **)(*((_QWORD *)this + 11) + 104LL),
                                   (unsigned __int16 *)v18,
                                   (unsigned __int16 *)pv,
                                   0LL) )

@@ -264,7 +264,7 @@ LABEL_22:
   }
   else
   {
-    SmKmFreeMdlForLock(*(_QWORD *)(v23 + 32), (unsigned int *)MdlForLock);
+    SmKmFreeMdlForLock(*(_QWORD *)(v23 + 32), MdlForLock);
   }
 LABEL_25:
   *(_DWORD *)(a3 + 48) = v19;

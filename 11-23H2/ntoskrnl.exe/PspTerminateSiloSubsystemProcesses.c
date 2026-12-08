@@ -41,7 +41,7 @@ int __fastcall PspTerminateSiloSubsystemProcesses(PESILO Silo)
   ServerSiloServiceSessionId = PsGetServerSiloServiceSessionId(Silo);
   for ( i = 0LL; ; i = v8 )
   {
-    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess((__int64)Silo, (__int64)CurrentThread, &v13, i);
+    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess(Silo, (__int64)CurrentThread, &v13, i);
     v8 = NextJobProcess;
     if ( !NextJobProcess )
     {

@@ -19,7 +19,7 @@ __int64 __fastcall CCoArrayOfStrings::InsertAt(
   unsigned __int64 v7; // rax
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // r8
-  __int64 v10; // r14
+  unsigned __int64 v10; // r14
   _QWORD *v11; // rcx
   LPVOID pv; // [rsp+78h] [rbp+20h] BYREF
 

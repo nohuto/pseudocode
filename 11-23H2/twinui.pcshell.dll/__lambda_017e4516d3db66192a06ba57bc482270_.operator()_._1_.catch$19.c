@@ -23,7 +23,7 @@ __int64 __fastcall _lambda_017e4516d3db66192a06ba57bc482270_::operator()_::_1_::
     (void *)0x68,
     (__int64)"pcshell\\twinui\\snapcomponent\\lib\\guidedsnapassistcontrol.cpp",
     a4);
-  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)(*(_QWORD *)(a2 + 96) + 40LL));
+  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)(*(_QWORD *)(a2 + 96) + 40LL));
   wil::convert_from_abi<winrt::Windows::Internal::Shell::WindowSnapping::ISnapAssistCallback2>(
     (_QWORD *)(a2 + 48),
     *(__int64 (__fastcall ****)(_QWORD, void *, _QWORD *))(a2 + 72));

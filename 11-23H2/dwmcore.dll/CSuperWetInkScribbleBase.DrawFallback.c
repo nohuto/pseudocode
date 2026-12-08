@@ -104,8 +104,8 @@ __int64 __fastcall CSuperWetInkScribbleBase::DrawFallback(__int64 *a1, ULONGLONG
           {
             v25 = 0LL;
             v26 = v28;
-            CDrawingContext::CalcLocalSpaceClippedBounds(a2, &v26, (float *)&v25);
-            v18 = (const struct tagRECT *)PixelAlign((int *)&v26, (float *)&v25);
+            CDrawingContext::CalcLocalSpaceClippedBounds(a2, &v26, &v25);
+            v18 = (const struct tagRECT *)PixelAlign((int *)&v26, &v25);
             FastRegion::CRegion::CRegion((FastRegion::CRegion *)v29, v18);
             CDrawingContext::AddTransientDirtyRegion((void **)a2, (FastRegion::Internal::CRgnData **)v29);
             if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x100000) != 0 )

@@ -18,19 +18,17 @@
 
 void __fastcall CQuietHoursManager::_RefreshInternal(CQuietHoursManager *this, char a2)
 {
-  PTP_TIMER *v3; // rcx
+  CQuietHoursManager *v3; // rcx
 
   if ( a2 )
   {
     CQuietHoursManager::_ReadRegistryValues(this);
   }
-  v3 = (PTP_TIMER *)this;
+  v3 = this;
   if ( !*((_BYTE *)this + 173)
-    || (CQuietHoursManager::_UpdateQuietHoursWindow(this),
-        v3 = (PTP_TIMER *)this,
-        *((_WORD *)this + 96) == *((_WORD *)this + 97)) )
+    || (CQuietHoursManager::_UpdateQuietHoursWindow(this), v3 = this, *((_WORD *)this + 96) == *((_WORD *)this + 97)) )
   {
-    CQuietHoursManager::_CancelTimers(v3);
+    CQuietHoursManager::_CancelTimers((PTP_TIMER *)v3);
   }
   else
   {

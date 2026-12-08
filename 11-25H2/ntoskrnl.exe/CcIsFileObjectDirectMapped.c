@@ -9,21 +9,21 @@
  *     KeRcuReadUnlock
  */
 
-bool __fastcall CcIsFileObjectDirectMapped(__int64 a1)
+bool __fastcall CcIsFileObjectDirectMapped(PFILE_OBJECT a1)
 {
   bool v2; // di
-  __int64 v3; // rax
-  __int64 v4; // rax
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
+  _DWORD *SharedCacheMap; // rax
 
   v2 = 0;
   KeRcuReadLock();
-  v3 = *(_QWORD *)(a1 + 40);
-  if ( v3 )
+  SectionObjectPointer = a1->SectionObjectPointer;
+  if ( SectionObjectPointer )
   {
-    v4 = *(_QWORD *)(v3 + 8);
-    if ( v4 )
+    SharedCacheMap = SectionObjectPointer->SharedCacheMap;
+    if ( SharedCacheMap )
     {
-      v2 = (*(_DWORD *)(v4 + 152) & 0x40000000) != 0;
+      v2 = (SharedCacheMap[38] & 0x40000000) != 0;
     }
   }
   KeRcuReadUnlock();

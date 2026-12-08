@@ -43,7 +43,7 @@ __int64 __fastcall MiSetSystemCodeProtection(__int64 a1, unsigned __int64 a2, un
   unsigned __int64 v10; // r14
   unsigned int v11; // r12d
   int v12; // edx
-  void *SessionVm; // rdi
+  _KPROCESS *SessionVm; // rdi
   __int64 v14; // rdi
   BOOL v15; // ebx
   unsigned __int64 v16; // r15
@@ -71,7 +71,7 @@ __int64 __fastcall MiSetSystemCodeProtection(__int64 a1, unsigned __int64 a2, un
   unsigned int v39; // [rsp+24h] [rbp-164h]
   unsigned int v40; // [rsp+28h] [rbp-160h]
   int v41; // [rsp+2Ch] [rbp-15Ch]
-  void *v42; // [rsp+30h] [rbp-158h]
+  _KPROCESS *v42; // [rsp+30h] [rbp-158h]
   unsigned int *v43; // [rsp+38h] [rbp-150h]
   int v44; // [rsp+40h] [rbp-148h] BYREF
   unsigned __int64 v45; // [rsp+48h] [rbp-140h] BYREF
@@ -138,12 +138,12 @@ __int64 __fastcall MiSetSystemCodeProtection(__int64 a1, unsigned __int64 a2, un
   }
   if ( (unsigned int)MiGetSystemRegionType((__int64)(a2 << 25) >> 16) == 1 )
   {
-    SessionVm = (void *)MiGetSessionVm();
+    SessionVm = (_KPROCESS *)MiGetSessionVm();
   }
   else
   {
     v12 = 0;
-    SessionVm = &unk_140C69C00;
+    SessionVm = (_KPROCESS *)&unk_140C69C00;
   }
   v42 = SessionVm;
   v54 = 20LL;
@@ -151,7 +151,7 @@ __int64 __fastcall MiSetSystemCodeProtection(__int64 a1, unsigned __int64 a2, un
   v52 = 0;
   v55 = 0LL;
   v56 = 0LL;
-  v38 = MiLockWorkingSetShared((__int64)SessionVm);
+  v38 = MiLockWorkingSetShared(SessionVm);
   if ( a2 <= v4 )
   {
     while ( 1 )
@@ -177,12 +177,12 @@ LABEL_14:
         }
         else
         {
-          MiFlushTbList(&v51);
+          MiFlushTbList((__int64)&v51);
           MiUnlockPageTableInternal((__int64)SessionVm, v7);
-          MiUnlockWorkingSetShared(SessionVm, v38);
+          MiUnlockWorkingSetShared((__int64)SessionVm, v38);
           v43 = MiOffsetToProtos(v49, v22, &v45);
           v23 = v43;
-          MiLockWorkingSetShared((__int64)SessionVm);
+          MiLockWorkingSetShared(SessionVm);
           MiLockPageTableInternal((__int64)SessionVm, v7, 0);
           v24 = v45;
         }
@@ -372,7 +372,7 @@ LABEL_31:
       }
       v11 = v40;
     }
-    MiFlushTbList(&v51);
+    MiFlushTbList((__int64)&v51);
     MiUnlockPageTableInternal((__int64)SessionVm, v7);
 LABEL_36:
     v7 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -380,11 +380,11 @@ LABEL_36:
     goto LABEL_14;
   }
 LABEL_37:
-  MiFlushTbList(&v51);
+  MiFlushTbList((__int64)&v51);
   if ( v7 )
   {
     MiUnlockPageTableInternal((__int64)SessionVm, v7);
   }
-  MiUnlockWorkingSetShared(SessionVm, v38);
+  MiUnlockWorkingSetShared((__int64)SessionVm, v38);
   return v9;
 }

@@ -27,7 +27,7 @@ void __fastcall NtfsPrePostIrpInternal(__int64 a1, _IRP *a2, char a3, char a4, c
 
   if ( *(_DWORD *)(a1 + 24) )
   {
-    NtfsCleanupFailedTransaction();
+    NtfsCleanupFailedTransaction(a1);
   }
   if ( !a4 && (*(_DWORD *)(a1 + 12) & 0x100000) != 0 )
   {
@@ -42,7 +42,7 @@ void __fastcall NtfsPrePostIrpInternal(__int64 a1, _IRP *a2, char a3, char a4, c
   }
   if ( *(_QWORD *)(a1 + 392) )
   {
-    TxfDereferenceTransaction((__int64 *)(a1 + 392), 1);
+    TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(a1 + 392), 1);
   }
   *(_DWORD *)(a1 + 4) |= 0x400u;
   NtfsCleanupIrpContext(a1, 0);

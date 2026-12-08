@@ -25,7 +25,7 @@ void __fastcall CMergedRectBase<4>::Optimize(__int64 a1, char a2)
   unsigned int v13; // r8d
   _BYTE *v14; // r9
   __int64 v15; // rdi
-  float *v16; // rdx
+  _EVENT_DATA_DESCRIPTOR *v16; // rdx
   unsigned int v17; // eax
 
   v2 = a1;
@@ -77,7 +77,9 @@ void __fastcall CMergedRectBase<4>::Optimize(__int64 a1, char a2)
                 goto LABEL_22;
               }
             }
-            TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v9, v16);
+            TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+              (_EVENT_DATA_DESCRIPTOR *)v9,
+              v16);
             *(_BYTE *)(v15 + v2 + 72) = 0;
             v7 = 1;
             --*(_DWORD *)(v2 + 80);

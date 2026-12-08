@@ -25,7 +25,7 @@ __int64 __fastcall CWRLObjectWithGITSite::SetSite(CWRLObjectWithGITSite *this, s
     if ( !IsAgile((struct IUnknown *)this) || IsAgile(a2) )
     {
       AcquireSRWLockExclusive((PSRWLOCK)this + 2);
-      Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 4, (__int64)a2);
+      Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 4, a2);
       ReleaseSRWLockExclusive((PSRWLOCK)this + 2);
       return 0;
     }

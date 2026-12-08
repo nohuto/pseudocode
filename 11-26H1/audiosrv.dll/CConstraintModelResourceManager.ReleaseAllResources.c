@@ -24,7 +24,7 @@ void __fastcall CConstraintModelResourceManager::ReleaseAllResources(_RTL_CRITIC
 
   v1 = (__int64 *)&this[3];
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v6,
+    (struct _GUID *)v6,
     this + 2);
   v3 = (_QWORD *)*v1;
   v7 = (_QWORD *)*v1;

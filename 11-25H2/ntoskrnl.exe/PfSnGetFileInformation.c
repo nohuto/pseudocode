@@ -114,7 +114,7 @@ LABEL_19:
   ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 576));
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v10);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
   }
   __writecr8(v10);
   if ( v12 )
@@ -268,7 +268,7 @@ LABEL_45:
   v8 = 0;
 LABEL_28:
   v22 = (_DWORD *)(a1 + 576);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *v22 = 0;
   }
@@ -278,13 +278,13 @@ LABEL_28:
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v18);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
   }
   __writecr8(v18);
   ParentValue = v16[1].ParentValue;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(ParentValue - 48);
+    ObpPushStackInfo(ParentValue - 48, 0, 1u, 0x746C6644u);
   }
   v24 = _InterlockedExchangeAdd64((volatile signed __int64 *)(ParentValue - 48), 0xFFFFFFFFFFFFFFFFuLL);
   v25 = v24 <= 1;
@@ -321,7 +321,7 @@ LABEL_28:
     {
       ObpDeregisterObject(ParentValue - 48);
     }
-    ObpRemoveObjectRoutine(ParentValue - 48, 0LL);
+    ObpRemoveObjectRoutine(ParentValue - 48, 0);
     ExFreePoolWithTag(v16, 0);
   }
   else

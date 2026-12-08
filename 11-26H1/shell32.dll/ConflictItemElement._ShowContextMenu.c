@@ -18,17 +18,17 @@
 bool __fastcall ConflictItemElement::_ShowContextMenu(ConflictItemElement *this)
 {
   int ParentAndChildIDListFromItem; // ebx
-  __int64 v3; // rdi
-  __int64 (__fastcall *v4)(__int64, __int64, __int64, LPITEMIDLIST *, GUID *, _QWORD, struct IUnknown **); // rbx
+  ULONGLONG Ptr; // rdi
+  __int64 (__fastcall *v4)(ULONGLONG, __int64, __int64, LPITEMIDLIST *, GUID *, _QWORD, struct IUnknown **); // rbx
   __int64 TopLevelHWND; // rax
   struct IUnknown *v7; // [rsp+40h] [rbp-40h] BYREF
   LPITEMIDLIST pidl; // [rsp+48h] [rbp-38h] BYREF
   struct IUnknown *v9; // [rsp+50h] [rbp-30h] BYREF
   tagPOINT Point; // [rsp+58h] [rbp-28h] BYREF
   struct IUnknown *v11; // [rsp+60h] [rbp-20h] BYREF
-  __int64 v12; // [rsp+68h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+68h] [rbp-18h] BYREF
 
-  v12 = 0LL;
+  v12.Ptr = 0LL;
   pidl = 0LL;
   ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                    *((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 26),
@@ -38,11 +38,11 @@ bool __fastcall ConflictItemElement::_ShowContextMenu(ConflictItemElement *this)
   if ( ParentAndChildIDListFromItem >= 0 )
   {
     v9 = 0LL;
-    v3 = v12;
-    v4 = *(__int64 (__fastcall **)(__int64, __int64, __int64, LPITEMIDLIST *, GUID *, _QWORD, struct IUnknown **))(*(_QWORD *)v12 + 80LL);
+    Ptr = v12.Ptr;
+    v4 = *(__int64 (__fastcall **)(ULONGLONG, __int64, __int64, LPITEMIDLIST *, GUID *, _QWORD, struct IUnknown **))(*(_QWORD *)v12.Ptr + 80LL);
     TopLevelHWND = ConflictItemElement::_GetTopLevelHWND(this);
     ParentAndChildIDListFromItem = v4(
-                                     v3,
+                                     Ptr,
                                      TopLevelHWND,
                                      1LL,
                                      &pidl,
@@ -71,6 +71,6 @@ bool __fastcall ConflictItemElement::_ShowContextMenu(ConflictItemElement *this)
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v9);
   }
   ++*(_DWORD *)(*((_QWORD *)this + 27) + 44LL);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v12);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v12);
   return ParentAndChildIDListFromItem >= 0;
 }

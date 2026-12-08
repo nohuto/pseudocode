@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v2; // r8
   __int64 v3; // r9
 
-  if ( !InlineIsEqualGUID(a2, &GUID_7f73be3f_fb79_493c_a6c7_7ee14e245841) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_7f73be3f_fb79_493c_a6c7_7ee14e245841) )
   {
     return 2147500034LL;
   }

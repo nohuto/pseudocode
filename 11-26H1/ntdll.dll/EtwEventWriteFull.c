@@ -17,7 +17,7 @@ ULONG EtwEventWriteFull(
 {
   return EtwpEventWriteFull(
            RegHandle,
-           (__int64)EventDescriptor,
+           (EVENT_DESCRIPTOR *)EventDescriptor,
            0LL,
            0,
            EventProperty,

@@ -25,7 +25,7 @@
 _BOOL8 __fastcall xxxMNStartMenu(__int64 a1, __int64 a2, int a3)
 {
   _DWORD **v6; // rax
-  struct tagWND *v7; // rsi
+  unsigned __int64 *v7; // rsi
   unsigned int v8; // ecx
   struct tagMENU *InitMenuParam; // rax
   __int64 v10; // rdx
@@ -68,18 +68,18 @@ _BOOL8 __fastcall xxxMNStartMenu(__int64 a1, __int64 a2, int a3)
   {
     goto LABEL_6;
   }
-  v7 = *(struct tagWND **)(**(_QWORD **)a1 + 8LL);
+  v7 = *(unsigned __int64 **)(**(_QWORD **)a1 + 8LL);
   ThreadLock((__int64)v7, (__int64)&v36);
   *(_DWORD *)(a2 + 8) |= 1u;
   *(_DWORD *)(a2 + 20) = a3;
   v8 = *(_DWORD *)(a2 + 8) & 0xFFFFFFBF | (_GetKeyState(1) < 0 ? 0x40 : 0);
   *(_DWORD *)(a2 + 8) = v8 ^ ((unsigned __int8)v8 ^ (unsigned __int8)(v8 >> 3)) & 8;
   xxxMNSetCapture(a1, a2);
-  xxxSendMessage(v7, 32LL, *(_QWORD *)v7);
+  xxxSendMessage(v7, 0x20u, *v7, (__int128 *)2);
   if ( (***(_DWORD ***)a1 & 1) != 0 )
   {
     v38 = 0;
-    InitMenuParam = xxxGetInitMenuParam(v7, &v38);
+    InitMenuParam = xxxGetInitMenuParam((struct tagWND *)v7, &v38);
     v32 = 0LL;
     SmartObjStackRefBase<tagMENU>::operator=(v31, (__int64)InitMenuParam);
     if ( SmartObjStackRef<tagMENU>::operator==((__int64)v31) )
@@ -95,7 +95,7 @@ LABEL_6:
     ***(_DWORD ***)a1 = (v38 != 0 ? 4 : 0) | ***(_DWORD ***)a1 & 0xFFFFFFFB;
     if ( !v38 )
     {
-      SysMenu = xxxGetSysMenu(v7, 0);
+      SysMenu = xxxGetSysMenu((struct tagWND *)v7, 0);
       v32 = 0LL;
       SmartObjStackRefBase<tagMENU>::operator=(v31, SysMenu);
       LockPopupMenu(a1, (__int64 *)(**(_QWORD **)a1 + 48LL), (__int64)v31);
@@ -106,7 +106,7 @@ LABEL_6:
   {
     if ( (***(_DWORD ***)a1 & 8) != 0 && (***(_DWORD ***)a1 & 4) != 0 )
     {
-      v15 = xxxGetInitMenuParam(v7, 0LL);
+      v15 = xxxGetInitMenuParam((struct tagWND *)v7, 0LL);
     }
     else
     {
@@ -127,7 +127,7 @@ LABEL_6:
       }
       v16 = *v17;
     }
-    xxxSendMessage(v7, 278LL, v16);
+    xxxSendMessage(v7, 0x116u, v16, 0LL);
   }
   if ( (***(_DWORD ***)a1 & 8) == 0 )
   {
@@ -183,7 +183,7 @@ LABEL_27:
   {
     v26 = (***(_DWORD ***)a1 & 1) != 0 ? 0xFFFFFFFD : 0;
   }
-  xxxWindowEvent(4u, v7, v26, 0, 0);
+  xxxWindowEvent(4u, (struct tagWND *)v7, v26, 0, 0);
   ThreadUnlock1(v28, v27, v29);
   v30 = (***(_DWORD ***)a1 & 0x8000) == 0;
   SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v31);

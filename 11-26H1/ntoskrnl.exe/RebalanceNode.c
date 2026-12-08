@@ -9,9 +9,9 @@
  *     PromoteNode
  */
 
-__int64 __fastcall RebalanceNode(__int64 a1)
+__int64 __fastcall RebalanceNode(_RTL_BALANCED_LINKS *a1)
 {
-  int v1; // r9d
+  int Balance; // r9d
   __int64 v2; // rax
   __int64 v3; // rdi
   __int64 v4; // r10
@@ -27,25 +27,25 @@ __int64 __fastcall RebalanceNode(__int64 a1)
   char v14; // r9
   __int64 v15; // r10
 
-  v1 = *(char *)(a1 + 24);
+  Balance = a1->Balance;
   v2 = 16LL;
   v3 = 8LL;
-  if ( (_BYTE)v1 != 1 )
+  if ( (_BYTE)Balance != 1 )
   {
     v2 = 8LL;
   }
-  v4 = *(_QWORD *)(v2 + a1);
-  if ( *(_BYTE *)(v4 + 24) == (_BYTE)v1 )
+  v4 = *(__int64 *)((char *)&a1->Parent + v2);
+  if ( *(_BYTE *)(v4 + 24) == (_BYTE)Balance )
   {
     PromoteNode((__int64 **)v4);
     *(_BYTE *)(v5 + 24) = 0;
     *(_BYTE *)(v6 + 24) = 0;
     return 0LL;
   }
-  v8 = -v1;
-  if ( *(char *)(v4 + 24) == -v1 )
+  v8 = -Balance;
+  if ( *(char *)(v4 + 24) == -Balance )
   {
-    if ( (_BYTE)v1 != 1 )
+    if ( (_BYTE)Balance != 1 )
     {
       v3 = 16LL;
     }

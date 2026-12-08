@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
         RTL_SRWLOCK *a1,
         struct IUnknown *a2)
 {
-  RTL_SRWLOCK v4; // rax
+  PVOID Ptr; // rax
   struct IUnknown **v5; // rcx
   __int64 v6; // r14
   RTL_SRWLOCK *v7; // r14
@@ -34,7 +34,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
 
   v16 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&SRWLock, a1 + 2);
-  v4.Ptr = a1->Ptr;
+  Ptr = a1->Ptr;
   if ( !a1->Ptr )
   {
     if ( SRWLock )
@@ -43,8 +43,8 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
     }
     return 0LL;
   }
-  v5 = (struct IUnknown **)*((_QWORD *)v4.Ptr + 2);
-  v6 = *((_QWORD *)v4.Ptr + 3) - (_QWORD)v5;
+  v5 = (struct IUnknown **)*((_QWORD *)Ptr + 2);
+  v6 = *((_QWORD *)Ptr + 3) - (_QWORD)v5;
   v14 = 0LL;
   v7 = (RTL_SRWLOCK *)((v6 >> 3) - 1);
   v13[0] = v7;
@@ -69,10 +69,10 @@ LABEL_23:
     }
 LABEL_21:
     Microsoft::WRL::Wrappers::SRWLock::LockExclusive(v13, a1 + 1);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, (char *)a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, a1);
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
       (volatile signed __int32 **)a1,
-      (char *)&v14);
+      (RTL_SRWLOCK *)&v14);
     if ( v13[0] )
     {
       ReleaseSRWLockExclusive(v13[0]);

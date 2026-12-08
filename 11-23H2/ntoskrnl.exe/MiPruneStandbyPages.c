@@ -55,7 +55,7 @@ void __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned int a3
   ULONG_PTR v39; // [rsp+20h] [rbp-68h]
   ULONG_PTR v40; // [rsp+28h] [rbp-60h]
   __int64 v41; // [rsp+28h] [rbp-60h]
-  __int128 v42; // [rsp+30h] [rbp-58h] BYREF
+  LIST_ENTRY v42; // [rsp+30h] [rbp-58h] BYREF
   int v43; // [rsp+90h] [rbp+8h]
   int v44; // [rsp+98h] [rbp+10h]
 
@@ -83,11 +83,11 @@ void __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned int a3
         v15 = v14 * MiNodeFreeZeroPages(v13, v8, 4096);
         if ( v15 > 0x10000 )
         {
-          MiInitializePageColorBase(0LL, v12 + 1, (__int64)&v42);
+          MiInitializePageColorBase(0LL, v12 + 1, &v42);
           for ( i = v15 - 0x10000; i; --i )
           {
-            v17 = _InterlockedExchangeAdd((volatile signed __int32 *)v42, 1u);
-            Page = MiGetPage(a1, DWORD2(v42) & (unsigned int)v17 | HIDWORD(v42), 64);
+            v17 = _InterlockedExchangeAdd((volatile signed __int32 *)v42.Flink, 1u);
+            Page = MiGetPage(a1, (__int64)v42.Blink & v17 | HIDWORD(v42.Blink), 64);
             v40 = Page;
             if ( Page != -1LL )
             {

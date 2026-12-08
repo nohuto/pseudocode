@@ -12,7 +12,7 @@ __int64 __fastcall CClassicWindow::Reinitialize(__int64 a1, __int64 a2, __int64 
   __int64 result; // rax
 
   Microsoft::WRL::ComPtr<IClassicWindow>::operator=((__int64 *)(a1 + 64), a2);
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)(a1 + 24), a3);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)(a1 + 24), a3);
   result = 0LL;
   *(_DWORD *)(a1 + 72) = a4;
   return result;

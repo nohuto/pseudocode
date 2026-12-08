@@ -13,7 +13,7 @@
 
 struct DEVICEINFO *__fastcall CBaseInput::FindDeviceInfo(CBaseInput *this, char *a2, int a3)
 {
-  __int64 v6; // r15
+  struct DEVICEINFO *v6; // r15
   char v7; // di
   char v8; // dl
   char v9; // r8
@@ -117,7 +117,7 @@ struct DEVICEINFO *__fastcall CBaseInput::FindDeviceInfo(CBaseInput *this, char 
       {
         if ( (char *)i == v11 )
         {
-          v6 = i;
+          v6 = (struct DEVICEINFO *)i;
           break;
         }
       }
@@ -147,6 +147,6 @@ struct DEVICEINFO *__fastcall CBaseInput::FindDeviceInfo(CBaseInput *this, char 
         0x14u,
         &WPP_6e321a902f9d36eb099a581dd6c4de5f_Traceguids);
     }
-    return (struct DEVICEINFO *)v6;
+    return v6;
   }
 }

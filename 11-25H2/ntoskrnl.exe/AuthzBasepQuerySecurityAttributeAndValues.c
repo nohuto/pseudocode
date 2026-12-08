@@ -40,22 +40,13 @@ __int64 __fastcall AuthzBasepQuerySecurityAttributeAndValues(__int64 a1)
     return AuthzBasepQuerySystemSecurityAttributeAndValues(a1);
   }
   v2 = *(_QWORD *)(a1 + 56);
-  if ( v2 )
+  if ( !v2 )
   {
-    v14 = **(char ***)(a1 + 64);
-    if ( v14 == (char *)(v2 + 72) )
+    v3 = *(_QWORD *)(a1 + 8);
+    if ( !v3 )
     {
-      return 2147483674LL;
+      return 3221226021LL;
     }
-LABEL_19:
-    *(_QWORD *)(a1 + 48) = v14 + 40;
-    result = 0LL;
-    *(_QWORD *)(a1 + 64) = v14;
-    return result;
-  }
-  v3 = *(_QWORD *)(a1 + 8);
-  if ( v3 )
-  {
     v4 = *(const void ***)(v3 + 8);
     v5 = 0LL;
     v6 = 0;
@@ -66,7 +57,7 @@ LABEL_19:
       v12 = (const UNICODE_STRING *)(a1 + 16);
       if ( KeGetCurrentIrql() >= 2u )
       {
-        v13 = AuthzBasepEqualUnicodeStringCaseSensitive(v11, (__int64)v12);
+        v13 = AuthzBasepEqualUnicodeStringCaseSensitive(v11, v12);
       }
       else
       {
@@ -74,7 +65,7 @@ LABEL_19:
       }
       if ( v13 )
       {
-LABEL_21:
+LABEL_20:
         v6 = 1;
         goto LABEL_9;
       }
@@ -87,7 +78,7 @@ LABEL_21:
       v5 = (const void **)(v7 - 2);
       if ( (v7[5] & 1) == 0 && AuthzBasepEqualUnicodeString(v5 + 4, (const UNICODE_STRING *)(a1 + 16)) )
       {
-        goto LABEL_21;
+        goto LABEL_20;
       }
       v7 = (__int64 *)*v7;
     }
@@ -97,15 +88,25 @@ LABEL_9:
     {
       v9 = v5;
     }
-    if ( v9 )
+    if ( !v9 )
     {
-      v14 = (char *)v9[9];
-      *(_DWORD *)(a1 + 40) = *((_DWORD *)v9 + 15);
-      *(_WORD *)(a1 + 32) = *((_WORD *)v9 + 24);
-      *(_DWORD *)(a1 + 36) = *((_DWORD *)v9 + 13);
-      *(_QWORD *)(a1 + 56) = v9;
-      goto LABEL_19;
+      return 3221226021LL;
     }
+    v14 = (char *)v9[9];
+    *(_DWORD *)(a1 + 40) = *((_DWORD *)v9 + 15);
+    *(_WORD *)(a1 + 32) = *((_WORD *)v9 + 24);
+    *(_DWORD *)(a1 + 36) = *((_DWORD *)v9 + 13);
+    *(_QWORD *)(a1 + 56) = v9;
+    goto LABEL_18;
   }
-  return 3221226021LL;
+  v14 = **(char ***)(a1 + 64);
+  if ( v14 != (char *)(v2 + 72) )
+  {
+LABEL_18:
+    *(_QWORD *)(a1 + 48) = v14 + 40;
+    result = 0LL;
+    *(_QWORD *)(a1 + 64) = v14;
+    return result;
+  }
+  return 2147483674LL;
 }

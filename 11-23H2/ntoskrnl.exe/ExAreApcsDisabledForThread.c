@@ -6,7 +6,7 @@
  *     <none>
  */
 
-bool __fastcall ExAreApcsDisabledForThread(char a1, __int64 a2)
+bool __fastcall ExAreApcsDisabledForThread(char a1, struct _KTHREAD *a2)
 {
-  return a1 || (*(_DWORD *)(a2 + 116) & 0x400) != 0 || *(_DWORD *)(a2 + 484) != 0;
+  return a1 || (a2->MiscFlags & 0x400) != 0 || a2->WaitBlock[3].SpareLong != 0;
 }

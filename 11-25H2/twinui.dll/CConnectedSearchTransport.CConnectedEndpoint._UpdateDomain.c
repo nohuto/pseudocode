@@ -27,92 +27,88 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::_UpdateDomain(
   unsigned __int16 *v13; // [rsp+30h] [rbp-89h] BYREF
   __int64 v14; // [rsp+38h] [rbp-81h]
   __int64 v15; // [rsp+40h] [rbp-79h]
-  unsigned __int16 *v16; // [rsp+48h] [rbp-71h] BYREF
-  __int64 v17; // [rsp+50h] [rbp-69h]
-  __int64 v18; // [rsp+58h] [rbp-61h]
-  unsigned __int16 *v19; // [rsp+60h] [rbp-59h] BYREF
-  __int64 v20; // [rsp+68h] [rbp-51h]
-  __int64 v21; // [rsp+70h] [rbp-49h]
-  const WCHAR *v22; // [rsp+78h] [rbp-41h] BYREF
-  __int64 v23; // [rsp+80h] [rbp-39h]
-  __int64 v24; // [rsp+88h] [rbp-31h]
-  unsigned __int16 *v25; // [rsp+90h] [rbp-29h] BYREF
-  __int64 v26; // [rsp+98h] [rbp-21h]
-  __int64 v27; // [rsp+A0h] [rbp-19h]
-  unsigned __int16 *v28; // [rsp+A8h] [rbp-11h] BYREF
-  __int64 v29; // [rsp+B0h] [rbp-9h]
-  __int64 v30; // [rsp+B8h] [rbp-1h]
-  LPVOID v31[10]; // [rsp+C0h] [rbp+7h] BYREF
-  RTL_SRWLOCK *v32; // [rsp+120h] [rbp+67h] BYREF
-  unsigned int v33; // [rsp+130h] [rbp+77h] BYREF
+  HSTRING_HEADER v16; // [rsp+48h] [rbp-71h] BYREF
+  unsigned __int16 *v17; // [rsp+60h] [rbp-59h] BYREF
+  __int64 v18; // [rsp+68h] [rbp-51h]
+  __int64 v19; // [rsp+70h] [rbp-49h]
+  const WCHAR *v20; // [rsp+78h] [rbp-41h] BYREF
+  __int64 v21; // [rsp+80h] [rbp-39h]
+  __int64 v22; // [rsp+88h] [rbp-31h]
+  unsigned __int16 *v23; // [rsp+90h] [rbp-29h] BYREF
+  __int64 v24; // [rsp+98h] [rbp-21h]
+  __int64 v25; // [rsp+A0h] [rbp-19h]
+  unsigned __int16 *v26; // [rsp+A8h] [rbp-11h] BYREF
+  __int64 v27; // [rsp+B0h] [rbp-9h]
+  __int64 v28; // [rsp+B8h] [rbp-1h]
+  LPVOID v29[10]; // [rsp+C0h] [rbp+7h] BYREF
+  RTL_SRWLOCK *v30; // [rsp+120h] [rbp+67h] BYREF
+  unsigned int v31; // [rsp+130h] [rbp+77h] BYREF
 
   *a3 = 0LL;
+  v20 = 0LL;
+  v21 = 0LL;
   v22 = 0LL;
-  v23 = 0LL;
-  v24 = 0LL;
   v6 = 0LL;
   UrlParts = -2147023728;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v32, (RTL_SRWLOCK *)this + 4);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v30, (RTL_SRWLOCK *)this + 4);
   v8 = (_WORD *)*((_QWORD *)this + 17);
   if ( v8 && *v8 )
   {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
-    v23 = -1LL;
-    v24 = -1LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
+    v21 = -1LL;
+    v22 = -1LL;
     v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 17,
-           &v22);
-    v6 = v22;
+           (RTL_SRWLOCK *)this + 17,
+           &v20);
+    v6 = v20;
     UrlParts = v9;
   }
-  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v32);
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v30);
   if ( UrlParts >= 0 )
   {
     v13 = 0LL;
     v14 = 0LL;
     v15 = 0LL;
+    v26 = 0LL;
+    v27 = 0LL;
     v28 = 0LL;
-    v29 = 0LL;
-    v30 = 0LL;
-    LODWORD(v32) = 0;
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v28);
-    v29 = -1LL;
-    v30 = -1LL;
+    LODWORD(v30) = 0;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v26);
+    v27 = -1LL;
+    v28 = -1LL;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
     v14 = -1LL;
     v15 = -1LL;
-    UrlParts = CConnectedSearchTransport::CConnectedEndpoint::s_GetUrlParts(a2, (unsigned int *)&v32, &v13, &v28);
+    UrlParts = CConnectedSearchTransport::CConnectedEndpoint::s_GetUrlParts(a2, (unsigned int *)&v30, &v13, &v26);
     if ( UrlParts >= 0 )
     {
+      v17 = 0LL;
+      v18 = 0LL;
       v19 = 0LL;
-      v20 = 0LL;
-      v21 = 0LL;
+      v23 = 0LL;
+      v24 = 0LL;
       v25 = 0LL;
-      v26 = 0LL;
-      v27 = 0LL;
-      v33 = 0;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v25);
-      v26 = -1LL;
-      v27 = -1LL;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
-      v20 = -1LL;
-      v21 = -1LL;
-      UrlParts = CConnectedSearchTransport::CConnectedEndpoint::s_GetUrlParts(v6, &v33, &v19, &v25);
+      v31 = 0;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v23);
+      v24 = -1LL;
+      v25 = -1LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v17);
+      v18 = -1LL;
+      v19 = -1LL;
+      UrlParts = CConnectedSearchTransport::CConnectedEndpoint::s_GetUrlParts(v6, &v31, &v17, &v23);
       if ( UrlParts >= 0 )
       {
-        memset(v31, 0, 24);
+        memset(v29, 0, 24);
         UrlParts = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                     v31,
+                     v29,
                      (__int64)a2,
                      0xFFFFFFFFFFFFFFFFuLL);
         if ( UrlParts >= 0 )
         {
           Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(&v13);
           v11 = L"http://";
-          v16 = 0LL;
-          v17 = 0LL;
-          v18 = 0LL;
-          if ( v33 != 2 )
+          memset(&v16, 0, sizeof(v16));
+          if ( v31 != 2 )
           {
             v11 = L"https://";
           }
@@ -120,25 +116,23 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::_UpdateDomain(
                        &v16,
                        L"%s%s%s",
                        v11,
-                       v19,
-                       (char *)v31[0] + 2 * v10 + 2 * v14);
+                       v17,
+                       (char *)v29[0] + 2 * v10 + 2 * v14);
           if ( UrlParts >= 0 )
           {
-            *a3 = v16;
-            v16 = 0LL;
-            v18 = 0LL;
-            v17 = 0LL;
+            *a3 = (unsigned __int16 *)v16.Reserved.Reserved1;
+            memset(&v16, 0, sizeof(v16));
           }
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v31);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v29);
       }
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v25);
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v23);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v17);
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v28);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v26);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
   return (unsigned int)UrlParts;
 }

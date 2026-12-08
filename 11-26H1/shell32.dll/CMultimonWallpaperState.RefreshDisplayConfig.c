@@ -29,7 +29,7 @@
 __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpaperState *this, bool *a2)
 {
   bool *v2; // r14
-  _DWORD *v4; // rax
+  HDPA v4; // rax
   LONG DisplayConfigBufferSizes; // eax
   signed int v6; // edi
   SIZE_T v7; // rax
@@ -136,11 +136,11 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
     *a2 = 0;
   }
   memset_0(&dwData, 0, 0x40uLL);
-  v4 = *(_DWORD **)this;
+  v4 = *(HDPA *)this;
   dwData = (LPARAM)this;
   if ( v4 )
   {
-    LODWORD(v4) = *v4;
+    LODWORD(v4) = *(_DWORD *)v4;
   }
   v89 = (int)v4;
   v90 = (int)v4;
@@ -467,7 +467,11 @@ LABEL_55:
       v19 = v83;
     }
   }
-  if ( EnumDisplayMonitors(0LL, 0LL, CMultimonWallpaperState::s_RefreshDisplayMonitorEnumProc, (LPARAM)&dwData) )
+  if ( EnumDisplayMonitors(
+         0LL,
+         0LL,
+         (MONITORENUMPROC)CMultimonWallpaperState::s_RefreshDisplayMonitorEnumProc,
+         (LPARAM)&dwData) )
   {
     v6 = 0;
   }
@@ -477,7 +481,10 @@ LABEL_103:
 LABEL_104:
   if ( *(_QWORD *)this )
   {
-    DPA_Sort(*(HDPA *)this, CMultimonWallpaperState::CMultimonWallpaperEntry::s_MultimonWallpaperEntrySort, 0LL);
+    DPA_Sort(
+      *(HDPA *)this,
+      (PFNDACOMPARE)CMultimonWallpaperState::CMultimonWallpaperEntry::s_MultimonWallpaperEntrySort,
+      0LL);
   }
   CMultimonWallpaperState::CMultimonSpanLayout::AttachVisibleRegion((CMultimonWallpaperState *)((char *)this + 8), &v91);
   v59 = v93;

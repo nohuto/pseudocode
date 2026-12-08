@@ -146,7 +146,7 @@ LABEL_15:
       DisableAllPrivileges,
       PrivilegeCount,
       (unsigned int *)P,
-      (__int64)v12,
+      v12,
       (int *)&v26,
       &v28,
       &v32);
@@ -170,7 +170,7 @@ LABEL_15:
               DisableAllPrivileges,
               PrivilegeCount,
               v17,
-              (__int64)v12,
+              v12,
               (int *)&v26,
               &v28,
               &v32);

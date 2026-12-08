@@ -18,7 +18,7 @@ __int64 __fastcall DMMVIDPNTARGET::SetCofuncModeSet(
   __int64 v6; // rdx
   __int64 result; // rax
   __int64 v8; // rax
-  __int64 v9; // r11
+  struct DMMVIDPNTARGETMODESET *v9; // r11
   __int64 v10; // rdi
   __int64 v11; // r11
   _QWORD *v12; // rdx
@@ -53,10 +53,10 @@ __int64 __fastcall DMMVIDPNTARGET::SetCofuncModeSet(
   *(_BYTE *)(*v5 + 136) = 0;
   if ( *(_DWORD *)(*v5 + 96) > 1u )
   {
-    v9 = (__int64)this[15];
+    v9 = this[15];
     v10 = *v5;
     if ( !DoublyLinkedList<DMMVIDPNTARGETMODESET,DoubleLinkedListElementDeleter<DMMVIDPNTARGETMODESET>>::ContainsByReference(
-            v9,
+            (__int64)v9,
             *v5) )
     {
       v12 = *(_QWORD **)(v11 + 24);

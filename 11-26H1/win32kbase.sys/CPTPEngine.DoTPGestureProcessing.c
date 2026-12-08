@@ -43,7 +43,7 @@ void __fastcall CPTPEngine::DoTPGestureProcessing(struct tagPOINT *this, struct 
   __int64 v26; // rdx
   LONG v27; // ecx
   LONG v28; // eax
-  BOOL v29; // esi
+  _BOOL8 v29; // rsi
   int v30; // r12d
   unsigned int v31; // r14d
   unsigned int v32; // r13d
@@ -53,9 +53,9 @@ void __fastcall CPTPEngine::DoTPGestureProcessing(struct tagPOINT *this, struct 
   unsigned int v36; // ecx
   unsigned int v37; // eax
   int v38; // ecx
-  int v39; // r13d
+  LONG v39; // r13d
   bool v40; // cl
-  CPTPEngine *v41; // rcx
+  struct tagPOINT *v41; // rcx
   struct CContactState *v42; // r15
   int v43; // edx
   __int128 v44; // [rsp+20h] [rbp-40h]
@@ -216,7 +216,7 @@ LABEL_64:
   }
 LABEL_65:
   v28 = this[421].x;
-  v29 = this[390].x == 6;
+  LODWORD(v29) = this[390].x == 6;
   v30 = 0;
   v49 = 0;
   i = 0;
@@ -298,11 +298,11 @@ LABEL_86:
   }
   if ( v31 == 2 )
   {
-    v29 = 0;
+    LODWORD(v29) = 0;
     v39 = 3;
     goto LABEL_91;
   }
-  v29 = 1;
+  LODWORD(v29) = 1;
   if ( v31 < 2 )
   {
     goto LABEL_95;
@@ -314,11 +314,11 @@ LABEL_94:
   if ( v40 )
   {
 LABEL_95:
-    v41 = (CPTPEngine *)this;
+    v41 = this;
     goto LABEL_96;
   }
   v42 = CPTPEngine::FindOrAssignPrimary((CPTPEngine *)this, a2);
-  v41 = (CPTPEngine *)this;
+  v41 = this;
   if ( v42 )
   {
     CPTPEngine::SendMouseUpIfPending(this, (unsigned int *)&this[385].y);

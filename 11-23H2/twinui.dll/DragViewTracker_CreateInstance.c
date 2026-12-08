@@ -21,8 +21,8 @@ __int64 __fastcall DragViewTracker_CreateInstance(const struct _GUID *a1, void *
   DragViewTracker *v3; // rax
   DragViewTracker *v4; // rbx
   DragViewTracker *v5; // rdi
-  _DWORD *v6; // rcx
-  _DWORD *v7; // r9
+  GUID *v6; // rcx
+  GUID *v7; // r9
   const struct _GUID *v8; // rdx
   unsigned int v9; // ebx
   volatile int *v10; // rdx
@@ -74,7 +74,7 @@ __int64 __fastcall DragViewTracker_CreateInstance(const struct _GUID *a1, void *
         goto LABEL_7;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a2 + 8LL))(*a2);
   }
 LABEL_7:
   if ( (v9 & 0x80000000) != 0 )

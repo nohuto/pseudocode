@@ -19,7 +19,7 @@
 __int64 __fastcall CEnumThread::_EnumFolder(CEnumThread *this, IUnknown *a2, unsigned int *a3)
 {
   int v6; // ebp
-  HRESULT (__stdcall *QueryInterface)(IEnumIDList *, const IID *const, void **); // rbx
+  HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
   __int64 *v8; // rax
   unsigned int v9; // ebx
   int v10; // eax
@@ -46,8 +46,8 @@ __int64 __fastcall CEnumThread::_EnumFolder(CEnumThread *this, IUnknown *a2, uns
     && (*((_BYTE *)this + 120) & 0x40) != 0 )
   {
     v16.Ptr = 0LL;
-    QueryInterface = (HRESULT (__stdcall *)(IEnumIDList *, const IID *const, void **))a2->lpVtbl->QueryInterface;
-    v8 = wil::com_ptr_t<IPrivateEnumFlags,wil::err_exception_policy>::operator&((__int64 *)&v16);
+    QueryInterface = a2->lpVtbl->QueryInterface;
+    v8 = wil::com_ptr_t<IPrivateEnumFlags,wil::err_exception_policy>::operator&(&v16);
     if ( ((int (__fastcall *)(IUnknown *, GUID *, __int64 *))QueryInterface)(
            a2,
            &GUID_e9bf9a59_f3cd_45f1_ac65_5e2f179e8c91,

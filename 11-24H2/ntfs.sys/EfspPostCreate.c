@@ -22,7 +22,7 @@ __int64 __fastcall EfspPostCreate(
         _DEVICE_OBJECT *a1,
         _DEVICE_OBJECT *a2,
         _IRP *a3,
-        __int64 a4,
+        PIO_SECURITY_CONTEXT a4,
         void *a5,
         char a6,
         __int64 a7,
@@ -50,7 +50,7 @@ __int64 __fastcall EfspPostCreate(
   unsigned __int8 v28; // [rsp+50h] [rbp-118h]
   char v29[3]; // [rsp+51h] [rbp-117h] BYREF
   int v30; // [rsp+54h] [rbp-114h] BYREF
-  __int64 v31; // [rsp+58h] [rbp-110h] BYREF
+  _IO_SECURITY_CONTEXT *v31; // [rsp+58h] [rbp-110h] BYREF
   __int64 v32; // [rsp+60h] [rbp-108h]
   void ***v33; // [rsp+68h] [rbp-100h]
   __int64 v34; // [rsp+70h] [rbp-F8h]
@@ -72,7 +72,7 @@ __int64 __fastcall EfspPostCreate(
   __int64 v50; // [rsp+F0h] [rbp-78h]
   __int128 v51; // [rsp+F8h] [rbp-70h] BYREF
   _EVENT_DATA_DESCRIPTOR v52; // [rsp+108h] [rbp-60h] BYREF
-  __int64 *v53; // [rsp+128h] [rbp-40h]
+  _IO_SECURITY_CONTEXT **v53; // [rsp+128h] [rbp-40h]
   int v54; // [rsp+130h] [rbp-38h]
   int v55; // [rsp+134h] [rbp-34h]
 
@@ -119,7 +119,7 @@ LABEL_12:
     v20 = *(_DWORD *)a15 & 0xBFFFFFFF;
     *(_DWORD *)a15 = v20;
     v21 = v20;
-    if ( (*(_DWORD *)(*(_QWORD *)(a4 + 8) + 20LL) & 0x27) == 0 && (v20 & 0x80000003) == 0x80000000 )
+    if ( (a4->AccessState->PreviouslyGrantedAccess & 0x27) == 0 && (v20 & 0x80000003) == 0x80000000 )
     {
       if ( v16 )
       {

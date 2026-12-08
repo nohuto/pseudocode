@@ -33,7 +33,7 @@ void __fastcall ElementDragData::FinishDrag(__int64 a1, unsigned int a2)
   __int64 v12; // [rsp+20h] [rbp-49h] BYREF
   unsigned int v13; // [rsp+28h] [rbp-41h]
   __m128i v14; // [rsp+30h] [rbp-39h] BYREF
-  __int64 v15[2]; // [rsp+40h] [rbp-29h] BYREF
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+40h] [rbp-29h] BYREF
   _BYTE v16[112]; // [rsp+50h] [rbp-19h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
   __int64 v18; // [rsp+D0h] [rbp+67h] BYREF
@@ -46,7 +46,7 @@ void __fastcall ElementDragData::FinishDrag(__int64 a1, unsigned int a2)
     (__int64)v16);
   v18 = *(_QWORD *)(a1 + 16);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v18);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v15, &v18, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v15, &v18, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
   v4 = 0;
   if ( a2 != -1 )
@@ -117,6 +117,6 @@ LABEL_14:
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v15);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v15);
   wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)v16);
 }

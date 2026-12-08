@@ -48,7 +48,7 @@ __int64 __fastcall TemplateDownloadHelpers::GetFilePathForDownloadedTemplate(
       DownloadedDirectoryPath = StringCchCatW(pszPathOut, 260LL, L".dll");
       if ( DownloadedDirectoryPath >= 0 )
       {
-        DownloadedDirectoryPath = _AllocString<CTCoAllocPolicy>(v8, v7, pszPathOut, a2);
+        DownloadedDirectoryPath = _AllocString<CTCoAllocPolicy>(v8, v7, pszPathOut, (HSTRING_HEADER *)a2);
       }
     }
   }

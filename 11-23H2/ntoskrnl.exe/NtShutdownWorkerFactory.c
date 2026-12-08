@@ -54,7 +54,7 @@ NTSTATUS NtShutdownWorkerFactory(HANDLE WorkerFactoryHandle, volatile LONG *Pend
     _InterlockedExchangeAdd(PendingWorkerCount, v5->Count);
     KeAcquireInStackQueuedSpinLock(*((PKSPIN_LOCK *)Object + 2), &LockHandle);
     LODWORD(v5->Count) = 0;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

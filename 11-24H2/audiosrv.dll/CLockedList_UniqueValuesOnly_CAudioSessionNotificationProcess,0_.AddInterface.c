@@ -53,7 +53,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess
       if ( v9 == lpCriticalSection[1].OwningThread )
       {
         std::vector<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess,0>::LockedListEntry>>::_Emplace_reallocate<CAudioSessionNotificationProcess &,int>(
-          (__int64)&lpCriticalSection[1],
+          lpCriticalSection + 1,
           v9,
           a2,
           (int *)&v15);
@@ -86,7 +86,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess
     v15 = wil::details::in1diag3::Return_CaughtException(
             retaddr,
             (void *)0x85,
-            (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+            (__int64)"avcore\\audiocore\\Include\\LockedList.h",
             v10);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v16);
     return v15;

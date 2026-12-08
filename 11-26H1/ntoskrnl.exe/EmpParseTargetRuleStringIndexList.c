@@ -27,8 +27,8 @@ bool __fastcall EmpParseTargetRuleStringIndexList(
   bool v14; // zf
   unsigned __int64 v15; // r12
   char *v16; // r14
-  unsigned __int64 v17; // rbp
-  unsigned __int64 v18; // rsi
+  char *v17; // rbp
+  char *v18; // rsi
   char *Pool2; // rax
   __int64 v20; // r9
   char *v21; // r15
@@ -117,8 +117,8 @@ LABEL_58:
         v13 = v32;
         a4 = v37;
       }
-      v17 = a2 - v16;
-      v18 = a2 - v16 + 1;
+      v17 = (char *)(a2 - v16);
+      v18 = (char *)(a2 - v16 + 1);
       if ( a2 - v16 == -1 )
       {
         v10 = v35;
@@ -129,11 +129,11 @@ LABEL_58:
       {
         Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, a2 - v16 + 1, 'tiME');
         v21 = Pool2;
-        if ( !Pool2 || v18 > 0x7FFFFFFF )
+        if ( !Pool2 || (unsigned __int64)v18 > 0x7FFFFFFF )
         {
           goto LABEL_27;
         }
-        if ( v17 > 0x7FFFFFFE )
+        if ( (unsigned __int64)v17 > 0x7FFFFFFE )
         {
           *Pool2 = 0;
 LABEL_27:

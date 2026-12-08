@@ -26,7 +26,7 @@ HRESULT __fastcall TemplateDownloadHelpers::GetSystemDirectoryPath(
     result = PathCchCombine(pszPathOut, 0x104uLL, Buffer, L"SystemResources\\Windows.UI.Search\\XAMLTemplates");
     if ( result >= 0 )
     {
-      return _AllocString<CTCoAllocPolicy>(v5, v4, pszPathOut, this);
+      return _AllocString<CTCoAllocPolicy>(v5, v4, pszPathOut, (HSTRING_HEADER *)this);
     }
   }
   return result;

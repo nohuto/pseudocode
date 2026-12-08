@@ -123,7 +123,7 @@ LABEL_13:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v32);
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v15 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 320, &v32);
+    v15 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 40, &v32);
     v16 = IUnknown_QueryService(
             *v15,
             &GUID_ff62716a_0bd0_4105_a6ec_83b09d864267,
@@ -204,7 +204,7 @@ LABEL_13:
       {
         v30 = 0LL;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
-        v25 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 320, &v36);
+        v25 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 40, &v36);
         Service = IUnknown_QueryService(
                     *v25,
                     &GUID_ff62716a_0bd0_4105_a6ec_83b09d864267,

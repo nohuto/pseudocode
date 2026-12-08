@@ -44,23 +44,22 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
   unsigned __int8 CurrentIrql; // r14
   struct _KPRCB *CurrentPrcb; // rsi
   struct _KPRCB *v18; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   unsigned int v20; // ebp
   __int64 v21; // rcx
   unsigned __int8 v22; // al
   char v23; // al
   unsigned int v24; // edx
   int v25; // eax
-  unsigned __int32 v26; // eax
-  __int64 v27; // rdx
-  unsigned __int32 v28; // ett
-  unsigned __int8 v29[4]; // [rsp+40h] [rbp-78h] BYREF
-  int v30; // [rsp+44h] [rbp-74h] BYREF
-  int v31; // [rsp+48h] [rbp-70h] BYREF
-  __int64 v32[2]; // [rsp+50h] [rbp-68h] BYREF
+  signed __int32 v26; // eax
+  signed __int32 v27; // ett
+  unsigned __int8 v28[4]; // [rsp+40h] [rbp-78h] BYREF
+  int v29; // [rsp+44h] [rbp-74h] BYREF
+  int v30; // [rsp+48h] [rbp-70h] BYREF
+  __int64 v31[2]; // [rsp+50h] [rbp-68h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+60h] [rbp-58h] BYREF
-  int *v34; // [rsp+70h] [rbp-48h]
-  __int64 v35; // [rsp+78h] [rbp-40h]
+  int *v33; // [rsp+70h] [rbp-48h]
+  __int64 v34; // [rsp+78h] [rbp-40h]
   __int64 retaddr; // [rsp+B8h] [rbp+0h]
 
   v1 = *(_QWORD *)(BugCheckParameter1 + 1616);
@@ -88,7 +87,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
     _disable();
     KiUpdateTotalCyclesCurrentThread(CurrentPrcb, BugCheckParameter1, 0LL);
     v18 = KeGetCurrentPrcb();
-    SchedulerAssist = (unsigned __int32 *)v18->SchedulerAssist;
+    SchedulerAssist = (signed __int32 *)v18->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
@@ -96,14 +95,12 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
       do
       {
         v27 = v26;
-        LODWORD(v27) = v26 & 0xFFDFFFFF;
-        v28 = v26;
-        v26 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v26 & 0xFFDFFFFF, v26);
+        v26 = _InterlockedCompareExchange(SchedulerAssist, v26 & 0xFFDFFFFF, v26);
       }
-      while ( v28 != v26 );
+      while ( v27 != v26 );
       if ( (v26 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v18, v27, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick((__int64)v18);
       }
     }
     _enable();
@@ -141,7 +138,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
   {
     KiRaiseIrqlProcessIrqlFlags(v6, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v7 = 0;
     if ( _interlockedbittestandset(&PspThreadWorkOnBehalfLock, 0x1Fu) )
@@ -179,9 +176,9 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
   }
   else
   {
-    v29[0] = 0;
-    v32[0] = 0LL;
-    KiAcquireThreadLockRaiseToDpc(BugCheckParameter1, v29);
+    v28[0] = 0;
+    v31[0] = 0LL;
+    KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)BugCheckParameter1, v28);
     v14 = *(char *)(BugCheckParameter1 + 795);
     *(_BYTE *)(BugCheckParameter1 + 795) = 32;
     v15 = *(_BYTE *)(v14 + BugCheckParameter1 + 824);
@@ -197,17 +194,17 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
       *(_DWORD *)(BugCheckParameter1 + 856) = v24;
       if ( v24 < 1 << v14 && *(char *)(BugCheckParameter1 + 195) <= 31 )
       {
-        v25 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
+        v25 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
         if ( v25 < *(char *)(BugCheckParameter1 + 195) )
         {
-          KiSetPriorityThread(BugCheckParameter1, v32, v25);
+          KiSetPriorityThread((PKTHREAD)BugCheckParameter1, v31, v25);
         }
       }
     }
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-    KiProcessDeferredReadyList(KeGetCurrentPrcb(), v32, v29[0]);
+    KiProcessDeferredReadyList(KeGetCurrentPrcb(), v31, v28[0]);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     PspThreadWorkOnBehalfLock = 0;
   }
@@ -232,18 +229,18 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
       && (*(_QWORD *)(v21 + 112) & 0x8000000000002000uLL) != 0
       && (*(_QWORD *)(v21 + 120) & 0x8000000000002000uLL) == *(_QWORD *)(v21 + 120) )
     {
-      v30 = *(_DWORD *)(v1 + 1296);
+      v29 = *(_DWORD *)(v1 + 1296);
       *(_QWORD *)&UserData.Size = 4LL;
-      UserData.Ptr = (ULONGLONG)&v30;
-      v34 = &v31;
-      v31 = 0;
-      v35 = 4LL;
+      UserData.Ptr = (ULONGLONG)&v29;
+      v33 = &v30;
+      v30 = 0;
+      v34 = 4LL;
       EtwWriteEx(EtwpPsProvRegHandle, &ThreadWorkOnBehalfUpdate, 0LL, 1u, 0LL, 0LL, 2u, &UserData);
     }
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v1 - 48);
+    ObpPushStackInfo(v1 - 48, 0, 1u, 0x746E6F43u);
   }
   v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v1 - 48), 0xFFFFFFFFFFFFFFFFuLL);
   v11 = v10 <= 1;

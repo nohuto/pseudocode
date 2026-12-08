@@ -38,7 +38,7 @@ unsigned __int64 ExAllocateContiguousHeapPool(unsigned __int64 a1, unsigned __in
   __int64 v4; // rsi
   unsigned __int64 v5; // r14
   _OWORD *HeapBackend; // rax
-  __int64 v7; // rbx
+  unsigned __int64 v7; // rbx
   unsigned __int64 v8; // rdi
   __int64 v9; // r15
   unsigned __int64 v10; // rdx
@@ -91,21 +91,21 @@ unsigned __int64 ExAllocateContiguousHeapPool(unsigned __int64 a1, unsigned __in
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-18h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+C0h] [rbp+40h] BYREF
   unsigned __int64 v60; // [rsp+D8h] [rbp+58h] BYREF
-  va_list va; // [rsp+D8h] [rbp+58h]
-  __int64 v62; // [rsp+E0h] [rbp+60h] BYREF
-  va_list va1; // [rsp+E0h] [rbp+60h]
-  __int64 v64; // [rsp+E8h] [rbp+68h]
+  __int64 v61; // [rsp+E0h] [rbp+60h] BYREF
+  __int64 v62; // [rsp+E8h] [rbp+68h]
   va_list va2; // [rsp+F0h] [rbp+70h] BYREF
+  va_list va; // [rsp+D8h] [rbp+58h]
+  va_list va1; // [rsp+E0h] [rbp+60h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v60 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v61 = va_arg(va2, _QWORD);
   v62 = va_arg(va2, _QWORD);
-  v64 = va_arg(va2, _QWORD);
-  v3 = v62;
-  if ( (_DWORD)v62 == 0x80000000 )
+  v3 = v61;
+  if ( (_DWORD)v61 == 0x80000000 )
   {
     v3 = KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0];
   }
@@ -124,14 +124,14 @@ unsigned __int64 ExAllocateContiguousHeapPool(unsigned __int64 a1, unsigned __in
   v8 = (unsigned __int64)HeapBackend;
   if ( HeapBackend )
   {
-    v9 = (unsigned int)v64;
-    if ( !(unsigned int)ExpAddTagForBigPages((unsigned __int64)HeapBackend, v64, v5, 64, 0, 0) )
+    v9 = (unsigned int)v62;
+    if ( !(unsigned int)ExpAddTagForBigPages((unsigned __int64)HeapBackend, v62, v5, 64, 0, 0) )
     {
       v10 = v8;
       goto LABEL_11;
     }
     LODWORD(v54) = 0;
-    LOBYTE(v62) = 0;
+    LOBYTE(v61) = 0;
     LOBYTE(BugCheckParameter2) = 0;
     memset(&LockHandle, 0, sizeof(LockHandle));
     if ( (_DWORD)v9 == PoolHitTag )
@@ -145,7 +145,7 @@ unsigned __int64 ExAllocateContiguousHeapPool(unsigned __int64 a1, unsigned __in
       if ( (int)v11 >= 0 )
       {
         v12 = (__int16)v54;
-        if ( (_BYTE)v62 )
+        if ( (_BYTE)v61 )
         {
           v12 = (unsigned __int16)v54 | 8;
         }
@@ -168,9 +168,9 @@ LABEL_31:
       goto LABEL_32;
     }
     v17 = PoolTrackTableSize - 1;
-    LODWORD(v62) = ((40543 * v9) ^ ((unsigned __int64)(40543 * v9) >> 32)) & PoolTrackTableMask;
+    LODWORD(v61) = ((40543 * v9) ^ ((unsigned __int64)(40543 * v9) >> 32)) & PoolTrackTableMask;
     *(_QWORD *)&v57 = PoolTrackTableSize - 1;
-    v18 = v62;
+    v18 = v61;
     while ( 1 )
     {
       if ( !v16 )
@@ -199,7 +199,7 @@ LABEL_31:
             *(_DWORD *)v15 = v9;
           }
           KeReleaseInStackQueuedSpinLock(&LockHandle);
-          v18 = v62;
+          v18 = v61;
           v17 = v57;
           v13 = v56;
           goto LABEL_30;
@@ -221,7 +221,7 @@ LABEL_32:
           return v8;
         }
         BugCheckParameter3 = 0LL;
-        LODWORD(v62) = 0;
+        LODWORD(v61) = 0;
         v56 = 0LL;
         BugCheckParameter2 = 0LL;
         v57 = 0LL;
@@ -288,15 +288,15 @@ LABEL_42:
           v29 = MmDeterminePoolType(v8);
           ExpRemoveTagForBigPages(v8, v29, 1, (__int64 *)va1, &v56, &BugCheckParameter3, &BugCheckParameter2);
           v30 = (struct _KPROCESS *)BugCheckParameter2;
-          v31 = v62;
+          v31 = v61;
           v32 = BugCheckParameter3;
           v33 = v56;
           v34 = BugCheckParameter2 - 1;
-          LODWORD(BugCheckParameter2) = v62;
+          LODWORD(BugCheckParameter2) = v61;
           if ( v34 <= 0xFFFFFFFFFFFFFFFDuLL )
           {
-            ExpReturnPoolQuota(v30, BugCheckParameter3, v56, v62);
-            v31 = v62;
+            ExpReturnPoolQuota(v30, BugCheckParameter3, v56, v61);
+            v31 = v61;
           }
           v35 = v8;
           v56 = v8;
@@ -304,7 +304,7 @@ LABEL_42:
         ExpFreePoolChecks((__int64 *)v35, v31, v32, v33, v8);
         v40 = (unsigned int)PoolHitTag;
         LODWORD(v54) = 0;
-        LOBYTE(v62) = 0;
+        LOBYTE(v61) = 0;
         LOBYTE(v60) = 0;
         if ( (_DWORD)BugCheckParameter2 == PoolHitTag )
         {
@@ -319,7 +319,7 @@ LABEL_42:
             if ( (int)v40 >= 0 )
             {
               v41 = (__int16)v54;
-              if ( (_BYTE)v62 )
+              if ( (_BYTE)v61 )
               {
                 v41 = (unsigned __int16)v54 | 8;
               }
@@ -333,7 +333,7 @@ LABEL_42:
         v60 = v43;
         v44 = BugCheckParameter2;
         v45 = ((40543 * BugCheckParameter2) ^ ((40543 * (unsigned __int64)(unsigned int)BugCheckParameter2) >> 32)) & PoolTrackTableMask;
-        LODWORD(v62) = v45;
+        LODWORD(v61) = v45;
         while ( 1 )
         {
           v48 = v43 + 80LL * v45;
@@ -358,7 +358,7 @@ LABEL_42:
             }
             v43 = v60;
           }
-          if ( (v42 & (v45 + 1)) == (_DWORD)v62 )
+          if ( (v42 & (v45 + 1)) == (_DWORD)v61 )
           {
             ExpRemovePoolTrackerExpansion(v44, v32, v33 & 0xFFFB);
 LABEL_74:

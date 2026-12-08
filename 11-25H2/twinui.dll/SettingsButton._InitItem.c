@@ -18,8 +18,8 @@ __int64 __fastcall SettingsButton::_InitItem(
   __int64 result; // rax
 
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 46,
-    (__int64)a4);
+    (RTL_SRWLOCK *)this + 46,
+    (struct IWICBitmapSource *)a4);
   Microsoft::WRL::ComPtr<ICommandInvoker>::operator=((ICommandInvoker **)this + 47, (volatile signed __int32 *)a5);
   result = DUI_SetDescendentElementText(this, L"eSettingsButtonText", a2, 0LL);
   if ( (int)result >= 0 )

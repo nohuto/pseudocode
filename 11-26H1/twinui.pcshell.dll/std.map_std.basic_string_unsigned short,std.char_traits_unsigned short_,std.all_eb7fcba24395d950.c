@@ -28,7 +28,7 @@ __int64 __fastcall std::map<std::wstring,Microsoft::WRL::ComPtr<IAudioSessionMan
   __int64 v14; // [rsp+58h] [rbp-30h]
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    (__int64)a1,
+    (RTL_SRWLOCK *)a1,
     (const wchar_t **)&v13,
     a3);
   v6 = v14;
@@ -47,7 +47,7 @@ __int64 __fastcall std::map<std::wstring,Microsoft::WRL::ComPtr<IAudioSessionMan
       std::_Throw_tree_length_error();
     }
     v8 = *a1;
-    *(_QWORD *)&v11 = a1;
+    v11 = (unsigned __int64)a1;
     v9 = std::_Allocate<16,std::_Default_allocate_traits>(72LL);
     v12 = a3;
     ____0V__tuple___QEAV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___std__V__tuple___V_1__0A___Z_S___pair___CBV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__V__ComPtr_UIAudioSessionManager2___WRL_Microsoft___std__AEAA_AEAV__tuple___QEAV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___1_AEAV__tuple___V_1_U__integer_sequence__K_0A__1_U__integer_sequence__K_S_1__Z(

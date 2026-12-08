@@ -10,21 +10,21 @@
  */
 
 __int64 __fastcall ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::CreateNode(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 a2,
         unsigned int a3,
         int a4)
 {
-  if ( !*(_QWORD *)a1
+  if ( !a1->DebugInfo
     && !ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::InitHashTable(
-          (void **)a1,
-          *(_DWORD *)(a1 + 16),
+          (void **)&a1->DebugInfo,
+          (unsigned int)a1->OwningThread,
           1) )
   {
     ATL::AtlThrowImpl(-2147024882);
   }
   return ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::NewNode(
-           a1,
+           (__int64)a1,
            a2,
            a3,
            a4);

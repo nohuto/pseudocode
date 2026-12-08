@@ -11,7 +11,7 @@
 
 __int64 __fastcall NvmeControllerGetCurrentWriteCacheState(_SLIST_HEADER *SystemArgument2, char a2)
 {
-  __int64 v4; // rbx
+  _IRP *v4; // rbx
   unsigned int v5; // esi
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
   _IRP *v7; // rdx
@@ -21,7 +21,7 @@ __int64 __fastcall NvmeControllerGetCurrentWriteCacheState(_SLIST_HEADER *System
   if ( (*(_BYTE *)(SystemArgument2[37].Alignment + 525) & 1) != 0 )
   {
     ExtendedCommand = NvmeControllerGetExtendedCommand(SystemArgument2);
-    v4 = (__int64)ExtendedCommand;
+    v4 = (_IRP *)ExtendedCommand;
     if ( ExtendedCommand )
     {
       *(_DWORD *)(ExtendedCommand->QuadPart + 4256) |= 1u;

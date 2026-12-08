@@ -420,7 +420,7 @@ LABEL_59:
           LODWORD(v66) = 0;
           details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
             (__int64)&v79,
-            (__int64)v68);
+            (struct IObjectArray *)v68);
           details::ObjectArrayAdapterImpl<ISwitchItemInternal,Microsoft::WRL::ComPtr<ISwitchItemInternal>>::Iterator::Iterator(
             (__int64)&v82,
             (__int64)&v79,

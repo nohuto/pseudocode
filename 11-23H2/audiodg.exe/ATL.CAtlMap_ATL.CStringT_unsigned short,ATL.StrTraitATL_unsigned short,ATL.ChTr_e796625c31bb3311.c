@@ -24,7 +24,7 @@ void __fastcall ATL::CAtlMap<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsig
   {
     ATL::AtlThrowImpl(-2147467259);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(a2 + 1);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)a2 + 1);
   v4 = (volatile signed __int32 *)(*a2 - 24LL);
   if ( _InterlockedExchangeAdd(v4 + 4, 0xFFFFFFFF) <= 1 )
   {

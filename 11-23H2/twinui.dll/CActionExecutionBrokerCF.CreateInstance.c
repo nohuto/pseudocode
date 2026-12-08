@@ -26,7 +26,7 @@ __int64 __fastcall CActionExecutionBrokerCF::CreateInstance(
   IUnknown *v9; // r12
   __int64 *v10; // rbx
   __int64 v11; // rcx
-  _DWORD *v12; // rcx
+  GUID *v12; // rcx
   __int64 v14; // [rsp+20h] [rbp-10h] BYREF
   __int64 v15; // [rsp+28h] [rbp-8h] BYREF
   __int64 v16; // [rsp+68h] [rbp+38h] BYREF
@@ -90,7 +90,7 @@ __int64 __fastcall CActionExecutionBrokerCF::CreateInstance(
                                a3);
             if ( AgileReference >= 0 )
             {
-              (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+              (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
             }
           }
         }

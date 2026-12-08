@@ -157,7 +157,7 @@ __int64 __fastcall RetailDemoExperienceManager::OnViewEvent(
     v20 = (_QWORD *)((char *)this + 240);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 30,
-      (__int64)a2);
+      (IUnknown *)a2);
     v21 = (*(__int64 (__fastcall **)(__int64 *, _QWORD))(**v9 + 104))(*v9, *((_QWORD *)this + 30));
     if ( v21 < 0 )
     {

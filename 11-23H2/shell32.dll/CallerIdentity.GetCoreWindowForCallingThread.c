@@ -15,7 +15,7 @@ __int64 __fastcall CallerIdentity::GetCoreWindowForCallingThread(
 {
   CallerIdentity *v4; // rcx
   void **v5; // r8
-  HRESULT CoreApplicationForCallingProcess; // ebx
+  int CoreApplicationForCallingProcess; // ebx
   __int64 v7; // rbx
   __int64 (__fastcall *v8)(__int64, _QWORD, _QWORD); // rdi
   CallerIdentity *dwTID; // [rsp+40h] [rbp+20h] BYREF

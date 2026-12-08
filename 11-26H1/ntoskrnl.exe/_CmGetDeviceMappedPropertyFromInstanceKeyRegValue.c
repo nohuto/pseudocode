@@ -13,7 +13,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromInstanceKeyRegValue(
         __int64 a1,
         const wchar_t *a2,
         void *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         int a7,
@@ -25,7 +25,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromInstanceKeyRegValue(
   __int64 v12; // r15
   HANDLE v15; // rdx
   int v16; // esi
-  int v17; // r10d
+  unsigned int pid; // r10d
   unsigned int i; // r8d
   DEVPROPKEY **v19; // rdi
   DEVPROPKEY *v20; // r9
@@ -57,17 +57,17 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromInstanceKeyRegValue(
   {
     v16 = 0;
   }
-  v17 = *(_DWORD *)(a4 + 16);
+  pid = a4->pid;
   for ( i = 0; i < 2; ++i )
   {
     v19 = &off_140BE58C0 + 4 * i;
     v20 = *v19;
-    if ( v17 == (*v19)->pid )
+    if ( pid == (*v19)->pid )
     {
-      a1 = *(_QWORD *)a4 - *(_QWORD *)&v20->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v20->fmtid.Data1 )
+      a1 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v20->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v20->fmtid.Data1 )
       {
-        a1 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v20->fmtid.Data4;
+        a1 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v20->fmtid.Data4;
       }
       if ( !a1 )
       {
@@ -90,12 +90,12 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromInstanceKeyRegValue(
     v15 = Handle[0];
   }
   v21 = (const WCHAR *)v19[2];
-  if ( *(_DWORD *)(a4 + 16) == 2 )
+  if ( a4->pid == 2 )
   {
-    v24 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_Device_Reported.fmtid.Data1;
-    if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_Device_Reported.fmtid.Data1 )
+    v24 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_Reported.fmtid.Data1;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_Reported.fmtid.Data1 )
     {
-      v24 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_Device_Reported.fmtid.Data4;
+      v24 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_Reported.fmtid.Data4;
     }
     if ( !v24 )
     {

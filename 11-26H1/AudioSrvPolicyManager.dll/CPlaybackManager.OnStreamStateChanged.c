@@ -57,11 +57,11 @@ __int64 __fastcall CPlaybackManager::OnStreamStateChanged(
       v23 = a5;
       if ( a5 )
       {
-        (*(void (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a5 + 8LL))(a5);
+        (*(void (__fastcall **)(struct IAudioStreamInfo *, __int64, __int64))(*(_QWORD *)a5 + 8LL))(a5, a2, a3);
       }
       v6 = *(_QWORD *)v5;
       v20 = 0LL;
-      v7 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *, __int64 *))(v6 + 32))(v5, &v20);
+      v7 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *, __int64 *, __int64))(v6 + 32))(v5, &v20, a3);
       v8 = v7;
       if ( v7 < 0 )
       {

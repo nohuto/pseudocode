@@ -12,7 +12,7 @@
 
 void __fastcall CDwmNotifyBatch::DecrementCounter(CDwmNotifyBatch *this, __int64 a2)
 {
-  HWND v2; // rcx
+  __int64 v2; // rcx
   __int64 v3; // rax
   __int64 v4; // rdx
   __int64 v5; // rcx
@@ -24,9 +24,9 @@ void __fastcall CDwmNotifyBatch::DecrementCounter(CDwmNotifyBatch *this, __int64
   CDwmNotifyBatch *v12; // [rsp+30h] [rbp+8h] BYREF
 
   v12 = this;
-  v2 = (HWND)a2;
+  v2 = a2;
   LOBYTE(a2) = 1;
-  v3 = HMValidateHandleNoSecure((__int64)v2, a2);
+  v3 = HMValidateHandleNoSecure(v2, a2);
   if ( v3 )
   {
     if ( *(char *)(*(_QWORD *)(v3 + 40) + 19LL) >= 0 )

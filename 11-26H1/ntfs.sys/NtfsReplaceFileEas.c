@@ -40,41 +40,40 @@ void __fastcall NtfsReplaceFileEas(_DWORD *a1, __int64 a2, int *a3, char a4)
   int v24; // r8d
   int v25; // ecx
   int v26; // ecx
-  int v27; // r8d
-  __int64 v28; // r8
-  signed __int64 v29; // rcx
-  int v30; // r8d
-  signed __int64 v31; // r9
-  signed __int64 v32; // r10
+  __int64 v27; // r8
+  signed __int64 v28; // rcx
+  int v29; // r8d
+  signed __int64 v30; // r9
+  signed __int64 v31; // r10
   SIZE_T Length; // [rsp+20h] [rbp-E8h]
   SIZE_T Lengtha; // [rsp+20h] [rbp-E8h]
   size_t Size; // [rsp+28h] [rbp-E0h]
   size_t Sizea; // [rsp+28h] [rbp-E0h]
-  _WORD v37[2]; // [rsp+58h] [rbp-B0h] BYREF
-  int v38; // [rsp+5Ch] [rbp-ACh]
-  PVOID v39[12]; // [rsp+60h] [rbp-A8h] BYREF
-  __int16 *v40; // [rsp+C0h] [rbp-48h]
+  _WORD v36[2]; // [rsp+58h] [rbp-B0h] BYREF
+  int v37; // [rsp+5Ch] [rbp-ACh]
+  PVOID v38[12]; // [rsp+60h] [rbp-A8h] BYREF
+  __int16 *v39; // [rsp+C0h] [rbp-48h]
 
   Scb = 0LL;
-  v40 = 0LL;
+  v39 = 0LL;
   v8 = 0;
   v9 = 0;
-  v37[0] = *(_WORD *)a3;
-  v38 = a3[2];
-  v37[1] = *((_WORD *)a3 + 2);
-  memset(v39, 0, 0x58uLL);
-  v10 = NtfsLookupInFileRecord((__int64)a1, a2, (_DWORD *)(a2 + 8), 208LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v39);
+  v36[0] = *(_WORD *)a3;
+  v37 = a3[2];
+  v36[1] = *((_WORD *)a3 + 2);
+  memset(v38, 0, 0x58uLL);
+  v10 = NtfsLookupInFileRecord((__int64)a1, a2, (_DWORD *)(a2 + 8), 208LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v38);
   v11 = a3[2];
   if ( v10 )
   {
     if ( v11 )
     {
       LODWORD(Length) = 8;
-      NtfsChangeAttributeValue(a1, (LARGE_INTEGER *)a2, 0, v37, Length, 1, 1, 0, 0, v39);
+      NtfsChangeAttributeValue(a1, (LARGE_INTEGER *)a2, 0, v36, Length, 1, 1, 0, 0, v38);
     }
     else
     {
-      NtfsDeleteAttributeRecord((__int64)a1, a2, 7, (int **)v39);
+      NtfsDeleteAttributeRecord((__int64)a1, a2, 7, (int **)v38);
     }
   }
   else
@@ -83,61 +82,61 @@ void __fastcall NtfsReplaceFileEas(_DWORD *a1, __int64 a2, int *a3, char a4)
     {
       goto LABEL_11;
     }
-    if ( v39[2] )
+    if ( v38[2] )
     {
-      CcUnpinData(v39[2]);
-      v39[2] = 0LL;
+      CcUnpinData(v38[2]);
+      v38[2] = 0LL;
     }
-    if ( v39[5] )
+    if ( v38[5] )
     {
-      CcUnpinData(v39[5]);
-      v39[5] = 0LL;
+      CcUnpinData(v38[5]);
+      v38[5] = 0LL;
     }
-    if ( v39[9] )
+    if ( v38[9] )
     {
-      CcUnpinData(v39[9]);
-      v39[9] = 0LL;
+      CcUnpinData(v38[9]);
+      v38[9] = 0LL;
     }
-    memset(v39, 0, 0x58uLL);
+    memset(v38, 0, 0x58uLL);
     LODWORD(Size) = 8;
-    NtfsCreateAttributeWithValue(a1, a2, 208, 0LL, v37, Size, 0, 0LL, 1, v39);
+    NtfsCreateAttributeWithValue(a1, a2, 208, 0LL, v36, Size, 0, 0LL, 1, v38);
   }
   v8 = 1;
 LABEL_11:
-  if ( v39[2] )
+  if ( v38[2] )
   {
-    CcUnpinData(v39[2]);
-    v39[2] = 0LL;
+    CcUnpinData(v38[2]);
+    v38[2] = 0LL;
   }
-  if ( v39[5] )
+  if ( v38[5] )
   {
-    CcUnpinData(v39[5]);
-    v39[5] = 0LL;
+    CcUnpinData(v38[5]);
+    v38[5] = 0LL;
   }
-  if ( v39[9] )
+  if ( v38[9] )
   {
-    CcUnpinData(v39[9]);
-    v39[9] = 0LL;
+    CcUnpinData(v38[9]);
+    v38[9] = 0LL;
   }
-  memset(v39, 0, 0x58uLL);
-  v12 = NtfsLookupInFileRecord((__int64)a1, a2, (_DWORD *)(a2 + 8), 224LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v39);
+  memset(v38, 0, 0x58uLL);
+  v12 = NtfsLookupInFileRecord((__int64)a1, a2, (_DWORD *)(a2 + 8), 224LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v38);
   v13 = a3[2];
   if ( v12 )
   {
     if ( v13 )
     {
       LODWORD(Lengtha) = a3[2];
-      NtfsChangeAttributeValue(a1, (LARGE_INTEGER *)a2, 0, *((void **)a3 + 2), Lengtha, 1, 1, 0, 0, v39);
+      NtfsChangeAttributeValue(a1, (LARGE_INTEGER *)a2, 0, *((void **)a3 + 2), Lengtha, 1, 1, 0, 0, v38);
       goto LABEL_26;
     }
-    if ( *((_BYTE *)v39[0] + 8) )
+    if ( *((_BYTE *)v38[0] + 8) )
     {
       Scb = NtfsCreateScb((__int64)a1, a2, 224, &NtfsEmptyString, 0, 0LL, 0LL);
-      v40 = Scb;
+      v39 = Scb;
       NtfsAcquireExclusiveScbEx(a1, (__int64)Scb, 0);
       v9 = 1;
     }
-    NtfsDeleteAttributeRecord((__int64)a1, a2, 7, (int **)v39);
+    NtfsDeleteAttributeRecord((__int64)a1, a2, 7, (int **)v38);
     if ( !v9 )
     {
       goto LABEL_26;
@@ -151,48 +150,47 @@ LABEL_11:
     v26 = *((_DWORD *)Scb + 50);
     if ( (v26 & 0x20000) != 0 )
     {
-      v28 = *((_QWORD *)Scb + 58);
-      if ( v28 < 0 || *((__int64 *)Scb + 5) > 0 && (!*(_QWORD *)(*((_QWORD *)Scb + 36) + 16LL) || v28 > 0) )
+      v27 = *((_QWORD *)Scb + 58);
+      if ( v27 < 0 || *((__int64 *)Scb + 5) > 0 && (!*(_QWORD *)(*((_QWORD *)Scb + 36) + 16LL) || v27 > 0) )
       {
         *((_QWORD *)Scb + 58) = 0LL;
       }
     }
     *((_QWORD *)Scb + 5) = 0LL;
-    v27 = *((_DWORD *)Scb + 50);
-    if ( (v27 & 0x20000) == 0 || *((__int64 *)Scb + 4) >= 0 )
+    if ( (*((_DWORD *)Scb + 50) & 0x20000) == 0 || *((__int64 *)Scb + 4) >= 0 )
     {
       goto LABEL_66;
     }
-    v29 = 0LL;
+    v28 = 0LL;
     if ( *((__int64 *)Scb + 58) <= 0 )
     {
-      v29 = *((_QWORD *)Scb + 58);
+      v28 = *((_QWORD *)Scb + 58);
     }
-    if ( v29 <= *((_QWORD *)Scb + 5) )
+    if ( v28 <= *((_QWORD *)Scb + 5) )
     {
 LABEL_66:
       *((_QWORD *)Scb + 4) = 0LL;
       *((_DWORD *)Scb + 128) |= 0x40u;
       goto LABEL_26;
     }
-    v30 = *((_DWORD *)Scb + 50);
-    if ( (v30 & 0x20000) != 0 )
+    v29 = *((_DWORD *)Scb + 50);
+    if ( (v29 & 0x20000) != 0 )
     {
-      v31 = *((_QWORD *)Scb + 58);
-      if ( v31 < v29 )
+      v30 = *((_QWORD *)Scb + 58);
+      if ( v30 < v28 )
       {
 LABEL_90:
-        *((_QWORD *)Scb + 58) = v29;
+        *((_QWORD *)Scb + 58) = v28;
         goto LABEL_91;
       }
-      if ( *((_QWORD *)Scb + 5) > v29 )
+      if ( *((_QWORD *)Scb + 5) > v28 )
       {
-        if ( *(_QWORD *)(*((_QWORD *)Scb + 36) + 16LL) && v29 != 0x7FFFFFFFFFFFFFFFLL )
+        if ( *(_QWORD *)(*((_QWORD *)Scb + 36) + 16LL) && v28 != 0x7FFFFFFFFFFFFFFFLL )
         {
-          v32 = (v29 + 4095) & 0xFFFFFFFFFFFFF000uLL;
-          if ( v32 < v31 )
+          v31 = (v28 + 4095) & 0xFFFFFFFFFFFFF000uLL;
+          if ( v31 < v30 )
           {
-            *((_QWORD *)Scb + 58) = v32;
+            *((_QWORD *)Scb + 58) = v31;
           }
           goto LABEL_91;
         }
@@ -200,31 +198,31 @@ LABEL_90:
       }
     }
 LABEL_91:
-    *((_QWORD *)Scb + 5) = v29;
+    *((_QWORD *)Scb + 5) = v28;
     goto LABEL_66;
   }
   if ( !v13 )
   {
     goto LABEL_27;
   }
-  if ( v39[2] )
+  if ( v38[2] )
   {
-    CcUnpinData(v39[2]);
-    v39[2] = 0LL;
+    CcUnpinData(v38[2]);
+    v38[2] = 0LL;
   }
-  if ( v39[5] )
+  if ( v38[5] )
   {
-    CcUnpinData(v39[5]);
-    v39[5] = 0LL;
+    CcUnpinData(v38[5]);
+    v38[5] = 0LL;
   }
-  if ( v39[9] )
+  if ( v38[9] )
   {
-    CcUnpinData(v39[9]);
-    v39[9] = 0LL;
+    CcUnpinData(v38[9]);
+    v38[9] = 0LL;
   }
-  memset(v39, 0, 0x58uLL);
+  memset(v38, 0, 0x58uLL);
   LODWORD(Sizea) = a3[2];
-  NtfsCreateAttributeWithValue(a1, a2, 224, 0LL, *((void **)a3 + 2), Sizea, 0, 0LL, 1, v39);
+  NtfsCreateAttributeWithValue(a1, a2, 224, 0LL, *((void **)a3 + 2), Sizea, 0, 0LL, 1, v38);
 LABEL_26:
   v8 = 1;
 LABEL_27:
@@ -300,7 +298,7 @@ LABEL_32:
   }
   if ( (a4 & 1) != 0 )
   {
-    NtfsPostUsnChangeWithOverrideOption((_DWORD)a1, a2, 1024, 0, 0LL, 0LL, 0LL);
+    NtfsPostUsnChangeWithOverrideOption((__int64)a1, a2, 1024, 0, 0LL, 0LL, 0LL);
   }
   if ( (a4 & 4) != 0 )
   {
@@ -314,18 +312,18 @@ LABEL_92:
   {
     NtfsReleaseFcbEx((__int64)a1, *((_QWORD *)Scb + 23), 0);
   }
-  if ( v39[2] )
+  if ( v38[2] )
   {
-    CcUnpinData(v39[2]);
-    v39[2] = 0LL;
+    CcUnpinData(v38[2]);
+    v38[2] = 0LL;
   }
-  if ( v39[5] )
+  if ( v38[5] )
   {
-    CcUnpinData(v39[5]);
-    v39[5] = 0LL;
+    CcUnpinData(v38[5]);
+    v38[5] = 0LL;
   }
-  if ( v39[9] )
+  if ( v38[9] )
   {
-    CcUnpinData(v39[9]);
+    CcUnpinData(v38[9]);
   }
 }

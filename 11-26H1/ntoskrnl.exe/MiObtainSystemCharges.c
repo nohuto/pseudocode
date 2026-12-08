@@ -13,7 +13,7 @@ __int64 __fastcall MiObtainSystemCharges(ULONG_PTR *a1, unsigned __int64 a2, int
 {
   __int64 v7; // r8
 
-  if ( !(unsigned int)MiChargeCommit(a1, a2, 1LL, a4) )
+  if ( !(unsigned int)MiChargeCommit(a1, a2, 1) )
   {
     return 0LL;
   }

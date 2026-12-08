@@ -40,7 +40,7 @@ BOOLEAN __fastcall sub_14070FF20(PKDPC Dpc, __int64 a2)
   unsigned int v27; // eax
   BOOLEAN result; // al
   int SystemArgument1_high; // r12d
-  unsigned __int8 CurrentIrql; // di
+  BOOLEAN CurrentIrql; // di
   unsigned __int64 v31; // rbx
   unsigned __int64 v32; // r14
   int v33; // eax

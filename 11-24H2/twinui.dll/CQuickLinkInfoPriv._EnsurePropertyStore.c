@@ -11,9 +11,9 @@ __int64 __fastcall CQuickLinkInfoPriv::_EnsurePropertyStore(void **this)
 {
   int v1; // edi
   int v3; // r9d
-  __int64 v4; // r8
+  void *v4; // r8
   int v5; // r9d
-  __int64 v6; // r8
+  void *v6; // r8
   PROPERTYKEY v8[2]; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = 0;
@@ -25,12 +25,12 @@ __int64 __fastcall CQuickLinkInfoPriv::_EnsurePropertyStore(void **this)
       v3 = *((_DWORD *)this + 16);
       if ( v3 )
       {
-        v4 = (__int64)this[9];
+        v4 = this[9];
         v8[0] = PKEY_DataObjectFormat;
         v1 = CPropertyStoreHelperBase<IPropertyStore>::SetStringVector<_tagpropertykey>(
                (__int64 *)this,
                (__int64)v8,
-               v4,
+               (__int64)v4,
                v3);
         if ( v1 < 0 )
         {
@@ -40,12 +40,12 @@ __int64 __fastcall CQuickLinkInfoPriv::_EnsurePropertyStore(void **this)
       v5 = *((_DWORD *)this + 17);
       if ( v5 )
       {
-        v6 = (__int64)this[10];
+        v6 = this[10];
         v8[0] = PKEY_AppContract_SupportedFileTypes;
         v1 = CPropertyStoreHelperBase<IPropertyStore>::SetStringVector<_tagpropertykey>(
                (__int64 *)this,
                (__int64)v8,
-               v6,
+               (__int64)v6,
                v5);
         if ( v1 < 0 )
         {

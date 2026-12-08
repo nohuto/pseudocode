@@ -141,7 +141,7 @@ LABEL_33:
   SetThreadPriority(*v8, 2);
   WaitForSingleObjectEx(*((HANDLE *)this + 33), 0x2710u, 0);
   v23 = (CAudioPump *)*lambda_fd363d759ea9383e34f29f9fac21f9f1_::_lambda_fd363d759ea9383e34f29f9fac21f9f1_(
-                         v33,
+                         (EVENT_DESCRIPTOR *)v33,
                          (__int64)this);
   if ( !_InterlockedCompareExchange((volatile signed __int32 *)this + 84, 0, 0) )
   {

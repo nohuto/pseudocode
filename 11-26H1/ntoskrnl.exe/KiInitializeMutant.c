@@ -28,7 +28,7 @@ void __fastcall KiInitializeMutant(struct _KMUTANT *a1, char a2, unsigned __int8
   struct _LIST_ENTRY *Blink; // rcx
   __int64 v11; // rax
   volatile unsigned __int8 *v12; // rdx
-  unsigned int v13; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+68h] [rbp+10h] BYREF
 
   v5 = (char)a4;
   *(_OWORD *)&a1->Header.Lock = 0LL;
@@ -49,7 +49,7 @@ void __fastcall KiInitializeMutant(struct _KMUTANT *a1, char a2, unsigned __int8
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v13 = 0;
+    v13.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
     {
       do

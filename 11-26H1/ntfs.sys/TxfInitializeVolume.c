@@ -189,7 +189,7 @@ LABEL_96:
     RtlInitUnicodeString(PoolWithTag + 2, L"$TxfLog");
     RtlInitUnicodeString(PoolWithTag + 3, L"::TxfLog");
     RtlInitUnicodeString(PoolWithTag + 4, L"::KtmLog");
-    NtfsAcquireExclusiveVcb(v6, a1, 1);
+    NtfsAcquireExclusiveVcb((GUID *)v6, a1, 1);
     v63 = 1;
     v14 = *(_DWORD *)(a1 + 4);
     if ( (v14 & 0x2000000) != 0 )
@@ -295,7 +295,7 @@ LABEL_96:
         }
         TxfShutdownRm(v6, v4, 0, 1, 0, 0LL);
         RmLive = TxfResetRm(v6, v4, *(_QWORD *)(a1 + 32));
-        NtfsAcquireExclusiveVcb(v6, a1, 1);
+        NtfsAcquireExclusiveVcb((GUID *)v6, a1, 1);
         v63 = 1;
         _InterlockedDecrement((volatile signed __int32 *)(a1 + 260));
         if ( RmLive < 0 )
@@ -528,7 +528,7 @@ LABEL_123:
       }
       McTemplateU0sspjd_EtwWriteTransfer(v42, v41, v43, v44, v4, v4 + 672, RmLive);
     }
-    NtfsAcquireExclusiveVcb(v6, a1, 0);
+    NtfsAcquireExclusiveVcb((GUID *)v6, a1, 0);
     _InterlockedDecrement((volatile signed __int32 *)(a1 + 268));
     _InterlockedDecrement((volatile signed __int32 *)(a1 + 260));
     NtfsReleaseVcbCheckDelete(v6, a1);
@@ -541,7 +541,7 @@ LABEL_123:
     {
       TxfDeleteTxfRmcb((char *)v4);
     }
-    NtfsAcquireExclusiveVcb(v6, a1, 0);
+    NtfsAcquireExclusiveVcb((GUID *)v6, a1, 0);
     _InterlockedDecrement((volatile signed __int32 *)(a1 + 268));
     _InterlockedDecrement((volatile signed __int32 *)(a1 + 260));
     NtfsReleaseVcbCheckDelete(v6, a1);

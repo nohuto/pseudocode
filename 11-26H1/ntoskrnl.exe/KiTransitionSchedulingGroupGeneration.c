@@ -198,7 +198,13 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
       v103 = 1LL;
       LOBYTE(v75) = 0;
       v105 = 1LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E06F48, byte_14004A750, 0LL, 0LL, 10, v89);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E06F48,
+        (unsigned __int8 *)byte_14004A750,
+        0LL,
+        0LL,
+        0xAu,
+        (PEVENT_DATA_DESCRIPTOR)v89);
     }
     a1->ClockTimerState.ClockTimerEntries[4].TypeFlags |= 3u;
     a1->ClockTimerState.ClockTimerEntries[4].DueTime = v14;
@@ -411,7 +417,7 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
 LABEL_111:
                 v67 = 0;
               }
-              KiAddThreadToPrcbQueue((__int64)a1, v61, *(char *)(v62 - 21), 0, v67, (int *)&v77);
+              KiAddThreadToPrcbQueue(a1, v61, *(char *)(v62 - 21), 0, v67, (int *)&v77);
               if ( (WORD2(xmmword_140FC1C10) & 0x800) != 0 )
               {
                 EtwTraceReadyQueueInsertion(v61, a1->Number, v77, 0LL);
@@ -518,7 +524,7 @@ LABEL_57:
     AllFields = PriorityState->AllFields;
     if ( (NextThread->Header.Size & 4) != 0 )
     {
-      result = KiQueryEffectivePriorityThread((__int64)NextThread, a1);
+      result = KiQueryEffectivePriorityThread(NextThread, a1);
       NextThread = v79;
       v47 = result ^ AllFields;
     }

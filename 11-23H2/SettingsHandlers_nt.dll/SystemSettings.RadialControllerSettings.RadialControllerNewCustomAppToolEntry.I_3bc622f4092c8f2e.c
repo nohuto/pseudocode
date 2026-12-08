@@ -32,7 +32,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerNew
   _QWORD *v10; // rax
   PCWSTR v11; // [rsp+20h] [rbp-D8h] BYREF
   _BYTE v12[40]; // [rsp+28h] [rbp-D0h] BYREF
-  _BYTE v13[40]; // [rsp+50h] [rbp-A8h] BYREF
+  char v13[40]; // [rsp+50h] [rbp-A8h] BYREF
   char v14[104]; // [rsp+78h] [rbp-80h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
 

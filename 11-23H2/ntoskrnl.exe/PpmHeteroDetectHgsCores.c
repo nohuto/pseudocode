@@ -62,7 +62,7 @@ char __fastcall PpmHeteroDetectHgsCores(__int64 a1)
     if ( PoHeteroIsArchFavoredCoreSupported() || PpmHeteroHgsHeteroCoreTypes )
     {
       v3 = 1;
-      v35 = qword_140C0BE78;
+      v35 = qword_140C0BE78[0];
       v5 = -1;
       v42 = -1;
       v34 = (unsigned __int16 *)&PpmCheckRegistered;
@@ -99,7 +99,7 @@ char __fastcall PpmHeteroDetectHgsCores(__int64 a1)
           do
           {
             v36 = 0;
-            v35 = qword_140C0BE78;
+            v35 = qword_140C0BE78[0];
             v18 = 1;
             v34 = (unsigned __int16 *)&PpmCheckRegistered;
             if ( !(unsigned int)KeEnumerateNextProcessor(&v33, &v34) )
@@ -152,7 +152,7 @@ char __fastcall PpmHeteroDetectHgsCores(__int64 a1)
             }
             v1 = 0;
             *(_BYTE *)(v24 + 2LL * v16 + 1) = v27;
-            v35 = qword_140C0BE78;
+            v35 = qword_140C0BE78[0];
             v34 = (unsigned __int16 *)&PpmCheckRegistered;
             v36 = 0;
             if ( !(unsigned int)KeEnumerateNextProcessor(&v33, &v34) )
@@ -183,7 +183,7 @@ char __fastcall PpmHeteroDetectHgsCores(__int64 a1)
       }
       else if ( v6 != v5 )
       {
-        v35 = qword_140C0BE78;
+        v35 = qword_140C0BE78[0];
         v36 = 0;
         v34 = (unsigned __int16 *)&PpmCheckRegistered;
         while ( !(unsigned int)KeEnumerateNextProcessor(&v33, &v34) )

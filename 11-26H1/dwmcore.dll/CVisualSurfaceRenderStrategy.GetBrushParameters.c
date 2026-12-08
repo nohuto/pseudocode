@@ -105,7 +105,7 @@ __int64 __fastcall CVisualSurfaceRenderStrategy::GetBrushParameters(
       CMILMatrix::Multiply((CMILMatrix *)&v43, (const struct CMILMatrix *)&v40);
       v53.x = 0.0;
       v54 = 1.0;
-      if ( CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)&v43, (float *)&v53, &v54, (float *)&v37[1])
+      if ( CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)&v43, &v53, &v54, (float *)&v37[1])
         && (v53.x < 1.0 || v54 < 1.0) )
       {
         v55 = D2D1_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR;
@@ -178,7 +178,7 @@ LABEL_21:
   v53.x = 0.0;
   v54 = 0.0;
   *(_OWORD *)&v37[1] = *(_OWORD *)&v39[1];
-  CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)&v48, (float *)&v53, &v54, (float *)&v37[1]);
+  CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)&v48, &v53, &v54, (float *)&v37[1]);
   v25 = *((_BYTE *)Surface + 204) != 0 ? 8 : 0;
   v26 = *(_QWORD *)(*(_QWORD *)a3 + 32LL);
   v37[1] = *(_QWORD *)((char *)Surface + v25 + 184);

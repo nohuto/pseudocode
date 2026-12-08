@@ -26,7 +26,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       (_TP_WAIT ***)this + 53,
       0LL);
     v3 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 52, &v3);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 52, &v3);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
   }
   else if ( *((_QWORD *)this + 49) )

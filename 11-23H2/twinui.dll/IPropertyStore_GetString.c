@@ -11,13 +11,13 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall IPropertyStore_GetString(__int64 a1, __int64 a2, PWSTR *a3)
+__int64 __fastcall IPropertyStore_GetString(struct IPropertyStore *a1, __int64 a2, PWSTR *a3)
 {
   HRESULT v4; // ebx
   PROPVARIANT propvar; // [rsp+20h] [rbp-28h] BYREF
 
   *a3 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64, __int64, PROPVARIANT *))(*(_QWORD *)a1 + 40LL))(a1, a2, &propvar);
+  v4 = ((__int64 (__fastcall *)(struct IPropertyStore *, __int64, PROPVARIANT *))a1->lpVtbl->GetValue)(a1, a2, &propvar);
   if ( v4 >= 0 )
   {
     if ( propvar.vt )

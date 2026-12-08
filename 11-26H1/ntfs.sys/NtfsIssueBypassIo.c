@@ -25,7 +25,7 @@ char __fastcall NtfsIssueBypassIo(_DEVICE_OBJECT *a1, _IRP *a2, char a3, __int64
   char v8; // r15
   _IO_STACK_LOCATION *CurrentStackLocation; // r12
   _IO_STACK_LOCATION *v10; // rax
-  __int64 v11; // r14
+  unsigned __int64 v11; // r14
   __int64 v12; // rdx
   __int64 v13; // rcx
   LARGE_INTEGER ByteOffset; // r9
@@ -39,8 +39,8 @@ char __fastcall NtfsIssueBypassIo(_DEVICE_OBJECT *a1, _IRP *a2, char a3, __int64
   int v23[2]; // [rsp+68h] [rbp-B8h] BYREF
   __int64 v24; // [rsp+70h] [rbp-B0h]
   LARGE_INTEGER v25; // [rsp+78h] [rbp-A8h]
-  __int64 v26; // [rsp+80h] [rbp-A0h]
-  __int64 v27; // [rsp+88h] [rbp-98h]
+  unsigned __int64 v26; // [rsp+80h] [rbp-A0h]
+  unsigned __int64 v27; // [rsp+88h] [rbp-98h]
   __int64 v28; // [rsp+90h] [rbp-90h]
   __int64 v29; // [rsp+98h] [rbp-88h]
   __int128 v30; // [rsp+A0h] [rbp-80h] BYREF
@@ -177,7 +177,7 @@ LABEL_38:
     v5->IoStatus.Information = (unsigned int)Length;
     if ( v22 > (unsigned int)Length )
     {
-      NtfsFillIrpBuffer(v6, (__int64)v5, v22 - Length, Length, 0);
+      NtfsFillIrpBuffer(v6, v5, v22 - Length, Length, 0);
     }
   }
   else

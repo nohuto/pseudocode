@@ -176,7 +176,7 @@ LABEL_15:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
         {
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_SCHEDULE_DXGI_STATUS_OCCLUDED,
             v19,
             1u,

@@ -26,7 +26,7 @@ unsigned __int64 __fastcall MiGetPageForHeader(_QWORD *a1, int a2)
   _DWORD *SchedulerAssist; // r9
   int v13; // edx
   bool v14; // zf
-  _OWORD v15[2]; // [rsp+20h] [rbp-28h] BYREF
+  LIST_ENTRY v15[2]; // [rsp+20h] [rbp-28h] BYREF
 
   v15[0] = 0LL;
   if ( !MiObtainFaultCharges(a1, 1uLL, 1) )
@@ -34,10 +34,7 @@ unsigned __int64 __fastcall MiGetPageForHeader(_QWORD *a1, int a2)
     return -1LL;
   }
   CurrentThread = KeGetCurrentThread();
-  MiInitializePageColorBase(
-    (__int64)&CurrentThread->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
-    a2,
-    (__int64)v15);
+  MiInitializePageColorBase((__int64)&CurrentThread->ApcState.Process[1].ActiveProcessors.StaticBitmap[26], a2, v15);
   SystemPage = MiGetSystemPage(a1, (__int64)v15);
   if ( !SystemPage )
   {
@@ -68,7 +65,7 @@ unsigned __int64 __fastcall MiGetPageForHeader(_QWORD *a1, int a2)
       SchedulerAssist[5] &= v13;
       if ( v14 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

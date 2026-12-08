@@ -9,70 +9,74 @@
  *     WPP_RECORDER_SF_Zq
  */
 
-char __fastcall Ndis::BindRegistry::UpdateProtocols(_NDIS_MINIPORT_BLOCK *a1, __int64 a2, __int64 a3, char a4)
+char __fastcall Ndis::BindRegistry::UpdateProtocols(
+        _NDIS_MINIPORT_BLOCK *a1,
+        Ndis::BindStack *a2,
+        Ndis::BindStack *a3,
+        char a4)
 {
   unsigned __int64 v8; // r14
   unsigned __int64 v9; // rsi
-  Ndis::BindState **v10; // r9
-  __int64 v11; // rax
-  Ndis::BindState *v12; // rcx
-  _QWORD **v13; // r12
-  void *m_AdditionalContext; // rdx
-  unsigned __int16 *v15; // rdx
+  wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *v10; // r9
+  wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *p; // rax
+  Ndis::BindState *p_BindState; // rcx
+  wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *v13; // r12
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::KRefHolder *m_AdditionalContext; // rdx
+  unsigned __int16 *p_Length; // rdx
   unsigned __int16 *v16; // rdx
   unsigned __int64 i; // rax
-  Ndis::BindState **v18; // rbx
+  wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *v18; // rbx
   unsigned __int16 *v19; // rdx
 
   if ( !Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::reserve(
-          (unsigned int *)a2,
-          *(unsigned int *)(a3 + 4)) )
+          &a2->Protocols.m_bufferSize,
+          a3->Protocols.m_numElements) )
   {
     return 0;
   }
   v8 = 0LL;
   v9 = 0LL;
-  while ( v9 < *(unsigned int *)(a3 + 4) )
+  while ( v9 < a3->Protocols.m_numElements )
   {
-    v10 = (Ndis::BindState **)(*(_QWORD *)(a3 + 8) + 8 * v9);
-    if ( v8 < *(unsigned int *)(a2 + 4) )
+    v10 = &a3->Protocols._p[v9];
+    if ( v8 < a2->Protocols.m_numElements )
     {
-      v11 = *(_QWORD *)(a2 + 8);
-      v12 = *(Ndis::BindState **)(v11 + 8 * v8);
-      v13 = (_QWORD **)(v11 + 8 * v8);
-      m_AdditionalContext = v12[1].m_AdditionalContext;
-      if ( m_AdditionalContext == (*v10)[1].m_AdditionalContext )
+      p = a2->Protocols._p;
+      p_BindState = &p[v8].__ptr_.__value_->BindState;
+      v13 = &p[v8];
+      m_AdditionalContext = (KRef<NDIS_BIND_PROTOCOL_DRIVER>::KRefHolder *)p_BindState[1].m_AdditionalContext;
+      if ( m_AdditionalContext == v10->__ptr_.__value_->BindDriver._p )
       {
-        if ( Ndis::BindState::SetSource(v12, AddBindSource, Registry)
+        if ( Ndis::BindState::SetSource(p_BindState, AddBindSource, Registry)
           && (unsigned __int8)byte_140121C1B >= 4u
           && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v15 = *(unsigned __int16 **)((*v13)[10] + 24LL);
+          p_Length = &v13->__ptr_.__value_->BindDriver._p->_t.Name.__ptr_.__value_->Length;
           WPP_RECORDER_SF_Zq(
             WPP_GLOBAL_Control->AutoLogContext,
-            (__int64)v15,
+            (__int64)p_Length,
             0x1Cu,
             0xBu,
             (LPGUID)&WPP_388d5b0555a83352147e712e55d69f1d_Traceguids,
-            v15,
-            **v13);
+            p_Length,
+            v13->__ptr_.__value_->BindState.Miniport);
         }
         ++v9;
       }
-      else if ( m_AdditionalContext >= (*v10)[1].m_AdditionalContext )
+      else if ( m_AdditionalContext >= v10->__ptr_.__value_->BindDriver._p )
       {
-        if ( !Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_PROTOCOL_LINK>(a1, a2, v8, v10) )
+        if ( !Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_PROTOCOL_LINK>(a1, (__int64)a2, v8, (Ndis::BindState **)v10) )
         {
           return 0;
         }
         ++v9;
       }
       else if ( (a4 & 1) == 0
-             && Ndis::BindState::SetSource(v12, RemoveBindSource, Registry)
+             && Ndis::BindState::SetSource(p_BindState, RemoveBindSource, Registry)
              && (unsigned __int8)byte_140121C1B >= 4u
              && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v16 = *(unsigned __int16 **)((*v13)[10] + 24LL);
+        v16 = &v13->__ptr_.__value_->BindDriver._p->_t.Name.__ptr_.__value_->Length;
         WPP_RECORDER_SF_Zq(
           WPP_GLOBAL_Control->AutoLogContext,
           (__int64)v16,
@@ -80,13 +84,13 @@ char __fastcall Ndis::BindRegistry::UpdateProtocols(_NDIS_MINIPORT_BLOCK *a1, __
           0xCu,
           (LPGUID)&WPP_388d5b0555a83352147e712e55d69f1d_Traceguids,
           v16,
-          **v13);
+          v13->__ptr_.__value_->BindState.Miniport);
       }
       ++v8;
     }
     else
     {
-      if ( !Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_PROTOCOL_LINK>(a1, a2, v8, v10) )
+      if ( !Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_PROTOCOL_LINK>(a1, (__int64)a2, v8, (Ndis::BindState **)v10) )
       {
         return 0;
       }
@@ -96,18 +100,18 @@ char __fastcall Ndis::BindRegistry::UpdateProtocols(_NDIS_MINIPORT_BLOCK *a1, __
   }
   if ( (a4 & 1) == 0 )
   {
-    for ( i = *(unsigned int *)(a2 + 4); v8 < i; ++v8 )
+    for ( i = a2->Protocols.m_numElements; v8 < i; ++v8 )
     {
       if ( v8 >= i )
       {
         __fastfail(5u);
       }
-      v18 = (Ndis::BindState **)(*(_QWORD *)(a2 + 8) + 8 * v8);
-      if ( Ndis::BindState::SetSource(*v18, RemoveBindSource, Registry)
+      v18 = &a2->Protocols._p[v8];
+      if ( Ndis::BindState::SetSource(&v18->__ptr_.__value_->BindState, RemoveBindSource, Registry)
         && (unsigned __int8)byte_140121C1B >= 4u
         && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v19 = (unsigned __int16 *)*((_QWORD *)(*v18)[1].m_AdditionalContext + 3);
+        v19 = &v18->__ptr_.__value_->BindDriver._p->_t.Name.__ptr_.__value_->Length;
         WPP_RECORDER_SF_Zq(
           WPP_GLOBAL_Control->AutoLogContext,
           (__int64)v19,
@@ -115,9 +119,9 @@ char __fastcall Ndis::BindRegistry::UpdateProtocols(_NDIS_MINIPORT_BLOCK *a1, __
           0xDu,
           (LPGUID)&WPP_388d5b0555a83352147e712e55d69f1d_Traceguids,
           v19,
-          (*v18)->Miniport);
+          v18->__ptr_.__value_->BindState.Miniport);
       }
-      i = *(unsigned int *)(a2 + 4);
+      i = a2->Protocols.m_numElements;
     }
   }
   return 1;

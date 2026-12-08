@@ -10,7 +10,7 @@
 void __fastcall DXGDEVICE::RemoveDeviceSyncObjectFromList(DXGDEVICE *this, struct DXGDEVICESYNCOBJECT ***a2)
 {
   struct DXGDEVICESYNCOBJECT **v4; // rcx
-  struct DXGDEVICESYNCOBJECT **v5; // rax
+  struct DXGDEVICESYNCOBJECT ****v5; // rax
 
   if ( !*((_BYTE *)this + 72)
     && !ExIsResourceAcquiredExclusiveLite(*((PERESOURCE *)this + 17))
@@ -45,10 +45,10 @@ void __fastcall DXGDEVICE::RemoveDeviceSyncObjectFromList(DXGDEVICE *this, struc
       0LL);
   }
   v4 = *a2;
-  if ( (*a2)[1] != (struct DXGDEVICESYNCOBJECT *)a2 || (v5 = a2[1], *v5 != (struct DXGDEVICESYNCOBJECT *)a2) )
+  if ( (*a2)[1] != (struct DXGDEVICESYNCOBJECT *)a2 || (v5 = (struct DXGDEVICESYNCOBJECT ****)a2[1], *v5 != a2) )
   {
     __fastfail(3u);
   }
-  *v5 = (struct DXGDEVICESYNCOBJECT *)v4;
+  *v5 = (struct DXGDEVICESYNCOBJECT ***)v4;
   v4[1] = (struct DXGDEVICESYNCOBJECT *)v5;
 }

@@ -37,7 +37,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(
   unsigned __int64 v12; // rsi
   unsigned int v13; // r15d
   int v14; // ebx
-  __int64 v15; // r15
+  struct _KTHREAD *v15; // r15
   unsigned __int64 *WorkingSetSwapSupport; // rax
   unsigned __int64 *v17; // rbx
   unsigned __int64 *i; // r12
@@ -76,7 +76,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(
   EtwTraceWorkingSetSwap(Process, 2, (__int64)&v31);
   MiValidateMemoryRangeEntries(a2, a3, &v25);
   memset_0(v27, 0, 0x98uLL);
-  MiLockWsSwapExclusive((__int64)CurrentThread, v9);
+  MiLockWsSwapExclusive(CurrentThread, v9);
   v12 = v25;
   v13 = v22;
   while ( 1 )
@@ -95,11 +95,11 @@ __int64 __fastcall MmOutSwapVirtualAddresses(
         continue;
       }
     }
-    v15 = (__int64)v24;
+    v15 = v24;
     goto LABEL_8;
   }
   WorkingSetSwapSupport = MiAllocateWorkingSetSwapSupport(v12);
-  v15 = (__int64)v24;
+  v15 = v24;
   v17 = WorkingSetSwapSupport;
   if ( WorkingSetSwapSupport )
   {
@@ -107,7 +107,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(
     v27[2] = (char *)Process + 1024;
     v27[3] = v9;
     LOCK_ADDRESS_SPACE_SHARED((__int64)v24, (__int64)Process);
-    LOCK_PAGE_TABLE_COMMITMENT(v15, (__int64)Process);
+    LOCK_PAGE_TABLE_COMMITMENT((__int64)v15, (__int64)Process);
     for ( i = &a2[2 * a3]; a2 < i; a2 += 2 )
     {
       Address = MiLocateAddress(*a2);
@@ -129,8 +129,8 @@ __int64 __fastcall MmOutSwapVirtualAddresses(
         }
       }
     }
-    UNLOCK_PAGE_TABLE_COMMITMENT(v15, (__int64)Process);
-    UNLOCK_ADDRESS_SPACE_SHARED(v15, (__int64)Process);
+    UNLOCK_PAGE_TABLE_COMMITMENT((__int64)v15, (__int64)Process);
+    UNLOCK_ADDRESS_SPACE_SHARED((__int64)v15, (__int64)Process);
     if ( v17[2] < v12 )
     {
       v21 = MiReAllocateWorkingSetSwapSupport((__int64)v17);

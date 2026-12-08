@@ -80,7 +80,7 @@ __int64 __fastcall GetTelemetryIdFromLocalType(int a1, __int64 a2, _QWORD *a3)
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          &v12,
          (__int64)v10,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( v9 >= 0 )
   {
     *a3 = v12;

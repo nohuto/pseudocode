@@ -68,7 +68,7 @@ LABEL_8:
   }
   v22.Ptr = (ULONGLONG)LoggingUtil::CensorFilePath(v18, v13);
   IconCacheTelemetry::IconCache_AddResult<unsigned short const *,int &,unsigned int &,long &>(
-    (__int64 *)&v22,
+    &v22,
     &v21,
     &a5,
     (unsigned int *)&v20);

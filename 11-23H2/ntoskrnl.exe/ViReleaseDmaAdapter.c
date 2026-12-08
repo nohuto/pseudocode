@@ -53,7 +53,7 @@ void __fastcall ViReleaseDmaAdapter(ULONG_PTR a1)
       SchedulerAssist[5] &= v9;
       if ( v10 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

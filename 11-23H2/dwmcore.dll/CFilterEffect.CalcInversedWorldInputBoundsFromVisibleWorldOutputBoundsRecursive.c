@@ -33,7 +33,7 @@ __int64 __fastcall CFilterEffect::CalcInversedWorldInputBoundsFromVisibleWorldOu
   __int64 v16; // rcx
   char v17; // al
   __int64 v18; // rcx
-  __int64 v19; // rsi
+  CMILMatrix *v19; // rsi
   signed __int32 v20; // eax
   __int64 v21; // rcx
   __int64 v22; // rcx
@@ -65,12 +65,12 @@ __int64 __fastcall CFilterEffect::CalcInversedWorldInputBoundsFromVisibleWorldOu
   __int64 v50; // [rsp+60h] [rbp-79h]
   unsigned int v51; // [rsp+68h] [rbp-71h]
   __int64 v52; // [rsp+70h] [rbp-69h]
-  __int128 v53; // [rsp+78h] [rbp-61h] BYREF
+  unsigned __int128 v53; // [rsp+78h] [rbp-61h] BYREF
   float v54; // [rsp+88h] [rbp-51h] BYREF
   float v55; // [rsp+8Ch] [rbp-4Dh]
-  float v56; // [rsp+90h] [rbp-49h]
+  ULONG v56; // [rsp+90h] [rbp-49h]
   float v57; // [rsp+94h] [rbp-45h]
-  __int128 v58; // [rsp+98h] [rbp-41h] BYREF
+  unsigned __int128 v58; // [rsp+98h] [rbp-41h] BYREF
   __int128 v59; // [rsp+A8h] [rbp-31h] BYREF
   _BYTE v60[20]; // [rsp+B8h] [rbp-21h] BYREF
   __int128 v61; // [rsp+D0h] [rbp-9h] BYREF
@@ -91,7 +91,7 @@ __int64 __fastcall CFilterEffect::CalcInversedWorldInputBoundsFromVisibleWorldOu
     v46 = 406;
     goto LABEL_3;
   }
-  (*(void (__fastcall **)(_DWORD *, CMILMatrix *, float *, _DWORD *, __int128 *, __int128 *))(*(_QWORD *)a1 + 256LL))(
+  (*(void (__fastcall **)(_DWORD *, CMILMatrix *, float *, _DWORD *, unsigned __int128 *, __int128 *))(*(_QWORD *)a1 + 256LL))(
     a1,
     a2,
     a3,
@@ -101,7 +101,9 @@ __int64 __fastcall CFilterEffect::CalcInversedWorldInputBoundsFromVisibleWorldOu
   v12 = (int)a1[38];
   if ( !(_DWORD)v12 )
   {
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a5, (float *)&v58);
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+      (_EVENT_DATA_DESCRIPTOR *)a5,
+      (_EVENT_DATA_DESCRIPTOR *)&v58);
     v11 = 0;
     *(_OWORD *)a6 = v61;
     goto LABEL_48;
@@ -167,8 +169,8 @@ LABEL_36:
       if ( v17 )
       {
         *(_OWORD *)v60 = v53;
-        v19 = (__int64)a2;
-        v20 = (*(__int64 (__fastcall **)(__int64, CMILMatrix *, _BYTE *, __int64, float *, __int128 *))(*(_QWORD *)v18 + 240LL))(
+        v19 = a2;
+        v20 = (*(__int64 (__fastcall **)(__int64, CMILMatrix *, _BYTE *, __int64, float *, unsigned __int128 *))(*(_QWORD *)v18 + 240LL))(
                 v18,
                 a2,
                 v60,
@@ -195,8 +197,8 @@ LABEL_36:
         v55 = 0.0;
         v24 = _mm_cvtsi32_si128(v23);
         v25 = *(_DWORD *)(v15 + 16) - *(_DWORD *)(v15 + 8);
-        v19 = (__int64)a2;
-        LODWORD(v56) = _mm_cvtepi32_ps(v24).m128_u32[0];
+        v19 = a2;
+        v56 = _mm_cvtepi32_ps(v24).m128_u32[0];
         v57 = (float)v25;
         CMILMatrix::Transform2DBoundsHelper<1>(a2, (struct MilRectF *)&v54, &v54);
         v26 = *(float *)&v53;
@@ -212,10 +214,10 @@ LABEL_36:
           v27 = v55;
         }
         v28 = *((float *)&v53 + 2);
-        if ( *((float *)&v53 + 2) > v56 )
+        if ( *((float *)&v53 + 2) > *(float *)&v56 )
         {
-          *((float *)&v53 + 2) = v56;
-          v28 = v56;
+          DWORD2(v53) = v56;
+          v28 = *(float *)&v56;
         }
         v29 = *((float *)&v53 + 3);
         if ( *((float *)&v53 + 3) > v57 )
@@ -227,20 +229,24 @@ LABEL_36:
         {
           v53 = 0uLL;
         }
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a5, (float *)&v53);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+          (_EVENT_DATA_DESCRIPTOR *)a5,
+          (_EVENT_DATA_DESCRIPTOR *)&v53);
       }
     }
     else
     {
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a5, (float *)&v53);
-      v19 = (__int64)a2;
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+        (_EVENT_DATA_DESCRIPTOR *)a5,
+        (_EVENT_DATA_DESCRIPTOR *)&v53);
+      v19 = a2;
     }
     if ( (float)(*((float *)&v53 + 2) - *(float *)&v53) <= 0.0000099999997
       || (float)(*((float *)&v53 + 3) - *((float *)&v53 + 1)) <= 0.0000099999997 )
     {
       goto LABEL_35;
     }
-    if ( !CFilterEffect::InvertTransformToCalc2DBounds(v19, &v53, &v53) )
+    if ( !CFilterEffect::InvertTransformToCalc2DBounds((__int64)v19, (__int128 *)&v53, &v53) )
     {
       break;
     }

@@ -84,9 +84,9 @@ void VfInitBootDriversLoaded()
   {
     VfObjectContextInit();
   }
-  ViThunkFindAllExportAddresses((__int64)&VfRegularThunks, v0, (__int64)&VfRegularThunksBitMapHeader);
-  ViThunkFindAllExportAddresses((__int64)&VfPoolThunks, v1, (__int64)&VfPoolThunksBitMapHeader);
-  ViThunkFindAllExportAddresses((__int64)&VfDifThunks, v2, (__int64)&VfDifThunksBitMapHeader);
+  ViThunkFindAllExportAddresses((__int64)&VfRegularThunks, v0, &VfRegularThunksBitMapHeader);
+  ViThunkFindAllExportAddresses((__int64)&VfPoolThunks, v1, &VfPoolThunksBitMapHeader);
+  ViThunkFindAllExportAddresses((__int64)&VfDifThunks, v2, &VfDifThunksBitMapHeader);
   if ( (_QWORD)ViVerifierDriverAddedThunkListHead )
   {
     NtSetDebugFilterState(0x5Du, 0, 1u);

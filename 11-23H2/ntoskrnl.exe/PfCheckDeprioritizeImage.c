@@ -18,7 +18,7 @@ _BOOL8 __fastcall PfCheckDeprioritizeImage(unsigned int a1)
   unsigned __int64 v4; // rdx
   __int64 v5; // rax
   __int64 v6; // rcx
-  BOOL v7; // ebx
+  _BOOL8 v7; // rbx
 
   v1 = a1;
   if ( !a1 )

@@ -15,7 +15,7 @@
 
 __int64 __fastcall StartupTaskActivatedEventArgsImpl::QueryInterface(
         StartupTaskActivatedEventArgsImpl *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx

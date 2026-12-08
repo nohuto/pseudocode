@@ -11,7 +11,7 @@
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonObject>::Stringify(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        _QWORD *a2)
+        IUnknownVtbl *a2)
 {
   __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
   signed int v4; // eax
@@ -20,9 +20,9 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Wind
   unsigned int v8; // [rsp+28h] [rbp-18h] BYREF
   __int128 v9; // [rsp+30h] [rbp-10h]
   __int64 v10; // [rsp+60h] [rbp+20h] BYREF
-  _QWORD *v11; // [rsp+68h] [rbp+28h] BYREF
+  IUnknownVtbl *v11; // [rsp+68h] [rbp+28h] BYREF
   __int64 v12; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v13; // [rsp+78h] [rbp+38h] BYREF
+  HRESULT (__cdecl *v13)(IUnknown *, const IID *const, void **); // [rsp+78h] [rbp+38h] BYREF
 
   v11 = a2;
   v13 = 0LL;
@@ -45,9 +45,11 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Wind
   winrt::check_hresult((signed int *)&v11, v4, &v8);
   v8 = 0;
   v9 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v5 + 56LL))(v5, &v13);
+  v6 = (*(__int64 (__fastcall **)(__int64, HRESULT (__cdecl **)(IUnknown *, const IID *const, void **)))(*(_QWORD *)v5 + 56LL))(
+         v5,
+         &v13);
   winrt::check_hresult((signed int *)&v11, v6, &v8);
   winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v12);
-  *a2 = v13;
-  return a2;
+  a2->QueryInterface = v13;
+  return &a2->QueryInterface;
 }

@@ -39,7 +39,7 @@ __int64 __fastcall HUBMISC_CreateNewDSM(__int64 *a1)
   __int128 v26; // [rsp+58h] [rbp-19h]
   __int64 v27; // [rsp+68h] [rbp-9h]
   __int128 v28; // [rsp+70h] [rbp-1h] BYREF
-  __int64 (__fastcall *v29)(); // [rsp+80h] [rbp+Fh]
+  __int64 (__fastcall *v29)(__int64); // [rsp+80h] [rbp+Fh]
   __int64 v30; // [rsp+88h] [rbp+17h]
   __int128 v31; // [rsp+90h] [rbp+1Fh]
   void *v32; // [rsp+A0h] [rbp+2Fh]
@@ -302,7 +302,7 @@ LABEL_15:
   *(_QWORD *)(v2 + 1504) = v14;
   *(_QWORD *)(v2 + 2600) = v2 + 2608;
   *(_DWORD *)(v2 + 2592) = 288;
-  Timer = ExAllocateTimer(HUBMISC_DsmEventTimer, (PVOID)v2, 4u);
+  Timer = ExAllocateTimer((PEXT_CALLBACK)HUBMISC_DsmEventTimer, (PVOID)v2, 4u);
   *(_QWORD *)(v2 + 1544) = Timer;
   if ( Timer )
   {

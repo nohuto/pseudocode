@@ -79,7 +79,11 @@ __int64 __fastcall FlRdmaBindAdapter(ULONG_PTR a1, void *a2, __int64 a3)
     FlRdmapLogInterfaceEvent((_DWORD *)v8, 0, 0);
     if ( inited )
     {
-      IoQueueWorkItem(*(PIO_WORKITEM *)(v8 + 96), FlRdmapNSINotificationWorkerRoutine, DelayedWorkQueue, (PVOID)v8);
+      IoQueueWorkItem(
+        *(PIO_WORKITEM *)(v8 + 96),
+        (PIO_WORKITEM_ROUTINE)FlRdmapNSINotificationWorkerRoutine,
+        DelayedWorkQueue,
+        (PVOID)v8);
     }
     return 0;
   }

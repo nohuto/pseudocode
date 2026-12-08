@@ -129,7 +129,7 @@ LABEL_9:
         v13 = *(_DWORD **)(a2 + 32);
         for ( *v13 = *v11; v12 < *v11; ++v12 )
         {
-          v3 = DupObjData(v6, &v13[10 * v12 + 2], &v11[10 * v12 + 2]);
+          v3 = DupObjData(v6, (__int64)&v13[10 * v12 + 2], (__int64)&v11[10 * v12 + 2]);
           if ( v3 )
           {
             break;

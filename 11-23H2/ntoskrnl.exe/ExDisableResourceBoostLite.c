@@ -28,7 +28,7 @@ void __stdcall ExDisableResourceBoostLite(PERESOURCE Resource)
   }
   KeAcquireInStackQueuedSpinLock(&Resource->SpinLock, &LockHandle);
   Resource->Flag |= 8u;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

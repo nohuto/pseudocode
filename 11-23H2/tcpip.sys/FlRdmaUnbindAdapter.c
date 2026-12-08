@@ -29,7 +29,11 @@ __int64 __fastcall FlRdmaUnbindAdapter(__int64 a1, __int64 a2)
   FlRdmapLogInterfaceEvent((_DWORD *)a2, 1, 0);
   if ( inited )
   {
-    IoQueueWorkItem(*(PIO_WORKITEM *)(a2 + 104), FlRdmapNSINotificationWorkerRoutine, DelayedWorkQueue, (PVOID)a2);
+    IoQueueWorkItem(
+      *(PIO_WORKITEM *)(a2 + 104),
+      (PIO_WORKITEM_ROUTINE)FlRdmapNSINotificationWorkerRoutine,
+      DelayedWorkQueue,
+      (PVOID)a2);
   }
   FlpUninitializePacketProviderInterface(a2);
   ExWaitForRundownProtectionReleaseCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(a2 + 88));

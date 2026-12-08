@@ -42,11 +42,11 @@ NTSTATUS __stdcall IoVerifyVolume(PDEVICE_OBJECT DeviceObject, BOOLEAN AllowRawM
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   KeWaitForSingleObject(&DeviceObject->DeviceLock, Executive, 0, 0, 0LL);
-  if ( !IopReferenceVerifyVpb((__int64)DeviceObject, (ULONG_PTR *)&v16, &DeviceObjecta) )
+  if ( !IopReferenceVerifyVpb(DeviceObject, (ULONG_PTR *)&v16, &DeviceObjecta) )
   {
     v6 = 0;
 LABEL_11:
-    if ( (int)IopCreateVpb((__int64)DeviceObject) < 0
+    if ( (int)IopCreateVpb(DeviceObject) < 0
       || (PoVolumeDevice((__int64)DeviceObject),
           v16 = 0LL,
           (int)IopMountVolume((char *)DeviceObject, AllowRawMount, 1, 0, (ULONG_PTR *)&v16) < 0) )

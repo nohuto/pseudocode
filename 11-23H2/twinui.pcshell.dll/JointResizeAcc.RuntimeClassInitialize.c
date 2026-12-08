@@ -37,10 +37,22 @@ __int64 __fastcall JointResizeAcc::RuntimeClassInitialize(JointResizeAcc *this)
     memset_0(&v6.style, 0, 0x4CuLL);
     v6.cbWndExtra = 8;
     v6.lpfnWndProc = (WNDPROC)CWRLImpWndProc<JointResizeAcc>::s_WndProcBase;
-    v6.hInstance = &_ImageBase;
+    v6.hInstance = (HINSTANCE)&_ImageBase;
     v6.lpszClassName = L"JointResizeAcc";
     RegisterClassExW(&v6);
-    CreateWindowExW(0x8200000u, L"JointResizeAcc", 0LL, 0x80000000, 0, 0, 0, 0, HWND_MESSAGE, 0LL, &_ImageBase, this);
+    CreateWindowExW(
+      0x8200000u,
+      L"JointResizeAcc",
+      0LL,
+      0x80000000,
+      0,
+      0,
+      0,
+      0,
+      HWND_MESSAGE,
+      0LL,
+      (HINSTANCE)&_ImageBase,
+      this);
     if ( *((_QWORD *)this + 5) )
     {
       return 0LL;

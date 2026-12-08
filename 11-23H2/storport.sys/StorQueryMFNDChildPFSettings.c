@@ -10,20 +10,20 @@
  *     StorSendMFNDCommand
  */
 
-__int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, _IRP *a2, _QWORD *a3)
 {
-  __int64 v3; // rdi
-  _DWORD *v5; // rbx
-  size_t v7; // r12
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
+  _IRP *MasterIrp; // rbx
+  size_t Length; // r12
   __int64 v8; // rsi
   unsigned __int16 v9; // r15
   unsigned __int8 *Pool; // rax
   unsigned __int8 *v11; // rdi
-  int v12; // ecx
+  int Flags_low; // ecx
   int v13; // r14d
   unsigned __int8 v14; // cl
   int v15; // eax
-  __int128 v16; // xmm0
+  $BB3B86D8050253E2C044819F70F3D53F v16; // xmm0
   char v18; // [rsp+28h] [rbp-51h]
   _OWORD v19[2]; // [rsp+60h] [rbp-19h] BYREF
   int v20; // [rsp+88h] [rbp+Fh]
@@ -33,9 +33,9 @@ __int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, __int64 a2, _QWORD *
   _QWORD *v24; // [rsp+F0h] [rbp+77h]
 
   v24 = a3;
-  v3 = *(_QWORD *)(a2 + 184);
-  v5 = *(_DWORD **)(a2 + 24);
-  v7 = *(unsigned int *)(v3 + 8);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  Length = CurrentStackLocation->Parameters.Read.Length;
   memset_0(v19, 0, 0x40uLL);
   v8 = 0LL;
   v9 = 0;
@@ -51,14 +51,16 @@ __int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, __int64 a2, _QWORD *
     v22 = -1073741436;
     goto LABEL_32;
   }
-  if ( *(_DWORD *)(v3 + 16) < 0x18u )
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x18 )
   {
     v22 = -1073741585;
     goto LABEL_32;
   }
-  if ( *((_WORD *)v5 + 4) == 1 && v5[3] >= 0x10u && (unsigned __int16)(*((_WORD *)v5 + 8) - 1) <= 0xFFFDu )
+  if ( LOWORD(MasterIrp->MdlAddress) == 1
+    && HIDWORD(MasterIrp->MdlAddress) >= 0x10
+    && (unsigned __int16)(LOWORD(MasterIrp->Flags) - 1) <= 0xFFFDu )
   {
-    if ( !v5 || v7 < 0x70 )
+    if ( !MasterIrp || Length < 0x70 )
     {
       v22 = -1073741789;
       goto LABEL_32;
@@ -70,40 +72,40 @@ __int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, __int64 a2, _QWORD *
       v22 = -1073741670;
       goto LABEL_32;
     }
-    v12 = *((unsigned __int16 *)v5 + 8);
+    Flags_low = LOWORD(MasterIrp->Flags);
     LOBYTE(v21) = 2;
     LODWORD(v19[0]) = v19[0] & 0xFFFFFF00 | 0xD2;
     v20 = 66;
-    v21 = v21 & 0xFF0000FF | (v12 << 8);
+    v21 = v21 & 0xFF0000FF | (Flags_low << 8);
     v22 = StorSendMFNDCommand(a1, Pool, 0LL, 0x108u, v19, v18, 2u, 0, 0, 0LL, &v23);
     v13 = v22;
     if ( v22 >= 0 )
     {
-      memset_0(v5, 0, v7);
+      memset_0(MasterIrp, 0, Length);
       if ( *(_WORD *)v11 )
       {
-        *v5 = 7340033;
+        *(_DWORD *)&MasterIrp->Type = 7340033;
         if ( (v11[36] & 1) != 0 )
         {
-          *((_WORD *)v5 + 2) |= 1u;
-          *((_WORD *)v5 + 3) = *((_WORD *)v11 + 19);
-          *((_WORD *)v5 + 4) = *((_WORD *)v11 + 20);
-          *((_WORD *)v5 + 5) = v11[42];
-          v5[4] = *((_DWORD *)v11 + 12);
-          v5[5] = *((_DWORD *)v11 + 14);
-          v5[6] = *((_DWORD *)v11 + 16);
-          v5[7] = *((_DWORD *)v11 + 18);
+          *(&MasterIrp->Size + 1) |= 1u;
+          *(&MasterIrp->Size + 2) = *((_WORD *)v11 + 19);
+          LOWORD(MasterIrp->MdlAddress) = *((_WORD *)v11 + 20);
+          WORD1(MasterIrp->MdlAddress) = v11[42];
+          MasterIrp->Flags = *((_DWORD *)v11 + 12);
+          *(&MasterIrp->Flags + 1) = *((_DWORD *)v11 + 14);
+          MasterIrp->AssociatedIrp.IrpCount = *((_DWORD *)v11 + 16);
+          HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer) = *((_DWORD *)v11 + 18);
         }
         if ( (v11[36] & 2) != 0 )
         {
-          *((_WORD *)v5 + 2) |= 2u;
-          v5[8] = 3670017;
+          *(&MasterIrp->Size + 1) |= 2u;
+          LODWORD(MasterIrp->ThreadListEntry.Flink) = 3670017;
           v14 = v11[136];
           if ( v14 )
           {
             if ( v14 == 1 )
             {
-              v5[9] = 2;
+              HIDWORD(MasterIrp->ThreadListEntry.Flink) = 2;
             }
             else
             {
@@ -112,27 +114,27 @@ __int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, __int64 a2, _QWORD *
               {
                 v15 = 3;
               }
-              v5[9] = v15;
+              HIDWORD(MasterIrp->ThreadListEntry.Flink) = v15;
             }
           }
           else
           {
-            v5[9] = 1;
+            HIDWORD(MasterIrp->ThreadListEntry.Flink) = 1;
           }
-          *((_BYTE *)v5 + 40) = v11[137];
-          *((_BYTE *)v5 + 41) = v11[138];
-          v5[11] = *((_DWORD *)v11 + 35);
-          v5[12] = *((_DWORD *)v11 + 36);
-          v5[13] = *((_DWORD *)v11 + 37);
-          v5[14] = *((_DWORD *)v11 + 38);
-          v5[15] = *((_DWORD *)v11 + 39);
-          v5[16] = *((_DWORD *)v11 + 40);
-          v5[17] = *((_DWORD *)v11 + 41);
-          v5[18] = *((_DWORD *)v11 + 42);
+          LOBYTE(MasterIrp->ThreadListEntry.Blink) = v11[137];
+          BYTE1(MasterIrp->ThreadListEntry.Blink) = v11[138];
+          HIDWORD(MasterIrp->ThreadListEntry.Blink) = *((_DWORD *)v11 + 35);
+          MasterIrp->IoStatus.Status = *((_DWORD *)v11 + 36);
+          HIDWORD(MasterIrp->IoStatus.Pointer) = *((_DWORD *)v11 + 37);
+          LODWORD(MasterIrp->IoStatus.Information) = *((_DWORD *)v11 + 38);
+          HIDWORD(MasterIrp->IoStatus.Information) = *((_DWORD *)v11 + 39);
+          *(_DWORD *)&MasterIrp->RequestorMode = *((_DWORD *)v11 + 40);
+          *(_DWORD *)&MasterIrp->Cancel = *((_DWORD *)v11 + 41);
+          LODWORD(MasterIrp->UserIosb) = *((_DWORD *)v11 + 42);
         }
-        v16 = *(_OWORD *)(v11 + 120);
+        v16 = *($BB3B86D8050253E2C044819F70F3D53F *)(v11 + 120);
         *v24 = 112LL;
-        *(_OWORD *)(v5 + 22) = v16;
+        MasterIrp->Overlay = v16;
       }
     }
     ExFreePoolWithTag(v11, 'FMaR');
@@ -146,7 +148,7 @@ __int64 __fastcall StorQueryMFNDChildPFSettings(__int64 a1, __int64 a2, _QWORD *
   if ( v13 >= 0 )
   {
 LABEL_33:
-    v8 = (__int64)v5;
+    v8 = (__int64)MasterIrp;
     goto LABEL_34;
   }
 LABEL_32:

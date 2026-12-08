@@ -35,11 +35,11 @@ void __fastcall CAutoComplete::~CAutoComplete(CAutoComplete *this)
   v2 = (HWND)*((_QWORD *)this + 141);
   if ( v2 )
   {
-    RemoveWindowSubclass(v2, CAutoComplete::s_EditWndProc, 0LL);
+    RemoveWindowSubclass(v2, (SUBCLASSPROC)CAutoComplete::s_EditWndProc, 0LL);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 147);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 148);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 172);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 147);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 148);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 172);
   LocalFree((HLOCAL)_InterlockedExchange64((volatile __int64 *)this + 144, 0LL));
   *((_DWORD *)this + 290) = 0;
   LocalFree((HLOCAL)_InterlockedExchange64((volatile __int64 *)this + 154, 0LL));
@@ -70,7 +70,7 @@ void __fastcall CAutoComplete::~CAutoComplete(CAutoComplete *this)
     CACJobManager::StopSearch(v6);
     SafeRelease<CACJobManager>((CACJobManager **)this + 9);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 149);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 149);
   if ( !*((_DWORD *)this + 355) )
   {
     CoUninitialize();

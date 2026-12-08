@@ -15,19 +15,19 @@
 __int64 __fastcall CFilterEffect::CalcEntireInputBoundsFromInputResources(__int64 a1, __int128 *a2, CMILMatrix *a3)
 {
   int v3; // eax
-  int v5; // xmm6_4
+  int Ptr; // xmm6_4
   unsigned int v6; // r13d
-  int v7; // xmm7_4
+  int Ptr_high; // xmm7_4
   unsigned int v8; // r14d
-  int v9; // xmm8_4
-  int v10; // xmm9_4
+  ULONG Size; // xmm8_4
+  ULONG Reserved; // xmm9_4
   __int64 v11; // rcx
   signed __int32 v12; // ebx
   __int64 v13; // rax
   __int128 v14; // xmm0
   signed __int32 v15; // eax
   __int64 v16; // rcx
-  float *v17; // rdx
+  _EVENT_DATA_DESCRIPTOR *v17; // rdx
   __int64 v18; // rdx
   __int64 v19; // r10
   __int64 v21; // r15
@@ -61,27 +61,25 @@ __int64 __fastcall CFilterEffect::CalcEntireInputBoundsFromInputResources(__int6
   __int128 *v49; // [rsp+60h] [rbp-A8h]
   __m256i v50; // [rsp+68h] [rbp-A0h] BYREF
   int v51; // [rsp+88h] [rbp-80h]
-  __int64 v52; // [rsp+90h] [rbp-78h] BYREF
-  int v53; // [rsp+98h] [rbp-70h]
-  int v54; // [rsp+9Ch] [rbp-6Ch]
-  _BYTE v55[20]; // [rsp+A0h] [rbp-68h] BYREF
-  __int128 v56; // [rsp+B8h] [rbp-50h] BYREF
-  _DWORD v57[4]; // [rsp+C8h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v52; // [rsp+90h] [rbp-78h] BYREF
+  _BYTE v53[20]; // [rsp+A0h] [rbp-68h] BYREF
+  __int128 v54; // [rsp+B8h] [rbp-50h] BYREF
+  _DWORD v55[4]; // [rsp+C8h] [rbp-40h] BYREF
 
   v3 = *(_DWORD *)(a1 + 32);
-  v5 = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
+  Ptr = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
   v6 = 0;
-  v7 = DWORD1(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
+  Ptr_high = DWORD1(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
   v8 = 0;
-  v9 = DWORD2(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
-  v10 = HIDWORD(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
+  Size = DWORD2(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
+  Reserved = HIDWORD(TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty);
   v46 = 0;
-  v52 = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
+  v52.Ptr = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
   v11 = v3 ^ ((unsigned __int8)v3 ^ (unsigned __int8)(v3 + 2)) & 6u;
   *(_DWORD *)(a1 + 32) = v11;
   LOBYTE(v11) = (v3 ^ (v3 ^ (v3 + 2)) & 6) & 6;
-  v53 = v9;
-  v54 = v10;
+  v52.Size = Size;
+  v52.Reserved = Reserved;
   v48 = a3;
   v49 = a2;
   v47 = 0LL;
@@ -98,9 +96,9 @@ LABEL_3:
   if ( !(_DWORD)v13 )
   {
     v14 = *a2;
-    *(_DWORD *)v55 = 0;
-    *(_OWORD *)&v55[4] = v14;
-    v15 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)&v45, 0x14u, 1, v55);
+    *(_DWORD *)v53 = 0;
+    *(_OWORD *)&v53[4] = v14;
+    v15 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)&v45, 0x14u, 1, v53);
     v12 = v15;
     if ( v15 < 0 )
     {
@@ -118,22 +116,22 @@ LABEL_3:
 LABEL_9:
     if ( v8 )
     {
-      v17 = (float *)(v45 + 4);
+      v17 = (_EVENT_DATA_DESCRIPTOR *)(v45 + 4);
       do
       {
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)&v52, v17);
-        v17 = (float *)(v18 + 20);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(&v52, v17);
+        v17 = (_EVENT_DATA_DESCRIPTOR *)(v18 + 20);
       }
       while ( v19 != 1 );
-      v10 = v54;
-      v9 = v53;
-      v7 = HIDWORD(v52);
-      v5 = v52;
+      Reserved = v52.Reserved;
+      Size = v52.Size;
+      Ptr_high = HIDWORD(v52.Ptr);
+      Ptr = v52.Ptr;
     }
-    *(_DWORD *)(a1 + 160) = v5;
-    *(_DWORD *)(a1 + 164) = v7;
-    *(_DWORD *)(a1 + 168) = v9;
-    *(_DWORD *)(a1 + 172) = v10;
+    *(_DWORD *)(a1 + 160) = Ptr;
+    *(_DWORD *)(a1 + 164) = Ptr_high;
+    *(_DWORD *)(a1 + 168) = Size;
+    *(_DWORD *)(a1 + 172) = Reserved;
     goto LABEL_14;
   }
   v21 = 0LL;
@@ -141,7 +139,7 @@ LABEL_9:
   {
     v22 = *(_QWORD *)(*(_QWORD *)(a1 + 144) + 8 * v21);
     v23 = *(_DWORD *)(*(_QWORD *)(a1 + 136) + 4 * v21);
-    v56 = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
+    v54 = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
     v24 = *(_QWORD *)(v22 + 24);
     if ( v24 )
     {
@@ -158,13 +156,13 @@ LABEL_9:
           goto LABEL_3;
         }
         v32 = *(_DWORD *)(v22 + 12) - *(_DWORD *)(v22 + 4);
-        v57[0] = 0;
-        v57[1] = 0;
+        v55[0] = 0;
+        v55[1] = 0;
         v33 = _mm_cvtsi32_si128(v32);
         v34 = *(_DWORD *)(v22 + 16) - *(_DWORD *)(v22 + 8);
-        v57[2] = _mm_cvtepi32_ps(v33).m128_u32[0];
-        *(float *)&v57[3] = (float)v34;
-        CMILMatrix::Transform2DBoundsHelper<1>(v48, (struct MilRectF *)v57, (float *)&v56);
+        v55[2] = _mm_cvtepi32_ps(v33).m128_u32[0];
+        *(float *)&v55[3] = (float)v34;
+        CMILMatrix::Transform2DBoundsHelper<1>(v48, (struct MilRectF *)v55, (float *)&v54);
       }
       else
       {
@@ -177,9 +175,9 @@ LABEL_9:
         memset(&v50.m256i_u64[1], 0, 24);
         v51 = 0;
         v29 = v26[10];
-        *(_DWORD *)v55 = v23;
-        *(_OWORD *)&v55[4] = v29;
-        v30 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)&v50.m256i_u64[1], 0x14u, 1, v55);
+        *(_DWORD *)v53 = v23;
+        *(_OWORD *)&v53[4] = v29;
+        v30 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)&v50.m256i_u64[1], 0x14u, 1, v53);
         v12 = v30;
         if ( v30 < 0 )
         {
@@ -191,17 +189,17 @@ LABEL_9:
         (*(void (__fastcall **)(_OWORD *, unsigned __int64 *, __int128 *))(*(_QWORD *)v26 + 216LL))(
           v26,
           &v50.m256i_u64[1],
-          &v56);
+          &v54);
         DynArrayImpl<0>::~DynArrayImpl<0>((__int64)&v50.m256i_i64[1]);
       }
     }
     else
     {
-      v56 = *a2;
+      v54 = *a2;
     }
     v35 = v8 + 1;
-    *(_DWORD *)v55 = v23;
-    *(_OWORD *)&v55[4] = v56;
+    *(_DWORD *)v53 = v23;
+    *(_OWORD *)&v53[4] = v54;
     if ( v8 + 1 < v8 )
     {
       break;
@@ -209,7 +207,7 @@ LABEL_9:
     v36 = 0;
     if ( v35 > v6 )
     {
-      v40 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)&v45, 0x14u, 1, v55);
+      v40 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)&v45, 0x14u, 1, v53);
       v36 = v40;
       v12 = v40;
       if ( v40 < 0 )
@@ -226,8 +224,8 @@ LABEL_9:
       v38 = v8++;
       HIDWORD(v47) = v35;
       v39 = 5 * v38;
-      *(_OWORD *)(v45 + 4 * v39) = *(_OWORD *)v55;
-      *(_DWORD *)(v37 + 4 * v39 + 16) = *(_DWORD *)&v55[16];
+      *(_OWORD *)(v45 + 4 * v39) = *(_OWORD *)v53;
+      *(_DWORD *)(v37 + 4 * v39 + 16) = *(_DWORD *)&v53[16];
     }
     v12 = v36;
     if ( ++v21 >= v50.m256i_i64[0] )

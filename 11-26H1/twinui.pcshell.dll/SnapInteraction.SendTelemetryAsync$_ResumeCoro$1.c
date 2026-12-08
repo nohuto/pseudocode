@@ -42,13 +42,13 @@ void __fastcall SnapInteraction::SendTelemetryAsync__ResumeCoro_1(__int64 a1, __
           wil::details::in1diag3::Log_CaughtException(
             retaddr,
             (void *)0x26,
-            (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\interactiontracker.cpp",
+            (__int64)"pcshell\\twinui\\snapcomponent\\lib\\interactiontracker.cpp",
             v5);
           v3 = (_WORD *)a1;
           v4 = a1 + 8;
         }
 LABEL_4:
-        winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)(v4 + 16));
+        winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)(v4 + 16));
         if ( v3[5] )
         {
           operator delete(v3, (const struct std::nothrow_t *)0x30);
@@ -62,6 +62,6 @@ LABEL_4:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -19,7 +19,7 @@ __int64 __fastcall xxxPollAndWaitForSingleObject(PVOID Object, void *a2, unsigne
   struct tagTHREADINFO *v7; // rax
   __int64 v8; // rdx
   ULONG64 v9; // rbp
-  int v10; // ebx
+  signed int v10; // ebx
   NTSTATUS v11; // ebx
   __int64 v12; // rdx
   __int64 v13; // rcx

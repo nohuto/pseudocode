@@ -8,7 +8,7 @@
  *     TxfLookupNextIsoName
  */
 
-__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, UNICODE_STRING *a3, __int64 a4)
 {
   const void *v7; // rbx
   RTL_AVL_TABLE *v8; // rcx
@@ -21,16 +21,16 @@ __int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   __int16 v15; // ax
   __int16 *v16; // rax
   __int16 v17; // ax
-  __int64 v18; // rax
+  WCHAR *v18; // rax
   bool v19; // zf
   __int64 v20; // rcx
   __int16 *v21; // rax
   __int16 v22; // dx
-  unsigned __int16 v23; // cx
-  __int16 v24; // ax
+  __int64 v23; // rcx
+  __int64 v24; // rax
   PVOID v26[2]; // [rsp+30h] [rbp-48h] BYREF
   __int64 Buffer; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v28; // [rsp+48h] [rbp-30h]
+  PWCH v28; // [rsp+48h] [rbp-30h]
   __int16 *v29; // [rsp+80h] [rbp+8h] BYREF
   __int64 v30; // [rsp+88h] [rbp+10h]
 
@@ -45,8 +45,8 @@ __int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   }
   ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a2 + 528) + 64LL) + 136LL), 1u);
   LOWORD(Buffer) = 0;
-  WORD1(Buffer) = (unsigned __int8)(*(_WORD *)a3 >> 1);
-  v28 = *(_QWORD *)(a3 + 8);
+  WORD1(Buffer) = (unsigned __int8)(a3->Length >> 1);
+  v28 = a3->Buffer;
   v8 = (RTL_AVL_TABLE *)(*(_QWORD *)(a2 + 528) + 120LL);
   v26[1] = 0LL;
   v9 = (__int16 *)RtlLookupElementGenericTableAvl(v8, &Buffer);
@@ -104,12 +104,12 @@ LABEL_31:
           {
             if ( v17 == 1 )
             {
-              v18 = v13 + 16;
+              v18 = (WCHAR *)(v13 + 16);
             }
             else
             {
               v19 = v17 == 2;
-              v18 = v13 + 102;
+              v18 = (WCHAR *)(v13 + 102);
               if ( !v19 )
               {
                 v18 = 0LL;
@@ -118,7 +118,7 @@ LABEL_31:
           }
           else
           {
-            v18 = *(_QWORD *)(v13 + 8);
+            v18 = *(WCHAR **)(v13 + 8);
           }
           v28 = v18;
           while ( 1 )
@@ -137,16 +137,16 @@ LABEL_31:
               goto LABEL_31;
             }
           }
-          v23 = 2 * *(unsigned __int8 *)(v13 + 2);
+          v23 = (unsigned __int16)(2 * *(unsigned __int8 *)(v13 + 2));
           *(_WORD *)a4 = v23;
           v24 = *(_WORD *)v13 & 3;
-          if ( v24 )
+          if ( (_WORD)v24 )
           {
-            if ( v24 == 1 )
+            if ( (_WORD)v24 == 1 )
             {
               v7 = (const void *)(v13 + 16);
             }
-            else if ( v24 == 2 )
+            else if ( (_WORD)v24 == 2 )
             {
               v7 = (const void *)(v13 + 102);
             }
@@ -155,7 +155,7 @@ LABEL_31:
           {
             v7 = *(const void **)(v13 + 8);
           }
-          memmove(*(void **)(a4 + 8), v7, v23);
+          memmove(*(void **)(a4 + 8), v7, (unsigned __int16)v23);
         }
       }
     }

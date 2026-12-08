@@ -25,7 +25,7 @@
 int __fastcall PspWow64SetContextThread(PETHREAD Thread, ULONG *a2, int a3, char a4)
 {
   _KPROCESS *Process; // r12
-  __int64 v9; // rax
+  ULONG *v9; // rax
   int result; // eax
   bool v11; // zf
   ULONG v12; // edi
@@ -77,12 +77,12 @@ int __fastcall PspWow64SetContextThread(PETHREAD Thread, ULONG *a2, int a3, char
   }
   if ( a4 )
   {
-    v9 = 0x7FFFFFFF0000LL;
+    v9 = (ULONG *)0x7FFFFFFF0000LL;
     if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
     {
-      v9 = (__int64)a2;
+      v9 = a2;
     }
-    v36 = *(_DWORD *)v9;
+    v36 = *v9;
   }
   else
   {
@@ -128,7 +128,7 @@ int __fastcall PspWow64SetContextThread(PETHREAD Thread, ULONG *a2, int a3, char
     v19 = IoThreadToProcess(Thread);
     if ( v19 == IoThreadToProcess(Threada) && (*(_DWORD *)&Process->0 & 0x20) != 0 && (*v17 & 0x10001) == 0x10001 )
     {
-      ThreadTeb = (void *)PsGetThreadTeb((__int64)Thread);
+      ThreadTeb = (void *)PsGetThreadTeb(Thread);
       if ( !RtlGuardIsValidWow64StackPointer(v17[49], ThreadTeb) )
       {
         return -1073741811;
@@ -158,7 +158,7 @@ int __fastcall PspWow64SetContextThread(PETHREAD Thread, ULONG *a2, int a3, char
           result = RtlInitializeExtendedContext((PCONTEXT)&v34, 0x10001Fu, &v39);
           if ( result >= 0 )
           {
-            result = PspGetContextThreadInternal((__int64)Thread, (__int64)&v34, 0, 1, 1);
+            result = PspGetContextThreadInternal(Thread, (__int64)&v34, 0, 1, 1);
             if ( result >= 0 )
             {
               result = v20
@@ -199,7 +199,7 @@ int __fastcall PspWow64SetContextThread(PETHREAD Thread, ULONG *a2, int a3, char
                   {
                     if ( v35 )
                     {
-                      EtwTiLogSetContextThread(KeGetCurrentThread()->PreviousMode, (__int64)Thread, (__int64)v17, v36);
+                      EtwTiLogSetContextThread(KeGetCurrentThread()->PreviousMode, Thread, (__int64)v17, v36);
                     }
                   }
                   return v26;

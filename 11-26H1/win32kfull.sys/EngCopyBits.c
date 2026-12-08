@@ -145,9 +145,9 @@ BOOL __stdcall EngCopyBits(
   LONG v68; // eax
   LONG v69; // r9d
   LONG v70; // eax
-  int v71; // edx
-  int v72; // r8d
-  int v73; // eax
+  LONG v71; // edx
+  LONG v72; // r8d
+  LONG v73; // eax
   int v74; // ebx
   __int64 v75; // rbx
   struct Gre::Base::SESSION_GLOBALS *v76; // r14
@@ -184,7 +184,7 @@ BOOL __stdcall EngCopyBits(
   int v107; // [rsp+150h] [rbp-208h]
   int v108; // [rsp+154h] [rbp-204h]
   int v109; // [rsp+158h] [rbp-200h]
-  unsigned int v110; // [rsp+15Ch] [rbp-1FCh]
+  LONG v110; // [rsp+15Ch] [rbp-1FCh]
   int v111; // [rsp+160h] [rbp-1F8h]
   unsigned __int64 v112; // [rsp+168h] [rbp-1F0h]
   POINTL v113; // [rsp+170h] [rbp-1E8h]

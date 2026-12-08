@@ -42,7 +42,7 @@ __int64 __fastcall winrt::hresult_error::hresult_error(__int64 a1, unsigned int 
   v8 = *winrt::com_ptr<winrt::impl::IRestrictedErrorInfo>::operator=(v4, (__int64 *)&pbstr);
   if ( pbstr )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&pbstr);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&pbstr);
   }
   if ( v8 )
   {
@@ -56,7 +56,7 @@ __int64 __fastcall winrt::hresult_error::hresult_error(__int64 a1, unsigned int 
     if ( pbstr )
     {
       (*(void (__fastcall **)(BSTR, _QWORD))(*(_QWORD *)pbstr + 40LL))(pbstr, 0LL);
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&pbstr);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&pbstr);
     }
   }
   else
@@ -95,7 +95,7 @@ __int64 __fastcall winrt::hresult_error::hresult_error(__int64 a1, unsigned int 
   }
   if ( pperrinfo )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&pperrinfo);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&pperrinfo);
   }
   return a1;
 }

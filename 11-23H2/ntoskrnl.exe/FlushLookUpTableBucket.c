@@ -19,7 +19,7 @@
 __int64 __fastcall FlushLookUpTableBucket(__int64 a1, unsigned int a2)
 {
   __int64 v2; // r12
-  ULONG_PTR v4; // rdi
+  __int64 v4; // rdi
   struct _KTHREAD *CurrentThread; // rbp
   KIRQL v6; // r14
   __int64 v7; // rbx
@@ -52,8 +52,7 @@ __int64 __fastcall FlushLookUpTableBucket(__int64 a1, unsigned int a2)
   v7 = 0LL;
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
   {
     _BitScanForward(&v9, AbEntrySummary);
     v25 = v9;
@@ -77,7 +76,7 @@ __int64 __fastcall FlushLookUpTableBucket(__int64 a1, unsigned int a2)
     }
     _enable();
     v7 = (__int64)(&CurrentThread[1].Process + 12 * v25);
-    if ( v4 - qword_140C65AA8 < 0x8000000000LL )
+    if ( (unsigned __int64)(v4 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)CurrentThread->ApcState.Process);
     }
@@ -129,7 +128,7 @@ __int64 __fastcall FlushLookUpTableBucket(__int64 a1, unsigned int a2)
   v16 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v16 & 2) != 0 && (v16 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v4);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v4);
   }
   KeAbPostRelease(v4);
   FlushEventEntryList(*(_QWORD *)(*(_QWORD *)(a1 + 344) + 32LL), v13);

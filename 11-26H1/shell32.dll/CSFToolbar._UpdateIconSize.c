@@ -10,7 +10,7 @@
 
 _BOOL8 __fastcall CSFToolbar::_UpdateIconSize(CSFToolbar *this, int a2, int a3)
 {
-  BOOL v5; // esi
+  _BOOL8 v5; // rsi
   bool v6; // zf
   void **v7; // rdi
   int v8; // eax
@@ -21,7 +21,7 @@ _BOOL8 __fastcall CSFToolbar::_UpdateIconSize(CSFToolbar *this, int a2, int a3)
   if ( !v6 )
   {
     v7 = (void **)((char *)this + 320);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 40);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 40);
     v8 = *((_DWORD *)this + 92);
     if ( (v8 & 0x2000) == 0 )
     {

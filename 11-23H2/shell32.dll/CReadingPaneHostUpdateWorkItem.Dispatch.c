@@ -107,9 +107,9 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::Dispatch(CReadingPaneHostUpda
         {
           (*(void (__fastcall **)(_QWORD, _EVENT_DATA_DESCRIPTOR *))(**(_QWORD **)value + 24LL))(*(_QWORD *)value, &v20);
         }
-        v14 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)*v3 + 40, (__int64 *)&v20);
+        v14 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)*v3 + 40, &v20);
         *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v14) + 16) = v12;
-        tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>((__int64 *)&v20);
+        tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v20);
         ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)value);
       }
       if ( v12 < 0 )

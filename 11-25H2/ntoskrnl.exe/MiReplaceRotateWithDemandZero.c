@@ -82,7 +82,7 @@ LABEL_8:
   v12->ByteCount = a3;
   v12->MdlFlags = 0x2000;
   VadCacheAttribute = MiGetVadCacheAttribute((__int64)a1);
-  v15 = MiSwitchToTransition((ULONG_PTR)v12, a1, VadCacheAttribute);
+  v15 = MiSwitchToTransition(v12, a1, VadCacheAttribute);
   ByteCount = v12->ByteCount;
   v17 = v15;
   if ( ByteCount != a3 )

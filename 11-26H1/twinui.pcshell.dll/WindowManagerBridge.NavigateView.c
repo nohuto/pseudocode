@@ -21,7 +21,7 @@ __int64 __fastcall WindowManagerBridge::NavigateView(__int64 a1, int a2, int a3)
   v9 = a2;
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 280) + 216LL))(*(_QWORD *)(a1 + 280));
   v4 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v8,
+         (HSTRING_HEADER *)v8,
          (__int64)&v9,
          a1,
          (__int64)&v10);

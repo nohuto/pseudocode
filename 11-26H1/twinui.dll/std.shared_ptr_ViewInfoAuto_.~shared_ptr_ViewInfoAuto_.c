@@ -46,5 +46,5 @@
 // attributes: thunk
 void __fastcall std::shared_ptr<ViewInfoAuto>::~shared_ptr<ViewInfoAuto>(__int64 a1)
 {
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(a1);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)a1);
 }

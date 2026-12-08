@@ -94,7 +94,7 @@ LABEL_21:
       v8,
       (__int64)"clientcore\\windows\\dwm\\udwm\\projectedshadowscene.cpp",
       (const char *)(unsigned int)v7);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v11);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v11);
     return (unsigned int)v5;
   }
   v7 = CProjectedShadowScene::CProjectedShadowSceneInstance::SetReceiver(*v2, v11);
@@ -119,6 +119,6 @@ LABEL_21:
     v8 = 181LL;
     goto LABEL_21;
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v11);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v11);
   return 0LL;
 }

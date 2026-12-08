@@ -25,7 +25,7 @@
 
 __int64 __fastcall NtfsFlushStreamThroughCache(
         __int64 a1,
-        __int64 a2,
+        _IRP *a2,
         __int64 a3,
         LARGE_INTEGER *a4,
         __int64 a5,
@@ -33,7 +33,7 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
         _BYTE *a7)
 {
   __int64 v8; // rbx
-  _FILE_OBJECT *v10; // rcx
+  _FILE_OBJECT *FileObject; // rcx
   __int64 *v11; // r13
   __int64 v12; // rsi
   _BYTE *v13; // r15
@@ -41,16 +41,16 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   unsigned int v15; // r12d
   int v16; // eax
   __int64 v17; // r12
-  __int64 QuadPart; // rdx
-  __int64 v19; // rsi
+  LONGLONG QuadPart; // rdx
+  LONGLONG v19; // rsi
   bool v20; // cc
   char v22; // cl
   LONGLONG v23; // r15
   LONGLONG v24; // r13
   char IsRangeAllocated; // al
-  __int64 v26; // r8
+  LONGLONG v26; // r8
   LONGLONG v27; // rcx
-  signed __int64 v28; // r9
+  LONGLONG v28; // r9
   int v29; // edx
   signed __int64 v30; // rcx
   signed __int64 v31; // r10
@@ -60,7 +60,7 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   int v35; // r8d
   signed __int64 v36; // rcx
   signed __int64 v37; // r9
-  __int64 v38; // rax
+  LONGLONG v38; // rax
   __int64 v39; // rax
   __int64 v40; // rcx
   LONGLONG v41; // [rsp+30h] [rbp-78h] BYREF
@@ -75,8 +75,8 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   v42 = 0LL;
   MdlChain = 0LL;
   IoStatus = 0LL;
-  v10 = *(_FILE_OBJECT **)(*(_QWORD *)(a2 + 184) + 48LL);
-  v46 = v10;
+  FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
+  v46 = FileObject;
   v11 = (__int64 *)(a3 + 176);
   v45 = (__int64 *)(a3 + 176);
   v12 = *(_QWORD *)(*(_QWORD *)(a3 + 176) + 96LL);
@@ -84,7 +84,7 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   v13 = a7;
   while ( 1 )
   {
-    CcCanIWrite(v10, 0x40000u, 1u, 0);
+    CcCanIWrite(FileObject, 0x40000u, 1u, 0);
     NtfsPurgeFileRecordCache(a1);
     NtfsAcquirePagingResourceExclusive(a1, v8, 1u);
     *v13 = 1;
@@ -309,12 +309,12 @@ LABEL_19:
     }
     *(_DWORD *)(a1 + 12) &= ~0x4000000u;
     NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&IoStatus.0);
-    *(_DWORD *)(a2 + 48) = NtfsFlushUserStream(a1, v8, a4, v19, 0);
+    a2->IoStatus.Status = NtfsFlushUserStream(a1, v8, a4, v19, 0);
     if ( *(_DWORD *)(a1 + 20) == -1073741432 )
     {
       *(_DWORD *)(a1 + 384) = 13;
     }
-    NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)(a2 + 48));
+    NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&a2->IoStatus.0);
     if ( *(_DWORD *)(v8 + 436) )
     {
       NtfsFreeReservedClusters(a1, v8, a4->QuadPart, v19, 1);
@@ -334,7 +334,7 @@ LABEL_19:
     v13 = a7;
     *a7 = 0;
     v12 = v44;
-    v10 = v46;
+    FileObject = v46;
   }
   v15 = -1073741816;
 LABEL_37:

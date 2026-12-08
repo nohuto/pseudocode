@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=5 #try_helpers=1
 void __fastcall CMultitaskingViewManager::PrelaunchUnderlay__ResumeCoro_1(__int64 a1, __int64 a2, __int64 a3)
 {
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // rdx
   __int64 v6; // rax
@@ -133,6 +133,6 @@ LABEL_17:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

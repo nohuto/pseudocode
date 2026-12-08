@@ -63,7 +63,7 @@ char *__fastcall NtfsCopyFromMdl(__int64 a1, __int64 a2, unsigned int a3, unsign
       v14 = 4096LL;
     }
     memmove(&a5[(unsigned int)v6 - v9], v13, v14);
-    NtfsReservedUnmapBuffer(v12, (__int64)&v16);
+    NtfsReservedUnmapBuffer(v12, &v16);
     result = (char *)v9;
     v9 -= 4096;
     if ( (unsigned int)result < 0x1000 )

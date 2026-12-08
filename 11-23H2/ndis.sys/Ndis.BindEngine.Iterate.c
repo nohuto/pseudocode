@@ -497,7 +497,7 @@ LABEL_67:
   }
   ndisPostProcessRestartParametersAfterProtocols(this->m_miniport, &v79);
   ndisMRecalculateMiniportStackAfterBinding(this->m_miniport);
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&this->m_miniport->MiniportOwner);
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&this->m_miniport->MiniportOwner);
   v65 = this->m_miniport->Bindings.Filters.m_numElements;
   if ( this->m_miniport->Bindings.Filters.m_numElements )
   {
@@ -509,7 +509,7 @@ LABEL_67:
       {
         wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>::`scalar deleting destructor'(v68);
         Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::moveElements(
-          (__int64)p_Filters,
+          p_Filters,
           v67 + 1,
           v67,
           p_Filters->m_numElements - v67 - 1);

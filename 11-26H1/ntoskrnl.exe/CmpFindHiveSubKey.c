@@ -31,7 +31,7 @@ bool __fastcall CmpFindHiveSubKey(
   if ( a3 && *(_WORD *)a3 )
   {
     *(_OWORD *)v15 = *a3;
-    if ( !CmpGetNextName(v15, (__int64)&String2, &v16) )
+    if ( !CmpGetNextName(v15, &String2, &v16) )
     {
       return 0;
     }

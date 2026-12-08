@@ -38,7 +38,7 @@ void __fastcall xxxHelpLoop(ShellWindowManagement *hWnd)
   __int64 v11; // rdx
   __int64 v12; // rcx
   __int64 v13; // r8
-  HWND v14; // rbx
+  ShellWindowManagement *v14; // rbx
   __int64 v15; // rdx
   __int64 v16; // rcx
   __int64 Parent; // rsi
@@ -117,9 +117,9 @@ void __fastcall xxxHelpLoop(ShellWindowManagement *hWnd)
       v14 = 0LL;
       if ( v10 != hWnd )
       {
-        v14 = (HWND)v10;
+        v14 = v10;
       }
-      if ( !v14 && (!*(_DWORD *)(*((_QWORD *)hWnd + 5) + 280LL) || (v14 = (HWND)hWnd) == 0LL) )
+      if ( !v14 && (!*(_DWORD *)(*((_QWORD *)hWnd + 5) + 280LL) || (v14 = hWnd) == 0LL) )
       {
         ThreadUnlock1(v12, v11, v13);
         goto LABEL_33;

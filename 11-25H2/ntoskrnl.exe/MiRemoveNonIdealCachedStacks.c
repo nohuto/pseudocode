@@ -12,8 +12,8 @@
 PSLIST_ENTRY __fastcall MiRemoveNonIdealCachedStacks(_SLIST_HEADER *a1)
 {
   PSLIST_ENTRY result; // rax
-  _SLIST_ENTRY *i; // rdi
-  _SLIST_ENTRY *v4; // rbx
+  PSLIST_ENTRY i; // rdi
+  PSLIST_ENTRY v4; // rbx
   _SLIST_ENTRY *v5; // rbp
   _SLIST_HEADER *v6; // rcx
   unsigned __int64 Next; // rdx

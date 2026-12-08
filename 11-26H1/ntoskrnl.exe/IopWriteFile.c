@@ -114,7 +114,7 @@ __int64 __fastcall IopWriteFile(
     FastIoWrite = DeviceObject->DriverObject->FastIoDispatch->FastIoWrite;
     if ( (MmVerifierData & 0x10) != 0 && (DriverObject = DeviceObject->DriverObject, MmIsDriverVerifying(DriverObject)) )
     {
-      v22 = VfFastIoSnapState((__int64)DriverObject);
+      v22 = VfFastIoSnapState(DriverObject);
       v20 = DeviceObject;
     }
     else

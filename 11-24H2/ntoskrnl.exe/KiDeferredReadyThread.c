@@ -36,10 +36,10 @@ __int64 __fastcall KiDeferredReadyThread(struct _KPRCB *a1, __int64 a2, __int64 
       }
       if ( (v5 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
       }
     }
     while ( Next );
   }
-  return KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+  return KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
 }

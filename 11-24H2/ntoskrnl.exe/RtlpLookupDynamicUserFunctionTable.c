@@ -23,18 +23,12 @@ __int64 __fastcall RtlpLookupDynamicUserFunctionTable(unsigned __int64 a1, __int
   int v10; // r10d
   int v11; // r15d
   int v12; // r9d
-  char *v13; // r11
-  char *v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  bool v18; // zf
-  __int64 v19; // rcx
-  unsigned int v20; // edx
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int128 v25; // [rsp+30h] [rbp-48h]
+  PVOID v13; // r11
+  unsigned __int64 v14; // rcx
+  bool v15; // zf
+  __int64 v16; // rcx
+  unsigned int v17; // edx
+  __int128 v19; // [rsp+30h] [rbp-48h]
 
   CurrentThread = KeGetCurrentThread();
   Process = CurrentThread->Process;
@@ -66,8 +60,8 @@ __int64 __fastcall RtlpLookupDynamicUserFunctionTable(unsigned __int64 a1, __int
             goto LABEL_32;
           }
           v12 = (v10 + v11) >> 1;
-          v13 = (char *)*((_QWORD *)&Blink[1].Blink + 3 * v12);
-          v14 = &v13[*((unsigned int *)&Blink[2].Flink + 6 * v12)];
+          v13 = (PVOID)*((_QWORD *)&Blink[1].Blink + 3 * v12);
+          v14 = (unsigned __int64)v13 + *((unsigned int *)&Blink[2].Flink + 6 * v12);
           if ( a1 >= (unsigned __int64)v13 )
           {
             break;
@@ -80,12 +74,12 @@ __int64 __fastcall RtlpLookupDynamicUserFunctionTable(unsigned __int64 a1, __int
         }
         if ( RtlKernelScpFunctionTableSize && a1 > 0x7FFFFFFEFFFFLL )
         {
-          if ( a1 < (unsigned __int64)v14 )
+          if ( a1 < v14 )
           {
 LABEL_16:
-            v25 = *(__int128 *)((char *)&Blink[1] + 24 * v12);
+            v19 = *(__int128 *)((char *)&Blink[1] + 24 * v12);
             v9 = *((_QWORD *)&Blink[2].Flink + 3 * v12);
-            v14 = (char *)*((_QWORD *)&Blink[1].Blink + 3 * v12);
+            v14 = *((_QWORD *)&Blink[1].Blink + 3 * v12);
 LABEL_17:
             *(_QWORD *)(a2 + 8) = v14;
             *(_DWORD *)(a2 + 16) = v9;
@@ -94,36 +88,36 @@ LABEL_17:
               ExfReleasePushLockShared(p_SwapListEntry);
             }
             KeAbPostRelease((ULONG_PTR)p_SwapListEntry);
-            v18 = CurrentThread->SpecialApcDisable++ == -1;
-            if ( v18
+            v15 = CurrentThread->SpecialApcDisable++ == -1;
+            if ( v15
               && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
             {
-              KiCheckForKernelApcDelivery(1LL, v15, v16, v17);
+              KiCheckForKernelApcDelivery();
             }
-            v19 = *(_QWORD *)(v25 + 16);
-            *(_QWORD *)a2 = v19;
-            v20 = *(_DWORD *)(v25 + 84);
-            if ( v20 > 0x15555555 )
+            v16 = *(_QWORD *)(v19 + 16);
+            *(_QWORD *)a2 = v16;
+            v17 = *(_DWORD *)(v19 + 84);
+            if ( v17 > 0x15555555 )
             {
               RtlRaiseStatus(STATUS_INTEGER_OVERFLOW);
             }
-            *(_DWORD *)(a2 + 20) = 12 * v20;
-            if ( 12 * v20 )
+            *(_DWORD *)(a2 + 20) = 12 * v17;
+            if ( 12 * v17 )
             {
-              if ( (v19 & 3) != 0 )
+              if ( (v16 & 3) != 0 )
               {
                 ExRaiseDatatypeMisalignment();
               }
             }
-            return v19;
+            return v16;
           }
-          if ( a1 < (unsigned __int64)&v14[v9] && v13 != PsHalImageBase && v13 != PsNtosImageBase )
+          if ( a1 < v14 + v9 && v13 != PsHalImageBase && v13 != PsNtosImageBase )
           {
-            *(_QWORD *)&v25 = &RtlKernelScpFunctionTable;
+            *(_QWORD *)&v19 = &RtlKernelScpFunctionTable;
             goto LABEL_17;
           }
         }
-        if ( a1 < (unsigned __int64)v14 )
+        if ( a1 < v14 )
         {
           goto LABEL_16;
         }
@@ -136,10 +130,10 @@ LABEL_32:
       ExfReleasePushLockShared(p_SwapListEntry);
     }
     KeAbPostRelease((ULONG_PTR)p_SwapListEntry);
-    v18 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v18 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v15 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v15 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(1LL, v21, v22, v23);
+      KiCheckForKernelApcDelivery();
     }
   }
   return 0LL;

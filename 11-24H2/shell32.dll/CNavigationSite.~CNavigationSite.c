@@ -11,6 +11,6 @@
 void __fastcall CNavigationSite::~CNavigationSite(CNavigationSite *this)
 {
   *((_QWORD *)this + 6) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
   CProfferService::~CProfferService(this);
 }

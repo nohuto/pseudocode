@@ -13,7 +13,7 @@ __int64 __fastcall MiCheckHoldFaultForHotPatch(__int64 a1, __int64 a2)
   bool v2; // zf
   __int64 v4; // r15
   unsigned int v5; // esi
-  __int64 v6; // r12
+  _MMSUPPORT_FULL *v6; // r12
   _QWORD *v7; // rdi
   _QWORD *v8; // rax
   unsigned __int64 v9; // rcx
@@ -33,7 +33,7 @@ __int64 __fastcall MiCheckHoldFaultForHotPatch(__int64 a1, __int64 a2)
   }
   v4 = a2 + 56;
   v5 = 0;
-  v6 = *(_QWORD *)(a2 + 56);
+  v6 = *(_MMSUPPORT_FULL **)(a2 + 56);
   v7 = (_QWORD *)(a1 + 24);
   while ( 1 )
   {

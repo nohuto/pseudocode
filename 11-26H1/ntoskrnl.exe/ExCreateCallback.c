@@ -99,7 +99,7 @@ LABEL_3:
       *((_QWORD *)v19 + 3) = v19 + 16;
       *((_QWORD *)v19 + 2) = v19 + 16;
       *((_QWORD *)v19 + 1) = 0LL;
-      ExpLockCallbackListExclusive((__int64)CurrentThread, v16, v17, v18);
+      ExpLockCallbackListExclusive(CurrentThread, v16, v17, v18);
       v20 = (_QWORD *)qword_140EFF898;
       if ( *(__int64 **)qword_140EFF898 != &ExpCallbackListHead )
       {
@@ -109,7 +109,7 @@ LABEL_3:
       *((_QWORD *)v19 + 5) = &ExpCallbackListHead;
       *v20 = v19 + 40;
       qword_140EFF898 = (__int64)(v19 + 40);
-      ExpUnlockCallbackListExclusive((__int64)CurrentThread);
+      ExpUnlockCallbackListExclusive(CurrentThread);
       inserted = ObInsertObjectEx(v19, 0LL, 1, 0, 0, 0LL, (__int64 *)&Handle);
       if ( inserted >= 0 )
       {

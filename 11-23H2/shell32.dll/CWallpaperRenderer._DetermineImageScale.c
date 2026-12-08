@@ -9,7 +9,7 @@
  *     __security_check_cookie
  */
 
-void __fastcall CWallpaperRenderer::_DetermineImageScale(__int64 a1, _DWORD *a2, int a3, char a4, int *a5, int *a6)
+void __fastcall CWallpaperRenderer::_DetermineImageScale(__int64 a1, RECT *a2, int a3, char a4, int *a5, int *a6)
 {
   int v8; // r9d
   int SystemMetrics; // ebx
@@ -23,8 +23,8 @@ void __fastcall CWallpaperRenderer::_DetermineImageScale(__int64 a1, _DWORD *a2,
   __int64 v17; // rcx
   struct tagRECT v18; // [rsp+28h] [rbp-30h] BYREF
 
-  v8 = a2[3] - a2[1];
-  SystemMetrics = a2[2] - *a2;
+  v8 = a2->bottom - a2->top;
+  SystemMetrics = a2->right - a2->left;
   if ( a3 == 5 )
   {
     if ( *(_DWORD *)(a1 + 24) == 3 && (v17 = *(_QWORD *)(a1 + 16)) != 0 )

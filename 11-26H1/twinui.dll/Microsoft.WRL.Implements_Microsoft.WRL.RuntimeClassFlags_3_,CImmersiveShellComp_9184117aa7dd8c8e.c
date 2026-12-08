@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<
         _QWORD *a3)
 {
   unsigned int CanCastTo; // r9d
-  _DWORD *v4; // r11
+  struct _GUID *v4; // r11
   BOOL IsEqualGUID; // eax
   _QWORD *v6; // r8
   __int64 v7; // r10

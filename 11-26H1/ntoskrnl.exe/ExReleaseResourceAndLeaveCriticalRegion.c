@@ -27,7 +27,7 @@ void __stdcall ExReleaseResourceAndLeaveCriticalRegion(PERESOURCE Resource)
   UCHAR ReservedLowFlags; // cl
   ULONG_PTR v3; // rdi
   unsigned __int8 v4; // r15
-  _QWORD *v5; // rdx
+  struct _KLOCK_ENTRY *v5; // rdx
   struct _KTHREAD *v6; // r8
   int v7; // r14d
   int v8; // r14d
@@ -188,7 +188,7 @@ LABEL_53:
   LockHandle.OldIrql = v4;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
+    v5 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
     if ( v5 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v5);
@@ -208,7 +208,7 @@ LABEL_53:
   if ( (Resource->ReservedLowFlags & 0x80u) != 0 )
   {
     v7 = DWORD1(PerfGlobalGroupMask[0]);
-    if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource) && Resource->OwnerEntry.OwnerThread != v3 )
+    if ( ExpResourceEnforcesOwnershipTransfer(Resource) && Resource->OwnerEntry.OwnerThread != v3 )
     {
       KeBugCheckEx(0xE3u, (ULONG_PTR)Resource, v3, (ULONG_PTR)Resource->OwnerTable, 1uLL);
     }
@@ -229,7 +229,7 @@ LABEL_27:
       }
       goto LABEL_29;
     }
-    ExpFreeOwnerEntry((__int64)&Resource->OwnerEntry);
+    ExpFreeOwnerEntry(&Resource->OwnerEntry);
     ContentionCount = Resource->ContentionCount;
     v11 = 0LL;
     v12 = Resource->ReservedLowFlags;
@@ -340,7 +340,7 @@ LABEL_63:
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     goto LABEL_87;
   }
-  ExpFreeOwnerEntry((__int64)p_OwnerEntry);
+  ExpFreeOwnerEntry(p_OwnerEntry);
   v37 = 0LL;
   v38 = Resource->ReservedLowFlags;
   ActiveEntries = Resource->ActiveEntries;

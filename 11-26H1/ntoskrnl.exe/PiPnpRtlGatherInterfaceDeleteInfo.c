@@ -20,7 +20,7 @@ __int64 __fastcall PiPnpRtlGatherInterfaceDeleteInfo(_WORD *a1, void ***a2)
 {
   _WORD *v2; // rsi
   void **Pool2; // rax
-  __int64 *v6; // rbx
+  _QWORD *v6; // rbx
   int Object; // ebx
   __int64 v8; // rax
   int ObjectProperty; // eax
@@ -31,7 +31,7 @@ __int64 __fastcall PiPnpRtlGatherInterfaceDeleteInfo(_WORD *a1, void ***a2)
   int v14; // eax
   __int64 v16; // [rsp+60h] [rbp-49h] BYREF
   __int64 v17; // [rsp+68h] [rbp-41h] BYREF
-  __int128 v18; // [rsp+70h] [rbp-39h] BYREF
+  GUID v18; // [rsp+70h] [rbp-39h] BYREF
   wchar_t v19[40]; // [rsp+80h] [rbp-29h] BYREF
 
   v2 = 0LL;
@@ -40,7 +40,7 @@ __int64 __fastcall PiPnpRtlGatherInterfaceDeleteInfo(_WORD *a1, void ***a2)
   v18 = 0LL;
   Pool2 = (void **)ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'GpnP');
   *a2 = Pool2;
-  v6 = (__int64 *)Pool2;
+  v6 = Pool2;
   if ( !Pool2 )
   {
     Object = -1073741670;
@@ -85,7 +85,7 @@ LABEL_28:
     {
       goto LABEL_28;
     }
-    if ( PnpStringFromGuid((int *)&v18, v19) >= 0 )
+    if ( PnpStringFromGuid(&v18, v19) >= 0 )
     {
       Object = PiDmGetObject(4, v19, *a2 + 1);
       if ( ((Object + 0x80000000) & 0x80000000) == 0 && Object != -1073741772 )
@@ -152,7 +152,7 @@ LABEL_28:
     {
       goto LABEL_28;
     }
-    Object = PnpStringFromGuid((int *)&v18, v19);
+    Object = PnpStringFromGuid(&v18, v19);
     if ( Object < 0 )
     {
       goto LABEL_28;

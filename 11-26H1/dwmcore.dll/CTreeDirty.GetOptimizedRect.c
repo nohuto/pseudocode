@@ -28,7 +28,7 @@
 
 __int64 __fastcall CTreeDirty::GetOptimizedRect(
         __int64 a1,
-        __int64 a2,
+        D2D_RECT_F *a2,
         unsigned int a3,
         const struct D2D_RECT_F *a4,
         __int64 a5,
@@ -85,8 +85,8 @@ __int64 __fastcall CTreeDirty::GetOptimizedRect(
   v14 = a3;
   v48 = (const struct CVisualTree **)a1;
   v46 = a5;
-  *(_QWORD *)a2 = 0LL;
-  *(_QWORD *)(a2 + 8) = 0LL;
+  *(_QWORD *)&a2->left = 0LL;
+  *(_QWORD *)&a2->right = 0LL;
   v47 = 0LL;
   if ( a7 && CMILMatrix::IsIdentity<0>(a7) )
   {
@@ -113,7 +113,7 @@ __int64 __fastcall CTreeDirty::GetOptimizedRect(
   }
   if ( *(_BYTE *)(a1 + 2324) )
   {
-    *(struct D2D_RECT_F *)a2 = *v12;
+    *a2 = *v12;
     if ( a6 )
     {
       v19 = _mm_srli_si128(v11, 8).m128i_u64[0];
@@ -152,7 +152,7 @@ __int64 __fastcall CTreeDirty::GetOptimizedRect(
     v23 = (float)((float)(v22[3] - v22[1]) * (float)(v22[2] - *v22)) * 0.25;
     if ( a6 )
     {
-      AddToTightDirtyRegion((const struct D2D_RECT_F *)a2, v9, a6);
+      AddToTightDirtyRegion(a2, v9, a6);
     }
     v24 = (_QWORD *)(16 * v14 + a1 + 456);
     v25 = (_QWORD *)*v24;
@@ -220,7 +220,7 @@ __int64 __fastcall CTreeDirty::GetOptimizedRect(
             {
               v35 = &v43;
             }
-            TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a2, v35->m128_f32);
+            TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(&a2->left, v35->m128_f32);
             if ( a6 && (_DWORD)v36 )
             {
               v37 = (const struct D2D_RECT_F *)v50;
@@ -235,7 +235,7 @@ __int64 __fastcall CTreeDirty::GetOptimizedRect(
           }
           else
           {
-            TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a2, v43.m128_f32);
+            TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(&a2->left, v43.m128_f32);
             if ( a6 )
             {
               AddToTightDirtyRegion((const struct D2D_RECT_F *)&v43, v9, a6);
@@ -248,29 +248,29 @@ LABEL_50:
       while ( v25 != v26 );
       v12 = v49;
     }
-    if ( v12->left > *(float *)a2 )
+    if ( v12->left > a2->left )
     {
-      *(FLOAT *)a2 = v12->left;
+      a2->left = v12->left;
     }
     top = v12->top;
-    if ( top > *(float *)(a2 + 4) )
+    if ( top > a2->top )
     {
-      *(float *)(a2 + 4) = top;
+      a2->top = top;
     }
     right = v12->right;
-    if ( *(float *)(a2 + 8) > right )
+    if ( a2->right > right )
     {
-      *(float *)(a2 + 8) = right;
+      a2->right = right;
     }
     bottom = v12->bottom;
-    if ( *(float *)(a2 + 12) > bottom )
+    if ( a2->bottom > bottom )
     {
-      *(float *)(a2 + 12) = bottom;
+      a2->bottom = bottom;
     }
-    if ( IsEmpty((const struct D2D_RECT_F *)a2) )
+    if ( IsEmpty(a2) )
     {
-      *(_QWORD *)(a2 + 8) = 0LL;
-      *(_QWORD *)a2 = 0LL;
+      *(_QWORD *)&a2->right = 0LL;
+      *(_QWORD *)&a2->left = 0LL;
     }
     if ( a6 )
     {
@@ -279,5 +279,5 @@ LABEL_50:
       FastRegion::CRegion::FreeMemory(v50);
     }
   }
-  return a2;
+  return (__int64)a2;
 }

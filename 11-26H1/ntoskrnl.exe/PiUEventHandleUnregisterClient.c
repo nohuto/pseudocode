@@ -7,19 +7,19 @@
  *     KeReleaseGuardedMutex
  */
 
-__int64 __fastcall PiUEventHandleUnregisterClient(__int64 a1)
+__int64 __fastcall PiUEventHandleUnregisterClient(PFILE_OBJECT a1)
 {
-  __int64 v1; // rbx
+  PKGUARDED_MUTEX *FsContext2; // rbx
   unsigned int v2; // edi
   _FAST_MUTEX *v3; // rcx
 
-  v1 = *(_QWORD *)(a1 + 32);
-  if ( v1 )
+  FsContext2 = (PKGUARDED_MUTEX *)a1->FsContext2;
+  if ( FsContext2 )
   {
     v2 = 0;
-    ExAcquireFastMutex(*(PKGUARDED_MUTEX *)(v1 + 16));
-    v3 = *(_FAST_MUTEX **)(v1 + 16);
-    *(_BYTE *)(v1 + 140) = 0;
+    ExAcquireFastMutex(FsContext2[2]);
+    v3 = FsContext2[2];
+    *((_BYTE *)FsContext2 + 140) = 0;
     KeReleaseGuardedMutex(v3);
   }
   else

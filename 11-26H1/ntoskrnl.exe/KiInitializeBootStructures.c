@@ -119,7 +119,7 @@ __int64 __fastcall KiInitializeBootStructures(ULONG_PTR a1)
   if ( !(_DWORD)Number )
   {
     CmInitBootFeatureConfigurations(a1);
-    KiConfigureInitialNodes((__int64)CurrentPrcb);
+    KiConfigureInitialNodes(CurrentPrcb);
   }
   KiProcessorBlock[Number] = (__int64)CurrentPrcb;
   v13 = *(_QWORD *)(a1 + 128);
@@ -144,7 +144,7 @@ __int64 __fastcall KiInitializeBootStructures(ULONG_PTR a1)
   }
   if ( !(_DWORD)Number )
   {
-    KiSetProcessorSignature((__int64)CurrentPrcb, ProcessorSignature);
+    KiSetProcessorSignature(CurrentPrcb, ProcessorSignature);
     *(_QWORD *)(IdtBase + 4208) = Pcr;
     HvlEnableVsmCalls(a1);
     ExInitializeBootStructures(a1, v19, v20, v21);
@@ -210,13 +210,13 @@ __int64 __fastcall KiInitializeBootStructures(ULONG_PTR a1)
   v27 = KiSystemCall64;
   if ( !v25 )
   {
-    KiEnableKvaShadowing((__int64)CurrentPrcb, (unsigned __int64)&Pcr->NtTib.ExceptionList[-763], 0LL);
+    KiEnableKvaShadowing(CurrentPrcb, (unsigned __int64)&Pcr->NtTib.ExceptionList[-763], 0LL);
     v25 = CurrentPrcb->Number;
   }
   if ( KiKvaShadow )
   {
     v26 = (void (__fastcall *)(__int64))&KiSystemCall32Shadow;
-    v27 = (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))KiSystemCall64Shadow;
+    v27 = KiSystemCall64Shadow;
   }
   if ( !v25 )
   {
@@ -244,7 +244,7 @@ __int64 __fastcall KiInitializeBootStructures(ULONG_PTR a1)
     v29 = 280320LL;
   }
   __writemsr(0xC0000084, v29);
-  KiInitPrcb((__int64)CurrentPrcb, Number);
+  KiInitPrcb(CurrentPrcb, Number);
   v30 = KeGetCurrentPrcb();
   if ( !v30->Number )
   {
@@ -262,5 +262,5 @@ __int64 __fastcall KiInitializeBootStructures(ULONG_PTR a1)
     memset_0(&KeActiveProcessors.8, 0, sizeof(KeActiveProcessors.8));
     KeAddProcessorAffinityEx(&KeActiveProcessors.Count, 0);
   }
-  return KiSaveInitialProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+  return KiSaveInitialProcessorControlState(&CurrentPrcb->ProcessorState);
 }

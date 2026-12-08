@@ -171,7 +171,7 @@ LABEL_30:
   }
   if ( v7 )
   {
-    PnpUnicodeStringToWstrFree(v7, (__int64)a2);
+    PnpUnicodeStringToWstrFree(v7, (PUNICODE_STRING)a2);
   }
   return v3;
 }

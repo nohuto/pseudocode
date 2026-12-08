@@ -8,9 +8,9 @@
  *     McTemplateK0pqtq_EtwWriteTransfer
  */
 
-__int64 __fastcall DpiCallDrvSetBrightness(__int64 a1, unsigned __int8 a2)
+__int64 __fastcall DpiCallDrvSetBrightness(struct _DEVICE_OBJECT *a1, unsigned __int8 a2)
 {
-  __int64 v2; // rsi
+  char *DeviceExtension; // rsi
   int v4; // edi
   __int64 v5; // rdx
   _QWORD *v6; // r9
@@ -24,25 +24,25 @@ __int64 __fastcall DpiCallDrvSetBrightness(__int64 a1, unsigned __int8 a2)
   __int64 v14; // r8
   unsigned int v15; // ebx
 
-  v2 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   v4 = a2;
   v5 = 0LL;
   v6 = 0LL;
   v7 = 0LL;
-  v8 = *(_WORD *)(v2 + 4818);
+  v8 = *((_WORD *)DeviceExtension + 2409);
   if ( v8 == 2 )
   {
-    v6 = (_QWORD *)(v2 + 4816);
+    v6 = DeviceExtension + 4816;
   }
   if ( v8 == 1 )
   {
-    v7 = (_QWORD *)(v2 + 4816);
+    v7 = DeviceExtension + 4816;
   }
   if ( (!v6 || !v6[4]) && (!v7 || !v7[4]) )
   {
     return 3221225659LL;
   }
-  v9 = *(unsigned __int8 *)(v2 + 4536);
+  v9 = (unsigned __int8)DeviceExtension[4536];
   if ( v6 && v6[4] )
   {
     v10 = (__int64 (__fastcall *)(__int64, __int64))v6[5];

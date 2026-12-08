@@ -15,7 +15,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
         winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager *this,
         struct IServiceProvider *a2)
 {
-  __int64 *v3; // rcx
+  RTL_SRWLOCK *v3; // rcx
   __int64 v4; // rcx
   signed int v5; // eax
   int v6; // eax
@@ -28,8 +28,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v14; // [rsp+50h] [rbp+8h] BYREF
 
-  v3 = (__int64 *)((char *)this + 416);
-  if ( *v3 )
+  v3 = (RTL_SRWLOCK *)((char *)this + 416);
+  if ( v3->Ptr )
   {
     v14 = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v3, &v14);
@@ -69,7 +69,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
       v10 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 144LL))(v9);
       winrt::check_hresult((signed int *)&v14, v10, &v11);
       v14 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 47, &v14);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 47, &v14);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     }
   }

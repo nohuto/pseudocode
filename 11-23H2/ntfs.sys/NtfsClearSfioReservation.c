@@ -33,7 +33,7 @@ __int64 __fastcall NtfsClearSfioReservation(
     CurrentStackLocation[-1].MajorFunction = 14;
     CurrentStackLocation[-1].FileObject = a3;
     v12 = a2->Tail.Overlay.CurrentStackLocation;
-    v12[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v12[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v12[-1].Context = &Object;
     v12[-1].Control = -32;
     MasterIrp = a2->AssociatedIrp.MasterIrp;

@@ -47,7 +47,9 @@ __int64 __fastcall CConnectionNode::operator=(__int64 a1, __int64 a2)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
   }
-  wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)(a1 + 144), *(_QWORD *)(a2 + 144));
+  wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=(
+    (__int64 *)(a1 + 144),
+    *(struct IMMDevice **)(a2 + 144));
   result = *(_QWORD *)(a2 + 152);
   v9 = (__int64 *)(a2 + 160);
   *(_QWORD *)(a1 + 152) = result;

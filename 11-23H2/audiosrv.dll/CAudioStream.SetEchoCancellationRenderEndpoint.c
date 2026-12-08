@@ -83,7 +83,7 @@ __int64 __fastcall CAudioStream::SetEchoCancellationRenderEndpoint(
         return 2147942487LL;
       }
       wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-        &v28,
+        (struct _tagpropertykey *)&v28,
         a2,
         0xFFFFFFFFFFFFFFFFuLL,
         v9);

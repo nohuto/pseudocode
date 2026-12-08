@@ -56,7 +56,7 @@ __int64 __fastcall CAccountWidget::Initialize(
     StringFromResource = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                            (LPVOID *)(a1 + 48),
                            (__int64)lpString2,
-                           0xFFFFFFFFFFFFFFFFuLL);
+                           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   }
   else
   {
@@ -72,7 +72,7 @@ __int64 __fastcall CAccountWidget::Initialize(
       StringFromResource = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                              (LPVOID *)(a1 + 48),
                              (__int64)v20,
-                             0xFFFFFFFFFFFFFFFFuLL);
+                             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
   }
@@ -81,7 +81,7 @@ __int64 __fastcall CAccountWidget::Initialize(
     StringFromResource = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                            (LPVOID *)(a1 + 96),
                            a9,
-                           0xFFFFFFFFFFFFFFFFuLL);
+                           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( StringFromResource >= 0 )
     {
       StringFromResource = CIconCache::LookupIcon(a2, a4, a8, (HICON *)(a1 + 72));
@@ -94,7 +94,7 @@ __int64 __fastcall CAccountWidget::Initialize(
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
           (LPVOID *)(a1 + 24),
           a6,
-          0xFFFFFFFFFFFFFFFFuLL);
+          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         *(_DWORD *)(a1 + 120) = a10;
         *(_DWORD *)(a1 + 124) = a11;
         Microsoft::WRL::ComPtr<AppInfo>::operator=((volatile signed __int32 **)(a1 + 8), (volatile signed __int32 *)a4);

@@ -32,7 +32,7 @@ __int64 **__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnc
     {
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
         v6++,
-        *v3++);
+        (struct IUnknown *)*v3++);
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>>(v6, v6);
     a1[1] = v6;

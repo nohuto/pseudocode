@@ -56,5 +56,5 @@ __int64 __fastcall PopRecordPhysicalPowerButton(char a1)
     byte_140F088E8 = 1;
   }
   PopBsdHandleRequest(4);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

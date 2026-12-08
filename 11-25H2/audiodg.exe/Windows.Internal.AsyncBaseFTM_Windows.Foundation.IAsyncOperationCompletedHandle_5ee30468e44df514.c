@@ -54,7 +54,7 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
       v13 = -2;
       _InterlockedCompareExchange((volatile signed __int32 *)&v13, *(_DWORD *)(a1 + 56), -2);
       v14 = 0LL;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&v14);
       if ( (int)Windows::Internal::GitPtrSupportsAgile<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::CopyLocal(
                   (__int64 *)(a1 + 120),
                   v4,
@@ -62,7 +62,7 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
       {
         Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceCompletionNotificationStart(a1);
         v15 = 0LL;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&v15);
         RpcOptionsHelper::GetRpcOptions(v14, v5, &v15);
         v6 = pUnk;
         ppstm = 0LL;
@@ -70,7 +70,7 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
         v7 = v14;
         if ( v15 && v14 )
         {
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppstm);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&ppstm);
           v12 = CreateStreamOnHGlobal(0LL, 1, &ppstm);
           if ( v12 >= 0 )
           {
@@ -90,11 +90,11 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
         Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::UnlockCompleteDelegate(a1);
         Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceCompletionNotificationComplete();
         AutoStubBias<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::~AutoStubBias<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>((int *)&ppstm);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&v15);
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&v14);
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&pUnk);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)&pUnk);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 16LL))(a1);
   }
   return v2;

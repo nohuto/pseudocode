@@ -52,7 +52,7 @@ void __fastcall ViInitSystemPhase0(__int64 a1)
   {
     VfDisableCodeIntegrityBreaks();
   }
-  KiInitializeMutant((__int64)&ViDriversLoadLock, 0, 1, 0);
+  KiInitializeMutant(&ViDriversLoadLock, 0, 1, 0);
   qword_140C373F8 = (__int64)&VfSuspectDriversList;
   VfSuspectDriversList = (__int64)&VfSuspectDriversList;
   qword_140C36EB8 = (__int64)&VfExcludedDriversList;

@@ -24,9 +24,10 @@ __int64 __fastcall CMtPtLocal::_EjectThreadProc(CMountPoint **lpThreadParameter,
       1u,
       &v7);
   }
-  (*(void (__fastcall **)(CMountPoint *, CMountPoint *))(*(_QWORD *)*lpThreadParameter + 264LL))(
+  (*(void (__fastcall **)(CMountPoint *, CMountPoint *, __int64))(*(_QWORD *)*lpThreadParameter + 264LL))(
     *lpThreadParameter,
-    lpThreadParameter[1]);
+    lpThreadParameter[1],
+    a3);
   EjectParams::`scalar deleting destructor'(lpThreadParameter);
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {

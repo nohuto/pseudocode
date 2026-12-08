@@ -18,12 +18,12 @@
 
 __int64 __fastcall Microsoft::WRL::Details::WeakReferenceImpl::Resolve(
         Microsoft::WRL::Details::WeakReferenceImpl *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IInspectable **a3)
 {
   signed __int32 v4; // eax
   _QWORD *v5; // rcx
-  __int64 (__fastcall *v6)(_QWORD *, struct _GUID *); // rax
+  __int64 (__fastcall *v6)(_QWORD *, const struct _GUID *); // rax
   unsigned int v7; // eax
   volatile signed __int64 *v8; // rcx
   unsigned int v9; // edi
@@ -40,19 +40,19 @@ __int64 __fastcall Microsoft::WRL::Details::WeakReferenceImpl::Resolve(
   }
   while ( v4 != _InterlockedCompareExchange((volatile signed __int32 *)this + 4, v4 + 1, v4) );
   v5 = (_QWORD *)*((_QWORD *)this + 3);
-  v6 = *(__int64 (__fastcall **)(_QWORD *, struct _GUID *))*v5;
+  v6 = *(__int64 (__fastcall **)(_QWORD *, const struct _GUID *))*v5;
   if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithSite,ICompactOverlayManager,IImmersiveMonitorNotification,IApplicationViewChangeListener,IImmersiveShellHookNotification,IMultitaskingViewVisibilityNotification,IWeakReferenceSource>> )
   {
     v7 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithSite,ICompactOverlayManager,IImmersiveMonitorNotification,IApplicationViewChangeListener,IImmersiveShellHookNotification,IMultitaskingViewVisibilityNotification,IWeakReferenceSource>>(
            (__int64)v5,
-           a2,
+           (GUID *)a2,
            a3);
   }
   else if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>> )
   {
     v7 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>>(
            v5,
-           a2,
+           (GUID *)a2,
            (_QWORD **)a3);
   }
   else

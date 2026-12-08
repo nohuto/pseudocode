@@ -304,7 +304,7 @@ LABEL_129:
   }
   if ( v51 )
   {
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(v8 + 184), v8, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v8 + 184), v8, 0);
     v39 = 1;
     v21 = *(_QWORD *)(v40 + 48);
   }
@@ -369,7 +369,7 @@ LABEL_129:
   ReadLists->FileObject = *(PFILE_OBJECT *)(v41 + 280);
   ReadLists->NumberOfEntries = 0;
   ReadLists->IsImage = 0;
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(v41 + 184), v41, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v41 + 184), v41, 0);
   v28 = ReadLists;
   while ( (_DWORD)v17 )
   {

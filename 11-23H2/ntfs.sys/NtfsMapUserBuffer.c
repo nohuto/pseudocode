@@ -26,24 +26,24 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-PVOID __fastcall NtfsMapUserBuffer(__int64 a1, int a2)
+PVOID __fastcall NtfsMapUserBuffer(_IRP *a1, int a2)
 {
-  int v2; // r8d
-  __int64 v4; // rcx
+  ULONG Flags; // r8d
+  PMDL MdlAddress; // rcx
   int v5; // r8d
   PVOID result; // rax
   int v7; // eax
 
-  v2 = *(_DWORD *)(a1 + 16);
-  v4 = *(_QWORD *)(a1 + 8);
-  v5 = v2 & 2;
-  if ( !v4 )
+  Flags = a1->Flags;
+  MdlAddress = a1->MdlAddress;
+  v5 = Flags & 2;
+  if ( !MdlAddress )
   {
-    return *(PVOID *)(a1 + 112);
+    return a1->UserBuffer;
   }
-  if ( (*(_BYTE *)(v4 + 10) & 5) != 0 )
+  if ( (MdlAddress->MdlFlags & 5) != 0 )
   {
-    result = *(PVOID *)(v4 + 24);
+    result = MdlAddress->MappedSystemVa;
   }
   else
   {
@@ -52,7 +52,7 @@ PVOID __fastcall NtfsMapUserBuffer(__int64 a1, int a2)
     {
       v7 = a2;
     }
-    result = MmMapLockedPagesSpecifyCache((PMDL)v4, 0, MmCached, 0LL, 0, v7 | 0x40000000u);
+    result = MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, v7 | 0x40000000u);
   }
   if ( !result )
   {

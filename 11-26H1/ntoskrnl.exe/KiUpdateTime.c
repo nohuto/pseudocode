@@ -50,7 +50,7 @@ unsigned __int64 __fastcall KiUpdateTime(char a1, unsigned __int8 a2, unsigned i
   char v21; // r12
   unsigned __int8 CurrentIrql; // di
   __int64 v23; // r14
-  int v24; // r15d
+  unsigned int v24; // r15d
   ULONGLONG InterruptTimePrecise; // rcx
   LARGE_INTEGER v26; // rbx
   __int64 v27; // rcx
@@ -67,42 +67,41 @@ unsigned __int64 __fastcall KiUpdateTime(char a1, unsigned __int8 a2, unsigned i
   char v39; // [rsp+31h] [rbp-CFh] BYREF
   unsigned __int8 v40; // [rsp+32h] [rbp-CEh]
   char v41; // [rsp+33h] [rbp-CDh]
-  unsigned int v42; // [rsp+34h] [rbp-CCh] BYREF
-  int v43; // [rsp+38h] [rbp-C8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v42; // [rsp+34h] [rbp-CCh] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+40h] [rbp-C0h] BYREF
-  unsigned int v45; // [rsp+48h] [rbp-B8h]
-  int v46[2]; // [rsp+50h] [rbp-B0h]
-  ULONGLONG v47; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v48; // [rsp+60h] [rbp-A0h] BYREF
-  ULONGLONG v49; // [rsp+68h] [rbp-98h] BYREF
-  struct _KAFFINITY_EX v50; // [rsp+70h] [rbp-90h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v51; // [rsp+180h] [rbp+80h] BYREF
-  ULONGLONG *v52; // [rsp+1A0h] [rbp+A0h]
-  __int64 v53; // [rsp+1A8h] [rbp+A8h]
-  unsigned int *v54; // [rsp+1B0h] [rbp+B0h]
-  __int64 v55; // [rsp+1B8h] [rbp+B8h]
-  __int64 *v56; // [rsp+1C0h] [rbp+C0h]
-  __int64 v57; // [rsp+1C8h] [rbp+C8h]
-  ULONGLONG *v58; // [rsp+1D0h] [rbp+D0h]
-  __int64 v59; // [rsp+1D8h] [rbp+D8h]
+  unsigned int v44; // [rsp+48h] [rbp-B8h]
+  int v45[2]; // [rsp+50h] [rbp-B0h]
+  ULONGLONG v46; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 v47; // [rsp+60h] [rbp-A0h] BYREF
+  ULONGLONG v48; // [rsp+68h] [rbp-98h] BYREF
+  struct _KAFFINITY_EX v49; // [rsp+70h] [rbp-90h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v50; // [rsp+180h] [rbp+80h] BYREF
+  ULONGLONG *v51; // [rsp+1A0h] [rbp+A0h]
+  __int64 v52; // [rsp+1A8h] [rbp+A8h]
+  _KSCHEDULING_GROUP_POLICY *v53; // [rsp+1B0h] [rbp+B0h]
+  __int64 v54; // [rsp+1B8h] [rbp+B8h]
+  __int64 *v55; // [rsp+1C0h] [rbp+C0h]
+  __int64 v56; // [rsp+1C8h] [rbp+C8h]
+  ULONGLONG *v57; // [rsp+1D0h] [rbp+D0h]
+  __int64 v58; // [rsp+1D8h] [rbp+D8h]
   LARGE_INTEGER *p_PerformanceCounter; // [rsp+1E0h] [rbp+E0h]
-  __int64 v61; // [rsp+1E8h] [rbp+E8h]
-  int *v62; // [rsp+1F0h] [rbp+F0h]
-  __int64 v63; // [rsp+1F8h] [rbp+F8h]
-  bool *v64; // [rsp+200h] [rbp+100h]
-  __int64 v65; // [rsp+208h] [rbp+108h]
-  char *v66; // [rsp+210h] [rbp+110h]
-  __int64 v67; // [rsp+218h] [rbp+118h]
+  __int64 v60; // [rsp+1E8h] [rbp+E8h]
+  $ADBC6B05B3CF38135576F64B660883CE *v61; // [rsp+1F0h] [rbp+F0h]
+  __int64 v62; // [rsp+1F8h] [rbp+F8h]
+  bool *v63; // [rsp+200h] [rbp+100h]
+  __int64 v64; // [rsp+208h] [rbp+108h]
+  char *v65; // [rsp+210h] [rbp+110h]
+  __int64 v66; // [rsp+218h] [rbp+118h]
 
-  v45 = a3;
+  v44 = a3;
   v40 = a2;
   v41 = a1;
-  memset_0(&v50, 0, sizeof(v50));
-  *(_QWORD *)v46 = KeGetCurrentPrcb();
+  memset_0(&v49, 0, sizeof(v49));
+  *(_QWORD *)v45 = KeGetCurrentPrcb();
   v3 = &KiInterruptTimeErrorAccumulator;
   v38 = KeDisableInterrupts();
   v4 = (signed __int64 *)(MmWriteableSharedUserData + 832);
-  v42 = 0;
+  v42.Value = 0;
   if ( KiTimeUpdateTryAcquireTickLock )
   {
     v3 = 0LL;
@@ -221,7 +220,7 @@ unsigned __int64 __fastcall KiUpdateTime(char a1, unsigned __int8 a2, unsigned i
     *v4 = v18;
   }
 LABEL_21:
-  v19 = *(_QWORD *)v46;
+  v19 = *(_QWORD *)v45;
   v20 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&KiForceIdleLock, 0LL) )
   {
@@ -313,28 +312,28 @@ LABEL_21:
     }
     if ( (unsigned int)dword_140E06F48 > 5 )
     {
-      v47 = InterruptTimePrecise;
-      v42 = 1;
-      v52 = &v47;
-      v65 = 1LL;
-      v54 = &v42;
-      v67 = 1LL;
-      v56 = &v48;
-      v53 = 8LL;
-      v55 = 4LL;
-      v49 = v26.QuadPart - InterruptTimePrecise;
-      v48 = v23;
-      v58 = &v49;
+      v46 = InterruptTimePrecise;
+      v42.Value = 1;
+      v51 = &v46;
+      v64 = 1LL;
+      v53 = &v42;
+      v66 = 1LL;
+      v55 = &v47;
+      v52 = 8LL;
+      v54 = 4LL;
+      v48 = v26.QuadPart - InterruptTimePrecise;
+      v47 = v23;
+      v57 = &v48;
       p_PerformanceCounter = &PerformanceCounter;
-      v62 = &v43;
-      v64 = &v38;
-      v66 = &v39;
-      v57 = 8LL;
-      v59 = 8LL;
+      v61 = &v42.4;
+      v63 = &v38;
+      v65 = &v39;
+      v56 = 8LL;
+      v58 = 8LL;
       PerformanceCounter = v26;
-      v61 = 8LL;
-      v43 = v24;
-      v63 = 4LL;
+      v60 = 8LL;
+      v42.AllFlags = v24;
+      v62 = 4LL;
       v38 = 0;
       v39 = 0;
       tlgWriteTransfer_EtwWriteTransfer(
@@ -343,11 +342,11 @@ LABEL_21:
         0LL,
         0LL,
         0xAu,
-        &v51);
+        &v50);
     }
-    v27 = *(_QWORD *)v46;
-    v28 = *(_BYTE *)(*(_QWORD *)v46 + 38516LL);
-    *(LARGE_INTEGER *)(*(_QWORD *)v46 + 38504LL) = v26;
+    v27 = *(_QWORD *)v45;
+    v28 = *(_BYTE *)(*(_QWORD *)v45 + 38516LL);
+    *(LARGE_INTEGER *)(*(_QWORD *)v45 + 38504LL) = v26;
     *(_DWORD *)(v27 + 38512) = v24;
     *(_BYTE *)(v27 + 38516) = v28 & 0xFC | 1;
     if ( KiIrqlFlags )
@@ -355,7 +354,7 @@ LABEL_21:
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
-    v19 = *(_QWORD *)v46;
+    v19 = *(_QWORD *)v45;
   }
   if ( TickCountQuad > KiBalanceSetManagerLastCheckTick )
   {
@@ -388,10 +387,10 @@ LABEL_21:
   v30 = KeNumberProcessors_0;
   if ( (unsigned int)KeNumberProcessors_0 > 1 && !KiClockTimerPerCpuTickScheduling )
   {
-    *(_QWORD *)&v50.Count = 2097153LL;
-    memset_0(&v50.8, 0, sizeof(v50.8));
-    KiForwardTick(v19, v30, v14 >> 18, v29, &v50);
-    RtlOrAffinityEx((struct _KAFFINITY_EX *)KiClockCheckPending, &v50, (__int64)KiClockCheckPending);
+    *(_QWORD *)&v49.Count = 2097153LL;
+    memset_0(&v49.8, 0, sizeof(v49.8));
+    KiForwardTick(v19, v30, v14 >> 18, v29, &v49);
+    RtlOrAffinityEx((struct _KAFFINITY_EX *)KiClockCheckPending, &v49, (struct _KAFFINITY_EX *)KiClockCheckPending);
   }
-  return KiUpdateRunTime(v14, v41, v40, v45);
+  return KiUpdateRunTime(v14, v41, v40, v44);
 }

@@ -27,7 +27,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   _ERESOURCE *v9; // r12
   char v10; // bp
   char v12; // r13
-  NTSTATUS v13; // ecx
+  int v13; // ecx
   _IO_STACK_LOCATION *v14; // rax
   unsigned int v15; // edx
   unsigned int v16; // ebp
@@ -36,7 +36,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   __int64 v19; // rdx
   char v20; // r14
   __int64 v21; // rdi
-  __int64 p_Flags; // rbp
+  ULONG *p_Flags; // rbp
   _MDL *v23; // rax
   void *v24; // r8
   bool v25; // zf
@@ -44,14 +44,14 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   unsigned int v27; // eax
   ERESOURCE_THREAD v28; // rdx
   _ERESOURCE *v29; // rcx
-  int v30; // eax
+  NTSTATUS v30; // eax
   unsigned int v31; // eax
   __int64 v33; // r8
   __int64 v34; // rcx
-  _MDL *MdlAddress; // rcx
+  PMDL MdlAddress; // rcx
   PVOID MappedSystemVa; // rax
-  int Status; // eax
-  signed int v38; // r13d
+  NTSTATUS Status; // eax
+  int v38; // r13d
   char *v39; // rcx
   void *v40; // r8
   char *v41; // [rsp+38h] [rbp-120h] BYREF
@@ -198,7 +198,7 @@ LABEL_16:
     v20 = 0;
     goto LABEL_17;
   }
-  if ( (*(_DWORD *)a3 & 0x42) != 0 || v13 != STATUS_VERIFY_REQUIRED && FsRtlIsTotalDeviceFailure(v13) )
+  if ( (*(_DWORD *)a3 & 0x42) != 0 || v13 != -2147483626 && FsRtlIsTotalDeviceFailure(v13) )
   {
     if ( (*(_DWORD *)a3 & 2) == 0 || a2->IoStatus.Status != STATUS_INSUFFICIENT_RESOURCES )
     {
@@ -239,18 +239,18 @@ LABEL_17:
   {
     if ( v41 )
     {
-      p_Flags = *((_QWORD *)v41 + 12);
+      p_Flags = (ULONG *)*((_QWORD *)v41 + 12);
     }
     else
     {
-      p_Flags = (__int64)&a2->Tail.Overlay.CurrentStackLocation->DeviceObject[1].Flags;
+      p_Flags = &a2->Tail.Overlay.CurrentStackLocation->DeviceObject[1].Flags;
     }
     if ( *(_QWORD *)(v21 + 48) )
     {
       a2->MdlAddress->ByteCount = *(_DWORD *)(v21 + 40);
-      NtfsDeleteMdlAndBuffer(p_Flags, (__int64)a2->MdlAddress, *(void **)(v21 + 32));
+      NtfsDeleteMdlAndBuffer((__int64)p_Flags, a2->MdlAddress, *(void **)(v21 + 32));
     }
-    else if ( *(_QWORD *)(v21 + 32) && !NtfsFreeReservedBuffer(p_Flags, *(_QWORD *)(v21 + 32)) )
+    else if ( *(_QWORD *)(v21 + 32) && !NtfsFreeReservedBuffer((__int64)p_Flags, *(_QWORD *)(v21 + 32)) )
     {
       ExFreePoolWithTag(v40, 0);
     }
@@ -263,7 +263,7 @@ LABEL_17:
     v24 = *(void **)(v21 + 96);
     if ( v24 )
     {
-      NtfsDeleteMdlAndBuffer(p_Flags, 0LL, v24);
+      NtfsDeleteMdlAndBuffer((__int64)p_Flags, 0LL, v24);
     }
     v25 = *(_DWORD *)(v21 + 88) == 8;
     *(_QWORD *)(v21 + 48) = 0LL;

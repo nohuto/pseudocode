@@ -20,9 +20,9 @@ __int64 __fastcall CConflictInterrupt::GetConflictCount(CConflictInterrupt *this
   {
     *a2 = v5 >> 1;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_c338701828123a41c1d482967ef21ef6_Traceguids, *a2);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_c338701828123a41c1d482967ef21ef6_Traceguids, *a2);
   }
   return (unsigned int)v3;
 }

@@ -21,7 +21,7 @@ void __fastcall CcUnmapVacb(__int64 a1, __int64 a2, char a3)
   int *v9; // r15
   unsigned int v10; // ecx
   _KPROCESS *Process; // r14
-  int *v12; // r12
+  __int64 v12; // r12
   ULONG_PTR v13; // rax
   __int64 v14; // r13
   _BOOL8 v15; // rax
@@ -44,7 +44,7 @@ void __fastcall CcUnmapVacb(__int64 a1, __int64 a2, char a3)
     {
       if ( (Process[1].DirectoryTableBase & 0x400000000000LL) != 0 )
       {
-        v12 = (int *)(a2 + 520);
+        v12 = a2 + 520;
 LABEL_13:
         v13 = CcReferenceSharedCacheMapFileObject(a2);
         v14 = *(_QWORD *)(v13 + 24);
@@ -59,7 +59,7 @@ LABEL_13:
         if ( v17 <= 1 )
         {
           LODWORD(v17) = 1;
-          v9 = v12;
+          v9 = (int *)v12;
         }
         if ( (unsigned int)PfCheckDeprioritizeFile((__int64)Process, *v9, v14, v17) )
         {
@@ -70,7 +70,7 @@ LABEL_13:
     }
     else
     {
-      v12 = (int *)(a2 + 520);
+      v12 = a2 + 520;
       if ( (unsigned int)PfCheckDeprioritizeImage(v10) )
       {
         goto LABEL_13;

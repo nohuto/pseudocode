@@ -12,7 +12,7 @@
 __int64 __fastcall MiCheckShadowStackOverflow(unsigned __int64 a1, _DWORD *a2)
 {
   unsigned int v2; // ebx
-  __int64 v6; // rcx
+  ULONG_PTR v6; // rcx
   ULONG_PTR v7; // rcx
   __int64 v8; // rbp
   unsigned int v9; // r14d
@@ -28,7 +28,7 @@ __int64 __fastcall MiCheckShadowStackOverflow(unsigned __int64 a1, _DWORD *a2)
   RegionSize = 0LL;
   if ( (MiFlags & 0x4000000) != 0 )
   {
-    v6 = MiObtainReferencedVadEx(a1, 2LL, &v11);
+    v6 = MiObtainReferencedVadEx(a1, 2, &v11);
     if ( v6 )
     {
       if ( (MiReadVadFlags(v6) & 0x1080000) == 0x1080000 )

@@ -48,15 +48,11 @@ void __fastcall WaitForInactivityExecuteThread(HANDLE *a1)
     {
       WlStateMachine_Execute_SetContext((struct _StateMachineCallContext *)a1, 0LL);
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x27u,
-        (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids,
-        v1);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v1);
     }
     TerminateJob((struct _WINLOGON_JOB *)v1, 0);
     if ( v1 )
@@ -78,16 +74,12 @@ LABEL_12:
       goto LABEL_20;
     }
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     LastError = GetLastError();
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x28u,
-      (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, LastError);
   }
 LABEL_20:
   if ( v1 )
@@ -113,12 +105,12 @@ LABEL_20:
       }
       *v11 = v10;
       v10[1] = v11;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_DDqqD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xEu,
           v7,
           *((_DWORD *)v1 + 4),

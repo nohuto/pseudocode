@@ -30,7 +30,7 @@
 
 __int64 __fastcall DXGCONTEXT::SubmitPresent(
         DXGCONTEXT *this,
-        struct _D3DKMT_PRESENT *a2,
+        const struct _D3DKMT_PRESENT *a2,
         struct DXGHWQUEUE **a3,
         unsigned int a4,
         struct DXGCONTEXT **a5,
@@ -172,7 +172,7 @@ __int64 __fastcall DXGCONTEXT::SubmitPresent(
 
   v123 = a4;
   v128 = a3;
-  v109 = a2;
+  v109 = (struct _D3DKMT_PRESENT *)a2;
   v113 = this;
   v117 = a9;
   v111 = a5;

@@ -483,7 +483,7 @@ LABEL_62:
           {
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v48, 0x569u, 0LL);
 LABEL_78:
-            Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v89);
+            Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v89);
             goto LABEL_140;
           }
         }
@@ -510,7 +510,7 @@ LABEL_78:
         }
         v51 = *((_QWORD *)this[6] + 4);
         v52 = *(__int64 (__fastcall **)(__int64, void *, _QWORD, _QWORD))(*(_QWORD *)v51 + 528LL);
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v89);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v89);
         v112 = *(_QWORD *)(v42 + 32);
         LODWORD(v86) = *(_DWORD *)(v42 + 188);
         v53 = v52(v51, v107, (unsigned int)v91, *(_QWORD *)(v42 + 168));
@@ -529,7 +529,7 @@ LABEL_106:
       {
         v55 = *((_QWORD *)this[6] + 4);
         v56 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v55 + 520LL);
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v89);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v89);
         LODWORD(v86) = *(_DWORD *)(v42 + 252);
         v57 = v56(v55, *(_QWORD *)(v42 + 168), *(unsigned int *)(v42 + 188), *(unsigned int *)(v42 + 236));
         v58 = FailFastIfAccessDenied(v57);
@@ -555,7 +555,7 @@ LABEL_106:
     }
     v63 = v101;
     v64 = *(__int64 (__fastcall **)(CDWMDisplaySet *, _QWORD, struct IDCompositionRenderTargetPartner **))(*(_QWORD *)v101 + 112LL);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v89);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v89);
     v65 = v64(v63, *(_QWORD *)(v42 + 168), &v89);
     v66 = FailFastIfAccessDenied(v65);
     v4 = v66;
@@ -563,10 +563,10 @@ LABEL_106:
     {
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v66, 0x597u, 0LL);
 LABEL_113:
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v101);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v101);
       goto LABEL_78;
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v101);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v101);
 LABEL_88:
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopDWMCursor>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DesktopDWMCursor>::GetImpl'::`2'::impl) )
     {
@@ -644,7 +644,7 @@ LABEL_88:
       }
     }
     CDWMDisplay::SetDcompTarget((CDWMDisplay *)v42, v89);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v89);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v89);
     v41 = v99[0];
 LABEL_97:
     ++v40;

@@ -18,7 +18,7 @@ void __fastcall CCommandFolder::_AdjustPosition(CCommandFolder *this)
   unsigned int v2; // ebx
   __int64 v3; // r15
   _QWORD *v4; // r12
-  BOOL v5; // r13d
+  _BOOL8 v5; // r13
   int (__fastcall ***v6)(_QWORD, GUID *, __int64 *); // rcx
   unsigned int v7; // edi
   int v8; // r13d
@@ -40,7 +40,7 @@ void __fastcall CCommandFolder::_AdjustPosition(CCommandFolder *this)
     v4 = (_QWORD *)((char *)this + 72);
     do
     {
-      v5 = 1;
+      LODWORD(v5) = 1;
       v14 = 0LL;
       if ( !*(_DWORD *)(*v4 + 16LL * v2 + 12) )
       {

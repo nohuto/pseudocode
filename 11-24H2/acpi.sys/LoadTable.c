@@ -140,8 +140,8 @@ LABEL_15:
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)NumberOfBytes, 'BlmA');
     if ( !Pool2 )
     {
-      LogError(DDB + 119);
-      AcpiDiagTraceAmlError((__int64)Entry, DDB + 119);
+      LogError(-1073741670);
+      AcpiDiagTraceAmlError((__int64)Entry, -1073741670);
       v21 = 87;
 LABEL_25:
       PrintDebugMessage(v21, 0LL, 0LL, 0LL, 0LL);

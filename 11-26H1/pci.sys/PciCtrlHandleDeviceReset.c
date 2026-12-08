@@ -11,15 +11,15 @@
  *     PciCtrlSetMessage
  */
 
-__int64 __fastcall PciCtrlHandleDeviceReset(_QWORD *a1)
+__int64 __fastcall PciCtrlHandleDeviceReset(_IRP *a1)
 {
-  __int64 pszDest; // rdi
-  __int64 v3; // rsi
+  _IRP *pszDest; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rsi
   _IO_REMOVE_LOCK *v4; // r14
-  _DWORD *v5; // rsi
+  $605247F10625E3DDCE8D23D2C2AE113A *p_Parameters; // rsi
   int v6; // ebx
   int v7; // ebx
-  char v8; // r15
+  char CancelRoutine; // r15
   __int64 DeviceByDeviceIdentifier; // r14
   int v10; // eax
   int v11; // ecx
@@ -37,8 +37,8 @@ __int64 __fastcall PciCtrlHandleDeviceReset(_QWORD *a1)
   int v24; // [rsp+128h] [rbp+7Fh] BYREF
 
   memset(v20, 0, 0x50uLL);
-  pszDest = a1[3];
-  v3 = a1[23];
+  pszDest = a1->AssociatedIrp.MasterIrp;
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
   v19 = 0LL;
   v16 = 0LL;
   v4 = 0LL;
@@ -46,19 +46,19 @@ __int64 __fastcall PciCtrlHandleDeviceReset(_QWORD *a1)
   LOBYTE(v22) = 0;
   *(_OWORD *)v17 = 0LL;
   v18 = 0LL;
-  if ( pszDest && *(_DWORD *)(v3 + 16) >= 0x20Cu )
+  if ( pszDest && CurrentStackLocation->Parameters.Create.Options >= 0x20C )
   {
-    v5 = (_DWORD *)(v3 + 8);
-    if ( *v5 < 0x208u )
+    p_Parameters = &CurrentStackLocation->Parameters;
+    if ( p_Parameters->Read.Length < 0x208 )
     {
       v6 = -1073741811;
       goto LABEL_33;
     }
-    v7 = *(_DWORD *)(pszDest + 516);
-    v8 = *(_BYTE *)(pszDest + 520);
+    v7 = *((_DWORD *)&pszDest[2].Overlay.AllocationSize + 3);
+    CancelRoutine = (char)pszDest[2].CancelRoutine;
     v24 = v7;
     LODWORD(v23) = 0;
-    DeviceByDeviceIdentifier = PciCtrlFindDeviceByDeviceIdentifier((_DWORD *)pszDest, &v16);
+    DeviceByDeviceIdentifier = PciCtrlFindDeviceByDeviceIdentifier(pszDest, &v16);
     if ( !DeviceByDeviceIdentifier )
     {
       PciCtrlSetMessage((NTSTRSAFE_PWSTR)pszDest, L"Device not found.");
@@ -68,9 +68,9 @@ __int64 __fastcall PciCtrlHandleDeviceReset(_QWORD *a1)
     }
     KeEnterCriticalRegion();
     KeWaitForSingleObject(&PciCtrlDeviceResetLock, Executive, 0, 0, 0LL);
-    *(_WORD *)pszDest = 0;
-    *(_DWORD *)(pszDest + 516) = 0;
-    if ( v8 )
+    pszDest->Type = 0;
+    *((_DWORD *)&pszDest[2].Overlay.AllocationSize + 3) = 0;
+    if ( CancelRoutine )
     {
       v10 = PciCtrlHandleDeviceResetResetInterface(
               DeviceByDeviceIdentifier,
@@ -126,7 +126,7 @@ __int64 __fastcall PciCtrlHandleDeviceReset(_QWORD *a1)
 LABEL_24:
         v13 = v23;
 LABEL_25:
-        *(_DWORD *)(pszDest + 516) = v13;
+        *((_DWORD *)&pszDest[2].Overlay.AllocationSize + 3) = v13;
         KeSetEvent(&PciCtrlDeviceResetLock, 0, 0);
         KeLeaveCriticalRegion();
         v4 = v16;
@@ -144,7 +144,7 @@ LABEL_25:
     goto LABEL_24;
   }
   v6 = -1073741811;
-  v5 = (_DWORD *)(v3 + 8);
+  p_Parameters = &CurrentStackLocation->Parameters;
 LABEL_27:
   if ( v21 && v20[3] )
   {
@@ -155,10 +155,10 @@ LABEL_27:
     (*((void (__fastcall **)(_QWORD))&v18 + 1))(*(_QWORD *)&v17[2]);
   }
 LABEL_33:
-  a1[7] = (unsigned int)*v5;
-  if ( *v5 >= 0x204u && pszDest )
+  a1->IoStatus.Information = p_Parameters->Read.Length;
+  if ( p_Parameters->Read.Length >= 0x204 && pszDest )
   {
-    *(_DWORD *)(pszDest + 512) = v6;
+    *((_DWORD *)&pszDest[2].Overlay.AllocationSize + 2) = v6;
   }
   if ( v4 )
   {

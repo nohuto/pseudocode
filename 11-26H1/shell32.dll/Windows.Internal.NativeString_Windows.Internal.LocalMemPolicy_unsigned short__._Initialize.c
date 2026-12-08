@@ -48,7 +48,7 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::LocalMemPo
   else
   {
     v7 = 0;
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(a1);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)a1);
   }
   return (unsigned int)v7;
 }

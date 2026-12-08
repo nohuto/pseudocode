@@ -18,9 +18,9 @@ winrt::Windows::Internal::Shell::implementation::WindowsTracker *__fastcall winr
   __int64 *v2; // rdi
   char *v3; // rbx
   _QWORD *v4; // rax
-  __int64 *v5; // rax
-  __int64 *v6; // rax
-  char *v8; // [rsp+48h] [rbp+10h] BYREF
+  struct IUnknown *v5; // rax
+  struct IUnknown *v6; // rax
+  struct IUnknown v8; // [rsp+48h] [rbp+10h] BYREF
 
   *((_QWORD *)this + 2) = &winrt::impl::produce<winrt::Windows::Internal::Shell::implementation::WindowsTracker,winrt::Windows::Internal::Shell::IWindowsTracker>::`vftable';
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
@@ -30,7 +30,7 @@ winrt::Windows::Internal::Shell::implementation::WindowsTracker *__fastcall winr
   v2 = (__int64 *)((char *)this + 32);
   *((_QWORD *)this + 4) = 0LL;
   v3 = (char *)this + 40;
-  v8 = (char *)this + 40;
+  v8.lpVtbl = (IUnknownVtbl *)((char *)this + 40);
   *((_DWORD *)this + 10) = 0;
   *((_QWORD *)this + 6) = 0LL;
   *((_QWORD *)this + 7) = 0LL;
@@ -51,12 +51,12 @@ winrt::Windows::Internal::Shell::implementation::WindowsTracker *__fastcall winr
   *((_QWORD *)this + 13) = 0LL;
   *((_QWORD *)this + 14) = 0LL;
   *((_QWORD *)this + 15) = 0LL;
-  v5 = winrt::Windows::System::DispatcherQueueController::CreateOnDedicatedThread(&v8);
+  v5 = (struct IUnknown *)winrt::Windows::System::DispatcherQueueController::CreateOnDedicatedThread(&v8);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
-  v6 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-         (__int64 **)v2,
-         &v8);
+  v6 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                            (__int64 **)v2,
+                            &v8);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 3, v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   return this;

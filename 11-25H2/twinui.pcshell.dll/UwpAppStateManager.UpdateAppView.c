@@ -47,7 +47,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(
   __int64 (__fastcall *v12)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), void **); // rbx
   void **v13; // rax
   int v14; // eax
-  const unsigned __int16 *v15; // rdx
+  char *v15; // rdx
   char v16; // r13
   char v17; // bl
   __int64 *v18; // rdi
@@ -113,10 +113,10 @@ void __fastcall UwpAppStateManager::UpdateAppView(
   Windows::Internal::FamilySafety::AppLimits::AumidToAppId(v44, v32);
   if ( a3 != 1 )
   {
-    v15 = (const unsigned __int16 *)v44;
+    v15 = (char *)v44;
     if ( v45 > 7 )
     {
-      v15 = v44[0];
+      v15 = (char *)v44[0];
     }
     UwpAppStateManager::RemoveStaleViews((UwpAppStateManager *)a1, v15, a4);
     if ( !UwpAppStateManager::IsViewRegistered(
@@ -138,7 +138,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(
     goto LABEL_44;
   }
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    a1 + 96,
+    (RTL_SRWLOCK *)(a1 + 96),
     v38,
     (unsigned __int16 *)v44);
   v18 = v39;
@@ -185,7 +185,7 @@ LABEL_27:
           (void **)v20),
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_63936355>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_63936355>::GetImpl'::`2'::impl))
     && (std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-          a1 + 128,
+          (RTL_SRWLOCK *)(a1 + 128),
           v38,
           (unsigned __int16 *)v44),
         v22 = (struct _GUID *)v39,

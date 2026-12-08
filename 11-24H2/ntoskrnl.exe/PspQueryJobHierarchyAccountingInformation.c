@@ -60,7 +60,7 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(char *Object, __int64 
   v5 = 0;
   v21 = 0LL;
   memset_0(v22, 0, 0x2C8uLL);
-  PspLockRootJobShared((__int64)Object, (__int64)CurrentThread, &v21);
+  PspLockRootJobShared((__int64)Object, CurrentThread, &v21);
   for ( i = 0; !i; i = 1 )
   {
     if ( Object == v21 )
@@ -155,5 +155,5 @@ LABEL_6:
   }
   ExReleaseResourceLite((PERESOURCE)(Object + 56));
 LABEL_16:
-  PspUnlockJob((__int64)v21, (__int64)CurrentThread);
+  PspUnlockJob((__int64)v21, CurrentThread);
 }

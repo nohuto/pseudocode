@@ -29,25 +29,24 @@ __int64 __fastcall lambda_25088ad30e95fe8f134bb810d944a9e2_::operator()(
   struct IRawElementProviderSimple *v13; // rax
   VARIANT newValue; // [rsp+20h] [rbp-29h] BYREF
   VARIANT oldValue; // [rsp+40h] [rbp-9h] BYREF
-  struct HWND__ v17[2]; // [rsp+60h] [rbp+17h] BYREF
-  struct HWND__ ppProvider[2]; // [rsp+68h] [rbp+1Fh] BYREF
-  IRawElementProviderSimple *pProvider; // [rsp+70h] [rbp+27h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+60h] [rbp+17h] BYREF
+  _EVENT_DATA_DESCRIPTOR pProvider[3]; // [rsp+70h] [rbp+27h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+5Fh]
 
-  pProvider = 0LL;
+  pProvider[0].Ptr = 0LL;
   RawElementProviderFromWindow = AccessibilityHelpers::GetRawElementProviderFromWindow(
                                    (HWND)(*a1)[161].lpVtbl,
-                                   &pProvider,
+                                   (IRawElementProviderSimple **)pProvider,
                                    a3);
   v5 = RawElementProviderFromWindow;
   if ( RawElementProviderFromWindow >= 0 )
   {
-    UiaRaiseAutomationEvent(pProvider, 20008);
+    UiaRaiseAutomationEvent((IRawElementProviderSimple *)pProvider[0].Ptr, 20008);
     v7 = *a1;
     if ( !LOWORD((*a1)[169].lpVtbl) )
     {
-      *(_QWORD *)&v17[0].unused = 0LL;
-      ListViewProxy = AccessibilityHelpers::CreateListViewProxy((AccessibilityHelpers *)v7[161].lpVtbl, v17, v6);
+      v17.Ptr = 0LL;
+      ListViewProxy = AccessibilityHelpers::CreateListViewProxy((AccessibilityHelpers *)v7[161].lpVtbl, (HWND)&v17, v6);
       v5 = ListViewProxy;
       if ( ListViewProxy < 0 )
       {
@@ -59,23 +58,20 @@ LABEL_6:
           (__int64)"shell\\shell32\\autocomp.cpp",
           (const char *)(unsigned int)ListViewProxy);
 LABEL_7:
-        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&v17[0].unused);
+        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v17);
         goto LABEL_14;
       }
-      ListViewProxy = AccessibilityHelpers::CreateSafeArrayAndPutElement(
-                        *(AccessibilityHelpers **)&v17[0].unused,
-                        *a1 + 169,
-                        v9);
+      ListViewProxy = AccessibilityHelpers::CreateSafeArrayAndPutElement((AccessibilityHelpers *)v17.Ptr, *a1 + 169, v9);
       v5 = ListViewProxy;
       if ( ListViewProxy < 0 )
       {
         v10 = 3021LL;
         goto LABEL_6;
       }
-      *(_QWORD *)&ppProvider[0].unused = 0LL;
+      *(_QWORD *)&v17.Size = 0LL;
       v12 = AccessibilityHelpers::GetRawElementProviderFromWindow(
               (HWND)(*a1)[141].lpVtbl,
-              (IRawElementProviderSimple **)ppProvider,
+              (IRawElementProviderSimple **)&v17.Size,
               v11);
       v5 = v12;
       if ( v12 < 0 )
@@ -85,19 +81,15 @@ LABEL_7:
           3024LL,
           (__int64)"shell\\shell32\\autocomp.cpp",
           (const char *)(unsigned int)v12);
-        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppProvider[0].unused);
+        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&v17.Size);
         goto LABEL_7;
       }
       v13 = *a1;
       newValue = *(VARIANT *)&(*a1)[169].lpVtbl;
       oldValue = *(VARIANT *)&v13[166].lpVtbl;
-      UiaRaiseAutomationPropertyChangedEvent(
-        *(IRawElementProviderSimple **)&ppProvider[0].unused,
-        30104,
-        &oldValue,
-        &newValue);
-      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppProvider[0].unused);
-      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&v17[0].unused);
+      UiaRaiseAutomationPropertyChangedEvent(*(IRawElementProviderSimple **)&v17.Size, 30104, &oldValue, &newValue);
+      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&v17.Size);
+      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v17);
     }
     v5 = 0;
     goto LABEL_14;
@@ -108,6 +100,6 @@ LABEL_7:
     (__int64)"shell\\shell32\\autocomp.cpp",
     (const char *)(unsigned int)RawElementProviderFromWindow);
 LABEL_14:
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&pProvider);
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(pProvider);
   return v5;
 }

@@ -9,11 +9,11 @@
  *     KiInsertQueueDpc
  */
 
-__int64 __fastcall KiSetBasePriorityAndClearDecrement(__int64 a1, _BYTE *a2)
+__int64 __fastcall KiSetBasePriorityAndClearDecrement(PKTHREAD a1, _BYTE *a2)
 {
   struct _KPRCB *CurrentPrcb; // rsi
-  char v5; // al
-  struct _SINGLE_LIST_ENTRY *v6; // rdx
+  volatile unsigned __int8 AbOwnedEntryCount; // al
+  _SINGLE_LIST_ENTRY *p_IoSelfBoostsEntry; // rdx
   _SINGLE_LIST_ENTRY *p_AbSelfIoBoostsList; // rcx
   __int64 result; // rax
   struct _KPRCB *v9; // rdx
@@ -22,22 +22,22 @@ __int64 __fastcall KiSetBasePriorityAndClearDecrement(__int64 a1, _BYTE *a2)
   if ( a2 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( *a2 < *(_BYTE *)(a1 + 563) )
+    if ( *a2 < a1->BasePriority )
     {
-      v5 = *(_BYTE *)(a1 + 793);
+      AbOwnedEntryCount = a1->AbOwnedEntryCount;
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        if ( v5 )
+        if ( AbOwnedEntryCount )
         {
-          v6 = (struct _SINGLE_LIST_ENTRY *)(a1 + 816);
-          if ( *(_QWORD *)(a1 + 816) == 1LL )
+          p_IoSelfBoostsEntry = &a1->IoSelfBoostsEntry;
+          if ( a1->IoSelfBoostsEntry.Next == (struct _SINGLE_LIST_ENTRY *)1 )
           {
             p_AbSelfIoBoostsList = &CurrentPrcb->AbSelfIoBoostsList;
             if ( CurrentPrcb != (struct _KPRCB *)-37424LL )
             {
-              v6->Next = p_AbSelfIoBoostsList->Next;
-              p_AbSelfIoBoostsList->Next = v6;
-              _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
+              p_IoSelfBoostsEntry->Next = p_AbSelfIoBoostsList->Next;
+              p_AbSelfIoBoostsList->Next = p_IoSelfBoostsEntry;
+              _InterlockedIncrement16(&a1->KeReferenceCount);
               if ( !CurrentPrcb->AbDpc.DeferredContext )
               {
                 KiInsertQueueDpc((ULONG_PTR)&CurrentPrcb->AbDpc, (__int64)CurrentPrcb, 0LL, 0LL, 0);
@@ -47,26 +47,26 @@ __int64 __fastcall KiSetBasePriorityAndClearDecrement(__int64 a1, _BYTE *a2)
           }
         }
       }
-      else if ( v5 )
+      else if ( AbOwnedEntryCount )
       {
-        v9 = (struct _KPRCB *)(a1 + 816);
-        if ( *(_QWORD *)(a1 + 816) == 1LL )
+        v9 = (struct _KPRCB *)&a1->IoSelfBoostsEntry;
+        if ( a1->IoSelfBoostsEntry.Next == (struct _SINGLE_LIST_ENTRY *)1 )
         {
           p_Next = &CurrentPrcb->AbSelfIoBoostsList.Next;
           if ( CurrentPrcb != (struct _KPRCB *)-37424LL )
           {
             *(_QWORD *)&v9->MxCsr = *p_Next;
             *p_Next = v9;
-            _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
+            _InterlockedIncrement16(&a1->KeReferenceCount);
             AutoBoost::KiAbpQueueAutoBoostDpc((AutoBoost *)CurrentPrcb, v9);
           }
         }
       }
     }
-    *(_BYTE *)(a1 + 563) = *a2;
+    a1->BasePriority = *a2;
   }
   result = 61455LL;
-  *(_BYTE *)(a1 + 870) = 0;
-  *(_WORD *)(a1 + 518) &= 0xF00Fu;
+  a1->DecayBoost = 0;
+  a1->PriorityDecrement &= 0xF00Fu;
   return result;
 }

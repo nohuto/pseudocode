@@ -15,7 +15,7 @@ __int64 __fastcall MiWaitForPageMoveComplete(__int64 a1, char a2)
   __int64 v2; // rax
   __int64 *v3; // rbx
   __int64 result; // rax
-  unsigned int v5; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+38h] [rbp+10h] BYREF
 
   if ( (a2 & 4) != 0 )
   {
@@ -30,7 +30,7 @@ __int64 __fastcall MiWaitForPageMoveComplete(__int64 a1, char a2)
     v2 = 14104LL;
   }
   v3 = (__int64 *)(v2 + a1);
-  v5 = 0;
+  v5.Value = 0;
   result = *(_QWORD *)(v2 + a1);
   if ( (_WORD)result )
   {

@@ -15,11 +15,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IInspectab
         volatile int **a2)
 {
   void *v4; // r8
-  volatile int *v5; // rbx
+  volatile int *Ptr; // rbx
   int v6; // edi
   volatile int *v7; // rbx
   volatile int *v9; // [rsp+40h] [rbp+20h] BYREF
-  volatile int *v10; // [rsp+48h] [rbp+28h] BYREF
+  RTL_SRWLOCK v10; // [rsp+48h] [rbp+28h] BYREF
   __int64 v11; // [rsp+50h] [rbp+30h] BYREF
 
   *a2 = 0LL;
@@ -31,28 +31,28 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IInspectab
     (__int64 *)&v10,
     &v11,
     v4);
-  v5 = v10;
-  if ( v10 )
+  Ptr = (volatile int *)v10.Ptr;
+  if ( v10.Ptr )
   {
-    v6 = (*(__int64 (__fastcall **)(_QWORD, volatile int *))(**((_QWORD **)v10 + 8) + 56LL))(
-           *((_QWORD *)v10 + 8),
-           v10 + 19);
+    v6 = (*(__int64 (__fastcall **)(_QWORD, char *))(**((_QWORD **)v10.Ptr + 8) + 56LL))(
+           *((_QWORD *)v10.Ptr + 8),
+           (char *)v10.Ptr + 76);
     if ( v6 >= 0 )
     {
-      v10 = 0LL;
-      v9 = v5;
+      v10.Ptr = 0LL;
+      v9 = Ptr;
     }
   }
   else
   {
     v6 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorIterator<IInspectable *,Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,XWinRT::IntVersionTag,1>>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorIterator<IInspectable *,Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,XWinRT::IntVersionTag,1>>::InternalRelease((volatile int **)&v10);
   if ( v6 >= 0 )
   {
     v7 = v9;
-    v10 = v9;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
+    v10.Ptr = (PVOID)v9;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
     *a2 = v7;
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorIterator<IInspectable *,Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,XWinRT::IntVersionTag,1>>::InternalRelease(&v9);

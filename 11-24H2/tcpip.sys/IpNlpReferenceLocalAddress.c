@@ -25,7 +25,7 @@ __int64 __fastcall IpNlpReferenceLocalAddress(__int64 a1)
   __int64 *v3; // rdi
   _QWORD *Compartment; // rax
   __int64 v5; // rbp
-  int *v6; // xmm1_8
+  IN_ADDR *v6; // xmm1_8
   PVOID *v7; // rsi
   __int64 v9; // r8
   IN_ADDR *v10; // r14
@@ -57,15 +57,15 @@ __int64 __fastcall IpNlpReferenceLocalAddress(__int64 a1)
     v5 = (__int64)Compartment;
     if ( Compartment )
     {
-      v6 = *(int **)(a1 + 40);
+      v6 = *(IN_ADDR **)(a1 + 40);
       v13 = *(_OWORD *)(a1 + 24);
-      v14 = (IN_ADDR *)v6;
+      v14 = v6;
       LocalAddress = IppFindLocalAddress((__int64)Compartment, (__int64 *)&v13);
       v7 = LocalAddress;
       if ( !LocalAddress )
       {
         v10 = v14;
-        if ( IppIsEphemeralAddressCandidate(*(int **)(v5 + 40), (int *)v14) )
+        if ( IppIsEphemeralAddressCandidate(*(int **)(v5 + 40), v14) )
         {
           InterfaceByIndex = IppFindInterfaceByIndex(v5, *(_DWORD *)(v5 + 28));
           v12 = InterfaceByIndex;

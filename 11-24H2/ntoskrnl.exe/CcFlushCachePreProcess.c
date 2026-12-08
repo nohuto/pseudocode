@@ -25,7 +25,7 @@
 
 char __fastcall CcFlushCachePreProcess(__int64 a1)
 {
-  int *v1; // r14
+  struct _IO_STATUS_BLOCK *v1; // r14
   __int64 v2; // rsi
   char v3; // di
   char v5; // r15
@@ -45,12 +45,12 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
   char v20; // al
   int v21; // eax
   void *v22; // rax
-  int v23; // ecx
+  NTSTATUS Status; // ecx
   _KLOCK_QUEUE_HANDLE v24; // [rsp+50h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-18h] BYREF
   __int64 *v26; // [rsp+B0h] [rbp+30h]
 
-  v1 = *(int **)(a1 + 112);
+  v1 = *(struct _IO_STATUS_BLOCK **)(a1 + 112);
   v2 = *(unsigned int *)(a1 + 104);
   v3 = *(_BYTE *)(a1 + 108);
   v5 = 0;
@@ -75,13 +75,13 @@ char __fastcall CcFlushCachePreProcess(__int64 a1)
   {
     CcSetTelemetryPeriodicTimer(DueTime);
   }
-  *v1 = 0;
+  v1->Status = 0;
   v8 = *(void **)(a1 + 96);
   *(_QWORD *)(a1 + 152) = 0LL;
   if ( v8 == &CcNoDelay )
   {
-    *(_QWORD *)(a1 + 176) = *((_QWORD *)v1 + 1);
-    *v1 = -2147483626;
+    *(_QWORD *)(a1 + 176) = v1->Information;
+    v1->Status = STATUS_VERIFY_REQUIRED;
     *(_BYTE *)(a1 + 132) = 1;
 LABEL_5:
     *(_QWORD *)(a1 + 96) = 0LL;
@@ -99,7 +99,7 @@ LABEL_5:
     goto LABEL_5;
   }
 LABEL_13:
-  *((_QWORD *)v1 + 1) = 0LL;
+  v1->Information = 0LL;
   KeRcuReadLock();
   KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
   v10 = v26[1];
@@ -172,7 +172,7 @@ LABEL_18:
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&v24);
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       KeRcuReadUnlock();
-      *v1 = -1073741740;
+      v1->Status = STATUS_FILE_LOCK_CONFLICT;
       return 0;
     }
     ++*(_DWORD *)(v10 + 4);
@@ -244,24 +244,24 @@ LABEL_55:
     {
       goto LABEL_60;
     }
-    v23 = *v1;
+    Status = v1->Status;
     if ( *(_BYTE *)(a1 + 132) )
     {
-      if ( v23 != -2147483626 )
+      if ( Status != STATUS_VERIFY_REQUIRED )
       {
 LABEL_60:
-        if ( *v1 < 0 )
+        if ( v1->Status < 0 )
         {
-          *(_DWORD *)(a1 + 128) = *v1;
+          *(_DWORD *)(a1 + 128) = v1->Status;
         }
         goto LABEL_38;
       }
     }
-    else if ( v23 )
+    else if ( Status )
     {
       goto LABEL_60;
     }
-    *v1 = v21;
+    v1->Status = v21;
     goto LABEL_60;
   }
 LABEL_38:

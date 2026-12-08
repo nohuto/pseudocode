@@ -36,8 +36,7 @@ void __fastcall NtfsCheckRecordStackUsage(__int64 a1)
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000188, 0x439D0u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741432, 0, 0, 276944LL);
-        JUMPOUT(0x1402E3974LL);
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000188, 0LL, 0LL, 276944LL);
       }
     }
   }

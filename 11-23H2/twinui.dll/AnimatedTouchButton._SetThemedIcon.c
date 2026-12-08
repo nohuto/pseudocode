@@ -72,7 +72,7 @@ __int64 __fastcall AnimatedTouchButton::_SetThemedIcon(AnimatedTouchButton *this
     {
       v13 = *((_DWORD *)this + 94);
     }
-    v14 = LoadIconWithScaleDown(&_ImageBase, (PCWSTR)(unsigned __int16)v13, LocalWidth, LocalHeight, &hIcon);
+    v14 = LoadIconWithScaleDown((HINSTANCE)&_ImageBase, (PCWSTR)(unsigned __int16)v13, LocalWidth, LocalHeight, &hIcon);
     if ( v14 >= 0 )
     {
       Graphic = DirectUI::Value::CreateGraphic((__int64)hIcon, 0LL, 0LL, 0LL);

@@ -40,7 +40,7 @@ __int64 __fastcall CPlaybackManager::QueueStreamStartedWorkItem(CPlaybackManager
   v19 = this;
   wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
     &v21,
-    (__int64)a2);
+    (_RTL_CRITICAL_SECTION *)a2);
   v3 = *(_QWORD *)a2;
   v20 = 0LL;
   v4 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *, __int64 *))(v3 + 32))(a2, &v20);

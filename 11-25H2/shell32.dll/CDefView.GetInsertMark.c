@@ -40,6 +40,6 @@ LABEL_8:
     ItemCount = IListControl_GetItemCount(*((_QWORD *)this + 158), 0LL);
   }
   *a2 = ItemCount;
-  SafeRelease<IViewSettings>((__int64 *)&v8);
+  SafeRelease<IViewSettings>((IUnknown *)&v8);
   return (unsigned int)v5;
 }

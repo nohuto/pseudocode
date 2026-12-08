@@ -24,9 +24,9 @@
  *     AuthzBasepValidateSecurityAttributes
  */
 
-__int64 __fastcall AuthzBasepSetSecurityAttributesToken(_QWORD *a1, int *a2, __int64 a3)
+__int64 __fastcall AuthzBasepSetSecurityAttributesToken(_QWORD *a1, _PS_PKG_CLAIM *a2, __int64 a3)
 {
-  int v3; // r14d
+  ULONG Flags; // r14d
   int v7; // ebx
   __int64 v8; // rbp
   __int64 v9; // rdx
@@ -35,13 +35,13 @@ __int64 __fastcall AuthzBasepSetSecurityAttributesToken(_QWORD *a1, int *a2, __i
   int v12; // ecx
   int v13; // eax
 
-  v3 = *a2;
+  Flags = a2->Flags;
   if ( a3 )
   {
-    v7 = AuthzBasepValidateSecurityAttributes(a3, a2);
+    v7 = AuthzBasepValidateSecurityAttributes(a3, (int *)a2);
     if ( v7 >= 0 )
     {
-      if ( v3 == 1 )
+      if ( Flags == 1 )
       {
         AuthzBasepDeleteAllSecurityAttributes(a1);
       }
@@ -51,11 +51,11 @@ __int64 __fastcall AuthzBasepSetSecurityAttributesToken(_QWORD *a1, int *a2, __i
         while ( 1 )
         {
           v9 = *(_QWORD *)(a3 + 8) + 40 * v8;
-          if ( v3 == 1 )
+          if ( Flags == 1 )
           {
             goto LABEL_11;
           }
-          v10 = a2[v8];
+          v10 = *(&a2->Flags + v8);
           if ( v10 )
           {
             break;
@@ -99,7 +99,7 @@ LABEL_11:
       }
     }
   }
-  else if ( v3 == 1 )
+  else if ( Flags == 1 )
   {
     AuthzBasepFreeSecurityAttributesList(a1);
     v7 = 0;

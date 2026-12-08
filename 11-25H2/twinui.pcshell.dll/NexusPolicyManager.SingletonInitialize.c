@@ -34,7 +34,7 @@ void __fastcall NexusPolicyManager::SingletonInitialize(NexusPolicyManager *this
   __int64 v13; // rax
   NexusPolicyManager *v14; // rcx
   NexusPolicyManager *v15; // rcx
-  __int64 v16; // [rsp+20h] [rbp-40h] BYREF
+  RTL_SRWLOCK v16; // [rsp+20h] [rbp-40h] BYREF
   __int64 v17; // [rsp+28h] [rbp-38h]
   _QWORD v18[2]; // [rsp+30h] [rbp-30h] BYREF
   _BYTE v19[16]; // [rsp+40h] [rbp-20h] BYREF
@@ -93,10 +93,10 @@ void __fastcall NexusPolicyManager::SingletonInitialize(NexusPolicyManager *this
   v12 = *v11;
   *v11 = 0LL;
   v17 = v11[1];
-  v16 = 0LL;
+  v16.Ptr = 0LL;
   v23 = v12;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v16, (__int64 *)this + 5);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 5, &v23);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 5, &v23);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   v13 = v17;
   v17 = *((_QWORD *)this + 6);

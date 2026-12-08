@@ -6,19 +6,19 @@
  *     <none>
  */
 
-char *__fastcall NetioGetDataBufferSafe(__int64 a1)
+char *__fastcall NetioGetDataBufferSafe(NET_BUFFER *a1)
 {
-  __int64 v2; // rcx
-  char *v3; // rdx
+  MDL *CurrentMdl; // rcx
+  char *MappedSystemVa; // rdx
 
-  v2 = *(_QWORD *)(a1 + 8);
-  if ( (*(_BYTE *)(v2 + 10) & 5) != 0 )
+  CurrentMdl = a1->CurrentMdl;
+  if ( (CurrentMdl->MdlFlags & 5) != 0 )
   {
-    v3 = *(char **)(v2 + 24);
+    MappedSystemVa = (char *)CurrentMdl->MappedSystemVa;
   }
   else
   {
-    v3 = (char *)MmMapLockedPagesSpecifyCache((PMDL)v2, 0, MmCached, 0LL, 0, 0x40000000u);
+    MappedSystemVa = (char *)MmMapLockedPagesSpecifyCache(CurrentMdl, 0, MmCached, 0LL, 0, 0x40000000u);
   }
-  return &v3[*(unsigned int *)(a1 + 16)];
+  return &MappedSystemVa[a1->CurrentMdlOffset];
 }

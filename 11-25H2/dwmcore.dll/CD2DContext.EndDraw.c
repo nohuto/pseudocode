@@ -46,7 +46,7 @@ __int64 __fastcall CD2DContext::EndDraw(CD2DContext *this, __int64 a2, __int64 a
       v20 = 4LL;
       v22 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Start,
         a3,
         3u,
@@ -108,7 +108,7 @@ __int64 __fastcall CD2DContext::EndDraw(CD2DContext *this, __int64 a2, __int64 a
       v20 = 4LL;
       v22 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         (const EVENT_DESCRIPTOR *)"3",
         v6,
         3u,

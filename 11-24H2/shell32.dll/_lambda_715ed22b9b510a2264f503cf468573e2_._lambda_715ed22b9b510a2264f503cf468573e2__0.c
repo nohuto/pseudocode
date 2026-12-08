@@ -7,7 +7,7 @@
  */
 
 __int64 __fastcall lambda_715ed22b9b510a2264f503cf468573e2_::_lambda_715ed22b9b510a2264f503cf468573e2__0(
-        __int64 a1,
+        SHELLEXECUTEINFOW *a1,
         __int64 a2,
         __int64 a3,
         __int64 a4,
@@ -15,40 +15,40 @@ __int64 __fastcall lambda_715ed22b9b510a2264f503cf468573e2_::_lambda_715ed22b9b5
         char a6,
         _QWORD *a7)
 {
-  __int64 v7; // rax
+  const WCHAR *v7; // rax
 
-  *(_QWORD *)(a1 + 8) = *(_QWORD *)(a2 + 8);
-  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
-  *(_QWORD *)a1 = *(_QWORD *)a2;
+  a1->hwnd = *(HWND *)(a2 + 8);
+  a1->lpVerb = *(LPCWSTR *)(a2 + 16);
+  *(_QWORD *)&a1->cbSize = *(_QWORD *)a2;
   *(_QWORD *)a2 = 0LL;
   *(_QWORD *)(a2 + 16) = 0LL;
   *(_QWORD *)(a2 + 8) = 0LL;
   *(_BYTE *)(a2 + 24) = 1;
-  v7 = *(_QWORD *)(a3 + 8);
-  *(_BYTE *)(a1 + 24) = 0;
-  *(_QWORD *)(a1 + 40) = v7;
-  *(_QWORD *)(a1 + 48) = *(_QWORD *)(a3 + 16);
-  *(_QWORD *)(a1 + 32) = *(_QWORD *)a3;
-  *(_BYTE *)(a1 + 56) = 0;
+  v7 = *(const WCHAR **)(a3 + 8);
+  LOBYTE(a1->lpFile) = 0;
+  a1->lpDirectory = v7;
+  *(_QWORD *)&a1->nShow = *(_QWORD *)(a3 + 16);
+  a1->lpParameters = *(LPCWSTR *)a3;
+  LOBYTE(a1->hInstApp) = 0;
   *(_QWORD *)a3 = 0LL;
   *(_QWORD *)(a3 + 16) = 0LL;
   *(_QWORD *)(a3 + 8) = 0LL;
   *(_BYTE *)(a3 + 24) = 1;
-  *(_QWORD *)(a1 + 72) = *(_QWORD *)(a4 + 8);
-  *(_QWORD *)(a1 + 80) = *(_QWORD *)(a4 + 16);
-  *(_QWORD *)(a1 + 64) = *(_QWORD *)a4;
-  *(_BYTE *)(a1 + 88) = 0;
+  a1->lpClass = *(LPCWSTR *)(a4 + 8);
+  a1->hkeyClass = *(HKEY *)(a4 + 16);
+  a1->lpIDList = *(void **)a4;
+  LOBYTE(a1->dwHotKey) = 0;
   *(_QWORD *)a4 = 0LL;
   *(_QWORD *)(a4 + 16) = 0LL;
   *(_QWORD *)(a4 + 8) = 0LL;
   *(_BYTE *)(a4 + 24) = 1;
-  *(_DWORD *)(a1 + 96) = *a5;
-  *(_BYTE *)(a1 + 100) = a6;
-  *(_QWORD *)(a1 + 104) = 0LL;
-  if ( (_QWORD *)(a1 + 104) != a7 )
+  LODWORD(a1->hIcon) = *a5;
+  BYTE4(a1->hMonitor) = a6;
+  a1->hProcess = 0LL;
+  if ( &a1->hProcess != a7 )
   {
-    *(_QWORD *)(a1 + 104) = *a7;
+    a1->hProcess = (HANDLE)*a7;
     *a7 = 0LL;
   }
-  return a1;
+  return (__int64)a1;
 }

@@ -74,16 +74,7 @@ LABEL_42:
   {
     v8 = (__int64 *)*a4;
     *((_DWORD *)a4 + 8) = 1;
-    v9 = ACPIGet(
-           v8,
-           1397903455,
-           738263048,
-           0LL,
-           0,
-           (__int64)&LinkNodepRunSrsWorker,
-           (__int64)a4,
-           (__int64)(a4 + 2),
-           0LL);
+    v9 = ACPIGet(v8, 1397903455, 738263048, 0LL, 0, (__int64)LinkNodepRunSrsWorker, (__int64)a4, (__int64)(a4 + 2), 0LL);
     v5 = v9;
     if ( v9 == 259 )
     {
@@ -207,7 +198,7 @@ LABEL_25:
   a4[9] = a4[3];
   *((_WORD *)a4 + 21) = 3;
   *((_DWORD *)a4 + 16) = v20;
-  v5 = AMLIAsyncEvalObject(v26, 0LL, 1, (__int64)(a4 + 5), &LinkNodepRunSrsWorker, (__int64)a4);
+  v5 = AMLIAsyncEvalObject(v26, 0LL, 1, (__int64)(a4 + 5), LinkNodepRunSrsWorker, (__int64)a4);
   AMLIDereferenceHandleEx((volatile signed __int32 *)v26);
   if ( v5 != 259 )
   {

@@ -48,7 +48,7 @@ _QWORD *__fastcall ExCreateHandleTable(struct _KPROCESS *a1, int a2)
       v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)&HandleTableListLock, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v8 & 2) != 0 && (v8 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&HandleTableListLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HandleTableListLock);
       }
       KeAbPostRelease((ULONG_PTR)&HandleTableListLock);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);

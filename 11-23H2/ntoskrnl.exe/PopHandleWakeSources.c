@@ -36,7 +36,7 @@ LONG PopHandleWakeSources()
     goto LABEL_33;
   }
   PopCurrentWakeInfo = 0LL;
-  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+  PopReleaseWakeSourceSpinLock(&LockHandle);
   v1 = 0;
   v10 = 0;
   if ( (PopSimulate & 0x200000) != 0 || (PopFixedWakeSourceMask & 1) != 0 )
@@ -129,6 +129,6 @@ LABEL_31:
   *(_BYTE *)(v0 + 81) = PopCheckBatteryWake(v0);
 LABEL_33:
   PopWakeSourceWorkState = 4;
-  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+  PopReleaseWakeSourceSpinLock(&LockHandle);
   return KeSetEvent(&PopWakeSourceAvailable, 0, 0);
 }

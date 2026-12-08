@@ -11,7 +11,7 @@ NTSTATUS __fastcall RaidAllocateDeviceProperty(PDEVICE_OBJECT DeviceObject, __in
 {
   NTSTATUS result; // eax
   PVOID Pool; // rbx
-  NTSTATUS DeviceProperty; // edi
+  int DeviceProperty; // edi
   ULONG BufferLength; // [rsp+58h] [rbp+20h] BYREF
 
   BufferLength = 0;

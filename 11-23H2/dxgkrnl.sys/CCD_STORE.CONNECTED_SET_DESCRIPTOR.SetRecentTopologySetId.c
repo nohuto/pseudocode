@@ -24,7 +24,7 @@ __int64 __fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::SetRecentTopologySetId(_
   if ( (unsigned int)a3 <= 8 && (v6 = 278, _bittest(&v6, a3)) )
   {
     ValueName = 0LL;
-    CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(15, (__int64)&ValueName);
+    CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(15, &ValueName);
     v7 = CcdWriteStrValueToRegistry(*(HANDLE *)(a1 + 96), &ValueName, (PCANSI_STRING)(a2 + 8));
     v8 = v7;
     if ( v7 < 0 )
@@ -37,7 +37,7 @@ __int64 __fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::SetRecentTopologySetId(_
       CCD_SET_STRING_ID::operator=(TopologySetIdByClass, a2);
     }
     ValueName = 0LL;
-    CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(v3, (__int64)&ValueName);
+    CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(v3, &ValueName);
     v10 = CcdWriteStrValueToRegistry(*(HANDLE *)(a1 + 96), &ValueName, (PCANSI_STRING)(a2 + 8));
     v8 = v10;
     if ( v10 < 0 )

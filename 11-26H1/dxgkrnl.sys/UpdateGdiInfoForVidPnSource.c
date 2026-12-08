@@ -57,7 +57,7 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
   int v15; // ebx
   int v16; // edi
   char v17; // al
-  __int64 (__fastcall *v18)(_QWORD *, _BYTE *, _BYTE *); // rax
+  __int64 (__fastcall *v18)(_QWORD *, UCHAR *, UCHAR *); // rax
   int v19; // eax
   __int64 v20; // rdi
   __int64 v22; // r15
@@ -75,12 +75,12 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
   int v34; // ecx
   int v35; // eax
   int v36; // edi
-  unsigned int v37; // edi
+  D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT v37; // edi
   __int128 v38; // xmm8
   __m128i v39; // xmm7
   unsigned __int64 v40; // r15
   int v41; // eax
-  __int64 (__fastcall *v42)(_QWORD, _QWORD, _QWORD, _BYTE *); // rax
+  __int64 (__fastcall *v42)(_QWORD, _QWORD, _QWORD, struct _D3DKMDT_VIDPN_PRESENT_PATH *); // rax
   int v43; // eax
   __int64 v44; // rdx
   int v45; // eax
@@ -91,19 +91,19 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
   unsigned int v50; // r15d
   int DpiInfoFromDescriptor; // eax
   __int64 v52; // rbx
-  int v53; // esi
-  int v54; // r13d
-  LONG left; // edi
-  LONG top; // ebx
+  UINT ScalingSupport; // esi
+  unsigned __int32 Rotation; // r13d
+  UINT left; // edi
+  UINT top; // ebx
   int PreferredMonitorSourceModeOnTarget; // eax
   UINT cx; // ecx
-  UINT cy; // r8d
+  D3DDDI_VIDEO_PRESENT_TARGET_ID VidPnTargetId; // r8d
   __int64 v60; // rbx
   DpiInternal *v61; // rdi
-  int v62; // eax
+  D3DKMDT_VIDPN_PRESENT_PATH_IMPORTANCE Scaling; // eax
   int PhysicalDisplaySizeOverride; // eax
   __int64 v64; // rcx
-  unsigned int v65; // ebx
+  D3DDDI_VIDEO_PRESENT_TARGET_ID v65; // ebx
   char v66; // cl
   int v67; // r8d
   __int64 v68; // r9
@@ -112,19 +112,19 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
   unsigned int v71; // r15d
   int v72; // ecx
   int v73; // edx
-  unsigned int v74; // ecx
-  int v75; // r8d
-  unsigned int v76; // r9d
-  unsigned int v77; // r10d
+  unsigned __int32 FirstChannel; // ecx
+  UINT SecondChannel; // r8d
+  D3DKMDT_VIDPN_PRESENT_PATH_IMPORTANCE ImportanceOrdinal; // r9d
+  UINT cy; // r10d
   unsigned int v78; // r8d
   struct tagSIZE v79; // rdx
-  unsigned int v80; // r8d
-  unsigned int v81; // ecx
-  unsigned int v82; // eax
+  unsigned __int32 v80; // r8d
+  unsigned __int32 v81; // ecx
+  UINT v82; // eax
   char v83; // cl
   char v84; // r15
-  unsigned int v85; // r12d
-  int v86; // eax
+  D3DDDI_VIDEO_PRESENT_TARGET_ID RotationSupport; // r12d
+  D3DDDI_VIDEO_PRESENT_SOURCE_ID FourthChannel; // eax
   int v87; // ecx
   unsigned int v88; // esi
   bool v89; // bl
@@ -161,28 +161,29 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
   bool v120; // [rsp+59h] [rbp-AFh] BYREF
   struct _D3DKMDT_2DREGION v121; // [rsp+5Ch] [rbp-ACh] BYREF
   char v122; // [rsp+64h] [rbp-A4h]
-  _BYTE v123[376]; // [rsp+68h] [rbp-A0h] BYREF
-  _QWORD v124[3]; // [rsp+1E0h] [rbp+D8h] BYREF
-  struct _D3DKMDT_MONITOR_SOURCE_MODE v125; // [rsp+1F8h] [rbp+F0h] BYREF
-  struct tagRECT v126; // [rsp+258h] [rbp+150h] BYREF
-  _OWORD v127[6]; // [rsp+268h] [rbp+160h] BYREF
-  unsigned __int16 v128[128]; // [rsp+2C8h] [rbp+1C0h] BYREF
+  struct _D3DKMDT_VIDPN_PRESENT_PATH v123; // [rsp+68h] [rbp-A0h] BYREF
+  __int128 v124; // [rsp+1D0h] [rbp+C8h]
+  _QWORD v125[3]; // [rsp+1E0h] [rbp+D8h] BYREF
+  struct _D3DKMDT_MONITOR_SOURCE_MODE v126; // [rsp+1F8h] [rbp+F0h] BYREF
+  struct tagRECT v127; // [rsp+258h] [rbp+150h] BYREF
+  _OWORD v128[6]; // [rsp+268h] [rbp+160h] BYREF
+  unsigned __int16 v129[128]; // [rsp+2C8h] [rbp+1C0h] BYREF
 
-  *(_QWORD *)&v123[216] = a6;
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140] = a6;
   v9 = a3;
-  *(_QWORD *)&v123[336] = a7;
-  *(_DWORD *)&v123[132] = a4;
-  *(_DWORD *)&v123[200] = a3;
+  *(_QWORD *)&v123.GammaRamp.Type = a7;
+  *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[56] = a4;
+  *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[124] = a3;
   Current = DXGPROCESS::GetCurrent((__int64)a1, (__int64)a2);
   if ( Current && DXGPROCESS::IsRemoteConnection(Current) )
   {
     LOBYTE(v12) = 1;
-    *(_DWORD *)&v123[140] = 1;
+    *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[64] = 1;
   }
   else
   {
     LOBYTE(v12) = 0;
-    *(_DWORD *)&v123[140] = 0;
+    *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[64] = 0;
   }
   v15 = *((_DWORD *)a2 + 1236) | *((_DWORD *)a2 + 1235);
   v16 = *((_DWORD *)a2 + 1237);
@@ -218,12 +219,12 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
       0LL,
       0LL);
   }
-  v18 = (__int64 (__fastcall *)(_QWORD *, _BYTE *, _BYTE *))*((_QWORD *)a1 + 6);
-  *(_QWORD *)&v123[152] = 0LL;
-  memset(&v123[96], 0, 28);
-  v123[88] = 0;
-  *(_QWORD *)&v123[80] = 0LL;
-  v19 = v18(a2, &v123[80], &v123[152]);
+  v18 = (__int64 (__fastcall *)(_QWORD *, UCHAR *, UCHAR *))*((_QWORD *)a1 + 6);
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[76] = 0LL;
+  memset(&v123.CopyProtection.OEMCopyProtection[20], 0, 28);
+  v123.CopyProtection.OEMCopyProtection[12] = 0;
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[4] = 0LL;
+  v19 = v18(a2, &v123.CopyProtection.OEMCopyProtection[4], &v123.CopyProtection.OEMCopyProtection[76]);
   v20 = v19;
   if ( v19 < 0 )
   {
@@ -242,14 +243,17 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
     return (unsigned int)v20;
   }
   DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-    (__int64)&v123[88],
-    *(__int64 *)&v123[80],
+    (struct _D3DKMT_DISPLAYMODE *)&v123.CopyProtection.OEMCopyProtection[12],
+    *(__int64 *)&v123.CopyProtection.OEMCopyProtection[4],
     *((_QWORD *)a1 + 8),
     (__int64)a2);
-  v22 = *(_QWORD *)&v123[96];
-  *(_QWORD *)&v123[72] = 0LL;
-  *(_QWORD *)&v123[144] = 0LL;
-  v23 = (**(__int64 (__fastcall ***)(_QWORD, _BYTE *, _BYTE *))&v123[152])(*(_QWORD *)&v123[96], &v123[72], &v123[144]);
+  v22 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[20];
+  *(_QWORD *)&v123.CopyProtection.APSTriggerBits = 0LL;
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[68] = 0LL;
+  v23 = (**(__int64 (__fastcall ***)(_QWORD, UINT *, UCHAR *))&v123.CopyProtection.OEMCopyProtection[76])(
+          *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[20],
+          &v123.CopyProtection.APSTriggerBits,
+          &v123.CopyProtection.OEMCopyProtection[68]);
   v20 = v23;
   if ( v23 < 0 )
   {
@@ -265,21 +269,23 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
       0LL,
       0LL,
       0LL);
-    if ( v123[88] )
+    if ( v123.CopyProtection.OEMCopyProtection[12] )
     {
-      (*(void (__fastcall **)(_QWORD, __int64))&v123[104])(*(_QWORD *)&v123[112], v22);
+      (*(void (__fastcall **)(_QWORD, __int64))&v123.CopyProtection.OEMCopyProtection[28])(
+        *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[36],
+        v22);
     }
     return (unsigned int)v20;
   }
-  *(_QWORD *)&v123[208] = 0LL;
-  v24 = (**(__int64 (__fastcall ***)(_QWORD, _QWORD, _BYTE *))&v123[144])(
-          *(_QWORD *)&v123[72],
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[132] = 0LL;
+  v24 = (**(__int64 (__fastcall ***)(_QWORD, _QWORD, UCHAR *))&v123.CopyProtection.OEMCopyProtection[68])(
+          *(_QWORD *)&v123.CopyProtection.APSTriggerBits,
           (unsigned int)v9,
-          &v123[208]);
+          &v123.CopyProtection.OEMCopyProtection[132]);
   v25 = v24;
   if ( v24 < 0 )
   {
-    WdLogSingleEntry3(2LL, v9, *(__int64 *)&v123[72], v24);
+    WdLogSingleEntry3(2LL, v9, *(__int64 *)&v123.CopyProtection.APSTriggerBits, v24);
     WdLogGlobalForLineNumber = 1689;
     DxgkLogInternalTriageEvent(
       0LL,
@@ -287,38 +293,40 @@ __int64 __fastcall UpdateGdiInfoForVidPnSource(
       0xFFFFFFFFLL,
       L"Failed to determine number of paths originating from source 0x%I64x in topology 0x%I64x (status = 0x%I64x)",
       v9,
-      *(__int64 *)&v123[72],
+      *(__int64 *)&v123.CopyProtection.APSTriggerBits,
       v25,
       0LL,
       0LL);
-    if ( v123[88] )
+    if ( v123.CopyProtection.OEMCopyProtection[12] )
     {
       v26 = v22;
       goto LABEL_19;
     }
     return (unsigned int)v25;
   }
-  *(_QWORD *)&v123[80] = 0LL;
-  *(_DWORD *)&v123[44] = 0;
-  v126 = 0LL;
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[4] = 0LL;
+  v123.VidPnTargetColorBasis = D3DKMDT_CB_UNINITIALIZED;
+  v127 = 0LL;
   CurrentContentResolution = GetCurrentContentResolution(
                                (DXGADAPTER *)a2,
                                v9,
-                               (const struct tagRECT **)&v123[80],
-                               &v126,
-                               (unsigned int *)&v123[44]);
+                               (const struct tagRECT **)&v123.CopyProtection.OEMCopyProtection[4],
+                               &v127,
+                               (unsigned int *)&v123.VidPnTargetColorBasis);
   if ( CurrentContentResolution < 0 )
   {
-    if ( v123[88] )
+    if ( v123.CopyProtection.OEMCopyProtection[12] )
     {
       v28 = v22;
 LABEL_24:
-      (*(void (__fastcall **)(_QWORD, __int64))&v123[104])(*(_QWORD *)&v123[112], v28);
+      (*(void (__fastcall **)(_QWORD, __int64))&v123.CopyProtection.OEMCopyProtection[28])(
+        *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[36],
+        v28);
     }
     return (unsigned int)CurrentContentResolution;
   }
-  v29 = *(_DWORD **)&v123[80];
-  if ( !*(_QWORD *)&v123[80] )
+  v29 = *(_DWORD **)&v123.CopyProtection.OEMCopyProtection[4];
+  if ( !*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[4] )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 1703;
@@ -339,9 +347,12 @@ LABEL_24:
       0LL,
       0LL);
   }
-  *(_DWORD *)&v123[28] = 0;
-  memset(&v123[344], 0, 32);
-  Win32DpiValues = QueryWin32DpiValues((unsigned int *)&v123[28], (struct _DPI_SCALE_FACTOR_COLLECTION *)&v123[344]);
+  v123.VisibleFromActiveTLOffset.cx = 0;
+  *(_OWORD *)&v123.GammaRamp.DataSize = 0LL;
+  v124 = 0LL;
+  Win32DpiValues = QueryWin32DpiValues(
+                     (unsigned int *)&v123.VisibleFromActiveTLOffset,
+                     (struct _DPI_SCALE_FACTOR_COLLECTION *)&v123.GammaRamp.DataSize);
   v31 = Win32DpiValues;
   if ( Win32DpiValues < 0 )
   {
@@ -362,10 +373,11 @@ LABEL_24:
       0LL);
   }
   v32 = 0;
-  *(_DWORD *)&v123[128] = 0;
-  memset(&v123[240], 0, 0x5CuLL);
+  *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[52] = 0;
+  memset(&v123.CopyProtection.OEMCopyProtection[164], 0, 0x5CuLL);
   v33 = 1LL;
-  if ( *(_QWORD *)&v123[208] > 1uLL || (v34 = 0, *(_DWORD *)&v123[44] > 1u) )
+  if ( *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[132] > 1uLL
+    || (v34 = 0, v123.VidPnTargetColorBasis > (unsigned int)D3DKMDT_CB_INTENSITY) )
   {
     v34 = 1;
   }
@@ -379,17 +391,17 @@ LABEL_24:
     v35 = 1;
     v36 = 32;
   }
-  v37 = v34 | v36;
-  *(_DWORD *)&v123[332] = v37;
+  v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(v34 | v36);
+  v123.CopyProtection.CopyProtectionSupport = v37;
   if ( v35 )
   {
-    dword_14016AB44 = *(_DWORD *)&v123[132];
+    dword_14016AB44 = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[56];
   }
-  v38 = *(_OWORD *)&v123[304];
-  v39 = *(__m128i *)&v123[256];
-  if ( !*(_QWORD *)&v123[208] )
+  v38 = *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[228];
+  v39 = *(__m128i *)&v123.CopyProtection.OEMCopyProtection[180];
+  if ( !*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[132] )
   {
-    v97 = *(__m128i *)&v123[320];
+    v97 = *(__m128i *)&v123.CopyProtection.OEMCopyProtection[244];
 LABEL_187:
     v106 = _mm_cvtsi128_si32(_mm_srli_si128(v39, 8));
     if ( v106 )
@@ -397,46 +409,46 @@ LABEL_187:
       v107 = _mm_cvtsi128_si32(_mm_srli_si128(v39, 12));
       if ( v107 )
       {
-        if ( (v37 & 0x80) != 0 )
+        if ( (*(_BYTE *)&v37 & 0x80) != 0 )
         {
           v108 = 1000 * v107;
-          v109 = *(_QWORD *)&v123[216];
-          *(_DWORD *)(*(_QWORD *)&v123[216] + 8LL) = v108;
+          v109 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140];
+          *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140] + 8LL) = v108;
           *(_DWORD *)(v109 + 12) = 1000 * v106;
         }
         else
         {
           v110 = 1000 * v106;
-          v111 = *(_QWORD *)&v123[216];
-          *(_DWORD *)(*(_QWORD *)&v123[216] + 8LL) = v110;
+          v111 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140];
+          *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140] + 8LL) = v110;
           *(_DWORD *)(v111 + 12) = 1000 * v107;
         }
       }
     }
-    if ( (v37 & 2) == 0
+    if ( (*(_BYTE *)&v37 & 2) == 0
       || (v112 = (const struct _DPI_SCALE_FACTOR_COLLECTION *)(unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v97, 4)),
           (_DWORD)v112 == 1234568) )
     {
-      v113 = *(_DWORD *)&v123[248];
+      v113 = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[172];
     }
     else
     {
       LODWORD(v117) = 0;
       v113 = DpiInternal::AdjustDesktopScaleFactorForOverride(
                (DpiInternal *)0x64,
-               *(__int64 *)&v123[272],
-               (struct tagSIZE)&v123[344],
+               *(__int64 *)&v123.CopyProtection.OEMCopyProtection[196],
+               (struct tagSIZE)&v123.GammaRamp.DataSize,
                v112,
                (struct _DPI_SCALE_FACTOR_COLLECTION *)v117);
-      *(_DWORD *)&v123[248] = v113;
+      *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[172] = v113;
       v33 = 1LL;
     }
     if ( v32 )
     {
-      *(_DWORD *)&v123[324] = 1234567;
+      *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[248] = 1234567;
       v113 = v32;
-      v97 = *(__m128i *)&v123[320];
-      *(_DWORD *)&v123[248] = v32;
+      v97 = *(__m128i *)&v123.CopyProtection.OEMCopyProtection[244];
+      *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[172] = v32;
     }
     if ( !v113 )
     {
@@ -453,33 +465,36 @@ LABEL_187:
         0LL,
         0LL);
     }
-    v114 = *(_OWORD **)&v123[336];
-    v115 = *(_OWORD *)&v123[288];
-    *(_DWORD *)&v123[240] = 100;
-    *(_DWORD *)&v123[244] = 100;
-    **(_OWORD **)&v123[336] = *(_OWORD *)&v123[240];
-    v116 = *(_OWORD *)&v123[272];
+    v114 = *(_OWORD **)&v123.GammaRamp.Type;
+    v115 = *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[212];
+    *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[164] = 100;
+    *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[168] = 100;
+    **(_OWORD **)&v123.GammaRamp.Type = *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[164];
+    v116 = *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[196];
     v114[1] = v39;
     v114[2] = v116;
     v114[3] = v115;
     v114[4] = v38;
     v114[5] = v97;
-    if ( v123[88] )
+    if ( v123.CopyProtection.OEMCopyProtection[12] )
     {
-      (*(void (__fastcall **)(_QWORD, __int64, __int64))&v123[104])(*(_QWORD *)&v123[112], v22, v33);
+      (*(void (__fastcall **)(_QWORD, __int64, __int64))&v123.CopyProtection.OEMCopyProtection[28])(
+        *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[36],
+        v22,
+        v33);
     }
     return 0LL;
   }
   v40 = 0LL;
-  *(_DWORD *)&v123[48] = v126.right - v126.left;
-  *(_DWORD *)&v123[52] = v126.bottom - v126.top;
-  *(_QWORD *)&v123[232] = 0LL;
+  v123.VidPnTargetColorCoeffDynamicRanges.FirstChannel = v127.right - v127.left;
+  v123.VidPnTargetColorCoeffDynamicRanges.SecondChannel = v127.bottom - v127.top;
+  *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[156] = 0LL;
   while ( 1 )
   {
     v121.cx = -1;
-    v41 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, unsigned __int64, struct _D3DKMDT_2DREGION *))(*(_QWORD *)&v123[144]
+    v41 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, unsigned __int64, struct _D3DKMDT_2DREGION *))(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[68]
                                                                                                   + 8LL))(
-            *(_QWORD *)&v123[72],
+            *(_QWORD *)&v123.CopyProtection.APSTriggerBits,
             (unsigned int)v9,
             v40,
             &v121);
@@ -488,11 +503,12 @@ LABEL_187:
     {
       break;
     }
-    *(_QWORD *)v123 = 0LL;
-    v42 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _BYTE *))(*(_QWORD *)&v123[144] + 24LL);
-    memset(&v123[168], 0, 28);
-    v123[160] = 0;
-    v43 = v42(*(_QWORD *)&v123[72], (unsigned int)v9, v121.cx, v123);
+    *(_QWORD *)&v123.VidPnSourceId = 0LL;
+    v42 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, struct _D3DKMDT_VIDPN_PRESENT_PATH *))(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[68]
+                                                                                                 + 24LL);
+    memset(&v123.CopyProtection.OEMCopyProtection[92], 0, 28);
+    v123.CopyProtection.OEMCopyProtection[84] = 0;
+    v43 = v42(*(_QWORD *)&v123.CopyProtection.APSTriggerBits, (unsigned int)v9, v121.cx, &v123);
     v25 = v43;
     if ( v43 < 0 )
     {
@@ -508,11 +524,11 @@ LABEL_187:
         v25,
         0LL,
         0LL);
-      v105 = v123[88] == 0;
+      v105 = v123.CopyProtection.OEMCopyProtection[12] == 0;
       goto LABEL_184;
     }
-    v44 = *(_QWORD *)v123;
-    if ( !*(_QWORD *)v123 )
+    v44 = *(_QWORD *)&v123.VidPnSourceId;
+    if ( !*(_QWORD *)&v123.VidPnSourceId )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 1776;
@@ -526,24 +542,24 @@ LABEL_187:
         0LL,
         0LL,
         0LL);
-      v44 = *(_QWORD *)v123;
+      v44 = *(_QWORD *)&v123.VidPnSourceId;
     }
     DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-      (__int64)&v123[160],
+      (struct _D3DKMT_DISPLAYMODE *)&v123.CopyProtection.OEMCopyProtection[84],
       v44,
-      *(_QWORD *)(*(_QWORD *)&v123[144] + 32LL),
-      *(__int64 *)&v123[72]);
-    v45 = D3DKMDT_VPPR_GET_OFFSET_ROTATION(*(_DWORD *)(*(_QWORD *)&v123[168] + 20LL));
-    *(_DWORD *)&v123[24] = -2;
+      *(_QWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[68] + 32LL),
+      *(__int64 *)&v123.CopyProtection.APSTriggerBits);
+    v45 = D3DKMDT_VPPR_GET_OFFSET_ROTATION(*(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[92] + 20LL));
+    v123.ContentTransformation.RotationSupport = (D3DKMDT_VIDPN_PRESENT_PATH_ROTATION_SUPPORT)-2;
     v46 = v45;
     VideoOutputTechnology = DmmGetVideoOutputTechnology(
                               a2,
                               v121.cx,
-                              (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)&v123[24],
+                              (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)&v123.ContentTransformation.RotationSupport,
                               0LL);
     if ( VideoOutputTechnology >= 0 )
     {
-      v49 = IsInternalVideoOutput(*(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)&v123[24]);
+      v49 = IsInternalVideoOutput(*(_DWORD *)&v123.ContentTransformation.RotationSupport);
       v119 = v49;
     }
     else
@@ -564,40 +580,42 @@ LABEL_187:
         0LL);
       v49 = 0;
     }
-    *(_QWORD *)&v126.left = 0LL;
-    v126.right = 0;
-    v50 = v37 & 0xFFFFFFFB | ((unsigned __int8)v37 | (unsigned __int8)(4 * v49)) & 4;
-    *(_QWORD *)&v123[16] = 0LL;
+    *(_QWORD *)&v127.left = 0LL;
+    v127.right = 0;
+    v50 = *(_DWORD *)&v37 & 0xFFFFFFFB | (*(_BYTE *)&v37 | (unsigned __int8)(4 * v49)) & 4;
+    *(_QWORD *)&v123.ContentTransformation.ScalingSupport = 0LL;
     v120 = 0;
     v122 = 0;
     HIBYTE(v121.cy) = 0;
-    *(_DWORD *)&v123[136] = 0;
-    *(_DWORD *)&v123[40] = 0;
+    *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[60] = 0;
+    v123.VisibleFromActiveBROffset.cy = 0;
     DpiInfoFromDescriptor = MonitorGetDpiInfoFromDescriptor(
                               (__int64)a2,
                               v121.cx,
-                              (struct DISPLAY_PREFERRED_MODE_INFO *)&v126,
-                              (unsigned int *)&v123[136],
-                              (unsigned int *)&v123[40],
+                              (struct DISPLAY_PREFERRED_MODE_INFO *)&v127,
+                              (unsigned int *)&v123.CopyProtection.OEMCopyProtection[60],
+                              &v123.VisibleFromActiveBROffset.cy,
                               &v120,
                               (bool *)&v121.cy + 3);
     if ( DpiInfoFromDescriptor < 0 )
     {
       v50 |= 8u;
-      v54 = *(_DWORD *)&v123[20];
-      v53 = *(_DWORD *)&v123[16];
-      *(_DWORD *)&v123[272] = *(_DWORD *)(*(_QWORD *)&v123[216] + 16LL);
-      *(_DWORD *)&v123[276] = *(_DWORD *)(*(_QWORD *)&v123[216] + 20LL);
+      Rotation = v123.ContentTransformation.Rotation;
+      ScalingSupport = (UINT)v123.ContentTransformation.ScalingSupport;
+      *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[196] = *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140]
+                                                                         + 16LL);
+      *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[200] = *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[140]
+                                                                         + 20LL);
 LABEL_66:
       v120 = 0;
-      *(_DWORD *)&v123[56] = 0;
-      if ( v53 )
+      v123.VidPnTargetColorCoeffDynamicRanges.ThirdChannel = 0;
+      if ( ScalingSupport )
       {
         goto LABEL_68;
       }
       goto LABEL_67;
     }
-    if ( v120 && v126.left && v126.top )
+    if ( v120 && v127.left && v127.top )
     {
       v122 = 1;
     }
@@ -618,46 +636,46 @@ LABEL_66:
         0LL);
       v49 = v119;
     }
-    v53 = *(_DWORD *)&v123[136];
-    v54 = *(_DWORD *)&v123[40];
-    *(_DWORD *)&v123[16] = *(_DWORD *)&v123[136];
-    *(_DWORD *)&v123[20] = *(_DWORD *)&v123[40];
+    ScalingSupport = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[60];
+    Rotation = v123.VisibleFromActiveBROffset.cy;
+    v123.ContentTransformation.ScalingSupport = *(D3DKMDT_VIDPN_PRESENT_PATH_SCALING_SUPPORT *)&v123.CopyProtection.OEMCopyProtection[60];
+    v123.ContentTransformation.Rotation = v123.VisibleFromActiveBROffset.cy;
     if ( ((v46 - 2) & 0xFFFFFFFD) == 0 )
     {
-      v54 = *(_DWORD *)&v123[136];
-      *(_DWORD *)&v123[20] = *(_DWORD *)&v123[136];
-      v53 = *(_DWORD *)&v123[40];
-      *(_DWORD *)&v123[16] = *(_DWORD *)&v123[40];
+      Rotation = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[60];
+      v123.ContentTransformation.Rotation = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[60];
+      ScalingSupport = v123.VisibleFromActiveBROffset.cy;
+      v123.ContentTransformation.ScalingSupport = (D3DKMDT_VIDPN_PRESENT_PATH_SCALING_SUPPORT)v123.VisibleFromActiveBROffset.cy;
     }
-    if ( v53 && v54 )
+    if ( ScalingSupport && Rotation )
     {
-      if ( v53 * v54 > 16000 || v49 )
+      if ( (int)(ScalingSupport * Rotation) > 16000 || v49 )
       {
         goto LABEL_66;
       }
       v50 |= 0x40u;
-      *(_DWORD *)&v123[56] = 1;
-      v54 = 0;
-      *(_QWORD *)&v123[16] = 0LL;
-      v53 = 0;
+      v123.VidPnTargetColorCoeffDynamicRanges.ThirdChannel = 1;
+      Rotation = 0;
+      *(_QWORD *)&v123.ContentTransformation.ScalingSupport = 0LL;
+      ScalingSupport = 0;
     }
     else
     {
-      v54 = 0;
-      *(_QWORD *)&v123[16] = 0LL;
-      v53 = 0;
-      *(_DWORD *)&v123[56] = 0;
+      Rotation = 0;
+      *(_QWORD *)&v123.ContentTransformation.ScalingSupport = 0LL;
+      ScalingSupport = 0;
+      v123.VidPnTargetColorCoeffDynamicRanges.ThirdChannel = 0;
     }
 LABEL_67:
     v120 = (*((_DWORD *)a2 + 111) & 0x20) != 0;
 LABEL_68:
-    left = v126.left;
-    top = v126.top;
-    *(_DWORD *)&v123[60] = v126.left;
-    *(_DWORD *)&v123[36] = v126.top;
-    *(_QWORD *)v123 = 0LL;
-    memset(&v125, 0, sizeof(v125));
-    PreferredMonitorSourceModeOnTarget = DmmGetPreferredMonitorSourceModeOnTarget((DXGADAPTER *)a2, v121.cx, &v125);
+    left = v127.left;
+    top = v127.top;
+    v123.VidPnTargetColorCoeffDynamicRanges.FourthChannel = v127.left;
+    v123.VisibleFromActiveBROffset.cx = v127.top;
+    *(_QWORD *)&v123.VidPnSourceId = 0LL;
+    memset(&v126, 0, sizeof(v126));
+    PreferredMonitorSourceModeOnTarget = DmmGetPreferredMonitorSourceModeOnTarget((DXGADAPTER *)a2, v121.cx, &v126);
     if ( PreferredMonitorSourceModeOnTarget < 0 )
     {
       v60 = PreferredMonitorSourceModeOnTarget;
@@ -675,86 +693,94 @@ LABEL_68:
         0LL,
         0LL);
       cx = 0;
-      cy = *(_DWORD *)&v123[4];
-      top = *(_DWORD *)&v123[36];
-      *(_DWORD *)&v123[64] = *(_DWORD *)v123;
+      VidPnTargetId = v123.VidPnTargetId;
+      top = v123.VisibleFromActiveBROffset.cx;
+      v123.Content = v123.VidPnSourceId;
     }
     else
     {
-      cx = v125.VideoSignalInfo.ActiveSize.cx;
-      cy = v125.VideoSignalInfo.ActiveSize.cy;
-      *(_DWORD *)&v123[64] = v125.VideoSignalInfo.ActiveSize.cx;
+      cx = v126.VideoSignalInfo.ActiveSize.cx;
+      VidPnTargetId = v126.VideoSignalInfo.ActiveSize.cy;
+      v123.Content = v126.VideoSignalInfo.ActiveSize.cx;
       LOBYTE(v121.cy) = 1;
     }
-    *(_DWORD *)&v123[24] = cy;
-    if ( ((v46 - 2) & 0xFFFFFFFD) == 0 && (*(_DWORD *)&v123[60] = top, *(_DWORD *)&v123[36] = left, v46 == 2)
+    v123.ContentTransformation.RotationSupport = (D3DKMDT_VIDPN_PRESENT_PATH_ROTATION_SUPPORT)VidPnTargetId;
+    if ( ((v46 - 2) & 0xFFFFFFFD) == 0
+      && (v123.VidPnTargetColorCoeffDynamicRanges.FourthChannel = top, v123.VisibleFromActiveBROffset.cx = left,
+                                                                       v46 == 2)
       || v46 == 4 )
     {
-      *(_DWORD *)&v123[64] = cy;
-      *(_DWORD *)&v123[24] = cx;
+      v123.Content = VidPnTargetId;
+      v123.ContentTransformation.RotationSupport = (D3DKMDT_VIDPN_PRESENT_PATH_ROTATION_SUPPORT)cx;
     }
-    v61 = *(DpiInternal **)&v123[96];
-    *(_QWORD *)v123 = 0LL;
+    v61 = *(DpiInternal **)&v123.CopyProtection.OEMCopyProtection[20];
+    *(_QWORD *)&v123.VidPnSourceId = 0LL;
     CurrentContentResolution = DpiInternal::GetCurrentSourceResolution(
-                                 *(DpiInternal **)&v123[96],
-                                 *(struct D3DKMDT_HVIDPN__ *const *)&v123[152],
-                                 *(const struct _DXGDMM_VIDPN_INTERFACE **)&v123[168],
-                                 (const struct _D3DKMDT_VIDPN_PRESENT_PATH *)v123);
+                                 *(DpiInternal **)&v123.CopyProtection.OEMCopyProtection[20],
+                                 *(struct D3DKMDT_HVIDPN__ *const *)&v123.CopyProtection.OEMCopyProtection[76],
+                                 *(const struct _DXGDMM_VIDPN_INTERFACE **)&v123.CopyProtection.OEMCopyProtection[92],
+                                 &v123);
     if ( CurrentContentResolution < 0
-      || (*(_QWORD *)&v123[8] = 0LL,
+      || (*(_QWORD *)&v123.ImportanceOrdinal = 0LL,
           BYTE2(v121.cy) = 0,
           CurrentContentResolution = DpiInternal::GetCurrentTargetResolution(
                                        v61,
-                                       *(struct D3DKMDT_HVIDPN__ *const *)&v123[152],
-                                       *(const struct _DXGDMM_VIDPN_INTERFACE **)&v123[168],
-                                       (const struct _D3DKMDT_VIDPN_PRESENT_PATH *)&v123[8],
+                                       *(struct D3DKMDT_HVIDPN__ *const *)&v123.CopyProtection.OEMCopyProtection[76],
+                                       *(const struct _DXGDMM_VIDPN_INTERFACE **)&v123.CopyProtection.OEMCopyProtection[92],
+                                       (const struct _D3DKMDT_VIDPN_PRESENT_PATH *)&v123.ImportanceOrdinal,
                                        (struct _D3DKMDT_2DREGION *)((char *)&v121.cy + 2)),
           CurrentContentResolution < 0) )
     {
-      if ( v123[160] )
+      if ( v123.CopyProtection.OEMCopyProtection[84] )
       {
-        (*(void (__fastcall **)(_QWORD, _QWORD))&v123[176])(*(_QWORD *)&v123[184], *(_QWORD *)&v123[168]);
+        (*(void (__fastcall **)(_QWORD, _QWORD))&v123.CopyProtection.OEMCopyProtection[100])(
+          *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[108],
+          *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[92]);
       }
-      if ( v123[88] )
+      if ( v123.CopyProtection.OEMCopyProtection[12] )
       {
         v28 = (__int64)v61;
         goto LABEL_24;
       }
       return (unsigned int)CurrentContentResolution;
     }
-    v62 = *(_DWORD *)&v123[12];
+    Scaling = v123.ContentTransformation.Scaling;
     if ( ((v46 - 2) & 0xFFFFFFFD) != 0 )
     {
-      *(_DWORD *)&v123[32] = *(_DWORD *)&v123[12];
-      v62 = *(_DWORD *)&v123[8];
+      v123.VisibleFromActiveTLOffset.cy = v123.ContentTransformation.Scaling;
+      Scaling = v123.ImportanceOrdinal;
     }
     else
     {
-      *(_DWORD *)&v123[32] = *(_DWORD *)&v123[8];
+      v123.VisibleFromActiveTLOffset.cy = v123.ImportanceOrdinal;
     }
     v105 = *((_DWORD *)a2 + 110) == 4;
-    *(_DWORD *)&v123[8] = v62;
+    v123.ImportanceOrdinal = Scaling;
     if ( v105 )
     {
-      *(_QWORD *)&v123[224] = 0LL;
-      PhysicalDisplaySizeOverride = GetPhysicalDisplaySizeOverride((struct tagSIZE *)&v123[224]);
-      v64 = *(_QWORD *)&v123[16];
+      *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[148] = 0LL;
+      PhysicalDisplaySizeOverride = GetPhysicalDisplaySizeOverride((struct tagSIZE *)&v123.CopyProtection.OEMCopyProtection[148]);
+      v64 = *(_QWORD *)&v123.ContentTransformation.ScalingSupport;
       if ( PhysicalDisplaySizeOverride >= 0 )
       {
-        v64 = *(_QWORD *)&v123[224];
+        v64 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[148];
       }
-      *(_QWORD *)&v123[16] = v64;
-      v53 = v64;
-      v54 = HIDWORD(v64);
+      *(_QWORD *)&v123.ContentTransformation.ScalingSupport = v64;
+      ScalingSupport = v64;
+      Rotation = HIDWORD(v64);
     }
-    if ( (v50 & 1) != 0 && *(_DWORD *)&v123[44] <= 1u && *(_DWORD *)&v123[60] && *(_DWORD *)&v123[36] )
+    if ( (v50 & 1) != 0
+      && v123.VidPnTargetColorBasis <= (unsigned int)D3DKMDT_CB_INTENSITY
+      && v123.VidPnTargetColorCoeffDynamicRanges.FourthChannel
+      && v123.VisibleFromActiveBROffset.cx )
     {
-      v65 = *(_DWORD *)&v123[4];
+      v65 = v123.VidPnTargetId;
       if ( BYTE2(v121.cy) )
       {
-        v65 = *(_DWORD *)&v123[4] >> 1;
+        v65 = v123.VidPnTargetId >> 1;
       }
-      if ( *(_DWORD *)v123 >= (unsigned int)(2 * *(_DWORD *)&v123[60]) || v65 >= 2 * *(_DWORD *)&v123[36] )
+      if ( v123.VidPnSourceId >= 2 * v123.VidPnTargetColorCoeffDynamicRanges.FourthChannel
+        || v65 >= 2 * v123.VisibleFromActiveBROffset.cx )
       {
         v66 = 2;
       }
@@ -770,11 +796,11 @@ LABEL_68:
     }
     else
     {
-      v65 = *(_DWORD *)&v123[4];
+      v65 = v123.VidPnTargetId;
     }
-    memset(v127, 0, sizeof(v127));
-    DWORD1(v127[5]) = *(_DWORD *)&v123[132];
-    v67 = D3DKMDT_VPPR_GET_CONTENT_ROTATION_PART((enum _D3DKMDT_VIDPN_PRESENT_PATH_ROTATION)*(_DWORD *)(*(_QWORD *)&v123[168] + 20LL));
+    memset(v128, 0, sizeof(v128));
+    DWORD1(v128[5]) = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[56];
+    v67 = D3DKMDT_VPPR_GET_CONTENT_ROTATION_PART((enum _D3DKMDT_VIDPN_PRESENT_PATH_ROTATION)*(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[92] + 20LL));
     if ( ((v67 - 2) & 0xFFFFFFFD) != 0 )
     {
       v69 = 0;
@@ -786,15 +812,17 @@ LABEL_68:
       v70 = 384;
     }
     v71 = v50 & 0xFFFFFF7F;
-    v37 = v71 | v69;
-    *(_DWORD *)&v123[332] = v37;
-    v72 = *(_DWORD *)(*(_QWORD *)&v123[80] + 8LL) - **(_DWORD **)&v123[80];
-    LODWORD(v127[2]) = v72;
-    v73 = *(_DWORD *)(*(_QWORD *)&v123[80] + 12LL) - *(_DWORD *)(*(_QWORD *)&v123[80] + 4LL);
-    DWORD1(v127[2]) = v73;
+    v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(v71 | v69);
+    v123.CopyProtection.CopyProtectionSupport = v37;
+    v72 = *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[4] + 8LL)
+        - **(_DWORD **)&v123.CopyProtection.OEMCopyProtection[4];
+    LODWORD(v128[2]) = v72;
+    v73 = *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[4] + 12LL)
+        - *(_DWORD *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[4] + 4LL);
+    DWORD1(v128[2]) = v73;
     if ( ((v67 - 2) & 0xFFFFFFFD) == 0 )
     {
-      *(_QWORD *)&v127[2] = __PAIR64__(v72, v73);
+      *(_QWORD *)&v128[2] = __PAIR64__(v72, v73);
     }
     switch ( *(_DWORD *)(v68 + 12) )
     {
@@ -802,26 +830,28 @@ LABEL_68:
       case 2:
         goto LABEL_110;
       case 3:
-        v76 = *(_DWORD *)&v123[8];
-        v77 = *(_DWORD *)&v123[32];
-        v74 = (unsigned int)(*(_DWORD *)&v123[8] * *(_DWORD *)&v123[48]) / *(_DWORD *)v123;
-        v82 = *(_DWORD *)&v123[32] * *(_DWORD *)&v123[52];
+        ImportanceOrdinal = v123.ImportanceOrdinal;
+        cy = v123.VisibleFromActiveTLOffset.cy;
+        FirstChannel = v123.ImportanceOrdinal
+                     * v123.VidPnTargetColorCoeffDynamicRanges.FirstChannel
+                     / v123.VidPnSourceId;
+        v82 = v123.VisibleFromActiveTLOffset.cy * v123.VidPnTargetColorCoeffDynamicRanges.SecondChannel;
         break;
       case 4:
-        v77 = *(_DWORD *)&v123[32];
-        v76 = *(_DWORD *)&v123[8];
-        if ( v65 * *(_DWORD *)&v123[8] <= *(_DWORD *)v123 * *(_DWORD *)&v123[32] )
+        cy = v123.VisibleFromActiveTLOffset.cy;
+        ImportanceOrdinal = v123.ImportanceOrdinal;
+        if ( v65 * v123.ImportanceOrdinal <= v123.VidPnSourceId * v123.VisibleFromActiveTLOffset.cy )
         {
-          v81 = *(_DWORD *)&v123[8];
-          v80 = v65 * *(_DWORD *)&v123[8] / *(_DWORD *)v123;
+          v81 = v123.ImportanceOrdinal;
+          v80 = v65 * v123.ImportanceOrdinal / v123.VidPnSourceId;
         }
         else
         {
-          v80 = *(_DWORD *)&v123[32];
-          v81 = *(_DWORD *)v123 * *(_DWORD *)&v123[32] / v65;
+          v80 = v123.VisibleFromActiveTLOffset.cy;
+          v81 = v123.VidPnSourceId * v123.VisibleFromActiveTLOffset.cy / v65;
         }
-        v74 = v81 * *(_DWORD *)&v123[48] / *(_DWORD *)v123;
-        v82 = v80 * *(_DWORD *)&v123[52];
+        FirstChannel = v81 * v123.VidPnTargetColorCoeffDynamicRanges.FirstChannel / v123.VidPnSourceId;
+        v82 = v80 * v123.VidPnTargetColorCoeffDynamicRanges.SecondChannel;
         break;
       case 5:
         goto LABEL_109;
@@ -835,31 +865,32 @@ LABEL_68:
             262146LL,
             0xFFFFFFFFLL,
             L"Invalid scaling %I64d",
-            *(int *)(*(_QWORD *)&v123[168] + 12LL),
+            *(int *)(*(_QWORD *)&v123.CopyProtection.OEMCopyProtection[92] + 12LL),
             0LL,
             0LL,
             0LL,
             0LL);
 LABEL_109:
-          v37 = v71 | v70;
-          *(_DWORD *)&v123[332] = v71 | v70;
+          v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(v71 | v70);
+          v123.CopyProtection.CopyProtectionSupport = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(v71 | v70);
         }
 LABEL_110:
-        v74 = *(_DWORD *)&v123[48];
-        v75 = *(_DWORD *)&v123[52];
-        v76 = *(_DWORD *)&v123[8];
-        v77 = *(_DWORD *)&v123[32];
+        FirstChannel = v123.VidPnTargetColorCoeffDynamicRanges.FirstChannel;
+        SecondChannel = v123.VidPnTargetColorCoeffDynamicRanges.SecondChannel;
+        ImportanceOrdinal = v123.ImportanceOrdinal;
+        cy = v123.VisibleFromActiveTLOffset.cy;
         goto LABEL_111;
     }
-    v75 = v82 / v65;
+    SecondChannel = v82 / v65;
 LABEL_111:
-    v78 = v54 * v75;
-    DWORD2(v127[1]) = v53 * v74 / v76;
-    v79 = (struct tagSIZE)(v78 % v77);
-    HIDWORD(v127[1]) = v78 / v77;
-    LOBYTE(v79.cx) = (v37 & 2) != 0 || !LOBYTE(v121.cy);
-    *(_QWORD *)v123 = 0LL;
-    if ( *(_DWORD *)&v123[56] | v120 || HIBYTE(v121.cy) == (v123[56] | v120) )
+    v78 = Rotation * SecondChannel;
+    DWORD2(v128[1]) = ScalingSupport * FirstChannel / ImportanceOrdinal;
+    v79 = (struct tagSIZE)(v78 % cy);
+    HIDWORD(v128[1]) = v78 / cy;
+    LOBYTE(v79.cx) = (*(_BYTE *)&v37 & 2) != 0 || !LOBYTE(v121.cy);
+    *(_QWORD *)&v123.VidPnSourceId = 0LL;
+    if ( v123.VidPnTargetColorCoeffDynamicRanges.ThirdChannel | v120
+      || HIBYTE(v121.cy) == (LOBYTE(v123.VidPnTargetColorCoeffDynamicRanges.ThirdChannel) | v120) )
     {
       goto LABEL_135;
     }
@@ -871,40 +902,40 @@ LABEL_111:
     if ( !v83 )
     {
 LABEL_135:
-      v85 = *(_DWORD *)&v123[4];
+      RotationSupport = v123.VidPnTargetId;
       v84 = 0;
-      LODWORD(v127[4]) = 0;
+      LODWORD(v128[4]) = 0;
     }
     else
     {
       v84 = 1;
       if ( LOBYTE(v79.cx) )
       {
-        v85 = *(_DWORD *)&v123[36];
-        v86 = *(_DWORD *)&v123[60];
+        RotationSupport = v123.VisibleFromActiveBROffset.cx;
+        FourthChannel = v123.VidPnTargetColorCoeffDynamicRanges.FourthChannel;
       }
       else
       {
-        v86 = *(_DWORD *)&v123[64];
-        v85 = *(_DWORD *)&v123[24];
+        FourthChannel = v123.Content;
+        RotationSupport = (D3DDDI_VIDEO_PRESENT_TARGET_ID)v123.ContentTransformation.RotationSupport;
       }
-      *(_DWORD *)v123 = v86;
-      *(_DWORD *)&v123[4] = v85;
-      if ( v119 && (LODWORD(v127[4]) = OemSpecifiedViewDist(a2)) != 0 )
+      v123.VidPnSourceId = FourthChannel;
+      v123.VidPnTargetId = RotationSupport;
+      if ( v119 && (LODWORD(v128[4]) = OemSpecifiedViewDist(a2)) != 0 )
       {
         v87 = 16;
       }
       else
       {
-        LODWORD(v127[4]) = HeuristicallyDetermineViewingDistance(
-                             (const struct tagSIZE *)&v123[16],
+        LODWORD(v128[4]) = HeuristicallyDetermineViewingDistance(
+                             (const struct tagSIZE *)&v123.ContentTransformation.ScalingSupport,
                              v119,
-                             (const struct tagSIZE *)v123);
+                             (const struct tagSIZE *)&v123);
         v87 = 0;
       }
-      v37 = v37 & 0xFFFFFFEF | v87;
-      *(_DWORD *)&v123[332] = v37;
-      if ( !LODWORD(v127[4]) )
+      v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(*(_DWORD *)&v37 & 0xFFFFFFEF | v87);
+      v123.CopyProtection.CopyProtectionSupport = v37;
+      if ( !LODWORD(v128[4]) )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 2057;
@@ -922,77 +953,78 @@ LABEL_135:
     }
     v88 = 0;
     v89 = 0;
-    *(_DWORD *)&v123[8] = 0;
-    if ( !BYTE1(v121.cy) || !*(_DWORD *)&v123[28] )
+    v123.ImportanceOrdinal = D3DKMDT_VPPI_UNINITIALIZED;
+    if ( !BYTE1(v121.cy) || !v123.VisibleFromActiveTLOffset.cx )
     {
-      if ( v119 && (int)DpiReadPnpRegistryValue(a2[27], L"PreferredScaleFactor", &v123[8], 4u, 2) >= 0 )
+      if ( v119
+        && (int)DpiReadPnpRegistryValue(a2[27], L"PreferredScaleFactor", (char *)&v123.ImportanceOrdinal, 4u, 2) >= 0 )
       {
-        v88 = *(_DWORD *)&v123[8];
+        v88 = v123.ImportanceOrdinal;
         v90 = 1;
         v79 = (struct tagSIZE)4096LL;
       }
       else
       {
         v90 = 0;
-        *(_DWORD *)&v123[8] = 0;
+        v123.ImportanceOrdinal = D3DKMDT_VPPI_UNINITIALIZED;
         v79 = 0LL;
       }
-      v91 = v37 & 0xFFFFEFFF;
-      v37 = v37 & 0xFFFFEFFF | v79.cx;
-      *(_DWORD *)&v123[332] = v91 | v79.cx;
+      v91 = *(_DWORD *)&v37 & 0xFFFFEFFF;
+      v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(*(_DWORD *)&v37 & 0xFFFFEFFF | v79.cx);
+      v123.CopyProtection.CopyProtectionSupport = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(v91 | v79.cx);
       if ( !v90 )
       {
         PreferredScaleFactorForMonitor = DpiInternal::GetPreferredScaleFactorForMonitor(
                                            (DpiInternal *)a2,
                                            v121.cx,
-                                           (v37 >> 5) & 1,
-                                           (unsigned int *)&v123[8]);
-        v88 = *(_DWORD *)&v123[8];
-        v37 = v37 & 0xFFFFF7FF | (PreferredScaleFactorForMonitor << 11);
-        *(_DWORD *)&v123[332] = v37;
+                                           (*(unsigned int *)&v37 >> 5) & 1,
+                                           (unsigned int *)&v123.ImportanceOrdinal);
+        v88 = v123.ImportanceOrdinal;
+        v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(*(_DWORD *)&v37 & 0xFFFFF7FF | (PreferredScaleFactorForMonitor << 11));
+        v123.CopyProtection.CopyProtectionSupport = v37;
       }
       v89 = v88 != 0;
     }
     if ( v120 && v119 && !v88 )
     {
       DpiInternal::HeuristicallyPickScaleFactorsForInternalEdidlessBdd(
-        *(DpiInternal **)&v127[2],
+        *(DpiInternal **)&v128[2],
         v79,
-        (__int64)&v123[344],
-        (const struct _DPI_SCALE_FACTOR_COLLECTION *)v127);
+        (__int64)&v123.GammaRamp.DataSize,
+        (const struct _DPI_SCALE_FACTOR_COLLECTION *)v128);
       LODWORD(v118) = 0;
       DpiInternal::FillOverridesAndAdjustedScaleFactor(
-        (DpiInternal *)*(unsigned int *)&v123[28],
+        (DpiInternal *)v123.VisibleFromActiveTLOffset.cx,
         0,
-        (int *)&v123[344],
-        (const struct _DPI_SCALE_FACTOR_COLLECTION *)v127,
+        (int *)&v123.GammaRamp.DataSize,
+        (const struct _DPI_SCALE_FACTOR_COLLECTION *)v128,
         (struct _DPI_INFORMATION *)v118);
-      v37 |= 0x400u;
-      *(_DWORD *)&v123[332] = v37;
+      v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)(*(_DWORD *)&v37 | 0x400);
+      v123.CopyProtection.CopyProtectionSupport = v37;
     }
     else
     {
       if ( v89
         && v84
         && (!(unsigned int)Feature_IddRemoteScaleFactorFix__private_IsEnabledDeviceUsageNoInline() || !BYTE1(v121.cy))
-        && DWORD1(v127[2]) != v85
-        && DWORD1(v127[2])
-        && v85 )
+        && DWORD1(v128[2]) != RotationSupport
+        && DWORD1(v128[2])
+        && RotationSupport )
       {
-        v88 = v88 * DWORD1(v127[2]) / v85;
+        v88 = v88 * DWORD1(v128[2]) / RotationSupport;
       }
-      LODWORD(v118) = *(_DWORD *)&v123[28];
+      LODWORD(v118) = v123.VisibleFromActiveTLOffset.cx;
       FillDpiInfo(
-        (const struct tagSIZE *)&v127[1] + 1,
-        (struct tagSIZE *)&v127[2],
-        (struct tagSIZE *)&v123[344],
-        (DpiInternal *)LODWORD(v127[4]),
+        (const struct tagSIZE *)&v128[1] + 1,
+        (struct tagSIZE *)&v128[2],
+        (struct tagSIZE *)&v123.GammaRamp.DataSize,
+        (DpiInternal *)LODWORD(v128[4]),
         (DpiInternal *)v118,
         v88,
-        *(unsigned int *)&v123[140],
-        (struct _DPI_INFORMATION *)v127);
+        *(unsigned int *)&v123.CopyProtection.OEMCopyProtection[64],
+        (struct _DPI_INFORMATION *)v128);
     }
-    if ( HIDWORD(v127[5]) )
+    if ( HIDWORD(v128[5]) )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 2136;
@@ -1007,27 +1039,27 @@ LABEL_135:
         0LL,
         0LL);
     }
-    HIDWORD(v127[5]) = v37;
+    HIDWORD(v128[5]) = v37;
     if ( v119
-      || (v37 & 4) == 0
-      && (DpiInternal::AvgXY(*((DpiInternal **)&v127[3] + 1), v93),
-          v95 = DpiInternal::AvgXY(*(DpiInternal **)&v123[296], v94),
+      || (*(_BYTE *)&v37 & 4) == 0
+      && (DpiInternal::AvgXY(*((DpiInternal **)&v128[3] + 1), v93),
+          v95 = DpiInternal::AvgXY(*(DpiInternal **)&v123.CopyProtection.OEMCopyProtection[220], v94),
           v95 <= v96) )
     {
-      v97 = (__m128i)v127[5];
-      v39 = (__m128i)v127[1];
-      v38 = v127[4];
-      *(_OWORD *)&v123[240] = v127[0];
-      *(_OWORD *)&v123[272] = v127[2];
-      v37 = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v127[5], 12));
-      *(_OWORD *)&v123[288] = v127[3];
-      *(_OWORD *)&v123[320] = v127[5];
+      v97 = (__m128i)v128[5];
+      v39 = (__m128i)v128[1];
+      v38 = v128[4];
+      *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[164] = v128[0];
+      *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[196] = v128[2];
+      v37 = (D3DKMDT_VIDPN_PRESENT_PATH_COPYPROTECTION_SUPPORT)_mm_cvtsi128_si32(_mm_srli_si128((__m128i)v128[5], 12));
+      *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[212] = v128[3];
+      *(_OWORD *)&v123.CopyProtection.OEMCopyProtection[244] = v128[5];
     }
     else
     {
-      v97 = *(__m128i *)&v123[320];
+      v97 = *(__m128i *)&v123.CopyProtection.OEMCopyProtection[244];
     }
-    memset(v128, 0, sizeof(v128));
+    memset(v129, 0, sizeof(v129));
     v98 = v121.cx;
     v102 = WdLogNewEntry5_WdTrace(v100, v99, v101);
     *(_QWORD *)(v102 + 24) = v98;
@@ -1038,13 +1070,13 @@ LABEL_135:
       v103 = -1073741811;
       goto LABEL_173;
     }
-    MONITOR_MGR::AcquireMonitorShared(v124, (__int64)a2, v98, 1);
-    if ( !v124[0] )
+    MONITOR_MGR::AcquireMonitorShared(v125, (__int64)a2, v98, 1);
+    if ( !v125[0] )
     {
       v103 = -1073741632;
       WdLogSingleEntry1(2LL, -1073741632LL);
       WdLogGlobalForLineNumber = 5351;
-      CONST_MONITOR_REF_LOCK_ACCESSOR::~CONST_MONITOR_REF_LOCK_ACCESSOR((CONST_MONITOR_REF_LOCK_ACCESSOR *)v124);
+      CONST_MONITOR_REF_LOCK_ACCESSOR::~CONST_MONITOR_REF_LOCK_ACCESSOR((CONST_MONITOR_REF_LOCK_ACCESSOR *)v125);
 LABEL_173:
       WdLogSingleEntry3(2LL, (__int64)a2, v121.cx, v103);
       WdLogGlobalForLineNumber = 2161;
@@ -1058,47 +1090,49 @@ LABEL_173:
         v103,
         0LL,
         0LL);
-      v128[0] = 0;
+      v129[0] = 0;
       goto LABEL_174;
     }
     v103 = RtlStringCchCopyUnicodeString(
-             v128,
+             v129,
              128LL,
-             (const struct _UNICODE_STRING *)(*(_QWORD *)(v124[0] + 200LL) + 48LL));
+             (const struct _UNICODE_STRING *)(*(_QWORD *)(v125[0] + 200LL) + 48LL));
     if ( v103 >= 0 )
     {
-      v128[1] = 92;
+      v129[1] = 92;
     }
-    CONST_MONITOR_REF_LOCK_ACCESSOR::~CONST_MONITOR_REF_LOCK_ACCESSOR((CONST_MONITOR_REF_LOCK_ACCESSOR *)v124);
+    CONST_MONITOR_REF_LOCK_ACCESSOR::~CONST_MONITOR_REF_LOCK_ACCESSOR((CONST_MONITOR_REF_LOCK_ACCESSOR *)v125);
     if ( v103 < 0 )
     {
       goto LABEL_173;
     }
-    ScaleOverrideTestHook((DpiInternal *)v128, (unsigned __int16 *)&v123[128], v104);
+    ScaleOverrideTestHook((DpiInternal *)v129, (unsigned __int16 *)&v123.CopyProtection.OEMCopyProtection[52], v104);
 LABEL_174:
-    LODWORD(v9) = *(_DWORD *)&v123[200];
+    LODWORD(v9) = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[124];
     TraceLogDpiInfo(
-      (struct _DPI_INFORMATION *)v127,
-      v128,
+      (struct _DPI_INFORMATION *)v128,
+      v129,
       (const struct _LUID *)((char *)a2 + 412),
-      *(unsigned int *)&v123[200],
+      *(unsigned int *)&v123.CopyProtection.OEMCopyProtection[124],
       v88);
     LogScaleFactor(
       *(struct _LUID *)((char *)a2 + 412),
       (unsigned int)v9,
-      *(unsigned int *)&v123[28],
-      (struct _DPI_INFORMATION *)v127);
-    if ( v123[160] )
+      v123.VisibleFromActiveTLOffset.cx,
+      (struct _DPI_INFORMATION *)v128);
+    if ( v123.CopyProtection.OEMCopyProtection[84] )
     {
-      (*(void (__fastcall **)(_QWORD, _QWORD))&v123[176])(*(_QWORD *)&v123[184], *(_QWORD *)&v123[168]);
+      (*(void (__fastcall **)(_QWORD, _QWORD))&v123.CopyProtection.OEMCopyProtection[100])(
+        *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[108],
+        *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[92]);
     }
     v33 = 1LL;
-    v40 = *(_QWORD *)&v123[232] + 1LL;
-    *(_QWORD *)&v123[232] = v40;
-    if ( v40 >= *(_QWORD *)&v123[208] )
+    v40 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[156] + 1LL;
+    *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[156] = v40;
+    if ( v40 >= *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[132] )
     {
-      v32 = *(_DWORD *)&v123[128];
-      v22 = *(_QWORD *)&v123[96];
+      v32 = *(_DWORD *)&v123.CopyProtection.OEMCopyProtection[52];
+      v22 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[20];
       goto LABEL_187;
     }
   }
@@ -1114,14 +1148,16 @@ LABEL_174:
     v25,
     0LL,
     0LL);
-  v105 = v123[88] == 0;
+  v105 = v123.CopyProtection.OEMCopyProtection[12] == 0;
 LABEL_184:
   if ( v105 )
   {
     return (unsigned int)v25;
   }
-  v26 = *(_QWORD *)&v123[96];
+  v26 = *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[20];
 LABEL_19:
-  (*(void (__fastcall **)(_QWORD, __int64))&v123[104])(*(_QWORD *)&v123[112], v26);
+  (*(void (__fastcall **)(_QWORD, __int64))&v123.CopyProtection.OEMCopyProtection[28])(
+    *(_QWORD *)&v123.CopyProtection.OEMCopyProtection[36],
+    v26);
   return (unsigned int)v25;
 }

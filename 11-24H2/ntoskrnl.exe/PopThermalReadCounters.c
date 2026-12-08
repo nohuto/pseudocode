@@ -13,7 +13,7 @@
 __int64 __fastcall PopThermalReadCounters(__int64 a1, char a2, unsigned int *a3)
 {
   unsigned int v3; // esi
-  signed __int64 *v7; // rdi
+  UNICODE_STRING *v7; // rdi
   IRP *v8; // rcx
   PVOID Object[3]; // [rsp+40h] [rbp-18h] BYREF
 
@@ -26,7 +26,7 @@ __int64 __fastcall PopThermalReadCounters(__int64 a1, char a2, unsigned int *a3)
   {
     goto LABEL_2;
   }
-  v7 = (signed __int64 *)(a1 + 432);
+  v7 = (UNICODE_STRING *)(a1 + 432);
   PopAcquireRwLockExclusive((unsigned __int64 *)(a1 + 432));
   KeResetEvent((PRKEVENT)(a1 + 472));
   v8 = *(IRP **)(a1 + 56);
@@ -47,7 +47,7 @@ LABEL_2:
     a3[3] = *(_DWORD *)(a1 + 128);
     a3[1] = *(_DWORD *)(a1 + 80);
     a3[2] = *(_DWORD *)(a1 + 212);
-    PopReleaseRwLock((signed __int64 *)(a1 + 432));
+    PopReleaseRwLock((UNICODE_STRING *)(a1 + 432));
   }
   return v3;
 }

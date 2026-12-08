@@ -23,23 +23,23 @@ __int64 __fastcall PiControlGetDeviceInterfaceEnabled(__int64 a1, unsigned __int
   PULONG_PTR v10; // rbx
   unsigned __int64 *v11; // rcx
   PULONG_PTR PushLock; // [rsp+30h] [rbp-20h] BYREF
-  __int128 v13; // [rsp+38h] [rbp-18h] BYREF
+  UNICODE_STRING v13; // [rsp+38h] [rbp-18h] BYREF
   _WORD *v14; // [rsp+78h] [rbp+28h] BYREF
 
   v4 = *a2;
   PushLock = 0LL;
   v14 = 0LL;
   v13 = 0LL;
-  WORD1(v13) = v4;
-  LOWORD(v13) = v4;
+  v13.MaximumLength = v4;
+  v13.Length = v4;
   if ( (unsigned __int16)(v4 - 1) > 0x3EFu || (v4 & 1) != 0 || *((_DWORD *)a2 + 4) )
   {
     return 3221225485LL;
   }
-  result = PiControlMakeUserModeCallersCopy((void **)&v13 + 1, *((char **)a2 + 1), v4, 2u, a4, 1);
+  result = PiControlMakeUserModeCallersCopy((void **)&v13.Buffer, *((char **)a2 + 1), v4, 2u, a4, 1);
   if ( (int)result >= 0 )
   {
-    Object = PnpUnicodeStringToWstr(&v14, 0LL, (unsigned __int16 *)&v13);
+    Object = PnpUnicodeStringToWstr(&v14, 0LL, &v13.Length);
     if ( Object >= 0 )
     {
       Object = PiDmGetObject(3, v14, &PushLock);
@@ -56,8 +56,8 @@ __int64 __fastcall PiControlGetDeviceInterfaceEnabled(__int64 a1, unsigned __int
         PiDmObjectRelease((char *)v10);
       }
     }
-    PnpUnicodeStringToWstrFree(v14, (__int64)&v13);
-    PiControlFreeUserModeCallersBuffer(a4, *((void **)&v13 + 1));
+    PnpUnicodeStringToWstrFree(v14, &v13);
+    PiControlFreeUserModeCallersBuffer(a4, v13.Buffer);
     return (unsigned int)Object;
   }
   return result;

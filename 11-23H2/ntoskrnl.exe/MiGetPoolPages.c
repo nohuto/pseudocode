@@ -38,7 +38,7 @@ __int64 __fastcall MiGetPoolPages(int a1, unsigned int a2, unsigned __int64 a3)
   _DWORD *SchedulerAssist; // r9
   int v24; // eax
   bool v25; // zf
-  __int128 v26; // [rsp+20h] [rbp-60h] BYREF
+  LIST_ENTRY v26; // [rsp+20h] [rbp-60h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-50h] BYREF
   _OWORD v28[2]; // [rsp+48h] [rbp-38h] BYREF
   __int128 v29; // [rsp+68h] [rbp-18h]
@@ -73,7 +73,7 @@ __int64 __fastcall MiGetPoolPages(int a1, unsigned int a2, unsigned __int64 a3)
       *v17 = 0LL;
       v5[11] = v16;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -91,7 +91,7 @@ __int64 __fastcall MiGetPoolPages(int a1, unsigned int a2, unsigned __int64 a3)
         SchedulerAssist[5] &= v24;
         if ( v25 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -121,7 +121,7 @@ __int64 __fastcall MiGetPoolPages(int a1, unsigned int a2, unsigned __int64 a3)
   }
   if ( (unsigned int)MiObtainPoolCharges(a3, 0) )
   {
-    MiInitializePageColorBase(0LL, a2 + 1, (__int64)&v26);
+    MiInitializePageColorBase(0LL, a2 + 1, &v26);
     v9 = v8 != 0 ? 0x102 : 0;
     if ( a3 )
     {
@@ -130,8 +130,11 @@ __int64 __fastcall MiGetPoolPages(int a1, unsigned int a2, unsigned __int64 a3)
            || (unsigned int)MiSufficientAvailablePages((__int64)MiSystemPartition, a3 + 160) )
       {
         MiRetryNonPagedAllocation();
-        v10 = _InterlockedExchangeAdd((volatile signed __int32 *)v26, 1u);
-        Page = MiGetPage((__int64)MiSystemPartition, HIDWORD(v26) | (unsigned int)v10 & DWORD2(v26), v9 + 524);
+        v10 = _InterlockedExchangeAdd((volatile signed __int32 *)v26.Flink, 1u);
+        Page = MiGetPage(
+                 (__int64)MiSystemPartition,
+                 HIDWORD(v26.Blink) | (unsigned int)v10 & (__int64)v26.Blink,
+                 v9 + 524);
         if ( Page == -1 )
         {
           if ( !(unsigned int)MiRetryNonPagedAllocation() )

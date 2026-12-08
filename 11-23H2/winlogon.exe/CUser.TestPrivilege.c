@@ -14,11 +14,11 @@ __int64 __fastcall CUser::TestPrivilege(CUser *this, ULONG a2)
   v3 = (void *)*((_QWORD *)this + 17);
   if ( *((_QWORD *)this + 18) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x43u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x43u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     v3 = (void *)*((_QWORD *)this + 18);
   }

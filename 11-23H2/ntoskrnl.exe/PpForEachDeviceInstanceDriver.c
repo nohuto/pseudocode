@@ -241,7 +241,7 @@ LABEL_46:
 LABEL_17:
     if ( v7 )
     {
-      PnpUnicodeStringToWstrFree(v7, (__int64)a1);
+      PnpUnicodeStringToWstrFree(v7, (UNICODE_STRING *)a1);
     }
     if ( Pool2 )
     {

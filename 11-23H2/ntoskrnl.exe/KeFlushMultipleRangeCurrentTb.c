@@ -23,7 +23,7 @@ void __fastcall KeFlushMultipleRangeCurrentTb(unsigned int a1, __int64 *a2, int 
   bool IsSecureProcessFlush; // al
   bool v8; // si
   char v9; // bl
-  unsigned __int64 *v10; // rbx
+  __int64 *v10; // rbx
   __int64 v11; // rsi
   __int64 v12; // r9
   unsigned __int8 CurrentIrql; // bl
@@ -54,7 +54,7 @@ void __fastcall KeFlushMultipleRangeCurrentTb(unsigned int a1, __int64 *a2, int 
   {
     if ( (_DWORD)v5 )
     {
-      v10 = (unsigned __int64 *)a2;
+      v10 = a2;
       v11 = v5;
       do
       {
@@ -98,7 +98,7 @@ void __fastcall KeFlushMultipleRangeCurrentTb(unsigned int a1, __int64 *a2, int 
         v18[5] &= v19;
         if ( v20 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

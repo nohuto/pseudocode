@@ -156,7 +156,7 @@ LABEL_66:
         {
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v28 + 6024), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(v28 + 6024));
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v28 + 6024));
           }
           KeAbPostRelease(v28 + 6024);
           CurrentThread = KeGetCurrentThread();
@@ -280,7 +280,7 @@ LABEL_35:
           {
             if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v24 + 6024), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v24 + 6024));
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v24 + 6024));
             }
             KeAbPostRelease(v24 + 6024);
             v25 = KeGetCurrentThread();

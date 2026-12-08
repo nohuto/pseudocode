@@ -6,16 +6,16 @@
  *     PspDoesJobHierarchyPermitUILimits
  */
 
-char __fastcall PspValidateJobAssignmentUILimits(__int64 a1, __int64 a2, int a3)
+char __fastcall PspValidateJobAssignmentUILimits(_EJOB *a1, _EJOB *a2, int a3)
 {
-  int v3; // ecx
+  unsigned int v3; // ecx
 
-  if ( a3 != 4 || (*(_DWORD *)(a1 + 1552) & 0x10) == 0 )
+  if ( a3 != 4 || (a1->JobFlags & 0x10) == 0 )
   {
     return 1;
   }
-  v3 = *(_DWORD *)(a1 + 1556) & 0x10;
-  if ( (*(_DWORD *)(a2 + 1552) & 0x10) == 0 )
+  v3 = a1->JobFlags2 & 0x10;
+  if ( (a2->JobFlags & 0x10) == 0 )
   {
     return PspDoesJobHierarchyPermitUILimits((unsigned __int64 *)a2, v3 != 0 ? 1 : 3);
   }
@@ -23,5 +23,5 @@ char __fastcall PspValidateJobAssignmentUILimits(__int64 a1, __int64 a2, int a3)
   {
     return 0;
   }
-  return (*(_DWORD *)(a2 + 1556) & 0x10) != 0;
+  return (a2->JobFlags2 & 0x10) != 0;
 }

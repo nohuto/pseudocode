@@ -17,10 +17,10 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
   int v3; // eax
   int *v4; // rsi
   int v5; // eax
-  _QWORD *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   int v8; // r9d
-  _QWORD *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
   int v11; // r9d
   struct IHomeGroupStatus *v13; // [rsp+40h] [rbp-30h] BYREF
@@ -31,9 +31,10 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
   v1 = 0;
   if ( !*((_DWORD *)this + 5) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x5Eu, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x5Eu, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids);
     }
     *((_DWORD *)this + 5) = 1;
     v1 = CTSimpleArray<unsigned short *,4294967294,CTPolicyCoTaskMem<unsigned short *>,CSimpleArrayStandardCompareHelper<unsigned short *>,CSimpleArrayStandardMergeHelper<unsigned short *>>::_EnsureCapacity(
@@ -55,7 +56,8 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
         if ( v3 < 0 )
         {
           v9 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
           {
             goto LABEL_37;
           }
@@ -70,11 +72,11 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
                  (char *)this + 12);
           if ( v1 >= 0 )
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
             {
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 12),
+                WPP_GLOBAL_Control[2].Logger,
                 0x5Fu,
                 (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids,
                 *v4);
@@ -94,8 +96,8 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
             if ( (*(int (__fastcall **)(struct IHomeGroupStatus *, char *))(*(_QWORD *)v13 + 24LL))(v13, v16) < 0 )
             {
               v6 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control
-                || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+              if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
               {
                 goto LABEL_28;
               }
@@ -106,11 +108,11 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
             {
               if ( v16[0] >= 0 )
               {
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
                 {
                   WPP_SF_(
-                    *((_QWORD *)WPP_GLOBAL_Control + 12),
+                    WPP_GLOBAL_Control[2].Logger,
                     0x61u,
                     (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids);
                 }
@@ -118,8 +120,8 @@ __int64 __fastcall CUserFilesDescriptionEnum::_Initialize(CUserFilesDescriptionE
               }
               v5 = CUserFilesDescriptionEnum::_InitializeMembers(this, v13);
               if ( v5 >= 0
-                || (v6 = WPP_GLOBAL_Control, WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control)
-                || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+                || (v6 = WPP_GLOBAL_Control, WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control)
+                || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
               {
 LABEL_28:
                 (*(void (__fastcall **)(struct IHomeGroupStatus *))(*(_QWORD *)v13 + 16LL))(v13);
@@ -132,18 +134,19 @@ LABEL_37:
               v7 = 96;
               v8 = v5;
             }
-            WPP_SF_d(v6[12], v7, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids, v8);
+            WPP_SF_d(v6[2].Logger, v7, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids, v8);
             goto LABEL_28;
           }
           v9 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) == 0 )
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control[2].Flags[0] & 4) == 0 )
           {
             goto LABEL_37;
           }
           v10 = 99;
           v11 = v1;
         }
-        WPP_SF_d(v9[12], v10, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids, v11);
+        WPP_SF_d(v9[2].Logger, v10, (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids, v11);
         goto LABEL_37;
       }
     }

@@ -258,20 +258,20 @@ LABEL_6:
                   }
                   ((void (__fastcall *)(IUnknown *))(*v20)->lpVtbl[3].AddRef)(*v20);
                   *((_QWORD *)this + 43) = 0LL;
-                  SafeRelease<IViewSettings>((__int64 *)this + 37);
+                  SafeRelease<IViewSettings>((IUnknown *)this + 37);
                   *((_DWORD *)this + 122) = 0;
                 }
                 ILFree(*((LPITEMIDLIST *)this + 39));
                 *((_QWORD *)this + 39) = *((_QWORD *)this + 40);
                 *((_QWORD *)this + 40) = 0LL;
-                SafeRelease<IViewSettings>((__int64 *)this + 41);
+                SafeRelease<IViewSettings>((IUnknown *)this + 41);
                 *((_QWORD *)this + 41) = *((_QWORD *)this + 42);
                 *((_QWORD *)this + 42) = 0LL;
                 *v20 = *v11;
                 *v11 = 0LL;
                 *((_QWORD *)this + 43) = *v18;
                 *v18 = 0LL;
-                SafeRelease<IViewSettings>((__int64 *)this + 45);
+                SafeRelease<IViewSettings>((IUnknown *)this + 45);
                 *((_QWORD *)this + 45) = *v14;
                 *v14 = 0LL;
                 if ( *((_QWORD *)this + 51) )
@@ -320,9 +320,9 @@ LABEL_6:
       }
     }
     Pidl_Set((volatile __int64 *)this + 40, 0LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 38);
-    SafeRelease<IViewSettings>((__int64 *)this + 42);
-    SafeRelease<IViewSettings>((__int64 *)this + 46);
+    SafeRelease<IViewSettings>((IUnknown *)this + 38);
+    SafeRelease<IViewSettings>((IUnknown *)this + 42);
+    SafeRelease<IViewSettings>((IUnknown *)this + 46);
     *((_QWORD *)this + 44) = 0LL;
 LABEL_19:
     CExplorerBrowser::_WaitCursor(this, 0);

@@ -27,7 +27,7 @@ __int64 __fastcall CConnectedSearchShellService::SetActiveUrl(RTL_SRWLOCK *this,
     ActiveSRVImpressionData = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                 (LPVOID *)v5 + 27,
                                 (__int64)a2,
-                                0xFFFFFFFFFFFFFFFFuLL);
+                                (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v8);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v7);

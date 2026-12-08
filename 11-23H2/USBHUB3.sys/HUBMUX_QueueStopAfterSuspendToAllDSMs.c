@@ -19,7 +19,7 @@ _QWORD *__fastcall HUBMUX_QueueStopAfterSuspendToAllDSMs(__int64 a1)
   _QWORD *v9; // rcx
   __int64 v10; // rax
   __int64 v11; // rax
-  __int64 v12; // rsi
+  _QWORD *v12; // rsi
   _QWORD *result; // rax
   __int64 v14; // rax
   __int64 v15; // rbx
@@ -71,7 +71,7 @@ _QWORD *__fastcall HUBMUX_QueueStopAfterSuspendToAllDSMs(__int64 a1)
   {
     return (_QWORD *)HUBSM_AddEvent(a1 + 1264, 2022);
   }
-  v12 = (__int64)(v16 - 26);
+  v12 = v16 - 26;
   result = v16;
   while ( 1 )
   {
@@ -80,8 +80,8 @@ _QWORD *__fastcall HUBMUX_QueueStopAfterSuspendToAllDSMs(__int64 a1)
     {
       break;
     }
-    HUBSM_AddEvent(v12 + 504, 4026);
-    v14 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1632))(WdfDriverGlobals, v12);
+    HUBSM_AddEvent((__int64)(v12 + 63), 4026);
+    v14 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD *))(WdfFunctions_01015 + 1632))(WdfDriverGlobals, v12);
     (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const char *, __int64, const char *))(WdfFunctions_01015 + 1648))(
       WdfDriverGlobals,
       v14,
@@ -89,7 +89,7 @@ _QWORD *__fastcall HUBMUX_QueueStopAfterSuspendToAllDSMs(__int64 a1)
       2168LL,
       "onecore\\drivers\\wdm\\usb\\usb3\\hub\\src\\hsmmux.c");
     result = (_QWORD *)(v15 + 208);
-    v12 = v15;
+    v12 = (_QWORD *)v15;
   }
   if ( !v6 )
   {

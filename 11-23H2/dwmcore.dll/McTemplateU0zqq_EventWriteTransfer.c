@@ -38,7 +38,7 @@ ULONG __fastcall McTemplateU0zqq_EventWriteTransfer(__int64 a1, __int64 a2, __in
   v14 = 4LL;
   v13 = &a5;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_ETWGUID_PUBLISH_SEB_NOTIFICATION,
            a3,
            4u,

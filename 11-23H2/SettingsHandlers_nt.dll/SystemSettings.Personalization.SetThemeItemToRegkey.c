@@ -56,27 +56,27 @@ __int64 __fastcall SystemSettings::Personalization::SetThemeItemToRegkey(SystemS
   _BYTE v38[32]; // [rsp+1D8h] [rbp+D0h] BYREF
   _BYTE v39[32]; // [rsp+1F8h] [rbp+F0h] BYREF
   _QWORD v40[4]; // [rsp+218h] [rbp+110h] BYREF
-  _BYTE v41[32]; // [rsp+238h] [rbp+130h] BYREF
+  BYTE v41[32]; // [rsp+238h] [rbp+130h] BYREF
   BYTE v42[528]; // [rsp+258h] [rbp+150h] BYREF
   BYTE v43[528]; // [rsp+468h] [rbp+360h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+6B0h] [rbp+5A8h]
 
   v1 = 144LL * (int)this;
-  v17 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 16);
-  v18 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 32);
-  String1 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 48);
-  v20 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 64);
-  v21 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 80);
-  v22 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 96);
-  v23 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 112);
-  v24 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight + v1 + 128);
-  v25 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 16);
-  v26 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 32);
-  v27 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 48);
-  v28 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 64);
-  v29 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 80);
-  v30 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 96);
-  v31 = *(_OWORD *)((char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark + v1 + 112);
+  v17 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 16];
+  v18 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 32];
+  String1 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 48];
+  v20 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 64];
+  v21 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 80];
+  v22 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 96];
+  v23 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 112];
+  v24 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListLight[v1 + 128];
+  v25 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 16];
+  v26 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 32];
+  v27 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 48];
+  v28 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 64];
+  v29 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 80];
+  v30 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 96];
+  v31 = *(_OWORD *)&SystemSettings::Personalization::preBakedTextInputThemeListDark[v1 + 112];
   if ( !wcscmp_0((const wchar_t *)String1, L"image") )
   {
     v2 = 1;

@@ -24,7 +24,7 @@ __int64 __fastcall PopPowerRequestExecutionRequiredSettingCallback(_QWORD *a1, i
   }
   if ( !v7 && a3 == 4 && a2 )
   {
-    KeCancelTimer2((__int64)&PopPowerRequestExecutionRequiredTimeoutTimer);
+    KeCancelTimer2(&PopPowerRequestExecutionRequiredTimeoutTimer);
     PopExecutionRequiredTimeout = *a2;
     PopPowerRequestSetExecutionRequiredTimeoutTimer();
     PopPowerRequestHandleExecutionEnablementUpdate();

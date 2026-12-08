@@ -66,7 +66,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   __m128 v7; // xmm2
   __int64 v8; // r15
   char *v10; // rcx
-  __int64 v11; // r8
+  COcclusionContext *v11; // r8
   COcclusionContext *v12; // rbx
   __int64 **v14; // rsi
   int v15; // edi
@@ -131,7 +131,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   unsigned int v75; // [rsp+28h] [rbp-E0h]
   __int64 v76; // [rsp+28h] [rbp-E0h]
   char v77; // [rsp+38h] [rbp-D0h]
-  void *v78; // [rsp+40h] [rbp-C8h] BYREF
+  struct CVisualTree *v78; // [rsp+40h] [rbp-C8h] BYREF
   struct D2D_RECT_F v79; // [rsp+48h] [rbp-C0h] BYREF
   struct D2D_RECT_F v80; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v81; // [rsp+68h] [rbp-A0h]
@@ -171,7 +171,7 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
     if ( !COcclusionContext::IsCurrent(a4)
       || (v18 = COcclusionContext::SetDeviceTransform(v17, (CDrawingContext *)((char *)this + 88)), v11 = 0LL, v18 < 0) )
     {
-      v12 = (COcclusionContext *)v11;
+      v12 = v11;
     }
     v10 = (char *)this + 7936;
   }
@@ -184,15 +184,15 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   if ( v19 )
   {
     v20 = *(_QWORD *)(v19 + 1592);
-    if ( *((_QWORD *)this + 25) != v11 )
+    if ( *((COcclusionContext **)this + 25) != v11 )
     {
-      v20 = v11;
+      v20 = (__int64)v11;
     }
     v84 = v20;
   }
   v21 = v85;
   *v10 = 1;
-  *((_BYTE *)this + 7937) = v11;
+  *((_BYTE *)this + 7937) = (_BYTE)v11;
   v80 = 0LL;
   *((_QWORD *)this + 993) = a2;
   *((_QWORD *)this + 994) = v8;
@@ -496,7 +496,7 @@ LABEL_52:
         v71 = DwmDbg::DbgString::DbgString((char **)&v79, v68);
         DwmDbg::Backdrops::LogTreeWalkEtwEvent(v71, (const void *)v8, (__int64 *)a2, v69, v70);
         std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v82);
-        std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v78);
+        std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v78);
         std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v93);
       }
       v72 = CVisualTreeIterator::Walk<CDrawingContext>(

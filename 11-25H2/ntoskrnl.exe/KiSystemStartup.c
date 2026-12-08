@@ -86,7 +86,7 @@ NTSTATUS __stdcall __noreturn KiSystemStartup(PDRIVER_OBJECT DriverObject, PUNIC
   __writemsr(0xC0000102, __PAIR64__(v10, (int)v2 - 384));
   if ( !*MK_FP(43, v2 + 9) )
   {
-    _guard_dispatch_icall_fptr[0] = guard_dispatch_icall_thunk_10345483385596137414;
+    _guard_dispatch_icall_fptr[0] = (__int64 (__fastcall *)())guard_dispatch_icall_thunk_10345483385596137414;
     _guard_check_icall_fptr[0] = (__int64 (__fastcall *)())guard_check_icall_no_overrides;
   }
   v11 = KiInitializeKernelShadowStacks(KeLoaderBlock_0);

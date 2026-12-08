@@ -13,50 +13,50 @@
  *     IppFindAddressInScopeEx
  */
 
-PVOID *__fastcall IppFindLocalAddress(__int64 a1, __int64 *a2)
+PVOID *__fastcall IppFindLocalAddress(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
 {
-  __int64 v2; // r10
+  _KSPIN_LOCK_QUEUE *Next; // r10
   const IN6_ADDR *v5; // rsi
   __int64 v6; // r15
   __int64 v7; // rcx
-  unsigned int v8; // r14d
+  unsigned int Lock; // r14d
   unsigned int (__fastcall *v9)(__int64); // rax
   unsigned int v10; // ebx
   int v11; // eax
   PVOID *result; // rax
   char v13; // al
-  __int64 v14; // r10
+  PVOID *v14; // r10
 
-  v2 = *a2;
-  if ( *a2 )
+  Next = a2->LockQueue.Next;
+  if ( a2->LockQueue.Next )
   {
-    if ( *(_DWORD *)(v2 + 24) != 1 || *(int *)(v2 + 104) >= 3 )
+    if ( LODWORD(Next[1].Lock) != 1 || SLODWORD(Next[6].Lock) >= 3 )
     {
-      CarAcquireCacheAwareReference(*(_QWORD *)(v2 + 32), 1);
-      return (PVOID *)v14;
+      CarAcquireCacheAwareReference((__int64)Next[2].Next, 1);
+      return v14;
     }
     return 0LL;
   }
-  v5 = (const IN6_ADDR *)a2[2];
+  v5 = *(const IN6_ADDR **)&a2->OldIrql;
   if ( !v5 )
   {
     return 0LL;
   }
   v6 = *(_QWORD *)(a1 + 40);
-  v7 = a2[2];
-  v8 = *((_DWORD *)a2 + 2);
+  v7 = *(_QWORD *)&a2->OldIrql;
+  Lock = (unsigned int)a2->LockQueue.Lock;
   v9 = *(unsigned int (__fastcall **)(__int64))(v6 + 168);
-  if ( v8 >= 0x10000000 )
+  if ( Lock >= 0x10000000 )
   {
-    v10 = *((_DWORD *)a2 + 2);
-    if ( v8 >> 28 != v9(v7) )
+    v10 = (unsigned int)a2->LockQueue.Lock;
+    if ( Lock >> 28 != v9(v7) )
     {
       return 0LL;
     }
   }
   else
   {
-    v10 = v8 & 0xFFFFFFF | (v9(v7) << 28);
+    v10 = Lock & 0xFFFFFFF | (v9(v7) << 28);
   }
   if ( v10 >> 28 == 14 )
   {
@@ -87,7 +87,7 @@ LABEL_8:
     goto LABEL_8;
   }
 LABEL_9:
-  result = IppFindAddressInScopeEx(a1, v10, (char *)a2[2]);
+  result = IppFindAddressInScopeEx(a1, v10, *(char **)&a2->OldIrql);
   if ( result && *((_DWORD *)result + 6) == 1 && *((int *)result + 26) < 3 )
   {
     IppDereferenceLocalAddress((__int64)result);

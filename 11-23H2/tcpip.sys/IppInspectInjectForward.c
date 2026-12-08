@@ -99,7 +99,7 @@ void __fastcall IppInspectInjectForward(int a1, int a2, int a3, char a4, __int64
     }
     *(_DWORD *)(a5 + 140) = -1073741670;
     PacketCount = IppGetPacketCount((_QWORD *)a5);
-    IppLogPacketDiscard(*v12, 256, 0LL, 0LL, 264, PacketCount, 1, a5, 0LL, 3, -536854226);
+    IppLogPacketDiscard(*v12, 256, 0LL, 0LL, 264, PacketCount, 1, (NET_BUFFER_LIST *)a5, 0LL, 3, -536854226);
     goto LABEL_33;
   }
   memset(v14, 0, 0x148uLL);
@@ -195,7 +195,7 @@ LABEL_15:
   else
   {
     v19 = IppGetPacketCount((_QWORD *)a5);
-    IppLogPacketDiscard(*v12, 256, 0LL, 0LL, v34, v19, 1, a5, 0LL, 3, -536854225);
+    IppLogPacketDiscard(*v12, 256, 0LL, 0LL, v34, v19, 1, (NET_BUFFER_LIST *)a5, 0LL, 3, -536854225);
     v20 = Context;
     v21 = v37;
   }

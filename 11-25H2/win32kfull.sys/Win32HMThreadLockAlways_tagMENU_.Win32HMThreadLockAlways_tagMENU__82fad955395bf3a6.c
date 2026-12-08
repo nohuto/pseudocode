@@ -15,6 +15,6 @@ _QWORD *__fastcall Win32HMThreadLockAlways<tagMENU>::Win32HMThreadLockAlways<tag
   {
     v4 = **(_QWORD **)a2;
   }
-  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(a1, v4);
+  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>((RECT *)a1, v4);
   return a1;
 }

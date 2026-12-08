@@ -24,7 +24,7 @@ _QWORD *__fastcall AppViewDataSourceHelpers::TryGetApplicationViewForItem(_QWORD
 {
   __int64 v4; // rax
   bool v5; // si
-  __int64 v6; // rdi
+  struct IInspectable *v6; // rdi
   const struct _GUID *v7; // rdx
   void **v8; // r9
   __int64 v9; // rax
@@ -43,14 +43,14 @@ _QWORD *__fastcall AppViewDataSourceHelpers::TryGetApplicationViewForItem(_QWORD
   }
   else
   {
-    v6 = Windows::Internal::ComposableShell::Multitasking::ISwitchItem::Data::get(a2);
+    v6 = (struct IInspectable *)Windows::Internal::ComposableShell::Multitasking::ISwitchItem::Data::get(a2);
     *(_QWORD *)v11.Data4 = v6;
     wil::com_ptr_t<IInspectable,wil::err_exception_policy>::com_ptr_t<IInspectable,wil::err_exception_policy>(
       v11.Data4,
       v6);
     if ( v6 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+      ((void (__fastcall *)(struct IInspectable *))v6->lpVtbl->Release)(v6);
     }
     *(_QWORD *)&v11.Data1 = 0LL;
     AppViewDataSourceHelpers::GetApplicationViewForItemData(*(struct IUnknown **)v11.Data4, v7, &v11, v8);

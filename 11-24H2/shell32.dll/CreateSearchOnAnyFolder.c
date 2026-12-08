@@ -42,7 +42,7 @@ __int64 __fastcall CreateSearchOnAnyFolder(
   int appended; // eax
   LPVOID v23; // [rsp+30h] [rbp-D0h] BYREF
   LPITEMIDLIST v24; // [rsp+38h] [rbp-C8h] BYREF
-  struct IUnknown *v25; // [rsp+40h] [rbp-C0h] BYREF
+  IUnknown v25; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v26; // [rsp+48h] [rbp-B8h] BYREF
   void *ppv; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v28; // [rsp+58h] [rbp-A8h] BYREF
@@ -76,13 +76,13 @@ __int64 __fastcall CreateSearchOnAnyFolder(
                           &v26);
       if ( NonFilteredRoot >= 0 )
       {
-        v25 = 0LL;
-        (**(void (__fastcall ***)(__int64, GUID *, struct IUnknown **))v26)(
+        v25.lpVtbl = 0LL;
+        (**(void (__fastcall ***)(__int64, GUID *, IUnknown *))v26)(
           v26,
           &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449,
           &v25);
         memset_0(v30, 0, 0xB0uLL);
-        MustForceFullText = FolderMustForceFullText(v25);
+        MustForceFullText = FolderMustForceFullText((struct IUnknown *)v25.lpVtbl);
         v13 = v33;
         if ( MustForceFullText )
         {
@@ -154,7 +154,7 @@ __int64 __fastcall CreateSearchOnAnyFolder(
                                       &v24);
                   if ( NonFilteredRoot >= 0 )
                   {
-                    if ( v25 )
+                    if ( v25.lpVtbl )
                     {
                       appended = CloneChildFilters(a1, v24, a7);
                     }
@@ -173,9 +173,9 @@ __int64 __fastcall CreateSearchOnAnyFolder(
             }
             CoTaskMemFree(pv);
           }
-          SafeRelease<IViewSettings>((__int64 *)v39);
+          SafeRelease<IViewSettings>((IUnknown *)v39);
         }
-        SafeRelease<IViewSettings>((__int64 *)&v25);
+        SafeRelease<IViewSettings>(&v25);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
       }
       (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);

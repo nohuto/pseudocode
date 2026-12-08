@@ -46,7 +46,7 @@ __int64 __fastcall PsReferencePartitionByHandle(ULONG_PTR a1, __int64 a2, __int6
   }
   else
   {
-    result = ObpReferenceObjectByHandleWithTag(a1, Tag, (__int64)&v11, 0LL, 0LL);
+    result = ObpReferenceObjectByHandleWithTag(a1, a2, (__int64)PsPartitionType, a3, Tag, &v11, 0LL, 0LL);
     if ( (int)result < 0 )
     {
       return result;

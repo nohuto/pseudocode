@@ -8,5 +8,5 @@
 
 void __stdcall KeRestoreExtendedProcessorState(PXSTATE_SAVE XStateSave)
 {
-  KeRestoreExtendedAndSupervisorState((__int64)XStateSave);
+  KeRestoreExtendedAndSupervisorState(XStateSave);
 }

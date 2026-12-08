@@ -16,7 +16,7 @@ char __fastcall KiSetClockIntervalOneShot(__int64 a1, __int64 a2)
   KiClockOwnerOneShotRequest = a1;
   if ( KiClockTimerPerCpuTickScheduling )
   {
-    KiSetClockTimer((__int64)KeGetCurrentPrcb(), a1, 0, 2, 1, 1);
+    KiSetClockTimer(KeGetCurrentPrcb(), a1, 0, 2, 1, 1);
   }
   else
   {

@@ -88,7 +88,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)(a1 + 32));
       if ( *((_QWORD *)a1 + 3) )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1 + 3);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1 + 3);
       }
       goto LABEL_39;
     default:
@@ -156,7 +156,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)(a1 + 32));
       if ( *((_QWORD *)a1 + 3) )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1 + 3);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1 + 3);
       }
       goto LABEL_38;
     }
@@ -249,7 +249,7 @@ LABEL_43:
   std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)(a1 + 32));
   if ( *((_QWORD *)a1 + 3) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1 + 3);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1 + 3);
   }
 LABEL_38:
   std::experimental::coroutine_traits<winrt::fire_and_forget,std::vector<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLaunchTargetData>,winrt::com_ptr<IServiceProvider>,Geometry::CRect const &,unsigned int>::promise_type::final_suspend(

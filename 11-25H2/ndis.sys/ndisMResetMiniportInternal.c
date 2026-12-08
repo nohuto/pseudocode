@@ -20,11 +20,11 @@
  *     WPP_RECORDER_SF_qD
  */
 
-void __fastcall ndisMResetMiniportInternal(__int64 a1, int a2)
+void __fastcall ndisMResetMiniportInternal(struct _NDIS_MINIPORT_BLOCK *a1, int a2)
 {
   __int64 v4; // rdx
   bool v5; // zf
-  KSPIN_LOCK *v6; // rcx
+  unsigned __int64 *p_Lock; // rcx
   KIRQL v7; // dl
   __int64 v8; // rcx
   NDIS_STATUS v9; // edi
@@ -49,82 +49,80 @@ void __fastcall ndisMResetMiniportInternal(__int64 a1, int a2)
       a1,
       a2);
   }
-  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)a1, &NewIrql);
-  if ( (*(_DWORD *)(a1 + 120) & 0x81200000) != 0
-    || (*(_DWORD *)(a1 + 124) & 0x80000) != 0
-    || (unsigned int)(*(_DWORD *)(a1 + 3880) - 2) <= 2 )
+  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a1, &NewIrql);
+  if ( (a1->Flags & 0x81200000) != 0 || (a1->PnPFlags & 0x80000) != 0 || (unsigned int)(a1->DriverPowerState - 2) <= 2 )
   {
     v11 = NewIrql;
-    *(_QWORD *)(a1 + 520) = 0LL;
-    KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 96), v11);
+    a1->MiniportThread = 0LL;
+    KeReleaseSpinLock(&a1->Lock, v11);
   }
   else
   {
     if ( a2 == 1 )
     {
-      ++*(_WORD *)(a1 + 1784);
+      ++a1->InternalResetCount;
     }
     else if ( (unsigned int)(a2 - 2) <= 1 )
     {
-      ++*(_WORD *)(a1 + 1786);
+      ++a1->MiniportResetCount;
     }
     if ( (byte_140123105 & 0x40) != 0 )
     {
       McTemplateK0jqxzqq_EtwWriteTransfer(
-        *(unsigned __int16 *)(a1 + 1784) + (unsigned int)*(unsigned __int16 *)(a1 + 1786),
+        a1->InternalResetCount + (unsigned int)a1->MiniportResetCount,
         v4,
-        (const GUID *)(a1 + 4008),
-        a1 + 4008,
-        *(_DWORD *)(a1 + 4056),
-        *(_QWORD *)(a1 + 4024),
-        *(const wchar_t **)(*(_QWORD *)(a1 + 3856) + 8LL),
+        &a1->InterfaceGuid,
+        (__int64)&a1->InterfaceGuid,
+        a1->IfIndex,
+        a1->NetLuid.Value,
+        a1->pAdapterInstanceName->Buffer,
         a2,
-        *(_WORD *)(a1 + 1784) + *(_WORD *)(a1 + 1786));
+        a1->InternalResetCount + a1->MiniportResetCount);
     }
-    _InterlockedOr((volatile signed __int32 *)(a1 + 120), 0x200000u);
-    *(_QWORD *)(a1 + 392) = 0LL;
-    ndisMSwapOpenHandlers((struct _NDIS_MINIPORT_BLOCK *)a1, 1u);
-    _InterlockedOr((volatile signed __int32 *)(a1 + 120), 0x80000u);
+    _InterlockedOr((volatile signed __int32 *)&a1->Flags, 0x200000u);
+    a1->ResetOpen = 0LL;
+    ndisMSwapOpenHandlers(a1, 1u);
+    _InterlockedOr((volatile signed __int32 *)&a1->Flags, 0x80000u);
     while ( 1 )
     {
-      v5 = *(_DWORD *)(a1 + 1824) == 0;
-      v6 = (KSPIN_LOCK *)(a1 + 96);
+      v5 = a1->RequestCount == 0;
+      p_Lock = &a1->Lock;
       v7 = NewIrql;
-      *(_QWORD *)(a1 + 520) = 0LL;
+      a1->MiniportThread = 0LL;
       if ( v5 )
       {
         break;
       }
-      KeReleaseSpinLock(v6, v7);
+      KeReleaseSpinLock(p_Lock, v7);
       NdisMSleep(0x32u);
-      NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)a1, &NewIrql);
+      NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a1, &NewIrql);
     }
-    KeReleaseSpinLock(v6, v7);
+    KeReleaseSpinLock(p_Lock, v7);
     memset(&StatusIndication, 0, sizeof(StatusIndication));
     StatusIndication.Header = (_NDIS_OBJECT_HEADER)7340440;
-    StatusIndication.SourceHandle = (void *)a1;
+    StatusIndication.SourceHandle = a1;
     StatusIndication.StatusCode = 1073807364;
     StatusIndication.StatusBuffer = 0LL;
     StatusIndication.StatusBufferSize = 0;
-    NdisMIndicateStatusEx((NDIS_HANDLE)a1, &StatusIndication);
+    NdisMIndicateStatusEx(a1, &StatusIndication);
     if ( (byte_140123101 & 4) != 0 )
     {
       LODWORD(v13) = 65539;
-      LODWORD(MessageGuid) = *(_DWORD *)(a1 + 4056);
+      LODWORD(MessageGuid) = a1->IfIndex;
       McTemplateK0jqxd_EtwWriteTransfer(
         v8,
         &CallMiniportReset,
-        (const GUID *)(a1 + 4008),
-        a1 + 4008,
+        &a1->InterfaceGuid,
+        (__int64)&a1->InterfaceGuid,
         (__int64)MessageGuid,
-        *(_QWORD *)(a1 + 4024),
+        a1->NetLuid.Value,
         v13);
     }
-    if ( *(_QWORD *)(a1 + 4448) )
+    if ( a1->SelectiveSuspend )
     {
-      ndisSetBusySync((struct _NDIS_MINIPORT_BLOCK *)a1, 0x24u, 0);
+      ndisSetBusySync(a1, 0x24u, 0);
     }
-    if ( *(_BYTE *)(a1 + 32) < 6u )
+    if ( a1->MajorNdisVersion < 6u )
     {
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
@@ -136,9 +134,9 @@ void __fastcall ndisMResetMiniportInternal(__int64 a1, int a2)
           (LPGUID)&WPP_5c8f887eaf433a39d6a8a30c25163583_Traceguids);
       }
       v10 = KfRaiseIrql(2u);
-      v9 = (*(__int64 (__fastcall **)(BOOLEAN *, _QWORD))(*(_QWORD *)(a1 + 3760) + 192LL))(
+      v9 = ((__int64 (__fastcall *)(BOOLEAN *, void *))a1->DriverHandle->MiniportDriverCharacteristics.ReturnNetBufferListsHandler)(
              AddressingReset,
-             *(_QWORD *)(a1 + 24));
+             a1->MiniportAdapterContext);
       if ( v10 != 2 )
       {
         KeLowerIrql(v10);
@@ -146,11 +144,11 @@ void __fastcall ndisMResetMiniportInternal(__int64 a1, int a2)
     }
     else
     {
-      v9 = ndisMInvokeReset(a1, (__int64)AddressingReset);
+      v9 = ndisMInvokeReset((__int64)a1, (__int64)AddressingReset);
     }
     if ( v9 != 259 )
     {
-      NdisMResetComplete((NDIS_HANDLE)a1, v9, AddressingReset[0]);
+      NdisMResetComplete(a1, v9, AddressingReset[0]);
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {

@@ -15,9 +15,9 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Foundation::TypedEventH
   __int64 v4; // rdx
   __int64 result; // rax
   int v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v7; // [rsp+40h] [rbp+18h] BYREF
 
-  v7 = a3;
+  v7.lpVtbl = (IUnknownVtbl *)a3;
   try
   {
     v3 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 136LL);
@@ -32,7 +32,7 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Foundation::TypedEventH
   }
   catch ( ... )
   {
-    return *(unsigned int *)winrt::to_hresult(&v6);
+    return (unsigned int)*winrt::to_hresult(&v6);
   }
   return result;
 }

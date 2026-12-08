@@ -49,7 +49,7 @@ __int64 __fastcall MiGetWorkingSetInfo(__int64 a1, int a2)
       PoolMm->Size = 8 * (((v2 + (v8 & 0xFFF) + 4095) >> 12) + 6);
       PoolMm->MdlFlags = 0;
       v12[0] = *(_BYTE *)(a1 + 32) & 1 | 2LL;
-      WorkingSetInfo = MiProbeAndLockPages((__int64)PoolMm, v12);
+      WorkingSetInfo = MiProbeAndLockPages(PoolMm, v12);
       if ( WorkingSetInfo >= 0 )
       {
         if ( (v7->MdlFlags & 5) != 0 )

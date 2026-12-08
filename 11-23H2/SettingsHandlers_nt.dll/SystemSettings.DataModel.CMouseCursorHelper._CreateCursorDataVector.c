@@ -21,29 +21,29 @@ __int64 __fastcall SystemSettings::DataModel::CMouseCursorHelper::_CreateCursorD
         struct IInspectable **a4)
 {
   struct IInspectable *v6; // rax
-  __int64 v7; // rbx
+  void *v7; // rbx
   int v8; // ebx
   unsigned __int64 i; // rdi
   struct IInspectable *v11; // [rsp+40h] [rbp+20h] BYREF
-  __int64 v12; // [rsp+50h] [rbp+30h] BYREF
+  RTL_SRWLOCK v12; // [rsp+50h] [rbp+30h] BYREF
 
   v11 = this;
   *a4 = 0LL;
-  v12 = 0LL;
+  v12.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v12);
-  v12 = 0LL;
+  v12.Ptr = 0LL;
   v6 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v11 = v6;
   v7 = 0LL;
   if ( v6 )
   {
-    v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
+    v7 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
     v11 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v11);
   if ( v7 )
   {
-    v12 = v7;
+    v12.Ptr = v7;
     v8 = 0;
   }
   else
@@ -60,7 +60,7 @@ __int64 __fastcall SystemSettings::DataModel::CMouseCursorHelper::_CreateCursorD
       if ( v8 >= 0 )
       {
         v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-               v12,
+               (__int64)v12.Ptr,
                0,
                (__int64)v11,
                1);
@@ -75,9 +75,9 @@ __int64 __fastcall SystemSettings::DataModel::CMouseCursorHelper::_CreateCursorD
     if ( v8 >= 0 )
     {
       v8 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-             v12,
+             (__int64)v12.Ptr,
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-             a4);
+             (struct IInspectable *)a4);
     }
   }
 LABEL_15:

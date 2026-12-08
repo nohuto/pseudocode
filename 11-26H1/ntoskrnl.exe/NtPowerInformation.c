@@ -489,7 +489,7 @@ LABEL_56:
                         goto LABEL_269;
                       }
                     }
-                    v31 = (__int128 *)&unk_140F11D44;
+                    v31 = (__int128 *)dword_140F11D44;
                   }
                   else
                   {
@@ -605,7 +605,8 @@ LABEL_88:
                 if ( *((_QWORD *)&PopPowerStateHandlers + 3 * v32 + 1) )
                 {
                   if ( (_DWORD)v32 != 5
-                    && ((_DWORD)v32 != 4 || (void (__fastcall __noreturn *)())qword_140F11F08 != PopShutdownHandler) )
+                    && ((_DWORD)v32 != 4
+                     || (void (__fastcall __noreturn *)(__int64, __int64))qword_140F11F08 != PopShutdownHandler) )
                   {
                     goto LABEL_268;
                   }
@@ -711,7 +712,7 @@ LABEL_115:
                   {
                     goto LABEL_268;
                   }
-                  PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
+                  PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
 LABEL_128:
                   IsAppContainerOrIdentifyLevelContext = PopProcessorInformation(
                                                            (__int64)&v107,
@@ -1203,10 +1204,10 @@ LABEL_291:
               v103 = 0LL;
               v104 = 0;
               IsAppContainerOrIdentifyLevelContext = DbgkWerCaptureLiveKernelDump2(
-                                                       (unsigned int)L"InvalidDisplayStateTransition",
+                                                       L"InvalidDisplayStateTransition",
                                                        160,
-                                                       2049,
-                                                       *(_DWORD *)(Pool2 + 8),
+                                                       2049LL,
+                                                       *(int *)(Pool2 + 8),
                                                        *(unsigned int *)Pool2,
                                                        0LL,
                                                        (__int64)v101);

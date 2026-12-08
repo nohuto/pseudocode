@@ -17,7 +17,7 @@ void __fastcall CPrivacyUIController::_OnLauncherVisibilityChanged(
         unsigned __int8 a2,
         __int64 a3)
 {
-  PVOID *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   int v6; // ebx
   bool v7; // zf
   __int64 v8; // rdi
@@ -25,22 +25,22 @@ void __fastcall CPrivacyUIController::_OnLauncherVisibilityChanged(
   int v10; // [rsp+48h] [rbp+10h] BYREF
   RTL_SRWLOCK *v11; // [rsp+50h] [rbp+18h] BYREF
 
-  v5 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  v5 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, a2);
-    v5 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, a2);
+    v5 = WPP_GLOBAL_Control;
   }
   if ( a2 )
   {
     v6 = _InterlockedExchange((volatile __int32 *)this + 28, 0);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_L(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, a3, v6);
+      WPP_SF_L(WPP_GLOBAL_Control->Logger, 0x23u, a3, v6);
     }
     if ( v6 == 1 )
     {
@@ -57,9 +57,9 @@ void __fastcall CPrivacyUIController::_OnLauncherVisibilityChanged(
   }
   else
   {
-    if ( v5 != &WPP_GLOBAL_Control && (*((_BYTE *)v5 + 28) & 1) != 0 && *((_BYTE *)v5 + 25) >= 5u )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 1) != 0 && v5->Level >= 5u )
     {
-      WPP_SF_((__int64)v5[2], 0x24u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+      WPP_SF_(v5->Logger, 0x24u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
     }
     v8 = *((_QWORD *)this + 26);
     v11 = 0LL;

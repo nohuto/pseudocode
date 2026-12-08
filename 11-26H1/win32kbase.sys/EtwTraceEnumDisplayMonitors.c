@@ -49,7 +49,7 @@ void __fastcall EtwTraceEnumDisplayMonitors(unsigned __int8 a1, unsigned __int8 
     v9 = 52;
     v10 = 1;
     v4[1] = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-    if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1402AC028 == TlgAggregateInternalRegisteredProviderEtwCallback )
+    if ( (void (__fastcall *)(const struct _GUID *, unsigned int, __int64, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1402AC028 == TlgAggregateInternalRegisteredProviderEtwCallback )
     {
       AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&UserData);
       if ( AggregateFieldTypes )

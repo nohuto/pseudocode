@@ -196,34 +196,34 @@ void StorPortNotification(int a1, _QWORD *a2, ...)
   int v149; // [rsp+138h] [rbp+38h]
   int v150; // [rsp+13Ch] [rbp+3Ch]
   __int64 retaddr; // [rsp+198h] [rbp+98h]
-  __int64 v152; // [rsp+1A8h] [rbp+A8h]
+  _QWORD *v152; // [rsp+1A8h] [rbp+A8h]
   _WORD *v153; // [rsp+1B0h] [rbp+B0h] BYREF
-  va_list va; // [rsp+1B0h] [rbp+B0h]
-  __int64 v155; // [rsp+1B8h] [rbp+B8h] BYREF
-  va_list va1; // [rsp+1B8h] [rbp+B8h]
-  wchar_t *v157; // [rsp+1C0h] [rbp+C0h]
-  wchar_t *v158; // [rsp+1C8h] [rbp+C8h]
-  __int64 v159; // [rsp+1D0h] [rbp+D0h]
-  _DWORD *v160; // [rsp+1D8h] [rbp+D8h]
-  __int64 v161; // [rsp+1E0h] [rbp+E0h]
-  void *v162; // [rsp+1E8h] [rbp+E8h]
-  _DWORD *v163; // [rsp+1F0h] [rbp+F0h]
+  __int64 v154; // [rsp+1B8h] [rbp+B8h] BYREF
+  wchar_t *v155; // [rsp+1C0h] [rbp+C0h]
+  wchar_t *v156; // [rsp+1C8h] [rbp+C8h]
+  __int64 v157; // [rsp+1D0h] [rbp+D0h]
+  _DWORD *v158; // [rsp+1D8h] [rbp+D8h]
+  __int64 v159; // [rsp+1E0h] [rbp+E0h]
+  void *v160; // [rsp+1E8h] [rbp+E8h]
+  _DWORD *v161; // [rsp+1F0h] [rbp+F0h]
   va_list va2; // [rsp+1F8h] [rbp+F8h] BYREF
+  va_list va; // [rsp+1B0h] [rbp+B0h]
+  va_list va1; // [rsp+1B8h] [rbp+B8h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v153 = va_arg(va1, _WORD *);
   va_copy(va2, va1);
-  v155 = va_arg(va2, _QWORD);
-  v157 = va_arg(va2, wchar_t *);
-  v158 = va_arg(va2, wchar_t *);
+  v154 = va_arg(va2, _QWORD);
+  v155 = va_arg(va2, wchar_t *);
+  v156 = va_arg(va2, wchar_t *);
+  v157 = va_arg(va2, _QWORD);
+  v158 = va_arg(va2, _DWORD *);
   v159 = va_arg(va2, _QWORD);
-  v160 = va_arg(va2, _DWORD *);
-  v161 = va_arg(va2, _QWORD);
-  v162 = va_arg(va2, void *);
-  v163 = va_arg(va2, _DWORD *);
-  v152 = (__int64)a2;
+  v160 = va_arg(va2, void *);
+  v161 = va_arg(va2, _DWORD *);
+  v152 = a2;
   v2 = a1;
   v125 = a1;
   v3 = 0LL;
@@ -265,7 +265,7 @@ void StorPortNotification(int a1, _QWORD *a2, ...)
              v3);
       _InterlockedDecrement(&ExtRefCount);
     }
-    a2 = (_QWORD *)v152;
+    a2 = v152;
   }
   v121 = 0LL;
   if ( v7 == -1073741822 )
@@ -279,7 +279,7 @@ void StorPortNotification(int a1, _QWORD *a2, ...)
         ((void (__fastcall *)(int *, _QWORD, int *))ExtNotificationPre)(&dword_1401751E8, (unsigned int)v2, v3);
         _InterlockedDecrement(&ExtRefCount);
       }
-      a2 = (_QWORD *)v152;
+      a2 = v152;
     }
     v121 = 0LL;
 LABEL_18:
@@ -441,12 +441,12 @@ LABEL_18:
             {
               v24 = v22 / 0xF4240;
             }
-            StorPortPause(v152, v24);
+            StorPortPause((__int64)v152, v24);
             v121 = 0LL;
             goto LABEL_197;
           case 6:
             v29 = v153;
-            v30 = v155;
+            v30 = v154;
             if ( !v3 )
             {
               break;
@@ -454,7 +454,7 @@ LABEL_18:
             if ( (Microsoft_Windows_StorPortEnableBits & 2) != 0 )
             {
               v31 = v3[14];
-              LODWORD(RelatedActivityId) = v155;
+              LODWORD(RelatedActivityId) = v154;
               LODWORD(ActivityId) = v31;
               McTemplateK0pqq_EtwWriteTransfer(
                 (__int64)va,
@@ -506,14 +506,14 @@ LABEL_73:
             v28 = (_KDPC *)(v3 + 478);
             goto LABEL_73;
           case 8:
-            v32 = v155;
+            v32 = v154;
             v33 = 0;
             v34 = (unsigned int *)v153;
             v35 = 0;
-            if ( (_BYTE)v155 != 0xFF )
+            if ( (_BYTE)v154 != 0xFF )
             {
-              v33 = (char)v157;
-              v35 = (char)v158;
+              v33 = (char)v155;
+              v35 = (char)v156;
             }
             if ( !v153 )
             {
@@ -593,7 +593,7 @@ LABEL_73:
           case 13:
             KeBugCheckEx(0xF7u, 0LL, 0LL, 0LL, 0LL);
           case 14:
-            RaidHandleTraceNotifyType((__int64)va, (int)v153, v155);
+            RaidHandleTraceNotifyType((__int64)va, (int)v153, v154);
             break;
           case 15:
             if ( v4 )
@@ -677,7 +677,7 @@ LABEL_195:
         goto LABEL_196;
       }
       v41 = (int **)*(a2 - 2);
-      v42 = (_DWORD *)v155;
+      v42 = (_DWORD *)v154;
       if ( v41 )
       {
         v43 = *v41;
@@ -735,25 +735,25 @@ LABEL_143:
         {
           case 4097:
             v53 = (KSPIN_LOCK *)v153;
-            if ( v153 && v155 )
+            if ( v153 && v154 )
             {
-              KeInitializeDpc((PRKDPC)v153, (PKDEFERRED_ROUTINE)v155, a2);
+              KeInitializeDpc((PRKDPC)v153, (PKDEFERRED_ROUTINE)v154, a2);
               KeInitializeSpinLock(v53 + 8);
             }
             goto LABEL_195;
           case 4098:
-            v58 = v158;
+            v58 = v156;
             if ( v153 )
             {
-              *(_DWORD *)v58 = KeInsertQueueDpc((PRKDPC)v153, (PVOID)v155, v157);
+              *(_DWORD *)v58 = KeInsertQueueDpc((PRKDPC)v153, (PVOID)v154, v155);
             }
             goto LABEL_195;
           case 4099:
             v59 = *(a2 - 2);
             v60 = 0LL;
             v61 = (int)v153;
-            v62 = v155;
-            v63 = v157;
+            v62 = v154;
+            v63 = v155;
             if ( v59 && *(_QWORD *)v59 && (*(_BYTE *)(v59 + 248) & 1) == 0 && **(_DWORD **)v59 == 1094997074 )
             {
               v60 = *(_DWORD **)v59;
@@ -762,9 +762,9 @@ LABEL_143:
             {
               goto LABEL_195;
             }
-            if ( v157 )
+            if ( v155 )
             {
-              *(_DWORD *)v157 = (_DWORD)v153;
+              *(_DWORD *)v155 = (_DWORD)v153;
               v64 = v61 - 1;
               if ( v64 )
               {
@@ -850,20 +850,20 @@ LABEL_143:
             {
               goto LABEL_195;
             }
-            v76 = (_WORD *)v155;
-            v77 = v158;
-            v78 = v159;
-            v79 = (int)v157;
+            v76 = (_WORD *)v154;
+            v77 = v156;
+            v78 = v157;
+            v79 = (int)v155;
             v80 = (int)v153;
-            v81 = v160;
-            v124 = (int)v157;
-            v129 = v158;
-            v130 = v159;
-            if ( v155 && *(_WORD *)v155 == 1 )
+            v81 = v158;
+            v124 = (int)v155;
+            v129 = v156;
+            v130 = v157;
+            if ( v154 && *(_WORD *)v154 == 1 )
             {
-              v82 = *(_BYTE *)(v155 + 8);
-              v83 = *(_BYTE *)(v155 + 9);
-              v84 = *(unsigned __int8 *)(v155 + 10);
+              v82 = *(_BYTE *)(v154 + 8);
+              v83 = *(_BYTE *)(v154 + 9);
+              v84 = *(unsigned __int8 *)(v154 + 10);
             }
             else
             {
@@ -875,7 +875,7 @@ LABEL_143:
             if ( (Microsoft_Windows_StorPortEnableBits & 2) != 0 )
             {
               v85 = v3[14];
-              LODWORD(v120) = (_DWORD)v157;
+              LODWORD(v120) = (_DWORD)v155;
               LOBYTE(v119) = v84;
               LOBYTE(UserData) = v83;
               LOBYTE(UserDataCount[0]) = v82;
@@ -892,8 +892,8 @@ LABEL_143:
                 UserData,
                 v119,
                 v120,
-                v158,
-                v159,
+                v156,
+                v157,
                 v121);
               v79 = v124;
               v77 = v129;
@@ -947,9 +947,9 @@ LABEL_279:
               if ( StorEtwLoggingEnabled )
               {
                 v73 = v153;
-                if ( v155 )
+                if ( v154 )
                 {
-                  v74 = *(_BYTE *)(v155 + 2) == 40 ? *(_QWORD *)(v155 + 96) : *(_QWORD *)(v155 + 48);
+                  v74 = *(_BYTE *)(v154 + 2) == 40 ? *(_QWORD *)(v154 + 96) : *(_QWORD *)(v154 + 48);
                   if ( v74 )
                   {
                     if ( (byte_140176521 & 1) != 0 || (byte_140176523 & 2) != 0 )
@@ -971,14 +971,14 @@ LABEL_279:
             }
             goto LABEL_195;
           case 4103:
-            v86 = v155;
-            v87 = v157;
+            v86 = v154;
+            v87 = v155;
             v124 = 0;
             if ( v3 )
             {
-              if ( !v153 || *v153 != 1 || (v155 & 0xFFFFFFFFFFFFFFF8uLL) != 0 )
+              if ( !v153 || *v153 != 1 || (v154 & 0xFFFFFFFFFFFFFFF8uLL) != 0 )
               {
-                *(_DWORD *)v157 = -1056964602;
+                *(_DWORD *)v155 = -1056964602;
                 v121 = 0LL;
                 goto LABEL_197;
               }
@@ -1026,7 +1026,7 @@ LABEL_279:
             }
             else
             {
-              *(_DWORD *)v157 = -1056964602;
+              *(_DWORD *)v155 = -1056964602;
             }
             goto LABEL_195;
           case 4104:
@@ -1103,16 +1103,16 @@ LABEL_279:
             goto LABEL_195;
           case 4105:
             v54 = (_KDPC *)v153;
-            v55 = (int)v158;
+            v55 = (int)v156;
             if ( !v153 )
             {
               goto LABEL_195;
             }
-            if ( !v155 )
+            if ( !v154 )
             {
               goto LABEL_195;
             }
-            KeInitializeDpc((PRKDPC)v153, (PKDEFERRED_ROUTINE)v155, v157);
+            KeInitializeDpc((PRKDPC)v153, (PKDEFERRED_ROUTINE)v154, v155);
             if ( v55 == LowImportance )
             {
               goto LABEL_195;
@@ -1121,16 +1121,16 @@ LABEL_279:
             goto LABEL_194;
           case 4106:
             v54 = (_KDPC *)v153;
-            v57 = (char)v158;
+            v57 = (char)v156;
             if ( !v153 )
             {
               goto LABEL_195;
             }
-            if ( !v155 )
+            if ( !v154 )
             {
               goto LABEL_195;
             }
-            KeInitializeThreadedDpc((PRKDPC)v153, (PKDEFERRED_ROUTINE)v155, v157);
+            KeInitializeThreadedDpc((PRKDPC)v153, (PKDEFERRED_ROUTINE)v154, v155);
             if ( !v57 )
             {
               goto LABEL_195;
@@ -1140,29 +1140,29 @@ LABEL_194:
             KeSetImportanceDpc(v54, v56);
             goto LABEL_195;
           case 4107:
-            if ( v153 && v155 )
+            if ( v153 && v154 )
             {
-              KeSetTargetProcessorDpcEx((PKDPC)v153, (PPROCESSOR_NUMBER)v155);
+              KeSetTargetProcessorDpcEx((PKDPC)v153, (PPROCESSOR_NUMBER)v154);
             }
             goto LABEL_195;
           case 4108:
-            if ( !v3 || !v157 )
+            if ( !v3 || !v155 )
             {
               goto LABEL_195;
             }
-            StorpMarkDeviceFailed((__int64)v3, (__int64)v153, v155, 0xFFFF, v157, 0, 0LL, 0, 0LL);
+            StorpMarkDeviceFailed((__int64)v3, (__int64)v153, v154, 0xFFFF, v155, 0, 0LL, 0, 0LL);
             v121 = 0LL;
             goto LABEL_197;
           case 4109:
-            v92 = v163;
-            if ( v3 && (_WORD)v157 && v158 )
+            v92 = v161;
+            if ( v3 && (_WORD)v155 && v156 )
             {
-              StorpMarkDeviceFailed((__int64)v3, (__int64)v153, v155, (__int16)v157, v158, v159, v160, v161, v162);
+              StorpMarkDeviceFailed((__int64)v3, (__int64)v153, v154, (__int16)v155, v156, v157, v158, v159, v160);
               *v92 = 0;
             }
             else
             {
-              *v163 = -1056964602;
+              *v161 = -1056964602;
             }
             goto LABEL_195;
           case 4110:
@@ -1208,7 +1208,7 @@ LABEL_194:
                         *(_WORD *)(v97 + 68) = v93[55];
                         IoQueueWorkItem(
                           *((PIO_WORKITEM *)v95 + 21),
-                          NvmeAdapterNvmeControllerTransportErrorWork,
+                          (PIO_WORKITEM_ROUTINE)NvmeAdapterNvmeControllerTransportErrorWork,
                           DelayedWorkQueue,
                           v95);
                       }
@@ -1234,7 +1234,7 @@ LABEL_194:
                   {
                     IoQueueWorkItemEx(
                       *(PIO_WORKITEM *)(v98 + 176),
-                      NvmeAdapterStorMQControllerInitializeWorker,
+                      (PIO_WORKITEM_ROUTINE_EX)NvmeAdapterStorMQControllerInitializeWorker,
                       DelayedWorkQueue,
                       (PVOID)v98);
                   }
@@ -1265,7 +1265,7 @@ LABEL_194:
       v100 = *((_QWORD *)v153 + 8);
       v101 = *((_DWORD *)v153 - 18);
       LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
-      if ( (_BYTE)v155 == 1 )
+      if ( (_BYTE)v154 == 1 )
       {
         v103 = *(unsigned int *)(v100 + 8);
         if ( v101 < 0 )
@@ -1274,7 +1274,7 @@ LABEL_194:
           if ( v104 < v103 )
           {
             *((_QWORD *)v153 - 8) = v104;
-            RaidUnitSubmitIrpRequest(*(_QWORD *)(*(_QWORD *)(v100 + 40) + 64LL), (__int64)(v99 - 60), 1);
+            RaidUnitSubmitIrpRequest(*(_QWORD *)(*(_QWORD *)(v100 + 40) + 64LL), (_IRP *)(v99 - 60), 1);
             v121 = 0LL;
             goto LABEL_197;
           }
@@ -1284,7 +1284,7 @@ LABEL_194:
       }
       else
       {
-        v105 = RaidSrbStatusToNtStatus(v155);
+        v105 = RaidSrbStatusToNtStatus(v154);
         *((_DWORD *)v99 - 18) = v105;
         *((_QWORD *)v99 - 8) = 0LL;
         if ( v105 == -1073741790 && *(_BYTE *)v100 == 4 )
@@ -1369,11 +1369,11 @@ LABEL_196:
     switch ( v2 )
     {
       case 8193:
-        if ( !v3 || !v153 || !v155 )
+        if ( !v3 || !v153 || !v154 )
         {
           goto LABEL_195;
         }
-        RaUnitFillIrpData((__int64)(v153 - 60), (__int64 *)v155);
+        RaUnitFillIrpData((__int64)(v153 - 60), (__int64 *)v154);
         v121 = 0LL;
         break;
       case 8194:
@@ -1381,14 +1381,14 @@ LABEL_196:
         {
           if ( StorEtwLoggingEnabled )
           {
-            v111 = v155;
+            v111 = v154;
             v112 = (char)v153;
-            if ( v155 )
+            if ( v154 )
             {
-              v113 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v155 + 64) + 40LL) + 64LL);
+              v113 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v154 + 64) + 40LL) + 64LL);
               if ( (byte_140176521 & 1) != 0 )
               {
-                StorEtwIOIrpRequestServiceTimeEventData((PIRP)(v155 - 120), 1, (unsigned __int64)v153);
+                StorEtwIOIrpRequestServiceTimeEventData((PIRP)(v154 - 120), 1, (unsigned __int64)v153);
               }
               if ( v113 && *(_DWORD *)(v113 + 1940) && (byte_140176523 & 2) != 0 )
               {

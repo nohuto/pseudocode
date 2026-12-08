@@ -59,7 +59,7 @@ __int64 __fastcall MiRelocateImage(__int64 a1, __int64 a2, int a3, int a4, __int
   char v31; // r9
   __int64 v32; // rcx
   unsigned __int64 v33; // rcx
-  __int64 v34; // rax
+  unsigned __int64 v34; // rax
   char *v35; // rdx
   int v36; // ebx
   unsigned int v37; // ecx
@@ -454,7 +454,7 @@ LABEL_72:
           || (Config = MiCreateFileOnlyImageFixupList(v16, (__int64)v24, &P), Config >= 0) )
         {
           LOWORD(v9) = v9 | 0x20;
-          MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, (__int64)v24);
+          MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v24);
           v58 = v82;
           *(_QWORD *)(v82 + 32) = v24;
           *(_QWORD *)(v78 + 32) = v71;
@@ -487,7 +487,7 @@ LABEL_72:
               Config = MiWalkEntireImage(v16, 0LL, 2, SessionId);
             }
           }
-          MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, (__int64)v24);
+          MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, (__int64)v24);
           if ( Config >= 0 && (v9 & 0x100) == 0 )
           {
             *(_BYTE *)(v59 + 51) |= 4u;

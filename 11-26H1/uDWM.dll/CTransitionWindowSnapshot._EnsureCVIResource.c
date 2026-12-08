@@ -76,7 +76,7 @@ LABEL_9:
   if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
   {
     McGenEventWrite_EtwEventWriteTransfer(
-      &Microsoft_Windows_Dwm_Udwm_Provider_Context,
+      Microsoft_Windows_Dwm_Udwm_Provider_Context,
       &UdwmTransitionCVISnapshot_Info,
       v13,
       1u,

@@ -34,7 +34,7 @@ __int64 __fastcall GreCreatePatternBrushInternal(HBITMAP a1, int a2, int a3)
   __int64 v16; // rax
   __int64 v17; // r8
   __int64 v19; // [rsp+40h] [rbp-C0h] BYREF
-  _QWORD v20[4]; // [rsp+48h] [rbp-B8h] BYREF
+  struct SURFACE *v20[4]; // [rsp+48h] [rbp-B8h] BYREF
   struct SURFACE *v21; // [rsp+68h] [rbp-98h]
   int *v22; // [rsp+70h] [rbp-90h] BYREF
   _QWORD v23[4]; // [rsp+80h] [rbp-80h] BYREF

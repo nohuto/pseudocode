@@ -88,10 +88,10 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
     {
       AcquireSRWLockExclusive(a1 + 1);
       v18 = a1 + 1;
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v17, (char *)a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v17, a1);
       Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         (volatile signed __int32 **)a1,
-        (char *)&v16);
+        (RTL_SRWLOCK *)&v16);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v18);
     }
 LABEL_12:

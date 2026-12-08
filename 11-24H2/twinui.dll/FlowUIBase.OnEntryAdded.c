@@ -30,12 +30,12 @@ __int64 __fastcall FlowUIBase::OnEntryAdded(FlowUIBase *this, struct _GUID *a2, 
   __int64 v18; // rdx
   struct DirectUI::Element *RunningShareTile; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v6 = RsiRepA((const struct RUNNING_SHARE_INFO *)a2);
-    WPP_SF_sd(*((_QWORD *)WPP_GLOBAL_Control + 12), v7, v8, v6, a3);
+    WPP_SF_sd(WPP_GLOBAL_Control[2].Logger, v7, v8, v6, a3);
   }
   if ( *((_DWORD *)this + 74) == 1 )
   {

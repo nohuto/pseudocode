@@ -103,17 +103,17 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, _IRP *a2)
   _QWORD *v76; // [rsp+B0h] [rbp-78h]
   _IRP *v77; // [rsp+B8h] [rbp-70h]
   PFILE_OBJECT FileObject; // [rsp+C0h] [rbp-68h]
-  __int64 v79; // [rsp+C8h] [rbp-60h]
+  _IRP *v79; // [rsp+C8h] [rbp-60h]
   LONGLONG v80; // [rsp+D0h] [rbp-58h]
   LONGLONG v81; // [rsp+D8h] [rbp-50h]
   ULONG *v82; // [rsp+E0h] [rbp-48h]
   __int64 v83; // [rsp+E8h] [rbp-40h]
-  PIRP Irp; // [rsp+138h] [rbp+10h]
+  _IRP *Irp; // [rsp+138h] [rbp+10h]
   BOOLEAN v86; // [rsp+140h] [rbp+18h] BYREF
   BOOLEAN v87; // [rsp+148h] [rbp+20h]
 
   Irp = a2;
-  v79 = (__int64)a2;
+  v79 = a2;
   *(_QWORD *)v75 = 0LL;
   *(_QWORD *)v71 = 0LL;
   v68 = 0;
@@ -125,7 +125,7 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   a2->IoStatus.Information = 0LL;
   FileObject = CurrentStackLocation->FileObject;
-  if ( NtfsDecodeFileObjectForRead((__int64)FileObject) )
+  if ( NtfsDecodeFileObjectForRead(FileObject) )
   {
     v8 = *(_QWORD *)(v4 + 24);
     v83 = v8;
@@ -598,7 +598,7 @@ LABEL_230:
                     (POPLOCK)(v8 + 88),
                     Irp,
                     v31,
-                    NtfsOplockComplete,
+                    (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
                     (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
             if ( v65 )
             {
@@ -703,8 +703,8 @@ LABEL_230:
                       BYTE1(MasterIrp->Flags) = -1;
                       HIBYTE(MasterIrp->Flags) = 1;
                       *((_WORD *)&MasterIrp->Flags + 3) = -2047;
-                      v25 = v79;
-                      *(_QWORD *)(v79 + 56) = 528LL;
+                      v25 = (__int64)v79;
+                      v79->IoStatus.Information = 528LL;
                       v26 = 0;
 LABEL_173:
                       v65 = v26;
@@ -872,7 +872,7 @@ LABEL_173:
                             --v58;
                           }
                           while ( v58 );
-                          NtfsUpdateFileTimestampsForAccess((__int64)FileObject, (__int64)v76, v72);
+                          NtfsUpdateFileTimestampsForAccess(FileObject, (__int64)v76, v72);
                         }
                         v26 = v66;
                         if ( NtfsStatusDebugFlags
@@ -897,7 +897,7 @@ LABEL_173:
                         v61 = v73;
                         *((_DWORD *)v73 + 12) = v68;
                         v61[7] = v77;
-                        *(_BYTE *)(*(_QWORD *)(v79 + 184) + 3LL) |= 1u;
+                        v79->Tail.Overlay.CurrentStackLocation->Control |= 1u;
                         v67 = 0;
                         v62 = NtfsDeviceIoControlAsync3(
                                 a1,

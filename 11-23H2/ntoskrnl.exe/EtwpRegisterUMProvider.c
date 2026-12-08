@@ -59,13 +59,13 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
   v38 = 0LL;
   v8 = *(_DWORD *)(a2 + 16);
   v35 = *(_WORD *)(a2 + 20);
-  v10 = *(_QWORD *)a2 - SecurityProviderGuid;
-  v9 = *(_QWORD *)a2 == (_QWORD)SecurityProviderGuid;
+  v10 = *(_QWORD *)a2 - *(_QWORD *)&SecurityProviderGuid.Data1;
+  v9 = *(_QWORD *)a2 == *(_QWORD *)&SecurityProviderGuid.Data1;
   Object = 0LL;
   LOBYTE(v40) = 0;
   if ( v9 )
   {
-    v10 = *(_QWORD *)(a2 + 8) - *((_QWORD *)&SecurityProviderGuid + 1);
+    v10 = *(_QWORD *)(a2 + 8) - *(_QWORD *)SecurityProviderGuid.Data4;
   }
   if ( !v10 )
   {

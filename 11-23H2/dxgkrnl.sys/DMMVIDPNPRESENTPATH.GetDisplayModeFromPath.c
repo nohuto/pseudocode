@@ -26,7 +26,7 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::GetDisplayModeFromPath(
   _DWORD *v7; // rbp
   int v8; // r15d
   __int64 v9; // rbx
-  unsigned int v10; // r13d
+  UINT v10; // r13d
   enum _D3DKMDT_VIDPN_PRESENT_PATH_SCALING v11; // r12d
   int v12; // ecx
   UINT Numerator; // edx
@@ -86,7 +86,7 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::GetDisplayModeFromPath(
       a3[2] = *(struct _D3DDDI_RATIONAL *)(v9 + 152);
       a3[3].Numerator = (int)(*(_DWORD *)(v9 + 120) << 29) >> 29;
       a3[3].Denominator = v10;
-      ConvertDMMScalingToGdiScaling(v11, &a3[4]);
+      ConvertDMMScalingToGdiScaling(v11, a3 + 4);
       v16 = *(struct _D3DDDI_RATIONAL *)(v9 + 92);
       if ( ((*(_DWORD *)(v9 + 120) >> 3) & 0x3F) != 0 )
       {

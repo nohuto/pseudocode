@@ -41,7 +41,7 @@
 // Hidden C++ exception states: #wind=11 #try_helpers=1
 void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::DeleteWidgetAsync__ResumeCoro_1(char *Block)
 {
-  WCHAR *v2; // rdx
+  IMAGE_DOS_HEADER *v2; // rdx
   __int64 v3; // rbx
   __int64 v4; // rcx
   _QWORD *v5; // rdx

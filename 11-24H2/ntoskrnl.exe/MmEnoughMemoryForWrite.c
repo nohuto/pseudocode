@@ -36,7 +36,7 @@ __int64 __fastcall MmEnoughMemoryForWrite(_QWORD *a1)
     {
       v13 = 1;
     }
-    v14 = MiLockSectionControlArea(a1, v13, &v16);
+    v14 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a1, v13, &v16);
     v1 = v14;
     if ( !v14 )
     {
@@ -94,7 +94,7 @@ LABEL_13:
   }
   if ( v16 != 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *(_DWORD *)(v1 + 72) = 0;
     }
@@ -109,7 +109,7 @@ LABEL_13:
     __writecr8(v16);
     return v2;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *(_DWORD *)(v1 + 72) = 0;
     return v2;

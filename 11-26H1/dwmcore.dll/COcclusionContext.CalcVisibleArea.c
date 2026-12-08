@@ -20,7 +20,7 @@ __int64 __fastcall COcclusionContext::CalcVisibleArea(__int64 a1, __int128 *a2, 
   }
   else
   {
-    COcclusionContext::PageInPixelsRectToDeviceRect(a1, a2, (__int64)&v7);
+    COcclusionContext::PageInPixelsRectToDeviceRect(a1, a2, (struct D2D_RECT_F *)&v7);
   }
   return CArrayBasedCoverageSet::CalcVisibleArea(a1 + 568, (__int64)&v7, a3);
 }

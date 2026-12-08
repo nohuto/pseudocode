@@ -50,12 +50,12 @@ void __fastcall CMonitorManager::HandleDeviceAdded(CMonitorManager *this, const 
         MonitorForCaptureDeviceIfAppropriate < 0) )
   {
 LABEL_4:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x51u,
         (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
         MonitorForCaptureDeviceIfAppropriate);
@@ -108,15 +108,11 @@ LABEL_4:
         {
           v9 = CMonitorManager::CreateMonitorForCaptureDeviceIfAppropriate(this, v12);
           if ( v9 < 0
-            && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
-            WPP_SF_d(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x4Fu,
-              (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-              v9);
+            WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x4Fu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v9);
           }
         }
       }
@@ -134,15 +130,11 @@ LABEL_4:
   {
     v10 = CMonitorManager::CreateMonitorForCaptureDeviceIfAppropriate(this, v11);
     if ( v10 < 0
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x50u,
-        (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-        v10);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x50u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v10);
     }
   }
   CoTaskMemFree(pv);

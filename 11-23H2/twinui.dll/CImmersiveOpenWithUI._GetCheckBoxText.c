@@ -44,5 +44,5 @@ __int64 __fastcall CImmersiveOpenWithUI::_GetCheckBoxText(
   {
     v9 = 3131;
   }
-  return SHFormatResMessageArgAlloc(&_ImageBase, v9, a2, *((_QWORD *)this + 43), a5, a6);
+  return SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v9, a2, *((_QWORD *)this + 43), a5, a6);
 }

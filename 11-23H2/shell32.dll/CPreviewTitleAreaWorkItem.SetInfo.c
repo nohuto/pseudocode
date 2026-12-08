@@ -47,7 +47,7 @@ __int64 __fastcall CPreviewTitleAreaWorkItem::SetInfo(
               ppvOut = a4,
               Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 8),
               CurrentBrowserProgressSession = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                                                (__int64 *)this + 8,
+                                                (struct IUnknown *)this + 8,
                                                 &GUID_3017056d_9a91_4e90_937d_746c72abbf4f,
                                                 (struct IUnknown **)&ppvOut,
                                                 (int *)&v17),
@@ -66,7 +66,7 @@ __int64 __fastcall CPreviewTitleAreaWorkItem::SetInfo(
                   v16 = a5,
                   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 9),
                   CurrentBrowserProgressSession = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                                                    (__int64 *)this + 9,
+                                                    (struct IUnknown *)this + 9,
                                                     &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
                                                     &v16,
                                                     (int *)&v17),

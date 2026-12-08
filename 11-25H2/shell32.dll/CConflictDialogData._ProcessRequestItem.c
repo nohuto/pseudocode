@@ -16,7 +16,7 @@
 void __fastcall CConflictDialogData::_ProcessRequestItem(CConflictDialogData *this, unsigned int a2)
 {
   __int64 v2; // rdi
-  _UNKNOWN **v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   int v5; // esi
   __int64 v6; // r11
   int v7; // edx
@@ -27,11 +27,11 @@ void __fastcall CConflictDialogData::_ProcessRequestItem(CConflictDialogData *th
   _BYTE v12[40]; // [rsp+78h] [rbp+Fh] BYREF
 
   v2 = a2;
-  v4 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v4 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x56u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2);
-    v4 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x56u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2);
+    v4 = WPP_GLOBAL_Control;
   }
   if ( *((_BYTE *)this + 44) )
   {
@@ -68,11 +68,12 @@ void __fastcall CConflictDialogData::_ProcessRequestItem(CConflictDialogData *th
       if ( v5 < 0 )
       {
 LABEL_10:
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
           LODWORD(v8) = v5;
           WPP_SF_Dd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x57u,
             (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
             v2,
@@ -82,9 +83,9 @@ LABEL_10:
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v9);
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v10);
     }
-    else if ( v4 != &WPP_GLOBAL_Control && (*((_BYTE *)v4 + 28) & 8) != 0 )
+    else if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d((__int64)v4[2], 0x58u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, v2);
+      WPP_SF_d(v4->Logger, 0x58u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, v2);
     }
   }
 }

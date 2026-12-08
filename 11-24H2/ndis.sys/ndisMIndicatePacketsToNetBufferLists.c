@@ -105,7 +105,7 @@ void __fastcall ndisMIndicatePacketsToNetBufferLists(
       {
         if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
         {
-          PktMonClientNblLogNdis((__int64)&a1->PktMonEdge, (__int64)v13, v11, 1);
+          PktMonClientNblLogNdis((__int64)&a1->PktMonEdge, v13, v11, 1);
         }
       }
     }

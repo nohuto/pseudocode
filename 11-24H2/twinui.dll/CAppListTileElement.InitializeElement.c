@@ -112,7 +112,7 @@ __int64 __fastcall CAppListTileElement::InitializeElement(
     v33.fmtid = (GUID)PKEY_Tile_Background;
     if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(
                 v32,
-                (__int128 *)&v33,
+                &v33,
                 Color,
                 (ULONG *)&pv) < 0
       || (inited = DirectUI::Element::SetBackgroundColor(Descendent, (unsigned int)pv | 0xFF000000), inited >= 0) )

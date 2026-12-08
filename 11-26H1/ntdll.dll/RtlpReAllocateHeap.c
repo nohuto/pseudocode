@@ -41,12 +41,12 @@ char *__fastcall RtlpReAllocateHeap(__int64 a1, int a2, char *a3, SIZE_T a4)
   __int64 v13; // rdi
   ULONG v14; // esi
   PVOID Heap_0; // r15
-  unsigned __int64 v16; // r12
-  size_t v17; // r8
+  SIZE_T v16; // r12
+  SIZE_T v17; // r8
   _BYTE *v18; // rcx
   unsigned int v20; // esi
   unsigned __int64 v21; // r15
-  __int64 v22; // rax
+  SIZE_T v22; // rax
   unsigned __int64 v23; // rdi
   unsigned __int64 v24; // r14
   _DWORD *v25; // rdx
@@ -68,8 +68,8 @@ char *__fastcall RtlpReAllocateHeap(__int64 a1, int a2, char *a3, SIZE_T a4)
   char *v41; // rax
   unsigned __int64 v42; // rdi
   _DWORD *v43; // r8
-  size_t v44; // r8
-  __int64 v45; // rdi
+  SIZE_T v44; // r8
+  char *v45; // rdi
   SIZE_T v46; // rcx
   SIZE_T v47; // rdi
   _DWORD *v48; // r8
@@ -78,7 +78,7 @@ char *__fastcall RtlpReAllocateHeap(__int64 a1, int a2, char *a3, SIZE_T a4)
   unsigned __int16 v51; // ax
   char v52; // r9
   __int64 v53; // r10
-  __int64 v54; // rdx
+  unsigned __int64 v54; // rdx
   __int64 v55; // rdi
   unsigned __int64 v56; // rax
   _OWORD *ExtraStuffPointer; // r9
@@ -117,7 +117,7 @@ char *__fastcall RtlpReAllocateHeap(__int64 a1, int a2, char *a3, SIZE_T a4)
   int v90; // [rsp+E8h] [rbp-70h]
   SIZE_T v91; // [rsp+F0h] [rbp-68h]
   unsigned __int64 v92; // [rsp+F8h] [rbp-60h]
-  __int64 v93; // [rsp+100h] [rbp-58h]
+  char *v93; // [rsp+100h] [rbp-58h]
   unsigned __int64 v94; // [rsp+108h] [rbp-50h]
   _DWORD *v95; // [rsp+110h] [rbp-48h]
 
@@ -467,7 +467,7 @@ LABEL_163:
       v79 = v41;
       if ( !v41 )
       {
-        v45 = (__int64)a3;
+        v45 = a3;
 LABEL_100:
         v93 = v45;
         v4 = v41;
@@ -540,7 +540,7 @@ LABEL_95:
       {
         v44 = a4;
       }
-      v45 = (__int64)a3;
+      v45 = a3;
       memmove(v79, a3, v44);
       RtlFreeHeap_0((HANDLE)a1, v20, a3);
       v41 = (char *)v79;
@@ -745,7 +745,7 @@ LABEL_167:
   }
   if ( *v66 && (NtCurrentPeb()->TracingFlags & 1) != 0 && v4 && (v20 & 0x800000) == 0 )
   {
-    RtlpLogHeapReallocateEvent(a1, (__int64)v4, v93, v64, a4, 3);
+    RtlpLogHeapReallocateEvent(a1, (__int64)v4, (__int64)v93, v64, a4, 3);
   }
   return v4;
 }

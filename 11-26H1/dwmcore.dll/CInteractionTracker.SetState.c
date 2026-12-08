@@ -141,8 +141,8 @@ void __fastcall CInteractionTracker::SetState(__int64 a1, int a2, int a3)
       if ( (*(_BYTE *)(a1 + 596) & 0x40) == 0 )
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
-        if ( (*(int (__fastcall **)(_QWORD, __int64 (__fastcall *)(void *), __int64, __int64))(**(_QWORD **)(*(_QWORD *)(a1 + 24) + 5720LL)
-                                                                                             + 152LL))(
+        if ( (*(int (__fastcall **)(_QWORD, __int64 (__fastcall *)(_QWORD *), __int64, __int64))(**(_QWORD **)(*(_QWORD *)(a1 + 24) + 5720LL)
+                                                                                               + 152LL))(
                *(_QWORD *)(*(_QWORD *)(a1 + 24) + 5720LL),
                CInteractionTracker::s_OnIdleAtFrameBegin,
                a1,

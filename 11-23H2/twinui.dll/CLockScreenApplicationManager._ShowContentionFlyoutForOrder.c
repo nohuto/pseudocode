@@ -27,7 +27,7 @@ __int64 __fastcall CLockScreenApplicationManager::_ShowContentionFlyoutForOrder(
         unsigned int a6,
         unsigned int a7)
 {
-  const wchar_t *v7; // r12
+  unsigned __int16 *v7; // r12
   unsigned __int64 v9; // rbx
   int AppOrder; // edi
   void *v11; // r8
@@ -94,9 +94,10 @@ __int64 __fastcall CLockScreenApplicationManager::_ShowContentionFlyoutForOrder(
     if ( v29 == 4 )
     {
       v14 = (unsigned __int16 *)pv;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_SS(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)v11, (const wchar_t *)pv, a5);
+        WPP_SF_SS(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)v11, (const wchar_t *)pv, a5);
       }
       RegisteredAppsForPackage = GetRegisteredAppsForPackage(
                                    a1,
@@ -137,20 +138,16 @@ LABEL_49:
     v14 = (unsigned __int16 *)pv;
     AppOrder = -2147418113;
 LABEL_50:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xFu,
-        (__int64)&WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids,
-        AppOrder);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids, AppOrder);
     }
     goto LABEL_53;
   }
   v14 = (unsigned __int16 *)pv;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_SS(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)v11, (const wchar_t *)pv, a5);
+    WPP_SF_SS(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)v11, (const wchar_t *)pv, a5);
   }
   v18 = CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::_EnsureCapacity(
           (__int64)&v31,
@@ -183,10 +180,11 @@ LABEL_30:
         v21 = 0LL;
         do
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             WPP_SF_S(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0xCu,
               (__int64)&WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids,
               *(const wchar_t **)(v12 + 8 * v21));
@@ -213,7 +211,7 @@ LABEL_30:
       RegisteredTypesForApp = GetRegisteredTypesForApp((__int64)v7);
       v23 = *(_QWORD *)a1;
       v29 = RegisteredTypesForApp;
-      AppOrder = (*(__int64 (__fastcall **)(struct ILockScreenApplicationManager *, _QWORD, _QWORD, const wchar_t *, unsigned int, _DWORD))(v23 + 32))(
+      AppOrder = (*(__int64 (__fastcall **)(struct ILockScreenApplicationManager *, _QWORD, _QWORD, unsigned __int16 *, unsigned int, _DWORD))(v23 + 32))(
                    a1,
                    a6,
                    0LL,
@@ -223,7 +221,7 @@ LABEL_30:
       if ( AppOrder < 0
         || (a6 == 1 || a6 == 16)
         && (v29 & 2) == 0
-        && (AppOrder = (*(__int64 (__fastcall **)(struct ILockScreenApplicationManager *, __int64, _QWORD, const wchar_t *, int, _DWORD))(*(_QWORD *)a1 + 32LL))(
+        && (AppOrder = (*(__int64 (__fastcall **)(struct ILockScreenApplicationManager *, __int64, _QWORD, unsigned __int16 *, int, _DWORD))(*(_QWORD *)a1 + 32LL))(
                          a1,
                          2LL,
                          0LL,
@@ -232,23 +230,19 @@ LABEL_30:
                          0),
             AppOrder < 0) )
       {
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
           LODWORD(v26) = AppOrder;
           LODWORD(v25) = v27;
-          WPP_SF_Sdd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xEu,
-            &WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids,
-            v7,
-            v25,
-            v26);
+          WPP_SF_Sdd(WPP_GLOBAL_Control->Logger, 0xEu, &WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids, v7, v25, v26);
         }
       }
-      else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+             && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(v25) = v27;
-        WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids, v7, v25);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_fc7577f150d33a3ae52bee4eca1e3ab4_Traceguids, v7, v25);
       }
       goto LABEL_53;
     }

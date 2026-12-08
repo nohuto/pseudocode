@@ -46,7 +46,7 @@ char __fastcall IsImeInputProfileEnabled(__int64 *a1, __int64 a2, __int64 a3, co
       (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\inputapppreloader.cpp",
       a4);
   }
-  v5 = (*(__int64 (__fastcall **)(__int64 *, unsigned int *))(*a1 + 56))(a1, &v21);
+  v5 = (*(__int64 (__fastcall **)(__int64 *, unsigned int *, __int64, const char *))(*a1 + 56))(a1, &v21, a3, a4);
   v6 = retaddr;
   if ( v5 < 0 )
   {

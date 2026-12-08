@@ -40,7 +40,7 @@ __int64 __fastcall HalpGenericErrorSourceRecovery(__int64 a1, _DWORD *a2)
       {
         break;
       }
-      if ( RtlCompareMemory(v7, PMEM_ERROR_SECTION_GUID, 0x10uLL) == 16 )
+      if ( RtlCompareMemory(v7, &PMEM_ERROR_SECTION_GUID, 0x10uLL) == 16 )
       {
         v13 = *v2;
         v14 = v13 + (unsigned int)*(v7 - 3);

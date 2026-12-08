@@ -20,5 +20,5 @@ __int64 PopPowerRequestOverrideInitialize()
       PopUmpoSendPowerRequestOverrideQuery((__int64)i);
     }
   }
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

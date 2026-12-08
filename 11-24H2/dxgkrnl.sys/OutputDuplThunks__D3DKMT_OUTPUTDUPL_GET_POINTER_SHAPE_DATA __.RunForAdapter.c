@@ -77,7 +77,7 @@ __int64 __fastcall OutputDuplThunks<_D3DKMT_OUTPUTDUPL_GET_POINTER_SHAPE_DATA *>
   v34 = a3;
   v37 = a5;
   v36 = a4;
-  CurrentProcess = PsGetCurrentProcess(this, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v10 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( !ProcessDxgProcess

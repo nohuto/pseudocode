@@ -28,9 +28,9 @@
 __int64 __fastcall RtlDebugFreeHeap(_DWORD *Src, ULONG a2, char *a3)
 {
   ULONG v7; // esi
-  unsigned __int64 v8; // rsi
+  char *v8; // rsi
   struct _PEB *v9; // rax
-  _BYTE *v10; // r14
+  char *v10; // r14
   unsigned __int16 v11; // cx
   _BYTE *v12; // rsi
   wchar_t *TagName; // rax
@@ -43,7 +43,7 @@ __int64 __fastcall RtlDebugFreeHeap(_DWORD *Src, ULONG a2, char *a3)
   signed __int32 v21[8]; // [rsp+38h] [rbp-88h] BYREF
   char v22; // [rsp+58h] [rbp-68h]
   LOGICAL v23; // [rsp+5Ch] [rbp-64h]
-  unsigned __int64 v24; // [rsp+68h] [rbp-58h]
+  char *v24; // [rsp+68h] [rbp-58h]
   unsigned int NtGlobalFlag; // [rsp+70h] [rbp-50h]
   __int64 ExtraStuffPointer; // [rsp+78h] [rbp-48h]
   _DWORD *v27; // [rsp+C8h] [rbp+8h] BYREF
@@ -72,14 +72,14 @@ __int64 __fastcall RtlDebugFreeHeap(_DWORD *Src, ULONG a2, char *a3)
     Flags = v7 | 1;
   }
   RtlpValidateHeap((__int64)Src, 0);
-  v8 = (unsigned __int64)(a3 - 16);
+  v8 = a3 - 16;
   _m_prefetchw(a3 - 16);
   if ( *(a3 - 1) == 5 )
   {
-    v8 -= 16LL * *(unsigned __int8 *)(v8 + 14);
+    v8 -= 16 * (unsigned __int8)v8[14];
   }
   v24 = v8;
-  if ( !RtlpValidateHeapEntry((unsigned __int64)Src, v8, "RtlFreeHeap") )
+  if ( !RtlpValidateHeapEntry((unsigned __int64)Src, (unsigned __int64)v8, "RtlFreeHeap") )
   {
     goto LABEL_33;
   }
@@ -103,11 +103,11 @@ __int64 __fastcall RtlDebugFreeHeap(_DWORD *Src, ULONG a2, char *a3)
     {
       goto LABEL_32;
     }
-    v10 = (_BYTE *)v24;
+    v10 = v24;
     if ( Src[31] )
     {
-      *(_DWORD *)(v24 + 8) ^= Src[34];
-      if ( v10[11] != (v10[8] ^ (unsigned __int8)(v10[9] ^ v10[10])) )
+      *((_DWORD *)v24 + 2) ^= Src[34];
+      if ( v10[11] != ((unsigned __int8)v10[8] ^ (unsigned __int8)(v10[9] ^ v10[10])) )
       {
         RtlpAnalyzeHeapFailure((__int64)Src, (unsigned __int64)v10);
       }
@@ -116,7 +116,7 @@ __int64 __fastcall RtlDebugFreeHeap(_DWORD *Src, ULONG a2, char *a3)
     {
       ExtraStuffPointer = RtlpGetExtraStuffPointer((__int64)v10);
       v11 = *(_WORD *)(ExtraStuffPointer + 2);
-      v12 = (_BYTE *)(v8 + 11);
+      v12 = v8 + 11;
     }
     else
     {

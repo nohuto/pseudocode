@@ -127,39 +127,36 @@ void __fastcall xxxVideoPortCalloutThread(PRKEVENT *a1)
   __int64 v67; // r8
   __int64 v68; // r9
   int (*v69)(void); // rax
-  __int64 v70; // rdx
-  __int64 v71; // rcx
-  __int64 v72; // r8
-  __int64 v73; // r9
-  void (*v74)(void); // rax
-  __int64 v75; // r9
+  __int64 v70; // rcx
+  void (*v71)(void); // rax
+  __int64 v72; // r9
+  __int64 v73; // rcx
+  __int64 v74; // rcx
+  int v75; // ecx
   __int64 v76; // rcx
-  __int64 v77; // rcx
-  int v78; // ecx
-  __int64 v79; // rcx
   _OWORD *Param; // rax
-  __int64 v81; // rcx
-  __int64 v82; // r8
-  __int64 v83; // r9
+  __int64 v78; // rcx
+  __int64 v79; // r8
+  __int64 v80; // r9
   DirectComposition::CConnection *DefaultConnection; // rax
-  DirectComposition::CConnection *v85; // rbx
-  DirectComposition::CConnection *v86; // rax
+  DirectComposition::CConnection *v82; // rbx
+  DirectComposition::CConnection *v83; // rax
   PCSID ExplicitScope; // [rsp+20h] [rbp-F0h]
-  unsigned __int8 v88[8]; // [rsp+90h] [rbp-80h] BYREF
-  int v89; // [rsp+98h] [rbp-78h] BYREF
-  int v90; // [rsp+9Ch] [rbp-74h] BYREF
-  int v91; // [rsp+A0h] [rbp-70h] BYREF
-  int v92; // [rsp+A4h] [rbp-6Ch] BYREF
-  int v93; // [rsp+A8h] [rbp-68h] BYREF
-  int v94; // [rsp+ACh] [rbp-64h] BYREF
-  int v95; // [rsp+B0h] [rbp-60h] BYREF
-  int v96; // [rsp+B4h] [rbp-5Ch] BYREF
-  __int64 v97; // [rsp+B8h] [rbp-58h] BYREF
-  int v98; // [rsp+C0h] [rbp-50h] BYREF
-  _QWORD v99[2]; // [rsp+C8h] [rbp-48h] BYREF
-  _BYTE v100[8]; // [rsp+D8h] [rbp-38h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v101; // [rsp+E0h] [rbp-30h]
-  _OWORD v102[6]; // [rsp+F0h] [rbp-20h] BYREF
+  unsigned __int8 v85[8]; // [rsp+90h] [rbp-80h] BYREF
+  int v86; // [rsp+98h] [rbp-78h] BYREF
+  int v87; // [rsp+9Ch] [rbp-74h] BYREF
+  int v88; // [rsp+A0h] [rbp-70h] BYREF
+  int v89; // [rsp+A4h] [rbp-6Ch] BYREF
+  int v90; // [rsp+A8h] [rbp-68h] BYREF
+  int v91; // [rsp+ACh] [rbp-64h] BYREF
+  int v92; // [rsp+B0h] [rbp-60h] BYREF
+  int v93; // [rsp+B4h] [rbp-5Ch] BYREF
+  __int64 v94; // [rsp+B8h] [rbp-58h] BYREF
+  int v95; // [rsp+C0h] [rbp-50h] BYREF
+  _QWORD v96[2]; // [rsp+C8h] [rbp-48h] BYREF
+  _BYTE v97[8]; // [rsp+D8h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v98; // [rsp+E0h] [rbp-30h]
+  _OWORD v99[6]; // [rsp+F0h] [rbp-20h] BYREF
 
   v1 = (struct _VIDEO_WIN32K_CALLBACKS_PARAMS *)*a1;
   Blink = (*a1)->Header.WaitListHead.Blink;
@@ -173,9 +170,9 @@ void __fastcall xxxVideoPortCalloutThread(PRKEVENT *a1)
     McTemplateK0dq_EtwWriteTransfer(v5, &StartVideoPortCalloutThread, v6, CalloutType, (__int64)ExplicitScope);
   }
   CDisplayScenarioContextScope::CDisplayScenarioContextScope(
-    (CDisplayScenarioContextScope *)v100,
+    (CDisplayScenarioContextScope *)v97,
     (const struct _GUID **)&Blink->Blink);
-  v10 = v101;
+  v10 = v98;
   if ( v1->Status >= 0 )
   {
     UserSessionState = W32GetUserSessionState(v9, v8);
@@ -226,74 +223,74 @@ void __fastcall xxxVideoPortCalloutThread(PRKEVENT *a1)
     v23 = (unsigned int)v1->CalloutType;
     if ( (int)v23 > 13 )
     {
-      v76 = (unsigned int)(v23 - 14);
-      if ( (_DWORD)v76 )
+      v73 = (unsigned int)(v23 - 14);
+      if ( (_DWORD)v73 )
       {
-        v77 = (unsigned int)(v76 - 1);
-        if ( (_DWORD)v77 )
+        v74 = (unsigned int)(v73 - 1);
+        if ( (_DWORD)v74 )
         {
-          v78 = v77 - 1;
-          if ( v78 )
+          v75 = v74 - 1;
+          if ( v75 )
           {
-            v79 = (unsigned int)(v78 - 1);
-            if ( (_DWORD)v79 )
+            v76 = (unsigned int)(v75 - 1);
+            if ( (_DWORD)v76 )
             {
-              v23 = (unsigned int)(v79 - 1);
+              v23 = (unsigned int)(v76 - 1);
               if ( !(_DWORD)v23 )
               {
-                memset(v102, 0, sizeof(v102));
+                memset(v99, 0, sizeof(v99));
                 Param = (_OWORD *)v1->Param;
                 if ( Param )
                 {
-                  v102[0] = *Param;
-                  v102[1] = Param[1];
-                  v102[2] = Param[2];
-                  v102[3] = Param[3];
-                  v102[4] = Param[4];
-                  v102[5] = Param[5];
+                  v99[0] = *Param;
+                  v99[1] = Param[1];
+                  v99[2] = Param[2];
+                  v99[3] = Param[3];
+                  v99[4] = Param[4];
+                  v99[5] = Param[5];
                 }
-                *((_QWORD *)&v102[4] + 1) = -1LL;
+                *((_QWORD *)&v99[4] + 1) = -1LL;
                 ApiSetEditionRecalcControl(
                   0LL,
-                  (__int64)&v102[4] + 8,
-                  (__int64)&v102[4] + 12,
-                  (__int64)&v102[5],
-                  (__int64)&v102[5] + 4);
-                v102[0] = 0x600000003CuLL;
-                memset(&v102[1], 0, 28);
-                DrvDxgkWriteDiagEntry((__int64)v102);
+                  (__int64)&v99[4] + 8,
+                  (__int64)&v99[4] + 12,
+                  (__int64)&v99[5],
+                  (__int64)&v99[5] + 4);
+                v99[0] = 0x600000003CuLL;
+                memset(&v99[1], 0, 28);
+                DrvDxgkWriteDiagEntry((__int64)v99);
                 if ( (unsigned int)dword_1402ACE58 > 5 && tlgKeywordOn((__int64)&dword_1402ACE58, 0x400000000002LL) )
                 {
-                  *(_DWORD *)&v88[4] = W32GetCurrentWin32kSessionId();
-                  v89 = DWORD1(v102[5]);
-                  v90 = v102[5];
-                  v91 = HIDWORD(v102[4]);
-                  v92 = DWORD2(v102[4]);
-                  v93 = DWORD1(v102[4]);
-                  v94 = v102[4];
-                  v95 = HIDWORD(v102[3]);
-                  v96 = DWORD2(v102[3]);
-                  v97 = *(_QWORD *)&v102[3];
-                  v98 = 1;
-                  v99[0] = 16779264LL;
+                  *(_DWORD *)&v85[4] = W32GetCurrentWin32kSessionId();
+                  v86 = DWORD1(v99[5]);
+                  v87 = v99[5];
+                  v88 = HIDWORD(v99[4]);
+                  v89 = DWORD2(v99[4]);
+                  v90 = DWORD1(v99[4]);
+                  v91 = v99[4];
+                  v92 = HIDWORD(v99[3]);
+                  v93 = DWORD2(v99[3]);
+                  v94 = *(_QWORD *)&v99[3];
+                  v95 = 1;
+                  v96[0] = 16779264LL;
                   _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                    v81,
+                    v78,
                     byte_140284C2A,
-                    v82,
-                    v83,
-                    (__int64)v99,
-                    (__int64)&v98,
-                    (__int64)&v97 + 4,
-                    (__int64)&v97,
-                    (__int64)&v96,
+                    v79,
+                    v80,
+                    (__int64)v96,
                     (__int64)&v95,
+                    (__int64)&v94 + 4,
                     (__int64)&v94,
                     (__int64)&v93,
                     (__int64)&v92,
                     (__int64)&v91,
                     (__int64)&v90,
                     (__int64)&v89,
-                    (__int64)&v88[4]);
+                    (__int64)&v88,
+                    (__int64)&v87,
+                    (__int64)&v86,
+                    (__int64)&v85[4]);
                 }
                 goto LABEL_89;
               }
@@ -305,7 +302,7 @@ void __fastcall xxxVideoPortCalloutThread(PRKEVENT *a1)
             }
             else
             {
-              DCompositionForceRender(v79);
+              DCompositionForceRender(v76);
             }
           }
           else
@@ -316,8 +313,8 @@ LABEL_89:
           v1->Status = 0;
           goto LABEL_95;
         }
-        DefaultConnection = DirectComposition::CConnection::GetDefaultConnection(v77);
-        v85 = DefaultConnection;
+        DefaultConnection = DirectComposition::CConnection::GetDefaultConnection(v74);
+        v82 = DefaultConnection;
         if ( !DefaultConnection )
         {
           goto LABEL_95;
@@ -326,20 +323,20 @@ LABEL_89:
       }
       else
       {
-        v86 = DirectComposition::CConnection::GetDefaultConnection(v76);
-        v85 = v86;
-        if ( !v86 )
+        v83 = DirectComposition::CConnection::GetDefaultConnection(v73);
+        v82 = v83;
+        if ( !v83 )
         {
           goto LABEL_95;
         }
-        DirectComposition::CConnection::ReevaluateMPOCapabilities(v86);
+        DirectComposition::CConnection::ReevaluateMPOCapabilities(v83);
       }
-      DirectComposition::CConnection::Release(v85);
+      DirectComposition::CConnection::Release(v82);
       goto LABEL_95;
     }
     if ( (_DWORD)v23 == 13 )
     {
-      if ( (int)IsSetPointerSupported() >= 0 && (int)IszzzUpdateCursorImageSupported(v23, v25, v26, v75) >= 0 )
+      if ( (int)IsSetPointerSupported() >= 0 && (int)IszzzUpdateCursorImageSupported(v23, v25, v26, v72) >= 0 )
       {
         SetPointer(1u);
         zzzUpdateCursorImage();
@@ -356,51 +353,51 @@ LABEL_89:
       }
       if ( (_DWORD)v23 == 8 )
       {
-        v99[1] = 0LL;
-        v99[0] = 0LL;
+        v96[1] = 0LL;
+        v96[0] = 0LL;
         if ( (int)IsxxxSetCsrssThreadDesktopSupported(v23, 0LL, v26, v28) < 0
           || (v32 = *(_QWORD *)(W32GetUserGdiSessionState(v23) + 40), PsGetCurrentProcess(v34, v33, v35, v36) != v32)
           || *(_QWORD *)(W32GetUserSessionState(v23, v25) + 20328)
           && (v37 = W32GetUserSessionState(v23, v25),
-              (int)xxxSetCsrssThreadDesktop(*(_QWORD *)(v37 + 20328), (__int64)v99, v38, v39) >= 0) )
+              (int)xxxSetCsrssThreadDesktop(*(_QWORD *)(v37 + 20328), (__int64)v96, v38, v39) >= 0) )
         {
-          v88[0] = 1;
+          v85[0] = 1;
           do
           {
-            v88[1] = 0;
-            v88[2] = 0;
-            v88[3] = 0;
+            v85[1] = 0;
+            v85[2] = 0;
+            v85[3] = 0;
             v40 = W32GetUserSessionState(v23, v25);
             if ( (int)DrvProcessDxgkDisplayCallout(
                         *(struct tagDESKTOP **)(v40 + 20328),
-                        &v88[1],
-                        (bool *)&v88[2],
-                        (bool *)&v88[3],
-                        v88) < 0 )
+                        &v85[1],
+                        (bool *)&v85[2],
+                        (bool *)&v85[3],
+                        v85) < 0 )
             {
-              v88[0] = 0;
+              v85[0] = 0;
             }
             else
             {
-              if ( v88[1] )
+              if ( v85[1] )
               {
                 GreIncrementDisplaySettingsUniqueness(v23);
-                *(_DWORD *)&v88[4] = 0;
+                *(_DWORD *)&v85[4] = 0;
                 v43 = W32GetUserSessionState(v42, v41);
-                xxxResetDisplayDevice(*(_QWORD *)(v43 + 20328), (int *)&v88[4], 0LL);
+                xxxResetDisplayDevice(*(_QWORD *)(v43 + 20328), (struct _LUID *)&v85[4], 0LL);
               }
-              else if ( v88[2] )
+              else if ( v85[2] )
               {
                 v44 = W32GetUserSessionState(v23, v25);
                 CInputConfig::zzzOnDisplayStateChange(*(CInputConfig **)(v44 + 19824), v45);
               }
-              if ( v88[3] )
+              if ( v85[3] )
               {
                 PostWinlogonMessage(1027LL, 0LL);
               }
             }
           }
-          while ( !v88[0] );
+          while ( !v85[0] );
           v1->Status = 0;
           if ( !(unsigned int)Feature_ForceConnectionDetectionOnDcToAc__private_IsEnabledDeviceUsageNoInline()
             && (unsigned int)UserIsWddmConnectedSession(v47, v46, v48) )
@@ -412,7 +409,7 @@ LABEL_89:
             v50 = *(_QWORD *)(W32GetUserGdiSessionState(v23) + 40);
             if ( PsGetCurrentProcess(v52, v51, v53, v54) == v50 )
             {
-              xxxRestoreCsrssThreadDesktop((__int64)v99, v25, v26, v55);
+              xxxRestoreCsrssThreadDesktop((__int64)v96, v25, v26, v55);
             }
           }
         }
@@ -470,15 +467,15 @@ LABEL_57:
           {
             xxxUserResetDisplayDevice(v66, v65, v67, v68);
           }
-          v69 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v66, v65, v67, v68) + 48) + 2480LL);
+          v69 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v66) + 48) + 2480LL);
           if ( v69 )
           {
             if ( v69() >= 0 )
             {
-              v74 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v71, v70, v72, v73) + 48) + 2488LL);
-              if ( v74 )
+              v71 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v70) + 48) + 2488LL);
+              if ( v71 )
               {
-                v74();
+                v71();
               }
             }
           }
@@ -509,5 +506,5 @@ LABEL_98:
       (__int64)ExplicitScope);
   }
   KeSetEvent(a1[1], 1, 0);
-  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v100);
+  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v97);
 }

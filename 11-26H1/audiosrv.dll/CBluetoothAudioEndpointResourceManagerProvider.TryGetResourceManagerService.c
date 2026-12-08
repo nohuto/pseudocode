@@ -31,26 +31,24 @@ __int64 __fastcall CBluetoothAudioEndpointResourceManagerProvider::TryGetResourc
   unsigned int v14; // edi
   int v15; // eax
   unsigned int v16; // edi
-  _QWORD *v17; // rdi
-  __int64 *v18; // rcx
+  ULONG (__stdcall *v17)(IControlChangeNotify *); // rdi
+  HRESULT (__stdcall *QueryInterface)(IControlChangeNotify *, const IID *const, void **); // rcx
   bool v19; // zf
   __int64 v20; // rax
   int v21; // eax
   unsigned int v22; // edi
   int v23; // eax
   unsigned int v24; // edi
-  int v25[2]; // [rsp+20h] [rbp-88h] BYREF
-  __int128 Buf1; // [rsp+28h] [rbp-80h] BYREF
-  RTL_SRWLOCK *v27; // [rsp+38h] [rbp-70h] BYREF
-  struct _GUID v28; // [rsp+40h] [rbp-68h] BYREF
-  _BYTE v29[16]; // [rsp+50h] [rbp-58h] BYREF
+  struct IControlChangeNotifyVtbl v25; // [rsp+20h] [rbp-88h] BYREF
+  struct _GUID v26; // [rsp+40h] [rbp-68h] BYREF
+  _BYTE v27[16]; // [rsp+50h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
 
   *a4 = 0LL;
-  Buf1 = *(_OWORD *)((char *)a2 + 8252);
-  v28 = *(struct _GUID *)((char *)a2 + 8268);
-  if ( memcmp_0(&Buf1, &BLUETOOTH_AUDIO_RESOURCE_MANAGER, 0x10uLL)
-    && memcmp_0(&Buf1, &BLUETOOTHLE_AUDIO_RESOURCE_MANAGER, 0x10uLL) )
+  *(_OWORD *)&v25.AddRef = *(_OWORD *)((char *)a2 + 8252);
+  v26 = *(struct _GUID *)((char *)a2 + 8268);
+  if ( memcmp_0(&v25.AddRef, &BLUETOOTH_AUDIO_RESOURCE_MANAGER, 0x10uLL)
+    && memcmp_0(&v25.AddRef, &BLUETOOTHLE_AUDIO_RESOURCE_MANAGER, 0x10uLL) )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -60,36 +58,36 @@ __int64 __fastcall CBluetoothAudioEndpointResourceManagerProvider::TryGetResourc
     return 2147549183LL;
   }
   AcquireSRWLockExclusive(this + 3);
-  v27 = this + 3;
+  v25.OnNotify = (HRESULT (__stdcall *)(IControlChangeNotify *, DWORD, LPCGUID))&this[3];
   v9 = this + 4;
   for ( i = this[4].Ptr; i; i = (_QWORD *)*i )
   {
-    v11 = (_QWORD *)(*(__int64 (__fastcall **)(_QWORD, _BYTE *))(*(_QWORD *)i[1] + 56LL))(i[1], v29);
-    v12 = *v11 - *(_QWORD *)&v28.Data1;
-    if ( *v11 == *(_QWORD *)&v28.Data1 )
+    v11 = (_QWORD *)(*(__int64 (__fastcall **)(_QWORD, _BYTE *))(*(_QWORD *)i[1] + 56LL))(i[1], v27);
+    v12 = *v11 - *(_QWORD *)&v26.Data1;
+    if ( *v11 == *(_QWORD *)&v26.Data1 )
     {
-      v12 = v11[1] - *(_QWORD *)v28.Data4;
+      v12 = v11[1] - *(_QWORD *)v26.Data4;
     }
     if ( !v12 )
     {
       break;
     }
   }
-  *(_QWORD *)v25 = 0LL;
+  v25.QueryInterface = 0LL;
   if ( i )
   {
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)v25, i[1]);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(&v25, (struct IControlChangeNotify *)i[1]);
   }
   else
   {
-    if ( !memcmp_0(&Buf1, &BLUETOOTH_AUDIO_RESOURCE_MANAGER, 0x10uLL) )
+    if ( !memcmp_0(&v25.AddRef, &BLUETOOTH_AUDIO_RESOURCE_MANAGER, 0x10uLL) )
     {
-      *(_QWORD *)&Buf1 = (unsigned __int64)&this[1] & -(__int64)(this != 0LL);
-      *(_QWORD *)v25 = 0LL;
+      v25.AddRef = (ULONG (__stdcall *)(IControlChangeNotify *))((unsigned __int64)&this[1] & -(__int64)(this != 0LL));
+      v25.QueryInterface = 0LL;
       v13 = Microsoft::WRL::Details::MakeAndInitialize<CBtAudioResourceManager,IBtAudioResourceManager,_GUID &,IBluetoothResourceArbitrator *>(
-              v25,
-              &v28,
-              (struct IBluetoothResourceArbitrator **)&Buf1);
+              &v25,
+              &v26,
+              (struct IBluetoothResourceArbitrator **)&v25.AddRef);
       v14 = v13;
       if ( v13 < 0 )
       {
@@ -98,19 +96,19 @@ __int64 __fastcall CBluetoothAudioEndpointResourceManagerProvider::TryGetResourc
           75LL,
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\customaudioresourcemanagerprovider.cpp",
           (const char *)(unsigned int)v13);
-        wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v25);
-        wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v27);
+        wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v25);
+        wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>((RTL_SRWLOCK **)&v25.OnNotify);
         return v14;
       }
     }
-    else if ( !memcmp_0(&Buf1, &BLUETOOTHLE_AUDIO_RESOURCE_MANAGER, 0x10uLL) )
+    else if ( !memcmp_0(&v25.AddRef, &BLUETOOTHLE_AUDIO_RESOURCE_MANAGER, 0x10uLL) )
     {
-      *(_QWORD *)&Buf1 = (unsigned __int64)&this[1] & -(__int64)(this != 0LL);
-      *(_QWORD *)v25 = 0LL;
+      v25.AddRef = (ULONG (__stdcall *)(IControlChangeNotify *))((unsigned __int64)&this[1] & -(__int64)(this != 0LL));
+      v25.QueryInterface = 0LL;
       v15 = Microsoft::WRL::Details::MakeAndInitialize<CBtLeAudioResourceManager,IBtAudioResourceManager,_GUID &,IBluetoothResourceArbitrator *>(
-              v25,
-              &v28,
-              (struct IBluetoothResourceArbitrator **)&Buf1);
+              &v25,
+              &v26,
+              (struct IBluetoothResourceArbitrator **)&v25.AddRef);
       v16 = v15;
       if ( v15 < 0 )
       {
@@ -119,30 +117,32 @@ __int64 __fastcall CBluetoothAudioEndpointResourceManagerProvider::TryGetResourc
           79LL,
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\customaudioresourcemanagerprovider.cpp",
           (const char *)(unsigned int)v15);
-        wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v25);
-        wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v27);
+        wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v25);
+        wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>((RTL_SRWLOCK **)&v25.OnNotify);
         return v16;
       }
     }
-    Buf1 = (unsigned __int64)v9;
-    v17 = std::_Allocate<16,std::_Default_allocate_traits>(0x10uLL);
-    *((_QWORD *)&Buf1 + 1) = v17;
-    v18 = *(__int64 **)v25;
-    v17[1] = *(_QWORD *)v25;
-    if ( v18 )
+    *(_OWORD *)&v25.AddRef = (unsigned __int64)v9;
+    v17 = (ULONG (__stdcall *)(IControlChangeNotify *))std::_Allocate<16,std::_Default_allocate_traits>(0x10uLL);
+    v25.Release = v17;
+    QueryInterface = v25.QueryInterface;
+    *((_QWORD *)v17 + 1) = v25.QueryInterface;
+    if ( QueryInterface )
     {
-      (*(void (__fastcall **)(__int64 *))(*v18 + 8))(v18);
+      (*(void (__fastcall **)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **)))(*(_QWORD *)QueryInterface + 8LL))(QueryInterface);
     }
-    *v17 = v9->Ptr;
-    *((_QWORD *)&Buf1 + 1) = 0LL;
+    *(RTL_SRWLOCK *)v17 = (RTL_SRWLOCK)v9->Ptr;
+    v25.Release = 0LL;
     v9->Ptr = v17;
-    std::_Alloc_construct_ptr<std::allocator<std::_Flist_node<wil::com_ptr_t<CPBMStreamClassVolumeGainStage,wil::err_returncode_policy>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_Flist_node<wil::com_ptr_t<CPBMStreamClassVolumeGainStage,wil::err_returncode_policy>,void *>>>((__int64)&Buf1);
+    std::_Alloc_construct_ptr<std::allocator<std::_Flist_node<wil::com_ptr_t<CPBMStreamClassVolumeGainStage,wil::err_returncode_policy>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_Flist_node<wil::com_ptr_t<CPBMStreamClassVolumeGainStage,wil::err_returncode_policy>,void *>>>((__int64)&v25.AddRef);
   }
   v19 = (*(unsigned int (__fastcall **)(struct CEndpointCharacteristics *))(*(_QWORD *)a2 + 56LL))(a2) == 0;
-  v20 = **(_QWORD **)v25;
+  v20 = *(_QWORD *)v25.QueryInterface;
   if ( v19 )
   {
-    v21 = (*(__int64 (__fastcall **)(_QWORD, struct CEndpointCharacteristics *))(v20 + 64))(*(_QWORD *)v25, a2);
+    v21 = (*(__int64 (__fastcall **)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **), struct CEndpointCharacteristics *))(v20 + 64))(
+            v25.QueryInterface,
+            a2);
     v22 = v21;
     if ( v21 < 0 )
     {
@@ -151,14 +151,16 @@ __int64 __fastcall CBluetoothAudioEndpointResourceManagerProvider::TryGetResourc
         91LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\customaudioresourcemanagerprovider.cpp",
         (const char *)(unsigned int)v21);
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v25);
-      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v27);
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v25);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>((RTL_SRWLOCK **)&v25.OnNotify);
       return v22;
     }
   }
   else
   {
-    v23 = (*(__int64 (__fastcall **)(_QWORD, struct CEndpointCharacteristics *))(v20 + 72))(*(_QWORD *)v25, a2);
+    v23 = (*(__int64 (__fastcall **)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **), struct CEndpointCharacteristics *))(v20 + 72))(
+            v25.QueryInterface,
+            a2);
     v24 = v23;
     if ( v23 < 0 )
     {
@@ -167,13 +169,16 @@ __int64 __fastcall CBluetoothAudioEndpointResourceManagerProvider::TryGetResourc
         95LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\customaudioresourcemanagerprovider.cpp",
         (const char *)(unsigned int)v23);
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v25);
-      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v27);
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v25);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>((RTL_SRWLOCK **)&v25.OnNotify);
       return v24;
     }
   }
-  (***(void (__fastcall ****)(_QWORD, const struct _GUID *, void **))v25)(*(_QWORD *)v25, a3, a4);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v25);
-  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v27);
+  (**(void (__fastcall ***)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **), const struct _GUID *, void **))v25.QueryInterface)(
+    v25.QueryInterface,
+    a3,
+    a4);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v25);
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>((RTL_SRWLOCK **)&v25.OnNotify);
   return 0LL;
 }

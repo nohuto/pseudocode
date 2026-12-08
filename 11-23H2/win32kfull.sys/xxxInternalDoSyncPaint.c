@@ -61,8 +61,8 @@ void __fastcall xxxInternalDoSyncPaint(HWND a1, unsigned int a2)
   char *v41; // r14
   __int64 i; // rdi
   __int64 v43; // rsi
-  __int64 *v44; // r15
-  __int64 v45; // rdi
+  HWND *v44; // r15
+  HWND v45; // rdi
   __int64 v46; // rcx
   __int64 v47; // rdx
   __int64 v48; // rcx
@@ -276,8 +276,8 @@ LABEL_38:
         PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
         if ( (unsigned __int64)(unsigned __int16)i < *(_QWORD *)(gpsi + 8LL) )
         {
-          v43 = *((_QWORD *)&gSharedInfo + 1) + *((_DWORD *)&gSharedInfo + 4) * (unsigned int)(unsigned __int16)i;
-          v44 = (__int64 *)HMPkheFromPhe(v43);
+          v43 = gSharedInfo[1] + LODWORD(gSharedInfo[2]) * (unsigned int)(unsigned __int16)i;
+          v44 = (HWND *)HMPkheFromPhe(v43);
           LOWORD(i) = WORD1(i) & 0x7FFF;
           if ( ((WORD1(i) & 0x7FFF) == *(_WORD *)(v43 + 26)
              || (_WORD)i == 0x7FFF
@@ -288,9 +288,9 @@ LABEL_38:
             v45 = *v44;
             if ( *v44 )
             {
-              if ( (*(_BYTE *)(*(_QWORD *)(v45 + 40) + 31LL) & 0x40) == 0 || gptiCurrent == *(_QWORD *)(v45 + 16) )
+              if ( (*(_BYTE *)(*((_QWORD *)v45 + 5) + 31LL) & 0x40) == 0 || gptiCurrent == *((_QWORD *)v45 + 2) )
               {
-                v46 = *v44;
+                v46 = (__int64)*v44;
                 *(_QWORD *)&v53 = *(_QWORD *)(gptiCurrent + 424LL);
                 *(_QWORD *)(gptiCurrent + 424LL) = &v53;
                 *((_QWORD *)&v53 + 1) = v45;

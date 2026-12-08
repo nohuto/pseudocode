@@ -131,7 +131,7 @@ __int64 __fastcall _ActivateApplicationForLaunchHelperWithWindowFactory(
     goto LABEL_14;
   }
   punkSite = 0LL;
-  v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punkSite);
+  v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punkSite);
   Site = IUnknown_GetSite(a1, &GUID_00000000_0000_0000_c000_000000000046, (void **)v20);
   v16 = Site;
   if ( Site < 0 )

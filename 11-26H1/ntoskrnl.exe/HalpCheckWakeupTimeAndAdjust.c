@@ -37,7 +37,7 @@ char HalpCheckWakeupTimeAndAdjust()
         if ( v6 <= v5 + 300000000 )
         {
           v5 += 300000000LL;
-          RtlpTimeToTimeFields(&v5, &v3);
+          RtlpTimeToTimeFields(&v5, (PTIME_FIELDS)&v3);
           xmmword_140F89442 = v3;
           HalpSetWakeAlarm(v1, (unsigned __int8 *)&v3);
           LOBYTE(v0) = 0;

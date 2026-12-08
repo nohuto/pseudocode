@@ -10,16 +10,16 @@
 
 __int64 __fastcall MiCleanWorkingSet(__int64 a1)
 {
-  __int64 v1; // rsi
+  _MMSUPPORT_FULL *v1; // rsi
   unsigned __int8 v3; // di
-  __int64 v4; // rbx
+  unsigned __int64 MinimumWorkingSetSize; // rbx
 
-  v1 = a1 + 1024;
-  v3 = MiLockWorkingSetExclusive(a1 + 1024);
-  *(_BYTE *)(v1 + 187) = HIBYTE(*(_DWORD *)(v1 + 184)) | 1;
+  v1 = (_MMSUPPORT_FULL *)(a1 + 1024);
+  v3 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)(a1 + 1024));
+  v1->Instance.Flags.u2 = HIBYTE(v1->Instance.Flags.EntireFlags) | 1;
   --*(_QWORD *)(a1 + 648);
-  MiDrainSystemAccessLog(v1);
-  v4 = *(_QWORD *)(v1 + 112);
+  MiDrainSystemAccessLog((__int64)v1);
+  MinimumWorkingSetSize = v1->Instance.MinimumWorkingSetSize;
   MiUnlockWorkingSetExclusive(v1, v3);
-  return v4 - 4;
+  return MinimumWorkingSetSize - 4;
 }

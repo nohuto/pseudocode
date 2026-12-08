@@ -25,7 +25,7 @@ __int64 __fastcall W32kCddLineToApiExt(
 
   v10 = a4;
   v14 = 0;
-  v15 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 512LL);
+  v15 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2) + 24) + 512LL);
   if ( v15 && v15() >= 0 )
   {
     return (unsigned int)W32kCddLineTo(

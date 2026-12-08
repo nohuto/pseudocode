@@ -14,7 +14,7 @@ _QWORD *__fastcall CPolicyConfig::LockEndpointForUse(CEndpointStoreCache *a1, _Q
   int EndpointStore; // eax
   __int64 v5; // rcx
   struct CEndpointStore *v6; // rbx
-  struct CEndpointStore *v7; // rcx
+  _RTL_CRITICAL_SECTION *v7; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   struct CEndpointStore *v10; // [rsp+48h] [rbp+20h] BYREF
 
@@ -27,7 +27,7 @@ _QWORD *__fastcall CPolicyConfig::LockEndpointForUse(CEndpointStoreCache *a1, _Q
       3274LL,
       (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\policyconfig.cpp",
       (const char *)(unsigned int)EndpointStore);
-    v7 = v10;
+    v7 = (_RTL_CRITICAL_SECTION *)v10;
     *a2 = 0LL;
     if ( !v7 )
     {
@@ -41,8 +41,8 @@ _QWORD *__fastcall CPolicyConfig::LockEndpointForUse(CEndpointStoreCache *a1, _Q
       v5,
       (__int64)a2,
       *((_QWORD *)v10 + 13));
-    v7 = v6;
+    v7 = (_RTL_CRITICAL_SECTION *)v6;
   }
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v7);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v7);
   return a2;
 }

@@ -16,7 +16,7 @@
 
 void __fastcall HampHostDepDestroy(struct _HAM_HOST_DEPENDENCY *a1)
 {
-  _QWORD *v2; // rcx
+  _LIST_ENTRY *v2; // rcx
   struct _RM_HAM_ACTIVITY_HOST *v3; // rcx
   struct _RM_HAM_ACTIVITY_HOST *v4; // rcx
 

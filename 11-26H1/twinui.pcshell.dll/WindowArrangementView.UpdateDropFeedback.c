@@ -188,7 +188,7 @@ LABEL_47:
     v55 = 0LL;
     v24 = v48;
     v25 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v48 + 32LL);
-    v26 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v55);
+    v26 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v55);
     if ( v25(v24, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v26) >= 0 )
     {
       v61 = 0LL;

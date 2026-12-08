@@ -30,7 +30,7 @@ __int64 __fastcall WindowWrapperBase::TryBack(__int64 a1, __int64 a2)
     if ( (*(unsigned __int8 (**)(void))(*(_QWORD *)(a1 - 8) + 128LL))() )
     {
       v5 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v9,
+                         (struct tagRECT *)v9,
                          (__int64)&v11,
                          v2);
       CurrentThreadId = GetCurrentThreadId();

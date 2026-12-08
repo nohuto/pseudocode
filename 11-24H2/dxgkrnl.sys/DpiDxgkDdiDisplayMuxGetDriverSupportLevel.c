@@ -27,7 +27,7 @@ __int64 __fastcall DpiDxgkDdiDisplayMuxGetDriverSupportLevel(__int64 a1, _DWORD 
   {
     McTemplateK0pqq_EtwWriteTransfer(a1, &EventEnterDdiDisplayMuxGetDriverSupportLevel, a3, *(_QWORD *)(a1 + 48), 0, 0);
   }
-  v5 = (*(__int64 (__fastcall **)(_QWORD, int *))(a1 + 5936))(*(_QWORD *)(a1 + 48), &v16);
+  v5 = (*(__int64 (__fastcall **)(_QWORD, int *, __int64))(a1 + 5936))(*(_QWORD *)(a1 + 48), &v16, a3);
   v9 = v5;
   if ( bTracingEnabled )
   {

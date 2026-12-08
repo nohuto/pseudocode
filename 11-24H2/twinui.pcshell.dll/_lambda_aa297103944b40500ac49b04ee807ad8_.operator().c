@@ -43,7 +43,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
         struct IUnknown *a2)
 {
   unsigned int v4; // esi
-  struct IUnknown v5; // rdi
+  IUnknownVtbl *lpVtbl; // rdi
   __int64 (__fastcall *v6)(IUnknownVtbl *, void **); // rbx
   void **v7; // rax
   signed int v8; // eax
@@ -78,7 +78,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
   volatile signed __int32 *v37; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v38; // [rsp+40h] [rbp-C0h] BYREF
   const wchar_t *v39; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v40; // [rsp+50h] [rbp-B0h] BYREF
+  struct IUnknown v40; // [rsp+50h] [rbp-B0h] BYREF
   __int128 v41; // [rsp+58h] [rbp-A8h]
   __int64 v42; // [rsp+68h] [rbp-98h]
   __int64 *v43; // [rsp+70h] [rbp-90h] BYREF
@@ -109,12 +109,12 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
   v38 = 0LL;
   v4 = 1;
   v64 = 1;
-  v5.lpVtbl = a2->lpVtbl;
+  lpVtbl = a2->lpVtbl;
   LODWORD(v44) = 0;
   v45 = 0LL;
-  v6 = (__int64 (__fastcall *)(IUnknownVtbl *, void **))*((_QWORD *)v5.lpVtbl->QueryInterface + 8);
+  v6 = (__int64 (__fastcall *)(IUnknownVtbl *, void **))*((_QWORD *)lpVtbl->QueryInterface + 8);
   v7 = winrt::put_abi((winrt *)&v38, a2);
-  v8 = v6(v5.lpVtbl, v7);
+  v8 = v6(lpVtbl, v7);
   winrt::check_hresult((signed int *)&v65, v8, (unsigned int *)&v44);
   v9 = 0;
   LODWORD(v62) = 0;
@@ -191,7 +191,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
         &v43);
     }
     v64 = v19 | 8;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)*a1 + 50, &v40);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)*a1 + 50, &v40);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v40);
     v20 = (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))((char *)*a1 + 400);
     v48 = 0LL;

@@ -8,29 +8,29 @@
  *     TxfLookupNextIsoName
  */
 
-__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, UNICODE_STRING *a3, __int64 a4)
 {
   const void *v7; // rdi
   __int16 *v8; // rax
   __int64 v9; // rsi
   unsigned int v10; // ebx
   __int16 v11; // ax
-  __int64 v12; // rax
+  WCHAR *v12; // rax
   __int64 v13; // rcx
   __int16 *v14; // rax
   __int16 v15; // dx
-  unsigned __int16 v16; // cx
-  __int16 v17; // ax
+  __int64 v16; // rcx
+  __int64 v17; // rax
   bool v18; // zf
   PVOID v20; // [rsp+30h] [rbp-48h] BYREF
   __int64 v21; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v22; // [rsp+40h] [rbp-38h]
+  PWCH Buffer; // [rsp+40h] [rbp-38h]
   __int16 *v23; // [rsp+80h] [rbp+8h] BYREF
   __int64 v24; // [rsp+88h] [rbp+10h]
 
   v24 = a2;
   v21 = 0LL;
-  LODWORD(v22) = 0;
+  LODWORD(Buffer) = 0;
   v7 = 0LL;
   v23 = 0LL;
   v20 = 0LL;
@@ -40,8 +40,8 @@ __int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   }
   ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a2 + 512) + 64LL) + 136LL), 1u);
   LOWORD(v21) = 0;
-  WORD1(v21) = (unsigned __int8)(*(_WORD *)a3 >> 1);
-  v22 = *(_QWORD *)(a3 + 8);
+  WORD1(v21) = (unsigned __int8)(a3->Length >> 1);
+  Buffer = a3->Buffer;
   v8 = TxfLookupIsoName(*(_QWORD *)(a2 + 512), &v21, 0, 0LL, &v23);
   if ( v8 )
   {
@@ -72,12 +72,12 @@ LABEL_29:
           {
             if ( v11 == 1 )
             {
-              v12 = v9 + 16;
+              v12 = (WCHAR *)(v9 + 16);
             }
             else
             {
               v18 = v11 == 2;
-              v12 = v9 + 102;
+              v12 = (WCHAR *)(v9 + 102);
               if ( !v18 )
               {
                 v12 = 0LL;
@@ -86,9 +86,9 @@ LABEL_29:
           }
           else
           {
-            v12 = *(_QWORD *)(v9 + 8);
+            v12 = *(WCHAR **)(v9 + 8);
           }
-          v22 = v12;
+          Buffer = v12;
           while ( 1 )
           {
             v13 = *(_QWORD *)(a2 + 512);
@@ -103,16 +103,16 @@ LABEL_29:
               goto LABEL_29;
             }
           }
-          v16 = 2 * *(unsigned __int8 *)(v9 + 2);
+          v16 = (unsigned __int16)(2 * *(unsigned __int8 *)(v9 + 2));
           *(_WORD *)a4 = v16;
           v17 = *(_WORD *)v9 & 3;
-          if ( v17 )
+          if ( (_WORD)v17 )
           {
-            if ( v17 == 1 )
+            if ( (_WORD)v17 == 1 )
             {
               v7 = (const void *)(v9 + 16);
             }
-            else if ( v17 == 2 )
+            else if ( (_WORD)v17 == 2 )
             {
               v7 = (const void *)(v9 + 102);
             }
@@ -121,7 +121,7 @@ LABEL_29:
           {
             v7 = *(const void **)(v9 + 8);
           }
-          memmove(*(void **)(a4 + 8), v7, v16);
+          memmove(*(void **)(a4 + 8), v7, (unsigned __int16)v16);
         }
       }
     }

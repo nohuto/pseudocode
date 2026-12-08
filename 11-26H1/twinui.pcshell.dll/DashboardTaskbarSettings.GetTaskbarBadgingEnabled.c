@@ -19,9 +19,9 @@ char __fastcall DashboardTaskbarSettings::GetTaskbarBadgingEnabled(DashboardTask
   char v2; // bl
   _QWORD v4[4]; // [rsp+20h] [rbp-20h] BYREF
   struct IUnknown v5; // [rsp+50h] [rbp+10h] BYREF
-  void (__fastcall *v6)(__int64, __int64 *); // [rsp+58h] [rbp+18h] BYREF
+  struct IUnknown *(__fastcall *v6)(struct IUnknown *, __int64 *); // [rsp+58h] [rbp+18h] BYREF
 
-  v6 = (void (__fastcall *)(__int64, __int64 *))&qword_180931D48;
+  v6 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_180931D48;
   _InterlockedIncrement64(&qword_180931D48);
   if ( winrt::impl::factory_cache_entry_v<winrt::SystemSettings::Desktop::Taskbar::DesktopTaskbarBadgingSetting,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -33,11 +33,11 @@ char __fastcall DashboardTaskbarSettings::GetTaskbarBadgingEnabled(DashboardTask
   else
   {
     _InterlockedDecrement64(&qword_180931D48);
-    v6 = (void (__fastcall *)(__int64, __int64 *))_lambda_ad8d6bf895fdeda767c5ede3379139c0_::_lambda_invoker_cdecl_;
+    v6 = _lambda_ad8d6bf895fdeda767c5ede3379139c0_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::SystemSettings::Desktop::Taskbar::DesktopTaskbarBadgingSetting,winrt::Windows::Foundation::IActivationFactory>::call<winrt::SystemSettings::Desktop::Taskbar::DesktopTaskbarBadgingSetting (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       (void (__fastcall ***)(_QWORD, __int64 *, __int64 **))this,
       (__int64)&v5,
-      &v6);
+      (void (__fastcall **)(__int64, __int64 *))&v6);
   }
   winrt::param::hstring::hstring((winrt::param::hstring *)v4, L"Value");
   Value = winrt::impl::consume_SystemSettings_DataModel_ISettingItem<winrt::SystemSettings::Desktop::Taskbar::DesktopTaskbarBadgingSetting>::GetValue(

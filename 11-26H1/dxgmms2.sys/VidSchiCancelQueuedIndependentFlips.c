@@ -51,7 +51,7 @@ void __fastcall VidSchiCancelQueuedIndependentFlips(
   int v41; // r10d
   unsigned int *v42; // rax
   int v43; // ecx
-  unsigned int v44; // [rsp+30h] [rbp-30h]
+  int v44; // [rsp+30h] [rbp-30h]
   _KEVENT *v45; // [rsp+40h] [rbp-20h] BYREF
   __int64 v46; // [rsp+48h] [rbp-18h] BYREF
   __int64 *v47; // [rsp+50h] [rbp-10h]

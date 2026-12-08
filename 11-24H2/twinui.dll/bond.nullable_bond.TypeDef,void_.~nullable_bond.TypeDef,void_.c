@@ -13,9 +13,9 @@
 
 void __fastcall bond::nullable<bond::TypeDef,void>::~nullable<bond::TypeDef,void>(void **a1)
 {
-  bond::TypeDef *v2; // rcx
+  void **v2; // rcx
 
-  v2 = (bond::TypeDef *)*a1;
+  v2 = (void **)*a1;
   if ( v2 )
   {
     bond::TypeDef::~TypeDef(v2);

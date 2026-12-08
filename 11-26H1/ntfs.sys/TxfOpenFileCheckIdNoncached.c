@@ -33,16 +33,15 @@ __int64 __fastcall TxfOpenFileCheckIdNoncached(
   int Object; // [rsp+20h] [rbp-B8h]
   int HandleInformation; // [rsp+28h] [rbp-B0h]
   int HandleInformationa; // [rsp+28h] [rbp-B0h]
-  int v21[2]; // [rsp+50h] [rbp-88h] BYREF
-  __int64 v22; // [rsp+58h] [rbp-80h]
-  __int64 v23; // [rsp+60h] [rbp-78h]
-  __int128 v24; // [rsp+68h] [rbp-70h] BYREF
-  WCHAR v25[16]; // [rsp+78h] [rbp-60h] BYREF
+  CLFS_WRITE_ENTRY v21; // [rsp+50h] [rbp-88h] BYREF
+  __int64 v22; // [rsp+60h] [rbp-78h]
+  __int128 v23; // [rsp+68h] [rbp-70h] BYREF
+  WCHAR v24[16]; // [rsp+78h] [rbp-60h] BYREF
 
-  v23 = a1;
-  v22 = a2;
-  v24 = 0LL;
-  *(_QWORD *)v21 = 0LL;
+  v22 = a1;
+  *(_QWORD *)&v21.ByteLength = a2;
+  v23 = 0LL;
+  v21.Buffer = 0LL;
   v10 = *(_WORD *)(a4 + 8);
   v11 = 2 * v10;
   if ( 2 * v10 )
@@ -57,20 +56,20 @@ __int64 __fastcall TxfOpenFileCheckIdNoncached(
   {
     if ( v10 )
     {
-      TxfOpenFileCheckId(a1, a2, 0, (unsigned int)&v24, 0LL, 2, a5, 0LL, (__int64)v21, 0LL);
-      v13 = TxfOpenByNameInParentWithHandle(a1, a2, *(void **)v21, v12, v11 >> 1, HandleInformationa, a6, a7);
+      TxfOpenFileCheckId(a1, (PRTL_AVL_TABLE *)a2, 0LL, (unsigned __int64 *)&v23, 0LL, 2, a5, 0LL, &v21, 0LL);
+      v13 = TxfOpenByNameInParentWithHandle(a1, a2, v21.Buffer, v12, v11 >> 1, HandleInformationa, a6, a7);
     }
     else
     {
-      v16 = TxfConvertTxfFileIdToMungedName((__int64 *)a4, (__int64)v25);
-      v13 = TxfOpenByNameInTxfSubdir(a1, *(_QWORD *)(a2 + 208), v25, v16, Object, HandleInformation, a6, a7);
+      v16 = TxfConvertTxfFileIdToMungedName((__int64 *)a4, (__int64)v24);
+      v13 = TxfOpenByNameInTxfSubdir(a1, *(_QWORD *)(a2 + 208), v24, v16, Object, HandleInformation, a6, a7);
     }
     v14 = v13;
   }
   else
   {
     NtfsAcquireSharedFcb(
-      a1,
+      (GUID *)a1,
       *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 208) + 96LL) + 184LL),
       *(_QWORD *)(*(_QWORD *)(a2 + 208) + 96LL),
       0);
@@ -82,7 +81,7 @@ __int64 __fastcall TxfOpenFileCheckIdNoncached(
   if ( v14 >= 0 )
   {
     v17 = *(_QWORD *)(*((_QWORD *)*a7 + 3) + 184LL);
-    NtfsAcquireSharedFcb(a1, v17, 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, v17, 0LL, 0);
     if ( (*(_DWORD *)(v17 + 4) & 0x40000) == 0 || *(_QWORD *)(v17 + 312) != *(_QWORD *)a4 )
     {
       if ( NtfsStatusDebugFlags )

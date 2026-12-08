@@ -37,13 +37,13 @@ __int64 __fastcall AccountActionsUI::Create(
     memset(v18, 0, 24);
     v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)v18,
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             11452LL);
     if ( v13 >= 0 )
     {
       a8 = 0LL;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&a8);
-      if ( (int)CreateSettingsPopup(v18[0], a3, (__int64 *)&a8) >= 0 )
+      if ( (int)CreateSettingsPopup(v18[0], a3, (_EVENT_DATA_DESCRIPTOR *)&a8) >= 0 )
       {
         v14 = (AccountActionsUI *)DirectUI::HAllocAndZero((DirectUI *)0x160);
         v15 = (__int64)v14;

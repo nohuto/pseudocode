@@ -16,22 +16,22 @@
  *     RtlNumberOfSetBits
  */
 
-__int64 __fastcall PspQueryRateControlHistory(__int64 a1, int a2, char a3, _DWORD *a4, int a5)
+__int64 __fastcall PspQueryRateControlHistory(PEJOB a1, int a2, char a3, _DWORD *a4, int a5)
 {
   __int64 result; // rax
   char v7; // r12
-  __int64 *v10; // rcx
-  __int64 v11; // rdi
+  _JOB_RATE_CONTROL_HEADER **p_CpuRateControl; // rcx
+  _JOB_RATE_CONTROL_HEADER *p_IoRateControlHeader; // rdi
   unsigned int v12; // ecx
   unsigned int v13; // esi
   __int64 v14; // r15
   int v15; // ebx
   int v16; // eax
   unsigned int v17; // eax
-  void *v18; // rcx
+  unsigned __int8 *BitMapBuffer; // rcx
   unsigned int v19; // r13d
   unsigned int v20; // ebx
-  __int64 *v21; // rdx
+  _QWORD *v21; // rdx
   unsigned int v23; // [rsp+24h] [rbp-4Ch] BYREF
   ULONG TargetBit; // [rsp+28h] [rbp-48h] BYREF
   __int64 v25; // [rsp+30h] [rbp-40h] BYREF
@@ -51,25 +51,25 @@ __int64 __fastcall PspQueryRateControlHistory(__int64 a1, int a2, char a3, _DWOR
   v28 = 0LL;
   if ( a5 == 1 )
   {
-    v11 = a1 + 1576;
+    p_IoRateControlHeader = &a1->IoRateControlHeader;
   }
   else
   {
-    result = a1 + 1528;
-    v10 = (__int64 *)(a1 + 1224);
+    result = (__int64)&a1->NetRateControl;
+    p_CpuRateControl = (_JOB_RATE_CONTROL_HEADER **)&a1->CpuRateControl;
     if ( !a5 )
     {
-      v10 = (__int64 *)result;
+      p_CpuRateControl = (_JOB_RATE_CONTROL_HEADER **)result;
     }
-    v11 = *v10;
+    p_IoRateControlHeader = *p_CpuRateControl;
   }
-  if ( v11 )
+  if ( p_IoRateControlHeader )
   {
     if ( a5 )
     {
       if ( a5 == 1 )
       {
-        result = PspJobIoRateQueryHistory(a1, &v25, &v23, &TargetBit);
+        result = PspJobIoRateQueryHistory((__int64)a1, &v25, &v23, &TargetBit);
         if ( (int)result < 0 )
         {
           return result;
@@ -77,7 +77,7 @@ __int64 __fastcall PspQueryRateControlHistory(__int64 a1, int a2, char a3, _DWOR
       }
       else
       {
-        KeQuerySchedulingGroupHistory(v11 + 128, &v25, &v23, &TargetBit);
+        KeQuerySchedulingGroupHistory((__int64)&p_IoRateControlHeader[3].OverQuotaHistory, &v25, &v23, &TargetBit);
       }
       v12 = v23;
       v13 = TargetBit;
@@ -86,7 +86,7 @@ __int64 __fastcall PspQueryRateControlHistory(__int64 a1, int a2, char a3, _DWOR
     else
     {
       DWORD2(v27) = 1;
-      *(_QWORD *)&v27 = *(_QWORD *)(v11 + 56);
+      *(_QWORD *)&v27 = p_IoRateControlHeader[1].OverQuotaHistory.Buffer;
       result = PspNetRateControlDispatch((__int64)&v27);
       if ( (int)result < 0 )
       {
@@ -113,39 +113,39 @@ __int64 __fastcall PspQueryRateControlHistory(__int64 a1, int a2, char a3, _DWOR
       v16 = 60000;
     }
     v17 = (v12 + v16 - 1) / v12;
-    v18 = *(void **)(v11 + 24);
+    BitMapBuffer = p_IoRateControlHeader->BitMapBuffer;
     v19 = v17;
     v20 = (v17 + 7) >> 3;
     if ( v20 < 8 )
     {
       v20 = 8;
     }
-    if ( *(_QWORD *)(v11 + 24) && *(_QWORD *)(v11 + 32) < (unsigned __int64)v20 )
+    if ( p_IoRateControlHeader->BitMapBuffer && p_IoRateControlHeader->BitMapBufferSize < v20 )
     {
-      ExFreePoolWithTag(v18, 'bJsP');
-      *(_QWORD *)(v11 + 24) = 0LL;
-      *(_QWORD *)(v11 + 32) = 0LL;
+      ExFreePoolWithTag(BitMapBuffer, 'bJsP');
+      p_IoRateControlHeader->BitMapBuffer = 0LL;
+      p_IoRateControlHeader->BitMapBufferSize = 0LL;
     }
-    else if ( v18 )
+    else if ( BitMapBuffer )
     {
       if ( v13 >= 8 * v20 )
       {
-        memset(v18, 0, v20);
+        memset(BitMapBuffer, 0, v20);
       }
       else if ( v13 )
       {
-        RtlCopyBitMap((PRTL_BITMAP)(v11 + 8), (PRTL_BITMAP)(v11 + 8), v13);
-        RtlClearBits((PRTL_BITMAP)(v11 + 8), 0, v13);
+        RtlCopyBitMap(&p_IoRateControlHeader->OverQuotaHistory, &p_IoRateControlHeader->OverQuotaHistory, v13);
+        RtlClearBits(&p_IoRateControlHeader->OverQuotaHistory, 0, v13);
       }
 LABEL_25:
-      v21 = *(__int64 **)(v11 + 24);
+      v21 = p_IoRateControlHeader->BitMapBuffer;
       BitMapHeader.SizeOfBitMap = v19;
       if ( v13 > 0x40 )
       {
         LOBYTE(v13) = 64;
       }
       *v21 = v14 & ((1LL << v13) - 1) | *v21 & ~((1LL << v13) - 1);
-      BitMapHeader.Buffer = *(unsigned int **)(v11 + 24);
+      BitMapHeader.Buffer = (unsigned int *)p_IoRateControlHeader->BitMapBuffer;
       result = 100 * RtlNumberOfSetBits(&BitMapHeader) / v19;
       if ( (unsigned int)result >= 0x3C )
       {
@@ -161,19 +161,19 @@ LABEL_25:
       }
       if ( v7 )
       {
-        return (__int64)memset(*(void **)(v11 + 24), 0, *(_QWORD *)(v11 + 32));
+        return (__int64)memset(p_IoRateControlHeader->BitMapBuffer, 0, p_IoRateControlHeader->BitMapBufferSize);
       }
       return result;
     }
     result = (__int64)ExAllocatePool2(POOL_FLAG_PAGED, v20, 'bJsP');
-    *(_QWORD *)(v11 + 24) = result;
+    p_IoRateControlHeader->BitMapBuffer = (unsigned __int8 *)result;
     if ( !result )
     {
       return result;
     }
-    *(_QWORD *)(v11 + 16) = result;
-    *(_DWORD *)(v11 + 8) = 8 * v20;
-    *(_QWORD *)(v11 + 32) = v20;
+    p_IoRateControlHeader->OverQuotaHistory.Buffer = (unsigned int *)result;
+    p_IoRateControlHeader->OverQuotaHistory.SizeOfBitMap = 8 * v20;
+    p_IoRateControlHeader->BitMapBufferSize = v20;
     v7 = a3;
     goto LABEL_25;
   }

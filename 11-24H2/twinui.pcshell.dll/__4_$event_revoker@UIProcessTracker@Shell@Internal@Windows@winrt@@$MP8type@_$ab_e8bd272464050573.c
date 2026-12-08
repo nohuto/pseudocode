@@ -12,28 +12,28 @@ __int64 *__fastcall __4__event_revoker_UIProcessTracker_Shell_Internal_Windows_w
         __int64 *a1,
         __int64 *a2)
 {
-  __int64 v2; // r8
+  IUnknownVtbl *v2; // r8
   __int64 v4; // rax
   __int64 v5; // rax
-  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  RTL_SRWLOCK v7; // [rsp+20h] [rbp-18h] BYREF
   __int64 v8; // [rsp+28h] [rbp-10h]
-  __int64 v9; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *a2;
+  v2 = (IUnknownVtbl *)*a2;
   *a2 = 0LL;
   v4 = a2[1];
-  v7 = 0LL;
+  v7.Ptr = 0LL;
   v8 = v4;
-  v9 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v7, a1);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v9);
-  if ( v9 )
+  v9.lpVtbl = v2;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v7, (struct IUnknown *)a1);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v9);
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
   }
   v5 = v8;
   v8 = a1[1];
   a1[1] = v5;
-  __1__event_revoker_UIProcessTracker_Shell_Internal_Windows_winrt___MP8type___abi_UIProcessTracker_Shell_Internal_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFA_AA_impl_winrt__QEAA_XZ(&v7);
+  __1__event_revoker_UIProcessTracker_Shell_Internal_Windows_winrt___MP8type___abi_UIProcessTracker_Shell_Internal_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFA_AA_impl_winrt__QEAA_XZ((__int64 *)&v7);
   return a1;
 }

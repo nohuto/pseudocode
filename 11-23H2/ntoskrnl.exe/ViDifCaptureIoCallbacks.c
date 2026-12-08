@@ -7,14 +7,14 @@
  *     ViDifFindIoCallbackContext
  */
 
-char **__fastcall ViDifCaptureIoCallbacks(_QWORD *a1)
+char **__fastcall ViDifCaptureIoCallbacks(struct _DRIVER_OBJECT *a1)
 {
-  __int64 v1; // r9
+  PDRIVER_EXTENSION DriverExtension; // r9
   _QWORD *v3; // r8
   char **IoCallbackContext; // rax
   __int64 v5; // rdx
   __int64 v6; // r8
-  void *v7; // rax
+  __int64 (__fastcall *v7)(__int64, IRP *); // rax
   char **v8; // rax
   __int64 v9; // rdx
   __int64 v10; // r8
@@ -23,22 +23,22 @@ char **__fastcall ViDifCaptureIoCallbacks(_QWORD *a1)
   __int64 v13; // rdx
   __int64 v14; // r8
   __int64 v15; // r9
-  void ***v16; // r10
+  char ***v16; // r10
   __int64 v17; // r8
-  void **v18; // r9
+  __int64 (__fastcall **v18)(__int64, IRP *); // r9
   __int64 v19; // r11
-  void *v20; // rcx
+  __int64 (__fastcall *v20)(__int64, IRP *); // rcx
   __int64 v21; // r11
-  signed __int64 v22; // r10
-  _QWORD *v23; // rax
+  char *v22; // r10
+  __int64 (__fastcall **v23)(__int64, IRP *); // rax
   __int64 v24; // r8
-  void *v25; // rcx
-  void *v26; // rax
-  char ****v27; // r8
-  char ***v28; // rdx
+  __int64 (__fastcall *v25)(__int64, IRP *); // rcx
+  __int64 (__fastcall *DriverStartIo)(__int64, IRP *); // rax
+  char ***v27; // r8
+  char ***MajorFunction; // rdx
 
-  v1 = a1[6];
-  v3 = *(_QWORD **)(v1 + 64);
+  DriverExtension = a1->DriverExtension;
+  v3 = *(_QWORD **)&DriverExtension[1].ServiceKeyName.Length;
   if ( (VfRuleClasses & 0x800000000LL) != 0 )
   {
     IoCallbackContext = ViDifFindIoCallbackContext(268435485);
@@ -46,10 +46,10 @@ char **__fastcall ViDifCaptureIoCallbacks(_QWORD *a1)
     {
       if ( ((_DWORD)IoCallbackContext[1] & 1) != 0 )
       {
-        v7 = *(void **)(v5 + 96);
+        v7 = *(__int64 (__fastcall **)(__int64, IRP *))(v5 + 96);
         if ( v7 )
         {
-          if ( v7 != &IopInvalidDeviceRequest )
+          if ( v7 != IopInvalidDeviceRequest )
           {
             *(_QWORD *)(v6 + 8) = v7;
             *(_QWORD *)(v5 + 96) = pXdvDriverStartIo;
@@ -85,21 +85,21 @@ char **__fastcall ViDifCaptureIoCallbacks(_QWORD *a1)
         }
       }
     }
-    v16 = (void ***)&off_140D671F0;
+    v16 = (char ***)&off_140D671F0;
     v17 = v14 - v13;
-    v18 = (void **)(v13 + 112);
+    v18 = (__int64 (__fastcall **)(__int64, IRP *))(v13 + 112);
     v19 = 28LL;
     do
     {
       v20 = *v18;
-      if ( *v18 && v20 != &IopInvalidDeviceRequest )
+      if ( *v18 && v20 != IopInvalidDeviceRequest )
       {
         result = (char **)*((unsigned int *)v16 - 2);
         if ( ((unsigned __int8)result & 1) != 0 )
         {
-          *(void **)((char *)v18 + v17 - 80) = v20;
-          result = (char **)*v16;
-          *v18 = **v16;
+          *(__int64 (__fastcall **)(__int64, IRP *))((char *)v18 + v17 - 80) = v20;
+          result = *v16;
+          *v18 = (__int64 (__fastcall *)(__int64, IRP *))**v16;
         }
       }
       ++v18;
@@ -110,17 +110,17 @@ char **__fastcall ViDifCaptureIoCallbacks(_QWORD *a1)
   }
   else
   {
-    v3[1] = a1[12];
+    v3[1] = a1->DriverStartIo;
     v21 = 28LL;
-    v3[2] = a1[13];
-    v22 = (char *)a1 - (char *)v3;
-    v3[3] = *(_QWORD *)(v1 + 8);
-    v23 = v3 + 4;
+    v3[2] = a1->DriverUnload;
+    v22 = (char *)((char *)a1 - (char *)v3);
+    v3[3] = DriverExtension->AddDevice;
+    v23 = (__int64 (__fastcall **)(__int64, IRP *))(v3 + 4);
     v24 = 28LL;
     do
     {
-      v25 = *(void **)((char *)v23 + v22 + 80);
-      if ( v25 && v25 != &IopInvalidDeviceRequest )
+      v25 = *(__int64 (__fastcall **)(__int64, IRP *))((char *)v23 + (_QWORD)v22 + 80);
+      if ( v25 && v25 != IopInvalidDeviceRequest )
       {
         *v23 = v25;
       }
@@ -128,30 +128,30 @@ char **__fastcall ViDifCaptureIoCallbacks(_QWORD *a1)
       --v24;
     }
     while ( v24 );
-    v26 = (void *)a1[12];
-    if ( v26 && v26 != &IopInvalidDeviceRequest )
+    DriverStartIo = (__int64 (__fastcall *)(__int64, IRP *))a1->DriverStartIo;
+    if ( DriverStartIo && DriverStartIo != IopInvalidDeviceRequest )
     {
-      a1[12] = pXdvDriverStartIo;
+      a1->DriverStartIo = (PDRIVER_STARTIO)pXdvDriverStartIo;
     }
-    if ( a1[13] )
+    if ( a1->DriverUnload )
     {
-      a1[13] = pXdvDriverUnload;
+      a1->DriverUnload = (PDRIVER_UNLOAD)pXdvDriverUnload;
     }
-    if ( *(_QWORD *)(v1 + 8) )
+    if ( DriverExtension->AddDevice )
     {
-      *(_QWORD *)(v1 + 8) = pXdvAddDevice;
+      DriverExtension->AddDevice = (PDRIVER_ADD_DEVICE)pXdvAddDevice;
     }
-    v27 = (char ****)&off_140D671F0;
-    v28 = (char ***)(a1 + 14);
+    v27 = (char ***)&off_140D671F0;
+    MajorFunction = (char ***)a1->MajorFunction;
     do
     {
-      result = *v28;
-      if ( *v28 && result != (char **)&IopInvalidDeviceRequest )
+      result = *MajorFunction;
+      if ( *MajorFunction && result != (char **)IopInvalidDeviceRequest )
       {
-        result = (char **)*v27;
-        *v28 = **v27;
+        result = *v27;
+        *MajorFunction = (char **)**v27;
       }
-      ++v28;
+      ++MajorFunction;
       v27 += 4;
       --v21;
     }

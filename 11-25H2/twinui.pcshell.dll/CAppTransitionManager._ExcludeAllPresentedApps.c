@@ -52,7 +52,7 @@ __int64 __fastcall CAppTransitionManager::_ExcludeAllPresentedApps(
         v10 = v18;
         v19 = 0LL;
         v11 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v18 + 32LL);
-        v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v19);
+        v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v19);
         if ( v11(v10, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v12) >= 0 )
         {
           WindowForView = ApplicationViewHelpers::GetWindowForView(

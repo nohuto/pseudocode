@@ -14,12 +14,16 @@
 __int64 __fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
         _QWORD *a1,
         unsigned int *a2,
-        unsigned int *a3,
+        POINT *a3,
         _QWORD *a4)
 {
   __int64 result; // rax
 
-  result = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)*a1 + 64LL))(*a1, *a2, *a3, *a4);
+  result = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)*a1 + 64LL))(
+             *a1,
+             *a2,
+             (unsigned int)a3->x,
+             *a4);
   if ( (int)result < 0 )
   {
     winrt::throw_hresult(result);

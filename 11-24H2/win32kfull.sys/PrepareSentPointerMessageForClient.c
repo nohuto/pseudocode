@@ -26,7 +26,7 @@ __int64 __fastcall PrepareSentPointerMessageForClient(unsigned int *a1, void **a
   char *v19; // rdx
   int v20; // eax
   __int64 result; // rax
-  unsigned __int64 v22; // rcx
+  void *v22; // rcx
   __int64 v23; // [rsp+28h] [rbp-D8h]
   unsigned __int64 *v24; // [rsp+38h] [rbp-C8h]
   int v25; // [rsp+70h] [rbp-90h] BYREF
@@ -115,10 +115,10 @@ __int64 __fastcall PrepareSentPointerMessageForClient(unsigned int *a1, void **a
   {
     return 0LL;
   }
-  v22 = v30;
+  v22 = (void *)v30;
   result = 1LL;
   *a1 = v7;
-  *a2 = (void *)v22;
+  *a2 = v22;
   *a3 = v31;
   return result;
 }

@@ -51,7 +51,7 @@ void __fastcall MmRemoveSecureImageActivePatch(int a1, int a2)
     if ( v6 )
     {
       v4 = v6;
-      RtlAvlRemoveNode(&qword_140E36910, (__int64)v6);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E36910, (__int64)v6);
     }
   }
   MmReleaseLoadLock(v7);

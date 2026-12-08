@@ -14,20 +14,20 @@
 
 __int64 __fastcall MiIsFaultPteIntact(__int64 a1, unsigned __int64 a2, unsigned __int64 *a3, _QWORD *a4)
 {
-  unsigned __int64 *ActualFaultingPte; // rax
+  __int64 *ActualFaultingPte; // rax
   unsigned __int64 *v8; // r11
-  unsigned __int64 v9; // r10
+  __int64 v9; // r10
   int v10; // eax
   unsigned __int64 v11; // r10
   unsigned __int64 *PrototypePteDirect; // rax
   _KPROCESS *v14; // rax
-  unsigned __int64 v15; // rdx
+  __int64 v15; // rdx
   unsigned __int64 KernelWaitTime; // rcx
   __int64 v17; // rcx
   int v18[6]; // [rsp+20h] [rbp-18h] BYREF
 
-  ActualFaultingPte = (unsigned __int64 *)MiFindActualFaultingPte(a1, a2);
-  v8 = ActualFaultingPte;
+  ActualFaultingPte = (__int64 *)MiFindActualFaultingPte(a1, a2);
+  v8 = (unsigned __int64 *)ActualFaultingPte;
   if ( ActualFaultingPte )
   {
     v9 = *ActualFaultingPte;

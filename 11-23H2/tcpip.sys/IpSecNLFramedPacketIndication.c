@@ -91,7 +91,7 @@ __int64 __fastcall IpSecNLFramedPacketIndication(
             if ( v21 > a6 && a9 )
             {
               IPSecCleanupOutboundPacketState(a1);
-              IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList(a1, v29, a4);
+              IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList((PNET_BUFFER_LIST)a1, v29, a4);
               v23 = (__int64)IPHeaderFromNetBufferList;
               if ( IPHeaderFromNetBufferList
                 && a6 > v20

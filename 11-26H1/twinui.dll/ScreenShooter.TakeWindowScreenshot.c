@@ -48,7 +48,7 @@ __int64 __fastcall ScreenShooter::TakeWindowScreenshot(
   if ( !FindWindowW(L"Shell_ScreenshotOverlay", 0LL) )
   {
     v9 = (char *)this - 104;
-    v10 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 104, &v22);
+    v10 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 13, &v22);
     IsCapturable = ScreenShooter::_IsCapturable(v11, a2, *v10);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
     if ( IsCapturable )
@@ -68,7 +68,7 @@ __int64 __fastcall ScreenShooter::TakeWindowScreenshot(
         v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                v24,
                (__int64)a3,
-               0xFFFFFFFFFFFFFFFFuLL);
+               (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         if ( v6 >= 0 )
         {
           v16 = lambda_dc30067046315353dd0c17a4018dc571_::_lambda_dc30067046315353dd0c17a4018dc571_(

@@ -23,26 +23,29 @@ __int64 __fastcall CGlobalLightSet::AttachExpressionAnimationToRevealSpotLight(
   int v9; // eax
   __int64 v10; // rdx
   __int64 v11; // rdx
-  __int64 v13; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-38h] BYREF
+  RTL_SRWLOCK v13; // [rsp+20h] [rbp-40h] BYREF
+  RTL_SRWLOCK v14; // [rsp+28h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-30h] BYREF
   __int64 v16; // [rsp+48h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
 
-  v14 = 0LL;
+  v14.Ptr = 0LL;
   v5 = **a2;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
-  v6 = v5((struct Windows::UI::Composition::ISpotLight *)a2, &GUID_bcb4ad45_7609_4550_934f_16002a68fded, &v14);
+  v6 = v5(
+         (struct Windows::UI::Composition::ISpotLight *)a2,
+         &GUID_bcb4ad45_7609_4550_934f_16002a68fded,
+         (__int64 *)&v14);
   v7 = v6;
   if ( v6 >= 0 )
   {
-    v13 = 0LL;
+    v13.Ptr = 0LL;
     v8 = **a3;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13);
     v9 = v8(
            (struct Windows::UI::Composition::IExpressionAnimation *)a3,
            &GUID_464c4c2c_1caa_4061_9b40_e13fde1503ca,
-           &v13);
+           (__int64 *)&v13);
     v7 = v9;
     if ( v9 >= 0 )
     {
@@ -50,7 +53,7 @@ __int64 __fastcall CGlobalLightSet::AttachExpressionAnimationToRevealSpotLight(
       Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"Offset", 7u, 6u);
       v11 = v16;
       v16 = 0LL;
-      v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v14 + 72LL))(v14, v11, v13);
+      v9 = (*(__int64 (__fastcall **)(PVOID, __int64, PVOID))(*(_QWORD *)v14.Ptr + 72LL))(v14.Ptr, v11, v13.Ptr);
       v7 = v9;
       if ( v9 >= 0 )
       {

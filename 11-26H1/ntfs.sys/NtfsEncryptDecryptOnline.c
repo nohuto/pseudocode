@@ -117,7 +117,7 @@ __int64 __fastcall NtfsEncryptDecryptOnline(__int64 a1, _IRP *a2, unsigned __int
   __int64 v49; // rdx
   bool v50; // zf
   int v51; // eax
-  __int64 v52; // rax
+  unsigned __int64 v52; // rax
   __int64 v53; // rcx
   __int64 v54; // rax
   __int64 v55; // r8
@@ -394,7 +394,7 @@ LABEL_19:
       v138 = 0LL;
       v104 = 0;
       v29 = v28 & 0xF7;
-      NtfsAcquireCheckpointSynchronization(a1, v10, 18LL);
+      NtfsAcquireCheckpointSynchronization(a1, v10, 18);
       v102 = 0;
       NtfsAcquireSharedVcb(a1, v10, 1);
       v30 = v13 & 0xD7 | 8;
@@ -430,7 +430,7 @@ LABEL_19:
         KeWaitForSingleObject((PVOID)(v10 + 1400), Executive, 0, 0, 0LL);
         v31 = (__int64 *)BytesRead[0];
       }
-      NtfsCheckpointVolume((PVOID)a1, 0, 0, *(_QWORD *)(a1 + 200));
+      NtfsCheckpointVolume((unsigned int *)a1, v10, 1, 0, 0, 0, *(_QWORD *)(a1 + 200));
       LfsFlushToLsn(*(_QWORD *)(*v31 + 232), NtfsLargeMax);
       if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x40) != 0 )
@@ -577,7 +577,7 @@ LABEL_19:
         if ( (a5 & 0x2000000) != 0 )
         {
           memset(v135, 0, 0x58uLL);
-          NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 8);
+          NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 8);
           v44 = v13 | 1;
           if ( !NtfsLookupInFileRecord(
                   a1,
@@ -764,7 +764,7 @@ LABEL_200:
     NtfsReleaseDelayedAllocation((_QWORD *)a1, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
     if ( P && (v13 & 0x40) != 0 )
     {
-      NtfsDeleteMdlAndBuffer(v10, (__int64)MemoryDescriptorList, P);
+      NtfsDeleteMdlAndBuffer(v10, MemoryDescriptorList, P);
       a2->MdlAddress = 0LL;
       P = 0LL;
       MemoryDescriptorList = 0LL;
@@ -983,7 +983,7 @@ LABEL_196:
         {
           if ( (v13 & 0x40) != 0 )
           {
-            NtfsDeleteMdlAndBuffer(v10, (__int64)MemoryDescriptorList, P);
+            NtfsDeleteMdlAndBuffer(v10, MemoryDescriptorList, P);
             P = 0LL;
             MemoryDescriptorList = 0LL;
           }
@@ -1220,7 +1220,7 @@ LABEL_243:
   }
   if ( P && (v13 & 0x40) != 0 )
   {
-    NtfsDeleteMdlAndBuffer(v10, (__int64)MemoryDescriptorList, P);
+    NtfsDeleteMdlAndBuffer(v10, MemoryDescriptorList, P);
     a2->MdlAddress = 0LL;
     P = 0LL;
     MemoryDescriptorList = 0LL;

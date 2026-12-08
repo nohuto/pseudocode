@@ -25,7 +25,7 @@ __int64 __fastcall CVirtualDesktopHotkeyHandler::DelayInitialize(
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 56), a3);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 72),
-    *a7);
+    (IUnknown *)*a7);
   result = 0LL;
   *(_BYTE *)(a1 + 80) = 1;
   return result;

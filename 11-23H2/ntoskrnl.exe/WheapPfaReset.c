@@ -49,7 +49,7 @@ signed __int32 WheapPfaReset()
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheapPfaLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapPfaLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapPfaLock);
   }
   return KeAbPostRelease((ULONG_PTR)&WheapPfaLock);
 }

@@ -34,11 +34,11 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
         winrt::Udwm::Transitions::Private::implementation::WindowMoveResizeCrossfadeTransition *this)
 {
   int v2; // r15d
-  void (__fastcall ***v3)(_QWORD, __int64 *, __int64 *); // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   char v4; // di
   __int64 *v5; // rbx
   int v6; // r15d
-  void (__fastcall ***v7)(_QWORD, __int64 *, __int64 *); // rax
+  IUnknownVtbl *v7; // rax
   __int64 *v8; // rdi
   _OWORD *v9; // rax
   __int64 v10; // rcx
@@ -54,20 +54,20 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   __int128 v20; // [rsp+40h] [rbp-30h] BYREF
   __int128 v21; // [rsp+50h] [rbp-20h] BYREF
   __int128 v22; // [rsp+60h] [rbp-10h] BYREF
-  void (__fastcall ***v23)(_QWORD, __int64 *, __int64 *); // [rsp+B0h] [rbp+40h] BYREF
+  struct IUnknown v23; // [rsp+B0h] [rbp+40h] BYREF
   void (__fastcall ***v24)(_QWORD, __int64 *, __int64 *); // [rsp+B8h] [rbp+48h] BYREF
-  void (__fastcall ***v25)(_QWORD, __int64 *, __int64 *); // [rsp+C0h] [rbp+50h] BYREF
+  IUnknownVtbl *v25; // [rsp+C0h] [rbp+50h] BYREF
 
-  LODWORD(v23) = 0;
+  LODWORD(v23.lpVtbl) = 0;
   UDwmTrace::WindowMoveResizeCrossfadeBeginPostTransition((__int64)this);
   v24 = 0LL;
   v2 = 1;
-  LODWORD(v23) = 1;
+  LODWORD(v23.lpVtbl) = 1;
   if ( winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 3, &v24)
     && winrt::impl::consume_Udwm_Transitions_ITransitionState<winrt::Udwm::Transitions::ITransitionState>::AnimationsEnabled((__int64 *)this + 3) )
   {
-    v3 = 0LL;
-    v23 = 0LL;
+    lpVtbl = 0LL;
+    v23.lpVtbl = 0LL;
     v2 = 3;
     if ( winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4, &v23) )
     {
@@ -77,14 +77,14 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   }
   else
   {
-    v3 = v23;
+    lpVtbl = v23.lpVtbl;
   }
   v4 = 0;
 LABEL_4:
   if ( (v2 & 2) != 0 )
   {
     v2 &= ~2u;
-    if ( v3 )
+    if ( lpVtbl )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v23);
     }
@@ -100,8 +100,8 @@ LABEL_4:
       (__int64)this,
       &v23);
     v6 = v2 | 8;
-    v7 = v23;
-    v23 = 0LL;
+    v7 = v23.lpVtbl;
+    v23.lpVtbl = 0LL;
     v25 = v7;
     winrt::Udwm::Transitions::AnimationCompletedHandler::AnimationCompletedHandler__lambda_7747b62f378c0764cf1d4ae8045d1c0d___(
       &v24,
@@ -113,9 +113,9 @@ LABEL_4:
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v24);
     }
-    if ( v23 )
+    if ( v23.lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v23);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v23);
     }
     winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::GetAbsoluteWindowRect(
       (__int64 *)this + 4,
@@ -153,7 +153,7 @@ LABEL_4:
               (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4,
               &v24);
       v6 |= 4u;
-      LODWORD(v23) = v6;
+      LODWORD(v23.lpVtbl) = v6;
       v18 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v17 + 56LL))(*v17);
       McTemplateU0pdddd_EtwEventWriteTransfer(
         *(_QWORD *)(v18 + 288),

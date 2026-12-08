@@ -8,16 +8,16 @@
  */
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Internal_StateRepository_IApplicationResourceResolver<winrt::Windows::Internal::StateRepository::IApplicationResourceResolver>::GetDisplayNameLocalized(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         _QWORD *a2)
 {
-  __int64 v2; // rcx
+  PVOID Ptr; // rcx
   signed int v4; // eax
   __int64 v6; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *a1;
+  Ptr = a1->Ptr;
   v6 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 48LL))(v2, &v6);
+  v4 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)Ptr + 48LL))(Ptr, &v6);
   if ( v4 < 0 )
   {
     winrt::throw_hresult(v4);

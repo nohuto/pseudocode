@@ -4393,7 +4393,7 @@ LABEL_1538:
     }
     v1352 = 0LL;
     dword_18004A020 = v1361;
-    ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+    ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
     if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
     {
 LABEL_1171:

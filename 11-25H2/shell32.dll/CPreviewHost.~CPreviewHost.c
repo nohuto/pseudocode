@@ -41,7 +41,7 @@ void __fastcall CPreviewHost::~CPreviewHost(CPreviewHost *this)
     ++v2;
   }
   CDPA_Base<tagWVTASKITEM const,CTContainer_PolicyUnOwned<tagWVTASKITEM const>>::Destroy((struct _DPA **)this + 7);
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   v7 = (HWND)*((_QWORD *)this + 8);
   if ( v7 )
   {

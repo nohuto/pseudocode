@@ -12,14 +12,14 @@
 
 _QWORD *__fastcall tip::tip_test<_tip_RecoverRemoteSessionTipTest>::ensure_data(_QWORD *a1)
 {
-  __int64 *v2; // rax
+  HSTRING_HEADER *v2; // rax
   __int64 v4; // [rsp+20h] [rbp-18h] BYREF
   std::_Ref_count_base *v5; // [rsp+28h] [rbp-10h]
 
   if ( !*a1 )
   {
-    v2 = std::make_shared<tip::details::test_merged_data<_tip_RecoverRemoteSessionTipTest>,>(&v4);
-    std::shared_ptr<ViewEventRegistration>::operator=(a1, v2);
+    v2 = (HSTRING_HEADER *)std::make_shared<tip::details::test_merged_data<_tip_RecoverRemoteSessionTipTest>,>(&v4);
+    std::shared_ptr<ViewEventRegistration>::operator=((HSTRING_HEADER *)a1, v2);
     if ( v5 )
     {
       std::_Ref_count_base::_Decref(v5);

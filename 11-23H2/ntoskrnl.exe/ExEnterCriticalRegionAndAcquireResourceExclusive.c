@@ -27,7 +27,7 @@ PVOID __stdcall ExEnterCriticalRegionAndAcquireResourceExclusive(PERESOURCE Reso
       if ( (Flag & 1) == 0 )
       {
 LABEL_20:
-        ExpAcquireResourceExclusiveLite((__int64)Resource, 1);
+        ExpAcquireResourceExclusiveLite(Resource, 1);
         return KeGetCurrentThread()->WaitBlock[2].SparePtr;
       }
       CurrentIrql = KeGetCurrentIrql();

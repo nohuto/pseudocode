@@ -92,6 +92,6 @@ LABEL_25:
   v4 = v13;
 LABEL_32:
   PopDiagTraceModernStandbyStateNotification(v11, dword_140F08570, v4, v6, (__int64)SettingGuid, v10);
-  PopReleaseRwLock(&PopModernStandbyStateNotify);
+  PopReleaseRwLock((UNICODE_STRING *)&PopModernStandbyStateNotify);
   return updated;
 }

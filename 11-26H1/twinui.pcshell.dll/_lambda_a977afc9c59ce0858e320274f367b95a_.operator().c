@@ -29,7 +29,7 @@ __int64 __fastcall lambda_a977afc9c59ce0858e320274f367b95a_::operator()(int **a1
 
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)*a1 + 16,
-    *(_QWORD *)a1[1]);
+    *(struct IUnknown **)a1[1]);
   try
   {
     (*(void (__fastcall **)(int *))(*(_QWORD *)*a1 + 192LL))(*a1);

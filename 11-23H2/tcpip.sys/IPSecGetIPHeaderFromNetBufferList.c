@@ -7,7 +7,7 @@
  *     IPSecGetIPHeaderFromNetBuffer
  */
 
-PVOID __fastcall IPSecGetIPHeaderFromNetBufferList(__int64 a1, void *a2, int a3)
+PVOID __fastcall IPSecGetIPHeaderFromNetBufferList(PNET_BUFFER_LIST a1, void *a2, int a3)
 {
-  return IPSecGetIPHeaderFromNetBuffer(*(_NET_BUFFER **)(a1 + 8), a2, a3);
+  return IPSecGetIPHeaderFromNetBuffer(a1->FirstNetBuffer, a2, a3);
 }

@@ -23,14 +23,14 @@ __int64 __fastcall ModalWindowExperienceManager::OnChromeOffsetsChanged(
   _QWORD *v6; // rax
   unsigned int v7; // ebx
   __int64 v9; // rsi
-  __int64 v10[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v10; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+30h]
   __int64 v12; // [rsp+70h] [rbp+38h] BYREF
   __int64 v13; // [rsp+78h] [rbp+40h]
   _RTL_CRITICAL_SECTION *v14; // [rsp+80h] [rbp+48h]
   __int64 v15; // [rsp+88h] [rbp+50h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v10);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v10);
   v4 = 0LL;
   v13 = 0LL;
   EnterCriticalSection(this + 5);
@@ -67,11 +67,11 @@ __int64 __fastcall ModalWindowExperienceManager::OnChromeOffsetsChanged(
   else
   {
     std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v12);
-    std::shared_ptr<ViewInfoAuto>::operator=(v10);
-    v9 = *(_QWORD *)(v10[0] + 8);
+    std::shared_ptr<ViewInfoAuto>::operator=((__int64 *)&v10);
+    v9 = *((_QWORD *)v10.Reserved.Reserved1 + 1);
     if ( v9 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v9 + 8LL))(*(_QWORD *)(v10[0] + 8));
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v9 + 8LL))(*((_QWORD *)v10.Reserved.Reserved1 + 1));
       v4 = v9;
       v13 = v9;
     }
@@ -86,6 +86,6 @@ __int64 __fastcall ModalWindowExperienceManager::OnChromeOffsetsChanged(
     }
     v7 = 0;
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v10);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v10);
   return v7;
 }

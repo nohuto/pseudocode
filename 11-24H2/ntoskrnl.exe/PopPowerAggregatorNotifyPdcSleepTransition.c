@@ -44,6 +44,6 @@ LABEL_7:
   v6 = -1073741811;
 LABEL_8:
   PopPowerAggregatorDiagTracePdcSleepTransition(a1, a2, (__int64)&xmmword_140F09BB0, (__int64)&xmmword_140F09BD8, v6);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   return v6;
 }

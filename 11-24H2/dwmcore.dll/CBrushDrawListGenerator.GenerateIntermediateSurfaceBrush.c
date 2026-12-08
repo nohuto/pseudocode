@@ -70,7 +70,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateIntermediateSurfaceBrush(
   __m128 v20; // xmm1
   float v21; // xmm8_4
   float v22; // xmm6_4
-  __int64 v23; // rbx
+  CDrawingContext *v23; // rbx
   float v24; // xmm8_4
   float v25; // xmm6_4
   __int64 v26; // rax
@@ -346,7 +346,7 @@ LABEL_84:
     v22 = v11;
     *((float *)&v72 + 1) = v11;
   }
-  v23 = *(_QWORD *)this;
+  v23 = *(CDrawingContext **)this;
   v24 = v21 / (float)(v71.right - v71.left);
   v25 = v22 / (float)(v71.bottom - v71.top);
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(&v62);
@@ -354,7 +354,7 @@ LABEL_84:
   *(_DWORD *)&v59[24] = 31;
   *(_QWORD *)&v59[16] = "DWM Drawlist Brush intermediate";
   v27 = CDrawingContext::PushOffScreenRenderingLayer(
-          v23,
+          (__int64)v23,
           (__int64)&v59[16],
           (unsigned int *)&v72,
           *(_DWORD *)(v26 + 8),
@@ -442,7 +442,8 @@ LABEL_84:
                 }
                 v39 = *(_QWORD *)Size;
               }
-              *(_QWORD *)&v59[16] = 0LL;
+              *(_DWORD *)&v59[16] = 0;
+              *(_DWORD *)&v59[20] = 0;
               *((_QWORD *)&v72 + 1) = 0LL;
               LOBYTE(v73) = 1;
               *(_QWORD *)&v72 = v58;

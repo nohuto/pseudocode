@@ -31,7 +31,7 @@ __int64 __fastcall RaidGetStorageAdapterTemperatureProperty(__int64 a1, _IRP *a2
   {
     if ( (unsigned int)Length >= 0x28 )
     {
-      v10 = RaBuildQueryTemperaturePropertyBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &P, (int *)&v14);
+      v10 = RaBuildQueryTemperaturePropertyBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, (int *)&v14);
       v11 = P;
       v9 = v10;
       if ( v10 >= 0 )

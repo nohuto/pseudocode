@@ -45,7 +45,7 @@ __int64 __fastcall AccessibilityExperienceManager::SubscribeToServices(
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
 
   v4 = (char *)this + 216;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 27, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 27, (__int64)a2);
   v5 = *(_QWORD *)v4;
   v6 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, char *))(**(_QWORD **)v4 + 24LL);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 26);

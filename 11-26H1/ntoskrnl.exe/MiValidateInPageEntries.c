@@ -119,7 +119,7 @@ LABEL_8:
     {
       goto LABEL_24;
     }
-    v12 = MiReservePtes(&qword_140E369E8, 1LL);
+    v12 = MiReservePtes((__int64)&qword_140E369E8, 1u);
     if ( !v12 )
     {
       v18 = (unsigned __int64)MiFlags >> 10;

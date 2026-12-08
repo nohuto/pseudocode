@@ -73,7 +73,7 @@ __int64 __fastcall CShellChromeControls::InvokeAnnotate(__int64 a1, __int64 *a2)
     ppvOut = 0LL;
     v34 = L"ms-whiteboard-cmd://screenclip";
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, &v33);
+    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 136), &v33);
     v7 = IUnknown_QueryService(
            *v9,
            &GUID_be4114d1_997a_4708_8230_0e45a7b3df81,

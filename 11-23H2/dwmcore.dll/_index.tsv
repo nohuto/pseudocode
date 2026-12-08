@@ -526,7 +526,7 @@ _lambda_130f3fd38fafab82521855fb46aefe92_::operator()	0x13C24	.text	_lambda_130f
 ?GetDirtyRegion@CCompositionSurfaceBitmap@@UEAAPEBVCRegion@@AEBUD2D_SIZE_F@@@Z	0x14220	.text	CCompositionSurfaceBitmap.GetDirtyRegion.c	500f4643e3a0cf32
 ?GetLetterboxingMargins@CCompositionSurfaceBitmap@@QEBA_NPEAUMilRectF@@@Z	0x144AC	.text	CCompositionSurfaceBitmap.GetLetterboxingMargins.c	fc81d1dcf921b220
 ?NotifyListenerOfChange@CContainerVectorShape@@UEAAXPEAVCResource@@W4Flags@NotificationEventArgs@@PEAUIUnknown@@@Z	0x14500	.text	CContainerVectorShape.NotifyListenerOfChange.c	e327b063e71414eb
-?UpdateAttributes@CDxHandleBitmapRealization@@UEAAXAEBUCSM_BUFFER_ATTRIBUTES@@@Z	0x14520	.text	CDxHandleBitmapRealization.UpdateAttributes.c	1ec23405cca37845
+?UpdateAttributes@CDxHandleBitmapRealization@@UEAAXAEBUCSM_BUFFER_ATTRIBUTES@@@Z	0x14520	.text	CDxHandleBitmapRealization.UpdateAttributes.c	11581bb8ed7347f8
 ?GetRotation@CDxHandleBitmapRealization@@UEBA?AW4DXGI_MODE_ROTATION@@XZ	0x146E0	.text	CDxHandleBitmapRealization.GetRotation.c	480eb139750a7a76
 ?D3DDDIRotationToDXGIRotation@@YA?AW4DXGI_MODE_ROTATION@@W4_D3DDDI_ROTATION@@@Z	0x146F4	.text	D3DDDIRotationToDXGIRotation.c	78110326c79f424f
 ?GetDestinationRect@COcclusionContext@@AEBA?AV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@AEBV2@@Z	0x14728	.text	COcclusionContext.GetDestinationRect.c	db558e8c60392fc1
@@ -779,7 +779,7 @@ LinkLightShader	0x1BA24	.text	LinkLightShader.c	0e1be35afee4f86b
 ??$UnRegisterNotifiers@VCBaseExpression@@@CResource@@QEAAXPEAV?$vector@PEAVCBaseExpression@@V?$allocator@PEAVCBaseExpression@@@std@@@std@@@Z	0x1DCD4	.text	CResource.UnRegisterNotifiers_CBaseExpression_.c	3167e2e2298a54d1
 ?OnAnimationsChanged@CAnimationTrigger@@QEAAXXZ	0x1DD24	.text	CAnimationTrigger.OnAnimationsChanged.c	b721e9bb4afe3205
 ?IsOfType@?$CTranslateTransformGeneratedT@VCTranslateTransform@@VCTransform@@@@UEBA_NW4MIL_RESOURCE_TYPE@@@Z	0x1DD90	.text	CTranslateTransformGeneratedT_CTranslateTransform,CTransform_.IsOfType.c	599aeb8472c8abfd
-?EnsureStrokeStyleForRender@CSpriteVectorShape@@AEAAJXZ	0x1DDB8	.text	CSpriteVectorShape.EnsureStrokeStyleForRender.c	f164a42c98d1a42e
+?EnsureStrokeStyleForRender@CSpriteVectorShape@@AEAAJXZ	0x1DDB8	.text	CSpriteVectorShape.EnsureStrokeStyleForRender.c	e02e083a620e268b
 ?reserve@?$vector@MV?$allocator@M@std@@@std@@QEAAX_K@Z	0x1DF98	.text	std.vector_float,std.allocator_float__.reserve.c	23283acdcbd9e882
 ??_GVertexAAOffsetsResource@Mesh@@UEAAPEAXI@Z	0x1DFC0	.text	Mesh.VertexAAOffsetsResource.`scalar deleting destructor'.c	6afa3fe024d96627
 ?AddCompSurfInfoUpdate@CComposition@@QEAAJPEAVCCompositionSurfaceInfo@@@Z	0x1DFEC	.text	CComposition.AddCompSurfInfoUpdate.c	2cbe27272db27564
@@ -1574,7 +1574,7 @@ _anonymous_namespace_::MeasureCyclesDelta	0x49780	.text	_anonymous_namespace_.Me
 ?PushCpuClipToScope@CScopedClipStack@@QEAAJPEBVCShape@@0PEBVCMILMatrix@@W4D2D1_ANTIALIAS_MODE@@_NPEAVCCpuClipAntialiasSink@@PEA_N@Z	0x6C510	.text	CScopedClipStack.PushCpuClipToScope.c	95f018e0699cb461
 ?RoundWithHalvesDown@@YAXAEBUMilRectF@@PEAV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@@Z	0x6CE18	.text	RoundWithHalvesDown.c	4ee90240c6a4f2da
 ?CeilingSat@CFloatFPU@@SAHM@Z	0x6CEB0	.text	CFloatFPU.CeilingSat.c	f60ce7d16a100e2e
-?GenerateGeometryForRectangle@Mesh@@CAXAEBUMeshDesc@1@PEAUGeometryBuffers@1@@Z	0x6CEF0	.text	Mesh.GenerateGeometryForRectangle.c	73842a0e642fc448
+?GenerateGeometryForRectangle@Mesh@@CAXAEBUMeshDesc@1@PEAUGeometryBuffers@1@@Z	0x6CEF0	.text	Mesh.GenerateGeometryForRectangle.c	f0ecccf6667a5c06
 ?ApplyRenderStateInternal@CDrawingContext@@AEAAJ_N@Z	0x6D350	.text	CDrawingContext.ApplyRenderStateInternal.c	1a44db599c54443d
 ?TranslateDXGIorD3DErrorInContext@CD3DDevice@@QEAAJJW4Enum@DXGIFunctionContext@@@Z	0x6D880	.text	CD3DDevice.TranslateDXGIorD3DErrorInContext.c	9ca2d7495074901a
 ?Optimize@CDirtyRegion@@QEAAXXZ	0x6D920	.text	CDirtyRegion.Optimize.c	54cc31b261a4c565
@@ -2223,7 +2223,7 @@ StringCopyWorkerW	0x92510	.text	StringCopyWorkerW.c	455b6fef0cca2f94
 ??_GCD2DBitmap@@UEAAPEAXI@Z	0x9F500	.text	CD2DBitmap.`scalar deleting destructor'.c	ad20f20990317f71
 ??1CDxHandleBitmapRealization@@MEAA@XZ	0x9F53C	.text	CDxHandleBitmapRealization.~CDxHandleBitmapRealization.c	3b956c9e81679542
 ?Update@CSecondaryD2DBitmap@@QEAAJAEBV?$TMilRect@IUMilRectU@@UMil3DRectU@@UNotNeeded@RectUniqueness@@@@PEAVID2DBitmapCacheSource@@@Z	0x9F710	.text	CSecondaryD2DBitmap.Update.c	4cc5bef6d10e9d52
-??0CInteractionProcessor@@QEAA@XZ	0x9F930	.text	CInteractionProcessor.CInteractionProcessor.c	9ab4e7e353f5eee0
+??0CInteractionProcessor@@QEAA@XZ	0x9F930	.text	CInteractionProcessor.CInteractionProcessor.c	91def3adafcb8bd6
 ??_ECVisualTree@@UEAAPEAXI@Z	0x9FAF0	.text	CVisualTree.`vector deleting destructor'.c	df0a71bba6eb0fa5
 ??1CVisualTree@@UEAA@XZ	0x9FB34	.text	CVisualTree.~CVisualTree.c	ab62011f1be0fd79
 ?GetVisualTree@CBackdropVisualImage@@EEBAPEAVCVisualTree@@XZ	0x9FC40	.text	CBackdropVisualImage.GetVisualTree.c	491e2fa9a3780d67
@@ -3104,7 +3104,7 @@ _anonymous_namespace_::SetArrayConfiguration_DwmPenInteractionConfigurationPrimi
 VertexTransfer::SimdTransfer_VertexTransfer::CSimdNonScale2DOperator_Vertex_UVxN_VertexXYW_ColorDW____1_Vertex_UVxN_VertexXYW_ColorDW___	0xCDC9C	.text	VertexTransfer.SimdTransfer_VertexTransfer.CSimdNonScale2DOperator_Vertex_UVxN__8e77f372226a7d98.c	577e683fb32e1bfd
 ?IsSupportedForCpuClipping@CRectangleGeometry@@UEBA_NPEA_N@Z	0xCDE90	.text	CRectangleGeometry.IsSupportedForCpuClipping.c	1784345d53577010
 ?AddEdgeFlags@CEdgeFlagsMap@@QEAAXAEBUD2D_RECT_F@@W4D2D1_EDGE_FLAGS@@PEBVMatrix3x3@@M@Z	0xCDF64	.text	CEdgeFlagsMap.AddEdgeFlags.c	b0a64daade2ea4fb
-?ClipRectAndEdgeFlags@@YA?AW4D2D1_EDGE_FLAGS@@AEBUD2D_RECT_F@@W41@01PEAU2@PEAW41@@Z	0xCE044	.text	ClipRectAndEdgeFlags.c	fa7d712db9ea9906
+?ClipRectAndEdgeFlags@@YA?AW4D2D1_EDGE_FLAGS@@AEBUD2D_RECT_F@@W41@01PEAU2@PEAW41@@Z	0xCE044	.text	ClipRectAndEdgeFlags.c	5befc403e947952a
 ?GetCurrentRenderingRealization@CGdiSpriteBitmap@@UEAAJPEAPEAVIBitmapRealization@@@Z	0xCE150	.text	CGdiSpriteBitmap.GetCurrentRenderingRealization.c	5dacf70056637b87
 ?ScheduleCompositionPass@CPartitionVerticalBlankScheduler@@UEAAXKW4CompositionReason@@@Z	0xCE200	.text	CPartitionVerticalBlankScheduler.ScheduleCompositionPass.c	2e60794986c625f0
 ?_Tidy@?$deque@VCMegaRect@@V?$allocator@VCMegaRect@@@std@@@std@@AEAAXXZ	0xCE2A4	.text	std.deque_CMegaRect,std.allocator_CMegaRect__._Tidy.c	24d4026b363aa1d2
@@ -3132,7 +3132,7 @@ VertexTransfer::SimdTransfer_VertexTransfer::CSimdNonScale2DOperator_Vertex_UVxN
 ?SetViewbox@?$CImageLegacyMilBrushGeneratedT@VCImageLegacyMilBrush@@VCLegacyMilBrush@@@@QEAAJUMilRectF@@@Z	0xCF33C	.text	CImageLegacyMilBrushGeneratedT_CImageLegacyMilBrush,CLegacyMilBrush_.SetViewbox.c	79945847b64427da
 ?SetViewport@?$CImageLegacyMilBrushGeneratedT@VCImageLegacyMilBrush@@VCLegacyMilBrush@@@@QEAAJUMilRectF@@@Z	0xCF3C0	.text	CImageLegacyMilBrushGeneratedT_CImageLegacyMilBrush,CLegacyMilBrush_.SetViewport.c	b9487d5c6704387d
 ?ProcessSetBoundsRect@CPrimitiveGroup@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_PRIMITIVEGROUP_SETBOUNDSRECT@@@Z	0xCF444	.text	CPrimitiveGroup.ProcessSetBoundsRect.c	847848418b3dc085
-?CreateIntersectedD2DGeometry@CRoundedRectangleShape@@AEBAJPEAPEAUID2D1Geometry@@@Z	0xCF4A0	.text	CRoundedRectangleShape.CreateIntersectedD2DGeometry.c	533e85346d09a67a
+?CreateIntersectedD2DGeometry@CRoundedRectangleShape@@AEBAJPEAPEAUID2D1Geometry@@@Z	0xCF4A0	.text	CRoundedRectangleShape.CreateIntersectedD2DGeometry.c	ef0c476f834bca24
 ?IsRoundedCorner@CRoundedRectangleGeometryData@@QEBA_NW4RoundedCornerIndex@@@Z	0xCFBF4	.text	CRoundedRectangleGeometryData.IsRoundedCorner.c	77e3df401c210cce
 ?Attach@?$ComPtr@UID2D1Geometry@@@WRL@Microsoft@@QEAAXPEAUID2D1Geometry@@@Z	0xCFC34	.text	Microsoft.WRL.ComPtr_ID2D1Geometry_.Attach.c	7fb109101f1baa84
 ??9@YA_NAEBV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@0@Z	0xCFC78	.text	operator!=.c	e23b05d5cb696f6b
@@ -4047,9 +4047,9 @@ InitializeInteractionStateInfo	0xEB6FC	.text	InitializeInteractionStateInfo.c	58
 std::_Tree_std::_Tmap_traits__anonymous_namespace_::AnimationId_unsigned_int_A0x155a666c::AnimationId::LessThan_std::allocator_std::pair__anonymous_namespace_::AnimationId_const__unsigned_int____0___::_Check_grow_by_1	0xED654	.text	std._Tree_std._Tmap_traits__anonymous_namespace_.AnimationId_unsigned_int_A0x15_d582c17706be5464.c	60feb8400ca3b0b1
 std::_Tree_val_std::_Tree_simple_types_std::pair__anonymous_namespace_::AnimationId_const__unsigned_int_____::_Insert_node	0xED67C	.text	std._Tree_val_std._Tree_simple_types_std.pair__anonymous_namespace_.AnimationId_fd2b0fb06eee7422.c	cf6985cf9e18ba69
 std::_Tree_val_std::_Tree_simple_types_std::pair__anonymous_namespace_::AnimationId_const__unsigned_int_____::_Lrotate	0xED7B4	.text	std._Tree_val_std._Tree_simple_types_std.pair__anonymous_namespace_.AnimationId_4408544991d6da7d.c	d344c98a09bce771
-??0?$CInputTypeContext@UDwmTouchpadInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@QEAA@W4InputType@@@Z	0xED808	.text	CInputTypeContext_DwmTouchpadInteractionConfigurationPrimitive,TMILFlagsEnum_en_567d6b3c602f693d.c	f51cfe3efee20f09
-??0?$CInputTypeContext@UDwmPenInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@QEAA@W4InputType@@@Z	0xED89C	.text	CInputTypeContext_DwmPenInteractionConfigurationPrimitive,TMILFlagsEnum_enum Dw_23c54ee269384d42.c	f1d46047eba6f89a
-??0?$CInputTypeContext@UDwmMousewheelInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@QEAA@W4InputType@@@Z	0xED930	.text	CInputTypeContext_DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum__b07b67ae6cd51c2a.c	ffdc5af0a00d78d1
+??0?$CInputTypeContext@UDwmTouchpadInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@QEAA@W4InputType@@@Z	0xED808	.text	CInputTypeContext_DwmTouchpadInteractionConfigurationPrimitive,TMILFlagsEnum_en_567d6b3c602f693d.c	90cc6a08083ce64a
+??0?$CInputTypeContext@UDwmPenInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@QEAA@W4InputType@@@Z	0xED89C	.text	CInputTypeContext_DwmPenInteractionConfigurationPrimitive,TMILFlagsEnum_enum Dw_23c54ee269384d42.c	ff921251543290fb
+??0?$CInputTypeContext@UDwmMousewheelInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@QEAA@W4InputType@@@Z	0xED930	.text	CInputTypeContext_DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum__b07b67ae6cd51c2a.c	21c3d50a74a574e3
 ??$?0$0?0V?$vector@PEBVCVisual@@V?$allocator@PEBVCVisual@@@std@@@std@@$0A@@?$span@PEBVCVisual@@$0?0@gsl@@QEAA@AEAV?$vector@PEBVCVisual@@V?$allocator@PEBVCVisual@@@std@@@std@@@Z	0xED9C4	.text	gsl.span_CVisual const _,-1_.span_CVisual const _,-1_.c	5ddd0d050c79f765
 ?SampleStartingValue@CKeyframeAnimation@@AEAAJXZ	0xEDA14	.text	CKeyframeAnimation.SampleStartingValue.c	19ca3ac33fd85f14
 ?ResolveTargetNoRef@CBaseExpression@@IEAAPEAVCResource@@XZ	0xEDB64	.text	CBaseExpression.ResolveTargetNoRef.c	0bd9394b50e2d765
@@ -4233,7 +4233,7 @@ memcpy_s	0xF221C	.text	memcpy_s.c	a00d45e6fe720d89
 ?SetTransform3D@?$CEffectGroupGeneratedT@VCEffectGroup@@VCEffect@@@@QEAAJPEAVCTransform3D@@@Z	0xF2AC0	.text	CEffectGroupGeneratedT_CEffectGroup,CEffect_.SetTransform3D.c	ff9e31f8e963d00e
 ?InitCheckCandidatesList@COverlayContext@@CA_NAEBV?$span@PEAVCOverlayContext@@$0?0@gsl@@PEAV?$vector_facade@PEAVOverlayPlaneInfo@COverlayContext@@V?$buffer_impl@PEAVOverlayPlaneInfo@COverlayContext@@$0BA@$00Vliberal_expansion_policy@detail@@@detail@@@detail@@@Z	0xF2AFC	.text	COverlayContext.InitCheckCandidatesList.c	ecfdd85f69a16cb8
 ?GetContextCandidates@COverlayContext@@CAXPEAV1@AEBV?$span@PEAVOverlayPlaneInfo@COverlayContext@@$0?0@gsl@@PEAV?$vector_facade@PEAVOverlayPlaneInfo@COverlayContext@@V?$buffer_impl@PEAVOverlayPlaneInfo@COverlayContext@@$0BA@$00Vliberal_expansion_policy@detail@@@detail@@@detail@@@Z	0xF2D40	.text	COverlayContext.GetContextCandidates.c	c26887ee76ba539b
-?DeriveDesktopPlaneAttributes@COverlayContext@@AEAAXAEBV?$span@PEAVOverlayPlaneInfo@COverlayContext@@$0?0@gsl@@_N@Z	0xF2D98	.text	COverlayContext.DeriveDesktopPlaneAttributes.c	5e189567e1f08350
+?DeriveDesktopPlaneAttributes@COverlayContext@@AEAAXAEBV?$span@PEAVOverlayPlaneInfo@COverlayContext@@$0?0@gsl@@_N@Z	0xF2D98	.text	COverlayContext.DeriveDesktopPlaneAttributes.c	4da6d35a7f477ce7
 ?ConvertSDRBoostToSDRWhiteLevel@@YAIMW4DXGI_COLOR_SPACE_TYPE@@@Z	0xF2F84	.text	ConvertSDRBoostToSDRWhiteLevel.c	299e4484f34e4a53
 ?CalcDesktopClip@COverlayContext@@AEAAXAEBV?$span@PEAVOverlayPlaneInfo@COverlayContext@@$0?0@gsl@@PEAVCRegion@@@Z	0xF2FD0	.text	COverlayContext.CalcDesktopClip.c	abcf7aea1a739061
 ?IsOfType@?$CGdiSpriteBitmapGeneratedT@VCGdiSpriteBitmap@@VCResource@@@@UEBA_NW4MIL_RESOURCE_TYPE@@@Z	0xF30C0	.text	CGdiSpriteBitmapGeneratedT_CGdiSpriteBitmap,CResource_.IsOfType.c	47848de23292669e
@@ -4696,7 +4696,7 @@ std::_Func_impl_no_alloc__lambda_16c4919e5c7bc2115c075ef4a54f2434__long_CExterna
 ??0CD3DDevice@@AEAA@W4D3D_FEATURE_LEVEL@@W4_QAI_DRIVERVERSION@@T_LARGE_INTEGER@@@Z	0x101590	.text	CD3DDevice.CD3DDevice.c	f3b8639c1b517e21
 ??0CD2DContext@@IEAA@XZ	0x1017E0	.text	CD2DContext.CD2DContext.c	85ca6ce725bb3ec6
 ?CreateD3D11Device@CD3DDevice@@KAJPEAUIDXGIAdapter@@PEAW4D3D_FEATURE_LEVEL@@PEAW4_QAI_DRIVERVERSION@@PEAT_LARGE_INTEGER@@PEAPEAUID3D11Device1@@@Z	0x1018B4	.text	CD3DDevice.CreateD3D11Device.c	86d832c45be9cac3
-?Create@CSurfaceShaderComposer@@SAJPEAVCD3DDevice@@PEAPEAV1@@Z	0x101A10	.text	CSurfaceShaderComposer.Create.c	fded1a7530ec5845
+?Create@CSurfaceShaderComposer@@SAJPEAVCD3DDevice@@PEAPEAV1@@Z	0x101A10	.text	CSurfaceShaderComposer.Create.c	29f3c68492b0af35
 ??0CSurfaceShaderComposer@@IEAA@PEAUID3D11VertexShader@@PEAUID3D11InputLayout@@PEAUID3D11Buffer@@PEAUID3DDeviceContextState@@PEAVCD3DDevice@@PEAVCCompositingShaderCache@@@Z	0x101E70	.text	CSurfaceShaderComposer.CSurfaceShaderComposer.c	9ca7885dcfdefea8
 ?EnsureCache@CCompositingShaderCache@@SAJPEAPEAV1@@Z	0x101F58	.text	CCompositingShaderCache.EnsureCache.c	e20c2b2f4edf421d
 ?GetMaxFeatureLevel@CD3DDevice@@KAJPEAUIDXGIAdapter@@PEAW4D3D_FEATURE_LEVEL@@PEAW4_QAI_DRIVERVERSION@@PEAT_LARGE_INTEGER@@@Z	0x101FC4	.text	CD3DDevice.GetMaxFeatureLevel.c	7400b8f88f87da8f
@@ -5666,7 +5666,7 @@ __scrt_dllmain_uninitialize_c	0x10F134	.text	__scrt_dllmain_uninitialize_c.c	7ea
 __scrt_dllmain_uninitialize_critical	0x10F16C	.text	__scrt_dllmain_uninitialize_critical.c	b80afc1b230935fc
 __scrt_initialize_crt	0x10F188	.text	__scrt_initialize_crt.c	d7ebf319330f2f5e
 __scrt_initialize_onexit_tables	0x10F1D8	.text	__scrt_initialize_onexit_tables.c	705e2ddcb8339b9a
-__scrt_is_nonwritable_in_current_image	0x10F26C	.text	__scrt_is_nonwritable_in_current_image.c	122bfe28afe7bfb1
+__scrt_is_nonwritable_in_current_image	0x10F26C	.text	__scrt_is_nonwritable_in_current_image.c	a9847d2ebb7978ed
 __scrt_release_startup_lock	0x10F30C	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x10F338	.text	__scrt_uninitialize_crt.c	94ed32c764b2b4c2
 _onexit	0x10F368	.text	_onexit.c	27a8347c94a304ee
@@ -7799,14 +7799,14 @@ _anonymous_namespace_::CanAddThisColumnVectorToMatrix	0x1ABE98	.text	_anonymous_
 ?CanSkipChildren@CInteractionProcessor@@QEBAHXZ	0x1AC090	.text	CInteractionProcessor.CanSkipChildren.c	dadbc939b20e039a
 ?CaptureCurrentManipulation@CInteractionProcessor@@QEAAXI_K@Z	0x1AC15C	.text	CInteractionProcessor.CaptureCurrentManipulation.c	245d3887eda53b7c
 ?CompleteInteraction@CInteractionProcessor@@QEAAJPEAUIManipulationResource@@@Z	0x1AC230	.text	CInteractionProcessor.CompleteInteraction.c	1800abd93d051050
-?ComputeHandledInteractionsFromLocal@CInteractionProcessor@@AEAA?AUInteractionAxis@@AEBUD2DVector3@@PEAUD2DMatrix@@@Z	0x1AC4F0	.text	CInteractionProcessor.ComputeHandledInteractionsFromLocal.c	9b0bc5b1a48eeffa
+?ComputeHandledInteractionsFromLocal@CInteractionProcessor@@AEAA?AUInteractionAxis@@AEBUD2DVector3@@PEAUD2DMatrix@@@Z	0x1AC4F0	.text	CInteractionProcessor.ComputeHandledInteractionsFromLocal.c	fc92e5c3a7a25ecb
 ?ConfigureInteractionContextIfNecessary@?$CInputTypeContext@UDwmMousewheelInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@QEAAJAEBUInteractionStateInfo@@PEAUTemporaryConfiguration@@@Z	0x1AC630	.text	CInputTypeContext_DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum__d85193f110bfa8e8.c	20cca5a239b539f3
 ?ConfigureInteractionContextIfNecessary@?$CInputTypeContext@UDwmPenInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@QEAAJAEBUInteractionStateInfo@@PEAUTemporaryConfiguration@@@Z	0x1ACA20	.text	CInputTypeContext_DwmPenInteractionConfigurationPrimitive,TMILFlagsEnum_enum Dw_99f07244229fd9a3.c	5954adc29b7ad11c
 ?ConfigureInteractionContextIfNecessary@?$CInputTypeContext@UDwmTouchInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeTouchPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeTouchPrimitiveType@@@@QEAAJAEBUInteractionStateInfo@@PEAUTemporaryConfiguration@@@Z	0x1ACE10	.text	CInputTypeContext_DwmTouchInteractionConfigurationPrimitive,TMILFlagsEnum_enum _8fd78e4f57b4864a.c	655bc16a2522e62a
 ?ConfigureInteractionContextIfNecessary@?$CInputTypeContext@UDwmTouchpadInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@QEAAJAEBUInteractionStateInfo@@PEAUTemporaryConfiguration@@@Z	0x1AD200	.text	CInputTypeContext_DwmTouchpadInteractionConfigurationPrimitive,TMILFlagsEnum_en_72f5094d18a753ce.c	30bd03e1e72b452e
 ?ConstructLocalToGlobalTransform@CInteractionProcessor@@AEAA?AUD2DMatrix@@PEAV?$DynArray@UAxisWithType@@$0A@@@@Z	0x1AD5F0	.text	CInteractionProcessor.ConstructLocalToGlobalTransform.c	0c582d3dd90b0716
 ?ConvertGlobalMotionToLocalMotion@CInteractionProcessor@@AEAA?AUD2DVector3@@AEBUInteractionMotion@@AEBUD2DMatrix@@PEAU4@2@Z	0x1AD820	.text	CInteractionProcessor.ConvertGlobalMotionToLocalMotion.c	5695364438c2bce0
-_anonymous_namespace_::ConvertVectorArrayToMatrix	0x1ADC78	.text	_anonymous_namespace_.ConvertVectorArrayToMatrix.c	af3edfd1d1253679
+_anonymous_namespace_::ConvertVectorArrayToMatrix	0x1ADC78	.text	_anonymous_namespace_.ConvertVectorArrayToMatrix.c	197c12bc0a977842
 _anonymous_namespace_::DecomposeMatrix	0x1ADCE4	.text	_anonymous_namespace_.DecomposeMatrix.c	6d38fdf3b3d80175
 ?DepartBufferedOutputPointer@CInteractionProcessor@@QEAA_NIW4InputType@@@Z	0x1AE29C	.text	CInteractionProcessor.DepartBufferedOutputPointer.c	b05604e6ddd1b2f2
 ?GetConfig@?$CInputTypeContext@UDwmMousewheelInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeMousewheelPrimitiveType@@@@QEAA?AUDwmMousewheelInteractionConfigurationPrimitive@@IPEAUTemporaryConfiguration@@@Z	0x1AE324	.text	CInputTypeContext_DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum__44e00ec448f76276.c	8cf0707731a87ea5
@@ -11615,7 +11615,7 @@ InterpolateInLinearGamma__lambda_d9ec8cec7b93f46268f106f2fd316fdd___	0x267244	.t
 ?AddLines@CPathEmitterEdge@EmitterShapes@@EEAAXPEBUD2D_POINT_2F@@I@Z	0x269240	.text	EmitterShapes.CPathEmitterEdge.AddLines.c	0bb0856cb77fc71b
 ?AddTriangles@CPathEmitterArea@EmitterShapes@@EEAAXPEBUD2D1_TRIANGLE@@I@Z	0x2693E0	.text	EmitterShapes.CPathEmitterArea.AddTriangles.c	8f55cb73d46c1017
 ?BeginFigure@CPathEmitterEdge@EmitterShapes@@EEAAXUD2D_POINT_2F@@W4D2D1_FIGURE_BEGIN@@@Z	0x2694E0	.text	EmitterShapes.CPathEmitterEdge.BeginFigure.c	4d39efe5b0b5ed5b
-?CalculateFigureLength@Figure@CPathEmitterEdge@EmitterShapes@@QEAAX_N@Z	0x26958C	.text	EmitterShapes.CPathEmitterEdge.Figure.CalculateFigureLength.c	c19a98740c5baf50
+?CalculateFigureLength@Figure@CPathEmitterEdge@EmitterShapes@@QEAAX_N@Z	0x26958C	.text	EmitterShapes.CPathEmitterEdge.Figure.CalculateFigureLength.c	5e33e2c5b188ee38
 ?Close@CPathEmitterArea@EmitterShapes@@EEAAJXZ	0x269630	.text	EmitterShapes.CPathEmitterArea.Close.c	ba7a9babf2db4554
 ?Close@CPathEmitterEdge@EmitterShapes@@EEAAJXZ	0x2696D0	.text	EmitterShapes.CPathEmitterEdge.Close.c	a54849a0d0ef3df9
 ?CreatePathEmitterArea@CPathEmitterArea@EmitterShapes@@SAJPEAUID2D1Geometry@@PEAPEAV12@@Z	0x269704	.text	EmitterShapes.CPathEmitterArea.CreatePathEmitterArea.c	a2fcda06b11faa55
@@ -12689,7 +12689,7 @@ GetLPCreateDCompositionDirectInkFactoryPartner	0x29CB1C	.text	GetLPCreateDCompos
 ?ConvertMultiResource@CConversionSwapChain@@IEAAJPEAUID3D11ShaderResourceView@@AEBUD2D_SIZE_U@@AEBUPixelFormatInfo@@012AEBV?$TMilRect_@HUtagRECT@@UMilPointAndSizeL@@UMil3DRectL@@U_CMilRectL_@RectUniqueness@@@@W4DXGI_MODE_ROTATION@@33@Z	0x2A1084	.text	CConversionSwapChain.ConvertMultiResource.c	ba7807758983808e
 ?ConvertSingleAppPlane@CConversionSwapChain@@IEAAJAEBU_DXGI_PRESENT_MULTIPLANE_OVERLAY@@@Z	0x2A1210	.text	CConversionSwapChain.ConvertSingleAppPlane.c	1508e876b717aa2a
 ?ConvertSingleDesktopPlane@CConversionSwapChain@@IEAAJXZ	0x2A1374	.text	CConversionSwapChain.ConvertSingleDesktopPlane.c	826dbad2552986db
-?ConvertSingleResource@CConversionSwapChain@@IEAAJPEAUID3D11ShaderResourceView@@AEBUD2D_SIZE_U@@AEBUPixelFormatInfo@@AEBV?$TMilRect_@HUtagRECT@@UMilPointAndSizeL@@UMil3DRectL@@U_CMilRectL_@RectUniqueness@@@@W4DXGI_MODE_ROTATION@@33@Z	0x2A1590	.text	CConversionSwapChain.ConvertSingleResource.c	87ac7b322f394356
+?ConvertSingleResource@CConversionSwapChain@@IEAAJPEAUID3D11ShaderResourceView@@AEBUD2D_SIZE_U@@AEBUPixelFormatInfo@@AEBV?$TMilRect_@HUtagRECT@@UMilPointAndSizeL@@UMil3DRectL@@U_CMilRectL_@RectUniqueness@@@@W4DXGI_MODE_ROTATION@@33@Z	0x2A1590	.text	CConversionSwapChain.ConvertSingleResource.c	b651358cb2f75a82
 ?CopyFrontToBackBuffer@CConversionSwapChain@@UEAAJXZ	0x2A1710	.text	CConversionSwapChain.CopyFrontToBackBuffer_345ee02df18b91cc.c	4fbe5abd931980f8
 ?Create@CConversionSwapChain@@KAJPEAVCD3DDevice@@AEBUDXGI_OUTPUT_DWM_DESC@@PEAUIDXGISwapChainDWM1@@AEBUPixelFormatInfo@@AEBVRenderTargetInfo@@PEAPEAVILegacySwapChain@@@Z	0x2A180C	.text	CConversionSwapChain.Create.c	f918c81e0db7db8b
 ?EnsureTargetBitmap@CConversionSwapChain@@IEAAJXZ	0x2A19A8	.text	CConversionSwapChain.EnsureTargetBitmap.c	fd5996f91e966670
@@ -13104,7 +13104,7 @@ McTemplateU0f_EventWriteTransfer	0x2AE15C	.text	McTemplateU0f_EventWriteTransfer
 ?NotifyInvalidResource@CDxHandleYUVBitmapRealization@@UEAAXPEBVIDeviceResource@@@Z	0x2B40FC	.text	CDxHandleYUVBitmapRealization.NotifyInvalidResource_2b9bff6208301d60.c	c8b739a4274de803
 ?ReleaseTexture@CDxHandleYUVBitmapRealization@@IEAAXXZ	0x2B4150	.text	CDxHandleYUVBitmapRealization.ReleaseTexture.c	bceec1d19a826960
 ?ReuseRealization@CDxHandleYUVBitmapRealization@@UEAA_NAEAUCSM_REALIZATION_INFO@@@Z	0x2B41D4	.text	CDxHandleYUVBitmapRealization.ReuseRealization_8d54053e98fec982.c	88f3cf68abdd4ee9
-?UpdateAttributes@CDxHandleYUVBitmapRealization@@UEAAXAEBUCSM_BUFFER_ATTRIBUTES@@@Z	0x2B41F8	.text	CDxHandleYUVBitmapRealization.UpdateAttributes_4d3d052360076faa.c	eb48f51b6d3c38eb
+?UpdateAttributes@CDxHandleYUVBitmapRealization@@UEAAXAEBUCSM_BUFFER_ATTRIBUTES@@@Z	0x2B41F8	.text	CDxHandleYUVBitmapRealization.UpdateAttributes_4d3d052360076faa.c	e06a245291603423
 ?VPBltToDecodeBitmap@CDxHandleYUVBitmapRealization@@IEAAJXZ	0x2B439C	.text	CDxHandleYUVBitmapRealization.VPBltToDecodeBitmap.c	56676b18262cdf56
 ?CopyRegion@CDecodeBitmap@@QEAAJAEBVCRegion@@PEAUID3D11Texture2D@@I@Z	0x2B45F4	.text	CDecodeBitmap.CopyRegion.c	0ee2dfb1723afe50
 ?EnsureTargetBitmap@CDecodeBitmap@@QEAAJAEBUD2D_SIZE_U@@AEBUPixelFormatInfo@@AEBVRenderTargetInfo@@@Z	0x2B485C	.text	CDecodeBitmap.EnsureTargetBitmap.c	ca184a9df9fba11f
@@ -13153,7 +13153,7 @@ McTemplateU0f_EventWriteTransfer	0x2AE15C	.text	McTemplateU0f_EventWriteTransfer
 ?QueryInterface@CColorKeyBitmap@@UEAAJAEBU_GUID@@PEAPEAX@Z	0x2B7550	.text	CColorKeyBitmap.QueryInterface_e6bf3aae49365115.c	3b5b6cf6241d2925
 ?CopyPixels@CSecondarySysmemBitmap@@UEBAJAEBV?$TMilRect@IUMilRectU@@UMil3DRectU@@UNotNeeded@RectUniqueness@@@@IIPEAE@Z	0x2B7570	.text	CSecondarySysmemBitmap.CopyPixels.c	838a9706d3027024
 ?HrFindInterface@CSecondarySysmemBitmap@@MEAAJAEBU_GUID@@PEAPEAX@Z	0x2B7680	.text	CSecondarySysmemBitmap.HrFindInterface.c	98a0b6418ec7d200
-?GenerateBlurIntermediate@ShadowHelpers@@YAJAEBVCResourceTag@@PEAVCDrawingContext@@AEBUD2D_SIZE_F@@PEAVIBitmapRealization@@AEBUD2D_POINT_2F@@MPEAPEAVIRenderTargetBitmap@@@Z	0x2B7724	.text	ShadowHelpers.GenerateBlurIntermediate.c	1094e50489b6beef
+?GenerateBlurIntermediate@ShadowHelpers@@YAJAEBVCResourceTag@@PEAVCDrawingContext@@AEBUD2D_SIZE_F@@PEAVIBitmapRealization@@AEBUD2D_POINT_2F@@MPEAPEAVIRenderTargetBitmap@@@Z	0x2B7724	.text	ShadowHelpers.GenerateBlurIntermediate.c	18aaa4210ba5ad7b
 ?GenerateMaskIntermediate@ShadowHelpers@@YAJAEBVCResourceTag@@PEAVCDrawingContext@@AEBUD2D_SIZE_F@@PEAVCBrush@@PEBVCShape@@_NAEBV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@PEAPEAVIRenderTargetBitmap@@@Z	0x2B7A04	.text	ShadowHelpers.GenerateMaskIntermediate.c	5a7e08bcf1f3562e
 ?GetPlaneOfVisual@ShadowHelpers@@YA?AUD2D_VECTOR_4F@@PEAVCVisual@@@Z	0x2B7C98	.text	ShadowHelpers.GetPlaneOfVisual.c	82cc3d89206a4782
 ?GetProjectionMatrix@ShadowHelpers@@YA?AVCMILMatrix@@AEBUD2D_VECTOR_3F@@AEBUD2D_VECTOR_4F@@_N@Z	0x2B7D5C	.text	ShadowHelpers.GetProjectionMatrix.c	8d7ca54e78004a90

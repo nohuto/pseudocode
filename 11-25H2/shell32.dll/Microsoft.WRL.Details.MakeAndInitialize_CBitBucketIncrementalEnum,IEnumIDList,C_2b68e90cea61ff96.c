@@ -17,62 +17,63 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CBitBucketIncremen
         CBitBucketIncrementalEnum **a1,
         struct CBitBucket **a2,
         struct IRecycleBinManager **a3,
-        int *a4)
+        int *a4,
+        __int64 a5)
 {
-  void *v8; // rax
-  unsigned int v9; // edi
-  CBitBucketIncrementalEnum *v10; // rbx
-  volatile int *v11; // rdx
-  int v12; // esi
-  _DWORD *v14; // rcx
-  volatile int *v15; // rdx
-  void *v16; // [rsp+40h] [rbp+8h] BYREF
+  void *v9; // rax
+  unsigned int v10; // edi
+  CBitBucketIncrementalEnum *v11; // rbx
+  volatile int *v12; // rdx
+  int v13; // esi
+  GUID *v15; // rcx
+  volatile int *v16; // rdx
+  void *v17; // [rsp+40h] [rbp+8h] BYREF
 
   *a1 = 0LL;
-  v8 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v16 = v8;
-  if ( !v8 )
+  v9 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v17 = v9;
+  if ( !v9 )
   {
-    v9 = -2147024882;
+    v10 = -2147024882;
 LABEL_14:
-    Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>(&v16);
-    return v9;
+    Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>(&v17);
+    return v10;
   }
-  v10 = CBitBucketIncrementalEnum::CBitBucketIncrementalEnum((CBitBucketIncrementalEnum *)v8);
-  v16 = 0LL;
-  v12 = CBitBucketIncrementalEnum::RuntimeClassInitialize(v10, *a2, *a3, *a4);
-  if ( v12 >= 0 )
+  v11 = CBitBucketIncrementalEnum::CBitBucketIncrementalEnum((CBitBucketIncrementalEnum *)v9);
+  v17 = 0LL;
+  v13 = CBitBucketIncrementalEnum::RuntimeClassInitialize(v11, *a2, *a3, *a4);
+  if ( v13 >= 0 )
   {
     *a1 = 0LL;
     if ( InlineIsEqualGUID(&GUID_000214f2_0000_0000_c000_000000000046, &GUID_00000000_0000_0000_c000_000000000046) )
     {
-      *a1 = v10;
-      (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v10 + 8LL))(v10);
-      v9 = 0;
+      *a1 = v11;
+      (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v11 + 8LL))(v11);
+      v10 = 0;
     }
-    else if ( InlineIsEqualGUID(v14, v14) )
+    else if ( InlineIsEqualGUID(v15, v15) )
     {
-      *a1 = v10;
-      v9 = 0;
-      (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v10 + 8LL))(v10);
+      *a1 = v11;
+      v10 = 0;
+      (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v11 + 8LL))(v11);
     }
     else
     {
-      v9 = -2147467262;
+      v10 = -2147467262;
     }
-    if ( v10 )
+    if ( v11 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IRowsetEvents>::Release(
-        (__int64)v10,
-        v15);
+        (__int64)v11,
+        v16);
     }
     goto LABEL_14;
   }
-  if ( v10 )
+  if ( v11 )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IRowsetEvents>::Release(
-      (__int64)v10,
-      v11);
+      (__int64)v11,
+      v12);
   }
-  return (unsigned int)v12;
+  return (unsigned int)v13;
 }

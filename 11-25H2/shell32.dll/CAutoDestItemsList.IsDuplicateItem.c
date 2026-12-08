@@ -18,11 +18,11 @@ bool __fastcall CAutoDestItemsList::IsDuplicateItem(CAutoDestItemsList *this, st
   bool v5; // bl
   bool result; // al
   __int64 *v7; // [rsp+20h] [rbp-28h] BYREF
-  struct IShellItem *v8; // [rsp+50h] [rbp+8h] BYREF
+  struct IShellItem v8; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = (char *)this + 40;
-  v8 = a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v8);
+  v8.lpVtbl = (struct IShellItemVtbl *)a2;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
   try
   {
     v3 = std::_Tree<std::_Tset_traits<Microsoft::WRL::ComPtr<IShellItem>,ShellItemCompare,std::allocator<Microsoft::WRL::ComPtr<IShellItem>>,0>>::_Find_lower_bound<Microsoft::WRL::ComPtr<IShellItem>>(

@@ -17,7 +17,7 @@
  *     netsetupGetPathForObjectType
  */
 
-int __fastcall netsetupBuildObjectPath(__int64 a1, int *a2, int a3, int a4, wchar_t *Dst)
+int __fastcall netsetupBuildObjectPath(__int64 a1, struct _GUID *a2, int a3, int a4, wchar_t *Dst)
 {
   const wchar_t *SubkeyPath; // rbp
   int v7; // ecx
@@ -28,9 +28,9 @@ int __fastcall netsetupBuildObjectPath(__int64 a1, int *a2, int a3, int a4, wcha
   const wchar_t *v12; // r8
   int v13; // ecx
   int v14; // r10d
-  int v16; // [rsp+20h] [rbp-78h]
-  int v17; // [rsp+28h] [rbp-70h]
-  int v18; // [rsp+30h] [rbp-68h]
+  unsigned int Data1; // [rsp+20h] [rbp-78h]
+  int Data2; // [rsp+28h] [rbp-70h]
+  int Data3; // [rsp+30h] [rbp-68h]
   int v19; // [rsp+38h] [rbp-60h]
   int v20; // [rsp+40h] [rbp-58h]
   int v21; // [rsp+48h] [rbp-50h]
@@ -47,10 +47,10 @@ int __fastcall netsetupBuildObjectPath(__int64 a1, int *a2, int a3, int a4, wcha
     PathForObjectType = netsetupGetPathForObjectType(v13, v14);
 LABEL_9:
     v27 = SubkeyPath;
-    v26 = *((unsigned __int8 *)a2 + 15);
-    v25 = *((unsigned __int8 *)a2 + 14);
-    v24 = *((unsigned __int8 *)a2 + 13);
-    v23 = *((unsigned __int8 *)a2 + 12);
+    v26 = a2->Data4[7];
+    v25 = a2->Data4[6];
+    v24 = a2->Data4[5];
+    v23 = a2->Data4[4];
     v12 = L"\\Registry\\Machine\\DEVICES\\Networking\\%ws\\{%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}%ws";
     goto LABEL_6;
   }
@@ -66,28 +66,28 @@ LABEL_9:
     goto LABEL_9;
   }
   v27 = SubkeyPath;
-  v26 = *((unsigned __int8 *)a2 + 15);
-  v25 = *((unsigned __int8 *)a2 + 14);
-  v24 = *((unsigned __int8 *)a2 + 13);
-  v23 = *((unsigned __int8 *)a2 + 12);
+  v26 = a2->Data4[7];
+  v25 = a2->Data4[6];
+  v24 = a2->Data4[5];
+  v23 = a2->Data4[4];
   v12 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\NetworkSetup2\\%ws\\{%08x-%04x-%04x-%02x%02x-%02x%02x%0"
          "2x%02x%02x%02x}%ws";
 LABEL_6:
-  v22 = *((unsigned __int8 *)a2 + 11);
-  v21 = *((unsigned __int8 *)a2 + 10);
-  v20 = *((unsigned __int8 *)a2 + 9);
-  v19 = *((unsigned __int8 *)a2 + 8);
-  v18 = *((unsigned __int16 *)a2 + 3);
-  v17 = *((unsigned __int16 *)a2 + 2);
-  v16 = *a2;
+  v22 = a2->Data4[3];
+  v21 = a2->Data4[2];
+  v20 = a2->Data4[1];
+  v19 = a2->Data4[0];
+  Data3 = a2->Data3;
+  Data2 = a2->Data2;
+  Data1 = a2->Data1;
   LODWORD(v9) = swprintf_s(
                   Dst,
                   0x100uLL,
                   v12,
                   PathForObjectType,
-                  v16,
-                  v17,
-                  v18,
+                  Data1,
+                  Data2,
+                  Data3,
                   v19,
                   v20,
                   v21,

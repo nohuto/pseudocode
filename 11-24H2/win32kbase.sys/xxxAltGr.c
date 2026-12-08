@@ -13,10 +13,8 @@ void __fastcall xxxAltGr(struct tagKE *a1, __int64 a2, __int64 a3)
   unsigned __int8 v6; // bp
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
+  __int64 v9; // rdx
+  __int64 v10; // rcx
 
   v4 = *((unsigned __int16 *)a1 + 1);
   if ( (_BYTE)v4 == 0xA5 )
@@ -33,8 +31,8 @@ void __fastcall xxxAltGr(struct tagKE *a1, __int64 a2, __int64 a3)
     }
     if ( (v4 & 0x8000u) != 0LL )
     {
-      *(_DWORD *)(W32GetUserSessionState(v4, a2, a3) + 15272) = 0;
-      if ( (*(_BYTE *)(W32GetUserSessionState(v11, v10, v12) + 15460) & 0x10) == 0 )
+      *(_DWORD *)(W32GetUserSessionState(v4, a2) + 15272) = 0;
+      if ( (*(_BYTE *)(W32GetUserSessionState(v10, v9) + 15460) & 0x10) == 0 )
       {
         xxxKeyEventEx(
           0x80A2u,
@@ -50,9 +48,9 @@ void __fastcall xxxAltGr(struct tagKE *a1, __int64 a2, __int64 a3)
           -1LL);
       }
     }
-    else if ( (*(_BYTE *)(W32GetUserSessionState(v4, a2, a3) + 15424) & 4) == 0 )
+    else if ( (*(_BYTE *)(W32GetUserSessionState(v4, a2) + 15424) & 4) == 0 )
     {
-      *(_DWORD *)(W32GetUserSessionState(v8, v7, v9) + 15272) = 1;
+      *(_DWORD *)(W32GetUserSessionState(v8, v7) + 15272) = 1;
       xxxKeyEventEx(
         0xA2u,
         0x21Du,

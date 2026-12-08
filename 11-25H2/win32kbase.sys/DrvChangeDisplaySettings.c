@@ -37,7 +37,7 @@ __int64 DrvChangeDisplaySettings(
   struct tagGRAPHICS_DEVICE *v20; // rcx
   unsigned int v21; // eax
   unsigned int v22; // r14d
-  int PruneFlag; // eax
+  __int64 v23; // rax
   __int64 v24; // r9
   unsigned int v25; // r10d
   int v26; // eax
@@ -55,16 +55,16 @@ __int64 DrvChangeDisplaySettings(
   __int64 retaddr; // [rsp+148h] [rbp+38h]
   int v41; // [rsp+180h] [rbp+70h]
   __int64 v42; // [rsp+190h] [rbp+80h] BYREF
-  va_list va; // [rsp+190h] [rbp+80h]
-  _BYTE *v44; // [rsp+198h] [rbp+88h]
-  __int64 v45; // [rsp+1A0h] [rbp+90h]
+  _BYTE *v43; // [rsp+198h] [rbp+88h]
+  __int64 v44; // [rsp+1A0h] [rbp+90h]
   va_list va1; // [rsp+1A8h] [rbp+98h] BYREF
+  va_list va; // [rsp+190h] [rbp+80h]
 
   va_start(va1, a8);
   va_start(va, a8);
   v42 = va_arg(va1, _QWORD);
-  v44 = va_arg(va1, _BYTE *);
-  v45 = va_arg(va1, _QWORD);
+  v43 = va_arg(va1, _BYTE *);
+  v44 = va_arg(va1, _QWORD);
   v9 = 0LL;
   v27 = 0;
   v29 = 0LL;
@@ -120,13 +120,13 @@ __int64 DrvChangeDisplaySettings(
     HIDWORD(v31) = v14;
     if ( a8 == -1 )
     {
-      PruneFlag = DrvGetPruneFlag(v19);
+      LODWORD(v23) = DrvGetPruneFlag(v19);
     }
     else
     {
-      PruneFlag = a8 != 0;
+      v23 = a8 != 0;
     }
-    DWORD2(v31) = PruneFlag;
+    DWORD2(v31) = v23;
   }
   v24 = 32LL;
   v25 = (__CFSHR__(v14, 2) ? 143 : 79) | (__CFSHR__(v14, 4) ? 0x100 : 0);
@@ -149,9 +149,9 @@ __int64 DrvChangeDisplaySettings(
           &v27,
           0LL,
           (bool *)va,
-          v44,
+          v43,
           0LL,
-          v45,
+          v44,
           0LL);
   v22 = v33;
   v9 = (struct _devicemodeW *)*((_QWORD *)&v32 + 1);

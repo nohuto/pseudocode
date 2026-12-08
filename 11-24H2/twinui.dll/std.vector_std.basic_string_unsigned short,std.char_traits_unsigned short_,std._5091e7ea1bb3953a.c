@@ -20,7 +20,7 @@ char *__fastcall std::vector<std::wstring>::_Emplace_reallocate<std::wstring>(__
   unsigned __int64 v10; // rdx
   unsigned __int64 size_of; // rax
   _OWORD *v12; // rax
-  _OWORD *v13; // r14
+  __int64 v13; // r14
   char *v14; // r15
   _QWORD *v15; // rdx
   _OWORD *v16; // r8
@@ -49,7 +49,7 @@ char *__fastcall std::vector<std::wstring>::_Emplace_reallocate<std::wstring>(__
   }
   size_of = std::_Get_size_of_n<32>(v7);
   v12 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  v13 = v12;
+  v13 = (__int64)v12;
   v19 = v12;
   v14 = (char *)v12 + (v5 & 0xFFFFFFFFFFFFFFE0uLL);
   try
@@ -69,7 +69,7 @@ char *__fastcall std::vector<std::wstring>::_Emplace_reallocate<std::wstring>(__
     if ( a2 != v15 )
     {
       std::_Uninitialized_move<std::wstring *>(v17, a2, v12);
-      v20 = (__int64)v13;
+      v20 = v13;
       v16 = v14 + 32;
       v15 = (_QWORD *)a1[1];
       v17 = a2;
@@ -80,9 +80,9 @@ char *__fastcall std::vector<std::wstring>::_Emplace_reallocate<std::wstring>(__
       std::_Destroy_range<std::allocator<std::wstring>>(*a1, a1[1]);
       std::_Deallocate<16,0>((void *)*a1, (struct std::nothrow_t *)((a1[2] - *a1) & 0xFFFFFFFFFFFFFFE0uLL));
     }
-    *a1 = (__int64)v13;
-    a1[1] = (__int64)&v13[2 * v8];
-    a1[2] = (__int64)&v13[2 * v7];
+    *a1 = v13;
+    a1[1] = v13 + 32 * v8;
+    a1[2] = v13 + 32 * v7;
     result = v14;
   }
   catch ( ... )

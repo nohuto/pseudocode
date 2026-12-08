@@ -16,7 +16,7 @@ void __fastcall HampDepGroupLogRundownEvents(_RTL_SRWLOCK *a1, __int64 a2)
   __int64 v5; // r9
   __int64 v6; // rdx
   PVOID v7; // [rsp+50h] [rbp-10h] BYREF
-  _RTL_SRWLOCK v8; // [rsp+58h] [rbp-8h] BYREF
+  PVOID v8; // [rsp+58h] [rbp-8h] BYREF
   int Ptr; // [rsp+80h] [rbp+20h] BYREF
   int Ptr_high; // [rsp+88h] [rbp+28h] BYREF
   int v11; // [rsp+90h] [rbp+30h] BYREF
@@ -31,7 +31,7 @@ void __fastcall HampDepGroupLogRundownEvents(_RTL_SRWLOCK *a1, __int64 a2)
     v7 = a1[13].Ptr;
     Ptr_high = HIDWORD(a1[11].Ptr);
     v11 = (int)a1[11].Ptr;
-    v8.Ptr = a1->Ptr;
+    v8 = a1->Ptr;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
       v3,
       byte_1800D5E6F,

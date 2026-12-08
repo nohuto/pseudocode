@@ -26,7 +26,7 @@ __int64 *__fastcall std::_Uninitialized_copy_n<wil::com_ptr_t<CAudioStream,wil::
     {
       ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
         v3,
-        *(__int64 *)((char *)v3 + v5));
+        *(struct IAudioEndpointVolumeCallback **)((char *)v3 + v5));
       ++v3;
       --v4;
     }

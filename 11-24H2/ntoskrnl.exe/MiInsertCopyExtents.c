@@ -17,9 +17,9 @@ unsigned int *__fastcall MiInsertCopyExtents(__int64 a1, _DWORD *a2, signed int 
   __int64 v3; // rdi
   unsigned int *result; // rax
   unsigned int *v6; // rsi
-  unsigned __int64 *v7; // rbp
+  struct _LIST_ENTRY *v7; // rbp
   __int64 i; // rdi
-  __int64 v9; // rdx
+  _DWORD *v9; // rdx
 
   v3 = a3;
   result = MiFormCopyExtents(a1, a3);
@@ -29,13 +29,13 @@ unsigned int *__fastcall MiInsertCopyExtents(__int64 a1, _DWORD *a2, signed int 
     MiLockFileExtentsExclusive();
     if ( a2 )
     {
-      v7 = (unsigned __int64 *)((char *)&unk_140E2D908 + 8 * v3);
+      v7 = (struct _LIST_ENTRY *)((char *)&unk_140E2D908 + 8 * v3);
       for ( i = 0LL; (unsigned int)i < *a2; i = (unsigned int)(i + 1) )
       {
-        v9 = (__int64)&a2[12 * i + 2];
-        if ( *(_QWORD *)(v9 + 32) != 0x8000000000000000uLL )
+        v9 = &a2[12 * i + 2];
+        if ( *((_QWORD *)v9 + 4) != 0x8000000000000000uLL )
         {
-          RtlAvlRemoveNode(v7, v9);
+          RtlAvlRemoveNode(v7, (__int64)v9);
         }
       }
     }

@@ -100,7 +100,7 @@ LABEL_14:
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                   (LPVOID *)ppwsz + 1,
                   (__int64)a2,
-                  0xFFFFFFFFFFFFFFFFuLL) < 0 )
+                  (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL) < 0 )
       {
         (*(void (__fastcall **)(LPWSTR))(*(_QWORD *)v12 + 16LL))(v12);
         goto LABEL_14;

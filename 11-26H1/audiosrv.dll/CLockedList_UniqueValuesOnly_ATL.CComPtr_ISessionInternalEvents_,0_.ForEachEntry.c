@@ -80,7 +80,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEve
         {
           ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
             v6,
-            *(_QWORD *)&DebugInfo->Type);
+            *(struct IAudioEndpointVolumeCallback **)&DebugInfo->Type);
           *((_DWORD *)v6 + 2) = DebugInfo->CriticalSection;
           v6 += 2;
           DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 16);
@@ -149,7 +149,7 @@ LABEL_8:
     LODWORD(v21) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xC7,
-                     (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+                     (__int64)"avcore\\audiocore\\Include\\LockedList.h",
                      v5);
     return (unsigned int)v21;
   }

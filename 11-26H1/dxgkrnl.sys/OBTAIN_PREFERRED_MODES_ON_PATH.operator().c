@@ -251,7 +251,7 @@ LABEL_5:
       if ( v30 >= 0 )
       {
         DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-          (__int64)v94,
+          (struct _D3DKMT_DISPLAYMODE *)v94,
           (__int64)v91,
           *(_QWORD *)(v116 + 16),
           v15);
@@ -268,7 +268,7 @@ LABEL_5:
         if ( v34 >= 0 )
         {
           DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-            (__int64)v99,
+            (struct _D3DKMT_DISPLAYMODE *)v99,
             (__int64)v91,
             *(_QWORD *)(v117 + 32),
             v32);
@@ -383,7 +383,7 @@ LABEL_95:
                     while ( 1 )
                     {
                       DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-                        (__int64)v104,
+                        (struct _D3DKMT_DISPLAYMODE *)v104,
                         *(__int64 *)v90,
                         *((_QWORD *)v91 + 4),
                         v46);
@@ -640,7 +640,7 @@ LABEL_63:
               goto LABEL_92;
             }
             DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-              (__int64)v99,
+              (struct _D3DKMT_DISPLAYMODE *)v99,
               (__int64)v91,
               *(_QWORD *)(v117 + 32),
               v32);

@@ -70,7 +70,7 @@ __int64 __fastcall OutputDuplPresentToHwQueue(struct _D3DKMT_OUTPUTDUPLPRESENTTO
   int v38; // eax
   struct DXGADAPTER **v39; // rbx
   struct DXGADAPTER **v40; // rax
-  struct DXGHWQUEUE *RemoteOutputDuplMgr; // rsi
+  struct OUTPUTDUPL_MGR *RemoteOutputDuplMgr; // rsi
   struct DXGDEVICE *v42; // rax
   __int64 v43; // r9
   DXGADAPTER **v44; // rcx

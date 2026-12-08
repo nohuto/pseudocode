@@ -130,7 +130,7 @@ void __fastcall PopPowerAdapterAdd(__int64 a1)
             v46);
         }
         PopPowerAdapterQueryStatus(a1, 0);
-        PopReleaseRwLock((signed __int64 *)&PopCB);
+        PopReleaseRwLock((UNICODE_STRING *)&PopCB);
         if ( (unsigned int)dword_140E07748 > 5 && tlgKeywordOn((__int64)&dword_140E07748, 0x400000000000LL) )
         {
           v4 = "REC Supported";
@@ -212,7 +212,7 @@ LABEL_24:
           v46);
       }
       PopPowerAdapterQueryStatus(a1, 0);
-      PopReleaseRwLock((signed __int64 *)&PopCB);
+      PopReleaseRwLock((UNICODE_STRING *)&PopCB);
       if ( (unsigned int)dword_140E07748 > 5 && tlgKeywordOn((__int64)&dword_140E07748, 0x400000000000LL) )
       {
         v9 = "REC Supported";

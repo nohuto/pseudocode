@@ -29,7 +29,7 @@ __int64 __fastcall ExpCancelTimer(PKTIMER a1)
   unsigned __int8 CurrentIrql; // bp
   unsigned int v9; // ebx
   char v10; // bl
-  volatile signed __int32 *v11; // rcx
+  struct _LIST_ENTRY *v11; // rcx
   struct _LIST_ENTRY *v12; // rdx
   struct _LIST_ENTRY *v13; // rcx
   volatile signed __int64 *v14; // rcx
@@ -46,11 +46,11 @@ __int64 __fastcall ExpCancelTimer(PKTIMER a1)
   if ( !(unsigned int)Feature_3439743290__private_IsEnabledDeviceUsageNoInline() )
   {
     v4 = (volatile signed __int32 *)&Blink[79];
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       if ( _interlockedbittestandset64(v4, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&Blink[79]);
+        KxWaitForSpinLockAndAcquire(Blink + 79);
       }
     }
     else
@@ -69,7 +69,7 @@ __int64 __fastcall ExpCancelTimer(PKTIMER a1)
     }
     v6->Flink = Flink;
     Flink->Blink = v6;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd64((volatile signed __int64 *)v4, 0LL);
     }
@@ -123,17 +123,17 @@ __int64 __fastcall ExpCancelTimer(PKTIMER a1)
   }
   if ( (unsigned int)Feature_3439743290__private_IsEnabledDeviceUsageNoInline() )
   {
-    v11 = (volatile signed __int32 *)&Blink[79];
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    v11 = Blink + 79;
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      if ( _interlockedbittestandset64(v11, 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
       {
         KxWaitForSpinLockAndAcquire(v11);
       }
     }
     else
     {
-      KiAcquireSpinLockInstrumented(v11);
+      KiAcquireSpinLockInstrumented((volatile signed __int32 *)v11);
     }
     v12 = a1[3].TimerListEntry.Flink;
     if ( v12->Blink == &a1[3].TimerListEntry )
@@ -144,7 +144,7 @@ __int64 __fastcall ExpCancelTimer(PKTIMER a1)
         v13->Flink = v12;
         v12->Blink = v13;
         v14 = (volatile signed __int64 *)&Blink[79];
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _InterlockedAnd64(v14, 0LL);
           LOBYTE(a1[4].Dpc) &= ~1u;

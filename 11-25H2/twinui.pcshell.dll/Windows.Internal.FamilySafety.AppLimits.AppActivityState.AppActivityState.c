@@ -39,7 +39,7 @@ __int64 __fastcall Windows::Internal::FamilySafety::AppLimits::AppActivityState:
   std::_Container_base12::_Alloc_proxy<std::allocator<std::_Container_proxy>>((_QWORD *)(a1 + 344));
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 384),
-    a2);
+    (struct IInspectable *)a2);
   *(_QWORD *)(a1 + 448) = 0LL;
   v6 = *(_QWORD *)(a3 + 56);
   if ( v6 )

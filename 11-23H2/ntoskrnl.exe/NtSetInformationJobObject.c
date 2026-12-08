@@ -110,8 +110,8 @@ NTSTATUS NtSetInformationJobObject(
   _ERESOURCE *v25; // rcx
   char v26; // bl
   unsigned int *v27; // r11
-  PETHREAD v28; // rdx
-  __int64 v29; // rcx
+  struct _KTHREAD *v28; // rdx
+  _EJOB *v29; // rcx
   int v30; // edx
   KPROCESSOR_MODE v31; // r14
   char v32; // al
@@ -158,7 +158,7 @@ NTSTATUS NtSetInformationJobObject(
   __int64 v73; // r9
   unsigned int v74; // edx
   int v75; // eax
-  int v76; // ebx
+  __int32 v76; // ebx
   char v77; // bl
   bool v78; // cc
   int v79; // eax
@@ -187,10 +187,10 @@ NTSTATUS NtSetInformationJobObject(
   int *v102; // r9
   int *v103; // r10
   int v104; // r8d
-  int **v105; // rbx
+  struct _SECURITY_SUBJECT_CONTEXT **v105; // rbx
   struct _SECURITY_SUBJECT_CONTEXT *v106; // rdi
-  int *v107; // rdi
-  int v108; // esi
+  struct _SECURITY_SUBJECT_CONTEXT *v107; // rdi
+  int ClientToken; // esi
   int k; // edx
   _DWORD *v110; // rax
   __int64 v111; // r8
@@ -198,7 +198,7 @@ NTSTATUS NtSetInformationJobObject(
   _DWORD *v113; // rax
   _DWORD *v114; // r8
   int v115; // edx
-  int *v116; // rax
+  struct _SECURITY_SUBJECT_CONTEXT *v116; // rax
   __int64 v117; // r8
   int JobMemoryUsageNotificationViolations; // ebx
   unsigned __int16 v119; // cx
@@ -207,7 +207,7 @@ NTSTATUS NtSetInformationJobObject(
   wchar_t *v122; // rbx
   ULONG v123; // edx
   char v124; // bl
-  PETHREAD v125; // rdi
+  struct _KTHREAD *v125; // rdi
   __int64 v126; // rdx
   int v127; // edx
   int v128; // edx
@@ -233,10 +233,10 @@ NTSTATUS NtSetInformationJobObject(
   char v148; // [rsp+A0h] [rbp-C68h]
   unsigned __int8 v149; // [rsp+A1h] [rbp-C67h]
   __int8 v150; // [rsp+A2h] [rbp-C66h]
-  unsigned int v151; // [rsp+A4h] [rbp-C64h]
+  unsigned __int32 v151; // [rsp+A4h] [rbp-C64h]
   int JobLimitInformationValidFlags; // [rsp+A8h] [rbp-C60h]
   __int64 v153; // [rsp+B0h] [rbp-C58h]
-  __int64 v154; // [rsp+B8h] [rbp-C50h] BYREF
+  _EJOB *v154; // [rsp+B8h] [rbp-C50h] BYREF
   unsigned int v155; // [rsp+C0h] [rbp-C48h] BYREF
   unsigned int v156; // [rsp+C4h] [rbp-C44h]
   PERESOURCE v157; // [rsp+C8h] [rbp-C40h]
@@ -1022,7 +1022,7 @@ LABEL_243:
                 }
                 if ( (v21[32] & 0x10) != 0 )
                 {
-                  KeFirstGroupAffinityEx((__int64)&v165, (_WORD *)v21 + 132);
+                  KeFirstGroupAffinityEx((_GROUP_AFFINITY *)&v165, (_WORD *)v21 + 132);
                   Group = v165.m128i_u16[4];
                 }
                 else
@@ -1119,7 +1119,9 @@ LABEL_353:
               }
               else
               {
-                MiniCompletionPacket = IoAllocateMiniCompletionPacket(PspNotificationPacketCallback, Context);
+                MiniCompletionPacket = IoAllocateMiniCompletionPacket(
+                                         (PIO_MINI_PACKET_CALLBACK_ROUTINE)PspNotificationPacketCallback,
+                                         Context);
                 v146 = MiniCompletionPacket;
                 if ( !MiniCompletionPacket )
                 {
@@ -1192,7 +1194,7 @@ LABEL_68:
           goto LABEL_353;
         }
         v26 = 8;
-        PspLockJobChain((__int64)Context, (__int64)Thread, 0);
+        PspLockJobChain((PESILO)Context, Thread, 0);
         if ( PspDoesJobHierarchyPermitUILimits(v21, 0) )
         {
           if ( *((_DWORD *)v21 + 144) == -2 )
@@ -1213,7 +1215,7 @@ LABEL_68:
               goto LABEL_83;
             }
             v182 = 0;
-            PspUnlockJobChain((__int64)v21, (__int64)Thread, 1);
+            PspUnlockJobChain((PESILO)v21, Thread, 1);
             v26 = 0;
             v180 = v21;
             v181 = 0;
@@ -1235,15 +1237,15 @@ LABEL_83:
           v14 = -1073741637;
         }
         v28 = Thread;
-        v29 = (__int64)v21;
+        v29 = (_EJOB *)v21;
         if ( v26 == 8 )
         {
 LABEL_85:
-          PspUnlockJobChain(v29, (__int64)v28, 0);
+          PspUnlockJobChain(v29, v28, 0);
           goto LABEL_501;
         }
 LABEL_450:
-        PspUnlockJob(v29, (__int64)v28);
+        PspUnlockJob((__int64)v29, v28);
         goto LABEL_501;
       }
       if ( (_DWORD)v5 != 15 )
@@ -1414,7 +1416,7 @@ LABEL_267:
         }
       }
       v21 = Context;
-      PspLockJobChain((__int64)Context, (__int64)Thread, 0);
+      PspLockJobChain((PESILO)Context, Thread, 0);
       v79 = *((_DWORD *)v21 + 384);
       if ( Size[0] )
       {
@@ -1527,7 +1529,7 @@ LABEL_299:
           }
 LABEL_323:
           v28 = Thread;
-          v29 = (__int64)v21;
+          v29 = (_EJOB *)v21;
           goto LABEL_85;
         }
       }
@@ -1725,14 +1727,14 @@ LABEL_439:
       {
         v124 = 8;
         v125 = Thread;
-        PspLockRootJobExclusive((__int64)Context, (__int64)Thread, &v154);
+        PspLockRootJobExclusive((__int64)Context, Thread, &v154);
         PspLockJobConditionally((__int64)v21, &v154);
         LOBYTE(v126) = v190[0] & 1;
         v14 = PspSetJobIoAttribution(v21, v126, 1, 1u);
         if ( v14 >= 0 )
         {
           PspUnlockJobConditionally((__int64)v21, &v154);
-          PspUnlockJob(v154, (__int64)v125);
+          PspUnlockJob((__int64)v154, v125);
           v124 = 0;
         }
       }
@@ -1891,7 +1893,7 @@ LABEL_359:
               }
             }
             v21 = Context;
-            v105 = (int **)((char *)Context + 1200);
+            v105 = (struct _SECURITY_SUBJECT_CONTEXT **)((char *)Context + 1200);
             if ( *((_QWORD *)Context + 150) )
             {
               v106 = 0LL;
@@ -1923,13 +1925,13 @@ LABEL_396:
               }
               else
               {
-                *v105 = (int *)v106;
+                *v105 = v106;
                 v21[151] = *(_QWORD *)&Size[1];
               }
               v107 = *v105;
-              v108 = **v105;
-              *(_OWORD *)(v107 + 2) = v193[0];
-              *((_QWORD *)v107 + 3) = *(_QWORD *)&v193[1];
+              ClientToken = (int)(*v105)->ClientToken;
+              *(_OWORD *)&v107->ImpersonationLevel = v193[0];
+              v107->ProcessAuditId = *(PVOID *)&v193[1];
               for ( k = 0; k < 3; k = v115 + 1 )
               {
                 v110 = (_DWORD *)PspNotificationLimitRateControlToleranceField((__int64)v193, k);
@@ -1939,19 +1941,19 @@ LABEL_396:
               }
               *(_QWORD *)&Size[1] = v21 + 156;
               ExAcquirePushLockExclusiveEx(v21 + 156, 0);
-              *((_QWORD *)v107 + 4) = *(_QWORD *)&v193[3] >> 12;
-              *((_QWORD *)v107 + 5) = *((_QWORD *)&v193[1] + 1) >> 12;
-              **v105 = DWORD2(v193[2]);
+              v107[1].ClientToken = (PACCESS_TOKEN)(*(_QWORD *)&v193[3] >> 12);
+              *(_QWORD *)&v107[1].ImpersonationLevel = *((_QWORD *)&v193[1] + 1) >> 12;
+              LODWORD((*v105)->ClientToken) = DWORD2(v193[2]);
               PspUnlockJobMemoryLimitsExclusive((__int64)v21, 0LL, 0LL);
-              if ( (**v105 & 0xFFFF7DFF) != 0 )
+              if ( ((__int64)(*v105)->ClientToken & 0xFFFF7DFF) != 0 )
               {
                 _InterlockedAdd64(&PspJobTimeLimitsRequest, 1uLL);
                 v21 = Context;
               }
-              if ( v108 )
+              if ( ClientToken )
               {
                 v116 = *v105;
-                if ( **v105 )
+                if ( LODWORD((*v105)->ClientToken) )
                 {
 LABEL_409:
                   if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
@@ -1967,7 +1969,7 @@ LABEL_409:
                                                            *((_QWORD *)Context + 149),
                                                            *((_QWORD *)Context + 149) + v117,
                                                            33280);
-                  PspUnlockJobMemoryLimitsShared((__int64)v21, 0LL);
+                  PspUnlockJobMemoryLimitsShared((PEJOB)v21, 0LL);
                   if ( JobMemoryUsageNotificationViolations )
                   {
                     PspScheduleEnforcementWorker(v21[162]);
@@ -1979,7 +1981,7 @@ LABEL_409:
               else
               {
                 v116 = *v105;
-                if ( !**v105 )
+                if ( !LODWORD((*v105)->ClientToken) )
                 {
                   goto LABEL_409;
                 }

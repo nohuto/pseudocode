@@ -26,8 +26,8 @@ unsigned __int64 __fastcall MiCountSystemImageCommitment(__int64 a1)
   unsigned __int64 v5; // rsi
   unsigned __int64 SessionVm; // rax
   int v7; // r13d
-  __int64 v8; // r12
-  __int64 v9; // rdi
+  _MMSUPPORT_FULL *v8; // r12
+  unsigned __int64 v9; // rdi
   LONG *SharedVm; // rbx
   KIRQL v11; // al
   unsigned __int64 v12; // rbx
@@ -35,7 +35,7 @@ unsigned __int64 __fastcall MiCountSystemImageCommitment(__int64 a1)
   int v14; // edx
   unsigned __int64 v15; // rbp
   unsigned int v16; // r14d
-  __int64 v17; // r15
+  unsigned __int64 v17; // r15
   unsigned __int64 v18; // rax
   __int64 v20; // r9
   __int64 v21; // rax
@@ -43,7 +43,7 @@ unsigned __int64 __fastcall MiCountSystemImageCommitment(__int64 a1)
   __int64 v23; // [rsp+20h] [rbp-58h]
   KIRQL v24; // [rsp+80h] [rbp+8h]
   unsigned __int64 v25; // [rsp+88h] [rbp+10h]
-  unsigned __int64 v26; // [rsp+90h] [rbp+18h]
+  _MMSUPPORT_FULL *v26; // [rsp+90h] [rbp+18h]
   __int64 *v27; // [rsp+98h] [rbp+20h] BYREF
 
   v2 = *(_QWORD *)(a1 + 48);
@@ -75,9 +75,9 @@ unsigned __int64 __fastcall MiCountSystemImageCommitment(__int64 a1)
   {
     SessionVm = (unsigned __int64)MiGetAnyMultiplexedVm(1);
   }
-  v26 = SessionVm;
+  v26 = (_MMSUPPORT_FULL *)SessionVm;
   v7 = *(_DWORD *)(v4 + 56) & 0x800;
-  v8 = SessionVm;
+  v8 = (_MMSUPPORT_FULL *)SessionVm;
   v9 = 0LL;
   v27 = MiFreePrivateFixupEntryForSystemImage(v2, 0);
   SharedVm = (LONG *)MiGetSharedVm(v8);

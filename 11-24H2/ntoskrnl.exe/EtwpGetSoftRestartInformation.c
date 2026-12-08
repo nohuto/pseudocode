@@ -37,7 +37,7 @@ __int64 __fastcall EtwpGetSoftRestartInformation(__int64 a1, unsigned int a2, _D
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = EtwpAcquireLoggerContextByLoggerId(EtwpHostSiloState, v8, 1);
+  v10 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState, v8, 1);
   v11 = v10;
   if ( v10 )
   {

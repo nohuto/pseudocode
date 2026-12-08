@@ -15,12 +15,12 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<Microsoft::WRL::Details::Deleg
 {
   _DWORD *v4; // rax
   volatile int *v5; // rdx
-  _DWORD *v6; // rbx
+  __int64 v6; // rbx
   void *v8; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v4 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
-  v6 = v4;
+  v6 = (__int64)v4;
   v8 = v4;
   if ( v4 )
   {
@@ -32,8 +32,8 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<Microsoft::WRL::Details::Deleg
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
                                                                            + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
     }
-    *((_OWORD *)v6 + 1) = *(_OWORD *)a2;
-    *((_QWORD *)v6 + 4) = *(_QWORD *)(a2 + 16);
+    *(_OWORD *)(v6 + 16) = *(_OWORD *)a2;
+    *(_QWORD *)(v6 + 32) = *(_QWORD *)(a2 + 16);
     *(_QWORD *)v6 = &Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::IEventHandler_impl<Windows::Foundation::Internal::AggregateType<bool,unsigned char>>::*)(IInspectable *,unsigned char)>::DelegateInvokeHelper<Windows::Foundation::IEventHandler<bool>,_lambda_399d538d7efbf7f82bb6ffa5911a1fbf_,-1,IInspectable *,unsigned char>::`vftable';
     if ( *a1 )
     {
@@ -41,7 +41,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<Microsoft::WRL::Details::Deleg
         *a1,
         v5);
     }
-    *a1 = (__int64)v6;
+    *a1 = v6;
     v8 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v8);

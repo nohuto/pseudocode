@@ -8,20 +8,21 @@
  */
 
 __int64 __fastcall winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IWindowMigrationEventArgs<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowMigrationEventArgs>::PreviousDpi(
-        __int64 *a1)
+        __int64 *a1,
+        __int64 a2)
 {
-  __int64 v1; // rcx
-  signed int v2; // eax
-  unsigned int v4; // [rsp+20h] [rbp-28h] BYREF
-  __int128 v5; // [rsp+28h] [rbp-20h]
-  unsigned int v6; // [rsp+50h] [rbp+8h] BYREF
-  signed int v7; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v2; // rcx
+  signed int v3; // eax
+  unsigned int v5; // [rsp+20h] [rbp-28h] BYREF
+  __int128 v6; // [rsp+28h] [rbp-20h]
+  unsigned int v7; // [rsp+50h] [rbp+8h] BYREF
+  signed int v8; // [rsp+58h] [rbp+10h] BYREF
 
-  v1 = *a1;
-  v6 = 0;
-  v4 = 0;
-  v5 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v1 + 64LL))(v1, &v6);
-  winrt::check_hresult(&v7, v2, &v4);
-  return v6;
+  v2 = *a1;
+  v7 = 0;
+  v5 = 0;
+  v6 = 0LL;
+  v3 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v2 + 64LL))(v2, &v7);
+  winrt::check_hresult(&v8, v3, &v5);
+  return v7;
 }

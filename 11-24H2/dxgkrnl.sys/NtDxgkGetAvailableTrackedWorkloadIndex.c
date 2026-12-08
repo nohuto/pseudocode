@@ -34,8 +34,8 @@ __int64 __fastcall NtDxgkGetAvailableTrackedWorkloadIndex(struct DXGDEVICE *a1)
   int v11; // eax
   struct COREDEVICEACCESS *v12; // r8
   unsigned __int64 *v13; // rax
-  volatile void *v14; // rcx
-  volatile void *v15; // rcx
+  char *v14; // rcx
+  char *v15; // rcx
   unsigned int Source; // [rsp+50h] [rbp-348h] BYREF
   int v17; // [rsp+54h] [rbp-344h] BYREF
   DXGTRACKEDWORKLOAD *v18; // [rsp+58h] [rbp-340h] BYREF
@@ -112,13 +112,13 @@ __int64 __fastcall NtDxgkGetAvailableTrackedWorkloadIndex(struct DXGDEVICE *a1)
         v14 = (char *)a1 + 528;
         if ( (unsigned __int64)a1 + 528 >= MmUserProbeAddress )
         {
-          v14 = (volatile void *)MmUserProbeAddress;
+          v14 = (char *)MmUserProbeAddress;
         }
         RtlCopyVolatileMemory(v14, &Source, 4uLL);
         v15 = (char *)a1 + 532;
         if ( (unsigned __int64)a1 + 532 >= MmUserProbeAddress )
         {
-          v15 = (volatile void *)MmUserProbeAddress;
+          v15 = (char *)MmUserProbeAddress;
         }
         RtlCopyVolatileMemory(v15, &v17, 4uLL);
         goto LABEL_11;

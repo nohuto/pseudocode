@@ -23,9 +23,8 @@ __int64 __fastcall MiSetVadFlags(__int64 a1, char a2, int a3)
   signed __int32 v8; // eax
   int v9; // r8d
   int v10; // ebp
-  unsigned __int32 v11; // ecx
-  __int64 v12; // rdx
-  signed __int32 v13; // ett
+  signed __int32 v11; // ecx
+  signed __int32 v12; // ett
   __int64 result; // rax
 
   CurrentIrql = KeGetCurrentIrql();
@@ -50,20 +49,18 @@ __int64 __fastcall MiSetVadFlags(__int64 a1, char a2, int a3)
     {
       v11 = v8 ^ ((unsigned __int8)v8 ^ (unsigned __int8)(8 * a3)) & 8;
     }
-    v12 = v11;
     if ( v7 )
     {
       v11 ^= ((unsigned __int8)v11 ^ (unsigned __int8)(4 * a3)) & 4;
     }
     if ( v10 )
     {
-      v12 = (v11 ^ (a3 << 23)) & 0x1800000;
-      v11 ^= v12;
+      v11 ^= (v11 ^ (a3 << 23)) & 0x1800000;
     }
-    v13 = v8;
+    v12 = v8;
     v8 = _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 48), v11, v8);
   }
-  while ( v13 != v8 );
+  while ( v12 != v8 );
   _InterlockedAnd((volatile signed __int32 *)(a1 + 48), 0x7FFFFFFCu);
   if ( v7 )
   {
@@ -71,8 +68,7 @@ __int64 __fastcall MiSetVadFlags(__int64 a1, char a2, int a3)
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v12) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

@@ -38,7 +38,7 @@ void __fastcall ViCreateProcessCallbackInternal(void *a1, char a2)
       v2 = Process;
       if ( (int)PsGetAllocatedFullProcessImageName((__int64)Process, &P) >= 0 )
       {
-        ViFaultsGetBaseImageName((unsigned __int16 *)P, (__int64)&SourceString);
+        ViFaultsGetBaseImageName((unsigned __int16 *)P, &SourceString);
         RtlUpcaseUnicodeString(&SourceString, &SourceString, 0);
         v3 = KeAcquireSpinLockRaiseToDpc(&ViFaultInjectionLock);
         if ( (unsigned int)ViFaultsIsAppTarget((__int64)&SourceString) )

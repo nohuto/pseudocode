@@ -25,20 +25,12 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::_AddGhostStatus(__
   int v11; // [rsp+60h] [rbp+8h] BYREF
   int v12; // [rsp+68h] [rbp+10h] BYREF
 
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v8 = *(_QWORD *)(a1 + 152);
     v10 = *(_DWORD *)(a1 + 204);
     v9 = *(_DWORD *)(v8 + 584);
-    WPP_SF_LSdL(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-      0x16u,
-      v8,
-      a2,
-      *(const wchar_t **)(v8 + 576),
-      v9,
-      v10);
+    WPP_SF_LSdL(WPP_GLOBAL_Control->Logger, 0x16u, v8, a2, *(const wchar_t **)(v8 + 576), v9, v10);
   }
   v11 = *(_DWORD *)(a1 + 204);
   v4 = v11;

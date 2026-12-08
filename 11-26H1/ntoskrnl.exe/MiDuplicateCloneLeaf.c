@@ -38,7 +38,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
   ULONG_PTR v13; // r9
   __int64 v14; // rdi
   __int16 v15; // dx
-  unsigned int v16; // r9d
+  unsigned int Value; // r9d
   unsigned __int64 v17; // r11
   unsigned __int64 v18; // r10
   unsigned int v19; // esi
@@ -61,7 +61,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
   unsigned __int64 v37; // [rsp+28h] [rbp-60h]
   __int64 v38; // [rsp+30h] [rbp-58h]
   unsigned __int64 *v39; // [rsp+38h] [rbp-50h]
-  unsigned int v40; // [rsp+90h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v40; // [rsp+90h] [rbp+8h] BYREF
   unsigned __int64 v41; // [rsp+98h] [rbp+10h] BYREF
   ULONG_PTR v42; // [rsp+A0h] [rbp+18h]
   __int64 v43; // [rsp+A8h] [rbp+20h]
@@ -76,7 +76,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
   {
     v5 = v3 >> 12;
     v6 = 1;
-    v40 = 1;
+    v40.Value = 1;
     v7 = *(_QWORD *)(48 * ((v3 >> 12) & 0xFFFFFFFFFFLL) - 0x21FFFFFFFFF0LL);
   }
   else
@@ -105,11 +105,11 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
       ++BYTE6(CurrentThread[1].Queue);
       MmAccessFault(0LL, (__int64)(v1 << 25) >> 16, 1, 0LL);
       --BYTE6(CurrentThread[1].Queue);
-      MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+      MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
       return 3221226029LL;
     }
     v6 = 0;
-    v40 = 0;
+    v40.Value = 0;
     v7 = v3;
   }
   v8 = v7 >> 5;
@@ -141,7 +141,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v41);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v41);
       }
       while ( *(__int64 *)(v14 - 0x21FFFFFFFFE8LL) < 0 );
       v1 = v37;
@@ -151,9 +151,9 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
   }
   v41 = 0xFFFFDE0000000018uLL;
   MiCopyPage(v13, v10, v15);
-  v16 = v40;
+  Value = v40.Value;
   v17 = 0x7FFFFFFFFFFFFFFFLL;
-  if ( !v40 )
+  if ( !v40.Value )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v14 + v41), 0x7FFFFFFFFFFFFFFFuLL);
   }
@@ -173,7 +173,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
     v20 = HIBYTE(v19);
   }
   LODWORD(v41) = (*(_DWORD *)(v11 + v18) >> 22) & 3;
-  if ( v16 )
+  if ( Value )
   {
     v21 = v42;
     TransitionPte = MiMakeTransitionPte(v42, v8 & 0x1F);
@@ -184,7 +184,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
     v21 = v42;
     TransitionPte = MiUpdateTransitionPteFrame(v3, v42);
   }
-  v40 = 0;
+  v40.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v38 + 24), 0x3FuLL) )
   {
     do
@@ -200,7 +200,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 a1)
   _InterlockedAnd64((volatile signed __int64 *)(v38 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   MiInitializePfnForOtherProcess(v21, v1, (v38 + 0x220000000000LL) / 48, 2064);
   v23 = v14 - 0x21FFFFFFFFF0LL;
-  v40 = 0;
+  v40.Value = 0;
   *(_QWORD *)(v14 - 0x21FFFFFFFFF0LL) = (32 * v8) ^ (*(_QWORD *)(v14 - 0x21FFFFFFFFF0LL) ^ (32 * v8)) & 0xFFFFFFFFFFFFFC1FuLL;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
   {

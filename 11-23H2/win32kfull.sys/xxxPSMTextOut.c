@@ -87,7 +87,7 @@ void __fastcall xxxPSMTextOut(Gre::Base *a1, unsigned int a2, unsigned int a3, W
       v25.right = a2 + DestinationString.Length - v17 / 2;
       TextColor = GreGetTextColor((__int64)a1);
       v20 = GreSetBkColor((__int64)a1, TextColor);
-      GreExtTextOutW((__int64)a1, a2, v18, 2, &v25, (unsigned __int16 *)&word_1C031336C, 0);
+      GreExtTextOutW((__int64)a1, a2, v18, 2, &v25, word_1C031336C, 0);
       GreSetBkColor((__int64)a1, v20);
     }
     if ( v6 != (unsigned __int16 *)&unk_1C0365E00 )

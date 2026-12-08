@@ -15,7 +15,7 @@
  *     RtlpSanitizeContextFlags
  */
 
-int __fastcall KyRaiseException(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+int __fastcall KyRaiseException(EXCEPTION_RECORD *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   __int64 v4; // rdi
   char PreviousMode; // r15
@@ -103,12 +103,12 @@ LABEL_11:
             if ( (CurrentThread->MiscFlags & 0x100000) != 0 )
             {
               v31 = 0LL;
-              if ( (int)KeVerifyContextXStateCetU((__int64)CurrentThread, v4, &v31) < 0
+              if ( (int)KeVerifyContextXStateCetU(CurrentThread, v4, &v31) < 0
                 || (v34 = 0LL,
                     v35 = 0LL,
                     (int)KeVerifyContextRecord((__int64)CurrentThread, v4, v19, (unsigned int *)&v34, &v31) < 0) )
               {
-                *(_DWORD *)(a1 + 4) |= 1u;
+                a1->ExceptionFlags |= 1u;
                 v17 = 0;
               }
             }

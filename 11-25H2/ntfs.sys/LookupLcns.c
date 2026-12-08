@@ -68,8 +68,12 @@ char __fastcall LookupLcns(_LIST_ENTRY *a1, __int64 a2, __int64 a3, unsigned int
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x161BB9u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1448889LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 184),
+        1448889LL);
     }
     v15 = *(_QWORD *)v17;
 LABEL_14:

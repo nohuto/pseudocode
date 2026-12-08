@@ -102,7 +102,7 @@ __int64 __fastcall VrpHandleIoctlUnloadDifferencingHiveForHost(__int64 a1, unsig
 LABEL_20:
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&VrpHostLoadedHivesLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&VrpHostLoadedHivesLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&VrpHostLoadedHivesLock);
     }
     KeAbPostRelease((ULONG_PTR)&VrpHostLoadedHivesLock);
     if ( v5 )
@@ -130,7 +130,7 @@ LABEL_20:
         VrpHostLoadedHives = (__int64)v5;
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&VrpHostLoadedHivesLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&VrpHostLoadedHivesLock);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&VrpHostLoadedHivesLock);
         }
         KeAbPostRelease((ULONG_PTR)&VrpHostLoadedHivesLock);
       }

@@ -12,21 +12,21 @@ int __fastcall SingleViewExperienceTelemetry::OnPriorityBoostRequested<unsigned 
         const WCHAR **a2,
         _DWORD *a3,
         char *a4,
-        int *a5,
+        _FILETIME *a5,
         char *a6)
 {
   __int64 v10; // rax
   __int64 v11; // r10
   const WCHAR *v12; // r8
   const WCHAR *v13; // rdx
-  int v14; // ecx
+  DWORD dwLowDateTime; // ecx
   __int64 v15; // rax
   __int64 v16; // rcx
   int v17; // ecx
   int v18; // eax
   char v20; // [rsp+38h] [rbp-69h] BYREF
   char v21; // [rsp+39h] [rbp-68h] BYREF
-  int v22; // [rsp+3Ch] [rbp-65h] BYREF
+  DWORD v22; // [rsp+3Ch] [rbp-65h] BYREF
   _DWORD v23[2]; // [rsp+40h] [rbp-61h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+48h] [rbp-59h] BYREF
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+58h] [rbp-49h] BYREF
@@ -43,7 +43,7 @@ int __fastcall SingleViewExperienceTelemetry::OnPriorityBoostRequested<unsigned 
   __int64 v36; // [rsp+A0h] [rbp-1h]
   char *v37; // [rsp+A8h] [rbp+7h]
   __int64 v38; // [rsp+B0h] [rbp+Fh]
-  int *v39; // [rsp+B8h] [rbp+17h]
+  DWORD *v39; // [rsp+B8h] [rbp+17h]
   __int64 v40; // [rsp+C0h] [rbp+1Fh]
   char *v41; // [rsp+C8h] [rbp+27h]
   __int64 v42; // [rsp+D0h] [rbp+2Fh]
@@ -62,13 +62,13 @@ int __fastcall SingleViewExperienceTelemetry::OnPriorityBoostRequested<unsigned 
       v40 = 4LL;
       v20 = *a6;
       v36 = 4LL;
-      v14 = *a5;
+      dwLowDateTime = a5->dwLowDateTime;
       v21 = *a4;
       v23[0] = *a3;
       v41 = &v20;
       v39 = &v22;
       v37 = &v21;
-      v22 = v14;
+      v22 = dwLowDateTime;
       v35 = v23;
       v15 = -1LL;
       v42 = 1LL;

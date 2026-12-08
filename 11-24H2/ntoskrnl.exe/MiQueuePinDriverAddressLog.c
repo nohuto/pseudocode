@@ -119,7 +119,7 @@ LABEL_17:
       goto LABEL_20;
     }
   }
-  while ( !(unsigned int)RtlInterlockedSetClearRun((__int64)&stru_140EF5040, v8, 1u) );
+  while ( !(unsigned int)RtlInterlockedSetClearRun(&stru_140EF5040, v8, 1u) );
   if ( v8 >= 0x800 )
   {
     goto LABEL_20;
@@ -197,15 +197,13 @@ LABEL_17:
   {
     LODWORD(v26) = v21 | 4;
   }
-  v18 = (char *)MiPinDriverAddressLog;
   MiPinDriverAddressLog[v8] = v26;
 LABEL_23:
   if ( CurrentIrql < 2u )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v18) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

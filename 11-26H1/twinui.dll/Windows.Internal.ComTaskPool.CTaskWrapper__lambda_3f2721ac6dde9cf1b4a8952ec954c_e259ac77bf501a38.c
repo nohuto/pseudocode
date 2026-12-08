@@ -11,7 +11,7 @@ _DWORD *__fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_3f2721ac
         _DWORD *a1,
         char a2)
 {
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)(a1 + 6));
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)a1 + 1);
   a1[3] = -1073741823;
   if ( (a2 & 1) != 0 )
   {

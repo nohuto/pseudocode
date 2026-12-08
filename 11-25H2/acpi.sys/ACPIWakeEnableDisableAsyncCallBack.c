@@ -25,7 +25,7 @@ void __fastcall ACPIWakeEnableDisableAsyncCallBack(__int64 *a1, int a2, __int64 
   KIRQL v13; // al
   __int64 v14; // rdx
   KIRQL v15; // r8
-  __int64 *v16; // rcx
+  __int64 **v16; // rcx
   __int64 v17; // r14
   __int64 v18; // r12
   char v19; // r11
@@ -40,7 +40,7 @@ void __fastcall ACPIWakeEnableDisableAsyncCallBack(__int64 *a1, int a2, __int64 
   int v28; // ecx
   int v29; // eax
   char v30; // cl
-  unsigned int v31; // ebx
+  int v31; // ebx
   const char *v32; // rcx
   __int64 v33; // rax
   __int64 v34; // rax
@@ -85,11 +85,11 @@ void __fastcall ACPIWakeEnableDisableAsyncCallBack(__int64 *a1, int a2, __int64 
   v14 = *a4;
   v15 = v13;
   v40 = v13;
-  if ( *(__int64 **)(*a4 + 8) != a4 || (v16 = (__int64 *)a4[1], (__int64 *)*v16 != a4) )
+  if ( *(__int64 **)(*a4 + 8) != a4 || (v16 = (__int64 **)a4[1], *v16 != a4) )
   {
     __fastfail(3u);
   }
-  *v16 = v14;
+  *v16 = (__int64 *)v14;
   *(_QWORD *)(v14 + 8) = v16;
   if ( a2 < 0 )
   {
@@ -206,7 +206,7 @@ void __fastcall ACPIWakeEnableDisableAsyncCallBack(__int64 *a1, int a2, __int64 
     }
     if ( v31 != 259 )
     {
-      ACPIWakeEnableDisableAsyncCallBack(a1, v31, 0LL, v17);
+      ACPIWakeEnableDisableAsyncCallBack(a1, v31, 0LL, (__int64 *)v17);
     }
   }
 }

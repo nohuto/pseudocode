@@ -16,7 +16,7 @@ __int64 __fastcall SepSetTokenAllApplicationPackagesPolicy(__int64 a1, unsigned 
   __int128 v8; // [rsp+40h] [rbp-20h]
   __int64 *v9; // [rsp+50h] [rbp-10h]
   __int64 v10; // [rsp+70h] [rbp+10h] BYREF
-  int v11; // [rsp+78h] [rbp+18h] BYREF
+  _PS_PKG_CLAIM v11; // [rsp+78h] [rbp+18h] BYREF
 
   v9 = 0LL;
   v10 = a2;
@@ -30,6 +30,6 @@ __int64 __fastcall SepSetTokenAllApplicationPackagesPolicy(__int64 a1, unsigned 
   v5[1] = 1;
   v3 = *(_DWORD **)(a1 + 776);
   p_DestinationString = &DestinationString;
-  v11 = 4;
+  v11.Flags = 4;
   return AuthzBasepSetSecurityAttributesToken(v3, &v11, (__int64)v5);
 }

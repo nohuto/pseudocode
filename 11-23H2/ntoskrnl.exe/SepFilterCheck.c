@@ -26,11 +26,11 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
   int v10; // r14d
   int *v11; // r15
   __int16 v12; // ax
-  __int64 v13; // r13
+  ACL *v13; // r13
   PVOID *p_P; // rbx
   int v15; // eax
   __int64 v17; // rax
-  __int64 v18; // r12
+  ACL *v18; // r12
   unsigned int v19; // edx
   unsigned int v20; // edi
   unsigned __int16 v21; // dx
@@ -76,14 +76,14 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
   {
     if ( v12 >= 0 )
     {
-      v13 = *(_QWORD *)(a1 + 24);
+      v13 = *(ACL **)(a1 + 24);
     }
     else
     {
       v17 = *(unsigned int *)(a1 + 12);
       if ( (_DWORD)v17 )
       {
-        v13 = a1 + v17;
+        v13 = (ACL *)(a1 + v17);
       }
       else
       {
@@ -106,33 +106,33 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
   {
     while ( 1 )
     {
-      v18 = v13 + 8;
+      v18 = v13 + 1;
       v19 = 0;
-      if ( !*(_WORD *)(v13 + 4) )
+      if ( !v13->AceCount )
       {
         break;
       }
-      while ( v19 < v8 || *(_BYTE *)v18 != 21 )
+      while ( v19 < v8 || v18->AclRevision != 21 )
       {
         ++v19;
-        v18 += *(unsigned __int16 *)(v18 + 2);
-        if ( v19 >= *(unsigned __int16 *)(v13 + 4) )
+        v18 = (ACL *)((char *)v18 + v18->AclSize);
+        if ( v19 >= v13->AceCount )
         {
           goto LABEL_21;
         }
       }
       v20 = v19;
-      if ( (*(_BYTE *)(v18 + 1) & 8) != 0 )
+      if ( (v18->Sbz1 & 8) != 0 )
       {
         LOBYTE(v15) = v42;
       }
       else
       {
-        v21 = 4 * (*(unsigned __int8 *)(v18 + 9) + 2);
-        v22 = *(unsigned __int16 *)(v18 + 2) - v21;
+        v21 = 4 * (v18[1].Sbz1 + 2);
+        v22 = v18->AclSize - v21;
         LOWORD(a5) = v21;
         v39 = v21;
-        if ( v22 - 8 <= 0 || (v40 = *(_DWORD *)(v18 + 4), (v40 & 0xFF000000) != 0) )
+        if ( v22 - 8 <= 0 || (v40 = *(_DWORD *)&v18->AceCount, (v40 & 0xFF000000) != 0) )
         {
           v9 = -1073741705;
           break;
@@ -176,9 +176,9 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
           v26 = 0LL;
           v27 = 0LL;
         }
-        v28 = (int *)(v21 + v18 + 8);
+        v28 = (int *)((char *)&v18[1] + v21);
         v29 = *(_QWORD *)(v6 + 776);
-        v38 = *(unsigned __int16 *)(v18 + 2) - v39 - 8;
+        v38 = v18->AclSize - v39 - 8;
         v37 = v26;
         v30 = *p_P;
         a5 = v28;
@@ -190,7 +190,7 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
         if ( v43 != 1 )
         {
           v31 = (unsigned __int8)v42;
-          if ( (*(_BYTE *)(v18 + 1) & 0x40) != 0 )
+          if ( (v18->Sbz1 & 0x40) != 0 )
           {
             v31 = 1;
           }
@@ -225,7 +225,7 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
                  v35,
                  v36,
                  a5,
-                 (unsigned int)*(unsigned __int16 *)(v18 + 2) - v39 - 8,
+                 (unsigned int)v18->AclSize - v39 - 8,
                  1,
                  1,
                  &v43);
@@ -239,7 +239,7 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, __int64 a3, char a4, in
           if ( v43 != 1 )
           {
             v15 = (unsigned __int8)v42;
-            if ( (*(_BYTE *)(v18 + 1) & 0x40) != 0 )
+            if ( (v18->Sbz1 & 0x40) != 0 )
             {
               v15 = 1;
             }

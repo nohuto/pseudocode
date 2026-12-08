@@ -22,8 +22,8 @@ __int64 __fastcall CAuthenticationManager::RuntimeClassInitialize(
   int v11; // [rsp+40h] [rbp+8h] BYREF
 
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 2,
-    (__int64)a2);
+    (RTL_SRWLOCK *)this + 2,
+    (struct IWICBitmapSource *)a2);
   Event = CreateEventExW(0LL, 0LL, 1u, 0x1F0003u);
   *((_QWORD *)this + 11) = Event;
   if ( !Event )

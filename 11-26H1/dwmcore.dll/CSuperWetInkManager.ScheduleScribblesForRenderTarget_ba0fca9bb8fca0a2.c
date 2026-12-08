@@ -28,7 +28,7 @@ __int64 __fastcall CSuperWetInkManager::ScheduleScribblesForRenderTarget(
   __int64 v10; // rax
   __int64 v11; // rax
   __int64 v12; // rax
-  __int64 *v13; // rcx
+  struct CSuperWetSource *v13; // rcx
   __int64 v14; // rdx
   __int64 v15; // rax
   __int64 v16; // rax
@@ -76,7 +76,7 @@ LABEL_19:
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x80000) != 0 )
       {
         McTemplateU0t_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_COMPUTESCRIBBLE_INCOMPATIBLE,
           18LL);
       }
@@ -99,7 +99,7 @@ LABEL_19:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x80000) != 0 )
     {
       McTemplateU0t_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_COMPUTESCRIBBLE_INCOMPATIBLE,
         17LL);
     }
@@ -107,11 +107,11 @@ LABEL_19:
   }
   v11 = (*(__int64 (__fastcall **)(struct IMonitorTarget *))(*(_QWORD *)a2 + 224LL))(a2);
   v12 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 40LL))(v11);
-  v13 = *(__int64 **)this;
+  v13 = *(struct CSuperWetSource **)this;
   v14 = v12;
   v15 = **(_QWORD **)this;
   v24 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, __int64, __int64, void (__fastcall ****)(_QWORD)))(v15 + 328))(
+  if ( (*(int (__fastcall **)(struct CSuperWetSource *, __int64, __int64, void (__fastcall ****)(_QWORD)))(v15 + 328))(
          v13,
          v14,
          (__int64)v9 + 16,

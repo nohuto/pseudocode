@@ -17,7 +17,7 @@ __int64 __fastcall KiGenericCallDpcInitiatorDpc(__int64 a1, _QWORD *a2)
 
   CurrentPrcb = KeGetCurrentPrcb();
   DpcWatchdogCount = CurrentPrcb->DpcWatchdogCount;
-  KiInitiateGenericCallDpc((__int64)CurrentPrcb, a2);
+  KiInitiateGenericCallDpc(CurrentPrcb, a2);
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 13 )
   {
@@ -36,5 +36,5 @@ __int64 __fastcall KiGenericCallDpcInitiatorDpc(__int64 a1, _QWORD *a2)
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
-  return KeSignalGate((__int64)(a2 + 10), 0);
+  return KeSignalGate((_KGATE *)(a2 + 10), 0);
 }

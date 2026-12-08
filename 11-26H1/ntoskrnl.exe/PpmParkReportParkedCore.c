@@ -12,9 +12,9 @@
  *     PpmIdleUpdateProcessorLatencyLimit
  */
 
-__int64 __fastcall PpmParkReportParkedCore(__int64 a1)
+__int64 __fastcall PpmParkReportParkedCore(struct _KPRCB *a1)
 {
-  unsigned int v1; // ebx
+  unsigned int Number; // ebx
   int v3; // eax
   int v4; // esi
   char v5; // bp
@@ -26,11 +26,11 @@ __int64 __fastcall PpmParkReportParkedCore(__int64 a1)
   signed __int32 v12; // eax
   signed __int32 v13; // ett
 
-  v1 = *(_DWORD *)(a1 + 36);
-  v3 = KeCheckProcessorAffinityEx(&PpmParkNewSoftParkingMask.Count, v1);
+  Number = a1->Number;
+  v3 = KeCheckProcessorAffinityEx(&PpmParkNewSoftParkingMask.Count, Number);
   v4 = (v3 != 0) + 1;
   v5 = v3 != 0;
-  if ( (unsigned int)KeCheckProcessorAffinityEx(&PpmParkNewForceParkingMask.Count, v1) )
+  if ( (unsigned int)KeCheckProcessorAffinityEx(&PpmParkNewForceParkingMask.Count, Number) )
   {
     v4 = 3;
     v6 = 1;
@@ -40,12 +40,12 @@ __int64 __fastcall PpmParkReportParkedCore(__int64 a1)
   {
     v6 = 0;
   }
-  KeTransitionProcessorParkState((struct _KPRCB *)a1, v4);
-  v7 = *(_DWORD *)(a1 + 36);
-  *(_BYTE *)(a1 + 35492) = 1;
-  KeInterlockedSetProcessorAffinityEx((__int64)&PpmPerfCoreParkingMask, v7);
+  KeTransitionProcessorParkState(a1, v4);
+  v7 = a1->Number;
+  a1->PowerState.Parked = 1;
+  KeInterlockedSetProcessorAffinityEx(&PpmPerfCoreParkingMask, v7);
   v8 = KeDisableInterrupts();
-  *(_QWORD *)(a1 + 11808) = *(unsigned int *)(a1 + 34496);
+  *(_QWORD *)&a1->InterruptLastCount = a1->InterruptCount;
   if ( v8 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
@@ -69,13 +69,13 @@ __int64 __fastcall PpmParkReportParkedCore(__int64 a1)
   }
   if ( v5 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, *(_DWORD *)(a1 + 36));
-    *(_BYTE *)(a1 + 35493) = 1;
+    KeInterlockedSetProcessorAffinityEx(&PpmParkSoftParkingMask, a1->Number);
+    a1->PowerState.SoftParked = 1;
   }
   if ( v6 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkForceParkingMask, *(_DWORD *)(a1 + 36));
+    KeInterlockedSetProcessorAffinityEx(&PpmParkForceParkingMask, a1->Number);
   }
-  PpmEventCoreParkingStateChangeEx(a1, v5);
-  return PpmIdleUpdateProcessorLatencyLimit((struct _KPRCB *)a1, 0LL);
+  PpmEventCoreParkingStateChangeEx((__int64)a1, v5);
+  return PpmIdleUpdateProcessorLatencyLimit(a1, 0LL);
 }

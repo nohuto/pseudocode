@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   _DWORD *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r11
-  _DWORD *v6; // rdx
+  GUID *v6; // rdx
   _DWORD *v7; // rcx
   _DWORD *v9; // rcx
   _QWORD *v10; // r8

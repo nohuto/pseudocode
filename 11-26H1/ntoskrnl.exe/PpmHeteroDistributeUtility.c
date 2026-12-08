@@ -205,7 +205,7 @@ LABEL_5:
         if ( (unsigned int)RtlSubtractAffinityEx(
                              (struct _KAFFINITY_EX *)(v15 + *(_QWORD *)(v3 + 1256) + 24LL),
                              v11,
-                             (__int64)&v43) )
+                             &v43) )
         {
           v12 = 1;
           v10 = 0;
@@ -271,7 +271,7 @@ LABEL_33:
         v29 = 0;
         if ( !PpmPerfQosEnabled )
         {
-          RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(*(_QWORD *)(v3 + 1256) + 24LL), v11, (__int64)&v43);
+          RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(*(_QWORD *)(v3 + 1256) + 24LL), v11, &v43);
           *((_QWORD *)&v38 + 1) = v43.Bitmap[0];
           i = 0;
           *(_QWORD *)&v38 = &v43;

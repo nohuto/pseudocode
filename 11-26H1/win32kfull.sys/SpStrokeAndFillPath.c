@@ -154,7 +154,7 @@ LABEL_5:
 LABEL_7:
           v15 = OffStrokeAndFillPath(
                   (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, POINTL *, MIX, FLONG))v14,
-                  (int *)&v26,
+                  &v26,
                   v17,
                   this,
                   v13,

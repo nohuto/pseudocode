@@ -11,19 +11,19 @@ __int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOp
         __int64 a1)
 {
   __int64 result; // rax
-  __int64 v2; // rax
+  IUnknownVtbl *v2; // rax
   signed __int32 v3[10]; // [rsp+0h] [rbp-28h] BYREF
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v4; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+38h] [rbp+10h] BYREF
 
   result = (unsigned int)_InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 136), 0xFFFFFFFF);
   if ( (_DWORD)result == 1 )
   {
     _InterlockedOr(v3, 0);
-    v2 = *(_QWORD *)(a1 + 120);
+    v2 = *(IUnknownVtbl **)(a1 + 120);
     *(_QWORD *)(a1 + 120) = 0LL;
-    v5 = 0LL;
-    v4 = v2;
+    v5.lpVtbl = 0LL;
+    v4.lpVtbl = v2;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v4);
     return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v5);
   }

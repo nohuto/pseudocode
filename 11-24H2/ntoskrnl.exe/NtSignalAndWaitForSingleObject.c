@@ -107,7 +107,7 @@ LABEL_16:
         }
         if ( KeAreAllApcsDisabled() )
         {
-          ObpDeferObjectDeletion((signed __int64)v18);
+          ObpDeferObjectDeletion((LIST_ENTRY *)v18);
         }
         else
         {
@@ -194,7 +194,7 @@ LABEL_13:
             }
             if ( KeAreAllApcsDisabled() )
             {
-              ObpDeferObjectDeletion((signed __int64)v10);
+              ObpDeferObjectDeletion((LIST_ENTRY *)v10);
             }
             else
             {

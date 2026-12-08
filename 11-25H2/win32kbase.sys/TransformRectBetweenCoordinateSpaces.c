@@ -38,15 +38,15 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
   __int64 v22; // r9
   int v23; // ebx
   int v24; // eax
-  LONG v26; // ebx
+  __int32 v26; // ebx
   int v27; // r15d
   int v28; // r13d
   struct tagRECT *v29; // rax
-  LONG right; // r10d
+  int right; // r10d
   __m128i v31; // xmm0
   unsigned __int64 v32; // rax
   unsigned __int64 v33; // xmm0_8
-  LONG top; // ecx
+  int top; // ecx
   unsigned __int64 v35; // rax
   int v36; // ebx
   int v37; // eax
@@ -71,14 +71,14 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
   int v56; // [rsp+40h] [rbp-79h]
   __int64 (__fastcall *v57)(__int64, __int64, _QWORD); // [rsp+50h] [rbp-69h] BYREF
   __int64 v58; // [rsp+58h] [rbp-61h]
-  __m128i *v59; // [rsp+60h] [rbp-59h]
+  struct tagRECT *v59; // [rsp+60h] [rbp-59h]
   struct tagRECT v60; // [rsp+68h] [rbp-51h] BYREF
   __m128i v61; // [rsp+80h] [rbp-39h] BYREF
   __m128i v62; // [rsp+90h] [rbp-29h] BYREF
-  __m128i v63; // [rsp+A0h] [rbp-19h] BYREF
+  struct tagRECT v63; // [rsp+A0h] [rbp-19h] BYREF
   struct tagRECT v64; // [rsp+B0h] [rbp-9h] BYREF
 
-  v59 = (__m128i *)a1;
+  v59 = a1;
   if ( a3 )
   {
     CurrentThreadDpiAwarenessContext = *(_DWORD *)(*(_QWORD *)(a3 + 40) + 288LL);
@@ -199,41 +199,41 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
           v56 = _mm_cvtsi128_si32(v61);
         }
         v57 = (__int64 (__fastcall *)(__int64, __int64, _QWORD))v58;
-        v36 = LogicalToPhysicalDPIRect((__int64)&v61, &v61, v9, (__int64 *)&v57);
-        v37 = PhysicalToLogicalDPIRect((__int64)&v61, &v61, CurrentThreadDpiAwarenessContext, (__int64 *)&v57);
+        v36 = LogicalToPhysicalDPIRect((struct tagRECT *)&v61, &v61, v9, (__int64 *)&v57);
+        v37 = PhysicalToLogicalDPIRect((LPRECT)&v61, &v61, CurrentThreadDpiAwarenessContext, (__int64 *)&v57);
         v17 = v55;
         v38 = v36 | v37;
         v26 = v54;
         v11 |= v38;
         if ( v55 )
         {
-          v50 = v63.m128i_i32[0];
-          if ( v63.m128i_i32[0] >= v61.m128i_i32[0] )
+          v50 = v63.left;
+          if ( v63.left >= v61.m128i_i32[0] )
           {
             v50 = v61.m128i_i32[0];
           }
-          v63.m128i_i32[0] = v50;
-          v51 = v63.m128i_i32[1];
-          if ( v63.m128i_i32[1] >= v61.m128i_i32[1] )
+          v63.left = v50;
+          v51 = v63.top;
+          if ( v63.top >= v61.m128i_i32[1] )
           {
             v51 = v61.m128i_i32[1];
           }
-          v63.m128i_i32[1] = v51;
-          v52 = v63.m128i_i32[2];
-          if ( v63.m128i_i32[2] <= v61.m128i_i32[2] )
+          v63.top = v51;
+          v52 = v63.right;
+          if ( v63.right <= v61.m128i_i32[2] )
           {
             v52 = v61.m128i_i32[2];
           }
-          v63.m128i_i32[2] = v52;
-          if ( v63.m128i_i32[3] <= v61.m128i_i32[3] )
+          v63.right = v52;
+          if ( v63.bottom <= v61.m128i_i32[3] )
           {
-            v63.m128i_i32[3] = v61.m128i_i32[3];
+            v63.bottom = v61.m128i_i32[3];
           }
         }
         else
         {
           v17 = 1LL;
-          v63 = v61;
+          v63 = (struct tagRECT)v61;
           v55 = 1;
         }
       }
@@ -266,7 +266,7 @@ LABEL_24:
         v61.m128i_i64[0] = *(_QWORD *)&v64.left;
         v48 = TransformOffscreenAdjacentRect(
                 v62.m128i_i32,
-                v63.m128i_i32,
+                &v63.left,
                 (struct tagRECT *)&v61,
                 CurrentThreadDpiAwarenessContext,
                 v9);
@@ -287,7 +287,7 @@ LABEL_24:
         v61.m128i_i32[2] = v39.right;
         v42 = TransformOffscreenAdjacentRect(
                 v62.m128i_i32,
-                v63.m128i_i32,
+                &v63.left,
                 (struct tagRECT *)&v61,
                 CurrentThreadDpiAwarenessContext,
                 v9);
@@ -303,7 +303,7 @@ LABEL_24:
         v61.m128i_i32[3] = v28;
         v53 = TransformOffscreenAdjacentRect(
                 v62.m128i_i32,
-                v63.m128i_i32,
+                &v63.left,
                 (struct tagRECT *)&v61,
                 CurrentThreadDpiAwarenessContext,
                 v9);
@@ -317,7 +317,7 @@ LABEL_24:
       v64.left = v39.left;
       v64.top = v27;
       v64.right = v39.right;
-      v24 = TransformOffscreenAdjacentRect(v62.m128i_i32, v63.m128i_i32, &v64, CurrentThreadDpiAwarenessContext, v9);
+      v24 = TransformOffscreenAdjacentRect(v62.m128i_i32, &v63.left, &v64, CurrentThreadDpiAwarenessContext, v9);
     }
     else
     {
@@ -329,8 +329,8 @@ LABEL_12:
         return v11;
       }
       v57 = MonitorFromRect((__int64)a2, v21, v9, v22);
-      v23 = LogicalToPhysicalDPIRect((__int64)&v63, a2, v9, (__int64 *)&v57);
-      v24 = v23 | PhysicalToLogicalDPIRect((__int64)&v63, &v63, CurrentThreadDpiAwarenessContext, (__int64 *)&v57);
+      v23 = LogicalToPhysicalDPIRect(&v63, a2, v9, (__int64 *)&v57);
+      v24 = v23 | PhysicalToLogicalDPIRect(&v63, &v63, CurrentThreadDpiAwarenessContext, (__int64 *)&v57);
     }
     v11 |= v24;
     goto LABEL_12;

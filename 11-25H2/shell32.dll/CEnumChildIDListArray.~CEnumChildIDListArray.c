@@ -12,5 +12,5 @@ void __fastcall CEnumChildIDListArray::~CEnumChildIDListArray(CEnumChildIDListAr
   CEnumIDListArrayBase::~CEnumIDListArrayBase((CEnumChildIDListArray *)((char *)this + 32));
   *((_QWORD *)this + 2) = &CEnumIDListBase::`vftable'{for `IEnumIDList'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

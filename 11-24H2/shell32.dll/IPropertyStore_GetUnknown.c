@@ -7,16 +7,16 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall IPropertyStore_GetUnknown(__int64 *a1, __int64 a2, __int64 a3, void **a4)
+__int64 __fastcall IPropertyStore_GetUnknown(struct IPropertyStore *a1, __int64 a2, __int64 a3, void **a4)
 {
-  __int64 v5; // rax
+  struct IPropertyStoreVtbl *lpVtbl; // rax
   int v6; // ebx
   PROPVARIANT pvar; // [rsp+20h] [rbp-28h] BYREF
 
   *a4 = 0LL;
-  v5 = *a1;
+  lpVtbl = a1->lpVtbl;
   memset(&pvar, 0, sizeof(pvar));
-  v6 = (*(__int64 (__fastcall **)(__int64 *, __int64, PROPVARIANT *))(v5 + 40))(a1, a2, &pvar);
+  v6 = ((__int64 (__fastcall *)(struct IPropertyStore *, __int64, PROPVARIANT *))lpVtbl->GetValue)(a1, a2, &pvar);
   if ( v6 >= 0 )
   {
     v6 = QueryInterfacePropVariant(&pvar, &GUID_0000000c_0000_0000_c000_000000000046, a4);

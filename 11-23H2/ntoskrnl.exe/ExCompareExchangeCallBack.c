@@ -23,12 +23,12 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-char __fastcall ExCompareExchangeCallBack(signed __int64 *a1, _EX_RUNDOWN_REF *a2, __int64 a3)
+char __fastcall ExCompareExchangeCallBack(_EX_RUNDOWN_REF *a1, _EX_RUNDOWN_REF *a2, __int64 a3)
 {
-  signed __int64 i; // rbx
+  unsigned __int64 i; // rbx
   signed __int64 *v7; // rsi
-  signed __int64 Count; // rax
-  signed __int64 v9; // rtt
+  unsigned __int64 Count; // rax
+  unsigned __int64 v9; // rtt
   signed __int64 v11; // rax
   unsigned __int64 v12; // rdi
   unsigned __int8 CurrentIrql; // cl
@@ -47,9 +47,12 @@ char __fastcall ExCompareExchangeCallBack(signed __int64 *a1, _EX_RUNDOWN_REF *a
     return 0;
   }
   _m_prefetchw(a1);
-  for ( i = *a1; (a3 ^ (unsigned __int64)i) <= 0xF; i = v11 )
+  for ( i = a1->Count; (a3 ^ i) <= 0xF; i = v11 )
   {
-    v11 = _InterlockedCompareExchange64(a1, ((unsigned __int64)a2 | 0xF) & -(__int64)(a2 != 0LL), i);
+    v11 = _InterlockedCompareExchange64(
+            (volatile signed __int64 *)a1,
+            ((unsigned __int64)a2 | 0xF) & -(__int64)(a2 != 0LL),
+            i);
     if ( i == v11 )
     {
       break;

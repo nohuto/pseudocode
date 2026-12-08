@@ -13,7 +13,7 @@
 unsigned __int64 __fastcall RtlXSaveS(__int64 _RCX, unsigned __int64 a2)
 {
   unsigned __int64 result; // rax
-  _QWORD *v3; // rcx
+  _XSAVE_AREA_HEADER *v3; // rcx
 
   if ( (SharedUserData.XState.ControlFlags & 2) == 0 )
   {
@@ -25,8 +25,8 @@ unsigned __int64 __fastcall RtlXSaveS(__int64 _RCX, unsigned __int64 a2)
   __asm { xsaves  byte ptr [rcx] }
   if ( KiUserCetPl3SspCanonicalizeMask )
   {
-    v3 = (_QWORD *)(_RCX + 512);
-    result = *(unsigned int *)v3;
+    v3 = (_XSAVE_AREA_HEADER *)(_RCX + 512);
+    result = LODWORD(v3->Mask);
     if ( (result & 0x800) != 0 )
     {
       result = (unsigned __int64)RtlpLocateExtendedOrSupervisorFeature(v3, 0xBu, 0LL);

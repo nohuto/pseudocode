@@ -139,17 +139,17 @@ void __fastcall ndisMIndicateNetBufferListsToOpen(
   char v106; // r10
   unsigned __int8 *v107; // rdx
   unsigned __int64 v108; // rbx
-  _SLIST_HEADER *v109; // rax
-  _SLIST_HEADER **v110; // rcx
+  struct _NET_BUFFER_LIST *v109; // rax
+  struct _NET_BUFFER_LIST *v110; // rcx
   unsigned __int64 v111; // r8
   KIRQL v112; // al
-  ULONG_PTR Region; // rdi
+  ULONG_PTR v113; // rdi
   unsigned __int64 v114; // r9
   unsigned __int64 v115; // rdx
   __int64 v116; // rcx
   KIRQL CurrentIrql; // al
   PNET_BUFFER_LIST v118; // rcx
-  _SLIST_HEADER *v119; // rcx
+  struct _NET_BUFFER_LIST *v119; // rcx
   struct _NET_BUFFER_LIST *v120; // rax
   struct _NET_BUFFER_LIST *v121; // rax
   unsigned int v122; // r10d
@@ -161,7 +161,7 @@ void __fastcall ndisMIndicateNetBufferListsToOpen(
   struct _NET_BUFFER_LIST *v128; // [rsp+48h] [rbp-B8h]
   _NDIS_OBJECT_HEADER *v129; // [rsp+48h] [rbp-B8h]
   unsigned int v130; // [rsp+48h] [rbp-B8h]
-  _SLIST_HEADER *v131; // [rsp+48h] [rbp-B8h]
+  struct _NET_BUFFER_LIST **p_Next; // [rsp+48h] [rbp-B8h]
   __int64 v132; // [rsp+50h] [rbp-B0h]
   __int64 v133; // [rsp+50h] [rbp-B0h]
   _NET_BUFFER_LIST *v134; // [rsp+50h] [rbp-B0h]
@@ -186,7 +186,7 @@ void __fastcall ndisMIndicateNetBufferListsToOpen(
   wchar_t *v153; // [rsp+88h] [rbp-78h]
   int v154; // [rsp+90h] [rbp-70h]
   PNET_BUFFER_LIST v155; // [rsp+98h] [rbp-68h]
-  _SLIST_HEADER **v156; // [rsp+98h] [rbp-68h]
+  struct _NET_BUFFER_LIST *v156; // [rsp+98h] [rbp-68h]
   _NET_BUFFER_LIST *v157; // [rsp+A0h] [rbp-60h]
   unsigned __int64 v158; // [rsp+A0h] [rbp-60h]
   _NDIS_OBJECT_HEADER *v159; // [rsp+A8h] [rbp-58h] BYREF
@@ -340,8 +340,8 @@ LABEL_79:
   if ( byte_1401257C0 && (*((_DWORD *)&MiniportHandle->PktMonComp + 14) & 2) != 0 )
   {
     PktMonClientNblDrop(
-      (__int64)&MiniportHandle->PktMonComp,
-      (__int64)v100,
+      &MiniportHandle->PktMonComp,
+      v100,
       MiniportHandle->PktMonComp.PacketType,
       v43,
       (int)Context,
@@ -473,41 +473,41 @@ LABEL_79:
   if ( (ReturnNetBufferListsTracker & 1) != 0 )
   {
     v108 = (2LL * v102) ^ (ReturnNetBufferListsTracker ^ (2LL * v102)) & 0xFFFFFFFFFFFFFFFDuLL;
-    v109 = (_SLIST_HEADER *)BugCheckParameter4a;
+    v109 = BugCheckParameter4a;
     v107 = *(unsigned __int8 **)((ReturnNetBufferListsTracker & 0xFFFFFFFFFFFFFFF8uLL) + 24);
     v158 = (unsigned __int64)v107;
   }
   else
   {
-    v109 = (_SLIST_HEADER *)BugCheckParameter4a;
+    v109 = BugCheckParameter4a;
   }
-  v110 = (_SLIST_HEADER **)v109;
-  v156 = (_SLIST_HEADER **)v109;
-  v131 = v109;
+  v110 = v109;
+  v156 = v109;
+  p_Next = &v109->Next;
   while ( v109 )
   {
-    Region = v109[22].Region;
-    while ( v109 && v109[22].Region == Region )
+    v113 = (ULONG_PTR)v109->NetBufferListInfo[27];
+    while ( v109 && v109->NetBufferListInfo[27] == (void *)v113 )
     {
       if ( g_featureNdisDetectCircularNblChain && v110 )
       {
-        v119 = *v110;
-        v156 = (_SLIST_HEADER **)v119;
+        v119 = (struct _NET_BUFFER_LIST *)v110->Link.Alignment;
+        v156 = v119;
         if ( v119 )
         {
-          v119 = (_SLIST_HEADER *)v119->Alignment;
-          v156 = (_SLIST_HEADER **)v119;
+          v119 = (struct _NET_BUFFER_LIST *)v119->Link.Alignment;
+          v156 = v119;
         }
         if ( v109 == v119 )
         {
-          ndisBugCheckEx(0x32uLL, 5uLL, Region, (ULONG_PTR)v109);
+          ndisBugCheckEx(0x32uLL, 5uLL, v113, (ULONG_PTR)v109);
         }
       }
-      ndisNblTrackerTransferOneNbl(v109, Region, 0LL, v108, v107, &v159, &v160);
+      ndisNblTrackerTransferOneNbl(v109, v113, 0LL, v108, v107, &v159, &v160);
       v110 = v156;
       v107 = (unsigned __int8 *)v158;
-      v109 = (_SLIST_HEADER *)v131->Alignment;
-      v131 = (_SLIST_HEADER *)v131->Alignment;
+      v109 = *p_Next;
+      p_Next = (struct _NET_BUFFER_LIST **)*p_Next;
     }
     v105 = (_NET_BUFFER_LIST *)v159;
     v106 = v125;
@@ -515,11 +515,11 @@ LABEL_79:
     v103 = v186;
     v136 = v159;
     v144 = (char *)v143 - (char *)v159;
-    if ( (Region & 1) != 0 && v114 )
+    if ( (v113 & 1) != 0 && v114 )
     {
       if ( v125 || v186 )
       {
-        v115 = 16 * ((Region >> 1) & 1) + (Region & 0xFFFFFFFFFFFFFFF8uLL) + 40;
+        v115 = 16 * ((v113 >> 1) & 1) + (v113 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
         if ( !v125 )
         {
           goto LABEL_278;
@@ -536,18 +536,18 @@ LABEL_79:
           v103 = 1;
           v106 = 0;
           v125 = 0;
-          v115 = 16 * ((Region >> 1) & 1) + (Region & 0xFFFFFFFFFFFFFFF8uLL) + 40;
+          v115 = 16 * ((v113 >> 1) & 1) + (v113 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
 LABEL_278:
           _InterlockedAdd64((volatile signed __int64 *)(v115 + 8), v114);
 LABEL_273:
           v107 = (unsigned __int8 *)v158;
-          v109 = v131;
+          v109 = (struct _NET_BUFFER_LIST *)p_Next;
           goto LABEL_274;
         }
         v106 = 1;
         v103 = 1;
         v125 = 1;
-        v115 = 16 * ((Region >> 1) & 1) + (Region & 0xFFFFFFFFFFFFFFF8uLL) + 40;
+        v115 = 16 * ((v113 >> 1) & 1) + (v113 & 0xFFFFFFFFFFFFFFF8uLL) + 40;
       }
       v116 = KeGetPcr()->Prcb.Number << 12;
       *(_QWORD *)(v116 + *(_QWORD *)v115) += v114;
@@ -788,7 +788,7 @@ LABEL_199:
       v88 = Size;
     }
     if ( KeExpandKernelStackAndCalloutEx(
-           ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+           (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
            &WnodeEventItem,
            v88,
            0,

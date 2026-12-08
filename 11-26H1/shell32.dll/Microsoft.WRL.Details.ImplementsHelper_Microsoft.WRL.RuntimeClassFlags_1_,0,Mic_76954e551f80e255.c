@@ -12,21 +12,21 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2)
 {
   unsigned int CanCastTo; // eax
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _QWORD *v6; // r8
   unsigned int v7; // r9d
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   __int64 *v10; // r8
   __int64 v11; // rax
-  _DWORD *v12; // rcx
-  _DWORD *v13; // rcx
+  GUID *v12; // rcx
+  GUID *v13; // rcx
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<CActivatedEventArgsBase>,Windows::ApplicationModel::Activation::IApplicationViewActivatedEventArgs,Windows::ApplicationModel::Activation::IViewSwitcherProvider,Microsoft::WRL::CloakedIid<Windows::ApplicationModel::Activation::IMultiviewActivationProperties>>::CanCastTo(
                 a1,
                 a2);
   if ( CanCastTo == -2147467262 )
   {
-    if ( !InlineIsEqualGUID(a2, &GUID_0c44717b_19f7_48d6_b046_cf22826eaa74) )
+    if ( !InlineIsEqualGUID((GUID *)a2, &GUID_0c44717b_19f7_48d6_b046_cf22826eaa74) )
     {
       if ( InlineIsEqualGUID(v5, &GUID_00000038_0000_0000_c000_000000000046) )
       {

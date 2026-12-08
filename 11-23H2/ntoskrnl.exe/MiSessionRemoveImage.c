@@ -20,7 +20,7 @@ unsigned __int64 *__fastcall MiSessionRemoveImage(ULONG_PTR BugCheckParameter2, 
 {
   unsigned __int64 v2; // rdi
   unsigned __int64 v5; // r14
-  unsigned __int64 SessionVm; // r15
+  _MMSUPPORT_FULL *SessionVm; // r15
   LONG *SharedVm; // rbx
   KIRQL v8; // al
   unsigned __int8 v9; // r12
@@ -48,7 +48,7 @@ unsigned __int64 *__fastcall MiSessionRemoveImage(ULONG_PTR BugCheckParameter2, 
   *(_OWORD *)a2 = 0LL;
   *(_QWORD *)(a2 + 16) = 0LL;
   v5 = KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25];
-  SessionVm = MiGetSessionVm();
+  SessionVm = (_MMSUPPORT_FULL *)MiGetSessionVm();
   SharedVm = (LONG *)MiGetSharedVm(SessionVm);
   v8 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
@@ -146,7 +146,7 @@ unsigned __int64 *__fastcall MiSessionRemoveImage(ULONG_PTR BugCheckParameter2, 
       SchedulerAssist[5] &= v27;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

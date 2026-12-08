@@ -33,7 +33,7 @@ __int64 __fastcall DCompThumbnailHelpers::DCompThumbnail_SetValueWithPreAndPostC
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v9);
   v10 = a6;
   a6 = (__int64 *)*a6;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&a6);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&a6);
   v15 = *a5;
   AnimationHandler__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_d7ed0ff1ab0fb52f1367a70480edc44d = DCompThumbnailHelpers::DCompThumbnail_MakeAnimationHandler__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_d7ed0ff1ab0fb52f1367a70480edc44d___(&v15, (__int64 *)&a6, a7, v9);
   if ( AnimationHandler__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_d7ed0ff1ab0fb52f1367a70480edc44d >= 0 )

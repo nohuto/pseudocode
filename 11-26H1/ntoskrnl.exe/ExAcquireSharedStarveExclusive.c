@@ -45,6 +45,6 @@ BOOLEAN __stdcall ExAcquireSharedStarveExclusive(PERESOURCE Resource, BOOLEAN Wa
   }
   else
   {
-    return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait);
+    return ExpAcquireSharedStarveExclusive(Resource, Wait);
   }
 }

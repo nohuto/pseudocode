@@ -28,7 +28,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
 {
   _WORD *v2; // r15
   char v3; // r14
-  WCHAR *v4; // rdx
+  IMAGE_DOS_HEADER *v4; // rdx
   _QWORD *v5; // r12
   __int64 v6; // rcx
   signed int v7; // eax

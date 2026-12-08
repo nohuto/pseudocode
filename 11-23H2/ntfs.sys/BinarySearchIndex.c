@@ -70,8 +70,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141C7Bu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 1318011LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(
+      a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 176),
+      1318011LL);
   }
   v15 = 0;
   v16 = 0;
@@ -107,8 +111,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141CB0u);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 1318064LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+          *(_LIST_ENTRY **)(a2 + 176),
+          1318064LL);
       }
       v13 += v18;
       ++v16;
@@ -135,8 +143,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141CC8u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 1318088LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 176),
+        1318088LL);
     }
     v10 = v8[2] / 0x18 + 2;
     v26 = 8LL * v10;

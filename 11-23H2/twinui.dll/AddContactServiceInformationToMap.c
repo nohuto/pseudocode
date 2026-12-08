@@ -18,7 +18,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall AddContactServiceInformationToMap(__int64 a1, __int64 a2)
+__int64 __fastcall AddContactServiceInformationToMap(struct IPropertyStore *a1, __int64 a2)
 {
   int v3; // ebx
   const unsigned __int16 *v4; // rdi
@@ -27,7 +27,7 @@ __int64 __fastcall AddContactServiceInformationToMap(__int64 a1, __int64 a2)
   __int64 v8; // [rsp+20h] [rbp-E0h] BYREF
   _BYTE v9[4]; // [rsp+28h] [rbp-D8h] BYREF
   ULONG v10; // [rsp+2Ch] [rbp-D4h] BYREF
-  __int64 v11; // [rsp+30h] [rbp-D0h] BYREF
+  struct IPropertyStore *v11; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v12; // [rsp+38h] [rbp-C8h] BYREF
   LPWSTR lpsz; // [rsp+40h] [rbp-C0h] BYREF
   DWORD cchLength[2]; // [rsp+48h] [rbp-B8h]
@@ -44,7 +44,7 @@ __int64 __fastcall AddContactServiceInformationToMap(__int64 a1, __int64 a2)
   v11 = a1;
   if ( a1 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
+    ((void (__fastcall *)(struct IPropertyStore *))a1->lpVtbl->AddRef)(a1);
   }
   lpsz = 0LL;
   *(_QWORD *)cchLength = 0LL;
@@ -126,6 +126,6 @@ __int64 __fastcall AddContactServiceInformationToMap(__int64 a1, __int64 a2)
     }
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpsz);
-  CPropertyStoreHelperBase<IPropertyStore>::ClearPropertyStore(&v11);
+  CPropertyStoreHelperBase<IPropertyStore>::ClearPropertyStore((__int64 *)&v11);
   return (unsigned int)v3;
 }

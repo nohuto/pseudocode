@@ -57,7 +57,7 @@ char KiInvokeBugCheckAddTriageDumpDataCallbacks()
         v10 = qword_140F28260;
         LOBYTE(v0) = guard_dispatch_icall_no_overrides(7LL, v1, &v7);
         if ( (_QWORD)v7
-          && (LOBYTE(v0) = KiValidateTriageDumpDataArray(v7, v2, 0x2000000u), (_BYTE)v0)
+          && (LOBYTE(v0) = KiValidateTriageDumpDataArray((PKTRIAGE_DUMP_DATA_ARRAY)v7, v2, 0x2000000u), (_BYTE)v0)
           && (LOBYTE(v0) = KiValidateComponentName((__int64)v1[3], &v11), (_BYTE)v0) )
         {
           if ( (unsigned int)Feature_TriageDumpDataExtension__private_IsEnabledDeviceUsageNoInline() )

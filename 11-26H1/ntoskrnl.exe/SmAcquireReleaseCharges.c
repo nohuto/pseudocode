@@ -214,7 +214,7 @@ LABEL_44:
   }
   v12 = (v6 & 1) == 0;
   v13 = 1;
-  if ( !v12 && !(unsigned int)MiChargeCommit(v9, v5, 1LL, a4) )
+  if ( !v12 && !(unsigned int)MiChargeCommit((ULONG_PTR *)v9, v5, 1) )
   {
     v13 = 0;
     if ( v11 )

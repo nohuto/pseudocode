@@ -21,7 +21,7 @@ __int64 __fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
         __int64 a4)
 {
   __int64 v5; // rbx
-  CWin32ApplicationView *v7; // rdi
+  struct IUnknown *v7; // rdi
   CWin32ApplicationView *v8; // rsi
   CWin32ApplicationView *v9; // rdi
   HWND v10; // rax
@@ -51,13 +51,13 @@ __int64 __fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
   *(_OWORD *)v5 = 0LL;
   try
   {
-    v7 = (CWin32ApplicationView *)__abi_winrt_cast_to(
-                                    0,
-                                    *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 152),
-                                    (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
-    v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v7);
+    v7 = (struct IUnknown *)__abi_winrt_cast_to(
+                              0,
+                              *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 152),
+                              (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
+    v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v7);
     v21 = v8;
-    __abi_winrt_ptr_dtor(v7);
+    __abi_winrt_ptr_dtor((CWin32ApplicationView *)v7);
     v9 = (CWin32ApplicationView *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItem>(a3);
     v22 = v9;
     WindowsInternal::ComposableShell::Experiences::Switcher::__ISnapAssistPublicNonVirtuals::GetItemLocationForAnimation(

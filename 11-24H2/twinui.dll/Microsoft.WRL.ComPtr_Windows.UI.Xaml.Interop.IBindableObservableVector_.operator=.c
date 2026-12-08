@@ -36,23 +36,23 @@
  */
 
 __int64 *__fastcall Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-        __int64 *a1,
-        __int64 a2)
+        RTL_SRWLOCK *a1,
+        struct IWICBitmapSource *a2)
 {
-  __int64 v4; // rcx
+  PVOID Ptr; // rcx
 
-  if ( *a1 != a2 )
+  if ( a1->Ptr != a2 )
   {
     if ( a2 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+      ((void (__fastcall *)(struct IWICBitmapSource *))a2->lpVtbl->AddRef)(a2);
     }
-    v4 = *a1;
-    *a1 = a2;
-    if ( v4 )
+    Ptr = a1->Ptr;
+    a1->Ptr = a2;
+    if ( Ptr )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
   }
-  return a1;
+  return (__int64 *)a1;
 }

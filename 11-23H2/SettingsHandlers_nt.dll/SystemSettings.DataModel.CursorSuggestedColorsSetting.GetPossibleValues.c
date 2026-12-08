@@ -22,7 +22,7 @@ __int64 __fastcall SystemSettings::DataModel::CursorSuggestedColorsSetting::GetP
 {
   unsigned int CursorCustomColor; // r14d
   struct IInspectable *v5; // rax
-  __int64 v6; // rbx
+  void *v6; // rbx
   int v7; // ebx
   unsigned __int64 v8; // r9
   __int64 v9; // rdx
@@ -35,25 +35,25 @@ __int64 __fastcall SystemSettings::DataModel::CursorSuggestedColorsSetting::GetP
   int v16; // eax
   struct IInspectable *v18[2]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
-  __int64 v20; // [rsp+70h] [rbp+40h] BYREF
+  RTL_SRWLOCK v20; // [rsp+70h] [rbp+40h] BYREF
   struct IInspectable *v21; // [rsp+78h] [rbp+48h] BYREF
 
   CursorCustomColor = SystemSettings::DataModel::CMouseCursorHelper::GetCursorCustomColor(this);
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   v5 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v21 = v5;
   v6 = 0LL;
   if ( v5 )
   {
-    v6 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
+    v6 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
     v21 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
   if ( v6 )
   {
-    v20 = v6;
+    v20.Ptr = v6;
     v7 = 0;
   }
   else
@@ -72,8 +72,8 @@ LABEL_27:
       (const char *)v8);
     goto LABEL_29;
   }
-  v10 = (unsigned int *)&unk_1802DDB40;
-  for ( i = (unsigned int *)&unk_1802DDB40; ; ++i )
+  v10 = dword_1802DDB40;
+  for ( i = dword_1802DDB40; ; ++i )
   {
     if ( (__int64)i >= (__int64)&dword_1802DDB5C )
     {
@@ -92,7 +92,7 @@ LABEL_27:
       if ( UInt32 >= 0 )
       {
         UInt32 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                   v20,
+                   (__int64)v20.Ptr,
                    0,
                    (__int64)v18[0],
                    1);
@@ -103,9 +103,9 @@ LABEL_27:
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v18);
 LABEL_25:
           v16 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                  v20,
+                  (__int64)v20.Ptr,
                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                  a2);
+                  (struct IInspectable *)a2);
           v7 = v16;
           if ( v16 >= 0 )
           {
@@ -138,7 +138,7 @@ LABEL_25:
       break;
     }
     v12 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            v20,
+            (__int64)v20.Ptr,
             0,
             (__int64)v21,
             1);

@@ -94,6 +94,6 @@ LABEL_3:
     }
     v14[0] = 0;
   }
-  FileExplorerTelemetry::SCFIconPathLoad<unsigned long &,bool &>((int *)v15, v14);
+  FileExplorerTelemetry::SCFIconPathLoad<unsigned long &,bool &>(v15, v14);
   return 0LL;
 }

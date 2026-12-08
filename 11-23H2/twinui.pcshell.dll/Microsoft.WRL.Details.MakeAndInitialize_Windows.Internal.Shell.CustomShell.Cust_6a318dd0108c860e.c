@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   Windows::Internal::Shell::CustomShell::CustomShellExperienceRepository *v2; // rax
   int CanCastTo; // edi
   Windows::Internal::Shell::CustomShell::CustomShellExperienceRepository *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // rdx
 
   *a1 = 0LL;

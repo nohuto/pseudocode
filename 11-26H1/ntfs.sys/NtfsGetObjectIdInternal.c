@@ -33,7 +33,7 @@ __int64 __fastcall NtfsGetObjectIdInternal(_QWORD *a1, __int64 a2, char a3, _OWO
   v9 = 0;
   if ( a4 )
   {
-    NtfsAcquireSharedFcb((__int64)a1, a2, 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, a2, 0LL, 0);
     v10 = *(_QWORD *)(a2 + 64);
     if ( v10 == a2 + 64 || (*(_DWORD *)(v10 + 344) & 0x10000) == 0 )
     {

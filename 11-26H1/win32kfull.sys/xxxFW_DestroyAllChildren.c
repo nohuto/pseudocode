@@ -45,7 +45,7 @@ void __fastcall xxxFW_DestroyAllChildren(struct tagWND *a1)
     Win32HM_LockIntoThread<0>((__int64)v4, *((_QWORD *)a1 + 14), BugCheckParameter3);
     if ( (*(_BYTE *)(*((_QWORD *)v5 + 5) + 31LL) & 0x10) != 0 )
     {
-      SetVisible(v5, 0LL);
+      SetVisible((__int64)v5, 0);
     }
     StyleWindow = GetStyleWindow((__int64)v5, 2848);
     v7 = StyleWindow && (struct tagWND *)StyleWindow != v5;
@@ -59,7 +59,7 @@ void __fastcall xxxFW_DestroyAllChildren(struct tagWND *a1)
     v8 = (struct tagQ **)*((_QWORD *)v5 + 2);
     if ( v8 == (struct tagQ **)v4 )
     {
-      xxxFreeWindow(v4, v5);
+      xxxFreeWindow(v4, v5, BugCheckParameter3);
     }
     else
     {

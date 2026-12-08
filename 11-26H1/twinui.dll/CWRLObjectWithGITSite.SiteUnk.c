@@ -53,10 +53,10 @@
  */
 
 // Hidden C++ exception states: #wind=2
-_QWORD *__fastcall CWRLObjectWithGITSite::SiteUnk(__int64 a1, _QWORD *a2)
+_QWORD *__fastcall CWRLObjectWithGITSite::SiteUnk(RTL_SRWLOCK *a1, _QWORD *a2)
 {
   *a2 = 0LL;
-  (*(void (__fastcall **)(__int64, GUID *, _QWORD *))(*(_QWORD *)a1 + 32LL))(
+  (*((void (__fastcall **)(RTL_SRWLOCK *, GUID *, _QWORD *))a1->Ptr + 4))(
     a1,
     &GUID_00000000_0000_0000_c000_000000000046,
     a2);

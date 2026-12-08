@@ -11,17 +11,17 @@
 
 __int64 __fastcall CLauncherUIOptions::put_InvocationPoint(RTL_SRWLOCK *a1, __int64 a2)
 {
-  __int64 Ptr; // [rsp+30h] [rbp+8h] BYREF
+  struct IShellItem v5; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v6; // [rsp+38h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v6, a1 + 17);
   if ( a1[10].Ptr != (PVOID)a2 )
   {
-    Ptr = a2;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&Ptr);
-    Ptr = (__int64)a1[10].Ptr;
+    v5.lpVtbl = (struct IShellItemVtbl *)a2;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v5);
+    v5.lpVtbl = (struct IShellItemVtbl *)a1[10].Ptr;
     a1[10].Ptr = (PVOID)a2;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&Ptr);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v6);
   return 0LL;

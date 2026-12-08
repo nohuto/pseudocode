@@ -27,7 +27,7 @@ void __fastcall PopDeactiveThermalRequest(__int64 a1)
   __int64 v4; // rdx
   __int64 v5; // rcx
   _QWORD *v6; // rax
-  __int64 v7; // rcx
+  struct _DEVICE_OBJECT *v7; // rcx
   __int64 v8; // rdx
   wchar_t *Buffer; // rax
   _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
@@ -54,7 +54,7 @@ void __fastcall PopDeactiveThermalRequest(__int64 a1)
     *(_BYTE *)(a1 + 18) = 0;
     PopPropogateCoolingChange((__int64)v1, 0);
   }
-  PopReleaseRwLock((signed __int64 *)&v1[2]);
+  PopReleaseRwLock(v1 + 2);
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopCoolingExtensionLock);
   PopAcquireRwLockExclusive((unsigned __int64 *)&v1[2].Length);
   v5 = *(_QWORD *)a1;
@@ -73,7 +73,7 @@ void __fastcall PopDeactiveThermalRequest(__int64 a1)
   {
     goto LABEL_18;
   }
-  v7 = *(_QWORD *)&v1[4].Length;
+  v7 = *(struct _DEVICE_OBJECT **)&v1[4].Length;
   if ( v7 )
   {
     *(_QWORD *)(PopGetDope(v7) + 64) = 0LL;
@@ -100,8 +100,8 @@ LABEL_25:
 LABEL_17:
   v3 = 1;
 LABEL_18:
-  PopReleaseRwLock((signed __int64 *)&v1[2]);
-  PopReleaseRwLock(&PopCoolingExtensionLock);
+  PopReleaseRwLock(v1 + 2);
+  PopReleaseRwLock((UNICODE_STRING *)&PopCoolingExtensionLock);
   if ( v3 )
   {
     if ( !(unsigned int)Feature_Servicing_CoolingFrameworkDeviceCleanupFix__private_IsEnabledDeviceUsageNoInline() )
@@ -111,12 +111,12 @@ LABEL_18:
       {
         KeInitializeEvent(&Event, NotificationEvent, 0);
         v1[5].Buffer = (wchar_t *)&Event;
-        PopReleaseRwLock((signed __int64 *)&v1[2]);
+        PopReleaseRwLock(v1 + 2);
         KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
         PopAcquireRwLockExclusive((unsigned __int64 *)&v1[2].Length);
         v1[5].Buffer = 0LL;
       }
-      PopReleaseRwLock((signed __int64 *)&v1[2]);
+      PopReleaseRwLock(v1 + 2);
     }
     PopCleanCoolingExtension(v1);
   }

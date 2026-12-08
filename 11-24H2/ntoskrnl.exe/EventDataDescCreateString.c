@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall EventDataDescCreateString(__int64 a1, const wchar_t *a2, unsigned int a3)
+__int64 __fastcall EventDataDescCreateString(struct _EVENT_DATA_DESCRIPTOR *a1, const wchar_t *a2, unsigned int a3)
 {
   __int64 v3; // rax
   unsigned __int64 v4; // r9
@@ -42,8 +42,8 @@ __int64 __fastcall EventDataDescCreateString(__int64 a1, const wchar_t *a2, unsi
     a2 = L"NULL";
     result = 10LL;
   }
-  *(_QWORD *)a1 = a2;
-  *(_DWORD *)(a1 + 8) = result;
-  *(_DWORD *)(a1 + 12) = 0;
+  a1->Ptr = (ULONGLONG)a2;
+  a1->Size = result;
+  a1->Reserved = 0;
   return result;
 }

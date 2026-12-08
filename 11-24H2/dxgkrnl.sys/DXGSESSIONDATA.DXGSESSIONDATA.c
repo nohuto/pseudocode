@@ -28,50 +28,48 @@ DXGSESSIONDATA *__fastcall DXGSESSIONDATA::DXGSESSIONDATA(DXGSESSIONDATA *this, 
   __int64 v10; // r14
   __int64 v11; // rbx
   struct DXGPROCESS *v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
   void *CurrentProcess; // rax
   _EJOB *ProcessServerSilo; // rax
   BOOLEAN IsHostSilo; // al
-  _KEVENT *v18; // rax
-  __int64 (__fastcall *v20)(_DWORD *); // rax
-  int v21; // eax
-  __int64 v22; // rbx
-  __int64 (*v23)(void); // rax
-  __int64 (*v24)(void); // rax
-  __int64 v25; // rdx
-  __int64 v26; // r8
-  OUTPUTDUPL_SESSION_MGR *v27; // rcx
+  _KEVENT *v16; // rax
+  __int64 (__fastcall *v18)(_DWORD *); // rax
+  int v19; // eax
+  __int64 v20; // rbx
+  __int64 (*v21)(void); // rax
+  __int64 (*v22)(void); // rax
+  __int64 v23; // rdx
+  __int64 v24; // r8
+  OUTPUTDUPL_SESSION_MGR *v25; // rcx
   _EJOB *HostSilo; // rax
-  _EJOB *v29; // rdi
-  NTSTATUS v30; // ebx
+  _EJOB *v27; // rdi
+  NTSTATUS v28; // ebx
   ULONG Type; // [rsp+50h] [rbp-B0h] BYREF
   int Data; // [rsp+54h] [rbp-ACh] BYREF
-  int v33; // [rsp+58h] [rbp-A8h] BYREF
+  int v31; // [rsp+58h] [rbp-A8h] BYREF
   HANDLE EventHandle; // [rsp+60h] [rbp-A0h] BYREF
-  _DWORD v35[2]; // [rsp+68h] [rbp-98h] BYREF
-  char *v36; // [rsp+70h] [rbp-90h]
+  _DWORD v33[2]; // [rsp+68h] [rbp-98h] BYREF
+  char *v34; // [rsp+70h] [rbp-90h]
   UNICODE_STRING DestinationString; // [rsp+78h] [rbp-88h] BYREF
   _RTL_QUERY_REGISTRY_TABLE QueryTable; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v39; // [rsp+C8h] [rbp-38h]
-  int v40; // [rsp+D0h] [rbp-30h]
-  __int64 v41; // [rsp+D8h] [rbp-28h]
-  __int128 v42; // [rsp+E0h] [rbp-20h]
-  __int128 v43; // [rsp+F0h] [rbp-10h]
-  _RTL_QUERY_REGISTRY_TABLE v44; // [rsp+100h] [rbp+0h] BYREF
-  __int64 v45; // [rsp+138h] [rbp+38h]
-  int v46; // [rsp+140h] [rbp+40h]
-  __int64 v47; // [rsp+148h] [rbp+48h]
-  __int128 v48; // [rsp+150h] [rbp+50h]
-  __int128 v49; // [rsp+160h] [rbp+60h]
-  _RTL_QUERY_REGISTRY_TABLE v50; // [rsp+170h] [rbp+70h] BYREF
-  __int64 v51; // [rsp+1A8h] [rbp+A8h]
-  int v52; // [rsp+1B0h] [rbp+B0h]
-  __int64 v53; // [rsp+1B8h] [rbp+B8h]
-  __int128 v54; // [rsp+1C0h] [rbp+C0h]
-  __int128 v55; // [rsp+1D0h] [rbp+D0h]
-  int v56; // [rsp+230h] [rbp+130h] BYREF
-  char v57; // [rsp+238h] [rbp+138h] BYREF
+  __int64 v37; // [rsp+C8h] [rbp-38h]
+  int v38; // [rsp+D0h] [rbp-30h]
+  __int64 v39; // [rsp+D8h] [rbp-28h]
+  __int128 v40; // [rsp+E0h] [rbp-20h]
+  __int128 v41; // [rsp+F0h] [rbp-10h]
+  _RTL_QUERY_REGISTRY_TABLE v42; // [rsp+100h] [rbp+0h] BYREF
+  __int64 v43; // [rsp+138h] [rbp+38h]
+  int v44; // [rsp+140h] [rbp+40h]
+  __int64 v45; // [rsp+148h] [rbp+48h]
+  __int128 v46; // [rsp+150h] [rbp+50h]
+  __int128 v47; // [rsp+160h] [rbp+60h]
+  _RTL_QUERY_REGISTRY_TABLE v48; // [rsp+170h] [rbp+70h] BYREF
+  __int64 v49; // [rsp+1A8h] [rbp+A8h]
+  int v50; // [rsp+1B0h] [rbp+B0h]
+  __int64 v51; // [rsp+1B8h] [rbp+B8h]
+  __int128 v52; // [rsp+1C0h] [rbp+C0h]
+  __int128 v53; // [rsp+1D0h] [rbp+D0h]
+  int v54; // [rsp+230h] [rbp+130h] BYREF
+  char v55; // [rsp+238h] [rbp+138h] BYREF
   _NT_PRODUCT_TYPE ProductType; // [rsp+240h] [rbp+140h] BYREF
   ULONG ResultDataSize; // [rsp+248h] [rbp+148h] BYREF
 
@@ -172,10 +170,10 @@ DXGSESSIONDATA *__fastcall DXGSESSIONDATA::DXGSESSIONDATA(DXGSESSIONDATA *this, 
   *((_QWORD *)this + 1) = v8;
   if ( v8 && (int)OUTPUTDUPL_SESSION_MGR::Initialize(v8) < 0 )
   {
-    v27 = (OUTPUTDUPL_SESSION_MGR *)*((_QWORD *)this + 1);
-    if ( v27 )
+    v25 = (OUTPUTDUPL_SESSION_MGR *)*((_QWORD *)this + 1);
+    if ( v25 )
     {
-      OUTPUTDUPL_SESSION_MGR::`scalar deleting destructor'(v27, v25, v26);
+      OUTPUTDUPL_SESSION_MGR::`scalar deleting destructor'(v25, v23, v24);
     }
     *((_QWORD *)this + 1) = 0LL;
   }
@@ -200,19 +198,19 @@ DXGSESSIONDATA *__fastcall DXGSESSIONDATA::DXGSESSIONDATA(DXGSESSIONDATA *this, 
                           && ResultDataSize == 4
                           && Type == 4
                           && Data;
-  v56 = 0;
+  v54 = 0;
   QueryTable.QueryRoutine = 0LL;
   QueryTable.Name = L"bEnumerateHWBeforeSW";
   QueryTable.Flags = 292;
-  QueryTable.EntryContext = &v56;
+  QueryTable.EntryContext = &v54;
   QueryTable.DefaultType = 0x4000000;
   QueryTable.DefaultData = 0LL;
   QueryTable.DefaultLength = 0;
+  v37 = 0LL;
+  v38 = 0;
   v39 = 0LL;
-  v40 = 0;
+  v40 = 0LL;
   v41 = 0LL;
-  v42 = 0LL;
-  v43 = 0LL;
   if ( RtlQueryRegistryValuesEx(
          0,
          L"\\Registry\\Machine\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
@@ -222,44 +220,44 @@ DXGSESSIONDATA *__fastcall DXGSESSIONDATA::DXGSESSIONDATA(DXGSESSIONDATA *this, 
   {
     goto LABEL_7;
   }
-  v44.QueryRoutine = 0LL;
-  v44.Flags = 292;
-  v44.Name = L"fUseHardwareGPU";
-  v44.DefaultType = 0x4000000;
-  v44.EntryContext = &v56;
-  v44.DefaultData = 0LL;
-  v44.DefaultLength = 0;
+  v42.QueryRoutine = 0LL;
+  v42.Flags = 292;
+  v42.Name = L"fUseHardwareGPU";
+  v42.DefaultType = 0x4000000;
+  v42.EntryContext = &v54;
+  v42.DefaultData = 0LL;
+  v42.DefaultLength = 0;
+  v43 = 0LL;
+  v44 = 0;
   v45 = 0LL;
-  v46 = 0;
+  v46 = 0LL;
   v47 = 0LL;
-  v48 = 0LL;
-  v49 = 0LL;
   if ( RtlQueryRegistryValuesEx(
          0,
          L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations",
-         &v44,
+         &v42,
          0LL,
          0LL) >= 0 )
   {
 LABEL_7:
-    *((_BYTE *)this + 18505) = v56 != 0;
+    *((_BYTE *)this + 18505) = v54 != 0;
   }
-  v57 = 0;
+  v55 = 0;
   *(_QWORD *)((char *)this + 18508) = 0LL;
-  v36 = &v57;
+  v34 = &v55;
   *((_DWORD *)this + 4629) = 0;
   *((_QWORD *)this + 2315) = 0LL;
-  v35[0] = 3;
-  v35[1] = 1;
+  v33[0] = 3;
+  v33[1] = 1;
   Current = DXGPROCESS::GetCurrent();
   if ( Current )
   {
     v10 = *((_QWORD *)Current + 11);
     v11 = v10;
-    if ( v10 && (v20 = *(__int64 (__fastcall **)(_DWORD *))(v10 + 368)) != 0LL && (v21 = v20(v35), v21 < 0) )
+    if ( v10 && (v18 = *(__int64 (__fastcall **)(_DWORD *))(v10 + 368)) != 0LL && (v19 = v18(v33), v19 < 0) )
     {
-      v22 = v21;
-      WdLogSingleEntry2(2LL, v2, v21);
+      v20 = v19;
+      WdLogSingleEntry2(2LL, v2, v19);
       WdLogGlobalForLineNumber = 3454;
       DxgkLogInternalTriageEvent(
         0LL,
@@ -267,42 +265,42 @@ LABEL_7:
         0xFFFFFFFFLL,
         L"Failed to get session TTM support in session 0x%I64x (Status = 0x%I64x).",
         v2,
-        v22,
+        v20,
         0LL,
         0LL,
         0LL);
-      v57 = 0;
+      v55 = 0;
       v11 = v10;
       *((_BYTE *)this + 18497) = 0;
     }
     else
     {
-      *((_BYTE *)this + 18497) = v57;
+      *((_BYTE *)this + 18497) = v55;
       if ( !v10 )
       {
         goto LABEL_11;
       }
     }
-    v23 = *(__int64 (**)(void))(v11 + 352);
-    if ( v23 )
+    v21 = *(__int64 (**)(void))(v11 + 352);
+    if ( v21 )
     {
-      *((_QWORD *)this + 2317) = v23();
+      *((_QWORD *)this + 2317) = v21();
     }
-    v24 = *(__int64 (**)(void))(v11 + 400);
-    if ( v24 )
+    v22 = *(__int64 (**)(void))(v11 + 400);
+    if ( v22 )
     {
-      *((_QWORD *)this + 2318) = v24();
+      *((_QWORD *)this + 2318) = v22();
     }
   }
   else
   {
-    *((_BYTE *)this + 18497) = v57;
+    *((_BYTE *)this + 18497) = v55;
   }
 LABEL_11:
   v12 = DXGPROCESS::GetCurrent();
   *((_QWORD *)this + 2333) = v12;
   *((_DWORD *)v12 + 102) |= 1u;
-  CurrentProcess = (void *)PsGetCurrentProcess(v14, v13);
+  CurrentProcess = (void *)PsGetCurrentProcess();
   *((_QWORD *)this + 2332) = CurrentProcess;
   ObfReferenceObject(CurrentProcess);
   if ( *((_QWORD *)DXGGLOBAL::GetGlobal() + 38119) )
@@ -314,24 +312,24 @@ LABEL_11:
   *((_BYTE *)this + 18502) = IsHostSilo == 0;
   if ( !IsHostSilo )
   {
-    v33 = 0;
-    v50.QueryRoutine = 0LL;
-    v50.Name = L"DisableContainerSessionVersionCheck";
-    v50.EntryContext = &v33;
-    v50.Flags = 292;
-    v50.DefaultType = 67108868;
-    v50.DefaultData = 0LL;
-    v50.DefaultLength = 0;
+    v31 = 0;
+    v48.QueryRoutine = 0LL;
+    v48.Name = L"DisableContainerSessionVersionCheck";
+    v48.EntryContext = &v31;
+    v48.Flags = 292;
+    v48.DefaultType = 67108868;
+    v48.DefaultData = 0LL;
+    v48.DefaultLength = 0;
+    v49 = 0LL;
+    v50 = 0;
     v51 = 0LL;
-    v52 = 0;
+    v52 = 0LL;
     v53 = 0LL;
-    v54 = 0LL;
-    v55 = 0LL;
     HostSilo = PsGetHostSilo();
-    v29 = PsAttachSiloToCurrentThread(HostSilo);
-    v30 = RtlQueryRegistryValuesEx(2u, L"GraphicsDrivers", &v50, 0LL, 0LL);
-    PsAttachSiloToCurrentThread(v29);
-    if ( v30 < 0 || !v33 )
+    v27 = PsAttachSiloToCurrentThread(HostSilo);
+    v28 = RtlQueryRegistryValuesEx(2u, L"GraphicsDrivers", &v48, 0LL, 0LL);
+    PsAttachSiloToCurrentThread(v27);
+    if ( v28 < 0 || !v31 )
     {
       *((_BYTE *)this + 18503) = 1;
     }
@@ -341,11 +339,11 @@ LABEL_11:
   *((_BYTE *)this + 18504) = 1;
   *((_QWORD *)this + 2373) = this;
   EventHandle = 0LL;
-  v18 = IoCreateNotificationEvent(0LL, &EventHandle);
-  *((_QWORD *)this + 2346) = v18;
-  if ( v18 )
+  v16 = IoCreateNotificationEvent(0LL, &EventHandle);
+  *((_QWORD *)this + 2346) = v16;
+  if ( v16 )
   {
-    KeSetEvent(v18, 0, 0);
+    KeSetEvent(v16, 0, 0);
     ObfReferenceObject(*((PVOID *)this + 2346));
     ZwClose(EventHandle);
   }

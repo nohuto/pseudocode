@@ -65,19 +65,21 @@ __int64 __fastcall CAPOWrapperSrv::InitializeAPORemote(
   __int128 v40; // [rsp+90h] [rbp-70h] BYREF
   int v41; // [rsp+A0h] [rbp-60h]
   int v42; // [rsp+A4h] [rbp-5Ch]
-  _OWORD v43[2]; // [rsp+A8h] [rbp-58h]
-  struct APOInitSystemEffects2 v44; // [rsp+D0h] [rbp-30h] BYREF
-  __int128 v45; // [rsp+130h] [rbp+30h] BYREF
-  int v46; // [rsp+140h] [rbp+40h]
-  int v47; // [rsp+144h] [rbp+44h]
+  __int128 v43; // [rsp+A8h] [rbp-58h]
+  void *pReserved; // [rsp+B8h] [rbp-48h]
+  IMMDeviceCollection *v45; // [rsp+C0h] [rbp-40h]
+  struct APOInitSystemEffects2 v46; // [rsp+D0h] [rbp-30h] BYREF
+  __int128 v47; // [rsp+130h] [rbp+30h] BYREF
+  int v48; // [rsp+140h] [rbp+40h]
+  int v49; // [rsp+144h] [rbp+44h]
   IPropertyStore *pAPOEndpointProperties; // [rsp+148h] [rbp+48h]
-  __int64 v49; // [rsp+150h] [rbp+50h]
+  __int64 v51; // [rsp+150h] [rbp+50h]
   IMMDeviceCollection *pDeviceCollection; // [rsp+158h] [rbp+58h]
   UINT nSoftwareIoDeviceInCollection; // [rsp+160h] [rbp+60h]
   UINT nSoftwareIoConnectorIndex; // [rsp+164h] [rbp+64h]
   GUID AudioProcessingMode; // [rsp+168h] [rbp+68h]
   BOOL InitializeForDiscoveryOnly; // [rsp+178h] [rbp+78h]
-  LARGE_INTEGER v55; // [rsp+180h] [rbp+80h] BYREF
+  LARGE_INTEGER v57; // [rsp+180h] [rbp+80h] BYREF
   LARGE_INTEGER PerformanceCount; // [rsp+270h] [rbp+170h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+3A8h] [rbp+2A8h]
 
@@ -186,13 +188,13 @@ LABEL_16:
       }
     }
   }
-  v44.APOInit.cbSize = 0;
-  *((_DWORD *)&v44.APOInit + 5) = 0;
-  memset_0(&v44.APOInit.clsid, 0, 0x54uLL);
+  v46.APOInit.cbSize = 0;
+  *((_DWORD *)&v46.APOInit + 5) = 0;
+  memset_0(&v46.APOInit.clsid, 0, 0x54uLL);
   v19 = AudioDgTelemetryProvider::Provider(v18);
-  CPerfTracker::CPerfTracker(&v55, v19, "SrvSystemEffect_InitApo", v11);
+  CPerfTracker::CPerfTracker(&v57, v19, "SrvSystemEffect_InitApo", v11);
   v38 = *v31;
-  v20 = FillAPOInitSystemEffectsStructure(v35, a3, &v38, a5, a6, &v44);
+  v20 = FillAPOInitSystemEffectsStructure(v35, a3, &v38, a5, a6, &v46);
   v13 = v20;
   if ( v20 < 0 )
   {
@@ -201,24 +203,24 @@ LABEL_16:
       195LL,
       (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\apowrappersrv.cpp",
       (const char *)(unsigned int)v20);
-    CPerfTracker::~CPerfTracker((CPerfTracker *)&v55);
+    CPerfTracker::~CPerfTracker((CPerfTracker *)&v57);
     goto LABEL_16;
   }
-  CPerfTracker::~CPerfTracker((CPerfTracker *)&v55);
-  *(_QWORD *)&v38.Data1 = &v44;
+  CPerfTracker::~CPerfTracker((CPerfTracker *)&v57);
+  *(_QWORD *)&v38.Data1 = &v46;
   if ( v32 )
   {
-    v47 = 0;
-    memset_0((char *)&v45 + 4, 0, 0x4CuLL);
-    v45 = *(_OWORD *)&v44.APOInit.cbSize;
-    v46 = *(_DWORD *)&v44.APOInit.clsid.Data4[4];
-    LODWORD(v45) = 80;
-    pAPOEndpointProperties = v44.pAPOEndpointProperties;
-    pDeviceCollection = v44.pDeviceCollection;
-    nSoftwareIoDeviceInCollection = v44.nSoftwareIoDeviceInCollection;
-    nSoftwareIoConnectorIndex = v44.nSoftwareIoConnectorIndex;
-    AudioProcessingMode = v44.AudioProcessingMode;
-    InitializeForDiscoveryOnly = v44.InitializeForDiscoveryOnly;
+    v49 = 0;
+    memset_0((char *)&v47 + 4, 0, 0x4CuLL);
+    v47 = *(_OWORD *)&v46.APOInit.cbSize;
+    v48 = *(_DWORD *)&v46.APOInit.clsid.Data4[4];
+    LODWORD(v47) = 80;
+    pAPOEndpointProperties = v46.pAPOEndpointProperties;
+    pDeviceCollection = v46.pDeviceCollection;
+    nSoftwareIoDeviceInCollection = v46.nSoftwareIoDeviceInCollection;
+    nSoftwareIoConnectorIndex = v46.nSoftwareIoConnectorIndex;
+    AudioProcessingMode = v46.AudioProcessingMode;
+    InitializeForDiscoveryOnly = v46.InitializeForDiscoveryOnly;
     v21 = (__int64 *)*((_QWORD *)this + 11);
     v22 = *v21;
     v37[0] = 0LL;
@@ -236,11 +238,11 @@ LABEL_16:
       lambda_9ea61389800d10a92a31feda1ef8f987_::operator()((__int64 *)&v38);
       goto LABEL_16;
     }
-    v49 = v37[0];
+    v51 = v37[0];
     v24 = (*(__int64 (__fastcall **)(char *, __int64, __int128 *))(*((_QWORD *)this + 1) + 48LL))(
             (char *)this + 8,
             80LL,
-            &v45);
+            &v47);
     v13 = v24;
     if ( v24 < 0 )
     {
@@ -265,7 +267,7 @@ LABEL_16:
     v25 = (*(__int64 (__fastcall **)(char *, __int64, struct APOInitSystemEffects2 *))(*((_QWORD *)this + 1) + 48LL))(
             (char *)this + 8,
             88LL,
-            &v44);
+            &v46);
     v13 = v25;
     if ( v25 < 0 )
     {
@@ -282,11 +284,12 @@ LABEL_16:
   else if ( v36 )
   {
     v42 = 0;
-    v40 = *(_OWORD *)&v44.APOInit.cbSize;
-    v41 = *(_DWORD *)&v44.APOInit.clsid.Data4[4];
+    v40 = *(_OWORD *)&v46.APOInit.cbSize;
+    v41 = *(_DWORD *)&v46.APOInit.clsid.Data4[4];
     LODWORD(v40) = 56;
-    v43[0] = *(_OWORD *)&v44.pAPOEndpointProperties;
-    v43[1] = *(_OWORD *)&v44.pReserved;
+    v43 = *(_OWORD *)&v46.pAPOEndpointProperties;
+    pReserved = v46.pReserved;
+    v45 = v46.pDeviceCollection;
     v26 = (*(__int64 (__fastcall **)(char *, __int64, __int128 *))(*((_QWORD *)this + 1) + 48LL))(
             (char *)this + 8,
             56LL,

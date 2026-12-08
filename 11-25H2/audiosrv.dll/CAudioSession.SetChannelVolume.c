@@ -24,12 +24,12 @@ __int64 __fastcall CAudioSession::SetChannelVolume(
   _RTL_CRITICAL_SECTION *v13; // [rsp+70h] [rbp+8h] BYREF
 
   v6 = a2;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_Sdg(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x17u,
       (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids,
       &this[18].DebugInfo->Type,

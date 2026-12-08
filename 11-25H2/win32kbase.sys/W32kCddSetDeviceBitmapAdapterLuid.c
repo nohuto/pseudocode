@@ -16,7 +16,7 @@ __int64 __fastcall W32kCddSetDeviceBitmapAdapterLuid(__int64 a1, struct _LUID a2
   __int64 v6; // r9
   struct OBJECT *v7; // rax
   unsigned int v8; // edi
-  _QWORD v10[4]; // [rsp+20h] [rbp-38h] BYREF
+  struct _BASEOBJECT *v10[4]; // [rsp+20h] [rbp-38h] BYREF
   struct _BASEOBJECT *v11; // [rsp+40h] [rbp-18h]
 
   memset(v10, 0, sizeof(v10));

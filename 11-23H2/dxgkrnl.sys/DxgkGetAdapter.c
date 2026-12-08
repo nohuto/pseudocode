@@ -25,7 +25,7 @@ __int64 __fastcall DxgkGetAdapter(_QWORD *a1, struct _LUID *a2, PDEVICE_OBJECT *
   unsigned int *v14; // rcx
   int DefaultRenderAdapterForSession; // ebx
   __int64 v16; // rcx
-  PDEVICE_OBJECT DeviceAttachmentBaseRef; // rax
+  _DEVICE_OBJECT *DeviceAttachmentBaseRef; // rax
   __int64 v18; // rcx
   DXGSESSIONMGR *v19; // rbx
   unsigned int CurrentProcessSessionId; // eax

@@ -19,7 +19,7 @@ void __fastcall SystemSettings::Personalization::BackgroundHistory::HandleNotifi
   unsigned int v3; // ebx
   __int64 v4; // r9
   const WCHAR *v5; // rax
-  BOOL bIgnoreCase[2]; // [rsp+28h] [rbp-E0h]
+  __int64 bIgnoreCase; // [rsp+28h] [rbp-E0h]
   LPCWCH lpString2; // [rsp+38h] [rbp-D0h] BYREF
   __int64 v8; // [rsp+40h] [rbp-C8h]
   __int64 v9; // [rsp+48h] [rbp-C0h]
@@ -34,8 +34,8 @@ void __fastcall SystemSettings::Personalization::BackgroundHistory::HandleNotifi
     v3 = 0;
     while ( 1 )
     {
-      bIgnoreCase[0] = v3;
-      if ( StringCchPrintfW(v10, 0x104uLL, (size_t *)L"%s%u", L"BackgroundHistoryPath", *(_QWORD *)bIgnoreCase) >= 0 )
+      LODWORD(bIgnoreCase) = v3;
+      if ( StringCchPrintfW(v10, 0x104uLL, (size_t *)L"%s%u", L"BackgroundHistoryPath", bIgnoreCase) >= 0 )
       {
         lpString2 = 0LL;
         v8 = 0LL;

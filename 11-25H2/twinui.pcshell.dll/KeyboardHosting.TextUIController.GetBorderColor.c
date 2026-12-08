@@ -55,7 +55,9 @@ __int64 __fastcall KeyboardHosting::TextUIController::GetBorderColor(
       {
         v9 = *((_QWORD *)this + 20);
         IsAppsUseLightTheme = KeyboardHosting::TextUIThemeManager::IsAppsUseLightTheme();
-        std::wstring::wstring((__int64)&pvParam, 32LL * IsAppsUseLightTheme + *(_QWORD *)(v9 + 8) + 744LL);
+        std::wstring::wstring(
+          (__int64)&pvParam,
+          (_RTL_CRITICAL_SECTION *)(32LL * IsAppsUseLightTheme + *(_QWORD *)(v9 + 8) + 744LL));
         if ( v13 )
         {
           ColorFromColorString = KeyboardHosting::_anonymous_namespace_::GetColorFromColorString((__int64)&pvParam);

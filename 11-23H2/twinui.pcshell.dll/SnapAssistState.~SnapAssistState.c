@@ -18,7 +18,7 @@ void __fastcall SnapAssistState::~SnapAssistState(SnapAssistState *this)
   __int64 v3; // rcx
 
   v2 = (volatile signed __int32 **)((char *)this + 176);
-  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)this + 22);
+  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)this + 22);
   if ( *((_QWORD *)this + 23) )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((SnapAssistState *)((char *)this + 184));

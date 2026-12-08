@@ -56,7 +56,7 @@ __int64 __fastcall CLibrarySimpleRibbonCommand::GetState(
     goto LABEL_5;
   }
   v7 = v19;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
   *((_QWORD *)this + 3) = v7;
   ((void (__fastcall *)(struct IShellItem *))v7->lpVtbl->AddRef)(v7);
   if ( *((_DWORD *)this + 4) == 7 )
@@ -144,10 +144,10 @@ LABEL_32:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v17);
     goto LABEL_5;
   }
-  if ( IsInUsersLibrariesFolder((__int64 *)v19) && !ShouldNavPaneContextMenuShowAllFoldersOption() )
+  if ( IsInUsersLibrariesFolder(v19) && !ShouldNavPaneContextMenuShowAllFoldersOption() )
   {
     v18[0] = 0;
-    ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState((__int64)v19, v18);
+    ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState(v19, v18);
     if ( ShellItemBasedOnSelectionModel >= 0 )
     {
       *a4 = v18[0] != 0 ? 8 : 0;

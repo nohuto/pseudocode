@@ -7,14 +7,19 @@
  *     SeCreateClientSecurityEx
  */
 
-__int64 __fastcall AlpcpGetEffectiveTokenMessage(__int64 a1, __int64 a2, _QWORD *a3, __int64 a4, _BYTE *a5)
+__int64 __fastcall AlpcpGetEffectiveTokenMessage(
+        __int64 a1,
+        __int64 a2,
+        _QWORD *a3,
+        _SECURITY_CLIENT_CONTEXT *a4,
+        _BYTE *a5)
 {
   __int64 v8; // rax
   __int64 v9; // rdx
   int v10; // ecx
   __int64 v11; // rax
   __int64 result; // rax
-  __int64 v13; // rcx
+  struct _KTHREAD *v13; // rcx
 
   if ( (*(_DWORD *)(a2 + 40) & 0x80u) != 0 )
   {
@@ -56,7 +61,7 @@ LABEL_8:
     }
     return 3221225506LL;
   }
-  v13 = *(_QWORD *)(a2 + 32);
+  v13 = *(struct _KTHREAD **)(a2 + 32);
   if ( !v13 )
   {
     return 3221225506LL;
@@ -64,7 +69,7 @@ LABEL_8:
   result = SeCreateClientSecurityEx(v13, v9 + 260, 0, a4);
   if ( (int)result >= 0 )
   {
-    *a3 = *(_QWORD *)(a4 + 16);
+    *a3 = a4->ClientToken;
     *a5 = 1;
     return 0LL;
   }

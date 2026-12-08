@@ -51,13 +51,13 @@ void EtwTiLogInsertQueueUserApc(char a1, __int64 a2, __int64 a3, ...)
   unsigned __int64 v40; // [rsp+60h] [rbp-20h] BYREF
   unsigned __int64 v41; // [rsp+68h] [rbp-18h] BYREF
   __int64 v42; // [rsp+D8h] [rbp+58h] BYREF
-  va_list va; // [rsp+D8h] [rbp+58h]
-  __int64 v44; // [rsp+E0h] [rbp+60h] BYREF
-  va_list va1; // [rsp+E0h] [rbp+60h]
-  __int64 v46; // [rsp+E8h] [rbp+68h] BYREF
-  va_list va2; // [rsp+E8h] [rbp+68h]
-  __int64 v48; // [rsp+F0h] [rbp+70h]
+  __int64 v43; // [rsp+E0h] [rbp+60h] BYREF
+  __int64 v44; // [rsp+E8h] [rbp+68h] BYREF
+  __int64 v45; // [rsp+F0h] [rbp+70h]
   va_list va3; // [rsp+F8h] [rbp+78h] BYREF
+  va_list va; // [rsp+D8h] [rbp+58h]
+  va_list va1; // [rsp+E0h] [rbp+60h]
+  va_list va2; // [rsp+E8h] [rbp+68h]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -65,10 +65,10 @@ void EtwTiLogInsertQueueUserApc(char a1, __int64 a2, __int64 a3, ...)
   va_start(va, a3);
   v42 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v44 = va_arg(va2, _QWORD);
+  v43 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v46 = va_arg(va3, _QWORD);
-  v48 = va_arg(va3, _QWORD);
+  v44 = va_arg(va3, _QWORD);
+  v45 = va_arg(va3, _QWORD);
   v38 = 0LL;
   if ( EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0x3000uLL) )
   {
@@ -76,7 +76,7 @@ void EtwTiLogInsertQueueUserApc(char a1, __int64 a2, __int64 a3, ...)
     Process = KeGetCurrentThread()->ApcState.Process;
     v8 = KeGetCurrentThread()->Process;
     v9 = 0;
-    v10 = (_BYTE)v48 ? v8 == v6 : Process == v6;
+    v10 = (_BYTE)v45 ? v8 == v6 : Process == v6;
     LOBYTE(v9) = !v10;
     if ( v9 )
     {

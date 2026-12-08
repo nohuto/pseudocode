@@ -113,9 +113,9 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
   {
     if ( !a3 || (v20 = MiReserveEnclavePages(a2, VmPartition, (a3 >> 12) + ((a3 & 0xFFF) != 0)), v20 >= 0) )
     {
-      IdealNodeNumberThread = KeGetIdealNodeNumberThread((__int64)KeGetCurrentThread());
+      IdealNodeNumberThread = KeGetIdealNodeNumberThread(KeGetCurrentThread());
       MiAllocateEnclavePages(VmPartition, IdealNodeNumberThread, 0, 1LL, (__int64 *)&v31);
-      if ( MiPageChainCount((__int64)&v31) )
+      if ( MiPageChainCount((_KPROCESS *)&v31) )
       {
         v22 = MiUnlinkPageChainHead((__int64)&v31);
         v23 = *(_QWORD *)(a2 + 80);

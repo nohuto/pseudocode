@@ -42,7 +42,7 @@ __int64 __fastcall CLayoutDefinition::GetLayoutDefinition(IStream **this, struct
           v7 = operator new(0x20uLL);
           pv[1] = v7;
           if ( v7
-            && (v8 = (void *)CStreamWithLayoutType::CStreamWithLayoutType((__int64)v7, 3, (__int64)v6),
+            && (v8 = (void *)CStreamWithLayoutType::CStreamWithLayoutType((__int64)v7, 3, v6),
                 (v9 = (CStreamWithLayoutType *)v8) != 0LL) )
           {
             v5 = QISearch(

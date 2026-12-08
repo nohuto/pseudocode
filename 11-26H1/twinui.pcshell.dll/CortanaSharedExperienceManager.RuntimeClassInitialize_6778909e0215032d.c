@@ -77,7 +77,7 @@ __int64 __fastcall CortanaSharedExperienceManager::RuntimeClassInitialize(
   {
     if ( v17 )
     {
-      wistd::default_delete<TwinUI::Cortana::IPositionerSelector>::operator()(v11, (__int64)v17);
+      wistd::default_delete<TwinUI::Cortana::IPositionerSelector>::operator()(v11, v17);
     }
     if ( v6 )
     {
@@ -94,7 +94,7 @@ __int64 __fastcall CortanaSharedExperienceManager::RuntimeClassInitialize(
       (const char *)(unsigned int)v10);
     if ( v17 )
     {
-      wistd::default_delete<TwinUI::Cortana::IPositionerSelector>::operator()(v13, (__int64)v17);
+      wistd::default_delete<TwinUI::Cortana::IPositionerSelector>::operator()(v13, v17);
     }
     if ( v6 )
     {

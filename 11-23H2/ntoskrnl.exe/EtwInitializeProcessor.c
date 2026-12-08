@@ -11,7 +11,7 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall EtwInitializeProcessor(__int64 a1)
+__int64 __fastcall EtwInitializeProcessor(struct _KPRCB *a1)
 {
   _QWORD *Pool2; // rax
   _QWORD *v3; // rdi
@@ -53,7 +53,7 @@ __int64 __fastcall EtwInitializeProcessor(__int64 a1)
             v3[42] = v7;
             if ( v7 )
             {
-              *(_QWORD *)(a1 + 34472) = v3;
+              a1->EtwSupport = v3;
               return (unsigned int)v4;
             }
           }
@@ -77,7 +77,7 @@ __int64 __fastcall EtwInitializeProcessor(__int64 a1)
       }
       EtwpCCSwapDeleteProcessor((__int64)v3);
       ExFreePoolWithTag(v3, 0);
-      *(_QWORD *)(a1 + 34472) = 0LL;
+      a1->EtwSupport = 0LL;
       return (unsigned int)v4;
     }
     return (unsigned int)-1073741801;

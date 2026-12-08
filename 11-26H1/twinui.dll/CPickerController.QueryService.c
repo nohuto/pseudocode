@@ -33,7 +33,7 @@ __int64 __fastcall CPickerController::QueryService(
   __int64 v20; // rax
   __int64 v21; // rax
   __int64 v22; // rax
-  _DWORD *v23; // rcx
+  struct _GUID *v23; // rcx
   __int64 v24; // r8
   _QWORD *v25; // r9
   __int64 v26; // r8

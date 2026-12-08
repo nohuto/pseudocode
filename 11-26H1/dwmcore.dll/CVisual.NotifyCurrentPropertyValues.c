@@ -35,9 +35,7 @@ __int64 __fastcall CVisual::NotifyCurrentPropertyValues(FLOAT *this, int a2)
         Buf1.z = this[30],
         Buf1.y = v5,
         !memcmp_0(&Buf1, &CVisual::sc_defaultOffset, 0xCuLL))
-    || (v8 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 0x1Cu, (__int64 *)&Buf1),
-        v2 = v8,
-        v8 >= 0) )
+    || (v8 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 0x1Cu, &Buf1), v2 = v8, v8 >= 0) )
   {
     if ( (a2 & 0x4000000) == 0
       || (OpacityInternal = CVisual::GetOpacityInternal((CVisual *)this), OpacityInternal == 1.0)
@@ -55,7 +53,7 @@ __int64 __fastcall CVisual::NotifyCurrentPropertyValues(FLOAT *this, int a2)
           || (CVisual::GetRelativeOffsetInternal((CVisual *)this, &v15),
               Buf1 = v15,
               !memcmp_0(&Buf1, &CVisual::sc_defaultRelativeOffset, 0xCuLL))
-          || (v12 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 0x1Eu, (__int64 *)&Buf1),
+          || (v12 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 0x1Eu, &Buf1),
               v2 = v12,
               v12 >= 0) )
         {

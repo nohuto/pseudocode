@@ -77,7 +77,9 @@ __int64 __fastcall Sarm::CStreamResource::Initialize(
     *((_QWORD *)this + 4) = a5;
     *((_DWORD *)this + 13) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v21 + 360LL))(v21);
     *((_QWORD *)this + 5) = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a2 + 80LL))(a2);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)this, (__int64)a2);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+      (struct IControlChangeNotifyVtbl *)this,
+      (struct IControlChangeNotify *)a2);
     *((_DWORD *)this + 12) = a3;
     *((struct _GUID *)this + 1) = *a4;
     *((_BYTE *)this + 88) = (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v21 + 120LL))(v21) == 1;

@@ -45,7 +45,7 @@ char __fastcall IPSecInboundTunnelFilterCalloutClassifyCommon(
   int *SecurityContext; // rax
   __int64 v16; // rbx
   int v17; // eax
-  __int64 v18; // rcx
+  __int64 *v18; // rcx
   __int64 v19; // rdx
   __int64 v20; // rax
   int v21; // r14d
@@ -168,7 +168,7 @@ LABEL_43:
         }
         goto LABEL_43;
       }
-      if ( (*(_DWORD *)v16 & 0x400) != 0 && (v18 = (__int64)v41, v41[6] == *(_QWORD *)(v10 + 472)) )
+      if ( (*(_DWORD *)v16 & 0x400) != 0 && (v18 = v41, v41[6] == *(_QWORD *)(v10 + 472)) )
       {
         if ( *(_QWORD *)(v16 + 8) && (unsigned int)IPSecIsSaVirtualIfTunneled(*(_QWORD *)(v16 + 8)) )
         {
@@ -240,7 +240,7 @@ LABEL_44:
       {
         _InterlockedIncrement(&dword_1C021E5BC);
         LODWORD(DoesReceivePacketNeedTunnelClassification) = WfpReportAppErrorAsNtStatus(
-                                                               v18,
+                                                               (__int64)v18,
                                                                "IPSecInboundTunnelFilterCalloutClassifyCommon",
                                                                -1070202877);
         v9 = DoesReceivePacketNeedTunnelClassification;
@@ -273,7 +273,7 @@ LABEL_16:
       v46 = 0LL;
       GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a2, &v40, &v48, &v46, &v38, &v39);
       v31 = WfpErrorToNtStatus(v9);
-      IpsecReportPacketDropToPktMon((__int64)a5, v31, v40, 0, 1, &v48, &v46, v38, v39, 1, -536838131);
+      IpsecReportPacketDropToPktMon(a5, v31, v40, 0, 1, &v48, &v46, v38, v39, 1, -536838131);
     }
     if ( v43 && *(_DWORD *)(v43 + 88) )
     {

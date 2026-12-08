@@ -33,13 +33,13 @@ char __fastcall PpmSnapPerformanceAccumulation(
   __int64 v14; // r8
   LARGE_INTEGER v15; // r8
   LARGE_INTEGER v16; // r10
-  __int64 QuadPart; // rax
+  LARGE_INTEGER v17; // rax
   __int64 v18; // r9
-  unsigned int LowPart; // ebp
+  ULONG LowPart; // ebp
   __int64 i; // rcx
   unsigned int j; // r9d
   unsigned int k; // r8d
-  unsigned int v23; // r10d
+  ULONG v23; // r10d
   unsigned int v24; // r11d
   __int64 v25; // rcx
   __int64 v26; // rdx
@@ -57,7 +57,7 @@ char __fastcall PpmSnapPerformanceAccumulation(
   if ( a3 )
   {
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
-    IdleGenerationCounter = PpmGetIdleGenerationCounter((__int64)a1);
+    IdleGenerationCounter = PpmGetIdleGenerationCounter((struct _KPRCB *)a1);
     if ( !IdleGenerationCounter )
     {
       return 0;
@@ -120,7 +120,7 @@ char __fastcall PpmSnapPerformanceAccumulation(
       while ( v32 != v31 );
       if ( (v31 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -167,28 +167,28 @@ char __fastcall PpmSnapPerformanceAccumulation(
     }
     if ( a1[4391].QuadPart )
     {
-      QuadPart = a1[4396].QuadPart;
+      v17 = a1[4396];
     }
     else if ( a1[4392].QuadPart )
     {
-      QuadPart = a1[4397].QuadPart;
+      v17 = a1[4397];
     }
     else
     {
-      QuadPart = 100 * a1[4394].QuadPart;
+      v17.QuadPart = 100 * a1[4394].QuadPart;
     }
-    *(_QWORD *)(a5 + 24) = QuadPart;
+    *(LARGE_INTEGER *)(a5 + 24) = v17;
     if ( a1[4392].QuadPart )
     {
-      QuadPart = a1[4397].QuadPart;
+      v17 = a1[4397];
     }
-    *(_QWORD *)(a5 + 32) = QuadPart;
+    *(LARGE_INTEGER *)(a5 + 32) = v17;
     *(LARGE_INTEGER *)(a5 + 40) = a1[4399];
     *(LARGE_INTEGER *)(a5 + 16) = a1[4404];
     *(_DWORD *)(a5 + 48) = a1[1819].HighPart;
     if ( a3 )
     {
-      if ( IdleGenerationCounter != PpmGetIdleGenerationCounter((__int64)a1) )
+      if ( IdleGenerationCounter != PpmGetIdleGenerationCounter((struct _KPRCB *)a1) )
       {
         return 0;
       }

@@ -72,7 +72,7 @@ __int64 __fastcall CcInitializeVolumeCacheMap(_QWORD *Object, __int64 **a2)
     if ( *(i - 1) == v5 )
     {
       ++*((_DWORD *)v7 + 1);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -97,7 +97,7 @@ __int64 __fastcall CcInitializeVolumeCacheMap(_QWORD *Object, __int64 **a2)
       goto LABEL_9;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v10 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -149,7 +149,7 @@ __int64 __fastcall CcInitializeVolumeCacheMap(_QWORD *Object, __int64 **a2)
     if ( *(j - 1) == v5 )
     {
       ++*((_DWORD *)v15 + 1);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v32 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -203,7 +203,7 @@ LABEL_27:
     ++*((_DWORD *)v7 + 1);
     v19 = 1;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v22 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

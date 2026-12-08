@@ -58,7 +58,7 @@ __int64 __fastcall BcpDisplayErrorInformationModernized(
   *(_QWORD *)&Destination.Length = 0x4000000LL;
   *(_DWORD *)(&v34.MaximumLength + 1) = 0;
   *(_DWORD *)(&Source.MaximumLength + 1) = 0;
-  v11 = (int *)((char *)&unk_140E0EFD0 + 84 * a1);
+  v11 = &dword_140E0EFD0[21 * a1];
   v31 = dword_140EF0088;
   v28 = dword_140EF0088;
   Source.MaximumLength = 18;
@@ -97,7 +97,7 @@ LABEL_15:
       if ( !a4
         || (*(_DWORD *)&v34.Length = 0x800000,
             v34.Buffer = (wchar_t *)&v38,
-            BcpSanitizeDriverName(a4, (__int64)&v34),
+            BcpSanitizeDriverName(a4, &v34),
             *(_QWORD *)&v30.Length = 0LL,
             v30.MaximumLength = word_140E3EC48,
             v30.Buffer = (wchar_t *)qword_140E3EC40,
@@ -131,10 +131,10 @@ LABEL_15:
         v24 = (unsigned int)(v23 + 4);
         do
         {
-          BcpConvertBugDataToString(*a3, (__int64)&v6[v22 + 2]);
+          BcpConvertBugDataToString(*a3, &v6[v22 + 2]);
           if ( BcpDisplayParameters || (a6 & 8) != 0 && a2 == 317 )
           {
-            BcpDisplayCriticalString(&v6[v22 + 2].Length, *v11, v25, a1);
+            BcpDisplayCriticalString((UNICODE_STRING *)&v6[v22 + 2], *v11, v25, a1);
             BcpSetCursorPosition(0, dword_140EF0088, 0LL);
           }
           v6 = v36;

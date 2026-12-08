@@ -32,7 +32,10 @@ void __fastcall AtmosCheck::SetExpiryTimer(char *pv, _FILETIME a2)
   EnterCriticalSection((LPCRITICAL_SECTION)(pv + 56));
   ThreadpoolTimer = (_TP_TIMER *)*((_QWORD *)pv + 29);
   if ( ThreadpoolTimer
-    || (ThreadpoolTimer = CreateThreadpoolTimer(AtmosCheck::StaticAtmosRefreshTimerCallback, pv, 0LL),
+    || (ThreadpoolTimer = CreateThreadpoolTimer(
+                            (PTP_TIMER_CALLBACK)AtmosCheck::StaticAtmosRefreshTimerCallback,
+                            pv,
+                            0LL),
         (*((_QWORD *)pv + 29) = ThreadpoolTimer) != 0LL) )
   {
     SetThreadpoolTimer(ThreadpoolTimer, &pftDueTime, 0, 0x7530u);

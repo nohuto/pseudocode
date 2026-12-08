@@ -18,7 +18,7 @@
 
 char __fastcall MmQueryCommitReleaseState(_KPROCESS *a1, _DWORD *a2, _QWORD *a3, _QWORD *a4, _QWORD *a5)
 {
-  __int64 v5; // rsi
+  _KPROCESS *v5; // rsi
   _QWORD *SharedVm; // rax
   _DWORD *v8; // rdx
   _QWORD *v9; // r8
@@ -43,11 +43,11 @@ char __fastcall MmQueryCommitReleaseState(_KPROCESS *a1, _DWORD *a2, _QWORD *a3,
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-41h] BYREF
   _OWORD v34[3]; // [rsp+68h] [rbp-29h] BYREF
 
-  v5 = (__int64)&a1[1].ActiveProcessors.StaticBitmap[26];
+  v5 = (_KPROCESS *)((char *)a1 + 1664);
   memset(v34, 0, sizeof(v34));
   memset(&LockHandle, 0, sizeof(LockHandle));
-  SharedVm = MiGetSharedVm((__int64)&a1[1].ActiveProcessors.StaticBitmap[26]);
-  v12 = *(_DWORD *)(v5 + 184);
+  SharedVm = MiGetSharedVm((_MMSUPPORT_FULL *)&a1[1].ActiveProcessors.StaticBitmap[26]);
+  v12 = v5->Affinity.StaticBitmap[12];
   v13 = 0;
   v14 = SharedVm;
   HIBYTE(v27) = HIBYTE(v12);
@@ -64,8 +64,8 @@ char __fastcall MmQueryCommitReleaseState(_KPROCESS *a1, _DWORD *a2, _QWORD *a3,
     if ( (HIBYTE(v12) & 0x60) == 0x40 )
     {
       KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-      v28 = MiPrepareAttachThread((__int64)a1, v5);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      v28 = MiPrepareAttachThread((__int64)a1, (__int64)v5);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -91,15 +91,15 @@ char __fastcall MmQueryCommitReleaseState(_KPROCESS *a1, _DWORD *a2, _QWORD *a3,
       {
         KeForceAttachProcess(a1, v34, 0);
         v25 = MiLockWorkingSetShared(v5);
-        v27 = *(_DWORD *)(v5 + 184);
+        v27 = v5->Affinity.StaticBitmap[12];
         if ( (HIBYTE(v27) & 0x60) == 0x40 )
         {
           v17 = v14[2];
           v15 = *(_QWORD *)(v14[4] + 32LL);
         }
-        MiUnlockWorkingSetShared(v5, v25);
+        MiUnlockWorkingSetShared((__int64)v5, v25);
         KeForceDetachProcess((__int64 *)v34, 0);
-        MiAttachThreadDone(v5);
+        MiAttachThreadDone((__int64)v5);
       }
       v11 = a5;
       v10 = a4;

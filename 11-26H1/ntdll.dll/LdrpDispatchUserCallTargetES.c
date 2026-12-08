@@ -13,7 +13,7 @@ __int64 __fastcall LdrpDispatchUserCallTargetES(__int64 a1, __int64 a2, __int64 
   unsigned __int64 v6; // r10
   unsigned __int64 v8; // r10
 
-  v5 = *(_QWORD *)(qword_1801E0508 + 8 * (v4 >> 9));
+  v5 = *(_QWORD *)(LdrSystemDllInitBlock.CfgBitMap + 8 * (v4 >> 9));
   v6 = v4 >> 3;
   if ( (v4 & 0xF) != 0 )
   {

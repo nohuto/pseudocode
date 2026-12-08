@@ -30,7 +30,7 @@ __int64 __fastcall CLibraryPropHandler::_OnInit(CLibraryPropHandler *this)
   BOOL v5; // ebx
   HWND v6; // rax
   HRESULT v7; // ebx
-  BOOL v8; // ebx
+  _BOOL8 v8; // rbx
   HWND v9; // rax
   __int64 v10; // rcx
   unsigned int v11; // ebx
@@ -65,7 +65,7 @@ __int64 __fastcall CLibraryPropHandler::_OnInit(CLibraryPropHandler *this)
     if ( v7 >= 0 )
     {
       CLibraryPropHandler::_FillTemplateComboBox((HWND *)this);
-      if ( IsInUsersLibrariesFolder(*((__int64 **)this + 41)) )
+      if ( IsInUsersLibrariesFolder(*((struct IShellItem **)this + 41)) )
       {
         v8 = !ShouldNavPaneContextMenuShowAllFoldersOption();
         v9 = GetDlgItem(*((HWND *)this + 53), 34662);

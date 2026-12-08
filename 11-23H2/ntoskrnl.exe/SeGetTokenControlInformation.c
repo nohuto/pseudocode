@@ -10,17 +10,17 @@
  *     KeLeaveCriticalRegion
  */
 
-void __fastcall SeGetTokenControlInformation(__int64 a1, __int64 a2)
+void __fastcall SeGetTokenControlInformation(_EJOB *a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
 
-  *(_QWORD *)(a2 + 8) = *(_QWORD *)(a1 + 24);
-  *(_QWORD *)a2 = *(_QWORD *)(a1 + 16);
-  *(_OWORD *)(a2 + 24) = *(_OWORD *)a1;
+  *(_QWORD *)(a2 + 8) = a1->JobLinks.Flink;
+  *(_QWORD *)a2 = a1->Event.Header.WaitListHead.Blink;
+  *(_OWORD *)(a2 + 24) = *(_OWORD *)&a1->Event.Header.Lock;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  ExAcquireResourceSharedLite(*(PERESOURCE *)(a1 + 48), 1u);
-  *(_QWORD *)(a2 + 16) = *(_QWORD *)(a1 + 56);
-  ExReleaseResourceLite(*(PERESOURCE *)(a1 + 48));
+  ExAcquireResourceSharedLite((PERESOURCE)a1->ProcessListHead.Blink, 1u);
+  *(_QWORD *)(a2 + 16) = a1->JobLock.SystemResourcesList.Flink;
+  ExReleaseResourceLite((PERESOURCE)a1->ProcessListHead.Blink);
   KeLeaveCriticalRegion();
 }

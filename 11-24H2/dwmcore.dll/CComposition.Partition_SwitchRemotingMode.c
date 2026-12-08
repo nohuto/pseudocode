@@ -21,7 +21,7 @@ __int64 __fastcall CComposition::Partition_SwitchRemotingMode(
   bool v5; // di
   __int64 v6; // rcx
   int v8; // eax
-  __int64 v10; // rax
+  struct ID3D11Texture2D *v10; // rax
   struct CChannelContext *v11; // rbx
   __int64 v12; // [rsp+30h] [rbp-50h] BYREF
   char v13[72]; // [rsp+38h] [rbp-48h] BYREF
@@ -44,10 +44,10 @@ __int64 __fastcall CComposition::Partition_SwitchRemotingMode(
     {
       wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
         &v14,
-        **((_QWORD **)g_pComposition + 82));
+        **((struct ID3D11Texture2D ***)g_pComposition + 82));
       if ( v14 )
       {
-        v10 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v14 + 224LL))(v14);
+        v10 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v14 + 224LL))(v14);
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           &v15,
           v10);

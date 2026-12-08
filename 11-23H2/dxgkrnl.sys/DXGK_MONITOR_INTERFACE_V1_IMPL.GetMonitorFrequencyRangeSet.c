@@ -25,13 +25,13 @@ __int64 __fastcall DXGK_MONITOR_INTERFACE_V1_IMPL::GetMonitorFrequencyRangeSet(
   DXGADAPTER *DxgAdapter; // rax
   __int64 v12; // rdi
   int MonitorHandle; // eax
-  struct D3DKMDT_HMONITORFREQUENCYRANGESET__ *v14; // rbx
+  __int64 v14; // rbx
   __int64 v15; // rcx
   __int64 v16; // r8
   int v18; // [rsp+30h] [rbp-20h] BYREF
   __int64 v19; // [rsp+38h] [rbp-18h]
   char v20; // [rsp+40h] [rbp-10h]
-  struct D3DKMDT_HMONITORFREQUENCYRANGESET__ *v21; // [rsp+80h] [rbp+30h] BYREF
+  __int64 v21; // [rsp+80h] [rbp+30h] BYREF
 
   v18 = -1;
   v19 = 0LL;
@@ -101,9 +101,9 @@ LABEL_9:
       {
         WdLogSingleEntry0(1LL);
       }
-      *a3 = v14;
+      *a3 = (struct D3DKMDT_HMONITORFREQUENCYRANGESET__ *)v14;
       *a4 = &DXGK_MONITORFREQUENCYRANGESET_INTERFACE_V1_IMPL::DxgMonitorFrequencyRangeSetInterfaceV1;
-      MonitorReleaseMonitorHandle(v12, (__int64)v14, DXGK_MONITOR_INTERFACE_V1_IMPL::GetMonitorFrequencyRangeSet);
+      MonitorReleaseMonitorHandle(v12, v14, DXGK_MONITOR_INTERFACE_V1_IMPL::GetMonitorFrequencyRangeSet);
       v10 = 0;
     }
     else

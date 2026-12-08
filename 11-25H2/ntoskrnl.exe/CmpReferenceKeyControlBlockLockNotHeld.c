@@ -60,7 +60,7 @@ LABEL_9:
     }
     if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
     {
-      ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (__int64)v4);
+      ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (__int64)v4);
     }
     if ( v4 )
     {

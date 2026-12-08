@@ -107,7 +107,7 @@ __int64 __fastcall NvmeControllerProcessCommand(__int64 SystemArgument2, _IRP *a
           }
         }
         v13 = *(_DWORD *)(*(_QWORD *)&a2->Type + 4256LL);
-        StorPushRequestToDeviceQueue(*(_QWORD *)(SystemArgument2 + 1024), CurrentProcessorNumber, (signed __int64)a2);
+        StorPushRequestToDeviceQueue(*(_QWORD *)(SystemArgument2 + 1024), CurrentProcessorNumber, a2);
         if ( (v13 & 1) == 0 )
         {
           _InterlockedIncrement((volatile signed __int32 *)(SystemArgument2 + 960));

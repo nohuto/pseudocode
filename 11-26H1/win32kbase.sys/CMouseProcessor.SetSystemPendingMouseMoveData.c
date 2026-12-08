@@ -15,7 +15,7 @@ void __fastcall CMouseProcessor::SetSystemPendingMouseMoveData(CMouseProcessor *
 {
   CMouseProcessor *v4; // rcx
   __int64 v5; // rax
-  const struct UIPrivilegeIsolation::SourceSecurityIdentity *v6; // r9
+  int *v6; // r9
   __int128 v7; // xmm0
   __int128 v8; // xmm0
   __int128 v9; // xmm1
@@ -42,7 +42,7 @@ void __fastcall CMouseProcessor::SetSystemPendingMouseMoveData(CMouseProcessor *
   {
     UIPrivilegeIsolation::SourceSecurityIdentity::CreateForSystemGeneratedInput((ULONG_PTR)v15);
     v5 = UIPrivilegeIsolation::SourceSecurityIdentityStorage::Serialize((__int64)v14, v15);
-    v6 = (const struct UIPrivilegeIsolation::SourceSecurityIdentity *)v15;
+    v6 = v15;
     v7 = *(_OWORD *)v5;
     v12.m256i_i32[6] = *(_DWORD *)(v5 + 16);
     *(_OWORD *)&v12.m256i_u64[1] = v7;
@@ -51,7 +51,11 @@ void __fastcall CMouseProcessor::SetSystemPendingMouseMoveData(CMouseProcessor *
   {
     v6 = 0LL;
   }
-  CMouseProcessor::CoalesceInputSourceMouseMoves(v4, a2, (struct tagINPUT_MESSAGE_SOURCE *)&v12, v6);
+  CMouseProcessor::CoalesceInputSourceMouseMoves(
+    v4,
+    a2,
+    (struct tagINPUT_MESSAGE_SOURCE *)&v12,
+    (const struct UIPrivilegeIsolation::SourceSecurityIdentity *)v6);
   *(_OWORD *)((char *)a2 + 264) = 0uLL;
   *(_OWORD *)((char *)a2 + 280) = v10;
   *(_OWORD *)((char *)a2 + 296) = *(_OWORD *)v11.m256i_i8;

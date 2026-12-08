@@ -538,7 +538,7 @@ nullsub_1	0x1F827	.text	nullsub_1.c	595efb99c85abc01
 ?_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z	0x1F830	.text	wil.details.in1diag3._FailFast_GetLastError.c	d51c1c221f8273bf
 ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z	0x1F84C	.text	wil.details.in1diag3._FailFast_Unexpected.c	46c5f776b78bdfe0
 ?_GetPath@CCtfmonProcessInfo@@MEBAHPEAGK@Z	0x1F870	.text	CCtfmonProcessInfo._GetPath.c	25affa87f7155708
-?_SetServiceTypeAutoStart@CServiceModule@@AEAAHXZ	0x1F898	.text	CServiceModule._SetServiceTypeAutoStart.c	1856b836ea799d4a
+?_SetServiceTypeAutoStart@CServiceModule@@AEAAHXZ	0x1F898	.text	CServiceModule._SetServiceTypeAutoStart.c	53c6b539acf5a611
 _CServiceModule::_SetServiceTypeAutoStart_::_1_::dtor$0	0x1FB62	.text	_CServiceModule._SetServiceTypeAutoStart_._1_.dtor$0.c	ef45a2c0d8042250
 _CServiceModule::_SetServiceTypeAutoStart_::_1_::dtor$1	0x1FB6E	.text	_CServiceModule._SetServiceTypeAutoStart_._1_.dtor$1.c	b6e214036a76d683
 ?_StopServiceAsync@CServiceModule@@AEAAHXZ	0x1FB80	.text	CServiceModule._StopServiceAsync.c	75edbce316b62065

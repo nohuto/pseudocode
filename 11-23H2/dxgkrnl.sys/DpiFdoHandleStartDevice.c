@@ -15,7 +15,7 @@
 
 __int64 __fastcall DpiFdoHandleStartDevice(_DEVICE_OBJECT *a1, _IRP *a2)
 {
-  __int64 DeviceExtension; // rsi
+  unsigned int *DeviceExtension; // rsi
   _IO_STACK_LOCATION *CurrentStackLocation; // r15
   _IRP *v4; // r13
   __int64 v5; // rcx
@@ -26,7 +26,7 @@ __int64 __fastcall DpiFdoHandleStartDevice(_DEVICE_OBJECT *a1, _IRP *a2)
   IO_STATUS_BLOCK *p_IoStatus; // r13
   int Status; // r14d
   _DWORD *p_Length; // rcx
-  int v13; // eax
+  unsigned int v13; // eax
   char v14; // r15
   IO_STATUS_BLOCK *v15; // r15
   void *v16; // rdx
@@ -37,7 +37,7 @@ __int64 __fastcall DpiFdoHandleStartDevice(_DEVICE_OBJECT *a1, _IRP *a2)
   PVOID Pool2; // rax
   __int64 v23; // rdx
   __int64 v24; // rcx
-  int v25; // eax
+  unsigned int v25; // eax
   void *v26; // rcx
   _WORD *StartContext; // r15
   __int64 v28; // rax
@@ -57,7 +57,7 @@ __int64 __fastcall DpiFdoHandleStartDevice(_DEVICE_OBJECT *a1, _IRP *a2)
   __int64 v42; // [rsp+D8h] [rbp+Fh]
   HANDLE ThreadHandle; // [rsp+148h] [rbp+7Fh] BYREF
 
-  DeviceExtension = (__int64)a1->DeviceExtension;
+  DeviceExtension = (unsigned int *)a1->DeviceExtension;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = a2;
   LOBYTE(ThreadHandle) = 0;
@@ -66,11 +66,11 @@ __int64 __fastcall DpiFdoHandleStartDevice(_DEVICE_OBJECT *a1, _IRP *a2)
   NumberOfBytes[0] = 0;
   LODWORD(v32) = 0;
   KeEnterCriticalRegion();
-  if ( *(_BYTE *)(DeviceExtension + 484) )
+  if ( *((_BYTE *)DeviceExtension + 484) )
   {
-    DpiCheckForOutstandingD3Requests(DeviceExtension);
+    DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
   }
-  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(DeviceExtension + 168), 1u);
+  ExAcquireResourceExclusiveLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
   v6 = WindowsQueryLicenseDWORD(v5, &v32);
   if ( v6 < 0 )
   {
@@ -102,20 +102,20 @@ __int64 __fastcall DpiFdoHandleStartDevice(_DEVICE_OBJECT *a1, _IRP *a2)
     v7 = 0;
   }
   if ( !v7
-    && *(_DWORD *)(DeviceExtension + 16) == 1953656900
-    && *(_DWORD *)(DeviceExtension + 20) == 2
-    && !*(_BYTE *)(DeviceExtension + 1152)
-    && !*(_BYTE *)(DeviceExtension + 480) )
+    && DeviceExtension[4] == 1953656900
+    && DeviceExtension[5] == 2
+    && !*((_BYTE *)DeviceExtension + 1152)
+    && !*((_BYTE *)DeviceExtension + 480) )
   {
     Status = -1071774664;
-    v23 = *(_QWORD *)(DeviceExtension + 24);
+    v23 = *((_QWORD *)DeviceExtension + 3);
     v24 = 3LL;
 LABEL_47:
     WdLogSingleEntry1(v24, v23);
     goto LABEL_57;
   }
-  *(_DWORD *)(DeviceExtension + 2688) = v7;
-  if ( *(_BYTE *)(DeviceExtension + 1156) == 1 )
+  DeviceExtension[672] = v7;
+  if ( *((_BYTE *)DeviceExtension + 1156) == 1 )
   {
     SecurityContext = CurrentStackLocation->Parameters.Create.SecurityContext;
     v32 = 0LL;
@@ -124,9 +124,9 @@ LABEL_47:
     {
       FileName = CurrentStackLocation->Parameters.QueryDirectory.FileName;
       v35 = SecurityContext;
-      DpiFilterOutVgaResources(DeviceExtension, SecurityContext, &v32, 0);
+      DpiFilterOutVgaResources((__int64)DeviceExtension, SecurityContext, &v32, 0);
       DpiFilterOutVgaResources(
-        DeviceExtension,
+        (__int64)DeviceExtension,
         &CurrentStackLocation->Parameters.QueryDirectory.FileName->Length,
         &NumberOfBytes[1],
         1);
@@ -146,9 +146,7 @@ LABEL_47:
       WdLogSingleEntry1(2LL, 0LL);
     }
   }
-  if ( !*(_BYTE *)(DeviceExtension + 1152)
-    && *(_DWORD *)(DeviceExtension + 16) == 1953656900
-    && *(_DWORD *)(DeviceExtension + 20) == 2 )
+  if ( !*((_BYTE *)DeviceExtension + 1152) && DeviceExtension[4] == 1953656900 && DeviceExtension[5] == 2 )
   {
     LODWORD(v32) = 0;
     PnpRegistryValue = DpiReadPnpRegistryValue((__int64)a1, L"DisableNonPOSTDevice", (char *)&v32, 4u, 2);
@@ -167,49 +165,41 @@ LABEL_47:
       WdLogSingleEntry1(4LL, PnpRegistryValue);
     }
   }
-  IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(DeviceExtension + 160), v4);
+  IoForwardIrpSynchronously(*((PDEVICE_OBJECT *)DeviceExtension + 20), v4);
   p_IoStatus = &v4->IoStatus;
   Status = p_IoStatus->Status;
   if ( p_IoStatus->Status < 0 )
   {
     WdLogSingleEntry5(
       2LL,
-      *(unsigned int *)(DeviceExtension + 544),
+      DeviceExtension[136],
       p_IoStatus->Status,
-      *(unsigned int *)(DeviceExtension + 1124),
-      *(unsigned int *)(DeviceExtension + 1128),
-      *(_QWORD *)(*(_QWORD *)(DeviceExtension + 40) + 152LL));
-    if ( Status == -1073741810 && *(_BYTE *)(*(_QWORD *)(DeviceExtension + 40) + 134LL) )
+      DeviceExtension[281],
+      DeviceExtension[282],
+      *(_QWORD *)(*((_QWORD *)DeviceExtension + 5) + 152LL));
+    if ( Status == -1073741810 && *(_BYTE *)(*((_QWORD *)DeviceExtension + 5) + 134LL) )
     {
       v4 = a2;
-      if ( RtlCompareMemory((const void *)(DeviceExtension + 544), &GUID_BUS_TYPE_USB, 0x10uLL) == 16 )
+      if ( RtlCompareMemory(DeviceExtension + 136, &GUID_BUS_TYPE_USB, 0x10uLL) == 16 )
       {
         v14 = 1;
 LABEL_58:
-        if ( *(_DWORD *)(DeviceExtension + 236) == 1 )
+        if ( DeviceExtension[59] == 1 )
         {
-          v25 = *(_DWORD *)(DeviceExtension + 240);
-          --*(_DWORD *)(DeviceExtension + 276);
-          *(_DWORD *)(DeviceExtension + 236) = v25;
-          *(_DWORD *)(DeviceExtension + 240) = *(_DWORD *)(DeviceExtension
-                                                         + 4LL * (*(_DWORD *)(DeviceExtension + 276) & 7)
-                                                         + 244);
+          v25 = DeviceExtension[60];
+          --DeviceExtension[69];
+          DeviceExtension[59] = v25;
+          DeviceExtension[60] = DeviceExtension[(DeviceExtension[69] & 7) + 61];
         }
-        v26 = *(void **)(DeviceExtension + 1288);
+        v26 = (void *)*((_QWORD *)DeviceExtension + 161);
         if ( v26 )
         {
           ExFreePoolWithTag(v26, 0);
-          *(_QWORD *)(DeviceExtension + 1288) = 0LL;
+          *((_QWORD *)DeviceExtension + 161) = 0LL;
         }
         if ( !v14 )
         {
-          DxgCreateLiveDumpWithWdLogs2(
-            0x193u,
-            2050LL,
-            Status,
-            *(int *)(DeviceExtension + 236),
-            *(int *)(DeviceExtension + 240),
-            0LL);
+          DxgCreateLiveDumpWithWdLogs2(0x193u, 2050LL, Status, (int)DeviceExtension[59], (int)DeviceExtension[60], 0LL);
         }
         v15 = &v4->IoStatus;
         goto LABEL_28;
@@ -228,7 +218,7 @@ LABEL_56:
     DpiDetermineResourceListSize(p_Length, NumberOfBytes);
     v21 = NumberOfBytes[0];
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes[0], 'trpD');
-    *(_QWORD *)(DeviceExtension + 1288) = Pool2;
+    *((_QWORD *)DeviceExtension + 161) = Pool2;
     if ( !Pool2 )
     {
 LABEL_55:
@@ -245,12 +235,12 @@ LABEL_55:
       CurrentStackLocation->Parameters.QueryDirectory.FileName = FileName;
     }
   }
-  *(_DWORD *)(DeviceExtension + 4LL * (*(_DWORD *)(DeviceExtension + 276) & 7) + 244) = *(_DWORD *)(DeviceExtension + 240);
-  v13 = *(_DWORD *)(DeviceExtension + 236);
-  ++*(_DWORD *)(DeviceExtension + 276);
-  *(_DWORD *)(DeviceExtension + 240) = v13;
-  *(_DWORD *)(DeviceExtension + 236) = 1;
-  if ( *(_DWORD *)(DeviceExtension + 16) != 1953656900 || *(_DWORD *)(DeviceExtension + 20) != 2 )
+  DeviceExtension[(DeviceExtension[69] & 7) + 61] = DeviceExtension[60];
+  v13 = DeviceExtension[59];
+  ++DeviceExtension[69];
+  DeviceExtension[60] = v13;
+  DeviceExtension[59] = 1;
+  if ( DeviceExtension[4] != 1953656900 || DeviceExtension[5] != 2 )
   {
 LABEL_20:
     if ( !(_BYTE)word_1C01404E0 )
@@ -259,7 +249,7 @@ LABEL_20:
     }
     goto LABEL_39;
   }
-  if ( !*(_BYTE *)(DeviceExtension + 2693) )
+  if ( !*((_BYTE *)DeviceExtension + 2693) )
   {
     HIBYTE(word_1C01404E0) = 1;
     goto LABEL_20;
@@ -271,7 +261,7 @@ LABEL_39:
     KeSetEvent(&stru_1C01404E8, 0, 0);
   }
 LABEL_21:
-  if ( !byte_1C01404E2 || *(_BYTE *)(DeviceExtension + 1159) )
+  if ( !byte_1C01404E2 || *((_BYTE *)DeviceExtension + 1159) )
   {
     goto LABEL_22;
   }
@@ -281,7 +271,7 @@ LABEL_21:
   {
     goto LABEL_55;
   }
-  v28 = *(_QWORD *)(DeviceExtension + 168);
+  v28 = *((_QWORD *)DeviceExtension + 21);
   StartContext[2] = 0;
   *((_DWORD *)StartContext + 131) = 0;
   *(_DWORD *)StartContext = *(_BYTE *)(v28 + 108) != 0 ? 2 : 0;
@@ -302,8 +292,8 @@ LABEL_21:
   }
   ZwClose(ThreadHandle);
 LABEL_22:
-  *(_DWORD *)(DeviceExtension + 284) = 1;
-  *(_DWORD *)(DeviceExtension + 280) = 1;
+  DeviceExtension[71] = 1;
+  DeviceExtension[70] = 1;
   PoSetPowerState(a1, DevicePowerState, (POWER_STATE)1);
   v14 = 0;
   if ( Status < 0 )
@@ -312,30 +302,30 @@ LABEL_22:
     goto LABEL_58;
   }
   v15 = p_IoStatus;
-  if ( *(_DWORD *)(DeviceExtension + 16) == 1953656900 && *(_DWORD *)(DeviceExtension + 20) == 2 )
+  if ( DeviceExtension[4] == 1953656900 && DeviceExtension[5] == 2 )
   {
-    v16 = *(void **)(DeviceExtension + 5360);
+    v16 = (void *)*((_QWORD *)DeviceExtension + 670);
     if ( v16 )
     {
-      v30 = IoCsqRemoveNextIrp((PIO_CSQ)(DeviceExtension + 5272), v16);
-      *(_QWORD *)(DeviceExtension + 5360) = 0LL;
+      v30 = IoCsqRemoveNextIrp((PIO_CSQ)(DeviceExtension + 1318), v16);
+      *((_QWORD *)DeviceExtension + 670) = 0LL;
       if ( v30 )
       {
-        *(_BYTE *)(DeviceExtension + 5388) = 1;
+        *((_BYTE *)DeviceExtension + 5388) = 1;
         v30->IoStatus.Status = 0;
         v30->IoStatus.Information = 0LL;
         IofCompleteRequest(v30, 0);
-        IoInvalidateDeviceState(*(PDEVICE_OBJECT *)(DeviceExtension + 152));
+        IoInvalidateDeviceState(*((PDEVICE_OBJECT *)DeviceExtension + 19));
       }
     }
-    v17 = *(void **)(DeviceExtension + 5392);
+    v17 = (void *)*((_QWORD *)DeviceExtension + 674);
     if ( v17 )
     {
-      v31 = IoCsqRemoveNextIrp((PIO_CSQ)(DeviceExtension + 5272), v17);
-      *(_QWORD *)(DeviceExtension + 5392) = 0LL;
+      v31 = IoCsqRemoveNextIrp((PIO_CSQ)(DeviceExtension + 1318), v17);
+      *((_QWORD *)DeviceExtension + 674) = 0LL;
       if ( v31 )
       {
-        *(_BYTE *)(DeviceExtension + 5420) = 1;
+        *((_BYTE *)DeviceExtension + 5420) = 1;
         v31->IoStatus.Status = 0;
         v31->IoStatus.Information = 0LL;
         IofCompleteRequest(v31, 0);
@@ -344,11 +334,11 @@ LABEL_22:
   }
   v4 = a2;
 LABEL_28:
-  if ( *(_BYTE *)(DeviceExtension + 484) )
+  if ( *((_BYTE *)DeviceExtension + 484) )
   {
-    DpiEnableD3Requests(*(_QWORD *)(DeviceExtension + 24));
+    DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
   }
-  ExReleaseResourceLite(*(PERESOURCE *)(DeviceExtension + 168));
+  ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
   KeLeaveCriticalRegion();
   v15->Status = Status;
   IofCompleteRequest(v4, 1);

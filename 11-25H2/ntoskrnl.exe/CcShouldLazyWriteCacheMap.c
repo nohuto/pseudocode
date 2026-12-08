@@ -71,7 +71,14 @@ LABEL_5:
   {
     return (*(_DWORD *)(a5 + 80) & 0x8000) == 0
         || !v9
-        || !CcCanIWriteStreamEx(*(KSPIN_LOCK **)(a1 + 536), *(_QWORD *)(a1 + 600), a5, 0x1000000u, 0, 8, 0LL);
+        || !CcCanIWriteStreamEx(
+              *(KSPIN_LOCK **)(a1 + 536),
+              *(_QWORD *)(a1 + 600),
+              (PFILE_OBJECT)a5,
+              0x1000000u,
+              0,
+              8,
+              0LL);
   }
   return (v11 & 0xF) == 0 || v10 >= 0x40 || (_DWORD)a6 == 16;
 }

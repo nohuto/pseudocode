@@ -12,18 +12,18 @@ struct DXGK_VIRTUAL_GPU *__fastcall DXGVIRTUALGPUMANAGER::FindVirtualGpuByLuid(
         struct _KTHREAD **this,
         struct _LUID *a2)
 {
-  struct _KTHREAD *v4; // rdx
+  struct _KTHREAD **v4; // rdx
   struct _KTHREAD *i; // rcx
-  _QWORD *v6; // rbx
+  struct DXGK_VIRTUAL_GPU *v6; // rbx
   __int64 HighPart; // [rsp+20h] [rbp-58h]
   __int64 LowPart; // [rsp+28h] [rbp-50h]
   _BYTE v10[40]; // [rsp+50h] [rbp-28h] BYREF
 
   DXGAUTOPUSHLOCKSHARED::DXGAUTOPUSHLOCKSHARED((DXGAUTOPUSHLOCKSHARED *)v10, this + 9);
-  v4 = (struct _KTHREAD *)(this + 13);
-  for ( i = this[13]; i != v4; i = *(struct _KTHREAD **)i )
+  v4 = this + 13;
+  for ( i = this[13]; i != (struct _KTHREAD *)v4; i = *(struct _KTHREAD **)i )
   {
-    v6 = (_QWORD *)((char *)i - 120);
+    v6 = (struct _KTHREAD *)((char *)i - 120);
     if ( *a2 == *(_QWORD *)((char *)i - 92) )
     {
       goto LABEL_6;
@@ -46,5 +46,5 @@ struct DXGK_VIRTUAL_GPU *__fastcall DXGVIRTUALGPUMANAGER::FindVirtualGpuByLuid(
     0LL);
 LABEL_6:
   DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v10);
-  return (struct DXGK_VIRTUAL_GPU *)v6;
+  return v6;
 }

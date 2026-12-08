@@ -35,7 +35,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::RuntimeClassInitialize(
   __int64 result; // rax
   int v15; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v17; // [rsp+40h] [rbp+8h] BYREF
+  RECT v17; // [rsp+40h] [rbp+8h] BYREF
   __int64 v18; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = (VirtualDesktopSwitcherHost *)((char *)this + 32);
@@ -56,16 +56,16 @@ __int64 __fastcall VirtualDesktopSwitcherHost::RuntimeClassInitialize(
     v6 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>(
                       (winrt *)&v18,
                       *((struct IUnknown **)a2 + 10));
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 29, v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 29, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     v7 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController>(
                       (winrt *)&v18,
                       *((struct IUnknown **)a2 + 11));
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 30, v7);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 30, v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 24,
-      *((_QWORD *)a2 + 6));
+      *((IUnknown **)a2 + 6));
     v8 = (__int64 (__fastcall ***)(_QWORD, GUID *, char *))*((_QWORD *)a2 + 19);
     if ( v8 )
     {
@@ -87,12 +87,12 @@ __int64 __fastcall VirtualDesktopSwitcherHost::RuntimeClassInitialize(
       }
     }
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      (__int64 *)this + 29,
+      (RTL_SRWLOCK *)this + 29,
       &v17);
     v12 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-            &v17,
+            (RTL_SRWLOCK *)&v17,
             &v18);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 63, v12);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 63, v12);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
     result = 0LL;
@@ -102,7 +102,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::RuntimeClassInitialize(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xDD,
-                           (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\virtualdesktopswitcherhost.cpp",
+                           (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\virtualdesktopswitcherhost.cpp",
                            v13);
   }
   return result;

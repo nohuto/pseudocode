@@ -24,7 +24,7 @@ __int64 __fastcall IsFenceObjectSignaled(unsigned int a1, struct DXGPROCESS *a2,
   __int64 v13; // rdx
   __int64 v14; // rax
   int IsSyncObjectSignaled; // ebx
-  int v16; // eax
+  __int64 v16; // rax
   struct _VIDSCH_SYNC_OBJECT *VidSchSyncObject; // rax
   __int64 v18; // rdx
   _BYTE v19[16]; // [rsp+50h] [rbp-38h] BYREF
@@ -114,8 +114,9 @@ LABEL_10:
   if ( !*((_BYTE *)a3 + 442) )
   {
     VidSchSyncObject = DXGSYNCOBJECT::GetVidSchSyncObject((DXGSYNCOBJECT *)v11, *(struct ADAPTER_RENDER **)(v13 + 16));
-    v16 = (*(unsigned __int8 (__fastcall **)(struct _VIDSCH_SYNC_OBJECT *))(*(_QWORD *)(*(_QWORD *)(v18 + 736) + 8LL)
-                                                                          + 872LL))(VidSchSyncObject);
+    LODWORD(v16) = (*(unsigned __int8 (__fastcall **)(struct _VIDSCH_SYNC_OBJECT *))(*(_QWORD *)(*(_QWORD *)(v18 + 736)
+                                                                                               + 8LL)
+                                                                                   + 872LL))(VidSchSyncObject);
     goto LABEL_20;
   }
   v14 = *(_QWORD *)(v13 + 16);

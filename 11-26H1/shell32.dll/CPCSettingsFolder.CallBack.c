@@ -36,7 +36,7 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
   unsigned __int16 *v14; // rax
   int v15; // edi
   SHELLEXECUTEINFOW pExecInfo; // [rsp+30h] [rbp-81h] BYREF
-  __int64 *v18; // [rsp+A0h] [rbp-11h] BYREF
+  struct IPropertyStore *v18; // [rsp+A0h] [rbp-11h] BYREF
   const WCHAR *v19; // [rsp+A8h] [rbp-9h] BYREF
   __int64 v20; // [rsp+B0h] [rbp-1h]
   __int64 v21; // [rsp+B8h] [rbp+7h]

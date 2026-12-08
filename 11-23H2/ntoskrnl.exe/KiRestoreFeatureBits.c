@@ -29,7 +29,7 @@ __int64 KiRestoreFeatureBits()
   {
     __writemsr(0x48u, CurrentPrcb->BpbCurrentSpecCtrl);
   }
-  KiSetVirtualMitigationControl((__int64)CurrentPrcb);
+  KiSetVirtualMitigationControl(CurrentPrcb);
   if ( (KeFeatureBits2 & 0x8000) != 0 )
   {
     __writemsr(0x122u, CurrentPrcb->MsrIa32TsxCtrl);
@@ -44,7 +44,7 @@ __int64 KiRestoreFeatureBits()
     v1 = __readcr3();
     __writecr3(v1 | 2);
   }
-  KiCheckMicrocode((__int64)CurrentPrcb);
+  KiCheckMicrocode(CurrentPrcb);
   if ( KiUserCetAllowed )
   {
     v2 = __readcr4();

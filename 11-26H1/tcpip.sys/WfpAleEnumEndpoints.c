@@ -69,7 +69,7 @@ LABEL_2:
   Enumerator[0].HashEntry.Linkage.Flink = (_LIST_ENTRY *)v11;
   while ( 1 )
   {
-    if ( !WfpHashtableIteratorGetNext((__int64)Enumerator, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v23) )
+    if ( !WfpHashtableIteratorGetNext(Enumerator, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v23) )
     {
       RtlEndEnumerationHashTable(
         (PRTL_DYNAMIC_HASH_TABLE)Enumerator[0].HashEntry.Linkage.Flink,

@@ -20,7 +20,7 @@ __int64 __fastcall CMNEnumTask::Init(CMNEnumTask *this, struct _ITEMIDLIST_ABSOL
     v6 = a3;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 12);
     Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-      (__int64 *)this + 12,
+      (struct IUnknown *)this + 12,
       &GUID_00000000_0000_0000_c000_000000000046,
       &v6,
       &v7);

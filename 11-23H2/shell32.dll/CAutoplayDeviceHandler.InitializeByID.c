@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CAutoplayDeviceHandler::InitializeByID(char **this, const unsigned __int16 *a2)
 {
-  _QWORD *v3; // r15
+  char **v3; // r15
   unsigned __int64 v4; // r14
   unsigned __int64 v5; // r9
   int v6; // ebx
@@ -57,11 +57,11 @@ __int64 __fastcall CAutoplayDeviceHandler::InitializeByID(char **this, const uns
       goto LABEL_26;
     }
     v7 = (__int64 *)(this + 73);
-    v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, const WCHAR *, char *))(*(_QWORD *)v17 + 32LL))(
+    v6 = (*(__int64 (__fastcall **)(__int64, char *, const WCHAR *, char **))(*(_QWORD *)v17 + 32LL))(
            v17,
            *v3,
            L"ContainerID",
-           (char *)this + 584);
+           this + 73);
     if ( v6 < 0 )
     {
       goto LABEL_26;
@@ -110,11 +110,11 @@ LABEL_26:
     v10 = (LPVOID *)(this + 3);
     if ( AppsInfoFromMetadata < 0 )
     {
-      if ( (*(int (__fastcall **)(__int64, _QWORD, const WCHAR *, char *))(*(_QWORD *)v17 + 32LL))(
+      if ( (*(int (__fastcall **)(__int64, char *, const WCHAR *, char **))(*(_QWORD *)v17 + 32LL))(
              v17,
              *v3,
              L"Label",
-             (char *)this + 24) >= 0
+             this + 3) >= 0
         && SHLoadIndirectString((PCWSTR)*v10, SubKey, 0x104u, 0LL) >= 0 )
       {
         CoTaskMemFree(*v10);
@@ -125,17 +125,17 @@ LABEL_26:
         while ( SubKey[v4] );
         _AllocStringWorker<CTCoAllocPolicy>(v12, v11, SubKey, v4, v15, this + 3);
       }
-      if ( (*(int (__fastcall **)(__int64, _QWORD, const WCHAR *, char *))(*(_QWORD *)v17 + 32LL))(
+      if ( (*(int (__fastcall **)(__int64, char *, const WCHAR *, char **))(*(_QWORD *)v17 + 32LL))(
              v17,
              *v3,
              L"Icon",
-             (char *)this + 32) < 0 )
+             this + 4) < 0 )
       {
-        (*(void (__fastcall **)(__int64, _QWORD, const wchar_t *, char *))(*(_QWORD *)v17 + 32LL))(
+        (*(void (__fastcall **)(__int64, char *, const wchar_t *, char **))(*(_QWORD *)v17 + 32LL))(
           v17,
           *v3,
           L"Icons",
-          (char *)this + 32);
+          this + 4);
       }
     }
     else
@@ -143,11 +143,11 @@ LABEL_26:
       *v10 = v16;
       this[4] = (char *)v18;
     }
-    if ( (*(int (__fastcall **)(__int64, _QWORD, const WCHAR *, char *))(*(_QWORD *)v17 + 32LL))(
+    if ( (*(int (__fastcall **)(__int64, char *, const WCHAR *, char **))(*(_QWORD *)v17 + 32LL))(
            v17,
            *v3,
            L"CustomEvent",
-           (char *)this + 40) >= 0 )
+           this + 5) >= 0 )
     {
       *((_DWORD *)this + 142) = 1;
     }

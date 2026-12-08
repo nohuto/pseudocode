@@ -89,7 +89,7 @@ void __fastcall CPartitionVerticalBlankScheduler::WaitForWork(HANDLE *this)
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 4) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFW_Start,
       v4,
       1u,
@@ -110,10 +110,10 @@ void __fastcall CPartitionVerticalBlankScheduler::WaitForWork(HANDLE *this)
   {
     while ( 1 )
     {
-      v22 = (*(__int64 (__fastcall **)(HANDLE, _QWORD, char *, __int64, _DWORD, DWORD *))(*(_QWORD *)this[10] + 32LL))(
+      v22 = (*(__int64 (__fastcall **)(HANDLE, _QWORD, HANDLE *, __int64, _DWORD, DWORD *))(*(_QWORD *)this[10] + 32LL))(
               this[10],
               (unsigned int)v2,
-              (char *)this + 8,
+              this + 1,
               0xFFFFFFFFLL,
               0,
               &v30);
@@ -183,7 +183,7 @@ void __fastcall CPartitionVerticalBlankScheduler::WaitForWork(HANDLE *this)
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_DXGI_OCCLUSION_EVENT,
         v30,
         1u,

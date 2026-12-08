@@ -7,15 +7,15 @@
  *     <none>
  */
 
-char __fastcall ExpTryUpgradeResource(__int64 a1)
+char __fastcall ExpTryUpgradeResource(_ERESOURCE *a1)
 {
   char result; // al
 
-  if ( *(_DWORD *)(a1 + 64) != 1 )
+  if ( a1->ActiveEntries != 1 )
   {
     return 0;
   }
   result = 1;
-  *(_WORD *)(a1 + 26) |= 0x80u;
+  a1->Flag |= 0x80u;
   return result;
 }

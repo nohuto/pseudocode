@@ -28,7 +28,7 @@ __int64 __fastcall RaUnitQueryInterfaceIrp(__int64 a1, _IRP *a2)
     {
       InterfacePdoInfo = PortQueryInterfacePdoInfo(
                            *(_QWORD *)(a1 + 104) + 16LL,
-                           (__int64)a2,
+                           a2,
                            *(_QWORD *)(v10 + 8),
                            (_QWORD *)(*(_QWORD *)(a1 + 104) + 8LL),
                            (_OWORD *)(*(_QWORD *)(a1 + 104) + 16LL),

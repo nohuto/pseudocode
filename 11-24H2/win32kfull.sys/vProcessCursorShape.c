@@ -22,7 +22,7 @@ void __fastcall vProcessCursorShape(
         struct _RECTL *a7,
         HBITMAP *a8)
 {
-  __int64 v10; // rcx
+  HBITMAP v10; // rcx
   LONG v11; // r12d
   LONG cy; // eax
   LONG v13; // edx
@@ -65,7 +65,7 @@ void __fastcall vProcessCursorShape(
   v45 = a8;
   v38 = a2;
   pptlSrc = (POINTL)Gre::Base::Globals(a1);
-  v10 = (__int64)*a8;
+  v10 = *a8;
   v34 = 0LL;
   v11 = a2 != 0 ? 3 : 0;
   v35 = 0;
@@ -76,7 +76,7 @@ void __fastcall vProcessCursorShape(
   v48 = 0LL;
   if ( v10 )
   {
-    GreDeleteObject(v10);
+    GreDeleteObject((__int64)v10);
     *a8 = 0LL;
   }
   vCalculateCursorBounds(a4, 0LL, a7);

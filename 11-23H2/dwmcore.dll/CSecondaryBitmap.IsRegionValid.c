@@ -11,7 +11,7 @@
  *     ModuleFailFastForHRESULT
  */
 
-char __fastcall CSecondaryBitmap::IsRegionValid(_DWORD *a1, int *a2, __int64 a3)
+char __fastcall CSecondaryBitmap::IsRegionValid(_DWORD *a1, int *a2, struct tagRECT *a3)
 {
   int v4; // r9d
   int v5; // eax
@@ -75,10 +75,10 @@ char __fastcall CSecondaryBitmap::IsRegionValid(_DWORD *a1, int *a2, __int64 a3)
   {
     if ( v11 )
     {
-      *(_DWORD *)(a3 + 12) = 0;
-      *(_DWORD *)(a3 + 8) = 0;
-      *(_DWORD *)(a3 + 4) = 0;
-      *(_DWORD *)a3 = 0;
+      a3->bottom = 0;
+      a3->right = 0;
+      a3->top = 0;
+      a3->left = 0;
     }
     else
     {

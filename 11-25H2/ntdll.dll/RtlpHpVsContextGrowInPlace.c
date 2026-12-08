@@ -27,7 +27,7 @@ __int64 __fastcall RtlpHpVsContextGrowInPlace(__int64 a1, _WORD *a2, __int64 a3,
   unsigned __int64 v19; // rax
   int v20; // eax
   unsigned int v21; // edx
-  unsigned int *v22; // r8
+  unsigned __int64 v22; // r8
   unsigned int v23; // edx
   __int64 v25; // rsi
   __int64 v26; // r9
@@ -118,12 +118,10 @@ LABEL_26:
       {
         *(_WORD *)(v5 + 2) = WORD1(RtlpHpHeapGlobals) ^ WORD1(v5) ^ (((v20 << 16) + (v11 & 0xFFFF0000)) >> 16);
         v21 = WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v5 ^ *(_DWORD *)v5) >> 16);
-        v22 = (unsigned int *)(v5
-                             + 16
-                             * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v5 ^ (unsigned __int64)*(unsigned int *)v5) >> 16)));
-        if ( v22 < (unsigned int *)&a2[8 * (unsigned __int16)a2[16] + 24] )
+        v22 = v5 + 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v5 ^ (unsigned __int64)*(unsigned int *)v5) >> 16));
+        if ( v22 < (unsigned __int64)&a2[8 * (unsigned __int16)a2[16] + 24] )
         {
-          *((_WORD *)v22 + 2) = WORD2(v22) ^ WORD2(RtlpHpHeapGlobals) ^ v21;
+          *(_WORD *)(v22 + 4) = WORD2(v22) ^ WORD2(RtlpHpHeapGlobals) ^ v21;
         }
         v23 = 16 * v21 - 16;
         if ( *(_QWORD *)(a4 + 24) < (unsigned __int64)v23 )

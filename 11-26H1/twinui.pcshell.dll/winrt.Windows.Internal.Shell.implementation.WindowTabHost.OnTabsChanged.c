@@ -46,7 +46,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   RTL_SRWLOCK *v25; // [rsp+80h] [rbp+30h] BYREF
   __int64 v26; // [rsp+98h] [rbp+48h] BYREF
 
-  v5 = (unsigned int)winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((__int64 *)a2);
+  v5 = (unsigned int)winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((RTL_SRWLOCK *)a2);
   v25 = (RTL_SRWLOCK *)v5;
   AcquireSRWLockShared(this + 77);
   if ( (PVOID)*std::_Hash<std::_Umap_traits<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64>>,std::allocator<std::pair<unsigned __int64 const,winrt::Windows::Internal::Shell::implementation::WindowData>>,0>>::find(

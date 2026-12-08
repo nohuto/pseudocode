@@ -17,13 +17,13 @@ __int64 __fastcall DevicesCharmProjectionManager::InitialMiracastStateCallback(
   int v7; // [rsp+20h] [rbp-18h]
   int v8; // [rsp+28h] [rbp-10h]
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v8 = *((_DWORD *)Buffer + 132);
     v7 = *((_DWORD *)Buffer + 131);
-    WPP_SF_SDD(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x31u, TypeId, (const wchar_t *)Buffer + 2, v7, v8);
+    WPP_SF_SDD(WPP_GLOBAL_Control[2].Logger, 0x31u, TypeId, (const wchar_t *)Buffer + 2, v7, v8);
   }
   DevicesCharmProjectionManager::UpdateCurrentConnectionWithActiveConnectionFromWnfStateUnderLock(
     CallbackContext,

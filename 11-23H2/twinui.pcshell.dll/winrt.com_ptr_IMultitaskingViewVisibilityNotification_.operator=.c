@@ -15,7 +15,7 @@ __int64 *__fastcall winrt::com_ptr<IMultitaskingViewVisibilityNotification>::ope
   {
     if ( *a1 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
     }
     v4 = *a2;
     *a2 = 0LL;

@@ -15,7 +15,7 @@
 __int64 __fastcall SystemSettings::Personalization::ThemeHelper::EnsureCollectionsCreatedAndEmpty(
         SystemSettings::Personalization::ThemeHelper *this)
 {
-  __int64 *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   _DWORD *v3; // rcx
   int v4; // ebx
   void *v5; // rax
@@ -34,7 +34,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::EnsureCollectio
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   void *v20; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = (__int64 *)((char *)this + 184);
+  v2 = (RTL_SRWLOCK *)((char *)this + 184);
   v3 = (_DWORD *)*((_QWORD *)this + 23);
   v4 = -2147024882;
   if ( v3 )
@@ -49,7 +49,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::EnsureCollectio
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v2);
-    *v2 = 0LL;
+    v2->Ptr = 0LL;
     v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v20 = v5;
     v6 = 0LL;
@@ -61,7 +61,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::EnsureCollectio
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
     if ( v6 )
     {
-      *v2 = v6;
+      v2->Ptr = (PVOID)v6;
       v7 = 0;
     }
     else
@@ -93,7 +93,7 @@ LABEL_9:
   }
   else
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 24);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 24);
     *v10 = 0LL;
     v12 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v20 = v12;
@@ -132,7 +132,7 @@ LABEL_9:
   }
   else
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 25);
     *v14 = 0LL;
     v16 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v20 = v16;

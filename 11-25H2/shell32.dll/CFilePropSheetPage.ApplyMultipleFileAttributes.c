@@ -89,7 +89,7 @@ LABEL_12:
     *((_QWORD *)this + 165) = *(_QWORD *)((char *)this + 1348);
     *((_DWORD *)this + 332) = *((_DWORD *)this + 339);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 178);
+  SafeRelease<IViewSettings>((IUnknown *)this + 178);
   SHChangeNotify(0, 0x1000u, 0LL, 0LL);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&dwItem1);
   return v2;

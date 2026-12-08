@@ -20,7 +20,7 @@ void __fastcall TppStopWaitCallbackGeneration(__int64 a1, int a2)
   v3 = (_RTL_SRWLOCK *)(a1 + 240);
   v7 = 0;
   RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 240));
-  TppCancelWait(a1, v2 + 14, a2 != 0 ? 2 : 0, &v7);
+  TppCancelWait((PTP_WAIT)a1, v2 + 14, a2 != 0 ? 2 : 0, &v7);
   ++*(_BYTE *)(a1 + 355);
   RtlReleaseSRWLockExclusive(v3);
   v6 = v7;

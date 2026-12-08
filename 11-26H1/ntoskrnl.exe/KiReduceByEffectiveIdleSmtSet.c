@@ -31,7 +31,7 @@ char __fastcall KiReduceByEffectiveIdleSmtSet(__int64 a1, _QWORD *a2)
   if ( !*(_BYTE *)(a1 + 32) )
   {
     _disable();
-    KiUpdateTotalCyclesCurrentThread(a1, *(_QWORD *)(a1 + 8), 0LL);
+    KiUpdateTotalCyclesCurrentThread((struct _KPRCB *)a1, *(_QWORD *)(a1 + 8), 0LL);
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
@@ -46,7 +46,7 @@ char __fastcall KiReduceByEffectiveIdleSmtSet(__int64 a1, _QWORD *a2)
       while ( v11 != v10 );
       if ( (v10 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

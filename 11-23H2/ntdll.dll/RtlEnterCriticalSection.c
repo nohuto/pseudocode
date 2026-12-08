@@ -127,7 +127,7 @@ NTSTATUS RtlEnterCriticalSection(PRTL_CRITICAL_SECTION CriticalSection)
   }
   else
   {
-    return RtlpEnterCriticalSectionContended((unsigned __int64)CriticalSection);
+    return RtlpEnterCriticalSectionContended(CriticalSection);
   }
   return result;
 }

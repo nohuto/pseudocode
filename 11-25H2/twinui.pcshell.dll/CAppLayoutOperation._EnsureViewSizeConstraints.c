@@ -19,7 +19,7 @@
 
 __int64 __fastcall CAppLayoutOperation::_EnsureViewSizeConstraints(CAppLayoutOperation *this)
 {
-  __int64 *v2; // rcx
+  struct IUnknown *v2; // rcx
   struct IUnknown *v3; // rbx
   __int64 v4; // rsi
   __int64 (__fastcall *v5)(__int64, struct IUnknown *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *), _QWORD); // rdi
@@ -62,7 +62,7 @@ __int64 __fastcall CAppLayoutOperation::_EnsureViewSizeConstraints(CAppLayoutOpe
   if ( !(*(unsigned int (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 40LL))(*((_QWORD *)this + 5))
     && !(*(unsigned int (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 48LL))(*((_QWORD *)this + 5)) )
   {
-    v2 = (__int64 *)((char *)this + 64);
+    v2 = (struct IUnknown *)((char *)this + 64);
     v3 = 0LL;
     v33 = 0LL;
     if ( *((_QWORD *)this + 8) )
@@ -187,7 +187,7 @@ LABEL_20:
       (*(void (__fastcall **)(__int64, _QWORD, __int128 *))(*(_QWORD *)v32 + 104LL))(v32, 0LL, &v36);
       *(_OWORD *)v34 = 0LL;
       (*(void (__fastcall **)(__int64, _QWORD, ImmersiveApplicationLayout **))(*(_QWORD *)v30 + 104LL))(v30, 0LL, v34);
-      CAppLayoutOperation::_FinalizeLayout(this, 1LL);
+      CAppLayoutOperation::_FinalizeLayout(this, 1);
       goto LABEL_20;
     }
     if ( DWORD2(v35) - (int)v35 >= v24 )
@@ -199,7 +199,7 @@ LABEL_20:
     {
       v26 = v30;
       v27 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v30 + 48LL);
-      v28 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v34);
+      v28 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v34);
       v29 = v27(v26, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v28);
       if ( v29 < 0 )
       {
@@ -223,7 +223,7 @@ LABEL_28:
     (*(void (__fastcall **)(__int64, _QWORD, __int128 *))(*(_QWORD *)v30 + 104LL))(v30, 0LL, &v35);
     v40 = 0LL;
     (*(void (__fastcall **)(__int64, _QWORD, __int128 *))(*(_QWORD *)v32 + 104LL))(v32, 0LL, &v40);
-    CAppLayoutOperation::_FinalizeLayout(this, 1LL);
+    CAppLayoutOperation::_FinalizeLayout(this, 1);
     goto LABEL_28;
   }
   return 0LL;

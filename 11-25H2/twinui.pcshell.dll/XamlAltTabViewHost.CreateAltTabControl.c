@@ -28,7 +28,7 @@
 // Hidden C++ exception states: #wind=18
 __int64 __fastcall XamlAltTabViewHost::CreateAltTabControl(__int64 a1)
 {
-  CWin32ApplicationView *v2; // rsi
+  struct IUnknown *v2; // rsi
   __int64 v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // r8
@@ -46,30 +46,30 @@ __int64 __fastcall XamlAltTabViewHost::CreateAltTabControl(__int64 a1)
   __int64 v17; // rcx
   __int64 v18; // r8
   void **v19; // r9
-  CWin32ApplicationView *v20; // rbx
+  struct IUnknown *v20; // rbx
   CWin32ApplicationView *v21; // r12
   __int64 v22; // rcx
   __int64 v23; // r8
   void **v24; // r9
-  CWin32ApplicationView *v25; // rbx
+  struct IUnknown *v25; // rbx
   CWin32ApplicationView *v26; // r15
   __int64 v27; // rdx
   __int64 v28; // rcx
   __int64 v29; // r8
   void **v30; // r9
-  CWin32ApplicationView *v31; // rbx
-  CWin32ApplicationView *v32; // rdi
+  struct IUnknown *v31; // rbx
+  struct IUnknown *v32; // rdi
   __int64 v33; // rdx
   int v34; // eax
   int v35; // eax
   DWORD v36; // edx
   __int64 v37; // rbx
-  CWin32ApplicationView *v39; // [rsp+28h] [rbp-E0h] BYREF
-  CWin32ApplicationView *v40; // [rsp+30h] [rbp-D8h] BYREF
+  struct IUnknown *v39; // [rsp+28h] [rbp-E0h] BYREF
+  struct IUnknown *v40; // [rsp+30h] [rbp-D8h] BYREF
   CWin32ApplicationView *v41; // [rsp+38h] [rbp-D0h]
-  CWin32ApplicationView *v42; // [rsp+40h] [rbp-C8h]
+  void *v42; // [rsp+40h] [rbp-C8h]
   CWin32ApplicationView *v43; // [rsp+48h] [rbp-C0h]
-  CWin32ApplicationView *v44; // [rsp+50h] [rbp-B8h]
+  struct IUnknown *v44; // [rsp+50h] [rbp-B8h]
   void **v45; // [rsp+58h] [rbp-B0h] BYREF
   char v46[272]; // [rsp+60h] [rbp-A8h] BYREF
   volatile signed __int32 *v47; // [rsp+170h] [rbp+68h] BYREF
@@ -81,22 +81,22 @@ __int64 __fastcall XamlAltTabViewHost::CreateAltTabControl(__int64 a1)
   v45 = &XamlSwitcherTelemetry::CreateAltTabControl::`vftable';
   XamlSwitcherTelemetry::CreateAltTabControl::StartActivity((XamlSwitcherTelemetry::CreateAltTabControl *)&v45);
   v2 = 0LL;
-  v39 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
-                                   v4,
-                                   v3,
-                                   v5,
-                                   v6);
-  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v39);
+  v39 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
+                             v4,
+                             v3,
+                             v5,
+                             v6);
+  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v39);
   v43 = v7;
-  __abi_winrt_ptr_dtor(v39);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v39);
   v8 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, __int64))(*(_QWORD *)v7 + 88LL))(v7, 1LL);
   __abi_ThrowIfFailed(v8);
   v9 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, _QWORD))(*(_QWORD *)v7 + 72LL))(v7, 0LL);
   __abi_ThrowIfFailed(v9);
-  v39 = (CWin32ApplicationView *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, CWin32ApplicationView **))(a1 + 152));
-  v10 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v7 + 56LL))(v7, v39);
+  v39 = (struct IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, CWin32ApplicationView **))(a1 + 152));
+  v10 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, struct IUnknown *))(*(_QWORD *)v7 + 56LL))(v7, v39);
   __abi_ThrowIfFailed(v10);
-  __abi_winrt_ptr_dtor(v39);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v39);
   v11 = (CWin32ApplicationView **)Windows::Foundation::Size::Size((Windows::Foundation::Size *)&v40, 16.0, 16.0);
   v12 = (CWin32ApplicationView *)__abi_create_box<Windows::Foundation::Size>(*v11);
   v13 = v12;
@@ -105,12 +105,12 @@ __int64 __fastcall XamlAltTabViewHost::CreateAltTabControl(__int64 a1)
   v39 = 0LL;
   if ( v12 )
   {
-    v15 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, const struct _GUID *, CWin32ApplicationView **))v12)(
+    v15 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, const struct _GUID *, struct IUnknown **))v12)(
             v12,
             &_uuidof__AU__IBox_VSize_Foundation_Windows___Platform__,
             &v39);
     __abi_ThrowIfFailed(v15);
-    v14 = v39;
+    v14 = (CWin32ApplicationView *)v39;
   }
   v42 = v14;
   v16 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v7 + 136LL))(v7, v14);
@@ -118,39 +118,35 @@ __int64 __fastcall XamlAltTabViewHost::CreateAltTabControl(__int64 a1)
   __abi_winrt_ptr_dtor(v14);
   __abi_winrt_ptr_dtor(v13);
   v42 = 0LL;
-  v20 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
-                                   v17,
-                                   (__int64)v7,
-                                   v18,
-                                   v19);
+  v20 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
+                             v17,
+                             (__int64)v7,
+                             v18,
+                             v19);
   v42 = v20;
-  v21 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v20);
+  v21 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v20);
   v42 = v21;
-  __abi_winrt_ptr_dtor(v20);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v20);
   v41 = 0LL;
-  v25 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::AltTabViewModel::AltTabViewModel(
-                                   v22,
-                                   (__int64)v21,
-                                   v23,
-                                   v24);
-  v41 = v25;
-  v26 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v25);
+  v25 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::AltTabViewModel::AltTabViewModel(
+                             v22,
+                             (__int64)v21,
+                             v23,
+                             v24);
+  v41 = (CWin32ApplicationView *)v25;
+  v26 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v25);
   v41 = v26;
-  __abi_winrt_ptr_dtor(v25);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v25);
   v40 = 0LL;
-  v31 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::AltTab::AltTab(
-                                   v28,
-                                   v27,
-                                   v29,
-                                   v30);
+  v31 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::AltTab::AltTab(v28, v27, v29, v30);
   v40 = v31;
-  v32 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v31);
+  v32 = (struct IUnknown *)__abi_winrt_ptr_ctor(v31);
   v40 = v32;
-  __abi_winrt_ptr_dtor(v31);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v31);
   v39 = 0LL;
   if ( v32 )
   {
-    v34 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, void *, CWin32ApplicationView **))v32)(
+    v34 = ((__int64 (__fastcall *)(struct IUnknown *, void *, struct IUnknown **))v32->lpVtbl->QueryInterface)(
             v32,
             &_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__,
             &v39);
@@ -160,16 +156,16 @@ __int64 __fastcall XamlAltTabViewHost::CreateAltTabControl(__int64 a1)
   v44 = v2;
   LOBYTE(v33) = 1;
   _set__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__UseRoundedFocusVisuals_SwitcherControlBase_2345_UE_AAAX_N_Z(
-    (__int64 (__fastcall ***)(_QWORD, void *, CWin32ApplicationView **))v2,
+    v2,
     v33);
-  __abi_winrt_ptr_dtor(v2);
-  v35 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView *))(*(_QWORD *)v32 + 64LL))(v32, v26);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v2);
+  v35 = ((__int64 (__fastcall *)(struct IUnknown *, CWin32ApplicationView *))v32->lpVtbl[2].Release)(v32, v26);
   __abi_ThrowIfFailed(v35);
   wil::ActivityBase<XamlSwitcherLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
     (XamlSwitcherTelemetry::SwitchToSelectedItemAndDismiss *)&v45,
     v36);
-  v37 = __abi_winrt_ptr_ctor((__int64)v32);
-  __abi_winrt_ptr_dtor(v32);
+  v37 = __abi_winrt_ptr_ctor(v32);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v32);
   __abi_winrt_ptr_dtor(v26);
   __abi_winrt_ptr_dtor(v21);
   __abi_winrt_ptr_dtor(v7);

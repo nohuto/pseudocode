@@ -24,7 +24,7 @@ int __fastcall RIMFixUpCompleteFrame(__int64 a1, __int64 a2, __int64 a3, _QWORD 
   __int64 v19; // rax
   _QWORD *v20; // rbp
   __int64 j; // rsi
-  _QWORD *v22; // rcx
+  __int64 v22; // rcx
   char v23; // dl
   _UNKNOWN **v24; // rax
 
@@ -111,9 +111,9 @@ int __fastcall RIMFixUpCompleteFrame(__int64 a1, __int64 a2, __int64 a3, _QWORD 
         {
           ProbeForWrite(v20, 0x18uLL, 8u);
         }
-        v22 = (_QWORD *)(a3 + *(_QWORD *)(j + 16) - (_QWORD)a4);
+        v22 = a3 + *(_QWORD *)(j + 16) - (_QWORD)a4;
         v20[2] = v22;
-        v20 = v22;
+        v20 = (_QWORD *)v22;
       }
     }
   }

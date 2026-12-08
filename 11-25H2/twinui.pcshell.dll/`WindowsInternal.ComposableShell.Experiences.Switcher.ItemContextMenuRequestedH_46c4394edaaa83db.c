@@ -15,13 +15,13 @@ _QWORD *__fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Ite
 {
   __int64 v3; // rdx
   CWin32ApplicationView *v5; // [rsp+50h] [rbp+18h]
-  CWin32ApplicationView *WeakReference; // [rsp+58h] [rbp+20h]
+  struct IUnknown *WeakReference; // [rsp+58h] [rbp+20h]
 
   *a1 = &`WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuRequestedHandler::ItemContextMenuRequestedHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
   v5 = (CWin32ApplicationView *)__abi_winrt_cast_to(0, a2, (__int64)&_uuidof__AUIWeakReferenceSource_Details_Platform__);
-  WeakReference = (CWin32ApplicationView *)Platform::Details::IWeakReferenceSource::GetWeakReference((__int64)v5, v3);
-  a1[1] = __abi_winrt_ptr_ctor((__int64)WeakReference);
-  __abi_winrt_ptr_dtor(WeakReference);
+  WeakReference = (struct IUnknown *)Platform::Details::IWeakReferenceSource::GetWeakReference((__int64)v5, v3);
+  a1[1] = __abi_winrt_ptr_ctor(WeakReference);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)WeakReference);
   __abi_winrt_ptr_dtor(v5);
   a1[2] = IXamlMultitaskingViewController::GetContextMenu;
   return a1;

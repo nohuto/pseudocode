@@ -23,7 +23,7 @@
  *     SetLastNtError
  */
 
-unsigned __int8 *__fastcall SfnINLPHLPSTRUCT(_QWORD *a1, unsigned int a2, __int64 a3, char *a4, __int64 a5, __int64 a6)
+unsigned __int8 *SfnINLPHLPSTRUCT(_QWORD *a1, unsigned int a2, __int64 a3, char *a4, __int64 a5, __int64 a6, ...)
 {
   struct tagTHREADINFO *v10; // rax
   struct tagTHREADINFO *v11; // rsi
@@ -37,7 +37,7 @@ unsigned __int8 *__fastcall SfnINLPHLPSTRUCT(_QWORD *a1, unsigned int a2, __int6
   int v19; // edi
   __int64 v20; // rdx
   __int64 v21; // rcx
-  __int64 v22; // rdi
+  unsigned __int8 *v22; // rdi
   PVOID *v23; // rdx
   int v24; // [rsp+30h] [rbp-328h] BYREF
   _QWORD Destination[6]; // [rsp+38h] [rbp-320h] BYREF
@@ -115,7 +115,7 @@ unsigned __int8 *__fastcall SfnINLPHLPSTRUCT(_QWORD *a1, unsigned int a2, __int6
     {
       Destination[0] = 0LL;
       RtlCopyFromUser(Destination, Source, 8uLL);
-      v22 = Destination[0];
+      v22 = (unsigned __int8 *)Destination[0];
       BugCheckParameter3[2] = Destination[0];
     }
     else
@@ -133,7 +133,7 @@ LABEL_18:
       }
       PopAndFreeAlwaysW32ThreadLock((__int64)&v28, (__int64)v23);
     }
-    return (unsigned __int8 *)v22;
+    return v22;
   }
   return result;
 }

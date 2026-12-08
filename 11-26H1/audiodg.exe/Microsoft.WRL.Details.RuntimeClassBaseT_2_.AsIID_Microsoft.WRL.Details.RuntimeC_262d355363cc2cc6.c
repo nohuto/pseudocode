@@ -18,13 +18,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   const struct _GUID *v5; // r11
   int CanCastTo; // ebx
   _QWORD *v7; // r8
-  _DWORD *v8; // r11
-  _DWORD *v9; // rcx
+  struct _GUID *v8; // r11
+  struct _GUID *v9; // rcx
   __int64 v10; // r10
   int v11; // r9d
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);

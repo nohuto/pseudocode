@@ -175,7 +175,7 @@ LONG_PTR __stdcall ObfReferenceObject(PVOID Object)
 
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)Object - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)Object - 6, 1, 1, 1953261124);
   }
   BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)Object - 6);
   if ( BugCheckParameter4 <= 1 )

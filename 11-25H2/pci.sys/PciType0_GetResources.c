@@ -14,8 +14,8 @@
 __int64 __fastcall PciType0_GetResources(__int64 a1, void *a2)
 {
   __int64 i; // rbx
-  __int64 v5; // r8
-  char v6; // cl
+  _IO_RESOURCE_DESCRIPTOR *v5; // r8
+  unsigned __int8 Type; // cl
   int v7; // edx
   __int64 result; // rax
   int v9[20]; // [rsp+20h] [rbp-50h] BYREF
@@ -42,12 +42,12 @@ __int64 __fastcall PciType0_GetResources(__int64 a1, void *a2)
   PciReadDeviceConfig(a1, (unsigned __int8 *)&v9[12], 0x30u, 4u);
   for ( i = 0LL; (unsigned int)i < 6; i = (unsigned int)(i + 1) )
   {
-    v5 = a1 + 32LL * (unsigned int)i + 760;
-    v6 = *(_BYTE *)(v5 + 1);
-    if ( v6 && (((v6 - 3) & 0xFB) != 0 || (v9[1] & 2) != 0) && (v6 != 1 || (v9[1] & 1) != 0) )
+    v5 = (_IO_RESOURCE_DESCRIPTOR *)(a1 + 32LL * (unsigned int)i + 760);
+    Type = v5->Type;
+    if ( Type && (((Type - 3) & 0xFB) != 0 || (v9[1] & 2) != 0) && (Type != 1 || (v9[1] & 1) != 0) )
     {
       v7 = (unsigned int)i >= 5 ? 0 : v9[(unsigned int)(i + 1) + 4];
-      result = PciResourceFromBar(v9[i + 4], v7, v5, (__int64)a2 + 20 * i);
+      result = PciResourceFromBar(v9[i + 4], v7, v5, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a2 + i);
       if ( (int)result < 0 )
       {
         return result;
@@ -62,7 +62,7 @@ __int64 __fastcall PciType0_GetResources(__int64 a1, void *a2)
   {
     return PciGetResourcesForVfs(a1, (__int64)a2);
   }
-  result = PciResourceFromRomBar(v9[12], a1 + 952, (__int64)a2 + 120);
+  result = PciResourceFromRomBar(v9[12], a1 + 952, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a2 + 6);
   if ( (int)result >= 0 )
   {
     return PciGetResourcesForVfs(a1, (__int64)a2);

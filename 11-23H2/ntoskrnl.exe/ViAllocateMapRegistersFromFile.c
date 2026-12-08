@@ -16,8 +16,8 @@ __int64 __fastcall ViAllocateMapRegistersFromFile(__int64 a1, ULONG_PTR a2, unsi
   __int64 *v5; // rbx
   __int64 v6; // r15
   unsigned int v7; // esi
-  unsigned __int64 v8; // rdi
-  unsigned __int64 v9; // r14
+  ULONG_PTR v8; // rdi
+  ULONG_PTR v9; // r14
   int v10; // r12d
   unsigned int v11; // r13d
   KIRQL v12; // bp
@@ -26,9 +26,9 @@ __int64 __fastcall ViAllocateMapRegistersFromFile(__int64 a1, ULONG_PTR a2, unsi
   ULONG_PTR v15; // rax
   __int64 *v16; // r14
   ULONG_PTR v17; // r13
-  unsigned __int64 v18; // rax
+  ULONG_PTR v18; // rax
   unsigned int v19; // ecx
-  unsigned __int64 *v20; // rbx
+  ULONG_PTR *v20; // rbx
   char v21; // r10
   int v22; // r11d
   unsigned int v23; // ecx
@@ -138,7 +138,7 @@ LABEL_11:
   else
   {
 LABEL_16:
-    v20 = (unsigned __int64 *)&v5[-4 * (unsigned int)v8];
+    v20 = (ULONG_PTR *)&v5[-4 * (unsigned int)v8];
     *a5 = v10 - v8;
     if ( (_DWORD)v8 )
     {

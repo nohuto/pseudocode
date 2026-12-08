@@ -65,7 +65,7 @@ __int64 __fastcall VrpUnloadDifferencingHive(UNICODE_STRING *a1)
       v9 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v9 & 2) != 0 && (v9 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(DiffHiveEntryForMountPoint + 24));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(DiffHiveEntryForMountPoint + 24));
       }
       KeAbPostRelease(DiffHiveEntryForMountPoint + 24);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -111,7 +111,7 @@ __int64 __fastcall VrpUnloadDifferencingHive(UNICODE_STRING *a1)
     v14 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v14 & 2) != 0 && (v14 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(DiffHiveEntryForMountPoint + 24));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(DiffHiveEntryForMountPoint + 24));
     }
     KeAbPostRelease(DiffHiveEntryForMountPoint + 24);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -43,7 +43,7 @@ __int64 __fastcall xxxRedrawTitle(HWND hWnd, __int64 a2)
       }
       if ( IsInsideUserApiHook((__int64)v4, a2) )
       {
-        xxxSendMessage(hWnd, 174LL, v3, 0LL);
+        xxxSendMessage((_SLIST_HEADER **)hWnd, 174LL, v3, 0LL);
       }
       else
       {

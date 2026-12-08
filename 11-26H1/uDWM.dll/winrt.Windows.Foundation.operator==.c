@@ -14,10 +14,10 @@ char __fastcall winrt::Windows::Foundation::operator==(
 {
   void (__fastcall ***v2)(_QWORD, __int64 *, __int64 *); // rax
   void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // rdx
-  __int64 v6; // rbx
-  bool v7; // di
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  IUnknownVtbl *lpVtbl; // rbx
+  char v7; // di
+  struct IUnknown v8; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = *a2;
   v4 = *a1;
@@ -35,13 +35,13 @@ char __fastcall winrt::Windows::Foundation::operator==(
   winrt::impl::try_as<winrt::Windows::Foundation::IUnknown,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v8,
     *a2);
-  v6 = v9;
-  v7 = v9 == v8;
-  if ( v8 )
+  lpVtbl = v9.lpVtbl;
+  v7 = v9.lpVtbl == v8.lpVtbl;
+  if ( v8.lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v8);
   }
-  if ( v6 )
+  if ( lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v9);
   }

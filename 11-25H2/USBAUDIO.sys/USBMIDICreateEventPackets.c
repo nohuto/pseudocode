@@ -10,19 +10,19 @@
  *     WPP_RECORDER_AND_TRACE_SF_DDDD
  */
 
-char __fastcall USBMIDICreateEventPackets(__int64 a1, __int64 a2, unsigned int *a3)
+char __fastcall USBMIDICreateEventPackets(PKSSTREAM_POINTER a1, __int64 a2, unsigned int *a3)
 {
   unsigned int *v3; // r11
-  __int64 v4; // r13
+  PUCHAR Data; // r13
   __int64 v5; // r10
   _DWORD *v6; // r15
-  __int64 v7; // r8
+  PKSSTREAM_POINTER v7; // r8
   unsigned int v8; // eax
   __int64 v9; // rdi
   char v10; // r12
   unsigned int v11; // ebp
-  unsigned int v12; // edx
-  unsigned int v13; // ebx
+  ULONG v12; // edx
+  ULONG Remaining; // ebx
   unsigned int v14; // r14d
   int v15; // esi
   __int64 v16; // rax
@@ -36,20 +36,20 @@ char __fastcall USBMIDICreateEventPackets(__int64 a1, __int64 a2, unsigned int *
   char v28; // [rsp+D8h] [rbp+20h]
 
   v3 = a3;
-  v4 = *(_QWORD *)(a1 + 32);
+  Data = a1->OffsetIn.Data;
   v5 = a2;
   v6 = *(_DWORD **)(a2 + 48);
   v7 = a1;
   v8 = *(_DWORD *)(a2 + 36) >> 2;
   v24 = v8;
-  v9 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 16LL) + 152LL);
+  v9 = *((_QWORD *)a1->Pin->Context + 19);
   v10 = 0;
   v28 = 0;
   if ( !*(_DWORD *)(v9 + 72) )
   {
     goto LABEL_2;
   }
-  if ( (*(_BYTE *)(v4 + 8) & 0xF8) == 0xF8 )
+  if ( (Data[8] & 0xF8) == 0xF8 )
   {
     v8 = *(_DWORD *)(a2 + 36) >> 2;
     v28 = 1;
@@ -62,8 +62,8 @@ LABEL_2:
   v11 = *(_DWORD *)(v9 + 72);
   v28 = 0;
 LABEL_3:
-  v12 = *(_DWORD *)(v4 + 4);
-  v13 = 0;
+  v12 = *((_DWORD *)Data + 1);
+  Remaining = 0;
   v14 = 0;
   if ( v12 )
   {
@@ -80,7 +80,7 @@ LABEL_3:
       }
       else
       {
-        if ( !*(_BYTE *)(v9 + 69) || (v15 = 0, *(char *)(v13 + v4 + 8) < 0) )
+        if ( !*(_BYTE *)(v9 + 69) || (v15 = 0, (Data[Remaining + 8] & 0x80u) != 0) )
         {
           v15 = 1;
         }
@@ -88,15 +88,15 @@ LABEL_3:
       }
       do
       {
-        if ( v13 >= *(_DWORD *)(v4 + 4) )
+        if ( Remaining >= *((_DWORD *)Data + 1) )
         {
           break;
         }
         v16 = v11;
-        v17 = v13;
+        v17 = Remaining;
         ++v11;
-        LOBYTE(v17) = *(_BYTE *)(v13 + v4 + 8);
-        v13 += v15;
+        LOBYTE(v17) = Data[Remaining + 8];
+        Remaining += v15;
         v10 = ((__int64 (__fastcall *)(__int64, _DWORD *, __int64))USBMidiOutCreateByte[v16])(v9, v6, v17);
         v15 = 1;
       }
@@ -140,32 +140,32 @@ LABEL_3:
       {
         *(_DWORD *)(v9 + 76) = *v6;
       }
-      v12 = *(_DWORD *)(v4 + 4);
+      v12 = *((_DWORD *)Data + 1);
       ++v6;
       v8 = v24;
       ++v14;
     }
-    while ( v13 < v12 );
+    while ( Remaining < v12 );
     v5 = a2;
     v3 = a3;
     if ( v10 )
     {
-      if ( v13 == v12 )
+      if ( Remaining == v12 )
       {
-        v13 = *(_DWORD *)(a1 + 44);
+        Remaining = a1->OffsetIn.Remaining;
       }
       else
       {
-        *(_DWORD *)(v13 + *(_QWORD *)(a1 + 32) + 4LL) = v12 - v13;
+        *(_DWORD *)&a1->OffsetIn.Data[Remaining + 4] = v12 - Remaining;
       }
       goto LABEL_24;
     }
     v7 = a1;
   }
-  v13 = *(_DWORD *)(v7 + 44);
+  Remaining = v7->OffsetIn.Remaining;
   --v14;
 LABEL_24:
-  *v3 = v13;
+  *v3 = Remaining;
   if ( v28 )
   {
     *(_BYTE *)(v9 + 68) = 1;

@@ -66,7 +66,7 @@ void __fastcall CManipulationContext::RevalidateMCTree(CManipulationContext *thi
   __int64 v42; // rax
   CResource *v43; // rdi
   struct CVisual *v44; // rax
-  __int64 v45; // r12
+  CManipulationContext *v45; // r12
   struct CInteraction *v46; // rdi
   const struct CVisual *v47; // rax
   bool *v48; // rdx
@@ -298,7 +298,7 @@ LABEL_15:
                 v78,
                 0LL);
             }
-            v45 = *((_QWORD *)ClosestInteractionAncestor + 27);
+            v45 = (CManipulationContext *)*((_QWORD *)ClosestInteractionAncestor + 27);
             v46 = ClosestInteractionAncestor;
             v47 = CInteraction::GetVisualNoRef(ClosestInteractionAncestor);
             ClosestInteractionAncestor = CManipulationContext::GetClosestInteractionAncestor(v47, v48);
@@ -306,7 +306,7 @@ LABEL_15:
             {
               LODWORD(v76) = v36;
               v69 = v46;
-              v65 = (CManipulationContext *)v45;
+              v65 = v45;
               v73 = ClosestInteractionAncestor;
               v74 = this;
               _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
@@ -320,7 +320,7 @@ LABEL_15:
                 (__int64)&v69,
                 (__int64)&v76);
             }
-            if ( (struct CInteraction *)v45 != ClosestInteractionAncestor )
+            if ( v45 != ClosestInteractionAncestor )
             {
               break;
             }
@@ -380,7 +380,7 @@ LABEL_70:
             *(_QWORD *)(v54 + 248) = *((_QWORD *)v46 + 29);
           }
           *((_QWORD *)v46 + 30) = 0LL;
-          v55 = v45;
+          v55 = (__int64)v45;
           v56 = v78;
           *((_QWORD *)v46 + 29) = 0LL;
           *((_QWORD *)v46 + 28) = 0LL;

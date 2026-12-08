@@ -30,7 +30,7 @@ __int64 __fastcall CAudioFlyoutController::RegisterConfirmatorHost(IUnknown **th
   HRESULT Service; // eax
   unsigned __int32 v13; // ebx
   int v14[4]; // [rsp+20h] [rbp-48h] BYREF
-  CAudioFlyoutController *v15; // [rsp+30h] [rbp-38h] BYREF
+  IUnknown **v15; // [rsp+30h] [rbp-38h] BYREF
   HSTRING_HEADER v16; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
@@ -65,7 +65,7 @@ LABEL_6:
     v8 = *(__int64 (__fastcall **)(__int64, __int64, IUnknown **))(*(_QWORD *)*v2 + 136LL);
     *(_QWORD *)v14 = CAudioFlyoutController::OnControlInteractedWith;
     v14[2] = 0;
-    v15 = (CAudioFlyoutController *)this;
+    v15 = this;
     *(_OWORD *)&v16.Reserved.Reserved1 = *(_OWORD *)v14;
     v9 = (__int64)operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
     if ( v9 )

@@ -41,7 +41,7 @@ __int64 __fastcall CDefFolderMenu::_HandlePartialSelectionInvoke(__int64 a1, str
   IUnknown *punk; // [rsp+40h] [rbp-C0h] BYREF
   DEFAULT_FOLDER_MENU_RESTRICTIONS v23; // [rsp+48h] [rbp-B8h] BYREF
   unsigned int v24[2]; // [rsp+50h] [rbp-B0h] BYREF
-  LPBC v25; // [rsp+58h] [rbp-A8h] BYREF
+  IUnknown v25; // [rsp+58h] [rbp-A8h] BYREF
   _CMINVOKECOMMANDINFOEX v26; // [rsp+60h] [rbp-A0h] BYREF
   struct _GUID v27; // [rsp+D0h] [rbp-30h] BYREF
   WCHAR pwszSrc[64]; // [rsp+E0h] [rbp-20h] BYREF
@@ -49,7 +49,7 @@ __int64 __fastcall CDefFolderMenu::_HandlePartialSelectionInvoke(__int64 a1, str
   WCHAR String[80]; // [rsp+1A0h] [rbp+A0h] BYREF
 
   hwnd = a2->hwnd;
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   if ( hwnd || (hwnd = *(HWND *)(a1 + 160)) != 0LL )
   {
     v7 = (CDummyUnknown *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
@@ -60,7 +60,7 @@ __int64 __fastcall CDefFolderMenu::_HandlePartialSelectionInvoke(__int64 a1, str
       v11 = v8;
       if ( v8 )
       {
-        BindCtx_RegisterObjectParam_2(v10, v9, v8, &v25);
+        BindCtx_RegisterObjectParam_2(v10, v9, v8, (LPBC *)&v25);
         CDummyUnknown::Release(v11);
       }
     }
@@ -68,10 +68,9 @@ __int64 __fastcall CDefFolderMenu::_HandlePartialSelectionInvoke(__int64 a1, str
   punk = 0LL;
   if ( a3 == 1 )
   {
-    VerbByMenuText = (*(__int64 (__fastcall **)(_QWORD, LPBC, const GUID *, GUID *, IUnknown **))(**(_QWORD **)(a1 + 136)
-                                                                                                + 24LL))(
+    VerbByMenuText = (*(__int64 (__fastcall **)(_QWORD, struct IUnknownVtbl *, const GUID *, GUID *, IUnknown **))(**(_QWORD **)(a1 + 136) + 24LL))(
                        *(_QWORD *)(a1 + 136),
-                       v25,
+                       v25.lpVtbl,
                        &BHID_SFUIObject,
                        &GUID_000214e4_0000_0000_c000_000000000046,
                        &punk);
@@ -90,9 +89,9 @@ __int64 __fastcall CDefFolderMenu::_HandlePartialSelectionInvoke(__int64 a1, str
     {
       goto LABEL_42;
     }
-    VerbByMenuText = (*(__int64 (__fastcall **)(_QWORD, LPBC, const GUID *, GUID *, IUnknown **))(**(_QWORD **)v24 + 24LL))(
+    VerbByMenuText = (*(__int64 (__fastcall **)(_QWORD, struct IUnknownVtbl *, const GUID *, GUID *, IUnknown **))(**(_QWORD **)v24 + 24LL))(
                        *(_QWORD *)v24,
-                       v25,
+                       v25.lpVtbl,
                        &BHID_SFUIObject,
                        &GUID_000214e4_0000_0000_c000_000000000046,
                        &punk);
@@ -202,7 +201,7 @@ LABEL_37:
         DestroyMenu(PopupMenu);
         if ( v16 && a3 == 1 )
         {
-          VerbByMenuText = CDefFolderMenu::_HandlePartialSelectionInvoke(a1, a2, 0LL);
+          VerbByMenuText = CDefFolderMenu::_HandlePartialSelectionInvoke(a1, a2, 0);
         }
         goto LABEL_40;
       }
@@ -223,6 +222,6 @@ LABEL_37:
     goto LABEL_29;
   }
 LABEL_42:
-  SafeRelease<IViewSettings>((__int64 *)&v25);
+  SafeRelease<IViewSettings>(&v25);
   return (unsigned int)VerbByMenuText;
 }

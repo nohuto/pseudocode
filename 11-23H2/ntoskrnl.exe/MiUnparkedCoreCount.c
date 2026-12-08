@@ -15,12 +15,12 @@ __int64 __fastcall MiUnparkedCoreCount(__int64 a1, unsigned int a2)
   unsigned int v6; // r15d
   unsigned int i; // esi
   __int64 v8; // rax
-  __int64 v9; // rbp
+  unsigned __int64 v9; // rbp
   bool v10; // zf
   __int64 v11; // rdx
   __int64 v13; // rcx
   __int64 v14; // rax
-  __int128 v15; // [rsp+20h] [rbp-38h] BYREF
+  _GROUP_AFFINITY v15; // [rsp+20h] [rbp-38h] BYREF
 
   v3 = 0;
   v4 = 0;
@@ -33,17 +33,17 @@ __int64 __fastcall MiUnparkedCoreCount(__int64 a1, unsigned int a2)
       v8 = *(_QWORD *)(a1 + 136);
       v9 = *(_QWORD *)(v8 + 16LL * i);
       v10 = v9 == 0;
-      v15 = *(_OWORD *)(v8 + 16LL * i);
+      v15 = *(_GROUP_AFFINITY *)(v8 + 16LL * i);
       while ( 1 )
       {
-        *(_QWORD *)&v15 = v9;
+        v15.Mask = v9;
         if ( v10 )
         {
           break;
         }
-        v11 = KiProcessorBlock[(unsigned int)KeFindFirstSetRightGroupAffinity((__int64)&v15)];
-        if ( (WORD4(v15) >= (unsigned __int16)word_140C66C88
-           || (*(_QWORD *)(v11 + 34912) & qword_140C66C90[WORD4(v15)]) != *(_QWORD *)(v11 + 34912))
+        v11 = KiProcessorBlock[(unsigned int)KeFindFirstSetRightGroupAffinity(&v15)];
+        if ( (v15.Group >= (unsigned __int16)word_140C66C88
+           || (*(_QWORD *)(v11 + 34912) & qword_140C66C90[v15.Group]) != *(_QWORD *)(v11 + 34912))
           && ++v4 >= a2 )
         {
           i = v6 - 1;

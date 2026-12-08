@@ -21,14 +21,14 @@ void __fastcall lambda_4a1e629a3f6d640c418a20f257a85959_::operator()(char *a1)
   enum _TABLETMODESTATE *v6; // rdx
   unsigned int i; // ebx
   AgileRegistrationList::AgileCallbackArray *v8; // r15
-  __int64 (__fastcall *v9)(AgileRegistrationList::AgileCallbackArray *, unsigned int, struct _GUID *, void **); // r12
+  __int64 (__fastcall *v9)(AgileRegistrationList::AgileCallbackArray *__hidden, unsigned int, const struct _GUID *, void **); // r12
   __int64 *v10; // r9
   int v11; // eax
-  __int64 v12; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   void *v13; // rcx
   unsigned int v14; // [rsp+80h] [rbp+48h] BYREF
   int CallbackContext; // [rsp+88h] [rbp+50h] BYREF
-  __int64 v16; // [rsp+90h] [rbp+58h] BYREF
+  struct IUnknown v16; // [rsp+90h] [rbp+58h] BYREF
   LPVOID pv; // [rsp+98h] [rbp+60h] BYREF
 
   pv = 0LL;
@@ -68,9 +68,9 @@ void __fastcall lambda_4a1e629a3f6d640c418a20f257a85959_::operator()(char *a1)
       {
         for ( i = 0; i < v14; ++i )
         {
-          v16 = 0LL;
+          v16.lpVtbl = 0LL;
           v8 = *(AgileRegistrationList::AgileCallbackArray **)(*(_QWORD *)a1 + 32LL);
-          v9 = *(__int64 (__fastcall **)(AgileRegistrationList::AgileCallbackArray *, unsigned int, struct _GUID *, void **))(*(_QWORD *)v8 + 32LL);
+          v9 = *(__int64 (__fastcall **)(AgileRegistrationList::AgileCallbackArray *__hidden, unsigned int, const struct _GUID *, void **))(*(_QWORD *)v8 + 32LL);
           v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v16);
           if ( v9 == AgileRegistrationList::AgileCallbackArray::GetAt )
           {
@@ -86,17 +86,17 @@ void __fastcall lambda_4a1e629a3f6d640c418a20f257a85959_::operator()(char *a1)
           }
           if ( v11 >= 0 )
           {
-            (*(void (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v16 + 24LL))(
-              v16,
+            (*((void (__fastcall **)(IUnknownVtbl *, _QWORD, _QWORD, _QWORD))v16.lpVtbl->QueryInterface + 3))(
+              v16.lpVtbl,
               *(_QWORD *)(*(_QWORD *)a1 + 24LL),
               *(unsigned int *)(v4 + v5),
               *(_QWORD *)(v4 + v5 + 8));
           }
-          v12 = v16;
-          if ( v16 )
+          lpVtbl = v16.lpVtbl;
+          if ( v16.lpVtbl )
           {
-            v16 = 0LL;
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+            v16.lpVtbl = 0LL;
+            (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
           }
         }
       }

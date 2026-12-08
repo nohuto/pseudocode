@@ -52,5 +52,5 @@ void __fastcall GraphStreamingResourceManager::InternalRemoveFromCpuManager(Grap
       *(_QWORD *)(v4 + 24) = 0LL;
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 35);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)this + 35);
 }

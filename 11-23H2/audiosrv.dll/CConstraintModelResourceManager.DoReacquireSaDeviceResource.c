@@ -29,11 +29,11 @@ __int64 __fastcall CConstraintModelResourceManager::DoReacquireSaDeviceResource(
         unsigned int a2,
         __int64 **a3)
 {
-  int v4; // ebx
+  unsigned int v4; // ebx
   int v6; // r15d
   int ResourceConsumptionInfoInGroup; // edi
   __int64 v8; // r8
-  CAudioSessionManager *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   __int64 *v10; // r14
   __int64 v12; // rdx
   __int64 v13; // rax
@@ -87,9 +87,9 @@ __int64 __fastcall CConstraintModelResourceManager::DoReacquireSaDeviceResource(
     (__int64)&lpCriticalSection,
     (_RTL_CRITICAL_SECTION *)((char *)this + 64));
   v9 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v12 = *((unsigned int *)a3 + 2);
     if ( (_DWORD)v12 )
@@ -100,7 +100,7 @@ __int64 __fastcall CConstraintModelResourceManager::DoReacquireSaDeviceResource(
     {
       v13 = **a3;
     }
-    WPP_SF_ddI(*((_QWORD *)WPP_GLOBAL_Control + 2), v12, v8, v4, v12, v13);
+    WPP_SF_ddI(WPP_GLOBAL_Control->Logger, v12, v8, v4, v12, v13);
     v9 = WPP_GLOBAL_Control;
   }
   if ( !*((_DWORD *)a3 + 2) )
@@ -257,9 +257,7 @@ LABEL_47:
       v4 = a2;
     }
   }
-  if ( v9 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)v9 + 7) & 0x100) != 0
-    && *((_BYTE *)v9 + 25) >= 4u )
+  if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9->Flags[0] & 0x100) != 0 && v9->Level >= 4u )
   {
     v26 = *((unsigned int *)a3 + 2);
     if ( (_DWORD)v26 )
@@ -271,7 +269,7 @@ LABEL_47:
       v27 = **a3;
     }
     LODWORD(v28) = *((_DWORD *)a3 + 2);
-    WPP_SF_ddID(*((_QWORD *)v9 + 2), v26, v8, v4, v28, v27, ResourceConsumptionInfoInGroup);
+    WPP_SF_ddID(v9->Logger, v26, v8, v4, v28, v27, ResourceConsumptionInfoInGroup);
   }
   if ( v42 )
   {

@@ -207,7 +207,7 @@ LABEL_26:
         }
         if ( (MiFlags & 0x8000) != 0 && (a5 & 0x40000000) == 0 )
         {
-          active = MiValidateStrongCodeDriverImage((__int64)v29);
+          active = MiValidateStrongCodeDriverImage(v29);
           if ( active < 0 )
           {
             *(UNICODE_STRING *)(v12 + 88) = v50;

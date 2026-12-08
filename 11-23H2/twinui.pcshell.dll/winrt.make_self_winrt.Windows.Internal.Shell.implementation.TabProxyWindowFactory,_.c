@@ -7,8 +7,7 @@
  *     memset_0
  */
 
-_QWORD *__fastcall winrt::make_self<winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory,>(
-        _QWORD *a1)
+_QWORD *__fastcall winrt::make_self<winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory,>(GUID *a1)
 {
   _DWORD *v2; // rbx
   _QWORD *result; // rax
@@ -28,7 +27,7 @@ _QWORD *__fastcall winrt::make_self<winrt::Windows::Internal::Shell::implementat
   *((_QWORD *)v2 + 10) = 0LL;
   *(_QWORD *)v2 = &winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory::`vftable'{for `winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory,std::tuple<Windows::Internal::Shell::ITabProxyWindowFactoryInternal>>'};
   *((_QWORD *)v2 + 1) = &winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory::`vftable'{for `winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory,Windows::Internal::Shell::ITabProxyWindowFactoryInternal>'};
-  result = a1;
-  *a1 = v2;
+  result = &a1->Data1;
+  *(_QWORD *)&a1->Data1 = v2;
   return result;
 }

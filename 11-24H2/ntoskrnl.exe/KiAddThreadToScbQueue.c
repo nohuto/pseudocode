@@ -25,7 +25,7 @@ void __fastcall KiAddThreadToScbQueue(struct _KPRCB *a1, struct _KSCB *a2, __int
   {
     _InterlockedOr(*(volatile signed __int32 **)(a3 + 968), 0x40000u);
   }
-  KiUpdateVpBackingThreadPriorityOnReadyQueueInsertion(a3);
+  KiUpdateVpBackingThreadPriorityOnReadyQueueInsertion((struct _KTHREAD *)a3);
   if ( !a2->Rank )
   {
     do

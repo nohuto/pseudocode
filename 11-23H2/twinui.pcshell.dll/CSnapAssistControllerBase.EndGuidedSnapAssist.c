@@ -48,18 +48,18 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
   __int64 v14; // rcx
   _QWORD *v15; // rbx
   __int64 (__fastcall ***v16)(_QWORD, void *, __int64 *); // rbx
-  __int64 v17; // r15
-  volatile signed __int32 *v18; // rdi
+  RTL_SRWLOCK *v17; // r15
+  PVOID Ptr; // rdi
   int v19; // r14d
   const char *v20; // r9
   ULONG v21; // [rsp+20h] [rbp-B8h]
   volatile signed __int32 *v22; // [rsp+30h] [rbp-A8h] BYREF
-  volatile signed __int32 *v23; // [rsp+38h] [rbp-A0h] BYREF
-  _QWORD *v24; // [rsp+40h] [rbp-98h] BYREF
+  RTL_SRWLOCK v23; // [rsp+38h] [rbp-A0h] BYREF
+  __int64 v24; // [rsp+40h] [rbp-98h] BYREF
   __int128 v25; // [rsp+50h] [rbp-88h] BYREF
   __int128 v26; // [rsp+60h] [rbp-78h] BYREF
   __int64 v27; // [rsp+70h] [rbp-68h] BYREF
-  volatile signed __int32 *v28; // [rsp+78h] [rbp-60h] BYREF
+  PVOID v28; // [rsp+78h] [rbp-60h] BYREF
   _QWORD *v29; // [rsp+80h] [rbp-58h]
   _EVENT_DATA_DESCRIPTOR v30; // [rsp+88h] [rbp-50h] BYREF
   __int64 v31; // [rsp+98h] [rbp-40h]
@@ -86,7 +86,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 168));
   try
   {
-    v24 = (_QWORD *)(a1 + 168);
+    v24 = a1 + 168;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
       `wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
       1u,
@@ -98,8 +98,8 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
                     (volatile signed __int32 **)(a1 + 240),
                     (__int64 *)&v23)
                + 277) = a2 == 0;
-      tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v23);
-      tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)(a1 + 240));
+      tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>((volatile signed __int32 **)&v23);
+      tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)(a1 + 240));
     }
     std::deque<tagRECT>::_Tidy((_QWORD *)(a1 + 176));
     *(_QWORD *)(a1 + 272) = 0LL;
@@ -145,7 +145,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
       *(_QWORD *)&v26 = v30.Ptr;
       DWORD2(v26) = (__int64)(*(_QWORD *)&v30.Size - v30.Ptr) >> 2;
       v15 = operator new(56LL);
-      v24 = v15;
+      v24 = (__int64)v15;
       v25 = v26;
       winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs::GuidedSnapAssistCompletedArgs(
         (__int64)v15,
@@ -153,27 +153,27 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
         (__int64)&v25);
       *v15 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs>::`vftable';
       v16 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))(v15 + 2);
-      v24 = v16;
-      v17 = a1 + 144;
+      v24 = (__int64)v16;
+      v17 = (RTL_SRWLOCK *)(a1 + 144);
       winrt::impl::as<Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistCompletedArgs,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
         &v23,
         v16);
-      v18 = v23;
-      v28 = v23;
+      Ptr = v23.Ptr;
+      v28 = v23.Ptr;
       v27 = a1;
       *(_QWORD *)&v25 = &v27;
       *((_QWORD *)&v25 + 1) = &v28;
       v19 = 0;
       v22 = 0LL;
-      Microsoft::WRL::Wrappers::SRWLock::LockExclusive((RTL_SRWLOCK **)&v26, (RTL_SRWLOCK *)(v17 + 8));
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v22, (volatile int *)v17);
+      Microsoft::WRL::Wrappers::SRWLock::LockExclusive((RTL_SRWLOCK **)&v26, v17 + 1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v22, v17);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)&v26);
       if ( v22 )
       {
         v19 = Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_2cb5adfdac904bcecb440132099593cf_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistController *,Windows::Internal::Shell::WindowSnapping::GuidedSnapAssistCompletedArgs *>>(
                 (__int64)&v25,
                 v22,
-                (RTL_SRWLOCK *)v17);
+                v17);
       }
       Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v22);
       if ( v19 < 0 )
@@ -185,9 +185,9 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
           (const char *)(unsigned int)v19,
           v21);
       }
-      if ( v18 )
+      if ( Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v23);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v23);
       }
       if ( v16 )
       {

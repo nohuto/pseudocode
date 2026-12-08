@@ -7,155 +7,172 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall KiSetProcessorIdle(__int64 a1, __int64 a2, char a3)
+// local variable allocation has failed, the output may be wrong!
+__int64 __fastcall KiSetProcessorIdle(_KPRCB *a1, __int64 IdleSmtSet, char a3)
 {
-  __int128 v3; // rax
-  __int64 v4; // rbp
-  __int64 v6; // r9
+  __int64 GroupIndex; // rbp
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r9
+  __int64 IdleState; // rax
   unsigned __int64 v7; // rdi
-  unsigned __int64 v8; // r11
-  __int64 v9; // rcx
-  unsigned __int64 v10; // rbx
-  unsigned __int8 v11; // r11
-  unsigned __int64 v12; // rsi
-  __int64 v13; // r8
+  unsigned __int64 CoreProcessorSet; // r11
+  _BYTE *SchedulerAssist; // rcx
+  char v10; // al
+  char v11; // al
+  unsigned __int64 v12; // rbx
+  unsigned __int8 v13; // r11
+  unsigned __int64 v14; // rsi
+  __int64 v15; // r8
   unsigned int i; // edx
-  unsigned __int64 v15; // rbx
-  unsigned __int8 v16; // r10
-  unsigned __int64 v17; // r11
-  __int64 v18; // r8
+  __int64 v17; // rax
+  unsigned __int64 GroupModuleProcessorSet; // rbx
+  unsigned __int8 v19; // r10
+  unsigned __int64 v20; // r11
+  __int64 v21; // r8
   unsigned int j; // eax
-  signed __int64 v20; // rcx
-  __int128 v21; // rt0
-  unsigned __int8 v22; // tt
-  unsigned __int64 v23; // r8
-  unsigned __int8 v24; // r10
-  unsigned __int64 v25; // r11
-  unsigned __int64 v26; // rbx
+  __int64 v23; // rax
+  __int64 v24; // rax
+  char v25; // al
+  unsigned __int64 IdleCpuSet; // rax
+  __int64 v27; // rax
+  signed __int64 v28; // rcx
+  __int64 v29; // rax
+  __int64 v30; // rax
+  __int128 v31; // rt0
+  unsigned __int8 v32; // tt
+  unsigned __int64 v33; // r8
+  unsigned __int8 v34; // r10
+  unsigned __int64 v35; // r11
+  unsigned __int64 v36; // rbx
   unsigned int m; // edx
-  unsigned __int8 v28; // r8
-  unsigned __int64 v29; // rsi
-  unsigned __int64 v30; // rbx
+  __int64 v38; // rax
+  __int64 v39; // rax
+  char v40; // al
+  unsigned __int64 v41; // rax
+  unsigned __int8 v42; // r8
+  unsigned __int64 v43; // rsi
+  unsigned __int64 v44; // rbx
   unsigned int k; // edx
+  __int64 v46; // rax
 
-  *((_QWORD *)&v3 + 1) = a2;
-  v4 = *(unsigned __int8 *)(a1 + 209);
-  v6 = *(_QWORD *)(a1 + 192);
-  *(_QWORD *)&v3 = *(unsigned __int8 *)(a1 + 35);
-  v7 = 1LL << v4;
-  v8 = *(_QWORD *)(a1 + 36640);
-  if ( DWORD2(v3) )
+  GroupIndex = a1->GroupIndex;
+  SchedulerSubNode = a1->SchedulerSubNode;
+  IdleState = a1->IdleState;
+  v7 = 1LL << GroupIndex;
+  CoreProcessorSet = a1->CoreProcessorSet;
+  if ( (_DWORD)IdleSmtSet )
   {
-    v9 = *(_QWORD *)(a1 + 36728);
-    if ( v9 )
+    SchedulerAssist = a1->SchedulerAssist;
+    if ( SchedulerAssist )
     {
-      *(_BYTE *)(v9 + 16) = 1;
+      SchedulerAssist[16] = 1;
     }
-    *(_BYTE *)(a1 + 14651) = a3;
-    if ( (v3 & 1) != 0 )
+    a1->IdleSchedule = a3;
+    if ( (v10 & 1) != 0 )
     {
-      *(_BYTE *)(a1 + 35) = v3 & 0xFE;
-      if ( (v3 & 0x10) == 0 )
+      a1->IdleState = v11 & 0xFE;
+      if ( (v11 & 0x10) == 0 )
       {
-        _InterlockedOr64((volatile signed __int64 *)(v6 + 8), v7);
+        _InterlockedOr64((volatile signed __int64 *)&SchedulerSubNode->IdleNonParkedCpuSet, v7);
       }
-      if ( v8 == v7 )
+      if ( CoreProcessorSet == v7 )
       {
-        _InterlockedOr64((volatile signed __int64 *)(v6 + 16), v7);
-        _InterlockedOr64((volatile signed __int64 *)(v6 + 24), v7);
+        _InterlockedOr64((volatile signed __int64 *)&SchedulerSubNode->16, v7);
+        _InterlockedOr64((volatile signed __int64 *)&SchedulerSubNode->IdleSmtSet, v7);
       }
       else
       {
-        v3 = *(_OWORD *)(v6 + 16);
+        IdleCpuSet = SchedulerSubNode->IdleCpuSet;
+        IdleSmtSet = SchedulerSubNode->IdleSmtSet;
         while ( 1 )
         {
-          v20 = *((_QWORD *)&v3 + 1) | v8;
-          if ( (v8 & ((unsigned __int64)v3 | v7)) != v8 )
+          v28 = IdleSmtSet | CoreProcessorSet;
+          if ( (CoreProcessorSet & (v29 | v7)) != CoreProcessorSet )
           {
-            v20 = *((_QWORD *)&v3 + 1);
+            v28 = IdleSmtSet;
           }
-          v21 = v3;
-          v22 = _InterlockedCompareExchange128(
-                  (volatile signed __int64 *)(v6 + 16),
-                  v20,
-                  v3 | v7,
-                  (signed __int64 *)&v21);
-          v3 = v21;
-          if ( v22 )
+          v31 = *(_OWORD *)(&IdleSmtSet - 1);
+          v32 = _InterlockedCompareExchange128(
+                  (volatile signed __int64 *)&SchedulerSubNode->16,
+                  v28,
+                  v27 | v7,
+                  (signed __int64 *)&v31);
+          v30 = v31;
+          IdleSmtSet = *((_QWORD *)&v31 + 1);
+          if ( v32 )
           {
             break;
           }
           _mm_pause();
         }
       }
-      if ( (*(_BYTE *)(v6 + 184) & 2) != 0 )
+      if ( (*(_BYTE *)&SchedulerSubNode->Flags & 2) != 0 )
       {
-        if ( v8 == v7 )
+        if ( CoreProcessorSet == v7 )
         {
-          *(_QWORD *)&v3 = v4 | 0x200;
-          *(_BYTE *)((v4 | 0x200) + v6) = 0;
+          v39 = GroupIndex | 0x200;
+          *((_BYTE *)&SchedulerSubNode->Spare0 + (GroupIndex | 0x200)) = 0;
         }
         else
         {
-          v10 = *(_QWORD *)(a1 + 36640);
-          v11 = 0;
-          if ( v10 )
+          v12 = a1->CoreProcessorSet;
+          v13 = 0;
+          if ( v12 )
           {
             do
             {
-              v12 = v10;
-              if ( (_BYTE)v10 )
+              v14 = v12;
+              if ( (_BYTE)v12 )
               {
-                v13 = 0LL;
+                v15 = 0LL;
                 for ( i = 0; i != 8; ++i )
                 {
-                  if ( _bittest64((const __int64 *)&v10, i) )
+                  if ( _bittest64((const __int64 *)&v12, i) )
                   {
-                    v13 += 1LL << (8 * (unsigned __int8)i);
+                    v15 += 1LL << (8 * (unsigned __int8)i);
                   }
                 }
-                *(_QWORD *)&v3 = v11;
-                _InterlockedAdd64((volatile signed __int64 *)(v6 + 8LL * v11 + 512), -v13);
+                v17 = v13;
+                _InterlockedAdd64((volatile signed __int64 *)&SchedulerSubNode->CoreShareCounts + v13, -v15);
               }
-              ++v11;
-              v10 >>= 8;
+              ++v13;
+              v12 >>= 8;
             }
-            while ( v12 >= 0x100 );
+            while ( v14 >= 0x100 );
           }
         }
       }
-      if ( (*(_BYTE *)(v6 + 184) & 4) != 0 )
+      if ( (*(_BYTE *)&SchedulerSubNode->Flags & 4) != 0 )
       {
-        v15 = *(_QWORD *)(a1 + 36664);
-        if ( v15 == v7 )
+        GroupModuleProcessorSet = a1->GroupModuleProcessorSet;
+        if ( GroupModuleProcessorSet == v7 )
         {
-          *(_BYTE *)(v4 + v6 + 576) = 0;
+          SchedulerSubNode->ModuleShareCounts.Ranks[GroupIndex] = 0;
         }
         else
         {
-          v16 = 0;
-          if ( v15 )
+          v19 = 0;
+          if ( GroupModuleProcessorSet )
           {
             do
             {
-              v17 = v15;
-              if ( (_BYTE)v15 )
+              v20 = GroupModuleProcessorSet;
+              if ( (_BYTE)GroupModuleProcessorSet )
               {
-                v18 = 0LL;
+                v21 = 0LL;
                 for ( j = 0; j != 8; ++j )
                 {
-                  if ( _bittest64((const __int64 *)&v15, j) )
+                  if ( _bittest64((const __int64 *)&GroupModuleProcessorSet, j) )
                   {
-                    v18 += 1LL << (8 * (unsigned __int8)j);
+                    v21 += 1LL << (8 * (unsigned __int8)j);
                   }
                 }
-                *(_QWORD *)&v3 = v16;
-                _InterlockedAdd64((volatile signed __int64 *)(v6 + 8LL * v16 + 576), -v18);
+                v23 = v19;
+                _InterlockedAdd64((volatile signed __int64 *)&SchedulerSubNode->ModuleShareCounts + v19, -v21);
               }
-              ++v16;
-              v15 >>= 8;
+              ++v19;
+              GroupModuleProcessorSet >>= 8;
             }
-            while ( v17 >= 0x100 );
+            while ( v20 >= 0x100 );
           }
         }
       }
@@ -163,89 +180,88 @@ __int64 __fastcall KiSetProcessorIdle(__int64 a1, __int64 a2, char a3)
   }
   else
   {
-    *(_BYTE *)(a1 + 14651) = 0;
-    if ( (v3 & 1) != 0 )
+    a1->IdleSchedule = 0;
+    if ( (v25 & 1) != 0 )
     {
       __fastfail(0x21u);
     }
-    *(_BYTE *)(a1 + 35) = v3 | 1;
-    if ( (v3 & 0x10) == 0 )
+    a1->IdleState = v40 | 1;
+    if ( (v40 & 0x10) == 0 )
     {
-      _InterlockedAnd64((volatile signed __int64 *)(v6 + 8), ~v7);
+      _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->IdleNonParkedCpuSet, ~v7);
     }
-    _InterlockedAnd64((volatile signed __int64 *)(v6 + 16), ~v7);
-    *(_QWORD *)&v3 = ~v8;
-    _InterlockedAnd64((volatile signed __int64 *)(v6 + 24), ~v8);
-    if ( (*(_BYTE *)(v6 + 184) & 2) != 0 )
+    _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->16, ~v7);
+    v41 = ~CoreProcessorSet;
+    _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->IdleSmtSet, ~CoreProcessorSet);
+    if ( (*(_BYTE *)&SchedulerSubNode->Flags & 2) != 0 )
     {
-      if ( v7 == v8 )
+      if ( v7 == CoreProcessorSet )
       {
-        *(_QWORD *)&v3 = v4 | 0x200;
-        *(_BYTE *)((v4 | 0x200) + v6) = 1;
+        v24 = GroupIndex | 0x200;
+        *((_BYTE *)&SchedulerSubNode->Spare0 + (GroupIndex | 0x200)) = 1;
       }
       else
       {
-        v28 = 0;
-        if ( v8 )
+        v42 = 0;
+        if ( CoreProcessorSet )
         {
           do
           {
-            v29 = v8;
-            if ( (_BYTE)v8 )
+            v43 = CoreProcessorSet;
+            if ( (_BYTE)CoreProcessorSet )
             {
-              v30 = 0LL;
+              v44 = 0LL;
               for ( k = 0; k != 8; ++k )
               {
-                if ( _bittest64((const __int64 *)&v8, k) )
+                if ( _bittest64((const __int64 *)&CoreProcessorSet, k) )
                 {
-                  v30 += 1LL << (8 * (unsigned __int8)k);
+                  v44 += 1LL << (8 * (unsigned __int8)k);
                 }
               }
-              *(_QWORD *)&v3 = v28;
-              _InterlockedAdd64((volatile signed __int64 *)(v6 + 8LL * v28 + 512), v30);
+              v46 = v42;
+              _InterlockedAdd64((volatile signed __int64 *)&SchedulerSubNode->CoreShareCounts + v42, v44);
             }
-            ++v28;
-            v8 >>= 8;
+            ++v42;
+            CoreProcessorSet >>= 8;
           }
-          while ( v29 >= 0x100 );
+          while ( v43 >= 0x100 );
         }
       }
     }
-    if ( (*(_BYTE *)(v6 + 184) & 4) != 0 )
+    if ( (*(_BYTE *)&SchedulerSubNode->Flags & 4) != 0 )
     {
-      v23 = *(_QWORD *)(a1 + 36664);
-      if ( v7 == v23 )
+      v33 = a1->GroupModuleProcessorSet;
+      if ( v7 == v33 )
       {
-        *(_BYTE *)(v4 + v6 + 576) = 1;
+        SchedulerSubNode->ModuleShareCounts.Ranks[GroupIndex] = 1;
       }
       else
       {
-        v24 = 0;
-        if ( v23 )
+        v34 = 0;
+        if ( v33 )
         {
           do
           {
-            v25 = v23;
-            if ( (_BYTE)v23 )
+            v35 = v33;
+            if ( (_BYTE)v33 )
             {
-              v26 = 0LL;
+              v36 = 0LL;
               for ( m = 0; m != 8; ++m )
               {
-                if ( _bittest64((const __int64 *)&v23, m) )
+                if ( _bittest64((const __int64 *)&v33, m) )
                 {
-                  v26 += 1LL << (8 * (unsigned __int8)m);
+                  v36 += 1LL << (8 * (unsigned __int8)m);
                 }
               }
-              *(_QWORD *)&v3 = v24;
-              _InterlockedAdd64((volatile signed __int64 *)(v6 + 8LL * v24 + 576), v26);
+              v38 = v34;
+              _InterlockedAdd64((volatile signed __int64 *)&SchedulerSubNode->ModuleShareCounts + v34, v36);
             }
-            ++v24;
-            v23 >>= 8;
+            ++v34;
+            v33 >>= 8;
           }
-          while ( v25 >= 0x100 );
+          while ( v35 >= 0x100 );
         }
       }
     }
   }
-  return v3;
 }

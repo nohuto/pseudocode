@@ -40,7 +40,7 @@ __int64 __fastcall MiReservePageFileSpaceForPage(
   __int64 v13; // rbp
   unsigned __int64 v14; // rcx
   char v15; // dl
-  __int64 v16; // r8
+  unsigned __int64 v16; // r8
   int v17; // r10d
   __int64 v19; // rax
   ULONG_PTR v20; // rbx

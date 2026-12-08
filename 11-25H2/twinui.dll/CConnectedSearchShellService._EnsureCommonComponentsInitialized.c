@@ -41,8 +41,8 @@ __int64 __fastcall CConnectedSearchShellService::_EnsureCommonComponentsInitiali
         v4 = *v3;
         wil::AcquireSRWLockExclusive(&v6, *v3 + 18);
         Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=(
-          (__int64 *)&v4[19],
-          (unsigned __int64)&this[13] & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
+          v4 + 19,
+          (struct INamedPropertyStore *)((unsigned __int64)&this[13] & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));
         Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v6);
         v1 = 0;
         LOBYTE(this[32].Ptr) = 1;

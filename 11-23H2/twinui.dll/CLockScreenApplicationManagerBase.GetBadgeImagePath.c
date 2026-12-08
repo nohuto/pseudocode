@@ -25,7 +25,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::GetBadgeImagePath(
   int FullyQualifiedFilePath; // ebx
   __int64 (__fastcall *v9)(void *, __int128 *, __int64); // rbx
   CLockScreenApplicationManagerBase *v10; // rcx
-  _QWORD *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   USHORT v12; // dx
   void **ppv; // [rsp+20h] [rbp-91h]
   void **ppva; // [rsp+20h] [rbp-91h]
@@ -70,7 +70,8 @@ __int64 __fastcall CLockScreenApplicationManagerBase::GetBadgeImagePath(
     if ( FullyQualifiedFilePath < 0 )
     {
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
         goto LABEL_24;
       }
@@ -97,10 +98,11 @@ __int64 __fastcall CLockScreenApplicationManagerBase::GetBadgeImagePath(
                                      (unsigned __int16 **)&pv);
           if ( FullyQualifiedFilePath < 0 )
           {
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
             {
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x14u,
                 (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
                 FullyQualifiedFilePath);
@@ -117,32 +119,25 @@ __int64 __fastcall CLockScreenApplicationManagerBase::GetBadgeImagePath(
                                        a4,
                                        a5);
             if ( FullyQualifiedFilePath < 0
-              && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+              && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
             {
               LODWORD(ppva) = FullyQualifiedFilePath;
-              WPP_SF_Sd(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0x13u,
-                &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-                a2,
-                ppva);
+              WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x13u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a2, ppva);
             }
             CoTaskMemFree_0(pv);
           }
         }
-        else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+               && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
-          WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x15u,
-            (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-            a2);
+          WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x15u, (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a2);
         }
         goto LABEL_24;
       }
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
 LABEL_24:
         (*(void (__fastcall **)(void *))(*(_QWORD *)v18 + 16LL))(v18);
@@ -152,13 +147,13 @@ LABEL_24:
       v12 = 22;
     }
     LODWORD(ppv) = FullyQualifiedFilePath;
-    WPP_SF_Sd(v11[2], v12, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a2, ppv);
+    WPP_SF_Sd(v11->Logger, v12, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a2, ppv);
     goto LABEL_24;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x18u,
       (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
       FullyQualifiedFilePath);

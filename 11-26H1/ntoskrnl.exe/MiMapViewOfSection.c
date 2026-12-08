@@ -75,13 +75,13 @@ __int64 __fastcall MiMapViewOfSection(
   int v53; // eax
   BOOLEAN v54; // al
   __int64 v55; // rdx
-  volatile void *v56; // [rsp+40h] [rbp-88h] BYREF
+  unsigned __int64 v56; // [rsp+40h] [rbp-88h] BYREF
   unsigned __int64 *v57; // [rsp+48h] [rbp-80h]
   PRKPROCESS PROCESS; // [rsp+50h] [rbp-78h]
   _KAPC_STATE ApcState; // [rsp+58h] [rbp-70h] BYREF
 
   memset(&ApcState, 0, sizeof(ApcState));
-  v56 = (volatile void *)a4;
+  v56 = a4;
   v8 = a3;
   v57 = a3;
   v11 = MiSectionControlArea(a1);
@@ -335,7 +335,7 @@ LABEL_19:
       while ( 1 )
       {
         v51 = MiMapViewOfImageSection((void *)v15, a2, (__int64 *)&v56, a5, (void *)a1, a6, v32, v44, *v8);
-        v52 = v56;
+        v52 = (volatile void *)v56;
         v43 = v51;
         v53 = *(_DWORD *)(a2 + 40);
         if ( (v53 & 0x20000000) == 0 )
@@ -348,7 +348,7 @@ LABEL_19:
         {
           if ( v43 == 1073741838 )
           {
-            v55 = (__int64)v56;
+            v55 = v56;
           }
           else
           {
@@ -372,7 +372,7 @@ LABEL_63:
       *v57 = (unsigned __int64)v52;
       goto LABEL_46;
     }
-    v50 = MiMapViewOfDataSection(v15, a2, (__int64 *)v8, (__int64)a5, a1, a6, v32, (__int64)v56);
+    v50 = MiMapViewOfDataSection(v15, a2, (__int64 *)v8, (__int64)a5, a1, a6, v32, v56);
   }
   v43 = v50;
 LABEL_46:

@@ -27,9 +27,9 @@ void __fastcall NtfsCleanupFailedTransaction(__int64 a1, __int64 a2, __int64 a3)
   __int64 v6; // rbx
   _DWORD *v7; // rdx
   __int64 v8; // rcx
-  char *v9; // rax
+  __int64 v9; // rax
   __int64 v10; // rcx
-  char *i; // [rsp+28h] [rbp-40h]
+  __int64 i; // [rsp+28h] [rbp-40h]
   unsigned int *v12; // [rsp+78h] [rbp+10h]
   char *v13; // [rsp+80h] [rbp+18h]
 
@@ -47,7 +47,7 @@ void __fastcall NtfsCleanupFailedTransaction(__int64 a1, __int64 a2, __int64 a3)
     *(_QWORD *)(a1 + 192) = 0LL;
   }
   v4 = (char *)(a1 + 224);
-  for ( i = (char *)(a1 + 224); ; i = v9 )
+  for ( i = a1 + 224; ; i = v9 )
   {
     v5 = v4 + 8;
     v6 = *((_QWORD *)v4 + 1);
@@ -58,7 +58,7 @@ void __fastcall NtfsCleanupFailedTransaction(__int64 a1, __int64 a2, __int64 a3)
       if ( (*((_DWORD *)v4 + 6) & 0x3000) != 0 )
       {
         *(_DWORD *)(v6 + 4) &= ~0x4000u;
-        v4 = i;
+        v4 = (char *)i;
       }
       *(_DWORD *)(*(_QWORD *)(v6 + 296) + 248LL) &= ~*v7;
       v8 = *(_QWORD *)(v6 + 296);
@@ -83,7 +83,7 @@ void __fastcall NtfsCleanupFailedTransaction(__int64 a1, __int64 a2, __int64 a3)
         v4 = v13;
       }
     }
-    v9 = *(char **)v4;
+    v9 = *(_QWORD *)v4;
     if ( !*(_QWORD *)v4 )
     {
       break;

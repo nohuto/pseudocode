@@ -171,7 +171,7 @@ __int64 __fastcall lambda_325caa9883b68f22bf3e2fd0070a787a_::operator()(__int64 
         {
           wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
             a1[3],
-            (__int64)v21);
+            (struct IUnknown *)v21);
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
           {
             GamingPosturePositionerTelemetryProvider::GainedControlOfGamingHomeAppView<HWND__ * &>((__int64 *)&v22);

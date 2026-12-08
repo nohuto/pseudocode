@@ -31,7 +31,7 @@ __int64 __fastcall DbgkpPostFakeThreadMessages(
         _QWORD *a4,
         _QWORD *a5)
 {
-  __int64 v6; // r13
+  ULONG_PTR v6; // r13
   void *v7; // rdi
   struct _KTHREAD *CurrentThread; // rsi
   int v9; // r12d
@@ -82,7 +82,7 @@ __int64 __fastcall DbgkpPostFakeThreadMessages(
     if ( (*(_DWORD *)(a3 + 116) & 0x400) == 0 )
     {
       if ( (*(_DWORD *)(a3 + 1440) & 2) != 0
-        || (PsSynchronizeWithThreadInsertion(a3, (__int64)CurrentThread), (*(_DWORD *)(a3 + 1440) & 2) != 0) )
+        || (PsSynchronizeWithThreadInsertion(a3, CurrentThread), (*(_DWORD *)(a3 + 1440) & 2) != 0) )
       {
         if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(a3 + 1416)) )
         {

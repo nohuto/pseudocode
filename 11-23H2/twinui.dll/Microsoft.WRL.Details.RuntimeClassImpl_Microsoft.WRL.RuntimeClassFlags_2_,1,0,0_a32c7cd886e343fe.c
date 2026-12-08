@@ -15,11 +15,11 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         struct _GUID *a2,
         void **a3)
 {
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   void *v6; // r8
   char *v7; // r8
   char *v8; // rsi
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   int CanCastTo; // edi
 
   *a3 = 0LL;

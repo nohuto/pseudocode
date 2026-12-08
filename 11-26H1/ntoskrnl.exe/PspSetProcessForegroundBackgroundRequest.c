@@ -56,7 +56,7 @@ _QWORD *__fastcall PspSetProcessForegroundBackgroundRequest(__int64 a1, char a2,
     EtwWriteTransfer(qword_140E08580, &EventDescriptor, 0LL, 0LL, 5u, &UserData);
   }
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessExclusive(a1, (__int64)CurrentThread);
+  PspLockProcessExclusive(a1, CurrentThread);
   if ( a2 )
   {
     _InterlockedOr((volatile signed __int32 *)(a1 + 1532), a3 != 0 ? 0x20000 : 0x10000);

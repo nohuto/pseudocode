@@ -11,7 +11,7 @@
 
 char __fastcall PsIsSessionInCurrentServerSilo(unsigned int a1)
 {
-  bool v2; // di
+  char v2; // di
   PESILO CurrentServerSilo; // rax
   struct _KTHREAD *CurrentThread; // rsi
   PESILO v5; // rbp
@@ -25,7 +25,7 @@ char __fastcall PsIsSessionInCurrentServerSilo(unsigned int a1)
   CurrentServerSilo = PsGetCurrentServerSilo();
   CurrentThread = KeGetCurrentThread();
   v5 = CurrentServerSilo;
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   v6 = (_QWORD *)PspSessionIdNodes;
   if ( PspSessionIdNodes )
   {
@@ -50,6 +50,6 @@ char __fastcall PsIsSessionInCurrentServerSilo(unsigned int a1)
       v2 = *(v6 - 10) != (_QWORD)(v6 - 10);
     }
   }
-  PspUnlockProcessListExclusive((__int64)CurrentThread);
+  PspUnlockProcessListExclusive(CurrentThread);
   return v2;
 }

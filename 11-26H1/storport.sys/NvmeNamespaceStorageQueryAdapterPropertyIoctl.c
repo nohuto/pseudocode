@@ -46,7 +46,7 @@ NTSTATUS __fastcall NvmeNamespaceStorageQueryAdapterPropertyIoctl(__int64 a1, __
   char *v35; // r10
   unsigned int v36; // eax
   char v38; // [rsp+60h] [rbp-68h]
-  NTSTATUS v39; // [rsp+64h] [rbp-64h]
+  int v39; // [rsp+64h] [rbp-64h]
   unsigned int v40; // [rsp+68h] [rbp-60h]
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 
@@ -93,7 +93,7 @@ NTSTATUS __fastcall NvmeNamespaceStorageQueryAdapterPropertyIoctl(__int64 a1, __
     else
     {
       v10 = -1073741801;
-      v39 = STATUS_NO_MEMORY;
+      v39 = -1073741801;
     }
     v14 = StorEtwLoggingEnabled == 0;
     *(_BYTE *)(a2 + 141) = -84;

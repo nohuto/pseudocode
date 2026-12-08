@@ -42,7 +42,7 @@ __int64 __fastcall CSidebandDevice::SidebandApi(CSidebandDevice *this, struct _I
   CSidebandDevice *v8; // rcx
   int v9; // ebx
   char v10; // dl
-  __int64 v11; // rcx
+  struct _KSDEVICE *v11; // rcx
   __int64 v12; // rbx
   char v13; // dl
   unsigned int LowPart; // eax

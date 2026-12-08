@@ -36,7 +36,14 @@ __int64 __fastcall RtlpCreateNewDirectoryReference(const void **a1, unsigned int
   FsInformation = 0LL;
   *(_OWORD *)BaseAddress = 0LL;
   IoStatusBlock = 0LL;
-  result = RtlpDosPathNameToRelativeNtPathName(0, (_DWORD)a1, 0, (unsigned int)BaseAddress, 0LL, 0LL, 0LL);
+  result = RtlpDosPathNameToRelativeNtPathName(
+             0,
+             (unsigned __int16 *)a1,
+             0LL,
+             (unsigned __int16 *)BaseAddress,
+             0LL,
+             0LL,
+             0LL);
   if ( (int)result >= 0 )
   {
     ObjectAttributes.Length = 48;

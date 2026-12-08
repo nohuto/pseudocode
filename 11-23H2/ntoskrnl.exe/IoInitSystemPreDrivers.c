@@ -428,7 +428,7 @@ char __fastcall IoInitSystemPreDrivers(_QWORD *Context)
     return 0;
   }
   EtwInitialize(1u, (__int64)Context);
-  if ( EtwRegister(&IoTraceProvider, IopEtwEnableCallback, 0LL, &IoTraceHandle) < 0 )
+  if ( EtwRegister(&IoTraceProvider, (PETWENABLECALLBACK)IopEtwEnableCallback, 0LL, &IoTraceHandle) < 0 )
   {
     LODWORD(IopInitFailCode) = 16;
     return 0;
@@ -497,9 +497,9 @@ char __fastcall IoInitSystemPreDrivers(_QWORD *Context)
   }
   RtlInitializeGenericTableAvl(
     &IoStatusBlockRangeTable,
-    IopCompareIosbRanges,
-    IopAllocateGenericTableEntry,
-    IopFreeGenericTableEntry,
+    (PRTL_AVL_COMPARE_ROUTINE)IopCompareIosbRanges,
+    (PRTL_AVL_ALLOCATE_ROUTINE)IopAllocateGenericTableEntry,
+    (PRTL_AVL_FREE_ROUTINE)IopFreeGenericTableEntry,
     0LL);
   IoStatusBlockRangeTableLock.Count = 1;
   IoStatusBlockRangeTableLock.Event.Header.WaitListHead.Blink = &IoStatusBlockRangeTableLock.Event.Header.WaitListHead;
@@ -566,7 +566,7 @@ char __fastcall IoInitSystemPreDrivers(_QWORD *Context)
   EtwTraceLeapSecondDataUpdate(0, *(unsigned __int8 *)ExLeapSecondData, *((_DWORD *)ExLeapSecondData + 1), 0);
   IopInitializeIoRate(v21, v20);
   PsAltSystemCallRegistrationLock = 0LL;
-  PsAltSystemCallHandlers = (__int64)PsPicoAltSystemCallDispatch;
+  PsAltSystemCallHandlers[0] = (__int64)PsPicoAltSystemCallDispatch;
   IopReportBugCheckProgress = (__int64)HalSetEnvironmentVariableEx;
   if ( (Context[33] & 2) != 0 )
   {
@@ -628,8 +628,18 @@ char __fastcall IoInitSystemPreDrivers(_QWORD *Context)
       0,
       (__int64)VslpConnectedStandbyWnfCallback,
       0LL);
-    PoRegisterPowerSettingCallback(0LL, &GUID_LOW_POWER_EPOCH, VslpConnectedStandbyPoCallback, 0LL, 0LL);
-    PoRegisterPowerSettingCallback(0LL, &GUID_PDC_IDLE_RESILIENCY_ENGAGED, VslpConnectedStandbyPoCallback, 0LL, 0LL);
+    PoRegisterPowerSettingCallback(
+      0LL,
+      &GUID_LOW_POWER_EPOCH,
+      (PPOWER_SETTING_CALLBACK)VslpConnectedStandbyPoCallback,
+      0LL,
+      0LL);
+    PoRegisterPowerSettingCallback(
+      0LL,
+      &GUID_PDC_IDLE_RESILIENCY_ENGAGED,
+      (PPOWER_SETTING_CALLBACK)VslpConnectedStandbyPoCallback,
+      0LL,
+      0LL);
   }
   IopInitializeSystemVariableService();
   SecureDump_ProvisionCrashDumpKey();

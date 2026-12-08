@@ -10,17 +10,17 @@
  *     memmove
  */
 
-__int64 __fastcall ACPIBusIommuBusInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall ACPIBusIommuBusInterface(ULONG_PTR a1, _IRP *a2)
 {
-  __int64 v2; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   __int64 DeviceExtension; // rdx
   __int64 *v4; // r9
   int v5; // ebx
-  int v6; // r15d
+  int Version; // r15d
   unsigned __int16 v7; // bp
   size_t v8; // r12
-  __int64 v9; // rax
-  unsigned __int16 *v10; // r13
+  _NAMED_PIPE_CREATE_PARAMETERS *Parameters; // rax
+  unsigned __int16 *QuadPart; // r13
   _BYTE *v11; // r14
   __int64 v12; // rdi
   __int64 v13; // rax
@@ -29,7 +29,7 @@ __int64 __fastcall ACPIBusIommuBusInterface(ULONG_PTR a1, __int64 a2)
   void (__fastcall *v16)(_DWORD *); // rax
   void *Src; // [rsp+78h] [rbp+10h] BYREF
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   Src = 0LL;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
   v4 = *(__int64 **)(DeviceExtension + 760);
@@ -37,34 +37,34 @@ __int64 __fastcall ACPIBusIommuBusInterface(ULONG_PTR a1, __int64 a2)
   {
     return (unsigned int)-1073741823;
   }
-  v6 = *(unsigned __int16 *)(v2 + 18);
-  if ( (unsigned __int16)(v6 - 1) > 1u )
+  Version = CurrentStackLocation->Parameters.QueryInterface.Version;
+  if ( (unsigned __int16)(Version - 1) > 1u )
   {
     return (unsigned int)-1073741811;
   }
-  if ( v6 == 1 )
+  if ( Version == 1 )
   {
     v8 = 72LL;
     v7 = 72;
     goto LABEL_8;
   }
-  if ( v6 != 2 )
+  if ( Version != 2 )
   {
     return (unsigned int)-1073741811;
   }
   v7 = 80;
   v8 = 80LL;
 LABEL_8:
-  if ( *(_WORD *)(v2 + 16) < v7 )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < v7 )
   {
     return (unsigned int)-1073741811;
   }
-  v9 = *(_QWORD *)(v2 + 32);
-  if ( !v9 || v9 != *(_QWORD *)(DeviceExtension + 784) )
+  Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  if ( !Parameters || Parameters != *(_NAMED_PIPE_CREATE_PARAMETERS **)(DeviceExtension + 784) )
   {
     return (unsigned int)-1073741811;
   }
-  v10 = *(unsigned __int16 **)(v2 + 24);
+  QuadPart = (unsigned __int16 *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
   v5 = ACPIAmliBuildObjectPathname(v4, &Src, 3);
   if ( v5 >= 0 )
   {
@@ -89,11 +89,11 @@ LABEL_8:
       while ( v11[v12] );
       memmove(Pool2 + 28, v11, v12 + 1);
       ExFreePoolWithTag(v11, 'SpcA');
-      memmove(v10, &AcpiIommuBusInterface, v8);
-      v16 = (void (__fastcall *)(_DWORD *))*((_QWORD *)v10 + 2);
-      *v10 = v7;
-      v10[1] = v6;
-      *((_QWORD *)v10 + 1) = v15;
+      memmove(QuadPart, &AcpiIommuBusInterface, v8);
+      v16 = (void (__fastcall *)(_DWORD *))*((_QWORD *)QuadPart + 2);
+      *QuadPart = v7;
+      QuadPart[1] = Version;
+      *((_QWORD *)QuadPart + 1) = v15;
       v16(v15);
     }
     else

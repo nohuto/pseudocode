@@ -10,10 +10,10 @@
 
 bool __fastcall SessionIsInteractive(unsigned int a1)
 {
-  __int64 v2; // rdx
+  _EJOB *v2; // rdx
   bool result; // al
   int v4; // eax
-  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+  _EJOB *v5; // [rsp+38h] [rbp+10h] BYREF
 
   v5 = 0LL;
   result = 0;

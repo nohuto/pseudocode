@@ -11,24 +11,24 @@
  *     RtlFreeUnicodeString
  */
 
-__int64 __fastcall WmipTranslatePDOInstanceNames(__int64 a1, char a2, int a3, __int64 a4)
+__int64 __fastcall WmipTranslatePDOInstanceNames(PIRP a1, char a2, int a3, __int64 a4)
 {
-  unsigned int *v4; // r8
+  struct _IRP *MasterIrp; // r8
   unsigned int v5; // r12d
-  unsigned int v6; // r10d
+  NTSTATUS v6; // r10d
   int v7; // r14d
   unsigned int v8; // r14d
   void *v9; // r13
   void *v10; // rbp
   _WORD *v11; // rdi
-  unsigned int *v12; // rsi
+  struct _IRP *v12; // rsi
   unsigned int v13; // r9d
-  unsigned int v14; // r15d
+  ULONG v14; // r15d
   void *v15; // r11
   __int64 v16; // rbx
-  __int64 v17; // rax
-  __int64 v18; // rax
-  unsigned int v19; // edx
+  char *v17; // rax
+  char *v18; // rax
+  int v19; // edx
   unsigned int v20; // eax
   __int64 v21; // rdx
   __int64 v22; // r13
@@ -39,7 +39,7 @@ __int64 __fastcall WmipTranslatePDOInstanceNames(__int64 a1, char a2, int a3, __
   char *v27; // rbx
   wchar_t *v28; // rdx
   __int64 result; // rax
-  unsigned int *v30; // rcx
+  struct _IRP *v30; // rcx
   unsigned int Length; // ecx
   unsigned int v32; // r15d
   wchar_t *Buffer; // rdx
@@ -49,17 +49,17 @@ __int64 __fastcall WmipTranslatePDOInstanceNames(__int64 a1, char a2, int a3, __
   char v37; // [rsp+21h] [rbp-77h]
   unsigned int v38; // [rsp+24h] [rbp-74h]
   int v39; // [rsp+28h] [rbp-70h]
-  unsigned int v40; // [rsp+2Ch] [rbp-6Ch]
-  unsigned int *v41; // [rsp+30h] [rbp-68h]
+  ULONG v40; // [rsp+2Ch] [rbp-6Ch]
+  struct _IRP *v41; // [rsp+30h] [rbp-68h]
   void *v42; // [rsp+38h] [rbp-60h]
   UNICODE_STRING UnicodeString; // [rsp+40h] [rbp-58h] BYREF
 
-  v4 = *(unsigned int **)(a1 + 24);
+  MasterIrp = a1->AssociatedIrp.MasterIrp;
   v5 = 0;
   v6 = 0;
-  v7 = *(_DWORD *)(a1 + 56) + 1;
+  v7 = LODWORD(a1->IoStatus.Information) + 1;
   v36 = 0;
-  v41 = v4;
+  v41 = MasterIrp;
   UnicodeString = 0LL;
   v39 = 0;
   v8 = v7 & 0xFFFFFFFE;
@@ -67,33 +67,33 @@ __int64 __fastcall WmipTranslatePDOInstanceNames(__int64 a1, char a2, int a3, __
   v9 = 0LL;
   v10 = 0LL;
   v11 = 0LL;
-  v12 = v4;
+  v12 = MasterIrp;
   v13 = 0;
   v38 = 0;
   do
   {
     v14 = 0;
     v40 = 0;
-    if ( v12[4] )
+    if ( v12->Flags )
     {
       v15 = 0LL;
       v42 = 0LL;
       while ( 1 )
       {
-        v16 = 8LL * v14;
-        v17 = *(_QWORD *)&v12[v16 + 6] - WmipDataProviderPnpidGuid;
+        v16 = 4LL * v14;
+        v17 = *(char **)((char *)&v12->AssociatedIrp.MasterIrp + v16 * 8) - WmipDataProviderPnpidGuid;
         if ( !v17 )
         {
-          v17 = *(_QWORD *)&v12[v16 + 8] - *((_QWORD *)&WmipDataProviderPnpidGuid + 1);
+          v17 = (char *)(&v12->ThreadListEntry.Flink)[v16] - *((_QWORD *)&WmipDataProviderPnpidGuid + 1);
         }
         if ( !v17 )
         {
           goto LABEL_43;
         }
-        v18 = *(_QWORD *)&v12[v16 + 6] - WmipDataProviderPnPIdInstanceNamesGuid;
+        v18 = *(char **)((char *)&v12->AssociatedIrp.MasterIrp + v16 * 8) - WmipDataProviderPnPIdInstanceNamesGuid;
         if ( !v18 )
         {
-          v18 = *(_QWORD *)&v12[v16 + 8] - *((_QWORD *)&WmipDataProviderPnPIdInstanceNamesGuid + 1);
+          v18 = (char *)(&v12->ThreadListEntry.Flink)[v16] - *((_QWORD *)&WmipDataProviderPnPIdInstanceNamesGuid + 1);
         }
         if ( !v18 )
         {
@@ -102,36 +102,36 @@ LABEL_43:
           if ( v10 )
           {
             ObfDereferenceObject(v10);
-            v4 = v41;
+            MasterIrp = v41;
             v10 = 0LL;
             v13 = v38;
             v6 = v39;
             v15 = v42;
           }
         }
-        v19 = v12[v16 + 10];
+        v19 = (int)(&v12->ThreadListEntry.Blink)[v16];
         if ( (v19 & 0x20) == 0 )
         {
           goto LABEL_18;
         }
         if ( !v11 )
         {
-          v30 = v4;
-          if ( v4[1] )
+          v30 = MasterIrp;
+          if ( *(_DWORD *)(&MasterIrp->Size + 1) )
           {
-            v35 = v4[1];
+            v35 = *(unsigned int *)(&MasterIrp->Size + 1);
             do
             {
-              v30 = (unsigned int *)((char *)v30 + v35);
-              v35 = v30[1];
+              v30 = (struct _IRP *)((char *)v30 + v35);
+              v35 = *(unsigned int *)(&v30->Size + 1);
             }
             while ( (_DWORD)v35 );
           }
-          v11 = (_WORD *)((char *)v30 + ((*v30 + 1) & 0xFFFFFFFE));
-          v5 = a3 + (_DWORD)v4 - (_DWORD)v11;
+          v11 = (CSHORT *)((char *)&v30->Type + ((*(_DWORD *)&v30->Type + 1) & 0xFFFFFFFE));
+          v5 = a3 + (_DWORD)MasterIrp - (_DWORD)v11;
         }
-        v20 = v12[v16 + 11];
-        v9 = *(void **)&v12[v16 + 12];
+        v20 = HIDWORD((&v12->ThreadListEntry.Blink)[v16]);
+        v9 = *(PVOID *)((char *)&v12->IoStatus.Pointer + v16 * 8);
         if ( v13 >= v20 )
         {
           v20 = v13;
@@ -140,8 +140,8 @@ LABEL_43:
         v13 = v20;
         if ( v9 == v15 )
         {
-          v12[v16 + 12] = v6;
-          v12[v16 + 10] = v19 | 8;
+          *(NTSTATUS *)((char *)&v12->IoStatus.Status + v16 * 8) = v6;
+          LODWORD((&v12->ThreadListEntry.Blink)[v16]) = v19 | 8;
           goto LABEL_16;
         }
         if ( (int)IoGetDeviceInstanceName((ULONG_PTR)v9, &UnicodeString) >= 0 )
@@ -157,12 +157,12 @@ LABEL_16:
           v13 = v38;
         }
 LABEL_18:
-        v4 = v41;
+        MasterIrp = v41;
         ++v14;
         v6 = v39;
         v15 = v42;
         v40 = v14;
-        if ( v14 >= v12[4] )
+        if ( v14 >= v12->Flags )
         {
           goto LABEL_19;
         }
@@ -187,9 +187,9 @@ LABEL_38:
           }
           else
           {
-            v12[v16 + 10] |= 8u;
+            LODWORD((&v12->ThreadListEntry.Blink)[v16]) |= 8u;
             Buffer = UnicodeString.Buffer;
-            v12[v16 + 12] = (_DWORD)v11 - (_DWORD)v12;
+            *(NTSTATUS *)((char *)&v12->IoStatus.Status + v16 * 8) = (_DWORD)v11 - (_DWORD)v12;
             v39 = (_DWORD)v11 - (_DWORD)v12;
             v34 = Length;
             v42 = v9;
@@ -213,8 +213,8 @@ LABEL_38:
       goto LABEL_38;
     }
 LABEL_19:
-    v21 = v12[1];
-    v12 = (unsigned int *)((char *)v12 + v21);
+    v21 = *(unsigned int *)(&v12->Size + 1);
+    v12 = (struct _IRP *)((char *)v12 + v21);
   }
   while ( (_DWORD)v21 );
   if ( v37 && v10 )
@@ -235,7 +235,7 @@ LABEL_19:
         ObfReferenceObject(v10);
         *(_QWORD *)(a4 + 24) = v10;
         *(_DWORD *)(a4 + 52) = v38;
-        v12[1] = (_DWORD)v23 - (_DWORD)v12;
+        *(_DWORD *)(&v12->Size + 1) = (_DWORD)v23 - (_DWORD)v12;
         memset(v23, 0, 0x58uLL);
         v26 = UnicodeString.Buffer;
         v23[4] = 2;
@@ -260,12 +260,12 @@ LABEL_19:
     }
     ObfDereferenceObject(v10);
   }
-  *v41 = v8;
+  *(_DWORD *)&v41->Type = v8;
   result = 4LL;
   if ( !v36 )
   {
     result = v8;
   }
-  *(_QWORD *)(a1 + 56) = result;
+  a1->IoStatus.Information = result;
   return result;
 }

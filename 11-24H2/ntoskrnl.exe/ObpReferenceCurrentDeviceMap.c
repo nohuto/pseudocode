@@ -24,11 +24,11 @@
 
 unsigned __int64 __fastcall ObpReferenceCurrentDeviceMap(__int16 a1, signed __int64 **a2)
 {
-  __int64 v3; // rsi
+  unsigned __int64 v3; // rsi
   struct _KTHREAD *CurrentThread; // rbp
   __int64 Process; // rdi
   __int64 ProcessServerSilo; // r15
-  PESILO ThreadServerSilo; // r12
+  _EJOB *ThreadServerSilo; // r12
   bool v8; // r13
   struct _KTHREAD *v9; // r15
   _QWORD *p_Lock; // rbx
@@ -42,7 +42,7 @@ unsigned __int64 __fastcall ObpReferenceCurrentDeviceMap(__int16 a1, signed __in
   __int64 *v18; // rdi
   signed __int64 v20; // rax
   signed __int64 v21; // rtt
-  __int64 v23; // [rsp+70h] [rbp+18h] BYREF
+  unsigned __int64 v23; // [rsp+70h] [rbp+18h] BYREF
 
   *a2 = 0LL;
   v3 = 0LL;
@@ -53,7 +53,7 @@ unsigned __int64 __fastcall ObpReferenceCurrentDeviceMap(__int16 a1, signed __in
   v8 = ProcessServerSilo != (_QWORD)ThreadServerSilo;
   if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0
     && (a1 & 0x800) == 0
-    && (PESILO)ProcessServerSilo == ThreadServerSilo
+    && (_EJOB *)ProcessServerSilo == ThreadServerSilo
     && (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
   {
     v9 = KeGetCurrentThread();
@@ -95,7 +95,7 @@ unsigned __int64 __fastcall ObpReferenceCurrentDeviceMap(__int16 a1, signed __in
   if ( v8 )
   {
 LABEL_38:
-    ServerSiloGlobals = (signed __int64 *)PsGetServerSiloGlobals((__int64)ThreadServerSilo);
+    ServerSiloGlobals = (signed __int64 *)PsGetServerSiloGlobals(ThreadServerSilo);
     goto LABEL_15;
   }
   ServerSiloGlobals = (signed __int64 *)(Process + 792);

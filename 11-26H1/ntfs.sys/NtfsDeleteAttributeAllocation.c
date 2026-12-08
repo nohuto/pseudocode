@@ -21,7 +21,7 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
   __int64 v10; // rdx
   char v11; // cl
   __int64 v12; // r8
-  unsigned __int8 *v13; // r14
+  __int64 v13; // r14
   int v14; // eax
   int v15; // edx
   int v16; // eax
@@ -34,12 +34,12 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
   __int64 v23; // r8
   __int64 v24; // r8
   int v25; // r13d
-  _BYTE *Src; // rbx
-  unsigned int v27; // edx
-  __int64 v28; // rcx
+  unsigned __int64 *Src; // rbx
+  int v27; // edx
+  unsigned __int64 *v28; // rcx
   __int64 v29; // r14
   unsigned int v30; // r15d
-  __int64 v31; // rax
+  LARGE_INTEGER v31; // rax
   __int64 v32; // r8
   __int64 v33; // rdx
   __int64 v34; // rdx
@@ -52,7 +52,7 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
   int v41[2]; // [rsp+80h] [rbp-B8h]
   _BYTE *v42; // [rsp+88h] [rbp-B0h]
   __int64 v43; // [rsp+90h] [rbp-A8h]
-  _QWORD *v44; // [rsp+98h] [rbp-A0h]
+  void **v44; // [rsp+98h] [rbp-A0h]
   int v45[4]; // [rsp+A0h] [rbp-98h]
   _BYTE Source1[64]; // [rsp+B0h] [rbp-88h] BYREF
 
@@ -70,28 +70,28 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
   {
     v12 = *(unsigned int *)(v9 + 8);
   }
-  v44 = a5 + 2;
+  v44 = (void **)(a5 + 2);
   NtfsPinMappedData(
     a1,
     *(_QWORD *)(v10 + 48),
     (LARGE_INTEGER)(v12 << v11),
     *(unsigned int *)(v10 + 360),
     (PVOID *)a5 + 2);
-  v13 = (unsigned __int8 *)*a5;
+  v13 = *a5;
   *(_QWORD *)v45 = a5[1];
-  v40 = (_DWORD)v13 - v45[0];
-  v14 = v13[9];
-  v15 = *((_DWORD *)v13 + 1);
+  v40 = v13 - v45[0];
+  v14 = *(unsigned __int8 *)(v13 + 9);
+  v15 = *(_DWORD *)(v13 + 4);
   if ( (_BYTE)v14 )
   {
     v15 -= (2 * v14 + 7) & 0xFFFFFFF8;
-    v16 = *((unsigned __int16 *)v13 + 5);
+    v16 = *(unsigned __int16 *)(v13 + 10);
   }
   else
   {
-    v16 = *((unsigned __int16 *)v13 + 16);
+    v16 = *(unsigned __int16 *)(v13 + 32);
   }
-  v17 = (NtfsGetSizeForMappingPairs(a2 + 400, v15 - v16, *((_QWORD *)v13 + 2), a4, &v39) + 7) & 0xFFFFFFF8;
+  v17 = (NtfsGetSizeForMappingPairs(a2 + 400, v15 - v16, *(_QWORD *)(v13 + 16), a4, &v39) + 7) & 0xFFFFFFF8;
   PoolWithTag = Source1;
   v42 = Source1;
   if ( v17 > 0x40 )
@@ -100,9 +100,9 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
     v42 = PoolWithTag;
   }
   memset(PoolWithTag, 0, v17);
-  NtfsBuildMappingPairs(*(__int64 *)v41, a2 + 400, *((_QWORD *)v13 + 2), &v39, PoolWithTag);
-  v19 = *((unsigned __int16 *)v13 + 16);
-  v20 = RtlCompareMemory(PoolWithTag, &v13[v19], v17);
+  NtfsBuildMappingPairs(*(__int64 *)v41, a2 + 400, *(_QWORD *)(v13 + 16), &v39, PoolWithTag);
+  v19 = *(unsigned __int16 *)(v13 + 32);
+  v20 = RtlCompareMemory(PoolWithTag, (const void *)(v13 + v19), v17);
   v21 = v20 + v19;
   v22 = *(_QWORD *)(a2 + 184);
   if ( a5[6] )
@@ -115,17 +115,17 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
   }
   v24 = v23 << *(_BYTE *)(*(_QWORD *)(v22 + 96) + 492LL);
   v25 = v17 - v20;
-  Src = &PoolWithTag[v20];
-  v27 = *((_DWORD *)v13 + 1) - v21;
-  v28 = (__int64)&v13[v21];
+  Src = (unsigned __int64 *)&PoolWithTag[v20];
+  v27 = *(_DWORD *)(v13 + 4) - v21;
+  v28 = (unsigned __int64 *)(v13 + v21);
   v29 = v43;
   v30 = v40;
   v31 = NtfsWriteLog(
-          v41[0],
-          *(_QWORD *)(v43 + 48),
+          *(__int64 *)v41,
+          *(_CC_FILE_SIZES **)(v43 + 48),
           *v44,
           9,
-          (__int64)Src,
+          Src,
           v25,
           9,
           v28,
@@ -135,7 +135,7 @@ void __fastcall NtfsDeleteAttributeAllocation(__int64 a1, __int64 a2, __int64 a3
           v21,
           *(_DWORD *)(v43 + 360));
   v32 = *(_QWORD *)v45;
-  *(_QWORD *)(*(_QWORD *)v45 + 8LL) = v31;
+  *(LARGE_INTEGER *)(*(_QWORD *)v45 + 8LL) = v31;
   LODWORD(Size) = v25;
   NtfsRestartChangeMapping(*(__int64 *)v41, v33, v32, v30, v21, Src, Size, (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL), a2);
   if ( a6 )

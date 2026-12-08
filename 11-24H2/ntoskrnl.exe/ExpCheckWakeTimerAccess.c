@@ -26,12 +26,12 @@ __int64 __fastcall ExpCheckWakeTimerAccess(char a1)
   SeAccessCheckWithHint(
     (__int64)ExpWakeTimerSecurityDescriptor,
     7,
-    (__int64)&SubjectContext,
+    &SubjectContext,
     0,
     1,
     0,
     0LL,
-    &ExTimerObjectType->TypeInfo.GenericMapping.GenericRead,
+    &ExTimerObjectType->TypeInfo.GenericMapping,
     1,
     &v4,
     (int *)&v3);

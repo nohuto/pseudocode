@@ -45,21 +45,22 @@ bool __fastcall VIDMM_GLOBAL::CompleteBuildPagingBufferIteration(
   unsigned int v21; // edx
   __int64 v22; // r8
   __int64 v23; // r10
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  struct _DXGKARG_BUILDPAGINGBUFFER *v26; // rax
-  _OWORD *v27; // rdx
-  __int128 v28; // xmm1
-  unsigned __int64 v30; // r8
-  char v31; // al
-  __int64 v32; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  struct _DXGKARG_BUILDPAGINGBUFFER *v27; // rax
+  _OWORD *v28; // rdx
+  __int128 v29; // xmm1
+  unsigned __int64 v31; // r8
+  char v32; // al
   __int64 v33; // rdx
-  __int64 v34; // r9
+  __int64 v34; // rdx
   __int64 v35; // r9
   __int64 v36; // r9
   __int64 v37; // r9
-  __int64 v38; // rcx
-  unsigned __int64 *v39; // [rsp+A0h] [rbp+38h]
+  __int64 v38; // r9
+  __int64 v39; // rcx
+  unsigned __int64 *v40; // [rsp+A0h] [rbp+38h]
 
   v9 = a7;
   v10 = 0LL;
@@ -75,9 +76,9 @@ bool __fastcall VIDMM_GLOBAL::CompleteBuildPagingBufferIteration(
   v18 = (void *)*((_QWORD *)this + v11 + 336);
   if ( a4->pDmaBuffer < v18 )
   {
-    v34 = *((_QWORD *)this + v11 + 144);
+    v35 = *((_QWORD *)this + v11 + 144);
     g_DxgMmsBugcheckExportIndex = 1;
-    WdLogSingleEntry5(0LL, 270LL, 83LL, v34, (__int64)v18, (__int64)pDmaBuffer);
+    WdLogSingleEntry5(0LL, 270LL, 83LL, v35, (__int64)v18, (__int64)pDmaBuffer);
     WdLogGlobalForLineNumber = 217;
     goto LABEL_37;
   }
@@ -86,14 +87,14 @@ bool __fastcall VIDMM_GLOBAL::CompleteBuildPagingBufferIteration(
   if ( (unsigned __int64)pDmaBufferPrivateData < v20 )
   {
 LABEL_37:
-    v35 = *((_QWORD *)this + v11 + 144);
-    g_DxgMmsBugcheckExportIndex = 1;
-    WdLogSingleEntry5(0LL, 270LL, 84LL, v35, v20, (__int64)pDmaBufferPrivateData);
-    WdLogGlobalForLineNumber = 217;
-LABEL_38:
     v36 = *((_QWORD *)this + v11 + 144);
     g_DxgMmsBugcheckExportIndex = 1;
-    WdLogSingleEntry5(0LL, 270LL, 18LL, v36, v22, v15);
+    WdLogSingleEntry5(0LL, 270LL, 84LL, v36, v20, (__int64)pDmaBufferPrivateData);
+    WdLogGlobalForLineNumber = 217;
+LABEL_38:
+    v37 = *((_QWORD *)this + v11 + 144);
+    g_DxgMmsBugcheckExportIndex = 1;
+    WdLogSingleEntry5(0LL, 270LL, 18LL, v37, v22, v15);
     WdLogGlobalForLineNumber = 217;
     goto LABEL_39;
   }
@@ -106,35 +107,35 @@ LABEL_38:
       *((_DWORD *)this + v11 + 1161) = 1;
       ++*((_QWORD *)this + v11 + 613);
     }
-    v30 = *((_QWORD *)this + v11 + 613);
-    *a7 = v30;
+    v31 = *((_QWORD *)this + v11 + 613);
+    *a7 = v31;
     if ( a3 )
     {
-      if ( *((_QWORD *)a3 + 11) > v30 )
+      if ( *((_QWORD *)a3 + 11) > v31 )
       {
-        v32 = (*(_DWORD *)(*(_QWORD *)a3 + 60LL) >> 2) & 0x3F;
+        v33 = (*(_DWORD *)(*(_QWORD *)a3 + 60LL) >> 2) & 0x3F;
         g_DxgMmsBugcheckExportIndex = 1;
-        WdLogSingleEntry5(0LL, 270LL, 31LL, (__int64)a3, v32, v30);
+        WdLogSingleEntry5(0LL, 270LL, 31LL, (__int64)a3, v33, v31);
         WdLogGlobalForLineNumber = 217;
         goto LABEL_28;
       }
-      *((_QWORD *)a3 + 11) = v30;
+      *((_QWORD *)a3 + 11) = v31;
       if ( *((_DWORD *)this + 2) == 206 )
       {
-        if ( *((_QWORD *)a3 + 10) > v30 )
+        if ( *((_QWORD *)a3 + 10) > v31 )
         {
-          v33 = (*(_DWORD *)(*(_QWORD *)a3 + 60LL) >> 2) & 0x3F;
+          v34 = (*(_DWORD *)(*(_QWORD *)a3 + 60LL) >> 2) & 0x3F;
           g_DxgMmsBugcheckExportIndex = 1;
-          WdLogSingleEntry5(0LL, 270LL, 31LL, (__int64)a3, v33, v30);
+          WdLogSingleEntry5(0LL, 270LL, 31LL, (__int64)a3, v34, v31);
           WdLogGlobalForLineNumber = 217;
         }
-        *((_QWORD *)a3 + 10) = v30;
+        *((_QWORD *)a3 + 10) = v31;
       }
     }
-    v31 = *((_BYTE *)this + 41083);
-    if ( (v31 & 2) != 0 )
+    v32 = *((_BYTE *)this + 41083);
+    if ( (v32 & 2) != 0 )
     {
-      *((_BYTE *)this + 41083) = v31 & 0xFD;
+      *((_BYTE *)this + 41083) = v32 & 0xFD;
     }
   }
   v22 = *((unsigned int *)this + v11 + 416);
@@ -148,9 +149,9 @@ LABEL_38:
   if ( (unsigned int)v23 + v21 > *((_DWORD *)this + v11 + 95) )
   {
 LABEL_39:
-    v37 = *((_QWORD *)this + v11 + 144);
+    v38 = *((_QWORD *)this + v11 + 144);
     g_DxgMmsBugcheckExportIndex = 1;
-    WdLogSingleEntry5(0LL, 270LL, 19LL, v37, v23, v21);
+    WdLogSingleEntry5(0LL, 270LL, 19LL, v38, v23, v21);
     WdLogGlobalForLineNumber = 217;
     goto LABEL_40;
   }
@@ -159,55 +160,56 @@ LABEL_39:
 LABEL_9:
   v8 = (__int64 *)((char *)this + 24);
   v10 = a5;
-  v39 = (unsigned __int64 *)*v9;
+  v40 = (unsigned __int64 *)*v9;
   LogPagingOperation(
     *((_QWORD *)this + 3),
     *((_QWORD *)this + v11 + 144),
     (__int64)a3,
-    (__int64)a4,
+    a4,
     a5 == -1071775743,
     a6 != 0,
     a8);
-  v24 = *((_QWORD *)this + 979);
-  if ( v24 )
+  v25 = *((_QWORD *)this + 979);
+  if ( v25 )
   {
-    v25 = 360LL * *((unsigned int *)this + 1960);
+    v26 = 360LL * *((unsigned int *)this + 1960);
     if ( a3 )
     {
-      *(_QWORD *)(v25 + v24 + 8) = a3;
+      *(_QWORD *)(v26 + v25 + 8) = a3;
       *(_QWORD *)(360LL * *((unsigned int *)this + 1960) + *((_QWORD *)this + 979) + 16) = *((_QWORD *)a3 + 1);
     }
     else
     {
-      *(_QWORD *)(v25 + v24 + 8) = 0LL;
+      *(_QWORD *)(v26 + v25 + 8) = 0LL;
       *(_QWORD *)(360LL * *((unsigned int *)this + 1960) + *((_QWORD *)this + 979) + 16) = 0LL;
     }
     *(_DWORD *)(360LL * *((unsigned int *)this + 1960) + *((_QWORD *)this + 979)) = v11;
-    v26 = a4;
-    v27 = (_OWORD *)(360LL * *((unsigned int *)this + 1960) + *((_QWORD *)this + 979) + 24LL);
+    v27 = a4;
+    v28 = (_OWORD *)(360LL * *((unsigned int *)this + 1960) + *((_QWORD *)this + 979) + 24LL);
     do
     {
-      *v27 = *(_OWORD *)&v26->pDmaBuffer;
-      v27[1] = *(_OWORD *)&v26->pDmaBufferPrivateData;
-      v27[2] = *(_OWORD *)&v26->MultipassOffset;
-      v27[3] = *(_OWORD *)&v26->SpecialLockTransfer.TransferOffset;
-      v27[4] = *(_OWORD *)&v26->Reserved.Reserved[6];
-      v27[5] = *(_OWORD *)&v26->Reserved.Reserved[10];
-      v27[6] = *(_OWORD *)&v26->Reserved.Reserved[14];
-      v27 += 8;
-      v28 = *(_OWORD *)&v26->Reserved.Reserved[18];
-      v26 = (struct _DXGKARG_BUILDPAGINGBUFFER *)((char *)v26 + 128);
-      *(v27 - 1) = v28;
+      *v28 = *(_OWORD *)&v27->pDmaBuffer;
+      v28[1] = *(_OWORD *)&v27->pDmaBufferPrivateData;
+      v28[2] = *(_OWORD *)&v27->MultipassOffset;
+      v28[3] = *(_OWORD *)&v27->SpecialLockTransfer.TransferOffset;
+      v28[4] = *(_OWORD *)&v27->Reserved.Reserved[6];
+      v28[5] = *(_OWORD *)&v27->Reserved.Reserved[10];
+      v28[6] = *(_OWORD *)&v27->Reserved.Reserved[14];
+      v28 += 8;
+      v29 = *(_OWORD *)&v27->Reserved.Reserved[18];
+      v27 = (struct _DXGKARG_BUILDPAGINGBUFFER *)((char *)v27 + 128);
+      *(v28 - 1) = v29;
       --v16;
     }
     while ( v16 );
-    *v27 = *(_OWORD *)&v26->pDmaBuffer;
-    v27[1] = *(_OWORD *)&v26->pDmaBufferPrivateData;
-    v27[2] = *(_OWORD *)&v26->MultipassOffset;
-    v27[3] = *(_OWORD *)&v26->SpecialLockTransfer.TransferOffset;
+    *v28 = *(_OWORD *)&v27->pDmaBuffer;
+    v28[1] = *(_OWORD *)&v27->pDmaBufferPrivateData;
+    v28[2] = *(_OWORD *)&v27->MultipassOffset;
+    v28[3] = *(_OWORD *)&v27->SpecialLockTransfer.TransferOffset;
     *(_DWORD *)(360LL * *((unsigned int *)this + 1960) + *((_QWORD *)this + 979) + 344) = a5;
-    *(_QWORD *)(360LL * (unsigned int)(*((_DWORD *)this + 1960))++ + *((_QWORD *)this + 979) + 352) = v39;
-    if ( *((_DWORD *)this + 1960) >= *((_DWORD *)this + 1956) )
+    v24 = 360LL * *((unsigned int *)this + 1960);
+    *(_QWORD *)(v24 + *((_QWORD *)this + 979) + 352) = v40;
+    if ( ++*((_DWORD *)this + 1960) >= *((_DWORD *)this + 1956) )
     {
       ++*((_DWORD *)this + 1961);
       v8 = (__int64 *)((char *)this + 24);
@@ -221,16 +223,16 @@ LABEL_28:
     {
       if ( g_IsInternalReleaseOrDbg )
       {
-        WdLogNewEntry5_WdTrace();
+        WdLogNewEntry5_WdTrace(v24);
         WdLogGlobalForLineNumber = 20633;
       }
       VIDMM_GLOBAL::FlushPagingBufferInternal(this, v11, 1u, 0LL, 0LL, 1u, 0);
       return v15 != 0;
     }
 LABEL_40:
-    v38 = *v8;
+    v39 = *v8;
     g_DxgMmsBugcheckExportIndex = 1;
-    WdLogSingleEntry5(0LL, 270LL, 11LL, (__int64)a4, v10, v38);
+    WdLogSingleEntry5(0LL, 270LL, 11LL, (__int64)a4, v10, v39);
     WdLogGlobalForLineNumber = 217;
     JUMPOUT(0x1400D9A65LL);
   }

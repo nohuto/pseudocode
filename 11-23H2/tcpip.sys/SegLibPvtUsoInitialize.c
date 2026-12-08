@@ -8,15 +8,15 @@
 
 __int64 __fastcall SegLibPvtUsoInitialize(
         __int64 a1,
-        __int64 a2,
+        _NET_BUFFER_LIST *a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
         __int16 a6,
         char a7)
 {
-  __int64 v7; // r9
-  _QWORD *v9; // rax
+  PVOID v7; // r9
+  NET_BUFFER *FirstNetBuffer; // rax
   USHORT v10; // r11
   NTSTATUS v11; // r8d
   int v12; // r9d
@@ -34,18 +34,18 @@ __int64 __fastcall SegLibPvtUsoInitialize(
   pusResult = 0;
   if ( !a5 )
   {
-    v7 = *(_QWORD *)(a2 + 320);
+    v7 = a2->NetBufferListInfo[22];
     if ( !v7 )
     {
       return (unsigned int)-1071448043;
     }
   }
-  v9 = *(_QWORD **)(a2 + 8);
-  if ( !v9 )
+  FirstNetBuffer = a2->FirstNetBuffer;
+  if ( !FirstNetBuffer )
   {
     return (unsigned int)-1071448043;
   }
-  if ( *v9 )
+  if ( FirstNetBuffer->Link.Alignment )
   {
     return (unsigned int)-1071448043;
   }
@@ -53,7 +53,7 @@ __int64 __fastcall SegLibPvtUsoInitialize(
   *(_QWORD *)(a1 + 16) = 0LL;
   v10 = ((unsigned int)v7 >> 20) & 0x3FF;
   *(_WORD *)(a1 + 16) = v10;
-  if ( (unsigned __int64)v10 + 8 > *(unsigned int *)(*(_QWORD *)(a2 + 8) + 24LL) )
+  if ( (unsigned __int64)v10 + 8 > *(unsigned int *)(a2->Link.Region + 24) )
   {
     return (unsigned int)-1071448043;
   }
@@ -67,7 +67,7 @@ __int64 __fastcall SegLibPvtUsoInitialize(
   {
     return (unsigned int)-1071448043;
   }
-  v15 = *(_DWORD *)(*(_QWORD *)(a2 + 8) + 24LL) - *(unsigned __int16 *)(v13 + 18);
+  v15 = *(_DWORD *)(a2->Link.Region + 24) - *(unsigned __int16 *)(v13 + 18);
   *(_DWORD *)v13 = v14;
   *(_DWORD *)(v13 + 4) = v15;
   if ( v14 > v15 )

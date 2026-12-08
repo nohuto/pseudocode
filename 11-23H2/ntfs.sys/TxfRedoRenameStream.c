@@ -77,7 +77,7 @@ void __fastcall TxfRedoRenameStream(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, 
   __int64 v42; // [rsp+88h] [rbp-F0h] BYREF
   int v43[2]; // [rsp+90h] [rbp-E8h] BYREF
   CLFS_LSN plsn1; // [rsp+98h] [rbp-E0h] BYREF
-  __int64 v45; // [rsp+A0h] [rbp-D8h] BYREF
+  PFILE_OBJECT v45; // [rsp+A0h] [rbp-D8h] BYREF
   __int64 v46; // [rsp+A8h] [rbp-D0h] BYREF
   UNICODE_STRING v47; // [rsp+B0h] [rbp-C8h] BYREF
   __int64 v48; // [rsp+C0h] [rbp-B8h] BYREF
@@ -340,7 +340,7 @@ LABEL_31:
     }
     TxfUpdateTxfDataAttributeMembers((_LIST_ENTRY *)a1, v10, v23, v24, Timeout, 0, v25, a4, a4, 0LL, 0LL, 0LL, 0LL);
     NtfsCommitCurrentTransaction(a1);
-    NtfsUpdateFileTimestampsForModification(v45, v10, v46);
+    NtfsUpdateFileTimestampsForModification((__int64)v45, v10, v46);
     if ( v40 )
     {
       NtfsUpdateDefaultDataScb(v15, (__int64)v17);

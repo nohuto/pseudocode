@@ -59,7 +59,7 @@ __int64 __fastcall CReadingPaneUpdateWorkItem::Dispatch(CReadingPaneUpdateWorkIt
   int v26; // [rsp+44h] [rbp-284h]
   LPVOID **v27; // [rsp+48h] [rbp-280h] BYREF
   int v28; // [rsp+50h] [rbp-278h]
-  __int64 v29[2]; // [rsp+58h] [rbp-270h] BYREF
+  _EVENT_DATA_DESCRIPTOR v29; // [rsp+58h] [rbp-270h] BYREF
   struct IShellItem *v30; // [rsp+68h] [rbp-260h] BYREF
   _BYTE v31[8]; // [rsp+70h] [rbp-258h] BYREF
   __int64 v32; // [rsp+78h] [rbp-250h] BYREF
@@ -163,10 +163,10 @@ LABEL_23:
       try
       {
         v14 = (_WORD *)v32;
-        v15 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)(*v4)[32] + 40, v29);
+        v15 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)(*v4)[32] + 40, &v29);
         v16 = (char *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v15) + 56);
         std::wstring::operator=(v16, v14);
-        tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(v29);
+        tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v29);
       }
       catch ( ... )
       {
@@ -187,10 +187,10 @@ LABEL_23:
     if ( StringFromCLSID(&rclsid, (LPOLESTR *)v18) >= 0 )
     {
       v19 = v34;
-      v20 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)(*v4)[32] + 40, v29);
+      v20 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)(*v4)[32] + 40, &v29);
       v21 = (char *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v20) + 24);
       std::wstring::operator=(v21, v19);
-      tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(v29);
+      tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v29);
     }
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55552674>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55552674>::GetImpl'::`2'::impl) )
     {

@@ -69,7 +69,7 @@ __int64 __fastcall CProjectedShadow::GetCasterShadowInputBrush(
         return (unsigned int)v11;
       }
       v9 = (struct IBitmapResource *)CProjectedShadow::s_cp2xBlurAsset;
-      v10 = (float *)&CProjectedShadow::s_rc2xBlur;
+      v10 = CProjectedShadow::s_rc2xBlur;
     }
     else
     {

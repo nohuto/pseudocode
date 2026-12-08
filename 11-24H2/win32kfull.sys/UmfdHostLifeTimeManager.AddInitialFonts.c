@@ -20,7 +20,7 @@ char __fastcall UmfdHostLifeTimeManager::AddInitialFonts(int a1, int a2)
   struct Gre::Base::SESSION_GLOBALS *v7; // rax
   int v8; // edx
   _KEVENT *v9; // rcx
-  bool v10; // bl
+  char v10; // bl
   __int64 v12; // rax
   __int64 v13; // [rsp+28h] [rbp-10h]
   __int64 v14; // [rsp+40h] [rbp+8h] BYREF

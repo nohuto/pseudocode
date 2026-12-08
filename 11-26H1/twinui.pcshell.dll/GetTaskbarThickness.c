@@ -29,7 +29,7 @@ double *__fastcall GetTaskbarThickness(double *a1, __int64 *a2, __int64 a3, __in
   __int64 *v19; // [rsp+20h] [rbp-50h] BYREF
   float v20; // [rsp+28h] [rbp-48h] BYREF
   __int128 v21; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v22; // [rsp+40h] [rbp-30h] BYREF
+  struct tagRECT v22; // [rsp+40h] [rbp-30h] BYREF
   __int64 v23; // [rsp+90h] [rbp+20h] BYREF
 
   winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
@@ -51,7 +51,10 @@ double *__fastcall GetTaskbarThickness(double *a1, __int64 *a2, __int64 a3, __in
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   if ( !v8 )
   {
-    v17 = Windows::Foundation::Point::Point((Windows::Foundation::Point *)&v23, *(float *)&v21 - *(float *)&v22, 0.0);
+    v17 = Windows::Foundation::Point::Point(
+            (Windows::Foundation::Point *)&v23,
+            *(float *)&v21 - *(float *)&v22.left,
+            0.0);
     v11 = 0.0;
     v12 = *ScreenPointToImmersiveMonitorClient(
              &v20,
@@ -66,7 +69,7 @@ double *__fastcall GetTaskbarThickness(double *a1, __int64 *a2, __int64 a3, __in
     {
       v13 = Windows::Foundation::Point::Point(
               (Windows::Foundation::Point *)&v23,
-              (float)(*((float *)&v22 + 2) + *(float *)&v22) - (float)(*((float *)&v21 + 2) + *(float *)&v21),
+              (float)(*(float *)&v22.right + *(float *)&v22.left) - (float)(*((float *)&v21 + 2) + *(float *)&v21),
               0.0);
       v11 = 0.0;
       v14 = *ScreenPointToImmersiveMonitorClient(
@@ -81,7 +84,7 @@ LABEL_11:
     v10 = Windows::Foundation::Point::Point(
             (Windows::Foundation::Point *)&v23,
             0.0,
-            (float)(*((float *)&v22 + 3) + *((float *)&v22 + 1)) - (float)(*((float *)&v21 + 3) + *((float *)&v21 + 1)));
+            (float)(*(float *)&v22.bottom + *(float *)&v22.top) - (float)(*((float *)&v21 + 3) + *((float *)&v21 + 1)));
     v11 = ScreenPointToImmersiveMonitorClient(
             &v20,
             *a4,
@@ -94,7 +97,7 @@ LABEL_10:
   v15 = Windows::Foundation::Point::Point(
           (Windows::Foundation::Point *)&v23,
           0.0,
-          *((float *)&v21 + 1) - *((float *)&v22 + 1));
+          *((float *)&v21 + 1) - *(float *)&v22.top);
   v11 = 0.0;
   v14 = 0.0;
   v16 = ScreenPointToImmersiveMonitorClient(

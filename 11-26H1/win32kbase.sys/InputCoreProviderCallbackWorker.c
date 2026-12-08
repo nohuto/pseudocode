@@ -39,13 +39,12 @@ void __fastcall InputCoreProviderCallbackWorker(__int64 a1, __int64 a2, __int64 
   __int64 v20; // r8
   __int64 v21; // rdx
   __int64 v22; // rcx
-  __int64 v23; // r8
   __int64 UserSessionState; // rax
-  _BYTE v25[200]; // [rsp+20h] [rbp-C8h] BYREF
+  _BYTE v24[200]; // [rsp+20h] [rbp-C8h] BYREF
 
-  if ( *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 71232) && !UserIsDisconnectConnection(v4, v3, v5) )
+  if ( *(_DWORD *)(W32GetUserSessionState(a1, a2) + 71232) && !UserIsDisconnectConnection(v4, v3, v5) )
   {
-    CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v25);
+    CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v24);
     InputTraceLogging::Win32k::SessionInfo(v7, v6, v8);
     InputConfig::TraceCurrentConfig(v10, v9, v11);
     CCursorClip::TraceCurrentState(v13, v12, v14);
@@ -54,9 +53,9 @@ void __fastcall InputCoreProviderCallbackWorker(__int64 a1, __int64 a2, __int64 
       InputTraceLogging::Mouse::ButtonState();
     }
     TraceRawMouseThrottlingThresholds(v19, v18, v20);
-    UserSessionState = W32GetUserSessionState(v22, v21, v23);
+    UserSessionState = W32GetUserSessionState(v22, v21);
     InputTraceLogging::PTP::Settings((const struct tagTOUCHPAD_PARAMETERS_INTERNAL *)(UserSessionState + 17800));
     RIMTraceAllDevices();
-    CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v25);
+    CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v24);
   }
 }

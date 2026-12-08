@@ -56,7 +56,7 @@ void __fastcall KiForwardTick(__int64 a1, unsigned int a2, int a3, char a4, stru
     }
   }
   KiComplementAffinityEx(a5, a5->Size, &v20);
-  KeAndAffinityEx2(a5, (struct _KAFFINITY_EX *)&KeActiveProcessors, (__int64)a5);
+  KeAndAffinityEx2(a5, (struct _KAFFINITY_EX *)&KeActiveProcessors, a5);
   if ( a4 )
   {
     KeOrAffinityEx2(a5, (struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, a5);

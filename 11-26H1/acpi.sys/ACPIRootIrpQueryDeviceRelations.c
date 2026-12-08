@@ -27,14 +27,14 @@ __int64 __fastcall ACPIRootIrpQueryDeviceRelations(ULONG_PTR a1, _IRP *a2)
   const char *v15; // r11
   _IO_STACK_LOCATION *v16; // rax
   _IO_STACK_LOCATION *v17; // rcx
-  _IO_STACK_LOCATION *v18; // rdx
+  unsigned int *v18; // rdx
   __int64 v19; // rcx
   char *v20; // rax
   const char *v21; // r8
   char v22; // r10
   char v23; // r11
   _KEVENT Event; // [rsp+60h] [rbp-20h] BYREF
-  _IO_STACK_LOCATION *Information; // [rsp+C8h] [rbp+48h] BYREF
+  unsigned __int64 Information; // [rsp+C8h] [rbp+48h] BYREF
   int (__fastcall *v27)(_DEVICE_OBJECT *, _IRP *, void *); // [rsp+D0h] [rbp+50h] BYREF
 
   v27 = 0LL;
@@ -42,7 +42,7 @@ __int64 __fastcall ACPIRootIrpQueryDeviceRelations(ULONG_PTR a1, _IRP *a2)
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v6 = DeviceExtension;
-  Information = (_IO_STACK_LOCATION *)a2->IoStatus.Information;
+  Information = a2->IoStatus.Information;
   MinorFunction = CurrentStackLocation->MinorFunction;
   if ( CurrentStackLocation->Parameters.Read.Length )
   {
@@ -51,7 +51,7 @@ __int64 __fastcall ACPIRootIrpQueryDeviceRelations(ULONG_PTR a1, _IRP *a2)
   }
   else
   {
-    BusRelations = ACPIRootIrpQueryBusRelations(a1, (__int64)a2, (PVOID *)&Information);
+    BusRelations = ACPIRootIrpQueryBusRelations(a1, a2, (PVOID *)&Information);
     a2->IoStatus.Status = BusRelations;
     Status = BusRelations;
     if ( BusRelations < 0 )
@@ -59,9 +59,9 @@ __int64 __fastcall ACPIRootIrpQueryDeviceRelations(ULONG_PTR a1, _IRP *a2)
       a2->IoStatus.Information = 0LL;
       goto LABEL_18;
     }
-    CurrentStackLocation = Information;
+    CurrentStackLocation = (_IO_STACK_LOCATION *)Information;
     v10 = 1;
-    a2->IoStatus.Information = (unsigned __int64)Information;
+    a2->IoStatus.Information = Information;
   }
   v11 = byte_140073290;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -98,11 +98,11 @@ __int64 __fastcall ACPIRootIrpQueryDeviceRelations(ULONG_PTR a1, _IRP *a2)
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
     Status = a2->IoStatus.Status;
   }
-  v18 = (_IO_STACK_LOCATION *)a2->IoStatus.Information;
-  Information = v18;
+  v18 = (unsigned int *)a2->IoStatus.Information;
+  Information = (unsigned __int64)v18;
   if ( ((int)(Status + 0x80000000) < 0 || Status == -1073741637) && v10 == 1 )
   {
-    ACPIDetectFilterDevices(a1, (unsigned int *)&v18->MajorFunction);
+    ACPIDetectFilterDevices(a1, v18);
     if ( v6 )
     {
       v19 = *(_QWORD *)(v6 + 8);

@@ -63,7 +63,7 @@ LABEL_11:
           return;
         }
       }
-      wil_details_BuildFeatureStateCacheFromQueryResults(v1, (__int64)&FeatureConfiguration, &v4);
+      wil_details_BuildFeatureStateCacheFromQueryResults(v1, &FeatureConfiguration, &v4);
       v3 = *i;
       i += 7;
       *v3 = v4;

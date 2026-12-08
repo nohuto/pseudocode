@@ -31,9 +31,9 @@ __int64 __fastcall ParseField(
   int v12; // r13d
   int v13; // ecx
   __int64 v14; // r8
-  unsigned __int8 *i; // rcx
-  unsigned __int8 v16; // r9
-  unsigned __int8 *v17; // rax
+  char *i; // rcx
+  char v16; // r9
+  char *v17; // rax
   unsigned __int8 *v18; // rdx
   unsigned __int8 *v19; // r8
   unsigned int v20; // edi
@@ -44,7 +44,7 @@ __int64 __fastcall ParseField(
   __int64 v25; // r9
   __int64 v26; // rbx
   unsigned int v27; // eax
-  int v28; // ecx
+  unsigned int v28; // ecx
   unsigned __int8 *v29; // rax
   int v31; // eax
   unsigned __int8 v32; // r9
@@ -175,7 +175,7 @@ LABEL_55:
   if ( v11 )
   {
     v14 = 5LL;
-    for ( i = (unsigned __int8 *)v45; v14 != 1; ++i )
+    for ( i = v45; v14 != 1; ++i )
     {
       v16 = i[v10 - v45];
       if ( !v16 )

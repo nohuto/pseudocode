@@ -17,7 +17,7 @@
 void __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaper(
         CWallpaperRenderer *this,
         HDC a2,
-        struct tagRECT *a3,
+        const struct tagRECT *a3,
         HBITMAP *a4)
 {
   HBITMAP *v4; // r12
@@ -103,7 +103,7 @@ void __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaper(
     if ( CWallpaperRenderer::_GetWallpaperBitmap(
            this,
            *(HDC *)x,
-           a3,
+           (struct tagRECT *)a3,
            (enum DESKTOP_WALLPAPER_POSITION *)&v51,
            (HBITMAP *)&h) )
     {
@@ -116,7 +116,7 @@ void __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaper(
         {
           if ( GetObjectW(h, 32, pv) == 32 )
           {
-            CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, a3, (__int64)pv, v51, 0, x, &y);
+            CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, (RECT *)a3, (__int64)pv, v51, 0, x, &y);
             x1 = 0;
             v18 = CreateCompatibleDC(0LL);
             if ( v18 )
@@ -293,7 +293,12 @@ LABEL_77:
     v9 = *((_DWORD *)this + 6);
   }
   x[0] = v9;
-  if ( !CWallpaperRenderer::_GetWallpaperBitmap(this, a2, a3, (enum DESKTOP_WALLPAPER_POSITION *)x, (HBITMAP *)&ho)
+  if ( !CWallpaperRenderer::_GetWallpaperBitmap(
+          this,
+          a2,
+          (struct tagRECT *)a3,
+          (enum DESKTOP_WALLPAPER_POSITION *)x,
+          (HBITMAP *)&ho)
     || (BitmapOfDesktopWallpaperHelper = CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                                            this,
                                            (HBITMAP)ho,

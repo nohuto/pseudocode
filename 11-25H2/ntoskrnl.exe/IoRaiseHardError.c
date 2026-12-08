@@ -136,7 +136,7 @@ LABEL_7:
   }
   KeInitializeApc(
     (__int64)v20,
-    (__int64)Thread,
+    Thread,
     Irp->ApcEnvironment,
     (__int64)PspUserApcKernelRoutine,
     (__int64)IopAbortRequest,

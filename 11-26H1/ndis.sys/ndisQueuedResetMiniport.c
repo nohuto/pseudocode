@@ -9,7 +9,7 @@
 
 void __fastcall ndisQueuedResetMiniport(PVOID P, struct _NDIS_MINIPORT_BLOCK *a2)
 {
-  ndisMResetMiniportInternal((__int64)a2, 3);
+  ndisMResetMiniportInternal(a2, 3);
   ndisDereferenceMiniport(a2, 8u);
   ExFreePoolWithTag(P, 0);
 }

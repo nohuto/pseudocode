@@ -154,7 +154,7 @@ __int64 __fastcall bGetRealizedBrush(
   v87 = 0;
   hdev = *(HDEV *)(v9 + 48);
   v84 = 0LL;
-  if ( ((_DWORD)hdev[10] & 1) == 0 || (v11 = 1, v3 != EngRealizeBrush) )
+  if ( ((_DWORD)hdev[10] & 1) == 0 || (v11 = 1, (char *)v3 != (char *)EngRealizeBrush) )
   {
     v11 = 0;
   }
@@ -175,7 +175,7 @@ __int64 __fastcall bGetRealizedBrush(
         *((_DWORD *)a2 + 6) = rgbFromColorref(*((_QWORD *)a2 + 11), *((_QWORD *)a2 + 12), v20);
       }
       v21 = hdev;
-      if ( ((_DWORD)hdev[448] & 0x200000) != 0 && v3 != EngRealizeBrush )
+      if ( ((_DWORD)hdev[448] & 0x200000) != 0 && (char *)v3 != (char *)EngRealizeBrush )
       {
         if ( ((unsigned int (__fastcall *)(struct EBRUSHOBJ *, __int64, _QWORD, _QWORD, _QWORD, unsigned int))v3)(
                a2,
@@ -250,7 +250,7 @@ LABEL_71:
         v10 = 0;
         goto LABEL_72;
       }
-      if ( v3 != EngRealizeBrush
+      if ( (char *)v3 != (char *)EngRealizeBrush
         || (IsSemaphoreOwnedOrSharedByCurrentThread = GreIsSemaphoreOwnedOrSharedByCurrentThread(v6[10]),
             v30 = 1,
             IsSemaphoreOwnedOrSharedByCurrentThread) )
@@ -258,7 +258,7 @@ LABEL_71:
         v30 = 0;
       }
       NEEDDYNAMICMODECHANGESHARELOCK::NEEDDYNAMICMODECHANGESHARELOCK((NEEDDYNAMICMODECHANGESHARELOCK *)&v79, v30);
-      if ( v3 == EngRealizeBrush )
+      if ( (char *)v3 == (char *)EngRealizeBrush )
       {
         v83 = 1;
         v32 = Gre::Base::Globals(v31);
@@ -531,7 +531,7 @@ LABEL_131:
                 v66 = v85 != 0LL;
                 goto LABEL_129;
               }
-              if ( v3 != EngRealizeBrush )
+              if ( (char *)v3 != (char *)EngRealizeBrush )
               {
                 goto LABEL_131;
               }

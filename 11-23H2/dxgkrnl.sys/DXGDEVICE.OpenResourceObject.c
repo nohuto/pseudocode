@@ -85,7 +85,7 @@ __int64 __fastcall DXGDEVICE::OpenResourceObject(
   _QWORD *v46; // rax
   struct DXGRESOURCEREFERENCE *v47; // rbx
   struct DXGTHREAD *v48; // rax
-  DXGAUTOPUSHLOCK *v49; // r14
+  struct DXGAUTOPUSHLOCK *v49; // r14
   struct DXGGLOBAL *v50; // rax
   D3DKMT_CREATEALLOCATIONFLAGS v51; // eax
   __int64 v52; // rcx

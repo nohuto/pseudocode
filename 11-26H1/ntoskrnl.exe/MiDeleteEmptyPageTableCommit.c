@@ -75,7 +75,7 @@ __int64 __fastcall MiDeleteEmptyPageTableCommit(__int64 *a1, __int64 a2)
     NextVad = v21;
   }
   Process = KeGetCurrentThread()->ApcState.Process;
-  LOBYTE(v12) = MiLockWorkingSetShared(a1[4]);
+  LOBYTE(v12) = MiLockWorkingSetShared((_KPROCESS *)a1[4]);
   v13 = v12;
   MiCaptureDeleteHierarchy(LeafVa, v8, v12, (__int64)&v23);
   LOBYTE(v14) = v13;

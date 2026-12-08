@@ -44,7 +44,7 @@
 __int64 __fastcall SLUpdateLicenseDataInternal(__int64 a1, int a2, unsigned int *a3, struct _KLOCK_ENTRIES *a4)
 {
   bool v7; // r14
-  int v8; // ecx
+  unsigned int v8; // ecx
   __int64 v9; // rdx
   signed int v10; // edi
   char v11; // si
@@ -121,7 +121,7 @@ __int64 __fastcall SLUpdateLicenseDataInternal(__int64 a1, int a2, unsigned int 
   char v83; // [rsp+40h] [rbp-158h]
   PVOID BugCheckParameter1; // [rsp+48h] [rbp-150h]
   int v85; // [rsp+54h] [rbp-144h] BYREF
-  int v86; // [rsp+58h] [rbp-140h]
+  unsigned int v86; // [rsp+58h] [rbp-140h]
   ULONG NumOfElements[3]; // [rsp+5Ch] [rbp-13Ch] BYREF
   bool v88; // [rsp+68h] [rbp-130h]
   unsigned int v89; // [rsp+6Ch] [rbp-12Ch]

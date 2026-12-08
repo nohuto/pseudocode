@@ -50,22 +50,21 @@ void __fastcall KiTransitionSchedulingGroupGeneration(
   __int64 v30; // rax
   unsigned __int8 CurrentIrql; // bl
   ULONGLONG InterruptTimePrecise; // rax
-  __int64 v33; // rdx
   _KPRIORITY_STATE *PriorityState; // r15
   unsigned __int8 AllFields; // bl
-  char v36; // al
-  unsigned __int8 v37; // al
+  char v35; // al
+  unsigned __int8 v36; // al
   volatile signed __int32 *SchedulerAssist; // rcx
-  int v39; // edx
-  _KDPC *v40; // rcx
+  int v38; // edx
+  _KDPC *v39; // rcx
   LARGE_INTEGER PerformanceCounter; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v42; // [rsp+48h] [rbp-50h]
-  __int16 v43; // [rsp+A0h] [rbp+8h]
-  char v44; // [rsp+A8h] [rbp+10h]
+  __int64 v41; // [rsp+48h] [rbp-50h]
+  __int16 v42; // [rsp+A0h] [rbp+8h]
+  char v43; // [rsp+A8h] [rbp+10h]
   int PrcbLock_high; // [rsp+B0h] [rbp+18h]
-  char v46; // [rsp+B8h] [rbp+20h]
+  char v45; // [rsp+B8h] [rbp+20h]
 
-  v46 = a4;
+  v45 = a4;
   GenerationTarget = a1->GenerationTarget;
   PerformanceCounter.QuadPart = 0LL;
   v7 = 1;
@@ -92,14 +91,13 @@ void __fastcall KiTransitionSchedulingGroupGeneration(
     {
       InterruptTimePrecise = 0LL;
     }
-    KiSetClockTimer((__int64)a1, InterruptTimePrecise, v8, KeMaximumIncrement, 4, 1, 0);
+    KiSetClockTimer(a1, InterruptTimePrecise, v8, KeMaximumIncrement, 4, 1, 0);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v33) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v33);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
-    a4 = v46;
+    a4 = v45;
   }
   if ( a1->ScbQueue.Root )
   {
@@ -113,7 +111,7 @@ void __fastcall KiTransitionSchedulingGroupGeneration(
     }
   }
   NextThread = a1->NextThread;
-  v44 = 0;
+  v43 = 0;
   if ( !NextThread )
   {
     NextThread = a1->CurrentThread;
@@ -132,12 +130,12 @@ void __fastcall KiTransitionSchedulingGroupGeneration(
   if ( Flink != (struct _KPRCB *)&a1->ScbList )
   {
     v15 = v7;
-    v42 = v7;
+    v41 = v7;
     while ( 1 )
     {
       v16 = (char *)&Flink[-1].PrcbPad141[511];
       PrcbLock_high = HIDWORD(Flink->PrcbLock);
-      v43 = Flink->RspBase & 2;
+      v42 = Flink->RspBase & 2;
       if ( v7 >= 0x40 )
       {
         v17 = 0LL;
@@ -161,11 +159,11 @@ void __fastcall KiTransitionSchedulingGroupGeneration(
       if ( *((__int64 *)v20 + 4) > 0
         && (__int64)(v22 + _InterlockedExchangeAdd64((volatile signed __int64 *)v20 + 4, v22)) <= 0 )
       {
-        v40 = (_KDPC *)_InterlockedExchange64((volatile __int64 *)v20 + 9, 0LL);
-        if ( v40 )
+        v39 = (_KDPC *)_InterlockedExchange64((volatile __int64 *)v20 + 9, 0LL);
+        if ( v39 )
         {
-          KeInsertQueueDpc(v40, 0LL, 0LL);
-          a4 = v46;
+          KeInsertQueueDpc(v39, 0LL, 0LL);
+          a4 = v45;
         }
       }
       if ( !a4 )
@@ -222,19 +220,19 @@ void __fastcall KiTransitionSchedulingGroupGeneration(
         goto LABEL_23;
       }
       KiInsertNonMaxOverQuotaScb((struct _KSCB *)&Flink[-1].PrcbPad141[511], a1, 0);
-      a4 = v46;
+      a4 = v45;
       v25 = 1;
-      v44 = 1;
+      v43 = 1;
 LABEL_24:
       if ( (WORD2(xmmword_140FC7B10) & 0x4000) != 0
-        && (PrcbLock_high != *((_DWORD *)v16 + 31) || (v43 != 0) != ((*((_WORD *)v16 + 56) >> 1) & 1)) )
+        && (PrcbLock_high != *((_DWORD *)v16 + 31) || (v42 != 0) != ((*((_WORD *)v16 + 56) >> 1) & 1)) )
       {
         *((_WORD *)v16 + 56) |= 0x100u;
         *((_QWORD *)v16 + 54) = *a5;
         *a5 = v16 + 432;
       }
       Flink = *(struct _KPRCB **)&Flink->MxCsr;
-      v15 = v42;
+      v15 = v41;
       if ( Flink == (struct _KPRCB *)p_ScbList )
       {
         if ( v25 )
@@ -251,34 +249,34 @@ LABEL_24:
       AllFields = PriorityState->AllFields;
       if ( (NextThread->Header.Size & 4) != 0 )
       {
-        v36 = AllFields ^ KiQueryEffectivePriorityThread((__int64)NextThread, a1);
+        v35 = AllFields ^ KiQueryEffectivePriorityThread(NextThread, a1);
       }
       else
       {
-        v36 = NextThread->Priority ^ AllFields;
+        v35 = NextThread->Priority ^ AllFields;
       }
-      v37 = AllFields ^ v36 & 0x7F;
-      PriorityState->AllFields = v37;
+      v36 = AllFields ^ v35 & 0x7F;
+      PriorityState->AllFields = v36;
       SchedulerAssist = (volatile signed __int32 *)a1->SchedulerAssist;
       if ( SchedulerAssist )
       {
         if ( NextThread == a1->IdleThread )
         {
-          v39 = KiVpThreadSystemWorkPriority;
+          v38 = KiVpThreadSystemWorkPriority;
         }
         else
         {
-          v39 = v37 & 0x7F;
+          v38 = v36 & 0x7F;
         }
-        KiSetSchedulerAssistPriority(SchedulerAssist, v39, 0);
+        KiSetSchedulerAssistPriority(SchedulerAssist, v38, 0);
       }
       p_ScbList = &a1->ScbList;
     }
 LABEL_22:
     KiMoveScbThreadsToNewReadylist((struct _KSCB *)&Flink[-1].PrcbPad141[511], 0LL, a1, 0LL);
-    a4 = v46;
+    a4 = v45;
 LABEL_23:
-    v25 = v44;
+    v25 = v43;
     goto LABEL_24;
   }
 LABEL_30:
@@ -286,6 +284,6 @@ LABEL_30:
   {
     Number = a1->Number;
     a1->GroupSchedulingOverQuota = 0;
-    KeInterlockedClearProcessorAffinityEx((__int64)KiGroupSchedulingOverQuotaMask, Number);
+    KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, Number);
   }
 }

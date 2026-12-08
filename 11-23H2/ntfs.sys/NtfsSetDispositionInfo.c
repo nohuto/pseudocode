@@ -15,13 +15,13 @@
  *     TxfSetupTransactionForAuditing
  */
 
-int __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __int64 a4, __int64 a5)
+int __fastcall NtfsSetDispositionInfo(__int64 a1, _FILE_OBJECT *a2, PIRP a3, __int64 a4, __int64 a5)
 {
   __int64 v5; // r14
-  __int64 v7; // r9
+  _IO_STACK_LOCATION *CurrentStackLocation; // r9
   int v11; // edx
   __int64 v12; // rsi
-  _BYTE *v13; // rax
+  _IRP *MasterIrp; // rax
   int v14; // edi
   int v15; // r12d
   _DWORD *v16; // r8
@@ -36,9 +36,9 @@ int __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __int64
   unsigned __int8 v25; // di
   __int64 v26; // rcx
   signed int v27; // eax
-  signed int v28; // edi
+  int v28; // edi
   __int16 v29; // r11
-  unsigned int v30; // ebx
+  int v30; // ebx
   unsigned int v31; // r8d
   unsigned int v32; // r8d
   int v33; // ecx
@@ -63,11 +63,11 @@ int __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __int64
   char v53; // [rsp+F0h] [rbp+6Fh] BYREF
 
   v5 = a5;
-  v7 = *(_QWORD *)(a3 + 184);
+  CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
   GenerateOnClose[0] = 0;
   v11 = 2;
   v12 = *(_QWORD *)(a5 + 72);
-  Handle = *(HANDLE *)(v7 + 32);
+  Handle = CurrentStackLocation->Parameters.CreatePipe.Parameters;
   if ( !v12 && (*(_DWORD *)(a5 + 4) & 2) != 0 )
   {
     v30 = -1073741811;
@@ -78,15 +78,15 @@ int __fastcall NtfsSetDispositionInfo(__int64 a1, _BYTE *a2, __int64 a3, __int64
     v31 = 990772;
     goto LABEL_71;
   }
-  v13 = *(_BYTE **)(a3 + 24);
-  if ( *(_DWORD *)(v7 + 16) == 13 )
+  MasterIrp = a3->AssociatedIrp.MasterIrp;
+  if ( CurrentStackLocation->Parameters.Create.Options == 13 )
   {
-    LOBYTE(v14) = (*v13 != 0) + 4;
+    LOBYTE(v14) = (LOBYTE(MasterIrp->Type) != 0) + 4;
   }
   else
   {
-    v14 = *(_DWORD *)v13;
-    if ( (*(_DWORD *)v13 & 0xFFFFFFE0) != 0 )
+    v14 = *(_DWORD *)&MasterIrp->Type;
+    if ( (*(_DWORD *)&MasterIrp->Type & 0xFFFFFFE0) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -171,7 +171,7 @@ LABEL_89:
     }
     ClearFlagInterlocked(v46, v11);
 LABEL_67:
-    a2[73] = 0;
+    a2->DeletePending = 0;
     return 0;
   }
   v17 = 0;
@@ -202,7 +202,7 @@ LABEL_95:
     return 0;
   }
   if ( (*(_DWORD *)(*(_QWORD *)(a4 + 176) + 176LL) & 1) != 0
-    && (*(_BYTE *)(v7 + 2) & 0x40) == 0
+    && (CurrentStackLocation->Flags & 0x40) == 0
     && (*(_DWORD *)(a1 + 428) & 0x80008) == 0 )
   {
     if ( (v14 & 0x10) == 0 )
@@ -316,7 +316,7 @@ LABEL_148:
     SetFlagInterlocked((unsigned int *)(a4 + 192), 2u);
 LABEL_34:
     v23 = Handle;
-    a2[73] = 1;
+    a2->DeletePending = 1;
     if ( v23 && GenerateOnClose[0] )
     {
       v42 = *(_QWORD *)(a4 + 512);

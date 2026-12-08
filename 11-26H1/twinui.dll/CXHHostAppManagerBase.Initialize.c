@@ -108,7 +108,7 @@ __int64 __fastcall CXHHostAppManagerBase::Initialize(
       v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (LPVOID *)this + 11,
               (__int64)a4,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       v10 = v15;
       if ( v15 < 0 )
       {
@@ -137,7 +137,7 @@ __int64 __fastcall CXHHostAppManagerBase::Initialize(
     v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             (LPVOID *)this + 15,
             (__int64)a5,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v10 = v15;
     if ( v15 >= 0 )
     {
@@ -225,7 +225,7 @@ __int64 __fastcall CXHHostAppManagerBase::Initialize(
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             v29,
             (__int64)StringRawBuffer,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
           wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v36);
           Windows::Internal::String::~String(&string);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);

@@ -41,6 +41,6 @@ void __fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::Foun
   winrt::impl::removed_value<winrt::Windows::Foundation::Uri,void>::assign<winrt::Windows::Foundation::Uri &>(
     (_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v7,
     v5);
-  winrt::Windows::Foundation::IUnknown::operator=(v5, a3);
+  winrt::Windows::Foundation::IUnknown::operator=(v5, (struct MenuItem *)a3);
   std::_Optional_destruct_base<winrt::Windows::Foundation::Uri,0>::~_Optional_destruct_base<winrt::Windows::Foundation::Uri,0>((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v7);
 }

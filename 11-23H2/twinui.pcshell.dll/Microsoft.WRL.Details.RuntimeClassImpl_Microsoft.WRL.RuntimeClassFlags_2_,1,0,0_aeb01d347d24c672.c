@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _QWORD *a3)
 {
   unsigned int v3; // ebx
-  _DWORD *v4; // rdx
+  GUID *v4; // rdx
   _DWORD *v5; // rcx
   _QWORD *v6; // r8
   __int64 v7; // r9

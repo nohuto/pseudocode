@@ -22,7 +22,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::FocusSessionCom
 {
   __int64 v3; // rdi
   __int64 v4; // rbx
-  __int64 *Default; // rax
+  struct IUnknown *Default; // rax
   __int64 v6; // rbx
   __int64 v7; // rcx
   signed int v8; // eax
@@ -57,7 +57,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::FocusSessionCom
       case 4:
         try
         {
-          Default = winrt::Windows::Internal::Shell::FocusSessionThemeManager::GetDefault((_QWORD *)(a1 + 32));
+          Default = (struct IUnknown *)winrt::Windows::Internal::Shell::FocusSessionThemeManager::GetDefault((_QWORD *)(a1 + 32));
           v6 = *(_QWORD *)(a1 + 104);
           winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v6 + 96), Default);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 32));
@@ -75,12 +75,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::FocusSessionCom
           *(_QWORD *)(a1 + 48) = 0LL;
           winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
             (__int64 *)(*(_QWORD *)(a1 + 104) + 96LL),
-            (__int64 *)(a1 + 48));
+            (struct IUnknown *)(a1 + 48));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 48));
           wil::details::in1diag3::Log_CaughtException(
             retaddr,
             (void *)0x38,
-            (unsigned int)"pcshell\\twinui\\focussessioncomponent\\lib\\focussessioncomponent.cpp",
+            (__int64)"pcshell\\twinui\\focussessioncomponent\\lib\\focussessioncomponent.cpp",
             v9);
           v11 = wil::ResultFromCaughtException(v10);
           MicrosoftTelemetryAssertTriggeredArgs(v12, v11);
@@ -110,6 +110,6 @@ LABEL_11:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

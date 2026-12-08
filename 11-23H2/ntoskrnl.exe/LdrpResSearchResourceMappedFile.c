@@ -32,7 +32,7 @@ int __fastcall LdrpResSearchResourceMappedFile(
 {
   bool v11; // dl
   __int16 v12; // r12
-  int v13; // r14d
+  ULONG v13; // r14d
   __int16 *v14; // rax
   int v15; // edi
   int v16; // esi
@@ -46,9 +46,9 @@ int __fastcall LdrpResSearchResourceMappedFile(
   unsigned int i; // r14d
   char v25; // r13
   unsigned __int16 *v26; // r11
-  int v27; // r10d
+  ULONG v27; // r10d
   ULONGLONG *v28; // rax
-  PIMAGE_NT_HEADERS v29; // rdx
+  _IMAGE_NT_HEADERS64 *v29; // rdx
   PIMAGE_RESOURCE_DIRECTORY v30; // r9
   SIZE_T v31; // r8
   PVOID v32; // rcx
@@ -68,9 +68,9 @@ int __fastcall LdrpResSearchResourceMappedFile(
   SIZE_T v46; // [rsp+80h] [rbp-388h] BYREF
   PVOID DllHandle; // [rsp+88h] [rbp-380h]
   PVOID BaseAddress; // [rsp+90h] [rbp-378h] BYREF
-  int v49; // [rsp+98h] [rbp-370h]
+  ULONG v49; // [rsp+98h] [rbp-370h]
   int v50; // [rsp+9Ch] [rbp-36Ch]
-  __int16 *v51; // [rsp+A0h] [rbp-368h]
+  unsigned __int64 *v51; // [rsp+A0h] [rbp-368h]
   SIZE_T Size; // [rsp+A8h] [rbp-360h]
   ULONGLONG v53; // [rsp+B0h] [rbp-358h] BYREF
   unsigned __int64 *v54; // [rsp+B8h] [rbp-350h]
@@ -103,18 +103,18 @@ int __fastcall LdrpResSearchResourceMappedFile(
   v12 = 0;
   v13 = a3 & 0x80;
   v14 = (__int16 *)(a4 + 2);
-  v51 = (__int16 *)(a4 + 2);
+  v51 = a4 + 2;
   v15 = a5;
   if ( a5 == 3 )
   {
     v12 = *v14;
     v11 = (*a4 & 0xFFFFFFFFFFFF0000uLL) != 0 && !wcsicmp((const wchar_t *)*a4, L"MUI");
     v45 = v11;
-    v14 = v51;
+    v14 = (__int16 *)v51;
   }
   else
   {
-    v51 = (__int16 *)(a4 + 2);
+    v51 = a4 + 2;
   }
   v16 = a3 & 0x80;
   if ( (a3 & 0x10) == 0 && a5 >= 1 && a5 <= 3 )
@@ -259,7 +259,7 @@ LABEL_38:
 LABEL_39:
   if ( (~(_BYTE)a3 & 2) != 0 && a5 > 2 )
   {
-    *(_QWORD *)v51 = v43;
+    *v51 = v43;
   }
   v53 = 0LL;
   v26 = &v43;
@@ -306,7 +306,7 @@ LABEL_39:
           0LL,
           v31,
           (ULONGLONG)v30,
-          (__int64)v29,
+          v29,
           0LL,
           (const wchar_t **)v54,
           a5,

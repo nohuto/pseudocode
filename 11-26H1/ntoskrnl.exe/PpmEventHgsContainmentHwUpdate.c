@@ -9,7 +9,7 @@
  *     EtwWriteEx
  */
 
-char __fastcall PpmEventHgsContainmentHwUpdate(__int64 a1, __int64 a2, char a3)
+char __fastcall PpmEventHgsContainmentHwUpdate(struct _KAFFINITY_EX *a1, __int64 a2, char a3)
 {
   const EVENT_DESCRIPTOR *v3; // rax
   const EVENT_DESCRIPTOR *v6; // rbx
@@ -31,7 +31,7 @@ char __fastcall PpmEventHgsContainmentHwUpdate(__int64 a1, __int64 a2, char a3)
       LOBYTE(v3) = EtwEventEnabled(PpmEtwHandle, v6);
       if ( (_BYTE)v3 )
       {
-        UserData.Ptr = a1 + 8;
+        UserData.Ptr = (ULONGLONG)a1->Bitmap;
         *(_QWORD *)&UserData.Size = 8LL;
         v9 = a2;
         v10 = 4LL;

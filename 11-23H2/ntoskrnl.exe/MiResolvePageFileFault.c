@@ -136,7 +136,7 @@ __int64 MiResolvePageFileFault(unsigned __int64 *a1, unsigned __int64 a2, ...)
   __int64 v90; // r9
   unsigned __int64 v91; // rsi
   unsigned __int64 *v92; // r12
-  _QWORD *v93; // rbx
+  unsigned __int64 *v93; // rbx
   signed __int32 v94; // eax
   __int64 SlabPage; // rax
   __int64 v96; // rsi
@@ -206,17 +206,17 @@ __int64 MiResolvePageFileFault(unsigned __int64 *a1, unsigned __int64 a2, ...)
   __int64 v160; // [rsp+D8h] [rbp-30h]
   __int64 v161; // [rsp+E0h] [rbp-28h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+E8h] [rbp-20h]
-  __int128 v163; // [rsp+F0h] [rbp-18h] BYREF
+  LIST_ENTRY v163; // [rsp+F0h] [rbp-18h] BYREF
   unsigned int v165; // [rsp+158h] [rbp+50h]
   __int64 v167; // [rsp+168h] [rbp+60h] BYREF
-  va_list va; // [rsp+168h] [rbp+60h]
-  volatile signed __int64 **v169; // [rsp+170h] [rbp+68h]
+  volatile signed __int64 **v168; // [rsp+170h] [rbp+68h]
   va_list va1; // [rsp+178h] [rbp+70h] BYREF
+  va_list va; // [rsp+168h] [rbp+60h]
 
   va_start(va1, a2);
   va_start(va, a2);
   v167 = va_arg(va1, _QWORD);
-  v169 = va_arg(va1, volatile signed __int64 **);
+  v168 = va_arg(va1, volatile signed __int64 **);
   v147 = *a1;
   v161 = 0LL;
   v3 = a1[2];
@@ -781,14 +781,14 @@ LABEL_309:
     if ( v82 == *(volatile signed __int32 **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(v158 + 174))
       || v82 == (volatile signed __int32 *)MiSystemPartition )
     {
-      MiInitializePageColorBase(v158, v31, (__int64)&v163);
-      v94 = _InterlockedExchangeAdd((volatile signed __int32 *)v163, 1u);
+      MiInitializePageColorBase(v158, v31, &v163);
+      v94 = _InterlockedExchangeAdd((volatile signed __int32 *)v163.Flink, 1u);
       v92 = a1;
       v93 = a1 + 15;
       SlabPage = MiGetSlabPage(
                    (__int64)v82,
                    5u,
-                   HIDWORD(v163) | (unsigned int)v94 & DWORD2(v163),
+                   HIDWORD(v163.Blink) | (unsigned int)v94 & (__int64)v163.Blink,
                    4,
                    (__int64 *)a1 + 15,
                    0);
@@ -1127,7 +1127,7 @@ LABEL_260:
   {
     MiReturnFaultCharges((__int64)v146, v152 - v165, v143);
   }
-  *v169 = v42;
+  *v168 = v42;
   v133 = MiGetPagingFileOffset((unsigned __int64)&v156);
   v134 = (unsigned __int16)v128 >> 12;
   LODWORD(v160) = v133;

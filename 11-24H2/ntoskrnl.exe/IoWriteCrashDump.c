@@ -34,7 +34,7 @@ bool __fastcall IoWriteCrashDump(
         __int64 a8,
         char a9)
 {
-  char v9; // di
+  bool v9; // di
   __int64 v11; // r14
   int v13; // ebx
   unsigned int i; // edx

@@ -8,13 +8,13 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-HRESULT __fastcall DisplayNameOfW(__int64 a1, const ITEMIDLIST *a2, __int64 a3, WCHAR *a4)
+HRESULT __fastcall DisplayNameOfW(struct IShellFolder *a1, const ITEMIDLIST *a2, __int64 a3, WCHAR *a4)
 {
   HRESULT result; // eax
   STRRET pstr; // [rsp+30h] [rbp-138h] BYREF
 
   *a4 = 0;
-  result = (*(__int64 (__fastcall **)(__int64, const ITEMIDLIST *, __int64, STRRET *))(*(_QWORD *)a1 + 88LL))(
+  result = ((__int64 (__fastcall *)(struct IShellFolder *, const ITEMIDLIST *, __int64, STRRET *))a1->lpVtbl->GetDisplayNameOf)(
              a1,
              a2,
              a3,

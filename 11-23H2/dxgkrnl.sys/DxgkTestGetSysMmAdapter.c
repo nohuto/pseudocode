@@ -14,7 +14,7 @@ struct DXGPROCESS *__fastcall DxgkTestGetSysMmAdapter(__int64 a1, __int64 a2)
 {
   unsigned int v2; // ebp
   struct DXGPROCESS *result; // rax
-  __int64 v4; // rbx
+  struct DXGPROCESS *v4; // rbx
   struct DXGPROCESS *v5; // rsi
   __int64 v6; // rdi
   __int64 v7; // r14
@@ -90,8 +90,8 @@ LABEL_10:
 LABEL_19:
   if ( v11 )
   {
-    v4 = *(_QWORD *)(v11 + 224);
+    v4 = *(struct DXGPROCESS **)(v11 + 224);
   }
   DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v15);
-  return (struct DXGPROCESS *)v4;
+  return v4;
 }

@@ -12,7 +12,7 @@ __int64 __fastcall Ipv4pValidateRoutingHeaderForSend(_BYTE *a1, unsigned int a2,
   unsigned int v5; // esi
   unsigned int v6; // ecx
   int v7; // r9d
-  char *v8; // rbx
+  _BYTE *v8; // rbx
   unsigned int i; // edi
 
   *a4 = 0;

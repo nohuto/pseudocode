@@ -129,6 +129,6 @@ LABEL_27:
     &GenerateAlarm);
   if ( (_BYTE)GenerateAudit || GenerateAlarm )
   {
-    SepAdtObjectReferenceAuditAlarm(a2, (__int64 *)a4, DesiredAccess, AccessGranted);
+    SepAdtObjectReferenceAuditAlarm(a2, a4, DesiredAccess, AccessGranted);
   }
 }

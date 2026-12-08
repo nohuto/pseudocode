@@ -43,7 +43,7 @@ void __fastcall DbgkFlushErrorPort(__int64 a1)
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
     if ( v6 )
     {
-      DbgkpRemoveErrorPort((__int64)CurrentThread, (ULONG_PTR)v4, (__int64)v6);
+      DbgkpRemoveErrorPort(CurrentThread, (ULONG_PTR)v4, (__int64)v6);
       DbgkpDereferenceErrorPort((HANDLE *)v6);
     }
   }

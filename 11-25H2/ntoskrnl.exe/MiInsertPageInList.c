@@ -114,7 +114,7 @@ void __fastcall MiInsertPageInList(ULONG_PTR a1, unsigned int a2)
   signed __int32 v49[8]; // [rsp+0h] [rbp-108h] BYREF
   int v50; // [rsp+30h] [rbp-D8h]
   int v51; // [rsp+34h] [rbp-D4h]
-  int v52; // [rsp+38h] [rbp-D0h]
+  unsigned int v52; // [rsp+38h] [rbp-D0h]
   __int64 *v53; // [rsp+40h] [rbp-C8h]
   _QWORD *v54; // [rsp+48h] [rbp-C0h]
   PEX_SPIN_LOCK SpinLock; // [rsp+50h] [rbp-B8h]
@@ -130,7 +130,7 @@ void __fastcall MiInsertPageInList(ULONG_PTR a1, unsigned int a2)
   char v65; // [rsp+A8h] [rbp-60h]
   __int64 v66; // [rsp+B8h] [rbp-50h]
   char v67; // [rsp+C0h] [rbp-48h]
-  void *retaddr; // [rsp+108h] [rbp+0h]
+  __int64 retaddr; // [rsp+108h] [rbp+0h]
 
   v2 = a2;
   v52 = a2;
@@ -239,7 +239,7 @@ void __fastcall MiInsertPageInList(ULONG_PTR a1, unsigned int a2)
         *(_DWORD *)(a1 + 32) = (_DWORD)v53;
 LABEL_112:
         MiRestoreTransitionPte(a1, 0);
-        MiInsertPageInFreeOrZeroedList(v4);
+        MiInsertPageInFreeOrZeroedList(v4, 2);
         return;
       }
       if ( (v5 & 1) != 0 )
@@ -470,7 +470,7 @@ LABEL_81:
     v47 = *v13;
     if ( (unsigned __int64)*v13 >= 0x10 )
     {
-      MiWakeModifiedPageWriter(v6, -1LL);
+      MiWakeModifiedPageWriter((__int64)v6, -1LL);
     }
     if ( (unsigned __int64)(*((_QWORD *)v6 + 2424) - v47) >= 0x10 )
     {
@@ -601,14 +601,14 @@ LABEL_35:
       _InterlockedAnd64((volatile signed __int64 *)(v66 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
     v29 = v53;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd((volatile signed __int32 *)v53 + 8, 0xBFFFFFFF);
       _InterlockedDecrement((volatile signed __int32 *)v29 + 8);
     }
     else
     {
-      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v53 + 4, retaddr);
+      ExpReleaseSpinLockSharedFromDpcLevelInstrumented((volatile signed __int32 *)v53 + 8, retaddr);
     }
   }
   else if ( v28 >= 0 )

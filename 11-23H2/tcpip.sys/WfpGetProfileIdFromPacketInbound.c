@@ -17,7 +17,7 @@
  *     RtlAcquireReadLockAtDpcLevel
  */
 
-__int64 __fastcall WfpGetProfileIdFromPacketInbound(int **a1, __int64 a2, __int64 a3)
+__int64 __fastcall WfpGetProfileIdFromPacketInbound(int **a1, __int64 a2, NET_BUFFER_LIST *a3)
 {
   int v3; // r12d
   unsigned int v4; // ebx
@@ -34,7 +34,7 @@ __int64 __fastcall WfpGetProfileIdFromPacketInbound(int **a1, __int64 a2, __int6
   KIRQL v15; // r13
   volatile signed __int32 *j; // rcx
 
-  v3 = *(_DWORD *)(a3 + 272);
+  v3 = (int)a3->NetBufferListInfo[16];
   v4 = 0;
   v5 = 0;
   v6 = 0;

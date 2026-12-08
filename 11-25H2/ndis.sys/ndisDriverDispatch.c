@@ -12,7 +12,7 @@
 
 __int64 __fastcall ndisDriverDispatch(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rsi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rsi
   unsigned int v4; // edi
   unsigned __int8 MajorFunction; // al
   unsigned int IrpHandler; // eax

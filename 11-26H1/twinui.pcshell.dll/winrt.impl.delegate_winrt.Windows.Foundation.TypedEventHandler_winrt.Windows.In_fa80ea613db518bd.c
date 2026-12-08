@@ -40,7 +40,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
     if ( v10 == 2 )
     {
       winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-        (__int64 *)(a1 + 16),
+        (struct IUnknown *)(a1 + 16),
         v6);
     }
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);

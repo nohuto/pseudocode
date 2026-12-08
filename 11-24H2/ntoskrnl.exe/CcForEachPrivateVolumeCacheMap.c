@@ -14,52 +14,52 @@
  *     KeReleaseInStackQueuedSpinLock
  */
 
-char __fastcall CcForEachPrivateVolumeCacheMap(__int64 a1)
+char __fastcall CcForEachPrivateVolumeCacheMap(__int64 a1, __int64 a2, __int64 a3)
 {
-  KSPIN_LOCK *v1; // r15
-  char v3; // di
+  KSPIN_LOCK *v3; // r15
+  char v5; // di
   _QWORD *i; // rbx
-  _QWORD *v5; // rsi
-  int v6; // eax
-  _QWORD *v7; // r12
-  __int64 v9; // rdx
-  _QWORD *v10; // rax
+  _QWORD *v7; // rsi
+  int v8; // eax
+  _QWORD *v9; // r12
   __int64 v11; // rdx
   _QWORD *v12; // rax
+  __int64 v13; // rdx
+  _QWORD *v14; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
-  v1 = (KSPIN_LOCK *)(a1 + 768);
+  v3 = (KSPIN_LOCK *)(a1 + 768);
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v3 = 0;
+  v5 = 0;
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 768), &LockHandle);
-  for ( i = *(_QWORD **)(a1 + 32); i != (_QWORD *)(a1 + 32); i = v7 )
+  for ( i = *(_QWORD **)(a1 + 32); i != (_QWORD *)(a1 + 32); i = v9 )
   {
-    v5 = i - 72;
+    v7 = i - 72;
     ++*((_DWORD *)i - 143);
     KeReleaseInStackQueuedSpinLock(&LockHandle);
-    v3 = guard_dispatch_icall_no_overrides(a1);
-    KeAcquireInStackQueuedSpinLock(v1, &LockHandle);
-    v6 = CcDecrementPrivateVolumeUseCount((__int64)(i - 72));
-    v7 = (_QWORD *)*i;
-    if ( !v6 )
+    v5 = guard_dispatch_icall_no_overrides(a1);
+    KeAcquireInStackQueuedSpinLock(v3, &LockHandle);
+    v8 = CcDecrementPrivateVolumeUseCount((__int64)(i - 72));
+    v9 = (_QWORD *)*i;
+    if ( !v8 )
     {
-      v9 = v5[74];
-      if ( *(_QWORD **)(v9 + 8) != v5 + 74
-        || (v10 = (_QWORD *)v5[75], (_QWORD *)*v10 != v5 + 74)
-        || (*v10 = v9, *(_QWORD *)(v9 + 8) = v10, v11 = *i, *(_QWORD **)(*i + 8LL) != i)
-        || (v12 = (_QWORD *)i[1], (_QWORD *)*v12 != i) )
+      v11 = v7[74];
+      if ( *(_QWORD **)(v11 + 8) != v7 + 74
+        || (v12 = (_QWORD *)v7[75], (_QWORD *)*v12 != v7 + 74)
+        || (*v12 = v11, *(_QWORD *)(v11 + 8) = v12, v13 = *i, *(_QWORD **)(*i + 8LL) != i)
+        || (v14 = (_QWORD *)i[1], (_QWORD *)*v14 != i) )
       {
         __fastfail(3u);
       }
-      *v12 = v11;
-      *(_QWORD *)(v11 + 8) = v12;
+      *v14 = v13;
+      *(_QWORD *)(v13 + 8) = v14;
       CcPostPVCMForDeleteToPartition((__int64)(i - 72), 1, 0);
     }
-    if ( !v3 )
+    if ( !v5 )
     {
       break;
     }
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
-  return v3;
+  return v5;
 }

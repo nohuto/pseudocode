@@ -31,14 +31,14 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
   struct IApplicationView *v12; // rdx
   BOOL v13; // edi
   int (__fastcall *v14)(struct IApplicationView *, GUID *, __int64 *); // rbx
-  int (__fastcall *v15)(struct IApplicationView *, struct IUnknown *); // rbx
-  HRESULT (__cdecl *v16)(IUnknown *, const IID *const, void **); // rbx
+  int (__fastcall *v15)(struct IApplicationView *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v16)(struct IApplicationView *, GUID *, struct Windows::Foundation::Collections::IPropertySet **); // rbx
   int TargetPresenterKind; // eax
   bool *v18; // r9
   unsigned int v19; // ebx
   __int64 v20; // rdx
   ViewModePreferencesHelpers *v22; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v23; // [rsp+28h] [rbp-28h] BYREF
+  struct IUnknown v23; // [rsp+28h] [rbp-28h] BYREF
   __int64 v24; // [rsp+30h] [rbp-20h] BYREF
   __int64 v25; // [rsp+38h] [rbp-18h]
   __int64 v26; // [rsp+40h] [rbp-10h]
@@ -46,7 +46,7 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
   struct IUnknown v28; // [rsp+88h] [rbp+38h] BYREF
   int v29; // [rsp+98h] [rbp+48h] BYREF
 
-  v23 = 0LL;
+  v23.lpVtbl = 0LL;
   v6 = **a2;
   v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v23);
   if ( v6((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v7) < 0
@@ -68,7 +68,7 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
   if ( ((__int64)v28.lpVtbl & 0x10) != 0 || (unsigned int)IsGamingFullScreenExperienceActive(v11) )
   {
 LABEL_29:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v23);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
     return 0LL;
   }
   else
@@ -104,9 +104,11 @@ LABEL_29:
       if ( !v13 )
       {
         v28.lpVtbl = 0LL;
-        v15 = (int (__fastcall *)(struct IApplicationView *, struct IUnknown *))(*a2)[33];
+        v15 = (*a2)[33];
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
-        if ( v15((struct IApplicationView *)a2, &v28) >= 0 )
+        if ( ((int (__fastcall *)(int (__fastcall ***)(struct IApplicationView *, GUID *, __int64 *), struct IUnknown *))v15)(
+               a2,
+               &v28) >= 0 )
         {
           LOBYTE(v13) = (*((unsigned int (__fastcall **)(IUnknownVtbl *))v28.lpVtbl->QueryInterface + 3))(v28.lpVtbl) == 4;
         }
@@ -116,12 +118,9 @@ LABEL_29:
     if ( a3 && !v13 )
     {
       v22 = 0LL;
-      v16 = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))**a3;
+      v16 = **a3;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-      TargetPresenterKind = ((__int64 (__fastcall *)(_QWORD, GUID *, ViewModePreferencesHelpers **))v16)(
-                              a3,
-                              &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c,
-                              &v22);
+      TargetPresenterKind = v16((struct IApplicationView *)a3, &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c, &v22);
       v19 = TargetPresenterKind;
       if ( TargetPresenterKind < 0 )
       {
@@ -133,7 +132,7 @@ LABEL_22:
           (__int64)"pcshell\\twinui\\fullscreen\\lib\\fullscreenpositioner.cpp",
           (const char *)(unsigned int)TargetPresenterKind);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v23);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
         return v19;
       }
       v29 = 0;
@@ -152,7 +151,7 @@ LABEL_22:
       v13 = LOBYTE(v28.lpVtbl) && v29 == 2;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v23);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
     return v13;
   }
 }

@@ -97,7 +97,7 @@ __int64 __fastcall RunDlgProc(HWND a1, int a2, HDC a3, HWND a4)
           DlgItem = GetDlgItem(a1, 12298);
           if ( DlgItem )
           {
-            RemoveWindowSubclass(DlgItem, RunDlgComboBoxSubclassProc, 0LL);
+            RemoveWindowSubclass(DlgItem, (SUBCLASSPROC)RunDlgComboBoxSubclassProc, 0LL);
             *(_DWORD *)(v9 + 64) &= ~0x40u;
           }
         }

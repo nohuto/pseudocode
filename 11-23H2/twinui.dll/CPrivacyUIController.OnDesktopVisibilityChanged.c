@@ -15,11 +15,11 @@ __int64 __fastcall CPrivacyUIController::OnDesktopVisibilityChanged(
   unsigned int v5; // ecx
   __int128 v7; // [rsp+20h] [rbp-18h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x31u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, a3);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x31u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, a3);
   }
   v5 = 0;
   if ( a3 )

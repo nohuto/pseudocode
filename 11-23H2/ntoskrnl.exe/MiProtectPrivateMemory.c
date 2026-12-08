@@ -65,8 +65,8 @@ __int64 __fastcall MiProtectPrivateMemory(
   ULONG_PTR v28; // rax
   ULONG_PTR v29; // rdi
   unsigned __int64 v30; // r15
-  __int64 v31; // rcx
-  int updated; // eax
+  ULONG_PTR v31; // rcx
+  unsigned int updated; // eax
   __int64 v33; // rax
   __int64 result; // rax
   ULONG_PTR v35; // rax
@@ -78,10 +78,10 @@ __int64 __fastcall MiProtectPrivateMemory(
   __int64 v41; // rcx
   int ProtoPrivate; // eax
   __int64 v43; // rax
-  unsigned __int8 v44; // [rsp+40h] [rbp-C0h]
+  char v44; // [rsp+40h] [rbp-C0h]
   int v46; // [rsp+48h] [rbp-B8h]
   __int64 v47; // [rsp+50h] [rbp-B0h]
-  __int64 v49; // [rsp+60h] [rbp-A0h]
+  _KPROCESS *v49; // [rsp+60h] [rbp-A0h]
   __int16 v50; // [rsp+68h] [rbp-98h] BYREF
   int v51; // [rsp+6Ch] [rbp-94h] BYREF
   BOOL v52; // [rsp+70h] [rbp-90h]
@@ -117,7 +117,7 @@ __int64 __fastcall MiProtectPrivateMemory(
   v68 = 0LL;
   v56 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v49 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
+  v49 = (_KPROCESS *)((char *)Process + 1664);
   v11 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v12 = 3;
   v13 = ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -146,17 +146,17 @@ __int64 __fastcall MiProtectPrivateMemory(
   }
   v46 = 0;
   v60 = (v14 >> 12) & 0x7F;
-  v44 = MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  v44 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1664));
   if ( MiComputePageCommitment(a2, a3, a1, v44, 0, &v56, 0LL) != ((__int64)(v13 - v11) >> 3) + 1 )
   {
-    MiUnlockWorkingSetShared(v49, v44);
+    MiUnlockWorkingSetShared((__int64)v49, v44);
     return 3221225517LL;
   }
   v18 = v56;
   v58 = v56;
   if ( v56 )
   {
-    MiUnlockWorkingSetShared(v49, v44);
+    MiUnlockWorkingSetShared((__int64)v49, v44);
     result = MiChargeFullProcessCommitment((ULONG_PTR)Process, v18);
     if ( (int)result < 0 )
     {
@@ -200,8 +200,8 @@ __int64 __fastcall MiProtectPrivateMemory(
       v26 = v51;
       goto LABEL_13;
     }
-    MiUnlockPageTableInternal(v49, v21);
-    MiUnlockWorkingSetShared(v49, v44);
+    MiUnlockPageTableInternal((__int64)v49, v21);
+    MiUnlockWorkingSetShared((__int64)v49, v44);
     MiFaultInPagedPool(v23);
     MiLockWorkingSetShared(v49);
     v19 = v44;
@@ -217,7 +217,7 @@ LABEL_13:
       v46 = 0;
       if ( v21 )
       {
-        MiFlushTbList(&v63);
+        MiFlushTbList((__int64)&v63);
       }
       if ( v8 )
       {
@@ -227,11 +227,11 @@ LABEL_13:
       }
       if ( v21 )
       {
-        MiUnlockPageTableInternal(v49, v21);
+        MiUnlockPageTableInternal((__int64)v49, v21);
       }
-      if ( MiWorkingSetIsContended(v49) || KeShouldYieldProcessor() )
+      if ( MiWorkingSetIsContended((__int64)v49) || KeShouldYieldProcessor() )
       {
-        MiUnlockWorkingSetShared(v49, v44);
+        MiUnlockWorkingSetShared((__int64)v49, v44);
         MiLockWorkingSetShared(v49);
       }
       v21 = ((v20 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -257,7 +257,7 @@ LABEL_13:
       }
       if ( *(__int64 *)(48 * v30 - 0x220000000000LL + 40) < 0 )
       {
-        MiFlushTbList(&v63);
+        MiFlushTbList((__int64)&v63);
         v8 = v47;
         if ( v47 )
         {
@@ -265,7 +265,7 @@ LABEL_13:
           v8 = 0LL;
           v47 = 0LL;
         }
-        ProtoPrivate = MiMakeProtoPrivate(v49, v44, v20);
+        ProtoPrivate = MiMakeProtoPrivate((__int64)v49, v44, v20);
         if ( ProtoPrivate )
         {
           if ( ProtoPrivate == 1 )
@@ -312,7 +312,7 @@ LABEL_22:
     {
       if ( (v28 & 0x400) != 0 )
       {
-        MiFlushTbList(&v63);
+        MiFlushTbList((__int64)&v63);
         v8 = v47;
         if ( v47 )
         {
@@ -392,16 +392,16 @@ LABEL_22:
 LABEL_24:
     v8 = v47;
   }
-  MiFlushTbList(&v63);
+  MiFlushTbList((__int64)&v63);
   if ( v8 )
   {
     MiFlushGraphicsPtes(v8, ((__int64)(v53 - v8) >> 3) + 1);
   }
   if ( v21 )
   {
-    MiUnlockPageTableInternal(v49, v21);
+    MiUnlockPageTableInternal((__int64)v49, v21);
   }
-  MiUnlockWorkingSetShared(v49, v44);
+  MiUnlockWorkingSetShared((__int64)v49, v44);
   if ( v58 )
   {
     MiReturnFullProcessCommitment((ULONG_PTR)Process, v58);

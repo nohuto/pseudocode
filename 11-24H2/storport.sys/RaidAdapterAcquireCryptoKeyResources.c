@@ -161,7 +161,7 @@ LABEL_21:
       *(_QWORD *)(*(_QWORD *)(a2 + 792) + 16LL) = v18;
       ExpInterlockedPushEntrySList((PSLIST_HEADER)(v16 + 48), (PSLIST_ENTRY)(a2 + 32));
       _InterlockedIncrement((volatile signed __int32 *)(v16 + 40));
-      IoQueueWorkItemEx(WorkItem, RaidAdapterProgramCryptoKeyRoutine, CriticalWorkQueue, v15);
+      IoQueueWorkItemEx(WorkItem, (PIO_WORKITEM_ROUTINE_EX)RaidAdapterProgramCryptoKeyRoutine, CriticalWorkQueue, v15);
       goto LABEL_25;
     }
     AdapterCryptoEngineExtension = -1073741670;

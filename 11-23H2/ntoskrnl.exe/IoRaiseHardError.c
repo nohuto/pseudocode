@@ -83,7 +83,7 @@ LABEL_32:
     {
       KeInitializeApc(
         (__int64)Pool2,
-        (__int64)Thread,
+        Thread,
         Irp->ApcEnvironment,
         (__int64)SC_ENV::Free,
         (__int64)IopAbortRequest,

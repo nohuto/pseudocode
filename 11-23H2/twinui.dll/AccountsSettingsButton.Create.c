@@ -44,11 +44,11 @@ __int64 __fastcall AccountsSettingsButton::Create(
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
       (__int64)&g_spszError,
-      &_ImageBase,
+      (HINSTANCE)&_ImageBase,
       11407LL);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
       (__int64)&g_spszConnect,
-      &_ImageBase,
+      (HINSTANCE)&_ImageBase,
       11409LL);
     g_bResLoaded = 1;
   }

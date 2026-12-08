@@ -22,7 +22,7 @@ __int64 __fastcall CmGetDeviceCompoundFilters(
 {
   unsigned int v8; // ebx
   const DEVPROPKEY *v13; // r14
-  HANDLE v14; // rdx
+  void *v14; // rdx
   __int64 v15; // rcx
   int v16; // eax
   unsigned int *v17; // r12
@@ -102,16 +102,7 @@ LABEL_27:
       goto LABEL_27;
     }
   }
-  DeviceMappedPropertyFromRegProp = CmGetDeviceMappedPropertyFromRegProp(
-                                      a1,
-                                      a2,
-                                      v23,
-                                      (__int64)v13,
-                                      a5,
-                                      (GUID *)a6,
-                                      v18,
-                                      v17,
-                                      0);
+  DeviceMappedPropertyFromRegProp = CmGetDeviceMappedPropertyFromRegProp(a1, a2, v23, v13, a5, (GUID *)a6, v18, v17, 0);
   if ( DeviceMappedPropertyFromRegProp < 0 )
   {
     v8 = DeviceMappedPropertyFromRegProp;

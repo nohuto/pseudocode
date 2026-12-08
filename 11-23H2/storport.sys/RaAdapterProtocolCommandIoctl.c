@@ -26,7 +26,7 @@ LABEL_8:
     a2->IoStatus.Information = 0LL;
     return RaidCompleteRequestEx(a2, 0, ProtocolCommandEffects);
   }
-  ProtocolCommandEffects = RaValidateProtocolCommandIoctl(a1, (__int64)a2);
+  ProtocolCommandEffects = RaValidateProtocolCommandIoctl(a1, a2);
   if ( ProtocolCommandEffects < 0 )
   {
     goto LABEL_8;

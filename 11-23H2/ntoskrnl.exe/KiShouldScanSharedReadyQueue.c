@@ -8,18 +8,18 @@
  *     <none>
  */
 
-bool __fastcall KiShouldScanSharedReadyQueue(__int64 a1)
+bool __fastcall KiShouldScanSharedReadyQueue(struct _KPRCB *a1)
 {
   bool result; // al
 
   result = 0;
-  if ( *(_DWORD *)(a1 + 34896) )
+  if ( a1->SharedQueueScanOwner )
   {
     return 1;
   }
-  if ( (*(_BYTE *)(a1 + 35) & 8) != 0 )
+  if ( (a1->IdleState & 8) != 0 )
   {
-    return *(_QWORD *)(a1 + 34880) != 0LL;
+    return a1->SharedReadyQueueMask != 0;
   }
   return result;
 }

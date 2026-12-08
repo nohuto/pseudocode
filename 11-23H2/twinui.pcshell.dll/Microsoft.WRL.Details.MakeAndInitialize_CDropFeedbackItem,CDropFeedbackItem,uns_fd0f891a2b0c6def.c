@@ -26,26 +26,26 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDropFeedbackItem,
   int v14; // edi
   CDropFeedbackItem *v15; // rax
   __int64 v16; // r9
-  __int64 v17; // rbx
-  __int64 v19; // [rsp+60h] [rbp+8h] BYREF
+  ULONGLONG Ptr; // rbx
+  _EVENT_DATA_DESCRIPTOR v19; // [rsp+60h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v13 = (CDropFeedbackItem *)operator new(256LL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v13 )
   {
     v15 = CDropFeedbackItem::CDropFeedbackItem(v13);
-    v19 = 0LL;
-    Microsoft::WRL::ComPtr<CDropFeedbackItem>::Attach(&v19, (__int64)v15);
+    v19.Ptr = 0LL;
+    Microsoft::WRL::ComPtr<CDropFeedbackItem>::Attach((__int64 *)&v19, (__int64)v15);
     v16 = *a4;
-    v17 = v19;
-    v14 = CDropFeedbackItem::RuntimeClassInitialize(v19, *a2, *a3, v16, *a5, *a6, *a7, *a8, *a9);
+    Ptr = v19.Ptr;
+    v14 = CDropFeedbackItem::RuntimeClassInitialize(v19.Ptr, *a2, *a3, v16, *a5, *a6, *a7, *a8, *a9);
     if ( v14 >= 0 )
     {
       Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v19);
       v14 = 0;
-      *a1 = v17;
+      *a1 = Ptr;
     }
-    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v19);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v19);
   }
   else
   {

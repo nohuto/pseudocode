@@ -64,7 +64,7 @@ void __fastcall TxfUndoRenameStream(__int64 a1, __int64 a2, __int64 a3, CLFS_LSN
   __int64 v25; // rcx
   CLFS_LSN *v26; // r15
   CLFS_LSN *v27; // r14
-  ULONGLONG v28; // rax
+  ULONGLONG Internal; // rax
   __int64 v29; // r12
   CLFS_LSN *v30; // r12
   char v31; // al
@@ -98,11 +98,11 @@ void __fastcall TxfUndoRenameStream(__int64 a1, __int64 a2, __int64 a3, CLFS_LSN
   __int64 v59; // [rsp+88h] [rbp-1A0h]
   CLFS_LSN plsn1; // [rsp+90h] [rbp-198h] BYREF
   unsigned int v61; // [rsp+98h] [rbp-190h]
-  ULONGLONG Internal; // [rsp+A0h] [rbp-188h] BYREF
+  CLFS_LSN v62; // [rsp+A0h] [rbp-188h] BYREF
   int v63[2]; // [rsp+A8h] [rbp-180h] BYREF
   const CLFS_LSN *v64; // [rsp+B0h] [rbp-178h]
   CLFS_LSN *v65; // [rsp+B8h] [rbp-170h]
-  __int64 v66; // [rsp+C0h] [rbp-168h] BYREF
+  PFILE_OBJECT v66; // [rsp+C0h] [rbp-168h] BYREF
   __int64 v67; // [rsp+C8h] [rbp-160h] BYREF
   CLFS_LSN *plsn2; // [rsp+D0h] [rbp-158h]
   __int64 v69[2]; // [rsp+D8h] [rbp-150h] BYREF
@@ -122,7 +122,7 @@ void __fastcall TxfUndoRenameStream(__int64 a1, __int64 a2, __int64 a3, CLFS_LSN
   plsn2 = a5;
   v9 = 0;
   plsn1.Internal = 0LL;
-  Internal = 0LL;
+  v62.Internal = 0LL;
   v71 = 0LL;
   v66 = 0LL;
   v70 = 0LL;
@@ -305,7 +305,7 @@ LABEL_50:
           0,
           0LL);
       }
-      Internal = v32[37].Internal;
+      v62.Internal = v32[37].Internal;
       goto LABEL_79;
     }
     v27 = plsn2;
@@ -313,9 +313,9 @@ LABEL_50:
     {
       if ( TxfShouldProcessRedoCancelBasedOnLsn(v25, v24, &plsn1, v65, plsn2) )
       {
-        v28 = v27->Internal;
+        Internal = v27->Internal;
 LABEL_72:
-        Internal = v28;
+        v62.Internal = Internal;
         v29 = v59;
 LABEL_79:
         v31 = 1;
@@ -444,14 +444,14 @@ LABEL_80:
           Timeout,
           0,
           (*(_DWORD *)(v19 + 4) & 0x100000) == 0,
-          &Internal,
-          &Internal,
+          &v62,
+          &v62,
           0LL,
           0LL,
           0LL,
           0LL);
         NtfsCommitCurrentTransaction(a1);
-        NtfsUpdateFileTimestampsForModification(v66, v19, v69[0]);
+        NtfsUpdateFileTimestampsForModification((__int64)v66, v19, v69[0]);
         if ( v57 )
         {
           NtfsUpdateDefaultDataScb(v23, (__int64)v36);
@@ -581,7 +581,7 @@ LABEL_140:
       v30 = v65;
       if ( ClfsLsnLess(&plsn1, v65) )
       {
-        v28 = v30->Internal;
+        Internal = v30->Internal;
         goto LABEL_72;
       }
     }

@@ -11,35 +11,35 @@
 
 __int64 __fastcall ACPIBusIrpDeviceUsageNotification(PDEVICE_OBJECT PhysicalDeviceObject, _IRP *a2)
 {
-  __int64 CurrentStackLocation; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
   int v5; // esi
   __int64 DeviceExtension; // rax
   __int64 v7; // rbx
   __int64 v8; // rax
   _DEVICE_OBJECT *v9; // rcx
-  char v10; // al
+  unsigned __int8 Lock; // al
   __int64 v11; // rcx
   char *IrpText; // rax
   const char *v13; // r8
   const char *v14; // r10
   char v15; // r11
 
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = 0;
   DeviceExtension = ACPIInternalGetDeviceExtension((ULONG_PTR)PhysicalDeviceObject);
   v7 = DeviceExtension;
-  if ( *(_DWORD *)(CurrentStackLocation + 16) == 5 )
+  if ( CurrentStackLocation->Parameters.Create.Options == 5 )
   {
-    if ( !*(_BYTE *)(CurrentStackLocation + 8) && (*(_DWORD *)(DeviceExtension + 1008) & 0x40000) != 0 )
+    if ( !CurrentStackLocation->Parameters.SetLock.Lock && (*(_DWORD *)(DeviceExtension + 1008) & 0x40000) != 0 )
     {
       v5 = -1073741811;
       goto LABEL_26;
     }
 LABEL_9:
-    v10 = *(_BYTE *)(CurrentStackLocation + 8);
-    if ( *(_DWORD *)(CurrentStackLocation + 16) == 2 )
+    Lock = CurrentStackLocation->Parameters.SetLock.Lock;
+    if ( CurrentStackLocation->Parameters.Create.Options == 2 )
     {
-      if ( v10 )
+      if ( Lock )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v7 + 736));
       }
@@ -48,9 +48,9 @@ LABEL_9:
         _InterlockedDecrement((volatile signed __int32 *)(v7 + 736));
       }
     }
-    if ( *(_DWORD *)(CurrentStackLocation + 16) == 1 )
+    if ( CurrentStackLocation->Parameters.Create.Options == 1 )
     {
-      if ( *(_BYTE *)(CurrentStackLocation + 8) )
+      if ( CurrentStackLocation->Parameters.SetLock.Lock )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v7 + 740));
       }
@@ -59,9 +59,9 @@ LABEL_9:
         _InterlockedDecrement((volatile signed __int32 *)(v7 + 740));
       }
     }
-    if ( *(_DWORD *)(CurrentStackLocation + 16) == 3 )
+    if ( CurrentStackLocation->Parameters.Create.Options == 3 )
     {
-      if ( *(_BYTE *)(CurrentStackLocation + 8) )
+      if ( CurrentStackLocation->Parameters.SetLock.Lock )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v7 + 744));
       }
@@ -70,11 +70,11 @@ LABEL_9:
         _InterlockedDecrement((volatile signed __int32 *)(v7 + 744));
       }
     }
-    if ( *(_DWORD *)(CurrentStackLocation + 16) == 5 )
+    if ( CurrentStackLocation->Parameters.Create.Options == 5 )
     {
-      *(_QWORD *)(v7 + 1008) = (*(_BYTE *)(CurrentStackLocation + 8) != 0 ? 0x40000 : 0) | *(_QWORD *)(v7 + 1008) & 0xFFFFFFFFFFFBFFFFuLL;
+      *(_QWORD *)(v7 + 1008) = (CurrentStackLocation->Parameters.SetLock.Lock != 0 ? 0x40000 : 0) | *(_QWORD *)(v7 + 1008) & 0xFFFFFFFFFFFBFFFFuLL;
     }
-    else if ( v10 )
+    else if ( Lock )
     {
       PhysicalDeviceObject->Flags &= ~0x2000u;
     }
@@ -92,7 +92,7 @@ LABEL_9:
     v5 = -1073741810;
     goto LABEL_26;
   }
-  v5 = ACPIInternalSendSynchronousIrp(v9, CurrentStackLocation, 0LL);
+  v5 = ACPIInternalSendSynchronousIrp(v9, (__int64)CurrentStackLocation, 0LL);
   if ( v5 >= 0 )
   {
     goto LABEL_9;

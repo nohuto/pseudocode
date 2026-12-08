@@ -133,7 +133,7 @@ LABEL_36:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v43);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v43);
     }
     while ( *(__int64 *)(v11 + 24) < 0 );
   }

@@ -46,7 +46,7 @@ __int64 __fastcall lambda_b12080af8133a25cd0cd7e0e61bad801_::operator()(_QWORD *
     *(_BYTE *)(v4 + 272) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>>(&v13);
     v12 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*a1 + 152LL), &v12);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(*a1 + 152LL), &v12);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
     v5 = *(_QWORD *)(a1[1] + 56LL);
     v14 = (volatile signed __int32 *)v5;

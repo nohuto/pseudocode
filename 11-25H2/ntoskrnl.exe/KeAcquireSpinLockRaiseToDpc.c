@@ -520,11 +520,11 @@ KIRQL __stdcall KeAcquireSpinLockRaiseToDpc(PKSPIN_LOCK SpinLock)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)SpinLock, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)SpinLock);
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)SpinLock);
     }
   }
   else

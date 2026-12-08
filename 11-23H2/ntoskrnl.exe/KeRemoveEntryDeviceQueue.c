@@ -43,7 +43,7 @@ BOOLEAN __stdcall KeRemoveEntryDeviceQueue(PKDEVICE_QUEUE DeviceQueue, PKDEVICE_
       DeviceQueue->1 = v7;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v15);
+  KxReleaseQueuedSpinLock(&v15);
   OldIrql = v15.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

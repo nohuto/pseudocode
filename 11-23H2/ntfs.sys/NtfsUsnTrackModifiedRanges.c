@@ -116,14 +116,7 @@ __int64 __fastcall NtfsUsnTrackModifiedRanges(__int64 a1, _IRP *a2)
   v55 = 0LL;
   v56 = 0LL;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)v44,
-    &v46,
-    (__int64)v66,
-    (__int64)&v51,
-    1);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)v44, &v46, (__int64)v66, (__int64)&v51, 1);
   v46 = 0LL;
   if ( v51 && _bittest16((const signed __int16 *)(v51 + 104), 9u)
     || !a2->RequestorMode && CurrentStackLocation->MinorFunction == 4 )

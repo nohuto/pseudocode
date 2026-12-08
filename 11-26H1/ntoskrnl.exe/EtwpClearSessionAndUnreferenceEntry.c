@@ -60,10 +60,10 @@ __int64 __fastcall EtwpClearSessionAndUnreferenceEntry(int a1, __int64 a2, char 
   int v39; // r13d
   unsigned int v40; // esi
   __int64 v41; // r8
-  signed __int64 *v42; // rsi
-  signed __int64 v43; // rax
+  struct _LIST_ENTRY *v42; // rsi
+  signed __int64 Flink; // rax
   signed __int64 v44; // r8
-  signed __int64 v45; // rtt
+  struct _LIST_ENTRY *v45; // rtt
   unsigned __int8 v46; // al
   char *Pool2; // rax
   int v49; // [rsp+24h] [rbp-DCh]
@@ -229,15 +229,17 @@ LABEL_43:
       if ( v28 )
       {
         *(_QWORD *)(*(_QWORD *)(v31 + 32) + 672LL) = 0LL;
-        v42 = (signed __int64 *)(*(_QWORD *)(v31 + 32) + 664LL);
+        v42 = (struct _LIST_ENTRY *)(*(_QWORD *)(v31 + 32) + 664LL);
         _m_prefetchw(v42);
-        v43 = *v42;
-        v44 = *v42 - 16;
-        if ( (unsigned __int64)*v42 >> 4 <= 1 )
+        Flink = (signed __int64)v42->Flink;
+        v44 = (signed __int64)&v42->Flink[-1];
+        if ( (unsigned __int64)v42->Flink >> 4 <= 1 )
         {
           v44 = 0LL;
         }
-        if ( (v43 & 2) != 0 || (v45 = *v42, v45 != _InterlockedCompareExchange64(v42, v44, v43)) )
+        if ( (Flink & 2) != 0
+          || (v45 = v42->Flink,
+              v45 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v42, v44, Flink)) )
         {
           ExfReleasePushLock(v42);
         }
@@ -304,7 +306,7 @@ LABEL_13:
     || (v17 = *(_QWORD *)(a2 + 664),
         v17 != _InterlockedCompareExchange64((volatile signed __int64 *)(a2 + 664), v16, v15)) )
   {
-    ExfReleasePushLock((_QWORD *)(a2 + 664));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a2 + 664));
   }
   KeAbPostRelease(a2 + 664);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

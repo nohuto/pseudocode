@@ -13,15 +13,15 @@ int *__fastcall wil::vector_range_nothrow<Windows::Foundation::Collections::IVec
 {
   int *result; // rax
   __int64 v5; // rsi
-  __int64 (__fastcall *v6)(__int64, _QWORD, __int64); // rdi
+  __int64 (__fastcall *v6)(__int64, _QWORD, __int64 *); // rdi
 
   result = (int *)a1[2];
   if ( *result >= 0 && a2 < *((_DWORD *)a1 + 2) )
   {
     v5 = *a1;
-    v6 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)*a1 + 48LL);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(a1 + 4);
-    result = (int *)v6(v5, a2, (__int64)(a1 + 4));
+    v6 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)*a1 + 48LL);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)a1 + 4);
+    result = (int *)v6(v5, a2, a1 + 4);
     *(_DWORD *)a1[2] = (_DWORD)result;
   }
   return result;

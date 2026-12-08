@@ -14,9 +14,8 @@
 __int64 __fastcall RtlpHpTryAcquireQueuedLockExclusive(LONG *BugCheckParameter2, int a2, __int64 a3)
 {
   unsigned __int8 CurrentIrql; // di
-  __int64 v6; // rdx
   struct _KTHREAD *CurrentThread; // rax
-  __int64 *v9; // rax
+  __int64 *v8; // rax
 
   *(_QWORD *)(a3 + 8) = BugCheckParameter2;
   if ( a2 )
@@ -34,8 +33,7 @@ __int64 __fastcall RtlpHpTryAcquireQueuedLockExclusive(LONG *BugCheckParameter2,
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v6) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }
@@ -43,18 +41,18 @@ __int64 __fastcall RtlpHpTryAcquireQueuedLockExclusive(LONG *BugCheckParameter2,
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
+    v8 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     if ( !_interlockedbittestandset64(BugCheckParameter2, 0LL) )
     {
-      if ( v9 )
+      if ( v8 )
       {
-        *((_BYTE *)v9 + 10) = 1;
+        *((_BYTE *)v8 + 10) = 1;
       }
       return 1LL;
     }
-    if ( v9 )
+    if ( v8 )
     {
-      KeAbPostReleaseEx((ULONG_PTR)BugCheckParameter2, (ULONG_PTR)v9);
+      KeAbPostReleaseEx((ULONG_PTR)BugCheckParameter2, (ULONG_PTR)v8);
     }
     KeLeaveGuardedRegion();
   }

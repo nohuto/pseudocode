@@ -10,12 +10,12 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *a2)
+__int64 __fastcall RtlpUpcaseUnicodeStringPrivate(UNICODE_STRING *a1, unsigned __int16 *a2)
 {
   __int64 v4; // rsi
   unsigned __int16 *v5; // rdx
   unsigned int v6; // eax
-  PVOID Pool2; // rax
+  wchar_t *Pool2; // rax
   unsigned int v8; // eax
   unsigned int v9; // r11d
   __int64 v10; // r10
@@ -23,11 +23,11 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
 
   v4 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 150);
   v6 = *v5;
-  *(_WORD *)(a1 + 2) = v6;
+  a1->MaximumLength = v6;
   if ( (_WORD)v6 )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v6, 'grtS');
-    *(_QWORD *)(a1 + 8) = Pool2;
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v6, 'grtS');
+    a1->Buffer = Pool2;
     if ( !Pool2 )
     {
       return 3221225495LL;
@@ -37,13 +37,13 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
   else
   {
     v8 = 0;
-    *(_QWORD *)(a1 + 8) = 0LL;
+    a1->Buffer = 0LL;
   }
   v9 = *a2 >> 1;
   while ( v8 < v9 )
   {
-    v10 = 2LL * v8;
-    v11 = *(unsigned __int16 *)(v10 + *((_QWORD *)a2 + 1));
+    v10 = v8;
+    v11 = *(unsigned __int16 *)(v10 * 2 + *((_QWORD *)a2 + 1));
     if ( (unsigned int)v11 >= 0x61 )
     {
       if ( (unsigned int)v11 > 0x7A )
@@ -68,9 +68,9 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
         LOWORD(v11) = v11 - 32;
       }
     }
-    *(_WORD *)(v10 + *(_QWORD *)(a1 + 8)) = v11;
+    a1->Buffer[v10] = v11;
     ++v8;
   }
-  *(_WORD *)a1 = *a2;
+  a1->Length = *a2;
   return 0LL;
 }

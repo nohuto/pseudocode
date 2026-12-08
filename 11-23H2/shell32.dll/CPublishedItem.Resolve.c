@@ -66,7 +66,7 @@ __int64 __fastcall CPublishedItem::Resolve(CPublishedItem *this, HWND a2, int *a
         if ( !(*(unsigned int (__fastcall **)(void *))(*(_QWORD *)v15 + 32LL))(v15) )
         {
           v6 = 1;
-          ItemFromLink = CreateItemFromLink((__int64)v13, v9, (void **)&v18);
+          ItemFromLink = CreateItemFromLink(v13, v9, (void **)&v18);
           if ( ItemFromLink >= 0 )
           {
             ItemFromLink = GetRelatedItem<IIdentityName>(

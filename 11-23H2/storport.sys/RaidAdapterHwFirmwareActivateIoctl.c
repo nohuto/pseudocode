@@ -29,7 +29,7 @@ LABEL_5:
       a2->IoStatus.Information = 0LL;
       return RaidCompleteRequestEx(a2, 0, v5);
     }
-    RaBuildHwFirmwareActivateBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &P, (int *)&v7);
+    RaBuildHwFirmwareActivateBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, (int *)&v7);
     v2 = P;
     if ( !P )
     {

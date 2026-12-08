@@ -15,15 +15,15 @@
  *     KiSetSystemAffinityThread
  */
 
-__int64 __fastcall KeSetSystemMultipleGroupAffinityThread(__int64 a1, unsigned __int16 a2, __int64 a3)
+__int64 __fastcall KeSetSystemMultipleGroupAffinityThread(_GROUP_AFFINITY *a1, unsigned __int16 a2, __int64 a3)
 {
   __int64 v3; // r15
   unsigned __int16 *v6; // rax
-  __int64 v7; // rdx
+  unsigned __int64 Mask; // rdx
   unsigned __int16 v8; // cx
   unsigned int i; // r8d
-  __int64 *v10; // rdx
-  __int64 v11; // rax
+  _GROUP_AFFINITY *v10; // rdx
+  __int64 Group; // rax
   unsigned __int8 CurrentIrql; // bp
   struct _KPRCB *CurrentPrcb; // r13
   unsigned int v14; // esi
@@ -53,30 +53,30 @@ __int64 __fastcall KeSetSystemMultipleGroupAffinityThread(__int64 a1, unsigned _
     return (unsigned int)-1073741811;
   }
   v6 = *(unsigned __int16 **)(a3 + 24);
-  LODWORD(v7) = *v6;
-  if ( !(_WORD)v7 )
+  LODWORD(Mask) = *v6;
+  if ( !(_WORD)Mask )
   {
     return (unsigned int)-1073741811;
   }
   v8 = v6[1];
-  if ( (unsigned __int16)v7 > v8 || *((_DWORD *)v6 + 1) || v8 < (unsigned __int16)KeActiveProcessors )
+  if ( (unsigned __int16)Mask > v8 || *((_DWORD *)v6 + 1) || v8 < (unsigned __int16)KeActiveProcessors )
   {
     return (unsigned int)-1073741811;
   }
   for ( i = 0; i < (unsigned int)v3; ++i )
   {
-    v10 = (__int64 *)(a1 + 16LL * i);
-    if ( *((_WORD *)v10 + 5) | (unsigned __int16)(*((_WORD *)v10 + 6) | *((_WORD *)v10 + 7)) )
+    v10 = &a1[i];
+    if ( v10->Reserved[0] | (unsigned __int16)(v10->Reserved[1] | v10->Reserved[2]) )
     {
       return (unsigned int)-1073741811;
     }
-    v11 = *((unsigned __int16 *)v10 + 4);
-    if ( (unsigned __int16)v11 >= (unsigned __int16)KeActiveProcessors )
+    Group = v10->Group;
+    if ( (unsigned __int16)Group >= (unsigned __int16)KeActiveProcessors )
     {
       return (unsigned int)-1073741811;
     }
-    v7 = *v10;
-    if ( (*((_QWORD *)&KeActiveProcessors + v11 + 1) & v7) != v7 )
+    Mask = v10->Mask;
+    if ( (*((_QWORD *)&KeActiveProcessors + Group + 1) & Mask) != Mask )
     {
       return (unsigned int)-1073741811;
     }
@@ -85,8 +85,8 @@ __int64 __fastcall KeSetSystemMultipleGroupAffinityThread(__int64 a1, unsigned _
   __writecr8(2uLL);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v7) = 2;
-    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v7);
+    LOBYTE(Mask) = 2;
+    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, Mask);
   }
   CurrentPrcb = KeGetCurrentPrcb();
   v14 = 0;
@@ -143,7 +143,7 @@ __int64 __fastcall KeSetSystemMultipleGroupAffinityThread(__int64 a1, unsigned _
         goto LABEL_34;
       }
 LABEL_43:
-      KeFirstGroupAffinityEx(a3 + 8, *(unsigned __int16 **)(CurrentThread + 576));
+      KeFirstGroupAffinityEx((_GROUP_AFFINITY *)(a3 + 8), *(unsigned __int16 **)(CurrentThread + 576));
       *(_BYTE *)(a3 + 19) |= 2u;
       *(_BYTE *)(a3 + 18) = 2;
       goto LABEL_35;
@@ -161,8 +161,8 @@ LABEL_35:
       v21 = v3;
       do
       {
-        KeAddGroupAffinityEx(*(unsigned __int16 **)(a3 + 24), *(_WORD *)(a1 + 8), *(_QWORD *)a1);
-        a1 += 16LL;
+        KeAddGroupAffinityEx(*(unsigned __int16 **)(a3 + 24), a1->Group, a1->Mask);
+        ++a1;
         --v21;
       }
       while ( v21 );

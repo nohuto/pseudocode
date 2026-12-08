@@ -20,7 +20,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::GetBounds(CCompositionSurfaceBitma
   __int64 v8; // rax
   __int64 *v9; // rbx
   char v10; // si
-  _DWORD *v11; // r12
+  float *v11; // r12
   __int64 v12; // rax
   char v13; // al
   __int64 v14; // rcx
@@ -82,7 +82,7 @@ LABEL_18:
 LABEL_27:
     *(_QWORD *)a3 = 0LL;
     *(float *)(a3 + 8) = *a2;
-    *(_DWORD *)(a3 + 12) = *v11;
+    *(float *)(a3 + 12) = *v11;
     return 0LL;
   }
   if ( v10 )

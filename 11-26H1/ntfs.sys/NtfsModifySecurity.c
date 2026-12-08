@@ -37,12 +37,12 @@ __int64 __fastcall NtfsModifySecurity(
   ULONG v12; // r13d
   PVOID *QuadPart; // r12
   volatile signed __int32 *v14; // r13
-  int v15; // ebx
+  ULONG v15; // ebx
   __int16 *v16; // rax
   __int64 v17; // rcx
   PSECURITY_DESCRIPTOR ObjectsSecurityDescriptor; // [rsp+58h] [rbp-E0h] BYREF
-  int v20; // [rsp+60h] [rbp-D8h]
-  int v21; // [rsp+64h] [rbp-D4h]
+  ULONG v20; // [rsp+60h] [rbp-D8h]
+  ULONG v21; // [rsp+64h] [rbp-D4h]
   volatile signed __int32 *v22; // [rsp+68h] [rbp-D0h] BYREF
   PVOID *v23; // [rsp+70h] [rbp-C8h] BYREF
   ULONG LowPart; // [rsp+78h] [rbp-C0h]

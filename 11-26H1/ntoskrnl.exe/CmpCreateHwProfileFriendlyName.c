@@ -74,8 +74,7 @@ LABEL_9:
     }
 LABEL_10:
     RtlInitUnicodeString(&DestinationString, v9);
-    if ( KeGetBugMessageText(v8, (__int64)&SourceString)
-      && RtlAnsiStringToUnicodeString(&UnicodeString, &SourceString, 1u) >= 0 )
+    if ( KeGetBugMessageText(v8, &SourceString) && RtlAnsiStringToUnicodeString(&UnicodeString, &SourceString, 1u) >= 0 )
     {
       v10 = UnicodeString.Length;
       Buffer = UnicodeString.Buffer;

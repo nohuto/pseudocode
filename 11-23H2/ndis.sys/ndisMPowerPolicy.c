@@ -29,7 +29,7 @@ __int64 __fastcall ndisMPowerPolicy(
 {
   _NDIS_DEVICE_POWER_STATE MinMagicPacketWakeUp; // edi
   __int64 v6; // rsi
-  enum _DEVICE_POWER_STATE v10; // r15d
+  int v10; // r15d
   __int64 EnabledWoLPacketPatterns; // rcx
   unsigned __int16 v13; // r9
   const EVENT_DESCRIPTOR *v14; // rdx
@@ -47,7 +47,7 @@ __int64 __fastcall ndisMPowerPolicy(
   MinMagicPacketWakeUp = NdisDeviceStateUnspecified;
   v6 = a2;
   v22 = 0;
-  v10 = PowerDeviceD3;
+  v10 = 4;
   memset(v24, 0, sizeof(v24));
   EnabledWoLPacketPatterns = (__int64)&WPP_RECORDER_INITIALIZED;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
@@ -478,14 +478,14 @@ LABEL_94:
       EnabledWoLPacketPatterns = 4098LL;
       if ( (*((_DWORD *)&a1->DeviceCaps + 1) & 0x1002) == 0x1002 )
       {
-        v10 = PowerDeviceD2;
+        v10 = 3;
         goto LABEL_89;
       }
     }
     EnabledWoLPacketPatterns = 2049LL;
     if ( (*((_DWORD *)&a1->DeviceCaps + 1) & 0x801) == 0x801 )
     {
-      v10 = PowerDeviceD1;
+      v10 = 2;
       goto LABEL_89;
     }
   }
@@ -493,7 +493,7 @@ LABEL_94:
   {
     goto LABEL_94;
   }
-  v10 = PowerDeviceD0;
+  v10 = 1;
 LABEL_89:
   if ( v15 <= v10 )
   {

@@ -14,15 +14,15 @@
 
 void __fastcall GamingPosturePositioner::CancelViewFallbackTimer(GamingPosturePositioner *this)
 {
-  __int64 *v1; // rbx
+  RTL_SRWLOCK *v1; // rbx
   __int64 v2; // rcx
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = (__int64 *)((char *)this + 912);
+  v1 = (RTL_SRWLOCK *)((char *)this + 912);
   if ( *((_QWORD *)this + 114) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 114);
-    v3 = 0LL;
+    v3.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1, &v3);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
     GamingPosturePositionerTelemetryProvider::CanceledFallbackTimer(v2);

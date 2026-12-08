@@ -12,10 +12,10 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall PopulateSortedListFromIEnumAssocHandlers(__int64 a1, struct _DPA **a2)
+__int64 __fastcall PopulateSortedListFromIEnumAssocHandlers(IEnumAssocHandlers *a1, struct _DPA **a2)
 {
   unsigned int v4; // edi
-  HDPA v5; // rax
+  struct _DPA *v5; // rax
   int v6; // eax
   struct _DPA *v7; // rcx
   void *p; // [rsp+30h] [rbp-18h] BYREF
@@ -32,7 +32,7 @@ __int64 __fastcall PopulateSortedListFromIEnumAssocHandlers(__int64 a1, struct _
       p = 0LL;
       while ( 1 )
       {
-        v6 = (*(__int64 (__fastcall **)(__int64, __int64, void **))(*(_QWORD *)a1 + 24LL))(a1, 1LL, &p);
+        v6 = ((__int64 (__fastcall *)(IEnumAssocHandlers *, __int64, void **))a1->lpVtbl->Next)(a1, 1LL, &p);
         v7 = *a2;
         if ( v6 )
         {
@@ -45,7 +45,7 @@ __int64 __fastcall PopulateSortedListFromIEnumAssocHandlers(__int64 a1, struct _
       }
       if ( v7 )
       {
-        DPA_Sort(v7, CompareIAssocHandlerByUIName, 0LL);
+        DPA_Sort(v7, (PFNDACOMPARE)CompareIAssocHandlerByUIName, 0LL);
       }
       if ( p )
       {

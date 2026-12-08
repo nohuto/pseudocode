@@ -21,7 +21,7 @@ void __fastcall CoreMessagingK::BufferCache::Free(char *a1)
   struct CoreMessagingK::BufferHeader *v9; // rsi
   struct CoreMessagingK::BufferHeader *v10; // r9
 
-  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState();
+  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1);
   v3 = UserCoreMessagingSessionState;
   if ( a1 )
   {

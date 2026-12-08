@@ -11,14 +11,14 @@
  *     KeAbPreAcquire
  */
 
-void __fastcall ExpLockHandleTableExclusive(__int64 a1, __int64 a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
+void __fastcall ExpLockHandleTableExclusive(__int64 a1, struct _KTHREAD *a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   unsigned __int64 *v4; // rdi
   AutoBoost *v5; // rax
   void *v6; // rdx
   AutoBoost *v7; // rbx
 
-  --*(_WORD *)(a2 + 484);
+  --a2->KernelApcDisable;
   v4 = (unsigned __int64 *)(a1 + 56);
   v5 = (AutoBoost *)KeAbPreAcquire(a1 + 56, 0LL, 0LL, a4);
   v7 = v5;

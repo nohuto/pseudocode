@@ -29,30 +29,26 @@ void __fastcall NtfsUpdateIndexScbFromAttribute(_LIST_ENTRY *a1, __int64 a2, __i
   __int64 *v9; // r14
   __int64 v10; // rdi
   __int64 v11; // rcx
-  int v12; // [rsp+30h] [rbp-B8h]
-  void *v13; // [rsp+40h] [rbp-A8h]
-  _QWORD v14[12]; // [rsp+60h] [rbp-88h] BYREF
+  _QWORD v12[12]; // [rsp+60h] [rbp-88h] BYREF
 
-  memset(v14, 0, 0x58uLL);
+  memset(v12, 0, 0x58uLL);
   v8 = 0;
   v9 = (__int64 *)(a2 + 176);
   if ( !a3 )
   {
     v8 = 1;
-    v10 = a2 + 256;
-    if ( !(unsigned __int8)NtfsLookupInFileRecord(
-                             (_DWORD)a1,
-                             *v9,
-                             (PCUNICODE_STRING)(a2 + 256),
-                             0LL,
-                             0,
-                             0LL,
-                             0,
-                             (unsigned int)v14) )
+    if ( !NtfsLookupInFileRecord(
+            a1,
+            *v9,
+            (UNICODE_STRING *)(*v9 + 8),
+            (UNICODE_STRING *)0x90,
+            (PCUNICODE_STRING)(a2 + 256),
+            0LL,
+            0,
+            0LL,
+            0,
+            (unsigned __int64)v12) )
     {
-      v13 = *(void **)(a2 + 264);
-      v12 = *(_DWORD *)(a2 + 248);
-      a2 = 0xC6001401D3LL;
       NtfsAttachCorruption_IndexAttribute(
         (__int64)a1,
         *v9 + 8,
@@ -60,18 +56,17 @@ void __fastcall NtfsUpdateIndexScbFromAttribute(_LIST_ENTRY *a1, __int64 a2, __i
         0,
         (__int64 *)(*v9 + 8),
         *v9,
-        v12,
-        *(_WORD *)v10 >> 1,
-        v13);
+        *(_DWORD *)(a2 + 248),
+        *(_WORD *)(a2 + 256) >> 1,
+        *(void **)(a2 + 264));
       NtfsAttachRepairInfoPriv((__int64)a1, 0, 0LL, (_LIST_ENTRY *)0xC6001401D3LL);
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x1401D3u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_DWORD *)v9 + 8, *v9, 1311187LL);
-      goto LABEL_15;
+      NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(*v9 + 8), (_LIST_ENTRY *)*v9, 1311187LL);
     }
-    a3 = v14[0];
+    a3 = v12[0];
   }
   v10 = a3 + *(unsigned __int16 *)(a3 + 20);
   *(_WORD *)(a2 + 444) |= *(_WORD *)(a3 + 12) & 0x40FF;
@@ -87,8 +82,7 @@ void __fastcall NtfsUpdateIndexScbFromAttribute(_LIST_ENTRY *a1, __int64 a2, __i
   }
   if ( *(_DWORD *)(a2 + 664) == 48 && *(_DWORD *)(v10 + 4) != 1 )
   {
-LABEL_15:
-    NtfsPostVcbIsCorrupt((_DWORD)a1, -1073741566, *(_DWORD *)v9 + 8, *v9, 0xA0014020CLL);
+    NtfsPostVcbIsCorrupt(a1, 3221225730LL, (__int64 *)(*v9 + 8), *v9, 0xA0014020CLL);
     *(_QWORD *)(a2 + 672) = 1LL;
   }
   v11 = *(_QWORD *)(a2 + 184);
@@ -103,6 +97,6 @@ LABEL_15:
   *(_DWORD *)(a2 + 720) = *(_DWORD *)(v10 + 8);
   if ( v8 )
   {
-    NtfsCleanupAttributeContext(v11, v14);
+    NtfsCleanupAttributeContext(v11, v12);
   }
 }

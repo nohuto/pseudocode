@@ -19,7 +19,7 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   __int64 v5; // rax
   int v7; // r10d
   __int64 *v9; // rdi
-  __int64 v11; // r13
+  _RTL_SRWLOCK *v11; // r13
   char v12; // r12
   __int64 v13; // rcx
   unsigned __int8 *v14; // rdx
@@ -47,7 +47,7 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   __int64 v36; // [rsp+28h] [rbp-90h]
   __int128 v37; // [rsp+30h] [rbp-88h]
   __int64 v38; // [rsp+40h] [rbp-78h]
-  __int64 v39; // [rsp+48h] [rbp-70h]
+  _RTL_SRWLOCK *v39; // [rsp+48h] [rbp-70h]
   __int64 v40; // [rsp+50h] [rbp-68h]
   int v41; // [rsp+58h] [rbp-60h]
   int v42; // [rsp+5Ch] [rbp-5Ch]
@@ -61,7 +61,7 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   if ( v5 >= 0 )
   {
     *(_BYTE *)(a1 + 354) |= 2u;
-    v11 = (__int64)&a2[1];
+    v11 = a2 + 1;
     v13 = *a3;
     *v9 = *a3;
     if ( !v13 )
@@ -73,7 +73,7 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   }
   else
   {
-    v11 = (__int64)&a2[16];
+    v11 = a2 + 16;
     if ( a1 == -328 )
     {
       v34 = RtlNtStatusToDosErrorNoTeb(STATUS_INVALID_PARAMETER);
@@ -219,6 +219,6 @@ LABEL_36:
 LABEL_37:
   *(_BYTE *)(a1 + 354) |= 1u;
   *(_BYTE *)(a1 + 352) = 1;
-  TppUpdateSubQueueTimer(v11, v12);
+  TppUpdateSubQueueTimer((__int64)v11, v12);
   RtlReleaseSRWLockExclusive(a2);
 }

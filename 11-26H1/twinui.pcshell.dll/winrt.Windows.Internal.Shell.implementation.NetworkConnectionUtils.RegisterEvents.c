@@ -17,13 +17,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::NetworkConnecti
 {
   char v2; // dl
   __int64 *v3; // rax
-  __int64 v4; // rcx
+  IUnknownVtbl *v4; // rcx
   __int64 v5; // rcx
   __int128 v6; // [rsp+20h] [rbp-20h] BYREF
   __int64 v7[2]; // [rsp+30h] [rbp-10h] BYREF
   void (__fastcall **v8)(_QWORD, __int64 *, __int64 *); // [rsp+50h] [rbp+10h] BYREF
   __int64 v9; // [rsp+58h] [rbp+18h] BYREF
-  __int64 v10; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v10; // [rsp+60h] [rbp+20h] BYREF
 
   winrt::impl::root_implements<KeyboardHosting::TabTipAdapter,IMessageProxyReconnectAdapterOwner,IRemoteTabTipAdapter>::get_weak<KeyboardHosting::TabTipAdapter>(
     (volatile signed __int64 *)this,
@@ -35,12 +35,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::NetworkConnecti
     &v9,
     &v6);
   v3 = winrt::Windows::Networking::Connectivity::NetworkInformation::NetworkStatusChanged(v7, v2, &v8);
-  v4 = *v3;
+  v4 = (IUnknownVtbl *)*v3;
   *v3 = 0LL;
   *((_QWORD *)&v6 + 1) = v3[1];
   *(_QWORD *)&v6 = 0LL;
-  v10 = v4;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v6, (__int64 *)this + 6);
+  v10.lpVtbl = v4;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v6, (struct IUnknown *)this + 6);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v10);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   v5 = *((_QWORD *)&v6 + 1);

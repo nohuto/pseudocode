@@ -43,19 +43,18 @@ void __fastcall zzzSetSystemImage(struct tagCURSOR *a1, struct tagCURSOR *a2)
   __int64 i; // rax
   struct tagCURSOR *v30; // rbx
   struct tagTHREADINFO *v31; // rax
-  __int64 v32; // rcx
   __int64 CurrentProcessWin32Process; // rax
+  __int64 v33; // rax
   __int64 v34; // rax
   __int64 v35; // rax
-  __int64 v36; // rax
-  int v37; // edi
-  __int64 v38; // r14
-  __int64 v39; // r15
-  struct tagTHREADINFO *v40; // rax
-  __int64 v41; // rax
-  __int64 v42; // rdx
-  struct tagTHREADINFO *v43; // rax
-  __int64 v44; // rdx
+  int v36; // edi
+  __int64 v37; // r14
+  __int64 v38; // r15
+  struct tagTHREADINFO *v39; // rax
+  __int64 v40; // rax
+  __int64 v41; // rdx
+  struct tagTHREADINFO *v42; // rax
+  __int64 v43; // rdx
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( *((_QWORD *)a1 + 3) )
@@ -165,20 +164,20 @@ void __fastcall zzzSetSystemImage(struct tagCURSOR *a1, struct tagCURSOR *a2)
         {
           if ( *((_QWORD *)v30 + 11) )
           {
-            v34 = W32GetUserSessionState(v27, v25);
-            GreDecQuotaCount(*(_QWORD *)(*(_QWORD *)(v34 + 19840) + 464LL));
+            v33 = W32GetUserSessionState(v27, v25);
+            GreDecQuotaCount(*(_QWORD *)(*(_QWORD *)(v33 + 19840) + 464LL));
             GreIncQuotaCount(*((_QWORD *)v30 + 3));
           }
           if ( *((_QWORD *)v30 + 12) )
           {
-            v35 = W32GetUserSessionState(v27, v25);
-            GreDecQuotaCount(*(_QWORD *)(*(_QWORD *)(v35 + 19840) + 464LL));
+            v34 = W32GetUserSessionState(v27, v25);
+            GreDecQuotaCount(*(_QWORD *)(*(_QWORD *)(v34 + 19840) + 464LL));
             GreIncQuotaCount(*((_QWORD *)v30 + 3));
           }
           if ( *((_QWORD *)v30 + 16) )
           {
-            v36 = W32GetUserSessionState(v27, v25);
-            GreDecQuotaCount(*(_QWORD *)(*(_QWORD *)(v36 + 19840) + 464LL));
+            v35 = W32GetUserSessionState(v27, v25);
+            GreDecQuotaCount(*(_QWORD *)(*(_QWORD *)(v35 + 19840) + 464LL));
             GreIncQuotaCount(*((_QWORD *)v30 + 3));
           }
         }
@@ -187,7 +186,7 @@ void __fastcall zzzSetSystemImage(struct tagCURSOR *a1, struct tagCURSOR *a2)
       {
         v31 = PtiCurrent();
         HMChangeOwnerProcess((__int64)v30, (__int64)v31);
-        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v32);
+        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
         if ( CurrentProcessWin32Process )
         {
           v27 = -*(_QWORD *)CurrentProcessWin32Process;
@@ -198,34 +197,34 @@ void __fastcall zzzSetSystemImage(struct tagCURSOR *a1, struct tagCURSOR *a2)
       }
       if ( (*((_DWORD *)v30 + 20) & 8) != 0 )
       {
-        v37 = 0;
+        v36 = 0;
         if ( *((int *)v30 + 22) > 0 )
         {
-          v38 = 0LL;
+          v37 = 0LL;
           do
           {
-            v39 = *(_QWORD *)(v38 + *((_QWORD *)v30 + 12));
-            v40 = PtiCurrent();
-            HMChangeOwnerProcess(v39, (__int64)v40);
+            v38 = *(_QWORD *)(v37 + *((_QWORD *)v30 + 12));
+            v39 = PtiCurrent();
+            HMChangeOwnerProcess(v38, (__int64)v39);
             if ( (unsigned int)Feature_3554301243__private_IsEnabledDeviceUsageNoInline() )
             {
-              v41 = PsGetCurrentProcessWin32Process(v27);
-              if ( v41 )
+              v40 = PsGetCurrentProcessWin32Process();
+              if ( v40 )
               {
-                v27 = -*(_QWORD *)v41;
-                v25 = -(__int64)(*(_QWORD *)v41 != 0LL);
-                v41 &= v25;
+                v27 = -*(_QWORD *)v40;
+                v25 = -(__int64)(*(_QWORD *)v40 != 0LL);
+                v40 &= v25;
               }
             }
             else
             {
-              v41 = *((_QWORD *)v30 + 3);
+              v40 = *((_QWORD *)v30 + 3);
             }
-            ++v37;
-            *(_QWORD *)(v39 + 24) = v41;
-            v38 += 8LL;
+            ++v36;
+            *(_QWORD *)(v38 + 24) = v40;
+            v37 += 8LL;
           }
-          while ( v37 < *((_DWORD *)v30 + 22) );
+          while ( v36 < *((_DWORD *)v30 + 22) );
         }
       }
       v30 = (struct tagCURSOR *)*((_QWORD *)v30 + 5);
@@ -233,15 +232,15 @@ void __fastcall zzzSetSystemImage(struct tagCURSOR *a1, struct tagCURSOR *a2)
     while ( v30 );
     if ( (unsigned int)Feature_2123529529__private_IsEnabledDeviceUsageNoInline() )
     {
-      v43 = PtiCurrent();
-      Win32HM_LockIntoThread<0>((__int64)v43, (__int64)a1, BugCheckParameter3);
-      zzzFixupGlobalCursorWhenChanged(a1, v44);
+      v42 = PtiCurrent();
+      Win32HM_LockIntoThread<0>((__int64)v42, (__int64)a1, BugCheckParameter3);
+      zzzFixupGlobalCursorWhenChanged(a1, v43);
       _DestroyCursor(a1, 2LL);
       Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
     }
     else
     {
-      zzzFixupGlobalCursorWhenChanged(a1, v42);
+      zzzFixupGlobalCursorWhenChanged(a1, v41);
       _DestroyCursor(a1, 2LL);
     }
   }

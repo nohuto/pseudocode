@@ -32,7 +32,7 @@ void __fastcall KiSrcuProcessorInitialize(__int64 a1, int a2)
     {
       while ( v6 != KiSrcuState )
       {
-        KiSrcuNotifyGracePeriodStartedOnCpu((__int64)v6, a1);
+        KiSrcuNotifyGracePeriodStartedOnCpu((__int64)v6, (struct _KPRCB *)a1);
         v6 = (__int64 *)*v6;
       }
     }

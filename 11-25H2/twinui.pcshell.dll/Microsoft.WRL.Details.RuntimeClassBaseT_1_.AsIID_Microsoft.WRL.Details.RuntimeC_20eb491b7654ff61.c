@@ -11,24 +11,23 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>>(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         __int64 *a3)
 {
-  _DWORD *v4; // r9
+  GUID *v4; // r9
   __int64 v5; // r10
   int CanCastTo; // edi
 
-  v4 = (_DWORD *)a2;
+  v4 = a2;
   v5 = a1;
   *a3 = 0LL;
-  if ( !*(_DWORD *)a2
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4]
-    || InlineIsEqualGUID((const struct _GUID *)a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4]
+    || InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *a3 = v5;
-    (*(void (__fastcall **)(__int64, __int64, __int64 *, _DWORD *))(*(_QWORD *)v5 + 8LL))(v5, a2, a3, v4);
+    (*(void (__fastcall **)(__int64, GUID *, __int64 *, GUID *))(*(_QWORD *)v5 + 8LL))(v5, a2, a3, v4);
     return 0LL;
   }
   else

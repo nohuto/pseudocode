@@ -14,8 +14,9 @@
 
 void __fastcall NtfsInitializeQuotaFile(_DWORD *a1, __int64 a2)
 {
-  __int64 v4; // rdi
-  __int64 v5; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v4; // rax
+  __int64 v5; // rdi
+  __int64 v6; // [rsp+68h] [rbp+10h] BYREF
 
   v4 = NtfsInitializeFileInDirectory(
          (__int64)a1,
@@ -29,6 +30,7 @@ void __fastcall NtfsInitializeQuotaFile(_DWORD *a1, __int64 a2)
          (*(_DWORD *)(a2 + 4) & 0x2000000) == 0,
          0);
   v5 = v4;
+  v6 = v4;
   if ( !v4 )
   {
     NtfsAttachCorruptionSimple((__int64)a1, 1u, 2050, 0xDA0046244ALL, 0);
@@ -40,8 +42,8 @@ void __fastcall NtfsInitializeQuotaFile(_DWORD *a1, __int64 a2)
     NtfsRaiseStatusInternal((__int64)a1, -1073741774, 0, 0, 4596810LL);
   }
   NtfsInitializeQuotaIndex(a1, v4, a2);
-  if ( *(_QWORD *)(v4 + 64) == v4 + 64 )
+  if ( *(_QWORD *)(v5 + 64) == v5 + 64 )
   {
-    NtfsDeleteFcb((__int64)a1, &v5, 0LL);
+    NtfsDeleteFcb((__int64)a1, &v6, 0LL);
   }
 }

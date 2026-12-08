@@ -29,7 +29,7 @@ void __fastcall ViewPresentationMediator::ShownWindowHidden(RTL_SRWLOCK *this, H
   {
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
       (__int64)v4,
-      (__int64)v9);
+      v9);
     details::ObjectArrayAdapterImpl<IWindowManagementShowMoveSizeEvents,Microsoft::WRL::ComPtr<IWindowManagementShowMoveSizeEvents>>::begin(
       (__int64)v4,
       (__int64)&v5);

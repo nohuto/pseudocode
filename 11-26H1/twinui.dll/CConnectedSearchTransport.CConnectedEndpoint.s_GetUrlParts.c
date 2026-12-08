@@ -48,7 +48,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::s_GetUrlParts(
         v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                (LPVOID *)&v13,
                (__int64)v18,
-               0xFFFFFFFFFFFFFFFFuLL);
+               (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         if ( v8 >= 0 )
         {
           bstrString = 0LL;
@@ -61,7 +61,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::s_GetUrlParts(
             v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    (LPVOID *)&v10,
                    (__int64)bstrString,
-                   0xFFFFFFFFFFFFFFFFuLL);
+                   (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
             if ( v8 >= 0 )
             {
               *a3 = v13;

@@ -19,7 +19,9 @@ __int64 __fastcall CAudioSignalProcessingModeArray::AddMultiple(
 
   for ( i = 0; i < a2; ++i )
   {
-    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)this, &a3[i].Data1) )
+    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+                          (struct _GUID *)this,
+                          &a3[i].Data1) )
     {
       return 2147942414LL;
     }

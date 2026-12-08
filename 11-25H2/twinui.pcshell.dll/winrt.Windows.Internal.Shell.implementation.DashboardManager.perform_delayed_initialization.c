@@ -87,7 +87,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   *(_QWORD *)pcbData = v6;
   lambda_00799cc444f9312ab8cc556666836ecb_::__lambda_00799cc444f9312ab8cc556666836ecb_(&v14);
   v10 = (__int64 *)DashboardTaskbarSettings::SubscribeToDaSettingChanged(v19, pcbData, v8, v9);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 31, v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 31, v10);
   *((_QWORD *)this + 32) = v10[1];
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v19);
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)pcbData);

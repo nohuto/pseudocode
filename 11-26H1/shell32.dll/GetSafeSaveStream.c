@@ -9,16 +9,16 @@
 
 __int64 __fastcall GetSafeSaveStream(__int64 (__fastcall ***a1)(_QWORD, GUID *, IStream **), IStream **a2)
 {
-  int (__fastcall **v2)(_QWORD, GUID *, __int64 *); // rax
+  __int64 (__fastcall **v2)(_QWORD, GUID *, IStream **); // rax
   HRESULT v5; // ebx
   IStream *v6; // rcx
   __int64 v8; // [rsp+30h] [rbp+8h] BYREF
   __int64 v9; // [rsp+38h] [rbp+10h]
 
   *a2 = 0LL;
-  v2 = (int (__fastcall **)(_QWORD, GUID *, __int64 *))*a1;
+  v2 = *a1;
   v8 = 0LL;
-  if ( (*v2)(a1, &GUID_8a87781b_39a7_4a1f_aab3_a39b9c34a7d9, &v8) < 0
+  if ( (int)(*v2)(a1, &GUID_8a87781b_39a7_4a1f_aab3_a39b9c34a7d9, (IStream **)&v8) < 0
     || (v5 = (*(__int64 (__fastcall **)(__int64, IStream **))(*(_QWORD *)v8 + 24LL))(v8, a2),
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8),
         v5 < 0) )
@@ -30,7 +30,7 @@ __int64 __fastcall GetSafeSaveStream(__int64 (__fastcall ***a1)(_QWORD, GUID *, 
       if ( v5 < 0
         || (v6 = *a2, v9 = 0LL, v5 = ((__int64 (__fastcall *)(IStream *, _QWORD))v6->lpVtbl->SetSize)(v6, 0LL), v5 < 0) )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)a2);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)a2);
       }
     }
   }

@@ -11,7 +11,7 @@ double *__fastcall lambda_ce1ff77a097c5faad2788880f52fd18a_::operator()(__int64 
   int v4; // ecx
   double *result; // rax
 
-  MagnificationTransformPoint((__int128 *)a2, *(int **)a1);
+  MagnificationTransformPoint((__int128 *)a2, *(POINT **)a1);
   v4 = *(_DWORD *)(a2 + 40);
   if ( v4 <= 0 || *(int *)(a2 + 44) <= 0 )
   {

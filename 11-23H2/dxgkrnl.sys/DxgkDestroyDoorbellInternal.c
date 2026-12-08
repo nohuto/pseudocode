@@ -18,7 +18,7 @@
 
 __int64 __fastcall DxgkDestroyDoorbellInternal(struct _D3DKMT_DESTROY_DOORBELL *a1, __int64 a2, __int64 a3)
 {
-  struct _D3DKMT_DESTROY_DOORBELL *v3; // rbx
+  unsigned int *v3; // rbx
   __int64 v4; // rdx
   __int64 v5; // rbx
   struct DXGPROCESS *Current; // rax
@@ -46,7 +46,7 @@ __int64 __fastcall DxgkDestroyDoorbellInternal(struct _D3DKMT_DESTROY_DOORBELL *
   _BYTE v29[16]; // [rsp+70h] [rbp-108h] BYREF
   _BYTE v30[224]; // [rsp+80h] [rbp-F8h] BYREF
 
-  v3 = a1;
+  v3 = (unsigned int *)a1;
   v25 = -1;
   v26 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -65,9 +65,9 @@ __int64 __fastcall DxgkDestroyDoorbellInternal(struct _D3DKMT_DESTROY_DOORBELL *
   DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v25, 2221);
   if ( (unsigned __int64)v3 >= MmUserProbeAddress )
   {
-    v3 = (struct _D3DKMT_DESTROY_DOORBELL *)MmUserProbeAddress;
+    v3 = (unsigned int *)MmUserProbeAddress;
   }
-  v5 = *(unsigned int *)v3;
+  v5 = *v3;
   Current = DXGPROCESS::GetCurrent(MmUserProbeAddress, v4);
   if ( !Current )
   {

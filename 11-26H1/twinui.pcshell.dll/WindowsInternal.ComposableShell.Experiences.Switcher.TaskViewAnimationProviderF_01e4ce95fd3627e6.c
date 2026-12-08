@@ -17,13 +17,13 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Task
         void **a4)
 {
   int ActivationFactoryByPCWSTR; // eax
-  __int64 v7; // rbx
-  __int64 v8; // rdi
+  struct IUnknown *v7; // rbx
+  struct IUnknown *v8; // rdi
   __int64 v9; // rbx
   _DWORD v11[4]; // [rsp+20h] [rbp-20h] BYREF
   __int128 v12; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v13; // [rsp+58h] [rbp+18h] BYREF
-  __int64 v14; // [rsp+60h] [rbp+20h]
+  struct IUnknown *v13; // [rsp+58h] [rbp+18h] BYREF
+  struct IUnknown *v14; // [rsp+60h] [rbp+20h]
 
   v11[0] = -2090303465;
   v11[1] = 954826589;
@@ -37,12 +37,12 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Task
                                 a4);
   __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
   v12 = *a2;
-  v7 = WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewAnimationProviderFactoryStatics::CreateDesktopTaskViewDismissAnimationProvider(
-         v13,
-         a1,
-         &v12);
+  v7 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewAnimationProviderFactoryStatics::CreateDesktopTaskViewDismissAnimationProvider(
+                            (__int64)v13,
+                            a1,
+                            &v12);
   v14 = v7;
-  v8 = __abi_winrt_ptr_ctor(v7);
+  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(v7);
   v14 = v8;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
   v9 = __abi_winrt_ptr_ctor(v8);

@@ -89,7 +89,7 @@ LABEL_16:
 LABEL_18:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&AlpcpMessageLogLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&AlpcpMessageLogLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&AlpcpMessageLogLock);
   }
   return KeAbPostRelease((ULONG_PTR)&AlpcpMessageLogLock);
 }

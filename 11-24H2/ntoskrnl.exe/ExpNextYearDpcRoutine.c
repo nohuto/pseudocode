@@ -14,7 +14,7 @@ void __fastcall ExpNextYearDpcRoutine(__int64 a1, __int64 a2)
   void *v3; // rcx
   __int64 v4; // rbx
 
-  v4 = *((_QWORD *)PsGetServerSiloGlobals(a2) + 153);
+  v4 = *((_QWORD *)PsGetServerSiloGlobals((_EJOB *)a2) + 153);
   if ( _InterlockedIncrement((volatile signed __int32 *)(v4 + 928)) == 1 )
   {
     if ( v2 )

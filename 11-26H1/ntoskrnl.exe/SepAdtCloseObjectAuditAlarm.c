@@ -28,7 +28,7 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
   _KPROCESS *CurrentThreadProcess; // rax
   struct _LIST_ENTRY *Flink; // rsi
   signed int AllocatedFullProcessImageName; // eax
-  const int *v11; // r8
+  unsigned __int16 *v11; // r8
   _QWORD **ClientToken; // rdx
   _QWORD **PrimaryToken; // rax
   _QWORD *v14; // rax
@@ -46,13 +46,13 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
   __int64 v26; // [rsp+80h] [rbp-80h]
   int v27; // [rsp+88h] [rbp-78h]
   int v28; // [rsp+8Ch] [rbp-74h]
-  const int *v29; // [rsp+A0h] [rbp-60h]
+  unsigned __int16 *v29; // [rsp+A0h] [rbp-60h]
   int v30; // [rsp+A8h] [rbp-58h]
   int v31; // [rsp+ACh] [rbp-54h]
   _QWORD *v32; // [rsp+B0h] [rbp-50h]
   int v33; // [rsp+C8h] [rbp-38h]
   int v34; // [rsp+CCh] [rbp-34h]
-  const int *v35; // [rsp+E0h] [rbp-20h]
+  unsigned __int16 *v35; // [rsp+E0h] [rbp-20h]
   int v36; // [rsp+E8h] [rbp-18h]
   int v37; // [rsp+ECh] [rbp-14h]
   unsigned __int64 v38; // [rsp+F0h] [rbp-10h]
@@ -80,12 +80,12 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
     else
     {
       memset_0(&Src.PrimaryToken, 0, 0x418uLL);
-      v11 = &SeSubsystemName;
+      v11 = (unsigned __int16 *)&SeSubsystemName;
       ClientToken = (_QWORD **)a3->ClientToken;
       v22 = (__int16)Src.ClientToken;
       if ( a1 )
       {
-        v11 = (const int *)a1;
+        v11 = a1;
       }
       Src.PrimaryToken = (PACCESS_TOKEN)0x123200000003LL;
       PrimaryToken = ClientToken;
@@ -106,7 +106,7 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
       v29 = v11;
       v30 = 5;
       v26 = *v15;
-      v16 = *(unsigned __int16 *)v11 + 16;
+      v16 = *v11 + 16;
       v31 = 8;
       v28 = v16;
       if ( !ClientToken )

@@ -140,7 +140,7 @@ __int64 __fastcall CExpression::CalculateValueWorker(
         __int64 a3,
         bool *a4)
 {
-  CNotificationResource *v4; // r11
+  CExpression *v4; // r11
   _BYTE *v5; // r8
   unsigned int v7; // ecx
   __int64 v8; // rax
@@ -253,7 +253,7 @@ __int64 __fastcall CExpression::CalculateValueWorker(
 LABEL_293:
     if ( v5 == v94 )
     {
-      LODWORD(v12) = *((_DWORD *)a2 + 2) == 0;
+      v12 = *((_DWORD *)a2 + 2) == 0;
       goto LABEL_413;
     }
     v9 = *((_DWORD *)v5 - 1);

@@ -37,9 +37,9 @@ LABEL_8:
   }
   else
   {
-    ItemCount = IListControl_GetItemCount(*((_QWORD *)this + 158), 0LL);
+    ItemCount = IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 158), 0LL);
   }
   *a2 = ItemCount;
-  SafeRelease<IUpdatableItemSet>((__int64 *)&v8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&v8);
   return (unsigned int)v5;
 }

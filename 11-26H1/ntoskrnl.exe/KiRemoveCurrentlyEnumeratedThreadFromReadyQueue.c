@@ -199,5 +199,5 @@ LABEL_27:
   {
     v5->ReadySummary &= ~(1 << v3);
   }
-  KiUpdateLocalReadyQueueStatisticsOnRemoval((__int64)v5, a2);
+  KiUpdateLocalReadyQueueStatisticsOnRemoval(v5, a2);
 }

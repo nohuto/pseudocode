@@ -33,10 +33,10 @@ __int64 __fastcall BindCtx_RegisterFolderEnumMode(IBindCtx *a1, __int64 a2, LPBC
   if ( BindCtx >= 0 )
   {
 LABEL_6:
-    BindCtx = BindCtx_AddObjectParam_4((__int64)*a3, (__int64)L"Folder Enum Mode", v6);
+    BindCtx = BindCtx_AddObjectParam_4(*a3, (__int64)L"Folder Enum Mode", v6);
     if ( BindCtx < 0 )
     {
-      SafeRelease<IViewSettings>((__int64 *)a3);
+      SafeRelease<IViewSettings>((IUnknown *)a3);
     }
   }
   CDummyUnknown::Release(v6);

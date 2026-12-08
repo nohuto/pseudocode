@@ -13,13 +13,13 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Foundation::TypedEventH
 {
   __int64 v3; // rcx
   __int64 v4; // rdx
-  __int64 v6; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v6; // [rsp+40h] [rbp+18h] BYREF
 
-  v6 = a3;
+  v6.lpVtbl = (IUnknownVtbl *)a3;
   v3 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 136LL);
   if ( v3 )
   {
-    LOBYTE(v4) = (*(int (__fastcall **)(__int64))(*(_QWORD *)v3 + 24LL))(v3) >= 0;
+    LOBYTE(v4) = (*(int (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 24LL))(v3, a2) >= 0;
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
       &v6,
       v4);

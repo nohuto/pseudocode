@@ -23,12 +23,12 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
         unsigned __int16 *a3,
         ...)
 {
-  __int64 v3; // r14
+  struct IControlChangeNotify *v3; // r14
   struct IMMDeviceVtbl *lpVtbl; // rax
   int v8; // eax
   int v9; // eax
   char IsEnabled; // al
-  struct IControlChangeNotify *p_OnNotify; // rdx
+  HRESULT (__stdcall **p_OnNotify)(IControlChangeNotify *, DWORD, LPCGUID); // rdx
   __int64 (__fastcall *v12)(__int64, void ***, struct IControlChangeNotifyVtbl **); // r9
   __int64 v13; // r10
   int v14; // eax
@@ -36,7 +36,7 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
   __int64 v16; // r10
   int v17; // eax
   int v18; // eax
-  struct IMuteControlHandler *RealControl; // rax
+  struct IControlChangeNotify *RealControl; // rax
   const char *v20; // r9
   __int64 result; // rax
   int v22; // [rsp+20h] [rbp-A8h]
@@ -50,20 +50,20 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
   void ***v30; // [rsp+A0h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
   struct IControlChangeNotifyVtbl *v32; // [rsp+D0h] [rbp+8h] BYREF
-  __int64 v33; // [rsp+E8h] [rbp+20h] BYREF
-  va_list va; // [rsp+E8h] [rbp+20h]
+  struct IControlChangeNotify *v33; // [rsp+E8h] [rbp+20h] BYREF
   va_list va1; // [rsp+F0h] [rbp+28h] BYREF
+  va_list va; // [rsp+E8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
-  v33 = va_arg(va1, _QWORD);
+  v33 = va_arg(va1, struct IControlChangeNotify *);
   v3 = v33;
   LOBYTE(a1[3].Release) = 1;
   try
   {
     BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::CommonInitialize(
       (__int64)a1,
-      (__int64 *)a2);
+      a2);
     memset(&pvar, 0, sizeof(pvar));
     lpVtbl = a2->lpVtbl;
     v24[0] = 0LL;
@@ -93,7 +93,7 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
     if ( (int)BluetoothControls::TryGetResourceManager((unsigned __int16 *)&a1[1].Release, (__int64 *)&a1[4].AddRef) >= 0 )
     {
       IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnableNewHfpSwitchNotification>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnableNewHfpSwitchNotification>::GetImpl'::`2'::impl);
-      p_OnNotify = (struct IControlChangeNotify *)&a1[4].OnNotify;
+      p_OnNotify = &a1[4].OnNotify;
       LODWORD(v32) = 0;
       v22 = (int)a1;
       if ( IsEnabled )
@@ -159,11 +159,14 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
       }
     }
     LOBYTE(v23) = 1;
-    RealControl = BluetoothControls::BluetoothMute::MakeRealControl(a2, a3, (struct IPartsList **)a1);
+    RealControl = (struct IControlChangeNotify *)BluetoothControls::BluetoothMute::MakeRealControl(
+                                                   a2,
+                                                   a3,
+                                                   (struct IPartsList **)a1);
     wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
-      (__int64 *)&a1[3].OnNotify,
-      (__int64)RealControl);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)&a1[4], v3);
+      (struct IControlChangeNotifyVtbl *)((char *)a1 + 120),
+      RealControl);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(a1 + 4, v3);
     PropVariantClear(&pvar);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v24);
     result = 0LL;
@@ -173,7 +176,7 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
     LODWORD(v32) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x126,
-                     (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+                     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
                      v20);
     return (unsigned int)v32;
   }

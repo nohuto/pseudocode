@@ -33,7 +33,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
   const char *v8; // r9
   __int64 result; // rax
   volatile signed __int32 *v10; // rbx
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   volatile int *v12; // rdx
   _DWORD *v13; // rax
   __int64 v14; // r8
@@ -44,7 +44,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
   __int64 v19; // r8
   volatile signed __int32 *v20; // rcx
   __int64 *v21; // rax
-  __int64 *v22; // rax
+  struct IUnknown *v22; // rax
   volatile int *v23; // rdx
   _DWORD *v24; // rax
   __int64 v25; // r8
@@ -55,7 +55,7 @@ __int64 __fastcall XamlLauncher::PublishServices(
   __int64 v30; // r8
   volatile signed __int32 *v31; // rcx
   __int64 *v32; // rax
-  __int64 *v33; // rax
+  struct IUnknown *v33; // rax
   const wchar_t *v34; // [rsp+38h] [rbp-E0h] BYREF
   volatile signed __int32 *v35; // [rsp+40h] [rbp-D8h] BYREF
   volatile signed __int32 *v36; // [rsp+48h] [rbp-D0h] BYREF
@@ -94,10 +94,10 @@ __int64 __fastcall XamlLauncher::PublishServices(
         Microsoft::WRL::ComPtr<CLauncherTipContextMenu>::InternalAddRef((__int64 *)&v54, v6);
       }
       LODWORD(v52) = 2;
-      v11 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v45,
-                         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v52);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 41, v11);
+      v11 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                 (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v45,
+                                 (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v52);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 41, v11);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v45);
       v35 = v4;
       v36 = v10;
@@ -159,10 +159,10 @@ __int64 __fastcall XamlLauncher::PublishServices(
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v43);
       }
       LODWORD(v53) = 1;
-      v22 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v46,
-                         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v53);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 46, v22);
+      v22 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                 (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v46,
+                                 (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v53);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 46, v22);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v46);
       v39 = v4;
       v40 = v54;
@@ -223,10 +223,10 @@ __int64 __fastcall XamlLauncher::PublishServices(
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v52);
       }
       LODWORD(v52) = 25;
-      v33 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v45,
-                         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v52);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 51, v33);
+      v33 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                 (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v45,
+                                 (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v52);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 51, v33);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v45);
       if ( v54 )
       {

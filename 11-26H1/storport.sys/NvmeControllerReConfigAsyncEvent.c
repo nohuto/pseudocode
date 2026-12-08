@@ -12,7 +12,7 @@ __int64 __fastcall NvmeControllerReConfigAsyncEvent(_SLIST_HEADER *SystemArgumen
 {
   _DWORD *Region; // rax
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
-  __int64 v5; // rbx
+  _IRP *v5; // rbx
   _IRP *v6; // rdx
   __int64 QuadPart; // rax
   int v8; // esi
@@ -23,7 +23,7 @@ __int64 __fastcall NvmeControllerReConfigAsyncEvent(_SLIST_HEADER *SystemArgumen
     return 3221225860LL;
   }
   ExtendedCommand = NvmeControllerGetExtendedCommand(SystemArgument2);
-  v5 = (__int64)ExtendedCommand;
+  v5 = (_IRP *)ExtendedCommand;
   if ( !ExtendedCommand )
   {
     return 3221225626LL;
@@ -47,7 +47,7 @@ __int64 __fastcall NvmeControllerReConfigAsyncEvent(_SLIST_HEADER *SystemArgumen
   v8 = NvmeControllerProcessCommand(SystemArgument2, v6);
   if ( v8 < 0 )
   {
-    _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)v5 + 4256LL), 3u);
+    _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&v5->Type + 4256LL), 3u);
     NvmeControllerReclaimExtendedCommand(SystemArgument2, v5);
   }
   return (unsigned int)v8;

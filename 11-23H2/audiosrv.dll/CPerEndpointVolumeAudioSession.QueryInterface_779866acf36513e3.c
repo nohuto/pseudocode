@@ -14,7 +14,7 @@
 
 __int64 __fastcall CPerEndpointVolumeAudioSession::QueryInterface(
         CPerEndpointVolumeAudioSession *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   void **v3; // r11
@@ -38,7 +38,7 @@ __int64 __fastcall CPerEndpointVolumeAudioSession::QueryInterface(
   {
     return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IAudioSessionPolicyControl,IAudioSessionInfo,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IAudioSessionInfoInternal,IAudioSessionDuckingControl,IInspectable>>(
              (__int64)this,
-             (__int64)a2,
+             (struct _GUID *)a2,
              a3);
   }
   v7 = *((_QWORD *)this + 7);

@@ -26,7 +26,7 @@ void __fastcall VIDMM_RECYCLE_HEAP::ResizeMultirangeToExcludeOverlap(
   __int64 v9; // r15
   char v10; // di
   char *v11; // rcx
-  __int64 v12; // r8
+  _LOOKASIDE_LIST_EX *v12; // r8
   _QWORD *v13; // rcx
   unsigned __int64 v14; // r9
   _QWORD *v15; // r11
@@ -48,7 +48,7 @@ void __fastcall VIDMM_RECYCLE_HEAP::ResizeMultirangeToExcludeOverlap(
   __int64 v31; // rax
   __int64 v32; // rdx
   VIDMM_RECYCLE_MULTIRANGE *Multirange; // rax
-  VIDMM_RECYCLE_MULTIRANGE *v34; // rbx
+  _LOOKASIDE_LIST_EX *v34; // rbx
   int v35; // ecx
   int v36; // ecx
   int v37; // edx
@@ -99,7 +99,7 @@ void __fastcall VIDMM_RECYCLE_HEAP::ResizeMultirangeToExcludeOverlap(
     if ( v8 >= v4 )
     {
       VIDMM_RECYCLE_MULTIRANGE::ShrinkTo(v6, *((_QWORD *)v6 + 4), v7);
-      v12 = (__int64)v6;
+      v12 = (_LOOKASIDE_LIST_EX *)v6;
 LABEL_8:
       VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v9, v12);
       return;
@@ -114,7 +114,7 @@ LABEL_8:
     }
     v43 = (struct VIDMM_RECYCLE_MULTIRANGE *)*((_QWORD *)v6 + 9);
     VIDMM_RECYCLE_MULTIRANGE::ShrinkTo(v6, *((_QWORD *)v6 + 4), v7);
-    VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v9, (__int64)v6);
+    VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v9, (_LOOKASIDE_LIST_EX *)v6);
     Multirange = (VIDMM_RECYCLE_MULTIRANGE *)VIDMM_RECYCLE_HEAP_MGR::CreateMultirange(
                                                *((_QWORD *)this + 1),
                                                *((_DWORD *)v6 + 50),
@@ -122,13 +122,13 @@ LABEL_8:
                                                v8,
                                                v30);
     v6 = v43;
-    v34 = Multirange;
+    v34 = (_LOOKASIDE_LIST_EX *)Multirange;
     if ( Multirange )
     {
       *((_QWORD *)Multirange + 8) = v3;
       *((_QWORD *)Multirange + 9) = v43;
       VIDMM_RECYCLE_MULTIRANGE::MarkAllRangesWithNewOwner(Multirange);
-      v12 = (__int64)v34;
+      v12 = v34;
       goto LABEL_8;
     }
     while ( 1 )

@@ -38,7 +38,7 @@ void __fastcall TaskViewFrame::UpdateWorkAreaAsync__ResumeCoro_1(__int64 a1)
   __int64 v5; // r14
   __int64 (__fastcall ***CurrentAsync)(__int64, __int64 *, __int64 *); // rax
   const struct winrt::impl::slim_source_location *v7; // rax
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   double *TaskbarThickness; // rax
   __int128 v10; // xmm1
   float *v11; // r13
@@ -87,11 +87,11 @@ void __fastcall TaskViewFrame::UpdateWorkAreaAsync__ResumeCoro_1(__int64 a1)
               (void *)a1) )
       {
 LABEL_9:
-        v8 = (__int64 *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>,1>::await_resume(
-                          a1 + 32,
-                          (winrt *)(a1 + 64));
+        v8 = (struct IUnknown *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>,1>::await_resume(
+                                  a1 + 32,
+                                  (winrt *)(a1 + 64));
         v5 = *(_QWORD *)(a1 + 257);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v5 + 176), v8);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v5 + 176), v8);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 64));
         winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 32));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 24));
@@ -105,12 +105,12 @@ LABEL_10:
         {
           *(__m128i *)(v5 + 48) = _mm_loadu_si128((const __m128i *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
                                                                      (__int64 *)(a1 + 72),
-                                                                     (_OWORD *)(a1 + 80)));
+                                                                     (struct tagRECT *)(a1 + 80)));
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_59213768>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59213768>::GetImpl'::`2'::impl) )
           {
             wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
               (_QWORD *)(a1 + 96),
-              *(_QWORD *)(a1 + 265));
+              *(struct IInspectable **)(a1 + 265));
             TaskbarThickness = GetTaskbarThickness(v18, (__int64 *)(a1 + 72), *v3, (__int64 **)(a1 + 96));
             v10 = *((_OWORD *)TaskbarThickness + 1);
             *(_OWORD *)(v5 + 200) = *(_OWORD *)TaskbarThickness;
@@ -119,10 +119,10 @@ LABEL_10:
           }
           v19 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
                            (__int64 *)(a1 + 72),
-                           (_OWORD *)(a1 + 104));
+                           (struct tagRECT *)(a1 + 104));
           v11 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
                            (__int64 *)(a1 + 72),
-                           (_OWORD *)(a1 + 120));
+                           (struct tagRECT *)(a1 + 120));
           v12 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::StaticSafeWorkArea(
                            (__int64 *)(a1 + 72),
                            (_OWORD *)(a1 + 136));
@@ -142,11 +142,11 @@ LABEL_10:
                                     *(_QWORD *)(a1 + 184))[1];
           v15 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
                            (__int64 *)(a1 + 72),
-                           (_OWORD *)(a1 + 192))
+                           (RECT *)(a1 + 192))
               + 1;
           v16 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
                            (__int64 *)(a1 + 72),
-                           (_OWORD *)(a1 + 208));
+                           (RECT *)(a1 + 208));
           XamlSwitcherTelemetry::WorkAreaUpdate<float &,float &,float,float,double &>(
             (float *)(v5 + 60),
             (float *)(v5 + 52),

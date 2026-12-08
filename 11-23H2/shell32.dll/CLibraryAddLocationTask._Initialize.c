@@ -27,7 +27,7 @@ HRESULT __fastcall CLibraryAddLocationTask::_Initialize(
     v7 = a3;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 4);
     result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-               (__int64 *)this + 4,
+               (struct IUnknown *)this + 4,
                &GUID_00000000_0000_0000_c000_000000000046,
                &v7,
                &v8);

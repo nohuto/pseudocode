@@ -129,7 +129,7 @@ void __fastcall CWindowNode::DxFlipConsumedTelemetry(
           v46 = 4LL;
           v48 = 16LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &Windowed_Dx_Flip_Consumed,
             v14,
             0xBu,

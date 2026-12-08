@@ -16,7 +16,7 @@ __int64 __fastcall CSearchSuggestionsProvider::s_GetCallingAppIdAndPackageFamily
   unsigned __int16 **v5; // rdx
   int CallingProcessAppId; // eax
   unsigned int PackageFamilyNameFromAppId; // ebx
-  unsigned __int16 *v8; // rdi
+  char *v8; // rdi
   unsigned __int16 *v9; // rax
   const unsigned __int16 *FileNameW; // rax
   __int64 v11; // rdx
@@ -69,13 +69,13 @@ __int64 __fastcall CSearchSuggestionsProvider::s_GetCallingAppIdAndPackageFamily
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v15);
     v16 = -1LL;
     v17 = -1LL;
-    v8 = (unsigned __int16 *)pszItem;
+    v8 = (char *)pszItem;
     PackageFamilyNameFromAppId = CSearchSuggestionsProvider::s_GetPackageFamilyNameFromAppId(pszItem, &v15);
     if ( (int)(PackageFamilyNameFromAppId + 0x80000000) < 0 || PackageFamilyNameFromAppId == -2147023728 )
     {
       v9 = v15;
       PackageFamilyNameFromAppId = 0;
-      *a1 = (char *)v8;
+      *a1 = v8;
       *a2 = v9;
       pszItem = 0LL;
       v20 = 0LL;

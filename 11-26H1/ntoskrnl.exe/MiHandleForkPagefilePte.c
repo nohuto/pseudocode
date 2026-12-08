@@ -183,7 +183,7 @@ __int64 __fastcall MiHandleForkPagefilePte(__int64 a1, unsigned __int64 a2, __in
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v34);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v34);
     }
     while ( *(__int64 *)(v16 + 24) < 0 );
   }

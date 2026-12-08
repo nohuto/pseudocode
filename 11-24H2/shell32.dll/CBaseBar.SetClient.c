@@ -11,13 +11,13 @@
 
 __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a2)
 {
-  __int64 *v2; // r14
+  IUnknown *v2; // r14
   _QWORD *v4; // rdi
   __int64 v6; // rcx
-  char *v7; // r12
+  unsigned __int64 v7; // r12
   int v8; // esi
 
-  v2 = (__int64 *)(this + 48);
+  v2 = (IUnknown *)(this + 48);
   v4 = (_QWORD *)(this + 56);
   if ( *(_QWORD *)(this + 48) )
   {
@@ -32,16 +32,16 @@ __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
     }
-    v7 = (char *)(this + 64);
-    SafeRelease<IViewSettings>((__int64 *)(this + 64));
+    v7 = this + 64;
+    SafeRelease<IViewSettings>((IUnknown *)(this + 64));
     SafeRelease<IViewSettings>(v2);
   }
   else
   {
-    v7 = (char *)(this + 64);
+    v7 = this + 64;
   }
   v8 = 0;
-  *v2 = (__int64)a2;
+  v2->lpVtbl = (struct IUnknownVtbl *)a2;
   if ( a2 )
   {
     ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
@@ -54,11 +54,14 @@ __int64 __fastcall CBaseBar::SetClient(unsigned __int64 this, struct IUnknown *a
         return 2147942414LL;
       }
     }
-    v8 = (**(__int64 (__fastcall ***)(__int64, GUID *, char *))*v2)(*v2, &GUID_ea5f2d61_e008_11cf_99cb_00c04fd64497, v7);
+    v8 = (*(__int64 (__fastcall **)(struct IUnknownVtbl *, GUID *, unsigned __int64))v2->lpVtbl->QueryInterface)(
+           v2->lpVtbl,
+           &GUID_ea5f2d61_e008_11cf_99cb_00c04fd64497,
+           v7);
     if ( v8 >= 0 )
     {
-      v8 = (**(__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))*v2)(
-             *v2,
+      v8 = (*(__int64 (__fastcall **)(struct IUnknownVtbl *, GUID *, _QWORD *))v2->lpVtbl->QueryInterface)(
+             v2->lpVtbl,
              &GUID_eb0fe175_1a3a_11d0_89b3_00a0c90a90ac,
              v4);
       if ( v8 >= 0 )

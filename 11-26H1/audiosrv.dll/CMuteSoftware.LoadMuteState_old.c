@@ -34,12 +34,12 @@ __int64 __fastcall CMuteSoftware::LoadMuteState_old(CMuteSoftware *this)
     if ( v2 >= 0 )
     {
       memset(&pvar, 0, sizeof(pvar));
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x15u,
           (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids,
           *((const wchar_t **)this + 4));
@@ -50,12 +50,12 @@ __int64 __fastcall CMuteSoftware::LoadMuteState_old(CMuteSoftware *this)
              &pvar);
       if ( v2 >= 0 && pvar.vt == 11 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x16u,
             (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids,
             *((const wchar_t **)this + 4),
@@ -64,12 +64,12 @@ __int64 __fastcall CMuteSoftware::LoadMuteState_old(CMuteSoftware *this)
         v4 = pvar.iVal == -1;
         *((_DWORD *)this + 6) = v4;
         *((_BYTE *)this + 96) = 1;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           LODWORD(v6) = v4;
-          WPP_SF_Sl(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, v3, *((const wchar_t **)this + 4), v6);
+          WPP_SF_Sl(WPP_GLOBAL_Control->Logger, 0x17u, v3, *((const wchar_t **)this + 4), v6);
         }
       }
       PropVariantClear(&pvar);

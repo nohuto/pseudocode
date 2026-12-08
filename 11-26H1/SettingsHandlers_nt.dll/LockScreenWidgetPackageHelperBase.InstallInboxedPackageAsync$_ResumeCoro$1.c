@@ -62,7 +62,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync__R
   __int64 *VolumeToInstallPackageAsync; // rax
   const struct winrt::impl::slim_source_location *v12; // rax
   _lambda_12ef4a55c56a96ec7ad58335194b061f_ *v13; // rdi
-  bool v14; // r12
+  _BOOL8 v14; // r12
   __int64 *v15; // r15
   char v16; // al
   volatile signed __int32 **v17; // rcx
@@ -184,7 +184,7 @@ LABEL_14:
           (winrt *)(a1 + 88));
         winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,1>>((winrt::cancellable_promise **)(a1 + 56));
         _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)(a1 + 48));
-        v14 = 0;
+        LOBYTE(v14) = 0;
         *(_QWORD *)(a1 + 96) = 0LL;
         v15 = (__int64 *)(a1 + 16);
         v16 = winrt::Windows::Foundation::operator==(

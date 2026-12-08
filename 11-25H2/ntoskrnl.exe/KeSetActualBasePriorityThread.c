@@ -62,22 +62,21 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   unsigned __int64 updated; // rax
   struct _KPRCB *v17; // rcx
   unsigned __int64 v18; // rdi
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   unsigned __int64 v20; // rcx
   int v21; // r8d
   volatile signed __int32 *v22; // rcx
-  unsigned __int32 v24; // eax
-  __int64 v25; // rdx
-  unsigned __int32 v26; // ett
-  int v27; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v28; // [rsp+70h] [rbp+18h] BYREF
+  signed __int32 v24; // eax
+  signed __int32 v25; // ett
+  int v26; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v27; // [rsp+70h] [rbp+18h] BYREF
 
-  v27 = 0;
+  v26 = 0;
   if ( *(_UNKNOWN **)(BugCheckParameter1 + 544) == &KiInitialProcess )
   {
     return 1LL;
   }
-  v28 = 0LL;
+  v27 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -130,9 +129,9 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   *(_WORD *)(BugCheckParameter1 + 518) &= 0xF00Fu;
   *(_BYTE *)(BugCheckParameter1 + 870) = 0;
   KiAdjustRealtimePriorityFloor(BugCheckParameter1, a2);
-  v13 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
+  v13 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
   v15 = *(char *)(BugCheckParameter1 + 195);
-  v27 = v13;
+  v26 = v13;
   if ( v13 != v15 )
   {
     if ( (_KTHREAD *)BugCheckParameter1 == CurrentThread && CurrentPrcb->NestingLevel == (_BYTE)v14 )
@@ -141,7 +140,7 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
       updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, BugCheckParameter1, v14);
       v17 = KeGetCurrentPrcb();
       v18 = updated;
-      SchedulerAssist = (unsigned __int32 *)v17->SchedulerAssist;
+      SchedulerAssist = (signed __int32 *)v17->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
@@ -149,14 +148,12 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
         do
         {
           v25 = v24;
-          LODWORD(v25) = v24 & 0xFFDFFFFF;
-          v26 = v24;
-          v24 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v24 & 0xFFDFFFFF, v24);
+          v24 = _InterlockedCompareExchange(SchedulerAssist, v24 & 0xFFDFFFFF, v24);
         }
-        while ( v26 != v24 );
+        while ( v25 != v24 );
         if ( (v24 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v17, v25, SchedulerAssist);
+          KiRemoveSystemWorkPriorityKick((__int64)v17);
         }
       }
       _enable();
@@ -165,29 +162,28 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
     {
       v18 = *(_QWORD *)(BugCheckParameter1 + 72);
     }
-    v20 = v18 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(BugCheckParameter1);
+    v20 = v18 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((PKTHREAD)BugCheckParameter1);
     if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x20) != 0 )
     {
       _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 5u);
     }
-    v21 = v27;
+    v21 = v26;
     *(_QWORD *)(BugCheckParameter1 + 32) = v20;
-    KiSetPriorityThread(BugCheckParameter1, &v28, v21);
+    KiSetPriorityThread((PKTHREAD)BugCheckParameter1, &v27, v21);
   }
   v22 = *(volatile signed __int32 **)(BugCheckParameter1 + 232);
   if ( v22 && (*(_BYTE *)v22 & 0x7F) == 0x15 )
   {
-    KiPriQueueThreadPriorityChanged(v22, BugCheckParameter1);
+    KiPriQueueThreadPriorityChanged(v22, (PKTHREAD)BugCheckParameter1);
   }
   else
   {
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   }
-  LOBYTE(v14) = CurrentIrql;
-  KiProcessDeferredReadyList(CurrentPrcb, &v28, v14);
+  KiProcessDeferredReadyList(CurrentPrcb, &v27, CurrentIrql);
   if ( (WORD2(PerfGlobalGroupMask[0]) & 0x2000) != 0 )
   {
-    EtwTracePriority(BugCheckParameter1, 0x531u, v9, a2, &v27);
+    EtwTracePriority(BugCheckParameter1, 0x531u, v9, a2, &v26);
   }
   return v9;
 }

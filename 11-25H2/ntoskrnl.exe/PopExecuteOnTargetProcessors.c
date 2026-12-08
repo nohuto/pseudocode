@@ -24,7 +24,7 @@
  *     PopQueueTargetDpc
  */
 
-__int64 __fastcall PopExecuteOnTargetProcessors(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall PopExecuteOnTargetProcessors(struct _KAFFINITY_EX *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   __int64 Object; // [rsp+30h] [rbp-49h] BYREF
   _QWORD v6[2]; // [rsp+38h] [rbp-41h] BYREF
@@ -41,7 +41,7 @@ __int64 __fastcall PopExecuteOnTargetProcessors(__int64 a1, __int64 a2, __int64 
   v13 = 0;
   v6[1] = v6;
   v6[0] = v6;
-  v7[1] = *(_QWORD *)(a1 + 8);
+  v7[1] = a1->Bitmap[0];
   v11[4] = v7;
   v7[0] = a1;
   v11[0] = a2;

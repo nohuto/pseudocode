@@ -27,11 +27,11 @@ __int64 __fastcall AudioSessionDestroy(CServerAudioSessionControl **a1)
          _lambda_b4cb8953ddd9016186cd5ae31274160b_::_lambda_invoker_cdecl_);
   CWatchdogTimer<1>::CWatchdogTimer<1>(pv, (_TP_TIMER *)v5[1], v4, (_TP_TIMER *)L"AudioSessionDestroy", pftDueTime);
   v6 = CServerAudioSessionControl::RemoveClientReference(v1);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x28u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, v6);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, v6);
   }
   *a1 = 0LL;
   CWatchdogTimer<1>::~CWatchdogTimer<1>((__int64)pv);

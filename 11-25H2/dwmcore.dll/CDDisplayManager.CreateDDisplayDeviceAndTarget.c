@@ -28,7 +28,7 @@ __int64 __fastcall CDDisplayManager::CreateDDisplayDeviceAndTarget(
   __int64 v14; // rax
   int v15; // eax
   __int64 v16; // rdx
-  unsigned int v17; // r13d
+  LONG HighPart; // r13d
   __int64 v18; // rbx
   char v19; // r15
   unsigned int i; // r14d
@@ -51,7 +51,7 @@ __int64 __fastcall CDDisplayManager::CreateDDisplayDeviceAndTarget(
   unsigned int v38; // [rsp+58h] [rbp-49h] BYREF
   int v39; // [rsp+5Ch] [rbp-45h] BYREF
   __int64 v40; // [rsp+60h] [rbp-41h] BYREF
-  unsigned __int64 v41; // [rsp+68h] [rbp-39h]
+  struct _LUID v41; // [rsp+68h] [rbp-39h]
   __int64 (__fastcall ***v42)(_QWORD, GUID *, __int64 **); // [rsp+70h] [rbp-31h] BYREF
   HSTRING string; // [rsp+78h] [rbp-29h] BYREF
   _QWORD v44[2]; // [rsp+80h] [rbp-21h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall CDDisplayManager::CreateDDisplayDeviceAndTarget(
   *a4 = 0LL;
   v45 = a4;
   LowPart = a2.LowPart;
-  v41 = (unsigned __int64)a2;
+  v41 = a2;
   *a5 = 0LL;
   v46 = a5;
   if ( a3 != -1 )
@@ -107,7 +107,7 @@ __int64 __fastcall CDDisplayManager::CreateDDisplayDeviceAndTarget(
             v8 = v15;
             if ( v15 >= 0 )
             {
-              v17 = HIDWORD(v41);
+              HighPart = v41.HighPart;
               v18 = 0LL;
               v36 = 0LL;
               v19 = 0;
@@ -197,8 +197,8 @@ LABEL_37:
                     goto LABEL_38;
                   }
                   v44[1] = v44[0];
-                  v41 = __PAIR64__(v17, LowPart);
-                  if ( __PAIR64__(v17, LowPart) == v44[0] )
+                  v41 = (struct _LUID)__PAIR64__(HighPart, LowPart);
+                  if ( __PAIR64__(HighPart, LowPart) == v44[0] )
                   {
                     v23 = v18;
                     v19 = 1;

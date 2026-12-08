@@ -62,7 +62,7 @@ void __fastcall NtfsOnDiskFullWorker(__int64 a1, __int64 a2)
     }
   }
   NtfsFillVcbVolumeGuid(a1);
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&UnicodeString, v19);
+  NtfsRepairGetVolumeId(a1, v4, 1, &UnicodeString, v19);
   if ( (Microsoft_Windows_NtfsEnableBits & 0x2000) != 0 )
   {
     v7 = &word_140066E08;

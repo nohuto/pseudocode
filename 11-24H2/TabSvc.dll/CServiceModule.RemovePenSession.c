@@ -14,7 +14,7 @@
 
 void __fastcall CServiceModule::RemovePenSession(CServiceModule *this, int a2)
 {
-  struct _GUID *v4; // rbx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rbx
   __int64 v5; // rcx
   __int64 v6; // r8
   __int64 v7; // r9
@@ -26,10 +26,11 @@ void __fastcall CServiceModule::RemovePenSession(CServiceModule *this, int a2)
   int v14; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x29u,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::RemovePenSession",
@@ -69,10 +70,10 @@ void __fastcall CServiceModule::RemovePenSession(CServiceModule *this, int a2)
       v4 = WPP_GLOBAL_Control;
     }
   }
-  if ( v4 != (struct _GUID *)&WPP_GLOBAL_Control && (v4[1].Data4[4] & 0x10) != 0 )
+  if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v4[1].Data1,
+      v4->Logger,
       0x2Au,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::RemovePenSession");

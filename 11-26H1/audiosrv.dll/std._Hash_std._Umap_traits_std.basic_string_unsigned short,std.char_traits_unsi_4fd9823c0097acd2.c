@@ -35,7 +35,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,wistd::unique_ptr<A
   __int64 v17; // rax
   unsigned __int64 v18; // rax
   __int128 v20; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD *v21; // [rsp+30h] [rbp-28h] BYREF
+  __int64 *v21; // [rsp+30h] [rbp-28h] BYREF
   char *v22; // [rsp+38h] [rbp-20h]
 
   v21 = a1 + 1;

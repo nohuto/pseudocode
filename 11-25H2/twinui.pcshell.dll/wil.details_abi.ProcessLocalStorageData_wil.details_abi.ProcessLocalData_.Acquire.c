@@ -26,7 +26,7 @@ signed int __fastcall wil::details_abi::ProcessLocalStorageData<wil::details_abi
   bool *v9; // r9
   int Pointer; // eax
   void *v11; // rdx
-  int v12; // ebx
+  signed int v12; // ebx
   __int64 v13; // rdx
   _DWORD *v14; // rcx
   void *v15; // rdx

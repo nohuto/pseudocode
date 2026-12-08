@@ -11,9 +11,9 @@
 
 void __fastcall CTabTipProcessInfo::_AddRemoveUserAgentStringKey(int a1)
 {
-  struct _GUID *v2; // rcx
-  __int64 v3; // rax
-  struct _GUID *v4; // rax
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
+  TRACEHANDLE Logger; // rax
+  WPP_TRACE_CONTROL_BLOCK *v4; // rax
   __int64 v5; // rcx
   __int16 v6; // [rsp+20h] [rbp-40h] BYREF
   __int128 v7; // [rsp+22h] [rbp-3Eh]
@@ -22,8 +22,8 @@ void __fastcall CTabTipProcessInfo::_AddRemoveUserAgentStringKey(int a1)
   __int16 v10; // [rsp+56h] [rbp-Ah]
 
   v2 = WPP_GLOBAL_Control;
-  v3 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v3 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
     v6 = 56;
     *(_OWORD *)&v8[16] = 0LL;
@@ -35,13 +35,13 @@ void __fastcall CTabTipProcessInfo::_AddRemoveUserAgentStringKey(int a1)
     BYTE2(v7) = 1;
     *(_OWORD *)&v8[6] = MobTabEventGuid;
     WORD2(v7) = 1559;
-    EtwLogTraceEvent(v3, (__int64)&v6);
+    EtwLogTraceEvent(Logger, (__int64)&v6);
     v2 = WPP_GLOBAL_Control;
   }
-  if ( v2 != (struct _GUID *)&WPP_GLOBAL_Control && (v2[1].Data4[4] & 0x10) != 0 )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v2[1].Data1,
+      v2->Logger,
       0x16u,
       (__int64)&WPP_f79c4a7dc4b1377fcdf65dcd386ba367_Traceguids,
       "PENSERVICE_CTabTipProcessInfo::_AddRemoveUserAgentStringKey");
@@ -57,16 +57,17 @@ void __fastcall CTabTipProcessInfo::_AddRemoveUserAgentStringKey(int a1)
     RemoveUserAgentString(0x200u);
   }
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x17u,
       (__int64)&WPP_f79c4a7dc4b1377fcdf65dcd386ba367_Traceguids,
       "PENSERVICE_CTabTipProcessInfo::_AddRemoveUserAgentStringKey");
     v4 = WPP_GLOBAL_Control;
   }
-  v5 = *(_QWORD *)v4[3].Data4;
+  v5 = v4[1].Logger;
   if ( v5 )
   {
     v6 = 56;

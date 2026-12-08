@@ -90,7 +90,7 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
       *(struct tagTHREADINFO ***)(a1 + 656));
     if ( (*(_DWORD *)(v11 + 8) & 0x100) != 0 )
     {
-      xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v11 + 56LL), 0LL, 0LL, 1LL, 0);
+      xxxActivateWindowWithOptions(*(struct tagWND **)(*(_QWORD *)v11 + 56LL), 0, 0, 1, 0);
     }
     else
     {

@@ -13,9 +13,8 @@
 __int64 __fastcall MiReferencePagePartition(__int64 a1, int a2, _QWORD *a3)
 {
   unsigned __int8 v5; // bl
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  unsigned int v8; // esi
+  __int64 v6; // r8
+  unsigned int v7; // esi
 
   *a3 = 0LL;
   if ( a2 )
@@ -33,12 +32,12 @@ __int64 __fastcall MiReferencePagePartition(__int64 a1, int a2, _QWORD *a3)
   if ( PsReferencePartitionSafe(*(_QWORD *)(*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL))
                                           + 256LL)) )
   {
-    *a3 = v7;
-    v8 = 0;
+    *a3 = v6;
+    v7 = 0;
   }
   else
   {
-    v8 = -1073741558;
+    v7 = -1073741558;
   }
   if ( v5 != 17 )
   {
@@ -47,11 +46,10 @@ __int64 __fastcall MiReferencePagePartition(__int64 a1, int a2, _QWORD *a3)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v6) = v5;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
       }
       __writecr8(v5);
     }
   }
-  return v8;
+  return v7;
 }

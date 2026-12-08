@@ -26,7 +26,7 @@ char __fastcall WindowWrapper::v_CanHandleCloseRequest(WindowWrapper *this)
   v2 = 0;
   v10 = 0;
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v8,
+                     (struct tagRECT *)v8,
                      (__int64)v1,
                      (__int64)&v10);
   CurrentThreadId = GetCurrentThreadId();

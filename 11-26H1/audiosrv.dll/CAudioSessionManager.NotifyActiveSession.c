@@ -34,11 +34,11 @@ void __fastcall CAudioSessionManager::NotifyActiveSession(CAudioSessionManager *
   HANDLE ProcessHeap; // rax
   void (__fastcall **v25[7])(_QWORD, LPCRITICAL_SECTION *); // [rsp+20h] [rbp-38h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, 0LL);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, 0LL);
   }
   v4 = *((_DWORD *)this + 64);
   v5 = 2 * *(_DWORD *)(*((_QWORD *)a2 + 82) - 16LL) + 2;

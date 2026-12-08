@@ -23,7 +23,7 @@ __int64 __fastcall CAudioHistoryBufferManager::Remove(_RTL_CRITICAL_SECTION *thi
   v9 = 0LL;
   v6 = this;
   Node = ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-           (__int64)&this[1],
+           this + 1,
            a2,
            &v8,
            &v7,

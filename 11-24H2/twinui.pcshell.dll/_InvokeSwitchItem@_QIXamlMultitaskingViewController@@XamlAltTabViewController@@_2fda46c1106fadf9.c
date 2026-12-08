@@ -68,12 +68,12 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltTabV
   LPVOID pv[2]; // [rsp+58h] [rbp-51h] BYREF
   ApplicationViewHelpers *v26; // [rsp+68h] [rbp-41h] BYREF
   _BYTE v27[64]; // [rsp+70h] [rbp-39h] BYREF
-  __int128 v28; // [rsp+B0h] [rbp+7h] BYREF
-  __int128 v29; // [rsp+C0h] [rbp+17h] BYREF
+  struct tagRECT v28; // [rsp+B0h] [rbp+7h] BYREF
+  struct tagRECT v29; // [rsp+C0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 80) + 24LL))(*(_QWORD *)(a1 + 80));
-  v4 = (struct IUnknown *)__abi_winrt_ptr_ctor((__int64)a2);
+  v4 = (struct IUnknown *)__abi_winrt_ptr_ctor(a2);
   v24 = v4;
   AppViewDataSourceHelpers::TryGetApplicationViewForItem(&v26, (__int64)a2);
   v6 = v26;
@@ -91,9 +91,9 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltTabV
       v20 = 0LL;
       if ( v10(v9, PropW, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, &v20) >= 0 )
       {
-        *(_QWORD *)&v28 = v20;
-        v11 = (CWin32ApplicationView *)wil::cx_safe_cast<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,IInspectable *>((__int64 *)&v28);
-        *(_QWORD *)&v28 = v11;
+        *(_QWORD *)&v28.left = v20;
+        v11 = (CWin32ApplicationView *)wil::cx_safe_cast<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,IInspectable *>((__int64 *)&v28.left);
+        *(_QWORD *)&v28.left = v11;
         __abi_winrt_ptr_assign(&v24, (__int64)v11);
         __abi_winrt_ptr_dtor(v11);
         v12 = Msg;
@@ -164,7 +164,7 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltTabV
     }
     v21 = 0LL;
     v16 = (unsigned int *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
-                            (__int64 *)&v28,
+                            (__int64 *)&v28.left,
                             &v29);
     v17 = (__int64 *)winrt::to_hstring((winrt::hstring *)&v22, v16);
     tip2::tip_test<tip2::details::merged_data<winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupSwitchToTest,winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupSwitchToTest>>::operator->(
@@ -185,7 +185,7 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAltTabV
     LODWORD(v20) = 0;
     LODWORD(v22) = 2;
     v19 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
-            (__int64 *)&v28,
+            (__int64 *)&v28.left,
             &v29);
     TaskGroupsTraceLoggingProvider::TaskGroupInteracted<winrt::guid,enum TaskGroupSwitcherSurface,enum TaskGroupInteractionKind>(
       v19,

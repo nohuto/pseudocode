@@ -148,7 +148,7 @@ NTSTATUS IoReserveKsrPersistentMemoryEx(
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  DriverKsrGuid = PipGetDriverKsrGuid((__int64)DriverObject, &v49);
+  DriverKsrGuid = PipGetDriverKsrGuid(DriverObject, &v49);
   if ( DriverKsrGuid < 0 )
   {
     return DriverKsrGuid;
@@ -159,7 +159,7 @@ LABEL_33:
     v24 = 1;
     PersistentMemory = PipGetPersistentMemory(
                          (__int64)v42,
-                         (__int64)PhysicalDeviceObject,
+                         PhysicalDeviceObject,
                          (const void **)v43,
                          v45,
                          0LL,

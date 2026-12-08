@@ -11,24 +11,24 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Windows::Internal::UI::StartScreen::JumpListBrokered::QueryInterface(
         Windows::Internal::UI::StartScreen::JumpListBrokered *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r11
-  _DWORD *v6; // rcx
-  _DWORD *v7; // rcx
+  GUID *v6; // rcx
+  GUID *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r11
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   __int64 v11; // r10
-  _DWORD *v12; // rcx
+  GUID *v12; // rcx
   __int64 v13; // r10
   int v14; // ebx
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *v4 = v5;

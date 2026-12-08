@@ -50,7 +50,7 @@ __int64 __fastcall GetStreamFromParsingName(char *a1, __int64 a2, struct IStream
       }
       else
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
       }
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppbc);

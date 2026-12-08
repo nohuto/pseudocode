@@ -23,10 +23,10 @@ void LogOutput(size_t *a1, ...)
   v2 = 0;
   memset_0(v3, 0, sizeof(v3));
   StringCchVPrintfW(&v2, 0x400uLL, a1, va);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, &v2);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, &v2);
   }
 }

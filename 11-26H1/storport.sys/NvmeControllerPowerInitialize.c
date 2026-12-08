@@ -311,7 +311,10 @@ __int64 __fastcall NvmeControllerPowerInitialize(_SLIST_HEADER *a1)
       v39 = P;
       P = 0LL;
       *(_QWORD *)(*(_QWORD *)(v10 + 8) + 112LL) = v39;
-      KeInitializeDpc(*(PRKDPC *)(*(_QWORD *)(v10 + 8) + 112LL), NvmeFStateTimerDpcRoutine, (PVOID)a1[8].Alignment);
+      KeInitializeDpc(
+        *(PRKDPC *)(*(_QWORD *)(v10 + 8) + 112LL),
+        (PKDEFERRED_ROUTINE)NvmeFStateTimerDpcRoutine,
+        (PVOID)a1[8].Alignment);
       PoFxSetComponentLatency(**(POHANDLE **)(v10 + 8), 0, 0LL);
       PoFxSetComponentResidency(**(POHANDLE **)(v10 + 8), 0, 0LL);
     }

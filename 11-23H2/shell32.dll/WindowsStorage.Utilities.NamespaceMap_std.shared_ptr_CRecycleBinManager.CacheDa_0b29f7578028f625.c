@@ -35,7 +35,7 @@ __int64 __fastcall WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecy
     *(_BYTE *)(a2 + 16) = 0;
     if ( *(_BYTE *)(v5 + 56) )
     {
-      std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)a2, (_QWORD *)(v5 + 40));
+      std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)a2, (_QWORD *)(v5 + 40));
       *(_BYTE *)(a2 + 16) = 1;
     }
   }

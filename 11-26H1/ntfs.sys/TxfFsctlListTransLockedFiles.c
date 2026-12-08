@@ -39,7 +39,7 @@ __int64 __fastcall TxfFsctlListTransLockedFiles(
   unsigned int v20; // r14d
   __int64 v21; // r14
   int v22; // ecx
-  const void **v23; // rbx
+  UNICODE_STRING *v23; // rbx
   int v24; // ecx
   _QWORD *v25; // rdx
   PVOID v26; // rcx
@@ -48,13 +48,13 @@ __int64 __fastcall TxfFsctlListTransLockedFiles(
   PVOID v30; // [rsp+60h] [rbp-D8h] BYREF
   PVOID *v31; // [rsp+68h] [rbp-D0h]
   __int64 v32; // [rsp+70h] [rbp-C8h]
-  __int128 v33; // [rsp+78h] [rbp-C0h] BYREF
+  UNICODE_STRING v33; // [rsp+78h] [rbp-C0h] BYREF
   __int64 v34; // [rsp+88h] [rbp-B0h]
   __int64 v35; // [rsp+90h] [rbp-A8h]
   __int64 v36; // [rsp+98h] [rbp-A0h]
   __int64 v37; // [rsp+A0h] [rbp-98h]
   __int64 v38; // [rsp+A8h] [rbp-90h]
-  __int128 *v39; // [rsp+B0h] [rbp-88h]
+  UNICODE_STRING *v39; // [rsp+B0h] [rbp-88h]
   _QWORD *v40; // [rsp+B8h] [rbp-80h]
   PVOID *v41; // [rsp+C0h] [rbp-78h]
   unsigned int *v42; // [rsp+C8h] [rbp-70h]
@@ -71,7 +71,8 @@ __int64 __fastcall TxfFsctlListTransLockedFiles(
   v32 = 0LL;
   v37 = 0LL;
   v45 = 0LL;
-  v33 = 0uLL;
+  *(_QWORD *)&v33.Length = 0LL;
+  v33.Buffer = 0LL;
   v29[0] = 0;
   v31 = &v30;
   v30 = &v30;
@@ -106,7 +107,7 @@ __int64 __fastcall TxfFsctlListTransLockedFiles(
         v37 = *(_QWORD *)(v34 + 16);
         if ( (*(_DWORD *)(a1 + 12) & 0x100) != 0 )
         {
-          NtfsAcquireExclusiveVcb(a1, v37, 1);
+          NtfsAcquireExclusiveVcb((GUID *)a1, v37, 1);
         }
         else
         {
@@ -181,7 +182,7 @@ __int64 __fastcall TxfFsctlListTransLockedFiles(
             if ( v22 == 0x200000 )
             {
               NtfsBuildNormalizedNameWithTxfIsolation(a1, v21, 0LL, 1, 1LL, 0LL, &v33);
-              v23 = (const void **)&v33;
+              v23 = &v33;
               v39 = &v33;
               goto LABEL_26;
             }
@@ -193,7 +194,7 @@ __int64 __fastcall TxfFsctlListTransLockedFiles(
             }
           }
           NtfsBuildNormalizedNameWithTxfIsolation(a1, v21, 0LL, 0, 0LL, 0LL, &v33);
-          v23 = (const void **)&v33;
+          v23 = &v33;
           v39 = &v33;
 LABEL_26:
           if ( *(_DWORD *)(v21 + 24) )
@@ -209,7 +210,7 @@ LABEL_26:
           ++v36;
           if ( v23 )
           {
-            v11 += (*(unsigned __int16 *)v23 + 53LL) & 0xFFFFFFFFFFFFFFF8uLL;
+            v11 += (v23->Length + 53LL) & 0xFFFFFFFFFFFFFFF8uLL;
           }
           else
           {
@@ -221,8 +222,8 @@ LABEL_26:
           {
             if ( v23 )
             {
-              memmove((void *)(v15 + 40), v23[1], *(unsigned __int16 *)v23);
-              *(_WORD *)(v15 + 2 * ((unsigned __int64)*(unsigned __int16 *)v23 >> 1) + 40) = 0;
+              memmove((void *)(v15 + 40), v23->Buffer, v23->Length);
+              *(_WORD *)(v15 + 2 * ((unsigned __int64)v23->Length >> 1) + 40) = 0;
             }
             else
             {

@@ -24,7 +24,7 @@ __int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, int 
   __int64 *v8; // rax
   signed __int8 v9; // cf
   __int64 *v10; // rdi
-  __int64 v11; // rdi
+  unsigned __int64 v11; // rdi
   int v12; // eax
   unsigned int v13; // eax
   unsigned int v14; // ecx
@@ -32,10 +32,7 @@ __int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, int 
   bool v16; // r8
   _QWORD *v17; // rax
   unsigned int v18; // edi
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  $782CF2A81CAEA01CE164638178FA3227 *v23; // rdx
+  bool v19; // zf
 
   v3 = 0LL;
   if ( a3 )
@@ -90,7 +87,7 @@ __int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, int 
       }
       goto LABEL_28;
     }
-    RtlAvlRemoveNode(a1, v11);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)a1, v11);
     if ( MiInsertPreviouslyRegisteredHotPatchRecord(v11) )
     {
       v3 = 0LL;
@@ -130,13 +127,10 @@ LABEL_28:
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E37610);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140E37610);
-    if ( CurrentThread->SpecialApcDisable++ == -1 )
+    v19 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v19 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      v23 = &CurrentThread->152;
-      if ( ($782CF2A81CAEA01CE164638178FA3227 *)v23->ApcState.ApcListHead[0].Flink != v23 )
-      {
-        KiCheckForKernelApcDelivery(v19, v23, v20, v21);
-      }
+      KiCheckForKernelApcDelivery();
     }
   }
   if ( v3 )

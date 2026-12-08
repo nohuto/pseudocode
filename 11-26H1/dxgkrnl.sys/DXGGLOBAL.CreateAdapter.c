@@ -137,7 +137,7 @@ __int64 __fastcall DXGGLOBAL::CreateAdapter(
               *(_QWORD *)(v12 + 4884));
           }
         }
-        DpiReportAdapter((__int64)DeviceObject, v12);
+        DpiReportAdapter(DeviceObject, v12);
         if ( *(_QWORD *)(v12 + 3240) )
         {
           DXGADAPTER::ReportNodeMetadata((DXGADAPTER *)v12);

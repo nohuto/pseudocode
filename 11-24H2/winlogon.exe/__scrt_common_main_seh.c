@@ -80,7 +80,7 @@ LABEL_19:
   }
   show_window_mode = _scrt_get_show_window_mode();
   narrow_winmain_command_line_0 = (CHAR *)o__get_narrow_winmain_command_line_0();
-  v0 = WinMain(&_ImageBase, 0LL, narrow_winmain_command_line_0, show_window_mode);
+  v0 = WinMain((HINSTANCE)&_ImageBase, 0LL, narrow_winmain_command_line_0, show_window_mode);
   if ( !_scrt_is_managed_app() )
   {
 LABEL_20:

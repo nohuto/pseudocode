@@ -119,7 +119,7 @@ LABEL_17:
       v20 = v34;
       goto LABEL_17;
     }
-    Bounds = CFilterEffect::GetBounds(v18, a2, &v37);
+    Bounds = CFilterEffect::GetBounds(v18, a2, (__int64)&v37);
     v8 = Bounds;
     if ( Bounds < 0 )
     {

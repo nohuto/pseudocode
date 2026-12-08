@@ -58,7 +58,7 @@ ULONG __fastcall McTemplateU0qqqqxxqx_EventWriteTransfer(
   v25 = 4LL;
   v27 = 8LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_DCOMPEVENT_RESOURCE_OPEN,
            a3,
            9u,

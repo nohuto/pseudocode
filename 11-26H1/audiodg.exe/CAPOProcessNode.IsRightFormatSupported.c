@@ -48,15 +48,11 @@ __int64 __fastcall CAPOProcessNode::IsRightFormatSupported(
   v9 = v8;
   if ( v8 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x14u,
-        (__int64)&WPP_496326a9332835a20bc420e16054d0e2_Traceguids,
-        v8);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_496326a9332835a20bc420e16054d0e2_Traceguids, v8);
     }
     AudDGTraceLoggingErrorHelper("CAPOProcessNode::IsRightFormatSupported", 775, v9);
   }

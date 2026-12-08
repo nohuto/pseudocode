@@ -33,7 +33,7 @@
 // Hidden C++ exception states: #wind=11
 __int64 __fastcall CMonitorManager::Initialize(CMonitorManager *this, int a2, __int64 a3, const unsigned int *a4)
 {
-  CMonitorManager::CaptureMonitor *v4; // r14
+  CMonitorManager *v4; // r14
   int restarted; // edi
   __int64 v6; // rdx
   __int64 v7; // r8
@@ -45,7 +45,7 @@ __int64 __fastcall CMonitorManager::Initialize(CMonitorManager *this, int a2, __
   struct IMMDevice *v13; // rbx
   HRESULT (__stdcall *GetId)(IMMDevice *, LPWSTR *); // rdi
   int v15; // eax
-  _QWORD *v16; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v16; // rcx
   unsigned __int16 v17; // dx
   void *v18; // rcx
   unsigned __int16 *v19; // r8
@@ -56,7 +56,7 @@ __int64 __fastcall CMonitorManager::Initialize(CMonitorManager *this, int a2, __
   _QWORD *v24; // rbx
   __int64 v25; // rdx
   __int64 v26; // rcx
-  __int64 *v27; // rax
+  struct IAudioEndpointVolumeCallback **v27; // rax
   CMonitorManager::CaptureMonitor *v28; // rbx
   int *v30; // rbx
   int *v31; // rbx
@@ -87,11 +87,11 @@ __int64 __fastcall CMonitorManager::Initialize(CMonitorManager *this, int a2, __
   v50 = a2;
   v49 = this;
   v4 = this;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
   }
   v39 = 0LL;
   v42 = 0LL;
@@ -133,9 +133,7 @@ __int64 __fastcall CMonitorManager::Initialize(CMonitorManager *this, int a2, __
   {
     ((void (__fastcall *)(struct IUnknown *, __int64))v10->lpVtbl[3].Release)(v10, 1LL);
   }
-  restarted = ((__int64 (__fastcall *)(struct IUnknown *, CMonitorManager::CaptureMonitor *))(*v9)->lpVtbl[2].QueryInterface)(
-                *v9,
-                v4);
+  restarted = ((__int64 (__fastcall *)(struct IUnknown *, CMonitorManager *))(*v9)->lpVtbl[2].QueryInterface)(*v9, v4);
   if ( restarted < 0
     || (restarted = ((__int64 (__fastcall *)(struct IUnknown *, __int64, __int64, __int64 *))(*v9)->lpVtbl[1].QueryInterface)(
                       *v9,
@@ -148,27 +146,23 @@ __int64 __fastcall CMonitorManager::Initialize(CMonitorManager *this, int a2, __
         restarted < 0) )
   {
 LABEL_68:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x10u,
-        (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-        restarted);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, restarted);
     }
     v26 = *((_QWORD *)v4 + 8);
     if ( v26 )
     {
-      (*(void (__fastcall **)(__int64, CMonitorManager::CaptureMonitor *))(*(_QWORD *)v26 + 56LL))(v26, v4);
+      (*(void (__fastcall **)(__int64, CMonitorManager *))(*(_QWORD *)v26 + 56LL))(v26, v4);
       ATL::CComPtrBase<IPart>::Release((_QWORD *)v4 + 8);
     }
     while ( v43 )
     {
-      v27 = ATL::CAtlList<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::RemoveHead(
-              (__int64 **)&v42,
-              &v52);
+      v27 = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::RemoveHead(
+                                                      (__int64 **)&v42,
+                                                      &v52);
       ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v49, *v27);
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v52);
       v28 = v49;
@@ -225,15 +219,15 @@ LABEL_27:
       if ( v15 < 0 )
       {
         v16 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x800000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_33;
         }
         v17 = 11;
 LABEL_32:
-        WPP_SF_d(v16[2], v17, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v15);
+        WPP_SF_d(v16->Logger, v17, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v15);
 LABEL_33:
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v34);
         wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v33);
@@ -245,11 +239,11 @@ LABEL_62:
         wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v32);
         goto LABEL_63;
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids);
       }
       v19 = (unsigned __int16 *)&LocaleName;
       if ( !(_BYTE)v50 )
@@ -262,18 +256,18 @@ LABEL_62:
       if ( v15 < 0 )
       {
         v16 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x800000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_33;
         }
         v17 = 13;
         goto LABEL_32;
       }
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x800000) == 0
+        || WPP_GLOBAL_Control->Level < 4u )
       {
         v21 = v33;
       }
@@ -281,7 +275,7 @@ LABEL_62:
       {
         v21 = v33;
         WPP_SF_qq(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xEu,
           (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
           v33,
@@ -309,15 +303,11 @@ LABEL_62:
           v20 = v40;
           goto LABEL_58;
         }
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xFu,
-            (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-            v50);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v50);
         }
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v34);
         wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v33);

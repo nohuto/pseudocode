@@ -9,23 +9,23 @@
 
 __int64 __fastcall RaidDriverDeviceControlIrp(__int64 a1, _IRP *a2)
 {
-  __int64 CurrentStackLocation; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   unsigned int v4; // ebx
   unsigned int ExtensionDriver; // eax
 
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   a2->IoStatus.Information = 0LL;
-  if ( *(_DWORD *)(CurrentStackLocation + 24) == 15122436 )
+  if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 15122436 )
   {
     ExtensionDriver = LoadExtensionDriver();
     goto LABEL_6;
   }
-  if ( *(_DWORD *)(CurrentStackLocation + 24) == 15122440 )
+  if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 15122440 )
   {
     ExtensionDriver = UnloadExtensionDriver(
-                        CurrentStackLocation,
+                        (__int64)CurrentStackLocation,
                         (__int64)a2,
-                        (unsigned int)(*(_DWORD *)(CurrentStackLocation + 24) - 15122436));
+                        CurrentStackLocation->Parameters.Read.ByteOffset.LowPart - 15122436);
 LABEL_6:
     v4 = ExtensionDriver;
     goto LABEL_7;

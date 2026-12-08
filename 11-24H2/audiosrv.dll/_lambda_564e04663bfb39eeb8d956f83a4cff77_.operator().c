@@ -8,7 +8,7 @@
 
 bool __fastcall lambda_564e04663bfb39eeb8d956f83a4cff77_::operator()(__int64 **a1)
 {
-  char v2; // bl
+  bool v2; // bl
   __int64 v3; // rdx
   unsigned __int16 **v4; // rax
   _QWORD *v5; // rcx

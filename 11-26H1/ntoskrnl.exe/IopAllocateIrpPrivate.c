@@ -16,7 +16,7 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-_SLIST_ENTRY *__fastcall IopAllocateIrpPrivate(__int64 a1, char a2, char a3)
+_SLIST_ENTRY *__fastcall IopAllocateIrpPrivate(PDEVICE_OBJECT a1, char a2, char a3)
 {
   char v4; // r14
   struct _KPRCB *CurrentPrcb; // rsi
@@ -37,7 +37,7 @@ _SLIST_ENTRY *__fastcall IopAllocateIrpPrivate(__int64 a1, char a2, char a3)
 
   v19 = 0;
   v4 = a2;
-  if ( a1 && (a1 == -1 || (*(_DWORD *)(a1 + 48) & 0x8000000) != 0) )
+  if ( a1 && (a1 == (PDEVICE_OBJECT)-1LL || (a1->Flags & 0x8000000) != 0) )
   {
     v4 = a2 + 2;
     v19 = 1;

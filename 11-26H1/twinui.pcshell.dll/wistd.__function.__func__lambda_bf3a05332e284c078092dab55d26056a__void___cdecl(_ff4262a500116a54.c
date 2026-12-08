@@ -13,6 +13,6 @@ __int64 *__fastcall wistd::__function::__func__lambda_bf3a05332e284c078092dab55d
   *a2 = &off_18079EA98;
   a2[1] = *(_QWORD *)(a1 + 8);
   return wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-           a2 + 2,
+           (HSTRING_HEADER *)(a2 + 2),
            (__int64 *)(a1 + 16));
 }

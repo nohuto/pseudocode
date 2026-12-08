@@ -30,7 +30,7 @@
 __int64 __fastcall AlpcpReceiveMessagePort(__int64 *a1, unsigned __int8 a2, LARGE_INTEGER *a3, ULONG_PTR *a4, LONG a5)
 {
   struct _KTHREAD *CurrentThread; // r12
-  __int64 v6; // r13
+  __int64 *v6; // r13
   __int64 v7; // rdi
   volatile signed __int64 *v8; // r14
   __int64 *v9; // rsi
@@ -75,7 +75,7 @@ __int64 __fastcall AlpcpReceiveMessagePort(__int64 *a1, unsigned __int8 a2, LARG
   struct _KTHREAD *v49; // [rsp+30h] [rbp-58h]
 
   CurrentThread = KeGetCurrentThread();
-  v6 = (__int64)a1;
+  v6 = a1;
   v7 = *a1;
   v49 = CurrentThread;
   v8 = (volatile signed __int64 *)(*a1 + 352);
@@ -259,7 +259,7 @@ LABEL_169:
             }
             KeAbPostRelease(v7 + 352);
             AlpcpUnlockMessage((ULONG_PTR)HeadLargeQueue);
-            v6 = (__int64)a1;
+            v6 = a1;
           }
           goto LABEL_2;
         }
@@ -408,13 +408,13 @@ LABEL_30:
           AlpcpLogWaitForNewMessage(v7);
         }
         v28 = *(void **)(v7 + 248);
-        if ( _bittestandreset((signed __int32 *)(v6 + 48), 2u) )
+        if ( _bittestandreset((signed __int32 *)v6 + 12, 2u) )
         {
-          v30 = AlpcpSignalAndWait(v6, v28, WrLpcReceive, a2, a3, 0);
+          v30 = AlpcpSignalAndWait((__int64)v6, v28, WrLpcReceive, a2, a3, 0);
         }
         else
         {
-          v29 = *(_DWORD *)(v6 + 48);
+          v29 = *((_DWORD *)v6 + 12);
           KeLeaveCriticalRegionThread();
           v30 = KeWaitForSingleObject(v28, WrLpcReceive, a2, (v29 & 0x200000) != 0, a3);
           v31 = KeGetCurrentThread();
@@ -499,13 +499,13 @@ LABEL_30:
       AlpcpLogWaitForNewMessage(v7);
     }
     p_KernelStack = &CurrentThread[1].KernelStack;
-    if ( _bittestandreset((signed __int32 *)(v6 + 48), 2u) )
+    if ( _bittestandreset((signed __int32 *)v6 + 12, 2u) )
     {
-      v30 = AlpcpSignalAndWait(v6, p_KernelStack, WrLpcReceive, a2, a3, 0);
+      v30 = AlpcpSignalAndWait((__int64)v6, p_KernelStack, WrLpcReceive, a2, a3, 0);
     }
     else
     {
-      v33 = *(_DWORD *)(v6 + 48);
+      v33 = *((_DWORD *)v6 + 12);
       KeLeaveCriticalRegionThread();
       v30 = KeWaitForSingleObject(p_KernelStack, WrLpcReceive, a2, (v33 & 0x200000) != 0, a3);
       v34 = KeGetCurrentThread();

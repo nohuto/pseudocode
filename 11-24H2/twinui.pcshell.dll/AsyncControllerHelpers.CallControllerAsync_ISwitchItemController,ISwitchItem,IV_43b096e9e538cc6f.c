@@ -30,18 +30,18 @@ __int64 AsyncControllerHelpers::CallControllerAsync<ISwitchItemController,ISwitc
   __int64 v13; // [rsp+40h] [rbp-10h] BYREF
   __int64 v14; // [rsp+48h] [rbp-8h] BYREF
   volatile signed __int32 *v15; // [rsp+88h] [rbp+38h] BYREF
-  va_list va; // [rsp+88h] [rbp+38h]
-  __int64 *v17; // [rsp+90h] [rbp+40h]
-  __int64 *v18; // [rsp+98h] [rbp+48h]
+  __int64 *v16; // [rsp+90h] [rbp+40h]
+  __int64 *v17; // [rsp+98h] [rbp+48h]
   va_list va1; // [rsp+A0h] [rbp+50h] BYREF
+  va_list va; // [rsp+88h] [rbp+38h]
 
   va_start(va1, a1);
   va_start(va, a1);
   v15 = va_arg(va1, volatile signed __int32 *);
+  v16 = va_arg(va1, __int64 *);
   v17 = va_arg(va1, __int64 *);
-  v18 = va_arg(va1, __int64 *);
-  v1 = v18;
-  v2 = v17;
+  v1 = v17;
+  v2 = v16;
   v4 = *a1;
   if ( v4 )
   {

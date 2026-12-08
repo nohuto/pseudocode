@@ -16,6 +16,6 @@ void __stdcall IoQueueWorkItem(
   _QWORD *v5; // rax
 
   IoWorkItem->Type = 0;
-  v5 = (_QWORD *)IopQueueWorkItemProlog((__int64)IoWorkItem, (__int64)WorkerRoutine, (__int64)Context);
+  v5 = (_QWORD *)IopQueueWorkItemProlog(IoWorkItem, (__int64)WorkerRoutine, (__int64)Context);
   ExQueueWorkItemFromIo(v5, QueueType);
 }

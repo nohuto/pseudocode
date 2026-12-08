@@ -24,7 +24,7 @@ void __fastcall CDefView::_DoColumnDropDownMenu(
         const struct tagPOINT *a4,
         bool a5)
 {
-  __int64 *v9; // rsi
+  IUnknown *v9; // rsi
   struct IUnknownVtbl *lpVtbl; // rcx
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // r11
   IUnknown *v12; // rcx
@@ -38,7 +38,7 @@ void __fastcall CDefView::_DoColumnDropDownMenu(
   __int64 v20; // [rsp+A0h] [rbp-1h] BYREF
   tagRECT Rect; // [rsp+A8h] [rbp+7h] BYREF
 
-  v9 = (__int64 *)&punkSite[138];
+  v9 = punkSite + 138;
   lpVtbl = punkSite[138].lpVtbl;
   if ( lpVtbl )
   {
@@ -60,7 +60,7 @@ void __fastcall CDefView::_DoColumnDropDownMenu(
         QueryInterface = punk->lpVtbl[1].QueryInterface;
         fmtid = a3->fmtid;
         pid = a3->pid;
-        if ( ((int (__fastcall *)(IUnknown *, _QWORD, GUID *, _QWORD, int, HWND, _QWORD, int, _DWORD, IUnknown *, struct IFilterCondition *))QueryInterface)(
+        if ( ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD, _QWORD, _DWORD, _DWORD, _QWORD, _QWORD))QueryInterface)(
                punk,
                0LL,
                &fmtid,
@@ -75,7 +75,7 @@ void __fastcall CDefView::_DoColumnDropDownMenu(
         {
           BYTE1(punkSite[152].lpVtbl) = 1;
           v12 = punk;
-          *v9 = (__int64)punk;
+          v9->lpVtbl = (struct IUnknownVtbl *)punk;
           ((void (__fastcall *)(IUnknown *))v12->lpVtbl->AddRef)(v12);
           if ( (unsigned int)operator==((__int64)&punkSite[156], (__int64)a3) )
           {
@@ -123,7 +123,7 @@ void __fastcall CDefView::_DoColumnDropDownMenu(
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v20);
           }
         }
-        SafeRelease<IViewSettings>((__int64 *)v15);
+        SafeRelease<IViewSettings>((IUnknown *)v15);
       }
       ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
     }

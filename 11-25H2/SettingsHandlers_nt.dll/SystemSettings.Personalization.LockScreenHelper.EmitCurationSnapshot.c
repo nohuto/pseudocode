@@ -57,7 +57,7 @@ void __fastcall SystemSettings::Personalization::LockScreenHelper::EmitCurationS
   _QWORD *NumberValue; // rdi
   winrt::hstring *v17; // rax
   unsigned __int16 *v18; // rdx
-  const WCHAR *v19; // rax
+  HRESULT (__cdecl *v19)(IUnknown *, const IID *const, void **); // rax
   int v20; // [rsp+20h] [rbp-158h]
   __int64 v21; // [rsp+40h] [rbp-138h] BYREF
   volatile signed __int32 *v22; // [rsp+48h] [rbp-130h] BYREF
@@ -67,25 +67,23 @@ void __fastcall SystemSettings::Personalization::LockScreenHelper::EmitCurationS
   int v26; // [rsp+5Ch] [rbp-11Ch] BYREF
   int v27; // [rsp+60h] [rbp-118h] BYREF
   int v28; // [rsp+64h] [rbp-114h] BYREF
-  const WCHAR *v29; // [rsp+68h] [rbp-110h] BYREF
-  struct IUnknown v30; // [rsp+70h] [rbp-108h] BYREF
-  __int64 v31; // [rsp+78h] [rbp-100h] BYREF
-  __int64 *v32; // [rsp+80h] [rbp-F8h]
-  struct IUnknown v33; // [rsp+88h] [rbp-F0h] BYREF
-  __int64 v34; // [rsp+90h] [rbp-E8h] BYREF
-  volatile signed __int32 *v35; // [rsp+98h] [rbp-E0h] BYREF
-  _BYTE v36[8]; // [rsp+A0h] [rbp-D8h] BYREF
-  const WCHAR *v37; // [rsp+A8h] [rbp-D0h] BYREF
-  __int64 v38[4]; // [rsp+B0h] [rbp-C8h] BYREF
-  _QWORD v39[4]; // [rsp+D0h] [rbp-A8h] BYREF
+  IUnknownVtbl v29; // [rsp+68h] [rbp-110h] BYREF
+  __int64 *v30; // [rsp+80h] [rbp-F8h]
+  struct IUnknown v31; // [rsp+88h] [rbp-F0h] BYREF
+  ULONG (__cdecl *v32)(IUnknown *); // [rsp+90h] [rbp-E8h] BYREF
+  volatile signed __int32 *v33; // [rsp+98h] [rbp-E0h] BYREF
+  _BYTE v34[8]; // [rsp+A0h] [rbp-D8h] BYREF
+  const WCHAR *v35; // [rsp+A8h] [rbp-D0h] BYREF
+  __int64 v36[4]; // [rsp+B0h] [rbp-C8h] BYREF
+  _QWORD v37[4]; // [rsp+D0h] [rbp-A8h] BYREF
   GUID pguid; // [rsp+F0h] [rbp-88h] BYREF
-  void *v41[4]; // [rsp+100h] [rbp-78h] BYREF
-  void *v42[4]; // [rsp+120h] [rbp-58h] BYREF
+  void *v39[4]; // [rsp+100h] [rbp-78h] BYREF
+  void *v40[4]; // [rsp+120h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+178h] [rbp+0h]
 
   v2 = a1;
-  v32 = a1;
-  v37 = a2;
+  v30 = a1;
+  v35 = a2;
   v24 = 0;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_LockReliabilityMeasuresWave2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_LockReliabilityMeasuresWave2>::GetImpl'::`2'::impl);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
@@ -102,7 +100,7 @@ void __fastcall SystemSettings::Personalization::LockScreenHelper::EmitCurationS
       v26 = 0;
       v7 = 0;
       v25 = 0;
-      winrt::Windows::Data::Json::JsonObject::JsonObject(&v33);
+      winrt::Windows::Data::Json::JsonObject::JsonObject(&v31);
       v8 = *v2;
       if ( *v2 )
       {
@@ -145,57 +143,57 @@ void __fastcall SystemSettings::Personalization::LockScreenHelper::EmitCurationS
                   break;
               }
               v28 = ++v4;
-              winrt::Windows::Data::Json::JsonObject::JsonObject(&v30);
+              winrt::Windows::Data::Json::JsonObject::JsonObject((struct IUnknown *)&v29.AddRef);
               v14 = (const unsigned __int16 *)SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(
                                                 (__int64)v12,
-                                                (__int64)v41);
-              winrt::param::hstring::hstring((winrt::param::hstring *)v38, v14);
+                                                (__int64)v39);
+              winrt::param::hstring::hstring((winrt::param::hstring *)v36, v14);
               StringValue = winrt::Windows::Data::Json::JsonValue::CreateStringValue(
-                              (const struct winrt::param::hstring *)v36,
-                              v38);
-              winrt::param::hstring::hstring((winrt::param::hstring *)v39, L"WidgetDefinitionId");
+                              (const struct winrt::param::hstring *)v34,
+                              v36);
+              winrt::param::hstring::hstring((winrt::param::hstring *)v37, L"WidgetDefinitionId");
               winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Data::Json::JsonObject,winrt::hstring,winrt::Windows::Data::Json::IJsonValue>::Insert(
-                &v30,
-                v39,
+                (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v29.AddRef,
+                v37,
                 StringValue);
-              winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)v36);
-              std::wstring::_Tidy_deallocate(v41);
+              winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)v34);
+              std::wstring::_Tidy_deallocate(v39);
               NumberValue = winrt::Windows::Data::Json::JsonValue::CreateNumberValue(0.0, (double)WidgetInstanceType);
-              winrt::param::hstring::hstring((winrt::param::hstring *)v41, L"WidgetInstanceType");
+              winrt::param::hstring::hstring((winrt::param::hstring *)v39, L"WidgetInstanceType");
               winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Data::Json::JsonObject,winrt::hstring,winrt::Windows::Data::Json::IJsonValue>::Insert(
-                &v30,
-                v41,
+                (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v29.AddRef,
+                v39,
                 NumberValue);
               winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v29);
-              if ( v30.lpVtbl )
+              if ( v29.AddRef )
               {
-                v34 = 0LL;
-                (*(void (__fastcall **)(IUnknownVtbl *, void *, __int64 *))v30.lpVtbl->QueryInterface)(
-                  v30.lpVtbl,
+                v32 = 0LL;
+                (**(void (__fastcall ***)(ULONG (__cdecl *)(IUnknown *), void *, ULONG (__cdecl **)(IUnknown *)))v29.AddRef)(
+                  v29.AddRef,
                   &winrt::impl::guid_v<winrt::Windows::Data::Json::IJsonValue>,
-                  &v34);
-                v31 = v34;
+                  &v32);
+                v29.Release = v32;
               }
               else
               {
-                v31 = 0LL;
+                v29.Release = 0LL;
               }
-              winrt::impl::hstring_convert<unsigned int>(&v35, i);
+              winrt::impl::hstring_convert<unsigned int>(&v33, i);
               v24 |= 1u;
-              v41[0] = (void *)v35;
+              v39[0] = (void *)v33;
               winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Data::Json::JsonObject,winrt::hstring,winrt::Windows::Data::Json::IJsonValue>::Insert(
-                &v33,
-                v41,
-                &v31);
-              winrt::handle_type<winrt::impl::hstring_traits>::close(&v35);
-              winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v31);
-              winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v30);
+                &v31,
+                v39,
+                &v29.Release);
+              winrt::handle_type<winrt::impl::hstring_traits>::close(&v33);
+              winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v29.Release);
+              winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v29.AddRef);
               if ( v22 )
               {
                 winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v22);
               }
             }
-            v2 = v32;
+            v2 = v30;
           }
           else
           {
@@ -212,18 +210,18 @@ void __fastcall SystemSettings::Personalization::LockScreenHelper::EmitCurationS
         }
       }
       v17 = (winrt::hstring *)winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonObject>::Stringify(
-                                &v33,
+                                &v31,
                                 &v29);
       v18 = (unsigned __int16 *)winrt::hstring::c_str(v17);
-      std::wstring::wstring(v42, v18);
+      std::wstring::wstring(v40, v18);
       winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v29);
       LOBYTE(v21) = *((_BYTE *)SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance() + 237);
-      v19 = (const WCHAR *)v42;
-      if ( v42[3] > (void *)7 )
+      v19 = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))v40;
+      if ( v40[3] > (void *)7 )
       {
-        v19 = (const WCHAR *)v42[0];
+        v19 = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))v40[0];
       }
-      v29 = v19;
+      v29.QueryInterface = v19;
       PersonalizeSettingsTelemetry::LockScreenWidgetsCurationSnapshotChanged<_GUID &,bool const &,unsigned int &,unsigned int &,unsigned int &,unsigned int &,unsigned short const *,unsigned short const * &>(
         (__int128 *)&pguid,
         &v21,
@@ -231,11 +229,11 @@ void __fastcall SystemSettings::Personalization::LockScreenHelper::EmitCurationS
         &v27,
         &v26,
         &v25,
-        &v29,
-        &v37,
+        (const WCHAR **)&v29,
+        &v35,
         v21);
-      std::wstring::_Tidy_deallocate(v42);
-      winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v33);
+      std::wstring::_Tidy_deallocate(v40);
+      winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v31);
     }
     else
     {

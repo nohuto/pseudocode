@@ -37,7 +37,7 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, const
   bool v14; // zf
   int GlobalToolsFromSettingsWithDefault; // ebx
   __int64 v16; // rdx
-  wchar_t v17; // r12
+  __int64 v17; // r12
   unsigned __int64 v18; // rdx
   const void **v19; // rax
   char *v20; // rdx
@@ -47,7 +47,7 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, const
   int v24; // [rsp+44h] [rbp-1B4h]
   __int128 v25; // [rsp+48h] [rbp-1B0h] BYREF
   __int64 v26; // [rsp+58h] [rbp-1A0h]
-  char *v27; // [rsp+60h] [rbp-198h]
+  const WCHAR *v27; // [rsp+60h] [rbp-198h]
   __int128 v28; // [rsp+68h] [rbp-190h] BYREF
   __int64 v29; // [rsp+78h] [rbp-180h]
   __int64 *v30; // [rsp+80h] [rbp-178h]
@@ -64,7 +64,7 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, const
   v4 = a4;
   v30 = a4;
   v6 = (char *)a2;
-  v27 = (char *)a2;
+  v27 = a2;
   v28 = 0LL;
   v29 = 0LL;
   v23[0] = 0;
@@ -109,7 +109,7 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, const
       std::wstring::wstring(v32, (_QWORD *)(i + 8));
       if ( !v32[2] )
       {
-        v17 = v24++ - 3770;
+        v17 = (unsigned __int16)(v24++ - 3770);
         v18 = *std::wstring::end(v32, &v31);
         v19 = v32;
         if ( v33 >= 8 )
@@ -141,7 +141,7 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, const
       std::wstring::_Tidy(v32, 1, 0LL);
     }
     v14 = v13 == (_QWORD)v25;
-    v6 = v27;
+    v6 = (char *)v27;
     if ( !v14 )
     {
       *a3 = 256;

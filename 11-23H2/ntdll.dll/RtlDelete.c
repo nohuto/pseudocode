@@ -12,7 +12,7 @@
 
 PRTL_SPLAY_LINKS RtlDelete(PRTL_SPLAY_LINKS Links)
 {
-  PRTL_SPLAY_LINKS v2; // rax
+  _RTL_SPLAY_LINKS *v2; // rax
   PRTL_SPLAY_LINKS result; // rax
   _RTL_SPLAY_LINKS *Parent; // rcx
   __int64 v5; // rdx

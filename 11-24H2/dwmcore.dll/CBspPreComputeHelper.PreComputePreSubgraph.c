@@ -193,7 +193,7 @@ LABEL_53:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_P3D_BUILDING_BSPTREE_Start,
         (__int64)v6,
         1u,

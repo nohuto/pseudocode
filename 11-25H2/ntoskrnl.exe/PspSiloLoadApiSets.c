@@ -36,7 +36,7 @@ __int64 __fastcall PspSiloLoadApiSets(_EJOB *a1)
     v3 = PspApiSetCopyToSystemSpace(Src, Size, &v10, &v6);
     if ( v3 >= 0 )
     {
-      ServerSiloGlobals = PsGetServerSiloGlobals((__int64)a1);
+      ServerSiloGlobals = PsGetServerSiloGlobals(a1);
       ServerSiloGlobals[125] = v10;
       ServerSiloGlobals[126] = v6;
       *((_BYTE *)ServerSiloGlobals + 1016) = PspQueryForwardersEnabled();

@@ -19,10 +19,10 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, const unsigne
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int v5; // eax
   const struct _GUID *v6; // rcx
-  __int64 v7; // r8
+  TRACEHANDLE Logger; // r8
   void (__fastcall *v8)(void *, const unsigned __int16 *); // rax
   const struct _GUID *v9; // rcx
-  __int64 v10; // r8
+  TRACEHANDLE v10; // r8
   void *ppv; // [rsp+30h] [rbp+8h] BYREF
 
   lpVtbl = a1->lpVtbl;
@@ -55,10 +55,10 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, const unsigne
   }
   if ( v5 >= 0 )
   {
-    v7 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v7 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      ShellPrivateTraceEvent(v6, 5, v7, 1);
+      ShellPrivateTraceEvent(v6, 5, Logger, 1);
     }
     v8 = *(void (__fastcall **)(void *, const unsigned __int16 *))(*(_QWORD *)ppv + 32LL);
     if ( (char *)v8 == (char *)CPreviewTitleAreaInner::Notify )
@@ -78,7 +78,7 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, const unsigne
       v8(ppv, a2);
     }
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
-    v10 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v10 = WPP_GLOBAL_Control[1].Logger;
     if ( v10 )
     {
       ShellPrivateTraceEvent(v9, 5, v10, 2);

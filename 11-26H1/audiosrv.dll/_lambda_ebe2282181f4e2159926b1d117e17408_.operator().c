@@ -28,7 +28,10 @@ LABEL_3:
       (const char *)(unsigned int)Guid);
     return (unsigned int)Guid;
   }
-  Guid = CVolumeHardware::FindVolumeControlForEndpoint(*(_QWORD *)a1, **(__int64 ***)(a1 + 8), *(void ***)(a1 + 16));
+  Guid = CVolumeHardware::FindVolumeControlForEndpoint(
+           *(_QWORD *)a1,
+           **(struct IMMDevice ***)(a1 + 8),
+           *(void ***)(a1 + 16));
   if ( Guid < 0 )
   {
     v3 = 1502LL;

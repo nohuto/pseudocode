@@ -412,7 +412,7 @@ LABEL_67:
                         *(char **)(a5 + 48),
                         *(_DWORD *)(a5 + 64),
                         0LL,
-                        v39 ^ (unsigned int)dword_18019C3A8,
+                        v39 ^ unk_18019C3A8,
                         &BaseOfImage);
                       appended = LdrpCfgProcessLoadConfig(a5, (unsigned __int16 *)v13, (__int64)BaseOfImage);
                       if ( appended < 0 )

@@ -60,7 +60,7 @@ __int64 __fastcall s_mmeNotifyDeviceStateChanged(__int64 a1, const wchar_t *a2, 
   v24 = 0LL;
   if ( (unsigned int)v4 >= 0x3E8 )
   {
-    ThreadpoolTimer = CreateThreadpoolTimer(CWatchdogTimer<1>::TimerCallback, pv, 0LL);
+    ThreadpoolTimer = CreateThreadpoolTimer((PTP_TIMER_CALLBACK)CWatchdogTimer<1>::TimerCallback, pv, 0LL);
     pv[0] = ThreadpoolTimer;
     if ( ThreadpoolTimer )
     {
@@ -91,16 +91,11 @@ LABEL_20:
     {
       goto LABEL_17;
     }
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x19u,
-        (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids,
-        a2,
-        a3);
+      WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, a2, a3);
     }
     RtlAcquireResourceExclusive(&PnpInfoResource, 1u);
     _InterlockedIncrement((volatile signed __int32 *)g_pPnpInfoShared + 1);

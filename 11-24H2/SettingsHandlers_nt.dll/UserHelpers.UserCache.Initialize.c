@@ -52,12 +52,12 @@ void __fastcall UserHelpers::UserCache::Initialize(UserHelpers::UserCache *this)
   int v26; // [rsp+28h] [rbp-89h]
   int v27; // [rsp+38h] [rbp-79h] BYREF
   RTL_SRWLOCK *v28; // [rsp+40h] [rbp-71h] BYREF
-  __int64 (__fastcall *v29)(UserHelpers::UserCache *__hidden, struct Windows::System::IUserWatcher *, struct Windows::System::IUserChangedEventArgs *); // [rsp+48h] [rbp-69h] BYREF
+  UserHelpers::UserCache *v29; // [rsp+48h] [rbp-69h] BYREF
   UserHelpers *v30; // [rsp+50h] [rbp-61h] BYREF
   __int64 *v31; // [rsp+58h] [rbp-59h] BYREF
   __int64 (__fastcall ***v32)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp-51h] BYREF
   int v33[2]; // [rsp+68h] [rbp-49h] BYREF
-  __int64 (__fastcall *v34)(UserHelpers::UserCache *__hidden, struct Windows::System::IUserWatcher *, struct Windows::System::IUserChangedEventArgs *); // [rsp+70h] [rbp-41h] BYREF
+  UserHelpers::UserCache *v34; // [rsp+70h] [rbp-41h] BYREF
   RTL_SRWLOCK *v35; // [rsp+78h] [rbp-39h] BYREF
   _QWORD v36[3]; // [rsp+80h] [rbp-31h] BYREF
   _BYTE v37[80]; // [rsp+98h] [rbp-19h] BYREF
@@ -155,8 +155,8 @@ void __fastcall UserHelpers::UserCache::Initialize(UserHelpers::UserCache *this)
       v18 = UserHelpers::UserCache::CacheForUser((__int64)v37, v15);
       UserHelpers::UserCache::CachedData::operator=((__int64)this + 40, v18);
       UserHelpers::UserCache::CachedData::~CachedData((UserHelpers::UserCache::CachedData *)v37);
-      v29 = UserHelpers::UserCache::OnUserAdded;
-      v34 = (__int64 (__fastcall *)(UserHelpers::UserCache *__hidden, struct Windows::System::IUserWatcher *, struct Windows::System::IUserChangedEventArgs *))this;
+      v29 = (UserHelpers::UserCache *)UserHelpers::UserCache::OnUserAdded;
+      v34 = this;
       ___MakeAgileCallback_U__ITypedEventHandler_PEAVUserWatcher_System_Windows__PEAVUserChangedEventArgs_23__Foundation_Windows__PEAVUserCache_UserHelpers__P845_EAAJPEAUIUserWatcher_System_3_PEAUIUserChangedEventArgs_73___E_wil__YA_AV__ComPtr_U__ITypedEventHandler_PEAVUserWatcher_System_Windows__PEAVUserChangedEventArgs_23__Foundation_Windows___WRL_Microsoft____QEAPEAVUserCache_UserHelpers____QEAP845_EAAJPEAUIUserWatcher_System_Windows__PEAUIUserChangedEventArgs_78___E_Z(
         (__int64 *)&v28,
         &v34,
@@ -169,8 +169,8 @@ void __fastcall UserHelpers::UserCache::Initialize(UserHelpers::UserCache *this)
               (__int64)v28);
       wil::unique_winrt_event_token<Windows::System::IUserWatcher>::operator=((__int64 *)this + 14, v19);
       wil::unique_winrt_event_token<Windows::System::IUserWatcher>::~unique_winrt_event_token<Windows::System::IUserWatcher>((__int64)v36);
-      v34 = UserHelpers::UserCache::OnUserRemoved;
-      v29 = (__int64 (__fastcall *)(UserHelpers::UserCache *__hidden, struct Windows::System::IUserWatcher *, struct Windows::System::IUserChangedEventArgs *))this;
+      v34 = (UserHelpers::UserCache *)UserHelpers::UserCache::OnUserRemoved;
+      v29 = this;
       ___MakeAgileCallback_U__ITypedEventHandler_PEAVUserWatcher_System_Windows__PEAVUserChangedEventArgs_23__Foundation_Windows__PEAVUserCache_UserHelpers__P845_EAAJPEAUIUserWatcher_System_3_PEAUIUserChangedEventArgs_73___E_wil__YA_AV__ComPtr_U__ITypedEventHandler_PEAVUserWatcher_System_Windows__PEAVUserChangedEventArgs_23__Foundation_Windows___WRL_Microsoft____QEAPEAVUserCache_UserHelpers____QEAP845_EAAJPEAUIUserWatcher_System_Windows__PEAUIUserChangedEventArgs_78___E_Z(
         (__int64 *)v33,
         &v29,

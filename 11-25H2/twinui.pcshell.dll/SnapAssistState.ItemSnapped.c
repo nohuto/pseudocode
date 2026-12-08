@@ -44,19 +44,18 @@ __int64 __fastcall SnapAssistState::ItemSnapped(
   int v16; // ecx
   _BYTE *v17; // r8
   __int64 v18; // r9
-  __int64 *v19; // rax
+  struct IUnknown *v19; // rax
   int NetworkConnectivityLevel; // ebx
   volatile signed __int32 *v22; // [rsp+20h] [rbp-91h] BYREF
-  __int64 v23; // [rsp+28h] [rbp-89h] BYREF
+  RTL_SRWLOCK v23; // [rsp+28h] [rbp-89h] BYREF
   void *v24; // [rsp+30h] [rbp-81h] BYREF
-  volatile signed __int32 *v25; // [rsp+38h] [rbp-79h] BYREF
-  volatile signed __int32 *v26[2]; // [rsp+40h] [rbp-71h] BYREF
-  _QWORD v27[2]; // [rsp+50h] [rbp-61h] BYREF
-  char v28; // [rsp+60h] [rbp-51h] BYREF
-  _BYTE v29[64]; // [rsp+70h] [rbp-41h] BYREF
-  _DWORD v30[4]; // [rsp+B0h] [rbp-1h] BYREF
+  RECT v25; // [rsp+38h] [rbp-79h] BYREF
+  _QWORD v26[2]; // [rsp+50h] [rbp-61h] BYREF
+  char v27; // [rsp+60h] [rbp-51h] BYREF
+  _BYTE v28[64]; // [rsp+70h] [rbp-41h] BYREF
+  _DWORD v29[4]; // [rsp+B0h] [rbp-1h] BYREF
 
-  v26[0] = (volatile signed __int32 *)a2;
+  *(_QWORD *)&v25.right = a2;
   v24 = a5;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
@@ -66,7 +65,7 @@ __int64 __fastcall SnapAssistState::ItemSnapped(
   v9 = (volatile signed __int32 **)(a1 + 200);
   tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::watch_errors(
     (volatile signed __int32 **)(a1 + 200),
-    (__int64)v29);
+    (__int64)v28);
   v10 = *tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::ensure_data((volatile signed __int32 **)(a1 + 200));
   v22 = v10;
   if ( v10 )
@@ -115,7 +114,7 @@ __int64 __fastcall SnapAssistState::ItemSnapped(
   *(_QWORD *)(a1 + 144) = a3;
   *(_BYTE *)(a1 + 176) = 0;
   v13 = (_QWORD *)(a1 + 208);
-  if ( (char *)(a1 + 208) != &v28 )
+  if ( (char *)(a1 + 208) != &v27 )
   {
     if ( *v13 )
     {
@@ -126,25 +125,25 @@ __int64 __fastcall SnapAssistState::ItemSnapped(
   v14 = *((float *)v24 + 1) + *((float *)v24 + 3);
   v15 = *(float *)v24 + *((float *)v24 + 2);
   v16 = (int)*((float *)v24 + 1);
-  v30[0] = (int)*(float *)v24;
-  v30[1] = v16;
-  v30[2] = (int)v15;
-  v30[3] = (int)v14;
-  v27[0] = v30;
-  v27[1] = a1;
+  v29[0] = (int)*(float *)v24;
+  v29[1] = v16;
+  v29[2] = (int)v15;
+  v29[3] = (int)v14;
+  v26[0] = v29;
+  v26[1] = a1;
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_winrt::Windows::Internal::Shell::WindowSnapping::SnapAssistRegion_______lambda_8aafd0e0e31e0023c064f20d88d85697___(
     &v24,
     *(_QWORD *)(a1 + 48),
     *(_QWORD *)(a1 + 56),
-    (__int64)v27);
+    (__int64)v26);
   v17 = *(_BYTE **)(a1 + 56);
   if ( v24 == v17 )
   {
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::operator->(
                   (volatile signed __int32 **)(a1 + 200),
-                  (__int64 *)&v25)
+                  (__int64 *)&v25.left)
              + 288) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v25);
+    tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>((volatile signed __int32 **)&v25);
     *(_DWORD *)a2 = 2;
 LABEL_18:
     *(_QWORD *)(a2 + 8) = 0LL;
@@ -162,29 +161,29 @@ LABEL_18:
     (volatile signed __int32 *)&v23,
     (winrt::Windows::Foundation::IUnknown *)(a1 + 184),
     v18);
-  v19 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-          &v23,
-          &v25);
+  v19 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                             &v23,
+                             &v25);
   NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v19);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   if ( NetworkConnectivityLevel )
   {
     *(_DWORD *)a2 = 1;
-    *(_QWORD *)(a2 + 8) = v23;
+    *(RTL_SRWLOCK *)(a2 + 8) = v23;
     winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)(a2 + 8));
   }
   else
   {
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::operator->(
                   v9,
-                  (__int64 *)v26)
+                  (__int64 *)&v25.right)
              + 284) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(v26);
+    tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>((volatile signed __int32 **)&v25.right);
     *(_DWORD *)a2 = 2;
     *(_QWORD *)(a2 + 8) = 0LL;
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
 LABEL_25:
-  tip2::test_watcher<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_watcher<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>((__int64)v29);
+  tip2::test_watcher<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_watcher<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>((__int64)v28);
   return a2;
 }

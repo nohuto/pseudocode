@@ -61,7 +61,7 @@ int __fastcall DxgLogEtwEventCb(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
   }
   else
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2);
     WdLogGlobalForLineNumber = 294;
     DxgkLogInternalTriageEvent(
       0LL,

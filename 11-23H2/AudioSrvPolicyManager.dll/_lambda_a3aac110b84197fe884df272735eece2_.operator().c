@@ -17,12 +17,12 @@ __int64 __fastcall lambda_a3aac110b84197fe884df272735eece2_::operator()(__int64 
   __int64 v6; // [rsp+50h] [rbp+18h] BYREF
 
   v5 = a2;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x8000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x8000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v3 = (const wchar_t *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 64LL))(a2);
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v3);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Du, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v3);
   }
   v6 = 0LL;
   if ( wil::try_com_query_to<IAudioSessionDuckingControl,IAudioSessionInfo * &>(&v5, (__int64)&v6) )

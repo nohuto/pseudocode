@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IHostExperienceManager,Windows::Internal::Shell::Experience::IExperienceManagerPriorityManipulator,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,Microsoft::WRL::FtmBase>::QueryInterface(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   unsigned int v3; // ebx
@@ -24,20 +24,20 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 
   v3 = 0;
   *a3 = 0LL;
-  if ( !*a2 )
+  if ( !a2->Data1 )
   {
-    if ( a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-      && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
     {
       v4 = *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4];
       goto LABEL_9;
     }
 LABEL_16:
     a1 += 8LL;
-    if ( *a2 != 56
-      || a2[1] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2
-      || a2[2] != *(_DWORD *)GUID_00000038_0000_0000_c000_000000000046.Data4
-      || a2[3] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data4[4] )
+    if ( a2->Data1 != 56
+      || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000038_0000_0000_c000_000000000046.Data4
+      || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data4[4] )
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::Shell::Experience::IExperienceManagerPriorityManipulator,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,Microsoft::WRL::FtmBase>::CanCastTo(
                     a1 + 8,
@@ -56,25 +56,25 @@ LABEL_15:
     CanCastTo = 0;
     goto LABEL_21;
   }
-  if ( *a2 != -1350114592 )
+  if ( a2->Data1 != -1350114592 )
   {
-    if ( *a2 == 605033116
-      && a2[1] == *(_DWORD *)&GUID_2410129c_64a0_4b85_9e61_12caec38d6ef.Data2
-      && a2[2] == *(_DWORD *)GUID_2410129c_64a0_4b85_9e61_12caec38d6ef.Data4
-      && a2[3] == *(_DWORD *)&GUID_2410129c_64a0_4b85_9e61_12caec38d6ef.Data4[4] )
+    if ( a2->Data1 == 605033116
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_2410129c_64a0_4b85_9e61_12caec38d6ef.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_2410129c_64a0_4b85_9e61_12caec38d6ef.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_2410129c_64a0_4b85_9e61_12caec38d6ef.Data4[4] )
     {
       goto LABEL_15;
     }
     goto LABEL_16;
   }
-  if ( a2[1] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-    || a2[2] != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
+  if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
   {
     goto LABEL_16;
   }
   v4 = *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4];
 LABEL_9:
-  if ( a2[3] != v4 )
+  if ( *(_DWORD *)&a2->Data4[4] != v4 )
   {
     goto LABEL_16;
   }

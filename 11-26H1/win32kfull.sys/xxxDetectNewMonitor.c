@@ -52,13 +52,13 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
   __int64 v28; // rax
   INT v29; // esi
   INT v30; // r8d
-  __int64 v31; // rbx
+  struct tagPOINT *v31; // rbx
   int v32; // eax
-  ULONG_PTR v33; // rbx
+  struct tagPOINT v33; // rbx
   int v34; // eax
   INT v35; // esi
   INT v36; // r8d
-  LONG v37; // ebx
+  LONG y; // ebx
   RECT *MonitorRectForWindow; // rax
   const struct tagWND *v39; // r8
   char v41; // si
@@ -108,7 +108,7 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
   __int64 v85; // [rsp+98h] [rbp-68h] BYREF
   RECT rcSrc2; // [rsp+A0h] [rbp-60h] BYREF
   ULONG_PTR v87; // [rsp+B0h] [rbp-50h] BYREF
-  ULONG_PTR v88; // [rsp+B8h] [rbp-48h] BYREF
+  struct tagPOINT v88; // [rsp+B8h] [rbp-48h] BYREF
   RECT v89; // [rsp+D0h] [rbp-30h] BYREF
   struct tagRECT *v90; // [rsp+E0h] [rbp-20h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+F0h] [rbp-10h] BYREF
@@ -192,7 +192,7 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
       v44 = *(_QWORD *)(v85 + 40);
       v45 = *(_WORD *)(*(_QWORD *)(v13 + 40) + 60LL);
       *(_OWORD *)BugCheckParameter3 = 0LL;
-      TransformRectAroundPoint(&v92.left, *(_WORD *)(v44 + 60), v11, BugCheckParameter3, v45, v75);
+      TransformRectAroundPoint(&v92.left, *(_WORD *)(v44 + 60), v11, (RECT *)BugCheckParameter3, v45, v75);
       if ( IsNewMonitorRectMostOccupied(
              (RECT *)BugCheckParameter3,
              (RECT *)(*(_QWORD *)(v83 + 40) + 28LL),
@@ -207,7 +207,7 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
           (__int64)&v83);
         v49 = v87;
         v50 = HIDWORD(v87);
-        v88 = *(_QWORD *)((char *)this + 260);
+        v88 = *(struct tagPOINT *)((char *)this + 260);
         v51 = *((_QWORD *)this + 2);
         *(_QWORD *)&rcSrc2.left = v87;
         v52 = *(unsigned int *)(*(_QWORD *)(v51 + 40) + 288LL);
@@ -220,8 +220,8 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
         {
           BugCheckParameter3[0] = v83;
           PhysicalToLogicalDPIPoint((__int64)&v88, (__int64)this + 260, v52, (__int64)BugCheckParameter3);
-          v49 = v88 + *((_DWORD *)this + 42);
-          v50 = HIDWORD(v88) + *((_DWORD *)this + 43);
+          v49 = v88.x + *((_DWORD *)this + 42);
+          v50 = v88.y + *((_DWORD *)this + 43);
           right = v89.right + v49 - v89.left;
           bottom = v89.bottom + v50 - v89.top;
           rcSrc2.bottom = bottom;
@@ -256,7 +256,7 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
         v8 = 0;
         if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
         {
-          MOVESIZEDATA::RecomputeMouseOffset(this, v90, (const struct tagPOINT *)&v88);
+          MOVESIZEDATA::RecomputeMouseOffset(this, v90, &v88);
         }
         else if ( (*(_DWORD *)(*((_QWORD *)this + 2) + 384LL) & 0x10) != 0 )
         {
@@ -325,13 +325,13 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
       v28 = W32GetUserSessionState(v27, v26);
       v29 = *((_DWORD *)this + 28);
       v30 = LODWORD(BugCheckParameter3[1]) - LODWORD(BugCheckParameter3[0]);
-      v31 = *(_QWORD *)(v28 + 21040);
+      v31 = *(struct tagPOINT **)(v28 + 21040);
       v32 = *((_DWORD *)this + 26);
       if ( LODWORD(BugCheckParameter3[1]) - LODWORD(BugCheckParameter3[0]) > v32 )
       {
         v32 = LODWORD(BugCheckParameter3[1]) - LODWORD(BugCheckParameter3[0]);
       }
-      v33 = *(_QWORD *)(v31 + 4960);
+      v33 = v31[620];
       v88 = v33;
       if ( v32 < v29 )
       {
@@ -339,7 +339,7 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
       }
       if ( v29 != v30 )
       {
-        LODWORD(BugCheckParameter3[0]) = v33 - EngMulDiv(v33 - v92.left, v29, v30);
+        LODWORD(BugCheckParameter3[0]) = v33.x - EngMulDiv(v33.x - v92.left, v29, v30);
         LODWORD(BugCheckParameter3[1]) = LODWORD(BugCheckParameter3[0]) + v29;
       }
       v34 = *((_DWORD *)this + 27);
@@ -355,8 +355,8 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
       }
       if ( v35 != v36 )
       {
-        v37 = HIDWORD(v88);
-        HIDWORD(BugCheckParameter3[0]) = v37 - EngMulDiv(HIDWORD(v88) - v92.top, v35, v36);
+        y = v88.y;
+        HIDWORD(BugCheckParameter3[0]) = y - EngMulDiv(v88.y - v92.top, v35, v36);
         HIDWORD(BugCheckParameter3[1]) = HIDWORD(BugCheckParameter3[0]) + v35;
       }
       MonitorRectForWindow = (RECT *)GetMonitorRectForWindow((__m128i *)&v89, v83, *((const struct tagWND **)this + 2));

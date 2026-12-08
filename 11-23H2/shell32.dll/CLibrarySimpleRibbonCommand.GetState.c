@@ -149,9 +149,9 @@ LABEL_4:
         ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(v19);
         goto LABEL_5;
       }
-      if ( IsInUsersLibrariesFolder((__int64)v22) && !(unsigned int)ShouldNavPaneShowAllFolders() )
+      if ( IsInUsersLibrariesFolder(v22) && !(unsigned int)ShouldNavPaneShowAllFolders() )
       {
-        ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState((__int64)v22, v21);
+        ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState(v22, v21);
         if ( ShellItemBasedOnSelectionModel >= 0 )
         {
           *a4 = v21[0] != 0 ? 8 : 0;

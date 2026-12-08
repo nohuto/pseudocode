@@ -17,5 +17,5 @@ __int64 __fastcall PpmParkBuildTopologyCandidatesEx(
   {
     KiCopyAffinityEx(a1, a1->Size, a3);
   }
-  return KeAndAffinityEx2(a1, a2, (__int64)a1);
+  return KeAndAffinityEx2(a1, a2, a1);
 }

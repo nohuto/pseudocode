@@ -61,7 +61,7 @@ __int64 __fastcall WfpAleEnumEndpoints(_DWORD *a1, int a2, _DWORD *a3, __int64 a
       v12 = (_RTL_DYNAMIC_HASH_TABLE *)(384 * v8 + endpointHandleTable + 384);
       RtlInitEnumerationHashTable(v12, (PRTL_DYNAMIC_HASH_TABLE_ENUMERATOR)(&Enumerator[0].CurEntry + 1));
       Enumerator[0].HashEntry.Linkage.Flink = (_LIST_ENTRY *)v12;
-      while ( WfpHashtableIteratorGetNext((__int64)Enumerator, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v24) )
+      while ( WfpHashtableIteratorGetNext(Enumerator, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v24) )
       {
         v13 = (KSPIN_LOCK *)(v24 - 512);
         if ( *((_DWORD *)v24 - 118) != 6 || (v14 = *((_DWORD *)v13 + 12), (v14 & 0x10) != 0) )

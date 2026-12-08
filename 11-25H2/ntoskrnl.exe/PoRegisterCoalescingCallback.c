@@ -33,7 +33,7 @@ __int64 __fastcall PoRegisterCoalescingCallback(
   Pool2[3].Count = a1;
   Pool2->Count = 0LL;
   LOBYTE(Pool2[4].Count) = a2 != 0;
-  if ( !ExCompareExchangeCallBack((signed __int64 *)&Pool2[8], Pool2, 0LL) )
+  if ( !ExCompareExchangeCallBack(Pool2 + 8, Pool2, 0LL) )
   {
     return 3221225485LL;
   }

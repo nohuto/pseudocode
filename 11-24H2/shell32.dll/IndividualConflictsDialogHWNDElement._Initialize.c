@@ -28,7 +28,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_Initialize(
   volatile signed __int32 **v13; // rax
   __int64 result; // rax
   __int64 v15; // rdi
-  __int128 v16; // [rsp+30h] [rbp-18h] BYREF
+  IID v16; // [rsp+30h] [rbp-18h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_IndividualConflictsDialogTipTest>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_IndividualConflictsDialogTipTest>::GetImpl'::`2'::impl) )
   {
@@ -51,7 +51,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_Initialize(
   if ( (_DWORD)result == -2147024875 )
   {
     result = CDUIResourceManager::InitThread(
-               (__int64)&g_resmgrIndividualConflictsDialogDUI,
+               (__int64)g_resmgrIndividualConflictsDialogDUI,
                *(_DWORD *)(a1 + 276),
                *(_BYTE *)(a1 + 280) & 2);
     *(_DWORD *)(a1 + 272) = result;

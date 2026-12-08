@@ -48,17 +48,7 @@ __int64 __fastcall IopStoreBootDriveLetter(__int64 a1)
     Object[0].Header.Size = 6;
     Object[0].Header.WaitListHead.Flink = &Object[0].Header.WaitListHead;
     Object[0].Header.SignalState = 0;
-    v3 = IopBuildDeviceIoControlRequest(
-           0x6DC044u,
-           (__int64)DeviceObject,
-           0LL,
-           0,
-           (__int64)&v16,
-           1u,
-           0,
-           Object,
-           &v13,
-           retaddr);
+    v3 = IopBuildDeviceIoControlRequest(0x6DC044u, DeviceObject, 0LL, 0, (__int64)&v16, 1u, 0, Object, &v13, retaddr);
     if ( v3 )
     {
       DeviceObjectPointer = IofCallDriver(DeviceObject, v3);

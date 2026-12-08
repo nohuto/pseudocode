@@ -35,7 +35,7 @@ void CmpSetVersionData()
   __int64 v9; // rcx
   __int64 v10; // r8
   __int64 v11; // r9
-  __int64 v12; // rax
+  _EJOB *v12; // rax
   PVOID *ServerSiloGlobals; // rax
   HANDLE KeyHandle; // [rsp+48h] [rbp-C0h] BYREF
   int Data; // [rsp+50h] [rbp-B8h] BYREF
@@ -208,7 +208,7 @@ void CmpSetVersionData()
       {
         ZwDeleteValueKey(KeyHandle, (PUNICODE_STRING)&CmpCsdBuildNumberString);
       }
-      v12 = PdcCreateWatchdogAroundClientCall(v9, v8, v10, v11);
+      v12 = (_EJOB *)PdcCreateWatchdogAroundClientCall(v9, v8, v10, v11);
       ServerSiloGlobals = (PVOID *)PsGetServerSiloGlobals(v12);
       ZwSetValueKey(
         KeyHandle,

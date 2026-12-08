@@ -21,15 +21,15 @@
 
 unsigned __int64 __fastcall MiWriteCompletePfn(ULONG_PTR BugCheckParameter2, char a2)
 {
-  unsigned __int64 v2; // rbx
+  __int64 v2; // rbx
   BOOL CanPfnOriginalPteBeLost; // r14d
   int v6; // ecx
   __int64 v7; // rdx
-  unsigned __int64 v8; // r8
+  ULONG_PTR v8; // r8
   __int64 v9; // rax
   __int64 v11; // r11
   __int64 v12; // rdx
-  unsigned __int64 v13; // r10
+  ULONG_PTR v13; // r10
   BOOL v14; // r9d
   _KPROCESS *v15; // rax
   unsigned __int64 v16; // rcx

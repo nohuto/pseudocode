@@ -47,7 +47,7 @@ __int64 __fastcall DmmInvalidateActiveVidPn(
   __int64 v29; // [rsp+68h] [rbp-18h] BYREF
   __int64 v30; // [rsp+70h] [rbp-10h]
   unsigned int v31; // [rsp+B0h] [rbp+30h]
-  int v33; // [rsp+D8h] [rbp+58h]
+  int v32; // [rsp+D8h] [rbp+58h]
 
   v7 = (int)a2;
   *(_QWORD *)(WdLogNewEntry5_WdTrace(this, a2) + 24) = this;
@@ -116,17 +116,17 @@ __int64 __fastcall DmmInvalidateActiveVidPn(
               {
                 v31 = *(_DWORD *)(v21[11] + 24LL);
                 v22 = *(_DWORD *)(v21[12] + 24LL);
-                v33 = v22;
+                v32 = v22;
                 if ( v31 == -1 )
                 {
                   WdLogSingleEntry0(1LL);
-                  v22 = v33;
+                  v22 = v32;
                   WdLogGlobalForLineNumber = 10631;
                 }
                 if ( v22 == -1 )
                 {
                   WdLogSingleEntry0(1LL);
-                  v22 = v33;
+                  v22 = v32;
                   WdLogGlobalForLineNumber = 10632;
                 }
                 if ( !DMMVIDPNTOPOLOGY::FindPath(v19, v31, v22) )

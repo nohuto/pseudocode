@@ -53,7 +53,7 @@ __int64 __fastcall CreativeFramework::Actions::GetEntitlementForRecord(
   const WCHAR *v32; // [rsp+50h] [rbp-128h] BYREF
   const WCHAR **v33; // [rsp+58h] [rbp-120h]
   const WCHAR **v34; // [rsp+60h] [rbp-118h]
-  __int64 *v35; // [rsp+68h] [rbp-110h]
+  HSTRING_HEADER *v35; // [rsp+68h] [rbp-110h]
   const wchar_t **v36; // [rsp+70h] [rbp-108h]
   const wchar_t **v37; // [rsp+78h] [rbp-100h]
   __int64 *v38; // [rsp+80h] [rbp-F8h]
@@ -69,7 +69,7 @@ __int64 __fastcall CreativeFramework::Actions::GetEntitlementForRecord(
   v33 = a3;
   v34 = a2;
   v7 = a1;
-  v35 = a1;
+  v35 = (HSTRING_HEADER *)a1;
   v38 = a1;
   v37 = a2;
   v36 = a3;
@@ -148,14 +148,14 @@ LABEL_7:
     v17 = 1;
     v29 = 1;
     v7 = v38;
-    v35 = v38;
+    v35 = (HSTRING_HEADER *)v38;
     v34 = v37;
     v33 = v36;
     v8 = v39;
     goto LABEL_13;
   }
   v17 = v29;
-  v7 = v35;
+  v7 = (__int64 *)v35;
   v8 = v31;
 LABEL_13:
   if ( v17 )

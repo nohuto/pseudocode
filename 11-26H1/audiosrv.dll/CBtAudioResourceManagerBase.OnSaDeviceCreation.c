@@ -12,7 +12,7 @@ void __fastcall CBtAudioResourceManagerBase::OnSaDeviceCreation(RTL_SRWLOCK *a1,
 {
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnableNewHfpSwitchNotification>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnableNewHfpSwitchNotification>::GetImpl'::`2'::impl) )
   {
-    if ( CBtAudioResourceManagerBase::IsBidirectionalSaDevice((__int64)a1, a2, a3) )
+    if ( CBtAudioResourceManagerBase::IsBidirectionalSaDevice(a1, a2, a3) )
     {
       CBtAudioResourceManagerBase::IncrementBidirectionalSaDeviceCount(a1);
     }

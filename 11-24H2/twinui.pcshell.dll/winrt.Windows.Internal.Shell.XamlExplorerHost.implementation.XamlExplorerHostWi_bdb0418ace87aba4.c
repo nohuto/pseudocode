@@ -32,7 +32,7 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   int v8; // esi
   int v9; // r14d
   __int64 v10; // rcx
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   struct IUnknown *v12; // rbx
   HMODULE *v13; // rax
   HMODULE *v14; // rax
@@ -121,8 +121,8 @@ winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerH
   SetWindowCompositionAttribute(v10, (__int64)v31);
   SetPropW(*((HWND *)this + 5), L"NonRudeHWND", HANDLE_FLAG_INHERIT);
   SetPropW(*((HWND *)this + 5), L"UIA_WindowPatternEnabled", HANDLE_FLAG_INHERIT);
-  v11 = (__int64 *)winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v26);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, v11);
+  v11 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v26);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, v11);
   if ( v26 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);

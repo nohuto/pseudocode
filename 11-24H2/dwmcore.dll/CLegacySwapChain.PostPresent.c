@@ -69,7 +69,7 @@ void __fastcall CLegacySwapChain::PostPresent(CLegacySwapChain *this, char a2, c
       v17 = 4LL;
       v16 = &v14;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_LEGACYSWAPCHAIN_BUFFERFLIP,
         v11,
         2u,

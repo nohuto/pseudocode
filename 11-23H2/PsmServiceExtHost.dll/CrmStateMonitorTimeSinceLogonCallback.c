@@ -31,7 +31,7 @@ void __fastcall CrmStateMonitorTimeSinceLogonCallback(
   }
   LODWORD(Context[2].Ptr) = 0;
   RtlReleaseSRWLockExclusive(Context + 1);
-  CrmLogStateMonitorStateSet((int *)Context, (__int64)v9);
+  CrmLogStateMonitorStateSet(Context, (__int64)v9);
   Ptr = v5->Ptr;
   v5->Ptr = (PVOID)((__int64)v5->Ptr * 2);
   DueTime.QuadPart = -10000000LL * (_QWORD)Ptr;

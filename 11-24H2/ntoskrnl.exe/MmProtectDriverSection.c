@@ -37,7 +37,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
   unsigned __int64 v19; // [rsp+68h] [rbp-A0h] BYREF
   _DWORD v20[2]; // [rsp+78h] [rbp-90h] BYREF
   unsigned __int8 v21; // [rsp+81h] [rbp-87h]
-  char *AnyMultiplexedVm; // [rsp+98h] [rbp-70h]
+  _KPROCESS *AnyMultiplexedVm; // [rsp+98h] [rbp-70h]
   unsigned __int64 v23; // [rsp+A0h] [rbp-68h]
   unsigned __int64 v24; // [rsp+A8h] [rbp-60h]
   __int64 (__fastcall *v25)(__int64 *, volatile signed __int64 *, int); // [rsp+120h] [rbp+18h]
@@ -91,11 +91,11 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
       v26 = &v15;
       v17 = 0LL;
       *((_QWORD *)&v15 + 1) = v8;
-      AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+      AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
       v23 = v12;
       v24 = v11;
       v20[0] = 39;
-      v21 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+      v21 = MiLockWorkingSetShared(AnyMultiplexedVm);
       MiWalkPageTables((__int64)v20);
       MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v21);
       if ( v16 == (unsigned int)((__int64)(v19 - (_QWORD)v14) >> 3) + 1 )
@@ -114,7 +114,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
         v16 = 0LL;
         v17 = 0LL;
         *((_QWORD *)&v15 + 1) = v8;
-        v21 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        v21 = MiLockWorkingSetShared(AnyMultiplexedVm);
         MiWalkPageTables((__int64)v20);
         MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v21);
         MiSetSystemCodeProtection(v8, (unsigned __int64)v14, v19, 1u, 0);
@@ -124,7 +124,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
           v16 = 0LL;
           v17 = 0LL;
           *((_QWORD *)&v15 + 1) = v8;
-          v21 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+          v21 = MiLockWorkingSetShared(AnyMultiplexedVm);
           MiWalkPageTables((__int64)v20);
           MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v21);
         }
@@ -132,7 +132,7 @@ NTSTATUS MmProtectDriverSection(PVOID AddressWithinSection, SIZE_T Size, ULONG F
         v16 = 0LL;
         v17 = 0LL;
         *((_QWORD *)&v15 + 1) = v8;
-        v21 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        v21 = MiLockWorkingSetShared(AnyMultiplexedVm);
         MiWalkPageTables((__int64)v20);
         MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v21);
         *(_DWORD *)(v8 + 184) |= 0x1000u;

@@ -10,5 +10,5 @@ void __fastcall CLibraryLocationFileDialogEvent::~CLibraryLocationFileDialogEven
         CLibraryLocationFileDialogEvent *this)
 {
   *(_QWORD *)this = &CLibraryLocationFileDialogEvent::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

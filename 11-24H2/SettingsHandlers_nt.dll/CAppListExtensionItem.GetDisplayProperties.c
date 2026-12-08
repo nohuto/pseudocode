@@ -60,7 +60,7 @@ __int64 __fastcall CAppListExtensionItem::GetDisplayProperties(CAppListExtension
   if ( v6 >= 0 )
   {
 LABEL_5:
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v2);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)v2);
     v6 = 0;
     *a2 = (struct IPropertyStore *)*v2;
   }

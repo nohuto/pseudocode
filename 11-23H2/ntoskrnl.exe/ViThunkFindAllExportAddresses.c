@@ -6,13 +6,13 @@
  *     ViThunkFindExportAddress
  */
 
-char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, char **a2, __int64 a3, __int64 a4)
+char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, char **a2, __int64 a3, RTL_BITMAP *a4)
 {
   unsigned int v4; // edi
   char *result; // rax
   char **v8; // rbx
   char *ExportAddress; // rax
-  char **v10; // rcx
+  _QWORD *v10; // rcx
   bool v11; // zf
   _BYTE *v12; // rdx
   int v13; // [rsp+40h] [rbp+18h] BYREF
@@ -28,7 +28,7 @@ char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, char **a2, __int64 a3
     do
     {
       ExportAddress = ViThunkFindExportAddress(a1, result, &v13);
-      v10 = (char **)*v8;
+      v10 = *v8;
       if ( *v8 )
       {
         if ( !*v10 )
@@ -44,7 +44,7 @@ char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, char **a2, __int64 a3
       *(v8 - 2) = ExportAddress;
       if ( !v11 )
       {
-        v12 = (_BYTE *)(*(_QWORD *)(a4 + 8) + ((unsigned __int64)v4 >> 3));
+        v12 = (char *)a4->Buffer + ((unsigned __int64)v4 >> 3);
         *v12 &= ~(1 << (v4 & 7));
         *((_DWORD *)v8 - 2) |= 2u;
         ExportAddress = 0LL;

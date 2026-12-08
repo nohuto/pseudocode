@@ -36,7 +36,7 @@ __int64 __fastcall MiInsertPartitionPageNodes(__int64 a1, __int64 a2, __int64 a3
   ULONG_PTR BugCheckParameter4; // [rsp+30h] [rbp-48h]
   __int64 BugCheckParameter3; // [rsp+38h] [rbp-40h]
   int v25; // [rsp+88h] [rbp+10h]
-  __int64 v26; // [rsp+90h] [rbp+18h]
+  struct _KTHREAD *v26; // [rsp+90h] [rbp+18h]
   __int64 BugCheckParameter2a; // [rsp+98h] [rbp+20h]
 
   BugCheckParameter3 = *(_QWORD *)(a3 + 24) & 0x3FFFFFFFFFFFFFFFLL;
@@ -48,7 +48,7 @@ __int64 __fastcall MiInsertPartitionPageNodes(__int64 a1, __int64 a2, __int64 a3
   v11 = (v8 & 0x80) != 0 || (v8 & 0x400) != 0;
   CurrentThread = KeGetCurrentThread();
   v13 = 0;
-  v26 = (__int64)CurrentThread;
+  v26 = CurrentThread;
   v14 = 0;
   v25 = 1;
   if ( (v8 & 0x190) == 0 )
@@ -61,7 +61,7 @@ __int64 __fastcall MiInsertPartitionPageNodes(__int64 a1, __int64 a2, __int64 a3
     }
     v25 = v16;
     MiIncreaseCommitLimits(a1, v7, v7, v7, v16, 0LL);
-    CurrentThread = (struct _KTHREAD *)v26;
+    CurrentThread = v26;
   }
   v17 = *(_DWORD *)(a2 + 24);
   if ( (v17 & 0x20) != 0 )
@@ -71,7 +71,7 @@ __int64 __fastcall MiInsertPartitionPageNodes(__int64 a1, __int64 a2, __int64 a3
   }
   else if ( (v17 & 0x10) == 0 )
   {
-    MiLockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+    MiLockDynamicMemoryExclusive(a1, CurrentThread);
     v18 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 200));
     *(_QWORD *)(a1 + 18512) += BugCheckParameter4;
     *(_BYTE *)(a1 + 12) = 1;

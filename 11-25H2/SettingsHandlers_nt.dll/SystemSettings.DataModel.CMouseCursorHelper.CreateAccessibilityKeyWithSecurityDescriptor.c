@@ -54,7 +54,7 @@ __int64 __fastcall SystemSettings::DataModel::CMouseCursorHelper::CreateAccessib
     LOBYTE(SecurityAttributes.bInheritHandle) = 1;
     v4 = Block;
     v5 = ConvertSidToStringSidW(*(PSID *)Block, (LPWSTR *)&SecurityAttributes.lpSecurityDescriptor);
-    wil::details::out_param_t<wistd::unique_ptr<unsigned short [0],wil::cotaskmem_secure_deleter>>::~out_param_t<wistd::unique_ptr<unsigned short [0],wil::cotaskmem_secure_deleter>>((__int64)&SecurityAttributes);
+    wil::details::out_param_t<wistd::unique_ptr<unsigned short [0],wil::cotaskmem_secure_deleter>>::~out_param_t<wistd::unique_ptr<unsigned short [0],wil::cotaskmem_secure_deleter>>(&SecurityAttributes);
     if ( v5 )
     {
       memset_0(StringSecurityDescriptor, 0, sizeof(StringSecurityDescriptor));

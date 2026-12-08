@@ -46,28 +46,27 @@ ULONG_PTR __fastcall SfnINLPDRAWITEMSTRUCT(
   __int64 v26; // rcx
   HWND v27; // rax
   int v28; // [rsp+30h] [rbp-128h] BYREF
-  int v29; // [rsp+38h] [rbp-120h] BYREF
-  unsigned int v30; // [rsp+3Ch] [rbp-11Ch]
+  unsigned int v29[6]; // [rsp+38h] [rbp-120h] BYREF
   volatile void *Source; // [rsp+50h] [rbp-108h] BYREF
   ULONG_PTR Destination[2]; // [rsp+58h] [rbp-100h] BYREF
-  __int128 v33; // [rsp+68h] [rbp-F0h]
-  __int64 v34; // [rsp+78h] [rbp-E0h]
+  __int128 v32; // [rsp+68h] [rbp-F0h]
+  __int64 v33; // [rsp+78h] [rbp-E0h]
   ULONG_PTR BugCheckParameter3[6]; // [rsp+80h] [rbp-D8h] BYREF
-  __int64 v36; // [rsp+B0h] [rbp-A8h] BYREF
-  int v37; // [rsp+B8h] [rbp-A0h]
-  __int64 v38; // [rsp+C0h] [rbp-98h]
-  __int128 v39; // [rsp+C8h] [rbp-90h]
-  __int128 v40; // [rsp+D8h] [rbp-80h]
-  __int128 v41; // [rsp+E8h] [rbp-70h]
-  __int128 v42; // [rsp+F8h] [rbp-60h]
-  __int64 v43; // [rsp+108h] [rbp-50h]
-  __int64 v44; // [rsp+110h] [rbp-48h]
+  __int64 v35; // [rsp+B0h] [rbp-A8h] BYREF
+  unsigned int v36; // [rsp+B8h] [rbp-A0h]
+  __int64 v37; // [rsp+C0h] [rbp-98h]
+  __int128 v38; // [rsp+C8h] [rbp-90h]
+  __int128 v39; // [rsp+D8h] [rbp-80h]
+  __int128 v40; // [rsp+E8h] [rbp-70h]
+  __int128 v41; // [rsp+F8h] [rbp-60h]
+  __int64 v42; // [rsp+108h] [rbp-50h]
+  __int64 v43; // [rsp+110h] [rbp-48h]
 
-  v29 = a2;
+  v29[0] = a2;
   Source = 0LL;
   v28 = 0;
+  v32 = 0LL;
   v33 = 0LL;
-  v34 = 0LL;
   v11 = PtiCurrent((__int64)a1, a2);
   v12 = v11;
   if ( a1 )
@@ -78,7 +77,7 @@ ULONG_PTR __fastcall SfnINLPDRAWITEMSTRUCT(
   {
     v13 = 0LL;
   }
-  memset_0(&v36, 0, 0x68uLL);
+  memset_0(&v35, 0, 0x68uLL);
   v14 = 0LL;
   CurrentProcessId = (unsigned int)PsGetCurrentProcessId();
   if ( (unsigned int)GreGetObjectOwner(*((_QWORD *)a4 + 4), 1LL) != (CurrentProcessId & 0xFFFFFFFC) )
@@ -94,20 +93,20 @@ ULONG_PTR __fastcall SfnINLPDRAWITEMSTRUCT(
       }
     }
   }
-  v36 = v13;
-  v37 = v29;
-  v38 = a3;
+  v35 = v13;
+  v36 = v29[0];
+  v37 = a3;
   *((_DWORD *)a4 + 5) = 0;
-  v39 = *a4;
-  v40 = a4[1];
-  v41 = a4[2];
-  v42 = a4[3];
-  v43 = a5;
-  v44 = a6;
+  v38 = *a4;
+  v39 = a4[1];
+  v40 = a4[2];
+  v41 = a4[3];
+  v42 = a5;
+  v43 = a6;
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a1);
   v17 = *((_QWORD *)v12 + 66);
-  v33 = *(_OWORD *)(v17 + 64);
-  v34 = *(_QWORD *)(v17 + 80);
+  v32 = *(_OWORD *)(v17 + 64);
+  v33 = *(_QWORD *)(v17 + 80);
   *(_QWORD *)(*((_QWORD *)v12 + 66) + 72LL) = v13;
   if ( a1 )
   {
@@ -127,25 +126,25 @@ ULONG_PTR __fastcall SfnINLPDRAWITEMSTRUCT(
     v19 = 0LL;
   }
   *(_QWORD *)(*((_QWORD *)v12 + 66) + 80LL) = v19;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v29, v16);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v29, v16);
   EtwTraceBeginCallback(12LL);
-  v20 = KeUserModeCallback(12LL, (__int64)&v36, 104LL, (__int64)&Source, (__int64)&v28);
+  v20 = KeUserModeCallback(12LL, (__int64)&v35, 104LL, (__int64)&Source, (__int64)&v28);
   EtwTraceEndCallback(12LL);
-  if ( v29 )
+  if ( v29[0] )
   {
-    if ( v29 == 1 )
+    if ( v29[0] == 1 )
     {
-      EnterSharedCrit(0LL, v30);
+      EnterSharedCrit(0LL, v29[1]);
     }
     else
     {
-      EnterCrit(0LL, v30);
+      EnterCrit(0LL, v29[1]);
     }
   }
   Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v21);
   v22 = *((_QWORD *)v12 + 66);
-  *(_OWORD *)(v22 + 64) = v33;
-  *(_QWORD *)(v22 + 80) = v34;
+  *(_OWORD *)(v22 + 64) = v32;
+  *(_QWORD *)(v22 + 80) = v33;
   if ( v20 < 0 || v28 != 24 )
   {
     return 0LL;

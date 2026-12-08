@@ -13,8 +13,8 @@
 
 NTSTATUS __fastcall DpiFdoHandleSurpriseRemoval(struct _DEVICE_OBJECT *a1, _IRP *a2)
 {
-  __int64 DeviceExtension; // rdi
-  int IsDevicePresent; // r14d
+  PVOID DeviceExtension; // rdi
+  NTSTATUS IsDevicePresent; // r14d
   int v6; // eax
   __int64 v7; // rsi
   __int64 v8; // rcx
@@ -26,56 +26,56 @@ NTSTATUS __fastcall DpiFdoHandleSurpriseRemoval(struct _DEVICE_OBJECT *a1, _IRP 
   bool v14; // zf
   char v16; // [rsp+60h] [rbp+8h] BYREF
 
-  DeviceExtension = (__int64)a1->DeviceExtension;
+  DeviceExtension = a1->DeviceExtension;
   IsDevicePresent = 0;
-  *(_BYTE *)(DeviceExtension + 1162) = 1;
+  *((_BYTE *)DeviceExtension + 1162) = 1;
   KeEnterCriticalRegion();
-  if ( *(_BYTE *)(DeviceExtension + 484) )
+  if ( *((_BYTE *)DeviceExtension + 484) )
   {
-    DpiCheckForOutstandingD3Requests(DeviceExtension);
+    DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
   }
-  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(DeviceExtension + 168), 1u);
-  v6 = *(_DWORD *)(DeviceExtension + 236);
+  ExAcquireResourceExclusiveLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
+  v6 = *((_DWORD *)DeviceExtension + 59);
   if ( v6 != 6 )
   {
     v7 = 0LL;
-    if ( !*(_DWORD *)(DeviceExtension + 504) || *(_BYTE *)(DeviceExtension + 508) )
+    if ( !*((_DWORD *)DeviceExtension + 126) || *((_BYTE *)DeviceExtension + 508) )
     {
-      if ( *(_DWORD *)(DeviceExtension + 16) == 1953656900 && *(_DWORD *)(DeviceExtension + 20) == 2 )
+      if ( *((_DWORD *)DeviceExtension + 4) == 1953656900 && *((_DWORD *)DeviceExtension + 5) == 2 )
       {
-        v7 = DeviceExtension;
+        v7 = (__int64)DeviceExtension;
       }
     }
     else
     {
-      v8 = *(_QWORD *)(DeviceExtension + 2832);
+      v8 = *((_QWORD *)DeviceExtension + 354);
       if ( v8 )
       {
         v7 = *(_QWORD *)(v8 + 64);
       }
     }
-    if ( !*(_BYTE *)(DeviceExtension + 232)
-      && (v6 == 2 || *(_DWORD *)(DeviceExtension + 240) == 2 && ((v6 - 3) & 0xFFFFFFFD) == 0) )
+    if ( !*((_BYTE *)DeviceExtension + 232)
+      && (v6 == 2 || *((_DWORD *)DeviceExtension + 60) == 2 && ((v6 - 3) & 0xFFFFFFFD) == 0) )
     {
       v16 = 0;
-      IsDevicePresent = DpiFdoIsDevicePresent(DeviceExtension, &v16);
+      IsDevicePresent = DpiFdoIsDevicePresent((__int64)DeviceExtension, &v16);
       if ( IsDevicePresent < 0
         || !v16
-        && (*(_BYTE *)(DeviceExtension + 1160) = 1, v7)
+        && (*((_BYTE *)DeviceExtension + 1160) = 1, v7)
         && (IsDevicePresent = DpiDxgkDdiNotifySurpriseRemoval(
-                                *(_QWORD *)(DeviceExtension + 40),
-                                *(_QWORD *)(DeviceExtension + 48),
+                                *((_QWORD *)DeviceExtension + 5),
+                                *((_QWORD *)DeviceExtension + 6),
                                 v7,
                                 1),
             IsDevicePresent < 0) )
       {
-        *(_BYTE *)(DeviceExtension + 1161) = 1;
+        *((_BYTE *)DeviceExtension + 1161) = 1;
         IsPostDevice = DpiFdoIsPostDevice((__int64)a1);
         WdLogSingleEntry5(0LL, 275LL, 25LL, 2LL - IsPostDevice, v11, v10);
         WdLogGlobalForLineNumber = 8387;
       }
     }
-    if ( v7 == DeviceExtension )
+    if ( (PVOID)v7 == DeviceExtension )
     {
       KeEnterCriticalRegion();
       ExAcquireResourceExclusiveLite((PERESOURCE)(v7 + 3928), 1u);
@@ -89,28 +89,28 @@ NTSTATUS __fastcall DpiFdoHandleSurpriseRemoval(struct _DEVICE_OBJECT *a1, _IRP 
     }
     else
     {
-      *(_DWORD *)(DeviceExtension + 4LL * (*(_DWORD *)(DeviceExtension + 276) & 7) + 244) = *(_DWORD *)(DeviceExtension + 240);
-      v13 = *(_DWORD *)(DeviceExtension + 236);
-      ++*(_DWORD *)(DeviceExtension + 276);
-      *(_DWORD *)(DeviceExtension + 240) = v13;
-      *(_DWORD *)(DeviceExtension + 236) = 6;
+      *((_DWORD *)DeviceExtension + (*((_DWORD *)DeviceExtension + 69) & 7) + 61) = *((_DWORD *)DeviceExtension + 60);
+      v13 = *((_DWORD *)DeviceExtension + 59);
+      ++*((_DWORD *)DeviceExtension + 69);
+      *((_DWORD *)DeviceExtension + 60) = v13;
+      *((_DWORD *)DeviceExtension + 59) = 6;
     }
   }
   WdLogSingleEntry1(4LL, (__int64)a1);
-  v14 = *(_BYTE *)(DeviceExtension + 484) == 0;
+  v14 = *((_BYTE *)DeviceExtension + 484) == 0;
   WdLogGlobalForLineNumber = 8411;
   if ( !v14 )
   {
-    DpiEnableD3Requests(*(_QWORD *)(DeviceExtension + 24));
+    DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
   }
-  ExReleaseResourceLite(*(PERESOURCE *)(DeviceExtension + 168));
+  ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
   KeLeaveCriticalRegion();
-  if ( (unsigned int)(*(_DWORD *)(DeviceExtension + 240) - 1) <= 1 )
+  if ( (unsigned int)(*((_DWORD *)DeviceExtension + 60) - 1) <= 1 )
   {
     DpiFdoHandleStopDevice(a1, a2);
   }
   ++a2->CurrentLocation;
   ++a2->Tail.Overlay.CurrentStackLocation;
   a2->IoStatus.Status = IsDevicePresent;
-  return IofCallDriver(*(PDEVICE_OBJECT *)(DeviceExtension + 160), a2);
+  return IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 20), a2);
 }

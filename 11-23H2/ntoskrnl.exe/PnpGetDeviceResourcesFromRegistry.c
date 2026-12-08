@@ -14,19 +14,19 @@
  *     ZwClose
  */
 
-__int64 __fastcall PnpGetDeviceResourcesFromRegistry(__int64 a1, int a2, char a3, void **a4, _DWORD *a5)
+__int64 __fastcall PnpGetDeviceResourcesFromRegistry(PDEVICE_OBJECT a1, int a2, char a3, void **a4, _DWORD *a5)
 {
   _DWORD *v5; // r12
   int RegistryValue; // ebx
   HANDLE v10; // rcx
-  __int64 v11; // rdx
+  const wchar_t **v11; // rdx
   __int64 result; // rax
   int v13; // eax
-  __int64 v14; // rdx
-  __int64 v15; // rdx
+  const wchar_t **DeviceNode; // rdx
+  const wchar_t **v15; // rdx
   int DeviceConfiguration; // eax
   const WCHAR *v17; // rdx
-  __int64 v18; // rdx
+  const wchar_t **v18; // rdx
   unsigned int *v19; // rdi
   unsigned int v20; // eax
   PVOID Pool2; // rax
@@ -43,21 +43,13 @@ __int64 __fastcall PnpGetDeviceResourcesFromRegistry(__int64 a1, int a2, char a3
   {
     if ( a1 )
     {
-      v14 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+      DeviceNode = (const wchar_t **)a1->DeviceObjectExtension->DeviceNode;
     }
     else
     {
-      v14 = 0LL;
+      DeviceNode = 0LL;
     }
-    RegistryValue = CmOpenDeviceRegKey(
-                      *(__int64 *)&PiPnpRtlCtx,
-                      *(const wchar_t **)(v14 + 48),
-                      20,
-                      0,
-                      131097,
-                      0,
-                      (__int64)&Handle,
-                      0LL);
+    RegistryValue = CmOpenDeviceRegKey(*(__int64 *)&PiPnpRtlCtx, DeviceNode[6], 20, 0, 131097, 0, (__int64)&Handle, 0LL);
     if ( RegistryValue < 0 )
     {
       return (unsigned int)RegistryValue;
@@ -108,16 +100,8 @@ LABEL_26:
   }
   if ( (a3 & 1) != 0 )
   {
-    v18 = a1 ? *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL) : 0LL;
-    RegistryValue = CmOpenDeviceRegKey(
-                      *(__int64 *)&PiPnpRtlCtx,
-                      *(const wchar_t **)(v18 + 48),
-                      19,
-                      0,
-                      131097,
-                      0,
-                      (__int64)&Handle,
-                      0LL);
+    v18 = a1 ? (const wchar_t **)a1->DeviceObjectExtension->DeviceNode : 0LL;
+    RegistryValue = CmOpenDeviceRegKey(*(__int64 *)&PiPnpRtlCtx, v18[6], 19, 0, 131097, 0, (__int64)&Handle, 0LL);
     if ( RegistryValue >= 0 )
     {
       RegistryValue = PnpReadDeviceConfiguration(Handle, 1, a4, v5);
@@ -134,21 +118,13 @@ LABEL_26:
   {
     if ( a1 )
     {
-      v15 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+      v15 = (const wchar_t **)a1->DeviceObjectExtension->DeviceNode;
     }
     else
     {
       v15 = 0LL;
     }
-    result = CmOpenDeviceRegKey(
-               *(__int64 *)&PiPnpRtlCtx,
-               *(const wchar_t **)(v15 + 48),
-               20,
-               0,
-               131097,
-               0,
-               (__int64)&Handle,
-               0LL);
+    result = CmOpenDeviceRegKey(*(__int64 *)&PiPnpRtlCtx, v15[6], 20, 0, 131097, 0, (__int64)&Handle, 0LL);
     if ( (int)result < 0 )
     {
       return result;
@@ -182,21 +158,13 @@ LABEL_12:
   }
   if ( a1 )
   {
-    v11 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+    v11 = (const wchar_t **)a1->DeviceObjectExtension->DeviceNode;
   }
   else
   {
     v11 = 0LL;
   }
-  result = CmOpenDeviceRegKey(
-             *(__int64 *)&PiPnpRtlCtx,
-             *(const wchar_t **)(v11 + 48),
-             20,
-             0,
-             131097,
-             0,
-             (__int64)&Handle,
-             0LL);
+  result = CmOpenDeviceRegKey(*(__int64 *)&PiPnpRtlCtx, v11[6], 20, 0, 131097, 0, (__int64)&Handle, 0LL);
   if ( (int)result >= 0 )
   {
     v10 = Handle;

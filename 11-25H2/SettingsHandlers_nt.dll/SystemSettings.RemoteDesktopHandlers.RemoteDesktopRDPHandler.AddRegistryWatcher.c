@@ -26,24 +26,24 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopRDPHandle
   __int64 *v2; // rax
   int v3; // ebx
   __int64 *v4; // rcx
-  __int64 v6; // rbx
-  __int64 v7; // rsi
+  __int64 *v6; // rbx
+  __int64 *v7; // rsi
   __int64 *registry_watcher; // rax
   __int64 *v9; // rax
   __int64 *v10; // rcx
-  SystemSettings::RemoteDesktopHandlers::RemoteDesktopRDPHandler *v11; // [rsp+30h] [rbp-B8h] BYREF
+  RTL_SRWLOCK v11; // [rsp+30h] [rbp-B8h] BYREF
   __int64 *v12; // [rsp+38h] [rbp-B0h] BYREF
   __int64 v13; // [rsp+40h] [rbp-A8h] BYREF
   __int64 **v14; // [rsp+48h] [rbp-A0h] BYREF
-  __int64 v15; // [rsp+50h] [rbp-98h] BYREF
+  __int64 *v15; // [rsp+50h] [rbp-98h] BYREF
   _BYTE v16[8]; // [rsp+58h] [rbp-90h] BYREF
   _QWORD v17[13]; // [rsp+60h] [rbp-88h] BYREF
   _QWORD *v18; // [rsp+C8h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
 
   v12 = 0LL;
-  v11 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+  v11.Ptr = this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
   v14 = &v12;
   v2 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&v14);
   v3 = Microsoft::WRL::AsWeak<SystemSettings::DataModel::ISettingItem>(
@@ -52,20 +52,20 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopRDPHandle
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   if ( v3 >= 0 )
   {
-    v6 = (__int64)v12;
+    v6 = v12;
     v14 = (__int64 **)v12;
-    v7 = (__int64)v12;
+    v7 = v12;
     if ( v12 )
     {
       (*(void (__fastcall **)(__int64 *))(*v12 + 8))(v12);
-      v6 = (__int64)v12;
+      v6 = v12;
     }
     v15 = v6;
     if ( v6 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
+      (*(void (__fastcall **)(__int64 *))(*v6 + 8))(v6);
     }
-    v11 = (SystemSettings::RemoteDesktopHandlers::RemoteDesktopRDPHandler *)v7;
+    v11.Ptr = v7;
     v14 = 0LL;
     v18 = 0LL;
     v18 = wistd::__function::__func__lambda_ee004763d7b923de51f826dc243e1ff0__void___cdecl_enum_wil::RegistryChangeKind__::__func__lambda_ee004763d7b923de51f826dc243e1ff0__void___cdecl_enum_wil::RegistryChangeKind__(
@@ -83,7 +83,7 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopRDPHandle
       registry_watcher);
     wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>(&v13);
     wistd::function<bool (unsigned short const *)>::~function<bool (unsigned short const *)>((__int64)v16);
-    v11 = (SystemSettings::RemoteDesktopHandlers::RemoteDesktopRDPHandler *)v6;
+    v11.Ptr = v6;
     v15 = 0LL;
     v18 = 0LL;
     v18 = wistd::__function::__func__lambda_f4ed575c103dd845ddad89a584309d6f__void___cdecl_enum_wil::RegistryChangeKind__::__func__lambda_f4ed575c103dd845ddad89a584309d6f__void___cdecl_enum_wil::RegistryChangeKind__(

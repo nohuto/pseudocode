@@ -14,7 +14,7 @@ __int64 __fastcall CAnimatedTransitionVisual::Rotate2D(
   float v2; // xmm1_4
   int *v3; // rax
   __int64 v4; // r8
-  int v6; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v6; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *((float *)a2 + 5);
   if ( *((float *)this + 181) != v2

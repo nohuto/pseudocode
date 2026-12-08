@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 {
   void **v5; // r8
   const struct _GUID *v6; // r11
-  _DWORD *v7; // rdx
+  struct _GUID *v7; // rdx
   int CanCastTo; // ebx
   _QWORD *v9; // r8
   _DWORD *v10; // r11

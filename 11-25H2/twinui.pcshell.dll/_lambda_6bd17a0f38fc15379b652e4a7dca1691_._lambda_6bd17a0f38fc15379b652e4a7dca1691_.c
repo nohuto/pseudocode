@@ -13,8 +13,8 @@ __int64 *__fastcall lambda_6bd17a0f38fc15379b652e4a7dca1691_::_lambda_6bd17a0f38
         __int64 *a1,
         __int64 *a2)
 {
-  *a1 = __abi_winrt_ptr_ctor(*a2);
-  a1[1] = __abi_winrt_ptr_ctor(a2[1]);
-  a1[2] = __abi_winrt_ptr_ctor(a2[2]);
+  *a1 = __abi_winrt_ptr_ctor((struct IUnknown *)*a2);
+  a1[1] = __abi_winrt_ptr_ctor((struct IUnknown *)a2[1]);
+  a1[2] = __abi_winrt_ptr_ctor((struct IUnknown *)a2[2]);
   return a1;
 }

@@ -34,7 +34,7 @@ __int64 winrt::Windows::Internal::Shell::implementation::DashboardManager::Disab
     return 0LL;
   }
   ppv = 0LL;
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&ppv);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)&ppv);
   v2 = CoCreateInstance(&CLSID_ImmersiveShell, 0LL, 4u, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa, &ppv);
   v3 = v2;
   if ( v2 >= 0 )

@@ -13,14 +13,17 @@ __int64 **__fastcall std::remove_if_std::_Vector_iterator_std::_Vector_val_std::
 {
   __int64 v3; // r9
   __int64 i; // rdx
+  __m128i *v8; // r8
   __int64 *j; // rsi
-  __m128i v9; // xmm0
+  __m128i v10; // xmm0
   __int64 **result; // rax
 
   v3 = *(_QWORD *)&CLSID_VOCAAudioEffectPackID.Data1;
   for ( i = *(_QWORD *)CLSID_VOCAAudioEffectPackID.Data4; a2 != a3; a2 += 2 )
   {
-    if ( __PAIR128__(_mm_srli_si128(*(__m128i *)*(_QWORD *)(*a2 + 1568), 8).m128i_u64[0], **(_QWORD **)(*a2 + 1568)) == *(_OWORD *)&CLSID_VOCAAudioEffectPackID )
+    v8 = *(__m128i **)(*a2 + 1568);
+    if ( v8->m128i_i64[0] == *(_QWORD *)&CLSID_VOCAAudioEffectPackID.Data1
+      && _mm_srli_si128(*v8, 8).m128i_u64[0] == *(_QWORD *)CLSID_VOCAAudioEffectPackID.Data4 )
     {
       break;
     }
@@ -29,8 +32,8 @@ __int64 **__fastcall std::remove_if_std::_Vector_iterator_std::_Vector_val_std::
   {
     for ( j = a2 + 2; j != a3; j += 2 )
     {
-      v9 = *(__m128i *)*(_QWORD *)(*j + 1568);
-      if ( v9.m128i_i64[0] != v3 || _mm_srli_si128(v9, 8).m128i_u64[0] != i )
+      v10 = *(__m128i *)*(_QWORD *)(*j + 1568);
+      if ( v10.m128i_i64[0] != v3 || _mm_srli_si128(v10, 8).m128i_u64[0] != i )
       {
         std::shared_ptr<std::function<void (void)>>::operator=(a2, j);
         i = *(_QWORD *)CLSID_VOCAAudioEffectPackID.Data4;

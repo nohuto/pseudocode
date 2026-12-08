@@ -29,20 +29,24 @@ __int64 __fastcall DEVLOCKOBJ::bDisposeTrgDcoWorker(DEVLOCKOBJ *this)
   __int64 UserAttr; // rax
   __int64 v15; // rbp
   struct _GRETHREAD *v16; // rax
-  struct _GRETHREAD *v17; // rbx
-  __int64 v18; // r8
-  char v19; // cl
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  struct _GRETHREAD *v19; // rbx
+  __int64 v20; // r8
   _QWORD *CurrentThreadWin32Thread; // rax
-  __int64 v21; // rdx
-  bool v22; // zf
-  __int64 v23; // rax
+  __int64 v22; // rdx
+  bool v23; // zf
+  __int64 v24; // rax
   struct _KTHREAD *CurrentThread; // r14
-  __int64 v25; // rsi
-  __int64 *ThreadWin32Thread; // rax
+  __int64 v26; // rsi
   __int64 v27; // rdx
-  int v28; // edx
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 v30; // r9
+  __int64 *ThreadWin32Thread; // rax
+  __int64 v32; // rdx
   unsigned __int64 i; // rcx
-  int v30; // eax
+  int v34; // eax
   __int64 CurrentProcess; // rax
   int ProcessSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
@@ -99,32 +103,33 @@ __int64 __fastcall DEVLOCKOBJ::bDisposeTrgDcoWorker(DEVLOCKOBJ *this)
         v15 = *(_QWORD *)Gre::Base::Globals(v6) + 728LL;
         GreAcquireSemaphoreSharedInternal(v15);
         v16 = GreGetCurrentThreadCrossSessionCheck();
-        v17 = v16;
+        v19 = v16;
         if ( v16 )
         {
-          v18 = *(_QWORD *)v16;
-          if ( (*(_QWORD *)v16 & 0xFFFFFFDFFFFFFFF8uLL) != 0 && (*(_QWORD *)v16 & 8) == 0 )
+          v20 = *(_QWORD *)v16;
+          LOBYTE(v17) = (*(_QWORD *)v16 & 0xFFFFFFDFFFFFFFF8uLL) != 0;
+          if ( ((unsigned __int8)v17 & ((*(_QWORD *)v16 & 8) == 0)) != 0 )
           {
-            v28 = 38;
+            LODWORD(v17) = 38;
             for ( i = 0LL; i < 0x40; ++i )
             {
-              v30 = i;
-              if ( ((1LL << i) & 0xFFFFFFDFFFFFFFFFuLL & v18) == 0 )
+              v34 = i;
+              if ( ((1LL << i) & 0xFFFFFFDFFFFFFFFFuLL & v20) == 0 )
               {
-                v30 = v28;
+                v34 = v17;
               }
-              v28 = v30;
+              v17 = (unsigned int)v34;
             }
-            if ( v30 > 3 && v30 != 38 )
+            if ( v34 > 3 && v34 != 38 )
             {
-              MicrosoftTelemetryAssertTriggeredNoArgsKM(i, (unsigned int)v30);
+              MicrosoftTelemetryAssertTriggeredNoArgsKM(i, (unsigned int)v34);
             }
           }
-          v19 = *((_BYTE *)v17 + 11);
-          *((_BYTE *)v17 + 11) = v19 + 1;
-          if ( !v19 )
+          v18 = *((unsigned __int8 *)v19 + 11);
+          *((_BYTE *)v19 + 11) = v18 + 1;
+          if ( !(_BYTE)v18 )
           {
-            *(_QWORD *)v17 |= 8uLL;
+            *(_QWORD *)v19 |= 8uLL;
           }
         }
         if ( !*((_QWORD *)this + 17) )
@@ -133,27 +138,27 @@ __int64 __fastcall DEVLOCKOBJ::bDisposeTrgDcoWorker(DEVLOCKOBJ *this)
         }
         if ( (*(_DWORD *)(*((_QWORD *)this + 4) + 36LL) & 0x4000) == 0 )
         {
-          CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread();
+          CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v18, v17);
           if ( CurrentThreadWin32Thread )
           {
-            v21 = 0LL;
-            v22 = *CurrentThreadWin32Thread == 0LL;
-            v23 = *CurrentThreadWin32Thread + 8LL;
-            if ( !v22 )
+            v22 = 0LL;
+            v23 = *CurrentThreadWin32Thread == 0LL;
+            v24 = *CurrentThreadWin32Thread + 8LL;
+            if ( !v23 )
             {
-              v21 = v23;
+              v22 = v24;
             }
-            if ( v21 )
+            if ( v22 )
             {
-              *(_DWORD *)(v21 + 336) &= ~1u;
+              *(_DWORD *)(v22 + 336) &= ~1u;
             }
           }
         }
         EtwTraceGreLockReleaseSemaphore((__int64)L"DCVisRgn", v15);
         CurrentThread = KeGetCurrentThread();
-        v25 = 0LL;
+        v26 = 0LL;
         if ( !(unsigned __int8)KeIsAttachedProcess()
-          || (CurrentProcess = PsGetCurrentProcess(),
+          || (CurrentProcess = PsGetCurrentProcess(v28, v27, v29, v30),
               ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess),
               CurrentThreadProcess = PsGetCurrentThreadProcess(),
               ProcessSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )
@@ -161,21 +166,21 @@ __int64 __fastcall DEVLOCKOBJ::bDisposeTrgDcoWorker(DEVLOCKOBJ *this)
           ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)CurrentThread);
           if ( ThreadWin32Thread )
           {
-            v25 = *ThreadWin32Thread;
+            v26 = *ThreadWin32Thread;
           }
-          v27 = 0LL;
-          if ( v25 )
+          v32 = 0LL;
+          if ( v26 )
           {
-            v27 = v25 + 8;
+            v32 = v26 + 8;
           }
-          if ( v27 )
+          if ( v32 )
           {
-            v22 = (*(_BYTE *)(v27 + 11))-- == 1;
-            if ( v22 )
+            v23 = (*(_BYTE *)(v32 + 11))-- == 1;
+            if ( v23 )
             {
-              *(_QWORD *)v27 &= ~8uLL;
+              *(_QWORD *)v32 &= ~8uLL;
             }
-            if ( !*(_QWORD *)v27 )
+            if ( !*(_QWORD *)v32 )
             {
               GrepOnAllLocksReleased();
             }

@@ -14,22 +14,22 @@
  */
 
 __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
-        __int64 *a1,
-        __int64 *a2,
+        struct IUIAutomation *a1,
+        struct IUIAutomationElement *a2,
         __int64 a3,
         int a4,
         tagRECT *a5)
 {
-  __int64 v6; // rax
-  __int64 v8; // rdi
+  struct IUIAutomationElementVtbl *lpVtbl; // rax
+  struct IUIAutomationElement *v8; // rdi
   int v10; // eax
   unsigned int v11; // ebx
-  __int64 v12; // rax
-  __int64 (__fastcall *v13)(__int64 *, __int64 *); // rbx
+  struct IUIAutomationVtbl *v12; // rax
+  HRESULT (__stdcall *get_ControlViewWalker)(IUIAutomation *, IUIAutomationTreeWalker **); // rbx
   int v14; // eax
   float v15; // xmm6_4
   __int64 v16; // rbx
-  int (__fastcall *v17)(__int64, __int64, __int64 *); // r14
+  int (__fastcall *v17)(__int64, struct IUIAutomationElement *, __int64 *); // r14
   __int64 *v18; // rsi
   int v19; // r15d
   int v20; // r15d
@@ -55,7 +55,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
   __int64 v41; // [rsp+38h] [rbp-61h] BYREF
   int v42; // [rsp+40h] [rbp-59h] BYREF
   __int64 v43; // [rsp+48h] [rbp-51h] BYREF
-  __int64 v44; // [rsp+50h] [rbp-49h] BYREF
+  struct IUIAutomationElement *v44; // [rsp+50h] [rbp-49h] BYREF
   LPRECT lprcDst; // [rsp+58h] [rbp-41h]
   __int64 v46; // [rsp+60h] [rbp-39h] BYREF
   RECT rcSrc; // [rsp+68h] [rbp-31h] BYREF
@@ -64,20 +64,20 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
   wil::details::in1diag3 *retaddr; // [rsp+F0h] [rbp+57h]
 
   lprcDst = a5;
-  v6 = *a2;
-  v8 = (__int64)a2;
+  lpVtbl = a2->lpVtbl;
+  v8 = a2;
   rcSrc = 0LL;
-  v10 = (*(__int64 (__fastcall **)(__int64 *, _DWORD *))(v6 + 344))(a2, v49);
+  v10 = ((__int64 (__fastcall *)(struct IUIAutomationElement *, _DWORD *))lpVtbl->get_CurrentBoundingRectangle)(a2, v49);
   v11 = v10;
   if ( v10 >= 0 )
   {
     v44 = v8;
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v44);
-    v12 = *a1;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v44);
+    v12 = a1->lpVtbl;
     v43 = 0LL;
-    v13 = *(__int64 (__fastcall **)(__int64 *, __int64 *))(v12 + 112);
+    get_ControlViewWalker = v12->get_ControlViewWalker;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v43);
-    v14 = v13(a1, &v43);
+    v14 = ((__int64 (__fastcall *)(struct IUIAutomation *, __int64 *))get_ControlViewWalker)(a1, &v43);
     v11 = v14;
     if ( v14 >= 0 )
     {
@@ -87,7 +87,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
       while ( 1 )
       {
         v16 = v43;
-        v17 = *(int (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v43 + 24LL);
+        v17 = *(int (__fastcall **)(__int64, struct IUIAutomationElement *, __int64 *))(*(_QWORD *)v43 + 24LL);
         v18 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
                             (__int64)&v41,
                             &v46);
@@ -103,10 +103,14 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
           rcSrc.right += (int)(float)((float)(rc.right - v49[2]) / v15);
           rcSrc.bottom += (int)(float)((float)(rc.bottom - v49[3]) / v15);
         }
-        Microsoft::WRL::ComPtr<IUIAutomationElement>::operator=(&v44, &v41);
+        Microsoft::WRL::ComPtr<IUIAutomationElement>::operator=((__int64 *)&v44, &v41);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
         v15 = v15 * 10.0;
-        if ( (*(int (__fastcall **)(__int64 *, __int64, __int64, int *))(*a1 + 24))(a1, a3, v41, &v42) >= 0 )
+        if ( ((int (__fastcall *)(struct IUIAutomation *, __int64, __int64, int *))a1->lpVtbl->CompareElements)(
+               a1,
+               a3,
+               v41,
+               &v42) >= 0 )
         {
           if ( v42 )
           {
@@ -266,7 +270,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
         (const char *)(unsigned int)v14);
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v43);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v44);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v44);
   }
   else
   {

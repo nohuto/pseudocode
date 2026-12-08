@@ -11,7 +11,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
         int *a1,
         int *a2,
         int *a3,
-        int *a4,
+        struct _POINTL *a4,
         int *a5,
         __int64 *a6)
 {
@@ -20,7 +20,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
   _DWORD *v12; // r10
   int v13; // ecx
   int v15; // [rsp+50h] [rbp-20h] BYREF
-  int v16; // [rsp+54h] [rbp-1Ch] BYREF
+  LONG x; // [rsp+54h] [rbp-1Ch] BYREF
   int v17; // [rsp+58h] [rbp-18h] BYREF
   int v18; // [rsp+5Ch] [rbp-14h] BYREF
   int v19; // [rsp+60h] [rbp-10h] BYREF
@@ -34,7 +34,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
   {
     v20 = *a6;
     v13 = *a5;
-    v16 = *a4;
+    x = a4->x;
     v17 = *a3;
     v18 = *a2;
     v19 = *a1;
@@ -47,7 +47,7 @@ int __fastcall DefViewTelemetry::DVDropTargetDragOver<unsigned long &,unsigned l
                      (__int64)&v19,
                      (__int64)&v18,
                      (__int64)&v17,
-                     (__int64)&v16,
+                     (__int64)&x,
                      (__int64)&v15,
                      (__int64)&v20);
   }

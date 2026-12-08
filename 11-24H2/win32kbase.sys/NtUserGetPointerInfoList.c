@@ -146,7 +146,7 @@ LABEL_26:
     {
       goto LABEL_25;
     }
-    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
+    CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(v29);
     ProbeForWrite(v19, (unsigned int)v12, CurrentProcessWow64Process != 0 ? 1 : 4);
   }
   if ( a1 == 1 )

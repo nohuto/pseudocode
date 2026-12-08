@@ -12,12 +12,12 @@
  *     WPP_RECORDER_SF_qL
  */
 
-char __fastcall NdisReleaseNicActive(__int64 a1, int a2)
+char __fastcall NdisReleaseNicActive(struct _NDIS_OPEN_BLOCK *a1, int a2)
 {
-  struct _NDIS_MINIPORT_BLOCK *v2; // rdi
+  _NDIS_MINIPORT_BLOCK *MiniportHandle; // rdi
   unsigned __int8 IsTempRefNeededAfterDeref; // r13
   int v4; // r14d
-  int v7; // r15d
+  unsigned int v7; // r15d
   __int64 AoAc; // rbx
   unsigned int *v9; // rax
   KIRQL v10; // r12
@@ -27,11 +27,11 @@ char __fastcall NdisReleaseNicActive(__int64 a1, int a2)
   __int64 v15; // [rsp+28h] [rbp-40h]
   __int64 v16; // [rsp+30h] [rbp-38h]
 
-  v2 = *(struct _NDIS_MINIPORT_BLOCK **)(a1 + 16);
+  MiniportHandle = a1->MiniportHandle;
   IsTempRefNeededAfterDeref = 0;
   v4 = 0;
   v7 = 0;
-  AoAc = (__int64)v2->AoAc;
+  AoAc = (__int64)MiniportHandle->AoAc;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_SF_qL(
@@ -44,13 +44,13 @@ char __fastcall NdisReleaseNicActive(__int64 a1, int a2)
       a2);
   }
   LOBYTE(v9) = ndisValidComponentId(a2);
-  if ( (_BYTE)v9 && v2->AoAc )
+  if ( (_BYTE)v9 && MiniportHandle->AoAc )
   {
     v10 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)AoAc);
-    if ( *(_DWORD *)(a1 + 848) && *(int *)(AoAc + 52) > 0 )
+    if ( a1->AoAcReferences && *(int *)(AoAc + 52) > 0 )
     {
       active = ndisAoAcActiveRefSubtract(AoAc, a2, 1);
-      v7 = --*(_DWORD *)(a1 + 848);
+      v7 = --a1->AoAcReferences;
       v4 = active;
       IsTempRefNeededAfterDeref = ndisAoAcIsTempRefNeededAfterDeref((struct _NDIS_MINIPORT_AOAC *)AoAc);
     }
@@ -63,15 +63,15 @@ char __fastcall NdisReleaseNicActive(__int64 a1, int a2)
       McTemplateK0xqqq_EtwWriteTransfer(
         v12,
         &NicActiveReleased,
-        &v2->InterfaceGuid,
-        v2->NetLuid.Value,
+        &MiniportHandle->InterfaceGuid,
+        MiniportHandle->NetLuid.Value,
         MessageGuid,
         v15,
         v16);
     }
     if ( IsTempRefNeededAfterDeref )
     {
-      ndisSetTempRefTimer(v2, *(_DWORD *)(AoAc + 284));
+      ndisSetTempRefTimer(MiniportHandle, *(_DWORD *)(AoAc + 284));
     }
     v9 = &WPP_RECORDER_INITIALIZED;
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )

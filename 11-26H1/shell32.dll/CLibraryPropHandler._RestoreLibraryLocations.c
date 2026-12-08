@@ -24,8 +24,8 @@ __int64 __fastcall CLibraryPropHandler::_RestoreLibraryLocations(CLibraryPropHan
     v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 96LL))(v4);
     if ( v2 >= 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 46);
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 47);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 46);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 47);
       *((_DWORD *)this + 111) = (int)CLibraryPropHandler::_OnInit(this) >= 0;
     }
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);

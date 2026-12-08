@@ -9,12 +9,12 @@
 
 __int64 *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Equal_range<std::wstring>(
         __int64 a1,
-        __int64 *a2,
+        HSTRING_HEADER *a2,
         __int64 **a3,
         __int64 a4)
 {
   __int64 v5; // rbp
-  __int64 v6; // rbx
+  __int64 **v6; // rbx
   __int64 v7; // r14
   __int64 **v9; // r11
   __int64 **v10; // r11
@@ -24,14 +24,14 @@ __int64 *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::
   __int64 *result; // rax
 
   v5 = qword_180396548;
-  v6 = qword_180396538;
+  v6 = (__int64 **)qword_180396538;
   v7 = 2 * (a4 & qword_180396560);
   v9 = *(__int64 ***)(qword_180396548 + 16 * (a4 & qword_180396560));
   if ( v9 == (__int64 **)qword_180396538 )
   {
 LABEL_9:
-    a2[2] = 0LL;
-    a2[1] = v6;
+    *(_QWORD *)&a2->Reserved.Reserved2[16] = 0LL;
+    *(_QWORD *)&a2->Reserved.Reserved2[8] = v6;
   }
   else
   {
@@ -46,7 +46,7 @@ LABEL_9:
       }
       v9 = (__int64 **)*v10;
     }
-    v6 = (__int64)v10;
+    v6 = v10;
     v11 = 0LL;
     do
     {
@@ -60,10 +60,10 @@ LABEL_9:
                a1,
                a3,
                v12 + 2) );
-    a2[1] = (__int64)v10;
-    a2[2] = v11;
+    *(_QWORD *)&a2->Reserved.Reserved2[8] = v10;
+    *(_QWORD *)&a2->Reserved.Reserved2[16] = v11;
   }
-  result = a2;
-  *a2 = v6;
+  result = (__int64 *)a2;
+  a2->Reserved.Reserved1 = v6;
   return result;
 }

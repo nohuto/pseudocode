@@ -87,7 +87,7 @@ void __stdcall IoUnregisterContainerNotification(PVOID CallbackRegistration)
                  v13,
                  IopSessionNotificationLock)) )
   {
-    ExfReleasePushLock(&IopSessionNotificationLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&IopSessionNotificationLock);
   }
   KeAbPostRelease((ULONG_PTR)&IopSessionNotificationLock);
   KeLeaveCriticalRegion();

@@ -20,7 +20,7 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::GetMRUApps(RTL_SRWLO
 {
   _QWORD *v3; // rdi
   int v4; // r13d
-  PenWorkspace::Discover::RecentAppsCache *v5; // r14
+  RTL_SRWLOCK *v5; // r14
   int SortedAppList; // esi
   __int64 v7; // rdx
   void *v8; // rbx
@@ -44,7 +44,7 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::GetMRUApps(RTL_SRWLO
 
   v3 = a3;
   v4 = a2;
-  v5 = (PenWorkspace::Discover::RecentAppsCache *)this;
+  v5 = this;
   v23 = 0LL;
   v24 = 0LL;
   SortedAppList = PenWorkspace::Discover::RecentAppsCache::GetSortedAppList(this, (__int64)&v23);
@@ -65,7 +65,7 @@ LABEL_3:
     }
     return (unsigned int)SortedAppList;
   }
-  SortedAppList = PenWorkspace::Discover::RecentAppsCache::EnsureUnifiedTileManager(v5);
+  SortedAppList = PenWorkspace::Discover::RecentAppsCache::EnsureUnifiedTileManager((PenWorkspace::Discover::RecentAppsCache *)v5);
   if ( SortedAppList < 0 )
   {
     v7 = 179LL;
@@ -115,7 +115,7 @@ LABEL_3:
             (void *)0xC4,
             (__int64)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
             v18);
-          v5 = (PenWorkspace::Discover::RecentAppsCache *)this;
+          v5 = this;
           v3 = a3;
           v4 = a2;
           v11 = *((_QWORD *)&v23 + 1);

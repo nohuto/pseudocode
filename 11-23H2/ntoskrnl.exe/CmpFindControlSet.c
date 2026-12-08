@@ -34,7 +34,7 @@ __int64 __fastcall CmpFindControlSet(ULONG_PTR BugCheckParameter3, ULONG_PTR Bug
   NTSTATUS v19; // eax
   char v20; // cl
   __int64 v21; // rax
-  __int64 v22; // rcx
+  ULONG_PTR v22; // rcx
   char v23; // al
   unsigned __int64 v24; // rax
   __int64 v25; // rdi

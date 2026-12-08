@@ -23,5 +23,5 @@ ULONG __fastcall KeSelectInitialIdealProcessorForThread(__int64 a1, __int64 a2)
     v3 = *(_QWORD *)(a1 + 8 * v2 + 2584);
   }
   v5 = v3;
-  return KeSelectIdealProcessor(a2, (_WORD *)(a1 + 644 + 2 * v2), &v5, 1u);
+  return KeSelectIdealProcessor((_GROUP_AFFINITY *)a2, (_WORD *)(a1 + 644 + 2 * v2), &v5, 1u);
 }

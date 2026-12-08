@@ -43,7 +43,7 @@ __int64 __fastcall xxxMNLoop(__int64 **a1, __int64 a2, LPARAM a3, int a4)
   struct tagTHREADINFO *v13; // rax
   struct tagTHREADINFO *v14; // r15
   struct tagTHREADINFO *v15; // rax
-  __int64 v16; // r9
+  void **v16; // r9
   __int64 v17; // rdx
   __int64 v18; // rdx
   __int64 v19; // rdx
@@ -58,7 +58,7 @@ __int64 __fastcall xxxMNLoop(__int64 **a1, __int64 a2, LPARAM a3, int a4)
   UINT v29; // eax
   __int64 *v30; // rax
   __int64 UserSessionState; // rax
-  _QWORD *v32; // rbx
+  struct tagWND *v32; // rbx
   __int64 v33; // rdx
   __int64 SysMenuPtr; // rax
   _QWORD *v35; // rcx
@@ -108,7 +108,7 @@ __int64 __fastcall xxxMNLoop(__int64 **a1, __int64 a2, LPARAM a3, int a4)
         {
           v41.hwnd = 0LL;
         }
-        xxxHandleMenuMessages((__int64)&v41, a2, a1);
+        xxxHandleMenuMessages(&v41, a2, a1);
         goto LABEL_2;
       }
     }
@@ -127,7 +127,7 @@ LABEL_53:
     xxxEndMenuLoop(a2, **a1);
     xxxMNReleaseCapture(a2);
     LODWORD(v37) = 2;
-    xxxInternalGetMessage((__int64)&v41, v37, 0);
+    xxxInternalGetMessage(&v41, 0LL, 0x200u, 0x200u, v37, 0);
     return *(unsigned int *)(a2 + 24);
   }
 LABEL_2:
@@ -142,7 +142,7 @@ LABEL_2:
           goto LABEL_53;
         }
         LODWORD(v37) = 2;
-        if ( (unsigned int)xxxInternalGetMessage((__int64)&v41, v37, 0) )
+        if ( (unsigned int)xxxInternalGetMessage(&v41, 0LL, 0, 0, v37, 0) )
         {
           break;
         }
@@ -163,13 +163,13 @@ LABEL_28:
             Win32HM_LockIntoThread<0>((__int64)v9, *(_QWORD *)(**a1 + 8), BugCheckParameter3);
             if ( *(_QWORD *)(**a1 + 56) )
             {
-              v16 = **(_QWORD **)(**a1 + 56);
+              v16 = **(void ****)(**a1 + 56);
             }
             else
             {
               v16 = 0LL;
             }
-            xxxSendMessage(*(_QWORD *)(**a1 + 8), 289LL, 2LL, v16);
+            xxxSendMessage(*(_SLIST_HEADER ***)(**a1 + 8), 289LL, 2uLL, v16);
             Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v17);
           }
           v8 = 0;
@@ -223,14 +223,14 @@ LABEL_28:
         {
           SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v39, v18);
           LODWORD(v37) = 1;
-          xxxInternalGetMessage((__int64)&v41, v37, 0);
+          xxxInternalGetMessage(&v41, 0LL, v41.message, v41.message, v37, 0);
           if ( (*(_DWORD *)(a2 + 8) & 4) == 0 || (*(_DWORD *)**a1 & 0x8000) != 0 )
           {
             goto LABEL_81;
           }
           if ( *(_QWORD *)(**a1 + 8) )
           {
-            v32 = *(_QWORD **)(**a1 + 8);
+            v32 = *(struct tagWND **)(**a1 + 8);
             Win32HM_LockIntoThread<0>((__int64)v9, (__int64)v32, BugCheckParameter3);
             SysMenuPtr = xxxGetSysMenuPtr(v32, v33);
             v40 = 0LL;
@@ -242,7 +242,7 @@ LABEL_28:
             }
             if ( (GetMenuState(v35, 61728LL) & 3) == 0 )
             {
-              PostMessage(v32, 274LL, 61728LL, 0LL);
+              PostMessage(v32, 0x112u, 61728LL, 0LL);
             }
             Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v36);
 LABEL_81:
@@ -260,7 +260,7 @@ LABEL_14:
         v11 = 0;
         _InterlockedOr((volatile signed __int32 *)v9 + 130, 0x200000u);
         LODWORD(v37) = 1;
-        if ( !(unsigned int)xxxInternalGetMessage((__int64)&v41, v37, 0)
+        if ( !(unsigned int)xxxInternalGetMessage(&v41, 0LL, v41.message, v41.message, v37, 0)
           && (_InterlockedCompareExchange((volatile signed __int32 *)v9 + 130, 0, 0) & 0x200000) != 0 )
         {
           _InterlockedAnd((volatile signed __int32 *)v9 + 130, 0xFFDFFFFF);
@@ -271,21 +271,21 @@ LABEL_14:
       }
       v11 = 1;
 LABEL_16:
-      if ( (unsigned int)xxxCallMsgFilter((__int64)&v41, 2LL) )
+      if ( (unsigned int)xxxCallMsgFilter(&v41, 2LL) )
       {
         if ( v11 )
         {
           LODWORD(v37) = 1;
-          xxxInternalGetMessage((__int64)&v41, v37, 0);
+          xxxInternalGetMessage(&v41, 0LL, v41.message, v41.message, v37, 0);
         }
 LABEL_25:
         v8 = 1;
       }
       else
       {
-        if ( !(unsigned int)xxxHandleMenuMessages((__int64)&v41, a2, a1) )
+        if ( !(unsigned int)xxxHandleMenuMessages(&v41, a2, a1) )
         {
-          xxxTranslateMessage((__int64)&v41, 0);
+          xxxTranslateMessage(&v41, 0);
           xxxDispatchMessage(&v41);
         }
         if ( (*(_DWORD *)(a2 + 8) & 4) == 0

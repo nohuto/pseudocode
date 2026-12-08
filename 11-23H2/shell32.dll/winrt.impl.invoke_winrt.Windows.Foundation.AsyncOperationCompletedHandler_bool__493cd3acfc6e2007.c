@@ -16,9 +16,9 @@ bool __fastcall winrt::impl::invoke<winrt::Windows::Foundation::AsyncOperationCo
   unsigned int v4; // ebx
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v7; // [rsp+38h] [rbp+10h] BYREF
 
-  v7 = a2 + 16;
+  v7.lpVtbl = (struct IUnknownVtbl *)(a2 + 16);
   try
   {
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>::operator()(a1, &v7, a3);
@@ -29,7 +29,7 @@ bool __fastcall winrt::impl::invoke<winrt::Windows::Foundation::AsyncOperationCo
     ___load_runtime_function_P6AHHHPEAX__EP6AHHH0__E_impl_winrt__YAXPEBGPEBDAEAP6AHHHPEAX__EP6AHHH2__E_Z(
       v6,
       v5,
-      &`winrt::impl::invoke<winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>,winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>,enum winrt::Windows::Foundation::AsyncStatus>'::`4'::handler);
+      (FARPROC *)&`winrt::impl::invoke<winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>,winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>,enum winrt::Windows::Foundation::AsyncStatus>'::`4'::handler);
     ((void (__fastcall *)(_QWORD, _QWORD, _QWORD))`winrt::impl::invoke<winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>,winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>,enum winrt::Windows::Foundation::AsyncStatus>'::`4'::handler)(
       v4,
       0LL,

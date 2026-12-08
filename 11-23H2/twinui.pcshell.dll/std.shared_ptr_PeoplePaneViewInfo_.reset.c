@@ -90,13 +90,13 @@
  *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
  */
 
-void __fastcall std::shared_ptr<PeoplePaneViewInfo>::reset(_QWORD *a1)
+void __fastcall std::shared_ptr<PeoplePaneViewInfo>::reset(struct _GUID *a1)
 {
   std::_Ref_count_base *v1; // rax
 
-  v1 = (std::_Ref_count_base *)a1[1];
-  a1[1] = 0LL;
-  *a1 = 0LL;
+  v1 = *(std::_Ref_count_base **)a1->Data4;
+  *(_QWORD *)a1->Data4 = 0LL;
+  *(_QWORD *)&a1->Data1 = 0LL;
   if ( v1 )
   {
     std::_Ref_count_base::_Decref(v1);

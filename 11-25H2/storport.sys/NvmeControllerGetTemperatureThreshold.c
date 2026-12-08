@@ -35,6 +35,6 @@ __int64 __fastcall NvmeControllerGetTemperatureThreshold(_SLIST_HEADER *SystemAr
   *(_DWORD *)(ExtendedCommand->QuadPart + 4248) = 0;
   BuildGetFeaturesTemperatureThresholdCommand(ExtendedCommand->QuadPart + 4096, 0, 0);
   v7 = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, v5, a2);
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v5);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v5);
   return v7;
 }

@@ -17,22 +17,22 @@
  *     PerfLogExecutiveResourceWait
  */
 
-NTSTATUS __fastcall ExpWaitForResource(_DWORD *a1, __int64 a2, int a3, void (__fastcall *a4)(_DWORD *))
+NTSTATUS __fastcall ExpWaitForResource(PERESOURCE a1, __int64 a2, int a3, void (__fastcall *a4)(_DWORD *))
 {
   unsigned int v8; // edi
   unsigned int v9; // esi
-  _DWORD *v10; // r15
+  ULONG *p_ContentionCount; // r15
   NTSTATUS result; // eax
   _WORK_QUEUE_ITEM *Pool2; // rax
   LARGE_INTEGER Timeout; // [rsp+38h] [rbp-50h] BYREF
-  _DWORD *v14; // [rsp+40h] [rbp-48h]
+  ULONG *v14; // [rsp+40h] [rbp-48h]
 
   __incgsdword(0x8A68u);
   v8 = 0;
   v9 = 0;
-  v10 = a1 + 17;
-  v14 = a1 + 17;
-  ++a1[17];
+  p_ContentionCount = &a1->ContentionCount;
+  v14 = &a1->ContentionCount;
+  ++a1->ContentionCount;
   Timeout.QuadPart = -5000000LL;
   while ( 1 )
   {
@@ -42,7 +42,7 @@ NTSTATUS __fastcall ExpWaitForResource(_DWORD *a1, __int64 a2, int a3, void (__f
       break;
     }
     ++v8;
-    if ( (DWORD1(PerfGlobalGroupMask) & 0x20000) != 0 )
+    if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
       PerfLogExecutiveResourceWait(a3, (__int64)a1, v8);
     }
@@ -59,8 +59,8 @@ NTSTATUS __fastcall ExpWaitForResource(_DWORD *a1, __int64 a2, int a3, void (__f
         Pool2->Parameter = Pool2;
         Pool2->List.Flink = 0LL;
         Pool2[1].List.Flink = (struct _LIST_ENTRY *)KeGetCurrentThread();
-        Pool2[1].List.Blink = (struct _LIST_ENTRY *)a1;
-        LODWORD(Pool2[1].WorkerRoutine) = *v10;
+        Pool2[1].List.Blink = &a1->SystemResourcesList;
+        LODWORD(Pool2[1].WorkerRoutine) = *p_ContentionCount;
         HIDWORD(Pool2[1].WorkerRoutine) = ExResourceTimeoutCount;
         ExQueueWorkItem(Pool2, DelayedWorkQueue);
       }

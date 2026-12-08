@@ -51,7 +51,7 @@ __int64 __fastcall CViewFilterFactory::GetViewFilterCondition(LPVOID *a1, const 
     }
     else
     {
-      Instance = CViewFilterFactory::_AddItemConditions(a1, 0LL, v4, (__int64)v19);
+      Instance = CViewFilterFactory::_AddItemConditions(a1, 0LL, v4, v19);
       if ( Instance < 0 )
       {
         goto LABEL_30;
@@ -59,11 +59,7 @@ __int64 __fastcall CViewFilterFactory::GetViewFilterCondition(LPVOID *a1, const 
       v9 = v4 & 1;
       if ( (v4 & 1) == 0 )
       {
-        Instance = CViewFilterFactory::_AddItemConditions(
-                     a1,
-                     (const struct _GUID *)(unsigned int)(v9 + 1),
-                     v4,
-                     (__int64)v19);
+        Instance = CViewFilterFactory::_AddItemConditions(a1, (const struct _GUID *)(unsigned int)(v9 + 1), v4, v19);
         if ( Instance < 0 )
         {
           goto LABEL_30;
@@ -86,7 +82,7 @@ __int64 __fastcall CViewFilterFactory::GetViewFilterCondition(LPVOID *a1, const 
       {
         if ( (v4 & 0x388) != 0 )
         {
-          v11 = CViewFilterFactory::_AddFolderReparsePointCondition(a1, v4, (__int64)v18);
+          v11 = CViewFilterFactory::_AddFolderReparsePointCondition(a1, v4, v18);
         }
         else
         {
@@ -144,7 +140,7 @@ LABEL_26:
             }
             goto LABEL_29;
           }
-          v11 = CViewFilterFactory::_AddLinkSystemHiddenCondition(a1, v4, (__int64)v18);
+          v11 = CViewFilterFactory::_AddLinkSystemHiddenCondition(a1, v4, v18);
         }
         Instance = v11;
         if ( v11 >= 0 )

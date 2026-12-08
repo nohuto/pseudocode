@@ -33,7 +33,7 @@ __int64 __fastcall CMenuBand::CloseDW(CMenuBand *this)
   {
     *((_DWORD *)this + 80) &= ~0x10u;
     IUnknown_SetSite(v5, 0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 37);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 37);
   }
   *((_DWORD *)this + 80) |= 0x40000u;
   *((_QWORD *)this + 26) = 0LL;

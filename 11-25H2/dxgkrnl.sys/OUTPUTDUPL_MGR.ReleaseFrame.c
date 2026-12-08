@@ -12,28 +12,19 @@
 
 __int64 __fastcall OUTPUTDUPL_MGR::ReleaseFrame(OUTPUTDUPL_MGR *this, struct _D3DKMT_OUTPUTDUPL_RELEASE_FRAME *a2)
 {
-  struct DXGFASTMUTEX *v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 CurrentProcess; // rax
-  struct _KTHREAD *v8; // rdx
-  __int64 v9; // r14
-  struct _KTHREAD *CurrentThread; // rcx
-  OUTPUTDUPL_CONTEXT **v11; // rbx
+  __int64 v4; // rbx
+  __int64 CurrentProcess; // r14
+  OUTPUTDUPL_CONTEXT **v6; // rbx
   unsigned int i; // edi
-  __int64 v13; // rax
-  bool v14; // zf
-  unsigned int v15; // ebx
-  _BYTE v17[16]; // [rsp+50h] [rbp-18h] BYREF
+  bool v8; // zf
+  unsigned int v9; // ebx
+  _BYTE v11[16]; // [rsp+50h] [rbp-18h] BYREF
 
-  v4 = (struct DXGFASTMUTEX *)(*((_QWORD *)this + 2) + 72LL * a2->VidPnSourceId);
-  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v17, v4, 0);
-  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v17);
-  CurrentProcess = PsGetCurrentProcess(v6, v5);
-  v8 = (struct _KTHREAD *)*((_QWORD *)v4 + 3);
-  v9 = CurrentProcess;
-  CurrentThread = KeGetCurrentThread();
-  if ( v8 != CurrentThread )
+  v4 = *((_QWORD *)this + 2) + 72LL * a2->VidPnSourceId;
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v11, (struct DXGFASTMUTEX *const)v4, 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v11);
+  CurrentProcess = PsGetCurrentProcess();
+  if ( *(struct _KTHREAD **)(v4 + 24) != KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 1758;
@@ -48,32 +39,30 @@ __int64 __fastcall OUTPUTDUPL_MGR::ReleaseFrame(OUTPUTDUPL_MGR *this, struct _D3
       0LL,
       0LL);
   }
-  v11 = (OUTPUTDUPL_CONTEXT **)*((_QWORD *)v4 + 6);
+  v6 = *(OUTPUTDUPL_CONTEXT ***)(v4 + 48);
   for ( i = 0; i < *((_DWORD *)this + 2); ++i )
   {
-    if ( *v11 )
+    if ( *v6 )
     {
-      v13 = PsGetCurrentProcess(CurrentThread, v8);
-      CurrentThread = *v11;
-      v14 = *((_QWORD *)*v11 + 3) == v13;
+      v8 = *((_QWORD *)*v6 + 3) == PsGetCurrentProcess();
     }
     else
     {
-      v14 = v9 == 0;
+      v8 = CurrentProcess == 0;
     }
-    if ( v14 )
+    if ( v8 )
     {
-      if ( v11 )
+      if ( v6 )
       {
-        v15 = OUTPUTDUPL_CONTEXT::ReleaseFrame(*v11, a2);
+        v9 = OUTPUTDUPL_CONTEXT::ReleaseFrame(*v6, a2);
         goto LABEL_10;
       }
       break;
     }
-    ++v11;
+    ++v6;
   }
-  v15 = -1073741275;
+  v9 = -1073741275;
 LABEL_10:
-  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v17);
-  return v15;
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v11);
+  return v9;
 }

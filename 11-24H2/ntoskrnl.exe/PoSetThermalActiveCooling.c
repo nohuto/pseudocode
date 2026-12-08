@@ -43,6 +43,6 @@ NTSTATUS PoSetThermalActiveCooling(PVOID ThermalRequest, BOOLEAN Engaged)
   {
     v4 = STATUS_TOO_LATE;
   }
-  PopReleaseRwLock((signed __int64 *)(v5 + 32));
+  PopReleaseRwLock((UNICODE_STRING *)(v5 + 32));
   return v4;
 }

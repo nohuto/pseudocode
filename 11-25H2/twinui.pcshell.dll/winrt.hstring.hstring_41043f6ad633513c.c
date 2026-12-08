@@ -90,11 +90,11 @@
 
 struct winrt::impl::shared_hstring_header **__fastcall winrt::hstring::hstring(
         struct winrt::impl::shared_hstring_header **a1,
-        __int64 a2)
+        HSTRING_HEADER *a2)
 {
   __int64 v2; // rsi
   struct winrt::impl::shared_hstring_header *v3; // rbx
-  const void *v4; // rbp
+  PVOID Reserved1; // rbp
   struct winrt::impl::shared_hstring_header **result; // rax
   struct winrt::impl::shared_hstring_header *v7; // rax
   __int64 v8; // rdx
@@ -102,9 +102,9 @@ struct winrt::impl::shared_hstring_header **__fastcall winrt::hstring::hstring(
   void *v10; // rcx
   size_t v11; // r8
 
-  v2 = *(unsigned int *)(a2 + 8);
+  v2 = *(unsigned int *)&a2->Reserved.Reserved2[8];
   v3 = 0LL;
-  v4 = *(const void **)a2;
+  Reserved1 = a2->Reserved.Reserved1;
   if ( (_DWORD)v2 )
   {
     v7 = winrt::impl::precreate_hstring_on_heap((winrt::impl *)(unsigned int)v2);
@@ -115,9 +115,9 @@ struct winrt::impl::shared_hstring_header **__fastcall winrt::hstring::hstring(
     {
       if ( v7 != (struct winrt::impl::shared_hstring_header *)-28LL )
       {
-        if ( v4 )
+        if ( Reserved1 )
         {
-          memcpy_0(v10, v4, v11);
+          memcpy_0(v10, Reserved1, v11);
           goto LABEL_9;
         }
         memset_0(v10, 0, v11);

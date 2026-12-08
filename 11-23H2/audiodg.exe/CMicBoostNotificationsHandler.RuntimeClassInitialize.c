@@ -19,7 +19,7 @@ __int64 __fastcall CMicBoostNotificationsHandler::RuntimeClassInitialize(
   __int64 v7; // rcx
   int MicBoostPartAndInterfacesFromDevice; // eax
 
-  wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)this + 5, (__int64)a2);
+  wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)this + 5, a2);
   v4 = *((_QWORD *)this + 7);
   v5 = 0;
   *((_QWORD *)this + 7) = 0LL;

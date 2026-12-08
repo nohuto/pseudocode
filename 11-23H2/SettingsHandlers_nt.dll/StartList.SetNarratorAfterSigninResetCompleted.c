@@ -23,9 +23,9 @@ void StartList::SetNarratorAfterSigninResetCompleted(void)
   v0 = RegOpenKeyExW(HKEY_CURRENT_USER, StartList::_accessibilityKeyString, 0, 0x2001Fu, &hKey);
   if ( v0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x34u, v1, v0 | 0x10000000);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x34u, v1, v0 | 0x10000000);
     }
   }
   else

@@ -35,5 +35,5 @@ LOGICAL __fastcall VfIsVerificationEnabled(int a1, struct _DRIVER_OBJECT *a2)
   {
     return 0;
   }
-  return PpvUtilIsHardwareBeingVerified((__int64)a2);
+  return PpvUtilIsHardwareBeingVerified(a2);
 }

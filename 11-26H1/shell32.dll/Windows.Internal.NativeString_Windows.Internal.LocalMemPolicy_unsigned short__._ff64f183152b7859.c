@@ -58,7 +58,7 @@ LABEL_10:
   if ( v7 < 0 )
   {
 LABEL_7:
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(a1);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)a1);
     return (unsigned int)v7;
   }
   *(_QWORD *)(a1 + 8) = -1LL;

@@ -11,7 +11,7 @@ __int64 __fastcall CLibraryFolderContextMenu::_OnQueryContextMenu(CLibraryFolder
   BOOL v4; // eax
   UINT v5; // edx
 
-  v4 = IsInUsersLibrariesFolder(*((_QWORD *)this + 9));
+  v4 = IsInUsersLibrariesFolder(*((struct IShellItem **)this + 9));
   v5 = 0;
   if ( !v4 )
   {

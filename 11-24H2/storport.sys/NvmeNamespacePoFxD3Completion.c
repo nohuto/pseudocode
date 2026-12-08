@@ -17,7 +17,7 @@ void __fastcall NvmeNamespacePoFxD3Completion(
 {
   int Status; // ebp
   __int64 v7; // rsi
-  char *v8; // rbx
+  _QWORD *v8; // rbx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -25,19 +25,18 @@ void __fastcall NvmeNamespacePoFxD3Completion(
   v7 = *(_QWORD *)(Context[2] + 128LL);
   if ( NvmeNamespaceCheckAndAcquirePoFx((__int64)Context) )
   {
-    v8 = (char *)(Context + 16);
+    v8 = Context + 16;
     if ( Status < 0 )
     {
-      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)v8 + 88LL), &LockHandle);
+      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*v8 + 88LL), &LockHandle);
       NvmeNamespaceCancelWaitWakeIrp((__int64)Context);
       KeReleaseInStackQueuedSpinLock(&LockHandle);
     }
     NvmeNamespaceReleasePoFx((__int64)Context);
-    if ( **(_BYTE **)(v7 + 160) == 1
-      && _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)v8 + 96LL), 0, 1) == 1 )
+    if ( **(_BYTE **)(v7 + 160) == 1 && _InterlockedCompareExchange((volatile signed __int32 *)(*v8 + 96LL), 0, 1) == 1 )
     {
       PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v7 + 160) + 8LL), 0, 0);
     }
-    *(_DWORD *)(*(_QWORD *)v8 + 80LL) &= ~4u;
+    *(_DWORD *)(*v8 + 80LL) &= ~4u;
   }
 }

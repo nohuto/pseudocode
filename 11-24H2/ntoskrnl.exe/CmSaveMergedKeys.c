@@ -101,7 +101,8 @@ __int64 __fastcall CmSaveMergedKeys(__int64 a1, __int64 a2, __int64 a3, char a4)
           v11 = -1073741822;
           goto LABEL_56;
         }
-        if ( CmpIsKeyDeletedForKeyBody(a1, 0LL) || CmpIsKeyDeletedForKeyBody(a2, 0LL) )
+        if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL)
+          || CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a2, 0LL) )
         {
           v11 = -1073741444;
           goto LABEL_56;

@@ -133,7 +133,7 @@ LABEL_31:
 LABEL_18:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C3F248, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C3F248);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C3F248);
       }
       LOBYTE(HandleAttributes) = KeAbPostRelease((ULONG_PTR)&qword_140C3F248);
       return HandleAttributes;
@@ -145,7 +145,7 @@ LABEL_18:
       qword_140C3F3D0 = *(_QWORD *)a2;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C3F248, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C3F248);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C3F248);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C3F248);
       PopDirectedDripsQueryMitigationStatus(&v18, 0LL, 0LL);
@@ -179,7 +179,7 @@ LABEL_26:
     qword_140C3F3D0 = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C3F248, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C3F248);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C3F248);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C3F248);
     LOBYTE(HandleAttributes) = PopDirectedDripsSendSessionData(v13);

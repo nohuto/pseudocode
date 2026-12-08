@@ -17,7 +17,7 @@ __int64 __fastcall RtlpHpStackTraceAllocAdd(__int64 a1, __int64 a2, __int64 a3)
   _QWORD *v7; // r15
   unsigned int v8; // r14d
   _RTL_SRWLOCK *v9; // r13
-  unsigned __int64 v10; // rsi
+  __int64 v10; // rsi
   unsigned int v11; // eax
   __int64 v12; // rbx
   unsigned int v13; // edi

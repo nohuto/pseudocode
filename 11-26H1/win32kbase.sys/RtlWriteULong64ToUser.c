@@ -31,8 +31,8 @@
  *     ProbeForRead_0
  */
 
-void __fastcall RtlWriteULong64ToUser(_QWORD *a1, __int64 a2)
+void __fastcall RtlWriteULong64ToUser(WPP_TRACE_CONTROL_BLOCK *a1, __int64 a2)
 {
   ProbeForRead_0(a1, 8uLL, 1u);
-  *a1 = a2;
+  a1->Callback = (WMIENTRY_NEW)a2;
 }

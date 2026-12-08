@@ -30,17 +30,17 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
   const wchar_t *v11; // r11
   ULONG v12; // edx
   wchar_t *v13; // r15
-  NTSTATUS inited; // edi
+  int inited; // edi
   const wchar_t *v15; // r8
-  int v17; // r8d
-  NTSTATUS DeviceRegProp; // eax
+  HANDLE v17; // r8
+  int DeviceRegProp; // eax
   __int64 v19; // rcx
-  NTSTATUS ObjectProperty; // eax
+  int ObjectProperty; // eax
   unsigned int v21; // r12d
   int v22; // eax
   HANDLE v23; // rdx
-  NTSTATUS v24; // eax
-  NTSTATUS v25; // edx
+  int v24; // eax
+  int v25; // edx
   int v26; // eax
   wchar_t *v27; // rax
   const wchar_t *v28; // r8
@@ -50,16 +50,15 @@ __int64 __fastcall CmGetDeviceRegPropWorker(
   NTSTRSAFE_PWSTR *ppszDestEnd; // [rsp+20h] [rbp-E0h]
   size_t *pcbRemaining; // [rsp+28h] [rbp-D8h]
   ULONG dwFlags[2]; // [rsp+30h] [rbp-D0h]
-  ULONG cbDest; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned int cbDest_4; // [rsp+64h] [rbp-9Ch] BYREF
+  unsigned int cbDest; // [rsp+60h] [rbp-A0h] BYREF
+  ULONG cbDest_4; // [rsp+64h] [rbp-9Ch] BYREF
   int v37; // [rsp+68h] [rbp-98h] BYREF
   HANDLE Handle; // [rsp+70h] [rbp-90h] BYREF
   int v39; // [rsp+78h] [rbp-88h] BYREF
   __int64 v40; // [rsp+80h] [rbp-80h]
   STRSAFE_PCNZWCH pszSrc; // [rsp+88h] [rbp-78h]
   UNICODE_STRING DestinationString; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v43[76]; // [rsp+A0h] [rbp-60h] BYREF
-  __int16 v44; // [rsp+ECh] [rbp-14h]
+  wchar_t v43[40]; // [rsp+A0h] [rbp-60h] BYREF
 
   v8 = a1;
   v11 = a2;
@@ -151,7 +150,7 @@ LABEL_10:
   inited = 0;
   if ( !a3 )
   {
-    inited = CmOpenDeviceRegKey(a1, (_DWORD)v11, 16, 0, 33554433, 0, (__int64)&Handle, 0LL);
+    inited = CmOpenDeviceRegKey((_QWORD *)a1, v11, 16, 0, 33554433, 0, (__int64)&Handle, 0LL);
     if ( inited < 0 )
     {
       goto LABEL_25;
@@ -185,7 +184,7 @@ LABEL_14:
       case 33:
       case 35:
       case 36:
-        inited = STATUS_PROPSET_NOT_FOUND;
+        inited = -1073741264;
         goto LABEL_25;
       case 3:
         v15 = L"CompatibleIDs";
@@ -262,7 +261,7 @@ LABEL_14:
         v30 = *a7;
         if ( v29 < (unsigned int)v30 )
         {
-          inited = STATUS_BUFFER_TOO_SMALL;
+          inited = -1073741789;
         }
         else
         {
@@ -271,7 +270,7 @@ LABEL_14:
       }
       else
       {
-        inited = STATUS_INVALID_PARAMETER;
+        inited = -1073741811;
       }
       goto LABEL_25;
     }
@@ -323,7 +322,7 @@ LABEL_33:
             inited = v22;
             if ( v22 == -2147483643 )
             {
-              inited = STATUS_BUFFER_TOO_SMALL;
+              inited = -1073741789;
             }
             else
             {
@@ -340,7 +339,7 @@ LABEL_33:
             *a5 = MapCmDevicePropertyToRegType(a4);
             goto LABEL_25;
           }
-          inited = STATUS_NOT_IMPLEMENTED;
+          inited = -1073741822;
           break;
         default:
           switch ( a4 )
@@ -366,11 +365,11 @@ LABEL_42:
           }
           v24 = guard_dispatch_icall_no_overrides(v8, v23, v15, &v37, v13, &cbDest_4, 0LL);
           v25 = v24;
-          if ( v24 == STATUS_OBJECT_NAME_NOT_FOUND || v24 == STATUS_KEY_DELETED )
+          if ( v24 == -1073741772 || v24 == -1073741444 )
           {
             goto LABEL_24;
           }
-          if ( (int)(v24 + 0x80000000) >= 0 && v24 != STATUS_BUFFER_TOO_SMALL )
+          if ( (int)(v24 + 0x80000000) >= 0 && v24 != -1073741789 )
           {
             inited = v24;
             goto LABEL_25;
@@ -398,7 +397,7 @@ LABEL_42:
           *a5 = v26;
           if ( v25 || !cbDest )
           {
-            inited = STATUS_BUFFER_TOO_SMALL;
+            inited = -1073741789;
           }
           goto LABEL_25;
       }
@@ -424,31 +423,31 @@ LABEL_42:
     *a5 = 7;
 LABEL_23:
     inited = ObjectProperty;
-    if ( ObjectProperty == STATUS_OBJECT_NAME_NOT_FOUND )
+    if ( ObjectProperty == -1073741772 )
     {
 LABEL_24:
-      inited = STATUS_NOT_FOUND;
+      inited = -1073741275;
     }
     goto LABEL_25;
   }
-  v17 = (int)Handle;
+  v17 = Handle;
   v37 = 0;
   if ( a3 )
   {
-    v17 = (int)a3;
+    v17 = a3;
   }
   cbDest_4 = 78;
-  DeviceRegProp = CmGetDeviceRegProp(v8, (_DWORD)v11, v17, 9, (__int64)&v37, (__int64)v43, (__int64)&cbDest_4, 0);
+  DeviceRegProp = CmGetDeviceRegProp(v8, v11, v17, 9, &v37, v43, &cbDest_4, 0);
   inited = DeviceRegProp;
-  if ( DeviceRegProp == STATUS_BUFFER_TOO_SMALL )
+  if ( DeviceRegProp == -1073741789 )
   {
-    inited = STATUS_INTERNAL_ERROR;
+    inited = -1073741595;
     goto LABEL_25;
   }
   if ( !DeviceRegProp )
   {
     v19 = v40;
-    v44 = 0;
+    v43[38] = 0;
     *a7 = cbDest;
     ObjectProperty = CmGetInstallerClassRegProp(v19, (__int64)v43, 0LL, 8, a5, (__int64)v13, a7);
     goto LABEL_23;

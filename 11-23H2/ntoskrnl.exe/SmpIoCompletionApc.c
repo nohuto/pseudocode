@@ -41,7 +41,7 @@ void __fastcall SmpIoCompletionApc(char *a1, struct _IO_STATUS_BLOCK *a2)
   }
   else
   {
-    SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue((__int64)a1, (__int64)v3, 1);
+    SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue((__int64)a1, v3, 1);
     v6 = (_EX_RUNDOWN_REF *)SmKmStoreRefFromStoreIndex(*((_QWORD *)a1 + 841), *((_DWORD *)a1 + 1504) & 0x3FF);
     ExReleaseRundownProtection_0(v6 + 1);
   }

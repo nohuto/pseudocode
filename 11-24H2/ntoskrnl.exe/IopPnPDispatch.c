@@ -20,7 +20,7 @@ __int64 __fastcall IopPnPDispatch(struct _DEVICE_OBJECT *SiloContext, IRP *a2)
 {
   struct _IO_STACK_LOCATION *CurrentStackLocation; // r13
   unsigned __int16 **v3; // r12
-  PVOID Information; // rsi
+  void *Information; // rsi
   unsigned int MinorFunction; // r8d
   NTSTATUS RootDevices; // ebx
   unsigned int v10; // r8d
@@ -266,7 +266,7 @@ LABEL_125:
     v32 = 0;
     v33 = 4;
 LABEL_107:
-    RootDevices = PnpGetDeviceResourcesFromRegistry((__int64)SiloContext, v32, v33, v55, &NumberOfBytes);
+    RootDevices = PnpGetDeviceResourcesFromRegistry(SiloContext, v32, v33, v55, &NumberOfBytes);
     if ( RootDevices != STATUS_OBJECT_NAME_NOT_FOUND )
     {
       goto LABEL_66;
@@ -291,7 +291,7 @@ LABEL_107:
         goto LABEL_30;
       }
 LABEL_5:
-      Information = (PVOID)a2->IoStatus.Information;
+      Information = (void *)a2->IoStatus.Information;
       RootDevices = a2->IoStatus.Status;
       goto LABEL_6;
     }
@@ -388,7 +388,7 @@ LABEL_5:
       {
         if ( v19 != 2 )
         {
-          Information = (PVOID)a2->IoStatus.Information;
+          Information = (void *)a2->IoStatus.Information;
           goto LABEL_6;
         }
         v20 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x4EuLL, 'ddpP');

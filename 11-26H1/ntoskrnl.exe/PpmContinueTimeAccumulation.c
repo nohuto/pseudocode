@@ -16,19 +16,19 @@ char __fastcall PpmContinueTimeAccumulation(struct _KPRCB *a1, __int64 a2)
 
   if ( KeGetCurrentPrcb() == a1 )
   {
-    PpmContinueActiveTimeAccumulation((__int64)a1, a2);
+    PpmContinueActiveTimeAccumulation(a1, a2);
     LOBYTE(IdleGenerationCounter) = 1;
   }
   else
   {
-    IdleGenerationCounter = PpmGetIdleGenerationCounter((__int64)a1);
+    IdleGenerationCounter = PpmGetIdleGenerationCounter(a1);
     v5 = IdleGenerationCounter;
     if ( IdleGenerationCounter )
     {
       LOBYTE(IdleGenerationCounter) = PpmUpdatePerformanceFeedback(v4, 0, 1, 0, 0LL);
       if ( (_BYTE)IdleGenerationCounter )
       {
-        LOBYTE(IdleGenerationCounter) = v5 == PpmGetIdleGenerationCounter((__int64)a1);
+        LOBYTE(IdleGenerationCounter) = v5 == PpmGetIdleGenerationCounter(a1);
       }
     }
   }

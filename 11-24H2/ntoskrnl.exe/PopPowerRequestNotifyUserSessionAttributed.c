@@ -41,7 +41,7 @@ LONG_PTR __fastcall PopPowerRequestNotifyUserSessionAttributed(int a1, PVOID a2,
       break;
     }
   }
-  PopReleaseRwLock(&PopPowerRequestLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
   if ( v5 && TtmIsEnabled() )
   {
     TtmNotifySessionPowerRequestPresent(

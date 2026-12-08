@@ -236,7 +236,7 @@ LABEL_33:
     }
   }
 LABEL_35:
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x200u, v30, v39, *((__int64 *)&v39 + 1));
   NvmeFreeDmaBuffer((__int64)SystemArgument2, v10, v31, (__int64)Src[0], (__int64)Src[1]);
   return (unsigned int)v12;

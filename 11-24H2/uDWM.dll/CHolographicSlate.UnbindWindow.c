@@ -13,7 +13,7 @@ void __fastcall CHolographicSlate::UnbindWindow(CHolographicSlate *this)
   CBaseObject *v2; // rcx
   CBaseObject *v3; // rcx
 
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 3);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 3);
   v2 = (CBaseObject *)*((_QWORD *)this + 4);
   if ( v2 )
   {

@@ -106,7 +106,7 @@ LABEL_8:
     (int *)&v16,
     &v14,
     &v13,
-    (int *)&SystemTimeAsFileTime,
+    &SystemTimeAsFileTime,
     v12,
     &v11,
     &v10);

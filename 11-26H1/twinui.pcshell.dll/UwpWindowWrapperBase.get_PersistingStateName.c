@@ -31,7 +31,7 @@ __int64 __fastcall UwpWindowWrapperBase::get_PersistingStateName(UwpWindowWrappe
     if ( *((_DWORD *)this + 78) == 1 )
     {
       v6 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v8,
+                         (struct tagRECT *)v8,
                          (__int64)this - 16,
                          (__int64)&v11);
       v7 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_a742079b4f288dc5c41d6ea5a73a25fb___(v6);

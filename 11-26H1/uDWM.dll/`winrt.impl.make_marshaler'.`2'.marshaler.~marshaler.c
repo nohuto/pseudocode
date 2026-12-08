@@ -8,17 +8,17 @@
 
 __int64 __fastcall `winrt::impl::make_marshaler'::`2'::marshaler::~marshaler(__int64 a1)
 {
-  __int64 *v2; // rcx
+  struct IUnknown *v2; // rcx
   __int64 result; // rax
 
-  v2 = (__int64 *)(a1 + 16);
-  if ( *v2 )
+  v2 = (struct IUnknown *)(a1 + 16);
+  if ( v2->lpVtbl )
   {
     result = winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(v2);
   }
   if ( *(_QWORD *)(a1 + 8) )
   {
-    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)(a1 + 8));
+    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)(a1 + 8));
   }
   return result;
 }

@@ -36,7 +36,7 @@ __int64 __fastcall VirtualDestopSwitcherViewChangeNotificationProxy::VirtualDest
   {
     if ( *v6 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(a1 + 24));
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)(a1 + 24));
     }
     *v6 = a2;
     if ( a2 )

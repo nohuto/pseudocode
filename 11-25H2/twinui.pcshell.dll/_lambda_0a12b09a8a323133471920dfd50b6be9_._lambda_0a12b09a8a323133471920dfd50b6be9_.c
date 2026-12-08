@@ -20,7 +20,7 @@ __int64 __fastcall lambda_0a12b09a8a323133471920dfd50b6be9_::_lambda_0a12b09a8a3
   Microsoft::WRL::Details *v9; // rcx
   void (*v10)(void); // rax
 
-  std::wstring::wstring(a1, a2);
+  std::wstring::wstring(a1, (_RTL_CRITICAL_SECTION *)a2);
   *(_DWORD *)(a1 + 32) = *a3;
   *(_BYTE *)(a1 + 36) = *a4;
   *(_QWORD *)(a1 + 40) = *a5;

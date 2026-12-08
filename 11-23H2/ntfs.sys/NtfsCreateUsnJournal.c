@@ -73,14 +73,7 @@ __int64 __fastcall NtfsCreateUsnJournal(__int64 a1, PIRP Irp)
   *(_QWORD *)&DestinationString.Length = a1 + 12;
   *(_DWORD *)(a1 + 12) |= 1u;
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)v27,
-    v32,
-    (__int64)&v29,
-    (__int64)&v28,
-    1);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)v27, v32, (__int64)&v29, (__int64)&v28, 1);
   if ( Irp->RequestorMode && (!v28 || !_bittest16((const signed __int16 *)(v28 + 104), 9u)) )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -277,7 +270,7 @@ LABEL_52:
     {
       NtfsFillVcbVolumeGuid(a1);
     }
-    NtfsRepairGetVolumeId(a1, v12, 0, (__int64)&DestinationString, v25);
+    NtfsRepairGetVolumeId(a1, v12, 0, &DestinationString, v25);
     Length = DestinationString.Length;
     if ( !DestinationString.Length )
     {

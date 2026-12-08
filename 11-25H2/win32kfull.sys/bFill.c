@@ -25,12 +25,12 @@ __int64 __fastcall bFill(
   unsigned int v14; // r15d
   unsigned int v15; // edi
   unsigned int v16; // esi
-  _QWORD *v17; // r8
+  _QWORD **v17; // r8
   _QWORD *v18; // rdi
   int v19; // ecx
   int v20; // eax
-  int v21; // edx
-  int v22; // ecx
+  LONG left; // edx
+  LONG right; // ecx
   unsigned __int64 v24; // rax
   __int64 v25; // rcx
   unsigned int v26; // edi
@@ -42,7 +42,7 @@ __int64 __fastcall bFill(
   unsigned int v32; // [rsp+20h] [rbp-788h]
   int *v33; // [rsp+28h] [rbp-780h]
   int v34; // [rsp+50h] [rbp-758h]
-  __int128 v35; // [rsp+60h] [rbp-748h]
+  struct _RECTL v35; // [rsp+60h] [rbp-748h]
   _QWORD *v36; // [rsp+70h] [rbp-738h] BYREF
   int v37; // [rsp+7Ch] [rbp-72Ch]
   int v38; // [rsp+80h] [rbp-728h]
@@ -195,7 +195,7 @@ LABEL_67:
   v46 = 0LL;
   if ( a2 )
   {
-    v35 = (__int128)*a2;
+    v35 = *a2;
     DWORD1(v46) = 16 * a2->top;
     HIDWORD(v46) = 16 * a2->bottom;
   }
@@ -213,13 +213,13 @@ LABEL_10:
     if ( v17 != &v36 )
     {
       vAdvanceAETEdges((__int64)&v36);
-      v17 = v36;
+      v17 = (_QWORD **)v36;
       if ( v36 != &v36 )
       {
         if ( (_QWORD **)*v36 != &v36 )
         {
           vXSortAETEdges((__int64)&v36);
-          v17 = v36;
+          v17 = (_QWORD **)v36;
         }
         goto LABEL_14;
       }
@@ -231,7 +231,7 @@ LABEL_14:
       if ( *(_DWORD *)(v39[0] + 16LL) == v16 )
       {
         vMoveNewEdges((__int64)v39, (__int64)&v36, v16);
-        v17 = v36;
+        v17 = (_QWORD **)v36;
       }
       v18 = v17;
       while ( 1 )
@@ -257,21 +257,21 @@ LABEL_14:
         }
         if ( a2 )
         {
-          v21 = v35;
-          if ( v19 >= (int)v35 )
+          left = v35.left;
+          if ( v19 >= v35.left )
           {
-            v21 = v19;
+            left = v19;
           }
-          *v33 = v21;
-          v22 = DWORD2(v35);
-          if ( *((_DWORD *)v18 + 3) <= SDWORD2(v35) )
+          *v33 = left;
+          right = v35.right;
+          if ( *((_DWORD *)v18 + 3) <= v35.right )
           {
-            v22 = *((_DWORD *)v18 + 3);
+            right = *((_DWORD *)v18 + 3);
           }
-          v33[2] = v22;
+          v33[2] = right;
           v33[1] = v16;
           v33[3] = v16 + 1;
-          if ( v21 >= v22 )
+          if ( left >= right )
           {
             goto LABEL_24;
           }
@@ -291,7 +291,7 @@ LABEL_24:
           ((void (__fastcall *)(_BYTE *, __int64, void *))a4)(v47, 20LL, a5);
           v33 = (int *)v47;
           v14 = 0;
-          v17 = v36;
+          v17 = (_QWORD **)v36;
         }
 LABEL_26:
         v18 = (_QWORD *)*v18;

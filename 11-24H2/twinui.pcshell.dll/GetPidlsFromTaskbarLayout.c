@@ -84,7 +84,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
   volatile signed __int32 *v22; // rdx
   __int64 *v23; // rax
   __int64 *v24; // rax
-  __int64 *EnterprisePinDataFromRegistry; // rax
+  struct IUnknown *EnterprisePinDataFromRegistry; // rax
   const char *v26; // rdx
   const char *v27; // rax
   __int64 v28; // r9
@@ -191,7 +191,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
   const WCHAR *v129; // [rsp+100h] [rbp-3E8h] BYREF
   int v130; // [rsp+108h] [rbp-3E0h]
   HSTRING v131; // [rsp+110h] [rbp-3D8h] BYREF
-  __int64 (__fastcall ***v132)(_QWORD, void *, __int64 *); // [rsp+118h] [rbp-3D0h] BYREF
+  RTL_SRWLOCK v132; // [rsp+118h] [rbp-3D0h] BYREF
   __int64 (__fastcall ***v133)(_QWORD, void *, __int64 *); // [rsp+120h] [rbp-3C8h] BYREF
   __int128 v134; // [rsp+128h] [rbp-3C0h] BYREF
   __int64 v135; // [rsp+138h] [rbp-3B0h]
@@ -336,10 +336,10 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
       }
       if ( v20 && v21 )
       {
-        EnterprisePinDataFromRegistry = (__int64 *)GetEnterprisePinDataFromRegistry(
-                                                     (volatile signed __int32 *)&v123,
-                                                     (volatile signed __int32 **)&pv);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v132, EnterprisePinDataFromRegistry);
+        EnterprisePinDataFromRegistry = (struct IUnknown *)GetEnterprisePinDataFromRegistry(
+                                                             (volatile signed __int32 *)&v123,
+                                                             (volatile signed __int32 **)&pv);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v132, EnterprisePinDataFromRegistry);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v123);
       }
       else
@@ -409,7 +409,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
         if ( v5[1] > (unsigned __int64)v121 )
         {
           v126.Data1 = 4;
-          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>((char *)&v126);
+          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>(&v126);
           wil::com_ptr_t<tip2::details::merged_data<PinnedListTip::_tip_TaskbarEnterprisePinTest_attributes,tip2::test_data_basic>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PinnedListTip::_tip_TaskbarEnterprisePinTest_attributes,tip2::test_data_basic>,wil::err_returncode_policy>(
             (volatile signed __int32 **)&pv,
             v35);
@@ -938,7 +938,7 @@ LABEL_82:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x2CB,
-                           (unsigned int)"pcshell\\shell\\pinninglib\\lib\\PinnedList.cpp",
+                           (__int64)"pcshell\\shell\\pinninglib\\lib\\PinnedList.cpp",
                            v11);
   }
   return result;

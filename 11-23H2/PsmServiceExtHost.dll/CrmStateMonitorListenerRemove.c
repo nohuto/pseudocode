@@ -30,12 +30,12 @@ void __fastcall CrmStateMonitorListenerRemove(_RTL_SRWLOCK *P, __int64 a2, int a
 {
   __int64 Ptr_low; // r13
   _RTL_SRWLOCK *v4; // rsi
-  int *v5; // rdi
+  _RTL_SRWLOCK *v5; // rdi
   int v8; // r15d
   _QWORD *v9; // rbx
   __int64 v10; // rcx
   _QWORD *v11; // rax
-  _QWORD *v12; // r14
+  _RTL_SRWLOCK *v12; // r14
   BOOL v13; // ebx
   __int64 v14; // rax
   __int64 v15; // rcx
@@ -54,7 +54,7 @@ void __fastcall CrmStateMonitorListenerRemove(_RTL_SRWLOCK *P, __int64 a2, int a
 
   Ptr_low = SLODWORD(P->Ptr);
   v4 = P + 1;
-  v5 = (int *)P;
+  v5 = P;
   v8 = 1;
   RtlAcquireSRWLockExclusive(P + 1);
   v9 = (_QWORD *)(a2 + 8);
@@ -65,12 +65,12 @@ void __fastcall CrmStateMonitorListenerRemove(_RTL_SRWLOCK *P, __int64 a2, int a
     __fastfail(3u);
   }
   *v11 = v10;
-  v12 = v5 + 6;
+  v12 = v5 + 3;
   *(_QWORD *)(v10 + 8) = v11;
   v9[1] = v9;
   *v9 = v9;
-  v13 = *v12 == (_QWORD)v12;
-  if ( (_QWORD *)*v12 == v12 )
+  v13 = v12->Ptr == v12;
+  if ( v12->Ptr == v12 )
   {
     if ( !a3 )
     {
@@ -78,7 +78,7 @@ void __fastcall CrmStateMonitorListenerRemove(_RTL_SRWLOCK *P, __int64 a2, int a
       v8 = 0;
       RtlAcquireSRWLockExclusive(&CrmGlobals);
       dword_1800DC048 = GetCurrentThreadId();
-      if ( *((int **)&CrmGlobals + Ptr_low + 2) != v5 )
+      if ( *((_RTL_SRWLOCK **)&CrmGlobals + Ptr_low + 2) != v5 )
       {
         CempLockReleaseExclusive((__int64)&CrmGlobals);
         v5 = 0LL;
@@ -86,12 +86,12 @@ void __fastcall CrmStateMonitorListenerRemove(_RTL_SRWLOCK *P, __int64 a2, int a
       }
       RtlAcquireSRWLockExclusive(v4);
       LODWORD(v4[1].Ptr) = GetCurrentThreadId();
-      v13 = *v12 == (_QWORD)v12;
+      v13 = v12->Ptr == v12;
     }
     if ( v13 )
     {
-      v14 = *v5;
-      if ( *((int **)&CrmGlobals + v14 + 2) == v5 )
+      v14 = SLODWORD(v5->Ptr);
+      if ( *((_RTL_SRWLOCK **)&CrmGlobals + v14 + 2) == v5 )
       {
         *((_QWORD *)&CrmGlobals + v14 + 2) = 0LL;
       }
@@ -104,7 +104,7 @@ void __fastcall CrmStateMonitorListenerRemove(_RTL_SRWLOCK *P, __int64 a2, int a
     }
     if ( v13 )
     {
-      CrmStateMonitorCleanup(v5);
+      CrmStateMonitorCleanup((__int64)v5);
       RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v5);
     }
   }
@@ -126,6 +126,6 @@ LABEL_15:
   }
   if ( v8 )
   {
-    CempLockReleaseExclusive((__int64)(v5 + 2));
+    CempLockReleaseExclusive((__int64)&v5[1]);
   }
 }

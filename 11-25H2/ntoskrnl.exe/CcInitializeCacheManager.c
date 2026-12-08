@@ -143,11 +143,11 @@ LABEL_12:
     ++v12;
   }
   CcDbgNumberOfFailedWorkQueueEntryAllocations = 0;
-  ExInitializeNPagedLookasideListInternal((__int64)&CcBitmapLookasideList, 0LL, 0LL, 512, 1024, 1833067331, 0, 0);
+  ExInitializeNPagedLookasideListInternal(&CcBitmapLookasideList, 0LL, 0LL, 512, 1024, 1833067331, 0, 0);
   CcDbgNumberOfFailedBitmapAllocations = 0;
-  ExInitializeNPagedLookasideListInternal((__int64)&CcVacbLevelLookasideList, 0LL, 0LL, 512, 1032, 1817600835, 0, 0);
+  ExInitializeNPagedLookasideListInternal(&CcVacbLevelLookasideList, 0LL, 0LL, 512, 1032, 1817600835, 0, 0);
   ExInitializeNPagedLookasideListInternal(
-    (__int64)&CcVacbLevelWithBcbListHeadsLookasideList,
+    &CcVacbLevelWithBcbListHeadsLookasideList,
     0LL,
     0LL,
     512,

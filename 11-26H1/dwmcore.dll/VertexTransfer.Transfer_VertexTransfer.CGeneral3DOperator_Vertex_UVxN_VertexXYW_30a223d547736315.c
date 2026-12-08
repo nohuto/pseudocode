@@ -19,7 +19,7 @@ struct D2DQuaternion *__fastcall VertexTransfer::Transfer_VertexTransfer::CGener
   __int64 v6; // rax
   float *v7; // r8
   float *v8; // r9
-  CMILMatrix *v9; // r10
+  float *v9; // r10
   float v10; // xmm6_4
   unsigned int v11; // esi
   unsigned int v12; // r12d
@@ -52,7 +52,7 @@ struct D2DQuaternion *__fastcall VertexTransfer::Transfer_VertexTransfer::CGener
   if ( v7 && v8 )
   {
     result = CalculateTBNFrameFrom3Vertices((struct D2DQuaternion *)&si128, (__int64)v3, (__int64 *)(a1 + 8), v7, v8);
-    v9 = (CMILMatrix *)a2;
+    v9 = a2;
     si128 = *(__m128i *)result;
   }
   if ( v12 )
@@ -66,11 +66,11 @@ struct D2DQuaternion *__fastcall VertexTransfer::Transfer_VertexTransfer::CGener
         (const struct D2D_POINT_2F *)v17,
         (const struct D2D_POINT_2F *)(*(_QWORD *)(a1 + 24) + (int)(*(_DWORD *)(a1 + 32) * v11)),
         *(_DWORD *)(a1 + 40),
-        v9,
+        (CMILMatrix *)v9,
         v18);
       *(_DWORD *)(v18 + 12) = BlendPremultipliedColorDW(*(_DWORD *)(v17 + 12), v10);
       result = VertexTransfer::TransformDeviceSpacePositionAndNormal(v3, a3, &si128, v18);
-      v9 = (CMILMatrix *)a2;
+      v9 = a2;
       ++v3;
       ++v11;
     }

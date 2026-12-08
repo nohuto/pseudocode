@@ -120,6 +120,6 @@ LABEL_33:
   {
     PoDestroyReasonContext(v7);
   }
-  PopReleaseRwLock((signed __int64 *)(v10 + 32));
+  PopReleaseRwLock((UNICODE_STRING *)(v10 + 32));
   return v8;
 }

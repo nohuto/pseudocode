@@ -175,7 +175,7 @@ __int64 __fastcall TaskbarTelemetryHelper::GetSecondaryTileLaunchArguments(
     winrt::Windows::Internal::StateRepository::TileViewQueryFilter::TileViewQueryFilter(&v83);
     v87 = 2;
     winrt::impl::consume_Windows_UI_Input_IGestureRecognizer<winrt::Windows::UI::Input::IGestureRecognizer>::GestureSettings(
-      (__int64 *)&v83,
+      &v83,
       (unsigned int *)&v87);
     winrt::param::hstring::hstring((winrt::param::hstring *)v82, v94);
     LODWORD(hstringHeader.Reserved.Reserved1) = 0;
@@ -184,7 +184,7 @@ __int64 __fastcall TaskbarTelemetryHelper::GetSecondaryTileLaunchArguments(
     winrt::check_hresult(&v87, v12, (unsigned int *)&hstringHeader);
     winrt::param::hstring::hstring((winrt::param::hstring *)v82, v93);
     winrt::impl::consume_Windows_Internal_StateRepository_ITileViewQueryFilter<winrt::Windows::Internal::StateRepository::ITileViewQueryFilter>::TileId(
-      (__int64 *)&v83,
+      &v83,
       (__int64 *)v82);
     Current = winrt::Windows::Internal::StateRepository::User::GetCurrent(&v89);
     winrt::Windows::Internal::StateRepository::TileView::FindByUserAndGTChangeIdAndTileViewQueryFilter(

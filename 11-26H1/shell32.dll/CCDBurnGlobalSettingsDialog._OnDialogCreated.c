@@ -30,15 +30,10 @@ void __fastcall CCDBurnGlobalSettingsDialog::_OnDialogCreated(CCDBurnGlobalSetti
   CDBurn_IsUdfAutoCloseEnabled(&v15, &v14);
   v3 = v15;
   v4 = v14;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v13 = v14;
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xAu,
-      (__int64)&WPP_3eebc2c34df73aac2aaedc4a7851acb1_Traceguids,
-      v15,
-      v13);
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_3eebc2c34df73aac2aaedc4a7851acb1_Traceguids, v15, v13);
   }
   v5 = *((_QWORD *)this + 2);
   v6 = StrToID((__int64)L"single");

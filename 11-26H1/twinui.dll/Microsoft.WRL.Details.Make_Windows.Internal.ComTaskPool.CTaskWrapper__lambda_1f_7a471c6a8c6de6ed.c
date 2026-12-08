@@ -30,7 +30,7 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
     v5[2] = *(_QWORD *)a2;
     *((_DWORD *)v5 + 6) = *(_DWORD *)(a2 + 8);
-    std::wstring::wstring(v5 + 4);
+    std::wstring::wstring((RTL_SRWLOCK *)v5 + 4);
     *v5 = off_1803F1E68;
     if ( *a1 )
     {

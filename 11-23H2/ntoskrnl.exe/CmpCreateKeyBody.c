@@ -71,7 +71,7 @@ __int64 __fastcall CmpCreateKeyBody(
   __int64 v44; // [rsp+48h] [rbp-60h]
   __int64 v45; // [rsp+50h] [rbp-58h] BYREF
   __int64 v46; // [rsp+58h] [rbp-50h]
-  __int128 v47; // [rsp+60h] [rbp-48h] BYREF
+  UNICODE_STRING v47; // [rsp+60h] [rbp-48h] BYREF
 
   v44 = 0LL;
   v46 = 0LL;
@@ -176,7 +176,7 @@ LABEL_55:
   if ( v16 < 0 )
   {
 LABEL_63:
-    if ( *((_QWORD *)&v47 + 1) )
+    if ( v47.Buffer )
     {
       ObpFreeObjectNameBuffer((__int64)&v47);
     }

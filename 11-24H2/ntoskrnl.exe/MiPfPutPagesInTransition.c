@@ -510,7 +510,7 @@ LABEL_27:
         }
         else
         {
-          Page = MiGetSlabPage((_DWORD)v101, v98, v78, 20, 0LL, 0);
+          Page = MiGetSlabPage((__int64)v101, v98, v78, 0x14u, 0LL, 0);
         }
         v104 = Page;
         if ( Page == -1 )

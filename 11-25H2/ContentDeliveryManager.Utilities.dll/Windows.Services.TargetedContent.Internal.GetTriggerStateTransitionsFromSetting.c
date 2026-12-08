@@ -25,11 +25,10 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::GetTriggerState
   int v9; // eax
   WCHAR *StringRawBuffer; // rax
   int v11; // eax
-  int v12[2]; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD v13[3]; // [rsp+28h] [rbp-30h] BYREF
-  _QWORD *v14; // [rsp+40h] [rbp-18h]
+  HSTRING_HEADER v12; // [rsp+20h] [rbp-38h] BYREF
+  _QWORD *v13; // [rsp+40h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 v16; // [rsp+70h] [rbp+18h] BYREF
+  void *v15; // [rsp+70h] [rbp+18h] BYREF
   HSTRING string; // [rsp+78h] [rbp+20h] BYREF
 
   string = 0LL;
@@ -43,11 +42,11 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::GetTriggerState
            (const wchar_t *)&string,
            v5) )
     {
-      v16 = 0LL;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
+      v15 = 0LL;
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
       v9 = Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition,Windows::Foundation::Collections::Internal::AgileVector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,0>>(
              v8,
-             &v16);
+             (__int64 *)&v15);
       if ( v9 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -55,23 +54,25 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::GetTriggerState
           338LL,
           (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\triggermanagersettings.cpp",
           (const char *)(unsigned int)v9,
-          v12[0]);
+          (int)v12.Reserved.Reserved1);
       }
-      *(_QWORD *)v12 = v16;
-      if ( v16 )
+      v12.Reserved.Reserved1 = v15;
+      if ( v15 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 8LL))(v16);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 8LL))(v15);
       }
-      v14 = 0LL;
-      v14 = std::_Func_impl_std::_Callable_obj__lambda_a031fdd1fd025cd2573b61ec83e0da08__0__std::allocator_std::_Func_class_bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil____bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Func_impl_std::_Callable_obj__lambda_a031fdd1fd025cd2573b61ec83e0da08__0__std::allocator_std::_Func_class_bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil____bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil_(
-              v13,
-              v12);
+      v13 = 0LL;
+      v13 = std::_Func_impl_std::_Callable_obj__lambda_a031fdd1fd025cd2573b61ec83e0da08__0__std::allocator_std::_Func_class_bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil____bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Func_impl_std::_Callable_obj__lambda_a031fdd1fd025cd2573b61ec83e0da08__0__std::allocator_std::_Func_class_bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil____bool_HSTRING_____enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_enum_Windows::Services::TargetedContent::Internal::TargetedContentTriggerState_std::_Nil_std::_Nil_std::_Nil_std::_Nil_(
+              &v12.Reserved.Reserved2[8],
+              &v12);
       StringRawBuffer = (WCHAR *)WindowsGetStringRawBuffer(string, 0LL);
-      Windows::Services::TargetedContent::Internal::EnumerateTriggerStateTransitions(StringRawBuffer, (__int64)v13);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)v12);
-      v11 = (*(__int64 (__fastcall **)(struct CreativeFramework::Triggers::PropertySetHelper *, __int64))(*(_QWORD *)a2 + 328LL))(
+      Windows::Services::TargetedContent::Internal::EnumerateTriggerStateTransitions(
+        StringRawBuffer,
+        (__int64)&v12.Reserved.Reserved2[8]);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+      v11 = (*(__int64 (__fastcall **)(struct CreativeFramework::Triggers::PropertySetHelper *, void *))(*(_QWORD *)a2 + 328LL))(
               a2,
-              v16);
+              v15);
       if ( v11 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -79,9 +80,9 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::GetTriggerState
           348LL,
           (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\triggermanagersettings.cpp",
           (const char *)(unsigned int)v11,
-          v12[0]);
+          (int)v12.Reserved.Reserved1);
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
       WindowsDeleteString(string);
       result = 0LL;
     }
@@ -93,12 +94,12 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::GetTriggerState
   }
   catch ( ... )
   {
-    LODWORD(v16) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v15) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x15F,
                      (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\triggermanagersettings.cpp",
                      v6);
-    return (unsigned int)v16;
+    return (unsigned int)v15;
   }
   return result;
 }

@@ -49,7 +49,7 @@ __int64 __fastcall CDefView::_SetTextFilter(CDefView *a1, struct ICondition *a2,
 {
   struct ICondition *v5; // r12
   CDefView *v6; // rsi
-  const unsigned __int16 *v8; // r13
+  struct ICondition *v8; // r13
   int v9; // ebx
   IUnknown **v10; // r15
   __int64 v11; // rcx
@@ -115,11 +115,15 @@ __int64 __fastcall CDefView::_SetTextFilter(CDefView *a1, struct ICondition *a2,
   v48 = a2;
   v6 = a1;
   lpString1 = (LPCWCH)a2;
-  v8 = (const unsigned __int16 *)a3;
+  v8 = a3;
   v9 = 0;
   punk = 0LL;
   CDefView::_EnsureLocationTextFilter(a1, &punk);
-  if ( !(unsigned int)CDefView::_WordwheelHasMeaningfullyChanged(v6, (const unsigned __int16 *)a2, v8) && a4 != 1 )
+  if ( !(unsigned int)CDefView::_WordwheelHasMeaningfullyChanged(
+                        v6,
+                        (const unsigned __int16 *)a2,
+                        (const unsigned __int16 *)v8)
+    && a4 != 1 )
   {
     goto LABEL_83;
   }
@@ -167,7 +171,7 @@ LABEL_13:
           v5 = v41;
           v40 = v42;
           v6 = v42;
-          v8 = (const unsigned __int16 *)v41;
+          v8 = v41;
           v10 = v38;
           goto LABEL_15;
         }
@@ -204,7 +208,7 @@ LABEL_15:
         (const char *)(unsigned int)v23);
 LABEL_21:
       v27 = (const unsigned __int16 *)v5;
-      if ( !*v8 )
+      if ( !LOWORD(v8->lpVtbl) )
       {
         v27 = (const unsigned __int16 *)v20;
       }
@@ -230,7 +234,7 @@ LABEL_21:
           {
             if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI55738935>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FI55738935>::GetImpl'::`2'::impl) )
             {
-              if ( !*v8 )
+              if ( !LOWORD(v8->lpVtbl) )
               {
                 v5 = v45;
               }
@@ -307,7 +311,7 @@ LABEL_35:
         {
           *((_DWORD *)v6 + 242) = 6;
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&ppunk);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&ppunk);
       }
       SearchMetadata::~SearchMetadata((SearchMetadata *)&v51);
       goto LABEL_72;
@@ -443,7 +447,7 @@ LABEL_72:
     goto LABEL_73;
   }
 LABEL_81:
-  SafeRelease<IUpdatableItemSet>((__int64 *)&v46);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&v46);
   v36 = v47;
   v47 = 0LL;
   if ( v36 )
@@ -451,6 +455,6 @@ LABEL_81:
     ((void (__fastcall *)(struct ITravelEntry *))v36->lpVtbl->Release)(v36);
   }
 LABEL_83:
-  SafeRelease<IUpdatableItemSet>((__int64 *)&punk);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&punk);
   return (unsigned int)v9;
 }

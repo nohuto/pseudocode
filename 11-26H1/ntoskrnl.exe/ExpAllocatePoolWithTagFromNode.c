@@ -87,7 +87,7 @@ _SLIST_ENTRY *__fastcall ExpAllocatePoolWithTagFromNode(__int64 a1, ULONG_PTR a2
   int v41; // edx
   __int64 v42; // rcx
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v44; // rdx
+  struct _KLOCK_ENTRY *v44; // rdx
   __int64 v45; // rdi
   __int64 LimitEntry; // rax
   int v47; // eax
@@ -115,7 +115,7 @@ _SLIST_ENTRY *__fastcall ExpAllocatePoolWithTagFromNode(__int64 a1, ULONG_PTR a2
   int v69; // edx
   __int64 v70; // rcx
   unsigned __int8 v71; // di
-  _QWORD *v72; // rdx
+  struct _KLOCK_ENTRY *v72; // rdx
   __int64 v73; // rdi
   __int64 v74; // rax
   int v75; // eax
@@ -410,7 +410,9 @@ LABEL_94:
             LockHandle.OldIrql = CurrentIrql;
             if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
             {
-              v44 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)&LockHandle);
+              v44 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(
+                                             (volatile __int64 *)&ExpTaggedPoolLock,
+                                             (__int64)&LockHandle);
               if ( v44 )
               {
                 KxWaitForLockOwnerShip((__int64)&LockHandle, v44);
@@ -598,7 +600,7 @@ LABEL_146:
           v121[16] = v71;
           if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
           {
-            v72 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)v121);
+            v72 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&ExpTaggedPoolLock, (__int64)v121);
             if ( v72 )
             {
               KxWaitForLockOwnerShip((__int64)v121, v72);

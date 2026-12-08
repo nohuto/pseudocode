@@ -12,7 +12,7 @@ char __fastcall std::_Func_impl_no_alloc<_lambda_d1465830bf7ff245d54538fb3dd3c5c
   char v1; // r8
   __int64 v3; // rdi
   __int64 *v4; // rax
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v6; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = 1;
   ++**(_DWORD **)(a1 + 8);

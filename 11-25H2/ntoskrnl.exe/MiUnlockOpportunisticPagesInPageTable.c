@@ -134,7 +134,7 @@ LABEL_8:
         MiUnlockPageTable(a1, v9);
         MiUnlockWorkingSetShared(a1, a2);
         MiInvokeIoReleasePages((__int64)v22);
-        MiLockWorkingSetShared(a1);
+        MiLockWorkingSetShared((_KPROCESS *)a1);
         MiLockNestedPageTable(a1, v9);
         MiLockIoPfnTree(5);
         v7 = v15;
@@ -153,7 +153,7 @@ LABEL_7:
     MiUnlockPageTable(a1, v9);
     MiUnlockWorkingSetShared(a1, v5);
     MiInvokeIoReleasePages((__int64)v22);
-    MiLockWorkingSetShared(a1);
+    MiLockWorkingSetShared((_KPROCESS *)a1);
     MiLockNestedPageTable(a1, v9);
   }
   return v7;

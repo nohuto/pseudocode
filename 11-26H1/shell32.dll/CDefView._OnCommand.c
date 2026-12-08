@@ -99,7 +99,7 @@ __int64 __fastcall CDefView::_OnCommand(CDefView *this, int a2, __int64 a3)
   unsigned int v38; // edx
   const PROPERTYKEY *v39; // rdx
   __int64 v40; // r8
-  unsigned int v41; // esi
+  _BOOL8 v41; // rsi
   __int64 v42; // r8
   unsigned int i; // edx
   int v44; // eax
@@ -174,7 +174,7 @@ __int64 __fastcall CDefView::_OnCommand(CDefView *this, int a2, __int64 a3)
           }
           IUnknown_SetSite((IUnknown *)v45, 0LL);
           ((void (__fastcall *)(struct IContextMenu *))v45->lpVtbl->Release)(v45);
-          SafeRelease<IUpdatableItemSet>((__int64 *)this + 82);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)this + 82);
         }
         return 0LL;
       }
@@ -208,7 +208,7 @@ __int64 __fastcall CDefView::_OnCommand(CDefView *this, int a2, __int64 a3)
         v48.fMask = 0x4000000;
         CDefView::_InvokeContextMenu(this, *v8, &v48);
         IUnknown_SetSite((IUnknown *)*v8, 0LL);
-        SafeRelease<IUpdatableItemSet>((__int64 *)this + 183);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)this + 183);
         v7 = 28727LL;
       }
     }

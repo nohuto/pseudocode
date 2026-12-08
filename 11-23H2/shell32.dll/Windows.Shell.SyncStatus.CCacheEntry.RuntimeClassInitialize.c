@@ -38,7 +38,9 @@ __int64 __fastcall Windows::Shell::SyncStatus::CCacheEntry::RuntimeClassInitiali
   *(GUID *)((char *)this + 24) = GUID_NULL;
   *((_QWORD *)this + 11) = GetTickCount64();
   punk = 0LL;
-  v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&punk, &v20);
+  v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&punk,
+                     (struct _GUID *)&v20);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v6);
   UnaliasedItem = GetUnaliasedItem(a2, v7, v8, (void **)v6);
   if ( UnaliasedItem >= 0 )

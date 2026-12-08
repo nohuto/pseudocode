@@ -9,7 +9,7 @@
 
 _QWORD *__fastcall WindowEventDispatcher::GetEventRegistration(
         __int64 a1,
-        _QWORD *a2,
+        HSTRING_HEADER *a2,
         const WCHAR *a3,
         const WCHAR *a4)
 {
@@ -24,8 +24,8 @@ _QWORD *__fastcall WindowEventDispatcher::GetEventRegistration(
   const WCHAR *v14; // rax
   int v15; // eax
 
-  *a2 = 0LL;
-  a2[1] = 0LL;
+  a2->Reserved.Reserved1 = 0LL;
+  *(_QWORD *)&a2->Reserved.Reserved2[8] = 0LL;
   v6 = *(HSTRING ***)(a1 + 424);
   v7 = 0;
   v8 = *(HSTRING ***)(a1 + 432);
@@ -82,10 +82,10 @@ _QWORD *__fastcall WindowEventDispatcher::GetEventRegistration(
     }
     if ( v7 == 5 )
     {
-      return a2;
+      return &a2->Reserved.Reserved1;
     }
 LABEL_16:
     v6 += 2;
   }
-  return a2;
+  return &a2->Reserved.Reserved1;
 }

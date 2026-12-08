@@ -442,7 +442,7 @@ __int64 __fastcall CLauncherTipContextMenu::_EnumerateAndBuildMenu(CLauncherTipC
       *(_DWORD *)(v33 + 112) = v34 | 0xA02;
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
         (LPVOID *)(v33 + 16),
-        &_ImageBase,
+        (HMODULE)&_ImageBase,
         v34 + 10960);
       CTSimpleArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IVirtualDesktop>>,ComPtrCompareHelper,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IVirtualDesktop>>>::_InsertAt<Microsoft::WRL::ComPtr<IVirtualDesktop> const &>(
         (_QWORD *)this + 22,
@@ -487,7 +487,7 @@ __int64 __fastcall CLauncherTipContextMenu::_EnumerateAndBuildMenu(CLauncherTipC
             memset(lpNewItem, 0, sizeof(lpNewItem));
             Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                       (LPVOID *)lpNewItem,
-                      &_ImageBase,
+                      (HMODULE)&_ImageBase,
                       0x2AB2u);
             if ( Error >= 0 )
             {

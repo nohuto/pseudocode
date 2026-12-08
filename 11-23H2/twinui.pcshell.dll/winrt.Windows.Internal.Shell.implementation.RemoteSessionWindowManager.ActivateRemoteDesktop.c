@@ -110,7 +110,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
     if ( v10 )
     {
       tip::details::test_common_data<1>::end_update((__int64)v10 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v16);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v16);
     }
     if ( v16[1] )
     {
@@ -134,7 +134,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
     if ( v13 )
     {
       tip::details::test_common_data<1>::end_update((__int64)v13 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v16);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v16);
     }
     if ( v16[1] )
     {
@@ -163,7 +163,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
     if ( v4 )
     {
       tip::details::test_common_data<1>::end_update((__int64)v4 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v16);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v16);
     }
     if ( v16[1] )
     {

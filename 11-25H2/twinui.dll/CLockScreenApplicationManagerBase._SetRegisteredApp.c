@@ -53,7 +53,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_SetRegisteredApp(
   struct IPropertyStore *v25; // r14
   bool v26; // r14
   int v27; // eax
-  _QWORD *v28; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v28; // rcx
   USHORT v29; // dx
   void *v30; // rdi
   struct IPropertyStore *v31; // rcx
@@ -87,14 +87,10 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_SetRegisteredApp(
     ParentAppId = GetParentAppId(a4, a5, &v45);
     if ( (int)(ParentAppId + 0x80000000) >= 0 && ParentAppId != -2147023728 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
-        WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xFu,
-          &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-          a4,
-          ParentAppId);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xFu, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, ParentAppId);
       }
       goto LABEL_90;
     }
@@ -165,11 +161,12 @@ LABEL_25:
           if ( a6 >= v16 && a6 != -1 )
           {
 LABEL_32:
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
             {
               dwOptions[0] = a2;
               WPP_SF_dd(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0xDu,
                 &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
                 a6,
@@ -216,11 +213,12 @@ LABEL_32:
           }
           if ( ParentAppId < 0 )
           {
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
             {
               dwOptionsa[0] = ParentAppId;
               WPP_SF_Sd(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0xCu,
                 &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
                 SubKey,
@@ -245,7 +243,8 @@ LABEL_56:
                   if ( ParentAppId < 0 )
                   {
                     v28 = WPP_GLOBAL_Control;
-                    if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+                    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
                     {
                       goto LABEL_66;
                     }
@@ -253,7 +252,7 @@ LABEL_56:
 LABEL_65:
                     LODWORD(lpSecurityAttributes) = ParentAppId;
                     dwOptionsa[0] = a6;
-                    WPP_SF_SdSd(v28[2], v29, v21, a4, *(_QWORD *)dwOptionsa, SubKey, lpSecurityAttributes);
+                    WPP_SF_SdSd(v28->Logger, v29, v21, a4, *(_QWORD *)dwOptionsa, SubKey, lpSecurityAttributes);
                     goto LABEL_66;
                   }
 LABEL_58:
@@ -290,7 +289,8 @@ LABEL_58:
                     if ( v27 < 0 )
                     {
                       v28 = WPP_GLOBAL_Control;
-                      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+                      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
                       {
                         goto LABEL_66;
                       }
@@ -398,11 +398,12 @@ LABEL_55:
         }
         ParentAppId = -2147023552;
 LABEL_20:
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
           dwOptions[0] = ParentAppId;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xEu,
             &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
             a4,

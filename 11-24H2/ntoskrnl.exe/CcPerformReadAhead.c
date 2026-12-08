@@ -33,7 +33,7 @@ void __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
   signed __int64 v9; // rcx
   unsigned int v10; // ecx
   unsigned int v11; // r15d
-  BOOL v12; // eax
+  _BOOL8 v12; // rax
   struct _KTHREAD *v13; // rbx
   __int64 v14; // rdi
   __int64 v15; // rbx
@@ -112,8 +112,8 @@ void __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
           KxAcquireSpinLock((PKSPIN_LOCK)(v8 + 80));
           v7 = *(_DWORD *)(v8 + 52);
           v12 = v7 == 0;
-          v44 = v12;
-          v27 = v12;
+          v44 = v7 == 0;
+          v27 = v44;
           v6 = *(_QWORD *)(v8 + 56);
           v31 = v6;
           if ( v7 > 0x800000 )
@@ -205,7 +205,7 @@ void __fastcall CcPerformReadAhead(__int64 a1, __int64 a2)
       v46 = 0;
       MmWaitForCacheManagerPrefetch(P);
       PsSetPagePriorityThread((__int64)v13, v20);
-      CcMapAndCopyFromCache(a2, v37, v30, 1, 0LL, &v46, v20, *(_QWORD *)(a1 + 24), 0LL);
+      CcMapAndCopyFromCache((PFILE_OBJECT)a2, v37, v30, 1, 0LL, &v46, v20, *(_QWORD *)(a1 + 24), 0LL);
       PsSetPagePriorityThread((__int64)v13, PagePriorityThread);
       v38 = (_QWORD *)v26;
       v4 = v33;

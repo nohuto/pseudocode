@@ -36,7 +36,7 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   int v10; // eax
   unsigned int v11; // ecx
   unsigned int v12; // r8d
-  __int64 v13; // rax
+  void *v13; // rax
   __int64 v14; // rdi
   int v15; // edx
   __int64 v16; // r15
@@ -65,8 +65,8 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   unsigned __int64 Slow; // rdi
   __int16 v43; // cx
   __int64 v44; // r8
-  __int64 v45; // r8
-  __int64 v46; // rdx
+  int v45; // r8d
+  unsigned int v46; // edx
   _OWORD *HeapBackend; // rax
   size_t v48; // r8
   __int64 v49; // rcx
@@ -88,7 +88,7 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   __int64 v65; // r9
   char v67; // cl
   unsigned __int64 v68; // r9
-  unsigned __int64 v69; // r9
+  __int64 v69; // r9
   char v70; // r12
   unsigned __int64 v71; // rbx
   __int64 v72; // r12
@@ -109,7 +109,7 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   signed __int64 v87; // r8
   _WORD *v88; // rdx
   __int64 v89; // r13
-  __int64 v90; // r12
+  unsigned __int64 v90; // r12
   char v91; // r8
   __int64 v92; // rax
   unsigned __int64 v93; // r9
@@ -153,11 +153,11 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   __int16 v138; // cx
   int v139; // ecx
   int v140; // ecx
-  __int64 v141; // rdx
+  unsigned __int64 v141; // rdx
   int v142; // ecx
   __int128 *v143; // rcx
   __int64 v144; // rax
-  unsigned int v145; // [rsp+30h] [rbp-A8h]
+  int v145; // [rsp+30h] [rbp-A8h]
   int v146; // [rsp+38h] [rbp-A0h]
   signed __int64 v147; // [rsp+38h] [rbp-A0h]
   unsigned __int64 v148; // [rsp+38h] [rbp-A0h]
@@ -210,11 +210,11 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
     {
       goto LABEL_150;
     }
-    v13 = (__int64)TlsExpansionSlots[v11 - 64];
+    v13 = TlsExpansionSlots[v11 - 64];
   }
   else
   {
-    v13 = __readgsqword(8 * v11 + 5248);
+    v13 = (void *)__readgsqword(8 * v11 + 5248);
   }
   if ( !v13 )
   {
@@ -289,14 +289,14 @@ LABEL_8:
           tzcnt   rdx, rcx
         }
         *(_QWORD *)v134 |= v170 << _RDX;
-        a4 = v145;
+        LODWORD(a4) = v145;
         LODWORD(_RCX) = _RDX + 4 * ((_DWORD)v134 - (v148 + 64));
         *(_BYTE *)(v148 + 36) = (unsigned int)_RCX >> 5;
         Slow = v148 + v157 + (unsigned int)_RCX * v128;
         if ( (v145 & 2) != 0 )
         {
           RtlHeapZero((_OWORD *)Slow, ((unsigned int)v152 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL);
-          a4 = v145;
+          LODWORD(a4) = v145;
         }
         if ( (unsigned int)v152 < v162 )
         {
@@ -308,8 +308,8 @@ LABEL_8:
           *(_WORD *)(v162 + Slow - 2) = v138;
         }
 LABEL_37:
-        v45 = (unsigned int)v4;
-        v46 = (unsigned int)v7;
+        v45 = v4;
+        v46 = v7;
         if ( Slow != -1LL )
         {
           goto LABEL_42;
@@ -318,7 +318,7 @@ LABEL_37:
       }
       Slow = RtlpHpLfhSlotAllocateSlow(v8 + 832, v16, v152, v145);
 LABEL_36:
-      a4 = v145;
+      LODWORD(a4) = v145;
       v7 = v152;
       goto LABEL_37;
     }
@@ -563,19 +563,19 @@ LABEL_25:
     v38 = v152;
     goto LABEL_25;
   }
-  a4 = v145;
+  LODWORD(a4) = v145;
 LABEL_91:
   v17 = 0LL;
-  v46 = (unsigned int)v7;
-  v45 = (unsigned int)v4;
+  v46 = v7;
+  v45 = v4;
 LABEL_38:
   if ( v4 <= 0x20000 )
   {
-    HeapBackend = (_OWORD *)RtlpHpVsContextAllocate(v8 + 704, v46, v45, a4);
+    HeapBackend = RtlpHpVsContextAllocate((unsigned __int16 *)(v8 + 704), v46, v45, a4);
   }
   else if ( v4 <= *(unsigned int *)(v8 + 528) )
   {
-    HeapBackend = (_OWORD *)RtlpHpAllocateHeapBackend(v8, v7, v4, a4);
+    HeapBackend = RtlpHpAllocateHeapBackend(v8, v7, v4, a4);
   }
   else
   {
@@ -683,7 +683,7 @@ LABEL_58:
   v71 = v62 + ((__int64)(v69 - v62) >> 5 << v67);
   if ( v70 + (v71 == a2) != 11 )
   {
-    v88 = (_WORD *)((*(_QWORD *)v60 & v69) + ((__int64)(v69 - (*(_QWORD *)v60 & v69)) >> 5 << v67));
+    v88 = (_WORD *)((*(_QWORD *)v60 & v69) + ((v69 - (*(_QWORD *)v60 & v69)) >> 5 << v67));
     if ( (v70 & 3) == 3 )
     {
       if ( (_WORD *)a2 == v88 )
@@ -789,7 +789,7 @@ LABEL_189:
           goto LABEL_98;
         }
 LABEL_133:
-        RtlpHpSegPageRangeShrink(v60, v69, 0LL);
+        RtlpHpSegPageRangeShrink(v60, v69, 0);
         return Slow;
       }
     }
@@ -828,7 +828,7 @@ LABEL_72:
       goto LABEL_73;
     }
   }
-  LOWORD(v75) = RtlpHpLfhThreadDataInitializeSet(v72);
+  LOWORD(v75) = (unsigned __int16)RtlpHpLfhThreadDataInitializeSet(v72);
 LABEL_73:
   if ( (_WORD)v75 == *(_WORD *)(v71 + 46) && *(_BYTE *)(v71 + 22) != 1 )
   {

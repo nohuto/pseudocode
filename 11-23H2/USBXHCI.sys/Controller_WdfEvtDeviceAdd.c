@@ -122,7 +122,7 @@ LABEL_22:
   *(_OWORD *)((char *)v6 + 212) = *(_OWORD *)(v4 + 56);
   *(_OWORD *)((char *)v6 + 228) = *(_OWORD *)(v4 + 72);
   *(_QWORD *)(v4 + 8) = v15;
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64, const char *))(WdfFunctions_01023 + 1640))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64), __int64, const char *))(WdfFunctions_01023 + 1640))(
     WdfDriverGlobals,
     v15[1],
     Controller_WdfEvtDeviceAdd,

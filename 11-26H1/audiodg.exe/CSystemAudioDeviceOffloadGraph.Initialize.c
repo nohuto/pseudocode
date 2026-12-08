@@ -75,11 +75,11 @@ __int64 __fastcall CSystemAudioDeviceOffloadGraph::Initialize(
   v45 = (_RTL_CRITICAL_SECTION *)((char *)this + 40);
   *((_DWORD *)this + 20) = a5;
   *((_DWORD *)this + 24) = *((_DWORD *)a2 + 34);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_25fb02c805da3f1e9f49e6377c4d7a01_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_25fb02c805da3f1e9f49e6377c4d7a01_Traceguids);
   }
   v10 = CSystemAudioDeviceBase::ActivateEndpoint(this, a2);
   v11 = v10;

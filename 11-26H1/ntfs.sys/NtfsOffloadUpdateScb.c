@@ -16,7 +16,7 @@ void __fastcall NtfsOffloadUpdateScb(_QWORD *a1, __int64 a2, _FILE_OBJECT *a3, L
 {
   __int64 v8; // rax
   LARGE_INTEGER v9; // rax
-  signed __int64 v10; // r8
+  LARGE_INTEGER v10; // r8
   signed __int64 v11; // rdx
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   _CC_FILE_SIZES v13; // [rsp+40h] [rbp-58h] BYREF
@@ -47,8 +47,8 @@ void __fastcall NtfsOffloadUpdateScb(_QWORD *a1, __int64 a2, _FILE_OBJECT *a3, L
     *(_DWORD *)(a2 + 200) = *(_DWORD *)(a2 + 200);
     if ( (*(_DWORD *)(a2 + 200) & 0x20000) != 0 )
     {
-      v10 = *(_QWORD *)(a2 + 464);
-      if ( v10 < a4.QuadPart )
+      v10 = *(LARGE_INTEGER *)(a2 + 464);
+      if ( v10.QuadPart < a4.QuadPart )
       {
 LABEL_15:
         *(LARGE_INTEGER *)(a2 + 464) = a4;
@@ -59,7 +59,7 @@ LABEL_15:
         if ( *(_QWORD *)(*(_QWORD *)(a2 + 288) + 16LL) && a4.QuadPart != 0x7FFFFFFFFFFFFFFFLL )
         {
           v11 = (a4.QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL;
-          if ( v11 < v10 )
+          if ( v11 < v10.QuadPart )
           {
             *(_QWORD *)(a2 + 464) = v11;
           }

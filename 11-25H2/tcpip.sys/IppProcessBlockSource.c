@@ -35,6 +35,6 @@ __int64 __fastcall IppProcessBlockSource(__int64 a1, __int64 a2, int a3, const v
       v10 = -1073741811;
     }
   }
-  IppTraceSessionMulticastOp(5, v9, *(int **)(a1 + 40), (unsigned __int64)a4, a5, v10);
+  IppTraceSessionMulticastOp(5, v9, *(int **)(a1 + 40), (IN_ADDR *)a4, a5, v10);
   return (unsigned int)v10;
 }

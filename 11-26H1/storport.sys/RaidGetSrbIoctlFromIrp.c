@@ -7,37 +7,37 @@
  *     <none>
  */
 
-__int64 __fastcall RaidGetSrbIoctlFromIrp(__int64 a1, _QWORD *a2, _DWORD *a3, unsigned int *a4, int a5)
+__int64 __fastcall RaidGetSrbIoctlFromIrp(_IRP *a1, _QWORD *a2, _DWORD *a3, unsigned int *a4, int a5)
 {
-  __int64 v5; // r10
-  __int64 v7; // rcx
-  unsigned __int64 v9; // r11
+  _IRP *MasterIrp; // r10
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  unsigned __int64 Options; // r11
   unsigned __int64 v11; // rdx
-  unsigned int v12; // eax
+  unsigned int Length; // eax
   __int64 v13; // rax
   __int64 v14; // rax
-  int v15; // eax
+  unsigned int Flags; // eax
 
-  v5 = *(_QWORD *)(a1 + 24);
-  v7 = *(_QWORD *)(a1 + 184);
-  v9 = *(unsigned int *)(v7 + 16);
-  if ( (unsigned int)v9 >= 0x1C )
+  MasterIrp = a1->AssociatedIrp.MasterIrp;
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( (unsigned int)Options >= 0x1C )
   {
-    if ( *(_DWORD *)v5 != 28 )
+    if ( *(_DWORD *)&MasterIrp->Type != 28 )
     {
       return 3221225561LL;
     }
-    v11 = *(unsigned int *)(v5 + 24) + 28LL;
+    v11 = (unsigned int)MasterIrp->AssociatedIrp.IrpCount + 28LL;
     if ( v11 <= 0xFFFFFFFF )
     {
-      v12 = *(_DWORD *)(v7 + 8);
-      if ( v12 < (unsigned int)v11 && (unsigned int)v9 < (unsigned int)v11 )
+      Length = CurrentStackLocation->Parameters.Read.Length;
+      if ( Length < (unsigned int)v11 && (unsigned int)Options < (unsigned int)v11 )
       {
         return 3221225507LL;
       }
       if ( a2 )
       {
-        *a2 = v5;
+        *a2 = MasterIrp;
       }
       if ( a3 )
       {
@@ -45,11 +45,11 @@ __int64 __fastcall RaidGetSrbIoctlFromIrp(__int64 a1, _QWORD *a2, _DWORD *a3, un
       }
       if ( a4 )
       {
-        *a4 = v12;
+        *a4 = Length;
       }
       if ( a5 == 1 )
       {
-        v13 = *(_QWORD *)(v5 + 4);
+        v13 = *(_QWORD *)(&MasterIrp->Size + 1);
         if ( v13 != 0x4B53494452425948LL
           && v13 != 0x4B53494449534353LL
           && v13 != 0x455241574D524946LL
@@ -61,24 +61,24 @@ __int64 __fastcall RaidGetSrbIoctlFromIrp(__int64 a1, _QWORD *a2, _DWORD *a3, un
         {
           return 3221225488LL;
         }
-        v14 = *(_QWORD *)(v5 + 4);
+        v14 = *(_QWORD *)(&MasterIrp->Size + 1);
         if ( v14 != 0x4B53494452425948LL
           && v14 != 0x455241574D524946LL
           && v14 != 0x464E494555455551LL
           && v14 != 0x5551455441455243LL
           && v14 != 0x55514554454C4544LL
           && v14 != 0x464E495255444E45LL
-          && *(_BYTE *)(a1 + 64) )
+          && a1->RequestorMode )
         {
           return 3221225506LL;
         }
       }
-      v15 = *(_DWORD *)(v5 + 16);
-      if ( v15 == 1771008 )
+      Flags = MasterIrp->Flags;
+      if ( Flags == 1771008 )
       {
-        if ( (unsigned int)v9 >= 0x22 )
+        if ( (unsigned int)Options >= 0x22 )
         {
-          if ( *(_WORD *)(v5 + 32) != 224 || !*(_BYTE *)(a1 + 64) )
+          if ( LOWORD(MasterIrp->ThreadListEntry.Flink) != 224 || !a1->RequestorMode )
           {
             return 0LL;
           }
@@ -86,19 +86,22 @@ __int64 __fastcall RaidGetSrbIoctlFromIrp(__int64 a1, _QWORD *a2, _DWORD *a3, un
         }
         return 3221225485LL;
       }
-      if ( v15 != 1771040 )
+      if ( Flags != 1771040 )
       {
         return 0LL;
       }
-      if ( (unsigned int)v9 >= 0x34 )
+      if ( (unsigned int)Options >= 0x34 )
       {
-        if ( *(_DWORD *)(v5 + 36) != 1 && *(_BYTE *)(a1 + 64) )
+        if ( HIDWORD(MasterIrp->ThreadListEntry.Flink) != 1 && a1->RequestorMode )
         {
           return 3221225506LL;
         }
-        if ( (unsigned int)v9 >= (unsigned int)v11 )
+        if ( (unsigned int)Options >= (unsigned int)v11 )
         {
-          return v9 < *(unsigned int *)(v5 + 44) + (unsigned __int64)*(unsigned int *)(v5 + 48) ? 0xC000000D : 0;
+          return Options < HIDWORD(MasterIrp->ThreadListEntry.Blink)
+                         + (unsigned __int64)(unsigned int)MasterIrp->IoStatus.Status
+               ? 0xC000000D
+               : 0;
         }
       }
     }

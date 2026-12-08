@@ -87,7 +87,7 @@ char __fastcall RtlpMUIEnumerateFolder(PCWSTR SourceString, _QWORD *a2, PVOID *a
               (unsigned __int16 *)BaseAddress,
               0LL,
               0LL,
-              (__int64)&RelativeName) >= 0 )
+              &RelativeName) >= 0 )
   {
     v7 = BaseAddress[1];
     if ( RelativeName.RelativeName.Length )

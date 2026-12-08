@@ -52,7 +52,7 @@ __int64 __fastcall CTaskbandPin::_ProcessDestinationFolder(
         {
           if ( a5 )
           {
-            SafeRelease<IViewSettings>((__int64 *)a5);
+            SafeRelease<IViewSettings>((IUnknown *)a5);
           }
           if ( a6 )
           {

@@ -48,14 +48,7 @@ __int64 __fastcall NtfsGetStatisticsEx(_LIST_ENTRY *a1, _IRP *a2)
       v20 = PoolWithTag;
       v18 = -2147483643;
     }
-    if ( (unsigned int)NtfsDecodeFileObject(
-                         (__int64)a1,
-                         (__int64)CurrentStackLocation->FileObject,
-                         &v19,
-                         v17,
-                         &v16,
-                         &v15,
-                         1) == 1 )
+    if ( (unsigned int)NtfsDecodeFileObject((__int64)a1, CurrentStackLocation->FileObject, &v19, v17, &v16, &v15, 1) == 1 )
     {
       if ( NtfsStatusDebugFlags )
       {

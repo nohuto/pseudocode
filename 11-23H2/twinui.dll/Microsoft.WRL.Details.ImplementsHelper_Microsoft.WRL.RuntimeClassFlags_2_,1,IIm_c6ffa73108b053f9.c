@@ -13,12 +13,12 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   int v4; // edx
   __int64 result; // rax
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _QWORD *v7; // r8
   __int64 v8; // r10
-  _DWORD *v9; // rcx
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  GUID *v9; // rcx
+  GUID *v10; // rcx
+  GUID *v11; // rcx
   _QWORD *v12; // r8
   __int64 v13; // r10
   _QWORD *v14; // r8
@@ -42,7 +42,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     *a3 = a1;
     return 0LL;
   }
-  else if ( InlineIsEqualGUID(a2, &GUID_46d9e705_09a9_4418_8493_92f9f7ded1c0)
+  else if ( InlineIsEqualGUID((GUID *)a2, &GUID_46d9e705_09a9_4418_8493_92f9f7ded1c0)
          || InlineIsEqualGUID(v6, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c)
          || InlineIsEqualGUID(v9, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0) )
   {

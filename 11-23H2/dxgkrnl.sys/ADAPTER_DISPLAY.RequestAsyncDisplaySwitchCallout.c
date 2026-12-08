@@ -27,7 +27,7 @@ __int64 __fastcall ADAPTER_DISPLAY::RequestAsyncDisplaySwitchCallout(
 {
   DISPLAY_CALLOUT_ENTRY *v6; // rax
   DISPLAY_CALLOUT_ENTRY *v7; // rbx
-  ADAPTER_DISPLAY **v8; // rcx
+  DXGADAPTER ***v8; // rcx
   unsigned int v9; // ebx
   DXGADAPTER *v10; // rcx
   struct _LUID *v11; // rdx
@@ -47,14 +47,14 @@ __int64 __fastcall ADAPTER_DISPLAY::RequestAsyncDisplaySwitchCallout(
   {
     if ( *((_BYTE *)this + 584) )
     {
-      v8 = (ADAPTER_DISPLAY **)this[75];
-      if ( *v8 != (ADAPTER_DISPLAY *)(this + 74) )
+      v8 = (DXGADAPTER ***)this[75];
+      if ( *v8 != this + 74 )
       {
         __fastfail(3u);
       }
       *(_QWORD *)v7 = this + 74;
       *((_QWORD *)v7 + 1) = v8;
-      *v8 = v7;
+      *v8 = (DXGADAPTER **)v7;
       this[75] = v7;
       v9 = 0;
     }

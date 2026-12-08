@@ -62,6 +62,6 @@ __int64 __fastcall MobilityExperienceManager::TryPinYourPhoneAppToTaskbar(Mobili
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\mobilityexperience\\lib\\mobilityexperience.cpp",
     (const char *)(unsigned int)ActivationFactory);
 LABEL_10:
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v10);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v10);
   return v5;
 }

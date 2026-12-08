@@ -25,11 +25,11 @@ NTSTATUS __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
   _PCW_BUFFER *v6; // r12
   __int64 i; // rdi
   int v8; // r15d
-  int v9; // ebx
-  unsigned __int16 v10; // si
+  NTSTATUS v9; // ebx
+  unsigned __int16 Group; // si
   __int16 v11; // r8
   __int16 v12; // ax
-  unsigned __int64 v13; // r13
+  unsigned __int64 Mask; // r13
   int v14; // r14d
   unsigned int v15; // ecx
   unsigned __int64 v16; // rdx
@@ -37,7 +37,7 @@ NTSTATUS __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
   PPCW_DATA Data; // [rsp+28h] [rbp-E0h]
   _QWORD DestinationString[3]; // [rsp+38h] [rbp-D0h] BYREF
   __int64 v20; // [rsp+50h] [rbp-B8h] BYREF
-  __int128 v21; // [rsp+58h] [rbp-B0h] BYREF
+  _GROUP_AFFINITY v21; // [rsp+58h] [rbp-B0h] BYREF
   _DWORD *v22; // [rsp+68h] [rbp-A0h] BYREF
   __int64 v23; // [rsp+70h] [rbp-98h]
   int *v24; // [rsp+78h] [rbp-90h] BYREF
@@ -162,27 +162,27 @@ NTSTATUS __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
 LABEL_8:
     if ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode(&v111, &v20) )
     {
-      KiQuerySubNodeActiveAffinity(v20, (__int64)&v21, 0LL);
-      v10 = WORD4(v21);
+      KiQuerySubNodeActiveAffinity(v20, &v21, 0LL);
+      Group = v21.Group;
       v12 = v11 + 1;
-      v13 = v21;
-      v14 = WORD4(v21);
+      Mask = v21.Mask;
+      v14 = v21.Group;
       while ( 1 )
       {
         v15 = v14 + 1;
-        while ( !v13 )
+        while ( !Mask )
         {
-          v10 += v12;
-          v14 = v10;
-          if ( v10 >= v15 )
+          Group += v12;
+          v14 = Group;
+          if ( Group >= v15 )
           {
             goto LABEL_8;
           }
-          v13 = *(_QWORD *)(8LL * v10 + 8);
+          Mask = *(_QWORD *)(8LL * Group + 8);
           v12 = 1;
         }
-        _BitScanForward64(&v16, v13);
-        v13 &= ~(1LL << v16);
+        _BitScanForward64(&v16, Mask);
+        Mask &= ~(1LL << v16);
         v17 = (_DWORD *)(KiProcessorBlock[*((unsigned int *)qword_140F23818
                                           + 64 * v14
                                           + (unsigned int)(unsigned __int8)v16)]

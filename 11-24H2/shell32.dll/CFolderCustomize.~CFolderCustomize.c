@@ -22,7 +22,7 @@ void __fastcall CFolderCustomize::~CFolderCustomize(CFolderCustomize *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   v3 = *((_QWORD *)this + 7);
   *((_QWORD *)this + 7) = 0LL;
   if ( v3 )

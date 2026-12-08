@@ -28,46 +28,37 @@ __int64 __fastcall CAudioSessionManagerNotification::Invoke(__int64 a1, _QWORD *
     MediaEvent = GenerateMediaEvent(*(_QWORD *)(a1 + 8), v7);
     if ( MediaEvent )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v11 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 40LL))(*a2);
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x1Au,
-          (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids,
-          v11);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, v11);
       }
       if ( MediaEvent < 0 )
       {
         AudSrvTraceLoggingErrorHelper("CAudioSessionManagerNotification::Invoke", 799, MediaEvent);
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+           && WPP_GLOBAL_Control->Level >= 4u )
     {
       v8 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 40LL))(*a2);
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         MediaEvent + 27,
         (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids,
         v8);
     }
   }
-  else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+         && WPP_GLOBAL_Control->Level >= 4u )
   {
     v9 = *(_DWORD *)(*(_QWORD *)(a1 + 16) + 644LL);
     v10 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 48LL))(*a2);
-    WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x1Cu,
-      (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids,
-      v10,
-      v9);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, v10, v9);
   }
   if ( *a2 )
   {

@@ -124,15 +124,15 @@ __int64 __fastcall CImmersiveMode::_RegisterDesktopVisibilitySource(CImmersiveMo
           v8 = 0LL;
           v21[1] = 0LL;
           CImmersiveMode::_HandleDesktopVisibilityChange(this, a2, v18 != 0, 1);
-          if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+          if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0
             && ((int (__fastcall *)(IUnknown *, int *))a2->lpVtbl[3].QueryInterface)(a2, v22) >= 0
             && ((int (__fastcall *)(IUnknown *, _QWORD *))a2->lpVtbl[1].QueryInterface)(a2, v21) >= 0
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             LODWORD(v16) = v22[2];
             LODWORD(v15) = v22[1];
-            WPP_SF_ddddd(*((_QWORD *)WPP_GLOBAL_Control + 2), v13, v14, v22[0], v15, v16, v22[3], LODWORD(v21[0]));
+            WPP_SF_ddddd(WPP_GLOBAL_Control->Logger, v13, v14, v22[0], v15, v16, v22[3], LODWORD(v21[0]));
           }
         }
         if ( v8 )

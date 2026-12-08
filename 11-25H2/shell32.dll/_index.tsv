@@ -349,7 +349,7 @@ EncodeCommonRelativePath	0x1C28C	.text	EncodeCommonRelativePath.c	b8bbff770e5516
 ?_GetCachedDriveInfo@CCDBurn@@CAJPEBGPEAKPEAH2@Z	0x1C48C	.text	CCDBurn._GetCachedDriveInfo.c	324af719ef6a911c
 ?GetIconResourceInfoGivenILIndex@CIconCache@@QEAAJH_KPEAGPEAHPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z	0x1C6EC	.text	CIconCache.GetIconResourceInfoGivenILIndex.c	15da16128b7d5ef4
 ?_GetVolumeNameFromMountPoint@@YAJPEAVCMountPoint@@PEAGI@Z	0x1C808	.text	_GetVolumeNameFromMountPoint.c	2211f09c058fb950
-?_GetIconLocationW@CDrvExtIconBase@@UEAAJIPEAGIPEAHPEAI@Z	0x1C8B0	.text	CDrvExtIconBase._GetIconLocationW.c	71a163b835cea8df
+?_GetIconLocationW@CDrvExtIconBase@@UEAAJIPEAGIPEAHPEAI@Z	0x1C8B0	.text	CDrvExtIconBase._GetIconLocationW.c	01c44a4f7be51824
 ?GetMountPoint@CMountPoint@@SAJPEBGW4AddToDriveLetterCache@@PEAPEAV1@@Z	0x1CA18	.text	CMountPoint.GetMountPoint_f714681bdeaf22d9.c	96f54bb1bd63189d
 ?_GetVolumeNameForDriveIndex@@YAJHPEAGI@Z	0x1CD2C	.text	_GetVolumeNameForDriveIndex.c	b1928daf3828057e
 ?Release@CMountPoint@@QEAAKXZ	0x1CE5C	.text	CMountPoint.Release.c	e2327017aa7ffa0a
@@ -446,7 +446,7 @@ SHGetFilterNameForIDList	0x2134C	.text	SHGetFilterNameForIDList.c	20593170dcf43d
 ?ILFindFirstHiddenID@@YAPEFBU_HIDDENITEMID@@PEFBU_ITEMIDLIST_RELATIVE@@@Z	0x22244	.text	ILFindFirstHiddenID.c	d114fea0821fb3ca
 ?_DoesBitmapHaveAlpha@@YAJPEAUHBITMAP__@@PEA_N@Z	0x222B0	.text	_DoesBitmapHaveAlpha.c	02eec0f7d75af5e0
 ?_CoTaskMemSize@CTCoAllocPolicy@@CA_KPEAX@Z	0x22510	.text	CTCoAllocPolicy._CoTaskMemSize.c	96981df59076646a
-?_PopulateTravelLogUI@CTravelLog@@IEAAJPEAUIUnknown@@PEAUHMENU__@@PEAUIShellTravelLogUI@@HHHK@Z	0x22598	.text	CTravelLog._PopulateTravelLogUI.c	ee91814c1f5a3f75
+?_PopulateTravelLogUI@CTravelLog@@IEAAJPEAUIUnknown@@PEAUHMENU__@@PEAUIShellTravelLogUI@@HHHK@Z	0x22598	.text	CTravelLog._PopulateTravelLogUI.c	e7ab468412e922a1
 ?_InsertTravelLogItem@CTravelLog@@IEAAJPEAUHMENU__@@PEAUIShellTravelLogUI@@HHPEBGK@Z	0x22D08	.text	CTravelLog._InsertTravelLogItem.c	f36a99e5b0512670
 ?SHFixAmpersands@@YAPEAGPEBG@Z	0x22DD4	.text	SHFixAmpersands.c	0fe8d7e66ed07559
 ?GetDisplayName@CTravelEntry@@QEAAJPEAGKK@Z	0x22EA0	.text	CTravelEntry.GetDisplayName.c	a92cbe25bf1eb737
@@ -480,7 +480,7 @@ IsSpecialUrl	0x2444C	.text	IsSpecialUrl.c	6cc8f5bbb3fb2921
 ?_IsSlowTarget@CFSDropTarget@@AEAAHXZ	0x2482C	.text	CFSDropTarget._IsSlowTarget.c	66c80030e3c514cb
 ?DisplayNameOfFolder@@YAJPEAUIShellFolder@@KPEAGH@Z	0x248B4	.text	DisplayNameOfFolder.c	24bca8895934b825
 ?EscapeAcceleratorsInName@@YAXPEAG_KPEBG@Z	0x24948	.text	EscapeAcceleratorsInName.c	e26c9f5e17f138f7
-?_CreateSubCommandsFromHMENU@CEnumNewItemSubCommands@@AEAAJPEAUIObjectCollection@@PEAUIContextMenu3@@PEAUHMENU__@@@Z	0x249A4	.text	CEnumNewItemSubCommands._CreateSubCommandsFromHMENU.c	a61a333687e86f92
+?_CreateSubCommandsFromHMENU@CEnumNewItemSubCommands@@AEAAJPEAUIObjectCollection@@PEAUIContextMenu3@@PEAUHMENU__@@@Z	0x249A4	.text	CEnumNewItemSubCommands._CreateSubCommandsFromHMENU.c	7c8e138572c02e31
 ?_CreateSubCommands@CEnumNewItemSubCommands@@AEAAJPEAUIObjectCollection@@@Z	0x24BD4	.text	CEnumNewItemSubCommands._CreateSubCommands.c	36f8305fe62d7820
 ?_CreateAndInitializeNewMenu@CEnumNewItemSubCommands@@AEAAJAEBU_GUID@@PEAPEAX@Z	0x24DC8	.text	CEnumNewItemSubCommands._CreateAndInitializeNewMenu.c	c67a0b0b11f5699c
 ?HandleMenuMsg2@CNewMenu@@UEAAJI_K_JPEA_J@Z	0x24EA0	.text	CNewMenu.HandleMenuMsg2.c	cace96d9bf165e36
@@ -1430,11 +1430,11 @@ IsEqualGUID	0x76E10	.text	IsEqualGUID.c	6e68ea08b711331a
 ?AddUserTime@CUADBLog@@QEAAJPEBGKPEAH@Z	0x77B8C	.text	CUADBLog.AddUserTime.c	eb1a10c0072d4594
 ?_TryLockShort@CUADBLog@@IEAAHXZ	0x77D20	.text	CUADBLog._TryLockShort.c	2fa06b6678fbeb0a
 ?AddUserTime@CUASession@@UEAAXK@Z	0x77D90	.text	CUASession.AddUserTime.c	fa156d3fe8881400
-?FireEvent@CUserAssist@@UEAAJPEBU_GUID@@W4tagUAEVENT@@PEBGK@Z	0x77DB0	.text	CUserAssist.FireEvent.c	44fae59a630d0001
-?_GetLogAndEncodedPath@@YAHPEBU_GUID@@PEBGPEAGKPEAPEAVCUADBLog@@@Z	0x78174	.text	_GetLogAndEncodedPath.c	2c4c33a11f056ff8
+?FireEvent@CUserAssist@@UEAAJPEBU_GUID@@W4tagUAEVENT@@PEBGK@Z	0x77DB0	.text	CUserAssist.FireEvent.c	1430f93f2640bb93
+?_GetLogAndEncodedPath@@YAHPEBU_GUID@@PEBGPEAGKPEAPEAVCUADBLog@@@Z	0x78174	.text	_GetLogAndEncodedPath.c	11ed1eda36bece9e
 _GetGrpLog	0x782E0	.text	_GetGrpLog.c	ddc0359fd32a6b6a
 _GetAppropriateLog	0x783A4	.text	_GetAppropriateLog.c	5c28165e04a7e1fa
-?QueryEntry@CUserAssist@@UEAAJPEBU_GUID@@PEBGPEAUtagUEMINFO@@@Z	0x78460	.text	CUserAssist.QueryEntry.c	a63a73b31a2bd99a
+?QueryEntry@CUserAssist@@UEAAJPEBU_GUID@@PEBGPEAUtagUEMINFO@@@Z	0x78460	.text	CUserAssist.QueryEntry.c	290ea33132eddd3b
 ?GetFileTime@CUADBLog@@QEAA?AU_FILETIME@@PEBG@Z	0x786CC	.text	CUADBLog.GetFileTime.c	aeff5d78ce461fa6
 ?GarbageCollect@CUADBLog@@QEAAXPEAH@Z	0x78824	.text	CUADBLog.GarbageCollect.c	d4c8c96eb75b47de
 ?_GarbageCollectSlow@CUADBLog@@IEAAJXZ	0x78954	.text	CUADBLog._GarbageCollectSlow.c	db1ff211b49b1ed7
@@ -1464,7 +1464,7 @@ _GetAppropriateLog	0x783A4	.text	_GetAppropriateLog.c	5c28165e04a7e1fa
 ?CGCTask_Create@@YAPEAVCGCTask@@PEAVCUADBLog@@@Z	0x7A724	.text	CGCTask_Create.c	79541c0755a15132
 ?InternalResumeRT@CGCTask@@UEAAJXZ	0x7A7B0	.text	CGCTask.InternalResumeRT.c	016320ecd187b2f4
 ?Initialize@CUACount@@QEAAJPEAVIUASession@@@Z	0x7A83C	.text	CUACount.Initialize.c	29985b6ab5937410
-?_OnLVNotify@CListViewHost@@AEAA_JPEAUtagNMLISTVIEW@@@Z	0x7A8B0	.text	CListViewHost._OnLVNotify.c	af7bd83961e66185
+?_OnLVNotify@CListViewHost@@AEAA_JPEAUtagNMLISTVIEW@@@Z	0x7A8B0	.text	CListViewHost._OnLVNotify.c	a65c10aa23aaa369
 ?_GetDisplayInfo@CListViewHost@@AEAA_JPEAUtagLVDISPINFOW@@@Z	0x7B8B0	.text	CListViewHost._GetDisplayInfo.c	a85152f1e381b190
 ?_PropVariantToText@CListViewHost@@AEAAJAEBU_tagpropertykey@@AEBUtagPROPVARIANT@@PEAGH@Z	0x7C290	.text	CListViewHost._PropVariantToText.c	080101447414ed85
 ?_OnIdealImageUnavailable@CListViewHost@@AEAA_JPEAUtagNMLVASYNCDRAWN@@@Z	0x7C3F0	.text	CListViewHost._OnIdealImageUnavailable.c	e993832b3cbc2025
@@ -3082,7 +3082,7 @@ SHGetComparisonInfoEx	0xF5848	.text	SHGetComparisonInfoEx.c	b1f46f4448965f4f
 ?DoesAnyMonitorHaveAnImage@CMultimonWallpaperState@@QEBA_NXZ	0xF6150	.text	CMultimonWallpaperState.DoesAnyMonitorHaveAnImage.c	e113da0ad4272f2f
 ?_CheckForRetranscode@CTranscodedImage@@IEAAJII@Z	0xF61B8	.text	CTranscodedImage._CheckForRetranscode.c	bd0fe123175383a0
 ?_CreateBitmapOfDesktopWallpaper@CWallpaperRenderer@@AEBAXPEAUHDC__@@AEBUtagRECT@@PEAPEAUHBITMAP__@@@Z	0xF6398	.text	CWallpaperRenderer._CreateBitmapOfDesktopWallpaper.c	3c089e9a46df8eba
-?_CreateBitmapOfDesktopWallpaperHelper@CWallpaperRenderer@@AEBA_NPEAUHBITMAP__@@AEBUtagRECT@@PEAPEAU2@@Z	0xF6560	.text	CWallpaperRenderer._CreateBitmapOfDesktopWallpaperHelper.c	96192706df7b70ab
+?_CreateBitmapOfDesktopWallpaperHelper@CWallpaperRenderer@@AEBA_NPEAUHBITMAP__@@AEBUtagRECT@@PEAPEAU2@@Z	0xF6560	.text	CWallpaperRenderer._CreateBitmapOfDesktopWallpaperHelper.c	fb99d9bc64e02337
 ?_GetWallpaperBitmap@CWallpaperRenderer@@AEBA_NPEAUHDC__@@PEBUtagRECT@@PEAW4DESKTOP_WALLPAPER_POSITION@@PEAPEAUHBITMAP__@@@Z	0xF6968	.text	CWallpaperRenderer._GetWallpaperBitmap.c	f2714448ee1fa48c
 IsWallpaperDisabledByTerminalServerClient	0xF6A08	.text	IsWallpaperDisabledByTerminalServerClient.c	44689559299584fd
 ?_GetWallpaperBitmapHelper@CWallpaperRenderer@@AEBA_NPEAUHDC__@@PEBUtagRECT@@PEAVCMemoryCachedImage@@PEAW4DESKTOP_WALLPAPER_POSITION@@PEAPEAUHBITMAP__@@@Z	0xF6AD8	.text	CWallpaperRenderer._GetWallpaperBitmapHelper.c	84e373e200ebef0b
@@ -3967,7 +3967,7 @@ wil::details::_dynamic_atexit_destructor_for__g_enabledStateManager__	0x138B30	.
 ?GetFindData@CFileSysBindData@@UEAAJPEAU_WIN32_FIND_DATAW@@@Z	0x138CB0	.text	CFileSysBindData.GetFindData.c	e3b4bda6cd6a3ef9
 ?IsOS_OS_ANYSERVER@@YAHXZ	0x138D38	.text	IsOS_OS_ANYSERVER.c	12c3c99c18b08e91
 ?FreeInstance@BannerDataModel@Banners@FileExplorer@Windows@Microsoft@@SAXXZ	0x138DB4	.text	Microsoft.Windows.FileExplorer.Banners.BannerDataModel.FreeInstance.c	79cbda73f40a8b2e
-?Uninitialize@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAAXXZ	0x138E1C	.text	Microsoft.Windows.FileExplorer.Banners.BannerSettings.Uninitialize.c	6a10d7e8e9859ad0
+?Uninitialize@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAAXXZ	0x138E1C	.text	Microsoft.Windows.FileExplorer.Banners.BannerSettings.Uninitialize.c	2a98072e0f8b8212
 ?RemoveAll@?$CTSimpleArray@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@@V?$CSimpleArrayStandardCompareHelper@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@@V?$CSimpleArrayStandardMergeHelper@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@@@@QEAAXXZ	0x138E64	.text	CTSimpleArray_Microsoft.Windows.FileExplorer.Banners.BannerMetaData,4294967294,_776913717dd1839f.c	5eef33ec6da21e50
 ?Release@LibraryQueryFolder@@UEAAKXZ	0x138EE0	.text	LibraryQueryFolder.Release_4bf02c8deb86bfb3.c	a0aa37c5da63c460
 ?GetAttributesOf@LibraryQueryFolder@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAK@Z	0x138F10	.text	LibraryQueryFolder.GetAttributesOf.c	3632f8a5cb0aec15
@@ -5112,7 +5112,7 @@ ShouldNavPaneContextMenuShowExpandToCurrentFolderOption	0x181210	.text	ShouldNav
 ?GetCurFolder@CMergedFolder@@UEAAJPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z	0x1817C0	.text	CMergedFolder.GetCurFolder.c	0f060e0a6daa545f
 ?SetOwner@CShellFolderView@@UEAAJPEAUIUnknown@@@Z	0x181810	.text	CShellFolderView.SetOwner.c	53c0c7c458250eb4
 ?QueryInterface@CShellFolderView@@UEAAJAEBU_GUID@@PEAPEAX@Z	0x181950	.text	CShellFolderView.QueryInterface_14c908b0fc96a5df.c	8050dc1fda5d9639
-?GetUASettings@@YAXXZ	0x181970	.text	GetUASettings.c	f074fe9e60191666
+?GetUASettings@@YAXXZ	0x181970	.text	GetUASettings.c	bf85dc05e3d7381c
 ?UAIsTrackingEnabledInRegistry@@YAHPEBG@Z	0x181A5C	.text	UAIsTrackingEnabledInRegistry.c	a739c1f75b5a2494
 ?Reg_GetVals@@YAXPEAUHKEY__@@PEBGQEBQEBGPEAPEAKH@Z	0x181AE0	.text	Reg_GetVals.c	e7aa7ff21e7c8567
 ?IShellItem_IsFolder@@YAHPEAUIShellItem@@@Z	0x181B8C	.text	IShellItem_IsFolder.c	a1d50766f90ec8b5
@@ -5358,7 +5358,7 @@ CancellingOperationMode	0x18F470	.text	CancellingOperationMode.c	c428169b0e372b2
 ?_DpaCompare@CACBackgroundJob@@KAHPEBX0_J@Z	0x18F490	.text	CACBackgroundJob._DpaCompare.c	7fb8f4249ebf96d0
 ?QueryInterface@CUndoRedoCommand@@UEAAJAEBU_GUID@@PEAPEAX@Z	0x18F530	.text	CUndoRedoCommand.QueryInterface_712d0fc3d94abd02.c	a124916ee913b99b
 ?Release@CCommandModuleSite@@UEAAKXZ	0x18F550	.text	CCommandModuleSite.Release_c8e3ae53f3c733c1.c	4b1419f8d3b38be5
-?Begin@CPackageInstallStateStore@@UEAAJW4__MIDL_IWindowsStoreInstallProgress_0002@@PEBGPEAPEAUIPropertyStore@@I@Z	0x18F590	.text	CPackageInstallStateStore.Begin.c	2c2aa930c1e06ba0
+?Begin@CPackageInstallStateStore@@UEAAJW4__MIDL_IWindowsStoreInstallProgress_0002@@PEBGPEAPEAUIPropertyStore@@I@Z	0x18F590	.text	CPackageInstallStateStore.Begin.c	a36f31919b2ecbd0
 ?_WriteInstallationState@CPackageInstallStateStore@@AEAAJPEBGW4PACKAGE_INSTALLATION_STATE@@JI_NW4STATE_CHANGE_REASON@1@@Z	0x18FA64	.text	CPackageInstallStateStore._WriteInstallationState_207a6fe4666711f2.c	eb90f386408ff1ed
 ?SetIconDisplayLimit@CIconListControl@@UEAAXH@Z	0x18FB40	.text	CIconListControl.SetIconDisplayLimit.c	ab63a7b7903df1dd
 ??0?$producers_base@Uiterator@?$iterable_base@U?$scoped_input_iterable@Uhstring@winrt@@PEBQEBG@impl@winrt@@Uhstring@3@Uno_collection_version@23@@winrt@@V?$tuple@U?$IIterator@Uhstring@winrt@@@Collections@Foundation@Windows@winrt@@@std@@@impl@winrt@@QEAA@XZ	0x18FB4C	.text	winrt.impl.producers_base_winrt.iterable_base_winrt.impl.scoped_input_iterable__33af19c9327f0cba.c	dbde3f2039be1c7c
@@ -6631,7 +6631,7 @@ SetDefaultShellPath	0x1C0784	.text	SetDefaultShellPath.c	87ecd7b3e7747bbb
 ?GetCurrentPropertyKey@CDefView@@UEAAJPEAU_tagpropertykey@@@Z	0x1C0DE0	.text	CDefView.GetCurrentPropertyKey.c	e3ef06e13d5dfccc
 ?IsSpotlightIconInitialized@IconLayoutEngine@@AEAA_NXZ	0x1C0E08	.text	IconLayoutEngine.IsSpotlightIconInitialized.c	019ccc0687f2db2c
 ?evaluate@_tip_PaintWallpaperTest@@QEAAXXZ	0x1C0E9C	.text	_tip_PaintWallpaperTest.evaluate.c	ad962c66e2fe6798
-?_OnEnumDoneMessage@CDefView@@AEAAXXZ	0x1C1008	.text	CDefView._OnEnumDoneMessage.c	3d15971723b22086
+?_OnEnumDoneMessage@CDefView@@AEAAXXZ	0x1C1008	.text	CDefView._OnEnumDoneMessage.c	5bc74765373e2de7
 ??$CreateAndInit@VOperationTileHeader@@H@DirectUI@@YAJHPEAVElement@0@PEAKPEAPEAV10@@Z	0x1C1284	.text	DirectUI.CreateAndInit_OperationTileHeader,int_.c	bbb922f375d7efab
 ??_EBannerContainer@Banners@FileExplorer@Windows@Microsoft@@UEAAPEAXI@Z	0x1C1310	.text	Microsoft.Windows.FileExplorer.Banners.BannerContainer.`vector deleting destructor'.c	62cdf00c283a9189
 ??1BannerContainer@Banners@FileExplorer@Windows@Microsoft@@UEAA@XZ	0x1C134C	.text	Microsoft.Windows.FileExplorer.Banners.BannerContainer.~BannerContainer.c	c421e1f82b4a9a20
@@ -9283,7 +9283,7 @@ __scrt_dllmain_uninitialize_c	0x233248	.text	__scrt_dllmain_uninitialize_c.c	d6e
 __scrt_dllmain_uninitialize_critical	0x233280	.text	__scrt_dllmain_uninitialize_critical.c	b80afc1b230935fc
 __scrt_initialize_crt	0x23329C	.text	__scrt_initialize_crt.c	7de8491831a15cac
 __scrt_initialize_onexit_tables	0x2332DC	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x233370	.text	__scrt_is_nonwritable_in_current_image.c	b80b83a0096ac1c0
+__scrt_is_nonwritable_in_current_image	0x233370	.text	__scrt_is_nonwritable_in_current_image.c	ec668b753b138049
 __scrt_release_startup_lock	0x233410	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x23343C	.text	__scrt_uninitialize_crt.c	94ed32c764b2b4c2
 _onexit	0x23346C	.text	_onexit.c	38489ac20a451a2a
@@ -13418,7 +13418,7 @@ BindCtx_SetMode_1	0x292EF8	.text	BindCtx_SetMode_1.c	25251612f3800b5d
 RtlpCheckBounds	0x294078	.text	RtlpCheckBounds.c	9ac3d67b90ab5251
 RtlpDetermineVersionResourceValueLengthInBytes	0x2940B4	.text	RtlpDetermineVersionResourceValueLengthInBytes.c	501245d9f44409f8
 RtlpFindNamedVerChild	0x29412C	.text	RtlpFindNamedVerChild.c	a13b7cea73654620
-RtlpFindVersionResource	0x2941E8	.text	RtlpFindVersionResource.c	c4f503c173713b71
+RtlpFindVersionResource	0x2941E8	.text	RtlpFindVersionResource.c	d787d498bbd372ca
 RtlpGetFirstVerChild	0x29443C	.text	RtlpGetFirstVerChild.c	3dbf7675681b3f6f
 RtlpGetNextVerSibling	0x2944E4	.text	RtlpGetNextVerSibling.c	759ee92fef50f2c3
 RtlpUntrustedStringLengthW	0x294544	.text	RtlpUntrustedStringLengthW.c	48fa7009a3c75d7a
@@ -16560,7 +16560,7 @@ CreateInstance_CDrivesDefragmentCommand_	0x30F138	.text	CreateInstance_CDrivesDe
 ?CDrives_AddPage@@YAHPEBU_PROPSHEETPAGEW@@P6AHPEAU_PSP@@_J@Z2@Z	0x30F868	.text	CDrives_AddPage.c	a633272ffa2abcf3
 ?CDrives_AddPagesForMountedVolume@@YAJPEAUIDataObject@@P6AHPEAU_PSP@@_J@Z2@Z	0x30F8C4	.text	CDrives_AddPagesForMountedVolume.c	e4914b15c7cf1856
 ?CDrives_AddPagesHelper@@YAJPEAUDRIVEPROPSHEETPAGE@@HP6AHPEAU_PSP@@_J@Z2@Z	0x30FAD4	.text	CDrives_AddPagesHelper.c	9a545e06dfa4de37
-?CDrives_EnablePropertiesTools@@YAHPEBGH@Z	0x30FB80	.text	CDrives_EnablePropertiesTools.c	65476bb13f7c3fc3
+?CDrives_EnablePropertiesTools@@YAHPEBGH@Z	0x30FB80	.text	CDrives_EnablePropertiesTools.c	ad95bf34c9a2f736
 ?CShellDriveProps_CreateInstance@@YAJPEAUIShellItem@@PEAPEAVCDriveProps@@@Z	0x30FC34	.text	CShellDriveProps_CreateInstance.c	ea16c930630eb355
 ?CallBack@CDrivesBackgroundMenuCB@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z	0x30FD10	.text	CDrivesBackgroundMenuCB.CallBack.c	ffca5a91b39932e4
 ?CheckDriveSupportsStorageBreakdown@@YA_NPEBG@Z	0x30FEA4	.text	CheckDriveSupportsStorageBreakdown.c	b81aa7809b041b25
@@ -16610,7 +16610,7 @@ CDrivesDefragmentCommand::InvokeAsync$_ResumeCoro$1	0x311570	.text	CDrivesDefrag
 ?_DiskToolsCommand@@YAHPEAUDRIVEPROPSHEETPAGE@@_K_J@Z	0x3122D4	.text	_DiskToolsCommand.c	0f9608be3bb2e6a8
 ?_DiskToolsPrshtInit@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z	0x31259C	.text	_DiskToolsPrshtInit.c	fb68d27978be8039
 ?_DrvGeneralDlgProc@@YA_JPEAUHWND__@@I_K_J@Z	0x3127C0	.text	_DrvGeneralDlgProc.c	ea485096642d1824
-?_DrvPrshtApply@@YAHPEAUDRIVEPROPSHEETPAGE@@@Z	0x312AE8	.text	_DrvPrshtApply.c	678121f410c120ef
+?_DrvPrshtApply@@YAHPEAUDRIVEPROPSHEETPAGE@@@Z	0x312AE8	.text	_DrvPrshtApply.c	1cbfc3652b37c5b0
 ?_DrvPrshtCreateSizeThread@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z	0x312E00	.text	_DrvPrshtCreateSizeThread.c	93ab96c43ebb6df5
 ?_DrvPrshtDrawItem@@YAXPEBUDRIVEPROPSHEETPAGE@@PEBUtagDRAWITEMSTRUCT@@@Z	0x312EB0	.text	_DrvPrshtDrawItem.c	099cbf78bb56ead2
 ?_DrvPrshtInit@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z	0x312F44	.text	_DrvPrshtInit.c	e1a89aebc6ed6c16
@@ -18937,7 +18937,7 @@ GetHomePidl_0	0x37BE80	.text	GetHomePidl_0.c	3054f14270647d6d
 ?ScopeRequiresDisclaimer_Old@CStatusBarModuleInner@@AEAAJPEA_N@Z	0x37CA54	.text	CStatusBarModuleInner.ScopeRequiresDisclaimer_Old.c	c187a23b118dbe47
 ?SetDisclaimerText@CStatusBarModuleInner@@AEAAJXZ	0x37CC0C	.text	CStatusBarModuleInner.SetDisclaimerText.c	2c710f888cf1b434
 ?StartGetPropertiesWorkItem@CStatusBarModuleInner@@AEAAJ_N0AEBUhstring@winrt@@@Z	0x37CF30	.text	CStatusBarModuleInner.StartGetPropertiesWorkItem.c	1ad408d76f30aea2
-?UpdateDisclaimerVisibility_Old@CStatusBarModuleInner@@AEAAXXZ	0x37D0C8	.text	CStatusBarModuleInner.UpdateDisclaimerVisibility_Old.c	6c7ed1741de4918a
+?UpdateDisclaimerVisibility_Old@CStatusBarModuleInner@@AEAAXXZ	0x37D0C8	.text	CStatusBarModuleInner.UpdateDisclaimerVisibility_Old.c	bf8409388036ebc4
 ?UpdateThemeOnViewIcons@CStatusBarModuleInner@@AEAAXXZ	0x37D184	.text	CStatusBarModuleInner.UpdateThemeOnViewIcons.c	e09aa088e5142ee2
 ?_AppendButtonField@CStatusBarModuleInner@@AEAAJPEAVDUIXmlParser@DirectUI@@PEAVElement@3@PEAUIPropertyStoreCache@@PEAUIPropertyDescription@@@Z	0x37D2B0	.text	CStatusBarModuleInner._AppendButtonField.c	d0eada4152a472f5
 ?_Initialize@CStatusBarModuleInner@@AEAAJPEAPEAVElement@DirectUI@@@Z	0x37D374	.text	CStatusBarModuleInner._Initialize.c	bea341101be9d311
@@ -20766,7 +20766,7 @@ Windows::Internal::ComTaskPool::CTaskWrapper__lambda_e41615026592dc0c7b84e1c09d1
 ?Release@CExeDropTarget@@W7EAAKXZ	0x3EF680	.text	CExeDropTarget.Release_68a3b455405939a3.c	4fdf6f0f3ab70bea
 ?Release@CExeDropTarget@@WBA@EAAKXZ	0x3EF690	.text	CExeDropTarget.Release_7ceb24ba57e22abd.c	b0a72b80771688b3
 Windows::Internal::ComTaskPool::CTaskWrapper__lambda_e41615026592dc0c7b84e1c09d13641f___::Run	0x3EF6A0	.text	Windows.Internal.ComTaskPool.CTaskWrapper__lambda_e41615026592dc0c7b84e1c09d13641f___.Run.c	df7e76bdc2d8d6d9
-?StartFriendlyNameResolution@CExeDropTarget@@AEAAXPEBG@Z	0x3EF6B0	.text	CExeDropTarget.StartFriendlyNameResolution.c	eed1c407dd87a961
+?StartFriendlyNameResolution@CExeDropTarget@@AEAAXPEBG@Z	0x3EF6B0	.text	CExeDropTarget.StartFriendlyNameResolution.c	8896eec7eaf7d790
 ?_GetParameters@CExeDropTarget@@AEAAHPEAUIDataObject@@PEAPEAGPEAGKPEAK@Z	0x3EF970	.text	CExeDropTarget._GetParameters.c	413741529398ac20
 ?_InitICIX@CExeDropTarget@@AEAAJPEBG0PEAU_CMINVOKECOMMANDINFOEX@@PEAPEAX@Z	0x3EFC5C	.text	CExeDropTarget._InitICIX.c	3e7b854e016c8762
 ?_InvokeContextMenu@CExeDropTarget@@AEAAJPEAUIContextMenu@@PEBG1@Z	0x3EFD8C	.text	CExeDropTarget._InvokeContextMenu.c	cbe026d0db8491e7
@@ -21728,7 +21728,7 @@ BindCtx_CreateWithObjectParam_5	0x40ECE8	.text	BindCtx_CreateWithObjectParam_5.c
 ?Release@?$CComObject@VCTaskbandPin@@@ATL@@WCI@EAAKXZ	0x40F020	.text	ATL.CComObject_CTaskbandPin_.Release_158622c23afcebb7.c	2e979b9957817fed
 ?Release@?$CComObject@VCTaskbandPin@@@ATL@@WDA@EAAKXZ	0x40F030	.text	ATL.CComObject_CTaskbandPin_.Release_34dc6eac6cc1fe7d.c	4d236ccff963f913
 ?Release@?$CComObject@VCTaskbandPin@@@ATL@@WGI@EAAKXZ	0x40F040	.text	ATL.CComObject_CTaskbandPin_.Release_886d23d8ff07b24d.c	2c9e25580c722001
-?RemoveFromList@CTaskbandPin@@UEAAJPEAUIShellItem@@@Z	0x40F050	.text	CTaskbandPin.RemoveFromList.c	26283c7e37bef52a
+?RemoveFromList@CTaskbandPin@@UEAAJPEAUIShellItem@@@Z	0x40F050	.text	CTaskbandPin.RemoveFromList.c	1660c2e925449d4a
 ?_GetApplication@CTaskbandPin@@IEAAJPEAUIApplicationResolver@@PEBGPEAPEAUIShellItem@@PEAPEAG3@Z	0x40F328	.text	CTaskbandPin._GetApplication.c	58906cb519ed5a1f
 ?_Log_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z	0x40F524	.text	wil.details.in1diag3._Log_Win32.c	50b899ed80a9da77
 ?_ProcessDestinationFile@CTaskbandPin@@IEAAJPEAUIApplicationResolver@@PEBU_ITEMIDLIST_ABSOLUTE@@KPEAPEAUIShellItem@@PEAPEAG3@Z	0x40F54C	.text	CTaskbandPin._ProcessDestinationFile.c	dac88282e3a373b2
@@ -23073,7 +23073,7 @@ _lambda_038b82d41c29334d2236a1dda7a9d0d1_::operator()	0x441134	.text	_lambda_038
 ?Complete@FileExplorerColumnFilterUsageTelemetry@@QEAAXI_N@Z	0x4412FC	.text	FileExplorerColumnFilterUsageTelemetry.Complete.c	990373040b46a91e
 ?CreateAndShow@CFilterControl@@UEAAJIU_tagpropertykey@@W4FCFLAGS@@W4FICFLAGS@@PEAUHWND__@@UtagPOINT@@HHPEAUIFilterControlCallback@@PEAUIFilterCondition@@@Z	0x4413B0	.text	CFilterControl.CreateAndShow.c	4cab9c621e6b7709
 ?Destroy@CFilterControl@@UEAAJXZ	0x441AC0	.text	CFilterControl.Destroy.c	317777c9396cf9eb
-?GetLocationType@FileExplorerColumnFilterTelemetryProvider@@SA?AW4ShellitemParsingNameRootLoc@@PEAUIUnknown@@@Z	0x441AEC	.text	FileExplorerColumnFilterTelemetryProvider.GetLocationType.c	50899c873ce5c079
+?GetLocationType@FileExplorerColumnFilterTelemetryProvider@@SA?AW4ShellitemParsingNameRootLoc@@PEAUIUnknown@@@Z	0x441AEC	.text	FileExplorerColumnFilterTelemetryProvider.GetLocationType.c	f37591df35915ea2
 ?HasFilterStatesChanged@CFilterControl@@AEBA_NXZ	0x441C48	.text	CFilterControl.HasFilterStatesChanged.c	1057a910a6fc1e8e
 ?HasPropertyControl@CFilterControl@@UEAAJXZ	0x441CC0	.text	CFilterControl.HasPropertyControl.c	3509afda6c112a61
 ?IsEnabled@FileExplorerColumnFilterTelemetryProvider@@SA_NE_K@Z	0x441CD4	.text	FileExplorerColumnFilterTelemetryProvider.IsEnabled.c	2f303387020632be
@@ -24300,7 +24300,7 @@ SaveFlyoutPosition	0x476160	.text	SaveFlyoutPosition.c	e0066cc5d99491a8
 ?SetTileWidth@CListViewHost@@UEAAJH@Z	0x476DA0	.text	CListViewHost.SetTileWidth.c	176096d60455e330
 ?SetWatermark@CListViewHost@@UEAAJPEAUHBITMAP__@@W4VPWATERMARKFLAGS@@@Z	0x476E20	.text	CListViewHost.SetWatermark.c	4a83ca0bce70fe6a
 ?ShowContextMenuForSpotlight@CListViewHost@@AEAAJHH@Z	0x476E9C	.text	CListViewHost.ShowContextMenuForSpotlight.c	c73165a4c68f52ea
-?SingleClickForSpotlight@CListViewHost@@AEAAXPEAUtagNMLISTVIEW@@@Z	0x47708C	.text	CListViewHost.SingleClickForSpotlight.c	45bfd20651feb9a2
+?SingleClickForSpotlight@CListViewHost@@AEAAXPEAUtagNMLISTVIEW@@@Z	0x47708C	.text	CListViewHost.SingleClickForSpotlight.c	46dc104985b60e90
 ?SpotlightFlyoutOnIconHovered@DesktopIconLayoutTelemetry@@SAXXZ	0x47727C	.text	DesktopIconLayoutTelemetry.SpotlightFlyoutOnIconHovered.c	d9d4150796c35314
 ?SpotlightIconDoubleClickLaunch@DesktopIconLayoutTelemetry@@SAXXZ	0x4772CC	.text	DesktopIconLayoutTelemetry.SpotlightIconDoubleClickLaunch.c	d9d4150796c35314
 ?SpotlightIconManuallyMoved@DesktopIconLayoutTelemetry@@SAXXZ	0x47731C	.text	DesktopIconLayoutTelemetry.SpotlightIconManuallyMoved.c	d9d4150796c35314
@@ -25019,7 +25019,7 @@ MessageBoxHelper::ShellMessageBoxTextScaled_unsigned_short____2	0x495A10	.text	M
 ?_LinkPrshtCallback@@YAIPEAUHWND__@@IPEAU_PROPSHEETPAGEW@@@Z	0x496E10	.text	_LinkPrshtCallback.c	a308a1f01b217586
 ?_ShowElevationDialog@@YAJPEAUHWND__@@@Z	0x496E34	.text	_ShowElevationDialog.c	09fcfb8ff1cf9f49
 ?_StopThread@@YAXPEAULINKPROP_DATA@@@Z	0x496F20	.text	_StopThread.c	2a616405eb8afe13
-?_UpdateLinkDlg@@YAXPEAULINKPROP_DATA@@@Z	0x496F4C	.text	_UpdateLinkDlg.c	cc82ad5463e9b088
+?_UpdateLinkDlg@@YAXPEAULINKPROP_DATA@@@Z	0x496F4C	.text	_UpdateLinkDlg.c	982a35cd96e0ab31
 ?_UpdateLinkIcon@@YAXPEAULINKPROP_DATA@@PEAUHICON__@@@Z	0x497A98	.text	_UpdateLinkIcon.c	db4ae5055b2f683b
 ?_ValidateLink@@YAHPEAULINKPROP_DATA@@@Z	0x497AE4	.text	_ValidateLink.c	7e2e95f04bc038b6
 AddLinkPage	0x497F60	.text	AddLinkPage.c	5aa84e68a5660baa
@@ -25743,7 +25743,7 @@ GetPidlsFromTaskbarLayout	0x4B5DBC	.text	GetPidlsFromTaskbarLayout.c	6c434ddaf5d
 ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_64486041@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x4B9628	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_64486041_.ReportUsage.c	b4db3eddb9eeb41c
 ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TaskbarSuggestions@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x4B96D8	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TaskbarSuggestions_.ReportUsage.c	8f91ec31d2b0a4bf
 ?Reset@CPinnedListEnum@@UEAAJXZ	0x4B9790	.text	CPinnedListEnum.Reset.c	5c189d41bae31ae0
-?Save@CPinList@@QEAAJPEAVCPinnedList@@@Z	0x4B97B0	.text	CPinList.Save.c	834ca316b9c438ae
+?Save@CPinList@@QEAAJPEAVCPinnedList@@@Z	0x4B97B0	.text	CPinList.Save.c	dba7612bb8e7e672
 ?SaveShellLink@CPinList@@QEAAJPEAVPINENTRY@@PEAUIStream@@@Z	0x4B99C0	.text	CPinList.SaveShellLink.c	09eb391f28538b2f
 ?StartActivity@TaskbarLayoutAppendDefaultActivity@TaskbarFlexibleLayoutTelemetry@@QEAAXXZ	0x4B9B94	.text	TaskbarFlexibleLayoutTelemetry.TaskbarLayoutAppendDefaultActivity.StartActivity.c	742f8fcce87aa74d
 ?StartActivity@TaskbarLayoutInPlaceActivity@TaskbarFlexibleLayoutTelemetry@@QEAAXW4TaskbarLayoutType@@@Z	0x4B9C38	.text	TaskbarFlexibleLayoutTelemetry.TaskbarLayoutInPlaceActivity.StartActivity.c	805812e000afd881
@@ -27361,7 +27361,7 @@ _anonymous_namespace_::CloneAndAssertSeekedToBeginning	0x500D7C	.text	_anonymous
 ?NeedsImageDispatch@CMultimonWallpaperEntry@CMultimonWallpaperState@@QEBA_N_N@Z	0x503440	.text	CMultimonWallpaperState.CMultimonWallpaperEntry.NeedsImageDispatch.c	f1ed8b64e68ccb75
 ?NotifyFailure@?$ActivityBase@VDesktopWallpaperProvider@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z	0x503470	.text	wil.ActivityBase_DesktopWallpaperProvider,0,0,5,0,_TlgReflectorTag_Param0IsProv_8935c976389f6548.c	9ce44349537b691e
 ?OnAsyncTranscodeCompleted@CWallpaperRenderer@@QEAAXAEBV?$shared_ptr@X@std@@@Z	0x503640	.text	CWallpaperRenderer.OnAsyncTranscodeCompleted.c	00e0325dcbc884d1
-?PaintWallpaperThumbnail@CWallpaperRenderer@@QEBAJPEAUHDC__@@HH@Z	0x503810	.text	CWallpaperRenderer.PaintWallpaperThumbnail.c	e39a9f4fee6d654c
+?PaintWallpaperThumbnail@CWallpaperRenderer@@QEBAJPEAUHDC__@@HH@Z	0x503810	.text	CWallpaperRenderer.PaintWallpaperThumbnail.c	825b71f88795ea16
 ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@U?$ITypedEventHandler@PEAVDisplayInformation@Display@Graphics@Windows@@PEAUIInspectable@@@Foundation@Windows@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z	0x503BA0	.text	Microsoft.WRL.Details.RuntimeClassImpl_Microsoft.WRL.RuntimeClassFlags_2_,1,0,0_7355e2aca8e01139.c	cfa711794191a027
 ?Release@?$implements_delegate@UDispatcherQueueHandler@System@Windows@winrt@@V_lambda_9fec01534af9ff4a148394775f408578_@@@impl@winrt@@UEAAIXZ	0x503C10	.text	winrt.impl.implements_delegate_winrt.Windows.System.DispatcherQueueHandler,_lam_447960cb0ac0abd4.c	dd404f7a873d9cec
 ?Release@CBasicWallpaperWindow@@UEAAKXZ	0x503C60	.text	CBasicWallpaperWindow.Release.c	093fa926f9a5d086
@@ -28615,7 +28615,7 @@ DataObj_GetHIDA	0x542868	.text	DataObj_GetHIDA.c	d6c34a27dd91ec80
 ?Trim@ShStrW@@QEAAXXZ	0x542940	.text	ShStrW.Trim.c	fdd9fae4a6689a1d
 ?_SetStr@ShStrW@@AEAAJPEBDK@Z	0x542A50	.text	ShStrW._SetStr_9a7a4e8633d627e4.c	feb8a7c45c580237
 ?_SetStr@ShStrW@@AEAAJPEBGK@Z	0x542B0C	.text	ShStrW._SetStr_c5242ebe63bca991.c	a96cf0fcc185bdf5
-?ShouldTranslateForNavigation@@YA_NPEAUIShellItem@@@Z	0x542BA4	.text	ShouldTranslateForNavigation.c	a6a13b6b11ef98b8
+?ShouldTranslateForNavigation@@YA_NPEAUIShellItem@@@Z	0x542BA4	.text	ShouldTranslateForNavigation.c	9aea8575fafc9c82
 ILIsEqualByAlias	0x542C24	.text	ILIsEqualByAlias.c	bbf2ba4b43a73b8f
 IsSpecialFolderChild	0x542CC0	.text	IsSpecialFolderChild.c	9fcce72b524b7eba
 ?_IsMenuHandlerRegisteredForNativeCpu@@YA_NPEBG@Z	0x542D3C	.text	_IsMenuHandlerRegisteredForNativeCpu.c	1d9043a1aac7539c
@@ -31461,7 +31461,7 @@ Windows::Internal::ComTaskPool::CTaskWrapper__lambda_8cde8eb3b18a26330130a5ff4fc
 ?Release@CLibrariesTransfer@@UEAAKXZ	0x5BFDF0	.text	CLibrariesTransfer.Release.c	f109c86442a822bf
 ?Release@CLibraryTransferHelper@@UEAAKXZ	0x5BFE40	.text	CLibraryTransferHelper.Release.c	5b50bce0efdd7acf
 ?RemoveItem@CLibrariesTransfer@@UEAAJPEAUIShellItem@@K@Z	0x5BFE90	.text	CLibrariesTransfer.RemoveItem.c	0be9d59b688f8313
-?RenameItem@CLibrariesTransfer@@UEAAJPEAUIShellItem@@PEBGKPEAPEAU2@@Z	0x5BFF60	.text	CLibrariesTransfer.RenameItem.c	5a9d9e888e8485e6
+?RenameItem@CLibrariesTransfer@@UEAAJPEAUIShellItem@@PEBGKPEAPEAU2@@Z	0x5BFF60	.text	CLibrariesTransfer.RenameItem.c	cd51733671cec463
 ?ReparseItemFromFolderItem@@YAJPEAUIShellItem@@0HAEBU_GUID@@PEAPEAX@Z	0x5C00E0	.text	ReparseItemFromFolderItem.c	2db9aeb02122d67f
 ?ReparseRelativeIDListAndCreateItem@@YAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@0W4ReparseRelativeIdListFlags@@AEBU_GUID@@PEAPEAX@Z	0x5C01C8	.text	ReparseRelativeIDListAndCreateItem.c	7fdba92a79bafd64
 ?ReparseRelativeIDListFromFolder@@YAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@PEAUIShellItem@@W4ReparseRelativeIdListFlags@@AEBU_GUID@@PEAPEAX@Z	0x5C02B8	.text	ReparseRelativeIDListFromFolder.c	4bd7e592a13bb437

@@ -22,7 +22,7 @@
 void __fastcall MiMakeModifiedSystemCachePteValid(__int64 a1, ULONG_PTR a2, unsigned __int64 a3, int a4)
 {
   unsigned __int64 ValidPte; // rbx
-  __int64 v5; // rbp
+  unsigned __int64 v5; // rbp
   const __m128i *v8; // rsi
   int v9; // r12d
   unsigned __int64 v10; // r13
@@ -35,12 +35,12 @@ void __fastcall MiMakeModifiedSystemCachePteValid(__int64 a1, ULONG_PTR a2, unsi
   unsigned __int64 v17; // rbp
   __int64 v18; // rdx
   __int64 *SubsectionFromPte; // rbx
-  __int64 v20; // rsi
+  _SLIST_ENTRY *v20; // rsi
   _QWORD *v21; // rdi
   unsigned __int64 v22; // rax
   unsigned __int64 v23; // [rsp+40h] [rbp-48h]
   char v24; // [rsp+98h] [rbp+10h]
-  unsigned int v25; // [rsp+A0h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+A0h] [rbp+18h] BYREF
   int v26; // [rsp+A8h] [rbp+20h]
 
   v26 = a4;
@@ -50,7 +50,7 @@ void __fastcall MiMakeModifiedSystemCachePteValid(__int64 a1, ULONG_PTR a2, unsi
   v9 = 0;
   v10 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v23 = v10;
-  v24 = MiLockWorkingSetShared(a1);
+  v24 = MiLockWorkingSetShared((_KPROCESS *)a1);
   MiLockPageTableInternal(a1, v10, 0);
   ContainingPageTable = MiGetContainingPageTable(a2);
   v12 = *(_QWORD *)a2;
@@ -63,7 +63,7 @@ void __fastcall MiMakeModifiedSystemCachePteValid(__int64 a1, ULONG_PTR a2, unsi
   else
   {
     v13 = 48 * ContainingPageTable - 0x220000000000LL;
-    v25 = 0;
+    v25.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 24), 0x3FuLL) )
     {
       do
@@ -98,10 +98,10 @@ void __fastcall MiMakeModifiedSystemCachePteValid(__int64 a1, ULONG_PTR a2, unsi
   if ( v9 )
   {
     SubsectionFromPte = (__int64 *)MiGetSubsectionFromPte(v16);
-    v20 = *SubsectionFromPte;
+    v20 = (_SLIST_ENTRY *)*SubsectionFromPte;
     v21 = (_QWORD *)MiReferenceControlAreaFileWithTag(*SubsectionFromPte, 0x63536D4Du, 0);
     v22 = MiStartingOffset((__int64)SubsectionFromPte, v17, 0xFFFFFFFF);
     PfSnLogPageFault(v21, v22, 4);
-    ObFastDereferenceObjectDeferDelete((signed __int64 *)(v20 + 64), (ULONG_PTR)v21, 0x63536D4Du);
+    ObFastDereferenceObjectDeferDelete(v20 + 4, (ULONG_PTR)v21, 0x63536D4Du);
   }
 }

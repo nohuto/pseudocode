@@ -170,7 +170,7 @@ LABEL_37:
           *(_DWORD *)(PoolTrackTable + 80LL * v20) = v4;
           *(_DWORD *)v22 = v4;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -184,7 +184,7 @@ LABEL_37:
             SchedulerAssist[5] &= v31;
             if ( v32 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

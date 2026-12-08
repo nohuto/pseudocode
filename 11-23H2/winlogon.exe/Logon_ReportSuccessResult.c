@@ -25,7 +25,7 @@ __int64 __fastcall Logon_ReportSuccessResult(struct _StateMachineCallContext *a1
 {
   __int64 v3; // rbx
   HANDLE *v4; // r15
-  BOOL v5; // r12d
+  _BOOL8 v5; // r12
   __int64 v7; // rdi
   __int64 v8; // rsi
   __int64 v9; // r14
@@ -60,11 +60,11 @@ __int64 __fastcall Logon_ReportSuccessResult(struct _StateMachineCallContext *a1
     v4 = *(HANDLE **)(v3 + 32);
   }
   s_xLockoutData = 0;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Cu, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Cu, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
   }
   v27 = 0LL;
   v24 = 0LL;
@@ -100,11 +100,11 @@ __int64 __fastcall Logon_ReportSuccessResult(struct _StateMachineCallContext *a1
     }
     WluiReportResult(v5, *(_DWORD *)(v3 + 52), *(_DWORD *)(v3 + 56), v8, v9, (__int64)v28, &lpMem, &v17);
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Du, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Du, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
   }
   ToResetTimeout();
   if ( !(unsigned int)IsNoLogonUIMode((struct _WLSM_GLOBAL_CONTEXT *)v3) )

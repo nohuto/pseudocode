@@ -57,8 +57,8 @@ NTSTATUS __stdcall IoRegisterPlugPlayNotification(
   void *v19; // rcx
   GUID *v20; // r12
   __int64 v21; // rdx
-  char **v22; // rax
-  char *v23; // r8
+  GUID **v22; // rax
+  GUID *v23; // r8
   const WCHAR *i; // rsi
   _EJOB *CurrentServerSilo; // rax
   struct _KTHREAD *CurrentThread; // rax
@@ -186,14 +186,14 @@ LABEL_41:
           v21 = 2LL
               * ((v20->Data1 + *(_DWORD *)&Pool2[5].Data2 + *(_DWORD *)Pool2[5].Data4 + *(_DWORD *)&Pool2[5].Data4[4])
                % 0xD);
-          v22 = (char **)PnpDeviceClassNotifyList[2
+          v22 = (GUID **)PnpDeviceClassNotifyList[2
                                                 * ((v20->Data1
                                                   + *(_DWORD *)&Pool2[5].Data2
                                                   + *(_DWORD *)Pool2[5].Data4
                                                   + *(_DWORD *)&Pool2[5].Data4[4])
                                                  % 0xD)
                                                 + 1];
-          v23 = (char *)&PnpDeviceClassNotifyList[2
+          v23 = (GUID *)&PnpDeviceClassNotifyList[2
                                                 * ((v20->Data1
                                                   + *(_DWORD *)&Pool2[5].Data2
                                                   + *(_DWORD *)Pool2[5].Data4
@@ -203,7 +203,7 @@ LABEL_41:
           {
             *(_QWORD *)&Pool2->Data1 = v23;
             *(_QWORD *)Pool2->Data4 = v22;
-            *v22 = (char *)Pool2;
+            *v22 = Pool2;
             PnpDeviceClassNotifyList[v21 + 1] = Pool2;
             KeReleaseGuardedMutex(&PnpDeviceClassNotifyLock);
             if ( (v9 & 1) == 0 )

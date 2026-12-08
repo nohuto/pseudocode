@@ -30,18 +30,7 @@ __int64 __fastcall FsRtlpOplockBreakNotify(__int64 a1, __int64 a2, IRP *a3)
         a3->IoStatus.Status = 0;
         FsRtlpModifyThreadPriorities(a1, 0LL, 1);
         FsRtlpOplockSendModernAppTermination(a1, 0LL);
-        v8 = FsRtlpWaitOnIrp(
-               a1,
-               (__int64)a3,
-               0LL,
-               (__int64)&FsRtlpNotifyOplockBreakComplete,
-               0LL,
-               0LL,
-               0,
-               0LL,
-               0LL,
-               0LL,
-               0LL);
+        v8 = FsRtlpWaitOnIrp(a1, a3, 0LL, (__int64)FsRtlpNotifyOplockBreakComplete, 0LL, 0LL, 0, 0LL, 0LL, 0LL, 0LL);
       }
       else
       {

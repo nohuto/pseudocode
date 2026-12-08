@@ -62,7 +62,7 @@ LABEL_6:
         (const char *)(unsigned int)WallpaperSrcRect);
       return (unsigned int)WallpaperSrcRect;
     }
-    if ( !Geometry::operator==(&v15, (_DWORD *)this + 138) )
+    if ( !Geometry::operator==(&v15, (struct tagRECT *)((char *)this + 552)) )
     {
       v14 = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);

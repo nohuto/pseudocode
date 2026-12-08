@@ -57,7 +57,7 @@ __int64 __fastcall CD3DDevice::OpenSharedTexture(
       if ( v12 >= 0 )
       {
 LABEL_6:
-        ((void (__fastcall *)(_QWORD, struct D3D11_TEXTURE2D_DESC *))(*a6)->lpVtbl->GetDesc)(*a6, a2);
+        ((void (__fastcall *)(struct ID3D11Texture2D *, struct D3D11_TEXTURE2D_DESC *))(*a6)->lpVtbl->GetDesc)(*a6, a2);
         goto LABEL_7;
       }
       v16 = 1816;
@@ -83,7 +83,7 @@ LABEL_7:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &OPEN_SHARED_TEXTURE_EVENT_Stop,
       v13,
       1u,

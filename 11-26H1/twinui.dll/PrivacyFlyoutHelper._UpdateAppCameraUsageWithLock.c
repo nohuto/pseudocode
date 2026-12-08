@@ -114,7 +114,7 @@ __int64 __fastcall PrivacyFlyoutHelper::_UpdateAppCameraUsageWithLock(
   v19 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
           v18 + 4,
           (__int64)a3,
-          0xFFFFFFFFFFFFFFFFuLL);
+          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v11 = v19;
   if ( v19 < 0 )
   {

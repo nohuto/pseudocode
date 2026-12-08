@@ -20,7 +20,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
   void (__fastcall *v6)(unsigned __int64); // rbx
   unsigned __int8 CurrentIrql; // si
   _DWORD *SchedulerAssist; // r9
-  __int64 v9; // rax
+  int v9; // eax
   unsigned __int8 v10; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *v12; // r8
@@ -31,7 +31,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
 
   v1 = 0LL;
   memset(v16, 0, sizeof(v16));
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     v1 = *(_QWORD *)(a1 + 96);
     v3 = 1;
@@ -53,7 +53,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
     if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
     {
       SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
-      LODWORD(v9) = 4;
+      v9 = 4;
       if ( CurrentIrql != 2 )
       {
         v9 = (-1LL << (CurrentIrql + 1)) & 4;
@@ -62,7 +62,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
     }
     if ( v3 )
     {
-      EtwGetKernelTraceTimestamp(v16, 1073872896LL);
+      EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v16, 0x40020000u);
     }
     v6(v4);
     if ( (_DWORD)KiIrqlFlags )
@@ -77,7 +77,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -94,7 +94,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
     v15[2] = 0x7E35C6C7F3DD7277LL * (KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ v4), KiWaitNever));
     if ( !v6 )
     {
-      EtwGetKernelTraceTimestamp(v16, 1073872896LL);
+      EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v16, 0x40020000u);
     }
     return EtwTraceTimedEvent(3948, 0x40020000u, (__int64)v15, 24, 4197890, (__int64)v16);
   }

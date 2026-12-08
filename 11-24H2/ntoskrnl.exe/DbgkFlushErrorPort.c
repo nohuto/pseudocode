@@ -16,14 +16,14 @@
 
 void __fastcall DbgkFlushErrorPort(__int64 a1)
 {
-  __int64 ProcessServerSilo; // rax
+  _EJOB *ProcessServerSilo; // rax
   _QWORD *ServerSiloGlobals; // rax
   signed __int64 *v4; // rbx
   struct _KTHREAD *CurrentThread; // r14
   volatile signed __int32 *v6; // rdi
   __int64 *v7; // rbp
 
-  ProcessServerSilo = PsGetProcessServerSilo(a1);
+  ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(a1);
   ServerSiloGlobals = PsGetServerSiloGlobals(ProcessServerSilo);
   v4 = ServerSiloGlobals + 117;
   if ( a1 == ServerSiloGlobals[119] )
@@ -53,7 +53,7 @@ void __fastcall DbgkFlushErrorPort(__int64 a1)
     KeLeaveCriticalRegionThread();
     if ( v6 )
     {
-      DbgkpRemoveErrorPort((__int64)CurrentThread, (ULONG_PTR)v4, (__int64)v6);
+      DbgkpRemoveErrorPort(CurrentThread, (ULONG_PTR)v4, (__int64)v6);
       DbgkpDereferenceErrorPort((HANDLE *)v6);
     }
   }

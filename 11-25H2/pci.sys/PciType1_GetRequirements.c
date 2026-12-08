@@ -69,7 +69,7 @@ __int64 __fastcall PciType1_GetRequirements(__int64 a1, __int64 a2)
     {
       v7 = *((_DWORD *)&v19[1] + i);
     }
-    result = PciRequirementFromBar(*((_DWORD *)&v19[1] + v5), v7, a2 + 32LL * v5, &v21);
+    result = PciRequirementFromBar(*((_DWORD *)&v19[1] + v5), v7, (_IO_RESOURCE_DESCRIPTOR *)(a2 + 32LL * v5), &v21);
     if ( (int)result < 0 )
     {
       return result;

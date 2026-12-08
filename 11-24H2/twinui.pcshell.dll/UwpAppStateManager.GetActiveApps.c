@@ -19,7 +19,7 @@
 _QWORD *__fastcall UwpAppStateManager::GetActiveApps(__int64 a1, _QWORD *a2)
 {
   _QWORD *v4; // rbx
-  __int64 v5; // rbx
+  _RTL_CRITICAL_SECTION *v5; // rbx
   _QWORD *v6; // rax
   __int64 v7; // rdx
   __int64 v8; // rcx
@@ -41,11 +41,14 @@ _QWORD *__fastcall UwpAppStateManager::GetActiveApps(__int64 a1, _QWORD *a2)
     {
       if ( UwpAppEngagementPackageInfo::IsAppActive((UwpAppEngagementPackageInfo *)v4[8]) )
       {
-        v5 = v4[8];
+        v5 = (_RTL_CRITICAL_SECTION *)v4[8];
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_61731871>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61731871>::GetImpl'::`2'::impl);
         if ( *((_QWORD *)&v11 + 1) == v12 )
         {
-          std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(&v11, *((_QWORD **)&v11 + 1), v5);
+          std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(
+            &v11,
+            *((_QWORD **)&v11 + 1),
+            (__int64)v5);
         }
         else
         {
@@ -69,7 +72,7 @@ _QWORD *__fastcall UwpAppStateManager::GetActiveApps(__int64 a1, _QWORD *a2)
       }
       else
       {
-        std::wstring::wstring(*((__int64 *)&v11 + 1), v6[8]);
+        std::wstring::wstring(*((__int64 *)&v11 + 1), (_RTL_CRITICAL_SECTION *)v6[8]);
         *((_QWORD *)&v11 + 1) += 32LL;
       }
       std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v14);

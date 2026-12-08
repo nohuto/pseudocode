@@ -72,7 +72,7 @@ void __fastcall Ipv6pHandleRouterAdvertisement(__int64 a1, _QWORD *a2)
   int v33; // ebx
   ULONG v34; // ebx
   int v35; // r15d
-  PVOID v37; // rax
+  char *v37; // rax
   __int16 v38; // di
   unsigned __int8 v39; // bl
   __int16 v40; // dx
@@ -495,7 +495,7 @@ LABEL_164:
           {
             v32 = v44;
           }
-          CopyPrefix((__int64)&si128, (char *)v41 + 8, v41[2], 0x10u);
+          CopyPrefix((__int64)&si128, (IN6_ADDR *)(v41 + 8), v41[2], 0x10u);
           v67 = v44;
           v31 = v73;
           IppUpdateAutoConfiguredRoute(v9, (__int64)v73, (__int64)v23, (__int64)&si128, v42, v67, v35);
@@ -527,7 +527,7 @@ LABEL_164:
           {
             goto LABEL_161;
           }
-          v37 = NdisGetDataBuffer(v5, 0x10u, &v85, 1u, 0);
+          v37 = (char *)NdisGetDataBuffer(v5, 0x10u, &v85, 1u, 0);
           v38 = __ROR2__(*((_WORD *)v37 + 1), 8);
           if ( (v38 & 7) != 0 )
           {
@@ -560,7 +560,7 @@ LABEL_161:
           {
             v39 = 96;
           }
-          CopyPrefix((__int64)&si128, (char *)v37 + 4, v39, 0x10u);
+          CopyPrefix((__int64)&si128, (IN6_ADDR *)(v37 + 4), v39, 0x10u);
           v40 = v38;
           v31 = v73;
           Ipv6pUpdatePref64(v9, (__int64)v73, (__int64)&si128, v39, v40 & 0xFFF8, v77, (_BYTE *)v72 + 1);

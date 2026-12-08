@@ -30,6 +30,8 @@ Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *__fastcall
   *v4 = &Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs::`vftable'{for `IWeakReferenceSource'};
   *((_QWORD *)this + 2) = &Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
   *((_QWORD *)this + 8) = 0LL;
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 8, (__int64)a2);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)this + 8,
+    (struct IAudioProcessingObject *)a2);
   return this;
 }

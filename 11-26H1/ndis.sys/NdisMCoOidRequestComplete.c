@@ -55,7 +55,7 @@ void __stdcall NdisMCoOidRequestComplete(
           Request,
           Status);
       }
-      ndisMDereferenceOpenUnlocked(v6, 6u);
+      ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)v6, 6u);
     }
   }
   else if ( (v4 & 8) != 0 )

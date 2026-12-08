@@ -47,12 +47,12 @@ __int64 __fastcall TouchKeyboardExperienceManager::HideInputView(TouchKeyboardEx
   RECT v15; // xmm0
   unsigned int v16; // ebx
   int v17; // eax
-  char v18; // al
+  __int64 v18; // rax
   __int64 v19; // rdi
   __int64 (__fastcall *v20)(__int64, __int64 *); // rbx
   __int64 v21; // rdx
   int v22; // eax
-  char v23; // al
+  __int64 v23; // rax
   __int64 v24; // r8
   bool IsAppDefaultView; // al
   __int64 v26; // rcx
@@ -113,9 +113,9 @@ LABEL_11:
       goto LABEL_3;
     }
     TouchKeyboardExperienceManager::SetViewInfoCloakAndReportVisibilityChanged(this, v9, 1u);
-    v23 = *((_BYTE *)this + 929);
+    v23 = *((unsigned __int8 *)this + 929);
     *((_BYTE *)this + 929) = 0;
-    if ( v23 )
+    if ( (_BYTE)v23 )
     {
       v32 = 1;
       v33[0] = 0;
@@ -163,12 +163,12 @@ LABEL_11:
           (const char *)(unsigned int)v17);
       }
     }
-    v18 = *((_BYTE *)this + 928);
+    v18 = *((unsigned __int8 *)this + 928);
     *((_BYTE *)this + 928) = 0;
-    if ( v18 )
+    if ( (_BYTE)v18 )
     {
       v38 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 103, &v38);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 103, &v38);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v38);
       v30 = 1;
       v31 = 1;

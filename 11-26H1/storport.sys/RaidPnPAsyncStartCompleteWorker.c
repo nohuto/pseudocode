@@ -15,7 +15,7 @@
 void __fastcall RaidPnPAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO_WORKITEM *Context)
 {
   void *DeviceExtension; // rsi
-  __int64 v4; // rdi
+  PIO_WORKITEM v4; // rdi
   signed int started; // ebp
   int v6; // ebx
   bool v7; // zf
@@ -46,9 +46,9 @@ void __fastcall RaidPnPAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
   GUID Guid; // [rsp+68h] [rbp-50h] BYREF
 
   DeviceExtension = DeviceObject->DeviceExtension;
-  v4 = (__int64)Context[1];
+  v4 = Context[1];
   RaidAcquireAdapterRemoveLock((__int64)DeviceExtension);
-  started = RaidAdapterStartDevice((char *)DeviceExtension, v4);
+  started = RaidAdapterStartDevice((char *)DeviceExtension, (__int64)v4);
   ExReleaseRundownProtectionCacheAware(*((PEX_RUNDOWN_REF_CACHE_AWARE *)DeviceExtension + 42));
   v6 = 0;
   if ( started < 0 )
@@ -58,15 +58,15 @@ void __fastcall RaidPnPAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
   IoUninitializeWorkItem(*Context);
   ExFreePoolWithTag(Context, 'IWaR');
   v7 = StorEtwLoggingEnabled == 0;
-  *(_BYTE *)(v4 + 141) = -84;
-  *(_DWORD *)(v4 + 48) = started;
+  *((_BYTE *)v4 + 141) = -84;
+  *((_DWORD *)v4 + 12) = started;
   if ( v7 )
   {
     goto LABEL_69;
   }
   Guid = 0LL;
   IoGetActivityIdIrp((PIRP)v4, &Guid);
-  v9 = *(_QWORD *)(v4 + 184);
+  v9 = *((_QWORD *)v4 + 23);
   if ( *(_BYTE *)v9 == 14 )
   {
     if ( (byte_1401784B2 & 8) == 0 )
@@ -86,12 +86,12 @@ void __fastcall RaidPnPAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
     {
       if ( (byte_1401784B2 & 0x40) != 0 )
       {
-        v10 = *(int **)(v4 + 56);
+        v10 = (int *)*((_QWORD *)v4 + 7);
         if ( v10 )
         {
           v6 = *v10;
         }
-        McTemplateK0pqd_EtwWriteTransfer(v8, v9, &Guid, v4, v6, *(_DWORD *)(v4 + 48));
+        McTemplateK0pqd_EtwWriteTransfer(v8, v9, &Guid, v4, v6, *((_DWORD *)v4 + 12));
       }
       goto LABEL_69;
     }
@@ -101,7 +101,7 @@ void __fastcall RaidPnPAsyncStartCompleteWorker(PDEVICE_OBJECT DeviceObject, PIO
     }
     v11 = &EventPnpRequestComplete;
 LABEL_68:
-    McTemplateK0pd_EtwWriteTransfer(v8, v11, &Guid, v4, *(_DWORD *)(v4 + 48));
+    McTemplateK0pd_EtwWriteTransfer(v8, v11, &Guid, v4, *((_DWORD *)v4 + 12));
     goto LABEL_69;
   }
   if ( byte_1401784B1 >= 0 )
@@ -194,7 +194,7 @@ LABEL_62:
         v17 = 0;
         v16 = 0;
       }
-      McTemplateK0pduuuuup_EtwWriteTransfer(v8, v12, &Guid, v4, *(_DWORD *)(v4 + 48), v26, v13, v16, v17, v18, v4);
+      McTemplateK0pduuuuup_EtwWriteTransfer(v8, v12, &Guid, v4, *((_DWORD *)v4 + 12), v26, v13, v16, v17, v18, v4);
     }
     goto LABEL_69;
   }

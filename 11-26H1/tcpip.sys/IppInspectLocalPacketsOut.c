@@ -168,7 +168,7 @@ LABEL_34:
   }
   if ( !IPsecIsOutPktGoingToBeFragmented(a14, a10, a11) )
   {
-    v19 = IpSecOutboundPktTunnelProcessingCommon(a1, v37, a14, 0);
+    v19 = IpSecOutboundPktTunnelProcessingCommon(a1, v37, (NET_BUFFER_LIST *)a14, 0);
   }
 LABEL_12:
   if ( a14 )

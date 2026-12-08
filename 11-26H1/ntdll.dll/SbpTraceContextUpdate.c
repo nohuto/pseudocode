@@ -39,5 +39,5 @@ __int64 __fastcall SbpTraceContextUpdate(__int64 a1, __int64 a2, __int16 a3, uns
     v14 = v6;
     v15 = 0;
   }
-  return EtwpEventWriteFull(a1, (__int64)&AeSbContextUpdateEvent, 0LL, 0, 0, 0LL, 0LL, v9, (__int64)v12);
+  return EtwpEventWriteFull(a1, &AeSbContextUpdateEvent, 0LL, 0, 0, 0LL, 0LL, v9, (__int64)v12);
 }

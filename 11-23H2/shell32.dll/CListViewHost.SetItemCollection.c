@@ -145,7 +145,7 @@ __int64 __fastcall CListViewHost::SetItemCollection(CListViewHost *this, IUnknow
       }
     }
     v4 = WrapSinkAndAdviseCollection(
-           (__int64)a2,
+           a2,
            (struct ICollectionEventSink *)(((unsigned __int64)this + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v5 >> 64)),
            *((HWND *)this + 97),
            (_DWORD *)this + 214);

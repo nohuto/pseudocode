@@ -71,8 +71,7 @@ __int64 __fastcall VfAvlCleanupLockContext(__int64 a1, __int64 a2)
       v4 = *(unsigned __int8 *)(a1 + 8);
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = *(_BYTE *)(a1 + 8);
-        result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), *(_BYTE *)(a1 + 8));
       }
       __writecr8(v4);
       *(_BYTE *)(a1 + 12) &= ~1u;

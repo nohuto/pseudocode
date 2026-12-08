@@ -16,8 +16,8 @@ void __fastcall CAccessible::~CAccessible(CAccessible *this)
   *(_QWORD *)this = &CAccessible::`vftable'{for `IAccessible'};
   *((_QWORD *)this + 1) = &CAccessible::`vftable'{for `IEnumVARIANT'};
   *((_QWORD *)this + 2) = &CAccessible::`vftable'{for `IOleWindow'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
   if ( ((*((_DWORD *)this + 32) >> 1) & 7) == 1 )
   {
     v4 = (HWND)*((_QWORD *)this + 6);
@@ -36,10 +36,10 @@ void __fastcall CAccessible::~CAccessible(CAccessible *this)
       {
         return;
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 9);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 9);
     v2 = *((_QWORD *)this + 11);
     *((_QWORD *)this + 11) = 0LL;
     if ( v2 )

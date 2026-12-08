@@ -28,26 +28,26 @@ __int64 __fastcall CWindowBorder::CreateBorderStructure(CWindowBorder *this)
   int SharedVisualHandle; // eax
   unsigned int v3; // ebx
   LONG v4; // ecx
-  __int64 (__fastcall ***v5)(_QWORD, GUID *, __int64 *); // r14
-  __int64 (__fastcall *v6)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall ***v5)(_QWORD, GUID *, RTL_SRWLOCK *); // r14
+  __int64 (__fastcall *v6)(_QWORD, GUID *, RTL_SRWLOCK *); // rbx
   int v7; // eax
-  __int64 v8; // rbx
-  __int64 (__fastcall *v9)(__int64, HANDLE, GUID *, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)); // rdi
-  __int64 (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rbx
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v9)(PVOID, HANDLE, GUID *, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)); // rdi
+  __int64 (__fastcall *v10)(_QWORD, GUID *, RTL_SRWLOCK *); // rbx
   int v11; // eax
-  __int64 v12; // rbx
-  __int64 (__fastcall *v13)(__int64, struct Windows::UI::Composition::ISpriteVisual **); // rdi
+  PVOID v12; // rbx
+  __int64 (__fastcall *v13)(PVOID, struct Windows::UI::Composition::ISpriteVisual **); // rdi
   struct Windows::UI::Composition::ISpriteVisual *v14; // rbx
-  __int64 (__fastcall *v15)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v15)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, RTL_SRWLOCK *); // rdi
   int v16; // eax
   struct Windows::UI::Composition::ISpriteVisual *v17; // rbx
-  __int64 (__fastcall *v18)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v18)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, RTL_SRWLOCK *); // rdi
   int v19; // eax
   struct Windows::UI::Composition::ISpriteVisual *v20; // rbx
-  __int64 (__fastcall *v21)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v21)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, RTL_SRWLOCK *); // rdi
   int v22; // eax
   __int64 (__fastcall ***v23)(_QWORD, _QWORD, _QWORD); // rbx
-  __int64 (__fastcall *v24)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v24)(_QWORD, GUID *, RTL_SRWLOCK *); // rdi
   int v25; // eax
   __int64 v26; // rbx
   int v27; // eax
@@ -71,21 +71,21 @@ __int64 __fastcall CWindowBorder::CreateBorderStructure(CWindowBorder *this)
   __int64 v46; // rcx
   __int64 v47; // r8
   int v48; // [rsp+20h] [rbp-59h]
-  __int64 v49; // [rsp+30h] [rbp-49h] BYREF
+  RTL_SRWLOCK v49; // [rsp+30h] [rbp-49h] BYREF
   struct CBaseGeometryProxy *v50; // [rsp+38h] [rbp-41h] BYREF
-  __int64 v51; // [rsp+40h] [rbp-39h] BYREF
-  __int64 v52; // [rsp+48h] [rbp-31h] BYREF
-  __int64 v53; // [rsp+50h] [rbp-29h] BYREF
+  RTL_SRWLOCK v51; // [rsp+40h] [rbp-39h] BYREF
+  RTL_SRWLOCK v52; // [rsp+48h] [rbp-31h] BYREF
+  RTL_SRWLOCK v53; // [rsp+50h] [rbp-29h] BYREF
   struct Windows::UI::Composition::ISpriteVisual *v54; // [rsp+58h] [rbp-21h] BYREF
   CVisual *v55; // [rsp+60h] [rbp-19h] BYREF
-  __int64 (__fastcall ***v56)(_QWORD, GUID *, __int64 *); // [rsp+68h] [rbp-11h] BYREF
+  __int64 (__fastcall ***v56)(_QWORD, GUID *, RTL_SRWLOCK *); // [rsp+68h] [rbp-11h] BYREF
   struct tagPOINT v57[2]; // [rsp+70h] [rbp-9h] BYREF
   __int128 v58; // [rsp+80h] [rbp+7h] BYREF
   char v59; // [rsp+90h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
   HANDLE hObject; // [rsp+E8h] [rbp+6Fh] BYREF
-  __int64 v62; // [rsp+F0h] [rbp+77h] BYREF
-  __int64 v63; // [rsp+F8h] [rbp+7Fh] BYREF
+  RTL_SRWLOCK v62; // [rsp+F0h] [rbp+77h] BYREF
+  RTL_SRWLOCK v63; // [rsp+F8h] [rbp+7Fh] BYREF
 
   v55 = 0LL;
   v56 = 0LL;
@@ -122,9 +122,10 @@ LABEL_27:
   (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(*(_QWORD *)(*((_QWORD *)v55 + 2) + 16LL) + 16LL) + 304LL))(
     *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v55 + 2) + 16LL) + 16LL),
     *(unsigned int *)(*(_QWORD *)(*((_QWORD *)v55 + 2) + 16LL) + 24LL));
-  v5 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6)
-                                                             + 32LL);
-  v62 = 0LL;
+  v5 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance
+                                                                   + 6)
+                                                                 + 32LL);
+  v62.Ptr = 0LL;
   v6 = **v5;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v62);
   v7 = v6(v5, &GUID_d14b6158_c3fa_4bce_9c1f_b61d8665eab0, &v62);
@@ -135,18 +136,18 @@ LABEL_27:
   }
   else
   {
-    v8 = v62;
-    v9 = *(__int64 (__fastcall **)(__int64, HANDLE, GUID *, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)))(*(_QWORD *)v62 + 232LL);
+    Ptr = v62.Ptr;
+    v9 = *(__int64 (__fastcall **)(PVOID, HANDLE, GUID *, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)))(*(_QWORD *)v62.Ptr + 232LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v56);
     v7 = v9(
-           v8,
+           Ptr,
            hObject,
            &GUID_eacdd04c_117e_4e17_88f4_d1b12b0e3d89,
            (__int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD))&v56);
     v3 = v7;
     if ( v7 >= 0 )
     {
-      v63 = 0LL;
+      v63.Ptr = 0LL;
       v10 = **v5;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v63);
       v11 = v10(v5, &GUID_b403ca50_7f8c_4e83_985f_cc45060036d8, &v63);
@@ -157,16 +158,17 @@ LABEL_27:
       }
       else
       {
-        v12 = v63;
-        v13 = *(__int64 (__fastcall **)(__int64, struct Windows::UI::Composition::ISpriteVisual **))(*(_QWORD *)v63 + 176LL);
+        v12 = v63.Ptr;
+        v13 = *(__int64 (__fastcall **)(PVOID, struct Windows::UI::Composition::ISpriteVisual **))(*(_QWORD *)v63.Ptr
+                                                                                                 + 176LL);
         Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v54);
         v11 = v13(v12, &v54);
         v3 = v11;
         if ( v11 >= 0 )
         {
-          v49 = 0LL;
+          v49.Ptr = 0LL;
           v14 = v54;
-          v15 = **(__int64 (__fastcall ***)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, __int64 *))v54;
+          v15 = **(__int64 (__fastcall ***)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, RTL_SRWLOCK *))v54;
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v49);
           v16 = v15(v14, &GUID_3052b611_56c3_4c3e_8bf3_f6e1ad473f06, &v49);
           v3 = v16;
@@ -176,15 +178,15 @@ LABEL_27:
           }
           else
           {
-            v16 = (*(__int64 (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v49 + 88LL))(
-                    v49,
+            v16 = (*(__int64 (__fastcall **)(PVOID, unsigned __int64))(*(_QWORD *)v49.Ptr + 88LL))(
+                    v49.Ptr,
                     _mm_unpacklo_ps((__m128)LODWORD(FLOAT_1_0), (__m128)LODWORD(FLOAT_1_0)).m128_u64[0]);
             v3 = v16;
             if ( v16 >= 0 )
             {
-              v51 = 0LL;
+              v51.Ptr = 0LL;
               v17 = v54;
-              v18 = **(__int64 (__fastcall ***)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, __int64 *))v54;
+              v18 = **(__int64 (__fastcall ***)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, RTL_SRWLOCK *))v54;
               Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v51);
               v19 = v18(v17, &GUID_30be580d_f4b6_4ab7_80dd_3738cbac9f2c, &v51);
               v3 = v19;
@@ -194,13 +196,13 @@ LABEL_27:
               }
               else
               {
-                v19 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v51 + 56LL))(v51, 0LL);
+                v19 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v51.Ptr + 56LL))(v51.Ptr, 0LL);
                 v3 = v19;
                 if ( v19 >= 0 )
                 {
-                  v52 = 0LL;
+                  v52.Ptr = 0LL;
                   v20 = v54;
-                  v21 = **(__int64 (__fastcall ***)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, __int64 *))v54;
+                  v21 = **(__int64 (__fastcall ***)(struct Windows::UI::Composition::ISpriteVisual *, GUID *, RTL_SRWLOCK *))v54;
                   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v52);
                   v22 = v21(v20, &GUID_117e202d_a859_4c89_873b_c2aa566788e3, &v52);
                   v3 = v22;
@@ -215,7 +217,7 @@ LABEL_46:
                     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v52);
                     goto LABEL_47;
                   }
-                  v53 = 0LL;
+                  v53.Ptr = 0LL;
                   v23 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v56;
                   v24 = **v56;
                   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v53);
@@ -227,7 +229,7 @@ LABEL_46:
                   }
                   else
                   {
-                    v25 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v53 + 56LL))(v53, v52);
+                    v25 = (*(__int64 (__fastcall **)(PVOID, PVOID))(*(_QWORD *)v53.Ptr + 56LL))(v53.Ptr, v52.Ptr);
                     v3 = v25;
                     if ( v25 >= 0 )
                     {

@@ -70,7 +70,7 @@ __int64 __fastcall CResultsFolder::AddIDList(CResultsFolder *this, LPCITEMIDLIST
   }
   ILFree(*((LPITEMIDLIST *)this + 26));
   *((_QWORD *)this + 26) = 0LL;
-  SafeRelease<IViewSettings>((__int64 *)this + 28);
+  SafeRelease<IViewSettings>((IUnknown *)this + 28);
   ppv = 0LL;
   ppidlLast = 0LL;
   v14 = SHBindToParent(pidl, &GUID_000214e6_0000_0000_c000_000000000046, &ppv, &ppidlLast);

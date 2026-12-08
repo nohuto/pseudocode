@@ -36,7 +36,7 @@ void __fastcall ndisMRestoreOpenHandlers(struct _NDIS_MINIPORT_BLOCK *a1, unsign
     HighestFilter = a1->HighestFilter;
     if ( HighestFilter && !HighestFilter->XState )
     {
-      HighestFilter->FilterIndicateReceiveNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisFilterIndicateReceiveNetBufferLists;
+      HighestFilter->FilterIndicateReceiveNetBufferListsHandler = ndisFilterIndicateReceiveNetBufferLists;
     }
     OpenQueue = a1->OpenQueue;
     a1->SendPathType = a1->SavedSendPathType;

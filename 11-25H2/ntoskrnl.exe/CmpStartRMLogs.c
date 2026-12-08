@@ -14,7 +14,7 @@ __int64 __fastcall CmpStartRMLogs(__int64 a1)
 {
   int v1; // eax
   unsigned int v2; // ebx
-  bool v5; // bp
+  _BOOL8 v5; // rbp
   __int64 v6; // rsi
   int started; // eax
   UUID Uuid; // [rsp+20h] [rbp-28h] BYREF

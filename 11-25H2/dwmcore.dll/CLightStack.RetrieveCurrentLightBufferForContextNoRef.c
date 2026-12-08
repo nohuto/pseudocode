@@ -130,7 +130,7 @@ LABEL_24:
       {
         v24 = -2147024362;
         v25 = 181;
-LABEL_59:
+LABEL_58:
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v24, v25, 0LL);
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v24, 0x11Au, 0LL);
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v24, 0x8Bu, 0LL);
@@ -143,7 +143,7 @@ LABEL_59:
         if ( v24 < 0 )
         {
           v25 = 192;
-          goto LABEL_59;
+          goto LABEL_58;
         }
         goto LABEL_24;
       }
@@ -188,7 +188,7 @@ LABEL_32:
       if ( v23 < 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v23, 0xA0u, 0LL);
-LABEL_55:
+LABEL_54:
         DynArrayImpl<0>::~DynArrayImpl<0>((__int64)v34);
         DynArrayImpl<0>::~DynArrayImpl<0>((__int64)Buf2);
         return (unsigned int)v23;
@@ -197,7 +197,7 @@ LABEL_55:
       if ( v23 < 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v23, 0xA2u, 0LL);
-        goto LABEL_55;
+        goto LABEL_54;
       }
       v10 = HIDWORD(v32);
       v22 = (unsigned int)(v22 + 1);

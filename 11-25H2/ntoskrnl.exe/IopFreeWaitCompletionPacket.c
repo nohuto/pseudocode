@@ -44,7 +44,7 @@ void __fastcall IopFreeWaitCompletionPacket(ULONG_PTR BugCheckParameter2, ULONG_
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 96), 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(BugCheckParameter2 + 96));
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(BugCheckParameter2 + 96));
     }
   }
   else

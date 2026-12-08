@@ -87,13 +87,5 @@ NTSTATUS __stdcall IoGetDevicePropertyData(
 LABEL_5:
     KeBugCheckEx(0xCAu, 2uLL, (ULONG_PTR)Pdo, 0LL, 0LL);
   }
-  return PnpGetDevicePropertyData(
-           (__int64)Pdo,
-           (__int64)PropertyKey,
-           Lcid,
-           *(__int64 *)&Flags,
-           Size,
-           Data,
-           RequiredSize,
-           Type);
+  return PnpGetDevicePropertyData(Pdo, PropertyKey, Lcid, *(__int64 *)&Flags, Size, Data, RequiredSize, Type);
 }

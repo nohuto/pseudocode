@@ -21,9 +21,9 @@ unsigned __int64 __fastcall detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,
   unsigned __int64 v7; // rdi
   LPVOID v8; // rbx
   __int64 v9; // r8
-  _QWORD *v10; // rdx
+  void *v10; // rdx
   _QWORD *v11; // rcx
-  _QWORD *v12; // rdx
+  __int64 v12; // rdx
   __int128 v13; // [rsp+20h] [rbp-48h] BYREF
   __int64 v14; // [rsp+30h] [rbp-38h]
   __int128 v15; // [rsp+40h] [rbp-28h] BYREF
@@ -48,7 +48,7 @@ unsigned __int64 __fastcall detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,
     v8 = operator new[](saturated_mul(v7, 0xCuLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v13, (__int64)v8, v6);
     v9 = a1[1];
-    v10 = (_QWORD *)*a1;
+    v10 = (void *)*a1;
     v15 = v13;
     v16 = v14;
     std::uninitialized_move<std::move_iterator<CoordMap::RampPair *>,stdext::checked_array_iterator<CoordMap::RampPair *>>(
@@ -63,10 +63,10 @@ unsigned __int64 __fastcall detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,
       v11 = 0LL;
     }
     operator delete(v11);
-    v12 = (_QWORD *)*a1;
+    v12 = *a1;
     result = 3 * v7;
     a1[1] = *a1 + 12 * v6;
-    a1[2] = (char *)v12 + 12 * v7;
+    a1[2] = v12 + 12 * v7;
   }
   return result;
 }

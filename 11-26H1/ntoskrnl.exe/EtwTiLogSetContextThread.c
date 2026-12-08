@@ -13,10 +13,10 @@
  *     EtwpTiVadQueryEventWrite
  */
 
-void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4)
+void __fastcall EtwTiLogSetContextThread(char a1, PETHREAD a2, __int64 a3, int a4)
 {
-  _KPROCESS *v7; // r14
-  _KPROCESS *Process; // rbx
+  _KPROCESS *Process; // r14
+  _KPROCESS *v8; // rbx
   const EVENT_DESCRIPTOR *EventDescriptor; // rdi
   int v10; // eax
   int v11; // eax
@@ -51,9 +51,9 @@ void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4
   v31 = 0;
   if ( EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0xC000uLL) )
   {
-    v7 = *(_KPROCESS **)(a2 + 544);
-    Process = KeGetCurrentThread()->ApcState.Process;
-    if ( Process != v7 )
+    Process = a2->Process;
+    v8 = KeGetCurrentThread()->ApcState.Process;
+    if ( v8 != Process )
     {
       EventDescriptor = (const EVENT_DESCRIPTOR *)THREATINT_SETTHREADCONTEXT_REMOTE_KERNEL_CALLER;
       if ( a1 )
@@ -62,10 +62,10 @@ void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4
       }
       if ( EtwEventEnabled(EtwThreatIntProvRegHandle, EventDescriptor) )
       {
-        v10 = EtwpTiFillProcessIdentity(v35, (__int64)Process, &v32);
+        v10 = EtwpTiFillProcessIdentity(v35, (__int64)v8, &v32);
         v11 = EtwpTiFillThreadIdentity(&v35[4 * v10], (__int64)KeGetCurrentThread());
-        v13 = EtwpTiFillProcessIdentity(&v35[4 * (v11 + v12)], (__int64)v7, &v33);
-        v15 = EtwpTiFillThreadIdentity(&v35[4 * (v13 + v14)], a2);
+        v13 = EtwpTiFillProcessIdentity(&v35[4 * (v11 + v12)], (__int64)Process, &v33);
+        v15 = EtwpTiFillThreadIdentity(&v35[4 * (v13 + v14)], (__int64)a2);
         v17 = v15 + v16;
         v18 = v15 + v16 + 1;
         v19 = EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0x4000000uLL);
@@ -112,7 +112,7 @@ void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4
           while ( v29 );
         }
         v28 = (v21 & 1) != 0 && EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0x8000000uLL);
-        EtwpTiVadQueryEventWrite((__int64)v35, 0x26u, v27 + 1, v7, v34, 1u, EventDescriptor, v28);
+        EtwpTiVadQueryEventWrite((__int64)v35, 0x26u, v27 + 1, Process, v34, 1u, EventDescriptor, v28);
       }
     }
   }

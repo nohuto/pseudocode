@@ -35,64 +35,69 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   _QWORD *v10; // rax
   __int64 v11; // r8
   __int64 *v12; // rax
-  __int64 v13; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v14[2]; // [rsp+28h] [rbp-28h] BYREF
-  __int64 v15[3]; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v16; // [rsp+88h] [rbp+38h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+20h] [rbp-30h] BYREF
+  __int64 v14[3]; // [rsp+38h] [rbp-18h] BYREF
+  __int64 v15; // [rsp+88h] [rbp+38h] BYREF
 
   v4 = (char *)this - 24;
-  v13 = 0LL;
+  v13.Ptr = 0LL;
   v5 = 0LL;
   if ( this != (winrt::Windows::Internal::Shell::implementation::DashboardManager *)24 )
   {
-    v13 = (__int64)this - 24;
+    v13.Ptr = (ULONGLONG)this - 24;
     Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v13);
     v5 = v4;
   }
-  LODWORD(v16) = 4;
+  LODWORD(v15) = 4;
   v6 = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v14,
-         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v16);
+         (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v13.Size,
+         (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v15);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
     (winrt::Windows::Internal::Shell::implementation::DashboardManager *)((char *)this + 136),
     v6);
-  winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>::~TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>((winrt::Windows::Foundation::IUnknown *)v14);
-  v7 = lambda_f85305330639c289329e0f73b8204bb6_::_lambda_f85305330639c289329e0f73b8204bb6_(v14, (__int64)v4, &v13);
+  winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>::~TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>((winrt::Windows::Foundation::IUnknown *)&v13.Size);
+  v7 = lambda_f85305330639c289329e0f73b8204bb6_::_lambda_f85305330639c289329e0f73b8204bb6_(
+         &v13.Size,
+         (__int64)v4,
+         (__int64 *)&v13);
   winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs___lambda_f85305330639c289329e0f73b8204bb6___(
-    &v16,
+    &v15,
     v7);
   v9 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::ShowRequested(
          (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 17,
-         v15,
+         v14,
          v8,
-         &v16);
+         &v15);
   __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 18,
     v9);
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ(v15);
-  if ( v16 )
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)v14);
+  if ( v15 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v16);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v15);
   }
-  v10 = lambda_f85305330639c289329e0f73b8204bb6_::_lambda_f85305330639c289329e0f73b8204bb6_(v15, (__int64)v4, &v13);
+  v10 = lambda_f85305330639c289329e0f73b8204bb6_::_lambda_f85305330639c289329e0f73b8204bb6_(
+          v14,
+          (__int64)v4,
+          (__int64 *)&v13);
   winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs___lambda_ebfd61724a99f36265eb6d83e59863e8___(
-    &v16,
+    &v15,
     v10);
   v12 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::DismissRequested(
           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 17,
-          v14,
+          (__int64 *)&v13.Size,
           v11,
-          &v16);
+          &v15);
   __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 20,
     v12);
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v14);
-  if ( v16 )
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((__int64 *)&v13.Size);
+  if ( v15 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v16);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v15);
   }
   if ( v5 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
   }
 }

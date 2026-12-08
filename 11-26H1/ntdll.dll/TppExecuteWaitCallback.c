@@ -63,7 +63,7 @@ int __fastcall TppExecuteWaitCallback(_TP_CALLBACK_INSTANCE *a1, __int64 a2, uns
   if ( !v6 )
   {
 LABEL_3:
-    TppCleanupGroupMemberCallbackProlog((__int64)a1, a2);
+    TppCleanupGroupMemberCallbackProlog(a1, a2);
 LABEL_4:
     v7 = (_BYTE *)(&SharedUserData + 902);
     SharedData = NtCurrentPeb()->SharedData;

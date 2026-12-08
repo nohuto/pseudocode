@@ -37,8 +37,8 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
   float dx; // xmm10_4
   float dy; // xmm11_4
   unsigned __int64 v17; // rdi
-  float v18; // xmm1_4
-  float v19; // xmm2_4
+  float x; // xmm1_4
+  float y; // xmm2_4
   __int64 v20; // rdx
   unsigned __int64 v21; // xmm1_8
   int v22; // eax
@@ -78,11 +78,11 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
   __int128 v56; // xmm0
   _BYTE *v57; // rdx
   unsigned __int64 v58; // rdi
-  _BYTE *v59; // rdx
-  __int64 v60; // xmm0_8
-  _BYTE *v61; // rdx
+  struct D2D_POINT_2F *v59; // rdx
+  struct D2D_POINT_2F v60; // xmm0_8
+  struct D2D_POINT_2F *v61; // rdx
   unsigned __int64 v62; // rsi
-  _BYTE *v63; // rdx
+  struct D2D_POINT_2F *v63; // rdx
   _BYTE *v64; // rdx
   __int64 v65; // rax
   float v66; // xmm7_4
@@ -95,7 +95,7 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
   signed __int32 v73; // [rsp+48h] [rbp-69h]
   __int128 v74; // [rsp+50h] [rbp-61h] BYREF
   struct D2D_MATRIX_3X2_F v75; // [rsp+60h] [rbp-51h] BYREF
-  __int64 v77; // [rsp+130h] [rbp+7Fh] BYREF
+  struct D2D_POINT_2F v77; // [rsp+130h] [rbp+7Fh] BYREF
 
   v5 = a2;
   v6 = CParticleEmitterVisual::EnsureSpawner(this);
@@ -124,37 +124,37 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
     }
     else
     {
-      dy = *(float *)&v77;
-      dx = *(float *)&v77;
-      m22 = *(float *)&v77;
-      m21 = *(float *)&v77;
-      m12 = *(float *)&v77;
-      m11 = *(float *)&v77;
+      dy = v77.x;
+      dx = v77.x;
+      m22 = v77.x;
+      m21 = v77.x;
+      m12 = v77.x;
+      m11 = v77.x;
     }
     if ( (int)v5 > 0 )
     {
       v17 = v5;
       do
       {
-        (***((void (__fastcall ****)(_QWORD, __int64 *, char *))this + 800))(
+        (***((void (__fastcall ****)(_QWORD, struct D2D_POINT_2F *, char *))this + 800))(
           *((_QWORD *)this + 800),
           &v77,
           (char *)this + 1388);
         if ( *((_QWORD *)this + 103) )
         {
-          v18 = (float)((float)(m21 * *((float *)&v77 + 1)) + (float)(m11 * *(float *)&v77)) + dx;
-          v19 = (float)((float)(m22 * *((float *)&v77 + 1)) + (float)(m12 * *(float *)&v77)) + dy;
-          *(float *)&v77 = v18;
-          *((float *)&v77 + 1) = v19;
+          x = (float)((float)(m21 * v77.y) + (float)(m11 * v77.x)) + dx;
+          y = (float)((float)(m22 * v77.y) + (float)(m12 * v77.x)) + dy;
+          v77.x = x;
+          v77.y = y;
         }
         else
         {
-          v19 = *((float *)&v77 + 1);
-          LODWORD(v18) = v77;
+          y = v77.y;
+          x = v77.x;
         }
         v72 = 0;
         v20 = *((_QWORD *)this + 110);
-        v71 = __PAIR64__(LODWORD(v19), LODWORD(v18));
+        v71 = __PAIR64__(LODWORD(y), LODWORD(x));
         if ( v20 == *((_QWORD *)this + 111) )
         {
           std::vector<Windows::Foundation::Numerics::float3>::_Emplace_reallocate<Windows::Foundation::Numerics::float3 const &>(
@@ -192,7 +192,7 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
       v24 = v5;
       do
       {
-        CParticleGenerator::GetRandomOrientation(*((_QWORD *)this + 104), (__int64)&v75, (unsigned int *)this + 347);
+        CParticleGenerator::GetRandomOrientation(*((_QWORD *)this + 104), &v75, (unsigned int *)this + 347);
         v25 = (_BYTE *)*((_QWORD *)this + 113);
         if ( v25 == *((_BYTE **)this + 114) )
         {
@@ -234,11 +234,11 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         v31 = std::generate_canonical<float,-1,std::mersenne_twister_engine<unsigned int,32,624,397,31,2567483615,11,4294967295,7,2636928640,15,4022730752,18,1812433253>>((unsigned int *)this + 347);
         v32 = (float *)*((_QWORD *)this + 122);
         v33 = (float)(v31 * (float)(v30 - v29)) + v29;
-        *(float *)&v77 = v33;
+        v77.x = v33;
         if ( v32 == *((float **)this + 123) )
         {
           std::vector<float>::_Emplace_reallocate<float const &>((_QWORD *)this + 121, v32, &v77);
-          v33 = *(float *)&v77;
+          v33 = v77.x;
         }
         else
         {
@@ -249,7 +249,7 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         if ( v34 == *((float **)this + 147) )
         {
           std::vector<float>::_Emplace_reallocate<float const &>((_QWORD *)this + 145, v34, &v77);
-          v33 = *(float *)&v77;
+          v33 = v77.x;
         }
         else
         {
@@ -319,11 +319,11 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         v46 = std::generate_canonical<float,-1,std::mersenne_twister_engine<unsigned int,32,624,397,31,2567483615,11,4294967295,7,2636928640,15,4022730752,18,1812433253>>((unsigned int *)this + 347);
         v47 = (float *)*((_QWORD *)this + 155);
         v48 = (float)(v46 * (float)(v45 - v44)) + v44;
-        *(float *)&v77 = v48;
+        v77.x = v48;
         if ( v47 == *((float **)this + 156) )
         {
           std::vector<float>::_Emplace_reallocate<float const &>((_QWORD *)this + 154, v47, &v77);
-          v48 = *(float *)&v77;
+          v48 = v77.x;
         }
         else
         {
@@ -390,8 +390,8 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
       do
       {
         CParticleGenerator::GetRandomSize(*((_QWORD *)this + 104), (float *)&v77, (unsigned int *)this + 347);
-        v59 = (_BYTE *)*((_QWORD *)this + 128);
-        if ( v59 == *((_BYTE **)this + 129) )
+        v59 = (struct D2D_POINT_2F *)*((_QWORD *)this + 128);
+        if ( v59 == *((struct D2D_POINT_2F **)this + 129) )
         {
           std::vector<Windows::Foundation::Numerics::float2>::_Emplace_reallocate<Windows::Foundation::Numerics::float2 const &>(
             (_QWORD *)this + 127,
@@ -402,11 +402,11 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         else
         {
           v60 = v77;
-          *(_QWORD *)v59 = v77;
+          *v59 = v77;
           *((_QWORD *)this + 128) += 8LL;
         }
-        v61 = (_BYTE *)*((_QWORD *)this + 161);
-        if ( v61 == *((_BYTE **)this + 162) )
+        v61 = (struct D2D_POINT_2F *)*((_QWORD *)this + 161);
+        if ( v61 == *((struct D2D_POINT_2F **)this + 162) )
         {
           std::vector<Windows::Foundation::Numerics::float2>::_Emplace_reallocate<Windows::Foundation::Numerics::float2 const &>(
             (_QWORD *)this + 160,
@@ -415,7 +415,7 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         }
         else
         {
-          *(_QWORD *)v61 = v60;
+          *v61 = v60;
           *((_QWORD *)this + 161) += 8LL;
         }
         --v50;
@@ -424,9 +424,9 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
       v62 = v58;
       do
       {
-        v63 = (_BYTE *)*((_QWORD *)this + 131);
-        v77 = 0x3F8000003F800000LL;
-        if ( v63 == *((_BYTE **)this + 132) )
+        v63 = (struct D2D_POINT_2F *)*((_QWORD *)this + 131);
+        v77 = (struct D2D_POINT_2F)0x3F8000003F800000LL;
+        if ( v63 == *((struct D2D_POINT_2F **)this + 132) )
         {
           std::vector<Windows::Foundation::Numerics::float2>::_Emplace_reallocate<Windows::Foundation::Numerics::float2>(
             (_QWORD *)this + 130,
@@ -435,7 +435,7 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         }
         else
         {
-          *(_QWORD *)v63 = v77;
+          *v63 = v77;
           *((_QWORD *)this + 131) += 8LL;
         }
         v64 = (_BYTE *)*((_QWORD *)this + 164);
@@ -461,7 +461,7 @@ __int64 __fastcall CParticleEmitterVisual::SpawnParticles(
         v66 = *(float *)(v65 + 224);
         v67 = *(float *)(v65 + 228);
         v68 = std::generate_canonical<float,-1,std::mersenne_twister_engine<unsigned int,32,624,397,31,2567483615,11,4294967295,7,2636928640,15,4022730752,18,1812433253>>((unsigned int *)this + 347);
-        LODWORD(v77) = 0;
+        v77.x = 0.0;
         v69 = (_BYTE *)*((_QWORD *)this + 134);
         *(float *)&v71 = (float)(v68 * (float)(v67 - v66)) + v66;
         if ( v69 == *((_BYTE **)this + 135) )

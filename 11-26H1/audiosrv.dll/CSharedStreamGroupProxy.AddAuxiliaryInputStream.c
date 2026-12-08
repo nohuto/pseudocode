@@ -31,7 +31,7 @@ __int64 __fastcall CSharedStreamGroupProxy::AddAuxiliaryInputStream(
   __int64 v16; // r9
   __int64 v17; // [rsp+30h] [rbp-38h] BYREF
   void **v18; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v19; // [rsp+40h] [rbp-28h] BYREF
+  IMMDevice v19; // [rsp+40h] [rbp-28h] BYREF
   char v20; // [rsp+48h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v22; // [rsp+70h] [rbp+8h] BYREF
@@ -55,7 +55,7 @@ LABEL_4:
     goto LABEL_3;
   }
   v18 = (void **)(this + 1752);
-  v19 = 0LL;
+  v19.lpVtbl = 0LL;
   v20 = 1;
   v10 = _AllocString<CTCoAllocPolicy>(this, (__int64)a2, a5, &v19);
   wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(&v18);

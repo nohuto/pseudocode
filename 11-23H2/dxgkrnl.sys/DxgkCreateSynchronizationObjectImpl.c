@@ -36,7 +36,7 @@
  */
 
 __int64 __fastcall DxgkCreateSynchronizationObjectImpl(
-        ULONG64 a1,
+        struct _D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *a1,
         unsigned int a2,
         __int64 a3,
         struct DXGADAPTER *a4,
@@ -58,11 +58,11 @@ __int64 __fastcall DxgkCreateSynchronizationObjectImpl(
   __int64 v20; // rcx
   __int64 v21; // rcx
   __int64 v22; // r8
-  _DWORD *v23; // rdx
+  _DWORD *p_hSyncObject; // rdx
   ULONG64 v24; // rcx
   __int64 v25; // r8
   bool v26; // zf
-  ULONG64 v27; // r13
+  ULONG64 p_Fence; // r13
   D3DDDI_SYNCHRONIZATIONOBJECT_TYPE Type; // ebx
   _OWORD *v29; // rax
   __int128 v30; // xmm0
@@ -115,7 +115,7 @@ __int64 __fastcall DxgkCreateSynchronizationObjectImpl(
     v47 = 2041;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2041);
+      McTemplateK0q_EtwWriteTransfer((__int64)a1, &EventProfilerEnter, a3, 2041);
     }
   }
   else
@@ -151,8 +151,8 @@ LABEL_131:
   v51.hSyncObject = *((_DWORD *)Current + 106) & 0x180;
   if ( v54 )
   {
-    v13 = (_D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *)a1;
-    if ( a1 >= MmUserProbeAddress )
+    v13 = a1;
+    if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
       v13 = (_D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *)MmUserProbeAddress;
     }
@@ -165,7 +165,7 @@ LABEL_131:
   }
   else
   {
-    v60 = *(_D3DKMT_CREATESYNCHRONIZATIONOBJECT2 *)a1;
+    v60 = *a1;
   }
   v60.hSyncObject = 0;
   if ( (v60.Info.Flags.Value & 0x7FFFFC00) != 0 )
@@ -331,30 +331,30 @@ LABEL_129:
     {
       if ( v54 )
       {
-        v23 = (_DWORD *)(a1 + 88);
+        p_hSyncObject = &a1->hSyncObject;
         v24 = MmUserProbeAddress;
-        if ( a1 + 88 >= MmUserProbeAddress )
+        if ( (unsigned __int64)&a1->hSyncObject >= MmUserProbeAddress )
         {
-          v23 = (_DWORD *)MmUserProbeAddress;
+          p_hSyncObject = (_DWORD *)MmUserProbeAddress;
         }
-        *v23 = v60.hSyncObject;
+        *p_hSyncObject = v60.hSyncObject;
         if ( (*(_BYTE *)&v60.Info.Flags.0 & 1) != 0 && ((*(_BYTE *)&v60.Info.Flags.0 & 2) == 0 || v51.hSyncObject) )
         {
-          v23 = (_DWORD *)(a1 + 80);
+          p_hSyncObject = &a1->Info.SharedHandle;
           v24 = MmUserProbeAddress;
-          if ( a1 + 80 >= MmUserProbeAddress )
+          if ( (unsigned __int64)&a1->Info.SharedHandle >= MmUserProbeAddress )
           {
-            v23 = (_DWORD *)MmUserProbeAddress;
+            p_hSyncObject = (_DWORD *)MmUserProbeAddress;
           }
-          *v23 = v60.Info.SharedHandle;
+          *p_hSyncObject = v60.Info.SharedHandle;
         }
-        v27 = a1 + 16;
+        p_Fence = (ULONG64)&a1->Info.Fence;
         Type = v60.Info.Type;
         if ( v60.Info.Type == D3DDDI_MONITORED_FENCE )
         {
           v24 = MmUserProbeAddress;
-          v29 = (_OWORD *)v27;
-          if ( v27 >= MmUserProbeAddress )
+          v29 = (_OWORD *)p_Fence;
+          if ( p_Fence >= MmUserProbeAddress )
           {
             v29 = (_OWORD *)MmUserProbeAddress;
           }
@@ -364,35 +364,35 @@ LABEL_129:
         if ( Type == D3DDDI_PERIODIC_MONITORED_FENCE )
         {
           v24 = MmUserProbeAddress;
-          if ( v27 >= MmUserProbeAddress )
+          if ( p_Fence >= MmUserProbeAddress )
           {
-            v27 = MmUserProbeAddress;
+            p_Fence = MmUserProbeAddress;
           }
-          *(_OWORD *)v27 = *(_OWORD *)&v60.Info.SynchronizationMutex.InitialState;
-          *(_OWORD *)(v27 + 16) = *(_OWORD *)&v60.Info.Reserved.Reserved[2];
-          *(_QWORD *)(v27 + 32) = v60.Info.Reserved.Reserved[4];
+          *(_OWORD *)p_Fence = *(_OWORD *)&v60.Info.SynchronizationMutex.InitialState;
+          *(_OWORD *)(p_Fence + 16) = *(_OWORD *)&v60.Info.Reserved.Reserved[2];
+          *(_QWORD *)(p_Fence + 32) = v60.Info.Reserved.Reserved[4];
         }
       }
       else
       {
-        *(_DWORD *)(a1 + 88) = v60.hSyncObject;
+        a1->hSyncObject = v60.hSyncObject;
         if ( (*(_BYTE *)&v60.Info.Flags.0 & 1) != 0 && ((*(_BYTE *)&v60.Info.Flags.0 & 2) == 0 || v51.hSyncObject) )
         {
-          *(_DWORD *)(a1 + 80) = v60.Info.SharedHandle;
+          a1->Info.SharedHandle = v60.Info.SharedHandle;
         }
         Type = v60.Info.Type;
         v30 = *(_OWORD *)&v60.Info.SynchronizationMutex.InitialState;
         v31 = *(_OWORD *)&v60.Info.Reserved.Reserved[2];
         if ( v60.Info.Type == D3DDDI_MONITORED_FENCE )
         {
-          *(_OWORD *)(a1 + 16) = *(_OWORD *)&v60.Info.SynchronizationMutex.InitialState;
-          *(_OWORD *)(a1 + 32) = v31;
+          *(_OWORD *)&a1->Info.SynchronizationMutex.InitialState = *(_OWORD *)&v60.Info.SynchronizationMutex.InitialState;
+          *(_OWORD *)&a1->Info.Reserved.Reserved[2] = v31;
         }
         if ( Type == D3DDDI_PERIODIC_MONITORED_FENCE )
         {
-          *(_OWORD *)(a1 + 16) = v30;
-          *(_OWORD *)(a1 + 32) = v31;
-          *(_QWORD *)(a1 + 48) = v60.Info.Reserved.Reserved[4];
+          *(_OWORD *)&a1->Info.SynchronizationMutex.InitialState = v30;
+          *(_OWORD *)&a1->Info.Reserved.Reserved[2] = v31;
+          a1->Info.Reserved.Reserved[4] = v60.Info.Reserved.Reserved[4];
         }
       }
       if ( bTracingEnabled )
@@ -412,7 +412,7 @@ LABEL_129:
       if ( Type == D3DDDI_PERIODIC_MONITORED_FENCE )
       {
         v55 = 0LL;
-        v33 = (struct _KTHREAD **)DXGPROCESS::GetCurrent(v24, (__int64)v23);
+        v33 = (struct _KTHREAD **)DXGPROCESS::GetCurrent(v24, (__int64)p_hSyncObject);
         DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)&v63, v60.Info.Semaphore.MaxCount, v33, &v55, 1);
         if ( v55 )
         {

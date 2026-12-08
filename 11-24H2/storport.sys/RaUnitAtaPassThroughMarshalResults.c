@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall RaUnitAtaPassThroughMarshalResults(__int64 a1, unsigned __int16 *a2, char a3, __int64 a4)
+__int64 __fastcall RaUnitAtaPassThroughMarshalResults(__int64 a1, unsigned __int16 *a2, char a3, _IO_STATUS_BLOCK *a4)
 {
   _BYTE *v4; // r11
   unsigned __int8 v5; // bl
@@ -221,7 +221,7 @@ LABEL_28:
   {
     result = *a2;
   }
-  *(_QWORD *)(a4 + 8) = result;
-  *(_DWORD *)a4 = 0;
+  a4->Information = result;
+  a4->Status = 0;
   return result;
 }

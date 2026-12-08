@@ -92,6 +92,6 @@ __int64 __fastcall NvmeControllerIoCompletionQueueCreate(__int64 a1, char a2)
     v5 = -1073741670;
   }
 LABEL_12:
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, ExtendedCommand);
   return (unsigned int)v5;
 }

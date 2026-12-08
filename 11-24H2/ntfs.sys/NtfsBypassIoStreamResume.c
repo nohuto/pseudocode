@@ -11,12 +11,12 @@
  *     NtfsSendBypassQueryFsctl
  */
 
-__int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rbx
-  _DWORD *v4; // rdi
-  size_t v6; // r8
-  _FILE_OBJECT *v7; // r12
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  _IRP *MasterIrp; // rdi
+  size_t Length; // r8
+  _FILE_OBJECT *FileObject; // r12
   int v8; // eax
   int v9; // edx
   const wchar_t *v10; // r9
@@ -31,15 +31,15 @@ __int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _QWORD *a2)
   __int64 v19; // [rsp+A0h] [rbp+18h] BYREF
   __int64 v20; // [rsp+A8h] [rbp+20h] BYREF
 
-  v2 = a2[23];
-  v4 = (_DWORD *)a2[3];
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v18 = 0LL;
-  v6 = *(unsigned int *)(v2 + 8);
+  Length = CurrentStackLocation->Parameters.Read.Length;
   v19 = 0LL;
-  memset(v4, 0, v6);
-  *v4 = 7;
-  v7 = *(_FILE_OBJECT **)(v2 + 48);
-  v8 = NtfsDecodeFileObject(a1, (__int64)v7, &v18, v17, &v19, &v20, 0);
+  memset(MasterIrp, 0, Length);
+  *(_DWORD *)&MasterIrp->Type = 7;
+  FileObject = CurrentStackLocation->FileObject;
+  v8 = NtfsDecodeFileObject(a1, FileObject, &v18, v17, &v19, &v20, 0);
   if ( v8 == 2 )
   {
     v11 = v18;
@@ -54,9 +54,9 @@ __int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _QWORD *a2)
         ExAcquirePushLockExclusiveEx((PULONG_PTR)(v12 + 24), 0);
         if ( (*(_BYTE *)(v13 + 6) & 0x20) != 0 )
         {
-          if ( (int)NtfsSendBypassQueryFsctl(a1, v7, (__int64)(v4 + 6)) < 0 )
+          if ( (int)NtfsSendBypassQueryFsctl(a1, FileObject, (__int64)&MasterIrp->AssociatedIrp) < 0 )
           {
-            v4[1] |= 2u;
+            *(_DWORD *)(&MasterIrp->Size + 1) |= 2u;
           }
           else
           {
@@ -65,17 +65,17 @@ __int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _QWORD *a2)
         }
         if ( (*(_DWORD *)(v11 + 28) & 1) != 0 )
         {
-          v4[1] |= 1u;
+          *(_DWORD *)(&MasterIrp->Size + 1) |= 1u;
         }
         if ( (*(_BYTE *)(*(_QWORD *)(v11 + 248) + 4LL) & 0x40) != 0 )
         {
-          v4[1] |= 4u;
+          *(_DWORD *)(&MasterIrp->Size + 1) |= 4u;
         }
         ExReleasePushLockEx(v12 + 24, 0LL);
       }
       else
       {
-        FsLibSetBypassFailure((__int64)(v4 + 6), -1073740604, (__int64)&NtfsDriverName, (__int64)L"24");
+        FsLibSetBypassFailure((__int64)&MasterIrp->AssociatedIrp, -1073740604, (__int64)&NtfsDriverName, (__int64)L"24");
         NtfsReleasePagingResourcePriv(v15, v13);
       }
     }
@@ -89,9 +89,9 @@ __int64 __fastcall NtfsBypassIoStreamResume(__int64 a1, _QWORD *a2)
       v10 = L"24";
       v9 = -1073740676;
     }
-    FsLibSetBypassFailure((__int64)(v4 + 6), v9, (__int64)&NtfsDriverName, (__int64)v10);
+    FsLibSetBypassFailure((__int64)&MasterIrp->AssociatedIrp, v9, (__int64)&NtfsDriverName, (__int64)v10);
   }
   result = 0LL;
-  a2[7] = 352LL;
+  a2->IoStatus.Information = 352LL;
   return result;
 }

@@ -329,21 +329,21 @@ LABEL_10:
         }
         LOBYTE(v7) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)(*(_QWORD *)(a1 + 160) + 176LL),
+          (struct IUnknown *)(*(_QWORD *)(a1 + 160) + 176LL),
           v7);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run((__int64 *)(a1 + 16));
         if ( *(_QWORD *)(a1 + 24) )
         {
           winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref((__int64 *)(a1 + 24), v33);
         }
-        goto LABEL_9;
+        goto LABEL_56;
       case 5:
         v4 = (__int64 *)(a1 + 24);
         if ( *(_QWORD *)(a1 + 24) )
         {
-          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(v4, &_ImageBase.unused);
+          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(v4, (volatile int *)&_ImageBase);
         }
-LABEL_9:
+LABEL_56:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
 LABEL_57:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 192));
@@ -360,6 +360,6 @@ LABEL_57:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

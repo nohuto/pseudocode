@@ -204,7 +204,7 @@ LABEL_40:
     }
     if ( (qword_1C0093468 & 0x10) != 0 )
     {
-      RaidLogRequestComplete(*(_QWORD *)(a1 + 24), (__int64)v3, v2);
+      RaidLogRequestComplete(*(_QWORD *)(a1 + 24), v3, v2);
     }
     RaidCompleteRequestEx(v3, 0, v3->IoStatus.Status);
     return 1;

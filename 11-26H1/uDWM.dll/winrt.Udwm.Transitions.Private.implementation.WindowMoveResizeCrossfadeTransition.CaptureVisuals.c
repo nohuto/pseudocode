@@ -26,15 +26,15 @@ char __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   __int64 v6; // rdx
   __int64 *v7; // rax
   __int128 v8; // [rsp+30h] [rbp-10h] BYREF
-  void (__fastcall ***v9)(_QWORD, __int64 *, __int64 *); // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v9; // [rsp+60h] [rbp+20h] BYREF
 
   v4 = winrt::impl::consume_Udwm_Transitions_ITransitionState<winrt::Udwm::Transitions::ITransitionState>::TransferTransitionVisualAndAnimationEngine(
          (__int64 **)(a1 + 24),
          &v9);
   winrt::Udwm::Transitions::TopLevelWindow3DWrapper::operator=((__int64 *)(a1 + 32), v4);
-  if ( v9 )
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v9);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v9);
   }
   if ( a2 == 2
     && winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::IsFullscreen((__int64 **)(a1 + 32))
@@ -45,11 +45,11 @@ char __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
     winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::SkipRestoreFromMaximizeTransition(
       (__int64 *)(a1 + 32),
       v6);
-    v9 = 0LL;
+    v9.lpVtbl = 0LL;
     winrt::Udwm::Transitions::TopLevelWindow3DWrapper::operator=((__int64 *)(a1 + 32), (__int64 *)&v9);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v9);
   }
-  v9 = 0LL;
+  v9.lpVtbl = 0LL;
   result = winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 32), &v9);
   if ( result )
   {
@@ -58,9 +58,9 @@ char __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
            &v9,
            (__int64 *)(a1 + 32));
     winrt::Udwm::Transitions::TopLevelWindow3DWrapper::operator=((__int64 *)(a1 + 40), v7);
-    if ( v9 )
+    if ( v9.lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v9);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v9);
     }
     *(_OWORD *)(a1 + 76) = *winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::GetMaximizeSnapStartRect(
                               (__int64 *)(a1 + 32),

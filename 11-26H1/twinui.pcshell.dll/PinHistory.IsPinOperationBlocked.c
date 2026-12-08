@@ -23,8 +23,8 @@ char __fastcall PinHistory::IsPinOperationBlocked(PSRWLOCK SRWLock, _QWORD **a2)
   __int64 *v11; // rax
   _QWORD *v12; // rax
   _QWORD **v13; // r8
-  __int64 v14; // [rsp+20h] [rbp-30h] BYREF
-  RTL_SRWLOCK *v15; // [rsp+28h] [rbp-28h] BYREF
+  RTL_SRWLOCK v14; // [rsp+20h] [rbp-30h] BYREF
+  PSRWLOCK v15; // [rsp+28h] [rbp-28h] BYREF
   __int64 v16[2]; // [rsp+30h] [rbp-20h] BYREF
   _QWORD v17[2]; // [rsp+40h] [rbp-10h] BYREF
 
@@ -42,7 +42,7 @@ char __fastcall PinHistory::IsPinOperationBlocked(PSRWLOCK SRWLock, _QWORD **a2)
         v11 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(v17, Ptr);
         if ( AreEquivalentPinSources(v11, v16) )
         {
-          LODWORD(v14) = 3;
+          LODWORD(v14.Ptr) = 3;
 LABEL_17:
           PinManagerTelemetry::PinHistoryOperationBlockedChecked<enum PinManagerTelemetry::PinHistoryOperationBlockedCheckResult>((int *)&v14);
           wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v15);
@@ -61,13 +61,13 @@ LABEL_17:
         v12 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(v16, v8);
         if ( AreEquivalentPinOperations((_QWORD **)v12, v13) )
         {
-          LODWORD(v14) = 2;
+          LODWORD(v14.Ptr) = 2;
           goto LABEL_17;
         }
       }
       v8 += 3;
     }
-    LODWORD(v14) = 0;
+    LODWORD(v14.Ptr) = 0;
     PinManagerTelemetry::PinHistoryOperationBlockedChecked<enum PinManagerTelemetry::PinHistoryOperationBlockedCheckResult>((int *)&v14);
     ReleaseSRWLockShared(SRWLock);
     v10 = (std::_Ref_count_base *)a2[1];
@@ -79,7 +79,7 @@ LABEL_17:
   }
   else
   {
-    LODWORD(v14) = 1;
+    LODWORD(v14.Ptr) = 1;
     PinManagerTelemetry::PinHistoryOperationBlockedChecked<enum PinManagerTelemetry::PinHistoryOperationBlockedCheckResult>((int *)&v14);
     if ( SRWLock )
     {

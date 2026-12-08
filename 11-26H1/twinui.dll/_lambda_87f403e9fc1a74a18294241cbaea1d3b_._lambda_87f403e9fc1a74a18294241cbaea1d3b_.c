@@ -11,15 +11,15 @@
  */
 
 _QWORD *__fastcall lambda_87f403e9fc1a74a18294241cbaea1d3b_::_lambda_87f403e9fc1a74a18294241cbaea1d3b_(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         __int64 a2,
         __int64 *a3)
 {
   __int64 *v4; // rcx
 
-  *a1 = a2;
-  v4 = a1 + 1;
+  a1->Reserved.Reserved1 = (PVOID)a2;
+  v4 = (__int64 *)&a1->Reserved.Reserved2[8];
   *v4 = *a3;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v4);
-  return a1;
+  return &a1->Reserved.Reserved1;
 }

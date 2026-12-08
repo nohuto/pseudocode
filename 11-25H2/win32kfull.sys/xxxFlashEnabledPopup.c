@@ -19,7 +19,7 @@ __int64 __fastcall xxxFlashEnabledPopup(const struct tagWND *a1, __int64 a2)
   unsigned int v7; // ebx
   unsigned __int16 *v8; // rax
   __int64 v9; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-18h] BYREF
 
   if ( (*(_DWORD *)(W32GetUserSessionState(a1, a2) + 22132) & 1) == 0 )
   {
@@ -27,11 +27,11 @@ __int64 __fastcall xxxFlashEnabledPopup(const struct tagWND *a1, __int64 a2)
     v4 = EnabledPopup;
     if ( EnabledPopup )
     {
-      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)EnabledPopup);
+      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)EnabledPopup);
       v7 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v6, v5) + 21056) + 4984LL) >> 3;
       v8 = (unsigned __int16 *)UPDWORDPointer(8196LL);
       xxxFlashWindow(v4, (*v8 << 16) | 3u, v7);
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v9);
     }
   }
   return xxxMessageBeep(0);

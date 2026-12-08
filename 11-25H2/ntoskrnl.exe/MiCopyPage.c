@@ -42,13 +42,13 @@ char __fastcall MiCopyPage(ULONG_PTR a1, ULONG_PTR a2, __int16 a3)
   __int16 v3; // r15
   char v4; // bl
   ULONG_PTR v5; // rbp
-  __int64 v6; // r13
+  ULONG_PTR v6; // r13
   int v7; // edi
   char v8; // dl
   int PagePrivilege; // eax
   int v10; // esi
   int v11; // ecx
-  __int64 v12; // r12
+  ULONG_PTR v12; // r12
   char result; // al
   int v14; // edi
   unsigned __int64 PteFromCopyList; // rbx
@@ -208,7 +208,7 @@ LABEL_14:
                 && (HvlEnlightenments & 0x40) != 0
                 && KiCheckVpBackingLongSpinWaitHypercall() )
               {
-                HvlNotifyLongSpinWait((unsigned int)v17);
+                HvlNotifyLongSpinWait(v17);
               }
               else
               {

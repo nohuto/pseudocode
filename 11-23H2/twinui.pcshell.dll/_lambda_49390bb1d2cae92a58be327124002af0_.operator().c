@@ -24,7 +24,7 @@ void __fastcall lambda_49390bb1d2cae92a58be327124002af0_::operator()(__int64 a1)
   struct CPinnedList *v6; // rbx
   int v7; // eax
   wil *v8; // rcx
-  int v9; // eax
+  int v9; // ebx
   __int64 v10; // rdx
   const char *v11; // r9
   int v12; // [rsp+20h] [rbp-68h]
@@ -71,16 +71,16 @@ void __fastcall lambda_49390bb1d2cae92a58be327124002af0_::operator()(__int64 a1)
     }
     if ( v6 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v14);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v14);
     }
   }
   catch ( ... )
   {
     v9 = wil::ResultFromCaughtException(v8);
     **((_DWORD **)v15 + 3) = v9;
-    *(_DWORD *)(*(_QWORD *)tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::operator->(
-                             v16,
-                             &v15)
+    *(_DWORD *)(*tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::operator->(
+                   (__int64)v16,
+                   &v15)
               + 1320LL) = v9;
     tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(
       &v15,

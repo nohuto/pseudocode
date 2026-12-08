@@ -63,7 +63,7 @@ __int64 __fastcall _lambda_a4e116048591eb4bf1c48ebc3241e8c5_::operator()(_QWORD 
                            v8,
                            &GUID_00000000_0000_0000_c000_000000000046,
                            &v11,
-                           (int *)&v9);
+                           (_FILETIME *)&v9);
     }
     result = Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v10);
   }

@@ -20,7 +20,7 @@ __int64 __fastcall ACPIBusIrpQueryInstanceId(_QWORD *a1, SIZE_T *a2, _QWORD *a3)
   __int64 v11; // rax
   __int64 v12; // rdx
   PVOID Pool2; // rax
-  __int64 v14; // rdx
+  _QWORD *v14; // rdx
   const char *v15; // rax
   const char *v16; // rcx
   __int64 v17; // r8
@@ -89,7 +89,7 @@ LABEL_13:
   if ( a3 )
   {
     v17 = a3[1];
-    v14 = (__int64)a3;
+    v14 = a3;
     if ( (v17 & 0x200000000000LL) != 0 )
     {
       v15 = (const char *)a3[76];
@@ -103,14 +103,14 @@ LABEL_13:
   {
     WPP_RECORDER_SF_qdLqss(
       WPP_GLOBAL_Control->AutoLogContext,
-      v14,
+      (__int64)v14,
       (__int64)&WPP_RECORDER_INITIALIZED,
       0x27u,
       v19,
       v20,
       v21,
       v9,
-      v14,
+      (char)v14,
       v15,
       v16);
   }

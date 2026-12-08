@@ -23,14 +23,14 @@ __int64 __fastcall AudioModeEffectsWatcher::RuntimeClassInitialize(
   __int64 v8; // r8
   CSerialWorkQueue *SerialWorkQueue; // rax
   void **v10; // [rsp+30h] [rbp-68h] BYREF
-  __int64 v11; // [rsp+38h] [rbp-60h] BYREF
+  IMMDevice v11; // [rsp+38h] [rbp-60h] BYREF
   char v12; // [rsp+40h] [rbp-58h]
   _QWORD v13[9]; // [rsp+48h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
   *((struct _GUID *)this + 3) = *a3;
   v10 = (void **)((char *)this + 40);
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   v12 = 1;
   event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z = _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, *(const WCHAR **)(*(_QWORD *)a2 + 48LL), &v11);
   wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(&v10);

@@ -28,7 +28,7 @@ void __fastcall ExpReleaseFastResourceExclusiveSlow(_QWORD *BugCheckParameter2, 
 {
   unsigned __int64 v2; // r15
   unsigned __int8 CurrentIrql; // bp
-  _QWORD *v5; // rdx
+  struct _KLOCK_ENTRY *v5; // rdx
   volatile signed __int32 *v6; // rbx
   __int64 v7; // rax
   BOOL v8; // ecx
@@ -40,10 +40,10 @@ void __fastcall ExpReleaseFastResourceExclusiveSlow(_QWORD *BugCheckParameter2, 
   signed __int64 v14; // rax
   signed __int64 v15; // rcx
   signed __int64 v16; // rtt
-  unsigned __int64 v17; // rdx
+  __int64 v17; // rdx
   void *v18; // r8
   char v19; // al
-  volatile signed __int8 *v20; // rsi
+  _BYTE *v20; // rsi
   __int64 v21; // rax
   _QWORD *v22; // rcx
   unsigned __int8 v23; // bp
@@ -75,7 +75,7 @@ void __fastcall ExpReleaseFastResourceExclusiveSlow(_QWORD *BugCheckParameter2, 
   unsigned __int64 v49; // rcx
   signed __int64 v50; // rtt
   volatile signed __int32 *v51; // [rsp+30h] [rbp-68h]
-  char v52; // [rsp+38h] [rbp-60h]
+  unsigned __int8 v52; // [rsp+38h] [rbp-60h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-58h] BYREF
   volatile signed __int32 *v54; // [rsp+B0h] [rbp+18h]
   __int64 v55; // [rsp+B8h] [rbp+20h]
@@ -93,9 +93,9 @@ void __fastcall ExpReleaseFastResourceExclusiveSlow(_QWORD *BugCheckParameter2, 
   }
   LockHandle.LockQueue.Lock = BugCheckParameter2 + 6;
   LockHandle.LockQueue.Next = 0LL;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v5 = (_QWORD *)_InterlockedExchange64(BugCheckParameter2 + 6, (__int64)&LockHandle);
+    v5 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(BugCheckParameter2 + 6, (__int64)&LockHandle);
     if ( v5 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v5);
@@ -236,7 +236,7 @@ LABEL_62:
         v43 = *((_QWORD *)v29 + 6);
         if ( v43 )
         {
-          KeAbPreWakeupHandle(v43);
+          KeAbPreWakeupHandle(v43, v17, (struct AutoBoost::_AB_THREAD_ENTRY *)1);
         }
       }
       v54 = v29 + 6;
@@ -269,7 +269,7 @@ LABEL_62:
             goto LABEL_65;
           case 2:
             *(_BYTE *)(v30 + 17) = 5;
-            KiInsertQueueInternal(*(_QWORD *)(v30 + 24), (_QWORD *)v30);
+            KiInsertQueueInternal(*(_QWORD *)(v30 + 24), (LIST_ENTRY *)v30);
 LABEL_65:
             v34 = *((_DWORD *)v29 + 7) - 1;
             *((_DWORD *)v29 + 7) = v34;
@@ -297,8 +297,8 @@ LABEL_66:
       v28 = v25 & 4;
       if ( v51 == v6 )
       {
-        KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
-        KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, (v25 & 2) != 0, v52);
+        KiRemoveBoostThread(CurrentPrcb, CurrentPrcb->CurrentThread);
+        KiExitDispatcher(CurrentPrcb, 0LL, 1, (v25 & 2) != 0, v52);
         break;
       }
     }
@@ -311,7 +311,7 @@ LABEL_29:
   __writecr8(CurrentIrql);
   if ( (_BYTE)v2 )
   {
-    v20 = (volatile signed __int8 *)v2;
+    v20 = (_BYTE *)v2;
     if ( (KiAbpGlobalState & 1) != 0 )
     {
       _disable();
@@ -319,14 +319,14 @@ LABEL_29:
       {
         v17 = 48 * (v2 >> 4);
         v21 = *((_QWORD *)KeGetCurrentThread()->AutoBoostThreadState + ((v2 >> 2) & 3));
-        v20 = (volatile signed __int8 *)(v17 + v21 + 16);
+        v20 = (_BYTE *)(v17 + v21 + 16);
         v22 = (*(_BYTE *)(v17 + v21 + 48) & 2) != 0 ? *(_QWORD **)(*(_QWORD *)v20 + 24LL) : *(_QWORD **)v20;
         if ( v22 != BugCheckParameter2 )
         {
           KeBugCheckEx(0x162u, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)BugCheckParameter2, (ULONG_PTR)v20, 0LL);
         }
       }
-      *((_BYTE *)v20 + 33) = v20[33] & 0xFC | 1;
+      v20[33] = v20[33] & 0xFC | 1;
       if ( (v20[32] & 2) != 0 )
       {
         v23 = KeGetCurrentIrql();
@@ -355,7 +355,7 @@ LABEL_29:
           while ( v45 != v44 );
           if ( (v44 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v35);
+            KiRemoveSystemWorkPriorityKick((__int64)v35);
           }
         }
         _enable();
@@ -369,7 +369,7 @@ LABEL_29:
         v23 = -1;
         v24 = 1;
       }
-      v39 = *((_BYTE *)v20 + 36);
+      v39 = v20[36];
       v40 = *((_QWORD *)v20 + 5);
       *((_DWORD *)v20 + 10) = 0;
       *(_QWORD *)v20 = 0LL;
@@ -391,7 +391,7 @@ LABEL_29:
           while ( v47 != v46 );
           if ( (v46 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v41);
+            KiRemoveSystemWorkPriorityKick((__int64)v41);
           }
         }
         _enable();
@@ -406,7 +406,11 @@ LABEL_29:
       }
       if ( (_DWORD)v40 )
       {
-        AutoBoost::KiAbpUnboostThread(*(_QWORD *)&v20[-48 * (v20[36] & 0x7F) - 16], BugCheckParameter2, v40);
+        AutoBoost::KiAbpUnboostThread(
+          *(volatile signed __int32 **)&v20[-48 * (v20[36] & 0x7F) - 16],
+          (__int64)BugCheckParameter2,
+          v40,
+          0LL);
       }
     }
     else

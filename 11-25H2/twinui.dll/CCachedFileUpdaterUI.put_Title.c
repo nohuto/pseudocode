@@ -21,7 +21,7 @@ __int64 __fastcall CCachedFileUpdaterUI::put_Title(Microsoft::WRL::Details::Weak
 {
   int v4; // eax
   unsigned int v5; // ebx
-  HSTRING *v6; // rbx
+  Microsoft::WRL::Details::WeakReferenceImpl **v6; // rbx
   HRESULT v7; // edi
   int v8; // eax
   HSTRING v9; // rcx
@@ -43,7 +43,7 @@ __int64 __fastcall CCachedFileUpdaterUI::put_Title(Microsoft::WRL::Details::Weak
   v5 = v4;
   if ( v4 >= 0 )
   {
-    v6 = (HSTRING *)(this + 8);
+    v6 = this + 8;
     if ( a2 )
     {
       v21 = a2;
@@ -84,7 +84,7 @@ LABEL_11:
       goto LABEL_8;
     }
     v21 = 0LL;
-    v9 = *v6;
+    v9 = (HSTRING)*v6;
     if ( *v6 )
     {
       hMem = 0LL;

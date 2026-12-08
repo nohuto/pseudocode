@@ -100,7 +100,7 @@ LABEL_26:
     {
       goto LABEL_21;
     }
-    v13 = RaBuildQueryTemperaturePropertyBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, &v45);
+    v13 = RaBuildQueryTemperaturePropertyBufferForMiniport(*(_QWORD **)(a1 + 8), (_IRP *)a2, &P, &v45);
     v7 = (unsigned int *)P;
     v10 = v13;
     if ( v13 < 0 )

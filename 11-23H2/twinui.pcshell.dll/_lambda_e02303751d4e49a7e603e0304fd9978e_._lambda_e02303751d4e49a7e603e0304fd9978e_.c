@@ -8,12 +8,12 @@
 
 __int64 *__fastcall _lambda_e02303751d4e49a7e603e0304fd9978e_::_lambda_e02303751d4e49a7e603e0304fd9978e_(
         __int64 *a1,
-        __int64 *a2,
+        RTL_SRWLOCK *a2,
         __int64 *a3)
 {
   __int64 *v5; // rbx
 
-  *a1 = *a2;
+  *a1 = (__int64)a2->Ptr;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(a1);
   a1[1] = 0LL;
   if ( a1 + 1 != a3 )

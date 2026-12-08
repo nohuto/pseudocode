@@ -18,11 +18,11 @@ struct CInputDest *__fastcall CPointerInfoNode::GetQueue(CPointerInfoNode *this,
 {
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  CInputDest *v7; // rdi
-  int v8; // eax
-  __int64 v9; // rbp
-  __int64 v10; // rax
+  CInputDest *v6; // rdi
+  int v7; // eax
+  __int64 v8; // rbp
+  __int64 v9; // rax
+  __int64 v10; // r8
   char v11; // al
   int v12; // eax
   __int64 v13; // rcx
@@ -40,14 +40,14 @@ struct CInputDest *__fastcall CPointerInfoNode::GetQueue(CPointerInfoNode *this,
     LODWORD(v22) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 646);
   }
-  v7 = (CPointerInfoNode *)((char *)this + 352);
+  v6 = (CPointerInfoNode *)((char *)this + 352);
   *a2 = 0;
-  v8 = *((_DWORD *)this + 111);
-  if ( !v8 )
+  v7 = *((_DWORD *)this + 111);
+  if ( !v7 )
   {
 LABEL_18:
     v22 = 0LL;
-    UserSessionState = W32GetUserSessionState(v5, v4, v6);
+    UserSessionState = W32GetUserSessionState(v5, v4);
     CTouchProcessor::GetPointerCapture(*(PERESOURCE **)(UserSessionState + 3248), *((_QWORD *)this + 2), 0, &v22, 0LL);
     v18 = v22;
     if ( !v22 )
@@ -67,12 +67,12 @@ LABEL_18:
     return v18;
   }
   v5 = *((_QWORD *)this + 24);
-  if ( v8 == 2 )
+  if ( v7 == 2 )
   {
-    v9 = *((_QWORD *)this + 54);
+    v8 = *((_QWORD *)this + 54);
     LOBYTE(v4) = 1;
-    v10 = HMValidateHandleNoSecure(v5, v4);
-    if ( !v10 || (v21 = v10 == v9, v11 = 1, !v21) )
+    v9 = HMValidateHandleNoSecure(v5, v4);
+    if ( !v9 || (v21 = v9 == v8, v11 = 1, !v21) )
     {
       v11 = 0;
     }
@@ -82,7 +82,7 @@ LABEL_18:
     }
     goto LABEL_24;
   }
-  if ( v8 != 1
+  if ( v7 != 1
     || (v19 = *((_QWORD *)this + 54), LOBYTE(v4) = 23, (v20 = HMValidateHandleNoSecure(v5, v4)) == 0)
     || v20 != v19 )
   {
@@ -110,21 +110,21 @@ LABEL_11:
       return 0LL;
     }
     v14 = *((_QWORD *)this + 54);
-    v15 = ValidateHbwnd(v13, v4, v6);
+    v15 = ValidateHbwnd(v13, v4, v10);
   }
   if ( !v15 || v15 != v14 )
   {
     goto LABEL_11;
   }
-  if ( !CInputDest::GetThreadInfo(v7) )
+  if ( !CInputDest::GetThreadInfo(v6) )
   {
     LODWORD(v22) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 668);
   }
-  if ( !*((_QWORD *)CInputDest::GetThreadInfo(v7) + 58) )
+  if ( !*((_QWORD *)CInputDest::GetThreadInfo(v6) + 58) )
   {
     LODWORD(v22) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 669);
   }
-  return v7;
+  return v6;
 }

@@ -25,9 +25,10 @@ __int64 __fastcall CObservableItemCollectionSink::OnItemsAdded(
   __int128 v12; // [rsp+50h] [rbp-48h] BYREF
 
   v5 = a3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
   {
-    WPP_SF_qdddd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, a3, (__int64)a1, a2, a3, a4, a1[109]);
+    WPP_SF_qdddd(WPP_GLOBAL_Control->Logger, 0xEu, a3, (__int64)a1, a2, a3, a4, a1[109]);
   }
   CObservableItemCollectionSink::_OnLiveItemCountChanged((CObservableItemCollectionSink *)a1);
   if ( a1[109] )

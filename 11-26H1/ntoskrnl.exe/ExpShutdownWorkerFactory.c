@@ -23,7 +23,7 @@ char __fastcall ExpShutdownWorkerFactory(ULONG_PTR BugCheckParameter2)
   __int64 v5; // rax
   char v6; // si
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v8; // rcx
+  _KTIMER2 *v8; // rcx
   char result; // al
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-28h] BYREF
 
@@ -65,10 +65,10 @@ char __fastcall ExpShutdownWorkerFactory(ULONG_PTR BugCheckParameter2)
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   IsEnabledDeviceUsageNoInline = Feature_3510347065__private_IsEnabledDeviceUsageNoInline();
-  v8 = BugCheckParameter2 + 424;
+  v8 = (_KTIMER2 *)(BugCheckParameter2 + 424);
   if ( IsEnabledDeviceUsageNoInline )
   {
-    result = KeDisableTimer2(v8, 1, 1, 0LL);
+    result = KeDisableTimer2((__int64)v8, 1, 1, 0LL);
   }
   else
   {

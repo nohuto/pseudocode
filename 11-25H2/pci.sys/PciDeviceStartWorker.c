@@ -38,7 +38,7 @@
 void __fastcall PciDeviceStartWorker(__int64 a1, __int64 a2)
 {
   _IRP *v4; // r13
-  _DWORD *v5; // rsi
+  _CM_RESOURCE_LIST *v5; // rsi
   __int64 v6; // r12
   char v7; // r14
   ULONG_PTR v8; // rdi
@@ -104,7 +104,7 @@ void __fastcall PciDeviceStartWorker(__int64 a1, __int64 a2)
   memset(Descriptor, 0, sizeof(Descriptor));
   memset(Buf2, 0, 0x104uLL);
   v4 = *(_IRP **)a2;
-  v5 = *(_DWORD **)(a2 + 8);
+  v5 = *(_CM_RESOURCE_LIST **)(a2 + 8);
   v6 = *(_QWORD *)(a2 + 16);
   v7 = 0;
   v8 = *(_QWORD *)(a1 + 64);
@@ -262,7 +262,9 @@ void __fastcall PciDeviceStartWorker(__int64 a1, __int64 a2)
               }
               if ( !_bittest64((const signed __int64 *)(v8 + 1688), 0x2Cu) || !PciKsrGetValidData(v8, 0LL, 0LL) )
               {
-                PciGetDriverProxyEndpoint(&v46, (__int64)PciUpdateHardware);
+                PciGetDriverProxyEndpoint(
+                  (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v46,
+                  (__int64)PciUpdateHardware);
                 started = PciDeviceCallCritical(v8, v46, 0LL);
                 if ( started < 0 )
                 {

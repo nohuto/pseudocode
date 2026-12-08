@@ -30,7 +30,7 @@ __int64 __fastcall HvlpSlowFlushListTbEx(
   __int64 v13; // rdx
   _QWORD *v14; // rsi
   int v15; // edi
-  __int64 v16; // rcx
+  struct _KAFFINITY_EX *v16; // rcx
   unsigned int v17; // r12d
   char v18; // di
   char v20[8]; // [rsp+30h] [rbp-91h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall HvlpSlowFlushListTbEx(
     v15 = 0;
     if ( a4 )
     {
-      v16 = v24;
+      v16 = (struct _KAFFINITY_EX *)v24;
       *v12 = *a1;
       v12[1] = a1[1];
       v15 = HvlpAffinityToHvProcessorSet(v16, v12 + 2, 0xFE0u);
@@ -102,7 +102,7 @@ __int64 __fastcall HvlpSlowFlushListTbEx(
         {
           v14[1] |= 8uLL;
         }
-        LODWORD(v21) = ((v15 << 14) + 114688) & 0x3FE0000 | 0x14;
+        v21 = ((v15 << 14) + 114688) & 0x3FE0000 | 0x14u;
         HIDWORD(v21) = a7 & 0xFFF;
         v11 = v21;
       }

@@ -13,18 +13,18 @@
 
 void __fastcall FreeFilterArray(struct IFilterCondition **a1, unsigned int a2)
 {
-  __int64 *v3; // rbx
+  struct IFilterCondition **v3; // rbx
   __int64 v4; // rsi
 
   if ( a1 )
   {
     if ( a2 )
     {
-      v3 = (__int64 *)a1;
+      v3 = a1;
       v4 = a2;
       do
       {
-        SafeRelease<IViewSettings>(v3++);
+        SafeRelease<IViewSettings>((IUnknown *)v3++);
         --v4;
       }
       while ( v4 );

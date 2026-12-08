@@ -24,7 +24,7 @@ __int64 __fastcall MiTradeIsolatedThreadStackPage(__int64 a1, __int64 a2, __int6
   _QWORD v12[2]; // [rsp+28h] [rbp-50h] BYREF
   __int128 v13; // [rsp+38h] [rbp-40h]
   __int64 v14; // [rsp+48h] [rbp-30h]
-  unsigned int v15; // [rsp+98h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+98h] [rbp+20h] BYREF
 
   v11 = 0LL;
   if ( !KeTryToFreezeThreadStack(a1, &v11) )
@@ -33,10 +33,10 @@ __int64 __fastcall MiTradeIsolatedThreadStackPage(__int64 a1, __int64 a2, __int6
   }
   v7 = (const __m128i *)(48 * a3 - 0x220000000000LL);
   v8 = 48 * a2 - 0x220000000000LL;
-  v9 = MiMapPageInHyperSpaceWorker(a2, 0LL, 0x80000000LL);
+  v9 = MiMapPageInHyperSpaceWorker(a2, 0LL, 0x80000000);
   MiCopyKstack(v8, (__int64)v7, ((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, 1);
   MiUnmapPageInHyperSpaceWorker(v9, 0x11u, 0x80000000);
-  v15 = 0;
+  v15.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
   {
     do

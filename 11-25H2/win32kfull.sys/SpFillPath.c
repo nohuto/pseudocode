@@ -188,7 +188,7 @@ LABEL_37:
 LABEL_38:
     v24 = OffFillPath(
             (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, BRUSHOBJ *, POINTL *, MIX, FLONG))v22,
-            (int *)&v29,
+            &v29,
             v11,
             this,
             v21,

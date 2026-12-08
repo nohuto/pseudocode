@@ -59,8 +59,7 @@ __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
       {
         NtfsStatusTraceAndDebugInternal(a1, CompressionWorkSpaceSize, 0xC15FAu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, CompressionWorkSpaceSize, 0, 0, 792058LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, CompressionWorkSpaceSize, 0LL, 0LL, 792058LL);
     }
     NtfsCreateMdlAndBuffer((__int64)a1, v9, 3, NonPagedPoolNxCacheAligned, &v19, 0LL, (_QWORD *)(v8 + 96));
     a3 = v23;
@@ -83,8 +82,7 @@ __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 0xC161Bu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741670, 0, 0, 792091LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC000009A, 0LL, 0LL, 792091LL);
     }
     v10 = *(_DWORD *)(*(_QWORD *)(v8 + 48) + 40LL);
   }
@@ -155,8 +153,7 @@ LABEL_11:
     {
       NtfsStatusTraceAndDebugInternal(a1, v18, 0xC169Cu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, v18, 0, 0, 792220LL);
-    JUMPOUT(0x1C00413CELL);
+    NtfsRaiseStatusInternal(a1, v18, 0LL, 0LL, 792220LL);
   }
   v13 = FinalCompressedSize;
   if ( v12 == STATUS_BUFFER_ALL_ZEROS )

@@ -88,7 +88,7 @@ __int64 __fastcall IPSecNsProcessInboundSecurePacketIcmpError(__int64 a1, _NET_B
           IPSecNsTranslateTransportHeaderWireToHost(v18, v25, v6, (_WORD *)(v9 + 28), 0, &v24);
           v19 = v24 + (unsigned __int16)~*(_WORD *)(v9 + 2);
           *(_WORD *)(v9 + 2) = ~(HIWORD(v19) + v19 + ((unsigned int)(HIWORD(v19) + (unsigned __int16)v19) >> 16));
-          IPSecSetICMPErrorToNetBuffer((__int64)a2, v9, (__int64)&v26);
+          IPSecSetICMPErrorToNetBuffer(a2, v9, (__int64)&v26);
         }
       }
     }

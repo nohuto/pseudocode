@@ -8,16 +8,16 @@
 
 __int64 *__fastcall std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>>(
         __int64 *a1,
-        __int64 *a2,
+        RTL_SRWLOCK *a2,
         __int64 *a3)
 {
-  __int64 v3; // rax
+  PVOID Ptr; // rax
 
-  v3 = *a2;
-  *a2 = 0LL;
-  *a1 = v3;
+  Ptr = a2->Ptr;
+  a2->Ptr = 0LL;
+  *a1 = (__int64)Ptr;
   winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>::operator=(
-    a2,
+    (__int64 *)a2,
     a3);
   return a1;
 }

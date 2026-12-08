@@ -61,7 +61,7 @@ __int64 __fastcall CVirtualDesktopManager::RemoveDesktopInternal(
   _BYTE v31[48]; // [rsp+60h] [rbp-A0h] BYREF
   __int64 *v32[2]; // [rsp+90h] [rbp-70h] BYREF
   __int64 *v33[3]; // [rsp+A0h] [rbp-60h] BYREF
-  _QWORD v34[3]; // [rsp+B8h] [rbp-48h] BYREF
+  HSTRING_HEADER v34; // [rsp+B8h] [rbp-48h] BYREF
   volatile signed __int32 *v35[42]; // [rsp+D0h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+258h] [rbp+158h]
 
@@ -104,7 +104,7 @@ __int64 __fastcall CVirtualDesktopManager::RemoveDesktopInternal(
       if ( v10 >= 0 )
       {
         v13 = (__int128 *)_lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-                            v34,
+                            &v34,
                             (__int64)this - 8,
                             (__int64)&v27,
                             (__int64)&v28);
@@ -148,7 +148,7 @@ __int64 __fastcall CVirtualDesktopManager::RemoveDesktopInternal(
               {
                 wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
                   &v30,
-                  (__int64)v28);
+                  (struct IInspectable *)v28);
                 v32[0] = &v30;
                 v32[1] = (__int64 *)v31;
                 v19 = std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>(
@@ -228,7 +228,7 @@ LABEL_28:
                 SwitcherType = CVirtualDesktopManager::GetSwitcherType((__int64)this - 8);
                 VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyedActivity::Stop(
                   (__int64)v35,
-                  (__int64)v27,
+                  v27,
                   (__int64)v28,
                   SwitcherType);
                 wil::details::ScopeExitFn__lambda_a043549027c105d2160eb7fd204e9954___::_ScopeExitFn__lambda_a043549027c105d2160eb7fd204e9954___((__int64)v31);

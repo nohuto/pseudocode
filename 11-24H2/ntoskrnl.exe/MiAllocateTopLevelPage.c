@@ -16,33 +16,33 @@
  *     MiWaitForFreePage
  */
 
-__int64 __fastcall MiAllocateTopLevelPage(unsigned __int64 a1)
+__int64 __fastcall MiAllocateTopLevelPage(unsigned __int64 a1, __int64 a2)
 {
-  __int64 v2; // rcx
+  __int64 v3; // rcx
   __int64 ProcessPartition; // r14
-  int v4; // r8d
+  int v5; // r8d
   unsigned int NextPageColor; // ebx
-  char v6; // r12
-  unsigned __int8 v7; // al
-  char v8; // r15
+  char v7; // r12
+  unsigned __int8 v8; // al
+  char v9; // r15
   struct _KTHREAD *CurrentThread; // rsi
   __int64 SlabPage; // rdi
-  _OWORD v12[2]; // [rsp+30h] [rbp-28h] BYREF
+  _OWORD v13[2]; // [rsp+30h] [rbp-28h] BYREF
 
-  v12[0] = 0LL;
+  v13[0] = 0LL;
   ProcessPartition = MiGetProcessPartition(a1);
-  MiInitializePageColorBase(v2 + 1024, 3, v4, (__int64)v12);
-  NextPageColor = MiGetNextPageColor((__int64)v12);
-  v6 = 0;
-  v7 = *(_BYTE *)(a1 + 1774);
-  v8 = -1;
+  MiInitializePageColorBase(v3 + 1024, 3, v5, (__int64)v13);
+  NextPageColor = MiGetNextPageColor((__int64)v13);
+  v7 = 0;
+  v8 = *(_BYTE *)(a1 + 1774);
+  v9 = -1;
   CurrentThread = 0LL;
-  if ( v7 != 0xFF )
+  if ( v8 != 0xFF )
   {
     CurrentThread = KeGetCurrentThread();
-    v6 = 2;
-    v8 = CurrentThread[1].SavedApcStateFill[15];
-    CurrentThread[1].SavedApcStateFill[15] = v7;
+    v7 = 2;
+    v9 = CurrentThread[1].SavedApcStateFill[15];
+    CurrentThread[1].SavedApcStateFill[15] = v8;
   }
   while ( 1 )
   {
@@ -59,11 +59,11 @@ __int64 __fastcall MiAllocateTopLevelPage(unsigned __int64 a1)
     {
       break;
     }
-    MiWaitForFreePage(ProcessPartition, v6);
+    MiWaitForFreePage(ProcessPartition, v7);
   }
   if ( *(_BYTE *)(a1 + 1774) != 0xFF )
   {
-    CurrentThread[1].SavedApcStateFill[15] = v8;
+    CurrentThread[1].SavedApcStateFill[15] = v9;
   }
   MiSetPfnContainingFrame(48 * SlabPage - 0x220000000000LL, SlabPage);
   *(_QWORD *)(48 * SlabPage - 0x220000000000LL) = 0LL;

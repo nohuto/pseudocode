@@ -86,10 +86,10 @@ void __fastcall vSpComposite(struct SPRITE *a1, struct _POINTL *a2, struct _SURF
   __int64 v59; // rdx
   __int64 v60; // rcx
   __int64 v61; // rcx
-  __int64 v62; // rdi
+  struct _BRUSHOBJ *v62; // rdi
   PVOID *v63; // rbx
   int v64; // eax
-  __int64 v65; // rdi
+  struct _BRUSHOBJ *v65; // rdi
   __int64 v66; // rdx
   __int64 v67; // rcx
   __int64 v68; // rdx
@@ -144,7 +144,7 @@ void __fastcall vSpComposite(struct SPRITE *a1, struct _POINTL *a2, struct _SURF
   struct _RECTL *v117; // [rsp+88h] [rbp-80h]
   struct _CLIPOBJ *v118; // [rsp+90h] [rbp-78h]
   struct _POINTL *v119; // [rsp+98h] [rbp-70h]
-  Gre::Base *v120; // [rsp+A0h] [rbp-68h] BYREF
+  __int64 v120; // [rsp+A0h] [rbp-68h] BYREF
   struct _XLATEOBJ *v121; // [rsp+A8h] [rbp-60h] BYREF
   struct REGION *v122; // [rsp+B0h] [rbp-58h] BYREF
   unsigned __int8 *v123; // [rsp+B8h] [rbp-50h] BYREF
@@ -408,7 +408,7 @@ LABEL_71:
               vSpDrawCursor(a1, v119, a3, v117, &v116);
               goto LABEL_146;
           }
-          v62 = *(_QWORD *)v17;
+          v62 = *(struct _BRUSHOBJ **)v17;
           v63 = 0LL;
           if ( a3 )
           {
@@ -420,7 +420,7 @@ LABEL_71:
             }
           }
           v120 = 0LL;
-          v65 = v62 + 1560;
+          v65 = v62 + 65;
           if ( a3->iType == 1 )
           {
             if ( bAllowShareAccess(a3)
@@ -454,7 +454,21 @@ LABEL_101:
             v76 = (BOOL (__stdcall *)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4))*((_QWORD *)a3->hdev + 164);
           }
 LABEL_102:
-          OffBitBlt(v76, v119, a3, 0LL, 0LL, 0LL, 0LL, 0LL, v117, 0LL, 0LL, v65, &v120, 23130);
+          OffBitBlt(
+            (__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int))v76,
+            (int *)v119,
+            a3,
+            0LL,
+            0LL,
+            0LL,
+            0LL,
+            0LL,
+            &v117->left,
+            0LL,
+            0LL,
+            v65,
+            (struct _POINTL *)&v120,
+            0x5A5Au);
           if ( v63 )
           {
             v61 = (__int64)v63[6];
@@ -485,7 +499,7 @@ LABEL_104:
 LABEL_145:
           EXLATEOBJ::vAltUnlock(&v125);
           EXLATEOBJ::vAltUnlock(&v126);
-          EXLATEOBJ::vAltUnlock(&v120);
+          EXLATEOBJ::vAltUnlock((Gre::Base **)&v120);
           goto LABEL_146;
         }
         v86 = *((_DWORD *)a1 + 50);
@@ -493,7 +507,7 @@ LABEL_145:
         LODWORD(v115) = 0;
         v123 = 0LL;
         LODWORD(v129[0]) = v86;
-        v129[1] = (__int64)v120;
+        v129[1] = v120;
         *(_QWORD *)&v130 = v126;
         *((_QWORD *)&v130 + 1) = v125;
         if ( (*((_DWORD *)a1 + 56) & 0xEFFFFFFF) == 3 && !*((_BYTE *)a1 + 231) && (*(_DWORD *)a1 & 0x40) != 0 )

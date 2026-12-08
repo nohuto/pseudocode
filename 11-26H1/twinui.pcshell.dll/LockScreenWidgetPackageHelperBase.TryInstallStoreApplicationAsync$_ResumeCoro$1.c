@@ -136,10 +136,14 @@ LABEL_42:
         *(_QWORD *)(a1 + 640) = a1 + 32;
         v5 = *(_QWORD *)(a1 + 24);
         *(_QWORD *)(v5 + 308) = *(_QWORD *)(a1 + 704);
-        winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)(a1 + 688), (_QWORD *)(a1 + 568));
+        winrt::hstring::operator std::basic_string_view<unsigned short>(
+          (RTL_SRWLOCK *)(a1 + 688),
+          (HSTRING_HEADER *)(a1 + 568));
         std::wstring::assign((void **)(v5 + 320), *v6, *(_QWORD *)(a1 + 576));
         *(_QWORD *)(a1 + 656) = a1 + 24;
-        winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)(a1 + 696), (_QWORD *)(a1 + 584));
+        winrt::hstring::operator std::basic_string_view<unsigned short>(
+          (RTL_SRWLOCK *)(a1 + 696),
+          (HSTRING_HEADER *)(a1 + 584));
         std::wstring::assign((void **)(v5 + 352), *v7, *(_QWORD *)(a1 + 592));
         tip2::test_data_control<tip2::details::merged_data<_tip_SettingsStoreAppInstallerTest,_tip_SettingsStoreAppInstallerTest>>::close((volatile signed __int32 **)(a1 + 24));
         *(_QWORD *)(a1 + 624) = a1 - 112;
@@ -234,7 +238,7 @@ LABEL_15:
             started,
             (winrt *)(a1 + 184));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 176));
-          v19 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((__int64 *)(a1 + 184));
+          v19 = winrt::impl::consume_Windows_Internal_Shell_MeetAndChat_IMeetAndChatInstallResult<winrt::Windows::Internal::Shell::MeetAndChat::IMeetAndChatInstallResult>::FailureReason((RTL_SRWLOCK *)(a1 + 184));
           *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_SettingsStoreAppInstallerTest,_tip_SettingsStoreAppInstallerTest>>::operator->(
                          (volatile signed __int32 **)(a1 + 16),
                          (__int64 *)(a1 + 192))
@@ -324,7 +328,7 @@ LABEL_15:
           __1__event_revoker_UIAppInstallItem_InstallControl_Preview_Store_ApplicationModel_Windows_winrt___MP8type___abi_UIAppInstallItem_InstallControl_Preview_Store_ApplicationModel_Windows_winrt__X_impl_7_EAAHUevent_token_7___E1___989impl_7__BII_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 440));
           __1__event_revoker_UIAppInstallItem_InstallControl_Preview_Store_ApplicationModel_Windows_winrt___MP8type___abi_UIAppInstallItem_InstallControl_Preview_Store_ApplicationModel_Windows_winrt__X_impl_7_EAAHUevent_token_7___E1___989impl_7__BHI_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 320));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 184));
-          __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(a1 + 96);
+          __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((tagRECT *)(a1 + 96));
           v28 = (volatile signed __int32 **)(a1 + 88);
         }
         else

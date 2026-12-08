@@ -17,7 +17,7 @@ signed int __fastcall CDeviceSettingsProvider::GetDescription(CDeviceSettingsPro
     return -2147024809;
   }
   *a2 = 0LL;
-  if ( LoadStringW(&_ImageBase, 0x15C3u, Buffer, 260) )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, 0x15C3u, Buffer, 260) )
   {
     return AllocString((char *)Buffer, a2);
   }

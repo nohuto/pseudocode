@@ -44,7 +44,7 @@ __int64 __fastcall SmpCreatePagingFileDescriptor(__int64 a1)
       -1073741673);
     return v2;
   }
-  v4 = SmpParseCommandLine(a1, 0LL, &UnicodeString, 0LL, &String);
+  v4 = SmpParseCommandLine((PCUNICODE_STRING)a1, 0LL, &UnicodeString, 0LL, &String);
   v2 = v4;
   if ( v4 < 0 )
   {

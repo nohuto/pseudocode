@@ -32,13 +32,13 @@ void __fastcall PpmParkFindSpecificTopologyMask(
 {
   struct _KAFFINITY_EX *v12; // r13
   unsigned int NextProcessorIndex; // ebx
-  __int64 Prcb; // rax
+  struct _KPRCB *Prcb; // rax
   unsigned __int16 Size; // dx
   unsigned __int16 Count; // r15
   unsigned __int16 v17; // cx
   __int64 v18; // rax
   unsigned int v19; // eax
-  __int64 v20; // rax
+  struct _KPRCB *v20; // rax
   unsigned __int16 v21; // r8
   unsigned __int16 i; // dx
   struct _KAFFINITY_EX v25; // [rsp+30h] [rbp-D0h] BYREF
@@ -69,7 +69,7 @@ void __fastcall PpmParkFindSpecificTopologyMask(
       {
         NextProcessorIndex = KeFindNextProcessorIndexEx(&v26.Count, 0);
       }
-      RtlSubtractAffinityEx(a8, a2, (__int64)a8);
+      RtlSubtractAffinityEx(a8, a2, a8);
     }
     else
     {
@@ -79,7 +79,7 @@ void __fastcall PpmParkFindSpecificTopologyMask(
     {
       if ( a9 )
       {
-        RtlSubtractAffinityEx(a9, a2, (__int64)a9);
+        RtlSubtractAffinityEx(a9, a2, a9);
       }
       if ( a10 )
       {
@@ -88,7 +88,7 @@ void __fastcall PpmParkFindSpecificTopologyMask(
     }
     else
     {
-      Prcb = KeGetPrcb(NextProcessorIndex);
+      Prcb = (struct _KPRCB *)KeGetPrcb(NextProcessorIndex);
       KeGetTopologySiblingAffinityForProcessor(Prcb, a6, &v27.Count);
       if ( a7 == 1 )
       {
@@ -146,7 +146,7 @@ void __fastcall PpmParkFindSpecificTopologyMask(
         NextProcessorIndex = PpmParkSeedToIndex(&v26.Count, a4);
         if ( a9 )
         {
-          RtlSubtractAffinityEx(a9, a2, (__int64)a9);
+          RtlSubtractAffinityEx(a9, a2, a9);
         }
         if ( a10 )
         {
@@ -154,7 +154,7 @@ void __fastcall PpmParkFindSpecificTopologyMask(
         }
       }
       v19 = KeFindNextProcessorIndexEx(&v25.Count, NextProcessorIndex);
-      v20 = KeGetPrcb(v19);
+      v20 = (struct _KPRCB *)KeGetPrcb(v19);
       KeGetTopologySiblingAffinityForProcessor(v20, a6, &v27.Count);
 LABEL_18:
       RtlpCopyAffinityEx(a2, a2->Size, &v27);

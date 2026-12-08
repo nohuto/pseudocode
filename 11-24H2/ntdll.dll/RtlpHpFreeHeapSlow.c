@@ -24,7 +24,7 @@ _BOOL8 __fastcall RtlpHpFreeHeapSlow(__int64 a1, unsigned __int64 a2, int a3)
   unsigned __int64 v7; // rax
   int v8; // ebp
   int v9; // edx
-  BOOL v10; // esi
+  _BOOL8 v10; // rsi
   __int64 v12; // rcx
   __int64 v13; // r10
   __int64 v14; // rax
@@ -56,7 +56,7 @@ _BOOL8 __fastcall RtlpHpFreeHeapSlow(__int64 a1, unsigned __int64 a2, int a3)
         }
         if ( v8 < 0 )
         {
-          return 0;
+          goto LABEL_7;
         }
         v3 = v22;
       }
@@ -65,7 +65,9 @@ _BOOL8 __fastcall RtlpHpFreeHeapSlow(__int64 a1, unsigned __int64 a2, int a3)
   if ( (a3 & 0x2000) != 0 && RtlpHpSizeHeap(a1, a2, a3) == -1 )
   {
     RtlpLogHeapFailure(9, a1, a2, 0LL, 0LL, 0LL);
-    return 0;
+LABEL_7:
+    LODWORD(v10) = 0;
+    return v10;
   }
   if ( RtlpHpStackLoggingEnabled(a1) )
   {
@@ -92,12 +94,12 @@ LABEL_19:
         v21 = RtlpHpSegFreeInternal(v13, a2, v19, &v22);
         v3 = v22;
       }
-      v10 = v21;
+      LODWORD(v10) = v21;
     }
     else
     {
       RtlpLogHeapFailure(9, *(_QWORD *)(v13 + 56), a2, 0LL, 0LL, 0LL);
-      v10 = 0;
+      LODWORD(v10) = 0;
     }
     goto LABEL_23;
   }

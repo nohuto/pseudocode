@@ -22,7 +22,7 @@ __int64 __fastcall detail::vector_facade<float,detail::buffer_impl<float,6,1,det
         unsigned int *a2)
 {
   __int64 v2; // rdi
-  _QWORD *v3; // r12
+  __int64 *v3; // r12
   __int64 v4; // r15
   __int64 *v5; // r13
   unsigned __int64 v7; // rsi

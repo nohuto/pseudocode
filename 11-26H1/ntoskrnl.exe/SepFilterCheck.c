@@ -38,20 +38,20 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
   volatile signed __int32 *v7; // r15
   unsigned int v8; // r8d
   __int16 v9; // ax
-  __int64 v10; // rsi
+  ACL *v10; // rsi
   PVOID *p_P; // r12
-  __int64 v12; // rax
+  ACL *v12; // rax
   char v13; // r13
   ULONG_PTR v14; // rbx
   char v15; // cl
   __int64 v16; // rax
   unsigned int v17; // r15d
-  __int64 i; // r14
-  __int64 v19; // r13
+  ACL *i; // r14
+  ACL *v19; // r13
   unsigned int v20; // r8d
   ULONG_PTR v21; // rsi
   unsigned __int8 v22; // di
-  _QWORD *v23; // rdx
+  struct _KLOCK_ENTRY *v23; // rdx
   struct _KTHREAD *v24; // r8
   int v25; // r14d
   int v26; // r14d
@@ -79,13 +79,13 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
   int v49; // r12d
   unsigned int v50; // r8d
   __int64 v51; // r9
-  __int64 v52; // rdx
+  OWNER_ENTRY *v52; // rdx
   unsigned __int64 v53; // rcx
   __int64 v54; // rdx
   ULONG_PTR *v55; // r10
-  __int64 v56; // rdx
+  OWNER_ENTRY *v56; // rdx
   unsigned __int64 v57; // r9
-  __int64 v58; // r8
+  OWNER_ENTRY *v58; // r8
   unsigned __int8 v59; // r14
   __int64 j; // rdi
   char v61; // cl
@@ -176,14 +176,14 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
   {
     if ( v9 >= 0 )
     {
-      v10 = *(_QWORD *)(a1 + 24);
+      v10 = *(ACL **)(a1 + 24);
     }
     else
     {
       v16 = *(unsigned int *)(a1 + 12);
       if ( (_DWORD)v16 )
       {
-        v10 = a1 + v16;
+        v10 = (ACL *)(a1 + v16);
       }
       else
       {
@@ -201,7 +201,7 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
   {
     p_P = a2;
   }
-  v12 = v10 + 8;
+  v12 = v10 + 1;
   v13 = 0;
   v118 = 0;
   if ( v10 )
@@ -211,28 +211,28 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
       while ( 2 )
       {
         v17 = 0;
-        for ( i = v12; ; i += *(unsigned __int16 *)(i + 2) )
+        for ( i = v12; ; i = (ACL *)((char *)i + i->AclSize) )
         {
-          if ( v17 >= *(unsigned __int16 *)(v10 + 4) )
+          if ( v17 >= v10->AceCount )
           {
             goto LABEL_22;
           }
-          if ( v17 >= v8 && *(_BYTE *)i == 21 )
+          if ( v17 >= v8 && i->AclRevision == 21 )
           {
             break;
           }
           ++v17;
         }
-        if ( !i || (*(_BYTE *)(i + 1) & 8) != 0 )
+        if ( !i || (i->Sbz1 & 8) != 0 )
         {
           v19 = i;
           v20 = v17;
         }
         else
         {
-          v95 = *(unsigned __int16 *)(i + 2) - (unsigned __int16)(4 * (*(unsigned __int8 *)(i + 9) + 2));
-          v123 = (unsigned __int16)(4 * (*(unsigned __int8 *)(i + 9) + 2));
-          if ( v95 - 8 <= 0 || (v121 = *(_DWORD *)(i + 4), (v121 & 0xFF000000) != 0) )
+          v95 = i->AclSize - (unsigned __int16)(4 * (i[1].Sbz1 + 2));
+          v123 = (unsigned __int16)(4 * (i[1].Sbz1 + 2));
+          if ( v95 - 8 <= 0 || (v121 = *(_DWORD *)&i->AceCount, (v121 & 0xFF000000) != 0) )
           {
             LODWORD(v124) = -1073741705;
             goto LABEL_22;
@@ -271,7 +271,7 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
             v100 = 0LL;
             v124 = 0LL;
           }
-          v126 = (_DWORD *)(i + (unsigned __int16)v123 + 8LL);
+          v126 = (_DWORD *)((char *)&i[1] + (unsigned __int16)v123);
           LODWORD(v124) = AuthzBasepEvaluateAceCondition(
                             (__int64)v120,
                             *((_QWORD *)v120 + 97),
@@ -281,7 +281,7 @@ __int64 __fastcall SepFilterCheck(__int64 a1, PVOID *a2, volatile signed __int32
                             v100,
                             v124,
                             v126,
-                            (unsigned int)*(unsigned __int16 *)(i + 2) - v123 - 8,
+                            (unsigned int)i->AclSize - v123 - 8,
                             1,
                             0,
                             &v122);
@@ -296,7 +296,7 @@ LABEL_22:
           if ( v122 != 1 )
           {
             v113 = v118;
-            if ( (*(_BYTE *)(i + 1) & 0x40) != 0 )
+            if ( (i->Sbz1 & 0x40) != 0 )
             {
               v113 = 1;
             }
@@ -330,7 +330,7 @@ LABEL_22:
                               v104,
                               v105,
                               v126,
-                              (unsigned int)*(unsigned __int16 *)(i + 2) - v123 - 8,
+                              (unsigned int)i->AclSize - v123 - 8,
                               1,
                               1,
                               &v122);
@@ -343,13 +343,13 @@ LABEL_22:
             {
               v111 = v118;
               v8 = v17 + 1;
-              if ( (*(_BYTE *)(i + 1) & 0x40) != 0 )
+              if ( (i->Sbz1 & 0x40) != 0 )
               {
                 v111 = 1;
               }
               v118 = v111;
               v6 &= v121 | 0x1000000;
-              v12 = v10 + 8;
+              v12 = v10 + 1;
               continue;
             }
           }
@@ -366,7 +366,7 @@ LABEL_22:
         goto LABEL_22;
       }
       v8 = v20 + 1;
-      v12 = v10 + 8;
+      v12 = v10 + 1;
       continue;
     }
   }
@@ -465,9 +465,9 @@ LABEL_98:
       KiRaiseIrqlProcessIrqlFlags(v22, 2);
     }
     LockHandle.OldIrql = v22;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v23 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v14 + 96), (__int64)&LockHandle);
+      v23 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v14 + 96), (__int64)&LockHandle);
       if ( v23 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v23);
@@ -486,8 +486,8 @@ LABEL_98:
     }
     if ( *(char *)(v14 + 26) < 0 )
     {
-      v25 = DWORD1(PerfGlobalGroupMask);
-      if ( ExpResourceEnforcesOwnershipTransfer(v14) && *(_QWORD *)(v14 + 48) != v21 )
+      v25 = DWORD1(PerfGlobalGroupMask[0]);
+      if ( ExpResourceEnforcesOwnershipTransfer((PERESOURCE)v14) && *(_QWORD *)(v14 + 48) != v21 )
       {
         KeBugCheckEx(0xE3u, v14, v21, *(_QWORD *)(v14 + 16), 1uLL);
       }
@@ -508,7 +508,7 @@ LABEL_48:
         }
         goto LABEL_50;
       }
-      ExpFreeOwnerEntry(v14 + 48);
+      ExpFreeOwnerEntry((OWNER_ENTRY *)(v14 + 48));
       v28 = *(_DWORD *)(v14 + 68);
       v29 = 0LL;
       v30 = *(_BYTE *)(v14 + 26);
@@ -562,46 +562,45 @@ LABEL_42:
       v27 = 0;
       goto LABEL_48;
     }
-    v49 = DWORD1(PerfGlobalGroupMask);
+    v49 = DWORD1(PerfGlobalGroupMask[0]);
     v50 = 0;
     if ( (v21 & 3) == 0 )
     {
       v50 = *(unsigned __int8 *)(v21 + 1120);
     }
     v51 = *(_QWORD *)(v14 + 48);
-    v52 = v14 + 48;
+    v52 = (OWNER_ENTRY *)(v14 + 48);
     if ( v51 != v21 )
     {
       v53 = v51 != 0;
       if ( !v50
         || (v54 = *(_QWORD *)(v14 + 16)) == 0
         || v50 >= *(_DWORD *)(v54 + 8)
-        || (v52 = 16LL * v50 + v54, *(_QWORD *)v52 != v21) )
+        || (v52 = (OWNER_ENTRY *)(16LL * v50 + v54), v52->OwnerThread != v21) )
       {
         v55 = (ULONG_PTR *)(v14 + 16);
-        v56 = *(_QWORD *)(v14 + 16);
+        v56 = *(OWNER_ENTRY **)(v14 + 16);
         if ( !v56
           || (v57 = *(unsigned int *)(v14 + 64) + (unsigned __int64)*(unsigned int *)(v14 + 72),
-              v58 = v56 + 16LL * *(unsigned int *)(v56 + 8),
-              v52 = v56 + 16,
+              v58 = &v56[v56->TableSize],
+              v52 = v56 + 1,
               v53 >= v57) )
         {
 LABEL_109:
           KeBugCheckEx(0xE3u, v14, v21, *v55, 2uLL);
         }
-        while ( *(_QWORD *)v52 != v21 )
+        while ( v52->OwnerThread != v21 )
         {
-          if ( !*(_QWORD *)v52 || (++v53, v53 != v57) )
+          if ( !v52->OwnerThread || (++v53, v53 != v57) )
           {
-            v52 += 16LL;
-            if ( v52 != v58 )
+            if ( ++v52 != v58 )
             {
               continue;
             }
           }
           goto LABEL_109;
         }
-        KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)(v52 - *(_DWORD *)v55) >> 4;
+        KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)v52 - *(_DWORD *)v55) >> 4;
       }
     }
     if ( !v52 )
@@ -610,8 +609,8 @@ LABEL_109:
       goto LABEL_109;
     }
     v65 = v49 & 0x20000;
-    v66 = *(_DWORD *)(v52 + 8) & 7 | (8 * (*(_DWORD *)(v52 + 8) >> 3) - 8);
-    *(_DWORD *)(v52 + 8) = v66;
+    v66 = v52->TableSize & 7 | (8 * (v52->TableSize >> 3) - 8);
+    v52->TableSize = v66;
     if ( v66 >= 8 )
     {
       v76 = v66 >> 3;
@@ -783,7 +782,7 @@ LABEL_153:
           v131[1] = 48LL;
           HIDWORD(v129) = KeGetCurrentThread()[1].CurrentRunTime;
           v131[0] = &v128;
-          EtwTraceKernelEvent((unsigned int)v131, 1, 537001984, 1323, 23074818);
+          EtwTraceKernelEvent((__int64)v131, 1u, 0x20020000u, 1323, 0x1601802u);
         }
 LABEL_162:
         *((_DWORD *)v82 + 7) = 0;

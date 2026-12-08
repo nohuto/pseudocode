@@ -91,9 +91,9 @@ __int64 __fastcall CmLoadKey(
   __int64 v65; // [rsp+128h] [rbp+28h]
   PVOID *v66; // [rsp+130h] [rbp+30h]
   __int64 v67; // [rsp+138h] [rbp+38h]
-  __int16 *v68; // [rsp+140h] [rbp+40h]
+  char *v68; // [rsp+140h] [rbp+40h]
   __int64 v69; // [rsp+148h] [rbp+48h]
-  __int16 *v70; // [rsp+150h] [rbp+50h]
+  char *v70; // [rsp+150h] [rbp+50h]
   __int64 v71; // [rsp+158h] [rbp+58h]
   PVOID *v72; // [rsp+160h] [rbp+60h]
   __int64 v73; // [rsp+168h] [rbp+68h]
@@ -352,8 +352,8 @@ LABEL_47:
           v36 = *(unsigned __int8 *)(v16 + 394);
           v64 = &Privileges;
           v66 = (PVOID *)&v51;
-          v68 = (__int16 *)v48;
-          v70 = &v50;
+          v68 = v48;
+          v70 = (char *)&v50;
           v72 = &v52;
           v76 = v16 + 12;
           v80 = v16 + 108;
@@ -396,8 +396,8 @@ LABEL_47:
           v39 = *(unsigned __int8 *)(v16 + 394);
           v64 = (PPRIVILEGE_SET *)&v51;
           v66 = &v52;
-          v68 = &v50;
-          v70 = (__int16 *)v48;
+          v68 = (char *)&v50;
+          v70 = v48;
           v74 = v16 + 12;
           v75 = (unsigned int)(12 * v38);
           v78 = v16 + 108;

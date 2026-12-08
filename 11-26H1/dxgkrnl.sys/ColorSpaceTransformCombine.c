@@ -9,18 +9,21 @@
  *     memmove
  */
 
-__int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 a3)
+__int64 __fastcall ColorSpaceTransformCombine(
+        const void **a1,
+        struct _D3DKMDT_GAMMA_RAMP *a2,
+        struct _D3DKMDT_GAMMA_RAMP *a3)
 {
-  int v6; // eax
-  _DWORD *v7; // rax
-  void *v8; // r13
-  _DWORD *v9; // rcx
-  _DWORD *v10; // rax
-  const void *v11; // r11
+  D3DDDI_GAMMARAMP_TYPE Type; // eax
+  D3DDDI_GAMMA_RAMP_RGB256x3x16 *pRgb256x3x16; // rax
+  USHORT *v8; // r13
+  USHORT *v9; // rcx
+  USHORT *v10; // rax
+  char *v11; // r11
   int v12; // r10d
   unsigned int v13; // esi
   __int64 i; // r14
-  float *v15; // r9
+  float *Red; // r9
   int v16; // r15d
   __int64 v17; // r8
   __int64 v18; // rdx
@@ -40,61 +43,61 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
   float v33; // xmm0_4
   float v34; // xmm0_4
   bool v35; // zf
-  _DWORD *v36; // rax
+  D3DDDI_GAMMA_RAMP_RGB256x3x16 *v36; // rax
   int v37; // eax
   _DWORD *v38; // rax
-  _DWORD *v39; // [rsp+80h] [rbp+18h]
-  _DWORD *v40; // [rsp+88h] [rbp+20h]
+  USHORT *v39; // [rsp+80h] [rbp+18h]
+  USHORT *v40; // [rsp+88h] [rbp+20h]
 
   if ( !a3 )
   {
     return 3221225485LL;
   }
-  v6 = *a2;
-  if ( *a2 == 1 )
+  Type = a2->Type;
+  if ( a2->Type == D3DDDI_GAMMARAMP_DEFAULT )
   {
-    if ( *((_QWORD *)a2 + 1) || *((_QWORD *)a2 + 2) )
+    if ( a2->DataSize || a2->Data.pRgb256x3x16 )
     {
       return 3223192391LL;
     }
   }
   else
   {
-    if ( v6 == 2 )
+    if ( Type == D3DDDI_GAMMARAMP_RGB256x3x16 )
     {
-      v35 = *((_QWORD *)a2 + 1) == 1536LL;
+      v35 = a2->DataSize == 1536;
     }
     else
     {
-      if ( v6 != 3 )
+      if ( Type != D3DDDI_GAMMARAMP_DXGI_1 )
       {
         return 3223192391LL;
       }
-      v35 = *((_QWORD *)a2 + 1) == 12324LL;
+      v35 = a2->DataSize == 12324;
     }
-    if ( !v35 || !*((_QWORD *)a2 + 2) )
+    if ( !v35 || !a2->Data.pRgb256x3x16 )
     {
       return 3223192391LL;
     }
   }
-  if ( *(_DWORD *)a3 == 4 )
+  if ( a3->Type == D3DDDI_GAMMARAMP_MATRIX_3x4 )
   {
-    v7 = *(_DWORD **)(a3 + 16);
-    v8 = v7 + 13;
-    v9 = v7 + 14;
-    v10 = v7 + 15;
+    pRgb256x3x16 = a3->Data.pRgb256x3x16;
+    v8 = &pRgb256x3x16->Red[26];
+    v9 = &pRgb256x3x16->Red[28];
+    v10 = &pRgb256x3x16->Red[30];
   }
   else
   {
-    if ( *(_DWORD *)a3 != 5 )
+    if ( a3->Type != (D3DDDI_GAMMARAMP_MATRIX_3x4|D3DDDI_GAMMARAMP_DEFAULT) )
     {
       return 3223192391LL;
     }
-    v36 = *(_DWORD **)(a3 + 16);
-    v8 = v36 + 1;
-    *v36 = 1;
-    v9 = v36 + 2;
-    v10 = v36 + 3;
+    v36 = a3->Data.pRgb256x3x16;
+    v8 = &v36->Red[2];
+    *(_DWORD *)v36->Red = 1;
+    v9 = &v36->Red[4];
+    v10 = &v36->Red[6];
   }
   v11 = 0LL;
   v40 = v10;
@@ -102,12 +105,12 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
   if ( a1 )
   {
     v37 = *(_DWORD *)a1;
-    if ( *(_DWORD *)a1 == *(_DWORD *)a3 )
+    if ( *(_DWORD *)a1 == a3->Type )
     {
       if ( v37 == 4 )
       {
-        memmove(*(void **)(a3 + 16), a1[2], 0x30uLL);
-        *(_DWORD *)(*(_QWORD *)(a3 + 16) + 48LL) = *((_DWORD *)a1[2] + 12);
+        memmove(a3->Data.pRgb256x3x16, a1[2], 0x30uLL);
+        *(_DWORD *)&a3->Data.pRgb256x3x16->Red[24] = *((_DWORD *)a1[2] + 12);
         v11 = (char *)a1[2] + 52;
       }
       else if ( v37 == 5 )
@@ -115,7 +118,7 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
         v38 = a1[2];
         if ( *v38 == 1 )
         {
-          v11 = v38 + 1;
+          v11 = (char *)(v38 + 1);
         }
       }
       goto LABEL_8;
@@ -123,7 +126,7 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
     return 3223192391LL;
   }
 LABEL_8:
-  if ( *a2 == 1 )
+  if ( a2->Type == D3DDDI_GAMMARAMP_DEFAULT )
   {
     if ( v11 )
     {
@@ -136,31 +139,31 @@ LABEL_8:
     v13 = 0;
     for ( i = 0LL; i != 4096; ++i )
     {
-      v15 = (float *)*((_QWORD *)a2 + 2);
+      Red = (float *)a2->Data.pRgb256x3x16->Red;
       v16 = 4095 - v12;
-      if ( *a2 == 2 )
+      if ( a2->Type == D3DDDI_GAMMARAMP_RGB256x3x16 )
       {
         if ( v12 )
         {
           v17 = v13 + 1;
-          v18 = ((v16 * *((unsigned __int16 *)v15 + v13) + v12 * (unsigned int)*((unsigned __int16 *)v15 + v17))
+          v18 = ((v16 * *((unsigned __int16 *)Red + v13) + v12 * (unsigned int)*((unsigned __int16 *)Red + v17))
                * (unsigned __int128)0x10010010010011uLL) >> 64;
           v19 = (v18
-               + (((unsigned __int64)(v16 * *((unsigned __int16 *)v15 + v13)
-                                    + v12 * (unsigned int)*((unsigned __int16 *)v15 + v17))
+               + (((unsigned __int64)(v16 * *((unsigned __int16 *)Red + v13)
+                                    + v12 * (unsigned int)*((unsigned __int16 *)Red + v17))
                  - v18) >> 1)) >> 15;
-          v20 = (v16 * *((unsigned __int16 *)v15 + v13 + 256)
-               + v12 * (unsigned int)*((unsigned __int16 *)v15 + v17 + 256))
+          v20 = (v16 * *((unsigned __int16 *)Red + v13 + 256)
+               + v12 * (unsigned int)*((unsigned __int16 *)Red + v17 + 256))
               / 0xFFF0;
-          v21 = (v16 * *((unsigned __int16 *)v15 + v13 + 512)
-               + v12 * (unsigned int)*((unsigned __int16 *)v15 + v17 + 512))
+          v21 = (v16 * *((unsigned __int16 *)Red + v13 + 512)
+               + v12 * (unsigned int)*((unsigned __int16 *)Red + v17 + 512))
               / 0xFFF0;
         }
         else
         {
-          LODWORD(v19) = *((unsigned __int16 *)v15 + v13) >> 4;
-          v20 = *((unsigned __int16 *)v15 + v13 + 256) >> 4;
-          v21 = *((unsigned __int16 *)v15 + v13 + 512) >> 4;
+          LODWORD(v19) = *((unsigned __int16 *)Red + v13) >> 4;
+          v20 = *((unsigned __int16 *)Red + v13 + 256) >> 4;
+          v21 = *((unsigned __int16 *)Red + v13 + 512) >> 4;
         }
         v22 = v12 + 255;
         v12 -= 3840;
@@ -182,19 +185,19 @@ LABEL_8:
       {
         if ( v12 )
         {
-          v29 = (float)((float)((float)v12 * v15[3 * v13 + 9]) + (float)((float)v16 * v15[3 * v13 + 6])) / 4095.0;
-          v30 = (float)((float)((float)v12 * v15[3 * v13 + 11]) + (float)((float)v16 * v15[3 * v13 + 8])) / 4095.0;
-          v31 = (float)((float)((float)v12 * v15[3 * v13 + 10]) + (float)((float)v16 * v15[3 * v13 + 7])) / 4095.0;
+          v29 = (float)((float)((float)v12 * Red[3 * v13 + 9]) + (float)((float)v16 * Red[3 * v13 + 6])) / 4095.0;
+          v30 = (float)((float)((float)v12 * Red[3 * v13 + 11]) + (float)((float)v16 * Red[3 * v13 + 8])) / 4095.0;
+          v31 = (float)((float)((float)v12 * Red[3 * v13 + 10]) + (float)((float)v16 * Red[3 * v13 + 7])) / 4095.0;
         }
         else
         {
-          v29 = v15[3 * v13 + 6];
-          v31 = v15[3 * v13 + 7];
-          v30 = v15[3 * v13 + 8];
+          v29 = Red[3 * v13 + 6];
+          v31 = Red[3 * v13 + 7];
+          v30 = Red[3 * v13 + 8];
         }
-        v24 = (float)(v29 * *v15) + v15[3];
-        v26 = (float)(v31 * v15[1]) + v15[4];
-        v25 = (float)(v30 * v15[2]) + v15[5];
+        v24 = (float)(v29 * *Red) + Red[3];
+        v26 = (float)(v31 * Red[1]) + Red[4];
+        v25 = (float)(v30 * Red[2]) + Red[5];
         if ( v24 < 0.0 )
         {
           v32 = 0.0;
@@ -235,16 +238,16 @@ LABEL_8:
       v27 = 3 * i;
       if ( v11 )
       {
-        *((_DWORD *)v8 + 3 * i) = *((_DWORD *)v11 + 3 * (unsigned int)v19);
-        v39[3 * i] = *((_DWORD *)v11 + 3 * (unsigned int)v20 + 1);
-        v25 = *((float *)v11 + 3 * (unsigned int)v21 + 2);
+        *(_DWORD *)&v8[6 * i] = *(_DWORD *)&v11[12 * (unsigned int)v19];
+        *(_DWORD *)&v39[6 * i] = *(_DWORD *)&v11[12 * v20 + 4];
+        v25 = *(float *)&v11[12 * v21 + 8];
       }
       else
       {
-        *((float *)v8 + 3 * i) = v24;
-        *(float *)&v39[3 * i] = v26;
+        *(float *)&v8[6 * i] = v24;
+        *(float *)&v39[6 * i] = v26;
       }
-      *(float *)&v40[v27] = v25;
+      *(float *)&v40[2 * v27] = v25;
     }
   }
   return 0LL;

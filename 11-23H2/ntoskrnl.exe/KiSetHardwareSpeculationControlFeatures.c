@@ -7,10 +7,10 @@
  *     KiDetectHardwareSpecControlFeatures
  */
 
-char __fastcall KiSetHardwareSpeculationControlFeatures(__int64 a1, char a2)
+char __fastcall KiSetHardwareSpeculationControlFeatures(struct _KPRCB *a1, char a2)
 {
   unsigned int v3; // r8d
-  _BYTE *v4; // rdx
+  unsigned __int8 *p_BpbFeatures; // rdx
   char result; // al
   __int64 v6; // [rsp+20h] [rbp-38h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-28h] BYREF
@@ -22,16 +22,16 @@ char __fastcall KiSetHardwareSpeculationControlFeatures(__int64 a1, char a2)
   *(_OWORD *)BugCheckParameter3 = 0LL;
   KiDetectHardwareSpecControlFeatures(a1, a2, (__int64)BugCheckParameter3, &v9, v6);
   v3 = BugCheckParameter3[0];
-  v4 = (_BYTE *)(a1 + 1762);
+  p_BpbFeatures = &a1->BpbFeatures;
   if ( (BugCheckParameter3[0] & 0x20) != 0 )
   {
-    *v4 |= 4u;
+    *p_BpbFeatures |= 4u;
   }
   if ( (_BYTE)KiKernelCetEnabled )
   {
-    *v4 |= 8u;
+    *p_BpbFeatures |= 8u;
   }
-  if ( *(_DWORD *)(a1 + 36) )
+  if ( a1->Number )
   {
     result = KiCpu0HardwareFlags;
     if ( (unsigned int)KiCpu0HardwareFlags != (unsigned __int64)v3 )
@@ -57,7 +57,7 @@ char __fastcall KiSetHardwareSpeculationControlFeatures(__int64 a1, char a2)
   if ( (*(_QWORD *)&v3 & 0x400000LL) != 0 )
   {
     result = 0x80;
-    *(_WORD *)(a1 + 1760) |= 0x80u;
+    a1->BpbState |= 0x80u;
   }
   return result;
 }

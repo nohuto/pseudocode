@@ -29,14 +29,14 @@ __int64 __fastcall LdrpFindLoadedDllByName(
   _BYTE *v14; // rcx
   _BYTE *v15; // rcx
   char *v16; // rcx
-  _OWORD v17[3]; // [rsp+30h] [rbp-38h] BYREF
+  UNICODE_STRING v17[3]; // [rsp+30h] [rbp-38h] BYREF
 
   v8 = String1;
   v17[0] = 0LL;
   if ( !String1 )
   {
-    LdrpGetBaseNameFromFullName((__int64)a2, (__int64)v17);
-    v8 = (UNICODE_STRING *)v17;
+    LdrpGetBaseNameFromFullName((UNICODE_STRING *)a2, v17);
+    v8 = v17;
   }
   v9 = LdrpHashUnicodeString(&v8->Length);
   RtlAcquireSRWLockShared(&LdrpModuleDatatableLock);

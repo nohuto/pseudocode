@@ -10,32 +10,32 @@
  *     ObFastDereferenceObject
  */
 
-void __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
+void __fastcall IopDequeueIrpFromFileObject(IRP *a1, __int64 a2)
 {
   KSPIN_LOCK *v2; // rdi
   KIRQL v4; // al
-  _QWORD *v5; // rdx
+  LIST_ENTRY *p_ThreadListEntry; // rdx
   KIRQL v6; // si
-  __int64 v7; // r8
-  _QWORD *v8; // rcx
+  struct _LIST_ENTRY *Flink; // r8
+  struct _LIST_ENTRY *Blink; // rcx
 
   v2 = (KSPIN_LOCK *)(a2 + 184);
   v4 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a2 + 184));
-  v5 = (_QWORD *)(a1 + 32);
+  p_ThreadListEntry = &a1->ThreadListEntry;
   v6 = v4;
-  v7 = *(_QWORD *)(a1 + 32);
-  if ( *(_QWORD *)(v7 + 8) != a1 + 32 || (v8 = *(_QWORD **)(a1 + 40), (_QWORD *)*v8 != v5) )
+  Flink = a1->ThreadListEntry.Flink;
+  if ( Flink->Blink != &a1->ThreadListEntry || (Blink = a1->ThreadListEntry.Blink, Blink->Flink != p_ThreadListEntry) )
   {
     __fastfail(3u);
   }
-  *v8 = v7;
-  *(_QWORD *)(v7 + 8) = v8;
-  *(_QWORD *)(a1 + 40) = a1 + 32;
-  *v5 = v5;
+  Blink->Flink = Flink;
+  Flink->Blink = Blink;
+  a1->ThreadListEntry.Blink = &a1->ThreadListEntry;
+  p_ThreadListEntry->Flink = p_ThreadListEntry;
   ObFastDereferenceObject(
     (signed __int64 *)&KeGetCurrentThread()[1].SchedulerApc.SystemArgument2,
-    *(_QWORD *)(a1 + 88) & 0xFFFFFFFFFFFFFFF9uLL,
+    a1->Overlay.AllocationSize.QuadPart & 0xFFFFFFFFFFFFFFF9uLL,
     1883467593LL);
-  *(_DWORD *)(a1 + 16) = *(_DWORD *)(a1 + 16) & 0xFFFF5FFF | 0x8000;
+  a1->Flags = a1->Flags & 0xFFFF5FFF | 0x8000;
   KeReleaseSpinLock(v2, v6);
 }

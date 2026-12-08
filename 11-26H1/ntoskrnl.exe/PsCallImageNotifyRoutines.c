@@ -62,7 +62,7 @@ _QWORD *__fastcall PsCallImageNotifyRoutines(unsigned __int16 *a1, __int64 a2, _
   {
     v11 = 0LL;
   }
-  if ( (PerfGlobalGroupMask & 4) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 4) != 0 )
   {
     PerfLogImageLoad(v10, a2, (int *)(a3 + 8));
   }

@@ -54,7 +54,7 @@ void __fastcall PpmInstallFeedbackCounters(__int64 a1, __int64 a2, char a3)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v7);
   }
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
-  PpmContinueActiveTimeAccumulation(a1, PerformanceCounter.QuadPart);
+  PpmContinueActiveTimeAccumulation((struct _KPRCB *)a1, PerformanceCounter.QuadPart);
   v10 = KeDisableInterrupts();
   KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 35104));
   for ( i = 0LL; i != 2; ++i )

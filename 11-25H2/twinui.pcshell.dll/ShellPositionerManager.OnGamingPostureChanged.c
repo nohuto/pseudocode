@@ -33,7 +33,7 @@ __int64 __fastcall ShellPositionerManager::OnGamingPostureChanged(ShellPositione
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
   unsigned int v21; // [rsp+70h] [rbp+40h] BYREF
   __int64 v22; // [rsp+80h] [rbp+50h] BYREF
-  __int64 v23; // [rsp+88h] [rbp+58h] BYREF
+  struct IUnknown v23; // [rsp+88h] [rbp+58h] BYREF
 
   if ( *((_QWORD *)this + 24) )
   {
@@ -84,15 +84,15 @@ LABEL_10:
         }
         for ( i = 0; i < v21; ++i )
         {
-          v23 = 0LL;
+          v23.lpVtbl = 0LL;
           v16 = v22;
           v17 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v22 + 32LL);
           v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v23);
           if ( v17(v16, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v18) >= 0 )
           {
-            v19 = (*(__int64 (__fastcall **)(char *, __int64, __int64))(*(_QWORD *)v7 + 32LL))(
+            v19 = (*(__int64 (__fastcall **)(char *, IUnknownVtbl *, __int64))(*(_QWORD *)v7 + 32LL))(
                     (char *)this + 88,
-                    v23,
+                    v23.lpVtbl,
                     4LL);
             if ( v19 < 0 )
             {
@@ -103,7 +103,7 @@ LABEL_10:
                 (const char *)(unsigned int)v19);
             }
           }
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v23);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
       }

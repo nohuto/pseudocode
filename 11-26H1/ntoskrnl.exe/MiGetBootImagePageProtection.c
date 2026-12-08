@@ -6,17 +6,17 @@
  *     MiComputeDriverProtection
  */
 
-__int64 __fastcall MiGetBootImagePageProtection(unsigned int a1, __int64 a2, __int64 a3, _QWORD *a4)
+__int64 __fastcall MiGetBootImagePageProtection(unsigned int a1, PIMAGE_NT_HEADERS a2, __int64 a3, _QWORD *a4)
 {
   _DWORD *v4; // r10
   unsigned int v7; // r11d
   unsigned int v8; // ecx
   unsigned int v9; // r8d
   __int64 v10; // r10
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  unsigned __int64 v13; // r9
-  unsigned __int64 v14; // rbx
+  __int64 NumberOfSections; // rax
+  char *v12; // rdx
+  char *v13; // r9
+  char *v14; // rbx
   unsigned int v15; // eax
   __int64 v16; // r9
   __int64 result; // rax
@@ -31,22 +31,22 @@ __int64 __fastcall MiGetBootImagePageProtection(unsigned int a1, __int64 a2, __i
   }
   else
   {
-    v11 = *(unsigned __int16 *)(a2 + 6);
+    NumberOfSections = a2->FileHeader.NumberOfSections;
     v10 = 0LL;
-    v12 = a2 + *(unsigned __int16 *)(a2 + 20);
+    v12 = (char *)a2 + a2->FileHeader.SizeOfOptionalHeader;
     v9 = 1;
     v13 = v12 + 24;
-    v14 = v12 + 8 * (v11 + 4 * v11 + 3);
+    v14 = &v12[32 * NumberOfSections + 24 + 8 * NumberOfSections];
     while ( v13 < v14 )
     {
-      if ( v7 < *(_DWORD *)(v13 + 12) )
+      if ( v7 < *((_DWORD *)v13 + 3) )
       {
         goto LABEL_10;
       }
-      v15 = MiComputeDriverProtection(*(_DWORD *)(v13 + 36));
+      v15 = MiComputeDriverProtection(*((_DWORD *)v13 + 9));
       v10 = v16;
       v9 = v15;
-      v13 = v16 + 40;
+      v13 = (char *)(v16 + 40);
     }
     v10 = 0LL;
     v9 = (*(_DWORD *)(a3 + 16) >> 5) & 0x1F;

@@ -7,7 +7,7 @@
  *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
  */
 
-__int64 __fastcall LoggerHelpers::GetGroupNameFromLocalType(int a1, _QWORD *a2)
+__int64 __fastcall LoggerHelpers::GetGroupNameFromLocalType(int a1, HSTRING_HEADER *a2)
 {
   int v3; // ebx
   int v4; // ecx
@@ -18,7 +18,7 @@ __int64 __fastcall LoggerHelpers::GetGroupNameFromLocalType(int a1, _QWORD *a2)
   __int64 v10; // [rsp+28h] [rbp-18h]
   __int64 v11; // [rsp+30h] [rbp-10h]
 
-  *a2 = 0LL;
+  a2->Reserved.Reserved1 = 0LL;
   v9 = 0LL;
   v3 = -2147024809;
   v10 = 0LL;
@@ -62,10 +62,10 @@ __int64 __fastcall LoggerHelpers::GetGroupNameFromLocalType(int a1, _QWORD *a2)
   v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          &v9,
          (__int64)v7,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( v3 >= 0 )
   {
-    *a2 = v9;
+    a2->Reserved.Reserved1 = v9;
     v9 = 0LL;
     v11 = 0LL;
     v10 = 0LL;

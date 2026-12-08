@@ -36,7 +36,7 @@ char __fastcall CRearrangeBehavior::_CheckForAutoScroll(CRearrangeBehavior *this
     return v5;
   }
   v13 = 0;
-  AutoScrollRegionForPoint = CRearrangeBehavior::GetAutoScrollRegionForPoint((__int64)this, (int *)a2, &v13);
+  AutoScrollRegionForPoint = CRearrangeBehavior::GetAutoScrollRegionForPoint((__int64)this, a2, &v13);
   v9 = v13;
   if ( AutoScrollRegionForPoint )
   {

@@ -94,12 +94,12 @@ NTSTATUS NtNotifyChangeMultipleKeys(
   __int64 *v53; // rax
   __int64 *v54; // rsi
   _QWORD *v55; // rbx
-  __int64 v56; // r14
-  __int64 v57; // r14
-  __int64 v58; // r14
+  _EX_RUNDOWN_REF *v56; // r14
+  _EX_RUNDOWN_REF *v57; // r14
+  _EX_RUNDOWN_REF *v58; // r14
   ULONG v59; // ebx
   unsigned __int64 v60; // rcx
-  __int64 v61; // r12
+  _EX_RUNDOWN_REF *v61; // r12
   __int64 v62; // rcx
   _QWORD *v63; // rax
   void *CurrentIrql; // r11
@@ -109,8 +109,8 @@ NTSTATUS NtNotifyChangeMultipleKeys(
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
   int v70; // edx
-  __int64 v71; // r12
-  __int64 v72; // r12
+  _EX_RUNDOWN_REF *v71; // r12
+  _EX_RUNDOWN_REF *v72; // r12
   unsigned __int64 v73; // rcx
   NTSTATUS v74; // eax
   unsigned __int8 v75; // si
@@ -133,7 +133,7 @@ NTSTATUS NtNotifyChangeMultipleKeys(
   int v92; // eax
   PIO_STATUS_BLOCK v93; // rax
   BOOLEAN v94; // bl
-  __int64 v95; // r10
+  _EX_RUNDOWN_REF *v95; // r10
   __int64 v96; // rax
   _QWORD *v97; // rcx
   _QWORD *v98; // rcx
@@ -163,7 +163,7 @@ NTSTATUS NtNotifyChangeMultipleKeys(
   unsigned __int8 v122; // [rsp+44h] [rbp-1F4h]
   PVOID v123; // [rsp+48h] [rbp-1F0h] BYREF
   int v124; // [rsp+50h] [rbp-1E8h]
-  __int64 v125; // [rsp+58h] [rbp-1E0h]
+  _EX_RUNDOWN_REF *v125; // [rsp+58h] [rbp-1E0h]
   PVOID Object; // [rsp+60h] [rbp-1D8h] BYREF
   ULONG v127; // [rsp+68h] [rbp-1D0h]
   HANDLE Handle; // [rsp+70h] [rbp-1C8h]
@@ -376,7 +376,7 @@ LABEL_45:
         }
         KeInitializeApc(
           *(_QWORD *)(v28 + 64) + 16LL,
-          (__int64)CurrentThread,
+          CurrentThread,
           2,
           (__int64)CmpPostApc,
           (__int64)CmpPostApcRunDown,
@@ -470,7 +470,7 @@ LABEL_45:
             }
             v45 = 2;
           }
-          v125 = *(_QWORD *)(v25[1] + 32);
+          v125 = *(_EX_RUNDOWN_REF **)(v25[1] + 32);
           goto LABEL_89;
         }
 LABEL_84:
@@ -502,33 +502,33 @@ LABEL_89:
           ExReleaseFastMutexUnsafe(&CmpPostLock);
           if ( v45 == 1 )
           {
-            v56 = *(_QWORD *)(v55[1] + 32LL);
+            v56 = *(_EX_RUNDOWN_REF **)(v55[1] + 32LL);
           }
           else if ( v45 == 2 )
           {
             v57 = v125;
-            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v125 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v125[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v57 + 1680));
+              ExfTryToWakePushLock(v57 + 210);
             }
-            KeAbPostRelease(v57 + 1680);
-            v56 = *(_QWORD *)(*((_QWORD *)v123 + 1) + 32LL);
+            KeAbPostRelease((ULONG_PTR)&v57[210]);
+            v56 = *(_EX_RUNDOWN_REF **)(*((_QWORD *)v123 + 1) + 32LL);
           }
           else
           {
-            v58 = *(_QWORD *)(*((_QWORD *)v123 + 1) + 32LL);
-            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v58 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            v58 = *(_EX_RUNDOWN_REF **)(*((_QWORD *)v123 + 1) + 32LL);
+            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v58[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v58 + 1680));
+              ExfTryToWakePushLock(v58 + 210);
             }
-            KeAbPostRelease(v58 + 1680);
+            KeAbPostRelease((ULONG_PTR)&v58[210]);
             v56 = v125;
           }
-          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v56 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v56[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(v56 + 1680));
+            ExfTryToWakePushLock(v56 + 210);
           }
-          KeAbPostRelease(v56 + 1680);
+          KeAbPostRelease((ULONG_PTR)&v56[210]);
           v59 = v127;
           v60 = *((_QWORD *)v123 + 1);
           if ( v127 == 1 )
@@ -626,19 +626,19 @@ LABEL_89:
         {
           if ( v45 != 2 )
           {
-            v72 = *(_QWORD *)(*((_QWORD *)v123 + 1) + 32LL);
-            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v72 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            v72 = *(_EX_RUNDOWN_REF **)(*((_QWORD *)v123 + 1) + 32LL);
+            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v72[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v72 + 1680));
+              ExfTryToWakePushLock(v72 + 210);
             }
-            KeAbPostRelease(v72 + 1680);
+            KeAbPostRelease((ULONG_PTR)&v72[210]);
             v61 = v125;
 LABEL_133:
-            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v61 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v61[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v61 + 1680));
+              ExfTryToWakePushLock(v61 + 210);
             }
-            KeAbPostRelease(v61 + 1680);
+            KeAbPostRelease((ULONG_PTR)&v61[210]);
             v73 = *((_QWORD *)v123 + 1);
             if ( v127 == 1 )
             {
@@ -672,7 +672,7 @@ LABEL_133:
               {
                 CmpLockRegistry();
                 ExAcquireFastMutexUnsafe(&CmpPostLock);
-                v95 = KeGetCurrentIrql();
+                v95 = (_EX_RUNDOWN_REF *)KeGetCurrentIrql();
                 v125 = v95;
                 __writecr8(1uLL);
                 if ( v120 )
@@ -730,7 +730,7 @@ LABEL_133:
                       *v100 = 0LL;
                     }
                   }
-                  LOBYTE(v95) = v125;
+                  LOBYTE(v95) = (_BYTE)v125;
                 }
                 v105 = *(_QWORD *)v28;
                 if ( *(_QWORD *)v28 )
@@ -912,13 +912,13 @@ LABEL_226:
             goto LABEL_227;
           }
           v71 = v125;
-          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v125 + 1680), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v125[210], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(v71 + 1680));
+            ExfTryToWakePushLock(v71 + 210);
           }
-          KeAbPostRelease(v71 + 1680);
+          KeAbPostRelease((ULONG_PTR)&v71[210]);
         }
-        v61 = *(_QWORD *)(*((_QWORD *)v123 + 1) + 32LL);
+        v61 = *(_EX_RUNDOWN_REF **)(*((_QWORD *)v123 + 1) + 32LL);
         goto LABEL_133;
       }
     }

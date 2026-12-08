@@ -159,7 +159,7 @@ LABEL_48:
       BitMapHeader.Buffer = v8;
       if ( *(_DWORD *)(a1 + 104) )
       {
-        RtlMergeBitMaps((__int64)&BitMapHeader, (unsigned int *)&v46);
+        RtlMergeBitMaps(&BitMapHeader, (unsigned int *)&v46);
       }
       v47 = HvpCountSetRangesInVector(&BitMapHeader);
       v9 = (PVOID *)ExAllocatePool2(POOL_FLAG_PAGED, 24LL * v47, '25MC');

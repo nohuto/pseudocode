@@ -21,7 +21,7 @@ __int64 __fastcall ShellMRTHelper::MRTHelperBase::InitializeMRTObjects(
         __int64 a3,
         const char *a4)
 {
-  __int64 *v5; // r15
+  HSTRING_HEADER *v5; // r15
   char v6; // al
   HRESULT Instance; // ebx
   __int64 v8; // rdx
@@ -34,7 +34,7 @@ __int64 __fastcall ShellMRTHelper::MRTHelperBase::InitializeMRTObjects(
   __int64 (__fastcall *v15)(__int64, GUID *, char *); // rbx
   _QWORD *v16; // r14
   __int64 v17; // rdi
-  __int64 (__fastcall *v18)(__int64, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v18)(__int64, GUID *, HSTRING_HEADER *); // rbx
   __int64 v19; // r8
   unsigned int v20; // eax
   __int64 v21; // r9
@@ -52,7 +52,7 @@ __int64 __fastcall ShellMRTHelper::MRTHelperBase::InitializeMRTObjects(
   WCHAR String2[8]; // [rsp+48h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+28h]
 
-  v5 = (__int64 *)((char *)this + 8);
+  v5 = (HSTRING_HEADER *)((char *)this + 8);
   if ( *((_QWORD *)this + 1) )
   {
     return 0LL;
@@ -69,7 +69,7 @@ __int64 __fastcall ShellMRTHelper::MRTHelperBase::InitializeMRTObjects(
       (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
       a4);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)this);
   Instance = CoCreateInstance(
                &GUID_dbce7e40_7345_439d_b12c_114a11819a09,
                0LL,
@@ -138,7 +138,7 @@ LABEL_24:
     v14 = *(_QWORD *)this;
     v15 = *(__int64 (__fastcall **)(__int64, GUID *, char *))(**(_QWORD **)this + 72LL);
     v16 = (_QWORD *)((char *)this + 16);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 2);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 16));
     Instance = v15(v14, &GUID_e3c22b30_8502_4b2f_9133_559674587e51, (char *)this + 16);
     if ( Instance < 0 )
     {
@@ -146,7 +146,7 @@ LABEL_24:
       goto LABEL_9;
     }
     v17 = *(_QWORD *)this;
-    v18 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(**(_QWORD **)this + 56LL);
+    v18 = *(__int64 (__fastcall **)(__int64, GUID *, HSTRING_HEADER *))(**(_QWORD **)this + 56LL);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v5);
     Instance = v18(v17, &GUID_6e21e72b_b9b0_42ae_a686_983cf784edcd, v5);
     if ( Instance < 0 )

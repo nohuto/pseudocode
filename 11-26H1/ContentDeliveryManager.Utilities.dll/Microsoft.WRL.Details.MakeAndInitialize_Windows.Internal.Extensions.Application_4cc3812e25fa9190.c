@@ -24,9 +24,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   Windows::Internal::Extensions::ApplicationModel::ContentDeliveryManagerAppInfo *v7; // rbx
   HSTRING v8; // rdx
   volatile int *v9; // rdx
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
-  _DWORD *v12; // r9
+  GUID *v10; // rcx
+  GUID *v11; // rcx
+  GUID *v12; // r9
   _DWORD *v13; // rdx
   __int64 v15; // [rsp+38h] [rbp+10h] BYREF
 

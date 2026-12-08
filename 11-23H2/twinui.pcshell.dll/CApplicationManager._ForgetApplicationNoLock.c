@@ -56,13 +56,13 @@ __int64 __fastcall CApplicationManager::_ForgetApplicationNoLock(
 
   (*a2)[19]((struct IImmersiveApplicationInternal *)a2, (GUID *)a3, (CImmersiveAppFinderByApplication *)&v28);
   CApplicationManager::_RemoveApplication(a1, a2);
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v15 = ((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, CImmersiveAppFinderByApplication *)))(*a2)[20])(a2);
     v16 = ((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, CImmersiveAppFinderByApplication *)))(*a2)[3])(a2);
     v23 = a3;
     v22 = v15;
-    WPP_SF_qSdL(*((_QWORD *)WPP_GLOBAL_Control + 2), v17, v18, a2, v16, v22, v23);
+    WPP_SF_qSdL(WPP_GLOBAL_Control->Logger, v17, v18, a2, v16, v22, v23);
   }
   v26 = -1LL;
   v25 = 0LL;
@@ -80,10 +80,10 @@ __int64 __fastcall CApplicationManager::_ForgetApplicationNoLock(
     {
       v8 = (const unsigned __int16 *)((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, CImmersiveAppFinderByApplication *)))(*a2)[3])(a2);
       CApplicationManager::_DeleteApplicationData(a1, v8, &v26);
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v19 = (const wchar_t *)((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, CImmersiveAppFinderByApplication *)))(*a2)[3])(a2);
-        WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), v20, v21, v19);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, v20, v21, v19);
       }
     }
   }

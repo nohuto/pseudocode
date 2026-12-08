@@ -8,7 +8,7 @@
  *     KiCheckForKernelApcDelivery
  */
 
-void __fastcall MiUnlockSystemCacheInit(__int64 a1, __int64 a2)
+void __fastcall MiUnlockSystemCacheInit(__int64 a1, struct _KTHREAD *a2)
 {
   ULONG_PTR v3; // rdi
 
@@ -18,7 +18,8 @@ void __fastcall MiUnlockSystemCacheInit(__int64 a1, __int64 a2)
     ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 2760));
   }
   KeAbPostRelease(v3);
-  if ( (*(_WORD *)(a2 + 486))++ == 0xFFFF && *(_QWORD *)(a2 + 152) != a2 + 152 )
+  if ( a2->SpecialApcDisable++ == -1
+    && ($75CFF6FCE1ED24E07DB953F9BF118585 *)a2->ApcState.ApcListHead[0].Flink != &a2->152 )
   {
     KiCheckForKernelApcDelivery();
   }

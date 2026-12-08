@@ -11,5 +11,5 @@ void SeAdjustAccessStateForTrustLabel(
         PSECURITY_DESCRIPTOR SecurityDescriptor,
         PACCESS_STATE AccessState)
 {
-  SepAdjustAccessStateForConstraints((__int64)ObjectType, (__int64)SecurityDescriptor, 0, (__int64)AccessState);
+  SepAdjustAccessStateForConstraints((__int64)ObjectType, (__int64)SecurityDescriptor, 0, AccessState);
 }

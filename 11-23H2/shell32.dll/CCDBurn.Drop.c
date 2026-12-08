@@ -35,7 +35,7 @@ __int64 __fastcall CCDBurn::Drop(CCDBurn *this, struct IUnknown *a2, __int64 a3,
     v13 = a2;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(v9 + 1);
     Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-      v9 + 1,
+      (struct IUnknown *)v9 + 1,
       &GUID_0000010e_0000_0000_c000_000000000046,
       &v13,
       (int *)&phwnd);
@@ -46,7 +46,7 @@ __int64 __fastcall CCDBurn::Drop(CCDBurn *this, struct IUnknown *a2, __int64 a3,
       *((_DWORD *)this + 160) = 0;
     }
     *a5 = *((_DWORD *)this + 160);
-    if ( SHCreateThread(CCDBurn::s_DropThread, v9, 0x28u, 0LL) )
+    if ( SHCreateThread((LPTHREAD_START_ROUTINE)CCDBurn::s_DropThread, v9, 0x28u, 0LL) )
     {
       v7 = 0;
     }

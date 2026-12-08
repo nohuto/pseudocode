@@ -24,7 +24,7 @@ __int64 __fastcall MmSetPfnListInfo(__int64 a1, unsigned __int64 *a2, int a3)
   __int64 v7; // r8
   __int64 v8; // rax
   unsigned int v9; // ebx
-  unsigned __int64 v10; // r13
+  unsigned __int64 *v10; // r13
   ULONG_PTR v11; // rsi
   unsigned __int8 v12; // al
   unsigned __int64 v13; // r15
@@ -62,10 +62,10 @@ __int64 __fastcall MmSetPfnListInfo(__int64 a1, unsigned __int64 *a2, int a3)
   v36[1] = qword_140E2DB90;
   v8 = 3 * a1;
   v9 = 0;
-  v10 = (unsigned __int64)&a2[v8];
+  v10 = &a2[v8];
   v36[0] = 130LL;
   v32 = 0;
-  if ( (unsigned __int64)a2 >= v10 )
+  if ( a2 >= v10 )
   {
     goto LABEL_28;
   }
@@ -267,7 +267,7 @@ LABEL_26:
     v3 = a3;
     a2 += 3;
   }
-  while ( (unsigned __int64)a2 < v10 );
+  while ( a2 < v10 );
   v9 = v32;
 LABEL_28:
   if ( HIDWORD(v36[0]) )

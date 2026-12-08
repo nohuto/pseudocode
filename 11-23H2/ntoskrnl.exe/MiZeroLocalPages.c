@@ -31,7 +31,7 @@
 
 __int64 __fastcall MiZeroLocalPages(unsigned __int64 a1)
 {
-  ULONG_PTR v1; // rdi
+  unsigned __int64 v1; // rdi
   int v2; // r12d
   __int64 v3; // r14
   __int64 v4; // r13

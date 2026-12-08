@@ -16,10 +16,10 @@ void __fastcall RaidUpdateZoneIoMetadata(__int64 a1, __int64 a2, __int64 a3)
   if ( a1 && (*(_BYTE *)(a1 + 136) & 2) != 0 )
   {
     StartingIndex = 0;
-    if ( IsZonedWriteRequest(a1, a2, a3, &StartingIndex) )
+    if ( IsZonedWriteRequest(a1, (PIRP)a2, a3, &StartingIndex) )
     {
       RtlInterlockedClearBitRun((PRTL_BITMAP)(a1 + 3448), StartingIndex, 1u);
-      RaidUpdateZoneIoSubmission(a1 + 720, a2, a3);
+      RaidUpdateZoneIoSubmission(a1 + 720, (PIRP)a2, a3);
     }
   }
 }

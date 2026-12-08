@@ -21,7 +21,7 @@ __int64 __fastcall ObQueryDeviceMapInformation(_KPROCESS *a1, __int64 a2, int a3
   char v3; // r14
   char v5; // r13
   unsigned __int64 v6; // rbx
-  __int64 ProcessServerSilo; // rax
+  _EJOB *ProcessServerSilo; // rax
   _QWORD *ServerSiloGlobals; // rax
   _QWORD *v9; // r15
   struct _KTHREAD *CurrentThread; // rax
@@ -68,7 +68,7 @@ __int64 __fastcall ObQueryDeviceMapInformation(_KPROCESS *a1, __int64 a2, int a3
   v6 = ObpReferenceCurrentDeviceMap(0, &v42);
   if ( a1 )
   {
-    ProcessServerSilo = PsGetProcessServerSilo((__int64)a1);
+    ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)a1);
     ServerSiloGlobals = PsGetServerSiloGlobals(ProcessServerSilo);
   }
   else

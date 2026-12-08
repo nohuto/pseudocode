@@ -36,7 +36,7 @@ __int64 __fastcall PopUpdateSystemIdleContext(int a1)
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemIdleLock);
   if ( !PopSystemIdleContext )
   {
-    return PopReleaseRwLock(&PopSystemIdleLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
   }
   v2 = 0;
   if ( (PopFullWake & 3) == 0 || PopAdaptiveGetBootIsUnattended() )
@@ -107,5 +107,5 @@ LABEL_23:
   dword_140E0B7EC = v3;
   dword_140E0B7F0 = v5;
   PopDiagTraceSystemIdleContextUpdate(a1, v3, v5, v7, v6);
-  return PopReleaseRwLock(&PopSystemIdleLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
 }

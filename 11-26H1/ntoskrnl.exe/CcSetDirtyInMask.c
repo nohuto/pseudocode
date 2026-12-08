@@ -45,7 +45,7 @@ void __fastcall CcSetDirtyInMask(__int64 a1, __int64 *a2, unsigned int a3, struc
   __int64 v19; // rdx
   volatile __int64 *v20; // rcx
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v22; // rdx
+  struct _KLOCK_ENTRY *v22; // rdx
   _DWORD *v23; // rdx
   int j; // edi
   struct _KTHREAD *CurrentThread; // r9
@@ -231,7 +231,7 @@ LABEL_43:
         LockHandle.OldIrql = CurrentIrql;
         if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
         {
-          v22 = (_QWORD *)_InterlockedExchange64(v20, (__int64)&LockHandle);
+          v22 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v20, (__int64)&LockHandle);
           if ( v22 )
           {
             KxWaitForLockOwnerShip((__int64)&LockHandle, v22);

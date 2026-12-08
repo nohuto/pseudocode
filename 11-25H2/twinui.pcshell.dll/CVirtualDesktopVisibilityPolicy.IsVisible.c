@@ -27,7 +27,7 @@ char __fastcall CVirtualDesktopVisibilityPolicy::IsVisible(
         struct IApplicationView *a2,
         struct IVirtualDesktop *a3)
 {
-  bool v5; // bl
+  char v5; // bl
   __int64 (__fastcall *v6)(CWin32ApplicationView *, int *); // rax
   int ShowInSwitchers; // eax
   __int64 v8; // r8
@@ -42,7 +42,7 @@ char __fastcall CVirtualDesktopVisibilityPolicy::IsVisible(
   wil::details::in1diag3 *v17; // rcx
   __int64 v18; // rdx
   __int64 v20; // rax
-  __int64 (__fastcall *v21)(__int64, GUID *, __int64 *); // rax
+  __int64 (__fastcall *v21)(struct IVirtualDesktop *, GUID *, CVirtualDesktop **); // rax
   int Interface; // eax
   wil::details::in1diag3 *v23; // rcx
   __int64 v24; // rdx
@@ -158,12 +158,12 @@ LABEL_17:
     goto LABEL_17;
   }
   v33 = 0;
-  v21 = **(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))a3;
+  v21 = **(__int64 (__fastcall ***)(struct IVirtualDesktop *, GUID *, CVirtualDesktop **))a3;
   v34 = 0LL;
   if ( (char *)v21 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
-                  (__int64)a3,
+                  (struct IUnknown *)a3,
                   &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30,
                   (__int64 *)&v34);
   }
@@ -176,7 +176,7 @@ LABEL_17:
   }
   else
   {
-    Interface = v21((__int64)a3, &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30, (__int64 *)&v34);
+    Interface = v21(a3, &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30, &v34);
   }
   v23 = retaddr;
   if ( Interface < 0 )

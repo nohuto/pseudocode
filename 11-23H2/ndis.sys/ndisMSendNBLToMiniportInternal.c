@@ -120,7 +120,7 @@ LABEL_10:
         {
           if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
           {
-            PktMonClientNblLogNdis((__int64)&a1->PktMonEdge, (__int64)Alignment, a3, 2LL);
+            PktMonClientNblLogNdis(&a1->PktMonEdge, (__int64)Alignment, a3, 2LL);
             DriverHandle = v40;
           }
         }
@@ -385,7 +385,7 @@ LABEL_46:
     }
     while ( v33 );
   }
-  if ( ndisSetBusyAsync((__int64)a1, v34, 0x34u, (__int64)Alignment, v10) )
+  if ( ndisSetBusyAsync(a1, v34, 0x34u, (__int64)Alignment, v10) )
   {
     DriverHandle = v40;
     goto LABEL_9;

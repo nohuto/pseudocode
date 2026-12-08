@@ -22,9 +22,9 @@
 // Hidden C++ exception states: #wind=1
 struct IUnknown *__fastcall CMonitorManager::FindMonitor(__int64 a1, struct IUnknown *a2, const wchar_t *a3)
 {
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   _QWORD *v7; // rax
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   struct IUnknown *v9; // rbx
   const wchar_t *v10; // rax
   __int64 v11; // r10
@@ -37,22 +37,24 @@ struct IUnknown *__fastcall CMonitorManager::FindMonitor(__int64 a1, struct IUnk
   a2->lpVtbl = 0LL;
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v14, (struct _RTL_CRITICAL_SECTION *)(a1 + 72));
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x52u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, a3);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x52u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, a3);
   }
   v7 = *(_QWORD **)(a1 + 112);
   v15 = v7;
   while ( v7 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext((__int64)v6, &v15);
+    Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                     (__int64)v6,
+                                                     &v15);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v16, *Next);
     v9 = v16;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v10 = (const wchar_t *)std::wstring::c_str((__int64)&v16[17]);
       WPP_SF_SS(
@@ -69,12 +71,12 @@ struct IUnknown *__fastcall CMonitorManager::FindMonitor(__int64 a1, struct IUnk
       {
         ATL::AtlComPtrAssign((struct IUnknown **)a2, v9);
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x54u,
           (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
           a2->lpVtbl);

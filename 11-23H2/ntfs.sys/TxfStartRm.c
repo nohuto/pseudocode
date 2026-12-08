@@ -56,7 +56,7 @@ __int64 __fastcall TxfStartRm(__int64 a1, LARGE_INTEGER a2, ULONGLONG a3, char *
   UNICODE_STRING *v12; // rbx
   UNICODE_STRING *v13; // r15
   UNICODE_STRING *v14; // rcx
-  USHORT v15; // ax
+  __int64 v15; // rax
   WCHAR *v16; // rax
   __int64 v17; // rdx
   signed int RmLive; // ebx
@@ -323,9 +323,9 @@ __int64 __fastcall TxfStartRm(__int64 a1, LARGE_INTEGER a2, ULONGLONG a3, char *
   SourceString = v12;
   RtlInitUnicodeString(v14, L"%BLF%\\$TxfLogContainer");
   RtlInitUnicodeString(v12, L"\\??\\log:");
-  v15 = v12->Length + 530;
+  v15 = (unsigned __int16)(v12->Length + 530);
   v13->MaximumLength = v15;
-  v16 = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v15, '0fxT');
+  v16 = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v15, '0fxT');
   v13->Buffer = v16;
   memset(v16, 0, v13->MaximumLength);
   if ( _InterlockedCompareExchange((volatile signed __int32 *)(v6 + 132), 4, 4) == 3 )

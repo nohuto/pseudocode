@@ -39,15 +39,15 @@ __int64 __fastcall RtlpSetSecurityObject(
         HANDLE TokenHandle)
 {
   BOOL v8; // r11d
-  HANDLE v10; // rbx
+  void *v10; // rbx
   __int16 v12; // r14
   __int16 v13; // dx
   ACL *v14; // rdi
-  char *v15; // rcx
+  _BYTE *v15; // rcx
   ACL *v16; // r15
   void *ProcessHeap; // r12
-  int v18; // r8d
-  int v19; // r9d
+  unsigned int v18; // r8d
+  unsigned int v19; // r9d
   __int64 v20; // rax
   bool v21; // zf
   char *v22; // rax
@@ -82,7 +82,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   _QWORD *v52; // rax
   __int16 v53; // dx
   _BYTE *v54; // rcx
-  int v55; // esi
+  unsigned int v55; // esi
   unsigned int v56; // eax
   unsigned int v57; // eax
   void *v58; // rax
@@ -106,7 +106,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   unsigned int v76; // edx
   __int16 v77; // ax
   PVOID v78; // r8
-  unsigned __int8 *v79; // rdx
+  ACL *v79; // rdx
   unsigned __int8 **Heap; // rdi
   unsigned __int8 **v81; // r8
   char *v82; // rax
@@ -137,7 +137,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   void *v107; // [rsp+A8h] [rbp-58h]
   PVOID *v108; // [rsp+B0h] [rbp-50h]
   PACL Acl; // [rsp+B8h] [rbp-48h] BYREF
-  _DWORD *v110; // [rsp+C0h] [rbp-40h]
+  PGENERIC_MAPPING v110; // [rsp+C0h] [rbp-40h]
   void *Src; // [rsp+C8h] [rbp-38h]
   size_t v112; // [rsp+D0h] [rbp-30h]
   __int16 v113; // [rsp+D8h] [rbp-28h]
@@ -165,7 +165,7 @@ __int64 __fastcall RtlpSetSecurityObject(
   v12 = 0x8000;
   v13 = *(_WORD *)(a3 + 2);
   v126 = a3;
-  v110 = a7;
+  v110 = (PGENERIC_MAPPING)a7;
   LOBYTE(v8) = 0;
   v108 = a4;
   v112 = (size_t)TokenHandle;
@@ -210,7 +210,7 @@ LABEL_2:
     v14 = (ACL *)(a3 + *(unsigned int *)(a3 + 12));
   }
 LABEL_3:
-  v15 = (char *)*a4;
+  v15 = *a4;
   Acl = v14;
   if ( (v15[2] & 0x10) == 0 )
   {
@@ -325,7 +325,7 @@ LABEL_108:
     {
       return (unsigned int)-1073741659;
     }
-    v10 = (HANDLE)v112;
+    v10 = (void *)v112;
     if ( !RtlpValidOwnerSubjectContext((void *)v112, v107, v102, &DefaultTrustSubjectContext) )
     {
       return (unsigned int)-1073741734;
@@ -981,10 +981,10 @@ LABEL_178:
         v69 = v72;
       }
       v25 = v101;
-      v79 = (unsigned __int8 *)v69;
+      v79 = v69;
       v49 = v99;
       InformationToken = RtlpCombineAcls(
-                           (unsigned __int8 *)v99,
+                           (ACL *)v99,
                            v79,
                            (unsigned __int8 *)v101,
                            (unsigned __int8 *)v118,
@@ -1071,7 +1071,7 @@ LABEL_185:
       {
         return (unsigned int)-1073741659;
       }
-      v10 = (HANDLE)v112;
+      v10 = (void *)v112;
       v63 = (void *)v112;
     }
     else
@@ -1083,7 +1083,7 @@ LABEL_185:
         return (unsigned int)InformationToken;
       }
       v63 = *(void **)&Size[1];
-      v10 = (HANDLE)v112;
+      v10 = (void *)v112;
     }
     if ( !RtlpValidLabelSubjectContext(v63, v60, v90, &DefaultTrustSubjectContext) )
     {

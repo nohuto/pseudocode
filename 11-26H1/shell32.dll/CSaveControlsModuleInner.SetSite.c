@@ -11,24 +11,24 @@
 
 __int64 __fastcall CSaveControlsModuleInner::SetSite(CSaveControlsModuleInner *this, struct IUnknown *a2)
 {
-  __int64 *v2; // rdi
+  IUnknown *v2; // rdi
   __int64 v5; // rdx
   __int64 v6; // r8
   __int64 v7; // r9
 
-  v2 = (__int64 *)((char *)this + 200);
+  v2 = (IUnknown *)((char *)this + 200);
   if ( a2 )
   {
-    if ( a2 == (struct IUnknown *)*v2
+    if ( a2 == (struct IUnknown *)v2->lpVtbl
       || (SafeRelease<IUpdatableItemSet>(v2),
-          *v2 = (__int64)a2,
+          v2->lpVtbl = (struct IUnknownVtbl *)a2,
           ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2),
           (int)CSaveControlsModuleInner::_CreateControls((IUnknown **)this, v5, v6, v7) >= 0) )
     {
       CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(this);
     }
   }
-  else if ( *v2 )
+  else if ( v2->lpVtbl )
   {
     SafeRelease<IUpdatableItemSet>(v2);
   }

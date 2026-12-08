@@ -54,8 +54,8 @@ char __fastcall RtlpGrowBlockInPlace(
   unsigned __int64 v37; // rax
   unsigned __int64 *v38; // r8
   __int64 v39; // rax
-  __int64 v40; // rdx
-  __int64 v42; // r10
+  unsigned __int64 v40; // rdx
+  unsigned __int64 v42; // r10
   __int64 v43; // rdx
   unsigned __int16 v44; // dx
   __int64 v45; // rcx
@@ -63,14 +63,14 @@ char __fastcall RtlpGrowBlockInPlace(
   unsigned __int16 v47; // dx
   unsigned __int64 v48; // rcx
   unsigned __int64 v49; // rdx
-  __int64 v50; // r8
+  unsigned __int64 v50; // r8
   unsigned __int16 v51; // dx
   __int64 v52; // r10
   __int64 v53; // rax
   __int64 v54; // r8
   __int64 *v55; // [rsp+90h] [rbp+8h]
   char v57; // [rsp+B0h] [rbp+28h]
-  __int64 v58; // [rsp+B0h] [rbp+28h]
+  unsigned __int64 v58; // [rsp+B0h] [rbp+28h]
 
   v5 = a4;
   v6 = a5;

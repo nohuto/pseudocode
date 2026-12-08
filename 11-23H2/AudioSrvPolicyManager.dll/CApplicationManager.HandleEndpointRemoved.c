@@ -13,12 +13,12 @@ void __fastcall CApplicationManager::HandleEndpointRemoved(CApplicationManager *
   CApplicationManager *v2; // rdi
   _RTL_CRITICAL_SECTION *v3; // rbx
   __int64 v4; // rcx
-  _QWORD *v5; // rax
+  CApplicationManager *v5; // rax
   __int64 v6; // rdi
   __int64 v7; // rcx
-  _QWORD *v8; // rax
-  _QWORD *v9; // [rsp+40h] [rbp+8h] BYREF
-  _QWORD *i; // [rsp+48h] [rbp+10h] BYREF
+  const unsigned __int16 *v8; // rax
+  CApplicationManager *v9; // [rsp+40h] [rbp+8h] BYREF
+  const unsigned __int16 *i; // [rsp+48h] [rbp+10h] BYREF
   _RTL_CRITICAL_SECTION *v11; // [rsp+50h] [rbp+18h] BYREF
   _RTL_CRITICAL_SECTION *v12; // [rsp+58h] [rbp+20h] BYREF
 
@@ -27,16 +27,16 @@ void __fastcall CApplicationManager::HandleEndpointRemoved(CApplicationManager *
   v2 = g_ApplicationManager;
   v3 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
-  v5 = (_QWORD *)*((_QWORD *)v2 + 9);
+  v5 = (CApplicationManager *)*((_QWORD *)v2 + 9);
   v12 = v3;
   v9 = v5;
   while ( v9 )
   {
-    v6 = *ATL::CAtlList<CApplication *,ATL::CElementTraits<CApplication *>>::GetNext(v4, &v9);
+    v6 = *ATL::CAtlList<CApplication *,ATL::CElementTraits<CApplication *>>::GetNext(v4, (_QWORD **)&v9);
     EnterCriticalSection((LPCRITICAL_SECTION)(v6 + 32));
-    v8 = *(_QWORD **)(v6 + 72);
+    v8 = *(const unsigned __int16 **)(v6 + 72);
     v11 = (_RTL_CRITICAL_SECTION *)(v6 + 32);
-    for ( i = v8; i; ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v7, &i) )
+    for ( i = v8; i; ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v7, (_QWORD **)&i) )
     {
       ;
     }

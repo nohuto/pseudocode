@@ -91,8 +91,9 @@ __int64 __fastcall NtfsUsnTrackModifiedRanges(__int64 a1, _IRP *a2)
 
   v47[1] = (PVOID)a1;
   MasterIrp = 0LL;
+  v42[2] = 0;
   v42[3] = 0;
-  *(_WORD *)&v42[1] = 0;
+  v42[1] = 0;
   Bcb = 0LL;
   *(_OWORD *)v57 = 0LL;
   v58 = 0LL;

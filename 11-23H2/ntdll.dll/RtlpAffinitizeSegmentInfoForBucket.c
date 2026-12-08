@@ -21,7 +21,7 @@ __int64 __fastcall RtlpAffinitizeSegmentInfoForBucket(__int64 a1, unsigned int a
   NTSTATUS v7; // edi
   __int64 v8; // rax
   _WORD *v9; // rcx
-  _QWORD *v10; // rdx
+  __int64 *v10; // rdx
   __int64 v11; // r8
   _RTL_CRITICAL_SECTION *v12; // rbx
   signed __int32 LockCount; // ebp
@@ -35,8 +35,8 @@ __int64 __fastcall RtlpAffinitizeSegmentInfoForBucket(__int64 a1, unsigned int a
   {
     return (unsigned int)-1073741823;
   }
-  v4 = RtlpAffinityState;
-  if ( (unsigned int)RtlpAffinityState <= 1 )
+  v4 = RtlpAffinityState[0];
+  if ( LODWORD(RtlpAffinityState[0]) <= 1 )
   {
     return (unsigned int)-1073741823;
   }
@@ -58,7 +58,7 @@ __int64 __fastcall RtlpAffinitizeSegmentInfoForBucket(__int64 a1, unsigned int a
         if ( (_DWORD)v5 )
         {
           v9 = (_WORD *)(v19 + 172);
-          v10 = (_QWORD *)v19;
+          v10 = (__int64 *)v19;
           v11 = a1 + 3312;
           do
           {
@@ -104,7 +104,7 @@ __int64 __fastcall RtlpAffinitizeSegmentInfoForBucket(__int64 a1, unsigned int a
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v12, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(v12, LockSemaphore);
         }
       }
     }

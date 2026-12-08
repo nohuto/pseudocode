@@ -29,7 +29,7 @@ __int64 __fastcall CPipeInstance::CreateAPOConnectionList(CPipeInstance *this)
   __int64 v4; // r13
   __int64 **v5; // r14
   int v6; // eax
-  __int64 v7; // rdx
+  struct IAudioMediaType *v7; // rdx
   __int64 **v8; // rax
   __int64 **v9; // rdi
   __int64 *v10; // rcx
@@ -41,7 +41,7 @@ __int64 __fastcall CPipeInstance::CreateAPOConnectionList(CPipeInstance *this)
   __int64 **v16; // rax
   __int64 **v17; // r14
   int v18; // eax
-  __int64 v19; // rdx
+  struct IAudioMediaType *v19; // rdx
   __int64 *v20; // rcx
   __int64 *v21; // rax
   __int64 **v22; // rax
@@ -194,7 +194,7 @@ __int64 __fastcall CPipeInstance::CreateAPOConnectionList(CPipeInstance *this)
         throw (long *)&v65;
       }
       v6 = *(_DWORD *)(v4 + 24);
-      v7 = *((_QWORD *)this + 30);
+      v7 = (struct IAudioMediaType *)*((_QWORD *)this + 30);
       v5[6] = 0LL;
       v5[7] = 0LL;
       v5[8] = 0LL;
@@ -463,7 +463,7 @@ LABEL_20:
         throw (long *)&v63;
       }
       v18 = *(_DWORD *)(v4 + 24);
-      v19 = *((_QWORD *)this + 30);
+      v19 = (struct IAudioMediaType *)*((_QWORD *)this + 30);
       v17[6] = 0LL;
       v17[7] = 0LL;
       v17[8] = 0LL;
@@ -518,15 +518,11 @@ LABEL_65:
       {
         CConnectionInstance::`scalar deleting destructor'(v75);
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x23u,
-          (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids,
-          v74);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v74);
       }
       AudDGTraceLoggingErrorHelper("CPipeInstance::CreateAPOConnectionList", 2756, v74);
     }

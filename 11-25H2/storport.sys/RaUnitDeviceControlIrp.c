@@ -287,11 +287,11 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
       v77 = v76[1];
       v136 = v76[1];
       v134 = *v76;
-      v78 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
+      v78 = &EventIOCTL;
     }
     McTemplateK0pddd_EtwWriteTransfer(v77, v78, &v174, a2, v134, v136, v138);
 LABEL_218:
-    v80 = RaUnitAcquireRemoveLock(a1, a2, 1);
+    v80 = RaUnitAcquireRemoveLock(a1, (_IRP *)a2, 1);
     inserted = v80;
     if ( v80 < 0 )
     {

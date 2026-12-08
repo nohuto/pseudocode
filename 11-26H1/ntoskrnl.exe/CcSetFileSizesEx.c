@@ -27,15 +27,15 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // r13
   _LARGE_INTEGER AllocationSize; // rdi
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v6; // rdx
+  struct _KLOCK_ENTRY *v6; // rdx
   __int64 SharedCacheMap; // rsi
   char v8; // r12
   unsigned __int64 *v9; // r14
   unsigned __int8 v10; // r15
-  _QWORD *v11; // rdx
+  struct _KLOCK_ENTRY *v11; // rdx
   int v12; // edx
   unsigned __int8 v13; // di
-  _QWORD *v14; // rdx
+  struct _KLOCK_ENTRY *v14; // rdx
   LARGE_INTEGER v15; // rax
   NTSTATUS v16; // edi
   NTSTATUS result; // eax
@@ -44,7 +44,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
   NTSTATUS v20; // eax
   NTSTATUS v21; // r15d
   NTSTATUS v22; // edi
-  __int128 v23; // [rsp+30h] [rbp-40h] BYREF
+  struct _IO_STATUS_BLOCK v23; // [rsp+30h] [rbp-40h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE v25; // [rsp+58h] [rbp-18h] BYREF
   LARGE_INTEGER FileOffset; // [rsp+B0h] [rbp+40h] BYREF
@@ -74,7 +74,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
   v25.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v25);
+    v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v25);
     if ( v6 )
     {
       KxWaitForLockOwnerShip((__int64)&v25, v6);
@@ -103,7 +103,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
     LockHandle.OldIrql = v10;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v11 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
+      v11 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
       if ( v11 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v11);
@@ -175,7 +175,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
       LockHandle.OldIrql = v13;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v14 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
+        v14 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
         if ( v14 )
         {
           KxWaitForLockOwnerShip((__int64)&LockHandle, v14);
@@ -231,8 +231,8 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
       return CcPurgeCacheSection(SectionObjectPointer, &FileOffset, 0, 0) == 0 ? 0xC0000435 : 0;
     }
     MmFlushSection((__int64 *)SectionObjectPointer, (unsigned __int64 *)&FileOffset.QuadPart, 1LL, 0LL, &v23, 0);
-    result = v23;
-    if ( (int)v23 >= 0 )
+    result = v23.Status;
+    if ( v23.Status >= 0 )
     {
       return CcPurgeCacheSection(SectionObjectPointer, &FileOffset, 0, 0) == 0 ? 0xC0000435 : 0;
     }

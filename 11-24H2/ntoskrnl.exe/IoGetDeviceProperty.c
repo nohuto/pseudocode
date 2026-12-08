@@ -77,27 +77,27 @@ NTSTATUS __stdcall IoGetDeviceProperty(
   ULONG v36; // eax
   unsigned int v37; // ebx
   unsigned int v38; // ebx
-  _DWORD *v39; // rcx
+  struct _CM_RESOURCE_LIST *v39; // rcx
   ULONG v40; // eax
   unsigned int v41; // ebx
   unsigned int v42; // ebx
-  _DWORD *v43; // rcx
-  _DWORD *v44; // rbx
+  struct _CM_RESOURCE_LIST *v43; // rcx
+  struct _CM_RESOURCE_LIST *v44; // rbx
   __int64 v45; // rdi
   unsigned int v46; // r15d
   ULONG *v47; // rdx
   ULONG v48; // eax
-  ULONG v49; // [rsp+40h] [rbp-61h] BYREF
+  unsigned int v49; // [rsp+40h] [rbp-61h] BYREF
   int v50; // [rsp+44h] [rbp-5Dh] BYREF
   int v51; // [rsp+48h] [rbp-59h] BYREF
-  PDEVICE_OBJECT v52; // [rsp+50h] [rbp-51h]
+  struct _FILE_OBJECT *v52; // [rsp+50h] [rbp-51h]
   __int128 v53; // [rsp+58h] [rbp-49h] BYREF
   int v54; // [rsp+70h] [rbp-31h] BYREF
   int v55; // [rsp+78h] [rbp-29h]
   const void *retaddr; // [rsp+F8h] [rbp+57h]
 
   v5 = DeviceProperty;
-  v52 = DeviceObject;
+  v52 = (struct _FILE_OBJECT *)DeviceObject;
   v53 = 0LL;
   memset_0(&v54, 0, 0x40uLL);
   v11 = v5 & 0xFFF;
@@ -177,7 +177,7 @@ LABEL_11:
           }
           if ( v38 == 1 )
           {
-            v39 = (_DWORD *)*((_QWORD *)DeviceNode + 69);
+            v39 = (struct _CM_RESOURCE_LIST *)*((_QWORD *)DeviceNode + 69);
             if ( v39 )
             {
               v40 = PnpDetermineResourceListSize(v39);
@@ -242,7 +242,7 @@ LABEL_21:
     {
       return STATUS_INSUFFICIENT_RESOURCES;
     }
-    NameStringMode = ObQueryNameStringMode((_DWORD)v52, (_DWORD)Pool2, v49, (_DWORD)ResultLength, 0);
+    NameStringMode = ObQueryNameStringMode(v52, (__int64)Pool2, v49, ResultLength, 0);
     DeviceRegProperty = NameStringMode;
     if ( NameStringMode == -1073741820 )
     {
@@ -387,8 +387,8 @@ LABEL_33:
         goto LABEL_21;
       }
       ExAcquireFastMutex(&PiResourceListLock);
-      v43 = (_DWORD *)*((_QWORD *)DeviceNode + 52);
-      if ( !v43 || (v44 = (_DWORD *)*((_QWORD *)DeviceNode + 53)) == 0LL )
+      v43 = (struct _CM_RESOURCE_LIST *)*((_QWORD *)DeviceNode + 52);
+      if ( !v43 || (v44 = (struct _CM_RESOURCE_LIST *)*((_QWORD *)DeviceNode + 53)) == 0LL )
       {
         *ResultLength = 0;
         DeviceRegProperty = 0;

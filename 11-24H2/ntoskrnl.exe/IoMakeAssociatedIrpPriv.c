@@ -15,7 +15,7 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-_SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(__int64 a1, __int64 a2, char a3)
+_SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(PIRP a1, __int64 a2, char a3)
 {
   __int64 v3; // r12
   __int64 v6; // r8
@@ -38,8 +38,12 @@ _SLIST_ENTRY *__fastcall IoMakeAssociatedIrpPriv(__int64 a1, __int64 a2, char a3
   v3 = 0LL;
   v21 = 0;
   if ( IopIsActivityTracingEnabled() && IopIrpHasExtensionType(a1, 0)
-    || (v7 = *(_QWORD *)(a1 + 200), *(char *)(a1 + 71) >= 0) && v7 && (*(_BYTE *)(v7 + 2) & 0x40) != 0
-    || (v19 = *(_QWORD *)(a1 + 200), *(char *)(a1 + 71) >= 0) && v19 && (*(_WORD *)(v19 + 2) & 0x100) != 0
+    || (v7 = *((_QWORD *)&a1->Tail.CompletionKey + 10), (a1->AllocationFlags & 0x80u) == 0)
+    && v7
+    && (*(_BYTE *)(v7 + 2) & 0x40) != 0
+    || (v19 = *((_QWORD *)&a1->Tail.CompletionKey + 10), (a1->AllocationFlags & 0x80u) == 0)
+    && v19
+    && (*(_WORD *)(v19 + 2) & 0x100) != 0
     || v6 && (*(_DWORD *)(v6 + 48) & 0x8000000) != 0 )
   {
     a3 += 2;
@@ -127,9 +131,9 @@ LABEL_17:
   *((_QWORD *)&v13[11].Next + 1) = v15;
   WORD2(v13->Next) = CurrentPrcb->Number;
   LODWORD(v13[1].Next) = v14;
-  LODWORD(v13[1].Next) = v14 | *(_DWORD *)(a1 + 16) & 0xE0002;
+  LODWORD(v13[1].Next) = v14 | a1->Flags & 0xE0002;
   HIBYTE(v13[4].Next) |= v20;
-  *((_QWORD *)&v13[9].Next + 1) = *(_QWORD *)(a1 + 152);
+  *((_QWORD *)&v13[9].Next + 1) = a1->Tail.Overlay.Thread;
   *((_QWORD *)&v13[1].Next + 1) = a1;
   if ( v21 )
   {
@@ -140,23 +144,23 @@ LABEL_17:
   }
   if ( IopIsActivityTracingEnabled() && IopIrpHasExtensionType(a1, 0) )
   {
-    IoSetActivityIdIrp((PIRP)v13, (LPCGUID)(*(_QWORD *)(a1 + 200) + 24LL));
+    IoSetActivityIdIrp((PIRP)v13, (LPCGUID)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 24LL));
   }
-  v16 = *(_QWORD *)(a1 + 200);
-  if ( *(char *)(a1 + 71) >= 0 && v16 && (*(_BYTE *)(v16 + 2) & 0x40) != 0 )
+  v16 = *((_QWORD *)&a1->Tail.CompletionKey + 10);
+  if ( (a1->AllocationFlags & 0x80u) == 0 && v16 && (*(_BYTE *)(v16 + 2) & 0x40) != 0 )
   {
     IopSetDiskIoAttributionExtension(
       (__int64)v13,
-      *(_QWORD *)(*(_QWORD *)(a1 + 200) + 16LL),
+      *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 16LL),
       *((_QWORD *)&v13[9].Next + 1),
       1);
   }
-  v17 = *(_QWORD *)(a1 + 200);
-  if ( *(char *)(a1 + 71) >= 0 && v17 )
+  v17 = *((_QWORD *)&a1->Tail.CompletionKey + 10);
+  if ( (a1->AllocationFlags & 0x80u) == 0 && v17 )
   {
     if ( _bittest16((const signed __int16 *)(v17 + 2), 8u) )
     {
-      IopSetDriverFlagsExtension((__int64)v13, *(_QWORD *)(*(_QWORD *)(a1 + 200) + 56LL));
+      IopSetDriverFlagsExtension((__int64)v13, *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 10) + 56LL));
     }
   }
   return v13;

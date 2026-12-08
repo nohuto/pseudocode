@@ -47,17 +47,17 @@
 
 void __fastcall CAnimatedTransitionVisual::SetBeginRect(CAnimatedTransitionVisual *this, const struct tagRECT *a2)
 {
-  __int128 v3; // xmm0
+  struct tagRECT v3; // xmm0
   int *v4; // rax
   struct tagPOINT *v5; // rbx
   struct tagPOINT v6; // [rsp+30h] [rbp+8h] BYREF
 
   if ( !*((_BYTE *)this + 904) )
   {
-    v3 = (__int128)*a2;
+    v3 = *a2;
     *((_QWORD *)this + 86) = 0LL;
     *((_DWORD *)this + 174) = 0;
-    *(_OWORD *)((char *)this + 792) = v3;
+    *(struct tagRECT *)((char *)this + 792) = v3;
     v4 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v6);
     CVisual::SetDirtyFlags((CAnimatedTransitionVisual *)((char *)this + 8), *v4);
     if ( *((_BYTE *)this + 911) )

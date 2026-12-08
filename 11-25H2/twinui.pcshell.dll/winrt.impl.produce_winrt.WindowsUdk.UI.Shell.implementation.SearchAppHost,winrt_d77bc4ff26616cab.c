@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::produce<winrt::WindowsUdk::UI::Shell::implementa
     v2 = 56LL;
   }
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::SearchAppActivatedEventArgs>>::remove(
-    v2,
+    (RTL_SRWLOCK *)v2,
     a2);
   return 0LL;
 }

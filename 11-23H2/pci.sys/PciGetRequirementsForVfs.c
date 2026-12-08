@@ -52,7 +52,7 @@ int __fastcall PciGetRequirementsForVfs(__int64 a1, __int64 a2)
   {
     v8 = v6 >= 5 ? 0 : *((_DWORD *)&pullResult[6] + v7 + 1);
     v9 = (_IO_RESOURCE_DESCRIPTOR *)(a2 + 32 * (v6 + 7LL));
-    result = PciRequirementFromBar(*((_DWORD *)&pullResult[6] + v6 + 1), v8, (__int64)v9, v12);
+    result = PciRequirementFromBar(*((_DWORD *)&pullResult[6] + v6 + 1), v8, v9, v12);
     if ( result < 0 )
     {
       break;

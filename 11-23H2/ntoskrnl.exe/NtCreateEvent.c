@@ -45,7 +45,7 @@ NTSTATUS NtCreateEvent(
   }
   result = ObCreateObjectEx(
              PreviousMode,
-             ExEventObjectType,
+             (POBJECT_TYPE)ExEventObjectType,
              (__int64)ObjectAttributes,
              PreviousMode,
              v10,

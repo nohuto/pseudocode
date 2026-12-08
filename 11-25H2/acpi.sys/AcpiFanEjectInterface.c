@@ -6,26 +6,27 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall AcpiFanEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall AcpiFanEjectInterface(ULONG_PTR a1, PIRP a2)
 {
-  __int64 v2; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   __int64 DeviceExtension; // rax
   __int64 result; // rax
-  __int64 v5; // rcx
+  _LARGE_INTEGER ByteOffset; // rcx
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  if ( *(_WORD *)(v2 + 16) < 0x38u || !*(_WORD *)(v2 + 18) )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x38u
+    || !CurrentStackLocation->Parameters.QueryInterface.Version )
   {
     return 3221225485LL;
   }
-  v5 = *(_QWORD *)(v2 + 24);
-  *(_QWORD *)(v5 + 8) = DeviceExtension;
-  *(_QWORD *)(v5 + 16) = AcpiInterfaceDereference;
-  *(_QWORD *)(v5 + 24) = AcpiInterfaceDereference;
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+  *(_QWORD *)(ByteOffset.QuadPart + 8) = DeviceExtension;
+  *(_QWORD *)(ByteOffset.QuadPart + 16) = AcpiInterfaceDereference;
+  *(_QWORD *)(ByteOffset.QuadPart + 24) = AcpiInterfaceDereference;
   result = 0LL;
-  *(_QWORD *)(v5 + 48) = 0LL;
-  *(_DWORD *)v5 = 65592;
-  *(_QWORD *)(v5 + 40) = ACPIFanControl;
+  *(_QWORD *)(ByteOffset.QuadPart + 48) = 0LL;
+  *(_DWORD *)ByteOffset.QuadPart = 65592;
+  *(_QWORD *)(ByteOffset.QuadPart + 40) = ACPIFanControl;
   return result;
 }

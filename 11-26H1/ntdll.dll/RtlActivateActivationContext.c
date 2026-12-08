@@ -12,16 +12,16 @@ NTSTATUS RtlActivateActivationContext(ULONG Flags, PACTIVATION_CONTEXT Activatio
 {
   struct _TEB *v4; // rax
   PACTIVATION_CONTEXT v5; // rdi
-  __int64 ActivationContextStackPointer; // r14
+  _ACTIVATION_CONTEXT_STACK *ActivationContextStackPointer; // r14
   NTSTATUS result; // eax
   bool v8; // zf
-  __int64 v9; // rsi
+  _RTL_ACTIVATION_CONTEXT_STACK_FRAME *v9; // rsi
   unsigned int v10; // ecx
   __int64 v11; // rax
-  __int64 v12; // rax
+  __int64 NextCookieSequenceNumber; // rax
   unsigned __int64 v13; // rcx
   ULONG BackTraceHash; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v15; // [rsp+50h] [rbp+18h] BYREF
+  _RTL_ACTIVATION_CONTEXT_STACK_FRAME *v15; // [rsp+50h] [rbp+18h] BYREF
 
   if ( Cookie )
   {
@@ -43,39 +43,39 @@ NTSTATUS RtlActivateActivationContext(ULONG Flags, PACTIVATION_CONTEXT Activatio
   {
     return STATUS_INVALID_PARAMETER;
   }
-  ActivationContextStackPointer = (__int64)v4->ActivationContextStackPointer;
+  ActivationContextStackPointer = v4->ActivationContextStackPointer;
   result = RtlpAllocateActivationContextStackFrame(*(__int64 *)&Flags, ActivationContextStackPointer, &v15);
   if ( result >= 0 )
   {
     v8 = RtlpCaptureActivationContextActivationStacks == 0;
     v9 = v15;
-    *(_DWORD *)(v15 + 16) = 40;
+    v15->Flags = 40;
     if ( v8 )
     {
       v10 = 0;
     }
     else
     {
-      v10 = RtlCaptureStackBackTrace(2u, 8u, (PVOID *)(v9 + 32), &BackTraceHash);
+      v10 = RtlCaptureStackBackTrace(2u, 8u, (PVOID *)&v9[1].ActivationContext, &BackTraceHash);
       if ( v10 >= 8 )
       {
 LABEL_13:
-        *(_QWORD *)v9 = *(_QWORD *)ActivationContextStackPointer;
-        *(_QWORD *)(v9 + 8) = v5;
-        v12 = *(unsigned int *)(ActivationContextStackPointer + 28);
-        v13 = v12 | ((unsigned __int64)(*(_DWORD *)(ActivationContextStackPointer + 32) & 0xFFFFFFF) << 32) | 0x1000000000000000LL;
-        *(_DWORD *)(ActivationContextStackPointer + 28) = v12 + 1;
+        v9->Previous = ActivationContextStackPointer->ActiveFrame;
+        v9->ActivationContext = v5;
+        NextCookieSequenceNumber = ActivationContextStackPointer->NextCookieSequenceNumber;
+        v13 = NextCookieSequenceNumber | ((unsigned __int64)(ActivationContextStackPointer->StackId & 0xFFFFFFF) << 32) | 0x1000000000000000LL;
+        ActivationContextStackPointer->NextCookieSequenceNumber = NextCookieSequenceNumber + 1;
         result = 0;
-        *(_QWORD *)(v9 + 24) = v13;
+        v9[1].Previous = (_RTL_ACTIVATION_CONTEXT_STACK_FRAME *)v13;
         *Cookie = v13;
-        *(_QWORD *)ActivationContextStackPointer = v9;
+        ActivationContextStackPointer->ActiveFrame = v9;
         return result;
       }
     }
     do
     {
       v11 = v10++;
-      *(_QWORD *)(v9 + 8 * v11 + 32) = 0LL;
+      *((_QWORD *)&v9[1].ActivationContext + v11) = 0LL;
     }
     while ( v10 < 8 );
     goto LABEL_13;

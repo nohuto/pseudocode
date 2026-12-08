@@ -127,7 +127,7 @@ __int64 __fastcall PiDevCfgAppendMultiSz(PUNICODE_STRING UnicodeString, const vo
   {
     if ( a3 )
     {
-      if ( PnpDuplicateUnicodeString((__int64)UnicodeString, (__int64)a3) )
+      if ( PnpDuplicateUnicodeString(UnicodeString, (UNICODE_STRING *)a3) )
       {
         goto LABEL_41;
       }

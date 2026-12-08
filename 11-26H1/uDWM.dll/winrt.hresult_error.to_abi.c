@@ -25,7 +25,7 @@ _DWORD *__fastcall winrt::hresult_error::to_abi(__int64 a1, _DWORD *a2)
     SetErrorInfo_0(0, perrinfo);
     if ( perrinfo )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&perrinfo);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&perrinfo);
     }
   }
   *a2 = *(_DWORD *)(a1 + 12);

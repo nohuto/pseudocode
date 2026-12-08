@@ -91,7 +91,7 @@ __int64 __fastcall CDesktopWallpaper::HandleSlideshowMessage(CSlideshow **this, 
           return v4;
         }
         v16 = (unsigned int)v4;
-        v17 = (const EVENT_DESCRIPTOR *)&Shell32_CDesktopBrowser_Slideshow_Tick_Manual_Info;
+        v17 = &Shell32_CDesktopBrowser_Slideshow_Tick_Manual_Info;
       }
     }
     else

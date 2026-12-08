@@ -30,7 +30,7 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
   struct IInspectable *v9; // rax
   __int64 v10; // rsi
   int v11; // esi
-  __int64 v12; // rsi
+  volatile int *v12; // rsi
   volatile int *v13; // r12
   const unsigned __int16 *v14; // rax
   int v15; // eax
@@ -88,13 +88,13 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
           (const char *)(unsigned int)v11);
         return (unsigned int)v11;
       }
-      v12 = (__int64)this[32];
+      v12 = this[32];
       v13 = this[33];
-      while ( (volatile int *)v12 != v13 )
+      while ( v12 != v13 )
       {
         v22 = 0LL;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-        v14 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v12);
+        v14 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v12);
         v15 = SystemSettings::DataModel::PropValueHelper::CreateString(v14, &v22);
         v16 = v15;
         if ( v15 < 0 )
@@ -124,7 +124,7 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
           return v18;
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-        v12 += 40LL;
+        v12 += 10;
       }
       v8 = (__int64 *)(this + 35);
     }

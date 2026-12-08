@@ -20,7 +20,7 @@ __int64 __fastcall RaBuildHwFirmwareDownloadBufferForMiniport(_QWORD *a1, __int6
   __int64 v12; // rax
   char *Pool; // rax
   int v14; // eax
-  BOOL v15; // ecx
+  _BOOL8 v15; // rcx
   __int64 v16; // rax
   int v17; // eax
   const void *v18; // rdx

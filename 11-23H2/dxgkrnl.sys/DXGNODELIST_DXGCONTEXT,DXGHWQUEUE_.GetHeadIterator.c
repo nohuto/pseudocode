@@ -9,12 +9,12 @@
  *     <none>
  */
 
-_QWORD *__fastcall DXGNODELIST<DXGCONTEXT,DXGHWQUEUE>::GetHeadIterator(_QWORD *a1, _QWORD *a2)
+_QWORD *__fastcall DXGNODELIST<DXGCONTEXT,DXGHWQUEUE>::GetHeadIterator(_QWORD *a1, struct tagRECT *a2)
 {
   _QWORD *result; // rax
 
-  a2[1] = *a1;
-  result = a2;
-  *a2 = a1;
+  *(_QWORD *)&a2->right = *a1;
+  result = &a2->left;
+  *(_QWORD *)&a2->left = a1;
   return result;
 }

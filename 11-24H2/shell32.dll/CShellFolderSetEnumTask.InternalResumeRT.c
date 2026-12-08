@@ -43,7 +43,7 @@ __int64 __fastcall CShellFolderSetEnumTask::InternalResumeRT(CShellFolderSetEnum
   __int64 v21; // [rsp+60h] [rbp-9h] BYREF
   IUnknown *ppunk; // [rsp+68h] [rbp-1h] BYREF
   __int128 v23; // [rsp+70h] [rbp+7h] BYREF
-  __int64 v24; // [rsp+80h] [rbp+17h] BYREF
+  IUnknown v24; // [rsp+80h] [rbp+17h] BYREF
   DEVPROPKEY v25; // [rsp+88h] [rbp+1Fh] BYREF
   int v26; // [rsp+9Ch] [rbp+33h]
 
@@ -98,7 +98,7 @@ LABEL_26:
         IUnknown_SetSite(v18, 0LL);
         ((void (__fastcall *)(IUnknown *))v18->lpVtbl->Release)(v18);
       }
-      SafeRelease<IViewSettings>((__int64 *)&punk);
+      SafeRelease<IViewSettings>((IUnknown *)&punk);
       if ( v6 || *((_DWORD *)this + 26) )
       {
         if ( SortColumnArray >= 0 )
@@ -124,7 +124,7 @@ LABEL_36:
       {
         if ( (*((_BYTE *)this + 100) & 1) != 0 && !*((_QWORD *)this + 14) && *v2 )
         {
-          DPA_Sort(*v2, CShellFolderSetEnumTask::s_CompareIDs, lParam);
+          DPA_Sort(*v2, (PFNDACOMPARE)CShellFolderSetEnumTask::s_CompareIDs, lParam);
         }
         goto LABEL_36;
       }
@@ -167,7 +167,7 @@ LABEL_36:
     v6 = 1;
     ppunk = 0LL;
     v23 = 0LL;
-    v24 = 0LL;
+    v24.lpVtbl = 0LL;
     if ( (int)SHGetPostEnumOpFromBindCtx((struct IBindCtx *)punk, (struct tagENUMHINTINFO *)&v23) >= 0 )
     {
       IUnknown_Set(&ppunk, punk);
@@ -190,8 +190,8 @@ LABEL_36:
             SortColumnArray < 0) )
       {
 LABEL_23:
-        SafeRelease<IViewSettings>((__int64 *)&ppunk);
-        SafeRelease<IViewSettings>((__int64 *)&v23 + 1);
+        SafeRelease<IViewSettings>((IUnknown *)&ppunk);
+        SafeRelease<IViewSettings>((IUnknown *)&v23 + 1);
         SafeRelease<IViewSettings>(&v24);
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v21 + 16LL))(v21);
         goto LABEL_26;

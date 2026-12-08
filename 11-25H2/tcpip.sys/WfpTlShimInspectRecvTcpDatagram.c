@@ -36,7 +36,7 @@ __int64 __fastcall WfpTlShimInspectRecvTcpDatagram(
         char *a10)
 {
   unsigned int v10; // r14d
-  __int64 v11; // rbx
+  KSPIN_LOCK *v11; // rbx
   int v12; // eax
   char v13; // di
   __int16 v17; // dx
@@ -83,7 +83,7 @@ __int64 __fastcall WfpTlShimInspectRecvTcpDatagram(
   v10 = 0;
   SpinLock = a1;
   v51 = a5;
-  v11 = (__int64)a1;
+  v11 = a1;
   if ( !a1 )
   {
     v11 = 0LL;
@@ -137,7 +137,7 @@ LABEL_7:
                                v17,
                                *(_QWORD *)(a6 + 32),
                                0LL,
-                               *(_QWORD *)(a6 + 8));
+                               *(NET_BUFFER_LIST **)(a6 + 8));
   }
   else
   {
@@ -148,7 +148,7 @@ LABEL_7:
   {
     goto LABEL_36;
   }
-  if ( (*(_DWORD *)(v11 + 48) & 0x40000000) != 0 || (*(_DWORD *)(v11 + 48) & 0x800) != 0 )
+  if ( (v11[6] & 0x40000000) != 0 || (v11[6] & 0x800) != 0 )
   {
     return 0LL;
   }
@@ -159,7 +159,7 @@ LABEL_61:
     v40 = 256;
     goto LABEL_35;
   }
-  if ( (*(_DWORD *)(v11 + 48) & 0x1000) == 0 )
+  if ( (v11[6] & 0x1000) == 0 )
   {
     InitializeEndpointContextFromParentContext((__int64)SpinLock);
   }
@@ -197,17 +197,29 @@ LABEL_59:
     }
   }
 LABEL_35:
-  WfpAleCopySecurityRealmIdFromEndpoint(v11, (__int64)P);
-  if ( *(_QWORD *)(v11 + 344) )
+  WfpAleCopySecurityRealmIdFromEndpoint((__int64)v11, (__int64)P);
+  if ( v11[43] )
   {
     v44 = TlShimLookupLayerCache((volatile signed __int32 *)v11, v42, *(int *)&v39[3]);
     if ( v44 )
     {
-      KfdGetLayerCacheEpoch((unsigned __int16)v42, v11 + 376);
-      if ( *(_DWORD *)(v11 + 376) == *(_DWORD *)(v44 + 44) )
+      KfdGetLayerCacheEpoch((unsigned __int16)v42, (__int64)(v11 + 47));
+      if ( *((_DWORD *)v11 + 94) == *(_DWORD *)(v44 + 44) )
       {
         v13 = v37;
-        if ( (unsigned __int8)TlShimDirectClassify(v11, a2, v44, 6, a3, a4, a6, 0LL, a8, v37 ^ 1u, 0, (int *)&v39[1]) )
+        if ( (unsigned __int8)TlShimDirectClassify(
+                                (__int64)v11,
+                                a2,
+                                v44,
+                                6,
+                                a3,
+                                a4,
+                                a6,
+                                0LL,
+                                a8,
+                                v37 ^ 1u,
+                                0,
+                                (int *)&v39[1]) )
         {
           TlShimReleaseLayerCache((__int64)&v44);
           v18 = *(_DWORD *)&v39[1];
@@ -236,15 +248,15 @@ LABEL_51:
 LABEL_14:
             if ( v11 )
             {
-              if ( (*(_DWORD *)(v11 + 48) & 0x100000) != 0 )
+              if ( (v11[6] & 0x100000) != 0 )
               {
-                _InterlockedOr((volatile signed __int32 *)(v11 + 48), 0x200000u);
+                _InterlockedOr((volatile signed __int32 *)v11 + 12, 0x200000u);
               }
               v18 = *(_DWORD *)&v39[1];
             }
             if ( v18 == 1 )
             {
-              v18 = TlShimInspectTcpTransportReceiveFast(a6, a2, a3, a4, v11);
+              v18 = TlShimInspectTcpTransportReceiveFast(a6, a2, a3, a4, (__int64)v11);
             }
             goto LABEL_20;
           }
@@ -287,12 +299,12 @@ LABEL_12:
           }
           goto LABEL_14;
         }
-        TlShimPurgeLayerCache(v11, v44);
+        TlShimPurgeLayerCache((__int64)v11, v44);
         TlShimReleaseLayerCache((__int64)&v44);
       }
       else
       {
-        TlShimPurgeLayerCache(v11, v44);
+        TlShimPurgeLayerCache((__int64)v11, v44);
         TlShimReleaseLayerCache((__int64)&v44);
         v13 = v37;
       }
@@ -318,7 +330,7 @@ LABEL_36:
                      (__int64)v47);
     v49 = v47;
     LOWORD(v48) = v42;
-    TlShimSetInTransportMetadata(v11, a6, a7, a8, v13, (__int64 *)v54, v43);
+    TlShimSetInTransportMetadata((__int64)v11, a6, a7, a8, v13, (__int64 *)v54, v43);
     v50[1] = (__int64)v50;
     v50[0] = (__int64)v50;
     v26 = v43;
@@ -343,7 +355,7 @@ LABEL_36:
     }
     else if ( v11 && v43[134] )
     {
-      if ( (int)TlShimCacheMatchedFilterList((PKSPIN_LOCK)v11, v27, v43[132], *(int *)&v39[3], (__int64)v50, v35) >= 0 )
+      if ( (int)TlShimCacheMatchedFilterList(v11, v27, v43[132], *(int *)&v39[3], (__int64)v50, v35) >= 0 )
       {
 LABEL_46:
         if ( v40 )

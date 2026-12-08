@@ -11,9 +11,9 @@
  *     KeSetSystemGroupAffinityThread
  */
 
-__int64 __fastcall PnpSetDeviceAffinityThread(__int64 a1, _GROUP_AFFINITY *a2)
+__int64 __fastcall PnpSetDeviceAffinityThread(PDEVICE_OBJECT a1, _GROUP_AFFINITY *a2)
 {
-  __int64 v3; // rcx
+  _DWORD *DeviceNode; // rcx
   unsigned int v5; // r8d
   _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-28h] BYREF
 
@@ -22,12 +22,12 @@ __int64 __fastcall PnpSetDeviceAffinityThread(__int64 a1, _GROUP_AFFINITY *a2)
   {
     return 0LL;
   }
-  v3 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
-  if ( !v3 )
+  DeviceNode = a1->DeviceObjectExtension->DeviceNode;
+  if ( !DeviceNode )
   {
     return 0LL;
   }
-  v5 = *(_DWORD *)(v3 + 660);
+  v5 = DeviceNode[165];
   if ( v5 > 0xFFFFFFFD )
   {
     return 0LL;
@@ -36,8 +36,8 @@ __int64 __fastcall PnpSetDeviceAffinityThread(__int64 a1, _GROUP_AFFINITY *a2)
   {
     return 0LL;
   }
-  KeQueryNodeActiveAffinity(*(_WORD *)(v3 + 660), &Affinity, 0LL);
-  KeAndGroupAffinityEx(&KeActiveProcessors, (__int64)&Affinity, (char *)&Affinity);
+  KeQueryNodeActiveAffinity(*((_WORD *)DeviceNode + 330), &Affinity, 0LL);
+  KeAndGroupAffinityEx(&KeActiveProcessors, &Affinity, &Affinity);
   if ( !Affinity.Mask )
   {
     return 0LL;

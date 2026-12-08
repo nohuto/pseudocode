@@ -21,7 +21,7 @@ __int64 __fastcall DpiMiracastTargetDeviceChange(char *NotificationStructure, _Q
   __int64 v7; // rax
   NTSTATUS DeviceObjectPointer; // eax
   __int64 v10; // rax
-  char *v11; // rbp
+  _QWORD *v11; // rbp
   void *v12; // rbx
   int v13; // r14d
   void *v14; // rcx
@@ -30,7 +30,7 @@ __int64 __fastcall DpiMiracastTargetDeviceChange(char *NotificationStructure, _Q
   __int64 v17; // r8
   int v18; // eax
   _QWORD *v19; // rcx
-  PVOID *v20; // rax
+  _QWORD **v20; // rax
   _QWORD *v21; // rax
   void *v22; // rcx
   void *v23; // rcx
@@ -82,7 +82,7 @@ __int64 __fastcall DpiMiracastTargetDeviceChange(char *NotificationStructure, _Q
       }
       else
       {
-        v11 = (char *)(Context + 4);
+        v11 = Context + 4;
         ExEnterCriticalRegionAndAcquireFastMutexUnsafe((__int64)(Context + 4));
         v12 = (void *)Context[50];
         v13 = *((_DWORD *)Context + 102);
@@ -119,7 +119,7 @@ __int64 __fastcall DpiMiracastTargetDeviceChange(char *NotificationStructure, _Q
           KeAcquireInStackQueuedSpinLock(&SpinLock, &LockHandle);
           v19 = (_QWORD *)*Context;
           if ( *(_QWORD **)(*Context + 8LL) != Context
-            || (v20 = (PVOID *)Context[1], *v20 != Context)
+            || (v20 = (_QWORD **)Context[1], *v20 != Context)
             || (*v20 = v19,
                 v19[1] = v20,
                 v21 = (_QWORD *)qword_14016C3E8,
@@ -139,7 +139,7 @@ __int64 __fastcall DpiMiracastTargetDeviceChange(char *NotificationStructure, _Q
             Context[22] = 0LL;
             Context[23] = 0LL;
           }
-          DxgkFreeUnicodeString((__int64)(Context + 20));
+          DxgkFreeUnicodeString((struct _UNICODE_STRING *)Context + 10);
           v23 = (void *)Context[42];
           if ( v23 )
           {

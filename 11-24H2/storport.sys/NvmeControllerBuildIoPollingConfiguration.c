@@ -15,7 +15,7 @@ __int64 __fastcall NvmeControllerBuildIoPollingConfiguration(_SLIST_HEADER *Syst
   _IRP *ExtendedCommand; // rdi
   __int64 v3; // r8
   int DmaBuffer; // ebp
-  char *v5; // rbx
+  __int64 *p_Region; // rbx
   __int64 v6; // r8
   __int64 result; // rax
   _BYTE *v8; // rcx
@@ -54,7 +54,7 @@ __int64 __fastcall NvmeControllerBuildIoPollingConfiguration(_SLIST_HEADER *Syst
       DmaBuffer = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, ExtendedCommand, 1);
       if ( DmaBuffer >= 0 )
       {
-        v5 = (char *)&SystemArgument2[108].HeaderX64 + 8;
+        p_Region = (__int64 *)&SystemArgument2[108].Region;
         goto LABEL_4;
       }
     }
@@ -63,26 +63,26 @@ __int64 __fastcall NvmeControllerBuildIoPollingConfiguration(_SLIST_HEADER *Syst
   {
     DmaBuffer = -1073741670;
   }
-  v5 = (char *)&SystemArgument2[108].HeaderX64 + 8;
+  p_Region = (__int64 *)&SystemArgument2[108].Region;
   *(_BYTE *)SystemArgument2[108].Region = 0;
 LABEL_4:
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
   result = NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x1000u, v6, v17, *((__int64 *)&v17 + 1));
-  if ( !**(_BYTE **)v5 )
+  if ( !*(_BYTE *)*p_Region )
   {
     result = SystemArgument2[65].Region;
     if ( *(_BYTE *)(result + 32) )
     {
-      **(_BYTE **)v5 = 1;
+      *(_BYTE *)*p_Region = 1;
     }
   }
-  v8 = *(_BYTE **)v5;
-  if ( **(_BYTE **)v5 )
+  v8 = (_BYTE *)*p_Region;
+  if ( *(_BYTE *)*p_Region )
   {
     v9 = v8[24];
     if ( v9 )
     {
-      v5 = (char *)&SystemArgument2[108].HeaderX64 + 8;
+      p_Region = (__int64 *)&SystemArgument2[108].Region;
       v10 = v8[24];
       if ( v9 > 0x64u )
       {
@@ -94,14 +94,14 @@ LABEL_4:
       v10 = *(_BYTE *)(SystemArgument2[65].Region + 32);
     }
     v8[4] = v10;
-    v13 = *(_DWORD *)(*(_QWORD *)v5 + 28LL);
+    v13 = *(_DWORD *)(*p_Region + 28);
     if ( !v13 )
     {
       v13 = *(_DWORD *)(SystemArgument2[65].Region + 44);
     }
-    *(_DWORD *)(*(_QWORD *)v5 + 8LL) = v13;
-    v14 = *(_QWORD *)v5;
-    result = *(unsigned int *)(*(_QWORD *)v5 + 32LL);
+    *(_DWORD *)(*p_Region + 8) = v13;
+    v14 = *p_Region;
+    result = *(unsigned int *)(*p_Region + 32);
     if ( (result & 1) != 0 )
     {
       *(_DWORD *)(v14 + 12) = result;
@@ -109,28 +109,28 @@ LABEL_4:
     else
     {
       *(_DWORD *)(v14 + 12) ^= ((unsigned __int8)*(_DWORD *)(v14 + 12) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 2;
-      *(_DWORD *)(*(_QWORD *)v5 + 12LL) ^= ((unsigned __int8)*(_DWORD *)(*(_QWORD *)v5 + 12LL) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 4;
-      *(_DWORD *)(*(_QWORD *)v5 + 12LL) ^= ((unsigned __int8)*(_DWORD *)(*(_QWORD *)v5 + 12LL) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 8;
-      *(_DWORD *)(*(_QWORD *)v5 + 12LL) ^= ((unsigned __int8)*(_DWORD *)(*(_QWORD *)v5 + 12LL) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 0x10;
-      *(_DWORD *)(*(_QWORD *)v5 + 12LL) ^= ((unsigned __int8)*(_DWORD *)(*(_QWORD *)v5 + 12LL) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 0x20;
-      *(_DWORD *)(*(_QWORD *)v5 + 12LL) ^= ((unsigned __int8)*(_DWORD *)(*(_QWORD *)v5 + 12LL) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 0x40;
+      *(_DWORD *)(*p_Region + 12) ^= ((unsigned __int8)*(_DWORD *)(*p_Region + 12) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 4;
+      *(_DWORD *)(*p_Region + 12) ^= ((unsigned __int8)*(_DWORD *)(*p_Region + 12) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 8;
+      *(_DWORD *)(*p_Region + 12) ^= ((unsigned __int8)*(_DWORD *)(*p_Region + 12) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 0x10;
+      *(_DWORD *)(*p_Region + 12) ^= ((unsigned __int8)*(_DWORD *)(*p_Region + 12) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 0x20;
+      *(_DWORD *)(*p_Region + 12) ^= ((unsigned __int8)*(_DWORD *)(*p_Region + 12) ^ (unsigned __int8)(*(_DWORD *)(SystemArgument2[65].Region + 76) >> 1)) & 0x40;
       result = SystemArgument2[65].Region;
-      *(_DWORD *)(*(_QWORD *)v5 + 12LL) ^= ((unsigned __int8)*(_DWORD *)(*(_QWORD *)v5 + 12LL) ^ (unsigned __int8)(*(_DWORD *)(result + 76) >> 1)) & 0x80;
+      *(_DWORD *)(*p_Region + 12) ^= ((unsigned __int8)*(_DWORD *)(*p_Region + 12) ^ (unsigned __int8)(*(_DWORD *)(result + 76) >> 1)) & 0x80;
     }
   }
   if ( DmaBuffer >= 0 )
   {
-    result = *(_QWORD *)v5;
-    if ( *(_WORD *)(*(_QWORD *)v5 + 20LL) >= 0x101u )
+    result = *p_Region;
+    if ( *(_WORD *)(*p_Region + 20) >= 0x101u )
     {
       v15 = *(_WORD *)(result + 36);
       if ( v15 )
       {
         *(_WORD *)(result + 16) = v15;
-        *(_DWORD *)(SystemArgument2[8].Alignment + 1092) = *(unsigned __int16 *)(*(_QWORD *)v5 + 16LL);
+        *(_DWORD *)(SystemArgument2[8].Alignment + 1092) = *(unsigned __int16 *)(*p_Region + 16);
       }
-      result = *(_QWORD *)v5;
-      v16 = *(_WORD *)(*(_QWORD *)v5 + 38LL);
+      result = *p_Region;
+      v16 = *(_WORD *)(*p_Region + 38);
       if ( v16 )
       {
         *(_WORD *)(result + 18) = v16;

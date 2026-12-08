@@ -11,43 +11,48 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall lambda_44ea3ae78c8860108eab5ffd42e9853a_::operator()(_QWORD *a1, __int64 a2, __int64 a3, int a4)
+__int64 __fastcall lambda_44ea3ae78c8860108eab5ffd42e9853a_::operator()(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3,
+        int a4,
+        __int64 a5)
 {
-  _DWORD *v7; // rcx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v12; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v13; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v14; // [rsp+50h] [rbp-10h] BYREF
-  const wchar_t *v15; // [rsp+58h] [rbp-8h] BYREF
+  _DWORD *v8; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  __int64 v13; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v14; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v15; // [rsp+50h] [rbp-10h] BYREF
+  const wchar_t *v16; // [rsp+58h] [rbp-8h] BYREF
 
-  v12 = a2;
+  v13 = a2;
   if ( (*(unsigned int (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 56LL))(*a1) && *(_DWORD *)a1[1] == 2 && !a4 )
   {
     return 0LL;
   }
-  v13 = 0LL;
-  if ( !wil::try_com_query_to<IApoAcousticEchoCancellation,IAudioProcessingObject * &>(&v12, (__int64)&v13) )
+  v14 = 0LL;
+  if ( !wil::try_com_query_to<IApoAcousticEchoCancellation,IAudioProcessingObject * &>(&v13, (__int64)&v14) )
   {
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v13);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v14);
     return 0LL;
   }
-  v7 = *(_DWORD **)(*a1 + 8288LL);
-  if ( *v7 > 4u && tlgKeywordOn((__int64)v7, 256LL) )
+  v8 = *(_DWORD **)(*a1 + 8288LL);
+  if ( *v8 > 4u && tlgKeywordOn((__int64)v8, 256LL) )
   {
-    LODWORD(v12) = *(_DWORD *)a1[1];
-    v14 = a3;
-    v15 = *(const wchar_t **)(v9 + 48);
+    LODWORD(v13) = *(_DWORD *)a1[1];
+    v15 = a3;
+    v16 = *(const wchar_t **)(v10 + 48);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>>(
-      v8,
-      byte_1801BD930,
       v9,
+      byte_1801BD930,
       v10,
+      v11,
+      &v16,
       &v15,
-      &v14,
-      (__int64)&v12);
+      (__int64)&v13);
   }
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v13);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v14);
   return 2289827895LL;
 }

@@ -40,13 +40,15 @@ __int64 __fastcall CTextVisualContent::GetBounds(__int64 a1, __int64 a2, __int64
   {
     v9 = *v7;
     *(_OWORD *)v21 = 0LL;
-    Bounds = CCompositionGlyphRun::GetBounds(v9, a2, v21);
+    Bounds = CCompositionGlyphRun::GetBounds(v9, a2, (struct D2D_RECT_F *)v21);
     if ( Bounds < 0 )
     {
       v14 = 102LL;
       goto LABEL_7;
     }
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a3, (float *)v21);
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+      (_EVENT_DATA_DESCRIPTOR *)a3,
+      (_EVENT_DATA_DESCRIPTOR *)v21);
     ++v7;
   }
   v11 = *(_QWORD *)(a1 - 32);
@@ -62,7 +64,9 @@ __int64 __fastcall CTextVisualContent::GetBounds(__int64 a1, __int64 a2, __int64
       v14 = 110LL;
       goto LABEL_7;
     }
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a3, (float *)v21);
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+      (_EVENT_DATA_DESCRIPTOR *)a3,
+      (_EVENT_DATA_DESCRIPTOR *)v21);
     ++v12;
   }
   v17 = *(_QWORD *)(a1 - 32);
@@ -81,7 +85,9 @@ __int64 __fastcall CTextVisualContent::GetBounds(__int64 a1, __int64 a2, __int64
     {
       break;
     }
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a3, (float *)v21);
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+      (_EVENT_DATA_DESCRIPTOR *)a3,
+      (_EVENT_DATA_DESCRIPTOR *)v21);
     ++v18;
   }
   v14 = 118LL;

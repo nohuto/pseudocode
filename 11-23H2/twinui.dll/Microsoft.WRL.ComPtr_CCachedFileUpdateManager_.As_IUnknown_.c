@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<CCachedFileUpdateManager>::As<IUnknown
 {
   __int64 v3; // rsi
   __int64 v4; // rdi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // rcx
   int CanCastTo; // edi
 

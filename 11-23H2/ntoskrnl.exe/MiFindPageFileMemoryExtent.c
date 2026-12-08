@@ -82,7 +82,7 @@ __int64 __fastcall MiFindPageFileMemoryExtent(__int64 a1, int a2)
       SchedulerAssist[5] &= v15;
       if ( v7 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

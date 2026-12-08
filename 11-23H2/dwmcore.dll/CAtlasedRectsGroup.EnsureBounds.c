@@ -13,7 +13,7 @@ void __fastcall CAtlasedRectsGroup::EnsureBounds(CAtlasedRectsGroup *this)
   __int64 *v2; // rbp
   __int64 *i; // rsi
   __int64 v4; // rcx
-  __int128 v5; // [rsp+20h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-28h] BYREF
 
   if ( *((_BYTE *)this + 120) )
   {
@@ -27,7 +27,9 @@ void __fastcall CAtlasedRectsGroup::EnsureBounds(CAtlasedRectsGroup *this)
       v4 = *i;
       v5 = 0LL;
       CAtlasedRectsMesh::GetBounds(v4, &v5);
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)this + 26, (float *)&v5);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+        (_EVENT_DATA_DESCRIPTOR *)((char *)this + 104),
+        &v5);
     }
     *((_BYTE *)this + 120) = 0;
   }

@@ -31,6 +31,6 @@ void __fastcall SnapInteraction::InteractionRecord::~InteractionRecord(RTL_SRWLO
   ReleaseSRWLockExclusive(v2);
   if ( this->Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(this);
   }
 }

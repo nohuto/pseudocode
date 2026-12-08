@@ -21,7 +21,6 @@ __int64 __fastcall KiFlushAddressSpaceTb(__int64 a1, __int64 a2, char a3, char a
   __int64 v5; // r10
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // di
-  __int64 v8; // rdx
 
   v5 = a1;
   if ( a1 )
@@ -37,7 +36,7 @@ LABEL_4:
     }
     else
     {
-      return HvlpFastFlushAddressSpaceTb(v5, a2, a3);
+      return HvlpFastFlushAddressSpaceTb(v5, (volatile _KAFFINITY_EX *)a2, a3);
     }
   }
   if ( !a2 )
@@ -64,8 +63,7 @@ LABEL_4:
       }
       if ( KiIrqlFlags )
       {
-        LOBYTE(v8) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       result = CurrentIrql;
       __writecr8(CurrentIrql);

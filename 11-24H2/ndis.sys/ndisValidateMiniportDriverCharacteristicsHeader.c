@@ -17,7 +17,7 @@ __int64 __fastcall ndisValidateMiniportDriverCharacteristicsHeader(
 {
   unsigned int MajorNdisVersion; // r10d
   unsigned int v10; // r15d
-  int v11; // eax
+  unsigned int v11; // eax
   int MinorNdisVersion; // ecx
   int v13; // eax
   const GUID *i; // rcx

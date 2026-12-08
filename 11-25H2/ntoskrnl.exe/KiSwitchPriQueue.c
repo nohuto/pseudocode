@@ -9,22 +9,22 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KiSwitchPriQueue(__int64 a1, __int64 a2, unsigned __int64 a3)
+__int64 __fastcall KiSwitchPriQueue(struct _KTHREAD *a1, __int64 a2, unsigned __int64 a3)
 {
-  _QWORD *v3; // rdi
+  _LIST_ENTRY *p_QueueListEntry; // rdi
   unsigned int v6; // ebp
-  __int64 v7; // rax
+  __int64 BasePriority; // rax
   __int64 result; // rax
-  _QWORD *v9; // rcx
+  struct _LIST_ENTRY *v9; // rcx
 
-  v3 = (_QWORD *)(a1 + 520);
+  p_QueueListEntry = &a1->QueueListEntry;
   if ( a3 )
   {
-    KiActivateWaiterQueueWithNoLocks(a1, a3, v3);
+    KiActivateWaiterQueueWithNoLocks(a1, a3, p_QueueListEntry);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)a2);
   v6 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -39,23 +39,23 @@ __int64 __fastcall KiSwitchPriQueue(__int64 a1, __int64 a2, unsigned __int64 a3)
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  *(_QWORD *)(a1 + 232) = a2;
-  v7 = *(char *)(a1 + 563);
-  *(_DWORD *)(a1 + 540) = v7;
-  _InterlockedIncrement((volatile signed __int32 *)(a2 + 4 * v7 + 536));
+  a1->Queue = (_DISPATCHER_HEADER *volatile)a2;
+  BasePriority = a1->BasePriority;
+  a1->QueuePriority = BasePriority;
+  _InterlockedIncrement((volatile signed __int32 *)(a2 + 4 * BasePriority + 536));
   result = a2 + 672;
-  *(_QWORD *)(a1 + 64) = 0LL;
-  v9 = *(_QWORD **)(a2 + 680);
-  if ( *v9 != a2 + 672 )
+  a1->ThreadLock = 0LL;
+  v9 = *(struct _LIST_ENTRY **)(a2 + 680);
+  if ( v9->Flink != (struct _LIST_ENTRY *)(a2 + 672) )
   {
     __fastfail(3u);
   }
-  *v3 = result;
-  v3[1] = v9;
-  *v9 = v3;
-  *(_QWORD *)(a2 + 680) = v3;
+  p_QueueListEntry->Flink = (struct _LIST_ENTRY *)result;
+  p_QueueListEntry->Blink = v9;
+  v9->Flink = p_QueueListEntry;
+  *(_QWORD *)(a2 + 680) = p_QueueListEntry;
   _InterlockedAnd((volatile signed __int32 *)a2, 0xFFFFFF7F);
   return result;
 }

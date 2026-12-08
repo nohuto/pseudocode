@@ -15,13 +15,13 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitShift(struct _KTHREAD **this)
 {
   struct _KTHREAD **v1; // rbx
   unsigned int v2; // edi
-  DXGADAPTERSOURCEHASH *v3; // rbx
+  struct _KTHREAD **v3; // rbx
   __int64 v6; // rdx
   __int64 v7; // r8
-  DXGADAPTERSOURCEHASH *v8; // [rsp+60h] [rbp-18h] BYREF
+  struct _KTHREAD **v8; // [rsp+60h] [rbp-18h] BYREF
   char v9; // [rsp+68h] [rbp-10h]
 
-  v8 = (DXGADAPTERSOURCEHASH *)this;
+  v8 = this;
   v9 = 0;
   v1 = this;
   if ( !this )
@@ -43,7 +43,7 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitShift(struct _KTHREAD **this)
   {
     v3 = v8;
     v9 = 0;
-    if ( *((struct _KTHREAD **)v8 + 3) != KeGetCurrentThread() )
+    if ( v8[3] != KeGetCurrentThread() )
     {
       WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)v8, 0LL, 0LL);
       WdLogGlobalForLineNumber = 568;
@@ -62,7 +62,7 @@ __int64 __fastcall DXGADAPTERSOURCEHASH::GetHashBitShift(struct _KTHREAD **this)
     }
     if ( (*((_DWORD *)v3 + 8))-- == 1 )
     {
-      *((_QWORD *)v3 + 3) = 0LL;
+      v3[3] = 0LL;
       ExReleasePushLockExclusiveEx((PULONG_PTR)v3 + 1, 0);
     }
     KeLeaveCriticalRegion();

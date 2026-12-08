@@ -49,7 +49,7 @@ __int64 __fastcall winrt::Udwm::Transitions::implementation::TopLevelWindow3DWra
     }
     if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v13);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v13);
     }
     result = 0LL;
   }
@@ -58,7 +58,7 @@ __int64 __fastcall winrt::Udwm::Transitions::implementation::TopLevelWindow3DWra
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x68,
-                           (unsigned int)"clientcore\\windows\\dwm\\udwm\\transitions.toplevelwindow3dwrapper.cpp",
+                           (__int64)"clientcore\\windows\\dwm\\udwm\\transitions.toplevelwindow3dwrapper.cpp",
                            v4);
   }
   return result;

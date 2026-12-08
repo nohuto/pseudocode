@@ -49,7 +49,7 @@ void __fastcall VidSchiCompletePendingCommandInNodeHwQueue(__int64 a1, unsigned 
       while ( *(_DWORD *)(a1 + 3024) > 1u )
       {
         VidSchiProfilePerformanceTick(16LL, v4, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL);
-        VidSchWaitForCompletionEvent(v4, v23, 0xFFFFFFFFLL);
+        VidSchWaitForCompletionEvent(v4, (__int64)v23, 0xFFFFFFFFLL);
         VidSchiProfilePerformanceTick(17LL, v4, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL);
       }
     }

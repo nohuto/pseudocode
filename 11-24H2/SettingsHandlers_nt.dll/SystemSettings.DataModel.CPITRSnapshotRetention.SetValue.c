@@ -33,7 +33,7 @@ __int64 __fastcall SystemSettings::DataModel::CPITRSnapshotRetention::SetValue(R
   int v9; // esi
   int v10; // r14d
   unsigned int *v11; // r12
-  HSTRING v12; // rdi
+  char *v12; // rdi
   HSTRING *v13; // r8
   int ResourceStringById; // eax
   unsigned int v15; // edi
@@ -106,7 +106,7 @@ __int64 __fastcall SystemSettings::DataModel::CPITRSnapshotRetention::SetValue(R
   v9 = *(_DWORD *)(v8 + 244);
   v10 = 0;
   v11 = dword_1803694B8;
-  v12 = (HSTRING)a2;
+  v12 = a2;
   while ( 1 )
   {
     if ( (unsigned __int64)v10 >= 5 )
@@ -142,7 +142,7 @@ LABEL_18:
       WindowsDeleteString(v16);
       goto LABEL_24;
     }
-    v12 = (HSTRING)a2;
+    v12 = a2;
     if ( SystemSettings::DataModel::IsHstringEqual((SystemSettings::DataModel *)a2, Buffer, v19) )
     {
       break;
@@ -251,7 +251,7 @@ LABEL_14:
   }
   else
   {
-    v20 = (WCHAR *)WindowsGetStringRawBuffer(v12, 0LL);
+    v20 = (WCHAR *)WindowsGetStringRawBuffer((HSTRING)v12, 0LL);
     std::wstring::wstring(v52, v20);
     RestoreSplitDelimitedString(v51, v52);
     std::wstring::_Tidy_deallocate(v52);

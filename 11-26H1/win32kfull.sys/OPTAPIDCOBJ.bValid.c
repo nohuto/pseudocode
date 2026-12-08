@@ -52,7 +52,7 @@ char __fastcall OPTAPIDCOBJ::bValid(OPTAPIDCOBJ *this, __int64 a2, __int64 a3)
         *(_QWORD *)this = 0LL;
       }
     }
-    else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction() != 1 )
+    else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction(v6) != 1 )
     {
       GrepAuditBehaviorRestrictionViolations(1LL);
     }

@@ -97,6 +97,6 @@ __int64 __fastcall NvmeControllerIoSubmissionQueueCreate(_SLIST_HEADER *SystemAr
   {
     v3 = -1073741670;
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
   return (unsigned int)v3;
 }

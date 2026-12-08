@@ -94,11 +94,11 @@ LABEL_3:
     }
     return v11;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, v10, (__int64)(*((_QWORD *)&v26 + 1) - v26) >> 3);
+    WPP_SF_P(WPP_GLOBAL_Control->Logger, 0x1Bu, v10, (__int64)(*((_QWORD *)&v26 + 1) - v26) >> 3);
   }
   v13 = (__int64 *)v26;
   if ( (__int64)(*((_QWORD *)&v26 + 1) - v26) >> 3 )
@@ -151,11 +151,11 @@ LABEL_13:
       *((_QWORD **)&v26 + 1),
       v16);
     Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>((__int64 *)&v33);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, (__int64)&WPP_daca5094cf6f3a807ee356ced4461672_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_daca5094cf6f3a807ee356ced4461672_Traceguids);
     }
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(a7);
     v30 = 0LL;
@@ -238,11 +238,11 @@ LABEL_18:
       *((_QWORD **)&v26 + 1),
       v24);
     Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>((__int64 *)&v34);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x21u, (__int64)&WPP_daca5094cf6f3a807ee356ced4461672_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_daca5094cf6f3a807ee356ced4461672_Traceguids);
     }
     v37[40] = 0;
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(&v29);

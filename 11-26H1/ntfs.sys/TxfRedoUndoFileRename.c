@@ -83,7 +83,7 @@ void __fastcall TxfRedoUndoFileRename(
   __int64 v55; // [rsp+A0h] [rbp-118h]
   CLFS_LSN *v56; // [rsp+A8h] [rbp-110h]
   int v57[2]; // [rsp+B0h] [rbp-108h] BYREF
-  __int64 v58; // [rsp+B8h] [rbp-100h]
+  CLFS_LSN *v58; // [rsp+B8h] [rbp-100h]
   PHANDLE v59; // [rsp+C0h] [rbp-F8h]
   HANDLE *v60; // [rsp+C8h] [rbp-F0h]
   __int64 v61; // [rsp+D0h] [rbp-E8h]
@@ -97,7 +97,7 @@ void __fastcall TxfRedoUndoFileRename(
   unsigned int v69; // [rsp+168h] [rbp-50h]
 
   v44 = a3;
-  v58 = (__int64)a6;
+  v58 = a6;
   v61 = a1;
   v60 = a7;
   v59 = a8;
@@ -300,7 +300,7 @@ void __fastcall TxfRedoUndoFileRename(
     }
     else
     {
-      NtfsAcquireExclusiveVcb(a1, *(_QWORD *)(a1 + 104), 1);
+      NtfsAcquireExclusiveVcb((GUID *)a1, *(_QWORD *)(a1 + 104), 1);
     }
     HIBYTE(v44) = 1;
     v30 = v43;
@@ -334,7 +334,7 @@ LABEL_97:
             (_QWORD *)(a4 + 8),
             v56,
             v44,
-            v58 != 0,
+            v58 != 0LL,
             (_BYTE *)&v44 + 1);
     v47 = v33;
     if ( !(_BYTE)v45 )
@@ -382,7 +382,7 @@ LABEL_97:
             (_QWORD *)(a4 + 8),
             v56,
             v44,
-            v58 != 0,
+            v58 != 0LL,
             (_BYTE *)&v44 + 1);
   }
   else

@@ -29,7 +29,7 @@ __int64 __fastcall CPinnedList::v_IsAcceptableTarget(
   struct IShellItem **v13; // r8
   int TaskbarPinnableItem; // eax
   void *lpVtbl; // rcx
-  BOOL v16; // edi
+  _BOOL8 v16; // rdi
   int v17; // eax
   bool v18; // sf
   WCHAR *v19; // rcx
@@ -119,7 +119,7 @@ __int64 __fastcall CPinnedList::v_IsAcceptableTarget(
 LABEL_18:
     if ( v18 )
     {
-      v16 = 0;
+      LODWORD(v16) = 0;
     }
 LABEL_20:
     if ( (a4 & 1) != 0 )
@@ -182,7 +182,7 @@ LABEL_48:
         }
       }
     }
-    SafeRelease<IViewSettings>((__int64 *)&ppunk);
+    SafeRelease<IViewSettings>((IUnknown *)&ppunk);
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
   }

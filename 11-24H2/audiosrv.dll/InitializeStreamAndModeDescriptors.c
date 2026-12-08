@@ -127,7 +127,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   int v91; // edx
   unsigned int v92; // ecx
   IID *v93; // rdi
-  BOOL v94; // eax
+  _BOOL8 v94; // rax
   __int64 v95; // rcx
   int v96; // eax
   __int64 v97; // rdx
@@ -148,7 +148,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   IID *v113; // [rsp+88h] [rbp-80h] BYREF
   unsigned int v114; // [rsp+90h] [rbp-78h] BYREF
   _OWORD *v115; // [rsp+98h] [rbp-70h] BYREF
-  AudioModeEffectsWatcherFactory *v116; // [rsp+A0h] [rbp-68h] BYREF
+  EffectPack **v116; // [rsp+A0h] [rbp-68h] BYREF
   IID rclsid; // [rsp+A8h] [rbp-60h] BYREF
   IID v118; // [rsp+B8h] [rbp-50h] BYREF
   char v119; // [rsp+C8h] [rbp-40h]
@@ -163,7 +163,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   v110 = a4;
   LODWORD(v105) = a2;
   v31 = this;
-  v116 = (AudioModeEffectsWatcherFactory *)this;
+  v116 = this;
   v113 = a7;
   v32 = a15;
   *(_QWORD *)&rclsid.Data1 = a15;
@@ -344,7 +344,7 @@ LABEL_60:
           wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
             (void **)&v107,
             0LL);
-          v31 = (EffectPack **)v116;
+          v31 = v116;
           goto LABEL_87;
         }
         v47 = 390LL;

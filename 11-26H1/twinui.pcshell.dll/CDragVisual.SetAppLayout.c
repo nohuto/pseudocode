@@ -65,14 +65,14 @@ __int64 __fastcall CDragVisual::SetAppLayout(CDragVisual *this, struct IAppLayou
   int v39; // [rsp+70h] [rbp-29h] BYREF
   int v40; // [rsp+74h] [rbp-25h]
   float v41; // [rsp+78h] [rbp-21h]
-  __int64 v42[2]; // [rsp+80h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR v42; // [rsp+80h] [rbp-19h] BYREF
   unsigned __int16 *v43[2]; // [rsp+90h] [rbp-9h] BYREF
   __int64 v44; // [rsp+A0h] [rbp+7h]
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
   ppvOut = (void *)*((_QWORD *)this + 6);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&ppvOut);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v42, (__int64 *)&ppvOut, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v42, (__int64 *)&ppvOut, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
   v6 = *((_QWORD *)this + 8);
   v7 = 1;
@@ -340,6 +340,6 @@ LABEL_50:
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v43);
 LABEL_61:
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v38);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v42);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v42);
   return v29;
 }

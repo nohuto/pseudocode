@@ -295,7 +295,7 @@ ULONG_PTR __fastcall ExAllocateHeapPool(
   __int16 v233; // r14
   ULONG_PTR v234; // rdx
   __int16 v235; // ax
-  int v236; // esi
+  unsigned int v236; // esi
   ULONG_PTR v237; // rbx
   __int64 v238; // rdi
   struct _KPROCESS *v239; // rdi
@@ -622,7 +622,7 @@ ULONG_PTR __fastcall ExAllocateHeapPool(
   __int128 v575; // [rsp+1E8h] [rbp+E8h]
   __int64 v576; // [rsp+200h] [rbp+100h]
   __int64 v577; // [rsp+210h] [rbp+110h]
-  void *retaddr; // [rsp+268h] [rbp+168h]
+  __int64 retaddr; // [rsp+268h] [rbp+168h]
   unsigned int v579; // [rsp+270h] [rbp+170h]
   __int64 v580; // [rsp+270h] [rbp+170h]
   unsigned __int8 v581; // [rsp+270h] [rbp+170h]
@@ -2453,7 +2453,7 @@ LABEL_54:
     {
       v574 = 0LL;
       v575 = 0LL;
-      RtlpHpVaMgrCtxQuery((__int64)&unk_140E687D8, v19, (__int64)&v574);
+      RtlpHpVaMgrCtxQuery((__int64)dword_140E687D8, v19, (__int64)&v574);
       v577 = v575;
       v567 = DWORD2(v575);
       v59 = *(_QWORD *)v575;
@@ -2465,7 +2465,7 @@ LABEL_54:
     }
     if ( ExpSpecialAllocations )
     {
-      for ( k = &qword_140EEF0C0; (__int64)k < (__int64)qword_140EEF0E0; ++k )
+      for ( k = qword_140EEF0C0; (__int64)k < (__int64)qword_140EEF0E0; ++k )
       {
         if ( v59 == *k )
         {
@@ -2709,7 +2709,7 @@ LABEL_647:
           }
           if ( ObpTraceFlags )
           {
-            ObpPushStackInfo((_DWORD)v239 - 48);
+            ObpPushStackInfo((__int64)&v239[-1].ExtendedFeatureDisableMask, 0, 1u, v236);
           }
           v253 = _InterlockedExchangeAdd64(
                    (volatile signed __int64 *)&v239[-1].ExtendedFeatureDisableMask,
@@ -2972,7 +2972,7 @@ LABEL_260:
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v258 - 48);
+          ObpPushStackInfo(v258 - 48, 0, 1u, v162);
         }
         v306 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v258 - 48), 0xFFFFFFFFFFFFFFFFuLL);
         v254 = v306 <= 1;

@@ -21,12 +21,11 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
   unsigned __int64 v5; // rbx
   void (__fastcall *v6)(unsigned __int64); // rdi
   unsigned __int8 CurrentIrql; // r14
-  __int64 v8; // rdx
-  _QWORD v9[3]; // [rsp+30h] [rbp-58h] BYREF
-  _OWORD v10[2]; // [rsp+48h] [rbp-40h] BYREF
+  _QWORD v8[3]; // [rsp+30h] [rbp-58h] BYREF
+  _OWORD v9[2]; // [rsp+48h] [rbp-40h] BYREF
 
   v1 = 0LL;
-  memset(v10, 0, sizeof(v10));
+  memset(v9, 0, sizeof(v9));
   if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     v1 = *(_QWORD *)(a1 + 96);
@@ -52,7 +51,7 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
     }
     if ( v3 )
     {
-      EtwGetKernelTraceTimestamp(v10, 1073872896LL);
+      EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v9, 0x40020000u);
     }
     if ( v6 == ExpFinalizeTimerDeletion )
     {
@@ -64,25 +63,24 @@ __int64 __fastcall KiFinalizeTimer2Disablement(unsigned __int64 a1)
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v8) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);
   }
   if ( v3 )
   {
-    v9[1] = v6;
-    v9[0] = 0x7E35C6C7F3DD7277LL
+    v8[1] = v6;
+    v8[0] = 0x7E35C6C7F3DD7277LL
           * (KiWaitNever ^ __ROR8__(
                              KiWaitAlways ^ _byteswap_uint64(KiWaitAlways ^ a1) ^ _byteswap_uint64(a1 ^ __ROL8__(v1 ^ KiWaitNever, KiWaitNever)),
                              KiWaitNever));
-    v9[2] = 0x7E35C6C7F3DD7277LL * (KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ v5), KiWaitNever));
+    v8[2] = 0x7E35C6C7F3DD7277LL * (KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ v5), KiWaitNever));
     if ( !v6 )
     {
-      EtwGetKernelTraceTimestamp(v10, 1073872896LL);
+      EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v9, 0x40020000u);
     }
-    return EtwTraceTimedEvent(3948, 0x40020000u, (__int64)v9, 24, 5246466, (__int64)v10);
+    return EtwTraceTimedEvent(3948, 0x40020000u, (__int64)v8, 24, 5246466, (__int64)v9);
   }
   return result;
 }

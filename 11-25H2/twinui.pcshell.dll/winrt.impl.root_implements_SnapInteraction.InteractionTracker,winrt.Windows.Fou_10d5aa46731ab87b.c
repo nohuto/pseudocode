@@ -14,7 +14,7 @@ __int64 __fastcall winrt::impl::root_implements<SnapInteraction::InteractionTrac
         _QWORD *a2,
         __int64 *a3)
 {
-  __int64 v5; // r10
+  unsigned __int64 v5; // r10
   volatile signed __int64 *v6; // r11
   bool v7; // zf
   __int64 v8; // rax

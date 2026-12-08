@@ -34,7 +34,7 @@ _QWORD *__fastcall PciFpbpClearBusNumberDecodeUpstream(__int64 a1, __int64 a2, c
   if ( a2 )
   {
     v6 = 0;
-    PciFpbCopyResourceDescriptor(a2, (__int64)&BitMapHeader);
+    PciFpbCopyResourceDescriptor(a2, &BitMapHeader);
   }
   v7 = *(_QWORD *)(a1 + 8);
   for ( i = v6; ; i = 0 )
@@ -50,7 +50,7 @@ _QWORD *__fastcall PciFpbpClearBusNumberDecodeUpstream(__int64 a1, __int64 a2, c
   v13 = 0LL;
   for ( j = 0LL; ; j = (unsigned __int64)v12 + v10 )
   {
-    result = (_QWORD *)PciFpbResourceDescriptorFindNextConsecutiveRange((__int64)&BitMapHeader, j, &v13, 0);
+    result = (_QWORD *)PciFpbResourceDescriptorFindNextConsecutiveRange(&BitMapHeader, j, &v13, 0);
     v12 = result;
     if ( !result )
     {

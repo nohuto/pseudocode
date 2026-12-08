@@ -18,21 +18,21 @@ bool __fastcall Platform::Collections::Details::VectorBindableIndexOf<WindowsInt
         __int64 (__fastcall ***a3)(_QWORD, __int64, __int64 *),
         _DWORD *a4)
 {
-  __int64 v7; // rbx
-  __int64 v8; // rsi
+  struct IUnknown *v7; // rbx
+  struct IUnknown *v8; // rsi
   bool v10; // bl
 
-  v7 = __abi_winrt_cast_to(
-         1,
-         a3,
-         (__int64)&_uuidof__AUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__);
-  v8 = __abi_winrt_ptr_ctor(v7);
+  v7 = (struct IUnknown *)__abi_winrt_cast_to(
+                            1,
+                            a3,
+                            (__int64)&_uuidof__AUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(v7);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
   if ( !a3 || v8 )
   {
     v10 = Platform::Collections::Details::VectorIndexOf<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>>(
             a2,
-            v8,
+            (__int64)v8,
             a4);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
     return v10;

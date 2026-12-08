@@ -102,11 +102,11 @@ void __fastcall IopDropIrp(PIRP Irp, ULONG_PTR a2)
     while ( v17 != SystemArgument2 );
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v15 - 48);
+      ObpPushStackInfo(v15 - 48, 0, 1u, 0x70436F49u);
     }
 LABEL_14:
     Irp->Flags = Irp->Flags & 0xFFFF5FFF | 0x8000;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd64((volatile signed __int64 *)(a2 + 184), 0LL);
     }
@@ -116,7 +116,7 @@ LABEL_14:
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v11);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
     }
     __writecr8(v11);
     v8 = Irp->Flags;

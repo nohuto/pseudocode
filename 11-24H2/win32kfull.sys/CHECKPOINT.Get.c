@@ -17,6 +17,6 @@ struct CHECKPOINT *__fastcall CHECKPOINT::Get(const struct tagWND *a1)
 {
   __int64 UserSessionState; // rax
 
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(a1);
   return (struct CHECKPOINT *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42534), 1u);
 }

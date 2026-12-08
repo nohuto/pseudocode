@@ -63,7 +63,7 @@ __int64 __fastcall RIMRetrieveAllLinkIndexUsages(
   __int64 v44; // [rsp+60h] [rbp-A0h] BYREF
   SIZE_T v45; // [rsp+68h] [rbp-98h] BYREF
   __int64 *v46; // [rsp+70h] [rbp-90h] BYREF
-  ULONG *p_Tag; // [rsp+78h] [rbp-88h]
+  void *p_Tag; // [rsp+78h] [rbp-88h]
   __m128i BackTrace[10]; // [rsp+80h] [rbp-80h] BYREF
   __m128i v49[13]; // [rsp+120h] [rbp+20h] BYREF
   ULONG v51; // [rsp+218h] [rbp+118h] BYREF
@@ -124,7 +124,7 @@ LABEL_7:
       if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1668707154, &v40) )
       {
         v46 = &v42;
-        p_Tag = (ULONG *)&Tag;
+        p_Tag = &Tag;
         Pool2 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                            (__int64)v16,
                            (__int64)&v46,

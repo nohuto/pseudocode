@@ -15,7 +15,7 @@
 __int64 __fastcall ExpSaPageGroupAllocateMemory(__int64 a1, unsigned int a2)
 {
   unsigned __int64 v3; // r14
-  ULONG_PTR v4; // rsi
+  __int64 v4; // rsi
   struct _KTHREAD *CurrentThread; // rbp
   __int64 v6; // rbx
   unsigned int AbEntrySummary; // eax
@@ -39,8 +39,7 @@ __int64 __fastcall ExpSaPageGroupAllocateMemory(__int64 a1, unsigned int a2)
   v6 = 0LL;
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
   {
     _BitScanForward(&v8, AbEntrySummary);
     v17 = v8;
@@ -59,12 +58,12 @@ __int64 __fastcall ExpSaPageGroupAllocateMemory(__int64 a1, unsigned int a2)
       while ( v16 != v15 );
       if ( (v15 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
     v6 = (__int64)(&CurrentThread[1].Process + 12 * v17);
-    if ( v4 - qword_140C65AA8 < 0x8000000000LL )
+    if ( (unsigned __int64)(v4 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)CurrentThread->ApcState.Process);
     }
@@ -77,7 +76,7 @@ __int64 __fastcall ExpSaPageGroupAllocateMemory(__int64 a1, unsigned int a2)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v4, v6, v4);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v4, (__int64 *)v6, v4);
   }
   if ( v6 )
   {
@@ -97,7 +96,7 @@ __int64 __fastcall ExpSaPageGroupAllocateMemory(__int64 a1, unsigned int a2)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v4);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v4);
   }
   KeAbPostRelease(v4);
   return v13;

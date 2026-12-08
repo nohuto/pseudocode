@@ -33,8 +33,8 @@ __int64 __fastcall xxxRegisterGhostWindow(HWND a1, HWND a2, __int64 a3, __int64 
   struct tagTHREADINFO **v13; // rdi
   __int64 v14; // rdx
   __int64 v15; // rdx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-38h] BYREF
-  ULONG_PTR v18[5]; // [rsp+30h] [rbp-28h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-38h] BYREF
+  RECT v18[2]; // [rsp+30h] [rbp-28h] BYREF
 
   v6 = 0;
   if ( !(unsigned int)IsCurrentProcessDwm((__int64)a1, (__int64)a2, a3, a4) )
@@ -66,7 +66,7 @@ __int64 __fastcall xxxRegisterGhostWindow(HWND a1, HWND a2, __int64 a3, __int64 
     {
       goto LABEL_21;
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v13);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v13);
     if ( (unsigned int)SetGhostProp((struct tagWND *)v13, a2) )
     {
       if ( (unsigned int)SetGhostProp(v9, a1) )
@@ -91,7 +91,7 @@ __int64 __fastcall xxxRegisterGhostWindow(HWND a1, HWND a2, __int64 a3, __int64 
       RemoveGhostProp((struct tagWND *)v13);
     }
 LABEL_20:
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v14);
     if ( v6 )
     {
 LABEL_23:

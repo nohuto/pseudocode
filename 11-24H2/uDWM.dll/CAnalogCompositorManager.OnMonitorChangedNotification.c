@@ -29,7 +29,7 @@ __int64 __fastcall CAnalogCompositorManager::OnMonitorChangedNotification(RTL_SR
   __int64 v6; // rdx
   RTL_SRWLOCK *v7; // r15
   PVOID Ptr; // rdi
-  __int64 (__fastcall *v9)(PVOID, __int64 *); // rbx
+  __int64 (__fastcall *v9)(PVOID, RTL_SRWLOCK *); // rbx
   int v10; // eax
   __int64 v11; // rdx
   int v12; // ebx
@@ -51,7 +51,7 @@ __int64 __fastcall CAnalogCompositorManager::OnMonitorChangedNotification(RTL_SR
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
   char v30; // [rsp+D8h] [rbp+6Fh] BYREF
   int v31; // [rsp+E0h] [rbp+77h] BYREF
-  __int64 v32; // [rsp+E8h] [rbp+7Fh] BYREF
+  RTL_SRWLOCK v32; // [rsp+E8h] [rbp+7Fh] BYREF
 
   if ( CAnalogCompositorManager::IsVirtualMonitorsInstalled() )
   {
@@ -60,7 +60,7 @@ __int64 __fastcall CAnalogCompositorManager::OnMonitorChangedNotification(RTL_SR
     v2 = this + 15;
     if ( !this[15].Ptr )
     {
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&this[15]);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(this + 15);
       VirtualMonitorManager = CreateVirtualMonitorManager((__int64)&this[15]);
       v4 = VirtualMonitorManager;
       if ( VirtualMonitorManager < 0 )
@@ -98,9 +98,9 @@ LABEL_10:
         goto LABEL_28;
       }
     }
-    v32 = 0LL;
+    v32.Ptr = 0LL;
     Ptr = this[10].Ptr;
-    v9 = *(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)Ptr + 48LL);
+    v9 = *(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)Ptr + 48LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v32);
     v10 = v9(Ptr, &v32);
     v4 = v10;
@@ -113,7 +113,10 @@ LABEL_26:
     }
     v31 = 0;
     v30 = 0;
-    wil::get_range_nothrow<Windows::Devices::Display::Core::DisplayTarget *>((__int64)&v25, v32, (__int64)&v31);
+    wil::get_range_nothrow<Windows::Devices::Display::Core::DisplayTarget *>(
+      (__int64)&v25,
+      (__int64)v32.Ptr,
+      (__int64)&v31);
     wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Devices::Display::Core::DisplayTarget *>>::get_at_current(
       &v25,
       0);
@@ -136,7 +139,7 @@ LABEL_26:
         &v25,
         ++v12);
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v28);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)v28);
     v4 = v31;
     if ( v31 < 0 )
     {

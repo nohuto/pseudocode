@@ -35,59 +35,64 @@ __int64 *__fastcall HANDLELOCK::HANDLELOCK(__int64 *a1, unsigned int *a2, unsign
 {
   unsigned int v6; // ebp
   __int64 *CurrentThreadWin32ThreadAndEnterCriticalRegion; // rsi
-  __int64 v8; // rax
-  __int64 v9; // rsi
-  __int64 v10; // r14
-  unsigned int *v11; // rax
-  __int64 v12; // rax
-  unsigned int v13; // ebx
-  __int64 v15; // rdx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rax
+  __int64 v14; // rsi
+  __int64 v15; // r14
+  __int64 v16; // rax
+  __int64 v17; // rax
+  unsigned int v18; // ebx
+  __int64 v20; // rdx
   unsigned __int64 i; // rcx
   __int64 CurrentProcess; // rax
   int ProcessSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
-  __int64 v20; // r8
-  __int64 v21; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v25; // r8
+  __int64 v26; // [rsp+60h] [rbp+8h] BYREF
 
   a1[2] = (__int64)a2;
   *a1 = 0LL;
   *((_DWORD *)a1 + 2) = 0;
   *((_WORD *)a1 + 6) = 0;
   v6 = (unsigned __int16)a3 | (a3 >> 8) & 0xFF0000;
-  v21 = 0LL;
-  CurrentThreadWin32ThreadAndEnterCriticalRegion = (__int64 *)PsGetCurrentThreadWin32ThreadAndEnterCriticalRegion((__int64)&v21);
-  if ( (!(unsigned __int8)KeIsAttachedProcess()
-     || (CurrentProcess = PsGetCurrentProcess(),
+  v26 = 0LL;
+  CurrentThreadWin32ThreadAndEnterCriticalRegion = (__int64 *)PsGetCurrentThreadWin32ThreadAndEnterCriticalRegion((__int64)&v26);
+  if ( (!(unsigned __int8)KeIsAttachedProcess(v9, v8, v10)
+     || (CurrentProcess = PsGetCurrentProcess(v12, v11),
          ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess),
          CurrentThreadProcess = PsGetCurrentThreadProcess(),
          ProcessSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)))
     && CurrentThreadWin32ThreadAndEnterCriticalRegion
-    && (v8 = *CurrentThreadWin32ThreadAndEnterCriticalRegion) != 0 )
+    && (v13 = *CurrentThreadWin32ThreadAndEnterCriticalRegion) != 0 )
   {
-    v9 = v8 + 8;
-    if ( v8 != -8 )
+    v14 = v13 + 8;
+    if ( v13 != -8 )
     {
-      v10 = *(_QWORD *)(v8 + 72);
+      v15 = *(_QWORD *)(v13 + 72);
       goto LABEL_6;
     }
   }
   else
   {
-    v9 = 0LL;
+    v14 = 0LL;
   }
-  v10 = 0LL;
+  v15 = 0LL;
 LABEL_6:
-  v11 = (unsigned int *)a1[2];
+  v16 = a1[2];
   *((_DWORD *)a1 + 2) = 1;
-  v12 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)v11 + 1) + 40LL))(*((_QWORD *)v11 + 1), v6);
-  *a1 = v12;
-  if ( v12 )
+  v17 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v16 + 8) + 40LL))(*(_QWORD *)(v16 + 8), v6);
+  *a1 = v17;
+  if ( v17 )
   {
-    _m_prefetchw((const void *)(v12 + 8));
+    _m_prefetchw((const void *)(v17 + 8));
     if ( (a4 & 1) == 0 )
     {
-      v13 = *(_DWORD *)(v12 + 8) & 0xFFFFFFFE;
-      if ( v13 != (v21 & 0xFFFFFFFC) && v13 && (!v10 || v13 != (unsigned int)UMPDGetThreadClientPID(v9)) )
+      v18 = *(_DWORD *)(v17 + 8) & 0xFFFFFFFE;
+      if ( v18 != (v26 & 0xFFFFFFFC) && v18 && (!v15 || v18 != (unsigned int)UMPDGetThreadClientPID(v14)) )
       {
         if ( (a4 & 8) == 0 )
         {
@@ -95,9 +100,9 @@ LABEL_14:
           HANDLELOCK::vUnlock((HANDLELOCK *)a1);
           return a1;
         }
-        v20 = 1LL;
+        v25 = 1LL;
 LABEL_30:
-        GrepCaptureLiveMemoryDump(0x190u, 56LL, v20, 0LL, 0LL, 0);
+        GrepCaptureLiveMemoryDump(0x190u, 56LL, v25, 0LL, 0LL, 0);
         goto LABEL_14;
       }
     }
@@ -106,16 +111,16 @@ LABEL_30:
                        *(unsigned int *)*a1)
                    + 14) & 0x20) != 0 )
     {
-      if ( v9 )
+      if ( v14 )
       {
-        v15 = *(_QWORD *)(v9 + 328);
-        if ( v15 )
+        v20 = *(_QWORD *)(v14 + 328);
+        if ( v20 )
         {
-          if ( *(_BYTE *)(v15 + 80) )
+          if ( *(_BYTE *)(v20 + 80) )
           {
-            for ( i = 0LL; i < *(_QWORD *)(v15 + 24); ++i )
+            for ( i = 0LL; i < *(_QWORD *)(v20 + 24); ++i )
             {
-              if ( *(_DWORD *)(*(_QWORD *)(v15 + 40) + 4 * i) == v6 )
+              if ( *(_DWORD *)(*(_QWORD *)(v20 + 40) + 4 * i) == v6 )
               {
                 return a1;
               }
@@ -128,7 +133,7 @@ LABEL_30:
       {
         goto LABEL_14;
       }
-      v20 = 6LL;
+      v25 = 6LL;
       goto LABEL_30;
     }
   }

@@ -35,7 +35,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtFirstAvailableOrd
   signed int j; // r14d
   LSTATUS v19; // eax
   __int64 v20; // rcx
-  PVOID *v21; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v21; // rcx
   __int64 i; // rdx
   const wchar_t *v23; // rax
   LPDWORD lpcSubKeys; // [rsp+20h] [rbp-E0h]
@@ -97,7 +97,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtFirstAvailableOrd
     if ( v13 < 0 )
     {
 LABEL_33:
-      v21 = (PVOID *)WPP_GLOBAL_Control;
+      v21 = WPP_GLOBAL_Control;
     }
     else
     {
@@ -142,24 +142,19 @@ LABEL_27:
           v11[v27] = 1;
         }
       }
-      v21 = (PVOID *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control )
+      v21 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
         goto LABEL_43;
       }
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(lpcSubKeys) = v13;
-        WPP_SF_dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x2Au,
-          &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-          j,
-          lpcSubKeys);
+        WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x2Au, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, j, lpcSubKeys);
         goto LABEL_33;
       }
     }
-    if ( v21 != &WPP_GLOBAL_Control && (*((_BYTE *)v21 + 28) & 2) != 0 )
+    if ( v21 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v21->Flags[0] & 2) != 0 )
     {
       if ( a4 == 1 )
       {
@@ -178,13 +173,7 @@ LABEL_27:
         }
       }
       LODWORD(lpcbMaxSubKeyLen) = v13;
-      WPP_SF_SSd(
-        (TRACEHANDLE)v21[2],
-        0x2Bu,
-        &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-        a5,
-        v23,
-        lpcbMaxSubKeyLen);
+      WPP_SF_SSd(v21->Logger, 0x2Bu, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a5, v23, lpcbMaxSubKeyLen);
     }
 LABEL_43:
     CoTaskMemFree_0(v11);

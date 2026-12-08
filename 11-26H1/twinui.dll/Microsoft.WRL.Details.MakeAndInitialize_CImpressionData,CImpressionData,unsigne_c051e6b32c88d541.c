@@ -40,7 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CImpressionData,CI
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            &v8[3].Ptr,
            v7,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v12);
     if ( v5 >= 0 )
     {

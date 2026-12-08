@@ -15,8 +15,8 @@ __int64 __fastcall CClassicWindowManager::GetApplicationViewWindow(CClassicWindo
   __int64 v4; // r15
   unsigned __int64 v5; // r12
   unsigned __int64 i; // rdi
-  __int64 (__fastcall ***v7)(__int64, __int64, CClassicWindow **); // rbx
-  __int64 (__fastcall *v8)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v7)(__int64, GUID *, CClassicWindow **); // rbx
+  __int64 (__fastcall *v8)(__int64, GUID *, CClassicWindow **); // rax
   int v9; // eax
   bool (__fastcall *v10)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -24,8 +24,8 @@ __int64 __fastcall CClassicWindowManager::GetApplicationViewWindow(CClassicWindo
   CClassicWindow *v13; // rcx
   int v14; // eax
   __int64 v15; // rcx
-  __int64 (__fastcall ***v17)(__int64, __int64, __int64 *); // rcx
-  __int64 (__fastcall *v18)(__int64, __int64, __int64 *); // rax
+  __int64 (__fastcall ***v17)(__int64, GUID *, __int64 *); // rcx
+  __int64 (__fastcall *v18)(__int64, GUID *, __int64 *); // rax
   int v19; // eax
   __int64 v20; // [rsp+78h] [rbp+48h] BYREF
   CClassicWindow *v21; // [rsp+80h] [rbp+50h] BYREF
@@ -44,10 +44,10 @@ __int64 __fastcall CClassicWindowManager::GetApplicationViewWindow(CClassicWindo
     v5 = 0LL;
     for ( i = 0LL; i < *((_QWORD *)this + 16); ++i )
     {
-      v7 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)this + 15) + 8 * i);
+      v7 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)this + 15) + 8 * i);
       if ( v7 )
       {
-        ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v7)[1])(v7);
+        ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v7)[1])(v7);
       }
       v21 = 0LL;
       v8 = **v7;
@@ -55,12 +55,12 @@ __int64 __fastcall CClassicWindowManager::GetApplicationViewWindow(CClassicWindo
       {
         v9 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                (__int64)v7,
-               (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+               &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                &v21);
       }
       else
       {
-        v9 = v8((__int64)v7, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v21);
+        v9 = v8((__int64)v7, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v21);
       }
       if ( v9 >= 0
         && ((v10 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v21 + 192LL), v10 != CClassicWindow::IsEqualByHWND)
@@ -80,7 +80,7 @@ __int64 __fastcall CClassicWindowManager::GetApplicationViewWindow(CClassicWindo
         v21 = 0LL;
         (*(void (__fastcall **)(CClassicWindow *))(*(_QWORD *)v13 + 16LL))(v13);
       }
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v7)[2])(v7);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v7)[2])(v7);
       if ( !v12 )
       {
         v5 = i;
@@ -92,14 +92,14 @@ __int64 __fastcall CClassicWindowManager::GetApplicationViewWindow(CClassicWindo
 LABEL_20:
     if ( v14 >= 0 )
     {
-      v17 = *(__int64 (__fastcall ****)(__int64, __int64, __int64 *))(*((_QWORD *)this + 15) + 8 * v5);
+      v17 = *(__int64 (__fastcall ****)(__int64, GUID *, __int64 *))(*((_QWORD *)this + 15) + 8 * v5);
       v18 = **v17;
       v19 = v18 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface
           ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
               (__int64)v17,
-              (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+              &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
               &v20)
-          : v18((__int64)v17, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v20);
+          : v18((__int64)v17, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v20);
       if ( v19 >= 0 && (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v20 + 128LL))(v20) )
       {
         v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v20 + 24LL))(v20);

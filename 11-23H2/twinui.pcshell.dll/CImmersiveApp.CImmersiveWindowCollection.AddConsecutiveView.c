@@ -130,15 +130,10 @@ LABEL_13:
       {
         LOBYTE(v8) = a3 != 1;
         (*(void (__fastcall **)(struct ITaskWindow *, _QWORD))(*(_QWORD *)v20 + 160LL))(v20, v8);
-        if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
           v18 = (*(__int64 (__fastcall **)(struct ITaskWindow *))(*(_QWORD *)v20 + 32LL))(v20);
-          WPP_SF_qL(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x12u,
-            &WPP_21483cb93caf3869011edf58ac3ef240_Traceguids,
-            v18,
-            v8);
+          WPP_SF_qL(WPP_GLOBAL_Control->Logger, 0x12u, &WPP_21483cb93caf3869011edf58ac3ef240_Traceguids, v18, v8);
         }
       }
     }

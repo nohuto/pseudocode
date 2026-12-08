@@ -35,7 +35,7 @@ __int64 __fastcall DpiFdoHandleQueryIndirectDispInterface(__int64 a1, __int16 a2
       }
       ExAcquireResourceSharedLite(*(PERESOURCE *)(v8 + 168), 1u);
       MiniportInterface = DpiQueryMiniportInterface(
-                            a1,
+                            (struct _DEVICE_OBJECT *)a1,
                             (__int128 *)&GUID_DEVINTERFACE_INDIRECT_DISP_KMD,
                             a2,
                             3,

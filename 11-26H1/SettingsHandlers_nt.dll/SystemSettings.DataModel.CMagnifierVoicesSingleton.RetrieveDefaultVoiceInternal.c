@@ -19,7 +19,7 @@
 // Hidden C++ exception states: #wind=11
 __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSingleton::RetrieveDefaultVoiceInternal(
         __int64 a1,
-        __int64 a2,
+        _RTL_CRITICAL_SECTION *a2,
         const unsigned __int16 *a3,
         _QWORD *a4)
 {
@@ -27,8 +27,8 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSingleton::Retriev
   HRESULT v7; // eax
   unsigned __int32 v8; // ebx
   __int64 result; // rax
-  __int64 (__fastcall ****v10)(_QWORD, GUID *, __int64 *); // r15
-  __int64 (__fastcall ****v11)(_QWORD, GUID *, __int64 *); // r13
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // r15
+  _RTL_CRITICAL_SECTION_DEBUG *v11; // r13
   __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // rdi
   __int64 (__fastcall *v13)(_QWORD, GUID *, __int64 *); // rbx
   const unsigned __int16 *StringRawBuffer; // rax
@@ -74,13 +74,13 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSingleton::Retriev
     v36 = 0LL;
     v37 = 0LL;
     v31 = 0LL;
-    v10 = *(__int64 (__fastcall *****)(_QWORD, GUID *, __int64 *))a2;
-    v11 = *(__int64 (__fastcall *****)(_QWORD, GUID *, __int64 *))(a2 + 8);
+    DebugInfo = a2->DebugInfo;
+    v11 = *(_RTL_CRITICAL_SECTION_DEBUG **)&a2->LockCount;
     try
     {
-      while ( v10 != v11 )
+      while ( DebugInfo != v11 )
       {
-        v12 = *v10;
+        v12 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&DebugInfo->Type;
         v38 = v12;
         if ( v12 )
         {
@@ -146,7 +146,7 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSingleton::Retriev
         }
         WindowsDeleteString(v33);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
-        ++v10;
+        DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 8);
       }
       v25 = (_DWORD *)v36;
       if ( (_QWORD)v36 != *((_QWORD *)&v36 + 1) )

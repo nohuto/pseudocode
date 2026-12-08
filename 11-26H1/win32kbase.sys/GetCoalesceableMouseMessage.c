@@ -29,7 +29,7 @@ __int64 __fastcall GetCoalesceableMouseMessage(int a1, unsigned __int64 *a2, __i
   }
   if ( (*(_DWORD *)(v6 + 100) & 2) != 0
     || *(_DWORD *)(v6 + 24) != a1
-    || !IsEqualInputSource((_DWORD *)(v6 + 144), a4)
+    || !IsEqualInputSource((struct tagINPUT_MESSAGE_SOURCE *)(v6 + 144), (struct tagINPUT_MESSAGE_SOURCE *)a4)
     || a5
     && (*(_QWORD *)(v6 + 124) != *(_QWORD *)a5
      || *(_QWORD *)(v6 + 132) != *(_QWORD *)(a5 + 8)

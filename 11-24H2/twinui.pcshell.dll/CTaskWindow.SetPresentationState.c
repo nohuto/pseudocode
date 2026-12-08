@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=3
 char __fastcall CTaskWindow::SetPresentationState(__int64 a1, __int64 a2, int a3)
 {
-  __int64 v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   int v7; // eax
   __int64 (__fastcall ***v8)(__int64, int *, __int64); // rdi
   __int64 (__fastcall *v9)(__int64, int *, __int64); // rsi
@@ -31,18 +31,17 @@ char __fastcall CTaskWindow::SetPresentationState(__int64 a1, __int64 a2, int a3
   int v21; // [rsp+80h] [rbp+40h] BYREF
   int v22; // [rsp+88h] [rbp+48h] BYREF
 
-  v6 = *(_QWORD *)&WPP_GLOBAL_Control;
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  v6 = WPP_GLOBAL_Control;
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_Ld(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+      WPP_GLOBAL_Control->Logger,
       0xEu,
       &WPP_b9ee9f95e0a33febf9f86956a7a64e04_Traceguids,
       *(_DWORD *)(a1 + 136),
       a3);
   }
-  LOBYTE(v7) = CAppManagerTelemetry::IsEnabled(v6);
+  LOBYTE(v7) = CAppManagerTelemetry::IsEnabled((__int64)v6);
   if ( (_BYTE)v7 )
   {
     v21 = a2;

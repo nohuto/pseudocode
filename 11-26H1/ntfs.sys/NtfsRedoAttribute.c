@@ -37,7 +37,7 @@ __int64 __fastcall NtfsRedoAttribute(
   __int64 v14; // rax
   __int64 v15; // rax
   __int64 v16; // r8
-  _QWORD *v17; // r12
+  void **v17; // r12
   __int64 v18; // rdx
   __int64 v19; // r8
   unsigned int v20; // edi
@@ -45,9 +45,9 @@ __int64 __fastcall NtfsRedoAttribute(
   __int64 v22; // r8
   __int64 v24; // r9
   __int64 v25; // rcx
-  __int64 v26; // [rsp+70h] [rbp-A8h]
+  unsigned __int16 *v26; // [rsp+70h] [rbp-A8h]
   __int64 v27[19]; // [rsp+80h] [rbp-98h] BYREF
-  __int64 v28; // [rsp+128h] [rbp+10h]
+  LARGE_INTEGER *v28; // [rsp+128h] [rbp+10h]
   __int64 v29; // [rsp+130h] [rbp+18h] BYREF
   __int64 *v30; // [rsp+138h] [rbp+20h]
 
@@ -57,8 +57,8 @@ __int64 __fastcall NtfsRedoAttribute(
   v10 = v29;
   a7 = *a4;
   v11 = *(unsigned __int16 **)v9;
-  v26 = *(_QWORD *)v9;
-  v28 = *(_QWORD *)(v9 + 8);
+  v26 = *(unsigned __int16 **)v9;
+  v28 = *(LARGE_INTEGER **)(v9 + 8);
   v12 = a5;
   memmove(a5, *(const void **)v9, *(unsigned __int16 *)(*(_QWORD *)v9 + 32LL));
   SizeForMappingPairs = NtfsGetSizeForMappingPairs(a2 + 400, a6 - (unsigned int)v11[16], v10, &a7, &a7);
@@ -66,7 +66,17 @@ __int64 __fastcall NtfsRedoAttribute(
   if ( *((_QWORD *)v12 + 2) != v10 )
   {
     memset(v27, 0, 0x58uLL);
-    if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, *(_QWORD *)(a2 + 184), 0LL, 0LL, 0, 0LL, 0, (__int64)v27) )
+    if ( !NtfsLookupInFileRecord(
+            a1,
+            *(CLFS_LSN **)(a2 + 184),
+            (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
+            32LL,
+            0LL,
+            0LL,
+            0,
+            0LL,
+            0,
+            (__int64)v27) )
     {
       NtfsAttachCorruption_BadOrOrphanFRS(
         a1,
@@ -108,7 +118,7 @@ __int64 __fastcall NtfsRedoAttribute(
   {
     v16 = *(unsigned int *)(v15 + 8);
   }
-  v17 = (_QWORD *)(v9 + 16);
+  v17 = (void **)(v9 + 16);
   NtfsPinMappedData(
     a1,
     *(_QWORD *)(*(_QWORD *)(v15 + 96) + 48LL),
@@ -124,22 +134,22 @@ __int64 __fastcall NtfsRedoAttribute(
   {
     v19 = *(unsigned int *)(v18 + 8);
   }
-  v20 = v26 - v28;
-  *(_QWORD *)(v28 + 8) = NtfsWriteLog(
-                           a1,
-                           *(_QWORD *)(*(_QWORD *)(a2 + 192) + 48LL),
-                           *v17,
-                           6,
-                           0LL,
-                           0,
-                           5,
-                           v26,
-                           *(_DWORD *)(v26 + 4),
-                           v19 << *(_BYTE *)(*(_QWORD *)(v18 + 96) + 492LL),
-                           (unsigned __int16)v26 - (unsigned __int16)v28,
-                           0,
-                           *(_DWORD *)(*(_QWORD *)(a2 + 192) + 360LL));
-  NtfsRestartRemoveAttribute(v28, v26 - v28);
+  v20 = (_DWORD)v26 - (_DWORD)v28;
+  v28[1] = NtfsWriteLog(
+             a1,
+             *(_CC_FILE_SIZES **)(*(_QWORD *)(a2 + 192) + 48LL),
+             *v17,
+             6,
+             0LL,
+             0,
+             5,
+             (unsigned __int64 *)v26,
+             *((_DWORD *)v26 + 1),
+             v19 << *(_BYTE *)(*(_QWORD *)(v18 + 96) + 492LL),
+             (unsigned __int16)v26 - (unsigned __int16)v28,
+             0,
+             *(_DWORD *)(*(_QWORD *)(a2 + 192) + 360LL));
+  NtfsRestartRemoveAttribute((__int64)v28, (_DWORD)v26 - (_DWORD)v28);
   v21 = *(_QWORD *)(a2 + 184);
   if ( *(_QWORD *)(v9 + 48) )
   {
@@ -149,19 +159,19 @@ __int64 __fastcall NtfsRedoAttribute(
   {
     v22 = *(unsigned int *)(v21 + 8);
   }
-  *(_QWORD *)(v28 + 8) = NtfsWriteLog(
-                           a1,
-                           *(_QWORD *)(*(_QWORD *)(a2 + 192) + 48LL),
-                           *v17,
-                           5,
-                           (__int64)v12,
-                           *((_DWORD *)v12 + 1),
-                           6,
-                           0LL,
-                           0,
-                           v22 << *(_BYTE *)(*(_QWORD *)(v21 + 96) + 492LL),
-                           v20,
-                           0,
-                           *(_DWORD *)(*(_QWORD *)(a2 + 192) + 360LL));
-  return NtfsRestartInsertAttribute(v28, v20, (__int64)v12, 0LL, 0LL, 0);
+  v28[1] = NtfsWriteLog(
+             a1,
+             *(_CC_FILE_SIZES **)(*(_QWORD *)(a2 + 192) + 48LL),
+             *v17,
+             5,
+             (unsigned __int64 *)v12,
+             *((_DWORD *)v12 + 1),
+             6,
+             0LL,
+             0,
+             v22 << *(_BYTE *)(*(_QWORD *)(v21 + 96) + 492LL),
+             v20,
+             0,
+             *(_DWORD *)(*(_QWORD *)(a2 + 192) + 360LL));
+  return NtfsRestartInsertAttribute((__int64)v28, v20, (__int64)v12, 0LL, 0LL, 0);
 }

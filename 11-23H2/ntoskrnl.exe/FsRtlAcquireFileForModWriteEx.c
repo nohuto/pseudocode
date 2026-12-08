@@ -24,19 +24,19 @@ __int64 __fastcall FsRtlAcquireFileForModWriteEx(PFILE_OBJECT FileObject, __int6
 {
   unsigned int v4; // ebx
   char v5; // r12
-  PDEVICE_OBJECT RelatedDeviceObject; // r13
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // r13
   __int64 v7; // r9
-  _QWORD *BaseFileSystemDeviceObject; // r14
-  __int64 v9; // rax
-  __int64 v10; // rsi
-  __int64 v11; // rdi
+  struct _DEVICE_OBJECT *BaseFileSystemDeviceObject; // r14
+  struct _DRIVER_OBJECT *DriverObject; // rax
+  PFAST_IO_DISPATCH FastIoDispatch; // rsi
+  PDRIVER_ADD_DEVICE AddDevice; // rdi
   __int64 result; // rax
   _QWORD *v13; // r13
   _QWORD *v14; // r12
   int v15; // eax
   char v16; // r13
-  __int64 (__fastcall *v17)(PFILE_OBJECT, __int64, _QWORD *, _QWORD *); // rax
-  __int64 v18; // rax
+  __int64 (__fastcall *AcquireForModWrite)(_QWORD, _QWORD, _QWORD, _QWORD); // rax
+  struct _DRIVER_OBJECT *v18; // rax
   PVOID FsContext; // rdi
   char v20; // dl
   __int64 v21; // rcx
@@ -61,21 +61,23 @@ __int64 __fastcall FsRtlAcquireFileForModWriteEx(PFILE_OBJECT FileObject, __int6
   v5 = 0;
   RelatedDeviceObject = IoGetRelatedDeviceObject(FileObject);
   BaseFileSystemDeviceObject = IoGetBaseFileSystemDeviceObject(FileObject);
-  v9 = BaseFileSystemDeviceObject[1];
-  v10 = *(_QWORD *)(v9 + 80);
-  v11 = *(_QWORD *)(*(_QWORD *)(v9 + 48) + 48LL);
-  if ( v11 && (*(_DWORD *)v11 >= 0x50u && *(_QWORD *)(v11 + 72) || *(_DWORD *)v11 >= 0x58u && *(_QWORD *)(v11 + 80)) )
+  DriverObject = BaseFileSystemDeviceObject->DriverObject;
+  FastIoDispatch = DriverObject->FastIoDispatch;
+  AddDevice = DriverObject->DriverExtension[1].AddDevice;
+  if ( AddDevice
+    && (*(_DWORD *)AddDevice >= 0x50u && *((_QWORD *)AddDevice + 9)
+     || *(_DWORD *)AddDevice >= 0x58u && *((_QWORD *)AddDevice + 10)) )
   {
     v5 = 1;
   }
-  if ( RelatedDeviceObject == (PDEVICE_OBJECT)BaseFileSystemDeviceObject && !v5 )
+  if ( RelatedDeviceObject == BaseFileSystemDeviceObject && !v5 )
   {
     v14 = (_QWORD *)v30;
     v31 = 0LL;
     v16 = 0;
     goto LABEL_12;
   }
-  result = FsFilterCtrlInit((__int64)v32, 253, (__int64)RelatedDeviceObject, v7, (__int64)FileObject, 1);
+  result = FsFilterCtrlInit((__int64)v32, 253, RelatedDeviceObject, v7, (__int64)FileObject, 1);
   if ( (int)result < 0 )
   {
     return result;
@@ -93,25 +95,26 @@ __int64 __fastcall FsRtlAcquireFileForModWriteEx(PFILE_OBJECT FileObject, __int6
       FileObject = (PFILE_OBJECT)v32[2];
       if ( (v32[8] & 4) != 0 )
       {
-        BaseFileSystemDeviceObject = IoGetDeviceAttachmentBaseRefWithTag(v32[1], 0x746C6644u);
+        BaseFileSystemDeviceObject = (struct _DEVICE_OBJECT *)IoGetDeviceAttachmentBaseRefWithTag(v32[1], 0x746C6644u);
         v16 = 1;
-        v18 = BaseFileSystemDeviceObject[1];
-        v10 = *(_QWORD *)(v18 + 80);
-        v11 = *(_QWORD *)(*(_QWORD *)(v18 + 48) + 48LL);
+        v18 = BaseFileSystemDeviceObject->DriverObject;
+        FastIoDispatch = v18->FastIoDispatch;
+        AddDevice = v18->DriverExtension[1].AddDevice;
       }
       else
       {
         v16 = 0;
       }
 LABEL_12:
-      if ( !v11
-        || (*(_DWORD *)v11 < 0x50u || !*(_QWORD *)(v11 + 72)) && (*(_DWORD *)v11 < 0x58u || !*(_QWORD *)(v11 + 80)) )
+      if ( !AddDevice
+        || (*(_DWORD *)AddDevice < 0x50u || !*((_QWORD *)AddDevice + 9))
+        && (*(_DWORD *)AddDevice < 0x58u || !*((_QWORD *)AddDevice + 10)) )
       {
-        if ( v10
-          && *(_DWORD *)v10 >= 0x80u
-          && (v17 = *(__int64 (__fastcall **)(PFILE_OBJECT, __int64, _QWORD *, _QWORD *))(v10 + 120)) != 0LL )
+        if ( FastIoDispatch
+          && FastIoDispatch->SizeOfFastIoDispatch >= 0x80
+          && (AcquireForModWrite = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))FastIoDispatch->AcquireForModWrite) != 0LL )
         {
-          v4 = v17(FileObject, v29, v14, BaseFileSystemDeviceObject);
+          v4 = AcquireForModWrite(FileObject, v29, v14, BaseFileSystemDeviceObject);
         }
         else
         {

@@ -255,7 +255,7 @@ LABEL_80:
         RtlInitUnicodeString(&v48, v32);
         UnicodeString.Length = 0;
         v33 = PiDrvDbResolveSystemFilePath(
-                (__int16 *)&v48,
+                &v48,
                 a2,
                 a3,
                 (const UNICODE_STRING *)((unsigned __int64)&DestinationString & -(__int64)(DestinationString.Buffer != 0LL)),
@@ -292,7 +292,7 @@ LABEL_80:
                 RtlInitUnicodeString(&v48, v23);
                 UnicodeString.Length = 0;
                 v27 = PiDrvDbResolveSystemFilePath(
-                        (__int16 *)&v48,
+                        &v48,
                         a2,
                         a3,
                         (const UNICODE_STRING *)((unsigned __int64)&DestinationString & -(__int64)(DestinationString.Buffer != 0LL)),

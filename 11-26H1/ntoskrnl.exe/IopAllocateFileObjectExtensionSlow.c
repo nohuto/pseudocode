@@ -8,7 +8,7 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall IopAllocateFileObjectExtensionSlow(__int64 a1, __int64 **a2, char a3)
+__int64 __fastcall IopAllocateFileObjectExtensionSlow(struct _FILE_OBJECT *a1, __int64 **a2, char a3)
 {
   unsigned int v6; // edi
   __int64 *Pool2; // r9
@@ -27,7 +27,7 @@ __int64 __fastcall IopAllocateFileObjectExtensionSlow(__int64 a1, __int64 **a2, 
     }
     Pool2 = v9;
   }
-  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 208), (signed __int64)Pool2, 0LL) )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)&a1->FileObjectExtension, (signed __int64)Pool2, 0LL) )
   {
     if ( Pool2 )
     {
@@ -37,7 +37,7 @@ __int64 __fastcall IopAllocateFileObjectExtensionSlow(__int64 a1, __int64 **a2, 
       }
     }
     result = v6;
-    *a2 = *(__int64 **)(a1 + 208);
+    *a2 = (__int64 *)a1->FileObjectExtension;
   }
   else
   {

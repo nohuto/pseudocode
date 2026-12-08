@@ -53,7 +53,7 @@ void __fastcall CApplicationManager::HandleFrameWindowGhosted(CApplicationManage
     {
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-      v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 192, &v11);
+      v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 24, &v11);
       v6 = (unsigned int)IUnknown_QueryService(*v5, &guidService, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut) >> 31;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
       if ( (unsigned __int8)v6 != 1 )

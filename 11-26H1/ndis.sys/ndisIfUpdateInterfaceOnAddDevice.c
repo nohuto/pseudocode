@@ -115,13 +115,13 @@ LABEL_16:
     p_ifAdminStatus = &a1->ifDescr;
     v18 = 516;
     v19 = 4;
-    ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)&v16, 1);
+    ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)&v16, 1);
   }
   v16 = 0LL;
   p_ifAdminStatus = &a1->ifAdminStatus;
   v18 = 4;
   v19 = 16;
-  ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)&v16, 0);
+  ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)&v16, 0);
   ndisNsiSyncMiniportOperStatusNotification(a2);
 LABEL_7:
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

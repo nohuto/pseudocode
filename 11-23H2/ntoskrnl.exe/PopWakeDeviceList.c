@@ -89,7 +89,7 @@ void __fastcall PopWakeDeviceList(_QWORD *a1, __int64 a2)
       *v8 = (__int64)(a1 + 54);
       *v10 = v8;
       a1[55] = v8;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

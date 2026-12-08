@@ -95,9 +95,10 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
     v14 = v13;
     if ( v13 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Au, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v13);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Au, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v13);
       }
       if ( v14 > 0 )
       {
@@ -174,10 +175,10 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
           while ( aOsk_0[v24] );
           ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",osk", v24);
           DeleteFileW(lpFileName);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
-            WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Cu);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Cu);
           }
         }
         if ( GetFileAttributesW(v29) != -1 )
@@ -190,10 +191,10 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
           while ( aNarrator_0[v25] );
           ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",Narrator", v25);
           DeleteFileW(v29);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
-            WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Du);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Du);
           }
         }
         if ( GetFileAttributesW(v28) != -1 )
@@ -205,10 +206,10 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
           while ( aMagnifierpane_0[v16] );
           ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",magnifierpane", v16);
           DeleteFileW(v28);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
-            WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Eu);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Eu);
           }
         }
         ATL::CStringData::Release((ATL::CStringData *)(v28 - 12));
@@ -219,9 +220,10 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
         v14 = 0;
         goto LABEL_55;
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Bu, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v15);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Bu, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v15);
       }
       if ( v14 > 0 )
       {
@@ -234,9 +236,9 @@ LABEL_55:
     ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::RemoveAll((__int64 *)&v33);
     return (unsigned int)v14;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x29u, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v7);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x29u, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v7);
   }
   if ( v9 > 0 )
   {

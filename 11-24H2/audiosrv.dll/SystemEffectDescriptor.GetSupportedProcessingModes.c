@@ -282,7 +282,7 @@ LABEL_59:
     __debugbreak();
   }
   if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                       (__int64)a2,
+                       (struct _GUID *)a2,
                        (_OWORD *)(*(_QWORD *)v38 + 16LL * v30)) )
   {
     goto LABEL_64;

@@ -39,13 +39,11 @@ NTSTATUS __stdcall ExReinitializeResourceLite(PERESOURCE Resource)
     for ( i = 1; i < TableSize; ++i )
     {
       p_TableSize += 4;
-      v12 = ExpOwnerEntryToThread(p_TableSize - 2);
+      v12 = ExpOwnerEntryToThread((POWNER_ENTRY)(p_TableSize - 2));
       if ( v12 )
       {
         ++v3;
-        if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
-          && (*p_TableSize & 2) == 0
-          && v11 != KeGetCurrentThread() )
+        if ( ExpResourceEnforcesOwnershipTransfer(Resource) && (*p_TableSize & 2) == 0 && v11 != KeGetCurrentThread() )
         {
           KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), (ULONG_PTR)v11, 3uLL);
         }

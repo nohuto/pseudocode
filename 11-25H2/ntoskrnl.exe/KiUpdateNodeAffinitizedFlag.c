@@ -9,14 +9,14 @@
  *     KiTestNodeAffinity
  */
 
-__int64 __fastcall KiUpdateNodeAffinitizedFlag(__int64 a1)
+__int64 __fastcall KiUpdateNodeAffinitizedFlag(_KTHREAD *a1)
 {
   __int64 result; // rax
 
-  result = KiTestNodeAffinity(*(ULONG **)(a1 + 576));
-  if ( (_DWORD)result == ((*(unsigned __int8 *)(a1 + 2) >> 3) & 1) )
+  result = KiTestNodeAffinity((ULONG *)&a1->Affinity->Count);
+  if ( (_DWORD)result == ((a1->Header.Size >> 3) & 1) )
   {
-    _InterlockedXor((volatile signed __int32 *)a1, 0x80000u);
+    _InterlockedXor(&a1->Header.Lock, 0x80000u);
   }
   return result;
 }

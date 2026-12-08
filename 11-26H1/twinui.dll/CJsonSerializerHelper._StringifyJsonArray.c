@@ -58,7 +58,7 @@ LABEL_7:
     goto LABEL_7;
   }
   StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-  v6 = _AllocString<CTCoAllocPolicy>(v13, v12, StringRawBuffer, a3);
+  v6 = _AllocString<CTCoAllocPolicy>(v13, v12, StringRawBuffer, (HSTRING_HEADER *)a3);
   v7 = v6;
   if ( v6 < 0 )
   {

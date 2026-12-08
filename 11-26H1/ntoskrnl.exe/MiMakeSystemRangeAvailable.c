@@ -19,17 +19,17 @@ void __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULONG_P
   __int64 *v5; // rbx
   ULONG_PTR v6; // r15
   unsigned __int64 v7; // rsi
-  __int64 *v8; // r13
+  _RTL_BITMAP_EX *v8; // r13
   LONG *v9; // rcx
   ULONG_PTR v10; // rbp
   LONG *v11; // rcx
-  __int64 v12; // r9
+  unsigned __int64 *Buffer; // r9
   __int64 v13; // r15
-  __int64 v14; // rdx
+  unsigned __int64 v14; // rdx
   unsigned __int64 v15; // r11
   unsigned __int64 v16; // r8
-  __int64 *i; // rax
-  unsigned __int64 v18; // rdi
+  unsigned __int64 *i; // rax
+  ULONG_PTR v18; // rdi
   __int128 v19; // [rsp+30h] [rbp-48h] BYREF
   KIRQL OldIrql; // [rsp+90h] [rbp+18h]
 
@@ -47,11 +47,11 @@ void __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULONG_P
   v7 = v6 >> 21;
   if ( (((_DWORD)BugCheckParameter4 - 10) & 0xFFFFFFFD) != 0 )
   {
-    v8 = v5;
+    v8 = (_RTL_BITMAP_EX *)v5;
   }
   else
   {
-    v8 = (__int64 *)&v19;
+    v8 = (_RTL_BITMAP_EX *)&v19;
     *((_QWORD *)&v19 + 1) = v5[1];
     *(_QWORD *)&v19 = v5[2];
   }
@@ -65,20 +65,20 @@ void __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULONG_P
   {
     OldIrql = ExAcquireSpinLockExclusive(v9);
   }
-  if ( v7 >= *v8 )
+  if ( v7 >= v8->SizeOfBitMap )
   {
     goto LABEL_21;
   }
   v10 = a2 >> 21;
   if ( a2 >> 21 > 1 )
   {
-    if ( *v8 - v7 < v10 )
+    if ( v8->SizeOfBitMap - v7 < v10 )
     {
       goto LABEL_21;
     }
-    v12 = v8[1];
+    Buffer = v8->Buffer;
     v13 = 8 * (v6 >> 27);
-    v14 = *(_QWORD *)(v12 + v13);
+    v14 = Buffer[(unsigned __int64)v13 / 8];
     v15 = 8 * ((v7 + v10 - 1) >> 6);
     if ( v13 == v15 )
     {
@@ -86,18 +86,18 @@ void __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULONG_P
     }
     else
     {
-      if ( (*(_QWORD *)(v12 + v13) & (-1LL << v7)) != -1LL << v7 )
+      if ( (Buffer[(unsigned __int64)v13 / 8] & (-1LL << v7)) != -1LL << v7 )
       {
         goto LABEL_21;
       }
-      for ( i = (__int64 *)(v12 + v13 + 8); ; ++i )
+      for ( i = &Buffer[(unsigned __int64)v13 / 8 + 1]; ; ++i )
       {
         v14 = *i;
-        if ( i == (__int64 *)(v12 + v15) )
+        if ( i == &Buffer[v15 / 8] )
         {
           break;
         }
-        if ( v14 != -1 )
+        if ( v14 != -1LL )
         {
           goto LABEL_21;
         }
@@ -111,12 +111,12 @@ void __fastcall MiMakeSystemRangeAvailable(ULONG_PTR BugCheckParameter2, ULONG_P
 LABEL_21:
     KeBugCheckEx(0x1Au, 0x101CuLL, BugCheckParameter2, a2, BugCheckParameter4);
   }
-  if ( a2 >> 21 != 1 || !_bittest64((const signed __int64 *)(v8[1] + 8 * (v6 >> 27)), (v6 >> 21) & 0x3F) )
+  if ( a2 >> 21 != 1 || !_bittest64((const signed __int64 *)&v8->Buffer[v6 >> 27], (v6 >> 21) & 0x3F) )
   {
     goto LABEL_21;
   }
 LABEL_11:
-  RtlClearBitsEx((__int64)v8, v7, a2 >> 21);
+  RtlClearBitsEx(v8, v7, a2 >> 21);
   if ( (((_DWORD)BugCheckParameter4 - 10) & 0xFFFFFFFD) != 0 )
   {
     if ( v7 < v5[3] )

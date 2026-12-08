@@ -131,7 +131,7 @@ __int64 __fastcall CEndpointStore::RuntimeClassInitialize(CEndpointStore *this, 
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x78,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\endpointstore.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\endpointstore.cpp",
                            v6);
   }
   return result;

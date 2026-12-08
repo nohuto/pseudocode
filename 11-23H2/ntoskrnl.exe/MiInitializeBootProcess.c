@@ -61,7 +61,7 @@ __int64 MiInitializeBootProcess()
   *p_UserDirectoryTableBase = (unsigned __int64)&qword_140C65AD8;
   *v2 = p_UserDirectoryTableBase;
   qword_140C65AE0 = &Process[1].UserDirectoryTableBase;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

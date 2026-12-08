@@ -71,7 +71,7 @@ void __fastcall CmpNotifyMachineHiveLoaded(unsigned int a1, __int64 a2, __int64 
   }
   if ( (v11 & 2) != 0 || (v13 = *v10, v13 != _InterlockedCompareExchange64(v10, v12, v11)) )
   {
-    ExfReleasePushLock(&CmpMachineHiveList[v4 + 18]);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpMachineHiveList[v4 + 18]);
   }
   KeAbPostRelease((ULONG_PTR)&CmpMachineHiveList[v4 + 18]);
 }

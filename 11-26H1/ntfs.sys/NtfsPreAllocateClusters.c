@@ -29,7 +29,7 @@ __int64 __fastcall NtfsPreAllocateClusters(
   signed __int64 v17; // rsi
   unsigned int v18; // edx
   unsigned int v19; // r8d
-  __int64 v20; // rcx
+  _QWORD *v20; // rcx
   unsigned int v21; // r8d
   PLONGLONG SectorCountFromStartingLbn; // [rsp+28h] [rbp-50h]
   LONGLONG SectorCountFromLbn[2]; // [rsp+40h] [rbp-38h] BYREF
@@ -60,9 +60,9 @@ LABEL_4:
         goto LABEL_22;
       }
       v19 = 265968;
-      v20 = (__int64)a1;
+      v20 = a1;
 LABEL_42:
-      NtfsStatusTraceAndDebugInternal(v20, 0xC0000183, v19);
+      NtfsStatusTraceAndDebugInternal((__int64)v20, 0xC0000183, v19);
 LABEL_22:
       ExRaiseStatus(STATUS_DRIVER_INTERNAL_ERROR);
     }

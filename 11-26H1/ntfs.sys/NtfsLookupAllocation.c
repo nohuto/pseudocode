@@ -53,7 +53,7 @@ __int64 __fastcall NtfsLookupAllocation(__int64 a1, __int64 a2, LONGLONG a3, LON
     || (*(_DWORD *)(a1 + 16) & 0x40000) != 0
     || a3 > *(_QWORD *)(v11 + 32) && a3 > *(_QWORD *)(v11 + 72) )
   {
-    return NtfsLookupRealAllocationInternal(a1, a2, 0LL, a3, a4, a5, 0LL, 0LL);
+    return NtfsLookupRealAllocationInternal(a1, a2, 0, a3, a4, a5, 0LL, 0LL);
   }
   v17 = 0;
   for ( i = a3; ; i = v15 + Vbn )
@@ -89,10 +89,10 @@ __int64 __fastcall NtfsLookupAllocation(__int64 a1, __int64 a2, LONGLONG a3, LON
       }
       if ( !v10 && (!a1 || a2 != *(_QWORD *)(a1 + 544)) )
       {
-        NtfsAcquireSharedFcb(a1, *(_QWORD *)(a2 + 184), a2, 0);
+        NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a2 + 184), a2, 0);
         v10 = 1;
       }
-      if ( !(unsigned __int8)NtfsLookupRealAllocationInternal(a1, a2, 0LL, Vbn, &Lbn, &SectorCountFromLbn, 0LL, 0LL) )
+      if ( !(unsigned __int8)NtfsLookupRealAllocationInternal(a1, a2, 0, Vbn, &Lbn, &SectorCountFromLbn, 0LL, 0LL) )
       {
         break;
       }

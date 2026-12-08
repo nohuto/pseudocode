@@ -33,17 +33,15 @@ __int64 __fastcall CConnectedSearchTransport::s_GetUserAgentString(unsigned __in
   wchar_t *v12; // [rsp+60h] [rbp-A8h] BYREF
   __int64 v13; // [rsp+68h] [rbp-A0h]
   __int64 v14; // [rsp+70h] [rbp-98h]
-  wchar_t *v15; // [rsp+78h] [rbp-90h] BYREF
-  __int64 v16; // [rsp+80h] [rbp-88h]
-  __int64 v17; // [rsp+88h] [rbp-80h]
-  unsigned __int64 v18; // [rsp+90h] [rbp-78h] BYREF
-  BYTE *v19[3]; // [rsp+98h] [rbp-70h] BYREF
-  BYTE *v20[3]; // [rsp+B0h] [rbp-58h] BYREF
-  LPVOID v21[3]; // [rsp+C8h] [rbp-40h] BYREF
+  HSTRING_HEADER v15; // [rsp+78h] [rbp-90h] BYREF
+  unsigned __int64 v16; // [rsp+90h] [rbp-78h] BYREF
+  BYTE *v17[3]; // [rsp+98h] [rbp-70h] BYREF
+  BYTE *v18[3]; // [rsp+B0h] [rbp-58h] BYREF
+  LPVOID v19[3]; // [rsp+C8h] [rbp-40h] BYREF
   _SYSTEM_INFO SystemInfo; // [rsp+E0h] [rbp-28h] BYREF
   _OSVERSIONINFOW VersionInformation; // [rsp+118h] [rbp+10h] BYREF
-  unsigned __int16 v24; // [rsp+22Ch] [rbp+124h]
-  unsigned __int16 v25; // [rsp+22Eh] [rbp+126h]
+  unsigned __int16 v22; // [rsp+22Ch] [rbp+124h]
+  unsigned __int16 v23; // [rsp+22Eh] [rbp+126h]
 
   *a1 = 0LL;
   memset_0(&VersionInformation.dwMajorVersion, 0, 0x118uLL);
@@ -60,7 +58,7 @@ __int64 __fastcall CConnectedSearchTransport::s_GetUserAgentString(unsigned __in
   {
     memset(&SystemInfo, 0, sizeof(SystemInfo));
     GetSystemInfo(&SystemInfo);
-    memset(v21, 0, sizeof(v21));
+    memset(v19, 0, sizeof(v19));
     if ( SystemInfo.wProcessorArchitecture )
     {
       if ( SystemInfo.wProcessorArchitecture == 5 )
@@ -81,38 +79,36 @@ __int64 __fastcall CConnectedSearchTransport::s_GetUserAgentString(unsigned __in
       v3 = L"x86";
     }
     Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-              v21,
+              v19,
               (__int64)v3,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( Error < 0 )
     {
       goto LABEL_53;
     }
-    InitOnceExecuteOnce(&g_InitOnce, InitClientRevisionNumber, 0LL, 0LL);
-    v15 = 0LL;
-    v16 = 0LL;
-    v17 = 0LL;
+    InitOnceExecuteOnce(&g_InitOnce, (PINIT_ONCE_FN)InitClientRevisionNumber, 0LL, 0LL);
+    memset(&v15, 0, sizeof(v15));
     Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-              &v15,
+              (wchar_t **)&v15,
               L"WindowsConnectedSearch/1.0 (Windows NT %d.%d.%d.%d.%d.%d;%s;",
               VersionInformation.dwMajorVersion,
               VersionInformation.dwMinorVersion,
-              v24,
-              v25,
+              v22,
+              v23,
               VersionInformation.dwBuildNumber,
               g_clientRevisionNumber,
-              v21[0]);
+              v19[0]);
     if ( Error < 0 )
     {
 LABEL_52:
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v15);
 LABEL_53:
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v21);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
       return (unsigned int)Error;
     }
-    memset(v20, 0, sizeof(v20));
+    memset(v18, 0, sizeof(v18));
     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
-                v20,
+                v18,
                 HKEY_LOCAL_MACHINE,
                 L"SYSTEM\\CurrentControlSet\\Control\\SystemInformation",
                 L"SystemManufacturer") < 0 )
@@ -125,7 +121,7 @@ LABEL_53:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
     v13 = -1LL;
     v14 = -1LL;
-    Error = UrlEncode((const WCHAR *)v20[0], &v12);
+    Error = UrlEncode((const WCHAR *)v18[0], &v12);
     if ( Error >= 0 )
     {
       Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
@@ -141,11 +137,11 @@ LABEL_18:
                 (char *)L";",
                 1uLL);
     }
-    memset(v19, 0, sizeof(v19));
+    memset(v17, 0, sizeof(v17));
     if ( Error >= 0 )
     {
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
-                  v19,
+                  v17,
                   HKEY_LOCAL_MACHINE,
                   L"SYSTEM\\CurrentControlSet\\Control\\SystemInformation",
                   L"SystemProductName") < 0 )
@@ -158,7 +154,7 @@ LABEL_18:
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
       v13 = -1LL;
       v14 = -1LL;
-      Error = UrlEncode((const WCHAR *)v19[0], &v12);
+      Error = UrlEncode((const WCHAR *)v17[0], &v12);
       if ( Error >= 0 )
       {
         Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
@@ -189,22 +185,22 @@ LABEL_24:
         }
       }
     }
-    v18 = 0LL;
+    v16 = 0LL;
     if ( Error < 0 )
     {
       goto LABEL_51;
     }
-    if ( (int)GetAppModelVersion((__int64)&v18) >= 0 )
+    if ( (int)GetAppModelVersion((__int64)&v16) >= 0 )
     {
       v12 = 0LL;
-      LODWORD(v10) = WORD1(v18);
+      LODWORD(v10) = WORD1(v16);
       v13 = 0LL;
       v14 = 0LL;
       Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
                 &v12,
                 L"%hu.%hu.%hu",
-                HIWORD(v18),
-                WORD2(v18),
+                HIWORD(v16),
+                WORD2(v16),
                 v10);
       if ( Error >= 0 )
       {
@@ -265,7 +261,7 @@ LABEL_24:
         if ( v7[i].pointerDeviceType == POINTER_DEVICE_TYPE_TOUCH )
         {
           Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-                    &v15,
+                    (wchar_t **)&v15,
                     L"%s;",
                     L"Touch");
           break;
@@ -287,15 +283,13 @@ LABEL_49:
                 1uLL);
       if ( Error >= 0 )
       {
-        *a1 = v15;
-        v15 = 0LL;
-        v17 = 0LL;
-        v16 = 0LL;
+        *a1 = (unsigned __int16 *)v15.Reserved.Reserved1;
+        memset(&v15, 0, sizeof(v15));
       }
     }
 LABEL_51:
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v20);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v17);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v18);
     goto LABEL_52;
   }
   return (unsigned int)Error;

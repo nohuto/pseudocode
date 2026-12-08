@@ -10,5 +10,7 @@ _QWORD *__fastcall std::_Construct_in_place<wil::com_ptr_t<CAudioStream,wil::err
         _QWORD *a1,
         __int64 *a2)
 {
-  return ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(a1, *a2);
+  return ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+           a1,
+           (struct IAudioEndpointVolumeCallback *)*a2);
 }

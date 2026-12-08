@@ -32,5 +32,5 @@ __int64 __fastcall PopPowerAggregatorForceSessionSwitch(unsigned int a1)
 LABEL_12:
     PopPowerAggregatorHandleIntentUnsafe((_QWORD *)v2, &v4, 0, a1);
   }
-  return PopReleaseRwLock(&PopPowerAggregatorLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
 }

@@ -39,10 +39,11 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2, c
   ULONG v20; // [rsp+88h] [rbp+38h] BYREF
   HLOCAL hMem; // [rsp+98h] [rbp+48h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x64u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon");
@@ -91,11 +92,12 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2, c
       {
         if ( *((_BYTE *)v14 + 9) )
         {
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
             v16[0] = *((_DWORD *)v14 + 1);
             WPP_SF_sl(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x65u,
               (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
               "PENSERVICE_CServiceModule::OnSessionLogon",
@@ -108,10 +110,11 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2, c
     }
     CServiceModule::_StartPenProcessesWorker((const unsigned __int16 ***)this, a2, 0LL, 0, 1, 0, 0);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x66u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon");

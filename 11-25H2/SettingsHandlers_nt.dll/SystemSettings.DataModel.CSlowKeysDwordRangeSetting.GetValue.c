@@ -41,7 +41,7 @@ __int64 __fastcall SystemSettings::DataModel::CSlowKeysDwordRangeSetting::GetVal
     {
       goto LABEL_12;
     }
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v8);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v8);
     *a2 = v8;
     CurrentTime = 0;
     v5 = *((_DWORD *)this[11] + 6);

@@ -667,7 +667,7 @@ LABEL_4:
         *(_OWORD *)Sid = 0LL;
         --v24->KernelApcDisable;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Token + 6), 1u);
-        SepCopyTokenIntegrity((__int64)Token, (__int64)Sid);
+        SepCopyTokenIntegrity((__int64)Token, (_SID_AND_ATTRIBUTES *)Sid);
         v25 = Sid[0];
         v26 = *RtlSubAuthorityCountSid(Sid[0]);
         if ( (_BYTE)v26 )

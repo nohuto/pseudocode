@@ -36,7 +36,7 @@ void __fastcall IndividualConflictsDialogHWNDElement::_UpdateSpacerHeights(Indiv
   }
   v5 = *((_DWORD *)this + 108) * (*((_DWORD *)this + 100) - v4) - v3;
   DirectUI::Element::SetHeight(*((_QWORD *)this + 46), v5);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v7 = " - 1 for offscreen tile";
     if ( *((_DWORD *)this + 107) != 1 )
@@ -48,6 +48,6 @@ void __fastcall IndividualConflictsDialogHWNDElement::_UpdateSpacerHeights(Indiv
     v10 = v5;
     v9 = *((_DWORD *)this + 108);
     v8 = *((_DWORD *)this + 103);
-    WPP_SF_DDsDDDD(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)v7, v6, v3, v8, v7, v9, v10, v11, v12);
+    WPP_SF_DDsDDDD(WPP_GLOBAL_Control->Logger, (__int64)v7, v6, v3, v8, v7, v9, v10, v11, v12);
   }
 }

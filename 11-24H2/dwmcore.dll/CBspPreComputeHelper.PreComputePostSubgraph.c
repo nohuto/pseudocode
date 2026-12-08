@@ -431,7 +431,7 @@ LABEL_63:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_P3D_BUILDING_BSPTREE_Stop,
       v22,
       1u,
@@ -439,7 +439,7 @@ LABEL_63:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_P3D_BUILDING_POLYGONLIST_Start,
         v22,
         1u,
@@ -540,7 +540,7 @@ LABEL_121:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_P3D_BUILDING_POLYGONLIST_Stop,
         v22,
         1u,

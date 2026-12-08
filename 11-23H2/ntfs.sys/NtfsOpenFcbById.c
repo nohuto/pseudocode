@@ -230,12 +230,11 @@ LABEL_24:
     v25 = v58;
     if ( (v24 & 0x20100) == 0
       || v11[2] == 3
-      || (v26 = NtfsEffectiveMode((__int64)v58),
-          NtfsCheckValidSystemFileAccess((__int64)v11, *(_QWORD *)(v10 + 176), v26, &v60)) )
+      || (v26 = NtfsEffectiveMode(v58), NtfsCheckValidSystemFileAccess((__int64)v11, *(_QWORD *)(v10 + 176), v26, &v60)) )
     {
       if ( (v56 & 1) != 0 )
       {
-        v14 = NtfsHandlePagingFile(a1, (__int64)v25, (__int64)v11);
+        v14 = NtfsHandlePagingFile(a1, v25, (__int64)v11);
         v52 = v14;
         if ( v14 < 0 )
         {
@@ -424,7 +423,7 @@ LABEL_70:
         }
         else
         {
-          NtfsEncryptionCreateCallback(a1, (__int64)v58, v47, *(_QWORD *)(v10 + 112), 0LL, v10, 0);
+          NtfsEncryptionCreateCallback(a1, v58, v47, *(_QWORD *)(v10 + 112), 0LL, v10, 0);
         }
       }
       goto LABEL_118;

@@ -24,7 +24,7 @@ _QWORD *__fastcall tip::tip_test<KeyboardHostingTipTests::_tip_InputAppViewCoord
     v3 = (std::_Ref_count_base *)std::_Ref_count_obj2<tip::details::test_merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::_Ref_count_obj2<tip::details::test_merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>((__int64)v2);
     v5 = (__int64)v3 + 16;
     v6 = v3;
-    std::shared_ptr<KBViewInfo>::operator=(a1, &v5);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v5);
     if ( v6 )
     {
       std::_Ref_count_base::_Decref(v6);

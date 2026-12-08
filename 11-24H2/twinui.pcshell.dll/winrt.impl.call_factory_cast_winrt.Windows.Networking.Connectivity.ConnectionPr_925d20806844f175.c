@@ -16,7 +16,7 @@ _QWORD *__fastcall winrt::impl::call_factory_cast<winrt::Windows::Networking::Co
   __int64 v4; // [rsp+28h] [rbp-30h] BYREF
   unsigned int v5; // [rsp+30h] [rbp-28h] BYREF
   __int128 v6; // [rsp+38h] [rbp-20h]
-  __int64 (__fastcall *v7)(const struct winrt::Windows::ApplicationModel::IPackageCatalogStatics *); // [rsp+70h] [rbp+18h] BYREF
+  const struct winrt::Windows::ApplicationModel::IPackageCatalogStatics *(__fastcall *v7)(const struct winrt::Windows::ApplicationModel::IPackageCatalogStatics *, __int64 *); // [rsp+70h] [rbp+18h] BYREF
   signed int v8; // [rsp+78h] [rbp+20h] BYREF
 
   _InterlockedIncrement64(&qword_180949938);

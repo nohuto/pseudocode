@@ -26,7 +26,7 @@ __int64 __fastcall NtUserRemoteConnect(volatile void *Source, unsigned int a2, _
   _OWORD *v15; // rax
   _OWORD *v16; // rcx
   __int64 v17; // rdx
-  int v18; // eax
+  unsigned int v18; // eax
   unsigned int v19; // edi
   struct tagTHREADINFO *v20; // rbx
   __int64 v21; // rdx
@@ -37,7 +37,7 @@ __int64 __fastcall NtUserRemoteConnect(volatile void *Source, unsigned int a2, _
   unsigned int v26; // ebx
   _BYTE v28[8]; // [rsp+30h] [rbp-2F8h] BYREF
   __int64 v29; // [rsp+38h] [rbp-2F0h] BYREF
-  int v30; // [rsp+40h] [rbp-2E8h]
+  unsigned int v30; // [rsp+40h] [rbp-2E8h]
   _BYTE Destination[320]; // [rsp+50h] [rbp-2D8h] BYREF
   GUID ActivityId; // [rsp+190h] [rbp-198h] BYREF
   _BYTE v33[320]; // [rsp+1A0h] [rbp-188h] BYREF

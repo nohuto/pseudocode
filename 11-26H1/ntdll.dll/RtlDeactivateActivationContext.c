@@ -111,7 +111,7 @@ LABEL_18:
         }
         if ( (*(_BYTE *)(ActiveFrame + 16) & 8) != 0 )
         {
-          RtlpFreeActivationContextStackFrame((__int64)ActivationContextStackPointer, ActiveFrame);
+          RtlpFreeActivationContextStackFrame(ActivationContextStackPointer, ActiveFrame);
         }
         ActiveFrame = v6;
       }

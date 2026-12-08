@@ -11,11 +11,12 @@
 void **__fastcall std::_Uninitialized_copy<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>,std::allocator<std::wstring>>(
         _QWORD *a1,
         _QWORD *a2,
-        void **a3)
+        void **a3,
+        __int64 a4)
 {
   while ( a1 != a2 )
   {
-    std::wstring::wstring((__int64)a3, (__int64)(a1 + 2));
+    std::wstring::wstring((__int64)a3, (_RTL_CRITICAL_SECTION *)(a1 + 2));
     a3 += 4;
     a1 = (_QWORD *)*a1;
   }

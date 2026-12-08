@@ -39,7 +39,7 @@ char __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _QWO
   unsigned __int64 v21; // r8
   int v22; // edx
   unsigned int v23; // edi
-  __int64 v24; // rdi
+  struct _KPRCB *v24; // rdi
   volatile __int64 *v25; // r14
   __int64 v26; // rsi
   char v27; // al
@@ -145,7 +145,7 @@ char __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _QWO
         v15 = *(_DWORD *)(v14 + 84);
       }
       if ( v15 < KiDynamicHeteroCpuPolicyExpectedCycles
-        || !(unsigned int)KiCheckPreferredHeteroProcessor(*(_QWORD *)(v12 + 8), v12, 0) )
+        || !(unsigned int)KiCheckPreferredHeteroProcessor(*(_QWORD *)(v12 + 8), (struct _KPRCB *)v12, 0) )
       {
         goto LABEL_15;
       }
@@ -202,9 +202,9 @@ LABEL_82:
                 v34 = *(unsigned int *)(v14 + 536);
                 if ( (int)v34 >= 0 )
                 {
-                  v24 = KiProcessorBlock[v34];
+                  v24 = (struct _KPRCB *)KiProcessorBlock[v34];
                   KiAcquirePrcbLocksForIsolationUnit(v24, 0, &v46);
-                  if ( v14 == *(_QWORD *)(v24 + 8) )
+                  if ( (_KTHREAD *)v14 == v24->CurrentThread )
                   {
                     goto LABEL_59;
                   }
@@ -219,9 +219,9 @@ LABEL_82:
                 v26 = *(unsigned int *)(v14 + 536);
                 if ( (int)v26 >= 0 )
                 {
-                  v24 = KiProcessorBlock[v26];
+                  v24 = (struct _KPRCB *)KiProcessorBlock[v26];
                   KiAcquirePrcbLocksForIsolationUnit(v24, 0, &v46);
-                  if ( v14 == *(_QWORD *)(v24 + 16) )
+                  if ( (_KTHREAD *)v14 == v24->NextThread )
                   {
                     goto LABEL_59;
                   }
@@ -248,7 +248,7 @@ LABEL_82:
           {
             break;
           }
-          v24 = KiProcessorBlock[v37];
+          v24 = (struct _KPRCB *)KiProcessorBlock[v37];
           KiAcquirePrcbLocksForIsolationUnit(v24, 0, &v46);
           if ( *(_BYTE *)(v14 + 388) == 1 && *(_DWORD *)(v14 + 536) == (_DWORD)v37 )
           {
@@ -321,7 +321,7 @@ LABEL_59:
       v30 = *(_BYTE *)(v14 + 388);
       if ( v28 )
       {
-        if ( v30 == 2 && !*(_BYTE *)(v24 + 14521) )
+        if ( v30 == 2 && !v24->QuantumEnd )
         {
           v29 = *(unsigned int *)(v14 + 80);
           v31 = *(_DWORD *)(v14 + 84);
@@ -337,7 +337,7 @@ LABEL_59:
           }
         }
       }
-      else if ( v30 == 2 && !*(_BYTE *)(v24 + 14521) )
+      else if ( v30 == 2 && !v24->QuantumEnd )
       {
         v29 = *(unsigned int *)(v14 + 80);
         v33 = *(_DWORD *)(v14 + 84);
@@ -350,18 +350,18 @@ LABEL_59:
         {
 LABEL_67:
           v9 = 1;
-          *(_BYTE *)(v24 + 14521) = 1;
+          v24->QuantumEnd = 1;
           v32 = *(_BYTE *)(a4 + 13785);
           if ( !v32 )
           {
             *(_BYTE *)(a4 + 13785) = 1;
-            *(_DWORD *)(a4 + 13788) = *(_DWORD *)(v24 + 36);
+            *(_DWORD *)(a4 + 13788) = v24->Number;
             goto LABEL_69;
           }
           if ( v32 == 1 )
           {
             v35 = *(_DWORD *)(a4 + 13788);
-            if ( v35 == *(_DWORD *)(v24 + 36) )
+            if ( v35 == v24->Number )
             {
               goto LABEL_69;
             }
@@ -373,11 +373,11 @@ LABEL_67:
           {
             v36 = (unsigned __int16 *)(a4 + 13792);
           }
-          KeAddGroupAffinityEx(v36, *(unsigned __int8 *)(v24 + 208), *(_QWORD *)(v24 + 200));
+          KeAddGroupAffinityEx(v36, v24->Group, v24->GroupSetMember);
         }
       }
 LABEL_69:
-      KiReleaseThreadStateLock(v29, v24, (__int64 *)&v46, v25, (volatile signed __int64 **)&v49);
+      KiReleaseThreadStateLock(v29, (__int64)v24, (__int64 *)&v46, v25, (volatile signed __int64 **)&v49);
       v6 = a2;
       *(_QWORD *)(v14 + 64) = 0LL;
 LABEL_15:
@@ -413,7 +413,7 @@ LABEL_21:
       }
     }
   }
-  KiFlushSoftwareInterruptBatch((char *)(a4 + 13784));
+  KiFlushSoftwareInterruptBatch((_KSOFTWARE_INTERRUPT_BATCH *)(a4 + 13784));
   if ( v6 )
   {
     *v6 = v8;

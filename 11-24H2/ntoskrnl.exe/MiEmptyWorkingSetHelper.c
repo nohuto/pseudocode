@@ -24,7 +24,7 @@ __int64 __fastcall MiEmptyWorkingSetHelper(__int64 a1, unsigned __int64 a2, ULON
   ULONG *v12; // rax
   int VaAge; // esi
   unsigned __int64 v14; // rax
-  int v15; // ecx
+  _BOOL8 v15; // rcx
   __int64 v16; // rsi
   int i; // r10d
   __int64 v18; // r9
@@ -106,7 +106,7 @@ __int64 __fastcall MiEmptyWorkingSetHelper(__int64 a1, unsigned __int64 a2, ULON
           {
             goto LABEL_19;
           }
-          v15 = (*(_DWORD *)(a1 + 184) >> 11) & 1;
+          LODWORD(v15) = (*(_DWORD *)(a1 + 184) >> 11) & 1;
         }
         else
         {
@@ -196,7 +196,11 @@ LABEL_21:
     {
       goto LABEL_50;
     }
-    qsort((void *)(a3 + 40), *(unsigned int *)(a3 + 28), 8uLL, MiTbFlushSort);
+    qsort(
+      (void *)(a3 + 40),
+      *(unsigned int *)(a3 + 28),
+      8uLL,
+      (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
     MiCompressTbFlushList(a3);
   }
   while ( v16 )

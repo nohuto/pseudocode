@@ -31,8 +31,8 @@ __int64 __fastcall MiTradeBootImagePage(volatile unsigned __int64 *a1, ULONG_PTR
   __int64 v12; // rax
   __int64 result; // rax
   __int128 v14; // [rsp+30h] [rbp-18h] BYREF
-  unsigned int v16; // [rsp+98h] [rbp+50h] BYREF
-  unsigned __int64 v17; // [rsp+A0h] [rbp+58h]
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+98h] [rbp+50h] BYREF
+  __int64 v17; // [rsp+A0h] [rbp+58h]
   volatile unsigned __int64 v18; // [rsp+A8h] [rbp+60h]
 
   v2 = a2;
@@ -54,7 +54,7 @@ __int64 __fastcall MiTradeBootImagePage(volatile unsigned __int64 *a1, ULONG_PTR
     LOBYTE(a2) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
   }
-  v16 = 0;
+  v16.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
   {
     do
@@ -63,7 +63,7 @@ __int64 __fastcall MiTradeBootImagePage(volatile unsigned __int64 *a1, ULONG_PTR
     }
     while ( *(__int64 *)(v5 + 24) < 0 );
   }
-  v16 = 0;
+  v16.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
   {
     do
@@ -99,7 +99,7 @@ __int64 __fastcall MiTradeBootImagePage(volatile unsigned __int64 *a1, ULONG_PTR
   {
     if ( !v8 )
     {
-      v14 = v17;
+      v14 = (unsigned __int64)v17;
       KeCopyPrivilegedPage(v4, &v14, v2, &v14, 0LL, 1);
     }
     v5 = v6;

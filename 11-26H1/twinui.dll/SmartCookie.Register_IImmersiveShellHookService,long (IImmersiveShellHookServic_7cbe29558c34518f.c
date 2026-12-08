@@ -22,18 +22,18 @@ __int64 SmartCookie::Register<IImmersiveShellHookService,long (IImmersiveShellHo
   __int64 v8[3]; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v10; // [rsp+68h] [rbp+20h] BYREF
-  va_list va; // [rsp+68h] [rbp+20h]
-  __int64 v12; // [rsp+70h] [rbp+28h]
-  __int64 v13; // [rsp+78h] [rbp+30h]
-  __int64 v14; // [rsp+80h] [rbp+38h]
+  __int64 v11; // [rsp+70h] [rbp+28h]
+  __int64 v12; // [rsp+78h] [rbp+30h]
+  __int64 v13; // [rsp+80h] [rbp+38h]
   va_list va1; // [rsp+88h] [rbp+40h] BYREF
+  va_list va; // [rsp+68h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v10 = va_arg(va1, _QWORD);
+  v11 = va_arg(va1, _QWORD);
   v12 = va_arg(va1, _QWORD);
   v13 = va_arg(va1, _QWORD);
-  v14 = va_arg(va1, _QWORD);
   if ( *(_DWORD *)(a1 + 120) )
   {
     v5 = -2147019873;
@@ -46,7 +46,7 @@ LABEL_3:
          a2,
          (__int64)&unk_180449E00,
          7LL,
-         (v14 + 96) & -(__int64)(v14 != 0),
+         (v13 + 96) & -(__int64)(v13 != 0),
          a1 + 120);
   if ( v5 < 0 )
   {

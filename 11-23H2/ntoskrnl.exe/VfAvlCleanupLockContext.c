@@ -69,7 +69,7 @@ void __fastcall VfAvlCleanupLockContext(__int64 a1)
         SchedulerAssist[5] &= v6;
         if ( v7 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

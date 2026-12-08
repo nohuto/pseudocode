@@ -222,7 +222,7 @@ LABEL_64:
     v32 = CurrentThread;
     if ( !(unsigned int)KeIsEqualAffinityEx(&v44.Count, &CurrentThread->UserAffinity->Count) )
     {
-      KeSetUserAffinityThread((__int64)v32, &v44);
+      KeSetUserAffinityThread(v32, &v44);
     }
     for ( jj = 0; jj < 8; ++jj )
     {

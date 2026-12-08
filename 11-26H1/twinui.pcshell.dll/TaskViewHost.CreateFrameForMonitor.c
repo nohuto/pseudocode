@@ -21,7 +21,7 @@ __int64 __fastcall TaskViewHost::CreateFrameForMonitor(TaskViewHost *this, struc
   __int64 v4; // r14
   __int64 v5; // r15
   __int64 (__fastcall ***v6)(_QWORD, const struct _GUID *, _QWORD *); // rcx
-  __int64 v7; // rdi
+  struct IUnknown *v7; // rdi
   int v8; // eax
   unsigned int v9; // r14d
   struct tagRECT *v10; // r15
@@ -48,7 +48,7 @@ __int64 __fastcall TaskViewHost::CreateFrameForMonitor(TaskViewHost *this, struc
     {
       v8 = (**v6)(v6, &_uuidof__AUIXamlSwitcherWindowInteractionEvents__, v20);
       __abi_ThrowIfFailed(v8);
-      v7 = v20[0];
+      v7 = (struct IUnknown *)v20[0];
     }
     *(_QWORD *)&v19.left = v7;
     MakeTaskViewFrame(

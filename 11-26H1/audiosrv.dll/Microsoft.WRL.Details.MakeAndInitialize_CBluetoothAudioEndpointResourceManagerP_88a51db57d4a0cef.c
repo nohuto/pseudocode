@@ -37,7 +37,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CBluetoothAudioEnd
     *v7 = (__int64)&CBluetoothAudioEndpointResourceManagerProvider::BluetoothAudioResourceManagerTokenContext::`vftable';
     v7[2] = 0LL;
     v9 = 0LL;
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(v7 + 2, *a2);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+      (struct IControlChangeNotifyVtbl *)(v7 + 2),
+      (struct IControlChangeNotify *)*a2);
     (*(void (__fastcall **)(__int64 *))(*v7 + 8))(v7);
     *a1 = v7;
     (*(void (__fastcall **)(__int64 *))(*v7 + 16))(v7);

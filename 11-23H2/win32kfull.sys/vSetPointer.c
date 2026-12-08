@@ -336,7 +336,7 @@ LABEL_46:
             v124.bottom = (int)v121[15] >> 1;
             v44 = &v125;
           }
-          ERECTL::operator*=(&v44->left, &v43->left);
+          ERECTL::operator*=(&v44->left, (XLATEOBJ *)v43);
           v126 = 0LL;
           v51 = v9 != 0 ? 3 : 0;
           v52 = (*(_DWORD *)v12 & 0x400) == 0;

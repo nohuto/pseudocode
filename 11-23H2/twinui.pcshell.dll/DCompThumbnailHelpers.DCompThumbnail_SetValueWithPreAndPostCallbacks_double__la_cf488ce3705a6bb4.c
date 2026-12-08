@@ -28,7 +28,7 @@ __int64 DCompThumbnailHelpers::DCompThumbnail_SetValueWithPreAndPostCallbacks_do
   __int64 v12; // rdx
   int AnimationHandler__lambda_e855345159ffcf8e8cf911d9c3e7f6ed___lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e; // ebx
   __int64 v14; // rcx
-  __int64 v16; // [rsp+20h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v16; // [rsp+20h] [rbp-28h] BYREF
   __int64 v17; // [rsp+68h] [rbp+20h] BYREF
   va_list va; // [rsp+80h] [rbp+38h] BYREF
 

@@ -67,35 +67,33 @@ void __fastcall xxxKeyEventEx(
   HKL ActiveHKL; // rax
   __int64 v32; // rdx
   __int64 v33; // rcx
-  __int64 v34; // r8
-  __int64 v35; // r9
-  __int64 v36; // rdx
-  __int64 v37; // rcx
-  int (*v38)(void); // rax
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  int (*v36)(void); // rax
   __int64 KeyboardProcessor; // rax
+  __int64 v38; // rdx
+  __int64 v39; // rcx
   __int64 v40; // rdx
   __int64 v41; // rcx
-  __int64 v42; // rdx
-  __int64 v43; // rcx
-  __int64 v44; // rsi
-  int v45; // [rsp+50h] [rbp-79h]
-  unsigned __int8 v46; // [rsp+70h] [rbp-59h]
-  unsigned int v48; // [rsp+7Ch] [rbp-4Dh]
-  unsigned __int16 v49; // [rsp+84h] [rbp-45h]
-  struct tagTHREADINFO *v50; // [rsp+88h] [rbp-41h]
-  tagINPUT_MESSAGE_SOURCE v51; // [rsp+90h] [rbp-39h] BYREF
-  void *v52; // [rsp+98h] [rbp-31h]
-  __int64 v53[2]; // [rsp+A0h] [rbp-29h] BYREF
-  struct _KEYBOARD_VIRTUAL_DEVICE_INFO *v54; // [rsp+B0h] [rbp-19h]
-  __int64 v55; // [rsp+B8h] [rbp-11h] BYREF
-  int v56; // [rsp+C0h] [rbp-9h]
+  __int64 v42; // rsi
+  int v43; // [rsp+50h] [rbp-79h]
+  unsigned __int8 v44; // [rsp+70h] [rbp-59h]
+  unsigned int v46; // [rsp+7Ch] [rbp-4Dh]
+  unsigned __int16 v47; // [rsp+84h] [rbp-45h]
+  struct tagTHREADINFO *v48; // [rsp+88h] [rbp-41h]
+  tagINPUT_MESSAGE_SOURCE v49; // [rsp+90h] [rbp-39h] BYREF
+  void *v50; // [rsp+98h] [rbp-31h]
+  __int64 v51[2]; // [rsp+A0h] [rbp-29h] BYREF
+  struct _KEYBOARD_VIRTUAL_DEVICE_INFO *v52; // [rsp+B0h] [rbp-19h]
+  __int64 v53; // [rsp+B8h] [rbp-11h] BYREF
+  int v54; // [rsp+C0h] [rbp-9h]
 
-  v52 = a5;
-  v54 = a10;
-  v53[0] = a4;
-  v51 = 0LL;
+  v50 = a5;
+  v52 = a10;
+  v51[0] = a4;
+  v49 = 0LL;
   v13 = 0;
-  v50 = PtiCurrent();
+  v48 = PtiCurrent();
   if ( a6 )
   {
     v16 = *(_WORD *)a6;
@@ -104,8 +102,8 @@ void __fastcall xxxKeyEventEx(
   {
     v16 = -1;
   }
-  v55 = 0xFFFFFFFFLL;
-  v56 = 0;
+  v53 = 0xFFFFFFFFLL;
+  v54 = 0;
   if ( *(_QWORD *)(W32GetUserSessionState(v15, v14) + 15520) )
   {
     UserSessionState = W32GetUserSessionState(v18, v17);
@@ -117,61 +115,61 @@ void __fastcall xxxKeyEventEx(
     {
       v13 = *(_DWORD *)(a9 + 12);
       v20 = *(_DWORD *)(a9 + 8);
-      v55 = *(_QWORD *)a9;
+      v53 = *(_QWORD *)a9;
     }
     else
     {
-      v21 = *((_QWORD *)v50 + 58);
+      v21 = *((_QWORD *)v48 + 58);
       v22 = *(_DWORD *)(v21 + 12);
-      v55 = *(_QWORD *)(v21 + 296);
+      v53 = *(_QWORD *)(v21 + 296);
       v20 = *(_DWORD *)(v21 + 304);
       v13 = v22 >> 31;
     }
-    v56 = v20;
+    v54 = v20;
   }
-  GetKeyEventInputSource(a7, v16, a9, &v51);
+  GetKeyEventInputSource(a7, v16, a9, &v49);
   v25 = *(volatile signed __int32 **)(W32GetUserSessionState(v24, v23) + 21056);
   _InterlockedOr(v25, 0x40u);
   LOWORD(v25) = ((a1 & 0x8000) != 0) + 256;
-  v49 = (unsigned __int16)v25;
-  v48 = (unsigned __int16)v25;
+  v47 = (unsigned __int16)v25;
+  v46 = (unsigned __int16)v25;
   if ( (*(_BYTE *)(W32GetUserSessionState(v25, v26) + 15424) & 0x10) != 0
     && (*(_BYTE *)(W32GetUserSessionState(v28, v27) + 15424) & 4) == 0 )
   {
-    v48 += 4;
+    v46 += 4;
   }
-  v46 = CKeyboardProcessor::HandleLeftRightVKs(a1);
+  v44 = CKeyboardProcessor::HandleLeftRightVKs(a1);
   ActiveHKL = (HKL)GetActiveHKL(v30, v29);
-  InputTraceLogging::Keyboard::KeyEvent(&v51, a1 & 0x8000, v52, a3, a7, a8, ActiveHKL, a1);
-  v37 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v32, v34, v35) + 48);
-  v38 = *(int (**)(void))(v37 + 5912);
-  if ( v38 && v38() >= 0 )
+  InputTraceLogging::Keyboard::KeyEvent(&v49, a1 & 0x8000, v50, a3, a7, a8, ActiveHKL, a1);
+  v35 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v33, v32) + 48);
+  v36 = *(int (**)(void))(v35 + 5912);
+  if ( v36 && v36() >= 0 )
   {
-    LOBYTE(v36) = v46;
-    EditionUpdateSASModifiers(a7, v36, a2, a1 & 0x8000);
+    LOBYTE(v34) = v44;
+    EditionUpdateSASModifiers(a7, v34, a2, a1 & 0x8000);
   }
   if ( a8 )
   {
     goto LABEL_27;
   }
-  KeyboardProcessor = anonymous_namespace_::GetKeyboardProcessor(v37, v36);
+  KeyboardProcessor = anonymous_namespace_::GetKeyboardProcessor(v35, v34);
   if ( !KeyboardProcessor || !*(_DWORD *)(KeyboardProcessor + 24) )
   {
-    v45 = v13;
-    v44 = v53[0];
+    v43 = v13;
+    v42 = v51[0];
     if ( (unsigned int)ApiSetEditionKeyEventLLHook(
-                         (__int64)v50,
+                         (__int64)v48,
                          a1 & 0x100,
-                         v49,
-                         v48,
+                         v47,
+                         v46,
                          a1,
                          a2,
                          a1 & 0x8000,
                          a7,
                          a3,
-                         v53[0],
-                         v45,
-                         (__int64)&v55) == 1 )
+                         v51[0],
+                         v43,
+                         (__int64)&v53) == 1 )
     {
       InputTraceLogging::Keyboard::DropInput(3);
       return;
@@ -181,32 +179,32 @@ void __fastcall xxxKeyEventEx(
   if ( !a6 )
   {
 LABEL_27:
-    v44 = v53[0];
+    v42 = v51[0];
 LABEL_28:
     xxxUpdateGlobalsAndSendKeyEvent(
       a1,
       a2,
       a3,
-      v44,
-      (__int64)v52,
+      v42,
+      (__int64)v50,
       a6,
       v16,
       a7,
       a8,
       a9,
-      (__int64 *)&v51,
-      (__int64)v54,
+      (__int64 *)&v49,
+      (__int64)v52,
       a11);
     return;
   }
-  if ( !*((_QWORD *)v50 + 60) )
+  if ( !*((_QWORD *)v48 + 60) )
   {
-    if ( *(_QWORD *)(W32GetUserSessionState(v41, v40) + 15256) )
+    if ( *(_QWORD *)(W32GetUserSessionState(v39, v38) + 15256) )
     {
-      v53[0] = (__int64)v50 + 480;
-      v53[1] = *(_QWORD *)(W32GetUserSessionState(v43, v42) + 15256);
-      HMAssignmentLock((__int64)v53, 0LL);
+      v51[0] = (__int64)v48 + 480;
+      v51[1] = *(_QWORD *)(W32GetUserSessionState(v41, v40) + 15256);
+      HMAssignmentLock((__int64)v51, 0LL);
     }
   }
-  CKeyboardProcessor::ForwardInputToKeyboardOverrider(a7, a2, a1, *(_WORD *)a6, v52, a3, *(_WORD *)(a6 + 4), v54);
+  CKeyboardProcessor::ForwardInputToKeyboardOverrider(a7, a2, a1, *(_WORD *)a6, v50, a3, *(_WORD *)(a6 + 4), v52);
 }

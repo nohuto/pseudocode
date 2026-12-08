@@ -61,7 +61,7 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
   DXGGLOBAL *Global; // rax
   ULONG v27; // eax
   _DWORD *v28; // r15
-  __int64 v29; // rcx
+  PERESOURCE *v29; // rcx
   __int64 v30; // rdx
   __int64 v31; // rcx
   __int64 v32; // r8
@@ -210,14 +210,14 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
       DXGADAPTER::UpdateVSyncStatsOnMonitorPowerChange((DXGADAPTER *)this[2], v9, v7);
       if ( bTracingEnabled )
       {
-        v29 = (__int64)this[2];
+        v29 = this[2];
         v54 = 0LL;
         v55 = 0LL;
         v56 = 0LL;
         v51 = 0LL;
         v52 = 0LL;
         v53 = 0LL;
-        DXGADAPTER::GetVSyncTimeCounters(v29, v9, 1, (__int64)&v54);
+        DXGADAPTER::GetVSyncTimeCounters((__int64)v29, v9, 1, (__int64)&v54);
         DXGADAPTER::GetVSyncTimeCounters((__int64)this[2], v9, 2, (__int64)&v51);
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x400000000LL) != 0 )
         {
@@ -292,7 +292,11 @@ LABEL_32:
         v35 = g_pDriverObject;
         v28[2] = v9;
         IoInitializeWorkItem(v35, (PIO_WORKITEM)(v28 + 3));
-        IoQueueWorkItemEx((PIO_WORKITEM)(v28 + 3), DxgkpDelayPresentCddPrimary, DelayedWorkQueue, v28);
+        IoQueueWorkItemEx(
+          (PIO_WORKITEM)(v28 + 3),
+          (PIO_WORKITEM_ROUTINE_EX)DxgkpDelayPresentCddPrimary,
+          DelayedWorkQueue,
+          v28);
         goto LABEL_15;
       }
       WdLogSingleEntry1(6LL, (__int64)this);

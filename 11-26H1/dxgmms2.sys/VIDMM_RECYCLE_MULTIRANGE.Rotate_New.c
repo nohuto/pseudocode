@@ -12,6 +12,7 @@
  *     McTemplateK0q_EtwWriteTransfer
  */
 
+// local variable allocation has failed, the output may be wrong!
 // write access to const memory has been detected, the output may be wrong!
 __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate_New(
         LARGE_INTEGER a1,
@@ -23,9 +24,9 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate_New(
         PVOID a7,
         char a8)
 {
-  NTSTATUS v8; // r14d
+  int v8; // r14d
   __int64 v9; // r13
-  PMDL v10; // r12
+  _MDL *v10; // r12
   __int64 QuadPart; // rsi
   __int64 v12; // rbx
   __int64 v13; // r8
@@ -37,42 +38,43 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate_New(
   __int64 v19; // r8
   ULONG_PTR v21; // rbx
   PVOID Context; // r12
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  PVOID v25; // r12
-  int v26; // ebx
-  NTSTATUS v27; // eax
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  NTSTATUS (__cdecl *v30)(PMDL, PMDL, PVOID); // rsi
-  _MDL *v31; // r13
+  void *v23; // rcx
+  __int64 v24; // rcx
+  __int64 v25; // r8
+  PVOID v26; // r12
+  int v27; // ebx
+  NTSTATUS v28; // eax
+  __int64 v29; // rcx
+  __int64 v30; // r8
+  NTSTATUS (__cdecl *v31)(PMDL, PMDL, PVOID); // rsi
+  _MDL *v32; // r13
   ULONG ByteCount; // eax
   _MDL *Next; // rbx
-  __int64 v34; // r12
-  unsigned int v35; // eax
-  _MDL *v36; // rdx
-  __int64 v37; // rsi
+  __int64 v35; // r12
+  unsigned int v36; // eax
+  _MDL *v37; // rdx
+  __int64 v38; // rsi
   CSHORT *p_Size; // r13
-  PHYSICAL_ADDRESS v39; // rdi
-  LARGE_INTEGER v40; // r15
-  PHYSICAL_ADDRESS v41; // rbx
-  SIZE_T v42; // r12
-  void *v43; // rcx
+  PHYSICAL_ADDRESS v40; // rdi
+  LARGE_INTEGER v41; // r15
+  PHYSICAL_ADDRESS v42; // rbx
+  SIZE_T v43; // r12
   struct _EPROCESS *v44; // rax
+  __int64 v45; // rcx
   __int64 CurrentProcess; // rax
-  LARGE_INTEGER v46; // [rsp+50h] [rbp-28h] BYREF
-  char *v47; // [rsp+58h] [rbp-20h]
+  LARGE_INTEGER v47; // [rsp+50h] [rbp-28h] BYREF
+  char *v48; // [rsp+58h] [rbp-20h]
   LARGE_INTEGER Interval; // [rsp+60h] [rbp-18h] BYREF
-  LARGE_INTEGER v49; // [rsp+68h] [rbp-10h] BYREF
-  LARGE_INTEGER v50; // [rsp+C0h] [rbp+48h] BYREF
+  LARGE_INTEGER v50; // [rsp+68h] [rbp-10h] BYREF
+  LARGE_INTEGER v51; // [rsp+C0h] [rbp+48h] BYREF
   ULONG_PTR NumberOfBytes; // [rsp+C8h] [rbp+50h] BYREF
-  int v52; // [rsp+D0h] [rbp+58h]
+  int v53; // [rsp+D0h] [rbp+58h]
   PMDL NewMdl; // [rsp+D8h] [rbp+60h]
 
   NewMdl = a4;
-  v52 = a3;
+  v53 = a3;
   NumberOfBytes = a2;
-  v50 = a1;
+  v51 = a1;
   v8 = 0;
   v9 = a3;
   v10 = a4;
@@ -122,16 +124,17 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate_New(
     }
   }
   v16 = *(char **)(QuadPart + 48);
-  v47 = v16;
+  v48 = v16;
   if ( !VIDMM_RECYCLE_MULTIRANGE::IsRotateVAD((VIDMM_RECYCLE_MULTIRANGE *)QuadPart) )
   {
     if ( (unsigned int)v9 >= 2 )
     {
-      if ( (unsigned int)(v9 - 2) > 1 )
+      v45 = (unsigned int)(v9 - 2);
+      if ( (unsigned int)v45 > 1 )
       {
         return (unsigned int)v8;
       }
-      CurrentProcess = PsGetCurrentProcess();
+      CurrentProcess = PsGetCurrentProcess(v45);
       g_DxgMmsBugcheckExportIndex = 1;
       WdLogSingleEntry5(0LL, 270LL, 1LL, CurrentProcess, QuadPart, v9);
       WdLogGlobalForLineNumber = 217;
@@ -168,7 +171,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate_New(
     {
       NumberOfBytes = v21;
       v8 = MmRotatePhysicalView(v16, &NumberOfBytes, 0LL, MmToRegularMemory, CopyFunction, Context);
-      if ( v8 != STATUS_WAS_LOCKED )
+      if ( v8 != 1073741849 )
       {
         break;
       }
@@ -176,11 +179,11 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate_New(
       WdLogGlobalForLineNumber = 4115;
       if ( (byte_14008C2C1 & 1) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v23, &EventPerformanceWarning, v24, 12);
+        McTemplateK0q_EtwWriteTransfer(v24, &EventPerformanceWarning, v25, 12);
       }
       v16 += NumberOfBytes;
       v21 -= NumberOfBytes;
-      v47 = v16;
+      v48 = v16;
       KeDelayExecutionThread(0, 0, &Interval);
     }
 LABEL_35:
@@ -189,15 +192,15 @@ LABEL_35:
   }
   if ( (_DWORD)v9 == 3 )
   {
-    v25 = a7;
-    v26 = a8 & 1;
-    v46.QuadPart = -10000LL;
+    v26 = a7;
+    v27 = a8 & 1;
+    v47.QuadPart = -10000LL;
     NumberOfBytes = a5;
     while ( 1 )
     {
-      v27 = MmRotatePhysicalView(v16, &NumberOfBytes, 0LL, MmToRegularMemoryNoCopy, CopyFunction, v25);
-      v8 = v27;
-      if ( !v26 || v27 != STATUS_WAS_LOCKED )
+      v28 = MmRotatePhysicalView(v16, &NumberOfBytes, 0LL, MmToRegularMemoryNoCopy, CopyFunction, v26);
+      v8 = v28;
+      if ( !v27 || v28 != STATUS_WAS_LOCKED )
       {
         break;
       }
@@ -205,29 +208,29 @@ LABEL_35:
       WdLogGlobalForLineNumber = 4180;
       if ( (byte_14008C2C1 & 1) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v28, &EventPerformanceWarning, v29, 12);
+        McTemplateK0q_EtwWriteTransfer(v29, &EventPerformanceWarning, v30, 12);
       }
-      v30 = CopyFunction;
-      v31 = NewMdl;
-      while ( MmRotatePhysicalView(v16, &NumberOfBytes, v31, MmToFrameBufferNoCopy, v30, v25) < 0 )
+      v31 = CopyFunction;
+      v32 = NewMdl;
+      while ( MmRotatePhysicalView(v16, &NumberOfBytes, v32, MmToFrameBufferNoCopy, v31, v26) < 0 )
       {
-        KeDelayExecutionThread(0, 0, &v46);
+        KeDelayExecutionThread(0, 0, &v47);
       }
-      KeDelayExecutionThread(0, 0, &v46);
-      QuadPart = v50.QuadPart;
-      LODWORD(v9) = v52;
+      KeDelayExecutionThread(0, 0, &v47);
+      QuadPart = v51.QuadPart;
+      LODWORD(v9) = v53;
     }
     goto LABEL_35;
   }
   NumberOfBytes = a5;
   if ( g_bInjectRotateFailure )
   {
-    v8 = STATUS_UNSUCCESSFUL;
+    v8 = -1073741823;
 LABEL_57:
-    v43 = *(void **)(QuadPart + 144);
-    if ( v43 && !*(_DWORD *)(QuadPart + 120) )
+    v23 = *(void **)(QuadPart + 144);
+    if ( v23 && !*(_DWORD *)(QuadPart + 120) )
     {
-      MmUnsecureVirtualMemory(v43);
+      MmUnsecureVirtualMemory(v23);
       *(_QWORD *)(QuadPart + 144) = 0LL;
     }
     goto LABEL_60;
@@ -236,56 +239,56 @@ LABEL_57:
 LABEL_36:
   if ( v8 < 0 )
   {
-    if ( v8 == STATUS_PROCESS_IS_TERMINATING && (unsigned int)(v9 - 2) <= 1 )
+    if ( v8 == -1073741558 && (unsigned int)(v9 - 2) <= 1 )
     {
       ByteCount = v10->ByteCount;
       Next = v10[1].Next;
-      v34 = 1LL;
-      v35 = ByteCount >> 12;
-      v36 = Next;
-      if ( v35 > 1 )
+      v35 = 1LL;
+      v36 = ByteCount >> 12;
+      v37 = Next;
+      if ( v36 > 1 )
       {
-        v37 = v35 - 1;
+        v38 = v36 - 1;
         p_Size = &NewMdl[1].Size;
         do
         {
-          if ( *(_MDL **)p_Size == (_MDL *)((char *)&v36->Next + 1) )
+          if ( *(_MDL **)p_Size == (_MDL *)((char *)&v37->Next + 1) )
           {
-            v36 = *(_MDL **)p_Size;
-            ++v34;
+            v37 = *(_MDL **)p_Size;
+            ++v35;
           }
           else
           {
-            v39.QuadPart = (_QWORD)Next << 12;
+            v40.QuadPart = (_QWORD)Next << 12;
             Next = *(_MDL **)p_Size;
-            v49.QuadPart = v34 << 12;
-            v34 = 1LL;
-            if ( MmIsIoSpaceActive(v39, v49.QuadPart) )
+            v50.QuadPart = v35 << 12;
+            v35 = 1LL;
+            if ( MmIsIoSpaceActive(v40, v50.QuadPart) )
             {
-              v40 = v49;
+              v41 = v50;
               do
               {
-                v49.QuadPart = -10000LL;
-                KeDelayExecutionThread(0, 0, &v49);
+                v50.QuadPart = -10000LL;
+                KeDelayExecutionThread(0, 0, &v50);
               }
-              while ( MmIsIoSpaceActive(v39, v40.QuadPart) );
+              while ( MmIsIoSpaceActive(v40, v41.QuadPart) );
             }
-            v36 = Next;
+            v37 = Next;
           }
           p_Size += 4;
-          --v37;
+          --v38;
         }
-        while ( v37 );
-        QuadPart = v50.QuadPart;
-        LODWORD(v9) = v52;
-        v16 = v47;
+        while ( v38 );
+        QuadPart = v51.QuadPart;
+        LODWORD(v9) = v53;
+        v16 = v48;
       }
-      v41.QuadPart = (_QWORD)Next << 12;
-      v42 = v34 << 12;
-      while ( MmIsIoSpaceActive(v41, v42) )
+      v42.QuadPart = (_QWORD)Next << 12;
+      v43 = v35 << 12;
+      while ( MmIsIoSpaceActive(v42, v43) )
       {
-        v50.QuadPart = -10000LL;
-        KeDelayExecutionThread(0, 0, &v50);
+        v51.QuadPart = -10000LL;
+        KeDelayExecutionThread(0, 0, &v51);
       }
       --*(_DWORD *)(QuadPart + 120);
     }
@@ -304,7 +307,7 @@ LABEL_36:
     }
   }
 LABEL_60:
-  v44 = (struct _EPROCESS *)PsGetCurrentProcess();
+  v44 = (struct _EPROCESS *)PsGetCurrentProcess(v23);
   VIDMM_GLOBAL::RecordRotation(v44, v16, a5, NewMdl, (enum _MM_ROTATE_DIRECTION)v9, v8);
   return (unsigned int)v8;
 }

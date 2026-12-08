@@ -25,12 +25,10 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   int SessionId; // eax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  bool v16; // zf
-  signed __int32 v17; // eax
-  signed __int32 v18; // ett
-  unsigned int v19; // [rsp+60h] [rbp+18h]
+  bool v14; // zf
+  signed __int32 v15; // eax
+  signed __int32 v16; // ett
+  unsigned int v17; // [rsp+60h] [rbp+18h]
 
   CurrentThread = KeGetCurrentThread();
   v3 = 0LL;
@@ -39,30 +37,30 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
   v7 = 0LL;
   _disable();
   AbEntrySummary = v6->AbEntrySummary;
-  if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v6)) != 0 )
+  if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v6)) != 0 )
   {
     _BitScanForward(&v9, AbEntrySummary);
-    v19 = v9;
+    v17 = v9;
     v6->AbEntrySummary = AbEntrySummary & ~(1 << v9);
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
-      v17 = *SchedulerAssist;
+      v15 = *SchedulerAssist;
       do
       {
-        v18 = v17;
-        v17 = _InterlockedCompareExchange(SchedulerAssist, v17 & 0xFFDFFFFF, v17);
+        v16 = v15;
+        v15 = _InterlockedCompareExchange(SchedulerAssist, v15 & 0xFFDFFFFF, v15);
       }
-      while ( v18 != v17 );
-      if ( (v17 & 0x200000) != 0 )
+      while ( v16 != v15 );
+      if ( (v15 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
-    v7 = (__int64)(&v6[1].Process + 12 * v19);
+    v7 = (__int64)(&v6[1].Process + 12 * v17);
     if ( (unsigned __int64)&qword_140C65610 - qword_140C65AA8 < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)v6->ApcState.Process);
@@ -76,7 +74,7 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C65610, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(&qword_140C65610, v7, &qword_140C65610);
+    ExfAcquirePushLockExclusiveEx(&qword_140C65610, (__int64 *)v7, (__int64)&qword_140C65610);
   }
   if ( v7 )
   {
@@ -89,13 +87,13 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65610, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65610);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65610);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C65610);
-  v16 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v16 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v14 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v14 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v15, v14);
+    KiCheckForKernelApcDelivery();
   }
   if ( v3 )
   {

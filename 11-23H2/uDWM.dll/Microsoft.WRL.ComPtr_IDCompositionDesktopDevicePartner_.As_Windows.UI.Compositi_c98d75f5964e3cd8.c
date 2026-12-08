@@ -18,6 +18,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IDCompositionDesktopDevicePartner>::As
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)a2);
   return v4(v3, &GUID_e0ab257c_94b1_4c4d_8fe8_ff52730fb543, a2);
 }

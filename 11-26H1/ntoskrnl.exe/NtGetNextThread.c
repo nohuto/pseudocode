@@ -112,7 +112,7 @@ LABEL_9:
       while ( 1 )
       {
         if ( (NextProcessThread[360] & 2) != 0
-          || (PsSynchronizeWithThreadInsertion((__int64)NextProcessThread, (__int64)CurrentThread),
+          || (PsSynchronizeWithThreadInsertion((__int64)NextProcessThread, CurrentThread),
               (NextProcessThread[360] & 2) != 0) )
         {
           v10 = SeCreateAccessState(&PassedAccessState, v23, v19, (_DWORD *)PsProcessType + 19);

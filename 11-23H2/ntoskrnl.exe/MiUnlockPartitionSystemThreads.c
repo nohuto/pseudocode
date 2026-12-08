@@ -8,25 +8,23 @@
  *     KiCheckForKernelApcDelivery
  */
 
-int __fastcall MiUnlockPartitionSystemThreads(__int64 a1, __int64 a2)
+int __fastcall MiUnlockPartitionSystemThreads(__int64 a1, struct _KTHREAD *a2)
 {
   ULONG_PTR v3; // rbx
-  _QWORD *v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
+  $BE8551F3C114A96E87D3A3CCB9AD3082 *v4; // rax
 
   v3 = a1 + 208;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 208), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 208));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 208));
   }
   LODWORD(v4) = KeAbPostRelease(v3);
-  if ( (*(_WORD *)(a2 + 486))++ == 0xFFFF )
+  if ( a2->SpecialApcDisable++ == -1 )
   {
-    v4 = (_QWORD *)(a2 + 152);
-    if ( (_QWORD *)*v4 != v4 )
+    v4 = &a2->152;
+    if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v4->ApcState.ApcListHead[0].Flink != v4 )
     {
-      LODWORD(v4) = KiCheckForKernelApcDelivery(v6, v5);
+      KiCheckForKernelApcDelivery();
     }
   }
   return (int)v4;

@@ -37,7 +37,7 @@ void __fastcall NtfsSetTotalAllocatedField(__int64 a1, __int64 a2, __int16 a3)
   __int64 v17; // r8
   __int64 v18; // rsi
   char *PoolWithTag; // rsi
-  unsigned __int16 v20; // ax
+  __int64 v20; // rax
   __int64 v21; // rax
   __int64 v22; // r8
   unsigned int v23; // r15d
@@ -194,11 +194,11 @@ void __fastcall NtfsSetTotalAllocatedField(__int64 a1, __int64 a2, __int16 a3)
       v28 = (const void **)(a2 + 264);
       memmove(&PoolWithTag[v26], *(const void **)(a2 + 272), *(unsigned __int16 *)(a2 + 264));
     }
-    v20 = *((_WORD *)PoolWithTag + 16) + v10;
+    v20 = (unsigned __int16)(*((_WORD *)PoolWithTag + 16) + v10);
     *((_WORD *)PoolWithTag + 16) = v20;
     *((_DWORD *)PoolWithTag + 1) += v10;
     memmove(
-      &PoolWithTag[v20],
+      &PoolWithTag[(unsigned __int16)v20],
       &v8[*((unsigned __int16 *)v8 + 16)],
       *((_DWORD *)v8 + 1) - (unsigned int)*((unsigned __int16 *)v8 + 16));
     if ( v5 )

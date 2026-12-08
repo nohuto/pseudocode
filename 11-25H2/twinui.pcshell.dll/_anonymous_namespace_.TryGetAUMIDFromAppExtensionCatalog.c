@@ -26,12 +26,12 @@ volatile signed __int32 **__fastcall anonymous_namespace_::TryGetAUMIDFromAppExt
   bool v7; // bl
   const struct _tlgProvider_t *v8; // rax
   __int64 *v9; // rcx
-  __int64 v10; // rbx
+  PVOID Ptr; // rbx
   volatile signed __int32 **v11; // rax
   volatile signed __int32 *v12; // rdx
   __int64 *v14[2]; // [rsp+28h] [rbp-40h] BYREF
   __int64 v15[6]; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v16; // [rsp+A0h] [rbp+38h] BYREF
+  RTL_SRWLOCK v16; // [rsp+A0h] [rbp+38h] BYREF
   void (__fastcall ***v17)(_QWORD, __int64 *, __int64 *); // [rsp+A8h] [rbp+40h] BYREF
 
   *a1 = 0LL;
@@ -41,9 +41,9 @@ volatile signed __int32 **__fastcall anonymous_namespace_::TryGetAUMIDFromAppExt
          (__int64)a2,
          a3);
   v7 = winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v5, &v17);
-  if ( v16 )
+  if ( v16.Ptr )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
   }
   if ( v7 )
   {
@@ -75,8 +75,8 @@ volatile signed __int32 **__fastcall anonymous_namespace_::TryGetAUMIDFromAppExt
         &v16,
         v14);
     }
-    v10 = v16;
-    if ( v16 )
+    Ptr = v16.Ptr;
+    if ( v16.Ptr )
     {
       v11 = (volatile signed __int32 **)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
                                           &v16,
@@ -89,9 +89,9 @@ volatile signed __int32 **__fastcall anonymous_namespace_::TryGetAUMIDFromAppExt
       }
       winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v17);
     }
-    if ( v10 )
+    if ( Ptr )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
     }
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close(a2);

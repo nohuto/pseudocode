@@ -19,13 +19,13 @@ __int64 __fastcall CEndpointCharacteristics::GetProcessingModeCharacteristicsFro
   int v5; // r14d
   __int64 v6; // r15
   __int64 v7; // rsi
-  __int64 v8; // rax
+  struct _GUID *v8; // rax
   _QWORD *v9; // rax
   __int64 v10; // rcx
   int v11; // esi
   __int64 v12; // r14
   __int64 v13; // rbx
-  __int64 v14; // rax
+  struct _GUID *v14; // rax
   _QWORD *v15; // rax
   __int64 v16; // rcx
   __int128 v17; // [rsp+20h] [rbp-30h] BYREF
@@ -59,7 +59,9 @@ __int64 __fastcall CEndpointCharacteristics::GetProcessingModeCharacteristicsFro
       v13 = v19;
       do
       {
-        v14 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 24, 3uLL);
+        v14 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                (unsigned __int64 *)this + 24,
+                                3uLL);
         v15 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](v14, v11);
         v16 = **(_QWORD **)v13 - *v15;
         if ( !v16 )
@@ -100,7 +102,7 @@ LABEL_15:
       v7 = v17;
       do
       {
-        v8 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v2, 0LL);
+        v8 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v2, 0LL);
         v9 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](v8, v5);
         v10 = **(_QWORD **)v7 - *v9;
         if ( !v10 )

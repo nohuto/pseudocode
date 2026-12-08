@@ -8,7 +8,7 @@
  *     RtlStringCchCopyNW
  */
 
-void __fastcall IopLogBlockedDriverEvent(__int64 a1, __int64 a2, int a3)
+void __fastcall IopLogBlockedDriverEvent(UNICODE_STRING *a1, __int64 a2, int a3)
 {
   _WORD *GenericErrorLogEntry; // rax
   void *v6; // rbx
@@ -21,7 +21,7 @@ void __fastcall IopLogBlockedDriverEvent(__int64 a1, __int64 a2, int a3)
     GenericErrorLogEntry[3] = 48;
     *((_DWORD *)GenericErrorLogEntry + 3) = -1073740764;
     *((_DWORD *)GenericErrorLogEntry + 5) = a3;
-    RtlStringCchCopyNW(GenericErrorLogEntry + 24, 0x40uLL, *(STRSAFE_PCNZWCH *)(a1 + 8), 0x3FuLL);
+    RtlStringCchCopyNW(GenericErrorLogEntry + 24, 0x40uLL, a1->Buffer, 0x3FuLL);
     IoWriteErrorLogEntry(v6);
   }
 }

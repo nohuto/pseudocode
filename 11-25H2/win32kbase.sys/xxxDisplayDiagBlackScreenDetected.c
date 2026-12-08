@@ -27,7 +27,7 @@ void __fastcall xxxDisplayDiagBlackScreenDetected(unsigned int a1, char a2, char
 {
   __int64 *v5; // rbx
   UUID *v6; // r15
-  int v8; // edi
+  unsigned int v8; // edi
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v9; // r13
   __int64 v10; // rdx
   __int64 v11; // rcx
@@ -90,7 +90,7 @@ void __fastcall xxxDisplayDiagBlackScreenDetected(unsigned int a1, char a2, char
   __int64 v68; // rax
   PEPROCESS v69; // rax
   __int64 v70; // rax
-  int v71; // r15d
+  unsigned int v71; // r15d
   __int64 v72; // rdx
   __int64 v73; // rcx
   __int64 v74; // rdi
@@ -108,7 +108,7 @@ void __fastcall xxxDisplayDiagBlackScreenDetected(unsigned int a1, char a2, char
   unsigned int v86; // [rsp+78h] [rbp-88h] BYREF
   bool v87; // [rsp+7Ch] [rbp-84h] BYREF
   UUID *v88; // [rsp+80h] [rbp-80h] BYREF
-  int v89; // [rsp+88h] [rbp-78h] BYREF
+  unsigned int v89; // [rsp+88h] [rbp-78h] BYREF
   int v90; // [rsp+8Ch] [rbp-74h] BYREF
   int v91; // [rsp+90h] [rbp-70h] BYREF
   int v92; // [rsp+94h] [rbp-6Ch] BYREF

@@ -11,14 +11,14 @@
  *     ZwClose
  */
 
-PVOID __fastcall IopReferenceDriverObjectByName(_WORD *a1)
+PVOID __fastcall IopReferenceDriverObjectByName(UNICODE_STRING *a1)
 {
   POBJECT_TYPE v1; // rbx
   _EJOB *CurrentSilo; // rax
   NTSTATUS v4; // ebx
   _DWORD v5[2]; // [rsp+40h] [rbp-30h] BYREF
   __int64 v6; // [rsp+48h] [rbp-28h]
-  _WORD *v7; // [rsp+50h] [rbp-20h]
+  UNICODE_STRING *v7; // [rsp+50h] [rbp-20h]
   int v8; // [rsp+58h] [rbp-18h]
   int v9; // [rsp+5Ch] [rbp-14h]
   __int128 v10; // [rsp+60h] [rbp-10h]
@@ -28,7 +28,7 @@ PVOID __fastcall IopReferenceDriverObjectByName(_WORD *a1)
   v5[1] = 0;
   v9 = 0;
   Handle = 0LL;
-  if ( !*a1 )
+  if ( !a1->Length )
   {
     return 0LL;
   }

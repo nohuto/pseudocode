@@ -55,7 +55,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   KSPIN_LOCK v29; // r9
   KSPIN_LOCK v30; // rcx
   __int64 v31; // rax
-  __int64 (__fastcall *v32)(); // rax
+  char (__fastcall *v32)(_QWORD *); // rax
   __int64 v33; // r8
   char v34; // al
   unsigned int v35; // eax
@@ -104,7 +104,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   unsigned int v78; // [rsp+98h] [rbp-68h]
   __int64 v79; // [rsp+A0h] [rbp-60h]
   _WORD *v80; // [rsp+A8h] [rbp-58h]
-  KSPIN_LOCK v81; // [rsp+B0h] [rbp-50h]
+  __int64 v81; // [rsp+B0h] [rbp-50h]
   char *v82; // [rsp+B8h] [rbp-48h] BYREF
   ADDRESS_FAMILY *v83; // [rsp+C0h] [rbp-40h]
   _DWORD *v84; // [rsp+C8h] [rbp-38h]
@@ -473,7 +473,7 @@ LABEL_115:
   v85 = *(_QWORD **)(v30 + 40);
   v31 = *(_QWORD *)(v30 + 48);
   v88 = 0LL;
-  v32 = *(__int64 (__fastcall **)())(v31 + 160);
+  v32 = *(char (__fastcall **)(_QWORD *))(v31 + 160);
   if ( v32 != IpNlpValidateLocalAddress )
   {
     v34 = ((__int64 (__fastcall *)(_QWORD **, __int64, KSPIN_LOCK))v32)(&v85, v8, v26);

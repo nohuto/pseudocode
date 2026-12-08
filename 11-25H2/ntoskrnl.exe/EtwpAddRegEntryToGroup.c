@@ -36,7 +36,7 @@
 
 __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 a3, unsigned int a4, unsigned int *a5)
 {
-  __int64 v7; // rax
+  struct _ETW_SILODRIVERSTATE *v7; // rax
   char v8; // r9
   __int16 v9; // r13
   int GuidEntry; // esi
@@ -71,7 +71,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   __int64 *v39; // r14
   _TOKEN_ACCESS_INFORMATION *v40; // r8
   int v41; // r14d
-  __int64 v42; // rsi
+  struct _ETW_SILODRIVERSTATE *v42; // rsi
   unsigned __int8 v43; // di
   __int64 v44; // r15
   int v45; // eax
@@ -92,10 +92,10 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   __int64 v60; // r14
   unsigned int *v61; // rdi
   int v62; // eax
-  __int64 *v63; // rdi
+  signed __int64 *v63; // rdi
   signed __int64 v64; // rax
   signed __int64 v65; // rdx
-  __int64 v66; // rtt
+  signed __int64 v66; // rtt
   ULONG_PTR v67; // rax
   volatile signed __int64 *v68; // rdi
   signed __int64 v69; // rax
@@ -105,7 +105,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   int v74; // [rsp+48h] [rbp-B8h]
   ULONG_PTR BugCheckParameter2; // [rsp+50h] [rbp-B0h] BYREF
   SIZE_T NumberOfBytes; // [rsp+58h] [rbp-A8h]
-  __int64 v77; // [rsp+60h] [rbp-A0h]
+  struct _ETW_SILODRIVERSTATE *v77; // [rsp+60h] [rbp-A0h]
   __int128 *v78; // [rsp+68h] [rbp-98h]
   unsigned int *v79; // [rsp+70h] [rbp-90h]
   __int128 v80; // [rsp+78h] [rbp-88h] BYREF
@@ -117,7 +117,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   __int64 v86; // [rsp+118h] [rbp+18h]
   __int64 v87; // [rsp+120h] [rbp+20h]
 
-  v7 = *(_QWORD *)(*(_QWORD *)(a1 + 32) + 648LL);
+  v7 = *(struct _ETW_SILODRIVERSTATE **)(*(_QWORD *)(a1 + 32) + 648LL);
   v8 = (*(_BYTE *)(a1 + 98) & 2) != 0;
   *(_QWORD *)&v82 = a3;
   v9 = 0;
@@ -125,7 +125,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   BugCheckParameter2 = 0LL;
   v78 = 0LL;
   v77 = v7;
-  GuidEntry = EtwpFindOrCreateGuidEntry(v7, a2, 2u, v8, (char **)&BugCheckParameter2);
+  GuidEntry = EtwpFindOrCreateGuidEntry((__int64)v7, a2, 2u, v8, (char **)&BugCheckParameter2);
   if ( GuidEntry )
   {
     goto LABEL_106;
@@ -220,7 +220,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
           }
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)v28 + 86, 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v28 + 172);
+            ExfReleasePushLockShared((signed __int64 *)v28 + 86);
           }
           KeAbPostRelease((ULONG_PTR)(v28 + 172));
           if ( v32 >= 0 )
@@ -249,7 +249,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
       {
         if ( *(_DWORD *)(v36 - 3) )
         {
-          v37 = EtwpAcquireLoggerContextByLoggerId(EtwpHostSiloState, *v36, 0);
+          v37 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState, *v36, 0);
           if ( EtwpIsGuidAllowed((__int64)v37, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
           {
             v39 = KeAbPreAcquire((__int64)(v37 + 172), 0LL);
@@ -272,7 +272,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
             }
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)v37 + 86, 0LL, 17LL) != 17 )
             {
-              ExfReleasePushLockShared(v37 + 172);
+              ExfReleasePushLockShared((signed __int64 *)v37 + 86);
             }
             KeAbPostRelease((ULONG_PTR)(v37 + 172));
             if ( v41 >= 0 )
@@ -343,7 +343,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
         if ( _bittest(&v51, v49) )
         {
           v52 = EtwpAcquireLoggerContextByLoggerId(
-                  EtwpHostSiloState,
+                  (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState,
                   *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 40) + 656LL) + v50 + 134),
                   0);
           v53 = *(_WORD *)(a1 + 98);
@@ -430,7 +430,7 @@ LABEL_11:
   GuidEntry = 0;
 LABEL_95:
   *(_QWORD *)(*(_QWORD *)(a1 + 32) + 672LL) = 0LL;
-  v63 = (__int64 *)(*(_QWORD *)(a1 + 32) + 664LL);
+  v63 = (signed __int64 *)(*(_QWORD *)(a1 + 32) + 664LL);
   _m_prefetchw(v63);
   v64 = *v63;
   v65 = *v63 - 16;

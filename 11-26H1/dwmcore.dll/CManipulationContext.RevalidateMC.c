@@ -63,7 +63,7 @@ void __fastcall CManipulationContext::RevalidateMC(
   __int64 v26; // r8
   __int64 v27; // rdx
   int v28; // edi
-  const struct MCCollections *v29; // r15
+  struct MCCollections *v29; // r15
   int Key; // eax
   __int64 v31; // rcx
   int v32; // eax

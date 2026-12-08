@@ -111,6 +111,6 @@ LONG __fastcall PpmIdleUpdateSystemLatencyLimit(int a1)
       break;
     }
   }
-  PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
   return PpmReleaseLock(&PpmPerfPolicyLock);
 }

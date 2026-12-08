@@ -35,7 +35,7 @@
 
 void __fastcall PopFxProcessWork(ULONG_PTR BugCheckParameter2, unsigned int *a2, __int64 a3)
 {
-  int *v5; // rdi
+  unsigned int *v5; // rdi
   ULONG_PTR v6; // rdx
   char v7; // r13
   __int64 v8; // r9
@@ -55,7 +55,7 @@ void __fastcall PopFxProcessWork(ULONG_PTR BugCheckParameter2, unsigned int *a2,
   __int64 v22; // rbp
   __int64 v23; // r14
   __int64 v24; // rbx
-  int v25; // ecx
+  unsigned int v25; // ecx
   signed __int32 v26; // eax
   __int64 v27; // rcx
   __int64 v28; // r8
@@ -97,7 +97,7 @@ void __fastcall PopFxProcessWork(ULONG_PTR BugCheckParameter2, unsigned int *a2,
   {
     PopFxBugCheck(0x603uLL, BugCheckParameter2, (int)*a2, 0LL);
   }
-  v5 = (int *)(a2 + 2);
+  v5 = a2 + 2;
   while ( 1 )
   {
     v6 = (int)*a2;
@@ -111,7 +111,7 @@ void __fastcall PopFxProcessWork(ULONG_PTR BugCheckParameter2, unsigned int *a2,
 LABEL_112:
         PopFxBugCheck(0x603uLL, BugCheckParameter2, v6, 0LL);
       }
-      v14 = (unsigned int)v5[2];
+      v14 = v5[2];
       if ( (unsigned int)v14 >= *(_DWORD *)(v13 + 828) )
       {
         PopFxBugCheck(0x611uLL, 0LL, v13, v14);
@@ -156,7 +156,7 @@ LABEL_112:
           SchedulerAssist[5] &= v54;
           if ( v33 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -186,14 +186,14 @@ LABEL_112:
     {
       goto LABEL_112;
     }
-    v23 = (unsigned int)v5[2];
+    v23 = v5[2];
     if ( (unsigned int)v23 >= *(_DWORD *)(v22 + 828) )
     {
-      PopFxBugCheck(0x611uLL, 0LL, *(_QWORD *)v5, (unsigned int)v5[2]);
+      PopFxBugCheck(0x611uLL, 0LL, *(_QWORD *)v5, v5[2]);
     }
     _mm_lfence();
     v24 = *(_QWORD *)(*(_QWORD *)(v22 + 832) + 8 * v23);
-    if ( (unsigned int)v5[3] >= *(_DWORD *)(v24 + 156) )
+    if ( v5[3] >= *(_DWORD *)(v24 + 156) )
     {
       PopFxBugCheck(0x616uLL, 0LL, *(_QWORD *)(*(_QWORD *)(v22 + 832) + 8 * v23), 0LL);
     }
@@ -211,7 +211,7 @@ LABEL_112:
     (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64))(v22 + 128))(
       *(_QWORD *)(v22 + 192),
       (unsigned int)v23,
-      (unsigned int)v5[3],
+      v5[3],
       1LL);
     v26 = _InterlockedExchangeAdd((volatile signed __int32 *)(v24 + 140), 0xFFFFFFFF);
     v27 = *(_QWORD *)(v22 + 48);
@@ -323,12 +323,12 @@ LABEL_16:
             v31[5] = a3;
             if ( v33 )
             {
-              KiRemoveSystemWorkPriorityKick(v30);
+              KiRemoveSystemWorkPriorityKick((__int64)v30);
             }
           }
         }
         __writecr8(v12);
-        v5 = (int *)(a2 + 2);
+        v5 = a2 + 2;
         goto LABEL_18;
       }
       v21 = PopFxDeliverDevicePowerRequired(v9, (__int64)a2);
@@ -396,7 +396,7 @@ LABEL_16:
         v47[5] &= v46;
         if ( v33 )
         {
-          KiRemoveSystemWorkPriorityKick(v45);
+          KiRemoveSystemWorkPriorityKick((__int64)v45);
         }
       }
     }
@@ -421,10 +421,10 @@ LABEL_16:
       v34 = *(_QWORD *)v5;
       if ( BugCheckParameter2 )
       {
-        v35 = (unsigned int)v5[2];
+        v35 = v5[2];
         if ( (unsigned int)v35 >= *(_DWORD *)(v34 + 828) )
         {
-          PopFxBugCheck(0x611uLL, BugCheckParameter2, *(_QWORD *)v5, (unsigned int)v5[2]);
+          PopFxBugCheck(0x611uLL, BugCheckParameter2, *(_QWORD *)v5, v5[2]);
         }
         _mm_lfence();
         v36 = *(_QWORD *)(*(_QWORD *)(v34 + 832) + 8 * v35);
@@ -450,7 +450,7 @@ LABEL_80:
     v40 = v5[2];
     if ( v40 >= *(_DWORD *)(v39 + 828) )
     {
-      PopFxBugCheck(0x611uLL, BugCheckParameter2, *(_QWORD *)v5, (unsigned int)v5[2]);
+      PopFxBugCheck(0x611uLL, BugCheckParameter2, *(_QWORD *)v5, v5[2]);
     }
     PopFxAddLogEntry(*(_QWORD *)(v39 + 48), v40, 18, 1LL);
     PopPepCompleteComponentIdleState(*(_QWORD *)(v39 + 56), v40);

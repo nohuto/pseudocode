@@ -33,7 +33,7 @@ __int64 __fastcall IPsecTransformClearTextPacket(
         int a12,
         __int64 a13)
 {
-  __int64 v14; // rbx
+  NET_BUFFER_LIST *v14; // rbx
   unsigned __int8 v15; // si
   __int128 v16; // xmm0
   __int128 v17; // xmm1
@@ -50,7 +50,7 @@ __int64 __fastcall IPsecTransformClearTextPacket(
   __int64 v28; // rax
   __int16 v30; // [rsp+58h] [rbp-B0h]
   _LOCK_STATE_EX v31; // [rsp+5Ch] [rbp-ACh] BYREF
-  __int64 v32; // [rsp+60h] [rbp-A8h] BYREF
+  NET_BUFFER_LIST *v32; // [rsp+60h] [rbp-A8h] BYREF
   volatile signed __int32 *v33; // [rsp+68h] [rbp-A0h] BYREF
   unsigned int *v34; // [rsp+70h] [rbp-98h]
   __int64 v35; // [rsp+78h] [rbp-90h]
@@ -114,7 +114,7 @@ __int64 __fastcall IPsecTransformClearTextPacket(
   {
     LODWORD(Entry[0]) |= 6u;
     Entry[11] = v20;
-    v22 = IpSecSetSecurityContext(a1, (__int64)Entry);
+    v22 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, (__int64)Entry);
     LODWORD(v21) = v22;
     if ( !v22 )
     {
@@ -132,7 +132,7 @@ __int64 __fastcall IPsecTransformClearTextPacket(
               (__int64)v34,
               a8 != 2 ? 0x29 : 0,
               v15,
-              &v32);
+              (__int64 *)&v32);
       if ( v25 )
       {
         inserted = WfpReportSysErrorAsNtStatus(v26, "WFP_ERROR_NONE", v25);
@@ -141,15 +141,15 @@ __int64 __fastcall IPsecTransformClearTextPacket(
       else
       {
         v14 = v32;
-        v28 = WfpNblInfoGet(v32);
+        v28 = WfpNblInfoGet((__int64)v32);
         if ( v28 )
         {
           *(_QWORD *)(v28 + 32) = v14;
           IpSecSetSecurityContext(v14, 0LL);
-          WfpNblInfoCleanup(v14, 0LL);
+          WfpNblInfoCleanup((__int64)v14, 0LL);
         }
-        *(_DWORD *)(v14 + 140) = 0;
-        inserted = IPsecInsertProcessedNblToPerSaPacketQueue(a8, (_QWORD *)v14, (__int64)v20, 0, 0LL, 0LL, v24);
+        v14->Status = 0;
+        inserted = IPsecInsertProcessedNblToPerSaPacketQueue(a8, v14, (__int64)v20, 0, 0LL, 0LL, v24);
       }
       LODWORD(v21) = inserted;
     }
@@ -160,11 +160,11 @@ __int64 __fastcall IPsecTransformClearTextPacket(
   }
   if ( v14 )
   {
-    NetioDereferenceNetBufferList(v14, 0LL);
+    NetioDereferenceNetBufferList((__int64)v14, 0LL);
   }
   else
   {
-    IpSecSetSecurityContext(a1, 0LL);
+    IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, 0LL);
     WfpNblInfoCleanup(a1, 0LL);
   }
   return (unsigned int)v21;

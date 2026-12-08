@@ -25,7 +25,7 @@ _QWORD *__fastcall MiRemoveUserPhysicalPagesView(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   ActiveProcessors = CurrentThread->ApcState.Process[2].ActiveProcessors;
-  MiLockAweVadsExclusive((__int64)CurrentThread);
+  MiLockAweVadsExclusive(CurrentThread);
   v5 = (_QWORD *)ActiveProcessors[4].StaticBitmap[5];
   v6 = *(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32);
   while ( v5 )
@@ -45,9 +45,9 @@ _QWORD *__fastcall MiRemoveUserPhysicalPagesView(__int64 a1)
     }
   }
   v8 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)&ActiveProcessors[4].StaticBitmap[8]);
-  RtlAvlRemoveNode(&ActiveProcessors[4].StaticBitmap[5], (__int64)v5);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&ActiveProcessors[4].StaticBitmap[5], (__int64)v5);
   MiReleaseSpinLockExclusive(&ActiveProcessors[4].StaticBitmap[8], v8);
-  MiUnlockAweVadsExclusive((__int64)CurrentThread);
+  MiUnlockAweVadsExclusive(CurrentThread);
   v5[2] = 0LL;
   return v5;
 }

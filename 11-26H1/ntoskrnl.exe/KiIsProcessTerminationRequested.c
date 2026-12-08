@@ -6,14 +6,14 @@
  *     <none>
  */
 
-char __fastcall KiIsProcessTerminationRequested(__int64 a1, _DWORD *a2)
+char __fastcall KiIsProcessTerminationRequested(struct _KTHREAD *a1, _DWORD *a2)
 {
   int v2; // eax
   unsigned int v3; // eax
   int v4; // ecx
   _DWORD v6[7]; // [rsp+0h] [rbp-1Ch]
 
-  v2 = *(_DWORD *)(a1 + 120);
+  v2 = *(&a1->MiscFlags + 1);
   v6[1] = -1073741523;
   v6[2] = -1073739996;
   v6[3] = -1073739995;

@@ -30,7 +30,7 @@ NTSTATUS __fastcall LdrpInitialize(__int64 a1, void *a2)
   struct _TEB *v3; // rsi
   NTSTATUS result; // eax
   _PEB *ProcessEnvironmentBlock; // r15
-  int v6; // edi
+  NTSTATUS v6; // edi
   NTSTATUS v7; // eax
   int v8; // eax
   unsigned __int64 MinimumStackCommit; // rcx
@@ -81,7 +81,7 @@ LABEL_5:
           }
           RtlReleaseSRWLockShared(&LdrpForkActiveLock);
         }
-        LdrpInitializeTeb((__int64)v3);
+        LdrpInitializeTeb(v3);
         if ( UseWOW64 )
         {
           g_LdrpWow64LdrpInitialize(a1);

@@ -8,7 +8,7 @@
  *     IsEqualGUID
  */
 
-__int64 __fastcall IsItemInNamespace(__int64 a1, _QWORD *a2)
+__int64 __fastcall IsItemInNamespace(struct IShellItem *a1, _QWORD *a2)
 {
   unsigned int v3; // ebx
   __int64 v5; // [rsp+20h] [rbp-38h] BYREF
@@ -16,7 +16,7 @@ __int64 __fastcall IsItemInNamespace(__int64 a1, _QWORD *a2)
   _QWORD v7[2]; // [rsp+30h] [rbp-28h] BYREF
 
   v3 = 0;
-  if ( (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 32LL))(a1, &v6) >= 0 )
+  if ( ((int (__fastcall *)(struct IShellItem *, __int64 *))a1->lpVtbl->GetParent)(a1, &v6) >= 0 )
   {
     if ( (**(int (__fastcall ***)(__int64, GUID *, __int64 *))v6)(v6, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, &v5) >= 0 )
     {

@@ -184,7 +184,7 @@ __int64 __fastcall NtfsShuffleFile(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 0x401u;
   CurrentStackLocation = v2->Tail.Overlay.CurrentStackLocation;
   FileObject = CurrentStackLocation->FileObject;
-  v124 = NtfsDecodeFileObject(a1, (__int64)FileObject, (__int64)&v99, &v100, (__int64)&v95, (__int64)&v105, 1);
+  v124 = NtfsDecodeFileObject(a1, FileObject, (__int64)&v99, &v100, (__int64)&v95, (__int64)&v105, 1);
   if ( v2->RequestorMode )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0

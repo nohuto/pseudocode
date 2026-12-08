@@ -8,5 +8,5 @@
 
 NTSTATUS PsInsertPermanentSiloContext(PESILO Silo, ULONG ContextSlot, PVOID SiloContext)
 {
-  return PsInsertPermanentSiloContextEx((__int64)Silo, ContextSlot, (__int64)SiloContext, 0);
+  return PsInsertPermanentSiloContextEx(Silo, ContextSlot, (__int64)SiloContext, 0);
 }

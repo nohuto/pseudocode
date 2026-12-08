@@ -16,7 +16,7 @@
 
 void __fastcall NvmeNamespaceStorMQFirmwareGetInfoIoctlCompletion(_SLIST_HEADER *a1, __int64 a2, __int64 a3)
 {
-  __int64 v4; // r15
+  _IRP *v4; // r15
   int v5; // edi
   __int64 v6; // rsi
   unsigned int v7; // edx
@@ -80,7 +80,7 @@ void __fastcall NvmeNamespaceStorMQFirmwareGetInfoIoctlCompletion(_SLIST_HEADER 
   unsigned int v66; // [rsp+A8h] [rbp-60h]
   GUID Guid; // [rsp+B0h] [rbp-58h] BYREF
 
-  v4 = a2;
+  v4 = (_IRP *)a2;
   v5 = 0;
   *(_WORD *)(*(_QWORD *)a2 + 4260LL) = *(_WORD *)(a3 + 14);
   v6 = *(_QWORD *)a2;
@@ -355,7 +355,7 @@ LABEL_26:
     v25 = *(_DWORD **)(v17 + 24);
     *(_DWORD *)(v17 + 48) = 0;
     v26 = *(unsigned int *)(v24 + 8);
-    v27 = *(_BYTE **)(*(_QWORD *)v4 + 4160LL);
+    v27 = *(_BYTE **)(*(_QWORD *)&v4->Type + 4160LL);
     memset_0(v25, 0, (unsigned int)v26);
     *((_BYTE *)v25 + 8) &= ~1u;
     *v25 = 56;
@@ -421,7 +421,7 @@ LABEL_26:
       *(_QWORD *)((char *)v25 + v18 + 40) = *(_QWORD *)&v27[8 * v35 + 8];
     }
     v19 = (unsigned int)v25[1];
-    v4 = a2;
+    v4 = (_IRP *)a2;
     if ( (unsigned int)v26 < (unsigned int)v19 )
     {
       v19 = (unsigned int)v26;
@@ -456,11 +456,11 @@ LABEL_26:
   *(_QWORD *)(v17 + 56) = v19;
   NvmeFreeDmaBuffer(
     (__int64)a1,
-    *(_DWORD *)(*(_QWORD *)v4 + 4248LL),
+    *(_DWORD *)(*(_QWORD *)&v4->Type + 4248LL),
     v18,
-    *(_QWORD *)(*(_QWORD *)v4 + 4160LL),
-    *(_QWORD *)(*(_QWORD *)v4 + 4168LL));
-  _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)v4 + 4256LL), 3u);
+    *(_QWORD *)(*(_QWORD *)&v4->Type + 4160LL),
+    *(_QWORD *)(*(_QWORD *)&v4->Type + 4168LL));
+  _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&v4->Type + 4256LL), 3u);
   NvmeControllerReclaimExtendedCommand(a1, v4);
   ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v16 + 120));
   v11 = StorEtwLoggingEnabled == 0;

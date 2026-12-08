@@ -24,7 +24,7 @@ void __fastcall xxxSendPosMessage(struct tagTHREADINFO **a1, unsigned int a2, st
   v8 = v7;
   if ( (*((_DWORD *)v7 + 344) & 0x40000) == 0 || v7 == a1[2] )
   {
-    xxxSendTransformableMessage((_DWORD)a1, a2, 0, (_DWORD)a3, 0);
+    xxxSendTransformableMessage(a1, a2, 0LL, (ULONG_PTR *)a3, 0);
 LABEL_3:
     a3->hwnd = hwnd;
     return;
@@ -47,7 +47,7 @@ LABEL_3:
   {
 LABEL_11:
     v10 = 0LL;
-    xxxSendTransformableMessageTimeout((struct tagWND *)a1, a2, 2, 100, (__int64)&v10, 1, 0);
+    xxxSendTransformableMessageTimeout(a1, a2, 0LL, (ULONG_PTR *)a3, 2u, 0x64u, (unsigned __int64 *)&v10, 1, 0);
     goto LABEL_3;
   }
 }

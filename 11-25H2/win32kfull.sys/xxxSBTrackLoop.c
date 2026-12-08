@@ -126,7 +126,7 @@ LABEL_22:
       v11(a1, 513LL, 0LL, a2, a3);
       while ( *(struct tagWND **)(*((_QWORD *)v12 + 59) + 128LL) == a1 )
       {
-        if ( !(unsigned int)xxxInternalGetMessage(&v44, 1, 1) )
+        if ( !(unsigned int)xxxInternalGetMessage(&v44, 0LL, 0, 0, 1, 1) )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -187,7 +187,7 @@ LABEL_22:
           }
           else
           {
-            xxxTranslateMessage((__int64)&v44, 0);
+            xxxTranslateMessage(&v44, 0);
             xxxDispatchMessage(&v44);
           }
         }

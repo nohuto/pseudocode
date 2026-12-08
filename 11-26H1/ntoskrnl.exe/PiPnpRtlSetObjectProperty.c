@@ -35,7 +35,7 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
         unsigned int a3,
         void *a4,
         __int64 a5,
-        _DWORD *Buf1,
+        const DEVPROPKEY *Buf1,
         int a7,
         const wchar_t *pszSrc,
         ULONG a9,
@@ -43,7 +43,7 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
 {
   int v10; // r15d
   unsigned int j; // edx
-  int v16; // ecx
+  unsigned int v16; // ecx
   __int64 v17; // r8
   bool v18; // zf
   int v19; // esi
@@ -51,11 +51,11 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
   int v21; // eax
   int v22; // ebx
   unsigned int v23; // r12d
-  int v24; // eax
-  int v26; // eax
+  unsigned int v24; // eax
+  unsigned int v26; // eax
   __int64 v27; // rcx
   unsigned int i; // edx
-  int v29; // ecx
+  unsigned int pid; // ecx
   __int64 *v30; // r8
   bool v31; // zf
   int v32; // eax
@@ -103,18 +103,18 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
       }
       for ( i = 0; ; ++i )
       {
-        v29 = Buf1[4];
+        pid = Buf1->pid;
         if ( i >= 5 )
         {
           break;
         }
         v30 = (__int64 *)PiPnpRtlContainerReadOnlyProps[i];
-        if ( v29 == *((_DWORD *)v30 + 4) )
+        if ( pid == *((_DWORD *)v30 + 4) )
         {
-          v33 = *(_QWORD *)Buf1 - *v30;
-          if ( *(_QWORD *)Buf1 == *v30 )
+          v33 = *(_QWORD *)&Buf1->fmtid.Data1 - *v30;
+          if ( *(_QWORD *)&Buf1->fmtid.Data1 == *v30 )
           {
-            v33 = *((_QWORD *)Buf1 + 1) - v30[1];
+            v33 = *(_QWORD *)Buf1->fmtid.Data4 - v30[1];
           }
           if ( !v33 )
           {
@@ -122,14 +122,14 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
           }
         }
       }
-      if ( v29 != 105 || memcmp(Buf1, &DEVPKEY_DeviceContainer_ConfigFlags, 0x10uLL) )
+      if ( pid != 105 || memcmp(Buf1, &DEVPKEY_DeviceContainer_ConfigFlags, 0x10uLL) )
       {
         goto LABEL_13;
       }
       v31 = a7 == 7;
       goto LABEL_47;
     }
-    if ( Buf1[4] != 256 )
+    if ( Buf1->pid != 256 )
     {
       goto LABEL_13;
     }
@@ -150,7 +150,7 @@ LABEL_13:
   }
   for ( j = 0; ; ++j )
   {
-    v16 = Buf1[4];
+    v16 = Buf1->pid;
     if ( j >= 0x11 )
     {
       break;
@@ -158,10 +158,10 @@ LABEL_13:
     v17 = *((_QWORD *)&PiPnpRtlDeviceReadOnlyProps + j);
     if ( v16 == *(_DWORD *)(v17 + 16) )
     {
-      v27 = *(_QWORD *)Buf1 - *(_QWORD *)v17;
-      if ( *(_QWORD *)Buf1 == *(_QWORD *)v17 )
+      v27 = *(_QWORD *)&Buf1->fmtid.Data1 - *(_QWORD *)v17;
+      if ( *(_QWORD *)&Buf1->fmtid.Data1 == *(_QWORD *)v17 )
       {
-        v27 = *((_QWORD *)Buf1 + 1) - *(_QWORD *)(v17 + 8);
+        v27 = *(_QWORD *)Buf1->fmtid.Data4 - *(_QWORD *)(v17 + 8);
       }
       if ( !v27 )
       {
@@ -235,7 +235,7 @@ LABEL_32:
   v19 = 0;
   v20 = 0;
 LABEL_26:
-  v26 = Buf1[4];
+  v26 = Buf1->pid;
   if ( v26 == 10 )
   {
     if ( !memcmp(Buf1, &DEVPKEY_Device_ClassGuid, 0x10uLL) )
@@ -308,13 +308,13 @@ LABEL_14:
   v23 = a3 - 1;
   if ( v23 )
   {
-    if ( v23 == 2 && v21 >= 0 && Buf1[4] == 9 && !memcmp(Buf1, &DEVPKEY_Device_PhysicalDeviceLocation, 0x10uLL) )
+    if ( v23 == 2 && v21 >= 0 && Buf1->pid == 9 && !memcmp(Buf1, &DEVPKEY_Device_PhysicalDeviceLocation, 0x10uLL) )
     {
       CmUpdateDevicePanelInterface(*(__int64 *)v44, a2, v43);
     }
     goto LABEL_22;
   }
-  v24 = Buf1[4];
+  v24 = Buf1->pid;
   if ( v24 == 12 )
   {
     if ( !memcmp(Buf1, &DEVPKEY_Device_ConfigFlags, 0x10uLL) && v20 && SeAuditingWithTokenForSubcategory(138, 0LL) )
@@ -346,7 +346,7 @@ LABEL_14:
       }
       v32 = 5;
     }
-    PiAuditDeviceOperation((__int64)&DestinationString, v32, v22 >= 0);
+    PiAuditDeviceOperation(&DestinationString, v32, v22 >= 0);
   }
 LABEL_22:
   if ( v37 )

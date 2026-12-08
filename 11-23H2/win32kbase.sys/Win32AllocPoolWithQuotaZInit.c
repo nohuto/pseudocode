@@ -18,13 +18,13 @@
 PVOID __fastcall Win32AllocPoolWithQuotaZInit(SIZE_T NumberOfBytes, ULONG a2)
 {
   NSInstrumentation::CLeakTrackingAllocator *v2; // rbx
-  SIZE_T v3; // rdi
+  unsigned __int64 v3; // rdi
   unsigned __int64 v4; // rsi
   int v5; // eax
   PVOID v6; // r14
   _QWORD *Pool2; // rax
   char v9; // bp
-  __int64 v10; // rdi
+  unsigned __int64 *v10; // rdi
   _QWORD v11[2]; // [rsp+20h] [rbp-D8h] BYREF
   __m128i BackTrace[10]; // [rsp+30h] [rbp-C8h] BYREF
   unsigned __int64 v13; // [rsp+100h] [rbp+8h] BYREF
@@ -81,32 +81,32 @@ PVOID __fastcall Win32AllocPoolWithQuotaZInit(SIZE_T NumberOfBytes, ULONG a2)
           v9 = 1;
           v16 = v3;
         }
-        v10 = (__int64)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_SESSION|POOL_FLAG_PAGED, v3, v4);
+        v10 = (unsigned __int64 *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_SESSION|POOL_FLAG_PAGED, v3, v4);
         if ( v10 )
         {
           _InterlockedIncrement64((volatile signed __int64 *)v2 + 16);
           NSInstrumentation::CBackTrace::CBackTrace((PVOID *)BackTrace);
-          if ( v9 && (unsigned __int64)(v10 & 0xFFF) + 16 < 0x1000 )
+          if ( v9 && (unsigned __int64)((unsigned __int16)v10 & 0xFFF) + 16 < 0x1000 )
           {
             if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                    (__int64)v2,
-                   (unsigned __int64 *)v10,
+                   v10,
                    v13,
                    BackTrace) )
             {
-              return (PVOID)(v10 + 16);
+              return v10 + 2;
             }
           }
           else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                       (__int64)v2,
-                      v10,
+                      (__int64)v10,
                       v13,
                       BackTrace) )
           {
-            return (PVOID)v10;
+            return v10;
           }
           _InterlockedIncrement64((volatile signed __int64 *)v2 + 17);
-          _lambda_fbf80a8de0504b0922e6810f5f982d9a_::_lambda_invoker_cdecl_<void *>((PVOID)v10);
+          _lambda_fbf80a8de0504b0922e6810f5f982d9a_::_lambda_invoker_cdecl_<void *>(v10);
         }
       }
       else

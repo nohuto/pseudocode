@@ -69,7 +69,7 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
         *(UNICODE_STRING *)Src = v25;
         if ( (v21 & 0x20) == 0 )
         {
-          LdrpGetBaseNameFromFullName((__int64)Src, (__int64)Src);
+          LdrpGetBaseNameFromFullName((UNICODE_STRING *)Src, (UNICODE_STRING *)Src);
         }
         *((_QWORD *)&v22 + 1) = *(_QWORD *)(a1 + 8);
         LODWORD(v22) = LdrpHashAsciizString(*((char **)&v22 + 1));

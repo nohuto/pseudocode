@@ -51,7 +51,7 @@ char *__fastcall RtlpAllocateHeap(
   _DWORD *v13; // r13
   __int64 v14; // r15
   unsigned __int64 v15; // rcx
-  int v16; // esi
+  unsigned int v16; // esi
   __int64 v17; // rsi
   unsigned __int16 v18; // cx
   int v19; // eax
@@ -104,7 +104,7 @@ char *__fastcall RtlpAllocateHeap(
   SIZE_T v66; // rax
   __int64 ExtraStuffPointer; // rdi
   unsigned __int64 v68; // r14
-  unsigned __int64 v69; // rdx
+  SIZE_T v69; // rdx
   __int64 *v70; // rcx
   __int16 LFHContext; // ax
   __int64 v72; // rcx
@@ -113,12 +113,12 @@ char *__fastcall RtlpAllocateHeap(
   unsigned __int64 v75; // rcx
   unsigned __int64 v76; // rdi
   void *v77; // r8
-  unsigned __int64 v78; // rdx
+  SIZE_T v78; // rdx
   __int64 v79; // rax
   __int64 v80; // rax
   SIZE_T v81; // rdi
   _BYTE *v82; // rcx
-  __int64 v84; // rax
+  SIZE_T v84; // rax
   unsigned __int64 v85; // r10
   char v86; // r11
   char v87; // [rsp+40h] [rbp-A8h]
@@ -132,7 +132,7 @@ char *__fastcall RtlpAllocateHeap(
   _DWORD *v95; // [rsp+70h] [rbp-78h]
   unsigned __int64 v96; // [rsp+78h] [rbp-70h]
   __int64 v97; // [rsp+80h] [rbp-68h]
-  unsigned __int64 v98; // [rsp+88h] [rbp-60h]
+  SIZE_T v98; // [rsp+88h] [rbp-60h]
   __int64 v99; // [rsp+90h] [rbp-58h]
   int v100; // [rsp+98h] [rbp-50h]
   __int64 v101; // [rsp+A0h] [rbp-48h]

@@ -37,8 +37,8 @@ __int64 __fastcall FsRtlpGrantAnyOplockFromExclusive(
   PVOID **v19; // rdx
   PVOID **v20; // rcx
   int v21; // eax
-  int v22; // ecx
-  int v23; // eax
+  unsigned int v22; // ecx
+  unsigned int v23; // eax
   unsigned int v24; // r14d
   struct _KTHREAD *CurrentThread; // rcx
   KIRQL v26; // al
@@ -48,7 +48,7 @@ __int64 __fastcall FsRtlpGrantAnyOplockFromExclusive(
   PVOID **v30; // [rsp+50h] [rbp-69h] BYREF
   PVOID *v31; // [rsp+58h] [rbp-61h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v32; // [rsp+60h] [rbp-59h] BYREF
-  __int64 *v33; // [rsp+80h] [rbp-39h]
+  PVOID ***v33; // [rsp+80h] [rbp-39h]
   int v34; // [rsp+88h] [rbp-31h]
   int v35; // [rsp+8Ch] [rbp-2Dh]
   PVOID **v36; // [rsp+90h] [rbp-29h]
@@ -95,7 +95,7 @@ __int64 __fastcall FsRtlpGrantAnyOplockFromExclusive(
       v20 = (*a7)[2];
       v35 = 0;
       v38 = 0;
-      v33 = (__int64 *)&v30;
+      v33 = &v30;
       v30 = v20;
       v31 = v28;
       v34 = 8;
@@ -146,7 +146,7 @@ LABEL_17:
           FsRtlpSyncWithAckTimeout(v12 + 23);
           FsRtlpOplockPerfSendData(v28 + 21);
         }
-        v24 = FsRtlpRequestShareableOplock(&v28, a3, a2, a4, a5, a6, 1, a10);
+        v24 = FsRtlpRequestShareableOplock(&v28, a3, (PIRP)a2, a4, a5, a6, 1, a10);
       }
       else
       {

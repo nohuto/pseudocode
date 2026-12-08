@@ -35,13 +35,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   winrt::Windows::Internal::Shell::implementation::AppBackupListener *v11; // rcx
   winrt::hstring *v12; // r14
   struct winrt::impl::hstring_header *v13; // rdx
-  __int64 v14; // rax
+  _DWORD *v14; // rax
   __int64 v15; // rcx
   volatile signed __int32 *v16; // [rsp+20h] [rbp-58h] BYREF
   __int64 v17; // [rsp+28h] [rbp-50h] BYREF
   struct winrt::impl::hstring_header *v18; // [rsp+30h] [rbp-48h] BYREF
-  _QWORD v19[8]; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v22; // [rsp+98h] [rbp+20h] BYREF
+  const WCHAR *v19[8]; // [rsp+38h] [rbp-40h] BYREF
+  struct IUnknown v22; // [rsp+98h] [rbp+20h] BYREF
 
   v3 = a3;
   v4 = a2;
@@ -70,7 +70,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v17);
     }
     v10 = (volatile signed __int32 **)winrt::impl::consume_Windows_ApplicationModel_IPackageId<winrt::Windows::ApplicationModel::IPackageId>::FamilyName(
-                                        &v22,
+                                        (__int64 *)&v22,
                                         &v18);
     if ( &v16 != v10 )
     {
@@ -81,12 +81,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       v16 = v8;
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v18);
-    if ( winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((__int64 *)v3)
+    if ( winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((RTL_SRWLOCK *)v3)
       && winrt::Windows::Internal::Shell::implementation::AppBackupListener::ShouldBackupPackage(
            v11,
            (struct winrt::Windows::ApplicationModel::PackageId *)&v22) )
     {
-      v19[1] = v19;
+      v19[1] = (const WCHAR *)v19;
       v12 = winrt::hstring::hstring((winrt::hstring *)v19, L"Update");
       v18 = winrt::impl::duplicate_hstring((winrt::impl *)v8, v13);
       winrt::Windows::Internal::Shell::implementation::AppBackupListener::HandlePackageEventHelper(
@@ -94,9 +94,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         (const struct winrt::hstring *)&v18,
         v12);
     }
-    if ( v22 )
+    if ( v22.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v22);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v22);
     }
   }
   catch ( ... )

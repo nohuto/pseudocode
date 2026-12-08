@@ -30,7 +30,7 @@ DWORD __fastcall CDefView::PrepareForContextMenu(__int64 a1, DWORD a2, POINT *a3
   int v17; // [rsp+60h] [rbp-9h]
   __int64 v18; // [rsp+70h] [rbp+7h] BYREF
   std::_Ref_count_base *v19; // [rsp+78h] [rbp+Fh]
-  __int128 v20; // [rsp+80h] [rbp+17h] BYREF
+  tagRECT v20; // [rsp+80h] [rbp+17h] BYREF
   tagRECT Rect; // [rsp+90h] [rbp+27h] BYREF
 
   *(_OWORD *)v14 = 0LL;
@@ -39,7 +39,7 @@ DWORD __fastcall CDefView::PrepareForContextMenu(__int64 a1, DWORD a2, POINT *a3
     (struct wil::details::IFailureCallback *)v15,
     v14);
   tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::~tip_test<PreviewPaneTip::_tip_PreviewPaneTest>((__int64)v14);
-  v6 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v14, &v18);
+  v6 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)v14, &v18);
   v7 = *v6;
   *v6 = *(_QWORD *)(a1 + 1088);
   v8 = *(_QWORD *)(a1 + 1096);

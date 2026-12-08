@@ -35,7 +35,7 @@ void __fastcall CcNotifyOfMappedWriteComplete(__int64 a1, signed __int64 a2, uns
   {
     v10 = (_QWORD *)(v8 + 1168);
   }
-  if ( v8 != *(_QWORD *)(MmGetControlAreaPartition(a1) + 8) )
+  if ( v8 != *(_QWORD *)(MmGetControlAreaPartition((PSECTION_OBJECT_POINTERS)a1) + 8) )
   {
     KeBugCheckEx(0x34u, 0x14B2uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }

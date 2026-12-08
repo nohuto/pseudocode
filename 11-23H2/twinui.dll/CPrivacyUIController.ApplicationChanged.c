@@ -30,11 +30,11 @@ __int64 __fastcall CPrivacyUIController::ApplicationChanged(__int64 a1, __int64 
   __int64 v18[2]; // [rsp+60h] [rbp-10h] BYREF
   int v19; // [rsp+A0h] [rbp+30h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Cu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Cu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
   }
   if ( ((a3 - 6) & 0xFFFFFFF7) != 0 )
   {
@@ -56,12 +56,12 @@ __int64 __fastcall CPrivacyUIController::ApplicationChanged(__int64 a1, __int64 
       {
         v8 = 500;
       }
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         WPP_SF_dS(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x2Du,
           &WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
           v8,

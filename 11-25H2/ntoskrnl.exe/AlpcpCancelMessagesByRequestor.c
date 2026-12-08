@@ -28,12 +28,12 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
   ULONG_PTR v13; // rdi
   ULONG_PTR v14; // r13
   __int64 v15; // r9
-  volatile signed __int64 *v16; // rsi
+  unsigned __int64 *v16; // rsi
   unsigned __int64 *v17; // rsi
   __int64 *v18; // rax
   __int64 *v19; // r15
   ULONG_PTR *i; // rax
-  volatile signed __int64 *v21; // rsi
+  unsigned __int64 *v21; // rsi
   int v22; // esi
   unsigned __int64 *v23; // rdi
   __int64 *v24; // rax
@@ -45,7 +45,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
   __int64 v30; // rcx
   int v31; // r14d
   int v32; // r14d
-  volatile signed __int64 *v33; // rdi
+  unsigned __int64 *v33; // rdi
   int v36; // [rsp+88h] [rbp+20h]
 
   v36 = 0;
@@ -86,19 +86,19 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
         {
           if ( a4 == 1 || a4 == 2 )
           {
-            v16 = (volatile signed __int64 *)(a2 + 17);
+            v16 = a2 + 17;
           }
           else if ( a4 == 3 )
           {
-            v16 = (volatile signed __int64 *)(a2 + 22);
+            v16 = a2 + 22;
           }
           else
           {
-            v16 = (volatile signed __int64 *)(a2 + 25);
+            v16 = a2 + 25;
           }
-          if ( (_InterlockedExchangeAdd64(v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock(v16);
+            ExfTryToWakePushLock((volatile signed __int64 *)v16);
           }
           KeAbPostRelease((ULONG_PTR)v16);
           v36 = 1;
@@ -140,19 +140,19 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
           --*(_WORD *)(v13 - 30);
           if ( a4 == 1 || a4 == 2 )
           {
-            v21 = (volatile signed __int64 *)(a2 + 17);
+            v21 = a2 + 17;
           }
           else if ( a4 == 3 )
           {
-            v21 = (volatile signed __int64 *)(a2 + 22);
+            v21 = a2 + 22;
           }
           else
           {
-            v21 = (volatile signed __int64 *)(a2 + 25);
+            v21 = a2 + 25;
           }
-          if ( (_InterlockedExchangeAdd64(v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock(v21);
+            ExfTryToWakePushLock((volatile signed __int64 *)v21);
           }
           KeAbPostRelease((ULONG_PTR)v21);
           AlpcpUnlockMessage(v13);
@@ -265,20 +265,20 @@ LABEL_78:
   {
     if ( v32 == 1 )
     {
-      v33 = (volatile signed __int64 *)(a2 + 22);
+      v33 = a2 + 22;
     }
     else
     {
-      v33 = (volatile signed __int64 *)(a2 + 25);
+      v33 = a2 + 25;
     }
   }
   else
   {
-    v33 = (volatile signed __int64 *)(a2 + 17);
+    v33 = a2 + 17;
   }
-  if ( (_InterlockedExchangeAdd64(v33, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v33, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock(v33);
+    ExfTryToWakePushLock((volatile signed __int64 *)v33);
   }
   KeAbPostRelease((ULONG_PTR)v33);
   return v9;

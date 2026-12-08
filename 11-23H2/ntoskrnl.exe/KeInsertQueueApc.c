@@ -44,7 +44,7 @@ __int64 __fastcall KeInsertQueueApc(__int64 a1, __int64 a2, __int64 a3, int a4)
   struct _KTHREAD *CurrentThread; // rdx
   bool v14; // al
   char v15; // r14
-  char CurrentIrql; // si
+  unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // rbp
   unsigned __int8 v18; // bl
   _DWORD *SchedulerAssist; // r8
@@ -70,7 +70,8 @@ __int64 __fastcall KeInsertQueueApc(__int64 a1, __int64 a2, __int64 a3, int a4)
   v23 = *(_QWORD *)(a1 + 56);
   v24 = *(_QWORD *)(a1 + 48);
   v25 = v10 != 0;
-  if ( *(__int64 (__fastcall **)(int, int, int, int, __int64))(a1 + 32) != KeSpecialUserApcKernelRoutine || v10 )
+  if ( *(__int64 (__fastcall **)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))(a1 + 32) != KeSpecialUserApcKernelRoutine
+    || v10 )
   {
     v11 = *(_QWORD *)(a1 + 8);
     v12 = 0;
@@ -100,7 +101,7 @@ LABEL_9:
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)CurrentIrql <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
@@ -133,11 +134,11 @@ LABEL_9:
     *(_QWORD *)(a1 + 64) = a2;
     *(_QWORD *)(a1 + 72) = a3;
     KiInsertQueueApc(a1);
-    KiSignalThreadForApc((__int64)CurrentPrcb, a1, CurrentIrql);
+    KiSignalThreadForApc(CurrentPrcb, a1, CurrentIrql);
     v18 = 1;
   }
   *(_QWORD *)(v11 + 64) = 0LL;
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, a4, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, a4, CurrentIrql);
   if ( v15 )
   {
     if ( v18 )

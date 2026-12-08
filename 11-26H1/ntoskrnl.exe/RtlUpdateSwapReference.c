@@ -34,13 +34,13 @@ void *__fastcall RtlUpdateSwapReference(__int64 a1, char a2)
     *(_QWORD *)&v11.Count = 2097153LL;
     memset_0(&v11.8, 0, sizeof(v11.8));
     PoCopyDeepIdleMask(&v11.Count);
-    RtlSubtractAffinityEx(&KeActiveProcessors, &v11, (__int64)&v11);
+    RtlSubtractAffinityEx(&KeActiveProcessors, &v11, &v11);
     KeRemoveProcessorAffinityEx(&v11.Count, KeGetPcr()->Prcb.Number);
     for ( i = 0; i < v11.Count; ++i )
     {
       if ( v11.Bitmap[i] )
       {
-        KeGenericProcessorCallback((__int64 *)&v11, (__int64)xHalTimerWatchdogStop, 0LL, 0);
+        KeGenericProcessorCallback(&v11, (__int64)xHalTimerWatchdogStop, 0LL, 0);
         break;
       }
     }

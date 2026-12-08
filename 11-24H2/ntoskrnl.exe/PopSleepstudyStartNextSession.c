@@ -119,7 +119,7 @@ LABEL_6:
   PopReleasePolicyLock();
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopCB);
   v3 = xmmword_140F0C560;
-  PopReleaseRwLock((signed __int64 *)&PopCB);
+  PopReleaseRwLock((UNICODE_STRING *)&PopCB);
   v4 = v3 >> 4;
   v5 = v3;
   v6 = v3 >> 5;
@@ -312,5 +312,5 @@ LABEL_39:
   {
     guard_dispatch_icall_no_overrides(*(unsigned int *)v19);
   }
-  return PopReleaseRwLock(&PopSleepstudySessionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSleepstudySessionLock);
 }

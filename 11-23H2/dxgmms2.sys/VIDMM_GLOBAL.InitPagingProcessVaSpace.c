@@ -80,12 +80,12 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
   __int64 v48; // r8
   VIDMM_MAPPED_VA_RANGE *v49; // [rsp+80h] [rbp-80h]
   unsigned __int64 v50; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v51; // [rsp+90h] [rbp-70h] BYREF
+  DXGK_MULTIPLANE_OVERLAY_PLANE3 *v51; // [rsp+90h] [rbp-70h] BYREF
   unsigned __int64 v52; // [rsp+98h] [rbp-68h]
-  __int64 v53; // [rsp+A0h] [rbp-60h] BYREF
+  DXGK_MULTIPLANE_OVERLAY_PLANE3 *v53; // [rsp+A0h] [rbp-60h] BYREF
   __int128 v54; // [rsp+A8h] [rbp-58h] BYREF
   _OWORD v55[10]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v56; // [rsp+170h] [rbp+70h] BYREF
+  DXGK_MULTIPLANE_OVERLAY_PLANE3 *v56; // [rsp+170h] [rbp+70h] BYREF
   unsigned int v57; // [rsp+178h] [rbp+78h] BYREF
   char v58; // [rsp+180h] [rbp+80h]
   CVirtualAddressAllocator *v59; // [rsp+188h] [rbp+88h] BYREF
@@ -273,12 +273,12 @@ LABEL_41:
       v49 = (VIDMM_MAPPED_VA_RANGE *)v32;
       v51 = 0LL;
       HwQueue = CVirtualAddressAllocator::CommitVirtualAddressRange(
-                  v9,
+                  (__int64)v9,
                   v32,
-                  (unsigned int)v3,
-                  0xFFFFFFFFLL,
+                  v3,
+                  -1,
                   0LL,
-                  &xmmword_1C004F0D8,
+                  (struct _DXGK_ADL *)&xmmword_1C004F0D8,
                   0,
                   &v51,
                   0LL);
@@ -302,12 +302,12 @@ LABEL_94:
         *((_QWORD *)v49 + 13) = *((_QWORD *)this + 5121);
         v9 = v59;
         HwQueue = CVirtualAddressAllocator::CommitVirtualAddressRange(
-                    v59,
-                    v49,
-                    (unsigned int)v3,
-                    4294967293LL,
+                    (__int64)v59,
+                    (__int64)v49,
+                    v3,
+                    -3,
                     0LL,
-                    &xmmword_1C004F0D8,
+                    (struct _DXGK_ADL *)&xmmword_1C004F0D8,
                     0,
                     &v56,
                     0LL);
@@ -345,7 +345,7 @@ LABEL_94:
       }
       v39 = 0LL;
 LABEL_69:
-      v56 = *(_QWORD *)(v39 + 64);
+      v56 = *(DXGK_MULTIPLANE_OVERLAY_PLANE3 **)(v39 + 64);
       if ( (unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() && !v56 )
       {
         v44 = v59;
@@ -378,7 +378,7 @@ LABEL_69:
           }
           *(_QWORD *)(v39 + 96) = *(_QWORD *)(v40 + 96);
         }
-        v41 = *(_QWORD *)(v56 + 128);
+        v41 = *(_QWORD *)&v56->PlaneAttributes.DirtyRectCnt;
         v54 = 0LL;
         LogicalAddress = SysMmGetLogicalAddress(*(void *const *)(*(_QWORD *)(v39 + 56) + 544LL));
         FullMDL = VidMmGetFullMDL(*(struct _VIDMM_GLOBAL_ALLOC **)(v39 + 56), 0LL);
@@ -386,12 +386,12 @@ LABEL_69:
         v44 = v59;
         v53 = 0LL;
         HwQueue = CVirtualAddressAllocator::CommitVirtualAddressRange(
-                    v59,
+                    (__int64)v59,
                     v41 - 24,
-                    (unsigned int)v3,
+                    v3,
+                    0,
                     0LL,
-                    0LL,
-                    &v54,
+                    (struct _DXGK_ADL *)&v54,
                     0,
                     &v53,
                     0LL);
@@ -429,7 +429,7 @@ LABEL_69:
                   this,
                   *((struct VIDMM_DEVICE **)this + 5049),
                   0LL,
-                  (struct VIDMM_MONITORED_FENCE_STORAGE *)(*((_QWORD *)this + v5 + 749) + 56LL),
+                  (VIDMM_FENCE_STORAGE_PAGE **)(*((_QWORD *)this + v5 + 749) + 56LL),
                   (unsigned __int64 *)this + v5 + 813,
                   1 << v3,
                   1);
@@ -459,7 +459,7 @@ LABEL_89:
         VidSchSetPagingNodePageDirectory(
           *(_QWORD **)(*((_QWORD *)this + 2) + 744LL),
           v3,
-          v56,
+          (unsigned int)v56,
           v57,
           (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v59);
       }

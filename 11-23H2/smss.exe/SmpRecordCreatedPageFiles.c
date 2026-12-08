@@ -6,7 +6,7 @@
  *     SmpBuildFilesStringFromList
  */
 
-__int64 __fastcall SmpRecordCreatedPageFiles(char a1, __int64 a2)
+__int64 __fastcall SmpRecordCreatedPageFiles(char a1, _UNICODE_STRING *a2)
 {
   char v4; // di
   __int64 result; // rax
@@ -27,8 +27,7 @@ __int64 __fastcall SmpRecordCreatedPageFiles(char a1, __int64 a2)
   {
     if ( a2 )
     {
-      if ( *(_WORD *)a2 != Data.Length
-        || (v6 = RtlCompareMemory(*(const void **)(a2 + 8), Data.Buffer, Data.Length), Data.Length != v6) )
+      if ( a2->Length != Data.Length || (v6 = RtlCompareMemory(a2->Buffer, Data.Buffer, Data.Length), Data.Length != v6) )
       {
         v4 = 1;
       }

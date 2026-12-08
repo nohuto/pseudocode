@@ -17,12 +17,12 @@ _QWORD *__fastcall CreativeFramework::Actions::GetStartGridCollection(_QWORD *a1
   __int64 v2; // rbx
   __int64 (__fastcall *v3)(__int64, __int64, _QWORD *); // rdi
   int v4; // eax
-  __int64 v6[2]; // [rsp+28h] [rbp-40h] BYREF
+  _QWORD v6[2]; // [rsp+28h] [rbp-40h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+38h] [rbp-30h] BYREF
   __int64 v8; // [rsp+50h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  v6[1] = (__int64)a1;
+  v6[1] = a1;
   wil::ActivateInstance<WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollectionManager>(v6);
   *a1 = 0LL;
   v2 = v6[0];
@@ -39,6 +39,6 @@ _QWORD *__fastcall CreativeFramework::Actions::GetStartGridCollection(_QWORD *a1
       (const char *)(unsigned int)v4,
       1);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v6);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v6);
   return a1;
 }

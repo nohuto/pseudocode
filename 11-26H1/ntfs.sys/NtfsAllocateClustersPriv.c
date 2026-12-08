@@ -54,12 +54,12 @@ __int64 __fastcall NtfsAllocateClustersPriv(
         LONGLONG *a11)
 {
   unsigned __int64 v11; // r15
-  __int64 v12; // r13
+  _QWORD *v12; // r13
   _WORD *v13; // r14
   signed __int64 v14; // rsi
   _DWORD *v15; // rdx
   LONGLONG *v16; // rdi
-  LONGLONG v17; // rbx
+  __int64 v17; // rbx
   LONGLONG v18; // rdx
   __int64 FreeBitmapRun; // r9
   bool v20; // al
@@ -114,12 +114,12 @@ __int64 __fastcall NtfsAllocateClustersPriv(
   unsigned __int8 v69; // di
   LONGLONG v70; // rcx
   bool v71; // cc
-  LONGLONG v72; // rax
+  __int64 v72; // rax
   LONGLONG v73; // rcx
   __int64 v74; // r14
-  LONGLONG v75; // rdi
+  __int64 v75; // rdi
   LONGLONG v76; // rsi
-  LONGLONG v77; // rax
+  __int64 v77; // rax
   BOOLEAN v78; // al
   char v79; // dl
   int v80; // eax
@@ -289,7 +289,7 @@ __int64 __fastcall NtfsAllocateClustersPriv(
   __int64 v245; // [rsp+1B0h] [rbp-148h]
   _QWORD *v246; // [rsp+1B8h] [rbp-140h]
   LONGLONG SectorCountFromLbn; // [rsp+1C0h] [rbp-138h] BYREF
-  LONGLONG v248; // [rsp+1C8h] [rbp-130h]
+  __int64 v248; // [rsp+1C8h] [rbp-130h]
   LONGLONG v249; // [rsp+1D0h] [rbp-128h]
   LONGLONG v250; // [rsp+1D8h] [rbp-120h]
   __int64 v251; // [rsp+1E0h] [rbp-118h]
@@ -314,14 +314,14 @@ __int64 __fastcall NtfsAllocateClustersPriv(
   __int64 v270; // [rsp+278h] [rbp-80h] BYREF
   LARGE_INTEGER v271; // [rsp+280h] [rbp-78h]
   LONGLONG v272; // [rsp+288h] [rbp-70h]
-  LONGLONG v273; // [rsp+290h] [rbp-68h]
+  __int64 v273; // [rsp+290h] [rbp-68h]
   LONGLONG v274; // [rsp+298h] [rbp-60h]
   __int64 v275; // [rsp+2A0h] [rbp-58h]
   __int64 v276; // [rsp+2A8h] [rbp-50h]
   LONGLONG v277; // [rsp+2B0h] [rbp-48h]
 
   v11 = a3;
-  v12 = (__int64)a2;
+  v12 = a2;
   v13 = (_WORD *)a1;
   Lbn = a4;
   v234 = 0LL;
@@ -360,7 +360,7 @@ __int64 __fastcall NtfsAllocateClustersPriv(
     McTemplateU0ppppiiqiqq_EtwWriteTransfer(a5, &bitmpsup_c1604, a1, v12, a3);
     v15 = v13 + 8;
   }
-  if ( *(_QWORD *)(v11 + 184) == *(_QWORD *)(*(_QWORD *)(v12 + 48) + 184LL)
+  if ( *(_QWORD *)(v11 + 184) == *(_QWORD *)(v12[6] + 184LL)
     && *(_DWORD *)(v11 + 256) == 32
     && (!v13 || (*v15 & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 2) != 0 )
@@ -368,10 +368,10 @@ __int64 __fastcall NtfsAllocateClustersPriv(
     SectorCountFromStartingLbn = (PLONGLONG)(v11 + 400);
     McTemplateU0ppppiiqiqq_EtwWriteTransfer(a8, &bitmpsup_c1622, v13, v12, v11);
   }
-  NtfsAcquireExclusiveScbEx(v13, *(_QWORD *)(v12 + 72), 0);
-  if ( (*(_DWORD *)(v12 + 4) & 0x80u) != 0 )
+  NtfsAcquireExclusiveScbEx(v13, v12[9], 0);
+  if ( (*((_DWORD *)v12 + 1) & 0x80u) != 0 )
   {
-    NtfsScanEntireBitmap((__int64 **)v13, v12, 10, 2);
+    NtfsScanEntireBitmap((__int64 **)v13, (__int64)v12, 10, 2);
   }
   if ( !v16 )
   {
@@ -406,8 +406,8 @@ __int64 __fastcall NtfsAllocateClustersPriv(
         v13 = (_WORD *)a1;
         v40 = 0;
 LABEL_165:
-        NtfsCheckForAvailableSpace((__int64)v13, v12, v11, v17, 1);
-        if ( *(_QWORD *)(v12 + 304) < v17 + *(_QWORD *)(v12 + 312) )
+        NtfsCheckForAvailableSpace((__int64)v13, (__int64)v12, v11, v17, 1);
+        if ( v12[38] < v17 + v12[39] )
         {
           *((_DWORD *)v13 + 98) = 5;
           if ( NtfsStatusDebugFlags )
@@ -417,10 +417,10 @@ LABEL_165:
           NtfsRaiseStatusInternal((__int64)v13, -1073741432, 0, 0, 263904LL);
         }
         v41 = Lbn;
-        if ( v11 == *(_QWORD *)(v12 + 48) )
+        if ( v11 == v12[6] )
         {
           v164 = (unsigned __int8)v213;
-          if ( Lbn << *(_BYTE *)(v12 + 488) == *(_QWORD *)(v11 + 24) )
+          if ( Lbn << *((_BYTE *)v12 + 488) == *(_QWORD *)(v11 + 24) )
           {
             v164 = 1;
           }
@@ -601,11 +601,11 @@ LABEL_55:
             }
           }
           v257 = v39;
-          v46 = *(_QWORD *)(v12 + 536);
+          v46 = v12[67];
           v235 = v46;
           if ( v46 == v39 )
           {
-            v46 = *(_QWORD *)(v12 + 528);
+            v46 = v12[66];
             v235 = v46;
           }
           v274 = v46;
@@ -709,7 +709,7 @@ LABEL_163:
   v192 = *v16;
   Lbn = 0LL;
   SectorCountFromLbn = 0LL;
-  v20 = FsRtlLookupBaseMcbEntry((PBASE_MCB)(v12 + 1864), v192, &Lbn, &SectorCountFromLbn, 0LL, 0LL, 0LL)
+  v20 = FsRtlLookupBaseMcbEntry((PBASE_MCB)(v12 + 233), v192, &Lbn, &SectorCountFromLbn, 0LL, 0LL, 0LL)
      && (Lbn != -1 || SectorCountFromLbn < v17);
   v189 = v20;
   v224 = v20;
@@ -723,7 +723,7 @@ LABEL_163:
       }
       NtfsRaiseStatusInternal((__int64)v13, -1073741791, 0, 0, 263850LL);
     }
-    IsClearOrSet = NtfsRunIsClearOrSet((__int64)v13, v12, v192, v17, 0, 0LL);
+    IsClearOrSet = NtfsRunIsClearOrSet((__int64)v13, (__int64)v12, v192, v17, 0, 0LL);
     v167 = IsClearOrSet;
     if ( IsClearOrSet < 0 )
     {
@@ -755,7 +755,7 @@ LABEL_163:
   v188 = 0;
 LABEL_13:
   v23 = SectorCount + v192;
-  if ( SectorCount + v192 > *(_QWORD *)(v12 + 5368) )
+  if ( SectorCount + v192 > v12[671] )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -763,7 +763,7 @@ LABEL_13:
     }
     NtfsRaiseStatusInternal((__int64)v13, -1073741791, 0, 0, 264639LL);
   }
-  if ( *(_QWORD *)(v12 + 8144) )
+  if ( v12[1018] )
   {
     v159 = NtfsSetTPMap((__int64)v13, v192, SectorCount, 0);
     v160 = v159;
@@ -790,10 +790,10 @@ LABEL_13:
   {
     if ( !a8 || v189 )
     {
-      NtfsAllocateBitmapRun(v13, v12, v192, SectorCount, v22 != 0);
+      NtfsAllocateBitmapRun(v13, (__int64)v12, v192, SectorCount, v22 != 0);
       if ( v14 == -1 )
       {
-        *(_QWORD *)(v12 + 4960) = v192;
+        v12[620] = v192;
       }
     }
     if ( a10 || (*(_DWORD *)(v11 + 200) & 0x6000000) != 0 && (*((_DWORD *)v13 + 4) & 0x80000000) != 0 )
@@ -808,7 +808,7 @@ LABEL_13:
     {
       NtfsAdjustFcbAllocatedClusterCount((__int64)v13, *(_QWORD *)(v11 + 184), SectorCount);
       v63 = SectorCount;
-      v64 = SectorCount << *(_BYTE *)(v12 + 488);
+      v64 = SectorCount << *((_BYTE *)v12 + 488);
       v65 = v64 + *(_QWORD *)(v11 + 472);
       *(_QWORD *)(v11 + 472) = v65;
       if ( (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 4) != 0 )
@@ -832,14 +832,14 @@ LABEL_13:
         NtfsFreeReservedClusters(
           (__int64)v13,
           v11,
-          v66 << *(_DWORD *)(v12 + 488),
-          (_DWORD)SectorCount << *(_DWORD *)(v12 + 488),
+          v66 << *((_DWORD *)v12 + 122),
+          (_DWORD)SectorCount << *((_DWORD *)v12 + 122),
           0);
       }
     }
-    if ( v11 == *(_QWORD *)(v12 + 72) )
+    if ( v11 == v12[9] )
     {
-      v145 = *(_BYTE *)(v12 + 488);
+      v145 = *((_BYTE *)v12 + 488);
       v146 = SectorCount << v145;
       v259 = SectorCount << v145;
       v147.QuadPart = v66 << v145;
@@ -857,7 +857,7 @@ LABEL_13:
         {
           v149 = 0x1000000;
         }
-        NtfsWriteBytes(a1, v12, a3, v147, 0LL, v149, ((unsigned int)dword_1400998B8 >> 19) & 4);
+        NtfsWriteBytes(a1, (__int64)v12, a3, v147, 0LL, v149, ((unsigned int)dword_1400998B8 >> 19) & 4);
         v151 = v148;
         if ( v150 <= 0x1000000 )
         {
@@ -871,9 +871,9 @@ LABEL_13:
       }
       v11 = a3;
     }
-    v67 = *(_LARGE_MCB **)(v12 + 48);
+    v67 = (_LARGE_MCB *)v12[6];
     if ( (USHORT *)(v11 + 400) == &v67[12].BaseMcb.PoolType
-      || (v67 = *(_LARGE_MCB **)(v12 + 208), (USHORT *)(v11 + 400) == &v67[12].BaseMcb.PoolType) )
+      || (v67 = (_LARGE_MCB *)v12[26], (USHORT *)(v11 + 400) == &v67[12].BaseMcb.PoolType) )
     {
       FsRtlAddLargeMcbEntry(v67 + 20, Vbn, v192, SectorCount);
     }
@@ -956,15 +956,15 @@ LABEL_70:
     v188 = 1;
     if ( !v185 )
     {
-      ++*(_DWORD *)(*(_QWORD *)(v12 + 808) + 448LL);
+      ++*(_DWORD *)(v12[101] + 448LL);
       i = v191;
-      *(_QWORD *)(*(_QWORD *)(v12 + 808) + 472LL) += v191;
+      *(_QWORD *)(v12[101] + 472LL) += v191;
       if ( v54 != -1 )
       {
-        ++*(_DWORD *)(*(_QWORD *)(v12 + 808) + 456LL);
+        ++*(_DWORD *)(v12[101] + 456LL);
       }
     }
-    ++*(_DWORD *)(*(_QWORD *)(v12 + 808) + 452LL);
+    ++*(_DWORD *)(v12[101] + 452LL);
     LOBYTE(v13) = 0;
     LODWORD(v206) = (_DWORD)v13;
     v183 = 0;
@@ -1211,7 +1211,7 @@ LABEL_96:
       v155 = TPMappedRange;
       if ( TPMappedRange < SectorCount )
       {
-        NtfsRemoveCachedRun(a1, v12, TPMappedRange + v192, SectorCount - TPMappedRange);
+        NtfsRemoveCachedRun(a1, (__int64)v12, TPMappedRange + v192, SectorCount - TPMappedRange);
         SectorCount = v155;
       }
       v54 = v204;
@@ -1224,7 +1224,7 @@ LABEL_96:
       FreeBitmapRun = Vbn;
       goto LABEL_97;
     }
-    ++*(_DWORD *)(*(_QWORD *)(v12 + 808) + 460LL);
+    ++*(_DWORD *)(v12[101] + 460LL);
     i = SectorCount;
     v117 = v191 < SectorCount;
     if ( v191 <= SectorCount )
@@ -1244,10 +1244,10 @@ LABEL_298:
         i = v199;
       }
     }
-    *(_QWORD *)(*(_QWORD *)(v12 + 808) + 480LL) += i;
+    *(_QWORD *)(v12[101] + 480LL) += i;
     v11 = a3;
     if ( *(_DWORD *)(a3 + 256) == 160
-      && (i = SectorCount * *(unsigned int *)(v12 + 356), i < *(unsigned int *)(a3 + 736)) )
+      && (i = SectorCount * *((unsigned int *)v12 + 89), i < *(unsigned int *)(a3 + 736)) )
     {
       LOBYTE(v13) = v206;
       v53 = v180;
@@ -1506,7 +1506,7 @@ LABEL_533:
 LABEL_536:
         if ( !(_BYTE)v58 )
         {
-          v12 = (__int64)a2;
+          v12 = a2;
           v11 = a3;
           LOBYTE(v13) = v206;
           goto LABEL_99;
@@ -1537,7 +1537,7 @@ LABEL_199:
             }
           }
         }
-        v12 = (__int64)a2;
+        v12 = a2;
         v100 = a2[187];
         i = v192;
         if ( v192 < v100 && (v101 = a2[186], i = SectorCount + v192, SectorCount + v192 > v101) )
@@ -1658,7 +1658,7 @@ LABEL_199:
       {
         if ( !v90 )
         {
-          v12 = (__int64)a2;
+          v12 = a2;
           goto LABEL_100;
         }
         v92 = FreeBitmapRun - v163;
@@ -1696,7 +1696,7 @@ LABEL_101:
     }
     if ( (_BYTE)v13 )
     {
-      ++*(_DWORD *)(*(_QWORD *)(v12 + 808) + 464LL);
+      ++*(_DWORD *)(v12[101] + 464LL);
       v70 = SectorCount;
       v71 = v59 < SectorCount;
       if ( v59 > SectorCount )
@@ -1704,7 +1704,7 @@ LABEL_101:
         if ( SectorCount < v58 )
         {
 LABEL_141:
-          *(_QWORD *)(*(_QWORD *)(v12 + 808) + 488LL) += v70;
+          *(_QWORD *)(v12[101] + 488LL) += v70;
           v13 = (_WORD *)a1;
           v22 = v188;
           v14 = v204;
@@ -1746,14 +1746,14 @@ LABEL_129:
     v131 = v204;
     if ( v204 == -1 )
     {
-      v131 = *(_QWORD *)(v12 + 4960);
+      v131 = v12[620];
       v204 = v131;
       v223 = v131;
-      if ( v131 >= *(_QWORD *)(v12 + 1488) )
+      if ( v131 >= v12[186] )
       {
-        if ( v131 < *(_QWORD *)(v12 + 1496) )
+        if ( v131 < v12[187] )
         {
-          v131 = *(_QWORD *)(v12 + 1496);
+          v131 = v12[187];
         }
         v204 = v131;
         v223 = v131;
@@ -1809,7 +1809,7 @@ LABEL_129:
       v233 = v60;
     }
     v13 = (_WORD *)a1;
-    FreeBitmapRun = NtfsFindFreeBitmapRun(a1, v12, v186, v199, v14, v60, &v192, &SectorCount);
+    FreeBitmapRun = NtfsFindFreeBitmapRun(a1, (__int64)v12, v186, v199, v14, v60, &v192, &SectorCount);
     v135 = v239;
     if ( !v239 )
     {
@@ -1819,7 +1819,7 @@ LABEL_129:
     v277 = v135;
     v198 = 1;
     v227 = 1;
-    ++*(_DWORD *)(*(_QWORD *)(v12 + 808) + 468LL);
+    ++*(_DWORD *)(v12[101] + 468LL);
     v136 = SectorCount;
     v51 = v191;
     v137 = v199;
@@ -1841,12 +1841,12 @@ LABEL_129:
       v136 = v199;
     }
 LABEL_389:
-    *(_QWORD *)(*(_QWORD *)(v12 + 808) + 496LL) += v136;
+    *(_QWORD *)(v12[101] + 496LL) += v136;
     if ( !SectorCount )
     {
       if ( (_WORD)v221 != 1 || !v235 )
       {
-        NtfsAllocateDiskFullContext(a1, v137 << *(_BYTE *)(v12 + 488), 0x26C000408FCLL);
+        NtfsAllocateDiskFullContext(a1, v137 << *((_BYTE *)v12 + 488), 0x26C000408FCLL);
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC000007F, 0x408FDu);
@@ -1896,16 +1896,16 @@ LABEL_389:
         v270 = 0LL;
         v241 = 8;
         v144 = 8;
-        if ( *(_QWORD *)(v12 + 304) < *(__int64 *)(v12 + 296) >> 4 )
+        if ( v12[38] < (__int64)v12[37] >> 4 )
         {
           v144 = 9;
         }
         v241 = v144;
-        NtfsScanEntireBitmap((__int64 **)a1, v12, v144, 3);
-        v192 = NtfsInitializeMftZone(a1, v12, &v270, (char *)&SectorCount);
+        NtfsScanEntireBitmap((__int64 **)a1, (__int64)v12, v144, 3);
+        v192 = NtfsInitializeMftZone(a1, (__int64)v12, &v270, (char *)&SectorCount);
         if ( !SectorCount )
         {
-          NtfsAllocateDiskFullContext(a1, v199 << *(_BYTE *)(v12 + 488), 0x26E00040979LL);
+          NtfsAllocateDiskFullContext(a1, v199 << *((_BYTE *)v12 + 488), 0x26E00040979LL);
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal(a1, 0xC000007F, 0x4097Au);
@@ -1930,19 +1930,19 @@ LABEL_142:
     {
       goto LABEL_540;
     }
-    if ( !NtfsReduceMftZone(a1, v12) )
+    if ( !NtfsReduceMftZone(a1, (__int64)v12) )
     {
       goto LABEL_540;
     }
     SectorCount = 0LL;
-    NtfsFindFreeBitmapRun(a1, v12, v133, v199, *(_QWORD *)(v12 + 1496), 8u, &v192, &SectorCount);
+    NtfsFindFreeBitmapRun(a1, (__int64)v12, v133, v199, v12[187], 8u, &v192, &SectorCount);
     if ( SectorCount )
     {
       goto LABEL_540;
     }
     if ( (_WORD)v221 != 1 || !v235 )
     {
-      NtfsAllocateDiskFullContext(a1, v199 << *(_BYTE *)(v12 + 488), 0x26D00040938LL);
+      NtfsAllocateDiskFullContext(a1, v199 << *((_BYTE *)v12 + 488), 0x26D00040938LL);
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000007F, 0x40939u);
@@ -2138,7 +2138,7 @@ LABEL_130:
         }
         else
         {
-          NtfsDeallocateClusters(a1, v12, v11, v162, Vbn - 1, (__int64 *)(v11 + 472));
+          NtfsDeallocateClusters(a1, (__int64)v12, v11, v162, Vbn - 1, (__int64 *)(v11 + 472));
           *(_QWORD *)(a1 + 184) += v162 - v142;
         }
         v142 = v162;
@@ -2159,9 +2159,9 @@ LABEL_130:
     }
 LABEL_132:
     v69 = v185;
-    if ( v185 && (v230 > 1 || v198) && v192 + SectorCount < *(_QWORD *)(v12 + 296) )
+    if ( v185 && (v230 > 1 || v198) && v192 + SectorCount < v12[37] )
     {
-      NtfsReadAheadCachedBitmap((__int64 **)a1, v12, (_QWORD *)(v192 + SectorCount), FreeBitmapRun);
+      NtfsReadAheadCachedBitmap((__int64 **)a1, (__int64)v12, (_QWORD *)(v192 + SectorCount), FreeBitmapRun);
     }
   }
   else
@@ -2180,7 +2180,7 @@ LABEL_132:
     v190 = 0;
   }
 LABEL_602:
-  NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(v12 + 72) + 184LL), 0);
+  NtfsReleaseFcbEx(a1, *(_QWORD *)(v12[9] + 184LL), 0);
   v176 = (_DWORD *)(a1 + 16);
   if ( (!a1 || (*v176 & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 4) != 0 )
@@ -2188,7 +2188,7 @@ LABEL_602:
     McTemplateU0pd_EtwWriteTransfer(v175, &bitmpsup_c2854, a1, v69);
     v176 = (_DWORD *)(a1 + 16);
   }
-  v177 = *(_QWORD *)(*(_QWORD *)(v12 + 48) + 184LL);
+  v177 = *(_QWORD *)(v12[6] + 184LL);
   if ( *(_QWORD *)(v11 + 184) == v177 && *(_DWORD *)(v11 + 256) == 32 )
   {
     if ( !a1 || (v177 = (unsigned int)*v176, (v177 & 0x100000) == 0) )

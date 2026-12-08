@@ -130,7 +130,7 @@ void __fastcall CControlCenterExperienceManager::OnVisibilityChanged(HSTRING *th
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x5E3,
-        (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
+        (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
         v14);
       v7 = v21;
     }

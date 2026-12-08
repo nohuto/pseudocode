@@ -22,7 +22,7 @@
 
 __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4, __int64 a5, ULONG64 BytesRead)
 {
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   _IRP *v7; // rsi
   __int64 v9; // r13
   bool v10; // bl
@@ -40,7 +40,7 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   _ERESOURCE *v22; // rcx
   _KTHREAD *CurrentThread; // rcx
   char v24; // dl
-  ULONG v25; // esi
+  _BOOL8 v25; // rsi
   unsigned int v26; // edi
   unsigned int v27; // eax
   unsigned int v28; // ebx

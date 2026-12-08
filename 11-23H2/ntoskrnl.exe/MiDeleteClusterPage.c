@@ -22,7 +22,7 @@
 
 __int64 __fastcall MiDeleteClusterPage(ULONG_PTR BugCheckParameter2, unsigned __int8 *a2)
 {
-  unsigned __int64 v2; // r14
+  ULONG_PTR v2; // r14
   __int64 v3; // r12
   ULONG_PTR v4; // r8
   unsigned __int64 v5; // r13

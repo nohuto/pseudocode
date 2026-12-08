@@ -395,7 +395,7 @@ LABEL_85:
       {
         RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
       }
-      IopProbeAndLockPages_2((unsigned __int64)Mdl, v53, v50, (__int64)v45, CurrentStackLocation[-1].MajorFunction);
+      IopProbeAndLockPages_2((unsigned __int64)Mdl, v53, v50, v45, CurrentStackLocation[-1].MajorFunction);
     }
     goto LABEL_96;
   }

@@ -60,7 +60,7 @@ struct _NDIS_OPEN_BLOCK *__fastcall ndisAllocateOpenBlock(
   v10->UnsolicitedUnbindComplete.List.Flink = 0LL;
   v10->Triage = 0LL;
   v10->RefCountTracker = (NDIS_REFCOUNT_HANDLE__ *)RefCount;
-  v10->UnsolicitedUnbindComplete.WorkerRoutine = ndisCompleteUnsolicitedUnbind;
+  v10->UnsolicitedUnbindComplete.WorkerRoutine = (void (__fastcall *)(void *))ndisCompleteUnsolicitedUnbind;
   result = v10;
   v10->UnsolicitedUnbindComplete.Parameter = v10;
   return result;

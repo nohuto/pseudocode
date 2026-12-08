@@ -67,7 +67,7 @@ void __fastcall ndisIfDeregisterInterfaceEx(int a1, enum CallRunMode a2)
       ndisIfDereferenceMiniport(v6, v12, 0x14u);
     }
     ndisPcwNotifyIfBlockRemoval(v6);
-    ndisNsiNotifyClientInterfaceChange((__int64)v6, 2, 0LL, 1);
+    ndisNsiNotifyClientInterfaceChange(v6, 2, 0LL, 1);
     if ( a2 == RunSynchronous )
     {
       KeInitializeEvent(&Event, NotificationEvent, 0);

@@ -43,7 +43,7 @@ char __fastcall SwapContext(unsigned __int8 a1, __int64 a2, __int64 a3)
   unsigned int v28; // eax
   __int64 v29; // rax
   unsigned int v30; // edx
-  bool v31; // zf
+  char v31; // zf
   __int64 v32; // rcx
   unsigned int v33; // ebp
   _BYTE v34[32]; // [rsp+0h] [rbp-38h] BYREF
@@ -85,7 +85,7 @@ char __fastcall SwapContext(unsigned __int8 a1, __int64 a2, __int64 a3)
   }
   if ( *(_QWORD *)(v3 + 24) != v5 && ((*(unsigned __int8 *)(v5 + 516) ^ *(_DWORD *)(v3 + 236)) & 0xF) != 0 )
   {
-    KeCheckAndApplyBamQos(v3, v5);
+    KeCheckAndApplyBamQos((struct _KPRCB *)v3, v5);
   }
   _RCX = *(_DWORD **)(v4 + 96);
   v8 = *(_DWORD *)(v4 + 592) & 0xFFFFFFFD;

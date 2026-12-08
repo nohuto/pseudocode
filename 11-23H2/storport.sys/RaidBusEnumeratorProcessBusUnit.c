@@ -17,7 +17,7 @@ _OWORD *__fastcall RaidBusEnumeratorProcessBusUnit(_QWORD *a1, __int64 a2)
   __int64 *v7; // r14
   int v8; // eax
   _OWORD *result; // rax
-  _QWORD *v10; // r8
+  _QWORD **v10; // r8
   unsigned int v11; // ecx
   unsigned int v12; // ebp
   PVOID Pool; // rax
@@ -131,8 +131,8 @@ LABEL_6:
       a1[7] = 0LL;
     }
     ++result;
-    v10 = (_QWORD *)a1[16];
-    if ( (_QWORD *)*v10 != a1 + 15 )
+    v10 = (_QWORD **)a1[16];
+    if ( *v10 != a1 + 15 )
     {
       __fastfail(3u);
     }

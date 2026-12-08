@@ -14,16 +14,16 @@ __int64 __fastcall CClassicWindowManager::UpdateLastActivatedTime(CClassicWindow
 {
   unsigned __int64 v4; // r15
   unsigned __int64 i; // rdi
-  __int64 (__fastcall ***v6)(__int64, __int64, CClassicWindow **); // rbx
-  __int64 (__fastcall *v7)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v6)(__int64, GUID *, CClassicWindow **); // rbx
+  __int64 (__fastcall *v7)(__int64, GUID *, CClassicWindow **); // rax
   int v8; // eax
   bool (__fastcall *v9)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
   int v11; // esi
   CClassicWindow *v12; // rcx
   int v13; // ebx
-  __int64 (__fastcall ***v14)(__int64, __int64, CClassicWindow **); // rcx
-  __int64 (__fastcall *v15)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v14)(__int64, GUID *, CClassicWindow **); // rcx
+  __int64 (__fastcall *v15)(__int64, GUID *, CClassicWindow **); // rax
   int v16; // eax
   void (__fastcall *v17)(_FILETIME *); // rax
   CClassicWindow *v18; // rcx
@@ -39,10 +39,10 @@ __int64 __fastcall CClassicWindowManager::UpdateLastActivatedTime(CClassicWindow
   for ( i = 0LL; i < *((_QWORD *)this + 14); ++i )
   {
     v23 = 0LL;
-    v6 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)this + 13) + 8 * i);
+    v6 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)this + 13) + 8 * i);
     if ( v6 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v6)[1])(v6);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v6)[1])(v6);
     }
     v20 = 0LL;
     v7 = **v6;
@@ -50,12 +50,12 @@ __int64 __fastcall CClassicWindowManager::UpdateLastActivatedTime(CClassicWindow
     {
       v8 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
              (__int64)v6,
-             (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+             &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
              &v20);
     }
     else
     {
-      v8 = v7((__int64)v6, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v20);
+      v8 = v7((__int64)v6, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v20);
     }
     if ( v8 >= 0
       && ((v9 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v20 + 192LL), v9 != CClassicWindow::IsEqualByHWND)
@@ -75,7 +75,7 @@ __int64 __fastcall CClassicWindowManager::UpdateLastActivatedTime(CClassicWindow
       v20 = 0LL;
       (*(void (__fastcall **)(CClassicWindow *))(*(_QWORD *)v12 + 16LL))(v12);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v6)[2])(v6);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v6)[2])(v6);
     if ( !v11 )
     {
       v4 = i;
@@ -87,14 +87,14 @@ __int64 __fastcall CClassicWindowManager::UpdateLastActivatedTime(CClassicWindow
 LABEL_18:
   if ( v13 >= 0 )
   {
-    v14 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)this + 13) + 8 * v4);
+    v14 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)this + 13) + 8 * v4);
     v15 = **v14;
     v16 = (char *)v15 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface
         ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
             (__int64)v14,
-            (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+            &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
             &v21)
-        : v15((__int64)v14, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v21);
+        : v15((__int64)v14, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v21);
     v13 = v16;
     if ( v16 >= 0 )
     {

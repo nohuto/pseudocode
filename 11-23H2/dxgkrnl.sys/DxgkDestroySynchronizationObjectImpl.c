@@ -34,12 +34,12 @@ __int64 __fastcall DxgkDestroySynchronizationObjectImpl(
         int a2,
         __int64 a3)
 {
-  const struct _D3DKMT_DESTROYSYNCHRONIZATIONOBJECT *v4; // rbx
+  unsigned int *p_hSyncObject; // rbx
   DXGDEVICESYNCOBJECT *v5; // r14
   __int64 v6; // rdx
   __int64 v7; // rcx
   struct DXGPROCESS *Current; // r15
-  unsigned int hSyncObject; // edi
+  unsigned int v9; // edi
   __int64 v10; // rbx
   unsigned int v11; // esi
   __int64 v12; // rcx
@@ -66,14 +66,14 @@ __int64 __fastcall DxgkDestroySynchronizationObjectImpl(
   int v34; // [rsp+50h] [rbp-148h] BYREF
   __int64 v35; // [rsp+58h] [rbp-140h]
   char v36; // [rsp+60h] [rbp-138h]
-  D3DKMT_HANDLE v37; // [rsp+68h] [rbp-130h]
+  unsigned int v37; // [rsp+68h] [rbp-130h]
   _QWORD v38[2]; // [rsp+70h] [rbp-128h] BYREF
   _BYTE v39[24]; // [rsp+80h] [rbp-118h] BYREF
   _BYTE v40[24]; // [rsp+98h] [rbp-100h] BYREF
   _BYTE v41[32]; // [rsp+B0h] [rbp-E8h] BYREF
   _BYTE v42[160]; // [rsp+D0h] [rbp-C8h] BYREF
 
-  v4 = a1;
+  p_hSyncObject = &a1->hSyncObject;
   v34 = -1;
   v5 = 0LL;
   v35 = 0LL;
@@ -115,23 +115,23 @@ __int64 __fastcall DxgkDestroySynchronizationObjectImpl(
   }
   if ( a2 )
   {
-    if ( (unsigned __int64)v4 >= MmUserProbeAddress )
+    if ( (unsigned __int64)p_hSyncObject >= MmUserProbeAddress )
     {
-      v4 = (const struct _D3DKMT_DESTROYSYNCHRONIZATIONOBJECT *)MmUserProbeAddress;
+      p_hSyncObject = (unsigned int *)MmUserProbeAddress;
     }
-    hSyncObject = v4->hSyncObject;
-    v37 = v4->hSyncObject;
+    v9 = *p_hSyncObject;
+    v37 = *p_hSyncObject;
   }
   else
   {
-    hSyncObject = v4->hSyncObject;
-    v37 = v4->hSyncObject;
+    v9 = *p_hSyncObject;
+    v37 = *p_hSyncObject;
   }
   v10 = 0LL;
   DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v39, Current);
-  v11 = (hSyncObject >> 6) & 0xFFFFFF;
+  v11 = (v9 >> 6) & 0xFFFFFF;
   if ( v11 < *((_DWORD *)Current + 74)
-    && (v20 = *((_QWORD *)Current + 35), ((hSyncObject >> 25) & 0x60) == (*(_BYTE *)(v20 + 16LL * v11 + 8) & 0x60))
+    && (v20 = *((_QWORD *)Current + 35), ((v9 >> 25) & 0x60) == (*(_BYTE *)(v20 + 16LL * v11 + 8) & 0x60))
     && (*(_DWORD *)(v20 + 16LL * v11 + 8) & 0x2000) == 0
     && (*(_DWORD *)(v20 + 16LL * v11 + 8) & 0x1F) == 0xB )
   {
@@ -157,7 +157,7 @@ LABEL_11:
       if ( v11 < v15 )
       {
         v16 = *((_QWORD *)Current + 35);
-        if ( ((hSyncObject >> 25) & 0x60) == (*(_BYTE *)(v16 + 16LL * v11 + 8) & 0x60)
+        if ( ((v9 >> 25) & 0x60) == (*(_BYTE *)(v16 + 16LL * v11 + 8) & 0x60)
           && (*(_DWORD *)(v16 + 16LL * v11 + 8) & 0x2000) == 0
           && (*(_DWORD *)(v16 + 16LL * v11 + 8) & 0x1F) == 0xB )
         {
@@ -174,11 +174,11 @@ LABEL_11:
         {
           v25 = *((_QWORD *)Current + 35);
           v26 = *(_DWORD *)(v25 + 16LL * v11 + 8);
-          if ( ((hSyncObject >> 25) & 0x60) == (*(_BYTE *)(v25 + 16LL * v11 + 8) & 0x60)
+          if ( ((v9 >> 25) & 0x60) == (*(_BYTE *)(v25 + 16LL * v11 + 8) & 0x60)
             && (v26 & 0x2000) == 0
             && (v26 & 0x1F) != 0 )
           {
-            *(_DWORD *)(v25 + 16LL * ((hSyncObject >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+            *(_DWORD *)(v25 + 16LL * ((v9 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
           }
         }
         DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v41);
@@ -196,7 +196,7 @@ LABEL_11:
       }
       else
       {
-        WdLogSingleEntry1(3LL, hSyncObject);
+        WdLogSingleEntry1(3LL, v9);
         DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v41);
         COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v42);
         if ( v38[0] )
@@ -223,7 +223,7 @@ LABEL_23:
     if ( v11 < *((_DWORD *)Current + 74) )
     {
       v27 = *((_QWORD *)Current + 35);
-      if ( ((hSyncObject >> 25) & 0x60) == (*(_BYTE *)(v27 + 16LL * v11 + 8) & 0x60)
+      if ( ((v9 >> 25) & 0x60) == (*(_BYTE *)(v27 + 16LL * v11 + 8) & 0x60)
         && (*(_DWORD *)(v27 + 16LL * v11 + 8) & 0x2000) == 0 )
       {
         v28 = *(_DWORD *)(v27 + 16LL * v11 + 8) & 0x1F;
@@ -239,19 +239,19 @@ LABEL_31:
               {
                 v22 = *((_QWORD *)Current + 35);
                 v23 = *(_DWORD *)(v22 + 16LL * v11 + 8);
-                if ( ((hSyncObject >> 25) & 0x60) == (*(_BYTE *)(v22 + 16LL * v11 + 8) & 0x60)
+                if ( ((v9 >> 25) & 0x60) == (*(_BYTE *)(v22 + 16LL * v11 + 8) & 0x60)
                   && (v23 & 0x2000) == 0
                   && (v23 & 0x1F) != 0 )
                 {
-                  *(_DWORD *)(v22 + 16LL * ((hSyncObject >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+                  *(_DWORD *)(v22 + 16LL * ((v9 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
                 }
               }
               DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v40);
               Global = (PERESOURCE *)DXGGLOBAL::GetGlobal();
-              DXGGLOBAL::DestroySyncObject(Global, v21, hSyncObject);
+              DXGGLOBAL::DestroySyncObject(Global, v21, v9);
               goto LABEL_23;
             }
-            WdLogSingleEntry2(3LL, hSyncObject, -1073741811LL);
+            WdLogSingleEntry2(3LL, v9, -1073741811LL);
             DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v40);
             DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v34);
             if ( v36 )
@@ -279,10 +279,10 @@ LABEL_62:
   {
     v10 = *(_QWORD *)(v12 + 16);
     _InterlockedIncrement64((volatile signed __int64 *)(v10 + 64));
-    hSyncObject = v37;
+    v9 = v37;
     goto LABEL_11;
   }
-  WdLogSingleEntry1(3LL, hSyncObject);
+  WdLogSingleEntry1(3LL, v9);
   DXGPROCESSDDILOCK::~DXGPROCESSDDILOCK((DXGPROCESSDDILOCK *)v39);
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v34);
   if ( v36 && (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )

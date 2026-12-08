@@ -17,7 +17,7 @@ unsigned __int64 __fastcall MiUnmapLargePages(unsigned __int64 a1, unsigned __in
 {
   int v3; // ebp
   unsigned __int64 v4; // rsi
-  __int64 v6; // r8
+  unsigned __int64 v6; // r8
   unsigned __int64 *v7; // rdi
   unsigned __int64 v8; // r12
   unsigned __int64 v10; // rbx

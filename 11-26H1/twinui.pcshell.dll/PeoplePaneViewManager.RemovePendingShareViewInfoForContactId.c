@@ -14,20 +14,20 @@ void __fastcall PeoplePaneViewManager::RemovePendingShareViewInfoForContactId(
         RTL_SRWLOCK *this,
         const unsigned __int16 *a2)
 {
-  __int64 Ptr; // rbx
-  PVOID v5; // rbp
+  __int64 *Ptr; // rbx
+  __int64 *v5; // rbp
   __int64 v6; // rcx
   int v7; // eax
   RTL_SRWLOCK *v8; // [rsp+40h] [rbp+8h] BYREF
   __int64 v9; // [rsp+48h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v8, this + 16);
-  Ptr = (__int64)this[17].Ptr;
-  v5 = this[18].Ptr;
-  while ( (PVOID)Ptr != v5 )
+  Ptr = (__int64 *)this[17].Ptr;
+  v5 = (__int64 *)this[18].Ptr;
+  while ( Ptr != v5 )
   {
-    v6 = *(_QWORD *)Ptr;
-    if ( *(_DWORD *)(*(_QWORD *)Ptr + 60LL) == 1 && !*(_QWORD *)(v6 + 48) )
+    v6 = *Ptr;
+    if ( *(_DWORD *)(*Ptr + 60) == 1 && !*(_QWORD *)(v6 + 48) )
     {
       LOBYTE(v7) = std::wstring::compare(v6, (__int64)a2);
       if ( !v7 )
@@ -35,11 +35,11 @@ void __fastcall PeoplePaneViewManager::RemovePendingShareViewInfoForContactId(
         break;
       }
     }
-    Ptr += 16LL;
+    Ptr += 2;
   }
-  if ( (PVOID)Ptr != this[18].Ptr )
+  if ( Ptr != this[18].Ptr )
   {
-    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)&this[17], &v9, Ptr);
+    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)&this[17], &v9, (__int64)Ptr);
   }
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
 }

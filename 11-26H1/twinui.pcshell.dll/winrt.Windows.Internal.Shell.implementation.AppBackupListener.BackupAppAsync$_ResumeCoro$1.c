@@ -45,7 +45,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   __int64 v20; // rdx
   const unsigned __int16 *v21; // rax
   __int64 v22; // rdx
-  int v23; // ecx
+  __int64 v23; // rcx
   const winrt::hresult_error *v24; // [rsp+38h] [rbp-50h] BYREF
   volatile signed __int32 **v26; // [rsp+98h] [rbp+10h]
 
@@ -136,14 +136,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         *(_QWORD *)(v20 + 264) = v19;
         v21 = winrt::hstring::c_str((winrt::hstring *)(v20 + 320));
         *(_QWORD *)(v22 + 272) = v21;
-        v23 = *((_DWORD *)v24 + 3);
+        v23 = *((unsigned int *)v24 + 3);
         *(_DWORD *)(v22 + 280) = v23;
         CAppBackupListenerTelemetry::AppBackup_Error<unsigned short const (&)[43],int,unsigned short const *,unsigned short const *,unsigned short const *>(
           v23,
-          v22 + 280,
-          v22 + 272,
-          v22 + 264,
-          v22 + 256);
+          (_DWORD *)(v22 + 280),
+          (const WCHAR **)(v22 + 272),
+          (const WCHAR **)(v22 + 264),
+          (const WCHAR **)(v22 + 256));
         v1 = a1;
         v2 = v26;
       }

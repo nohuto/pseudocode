@@ -110,7 +110,7 @@ PSLIST_ENTRY MiCreateDecayPfn()
       {
         v11 = -1LL;
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         dword_140E35CA0 = 0;
       }

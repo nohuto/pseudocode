@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall GamingOverlayExperienceManager::HandleAudioChanged(RTL_SRWLOCK *this, int a2)
 {
-  volatile int *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   int v3; // ebx
   _QWORD v5[2]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
@@ -23,7 +23,7 @@ __int64 __fastcall GamingOverlayExperienceManager::HandleAudioChanged(RTL_SRWLOC
   RTL_SRWLOCK *v9; // [rsp+60h] [rbp+30h] BYREF
   RTL_SRWLOCK *v10; // [rsp+68h] [rbp+38h] BYREF
 
-  v2 = (volatile int *)&this[141];
+  v2 = this + 141;
   v8 = a2;
   v10 = this - 17;
   v3 = 0;
@@ -38,7 +38,7 @@ __int64 __fastcall GamingOverlayExperienceManager::HandleAudioChanged(RTL_SRWLOC
     v3 = Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_0808a6f2104e0fe6f743d65699099e1d_,Windows::Foundation::ITypedEventHandler<Windows::Internal::GamingOverlay::IGamingOverlayExperienceManager *,int>>(
            (__int64)v5,
            v7,
-           (RTL_SRWLOCK *)v2);
+           v2);
   }
   Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v7);
   if ( v3 >= 0 )

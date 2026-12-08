@@ -28,7 +28,7 @@ PVOID *__fastcall winrt::event<winrt::Windows::Internal::Shell::SnapComponent::R
   __int64 *v9; // rax
   winrt::impl::atomic_ref_count *v11; // [rsp+50h] [rbp+30h] BYREF
   __int64 v12; // [rsp+58h] [rbp+38h] BYREF
-  PVOID v13; // [rsp+60h] [rbp+40h] BYREF
+  _QWORD *v13; // [rsp+60h] [rbp+40h] BYREF
   RTL_SRWLOCK *v14; // [rsp+68h] [rbp+48h]
 
   v13 = a3;
@@ -57,10 +57,12 @@ PVOID *__fastcall winrt::event<winrt::Windows::Internal::Shell::SnapComponent::R
                 + 4),
       (__int64 *)v11 + 1);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v6 + *((unsigned int *)v6 + 1), a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+    (__int64 *)v6 + *((unsigned int *)v6 + 1),
+    (struct IUnknown *)a3);
   *a2 = *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
            v7,
-           &v13,
+           (PVOID *)&v13,
            (PVOID *)v6 + *((unsigned int *)v6 + 1));
   _Platform_AcquireSRWLockExclusive(&SRWLock);
   v9 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Internal::Shell::SnapComponent::ResetNotificationBoundaryHandler>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Internal::Shell::SnapComponent::ResetNotificationBoundaryHandler>>>(

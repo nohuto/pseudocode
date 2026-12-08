@@ -72,7 +72,7 @@ LABEL_15:
     }
     if ( Status >= 0 )
     {
-      Status = PopSanityCheckHiberFile(PopHiberInfo, (__int64)FileObject, &v14, &P, &NumberOfBytes);
+      Status = PopSanityCheckHiberFile(PopHiberInfo, FileObject, &v14, &P, &NumberOfBytes);
       if ( Status >= 0 )
       {
         Status = PopSetHiberFileMcb(P, (unsigned int)NumberOfBytes);

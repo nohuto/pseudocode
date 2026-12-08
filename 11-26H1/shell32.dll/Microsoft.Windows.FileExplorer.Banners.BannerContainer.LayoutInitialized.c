@@ -89,7 +89,7 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerContainer::L
   if ( !Microsoft::Windows::FileExplorer::Banners::BannerSettings::IsBannersEnabled((Microsoft::Windows::FileExplorer::Banners::BannerSettings *)&Microsoft::Windows::FileExplorer::Banners::BannerDataModel::s_bannerSettings) )
   {
     LODWORD(v31) = 1;
-    BannerTelemetry::BannerSuppressed<unsigned int>((int *)&v31);
+    BannerTelemetry::BannerSuppressed<unsigned int>((struct tagSIZE *)&v31);
     return 2147943660LL;
   }
   ppvOut = 0LL;

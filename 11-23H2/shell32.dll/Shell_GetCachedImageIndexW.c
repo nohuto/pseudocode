@@ -55,21 +55,21 @@
 int __stdcall Shell_GetCachedImageIndexW(LPCWSTR pszIconPath, int iIconIndex, UINT uIconFlags)
 {
   unsigned __int64 v3; // r15
-  _RTL_CRITICAL_SECTION *v6; // rax
-  int v7; // edi
-  __int64 v8; // rcx
+  __int64 v6; // rcx
+  _RTL_CRITICAL_SECTION *v7; // rax
+  int v8; // edi
   __int64 v9; // rcx
-  __int64 v10; // r8
-  CIconCache *v11; // rsi
-  int v12; // r13d
-  struct _HashTable **v13; // rbx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  CIconCache *v12; // rsi
+  int v13; // r13d
+  struct _HashTable **v14; // rbx
   const WCHAR *FileNameW; // rax
-  __int64 v15; // rax
-  WCHAR *v16; // rdx
+  __int64 v16; // rax
+  WCHAR *v17; // rdx
   char *HashItem; // rbx
-  UINT v18; // r14d
-  int v19; // eax
-  __int64 v20; // rcx
+  UINT v19; // r14d
+  int v20; // eax
   __int64 v21; // r8
   __int64 v22; // rdx
   int v23; // eax
@@ -111,75 +111,75 @@ int __stdcall Shell_GetCachedImageIndexW(LPCWSTR pszIconPath, int iIconIndex, UI
       }
     }
   }
-  v6 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache();
-  EnterCriticalSection(v6);
-  v7 = -1;
-  if ( !*(_DWORD *)Global_WindowsStorage_fEndInitialized(v8)
+  v7 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache(v6);
+  EnterCriticalSection(v7);
+  v8 = -1;
+  if ( !*(_DWORD *)Global_WindowsStorage_fEndInitialized(v9)
     && (v36 = (_DWORD *)Global_WindowsStorage_dwThreadInitializing(), *v36 != GetCurrentThreadId())
-    || (v11 = g_pIconCache) == 0LL )
+    || (v12 = g_pIconCache) == 0LL )
   {
-    v18 = uIconFlags & 8;
+    v19 = uIconFlags & 8;
     goto LABEL_32;
   }
-  v12 = v3;
+  v13 = v3;
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 0x1000000) != 0 )
   {
-    McGenEventWrite_EtwEventWriteTransfer(v9, &IconCache_LookupIcon_Start, v10, 1u, &v47);
+    McGenEventWrite_EtwEventWriteTransfer(v10, &IconCache_LookupIcon_Start, v11, 1u, &v47);
   }
-  v13 = (struct _HashTable **)*((_QWORD *)v11 + 7);
+  v14 = (struct _HashTable **)*((_QWORD *)v12 + 7);
   FileNameW = PathFindFileNameW(pszIconPath);
   if ( StrCmpICW(FileNameW, L"shell32.dll") )
   {
-    v15 = -1LL;
+    v16 = -1LL;
     do
     {
-      ++v15;
+      ++v16;
     }
-    while ( pszIconPath[v15] );
-    if ( !LCMapStringW(0x400u, 0x100u, pszIconPath, v15 + 1, DestStr, 260) )
+    while ( pszIconPath[v16] );
+    if ( !LCMapStringW(0x400u, 0x100u, pszIconPath, v16 + 1, DestStr, 260) )
     {
       HashItem = 0LL;
       goto LABEL_12;
     }
-    v16 = DestStr;
+    v17 = DestStr;
   }
   else
   {
-    v16 = (WCHAR *)L"shell32.dll";
+    v17 = (WCHAR *)L"shell32.dll";
   }
-  HashItem = FindHashItem(v13, v16);
+  HashItem = FindHashItem(v14, v17);
 LABEL_12:
-  v18 = uIconFlags & 8;
+  v19 = uIconFlags & 8;
   if ( (uIconFlags & 8) == 0 || (uIconFlags & 0x20) != 0 )
   {
-    v19 = CRecoveryTable::ConvertGILtoRE(uIconFlags);
-    v22 = *((_QWORD *)v11 + 8);
-    v23 = v19 | 1;
+    v20 = CRecoveryTable::ConvertGILtoRE(uIconFlags);
+    v22 = *((_QWORD *)v12 + 8);
+    v23 = v20 | 1;
     v42 = v23;
     if ( HashItem == (char *)v22 )
     {
       if ( (v3 & 0x80000000) == 0LL && v3 < 0xB5 && (word_18072F770[4 * v3 + 3] & 1) != 0 && !word_18072F770[4 * v3 + 2] )
       {
-        v12 = -word_18072F770[4 * v3];
+        v13 = -word_18072F770[4 * v3];
       }
       *(_QWORD *)&v43.Size = v22;
       v44 = 0LL;
       v43.Ptr = (unsigned __int16)v23;
-      LODWORD(v44) = v12;
-      CIconCache::RedirectShell32Icon((struct _HashTable ***)v11, (struct RECOVERY_ENTRY *)&v43);
+      LODWORD(v44) = v13;
+      CIconCache::RedirectShell32Icon((struct _HashTable ***)v12, (struct RECOVERY_ENTRY *)&v43);
       v37 = CLookupTable<CRecoveryTable,RECOVERY_ENTRY>::LookupHashed(
-              (struct _DSA **)v11 + 5,
+              (struct _DSA **)v12 + 5,
               *(const struct _ITEMIDLIST_RELATIVE **)&v43.Size,
               v44,
               LOWORD(v43.Ptr));
       goto LABEL_54;
     }
-    v7 = -1;
+    v8 = -1;
     if ( !HashItem )
     {
       goto LABEL_29;
     }
-    v24 = (struct _DSA *)*((_QWORD *)v11 + 5);
+    v24 = (struct _DSA *)*((_QWORD *)v12 + 5);
     if ( v24 )
     {
       v25 = *(_DWORD *)v24;
@@ -194,7 +194,7 @@ LABEL_12:
     {
 LABEL_28:
       LODWORD(v3) = iIconIndex;
-      v12 = iIconIndex;
+      v13 = iIconIndex;
       goto LABEL_29;
     }
     v28 = ItemPtr + 8;
@@ -205,27 +205,27 @@ LABEL_28:
       {
         goto LABEL_20;
       }
-      v20 = *((unsigned __int16 *)v28 - 4);
-      if ( (_DWORD)v20 != v42 )
+      v10 = *((unsigned __int16 *)v28 - 4);
+      if ( (_DWORD)v10 != v42 )
       {
         goto LABEL_20;
       }
-      v20 = (unsigned int)(v20 & 3) - 1;
-      if ( !(_DWORD)v20 )
+      v10 = (unsigned int)(v10 & 3) - 1;
+      if ( !(_DWORD)v10 )
       {
         break;
       }
-      if ( (_DWORD)v20 == 1 )
+      if ( (_DWORD)v10 == 1 )
       {
         v38 = ILGetSizeAndDepth((const struct _ITEMIDLIST_RELATIVE *)HashItem, 0LL);
-        v20 = *((unsigned __int16 *)v28 + 4);
-        if ( v38 == (_DWORD)v20 )
+        v10 = *((unsigned __int16 *)v28 + 4);
+        if ( v38 == (_DWORD)v10 )
         {
           v30 = memcmp_0(HashItem, *(const void **)v28, *((unsigned __int16 *)v28 + 4)) == 0;
 LABEL_25:
           if ( v30 )
           {
-            v7 = v26;
+            v8 = v26;
             goto LABEL_28;
           }
         }
@@ -243,35 +243,35 @@ LABEL_20:
     goto LABEL_25;
   }
   v37 = CLookupTable<CNonFileTable,LOOKUP_ENTRY>::LookupHashed(
-          (__int64)v11 + 24,
+          (__int64)v12 + 24,
           (const unsigned __int16 *)HashItem,
           v3,
           uIconFlags);
 LABEL_54:
-  v7 = v37;
+  v8 = v37;
 LABEL_29:
   v31 = BYTE3(Microsoft_Windows_Shell_CoreEnableBits);
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 0x1000000) != 0 )
   {
-    McGenEventWrite_EtwEventWriteTransfer(v20, &IconCache_LookupIcon_Stop, v21, 1u, &v43);
+    McGenEventWrite_EtwEventWriteTransfer(v10, &IconCache_LookupIcon_Stop, v21, 1u, &v43);
     v31 = BYTE3(Microsoft_Windows_Shell_CoreEnableBits);
   }
-  if ( v7 == -1 )
+  if ( v8 == -1 )
   {
     v32 = v41;
     if ( (v31 & 1) != 0 )
     {
-      McTemplateU0zd_EtwEventWriteTransfer(v20, v22, v41, v12);
+      McTemplateU0zd_EtwEventWriteTransfer(v10, v22, v41, v13);
     }
     goto LABEL_33;
   }
 LABEL_32:
   v32 = v41;
 LABEL_33:
-  v33 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache();
+  v33 = (_RTL_CRITICAL_SECTION *)Global_WindowsStorage_csIconCache(v10);
   LeaveCriticalSection(v33);
-  v40 = v7;
-  if ( v7 == -1 && (!v18 || (uIconFlags & 0x20) != 0) )
+  v40 = v8;
+  if ( v8 == -1 && (!v19 || (uIconFlags & 0x20) != 0) )
   {
     *(_QWORD *)&v44 = v32;
     v45 = 0LL;
@@ -282,5 +282,5 @@ LABEL_33:
     AddToBackIconTable((__int64)&v43, (__int64)&v40);
     return v40;
   }
-  return v7;
+  return v8;
 }

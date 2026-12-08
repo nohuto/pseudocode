@@ -25,7 +25,7 @@ __int64 __fastcall GetValueHelper<HSTRING__ *>(__int64 a1)
 
   v1 = wil::com_ptr_t<IInspectable,wil::err_exception_policy>::com_ptr_t<IInspectable,wil::err_exception_policy>(
          &v8,
-         a1);
+         (struct IInspectable *)a1);
   wil::com_ptr_t<IInspectable,wil::err_exception_policy>::query<Windows::Foundation::IReference<HSTRING__ *>>(
     (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))v1,
     &v7);

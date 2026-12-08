@@ -97,7 +97,9 @@ char AreStickersPresentlyEnabled(void)
         v11[0]);
     }
     if ( v15 == 4
-      && (LODWORD(dwData) = 0, EnumDisplayMonitors(0LL, 0LL, MonitorEnumProc, (LPARAM)&dwData), (int)dwData <= 1) )
+      && (LODWORD(dwData) = 0,
+          EnumDisplayMonitors(0LL, 0LL, (MONITORENUMPROC)MonitorEnumProc, (LPARAM)&dwData),
+          (int)dwData <= 1) )
     {
       wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)v11);
       wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(v12);

@@ -60,7 +60,7 @@ void __fastcall SystemSettings::DataModel::CSingletonHelper<enum SystemSettings:
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x5A4,
-        (unsigned int)"onecoreuap\\internal\\shell\\inc\\SettingHandlersBaseCore.h",
+        (__int64)"onecoreuap\\internal\\shell\\inc\\SettingHandlersBaseCore.h",
         v6);
       v3 = a1;
       v2 = a2;

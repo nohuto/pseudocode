@@ -33,17 +33,17 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   int v13; // [rsp+70h] [rbp+8h] BYREF
   struct IApplicationViewCollection *v14; // [rsp+78h] [rbp+10h] BYREF
-  va_list va; // [rsp+78h] [rbp+10h]
-  struct IApplicationViewIconLoader *v16; // [rsp+80h] [rbp+18h] BYREF
-  va_list va1; // [rsp+80h] [rbp+18h]
-  struct IImmersiveShellHookService *v18; // [rsp+88h] [rbp+20h] BYREF
-  va_list va2; // [rsp+88h] [rbp+20h]
-  __int64 (__fastcall ***v20)(_QWORD, GUID *, _QWORD *); // [rsp+90h] [rbp+28h] BYREF
-  va_list va3; // [rsp+90h] [rbp+28h]
-  struct IUnknown *v22; // [rsp+98h] [rbp+30h]
-  void **v23; // [rsp+A0h] [rbp+38h] BYREF
-  va_list va4; // [rsp+A0h] [rbp+38h]
+  struct IApplicationViewIconLoader *v15; // [rsp+80h] [rbp+18h] BYREF
+  struct IImmersiveShellHookService *v16; // [rsp+88h] [rbp+20h] BYREF
+  __int64 (__fastcall ***v17)(_QWORD, GUID *, _QWORD *); // [rsp+90h] [rbp+28h] BYREF
+  struct IUnknown *v18; // [rsp+98h] [rbp+30h]
+  void **v19; // [rsp+A0h] [rbp+38h] BYREF
   va_list va5; // [rsp+A8h] [rbp+40h] BYREF
+  va_list va; // [rsp+78h] [rbp+10h]
+  va_list va1; // [rsp+80h] [rbp+18h]
+  va_list va2; // [rsp+88h] [rbp+20h]
+  va_list va3; // [rsp+90h] [rbp+28h]
+  va_list va4; // [rsp+A0h] [rbp+38h]
 
   va_start(va5, a1);
   va_start(va4, a1);
@@ -53,26 +53,26 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
   va_start(va, a1);
   v14 = va_arg(va1, struct IApplicationViewCollection *);
   va_copy(va2, va1);
-  v16 = va_arg(va2, struct IApplicationViewIconLoader *);
+  v15 = va_arg(va2, struct IApplicationViewIconLoader *);
   va_copy(va3, va2);
-  v18 = va_arg(va3, struct IImmersiveShellHookService *);
+  v16 = va_arg(va3, struct IImmersiveShellHookService *);
   va_copy(va4, va3);
-  v20 = va_arg(va4, __int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *));
-  v22 = va_arg(va4, struct IUnknown *);
+  v17 = va_arg(va4, __int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *));
+  v18 = va_arg(va4, struct IUnknown *);
   va_copy(va5, va4);
-  v23 = va_arg(va5, void **);
+  v19 = va_arg(va5, void **);
   v13 = a1;
-  v1 = v23;
-  *v23 = 0LL;
+  v1 = v19;
+  *v19 = 0LL;
   try
   {
     wil::com_copy<Windows::Internal::Shell::Multitasking::Desktop::IDesktopThumbnailDevice,IInspectable * &>(
       &v11,
       (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))va3);
     v10 = 0LL;
-    if ( v22 )
+    if ( v18 )
     {
-      v2 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::UI::Shell::IWindowTabExtension>((winrt *)&v9, v22);
+      v2 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::UI::Shell::IWindowTabExtension>((winrt *)&v9, v18);
       if ( &v10 != v2 )
       {
         v3 = *v2;
@@ -94,7 +94,7 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
       &v9,
       &v10);
     v4 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>>(
-           (__int64)v23,
+           (__int64)v19,
            &GUID_12faaf23_7a01_4f04_95ca_c33c158afdf1,
            v1);
     if ( v4 < 0 )
@@ -106,10 +106,10 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
         (const char *)(unsigned int)v4,
         v8);
     }
-    v6 = (volatile signed __int64 *)v23;
-    if ( v23 )
+    v6 = (volatile signed __int64 *)v19;
+    if ( v19 )
     {
-      v23 = 0LL;
+      v19 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::Release(v6);
     }
     if ( v10 )
@@ -124,12 +124,12 @@ __int64 AppViewDataSourceAdapter_CreateInstance(int a1, ...)
   }
   catch ( ... )
   {
-    LODWORD(v23) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v19) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x210,
                      (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewdatasourceadapter.cpp",
                      v5);
-    return (unsigned int)v23;
+    return (unsigned int)v19;
   }
   return result;
 }

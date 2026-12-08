@@ -103,7 +103,7 @@ __int64 __fastcall CmRenameKey(__int64 a1, unsigned __int16 *a2, char a3)
   char v17; // r13
   int v18; // eax
   __int64 v19; // r9
-  unsigned __int16 *v20; // r14
+  unsigned __int16 *p_Length; // r14
   unsigned int v21; // eax
   int v22; // edi
   __int64 v23; // rcx
@@ -135,7 +135,7 @@ __int64 __fastcall CmRenameKey(__int64 a1, unsigned __int16 *a2, char a3)
   PVOID v49; // rsi
   int v50; // eax
   __int64 v51; // rax
-  unsigned __int16 *v52; // r14
+  UNICODE_STRING *v52; // r14
   ULONG_PTR v53; // r13
   char *v54; // rax
   ULONG_PTR v55; // rsi
@@ -207,7 +207,7 @@ __int64 __fastcall CmRenameKey(__int64 a1, unsigned __int16 *a2, char a3)
   __int64 v123; // [rsp+E8h] [rbp-18h] BYREF
   __int64 v124; // [rsp+F0h] [rbp-10h] BYREF
   char *v125; // [rsp+F8h] [rbp-8h] BYREF
-  unsigned __int16 *v126; // [rsp+100h] [rbp+0h]
+  UNICODE_STRING *v126; // [rsp+100h] [rbp+0h]
   unsigned __int64 v127; // [rsp+108h] [rbp+8h]
   __int64 v128; // [rsp+110h] [rbp+10h] BYREF
   __int64 v129; // [rsp+118h] [rbp+18h] BYREF
@@ -223,7 +223,7 @@ __int64 __fastcall CmRenameKey(__int64 a1, unsigned __int16 *a2, char a3)
 
   v3 = 0LL;
   v4 = a3;
-  v126 = a2;
+  v126 = (UNICODE_STRING *)a2;
   v5 = (_QWORD *)a1;
   v115 = (_QWORD *)a1;
   v125 = 0LL;
@@ -396,14 +396,14 @@ __int64 __fastcall CmRenameKey(__int64 a1, unsigned __int16 *a2, char a3)
 LABEL_83:
     v4 = a3;
   }
-  v20 = v126;
-  v21 = CmpHashUnicodeComponent(v126);
+  p_Length = &v126->Length;
+  v21 = CmpHashUnicodeComponent(&v126->Length);
   v22 = 37 * *(_DWORD *)(v7 + 16);
   v23 = *(_QWORD *)(v7 + 32);
   v24 = v21;
   v130 = v21;
   v25 = v21 + v22;
-  KcbInHashEntryByName = (void *)CmpFindKcbInHashEntryByName(v23, v25, v7, (__int64)v20);
+  KcbInHashEntryByName = (void *)CmpFindKcbInHashEntryByName(v23, v25, v7, (__int64)p_Length);
   LOBYTE(v27) = 0;
   Entry = KcbInHashEntryByName;
   v28 = (__int64)KcbInHashEntryByName;
@@ -492,7 +492,7 @@ LABEL_53:
     --v37;
   }
   KeyNodeForKcb = CmpGetKeyNodeForKcb(v38, (unsigned int *)&v119, 1);
-  SubKeyByNameWithStatus = CmpFindSubKeyByNameWithStatus(*(_QWORD *)(v38 + 32), KeyNodeForKcb, v20, v110);
+  SubKeyByNameWithStatus = CmpFindSubKeyByNameWithStatus(*(_QWORD *)(v38 + 32), KeyNodeForKcb, p_Length, v110);
   v42 = *(_QWORD *)(v38 + 32);
   started = SubKeyByNameWithStatus;
   if ( (*(_BYTE *)(v42 + 140) & 1) != 0 )
@@ -523,7 +523,7 @@ LABEL_213:
   }
   if ( !(unsigned int)CmpGetEffectiveKcbSemantics(v38, (__int64)v115) )
   {
-    v20 = v126;
+    p_Length = &v126->Length;
     goto LABEL_53;
   }
   v43 = v27;
@@ -734,7 +734,7 @@ LABEL_110:
         }
       }
       v67 = (const void **)v126;
-      v68 = CmpNameSize(v126);
+      v68 = CmpNameSize(&v126->Length);
       started = HvAllocateCell(
                   *(_QWORD *)(v6 + 32),
                   (unsigned int)v68 + 76,
@@ -803,7 +803,7 @@ LABEL_110:
           HvpReleaseCellPaged(v75, (unsigned int *)&v124);
         }
         v105 = 0LL;
-        NameControlBlock = CmpGetNameControlBlock(v126, &v130);
+        NameControlBlock = CmpGetNameControlBlock(&v126->Length, &v130);
         if ( NameControlBlock )
         {
           v76 = v127;
@@ -1011,7 +1011,7 @@ LABEL_107:
 LABEL_103:
     LODWORD(v102) = v25;
     LODWORD(v101) = v24;
-    started = CmpCreateKeyControlBlock(*v56, v57, v53, BugCheckParameter2, 0, (__int64)v52, v101, v102, &v125);
+    started = CmpCreateKeyControlBlock(*v56, v57, v53, BugCheckParameter2, 0, v52, v101, v102, &v125);
     v11 = 0LL;
     if ( started < 0 )
     {
@@ -1026,7 +1026,7 @@ LABEL_103:
     goto LABEL_107;
   }
   v58 = CmpGetKeyNodeForKcb(v53, (unsigned int *)&v119, 1);
-  v59 = CmpFindSubKeyByNameWithStatus(*v56, v58, v52, (int *)&BugCheckParameter3 + 1);
+  v59 = CmpFindSubKeyByNameWithStatus(*v56, v58, &v52->Length, (int *)&BugCheckParameter3 + 1);
   v60 = *v56;
   started = v59;
   if ( (*(_BYTE *)(*v56 + 140) & 1) != 0 )

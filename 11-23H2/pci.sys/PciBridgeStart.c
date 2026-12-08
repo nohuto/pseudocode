@@ -20,7 +20,12 @@ __int64 __fastcall PciBridgeStart(__int64 a1, __int64 a2, __int64 a3)
   v4 = (_OWORD *)(a1 + 776);
   memset((void *)(a1 + 776), 0, 0x78uLL);
   if ( !a2
-    || (result = PciBridgeProcessStartResources(a1, (__int128 *)(a2 + 20), *(_DWORD *)(a2 + 16), v4), (int)result >= 0) )
+    || (result = PciBridgeProcessStartResources(
+                   a1,
+                   (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(a2 + 20),
+                   *(_DWORD *)(a2 + 16),
+                   v4),
+        (int)result >= 0) )
   {
     v8 = *(_DWORD *)(a1 + 920);
     v9 = *(_QWORD *)(a1 + 696) - *(_QWORD *)(a1 + 816);

@@ -22,7 +22,7 @@ __int64 __fastcall ModalWindowExperienceManager::WorkAreaChanged(
   _QWORD *v5; // rdi
   __int64 v6; // rdx
   int v7; // eax
-  _QWORD v9[4]; // [rsp+28h] [rbp-20h] BYREF
+  HSTRING_HEADER v9; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   _QWORD *v11; // [rsp+50h] [rbp+8h] BYREF
 
@@ -35,15 +35,15 @@ __int64 __fastcall ModalWindowExperienceManager::WorkAreaChanged(
   while ( v11 != v5 )
   {
     std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<unsigned long const,EventRegistrationToken>>>>::operator*(&v11);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v9);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(&v9);
     std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-      v9,
+      &v9,
       (_QWORD *)(v6 + 8));
-    if ( *(_DWORD *)(v9[0] + 88LL) == 1 )
+    if ( *((_DWORD *)v9.Reserved.Reserved1 + 22) == 1 )
     {
       v7 = ModalWindowExperienceManager::_PushLatestFullscreenRectToFrameAsync(
              (__int64)this - 144,
-             *(_RTL_CRITICAL_SECTION **)(v9[0] + 8LL),
+             *((_RTL_CRITICAL_SECTION **)v9.Reserved.Reserved1 + 1),
              0);
       if ( v7 < 0 )
       {
@@ -54,7 +54,7 @@ __int64 __fastcall ModalWindowExperienceManager::WorkAreaChanged(
           (const char *)(unsigned int)v7);
       }
     }
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v9);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v9);
     std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizePair>>>::operator++(&v11);
   }
   if ( v3 )

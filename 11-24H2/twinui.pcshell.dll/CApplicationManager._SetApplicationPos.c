@@ -36,7 +36,7 @@ __int64 __fastcall CApplicationManager::_SetApplicationPos(
   void *v17; // rcx
   IUnknown *v18; // rcx
   bool IsCalledOnIAMThread; // al
-  int v21; // eax
+  unsigned int v21; // eax
   struct ISyncIAMEventHandler *v22; // [rsp+60h] [rbp-10h] BYREF
   void *ppv; // [rsp+68h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]

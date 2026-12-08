@@ -86,7 +86,7 @@ _QWORD *__fastcall MiForceCrashForInvalidAccess(struct _KPROCESS *BugCheckParame
       {
         Object = 0LL;
         ObReferenceObjectByHandle(ThreadHandle, 0x1FFFFFu, (POBJECT_TYPE)PsThreadType, 0, &Object, 0LL);
-        KeRequestTerminationProcess((__int64)Object, 3);
+        KeRequestTerminationProcess((struct _KTHREAD *)Object, 3);
         ObCloseHandle(ThreadHandle, 0);
         ObfDereferenceObject(Object);
       }
@@ -94,7 +94,7 @@ _QWORD *__fastcall MiForceCrashForInvalidAccess(struct _KPROCESS *BugCheckParame
   }
   else
   {
-    KeRequestTerminationProcess((__int64)CurrentThread, 2);
+    KeRequestTerminationProcess(CurrentThread, 2);
   }
   return KeLeaveCriticalRegionThread((__int64)CurrentThread);
 }

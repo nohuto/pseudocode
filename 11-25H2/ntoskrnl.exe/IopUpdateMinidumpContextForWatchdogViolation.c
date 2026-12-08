@@ -18,19 +18,19 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
         __int64 a3,
         __int64 a4,
         int a5,
-        __int64 a6)
+        struct _KPRCB *a6)
 {
   __int64 v9; // r12
-  __int64 v10; // rcx
-  void *v11; // rdx
+  void *DpcLog; // rcx
+  void *DpcLogBufferSize; // rdx
   unsigned __int64 v12; // r8
   SIZE_T v13; // r9
   __int64 v14; // r14
   __int64 Prcb; // rax
   unsigned int i; // esi
-  __int64 v17; // rax
-  __int64 v18; // rbx
-  unsigned __int64 v19; // rcx
+  struct _KPRCB *v17; // rax
+  struct _KPRCB *v18; // rbx
+  unsigned __int64 NextTickDueTime; // rcx
   __int64 v20; // rax
   unsigned int v21; // eax
   unsigned __int64 *v22; // rcx
@@ -38,14 +38,14 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
   __int64 v24; // rbx
   unsigned __int64 *v25; // rsi
   __int64 v26; // r14
-  unsigned int v27; // edi
+  unsigned int Number; // edi
   unsigned int v28; // r15d
   unsigned int v29; // r14d
-  __int64 *v30; // rsi
+  struct _KPRCB **v30; // rsi
   __int64 v31; // r12
-  __int64 v32; // rbx
+  struct _KPRCB *v32; // rbx
   unsigned int v33; // eax
-  __int64 v34; // r13
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r13
   __int64 v35; // r8
   SIZE_T v36; // r9
   unsigned int v37; // eax
@@ -67,7 +67,7 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
   SIZE_T v53; // r9
   __int64 v54; // r8
   SIZE_T v55; // r9
-  __int64 v56; // [rsp+20h] [rbp-E0h] BYREF
+  struct _KPRCB *v56; // [rsp+20h] [rbp-E0h] BYREF
   __int64 v57; // [rsp+28h] [rbp-D8h]
   __int64 v58; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v59; // [rsp+38h] [rbp-C8h] BYREF
@@ -85,7 +85,7 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
     v61 = 1;
     v62 = 0LL;
     v56 = a6;
-    if ( *(_DWORD *)(a6 + 36) )
+    if ( a6->Number )
     {
       Prcb = KeGetPrcb(0);
       v59 = -1LL;
@@ -101,7 +101,7 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
       {
         if ( *(_DWORD *)(a4 + 36) )
         {
-          *(&v56 + 2 * v14) = a4;
+          *(&v56 + 2 * v14) = (struct _KPRCB *)a4;
           *(&v57 + 2 * v60++) = -1LL;
           ++v61;
         }
@@ -109,20 +109,20 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
     }
     for ( i = 1; i < (unsigned int)KeNumberProcessors_0; ++i )
     {
-      v17 = KeGetPrcb(i);
+      v17 = (struct _KPRCB *)KeGetPrcb(i);
       v18 = v17;
-      if ( v17 != a6 && v17 != v9 && IopIsAddressRangeValid(v17, 52992LL) )
+      if ( v17 != a6 && v17 != (struct _KPRCB *)v9 && IopIsAddressRangeValid((__int64)v17, 52992LL) )
       {
-        v12 = KeMaximumIncrement * (__int64)*(int *)(v18 + 33708) + KeMaximumIncrement;
-        v19 = *(_QWORD *)(v18 + 38272);
-        if ( *(_DWORD *)(v18 + 34396) )
+        v12 = KeMaximumIncrement * (__int64)v18->DpcWatchdogCount + KeMaximumIncrement;
+        NextTickDueTime = v18->ClockTimerState.NextTickDueTime;
+        if ( v18->DpcTimeCount )
         {
-          v12 = KeMaximumIncrement * (__int64)*(int *)(v18 + 33708);
+          v12 = KeMaximumIncrement * (__int64)v18->DpcWatchdogCount;
         }
-        if ( v19 < *(_QWORD *)&SharedUserData.InterruptTime.LowPart
-          && *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v19 > v12 )
+        if ( NextTickDueTime < *(_QWORD *)&SharedUserData.InterruptTime.LowPart
+          && *(_QWORD *)&SharedUserData.InterruptTime.LowPart - NextTickDueTime > v12 )
         {
-          v12 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v19;
+          v12 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart - NextTickDueTime;
         }
         if ( v12 > v62 )
         {
@@ -162,7 +162,7 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
       v26 = v60;
       do
       {
-        IopAddMinidumpPrcbForWatchdogViolation(*v25, a6, v12, v13);
+        IopAddMinidumpPrcbForWatchdogViolation(*v25, (__int64)a6, v12, v13);
         v25 += 2;
         --v26;
       }
@@ -170,7 +170,7 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
     }
     if ( (unsigned int)v24 > 1 )
     {
-      v27 = *(_DWORD *)(a6 + 36);
+      Number = a6->Number;
       v28 = 0;
       v29 = 0;
       v30 = &v56;
@@ -178,23 +178,23 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
       do
       {
         v32 = *v30;
-        v33 = *(_DWORD *)(*v30 + 36);
-        v34 = *(_QWORD *)(*v30 + 192);
-        if ( v33 <= v27 )
+        v33 = (*v30)->Number;
+        SchedulerSubNode = (*v30)->SchedulerSubNode;
+        if ( v33 <= Number )
         {
-          v33 = v27;
+          v33 = Number;
         }
-        v27 = v33;
-        if ( IopIsAddressRangeValid(*(_QWORD *)(*v30 + 192), 768LL) )
+        Number = v33;
+        if ( IopIsAddressRangeValid((__int64)(*v30)->SchedulerSubNode, 768LL) )
         {
-          v37 = *(unsigned __int16 *)(v34 + 140);
+          v37 = SchedulerSubNode->Affinity.Reserved[1];
           if ( v37 <= v29 )
           {
             v37 = v29;
           }
           v29 = v37;
-          IopAddTriageDumpDataBlockToArray(v34, (PVOID)0x300, v35, v36);
-          v38 = (unsigned __int16 *)*((_QWORD *)&KeNodeBlock + *(unsigned __int16 *)(*(_QWORD *)(v32 + 192) + 138LL));
+          IopAddTriageDumpDataBlockToArray((ULONG)SchedulerSubNode, (PVOID)0x300, v35, v36);
+          v38 = (unsigned __int16 *)*((_QWORD *)&KeNodeBlock + v32->SchedulerSubNode->Affinity.Reserved[0]);
           if ( IopIsAddressRangeValid((__int64)v38, 824LL) )
           {
             v39 = *v38;
@@ -210,7 +210,7 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
         --v31;
       }
       while ( v31 );
-      IopAddTriageDumpDataBlockToArray((ULONG)&KiProcessorBlock, (PVOID)(8 * v27 + 8), v35, v36);
+      IopAddTriageDumpDataBlockToArray((ULONG)&KiProcessorBlock, (PVOID)(8 * Number + 8), v35, v36);
       IopAddTriageDumpDataBlockToArray((ULONG)&KeNumberProcessors_0, (PVOID)4, v40, v41);
       IopAddTriageDumpDataBlockToArray((ULONG)&KeActiveProcessors, (PVOID)0x108, v42, v43);
       IopAddTriageDumpDataBlockToArray((ULONG)&KiActiveGroups, (PVOID)2, v44, v45);
@@ -223,13 +223,13 @@ void __fastcall IopUpdateMinidumpContextForWatchdogViolation(
   }
   else
   {
-    v10 = *(_QWORD *)(a6 + 33560);
-    if ( v10 )
+    DpcLog = a6->DpcLog;
+    if ( DpcLog )
     {
-      v11 = (void *)*(unsigned int *)(a6 + 33572);
-      if ( (_DWORD)v11 )
+      DpcLogBufferSize = (void *)a6->DpcLogBufferSize;
+      if ( (_DWORD)DpcLogBufferSize )
       {
-        IoAddTriageDumpDataBlock(v10, v11);
+        IoAddTriageDumpDataBlock((__int64)DpcLog, DpcLogBufferSize);
       }
     }
   }

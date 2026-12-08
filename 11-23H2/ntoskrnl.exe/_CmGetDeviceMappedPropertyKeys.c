@@ -19,9 +19,9 @@ __int64 __fastcall CmGetDeviceMappedPropertyKeys(
         unsigned int *a7)
 {
   unsigned int *v7; // rbx
-  __int64 *v8; // rsi
+  const DEVPROPKEY **v8; // rsi
   unsigned int v11; // ebp
-  __int64 v12; // rdi
+  const DEVPROPKEY *v12; // rdi
   __int64 result; // rax
   __int64 v14; // rax
   __int64 v15; // rcx
@@ -39,13 +39,13 @@ __int64 __fastcall CmGetDeviceMappedPropertyKeys(
   __int64 v27; // rcx
   unsigned int v28; // ecx
   unsigned int v29[18]; // [rsp+50h] [rbp-48h] BYREF
-  __int64 v30; // [rsp+A0h] [rbp+8h]
+  size_t v30; // [rsp+A0h] [rbp+8h]
   const wchar_t *v31; // [rsp+A8h] [rbp+10h]
 
   v31 = a2;
   v30 = a1;
   v7 = a7;
-  v8 = (__int64 *)&CmDeviceRegPropMap;
+  v8 = (const DEVPROPKEY **)&CmDeviceRegPropMap;
   v29[0] = 0;
   *a7 = 0;
   LODWORD(a7) = 0;
@@ -66,8 +66,8 @@ __int64 __fastcall CmGetDeviceMappedPropertyKeys(
           if ( (unsigned int)v14 < a6 )
           {
             v15 = 5 * v14;
-            *(_OWORD *)(a5 + 4 * v15) = *(_OWORD *)v12;
-            *(_DWORD *)(a5 + 4 * v15 + 16) = *(_DWORD *)(v12 + 16);
+            *(_GUID *)(a5 + 4 * v15) = v12->fmtid;
+            *(_DWORD *)(a5 + 4 * v15 + 16) = v12->pid;
           }
         }
         v16 = *v7 + 1;

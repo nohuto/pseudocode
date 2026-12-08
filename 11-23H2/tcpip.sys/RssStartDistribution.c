@@ -17,10 +17,10 @@ __int64 RssStartDistribution()
   __int64 v3; // rdx
   __int64 v4; // rdx
   __int64 v5; // rdx
-  PVOID Pool2; // rax
+  RTL_BITMAP *Pool2; // rax
   __int64 v7; // rdx
   unsigned __int16 v8; // cx
-  unsigned int v9; // edi
+  int v9; // edi
   unsigned int v10; // ebx
   USHORT MaximumGroupCount; // dx
   _SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX Information; // [rsp+20h] [rbp-50h] BYREF
@@ -83,27 +83,27 @@ __int64 RssStartDistribution()
   memset(qword_1C02232C0, 0, sizeof(qword_1C02232C0));
   LOBYTE(v1) = 4;
   memset(byte_1C02236C0, v1, sizeof(byte_1C02236C0));
-  BitMap = RssAllocateBitMap((__int64)&BitMapHeader, v2, 0x70737352u);
+  BitMap = RssAllocateBitMap(&BitMapHeader, v2, 0x70737352u);
   if ( BitMap < 0 )
   {
     goto LABEL_27;
   }
-  BitMap = RssAllocateBitMap((__int64)&stru_1C0223DF0, v3, 0x70737352u);
+  BitMap = RssAllocateBitMap(&stru_1C0223DF0, v3, 0x70737352u);
   if ( BitMap < 0 )
   {
     goto LABEL_27;
   }
-  BitMap = RssAllocateBitMap((__int64)&stru_1C0223E00, v4, 0x70737352u);
+  BitMap = RssAllocateBitMap(&stru_1C0223E00, v4, 0x70737352u);
   if ( BitMap < 0 )
   {
     goto LABEL_27;
   }
-  BitMap = RssAllocateBitMap((__int64)&Destination, v5, 0x70737352u);
+  BitMap = RssAllocateBitMap(&Destination, v5, 0x70737352u);
   if ( BitMap < 0 )
   {
     goto LABEL_27;
   }
-  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 16LL * (unsigned __int16)word_1C0223740, 'pssR');
+  Pool2 = (RTL_BITMAP *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 16LL * (unsigned __int16)word_1C0223740, 'pssR');
   qword_1C0223750 = Pool2;
   if ( !Pool2 )
   {
@@ -164,17 +164,17 @@ LABEL_13:
   }
   while ( 1 )
   {
-    BitMap = RssAllocateBitMap((__int64)Pool2 + 16 * v9, v7, 0x70737352u);
+    BitMap = RssAllocateBitMap(&Pool2[v9], v7, 0x70737352u);
     if ( BitMap < 0 )
     {
       break;
     }
     v8 = word_1C0223740;
-    if ( ++v9 >= (unsigned __int16)word_1C0223740 )
+    if ( ++v9 >= (unsigned int)(unsigned __int16)word_1C0223740 )
     {
       goto LABEL_13;
     }
-    Pool2 = qword_1C0223750;
+    Pool2 = (RTL_BITMAP *)qword_1C0223750;
   }
 LABEL_27:
   RssStartedModules |= 8uLL;

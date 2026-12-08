@@ -85,8 +85,8 @@ void winrt::Windows::Internal::Shell::implementation::WindowTabHost::SyncGlobalT
   __int64 v54; // [rsp+128h] [rbp+67h] BYREF
   __int64 v55; // [rsp+130h] [rbp+6Fh] BYREF
   __int64 *v56; // [rsp+140h] [rbp+7Fh] BYREF
-  va_list va; // [rsp+140h] [rbp+7Fh]
   va_list va1; // [rsp+148h] [rbp+87h] BYREF
+  va_list va; // [rsp+140h] [rbp+7Fh]
 
   va_start(va1, a3);
   va_start(va, a3);

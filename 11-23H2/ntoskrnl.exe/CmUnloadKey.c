@@ -34,7 +34,7 @@
 
 __int64 __fastcall CmUnloadKey(__int64 a1, int a2, char a3, void *a4)
 {
-  HANDLE v4; // r12
+  void *v4; // r12
   KPROCESSOR_MODE PreviousMode; // r15
   PVOID v7; // rsi
   char v8; // r13
@@ -184,7 +184,7 @@ LABEL_54:
   }
   DWORD2(v41[1]) = 0;
   LODWORD(v41[0]) = 4;
-  v19 = ObReferenceObjectByNameEx((__int64)&v36, 0LL, 0, (__int64)CmKeyObjectType, 0, (__int64)v41, &Object);
+  v19 = ObReferenceObjectByNameEx((__int64)&v36, 0LL, 0, (POBJECT_TYPE)CmKeyObjectType, 0, (__int64)v41, &Object);
   if ( v19 == -1073741772 )
   {
     v19 = -1073741811;

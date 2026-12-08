@@ -57,7 +57,11 @@ void __fastcall xxxForceUpdateWindowTreeDpiAwarenessContext(struct tagWND *a1, u
   WindowCompositedDpiContext = GetWindowCompositedDpiContext(a1);
   GetMonitorRectForDpi(&v18, v13, (WindowCompositedDpiContext >> 8) & 0x1FF);
   UserSessionState = W32GetUserSessionState(v14);
-  PostMessage(a1, 126LL, *(unsigned __int16 *)(*(_QWORD *)(UserSessionState + 21056) + 6996LL));
+  PostMessage(
+    a1,
+    0x7Eu,
+    *(unsigned __int16 *)(*(_QWORD *)(UserSessionState + 21056) + 6996LL),
+    (unsigned __int16)(v18.m128i_i16[4] - v18.m128i_i16[0]) | ((unsigned __int16)(v18.m128i_i16[6] - v18.m128i_i16[2]) << 16));
   if ( (((unsigned __int16)((unsigned int)v5 >> 8) ^ (unsigned __int16)(v7 >> 8)) & 0x1FF) != 0 )
   {
     PostEventMessageEx(
@@ -84,7 +88,7 @@ void __fastcall xxxForceUpdateWindowTreeDpiAwarenessContext(struct tagWND *a1, u
     goto LABEL_8;
   }
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(&v18, (__int64)a1);
-  xxxSetWindowPos(a1, 0, 0, 55);
+  xxxSetWindowPos(a1, 0LL, 0, 0, 0, 0, 55);
   v9 = (struct tagWND *)*((_QWORD *)a1 + 14);
   for ( i = &v18; ; i = (__m128i *)BugCheckParameter3 )
   {

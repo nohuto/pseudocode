@@ -8,5 +8,5 @@
 
 BOOLEAN RtlOwnerAcesPresent(PACL pAcl)
 {
-  return RtlpOwnerAcesPresent(0, (__int64)pAcl);
+  return RtlpOwnerAcesPresent(0, pAcl);
 }

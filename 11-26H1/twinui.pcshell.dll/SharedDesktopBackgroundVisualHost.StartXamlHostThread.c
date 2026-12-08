@@ -56,10 +56,10 @@ char __fastcall SharedDesktopBackgroundVisualHost::StartXamlHostThread(SharedDes
     v9 = 0;
     v10 = 0LL;
     v6 = SHCreateThreadWithHandle(
-           lambda_b826e61a9471a58a2220c80ea84bd06a_::_lambda_invoker_cdecl_,
+           (LPTHREAD_START_ROUTINE)lambda_b826e61a9471a58a2220c80ea84bd06a_::_lambda_invoker_cdecl_,
            pData,
            0xC000u,
-           lambda_3a06c2c252ae701a17f26d0b735b6b61_::_lambda_invoker_cdecl_,
+           (LPTHREAD_START_ROUTINE)lambda_3a06c2c252ae701a17f26d0b735b6b61_::_lambda_invoker_cdecl_,
            &pHandle);
     try
     {

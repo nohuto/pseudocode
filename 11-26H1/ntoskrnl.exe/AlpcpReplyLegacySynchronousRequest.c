@@ -281,7 +281,7 @@ LABEL_20:
         }
         else
         {
-          KeReleaseSemaphoreEx(v21 + 1304, 1, 1, v22, 0, 0LL);
+          KeReleaseSemaphoreEx((_KSEMAPHORE *)(v21 + 1304), 1, 1, v22, 0, 0LL);
         }
         return (unsigned int)v5;
       }

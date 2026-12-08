@@ -19,7 +19,7 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, struct tagPOINT *a2)
+__int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, const struct tagPOINT *a2)
 {
   void **v4; // rdi
   struct IItem *v5; // rdx
@@ -37,7 +37,7 @@ __int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, struct tagP
     CAutoWaitCursor::CAutoWaitCursor((CAutoWaitCursor *)v7, *((struct IUnknown **)this + 36));
     if ( (int)CDefView::GetGroupBy((CDefView *)((char *)this - 320), &v13, 0LL) >= 0 )
     {
-      if ( (unsigned int)operator==((__int64)&v13, (__int64)&PKEY_ItemSearchLocation) )
+      if ( (unsigned int)operator==((__int64)&v13, (__int64)PKEY_ItemSearchLocation) )
       {
         Point = *a2;
         ScreenToClient(*((HWND *)this + 46), &Point);
@@ -87,7 +87,7 @@ __int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, struct tagP
       }
     }
     CAutoWaitCursor::~CAutoWaitCursor(v7);
-    CDefView::DoBackgroundContextMenu(v4, a2, 0);
+    CDefView::DoBackgroundContextMenu(v4, (struct tagPOINT *)a2, 0);
     SafeRelease<IShellFolder2>((__int64 *)this + 44);
   }
   return 0LL;

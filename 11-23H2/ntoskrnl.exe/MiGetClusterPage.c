@@ -62,7 +62,7 @@ __int64 __fastcall MiGetClusterPage(
   unsigned __int64 v41; // [rsp+60h] [rbp-A0h] BYREF
   unsigned __int64 v42[2]; // [rsp+68h] [rbp-98h] BYREF
   _BYTE *v43; // [rsp+78h] [rbp-88h]
-  __int128 v44; // [rsp+80h] [rbp-80h] BYREF
+  LIST_ENTRY v44; // [rsp+80h] [rbp-80h] BYREF
   _QWORD v45[30]; // [rsp+90h] [rbp-70h] BYREF
 
   v41 = a2;
@@ -86,8 +86,8 @@ __int64 __fastcall MiGetClusterPage(
     return 0LL;
   }
   v12 = (*(_DWORD *)(a1 + 48) >> 12) & 0x7F;
-  MiInitializePageColorBase((__int64)v10, v12, (__int64)&v44);
-  v14 = HIDWORD(v44) >> byte_140C65B4D;
+  MiInitializePageColorBase((__int64)v10, v12, &v44);
+  v14 = HIDWORD(v44.Blink) >> byte_140C65B4D;
   v24 = (*(_DWORD *)(a1 + 48) & 0x200000) == 0;
   LOWORD(v45[0]) = 2;
   v45[1] = v42;

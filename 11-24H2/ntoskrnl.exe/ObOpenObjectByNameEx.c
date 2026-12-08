@@ -80,10 +80,10 @@ __int64 __fastcall ObOpenObjectByNameEx(
   PVOID *p_Next; // rdi
   char *v26; // rsi
   char *v27; // r14
-  __int64 *v28; // r14
+  signed __int64 *v28; // r14
   signed __int64 v29; // rax
   signed __int64 v30; // rdx
-  __int64 v31; // rtt
+  signed __int64 v31; // rtt
   _DMA_ADAPTER *v32; // rcx
   char *v33; // rdi
   __int64 v34; // rax
@@ -92,7 +92,7 @@ __int64 __fastcall ObOpenObjectByNameEx(
   _SLIST_ENTRY *v37; // rdx
   _GENERAL_LOOKASIDE *v38; // rcx
   int v39; // edi
-  unsigned __int64 v40; // r8
+  PACCESS_TOKEN v40; // r8
   _KPROCESS *v41; // rdx
   signed __int64 ActiveProcessors; // rax
   signed __int64 v43; // rtt
@@ -106,34 +106,31 @@ __int64 __fastcall ObOpenObjectByNameEx(
   struct _KTHREAD *v52; // r14
   struct _KPRCB *v53; // rax
   _GENERAL_LOOKASIDE *v54; // r8
-  int v55; // edi
+  LIST_ENTRY *v55; // rdi
   _QWORD *PrimaryToken; // rax
   _QWORD *ClientToken; // rax
-  char v58[8]; // [rsp+28h] [rbp-C9h]
-  __int64 v59; // [rsp+30h] [rbp-C1h]
-  int v60; // [rsp+38h] [rbp-B9h]
   PVOID Object; // [rsp+78h] [rbp-79h] BYREF
   _KPROCESS *Process; // [rsp+80h] [rbp-71h]
-  __int64 v63; // [rsp+88h] [rbp-69h] BYREF
+  unsigned __int64 v60; // [rsp+88h] [rbp-69h] BYREF
   PSLIST_ENTRY ListEntry[2]; // [rsp+90h] [rbp-61h] BYREF
-  _QWORD *v65; // [rsp+A0h] [rbp-51h] BYREF
-  __int128 v66; // [rsp+A8h] [rbp-49h]
+  _QWORD *v62; // [rsp+A0h] [rbp-51h] BYREF
+  __int128 v63; // [rsp+A8h] [rbp-49h]
   struct _LIST_ENTRY *Flink; // [rsp+B8h] [rbp-39h]
-  __int128 v68; // [rsp+C8h] [rbp-29h] BYREF
-  __int128 v69; // [rsp+D8h] [rbp-19h]
-  __int128 v70; // [rsp+E8h] [rbp-9h]
-  __int64 v71; // [rsp+F8h] [rbp+7h]
-  __int64 v72; // [rsp+138h] [rbp+47h] BYREF
+  __int128 v65; // [rsp+C8h] [rbp-29h] BYREF
+  __int128 v66; // [rsp+D8h] [rbp-19h]
+  __int128 v67; // [rsp+E8h] [rbp-9h]
+  __int64 v68; // [rsp+F8h] [rbp+7h]
+  __int64 v69; // [rsp+138h] [rbp+47h] BYREF
 
-  v71 = 0LL;
+  v68 = 0LL;
   Object = 0LL;
-  LODWORD(v72) = 0;
-  v63 = 0LL;
+  LODWORD(v69) = 0;
+  v60 = 0LL;
   *a8 = 0LL;
   *(_OWORD *)ListEntry = 0LL;
-  v68 = 0LL;
-  v69 = 0LL;
-  v70 = 0LL;
+  v65 = 0LL;
+  v66 = 0LL;
+  v67 = 0LL;
   if ( !a1 || !a2 )
   {
     return 3221225485LL;
@@ -187,7 +184,7 @@ __int64 __fastcall ObOpenObjectByNameEx(
   {
     CurrentThread = KeGetCurrentThread();
     p_GenericMapping = &a2->TypeInfo.GenericMapping;
-    v66 = 0LL;
+    v63 = 0LL;
     Process = CurrentThread->ApcState.Process;
     Flink = Process[1].Header.WaitListHead.Flink;
     if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
@@ -198,7 +195,7 @@ __int64 __fastcall ObOpenObjectByNameEx(
       {
         v20 = (_QWORD *)(*(_QWORD *)((char *)&CurrentThread[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
         ObfReferenceObjectWithTag(v20, 'uSeS');
-        LODWORD(v66) = *((_DWORD *)&CurrentThread[1].0 + 1) & 3;
+        LODWORD(v63) = *((_DWORD *)&CurrentThread[1].0 + 1) & 3;
       }
       else
       {
@@ -211,9 +208,9 @@ __int64 __fastcall ObOpenObjectByNameEx(
     {
       v20 = 0LL;
     }
-    v65 = v20;
+    v62 = v20;
     v21 = PsReferencePrimaryTokenWithTag((__int64)Process, 0x75536553u);
-    *((_QWORD *)&v66 + 1) = v21;
+    *((_QWORD *)&v63 + 1) = v21;
     if ( SeTokenLeakTracking )
     {
       if ( v21 )
@@ -223,18 +220,18 @@ __int64 __fastcall ObOpenObjectByNameEx(
         {
           __debugbreak();
         }
-        v20 = v65;
+        v20 = v62;
       }
       if ( v20 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v20[143] + 284LL));
-        if ( v65 == (_QWORD *)SepTokenLeakToken )
+        if ( v62 == (_QWORD *)SepTokenLeakToken )
         {
           __debugbreak();
         }
       }
     }
-    v22 = SepCreateAccessStateFromSubjectContext(&v65, v14, &v14[14].Next, a5, p_GenericMapping);
+    v22 = SepCreateAccessStateFromSubjectContext(&v62, v14, &v14[14].Next, a5, p_GenericMapping);
     if ( v22 < 0 )
     {
       goto LABEL_49;
@@ -272,7 +269,7 @@ LABEL_18:
                          Silo,
                          a4,
                          &v14[28],
-                         (int *)&v72,
+                         (int *)&v69,
                          (ULONG_PTR *)&Object);
     v22 = (int)Process;
     if ( (int)Process >= 0 )
@@ -286,7 +283,7 @@ LABEL_18:
       v27 = (char *)*p_Next;
       if ( *p_Next )
       {
-        v28 = (__int64 *)(v27 + 296);
+        v28 = (signed __int64 *)(v27 + 296);
         _m_prefetchw(v28);
         v29 = *v28;
         v30 = *v28 - 16;
@@ -367,23 +364,20 @@ LABEL_18:
       {
         if ( SepLearningModeTokenCount )
         {
-          *((_QWORD *)&v69 + 1) = ListEntry;
-          *(_QWORD *)&v69 = &a2->Name;
-          *(_QWORD *)&v70 = *((_QWORD *)&v14[10].Next + 1);
-          SeSetLearningModeObjectInformation((__int64)&v68);
+          *((_QWORD *)&v66 + 1) = ListEntry;
+          *(_QWORD *)&v66 = &a2->Name;
+          *(_QWORD *)&v67 = *((_QWORD *)&v14[10].Next + 1);
+          SeSetLearningModeObjectInformation((__int64)&v65);
           v32 = (_DMA_ADAPTER *)Object;
         }
         if ( ObpTraceFlags )
         {
-          v55 = (_DWORD)v32 - 48;
-          ObpPushStackInfo((_DWORD)v32 - 48);
-          ObpPushStackInfo(v55);
+          v55 = (LIST_ENTRY *)&v32[-3];
+          ObpPushStackInfo((LIST_ENTRY *)&v32[-3], 0, 1u, 0x746C6644u);
+          ObpPushStackInfo(v55, 1, 1u, 0x6E48624Fu);
           v32 = (_DMA_ADAPTER *)Object;
         }
-        LOBYTE(v60) = a3;
-        LODWORD(v59) = v14[10].Next;
-        *(_DWORD *)v58 = 0;
-        v39 = ObpCreateHandle((unsigned int)v27, v32, 0LL, a4, *(_QWORD *)v58, v59, v60, 0LL, v72, 0LL, &v63);
+        v39 = ObpCreateHandle((int)v27, (__int64)v32, 0, (__int64)a4, 0, (__int16)v14[10].Next, a3, 0LL, v69, 0LL, &v60);
         if ( v39 < 0 )
         {
           ObfDereferenceObjectWithTag(Object, 'nHbO');
@@ -392,7 +386,7 @@ LABEL_18:
         else
         {
           v22 = (int)Process;
-          *a8 = v63;
+          *a8 = v60;
         }
       }
       if ( v26 )
@@ -412,7 +406,7 @@ LABEL_18:
 LABEL_49:
   if ( a4 == (struct _ACCESS_STATE *)v14 )
   {
-    SepDeleteAccessState((__int64)a4);
+    SepDeleteAccessState(a4);
     if ( SeTokenLeakTracking )
     {
       PrimaryToken = a4->SubjectSecurityContext.PrimaryToken;
@@ -434,15 +428,15 @@ LABEL_49:
         }
       }
     }
-    v40 = (unsigned __int64)a4->SubjectSecurityContext.PrimaryToken;
+    v40 = a4->SubjectSecurityContext.PrimaryToken;
     v41 = KeGetCurrentThread()->ApcState.Process;
     _m_prefetchw(&v41[1].ActiveProcessors);
     ActiveProcessors = (signed __int64)v41[1].ActiveProcessors;
     do
     {
-      if ( (v40 ^ ActiveProcessors) >= 0xF )
+      if ( ((unsigned __int64)v40 ^ ActiveProcessors) >= 0xF )
       {
-        ObfDereferenceObjectWithTag((PVOID)v40, 'uSeS');
+        ObfDereferenceObjectWithTag(v40, 'uSeS');
         goto LABEL_56;
       }
       v43 = ActiveProcessors;
@@ -454,7 +448,7 @@ LABEL_49:
     while ( v43 != ActiveProcessors );
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v40 - 48);
+      ObpPushStackInfo((LIST_ENTRY *)v40 - 3, 0, 1u, 0x75536553u);
     }
 LABEL_56:
     v44 = a4->SubjectSecurityContext.ClientToken;

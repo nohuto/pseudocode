@@ -13,25 +13,25 @@
  *     KiExitThreadWait
  */
 
-char __fastcall KiFastExitThreadWait(struct _KPRCB *a1, __int64 a2, char a3)
+char __fastcall KiFastExitThreadWait(struct _KPRCB *a1, struct _KTHREAD *a2, char a3)
 {
   signed __int32 v7[10]; // [rsp+0h] [rbp-28h] BYREF
   int v8; // [rsp+48h] [rbp+20h] BYREF
 
-  *(_BYTE *)(a2 + 388) = 2;
+  a2->WaitBlockFill6[68] = 2;
   _InterlockedOr(v7, 0);
-  if ( *(_QWORD *)(a2 + 64) )
+  if ( a2->ThreadLock )
   {
     v8 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 64), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a2->ThreadLock, 0LL) )
     {
       do
       {
         KeYieldProcessorEx(&v8);
       }
-      while ( *(_QWORD *)(a2 + 64) );
+      while ( a2->ThreadLock );
     }
-    *(_QWORD *)(a2 + 64) = 0LL;
+    a2->ThreadLock = 0LL;
   }
-  return KiExitThreadWait(a1, a2, a3);
+  return KiExitThreadWait(a1, (__int64)a2, a3);
 }

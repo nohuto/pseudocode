@@ -13,14 +13,14 @@
 
 __int64 __fastcall SeComputeCreatorDeniedRights(
         struct _SECURITY_SUBJECT_CONTEXT *a1,
-        __int64 a2,
+        PACCESS_STATE a2,
         int a3,
         unsigned int *a4)
 {
   unsigned int *v5; // r14
   __int16 v6; // r12
   __int64 v7; // rax
-  __int64 v8; // rcx
+  ACL *v8; // rcx
   void *ScopedPolicySid; // rax
   int Cap; // eax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v11; // rdx
@@ -84,7 +84,7 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
   {
     return 0LL;
   }
-  v5 = *(unsigned int **)(*(_QWORD *)(a2 + 72) + 48LL);
+  v5 = (unsigned int *)*((_QWORD *)a2->AuxData + 6);
   SecurityDescriptor = v5;
   if ( !v5 )
   {
@@ -95,7 +95,7 @@ __int64 __fastcall SeComputeCreatorDeniedRights(
     }
     else
     {
-      v5 = *(unsigned int **)(a2 + 64);
+      v5 = (unsigned int *)a2->SecurityDescriptor;
       SecurityDescriptor = v5;
       if ( !v5 )
       {
@@ -183,7 +183,7 @@ LABEL_6:
       v7 = v5[3];
       if ( (_DWORD)v7 )
       {
-        v8 = (__int64)v5 + v7;
+        v8 = (ACL *)((char *)v5 + v7);
       }
       else
       {
@@ -192,7 +192,7 @@ LABEL_6:
     }
     else
     {
-      v8 = *((_QWORD *)v5 + 3);
+      v8 = (ACL *)*((_QWORD *)v5 + 3);
     }
   }
   else

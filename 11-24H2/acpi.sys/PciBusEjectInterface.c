@@ -8,11 +8,11 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall PciBusEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall PciBusEjectInterface(ULONG_PTR a1, PIRP a2)
 {
   __int64 DeviceExtension; // rax
-  __int64 v4; // r9
-  __int64 v6; // r8
+  _IO_STACK_LOCATION *CurrentStackLocation; // r9
+  _LARGE_INTEGER ByteOffset; // r8
   __int64 v7; // r8
   __int64 v8; // r8
   __int64 v9; // r8
@@ -24,19 +24,19 @@ __int64 __fastcall PciBusEjectInterface(ULONG_PTR a1, __int64 a2)
   _QWORD *v15; // rcx
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v4 = *(_QWORD *)(a2 + 184);
-  if ( *(_WORD *)(v4 + 16) < 0x40u )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.QueryInterface.Size < 0x40u )
   {
     return 3221225485LL;
   }
-  if ( *(_WORD *)(v4 + 18) > 2u )
+  if ( CurrentStackLocation->Parameters.QueryInterface.Version > 2u )
   {
     return 3221225659LL;
   }
-  v6 = *(_QWORD *)(v4 + 24);
-  *(_DWORD *)v6 = 131136;
-  *(_QWORD *)(v6 + 8) = DeviceExtension;
-  AcpiGetDriverProxyEndpoint((_QWORD *)(v6 + 16), (__int64)AcpiInterfaceDereference);
+  ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
+  *(_DWORD *)ByteOffset.QuadPart = 131136;
+  *(_QWORD *)(ByteOffset.QuadPart + 8) = DeviceExtension;
+  AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 16), (__int64)AcpiInterfaceDereference);
   AcpiGetDriverProxyEndpoint((_QWORD *)(v7 + 24), (__int64)AcpiInterfaceDereference);
   AcpiGetDriverProxyEndpoint((_QWORD *)(v8 + 32), (__int64)AcpiWrapperReadConfig);
   AcpiGetDriverProxyEndpoint((_QWORD *)(v9 + 40), (__int64)AcpiWrapperWriteConfig);

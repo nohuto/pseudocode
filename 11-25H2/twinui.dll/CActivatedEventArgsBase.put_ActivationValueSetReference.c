@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CActivatedEventArgsBase::put_ActivationValueSetReference(RTL_SRWLOCK *this, struct IInspectable *a2)
 {
-  struct IInspectable *Ptr; // [rsp+30h] [rbp+8h] BYREF
+  void *Ptr; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v6; // [rsp+38h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v6, this + 15);
@@ -20,7 +20,7 @@ __int64 __fastcall CActivatedEventArgsBase::put_ActivationValueSetReference(RTL_
   {
     Ptr = a2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&Ptr);
-    Ptr = (struct IInspectable *)this[7].Ptr;
+    Ptr = this[7].Ptr;
     this[7].Ptr = a2;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&Ptr);
   }

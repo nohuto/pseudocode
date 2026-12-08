@@ -28,14 +28,14 @@ void __fastcall CFindMyMouseVisual::CycleAnimation_::_13_::_lambda_1_::operator(
   __int128 v8; // [rsp+60h] [rbp-18h]
   _RTL_CRITICAL_SECTION *v9; // [rsp+90h] [rbp+18h] BYREF
   __int64 v10; // [rsp+98h] [rbp+20h] BYREF
-  __int64 v11; // [rsp+A0h] [rbp+28h] BYREF
+  struct IUnknown v11; // [rsp+A0h] [rbp+28h] BYREF
   __int64 v12; // [rsp+A8h] [rbp+30h] BYREF
 
-  v11 = a3;
+  v11.lpVtbl = (IUnknownVtbl *)a3;
   v10 = a2;
   v9 = &CDesktopManager::s_csDwmInstance;
   EnterCriticalSection(&CDesktopManager::s_csDwmInstance);
-  LODWORD(v11) = 1;
+  LODWORD(v11.lpVtbl) = 1;
   winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateScopedBatch(
     (__int64 **)(a1 + 64),
     &v10,
@@ -56,13 +56,13 @@ void __fastcall CFindMyMouseVisual::CycleAnimation_::_13_::_lambda_1_::operator(
   }
   v8 = *(_OWORD *)(a1 + 72);
   winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::Foundation::IInspectable_winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs_::TypedEventHandler_winrt::Windows::Foundation::IInspectable_winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs____CFindMyMouseVisual::CycleAnimation_::_13_::_lambda_1_::operator()_winrt::Windows::Foundation::IInspectable_const___winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs_const____::_2_::_lambda_1___(
-    &v11,
+    (__int64 *)&v11,
     (__int64)v7);
   winrt::impl::consume_Windows_UI_Composition_ICompositionScopedBatch<winrt::Windows::UI::Composition::ICompositionScopedBatch>::Completed(
     &v10,
     &v12,
     (__int64)&v11);
-  if ( v11 )
+  if ( v11.lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v11);
   }

@@ -19,7 +19,7 @@ void __fastcall IPSecTaskOffloadOffloadCurrentConfigChange(__int64 *a1, _BYTE *a
 {
   __int64 v2; // r13
   __int64 v3; // rbx
-  __int64 v6; // rbp
+  _BYTE *v6; // rbp
   __int64 *v7; // rax
   WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   __int64 *v9; // rsi
@@ -62,7 +62,7 @@ LABEL_10:
   }
   if ( a2[1] >= 2u )
   {
-    v6 = (__int64)(a2 + 112);
+    v6 = a2 + 112;
     if ( RtlCompareMemory(a2 + 112, v7 + 11, 0x20uLL) == 32 )
     {
       v8 = WPP_GLOBAL_Control;
@@ -96,7 +96,7 @@ LABEL_10:
     v12,
     *((_DWORD *)v9 + 32),
     (__int64)(a2 + 52),
-    v6,
+    (__int64)v6,
     v15,
     v12,
     1,

@@ -14,7 +14,7 @@ __int64 __fastcall wil::GetActivationFactory_IInspectable__::_1_::dtor_0(__int64
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 32) &= ~1u;
-    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(*(__int64 **)(a2 + 64));
+    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(*(HSTRING_HEADER **)(a2 + 64));
   }
   return result;
 }

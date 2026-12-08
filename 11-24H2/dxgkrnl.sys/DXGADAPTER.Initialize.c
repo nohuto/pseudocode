@@ -172,7 +172,7 @@ __int64 __fastcall DXGADAPTER::Initialize(DXGADAPTER *this, PDEVICE_OBJECT Devic
   unsigned int v119; // edx
   __int64 v120; // rax
   __int64 v121; // rax
-  unsigned int v122; // ebx
+  _BOOL8 v122; // rbx
   DXGGLOBAL *v123; // rax
   int v124; // eax
   __int64 v125; // r8

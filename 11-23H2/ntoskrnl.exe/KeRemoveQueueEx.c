@@ -64,13 +64,13 @@ ULONG __stdcall KeRemoveQueueEx(
   __int64 v21; // rax
   struct _KPRCB *CurrentPrcb; // rbp
   unsigned __int64 WaitIrql; // r12
-  ULONG_PTR v24; // r14
+  struct _KTHREAD *v24; // r14
   int v25; // ecx
   struct _KPRCB *v26; // rdi
   __int64 NextThread; // rbx
   unsigned __int64 v28; // rdx
   unsigned __int64 v29; // r8
-  __int64 v30; // rcx
+  __int64 CurrentRunTime; // rcx
   unsigned __int64 v31; // rax
   unsigned __int64 v32; // rcx
   bool v33; // zf
@@ -91,7 +91,7 @@ ULONG __stdcall KeRemoveQueueEx(
   void (__fastcall *v48)(_QWORD, _DWORD *, int *, __int64, _PROCESSOR_NUMBER *); // r10
   __int16 v49; // r13
   unsigned int *v50; // r14
-  unsigned __int64 v51; // rbx
+  unsigned __int64 Mask; // rbx
   int v52; // ebp
   unsigned __int8 v53; // di
   __int64 (__fastcall *v54)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *); // rax
@@ -104,7 +104,7 @@ ULONG __stdcall KeRemoveQueueEx(
   int v62; // r14d
   struct _KPRCB *v63; // rbx
   unsigned __int64 v64; // r14
-  ULONG_PTR v65; // rdi
+  struct _KTHREAD *v65; // rdi
   __int64 v66; // rbp
   struct _KPRCB *v67; // rcx
   signed __int32 *v68; // r8
@@ -188,7 +188,7 @@ ULONG __stdcall KeRemoveQueueEx(
   ULONG_PTR BugCheckParameter2; // [rsp+110h] [rbp-2A8h]
   int v148; // [rsp+118h] [rbp-2A0h] BYREF
   __int128 v149; // [rsp+11Ch] [rbp-29Ch]
-  __int128 v150; // [rsp+130h] [rbp-288h] BYREF
+  _GROUP_AFFINITY v150; // [rsp+130h] [rbp-288h] BYREF
   _QWORD v151[34]; // [rsp+140h] [rbp-278h] BYREF
   _QWORD v152[34]; // [rsp+250h] [rbp-168h] BYREF
   int v153; // [rsp+3B0h] [rbp-8h]
@@ -290,18 +290,25 @@ ULONG __stdcall KeRemoveQueueEx(
           WaitIrql = CurrentThread->WaitIrql;
           if ( (unsigned __int8)WaitIrql < 2u )
           {
-            v24 = (ULONG_PTR)CurrentPrcb->CurrentThread;
+            v24 = CurrentPrcb->CurrentThread;
             if ( CurrentPrcb->NextThread )
             {
-              v25 = *(unsigned __int8 *)(v24 + 792) | *(unsigned __int8 *)(v24 + 870);
+              v25 = v24->AbEntrySummary | v24->AbOrphanedEntrySummary;
               v134 = 0LL;
               if ( v25 != 63 )
               {
                 v26 = KeGetCurrentPrcb();
                 v144 = 0LL;
-                KiAbProcessThreadLocks(v24, 1, 1, 1, (unsigned __int64)&v134, &v144, &v26->AbSelfIoBoostsList.Next);
+                KiAbProcessThreadLocks(
+                  (__int64)v24,
+                  1,
+                  1,
+                  1,
+                  (unsigned __int64)&v134,
+                  &v144,
+                  &v26->AbSelfIoBoostsList.Next);
                 KiAbPropagateBoosts(&v144, &v26->AbSelfIoBoostsList.Next, (unsigned __int64)&v134);
-                KiReadyDeferredReadyList((__int64)v26, &v134);
+                KiReadyDeferredReadyList(v26, &v134);
               }
               v131 = 0;
               v146 = (unsigned __int64)CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
@@ -319,20 +326,20 @@ ULONG __stdcall KeRemoveQueueEx(
               CurrentPrcb->NestingLevel = 1;
               v28 = __rdtsc();
               v29 = v28 - CurrentPrcb->StartCycles;
-              *(_QWORD *)(v24 + 72) += v29;
-              v30 = *(unsigned int *)(v24 + 80);
+              v24->CycleTime += v29;
+              CurrentRunTime = v24->CurrentRunTime;
               v31 = v29 * CurrentPrcb->CpuCycleScalingFactor;
               CurrentPrcb->StartCycles = v28;
-              v32 = (v31 >> 16) + v30;
+              v32 = (v31 >> 16) + CurrentRunTime;
               if ( v32 > 0xFFFFFFFF )
               {
                 LODWORD(v32) = -1;
               }
-              v33 = (*(_BYTE *)(v24 + 2) & 0xBE) == 0;
-              *(_DWORD *)(v24 + 80) = v32;
+              v33 = (v24->Header.Size & 0xBE) == 0;
+              v24->CurrentRunTime = v32;
               if ( !v33 )
               {
-                KiEndThreadAccountingPeriodEx(CurrentPrcb, v24, v29, 1);
+                KiEndThreadAccountingPeriodEx(CurrentPrcb, (__int64)v24, v29, 1);
               }
               v34 = KeGetCurrentPrcb();
               v35 = (signed __int32 *)v34->SchedulerAssist;
@@ -360,10 +367,10 @@ ULONG __stdcall KeRemoveQueueEx(
                                               + SharedUserData.TickCount.LowPart;
               }
               *(_BYTE *)(NextThread + 388) = 2;
-              *(_BYTE *)(v24 + 643) = 32;
-              *(_BYTE *)(v24 + 390) = WaitIrql;
+              v24->WaitReason = 32;
+              v24->WaitIrql = WaitIrql;
               KiQueueReadyThread(CurrentPrcb, (__int64 *)&v146, v24);
-              if ( !(unsigned __int8)KiSwapContext(v24, NextThread, (unsigned __int8)WaitIrql) )
+              if ( !(unsigned __int8)KiSwapContext((__int64)v24, NextThread, (unsigned __int8)WaitIrql) )
               {
                 goto LABEL_64;
               }
@@ -385,7 +392,7 @@ ULONG __stdcall KeRemoveQueueEx(
             }
             else
             {
-              if ( (*(_DWORD *)(v24 + 116) & 0x40) == 0 )
+              if ( (v24->MiscFlags & 0x40) == 0 )
               {
                 goto LABEL_64;
               }
@@ -406,7 +413,7 @@ ULONG __stdcall KeRemoveQueueEx(
               }
             }
             __writecr8(1uLL);
-            *(_DWORD *)(v24 + 116) &= ~0x40u;
+            v24->MiscFlags &= ~0x40u;
             KiDeliverApc(0, 0LL, 0LL);
 LABEL_64:
             if ( (_DWORD)KiIrqlFlags )
@@ -488,24 +495,24 @@ LABEL_98:
             {
               do
               {
-                if ( (unsigned int)KeAndGroupAffinityEx(v151, (__int64)(v50 + 2), (char *)&v150) )
+                if ( (unsigned int)KeAndGroupAffinityEx(v151, (_GROUP_AFFINITY *)(v50 + 2), &v150) )
                 {
-                  v51 = v150;
+                  Mask = v150.Mask;
                   v52 = 0;
                   LODWORD(v127) = 6;
                   v53 = 0;
                   *((_QWORD *)&v127 + 1) = *v50;
-                  ProcNumber.Group = WORD4(v150);
-                  for ( ProcNumber.Number = 0; v51; ProcNumber.Number = v53 )
+                  ProcNumber.Group = v150.Group;
+                  for ( ProcNumber.Number = 0; Mask; ProcNumber.Number = v53 )
                   {
-                    if ( (v51 & 1) != 0 )
+                    if ( (Mask & 1) != 0 )
                     {
                       v121[0] = KeGetProcessorIndexFromNumber(&ProcNumber);
                       v52 |= *(_DWORD *)(HalpInterruptTargets + 24LL * v121[0] + 12);
                       HIDWORD(v127) = v52;
                     }
                     ++v53;
-                    v51 >>= 1;
+                    Mask >>= 1;
                   }
                   v135[0] = -1;
                   v135[1] = 1;
@@ -615,7 +622,7 @@ LABEL_97:
             while ( CurrentThread->ThreadLock );
           }
         }
-        v78 = KiTestForAlertPending((__int64)CurrentThread, v8, v11, 1);
+        v78 = KiTestForAlertPending(CurrentThread, v8, v11, 1);
         v79 = v78;
         if ( !v78 )
         {
@@ -639,15 +646,15 @@ LABEL_97:
       }
       else
       {
-        v65 = (ULONG_PTR)v63->CurrentThread;
+        v65 = v63->CurrentThread;
         if ( v63->NextThread )
         {
-          KiAbProcessContextSwitch((__int64)v63->CurrentThread, 0);
+          KiAbProcessContextSwitch(v63->CurrentThread, 0);
           KiAcquirePrcbLocksForIsolationUnit((__int64)v63, 0, v145);
           v66 = (__int64)v63->NextThread;
           v63->NextThread = 0LL;
           _disable();
-          KiEndThreadCycleAccumulation((__int64)v63, v65, 0LL);
+          KiEndThreadCycleAccumulation(v63, (__int64)v65, 0LL);
           v67 = KeGetCurrentPrcb();
           v68 = (signed __int32 *)v67->SchedulerAssist;
           if ( v68 )
@@ -672,10 +679,10 @@ LABEL_97:
             *(_DWORD *)(v66 + 132) = *(_DWORD *)(v66 + 132) - *(_DWORD *)(v66 + 436) + SharedUserData.TickCount.LowPart;
           }
           *(_BYTE *)(v66 + 388) = 2;
-          *(_BYTE *)(v65 + 643) = 32;
-          *(_BYTE *)(v65 + 390) = v64;
+          v65->WaitReason = 32;
+          v65->WaitIrql = v64;
           KiQueueReadyThread(v63, v145, v65);
-          if ( (unsigned __int8)KiSwapContext(v65, v66, (unsigned __int8)v64) )
+          if ( (unsigned __int8)KiSwapContext((__int64)v65, v66, (unsigned __int8)v64) )
           {
             if ( (_DWORD)KiIrqlFlags )
             {
@@ -693,12 +700,12 @@ LABEL_97:
               }
             }
             __writecr8(1uLL);
-            *(_DWORD *)(v65 + 116) &= ~0x40u;
+            v65->MiscFlags &= ~0x40u;
             KiDeliverApc(0, 0LL, 0LL);
           }
           v7 = v122;
         }
-        else if ( (*(_DWORD *)(v65 + 116) & 0x40) != 0 )
+        else if ( (v65->MiscFlags & 0x40) != 0 )
         {
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -716,7 +723,7 @@ LABEL_97:
             }
           }
           __writecr8(1uLL);
-          *(_DWORD *)(v65 + 116) &= ~0x40u;
+          v65->MiscFlags &= ~0x40u;
           KiDeliverApc(0, 0LL, 0LL);
         }
         if ( (_DWORD)KiIrqlFlags )
@@ -859,7 +866,7 @@ LABEL_192:
       v91 = 192LL;
     }
     CurrentThread->ThreadLock = 0LL;
-    KiCheckForThreadDispatch((__int64)KeGetCurrentPrcb(), v61);
+    KiCheckForThreadDispatch(KeGetCurrentPrcb(), v61);
     if ( v91 )
     {
       v106 = v122;
@@ -874,7 +881,7 @@ LABEL_193:
     v92 = (unsigned __int64)CurrentThread->Queue;
     if ( v89 != v92 )
     {
-      KiSwitchQueue((__int64)CurrentThread, v89, v92);
+      KiSwitchQueue(CurrentThread, v89, v92);
     }
     v93 = &CurrentThread->320;
     CurrentThread->WaitBlock[0].WaitType = 3;
@@ -963,7 +970,7 @@ LABEL_224:
               v100->Flink = (struct _LIST_ENTRY *)v93;
               _InterlockedAnd((volatile signed __int32 *)v89, 0xFFFFFF7F);
               CurrentThread->WaitBlockCount = 1;
-              v102 = KiCommitThreadWait((ULONG_PTR)CurrentThread, (__int64 *)&CurrentThread->320, v96, v95, 0LL);
+              v102 = KiCommitThreadWait(CurrentThread, (__int64 *)&CurrentThread->320, v96, v95, 0LL);
               CurrentThread->WaitReason = 0;
               if ( v102 == (struct _KPRCB *)256 )
               {
@@ -1070,7 +1077,7 @@ LABEL_274:
   {
     KiProcessThreadWaitList(v119, 1, 0, 2);
   }
-  KiFastExitThreadWait(v119, (__int64)CurrentThread, 1);
+  KiFastExitThreadWait(v119, CurrentThread, 1);
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
     EtwTraceDequeueWork((__int64)CurrentThread, (__int64)v107, v94);

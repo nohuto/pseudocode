@@ -102,7 +102,7 @@ HDC __fastcall hdcOpenDCW(
   }
   else
   {
-    UserSessionState = (_QWORD *)W32GetUserSessionState(v17, v16, v18);
+    UserSessionState = (_QWORD *)W32GetUserSessionState(v17, v16);
     v21 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
             UserSessionState,
             1,

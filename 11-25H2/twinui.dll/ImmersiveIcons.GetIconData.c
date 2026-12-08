@@ -82,7 +82,7 @@ __int64 __fastcall ImmersiveIcons::GetIconData(
   HSTRING v35; // rbx
   __int64 (__fastcall *v36)(HSTRING, GUID *, _QWORD); // rdi
   int v37; // eax
-  int v38; // r15d
+  ULONG v38; // r15d
   __int64 (__fastcall ***v39)(_QWORD, _QWORD, _QWORD); // rbx
   __int64 (__fastcall *v40)(_QWORD, GUID *, __int64 *); // rdi
   int v41; // eax
@@ -95,7 +95,7 @@ __int64 __fastcall ImmersiveIcons::GetIconData(
   __int64 (__fastcall *v48)(HSTRING, GUID *, struct ImmersiveIcons::LoadIconParams **); // rdi
   int v49; // eax
   struct ImmersiveIconsLoggingTelemetry::LoadIconW *v50; // r9
-  int v51; // r12d
+  ULONG v51; // r12d
   int inited; // eax
   __int64 v53; // rdx
   __int64 v54; // rbx
@@ -167,7 +167,7 @@ __int64 __fastcall ImmersiveIcons::GetIconData(
   __int64 v121; // [rsp+B8h] [rbp-48h]
   HSTRING__ v122[4]; // [rsp+C0h] [rbp-40h] BYREF
   __int64 v123; // [rsp+D0h] [rbp-30h]
-  int v124; // [rsp+E0h] [rbp-20h] BYREF
+  ULONG v124; // [rsp+E0h] [rbp-20h] BYREF
   LPVOID v125; // [rsp+E8h] [rbp-18h] BYREF
   unsigned __int16 *v126; // [rsp+F0h] [rbp-10h] BYREF
   __int64 (__fastcall ***v127)(_QWORD, GUID *, __int64 *); // [rsp+F8h] [rbp-8h] BYREF
@@ -850,7 +850,7 @@ LABEL_123:
           &v130,
           &v144,
           &v143,
-          (unsigned int *)&v124,
+          &v124,
           (int *)&string);
       }
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v134);
@@ -894,7 +894,7 @@ LABEL_143:
             (__int64)a4,
             &v130,
             v98,
-            &v124);
+            (int *)&v124);
         }
         *(_QWORD *)a3 = 0LL;
         v99 = string;

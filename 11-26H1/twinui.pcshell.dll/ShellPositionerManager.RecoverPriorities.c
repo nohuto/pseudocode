@@ -47,7 +47,7 @@ __int64 __fastcall ShellPositionerManager::RecoverPriorities(ShellPositionerMana
         v16 = 0LL;
         v9 = v15;
         v10 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v15 + 32LL);
-        v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v16);
+        v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v16);
         if ( v10(v9, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v11) >= 0 )
         {
           ShellPositionerManager::GetPositionerPriorityForView(

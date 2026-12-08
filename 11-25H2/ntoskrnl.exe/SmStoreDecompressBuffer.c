@@ -22,13 +22,13 @@ __int64 __fastcall SmStoreDecompressBuffer(
         __int64 a7,
         PSLIST_ENTRY *a8)
 {
-  __int64 v8; // r14
-  UCHAR *v9; // rsi
+  __m128i *v8; // r14
+  __m128i *v9; // rsi
   ULONG v10; // edi
   int v11; // eax
   unsigned int v12; // ebx
   char v13; // bl
-  PSLIST_ENTRY Descriptor; // r13
+  _SLIST_ENTRY *Descriptor; // r13
   ULONG v15; // r15d
   PVOID WorkSpace; // r9
   unsigned __int64 v17; // rax
@@ -51,13 +51,13 @@ __int64 __fastcall SmStoreDecompressBuffer(
   int v35; // [rsp+88h] [rbp-50h]
   UCHAR *v36; // [rsp+90h] [rbp-48h]
   unsigned __int64 v37; // [rsp+98h] [rbp-40h]
-  __int64 v38; // [rsp+A0h] [rbp-38h]
+  __m128i *v38; // [rsp+A0h] [rbp-38h]
   unsigned __int64 v39; // [rsp+A8h] [rbp-30h]
   ULONG v40; // [rsp+E0h] [rbp+8h] BYREF
   ULONG v41; // [rsp+F0h] [rbp+18h] BYREF
 
-  v8 = (__int64)a4;
-  v9 = (UCHAR *)a2;
+  v8 = (__m128i *)a4;
+  v9 = a2;
   v10 = a5;
   v41 = 0;
   v32 = 0LL;
@@ -84,7 +84,7 @@ __int64 __fastcall SmStoreDecompressBuffer(
   }
   if ( *a8 == (PSLIST_ENTRY)2 )
   {
-    Descriptor = (PSLIST_ENTRY)*((_QWORD *)&v32 + 1);
+    Descriptor = (_SLIST_ENTRY *)*((_QWORD *)&v32 + 1);
   }
   else
   {
@@ -115,9 +115,9 @@ __int64 __fastcall SmStoreDecompressBuffer(
   *((_QWORD *)&v33 + 1) = a6;
   if ( Descriptor )
   {
-    v17 = v8 & 0xFFFFFFFFFFFFF000uLL;
-    v37 = v8 & 0xFFFFFFFFFFFFF000uLL;
-    v18 = (v8 & 0xFFFFFFFFFFFFF000uLL) + ((v10 + 4095 + (v8 & 0xFFF)) & 0xFFFFF000);
+    v17 = (unsigned __int64)v8 & 0xFFFFFFFFFFFFF000uLL;
+    v37 = (unsigned __int64)v8 & 0xFFFFFFFFFFFFF000uLL;
+    v18 = ((unsigned __int64)v8 & 0xFFFFFFFFFFFFF000uLL) + ((v10 + 4095 + ((unsigned __int16)v8 & 0xFFF)) & 0xFFFFF000);
     v39 = v18;
     while ( v17 < v18 )
     {
@@ -127,8 +127,8 @@ __int64 __fastcall SmStoreDecompressBuffer(
       v15 = v34;
       WorkSpace = (PVOID)*((_QWORD *)&v33 + 1);
       a6 = (PVOID)*((_QWORD *)&v33 + 1);
-      v9 = (UCHAR *)v33;
-      Descriptor = (PSLIST_ENTRY)*((_QWORD *)&v32 + 1);
+      v9 = (__m128i *)v33;
+      Descriptor = (_SLIST_ENTRY *)*((_QWORD *)&v32 + 1);
     }
   }
   v19 = 0;
@@ -136,8 +136,8 @@ __int64 __fastcall SmStoreDecompressBuffer(
   if ( DWORD2(v34) == 2 )
   {
     v35 = 0;
-    v21 = (UCHAR *)(v8 + 2);
-    v36 = (UCHAR *)(v8 + 2);
+    v21 = &v8->m128i_u8[2];
+    v36 = &v8->m128i_u8[2];
     v22 = v10 - 2;
     v31 = v10 - 2;
     v23 = 0LL;
@@ -151,7 +151,7 @@ __int64 __fastcall SmStoreDecompressBuffer(
       v24 = v22;
       if ( (_DWORD)v23 != 1 )
       {
-        v24 = *(unsigned __int16 *)(v8 + 2 * v23);
+        v24 = v8->m128i_u16[v23];
       }
       v40 = v24;
       if ( !v22 || v24 > v22 )
@@ -163,7 +163,14 @@ __int64 __fastcall SmStoreDecompressBuffer(
       {
         break;
       }
-      v20 = RtlDecompressBufferEx(*((_WORD *)&dword_1400383A4 + SDWORD2(v34)), v9, v15, v21, v24, &v41, WorkSpace);
+      v20 = RtlDecompressBufferEx(
+              *((_WORD *)&dword_1400383A4 + SDWORD2(v34)),
+              (PUCHAR)v9,
+              v15,
+              v21,
+              v24,
+              &v41,
+              WorkSpace);
       v25 = v20;
       HIDWORD(v34) = v20;
       if ( v20 >= 0 )
@@ -198,7 +205,7 @@ LABEL_32:
     }
     ++DWORD1(v34);
 LABEL_31:
-    v9 += v15;
+    v9 = (__m128i *)((char *)v9 + v15);
     *(_QWORD *)&v33 = v9;
     goto LABEL_32;
   }
@@ -214,7 +221,7 @@ LABEL_50:
     v40 = 0;
     if ( Descriptor )
     {
-      v20 = SmHwAcceleratorIssueRequest((__int64)Descriptor, 0, 1, (__int64)v9, v15, v8, v10);
+      v20 = SmHwAcceleratorIssueRequest((__int64)Descriptor, 0, 1, (__int64)v9, v15, (__int64)v8, v10);
       HIDWORD(v34) = v20;
       v27 = v20;
       if ( v20 < 0 )
@@ -223,11 +230,18 @@ LABEL_50:
       }
       ++DWORD1(v34);
 LABEL_44:
-      v9 += v15;
+      v9 = (__m128i *)((char *)v9 + v15);
       *(_QWORD *)&v33 = v9;
       goto LABEL_45;
     }
-    v20 = RtlDecompressBufferEx(*((_WORD *)&dword_1400383A4 + SDWORD2(v34)), v9, v15, (PUCHAR)v8, v10, &v40, WorkSpace);
+    v20 = RtlDecompressBufferEx(
+            *((_WORD *)&dword_1400383A4 + SDWORD2(v34)),
+            (PUCHAR)v9,
+            v15,
+            (PUCHAR)v8,
+            v10,
+            &v40,
+            WorkSpace);
     v27 = v20;
     HIDWORD(v34) = v20;
     if ( v20 >= 0 )
@@ -246,7 +260,7 @@ LABEL_45:
     {
       break;
     }
-    v8 += v10;
+    v8 = (__m128i *)((char *)v8 + v10);
     v38 = v8;
     v10 = 0;
     WorkSpace = a6;

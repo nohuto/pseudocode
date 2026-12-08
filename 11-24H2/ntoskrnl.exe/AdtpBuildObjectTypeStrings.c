@@ -50,7 +50,7 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
   {
     return 0LL;
   }
-  qsort(a3, v7, 0x18uLL, CompareObjectTypes);
+  qsort(a3, v7, 0x18uLL, (int (__cdecl *)(const void *, const void *))CompareObjectTypes);
   v11 = a3[5] - 1;
   while ( v8 < (unsigned int)v7 )
   {
@@ -98,7 +98,7 @@ __int64 __fastcall AdtpBuildObjectTypeStrings(
       return (unsigned int)appended;
     }
     v21 = 0;
-    appended = AdtpBuildGuidString(&a3[6 * v8], (__int64)&v24, v17, v18, v19, &v21);
+    appended = AdtpBuildGuidString(&a3[6 * v8], &v24, v17, v18, v19, &v21);
     if ( appended < 0 )
     {
       return (unsigned int)appended;

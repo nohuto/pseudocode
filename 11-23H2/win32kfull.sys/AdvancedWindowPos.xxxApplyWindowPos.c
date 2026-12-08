@@ -102,9 +102,9 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
   __int64 v69; // r10
   char v70; // dl
   char v71; // r8
-  __int64 v72; // r9
+  __int64 *v72; // r9
   __int64 v73; // rax
-  __int64 v74; // rbx
+  __int64 *v74; // rbx
   char v75; // dl
   char v76; // r8
   WPP_TRACE_CONTROL_BLOCK *v77; // r14
@@ -289,7 +289,7 @@ void __fastcall AdvancedWindowPos::xxxApplyWindowPos(
         (LPGUID)&WPP_8482559141b533a3203925fe2b840c7c_Traceguids,
         *(_QWORD *)this);
     }
-    xxxSetForegroundWindowWithOptions(this, 31LL, 0LL, 0LL);
+    xxxSetForegroundWindowWithOptions(this, 0x1Fu, 0, 0);
     v19 = 0LL;
   }
   v31 = v19;
@@ -699,7 +699,7 @@ LABEL_197:
       {
         v73 = HMValidateHandleNoSecure(*(_QWORD *)a2, 1);
         LOWORD(v72) = 0;
-        v74 = v73;
+        v74 = (__int64 *)v73;
         if ( v73 )
         {
           ThreadLockAlways(v73, (__int64)&v103);
@@ -714,12 +714,12 @@ LABEL_197:
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
         || (v75 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v75 = v72;
+        v75 = (char)v72;
       }
       if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
         || (v76 = 1, WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v72) )
       {
-        v76 = v72;
+        v76 = (char)v72;
       }
       if ( v75 || v76 )
       {
@@ -733,7 +733,7 @@ LABEL_197:
           0x4Au,
           (LPGUID)&WPP_8482559141b533a3203925fe2b840c7c_Traceguids);
       }
-      xxxSetWindowPos(this, v98.right - v98.left, v98.bottom - v98.top, v52);
+      xxxSetWindowPos(this, v74, v98.left, v98.top, v98.right - v98.left, v98.bottom - v98.top, v52);
       if ( v74 )
       {
         ThreadUnlock1(v47, v46, v48);

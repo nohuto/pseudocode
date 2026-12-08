@@ -25,7 +25,9 @@ __int64 __fastcall SaveImageWithWIC(
   struct IWICBitmapSource *v14; // [rsp+50h] [rbp+8h] BYREF
 
   v14 = 0LL;
-  v7 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v14, v13);
+  v7 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v14,
+                     (struct _GUID *)v13);
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(v7);
   v10 = ConvertHBITMAPToWICBitmap(0LL, a2, v8, (struct IWICBitmapSource **)v7);
   if ( v10 >= 0 )

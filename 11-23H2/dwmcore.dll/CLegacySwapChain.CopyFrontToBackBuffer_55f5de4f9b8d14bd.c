@@ -43,7 +43,7 @@ __int64 __fastcall CLegacySwapChain::CopyFrontToBackBuffer(CLegacySwapChain *thi
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_COPYFRONTTOBACKBUFFEREVENT_Start,
         a3,
         1u,
@@ -84,7 +84,7 @@ __int64 __fastcall CLegacySwapChain::CopyFrontToBackBuffer(CLegacySwapChain *thi
     {
       RectangleCount = FastRegion::CRegion::GetRectangleCount((int **)(v4 + 16));
       McTemplateU0qq_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_COPYFRONTTOBACKBUFFEREVENT_Stop,
         RectangleCount,
         v5);

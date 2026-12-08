@@ -14,7 +14,7 @@ unsigned __int16 *__fastcall CControlPanelTasks::_GetControlPanelName(const unsi
   __int64 v3; // rdx
   __int64 v4; // rcx
   int v6; // [rsp+20h] [rbp-18h]
-  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+  unsigned __int16 *v7; // [rsp+48h] [rbp+10h] BYREF
 
   v7 = 0LL;
   v2 = wcschr(a1, 0x5Cu);
@@ -26,5 +26,5 @@ unsigned __int16 *__fastcall CControlPanelTasks::_GetControlPanelName(const unsi
   {
     _AllocString<CTCoAllocPolicy>(v4, v3, a1, &v7);
   }
-  return (unsigned __int16 *)v7;
+  return v7;
 }

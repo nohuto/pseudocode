@@ -30,8 +30,8 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::UpdateGammaRamp(DMMVIDPNPRESENTPATH *thi
   const void **DefaultColorSpaceTransform; // rsi
   int v12; // esi
   __int64 v13; // rcx
-  ReferenceCounted *v14; // rax
-  ReferenceCounted *v15; // rbx
+  _WORD *v14; // rax
+  _WORD *v15; // rbx
   int v16; // eax
   int v17; // eax
   struct DMMVIDPNTARGETMODESET *v18; // [rsp+50h] [rbp+8h] BYREF
@@ -86,22 +86,25 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::UpdateGammaRamp(DMMVIDPNPRESENTPATH *thi
     && (Global = DXGGLOBAL::GetGlobal(),
         (DefaultColorSpaceTransform = (const void **)DXGGLOBAL::GetDefaultColorSpaceTransform(Global)) != 0LL) )
   {
-    v14 = (ReferenceCounted *)operator new[](0x30uLL, 0x4B677844u, POOL_FLAG_PAGED);
+    v14 = operator new[](0x30uLL, 0x4B677844u, POOL_FLAG_PAGED);
     v15 = v14;
     if ( v14 )
     {
-      *((_WORD *)v14 + 20) = 0;
+      v14[20] = 0;
       *((_DWORD *)v14 + 4) = 1;
       *(_QWORD *)v14 = &ReferenceCounted::`vftable';
       *((_DWORD *)v14 + 2) = 1;
       *(_QWORD *)v14 = &DXGK_GAMMA_RAMP::`vftable';
       *((_QWORD *)v14 + 3) = 0LL;
       *((_QWORD *)v14 + 4) = 0LL;
-      v16 = DXGK_GAMMA_RAMP::Initialize(v14, D3DDDI_GAMMARAMP_MATRIX_3x4, 0LL);
+      v16 = DXGK_GAMMA_RAMP::Initialize((DXGK_GAMMA_RAMP *)v14, D3DDDI_GAMMARAMP_MATRIX_3x4, 0LL);
       v2 = v16;
       if ( v16 >= 0 )
       {
-        v17 = ColorSpaceTransformCombine(DefaultColorSpaceTransform + 2, (int *)(v3 + 16), (__int64)v15 + 16);
+        v17 = ColorSpaceTransformCombine(
+                DefaultColorSpaceTransform + 2,
+                (struct _D3DKMDT_GAMMA_RAMP *)(v3 + 16),
+                (struct _D3DKMDT_GAMMA_RAMP *)(v15 + 8));
         v2 = v17;
         if ( v17 >= 0 )
         {
@@ -133,7 +136,7 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::UpdateGammaRamp(DMMVIDPNPRESENTPATH *thi
     DMMVIDPNPRESENTPATH::SetGammaRamp(this, (const struct DXGK_GAMMA_RAMP *)DefaultColorSpaceTransform);
     if ( v15 )
     {
-      ReferenceCounted::Release(v15);
+      ReferenceCounted::Release((ReferenceCounted *)v15);
     }
   }
   else

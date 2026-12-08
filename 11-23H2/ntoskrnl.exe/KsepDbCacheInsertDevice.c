@@ -19,7 +19,7 @@ __int64 __fastcall KsepDbCacheInsertDevice(PCWSTR SourceString, __int64 a2)
   unsigned int v4; // esi
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v6; // rcx
-  volatile signed __int64 *v7; // rdi
+  _EX_RUNDOWN_REF *v7; // rdi
   _QWORD v9[10]; // [rsp+20h] [rbp-58h] BYREF
 
   v4 = -1073741811;
@@ -34,7 +34,7 @@ __int64 __fastcall KsepDbCacheInsertDevice(PCWSTR SourceString, __int64 a2)
     KsepCacheInsert((__int64)qword_140C64E38, a2);
     v4 = 0;
   }
-  v7 = (volatile signed __int64 *)qword_140C64E38;
+  v7 = (_EX_RUNDOWN_REF *)qword_140C64E38;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)qword_140C64E38, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v7);

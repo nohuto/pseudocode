@@ -25,7 +25,9 @@ __int64 *__fastcall std::_Uninitialized_copy_n<CLockedList_UniqueValuesOnly<ATL:
     v6 = (char *)a3 - a1;
     do
     {
-      ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(v3, *(_QWORD *)v5);
+      ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+        v3,
+        *(struct IAudioEndpointVolumeCallback **)v5);
       v3 += 2;
       *(_DWORD *)&v6[v5 + 8] = *(_DWORD *)(v5 + 8);
       v5 += 16LL;

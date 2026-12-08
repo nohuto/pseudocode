@@ -44,7 +44,7 @@ __int64 __fastcall USBMidiOutCreateBulkUrbs(PKSSTREAM_POINTER StreamPointer)
           v8 = v13;
           InUsed = 0;
           HIDWORD(v13[3]->ThreadListEntry.Flink) = 0;
-          USBMIDICreateEventPackets((__int64)v2, (__int64)v8, &InUsed);
+          USBMIDICreateEventPackets(v2, (__int64)v8, &InUsed);
           KsStreamPointerAdvanceOffsets(v2, InUsed, 0, 0);
           if ( Remaining == InUsed )
           {

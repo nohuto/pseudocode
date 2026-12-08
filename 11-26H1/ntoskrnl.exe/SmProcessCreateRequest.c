@@ -26,38 +26,40 @@
 __int64 __fastcall SmProcessCreateRequest(struct _SM_PARTITION *a1, volatile void *a2, int a3, KPROCESSOR_MODE a4)
 {
   __int64 v7; // rsi
-  unsigned int LockNV; // r14d
+  LONG LockNV; // r14d
   int TimeInit; // ebx
   unsigned __int16 IdealNodeNumberProcess; // ax
   unsigned int v11; // r8d
   PVOID v12; // rax
-  _KPROCESS *v13; // rax
-  signed __int32 v15[8]; // [rsp+0h] [rbp-138h] BYREF
-  int v16; // [rsp+20h] [rbp-118h]
-  int v17; // [rsp+24h] [rbp-114h]
-  int v18; // [rsp+28h] [rbp-110h]
+  __int64 v13; // r8
+  struct _KLOCK_ENTRIES *v14; // r9
+  _KPROCESS *v15; // rax
+  signed __int32 v17[8]; // [rsp+0h] [rbp-138h] BYREF
+  int v18; // [rsp+20h] [rbp-118h]
+  LONG v19; // [rsp+24h] [rbp-114h]
+  int v20; // [rsp+28h] [rbp-110h]
   _KPROCESS *Process; // [rsp+30h] [rbp-108h]
   volatile void *Address; // [rsp+40h] [rbp-F8h]
-  int *v21; // [rsp+50h] [rbp-E8h] BYREF
-  struct _SM_PARTITION *v22; // [rsp+58h] [rbp-E0h]
-  _KPROCESS *v23; // [rsp+60h] [rbp-D8h]
-  __int64 v24; // [rsp+68h] [rbp-D0h]
-  int v25; // [rsp+70h] [rbp-C8h]
-  char v26; // [rsp+74h] [rbp-C4h]
-  _BYTE v27[11]; // [rsp+75h] [rbp-C3h] BYREF
-  struct _SM_PARTITION *v28; // [rsp+80h] [rbp-B8h]
+  int *v23; // [rsp+50h] [rbp-E8h] BYREF
+  struct _SM_PARTITION *v24; // [rsp+58h] [rbp-E0h]
+  _KPROCESS *v25; // [rsp+60h] [rbp-D8h]
+  __int64 v26; // [rsp+68h] [rbp-D0h]
+  int v27; // [rsp+70h] [rbp-C8h]
+  char v28; // [rsp+74h] [rbp-C4h]
+  _BYTE v29[11]; // [rsp+75h] [rbp-C3h] BYREF
+  struct _SM_PARTITION *v30; // [rsp+80h] [rbp-B8h]
   unsigned int Destination; // [rsp+90h] [rbp-A8h] BYREF
-  int v30; // [rsp+98h] [rbp-A0h] BYREF
-  unsigned int v31; // [rsp+A0h] [rbp-98h]
-  unsigned int v32; // [rsp+A8h] [rbp-90h]
+  int v32; // [rsp+98h] [rbp-A0h] BYREF
+  unsigned int v33; // [rsp+A0h] [rbp-98h]
+  unsigned int v34; // [rsp+A8h] [rbp-90h]
 
   Address = a2;
-  v28 = a1;
+  v30 = a1;
   memset_0(&Destination, 0, 0x58uLL);
   v7 = 0LL;
-  v16 = 0;
+  v18 = 0;
   LockNV = -1;
-  v17 = -1;
+  v19 = -1;
   Process = KeGetCurrentThread()->ApcState.Process;
   if ( a3 != 88 )
   {
@@ -73,8 +75,8 @@ __int64 __fastcall SmProcessCreateRequest(struct _SM_PARTITION *a1, volatile voi
   {
     RtlCopyVolatileMemory(&Destination, Address, 0x58uLL);
   }
-  v25 = 0;
-  memset(v27, 0, 7);
+  v27 = 0;
+  memset(v29, 0, 7);
   if ( (_BYTE)Destination != 6 || Destination >> 10 )
   {
     TimeInit = -1073741811;
@@ -85,26 +87,26 @@ __int64 __fastcall SmProcessCreateRequest(struct _SM_PARTITION *a1, volatile voi
     {
       goto LABEL_17;
     }
-    if ( (_BYTE)v30 )
+    if ( (_BYTE)v32 )
     {
       goto LABEL_13;
     }
-    if ( (v30 & 0x100) != 0 )
+    if ( (v32 & 0x100) != 0 )
     {
       goto LABEL_13;
     }
-    v21 = &v30;
-    if ( (v30 & 0x20000) == 0 || (v30 & 0x300) != 0 )
+    v23 = &v32;
+    if ( (v32 & 0x20000) == 0 || (v32 & 0x300) != 0 )
     {
       goto LABEL_13;
     }
-    if ( (v30 & 0x90000) != 0 && !SeSinglePrivilegeCheck(SeLockMemoryPrivilege, a4) )
+    if ( (v32 & 0x90000) != 0 && !SeSinglePrivilegeCheck(SeLockMemoryPrivilege, a4) )
     {
 LABEL_17:
       TimeInit = -1073741790;
       goto LABEL_37;
     }
-    if ( (v30 & 0x200FF) == 0x20000 && v31 > 0x20000 )
+    if ( (v32 & 0x200FF) == 0x20000 && v33 > 0x20000 )
     {
 LABEL_13:
       TimeInit = -1073741637;
@@ -112,14 +114,14 @@ LABEL_13:
     }
     if ( (Destination & 0x200) != 0 )
     {
-      v26 = BYTE6(Process[3].PerProcessorCycleTimes);
-      IdealNodeNumberProcess = KeGetIdealNodeNumberProcess((__int64)Process);
-      *(_DWORD *)&v27[3] = IdealNodeNumberProcess + 1;
+      v28 = BYTE6(Process[3].PerProcessorCycleTimes);
+      IdealNodeNumberProcess = KeGetIdealNodeNumberProcess(Process);
+      *(_DWORD *)&v29[3] = IdealNodeNumberProcess + 1;
       v11 = IdealNodeNumberProcess | 0x80000000;
     }
     else
     {
-      v26 = -1;
+      v28 = -1;
       v11 = -1;
     }
     v12 = SmAllocEx(0xCA0uLL, 'tSms', v11);
@@ -127,35 +129,35 @@ LABEL_13:
     if ( v12 )
     {
       SMKM_STORE<SM_TRAITS>::SmStInitialize((__int64)v12);
-      TimeInit = SmFirstTimeInit(a1, v31);
+      TimeInit = SmFirstTimeInit(a1, v33, v13, v14);
       if ( TimeInit >= 0 )
       {
-        v22 = a1;
-        v23 = (_KPROCESS *)*((_QWORD *)a1 + 285);
-        v24 = *((_QWORD *)a1 + 284);
-        *(_DWORD *)&v27[7] = *((_DWORD *)a1 + 564);
-        TimeInit = SMKM_STORE<SM_TRAITS>::SmStStart(v7, (__int64 *)&v21);
+        v24 = a1;
+        v25 = (_KPROCESS *)*((_QWORD *)a1 + 285);
+        v26 = *((_QWORD *)a1 + 284);
+        *(_DWORD *)&v29[7] = *((_DWORD *)a1 + 564);
+        TimeInit = SMKM_STORE<SM_TRAITS>::SmStStart(v7, (__int64 *)&v23);
         if ( TimeInit >= 0 )
         {
-          v21 = &v30;
-          v22 = *(struct _SM_PARTITION **)(v7 + 2632);
-          v24 = v32;
-          v13 = 0LL;
+          v23 = &v32;
+          v24 = *(struct _SM_PARTITION **)(v7 + 2632);
+          v26 = v34;
+          v15 = 0LL;
           if ( (Destination & 0x200) != 0 )
           {
-            v13 = Process;
+            v15 = Process;
           }
-          v23 = v13;
+          v25 = v15;
           Process = (_KPROCESS *)(v7 + 2464);
-          TimeInit = SmKmStoreAdd((__int64)a1, v7, (__int64)&v21, (struct _KLOCK_ENTRIES *)(v7 + 2464));
+          TimeInit = SmKmStoreAdd((__int64)a1, v7, (__int64)&v23, (struct _KLOCK_ENTRIES *)(v7 + 2464));
           if ( TimeInit >= 0 )
           {
             LockNV = Process->Header.LockNV;
-            v17 = Process->Header.LockNV;
-            _InterlockedOr(v15, 0);
+            v19 = Process->Header.LockNV;
+            _InterlockedOr(v17, 0);
             *((_BYTE *)a1 + 2312) = 5;
             v7 = 0LL;
-            v18 = 1;
+            v20 = 1;
             if ( a4 )
             {
               RtlWriteULongToUser((_DWORD *)Address + 20, LockNV);
@@ -169,7 +171,7 @@ LABEL_13:
               LockNV = -1;
             }
             TimeInit = 0;
-            v16 = 0;
+            v18 = 0;
           }
         }
       }
@@ -189,7 +191,7 @@ LABEL_37:
     SMKM_STORE<SM_TRAITS>::SmStCleanup(v7);
     CmSiFreeMemory((PPRIVILEGE_SET)v7);
   }
-  if ( v16 )
+  if ( v18 )
   {
     SmKmStoreDelete((__int64)a1, LockNV, a4);
   }

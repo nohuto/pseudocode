@@ -305,7 +305,7 @@ LABEL_26:
             if ( *(_BYTE *)(v44 + 53) || (v54 = *v45) == 0 )
             {
               *(_BYTE *)(v44 + 54) = 1;
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&LockHandle);
             }
             else
             {
@@ -323,7 +323,7 @@ LABEL_26:
               v45[1] = (__int64)v57;
               *v57 = v45;
               *(_QWORD *)(v56 + 8) = v45;
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&LockHandle);
             }
           }
           v24 = a1;
@@ -384,7 +384,7 @@ LABEL_38:
           MiWriteWsle(v51, *v49, 0xAu);
         }
       }
-      if ( (DWORD1(PerfGlobalGroupMask) & 0x8000000) != 0 )
+      if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000000) != 0 )
       {
         MiLogRemoveWsleEvent(v50, *(_BYTE *)(v24 + 184) & 7);
       }

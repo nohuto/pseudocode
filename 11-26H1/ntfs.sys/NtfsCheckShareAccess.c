@@ -28,7 +28,7 @@ __int64 __fastcall NtfsCheckShareAccess(
   _LINK_SHARE_ACCESS *LinkShareAccess; // r13
   int v9; // eax
   bool v10; // zf
-  int IoShareAccessFlags; // r14d
+  ULONG IoShareAccessFlags; // r14d
   _SHARE_ACCESS *v12; // r12
   unsigned __int32 v13; // ebp
   int v14; // eax

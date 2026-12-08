@@ -156,7 +156,7 @@ LABEL_26:
         {
           ExfAcquireReleasePushLockExclusive((struct _KTHREAD *)(v16 + 8));
         }
-        KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+        KiLeaveCriticalRegionUnsafe(CurrentThread);
         ObfDereferenceObject(v17);
       }
     }

@@ -62,7 +62,7 @@ __int64 __fastcall DxgkCddQueryInterface(struct _DXGKCDD_INTERFACE *a1, unsigned
       *((_QWORD *)a1 + 6) = DxgkCddCreate;
       *((_QWORD *)a1 + 7) = DxgkCddDestroy;
       *((_QWORD *)a1 + 8) = DxgkCddEnable;
-      *((_QWORD *)a1 + 9) = &DxgkCddEnableLite;
+      *((_QWORD *)a1 + 9) = DxgkCddEnableLite;
       *((_QWORD *)a1 + 10) = DxgkCddDisable;
       *((_QWORD *)a1 + 13) = DxgkCddGetDisplayModeList;
       *((_QWORD *)a1 + 11) = DxgkCddLock;
@@ -112,8 +112,8 @@ __int64 __fastcall DxgkCddQueryInterface(struct _DXGKCDD_INTERFACE *a1, unsigned
       *((_QWORD *)a1 + 55) = DxgkCddCreatePagingQueue;
       *((_QWORD *)a1 + 56) = DxgkCddDestroyPagingQueue;
       *((_QWORD *)a1 + 57) = DxgkPresentVirtualFrameBuffer;
-      *((_QWORD *)a1 + 58) = &DxgkGetBootAnimationRelayState;
-      *((_QWORD *)a1 + 59) = &DxgkSetBootAnimationRelayState;
+      *((_QWORD *)a1 + 58) = DxgkGetBootAnimationRelayState;
+      *((_QWORD *)a1 + 59) = DxgkSetBootAnimationRelayState;
       *((_QWORD *)a1 + 60) = DxgkShutdownBootGraphics;
       *((_QWORD *)a1 + 61) = DxgkGetVirtualFrameBufferAccessCount;
       *((_QWORD *)a1 + 62) = DxgkIsBootPrimarySource;

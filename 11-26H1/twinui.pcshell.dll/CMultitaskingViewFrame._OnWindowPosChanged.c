@@ -26,7 +26,7 @@ void __fastcall CMultitaskingViewFrame::_OnWindowPosChanged(HWND *this)
 
   Rect = 0LL;
   GetWindowRect(this[6], &Rect);
-  if ( !Geometry::operator==(&Rect, (_DWORD *)this + 638) )
+  if ( !Geometry::operator==(&Rect, (struct tagRECT *)(this + 319)) )
   {
     *v2 = Rect;
     v8 = 0LL;

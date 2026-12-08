@@ -19,7 +19,7 @@ __int64 __fastcall dllmain_dispatch(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID 
     return 0LL;
   }
   if ( fdwReason - 1 > 1
-    || (pRawDllMain ? (v7 = ((__int64 (*)(void))pRawDllMain)()) : (v7 = 1),
+    || (pRawDllMain ? (v7 = pRawDllMain(hinstDLL, fdwReason, lpvReserved)) : (v7 = 1),
         v7 && (v7 = dllmain_crt_dispatch((__int64)hinstDLL, fdwReason, (__int64)lpvReserved)) != 0) )
   {
     v8 = DllMain(hinstDLL, fdwReason, lpvReserved);

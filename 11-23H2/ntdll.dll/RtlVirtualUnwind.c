@@ -69,7 +69,7 @@ LABEL_10:
     (__int64)ContextRecord,
     0LL,
     HandlerData,
-    (__int64 *)EstablisherFrame,
+    (struct _KNONVOLATILE_CONTEXT_POINTERS *)EstablisherFrame,
     (__int64 *)&v16,
     (__int64)v17,
     0);

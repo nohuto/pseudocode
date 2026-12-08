@@ -65,7 +65,7 @@ void PopIdleArmAoAcDozeS4Timer()
             SchedulerAssist[5] &= v5;
             if ( v6 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

@@ -32,7 +32,7 @@ __int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, unsigned _
     if ( (*(_DWORD *)(a2 + 116) & 0x800000) == 0 )
     {
       ProcessorNodeNumberByIndex = KeGetProcessorNodeNumberByIndex(*(_DWORD *)(a2 + 588));
-      KernelStack = MmCreateKernelStack(32, ProcessorNodeNumberByIndex, a2);
+      KernelStack = MmCreateKernelStack(32, ProcessorNodeNumberByIndex, (struct _KTHREAD *)a2);
       if ( !KernelStack )
       {
         v5 = -1073741801;
@@ -47,8 +47,16 @@ __int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, unsigned _
     Pool2[15] = a2;
     Pool2[16] = Pool2;
     *(_DWORD *)Pool2 = 1;
-    KeInitializeApc((__int64)(Pool2 + 1), a2, 0, (__int64)KeEnableOptionalXStateFeaturesApc, 0LL, 0LL, 0, 0LL);
-    KeInsertQueueApc(Pool2 + 1, 0LL, 0LL, 0LL);
+    KeInitializeApc(
+      (__int64)(Pool2 + 1),
+      (struct _KTHREAD *)a2,
+      0,
+      (__int64)KeEnableOptionalXStateFeaturesApc,
+      0LL,
+      0LL,
+      0,
+      0LL);
+    KeInsertQueueApc((__int64)(Pool2 + 1), 0LL, 0LL, 0);
     return v5;
   }
   return (unsigned int)-1073741801;

@@ -41,8 +41,8 @@ BOOLEAN __stdcall RtlContractHashTable(PRTL_DYNAMIC_HASH_TABLE HashTable)
     DivisorMask = HashTable->DivisorMask;
   }
   HashTable->Pivot = DivisorMask;
-  RtlpGetChainHead((__int64)HashTable, TableSize - 1);
-  ChainHead = (_QWORD *)RtlpGetChainHead((__int64)HashTable, HashTable->Pivot);
+  RtlpGetChainHead(HashTable, TableSize - 1);
+  ChainHead = (_QWORD *)RtlpGetChainHead(HashTable, HashTable->Pivot);
   --HashTable->TableSize;
   v8 = ChainHead;
   if ( (_QWORD *)*v7 != v7 && (_QWORD *)*ChainHead != ChainHead )

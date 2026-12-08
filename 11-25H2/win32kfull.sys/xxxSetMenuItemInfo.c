@@ -27,7 +27,7 @@ __int64 __fastcall xxxSetMenuItemInfo(__int64 **a1, unsigned int a2, int a3, __i
   __int64 v15; // rbx
   struct tagTHREADINFO *v16; // rax
   __int64 v17; // rdx
-  __int64 v19; // rcx
+  __int64 *v19; // rcx
   __int64 v20; // [rsp+30h] [rbp-30h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+38h] [rbp-28h] BYREF
   __int64 *v22; // [rsp+48h] [rbp-18h] BYREF
@@ -69,12 +69,12 @@ __int64 __fastcall xxxSetMenuItemInfo(__int64 **a1, unsigned int a2, int a3, __i
     {
       if ( (*(_DWORD *)(a4 + 8) & 0x2000) != 0 || (v13 = 0, (*(_DWORD *)(*(_QWORD *)(**a1 + 40) + 40LL) & 0x20) != 0) )
       {
-        v19 = (__int64)a1[2];
+        v19 = a1[2];
         if ( !v19 )
         {
-          v19 = **a1;
+          v19 = (__int64 *)**a1;
         }
-        MakeMenuRtoL(v19, v13);
+        MakeMenuRtoL((__int64)v19, v13);
       }
     }
     v15 = v24;

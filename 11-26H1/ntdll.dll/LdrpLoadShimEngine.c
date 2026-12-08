@@ -29,7 +29,7 @@ char __fastcall LdrpLoadShimEngine(PCWSTR SourceString)
   void (__fastcall *v3)(_QWORD); // r15
   int v4; // eax
   char *v5; // rbx
-  PVOID v6; // rcx
+  _LDR_DATA_TABLE_ENTRY *v6; // rcx
   __int64 v7; // rcx
   int v8; // eax
   int v9; // esi
@@ -55,9 +55,9 @@ char __fastcall LdrpLoadShimEngine(PCWSTR SourceString)
     if ( v4 >= 0 )
     {
       v5 = (char *)BaseAddress;
-      v6 = BaseAddress;
+      v6 = (_LDR_DATA_TABLE_ENTRY *)BaseAddress;
       *((_DWORD *)BaseAddress + 26) |= 0x100u;
-      LdrpPinModule((__int64)v6);
+      LdrpPinModule(v6);
       v7 = *((_QWORD *)v5 + 19);
       if ( *(_DWORD *)(v7 + 56) == 7 )
       {

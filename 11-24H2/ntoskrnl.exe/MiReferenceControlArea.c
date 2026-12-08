@@ -30,25 +30,23 @@ __int64 __fastcall MiReferenceControlArea(__int64 a1, __int64 a2, __int64 *a3)
   ULONG *v12; // r8
   ULONG **v13; // rax
   __int64 *v14; // rcx
-  __int64 v15; // rdx
-  __int64 *v17; // rax
-  __int64 v18; // rdx
-  unsigned int v19; // esi
-  __int64 *v20; // rdx
-  __int64 *v21; // rax
-  __int64 v22; // rdx
-  ULONG_PTR v23; // rsi
-  int v24; // eax
-  __int128 v25; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v26; // [rsp+30h] [rbp-20h] BYREF
-  char *v27; // [rsp+40h] [rbp-10h]
+  __int64 *v16; // rax
+  unsigned int v17; // esi
+  __int64 *v18; // rdx
+  __int64 *v19; // rax
+  __int64 v20; // rdx
+  _KLOCK_ENTRY *v21; // rsi
+  int v22; // eax
+  __int128 v23; // [rsp+20h] [rbp-30h] BYREF
+  __int128 v24; // [rsp+30h] [rbp-20h] BYREF
+  char *v25; // [rsp+40h] [rbp-10h]
   __int64 retaddr; // [rsp+78h] [rbp+28h]
 
   v3 = *(struct _FILE_OBJECT **)(a1 + 56);
   v5 = (*(_DWORD *)(a1 + 16) & 0x1000000) == 0;
+  v23 = 0LL;
   v25 = 0LL;
-  v27 = 0LL;
-  v26 = 0LL;
+  v24 = 0LL;
   p_ImageSectionObject = (__int64 *)&v3->SectionObjectPointer->ImageSectionObject;
   if ( v5 )
   {
@@ -62,18 +60,17 @@ __int64 __fastcall MiReferenceControlArea(__int64 a1, __int64 a2, __int64 *a3)
     if ( !*p_ImageSectionObject )
     {
       *p_ImageSectionObject = a2;
-      v17 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL);
-      if ( v17 )
+      v16 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL);
+      if ( v16 )
       {
-        *((_BYTE *)v17 + 10) = 1;
+        *((_BYTE *)v16 + 10) = 1;
       }
       ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E2CD80);
       if ( (_BYTE)v11 != 17 )
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v18) = v11;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
         }
         __writecr8(v11);
       }
@@ -86,7 +83,7 @@ __int64 __fastcall MiReferenceControlArea(__int64 a1, __int64 a2, __int64 *a3)
     }
     MiReleaseSpinLockExclusive(&dword_140E2CD80, v11);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     dword_140E2CD80 = 0;
   }
@@ -104,7 +101,7 @@ __int64 __fastcall MiReferenceControlArea(__int64 a1, __int64 a2, __int64 *a3)
     }
     *(_DWORD *)a1 |= 0x800000u;
 LABEL_52:
-    v19 = -1073740682;
+    v17 = -1073740682;
     MiReleaseSpinLockExclusive((_DWORD *)(v10 + 72), v11);
 LABEL_53:
     if ( (*(_DWORD *)a1 & 1) == 0 )
@@ -113,7 +110,7 @@ LABEL_53:
       FsRtlReleaseFile(v3);
       *(_DWORD *)a1 &= ~2u;
     }
-    return v19;
+    return v17;
   }
   if ( (*(_BYTE *)(v10 + 62) & 1) != 0 )
   {
@@ -128,13 +125,13 @@ LABEL_10:
       {
         goto LABEL_11;
       }
-      v24 = *(_DWORD *)a1 | 0x1000000;
+      v22 = *(_DWORD *)a1 | 0x1000000;
     }
     else
     {
-      v24 = *(_DWORD *)a1 | 0x800000;
+      v22 = *(_DWORD *)a1 | 0x800000;
     }
-    *(_DWORD *)a1 = v24;
+    *(_DWORD *)a1 = v22;
     goto LABEL_52;
   }
   if ( v12 != &MiSystemPartition )
@@ -149,7 +146,7 @@ LABEL_11:
       && !(unsigned int)MiControlAreaRequiresCharge(v10, 2u) )
     {
       MiReleaseSpinLockExclusive((_DWORD *)(v10 + 72), v11);
-      v19 = -1073740277;
+      v17 = -1073740277;
       goto LABEL_53;
     }
     v14 = *(__int64 **)(v10 + 80);
@@ -157,14 +154,14 @@ LABEL_11:
     {
       do
       {
-        v20 = (__int64 *)*v14;
+        v18 = (__int64 *)*v14;
         if ( (v14[1] & 4) != 0 )
         {
           *((_DWORD *)v14 + 3) = 1;
         }
-        v14 = v20;
+        v14 = v18;
       }
-      while ( v20 );
+      while ( v18 );
     }
     ++*(_QWORD *)(v10 + 24);
     MiRemoveUnusedSegment(v10);
@@ -181,8 +178,7 @@ LABEL_11:
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v15) = v11;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v15);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
       }
       __writecr8(v11);
     }
@@ -190,20 +186,20 @@ LABEL_11:
     *a3 = v10;
     return 0LL;
   }
-  v21 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL);
-  v23 = (ULONG_PTR)v21;
-  if ( v21 )
+  v19 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL);
+  v21 = (_KLOCK_ENTRY *)v19;
+  if ( v19 )
   {
-    KeAbPreWait((char *)v21, v22);
+    KeAbPreWait((char *)v19, v20);
   }
-  DWORD1(v26) = 0;
-  v27 = (char *)&v26 + 8;
-  LOWORD(v26) = 263;
-  *((_QWORD *)&v26 + 1) = (char *)&v26 + 8;
-  BYTE2(v26) = 6;
-  DWORD2(v25) = 1;
-  *(_QWORD *)&v25 = *(_QWORD *)(v10 + 80);
-  *(_QWORD *)(v10 + 80) = &v25;
+  DWORD1(v24) = 0;
+  v25 = (char *)&v24 + 8;
+  LOWORD(v24) = 263;
+  *((_QWORD *)&v24 + 1) = (char *)&v24 + 8;
+  BYTE2(v24) = 6;
+  DWORD2(v23) = 1;
+  *(_QWORD *)&v23 = *(_QWORD *)(v10 + 80);
+  *(_QWORD *)(v10 + 80) = &v23;
   MiReleaseSpinLockExclusive((_DWORD *)(v10 + 72), v11);
   if ( (*(_DWORD *)a1 & 1) == 0 )
   {
@@ -211,11 +207,11 @@ LABEL_11:
     FsRtlReleaseFile(v3);
     *(_DWORD *)a1 &= ~2u;
   }
-  KeWaitForGate(&v26, 18LL, 0LL);
-  if ( v23 )
+  KeWaitForGate((__int64)&v24, 18, 0);
+  if ( v21 )
   {
-    KeAbPreAcquire((__int64)p_ImageSectionObject, v23);
-    KeAbPostReleaseEx((ULONG_PTR)p_ImageSectionObject, v23);
+    KeAbPreAcquire((__int64)p_ImageSectionObject, v21);
+    KeAbPostReleaseEx((ULONG_PTR)p_ImageSectionObject, (ULONG_PTR)v21);
   }
   *a3 = 0LL;
   return 3221226029LL;

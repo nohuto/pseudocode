@@ -66,7 +66,7 @@ __int64 __fastcall IopUpdateFunctionPointers(int a1, char a2, char a3)
   result = (unsigned int)_InterlockedExchange(v7, v8);
   if ( !a3 )
   {
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v15);
+    result = (__int64)KxReleaseQueuedSpinLock(&v15);
     OldIrql = v15.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -83,7 +83,7 @@ __int64 __fastcall IopUpdateFunctionPointers(int a1, char a2, char a3)
         SchedulerAssist[5] &= result;
         if ( v14 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

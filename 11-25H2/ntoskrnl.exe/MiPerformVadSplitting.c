@@ -56,13 +56,13 @@ unsigned __int64 __fastcall MiPerformVadSplitting(__int64 a1)
   char v33; // [rsp+C0h] [rbp+8h]
   int v34; // [rsp+C8h] [rbp+10h]
   __int64 v35; // [rsp+D0h] [rbp+18h]
-  __int64 v36; // [rsp+D8h] [rbp+20h]
+  _MMSUPPORT_FULL *v36; // [rsp+D8h] [rbp+20h]
 
   v1 = *(_DWORD *)(a1 + 16);
   v2 = *(_QWORD *)(a1 + 8);
   CurrentThread = KeGetCurrentThread();
   BugCheckParameter1 = (ULONG_PTR)CurrentThread->ApcState.Process;
-  v36 = BugCheckParameter1 + 1024;
+  v36 = (_MMSUPPORT_FULL *)(BugCheckParameter1 + 1024);
   BugCheckParameter3 = 0LL;
   v28 = 0LL;
   v32 = *(_QWORD *)(a1 + 24);
@@ -270,7 +270,7 @@ LABEL_11:
   }
   MiAdvanceVadView(v2, 0LL);
   MiUnlockVadTree(3, 0x11u);
-  MiUnlockWorkingSetExclusive(v12 + 1024, v10);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)(v12 + 1024), v10);
   if ( v4 )
   {
     MiPostInsertVad(v4, v12, 0LL);

@@ -66,6 +66,6 @@ __int64 __fastcall NvmeControllerSetPowerState(_SLIST_HEADER *SystemArgument2, u
   *(_BYTE *)(v13 + 4136) = 2;
   *(_DWORD *)(v13 + 4140) = v14 ^ ((unsigned __int8)v14 ^ a2) & 0x1F;
   v15 = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, v5, 1);
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v5);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v5);
   return v15;
 }

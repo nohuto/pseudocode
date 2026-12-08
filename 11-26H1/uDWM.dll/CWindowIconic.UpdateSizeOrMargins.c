@@ -63,7 +63,7 @@ __int64 __fastcall CWindowIconic::UpdateSizeOrMargins(CWindowIconic *this, char 
   struct _MARGINS v41; // [rsp+40h] [rbp-41h] BYREF
   int v42; // [rsp+50h] [rbp-31h] BYREF
   struct tagRECT v43; // [rsp+58h] [rbp-29h] BYREF
-  __int128 v44; // [rsp+68h] [rbp-19h] BYREF
+  struct _MARGINS v44; // [rsp+68h] [rbp-19h] BYREF
   tagRECT Rect; // [rsp+78h] [rbp-9h] BYREF
   struct tagRECT v46; // [rsp+88h] [rbp+7h] BYREF
 
@@ -73,7 +73,7 @@ __int64 __fastcall CWindowIconic::UpdateSizeOrMargins(CWindowIconic *this, char 
   v5 = *((_QWORD *)this + 10);
   v46 = *(struct tagRECT *)(v2 + 48);
   v7 = *(__m128i *)(v5 + 48);
-  v44 = *(_OWORD *)(v5 + 64);
+  v44 = *(struct _MARGINS *)(v5 + 64);
   v41 = 0LL;
   if ( *(_QWORD *)(v2 + 928) && !*v3 )
   {

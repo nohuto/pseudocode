@@ -162,9 +162,9 @@ LABEL_62:
         {
           DeviceInterfaceRegKeySecurityDescriptor = CmOpenDeviceInterfaceRegKey(
                                                       a1,
-                                                      (_DWORD)a2,
-                                                      48,
-                                                      0,
+                                                      a2,
+                                                      0x30u,
+                                                      0LL,
                                                       1,
                                                       0,
                                                       (__int64)&Handle,

@@ -33,7 +33,7 @@ NTSTATUS __fastcall TraceDxgkFunctionProfiler(__int64 a1, char a2, __int64 a3)
   }
   if ( a2 )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 3159;
     result = DxgkLogInternalTriageEvent(
                0LL,

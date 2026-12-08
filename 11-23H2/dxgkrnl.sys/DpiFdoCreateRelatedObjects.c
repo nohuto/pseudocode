@@ -17,12 +17,12 @@
  */
 
 __int64 __fastcall DpiFdoCreateRelatedObjects(
-        __int64 a1,
+        struct _DEVICE_OBJECT *a1,
         unsigned int a2,
         __int64 a3,
         struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a4)
 {
-  __int64 v4; // rdi
+  char *DeviceExtension; // rdi
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v5; // rsi
   __int64 v6; // r14
   unsigned int v7; // r15d
@@ -32,7 +32,7 @@ __int64 __fastcall DpiFdoCreateRelatedObjects(
   __int64 v12; // r8
   unsigned int v14; // r14d
   unsigned int v15; // r12d
-  _QWORD *v16; // r15
+  char *v16; // r15
   __int64 v17; // rsi
   __int64 v18; // rax
   PVOID Pool2; // rax
@@ -40,54 +40,54 @@ __int64 __fastcall DpiFdoCreateRelatedObjects(
   int AdapterInfoIntegratedDisplay; // eax
   int v22; // eax
 
-  v4 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   v5 = a4;
   v6 = a3;
   v7 = a2;
   v9 = 0;
-  if ( (*(_BYTE *)(v4 + 3921) & 4) == 0 )
+  if ( (DeviceExtension[3921] & 4) == 0 )
   {
 LABEL_2:
     LODWORD(v10) = DpiFdoInvalidateChildRelations(a1, 6u, (__int64)v5);
     if ( (int)v10 >= 0 )
     {
-      if ( (*(_BYTE *)(v4 + 3920) & 1) == 0 )
+      if ( (DeviceExtension[3920] & 1) == 0 )
       {
         return (unsigned int)v10;
       }
-      DxgkAcquireAdapterCoreSync(*(_QWORD *)(v4 + 3912), 2, v11);
-      v10 = (int)DmmInitializeAdapter(*(PERESOURCE **)(v4 + 3912));
-      DxgkReleaseAdapterCoreSync(*(_QWORD *)(v4 + 3912), 2, v12);
+      DxgkAcquireAdapterCoreSync(*((_QWORD *)DeviceExtension + 489), 2, v11);
+      v10 = (int)DmmInitializeAdapter(*((PERESOURCE **)DeviceExtension + 489));
+      DxgkReleaseAdapterCoreSync(*((_QWORD *)DeviceExtension + 489), 2, v12);
       if ( (int)v10 < 0 )
       {
         WdLogSingleEntry1(2LL, v10);
       }
       else
       {
-        LODWORD(v10) = DpiGdoCreateGdiObjects(a1, v7, v6);
+        LODWORD(v10) = DpiGdoCreateGdiObjects((__int64)a1, v7, v6);
         if ( (int)v10 >= 0 )
         {
           return (unsigned int)v10;
         }
       }
     }
-    DpiGdoDestroyGdiObjects(a1);
-    DpiPdoRemovePdoObjects(a1, 1, v5);
+    DpiGdoDestroyGdiObjects((__int64)a1);
+    DpiPdoRemovePdoObjects((__int64)a1, 1, v5);
     return (unsigned int)v10;
   }
   v14 = 0;
   KeEnterCriticalRegion();
-  ExAcquireResourceSharedLite((PERESOURCE)(v4 + 3320), 1u);
+  ExAcquireResourceSharedLite((PERESOURCE)(DeviceExtension + 3320), 1u);
   v15 = -1073741811;
-  v16 = *(_QWORD **)(v4 + 3480);
-  if ( v16 == (_QWORD *)(v4 + 3480) )
+  v16 = (char *)*((_QWORD *)DeviceExtension + 435);
+  if ( v16 == DeviceExtension + 3480 )
   {
     goto LABEL_11;
   }
   while ( 1 )
   {
-    v17 = (__int64)(v16 - 4);
-    v16 = (_QWORD *)*v16;
+    v17 = (__int64)(v16 - 32);
+    v16 = *(char **)v16;
     v18 = *(unsigned __int16 *)(v17 + 92);
     if ( !(_WORD)v18 )
     {
@@ -103,13 +103,13 @@ LABEL_2:
     v20 = *(_QWORD *)(v17 + 104) + 128LL;
     *(_QWORD *)(v17 + 112) = v20;
     *(_QWORD *)(v17 + 120) = v20;
-    if ( *(int *)(*(_QWORD *)(v4 + 3912) + 2820LL) < 2400 )
+    if ( *(int *)(*((_QWORD *)DeviceExtension + 489) + 2820LL) < 2400 )
     {
-      AdapterInfoIntegratedDisplay = DpiFdoQueryAdapterInfoIntegratedDisplay(a1, v17);
+      AdapterInfoIntegratedDisplay = DpiFdoQueryAdapterInfoIntegratedDisplay((__int64)a1, v17);
     }
     else
     {
-      AdapterInfoIntegratedDisplay = DpiFdoQueryAdapterInfoIntegratedDisplay2(a1, v17);
+      AdapterInfoIntegratedDisplay = DpiFdoQueryAdapterInfoIntegratedDisplay2((__int64)a1, v17);
     }
     v9 = AdapterInfoIntegratedDisplay;
     if ( AdapterInfoIntegratedDisplay < 0 )
@@ -117,7 +117,7 @@ LABEL_2:
       WdLogSingleEntry1(2LL, AdapterInfoIntegratedDisplay);
       goto LABEL_10;
     }
-    v9 = DpiFdoValidateIntegratedDisplayDescriptor(v4, v17);
+    v9 = DpiFdoValidateIntegratedDisplayDescriptor((__int64)DeviceExtension, v17);
     if ( v9 < 0 )
     {
       goto LABEL_10;
@@ -131,7 +131,7 @@ LABEL_2:
     }
     v14 |= v22;
 LABEL_9:
-    if ( v16 == (_QWORD *)(v4 + 3480) )
+    if ( v16 == DeviceExtension + 3480 )
     {
       goto LABEL_10;
     }
@@ -141,7 +141,7 @@ LABEL_9:
 LABEL_10:
   v5 = a4;
 LABEL_11:
-  ExReleaseResourceLite((PERESOURCE)(v4 + 3320));
+  ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3320));
   KeLeaveCriticalRegion();
   if ( ((v14 + 1) & v14) != 0 )
   {

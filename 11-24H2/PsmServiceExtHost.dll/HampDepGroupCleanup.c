@@ -15,7 +15,7 @@ void __fastcall HampDepGroupCleanup(struct _HAM_DEPENDENCY_GROUP *a1)
   __int64 v3; // rsi
   _QWORD *v4; // rcx
   _QWORD *v5; // rbx
-  _QWORD *v6; // rcx
+  _LIST_ENTRY *v6; // rcx
   __int64 v7; // rdi
 
   v2 = (_TP_WORK *)*((_QWORD *)a1 + 15);

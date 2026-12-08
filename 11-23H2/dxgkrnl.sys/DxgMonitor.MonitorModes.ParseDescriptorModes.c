@@ -137,7 +137,9 @@ LABEL_45:
           || (v20 = v42,
               v15[16] = 2,
               *(_OWORD *)(v15 + 17) = v13,
-              v19 = ConvertMonitorCapablitiesOrigin(*((unsigned __int8 *)v8 + v20 + 57), v15 + 21),
+              v19 = ConvertMonitorCapablitiesOrigin(
+                      *((unsigned __int8 *)v8 + v20 + 57),
+                      (struct _D3DKMDT_MONITOR_FREQUENCY_RANGE *)(v15 + 21)),
               v41 = v19,
               v19 < 0)
           || (v19 = ConvertMonitorModeTimingType(*((unsigned __int8 *)v8 + v42 + 58), v15 + 28), v41 = v19, v19 < 0) )

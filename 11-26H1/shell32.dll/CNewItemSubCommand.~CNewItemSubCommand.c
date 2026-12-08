@@ -14,5 +14,5 @@ void __fastcall CNewItemSubCommand::~CNewItemSubCommand(CNewItemSubCommand *this
 {
   CAutoHandle<HFONT__ *>::~CAutoHandle<HFONT__ *>((void **)this + 78);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

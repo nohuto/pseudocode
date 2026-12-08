@@ -8,18 +8,18 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpDeCommitQueryDebugInfo(__int64 a1, __int64 a2, unsigned int a3)
+__int64 __fastcall RtlpDeCommitQueryDebugInfo(PRTL_DEBUG_INFORMATION a1, __int64 a2, unsigned int a3)
 {
-  __int64 v3; // r8
+  SIZE_T v3; // r8
   __int64 result; // rax
 
   if ( a3 <= 0xFFFFFFF8 )
   {
-    v3 = *(_QWORD *)(a1 + 72) - ((a3 + 7) & 0xFFFFFFF8);
-    result = v3 + a1;
-    if ( a2 == v3 + a1 )
+    v3 = a1->OffsetFree - ((a3 + 7) & 0xFFFFFFF8);
+    result = (__int64)a1 + v3;
+    if ( (PRTL_DEBUG_INFORMATION)a2 == (PRTL_DEBUG_INFORMATION)((char *)a1 + v3) )
     {
-      *(_QWORD *)(a1 + 72) = v3;
+      a1->OffsetFree = v3;
     }
   }
   return result;

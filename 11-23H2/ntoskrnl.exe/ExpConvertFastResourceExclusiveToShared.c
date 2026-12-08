@@ -46,7 +46,7 @@ __int64 __fastcall ExpConvertFastResourceExclusiveToShared(__int64 a1, __int64 a
   LODWORD(v5) = *(_DWORD *)(a1 + 72);
   *(_DWORD *)(a1 + 72) = 0;
   *(_DWORD *)(a1 + 64) += (_DWORD)v5;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   KeWakeWaitChain(&v15, 0, 0);
   *(_BYTE *)(a2 + 17) &= ~4u;
   if ( (_DWORD)KiIrqlFlags )
@@ -61,7 +61,7 @@ __int64 __fastcall ExpConvertFastResourceExclusiveToShared(__int64 a1, __int64 a
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

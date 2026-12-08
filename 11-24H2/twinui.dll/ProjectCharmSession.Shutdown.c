@@ -14,11 +14,11 @@ void __fastcall ProjectCharmSession::Shutdown(ProjectCharmSession *this)
   __int64 v2; // rcx
   __int64 v3; // rcx
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xBu, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids);
   }
   ProjectCharmSession::ShutdownDeviceUninstaller(this);
   v2 = *((_QWORD *)this + 17);

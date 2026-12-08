@@ -18,7 +18,7 @@
 
 __int64 __fastcall MiFinishPteChangesInPageTable(__int64 **a1)
 {
-  __int64 v2; // rcx
+  __int64 *v2; // rcx
   __int64 result; // rax
   int v4; // edi
   __int64 v5; // rax
@@ -29,10 +29,10 @@ __int64 __fastcall MiFinishPteChangesInPageTable(__int64 **a1)
   unsigned __int64 v10; // r10
   __int64 v11; // rdi
 
-  v2 = (__int64)a1[8];
+  v2 = a1[8];
   if ( v2 )
   {
-    MiFlushTbList(v2);
+    MiFlushTbList((__int64)v2);
     MiReleaseProcessorFlushList();
     a1[8] = 0LL;
   }

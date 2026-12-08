@@ -180,7 +180,7 @@ __int64 __fastcall CImageDownloadTaskGroup::RuntimeClassInitialize(
         goto LABEL_27;
       }
     }
-    Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 19, (__int64)a4);
+    Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 19, (struct INamedPropertyStore *)a4);
     v24 = v29;
     if ( *((_QWORD *)this + 6) != v29 )
     {

@@ -15,23 +15,23 @@ __int64 __fastcall EngDrawStream(
         __int64 a3,
         __int64 a4,
         int a5,
-        int *a6,
+        struct _POINTL *a6,
         unsigned int a7,
         __int64 a8,
         _QWORD *a9)
 {
   int v9; // ebx
   unsigned int v10; // r14d
-  int *v12; // r8
+  struct _POINTL *v12; // r8
   unsigned int v13; // edx
-  __int64 v14; // rsi
+  unsigned __int64 v14; // rsi
   __int64 v15; // r12
   int *v16; // rdi
-  __int64 v17; // r15
+  __int64 x; // r15
   __int64 v18; // r11
   __int64 v19; // r9
   __int64 v20; // r10
-  __int64 v22; // r8
+  __int64 y; // r8
   int v23; // edx
   int v24; // ecx
   __int64 (__fastcall *v25)(struct _SURFOBJ *, __int64, __int64, __int64, signed int *, int *, int *, __int64, __int64); // r10
@@ -67,7 +67,7 @@ __int64 __fastcall EngDrawStream(
       {
         return v13;
       }
-      v17 = *v12;
+      x = v12->x;
       v33 = *(v16 - 1);
       v18 = *v16;
       v34 = *v16;
@@ -75,20 +75,20 @@ __int64 __fastcall EngDrawStream(
       v35 = v16[1];
       v20 = v16[2];
       v36 = v16[2];
-      if ( (unsigned __int64)(v17 + v33 + 0x80000000LL) <= 0xFFFFFFFF
-        && (unsigned __int64)(v17 + v19 + 0x80000000LL) <= 0xFFFFFFFF )
+      if ( (unsigned __int64)(x + v33 + 0x80000000LL) <= 0xFFFFFFFF
+        && (unsigned __int64)(x + v19 + 0x80000000LL) <= 0xFFFFFFFF )
       {
-        v22 = a6[1];
-        if ( (unsigned __int64)(v22 + v18 + 0x80000000LL) <= 0xFFFFFFFF
-          && (unsigned __int64)(v22 + v20 + 0x80000000LL) <= 0xFFFFFFFF )
+        y = a6->y;
+        if ( (unsigned __int64)(y + v18 + 0x80000000LL) <= 0xFFFFFFFF
+          && (unsigned __int64)(y + v20 + 0x80000000LL) <= 0xFFFFFFFF )
         {
-          v23 = v17 + v33;
-          v24 = v19 + v17;
-          v34 = v22 + v18;
+          v23 = x + v33;
+          v24 = v19 + x;
+          v34 = y + v18;
           v33 = v23;
-          v36 = v22 + v20;
-          v35 = v19 + v17;
-          if ( v23 >= (int)v19 + (int)v17 )
+          v36 = y + v20;
+          v35 = v19 + x;
+          if ( v23 >= (int)v19 + (int)x )
           {
             if ( v23 - v24 >= 0 )
             {

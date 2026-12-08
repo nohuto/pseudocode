@@ -19,7 +19,7 @@ __int64 __fastcall CountTaskGroupSwitchItemsInDataSource(__int64 **a1, __int64 *
   int NetworkConnectivityLevel; // ebp
   char v7; // cl
   unsigned int v8; // eax
-  __int64 v9; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+40h] [rbp+8h] BYREF
   __int64 v10; // [rsp+50h] [rbp+18h] BYREF
 
   if ( !*a1 )
@@ -31,11 +31,11 @@ __int64 __fastcall CountTaskGroupSwitchItemsInDataSource(__int64 **a1, __int64 *
     a2,
     &v9);
   v5 = 0;
-  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v9);
+  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v9);
   while ( v5 != NetworkConnectivityLevel )
   {
     winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Tiles::ITile>,winrt::Windows::Internal::Tiles::ITile>::GetAt(
-      &v9,
+      (__int64 *)&v9,
       (winrt *)&v10,
       v5);
     v7 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_IDataSourceAdapter<winrt::Windows::Internal::ComposableShell::Multitasking::IDataSourceAdapter>::AcceptsSwitchItem(
@@ -53,9 +53,9 @@ __int64 __fastcall CountTaskGroupSwitchItemsInDataSource(__int64 **a1, __int64 *
     }
     ++v5;
   }
-  if ( v9 )
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
   }
   return v4;
 }

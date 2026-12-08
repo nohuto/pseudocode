@@ -19,7 +19,6 @@ __int64 __fastcall NtfsFillVcbVolumeName(__int64 a1, __int64 a2, char a3)
   NTSTATUS v6; // ebx
   bool v7; // si
   bool v8; // sf
-  __int64 v10; // rax
   UNICODE_STRING *p_UnicodeString; // rcx
   UNICODE_STRING DosName; // [rsp+20h] [rbp-28h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+30h] [rbp-18h] BYREF
@@ -28,14 +27,7 @@ __int64 __fastcall NtfsFillVcbVolumeName(__int64 a1, __int64 a2, char a3)
   v6 = 0;
   DosName = 0LL;
   UnicodeString = 0LL;
-  v7 = 1;
-  if ( !v3 )
-  {
-    if ( !a1 || (v10 = *(_QWORD *)(a1 + 144), *(_BYTE *)(v10 + 32) != 13) || *(_BYTE *)(v10 + 33) != 1 )
-    {
-      v7 = 0;
-    }
-  }
+  v7 = v3 || a1 && *(_WORD *)(*(_QWORD *)(a1 + 144) + 32LL) == 269;
   if ( *(_WORD *)(a2 + 7872) && !a3 )
   {
     return (unsigned int)v6;

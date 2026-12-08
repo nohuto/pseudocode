@@ -12,21 +12,24 @@ __int64 __fastcall std::move_backward<std::move_iterator<enum D2D1_EDGE_FLAGS *>
         __int64 a1,
         const void *a2,
         __int64 a3,
-        _QWORD *a4)
+        _QWORD *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
 {
-  size_t v5; // rdi
-  __int64 v8; // rax
+  size_t v8; // rdi
+  __int64 v11; // rax
   __int64 result; // rax
-  __int64 v10; // xmm1_8
+  __int64 v13; // xmm1_8
 
-  v5 = a3 - (_QWORD)a2;
-  v8 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
-         a4,
-         -((a3 - (__int64)a2) >> 2));
-  a4[2] = ((__int64)memmove_0((void *)(v8 - v5), a2, v5) - *a4) >> 2;
+  v8 = a3 - (_QWORD)a2;
+  v11 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
+          a4,
+          -((a3 - (__int64)a2) >> 2));
+  a4[2] = ((__int64)memmove_0((void *)(v11 - v8), a2, v8) - *a4) >> 2;
   result = a1;
-  v10 = a4[2];
+  v13 = a4[2];
   *(_OWORD *)a1 = *(_OWORD *)a4;
-  *(_QWORD *)(a1 + 16) = v10;
+  *(_QWORD *)(a1 + 16) = v13;
   return result;
 }

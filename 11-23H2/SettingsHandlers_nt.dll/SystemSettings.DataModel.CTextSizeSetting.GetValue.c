@@ -61,7 +61,7 @@ LABEL_9:
   }
   else
   {
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v12);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v12);
     *a2 = v12;
   }
   SystemSettings::DataModel::CSettingBase::OnValueChanged(this, (const unsigned __int16 *)&stru_1802DB980);

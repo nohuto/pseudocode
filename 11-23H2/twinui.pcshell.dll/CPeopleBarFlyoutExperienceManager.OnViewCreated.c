@@ -18,7 +18,7 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::OnViewCreated(
         CPeopleBarFlyoutExperienceManager *this,
         ExperienceManagerUtils **a2)
 {
-  __int64 (__fastcall ****v4)(_QWORD, GUID *, __int64 *); // rdi
+  ExperienceManagerUtils **v4; // rdi
   HWND v5; // rax
   unsigned int v6; // ebx
   int v7; // eax
@@ -32,7 +32,7 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::OnViewCreated(
   __int64 v16; // [rsp+68h] [rbp+10h] BYREF
   __int64 v17; // [rsp+70h] [rbp+18h] BYREF
 
-  v4 = (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a2 + 3);
+  v4 = a2 + 3;
   v5 = (HWND)ExperienceManagerUtils::WindowFromViewWrapper(
                a2[3],
                (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)a2);
@@ -44,7 +44,7 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::OnViewCreated(
     if ( v7 >= 0 )
     {
       v7 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
-             v4,
+             (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v4,
              &v16);
       v6 = v7;
       if ( v7 >= 0 )

@@ -11,7 +11,7 @@
 
 __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::Foundation::ITypedEventHandler_impl_Windows::Foundation::Internal::AggregateType_Windows::Internal::Shell::Experience::CortanaExperienceManager___Windows::Internal::Shell::Experience::ICortanaExperienceManager____Windows::UI::WindowId_::___Windows::Internal::Shell::Experience::ICortanaExperienceManager___Windows::UI::WindowId__::DelegateInvokeHelper_Windows::Foundation::ITypedEventHandler_Windows::Internal::Shell::Experience::CortanaExperienceManager___Windows::UI::WindowId___lambda_6a7009bee9e4d2e881d0293311de9d4b___1_Windows::Internal::Shell::Experience::ICortanaExperienceManager___Windows::UI::WindowId___lambda_6a7009bee9e4d2e881d0293311de9d4b___(
         __int64 *a1,
-        _QWORD *a2)
+        HSTRING_HEADER *a2)
 {
   _DWORD *v4; // rax
   volatile int *v5; // rdx
@@ -32,7 +32,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
                                                                            + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
     }
-    v6[2] = *a2;
+    v6[2] = a2->Reserved.Reserved1;
     *v6 = &off_180785308;
     if ( *a1 )
     {

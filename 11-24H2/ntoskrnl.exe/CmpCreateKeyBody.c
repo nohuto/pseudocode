@@ -41,13 +41,13 @@ __int64 __fastcall CmpCreateKeyBody(
   ULONG_PTR *v9; // rbx
   signed __int64 v12; // rax
   struct _KPRCB *CurrentPrcb; // rbp
-  POBJECT_TYPE *v14; // r13
+  struct _OBJECT_TYPE *v14; // r13
   _GENERAL_LOOKASIDE *P; // rsi
   PSLIST_ENTRY v16; // rdi
   _GENERAL_LOOKASIDE *L; // rsi
   __int64 Type; // rcx
   int v19; // esi
-  int v20; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   _SLIST_ENTRY *Next; // rcx
   struct _KPRCB *v22; // rdx
   _GENERAL_LOOKASIDE *v23; // rcx
@@ -63,16 +63,16 @@ __int64 __fastcall CmpCreateKeyBody(
   __int64 **v34; // rcx
   struct _KPRCB *v35; // rdx
   _GENERAL_LOOKASIDE *v36; // rcx
-  __int64 v37; // rbx
+  LIST_ENTRY *v37; // rbx
   int v38; // eax
   __int64 v39; // rax
   ULONG_PTR v40; // rcx
   char IsKeyStackDeleted; // al
   __int16 v42; // [rsp+40h] [rbp-78h] BYREF
   __int64 v43; // [rsp+48h] [rbp-70h]
-  __int64 v44; // [rsp+50h] [rbp-68h] BYREF
+  LIST_ENTRY *v44; // [rsp+50h] [rbp-68h] BYREF
   __int64 v45; // [rsp+58h] [rbp-60h]
-  __int128 v46; // [rsp+68h] [rbp-50h] BYREF
+  UNICODE_STRING v46; // [rsp+68h] [rbp-50h] BYREF
 
   v8 = (volatile signed __int64 *)BugCheckParameter2;
   v43 = 0LL;
@@ -109,7 +109,7 @@ LABEL_75:
     }
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v14 = CmKeyObjectType;
+  v14 = (struct _OBJECT_TYPE *)CmKeyObjectType;
   v42 = 0;
   v44 = 0LL;
   P = CurrentPrcb->PPLookasideList[4].P;
@@ -166,7 +166,7 @@ LABEL_54:
     }
     goto LABEL_54;
   }
-  if ( ((__int64)v16->Next & (_DWORD)v14[9]) != 0 )
+  if ( ((__int64)v16->Next & v14->TypeInfo.InvalidAttributes) != 0 )
   {
     v19 = -1073741811;
     goto LABEL_14;
@@ -176,14 +176,14 @@ LABEL_54:
     v19 = -1073741727;
     goto LABEL_14;
   }
-  v20 = *((_DWORD *)v14 + 27);
-  HIDWORD(v16[1].Next) = *((_DWORD *)v14 + 26);
-  *((_DWORD *)&v16[1].Next + 2) = v20;
-  v19 = ObpAllocateObject(v16, a2, (__int64)v14, &v46, 112, &v44, &v42);
+  DefaultNonPagedPoolCharge = v14->TypeInfo.DefaultNonPagedPoolCharge;
+  HIDWORD(v16[1].Next) = v14->TypeInfo.DefaultPagedPoolCharge;
+  *((_DWORD *)&v16[1].Next + 2) = DefaultNonPagedPoolCharge;
+  v19 = ObpAllocateObject(v16, a2, v14, &v46, 112, &v44, &v42);
   if ( v19 < 0 )
   {
 LABEL_14:
-    if ( *((_QWORD *)&v46 + 1) )
+    if ( v46.Buffer )
     {
       ObpFreeObjectNameBuffer((__int64)&v46);
     }
@@ -224,10 +224,10 @@ LABEL_14:
   v37 = v44;
   if ( ObpTraceFlags )
   {
-    ObpRegisterObject(v44);
-    ObpPushStackInfo(v37);
+    ObpRegisterObject((__int64)v44);
+    ObpPushStackInfo(v37, 1, 1u, 0x746C6644u);
   }
-  v9 = (ULONG_PTR *)(v37 + 48);
+  v9 = (ULONG_PTR *)&v37[3];
   memset_0(v9, 0, 0x70uLL);
   v8 = (volatile signed __int64 *)BugCheckParameter2;
   *((_WORD *)v9 + 25) = *(_WORD *)(a3 + 20);

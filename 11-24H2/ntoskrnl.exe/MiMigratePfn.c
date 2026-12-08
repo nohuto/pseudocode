@@ -219,7 +219,7 @@ LABEL_100:
       }
       while ( *(__int64 *)(v23 + 24) < 0 );
     }
-    MiReturnFreeZeroPage(v23, 0LL);
+    MiReturnFreeZeroPage(v23, 0);
     _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     goto LABEL_93;
   }
@@ -357,7 +357,7 @@ LABEL_21:
     while ( *(__int64 *)(a2 + 24) < 0 );
   }
   MiSetPfnIdentity(a2, 0);
-  MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((a2 + 0x220000000000LL) >> 4));
+  MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((a2 + 0x220000000000LL) >> 4), 2);
   _InterlockedAnd64((volatile signed __int64 *)(a2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   v37 = v57;
   v38 = 0;
@@ -400,7 +400,7 @@ LABEL_21:
     {
       v42 = MiCapturePfnPageFileInfoInline(v23, 0, 1);
     }
-    MiInsertPageInFreeOrZeroedList(BugCheckParameter2);
+    MiInsertPageInFreeOrZeroedList(BugCheckParameter2, 2);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( v37 )

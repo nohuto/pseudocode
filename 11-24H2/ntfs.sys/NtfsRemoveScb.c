@@ -137,7 +137,7 @@ LABEL_14:
                       v21 = *(_MDL **)(v20 + 48);
                       *(_QWORD *)(v20 + 48) = 0LL;
                       NtfsFreeMdl(v21);
-                      NtfsRepairGetVolumeId(a1, *(_QWORD *)(a2 + 192), 0, (__int64)&UnicodeString, v29);
+                      NtfsRepairGetVolumeId(a1, *(_QWORD *)(a2 + 192), 0, &UnicodeString, v29);
                       v22 = NtfsSystemFileName(*(_QWORD *)(a2 + 184));
                       v23 = (char *)&NtfsUnknownFile;
                       if ( v22 )

@@ -10,7 +10,7 @@
  *     StringToGuidNoBrackets
  */
 
-__int64 __fastcall EtwpQueryPartitionRegistryInformationUm(_OWORD *a1, _DWORD *a2, _QWORD *a3, _OWORD *a4)
+__int64 __fastcall EtwpQueryPartitionRegistryInformationUm(GUID *a1, _DWORD *a2, _QWORD *a3, GUID *a4)
 {
   __int64 result; // rax
   __int64 v9; // rdx
@@ -41,11 +41,11 @@ __int64 __fastcall EtwpQueryPartitionRegistryInformationUm(_OWORD *a1, _DWORD *a
       if ( !(_DWORD)result || (_DWORD)result == -1073741772 )
       {
         *a3 = 0LL;
-        if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v11, (__int64)a1) )
+        if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v11, a1) )
         {
           *a1 = NullGuid;
         }
-        result = StringToGuidNoBrackets((unsigned __int16 *)v12, (__int64)a4);
+        result = StringToGuidNoBrackets((unsigned __int16 *)v12, a4);
         if ( (_DWORD)result )
         {
           *a4 = NullGuid;

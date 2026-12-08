@@ -174,7 +174,7 @@ LABEL_27:
     }
     else
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
     }
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppbc);

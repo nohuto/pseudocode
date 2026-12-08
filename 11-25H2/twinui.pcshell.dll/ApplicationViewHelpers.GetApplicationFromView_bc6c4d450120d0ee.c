@@ -34,17 +34,19 @@ __int64 __fastcall ApplicationViewHelpers::GetApplicationFromView(
   int v8; // ebx
   int v10; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v12; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v12; // [rsp+30h] [rbp+8h] BYREF
 
   *(_QWORD *)a2 = 0LL;
   v4 = *this;
-  v12 = 0LL;
+  v12.lpVtbl = 0LL;
   v6 = *v4;
   v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v12);
   v8 = v6((ApplicationViewHelpers *)this, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v7);
   if ( v8 >= 0 )
   {
-    v10 = (*(__int64 (__fastcall **)(__int64, struct IApplicationView *))(*(_QWORD *)v12 + 24LL))(v12, a2);
+    v10 = (*((__int64 (__fastcall **)(IUnknownVtbl *, struct IApplicationView *))v12.lpVtbl->QueryInterface + 3))(
+            v12.lpVtbl,
+            a2);
     v8 = v10;
     if ( v10 < 0 )
     {
@@ -55,6 +57,6 @@ __int64 __fastcall ApplicationViewHelpers::GetApplicationFromView(
         (const char *)(unsigned int)v10);
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
   return (unsigned int)v8;
 }

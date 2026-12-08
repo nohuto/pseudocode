@@ -23,7 +23,7 @@ __int64 __fastcall NtGdiIcmBrushInfo(
 {
   __int64 result; // rax
   struct tagBITMAPINFO *v11; // rsi
-  unsigned int v12; // ebx
+  __int64 v12; // rbx
   unsigned int BitmapBitsSize; // eax
   unsigned int v14; // [rsp+40h] [rbp-C8h] BYREF
   int v15; // [rsp+44h] [rbp-C4h] BYREF
@@ -43,14 +43,14 @@ __int64 __fastcall NtGdiIcmBrushInfo(
       {
         EngSetLastError(0x57u);
 LABEL_5:
-        v12 = 0;
+        LODWORD(v12) = 0;
 LABEL_19:
         Win32FreePool(v11);
-        return v12;
+        return (unsigned int)v12;
       }
       GreProbeAndReadFromUntrustedVa(result, 1064LL, a3, 1064LL, 1LL);
       GreProbeAndReadFromUntrustedVa((__int64)&v14, 4LL, a5, 4LL, 1LL);
-      BitmapBitsSize = GreGetBitmapBitsSize((__int64)v11);
+      BitmapBitsSize = GreGetBitmapBitsSize(v11);
       if ( !BitmapBitsSize || BitmapBitsSize > v14 )
       {
         goto LABEL_5;
@@ -60,7 +60,7 @@ LABEL_19:
       v12 = v18[0] != 0LL;
       if ( v18[0] )
       {
-        v12 = GrepIcmSetBrushBitmap((struct XDCOBJ *)v18, a2, v11, a4);
+        LODWORD(v12) = GrepIcmSetBrushBitmap((struct XDCOBJ *)v18, a2, v11, a4);
       }
     }
     else
@@ -76,8 +76,8 @@ LABEL_19:
       v12 = v18[0] != 0LL;
       if ( v18[0] )
       {
-        v12 = GrepIcmQueryBrushBitmap((struct XDCOBJ *)v18, a2, v11, (__int64)a4, &v14, &v16, &v15);
-        if ( v12 )
+        LODWORD(v12) = GrepIcmQueryBrushBitmap((struct XDCOBJ *)v18, a2, v11, (__int64)a4, &v14, &v16, &v15);
+        if ( (_DWORD)v12 )
         {
           GreProbeAndWriteToUntrustedVa(a3, 1064LL, (__int64)v11, 1064LL, 1LL);
           GreProbeAndWriteToUntrustedVa(a5, 4LL, (__int64)&v14, 4LL, 1LL);

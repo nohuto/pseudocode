@@ -15,53 +15,53 @@
  *     <none>
  */
 
-int *__fastcall KiWaitSatisfyMutant(int *a1, __int64 a2, __int64 a3)
+int *__fastcall KiWaitSatisfyMutant(int *a1, struct _KTHREAD *a2, struct _KPRCB *a3)
 {
-  char v3; // r9
+  volatile unsigned __int8 DpcRoutineActive; // r9
   char v4; // al
-  _QWORD *v5; // r8
+  struct _LIST_ENTRY *Blink; // r8
   int *result; // rax
   int v7; // [rsp+0h] [rbp-28h]
 
   if ( *((_BYTE *)a1 + 49) )
   {
-    --*(_WORD *)(a2 + 484);
+    --a2->KernelApcDisable;
   }
-  if ( *(_QWORD *)(a3 + 8) == a2 )
+  if ( a3->CurrentThread == a2 )
   {
-    v3 = *(_BYTE *)(a3 + 14650);
+    DpcRoutineActive = a3->DpcRoutineActive;
   }
   else
   {
-    v3 = 0;
+    DpcRoutineActive = 0;
   }
   v7 = *a1;
-  BYTE2(v7) = v3;
+  BYTE2(v7) = DpcRoutineActive;
   *a1 = v7;
   v4 = *((_BYTE *)a1 + 48);
   *((_QWORD *)a1 + 5) = a2;
   if ( (v4 & 1) != 0 )
   {
     *((_BYTE *)a1 + 48) = v4 & 0xFE;
-    *(_QWORD *)(a2 + 200) |= 0x80uLL;
+    a2->WaitStatus |= 0x80uLL;
   }
   if ( (a1[12] & 2) != 0 )
   {
-    *(_QWORD *)(a2 + 976) = a1;
+    a2->AbWaitObject = a1;
   }
   else
   {
-    *(_QWORD *)(a2 + 976) = 0LL;
+    a2->AbWaitObject = 0LL;
   }
-  v5 = *(_QWORD **)(a2 + 784);
-  if ( *v5 != a2 + 776 )
+  Blink = a2->MutantListHead.Blink;
+  if ( Blink->Flink != &a2->MutantListHead )
   {
     __fastfail(3u);
   }
   result = a1 + 6;
-  *((_QWORD *)a1 + 4) = v5;
-  *((_QWORD *)a1 + 3) = a2 + 776;
-  *v5 = a1 + 6;
-  *(_QWORD *)(a2 + 784) = a1 + 6;
+  *((_QWORD *)a1 + 4) = Blink;
+  *((_QWORD *)a1 + 3) = &a2->MutantListHead;
+  Blink->Flink = (struct _LIST_ENTRY *)(a1 + 6);
+  a2->MutantListHead.Blink = (struct _LIST_ENTRY *)(a1 + 6);
   return result;
 }

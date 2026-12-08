@@ -72,7 +72,7 @@ bool __fastcall PiCollapseRebalanceRequests(__int64 a1)
       SchedulerAssist[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

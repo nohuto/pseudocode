@@ -14,7 +14,7 @@ winrt::Windows::UI::Xaml::Media::AcrylicBrush *__fastcall winrt::Windows::UI::Xa
         winrt::Windows::UI::Xaml::Media::AcrylicBrush *this)
 {
   _QWORD *v3[4]; // [rsp+28h] [rbp-20h] BYREF
-  __int64 v4; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v4; // [rsp+68h] [rbp+20h] BYREF
   __int64 v5; // [rsp+70h] [rbp+28h] BYREF
   __int64 v6; // [rsp+78h] [rbp+30h] BYREF
 
@@ -28,7 +28,7 @@ winrt::Windows::UI::Xaml::Media::AcrylicBrush *__fastcall winrt::Windows::UI::Xa
   {
     _lambda_9385b473f465738bc2d277d457f6f118_::operator()(
       v3,
-      &v4,
+      (__int64 *)&v4,
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::AcrylicBrush,winrt::Windows::UI::Xaml::Media::IAcrylicBrushFactory>);
     _InterlockedDecrement64(&qword_18092FD78);
   }
@@ -37,7 +37,7 @@ winrt::Windows::UI::Xaml::Media::AcrylicBrush *__fastcall winrt::Windows::UI::Xa
     _InterlockedDecrement64(&qword_18092FD78);
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Media::AcrylicBrush,winrt::Windows::UI::Xaml::Media::IAcrylicBrushFactory>::call<_lambda_9385b473f465738bc2d277d457f6f118_ &>(
       (__int64 *)this,
-      &v4,
+      (__int64 *)&v4,
       v3);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v4);

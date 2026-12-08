@@ -9,21 +9,21 @@
  *     KeLeaveCriticalRegionThread
  */
 
-char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3)
+char __fastcall KiShouldLogUserModeReturnMismatch(_KPROCESS *a1, int a2, __int64 a3)
 {
-  unsigned __int64 *v3; // rdi
+  _EX_RUNDOWN_REF *UserCetLogging; // rdi
   char v4; // bp
   int v6; // edx
   int v7; // edx
   __int64 v9; // rsi
-  unsigned int v10; // edx
-  int v11; // r15d
+  unsigned int Count; // edx
+  int Ptr_high; // r15d
   unsigned int v12; // ecx
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v14; // rdx
+  __int64 Count_low; // rdx
   unsigned int v15; // ecx
 
-  v3 = *(unsigned __int64 **)(a1 + 1048);
+  UserCetLogging = (_EX_RUNDOWN_REF *)a1->UserCetLogging;
   v4 = 0;
   v6 = a2 - 1;
   if ( v6 )
@@ -46,17 +46,17 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
   {
     v9 = 1LL;
   }
-  _InterlockedIncrement((volatile signed __int32 *)&v3[v9 + 2]);
-  v10 = v3[v9 + 1];
-  v11 = HIDWORD(v3[v9 + 1]);
-  if ( v10 != v11 )
+  _InterlockedIncrement((volatile signed __int32 *)&UserCetLogging[v9 + 2]);
+  Count = UserCetLogging[v9 + 1].Count;
+  Ptr_high = HIDWORD(UserCetLogging[v9 + 1].Ptr);
+  if ( Count != Ptr_high )
   {
     v12 = 0;
-    if ( v10 )
+    if ( Count )
     {
-      while ( *(_QWORD *)(v3[v9] + 8LL * v12) != a3 )
+      while ( *(_QWORD *)(UserCetLogging[v9].Count + 8LL * v12) != a3 )
       {
-        if ( ++v12 >= v10 )
+        if ( ++v12 >= Count )
         {
           goto LABEL_12;
         }
@@ -67,16 +67,16 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
 LABEL_12:
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      ExAcquirePushLockExclusiveEx(v3, 0);
-      v14 = LODWORD(v3[v9 + 1]);
-      if ( (_DWORD)v14 != v11 )
+      ExAcquirePushLockExclusiveEx(&UserCetLogging->Count, 0);
+      Count_low = LODWORD(UserCetLogging[v9 + 1].Count);
+      if ( (_DWORD)Count_low != Ptr_high )
       {
         v15 = 0;
-        if ( (_DWORD)v14 )
+        if ( (_DWORD)Count_low )
         {
-          while ( *(_QWORD *)(v3[v9] + 8LL * v15) != a3 )
+          while ( *(_QWORD *)(UserCetLogging[v9].Count + 8LL * v15) != a3 )
           {
-            if ( ++v15 >= (unsigned int)v14 )
+            if ( ++v15 >= (unsigned int)Count_low )
             {
               goto LABEL_16;
             }
@@ -86,15 +86,15 @@ LABEL_12:
         {
 LABEL_16:
           v4 = 1;
-          *(_QWORD *)(v3[v9] + 8 * v14) = a3;
-          ++LODWORD(v3[v9 + 1]);
+          *(_QWORD *)(UserCetLogging[v9].Count + 8 * Count_low) = a3;
+          ++LODWORD(UserCetLogging[v9 + 1].Count);
         }
       }
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)UserCetLogging, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v3);
+        ExfTryToWakePushLock(UserCetLogging);
       }
-      KeAbPostRelease((ULONG_PTR)v3);
+      KeAbPostRelease((ULONG_PTR)UserCetLogging);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
     }
   }

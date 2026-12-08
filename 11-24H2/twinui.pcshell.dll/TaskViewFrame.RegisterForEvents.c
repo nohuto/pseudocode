@@ -48,7 +48,7 @@
 void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
 {
   __int64 (__fastcall ***v2)(_QWORD, void *, wchar_t **); // rcx
-  CWin32ApplicationView *v3; // rbx
+  struct IUnknown *v3; // rbx
   int v4; // eax
   CWin32ApplicationView *v5; // r15
   wchar_t *v6; // rbx
@@ -84,9 +84,9 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   __int64 v36; // r8
   __int64 *v37; // rax
   __int128 v38[2]; // [rsp+38h] [rbp-69h] BYREF
-  __int64 (__fastcall *v39)(); // [rsp+58h] [rbp-49h] BYREF
+  CWin32ApplicationView *v39; // [rsp+58h] [rbp-49h] BYREF
   int v40; // [rsp+60h] [rbp-41h]
-  CWin32ApplicationView *v41; // [rsp+78h] [rbp-29h] BYREF
+  struct IUnknown *v41; // [rsp+78h] [rbp-29h] BYREF
   _QWORD v42[2]; // [rsp+80h] [rbp-21h] BYREF
   int v43; // [rsp+90h] [rbp-11h]
   int v44; // [rsp+94h] [rbp-Dh]
@@ -94,7 +94,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   CWin32ApplicationView *v46; // [rsp+A0h] [rbp-1h] BYREF
   __int64 v47[10]; // [rsp+A8h] [rbp+7h] BYREF
   wchar_t *v48; // [rsp+108h] [rbp+67h] BYREF
-  CWin32ApplicationView *v49; // [rsp+110h] [rbp+6Fh] BYREF
+  struct IUnknown *v49; // [rsp+110h] [rbp+6Fh] BYREF
   const wchar_t *v50; // [rsp+118h] [rbp+77h] BYREF
   CWin32ApplicationView *v51; // [rsp+120h] [rbp+7Fh]
 
@@ -105,12 +105,12 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   {
     v4 = (**v2)(v2, &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__, &v48);
     __abi_ThrowIfFailed(v4);
-    v3 = (CWin32ApplicationView *)v48;
+    v3 = (struct IUnknown *)v48;
   }
   v49 = v3;
-  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v3);
+  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v3);
   v51 = v5;
-  __abi_winrt_ptr_dtor(v3);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3);
   v48 = (wchar_t *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v6 = (wchar_t *)WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewContainerNavigationEventHandler::TaskViewContainerNavigationEventHandler(
                     v48,
@@ -228,7 +228,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   v28 = (CWin32ApplicationView *)Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler(
                                    v48,
                                    *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 16));
-  v39 = (__int64 (__fastcall *)())v28;
+  v39 = v28;
   v29 = (__int64 (__fastcall ***)(_QWORD, void *, wchar_t **))*((_QWORD *)this + 18);
   v30 = 0LL;
   v48 = 0LL;
@@ -268,7 +268,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
     v48 = v32;
     *(_QWORD *)&v38[0] = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitcherControlBasePublicNonVirtuals::DismissAnimated;
     DWORD2(v38[0]) = 0;
-    v39 = _add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
+    v39 = (CWin32ApplicationView *)_add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
     v40 = 0;
     v33 = (__int64 *)wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler>(
                        (__int64)&v41,
@@ -283,10 +283,10 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
     __abi_winrt_ptr_dtor((CWin32ApplicationView *)v32);
   }
   v34 = *((_QWORD *)this + 24);
-  v46 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(*((_QWORD *)this + 18));
+  v46 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(*((struct IUnknown **)this + 18));
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     v47,
-    *((_QWORD *)this + 2));
+    *((struct IInspectable **)this + 2));
   v47[1] = v34;
   if ( *((_QWORD *)this + 22) )
   {

@@ -78,7 +78,7 @@ void __fastcall RmpGameModeRecipientProcessTerminationCallback(
   while ( v12.Flink != &v12 )
   {
     p_Blink = (struct _RM_GAME_MODE_RECIPIENT_PROCESS *)&v12.Flink[-4].Blink;
-    CempListEntryRemoveAndClear(&v12.Flink->Flink);
+    CempListEntryRemoveAndClear(v12.Flink);
     RmpGameModeCancelRecipientProcessThreadpoolWait(p_Blink);
     RmpGameModeDereferenceRecipientProcess(p_Blink);
   }

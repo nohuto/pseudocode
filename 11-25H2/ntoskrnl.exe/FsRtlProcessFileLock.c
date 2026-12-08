@@ -54,7 +54,7 @@ NTSTATUS __stdcall FsRtlProcessFileLock(PFILE_LOCK FileLock, PIRP Irp, PVOID Con
       case 3u:
         v16 = IoGetRequestorProcess(Irp);
         v14 = FsRtlPrivateFastUnlockAll(
-                (__int64)FileLock,
+                FileLock,
                 (_RTL_SPLAY_LINKS *)CurrentStackLocation->FileObject,
                 v16,
                 0,
@@ -64,7 +64,7 @@ NTSTATUS __stdcall FsRtlProcessFileLock(PFILE_LOCK FileLock, PIRP Irp, PVOID Con
       case 4u:
         v17 = IoGetRequestorProcess(Irp);
         v18 = FsRtlPrivateFastUnlockAll(
-                (__int64)FileLock,
+                FileLock,
                 (_RTL_SPLAY_LINKS *)CurrentStackLocation->FileObject,
                 v17,
                 CurrentStackLocation->Parameters.Create.Options,

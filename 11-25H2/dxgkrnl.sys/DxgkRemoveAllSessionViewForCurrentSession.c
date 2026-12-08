@@ -13,13 +13,25 @@ __int64 DxgkRemoveAllSessionViewForCurrentSession()
 {
   DXGGLOBAL *Global; // rax
   struct DXGSESSIONDATA *SessionData; // rax
-  DXGSESSIONDATA *v2; // rbx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // r8
+  __int64 v5; // r9
+  DXGSESSIONDATA *v6; // rbx
   unsigned int CurrentProcessSessionId; // eax
-  unsigned int v4; // eax
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  unsigned int v12; // eax
+  __int64 v14; // [rsp+20h] [rbp-38h]
+  __int64 v15; // [rsp+20h] [rbp-38h]
+  __int64 v16; // [rsp+28h] [rbp-30h]
+  __int64 v17; // [rsp+28h] [rbp-30h]
 
   Global = DXGGLOBAL::GetGlobal();
   SessionData = DXGGLOBAL::GetSessionData(Global);
-  v2 = SessionData;
+  v6 = SessionData;
   if ( SessionData )
   {
     if ( *((struct _KTHREAD **)SessionData + 2336) != KeGetCurrentThread() )
@@ -37,21 +49,21 @@ __int64 DxgkRemoveAllSessionViewForCurrentSession()
         0LL,
         0LL);
     }
-    DXGSESSIONDATA::RemoveAllSourceViewFromSession(v2);
+    DXGSESSIONDATA::RemoveAllSourceViewFromSession(v6);
     return 0LL;
   }
   else
   {
-    CurrentProcessSessionId = PsGetCurrentProcessSessionId();
+    CurrentProcessSessionId = PsGetCurrentProcessSessionId(v3, v2, v4, v5, v14, v16);
     WdLogSingleEntry2(2LL, CurrentProcessSessionId, -1073741811LL);
     WdLogGlobalForLineNumber = 995;
-    v4 = PsGetCurrentProcessSessionId();
+    v12 = PsGetCurrentProcessSessionId(v9, v8, v10, v11, v15, v17);
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Cannot find the session data for session 0x%I64x, returning 0x%I64x.",
-      v4,
+      v12,
       -1073741811LL,
       0LL,
       0LL,

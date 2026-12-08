@@ -9,7 +9,7 @@
 struct tagRECT *__fastcall InverseTransformRect(
         struct tagRECT *__return_ptr retstr,
         const struct tagRECT *a2,
-        struct tagINPUT_TRANSFORM *a3)
+        const struct tagINPUT_TRANSFORM *a3)
 {
   LONG left; // edi
   LONG top; // ebx
@@ -41,10 +41,10 @@ struct tagRECT *__fastcall InverseTransformRect(
   struct tagINPUT_TRANSFORM *v31; // [rsp+B0h] [rbp+58h]
   int v32; // [rsp+B8h] [rbp+60h] BYREF
 
-  v31 = a3;
+  v31 = (struct tagINPUT_TRANSFORM *)a3;
   left = a2->left;
   top = a2->top;
-  v5 = a3;
+  v5 = (struct tagINPUT_TRANSFORM *)a3;
   right = a2->right;
   bottom = a2->bottom;
   v8 = right - a2->left;

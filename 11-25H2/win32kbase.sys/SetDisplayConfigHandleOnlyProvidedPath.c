@@ -20,7 +20,7 @@ __int64 __fastcall SetDisplayConfigHandleOnlyProvidedPath(
   __int64 v9; // rbx
   unsigned int v10; // ebp
   unsigned int v11; // r15d
-  char *v12; // rdx
+  struct D3DKMT_GETPATHSMODALITY *v12; // rdx
   unsigned int v13; // eax
   char *v14; // rdi
   int v15; // r13d
@@ -37,14 +37,14 @@ __int64 __fastcall SetDisplayConfigHandleOnlyProvidedPath(
     v11 = *((unsigned __int16 *)*a2 + 10);
     while ( 1 )
     {
-      v12 = (char *)*a2;
+      v12 = *a2;
       v13 = *((unsigned __int16 *)*a2 + 10);
       if ( v10 >= v13 )
       {
         break;
       }
-      v14 = &v12[296 * v10];
-      if ( operator==((_DWORD *)v14 + 18, (_DWORD *)a1 + 4)
+      v14 = (char *)v12 + 296 * v10;
+      if ( operator==((struct _LUID *)v14 + 9, (_DWORD *)a1 + 4)
         && *((_DWORD *)v14 + 20) == *((_DWORD *)a1 + 6)
         && *((_DWORD *)v14 + 21) == *((_DWORD *)a1 + 7) )
       {
@@ -86,7 +86,9 @@ __int64 __fastcall SetDisplayConfigHandleOnlyProvidedPath(
       }
       ++v10;
     }
-    if ( v11 < v13 && (v16 = 296LL * v11, (_DWORD)v9 == *(_DWORD *)&v12[v16 + 200]) && v17 == *(_DWORD *)&v12[v16 + 204] )
+    if ( v11 < v13
+      && (v16 = 296LL * v11, (_DWORD)v9 == *(_DWORD *)((char *)v12 + v16 + 200))
+      && v17 == *(_DWORD *)((char *)v12 + v16 + 204) )
     {
       return 0LL;
     }

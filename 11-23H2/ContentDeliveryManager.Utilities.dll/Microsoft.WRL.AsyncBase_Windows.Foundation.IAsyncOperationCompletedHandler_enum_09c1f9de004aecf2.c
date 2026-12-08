@@ -35,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
         Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v9);
         v9 = *(_QWORD *)(a1 + 24);
         *(_QWORD *)(a1 + 24) = a2;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
       }
       _InterlockedOr(v7, 0);
       Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<HSTRING__ *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceDelegateAssigned(a1);

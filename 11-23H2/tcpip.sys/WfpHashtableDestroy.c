@@ -40,7 +40,7 @@ void __fastcall WfpHashtableDestroy(
   Enumerator_24 = 0LL;
   RtlInitEnumerationHashTable(HashTable, (PRTL_DYNAMIC_HASH_TABLE_ENUMERATOR)((char *)&HashTablea + 8));
   *(_QWORD *)&HashTablea = HashTable;
-  while ( WfpHashtableIteratorGetNext((__int64)&HashTablea, &Entry) )
+  while ( WfpHashtableIteratorGetNext((_RTL_DYNAMIC_HASH_TABLE_ENUMERATOR *)&HashTablea, &Entry) )
   {
     RtlRemoveEntryHashTable(HashTable, Entry, 0LL);
     if ( a2 )

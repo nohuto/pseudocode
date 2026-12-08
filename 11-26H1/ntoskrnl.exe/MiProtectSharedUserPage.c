@@ -26,7 +26,7 @@ void MiProtectSharedUserPage()
   __int64 v2; // r13
   int ProtectionPfnCompatible; // eax
   unsigned __int64 ValidPte; // rbx
-  char *AnyMultiplexedVm; // rbp
+  _KPROCESS *AnyMultiplexedVm; // rbp
   unsigned __int64 v6; // rdi
   char v7; // si
   __int64 v8; // rcx
@@ -57,9 +57,9 @@ void MiProtectSharedUserPage()
   v2 = (v0 >> 12) & 0xFFFFFFFFFFLL;
   ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, 48 * v2 - 0x220000000000LL);
   ValidPte = MiMakeValidPte(v1, v2, ProtectionPfnCompatible | 0xA0000000);
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(4);
   v6 = ((v1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v7 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  v7 = MiLockWorkingSetShared(AnyMultiplexedVm);
   MiLockPageTableInternal((__int64)AnyMultiplexedVm, v6, 0);
   *(_QWORD *)v1 = ValidPte;
   MiIncreaseUsedPtes(v8, v6, 1u, 6);

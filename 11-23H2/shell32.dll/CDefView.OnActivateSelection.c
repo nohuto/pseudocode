@@ -37,7 +37,7 @@ __int64 __fastcall CDefView::OnActivateSelection(IUnknown *this, int a2)
   __int64 *v12; // r9
   int v13; // eax
   __int16 LocationContext; // ax
-  HLOCAL *p_lpVtbl; // rcx
+  IUnknown *v15; // rcx
   const char *v16; // r9
   struct IShellItemArray *v18; // [rsp+30h] [rbp-38h] BYREF
   __int64 v19; // [rsp+38h] [rbp-30h] BYREF
@@ -118,14 +118,14 @@ __int64 __fastcall CDefView::OnActivateSelection(IUnknown *this, int a2)
       if ( v13 >= 0 )
       {
         LocationContext = CDefView::GetLocationContext((__int64)&this[-41], v18);
-        p_lpVtbl = (HLOCAL *)&this[-41].lpVtbl;
+        v15 = this - 41;
         if ( (LocationContext & 0x7FF) == 0x400 )
         {
-          CDefView::_InvokeContextMenuVerbOnSelection(p_lpVtbl, "SpotlightLearnMore", a2);
+          CDefView::_InvokeContextMenuVerbOnSelection((HLOCAL *)&v15->lpVtbl, "SpotlightLearnMore", a2);
         }
         else
         {
-          CDefView::_InvokeContextMenuVerbOnSelection(p_lpVtbl, 0LL, a2);
+          CDefView::_InvokeContextMenuVerbOnSelection((HLOCAL *)&v15->lpVtbl, 0LL, a2);
         }
       }
       else

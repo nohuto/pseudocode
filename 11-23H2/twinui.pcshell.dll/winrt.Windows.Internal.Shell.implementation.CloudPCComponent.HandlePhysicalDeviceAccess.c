@@ -287,7 +287,7 @@ LABEL_40:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x1DF,
-      (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\cloudpccomponent.cpp",
+      (__int64)"pcshell\\twinui\\cloudpc\\lib\\cloudpccomponent.cpp",
       v12);
   }
 }

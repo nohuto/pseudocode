@@ -18,8 +18,8 @@ __int64 __fastcall CMenuDeskBar::SetSite(CMenuDeskBar *this, struct IUnknown *a2
   {
     CMenuDeskBar::_PopDown(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   *((_QWORD *)this + 6) = a2;
   if ( a2 )
   {

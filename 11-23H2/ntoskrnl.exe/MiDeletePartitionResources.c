@@ -76,7 +76,7 @@ void __fastcall MiDeletePartitionResources(__int64 a1)
   struct _KPRCB *v34; // r10
   _DWORD *v35; // r9
   int v36; // eax
-  __int64 v37; // rsi
+  _EX_RUNDOWN_REF *v37; // rsi
   void *v38; // rcx
   __int64 v39; // rcx
   __int64 v40; // rcx
@@ -181,7 +181,7 @@ LABEL_14:
   v16 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v16->AbEntrySummary;
-  if ( v16->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(1LL, (__int64)v16)) != 0 )
+  if ( v16->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(1LL, v16)) != 0 )
   {
     _BitScanForward(&v18, AbEntrySummary);
     v48 = v18;
@@ -329,15 +329,15 @@ LABEL_53:
   MiMakePartitionMemoryBlock(v13);
   CurrentThread = v47;
 LABEL_63:
-  v37 = **(_QWORD **)(*(_QWORD *)(a1 + 200) + 64LL);
-  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v37 + 216), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  v37 = **(_EX_RUNDOWN_REF ***)(*(_QWORD *)(a1 + 200) + 64LL);
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v37[27], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v37 + 216));
+    ExfTryToWakePushLock(v37 + 27);
   }
-  KeAbPostRelease(v37 + 216);
+  KeAbPostRelease((ULONG_PTR)&v37[27]);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v14);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v14);
   }
   KeAbPostRelease(v14);
   v7 = CurrentThread->SpecialApcDisable++ == -1;

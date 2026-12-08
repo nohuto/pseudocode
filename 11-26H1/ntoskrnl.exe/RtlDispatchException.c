@@ -42,7 +42,7 @@ BOOLEAN RtlDispatchException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT Context
   unsigned __int64 v18; // rcx
   void *v19; // rsp
   void *v20; // rsp
-  int *v21; // rdi
+  _CONTEXT *v21; // rdi
   _BYTE *Rip; // rbx
   _UNWIND_HISTORY_TABLE *p_HistoryTable; // r14
   PRUNTIME_FUNCTION v24; // rax
@@ -71,7 +71,7 @@ BOOLEAN RtlDispatchException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT Context
   unsigned __int64 v47; // rdx
   _BYTE *v48; // rsi
   DWORD64 v49; // rbx
-  __int64 v50; // r15
+  _CONTEXT *v50; // r15
   __int64 v51; // rdi
   _BYTE *v52; // rcx
   PRUNTIME_FUNCTION v53; // rax
@@ -252,7 +252,7 @@ LABEL_109:
   v19 = alloca(v18);
   v20 = alloca(v18);
   *(_QWORD *)ContextLength = &v77;
-  v21 = &v77;
+  v21 = (_CONTEXT *)&v77;
   RtlInitializeExtendedContext2(
     (PCONTEXT)&v77,
     v16,
@@ -298,7 +298,7 @@ LABEL_109:
             1,
             Rip,
             (CDirectFnEnt *)&v93,
-            (__int64)v21,
+            v21,
             0LL,
             (void **)&v83 + 1,
             (__int64 *)&BugCheckParameter1,
@@ -336,8 +336,8 @@ LABEL_30:
       break;
     }
 LABEL_99:
-    v75 = *((_QWORD *)v21 + 19);
-    Rip = (_BYTE *)*((_QWORD *)v21 + 31);
+    v75 = v21->Rsp;
+    Rip = (_BYTE *)v21->Rip;
     v86 = (DWORD64)Rip;
     if ( (v75 & 7) != 0 || v75 < (unsigned __int64)v81 || v75 >= v80 )
     {
@@ -479,7 +479,7 @@ LABEL_94:
     }
     v48 = (_BYTE *)ControlPc[0];
     v49 = ControlPc[1];
-    v50 = *(_QWORD *)ContextLength;
+    v50 = *(_CONTEXT **)ContextLength;
     v51 = v96;
     v86 = ControlPc[0];
     ImageBase = ControlPc[1];
@@ -652,7 +652,7 @@ LABEL_97:
     if ( !v33 )
     {
       v3 = v85;
-      v21 = *(int **)ContextLength;
+      v21 = *(_CONTEXT **)ContextLength;
       goto LABEL_99;
     }
   }

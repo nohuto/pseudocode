@@ -8,7 +8,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall RemoveAvoidAsDefaultProperty(__int64 a1, int a2, unsigned int a3)
+__int64 __fastcall RemoveAvoidAsDefaultProperty(struct IUnknown *a1, int a2, unsigned int a3)
 {
   int v5; // ebx
   LONG lVal; // eax
@@ -19,7 +19,7 @@ __int64 __fastcall RemoveAvoidAsDefaultProperty(__int64 a1, int a2, unsigned int
   memset(&pvar, 0, sizeof(pvar));
   if ( a1 )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)a1 + 32LL))(a1, 2LL, &v9);
+    v5 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, __int64 *))a1->lpVtbl[1].AddRef)(a1, 2LL, &v9);
     if ( v5 >= 0 )
     {
       v5 = (*(__int64 (__fastcall **)(__int64, __int64 *, PROPVARIANT *))(*(_QWORD *)v9 + 40LL))(

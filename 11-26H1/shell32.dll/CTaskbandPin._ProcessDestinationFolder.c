@@ -50,7 +50,7 @@ __int64 __fastcall CTaskbandPin::_ProcessDestinationFolder(
               ILFree(ppidl),
               v10) )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)a5);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)a5);
           if ( a6 )
           {
             CoTaskMemFree(*a6);

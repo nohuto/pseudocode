@@ -75,7 +75,7 @@ __int64 __fastcall FlpCloneNbl(
         a1);
       if ( (a4 & 1) != 0 )
       {
-        v19 = FlpCloneMdl((__int64)CloneNetBufferList, a5, a6, a7);
+        v19 = FlpCloneMdl(CloneNetBufferList, a5, a6, a7);
         if ( v19 < 0 )
         {
           goto LABEL_23;
@@ -138,7 +138,7 @@ LABEL_14:
     a1);
   if ( (a4 & 1) != 0 )
   {
-    v19 = FlpCloneMdl((__int64)CloneNetBufferList, a5, a6, a7);
+    v19 = FlpCloneMdl(CloneNetBufferList, a5, a6, a7);
     if ( v19 < 0 )
     {
       goto LABEL_23;

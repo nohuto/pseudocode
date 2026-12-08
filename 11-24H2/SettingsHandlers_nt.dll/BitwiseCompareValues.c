@@ -7,21 +7,21 @@
  *     <none>
  */
 
-__int64 __fastcall BitwiseCompareValues(__int64 a1, __int64 a2, int a3, int a4, int *a5)
+__int64 __fastcall BitwiseCompareValues(const struct tagPROPVARIANT *a1, PROPVARIANT *a2, int a3, int a4, int *a5)
 {
   int v5; // r10d
   int v6; // r11d
   int v7; // ebx
 
   v5 = 0;
-  if ( *(_WORD *)a1 == *(_WORD *)a2 )
+  if ( a1->vt == a2->vt )
   {
     v6 = 0;
     v7 = 0;
-    if ( *(_WORD *)a1 == 19 )
+    if ( a1->vt == 19 )
     {
-      LOBYTE(v6) = (*(_DWORD *)(a2 + 8) & *(_DWORD *)(a1 + 8)) != 0;
-      LOBYTE(v7) = (*(_DWORD *)(a2 + 8) & *(_DWORD *)(a1 + 8)) == *(_DWORD *)(a1 + 8);
+      LOBYTE(v6) = (a2->lVal & a1->lVal) != 0;
+      LOBYTE(v7) = (a2->lVal & a1->lVal) == a1->lVal;
     }
     if ( a3 != 3 )
     {

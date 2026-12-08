@@ -33,7 +33,7 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(__int64 a1, __int64 a2, __int64 
   {
     if ( (a6 & 4) != 0 )
     {
-      PspLockJobExclusive(a1, (__int64)CurrentThread);
+      PspLockJobExclusive(a1, CurrentThread);
     }
     else
     {
@@ -64,7 +64,7 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(__int64 a1, __int64 a2, __int64 
   {
     if ( (a6 & 4) != 0 )
     {
-      PspUnlockJobExclusive(a1, (__int64)CurrentThread);
+      PspUnlockJobExclusive(a1, CurrentThread);
     }
     else
     {

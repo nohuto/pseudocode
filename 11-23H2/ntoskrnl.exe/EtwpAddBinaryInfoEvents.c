@@ -81,7 +81,7 @@ __int64 __fastcall EtwpAddBinaryInfoEvents(__int64 a1, __int64 a2, int a3, char 
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 688), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 688));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 688));
     }
     KeAbPostRelease(a1 + 688);
   }

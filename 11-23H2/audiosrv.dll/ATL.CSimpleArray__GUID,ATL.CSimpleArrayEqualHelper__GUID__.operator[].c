@@ -27,12 +27,12 @@
  *     ?_AtlRaiseException@ATL@@YAXKK@Z
  */
 
-__int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](__int64 a1, int a2)
+__int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](struct _GUID *a1, int a2)
 {
-  if ( a2 < 0 || a2 >= *(_DWORD *)(a1 + 8) )
+  if ( a2 < 0 || a2 >= *(_DWORD *)a1->Data4 )
   {
     ATL::_AtlRaiseException(0xC000008C);
     JUMPOUT(0x18002CB77LL);
   }
-  return *(_QWORD *)a1 + 16LL * a2;
+  return *(_QWORD *)&a1->Data1 + 16LL * a2;
 }

@@ -23,7 +23,7 @@ char __fastcall CcCachemapUninitWorkerThread(__int64 a1)
   _QWORD *v5; // rsi
   __int64 v6; // rcx
   _SLIST_ENTRY *NextWorkQueueEntry; // rsi
-  _QWORD *v8; // rcx
+  __int64 *v8; // rcx
   unsigned __int64 v9; // rdi
   unsigned __int8 v10; // al
   struct _KPRCB *v11; // r10
@@ -76,7 +76,7 @@ char __fastcall CcCachemapUninitWorkerThread(__int64 a1)
     {
       break;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -122,7 +122,7 @@ char __fastcall CcCachemapUninitWorkerThread(__int64 a1)
     }
     CcFreeWorkQueueEntry(NextWorkQueueEntry);
   }
-  v8 = *(_QWORD **)(v3 + 168);
+  v8 = *(__int64 **)(v3 + 168);
   if ( *v8 != v3 + 160 )
   {
     __fastfail(3u);
@@ -132,7 +132,7 @@ char __fastcall CcCachemapUninitWorkerThread(__int64 a1)
   *v8 = a1;
   *(_QWORD *)(v3 + 168) = a1;
   --*(_DWORD *)(v3 + 176);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v9 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

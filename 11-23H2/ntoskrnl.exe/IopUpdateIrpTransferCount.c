@@ -9,22 +9,22 @@
  *     IopUpdateWriteTransferCount
  */
 
-struct _KTHREAD *__fastcall IopUpdateIrpTransferCount(__int64 a1, __int64 a2)
+struct _KTHREAD *__fastcall IopUpdateIrpTransferCount(IRP *a1, __int64 a2)
 {
   struct _KTHREAD *result; // rax
 
-  result = (struct _KTHREAD *)*(unsigned int *)(a1 + 16);
+  result = (struct _KTHREAD *)a1->Flags;
   if ( ((unsigned __int16)result & 0x100) != 0 )
   {
-    return IopUpdateReadTransferCount(*(_DWORD *)(a1 + 56), a2);
+    return IopUpdateReadTransferCount(a1->IoStatus.Information, a2);
   }
   if ( ((unsigned __int16)result & 0x200) != 0 )
   {
-    return IopUpdateWriteTransferCount(*(_DWORD *)(a1 + 56), a2);
+    return IopUpdateWriteTransferCount(a1->IoStatus.Information, a2);
   }
-  if ( *(__int64 *)(a1 + 56) >= 0 )
+  if ( (a1->IoStatus.Information & 0x8000000000000000uLL) == 0LL )
   {
-    return IopUpdateOtherTransferCount(*(_DWORD *)(a1 + 56), a2);
+    return IopUpdateOtherTransferCount(a1->IoStatus.Information, a2);
   }
   return result;
 }

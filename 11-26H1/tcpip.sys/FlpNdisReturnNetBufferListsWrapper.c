@@ -13,7 +13,7 @@ void __fastcall FlpNdisReturnNetBufferListsWrapper(__int64 a1, _NET_BUFFER_LIST 
 {
   if ( *(_BYTE *)(a1 + 92) )
   {
-    a4 = RSCLIBUncoalesceNBLChainAndReturnUncoalescedCount((__int64 *)a2);
+    a4 = RSCLIBUncoalesceNBLChainAndReturnUncoalescedCount(a2);
   }
   _InterlockedAdd64(
     (volatile signed __int64 *)TcpipGlobalInterlockedPerProcCountersEx

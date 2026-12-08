@@ -70,7 +70,7 @@ LABEL_4:
     goto LABEL_4;
   }
   ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)Object);
-  v8 = (void **)((char *)PsGetServerSiloGlobals((__int64)ProcessServerSilo) + 784);
+  v8 = (void **)((char *)PsGetServerSiloGlobals(ProcessServerSilo) + 784);
   if ( *v8 )
   {
     ZwClose(ProcessHandle);

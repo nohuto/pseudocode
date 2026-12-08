@@ -115,7 +115,7 @@ __int64 __fastcall RaidGetStorageAdapterProtocolSpecificProperty(__int64 a1, _IR
     {
       return (unsigned int)-1073741585;
     }
-    v12 = RaBuildQueryProtocolSpecificPropertyBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &v33, &v32);
+    v12 = RaBuildQueryProtocolSpecificPropertyBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &v33, &v32);
     if ( v12 < 0 )
     {
       v7 = v33;

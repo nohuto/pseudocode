@@ -25,10 +25,10 @@ __int64 __fastcall ndisIfAliasChange(
   wchar_t *Buffer; // rax
   KIRQL v9; // bl
   struct _NDIS_IF_BLOCK *InterfaceByInterfaceGuid; // rax
-  __int64 v11; // rsi
+  struct _NDIS_IF_BLOCK *v11; // rsi
   unsigned __int8 *p_ifAlias; // r15
   unsigned __int16 v13; // ax
-  struct _NDIS_REFCOUNT_BLOCK *v14; // rcx
+  struct _NDIS_REFCOUNT_BLOCK *RefCountTracker; // rcx
   KIRQL v15; // bl
   int MessageGuid; // [rsp+20h] [rbp-60h]
   char v18[8]; // [rsp+28h] [rbp-58h]
@@ -59,7 +59,7 @@ __int64 __fastcall ndisIfAliasChange(
   {
     v9 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
     InterfaceByInterfaceGuid = ndisIfFindInterfaceByInterfaceGuid(&Guid);
-    v11 = (__int64)InterfaceByInterfaceGuid;
+    v11 = InterfaceByInterfaceGuid;
     if ( !InterfaceByInterfaceGuid )
     {
       KeReleaseSpinLock(&ndisIfListLock, v9);
@@ -74,19 +74,19 @@ LABEL_4:
       v13 = a2->Length;
     }
     *(_WORD *)p_ifAlias = v13;
-    memmove((void *)(v11 + 598), a2->Buffer, v13);
-    v14 = *(struct _NDIS_REFCOUNT_BLOCK **)(v11 + 1432);
+    memmove(v11->ifAlias.String, a2->Buffer, v13);
+    RefCountTracker = (struct _NDIS_REFCOUNT_BLOCK *)v11->RefCountTracker;
     v21 = 516;
     v20[0] = 0LL;
     v20[1] = p_ifAlias;
     v22 = 20;
-    NdisReferenceWithTag(v14, 0xBu);
-    ++*(_DWORD *)(v11 + 1304);
+    NdisReferenceWithTag(RefCountTracker, 0xBu);
+    ++v11->Ref;
     KeReleaseSpinLock(&ndisIfListLock, v9);
-    ndisIfUpdatePersistedInterfaceInfo((unsigned __int8 *)(v11 + 1312), 516, 4, p_ifAlias);
+    ndisIfUpdatePersistedInterfaceInfo((unsigned __int8 *)&v11->NetLuid, 516, 4, p_ifAlias);
     ndisNsiNotifyClientInterfaceChange(v11, 0, (__int64)v20, 0);
     v15 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
-    IFBLOCK_DECREMENT_REF((struct _NDIS_IF_BLOCK *)v11, 0xBu);
+    IFBLOCK_DECREMENT_REF(v11, 0xBu);
     KeReleaseSpinLock(&ndisIfListLock, v15);
   }
 LABEL_11:

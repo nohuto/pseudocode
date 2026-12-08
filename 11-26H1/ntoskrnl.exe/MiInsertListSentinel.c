@@ -15,9 +15,9 @@
 char __fastcall MiInsertListSentinel(__int64 *a1, _QWORD *a2, unsigned __int64 a3)
 {
   __int64 v3; // rbx
-  unsigned __int64 v4; // rdi
+  __int64 v4; // rdi
   _QWORD *v6; // rcx
-  unsigned __int64 v7; // rax
+  __int64 v7; // rax
   bool v8; // cl
   _BOOL8 v9; // r13
   __int64 v10; // r12

@@ -80,7 +80,7 @@ BOOLEAN RtlExpandHashTable(PRTL_DYNAMIC_HASH_TABLE HashTable)
 LABEL_5:
   Pivot = HashTable->Pivot;
   ++HashTable->TableSize;
-  ChainHead = (_QWORD *)RtlpGetChainHead((__int64)HashTable, Pivot);
+  ChainHead = (_QWORD *)RtlpGetChainHead(HashTable, Pivot);
   ++HashTable->Pivot;
   v10 = ChainHead;
   v12 = (_QWORD *)(v11 + 16LL * v4);

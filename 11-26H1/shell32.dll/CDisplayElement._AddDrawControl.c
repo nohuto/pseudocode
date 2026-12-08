@@ -14,26 +14,30 @@ __int64 __fastcall CDisplayElement::_AddDrawControl(
         struct IPropertyDescription *a2,
         const struct _GUID *a3)
 {
-  __int64 *v3; // rbx
+  IUnknown *v3; // rbx
   HRESULT Instance; // edi
   struct DirectUI::Value *Value; // rbx
   HWND v9; // [rsp+60h] [rbp+8h] BYREF
 
-  v3 = (__int64 *)(this + 28);
+  v3 = (IUnknown *)(this + 28);
   Instance = CoCreateInstance(a3, 0LL, 3u, &GUID_1572dd51_443c_44b0_ace4_38a005fc697e, this + 28);
   if ( Instance >= 0 )
   {
     v9 = 0LL;
     if ( (int)DUI_GetElementRootHWND((struct DirectUI::Element *)this, &v9) >= 0 )
     {
-      (*(void (__fastcall **)(__int64, HWND))(*(_QWORD *)*v3 + 168LL))(*v3, v9);
+      (*((void (__fastcall **)(struct IUnknownVtbl *, HWND))v3->lpVtbl->QueryInterface + 21))(v3->lpVtbl, v9);
     }
-    Instance = (*(__int64 (__fastcall **)(__int64, struct IPropertyDescription *, _QWORD))(*(_QWORD *)*v3 + 24LL))(
-                 *v3,
+    Instance = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, struct IPropertyDescription *, _QWORD))v3->lpVtbl->QueryInterface
+                + 3))(
+                 v3->lpVtbl,
                  a2,
                  0LL);
     if ( Instance < 0
-      || (Instance = (*(__int64 (__fastcall **)(__int64, LPVOID))(*(_QWORD *)*v3 + 88LL))(*v3, this[26]), Instance < 0) )
+      || (Instance = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, LPVOID))v3->lpVtbl->QueryInterface + 11))(
+                       v3->lpVtbl,
+                       this[26]),
+          Instance < 0) )
     {
       SafeRelease<IUpdatableItemSet>(v3);
     }

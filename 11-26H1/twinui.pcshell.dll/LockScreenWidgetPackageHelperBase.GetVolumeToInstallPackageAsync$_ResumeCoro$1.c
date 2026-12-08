@@ -52,7 +52,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsyn
   _QWORD *View; // rax
   _QWORD *v16; // rax
   const struct winrt::impl::slim_source_location *v17; // rax
-  __int64 *v18; // rax
+  struct IUnknown *v18; // rax
   __int64 v19; // rdx
   _BYTE pExceptionObject[224]; // [rsp+38h] [rbp-E0h] BYREF
 
@@ -247,9 +247,9 @@ LABEL_9:
           return;
         }
 LABEL_25:
-        v18 = (__int64 *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>,1>::await_resume(
-                           a1 + 280,
-                           (winrt *)(a1 + 312));
+        v18 = (struct IUnknown *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>,1>::await_resume(
+                                   a1 + 280,
+                                   (winrt *)(a1 + 312));
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 24), v18);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 312));
         winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 280));
@@ -269,7 +269,7 @@ LABEL_25:
 LABEL_28:
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
     (__int64 *)(*(_QWORD *)(a1 + 208) + 104LL),
-    (__int64 *)(a1 + 24));
+    (struct IUnknown *)(a1 + 24));
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 24));
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));

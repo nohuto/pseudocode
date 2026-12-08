@@ -71,7 +71,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::I
     if ( *((_QWORD *)pv + 23) )
     {
       ThreadpoolWait = CreateThreadpoolWait(
-                         Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::ThreadpoolCallback,
+                         (PTP_WAIT_CALLBACK)Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::ThreadpoolCallback,
                          pv,
                          0LL);
       *((_QWORD *)pv + 22) = ThreadpoolWait;
@@ -135,7 +135,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::I
         if ( !(unsigned int)CM_Register_Notification(
                               (__int64)v22,
                               (__int64)pv,
-                              (__int64)&Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::CMModulesNotificationCallback,
+                              (__int64)Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::CMModulesNotificationCallback,
                               (__int64)(pv + 144)) )
         {
           LastError = 0;

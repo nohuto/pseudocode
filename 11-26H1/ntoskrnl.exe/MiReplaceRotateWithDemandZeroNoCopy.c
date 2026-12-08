@@ -24,13 +24,13 @@
 __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __int64 a2, unsigned __int64 a3, int a4)
 {
   __int64 v4; // rsi
-  __int64 *v5; // r13
+  __int64 v5; // r13
   unsigned int v6; // r15d
   unsigned __int64 v7; // rdi
   unsigned __int64 v8; // rbx
   _QWORD *v9; // r14
   unsigned __int64 v10; // r12
-  struct _LIST_ENTRY **p_Blink; // rbp
+  _KPROCESS *v11; // rbp
   unsigned __int64 v12; // rbx
   __int64 v13; // rcx
   __int64 v14; // rbx
@@ -40,7 +40,7 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
   unsigned int v19; // [rsp+30h] [rbp-68h]
   __int64 *ProcessorFlushList; // [rsp+38h] [rbp-60h] BYREF
   __int64 v21; // [rsp+40h] [rbp-58h]
-  struct _LIST_ENTRY **v22; // [rsp+48h] [rbp-50h]
+  _KPROCESS *v22; // [rsp+48h] [rbp-50h]
   char v24; // [rsp+A8h] [rbp+10h]
   unsigned __int64 v25; // [rsp+B0h] [rbp+18h]
 
@@ -54,9 +54,9 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
   v25 = v8;
   v9 = (_QWORD *)(((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v10 = 0LL;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v22 = p_Blink;
-  v24 = MiLockWorkingSetShared((__int64)p_Blink);
+  v11 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v22 = v11;
+  v24 = MiLockWorkingSetShared(v11);
   if ( v7 <= v8 )
   {
     v21 = 0LL;
@@ -67,11 +67,11 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
         if ( !v10 )
         {
           v10 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-          MiLockPageTableInternal((__int64)p_Blink, v10, 0);
-          MiUnlockOpportunisticPagesInPageTable((__int64)p_Blink, v24, v7, v8);
+          MiLockPageTableInternal((__int64)v11, v10, 0);
+          MiUnlockOpportunisticPagesInPageTable((__int64)v11, v24, v7, v8);
           if ( !v6 )
           {
-            if ( MiUnlockOpportunisticPagesInPageTable((__int64)p_Blink, 17, v7, v8) )
+            if ( MiUnlockOpportunisticPagesInPageTable((__int64)v11, 17, v7, v8) )
             {
               v6 = 1073741849;
             }
@@ -82,21 +82,16 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
         if ( !ProcessorFlushList )
         {
           ProcessorFlushList = MiGetProcessorFlushList();
-          v5 = ProcessorFlushList;
-          MiInitializeTbFlushList(
-            (__int64)ProcessorFlushList,
-            (__int64)p_Blink,
-            *((_DWORD *)ProcessorFlushList + 3),
-            0,
-            1);
+          v5 = (__int64)ProcessorFlushList;
+          MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)v11, *((_DWORD *)ProcessorFlushList + 3), 0, 1);
           v4 = v13 + 4136;
-          MiInitializeTbFlushList(v13 + 4136, (__int64)p_Blink, *(_DWORD *)(v13 + 4148), 24, 1);
+          MiInitializeTbFlushList(v13 + 4136, (__int64)v11, *(_DWORD *)(v13 + 4148), 24, 1);
         }
         if ( v12 > qword_140E2DB60 || ((*(_QWORD *)(48 * v12 - 0x21FFFFFFFFD8LL) >> 54) & 1) == 0 )
         {
           MiInsertTbFlushEntry(v4, v12 << 12, 1LL, 0);
         }
-        MiInsertTbFlushEntry((__int64)v5, (__int64)((v7 << 25) - v21) >> 16, 1LL, 0);
+        MiInsertTbFlushEntry(v5, (__int64)((v7 << 25) - v21) >> 16, 1LL, 0);
         ++v19;
         v7 += 8LL;
         if ( (v7 & 0xFFF) == 0 )
@@ -110,10 +105,10 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
         }
       }
       while ( (v7 & 0x78) != 0
-           || !MiWorkingSetIsContended((__int64)p_Blink, 0)
-           && !(unsigned int)MiPageTableLockIsContended((__int64)p_Blink, v10)
+           || !MiWorkingSetIsContended((__int64)v11, 0)
+           && !(unsigned int)MiPageTableLockIsContended((__int64)v11, v10)
            && !KeShouldYieldProcessor() );
-      MiFlushTbList((__int64)v5);
+      MiFlushTbList(v5);
       LODWORD(v14) = *(_DWORD *)(v4 + 28);
       if ( (_DWORD)v14 )
       {
@@ -136,16 +131,16 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&ProcessorFlushList);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&ProcessorFlushList);
         }
         while ( *(__int64 *)(v16 - 0x21FFFFFFFFE8LL) < 0 );
       }
       *(_QWORD *)(v16 - 0x21FFFFFFFFE8LL) = (*(_QWORD *)(v16 - 0x21FFFFFFFFE8LL) - v19) ^ (*(_QWORD *)(v16 - 0x21FFFFFFFFE8LL) ^ (*(_QWORD *)(v16 - 0x21FFFFFFFFE8LL) - v19)) & 0xC000000000000000uLL;
       _InterlockedAnd64((volatile signed __int64 *)(v16 - 0x21FFFFFFFFE8LL), 0x7FFFFFFFFFFFFFFFuLL);
-      p_Blink = v22;
+      v11 = v22;
       MiUnlockPageTableInternal((__int64)v22, v10);
       LOBYTE(v17) = v24;
-      MiUnlockWorkingSetShared((__int64)p_Blink, v17);
+      MiUnlockWorkingSetShared((__int64)v11, v17);
       v8 = v25;
       if ( v7 > v25 )
       {
@@ -155,7 +150,7 @@ __int64 __fastcall MiReplaceRotateWithDemandZeroNoCopy(__int64 a1, unsigned __in
       v9 = (_QWORD *)(((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
       v19 = 0;
       v10 = 0LL;
-      MiLockWorkingSetShared((__int64)p_Blink);
+      MiLockWorkingSetShared(v11);
     }
   }
   return v6;

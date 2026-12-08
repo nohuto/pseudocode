@@ -47,9 +47,8 @@ void __fastcall CSyncIntegrationManager::_UpdateItems(CSyncIntegrationManager *t
   HANDLE v28; // [rsp+80h] [rbp-11h]
   DWORD v29; // [rsp+88h] [rbp-9h] BYREF
   HANDLE v30; // [rsp+90h] [rbp-1h]
-  __int64 v31; // [rsp+98h] [rbp+7h] BYREF
-  __int64 v32; // [rsp+A0h] [rbp+Fh] BYREF
-  _BYTE v33[16]; // [rsp+A8h] [rbp+17h] BYREF
+  struct _GUID v31; // [rsp+98h] [rbp+7h] BYREF
+  _BYTE v32[16]; // [rsp+A8h] [rbp+17h] BYREF
 
   do
   {
@@ -113,7 +112,7 @@ void __fastcall CSyncIntegrationManager::_UpdateItems(CSyncIntegrationManager *t
       ppv = 0LL;
       v11 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                           (__int64)&ppv,
-                          &v32);
+                          (struct _GUID *)v31.Data4);
       Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(v11);
       v12 = PSCreateMemoryPropertyStore(&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, (void **)v11);
       if ( v12 < 0 )
@@ -135,7 +134,7 @@ LABEL_21:
       }
       while ( 1 )
       {
-        if ( (*(int (__fastcall **)(_QWORD, _BYTE *))(*(_QWORD *)*v13 + 24LL))(*v13, v33) < 0 )
+        if ( (*(int (__fastcall **)(_QWORD, _BYTE *))(*(_QWORD *)*v13 + 24LL))(*v13, v32) < 0 )
         {
           goto LABEL_20;
         }
@@ -165,7 +164,7 @@ LABEL_20:
       }
       (*(void (__fastcall **)(char *, _BYTE *, __int64, _QWORD, void *))(*((_QWORD *)this + 1) + 32LL))(
         (char *)this + 8,
-        v33,
+        v32,
         v21,
         0LL,
         ppv);

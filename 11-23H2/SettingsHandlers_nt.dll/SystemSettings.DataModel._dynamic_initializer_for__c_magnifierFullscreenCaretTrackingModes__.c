@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierFullscreenCaretTrackingModes__()
 {
   std::wstring::wstring(
-    (__int64)&unk_180384BD0,
+    (__int64)byte_180384BD0,
     L"SystemSettings_Accessibility_Magnifier_FullScreenTrackingMode_EdgeScrolling");
   dword_180384BF0 = 0;
   byte_180384BF4 = 0;
@@ -20,5 +20,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierFullscreenCa
     L"SystemSettings_Accessibility_Magnifier_FullScreenTrackingMode_Centered");
   dword_180384C18 = 1;
   byte_180384C1C = 1;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierFullscreenCaretTrackingModes__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierFullscreenCaretTrackingModes__);
 }

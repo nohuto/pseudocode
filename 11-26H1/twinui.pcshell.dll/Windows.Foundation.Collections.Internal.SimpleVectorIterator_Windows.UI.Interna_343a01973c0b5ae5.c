@@ -21,7 +21,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorItera
   *a2 = 0;
   v6 = &v7;
   v2 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v5,
+         (HSTRING_HEADER *)v5,
          a1,
          (__int64)&v7,
          (__int64)&v6);

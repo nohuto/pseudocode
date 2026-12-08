@@ -21,7 +21,15 @@ __int64 __fastcall MiStoreModifiedWriteDereference(__int64 a1)
     v4 = *(unsigned int *)(a1 + 248);
     *(_DWORD *)(a1 + 16) = 0;
     *(_QWORD *)(a1 + 24) = v4;
-    KeInitializeApc(a1 + 48, *(_QWORD *)(v3 + 984), 0, (__int64)MiStoreWriteModifiedCompleteApc, 0LL, 0LL, 0, 0LL);
+    KeInitializeApc(
+      a1 + 48,
+      *(struct _KTHREAD **)(v3 + 984),
+      0,
+      (__int64)MiStoreWriteModifiedCompleteApc,
+      0LL,
+      0LL,
+      0,
+      0LL);
     return KeInsertQueueApc(a1 + 48, a1, 0LL, 0);
   }
   return result;

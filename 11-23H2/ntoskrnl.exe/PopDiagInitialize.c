@@ -19,7 +19,7 @@ __int64 PopDiagInitialize()
   unsigned __int64 UnbiasedInterruptTime; // rax
   char v2; // cl
 
-  if ( EtwRegister(&POP_ETW_PROVIDER, PopDiagTraceControlCallback, &PopDiagHandle, &PopDiagHandle) >= 0 )
+  if ( EtwRegister(&POP_ETW_PROVIDER, (PETWENABLECALLBACK)PopDiagTraceControlCallback, &PopDiagHandle, &PopDiagHandle) >= 0 )
   {
     PopDiagHandleRegistered = 1;
     EtwSetInformation(

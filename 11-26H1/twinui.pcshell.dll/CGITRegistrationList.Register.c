@@ -26,13 +26,13 @@
 __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnknown *a2, unsigned int *a3)
 {
   RTL_SRWLOCK *v3; // rsi
-  RTL_SRWLOCK v6; // rbx
+  PVOID Ptr; // rbx
   int v7; // edi
   void *v8; // r8
-  PVOID Ptr; // rdx
+  PVOID v9; // rdx
   LPVOID *v11; // rdx
   LPVOID v12; // rcx
-  LPVOID v13; // rbx
+  void *v13; // rbx
   LPVOID ppv; // [rsp+60h] [rbp+30h] BYREF
   struct IUnknown *v15; // [rsp+68h] [rbp+38h] BYREF
   RTL_SRWLOCK v16; // [rsp+70h] [rbp+40h] BYREF
@@ -41,9 +41,9 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
   v3 = this + 1;
   *a3 = 0;
   _Platform_AcquireSRWLockExclusive(this + 1);
-  v6.Ptr = this->Ptr;
+  Ptr = this->Ptr;
   ReleaseSRWLockExclusive_0(v3);
-  if ( v6.Ptr )
+  if ( Ptr )
   {
     goto LABEL_2;
   }
@@ -74,17 +74,17 @@ LABEL_2:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
     v7 = Microsoft::WRL::Details::MakeAndInitialize<CGITCookieObject,IGITCookieObject,IGlobalInterfaceTable *,IUnknown * &>(
            &ppv,
-           (__int64 *)&v16,
+           &v16,
            (__int64 *)&v15);
     if ( v7 >= 0 )
     {
       _Platform_AcquireSRWLockExclusive(v3);
-      Ptr = this[3].Ptr;
+      v9 = this[3].Ptr;
       v7 = 0;
-      if ( Ptr != this[5].Ptr
+      if ( v9 != this[5].Ptr
         || (v7 = CTSimpleArray<Microsoft::WRL::ComPtr<ITaskbarLayoutItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>>::_EnsureCapacity(
                    (__int64)&this[2],
-                   (unsigned __int64)Ptr + 1,
+                   (unsigned __int64)v9 + 1,
                    v8),
             v7 >= 0) )
       {

@@ -12,7 +12,7 @@ void __fastcall CThumbnailVisual::OnDestinationClientRectChanged(CThumbnailVisua
 {
   int *v1; // rax
   CVisual *v2; // r8
-  int v3; // [rsp+38h] [rbp+10h] BYREF
+  struct tagPOINT v3; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v3);
   CThumbnailVisual::SetDirtyFlags(v2, *v1);

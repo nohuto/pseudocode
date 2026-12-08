@@ -13,8 +13,8 @@ _LOOKASIDE_LIST_EX *__fastcall VIDMM_RECYCLE_HEAP::BuildIdleCommittedMultirangeF
         struct VIDMM_RECYCLE_RANGE *a2)
 {
   _LOOKASIDE_LIST_EX *Multirange; // rdi
-  _QWORD *v6; // rax
-  __int64 v7; // rsi
+  _LOOKASIDE_LIST_EX *v6; // rax
+  _LOOKASIDE_LIST_EX *v7; // rsi
 
   Multirange = (_LOOKASIDE_LIST_EX *)VIDMM_RECYCLE_HEAP_MGR::CreateMultirange(
                                        *((_QWORD *)this + 1),
@@ -26,25 +26,25 @@ _LOOKASIDE_LIST_EX *__fastcall VIDMM_RECYCLE_HEAP::BuildIdleCommittedMultirangeF
   {
     return 0LL;
   }
-  v6 = VIDMM_RECYCLE_HEAP_MGR::CreateMultirange(
-         *((_QWORD *)this + 1),
-         0,
-         *((_QWORD *)a2 + 9),
-         *((_QWORD *)a2 + 4),
-         *((_QWORD *)a2 + 5));
-  v7 = (__int64)v6;
+  v6 = (_LOOKASIDE_LIST_EX *)VIDMM_RECYCLE_HEAP_MGR::CreateMultirange(
+                               *((_QWORD *)this + 1),
+                               0,
+                               *((_QWORD *)a2 + 9),
+                               *((_QWORD *)a2 + 4),
+                               *((_QWORD *)a2 + 5));
+  v7 = v6;
   if ( !v6 )
   {
     VIDMM_RECYCLE_HEAP_MGR::DestroyMultirange(*((PLOOKASIDE_LIST_EX **)this + 1), Multirange);
     return 0LL;
   }
   Multirange->L.ListEntry.Flink = (_LIST_ENTRY *)a2;
-  v6[8] = a2;
+  v6->L.ListEntry.Flink = (_LIST_ENTRY *)a2;
   Multirange->L.ListEntry.Blink = (_LIST_ENTRY *)a2;
-  v6[9] = a2;
+  v6->L.ListEntry.Blink = (_LIST_ENTRY *)a2;
   *((_QWORD *)a2 + 18) = Multirange;
   *((_QWORD *)a2 + 17) = v6;
-  VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 1, (__int64)Multirange);
+  VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 1, Multirange);
   VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, 2, v7);
   return Multirange;
 }

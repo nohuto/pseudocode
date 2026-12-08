@@ -26,7 +26,7 @@ __int64 __fastcall CDirectFlipInfo::Present(
 {
   unsigned int v5; // r12d
   unsigned int v6; // r14d
-  __int64 v11; // rax
+  struct ID3D11Texture2D *v11; // rax
   __int64 v12; // rdi
   signed __int32 v13; // eax
   int v14; // r14d
@@ -58,7 +58,7 @@ __int64 __fastcall CDirectFlipInfo::Present(
   v6 = 0;
   if ( CDirectFlipInfo::PresentNeeded(this) )
   {
-    v11 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 48LL))(*((_QWORD *)this + 2));
+    v11 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 48LL))(*((_QWORD *)this + 2));
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       &v33,
       v11);

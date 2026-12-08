@@ -49,7 +49,7 @@ char __fastcall ExTryAcquireAutoExpandPushLockExclusive(ULONG_PTR BugCheckParame
         v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL);
         if ( (v7 & 2) != 0 && (v7 & 4) == 0 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
         }
       }
     }

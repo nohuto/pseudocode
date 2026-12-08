@@ -89,7 +89,7 @@ LABEL_13:
   v9 = v10;
   if ( v10 )
   {
-    if ( !_InterlockedDecrement((volatile signed __int32 *)(v10 + 276)) )
+    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v10 + 276), 0xFFFFFFFF) == 1 )
     {
       KeSetEvent((PRKEVENT)(v9 + 280), 0, 0);
     }

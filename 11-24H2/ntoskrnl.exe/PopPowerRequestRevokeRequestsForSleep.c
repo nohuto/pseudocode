@@ -13,5 +13,5 @@ __int64 PopPowerRequestRevokeRequestsForSleep()
 {
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerRequestLock);
   PopPowerRequestRevokeRequests(10, 1);
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

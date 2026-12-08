@@ -87,7 +87,7 @@ LABEL_15:
   }
   v7 = 1;
 LABEL_17:
-  RtlAvlInsertNodeEx(&qword_140E2EEC0, (unsigned __int64)v8, v7, v3);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140E2EEC0, (unsigned __int64)v8, v7, v3);
   v10 = qword_140E2EED8-- == 1;
   v3 = 0LL;
   v4 = v10;

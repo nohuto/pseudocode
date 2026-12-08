@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
   signed __int32 v5; // ecx
   signed __int32 v7[14]; // [rsp+0h] [rbp-38h] BYREF
   signed __int32 v8; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v9; // [rsp+58h] [rbp+20h] BYREF
+  struct IUnknown v9; // [rsp+58h] [rbp+20h] BYREF
 
   v4 = Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::CheckValidStateForDelegateCall(a1);
   if ( v4 >= 0 )
@@ -36,9 +36,9 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
       }
       if ( *(_QWORD *)(a1 + 24) != a2 )
       {
-        v9 = a2;
-        Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef(&v9);
-        v9 = *(_QWORD *)(a1 + 24);
+        v9.lpVtbl = (IUnknownVtbl *)a2;
+        Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef((__int64 *)&v9);
+        v9.lpVtbl = *(IUnknownVtbl **)(a1 + 24);
         *(_QWORD *)(a1 + 24) = a2;
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
       }

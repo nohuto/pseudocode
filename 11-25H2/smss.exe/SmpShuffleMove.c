@@ -50,7 +50,7 @@ __int64 __fastcall SmpShuffleMove(UNICODE_STRING *a1, void *a2, char a3)
       if ( v8 >= 0 )
       {
         RtlInitUnicodeString(&DestinationString, (PCWSTR)SmpTempFilesDir.Buffer + 4);
-        v8 = SmpCreateTempFile((__int64)&DestinationString, (__int64)L"SMSS-PFRO", &UnicodeString);
+        v8 = SmpCreateTempFile(&DestinationString, (__int64)L"SMSS-PFRO", &UnicodeString);
         if ( v8 >= 0 )
         {
           v15.RootDirectory = 0LL;

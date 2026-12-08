@@ -425,14 +425,14 @@ LABEL_114:
         while ( v52 != v51 );
         if ( (v51 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v49);
+          KiRemoveSystemWorkPriorityKick((__int64)v49);
           v1 = 0LL;
         }
       }
       _enable();
       v38 = 0;
 LABEL_55:
-      if ( (DWORD1(PerfGlobalGroupMask) & 0x4000000) != 0 )
+      if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x4000000) != 0 )
       {
         EtwTraceShouldYieldProcessor(v38, DpcWatchdogCount, DpcTimeCount);
         v1 = 0LL;
@@ -451,7 +451,7 @@ LABEL_55:
             v55[5] &= v56;
             if ( v57 )
             {
-              KiRemoveSystemWorkPriorityKick(v54);
+              KiRemoveSystemWorkPriorityKick((__int64)v54);
               v1 = 0LL;
             }
           }
@@ -501,7 +501,7 @@ LABEL_30:
       v60[5] &= v61;
       if ( v57 )
       {
-        KiRemoveSystemWorkPriorityKick(v59);
+        KiRemoveSystemWorkPriorityKick((__int64)v59);
         v1 = 0LL;
       }
     }

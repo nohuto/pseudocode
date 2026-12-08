@@ -28,7 +28,7 @@ __int64 __fastcall KeSaveStateForHibernate(__int64 a1)
   *(_QWORD *)(a1 + 208) = __readmsr(0xC0000084);
   *(_QWORD *)(a1 + 488) = retaddr;
   *(_QWORD *)(a1 + 392) = &v4;
-  result = KiSaveProcessorControlState(a1, 0);
+  result = KiSaveProcessorControlState((_KPROCESSOR_STATE *)a1, 0);
   *(_QWORD *)(a1 + 16) &= 0xFFFFFFFFFFFFFFFCuLL;
   *(_QWORD *)(a1 + 24) &= ~0x800000uLL;
   _fxsave((void *)(a1 + 496));

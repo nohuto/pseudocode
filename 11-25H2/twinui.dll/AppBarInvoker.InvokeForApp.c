@@ -16,7 +16,7 @@ __int64 __fastcall AppBarInvoker::InvokeForApp(AppBarInvoker *this, struct IImme
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   AppBarInvoker::DismissAllLightDismiss((IUnknown **)this - 4);
-  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)this + 6, (__int64)a2);
+  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)this + 6, (struct IUnknown *)a2);
   v4 = AppBarInvoker::FireEvent((__int64)this - 32, 1, 1);
   v5 = v4;
   if ( v4 < 0 )

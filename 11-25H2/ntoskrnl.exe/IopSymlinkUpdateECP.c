@@ -120,7 +120,7 @@ __int64 __fastcall IopSymlinkUpdateECP(
   v9->Length = a3;
   if ( (v9->MaximumLength & 1) == 0 )
   {
-    IopSymlinkFreeRelatedMountPointChain((__int64)v9);
+    IopSymlinkFreeRelatedMountPointChain(v9);
   }
   return 0LL;
 }

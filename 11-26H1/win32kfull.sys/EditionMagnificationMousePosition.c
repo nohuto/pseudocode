@@ -31,7 +31,7 @@ __int64 __fastcall EditionMagnificationMousePosition(POINT *a1, __int64 a2)
     v7 = (const RECT *)MagInputTransform(v4, v3);
     if ( v7 && PtInRect(v7 + 1, *a1) )
     {
-      MagnificationTransformPoint(v8, (int *)a1);
+      MagnificationTransformPoint(v8, a1);
     }
   }
   return ReleaseMagInputLock(v6, v5);

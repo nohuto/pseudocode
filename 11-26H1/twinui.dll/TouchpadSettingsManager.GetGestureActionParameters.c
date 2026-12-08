@@ -37,7 +37,9 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureActionParameters(__int64 a
   }
   v6 = *(_DWORD *)&i[1].Revision;
   v13 = 0;
-  v7 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(a1 + 16, v11);
+  v7 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
+         a1 + 16,
+         (_EVENT_DATA_DESCRIPTOR *)v11);
   v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, int *))(**(_QWORD **)(*v7 + 8LL) + 40LL))(
          *(_QWORD *)(*v7 + 8LL),
          v6,

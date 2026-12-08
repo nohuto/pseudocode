@@ -9,7 +9,7 @@
 
 DWORD RtlExtendCorrelationVector(PCORRELATION_VECTOR CorrelationVector)
 {
-  _BYTE *v1; // rcx
+  CORRELATION_VECTOR *v1; // rcx
   int CorrelationVectorBufferLength; // eax
   __int64 v3; // rcx
   __int64 v4; // r9

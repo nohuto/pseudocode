@@ -35,10 +35,10 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
   winrt::Windows::Foundation::IUnknown *v11; // rsi
   winrt::Windows::Foundation::IUnknown *v12; // r15
   int i; // r12d
-  __int64 v14; // r15
+  PVOID v14; // r15
   void *v15; // rax
   __int64 v17[9]; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v18; // [rsp+70h] [rbp+8h] BYREF
+  PVOID v18; // [rsp+70h] [rbp+8h] BYREF
   RTL_SRWLOCK *v19; // [rsp+78h] [rbp+10h]
   __int64 *v20; // [rsp+80h] [rbp+18h]
 
@@ -74,10 +74,12 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
       }
     }
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v9 + 8LL * *(unsigned int *)(v9 + 4)), a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+    (RTL_SRWLOCK *)(v9 + 8LL * *(unsigned int *)(v9 + 4)),
+    (struct IUnknown *)a3);
   *a2 = WINRT_IMPL_EncodePointer(*(PVOID *)(v9 + 8LL * *(unsigned int *)(v9 + 4)));
   _Platform_AcquireSRWLockExclusive(a1 + 1);
-  v14 = (__int64)a1->Ptr;
+  v14 = a1->Ptr;
   a1->Ptr = 0LL;
   if ( a1 != (RTL_SRWLOCK *)v17 )
   {
@@ -95,7 +97,7 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
   ReleaseSRWLockExclusive_0(v6);
   if ( v14 )
   {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref(&v18);
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v18);
   }
   if ( *a3 )
   {

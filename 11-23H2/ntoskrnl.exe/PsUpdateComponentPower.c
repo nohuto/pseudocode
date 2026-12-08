@@ -10,7 +10,7 @@
 
 void __fastcall PsUpdateComponentPower(struct _KPROCESS *a1, int a2, unsigned __int64 a3)
 {
-  PEPROCESS v3; // r10
+  struct _KPROCESS *v3; // r10
   unsigned __int64 v4; // r9
   __int64 v5; // rcx
   __int64 v6; // rax

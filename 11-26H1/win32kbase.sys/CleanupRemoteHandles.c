@@ -33,8 +33,6 @@ __int64 (*__fastcall CleanupRemoteHandles(_QWORD *a1))(void)
   void *v21; // rcx
   void *v22; // rcx
   __int64 (*result)(void); // rax
-  __int64 v24; // rcx
-  __int64 v25; // rcx
 
   GreMultiUserCleanupSession(a1);
   if ( *(_QWORD *)(W32GetUserSessionState(v2, v1) + 70288) )
@@ -83,13 +81,13 @@ __int64 (*__fastcall CleanupRemoteHandles(_QWORD *a1))(void)
   result = IsRemoteConnection((__int64)v22);
   if ( (_DWORD)result )
   {
-    result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v24) + 48) + 496LL);
+    result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 496LL);
     if ( result )
     {
       result = (__int64 (*)(void))result();
       if ( (int)result >= 0 )
       {
-        result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v25) + 48) + 504LL);
+        result = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 504LL);
         if ( result )
         {
           return (__int64 (*)(void))result();

@@ -44,7 +44,7 @@ __int64 __fastcall RaidAdapterGetMiniportDumpInfo(__int64 a1, __int64 a2, __int6
   __int64 v27; // rdx
   __int64 v29; // rbp
   _BYTE *v30; // r15
-  _BYTE *v31; // rbx
+  __int64 v31; // rbx
   _BYTE *v32; // rcx
   int v33; // eax
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-78h]
@@ -165,17 +165,17 @@ LABEL_6:
         *((_DWORD *)Srb + 15) = v35;
         *((_DWORD *)Srb + 10) = 10;
         v40 = 1;
-        v31 = (_BYTE *)(a1 + 4370);
+        v31 = a1 + 4370;
         if ( !*v30 )
         {
           *((_DWORD *)Srb + 6) = 192;
-          v31 = (_BYTE *)(a1 + 4370);
+          v31 = a1 + 4370;
         }
       }
       else
       {
         *((_BYTE *)Srb + 2) = 42;
-        v31 = (_BYTE *)(a1 + 4370);
+        v31 = a1 + 4370;
         Srb[6] = v29;
         *((_DWORD *)Srb + 3) = 256;
         Srb[3] = v14;
@@ -190,13 +190,13 @@ LABEL_6:
       RaSrbSetMiniportContext((int *)a1, (__int64)Srb, v38 + 1200);
       KeInitializeEvent((PRKEVENT)(v29 + 664), NotificationEvent, 0);
       RaidXrbSetCompletionRoutine(v29, (__int64)RaidXrbSignalCompletion);
-      v32 = v31;
+      v32 = (_BYTE *)v31;
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
         v32 = (_BYTE *)(a1 + 4370);
         if ( (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0 )
         {
-          v32 = v31;
+          v32 = (_BYTE *)v31;
           if ( WPP_GLOBAL_Control->Level )
           {
             WPP_SF_qq(
@@ -205,7 +205,7 @@ LABEL_6:
               (__int64)&WPP_c993d06e46f0360d9a76b6ea46fb6c28_Traceguids,
               v29,
               Srb);
-            v32 = v31;
+            v32 = (_BYTE *)v31;
           }
         }
       }

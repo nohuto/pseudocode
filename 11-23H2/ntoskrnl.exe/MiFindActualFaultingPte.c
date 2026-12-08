@@ -128,7 +128,7 @@ LABEL_5:
   BYTE4(v17[8]) = 17;
   WORD1(v17[8]) = 0;
   v17[9] = ((v7 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL;
-  result = MiFindActualFaultingPte(v17, v7);
+  result = MiFindActualFaultingPte((__int64)v17, v7);
   if ( !result )
   {
     return v5;

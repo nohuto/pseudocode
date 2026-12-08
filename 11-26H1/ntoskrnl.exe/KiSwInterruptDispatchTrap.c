@@ -60,12 +60,12 @@ void __fastcall KiSwInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, __
     __writecr8(2uLL);
   }
   *(_BYTE *)(v5 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 0);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 0);
   _enable();
   KiSwInterruptDispatch(v5 - 128);
   _disable();
   HalPerformEndOfInterrupt(0LL);
-  if ( KiEndInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
+  if ( KiEndInterruptCycleAccumulation(KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
   {
     KiDpcInterruptBypass();
   }
@@ -131,7 +131,7 @@ void __fastcall KiSwInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, __
     v10 = KeGetCurrentThread();
     if ( (v10->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v10);
+      KiCopyCounters(v10);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

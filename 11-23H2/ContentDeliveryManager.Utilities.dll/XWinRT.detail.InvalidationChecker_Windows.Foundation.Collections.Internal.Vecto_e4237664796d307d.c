@@ -18,18 +18,20 @@ __int64 __fastcall XWinRT::detail::InvalidationChecker<Windows::Foundation::Coll
   int v8; // ebx
   __int64 *v9; // rdx
   __int64 v10; // rcx
-  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v12; // [rsp+40h] [rbp+8h] BYREF
 
   v8 = *a1;
   if ( *a1 >= 0 )
   {
-    v12 = 0LL;
+    v12.Reserved.Reserved1 = 0LL;
     v8 = Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>>>::As<Windows::Foundation::Collections::IIterable<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>>(
            (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))*a3 + 5,
-           &v12);
+           (__int64 *)&v12);
     if ( v8 >= 0 )
     {
-      v8 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v12 + 48LL))(v12, *a3[1]);
+      v8 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v12.Reserved.Reserved1 + 48LL))(
+             v12.Reserved.Reserved1,
+             *a3[1]);
     }
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
     if ( a1[1] != *(_DWORD *)(a2 + 88) )

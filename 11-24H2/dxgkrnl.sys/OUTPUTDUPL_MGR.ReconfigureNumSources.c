@@ -18,7 +18,7 @@ __int64 __fastcall OUTPUTDUPL_MGR::ReconfigureNumSources(OUTPUTDUPL_MGR *this, _
   v3 = a2;
   if ( *((_DWORD *)this + 18) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 2455;
     DxgkLogInternalTriageEvent(
       0LL,

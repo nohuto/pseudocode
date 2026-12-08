@@ -9,31 +9,31 @@
  *     <none>
  */
 
-char __fastcall FsRtlFindLargeIndex(__int64 a1, unsigned int a2, int *a3)
+char __fastcall FsRtlFindLargeIndex(PBASE_MCB a1, unsigned int a2, int *a3)
 {
-  int v3; // edi
+  ULONG PairCount; // edi
   int v4; // r11d
   int v5; // r9d
   int v7; // eax
 
-  v3 = *(_DWORD *)(a1 + 4);
+  PairCount = a1->PairCount;
   v4 = 0;
-  v5 = v3 - 1;
-  if ( v3 - 1 < 0 )
+  v5 = PairCount - 1;
+  if ( (int)(PairCount - 1) < 0 )
   {
 LABEL_2:
-    *a3 = v3;
+    *a3 = PairCount;
     return 0;
   }
   while ( 1 )
   {
     v7 = (v5 + v4) / 2;
-    if ( v7 && a2 < *(_DWORD *)(*(_QWORD *)(a1 + 16) + 8LL * v7 - 8) )
+    if ( v7 && a2 < *((_DWORD *)a1->Mapping + 2 * v7 - 2) )
     {
       v5 = v7 - 1;
       goto LABEL_7;
     }
-    if ( a2 <= *(_DWORD *)(*(_QWORD *)(a1 + 16) + 8LL * v7) - 1 )
+    if ( a2 <= *((_DWORD *)a1->Mapping + 2 * v7) - 1 )
     {
       break;
     }

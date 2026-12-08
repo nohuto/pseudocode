@@ -18,7 +18,7 @@ __int64 __fastcall UwpWindowManagerBridge::OnWindowVisibilityChanged(
 
   v6 = a3;
   v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-         v5,
+         (struct tagRECT *)v5,
          (__int64)this,
          (__int64)&v6);
   return Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_f0eaa94307a68afcb0b7a6b106b2f57f___(v3);

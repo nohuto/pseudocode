@@ -19,7 +19,7 @@ _QWORD *__fastcall std::_Func_impl_no_alloc<_lambda_4fdc386f179534c42db8efd1e272
   v4 = v2;
   *v2 = &std::_Func_impl_no_alloc<_lambda_4fdc386f179534c42db8efd1e272121e_,void,enum StorePromptResult,bool>::`vftable';
   v2[1] = *(_QWORD *)(a1 + 8);
-  std::wstring::wstring((__int64)(v2 + 2), a1 + 16);
+  std::wstring::wstring((__int64)(v2 + 2), (_RTL_CRITICAL_SECTION *)(a1 + 16));
   *((_DWORD *)v2 + 12) = *(_DWORD *)(a1 + 48);
   *(_OWORD *)((char *)v2 + 52) = *(_OWORD *)(a1 + 52);
   v4 = 0LL;

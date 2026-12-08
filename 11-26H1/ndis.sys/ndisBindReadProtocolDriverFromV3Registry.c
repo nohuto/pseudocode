@@ -75,7 +75,7 @@ LABEL_18:
     wil::details::unique_storage<wil::details::resource_policy<void *,long (*)(void *),&long ZwClose(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,long (*)(void *),&long ZwClose(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(&v11.m_ptr);
     return 0;
   }
-  netsetupBuildObjectPath(4LL, (int *)&v14, 0, 1, v15);
+  netsetupBuildObjectPath(4LL, &v14, 0, 1, v15);
   v12.m_ptr = 0LL;
   v8 = KRegKey::Open(&v12, 1u, v15, 0LL);
   if ( v8 == -1073741772 )
@@ -86,7 +86,7 @@ LABEL_17:
       wil::details::unique_storage<wil::details::resource_policy<void *,long (*)(void *),&long ZwClose(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,long (*)(void *),&long ZwClose(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(&v12.m_ptr);
       goto LABEL_18;
     }
-    netsetupBuildObjectPath(4LL, (int *)&v14, 1, 1, v15);
+    netsetupBuildObjectPath(4LL, &v14, 1, 1, v15);
     v8 = KRegKey::Open(&v12, 1u, v15, 0LL);
   }
   if ( v8 < 0 )

@@ -37,7 +37,7 @@ __int64 *__fastcall anonymous_namespace_::StartAnimationTelemetryForInputViewKey
   v3 = (__int64 *)winrt::WindowsUdk::UI::Composition::AnimationLastFrameTelemetry::GetForScenario(
                     (const struct winrt::guid *)v5,
                     &v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v5);
 LABEL_6:
   if ( *a1 )

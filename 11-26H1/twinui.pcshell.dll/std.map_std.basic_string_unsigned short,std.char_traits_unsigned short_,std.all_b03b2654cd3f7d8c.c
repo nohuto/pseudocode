@@ -23,25 +23,24 @@ __int64 __fastcall std::map<std::wstring,STARTUPAPPINFO>::_Insert_or_assign<std:
   __int64 *v10; // rax
   _QWORD *v11; // rax
   __int64 v12; // rbx
-  _QWORD v14[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v15; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v16; // [rsp+48h] [rbp-20h]
+  __int64 v14[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v15[4]; // [rsp+40h] [rbp-28h] BYREF
 
   v4 = StartupAppMonitor::s_showNotificationMap;
-  v16 = 0LL;
+  v15[1] = 0LL;
   v8 = *(_QWORD *)(StartupAppMonitor::s_showNotificationMap + 8);
-  v15 = v8;
+  v15[0] = v8;
   while ( !*(_BYTE *)(v8 + 25) )
   {
-    v15 = v8;
+    v15[0] = v8;
     v9 = std::operator<<unsigned short>((const wchar_t *)(v8 + 32), a3);
     if ( v9 )
     {
-      LODWORD(v16) = 0;
+      LODWORD(v15[1]) = 0;
     }
     else
     {
-      LODWORD(v16) = 1;
+      LODWORD(v15[1]) = 1;
       v4 = v8;
     }
     v10 = (__int64 *)(v8 + 16);
@@ -68,7 +67,7 @@ __int64 __fastcall std::map<std::wstring,STARTUPAPPINFO>::_Insert_or_assign<std:
     std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,STARTUPAPPINFO>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,STARTUPAPPINFO>,void *>>>((__int64)v14);
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Insert_node(
                       &StartupAppMonitor::s_showNotificationMap,
-                      (__int64)&v15,
+                      (__int64)v15,
                       v12);
     *(_BYTE *)(a2 + 8) = 1;
   }

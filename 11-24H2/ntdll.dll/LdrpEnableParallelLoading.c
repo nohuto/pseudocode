@@ -39,7 +39,7 @@ __int64 __fastcall LdrpEnableParallelLoading(unsigned int a1)
   v3 = TpAllocPoolInternal(&LdrpThreadPool, 1);
   if ( v3 >= 0 )
   {
-    TpSetPoolWorkerThreadIdleTimeout((__int64)LdrpThreadPool, -300000000LL);
+    TpSetPoolWorkerThreadIdleTimeout(LdrpThreadPool, -300000000LL);
     v4 = 1;
     if ( v2 > 1 )
     {
@@ -53,7 +53,7 @@ __int64 __fastcall LdrpEnableParallelLoading(unsigned int a1)
       CallbackEnviron.Version = 3;
       CallbackEnviron.CallbackPriority = TP_CALLBACK_PRIORITY_NORMAL;
       CallbackEnviron.Size = 72;
-      return (unsigned int)TpAllocWork(&LdrpMapAndSnapWork, LdrpWorkCallback, 0LL, &CallbackEnviron);
+      return (unsigned int)TpAllocWork(&LdrpMapAndSnapWork, (PTP_WORK_CALLBACK)LdrpWorkCallback, 0LL, &CallbackEnviron);
     }
   }
   return (unsigned int)v3;

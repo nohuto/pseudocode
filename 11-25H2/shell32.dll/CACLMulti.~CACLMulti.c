@@ -22,5 +22,5 @@ void __fastcall CACLMulti::~CACLMulti(CACLMulti *this)
     DSA_DestroyCallback(v2, (PFNDAENUMCALLBACK)CACLMulti::_FreeListItem, 0LL);
     *((_QWORD *)this + 6) = 0LL;
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

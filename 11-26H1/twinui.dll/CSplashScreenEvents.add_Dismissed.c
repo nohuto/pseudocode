@@ -50,7 +50,7 @@ __int64 __fastcall CSplashScreenEvents::add_Dismissed(__int64 a1, struct IUnknow
     {
       return (unsigned int)Windows::Internal::GitEventSource<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<-2>>::Add(
                              a1 + 64,
-                             (__int64)a2,
+                             a2,
                              a3);
     }
   }

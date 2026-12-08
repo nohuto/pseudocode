@@ -45,7 +45,7 @@ __int64 __fastcall PiCreateDriverSwDeviceCallback(__int64 a1, __int64 a2, const 
   unsigned int v15; // r12d
   __int64 v16; // r13
   __int64 v17; // r14
-  int v18; // r15d
+  ULONG v18; // r15d
   const wchar_t *i; // rsi
   __int64 v20; // rax
   const WCHAR *v21; // rcx
@@ -57,15 +57,15 @@ __int64 __fastcall PiCreateDriverSwDeviceCallback(__int64 a1, __int64 a2, const 
   BOOLEAN v28; // al
   __int64 v29; // r12
   unsigned int v30; // esi
-  PVOID v31; // r15
+  char *v31; // r15
   int GenericStorePropertyKeys; // eax
   unsigned int v33; // eax
   unsigned int v34; // r12d
   char *v35; // rsi
   unsigned int v36; // r13d
   __int64 v37; // r14
-  __int64 v38; // rcx
-  __int128 v39; // xmm0
+  DEVPROPKEY *v38; // rcx
+  _GUID fmtid; // xmm0
   int v40; // eax
   void *v41; // rcx
   PVOID v42; // rax
@@ -80,7 +80,7 @@ __int64 __fastcall PiCreateDriverSwDeviceCallback(__int64 a1, __int64 a2, const 
   _DWORD *v51; // [rsp+98h] [rbp-68h] BYREF
   ULONG HashValue; // [rsp+A0h] [rbp-60h] BYREF
   int v53; // [rsp+A4h] [rbp-5Ch] BYREF
-  __int64 v54; // [rsp+A8h] [rbp-58h] BYREF
+  DEVPROPKEY *v54; // [rsp+A8h] [rbp-58h] BYREF
   HANDLE Handle; // [rsp+B0h] [rbp-50h] BYREF
   int v56; // [rsp+B8h] [rbp-48h] BYREF
   __int64 v57; // [rsp+C0h] [rbp-40h]
@@ -251,7 +251,7 @@ LABEL_17:
                   }
                   if ( (v53 & 8) != 0 )
                   {
-                    v18 = v54;
+                    v18 = (unsigned int)v54;
                   }
                   else
                   {
@@ -261,7 +261,7 @@ LABEL_17:
                     {
                       goto LABEL_65;
                     }
-                    v18 = HashValue + v54;
+                    v18 = HashValue + (_DWORD)v54;
                   }
                   RtlInitUnicodeString(&String2, &PiSwGenericCompatibleId);
                   RegistryValues = RtlHashUnicodeString(&String2, 1u, 0, &HashValue);
@@ -452,7 +452,7 @@ LABEL_68:
           v33 = NumberOfBytes;
         }
         v30 = v33;
-        v31 = ExAllocatePool2(POOL_FLAG_PAGED, 20LL * v33, '  pP');
+        v31 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 20LL * v33, '  pP');
         if ( !v31 )
         {
           v9 = v51;
@@ -476,11 +476,11 @@ LABEL_68:
           do
           {
             v37 = 48LL * v36;
-            v38 = (__int64)v31 + 20 * v36;
-            v39 = *(_OWORD *)v38;
+            v38 = (DEVPROPKEY *)&v31[20 * v36];
+            fmtid = v38->fmtid;
             v54 = v38;
-            *(_OWORD *)&v35[v37] = v39;
-            *(_QWORD *)&v35[v37 + 16] = *(unsigned int *)(v38 + 16);
+            *(_GUID *)&v35[v37] = fmtid;
+            *(_QWORD *)&v35[v37 + 16] = v38->pid;
             while ( 1 )
             {
               RegistryValues = PnpGetGenericStoreProperty(

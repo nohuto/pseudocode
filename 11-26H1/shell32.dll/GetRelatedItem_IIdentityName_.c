@@ -31,14 +31,19 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall GetRelatedItem<IIdentityName>(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _QWORD *a5)
+__int64 __fastcall GetRelatedItem<IIdentityName>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        _EVENT_DATA_DESCRIPTOR *a5)
 {
   int v7; // ebx
   __int64 v9; // [rsp+30h] [rbp-38h] BYREF
   __int64 v10; // [rsp+38h] [rbp-30h] BYREF
 
   v10 = 0LL;
-  *a5 = 0LL;
+  a5->Ptr = 0LL;
   if ( (*(int (__fastcall **)(__int64, __int64, const GUID *, GUID *, __int64 *))(*(_QWORD *)a1 + 24LL))(
          a1,
          a2,
@@ -46,19 +51,19 @@ __int64 __fastcall GetRelatedItem<IIdentityName>(__int64 a1, __int64 a2, __int64
          &GUID_7d903fca_d6f9_4810_8332_946c0177e247,
          &v10) < 0 )
   {
-    return (unsigned int)(**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))a1)(a1, a4, a5);
+    return (unsigned int)(**(__int64 (__fastcall ***)(__int64, __int64, _EVENT_DATA_DESCRIPTOR *))a1)(a1, a4, a5);
   }
   v9 = 0LL;
   v7 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 32LL))(v10, &v9);
   if ( v7 >= 0 )
   {
-    v7 = (**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))v9)(v9, a4, a5);
+    v7 = (**(__int64 (__fastcall ***)(__int64, __int64, _EVENT_DATA_DESCRIPTOR *))v9)(v9, a4, a5);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
   }
   (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   if ( v7 < 0 )
   {
-    return (unsigned int)(**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))a1)(a1, a4, a5);
+    return (unsigned int)(**(__int64 (__fastcall ***)(__int64, __int64, _EVENT_DATA_DESCRIPTOR *))a1)(a1, a4, a5);
   }
   return (unsigned int)v7;
 }

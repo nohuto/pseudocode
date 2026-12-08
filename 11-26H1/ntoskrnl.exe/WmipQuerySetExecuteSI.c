@@ -42,7 +42,7 @@ __int64 __fastcall WmipQuerySetExecuteSI(
   unsigned int i; // r14d
   void *v22; // rcx
   int v23; // edx
-  ULONG_PTR *v24; // rax
+  unsigned int *v24; // rax
   char v25; // [rsp+30h] [rbp-B1h] BYREF
   char v26[7]; // [rsp+31h] [rbp-B0h] BYREF
   PVOID v27; // [rsp+38h] [rbp-A9h] BYREF
@@ -141,12 +141,12 @@ LABEL_15:
       if ( a2 )
       {
         v15 = WmipForwardWmiIrp(a2, v11, v23, (UNICODE_STRING *)(a5 + 24), a6, a5);
-        v24 = &a2->IoStatus.Information;
+        v24 = (unsigned int *)&a2->IoStatus.Information;
       }
       else
       {
         v15 = WmipSendWmiIrp(v11, v23, (UNICODE_STRING *)(a5 + 24), a6, a5, &v30);
-        v24 = (ULONG_PTR *)&v30 + 1;
+        v24 = (unsigned int *)&v30 + 2;
       }
       if ( v15 < 0 )
       {
@@ -154,7 +154,7 @@ LABEL_23:
         *(_DWORD *)(a5 + 4) = 0;
         goto LABEL_24;
       }
-      *a7 = *(_DWORD *)v24;
+      *a7 = *v24;
     }
     if ( *v7 > a6 )
     {

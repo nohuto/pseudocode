@@ -20,7 +20,7 @@ bool __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(LockScreen
   struct winrt::impl::shared_hstring_header *v5; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = this;
-  v2 = winrt::hstring::hstring(&v5, (__int64)this + 32);
+  v2 = winrt::hstring::hstring(&v5, (HSTRING_HEADER *)((char *)this + 32));
   LOBYTE(v1) = LockScreenWidgetPackageHelperBase::IsPackageInstalled(
                  v3,
                  (const struct winrt::hstring *)v2,

@@ -15,7 +15,7 @@
 ULONG_PTR __fastcall KiStartProfileTarget(__int64 *Argument)
 {
   __int64 v1; // rdi
-  __int64 v2; // rdx
+  int v2; // edx
   unsigned __int8 CurrentIrql; // bp
   ULONG_PTR result; // rax
   _QWORD *v6; // rdx
@@ -106,7 +106,10 @@ LABEL_12:
   KiProfileSourceListHead = i;
 LABEL_23:
   Argument[37] = i;
-  RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(v1 + 72), (struct _KAFFINITY_EX *)(i + 24), (__int64)(Argument + 3));
+  RtlSubtractAffinityEx(
+    (struct _KAFFINITY_EX *)(v1 + 72),
+    (struct _KAFFINITY_EX *)(i + 24),
+    (struct _KAFFINITY_EX *)(Argument + 3));
   _InterlockedOr(v17, 0);
   *(_QWORD *)(v1 + 336) = 2097184LL;
   memset_0((void *)(v1 + 344), 0, 0x100uLL);
@@ -145,8 +148,8 @@ LABEL_34:
     v16 = CurrentPrcb->Number;
     if ( (unsigned int)KeCheckProcessorAffinityEx((unsigned __int16 *)(v1 + 72), v16) )
     {
-      KeInterlockedSetProcessorAffinityEx(v1 + 336, v16);
-      KeInterlockedSetProcessorAffinityEx(v13 + 24, CurrentPrcb->Number);
+      KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)(v1 + 336), v16);
+      KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)(v13 + 24), CurrentPrcb->Number);
       ++*(_DWORD *)(v13 + 4 * Number + 288);
       goto LABEL_9;
     }
@@ -155,8 +158,7 @@ LABEL_34:
 LABEL_9:
   if ( KiIrqlFlags )
   {
-    LOBYTE(v2) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

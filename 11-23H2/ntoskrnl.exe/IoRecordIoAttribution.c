@@ -32,7 +32,7 @@ NTSTATUS IoRecordIoAttribution(PVOID OpaqueHandle, IO_ATTRIBUTION_INFORMATION *A
     AllFlags = AttributionInformation->Flags.AllFlags;
     if ( (AllFlags & 0x800) == 0 || (AllFlags & 0x200) != 0 || v5[22] )
     {
-      v7 = IopRecordIoAttribution(v5, (__int64)AttributionInformation, 0);
+      v7 = IopRecordIoAttribution(v5, AttributionInformation, 0);
       if ( v7 < 0 )
       {
         break;

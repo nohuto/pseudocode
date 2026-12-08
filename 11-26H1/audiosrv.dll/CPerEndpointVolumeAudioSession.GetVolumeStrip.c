@@ -38,15 +38,11 @@ __int64 __fastcall CPerEndpointVolumeAudioSession::GetVolumeStrip(const void **t
   if ( !this[121] )
   {
     v13 = 0LL;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x20u,
-        (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
-        this);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x20u, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids, this);
     }
     v7 = g_pVolumeProvider;
     v8 = *(__int64 (__fastcall **)(struct IVolumeProvider *, const unsigned __int16 *, struct IUnknown **))(*(_QWORD *)g_pVolumeProvider + 40LL);
@@ -73,15 +69,11 @@ LABEL_19:
       AudSrvTraceLoggingErrorHelper("CPerEndpointVolumeAudioSession::GetVolumeStrip", 1767, EndpointVolumeInformation);
       goto LABEL_31;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x21u,
-        (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
-        this);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids, this);
     }
     EndpointVolumeInformation = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD))v13->lpVtbl[9].Release)(
                                   v13,
@@ -102,12 +94,12 @@ LABEL_19:
   }
   if ( a2 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_qqq(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x22u,
         (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
         this,

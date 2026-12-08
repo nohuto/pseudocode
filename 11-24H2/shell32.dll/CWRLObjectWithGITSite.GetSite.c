@@ -16,33 +16,33 @@
 __int64 __fastcall CWRLObjectWithGITSite::GetSite(RTL_SRWLOCK *this, struct _GUID *a2, void **a3)
 {
   unsigned int v6; // r14d
-  __int64 (__fastcall ***Ptr)(__int64, struct _GUID *, __int64 *); // rcx
+  struct IUnknown *Ptr; // rcx
   int v8; // ebx
-  __int64 (__fastcall *v10)(__int64, struct _GUID *, __int64 *); // rax
+  HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int Interface; // eax
 
   *a3 = 0LL;
   v6 = 0;
   AcquireSRWLockShared(this + 2);
-  Ptr = (__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))this[4].Ptr;
+  Ptr = (struct IUnknown *)this[4].Ptr;
   if ( Ptr )
   {
-    v10 = **Ptr;
-    if ( (char *)v10 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
+    QueryInterface = Ptr->lpVtbl->QueryInterface;
+    if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)Ptr,
                     a2,
                     (__int64 *)a3);
     }
-    else if ( (char *)v10 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>> )
+    else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>> )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>>(
-                    (__int64)Ptr,
+                    Ptr,
                     a2,
                     (__int64 *)a3);
     }
-    else if ( (char *)v10 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
+    else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)Ptr,
@@ -51,7 +51,7 @@ __int64 __fastcall CWRLObjectWithGITSite::GetSite(RTL_SRWLOCK *this, struct _GUI
     }
     else
     {
-      Interface = v10((__int64)Ptr, a2, (__int64 *)a3);
+      Interface = ((__int64 (__fastcall *)(struct IUnknown *, struct _GUID *, void **))QueryInterface)(Ptr, a2, a3);
     }
     v8 = Interface;
   }

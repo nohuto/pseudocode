@@ -30,7 +30,7 @@ __int64 __fastcall NtfsQueryStorageClasses(__int64 a1, _IRP *a2)
   unsigned __int16 v19; // ax
   unsigned int v21; // [rsp+58h] [rbp-40h]
   ULONG_PTR v22; // [rsp+A8h] [rbp+10h] BYREF
-  unsigned int *MasterIrp; // [rsp+B0h] [rbp+18h] BYREF
+  _IRP *MasterIrp; // [rsp+B0h] [rbp+18h] BYREF
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
@@ -137,11 +137,15 @@ LABEL_68:
   if ( (v12 & 0x8000001) == 1 )
   {
 LABEL_23:
-    MasterIrp = (unsigned int *)a2->AssociatedIrp.MasterIrp;
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
     if ( MasterIrp )
     {
-      v15 = NtfsCallQueryStorageTieringClassesIoctl(a1, CurrentStackLocation->Parameters.Read.Length, &MasterIrp, &v22);
-      v16 = MasterIrp;
+      v15 = NtfsCallQueryStorageTieringClassesIoctl(
+              a1,
+              CurrentStackLocation->Parameters.Read.Length,
+              (unsigned int **)&MasterIrp,
+              &v22);
+      v16 = (unsigned int *)MasterIrp;
       v13 = v15;
       a2->IoStatus.Information = v22;
       *v16 = 1088;

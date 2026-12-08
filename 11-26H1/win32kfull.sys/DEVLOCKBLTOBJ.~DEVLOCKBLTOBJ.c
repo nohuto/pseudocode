@@ -116,7 +116,7 @@ void __fastcall DEVLOCKBLTOBJ::~DEVLOCKBLTOBJ(DEVLOCKBLTOBJ *this, __int64 a2, _
       _InterlockedOr(v36, 0);
       DEVLOCKBLTOBJ::bDisposeTrgDco(this);
     }
-    GreDecLockCount();
+    ((void (*)(void))GreDecLockCount)();
     *((_DWORD *)this + 18) &= ~0x1000u;
     CurrentThread = GreGetCurrentThread();
     if ( CurrentThread )
@@ -127,7 +127,7 @@ void __fastcall DEVLOCKBLTOBJ::~DEVLOCKBLTOBJ(DEVLOCKBLTOBJ *this, __int64 a2, _
   }
   else if ( (v6 & 0x80000) != 0 )
   {
-    GreDecLockCount();
+    GreDecLockCount(this, a2, a3, a4);
     *((_DWORD *)this + 18) &= ~0x80000u;
   }
   if ( *(_QWORD *)this )

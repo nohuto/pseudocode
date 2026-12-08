@@ -52,7 +52,7 @@ void __fastcall Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(__i
   signed int v12; // eax
   _QWORD *v13; // rax
   const struct winrt::impl::slim_source_location *v14; // rax
-  __int64 v15; // r15
+  RTL_SRWLOCK *v15; // r15
   __int64 v16; // rdx
   _QWORD *v17; // rax
   const struct winrt::impl::slim_source_location *v18; // rax
@@ -90,8 +90,8 @@ void __fastcall Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(__i
       if ( !v4 || v4 == (void *)-1LL )
       {
         *(_QWORD *)(a1 + 24) = 0LL;
-        v15 = *(_QWORD *)(a1 + 416);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v15 + 104), (__int64 *)(a1 + 24));
+        v15 = *(RTL_SRWLOCK **)(a1 + 416);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v15 + 13, (struct IUnknown *)(a1 + 24));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 24));
         wil::details::unique_storage<wil::details::handle_invalid_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_invalid_resource_policy<int (*)(void *),&int CloseHandle(void *)>>((void **)(a1 + 16));
       }
@@ -197,8 +197,8 @@ LABEL_25:
         *(_QWORD *)(a1 + 392) = 0LL;
         v19 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 208) + 88LL))(*(_QWORD *)(a1 + 208), 0LL);
         winrt::check_hresult((signed int *)(a1 + 400), v19, (unsigned int *)(a1 + 376));
-        v15 = *(_QWORD *)(a1 + 416);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v15 + 104), (__int64 *)(a1 + 208));
+        v15 = *(RTL_SRWLOCK **)(a1 + 416);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v15 + 13, (struct IUnknown *)(a1 + 208));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 208));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 152));
         std::unique_ptr<void,int (*)(void const *)>::~unique_ptr<void,int (*)(void const *)>(a1 + 32);

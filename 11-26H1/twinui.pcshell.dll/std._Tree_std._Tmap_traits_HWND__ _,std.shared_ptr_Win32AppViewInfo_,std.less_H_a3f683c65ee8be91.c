@@ -13,49 +13,52 @@
 __int64 __fastcall std::_Tree<std::_Tmap_traits<HWND__ *,std::shared_ptr<Win32AppViewInfo>,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,std::shared_ptr<Win32AppViewInfo>>>,0>>::_Emplace<HWND__ * &,std::shared_ptr<Win32AppViewInfo> &>(
         __int64 *a1,
         __int64 a2,
-        _QWORD *a3)
+        _QWORD *a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
 {
   _QWORD *lower; // rax
-  _QWORD *v6; // r8
-  _QWORD *v7; // r10
-  __int128 v8; // xmm6
-  _QWORD *v9; // rax
-  __int64 v10; // rbx
-  _QWORD v12[2]; // [rsp+30h] [rbp-48h] BYREF
-  __int128 v13; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v14; // [rsp+50h] [rbp-28h]
+  _QWORD *v9; // r8
+  _QWORD *v10; // r10
+  __int128 v11; // xmm6
+  _QWORD *v12; // rax
+  __int64 v13; // rbx
+  _QWORD v15[2]; // [rsp+30h] [rbp-48h] BYREF
+  __int128 v16; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-28h]
 
   lower = std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
             a1,
-            &v13,
+            &v16,
             a3);
-  v8 = *(_OWORD *)lower;
-  v14 = lower[2];
-  if ( *(_BYTE *)(v14 + 25) || *v6 < *(_QWORD *)(v14 + 32) )
+  v11 = *(_OWORD *)lower;
+  v17 = lower[2];
+  if ( *(_BYTE *)(v17 + 25) || *v9 < *(_QWORD *)(v17 + 32) )
   {
     if ( a1[1] == 0x492492492492492LL )
     {
       std::_Throw_tree_length_error();
     }
-    v9 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HWND__ * const,std::shared_ptr<Win32AppViewInfo>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HWND__ * const,std::shared_ptr<Win32AppViewInfo>>,void *>>>(
-           v12,
-           (__int64)a1,
-           *a1,
-           v6,
-           v7);
-    v10 = v9[1];
-    v9[1] = 0LL;
-    std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>,void *>>>((__int64)v12);
-    v13 = v8;
+    v12 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HWND__ * const,std::shared_ptr<Win32AppViewInfo>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HWND__ * const,std::shared_ptr<Win32AppViewInfo>>,void *>>>(
+            v15,
+            (__int64)a1,
+            *a1,
+            v9,
+            v10);
+    v13 = v12[1];
+    v12[1] = 0LL;
+    std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>,void *>>>((__int64)v15);
+    v16 = v11;
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Insert_node(
                       a1,
-                      (__int64)&v13,
-                      v10);
+                      (__int64)&v16,
+                      v13);
     *(_BYTE *)(a2 + 8) = 1;
   }
   else
   {
-    *(_QWORD *)a2 = v14;
+    *(_QWORD *)a2 = v17;
     *(_BYTE *)(a2 + 8) = 0;
   }
   return a2;

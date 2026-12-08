@@ -9,11 +9,11 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64 a2)
+__int64 __fastcall MiPreparePhysicalPagesMdlForFree(struct _MDL *a1, unsigned __int64 a2)
 {
-  _QWORD *v2; // r14
+  struct _MDL *v2; // r14
   unsigned __int64 v3; // r8
-  _QWORD *v4; // r10
+  struct _MDL **v4; // r10
   unsigned __int64 v5; // r9
   __int64 v6; // rbp
   unsigned __int64 v7; // rsi
@@ -24,30 +24,30 @@ __int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64
   __int64 result; // rax
   int v13; // [rsp+40h] [rbp+8h] BYREF
 
-  *(_DWORD *)(a1 + 44) = 0;
-  v2 = (_QWORD *)(a1 + 48);
+  a1->ByteOffset = 0;
+  v2 = a1 + 1;
   if ( a2 != 1 )
   {
-    v3 = (unsigned __int64)*(unsigned int *)(a1 + 40) >> 12;
-    v4 = &v2[a2 * v3];
+    v3 = (unsigned __int64)a1->ByteCount >> 12;
+    v4 = &v2->Next + a2 * v3;
     do
     {
       --v3;
       v5 = 1LL;
       v4 -= a2;
-      *v4 = v2[v3];
+      *v4 = (struct _MDL *)*((_QWORD *)&v2->Next + v3);
       while ( v5 < a2 )
       {
-        v4[v5] = v4[v5 - 1] + 1LL;
+        v4[v5] = (struct _MDL *)((char *)&v4[v5 - 1]->Next + 1);
         ++v5;
       }
     }
     while ( v3 );
-    LODWORD(a2) = *(_DWORD *)(a1 + 40) * a2;
-    *(_DWORD *)(a1 + 40) = a2;
+    LODWORD(a2) = a1->ByteCount * a2;
+    a1->ByteCount = a2;
   }
   v6 = 0LL;
-  v7 = (unsigned __int64)*(unsigned int *)(a1 + 40) >> 12;
+  v7 = (unsigned __int64)a1->ByteCount >> 12;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -57,7 +57,7 @@ __int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64
   }
   for ( ; v7; --v7 )
   {
-    v9 = 48LL * *v2 - 0x220000000000LL;
+    v9 = 48 * (__int64)v2->Next - 0x220000000000LL;
     v13 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
     {
@@ -85,7 +85,7 @@ __int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64
         KiRaiseIrqlProcessIrqlFlags(v11, v10);
       }
     }
-    ++v2;
+    v2 = (struct _MDL *)((char *)v2 + 8);
   }
   if ( KiIrqlFlags )
   {

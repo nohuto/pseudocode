@@ -40,7 +40,7 @@ __int64 __fastcall CVADServer::CreateStream(
   __int64 v13; // rdx
   __int64 v14; // r8
   __int64 v16; // rax
-  char *v17; // rcx
+  _DWORD *v17; // rcx
   int EndpointCharacteristicsDescriptor; // esi
   __int64 v19; // rdx
   __int64 v20; // rcx
@@ -138,8 +138,8 @@ LABEL_5:
   if ( a3 <= 3
     && (!a3 && dword_180192890[3 * v16]
      || a3 == 1 && dword_180192890[3 * (unsigned int)v16 + 1]
-     || (v17 = (char *)&dword_180192890[3 * (unsigned int)v16], a3 == 2) && *((_DWORD *)v17 + 2)
-     || a3 == 3 && *((_DWORD *)v17 + 2)) )
+     || (v17 = &dword_180192890[3 * (unsigned int)v16], a3 == 2) && v17[2]
+     || a3 == 3 && v17[2]) )
   {
     v37 = 0LL;
     v40 = *(const WCHAR **)(a1 + 192);

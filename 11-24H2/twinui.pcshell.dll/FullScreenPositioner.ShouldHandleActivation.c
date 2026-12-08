@@ -28,18 +28,18 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
   PositionerPropertySetHelpers *v9; // rcx
   int DetailsForActivation; // eax
   wil::details::in1diag3 *v11; // rcx
-  __int64 v12; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   struct IApplicationView *v13; // rdx
   bool IsFullScreenCompatQuirkedApp; // al
-  unsigned int v15; // edi
+  _BOOL8 v15; // rdi
   int (__fastcall *v16)(FullScreenPositionerHelpers *, GUID *, __int64 *); // rbx
   int (__fastcall *v17)(FullScreenPositionerHelpers *, GUID *, __int64 *); // rbx
-  HRESULT (__cdecl *v18)(IUnknown *, const IID *const, void **); // rbx
+  __int64 (__fastcall *v18)(struct IApplicationView *, GUID *, ViewSizePreferenceHelpers **); // rbx
   int TargetPresenterKind; // eax
   bool *v20; // r9
   unsigned int v21; // ebx
   __int64 v22; // rdx
-  __int64 v24; // [rsp+20h] [rbp-30h] BYREF
+  struct IUnknown v24; // [rsp+20h] [rbp-30h] BYREF
   ViewModePreferencesHelpers *v25; // [rsp+28h] [rbp-28h] BYREF
   __int64 v26; // [rsp+30h] [rbp-20h] BYREF
   __int64 v27; // [rsp+38h] [rbp-18h]
@@ -48,7 +48,7 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
   struct IUnknown v30; // [rsp+98h] [rbp+48h] BYREF
   int v31; // [rsp+A8h] [rbp+58h] BYREF
 
-  v24 = 0LL;
+  v24.lpVtbl = 0LL;
   v6 = **a2;
   v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v24);
   if ( v6((FullScreenPositionerHelpers *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v7) >= 0
@@ -67,18 +67,18 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
     }
     if ( ((__int64)v30.lpVtbl & 0x10) != 0 )
     {
-      v12 = v24;
-      if ( v24 )
+      lpVtbl = v24.lpVtbl;
+      if ( v24.lpVtbl )
       {
-        v24 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+        v24.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
       }
       return 0LL;
     }
     if ( !(unsigned int)IsGamingFullScreenExperienceActive(v11) )
     {
       IsFullScreenCompatQuirkedApp = FullScreenPositionerHelpers::IsFullScreenCompatQuirkedApp(a2, v13);
-      v15 = IsFullScreenCompatQuirkedApp;
+      LODWORD(v15) = IsFullScreenCompatQuirkedApp;
       if ( !IsFullScreenCompatQuirkedApp )
       {
         v26 = 0LL;
@@ -112,19 +112,16 @@ __int64 __fastcall FullScreenPositioner::ShouldHandleActivation(
                a2,
                &v30) >= 0 )
         {
-          v15 = (*((__int64 (__fastcall **)(IUnknownVtbl *))v30.lpVtbl->QueryInterface + 3))(v30.lpVtbl) == 4;
+          v15 = (*((unsigned int (__fastcall **)(IUnknownVtbl *))v30.lpVtbl->QueryInterface + 3))(v30.lpVtbl) == 4;
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
       }
       if ( a3 && !v15 )
       {
         v25 = 0LL;
-        v18 = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))**a3;
+        v18 = **a3;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
-        TargetPresenterKind = ((__int64 (__fastcall *)(_QWORD, GUID *, ViewModePreferencesHelpers **))v18)(
-                                a3,
-                                &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c,
-                                &v25);
+        TargetPresenterKind = v18((struct IApplicationView *)a3, &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c, &v25);
         v21 = TargetPresenterKind;
         if ( TargetPresenterKind < 0 )
         {
@@ -136,7 +133,7 @@ LABEL_25:
             (__int64)"pcshell\\twinui\\fullscreen\\lib\\fullscreenpositioner.cpp",
             (const char *)(unsigned int)TargetPresenterKind);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
           return v21;
         }
         v31 = 0;
@@ -152,16 +149,16 @@ LABEL_25:
           v22 = 419LL;
           goto LABEL_25;
         }
-        if ( !LOBYTE(v30.lpVtbl) || (v15 = 1, v31 != 2) )
+        if ( !LOBYTE(v30.lpVtbl) || (LODWORD(v15) = 1, v31 != 2) )
         {
-          v15 = 0;
+          LODWORD(v15) = 0;
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
       return v15;
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
   return 0LL;
 }

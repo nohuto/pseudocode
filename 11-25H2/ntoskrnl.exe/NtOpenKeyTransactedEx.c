@@ -62,7 +62,7 @@ LABEL_4:
     v12 = CmOpenKey(
             (unsigned __int64)KeyHandle,
             DesiredAccess,
-            (__int64)ObjectAttributes,
+            ObjectAttributes,
             OpenOptions,
             v11,
             KeGetCurrentThread()->PreviousMode);

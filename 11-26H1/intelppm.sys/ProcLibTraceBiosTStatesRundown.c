@@ -18,7 +18,7 @@ char __fastcall ProcLibTraceBiosTStatesRundown(__int64 a1)
   unsigned int *v7; // rsi
   unsigned int v8; // eax
   __int64 v9; // rax
-  int v10; // eax
+  __int64 v10; // rax
   SIZE_T v11; // r15
   _DWORD *Pool2; // rax
   unsigned int v13; // edx
@@ -105,7 +105,7 @@ LABEL_10:
       v9 = *(_QWORD *)(a1 + 280);
       if ( (v9 & 0x3000000) != 0 )
       {
-        v10 = 3;
+        LODWORD(v10) = 3;
       }
       else
       {

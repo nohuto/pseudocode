@@ -32,9 +32,9 @@ void __fastcall xxxEndScroll(HWND hWnd, __int64 a2)
   __int64 v10; // rcx
   int v11; // ebx
   __int64 v12; // rdx
-  void (__fastcall *v13)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *); // rax
+  void (__fastcall *v13)(struct tagWND *, int, __int64, unsigned __int64); // rax
   struct tagSBCALC *v14; // rdx
-  void (__fastcall *v15)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *); // rcx
+  void (__fastcall *v15)(struct tagWND *, int, __int64, unsigned __int64); // rcx
   int MessagePos; // eax
   __int64 v17; // r8
   struct tagWND *v18; // rdx
@@ -84,7 +84,7 @@ void __fastcall xxxEndScroll(HWND hWnd, __int64 a2)
         xxxReleaseCapture(v10, v9);
         if ( v8 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 760LL) )
         {
-          v13 = *(void (__fastcall **)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *))(v8 + 48);
+          v13 = *(void (__fastcall **)(struct tagWND *, int, __int64, unsigned __int64))(v8 + 48);
           if ( (char *)v13 != (char *)xxxTrackThumb )
           {
             v15 = xxxTrackBox;

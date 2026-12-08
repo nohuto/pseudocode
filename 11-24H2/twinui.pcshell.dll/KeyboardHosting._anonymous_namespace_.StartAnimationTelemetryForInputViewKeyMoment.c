@@ -16,7 +16,7 @@ __int64 *__fastcall KeyboardHosting::_anonymous_namespace_::StartAnimationTeleme
         __int64 *a1,
         int a2)
 {
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   _BYTE v6[8]; // [rsp+28h] [rbp-28h] BYREF
   __int64 *v7; // [rsp+30h] [rbp-20h]
   __int128 v8; // [rsp+38h] [rbp-18h] BYREF
@@ -38,10 +38,10 @@ __int64 *__fastcall KeyboardHosting::_anonymous_namespace_::StartAnimationTeleme
     *(_QWORD *)&v8 = 0x440E31E26F72162CLL;
     *((_QWORD *)&v8 + 1) = 0x104929669644E890LL;
   }
-  v4 = (__int64 *)winrt::WindowsUdk::UI::Composition::AnimationLastFrameTelemetry::GetForScenario(
-                    (const struct winrt::guid *)v6,
-                    &v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, v4);
+  v4 = (struct IUnknown *)winrt::WindowsUdk::UI::Composition::AnimationLastFrameTelemetry::GetForScenario(
+                            (const struct winrt::guid *)v6,
+                            &v8);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v6);
 LABEL_6:
   if ( *a1 )

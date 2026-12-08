@@ -20,13 +20,13 @@
  *     ObpRemoveObjectRoutine
  */
 
-__int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
+__int64 __fastcall IopDequeueIrpFromFileObject(IRP *a1, __int64 a2)
 {
   volatile signed __int32 *v3; // rbx
   unsigned __int8 CurrentIrql; // bp
-  __int64 v5; // rcx
-  _QWORD *v6; // rax
-  _QWORD *v7; // rdx
+  struct _LIST_ENTRY *Flink; // rcx
+  LIST_ENTRY *p_ThreadListEntry; // rax
+  struct _LIST_ENTRY *Blink; // rdx
   ULONG_PTR v8; // r14
   volatile signed __int64 *v9; // r15
   signed __int64 v10; // rsi
@@ -48,7 +48,7 @@ __int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     if ( _interlockedbittestandset64(v3, 0LL) )
     {
@@ -59,30 +59,30 @@ __int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
   {
     KiAcquireSpinLockInstrumented(v3);
   }
-  v5 = *(_QWORD *)(a1 + 32);
-  v6 = (_QWORD *)(a1 + 32);
-  if ( *(_QWORD *)(v5 + 8) != a1 + 32 || (v7 = *(_QWORD **)(a1 + 40), (_QWORD *)*v7 != v6) )
+  Flink = a1->ThreadListEntry.Flink;
+  p_ThreadListEntry = &a1->ThreadListEntry;
+  if ( Flink->Blink != &a1->ThreadListEntry || (Blink = a1->ThreadListEntry.Blink, Blink->Flink != p_ThreadListEntry) )
   {
     __fastfail(3u);
   }
-  *v7 = v5;
-  *(_QWORD *)(v5 + 8) = v7;
-  *(_QWORD *)(a1 + 40) = v6;
-  *v6 = v6;
+  Blink->Flink = Flink;
+  Flink->Blink = Blink;
+  a1->ThreadListEntry.Blink = p_ThreadListEntry;
+  p_ThreadListEntry->Flink = p_ThreadListEntry;
   if ( (IopVelocityFlags & 1) != 0 )
   {
     ObFastDereferenceObject(
       (signed __int64 *)&KeGetCurrentThread()[1].SchedulerApc.SystemArgument2,
-      *(_QWORD *)(a1 + 88) & 0xFFFFFFFFFFFFFFF9uLL,
+      a1->Overlay.AllocationSize.QuadPart & 0xFFFFFFFFFFFFFFF9uLL,
       0x70436F49u);
   }
   else
   {
-    v8 = *(_QWORD *)(a1 + 88) & 0xFFFFFFFFFFFFFFF9uLL;
+    v8 = a1->Overlay.AllocationSize.QuadPart & 0xFFFFFFFFFFFFFFF9uLL;
     v9 = (volatile signed __int64 *)(v8 - 48);
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v8 - 48, 0xFFFFFFFFLL, 1883467593LL);
+      ObpPushStackInfo(v8 - 48, -1, 0x70436F49u);
     }
     v10 = _InterlockedExchangeAdd64(v9, 0xFFFFFFFFFFFFFFFFuLL);
     v11 = v10 <= 1;
@@ -123,8 +123,8 @@ __int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
       }
     }
   }
-  *(_DWORD *)(a1 + 16) = *(_DWORD *)(a1 + 16) & 0xFFFF5FFF | 0x8000;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  a1->Flags = a1->Flags & 0xFFFF5FFF | 0x8000;
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)v3, 0LL);
   }

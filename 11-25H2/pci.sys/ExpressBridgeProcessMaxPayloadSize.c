@@ -16,7 +16,7 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
   int v5; // r9d
   unsigned int v6; // edx
   __int64 v7; // rcx
-  unsigned __int16 v8; // bx
+  __int64 v8; // rbx
   char v9; // bp
   __int64 i; // rcx
   __int64 v11; // rax
@@ -61,7 +61,7 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
         {
           if ( *(_DWORD *)(i + 4) )
           {
-            v8 = *(_WORD *)(a1 + 2544);
+            LOWORD(v8) = *(_WORD *)(a1 + 2544);
             break;
           }
           if ( *(_DWORD *)v11 )
@@ -77,9 +77,9 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
             v13 = *(_WORD *)(v11 + 48);
           }
           v14 = v13 & 7;
-          if ( v8 > v14 )
+          if ( (unsigned __int16)v8 > v14 )
           {
-            v8 = v14;
+            LOWORD(v8) = v14;
           }
         }
       }
@@ -87,16 +87,16 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
     KeSetEvent((PRKEVENT)(v4 + 168), 0, 0);
     KeLeaveCriticalRegion();
     v15 = *(_WORD *)(a1 + 2544);
-    if ( v8 <= v15 )
+    if ( (unsigned __int16)v8 <= v15 )
     {
-      if ( v8 >= v15 )
+      if ( (unsigned __int16)v8 >= v15 )
       {
         goto LABEL_22;
       }
     }
     else if ( !v9 )
     {
-      v8 = *(_WORD *)(a1 + 2544);
+      LOWORD(v8) = *(_WORD *)(a1 + 2544);
       goto LABEL_22;
     }
     ExpressRootPortUpdateMaxPayloadSize(a1, v8);
@@ -104,7 +104,7 @@ void __fastcall ExpressBridgeProcessMaxPayloadSize(__int64 a1)
   else
   {
     PciReadSlotConfig(v7, v6, (unsigned __int8 *)&v25, v5 + 8, 2u);
-    v8 = (unsigned __int8)v25 >> 5;
+    LOWORD(v8) = (unsigned __int8)v25 >> 5;
   }
 LABEL_22:
   KeEnterCriticalRegion();
@@ -116,7 +116,7 @@ LABEL_22:
     {
       v18 = *(_WORD *)(v17 + 48);
       v19 = *(_WORD *)(v17 + 42);
-      if ( (unsigned __int8)(v18 & 7) < v8 )
+      if ( (unsigned __int8)(v18 & 7) < (unsigned __int16)v8 )
       {
         *(_WORD *)(v17 + 42) = v19 ^ (v19 ^ (32 * v18)) & 0xE0 ^ (v19 ^ (v19 ^ (32 * v18)) & 0xE0 ^ (v18 << 12)) & 0x7000;
         _InterlockedOr64((volatile signed __int64 *)(j + 1688), 0x200000000000000uLL);
@@ -144,7 +144,7 @@ LABEL_22:
         *(_WORD *)(v17 + 42) = v20;
         if ( _bittest64((const signed __int64 *)(v4 + 736), 0x2Au) )
         {
-          *(_WORD *)(v17 + 42) = v20 ^ (v20 ^ (v8 << 12)) & 0x7000;
+          *(_WORD *)(v17 + 42) = v20 ^ (v20 ^ ((_WORD)v8 << 12)) & 0x7000;
           _InterlockedOr64((volatile signed __int64 *)(j + 1688), 0x200000000000000uLL);
         }
       }

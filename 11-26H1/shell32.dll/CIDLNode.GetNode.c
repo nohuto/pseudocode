@@ -17,7 +17,7 @@
 __int64 __fastcall CIDLNode::GetNode(CIDLNode *this, int a2, ITEMIDLIST *a3, struct CIDLNode **a4, enum IDLDATAF *a5)
 {
   ITEMIDLIST *v7; // rsi
-  _QWORD *v9; // r9
+  CIDLNode **v9; // r9
   __int64 result; // rax
   __int64 Kid; // rbx
   char *v12; // rax
@@ -68,7 +68,7 @@ __int64 __fastcall CIDLNode::GetNode(CIDLNode *this, int a2, ITEMIDLIST *a3, str
 LABEL_11:
         ++*(_DWORD *)(Kid + 8);
         v7 = (ITEMIDLIST *)((char *)v7 + v7->mkid.cb);
-        result = CIDLNode::GetNode((CIDLNode *)(Kid + 8), a2, (const struct _ITEMIDLIST_RELATIVE *)v7, a4, a5);
+        result = CIDLNode::GetNode((CIDLNode *)(Kid + 8), a2, v7, a4, a5);
         if ( (int)result >= 0 || a2 )
         {
           return result;

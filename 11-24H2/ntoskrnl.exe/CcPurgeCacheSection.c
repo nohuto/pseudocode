@@ -78,7 +78,7 @@ BOOLEAN __stdcall CcPurgeCacheSection(
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)FileOffset);
   }
   v26.OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v11 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v26);
     if ( v11 )

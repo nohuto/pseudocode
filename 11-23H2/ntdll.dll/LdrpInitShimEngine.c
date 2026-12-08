@@ -78,7 +78,7 @@ int __fastcall LdrpInitShimEngine(__int64 a1)
     {
       *((_DWORD *)v10 + 26) |= 0x100u;
       g_pShimEngineModule = (PVOID)*((_QWORD *)v10 + 6);
-      LdrpPinModule((__int64)v10);
+      LdrpPinModule((PLDR_DATA_TABLE_ENTRY)v10);
       LdrpDereferenceModule((char *)v10);
       ShimEngineInterface = LdrpGetShimEngineInterface();
       if ( ShimEngineInterface < 0 )

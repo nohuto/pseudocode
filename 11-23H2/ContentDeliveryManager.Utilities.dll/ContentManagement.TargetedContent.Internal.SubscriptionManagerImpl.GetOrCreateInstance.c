@@ -62,7 +62,7 @@ __int64 (__fastcall ****__fastcall ContentManagement::TargetedContent::Internal:
     Microsoft::WRL::WeakRef::As<ContentManagement::TargetedContent::Internal::ISubscriptionManager>(v6, (__int64 *)&v14);
     if ( !v14 )
     {
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
       v7 = Microsoft::WRL::Details::MakeAndInitialize<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl,ContentManagement::TargetedContent::Internal::ISubscriptionManager,>(&v14);
       if ( v7 < 0 )
       {
@@ -95,6 +95,6 @@ __int64 (__fastcall ****__fastcall ContentManagement::TargetedContent::Internal:
     *a1 = v5;
     v14 = 0LL;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
   return a1;
 }

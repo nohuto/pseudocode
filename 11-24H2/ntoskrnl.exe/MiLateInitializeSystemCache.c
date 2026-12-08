@@ -47,6 +47,6 @@ __int64 __fastcall MiLateInitializeSystemCache(__int64 a1)
       v6 = 0;
     }
   }
-  MiUnlockSystemCacheInit(a1, (__int64)CurrentThread);
+  MiUnlockSystemCacheInit(a1, CurrentThread);
   return v6;
 }

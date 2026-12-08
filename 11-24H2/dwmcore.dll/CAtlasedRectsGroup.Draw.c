@@ -53,7 +53,7 @@ __int64 __fastcall CAtlasedRectsGroup::Draw(
       v22 = 4;
       v25 = 4;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Start,
         v17,
         3u,
@@ -86,7 +86,7 @@ __int64 __fastcall CAtlasedRectsGroup::Draw(
       v25 = 4;
       v19 = 7;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         (const EVENT_DESCRIPTOR *)"3",
         v15,
         3u,

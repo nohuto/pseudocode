@@ -31,19 +31,19 @@ void __fastcall vSpDrawCursor(
   struct _POINTL *v17; // r12
   Gre::Base *v18; // r13
   __int64 v19; // r14
-  _DWORD *v20; // r15
+  struct _POINTL *v20; // r15
   __int64 v21; // rbx
   int v22; // eax
   BOOL (__stdcall *v23)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4); // rcx
   struct _RECTL *v24; // [rsp+48h] [rbp-31h]
   Gre::Base *v25; // [rsp+78h] [rbp-1h] BYREF
-  _QWORD v26[9]; // [rsp+80h] [rbp+7h] BYREF
-  __int64 v27; // [rsp+D8h] [rbp+5Fh] BYREF
-  int *v28; // [rsp+E0h] [rbp+67h]
+  struct _POINTL v26[9]; // [rsp+80h] [rbp+7h] BYREF
+  struct _POINTL v27; // [rsp+D8h] [rbp+5Fh] BYREF
+  struct _POINTL *v28; // [rsp+E0h] [rbp+67h]
   struct _RECTL *v29; // [rsp+F0h] [rbp+77h]
 
   v29 = a4;
-  v28 = (int *)a2;
+  v28 = a2;
   v27 = 0LL;
   if ( *((_QWORD *)a1 + 15) )
   {
@@ -133,7 +133,7 @@ LABEL_30:
       0LL,
       (__int64)v25,
       v24,
-      (__int64 *)a5,
+      a5,
       0LL,
       0LL,
       0LL,
@@ -143,11 +143,11 @@ LABEL_30:
       GreReleaseSemaphoreExclusive<8,PDEVOBJ>(*(_QWORD *)(v13 + 48));
     }
     v19 = *((_QWORD *)a1 + 16);
-    LODWORD(v27) = v17->x;
+    v27.x = v17->x;
     if ( v19 )
     {
-      v20 = (_DWORD *)((char *)a1 + 136);
-      HIDWORD(v27) = v17->y;
+      v20 = (struct _POINTL *)((char *)a1 + 136);
+      v27.y = v17->y;
       v18 = 0LL;
       v21 = 0LL;
     }
@@ -155,7 +155,7 @@ LABEL_30:
     {
       v19 = *((_QWORD *)a1 + 15);
       v20 = v26;
-      HIDWORD(v27) = v17->y + (*(int *)(v19 + 36) >> 1);
+      v27.y = v17->y + (*(int *)(v19 + 36) >> 1);
       v21 = 0LL;
       if ( !v19 )
       {

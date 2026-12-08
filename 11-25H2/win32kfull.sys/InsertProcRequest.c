@@ -32,8 +32,8 @@ __int64 __fastcall InsertProcRequest(
   __int64 v11; // rsi
   __int64 v12; // rbx
   __int64 v13; // rax
-  __int64 v15; // rax
-  __int64 v16; // rcx
+  const struct tagRAWINPUTDEVICE **v15; // rax
+  const struct tagRAWINPUTDEVICE *v16; // rcx
   struct tagHID_PAGEONLY_REQUEST *v17; // rax
   __int64 v18; // rax
   __int64 v19; // rax
@@ -100,16 +100,16 @@ __int64 __fastcall InsertProcRequest(
         v34 = a6;
         HMAssignmentLock((__int64)&v33, 0LL);
       }
-      v15 = *((_QWORD *)a1 + 103) + 16LL;
+      v15 = (const struct tagRAWINPUTDEVICE **)(*((_QWORD *)a1 + 103) + 16LL);
 LABEL_15:
-      v16 = *(_QWORD *)v15;
-      if ( *(_QWORD *)(*(_QWORD *)v15 + 8LL) == v15 )
+      v16 = *v15;
+      if ( (const struct tagRAWINPUTDEVICE **)(*v15)->hwndTarget == v15 )
       {
         *(_QWORD *)a3 = v16;
         *((_QWORD *)a3 + 1) = v15;
-        *(_QWORD *)(v16 + 8) = a3;
+        v16->hwndTarget = (HWND)a3;
 LABEL_31:
-        *(_QWORD *)v15 = a3;
+        *v15 = (const struct tagRAWINPUTDEVICE *)a3;
         break;
       }
       goto LABEL_29;
@@ -122,7 +122,7 @@ LABEL_31:
         v33 = (char *)a3 + 32;
         v34 = a6;
         HMAssignmentLock((__int64)&v33, 0LL);
-        v15 = *((_QWORD *)a1 + 103) + 32LL;
+        v15 = (const struct tagRAWINPUTDEVICE **)(*((_QWORD *)a1 + 103) + 32LL);
         goto LABEL_15;
       }
       UserSetLastError(8);
@@ -149,9 +149,9 @@ LABEL_31:
         ++*(_DWORD *)(v19 + 36);
         RIMLOCKExclusiveIfNeeded::~RIMLOCKExclusiveIfNeeded((RIMLOCKExclusiveIfNeeded *)v32);
       }
-      v15 = *((_QWORD *)a1 + 103) + 48LL;
-      a2 = *(const struct tagRAWINPUTDEVICE **)v15;
-      if ( *(_QWORD *)(*(_QWORD *)v15 + 8LL) == v15 )
+      v15 = (const struct tagRAWINPUTDEVICE **)(*((_QWORD *)a1 + 103) + 48LL);
+      a2 = *v15;
+      if ( (const struct tagRAWINPUTDEVICE **)(*v15)->hwndTarget == v15 )
       {
         *(_QWORD *)a3 = a2;
         *((_QWORD *)a3 + 1) = v15;

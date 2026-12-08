@@ -111,7 +111,7 @@
  *     KiHaltOnAddress
  */
 
-__int64 __fastcall KxWaitForLockOwnerShip(__int64 a1, _QWORD *a2)
+__int64 __fastcall KxWaitForLockOwnerShip(__int64 a1, struct _KLOCK_ENTRY *a2)
 {
   __int64 v2; // rsi
   bool v3; // si
@@ -134,7 +134,7 @@ __int64 __fastcall KxWaitForLockOwnerShip(__int64 a1, _QWORD *a2)
   v4 = 0;
   BYTE1(v16) = v3;
   v5 = 0;
-  *a2 = a1;
+  a2->LockState.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)a1;
   v15 = 0LL;
   do
   {

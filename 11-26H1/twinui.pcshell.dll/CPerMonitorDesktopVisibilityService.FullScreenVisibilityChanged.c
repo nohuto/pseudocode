@@ -63,7 +63,7 @@ LABEL_14:
       }
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-      v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)&this[-14], &v21);
+      v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(this - 14, &v21);
       v6 = IUnknown_QueryService(
              *v7,
              &GUID_880b26f8_9197_43d0_8045_8702d0d72000,

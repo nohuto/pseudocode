@@ -30,7 +30,7 @@ __int64 __fastcall BindCtx_SetMode_2(__int64 a1, int a2, LPBC *a3)
     BindCtx = ((__int64 (__fastcall *)(LPBC, _DWORD *))v6->lpVtbl->SetBindOptions)(v6, v8);
     if ( BindCtx < 0 )
     {
-      SafeRelease<IViewSettings>((__int64 *)a3);
+      SafeRelease<IViewSettings>((IUnknown *)a3);
     }
   }
   return (unsigned int)BindCtx;

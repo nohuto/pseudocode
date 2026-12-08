@@ -38,7 +38,7 @@ __int64 __fastcall CCDBurnFolder::_ParseNameWithRestriction(
       goto LABEL_6;
     }
   }
-  v12 = BindCtx_AddObjectParam_10((__int64)ppbc, v10, v11);
+  v12 = BindCtx_AddObjectParam_10(ppbc, v10, v11);
   if ( v12 < 0 )
   {
     SafeRelease<IBindCtx>((__int64 *)&ppbc);

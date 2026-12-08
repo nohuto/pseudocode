@@ -52,7 +52,7 @@ void __fastcall CMultitaskingViewManager::ShowRequested__ResumeCoro_1(__int64 a1
   int v15; // eax
   int v16; // eax
   _QWORD *v17; // rdi
-  __int64 *v18; // r13
+  RTL_SRWLOCK *v18; // r13
   __int64 *v19; // rax
   HWND v20; // r12
   __int64 *v21; // rax
@@ -74,7 +74,7 @@ void __fastcall CMultitaskingViewManager::ShowRequested__ResumeCoro_1(__int64 a1
   volatile int *v37; // rdx
   int v38; // [rsp+20h] [rbp-B8h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
-  __int64 *v41; // [rsp+F0h] [rbp+18h]
+  RTL_SRWLOCK *v41; // [rsp+F0h] [rbp+18h]
 
   try
   {
@@ -179,7 +179,7 @@ LABEL_10:
           lambda_2b601edba18b4fdf43345f97c13ddcab_::operator()(a1 + 64, (_BYTE *)(a1 + 80), (__int64 *)(a1 + 72));
           v17 = (_QWORD *)(a1 + 88);
           *(_QWORD *)(a1 + 88) = 0LL;
-          v18 = (__int64 *)(*(_QWORD *)(a1 + 160) + 176LL);
+          v18 = (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 160) + 176LL);
           v41 = v18;
           v19 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
                   v18,
@@ -336,21 +336,21 @@ LABEL_10:
         }
         LOBYTE(v7) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)(*(_QWORD *)(a1 + 160) + 176LL),
+          (struct IUnknown *)(*(_QWORD *)(a1 + 160) + 176LL),
           v7);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::Show((__int64 *)(a1 + 16));
         if ( *(_QWORD *)(a1 + 24) )
         {
           winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref((__int64 *)(a1 + 24), v37);
         }
-        goto LABEL_9;
+        goto LABEL_58;
       case 5:
         v4 = (__int64 *)(a1 + 24);
         if ( *(_QWORD *)(a1 + 24) )
         {
-          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(v4, &_ImageBase.unused);
+          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(v4, (volatile int *)&_ImageBase);
         }
-LABEL_9:
+LABEL_58:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
 LABEL_59:
         *(_QWORD *)(a1 + 160) = a1 + 9;
@@ -368,6 +368,6 @@ LABEL_59:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

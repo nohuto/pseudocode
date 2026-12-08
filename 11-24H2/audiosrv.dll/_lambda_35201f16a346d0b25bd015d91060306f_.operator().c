@@ -39,7 +39,7 @@ __int64 __fastcall lambda_35201f16a346d0b25bd015d91060306f_::operator()(__int64 
   v3 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x10uLL);
   ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
     v3 + 1,
-    (__int64)g_PolicyEventsHandler);
+    (struct IAudioEndpointVolumeCallback *)g_PolicyEventsHandler);
   *v3 = *v9;
   v10 = 0LL;
   *v2 = v3;

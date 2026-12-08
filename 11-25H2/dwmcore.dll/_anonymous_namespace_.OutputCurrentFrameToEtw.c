@@ -105,7 +105,7 @@ __int64 __fastcall anonymous_namespace_::OutputCurrentFrameToEtw(__int64 a1, __i
     v52 = 4LL;
     v54 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &ENDFRAME_DRAWLIST_BATCH_STATS,
       a3,
       0xEu,
@@ -119,7 +119,7 @@ __int64 __fastcall anonymous_namespace_::OutputCurrentFrameToEtw(__int64 a1, __i
       v23 = 4LL;
       v25 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &ENDFRAME_PRIMITIVE_GROUP_STATS,
         v3,
         3u,
@@ -136,7 +136,7 @@ __int64 __fastcall anonymous_namespace_::OutputCurrentFrameToEtw(__int64 a1, __i
         v25 = 4LL;
         v27 = 4LL;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &ENDFRAME_TESSELLATED_PRIMITIVES_STATS,
           v4,
           4u,
@@ -150,7 +150,7 @@ __int64 __fastcall anonymous_namespace_::OutputCurrentFrameToEtw(__int64 a1, __i
           v23 = 4LL;
           v25 = 4LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &ENDFRAME_HW_DRAWLIST_CACHE_STATS,
             v5,
             3u,
@@ -164,7 +164,7 @@ __int64 __fastcall anonymous_namespace_::OutputCurrentFrameToEtw(__int64 a1, __i
             v23 = 4LL;
             v25 = 4LL;
             McGenEventWrite_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &ENDFRAME_WARP_DRAWLIST_CACHE_STATS,
               v6,
               3u,

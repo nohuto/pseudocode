@@ -39,7 +39,7 @@ __int64 __fastcall PiDcHandleInterfaceEvent(__int64 a1)
                        0);
     if ( ObjectProperty >= 0 && v4 == 13 && v5 == 16 )
     {
-      ObjectProperty = PnpStringFromGuid(v6, v7);
+      ObjectProperty = PnpStringFromGuid((const GUID *)v6, v7);
       if ( ObjectProperty >= 0 )
       {
         return (unsigned int)PiDcContainerRequiresConfiguration(v7);

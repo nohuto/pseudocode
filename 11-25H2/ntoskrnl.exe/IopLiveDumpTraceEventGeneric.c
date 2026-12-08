@@ -37,7 +37,7 @@ char __fastcall IopLiveDumpTraceEventGeneric(const wchar_t *a1, unsigned int a2,
   if ( result )
   {
     memset_0(UserData, 0, sizeof(UserData));
-    EventDataDescCreateString((__int64)UserData, a1, 0x40u);
+    EventDataDescCreateString(UserData, a1, 0x40u);
     UserDataCount = 1;
     v10 = 0;
     do
@@ -46,12 +46,12 @@ char __fastcall IopLiveDumpTraceEventGeneric(const wchar_t *a1, unsigned int a2,
       v12 = &UserData[UserDataCount];
       if ( v10 >= a2 )
       {
-        EventDataDescCreateString((__int64)v12, L"N/A", 0x20u);
+        EventDataDescCreateString(v12, L"N/A", 0x20u);
         v14 = &v15;
       }
       else
       {
-        EventDataDescCreateString((__int64)v12, *a3, 0x20u);
+        EventDataDescCreateString(v12, *a3, 0x20u);
         v14 = a4;
       }
       *(&UserData[0].Ptr + v13) = (ULONGLONG)v14;

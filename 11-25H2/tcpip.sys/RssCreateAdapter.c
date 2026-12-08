@@ -200,7 +200,7 @@ __int64 __fastcall RssCreateAdapter(__int64 a1, __int64 a2, __int64 a3, __int64 
       *(_QWORD *)(v9 + 24) = v25;
       if ( v25 )
       {
-        PortRssInfo = RssAllocateBitMap(v9 + 40, v13, 0x41737352u);
+        PortRssInfo = RssAllocateBitMap((RTL_BITMAP *)(v9 + 40), v13, 0x41737352u);
         if ( PortRssInfo < 0 )
         {
 LABEL_52:

@@ -23,7 +23,7 @@ __int64 __fastcall CLegacyRenderTarget::ProcessUpdateTransform(
   __int64 v3; // rdx
   struct D2D_SIZE_U v6; // rcx
   struct D2D_RECT_F v7; // xmm0
-  int height; // xmm1_4
+  UINT32 height; // xmm1_4
   float v9; // xmm3_4
   int v10; // eax
   __int64 v11; // rdx
@@ -31,8 +31,8 @@ __int64 __fastcall CLegacyRenderTarget::ProcessUpdateTransform(
   CDDARenderTarget *v13; // rcx
   struct D2D_SIZE_U v14; // rdi
   struct D2D_SIZE_U v15; // rax
-  int v17; // [rsp+38h] [rbp-C8h]
-  int width; // [rsp+48h] [rbp-B8h]
+  UINT32 v17; // [rsp+38h] [rbp-C8h]
+  UINT32 width; // [rsp+48h] [rbp-B8h]
   int v19[4]; // [rsp+50h] [rbp-B0h] BYREF
   struct D2D_RECT_F v20; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE v21[208]; // [rsp+70h] [rbp-90h] BYREF

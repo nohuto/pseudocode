@@ -101,7 +101,7 @@ LABEL_27:
       v33 = 0LL;
       v17 = v34;
       v18 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v34 + 32LL);
-      v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v33);
+      v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v33);
       v20 = v18(v17, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v19);
       v22 = retaddr;
       if ( v20 < 0 )

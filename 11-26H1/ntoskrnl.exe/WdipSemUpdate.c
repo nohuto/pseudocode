@@ -64,7 +64,7 @@ __int64 __fastcall WdipSemUpdate(__int64 a1, __int64 a2, __int64 a3, struct _KLO
     || (v11 = WdipSemPushLock,
         v11 != _InterlockedCompareExchange64((volatile signed __int64 *)&WdipSemPushLock, v10, WdipSemPushLock)) )
   {
-    ExfReleasePushLock(&WdipSemPushLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&WdipSemPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&WdipSemPushLock);
   KeLeaveCriticalRegion();

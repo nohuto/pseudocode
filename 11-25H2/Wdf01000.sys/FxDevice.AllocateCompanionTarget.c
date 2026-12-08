@@ -54,7 +54,7 @@ __int64 __fastcall FxDevice::AllocateCompanionTarget(
     v8->m_Device = this;
     SafePhysicalDevice = FxDevice::GetSafePhysicalDevice(this);
     _a2 = FxCompanionLibrary::LoadCompanion(
-            qword_1400C8090,
+            FxLibraryGlobals.CompanionLibrary,
             v8->m_Globals,
             SafePhysicalDevice,
             (IDeviceCompanionCallbacks *)((unsigned __int64)&v8->IDeviceCompanionCallbacks & -(__int64)(v8 != 0LL)),

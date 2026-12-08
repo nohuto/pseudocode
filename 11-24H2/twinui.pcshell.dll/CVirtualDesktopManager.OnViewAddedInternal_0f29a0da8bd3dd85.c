@@ -22,9 +22,9 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
 {
   int CurrentDesktopInternal; // eax
   unsigned int v5; // ebx
-  struct IVirtualDesktop *v7; // rbx
+  struct IUnknown *v7; // rbx
   struct IVirtualDesktop *v8; // rdi
-  __int64 (__fastcall *v9)(__int64, GUID *, __int64 *); // rax
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int v10; // eax
   unsigned int v11; // esi
   unsigned __int64 v12; // r9
@@ -43,7 +43,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
   int v25; // [rsp+28h] [rbp-48h] BYREF
   struct IVirtualDesktop *v26; // [rsp+30h] [rbp-40h] BYREF
   struct IVirtualDesktop *v27; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v28; // [rsp+40h] [rbp-30h] BYREF
+  IUnknown *v28; // [rsp+40h] [rbp-30h] BYREF
   __int128 v29; // [rsp+48h] [rbp-28h] BYREF
   __int64 v30; // [rsp+58h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
@@ -53,7 +53,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
   v5 = CurrentDesktopInternal;
   if ( CurrentDesktopInternal >= 0 )
   {
-    v7 = v27;
+    v7 = (struct IUnknown *)v27;
     v8 = v27;
     v26 = v27;
     if ( v27 )
@@ -61,18 +61,21 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
       (*(void (__fastcall **)(struct IVirtualDesktop *))(*(_QWORD *)v27 + 8LL))(v27);
     }
     v24 = 0LL;
-    v9 = **(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v7;
+    QueryInterface = v7->lpVtbl->QueryInterface;
     v24 = 0LL;
-    if ( (char *)v9 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface )
+    if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       v10 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
-              (__int64)v7,
+              v7,
               &GUID_c9be252c_e386_425e_b33c_ca422112f51f,
               &v24);
     }
     else
     {
-      v10 = v9((__int64)v7, &GUID_c9be252c_e386_425e_b33c_ca422112f51f, &v24);
+      v10 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))QueryInterface)(
+              v7,
+              &GUID_c9be252c_e386_425e_b33c_ca422112f51f,
+              &v24);
     }
     v11 = v10;
     if ( v10 >= 0 )
@@ -98,7 +101,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
               {
                 wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
                   (__int64 *)&v26,
-                  *((_QWORD *)this + 23));
+                  *((IUnknown **)this + 23));
                 v8 = v26;
               }
             }
@@ -108,7 +111,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
               v20 = (__int64 *)*((_QWORD *)this + 12);
               v21 = *v20;
               v28 = 0LL;
-              v22 = (*(__int64 (__fastcall **)(__int64 *, char *, __int64 *))(v21 + 88))(v20, (char *)&v29 + 4, &v28);
+              v22 = (*(__int64 (__fastcall **)(__int64 *, char *, IUnknown **))(v21 + 88))(v20, (char *)&v29 + 4, &v28);
               if ( v22 >= 0 )
               {
                 wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
@@ -124,7 +127,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
                   (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopmanager.cpp",
                   (const char *)(unsigned int)v22);
               }
-              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v28);
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v28);
             }
           }
           else
@@ -156,7 +159,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
         }
         if ( v7 )
         {
-          (*(void (__fastcall **)(struct IVirtualDesktop *))(*(_QWORD *)v7 + 16LL))(v7);
+          ((void (__fastcall *)(struct IUnknown *))v7->lpVtbl->Release)(v7);
         }
         return v11;
       }

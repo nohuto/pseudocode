@@ -77,7 +77,7 @@ __int64 __fastcall PspSyscallProviderOptIn(__int64 a1, __int64 a2)
               }
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1080), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
-                ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1080));
+                ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1080));
               }
               KeAbPostRelease(a1 + 1080);
               KeLeaveCriticalRegionThread((__int64)CurrentThread);

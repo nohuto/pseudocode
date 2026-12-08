@@ -14,11 +14,11 @@ __int64 __fastcall CDispatchNotification__lambda_26d12d7c24b193715e7aced9afbeda6
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDispatchNotification>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDispatchNotification>(a1);
   *(_QWORD *)a1 = off_1806F7648;
   *(_QWORD *)(a1 + 16) = *(_QWORD *)a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 16));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 16));
   *(_DWORD *)(a1 + 24) = *(_DWORD *)(a2 + 8);
   *(_QWORD *)(a1 + 32) = *(_QWORD *)(a2 + 16);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 32));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 32));
   *(_QWORD *)(a1 + 40) = *(_QWORD *)(a2 + 24);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 40));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 40));
   return a1;
 }

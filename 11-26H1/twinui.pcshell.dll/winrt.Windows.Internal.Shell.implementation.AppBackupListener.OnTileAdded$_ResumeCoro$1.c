@@ -65,10 +65,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       case 4:
         winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
           (__int64 **)a1 + 27,
-          (_QWORD *)a1 + 5);
+          (struct IUnknown *)a1 + 5);
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                           (__int64 **)a1 + 5,
-                          (_QWORD *)a1 + 6);
+                          (struct IUnknown *)a1 + 6);
         v7 = (winrt::hstring *)winrt::impl::consume_Windows_Foundation_IStringable<winrt::WindowsUdk::UI::StartScreen::TileId>::ToString(
                                  (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))InstanceAsync,
                                  (_QWORD *)a1 + 7);
@@ -90,12 +90,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         v12 = winrt::hstring::hstring((winrt::hstring *)(a1 + 72), L"Add");
         v13 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                 (__int64 **)a1 + 5,
-                (_QWORD *)a1 + 11);
+                (struct IUnknown *)a1 + 11);
         winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppLevelTileAsync(v11, v13, v12);
         strong = winrt::implements<CopilotHotkeyManager,winrt::immersive_shell_component,IImmersiveWindowMessageNotification,IApplicationViewChangeListener>::get_strong(
                    v11,
                    (__int64 *)a1 + 15);
-        *((_QWORD *)a1 + 13) = &winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileChanged;
+        *((_QWORD *)a1 + 13) = winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileChanged;
         *((_DWORD *)a1 + 28) = 0;
         *((_OWORD *)a1 + 11) = *(_OWORD *)(a1 + 104);
         winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::StartScreen::Tile,winrt::WindowsUdk::UI::StartScreen::TileChangedEventArgs>::TypedEventHandler<winrt::WindowsUdk::UI::StartScreen::Tile,winrt::WindowsUdk::UI::StartScreen::TileChangedEventArgs>(

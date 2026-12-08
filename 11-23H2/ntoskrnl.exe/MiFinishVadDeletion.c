@@ -31,14 +31,12 @@ void __fastcall MiFinishVadDeletion(_DWORD *P, __int64 a2, unsigned __int64 a3, 
   int v13; // ecx
   __int64 v14; // rsi
   unsigned int v15; // ecx
-  volatile signed __int64 *v16; // r15
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  bool v19; // zf
+  _EX_RUNDOWN_REF *v16; // r15
+  bool v17; // zf
   unsigned __int64 VadWakeList; // rax
-  int v21; // ecx
-  int v22; // r15d
-  _QWORD *v23; // rbx
+  int v19; // ecx
+  int v20; // r15d
+  _QWORD *v21; // rbx
 
   CurrentThread = KeGetCurrentThread();
   v5 = 0LL;
@@ -88,16 +86,16 @@ void __fastcall MiFinishVadDeletion(_DWORD *P, __int64 a2, unsigned __int64 a3, 
     MiRemoveVadCharges((__int64)P, Process);
   }
   LOBYTE(CurrentThread[1].Queue) &= ~1u;
-  v16 = (volatile signed __int64 *)(Process + 1224);
+  v16 = (_EX_RUNDOWN_REF *)(Process + 1224);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(Process + 1224), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v16);
   }
   KeAbPostRelease((ULONG_PTR)v16);
-  v19 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v19 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v17 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v17 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v18, v17);
+    KiCheckForKernelApcDelivery();
   }
   if ( v11 )
   {
@@ -108,8 +106,8 @@ void __fastcall MiFinishVadDeletion(_DWORD *P, __int64 a2, unsigned __int64 a3, 
     {
       --CurrentThread->KernelApcDisable;
     }
-    v21 = P[12];
-    if ( (v21 & 0x200000) == 0 && (v21 & 0x70) == 0x20 && (v21 & 0x1800000) != 0 )
+    v19 = P[12];
+    if ( (v19 & 0x200000) == 0 && (v19 & 0x70) == 0x20 && (v19 & 0x1800000) != 0 )
     {
       MiDeleteVadHotPatchState((__int64)P);
     }
@@ -117,14 +115,14 @@ void __fastcall MiFinishVadDeletion(_DWORD *P, __int64 a2, unsigned __int64 a3, 
   if ( (unsigned int)Feature_2563479867__private_IsEnabledNoReporting() )
   {
     MiUnlockVad((__int64)KeGetCurrentThread(), (__int64)P);
-    v22 = MiDereferenceVad((__int64)P);
+    v20 = MiDereferenceVad((__int64)P);
   }
   else
   {
-    v22 = MiDereferenceVad((__int64)P);
+    v20 = MiDereferenceVad((__int64)P);
     MiUnlockVad((__int64)KeGetCurrentThread(), (__int64)P);
   }
-  if ( v22 )
+  if ( v20 )
   {
     ExFreePoolWithTag(P, 0);
   }
@@ -132,11 +130,11 @@ void __fastcall MiFinishVadDeletion(_DWORD *P, __int64 a2, unsigned __int64 a3, 
   {
     do
     {
-      v23 = (_QWORD *)*v5;
+      v21 = (_QWORD *)*v5;
       KeSignalGate((__int64)(v5 + 1), 1);
-      v5 = v23;
+      v5 = v21;
     }
-    while ( v23 );
+    while ( v21 );
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
   }
   if ( v11 )

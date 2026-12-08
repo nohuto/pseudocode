@@ -155,7 +155,7 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
   __int64 Lock; // rcx
   char v16; // al
   struct _KPRCB *CurrentPrcb; // rdi
-  __int64 v18; // r9
+  unsigned __int64 v18; // r9
   int v19; // eax
   struct _LIST_ENTRY *Flink; // r8
   __int64 v21; // rax
@@ -193,9 +193,9 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
     {
       SelfmapLockHandle = &KeGetCurrentPrcb()->SelfmapLockHandle[2];
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
-      KiReleaseQueuedSpinLockInstrumented((__int64 *)SelfmapLockHandle, retaddr);
+      KiReleaseQueuedSpinLockInstrumented(SelfmapLockHandle, retaddr);
       return;
     }
     _m_prefetchw(SelfmapLockHandle);
@@ -209,7 +209,7 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
       {
         return;
       }
-      Next = KxWaitForLockChainValid((__int64 *)SelfmapLockHandle);
+      Next = KxWaitForLockChainValid(SelfmapLockHandle);
     }
     SelfmapLockHandle->LockQueue.Next = 0LL;
     Lock = (__int64)SelfmapLockHandle->LockQueue.Lock;

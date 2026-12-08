@@ -18,7 +18,7 @@ char __fastcall MmDisableModifiedWriteOfSection(_QWORD *a1)
 
   v1 = 1;
   v6 = 0;
-  v2 = MiLockSectionControlArea(a1, 1, &v6);
+  v2 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a1, 1, &v6);
   v3 = v2;
   if ( v2 )
   {

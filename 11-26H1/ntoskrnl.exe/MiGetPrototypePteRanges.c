@@ -92,7 +92,7 @@ __int64 __fastcall MiGetPrototypePteRanges(unsigned __int64 a1, __int64 a2)
           LODWORD(v12) = 512 - v14;
           v25 = (unsigned int)(512 - v14);
         }
-        RtlSetBitsEx(a2, (unsigned int)v14, (unsigned int)v12);
+        RtlSetBitsEx((_RTL_BITMAP_EX *)a2, (unsigned int)v14, (unsigned int)v12);
         if ( v15 )
         {
           v16 = (_QWORD *)*v9;
@@ -165,7 +165,7 @@ LABEL_23:
           v21 = (unsigned int)(512 - v22);
           v25 = v21;
         }
-        RtlSetBitsEx(a2, (unsigned int)((__int64)(v20 - a1) >> 3), (unsigned int)v21);
+        RtlSetBitsEx((_RTL_BITMAP_EX *)a2, (unsigned int)((__int64)(v20 - a1) >> 3), (unsigned int)v21);
         if ( v22 + v21 == 512 )
         {
           break;

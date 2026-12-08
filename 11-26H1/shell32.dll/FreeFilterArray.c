@@ -20,7 +20,7 @@ void __fastcall FreeFilterArray(struct IFilterCondition **a1, unsigned int a2)
   {
     for ( i = 0LL; (unsigned int)i < a2; i = (unsigned int)(i + 1) )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)&a1[i]);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&a1[i]);
     }
     CoTaskMemFree(a1);
   }

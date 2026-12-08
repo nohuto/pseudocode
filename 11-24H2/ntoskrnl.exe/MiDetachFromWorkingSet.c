@@ -96,8 +96,8 @@ void __fastcall MiDetachFromWorkingSet(__int64 a1)
       {
         break;
       }
-      KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
-      KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, v24);
+      KiReleaseThreadLockLowerIrql(CurrentThread, 0);
+      KiAcquireThreadLockRaiseToDpc(CurrentThread, v24);
     }
     if ( !CurrentThread->ApcStateIndex
       || (CurrentThread->ApcState.InProgressFlags & 1) != 0

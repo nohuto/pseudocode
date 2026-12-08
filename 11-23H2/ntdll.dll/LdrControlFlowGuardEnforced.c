@@ -29,5 +29,5 @@
 
 ULONG LdrControlFlowGuardEnforced(void)
 {
-  return qword_18019C3C8 && (dword_18019C3AC & 1) == 0;
+  return unk_18019C3C8 && (unk_18019C3AC & 1) == 0;
 }

@@ -25,7 +25,7 @@ LONG __fastcall MiFinishPlaceholderVadReplacement(unsigned int *P, __int64 a2, i
   if ( a3 )
   {
     MiLockVadShared((__int64)CurrentThread, (__int64)P);
-    if ( !(unsigned int)MiVadDeleted((__int64)P) && (WORD2(PerfGlobalGroupMask) & 0x8000) != 0 )
+    if ( !(unsigned int)MiVadDeleted((__int64)P) && (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 )
     {
       ProcessPartition = (__int16 *)MiGetProcessPartition(Process);
       PerfInfoLogVirtualAlloc(
@@ -43,7 +43,7 @@ LONG __fastcall MiFinishPlaceholderVadReplacement(unsigned int *P, __int64 a2, i
   else
   {
     MiSetVadDeleted((__int64)P);
-    MiDeleteVad(P);
+    MiDeleteVad(P, 0LL, 0);
   }
   return MiDecrementVadsBeingDeleted(a2);
 }

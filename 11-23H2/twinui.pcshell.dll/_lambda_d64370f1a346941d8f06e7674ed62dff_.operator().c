@@ -20,7 +20,7 @@ bool __fastcall lambda_d64370f1a346941d8f06e7674ed62dff_::operator()(wil::detail
   ULONG v4; // [rsp+20h] [rbp-60h]
   bool v5; // [rsp+30h] [rbp-50h] BYREF
   int v6; // [rsp+34h] [rbp-4Ch] BYREF
-  __int64 v7; // [rsp+38h] [rbp-48h] BYREF
+  RTL_SRWLOCK v7; // [rsp+38h] [rbp-48h] BYREF
   __int64 v8; // [rsp+40h] [rbp-40h] BYREF
   _EVENT_DATA_DESCRIPTOR v9; // [rsp+48h] [rbp-38h] BYREF
   bool *v10; // [rsp+68h] [rbp-18h]
@@ -31,13 +31,13 @@ bool __fastcall lambda_d64370f1a346941d8f06e7674ed62dff_::operator()(wil::detail
   v6 = 0;
   if ( *(_BYTE *)(*(_QWORD *)a1 + 344LL) )
   {
-    v7 = 0LL;
+    v7.Ptr = 0LL;
     v8 = **((_QWORD **)a1 + 1);
     winrt::com_ptr<IRudeWindowManager>::capture<long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IImmersiveMonitor *,_GUID const &>(
-      &v7,
+      (__int64 *)&v7,
       (__int64 (__fastcall *)(_QWORD, GUID *, GUID *, __int64 *))IUnknown_QueryService,
       &v8);
-    v1 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v7 + 40LL))(v7, &v6);
+    v1 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v7.Ptr + 40LL))(v7.Ptr, &v6);
     a1 = retaddr;
     if ( v1 < 0 )
     {
@@ -48,7 +48,7 @@ bool __fastcall lambda_d64370f1a346941d8f06e7674ed62dff_::operator()(wil::detail
         (const char *)(unsigned int)v1,
         v4);
     }
-    if ( v7 )
+    if ( v7.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v7);
     }

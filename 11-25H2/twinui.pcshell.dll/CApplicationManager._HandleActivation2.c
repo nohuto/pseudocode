@@ -520,7 +520,7 @@ LABEL_102:
           if ( (_DWORD)pAptType )
           {
             v63 = (struct IUnknown *)v93[i];
-            if ( (__int64 (__fastcall *)(CEnumerableObjectCollection *, struct IUnknown *))punk->lpVtbl[1].Release == CEnumerableObjectCollection::AddObject )
+            if ( (__int64 (__fastcall *)(CEnumerableObjectCollection *__hidden, struct IUnknown *))punk->lpVtbl[1].Release == CEnumerableObjectCollection::AddObject )
             {
               CEnumerableObjectCollection::AddObject((CEnumerableObjectCollection *)punk, v63);
             }
@@ -599,7 +599,7 @@ LABEL_43:
     punk = 0LL;
     LODWORD(pAptType) = 2;
     v72 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*(_QWORD *)(a1 + 48) + 32LL);
-    v73 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+    v73 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
     v74 = (RTL_SRWLOCK *)(a1 + 48);
     if ( v72 == CWRLObjectWithGITSite::GetSite )
     {

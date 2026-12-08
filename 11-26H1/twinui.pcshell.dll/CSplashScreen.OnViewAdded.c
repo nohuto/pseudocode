@@ -61,7 +61,7 @@ void __fastcall CSplashScreen::OnViewAdded(CSplashScreen *this, struct ITaskWind
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x39,
-      (unsigned int)"pcshell\\twinui\\appmanager\\lib\\splashscreen.cpp",
+      (__int64)"pcshell\\twinui\\appmanager\\lib\\splashscreen.cpp",
       v5);
   }
 }

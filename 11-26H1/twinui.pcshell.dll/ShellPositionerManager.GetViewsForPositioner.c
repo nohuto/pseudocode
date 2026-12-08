@@ -100,7 +100,7 @@ LABEL_29:
     v29 = 0LL;
     v19 = v33;
     v20 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v33 + 32LL);
-    v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v29);
+    v21 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v29);
     if ( v20(v19, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v21) >= 0
       && (!a3 || ApplicationViewHelpers::IsViewOnMonitor(v29, a3, v22)) )
     {

@@ -66,14 +66,14 @@ __int64 __fastcall CPickerController::EnterModalLoopAndGetResults(
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 160);
     *((_QWORD *)this + 21) = -1LL;
     *((_QWORD *)this + 22) = -1LL;
-    _AllocString<CTCoAllocPolicy>(v13, v12, a4[3], (_QWORD *)this + 20);
+    _AllocString<CTCoAllocPolicy>(v13, v12, a4[3], (HSTRING_HEADER *)((char *)this + 160));
   }
   if ( a4[4] )
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 680);
     *((_QWORD *)this + 86) = -1LL;
     *((_QWORD *)this + 87) = -1LL;
-    _AllocString<CTCoAllocPolicy>(v15, v14, a4[4], (_QWORD *)this + 85);
+    _AllocString<CTCoAllocPolicy>(v15, v14, a4[4], (HSTRING_HEADER *)((char *)this + 680));
   }
   v16 = (char *)this - 16;
   Results = CPickerController::_Initialize((CPickerController *)((char *)this - 16), a4);

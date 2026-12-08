@@ -21,7 +21,7 @@ __int64 __fastcall CAppLayoutOperation::_AddOperationItem(
         struct IAppLayoutItem *a3,
         struct IAppLayoutItem *a4)
 {
-  int v4; // esi
+  ULONG v4; // esi
   int v9; // r13d
   int v10; // r12d
   __int64 v11; // rcx
@@ -30,71 +30,70 @@ __int64 __fastcall CAppLayoutOperation::_AddOperationItem(
   __int64 v14; // rcx
   __int64 v15; // rbx
   int v16; // esi
-  __int64 v17; // rbx
+  ULONGLONG v17; // rbx
   void *v18; // r8
   __int64 v19; // rdx
-  __int64 *v20; // rdx
+  _EVENT_DATA_DESCRIPTOR *v20; // rdx
   struct IUnknown *v22; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v23; // [rsp+48h] [rbp-B8h] BYREF
+  ULONGLONG v23; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v24; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v25; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v26; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 *v27; // [rsp+68h] [rbp-98h] BYREF
-  __int128 *v28; // [rsp+70h] [rbp-90h] BYREF
-  struct IUnknown *v29; // [rsp+78h] [rbp-88h] BYREF
-  __int64 (__fastcall ***v30)(_QWORD, GUID *, __int64 *); // [rsp+80h] [rbp-80h] BYREF
+  _EVENT_DATA_DESCRIPTOR v25; // [rsp+58h] [rbp-A8h] BYREF
+  __int128 *v26; // [rsp+68h] [rbp-98h] BYREF
+  __int128 *v27; // [rsp+70h] [rbp-90h] BYREF
+  struct IUnknown *v28; // [rsp+78h] [rbp-88h] BYREF
+  __int64 (__fastcall ***v29)(_QWORD, GUID *, ULONGLONG *); // [rsp+80h] [rbp-80h] BYREF
   tagRECT rcDst; // [rsp+88h] [rbp-78h] BYREF
-  tagRECT v32; // [rsp+98h] [rbp-68h] BYREF
+  tagRECT v31; // [rsp+98h] [rbp-68h] BYREF
   RECT rcSrc; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v34; // [rsp+B8h] [rbp-48h]
-  __int64 v35; // [rsp+C8h] [rbp-38h]
-  __int128 v36; // [rsp+D0h] [rbp-30h] BYREF
-  _QWORD v37[3]; // [rsp+E0h] [rbp-20h]
-  __int128 v38; // [rsp+F8h] [rbp-8h] BYREF
-  _QWORD v39[3]; // [rsp+108h] [rbp+8h]
-  __int128 v40; // [rsp+120h] [rbp+20h] BYREF
-  __int128 v41; // [rsp+130h] [rbp+30h] BYREF
+  __int128 v33; // [rsp+B8h] [rbp-48h]
+  __int64 v34; // [rsp+C8h] [rbp-38h]
+  __int128 v35; // [rsp+D0h] [rbp-30h] BYREF
+  _QWORD v36[3]; // [rsp+E0h] [rbp-20h]
+  __int128 v37; // [rsp+F8h] [rbp-8h] BYREF
+  _QWORD v38[3]; // [rsp+108h] [rbp+8h]
+  __int128 v39; // [rsp+120h] [rbp+20h] BYREF
+  __int128 v40; // [rsp+130h] [rbp+30h] BYREF
 
   v4 = 0;
   v9 = 0;
   v10 = 0;
-  v39[0] = 0LL;
-  v38 = 0LL;
-  *(__m128i *)&v39[1] = _mm_load_si128((const __m128i *)&_xmm);
-  v36 = 0LL;
-  v37[0] = 0LL;
-  *(_OWORD *)&v37[1] = *(_OWORD *)&v39[1];
-  v40 = 0LL;
+  v38[0] = 0LL;
+  v37 = 0LL;
+  *(__m128i *)&v38[1] = _mm_load_si128((const __m128i *)&_xmm);
+  v35 = 0LL;
+  v36[0] = 0LL;
+  *(_OWORD *)&v36[1] = *(_OWORD *)&v38[1];
+  v39 = 0LL;
   rcDst = 0LL;
-  v41 = 0LL;
-  v32 = 0LL;
+  v40 = 0LL;
+  v31 = 0LL;
   if ( a3 )
   {
     v9 = 1;
-    (*(void (__fastcall **)(struct IAppLayoutItem *, __int128 *))(*(_QWORD *)a3 + 64LL))(a3, &v38);
-    (*(void (__fastcall **)(struct IAppLayoutItem *, _QWORD, __int128 *))(*(_QWORD *)a3 + 56LL))(a3, 0LL, &v40);
-    (*(void (__fastcall **)(struct IAppLayoutItem *, __int64, __int128 *))(*(_QWORD *)a3 + 56LL))(a3, 1LL, &v41);
+    (*(void (__fastcall **)(struct IAppLayoutItem *, __int128 *))(*(_QWORD *)a3 + 64LL))(a3, &v37);
+    (*(void (__fastcall **)(struct IAppLayoutItem *, _QWORD, __int128 *))(*(_QWORD *)a3 + 56LL))(a3, 0LL, &v39);
+    (*(void (__fastcall **)(struct IAppLayoutItem *, __int64, __int128 *))(*(_QWORD *)a3 + 56LL))(a3, 1LL, &v40);
   }
   if ( a4 )
   {
     v10 = 1;
-    (*(void (__fastcall **)(struct IAppLayoutItem *, __int128 *))(*(_QWORD *)a4 + 64LL))(a4, &v36);
+    (*(void (__fastcall **)(struct IAppLayoutItem *, __int128 *))(*(_QWORD *)a4 + 64LL))(a4, &v35);
     (*(void (__fastcall **)(struct IAppLayoutItem *, _QWORD, tagRECT *))(*(_QWORD *)a4 + 56LL))(a4, 0LL, &rcDst);
-    (*(void (__fastcall **)(struct IAppLayoutItem *, __int64, tagRECT *))(*(_QWORD *)a4 + 56LL))(a4, 1LL, &v32);
+    (*(void (__fastcall **)(struct IAppLayoutItem *, __int64, tagRECT *))(*(_QWORD *)a4 + 56LL))(a4, 1LL, &v31);
   }
   else
   {
     v11 = *((_QWORD *)this + 5);
-    v35 = 0LL;
-    rcSrc = 0LL;
     v34 = 0LL;
+    rcSrc = 0LL;
+    v33 = 0LL;
     (*(void (__fastcall **)(__int64, RECT *))(*(_QWORD *)v11 + 24LL))(v11, &rcSrc);
     CopyRect(&rcDst, &rcSrc);
-    CopyRect(&v32, &rcDst);
-    DWORD2(v36) = 3;
+    CopyRect(&v31, &rcDst);
+    DWORD2(v35) = 3;
   }
   v24 = 0LL;
-  v26 = 0LL;
+  *(_QWORD *)&v25.Size = 0LL;
   v22 = a2;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v22);
   v13 = CTSimpleFixedArray<Microsoft::WRL::ComPtr<IAppLayoutAnimationData>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IAppLayoutAnimationData>>>::FindEx<CAppLayoutAnimationDataFinderByView>(
@@ -103,40 +102,40 @@ __int64 __fastcall CAppLayoutOperation::_AddOperationItem(
           v12,
           (unsigned __int64 *)&v24);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25.Size);
   if ( v13 >= 0 )
   {
     v14 = *(_QWORD *)(*((_QWORD *)this + 11) + 8 * v24);
     v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v14 + 32LL))(v14);
   }
   v23 = 0LL;
-  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v23);
-  v29 = a2;
-  v27 = &v36;
-  LODWORD(v26) = v4;
-  v28 = &v38;
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v23);
+  v28 = a2;
+  v26 = &v35;
+  v25.Size = v4;
+  v27 = &v37;
   LODWORD(v24) = v10;
-  *(_QWORD *)&rcSrc.left = &v40;
+  *(_QWORD *)&rcSrc.left = &v39;
   LODWORD(v22) = v9;
-  *(_QWORD *)&rcSrc.right = &v41;
-  *(_QWORD *)&v34 = &rcDst;
-  *((_QWORD *)&v34 + 1) = &v32;
+  *(_QWORD *)&rcSrc.right = &v40;
+  *(_QWORD *)&v33 = &rcDst;
+  *((_QWORD *)&v33 + 1) = &v31;
   Microsoft::WRL::Details::Make<CAppLayoutOperationItem,IApplicationView * &,APPLICATION_VIEW_DATA * &,APPLICATION_VIEW_DATA * &,CAppLayoutOperationItem::CAppLayoutOperationItemConstructorRects &,int &,int &,enum APP_LAYOUT_ANIMATION_TYPE &>(
-    (__int64 *)&v30,
     (__int64 *)&v29,
     (__int64 *)&v28,
     (__int64 *)&v27,
+    (__int64 *)&v26,
     (__int64)&rcSrc,
     (int *)&v22,
     (int *)&v24,
-    (int *)&v26,
+    (int *)&v25.Size,
     (__int64)v22,
     0LL,
     v24);
-  v15 = (__int64)v30;
-  if ( v30 )
+  v15 = (__int64)v29;
+  if ( v29 )
   {
-    v16 = (**v30)(v30, &GUID_f1e97d9c_cb12_4e92_88d4_cfbda2f4f34e, &v23);
+    v16 = (**v29)(v29, &GUID_f1e97d9c_cb12_4e92_88d4_cfbda2f4f34e, &v23);
   }
   else
   {
@@ -149,7 +148,7 @@ __int64 __fastcall CAppLayoutOperation::_AddOperationItem(
   if ( v16 >= 0 )
   {
     v17 = v23;
-    v25 = v23;
+    v25.Ptr = v23;
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v25);
     v19 = *((_QWORD *)this + 16);
     v16 = 0;
@@ -160,19 +159,19 @@ __int64 __fastcall CAppLayoutOperation::_AddOperationItem(
                   v18),
           v16 >= 0) )
     {
-      v20 = (__int64 *)(*((_QWORD *)this + 15) + 8 * (*((_QWORD *)this + 16))++);
+      v20 = (_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 15) + 8 * (*((_QWORD *)this + 16))++);
       if ( v20 )
       {
-        *v20 = 0LL;
+        v20->Ptr = 0LL;
         if ( v20 != &v25 )
         {
-          *v20 = v17;
-          v25 = 0LL;
+          v20->Ptr = v17;
+          v25.Ptr = 0LL;
         }
       }
     }
-    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v25);
   }
-  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v23);
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v23);
   return (unsigned int)v16;
 }

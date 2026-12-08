@@ -35,7 +35,7 @@ __int64 __fastcall wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandle
 
   v13 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v14, (RTL_SRWLOCK *)Parameter + 1);
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v13, (volatile int *)Parameter);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v13, (RTL_SRWLOCK *)Parameter);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v14);
   if ( !v13 )
   {

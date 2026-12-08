@@ -8,25 +8,25 @@
  *     qsort
  */
 
-char __fastcall KiAddProcessorToCoreControlBlock(unsigned __int8 *a1, ULONG_PTR a2)
+char __fastcall KiAddProcessorToCoreControlBlock(unsigned __int8 *a1, struct _KPRCB *a2)
 {
-  __int64 v2; // rdi
+  _KCORE_CONTROL_BLOCK_SHADOW *v2; // rdi
   __int64 v4; // rax
   __int64 v5; // r8
   unsigned int v6; // eax
   unsigned int v7; // edx
 
-  *(_QWORD *)(a2 + 36440) = a1;
-  v2 = *((_QWORD *)a1 + 5);
-  *(_QWORD *)(a2 + 44728) = v2;
+  a2->CoreControlBlock = (_KCORE_CONTROL_BLOCK *)a1;
+  v2 = (_KCORE_CONTROL_BLOCK_SHADOW *)*((_QWORD *)a1 + 5);
+  a2->CoreControlBlockShadow = v2;
   v4 = *a1;
   if ( (unsigned __int8)v4 >= 4u )
   {
-    KeBugCheckEx(0x3Eu, a2, v4 + 1, 4uLL, 1uLL);
+    KeBugCheckEx(0x3Eu, (ULONG_PTR)a2, v4 + 1, 4uLL, 1uLL);
   }
   *(_QWORD *)&a1[8 * v4 + 8] = a2;
   qsort(a1 + 8, ++*a1, 8uLL, (int (__cdecl *)(const void *, const void *))HalpNodeCostSort);
-  ++*(_BYTE *)(v2 + 24);
+  ++v2->TotalProcessors;
   v5 = 0LL;
   LOBYTE(v6) = *a1;
   v7 = 0;
@@ -43,7 +43,7 @@ char __fastcall KiAddProcessorToCoreControlBlock(unsigned __int8 *a1, ULONG_PTR 
     {
       do
       {
-        *(_QWORD *)(v2 + 8 * v5 + 32) = *(unsigned int *)(*(_QWORD *)&a1[8 * v5 + 8] + 36LL);
+        v2->InterruptTargets[v5] = *(unsigned int *)(*(_QWORD *)&a1[8 * v5 + 8] + 36LL);
         v5 = (unsigned int)(v5 + 1);
         v6 = *a1;
       }

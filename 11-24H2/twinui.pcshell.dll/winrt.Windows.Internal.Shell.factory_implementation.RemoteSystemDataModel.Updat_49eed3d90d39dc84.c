@@ -93,7 +93,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   unsigned int v55; // [rsp+60h] [rbp-21h] BYREF
   __int128 v56; // [rsp+68h] [rbp-19h]
   unsigned int v57; // [rsp+78h] [rbp-9h] BYREF
-  _OWORD v58[5]; // [rsp+80h] [rbp-1h] BYREF
+  GUID v58[5]; // [rsp+80h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E0h] [rbp+5Fh]
   LPVOID ppv; // [rsp+E8h] [rbp+67h] BYREF
   struct winrt::Windows::UI::WindowId *v61; // [rsp+F0h] [rbp+6Fh]

@@ -11,7 +11,7 @@ __int64 __fastcall DxEngLockShareSem(__int64 a1)
   __int64 v1; // rbx
   __int64 v2; // rcx
 
-  v1 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v1 = *(_QWORD *)(SGDGetSessionState() + 24);
   v2 = *(_QWORD *)(v1 + 80);
   if ( v2 )
   {

@@ -113,7 +113,7 @@ __int64 __fastcall NtfsDefineStorageReserve(__int64 a1, _IRP *a2)
   v61 = 0;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   P = 0LL;
-  v5 = NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v62, &v70, &v69, &v68, 1);
+  v5 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v62, &v70, &v69, &v68, 1);
   v6 = v5;
   if ( (unsigned int)(v5 - 2) > 2 && v5 != 6 )
   {
@@ -128,7 +128,7 @@ __int64 __fastcall NtfsDefineStorageReserve(__int64 a1, _IRP *a2)
     }
     return 3221225485LL;
   }
-  if ( NtfsEffectiveMode((__int64)v2) && (!v68 || !_bittest16((const signed __int16 *)(v68 + 104), 9u)) )
+  if ( NtfsEffectiveMode(v2) && (!v68 || !_bittest16((const signed __int16 *)(v68 + 104), 9u)) )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x20) != 0 )

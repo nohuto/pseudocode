@@ -91,7 +91,7 @@ LABEL_16:
 LABEL_10:
     RtlAnsiStringToUnicodeString(&UnicodeString, &DestinationString, 0);
     LdrpLogDllState(0LL, &UnicodeString.Length, 5328);
-    v11 = ApiSetResolveToHost(ApiSetMap, &UnicodeString.Length, 0LL, (char *)&v19, (__int64)&String2);
+    v11 = ApiSetResolveToHost(ApiSetMap, &UnicodeString.Length, 0LL, (char *)&v19, &String2);
     v12 = v19;
     Descriptor = v11;
     if ( v11 >= 0 && (_BYTE)v19 )

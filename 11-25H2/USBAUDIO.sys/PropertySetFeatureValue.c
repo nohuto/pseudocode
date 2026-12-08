@@ -17,7 +17,7 @@ __int64 __fastcall PropertySetFeatureValue(PIRP Irp, __int64 a2, _LIST_ENTRY *a3
   _IO_STACK_LOCATION *CurrentStackLocation; // r13
   __int64 v10; // rdi
   char v11; // dl
-  __int64 Context; // rcx
+  struct _KSDEVICE *Context; // rcx
   unsigned int v14; // edx
   __int64 v15; // [rsp+20h] [rbp-58h]
   unsigned int v16; // [rsp+88h] [rbp+10h] BYREF
@@ -47,13 +47,13 @@ __int64 __fastcall PropertySetFeatureValue(PIRP Irp, __int64 a2, _LIST_ENTRY *a3
       0xBu,
       (GUID *)&WPP_b83ba1dee83736acd1729b525419a2d7_Traceguids);
   }
-  Context = (__int64)v7->Context;
-  if ( *(_DWORD *)(*(_QWORD *)(Context + 16) + 536LL) == 1 )
+  Context = (struct _KSDEVICE *)v7->Context;
+  if ( *((_DWORD *)Context->Context + 134) == 1 )
   {
     v14 = *(_DWORD *)(a2 + 32);
     if ( v14 < *(_DWORD *)(v10 + 92) )
     {
-      v8 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _LIST_ENTRY *, unsigned int, int, unsigned int *))(v10 + 136))(
+      v8 = (*(__int64 (__fastcall **)(struct _KSDEVICE *, __int64, _QWORD, _LIST_ENTRY *, unsigned int, int, unsigned int *))(v10 + 136))(
              Context,
              v10,
              CurrentStackLocation->Parameters.Read.Length,

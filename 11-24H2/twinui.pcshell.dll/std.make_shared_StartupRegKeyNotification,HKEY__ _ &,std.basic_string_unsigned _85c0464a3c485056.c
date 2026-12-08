@@ -27,9 +27,9 @@ _QWORD *__fastcall std::make_shared<StartupRegKeyNotification,HKEY__ * &,std::ws
   v14[2] = 1;
   v14[3] = 1;
   *(_QWORD *)v14 = &std::_Ref_count_obj2<StartupRegKeyNotification>::`vftable';
-  v9 = (void **)std::wstring::wstring((__int64)v12, a5);
+  v9 = (void **)std::wstring::wstring((__int64)v12, (_RTL_CRITICAL_SECTION *)a5);
   LODWORD(a4) = *a4;
-  v10 = (char *)std::wstring::wstring((__int64)v13, a3);
+  v10 = (char *)std::wstring::wstring((__int64)v13, (_RTL_CRITICAL_SECTION *)a3);
   StartupRegKeyNotification::StartupRegKeyNotification((__int64)(v14 + 4), *a2, v10, (int)a4, v9);
   *a1 = v14 + 4;
   a1[1] = v14;

@@ -46,7 +46,7 @@ __int64 __fastcall CFallbackWindow::GetPropertyValue(CFallbackWindow *this, int 
       v11[0] = 0LL;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)v11);
       VisibleApp = CFallbackWindow::_GetVisibleApp((CFallbackWindow *)((char *)this - 88), v11);
-      if ( LoadStringW(&_ImageBase, (VisibleApp >> 31) + 9103, Buffer, 260) )
+      if ( LoadStringW((HINSTANCE)&_ImageBase, (VisibleApp >> 31) + 9103, Buffer, 260) )
       {
         v8 = SysAllocString(Buffer);
         if ( v8 )

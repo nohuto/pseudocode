@@ -65,7 +65,7 @@ __int64 __fastcall AppCustomizedMenuMap::StoreAppToolsIdCollection(RTL_SRWLOCK *
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x674,
-                           (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                           (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                            v13);
   }
   return result;

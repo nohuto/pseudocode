@@ -43,7 +43,7 @@ void __fastcall COverlayContext::EndOverlayCandidateCollection(
         const struct COcclusionContext *a2,
         const struct CVisualTree *a3)
 {
-  struct CDesktopTree *v3; // r15
+  const struct CVisualTree *v3; // r15
   __int64 v5; // rdx
   __int64 v6; // r8
   const struct CMILMatrix *v7; // r13
@@ -96,7 +96,7 @@ void __fastcall COverlayContext::EndOverlayCandidateCollection(
   __int128 v54; // xmm0
   __int128 v55; // xmm1
   __int64 v56; // rcx
-  __int64 v57; // rcx
+  CDDisplayRenderTarget *v57; // rcx
   __int64 v58; // rdx
   CComposition *v59; // rcx
   COverlayContext *v60; // rcx
@@ -242,7 +242,7 @@ void __fastcall COverlayContext::EndOverlayCandidateCollection(
         {
           if ( *(_QWORD *)(v27 + 352) == 1LL )
           {
-            COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v27, (__int64)&v78, (__int64)v7);
+            COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v27, &v78, (__int64)v7);
             TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(
               (float *)this + 4832,
               (float *)&v78);
@@ -334,7 +334,7 @@ LABEL_67:
   }
   if ( *((float *)this + 4882) > *((float *)this + 4880)
     && *((float *)this + 4883) > *((float *)this + 4881)
-    && !CTreeDirty::IsEmpty((struct CDesktopTree *)((char *)v3 + 112)) )
+    && !CTreeDirty::IsEmpty((const struct CVisualTree *)((char *)v3 + 112)) )
   {
     v71 = 0LL;
     CMILMatrix::Transform2DBoundsHelper<0>((__int64)v7, v11, (float *)&v71);
@@ -367,9 +367,9 @@ LABEL_67:
   v15 = v12 + (unsigned int)(int)v13;
   if ( *((_BYTE *)this + 19560) != v15 > v14 )
   {
-    v57 = *(_QWORD *)this;
+    v57 = *(CDDisplayRenderTarget **)this;
     *((_BYTE *)this + 19560) = v15 > v14;
-    if ( (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v57 + 184LL))(v57) )
+    if ( (*(unsigned __int8 (__fastcall **)(CDDisplayRenderTarget *))(*(_QWORD *)v57 + 184LL))(v57) )
     {
       LOBYTE(v58) = !CComposition::IsPowerSaverEnabled(g_pComposition)
                  && (CComposition::GetCompositorClockBoost(v59) || v15 > v14);
@@ -421,7 +421,7 @@ LABEL_23:
     v79 = &v64;
     v80 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_OVERLAY_CANDIDATECOLLECTION_Stop,
       v19,
       2u,

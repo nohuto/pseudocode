@@ -27,7 +27,7 @@ HRESULT __fastcall CGraphicsDeviceManager::InitializeGraphicsDeviceType(
   int v10; // eax
   __int64 v11; // rdx
   __int64 v12; // r8
-  int v13; // ebx
+  HRESULT v13; // ebx
   __int64 v14; // rax
   __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64); // r9
   int v16; // eax

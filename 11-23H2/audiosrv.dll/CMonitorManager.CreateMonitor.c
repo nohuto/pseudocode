@@ -95,15 +95,11 @@ __int64 __fastcall CMonitorManager::CreateMonitor(__int64 a1, _WORD *a2, _WORD *
     }
     v21 = 0LL;
     *v10 = v14;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x55u,
-        (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
-        v14);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x55u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v14);
     }
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v21);
     wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(&v22);

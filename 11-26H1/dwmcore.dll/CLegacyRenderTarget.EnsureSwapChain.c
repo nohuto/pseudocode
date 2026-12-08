@@ -199,7 +199,7 @@ LABEL_33:
     }
     goto LABEL_29;
   }
-  if ( (*(int (__fastcall **)(__int64))(*(_QWORD *)(v7 + 24) + 24LL))(v7 + 24) < 0 )
+  if ( (*(int (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)(v7 + 24) + 24LL))(v7 + 24, a2, a3, a4) < 0 )
   {
     v6 = -2003304442;
     MilInstrumentationCheckHR_MaybeFailFast(20, &dword_180389F58, 4u, 0x88980006, 0x44Au, 0LL);

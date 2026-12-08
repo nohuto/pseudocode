@@ -18,14 +18,14 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IWindowWrapperInternal,wil::err_e
         __int64 *a3)
 {
   __int64 *v4; // rbx
-  __int64 v6; // rsi
-  __int64 v7; // rax
+  signed __int64 v6; // rsi
+  signed __int64 v7; // rax
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rdx
   __int64 size_of; // rax
   __int64 *v12; // r14
-  __int64 *v13; // r13
+  HSTRING_HEADER *v13; // r13
   __int64 *v14; // rsi
   __int64 *v15; // r8
   __int64 *v16; // rdx
@@ -58,8 +58,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IWindowWrapperInternal,wil::err_e
   }
   size_of = std::_Get_size_of_n<8>(v8);
   v12 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  v13 = &v12[v6];
-  v14 = v13 + 1;
+  v13 = (HSTRING_HEADER *)&v12[v6];
+  v14 = (__int64 *)&v13->Reserved.Reserved2[8];
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(v13, a3);
   v15 = a1[1];
   v16 = *a1;
@@ -102,5 +102,5 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IWindowWrapperInternal,wil::err_e
     (__int64)v12,
     v24,
     v8);
-  return v13;
+  return (__int64 *)v13;
 }

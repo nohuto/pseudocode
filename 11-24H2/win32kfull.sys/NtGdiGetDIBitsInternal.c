@@ -25,7 +25,7 @@ __int64 __fastcall NtGdiGetDIBitsInternal(
   volatile void *v8; // r14
   unsigned int v9; // esi
   unsigned int v10; // edi
-  _DWORD *v11; // rsi
+  struct tagBITMAPINFO *v11; // rsi
   __int64 inited; // rax
   unsigned int v13; // r8d
   unsigned int v14; // r14d
@@ -38,18 +38,18 @@ __int64 __fastcall NtGdiGetDIBitsInternal(
   char *v21; // rcx
   unsigned int v22; // r10d
   unsigned int v23; // r8d
-  __int16 v24; // dx
-  unsigned int v25; // r9d
-  int v26; // ecx
+  WORD biHeight_high; // dx
+  unsigned int biClrUsed; // r9d
+  DWORD biCompression; // ecx
   int v27; // eax
   unsigned int v28; // eax
   unsigned int v29; // r8d
-  unsigned int v30; // edx
+  unsigned int biHeight; // edx
   unsigned int v31; // ecx
   unsigned int v32; // edx
   bool v33; // zf
   int v34; // eax
-  unsigned int v35; // eax
+  unsigned int biWidth_high; // eax
   unsigned int v36; // ecx
   unsigned int v37; // eax
   unsigned int v38; // r8d
@@ -235,7 +235,7 @@ LABEL_41:
               v8 = v48;
               goto LABEL_11;
             }
-            v11 = (_DWORD *)Win32AllocPoolZInit(v10, 1886221383LL);
+            v11 = (struct tagBITMAPINFO *)Win32AllocPoolZInit(v10, 1886221383LL);
             if ( !v11 )
             {
 LABEL_80:
@@ -249,15 +249,15 @@ LABEL_80:
             }
             memmove(v11, Address, v10);
             v22 = v46;
-            *v11 = v46;
+            v11->bmiHeader.biSize = v46;
             v23 = a7;
             if ( v46 == 12 )
             {
               v46 = 12;
               v45 = 3;
-              v24 = *((_WORD *)v11 + 5);
-              v25 = 0;
-              v26 = 0;
+              biHeight_high = HIWORD(v11->bmiHeader.biHeight);
+              biClrUsed = 0;
+              biCompression = 0;
             }
             else
             {
@@ -266,44 +266,44 @@ LABEL_80:
                 goto LABEL_104;
               }
               v45 = 4;
-              v24 = *((_WORD *)v11 + 7);
-              v25 = v11[8];
-              v26 = v11[4];
+              biHeight_high = v11->bmiHeader.biBitCount;
+              biClrUsed = v11->bmiHeader.biClrUsed;
+              biCompression = v11->bmiHeader.biCompression;
             }
-            switch ( v26 )
+            switch ( biCompression )
             {
-              case 3:
+              case 3u:
                 if ( a7 == 1 )
                 {
                   v23 = 0;
                 }
-                if ( v24 != 32 && v24 != 16 )
+                if ( biHeight_high != 32 && biHeight_high != 16 )
                 {
                   goto LABEL_104;
                 }
-                v25 = 0;
+                biClrUsed = 0;
                 if ( v22 > 0x28 )
                 {
                   v14 = 0;
                 }
                 else
                 {
-                  v25 = 3;
+                  biClrUsed = 3;
                 }
                 goto LABEL_55;
-              case 0:
-                if ( v24 != 1 )
+              case 0u:
+                if ( biHeight_high != 1 )
                 {
-                  if ( v24 != 4 )
+                  if ( biHeight_high != 4 )
                   {
-                    if ( v24 != 8 )
+                    if ( biHeight_high != 8 )
                     {
                       if ( a7 == 1 )
                       {
                         v23 = 0;
                       }
                       v14 = 0;
-                      if ( v24 != 32 && v24 != 16 && v24 != 24 )
+                      if ( biHeight_high != 32 && biHeight_high != 16 && biHeight_high != 24 )
                       {
                         goto LABEL_104;
                       }
@@ -319,9 +319,9 @@ LABEL_106:
                 v27 = 2;
                 v14 = 2;
 LABEL_56:
-                if ( v25 && v25 <= v14 )
+                if ( biClrUsed && biClrUsed <= v14 )
                 {
-                  v14 = v25;
+                  v14 = biClrUsed;
                 }
                 if ( v23 != 1 )
                 {
@@ -345,7 +345,7 @@ LABEL_123:
                 }
                 if ( v22 >= 0x28 )
                 {
-                  v11[8] = 0;
+                  v11->bmiHeader.biClrUsed = 0;
                 }
                 v29 = v42;
                 if ( !v42 )
@@ -354,50 +354,50 @@ LABEL_123:
                 }
                 if ( v22 < 0x28 )
                 {
-                  v35 = *((unsigned __int16 *)v11 + 3);
+                  biWidth_high = HIWORD(v11->bmiHeader.biWidth);
                   v36 = a3;
-                  if ( v35 < a3 )
+                  if ( biWidth_high < a3 )
                   {
-                    v36 = *((unsigned __int16 *)v11 + 3);
+                    v36 = HIWORD(v11->bmiHeader.biWidth);
                   }
                   a3 = v36;
-                  v37 = v35 - v36;
+                  v37 = biWidth_high - v36;
                   v38 = v42;
                   if ( v37 < v42 )
                   {
                     v38 = v37;
                   }
                   v42 = v38;
-                  if ( !*((_WORD *)v11 + 2) || !*((_WORD *)v11 + 4) )
+                  if ( !LOWORD(v11->bmiHeader.biWidth) || !LOWORD(v11->bmiHeader.biHeight) )
                   {
                     goto LABEL_124;
                   }
-                  v33 = *((_WORD *)v11 + 5) == 0;
+                  v33 = HIWORD(v11->bmiHeader.biHeight) == 0;
                 }
                 else
                 {
-                  v30 = -v11[2];
-                  if ( (int)v11[2] >= 0 )
+                  biHeight = -v11->bmiHeader.biHeight;
+                  if ( v11->bmiHeader.biHeight >= 0 )
                   {
-                    v30 = v11[2];
+                    biHeight = v11->bmiHeader.biHeight;
                   }
                   v31 = a3;
-                  if ( v30 < a3 )
+                  if ( biHeight < a3 )
                   {
-                    v31 = v30;
+                    v31 = biHeight;
                   }
                   a3 = v31;
-                  v32 = v30 - v31;
+                  v32 = biHeight - v31;
                   if ( v32 < v42 )
                   {
                     v29 = v32;
                   }
                   v42 = v29;
-                  if ( !v11[1] || !*((_WORD *)v11 + 6) )
+                  if ( !v11->bmiHeader.biWidth || !v11->bmiHeader.biPlanes )
                   {
                     goto LABEL_124;
                   }
-                  v33 = *((_WORD *)v11 + 7) == 0;
+                  v33 = v11->bmiHeader.biBitCount == 0;
                 }
                 v34 = 0;
                 if ( !v33 )
@@ -409,18 +409,18 @@ LABEL_79:
 LABEL_124:
                 v34 = 1;
                 goto LABEL_79;
-              case 10:
-                if ( v24 == 1 )
+              case 0xAu:
+                if ( biHeight_high == 1 )
                 {
                   goto LABEL_106;
                 }
-                if ( v24 == 4 )
+                if ( biHeight_high == 4 )
                 {
                   goto LABEL_152;
                 }
-                if ( v24 != 8 )
+                if ( biHeight_high != 8 )
                 {
-                  if ( v24 == 32 )
+                  if ( biHeight_high == 32 )
                   {
 LABEL_121:
                     v14 = 0;
@@ -434,26 +434,26 @@ LABEL_104:
                 }
                 break;
               default:
-                if ( v26 != 1 )
+                if ( biCompression != 1 )
                 {
-                  if ( v26 == 2 || v26 == 12 )
+                  if ( biCompression == 2 || biCompression == 12 )
                   {
-                    if ( v24 == 4 )
+                    if ( biHeight_high == 4 )
                     {
                       goto LABEL_152;
                     }
                     goto LABEL_104;
                   }
-                  if ( v26 != 11 )
+                  if ( biCompression != 11 )
                   {
-                    if ( (unsigned int)(v26 - 4) <= 1 )
+                    if ( biCompression - 4 <= 1 )
                     {
                       goto LABEL_121;
                     }
                     goto LABEL_104;
                   }
                 }
-                if ( v24 != 8 )
+                if ( biHeight_high != 8 )
                 {
                   goto LABEL_104;
                 }
@@ -464,7 +464,7 @@ LABEL_104:
           }
 LABEL_102:
           v10 = 0;
-          v11 = v59;
+          v11 = (struct tagBITMAPINFO *)v59;
           goto LABEL_162;
         }
         goto LABEL_105;
@@ -505,13 +505,13 @@ LABEL_10:
   memmove(v59, Address, v10);
   v59[0] = v10;
 LABEL_11:
-  v11 = v59;
+  v11 = (struct tagBITMAPINFO *)v59;
 LABEL_12:
   if ( v10 && v8 && v11 )
   {
-    if ( *v11 < 0x28u || (unsigned int)(v11[4] - 1) > 1 || v11[5] )
+    if ( v11->bmiHeader.biSize < 0x28 || v11->bmiHeader.biCompression - 1 > 1 || v11->bmiHeader.biSizeImage )
     {
-      if ( a8 || (BitmapBitsSize = GreGetBitmapBitsSize((__int64)v11)) != 0 )
+      if ( a8 || (BitmapBitsSize = GreGetBitmapBitsSize(v11)) != 0 )
       {
         inited = umptr_w<unsigned char>::init_probe((__int64)v56, v8, BitmapBitsSize, 4u);
         v49 = *(_QWORD *)inited;
@@ -532,7 +532,7 @@ LABEL_162:
   else
   {
     OPTAPIDCOBJ::OPTAPIDCOBJ((OPTAPIDCOBJ *)v58, a1);
-    DIBits = GrepGetDIBits(v58, (__int64)v53, a3, v42, (__int64)&v49, v11, a7, BitmapBitsSize, v10);
+    DIBits = GrepGetDIBits(v58, (__int64)v53, a3, v42, (__int64)&v49, &v11->bmiHeader.biSize, a7, BitmapBitsSize, v10);
     if ( DIBits )
     {
       memmove(Address, v11, v10);
@@ -541,7 +541,7 @@ LABEL_162:
   }
   if ( v11 )
   {
-    if ( v11 != v59 )
+    if ( v11 != (struct tagBITMAPINFO *)v59 )
     {
       Win32FreePool(v11);
     }

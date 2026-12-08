@@ -20,7 +20,7 @@ __int64 __fastcall CallCheckForHiberbootRpc(BOOLEAN a1)
 {
   NTSTATUS v2; // eax
   DWORD v3; // edi
-  CUser *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   NTSTATUS v5; // eax
   DWORD LastError; // [rsp+20h] [rbp-18h]
   bool v8; // [rsp+48h] [rbp+10h] BYREF
@@ -31,15 +31,11 @@ __int64 __fastcall CallCheckForHiberbootRpc(BOOLEAN a1)
   v2 = MyRtlAdjustPrivilege(0x13u, 1, 0, &v8);
   if ( v2 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x64u,
-        (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
-        v2);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x64u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, v2);
     }
     goto LABEL_16;
   }
@@ -47,17 +43,17 @@ __int64 __fastcall CallCheckForHiberbootRpc(BOOLEAN a1)
   if ( v3 )
   {
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
       goto LABEL_16;
     }
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) == 0 || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_12;
     }
     LastError = GetLastError();
     WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x65u,
       (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
       v3,
@@ -65,24 +61,20 @@ __int64 __fastcall CallCheckForHiberbootRpc(BOOLEAN a1)
   }
   v4 = WPP_GLOBAL_Control;
 LABEL_12:
-  if ( v4 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v4 + 28) & 1) != 0 && *((_BYTE *)v4 + 25) >= 4u )
+  if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 1) != 0 && v4->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)v4 + 2), 0x66u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, pHiberboot);
+    WPP_SF_d(v4->Logger, 0x66u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, pHiberboot);
   }
 LABEL_16:
   if ( !v8 )
   {
     v5 = MyRtlAdjustPrivilege(0x13u, 0, 0, &v8);
     if ( v5 < 0
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x67u,
-        (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
-        v5);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x67u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, v5);
     }
   }
   return pHiberboot;

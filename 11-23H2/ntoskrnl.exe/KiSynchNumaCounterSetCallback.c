@@ -31,7 +31,7 @@ int __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
   __int64 v13; // [rsp+38h] [rbp-C8h] BYREF
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-C0h] BYREF
   struct _PCW_DATA v15; // [rsp+50h] [rbp-B0h] BYREF
-  __int128 v16; // [rsp+60h] [rbp-A0h] BYREF
+  _GROUP_AFFINITY v16; // [rsp+60h] [rbp-A0h] BYREF
   __int128 v17; // [rsp+70h] [rbp-90h] BYREF
   __int128 v18; // [rsp+80h] [rbp-80h] BYREF
   __int64 v19; // [rsp+90h] [rbp-70h]
@@ -77,9 +77,9 @@ int __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
       {
         do
         {
-          KiQuerySubNodeActiveAffinity(v13, (__int64)&v16, 0LL);
-          *((_QWORD *)&v18 + 1) = v16;
-          LOWORD(v19) = WORD4(v16);
+          KiQuerySubNodeActiveAffinity(v13, &v16, 0LL);
+          *((_QWORD *)&v18 + 1) = v16.Mask;
+          LOWORD(v19) = v16.Group;
           *(_QWORD *)&v18 = 0LL;
           while ( !(unsigned int)KeEnumerateNextProcessor(&Id, (unsigned __int16 **)&v18) )
           {

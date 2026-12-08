@@ -82,7 +82,7 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
     if ( !*((_QWORD *)this + 79) )
     {
       ThreadpoolTimer = CreateThreadpoolTimer(
-                          lambda_baf0757fb47c88eaf57d7d5fd1ed2908_::_lambda_invoker_cdecl_,
+                          (PTP_TIMER_CALLBACK)lambda_baf0757fb47c88eaf57d7d5fd1ed2908_::_lambda_invoker_cdecl_,
                           this,
                           0LL);
       wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
@@ -158,7 +158,7 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
     if ( (__int64 *)((char *)this + 712) != &v19 )
     {
       winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::revoke((__int64)this + 712);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 89, &v19);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 89, &v19);
       *((_QWORD *)this + 90) = v20;
       *((_QWORD *)this + 91) = v21;
     }

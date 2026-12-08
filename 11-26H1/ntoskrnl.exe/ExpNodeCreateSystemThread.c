@@ -28,6 +28,6 @@ __int64 __fastcall ExpNodeCreateSystemThread(
   v9 = *a1;
   Affinity = 0LL;
   KeQueryNodeActiveAffinity(v9, &Affinity, 0LL);
-  v13 = (unsigned __int16)KeSelectIdealProcessor((__int64)&Affinity, a8, 0LL, 0);
+  v13 = (unsigned __int16)KeSelectIdealProcessor(&Affinity, a8, 0LL, 0);
   return PsCreateSystemThreadEx(a9, 0x1FFFFF, 0LL, a4, 0LL, a6, a7, (__int128 *)&Affinity, &v13);
 }

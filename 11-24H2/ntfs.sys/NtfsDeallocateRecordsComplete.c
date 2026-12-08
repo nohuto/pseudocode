@@ -29,7 +29,7 @@ void __fastcall NtfsDeallocateRecordsComplete(__int64 a1)
       break;
     }
     v4 = v3 - 2;
-    NtfsAcquireExclusiveScbEx(a1, v3[2], 4LL);
+    NtfsAcquireExclusiveScbEx((_QWORD *)a1, v3[2], 4);
     v5 = *(v3 - 2);
     if ( *(_QWORD **)(*v4 + 8LL) != v4 )
     {

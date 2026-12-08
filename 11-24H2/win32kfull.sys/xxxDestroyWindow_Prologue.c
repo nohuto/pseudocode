@@ -58,7 +58,7 @@ __int64 __fastcall xxxDestroyWindow_Prologue(struct tagTHREADINFO **a1, struct t
 LABEL_10:
         if ( ((*((_BYTE *)a2 + 728) | *(_BYTE *)(**((_QWORD **)a2 + 64) + 16LL)) & 0x40) != 0 )
         {
-          LOBYTE(v8) = (unsigned int)xxxCallHook(4, (unsigned __int64)*a1, 0LL, 5) == 0;
+          LOBYTE(v8) = (unsigned int)xxxCallHook(4LL, (__int64)*a1, 0LL, 5) == 0;
           return v8;
         }
         return 1LL;

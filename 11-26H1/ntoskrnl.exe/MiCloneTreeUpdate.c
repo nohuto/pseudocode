@@ -14,7 +14,7 @@
 void __fastcall MiCloneTreeUpdate(__int64 *a1)
 {
   _QWORD *v1; // rbx
-  ULONG_PTR v3; // rbp
+  __int64 v3; // rbp
   __int64 *v4; // r14
   __int64 v5; // rdi
   KIRQL v6; // r12

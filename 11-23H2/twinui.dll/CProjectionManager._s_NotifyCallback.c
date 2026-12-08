@@ -23,7 +23,7 @@ void __fastcall CProjectionManager::_s_NotifyCallback(IUnknown *a1, unsigned int
   __int64 v7; // rcx
   __int64 v8; // [rsp+20h] [rbp-10h] BYREF
   unsigned int v9; // [rsp+28h] [rbp-8h]
-  int v10; // [rsp+50h] [rbp+20h] BYREF
+  _FILETIME v10; // [rsp+50h] [rbp+20h] BYREF
   __int64 v11; // [rsp+60h] [rbp+30h] BYREF
   IUnknown *v12; // [rsp+68h] [rbp+38h] BYREF
 
@@ -39,7 +39,7 @@ void __fastcall CProjectionManager::_s_NotifyCallback(IUnknown *a1, unsigned int
       a2);
   }
   v11 = 0LL;
-  v10 = 2;
+  v10.dwLowDateTime = 2;
   v12 = a1;
   v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
                      (__int64)&v11,

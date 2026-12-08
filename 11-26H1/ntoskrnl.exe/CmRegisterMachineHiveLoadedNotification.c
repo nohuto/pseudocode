@@ -147,7 +147,7 @@ __int64 __fastcall CmRegisterMachineHiveLoadedNotification(
         }
         if ( (v24 & 2) != 0 || (v26 = *v23, v26 != _InterlockedCompareExchange64(v23, v25, v24)) )
         {
-          ExfReleasePushLock(&CmpMachineHiveList[v12 + 18]);
+          ExfReleasePushLock((struct _LIST_ENTRY *)&CmpMachineHiveList[v12 + 18]);
         }
         KeAbPostRelease((ULONG_PTR)&CmpMachineHiveList[v12 + 18]);
       }
@@ -161,7 +161,7 @@ __int64 __fastcall CmRegisterMachineHiveLoadedNotification(
       }
       if ( (v28 & 2) != 0 || (v30 = *v27, v30 != _InterlockedCompareExchange64(v27, v29, v28)) )
       {
-        ExfReleasePushLock(&CmpMachineHiveList[v12 + 17]);
+        ExfReleasePushLock((struct _LIST_ENTRY *)&CmpMachineHiveList[v12 + 17]);
       }
       KeAbPostRelease((ULONG_PTR)&CmpMachineHiveList[v12 + 17]);
       result = 0LL;

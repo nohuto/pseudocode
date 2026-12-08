@@ -55,10 +55,10 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
   __int128 v27; // [rsp+38h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
   __int64 (__fastcall ***v29)(_QWORD, __int64 *, __int64 *); // [rsp+80h] [rbp+8h] BYREF
-  volatile signed __int32 *dwProcessId; // [rsp+88h] [rbp+10h] BYREF
+  struct IUnknown dwProcessId; // [rsp+88h] [rbp+10h] BYREF
   __int64 (__fastcall ***v31)(_QWORD, __int64 *, __int64 *); // [rsp+98h] [rbp+20h] BYREF
 
-  dwProcessId = a2;
+  dwProcessId.lpVtbl = (IUnknownVtbl *)a2;
   v5 = winrt::Windows::Internal::Shell::WindowsTracker::Current((__int64 *)&v24);
   v6 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
          a3,
@@ -96,7 +96,7 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
       v13);
     if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() == 1 )
     {
-      LODWORD(dwProcessId) = 0;
+      LODWORD(dwProcessId.lpVtbl) = 0;
       v15 = (HWND *)winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
                       a3,
                       &v29);
@@ -111,7 +111,7 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
         v17 = *winrt::Windows::Internal::Shell::ProcessTracker::Current(&v25);
         v26 = 0;
         v27 = 0LL;
-        v18 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v17 + 48LL))(v17, (unsigned int)dwProcessId);
+        v18 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v17 + 48LL))(v17, LODWORD(dwProcessId.lpVtbl));
         winrt::check_hresult((signed int *)&v29, v18, &v26);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
       }
@@ -127,7 +127,7 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
               (__int64 **)a3,
               &dwProcessId);
       v20(Release, v22, v21);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&dwProcessId);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&dwProcessId);
     }
     catch ( ... )
     {

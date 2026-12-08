@@ -31,7 +31,7 @@ __int64 __fastcall NtfsQueryStorageReserve(_LIST_ENTRY *a1, _IRP *a2)
   int i; // r8d
   unsigned int v21; // edx
   unsigned int j; // ecx
-  __int64 v23; // rdi
+  _LIST_ENTRY *v23; // rdi
   char v24; // [rsp+40h] [rbp-98h]
   unsigned int v25; // [rsp+44h] [rbp-94h]
   __int64 v27; // [rsp+50h] [rbp-88h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsQueryStorageReserve(_LIST_ENTRY *a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v6 = NtfsDecodeFileObject(
          (__int64)a1,
-         (__int64)CurrentStackLocation->FileObject,
+         CurrentStackLocation->FileObject,
          (__int64)&v27,
          &v35,
          (__int64)&v32,
@@ -260,13 +260,13 @@ LABEL_55:
   NtfsTelemetryStorageReserveFsctl((__int64)a2, v4);
   if ( NtfsStatusDebugFlags && v25 && v25 - 298 > 1 && v25 + 2147483643 > 1 )
   {
-    v23 = (__int64)a1;
+    v23 = a1;
     NtfsStatusTraceAndDebugInternal(a1, v25, 0x45050Eu);
   }
   else
   {
-    v23 = (__int64)a1;
+    v23 = a1;
   }
-  NtfsExtendedCompleteRequestInternal(v23, a2, v25, a2 != 0LL, (v25 & 0x80000000) == 0);
+  NtfsExtendedCompleteRequestInternal((__int64)v23, a2, v25, a2 != 0LL, (v25 & 0x80000000) == 0);
   return v25;
 }

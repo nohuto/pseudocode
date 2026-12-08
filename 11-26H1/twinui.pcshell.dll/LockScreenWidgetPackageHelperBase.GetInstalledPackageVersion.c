@@ -28,11 +28,11 @@ _QWORD *__fastcall LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion
   void (__fastcall ***v9)(_QWORD, __int64 *, __int64 *); // [rsp+30h] [rbp-50h] BYREF
   __int64 v10[4]; // [rsp+38h] [rbp-48h] BYREF
   _QWORD v11[5]; // [rsp+58h] [rbp-28h] BYREF
-  void (__fastcall ***v12)(_QWORD, __int64 *, __int64 *); // [rsp+A0h] [rbp+20h] BYREF
+  struct IUnknown v12; // [rsp+A0h] [rbp+20h] BYREF
   struct IUnknown v13; // [rsp+B0h] [rbp+30h] BYREF
   __int64 *v14; // [rsp+B8h] [rbp+38h] BYREF
 
-  v12 = a1;
+  v12.lpVtbl = (IUnknownVtbl *)a1;
   v5 = (__int64 **)winrt::Windows::Management::Deployment::PackageManager::PackageManager(&v13);
   v10[0] = *a3;
   v11[0] = 0LL;
@@ -40,7 +40,7 @@ _QWORD *__fastcall LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion
     v5,
     &v8,
     v11,
-    v10);
+    (HSTRING_HEADER *)v10);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
   winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
     &v8,
@@ -62,7 +62,7 @@ _QWORD *__fastcall LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion
         if ( v13.lpVtbl )
         {
           winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
-            (__int64 *)&v13,
+            &v13,
             a2);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);

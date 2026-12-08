@@ -63,7 +63,7 @@ __int64 __fastcall CmKeyBodyRemapToVirtualForEnum(__int64 *a1, char a2, int a3, 
   __int64 v26; // rax
   int v27; // edx
   int v28; // r15d
-  _DWORD *v29; // rdi
+  _GENERIC_MAPPING *v29; // rdi
   __int64 v30; // r9
   int v31; // eax
   int v32; // eax
@@ -280,7 +280,7 @@ LABEL_59:
     v27 = 4104;
   }
   v57 = *(_QWORD *)(*v43 + 56);
-  v29 = (_DWORD *)CmKeyObjectType + 19;
+  v29 = (_GENERIC_MAPPING *)((char *)CmKeyObjectType + 76);
   v55[0] = v27;
   if ( v13 )
   {
@@ -395,7 +395,7 @@ LABEL_23:
   while ( v20 != ActiveProcessors );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(LODWORD(Object_8[1]) - 48);
+    ObpPushStackInfo((LIST_ENTRY *)Object_8[1] - 3, 0, 1u, 0x75536553u);
   }
 LABEL_31:
   if ( Object )

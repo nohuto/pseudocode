@@ -15,14 +15,14 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<Microsoft::WRL::Details::Deleg
 {
   _DWORD *v4; // rax
   volatile int *v5; // rdx
-  _DWORD *v6; // rbx
+  __int64 v6; // rbx
   struct Microsoft::WRL::Details::ModuleBase *v7; // rcx
   void *v9; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v4 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
   v9 = v4;
-  v6 = v4;
+  v6 = (__int64)v4;
   if ( v4 )
   {
     v7 = Microsoft::WRL::Details::ModuleBase::module_;
@@ -33,8 +33,8 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<Microsoft::WRL::Details::Deleg
     {
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)v7 + 8LL))(v7);
     }
-    *((_OWORD *)v6 + 1) = *(_OWORD *)a2;
-    *((_QWORD *)v6 + 4) = *(_QWORD *)(a2 + 16);
+    *(_OWORD *)(v6 + 16) = *(_OWORD *)a2;
+    *(_QWORD *)(v6 + 32) = *(_QWORD *)(a2 + 16);
     *(_QWORD *)v6 = &Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>::*)(Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>,_lambda_0c5385a4bb7602fc96beb952af44fd6c_,-1,Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>::`vftable';
     if ( *a1 )
     {
@@ -43,7 +43,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<Microsoft::WRL::Details::Deleg
         v5);
     }
     v9 = 0LL;
-    *a1 = (__int64)v6;
+    *a1 = v6;
   }
   Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v9);
   return a1;

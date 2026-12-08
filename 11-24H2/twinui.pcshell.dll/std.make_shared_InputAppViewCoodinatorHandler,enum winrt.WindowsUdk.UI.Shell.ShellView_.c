@@ -15,7 +15,7 @@ _QWORD *__fastcall std::make_shared<InputAppViewCoodinatorHandler,enum winrt::Wi
         _DWORD *a2)
 {
   char *v4; // r14
-  __int64 *v5; // rax
+  struct IUnknown *v5; // rax
   _QWORD *v7; // [rsp+50h] [rbp+8h] BYREF
   __int64 v8; // [rsp+60h] [rbp+18h] BYREF
   char *v9; // [rsp+68h] [rbp+20h]
@@ -38,10 +38,10 @@ _QWORD *__fastcall std::make_shared<InputAppViewCoodinatorHandler,enum winrt::Wi
   *((_QWORD *)v4 + 9) = 0LL;
   v4[80] = 0;
   *((_QWORD *)v4 + 11) = 0LL;
-  v5 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                    (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
-                    (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 3, v5);
+  v5 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                            (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
+                            (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v4 + 3, v5);
   if ( v8 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v8);

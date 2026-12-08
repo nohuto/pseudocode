@@ -30,7 +30,7 @@ __int64 __fastcall CoreMessagingK::RegistrarClient::PrepareConnection(
   v16 = &CoreMessagingK::SendHost::s_Vtbl;
   v11 = *(unsigned __int64 *)a1;
   *(_QWORD *)&v12 = *((_QWORD *)a1 + 4);
-  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1, a2, a3);
+  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1);
   *(_DWORD *)(UserCoreMessagingSessionState + 32) = 27;
   *(_QWORD *)(UserCoreMessagingSessionState + 40) = 0LL;
   v13[0] = v11;

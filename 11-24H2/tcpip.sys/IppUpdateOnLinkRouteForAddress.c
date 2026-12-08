@@ -38,18 +38,18 @@ __int64 __fastcall IppUpdateOnLinkRouteForAddress(__int64 a1, __int64 a2, int a3
   {
     return 0LL;
   }
-  CopyPrefix((__int64)&v10, **(char ***)(a2 + 16), v6, *(unsigned __int16 *)(v4 + 6));
+  CopyPrefix((__int64)&v10, **(IN6_ADDR ***)(a2 + 16), v6, *(unsigned __int16 *)(v4 + 6));
   v8 = 0;
   result = IppUpdateUnicastRouteUnderLock(
              a3,
-             *(_QWORD *)(a2 + 8),
-             0,
-             (unsigned int)&v10,
+             *(_QWORD **)(a2 + 8),
+             0LL,
+             (__int64)&v10,
              *(_BYTE *)(a2 + 188),
              0LL,
              0,
              0,
-             (__int64)&si128,
+             (unsigned __int8 *)&si128,
              0LL,
              0LL);
   if ( (int)result >= 0 )

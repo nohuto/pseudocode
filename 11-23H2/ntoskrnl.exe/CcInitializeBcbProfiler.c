@@ -302,9 +302,9 @@ LABEL_65:
           Dpc[2].Header.WaitListHead.Flink = (struct _LIST_ENTRY *)0x140000000LL;
           v40 = (__ROR8__(v39, 3) ^ v39) * (unsigned __int128)0x7010008004002001uLL;
           v41 = (_BYTE *)RtlpConvertFunctionEntry(
-                           (__int64)&v11[3
-                                       * (((unsigned __int64)v40 ^ *((_QWORD *)&v40 + 1))
-                                        % (unsigned int)((v12 - (int)v11) / 12))],
+                           (PRUNTIME_FUNCTION)&v11[3
+                                                 * (((unsigned __int64)v40 ^ *((_QWORD *)&v40 + 1))
+                                                  % (unsigned int)((v12 - (int)v11) / 12))],
                            0x140000000uLL);
           v42 = (unsigned int *)RtlpLookupPrimaryFunctionEntry(
                                   v41,

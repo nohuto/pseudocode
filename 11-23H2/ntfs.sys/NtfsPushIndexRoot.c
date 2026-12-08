@@ -24,8 +24,7 @@ void __fastcall NtfsPushIndexRoot(__int64 a1, __int64 a2)
   {
     SetFlagInterlocked((unsigned int *)(a2 + 192), 0x80u);
     *(_DWORD *)(a1 + 16) |= 0x10u;
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 1312713LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 1312713LL);
   }
   memset(v5, 0, sizeof(v5));
   v5[12] = (__int64)&v5[14];

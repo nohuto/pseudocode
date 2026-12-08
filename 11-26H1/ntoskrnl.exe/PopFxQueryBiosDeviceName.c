@@ -7,7 +7,7 @@
  *     IoGetDevicePropertyData
  */
 
-NTSTATUS __fastcall PopFxQueryBiosDeviceName(__int64 a1, __int64 a2)
+NTSTATUS __fastcall PopFxQueryBiosDeviceName(__int64 a1, UNICODE_STRING *a2)
 {
   NTSTATUS result; // eax
   PVOID Data; // rdi
@@ -59,9 +59,9 @@ NTSTATUS __fastcall PopFxQueryBiosDeviceName(__int64 a1, __int64 a2)
              &Type);
   if ( result >= 0 )
   {
-    *(_WORD *)(a2 + 2) = v6;
-    *(_WORD *)a2 = v6 - 2;
-    *(_QWORD *)(a2 + 8) = Data;
+    a2->MaximumLength = v6;
+    a2->Length = v6 - 2;
+    a2->Buffer = (wchar_t *)Data;
   }
   return result;
 }

@@ -12,5 +12,5 @@
 void __fastcall _NDIS_PROTOCOL_BLOCK::~_NDIS_PROTOCOL_BLOCK(_NDIS_PROTOCOL_BLOCK *this)
 {
   wistd::unique_ptr<TriageData,KFreePoolNP<TriageData>>::reset((void **)&this->Triage.__ptr_.__value_, 0LL);
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)&this->Bind);
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(&this->Bind);
 }

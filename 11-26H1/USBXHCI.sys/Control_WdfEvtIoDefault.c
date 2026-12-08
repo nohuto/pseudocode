@@ -167,7 +167,7 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
   v14 = v7[3];
   v7[16] = 0LL;
   *((_DWORD *)v7 + 28) = 1;
-  v15 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(char)))(WdfFunctions_01033 + 3144))(
+  v15 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void (__fastcall *)(__int64)))(WdfFunctions_01033 + 3144))(
           WdfDriverGlobals,
           v14,
           Control_WdfEvtRequestCancel);

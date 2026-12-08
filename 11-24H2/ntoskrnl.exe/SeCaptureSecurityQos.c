@@ -7,9 +7,9 @@
  *     ExRaiseDatatypeMisalignment
  */
 
-__int64 __fastcall SeCaptureSecurityQos(__int64 a1, char a2, _BYTE *a3, __int64 a4)
+__int64 __fastcall SeCaptureSecurityQos(POBJECT_ATTRIBUTES a1, char a2, _BYTE *a3, __int64 a4)
 {
-  _DWORD *v4; // rax
+  _DWORD *SecurityQualityOfService; // rax
   __int64 result; // rax
   _DWORD *v6; // rax
 
@@ -18,33 +18,33 @@ __int64 __fastcall SeCaptureSecurityQos(__int64 a1, char a2, _BYTE *a3, __int64 
   {
     if ( a1 )
     {
-      if ( (a1 & 3) != 0 )
+      if ( ((unsigned __int8)a1 & 3) != 0 )
       {
         goto LABEL_4;
       }
-      v4 = *(_DWORD **)(a1 + 40);
-      if ( v4 )
+      SecurityQualityOfService = a1->SecurityQualityOfService;
+      if ( SecurityQualityOfService )
       {
-        if ( ((unsigned __int8)v4 & 3) != 0 )
+        if ( ((unsigned __int8)SecurityQualityOfService & 3) != 0 )
         {
 LABEL_4:
           ExRaiseDatatypeMisalignment();
         }
-        if ( *v4 != 12 )
+        if ( *SecurityQualityOfService != 12 )
         {
           return 3221225485LL;
         }
         *a3 = 1;
-        *(_QWORD *)a4 = *(_QWORD *)v4;
-        *(_DWORD *)(a4 + 8) = v4[2];
+        *(_QWORD *)a4 = *(_QWORD *)SecurityQualityOfService;
+        *(_DWORD *)(a4 + 8) = SecurityQualityOfService[2];
         *(_DWORD *)a4 = 12;
       }
     }
   }
-  else if ( a1 && *(_QWORD *)(a1 + 40) )
+  else if ( a1 && a1->SecurityQualityOfService )
   {
     *a3 = 1;
-    v6 = *(_DWORD **)(a1 + 40);
+    v6 = a1->SecurityQualityOfService;
     if ( *v6 != 12 )
     {
       return 3221225485LL;

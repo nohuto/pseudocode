@@ -19,7 +19,7 @@ char __fastcall NtfsRestartDeleteSimpleRoot(
         char a5)
 {
   __int64 v5; // rdi
-  __int64 v7; // rbx
+  unsigned __int64 v7; // rbx
   char v10; // bl
   __int64 v11; // rdx
   int v12; // r9d
@@ -59,8 +59,7 @@ char __fastcall NtfsRestartDeleteSimpleRoot(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x339B7u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, 0, 0, 211383LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000032, 0LL, 0LL, 211383LL);
     }
   }
   else

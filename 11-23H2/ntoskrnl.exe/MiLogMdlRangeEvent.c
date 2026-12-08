@@ -62,7 +62,7 @@ char __fastcall MiLogMdlRangeEvent(_QWORD *a1, unsigned __int16 a2, __int64 a3, 
         SchedulerAssist[5] &= v9;
         if ( v14 )
         {
-          LOBYTE(v9) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -92,7 +92,7 @@ char __fastcall MiLogMdlRangeEvent(_QWORD *a1, unsigned __int16 a2, __int64 a3, 
       v22 = 24;
       v20[2] = v7 - v17;
       v21 = v20;
-      LOBYTE(v9) = EtwTraceKernelEvent((unsigned int)&v21, 1, 536870913, a2, 289413892);
+      EtwTraceKernelEvent((__int64)&v21, 1u, 0x20000001u, a2, 289413892);
     }
     while ( a3 );
   }

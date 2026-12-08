@@ -35,20 +35,20 @@ __int64 VfMapTransfer(ULONG_PTR a1, ULONG_PTR a2, __int64 a3, ...)
   unsigned int v16; // eax
   int v17; // eax
   __int64 v18; // rbx
-  CHAR Response[8]; // [rsp+28h] [rbp-50h]
+  __int64 Response; // [rsp+28h] [rbp-50h]
   __int64 *v21; // [rsp+88h] [rbp+10h] BYREF
   __int64 v22; // [rsp+90h] [rbp+18h] BYREF
   unsigned __int64 v23; // [rsp+98h] [rbp+20h] BYREF
-  va_list va; // [rsp+98h] [rbp+20h]
-  unsigned int *v25; // [rsp+A0h] [rbp+28h]
-  __int64 v26; // [rsp+A8h] [rbp+30h]
+  __int64 v24; // [rsp+A0h] [rbp+28h]
+  __int64 v25; // [rsp+A8h] [rbp+30h]
   va_list va1; // [rsp+B0h] [rbp+38h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v23 = va_arg(va1, _QWORD);
-  v25 = va_arg(va1, unsigned int *);
-  v26 = va_arg(va1, _QWORD);
+  v24 = va_arg(va1, _QWORD);
+  v25 = va_arg(va1, _QWORD);
   v22 = a3;
   v21 = (__int64 *)a2;
   v3 = v23;
@@ -56,9 +56,9 @@ __int64 VfMapTransfer(ULONG_PTR a1, ULONG_PTR a2, __int64 a3, ...)
   v5 = (__int64 *)a2;
   RealDmaAdapter = ViGetRealDmaAdapter(a1);
   AdapterInformationInternal = ViGetAdapterInformationInternal(a1, 1);
-  v9 = v26;
+  v9 = v25;
   v10 = (__int64)AdapterInformationInternal;
-  v11 = v25;
+  v11 = (unsigned int *)v24;
   if ( AdapterInformationInternal )
   {
     VF_ASSERT_MAX_IRQL();
@@ -102,8 +102,8 @@ __int64 VfMapTransfer(ULONG_PTR a1, ULONG_PTR a2, __int64 a3, ...)
       }
     }
   }
-  Response[0] = v9;
-  v18 = guard_dispatch_icall_no_overrides(RealDmaAdapter, v5, v4, v3, v11, *(_QWORD *)Response);
+  LOBYTE(Response) = v9;
+  v18 = guard_dispatch_icall_no_overrides(RealDmaAdapter, v5, v4, v3, v11, Response);
   if ( v10 )
   {
     INCREASE_MAPPED_TRANSFER_BYTE_COUNT(v10, *v11, 0);

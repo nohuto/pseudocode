@@ -60,7 +60,7 @@ __int64 __fastcall zzzLockWindowUpdate2(struct tagWND *a1, int a2)
   __int64 v39; // rdx
   __int64 v40; // rcx
   char *i; // rbx
-  BOOL v42; // esi
+  _BOOL8 v42; // rsi
   __int64 v43; // rdx
   struct tagWND *DesktopWindow; // rbx
   __int64 v45; // rdx
@@ -125,11 +125,11 @@ LABEL_9:
         {
           v36 = *(_QWORD *)(W32GetUserSessionState(v40, v39) + 44280);
           SetRectRgnIndirect(v36, (__int64)(i + 24));
-          v42 = GreCombineRgn(v36, v36, *((_QWORD *)i + 5), 4LL) != 1;
+          v42 = (unsigned int)GreCombineRgn(v36, v36, *((_QWORD *)i + 5), 4LL) != 1;
         }
         else
         {
-          v42 = 0;
+          LODWORD(v42) = 0;
         }
         FreeSpb(i, v39);
         if ( !v42 )

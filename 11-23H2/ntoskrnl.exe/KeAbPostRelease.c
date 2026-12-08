@@ -1045,10 +1045,10 @@ signed __int32 __fastcall KeAbPostRelease(ULONG_PTR BugCheckParameter2)
   int v6; // ebx
   signed __int32 result; // eax
   struct _KPRCB *v8; // rcx
-  signed __int32 *v9; // r8
+  _DWORD *v9; // r8
   signed __int32 v10; // ett
   struct _KPRCB *v11; // rcx
-  signed __int32 *v12; // r8
+  _DWORD *v12; // r8
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v15; // eax
@@ -1091,7 +1091,7 @@ signed __int32 __fastcall KeAbPostRelease(ULONG_PTR BugCheckParameter2)
           while ( v16 != v15 );
           if ( (v15 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
@@ -1105,7 +1105,7 @@ signed __int32 __fastcall KeAbPostRelease(ULONG_PTR BugCheckParameter2)
       result = CurrentThread->AbEntrySummary | (1 << *(_BYTE *)(p_Process + 16));
       CurrentThread->AbEntrySummary = result;
       v8 = KeGetCurrentPrcb();
-      v9 = (signed __int32 *)v8->SchedulerAssist;
+      v9 = v8->SchedulerAssist;
       if ( v9 )
       {
         _m_prefetchw(v9);
@@ -1118,13 +1118,13 @@ signed __int32 __fastcall KeAbPostRelease(ULONG_PTR BugCheckParameter2)
         while ( v10 != result );
         if ( (result & 0x200000) != 0 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v8);
+          KiRemoveSystemWorkPriorityKick((__int64)v8);
         }
       }
       _enable();
       if ( v6 )
       {
-        return KiAbThreadRemoveBoostsSlow((ULONG_PTR)CurrentThread);
+        KiAbThreadRemoveBoostsSlow(CurrentThread, BugCheckParameter2, v6);
       }
       return result;
     }
@@ -1136,7 +1136,7 @@ signed __int32 __fastcall KeAbPostRelease(ULONG_PTR BugCheckParameter2)
     KeBugCheckEx(0x162u, (ULONG_PTR)CurrentThread, BugCheckParameter2, SessionId, 0LL);
   }
   v11 = KeGetCurrentPrcb();
-  v12 = (signed __int32 *)v11->SchedulerAssist;
+  v12 = v11->SchedulerAssist;
   if ( v12 )
   {
     _m_prefetchw(v12);
@@ -1149,7 +1149,7 @@ signed __int32 __fastcall KeAbPostRelease(ULONG_PTR BugCheckParameter2)
     while ( v17 != result );
     if ( (result & 0x200000) != 0 )
     {
-      result = KiRemoveSystemWorkPriorityKick(v11);
+      KiRemoveSystemWorkPriorityKick((__int64)v11);
     }
   }
   _enable();

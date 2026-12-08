@@ -8,7 +8,7 @@
  *     KxWaitForLockOwnerShip
  */
 
-char __fastcall KiLeaveCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 *a3, char a4)
+char __fastcall KiLeaveCooperativeIdleSearch(struct _KPRCB *a1, __int64 a2, __int64 *a3, char a4)
 {
   __int64 v4; // r10
   __int64 v5; // rbx
@@ -93,7 +93,7 @@ char __fastcall KiLeaveCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 *a3
     }
     return 0;
   }
-  v13 = *(_QWORD *)(a2 + 8LL * *(unsigned __int8 *)(a1 + 209) + 24);
+  v13 = *(_QWORD *)(a2 + 8LL * a1->GroupIndex + 24);
   if ( (v13 & 1) == 0 )
   {
     v14 = *(unsigned __int8 *)(a2 + 1060);
@@ -150,7 +150,7 @@ char __fastcall KiLeaveCooperativeIdleSearch(__int64 a1, __int64 a2, __int64 *a3
     }
   }
 LABEL_11:
-  if ( *(_QWORD *)(a2 + 8) == *(_QWORD *)(a1 + 200) )
+  if ( *(_QWORD *)(a2 + 8) == a1->GroupSetMember )
   {
     for ( k = 0; k < *(unsigned __int16 *)(a2 + 1058); *(_QWORD *)(a2 + 8 * v27 + 1072) = 0LL )
     {
@@ -159,8 +159,8 @@ LABEL_11:
       *(_QWORD *)(a2 + 8 * v27 + 1064) = 0LL;
     }
   }
-  *(_QWORD *)(a2 + 8LL * *(unsigned __int8 *)(a1 + 209) + 24) = 0LL;
-  *(_QWORD *)(a2 + 8) &= ~*(_QWORD *)(a1 + 200);
+  *(_QWORD *)(a2 + 8LL * a1->GroupIndex + 24) = 0LL;
+  *(_QWORD *)(a2 + 8) &= ~a1->GroupSetMember;
   if ( !*(_QWORD *)(a2 + 8) )
   {
     *(_QWORD *)(a2 + 16) = 128LL;

@@ -12,24 +12,24 @@
 
 __int64 __fastcall ACPIDeviceIrpWarmEjectRequest(
         _QWORD *a1,
-        __int64 a2,
+        _IRP *a2,
         void (__fastcall *a3)(__int64, __int64, __int64),
         char a4)
 {
-  __int64 v4; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   char v6; // r10
   const char *v7; // rcx
   const char *v11; // rdx
   __int64 v12; // rbp
   __int64 v13; // rax
   int v14; // eax
-  int v15; // esi
+  int Status; // esi
 
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v6 = 0;
   v7 = byte_1400753D8;
   v11 = byte_1400753D8;
-  v12 = (*(_DWORD *)(v4 + 8) >> 8) & 0xF;
+  v12 = (CurrentStackLocation->Parameters.Read.Length >> 8) & 0xF;
   if ( a1 )
   {
     v13 = a1[1];
@@ -59,21 +59,29 @@ __int64 __fastcall ACPIDeviceIrpWarmEjectRequest(
       0xAu,
       0x24u,
       (LPGUID)&WPP_2c64a3eb75823feba16c7995e2df05b8_Traceguids,
-      a2,
+      (char)a2,
       v14,
       v6,
       v7,
       v11);
   }
-  if ( *(_BYTE *)(a2 + 65) )
+  if ( a2->PendingReturned )
   {
-    *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
-  v15 = *(_DWORD *)(a2 + 48);
-  if ( v15 >= 0 )
+  Status = a2->IoStatus.Status;
+  if ( Status >= 0 )
   {
-    return ACPIDeviceInitializePowerRequest((__int64)a1, (POWER_STATE)v12, 0LL, a3, a2, 0, 3, a4 != 0 ? 0x80 : 0);
+    return ACPIDeviceInitializePowerRequest(
+             (__int64)a1,
+             (POWER_STATE)v12,
+             0LL,
+             a3,
+             (__int64)a2,
+             0,
+             3,
+             a4 != 0 ? 0x80 : 0);
   }
-  a3((__int64)a1, a2, (unsigned int)v15);
-  return (unsigned int)v15;
+  a3((__int64)a1, (__int64)a2, (unsigned int)Status);
+  return (unsigned int)Status;
 }

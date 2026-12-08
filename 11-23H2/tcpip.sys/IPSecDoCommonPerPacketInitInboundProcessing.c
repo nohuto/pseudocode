@@ -134,7 +134,7 @@ LABEL_8:
     {
       goto LABEL_34;
     }
-    v17 = IpSecSetSecurityContext(a1, v27);
+    v17 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, v27);
     if ( v17 )
     {
       goto LABEL_34;

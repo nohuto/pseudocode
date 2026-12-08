@@ -16,7 +16,7 @@ __int64 __fastcall CDevicesFlowExperienceManager::RuntimeClassInitialize(
         struct IServiceProvider *a2,
         const unsigned __int16 *a3)
 {
-  char *v3; // rsi
+  __int64 *v3; // rsi
   __int64 v7; // rdx
   int InstanceWithHost; // ebx
   __int64 v9; // rdx
@@ -24,7 +24,7 @@ __int64 __fastcall CDevicesFlowExperienceManager::RuntimeClassInitialize(
   int v12; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v3 = (char *)(pv + 8);
+  v3 = pv + 8;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(pv + 8);
   InstanceWithHost = CharmsBarStyleFlyoutExperienceManager_CreateInstanceWithHost((__int64)a2, v7, 0x812u, a3, v3);
   if ( InstanceWithHost < 0 )
@@ -38,7 +38,7 @@ LABEL_3:
       (const char *)(unsigned int)InstanceWithHost);
     return (unsigned int)InstanceWithHost;
   }
-  *(_QWORD *)(*(_QWORD *)v3 + 392LL) = (unsigned __int64)(pv + 7) & -(__int64)(pv != 0LL);
+  *(_QWORD *)(*v3 + 392) = (unsigned __int64)(pv + 7) & -(__int64)(pv != 0LL);
   QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(pv + 9);
   InstanceWithHost = ((__int64 (__fastcall *)(struct IServiceProvider *, SID *, GUID *, __int64 *))QueryService)(
@@ -51,10 +51,10 @@ LABEL_3:
     v9 = 121LL;
     goto LABEL_3;
   }
-  InstanceWithHost = (*(__int64 (__fastcall **)(__int64, unsigned __int64, char *))(*(_QWORD *)pv[9] + 24LL))(
+  InstanceWithHost = (*(__int64 (__fastcall **)(__int64, unsigned __int64, __int64 *))(*(_QWORD *)pv[9] + 24LL))(
                        pv[9],
                        (unsigned __int64)(pv + 2) & -(__int64)(pv != 0LL),
-                       (char *)pv + 80);
+                       pv + 10);
   if ( InstanceWithHost < 0 )
   {
     v9 = 122LL;
@@ -65,7 +65,7 @@ LABEL_3:
   *((_BYTE *)pv + 112) = v12 != 2;
   if ( v12 != 2 )
   {
-    pv[13] = (__int64)CreateThreadpoolTimer(CDevicesFlowExperienceManager::s_TimerCallback, pv, 0LL);
+    pv[13] = (__int64)CreateThreadpoolTimer((PTP_TIMER_CALLBACK)CDevicesFlowExperienceManager::s_TimerCallback, pv, 0LL);
   }
   return 0LL;
 }

@@ -114,7 +114,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CVisual,wil::err_returncode_polic
   {
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       v2,
-      *a2);
+      (struct ID3D11Texture2D *)*a2);
     result = a1[1];
     a1[1] = result + 1;
   }

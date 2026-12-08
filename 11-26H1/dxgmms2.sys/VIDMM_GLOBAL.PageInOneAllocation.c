@@ -51,7 +51,7 @@ __int64 __fastcall VIDMM_GLOBAL::PageInOneAllocation(
   int v26; // ecx
   char v27; // al
   unsigned int v28; // r8d
-  __int64 (__fastcall *v29)(_QWORD *, __int64, int (*)(struct VIDMM_PHYSICAL_ADAPTER *, struct VIDMM_PHYSICAL_ALLOC *, const struct VIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC *, void *), _LIST_ENTRY **, int, unsigned int, unsigned int); // rax
+  __int64 (__fastcall *v29)(_QWORD *, __int64, __int64 (__fastcall *)(struct VIDMM_PHYSICAL_ADAPTER *, struct VIDMM_PHYSICAL_ALLOC *, const struct VIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC *, void *), _LIST_ENTRY **, int, unsigned int, unsigned int); // rax
   CVirtualAddressAllocator *v30; // r14
   __int64 v32; // rcx
   __int64 v33; // r8
@@ -74,7 +74,7 @@ __int64 __fastcall VIDMM_GLOBAL::PageInOneAllocation(
   v37 = *v15;
   if ( g_IsInternalReleaseOrDbg )
   {
-    v17 = WdLogNewEntry5_WdTrace();
+    v17 = WdLogNewEntry5_WdTrace(a1);
     v16 = v37;
     v12 = a6;
     *(_QWORD *)(v17 + 24) = a2;
@@ -206,7 +206,7 @@ LABEL_38:
         }
         v28 = v25[20];
         v35 = (v28 + v25[28] - v25[26]) >> 12;
-        v29 = *(__int64 (__fastcall **)(_QWORD *, __int64, int (*)(struct VIDMM_PHYSICAL_ADAPTER *, struct VIDMM_PHYSICAL_ALLOC *, const struct VIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC *, void *), _LIST_ENTRY **, int, unsigned int, unsigned int))(*v14 + 104LL);
+        v29 = *(__int64 (__fastcall **)(_QWORD *, __int64, __int64 (__fastcall *)(struct VIDMM_PHYSICAL_ADAPTER *, struct VIDMM_PHYSICAL_ALLOC *, const struct VIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC *, void *), _LIST_ENTRY **, int, unsigned int, unsigned int))(*v14 + 104LL);
         *(_QWORD *)&v39 = i - 4;
         LODWORD(v18) = v29(v14, v37, CommitAllocationVirtualAddressCb, &VirtualAddressAllocator, 2, v28 >> 12, v35);
         if ( (int)v18 < 0 )

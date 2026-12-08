@@ -14,7 +14,7 @@
 
 bool __fastcall CcIsFatalWriteError(__int64 a1, NTSTATUS a2)
 {
-  char v5; // bl
+  bool v5; // bl
   ULONG_PTR v6; // rax
   int v7; // esi
 

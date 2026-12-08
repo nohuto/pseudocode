@@ -12,34 +12,32 @@
  *     VslpUnlockPagesForTransfer
  */
 
-__int64 __fastcall VslGetEtwDebugId(__int64 a1, __int64 a2, void **a3, unsigned int *a4)
+__int64 __fastcall VslGetEtwDebugId(_KPROCESS *a1, __int64 a2, void **a3, unsigned int *a4)
 {
   struct _MDL *v8; // rbx
   struct _MDL *i; // rdx
   int v10; // edi
   struct _MDL *Pool2; // rax
-  __int64 v12; // rcx
-  __int64 *v14[10]; // [rsp+30h] [rbp-99h] BYREF
-  _QWORD v15[14]; // [rsp+80h] [rbp-49h] BYREF
+  __int64 *v13[10]; // [rsp+30h] [rbp-99h] BYREF
+  _QWORD v14[14]; // [rsp+80h] [rbp-49h] BYREF
 
-  memset(v15, 0, 0x68uLL);
-  memset(v14, 0, 0x48uLL);
+  memset(v14, 0, 0x68uLL);
+  memset(v13, 0, 0x48uLL);
   v8 = (struct _MDL *)*a3;
   for ( i = (struct _MDL *)*a3; ; i = Pool2 )
   {
-    v10 = VslpLockPagesForTransfer((__int64)v14, i, *a4, 2, 0);
+    v10 = VslpLockPagesForTransfer((__int64)v13, i, *a4, 2, 0);
     if ( v10 < 0 )
     {
       break;
     }
-    v15[1] = *(_QWORD *)(a1 + 992);
-    v15[4] = v14[7];
-    LOBYTE(v12) = 2;
-    v15[3] = v14[0];
-    v15[2] = a2;
-    v10 = VslpEnterIumSecureMode(v12, 17LL, 0LL, v15);
-    VslpUnlockPagesForTransfer(v14);
-    *a4 = v15[5];
+    v14[1] = a1->SecureState.SecureHandle;
+    v14[4] = v13[7];
+    v14[3] = v13[0];
+    v14[2] = a2;
+    v10 = VslpEnterIumSecureMode(2u, 17, 0, (ULONGLONG)v14);
+    VslpUnlockPagesForTransfer(v13);
+    *a4 = v14[5];
     if ( v10 >= 0 )
     {
       *a3 = v8;

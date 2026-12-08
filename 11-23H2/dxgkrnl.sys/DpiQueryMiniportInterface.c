@@ -16,10 +16,16 @@
  *     DpiDxgkDdiQueryInterface
  */
 
-__int64 __fastcall DpiQueryMiniportInterface(__int64 a1, __int128 *a2, __int16 a3, __int16 a4, int a5, __int64 a6)
+__int64 __fastcall DpiQueryMiniportInterface(
+        struct _DEVICE_OBJECT *a1,
+        __int128 *a2,
+        __int16 a3,
+        __int16 a4,
+        int a5,
+        __int64 a6)
 {
   unsigned int v6; // ebx
-  __int64 v7; // rcx
+  _QWORD *DeviceExtension; // rcx
   int v8; // eax
   __int128 *v10; // [rsp+20h] [rbp-38h] BYREF
   __int16 v11; // [rsp+28h] [rbp-30h]
@@ -33,8 +39,8 @@ __int64 __fastcall DpiQueryMiniportInterface(__int64 a1, __int128 *a2, __int16 a
   v13 = 0;
   v6 = -1073741637;
   v17 = 0;
-  v7 = *(_QWORD *)(a1 + 64);
-  if ( *(_QWORD *)(*(_QWORD *)(v7 + 40) + 256LL) )
+  DeviceExtension = a1->DeviceExtension;
+  if ( *(_QWORD *)(DeviceExtension[5] + 256LL) )
   {
     v15 = 0LL;
     v11 = a3;
@@ -42,7 +48,7 @@ __int64 __fastcall DpiQueryMiniportInterface(__int64 a1, __int128 *a2, __int16 a
     v10 = a2;
     v12 = a4;
     v16 = -1;
-    v8 = DpiDxgkDdiQueryInterface(*(_QWORD *)(v7 + 40), *(_QWORD *)(v7 + 48), &v10);
+    v8 = DpiDxgkDdiQueryInterface(DeviceExtension[5], DeviceExtension[6], &v10);
     v6 = v8;
     if ( v8 < 0 )
     {

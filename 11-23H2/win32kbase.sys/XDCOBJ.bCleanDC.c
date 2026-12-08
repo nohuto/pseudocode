@@ -42,7 +42,7 @@ __int64 __fastcall XDCOBJ::bCleanDC(XDCOBJ *this, int a2)
   __int64 v9; // rsi
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rcx
-  __int64 v12; // rbx
+  struct HOBJ__ **v12; // rbx
   struct HPATH__ *v13; // rdx
   char *v14; // rdx
   __int128 *v15; // rcx
@@ -58,10 +58,10 @@ __int64 __fastcall XDCOBJ::bCleanDC(XDCOBJ *this, int a2)
   int v25; // ecx
   unsigned int v26; // eax
   __int64 v27; // rbx
-  _DWORD *v28; // rcx
+  struct HOBJ__ **v28; // rcx
   int v29; // edx
   __int64 v30; // rax
-  __int64 v31; // rcx
+  DC *v31; // rcx
   int v32; // eax
   struct HOBJ__ *v34; // rbx
   struct HOBJ__ *v35; // r14
@@ -92,7 +92,7 @@ __int64 __fastcall XDCOBJ::bCleanDC(XDCOBJ *this, int a2)
   {
     GreRestoreDC(*(struct HOBJ__ **)v7, 1);
   }
-  v9 = *(_QWORD *)(SGDGetSessionState(v7) + 24);
+  v9 = *(_QWORD *)(SGDGetSessionState() + 24);
   if ( *(_QWORD *)(*(_QWORD *)this + 88LL) != *(_QWORD *)(v9 + 6000) )
   {
     SelectPaletteWorker(this, *(struct HOBJ__ **)(v9 + 752), 1);
@@ -137,7 +137,7 @@ LABEL_42:
       goto LABEL_42;
     }
 LABEL_46:
-    XDCOBJ::vUnlockNoNullSet((XDCOBJ *)&v38);
+    XDCOBJ::vUnlockNoNullSet(&v38);
     *(_DWORD *)(*(_QWORD *)this + 36LL) &= ~0x1000u;
   }
   *(_WORD *)(*(_QWORD *)this + 2088LL) = -1;
@@ -153,7 +153,7 @@ LABEL_46:
     REGION::vDeleteREGION(v11);
     *(_QWORD *)(*(_QWORD *)this + 168LL) = 0LL;
   }
-  v12 = *(_QWORD *)this;
+  v12 = *(struct HOBJ__ ***)this;
   v13 = *(struct HPATH__ **)(*(_QWORD *)this + 200LL);
   if ( v13 )
   {
@@ -163,7 +163,7 @@ LABEL_46:
       HmgDecrementShareReferenceCountEx(v42, 0LL);
     }
     XEPATHOBJ::~XEPATHOBJ((XEPATHOBJ *)v41);
-    *(_QWORD *)(v12 + 200) = 0LL;
+    v12[25] = 0LL;
   }
   DEC_SHARE_REF_CNT_LAZY0(*(struct HOBJ__ ***)(*(_QWORD *)this + 136LL));
   DEC_SHARE_REF_CNT_LAZY0(*(struct HOBJ__ ***)(*(_QWORD *)this + 144LL));
@@ -246,29 +246,29 @@ LABEL_46:
     qword_1C028CC50(&v43, v27);
   }
   *(_QWORD *)(*(_QWORD *)this + 1760LL) = 0LL;
-  v28 = *(_DWORD **)this;
+  v28 = *(struct HOBJ__ ***)this;
   if ( (*(_DWORD *)(*(_QWORD *)this + 40LL) & 1) != 0 )
   {
-    v29 = v28[257];
-    v30 = 256LL;
+    v29 = *((_DWORD *)v28 + 257);
+    v30 = 128LL;
   }
   else
   {
-    v29 = v28[255];
-    v30 = 254LL;
+    v29 = *((_DWORD *)v28 + 255);
+    v30 = 127LL;
   }
-  v28[298] = v28[v30];
-  v28[299] = v29;
+  *((_DWORD *)v28 + 298) = v28[v30];
+  *((_DWORD *)v28 + 299) = v29;
   DC::vReleaseRao(*(DC **)this);
-  v31 = *(_QWORD *)this;
+  v31 = *(DC **)this;
   v32 = *(_DWORD *)(*(_QWORD *)this + 520LL);
   if ( (v32 & 1) != 0 && (v32 & 2) == 0 )
   {
-    *(_DWORD *)(v31 + 36) |= 0x10u;
-    *(_QWORD *)(v31 + 524) = 0LL;
-    *(_DWORD *)(v31 + 520) = v32 & 0xFFFFFFF8 | 4;
-    *(_QWORD *)(v31 + 532) = 0LL;
-    DC::vUpdateCachedDPIScaleValue((DC *)v31);
+    *((_DWORD *)v31 + 9) |= 0x10u;
+    *(_QWORD *)((char *)v31 + 524) = 0LL;
+    *((_DWORD *)v31 + 130) = v32 & 0xFFFFFFF8 | 4;
+    *(_QWORD *)((char *)v31 + 532) = 0LL;
+    DC::vUpdateCachedDPIScaleValue(v31);
   }
   if ( v43 )
   {

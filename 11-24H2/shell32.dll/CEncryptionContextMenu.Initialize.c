@@ -24,14 +24,14 @@ __int64 __fastcall CEncryptionContextMenu::Initialize(
   BOOL BoolValueFromHKCUHKLM; // edi
   NTSTATUS EdpEnforcementLevel2; // eax
   __int64 v10; // rbx
-  int (__fastcall *v11)(__int64, _QWORD, __int64 *); // rdi
+  int (__fastcall *v11)(__int64, _QWORD, struct IShellItemVtbl **); // rdi
   int KeyInfo; // eax
-  __int64 v13; // r8
+  struct IShellItemVtbl *lpVtbl; // r8
   bool IsFirstFileOnEncryptableVolume; // al
-  __int64 v16; // [rsp+20h] [rbp-30h] BYREF
+  struct IShellItem v16; // [rsp+20h] [rbp-30h] BYREF
   unsigned int v17; // [rsp+28h] [rbp-28h] BYREF
   __int64 v18; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v19; // [rsp+38h] [rbp-18h] BYREF
+  struct IShellItemVtbl *v19; // [rsp+38h] [rbp-18h] BYREF
 
   v6 = 1;
   v7 = SHRestricted(REST_NOENCRYPTION);
@@ -58,18 +58,21 @@ __int64 __fastcall CEncryptionContextMenu::Initialize(
     {
       v19 = 0LL;
       v10 = v18;
-      v11 = *(int (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v18 + 64LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+      v11 = *(int (__fastcall **)(__int64, _QWORD, struct IShellItemVtbl **))(*(_QWORD *)v18 + 64LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
       if ( v11(v10, 0LL, &v19) >= 0 )
       {
         v17 = 0;
-        if ( (*(int (__fastcall **)(__int64, __int64, unsigned int *))(*(_QWORD *)v19 + 48LL))(v19, 0x2000LL, &v17) >= 0
+        if ( (*((int (__fastcall **)(struct IShellItemVtbl *, __int64, unsigned int *))v19->QueryInterface + 6))(
+               v19,
+               0x2000LL,
+               &v17) >= 0
           && (v17 & 0x2000) != 0
-          && (v16 = v19,
+          && (v16.lpVtbl = v19,
               Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v16),
-              (int)CEncryptionContextMenu::_StoreItemPath((__int64)this - 8, &v16) >= 0) )
+              (int)CEncryptionContextMenu::_StoreItemPath((__int64)this - 8, (__int64 *)&v16) >= 0) )
         {
-          v16 = 0LL;
+          v16.lpVtbl = 0LL;
           KeyInfo = EfsClientGetKeyInfo((__int64)this + 96, 2LL, (__int64)&v16);
           v6 = KeyInfo;
           if ( KeyInfo > 0 )
@@ -78,15 +81,15 @@ __int64 __fastcall CEncryptionContextMenu::Initialize(
           }
           if ( v6 >= 0 )
           {
-            v13 = v16;
-            if ( (unsigned int)(**(_DWORD **)(v16 + 8) - 5) > 1 )
+            lpVtbl = v16.lpVtbl;
+            if ( (unsigned int)(*(_DWORD *)v16.lpVtbl->AddRef - 5) > 1 )
             {
               *((_BYTE *)this + 81) = 1;
               IUnknown_Set((IUnknown **)this + 11, a3);
               v6 = 0;
-              v13 = v16;
+              lpVtbl = v16.lpVtbl;
             }
-            EfsClientFreeKeyInfo(v13);
+            EfsClientFreeKeyInfo(lpVtbl);
           }
         }
         else
@@ -102,7 +105,7 @@ __int64 __fastcall CEncryptionContextMenu::Initialize(
           }
         }
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
     }
     *((_BYTE *)this + 80) = 1;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);

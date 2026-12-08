@@ -10,7 +10,7 @@
 
 __int64 __fastcall TcpSendDatagramsComplete(_QWORD *a1, __int64 a2, unsigned __int8 a3)
 {
-  __int64 v5; // rsi
+  _QWORD *v5; // rsi
   __int64 v6; // rcx
   __int64 v7; // rbx
   int v8; // ebp
@@ -33,9 +33,9 @@ __int64 __fastcall TcpSendDatagramsComplete(_QWORD *a1, __int64 a2, unsigned __i
 
   do
   {
-    v5 = (__int64)a1;
+    v5 = a1;
     a1 = (_QWORD *)*a1;
-    v6 = *(unsigned int *)(v5 + 140);
+    v6 = *((unsigned int *)v5 + 35);
     if ( (_DWORD)v6 )
     {
       if ( dword_140229424 )
@@ -43,7 +43,7 @@ __int64 __fastcall TcpSendDatagramsComplete(_QWORD *a1, __int64 a2, unsigned __i
         v24 = 0LL;
         if ( unk_1402339C2 < 0 )
         {
-          v22 = *(_QWORD *)(v5 + 16);
+          v22 = v5[2];
           v24 = (unsigned __int64)v5;
           LODWORD(v23) = v6;
           McTemplateK0ppq_EtwWriteTransfer(
@@ -58,7 +58,7 @@ __int64 __fastcall TcpSendDatagramsComplete(_QWORD *a1, __int64 a2, unsigned __i
     }
     if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable(v6, a2) )
     {
-      v14 = *(_QWORD *)(v5 + 16);
+      v14 = v5[2];
       v15 = *(unsigned __int16 *)(v14 + 10);
       v16 = *(_QWORD *)(v15 + v14 + 16);
       if ( v16 )
@@ -90,7 +90,7 @@ LABEL_15:
       }
     }
 LABEL_3:
-    v7 = *(_QWORD *)(v5 + 8);
+    v7 = v5[1];
     v8 = *(_DWORD *)(v7 + 40) + *(_DWORD *)(v7 + 88) - *(_DWORD *)(v7 + 84) - *(_DWORD *)(v7 + 80);
     v9 = *(_DWORD *)(v7 + 24) + v8 == 0;
     v10 = *(_DWORD *)(v7 + 24) + v8;
@@ -121,7 +121,7 @@ LABEL_3:
       NetioFreeMdl(**(_QWORD **)(v7 + 32));
       **(_QWORD **)(v7 + 32) = 0LL;
     }
-    result = NetioFreeNetBufferList(v5, a3);
+    result = NetioFreeNetBufferList((__int64)v5, a3);
   }
   while ( a1 );
   return result;

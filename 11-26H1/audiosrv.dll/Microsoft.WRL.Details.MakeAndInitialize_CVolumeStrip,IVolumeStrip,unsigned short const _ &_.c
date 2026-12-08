@@ -39,7 +39,7 @@ LABEL_9:
   if ( v6 >= 0 )
   {
     v6 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAudioGraphCallback,IVolumeStrip>>(
-           (__int64)v5,
+           v5,
            &GUID_9bf3fb47_8d17_4c1e_9991_b226eccf9682,
            a1);
     if ( v5 )

@@ -42,13 +42,13 @@ void __fastcall GetModuleName(
   PROPVARIANT deviceInstanceId; // [rsp+50h] [rbp-B8h] BYREF
   void *v26[3]; // [rsp+68h] [rbp-A0h] BYREF
   unsigned __int64 v27; // [rsp+80h] [rbp-88h]
-  __int128 v28; // [rsp+88h] [rbp-80h]
+  struct _GUID v28; // [rsp+88h] [rbp-80h]
   int v29; // [rsp+98h] [rbp-70h]
   void *v30; // [rsp+A0h] [rbp-68h] BYREF
   unsigned __int64 v31; // [rsp+B8h] [rbp-50h]
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+0h]
 
-  v28 = (__int128)*a1;
+  v28 = *a1;
   v29 = 100;
   cookie = 0LL;
   memset(&deviceInstanceId, 0, sizeof(deviceInstanceId));
@@ -138,7 +138,7 @@ void __fastcall GetModuleName(
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x47,
-      (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\audiodgtelemetry.cpp",
+      (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\audiodgtelemetry.cpp",
       v20);
   }
 }

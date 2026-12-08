@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall ScreenClippingBrokerImpl::QueryInterface(
         ScreenClippingBrokerImpl *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx

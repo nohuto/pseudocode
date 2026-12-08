@@ -7,13 +7,13 @@
  *     ?IsEmpty@@YA_NAEBUD2D_RECT_F@@@Z
  */
 
-bool __fastcall CCornerRects::Intersect(__int64 a1, __int64 a2)
+bool __fastcall CCornerRects::Intersect(__int64 a1, struct D2D_RECT_F *a2)
 {
   char v2; // r9
   bool v3; // zf
-  float v4; // xmm0_4
-  float v5; // xmm1_4
-  float v6; // xmm1_4
+  float top; // xmm0_4
+  float right; // xmm1_4
+  float bottom; // xmm1_4
   FLOAT *v7; // rdx
   struct D2D_RECT_F *v8; // rcx
   char v9; // bl
@@ -46,24 +46,24 @@ bool __fastcall CCornerRects::Intersect(__int64 a1, __int64 a2)
   v3 = v2 == 0;
   if ( !v2 )
   {
-    if ( *(float *)a2 > *(float *)a1 )
+    if ( a2->left > *(float *)a1 )
     {
-      *(_DWORD *)a1 = *(_DWORD *)a2;
+      *(FLOAT *)a1 = a2->left;
     }
-    v4 = *(float *)(a2 + 4);
-    if ( v4 > *(float *)(a1 + 4) )
+    top = a2->top;
+    if ( top > *(float *)(a1 + 4) )
     {
-      *(float *)(a1 + 4) = v4;
+      *(float *)(a1 + 4) = top;
     }
-    v5 = *(float *)(a2 + 8);
-    if ( *(float *)(a1 + 8) > v5 )
+    right = a2->right;
+    if ( *(float *)(a1 + 8) > right )
     {
-      *(float *)(a1 + 8) = v5;
+      *(float *)(a1 + 8) = right;
     }
-    v6 = *(float *)(a2 + 12);
-    if ( *(float *)(a1 + 12) > v6 )
+    bottom = a2->bottom;
+    if ( *(float *)(a1 + 12) > bottom )
     {
-      *(float *)(a1 + 12) = v6;
+      *(float *)(a1 + 12) = bottom;
     }
     if ( IsEmpty((const struct D2D_RECT_F *)a1) )
     {

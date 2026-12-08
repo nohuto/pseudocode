@@ -55,7 +55,7 @@ char __fastcall ProcLibTraceBiosTStatesRundown(__int64 a1)
                                                               (__int64)&PPM_ETW_BIOS_T_STATES_RUNDOWN,
                                                               (__int64)&PPM_ETW_BIOS_T_STATES_RUNDOWN_HV,
                                                               (__int64)&v20,
-                                                              (__int64)&UserData);
+                                                              &UserData);
   v4 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

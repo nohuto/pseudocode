@@ -25,20 +25,20 @@ __int64 __fastcall BroadcastDVRComponent::ShowBroadcastUIForDeveloper(BroadcastD
   int v12; // [rsp+30h] [rbp-18h] BYREF
   void *v13; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  volatile signed __int32 *v15; // [rsp+50h] [rbp+8h] BYREF
+  BroadcastDVRComponent *v15; // [rsp+50h] [rbp+8h] BYREF
 
-  v15 = (volatile signed __int32 *)this;
+  v15 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
   v12 = a2;
   v13 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v13);
   v4 = *((_DWORD *)this + 60);
   v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_6da927b23090fe55b5035c21ec83c628_____lambda_6da927b23090fe55b5035c21ec83c628___(
-         &v15,
+         (volatile signed __int32 **)&v15,
          &v12);
   v6 = (__int64)*v5;
   *v5 = 0LL;
-  v7 = v15;
+  v7 = (volatile signed __int32 *)v15;
   if ( v15 )
   {
     v15 = 0LL;

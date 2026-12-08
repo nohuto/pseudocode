@@ -17,7 +17,7 @@ __int64 __fastcall CallNotificationSubscriber(__int64 a1, int a2, int *a3, const
   __int64 v7; // rsi
   ULONG SessionId; // ebx
   __int64 v10; // r8
-  CUser *v11; // r10
+  WPP_TRACE_CONTROL_BLOCK *v11; // r10
   unsigned int Pointer; // ebx
   int EnvBlockLength; // eax
   __int64 v14; // r9
@@ -28,12 +28,12 @@ __int64 __fastcall CallNotificationSubscriber(__int64 a1, int a2, int *a3, const
   SessionId = NtCurrentPeb()->SessionId;
   WLEventWrite(&WLEvt_CallSubscriber_Start, a2, (const unsigned __int16 *)a1);
   v11 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_SS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x41u,
       (__int64)&WPP_6a4c7a4fff02306f48a6e5b6f0ccbe8a_Traceguids,
       (const char *)a1,
@@ -198,10 +198,10 @@ __int64 __fastcall CallNotificationSubscriber(__int64 a1, int a2, int *a3, const
   {
     if ( Pointer == 997 )
     {
-      if ( v11 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v11 + 28) & 1) != 0 && *((_BYTE *)v11 + 25) >= 4u )
+      if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 1) != 0 && v11->Level >= 4u )
       {
         WPP_SF_SSS(
-          *((_QWORD *)v11 + 2),
+          v11->Logger,
           0x44u,
           (__int64)&WPP_6a4c7a4fff02306f48a6e5b6f0ccbe8a_Traceguids,
           (const char *)a1,
@@ -209,11 +209,11 @@ __int64 __fastcall CallNotificationSubscriber(__int64 a1, int a2, int *a3, const
           a4);
       }
     }
-    else if ( v11 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v11 + 28) & 1) != 0 && *((_BYTE *)v11 + 25) >= 4u )
+    else if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 1) != 0 && v11->Level >= 4u )
     {
       LODWORD(v17) = Pointer;
       WPP_SF_SSD(
-        *((_QWORD *)v11 + 2),
+        v11->Logger,
         0x45u,
         (__int64)&WPP_6a4c7a4fff02306f48a6e5b6f0ccbe8a_Traceguids,
         (const char *)a1,
@@ -221,10 +221,10 @@ __int64 __fastcall CallNotificationSubscriber(__int64 a1, int a2, int *a3, const
         v17);
     }
   }
-  else if ( v11 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v11 + 28) & 1) != 0 && *((_BYTE *)v11 + 25) >= 4u )
+  else if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 1) != 0 && v11->Level >= 4u )
   {
     WPP_SF_SS(
-      *((_QWORD *)v11 + 2),
+      v11->Logger,
       0x43u,
       (__int64)&WPP_6a4c7a4fff02306f48a6e5b6f0ccbe8a_Traceguids,
       (const char *)a1,

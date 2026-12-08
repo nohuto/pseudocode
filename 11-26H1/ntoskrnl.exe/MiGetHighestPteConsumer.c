@@ -10,7 +10,7 @@ __int64 __fastcall MiGetHighestPteConsumer(unsigned __int64 *a1)
 {
   char v1; // al
   unsigned int v3; // edx
-  __int64 v4; // rsi
+  struct _KTHREAD *Flink; // rsi
   unsigned __int64 v5; // r9
   __int64 v6; // r10
   unsigned __int64 v7; // rbx
@@ -38,10 +38,10 @@ __int64 __fastcall MiGetHighestPteConsumer(unsigned __int64 *a1)
       break;
     }
   }
-  v4 = (__int64)*(&PsLoadedModuleList + 1);
+  Flink = (struct _KTHREAD *)*(&PsLoadedModuleList + 1);
   v5 = 0LL;
   v6 = 0LL;
-  while ( (PVOID *)v4 != &PsLoadedModuleList )
+  while ( Flink != (struct _KTHREAD *)&PsLoadedModuleList )
   {
     v7 = 0LL;
     for ( i = 0LL; i != 16; ++i )
@@ -51,7 +51,7 @@ __int64 __fastcall MiGetHighestPteConsumer(unsigned __int64 *a1)
         if ( (j[16] & 2) == 0 )
         {
           v10 = *((_QWORD *)j + 3);
-          if ( MiImageContainsVa(v4, *((_QWORD *)j + 10)) || MiImageContainsVa(v4, *((_QWORD *)j + 11)) )
+          if ( MiImageContainsVa(Flink, *((_QWORD *)j + 10)) || MiImageContainsVa(Flink, *((_QWORD *)j + 11)) )
           {
             v7 += v10;
             j[16] = v11 | 2;
@@ -59,8 +59,8 @@ __int64 __fastcall MiGetHighestPteConsumer(unsigned __int64 *a1)
         }
       }
     }
-    v12 = v4;
-    v4 = *(_QWORD *)(v4 + 8);
+    v12 = (__int64)Flink;
+    Flink = (struct _KTHREAD *)Flink->Header.WaitListHead.Flink;
     if ( v7 <= v5 )
     {
       v12 = v6;

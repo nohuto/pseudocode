@@ -10,7 +10,7 @@
 
 struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1, __int64 a2)
 {
-  _OWORD *v3; // rbx
+  struct tagIMEINFOEX *v3; // rbx
   struct tagTHREADINFO *v4; // rax
   __int64 v5; // rdx
   struct tagTHREADINFO *BugCheckParameter4; // rax
@@ -21,7 +21,7 @@ struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1, __int64 a2)
   {
     return 0LL;
   }
-  v3 = (_OWORD *)Win32AllocPoolZInit(352LL, 1835627349LL);
+  v3 = (struct tagIMEINFOEX *)Win32AllocPoolZInit(352LL, 1835627349LL);
   if ( !v3 )
   {
     return 0LL;
@@ -46,5 +46,5 @@ struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1, __int64 a2)
     KeBugCheckEx(0x164u, 0x12uLL, (ULONG_PTR)BugCheckParameter2, 0LL, (ULONG_PTR)BugCheckParameter4);
   }
   *((_QWORD *)PtiCurrent() + 47) = BugCheckParameter2[0];
-  return (struct tagIMEINFOEX *)v3;
+  return v3;
 }

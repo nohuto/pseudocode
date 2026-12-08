@@ -26,7 +26,7 @@ char __fastcall UndockedSearchAppExperienceManager::ShouldInstallDefaultWebSearc
   UserHelpers *v7; // rcx
   unsigned int v8; // [rsp+28h] [rbp-18h] BYREF
   __int128 v9; // [rsp+30h] [rbp-10h]
-  __int64 (__fastcall *v10)(const struct winrt::WindowsUdk::System::UserProfile::SearchSettings::ISearchPolicySettingsStatics *); // [rsp+60h] [rbp+20h] BYREF
+  const struct winrt::WindowsUdk::System::UserProfile::SearchSettings::ISearchPolicySettingsStatics *(__fastcall *v10)(const struct winrt::WindowsUdk::System::UserProfile::SearchSettings::ISearchPolicySettingsStatics *, __int64 **); // [rsp+60h] [rbp+20h] BYREF
   const WCHAR *v11; // [rsp+68h] [rbp+28h] BYREF
   signed int v12; // [rsp+70h] [rbp+30h] BYREF
   __int64 v13; // [rsp+78h] [rbp+38h] BYREF
@@ -68,9 +68,7 @@ LABEL_5:
   LOBYTE(v10) = 0;
   v8 = 0;
   v9 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(const struct winrt::WindowsUdk::System::UserProfile::SearchSettings::ISearchPolicySettingsStatics *)))(*(_QWORD *)v13 + 144LL))(
-         v13,
-         &v10);
+  v4 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v13 + 144LL))(v13, &v10);
   winrt::check_hresult(&v12, v4, &v8);
   v5 = (_BYTE)v10 == 0;
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);

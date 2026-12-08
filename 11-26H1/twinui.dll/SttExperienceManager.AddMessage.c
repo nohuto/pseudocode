@@ -119,10 +119,10 @@ __int64 __fastcall SttExperienceManager::AddMessage(HSTRING a1, __int64 a2, __in
   const char *v80; // r9
   __int64 *v81; // rax
   __int64 *v82; // r13
-  _RTL_CRITICAL_SECTION *p_LockCount; // rcx
+  LONG *p_LockCount; // rcx
   bool i; // zf
-  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // r14
-  void (__fastcall *v86)(PRTL_CRITICAL_SECTION_DEBUG, HSTRING, HSTRING, __int64, __int64, unsigned int); // rsi
+  __int64 v85; // r14
+  void (__fastcall *v86)(__int64, HSTRING, HSTRING, __int64, __int64, unsigned int); // rsi
   HSTRING v87; // rdi
   HSTRING *v88; // rax
   HSTRING string; // [rsp+40h] [rbp-F8h] BYREF
@@ -649,24 +649,25 @@ LABEL_68:
   v82 = (__int64 *)v100;
   if ( v67 )
   {
-    p_LockCount = (_RTL_CRITICAL_SECTION *)v100;
+    p_LockCount = (LONG *)v100;
     for ( i = (_QWORD)v100 == *((_QWORD *)&v100 + 1);
           ;
           i = &v94->LockCount == (LONG *)*((_RTL_CRITICAL_SECTION **)&v100 + 1) )
     {
-      v94 = p_LockCount;
+      v94 = (_RTL_CRITICAL_SECTION *)p_LockCount;
       if ( i )
       {
         break;
       }
-      DebugInfo = p_LockCount->DebugInfo;
-      v86 = *(void (__fastcall **)(PRTL_CRITICAL_SECTION_DEBUG, HSTRING, HSTRING, __int64, __int64, unsigned int))(*(_QWORD *)p_LockCount->DebugInfo + 48LL);
+      v85 = *(_QWORD *)p_LockCount;
+      v86 = *(void (__fastcall **)(__int64, HSTRING, HSTRING, __int64, __int64, unsigned int))(**(_QWORD **)p_LockCount
+                                                                                             + 48LL);
       v87 = string;
       v88 = SttExperienceManager::CreateHString((__int64)p_LockCount, &v91, v74);
-      v86(DebugInfo, *v88, v87, v104, v103, v96);
+      v86(v85, *v88, v87, v104, v103, v96);
       WindowsDeleteString(v91);
       v91 = 0LL;
-      p_LockCount = (_RTL_CRITICAL_SECTION *)&v94->LockCount;
+      p_LockCount = &v94->LockCount;
       v81 = (__int64 *)*((_QWORD *)&v100 + 1);
     }
   }

@@ -76,9 +76,10 @@ HBITMAP __fastcall CopyTileAnimationUtils::CreateBitmapFromElement(struct tagREC
     ReleaseDC(0LL, v5);
     if ( v6 < 0 && v3 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_a776d58a604937b5d1ba22aafd4392ec_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_a776d58a604937b5d1ba22aafd4392ec_Traceguids);
       }
       DeleteObject(v3);
       return 0LL;

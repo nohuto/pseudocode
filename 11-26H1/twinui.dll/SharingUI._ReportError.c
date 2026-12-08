@@ -20,7 +20,7 @@ void __fastcall SharingUI::_ReportError(__int64 a1, char a2, UINT a3, WCHAR *a4)
   unsigned __int16 v10; // ax
   struct DirectUI::Element *v11; // rax
   unsigned __int16 v12; // ax
-  struct DirectUI::Element *v13; // rcx
+  __int64 v13; // rcx
   __int64 v14; // rsi
   WCHAR *v15; // rdx
   signed int StringWithSourceTitle; // eax
@@ -51,14 +51,14 @@ void __fastcall SharingUI::_ReportError(__int64 a1, char a2, UINT a3, WCHAR *a4)
     v11 = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)v21, v10);
     SharingUI::_UpdateDescription((SharingUI *)a1, v11);
     v12 = StrToID((__int64)L"eInlineErrorText");
-    v13 = v21;
+    v13 = (__int64)v21;
   }
   else
   {
     v12 = StrToID((__int64)L"eGeneralErrorText");
-    v13 = (struct DirectUI::Element *)a1;
+    v13 = a1;
   }
-  v14 = DirectUI::Element::FindDescendent((__int64)v13, v12);
+  v14 = DirectUI::Element::FindDescendent(v13, v12);
   if ( a4 )
   {
     v15 = a4;
@@ -77,7 +77,9 @@ void __fastcall SharingUI::_ReportError(__int64 a1, char a2, UINT a3, WCHAR *a4)
     }
     else
     {
-      StringWithSourceTitle = (unsigned int)(LoadStringW(&_ImageBase, a3, Buffer, 255) - 1) > 0xFE ? 0x8007007A : 0;
+      StringWithSourceTitle = (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, a3, Buffer, 255) - 1) > 0xFE
+                            ? 0x8007007A
+                            : 0;
     }
     if ( StringWithSourceTitle < 0 )
     {

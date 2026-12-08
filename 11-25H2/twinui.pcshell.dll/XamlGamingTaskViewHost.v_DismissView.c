@@ -23,7 +23,7 @@ void __fastcall XamlGamingTaskViewHost::v_DismissView(XamlGamingTaskViewHost *th
   __abi_winrt_ptr_assign((_QWORD *)this + 66, 0LL);
   __abi_winrt_ptr_assign((_QWORD *)this + 79, 0LL);
   v2 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 77, &v2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 77, &v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v2);
   *((_BYTE *)this + 920) = 0;
 }

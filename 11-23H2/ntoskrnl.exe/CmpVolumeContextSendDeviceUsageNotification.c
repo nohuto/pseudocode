@@ -14,7 +14,7 @@
 
 __int64 __fastcall CmpVolumeContextSendDeviceUsageNotification(__int64 a1)
 {
-  signed __int64 *v2; // rbx
+  _EX_RUNDOWN_REF *v2; // rbx
   __int64 v3; // rbp
   char v4; // si
   int v5; // ebp
@@ -23,11 +23,11 @@ __int64 __fastcall CmpVolumeContextSendDeviceUsageNotification(__int64 a1)
 
   if ( *(_QWORD *)(a1 + 48) )
   {
-    v2 = (signed __int64 *)(a1 + 56);
+    v2 = (_EX_RUNDOWN_REF *)(a1 + 56);
     v3 = KeAbPreAcquire(a1 + 56, 0LL);
-    if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v2, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(v2, 0, (__int64 *)v3, (__int64)v2);
+      ExfAcquirePushLockSharedEx((signed __int64 *)v2, 0, (__int64 *)v3, (__int64)v2);
     }
     v4 = 1;
     if ( v3 )
@@ -37,17 +37,17 @@ __int64 __fastcall CmpVolumeContextSendDeviceUsageNotification(__int64 a1)
     if ( *(_BYTE *)(a1 + 64) )
     {
       v5 = 0;
-      if ( _InterlockedCompareExchange64(v2, 0LL, 17LL) != 17 )
+      if ( _InterlockedCompareExchange64((volatile signed __int64 *)v2, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v2);
+        ExfReleasePushLockShared((signed __int64 *)v2);
       }
       KeAbPostRelease((ULONG_PTR)v2);
     }
     else
     {
-      if ( _InterlockedCompareExchange64(v2, 0LL, 17LL) != 17 )
+      if ( _InterlockedCompareExchange64((volatile signed __int64 *)v2, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v2);
+        ExfReleasePushLockShared((signed __int64 *)v2);
       }
       KeAbPostRelease((ULONG_PTR)v2);
       v5 = PiPagePathSetState(*(struct _FILE_OBJECT **)(a1 + 48), 1);
@@ -57,7 +57,7 @@ __int64 __fastcall CmpVolumeContextSendDeviceUsageNotification(__int64 a1)
         v8 = v7;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
         {
-          ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v2, v7, (__int64)v2);
+          ExfAcquirePushLockExclusiveEx(&v2->Count, v7, (__int64)v2);
         }
         if ( v8 )
         {
@@ -68,7 +68,7 @@ __int64 __fastcall CmpVolumeContextSendDeviceUsageNotification(__int64 a1)
           *(_BYTE *)(a1 + 64) = 1;
           v4 = 0;
         }
-        if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v2);
         }

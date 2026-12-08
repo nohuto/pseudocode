@@ -35,7 +35,7 @@ __int64 __fastcall NtfsSetObjectId(__int64 a1, __int64 a2)
   v4 = *(_QWORD *)(a2 + 184);
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       *(_QWORD *)(v4 + 48),
+                       *(PFILE_OBJECT *)(v4 + 48),
                        (__int64)&v12,
                        &v11,
                        (__int64)&v10,

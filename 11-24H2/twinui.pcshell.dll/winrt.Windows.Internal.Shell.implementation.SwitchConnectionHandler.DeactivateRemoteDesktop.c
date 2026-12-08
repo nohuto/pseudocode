@@ -25,7 +25,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   if ( tip2::details::shared_data<1,0,0>::is_running(v5 + 8) )
   {
     tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-      (__int64 *)&v6,
+      &v6,
       &v5);
     *((_BYTE *)v6.Ptr + 307) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v6);

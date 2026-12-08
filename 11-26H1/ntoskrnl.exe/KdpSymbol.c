@@ -25,13 +25,13 @@ void __fastcall KdpSymbol(unsigned __int16 *a1, __int64 *a2, char a3, char a4, _
     v10 = KdEnterDebugger(a6, a7);
     CurrentPrcb = KeGetCurrentPrcb();
     v12 = v10;
-    KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v13);
+    KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v13);
     KdpCopyContext((__int64)CurrentPrcb->Context, *(_DWORD *)(a5 + 48) & CurrentPrcb->ContextFlagsInit, a5);
     KdpReportLoadSymbolsStateChange(a1, a2, a3, (__int64)CurrentPrcb->Context);
     v14 = *(_DWORD *)(a5 + 48);
     KdpCopyContext(a5, v14 & CurrentPrcb->ContextFlagsInit, (__int64)CurrentPrcb->Context);
     *(_DWORD *)(a5 + 48) = v14;
-    KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+    KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
     LOBYTE(v15) = v12;
     KdExitDebugger(v15);
   }

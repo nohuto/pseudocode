@@ -40,7 +40,7 @@
 __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PTR a2, unsigned int a3)
 {
   struct _KTHREAD *CurrentThread; // r13
-  unsigned __int64 DanglingExtent; // rdi
+  ULONG_PTR DanglingExtent; // rdi
   __int64 v6; // r15
   ULONG_PTR v7; // rbx
   unsigned __int16 *v8; // r12
@@ -48,7 +48,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PT
   int v10; // ebx
   unsigned __int16 *v11; // rcx
   ULONG_PTR v13; // rsi
-  int v14; // r15d
+  unsigned int v14; // r15d
   unsigned __int64 v15; // rcx
   unsigned __int64 v16; // rdx
   __int64 v17; // rcx
@@ -68,7 +68,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PT
   unsigned __int64 v31; // [rsp+70h] [rbp-19h]
   _QWORD v32[13]; // [rsp+78h] [rbp-11h] BYREF
   ULONG_PTR v33; // [rsp+F8h] [rbp+6Fh] BYREF
-  int v34; // [rsp+100h] [rbp+77h]
+  unsigned int v34; // [rsp+100h] [rbp+77h]
   __int64 v35; // [rsp+108h] [rbp+7Fh]
 
   v33 = a2;
@@ -87,11 +87,11 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PT
   v8 = (unsigned __int16 *)MiPartitionIdToPointer((*(_QWORD *)(48 * BugCheckParameter2 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FF);
   if ( v8 == MiSystemPartition )
   {
-    MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, CurrentThread);
   }
   else
   {
-    MiLockDynamicMemoryExclusive((__int64)v8, (__int64)CurrentThread);
+    MiLockDynamicMemoryExclusive((__int64)v8, CurrentThread);
     MiLockDynamicMemoryNestedExclusive(v9);
   }
   if ( (a3 & 2) != 0 )
@@ -111,7 +111,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PT
           MiUnlockDynamicMemoryNestedExclusive();
           v11 = v8;
         }
-        MiUnlockDynamicMemoryExclusive((__int64)v11, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryExclusive((__int64)v11, CurrentThread);
         return 0LL;
       }
     }
@@ -145,7 +145,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PT
       goto LABEL_52;
     }
     v31 = DanglingExtent + v13 - 1;
-    v10 = KeConfigureDynamicMemory(DanglingExtent, v31, 2LL);
+    v10 = KeConfigureDynamicMemory(DanglingExtent, v31, 2u);
     if ( v10 < 0 )
     {
       goto LABEL_52;
@@ -156,7 +156,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, ULONG_PT
     {
       v10 = -1073741670;
 LABEL_37:
-      KeConfigureDynamicMemory(DanglingExtent, v31, 8LL);
+      KeConfigureDynamicMemory(DanglingExtent, v31, 8u);
       goto LABEL_52;
     }
     v18 = (unsigned int *)v6;
@@ -195,7 +195,7 @@ LABEL_37:
       }
       *(_DWORD *)(MmWriteableSharedUserData + 744) = v20;
     }
-    v21 = KeConfigureDynamicMemory(DanglingExtent, DanglingExtent + v13 - 1, 4LL);
+    v21 = KeConfigureDynamicMemory(DanglingExtent, DanglingExtent + v13 - 1, 4u);
     v10 = v21;
     if ( v21 < 0 )
     {
@@ -246,7 +246,7 @@ LABEL_52:
     MiUnlockDynamicMemoryNestedExclusive();
     v22 = v8;
   }
-  MiUnlockDynamicMemoryExclusive((__int64)v22, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)v22, CurrentThread);
   if ( v29 )
   {
     ExFreePoolWithTag(v29 - 16, 0);

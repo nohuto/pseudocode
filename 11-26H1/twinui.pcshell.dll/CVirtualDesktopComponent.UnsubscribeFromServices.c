@@ -38,7 +38,7 @@ __int64 __fastcall CVirtualDesktopComponent::UnsubscribeFromServices(
   __int64 v22; // rdx
   int v23; // eax
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  __int64 v26; // [rsp+50h] [rbp+20h] BYREF
+  struct IUnknown v26; // [rsp+50h] [rbp+20h] BYREF
   RTL_SRWLOCK *v27; // [rsp+60h] [rbp+30h] BYREF
 
   (*(void (__fastcall **)(_QWORD, RTL_SRWLOCK **))(**((_QWORD **)this + 13) + 32LL))(*((_QWORD *)this + 13), &v27);
@@ -94,10 +94,10 @@ __int64 __fastcall CVirtualDesktopComponent::UnsubscribeFromServices(
   }
   if ( *((_DWORD *)this + 61) )
   {
-    v26 = 0LL;
+    v26.lpVtbl = 0LL;
     QueryService = a2->lpVtbl->QueryService;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
-    v11 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+    v11 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, struct IUnknown *))QueryService)(
             a2,
             &GUID_af6eec2f_c097_4f4a_b536_3cb918550cb3,
             &GUID_af6eec2f_c097_4f4a_b536_3cb918550cb3,
@@ -105,13 +105,15 @@ __int64 __fastcall CVirtualDesktopComponent::UnsubscribeFromServices(
     v12 = retaddr;
     if ( v11 >= 0 )
     {
-      v11 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v26 + 32LL))(v26, *((unsigned int *)this + 61));
+      v11 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v26.lpVtbl->QueryInterface + 4))(
+              v26.lpVtbl,
+              *((unsigned int *)this + 61));
       v12 = retaddr;
       if ( v11 >= 0 )
       {
 LABEL_18:
         *((_DWORD *)this + 61) = 0;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
         goto LABEL_19;
       }
       v13 = 399LL;
@@ -131,10 +133,10 @@ LABEL_19:
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl)
     && *((_DWORD *)this + 62) )
   {
-    v26 = 0LL;
+    v26.lpVtbl = 0LL;
     v14 = a2->lpVtbl->QueryService;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
-    v15 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v14)(
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+    v15 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, struct IUnknown *))v14)(
             a2,
             &GUID_4fda780a_acd2_41f7_b4f2_ebe674c9bf2a,
             &GUID_4fda780a_acd2_41f7_b4f2_ebe674c9bf2a,
@@ -142,13 +144,15 @@ LABEL_19:
     v16 = retaddr;
     if ( v15 >= 0 )
     {
-      v15 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v26 + 80LL))(v26, *((unsigned int *)this + 62));
+      v15 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v26.lpVtbl->QueryInterface + 10))(
+              v26.lpVtbl,
+              *((unsigned int *)this + 62));
       v16 = retaddr;
       if ( v15 >= 0 )
       {
 LABEL_26:
         *((_DWORD *)this + 62) = 0;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
         goto LABEL_27;
       }
       v17 = 409LL;
@@ -169,7 +173,7 @@ LABEL_27:
   {
     goto LABEL_34;
   }
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v18 = a2->lpVtbl->QueryService;
   v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v26);
   v20 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v18)(
@@ -189,7 +193,9 @@ LABEL_32:
       (const char *)(unsigned int)v20);
     goto LABEL_33;
   }
-  v20 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v26 + 32LL))(v26, *((unsigned int *)this + 63));
+  v20 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v26.lpVtbl->QueryInterface + 4))(
+          v26.lpVtbl,
+          *((unsigned int *)this + 63));
   v21 = retaddr;
   if ( v20 < 0 )
   {
@@ -198,7 +204,7 @@ LABEL_32:
   }
 LABEL_33:
   *((_DWORD *)this + 63) = 0;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
 LABEL_34:
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_VDSLTest>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_VDSLTest>::GetImpl'::`2'::impl,

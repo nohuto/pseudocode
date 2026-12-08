@@ -19,7 +19,7 @@
 __int64 __fastcall DxgGetCaptureAddressCB(union _LARGE_INTEGER *a1)
 {
   struct DXGPROCESS *Current; // rdi
-  unsigned int v3; // ecx
+  ULONG v3; // ecx
   __int64 v4; // r9
   __int64 v5; // r8
   int v6; // ecx

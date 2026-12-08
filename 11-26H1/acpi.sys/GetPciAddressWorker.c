@@ -71,7 +71,7 @@ __int64 __fastcall GetPciAddressWorker(__int64 a1, int a2, __int64 a3, __int64 a
   {
     v15 = *(__int64 **)a4;
     *(_DWORD *)(a4 + 32) = v8 | 8;
-    v16 = ACPIGet(v15, 1380204895, -1543240702, 0LL, 0, (__int64)&GetPciAddressWorker, a4, a4 + 36, 0LL);
+    v16 = ACPIGet(v15, 1380204895, -1543240702, 0LL, 0, (__int64)GetPciAddressWorker, a4, a4 + 36, 0LL);
     CachedBBNResult = v16;
     if ( v16 == 259 )
     {
@@ -91,7 +91,7 @@ __int64 __fastcall GetPciAddressWorker(__int64 a1, int a2, __int64 a3, __int64 a
   **(_DWORD **)(a4 + 8) = 0;
   v5 = *(volatile signed __int32 **)a4;
   dword_14008BD48 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( (gdwfAMLI & 4) != 0 )
   {
     _InterlockedIncrement(v5 + 2);
@@ -145,7 +145,7 @@ LABEL_65:
     if ( (v35 & 0x20) == 0 )
     {
       *(_DWORD *)(a4 + 32) = v35 | 0x20;
-      PciAddress = GetPciAddress((_DWORD)v5, (unsigned int)&GetPciAddressWorker, a4, (int)a4 + 24, a4 + 28);
+      PciAddress = GetPciAddress((__int64)v5, (__int64)GetPciAddressWorker, a4, a4 + 24, a4 + 28);
       CachedBBNResult = PciAddress;
       if ( PciAddress == 259 )
       {
@@ -213,7 +213,7 @@ LABEL_26:
       goto LABEL_31;
     }
     *(_DWORD *)(a4 + 32) = v20 | 0x4000;
-    v21 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)&GetPciAddressWorker, a4, a4 + 40, 0LL);
+    v21 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)GetPciAddressWorker, a4, a4 + 40, 0LL);
     CachedBBNResult = v21;
     if ( v21 == 259 )
     {
@@ -242,7 +242,7 @@ LABEL_31:
                         604241922,
                         0LL,
                         0,
-                        (__int64)&GetPciAddressWorker,
+                        (__int64)GetPciAddressWorker,
                         a4,
                         a4 + 44,
                         0LL);
@@ -326,7 +326,7 @@ LABEL_45:
       goto LABEL_73;
     }
     *(_DWORD *)(a4 + 32) = v32 | 0x4000;
-    v33 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)&GetPciAddressWorker, a4, a4 + 40, 0LL);
+    v33 = ACPIGet((__int64 *)v5, 1195725663, 604241922, 0LL, 0, (__int64)GetPciAddressWorker, a4, a4 + 40, 0LL);
     CachedBBNResult = v33;
     if ( v33 == 259 )
     {
@@ -359,7 +359,7 @@ LABEL_54:
   {
 LABEL_55:
     dword_14008BD48 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     if ( (gdwfAMLI & 4) != 0 && _InterlockedExchangeAdd(v5 + 2, 0xFFFFFFFF) == 1 )
     {
       v39 = *(_QWORD *)v5;

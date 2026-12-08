@@ -73,7 +73,7 @@ __int64 __fastcall GenerateDropEffectPlaceMode(__int64 a1, int a2, _QWORD *a3)
   v16 = 0LL;
   v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
           (LPVOID *)&v14,
-          &_ImageBase,
+          (HMODULE)&_ImageBase,
           v11);
   if ( v10 >= 0 )
   {

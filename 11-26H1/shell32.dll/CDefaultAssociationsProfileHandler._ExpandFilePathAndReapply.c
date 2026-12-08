@@ -120,7 +120,7 @@ __int64 __fastcall CDefaultAssociationsProfileHandler::_ExpandFilePathAndReapply
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1F0,
-                           (unsigned int)"onecoreuap\\shell\\windows.storage\\sharedstoragesources\\defaultassociations.cpp",
+                           (__int64)"onecoreuap\\shell\\windows.storage\\sharedstoragesources\\defaultassociations.cpp",
                            v8);
   }
   return result;

@@ -16,7 +16,7 @@
 void __fastcall AlpcpCleanupProcessViews(__int64 a1)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v2; // rsi
+  _EX_RUNDOWN_REF *v2; // rsi
   _QWORD *v3; // r13
   const void *v4; // r12
   unsigned int v5; // r14d
@@ -30,7 +30,7 @@ void __fastcall AlpcpCleanupProcessViews(__int64 a1)
   const void *v13; // [rsp+68h] [rbp+10h]
 
   CurrentThread = KeGetCurrentThread();
-  v2 = (volatile signed __int64 *)(a1 + 2048);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 2048);
   v3 = (_QWORD *)(a1 + 2056);
   v4 = 0LL;
   v5 = 0;
@@ -59,7 +59,7 @@ void __fastcall AlpcpCleanupProcessViews(__int64 a1)
     }
     v13 = (const void *)v10;
     v11 = v7 & -(__int64)(AlpcpReferenceBlob(v7) != 0);
-    if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v2);
     }
@@ -92,10 +92,10 @@ void __fastcall AlpcpCleanupProcessViews(__int64 a1)
       AlpcpForceUnlinkSecureView(v11);
       AlpcpDereferenceBlobEx(v11, 1);
     }
-    ExAcquirePushLockExclusiveEx((PULONG_PTR)v2, 0);
+    ExAcquirePushLockExclusiveEx(&v2->Count, 0);
     v4 = v13;
   }
-  if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v2);
   }

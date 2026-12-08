@@ -23,7 +23,7 @@ __int64 __fastcall VIDMM_SEGMENT::SuspendCpuAccess(VIDMM_SEGMENT *this, __int64 
   _QWORD *v10; // r12
   _QWORD **v11; // r12
   _QWORD *v12; // r14
-  VIDMM_DEVICE **v13; // rdx
+  __int64 **v13; // rdx
   VIDMM_SEGMENT *v14; // rsi
   __int64 v15; // rbp
   __int64 v16; // rax
@@ -61,9 +61,9 @@ __int64 __fastcall VIDMM_SEGMENT::SuspendCpuAccess(VIDMM_SEGMENT *this, __int64 
       v12 = *v11;
       while ( v12 != v11 )
       {
-        v13 = (VIDMM_DEVICE **)(v12 - 7);
+        v13 = (__int64 **)(v12 - 7);
         v12 = (_QWORD *)*v12;
-        a3 = *(_QWORD *)*v13;
+        a3 = **v13;
         if ( (*(_DWORD *)(*(_QWORD *)(a3 + 552) + 12LL) || (**(_DWORD **)(a3 + 552) & 0x20000) != 0)
           && *(_DWORD *)(a3 + 360) )
         {
@@ -71,7 +71,7 @@ __int64 __fastcall VIDMM_SEGMENT::SuspendCpuAccess(VIDMM_SEGMENT *this, __int64 
         }
         if ( *(_DWORD *)(a3 + 360) )
         {
-          VIDMM_GLOBAL::FaultOneAllocation(*((VIDMM_GLOBAL **)this + 1), v13);
+          VIDMM_GLOBAL::FaultOneAllocation(*((VIDMM_GLOBAL **)this + 1), (VIDMM_DEVICE **)v13);
         }
       }
     }

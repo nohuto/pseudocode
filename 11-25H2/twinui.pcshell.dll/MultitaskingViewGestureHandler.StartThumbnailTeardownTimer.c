@@ -45,7 +45,7 @@ void __fastcall MultitaskingViewGestureHandler::StartThumbnailTeardownTimer(Mult
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v5);
   v8 = 30000000LL;
   v4 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(&v9, (__int64 *)&v6, &v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 34, v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 34, v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   if ( v6 )
   {

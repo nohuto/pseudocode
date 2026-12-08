@@ -19,7 +19,7 @@ __int64 __fastcall FindMatchingDeviceInfoData(__int64 a1, int a2, struct _DO_DEV
   WCHAR *v7; // rdi
   __int64 v9; // r9
   __int64 v10; // r13
-  _QWORD *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   __int128 v14; // xmm1
   __int128 v15; // xmm0
@@ -61,13 +61,10 @@ __int64 __fastcall FindMatchingDeviceInfoData(__int64 a1, int a2, struct _DO_DEV
           if ( !v7 )
           {
             LastError = 14;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
             {
-              WPP_SF_D(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0xEu,
-                (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids,
-                14);
+              WPP_SF_D(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids, 14);
             }
             goto LABEL_24;
           }
@@ -87,7 +84,8 @@ __int64 __fastcall FindMatchingDeviceInfoData(__int64 a1, int a2, struct _DO_DEV
         {
           LastError = GetLastError();
           v11 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
           {
             v12 = 15;
             goto LABEL_21;
@@ -104,7 +102,8 @@ __int64 __fastcall FindMatchingDeviceInfoData(__int64 a1, int a2, struct _DO_DEV
       {
         LastError = GetLastError();
         v11 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
         {
           v12 = 16;
           goto LABEL_21;
@@ -129,7 +128,8 @@ __int64 __fastcall FindMatchingDeviceInfoData(__int64 a1, int a2, struct _DO_DEV
       {
         LastError = GetLastError();
         v11 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
         {
           v12 = 17;
           goto LABEL_21;
@@ -140,11 +140,12 @@ __int64 __fastcall FindMatchingDeviceInfoData(__int64 a1, int a2, struct _DO_DEV
     {
       LastError = GetLastError();
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
       {
         v12 = 13;
 LABEL_21:
-        WPP_SF_D(v11[2], v12, (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids, LastError);
+        WPP_SF_D(v11->Logger, v12, (__int64)&WPP_f14b85ebde3837b9d33c63fdcbae6fb0_Traceguids, LastError);
       }
     }
     break;

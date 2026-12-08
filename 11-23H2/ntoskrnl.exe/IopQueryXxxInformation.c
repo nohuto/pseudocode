@@ -66,7 +66,7 @@ __int64 __fastcall IopQueryXxxInformation(
     CurrentThread = KeGetCurrentThread();
     v23 = (Object->Flags & 4) != 0;
     --CurrentThread->KernelApcDisable;
-    v24 = KeAbPreAcquire(&Object->Lock, 0LL, 0LL);
+    v24 = KeAbPreAcquire((__int64)&Object->Lock, 0LL);
     LOBYTE(v28) = 0;
     if ( _InterlockedExchange((volatile __int32 *)&Object->Busy, 1) )
     {
@@ -133,14 +133,14 @@ __int64 __fastcall IopQueryXxxInformation(
     {
       CurrentStackLocation[-1].Flags |= 1u;
     }
-    IopQueueThreadIrp((__int64)v15);
+    IopQueueThreadIrp(v15);
     v19 = IofCallDriver(v13, v15);
     FinalStatus = v19;
     if ( v10 )
     {
       if ( v19 == STATUS_PENDING )
       {
-        IopWaitForSynchronousIo(v15, (unsigned int *)Object, a4);
+        IopWaitForSynchronousIo(v15, Object, a4);
         FinalStatus = Object->FinalStatus;
       }
       IopReleaseFileObjectLock((volatile __int32 *)&Object->Type);

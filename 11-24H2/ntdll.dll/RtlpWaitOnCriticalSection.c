@@ -74,7 +74,7 @@ int __fastcall RtlpWaitOnCriticalSection(_RTL_CRITICAL_SECTION *Address, int a2)
   void *UniqueThread; // [rsp+60h] [rbp-39h]
   unsigned __int64 v57; // [rsp+68h] [rbp-31h]
   __int64 v58; // [rsp+70h] [rbp-29h]
-  char **v59; // [rsp+78h] [rbp-21h]
+  int **v59; // [rsp+78h] [rbp-21h]
   __int64 v60; // [rsp+80h] [rbp-19h] BYREF
   struct _TEB *v61; // [rsp+88h] [rbp-11h]
   _DWORD Fields[2]; // [rsp+90h] [rbp-9h] BYREF
@@ -207,7 +207,7 @@ LABEL_100:
         {
           v17 = 0LL;
         }
-        v59 = (char **)v17;
+        v59 = v17;
         if ( (v15 & 0xFFFFFFFFFFFFFFFCuLL) != 0 )
         {
           v18 |= 2uLL;

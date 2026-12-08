@@ -23,10 +23,10 @@ __int64 __fastcall CBtLeAudioResourceManager::TryOverrideDeviceGraphFormats(
 {
   int v8; // eax
   unsigned int v9; // esi
-  __int64 v11; // rcx
+  IAudioMediaType *v11; // rcx
   HRESULT v12; // edi
   __int64 v13; // rdx
-  __int64 v14; // rcx
+  IAudioMediaType *v14; // rcx
   HRESULT v15; // eax
   unsigned __int32 v16; // ebx
   UNCOMPRESSEDAUDIOFORMAT pUncompressedAudioFormat; // [rsp+20h] [rbp-48h] BYREF
@@ -34,11 +34,12 @@ __int64 __fastcall CBtLeAudioResourceManager::TryOverrideDeviceGraphFormats(
 
   if ( a3
     || (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)a2 + 56LL))(a2)
-    || *(_WORD *)(((__int64 (__fastcall *)(_QWORD))(*ppIAudioMediaType)->lpVtbl->GetAudioFormat)(*ppIAudioMediaType) + 2) == 2 )
+    || *(_WORD *)(((__int64 (__fastcall *)(IAudioMediaType *))(*ppIAudioMediaType)->lpVtbl->GetAudioFormat)(*ppIAudioMediaType)
+                + 2) == 2 )
   {
     return 0LL;
   }
-  v8 = ((__int64 (__fastcall *)(_QWORD, UNCOMPRESSEDAUDIOFORMAT *))(*ppIAudioMediaType)->lpVtbl->GetUncompressedAudioFormat)(
+  v8 = ((__int64 (__fastcall *)(IAudioMediaType *, UNCOMPRESSEDAUDIOFORMAT *))(*ppIAudioMediaType)->lpVtbl->GetUncompressedAudioFormat)(
          *ppIAudioMediaType,
          &pUncompressedAudioFormat);
   v9 = v8;
@@ -53,11 +54,11 @@ __int64 __fastcall CBtLeAudioResourceManager::TryOverrideDeviceGraphFormats(
   }
   pUncompressedAudioFormat.dwSamplesPerFrame = 2;
   pUncompressedAudioFormat.dwChannelMask = 3;
-  v11 = (__int64)*ppIAudioMediaType;
+  v11 = *ppIAudioMediaType;
   *ppIAudioMediaType = 0LL;
   if ( v11 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+    ((void (__fastcall *)(IAudioMediaType *))v11->lpVtbl->Release)(v11);
   }
   v12 = CreateAudioMediaTypeFromUncompressedAudioFormat(&pUncompressedAudioFormat, ppIAudioMediaType);
   if ( v12 < 0 )
@@ -73,13 +74,13 @@ LABEL_10:
   }
   if ( !*a7 )
   {
-    wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)a7, *a5);
+    wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)a7, (struct IAudioMediaType *)*a5);
   }
-  if ( *(_WORD *)(((__int64 (__fastcall *)(_QWORD))(*a7)->lpVtbl->GetAudioFormat)(*a7) + 2) == 2 )
+  if ( *(_WORD *)(((__int64 (__fastcall *)(IAudioMediaType *))(*a7)->lpVtbl->GetAudioFormat)(*a7) + 2) == 2 )
   {
     return 0LL;
   }
-  v12 = ((__int64 (__fastcall *)(_QWORD, UNCOMPRESSEDAUDIOFORMAT *))(*a7)->lpVtbl->GetUncompressedAudioFormat)(
+  v12 = ((__int64 (__fastcall *)(IAudioMediaType *, UNCOMPRESSEDAUDIOFORMAT *))(*a7)->lpVtbl->GetUncompressedAudioFormat)(
           *a7,
           &pUncompressedAudioFormat);
   if ( v12 < 0 )
@@ -89,11 +90,11 @@ LABEL_10:
   }
   pUncompressedAudioFormat.dwSamplesPerFrame = 2;
   pUncompressedAudioFormat.dwChannelMask = 3;
-  v14 = (__int64)*a7;
+  v14 = *a7;
   *a7 = 0LL;
   if ( v14 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+    ((void (__fastcall *)(IAudioMediaType *))v14->lpVtbl->Release)(v14);
   }
   v15 = CreateAudioMediaTypeFromUncompressedAudioFormat(&pUncompressedAudioFormat, a7);
   v16 = v15;

@@ -56,7 +56,7 @@ __int64 __fastcall AudioServerGetSharedModeEnginePeriod(
   int v33; // edx
   int SharedModeEnginePeriodicity; // eax
   void *v36; // r9
-  int nSamplesPerSec; // r8d
+  DWORD nSamplesPerSec; // r8d
   int v38; // edx
   __int64 v39; // r9
   __int64 v40; // r9

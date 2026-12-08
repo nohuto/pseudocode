@@ -31,7 +31,7 @@
  *     RaidAllocatePool
  */
 
-_BYTE *__fastcall RaidAllocateSrb(void *a1, unsigned int a2, char a3, char a4)
+_BYTE *RaidAllocateSrb(void *a1, unsigned int a2, char a3, char a4, ...)
 {
   _BYTE *v4; // r10
   unsigned int v6; // ebx

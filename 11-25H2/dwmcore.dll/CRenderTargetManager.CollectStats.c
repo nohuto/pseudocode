@@ -49,15 +49,15 @@ unsigned __int64 __fastcall CRenderTargetManager::CollectStats(
   __int64 v19; // rax
   __int64 v20; // rax
   CDDisplayRenderTarget **v21; // rdi
-  int (__fastcall ****v22)(_QWORD, GUID *, __int64 *); // r13
-  int (__fastcall ****v23)(_QWORD, GUID *, __int64 *); // r15
+  struct ID3D11Texture2D **v22; // r13
+  struct ID3D11Texture2D **v23; // r15
   __int64 *v24; // rcx
   __int64 *v25; // rdx
   struct tagCOMPOSITION_TARGET_ID_AND_STATS *v26; // rcx
   unsigned __int64 result; // rax
   CDDisplayRenderTarget *v28; // rbx
   const __m128i *v29; // rcx
-  int (__fastcall ***v30)(_QWORD, GUID *, __int64 *); // rdi
+  struct ID3D11Texture2D *v30; // rdi
   char (__fastcall *v31)(CDDisplayRenderTarget *, LARGE_INTEGER, struct tagCOMPOSITION_TARGET_STATS_2 *); // rax
   CDDisplayRenderTarget *v32; // rcx
   const struct tagCOMPOSITION_TARGET_ID *(__fastcall *v33)(__int64); // rax
@@ -108,7 +108,7 @@ unsigned __int64 __fastcall CRenderTargetManager::CollectStats(
   __int128 v78; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v79; // [rsp+50h] [rbp-B0h]
   __int64 v80; // [rsp+60h] [rbp-A0h] BYREF
-  int (__fastcall ***v81)(_QWORD, GUID *, __int64 *); // [rsp+68h] [rbp-98h] BYREF
+  struct ID3D11Texture2D *v81; // [rsp+68h] [rbp-98h] BYREF
   struct tagCOMPOSITION_TARGET_ID_AND_STATS **v82; // [rsp+70h] [rbp-90h]
   __int128 v83; // [rsp+80h] [rbp-80h] BYREF
   __int64 v84; // [rsp+90h] [rbp-70h]
@@ -283,7 +283,7 @@ LABEL_86:
       *(_QWORD *)(v20 + v14 + 112) = v92;
       goto LABEL_19;
     }
-    if ( (char *)v7 == (char *)CLegacyRenderTarget::GetStats )
+    if ( v7 == CLegacyRenderTarget::GetStats )
     {
       CTargetStats::GetStats(
         (CTargetStats *)(v5 + 32976),
@@ -311,7 +311,7 @@ LABEL_19:
       goto LABEL_30;
     }
     v31 = *(char (__fastcall **)(CDDisplayRenderTarget *, LARGE_INTEGER, struct tagCOMPOSITION_TARGET_STATS_2 *))(*(_QWORD *)v28 + 136LL);
-    if ( (char *)v31 == (char *)CLegacyRenderTarget::GetStats )
+    if ( v31 == CLegacyRenderTarget::GetStats )
     {
       CTargetStats::GetStats(
         (CDDisplayRenderTarget *)((char *)v28 + 32976),
@@ -485,8 +485,8 @@ LABEL_30:
     ++v21;
   }
   *((_BYTE *)this + 744) = 0;
-  v22 = (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 21);
-  v23 = (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 20);
+  v22 = (struct ID3D11Texture2D **)*((_QWORD *)this + 21);
+  v23 = (struct ID3D11Texture2D **)*((_QWORD *)this + 20);
   if ( v23 == v22 )
   {
     goto LABEL_22;
@@ -520,13 +520,16 @@ LABEL_30:
       {
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           *((_QWORD **)this + 21),
-          (__int64)v30);
+          v30);
         *((_QWORD *)this + 21) += 8LL;
       }
       goto LABEL_35;
     }
     v75 = 0LL;
-    if ( (**v30)(v30, &GUID_246c9be3_da00_417e_8eb0_aefc3aebe2a9, (__int64 *)&v75) >= 0 )
+    if ( ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, unsigned __int64 *))v30->lpVtbl->QueryInterface)(
+           v30,
+           &GUID_246c9be3_da00_417e_8eb0_aefc3aebe2a9,
+           &v75) >= 0 )
     {
       v48 = (_QWORD *)*((_QWORD *)this + 3);
       v52 = v75;
@@ -569,7 +572,7 @@ LABEL_30:
       for ( i = (_QWORD *)*((_QWORD *)this + 10); ; ++i )
       {
         v48 = i;
-        if ( i == *((_QWORD **)this + 11) || (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*i == v30 )
+        if ( i == *((_QWORD **)this + 11) || (struct ID3D11Texture2D *)*i == v30 )
         {
           break;
         }

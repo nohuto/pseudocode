@@ -59,7 +59,7 @@ __int64 __fastcall CFSNotifyHelper::_CheckForReNavigateOrClose(
       v18 = 0LL;
       v15 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                           (__int64)&v18,
-                          v20);
+                          (struct _GUID *)v20);
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v15);
       if ( (int)IUnknown_QueryServiceForWebBrowserApp(
                   (__int64)a2,

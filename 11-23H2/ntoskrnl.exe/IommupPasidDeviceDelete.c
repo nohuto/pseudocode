@@ -16,7 +16,7 @@
 __int64 __fastcall IommupPasidDeviceDelete(__int64 a1)
 {
   unsigned int v1; // esi
-  unsigned __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   __int64 v5; // rcx
   _QWORD *v6; // rax
   unsigned int v7; // eax
@@ -27,8 +27,8 @@ __int64 __fastcall IommupPasidDeviceDelete(__int64 a1)
   {
     return 3221227272LL;
   }
-  v4 = (unsigned __int64 *)(*(_QWORD *)(a1 + 16) + 376LL);
-  ExAcquirePushLockExclusiveEx(v4, 0);
+  v4 = (_EX_RUNDOWN_REF *)(*(_QWORD *)(a1 + 16) + 376LL);
+  ExAcquirePushLockExclusiveEx(&v4->Count, 0);
   v5 = *(_QWORD *)a1;
   if ( *(_QWORD *)(*(_QWORD *)a1 + 8LL) != a1 || (v6 = *(_QWORD **)(a1 + 8), *v6 != a1) )
   {
@@ -38,7 +38,7 @@ __int64 __fastcall IommupPasidDeviceDelete(__int64 a1)
   *(_QWORD *)(v5 + 8) = v6;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v4);
+    ExfTryToWakePushLock(v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
   if ( !HalpHvIommu )

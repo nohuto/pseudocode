@@ -63,7 +63,7 @@ _lambda_aec159daf75c9a566e43618f77172940_ *__fastcall wil::cloud_store::subscrib
   _BYTE v36[32]; // [rsp+130h] [rbp+30h] BYREF
   _QWORD v37[4]; // [rsp+150h] [rbp+50h] BYREF
   _QWORD v38[4]; // [rsp+170h] [rbp+70h] BYREF
-  _QWORD v39[4]; // [rsp+190h] [rbp+90h] BYREF
+  HMODULE v39[4]; // [rsp+190h] [rbp+90h] BYREF
   HMODULE v40[10]; // [rsp+1B0h] [rbp+B0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+248h] [rbp+148h]
 

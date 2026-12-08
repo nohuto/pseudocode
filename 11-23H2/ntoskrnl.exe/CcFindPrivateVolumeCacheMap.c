@@ -34,7 +34,7 @@ _QWORD *__fastcall CcFindPrivateVolumeCacheMap(__int64 a1, __int64 a2)
       break;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v14);
+  KxReleaseQueuedSpinLock(&v14);
   OldIrql = v14.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

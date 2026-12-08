@@ -58,7 +58,7 @@
 void __fastcall UnderlayInstance::OnInitializingAsync__ResumeCoro_1(__int64 a1, __int64 a2, __int64 a3)
 {
   _WORD *v4; // r15
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rcx
   wil::ActivityThreadWatcher *v7; // rax
   __int64 *v8; // rax

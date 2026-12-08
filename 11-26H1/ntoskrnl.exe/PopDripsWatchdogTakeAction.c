@@ -54,7 +54,7 @@ void __fastcall PopDripsWatchdogTakeAction(__int64 a1, int a2, char a3)
   __int128 v33; // [rsp+88h] [rbp-78h] BYREF
   UNICODE_STRING v34; // [rsp+98h] [rbp-68h] BYREF
   UNICODE_STRING String1; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 (__fastcall *v36)(int, int, int, int, int, int, int, __int64); // [rsp+B8h] [rbp-48h]
+  __int64 (__fastcall *v36)(__int64, __int64, __int64, __int64, int, int, int, __int64); // [rsp+B8h] [rbp-48h]
   __int64 v37; // [rsp+C0h] [rbp-40h] BYREF
   UNICODE_STRING v38; // [rsp+C8h] [rbp-38h] BYREF
   UNICODE_STRING v39; // [rsp+D8h] [rbp-28h] BYREF

@@ -49,7 +49,7 @@ __int64 __fastcall KseAddHardwareId(WCHAR *SourceString)
   }
   RtlInitUnicodeString((PUNICODE_STRING)&DestinationString.Buffer, SourceString);
   KsepCacheLock(v1);
-  v3 = KsepCacheLookup((__int64)v1, (__int64)v8);
+  v3 = KsepCacheLookup(v1, (__int64)v8);
   if ( !v3 )
   {
     Paged = KsepPoolAllocatePaged(0x38uLL);
@@ -68,7 +68,7 @@ LABEL_5:
   {
     if ( v3 )
     {
-      KsepStringFree((__int64)(v3 + 5));
+      KsepStringFree((UNICODE_STRING *)(v3 + 5));
       KsepPoolFreePaged(v3);
     }
   }

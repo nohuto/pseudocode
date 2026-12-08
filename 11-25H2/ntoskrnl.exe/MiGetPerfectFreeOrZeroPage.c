@@ -14,7 +14,7 @@
 __int64 __fastcall MiGetPerfectFreeOrZeroPage(__int64 a1, int a2, int a3)
 {
   char v3; // bl
-  int v5; // edi
+  __int64 v5; // rdi
   __int64 *v6; // rax
   char v7; // r13
   unsigned __int64 v8; // r15
@@ -66,11 +66,11 @@ __int64 __fastcall MiGetPerfectFreeOrZeroPage(__int64 a1, int a2, int a3)
   v8 = (unsigned __int8)a2;
   while ( 1 )
   {
-    if ( !_bittest64(*(const signed __int64 **)(a1 + 16 * (v5 + 928LL) + 8), v8) )
+    if ( !_bittest64(*(const signed __int64 **)(a1 + 16 * ((int)v5 + 928LL) + 8), v8) )
     {
       goto LABEL_22;
     }
-    v9 = (_SLIST_HEADER *)(*(_QWORD *)(a1 + 8LL * v5 + 14944) + 16 * v8);
+    v9 = (_SLIST_HEADER *)(*(_QWORD *)(a1 + 8LL * (int)v5 + 14944) + 16 * v8);
     v10 = RtlpInterlockedPopEntrySList(v9);
     if ( v10 )
     {
@@ -94,7 +94,7 @@ __int64 __fastcall MiGetPerfectFreeOrZeroPage(__int64 a1, int a2, int a3)
     LOBYTE(v13) = 1;
     v33 = v12;
     v23 = 4 * (v8 >> 5);
-    v14 = (volatile signed __int32 *)(v23 + *(_QWORD *)(a1 + 16 * (v5 + 928LL) + 8));
+    v14 = (volatile signed __int32 *)(v23 + *(_QWORD *)(a1 + 16 * ((int)v5 + 928LL) + 8));
     v24 = v12 + 1;
     if ( v12 + 1 <= 0x20 )
     {
@@ -142,14 +142,14 @@ LABEL_17:
       __writecr8(v32);
     }
 LABEL_22:
-    if ( v5 == *((_DWORD *)v26 + 1) )
+    if ( (_DWORD)v5 == *((_DWORD *)v26 + 1) )
     {
       return MiGetPerfectColorHeadPage((__int64)v25);
     }
-    v5 = *((_DWORD *)v26 + 1);
+    LODWORD(v5) = *((_DWORD *)v26 + 1);
   }
   LOBYTE(v17) = 1;
-  v18 = (volatile signed __int32 *)(*(_QWORD *)(a1 + 16 * (v5 + 928LL) + 8) + v23);
+  v18 = (volatile signed __int32 *)(*(_QWORD *)(a1 + 16 * ((int)v5 + 928LL) + 8) + v23);
   if ( v24 <= 0x20 )
   {
     v19 = 1 << v33;
@@ -190,9 +190,9 @@ LABEL_31:
   }
 LABEL_8:
   v10[1].Next = (_SLIST_ENTRY *)CLFS_LSN_NULL_EXT;
-  if ( v5 )
+  if ( (_DWORD)v5 )
   {
-    MiSetOriginalPtePfnFromFreeList((__int64 *)&v10[1]);
+    MiSetOriginalPtePfnFromFreeList(v10 + 1);
 LABEL_10:
     v10->Next = 0LL;
     return (__int64)v10;

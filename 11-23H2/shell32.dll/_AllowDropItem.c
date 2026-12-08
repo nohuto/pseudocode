@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=1
 char __fastcall _AllowDropItem(struct IShellItem *a1)
 {
-  bool v2; // bl
+  char v2; // bl
   int v4; // [rsp+20h] [rbp-28h] BYREF
   void *v5; // [rsp+28h] [rbp-20h] BYREF
 

@@ -123,7 +123,7 @@ __int64 __fastcall CMVPEditControl::_LoadControl(HWND *this, struct IAggregateMu
     2LL,
     v6);
   v26 = 0LL;
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&v26);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&v26);
   if ( CPropertyControlBase::GetAccPropServices((CPropertyControlBase *)this, &v26) >= 0 )
   {
     v28 = PROPID_ACC_NAME;

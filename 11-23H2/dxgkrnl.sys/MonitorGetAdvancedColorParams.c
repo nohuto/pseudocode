@@ -8,7 +8,7 @@
  *     ?AcquireMonitorShared@MONITOR_MGR@@SA?AV?$RESOURCE_LOCK_ACCESSOR@$$CBVDXGMONITOR@@@@PEAUHDXGMONITOR__@@@Z
  */
 
-__int64 __fastcall MonitorGetAdvancedColorParams(__int64 a1, _BYTE *a2, __int64 a3, __int64 a4)
+__int64 __fastcall MonitorGetAdvancedColorParams(__int64 a1, _BYTE *a2, _D3DKMDT_MONITOR_SOURCE_MODE *a3, __int64 a4)
 {
   __int64 v8; // rax
   unsigned int v9; // ebx
@@ -16,15 +16,15 @@ __int64 __fastcall MonitorGetAdvancedColorParams(__int64 a1, _BYTE *a2, __int64 
   __m128i v11; // xmm1
   unsigned __int64 v12; // xmm0_8
   bool v13; // zf
-  int v14; // ecx
-  int v15; // edx
-  int v16; // r9d
+  UINT v14; // ecx
+  UINT v15; // edx
+  UINT v16; // r9d
   __int64 v17; // rdx
   unsigned int v18; // ecx
   bool v19; // cl
   __m128i v20; // xmm0
   __m128i v21; // xmm1
-  int v22; // ecx
+  UINT v22; // ecx
   __int64 v23; // rcx
   unsigned int v24; // edx
   unsigned int v25; // edx
@@ -44,29 +44,29 @@ __int64 __fastcall MonitorGetAdvancedColorParams(__int64 a1, _BYTE *a2, __int64 
       v20 = *(__m128i *)(v10 + 344);
       *(_WORD *)a4 = 0;
       v21 = *(__m128i *)(v10 + 360);
-      *(_QWORD *)a3 = v20.m128i_i64[0];
-      *(_QWORD *)(a3 + 8) = _mm_srli_si128(v20, 8).m128i_u64[0];
-      *(_DWORD *)(a3 + 16) = v21.m128i_i32[0];
-      *(_DWORD *)(a3 + 20) = v21.m128i_i32[1];
-      *(_QWORD *)(a3 + 24) = _mm_srli_si128(v21, 8).m128i_u64[0];
-      *(_DWORD *)(a3 + 32) = *(_DWORD *)(v10 + 376);
+      *(_QWORD *)&a3->Id = v20.m128i_i64[0];
+      *(_QWORD *)&a3->VideoSignalInfo.VideoStandard = _mm_srli_si128(v20, 8).m128i_u64[0];
+      a3->VideoSignalInfo.TotalSize.cy = v21.m128i_i32[0];
+      a3->VideoSignalInfo.ActiveSize.cx = v21.m128i_u32[1];
+      *(_QWORD *)&a3->VideoSignalInfo.ActiveSize.cy = _mm_srli_si128(v21, 8).m128i_u64[0];
+      a3->VideoSignalInfo.VSyncFreq.Denominator = *(_DWORD *)(v10 + 376);
       v22 = *(_DWORD *)(v10 + 380);
-      *(_DWORD *)(a3 + 36) = v22;
-      *(_DWORD *)(a3 + 40) = v22;
+      a3->VideoSignalInfo.HSyncFreq.Numerator = v22;
+      a3->VideoSignalInfo.HSyncFreq.Denominator = v22;
       v19 = 0;
     }
     else
     {
       v11 = *(__m128i *)(v10 + 252);
       v12 = _mm_srli_si128(*(__m128i *)(v10 + 236), 8).m128i_u64[0];
-      *(_QWORD *)a3 = *(_QWORD *)(v10 + 236);
-      *(_QWORD *)(a3 + 8) = v12;
-      *(_DWORD *)(a3 + 16) = v11.m128i_i32[0];
-      *(_DWORD *)(a3 + 20) = v11.m128i_i32[1];
+      *(_QWORD *)&a3->Id = *(_QWORD *)(v10 + 236);
+      *(_QWORD *)&a3->VideoSignalInfo.VideoStandard = v12;
+      a3->VideoSignalInfo.TotalSize.cy = v11.m128i_i32[0];
+      a3->VideoSignalInfo.ActiveSize.cx = v11.m128i_u32[1];
       v11.m128i_i64[0] = _mm_srli_si128(v11, 8).m128i_u64[0];
-      *(_DWORD *)(a3 + 24) = v11.m128i_i32[0];
+      a3->VideoSignalInfo.ActiveSize.cy = v11.m128i_i32[0];
       v13 = *a2 == 0;
-      *(_DWORD *)(a3 + 28) = v11.m128i_i32[1];
+      a3->VideoSignalInfo.VSyncFreq.Numerator = v11.m128i_u32[1];
       if ( v13 )
       {
         v14 = *(_DWORD *)(v10 + 320);
@@ -79,9 +79,9 @@ __int64 __fastcall MonitorGetAdvancedColorParams(__int64 a1, _BYTE *a2, __int64 
         v15 = *(_DWORD *)(v10 + 328);
         v16 = *(_DWORD *)(v10 + 324);
       }
-      *(_DWORD *)(a3 + 32) = v16;
-      *(_DWORD *)(a3 + 36) = v15;
-      *(_DWORD *)(a3 + 40) = v14;
+      a3->VideoSignalInfo.VSyncFreq.Denominator = v16;
+      a3->VideoSignalInfo.HSyncFreq.Numerator = v15;
+      a3->VideoSignalInfo.HSyncFreq.Denominator = v14;
       v17 = *(_QWORD *)(v10 + 228);
       v18 = *(_DWORD *)(v10 + 336) - 1;
       *(_BYTE *)a4 = 0;
@@ -103,7 +103,7 @@ __int64 __fastcall MonitorGetAdvancedColorParams(__int64 a1, _BYTE *a2, __int64 
     {
       v25 = *(_DWORD *)(v23 + 316) / 0x2710u;
     }
-    *(_DWORD *)(a3 + 44) = v25;
+    *((_DWORD *)&a3->VideoSignalInfo.HSyncFreq + 2) = v25;
     v9 = 0;
   }
   else

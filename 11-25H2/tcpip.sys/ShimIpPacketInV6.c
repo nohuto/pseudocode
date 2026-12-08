@@ -20,7 +20,7 @@ __int64 __fastcall ShimIpPacketInV6(
         char a6,
         int a7,
         __int64 a8,
-        __int64 a9)
+        const NET_BUFFER_LIST *a9)
 {
   int v9; // ebx
   unsigned int v14; // r14d
@@ -128,7 +128,7 @@ __int64 __fastcall ShimIpPacketInV6(
   LODWORD(v60[19]) = *v15;
   LODWORD(v60[18]) = 3;
   LODWORD(v58[35]) = *(_DWORD *)(v46 + 20);
-  v21 = KfdClassify(2LL, (__int64)v43, (__int64)v58, a9, 0LL, (__int64)v48);
+  v21 = KfdClassify(2LL, (__int64)v43, (__int64)v58, (__int64)a9, 0LL, (__int64)v48);
   if ( v21 )
   {
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -161,7 +161,7 @@ LABEL_11:
     memset(v59, 0, 0x2A8uLL);
     if ( a9 )
     {
-      v23 = *(_QWORD *)(a9 + 248) & 0x7FFFFFFFFFFFFFFFLL;
+      v23 = (__int64)a9->NetBufferListInfo[13] & 0x7FFFFFFFFFFFFFFFLL;
     }
     else
     {
@@ -215,7 +215,7 @@ LABEL_11:
       *((_QWORD *)v24 + 4) = v36;
       LODWORD(v59[0]) = v38 | 1;
       v59[1] = v39;
-      v40 = KfdClassify(3LL, (__int64)v43, (__int64)v59, a9, 0LL, (__int64)v53);
+      v40 = KfdClassify(3LL, (__int64)v43, (__int64)v59, (__int64)a9, 0LL, (__int64)v53);
       if ( v40 )
       {
         WfpReportSysErrorAsNtStatus(v41, "KfdClassify", v40);

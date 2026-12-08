@@ -125,7 +125,7 @@ __int64 ExInitializePoolTracker()
           *(_DWORD *)(PoolTrackTable + 80 * v11) = 1819242320;
           *(_DWORD *)v7 = 1819242320;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

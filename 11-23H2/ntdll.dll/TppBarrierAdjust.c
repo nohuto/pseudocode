@@ -85,7 +85,7 @@ int __fastcall TppBarrierAdjust(_RTL_SRWLOCK *a1, int a2, int a3)
   }
   else if ( v3 )
   {
-    TppItePush((signed __int64 *)&a1[2], v14);
+    TppItePush(a1 + 2, v14);
     RtlReleaseSRWLockShared(a1 + 1);
     LODWORD(v11) = NtWaitForAlertByThreadId(&a1[2], 0LL);
   }

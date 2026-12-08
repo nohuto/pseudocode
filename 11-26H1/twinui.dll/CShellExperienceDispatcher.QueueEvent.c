@@ -36,7 +36,7 @@ __int64 __fastcall CShellExperienceDispatcher::QueueEvent(
   struct Windows::Foundation::Collections::IPropertySet *v15; // rdi
   unsigned __int64 v16; // rbx
   UINT32 v17; // edx
-  const WCHAR *v18; // rcx
+  const unsigned __int16 *v18; // rcx
   int v19; // ebx
   struct Windows::Foundation::Collections::IPropertySet *v20; // r9
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rbx

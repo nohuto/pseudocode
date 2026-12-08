@@ -25,18 +25,18 @@ __int64 __fastcall GetRegisteredLockscreenApps(
         unsigned int *a6)
 {
   void *v6; // r10
-  unsigned int v9; // r14d
+  __int64 v9; // r14
   HKEY v10; // r15
   void *v11; // rcx
   int v12; // ebx
   int v13; // eax
-  void *v14; // rsi
-  void *v15; // rax
+  char *v14; // rsi
+  char *v15; // rax
   size_t v16; // rax
   const wchar_t *v17; // rax
   LSTATUS v18; // eax
   LSTATUS v19; // eax
-  DWORD v20; // edi
+  unsigned int v20; // edi
   char v21; // r12
   LSTATUS v22; // eax
   __int64 v23; // rdx
@@ -64,18 +64,18 @@ __int64 __fastcall GetRegisteredLockscreenApps(
   *a6 = 0;
   if ( a1 == 1 )
   {
-    v9 = 1;
+    LODWORD(v9) = 1;
   }
   else if ( a1 == 2 )
   {
-    v9 = 7;
+    LODWORD(v9) = 7;
   }
   else
   {
     v9 = a1 == 16;
   }
   v10 = 0LL;
-  v37 = v9;
+  v37 = (unsigned int)v9;
   hKey = 0LL;
   if ( !a5 )
   {
@@ -83,7 +83,7 @@ __int64 __fastcall GetRegisteredLockscreenApps(
   }
   *a5 = 0LL;
   hMem = 0LL;
-  v12 = ULongLongMult(v9, 8uLL, (unsigned __int64 *)&hMem);
+  v12 = ULongLongMult((unsigned int)v9, 8uLL, (unsigned __int64 *)&hMem);
   if ( v12 >= 0 )
   {
     v13 = CTCoAllocPolicy::Alloc(v11, 1, (SIZE_T)hMem, (void **)&hKey);
@@ -104,9 +104,9 @@ LABEL_60:
     }
     v14 = 0LL;
     hKey = 0LL;
-    if ( is_mul_ok(v9, 8uLL) )
+    if ( is_mul_ok((unsigned int)v9, 8uLL) )
     {
-      v15 = CoTaskMemAlloc(8LL * v9);
+      v15 = (char *)CoTaskMemAlloc(8LL * (unsigned int)v9);
       v14 = v15;
       if ( v15 )
       {
@@ -164,13 +164,13 @@ LABEL_58:
       if ( v12 != -2147024894 )
       {
 LABEL_53:
-        if ( v9 )
+        if ( (_DWORD)v9 )
         {
           v26 = v37;
           v27 = (LPVOID *)v10;
           do
           {
-            CoTaskMemFree_0(*(LPVOID *)((char *)v27 + (_BYTE *)v14 - (_BYTE *)v10));
+            CoTaskMemFree_0(*(LPVOID *)((char *)v27 + v14 - (char *)v10));
             if ( a5 )
             {
               CoTaskMemFree_0(*v27);
@@ -201,7 +201,7 @@ LABEL_53:
         {
           while ( 1 )
           {
-            if ( v20 >= cSubKeys || v20 >= v9 )
+            if ( v20 >= cSubKeys || v20 >= (unsigned int)v9 )
             {
               goto LABEL_52;
             }
@@ -218,7 +218,7 @@ LABEL_53:
               if ( SHRegGetDWORD(hKey, pszName, L"UiOrder", &v29) >= 0 )
               {
                 v25 = v29;
-                if ( v29 < v9 && !*((_QWORD *)v14 + v29) )
+                if ( v29 < (unsigned int)v9 && !*(_QWORD *)&v14[8 * v29] )
                 {
                   break;
                 }
@@ -242,21 +242,21 @@ LABEL_51:
           }
           if ( v21 )
           {
-            v12 = SHRegAllocData(hKey, pszName, L"ParentAppId", 2u, (void **)v14 + v25);
+            v12 = SHRegAllocData(hKey, pszName, L"ParentAppId", 2u, (void **)&v14[8 * v25]);
             if ( v12 >= 0 )
             {
               goto LABEL_47;
             }
             v25 = v29;
           }
-          v12 = _AllocString<CTCoAllocPolicy>(v24, v23, pszName, (_QWORD *)v14 + v25);
+          v12 = _AllocString<CTCoAllocPolicy>(v24, v23, pszName, (HSTRING_HEADER *)&v14[8 * v25]);
 LABEL_47:
           if ( v12 != -2147024894 )
           {
             goto LABEL_51;
           }
-          CoTaskMemFree_0(*((LPVOID *)v14 + v29));
-          *((_QWORD *)v14 + v29) = 0LL;
+          CoTaskMemFree_0(*(LPVOID *)&v14[8 * v29]);
+          *(_QWORD *)&v14[8 * v29] = 0LL;
           if ( a5 )
           {
             CoTaskMemFree_0(*((LPVOID *)v10 + v29));

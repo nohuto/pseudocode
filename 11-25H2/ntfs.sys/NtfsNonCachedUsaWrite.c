@@ -88,7 +88,7 @@ __int64 __fastcall NtfsNonCachedUsaWrite(__int64 a1, __int64 a2, __int64 a3, LAR
         IoStatus = 0LL;
         if ( (*(_DWORD *)(v8 + 24) & 0x400000) == 0 )
         {
-          Buffer = NtfsMapUserBufferNoRaise(a2, 32);
+          Buffer = NtfsMapUserBufferNoRaise((_IRP *)a2, 32);
           v42 = Buffer;
           if ( Buffer )
           {

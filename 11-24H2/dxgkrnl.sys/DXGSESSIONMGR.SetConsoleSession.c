@@ -23,8 +23,8 @@ void __fastcall DXGSESSIONMGR::SetConsoleSession(CTTMDEVICE **this, char a2)
 {
   char v2; // r14
   struct DXGSESSIONDATA *SessionData; // r12
-  struct DXGSESSIONDATA **v5; // rdi
-  struct DXGSESSIONDATA **v6; // rbx
+  CTTMDEVICE **v5; // rdi
+  CTTMDEVICE **v6; // rbx
   CTTMDEVICE *v7; // r14
   CTTMDEVICE *v8; // r13
   CTTMDEVICE *v9; // rcx

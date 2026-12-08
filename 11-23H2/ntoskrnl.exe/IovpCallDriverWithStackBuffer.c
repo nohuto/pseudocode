@@ -36,7 +36,7 @@ __int64 __fastcall IovpCallDriverWithStackBuffer(struct _DEVICE_OBJECT *Object, 
     qword_140D70500 = (ULONG_PTR)a2;
     goto LABEL_7;
   }
-  if ( !IovpValidateDeviceObject((__int64)Object) && !_bittest((const signed __int32 *)&VfRuleClasses, 0x16u) )
+  if ( !IovpValidateDeviceObject(Object) && !_bittest((const signed __int32 *)&VfRuleClasses, 0x16u) )
   {
     v7 = KeAcquireSpinLockRaiseToDpc(&VfBugcheckTmpDataLock);
     BugCheckParameter1 = 4LL;
@@ -65,7 +65,7 @@ LABEL_7:
       }
     }
   }
-  VfBeforeCallDriver((__int64)Object, (ULONG_PTR)a2, (__int64)v13);
+  VfBeforeCallDriver(Object, a2, (__int64)v13);
   if ( (IopFunctionPointerMask & 2) != 0 )
   {
     v10 = IopPerfCallDriver(Object, a2);

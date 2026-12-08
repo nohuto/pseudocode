@@ -371,7 +371,7 @@ LABEL_86:
     HvMarkBaseBlockDirty(v5);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v5 + 80));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v5 + 80));
     }
     KeAbPostRelease(v5 + 80);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 72), 0LL, 17LL) != 17 )

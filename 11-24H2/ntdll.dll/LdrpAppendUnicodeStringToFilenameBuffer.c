@@ -27,12 +27,18 @@ __int64 __fastcall LdrpAppendUnicodeStringToFilenameBuffer(unsigned __int16 *a1,
     return 0LL;
   }
   v5 = v2 + 2 + *a1;
-  if ( v5 > a1[1] )
+  if ( v5 <= a1[1] )
   {
-    if ( v5 > 0xFFFE )
-    {
-      return 3221225734LL;
-    }
+LABEL_3:
+    memmove((void *)(*((_QWORD *)a1 + 1) + *a1), a2[1], *(unsigned __int16 *)a2);
+    v6 = (unsigned __int16)(*(_WORD *)a2 + *a1);
+    v7 = *((_QWORD *)a1 + 1);
+    *a1 = v6;
+    *(_WORD *)(v7 + 2 * (v6 >> 1)) = 0;
+    return 0LL;
+  }
+  if ( v5 <= 0xFFFE )
+  {
     v9 = v5 + 63;
     v10 = (unsigned __int16 *)*((_QWORD *)a1 + 1);
     v11 = v9 & 0xFFFFFFC0;
@@ -62,11 +68,7 @@ __int64 __fastcall LdrpAppendUnicodeStringToFilenameBuffer(unsigned __int16 *a1,
     }
     *((_QWORD *)a1 + 1) = Atom;
     a1[1] = v11;
+    goto LABEL_3;
   }
-  memmove((void *)(*((_QWORD *)a1 + 1) + *a1), a2[1], *(unsigned __int16 *)a2);
-  v6 = (unsigned __int16)(*(_WORD *)a2 + *a1);
-  v7 = *((_QWORD *)a1 + 1);
-  *a1 = v6;
-  *(_WORD *)(v7 + 2 * (v6 >> 1)) = 0;
-  return 0LL;
+  return 3221225734LL;
 }

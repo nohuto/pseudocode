@@ -16,7 +16,7 @@ void __fastcall PinHistory::ForEachOperationInTimeWindow(__int64 a1, __int64 a2,
   __int64 v7; // rsi
   __int64 v8; // rbp
   __int64 v9; // rcx
-  __int64 v10; // [rsp+20h] [rbp-28h] BYREF
+  RTL_SRWLOCK v10; // [rsp+20h] [rbp-28h] BYREF
   __int64 v11; // [rsp+28h] [rbp-20h] BYREF
   __int64 v12; // [rsp+30h] [rbp-18h]
 

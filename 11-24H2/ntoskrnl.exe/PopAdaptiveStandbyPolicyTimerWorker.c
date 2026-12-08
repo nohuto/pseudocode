@@ -41,9 +41,9 @@ void PopAdaptiveStandbyPolicyTimerWorker()
   if ( byte_140F07F90 )
   {
     byte_140F07F90 = 0;
-    PopAdaptiveStandbyHandleBatteryUpdate((__int64)&PopAdaptiveStandbyContext, 0LL);
+    PopAdaptiveStandbyHandleBatteryUpdate((__int64)PopAdaptiveStandbyContext, 0LL);
   }
-  PopReleaseRwLock(&PopAdaptiveStandbyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
     tlgWriteTransfer_EtwWriteTransfer(

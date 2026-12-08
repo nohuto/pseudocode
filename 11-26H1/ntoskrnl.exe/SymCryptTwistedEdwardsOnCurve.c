@@ -13,7 +13,7 @@
 
 __int64 __fastcall SymCryptTwistedEdwardsOnCurve(_QWORD *a1, __int64 a2, __int64 a3)
 {
-  _DWORD *v3; // r15
+  _KTIMER *v3; // r15
   __int64 v6; // rdi
   __int64 i; // rbx
   __int64 v8; // rdi
@@ -23,7 +23,7 @@ __int64 __fastcall SymCryptTwistedEdwardsOnCurve(_QWORD *a1, __int64 a2, __int64
   __int128 v13; // [rsp+30h] [rbp-68h]
   __int128 v14; // [rsp+40h] [rbp-58h]
 
-  v3 = (_DWORD *)a1[77];
+  v3 = (_KTIMER *)a1[77];
   v13 = 0LL;
   v14 = 0LL;
   v6 = (unsigned int)SymCryptSizeofModElementFromModulus((__int64)v3);

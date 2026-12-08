@@ -7,7 +7,7 @@
  *     ?AcquireMonitorShared@MONITOR_MGR@@SA?AV?$RESOURCE_LOCK_ACCESSOR@$$CBVDXGMONITOR@@@@PEAUHDXGMONITOR__@@@Z
  */
 
-__int64 __fastcall MonitorGetAdvancedColorMetadataOverride(__int64 a1, __int64 a2)
+__int64 __fastcall MonitorGetAdvancedColorMetadataOverride(__int64 a1, struct _D3DDDI_HDR_METADATA_HDR10 *a2)
 {
   __int64 v3; // rbx
   unsigned int v4; // edi
@@ -23,9 +23,9 @@ __int64 __fastcall MonitorGetAdvancedColorMetadataOverride(__int64 a1, __int64 a
   if ( v7 )
   {
     v5 = *(_QWORD *)(v7 + 224);
-    *(_OWORD *)a2 = *(_OWORD *)(v5 + 400);
-    *(_QWORD *)(a2 + 16) = *(_QWORD *)(v5 + 416);
-    *(_DWORD *)(a2 + 24) = *(_DWORD *)(v5 + 424);
+    *(_OWORD *)a2->RedPrimary = *(_OWORD *)(v5 + 400);
+    *(_QWORD *)&a2->MaxMasteringLuminance = *(_QWORD *)(v5 + 416);
+    *(_DWORD *)&a2->MaxContentLightLevel = *(_DWORD *)(v5 + 424);
     v4 = 0;
   }
   else

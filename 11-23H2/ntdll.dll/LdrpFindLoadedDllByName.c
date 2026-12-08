@@ -48,7 +48,7 @@ __int64 __fastcall LdrpFindLoadedDllByName(
   v8 = String1;
   if ( !String1 )
   {
-    LdrpGetBaseNameFromFullName((__int64)a2, (__int64)v29);
+    LdrpGetBaseNameFromFullName(a2, (__int64)v29);
     v8 = (PCUNICODE_STRING)v29;
   }
   v9 = 0;

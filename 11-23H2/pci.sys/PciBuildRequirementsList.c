@@ -52,7 +52,7 @@ __int64 __fastcall PciBuildRequirementsList(__int64 a1, _QWORD *a2)
   ULONG v31; // r9d
   unsigned __int8 v32; // al
   unsigned __int8 v33; // r13
-  const signed __int16 *v34; // rcx
+  __int64 v34; // rcx
   __int64 v35; // r14
   unsigned __int64 v36; // rsi
   unsigned int v37; // edi
@@ -272,7 +272,7 @@ LABEL_26:
     goto LABEL_44;
   }
   v33 = Size[1];
-  v34 = (const signed __int16 *)(a1 + 492);
+  v34 = a1 + 492;
   do
   {
     *v29 = 65537;
@@ -280,7 +280,7 @@ LABEL_26:
     v36 = a1 + 488;
     v37 = 0;
     Size[1] = 0;
-    v38 = v34;
+    v38 = (const signed __int16 *)v34;
     do
     {
       v39 = *((_BYTE *)v38 - 3);
@@ -288,7 +288,7 @@ LABEL_26:
       {
         if ( v60 && v39 == 1 )
         {
-          NullResourceRequirement((_WORD *)v35);
+          NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)v35);
           v35 += 32LL;
           v47 = v55 + 1;
           goto LABEL_59;
@@ -413,7 +413,7 @@ LABEL_41:
       *(_DWORD *)(v35 + 108) = 1;
       v35 += 128LL;
     }
-    v34 = (const signed __int16 *)(a1 + 492);
+    v34 = a1 + 492;
     v29 = (_DWORD *)v35;
     v31 = v42 + (_DWORD)DeviceRegKey;
     v30 = v61 + 1;

@@ -26,25 +26,23 @@ __int64 __fastcall RIMSendLatencyMgtDeviceRequest(UNICODE_STRING *a1, int a2)
   __int64 UserSessionState; // rax
   __int64 v11; // rdx
   int Status; // edi
-  __int64 v13; // r8
-  _HIDP_PREPARSED_DATA *v14; // r14
-  ULONG v15; // ebx
+  _HIDP_PREPARSED_DATA *v13; // r14
+  ULONG v14; // ebx
   NTSTATUS SpecificButtonCaps; // eax
-  _FILE_OBJECT *v17; // r13
-  CHAR *v18; // rax
-  CHAR *v19; // rsi
-  PIRP v20; // rax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  _IRP *v23; // rdi
+  _FILE_OBJECT *v16; // r13
+  CHAR *v17; // rax
+  CHAR *v18; // rsi
+  PIRP v19; // rax
+  __int64 v20; // rdx
+  _IRP *v21; // rdi
   LARGE_INTEGER PerformanceCounter; // rbx
-  LARGE_INTEGER v25; // rax
-  char v26; // bl
-  char v27; // si
-  __int64 v28; // rax
-  char v30; // bl
-  char v31; // di
-  __int64 v32; // rax
+  LARGE_INTEGER v23; // rax
+  char v24; // bl
+  char v25; // si
+  __int64 v26; // rax
+  char v28; // bl
+  char v29; // di
+  __int64 v30; // rax
   PHIDP_BUTTON_CAPS ButtonCaps; // [rsp+28h] [rbp-E0h]
   PUSHORT ButtonCapsLength; // [rsp+30h] [rbp-D8h]
   PHIDP_PREPARSED_DATA PreparsedData; // [rsp+38h] [rbp-D0h]
@@ -55,15 +53,15 @@ __int64 __fastcall RIMSendLatencyMgtDeviceRequest(UNICODE_STRING *a1, int a2)
   PDEVICE_OBJECT DeviceObject; // [rsp+78h] [rbp-90h] BYREF
   HANDLE Handle; // [rsp+80h] [rbp-88h] BYREF
   _KEVENT Event; // [rsp+88h] [rbp-80h] BYREF
-  _IO_STATUS_BLOCK v43; // [rsp+A0h] [rbp-68h] BYREF
-  _HIDP_BUTTON_CAPS v44; // [rsp+B8h] [rbp-50h] BYREF
+  _IO_STATUS_BLOCK v41; // [rsp+A0h] [rbp-68h] BYREF
+  _HIDP_BUTTON_CAPS v42; // [rsp+B8h] [rbp-50h] BYREF
 
   *(_QWORD *)UsageLength = 0LL;
   DeviceObject = 0LL;
   Handle = 0LL;
   memset(&Event, 0, sizeof(Event));
-  v43 = 0LL;
-  memset(&v44, 0, sizeof(v44));
+  v41 = 0LL;
+  memset(&v42, 0, sizeof(v42));
   v4 = *(_QWORD *)&a1[29].Length;
   UsageList[0] = 1;
   InputTraceLogging::RIM::DeliverLatencyRequest((const struct RIMDEV *)a1, a2 != 0, v5);
@@ -76,7 +74,7 @@ __int64 __fastcall RIMSendLatencyMgtDeviceRequest(UNICODE_STRING *a1, int a2)
   v9 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v8 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v6);
     HIDWORD(IoStatusBlock) = HIDWORD(a1);
     WPP_RECORDER_AND_TRACE_SF_qDDd(
       WPP_GLOBAL_Control->Logger,
@@ -91,59 +89,59 @@ __int64 __fastcall RIMSendLatencyMgtDeviceRequest(UNICODE_STRING *a1, int a2)
   Status = RIMGetDeviceObjectPointer(a1 + 12, v6, v7, &Handle, (PVOID *)UsageLength, &DeviceObject);
   if ( Status >= 0 )
   {
-    v14 = *(_HIDP_PREPARSED_DATA **)(v4 + 16);
-    v15 = *(unsigned __int16 *)(v4 + 48);
-    SpecificButtonCaps = HidP_GetSpecificButtonCaps(HidP_Feature, 0xDu, 0, 0x60u, &v44, UsageList, v14);
-    v17 = *(_FILE_OBJECT **)UsageLength;
+    v13 = *(_HIDP_PREPARSED_DATA **)(v4 + 16);
+    v14 = *(unsigned __int16 *)(v4 + 48);
+    SpecificButtonCaps = HidP_GetSpecificButtonCaps(HidP_Feature, 0xDu, 0, 0x60u, &v42, UsageList, v13);
+    v16 = *(_FILE_OBJECT **)UsageLength;
     Status = SpecificButtonCaps;
     if ( SpecificButtonCaps >= 0 )
     {
-      v18 = (CHAR *)Win32AllocPoolZInitImpl(64LL, v15, 1768321874LL);
-      v19 = v18;
-      if ( v18 )
+      v17 = (CHAR *)Win32AllocPoolZInitImpl(64LL, v14, 1768321874LL);
+      v18 = v17;
+      if ( v17 )
       {
-        *v18 = v44.ReportID;
+        *v17 = v42.ReportID;
         if ( !a2
           || (UsageList[2] = 96,
               UsageLength[0] = 1,
-              Status = HidP_SetUsages(HidP_Feature, 0xDu, 0, &UsageList[2], UsageLength, v14, v18, v15),
+              Status = HidP_SetUsages(HidP_Feature, 0xDu, 0, &UsageList[2], UsageLength, v13, v17, v14),
               Status >= 0) )
         {
           KeInitializeEvent(&Event, NotificationEvent, 0);
-          v20 = IoBuildDeviceIoControlRequest(0xB0191u, DeviceObject, v19, v15, 0LL, 0, 0, &Event, &v43);
-          v23 = v20;
-          if ( v20 )
+          v19 = IoBuildDeviceIoControlRequest(0xB0191u, DeviceObject, v18, v14, 0LL, 0, 0, &Event, &v41);
+          v21 = v19;
+          if ( v19 )
           {
-            v20->Tail.Overlay.CurrentStackLocation[-1].FileObject = v17;
+            v19->Tail.Overlay.CurrentStackLocation[-1].FileObject = v16;
             PerformanceCounter = KeQueryPerformanceCounter(0LL);
-            Status = IofCallDriver(DeviceObject, v23);
+            Status = IofCallDriver(DeviceObject, v21);
             if ( Status == 259 )
             {
               KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
-              Status = v43.Status;
+              Status = v41.Status;
             }
-            v25 = KeQueryPerformanceCounter(0LL);
+            v23 = KeQueryPerformanceCounter(0LL);
             RimTelemetry::LogBlockingIoControlRequest(
               "SendLatencyMgtReq",
               (struct RIMDEV *const)a1,
-              (unsigned __int64)(1000 * (v25.QuadPart - PerformanceCounter.QuadPart)) / gliQpcFreq.QuadPart,
+              (unsigned __int64)(1000 * (v23.QuadPart - PerformanceCounter.QuadPart)) / gliQpcFreq.QuadPart,
               Status,
               0);
           }
           else
           {
-            v30 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            v28 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
                && WPP_GLOBAL_Control->Level >= 3u;
-            v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( v30 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v29 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( v28 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              v32 = W32GetUserSessionState(WPP_GLOBAL_Control, v21, v22);
+              v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
               WPP_RECORDER_AND_TRACE_SF_(
                 WPP_GLOBAL_Control->Logger,
-                v30,
-                v31,
-                *(void **)(v32 + 20504),
+                v28,
+                v29,
+                *(void **)(v30 + 20504),
                 3u,
                 1u,
                 0x46u,
@@ -152,29 +150,29 @@ __int64 __fastcall RIMSendLatencyMgtDeviceRequest(UNICODE_STRING *a1, int a2)
             Status = -1073741668;
           }
         }
-        GreDeleteFastMutex(v19);
+        GreDeleteFastMutex(v18);
       }
       else
       {
         Status = -1073741670;
       }
     }
-    ObfDereferenceObject(v17);
+    ObfDereferenceObject(v16);
     ZwClose(Handle);
   }
-  v26 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v24 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
      && WPP_GLOBAL_Control->Level >= 2u;
-  v27 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-  if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  v25 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  if ( v24 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v11, v13);
+    v26 = W32GetUserSessionState(WPP_GLOBAL_Control, v11);
     LODWORD(IoStatusBlock) = Status;
     WPP_RECORDER_AND_TRACE_SF_d(
       WPP_GLOBAL_Control->Logger,
-      v26,
-      v27,
-      *(void **)(v28 + 20504),
+      v24,
+      v25,
+      *(void **)(v26 + 20504),
       2u,
       1u,
       0x47u,

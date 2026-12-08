@@ -17,26 +17,26 @@
  *     memset_0
  */
 
-_BOOL8 __fastcall MmUpdateMdlTracker(unsigned __int64 a1, struct _LIST_ENTRY *a2, struct _LIST_ENTRY *a3)
+_BOOL8 __fastcall MmUpdateMdlTracker(struct _MDL *a1, struct _LIST_ENTRY *a2, struct _LIST_ENTRY *a3)
 {
-  PEPROCESS v3; // r9
-  struct _LIST_ENTRY *Flink; // rbx
-  LONG *p_Blink; // rdi
+  struct _EPROCESS *Process; // r9
+  _QWORD *LockedPagesList; // rbx
+  LONG *v8; // rdi
   LONG *v9; // rcx
   KIRQL v10; // si
 
-  v3 = *(PEPROCESS *)(a1 + 16);
-  if ( !v3 )
+  Process = a1->Process;
+  if ( !Process )
   {
-    v3 = PsInitialSystemProcess;
+    Process = (struct _EPROCESS *)PsInitialSystemProcess;
   }
-  Flink = v3[2].Header.WaitListHead.Flink;
-  if ( !Flink )
+  LockedPagesList = Process->LockedPagesList;
+  if ( !LockedPagesList )
   {
     return 0LL;
   }
-  p_Blink = (LONG *)&Flink[1].Blink;
-  v9 = (LONG *)&Flink[1].Blink;
+  v8 = (LONG *)(LockedPagesList + 3);
+  v9 = (LONG *)(LockedPagesList + 3);
   if ( KeGetCurrentIrql() == 2 )
   {
     v10 = 17;
@@ -47,30 +47,30 @@ _BOOL8 __fastcall MmUpdateMdlTracker(unsigned __int64 a1, struct _LIST_ENTRY *a2
     v10 = ExAcquireSpinLockExclusive(v9);
   }
 LABEL_6:
-  for ( Flink = Flink->Flink; Flink; Flink = Flink->Blink )
+  for ( LockedPagesList = (_QWORD *)*LockedPagesList; LockedPagesList; LockedPagesList = (_QWORD *)LockedPagesList[1] )
   {
-    if ( (struct _LIST_ENTRY *)a1 < Flink[1].Blink )
+    if ( (unsigned __int64)a1 < LockedPagesList[3] )
     {
       goto LABEL_6;
     }
-    if ( (struct _LIST_ENTRY *)a1 <= Flink[1].Blink )
+    if ( (unsigned __int64)a1 <= LockedPagesList[3] )
     {
       break;
     }
   }
-  if ( Flink && (a2 || a3) )
+  if ( LockedPagesList && (a2 || a3) )
   {
-    Flink[4].Blink = a2;
-    Flink[5].Flink = a3;
-    memset_0(&Flink[5].Blink, 0, 0x60uLL);
+    LockedPagesList[9] = a2;
+    LockedPagesList[10] = a3;
+    memset_0(LockedPagesList + 11, 0, 0x60uLL);
   }
   if ( v10 == 17 )
   {
-    ExReleaseSpinLockExclusiveFromDpcLevel(p_Blink);
+    ExReleaseSpinLockExclusiveFromDpcLevel(v8);
   }
   else
   {
-    ExReleaseSpinLockExclusive(p_Blink, v10);
+    ExReleaseSpinLockExclusive(v8, v10);
   }
-  return Flink != 0LL;
+  return LockedPagesList != 0LL;
 }

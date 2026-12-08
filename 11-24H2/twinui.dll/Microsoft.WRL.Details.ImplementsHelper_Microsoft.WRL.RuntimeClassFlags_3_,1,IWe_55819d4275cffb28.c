@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   unsigned int v8; // r8d
   const struct _GUID *v9; // rcx
   const struct _GUID *v10; // rcx
-  _DWORD *v11; // r9
+  struct _GUID *v11; // r9
 
   if ( *(_DWORD *)a2 == 56
     && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000038_0000_0000_c000_000000000046.Data2

@@ -7,28 +7,28 @@
  *     <none>
  */
 
-__int64 __fastcall KeAbInitializeDpc(__int64 a1, __int16 a2)
+__int64 __fastcall KeAbInitializeDpc(struct _KPRCB *a1, __int16 a2)
 {
   bool v2; // zf
-  void *v3; // rax
+  KDEFERRED_ROUTINE *v3; // rax
   __int64 result; // rax
 
   v2 = (KiAbpGlobalState & 1) == 0;
-  v3 = AutoBoost::KiAbpDeferredProcessingWorker;
-  *(_DWORD *)(a1 + 37440) = 275;
-  *(_QWORD *)(a1 + 37472) = 0LL;
-  *(_QWORD *)(a1 + 37496) = 0LL;
-  *(_QWORD *)(a1 + 37456) = 0LL;
+  v3 = (KDEFERRED_ROUTINE *)AutoBoost::KiAbpDeferredProcessingWorker;
+  a1->AbDpc.TargetInfoAsUlong = 275;
+  a1->AbDpc.DeferredContext = 0LL;
+  a1->AbDpc.DpcData = 0LL;
+  a1->AbDpc.ProcessorHistory = 0LL;
   if ( v2 )
   {
-    v3 = LegacyAutoBoost::KiAbpDeferredProcessingWorker;
+    v3 = (KDEFERRED_ROUTINE *)LegacyAutoBoost::KiAbpDeferredProcessingWorker;
   }
-  *(_QWORD *)(a1 + 37464) = v3;
-  result = *(_QWORD *)(a1 + 37496);
+  a1->AbDpc.DeferredRoutine = v3;
+  result = (__int64)a1->AbDpc.DpcData;
   if ( !result )
   {
     result = 2048LL;
-    *(_WORD *)(a1 + 37442) = a2 + 2048;
+    a1->AbDpc.Number = a2 + 2048;
   }
   return result;
 }

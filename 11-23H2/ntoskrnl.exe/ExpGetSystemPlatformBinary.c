@@ -128,7 +128,7 @@ __int64 __fastcall ExpGetSystemPlatformBinary(__int64 a1, unsigned int a2, char 
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpPlatformBinaryLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&ExpPlatformBinaryLock);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpPlatformBinaryLock);
         }
         KeAbPostRelease((ULONG_PTR)&ExpPlatformBinaryLock);
         KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

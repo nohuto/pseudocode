@@ -14,11 +14,11 @@ __int64 __fastcall SignalManagerClearSignal(PRTL_CRITICAL_SECTION CriticalSectio
   _QWORD *v5; // r8
 
   v2 = a2;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids, a2);
   }
   RtlEnterCriticalSection(CriticalSection);
   *((_DWORD *)CriticalSection[1].OwningThread + v2) = 0;

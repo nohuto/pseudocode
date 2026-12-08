@@ -27,11 +27,11 @@ __int64 __fastcall CBtLeAudioResourceManager::TryOverrideDeviceGraphFormats(
   __int64 *v12; // rsi
   _DWORD *v13; // r15
   __int64 v14; // rax
-  __int64 v15; // rcx
+  IAudioMediaType *v15; // rcx
   HRESULT v16; // esi
   __int64 v17; // rdx
   DWORD v19; // r15d
-  __int64 v20; // rcx
+  IAudioMediaType *v20; // rcx
   HRESULT v21; // eax
   unsigned __int32 v22; // ebx
   _DWORD v23[2]; // [rsp+20h] [rbp-60h] BYREF
@@ -71,14 +71,14 @@ __int64 __fastcall CBtLeAudioResourceManager::TryOverrideDeviceGraphFormats(
       v11 = 2;
     }
   }
-  if ( *(unsigned __int16 *)(((__int64 (__fastcall *)(_QWORD))(*ppIAudioMediaType)->lpVtbl->GetAudioFormat)(*ppIAudioMediaType)
+  if ( *(unsigned __int16 *)(((__int64 (__fastcall *)(IAudioMediaType *))(*ppIAudioMediaType)->lpVtbl->GetAudioFormat)(*ppIAudioMediaType)
                            + 2) == v11 )
   {
     return 0LL;
   }
-  v15 = (__int64)*ppIAudioMediaType;
+  v15 = *ppIAudioMediaType;
   memset(&pUncompressedAudioFormat, 0, sizeof(pUncompressedAudioFormat));
-  v16 = (*(__int64 (__fastcall **)(__int64, UNCOMPRESSEDAUDIOFORMAT *))(*(_QWORD *)v15 + 48LL))(
+  v16 = ((__int64 (__fastcall *)(IAudioMediaType *, UNCOMPRESSEDAUDIOFORMAT *))v15->lpVtbl->GetUncompressedAudioFormat)(
           v15,
           &pUncompressedAudioFormat);
   if ( v16 < 0 )
@@ -104,15 +104,15 @@ LABEL_9:
   }
   if ( !*a7 )
   {
-    wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)a7, *a5);
+    wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)a7, (struct IAudioMediaType *)*a5);
   }
-  if ( *(unsigned __int16 *)(((__int64 (__fastcall *)(_QWORD))(*a7)->lpVtbl->GetAudioFormat)(*a7) + 2) == v11 )
+  if ( *(unsigned __int16 *)(((__int64 (__fastcall *)(IAudioMediaType *))(*a7)->lpVtbl->GetAudioFormat)(*a7) + 2) == v11 )
   {
     return 0LL;
   }
-  v20 = (__int64)*a7;
+  v20 = *a7;
   memset(&pUncompressedAudioFormat, 0, sizeof(pUncompressedAudioFormat));
-  v16 = (*(__int64 (__fastcall **)(__int64, UNCOMPRESSEDAUDIOFORMAT *))(*(_QWORD *)v20 + 48LL))(
+  v16 = ((__int64 (__fastcall *)(IAudioMediaType *, UNCOMPRESSEDAUDIOFORMAT *))v20->lpVtbl->GetUncompressedAudioFormat)(
           v20,
           &pUncompressedAudioFormat);
   if ( v16 < 0 )

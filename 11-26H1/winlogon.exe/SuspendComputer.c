@@ -45,15 +45,11 @@ __int64 __fastcall SuspendComputer(int a1, int a2, int a3, int a4)
       if ( v11 < 0 )
       {
         v8 = RtlNtStatusToDosError(v11);
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xDu,
-            (__int64)&WPP_dd6ea12075a73c2c963507dd33c879f4_Traceguids,
-            v12);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_dd6ea12075a73c2c963507dd33c879f4_Traceguids, v12);
         }
         UHHeapFree(&v14);
       }

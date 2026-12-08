@@ -21,7 +21,7 @@ void __fastcall EtwpPoolRunDown(int *a1, char a2)
   int PoolTagInfo; // eax
   unsigned int v9; // edi
   _DWORD *v10; // r15
-  int v11; // r8d
+  unsigned int v11; // r8d
   __int64 v12; // rdx
   int v13; // eax
   unsigned int v14; // edi
@@ -30,24 +30,22 @@ void __fastcall EtwpPoolRunDown(int *a1, char a2)
   int BigPoolInfo; // eax
   unsigned int v18; // edi
   _DWORD *j; // r14
-  int v20; // r8d
+  unsigned int v20; // r8d
   __int64 v21; // rdx
   int v22; // eax
   unsigned int v24; // [rsp+34h] [rbp-4Ch] BYREF
   unsigned int i; // [rsp+38h] [rbp-48h] BYREF
-  unsigned int *v26; // [rsp+40h] [rbp-40h] BYREF
-  int v27; // [rsp+48h] [rbp-38h]
-  int v28; // [rsp+4Ch] [rbp-34h]
-  _DWORD *v29; // [rsp+50h] [rbp-30h]
-  int v30; // [rsp+58h] [rbp-28h]
-  int v31; // [rsp+5Ch] [rbp-24h]
+  struct _EVENT_DATA_DESCRIPTOR v26; // [rsp+40h] [rbp-40h] BYREF
+  _DWORD *v27; // [rsp+50h] [rbp-30h]
+  int v28; // [rsp+58h] [rbp-28h]
+  int v29; // [rsp+5Ch] [rbp-24h]
 
   v24 = 0;
   v2 = 0LL;
-  v26 = &v24;
-  v28 = 0;
+  v26.Ptr = (ULONGLONG)&v24;
+  v26.Reserved = 0;
   v3 = a2;
-  v27 = 4;
+  v26.Size = 4;
   v4 = 48;
   v5 = 3625 - (a2 != 0);
   for ( i = 48; ; v4 = i )
@@ -76,15 +74,15 @@ void __fastcall EtwpPoolRunDown(int *a1, char a2)
             v11 = *a1;
             v12 = *((_QWORD *)a1 + 137);
             v13 = v9;
-            v29 = v10;
+            v27 = v10;
             if ( v9 > 0x64 )
             {
               v13 = 100;
             }
-            v31 = 0;
+            v29 = 0;
             v24 = v13;
-            v30 = 40 * v13;
-            EtwpLogKernelEvent((unsigned int)&v26, v12, v11, 2, v5, 4200450);
+            v28 = 40 * v13;
+            EtwpLogKernelEvent(&v26, v12, v11, 2u, v5, 4200450);
             v10 += 10 * v24;
             v9 -= v24;
           }
@@ -121,15 +119,15 @@ void __fastcall EtwpPoolRunDown(int *a1, char a2)
           v20 = *a1;
           v21 = *((_QWORD *)a1 + 137);
           v22 = v18;
-          v29 = j;
+          v27 = j;
           if ( v18 > 0x64 )
           {
             v22 = 100;
           }
-          v31 = 0;
+          v29 = 0;
           v24 = v22;
-          v30 = 24 * v22;
-          EtwpLogKernelEvent((unsigned int)&v26, v21, v20, 2, v15, 4200450);
+          v28 = 24 * v22;
+          EtwpLogKernelEvent(&v26, v21, v20, 2u, v15, 4200450);
           j += 6 * v24;
         }
       }

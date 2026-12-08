@@ -38,7 +38,7 @@ void __fastcall CMonitorManager::UpdateRoutedEndpointId(void **this, bool *a2)
   {
     pcbData += 2;
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      &pv,
+      (struct _tagpropertykey *)&pv,
       0LL,
       pcbData,
       v5);
@@ -61,7 +61,7 @@ void __fastcall CMonitorManager::UpdateRoutedEndpointId(void **this, bool *a2)
         if ( (unsigned int)_o__wcsicmp((__int64)v4, (__int64)this[43]) )
         {
           wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-            &pv,
+            (struct _tagpropertykey *)&pv,
             v4,
             0xFFFFFFFFFFFFFFFFuLL,
             v7);

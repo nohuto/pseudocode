@@ -9,11 +9,11 @@
 
 __int64 __fastcall RtlInitializeNtUserPfn(void *Src, size_t Size, void *a3, size_t a4, void *Srca, size_t Sizea)
 {
-  __int64 v6; // r12
+  ULONG64 CfgBitMap; // r12
   __int64 v11; // rbp
   __int64 v12; // rdx
 
-  v6 = qword_1801F0508;
+  CfgBitMap = LdrSystemDllInitBlock.CfgBitMap;
   v11 = *(_QWORD *)_guard_check_icall_fptr;
   if ( byte_1801ED340
     || (Size & 7) != 0
@@ -31,7 +31,7 @@ __int64 __fastcall RtlInitializeNtUserPfn(void *Src, size_t Size, void *a3, size
   memmove(off_1801ED2B0, Srca, Sizea);
   byte_1801ED340 = 1;
   LdrProtectMrdata(1, v12);
-  if ( v6 != qword_1801F0508 || v11 != *(_QWORD *)_guard_check_icall_fptr )
+  if ( CfgBitMap != LdrSystemDllInitBlock.CfgBitMap || v11 != *(_QWORD *)_guard_check_icall_fptr )
   {
     __fastfail(0x13u);
   }

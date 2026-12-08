@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::root_implements<std::experimental::coroutine_tra
 {
   _QWORD *v5; // rcx
   _QWORD *v6; // r11
-  __int64 v7; // r8
+  unsigned __int64 v7; // r8
   signed __int64 v8; // rdx
   bool v9; // zf
   signed __int64 v10; // rax

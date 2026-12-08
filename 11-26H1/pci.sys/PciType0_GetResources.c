@@ -47,7 +47,11 @@ __int64 __fastcall PciType0_GetResources(__int64 a1, void *a2)
     if ( v6 && (((v6 - 3) & 0xFB) != 0 || (v9[1] & 2) != 0) && (v6 != 1 || (v9[1] & 1) != 0) )
     {
       v7 = (unsigned int)i >= 5 ? 0 : v9[(unsigned int)(i + 1) + 4];
-      result = PciResourceFromBar(v9[i + 4], v7, v5 + a1 + 760, (__int64)a2 + 20 * i);
+      result = PciResourceFromBar(
+                 v9[i + 4],
+                 v7,
+                 (_IO_RESOURCE_DESCRIPTOR *)(v5 + a1 + 760),
+                 (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a2 + i);
       if ( (int)result < 0 )
       {
         return result;
@@ -62,7 +66,7 @@ __int64 __fastcall PciType0_GetResources(__int64 a1, void *a2)
   {
     return PciGetResourcesForVfs(a1, (__int64)a2);
   }
-  result = PciResourceFromRomBar(v9[12], a1 + 952, (__int64)a2 + 120);
+  result = PciResourceFromRomBar(v9[12], a1 + 952, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a2 + 6);
   if ( (int)result >= 0 )
   {
     return PciGetResourcesForVfs(a1, (__int64)a2);

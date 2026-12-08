@@ -37,7 +37,7 @@ _OWORD *__fastcall RtlpHpLfhSlotAllocateSlow(unsigned __int64 a1, unsigned __int
   unsigned __int8 *v6; // r15
   int v7; // eax
   unsigned __int64 v8; // rsi
-  __int64 v9; // rbx
+  unsigned __int64 v9; // rbx
   unsigned __int64 v10; // r11
   unsigned __int64 v11; // r12
   __int64 v12; // r14
@@ -183,7 +183,7 @@ _OWORD *__fastcall RtlpHpLfhSlotAllocateSlow(unsigned __int64 a1, unsigned __int
   TlsExpansionSlots = NtCurrentTeb()->TlsExpansionSlots;
   if ( TlsExpansionSlots )
   {
-    v9 = (__int64)TlsExpansionSlots[(unsigned int)(unsigned __int16)v7 - 64];
+    v9 = (unsigned __int64)TlsExpansionSlots[(unsigned int)(unsigned __int16)v7 - 64];
 LABEL_3:
     if ( v9 )
     {

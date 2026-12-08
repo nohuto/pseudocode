@@ -43,7 +43,7 @@ void __fastcall DragTrayShellHostHandler::ProcessDragEventAsync__ResumeCoro_1(__
   __int64 v9; // rax
   __int64 v10; // rcx
   struct IInspectableVtbl *lpVtbl; // [rsp+30h] [rbp-A8h]
-  _QWORD *StringArray; // [rsp+30h] [rbp-A8h]
+  struct IInspectableVtbl *StringArray; // [rsp+30h] [rbp-A8h]
   _BYTE pExceptionObject[72]; // [rsp+68h] [rbp-70h] BYREF
 
   v2 = (_WORD *)(a1 + 8);
@@ -112,9 +112,9 @@ LABEL_10:
               *(_QWORD *)(a1 + 216) = v9;
               *(_DWORD *)(a1 + 224) = v10;
               *(_OWORD *)(a1 + 288) = *(_OWORD *)(a1 + 216);
-              StringArray = winrt::Windows::Foundation::PropertyValue::CreateStringArray(
-                              (_QWORD *)(a1 + 232),
-                              (__m128i *)(a1 + 288));
+              StringArray = (struct IInspectableVtbl *)winrt::Windows::Foundation::PropertyValue::CreateStringArray(
+                                                         (_QWORD *)(a1 + 232),
+                                                         (__m128i *)(a1 + 288));
               winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 240), L"DragItems");
               winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
                 (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 136),

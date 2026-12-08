@@ -72,8 +72,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x1419FBu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1317371LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(
+      a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 184),
+      1317371LL);
   }
   v15 = 0;
   v16 = 0;
@@ -104,8 +108,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141A30u);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1317424LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+          *(_LIST_ENTRY **)(a2 + 184),
+          1317424LL);
       }
       ++v16;
       if ( (*(_BYTE *)(v13 + 12) & 2) == 0 )
@@ -136,8 +144,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141A59u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1317465LL);
-      JUMPOUT(0x140148706LL);
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 184),
+        1317465LL);
     }
     v10 = v8[2] / (8 * (unsigned __int64)(v8[3] & 1) + 16) + 2;
     if ( v10 <= 0x80 )
@@ -157,8 +169,12 @@ __int64 __fastcall BinarySearchIndex(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141A6Eu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1317486LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 184),
+        1317486LL);
     }
     v22 = 8LL * v10;
     if ( v22 > 0xFFFFFFFF )

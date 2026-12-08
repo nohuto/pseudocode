@@ -32,9 +32,9 @@ __int64 __fastcall TcpEnumerateListeners(
   USHORT v17; // dx
   __int64 v18; // rcx
   __int64 v19; // rcx
-  __int64 v20; // rdi
+  unsigned __int64 v20; // rdi
   bool v21; // al
-  __int64 v22; // rcx
+  unsigned __int64 v22; // rcx
   signed __int64 v23; // rax
   bool v24; // cc
   signed __int64 v25; // rax

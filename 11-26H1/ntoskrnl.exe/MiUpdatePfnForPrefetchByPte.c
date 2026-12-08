@@ -135,7 +135,7 @@ LABEL_6:
         {
           if ( KiIrqlFlags )
           {
-            LOBYTE(v12) = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v13);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
           }
           __writecr8(v13);
         }
@@ -156,7 +156,7 @@ LABEL_6:
       {
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v13);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
         }
         __writecr8(v13);
       }
@@ -184,7 +184,7 @@ LABEL_30:
     {
       if ( KiIrqlFlags )
       {
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v13);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
       }
       __writecr8(v13);
       goto LABEL_2;
@@ -311,7 +311,7 @@ LABEL_14:
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v12) = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v13);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
     }
     __writecr8(v13);
   }

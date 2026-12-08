@@ -27,12 +27,12 @@ void __fastcall SwitchItemThumbnailElement::v_LayoutChildren(__int64 a1, unsigne
   __int64 *v12; // rcx
   __int64 v13; // rax
   unsigned __int64 v14; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v15[2]; // [rsp+58h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+58h] [rbp-28h] BYREF
   __int64 v16[2]; // [rsp+68h] [rbp-18h] BYREF
 
   v16[0] = *(_QWORD *)(a1 + 240);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v16);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v15, v16, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v15, v16, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v16);
   CShrinkButtonElement::v_LayoutChildren(a1, a2, a3);
   v6 = *(_DWORD *)(a1 + 68) - *(_DWORD *)(a1 + 60);
@@ -76,5 +76,5 @@ void __fastcall SwitchItemThumbnailElement::v_LayoutChildren(__int64 a1, unsigne
     v16[1] = v14;
     (*(void (__fastcall **)(__int64 *, __int64 *, _QWORD, _QWORD))(v13 + 24))(v12, v16, 0LL, 0LL);
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v15);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v15);
 }

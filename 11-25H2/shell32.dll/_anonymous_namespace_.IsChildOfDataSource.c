@@ -21,7 +21,11 @@ bool __fastcall anonymous_namespace_::IsChildOfDataSource(__int64 (__fastcall **
   v4 = 0LL;
   v5 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v4);
-  if ( (int)GetParentAndChildIDListFromItem(a1, (__int64)&GUID_0000010c_0000_0000_c000_000000000046, &v4, 0LL) >= 0
+  if ( (int)GetParentAndChildIDListFromItem(
+              a1,
+              (__int64)&GUID_0000010c_0000_0000_c000_000000000046,
+              (_EVENT_DATA_DESCRIPTOR *)&v4,
+              0LL) >= 0
     && (*(int (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v4 + 24LL))(v4, &v5) >= 0 )
   {
     v2 = _(&v5, &CLSID_ShellDesktop);

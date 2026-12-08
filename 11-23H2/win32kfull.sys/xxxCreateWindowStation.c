@@ -25,7 +25,7 @@
 
 // write access to const memory has been detected, the output may be wrong!
 __int64 __fastcall xxxCreateWindowStation(
-        __int64 a1,
+        struct _OBJECT_ATTRIBUTES *a1,
         char a2,
         ACCESS_MASK a3,
         __int64 a4,
@@ -38,7 +38,7 @@ __int64 __fastcall xxxCreateWindowStation(
 {
   __int64 v10; // r14
   void *v11; // r15
-  void *SecurityDescriptor; // r12
+  void *v12; // r12
   int v13; // edi
   char *v14; // r13
   NTSTATUS v15; // eax
@@ -88,7 +88,7 @@ __int64 __fastcall xxxCreateWindowStation(
   HANDLE v60; // [rsp+A8h] [rbp-39h] BYREF
   __int64 v61; // [rsp+B0h] [rbp-31h]
   void *v62; // [rsp+B8h] [rbp-29h]
-  __int64 v63; // [rsp+C0h] [rbp-21h]
+  PVOID SecurityDescriptor; // [rsp+C0h] [rbp-21h]
   __int128 v64; // [rsp+C8h] [rbp-19h] BYREF
   __int64 v65; // [rsp+D8h] [rbp-9h]
   int v66; // [rsp+128h] [rbp+47h] BYREF
@@ -97,11 +97,11 @@ __int64 __fastcall xxxCreateWindowStation(
 
   v68 = a4;
   DesiredAccess = a3;
-  v63 = *(_QWORD *)(a1 + 32);
+  SecurityDescriptor = a1->SecurityDescriptor;
   v10 = 0LL;
   v11 = 0LL;
   Object = 0LL;
-  SecurityDescriptor = 0LL;
+  v12 = 0LL;
   v60 = 0LL;
   v13 = 0;
   v58 = 0;
@@ -118,7 +118,16 @@ __int64 __fastcall xxxCreateWindowStation(
   LODWORD(v55) = 0;
   LODWORD(v54) = 0;
   LODWORD(Handle) = 216;
-  v15 = ObCreateObject(0LL, ExWindowStationObjectType, a1, a4, 0LL, (__int64)Handle, v54, v55, (__int64)&Object);
+  v15 = ObCreateObject(
+          0LL,
+          ExWindowStationObjectType,
+          (__int64)a1,
+          a4,
+          0LL,
+          (__int64)Handle,
+          v54,
+          v55,
+          (__int64)&Object);
   v16 = v15;
   if ( v15 < 0 )
   {
@@ -171,21 +180,21 @@ LABEL_11:
             v39[1] = v38,
             *((_DWORD *)v39 + 1) = 0x100000,
             RtlCopySid(v37, v39 + 4, SeExports->SeWorldSid),
-            SecurityDescriptor = (void *)CreateSecurityDescriptor((__int64)v39, v38, 0LL),
+            v12 = (void *)CreateSecurityDescriptor((__int64)v39, v38, 0LL),
             Win32FreePool(v39),
-            SecurityDescriptor) )
+            v12) )
       {
-        DesktopNotificationEvent = CreateDesktopNotificationEvent(SecurityDescriptor, v40, v41);
+        DesktopNotificationEvent = CreateDesktopNotificationEvent(v12, v40, v41);
         if ( DesktopNotificationEvent >= 0 )
         {
-          Win32FreePool(SecurityDescriptor);
+          Win32FreePool(v12);
 LABEL_12:
           inserted = ObInsertObject(Object, 0LL, DesiredAccess, 1u, &Object, &v60);
           DesktopNotificationEvent = inserted;
           if ( inserted < 0 )
           {
             Object = 0LL;
-            SecurityDescriptor = 0LL;
+            v12 = 0LL;
           }
           else
           {
@@ -193,7 +202,7 @@ LABEL_12:
             {
               goto LABEL_20;
             }
-            DesktopNotificationEvent = ApplySecurityAttributesToWinsta((__int64)Object, v63);
+            DesktopNotificationEvent = ApplySecurityAttributesToWinsta((__int64)Object, (__int64)SecurityDescriptor);
             if ( DesktopNotificationEvent >= 0 )
             {
               for ( i = (_QWORD *)grpWinStaList; *i; i = (_QWORD *)(*i + 8LL) )
@@ -230,7 +239,7 @@ LABEL_12:
                 }
               }
             }
-            SecurityDescriptor = 0LL;
+            v12 = 0LL;
             if ( DesktopNotificationEvent >= 0 )
             {
 LABEL_20:
@@ -388,9 +397,9 @@ LABEL_63:
   {
     ObCloseHandle(v60, 1);
   }
-  if ( SecurityDescriptor )
+  if ( v12 )
   {
-    Win32FreePool(SecurityDescriptor);
+    Win32FreePool(v12);
   }
   if ( v11 )
   {

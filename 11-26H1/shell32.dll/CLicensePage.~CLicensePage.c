@@ -9,5 +9,5 @@
 void __fastcall CLicensePage::~CLicensePage(CLicensePage *this)
 {
   *(_QWORD *)this = &CLicensePage::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
 }

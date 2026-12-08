@@ -65,7 +65,7 @@ void __fastcall TxfRedoRemoveAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
   UNICODE_STRING v46; // [rsp+B0h] [rbp-A8h] BYREF
   __int64 v47; // [rsp+C0h] [rbp-98h] BYREF
   __int64 v48[12]; // [rsp+D0h] [rbp-88h] BYREF
-  __int16 *v49; // [rsp+170h] [rbp+18h] BYREF
+  PFILE_OBJECT v49; // [rsp+170h] [rbp+18h] BYREF
 
   v8 = 0LL;
   v47 = 0LL;
@@ -108,7 +108,7 @@ void __fastcall TxfRedoRemoveAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
   {
     goto LABEL_94;
   }
-  NtfsDecodeFileObject(a1, (__int64)v49, (__int64)&v44, &v41, (__int64)&v42, (__int64)&v45, 0);
+  NtfsDecodeFileObject(a1, v49, (__int64)&v44, &v41, (__int64)&v42, (__int64)&v45, 0);
   v11 = v41;
   if ( *(_QWORD *)(v41 + 112) )
   {
@@ -224,7 +224,7 @@ LABEL_46:
 LABEL_79:
         Scb = NtfsCreateScb(a1, v11, v22, v21, 1, 0LL, 0LL);
         v10 = (__int64)Scb;
-        v49 = Scb;
+        v49 = (PFILE_OBJECT)Scb;
         if ( !Scb )
         {
           goto LABEL_94;

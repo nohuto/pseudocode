@@ -58,18 +58,18 @@ __int64 __fastcall GrepBitBltImpl(
   unsigned int v27; // ebx
   __int64 *v28; // rax
   __int64 v29; // rcx
-  unsigned int v31; // ebx
+  signed int v31; // ebx
   __int64 v32; // rdx
-  int left; // esi
+  LONG left; // esi
   __int64 v34; // r8
   int v35; // edx
   __int64 v36; // rbx
-  int top; // r8d
+  LONG top; // r8d
   LONG right; // edx
-  LONG bottom; // r9d
+  signed int bottom; // r9d
   int v40; // eax
   LONG v41; // edx
-  LONG v42; // r8d
+  signed int v42; // r8d
   __int64 v43; // rsi
   int v44; // eax
   LONG v45; // eax
@@ -104,7 +104,7 @@ __int64 __fastcall GrepBitBltImpl(
   __int64 v74; // r10
   __int64 v75; // rbx
   __int64 v76; // r8
-  int v77; // r11d
+  unsigned int v77; // r11d
   int inited; // eax
   __int64 v79; // rcx
   __int64 v80; // rdx
@@ -150,7 +150,7 @@ __int64 __fastcall GrepBitBltImpl(
   int v120[2]; // [rsp+80h] [rbp-80h]
   ROP4 v121; // [rsp+88h] [rbp-78h]
   int v122; // [rsp+90h] [rbp-70h]
-  int v123[2]; // [rsp+90h] [rbp-70h]
+  __int64 v123; // [rsp+90h] [rbp-70h]
   OPTAPIDCOBJ *v124; // [rsp+98h] [rbp-68h]
   unsigned int v125; // [rsp+A0h] [rbp-60h]
   unsigned int v126; // [rsp+A4h] [rbp-5Ch]
@@ -642,20 +642,20 @@ LABEL_102:
                   ++*((_DWORD *)v82 + 23);
                 }
                 v83 = *(_QWORD *)a1;
-                *(_QWORD *)v123 = *(_QWORD *)a1;
+                v123 = *(_QWORD *)a1;
                 v79 = v133[6];
                 if ( *(_QWORD *)(*(_QWORD *)a1 + 48LL) != v79 )
                 {
                   if ( !XDCOBJ::bRedirHooked(a1, v80)
                     || (v83 = *(_QWORD *)a1,
-                        *(_QWORD *)v123 = *(_QWORD *)a1,
+                        v123 = *(_QWORD *)a1,
                         v79 = *(_QWORD *)(*(_QWORD *)a1 + 48LL),
                         *(_QWORD *)(v79 + 3512) != v133[6]) )
                   {
                     if ( *((_WORD *)v124 + 50)
                       || *((_QWORD *)v124 + 3)
                       || (v83 = *(_QWORD *)a1,
-                          *(_QWORD *)v123 = *(_QWORD *)a1,
+                          v123 = *(_QWORD *)a1,
                           v79 = *(unsigned int *)(*(_QWORD *)(*(_QWORD *)a1 + 48LL) + 40LL),
                           (v79 & 0x80u) != 0LL) )
                     {
@@ -750,8 +750,8 @@ LABEL_145:
                   LODWORD(v104) = v141.m128i_i32[1];
                   LODWORD(v111) = v142.top + v89;
                   EtwWindowRendering(
-                    *(_QWORD *)(*(_QWORD *)v123 + 464LL),
-                    *(_QWORD *)(*(_QWORD *)v123 + 472LL),
+                    *(_QWORD *)(v123 + 464),
+                    *(_QWORD *)(v123 + 472),
                     v90,
                     v141.m128i_u32[0],
                     (__int64)v104,

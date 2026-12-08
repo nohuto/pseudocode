@@ -88,7 +88,7 @@ LABEL_14:
 LABEL_7:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&RtlpBootStatHandleLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&RtlpBootStatHandleLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&RtlpBootStatHandleLock);
   }
   KeAbPostRelease((ULONG_PTR)&RtlpBootStatHandleLock);
   KeLeaveCriticalRegion();

@@ -9,14 +9,14 @@
  *     <none>
  */
 
-__int64 __fastcall ExpGetThreadResourceHint(__int64 a1)
+__int64 __fastcall ExpGetThreadResourceHint(struct _KTHREAD *a1)
 {
-  if ( (a1 & 3) != 0 )
+  if ( ((unsigned __int8)a1 & 3) != 0 )
   {
     return 0LL;
   }
   else
   {
-    return *(unsigned __int8 *)(a1 + 1120);
+    return a1->ResourceIndex;
   }
 }

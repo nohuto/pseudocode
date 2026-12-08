@@ -16,16 +16,14 @@ __int64 __fastcall CIconCache::LookupIcon(CIconCache *this, struct AppInfo *a2, 
   HICON v10; // rdx
   HICON v11; // rsi
   unsigned int v12; // eax
-  __int64 v13; // rdx
+  PVOID Reserved1; // rdx
   __int64 v14; // rcx
   __int64 v15; // rax
   __int64 v16; // rcx
   __int64 v17; // rax
   HICON v18; // rax
-  __int64 v20; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v21; // [rsp+28h] [rbp-18h]
-  __int64 v22; // [rsp+30h] [rbp-10h]
-  HICON v23; // [rsp+70h] [rbp+30h] BYREF
+  HSTRING_HEADER v20; // [rsp+20h] [rbp-20h] BYREF
+  HICON v21; // [rsp+70h] [rbp+30h] BYREF
 
   *a4 = 0LL;
   IconFromImagePath = 0;
@@ -44,15 +42,13 @@ __int64 __fastcall CIconCache::LookupIcon(CIconCache *this, struct AppInfo *a2, 
       if ( IconFromImagePath >= 0 )
       {
         v10 = *a4;
-        v23 = 0LL;
-        v20 = 0LL;
         v21 = 0LL;
-        v22 = 0LL;
+        memset(&v20, 0, sizeof(v20));
         v11 = DuplicateIcon(0LL, v10);
         if ( v11 )
         {
-          CTSmartObj<HICON__ *,CAutoHandle_Policy<HICON__ *>>::Release(&v23);
-          v23 = v11;
+          CTSmartObj<HICON__ *,CAutoHandle_Policy<HICON__ *>>::Release(&v21);
+          v21 = v11;
           if ( (int)Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
                       (__int64)&v20,
                       (char *)a3,
@@ -61,23 +57,21 @@ __int64 __fastcall CIconCache::LookupIcon(CIconCache *this, struct AppInfo *a2, 
             v12 = *((_DWORD *)this + 3);
             if ( v12 != *((_DWORD *)this + 2) )
             {
-              v13 = v20;
+              Reserved1 = v20.Reserved.Reserved1;
               v14 = v12;
               v15 = *(_QWORD *)this;
-              v20 = 0LL;
-              v22 = 0LL;
-              v21 = 0LL;
-              *(_QWORD *)(v15 + 16 * v14) = v13;
+              memset(&v20, 0, sizeof(v20));
+              *(_QWORD *)(v15 + 16 * v14) = Reserved1;
               v16 = *((unsigned int *)this + 3);
               v17 = *(_QWORD *)this;
-              v23 = 0LL;
+              v21 = 0LL;
               *(_QWORD *)(v17 + 16 * v16 + 8) = v11;
               ++*((_DWORD *)this + 3);
             }
           }
         }
-        Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&v20);
-        CTSmartObj<HICON__ *,CAutoHandle_Policy<HICON__ *>>::Release(&v23);
+        Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v20);
+        CTSmartObj<HICON__ *,CAutoHandle_Policy<HICON__ *>>::Release(&v21);
       }
     }
     else

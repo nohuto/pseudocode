@@ -100,7 +100,7 @@ __int64 __fastcall RetailDemoExperienceManager::OnViewEvent(
         {
           (*(void (__fastcall **)(__int64))(*(_QWORD *)v33 + 16LL))(v33);
         }
-        wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 25);
+        wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 25);
         v34 = (_WORD *)((char *)this + 248);
         if ( *((_QWORD *)this + 34) >= 8uLL )
         {
@@ -116,7 +116,7 @@ __int64 __fastcall RetailDemoExperienceManager::OnViewEvent(
       v8 = *((_QWORD *)this + 24);
       v9 = *(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v8 + 24LL);
       v10 = (__int64 **)((char *)this + 200);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 25);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 25);
       v11 = v9(v8, (char *)this + 200);
       if ( v11 < 0 )
       {

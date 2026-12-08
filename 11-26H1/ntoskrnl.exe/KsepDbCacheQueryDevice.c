@@ -24,7 +24,7 @@ __int64 __fastcall KsepDbCacheQueryDevice(PCWSTR SourceString, const WCHAR *a2, 
   memset_0(v12, 0, 0x44uLL);
   RtlInitUnicodeString(&DestinationString, SourceString);
   KsepCacheLock((struct _KTHREAD *)qword_140E67038);
-  v10 = KsepCacheLookup(qword_140E67038, (__int64)v12);
+  v10 = KsepCacheLookup((struct _KTHREAD *)qword_140E67038, (__int64)v12);
   if ( v10 )
   {
     DeviceData = KsepDbCacheQueryDeviceData((__int64)v10, a2, a3, a4, a5);

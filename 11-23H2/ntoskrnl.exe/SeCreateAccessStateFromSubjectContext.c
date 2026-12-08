@@ -13,10 +13,10 @@
 
 __int64 __fastcall SeCreateAccessStateFromSubjectContext(__int64 a1, _QWORD *a2, _QWORD *a3, int a4, _DWORD *a5)
 {
-  void *v7; // rcx
+  PVOID v7; // rcx
   int AccessStateFromSubjectContext; // edi
 
-  v7 = *(void **)a1;
+  v7 = *(PVOID *)a1;
   if ( v7 )
   {
     ObfReferenceObject(v7);

@@ -18,11 +18,11 @@ __int64 __fastcall CProximityShareOperation::ReportError(CProximityShareOperatio
   PCWSTR StringRawBuffer; // rax
   __int64 v11; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xEu, (__int64)&WPP_351590b8dbdf38ed1d3802126f011dd2_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xEu, (__int64)&WPP_351590b8dbdf38ed1d3802126f011dd2_Traceguids);
   }
   v4 = *((_QWORD *)this + 5);
   v11 = 0LL;

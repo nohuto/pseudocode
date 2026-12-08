@@ -218,11 +218,7 @@ NTSTATUS NtCreateUserProcess(
   memset_0(&Context.Xmm1, 0, 0x260uLL);
   if ( AttributeList )
   {
-    result = PspBuildCreateProcessContext(
-               (__int64 *)AttributeList,
-               PreviousMode,
-               0,
-               (__int64)&Context.FltSave.XmmRegisters[1]);
+    result = PspBuildCreateProcessContext(AttributeList, PreviousMode, 0, (__int64)&Context.FltSave.XmmRegisters[1]);
     if ( result < 0 )
     {
       return result;
@@ -290,7 +286,7 @@ LABEL_34:
   }
   if ( Context.FltSave.XmmRegisters[10].High
     && SeQueryServerSiloToken((PACCESS_TOKEN)Context.FltSave.XmmRegisters[11].Low, (PESILO *)&Context.SegGs) >= 0
-    && !PspIsSiloInSilo(*(__int64 *)&Context.SegGs, Context.VectorRegister[5].High) )
+    && !PspIsSiloInSilo(*(_EJOB **)&Context.SegGs, Context.VectorRegister[5].High) )
   {
     goto LABEL_190;
   }
@@ -544,7 +540,7 @@ LABEL_47:
     *(_DWORD *)&Context.SegGs = v34;
 LABEL_89:
     Info = MmCreateSpecialImageSection(
-             (__int64 *)&Context.FltSave.XmmRegisters[13],
+             &Context.FltSave.XmmRegisters[13],
              (__int64)&Context.Rbp,
              Context.Dr1,
              v26,
@@ -618,7 +614,7 @@ LABEL_110:
       Context.FltSave.XmmRegisters[14].Low = 0LL;
       v26 = v42;
       Info = MmCreateSpecialImageSection(
-               (__int64 *)&Context.FltSave.XmmRegisters[13],
+               &Context.FltSave.XmmRegisters[13],
                (__int64)&Context.Rbp,
                Context.Dr1,
                v42,
@@ -706,11 +702,11 @@ LABEL_123:
         {
           High_high = *(_QWORD *)(Context.P3Home + 736);
         }
-        PspCreateUserContext((__int64)&Context, 1, qword_140FC8480, Context.FltSave.XmmRegisters[4].High, High_high);
+        PspCreateUserContext(&Context, 1, qword_140FC8480, Context.FltSave.XmmRegisters[4].High, High_high);
       }
       else
       {
-        Info = PspGetContextThreadInternal(Context.Dr6, (__int64)&Context, 0, 1, 1);
+        Info = PspGetContextThreadInternal((struct _KTHREAD *)Context.Dr6, (__int64)&Context, 0, 1, 1);
         if ( Info < 0 )
         {
           PspUnlockProcessExclusive(Context.P3Home, Context.Dr6);

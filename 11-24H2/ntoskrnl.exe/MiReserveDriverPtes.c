@@ -47,7 +47,7 @@ unsigned __int64 __fastcall MiReserveDriverPtes(int a1, __int64 a2)
   CurrentThread = KeGetCurrentThread();
   v5 = (unsigned int)(a1 + 15) >> 4;
   v6 = 0LL;
-  MiLockDriverMappings((__int64)CurrentThread);
+  MiLockDriverMappings(CurrentThread);
   if ( !a2 )
   {
     v7 = MiReserveExistingDriverPtes(v5);
@@ -104,14 +104,14 @@ unsigned __int64 __fastcall MiReserveDriverPtes(int a1, __int64 a2)
         qword_140E2D9E0 = Pool;
         goto LABEL_16;
       }
-      MiReturnSystemVa(v11, (__int64)((PteAddress << 25) + (v22 << 28)) >> 16, 11LL);
+      MiReturnSystemVa(v11, (__int64)((PteAddress << 25) + (v22 << 28)) >> 16, 11);
     }
-    MiUnlockDriverMappings((__int64)CurrentThread);
+    MiUnlockDriverMappings(CurrentThread);
     ExFreePoolWithTag(Pool, 0);
     return 0LL;
   }
   v7 = 0LL;
 LABEL_16:
-  MiUnlockDriverMappings((__int64)CurrentThread);
+  MiUnlockDriverMappings(CurrentThread);
   return v7;
 }

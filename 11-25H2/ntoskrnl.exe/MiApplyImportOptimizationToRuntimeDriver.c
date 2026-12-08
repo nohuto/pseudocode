@@ -33,11 +33,7 @@ __int64 __fastcall MiApplyImportOptimizationToRuntimeDriver(__int64 a1, ULONG_PT
   __int64 *v13; // rbx
   void *v14; // rbx
   struct _MDL *v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  bool v20; // zf
+  bool v16; // zf
   ULONG Size; // [rsp+60h] [rbp+18h] BYREF
 
   CurrentThread = KeGetCurrentThread();
@@ -79,7 +75,7 @@ __int64 __fastcall MiApplyImportOptimizationToRuntimeDriver(__int64 a1, ULONG_PT
   }
   else
   {
-    v6 = MiReservePtes(&qword_140E377E8, 1LL);
+    v6 = MiReservePtes((__int64)&qword_140E377E8, 1u);
     if ( !v6 )
     {
       return (unsigned int)-1073741670;
@@ -109,10 +105,10 @@ LABEL_17:
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2DB20);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140E2DB20);
-    v20 = (*p_SpecialApcDisable)++ == -1;
-    if ( v20 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v16 = (*p_SpecialApcDisable)++ == -1;
+    if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v17, v16, v18, v19);
+      KiCheckForKernelApcDelivery();
     }
   }
   if ( v6 )

@@ -8,5 +8,5 @@
 
 __int64 dynamic_atexit_destructor_for__g_CpuManager__()
 {
-  return Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&qword_1400D07B8);
+  return Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)&qword_1400D07B8);
 }

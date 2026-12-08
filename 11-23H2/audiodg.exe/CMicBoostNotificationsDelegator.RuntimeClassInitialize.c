@@ -19,13 +19,15 @@ __int64 __fastcall CMicBoostNotificationsDelegator::RuntimeClassInitialize(
   const char *v6; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
+  struct CMicBoostNotificationsHandler *v9; // [rsp+38h] [rbp+10h] BYREF
   __int64 v10; // [rsp+40h] [rbp+18h] BYREF
 
-  v9 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+  v9 = a2;
   try
   {
-    v3 = wil::com_weak_query<CMicBoostNotificationsHandler * &>(&v10, &v9);
+    v3 = wil::com_weak_query<CMicBoostNotificationsHandler * &>(
+           &v10,
+           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v9);
     v4 = *v3;
     *v3 = 0LL;
     v5 = *((_QWORD *)this + 2);
@@ -42,7 +44,7 @@ __int64 __fastcall CMicBoostNotificationsDelegator::RuntimeClassInitialize(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x3D,
-                           (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\apomicboostnotificationshandler.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\apomicboostnotificationshandler.cpp",
                            v6);
   }
   return result;

@@ -21,41 +21,40 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::QueryInterface(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         void **a3)
 {
   unsigned int v4; // ebx
   int CanCastTo; // edi
   __int64 (__fastcall *v6)(__int64); // rdx
-  __int64 v8; // rcx
+  void *v8; // rcx
   __int64 (__fastcall *v9)(__int64); // rdx
-  _DWORD *v10; // r9
+  GUID *v10; // r9
   void *v11; // r10
   const struct _GUID *v12; // r9
   __int64 v13; // r10
 
   v4 = 0;
   *a3 = 0LL;
-  if ( !*a2
-    && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    goto LABEL_12;
+    goto LABEL_11;
   }
-  if ( *a2 != -1350114592 )
+  if ( a2->Data1 != -1350114592 )
   {
 LABEL_3:
     a1 += 8LL;
-    if ( *a2 != 1920966295
-      || a2[1] != *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data2
-      || a2[2] != *(_DWORD *)GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4
-      || a2[3] != *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4[4] )
+    if ( a2->Data1 != 1920966295
+      || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4
+      || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4[4] )
     {
-      if ( *a2 == 1260763374
-        && a2[1] == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data2
-        && a2[2] == *(_DWORD *)GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4
-        && a2[3] == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4[4] )
+      if ( a2->Data1 == 1260763374
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c.Data4[4] )
       {
         *a3 = (void *)(a1 + 8);
         CanCastTo = 0;
@@ -71,16 +70,16 @@ LABEL_7:
         {
           return (unsigned int)CanCastTo;
         }
-LABEL_21:
-        v8 = (__int64)*a3;
+LABEL_20:
+        v8 = *a3;
         v9 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)*a3 + 8LL);
         if ( v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef(v8);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef((__int64)v8);
         }
         else if ( v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef(v8);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef((__int64)v8);
         }
         else
         {
@@ -102,28 +101,28 @@ LABEL_21:
         goto LABEL_7;
       }
       *a3 = v11;
-LABEL_20:
-      CanCastTo = 0;
-      goto LABEL_21;
-    }
 LABEL_19:
+      CanCastTo = 0;
+      goto LABEL_20;
+    }
+LABEL_18:
     *a3 = (void *)a1;
-    goto LABEL_20;
+    goto LABEL_19;
   }
-  if ( a2[1] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-    || a2[2] != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-    || a2[3] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
+  if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
   {
-    if ( *a2 == -1350114592
-      && a2[1] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-      && a2[2] == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-      && a2[3] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
+    if ( a2->Data1 == -1350114592
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
     {
-      goto LABEL_19;
+      goto LABEL_18;
     }
     goto LABEL_3;
   }
-LABEL_12:
+LABEL_11:
   *a3 = (void *)a1;
   v6 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL);
   if ( v6 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::AddRef )
@@ -132,7 +131,7 @@ LABEL_12:
   }
   else
   {
-    (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(__int64), void **, _DWORD *))(*(_QWORD *)a1 + 8LL))(
+    (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(__int64), void **, GUID *))(*(_QWORD *)a1 + 8LL))(
       a1,
       v6,
       a3,

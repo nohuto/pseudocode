@@ -122,16 +122,10 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::AddConsecutiveView
     if ( BYTE4(CApplicationManagerUtility::g_pIAMGlobals[13].Ptr) )
     {
       (*(void (__fastcall **)(struct ITaskWindow *, bool))(*(_QWORD *)v22 + 160LL))(v22, a3 != 1);
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         v19 = (*(__int64 (__fastcall **)(struct ITaskWindow *))(*(_QWORD *)v22 + 32LL))(v22);
-        WPP_SF_qd(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-          0x12u,
-          &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
-          v19,
-          a3 != 1);
+        WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x12u, &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids, v19, a3 != 1);
       }
     }
   }

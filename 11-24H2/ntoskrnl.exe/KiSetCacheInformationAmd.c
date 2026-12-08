@@ -22,7 +22,7 @@ char KiSetCacheInformationAmd()
   unsigned int v16; // edi
   unsigned int v17; // r12d
   __int64 v18; // rbx
-  __int64 v19; // r13
+  struct _KPRCB *v19; // r13
   __int64 ProcessorNode; // rax
   __int64 v21; // rdx
   unsigned int v32; // edi
@@ -37,7 +37,7 @@ char KiSetCacheInformationAmd()
   CurrentPrcb->CacheCount = 0;
   if ( (_RCX & 0x400000) != 0 )
   {
-    return KiSetStandardizedCacheInformation((__int64)CurrentPrcb, 0x8000001D);
+    return KiSetStandardizedCacheInformation(CurrentPrcb, 0x8000001D);
   }
   Cache = CurrentPrcb->Cache;
   v8 = 0;
@@ -95,18 +95,15 @@ char KiSetCacheInformationAmd()
         {
           do
           {
-            v19 = KiProcessorBlock[v18];
+            v19 = (struct _KPRCB *)KiProcessorBlock[v18];
             if ( (unsigned int)KeCheckProcessorAffinityEx(&CurrentPrcb->PackageProcessorSet.Count, v18) )
             {
-              KeGetProcessorNode((__int64)CurrentPrcb);
+              KeGetProcessorNode(CurrentPrcb);
               ProcessorNode = KeGetProcessorNode(v19);
               if ( v21 == ProcessorNode )
               {
-                KeAddGroupAffinityEx(
-                  &CurrentPrcb->CacheProcessorSet[3].Count,
-                  *(unsigned __int8 *)(v19 + 208),
-                  *(_QWORD *)(v19 + 200));
-                KeAddGroupAffinityEx((unsigned __int16 *)(v19 + 45592), CurrentPrcb->Group, CurrentPrcb->GroupSetMember);
+                KeAddGroupAffinityEx(&CurrentPrcb->CacheProcessorSet[3].Count, v19->Group, v19->GroupSetMember);
+                KeAddGroupAffinityEx(&v19->CacheProcessorSet[3].Count, CurrentPrcb->Group, CurrentPrcb->GroupSetMember);
               }
             }
             v18 = (unsigned int)(v18 + 1);

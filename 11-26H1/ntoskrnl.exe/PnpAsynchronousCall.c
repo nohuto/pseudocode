@@ -11,12 +11,12 @@
  *     ObfDereferenceObjectWithTag
  */
 
-__int64 __fastcall PnpAsynchronousCall(_QWORD *a1, __int128 *a2, IO_COMPLETION_ROUTINE *a3, void *a4)
+__int64 __fastcall PnpAsynchronousCall(PDEVICE_OBJECT a1, __int128 *a2, IO_COMPLETION_ROUTINE *a3, void *a4)
 {
   struct _DEVICE_OBJECT *AttachedDeviceReferenceWithTag; // rsi
   PIRP Irp; // rax
   IRP *v10; // rbx
-  __int64 v11; // rax
+  _QWORD *DeviceNode; // rax
   __int128 v12; // xmm0
   __int128 v13; // xmm1
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
@@ -33,10 +33,10 @@ __int64 __fastcall PnpAsynchronousCall(_QWORD *a1, __int128 *a2, IO_COMPLETION_R
     IovUtilWatermarkIrp((unsigned __int64)Irp, 1);
     if ( a1 )
     {
-      v11 = *(_QWORD *)(a1[39] + 40LL);
-      if ( v11 )
+      DeviceNode = a1->DeviceObjectExtension->DeviceNode;
+      if ( DeviceNode )
       {
-        *(_QWORD *)(v11 + 72) = v10;
+        DeviceNode[9] = v10;
       }
     }
     v12 = *a2;

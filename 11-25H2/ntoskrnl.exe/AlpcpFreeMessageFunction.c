@@ -42,7 +42,7 @@ void __fastcall AlpcpFreeMessageFunction(_DWORD *P)
     v5 = v2 & 0x3FFFFFF;
     v6 = ExMapHandleToPointerEx(v4, v5, KeGetCurrentThread()->PreviousMode);
     ExDestroyHandle((__int64)v4, v5, v6);
-    KiLeaveCriticalRegionUnsafe(CurrentThread);
+    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
   }
   ExFreePoolWithTag(P, 0);
 }

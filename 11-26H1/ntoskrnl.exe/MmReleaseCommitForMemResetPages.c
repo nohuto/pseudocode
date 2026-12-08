@@ -22,7 +22,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
   __int64 *v3; // rsi
   char v5; // al
   unsigned int v6; // ebx
-  __int64 v7; // rdi
+  _MMSUPPORT_FULL *v7; // rdi
   LONG *v8; // r14
   KIRQL v9; // r9
   int v10; // r15d
@@ -44,10 +44,10 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
   }
   if ( (HIBYTE(*(_DWORD *)(BugCheckParameter1 + 1208)) & 0x30) == 0x20 )
   {
-    v7 = BugCheckParameter1 + 1024;
+    v7 = (_MMSUPPORT_FULL *)(BugCheckParameter1 + 1024);
     v8 = (LONG *)(*((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(BugCheckParameter1 + 1198)) + 21384LL);
     ExAcquireSpinLockExclusive(v8);
-    v10 = MiPrepareAttachThread(BugCheckParameter1, v7, 1);
+    v10 = MiPrepareAttachThread(BugCheckParameter1, (__int64)v7, 1);
     if ( v9 == 17 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(v8);
@@ -70,7 +70,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
           MiUnlockWorkingSetExclusive(v7, v11);
           KeRetryOutswapProcess((volatile signed __int32 *)BugCheckParameter1);
           KeForceDetachProcess((__int64)v16, 0);
-          MiAttachThreadDone(v7, 0);
+          MiAttachThreadDone((__int64)v7, 0);
           KeWaitForSingleObject(&Object, WrKernel, 0, 0, 0LL);
           return 0;
         }
@@ -85,7 +85,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
         MiUnlockWorkingSetExclusive(v7, v11);
       }
       KeForceDetachProcess((__int64)v16, 0);
-      MiAttachThreadDone(v7, 0);
+      MiAttachThreadDone((__int64)v7, 0);
     }
     else
     {

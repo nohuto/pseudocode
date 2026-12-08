@@ -137,7 +137,7 @@ LABEL_17:
     v13 = FileObject;
   }
   v13->LockOperation = 1;
-  result = IopSetLockOperationProcess((__int64)v13, (__int64)KeGetCurrentThread()->ApcState.Process, 0);
+  result = IopSetLockOperationProcess(v13, (__int64)KeGetCurrentThread()->ApcState.Process, 0);
   if ( result < 0 )
   {
     return result;
@@ -170,7 +170,7 @@ LABEL_17:
   Source = 0LL;
   if ( (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject) )
   {
-    v27 = VfFastIoSnapState((__int64)DriverObject);
+    v27 = VfFastIoSnapState(DriverObject);
   }
   else
   {
@@ -242,7 +242,7 @@ LABEL_8:
       v32 = 0;
       v33 = 1;
     }
-    IopResetEvent((__int64)v13);
+    IopResetEvent(v13);
     Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, v33);
     v36 = (IRP *)Irp;
     *(_QWORD *)&Source = Irp;
@@ -319,7 +319,7 @@ LABEL_8:
         if ( v46 )
         {
           v41 = IoSetIoCompletionEx2(
-                  (__int64)v46,
+                  (PDEVICE_OBJECT)v46,
                   (__int64)FileObject,
                   v40,
                   Source,

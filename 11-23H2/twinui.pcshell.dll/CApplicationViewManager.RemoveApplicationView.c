@@ -18,7 +18,7 @@ __int64 __fastcall CApplicationViewManager::RemoveApplicationView(
 {
   RTL_SRWLOCK *v4; // rbx
   void (__fastcall ***v5)(_QWORD, GUID *, __int64 *); // r14
-  unsigned __int64 v6; // rdx
+  char *v6; // rdx
   _QWORD *Ptr; // rax
   int v8; // edi
   __int128 v10; // [rsp+20h] [rbp-40h]
@@ -51,14 +51,14 @@ __int64 __fastcall CApplicationViewManager::RemoveApplicationView(
     {
       ++v6;
       ++Ptr;
-      if ( (PVOID)v6 >= a1[68].Ptr )
+      if ( v6 >= a1[68].Ptr )
       {
         goto LABEL_5;
       }
     }
     v8 = CTSimpleArray<Microsoft::WRL::ComPtr<IApplicationView>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IApplicationView>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IApplicationView>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IApplicationView>>>::RemoveAt(
            &a1[67].Ptr,
-           v6);
+           (unsigned __int64)v6);
   }
   else
   {

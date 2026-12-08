@@ -17,7 +17,7 @@ void __fastcall MiGetExtendedStandbyPage(__int64 a1, __int16 a2, __int64 a3, __i
   signed __int32 v9; // eax
   __int64 v10; // r11
   __int64 Page; // rax
-  __int128 v12; // [rsp+20h] [rbp-18h] BYREF
+  LIST_ENTRY v12; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = *(_QWORD **)a4;
   if ( !*(_QWORD *)a4 )
@@ -37,9 +37,9 @@ void __fastcall MiGetExtendedStandbyPage(__int64 a1, __int16 a2, __int64 a3, __i
     && ((unsigned __int64)MiGetAvailablePagesBelowPriority(v4, 0) >= 0x100 || *(_QWORD *)(v8 + 17216) >= 0x4000uLL) )
   {
     v12 = 0LL;
-    MiInitializePageColorBase(0LL, 0, (__int64)&v12);
-    v9 = _InterlockedExchangeAdd((volatile signed __int32 *)v12, 1u);
-    Page = MiGetPage(v10, HIDWORD(v12) | (unsigned int)v9 & DWORD2(v12), 0LL);
+    MiInitializePageColorBase(0LL, 0, &v12);
+    v9 = _InterlockedExchangeAdd((volatile signed __int32 *)v12.Flink, 1u);
+    Page = MiGetPage(v10, HIDWORD(v12.Blink) | (unsigned int)v9 & (__int64)v12.Blink, 0);
     if ( Page == -1 )
     {
       *(_QWORD *)a4 = 1LL;

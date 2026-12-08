@@ -21,7 +21,7 @@ void __fastcall IppDeleteBroadcastAddressForRoute(__int64 a1)
   char *v5; // [rsp+40h] [rbp-18h] BYREF
   unsigned __int8 v6; // [rsp+80h] [rbp+28h] BYREF
   unsigned __int16 v7; // [rsp+88h] [rbp+30h] BYREF
-  int v8; // [rsp+90h] [rbp+38h] BYREF
+  IN_ADDR v8; // [rsp+90h] [rbp+38h] BYREF
   __int64 v9; // [rsp+98h] [rbp+40h] BYREF
 
   v1 = *(__int64 **)(a1 + 56);
@@ -45,8 +45,8 @@ void __fastcall IppDeleteBroadcastAddressForRoute(__int64 a1)
     {
       if ( v6 != 8 * *(unsigned __int16 *)(*(_QWORD *)(v2 + 16) + 6LL) )
       {
-        CreateBroadcastAddress(v5, v6, 4u, *((_BYTE *)v1 + 393) >> 7, (__int64)&v8);
-        AddressOnInterfaceUnderLock = IppFindAddressOnInterfaceUnderLock(v1, (UCHAR *)&v8);
+        CreateBroadcastAddress(v5, v6, 4u, *((_BYTE *)v1 + 393) >> 7, &v8);
+        AddressOnInterfaceUnderLock = IppFindAddressOnInterfaceUnderLock(v1, &v8.S_un.S_un_b.s_b1);
         v4 = AddressOnInterfaceUnderLock;
         if ( AddressOnInterfaceUnderLock )
         {

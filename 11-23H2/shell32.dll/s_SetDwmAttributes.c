@@ -22,7 +22,7 @@ int __fastcall s_SetDwmAttributes(LPARAM a1, LPARAM a2, __int64 a3, int *a4)
   {
     lParam[0] = a1;
     lParam[1] = a2;
-    return EnumWindows(lambda_f97821db548955ab18e7e47d757b5d74_::_lambda_invoker_cdecl_, (LPARAM)lParam);
+    return EnumWindows((WNDENUMPROC)lambda_f97821db548955ab18e7e47d757b5d74_::_lambda_invoker_cdecl_, (LPARAM)lParam);
   }
   return result;
 }

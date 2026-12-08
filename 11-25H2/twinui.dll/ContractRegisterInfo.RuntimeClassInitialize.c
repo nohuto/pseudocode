@@ -18,7 +18,7 @@ __int64 __fastcall ContractRegisterInfo::RuntimeClassInitialize(
         int a5)
 {
   IUnknownVtbl *lpVtbl; // rax
-  __int64 (__fastcall *QueryInterface)(__int64, __int64, void **); // rdi
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rdi
   int Interface; // eax
   unsigned int v12; // edi
   void *v13; // rcx
@@ -32,9 +32,9 @@ __int64 __fastcall ContractRegisterInfo::RuntimeClassInitialize(
   {
     lpVtbl = a4->lpVtbl;
     v17[0] = 0LL;
-    QueryInterface = (__int64 (__fastcall *)(__int64, __int64, void **))lpVtbl->QueryInterface;
+    QueryInterface = lpVtbl->QueryInterface;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v17);
-    if ( QueryInterface == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ILauncherContract,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::QueryInterface )
+    if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ILauncherContract,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ILauncherContract,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)a4,
@@ -43,7 +43,10 @@ __int64 __fastcall ContractRegisterInfo::RuntimeClassInitialize(
     }
     else
     {
-      Interface = QueryInterface((__int64)a4, (__int64)&GUID_a24745fc_7a2e_4b7c_b092_8cb224694bbf, v17);
+      Interface = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, void **))QueryInterface)(
+                    a4,
+                    &GUID_a24745fc_7a2e_4b7c_b092_8cb224694bbf,
+                    v17);
     }
     v12 = Interface;
     if ( Interface < 0 )

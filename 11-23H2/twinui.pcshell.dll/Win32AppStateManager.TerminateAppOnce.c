@@ -23,7 +23,7 @@ char __fastcall Win32AppStateManager::TerminateAppOnce(__int64 a1, char *a2, cha
   v4 = (_QWORD *)(a1 + 64);
   v6 = 0;
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    (__int64 *)(a1 + 64),
+    (RTL_SRWLOCK *)(a1 + 64),
     (__int64)&v11,
     a2);
   v7 = a2;

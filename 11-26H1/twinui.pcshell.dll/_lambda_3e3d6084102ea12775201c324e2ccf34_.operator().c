@@ -62,7 +62,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
   FARPROC ProcAddress; // rax
   HMODULE KernelBaseModuleHandle; // rax
   PVOID v22; // rsi
-  void (__fastcall *v23)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, _QWORD **); // rdi
+  void (__fastcall *v23)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, struct IUnknown *); // rdi
   __int64 *v24; // rax
   RTL_SRWLOCK **v25; // rcx
   __int64 *v26; // rax
@@ -70,11 +70,11 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **FactoryImplObj; // rax
   winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v29; // rdi
   PVOID Ptr; // rsi
-  void (__fastcall *v31)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, _QWORD **); // rdi
+  void (__fastcall *v31)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, struct IUnknown *); // rdi
   __int64 *v32; // rax
-  _QWORD *v33; // [rsp+20h] [rbp-E0h] BYREF
+  struct IUnknown v33; // [rsp+20h] [rbp-E0h] BYREF
   RTL_SRWLOCK *v34; // [rsp+28h] [rbp-D8h] BYREF
-  volatile signed __int32 *v35; // [rsp+30h] [rbp-D0h] BYREF
+  struct IUnknown v35; // [rsp+30h] [rbp-D0h] BYREF
   winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v36; // [rsp+38h] [rbp-C8h] BYREF
   std::_Ref_count_base *v37; // [rsp+40h] [rbp-C0h]
   struct IUnknown v38; // [rsp+48h] [rbp-B8h] BYREF
@@ -114,7 +114,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
           if ( v11 == 6 )
           {
             v12 = v41;
-            v33 = (_QWORD *)v41;
+            v33.lpVtbl = (IUnknownVtbl *)v41;
             if ( v41 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(v41 + 368));
@@ -123,7 +123,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
             std::wstring::operator=((void **)(v12 + 288), L"User clicked cancel button");
             tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v33);
             v13 = v41;
-            v33 = (_QWORD *)v41;
+            v33.lpVtbl = (IUnknownVtbl *)v41;
             if ( v41 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(v41 + 368));
@@ -134,7 +134,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
           else if ( v11 == 1 )
           {
             v14 = v41;
-            v33 = (_QWORD *)v41;
+            v33.lpVtbl = (IUnknownVtbl *)v41;
             if ( v41 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(v41 + 368));
@@ -143,7 +143,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
             std::wstring::operator=((void **)(v14 + 288), L"Timeout Occurred");
             tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v33);
             v15 = v41;
-            v33 = (_QWORD *)v41;
+            v33.lpVtbl = (IUnknownVtbl *)v41;
             if ( v41 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(v41 + 368));
@@ -160,7 +160,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
                     (__int64)L"RemoteSessionWindowManager::ActivateRemoteDesktopProvider, Exited CloudPC, Dismissal Reason: ",
                     (__int64)v42);
             v18 = v41;
-            v33 = (_QWORD *)v41;
+            v33.lpVtbl = (IUnknownVtbl *)v41;
             if ( v41 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(v41 + 368));
@@ -171,7 +171,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
             std::wstring::_Tidy_deallocate((__int64)v43);
             std::wstring::_Tidy_deallocate((__int64)v42);
             v19 = v41;
-            v33 = (_QWORD *)v41;
+            v33.lpVtbl = (IUnknownVtbl *)v41;
             if ( v41 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(v41 + 368));
@@ -205,13 +205,13 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
         }
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v33);
         Ptr = lpVtbl[5].Ptr;
-        v31 = *(void (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, _QWORD **))(*(_QWORD *)Ptr + 32LL);
+        v31 = *(void (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, struct IUnknown *))(*(_QWORD *)Ptr + 32LL);
         winrt::hstring::hstring((winrt::hstring *)&v33, &pvData);
         v31(Ptr, &v36, &v33);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v33);
         wil::AcquireSRWLockExclusive(&v34, lpVtbl + 7);
         v32 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-                (__int64 *)v36,
+                (RTL_SRWLOCK *)v36,
                 (__int64 *)v39);
         winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
           (__int64 **)v32,
@@ -226,12 +226,12 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
       }
       wil::AcquireSRWLockExclusive(v39, lpVtbl + 7);
       v22 = lpVtbl[5].Ptr;
-      v23 = *(void (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, _QWORD **))(*(_QWORD *)v22 + 32LL);
+      v23 = *(void (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, struct IUnknown *))(*(_QWORD *)v22 + 32LL);
       winrt::hstring::hstring((winrt::hstring *)&v33, &pvData);
       v23(v22, &v36, &v33);
       winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v33);
       v24 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-              (__int64 *)v36,
+              (RTL_SRWLOCK *)v36,
               (__int64 *)&v34);
       winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
         (__int64 **)v24,
@@ -245,7 +245,7 @@ void __fastcall lambda_3e3d6084102ea12775201c324e2ccf34_::operator()(__int64 *a1
 LABEL_30:
       CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v25);
       v26 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-              (__int64 *)v36,
+              (RTL_SRWLOCK *)v36,
               (__int64 *)&v34);
       winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
         (__int64 **)v26,
@@ -258,11 +258,11 @@ LABEL_30:
       winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::CleanUpRemoteSystem(
         *FactoryImplObj,
         (const struct winrt::hstring *)&v35);
-      if ( v33 )
+      if ( v33.lpVtbl )
       {
         winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v33);
       }
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v35);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v35);
       if ( v37 )
       {
         std::_Ref_count_base::_Decref(v37);

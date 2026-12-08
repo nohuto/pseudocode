@@ -10,11 +10,11 @@
  *     RtlStringCchPrintfW
  */
 
-__int64 __fastcall IopCreateLegacyDeviceIds(__int64 a1, unsigned __int16 *a2, __int64 a3)
+__int64 __fastcall IopCreateLegacyDeviceIds(struct _DEVICE_OBJECT *a1, unsigned __int16 *a2, PCM_RESOURCE_LIST a3)
 {
-  __int64 v4; // rdi
+  const WCHAR **DeviceNode; // rdi
   __int64 v5; // rcx
-  int v6; // eax
+  INTERFACE_TYPE InterfaceType; // eax
   __int64 v7; // r14
   __int64 v8; // rax
   unsigned __int64 v9; // r15
@@ -25,23 +25,23 @@ __int64 __fastcall IopCreateLegacyDeviceIds(__int64 a1, unsigned __int16 *a2, __
 
   ppszDestEnd = 0LL;
   pcchRemaining = 0LL;
-  if ( a1 && (v4 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL)) != 0 && *(_QWORD *)(v4 + 48) )
+  if ( a1 && (DeviceNode = (const WCHAR **)a1->DeviceObjectExtension->DeviceNode) != 0LL && DeviceNode[6] )
   {
     v5 = -1LL;
     if ( a3 )
     {
-      v6 = *(_DWORD *)(a3 + 4);
-      if ( v6 > 18 || v6 < -1 )
+      InterfaceType = a3->List[0].InterfaceType;
+      if ( InterfaceType > MaximumInterfaceType || InterfaceType < InterfaceTypeUndefined )
       {
-        v6 = 18;
+        InterfaceType = MaximumInterfaceType;
       }
     }
     else
     {
-      v6 = 0;
+      InterfaceType = Internal;
     }
-    v7 = v6;
-    v8 = *((_QWORD *)&off_14000CB60 + v6 + 1);
+    v7 = InterfaceType;
+    v8 = *((_QWORD *)&off_14000CB60 + InterfaceType + 1);
     do
     {
       ++v5;
@@ -66,7 +66,7 @@ __int64 __fastcall IopCreateLegacyDeviceIds(__int64 a1, unsigned __int16 *a2, __
         v11 = RtlStringCchPrintfW(ppszDestEnd + 1, pcchRemaining - 1, L"%ws\\%wZ", L"DETECTED", a2);
         if ( v11 >= 0 )
         {
-          v11 = CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, *(const WCHAR **)(v4 + 48), 0LL, 3, 7u, Pool2, v9, 0);
+          v11 = CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, DeviceNode[6], 0LL, 3, 7u, Pool2, v9, 0);
         }
       }
       ExFreePoolWithTag(Pool2, 0);

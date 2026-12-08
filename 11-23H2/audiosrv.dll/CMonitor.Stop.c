@@ -22,7 +22,7 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall CMonitor::Stop(CMonitor *this)
 {
-  CAudioSessionManager *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+20h] [rbp-18h] BYREF
   char v4; // [rsp+28h] [rbp-10h]
 
@@ -30,15 +30,11 @@ void __fastcall CMonitor::Stop(CMonitor *this)
   v4 = 0;
   ATL::CCritSecLock::Lock(&lpCriticalSection);
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x30u,
-      (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
     v2 = WPP_GLOBAL_Control;
   }
   if ( *((_DWORD *)this + 14) == 3 )
@@ -53,11 +49,9 @@ void __fastcall CMonitor::Stop(CMonitor *this)
   }
   else
   {
-    if ( v2 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)v2 + 7) & 0x800000) != 0
-      && *((_BYTE *)v2 + 25) >= 4u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x800000) != 0 && v2->Level >= 4u )
     {
-      WPP_SF_q(*((_QWORD *)v2 + 2), 0x31u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
+      WPP_SF_q(v2->Logger, 0x31u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
     }
     ATL::CCritSecLock::~CCritSecLock(&lpCriticalSection);
   }

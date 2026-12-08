@@ -192,7 +192,7 @@ LABEL_23:
         {
           PushW32ThreadLock((__int64)v36, &v42, (__int64)Win32FreePool);
         }
-        v30 = xxxCreateWindowStation((__int64)&v51, 0, a2, a3, a4, a5, (__int64)v16, (__int64)v54, a8, &v35);
+        v30 = xxxCreateWindowStation(&v51, 0, a2, a3, a4, a5, (__int64)v16, (__int64)v54, a8, &v35);
         if ( v27 )
         {
           PopAndFreeAlwaysW32ThreadLock((__int64)&v42);

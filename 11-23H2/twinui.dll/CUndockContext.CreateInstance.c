@@ -18,7 +18,7 @@ __int64 __fastcall CUndockContext::CreateInstance(IUnknown *a1, int a2, CUndockC
   __int64 *v8; // rbx
   int v9; // ebx
   _QWORD v11[5]; // [rsp+20h] [rbp-28h] BYREF
-  int v12; // [rsp+60h] [rbp+18h] BYREF
+  _FILETIME v12; // [rsp+60h] [rbp+18h] BYREF
   IUnknown *v13; // [rsp+68h] [rbp+20h] BYREF
 
   *a3 = 0LL;
@@ -28,7 +28,7 @@ __int64 __fastcall CUndockContext::CreateInstance(IUnknown *a1, int a2, CUndockC
   {
     *(_QWORD *)v6 = 0LL;
     *((_DWORD *)v6 + 2) = a2;
-    v12 = 1;
+    v12.dwLowDateTime = 1;
     v13 = a1;
     v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
                        (__int64)v6,

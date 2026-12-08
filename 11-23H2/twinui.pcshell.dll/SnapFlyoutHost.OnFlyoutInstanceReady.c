@@ -85,7 +85,7 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceReady(
     {
       winrt::throw_hresult(v10);
     }
-    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)v11);
+    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)v11);
   }
   SRWLock = 0LL;
   this[17].Ptr = 0LL;

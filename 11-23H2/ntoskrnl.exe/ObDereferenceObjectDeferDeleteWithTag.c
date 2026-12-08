@@ -61,7 +61,7 @@ void __stdcall ObDereferenceObjectDeferDeleteWithTag(PVOID Object, ULONG Tag)
 
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)Object - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)Object - 6, 0, 1, Tag);
   }
   v3 = _InterlockedExchangeAdd64((volatile signed __int64 *)Object - 6, 0xFFFFFFFFFFFFFFFFuLL);
   v4 = v3 <= 1;

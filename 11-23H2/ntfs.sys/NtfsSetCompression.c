@@ -31,7 +31,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
 {
   __int64 v4; // r14
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  __int64 FileObject; // r12
+  _FILE_OBJECT *FileObject; // r12
   _IRP *MasterIrp; // rbx
   __int64 v8; // r15
   __int64 v9; // rdi
@@ -41,7 +41,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
   __int64 v13; // rcx
   __int64 v14; // rcx
   int v15; // edx
-  __int64 v16; // rcx
+  _DWORD *FsContext; // rcx
   int v17; // eax
   _DWORD *v18; // rbx
   _IO_STACK_LOCATION *v19; // rdx
@@ -106,7 +106,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
   v64 = 0LL;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v63 = CurrentStackLocation - 1;
-  FileObject = (__int64)CurrentStackLocation->FileObject;
+  FileObject = CurrentStackLocation->FileObject;
   MasterIrp = a2->AssociatedIrp.MasterIrp;
   if ( CurrentStackLocation->Parameters.Create.Options < 2 )
   {
@@ -308,10 +308,10 @@ LABEL_89:
         }
         else
         {
-          v16 = *(_QWORD *)(FileObject + 24);
-          if ( v16 && (*(_BYTE *)(v16 + 7) & 0xF0u) >= 0x40 )
+          FsContext = FileObject->FsContext;
+          if ( FsContext && (*((_BYTE *)FsContext + 7) & 0xF0u) >= 0x40 )
           {
-            v17 = *(_DWORD *)(v16 + 104);
+            v17 = FsContext[26];
           }
           else
           {
@@ -442,7 +442,7 @@ LABEL_39:
               v66 = 0;
               LOBYTE(v55) = 1;
               LOBYTE(Timeout) = 1;
-              v26 = NtfsFlushStreamThroughCache(a1, (__int64)a2, v9, &v60, (__int64)Timeout, v55, &v66);
+              v26 = NtfsFlushStreamThroughCache(a1, a2, v9, &v60, (__int64)Timeout, v55, &v66);
               v67 = v26;
               NtfsAcquireExclusiveScbEx((_QWORD *)a1, v9, 0);
               if ( v26 < 0 )

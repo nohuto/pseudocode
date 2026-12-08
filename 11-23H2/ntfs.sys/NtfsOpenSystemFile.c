@@ -21,7 +21,7 @@
 
 __int16 __fastcall NtfsOpenSystemFile(_LIST_ENTRY *a1, _WORD **a2, __int64 a3, int a4, __int64 a5, int a6, char a7)
 {
-  _QWORD *v9; // rsi
+  _WORD **v9; // rsi
   _WORD *PrerestartScb; // rbx
   const UNICODE_STRING *v12; // r10
   __int16 v13; // ax

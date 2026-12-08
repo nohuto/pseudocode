@@ -14,14 +14,14 @@
  */
 
 __int64 __fastcall SmpParseCommandLine(
-        __int64 a1,
+        PCUNICODE_STRING a1,
         _DWORD *a2,
         _UNICODE_STRING *a3,
         _UNICODE_STRING *a4,
         _UNICODE_STRING *DestinationString)
 {
-  unsigned __int16 v7; // si
-  wint_t *v8; // r12
+  USHORT Length; // si
+  wint_t *Buffer; // r12
   wint_t *v9; // r15
   int v10; // edi
   wint_t *i; // rbx
@@ -59,13 +59,13 @@ __int64 __fastcall SmpParseCommandLine(
   *(_QWORD *)&Name.Length = 655368LL;
   RtlInitUnicodeString(a3, 0LL);
   RtlInitUnicodeString(DestinationString, 0LL);
-  v7 = *(_WORD *)a1;
-  v8 = *(wint_t **)(a1 + 8);
+  Length = a1->Length;
+  Buffer = a1->Buffer;
   while ( 1 )
   {
     RtlInitUnicodeString(&String1, 0LL);
-    v9 = v8;
-    if ( v7 )
+    v9 = Buffer;
+    if ( Length )
     {
       v10 = 0;
       do
@@ -77,8 +77,8 @@ __int64 __fastcall SmpParseCommandLine(
         ++v9;
         v10 += 2;
       }
-      while ( (unsigned __int16)v10 < v7 );
-      for ( i = v9; (unsigned __int16)v10 < v7; v10 += 2 )
+      while ( (unsigned __int16)v10 < Length );
+      for ( i = v9; (unsigned __int16)v10 < Length; v10 += 2 )
       {
         if ( iswctype(*i, 8u) )
         {
@@ -86,7 +86,7 @@ __int64 __fastcall SmpParseCommandLine(
         }
         ++i;
       }
-      for ( j = (unsigned int)((_DWORD)i - (_DWORD)v9); (unsigned __int16)v10 < v7; v10 += 2 )
+      for ( j = (unsigned int)((_DWORD)i - (_DWORD)v9); (unsigned __int16)v10 < Length; v10 += 2 )
       {
         if ( !iswctype(*i, 8u) )
         {
@@ -107,8 +107,8 @@ __int64 __fastcall SmpParseCommandLine(
         memcpy_0(Heap, v9, (unsigned int)j);
         String1.Buffer[(unsigned __int64)(unsigned int)j >> 1] = 0;
       }
-      v7 += (_WORD)v8 - (_WORD)i;
-      v8 = i;
+      Length += (_WORD)Buffer - (_WORD)i;
+      Buffer = i;
     }
     if ( !String1.Buffer )
     {
@@ -157,24 +157,24 @@ LABEL_63:
 LABEL_47:
     v20 = Source;
     RtlInitUnicodeString(Source, 0LL);
-    if ( !v7 )
+    if ( !Length )
     {
       goto LABEL_52;
     }
     v21 = 0;
     do
     {
-      if ( !iswctype(*v8, 8u) )
+      if ( !iswctype(*Buffer, 8u) )
       {
         break;
       }
-      ++v8;
+      ++Buffer;
       v21 += 2;
     }
-    while ( (unsigned __int16)v21 < v7 );
+    while ( (unsigned __int16)v21 < Length );
     v22 = 2 * v21;
-    v23 = (unsigned int)v7 - 2 * v21;
-    if ( v7 == v22 )
+    v23 = (unsigned int)Length - 2 * v21;
+    if ( Length == v22 )
     {
 LABEL_52:
       v14 = 0;
@@ -203,7 +203,7 @@ LABEL_52:
     {
       v20->Length = v23;
       v20->MaximumLength = v23 + 2;
-      memcpy_0(v24, v8, (unsigned int)v23);
+      memcpy_0(v24, Buffer, (unsigned int)v23);
       v20->Buffer[(unsigned __int64)(unsigned int)v23 >> 1] = 0;
       goto LABEL_52;
     }

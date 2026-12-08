@@ -31,7 +31,7 @@ __int64 __fastcall CUser::CreateProcessW(
         int a7)
 {
   int InputDesktopName; // eax
-  CMachine *v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
   unsigned __int16 v13; // dx
   __int64 v14; // rdx
   HDESK v15; // r8
@@ -65,9 +65,9 @@ __int64 __fastcall CUser::CreateProcessW(
     if ( InputDesktopName )
     {
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_52;
       }
@@ -105,15 +105,15 @@ __int64 __fastcall CUser::CreateProcessW(
       if ( InputDesktopName )
       {
         v12 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_52;
         }
         v13 = 56;
 LABEL_9:
-        WPP_SF_d(*((_QWORD *)v12 + 2), v13, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, InputDesktopName);
+        WPP_SF_d(v12->Logger, v13, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, InputDesktopName);
         goto LABEL_52;
       }
     }
@@ -140,9 +140,9 @@ LABEL_28:
   if ( InputDesktopName )
   {
     v12 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v13 = 57;
       goto LABEL_9;
@@ -155,15 +155,11 @@ LABEL_28:
     if ( v21 )
     {
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x3Au,
-          (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
-          v21);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Au, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v21);
         v12 = WPP_GLOBAL_Control;
       }
       if ( !*((_DWORD *)this + 38) )
@@ -176,10 +172,10 @@ LABEL_28:
     {
       v12 = WPP_GLOBAL_Control;
     }
-    if ( v12 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v12 + 28) & 0x20) != 0 && *((_BYTE *)v12 + 25) >= 4u )
+    if ( v12 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v12->Flags[0] & 0x20) != 0 && v12->Level >= 4u )
     {
       WPP_SF_SSS(
-        *((_QWORD *)v12 + 2),
+        v12->Logger,
         0x3Bu,
         (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
         lpApplicationName,
@@ -209,9 +205,9 @@ LABEL_28:
       InputDesktopName = GetLastError();
       LODWORD(v24) = InputDesktopName;
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v13 = 60;
         goto LABEL_9;
@@ -221,7 +217,7 @@ LABEL_28:
 LABEL_52:
   if ( HIDWORD(v24) == 1 )
   {
-    CUser::StopImpersonating(v12);
+    CUser::StopImpersonating((CUser *)v12);
   }
   if ( Environment )
   {

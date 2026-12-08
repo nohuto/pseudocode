@@ -20,9 +20,21 @@ void __fastcall WPP_IFR_SF_LLd(
   int _a3[4]; // [rsp+60h] [rbp-18h] BYREF
 
   _a3[0] = -1073741101;
-  if ( (word_1400C7D74 & 0x800) != 0 && unk_1400C7D71 >= 2u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x800) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 2u )
   {
-    FxWmiTraceMessage(unk_1400C7D60, 43LL, WPP_FxPkgPnp_cpp_Traceguids, _a2, &level, 4LL, &flags, 4LL, _a3, 4LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      WPP_FxPkgPnp_cpp_Traceguids,
+      _a2,
+      &level,
+      4LL,
+      &flags,
+      4LL,
+      _a3,
+      4LL,
+      0LL);
   }
   FxIFR(globals, 2u, 0xCu, WPP_FxPkgPnp_cpp_Traceguids, _a2, &level, 4LL, &flags, 4LL, _a3, 4LL, 0LL);
 }

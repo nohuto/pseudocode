@@ -23,7 +23,7 @@ __int64 __fastcall VirtualDesktopRemoveAnimationCoordinator_CreateInstance(
   int v8; // ebx
   unsigned __int64 v9; // r9
   __int64 v10; // rdx
-  _DWORD *v11; // rcx
+  GUID *v11; // rcx
   volatile int *v12; // rcx
   volatile int *v13; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]

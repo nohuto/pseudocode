@@ -135,7 +135,7 @@ LABEL_19:
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
     &Src,
     0LL);
-  v30 = _AllocString<CTCoAllocPolicy>(v29, v28, *(const WCHAR **)(v14 + 24), &Src);
+  v30 = _AllocString<CTCoAllocPolicy>(v29, v28, *(const WCHAR **)(v14 + 24), (IMMDevice *)&Src);
   v25 = v30;
   if ( v30 < 0 )
   {

@@ -16,7 +16,7 @@ __int64 __fastcall EtwpGetCompressionSettings(unsigned __int16 *a1, unsigned int
 {
   unsigned int v2; // ebx
   unsigned int v4; // edi
-  _QWORD *CurrentServerSiloGlobals; // rax
+  struct _ETW_SILODRIVERSTATE **CurrentServerSiloGlobals; // rax
   unsigned int *v6; // rax
   unsigned int *v7; // rsi
   signed __int64 *v8; // rbx
@@ -24,7 +24,7 @@ __int64 __fastcall EtwpGetCompressionSettings(unsigned __int16 *a1, unsigned int
 
   v2 = *a1;
   v4 = 0;
-  CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
+  CurrentServerSiloGlobals = (struct _ETW_SILODRIVERSTATE **)PsGetCurrentServerSiloGlobals();
   v6 = EtwpAcquireLoggerContextByLoggerId(CurrentServerSiloGlobals[104], v2, 0);
   v7 = v6;
   if ( v6 )

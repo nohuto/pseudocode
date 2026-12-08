@@ -19,7 +19,7 @@ __int64 __fastcall CAudioSessionManager::GetAudioSessionControl(
         struct CAudioSession *a4,
         struct CServerAudioSessionControl **a5)
 {
-  CAudioSessionManager *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   int AudioSessionControl; // eax
   int v10; // ebx
   struct CServerAudioSessionControl *v11; // rdi
@@ -27,30 +27,28 @@ __int64 __fastcall CAudioSessionManager::GetAudioSessionControl(
 
   v13[0] = 0LL;
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a2);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a2);
       v8 = WPP_GLOBAL_Control;
     }
-    if ( v8 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)v8 + 28) & 0x40) != 0
-      && *((_BYTE *)v8 + 25) >= 4u )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x40) != 0 && v8->Level >= 4u )
     {
-      WPP_SF_S(*((_QWORD *)v8 + 2), 0xEu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL);
+      WPP_SF_S(v8->Logger, 0xEu, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL);
     }
   }
-  AudioSessionControl = CAudioSessionManager::CreateAudioSessionControl(v8, a4, a2, a3, v13);
+  AudioSessionControl = CAudioSessionManager::CreateAudioSessionControl((CAudioSessionManager *)v8, a4, a2, a3, v13);
   v10 = AudioSessionControl;
   if ( AudioSessionControl )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xFu,
         (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
         AudioSessionControl);
@@ -64,12 +62,12 @@ __int64 __fastcall CAudioSessionManager::GetAudioSessionControl(
   else
   {
     v11 = v13[0];
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_qS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x10u,
         (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
         v13[0],

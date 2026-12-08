@@ -17,14 +17,14 @@
 __int64 SfsGetFwVersions()
 {
   _DWORD *v1; // rbx
-  unsigned int v2; // [rsp+20h] [rbp-28h] BYREF
+  _KSCHEDULING_GROUP_POLICY v2; // [rsp+20h] [rbp-28h] BYREF
   __int128 v3; // [rsp+28h] [rbp-20h] BYREF
 
   if ( !SfsInterfaceInitialized )
   {
     return 3221225659LL;
   }
-  v2 = 0;
+  v2.Value = 0;
   v3 = *(_OWORD *)AmdSfsPayloadVa;
   while ( (int)SfsIsAspReady() < 0 )
   {
@@ -38,7 +38,7 @@ __int64 SfsGetFwVersions()
   {
     return 3221225659LL;
   }
-  v2 = 0;
+  v2.Value = 0;
   while ( (int)SfsIsAspReady() < 0 )
   {
     KeYieldProcessorEx(&v2);

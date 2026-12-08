@@ -122,7 +122,7 @@ LABEL_30:
     a2[1] = v25[1];
     return a2;
   }
-  v20 = CCursorState::ScaleShape((__int64)this, &v26, v25, (int *)a3);
+  v20 = CCursorState::ScaleShape((__int64)this, &v26, v25, a3);
   v21 = *std::shared_ptr<CRegion>::operator=(v25, v20);
   if ( v27 )
   {

@@ -15,7 +15,7 @@
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CTemplateDownloadTask,CTemplateDownloadTask,CConnectedSearchTransport *,unsigned int,bool,unsigned short const * &,IConnectedSearchLogger *>(
         CTemplateDownloadTask **a1,
         struct CConnectedSearchTransport **a2,
-        int *a3,
+        _FILETIME *a3,
         unsigned __int8 *a4,
         const unsigned __int16 **a5,
         struct IConnectedSearchLogger **a6)
@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CTemplateDownloadT
   CTemplateDownloadTask *v12; // rax
   unsigned __int8 v13; // r9
   CTemplateDownloadTask *v14; // rbx
-  int v15; // r8d
+  DWORD dwLowDateTime; // r8d
   struct IConnectedSearchLogger *v16; // rdx
   CTemplateDownloadTask *v18; // [rsp+30h] [rbp-18h] BYREF
   CTemplateDownloadTask *v19; // [rsp+50h] [rbp+8h] BYREF
@@ -45,10 +45,10 @@ LABEL_5:
   Microsoft::WRL::ComPtr<CTemplateDownloadTask>::Attach((__int64 *)&v19, (__int64)v12);
   v13 = *a4;
   v14 = v19;
-  v15 = *a3;
+  dwLowDateTime = a3->dwLowDateTime;
   v16 = *a6;
   v18 = 0LL;
-  v11 = CTemplateDownloadTask::RuntimeClassInitialize(v19, *a2, v15, v13, *a5, v16);
+  v11 = CTemplateDownloadTask::RuntimeClassInitialize(v19, *a2, dwLowDateTime, v13, *a5, v16);
   if ( v11 < 0 )
   {
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);

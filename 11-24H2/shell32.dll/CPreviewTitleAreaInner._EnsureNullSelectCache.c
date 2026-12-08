@@ -58,7 +58,7 @@ bool __fastcall CPreviewTitleAreaInner::_EnsureNullSelectCache(
         }
         if ( *((_DWORD *)this + 74) != v10 )
         {
-          SafeRelease<IViewSettings>((__int64 *)this + 38);
+          SafeRelease<IViewSettings>((IUnknown *)this + 38);
         }
         if ( *((_QWORD *)this + 38) )
         {
@@ -82,7 +82,7 @@ LABEL_12:
   if ( v3 )
   {
 LABEL_18:
-    SafeRelease<IViewSettings>((__int64 *)this + 38);
+    SafeRelease<IViewSettings>((IUnknown *)this + 38);
   }
   return v2;
 }

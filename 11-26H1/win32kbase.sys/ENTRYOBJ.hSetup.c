@@ -23,7 +23,7 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetup(
   __int64 v11; // rbp
   unsigned __int64 v12; // rsi
   __int64 v13; // rax
-  unsigned __int64 v14; // rbx
+  struct HOBJ__ *v14; // rbx
   struct _KTHREAD *v16; // rax
   __int64 (__fastcall *v17)(struct _GRETHREAD *); // rax
   signed __int32 v18[8]; // [rsp+0h] [rbp-68h] BYREF
@@ -108,9 +108,9 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetup(
   }
   *(_BYTE *)(v8 + 7) = -1;
   *(_DWORD *)v8 = a5;
-  v14 = (unsigned __int16)a5 | (unsigned __int64)(*(unsigned __int16 *)(v8 + 12) << 16);
+  v14 = (struct HOBJ__ *)((unsigned __int16)a5 | (unsigned __int64)(*(unsigned __int16 *)(v8 + 12) << 16));
   *(_QWORD *)a2 = v14;
   _InterlockedOr(v18, 0);
   (*(void (__fastcall **)(_QWORD, _QWORD, struct OBJECT *))(**((_QWORD **)a1 + 1) + 104LL))(*((_QWORD *)a1 + 1), a5, a2);
-  return (struct HOBJ__ *)v14;
+  return v14;
 }

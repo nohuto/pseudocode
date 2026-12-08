@@ -108,7 +108,7 @@ LABEL_10:
             }
             KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v13 + 16424), &LockHandle);
             v19 = MiRestockOverCommit(v13, 1uLL);
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&LockHandle);
             OldIrql = LockHandle.OldIrql;
             if ( (_DWORD)KiIrqlFlags )
             {
@@ -125,7 +125,7 @@ LABEL_10:
                 SchedulerAssist[5] &= v30;
                 if ( v3 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }
@@ -133,7 +133,7 @@ LABEL_10:
             if ( v19 )
             {
 LABEL_72:
-              if ( (_UNKNOWN *)v13 == &MiSystemPartition )
+              if ( (unsigned __int16 *)v13 == MiSystemPartition )
               {
                 v20 = KeGetCurrentPrcb();
                 _m_prefetchw((const void *)&v20->CachedCommit);
@@ -208,7 +208,7 @@ LABEL_35:
             }
           }
           v14 = 1LL;
-          if ( (_UNKNOWN *)v13 != &MiSystemPartition )
+          if ( (unsigned __int16 *)v13 != MiSystemPartition )
           {
             goto LABEL_49;
           }

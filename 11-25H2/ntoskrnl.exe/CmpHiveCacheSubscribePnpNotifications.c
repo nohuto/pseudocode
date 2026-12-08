@@ -41,7 +41,7 @@ LABEL_5:
          0,
          v11,
          v10,
-         CmpHiveCachePnpNotificationCallback,
+         (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)CmpHiveCachePnpNotificationCallback,
          (PVOID)a2,
          (PVOID *)(a2 + 344));
   if ( v8 < 0 )

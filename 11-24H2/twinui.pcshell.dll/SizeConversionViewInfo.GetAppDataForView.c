@@ -20,9 +20,9 @@ __int64 __fastcall SizeConversionViewInfo::GetAppDataForView(
   __int64 *v5; // rax
   int v6; // eax
   unsigned int v7; // ebx
-  __int64 v8; // rcx
-  __int64 v10; // rbx
-  __int64 (__fastcall *v11)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rcx
+  IUnknownVtbl *v10; // rbx
+  __int64 (__fastcall *v11)(IUnknownVtbl *, __int64 *); // rdi
   int v12; // eax
   __int64 v13; // rdx
   int v14; // eax
@@ -34,19 +34,19 @@ __int64 __fastcall SizeConversionViewInfo::GetAppDataForView(
   __int64 *v20; // rax
   int ScaleFactorForWindow; // eax
   __int64 v22; // rdx
-  __int64 v23; // rcx
+  IUnknownVtbl *v23; // rcx
   __int64 v24; // rcx
-  __int64 v25; // rcx
-  __int64 v26; // [rsp+30h] [rbp-20h] BYREF
+  IUnknownVtbl *v25; // rcx
+  struct IUnknown v26; // [rsp+30h] [rbp-20h] BYREF
   __int64 v27; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v28; // [rsp+40h] [rbp-10h] BYREF
+  struct IUnknown v28; // [rsp+40h] [rbp-10h] BYREF
   __int64 v29; // [rsp+48h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
   int v31; // [rsp+88h] [rbp+38h] BYREF
   int v32; // [rsp+90h] [rbp+40h] BYREF
   int v33; // [rsp+98h] [rbp+48h] BYREF
 
-  v28 = 0LL;
+  v28.lpVtbl = 0LL;
   v4 = **a2;
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v28);
   v6 = v4((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v5);
@@ -58,17 +58,17 @@ __int64 __fastcall SizeConversionViewInfo::GetAppDataForView(
       80LL,
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\windowsizeconverter.cpp",
       (const char *)(unsigned int)v6);
-    v8 = v28;
-    if ( v28 )
+    lpVtbl = v28.lpVtbl;
+    if ( v28.lpVtbl )
     {
-      v28 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+      v28.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
     return v7;
   }
   v27 = 0LL;
-  v10 = v28;
-  v11 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v28 + 24LL);
+  v10 = v28.lpVtbl;
+  v11 = (__int64 (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v28.lpVtbl->QueryInterface + 3);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v27);
   v12 = v11(v10, &v27);
   v7 = v12;
@@ -83,7 +83,7 @@ LABEL_9:
       (const char *)(unsigned int)v12);
 LABEL_26:
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v27);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v28);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v28);
     return v7;
   }
   v31 = 0;
@@ -118,12 +118,12 @@ LABEL_26:
     *((_DWORD *)this + 6) |= 2u;
   }
   v29 = 0LL;
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v15 = v27;
   v16 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v27 + 24LL);
   v17 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v26);
   if ( v16(v15, 0LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v17) < 0
-    || (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v26 + 32LL))(v26, &v29) < 0 )
+    || (*((int (__fastcall **)(IUnknownVtbl *, __int64 *))v26.lpVtbl->QueryInterface + 4))(v26.lpVtbl, &v29) < 0 )
   {
     v18 = v27;
     v19 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v27 + 24LL);
@@ -139,10 +139,12 @@ LABEL_25:
         v22,
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\windowsizeconverter.cpp",
         (const char *)(unsigned int)ScaleFactorForWindow);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
       goto LABEL_26;
     }
-    ScaleFactorForWindow = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v26 + 32LL))(v26, &v29);
+    ScaleFactorForWindow = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 *))v26.lpVtbl->QueryInterface + 4))(
+                             v26.lpVtbl,
+                             &v29);
     v7 = ScaleFactorForWindow;
     if ( ScaleFactorForWindow < 0 )
     {
@@ -159,11 +161,11 @@ LABEL_25:
     goto LABEL_25;
   }
   *((_DWORD *)this + 10) = v33;
-  v23 = v26;
-  if ( v26 )
+  v23 = v26.lpVtbl;
+  if ( v26.lpVtbl )
   {
-    v26 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
+    v26.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))v23->QueryInterface + 2))(v23);
   }
   v24 = v27;
   if ( v27 )
@@ -171,11 +173,11 @@ LABEL_25:
     v27 = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 16LL))(v24);
   }
-  v25 = v28;
-  if ( v28 )
+  v25 = v28.lpVtbl;
+  if ( v28.lpVtbl )
   {
-    v28 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v25 + 16LL))(v25);
+    v28.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))v25->QueryInterface + 2))(v25);
   }
   return 0LL;
 }

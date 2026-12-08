@@ -21,159 +21,151 @@ __int64 __fastcall DxgkCddIssueSyncObjectOpForDevice(unsigned int a1, unsigned i
 {
   __int64 v5; // rbx
   struct _KTHREAD **Current; // rax
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  struct DXGPROCESS *v11; // r14
-  __int64 v12; // rdx
+  struct DXGPROCESS *v9; // r14
+  struct DXGDEVICE *v10; // rdi
+  char *v11; // rdx
+  __int64 v12; // rcx
   __int64 v13; // rcx
-  struct DXGDEVICE *v14; // rdi
-  char *v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // rcx
-  int v18; // eax
-  unsigned int v19; // esi
-  unsigned int v20; // edi
-  struct DXGDEVICE *v21; // rax
-  __int64 v23; // rax
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // rax
+  int v14; // eax
+  unsigned int v15; // esi
+  unsigned int v16; // edi
+  struct DXGDEVICE *v17; // rax
+  __int64 v19; // rax
+  __int64 v20; // rax
   __int64 CurrentProcess; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // rax
-  struct DXGDEVICE *v31; // [rsp+50h] [rbp-B0h] BYREF
-  struct DXGDEVICE *v32; // [rsp+58h] [rbp-A8h] BYREF
-  struct DXGDEVICE *v33; // [rsp+60h] [rbp-A0h] BYREF
-  int v34; // [rsp+68h] [rbp-98h]
-  _BYTE v35[8]; // [rsp+70h] [rbp-90h] BYREF
-  _BYTE v36[8]; // [rsp+78h] [rbp-88h] BYREF
-  __int64 v37; // [rsp+80h] [rbp-80h]
-  __int64 v38; // [rsp+88h] [rbp-78h]
-  char v39; // [rsp+90h] [rbp-70h]
-  __int64 v40; // [rsp+98h] [rbp-68h]
-  _BYTE v41[8]; // [rsp+B8h] [rbp-48h] BYREF
-  __int64 v42; // [rsp+C0h] [rbp-40h]
-  __int64 v43; // [rsp+C8h] [rbp-38h]
-  char v44; // [rsp+D0h] [rbp-30h]
-  __int64 v45; // [rsp+D8h] [rbp-28h]
-  struct DXGDEVICE *v46; // [rsp+F8h] [rbp-8h]
-  char v47; // [rsp+100h] [rbp+0h]
+  __int64 v22; // rax
+  struct DXGDEVICE *v23; // [rsp+50h] [rbp-B0h] BYREF
+  struct DXGDEVICE *v24; // [rsp+58h] [rbp-A8h] BYREF
+  struct DXGDEVICE *v25; // [rsp+60h] [rbp-A0h] BYREF
+  int v26; // [rsp+68h] [rbp-98h]
+  _BYTE v27[8]; // [rsp+70h] [rbp-90h] BYREF
+  _BYTE v28[8]; // [rsp+78h] [rbp-88h] BYREF
+  __int64 v29; // [rsp+80h] [rbp-80h]
+  __int64 v30; // [rsp+88h] [rbp-78h]
+  char v31; // [rsp+90h] [rbp-70h]
+  __int64 v32; // [rsp+98h] [rbp-68h]
+  _BYTE v33[8]; // [rsp+B8h] [rbp-48h] BYREF
+  __int64 v34; // [rsp+C0h] [rbp-40h]
+  __int64 v35; // [rsp+C8h] [rbp-38h]
+  char v36; // [rsp+D0h] [rbp-30h]
+  __int64 v37; // [rsp+D8h] [rbp-28h]
+  struct DXGDEVICE *v38; // [rsp+F8h] [rbp-8h]
+  char v39; // [rsp+100h] [rbp+0h]
 
   v5 = a1;
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
-  v11 = (struct DXGPROCESS *)Current;
+  v9 = (struct DXGPROCESS *)Current;
   if ( !Current )
   {
-    CurrentProcess = PsGetCurrentProcess(v10, v9);
-    v20 = -1073741811;
+    CurrentProcess = PsGetCurrentProcess();
+    v16 = -1073741811;
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 3786;
-    v30 = PsGetCurrentProcess(v29, v28);
+    v22 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Unexpected process 0x%I64x 0x%I64x",
       -1073741811LL,
-      v30,
+      v22,
       0LL,
       0LL,
       0LL);
-    return v20;
+    return v16;
   }
-  v32 = 0LL;
-  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v31, v5, Current, &v32);
-  v14 = v32;
-  if ( !v32 )
+  v24 = 0LL;
+  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v23, v5, Current, &v24);
+  v10 = v24;
+  if ( !v24 )
   {
-    v23 = PsGetCurrentProcess(v13, v12);
-    v20 = -1073741811;
-    WdLogSingleEntry3(2LL, -1073741811LL, v23, v5);
+    v19 = PsGetCurrentProcess();
+    v16 = -1073741811;
+    WdLogSingleEntry3(2LL, -1073741811LL, v19, v5);
     WdLogGlobalForLineNumber = 3798;
-    v26 = PsGetCurrentProcess(v25, v24);
+    v20 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Invalid device handle 0x%I64x 0x%I64x 0x%I64x",
       -1073741811LL,
-      v26,
+      v20,
       v5,
       0LL,
       0LL);
-    v21 = v31;
-    if ( v31 )
+    v17 = v23;
+    if ( v23 )
     {
 LABEL_13:
-      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v21 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v17 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v31 + 2), v31);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v23 + 2), v23);
       }
     }
-    return v20;
+    return v16;
   }
-  v33 = v32;
-  v34 = 0;
-  if ( (unsigned int)DXGDEVICEACCESSLOCKEXCLUSIVE::TryAcquire((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v33) )
+  v25 = v24;
+  v26 = 0;
+  if ( (unsigned int)DXGDEVICEACCESSLOCKEXCLUSIVE::TryAcquire((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v25) )
   {
-    v15 = (char *)v14 + 16;
-    v16 = *(_QWORD *)(*((_QWORD *)v14 + 2) + 16LL);
-    v38 = v16;
+    v11 = (char *)v10 + 16;
+    v12 = *(_QWORD *)(*((_QWORD *)v10 + 2) + 16LL);
+    v30 = v12;
+    v31 = 0;
+    v32 = 0LL;
+    if ( v12 )
+    {
+      _InterlockedIncrement64((volatile signed __int64 *)(v12 + 24));
+      v10 = v24;
+      v29 = -1LL;
+    }
+    v13 = *(_QWORD *)(*(_QWORD *)v11 + 16LL);
+    v35 = v13;
+    v36 = 0;
+    v37 = 0LL;
+    if ( v13 )
+    {
+      _InterlockedIncrement64((volatile signed __int64 *)(v13 + 24));
+      v10 = v24;
+      v34 = -1LL;
+    }
+    v38 = v10;
     v39 = 0;
-    v40 = 0LL;
-    if ( v16 )
+    v14 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v27, 0LL);
+    v15 = v14;
+    if ( v14 >= 0 )
     {
-      _InterlockedIncrement64((volatile signed __int64 *)(v16 + 24));
-      v14 = v32;
-      v37 = -1LL;
-    }
-    v17 = *(_QWORD *)(*(_QWORD *)v15 + 16LL);
-    v43 = v17;
-    v44 = 0;
-    v45 = 0LL;
-    if ( v17 )
-    {
-      _InterlockedIncrement64((volatile signed __int64 *)(v17 + 24));
-      v14 = v32;
-      v42 = -1LL;
-    }
-    v46 = v14;
-    v47 = 0;
-    v18 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v35, 0LL);
-    v19 = v18;
-    if ( v18 >= 0 )
-    {
-      v20 = DXGDEVICE::IssueSyncObjectOpForAllContexts(v14, v11, a2, a3, a4);
-      COREACCESS::~COREACCESS((COREACCESS *)v41);
-      COREACCESS::~COREACCESS((COREACCESS *)v36);
-      if ( v33 && v34 )
+      v16 = DXGDEVICE::IssueSyncObjectOpForAllContexts(v10, v9, a2, a3, a4);
+      COREACCESS::~COREACCESS((COREACCESS *)v33);
+      COREACCESS::~COREACCESS((COREACCESS *)v28);
+      if ( v25 && v26 )
       {
-        ExReleaseResourceLite(*((PERESOURCE *)v33 + 17));
+        ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
         KeLeaveCriticalRegion();
       }
-      v21 = v31;
-      if ( !v31 )
+      v17 = v23;
+      if ( !v23 )
       {
-        return v20;
+        return v16;
       }
       goto LABEL_13;
     }
-    WdLogSingleEntry2(4LL, v18, (__int64)v11);
+    WdLogSingleEntry2(4LL, v14, (__int64)v9);
     WdLogGlobalForLineNumber = 3820;
-    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v35);
-    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v33);
-    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v31);
-    return v19;
+    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v27);
+    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v25);
+    ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v23);
+    return v15;
   }
   else
   {
-    WdLogSingleEntry1(4LL, (__int64)v14);
+    WdLogSingleEntry1(4LL, (__int64)v10);
     WdLogGlobalForLineNumber = 3811;
-    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v33);
-    if ( v31 && _InterlockedExchangeAdd64((volatile signed __int64 *)v31 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)&v25);
+    if ( v23 && _InterlockedExchangeAdd64((volatile signed __int64 *)v23 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
     {
-      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v31 + 2), v31);
+      ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v23 + 2), v23);
     }
     return 2147483665LL;
   }

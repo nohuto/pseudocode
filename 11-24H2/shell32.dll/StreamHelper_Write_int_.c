@@ -10,7 +10,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall StreamHelper_Write<int>(unsigned int a1, _WORD *a2, __int64 *a3, const unsigned __int16 *a4)
+__int64 __fastcall StreamHelper_Write<int>(unsigned int a1, _WORD *a2, struct IStream *a3, const unsigned __int16 *a4)
 {
   int v4; // esi
   int v8; // eax
@@ -36,7 +36,7 @@ __int64 __fastcall StreamHelper_Write<int>(unsigned int a1, _WORD *a2, __int64 *
   signed __int64 v28; // rdx
   __int16 v29; // ax
   char *v30; // rax
-  __int64 v31; // rax
+  struct IStreamVtbl *lpVtbl; // rax
   int v32; // eax
   unsigned int v33; // edi
   unsigned int v34; // [rsp+30h] [rbp-238h] BYREF
@@ -48,9 +48,9 @@ __int64 __fastcall StreamHelper_Write<int>(unsigned int a1, _WORD *a2, __int64 *
   v34 = a1;
   if ( a3 )
   {
-    v31 = *a3;
+    lpVtbl = a3->lpVtbl;
     v35 = 0;
-    v32 = (*(__int64 (__fastcall **)(__int64 *, unsigned int *, __int64, int *))(v31 + 32))(a3, &v34, 4LL, &v35);
+    v32 = ((__int64 (__fastcall *)(struct IStream *, unsigned int *, __int64, int *))lpVtbl->Write)(a3, &v34, 4LL, &v35);
     v33 = v32;
     if ( v32 < 0 )
     {

@@ -63,12 +63,12 @@ __int64 __fastcall SepCreateTokenEx(
         _DWORD *a23,
         char a24)
 {
-  PSID_AND_ATTRIBUTES v24; // rdi
-  ULONG v27; // r13d
+  _SID_AND_ATTRIBUTES *v24; // rdi
+  unsigned int v27; // r13d
   __int64 result; // rax
   PSID Sid; // r14
-  ULONG v30; // ebx
-  ULONG v31; // esi
+  unsigned int v30; // ebx
+  unsigned int v31; // esi
   __int64 v32; // rax
   PSID v33; // rbx
   bool v34; // r14
@@ -101,7 +101,7 @@ __int64 __fastcall SepCreateTokenEx(
   _QWORD *v61; // rax
   PVOID v62; // rbx
   void *v63; // rcx
-  _QWORD *v64; // rdi
+  _ERESOURCE *v64; // rdi
   int v65; // ebx
   unsigned int v66; // r14d
   unsigned __int8 *v67; // rax
@@ -194,7 +194,7 @@ __int64 __fastcall SepCreateTokenEx(
   v100 = 0;
   v99 = 0;
   P = 0LL;
-  result = SeCaptureObjectAttributeSecurityDescriptorPresent(a4, a2, &v99);
+  result = SeCaptureObjectAttributeSecurityDescriptorPresent((POBJECT_ATTRIBUTES)a4, a2, &v99);
   if ( (int)result >= 0 )
   {
     Sid = a9->Sid;
@@ -442,7 +442,7 @@ LABEL_64:
       v62 = P;
     }
     v115 = ExpLuidIncrement + _InterlockedExchangeAdd64(&ExpLuid, ExpLuidIncrement);
-    v64 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x68uLL, 'lTeS');
+    v64 = (_ERESOURCE *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x68uLL, 'lTeS');
     if ( !v64 )
     {
       ExFreePoolWithTag(v60, 0);
@@ -477,7 +477,16 @@ LABEL_77:
     {
       v69 = v68;
     }
-    AgentIdClaimValue = ObCreateObject(v101, SeTokenObjectType, v123, 1, 0, v66 + 1480, v66 + 1480 + v69, 0, &Object);
+    AgentIdClaimValue = ObCreateObject(
+                          v101,
+                          (POBJECT_TYPE)SeTokenObjectType,
+                          v123,
+                          1,
+                          0,
+                          v66 + 1480,
+                          v66 + 1480 + v69,
+                          0,
+                          &Object);
     if ( AgentIdClaimValue < 0 )
     {
       ExFreePoolWithTag(v60, 0);

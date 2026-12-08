@@ -84,7 +84,7 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
   __int64 v45; // r8
   __int64 v46; // rcx
   struct _KPRCB *v47; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   char v49; // cl
   _KPROCESS *v50; // rcx
   unsigned __int64 v51; // rdx
@@ -98,29 +98,28 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
   int v59; // r15d
   unsigned __int32 v60; // edx
   signed __int32 v61; // eax
-  unsigned __int32 v62; // eax
-  __int64 v63; // rdx
-  unsigned __int32 v64; // ett
-  int v65; // ecx
-  signed __int32 v66; // eax
-  signed __int64 v67; // rdx
-  signed __int32 v68[8]; // [rsp+0h] [rbp-A8h] BYREF
-  __int64 v69; // [rsp+30h] [rbp-78h]
-  unsigned __int64 v70; // [rsp+38h] [rbp-70h]
+  signed __int32 v62; // eax
+  signed __int32 v63; // ett
+  int v64; // ecx
+  signed __int32 v65; // eax
+  signed __int64 v66; // rdx
+  signed __int32 v67[8]; // [rsp+0h] [rbp-A8h] BYREF
+  __int64 v68; // [rsp+30h] [rbp-78h]
+  unsigned __int64 v69; // [rsp+38h] [rbp-70h]
   ULONG_PTR BugCheckParameter2; // [rsp+40h] [rbp-68h]
-  ULONG_PTR v72; // [rsp+48h] [rbp-60h]
-  unsigned __int64 v73; // [rsp+50h] [rbp-58h]
-  __int64 v74; // [rsp+58h] [rbp-50h]
+  ULONG_PTR v71; // [rsp+48h] [rbp-60h]
+  unsigned __int64 v72; // [rsp+50h] [rbp-58h]
+  __int64 v73; // [rsp+58h] [rbp-50h]
   __int64 retaddr; // [rsp+A8h] [rbp+0h]
 
   v5 = a1;
   *a3 = 0LL;
   BugCheckParameter2 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v72 = ((BugCheckParameter2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v71 = ((BugCheckParameter2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v72 = ((v71 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v73 = ((v72 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v74 = ((v73 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v6 = 0xFFFFF6FB7DBEDF68uLL;
-  v70 = 0xFFFFF6FB7DBEDF68uLL;
+  v69 = 0xFFFFF6FB7DBEDF68uLL;
   if ( !a4 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
@@ -149,7 +148,7 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
     v11 = &CurrentPrcb->SelfmapLockHandle[0].LockQueue.Next + 2 * v9 + v9;
     *((_QWORD *)v11 + 1) = v10;
     *v11 = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v12 = (_QWORD *)_InterlockedExchange64(v10, (__int64)v11);
       if ( v12 )
@@ -168,7 +167,7 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
   {
     v14 = *(&BugCheckParameter2 + i);
     v15 = *(_QWORD *)v14;
-    v69 = i;
+    v68 = i;
     if ( v14 >= 0xFFFFF6FB7DBED000uLL && v14 <= 0xFFFFF6FB7DBED7F8uLL )
     {
       if ( (v15 & 1) == 0 )
@@ -221,14 +220,14 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
       {
         do
         {
-          v67 = v15;
+          v66 = v15;
           if ( (MiFlags & 0x2000000) != 0 )
           {
             _mm_lfence();
           }
           v15 = _InterlockedCompareExchange64((volatile signed __int64 *)v14, v15 | 0x20, v15);
         }
-        while ( v15 != v67 );
+        while ( v15 != v66 );
       }
       if ( v16 )
       {
@@ -285,13 +284,13 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
               }
               else
               {
-                v65 = v59 | v60;
-                v66 = _InterlockedCompareExchange(v58, v59 | v60, v60);
-                v32 = v60 == v66;
-                v60 = v66;
+                v64 = v59 | v60;
+                v65 = _InterlockedCompareExchange(v58, v59 | v60, v60);
+                v32 = v60 == v65;
+                v60 = v65;
                 if ( v32 )
                 {
-                  v60 = v65;
+                  v60 = v64;
                 }
               }
             }
@@ -391,9 +390,9 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
               }
             }
           }
-          v6 = v70;
+          v6 = v69;
         }
-        i = v69;
+        i = v68;
       }
       goto LABEL_60;
     }
@@ -424,7 +423,7 @@ unsigned __int64 __fastcall MiLockLowestValidPageTableEx(__int64 a1, ULONG_PTR a
     v22 = &v18->SelfmapLockHandle[0].LockQueue.Next + 2 * v20 + v20;
     *((_QWORD *)v22 + 1) = v21;
     *v22 = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 && !PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 && !PopHibernateInProgress )
     {
       KiAcquireQueuedSpinLockInstrumented((__int64)v22, v21);
       goto LABEL_60;
@@ -464,7 +463,7 @@ LABEL_60:
         v40 = 2LL;
       }
       v41 = (volatile signed __int64 **)&v38->SelfmapLockHandle[v40];
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         _m_prefetchw(v41);
         v42 = (__int64)*v41;
@@ -482,7 +481,7 @@ LABEL_60:
         {
           goto LABEL_66;
         }
-        _InterlockedOr(v68, 0);
+        _InterlockedOr(v67, 0);
         v44 = KeDisableInterrupts();
         KiHaltOnAddressWakeEntireList(v46, _InterlockedExchange64(&KiHaltOnAddressHashTable[v45], 0LL));
         if ( !v44 )
@@ -490,7 +489,7 @@ LABEL_60:
           goto LABEL_66;
         }
         v47 = KeGetCurrentPrcb();
-        SchedulerAssist = (unsigned __int32 *)v47->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)v47->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -498,25 +497,23 @@ LABEL_60:
           do
           {
             v63 = v62;
-            LODWORD(v63) = v62 & 0xFFDFFFFF;
-            v64 = v62;
-            v62 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v62 & 0xFFDFFFFF, v62);
+            v62 = _InterlockedCompareExchange(SchedulerAssist, v62 & 0xFFDFFFFF, v62);
           }
-          while ( v64 != v62 );
+          while ( v63 != v62 );
           if ( (v62 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v47, v63, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)v47);
           }
         }
         _enable();
         v6 = v14;
-        v70 = v14;
+        v69 = v14;
       }
       else
       {
         KiReleaseQueuedSpinLockInstrumented(v41, retaddr);
         v6 = v14;
-        v70 = v14;
+        v69 = v14;
       }
     }
     else if ( (*(_DWORD *)(v5 + 184) & 0xF) != 0
@@ -529,7 +526,7 @@ LABEL_60:
         _InterlockedAnd64((volatile signed __int64 *)v6, 0xCFFFFFFFFFFFFFFFuLL);
 LABEL_66:
         v6 = v14;
-        v70 = v14;
+        v69 = v14;
         goto LABEL_24;
       }
       v49 = (2 * ((__int64)(v6 + 0x90482413000LL) >> 3)) & 0x1F;
@@ -537,7 +534,7 @@ LABEL_66:
         &dword_140E2F22C[(unsigned __int64)(2 * (unsigned int)((__int64)(v6 + 0x90482413000LL) >> 3)) >> 5],
         ~(2 << v49) & ~(1 << v49));
       v6 = v14;
-      v70 = v14;
+      v69 = v14;
     }
     else
     {
@@ -546,18 +543,18 @@ LABEL_66:
       v37 = (volatile signed __int32 *)(v34 + 4 * v35);
       if ( (v36 & 0x3FFFFFFF) != 0 )
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _InterlockedAnd(v37, 0xBFFFFFFF);
           _InterlockedDecrement(v37);
           v6 = v14;
-          v70 = v14;
+          v69 = v14;
         }
         else
         {
           ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v37, retaddr);
           v6 = v14;
-          v70 = v14;
+          v69 = v14;
         }
       }
       else
@@ -566,9 +563,9 @@ LABEL_66:
         {
           KeBugCheckEx(0x10u, (ULONG_PTR)v37, 0x100uLL, 0LL, 0LL);
         }
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
-          v70 = v14;
+          v69 = v14;
           *v37 = 0;
           v6 = v14;
         }
@@ -576,7 +573,7 @@ LABEL_66:
         {
           ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v37, retaddr);
           v6 = v14;
-          v70 = v14;
+          v69 = v14;
         }
       }
     }

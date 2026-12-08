@@ -31,7 +31,7 @@ __int64 __fastcall LdrpLoadPatchedNtdll(PVOID BaseOfImage, __int64 a2)
   *(_QWORD *)(a2 + 8) = a2 + 16;
   *(_DWORD *)a2 = 34078720;
   *(_QWORD *)(a2 + 536) = 0LL;
-  CurrentPatch = LdrpQueryCurrentPatch(CheckSum, TimeDateStamp, a2);
+  CurrentPatch = LdrpQueryCurrentPatch(CheckSum, TimeDateStamp, (UNICODE_STRING *)a2);
   if ( CurrentPatch < 0 )
   {
     goto LABEL_10;

@@ -19,7 +19,7 @@
 
 void __fastcall NtfsZeroDaxRangeInternal(__int64 a1, __int64 a2, __int64 a3, signed __int64 a4)
 {
-  __int64 v4; // r12
+  signed __int64 v4; // r12
   __int64 v5; // rbx
   __int64 v8; // rsi
   __int64 v9; // r9
@@ -201,7 +201,7 @@ LABEL_24:
       NtfsRaiseStatusInternal(a1, v10[3], 0, *(_QWORD *)(a2 + 184), 330326LL);
     }
     v26 = (char *)v10 + (unsigned int)v10[7];
-    if ( (!a1 || (*v21 & 0x100000LL) == 0)
+    if ( (!a1 || (*v21 & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x1000) != 0 )
     {
       McTemplateU0dd_EtwWriteTransfer(v24, &cachesup_c2651, *((_DWORD *)v26 + 2), *((_DWORD *)v26 + 3));

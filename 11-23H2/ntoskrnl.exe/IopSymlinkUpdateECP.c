@@ -110,7 +110,7 @@ __int64 __fastcall IopSymlinkUpdateECP(
   *v6 = a3;
   if ( (v6[1] & 1) == 0 )
   {
-    IopSymlinkFreeRelatedMountPointChain((__int64)v6);
+    IopSymlinkFreeRelatedMountPointChain((UNICODE_STRING *)v6);
   }
   return 0LL;
 }

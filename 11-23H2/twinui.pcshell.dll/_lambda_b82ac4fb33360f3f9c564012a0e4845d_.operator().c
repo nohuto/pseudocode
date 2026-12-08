@@ -33,9 +33,9 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
   int v14; // [rsp+34h] [rbp-45h] BYREF
   int v15; // [rsp+38h] [rbp-41h] BYREF
   LONG v16; // [rsp+3Ch] [rbp-3Dh] BYREF
-  __int64 v17; // [rsp+40h] [rbp-39h] BYREF
+  RTL_SRWLOCK v17; // [rsp+40h] [rbp-39h] BYREF
   void *ppvOut; // [rsp+48h] [rbp-31h] BYREF
-  __int64 v19; // [rsp+50h] [rbp-29h] BYREF
+  RTL_SRWLOCK v19; // [rsp+50h] [rbp-29h] BYREF
   ApplicationViewHelpers *v20; // [rsp+58h] [rbp-21h] BYREF
   __int64 v21[2]; // [rsp+60h] [rbp-19h] BYREF
   __int128 v22; // [rsp+70h] [rbp-9h] BYREF
@@ -81,7 +81,7 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
         (const char *)(unsigned int)v5,
         v12);
     }
-    v17 = 0LL;
+    v17.Ptr = 0LL;
     ApplicationFromView = ApplicationViewHelpers::GetApplicationFromView(
                             (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v20,
                             (struct IApplicationView *)&v17,
@@ -96,7 +96,7 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
         v12);
     }
     v15 = 0;
-    v8 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v17 + 72LL))(v17, &v15);
+    v8 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v17.Ptr + 72LL))(v17.Ptr, &v15);
     v4 = retaddr;
     if ( v8 < 0 )
     {
@@ -109,9 +109,9 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
     }
     if ( v15 )
     {
-      v19 = 0LL;
-      v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v17 + 48LL))(
-             v17,
+      v19.Ptr = 0LL;
+      v9 = (*(__int64 (__fastcall **)(PVOID, _QWORD, GUID *, RTL_SRWLOCK *))(*(_QWORD *)v17.Ptr + 48LL))(
+             v17.Ptr,
              0LL,
              &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
              &v19);
@@ -124,10 +124,10 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
           (const char *)(unsigned int)v9,
           v12);
       }
-      v21[0] = v19;
-      if ( v19 )
+      v21[0] = (__int64)v19.Ptr;
+      if ( v19.Ptr )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 8LL))(v19);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v19.Ptr + 8LL))(v19.Ptr);
       }
       v16 = 0;
       v22 = PKEY_ImmersiveApplication_FullScreenSystemOverlayMode;
@@ -137,18 +137,18 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
         v1 = v16 == 1;
       }
       Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v21);
-      if ( v19 )
+      if ( v19.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
       }
     }
-    if ( v17 )
+    if ( v17.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v17);
     }
     if ( v20 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v20);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v20);
     }
   }
   v10 = (_DWORD *)wil::details::static_lazy<TouchGestureLogging>::get(
@@ -163,7 +163,7 @@ bool __fastcall lambda_b82ac4fb33360f3f9c564012a0e4845d_::operator()(IUnknown **
   }
   if ( ppvOut )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&ppvOut);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&ppvOut);
   }
   return v1;
 }

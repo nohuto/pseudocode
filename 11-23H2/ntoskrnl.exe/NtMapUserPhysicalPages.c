@@ -108,7 +108,7 @@ LABEL_6:
             }
             PteAddress = MiGetPteAddress(PteAddress);
           }
-          v23 = MiLockAwePagesShared(v11, (__int64)CurrentThread);
+          v23 = MiLockAwePagesShared(v11, CurrentThread);
           if ( !Pool
             || (v9 = MiReferenceIncomingPhysicalPages(v11, (__int64)Pool, NumberOfPages, 0LL, v27, v7, v22), v9 >= 0) )
           {
@@ -117,7 +117,7 @@ LABEL_6:
           }
           if ( v23 )
           {
-            MiUnlockAweVadsShared((__int64)CurrentThread, v23);
+            MiUnlockAweVadsShared(CurrentThread, v23);
           }
           goto LABEL_26;
         }
@@ -127,7 +127,7 @@ LABEL_6:
 LABEL_26:
     if ( v26 )
     {
-      MiUnlockAweVadsShared((__int64)CurrentThread, v26);
+      MiUnlockAweVadsShared(CurrentThread, v26);
     }
   }
   v24 = v27;

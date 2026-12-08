@@ -31,7 +31,7 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
     }
   }
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-           a1,
+           (HSTRING_HEADER *)a1,
            *(char **)a2,
            v2);
 }

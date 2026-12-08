@@ -28,7 +28,7 @@ SystemSettings::Personalization::CLockScreenBackground *__fastcall SystemSetting
   __int64 *v5; // rdx
   __int64 v6; // rcx
   Concurrency::details::_RefCounter **v7; // rax
-  SystemSettings::Personalization::CLockScreenBackground *v9; // [rsp+20h] [rbp-69h] BYREF
+  RTL_SRWLOCK v9; // [rsp+20h] [rbp-69h] BYREF
   Concurrency::details::_RefCounter *v10[2]; // [rsp+28h] [rbp-61h] BYREF
   __int64 v11; // [rsp+38h] [rbp-51h] BYREF
   _BYTE v12[8]; // [rsp+48h] [rbp-41h] BYREF
@@ -57,8 +57,8 @@ SystemSettings::Personalization::CLockScreenBackground *__fastcall SystemSetting
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Personalization::ColorNotification>::Register(
     v3,
     (__int64)this + 256);
-  v9 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v9);
+  v9.Ptr = this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v9);
   v4 = lambda_3fd59cce235b8e596183540d3f53613c_::_lambda_3fd59cce235b8e596183540d3f53613c_(
          &v11,
          (__int64 *)&v9,

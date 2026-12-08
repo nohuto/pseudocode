@@ -9,11 +9,11 @@
  *     <none>
  */
 
-__int64 __fastcall PsGetServerSiloState(__int64 a1)
+__int64 __fastcall PsGetServerSiloState(_EJOB *a1)
 {
   if ( a1 )
   {
-    return *(unsigned int *)(*(_QWORD *)(a1 + 1504) + 1272LL);
+    return (unsigned int)a1->ServerSiloGlobals->State;
   }
   else
   {

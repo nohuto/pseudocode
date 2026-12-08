@@ -314,7 +314,7 @@ LABEL_20:
             {
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13 + 40, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
               {
-                ExfTryToWakePushLock((volatile signed __int64 *)v13 + 40);
+                ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v13 + 40);
               }
               KeAbPostRelease((ULONG_PTR)(v13 + 40));
               ObfDereferenceObject(v13);

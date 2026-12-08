@@ -35,11 +35,11 @@ __int64 __fastcall KiHandleDeferredPreemption(__int64 a1)
   __int64 v4; // r10
   __int64 v5; // rdx
   unsigned __int64 v6; // rbx
-  __int64 NextThread; // rbx
+  _KTHREAD *NextThread; // rbx
   __int64 result; // rax
-  struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
+  _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
   __int64 v10; // rax
-  __int64 v11; // rcx
+  struct _KSCB *v11; // rcx
   char v12; // al
   struct _SINGLE_LIST_ENTRY *Next; // rbx
   char v14; // r15
@@ -64,19 +64,19 @@ __int64 __fastcall KiHandleDeferredPreemption(__int64 a1)
   CurrentPrcb = KeGetCurrentPrcb();
   _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 0xAu);
   KiAbProcessPreContextSwitch((_QWORD *)a1, 0);
-  KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, &v23);
+  KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, &v23);
   if ( !CurrentPrcb->NextThread )
   {
     StaticRescheduleContext = CurrentPrcb->StaticRescheduleContext;
     v24.Next = 0LL;
-    memset_0(StaticRescheduleContext, 0, sizeof(struct _KI_RESCHEDULE_CONTEXT));
-    KiStartRescheduleContext((__int64)StaticRescheduleContext, &v23, 0LL);
-    if ( KiIsThreadConstrainedBySchedulingGroup(a1) )
+    memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
+    KiStartRescheduleContext(StaticRescheduleContext, &v23, 0LL);
+    if ( KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a1) )
     {
       v10 = *(_QWORD *)(a1 + 104);
       if ( v10 )
       {
-        v11 = v10 + CurrentPrcb->ScbOffset;
+        v11 = (struct _KSCB *)(v10 + CurrentPrcb->ScbOffset);
         if ( v11 )
         {
           if ( KiCheckForMaxOverQuotaScb(v11) )
@@ -127,13 +127,13 @@ __int64 __fastcall KiHandleDeferredPreemption(__int64 a1)
             0LL,
             0LL);
         }
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
       if ( Next )
       {
         KiReadyDeferredReadyList(CurrentPrcb, &v24);
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v23);
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 0, &v23);
     }
   }
   v4 = 0LL;
@@ -147,23 +147,23 @@ __int64 __fastcall KiHandleDeferredPreemption(__int64 a1)
       v4 = *(_QWORD *)(v6 + 36440) + 8LL;
       v5 = **(unsigned __int8 **)(v6 + 36440);
     }
-    KzReleaseAdditionalPrcbLocks(v4, v5, (__int64 *)&v24, 1);
+    KzReleaseAdditionalPrcbLocks(v4, v5, &v24, 1);
     v23 = v6;
   }
-  NextThread = (__int64)CurrentPrcb->NextThread;
+  NextThread = CurrentPrcb->NextThread;
   if ( NextThread )
   {
     CurrentPrcb->NextThread = 0LL;
     KiCaptureTotalCyclesCurrentThread(CurrentPrcb, a1);
     KiUpdatePriorityMatrixForRunningTransition(CurrentPrcb, NextThread);
-    if ( (_KTHREAD *)NextThread != CurrentPrcb->IdleThread && (CurrentPrcb->IdleState & 1) == 0 )
+    if ( NextThread != CurrentPrcb->IdleThread && (CurrentPrcb->IdleState & 1) == 0 )
     {
       __fastfail(0x21u);
     }
     *(_BYTE *)(a1 + 643) = 38;
     *(_BYTE *)(a1 + 390) = 0;
     KiQueueReadyThread(CurrentPrcb, (__int64 *)&v23, a1);
-    v21 = KiSwapContext(a1, NextThread, 0);
+    v21 = KiSwapContext(a1, (__int64)NextThread, 0);
     KiAbProcessPostContextSwitch(a1);
     if ( v21 )
     {
@@ -173,7 +173,7 @@ __int64 __fastcall KiHandleDeferredPreemption(__int64 a1)
       }
       __writecr8(1uLL);
       *(_DWORD *)(a1 + 116) &= ~0x40u;
-      KiDeliverApc(0LL, 0LL, 0LL);
+      KiDeliverApc(0, 0LL, 0LL);
     }
   }
   else

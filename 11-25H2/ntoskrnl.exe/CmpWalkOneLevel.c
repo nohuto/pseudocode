@@ -454,7 +454,7 @@ LABEL_35:
       v45 = *(_QWORD *)(v32 + 32);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v45 + 72), 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v45 + 72);
+        ExfReleasePushLockShared((signed __int64 *)(v45 + 72));
       }
       KeAbPostRelease(v45 + 72);
     }

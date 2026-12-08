@@ -19,7 +19,7 @@ void __fastcall DxgkEngEnterUserCrit(__int64 a1, __int64 a2, __int64 a3)
 
   if ( (_DWORD)a1 )
   {
-    UserSessionState = (_QWORD *)W32GetUserSessionState(a1, a2, a3);
+    UserSessionState = (_QWORD *)W32GetUserSessionState(a1, a2);
     v4 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
            UserSessionState,
            1,

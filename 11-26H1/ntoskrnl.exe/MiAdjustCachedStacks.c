@@ -28,7 +28,7 @@ char __fastcall MiAdjustCachedStacks(_SLIST_HEADER *a1, char a2)
   int v10; // r14d
   int v11; // ebp
   unsigned int v12; // edi
-  __int64 v13; // r15
+  unsigned __int64 v13; // r15
   _SLIST_HEADER *v14; // rdx
   __int64 v15; // rdx
   int v16; // r9d

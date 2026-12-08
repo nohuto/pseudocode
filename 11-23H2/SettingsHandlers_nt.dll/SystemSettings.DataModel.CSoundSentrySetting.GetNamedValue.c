@@ -49,7 +49,7 @@ __int64 __fastcall SystemSettings::DataModel::CSoundSentrySetting::GetNamedValue
       v9 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
              *v6,
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-             a3);
+             (struct IInspectable *)a3);
       if ( v9 < 0 )
       {
         v10 = 668LL;
@@ -58,7 +58,7 @@ __int64 __fastcall SystemSettings::DataModel::CSoundSentrySetting::GetNamedValue
     }
     else
     {
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v6);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)v6);
       *v6 = 0LL;
       v7 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
       v20 = v7;
@@ -122,7 +122,7 @@ LABEL_10:
       v9 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
              *v6,
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-             a3);
+             (struct IInspectable *)a3);
       if ( v9 < 0 )
       {
         v10 = 663LL;

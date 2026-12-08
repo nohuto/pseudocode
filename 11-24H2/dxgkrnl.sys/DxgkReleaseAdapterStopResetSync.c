@@ -31,7 +31,7 @@ __int64 __fastcall DxgkReleaseAdapterStopResetSync(__int64 a1, int a2)
   }
   else
   {
-    WdLogSingleEntry0(2LL);
+    WdLogSingleEntry0(2LL, a2);
     WdLogGlobalForLineNumber = 360;
     DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"No hAdapter specified", 360LL, 0LL, 0LL, 0LL, 0LL);
     return 3221225485LL;

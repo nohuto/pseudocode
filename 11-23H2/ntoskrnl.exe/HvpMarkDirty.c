@@ -44,8 +44,8 @@ __int64 __fastcall HvpMarkDirty(ULONG_PTR BugCheckParameter2, int a2, int a3, in
   __int64 v26; // rax
   __int16 v27; // [rsp+30h] [rbp-98h] BYREF
   int v28; // [rsp+34h] [rbp-94h] BYREF
-  __int64 v29; // [rsp+38h] [rbp-90h] BYREF
-  __int64 *v30; // [rsp+40h] [rbp-88h] BYREF
+  ULONG_PTR v29; // [rsp+38h] [rbp-90h] BYREF
+  ULONG_PTR *v30; // [rsp+40h] [rbp-88h] BYREF
   _QWORD v31[2]; // [rsp+48h] [rbp-80h]
   int v32; // [rsp+58h] [rbp-70h]
   int v33; // [rsp+5Ch] [rbp-6Ch]
@@ -109,7 +109,7 @@ LABEL_16:
     if ( (*(_DWORD *)(BugCheckParameter2 + 160) & 2) == 0 )
     {
       v29 = *(_QWORD *)(BugCheckParameter2 + 4136) + 10000000LL * (unsigned int)CmpLazyFlushIntervalInSeconds;
-      CmpArmLazyWriter(0LL, (unsigned __int64 *)&v29, 0);
+      CmpArmLazyWriter(0LL, &v29, 0);
     }
     return 0LL;
   }
@@ -121,7 +121,7 @@ LABEL_16:
     RtlSetBits((PRTL_BITMAP)(BugCheckParameter2 + 88), v14, v19 + 1);
     CmpLogDirtyVectorUse(BugCheckParameter2, 0, a2, a3);
     v29 = BugCheckParameter2;
-    if ( (DWORD2(PerfGlobalGroupMask) & 0x1000000) != 0 )
+    if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
     {
       v30 = &v29;
       v27 = 0;
@@ -142,7 +142,7 @@ LABEL_16:
       v26 = 2LL * v25;
       v31[v26 - 1] = &v28;
       v31[v26] = 4LL;
-      EtwTraceKernelEvent((unsigned int)&v30, v25 + 1, 1090519040, 2344, 5249282);
+      EtwTraceKernelEvent((__int64)&v30, v25 + 1, 0x41000000u, 2344, 5249282);
     }
     if ( !v20 )
     {

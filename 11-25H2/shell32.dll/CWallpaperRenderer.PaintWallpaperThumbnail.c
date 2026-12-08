@@ -46,7 +46,7 @@ __int64 __fastcall CWallpaperRenderer::PaintWallpaperThumbnail(CWallpaperRendere
   unsigned int v35; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v36; // [rsp+64h] [rbp-9Ch] BYREF
   RECT rc; // [rsp+68h] [rbp-98h] BYREF
-  _OWORD pv[2]; // [rsp+78h] [rbp-88h] BYREF
+  RECT pv; // [rsp+78h] [rbp-88h] BYREF
   _BYTE v39[80]; // [rsp+A0h] [rbp-60h] BYREF
   unsigned __int16 v40[264]; // [rsp+F0h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+358h] [rbp+258h]
@@ -113,12 +113,12 @@ LABEL_9:
       v16 = SelectObject(CompatibleDC, h);
       if ( v16 )
       {
-        memset(pv, 0, sizeof(pv));
-        if ( GetObjectW(h, 32, pv) == 32 )
+        memset(&pv, 0, 32);
+        if ( GetObjectW(h, 32, &pv) == 32 )
         {
           x = 0;
           y = 0;
-          CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, &rc, (__int64)pv, 4, 1, &x, &y);
+          CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, &rc, &pv, 4, 1, &x, &y);
           v17 = 0;
           if ( y >= 0 )
           {
@@ -146,14 +146,14 @@ LABEL_9:
           {
             v21 = y;
           }
-          if ( a4 - v20 >= DWORD2(pv[0]) + v21 )
+          if ( a4 - v20 >= pv.right + v21 )
           {
             v24 = 0;
             if ( y < 0 )
             {
               v24 = y;
             }
-            cy = DWORD2(pv[0]) + v24;
+            cy = pv.right + v24;
           }
           else
           {
@@ -174,14 +174,14 @@ LABEL_9:
           {
             v26 = x;
           }
-          if ( a3 - v25 >= DWORD1(pv[0]) + v26 )
+          if ( a3 - v25 >= pv.top + v26 )
           {
             v29 = 0;
             if ( x < 0 )
             {
               v29 = x;
             }
-            v28 = DWORD1(pv[0]) + v29;
+            v28 = pv.top + v29;
           }
           else
           {

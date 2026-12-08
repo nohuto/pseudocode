@@ -10,8 +10,8 @@
 _QWORD *__fastcall _lambda_825b5c2f3834d6ddb55fa03d184e4233_::operator()(_QWORD **a1, _QWORD *a2, __int64 *a3)
 {
   winrt::impl::consume_Windows_Gaming_Input_IRawGameControllerStatics<winrt::Windows::Gaming::Input::IRawGameControllerStatics>::FromGameController(
-    a3,
-    a2,
+    (struct IUnknown *)a3,
+    (struct IUnknown *)a2,
     *a1);
   return a2;
 }

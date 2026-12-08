@@ -21,7 +21,7 @@ __int64 __fastcall std::_Destroy_range<std::allocator<winrt::com_ptr<IApplicatio
     {
       if ( *v3 )
       {
-        result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v3);
+        result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v3);
       }
       ++v3;
     }

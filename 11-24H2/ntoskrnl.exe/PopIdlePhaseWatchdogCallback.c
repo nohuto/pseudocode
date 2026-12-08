@@ -59,7 +59,7 @@ __int64 __fastcall PopIdlePhaseWatchdogCallback(__int64 a1, int a2, __int64 a3, 
     v19 = dword_140F08680;
     dword_140F08680 = 0;
     qword_140F08678 = 0LL;
-    PopReleaseRwLock((signed __int64 *)&xmmword_140F08668);
+    PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F08668);
     PopSnapSystemIdleContext(&v20, &v21);
     PopPowerAggregatorSnapDiagnosticContext(v27);
     v13 = DbgkWerCaptureLiveKernelDump(L"IdlePhaseWatchdog", a2, a3, a4, a5, a6, 0LL, 0LL, 0);

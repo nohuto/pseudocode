@@ -50,7 +50,7 @@ __int64 __fastcall ProcessOutboundTransportLayerClassify(
   __int64 v27; // rcx
   __int64 v28; // rcx
   unsigned int v29; // r13d
-  KSPIN_LOCK v30; // rbx
+  __int64 v30; // rbx
   __int64 v31; // rcx
   unsigned __int16 v32; // si
   __int64 v33; // r12

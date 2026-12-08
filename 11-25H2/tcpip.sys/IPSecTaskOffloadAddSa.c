@@ -39,7 +39,7 @@ __int64 __fastcall IPSecTaskOffloadAddSa(
   __int64 v21; // rax
   __int64 v22; // rcx
   int v23; // r8d
-  LPCGUID ControlGuid; // rax
+  const GUID *ControlGuid; // rax
   __int64 v25; // rax
   __int64 v26; // r8
   __int64 v27; // rcx
@@ -125,7 +125,7 @@ LABEL_14:
       LOBYTE(v26) = 1;
       v15 = v33;
       v19 = IPSecSetInterfaceProperty(v27, v25, v26, -66911739, v28, (__int64)v9);
-      ControlGuid = *(LPCGUID *)&v9->ReservedFlags;
+      ControlGuid = *(const GUID **)&v9->ReservedFlags;
     }
     *a5 = ControlGuid;
 LABEL_23:

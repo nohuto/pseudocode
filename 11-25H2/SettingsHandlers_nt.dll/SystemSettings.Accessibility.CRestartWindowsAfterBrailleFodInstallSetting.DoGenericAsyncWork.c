@@ -17,7 +17,7 @@ void __fastcall SystemSettings::Accessibility::CRestartWindowsAfterBrailleFodIns
         SystemSettings::Accessibility::CRestartWindowsAfterBrailleFodInstallSetting *this)
 {
   SystemSettings::Accessibility::CRestartWindowsAfterBrailleFodInstallSetting *v2; // rcx
-  char v3; // al
+  __int64 v3; // rax
   __int64 *v4; // [rsp+20h] [rbp-48h] BYREF
   __int64 v5; // [rsp+28h] [rbp-40h] BYREF
   void *v6[4]; // [rsp+30h] [rbp-38h] BYREF
@@ -25,7 +25,7 @@ void __fastcall SystemSettings::Accessibility::CRestartWindowsAfterBrailleFodIns
   int v8; // [rsp+54h] [rbp-14h]
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_BFS>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_BFS>::GetImpl'::`2'::impl)
-    && (v3 = *((_BYTE *)this + 236), *((_BYTE *)this + 236) = 0, v3) )
+    && (v3 = *((unsigned __int8 *)this + 236), *((_BYTE *)this + 236) = 0, (_BYTE)v3) )
   {
     SystemSettings::Accessibility::StartBrailleFodInstallWork();
   }

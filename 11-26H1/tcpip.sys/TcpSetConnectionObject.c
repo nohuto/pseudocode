@@ -105,7 +105,7 @@ __int64 __fastcall TcpSetConnectionObject(int a1, __int64 a2)
                       v27,
                       v24,
                       NewIrql,
-                      (__int64)&v3[1],
+                      v3 + 1,
                       &v22,
                       &v23) >= 0 )
           {

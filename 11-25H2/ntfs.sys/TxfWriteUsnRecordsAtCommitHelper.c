@@ -151,7 +151,7 @@ LABEL_50:
               v19,
               0,
               v14,
-              &a2[48].Internal,
+              (CLFS_LSN *)&a2[48],
               0LL,
               0LL,
               0LL,

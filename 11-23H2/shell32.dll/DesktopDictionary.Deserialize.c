@@ -21,7 +21,7 @@ __int64 __fastcall DesktopDictionary::Deserialize(DesktopDictionary *this, struc
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   *((_BYTE *)this + 16) = 0;
-  v4 = StreamHelper_Read<int>((__int64)v9, (__int64)a2);
+  v4 = StreamHelper_Read<int>((__int64)v9, a2);
   Desktops = v4;
   if ( v4 < 0 )
   {

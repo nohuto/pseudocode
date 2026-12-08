@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CTaskWindow::SetPresentationState(__int64 a1, __int64 a2, int a3)
 {
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   __int64 *v7; // rax
   int (__fastcall ***v8)(_QWORD, GUID *, __int64 *); // rsi
   int (__fastcall *v9)(_QWORD, GUID *, __int64 *); // rbx
@@ -32,10 +32,10 @@ __int64 __fastcall CTaskWindow::SetPresentationState(__int64 a1, __int64 a2, int
   int v23; // [rsp+88h] [rbp+48h] BYREF
 
   v6 = WPP_GLOBAL_Control;
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_LL(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xEu,
       &WPP_b9ee9f95e0a33febf9f86956a7a64e04_Traceguids,
       *(_DWORD *)(a1 + 136),

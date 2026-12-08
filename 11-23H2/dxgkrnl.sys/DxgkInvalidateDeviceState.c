@@ -11,34 +11,34 @@
  *     DpiEnableD3Requests
  */
 
-void __fastcall DxgkInvalidateDeviceState(__int64 a1)
+void __fastcall DxgkInvalidateDeviceState(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rbx
+  PVOID DeviceExtension; // rbx
   int v2; // ecx
   _DEVICE_OBJECT *v3; // rcx
 
-  v1 = *(_QWORD *)(a1 + 64);
-  if ( IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(v1 + 64), (PVOID)v1, File, 1u, 0x20u) >= 0 )
+  DeviceExtension = a1->DeviceExtension;
+  if ( IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)DeviceExtension + 2, DeviceExtension, File, 1u, 0x20u) >= 0 )
   {
     KeEnterCriticalRegion();
-    if ( *(_BYTE *)(v1 + 484) )
+    if ( *((_BYTE *)DeviceExtension + 484) )
     {
-      DpiCheckForOutstandingD3Requests(v1);
+      DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
     }
-    ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v1 + 168), 1u);
-    v2 = *(_DWORD *)(v1 + 236);
-    if ( v2 == 2 || *(_DWORD *)(v1 + 240) == 2 && ((v2 - 3) & 0xFFFFFFFC) == 0 && v2 != 4 )
+    ExAcquireResourceExclusiveLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
+    v2 = *((_DWORD *)DeviceExtension + 59);
+    if ( v2 == 2 || *((_DWORD *)DeviceExtension + 60) == 2 && ((v2 - 3) & 0xFFFFFFFC) == 0 && v2 != 4 )
     {
-      v3 = *(_DEVICE_OBJECT **)(v1 + 152);
-      *(_BYTE *)(v1 + 232) = 1;
+      v3 = (_DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 19);
+      *((_BYTE *)DeviceExtension + 232) = 1;
       IoInvalidateDeviceState(v3);
     }
-    if ( *(_BYTE *)(v1 + 484) )
+    if ( *((_BYTE *)DeviceExtension + 484) )
     {
-      DpiEnableD3Requests(*(_QWORD *)(v1 + 24));
+      DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v1 + 168));
+    ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
-    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(v1 + 64), (PVOID)v1, 0x20u);
+    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)DeviceExtension + 2, DeviceExtension, 0x20u);
   }
 }

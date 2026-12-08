@@ -11,7 +11,7 @@ _QWORD *__fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Ite
         _QWORD *a1,
         char a2)
 {
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(a1[1]);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)a1[1]);
   *a1 = &Platform::Details::__abi_CaptureBase::`vftable';
   if ( (a2 & 1) != 0 )
   {

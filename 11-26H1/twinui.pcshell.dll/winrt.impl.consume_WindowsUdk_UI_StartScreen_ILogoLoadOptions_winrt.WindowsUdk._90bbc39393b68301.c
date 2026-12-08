@@ -10,22 +10,22 @@
  */
 
 signed int *__fastcall winrt::impl::consume_WindowsUdk_UI_StartScreen_ILogoLoadOptions<winrt::WindowsUdk::UI::StartScreen::ILogoLoadOptions>::PlatedSizeInRawPixels(
-        __int64 *a1,
+        struct IUnknown *a1,
         unsigned int *a2)
 {
   __m128 v2; // xmm1
-  __int64 v3; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v4; // eax
   unsigned int v6; // [rsp+20h] [rbp-28h] BYREF
   __int128 v7; // [rsp+28h] [rbp-20h]
   signed int v8; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = (__m128)a2[1];
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v7 = 0LL;
   v6 = 0;
-  v4 = (*(__int64 (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v3 + 72LL))(
-         v3,
+  v4 = (*((__int64 (__fastcall **)(IUnknownVtbl *, unsigned __int64))lpVtbl->QueryInterface + 9))(
+         lpVtbl,
          _mm_unpacklo_ps((__m128)*a2, v2).m128_u64[0]);
   return winrt::check_hresult(&v8, v4, &v6);
 }

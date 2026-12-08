@@ -28,11 +28,11 @@ __int64 __fastcall CAutoplayDialog::_OnInterfaceArrival(CAutoplayDialog *this, c
   struct IAutoplayHandlerList *v16; // [rsp+80h] [rbp+40h] BYREF
   struct IAutoplayHandler *v17; // [rsp+88h] [rbp+48h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 7), 0x18u, (__int64)&WPP_e749d865168d34635d0bc124a43c07cf_Traceguids, a2);
+    WPP_SF_S(WPP_GLOBAL_Control[1].Logger, 0x18u, (__int64)&WPP_e749d865168d34635d0bc124a43c07cf_Traceguids, a2);
   }
   if ( !*((_QWORD *)this + 55)
     && CoCreateInstance(&CLSID_AutoplayDeviceHandler, 0LL, 3u, &GUID_a74de05b_c901_4506_a161_7f66e5f908f9, &ppv) >= 0 )

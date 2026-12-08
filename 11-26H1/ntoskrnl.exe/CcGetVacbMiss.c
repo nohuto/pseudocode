@@ -40,7 +40,7 @@ __int64 *__fastcall CcGetVacbMiss(__int64 a1, __int64 a2, int a3, int a4)
   void *ArbitraryUserPointer; // rax
   volatile __int64 *v13; // rdx
   __int64 v14; // rcx
-  _QWORD *v15; // rax
+  struct _KLOCK_ENTRY *v15; // rax
   __int64 *v16; // rcx
   int *v17; // rdx
   __int64 *v18; // r8
@@ -125,7 +125,7 @@ __int64 *__fastcall CcGetVacbMiss(__int64 a1, __int64 a2, int a3, int a4)
     v14 = (__int64)ArbitraryUserPointer + 64;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v15 = (_QWORD *)_InterlockedExchange64(v13, v14);
+      v15 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v13, v14);
       if ( v15 )
       {
         KxWaitForLockOwnerShip(v14, v15);
@@ -344,7 +344,7 @@ LABEL_49:
                 || (v43 = *(_QWORD *)(a1 + 104),
                     v43 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 104), v42, v41)) )
               {
-                ExfReleasePushLock((_QWORD *)(a1 + 104));
+                ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 104));
               }
               KeAbPostRelease(a1 + 104);
               if ( a3 )
@@ -431,7 +431,7 @@ LABEL_62:
     || (v53 = *(_QWORD *)(a1 + 104),
         v53 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 104), v52, v51)) )
   {
-    ExfReleasePushLock((_QWORD *)(a1 + 104));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 104));
   }
   KeAbPostRelease(a1 + 104);
   if ( a3 )

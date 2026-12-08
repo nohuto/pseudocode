@@ -36,16 +36,15 @@ NTSTATUS RtlSetProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PRTL
   v5 = Flags;
   if ( NtCurrentTeb()->ClientId.UniqueProcess == UniqueProcessId )
   {
-    if ( ((Flags & 1) == 0 || (InformationThread = AVrfpSetProcessVerifierOptions((__int64)Buffer)) == 0)
-      && (v5 & 2) != 0 )
+    if ( ((Flags & 1) == 0 || (InformationThread = AVrfpSetProcessVerifierOptions(Buffer)) == 0) && (v5 & 2) != 0 )
     {
-      return RtlpSetProcessBacktraces((__int64)Buffer);
+      return RtlpSetProcessBacktraces(Buffer);
     }
   }
   else
   {
     Handle = 0LL;
-    result = RtlpChangeQueryDebugBufferTarget((__int64)Buffer, UniqueProcessId, 0, &Handle);
+    result = RtlpChangeQueryDebugBufferTarget(Buffer, UniqueProcessId, 0, &Handle);
     if ( result < 0 )
     {
       return result;

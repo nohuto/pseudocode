@@ -44,7 +44,7 @@ void __fastcall IppUpdateNetworkCategoryState(__int64 a1, int a2, int a3, int a4
   if ( a2 != -1 )
   {
     v11 = 1;
-    v16 = NetioNcmFastCheckIsAoAcCapable();
+    v16 = NetioNcmFastCheckIsAoAcCapable(a1, 0LL, a3);
     IppSetAoAcWolStateHelper(a1, a7);
     if ( a2 )
     {

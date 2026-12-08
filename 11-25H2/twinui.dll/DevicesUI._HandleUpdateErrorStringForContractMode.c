@@ -79,7 +79,7 @@ LABEL_8:
   if ( v2 != *((_DWORD *)this + 132) )
   {
     *((_DWORD *)this + 132) = v2;
-    if ( (unsigned int)(LoadStringW(&_ImageBase, v2, Buffer, 255) - 1) <= 0xFE )
+    if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v2, Buffer, 255) - 1) <= 0xFE )
     {
       DirectUI::Element::SetContentString(*((_QWORD *)this + 61), (__int64)Buffer);
     }

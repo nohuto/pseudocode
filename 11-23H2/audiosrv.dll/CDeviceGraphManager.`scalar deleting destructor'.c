@@ -12,7 +12,7 @@ _RTL_CRITICAL_SECTION *__fastcall CDeviceGraphManager::`scalar deleting destruct
         char a2)
 {
   DeleteCriticalSection(this + 1);
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>((__int64)this);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>(this);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this);

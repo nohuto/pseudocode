@@ -39,7 +39,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityDpcRoutine(
   void (__fastcall *v15)(_QWORD, _DWORD *, int *, __int64, _PROCESSOR_NUMBER *); // rax
   __int16 v16; // r12
   unsigned int *v17; // rbx
-  unsigned __int64 v18; // rdi
+  unsigned __int64 Mask; // rdi
   int v19; // ebp
   unsigned __int8 v20; // si
   __int64 (__fastcall *v21)(_QWORD, _DWORD *, __int128 *, _QWORD, int *); // rax
@@ -67,7 +67,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityDpcRoutine(
   _DWORD v43[2]; // [rsp+A8h] [rbp-290h] BYREF
   int v44; // [rsp+B0h] [rbp-288h] BYREF
   __int128 v45; // [rsp+B4h] [rbp-284h]
-  __int128 v46; // [rsp+C8h] [rbp-270h] BYREF
+  _GROUP_AFFINITY v46; // [rsp+C8h] [rbp-270h] BYREF
   _QWORD v47[34]; // [rsp+E0h] [rbp-258h] BYREF
   _QWORD v48[34]; // [rsp+1F0h] [rbp-148h] BYREF
   int v49; // [rsp+330h] [rbp-8h]
@@ -139,12 +139,12 @@ void __fastcall KiUpdateVpBackingThreadPriorityDpcRoutine(
       }
       if ( (v13 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( v14 );
   }
-  KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+  KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
   if ( CurrentPrcb->NextThread && !CurrentPrcb->DpcRoutineActive )
   {
     if ( CurrentPrcb->NestingLevel )
@@ -195,24 +195,24 @@ void __fastcall KiUpdateVpBackingThreadPriorityDpcRoutine(
       ProcNumber = 0;
       while ( (unsigned __int64)v17 < HalpInterruptClusterDataEnd )
       {
-        if ( (unsigned int)KeAndGroupAffinityEx(v47, (__int64)(v17 + 2), (char *)&v46) )
+        if ( (unsigned int)KeAndGroupAffinityEx(v47, (_GROUP_AFFINITY *)(v17 + 2), &v46) )
         {
-          v18 = v46;
+          Mask = v46.Mask;
           v19 = 0;
           LODWORD(v32) = 6;
           v20 = 0;
           *((_QWORD *)&v32 + 1) = *v17;
-          ProcNumber.Group = WORD4(v46);
-          for ( ProcNumber.Number = 0; v18; ProcNumber.Number = v20 )
+          ProcNumber.Group = v46.Group;
+          for ( ProcNumber.Number = 0; Mask; ProcNumber.Number = v20 )
           {
-            if ( (v18 & 1) != 0 )
+            if ( (Mask & 1) != 0 )
             {
               v28[0] = KeGetProcessorIndexFromNumber(&ProcNumber);
               v19 |= *(_DWORD *)(HalpInterruptTargets + 24LL * v28[0] + 12);
               HIDWORD(v32) = v19;
             }
             ++v20;
-            v18 >>= 1;
+            Mask >>= 1;
           }
           v37 = -1;
           v38 = 1;

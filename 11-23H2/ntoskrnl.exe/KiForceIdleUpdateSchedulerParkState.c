@@ -42,11 +42,11 @@ __int64 __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   memset((char *)v9 + 4, 0, 0x104uLL);
   if ( (_BYTE)v1 )
   {
-    KiCopyAffinityEx((__int64)v9, 0x20u, (unsigned __int16 *)KeActiveProcessors);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v9, 0x20u, (unsigned __int16 *)KeActiveProcessors);
   }
   else
   {
-    KiCopyAffinityEx((__int64)v9, 0x20u, KiForceIdleUnparkRestoreMask);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v9, 0x20u, KiForceIdleUnparkRestoreMask);
     KiOrAffinityEx((char *)v9, KiForceIdleSoftParkRestoreMask, v9, WORD1(v9[0]));
   }
   v3 = KeCountSetBitsAffinityEx((unsigned __int16 *)v9);
@@ -70,7 +70,7 @@ __int64 __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
     Prcb = (struct _KPRCB *)KeGetPrcb(v6);
     if ( Prcb == KeGetCurrentPrcb() )
     {
-      KiForceIdleParkUnparkProcessor((__int64)Prcb, v1);
+      KiForceIdleParkUnparkProcessor(Prcb, v1);
     }
     else
     {

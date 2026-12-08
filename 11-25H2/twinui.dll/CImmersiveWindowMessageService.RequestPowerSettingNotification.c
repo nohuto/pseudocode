@@ -23,9 +23,9 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestPowerSettingNotificati
   unsigned int v12; // edi
   HPOWERNOTIFY v13; // rax
   void *v14; // r8
-  _QWORD *v15; // rbx
-  __int64 v16; // rdx
-  __int64 v17; // rdx
+  HANDLE *v15; // rbx
+  HANDLE v16; // rdx
+  HANDLE v17; // rdx
   __m256i *v18; // rdx
   __m256i v20; // [rsp+40h] [rbp-38h] OVERLAPPED
 
@@ -54,12 +54,12 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestPowerSettingNotificati
       if ( v16 != v15[3]
         || (int)CTSimpleArray<CImmersiveWindowMessageService::PowerSettingRegistration,4294967294,CTPolicyCoTaskMem<CImmersiveWindowMessageService::PowerSettingRegistration>,CSimpleArrayStandardCompareHelper<CImmersiveWindowMessageService::PowerSettingRegistration>,CSimpleArrayStandardMergeHelper<CImmersiveWindowMessageService::PowerSettingRegistration>>::_EnsureCapacity(
                   (__int64)v15,
-                  v16 + 1,
+                  (unsigned __int64)v16 + 1,
                   v14) >= 0 )
       {
         v17 = v15[1];
-        v15[1] = v17 + 1;
-        v18 = (__m256i *)(*v15 + 32 * v17);
+        v15[1] = (char *)v17 + 1;
+        v18 = (__m256i *)((char *)*v15 + 32 * (_QWORD)v17);
         if ( v18 )
         {
           *v18 = v20;

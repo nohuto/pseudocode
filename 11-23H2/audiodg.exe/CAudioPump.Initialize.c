@@ -242,7 +242,7 @@ LABEL_63:
             }
             LeaveCriticalSection(&CAudioPump::s_AudioPumpTimerResolutionCountLock);
 LABEL_23:
-            v32 = (__int64 (__fastcall *)(CAudioPump *))CAudioPump::InputPumpWorkRoutine;
+            v32 = CAudioPump::InputPumpWorkRoutine;
             if ( (a2 & 1) == 0 )
             {
               v32 = CAudioPump::OutputPumpWorkRoutine;
@@ -251,7 +251,7 @@ LABEL_23:
             *((_QWORD *)this + 12) = v7;
             wil::com_ptr_t<IAudioProcessRT,wil::err_returncode_policy>::operator=((__int64 *)this + 10, (__int64)a4);
             *((float *)this + 26) = (float)*((int *)pv + 2) / (float)*((unsigned __int16 *)pv + 6);
-            wil::com_ptr_t<IAudioEndpointRT,wil::err_returncode_policy>::operator=((__int64 *)this + 25, (__int64)a5);
+            wil::com_ptr_t<IAudioEndpointRT,wil::err_returncode_policy>::operator=((__int64 *)this + 25, a5);
             pvData = 0;
             pcbData = 4;
             pdwType = 0;

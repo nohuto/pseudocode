@@ -40,21 +40,21 @@ __int64 __fastcall SnapFlyoutHost::InternalShowFlyout(char *pData, HWND hwnd, in
   volatile signed __int32 **v14; // rbx
   HMONITOR v15; // rax
   tagPOINT Point; // [rsp+50h] [rbp-49h] BYREF
-  volatile signed __int32 *v18; // [rsp+58h] [rbp-41h] BYREF
+  IUnknown v18; // [rsp+58h] [rbp-41h] BYREF
   volatile signed __int32 *v19; // [rsp+60h] [rbp-39h] BYREF
   std::_Ref_count_base *v20; // [rsp+68h] [rbp-31h]
   _BYTE v21[56]; // [rsp+70h] [rbp-29h] BYREF
   RECT rc; // [rsp+A8h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
-  v18 = 0LL;
+  v18.lpVtbl = 0LL;
   *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::operator->(
-                 &v18,
+                 (volatile signed __int32 **)&v18,
                  (__int64 *)&Point)
             + 276) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)&Point);
   tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::start_and_watch_errors(
-    &v18,
+    (volatile signed __int32 **)&v18,
     (struct wil::details::IFailureCallback *)v21);
   Point.x = !(a3 & 1);
   SnapFlyoutTelemetry::SnapFlyoutInvoke<enum SnapFlyoutTelemetry::InvocationSource const &>((int *)&Point);
@@ -79,7 +79,7 @@ __int64 __fastcall SnapFlyoutHost::InternalShowFlyout(char *pData, HWND hwnd, in
     }
     v8 = (__int64 *)tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(
                       (volatile signed __int32 **)&Point,
-                      &v18);
+                      (volatile signed __int32 **)&v18);
     SnapFlyoutHost::StartXamlExplorerHostThread(pData, v8, v9);
 LABEL_11:
     if ( (a3 & 1) != 0
@@ -88,18 +88,18 @@ LABEL_11:
     {
       SnapFlyoutTelemetry::SnapFlyout_RejectShowFlyout(v12);
       *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::operator->(
-                    &v18,
+                    (volatile signed __int32 **)&v18,
                     (__int64 *)&v19)
                + 268) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v19);
-      tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)&v18);
+      tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete(&v18);
     }
     else
     {
       v13 = ++*((_DWORD *)pData + 12);
       v14 = tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(
               &v19,
-              &v18);
+              (volatile signed __int32 **)&v18);
       v15 = MonitorFromWindow(hwnd, 2u);
       SnapFlyoutHost::CreateSnapFlyoutInstanceAsync(
         (__int64)pData,
@@ -131,16 +131,16 @@ LABEL_11:
   }
   SnapFlyoutTelemetry::SnapFlyout_ReuseFlyout(v11);
   *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::operator->(
-                &v18,
+                (volatile signed __int32 **)&v18,
                 (__int64 *)&Point)
            + 272) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)&Point);
-  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)&v18);
+  tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete(&v18);
   if ( v20 )
   {
     std::_Ref_count_base::_Decref(v20);
   }
 LABEL_17:
   tip2::test_watcher<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_watcher<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((__int64)v21);
-  return tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v18);
+  return tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)&v18);
 }

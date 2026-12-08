@@ -51,7 +51,7 @@ void __fastcall MiDeletePartitionPageNodes(__int64 *a1)
       }
       while ( v3 && *v3 != v6 );
     }
-    RtlAvlRemoveNode(a1, (__int64)v5);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)a1, (__int64)v5);
     MiDeletePartitionPageNode(v5);
   }
 }

@@ -44,7 +44,7 @@ void __fastcall CcCompleteAsyncLazywriteWorker(__int64 a1)
       while ( *(_QWORD *)(v3 + 424) != v3 + 424 )
       {
         NextWorkQueueEntry = CcFindNextWorkQueueEntry(v5, v3, (_QWORD *)(v3 + 424));
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -69,7 +69,7 @@ void __fastcall CcCompleteAsyncLazywriteWorker(__int64 a1)
         CcCompleteAsyncWriteBehind((PSLIST_ENTRY)NextWorkQueueEntry, *((_BYTE *)NextWorkQueueEntry + 72));
         KeAcquireInStackQueuedSpinLock(v4, &LockHandle);
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v13 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

@@ -99,7 +99,7 @@ LABEL_55:
     v35 = 937;
     goto LABEL_54;
   }
-  (**(void (__fastcall ***)(char *, struct D2D_SIZE_U *))&this[9])((char *)&this[9], &v39);
+  (**(void (__fastcall ***)(struct D2D_SIZE_U *, struct D2D_SIZE_U *))&this[9])(this + 9, &v39);
   v7 = 0.0;
   v45 = 0LL;
   if ( !*(_QWORD *)&v5[18] || (width = v39.width) == 0 || (this = (struct D2D_SIZE_U *)v39.height, !v39.height) )

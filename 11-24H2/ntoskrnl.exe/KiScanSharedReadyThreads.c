@@ -43,7 +43,7 @@ char __fastcall KiScanSharedReadyThreads(struct _KPRCB *a1, __int64 a2, char a3)
   int v23; // r12d
   __int64 v24; // rcx
   char v25; // dl
-  _QWORD *v26; // r14
+  struct _SINGLE_LIST_ENTRY *Next; // r14
   char v27; // cl
   unsigned int v28; // r12d
   unsigned int v29; // edi
@@ -63,7 +63,7 @@ char __fastcall KiScanSharedReadyThreads(struct _KPRCB *a1, __int64 a2, char a3)
   int v44; // [rsp+58h] [rbp-19h]
   int v45; // [rsp+60h] [rbp-11h]
   int v46; // [rsp+64h] [rbp-Dh]
-  _QWORD *v47; // [rsp+68h] [rbp-9h] BYREF
+  struct _SINGLE_LIST_ENTRY v47; // [rsp+68h] [rbp-9h] BYREF
   int v48; // [rsp+70h] [rbp-1h] BYREF
   _DWORD v49[2]; // [rsp+74h] [rbp+3h] BYREF
   int v50; // [rsp+7Ch] [rbp+Bh]
@@ -72,7 +72,7 @@ char __fastcall KiScanSharedReadyThreads(struct _KPRCB *a1, __int64 a2, char a3)
   char v56; // [rsp+F0h] [rbp+7Fh]
 
   LOBYTE(v3) = a3;
-  v47 = 0LL;
+  v47.Next = 0LL;
   v4 = a2 + 64;
   v5 = a2;
   v40 = 0LL;
@@ -146,7 +146,7 @@ LABEL_17:
         LODWORD(v51) = v8;
         v14 = __ROR4__(v10, v8);
         v55 = v12;
-        v47 = 0LL;
+        v47.Next = 0LL;
         do
         {
           _BitScanForward(&v15, v14);
@@ -173,7 +173,7 @@ LABEL_17:
             if ( v22 > 0 || v20 )
             {
               KiRemoveThreadFromSharedReadyQueue(v5, v19, v16);
-              LOBYTE(v3) = KiInsertDeferredReadyList((__int64 *)&v47, v19);
+              LOBYTE(v3) = KiInsertDeferredReadyList(&v47, v19);
               if ( v22 > 0 )
               {
                 --v7;
@@ -232,20 +232,20 @@ LABEL_17:
           _InterlockedAnd64((volatile signed __int64 *)v5, 0LL);
         }
 LABEL_33:
-        v26 = v47;
+        Next = v47.Next;
         v6 = v42;
-        if ( v47 )
+        if ( v47.Next )
         {
           v28 = v55;
           v29 = v45;
           v30 = v46;
           do
           {
-            v31 = (__int64)(v26 - 27);
+            v31 = (__int64)&Next[-27];
             v56 = 0;
-            v32 = *(v26 - 18);
+            v32 = (unsigned __int64)Next[-18].Next;
             v33 = 0;
-            v26 = (_QWORD *)*v26;
+            Next = Next->Next;
             v51 = v32;
             while ( _interlockedbittestandset64((volatile signed __int32 *)(v31 + 64), 0LL) )
             {
@@ -277,7 +277,7 @@ LABEL_33:
             }
             LOBYTE(v3) = KiDeferredReadyThread(a1, v31, 0LL);
           }
-          while ( v26 );
+          while ( Next );
           v5 = a2;
           v6 = v42;
           v7 = v44;

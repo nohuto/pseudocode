@@ -93,10 +93,10 @@ __int64 __fastcall CDesktopBrowser::_WndProcBS(
 {
   WPARAM v5; // r14
   HWND v7; // rsi
-  const unsigned __int16 *v10; // r15
-  LPARAM v11; // r9
+  struct _DEV_BROADCAST_HDR *v10; // r15
+  struct _DEV_BROADCAST_HDR *v11; // r9
   __int64 v12; // rbx
-  BOOL v13; // r13d
+  _BOOL8 v13; // r13
   __int64 v14; // rcx
   ULONG (__stdcall *AddRef)(IUnknown *); // rax
   COLORREF v18; // ebx
@@ -166,10 +166,10 @@ __int64 __fastcall CDesktopBrowser::_WndProcBS(
 
   v5 = a4;
   v7 = hWnd;
-  v10 = (const unsigned __int16 *)lParam;
+  v10 = lParam;
   v11 = 0LL;
   v12 = 0LL;
-  v13 = 0;
+  LODWORD(v13) = 0;
   if ( a3 > 0x3E3 )
   {
     if ( a3 > 0x45C )
@@ -212,7 +212,7 @@ __int64 __fastcall CDesktopBrowser::_WndProcBS(
             CDesktopBrowser::_OnCreateApiSurface((HWND *)this, v5, (LPARAM)lParam);
             goto LABEL_14;
           case 0x460u:
-            v11 = (LPARAM)lParam;
+            v11 = lParam;
             v24 = v5;
             v25 = 1190;
             v23 = (HWND)*((_QWORD *)this + 19);
@@ -474,7 +474,7 @@ LABEL_232:
       {
         goto LABEL_14;
       }
-      v64 = lambda_856f828d9b2937e4e82d7bd7c54ee067_::_lambda_invoker_cdecl_;
+      v64 = (DWORD (__cdecl *)(LPVOID))lambda_856f828d9b2937e4e82d7bd7c54ee067_::_lambda_invoker_cdecl_;
     }
     SHCreateThread(v64, 0LL, 8u, 0LL);
     goto LABEL_14;
@@ -497,7 +497,7 @@ LABEL_205:
       {
         PostMessageW(*((HWND *)this + 30), 0x12u, 0LL, 0LL);
       }
-      SafeRelease<IViewSettings>((__int64 *)this + 28);
+      SafeRelease<IViewSettings>((IUnknown *)this + 28);
       CDesktopBrowser::Release(this);
       PostQuitMessage(0);
       goto LABEL_14;
@@ -506,7 +506,7 @@ LABEL_205:
     {
       if ( a3 == 32 )
       {
-        v13 = 1;
+        LODWORD(v13) = 1;
         if ( (unsigned __int16)lParam == 10
           || (unsigned __int16)lParam == 11
           || (unsigned __int16)lParam == 12
@@ -530,7 +530,7 @@ LABEL_205:
                : ((unsigned int (*)(void))AddRef)()) )
           {
             v12 = 1LL;
-            v13 = 0;
+            LODWORD(v13) = 0;
           }
         }
         if ( pUnk )
@@ -560,7 +560,7 @@ LABEL_205:
           if ( a3 == 71 )
           {
 LABEL_12:
-            v13 = 1;
+            LODWORD(v13) = 1;
 LABEL_13:
             v7 = hWnd;
             goto LABEL_14;
@@ -594,7 +594,7 @@ LABEL_13:
         lParam[2].dbch_size = GetSystemMetrics(78);
         lParam[2].dbch_devicetype = GetSystemMetrics(79);
 LABEL_143:
-        v13 = 1;
+        LODWORD(v13) = 1;
         goto LABEL_14;
       }
       switch ( v5 )
@@ -704,7 +704,7 @@ LABEL_143:
           }
           if ( (int)CDesktopBrowser::_OnCreate(this, v40) >= 0 )
           {
-            v13 = 1;
+            LODWORD(v13) = 1;
           }
           else
           {
@@ -822,7 +822,7 @@ LABEL_43:
       v25 = 1366;
       v23 = (HWND)*((_QWORD *)this + 30);
 LABEL_86:
-      SendMessageW(v23, v25, v24, v11);
+      SendMessageW(v23, v25, v24, (LPARAM)v11);
       goto LABEL_14;
     }
     if ( a4 == 20 )
@@ -832,7 +832,7 @@ LABEL_74:
       goto LABEL_14;
     }
 LABEL_250:
-    CDesktopBrowser::_OnSystemParametersChanged(this, a3, v5, v10);
+    CDesktopBrowser::_OnSystemParametersChanged(this, a3, v5, (const unsigned __int16 *)v10);
     goto LABEL_74;
   }
   if ( a3 > 0x2B1 )
@@ -874,7 +874,7 @@ LABEL_250:
       goto LABEL_205;
     }
     v50 = v5 + 500;
-    v11 = (LPARAM)lParam;
+    v11 = lParam;
     v51 = 786;
 LABEL_178:
     v52 = (HWND)*((_QWORD *)this + 30);
@@ -977,7 +977,7 @@ LABEL_84:
         goto LABEL_13;
       }
 LABEL_85:
-      v11 = (LPARAM)lParam;
+      v11 = lParam;
       v24 = v5;
       v25 = a3;
       goto LABEL_86;
@@ -994,7 +994,7 @@ LABEL_85:
         SendMessageW(v49, a3, v5, (LPARAM)lParam);
       }
       _OnDeviceBroadcast(v49, v5, lParam);
-      v13 = 1;
+      LODWORD(v13) = 1;
       if ( v5 != 24 && v5 != 32772 && v5 != 0x8000 )
       {
         goto LABEL_14;
@@ -1004,7 +1004,7 @@ LABEL_85:
       v51 = 1099;
       v52 = (HWND)*((_QWORD *)this + 18);
 LABEL_179:
-      PostMessageW(v52, v51, v50, v11);
+      PostMessageW(v52, v51, v50, (LPARAM)v11);
       goto LABEL_14;
     }
     if ( !CDesktopBrowser::_EnsureDesktopWallpaper(this) )

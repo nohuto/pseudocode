@@ -66,7 +66,7 @@ __int64 __fastcall MiCombineInitialInstance(__int64 a1, __int64 a2, __int64 a3)
   __int64 v43; // [rsp+D0h] [rbp-58h]
   _DWORD *v44; // [rsp+D8h] [rbp-50h]
   unsigned __int64 v45; // [rsp+E0h] [rbp-48h]
-  unsigned int v49; // [rsp+148h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v49; // [rsp+148h] [rbp+20h] BYREF
 
   v3 = *(_QWORD *)(a1 + 296);
   v41 = v3;
@@ -125,7 +125,7 @@ __int64 __fastcall MiCombineInitialInstance(__int64 a1, __int64 a2, __int64 a3)
   {
     MiChangePageAttribute(v31, v14, 16);
   }
-  v49 = MiTranslateCacheAttribute(v14);
+  v49.Value = MiTranslateCacheAttribute(v14);
   MiMapSinglePage(v7 + 4096, v26, 1073741840, 0);
   if ( a3 )
   {
@@ -140,7 +140,7 @@ LABEL_9:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v26);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v26);
     }
     while ( BugCheckParameter2[1].m128i_i64[1] < 0 );
   }
@@ -191,7 +191,7 @@ LABEL_10:
   v20 = 0;
   if ( v17 )
   {
-    v49 = 0;
+    v49.Value = 0;
     while ( _interlockedbittestandset64(&BugCheckParameter2[1].m128i_i32[2], 0x3FuLL) )
     {
       do

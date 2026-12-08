@@ -66,8 +66,8 @@ char __fastcall ObInitSystem(int a1)
   int v28; // [rsp+8Ch] [rbp-74h]
   int v29; // [rsp+94h] [rbp-6Ch]
   int v30; // [rsp+9Ch] [rbp-64h]
-  void *v31; // [rsp+B0h] [rbp-50h]
-  __int64 (__fastcall *v32)(); // [rsp+B8h] [rbp-48h]
+  __int64 (__fastcall *v31)(__int64, __int64, __int64, __int64); // [rsp+B0h] [rbp-50h]
+  void (__fastcall *v32)(__int64); // [rsp+B8h] [rbp-48h]
   __int64 (__fastcall *v33)(_DWORD *, POBJECT_TYPE, struct _SECURITY_SUBJECT_CONTEXT *, __int64, int, __int64, unsigned __int16 *, int, int, char *, _QWORD *); // [rsp+C0h] [rbp-40h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+F0h] [rbp-10h] BYREF
   UNICODE_STRING DestinationString; // [rsp+120h] [rbp+20h] BYREF
@@ -262,7 +262,7 @@ LABEL_38:
   v30 = 344;
   v28 = 983055;
   BYTE2(v26[0]) = BYTE2(v26[0]) & 0xD2 | 0xD;
-  v31 = &ObpCloseDirectoryObject;
+  v31 = ObpCloseDirectoryObject;
   v32 = ObpDeleteDirectoryObject;
   v27 = ObpDirectoryMapping;
   if ( (int)ObCreateObjectType(&v36, v26, 0LL, &ObpDirectoryObjectType) < 0 )

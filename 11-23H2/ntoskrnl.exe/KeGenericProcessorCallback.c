@@ -23,11 +23,12 @@
  *     memset
  */
 
-char __fastcall KeGenericProcessorCallback(
+char KeGenericProcessorCallback(
         unsigned __int16 *a1,
         void (__fastcall *a2)(struct _KPRCB *, __int64),
         __int64 a3,
-        int a4)
+        int a4,
+        ...)
 {
   __int64 v7; // r8
   _GROUP_AFFINITY *p_PreviousAffinity; // r15
@@ -80,7 +81,7 @@ char __fastcall KeGenericProcessorCallback(
     }
     else
     {
-      KeSetPriorityBoost((__int64)CurrentThread, 15, v7);
+      KeSetPriorityBoost(CurrentThread, 15, v7);
     }
   }
   v12 = (unsigned __int16 *)*((_QWORD *)a1 + 1);
@@ -119,10 +120,10 @@ char __fastcall KeGenericProcessorCallback(
     }
     else
     {
-      KiRemoveBoostThread((__int64)CurrentPrcb, (__int64)CurrentThread);
+      KiRemoveBoostThread((__int64)CurrentPrcb, CurrentThread);
     }
   }
   KeRevertToUserGroupAffinityThread(&PreviousAffinity);
   CurrentPrcb->DpcRoutineActive = 0;
-  return KiCheckForThreadDispatch((__int64)CurrentPrcb, CurrentIrql);
+  return KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
 }

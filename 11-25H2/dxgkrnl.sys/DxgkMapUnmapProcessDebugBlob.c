@@ -34,56 +34,50 @@ __int64 __fastcall DxgkMapUnmapProcessDebugBlob(unsigned int a1, void **a2, unsi
   int v11; // eax
   __int64 v12; // rsi
   struct DXGPROCESS_RENDER_ADAPTER_INFO *RenderAdapterInfo; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  struct DXGPROCESS_RENDER_ADAPTER_INFO *v16; // r15
-  void *v17; // rbx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // rax
-  const wchar_t *v21; // r9
-  int v22; // eax
-  LARGE_INTEGER *v23; // rbx
-  __int64 v24; // rax
-  __int64 v25; // rsi
-  __int64 v26; // rdi
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v29; // rax
-  PVOID *v30; // rbx
-  int v31; // eax
-  unsigned __int64 *v32; // rdi
-  HANDLE v33; // rax
+  struct DXGPROCESS_RENDER_ADAPTER_INFO *v14; // r15
+  void *v15; // rbx
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v18; // rax
+  const wchar_t *v19; // r9
+  int v20; // eax
+  LARGE_INTEGER *v21; // rbx
+  __int64 v22; // rax
+  __int64 v23; // rsi
+  __int64 v24; // rdi
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v27; // rax
+  PVOID *v28; // rbx
+  int v29; // eax
+  unsigned __int64 *v30; // rdi
+  HANDLE v31; // rax
+  PVOID v32; // rdi
+  __int64 v33; // rbx
   __int64 v34; // rdx
   __int64 v35; // rcx
-  PVOID v36; // rdi
-  __int64 v37; // rbx
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v40; // rax
-  const wchar_t *v41; // r9
-  __int64 v42; // rax
-  void **v43; // rbx
-  void *v44; // rax
-  void *v46; // rdi
-  __int64 v47; // rdx
-  __int64 v48; // rcx
+  const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v36; // rax
+  const wchar_t *v37; // r9
+  __int64 v38; // rax
+  void **v39; // rbx
+  void *v40; // rax
+  void *v42; // rdi
   __int64 CurrentProcess; // rbx
-  __int64 v50; // rdx
-  __int64 v51; // rcx
+  __int64 v44; // rdx
+  __int64 v45; // rcx
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *VirtualMemoryInterface; // rax
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-E0h]
-  unsigned __int64 *v56[2]; // [rsp+68h] [rbp-98h] BYREF
-  unsigned __int64 *v57; // [rsp+78h] [rbp-88h]
-  __int64 v58; // [rsp+80h] [rbp-80h] BYREF
-  void **v59; // [rsp+88h] [rbp-78h]
-  _BYTE v60[24]; // [rsp+98h] [rbp-68h] BYREF
-  _BYTE v61[160]; // [rsp+B0h] [rbp-50h] BYREF
+  unsigned __int64 *v50[2]; // [rsp+68h] [rbp-98h] BYREF
+  unsigned __int64 *v51; // [rsp+78h] [rbp-88h]
+  __int64 v52; // [rsp+80h] [rbp-80h] BYREF
+  void **v53; // [rsp+88h] [rbp-78h]
+  _BYTE v54[24]; // [rsp+98h] [rbp-68h] BYREF
+  _BYTE v55[160]; // [rsp+B0h] [rbp-50h] BYREF
 
   v4 = a1;
-  LODWORD(v58) = a1;
-  v57 = a3;
-  v59 = a2;
+  LODWORD(v52) = a1;
+  v51 = a3;
+  v53 = a2;
   Current = DXGPROCESS::GetCurrent();
   if ( !Current )
   {
@@ -105,7 +99,7 @@ __int64 __fastcall DxgkMapUnmapProcessDebugBlob(unsigned int a1, void **a2, unsi
   v6 = ((unsigned int)v4 >> 6) & 0xFFFFFF;
   while ( 2 )
   {
-    DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v60, (struct _KTHREAD **)Current);
+    DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v54, (struct _KTHREAD **)Current);
     if ( v6 >= *((_DWORD *)Current + 74) )
     {
       goto LABEL_66;
@@ -148,11 +142,11 @@ LABEL_66:
         0LL,
         0LL);
       LODWORD(v12) = -1073741811;
-      DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v60);
+      DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v54);
       return (unsigned int)v12;
     }
     _InterlockedIncrement64((volatile signed __int64 *)(v9 + 64));
-    DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v60);
+    DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v54);
     if ( *(struct DXGPROCESS **)(v9 + 40) != Current )
     {
       WdLogSingleEntry2(2LL, v4, (__int64)Current);
@@ -175,8 +169,8 @@ LABEL_63:
       }
       return (unsigned int)v12;
     }
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v61, v9, 0, v10, 0);
-    v11 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v61, 0LL);
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v55, v9, 0, v10, 0);
+    v11 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v55, 0LL);
     v12 = v11;
     if ( v11 < 0 )
     {
@@ -195,47 +189,47 @@ LABEL_63:
       goto LABEL_61;
     }
     DXGAUTOPUSHLOCKFASTEXCLUSIVE::DXGAUTOPUSHLOCKFASTEXCLUSIVE(
-      (DXGAUTOPUSHLOCKFASTEXCLUSIVE *)v56,
+      (DXGAUTOPUSHLOCKFASTEXCLUSIVE *)v50,
       (struct DXGPUSHLOCKFAST *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 16) + 16LL) + 3176LL) + 72LL));
     RenderAdapterInfo = DXGPROCESS::GetRenderAdapterInfo(
                           Current,
                           *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 16) + 16LL) + 240LL));
-    v16 = RenderAdapterInfo;
+    v14 = RenderAdapterInfo;
     if ( !RenderAdapterInfo )
     {
       WdLogSingleEntry0(2LL);
-      v41 = L"No process adapter info created";
-      v42 = 6437LL;
+      v37 = L"No process adapter info created";
+      v38 = 6437LL;
       goto LABEL_58;
     }
-    v17 = (void *)*((_QWORD *)RenderAdapterInfo + 19);
-    if ( !v17 )
+    v15 = (void *)*((_QWORD *)RenderAdapterInfo + 19);
+    if ( !v15 )
     {
       if ( !*((_QWORD *)RenderAdapterInfo + 20) )
       {
         WdLogSingleEntry0(2LL);
-        v20 = 6496LL;
-        v21 = L"No process debug blob available";
+        v18 = 6496LL;
+        v19 = L"No process debug blob available";
 LABEL_27:
-        WdLogGlobalForLineNumber = v20;
-        DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v21, v20, 0LL, 0LL, 0LL, 0LL);
+        WdLogGlobalForLineNumber = v18;
+        DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v19, v18, 0LL, 0LL, 0LL, 0LL);
         LODWORD(v12) = -1073741811;
 LABEL_59:
-        DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v56);
+        DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v50);
 LABEL_61:
-        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v61);
+        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v55);
         goto LABEL_63;
       }
       if ( !a4 )
       {
-        v43 = v59;
-        if ( !*v59 )
+        v39 = v53;
+        if ( !*v53 )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 6558;
           DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pBuffer", 6558LL, 0LL, 0LL, 0LL, 0LL);
         }
-        if ( !*((_QWORD *)v16 + 24) )
+        if ( !*((_QWORD *)v14 + 24) )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 6559;
@@ -250,12 +244,12 @@ LABEL_61:
             0LL,
             0LL);
         }
-        v44 = (void *)*((_QWORD *)v16 + 22);
-        if ( v44 )
+        v40 = (void *)*((_QWORD *)v14 + 22);
+        if ( v40 )
         {
-          if ( v44 == *v43 )
+          if ( v40 == *v39 )
           {
-            if ( !*((_DWORD *)v16 + 46) )
+            if ( !*((_DWORD *)v14 + 46) )
             {
               WdLogSingleEntry0(1LL);
               WdLogGlobalForLineNumber = 6575;
@@ -270,16 +264,16 @@ LABEL_61:
                 0LL,
                 0LL);
             }
-            if ( (*((_DWORD *)v16 + 46))-- == 1 )
+            if ( (*((_DWORD *)v14 + 46))-- == 1 )
             {
-              MmUnsecureVirtualMemory(*((HANDLE *)v16 + 24));
-              *((_QWORD *)v16 + 24) = 0LL;
-              v46 = *v43;
-              CurrentProcess = PsGetCurrentProcess(v48, v47);
-              VirtualMemoryInterface = DxgkGetVirtualMemoryInterface(v51, v50);
+              MmUnsecureVirtualMemory(*((HANDLE *)v14 + 24));
+              *((_QWORD *)v14 + 24) = 0LL;
+              v42 = *v39;
+              CurrentProcess = PsGetCurrentProcess();
+              VirtualMemoryInterface = DxgkGetVirtualMemoryInterface(v45, v44);
               LODWORD(v12) = (*((__int64 (__fastcall **)(__int64, void *))VirtualMemoryInterface + 4))(
                                CurrentProcess,
-                               v46);
+                               v42);
               if ( (int)v12 < 0 )
               {
                 WdLogSingleEntry0(1LL);
@@ -295,26 +289,26 @@ LABEL_61:
                   0LL,
                   0LL);
               }
-              *((_QWORD *)v16 + 22) = 0LL;
+              *((_QWORD *)v14 + 22) = 0LL;
             }
             goto LABEL_59;
           }
           WdLogSingleEntry0(2LL);
-          v20 = 6570LL;
-          v21 = L"Input buffer does not match the currently mapped debug blob buffer";
+          v18 = 6570LL;
+          v19 = L"Input buffer does not match the currently mapped debug blob buffer";
         }
         else
         {
           WdLogSingleEntry0(2LL);
-          v20 = 6563LL;
-          v21 = L"Process debug blob is not mapped to the process";
+          v18 = 6563LL;
+          v19 = L"Process debug blob is not mapped to the process";
         }
         goto LABEL_27;
       }
-      v22 = *((_DWORD *)RenderAdapterInfo + 46);
-      if ( *((_QWORD *)v16 + 22) )
+      v20 = *((_DWORD *)RenderAdapterInfo + 46);
+      if ( *((_QWORD *)v14 + 22) )
       {
-        if ( !v22 )
+        if ( !v20 )
         {
           WdLogSingleEntry0(1LL);
           WdLogGlobalForLineNumber = 6508;
@@ -329,11 +323,11 @@ LABEL_61:
             0LL,
             0LL);
         }
-        *v59 = (void *)*((_QWORD *)v16 + 22);
-        *v57 = *((_QWORD *)v16 + 21);
+        *v53 = (void *)*((_QWORD *)v14 + 22);
+        *v51 = *((_QWORD *)v14 + 21);
         goto LABEL_42;
       }
-      if ( v22 )
+      if ( v20 )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 6518;
@@ -348,31 +342,31 @@ LABEL_61:
           0LL,
           0LL);
       }
-      v23 = (LARGE_INTEGER *)*((_QWORD *)v16 + 21);
-      v58 = 0LL;
-      *v57 = (unsigned __int64)v23;
-      v24 = PsGetCurrentProcess(v15, v14);
-      v25 = *((_QWORD *)v16 + 20);
-      v26 = v24;
-      v29 = DxgkGetVirtualMemoryInterface(v28, v27);
-      Timeout = v23;
-      v30 = v59;
-      v31 = (*((__int64 (__fastcall **)(__int64, __int64, void **, _QWORD, PLARGE_INTEGER, __int64 *, unsigned __int64 *, int, _DWORD, int))v29
+      v21 = (LARGE_INTEGER *)*((_QWORD *)v14 + 21);
+      v52 = 0LL;
+      *v51 = (unsigned __int64)v21;
+      v22 = PsGetCurrentProcess();
+      v23 = *((_QWORD *)v14 + 20);
+      v24 = v22;
+      v27 = DxgkGetVirtualMemoryInterface(v26, v25);
+      Timeout = v21;
+      v28 = v53;
+      v29 = (*((__int64 (__fastcall **)(__int64, __int64, void **, _QWORD, PLARGE_INTEGER, __int64 *, unsigned __int64 *, int, _DWORD, int))v27
              + 3))(
-              v25,
-              v26,
-              v59,
+              v23,
+              v24,
+              v53,
               0LL,
               Timeout,
-              &v58,
-              v57,
+              &v52,
+              v51,
               2,
               0,
               2);
-      v12 = v31;
-      if ( v31 < 0 )
+      v12 = v29;
+      if ( v29 < 0 )
       {
-        WdLogSingleEntry1(2LL, v31);
+        WdLogSingleEntry1(2LL, v29);
         WdLogGlobalForLineNumber = 6535;
         DxgkLogInternalTriageEvent(
           0LL,
@@ -386,38 +380,38 @@ LABEL_61:
           0LL);
         goto LABEL_59;
       }
-      v32 = v57;
-      v33 = MmSecureVirtualMemory(*v30, *v57, 2u);
-      *((_QWORD *)v16 + 24) = v33;
-      if ( v33 )
+      v30 = v51;
+      v31 = MmSecureVirtualMemory(*v28, *v51, 2u);
+      *((_QWORD *)v14 + 24) = v31;
+      if ( v31 )
       {
-        *v32 = *((_QWORD *)v16 + 21);
-        *((_QWORD *)v16 + 22) = *v30;
+        *v30 = *((_QWORD *)v14 + 21);
+        *((_QWORD *)v14 + 22) = *v28;
 LABEL_42:
-        ++*((_DWORD *)v16 + 46);
+        ++*((_DWORD *)v14 + 46);
         goto LABEL_59;
       }
-      v36 = *v30;
-      v37 = PsGetCurrentProcess(v35, v34);
-      v40 = DxgkGetVirtualMemoryInterface(v39, v38);
-      if ( (*((int (__fastcall **)(__int64, PVOID))v40 + 4))(v37, v36) < 0 )
+      v32 = *v28;
+      v33 = PsGetCurrentProcess();
+      v36 = DxgkGetVirtualMemoryInterface(v35, v34);
+      if ( (*((int (__fastcall **)(__int64, PVOID))v36 + 4))(v33, v32) < 0 )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 6543;
         DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"NT_SUCCESS(Status)", 6543LL, 0LL, 0LL, 0LL, 0LL);
       }
       WdLogSingleEntry0(2LL);
-      v41 = L"MmSecureVirtualMemory() failed to secure the mapped debug blob buffer";
-      v42 = 6545LL;
+      v37 = L"MmSecureVirtualMemory() failed to secure the mapped debug blob buffer";
+      v38 = 6545LL;
 LABEL_58:
-      WdLogGlobalForLineNumber = v42;
-      DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v41, v42, 0LL, 0LL, 0LL, 0LL);
+      WdLogGlobalForLineNumber = v38;
+      DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v37, v38, 0LL, 0LL, 0LL, 0LL);
       LODWORD(v12) = -1073741823;
       goto LABEL_59;
     }
     ObfReferenceObject(*((PVOID *)RenderAdapterInfo + 19));
-    DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v56);
-    COREDEVICEACCESS::Release((COREDEVICEACCESS *)v61);
+    DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v50);
+    COREDEVICEACCESS::Release((COREDEVICEACCESS *)v55);
     if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v9 + 64), 0xFFFFFFFFFFFFFFFFuLL) == 1 )
     {
       ADAPTER_RENDER::DestroyDeviceNoLocks(*(ADAPTER_RENDER **)(v9 + 16), (struct DXGDEVICE *)v9);
@@ -426,9 +420,9 @@ LABEL_58:
     {
       if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v18, &EventBlockThread, v19, 89);
+        McTemplateK0q_EtwWriteTransfer(v16, &EventBlockThread, v17, 89);
       }
-      v12 = KeWaitForSingleObject(*((PVOID *)v16 + 19), UserRequest, 0, 1u, 0LL);
+      v12 = KeWaitForSingleObject(*((PVOID *)v14 + 19), UserRequest, 0, 1u, 0LL);
       if ( PsIsThreadTerminating(KeGetCurrentThread()) )
       {
         WdLogSingleEntry0(3LL);
@@ -440,10 +434,10 @@ LABEL_58:
     while ( (_DWORD)v12 == 257 );
     if ( (int)v12 >= 0 )
     {
-      ObfDereferenceObject(v17);
-      DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v56);
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v61);
-      v4 = (unsigned int)v58;
+      ObfDereferenceObject(v15);
+      DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v50);
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v55);
+      v4 = (unsigned int)v52;
       continue;
     }
     break;
@@ -461,8 +455,8 @@ LABEL_58:
     0LL,
     0LL);
 LABEL_24:
-  ObfDereferenceObject(v17);
-  DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v56);
-  COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v61);
+  ObfDereferenceObject(v15);
+  DXGAUTOPUSHLOCKFASTEXCLUSIVE::Release(v50);
+  COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v55);
   return (unsigned int)v12;
 }

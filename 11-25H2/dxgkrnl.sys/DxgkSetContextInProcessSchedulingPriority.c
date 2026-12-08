@@ -24,34 +24,35 @@
 __int64 __fastcall DxgkSetContextInProcessSchedulingPriority(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 *v3; // rbx
+  __int64 v4; // rcx
   struct _KTHREAD **Current; // rdi
   char CurrentThreadPreviousMode; // al
-  __int64 v6; // rdx
-  __int64 *v7; // rbx
-  __int64 v8; // r9
-  int v9; // edi
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  unsigned int v13; // ebx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  int v18; // [rsp+50h] [rbp-F8h] BYREF
-  __int64 v19; // [rsp+58h] [rbp-F0h]
-  char v20; // [rsp+60h] [rbp-E8h]
+  __int64 v7; // rdx
+  __int64 *v8; // rbx
+  __int64 v9; // r9
+  int v10; // edi
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  unsigned int v14; // ebx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  int v19; // [rsp+50h] [rbp-F8h] BYREF
+  __int64 v20; // [rsp+58h] [rbp-F0h]
+  char v21; // [rsp+60h] [rbp-E8h]
   __int64 Destination; // [rsp+68h] [rbp-E0h] BYREF
-  DXGCONTEXT *v22[2]; // [rsp+70h] [rbp-D8h] BYREF
-  _BYTE v23[16]; // [rsp+80h] [rbp-C8h] BYREF
-  _BYTE v24[160]; // [rsp+90h] [rbp-B8h] BYREF
+  DXGCONTEXT *v23[2]; // [rsp+70h] [rbp-D8h] BYREF
+  _BYTE v24[16]; // [rsp+80h] [rbp-C8h] BYREF
+  _BYTE v25[160]; // [rsp+90h] [rbp-B8h] BYREF
 
   v3 = (__int64 *)a1;
-  v18 = -1;
-  v19 = 0LL;
+  v19 = -1;
+  v20 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v20 = 1;
-    v18 = 2084;
+    v21 = 1;
+    v19 = 2084;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2084);
@@ -59,9 +60,9 @@ __int64 __fastcall DxgkSetContextInProcessSchedulingPriority(__int64 a1, __int64
   }
   else
   {
-    v20 = 0;
+    v21 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v18, 2084);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v19, 2084);
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
   if ( !Current )
   {
@@ -79,7 +80,7 @@ __int64 __fastcall DxgkSetContextInProcessSchedulingPriority(__int64 a1, __int64
       0LL);
     goto LABEL_28;
   }
-  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
+  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode(v4);
   Destination = 0LL;
   if ( CurrentThreadPreviousMode == 1 )
   {
@@ -88,75 +89,75 @@ __int64 __fastcall DxgkSetContextInProcessSchedulingPriority(__int64 a1, __int64
       v3 = (__int64 *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(&Destination, v3, 8uLL);
-    v6 = Destination;
+    v7 = Destination;
   }
   else
   {
-    v6 = *v3;
+    v7 = *v3;
     Destination = *v3;
   }
-  if ( HIDWORD(v6) > 1 )
+  if ( HIDWORD(v7) > 1 )
   {
-    WdLogSingleEntry1(3LL, SHIDWORD(v6));
+    WdLogSingleEntry1(3LL, SHIDWORD(v7));
     WdLogGlobalForLineNumber = 5118;
     goto LABEL_28;
   }
-  v22[0] = 0LL;
-  DXGCONTEXTBYHANDLE::DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v23, v6, Current, v22, 0, 1);
-  v7 = (__int64 *)v22[0];
-  if ( !v22[0] )
+  v23[0] = 0LL;
+  DXGCONTEXTBYHANDLE::DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v24, v7, Current, v23, 0, 1);
+  v8 = (__int64 *)v23[0];
+  if ( !v23[0] )
   {
     WdLogSingleEntry2(3LL, (unsigned int)Destination, -1073741811LL);
     WdLogGlobalForLineNumber = 5129;
-    DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v23);
+    DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v24);
 LABEL_28:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v18);
-    if ( v20 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v19);
+    if ( v21 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v18);
+      McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerExit, v18, v19);
     }
     return 3221225485LL;
   }
-  if ( *((_BYTE *)v22[0] + 438) )
+  if ( *((_BYTE *)v23[0] + 438) )
   {
-    v13 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSetContextSchedulingPriority(
-            (DXG_GUEST_VIRTUALGPU_VMBUS *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v22[0] + 2) + 16LL) + 16LL) + 4712LL),
+    v14 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSetContextSchedulingPriority(
+            (DXG_GUEST_VIRTUALGPU_VMBUS *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v23[0] + 2) + 16LL) + 16LL) + 4712LL),
             (struct DXGPROCESS *)Current,
-            v22[0],
+            v23[0],
             SHIDWORD(Destination),
             1u);
   }
   else
   {
     DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE(
-      (DXGDEVICEACCESSLOCKEXCLUSIVE *)v22,
-      *((struct DXGDEVICE **)v22[0] + 2));
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v24, v7[2], 0, v8, 0);
-    v9 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v24, 0LL);
-    if ( v9 < 0 )
+      (DXGDEVICEACCESSLOCKEXCLUSIVE *)v23,
+      *((struct DXGDEVICE **)v23[0] + 2));
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v25, v8[2], 0, v9, 0);
+    v10 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v25, 0LL);
+    if ( v10 < 0 )
     {
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v24);
-      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v22);
-      DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v23);
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v18);
-      if ( v20 )
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v25);
+      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v23);
+      DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v24);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v19);
+      if ( v21 )
       {
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
         {
-          McTemplateK0q_EtwWriteTransfer(v10, &EventProfilerExit, v11, v18);
+          McTemplateK0q_EtwWriteTransfer(v11, &EventProfilerExit, v12, v19);
         }
       }
-      return (unsigned int)v9;
+      return (unsigned int)v10;
     }
-    v13 = DXGCONTEXT::SetInProcessSchedulingPriority((DXGCONTEXT *)v7, HIDWORD(Destination));
-    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v24);
-    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v22);
+    v14 = DXGCONTEXT::SetInProcessSchedulingPriority((DXGCONTEXT *)v8, HIDWORD(Destination));
+    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v25);
+    DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v23);
   }
-  DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v23);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v18);
-  if ( v20 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v24);
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v19);
+  if ( v21 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v14, &EventProfilerExit, v15, v18);
+    McTemplateK0q_EtwWriteTransfer(v15, &EventProfilerExit, v16, v19);
   }
-  return v13;
+  return v14;
 }

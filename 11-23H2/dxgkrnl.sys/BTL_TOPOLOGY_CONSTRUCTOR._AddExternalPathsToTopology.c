@@ -28,8 +28,8 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_AddExternalPathsToTopology(CCD_TOP
   __int64 v5; // rax
   unsigned int v6; // r14d
   DMMVIDPNTOPOLOGY *v7; // r13
-  __int64 v8; // rbx
-  int v9; // eax
+  _LIST_ENTRY *Blink; // rbx
+  int ClientVidPn; // eax
   __int64 v10; // rdi
   struct DMMVIDPNTOPOLOGY *v11; // r12
   __int64 v12; // rax
@@ -72,46 +72,46 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_AddExternalPathsToTopology(CCD_TOP
   int v50; // [rsp+54h] [rbp-25h]
   unsigned int v51; // [rsp+58h] [rbp-21h]
   DMMVIDPNTOPOLOGY *v52; // [rsp+60h] [rbp-19h]
-  __int64 v53; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v54; // [rsp+70h] [rbp-9h] BYREF
-  DMMVIDPNTOPOLOGY *v55; // [rsp+78h] [rbp-1h]
-  VIDPN_MGR *v56; // [rsp+80h] [rbp+7h]
-  _QWORD v57[9]; // [rsp+88h] [rbp+Fh] BYREF
-  char v59; // [rsp+E8h] [rbp+6Fh]
-  unsigned int v60; // [rsp+F0h] [rbp+77h] BYREF
-  char v61; // [rsp+F8h] [rbp+7Fh]
+  _LIST_ENTRY v53; // [rsp+68h] [rbp-11h] BYREF
+  DMMVIDPNTOPOLOGY *v54; // [rsp+78h] [rbp-1h]
+  VIDPN_MGR *v55; // [rsp+80h] [rbp+7h]
+  _QWORD v56[9]; // [rsp+88h] [rbp+Fh] BYREF
+  char v58; // [rsp+E8h] [rbp+6Fh]
+  unsigned int v59; // [rsp+F0h] [rbp+77h] BYREF
+  char v60; // [rsp+F8h] [rbp+7Fh]
 
   v3 = this;
   v4 = *(VIDPN_MGR **)(*((_QWORD *)a2 + 365) + 104LL);
-  v56 = v4;
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)v57, (__int64)v4);
+  v55 = v4;
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)v56, (__int64)v4);
   v5 = *((_QWORD *)a2 + 365);
   v6 = 0;
-  v54 = 0LL;
+  v53.Blink = 0LL;
   v7 = 0LL;
-  v55 = 0LL;
-  if ( *(_BYTE *)(v5 + 290) && (int)VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v4, &v54) >= 0 )
+  v54 = 0LL;
+  if ( *(_BYTE *)(v5 + 290)
+    && (int)VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v4, (__int64 *)&v53.Blink) >= 0 )
   {
-    v8 = v54;
-    if ( !v54 )
+    Blink = v53.Blink;
+    if ( !v53.Blink )
     {
       WdLogSingleEntry0(1LL);
     }
-    v7 = (DMMVIDPNTOPOLOGY *)(v8 + 96);
+    v7 = (DMMVIDPNTOPOLOGY *)&Blink[6];
     v3 = this;
-    v55 = v7;
+    v54 = v7;
   }
-  v53 = 0LL;
-  v9 = VIDPN_MGR::CreateClientVidPn(v4, &v53);
-  LODWORD(v10) = v9;
-  if ( v9 < 0 )
+  v53.Flink = 0LL;
+  ClientVidPn = VIDPN_MGR::CreateClientVidPn(v4, (__int64 *)&v53);
+  LODWORD(v10) = ClientVidPn;
+  if ( ClientVidPn < 0 )
   {
-    WdLogSingleEntry4(2LL, v9, (__int64)a2, *((int *)a2 + 102), *((unsigned int *)a2 + 101));
+    WdLogSingleEntry4(2LL, ClientVidPn, (__int64)a2, *((int *)a2 + 102), *((unsigned int *)a2 + 101));
     goto LABEL_95;
   }
-  v11 = (struct DMMVIDPNTOPOLOGY *)(v53 + 96);
-  v52 = (DMMVIDPNTOPOLOGY *)(v53 + 96);
-  if ( v53 == -96 )
+  v11 = (struct DMMVIDPNTOPOLOGY *)&v53.Flink[6];
+  v52 = (DMMVIDPNTOPOLOGY *)&v53.Flink[6];
+  if ( v53.Flink == (_LIST_ENTRY *)-96LL )
   {
     WdLogSingleEntry4(2LL, -96LL, (__int64)a2, *((int *)a2 + 102), *((unsigned int *)a2 + 101));
     LODWORD(v10) = -1073741823;
@@ -159,7 +159,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_AddExternalPathsToTopology(CCD_TOP
   _InterlockedIncrement((volatile signed __int32 *)(*((_QWORD *)v4 + 15) + 72LL));
   v17 = *((_QWORD *)v4 + 15);
   v18 = 0;
-  v59 = 0;
+  v58 = 0;
   v19 = 0;
   if ( !v7 )
   {
@@ -196,8 +196,8 @@ LABEL_52:
       {
         goto LABEL_97;
       }
-      LOBYTE(v60) = 0;
-      IsMonitorVirtualModeDisabled = MonitorIsMonitorVirtualModeDisabled((__int64)a2, v35, (char *)&v60);
+      LOBYTE(v59) = 0;
+      IsMonitorVirtualModeDisabled = MonitorIsMonitorVirtualModeDisabled((__int64)a2, v35, (char *)&v59);
       v38 = IsMonitorVirtualModeDisabled;
       if ( IsMonitorVirtualModeDisabled == -1073741632 )
       {
@@ -221,7 +221,7 @@ LABEL_52:
             0LL);
           goto LABEL_74;
         }
-        v39 = v60;
+        v39 = v59;
       }
       if ( v39 )
       {
@@ -235,11 +235,11 @@ LABEL_52:
         v18 = *(_BYTE *)(v36 + 290) == 0;
         if ( v40 && (*(_DWORD *)(v36 + 24) & 0x20) != 0 )
         {
-          v59 = 0;
+          v58 = 0;
           goto LABEL_74;
         }
       }
-      v59 = 1;
+      v58 = 1;
 LABEL_74:
       LODWORD(v10) = v38;
       if ( (int)v38 < 0 )
@@ -252,7 +252,7 @@ LABEL_74:
       }
       v41 = *((_QWORD *)a2 + 365);
       v42 = 0;
-      v60 = 0;
+      v59 = 0;
       LODWORD(v10) = v38;
       if ( !*(_DWORD *)(v41 + 96) )
       {
@@ -264,14 +264,14 @@ LABEL_74:
 LABEL_82:
         v46 = *((_QWORD *)a2 + 365);
         v42 = v44 + 1;
-        v60 = v42;
+        v59 = v42;
         if ( v42 >= *(_DWORD *)(v46 + 96) )
         {
           goto LABEL_88;
         }
       }
       v45 = VIDPN_MGR::AddPathToVidPnTopology(
-              v56,
+              v55,
               v43,
               v44,
               *((_DWORD *)v32 + 6),
@@ -282,25 +282,25 @@ LABEL_82:
       v10 = v45;
       if ( v45 == -1071774975 )
       {
-        v44 = v60;
+        v44 = v59;
         v43 = v52;
         goto LABEL_82;
       }
       if ( v45 < 0 )
       {
-        v34 = v60;
+        v34 = v59;
         goto LABEL_54;
       }
       LODWORD(v10) = BTL_TOPOLOGY_CONSTRUCTOR::_AddPathToTopology(
                        (BTL_TOPOLOGY_CONSTRUCTOR *)this,
                        (struct _LUID *)((char *)a2 + 404),
-                       v60,
+                       v59,
                        *((_DWORD *)v32 + 6),
                        (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY)*((_DWORD *)v32 + 20),
                        (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY)*((_DWORD *)v32 + 21),
                        !v19,
                        !v18,
-                       v59 == 0);
+                       v58 == 0);
       v47 = v50;
       if ( (int)v10 >= 0 )
       {
@@ -357,8 +357,8 @@ LABEL_99:
     WdLogSingleEntry2(2LL, *((unsigned int *)v32 + 6), (__int64)a2);
     goto LABEL_93;
   }
-  LOBYTE(v60) = 0;
-  v23 = MonitorIsMonitorVirtualModeDisabled((__int64)a2, v21, (char *)&v60);
+  LOBYTE(v59) = 0;
+  v23 = MonitorIsMonitorVirtualModeDisabled((__int64)a2, v21, (char *)&v59);
   v24 = v23;
   if ( v23 == -1073741632 )
   {
@@ -382,7 +382,7 @@ LABEL_99:
         0LL);
       goto LABEL_40;
     }
-    v25 = v60;
+    v25 = v59;
   }
   if ( v25 )
   {
@@ -399,11 +399,11 @@ LABEL_35:
   {
     goto LABEL_35;
   }
-  v59 = 0;
+  v58 = 0;
 LABEL_40:
-  v26 = v59;
+  v26 = v58;
 LABEL_41:
-  v61 = v26;
+  v60 = v26;
   LODWORD(v10) = v24;
   if ( (int)v24 < 0 )
   {
@@ -411,27 +411,27 @@ LABEL_41:
   }
   if ( *((_BYTE *)this + 10) )
   {
-    v59 = v26;
+    v58 = v26;
     if ( v18 )
     {
       goto LABEL_50;
     }
   }
-  PathSourceFromTarget = DMMVIDPNTOPOLOGY::GetPathSourceFromTarget(v55, *((_DWORD *)v32 + 6));
+  PathSourceFromTarget = DMMVIDPNTOPOLOGY::GetPathSourceFromTarget(v54, *((_DWORD *)v32 + 6));
   v51 = PathSourceFromTarget;
   LODWORD(v10) = v24;
-  v59 = v61;
+  v58 = v60;
   if ( PathSourceFromTarget == -1 )
   {
     goto LABEL_50;
   }
-  v59 = v61;
+  v58 = v60;
   if ( DMMVIDPNTOPOLOGY::IsSourceInTopology(v52, PathSourceFromTarget) )
   {
     goto LABEL_50;
   }
   v31 = VIDPN_MGR::AddPathToVidPnTopology(
-          v56,
+          v55,
           v30,
           v29,
           *((_DWORD *)v32 + 6),
@@ -440,7 +440,7 @@ LABEL_41:
           0,
           D3DKMDT_MCC_IGNORE);
   v10 = v31;
-  v59 = v61;
+  v58 = v60;
   if ( v31 == -1071774975 )
   {
     goto LABEL_50;
@@ -456,12 +456,12 @@ LABEL_41:
                      (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY)*((_DWORD *)v32 + 21),
                      !v19,
                      !v18,
-                     v61 == 0);
-    v59 = v61;
+                     v60 == 0);
+    v58 = v60;
     if ( (int)v10 >= 0 )
     {
       v50 = v10;
-      v59 = v61;
+      v58 = v60;
     }
     goto LABEL_50;
   }
@@ -475,7 +475,7 @@ LABEL_93:
   }
 LABEL_95:
   auto_rc<DMMVIDPN>::reset(&v53, 0LL);
-  auto_rc<DMMVIDPN>::reset(&v54, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v57[0] + 40LL));
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)&v53.Blink, 0LL);
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v56[0] + 40LL));
   return (unsigned int)v10;
 }

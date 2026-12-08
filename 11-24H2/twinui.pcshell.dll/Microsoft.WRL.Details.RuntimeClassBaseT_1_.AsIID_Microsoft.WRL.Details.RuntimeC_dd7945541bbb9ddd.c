@@ -12,7 +12,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewMode,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsViewModeDesktop,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnironmentSettingsArgsForImplicitEvent>>(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   int CanCastTo; // ebx
@@ -20,25 +20,24 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
   __int64 v6; // r9
 
   *a3 = 0LL;
-  if ( !*a2
-    && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    goto LABEL_9;
+    goto LABEL_8;
   }
-  if ( *a2 == -1350114592 )
+  if ( a2->Data1 == -1350114592 )
   {
-    if ( a2[1] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-      && a2[2] == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-      && a2[3] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
     {
-LABEL_9:
+LABEL_8:
       *a3 = a1;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
       return 0LL;
     }
-LABEL_15:
+LABEL_14:
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>::CanCastTo(
                   a1 + 8,
                   a2,
@@ -53,18 +52,18 @@ LABEL_15:
     {
       return (unsigned int)CanCastTo;
     }
-    goto LABEL_18;
+    goto LABEL_17;
   }
-  if ( *a2 != -1765728790
-    || a2[1] != *(_DWORD *)&GUID_96c11dea_68de_44ef_a7f7_3aa869663d57.Data2
-    || a2[2] != *(_DWORD *)GUID_96c11dea_68de_44ef_a7f7_3aa869663d57.Data4
-    || a2[3] != *(_DWORD *)&GUID_96c11dea_68de_44ef_a7f7_3aa869663d57.Data4[4] )
+  if ( a2->Data1 != -1765728790
+    || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_96c11dea_68de_44ef_a7f7_3aa869663d57.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_96c11dea_68de_44ef_a7f7_3aa869663d57.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_96c11dea_68de_44ef_a7f7_3aa869663d57.Data4[4] )
   {
-    goto LABEL_15;
+    goto LABEL_14;
   }
   *a3 = a1;
   CanCastTo = 0;
-LABEL_18:
+LABEL_17:
   (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
   return (unsigned int)CanCastTo;
 }

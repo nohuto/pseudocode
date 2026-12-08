@@ -34,7 +34,7 @@ __int64 __fastcall CLivePreview::Activate(__int64 a1, __int64 a2, unsigned int a
   const __m128i *v20; // rax
   int v21; // eax
   bool v22; // al
-  RECT *v23; // r14
+  struct tagRECT *v23; // r14
   HMONITOR v24; // rax
   HMONITOR v25; // r15
   struct tagRECT *DesktopWorkArea; // rax
@@ -146,7 +146,7 @@ __int64 __fastcall CLivePreview::Activate(__int64 a1, __int64 a2, unsigned int a
           *(_BYTE *)(a1 + 186) = v22;
         }
         if ( !v7
-          || (v23 = (RECT *)(v7 + 16LL * (unsigned int)v15),
+          || (v23 = (struct tagRECT *)(v7 + 16LL * (unsigned int)v15),
               TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(v23)) )
         {
           if ( *(_DWORD *)(v17 + 128) == 1 )

@@ -9,12 +9,12 @@
  *     IopSymlinkRememberJunction
  */
 
-void __fastcall IopSymlinkProcessReparse(IRP *a1, __int64 a2, int *a3, char a4)
+void __fastcall IopSymlinkProcessReparse(IRP *a1, struct _FILE_OBJECT *a2, int *a3, char a4)
 {
-  unsigned __int64 Information; // rax
+  ULONG_PTR Information; // rax
   __int64 v7; // rdx
   _ECP_LIST *UserBuffer; // rcx
-  int ECP; // eax
+  NTSTATUS ECP; // eax
   UNICODE_STRING *i; // rdx
   unsigned __int16 MatchingComponentsLengthR; // ax
   UNICODE_STRING *v12; // [rsp+30h] [rbp+8h] BYREF
@@ -24,7 +24,7 @@ void __fastcall IopSymlinkProcessReparse(IRP *a1, __int64 a2, int *a3, char a4)
   {
     if ( !a4 )
     {
-      IopGraftName(a1, a2, a3);
+      IopGraftName(a1, (__int64)a2, a3);
     }
   }
   else if ( Information > 2 )
@@ -40,8 +40,8 @@ void __fastcall IopSymlinkProcessReparse(IRP *a1, __int64 a2, int *a3, char a4)
     {
       ;
     }
-    MatchingComponentsLengthR = IopFindMatchingComponentsLengthR((unsigned __int16 *)(a2 + 88), &i[1].Length);
-    ECP = IopSymlinkRememberJunction(MatchingComponentsLengthR, a2, (__int64)a1, v12);
+    MatchingComponentsLengthR = IopFindMatchingComponentsLengthR(&a2->FileName.Length, &i[1].Length);
+    ECP = IopSymlinkRememberJunction(MatchingComponentsLengthR, (__int64)a2, a1, v12);
     if ( ECP < 0 )
     {
 LABEL_12:

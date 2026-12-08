@@ -19,12 +19,12 @@ __int64 __fastcall CImmersiveSessionIdleDetector::Register(
   unsigned __int64 v8; // rsi
   unsigned __int64 v9; // rax
   unsigned __int64 i; // rcx
-  _QWORD *v12; // rdx
+  struct IImmersiveSessionIdleNotification **v12; // rdx
   __int64 v13; // rdx
   __int64 v14; // rsi
   __int64 v15; // rcx
   __int64 v16; // rdx
-  _QWORD *v17; // rdx
+  struct IImmersiveSessionIdleNotification **v17; // rdx
   void *v18; // [rsp+50h] [rbp+8h] BYREF
 
   *a3 = 0;
@@ -71,7 +71,7 @@ LABEL_25:
   }
   for ( i = 0LL; i < *((_QWORD *)v3 + 1); ++i )
   {
-    v12 = (_QWORD *)(*(_QWORD *)v3 + 8 * i);
+    v12 = (struct IImmersiveSessionIdleNotification **)(*(_QWORD *)v3 + 8 * i);
     if ( !*v12 )
     {
       if ( v12 )
@@ -95,7 +95,7 @@ LABEL_25:
     v15 = *((_QWORD *)v3 + 1) + 1LL;
     v16 = *(_QWORD *)v3 - 8LL;
     *((_QWORD *)v3 + 1) = v15;
-    v17 = (_QWORD *)(v16 + 8 * v15);
+    v17 = (struct IImmersiveSessionIdleNotification **)(v16 + 8 * v15);
     if ( v17 )
     {
       *v17 = a2;

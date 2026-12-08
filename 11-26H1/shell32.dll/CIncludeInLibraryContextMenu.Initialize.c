@@ -17,7 +17,7 @@ HRESULT __fastcall CIncludeInLibraryContextMenu::Initialize(
   HRESULT result; // eax
 
   v4 = (void **)((char *)this + 24);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
   result = SHGetItemFromDataObject(a3, DOGIF_ONLY_IF_ONE, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, v4);
   if ( result >= 0 )
   {

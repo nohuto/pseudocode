@@ -39,7 +39,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
         void (__fastcall *a11)(__int64, _QWORD, __int64),
         __int64 a12)
 {
-  __int64 v13; // r12
+  __int64 *v13; // r12
   __int64 v15; // r13
   int v17; // r14d
   PVOID v18; // rdi
@@ -102,7 +102,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   GUID v76; // [rsp+1A0h] [rbp+90h] BYREF
   unsigned __int128 v77; // [rsp+1B0h] [rbp+A0h] BYREF
 
-  v13 = (__int64)a5;
+  v13 = a5;
   v15 = a10;
   v17 = a1;
   *(_QWORD *)&v76.Data1 = a7;
@@ -113,7 +113,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   {
     goto LABEL_24;
   }
-  if ( !(unsigned __int8)NetioNcmFastCheckIsAoAcCapable()
+  if ( !(unsigned __int8)NetioNcmFastCheckIsAoAcCapable(a1, a2)
     || !a5
     || (v33 = *a5, !*(_BYTE *)(*(_QWORD *)(*a5 + 8) + 88LL)) )
   {
@@ -266,8 +266,8 @@ LABEL_22:
                       *(_WORD *)(*(_QWORD *)(a2 + 56) + 24LL),
                       *(_QWORD *)(a2 + 56) != a4,
                       1,
-                      *(const IN_ADDR **)(v13 + 16),
-                      *(SCOPE_ID *)(v13 + 8),
+                      (const IN_ADDR *)v13[2],
+                      (SCOPE_ID)v13[1],
                       0);
               if ( dword_140229424 )
               {
@@ -311,7 +311,7 @@ LABEL_22:
                   v51 = *(_QWORD *)v51;
                 }
                 while ( v51 );
-                v13 = (__int64)a5;
+                v13 = a5;
                 v26 = (__int64 *)v68;
                 v27 = 2;
                 v25 = VirtualAddress;
@@ -327,7 +327,7 @@ LABEL_22:
               *(__int64 *)&v76.Data1,
               a8,
               a9,
-              v13,
+              (__int64)v13,
               0LL,
               *(_DWORD *)(a2 + 64),
               *(_QWORD *)(a2 + 88),
@@ -404,7 +404,7 @@ LABEL_24:
     }
   }
 LABEL_25:
-  InetLeavePathAf(a4, v13);
+  InetLeavePathAf(a4, (__int64)v13);
 LABEL_26:
   v31 = a6;
   if ( a6 )

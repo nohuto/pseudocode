@@ -11,10 +11,9 @@
 void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *this, struct _PNP_TRANS_TOKEN *a2)
 {
   unsigned int v3; // esi
-  __int64 v4; // rdx
-  DXGSESSIONDATA *v5; // rdi
+  unsigned int v4; // edx
   char v6; // bp
-  DXGSESSIONDATA **v7; // rax
+  struct _PNP_TRANS_TOKEN **v7; // rax
   char v8; // bl
   __int64 CurrentProcess; // rax
   bool v10; // zf
@@ -29,18 +28,16 @@ void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *thi
   _BYTE ExplicitScope[56]; // [rsp+50h] [rbp-58h] BYREF
 
   v3 = 0;
-  v4 = *((unsigned int *)this + 4726);
-  v5 = this;
+  v4 = *((_DWORD *)this + 4726);
   v6 = 1;
-  if ( (_DWORD)v4 )
+  if ( v4 )
   {
-    v7 = (DXGSESSIONDATA **)(*((_QWORD *)this + 2364) + 8LL);
+    v7 = (struct _PNP_TRANS_TOKEN **)(*((_QWORD *)this + 2364) + 8LL);
     do
     {
-      this = *v7;
       if ( *v7 )
       {
-        if ( this == a2 )
+        if ( *v7 == a2 )
         {
           break;
         }
@@ -49,26 +46,26 @@ void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *thi
       ++v3;
       v7 += 4;
     }
-    while ( v3 < (unsigned int)v4 );
+    while ( v3 < v4 );
   }
-  if ( *((_QWORD *)v5 + 2333) )
+  if ( *((_QWORD *)this + 2333) )
   {
     v8 = 0;
     memset(&ExplicitScope[8], 0, 48);
-    CurrentProcess = PsGetCurrentProcess(this, v4);
-    if ( (unsigned int)PsGetProcessSessionIdEx(CurrentProcess) != *(_DWORD *)v5 )
+    CurrentProcess = PsGetCurrentProcess();
+    if ( (unsigned int)PsGetProcessSessionIdEx(CurrentProcess) != *(_DWORD *)this )
     {
       v8 = 1;
-      KeStackAttachProcess(*((PRKPROCESS *)v5 + 2348), (PRKAPC_STATE)&ExplicitScope[8]);
+      KeStackAttachProcess(*((PRKPROCESS *)this + 2348), (PRKAPC_STATE)&ExplicitScope[8]);
     }
-    _InterlockedIncrement(*((volatile signed __int32 **)v5 + 2333));
+    _InterlockedIncrement(*((volatile signed __int32 **)this + 2333));
     if ( v8 )
     {
       KeUnstackDetachProcess((PRKAPC_STATE)&ExplicitScope[8]);
     }
   }
   v10 = *((_BYTE *)a2 + 57) == 0;
-  *(_DWORD *)ExplicitScope = *(_DWORD *)v5;
+  *(_DWORD *)ExplicitScope = *(_DWORD *)this;
   if ( !v10 )
   {
     updated = ZwUpdateWnfStateData(&WNF_DX_REMOTE_ADAPTER_START, 0LL, 0, 0LL, (PCSID)ExplicitScope, 0, 0);
@@ -89,11 +86,11 @@ void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *thi
         0LL);
     }
   }
-  if ( v3 < *((_DWORD *)v5 + 4726) )
+  if ( v3 < *((_DWORD *)this + 4726) )
   {
     v13 = 32LL * v3;
-    *(_QWORD *)(*((_QWORD *)v5 + 2364) + v13 + 8) = 0LL;
-    v14 = (_QWORD *)(v13 + *((_QWORD *)v5 + 2364) + 16LL);
+    *(_QWORD *)(*((_QWORD *)this + 2364) + v13 + 8) = 0LL;
+    v14 = (_QWORD *)(v13 + *((_QWORD *)this + 2364) + 16LL);
     v15 = *v14;
     if ( *(_QWORD **)(*v14 + 8LL) != v14 || (v16 = (_QWORD *)v14[1], (_QWORD *)*v16 != v14) )
     {
@@ -102,7 +99,7 @@ void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *thi
     *v16 = v15;
     *(_QWORD *)(v15 + 8) = v16;
     --*((_DWORD *)a2 + 1);
-    if ( *((_QWORD *)v5 + 2362) )
+    if ( *((_QWORD *)this + 2362) )
     {
       v17 = v3 + 1;
       if ( v6 )
@@ -110,11 +107,11 @@ void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *thi
         while ( 1 )
         {
           v18 = 0;
-          if ( v17 >= *((_DWORD *)v5 + 4726) )
+          if ( v17 >= *((_DWORD *)this + 4726) )
           {
             break;
           }
-          if ( !*(_QWORD *)(32LL * v17 + *((_QWORD *)v5 + 2364) + 8) )
+          if ( !*(_QWORD *)(32LL * v17 + *((_QWORD *)this + 2364) + 8) )
           {
             v18 = v6;
           }
@@ -125,7 +122,7 @@ void __fastcall DXGSESSIONDATA::FinishPnPTransitionOnSession(DXGSESSIONDATA *thi
             return;
           }
         }
-        KeSetEvent(*((PRKEVENT *)v5 + 2362), 0, 0);
+        KeSetEvent(*((PRKEVENT *)this + 2362), 0, 0);
       }
     }
   }

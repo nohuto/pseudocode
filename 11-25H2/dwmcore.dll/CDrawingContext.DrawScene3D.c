@@ -89,7 +89,7 @@ __int64 __fastcall CDrawingContext::DrawScene3D(
   __int64 v42; // r8
   CDeviceManager *v43; // rcx
   signed __int32 ExistingDevice; // eax
-  __m128 v45; // xmm0
+  __m128 Size; // xmm0
   struct ID2D1PrivateCompositorRenderer *v46; // rbx
   __m128 v47; // xmm3
   int v48; // ecx
@@ -134,7 +134,7 @@ __int64 __fastcall CDrawingContext::DrawScene3D(
   struct _LUID v88; // [rsp+98h] [rbp-70h] BYREF
   struct _D3DMATRIX v89; // [rsp+A8h] [rbp-60h] BYREF
   int v90; // [rsp+E8h] [rbp-20h]
-  __int128 v91; // [rsp+F8h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v91; // [rsp+F8h] [rbp-10h] BYREF
   char v92; // [rsp+108h] [rbp+0h]
   __int64 v93; // [rsp+110h] [rbp+8h] BYREF
   int v94; // [rsp+118h] [rbp+10h]
@@ -270,13 +270,13 @@ __int64 __fastcall CDrawingContext::DrawScene3D(
         v29 = *(float *)&`CVisual::SetOpacityInternal'::`2'::sc_defaultValue;
       }
       LOBYTE(v80) = 0;
-      *(_QWORD *)&v91 = &v80;
-      *((_QWORD *)&v91 + 1) = this;
+      v91.Ptr = (ULONGLONG)&v80;
+      *(_QWORD *)&v91.Size = this;
       v92 = 1;
       if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v29 - 1.0) & _xmm) >= 0.0000011920929 )
       {
         v100 = 0LL;
-        CDrawingContext::GetClipBoundsWorld((__int64)this, (float *)&v100);
+        CDrawingContext::GetClipBoundsWorld((__int64)this, &v100);
         v30 = CDrawingContext::PushD2DLayer(this, 0LL, &v100, 0LL, 0LL, v29, 0, 0);
         v6 = v30;
         if ( v30 < 0 )
@@ -338,7 +338,7 @@ LABEL_78:
       goto LABEL_30;
     }
     v91 = 0LL;
-    CDrawingContext::GetClipBoundsWorld((__int64)this, (float *)&v91);
+    CDrawingContext::GetClipBoundsWorld((__int64)this, &v91);
     v81 = 0LL;
     wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::reset((volatile signed __int32 **)&v81);
     ExistingDevice = CDeviceManager::GetExistingDevice(v43, v88, &v81);
@@ -348,22 +348,22 @@ LABEL_78:
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, ExistingDevice, 0x4CEu, 0LL);
       goto LABEL_68;
     }
-    v45 = (__m128)DWORD2(v91);
+    Size = (__m128)v91.Size;
     v100.Ptr = 0LL;
     v46 = v81;
     v101.m128_u64[1] = 0xFFFFFFFFLL;
     v102 = 0;
-    *(float *)&v100.Size = *((float *)&v91 + 2) - *(float *)&v91;
-    *(float *)&v100.Reserved = *((float *)&v91 + 3) - *((float *)&v91 + 1);
-    v47.m128_f32[0] = (float)(*((float *)&v91 + 3) - *((float *)&v91 + 1)) - 0.0;
+    *(float *)&v100.Size = *(float *)&v91.Size - *(float *)&v91.Ptr;
+    *(float *)&v100.Reserved = *(float *)&v91.Reserved - *((float *)&v91.Ptr + 1);
+    v47.m128_f32[0] = (float)(*(float *)&v91.Reserved - *((float *)&v91.Ptr + 1)) - 0.0;
     LODWORD(v104.x) = 87;
     *(_QWORD *)&v104.y = 1LL;
-    v48 = (int)(float)((float)(*((float *)&v91 + 2) - *(float *)&v91) - 0.0);
+    v48 = (int)(float)((float)(*(float *)&v91.Size - *(float *)&v91.Ptr) - 0.0);
     LOBYTE(v103) = 0;
     v82 = 0LL;
-    v49.m128_f32[0] = (float)(*((float *)&v91 + 2) - *(float *)&v91) - 0.0;
-    v45.m128_f32[0] = (float)v48;
-    LODWORD(v83.x) = v48 - _mm_cvtsi128_si32((__m128i)_mm_cmplt_ss(v45, v49));
+    v49.m128_f32[0] = (float)(*(float *)&v91.Size - *(float *)&v91.Ptr) - 0.0;
+    Size.m128_f32[0] = (float)v48;
+    LODWORD(v83.x) = v48 - _mm_cvtsi128_si32((__m128i)_mm_cmplt_ss(Size, v49));
     v22.m128_f32[0] = (float)(int)v47.m128_f32[0];
     v101.m128_u64[0] = *((_QWORD *)v81 + 117);
     LODWORD(v83.y) = (int)v47.m128_f32[0] - _mm_cvtsi128_si32((__m128i)_mm_cmplt_ss(v22, v47));
@@ -406,11 +406,14 @@ LABEL_68:
       wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::~com_ptr_t<CD3DDevice,wil::err_returncode_policy>(&v81);
       goto LABEL_69;
     }
-    CMILMatrix::Translate((CMILMatrix *)&v89, COERCE_FLOAT(v91 ^ _xmm), COERCE_FLOAT(DWORD1(v91) ^ _xmm));
+    CMILMatrix::Translate(
+      (CMILMatrix *)&v89,
+      COERCE_FLOAT(LODWORD(v91.Ptr) ^ _xmm),
+      COERCE_FLOAT(HIDWORD(v91.Ptr) ^ _xmm));
     v54 = *(_QWORD *)SpectreRenderer;
-    v97 = v97 - *(float *)&v91;
+    v97 = v97 - *(float *)&v91.Ptr;
     v55 = *(__int64 (__fastcall **)(struct ISpectreRenderer *))(v54 + 40);
-    v98 = v98 - *((float *)&v91 + 1);
+    v98 = v98 - *((float *)&v91.Ptr + 1);
     v56 = v55(SpectreRenderer);
     v85 = 0LL;
     v84 = 0LL;

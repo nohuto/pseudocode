@@ -183,7 +183,7 @@ BOOL __stdcall EngPlgBlt(
   __int128 v146; // [rsp+2A0h] [rbp-288h] BYREF
   __int128 v147; // [rsp+2B0h] [rbp-278h] BYREF
   _BYTE v148[160]; // [rsp+2C0h] [rbp-268h] BYREF
-  _BYTE v149[4]; // [rsp+360h] [rbp-1C8h] BYREF
+  char v149[4]; // [rsp+360h] [rbp-1C8h] BYREF
   char v150[156]; // [rsp+364h] [rbp-1C4h] BYREF
   CLIPOBJ pcoa; // [rsp+400h] [rbp-128h] BYREF
   POINTFIX v152; // [rsp+4A0h] [rbp-88h] BYREF
@@ -674,7 +674,7 @@ LABEL_57:
                     {
                       v71 = 0LL;
                     }
-                    ((void (__fastcall *)(unsigned __int64, _QWORD, __int64, _BYTE *, struct _CLIPOBJ *, _QWORD, POINTFIX *, RECTL *, __int64 *, __int64 *, int))v69)(
+                    ((void (__fastcall *)(unsigned __int64, _QWORD, __int64, char *, struct _CLIPOBJ *, _QWORD, POINTFIX *, RECTL *, __int64 *, __int64 *, int))v69)(
                       v71,
                       (v103 + 24) & ((unsigned __int128)-(__int128)v103 >> 64),
                       v70,
@@ -700,7 +700,7 @@ LABEL_57:
                     {
                       v68 = 0LL;
                     }
-                    ((void (__fastcall *)(unsigned __int64, unsigned __int64, __int64, _BYTE *, struct _CLIPOBJ *, RECTL *, __int64 *, __int64 *, _QWORD, _QWORD, int))v66)(
+                    ((void (__fastcall *)(unsigned __int64, unsigned __int64, __int64, char *, struct _CLIPOBJ *, RECTL *, __int64 *, __int64 *, _QWORD, _QWORD, int))v66)(
                       v68,
                       (v103 + 24) & -(__int64)(v103 != 0),
                       v67,

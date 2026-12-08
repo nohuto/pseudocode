@@ -17,7 +17,7 @@ unsigned __int64 __fastcall MiInsertDecayClusterTimer(__int64 a1)
   v2 = *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL));
   ExAcquireSpinLockExclusiveAtDpcLevel(&dword_140E35DA0);
   result = MiRelinkDecayClusterTimer(a1, *(_DWORD *)(v2 + 16096));
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     result = (unsigned int)PopHibernateInProgress;
     if ( !PopHibernateInProgress )

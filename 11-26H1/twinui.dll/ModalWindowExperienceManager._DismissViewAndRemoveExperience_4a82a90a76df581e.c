@@ -33,10 +33,10 @@ __int64 __fastcall ModalWindowExperienceManager::_DismissViewAndRemoveExperience
   __int64 v4; // rbx
   unsigned int v5; // ebx
   __int64 v6; // rax
-  struct ViewInfo *v7; // rbx
+  struct ViewInfo *Reserved1; // rbx
   __int64 v8; // rcx
   int v9; // eax
-  struct ViewInfo *v11[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v11; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+20h]
   __int64 v13; // [rsp+60h] [rbp+28h] BYREF
   __int64 value; // [rsp+68h] [rbp+30h] BYREF
@@ -44,7 +44,7 @@ __int64 __fastcall ModalWindowExperienceManager::_DismissViewAndRemoveExperience
   __int64 v16; // [rsp+78h] [rbp+40h] BYREF
 
   value = a2.value;
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v11);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v11);
   wil::EnterCriticalSection(&v15, (_RTL_CRITICAL_SECTION *)((char *)this + 336));
   std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::find(
     (_QWORD *)this + 48,
@@ -67,17 +67,17 @@ __int64 __fastcall ModalWindowExperienceManager::_DismissViewAndRemoveExperience
   else
   {
     v6 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v13);
-    std::shared_ptr<wil::srwlock>::operator=((__int64 *)v11, (_QWORD *)(v6 + 8));
+    std::shared_ptr<wil::srwlock>::operator=((__int64 *)&v11, (_QWORD *)(v6 + 8));
     std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::erase<std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>,0>(
       (__int64)this + 384,
       &v13,
       v4);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v15);
-    v7 = v11[0];
+    Reserved1 = (struct ViewInfo *)v11.Reserved.Reserved1;
     ModalExperienceManagerTelemetry::TraceDebugExperiencMsg<unsigned short const (&)[24],__int64 &>(
       v8,
-      (ModalExperienceManagerTelemetry **)v11[0] + 4);
-    v9 = ModalWindowExperienceManager::_DismissView(this, v7);
+      (ModalExperienceManagerTelemetry **)v11.Reserved.Reserved1 + 4);
+    v9 = ModalWindowExperienceManager::_DismissView(this, Reserved1);
     v5 = v9;
     if ( v9 < 0 )
     {
@@ -88,6 +88,6 @@ __int64 __fastcall ModalWindowExperienceManager::_DismissViewAndRemoveExperience
         (const char *)(unsigned int)v9);
     }
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v11);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v11);
   return v5;
 }

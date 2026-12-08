@@ -8,5 +8,5 @@
 
 void __fastcall _GetXLIconSizeCB(struct tagSIZE *a1)
 {
-  GetIconSize(2, (int *)a1);
+  GetIconSize(2, a1);
 }

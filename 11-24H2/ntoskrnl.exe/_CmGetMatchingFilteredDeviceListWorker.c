@@ -31,7 +31,7 @@ __int64 __fastcall CmGetMatchingFilteredDeviceListWorker(
   PVOID P; // [rsp+60h] [rbp-20h]
   __int64 v21; // [rsp+68h] [rbp-18h]
   __int64 (__fastcall *v22)(); // [rsp+70h] [rbp-10h]
-  __int64 v23; // [rsp+78h] [rbp-8h]
+  _QWORD *v23; // [rsp+78h] [rbp-8h]
 
   v9 = a4;
   *a8 = 0;
@@ -65,7 +65,7 @@ __int64 __fastcall CmGetMatchingFilteredDeviceListWorker(
       v18[2] = a5;
       v11 = v18;
       v15 = a6;
-      a4 = CmClassFilterCallback;
+      a4 = (__int64 (__fastcall *)())CmClassFilterCallback;
       v18[0] = a2;
       v18[1] = v9;
       return (unsigned int)CmGetMatchingDeviceListForSubkey(
@@ -104,7 +104,7 @@ __int64 __fastcall CmGetMatchingFilteredDeviceListWorker(
   {
     return (unsigned int)-1073741811;
   }
-  v23 = (__int64)a5;
+  v23 = a5;
   v19 = a2;
   v21 = 0LL;
   P = 0LL;

@@ -21,7 +21,7 @@
 struct _SYSTEM_GDI_DRIVER_INFORMATION *ivrLoadImage()
 {
   NTSTATUS v0; // eax
-  __int64 v1; // rdi
+  struct _SYSTEM_GDI_DRIVER_INFORMATION *v1; // rdi
   int v2; // r15d
   wchar_t *v3; // rax
   const WCHAR *v4; // rax
@@ -224,5 +224,5 @@ LABEL_42:
   {
     return &gwin32knsImageInfo;
   }
-  return (struct _SYSTEM_GDI_DRIVER_INFORMATION *)v1;
+  return v1;
 }

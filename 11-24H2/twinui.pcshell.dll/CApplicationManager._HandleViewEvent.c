@@ -32,13 +32,13 @@ __int64 __fastcall CApplicationManager::_HandleViewEvent(
 {
   __int64 v6; // r8
   __int64 v7; // r9
-  int (__fastcall *v8)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, void **); // rbx
+  int (__fastcall *v8)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **); // rbx
   int (__fastcall *v9)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **); // rbx
   struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs *v10; // rcx
   void *v11; // rcx
-  int (__fastcall *v13)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **); // rbx
-  int (__fastcall *v14)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, void **); // rbx
-  __int64 (__fastcall *v15)(__int64, GUID *, __int64 *); // rbx
+  int (__fastcall *v13)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **); // rbx
+  int (__fastcall *v14)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **); // rbx
+  int (__fastcall *v15)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **); // rbx
   int v16; // eax
   struct Windows::Foundation::Collections::IPropertySet *v17; // r8
   struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs *v18; // rcx
@@ -227,9 +227,11 @@ LABEL_16:
       if ( v39 == 2 )
       {
         ppvOut = 0LL;
-        v8 = (int (__fastcall *)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, void **))(*a3)[7];
+        v8 = (*a3)[7];
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-        if ( v8((struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3, &ppvOut) >= 0 )
+        if ( ((int (__fastcall *)(int (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **), void **))v8)(
+               a3,
+               &ppvOut) >= 0 )
         {
           v40 = 0LL;
           v9 = **a3;
@@ -285,12 +287,14 @@ LABEL_60:
       return 0LL;
     }
     ppvOut = 0LL;
-    v14 = (int (__fastcall *)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, void **))(*a3)[7];
+    v14 = (*a3)[7];
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    if ( v14((struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3, &ppvOut) >= 0 )
+    if ( ((int (__fastcall *)(int (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **), void **))v14)(
+           a3,
+           &ppvOut) >= 0 )
     {
       v40 = 0LL;
-      v15 = (__int64 (__fastcall *)(__int64, GUID *, __int64 *))**a3;
+      v15 = **a3;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
       if ( (char *)v15 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSelectTargetView>> )
       {
@@ -301,7 +305,10 @@ LABEL_60:
       }
       else
       {
-        v16 = v15((__int64)a3, &GUID_741390c6_ef1e_43ce_bfc2_6cfb131c012e, (__int64 *)&v40);
+        v16 = v15(
+                (struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3,
+                &GUID_741390c6_ef1e_43ce_bfc2_6cfb131c012e,
+                &v40);
       }
       if ( v16 >= 0 )
       {
@@ -323,9 +330,11 @@ LABEL_60:
     goto LABEL_12;
   }
   v40 = 0LL;
-  v13 = (int (__fastcall *)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **))(*a3)[7];
+  v13 = (*a3)[7];
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
-  if ( v13((struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *)a3, &v40) >= 0 )
+  if ( ((int (__fastcall *)(int (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **), struct Windows::Internal::Shell::ViewManagerInterop::IViewPropertyChangedArgs **))v13)(
+         a3,
+         &v40) >= 0 )
   {
     CApplicationManager::_HandleViewCreation(this, a2, (struct IUnknown *)v40);
   }

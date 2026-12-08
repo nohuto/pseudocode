@@ -34,33 +34,31 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
   _RTL_BALANCED_NODE *v15; // rax
   _BYTE *v16; // r15
   unsigned __int64 v17; // rsi
-  __int64 v18; // rdx
-  struct _KTHREAD *v19; // rcx
-  bool v20; // zf
-  unsigned __int64 v21; // rax
-  unsigned __int8 v22; // al
-  struct _KPRCB *v23; // r9
-  _DWORD *v24; // r8
-  int v25; // eax
-  __int64 v26; // rdx
+  struct _KTHREAD *v18; // rcx
+  bool v19; // zf
+  unsigned __int64 v20; // rax
+  unsigned __int8 v21; // al
+  struct _KPRCB *v22; // r9
+  _DWORD *v23; // r8
+  int v24; // eax
   struct _KTHREAD *CurrentThread; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v31; // eax
-  __int64 v32; // [rsp+30h] [rbp-40h] BYREF
-  unsigned __int64 v33; // [rsp+38h] [rbp-38h] BYREF
-  __int128 v34; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v35; // [rsp+50h] [rbp-20h]
-  unsigned __int64 v36; // [rsp+58h] [rbp-18h]
+  int v29; // eax
+  __int64 v30; // [rsp+30h] [rbp-40h] BYREF
+  unsigned __int64 v31; // [rsp+38h] [rbp-38h] BYREF
+  __int128 v32; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v33; // [rsp+50h] [rbp-20h]
+  unsigned __int64 v34; // [rsp+58h] [rbp-18h]
 
-  v33 = 0LL;
+  v31 = 0LL;
   v3 = *a2;
-  LODWORD(v34) = 0x100000;
+  LODWORD(v32) = 0x100000;
   v5 = a3;
-  *(_QWORD *)((char *)&v34 + 4) = 0x20000000100000LL;
-  HIDWORD(v34) = 0x200000;
-  v35 = 0x10000040000000LL;
+  *(_QWORD *)((char *)&v32 + 4) = 0x20000000100000LL;
+  HIDWORD(v32) = 0x200000;
+  v33 = 0x10000040000000LL;
   if ( !v3 )
   {
     __int2c();
@@ -71,13 +69,13 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
     v12 = v3 >> 20;
     v13 = a3 >> 20;
     v14 = RtlpHpAcquireLockExclusive((LONG *)BugCheckParameter2, v7 & 1);
-    v15 = (_RTL_BALANCED_NODE *)RtlpHpVaMgrRangeFind(BugCheckParameter2, v12, v13, &v33);
+    v15 = (_RTL_BALANCED_NODE *)RtlpHpVaMgrRangeFind(BugCheckParameter2, v12, v13, &v31);
     v16 = v15;
     if ( v15 )
     {
       RtlRbRemoveNode((PRTL_RB_TREE)(BugCheckParameter2 + 8), v15);
-      v17 = v33;
-      if ( (_BYTE *)v33 != v16 )
+      v17 = v31;
+      if ( (_BYTE *)v31 != v16 )
       {
         *(_OWORD *)v16 = 0LL;
         *((_QWORD *)v16 + 2) = 0LL;
@@ -103,12 +101,12 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v31 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
-            v20 = (v31 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v31;
-            if ( v20 )
+            v29 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
+            v19 = (v29 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v29;
+            if ( v19 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -118,15 +116,15 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
         }
         KeAbPostRelease(BugCheckParameter2);
         CurrentThread = KeGetCurrentThread();
-        v20 = CurrentThread->SpecialApcDisable++ == -1;
-        if ( v20
+        v19 = CurrentThread->SpecialApcDisable++ == -1;
+        if ( v19
           && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(CurrentThread, v26);
+          KiCheckForKernelApcDelivery();
         }
       }
       v16 = RtlpHpVaMgrRegionAllocate(BugCheckParameter2);
@@ -144,28 +142,28 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
     v16[1] = *(_BYTE *)(BugCheckParameter2 + 44);
     if ( *((_WORD *)v16 + 12) > (unsigned __int16)v12 )
     {
-      v21 = RtlpHpVaMgrRangeSplit(BugCheckParameter2, (__int64)v16, (unsigned __int16)v12);
-      RtlpHpVaMgrFree(BugCheckParameter2, v21);
+      v20 = RtlpHpVaMgrRangeSplit(BugCheckParameter2, (__int64)v16, (unsigned __int16)v12);
+      RtlpHpVaMgrFree(BugCheckParameter2, v20);
     }
-    v32 = v8;
+    v30 = v8;
     if ( (*(_BYTE *)(BugCheckParameter2 + 46) & 1) != 0 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)BugCheckParameter2);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v22 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v22 <= 0xFu && (unsigned __int8)v14 <= 0xFu && v22 >= 2u )
+        v21 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu && (unsigned __int8)v14 <= 0xFu && v21 >= 2u )
         {
-          v23 = KeGetCurrentPrcb();
-          v24 = v23->SchedulerAssist;
-          v25 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
-          v20 = (v25 & v24[5]) == 0;
-          v24[5] &= v25;
-          if ( v20 )
+          v22 = KeGetCurrentPrcb();
+          v23 = v22->SchedulerAssist;
+          v24 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
+          v19 = (v24 & v23[5]) == 0;
+          v23[5] &= v24;
+          if ( v19 )
           {
-            KiRemoveSystemWorkPriorityKick(v23);
+            KiRemoveSystemWorkPriorityKick((__int64)v22);
           }
-          v8 = v32;
+          v8 = v30;
         }
       }
       __writecr8((unsigned __int8)v14);
@@ -174,42 +172,42 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
       }
       KeAbPostRelease(BugCheckParameter2);
-      v19 = KeGetCurrentThread();
-      v20 = v19->SpecialApcDisable++ == -1;
-      if ( v20 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v19->ApcState.ApcListHead[0].Flink != &v19->152 )
+      v18 = KeGetCurrentThread();
+      v19 = v18->SpecialApcDisable++ == -1;
+      if ( v19 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v18->ApcState.ApcListHead[0].Flink != &v18->152 )
       {
-        KiCheckForKernelApcDelivery(v19, v18);
+        KiCheckForKernelApcDelivery();
       }
-      return v32;
+      return v30;
     }
   }
   else
   {
-    if ( a3 <= *((unsigned int *)&v34 + (((unsigned int)v7 >> 1) & 7)) )
+    if ( a3 <= *((unsigned int *)&v32 + (((unsigned int)v7 >> 1) & 7)) )
     {
-      v5 = *((unsigned int *)&v34 + ((v7 >> 1) & 7));
+      v5 = *((unsigned int *)&v32 + ((v7 >> 1) & 7));
     }
-    v33 = v3 - ((v5 - 1) & (v5 + v3 - 1)) + v5 - 1;
-    v32 = RtlpHpVaMgrAllocAligned(BugCheckParameter2, (__int64 *)&v33, v5);
-    v8 = v32;
-    if ( v32 )
+    v31 = v3 - ((v5 - 1) & (v5 + v3 - 1)) + v5 - 1;
+    v30 = RtlpHpVaMgrAllocAligned(BugCheckParameter2, (__int64 *)&v31, v5);
+    v8 = v30;
+    if ( v30 )
     {
       v9 = *(_BYTE *)(BugCheckParameter2 + 44);
-      v10 = v33;
-      v35 = 0LL;
-      v34 = 0LL;
-      BYTE1(v34) = v9;
-      v36 = v33 >> 20;
-      LOBYTE(v34) = 5;
-      if ( RtlpHpVaMgrRangeCreate(BugCheckParameter2, v32, (__int64)&v34) )
+      v10 = v31;
+      v33 = 0LL;
+      v32 = 0LL;
+      BYTE1(v32) = v9;
+      v34 = v31 >> 20;
+      LOBYTE(v32) = 5;
+      if ( RtlpHpVaMgrRangeCreate(BugCheckParameter2, v30, (__int64)&v32) )
       {
         *a2 = v10;
         return v8;
       }
-      RtlpHpEnvFreeVA((unsigned __int64 *)&v32, &v33, 0x8000);
+      RtlpHpEnvFreeVA((unsigned __int64 *)&v30, &v31, 0x8000);
       return 0LL;
     }
   }

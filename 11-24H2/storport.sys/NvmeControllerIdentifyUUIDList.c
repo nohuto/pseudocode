@@ -83,7 +83,7 @@ __int64 __fastcall NvmeControllerIdentifyUUIDList(volatile signed __int32 *Syste
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)SystemArgument2, ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x1000u, v10, Src, *((__int64 *)&Src + 1));
   return (unsigned int)DmaBuffer;
 }

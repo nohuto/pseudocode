@@ -19,7 +19,7 @@ _BOOL8 __fastcall xxxSetWindowPosAndBand(struct tagWND *a1, __int64 a2, int a3, 
 
   if ( (a7 & 0x80u) != 0 && *((struct tagTHREADINFO **)a1 + 2) == PtiCurrent() && IsWindowGhosted(a1) )
   {
-    xxxHandleHealthyWindow(a1);
+    xxxHandleHealthyWindow(a1, a2);
   }
   v11 = InternalBeginDeferWindowPos(1LL, a2);
   result = 0;

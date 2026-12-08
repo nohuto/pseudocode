@@ -28,7 +28,7 @@ void __fastcall lambda_d226f198365a3bfca7577626be068e30_::operator()_winrt::Wind
   try
   {
     v2 = winrt::impl::consume_Windows_UI_Composition_ISpriteVisual<winrt::Windows::UI::Composition::ISpriteVisual>::Brush(
-           (__int64 *)a1,
+           (struct IInspectable *)a1,
            v5);
     v3 = winrt::Windows::Foundation::operator==(
            (void (__fastcall ****)(_QWORD, const IID *, __int64 *))v2,
@@ -43,7 +43,7 @@ void __fastcall lambda_d226f198365a3bfca7577626be068e30_::operator()_winrt::Wind
         (void (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 16),
         v5);
       winrt::impl::consume_Windows_UI_Composition_ISpriteVisual<winrt::Windows::UI::Composition::ISpriteVisual>::Brush(
-        (_QWORD *)a1,
+        (struct IInspectable *)a1,
         v5);
       if ( v5[0] )
       {

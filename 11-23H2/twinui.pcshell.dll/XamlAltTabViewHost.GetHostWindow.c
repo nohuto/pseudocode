@@ -95,7 +95,7 @@ winrt::Windows::Foundation::IUnknown *__fastcall XamlAltTabViewHost::GetHostWind
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)v14);
     }
-    if ( !LoadStringW(&_ImageBase, 0x5E9u, Buffer, 260) )
+    if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x5E9u, Buffer, 260) )
     {
       wil::details::in1diag3::_Throw_GetLastError(
         retaddr,

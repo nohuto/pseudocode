@@ -10,37 +10,36 @@
  *     KiCheckForKernelApcDelivery
  */
 
-void __fastcall PspUnlockJobChain(__int64 a1, __int64 a2, char a3)
+void __fastcall PspUnlockJobChain(PESILO a1, PETHREAD a2, char a3)
 {
-  unsigned __int64 v6; // rsi
-  __int64 v7; // rdx
-  __int64 v8; // rcx
+  unsigned __int64 AncestorCount; // rsi
   unsigned __int64 i; // rsi
 
-  if ( *(_QWORD *)(a1 + 1320) > 1uLL )
+  if ( a1->AncestorCount > 1 )
   {
-    ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a1 + 1296) + 56LL));
+    ExReleaseResourceLite(&a1->RootJob->JobLock);
   }
-  v6 = *(_QWORD *)(a1 + 1320);
-  if ( v6 > 2 )
+  AncestorCount = a1->AncestorCount;
+  if ( AncestorCount > 2 )
   {
-    for ( i = v6 - 2; i; --i )
+    for ( i = AncestorCount - 2; i; --i )
     {
-      ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(a1 + 1328) + 8 * i - 8) + 56LL));
+      ExReleaseResourceLite(&a1->Ancestors[i - 1]->JobLock);
     }
   }
-  if ( *(_QWORD *)(a1 + 1320) )
+  if ( a1->AncestorCount )
   {
-    ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a1 + 1288) + 56LL));
+    ExReleaseResourceLite(&a1->ParentJob->JobLock);
   }
   if ( (a3 & 1) == 0 )
   {
-    ExReleaseResourceLite((PERESOURCE)(a1 + 56));
+    ExReleaseResourceLite(&a1->JobLock);
     if ( a2 )
     {
-      if ( (*(_WORD *)(a2 + 486))++ == 0xFFFF && *(_QWORD *)(a2 + 152) != a2 + 152 )
+      if ( a2->SpecialApcDisable++ == -1
+        && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)a2->ApcState.ApcListHead[0].Flink != &a2->152 )
       {
-        KiCheckForKernelApcDelivery(v8, v7);
+        KiCheckForKernelApcDelivery();
       }
     }
   }

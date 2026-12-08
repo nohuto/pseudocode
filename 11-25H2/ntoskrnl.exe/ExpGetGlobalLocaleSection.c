@@ -22,7 +22,7 @@ NTSTATUS __fastcall ExpGetGlobalLocaleSection(_QWORD *a1, void *a2)
   ULONG_PTR v3; // rsi
   PVOID v4; // r14
   NTSTATUS result; // eax
-  NTSTATUS v6; // ebx
+  int v6; // ebx
   struct _KTHREAD *CurrentThread; // r15
   __int64 *v8; // rax
   __int64 *v9; // rdi

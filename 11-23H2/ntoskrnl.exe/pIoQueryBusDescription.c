@@ -29,13 +29,13 @@ NTSTATUS __fastcall pIoQueryBusDescription(unsigned int **a1, UNICODE_STRING *a2
   ULONG Length; // r14d
   unsigned __int16 *Pool2; // rsi
   ULONG v13; // r12d
-  int RegistryValues; // ebx
+  NTSTATUS RegistryValues; // ebx
   unsigned int *v15; // rcx
   PVOID v16; // r8
   unsigned int *v17; // rcx
   unsigned int v18; // r9d
   unsigned int *v19; // rax
-  int v20; // eax
+  NTSTATUS v20; // eax
   HANDLE Handle; // [rsp+60h] [rbp-71h] BYREF
   PVOID P; // [rsp+68h] [rbp-69h] BYREF
   ULONG ResultLength[4]; // [rsp+70h] [rbp-61h] BYREF
@@ -160,13 +160,8 @@ NTSTATUS __fastcall pIoQueryBusDescription(unsigned int **a1, UNICODE_STRING *a2
               {
 LABEL_27:
                 v28 = Destination;
-                RegistryValues = pIoQueryBusDescription(
-                                   (_DWORD)a1,
-                                   (unsigned int)&v28,
-                                   (_DWORD)Handle,
-                                   (_DWORD)a4,
-                                   a5 == 0);
-                if ( RegistryValues == -2147483622 )
+                RegistryValues = pIoQueryBusDescription(a1, &v28, Handle, a4, a5 == 0);
+                if ( RegistryValues == STATUS_NO_MORE_ENTRIES )
                 {
                   RegistryValues = 0;
                 }

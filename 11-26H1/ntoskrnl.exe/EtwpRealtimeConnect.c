@@ -225,7 +225,7 @@ LABEL_11:
       || (v27 = *((_QWORD *)v12 + 86),
           v27 != _InterlockedCompareExchange64((volatile signed __int64 *)v12 + 86, v26, v25)) )
     {
-      ExfReleasePushLock((_QWORD *)v12 + 86);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v12 + 43);
     }
     KeAbPostRelease((ULONG_PTR)(v12 + 172));
     EtwpSynchronizeWithLogger((__int64)v12, 0x20u);

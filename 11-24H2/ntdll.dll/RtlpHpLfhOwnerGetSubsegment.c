@@ -22,7 +22,7 @@ unsigned __int64 __fastcall RtlpHpLfhOwnerGetSubsegment(__int64 a1, __int64 a2)
 {
   __int64 v2; // r13
   _QWORD *v4; // rcx
-  _QWORD *v5; // r10
+  __int64 v5; // r10
   _QWORD *v6; // rdx
   unsigned __int64 v7; // r14
   unsigned __int16 v8; // r8
@@ -107,7 +107,7 @@ unsigned __int64 __fastcall RtlpHpLfhOwnerGetSubsegment(__int64 a1, __int64 a2)
   v2 = a2;
   v78 = (unsigned __int64 *)&v77;
   v4 = *(_QWORD **)(a2 + 24);
-  v5 = (_QWORD *)(a2 + 24);
+  v5 = a2 + 24;
   v77 = &v77;
   v6 = &v73;
   v74 = &v73;
@@ -116,7 +116,7 @@ unsigned __int64 __fastcall RtlpHpLfhOwnerGetSubsegment(__int64 a1, __int64 a2)
     v73 = v6;
     while ( 1 )
     {
-      if ( v4 == v5 )
+      if ( v4 == (_QWORD *)v5 )
       {
         if ( v6 != &v73 )
         {

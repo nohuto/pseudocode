@@ -126,7 +126,7 @@ LABEL_6:
   winrt::WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CuratedTileCollectionManager::CuratedTileCollectionManager(&v35);
   winrt::param::hstring::hstring((winrt::param::hstring *)String, L"LockScreenPinnedTiles");
   winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_CuratedTileCollections_ICuratedTileCollectionManager<winrt::WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollectionManager>::GetCollection(
-    (__int64 *)&v35,
+    &v35,
     &v34,
     String);
   winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_CuratedTileCollections_ICuratedTileCollection<winrt::WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollection>::GetTiles(

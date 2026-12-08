@@ -32,9 +32,9 @@
 // Hidden C++ exception states: #wind=13
 char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
 {
-  __int64 *All; // rax
+  struct IUnknown *All; // rax
   const char *v1; // r9
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   int v3; // edi
   int v4; // r14d
   char v5; // si
@@ -51,13 +51,13 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
   __int64 v17; // [rsp+38h] [rbp-B0h] BYREF
   __int64 (__fastcall ***v18)(_QWORD, void *, __int64 *); // [rsp+40h] [rbp-A8h] BYREF
   __int64 (__fastcall ***v19)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-A0h] BYREF
-  volatile signed __int32 *v20; // [rsp+50h] [rbp-98h] BYREF
+  RTL_SRWLOCK *v20; // [rsp+50h] [rbp-98h] BYREF
   int v21; // [rsp+58h] [rbp-90h]
   _QWORD v22[4]; // [rsp+70h] [rbp-78h] BYREF
   _QWORD v23[4]; // [rsp+90h] [rbp-58h] BYREF
   __int64 (__fastcall ***v24)(_QWORD, void *, __int64 *); // [rsp+B0h] [rbp-38h] BYREF
   volatile signed __int32 *v25; // [rsp+B8h] [rbp-30h] BYREF
-  __int64 v26; // [rsp+C0h] [rbp-28h] BYREF
+  RTL_SRWLOCK v26; // [rsp+C0h] [rbp-28h] BYREF
   volatile signed __int32 *v27; // [rsp+C8h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
 
@@ -70,14 +70,14 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
   winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog::Open(
     (const struct winrt::param::hstring *)&v19,
     (__int64 *)&v20);
-  v26 = 0LL;
+  v26.Ptr = 0LL;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_62312432>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62312432>::GetImpl'::`2'::impl) )
   {
     try
     {
-      All = winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
-              &v19,
-              &v16);
+      All = (struct IUnknown *)winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
+                                 &v19,
+                                 &v16);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v26, All);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
     }
@@ -86,7 +86,7 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xC9,
-        (unsigned int)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\NexusPolicyManager.cpp",
+        (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\NexusPolicyManager.cpp",
         v1);
       v14 = 0;
       goto LABEL_20;
@@ -94,17 +94,17 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
   }
   else
   {
-    v2 = winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
-           &v19,
-           &v16);
+    v2 = (struct IUnknown *)winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
+                              &v19,
+                              &v16);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v26, v2);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   }
   v18 = 0LL;
-  v20 = (volatile signed __int32 *)&v26;
+  v20 = &v26;
   v3 = 0;
   v21 = 0;
-  v4 = winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::ApplicationModel::AppExtensions::AppExtension>,winrt::Windows::ApplicationModel::AppExtensions::AppExtension>::Size(&v26);
+  v4 = winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::ApplicationModel::AppExtensions::AppExtension>,winrt::Windows::ApplicationModel::AppExtensions::AppExtension>::Size((__int64 *)&v26);
   LODWORD(v17) = v4;
   v5 = 1;
   while ( v3 != v4 )
@@ -128,7 +128,7 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xE3,
-        (unsigned int)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\NexusPolicyManager.cpp",
+        (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\NexusPolicyManager.cpp",
         v8);
       v5 = 1;
       v4 = v17;
@@ -203,7 +203,7 @@ LABEL_23:
     CompareStringOrdinal(v13, -1, L"false", -1, 1);
     v5 = 0;
   }
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v20);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v20);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);

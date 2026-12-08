@@ -9,13 +9,13 @@
  *     RtlRaiseStatus
  */
 
-char __fastcall FsRtlPrivateInitializeFileLock(_QWORD *a1, char a2)
+char __fastcall FsRtlPrivateInitializeFileLock(PFILE_LOCK a1, char a2)
 {
   _QWORD *v4; // rax
   char v5; // bl
 
   ExAcquireFastMutex(&FsRtlCreateLockInfo);
-  if ( a1[3] )
+  if ( a1->LockInformation )
   {
     goto LABEL_4;
   }
@@ -28,11 +28,11 @@ char __fastcall FsRtlPrivateInitializeFileLock(_QWORD *a1, char a2)
     v4[5] = 0LL;
     v4[6] = 0LL;
     v4[7] = 0LL;
-    v4[1] = *a1;
-    v4[2] = a1[1];
-    a1[7] = 0LL;
-    a1[10] = 0LL;
-    a1[3] = v4;
+    v4[1] = a1->CompleteLockIrpRoutine;
+    v4[2] = a1->UnlockRoutine;
+    a1->LastReturnedLockInfo.FileObject = 0LL;
+    a1->LastReturnedLock = 0LL;
+    a1->LockInformation = v4;
 LABEL_4:
     v5 = 1;
     goto LABEL_8;

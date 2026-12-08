@@ -18,14 +18,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         struct IUnknown **a3)
 {
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   __int64 *v5; // r8
   _DWORD *v6; // r9
   __int64 v7; // r10
   BOOL IsEqualGUID; // eax
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   struct IUnknown *v10; // r8
-  _DWORD *v11; // r9
+  GUID *v11; // r9
   int v12; // r11d
   struct IUnknown *v13; // r8
   int v14; // ebx
@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( *v6 == -62389853
       && v6[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2

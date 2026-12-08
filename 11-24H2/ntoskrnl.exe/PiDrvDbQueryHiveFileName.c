@@ -12,7 +12,7 @@
  *     ZwClose
  */
 
-__int64 __fastcall PiDrvDbQueryHiveFileName(__int64 a1, UNICODE_STRING *a2)
+__int64 __fastcall PiDrvDbQueryHiveFileName(UNICODE_STRING *a1, UNICODE_STRING *a2)
 {
   __int64 v4; // rcx
   int v5; // ebx
@@ -37,7 +37,7 @@ __int64 __fastcall PiDrvDbQueryHiveFileName(__int64 a1, UNICODE_STRING *a2)
     MaximumLength = DestinationString.MaximumLength;
     while ( 1 )
     {
-      v8 = PnpCtxRegQueryValue(v4, Handle, *(const WCHAR **)(a1 + 8), &v13, Buffer, (unsigned int *)&NumberOfBytes);
+      v8 = PnpCtxRegQueryValue(v4, Handle, a1->Buffer, &v13, Buffer, (unsigned int *)&NumberOfBytes);
       v5 = v8;
       if ( v8 != -1073741789 )
       {

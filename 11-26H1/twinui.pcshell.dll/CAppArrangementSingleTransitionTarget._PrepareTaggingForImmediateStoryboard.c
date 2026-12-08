@@ -64,12 +64,12 @@ void __fastcall CAppArrangementSingleTransitionTarget::_PrepareTaggingForImmedia
   char v46; // [rsp+30h] [rbp-40h] BYREF
   char v47[7]; // [rsp+31h] [rbp-3Fh] BYREF
   struct tagRECT v48; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v49; // [rsp+48h] [rbp-28h] BYREF
+  struct IUnknown v49; // [rsp+48h] [rbp-28h] BYREF
   tagRECT rcDst; // [rsp+50h] [rbp-20h] BYREF
 
   v3 = *(_QWORD *)a2;
   *(_QWORD *)&v48.left = a3;
-  v49 = 0LL;
+  v49.lpVtbl = 0LL;
   v7 = *(int (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(v3 + 32);
   v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v49);
   if ( v7(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v8) >= 0 )
@@ -156,7 +156,8 @@ LABEL_14:
         if ( (*(unsigned int (__fastcall **)(struct IAppLayoutOperationItem *))(*(_QWORD *)a2 + 80LL))(a2)
           && (*(unsigned int (__fastcall **)(struct IAppLayoutOperationItem *))(*(_QWORD *)a2 + 88LL))(a2) )
         {
-          v23 = Geometry::operator==((_DWORD *)this + 43, (_DWORD *)this + 47) || *(_QWORD *)&v48.left;
+          v23 = Geometry::operator==((_DWORD *)this + 43, (struct tagRECT *)((char *)this + 188))
+             || *(_QWORD *)&v48.left;
           v46 = 1;
           v47[0] = 1;
           s_GetAlignedRectsForApp(
@@ -181,7 +182,7 @@ LABEL_14:
             *((_DWORD *)this + 10) = 28;
             *v11 = v24;
             *(_OWORD *)v9 = v25;
-            if ( Geometry::operator==((_DWORD *)this + 43, (_DWORD *)this + 47) )
+            if ( Geometry::operator==((_DWORD *)this + 43, (struct tagRECT *)((char *)this + 188)) )
             {
               v12 = v12 & 0xDFDFFFFF | 0x200000;
             }
@@ -346,5 +347,5 @@ LABEL_52:
     goto LABEL_77;
   }
 LABEL_78:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v49);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v49);
 }

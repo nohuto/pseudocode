@@ -25,24 +25,21 @@ __int64 __fastcall CRealTimeSafeStruct<CProcessingData,1>::SwapRTPointer(__int64
   __int64 v8; // rcx
   int v10; // eax
   unsigned int v11; // esi
-  ATL::CAtlException *v13; // rbx
-  const char *v14; // [rsp+28h] [rbp-C0h]
-  __int128 v15; // [rsp+30h] [rbp-B8h] BYREF
-  __int64 v16; // [rsp+40h] [rbp-A8h]
-  __int64 v17; // [rsp+48h] [rbp-A0h]
-  __int64 v18; // [rsp+50h] [rbp-98h]
-  int v19; // [rsp+58h] [rbp-90h]
-  __int128 v20; // [rsp+60h] [rbp-88h] BYREF
-  __int64 v21; // [rsp+70h] [rbp-78h]
-  __int64 v22; // [rsp+78h] [rbp-70h]
-  __int64 v23; // [rsp+80h] [rbp-68h]
-  int v24; // [rsp+88h] [rbp-60h]
-  __int128 v25; // [rsp+90h] [rbp-58h] BYREF
-  __int64 v26; // [rsp+A0h] [rbp-48h]
-  __int64 v27; // [rsp+A8h] [rbp-40h]
-  __int64 v28; // [rsp+B0h] [rbp-38h]
-  int v29; // [rsp+B8h] [rbp-30h]
-  ATL::CAtlException *v30; // [rsp+C0h] [rbp-28h] BYREF
+  ATL::CAtlException *v12; // rbx
+  const char *v13; // [rsp+28h] [rbp-C0h]
+  _RTL_CRITICAL_SECTION v14; // [rsp+30h] [rbp-B8h] BYREF
+  int v15; // [rsp+58h] [rbp-90h]
+  __int128 v16; // [rsp+60h] [rbp-88h] BYREF
+  __int64 v17; // [rsp+70h] [rbp-78h]
+  __int64 v18; // [rsp+78h] [rbp-70h]
+  __int64 v19; // [rsp+80h] [rbp-68h]
+  int v20; // [rsp+88h] [rbp-60h]
+  __int128 v21; // [rsp+90h] [rbp-58h] BYREF
+  __int64 v22; // [rsp+A0h] [rbp-48h]
+  __int64 v23; // [rsp+A8h] [rbp-40h]
+  __int64 v24; // [rsp+B0h] [rbp-38h]
+  int v25; // [rsp+B8h] [rbp-30h]
+  ATL::CAtlException *v26; // [rsp+C0h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
 
   v2 = 0;
@@ -76,7 +73,7 @@ __int64 __fastcall CRealTimeSafeStruct<CProcessingData,1>::SwapRTPointer(__int64
         (__int64)"avcore\\audiocore\\Engine\\Include\\RealTimeSafeStruct.h",
         (const char *)0x887C0033LL,
         (unsigned __int64)"Non-fatal. Will continue waiting for RT thread...",
-        v14);
+        v13);
     }
   }
   *(_BYTE *)(a1 + 376) = 1;
@@ -85,37 +82,34 @@ __int64 __fastcall CRealTimeSafeStruct<CProcessingData,1>::SwapRTPointer(__int64
   {
     LOWORD(v4) = (unsigned __int16)v4 ^ 1;
     *(_WORD *)(a1 + 328) = (_WORD)v4;
-    v15 = 0LL;
+    memset(&v14, 0, sizeof(v14));
+    v15 = 10;
     v16 = 0LL;
     v17 = 0LL;
     v18 = 0LL;
-    v19 = 10;
-    v20 = 0LL;
+    v19 = 0LL;
+    v20 = 10;
     v21 = 0LL;
     v22 = 0LL;
     v23 = 0LL;
-    v24 = 10;
-    v25 = 0LL;
-    v26 = 0LL;
-    v27 = 0LL;
-    v28 = 0LL;
-    v29 = 10;
+    v24 = 0LL;
+    v25 = 10;
     v5 = 0;
     v6 = 144 * (*(unsigned __int16 *)(a1 + 328) ^ 1LL) + a1;
     try
     {
-      CProcessingData::CopyAPOList(v4, v6, (__int64)&v15);
-      CProcessingData::CopyEndpointList(v7, (__int64 *)(v6 + 48), (__int64)&v20);
-      CProcessingData::CopyEndpointList(v8, (__int64 *)(v6 + 96), (__int64)&v25);
+      CProcessingData::CopyAPOList(v4, v6, (__int64)&v14);
+      CProcessingData::CopyEndpointList(v7, (__int64 *)(v6 + 48), (__int64)&v16);
+      CProcessingData::CopyEndpointList(v8, (__int64 *)(v6 + 96), (__int64)&v21);
     }
-    catch ( ATL::CAtlException *v30 )
+    catch ( ATL::CAtlException *v26 )
     {
-      v13 = v30;
-      if ( *(_DWORD *)v30 == -1073741571 )
+      v12 = v26;
+      if ( *(_DWORD *)v26 == -1073741571 )
       {
         _o__resetstkoflw();
       }
-      v5 = *(_DWORD *)v13;
+      v5 = *(_DWORD *)v12;
     }
     if ( v5 < 0 )
     {
@@ -125,9 +119,9 @@ __int64 __fastcall CRealTimeSafeStruct<CProcessingData,1>::SwapRTPointer(__int64
         (__int64)"avcore\\audiocore\\Engine\\Include\\RealTimeSafeStruct.h",
         (const char *)(unsigned int)v5);
     }
-    ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)&v25);
-    ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)&v20);
-    ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)&v15);
+    ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)&v21);
+    ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAll((__int64 *)&v16);
+    ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll(&v14);
     return 0LL;
   }
   else

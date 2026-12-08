@@ -10,66 +10,66 @@
  *     RtlDeleteNoSplay
  */
 
-__int64 __fastcall FsRtlPruneTunnelCache(__int64 a1, __int64 *a2)
+__int64 __fastcall FsRtlPruneTunnelCache(TUNNEL *a1, __int64 *a2)
 {
   __int64 *v2; // r12
-  char **v3; // r13
+  LIST_ENTRY *p_TimerQueue; // r13
   __int64 v5; // rbx
-  char *v6; // r14
+  struct _LIST_ENTRY *Flink; // r14
   __int64 v7; // rax
   __int64 result; // rax
-  RTL_SPLAY_LINKS *v9; // rcx
-  __int64 v10; // rcx
-  char **v11; // rax
+  RTL_SPLAY_LINKS *p_Blink; // rcx
+  struct _LIST_ENTRY *v10; // rcx
+  struct _LIST_ENTRY *Blink; // rax
   char v12; // [rsp+60h] [rbp+8h] BYREF
   __int64 *v13; // [rsp+68h] [rbp+10h]
 
   v13 = a2;
   v2 = a2;
-  v3 = (char **)(a1 + 64);
+  p_TimerQueue = &a1->TimerQueue;
   v12 = 1;
   v5 = *(_QWORD *)&SharedUserData.SystemTime.LowPart - (unsigned int)TunnelMaxAge;
   while ( 1 )
   {
-    v6 = *v3;
-    if ( *v3 == (char *)v3 )
+    Flink = p_TimerQueue->Flink;
+    if ( p_TimerQueue->Flink == p_TimerQueue )
     {
       break;
     }
-    v7 = *((_QWORD *)v6 + 2);
+    v7 = (__int64)Flink[1].Flink;
     if ( v7 >= v5 && v7 <= *(__int64 *)&SharedUserData.SystemTime.LowPart )
     {
       break;
     }
-    v9 = (RTL_SPLAY_LINKS *)(v6 - 24);
+    p_Blink = (RTL_SPLAY_LINKS *)&Flink[-2].Blink;
     if ( v12 )
     {
-      *(_QWORD *)(a1 + 56) = RtlDelete(v9);
+      a1->Cache = RtlDelete(p_Blink);
       v12 = 0;
     }
     else
     {
-      RtlDeleteNoSplay(v9, (PRTL_SPLAY_LINKS *)(a1 + 56));
+      RtlDeleteNoSplay(p_Blink, &a1->Cache);
     }
-    v10 = *(_QWORD *)v6;
-    if ( *(char **)(*(_QWORD *)v6 + 8LL) != v6 || (v11 = (char **)*((_QWORD *)v6 + 1), *v11 != v6) )
+    v10 = Flink->Flink;
+    if ( Flink->Flink->Blink != Flink || (Blink = Flink->Blink, Blink->Flink != Flink) )
     {
       __fastfail(3u);
     }
     v2 = v13;
-    *v11 = (char *)v10;
-    *(_QWORD *)(v10 + 8) = v11;
-    --*(_WORD *)(a1 + 80);
-    FsRtlFreeTunnelNode(v6 - 24, v2);
+    Blink->Flink = v10;
+    v10->Blink = Blink;
+    --a1->NumEntries;
+    FsRtlFreeTunnelNode((char *)&Flink[-2].Blink, v2);
   }
   while ( 1 )
   {
-    result = *(unsigned __int16 *)(a1 + 80);
+    result = a1->NumEntries;
     if ( (unsigned int)result <= TunnelMaxEntries )
     {
       break;
     }
-    FsRtlRemoveNodeFromTunnel(a1, (RTL_SPLAY_LINKS *)*v3 - 1, v2, &v12);
+    FsRtlRemoveNodeFromTunnel((__int64)a1, (RTL_SPLAY_LINKS *)&p_TimerQueue->Flink[-2].Blink, v2, &v12);
   }
   return result;
 }

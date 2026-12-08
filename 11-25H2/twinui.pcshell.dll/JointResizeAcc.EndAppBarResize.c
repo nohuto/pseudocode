@@ -16,7 +16,7 @@ void __fastcall JointResizeAcc::EndAppBarResize(JointResizeAcc *this)
   memset(v1, 0, 24);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
     v1,
-    &_ImageBase,
+    (HMODULE)&_ImageBase,
     0x7DDu);
   anonymous_namespace_::RaiseUiaNotificationFromString(v1);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v1);

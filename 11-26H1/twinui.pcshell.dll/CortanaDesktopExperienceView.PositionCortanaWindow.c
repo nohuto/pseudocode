@@ -320,7 +320,7 @@ LABEL_33:
     *(__m128i *)&v67[1] = v23;
     rcSrc2 = *(tagRECT *)CortanaDesktopExperienceView::ComputeCortanaWindowRect(
                            (__int64)this,
-                           (__int64)&v69,
+                           &v69,
                            v62,
                            v47,
                            v33,

@@ -32,15 +32,11 @@ unsigned __int8 __fastcall WinStationDisconnectWrapper(CGlobalStore **a1, void *
   {
     LastError = GetLastError();
     v9 = LastError;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_l(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x52u,
-        (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
-        LastError);
+      WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x52u, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, LastError);
     }
     CGlobalStore::ReportApplicationEvent(*a1, 2u, 2147487655LL, 4u, &v9, 0);
   }

@@ -23,11 +23,11 @@ void __fastcall lambda_a9005cedfc79e9258bf70649fd3120c6_::operator()(__int64 a1)
   int v9; // [rsp+40h] [rbp+8h] BYREF
   RTL_SRWLOCK *v10; // [rsp+48h] [rbp+10h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Eu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Eu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
   }
   v2 = (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 8) + 96LL);
   AcquireSRWLockExclusive(v2);
@@ -49,28 +49,22 @@ void __fastcall lambda_a9005cedfc79e9258bf70649fd3120c6_::operator()(__int64 a1)
         v6 = *(CPrivacyUIController::_ApplicationCameraState **)(*(_QWORD *)(v3 + 120) + 8 * v5);
         if ( PrivacyFlyoutHelper::_ApplicationCameraState::IsApp(v6, *(const unsigned __int16 **)a1) )
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 5u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x2Fu,
-              (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Fu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
           }
           v7 = *(_QWORD *)(a1 + 24);
           v9 = 0;
           (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v7 + 168LL))(v7, &v9);
           if ( CPrivacyUIController::_ApplicationCameraState::HasActiveCameraStream(v6) && !v9 )
           {
-            if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+              && WPP_GLOBAL_Control->Level >= 5u )
             {
-              WPP_SF_(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0x30u,
-                (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+              WPP_SF_(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
             }
             v8 = *(CPrivacyUIController **)(a1 + 8);
             *((_BYTE *)v8 + 104) = 1;

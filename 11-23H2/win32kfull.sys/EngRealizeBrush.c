@@ -22,7 +22,7 @@ __int64 __fastcall EngRealizeBrush(
         struct _XLATEOBJ *a5,
         unsigned int a6)
 {
-  __int64 v6; // r13
+  SURFOBJ *v6; // r13
   __int64 p_sizlBitmap; // rbx
   PVOID *p_pvScan0; // r15
   Gre::Base *v9; // rbx
@@ -111,7 +111,7 @@ __int64 __fastcall EngRealizeBrush(
   __int128 v93; // [rsp+D0h] [rbp-30h] BYREF
   __int128 v94; // [rsp+E0h] [rbp-20h]
   __int64 v95; // [rsp+F0h] [rbp-10h]
-  __int64 v96; // [rsp+F8h] [rbp-8h]
+  SURFOBJ *v96; // [rsp+F8h] [rbp-8h]
   SURFOBJ *psoSrc; // [rsp+100h] [rbp+0h]
   __int64 p_hdev; // [rsp+108h] [rbp+8h]
   PVOID *v99; // [rsp+110h] [rbp+10h]
@@ -123,21 +123,21 @@ __int64 __fastcall EngRealizeBrush(
 
   pxlo = a5;
   v77 = a1;
-  v6 = (__int64)a3;
+  v6 = a3;
   if ( a3 )
   {
     psoSrc = a3;
     p_hdev = (__int64)&a3[1].hdev;
     p_sizlBitmap = (__int64)&a3->sizlBitmap;
-    v96 = (__int64)a3;
+    v96 = a3;
     v95 = (__int64)&a3[1].hdev;
   }
   else
   {
     psoSrc = (SURFOBJ *)24;
-    v6 = 24LL;
+    v6 = (SURFOBJ *)24;
     p_hdev = 128LL;
-    v96 = 24LL;
+    v96 = (SURFOBJ *)24;
     v95 = 128LL;
     p_sizlBitmap = 56LL;
   }
@@ -456,7 +456,7 @@ LABEL_91:
                       }
                       EngHTBlt(
                         v49,
-                        (SURFOBJ *)v96,
+                        v96,
                         0LL,
                         0LL,
                         (struct XLATE *)v48,
@@ -594,7 +594,7 @@ LABEL_30:
                     {
                       v33 = 0LL;
                     }
-                    EngCopyBits(v33, (SURFOBJ *)v6, 0LL, v32, &v103, &v81);
+                    EngCopyBits(v33, v6, 0LL, v32, &v103, &v81);
                     v34 = v103.right;
                     v103.left = v103.right;
                     v31 = (unsigned int)((_DWORD)v9 + v103.right);

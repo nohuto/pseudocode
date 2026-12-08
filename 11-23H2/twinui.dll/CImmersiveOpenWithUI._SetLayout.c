@@ -92,7 +92,7 @@ void __fastcall CImmersiveOpenWithUI::_SetLayout(
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v49);
     v50 = -1LL;
     v51 = -1LL;
-    if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0xC88u, (WCHAR *)&v49) >= 0 )
+    if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0xC88u, (WCHAR *)&v49) >= 0 )
     {
       DUI_SetDescendentElementTextAndAccName(*((struct DirectUI::Element **)this + 31), L"OptionsButtonText", v49, v10);
     }
@@ -245,7 +245,7 @@ void __fastcall CImmersiveOpenWithUI::_SetLayout(
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v49);
       v50 = -1LL;
       v51 = -1LL;
-      if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0xC1Fu, (WCHAR *)&v49) >= 0 )
+      if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0xC1Fu, (WCHAR *)&v49) >= 0 )
       {
         DUI_SetDescendentElementTextAndAccName(
           *((struct DirectUI::Element **)this + 31),

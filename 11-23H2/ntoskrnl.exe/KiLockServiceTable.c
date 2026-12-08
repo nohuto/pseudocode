@@ -22,7 +22,7 @@ __int64 __fastcall KiLockServiceTable(ULONG_PTR BugCheckParameter1, ULONG_PTR a2
   __int64 v10; // r11
   ULONG v11; // r9d
   unsigned __int64 v12; // r8
-  unsigned int *v13; // rcx
+  _IMAGE_RUNTIME_FUNCTION_ENTRY *v13; // rcx
   int v14; // edx
   int v15; // r9d
   int v16; // r10d
@@ -36,7 +36,7 @@ __int64 __fastcall KiLockServiceTable(ULONG_PTR BugCheckParameter1, ULONG_PTR a2
 
   if ( a4 )
   {
-    KeExitRetpoline();
+    KeExitRetpoline(BugCheckParameter1, a2);
   }
   else
   {
@@ -58,22 +58,22 @@ __int64 __fastcall KiLockServiceTable(ULONG_PTR BugCheckParameter1, ULONG_PTR a2
       goto LABEL_26;
     }
     v12 = (unsigned __int64)CallersAddress - 0x140000000LL;
-    v13 = (unsigned int *)(v10 + 12LL * (v11 - 1));
-    if ( v12 < *v13 )
+    v13 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)(v10 + 12LL * (v11 - 1));
+    if ( v12 < v13->BeginAddress )
     {
       v14 = 0;
       v15 = v11 - 2;
       while ( v15 >= v14 )
       {
         v16 = (v14 + v15) >> 1;
-        v13 = (unsigned int *)(v10 + 12LL * v16);
-        if ( v12 < *v13 )
+        v13 = (_IMAGE_RUNTIME_FUNCTION_ENTRY *)(v10 + 12LL * v16);
+        if ( v12 < v13->BeginAddress )
         {
           v15 = v16 - 1;
         }
         else
         {
-          if ( v12 < v13[3] )
+          if ( v12 < v13[1].BeginAddress )
           {
             break;
           }
@@ -81,7 +81,7 @@ __int64 __fastcall KiLockServiceTable(ULONG_PTR BugCheckParameter1, ULONG_PTR a2
         }
       }
     }
-    if ( v12 < *v13 || v12 >= v13[1] )
+    if ( v12 < v13->BeginAddress || v12 >= v13->EndAddress )
     {
 LABEL_26:
       v13 = 0LL;
@@ -90,7 +90,7 @@ LABEL_26:
     {
       KeBugCheck(0x31u);
     }
-    v17 = (_BYTE *)RtlpConvertFunctionEntry((__int64)v13, 0x140000000uLL);
+    v17 = (_BYTE *)RtlpConvertFunctionEntry(v13, 0x140000000uLL);
     v19 = RtlLookupExceptionHandler(v17, 0x140000000uLL, 1u, v18, 0LL, v22);
     if ( v19 < 0 )
     {

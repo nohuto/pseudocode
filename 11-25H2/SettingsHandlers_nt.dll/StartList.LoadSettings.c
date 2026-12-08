@@ -44,7 +44,7 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
   int UserValue; // eax
   int v12; // edi
   __int64 v13; // rcx
-  _QWORD *v14; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
   USHORT v15; // dx
   __int64 v16; // rdi
   LSTATUS v17; // r9d
@@ -182,9 +182,11 @@ LABEL_43:
     ATL::CSimpleStringT<unsigned short,0>::SetString(&v26, v35, v16);
 LABEL_22:
     v17 = ATL::CRegKey::SetStringValue(v34, L"SecureConfiguration", (const BYTE *)&LocaleName);
-    if ( v17 && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( v17
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v17);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v17);
     }
     ATL::CRegKey::Close(v33);
     ATL::CStringData::Release((ATL::CStringData *)(*(_QWORD *)v27 - 24LL));
@@ -202,7 +204,8 @@ LABEL_22:
     if ( v12 < 0 )
     {
       v14 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
       {
         goto LABEL_18;
       }
@@ -212,13 +215,13 @@ LABEL_22:
     goto LABEL_22;
   }
   v14 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
   {
     goto LABEL_18;
   }
   v15 = 20;
 LABEL_17:
-  WPP_SF_d(v14[2], v15, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v12);
+  WPP_SF_d(v14->Logger, v15, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v12);
 LABEL_18:
   ATL::CRegKey::Close(v33);
   ATL::CStringData::Release((ATL::CStringData *)(*(_QWORD *)v27 - 24LL));

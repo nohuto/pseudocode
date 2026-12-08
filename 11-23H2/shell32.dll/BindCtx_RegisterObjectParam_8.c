@@ -16,7 +16,7 @@ __int64 __fastcall BindCtx_RegisterObjectParam_8(__int64 a1, __int64 a2, CDummyU
   BindCtx = CreateBindCtx(0, a4);
   if ( BindCtx >= 0 )
   {
-    BindCtx = BindCtx_AddObjectParam_17((__int64)*a4, v6, a3);
+    BindCtx = BindCtx_AddObjectParam_17(*a4, v6, a3);
     if ( BindCtx < 0 )
     {
       SafeRelease<IBindCtx>((__int64 *)a4);

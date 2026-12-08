@@ -35,7 +35,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::
   volatile signed __int32 *v15; // [rsp+48h] [rbp-31h] BYREF
   _BYTE v16[56]; // [rsp+50h] [rbp-29h] BYREF
   __int64 v17; // [rsp+88h] [rbp+Fh]
-  __int128 v18; // [rsp+90h] [rbp+17h] BYREF
+  struct tagRECT v18; // [rsp+90h] [rbp+17h] BYREF
 
   v15 = 0LL;
   tip2::tip_test<tip2::details::merged_data<winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupSwitchToTest,winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupSwitchToTest>>::open_helper(

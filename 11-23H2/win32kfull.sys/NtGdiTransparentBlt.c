@@ -327,7 +327,8 @@ __int64 __fastcall NtGdiTransparentBlt(
     {
 LABEL_46:
       v35 = v34 | v29;
-      if ( v28 != v84 || (v103 = v102, ERECTL::operator*=(&v103.left, (int *)&v101), ERECTL::bEmpty((ERECTL *)&v103)) )
+      if ( v28 != v84
+        || (v103 = v102, ERECTL::operator*=(&v103.left, (XLATEOBJ *)&v101), ERECTL::bEmpty((ERECTL *)&v103)) )
       {
         if ( !v35 )
         {

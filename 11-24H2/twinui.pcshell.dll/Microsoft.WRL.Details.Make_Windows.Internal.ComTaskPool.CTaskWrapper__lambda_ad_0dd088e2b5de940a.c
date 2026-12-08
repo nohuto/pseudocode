@@ -17,7 +17,7 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
   _QWORD *v4; // rax
   volatile signed __int32 *v5; // rdi
   __int64 v6; // rcx
-  _QWORD *v7; // rcx
+  __int64 *v7; // rcx
   void *v9; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;

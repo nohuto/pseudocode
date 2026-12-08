@@ -14,7 +14,7 @@ _BOOL8 __fastcall FoundDebugger(char *a1)
 {
   BOOL v2; // ebx
   DWORD v3; // eax
-  CUser *v4; // rax
+  WPP_TRACE_CONTROL_BLOCK *v4; // rax
   unsigned __int16 v5; // dx
   BYTE *v6; // r9
   DWORD LastError; // eax
@@ -57,9 +57,9 @@ _BOOL8 __fastcall FoundDebugger(char *a1)
           }
         }
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -75,12 +75,12 @@ _BOOL8 __fastcall FoundDebugger(char *a1)
         if ( !ExpandEnvironmentStringsW(Data, (LPWSTR)a1, 0x104u) )
         {
           LastError = GetLastError();
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             WPP_SF_d(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0xDu,
               (__int64)&WPP_e10c96d05cf7373b02487e5d91a8da97_Traceguids,
               LastError);
@@ -95,13 +95,13 @@ _BOOL8 __fastcall FoundDebugger(char *a1)
             goto LABEL_38;
           }
           v3 = GetLastError();
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             LODWORD(phkResult) = v3;
             WPP_SF_SD(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0xBu,
               (__int64)&WPP_e10c96d05cf7373b02487e5d91a8da97_Traceguids,
               a1,
@@ -110,9 +110,9 @@ _BOOL8 __fastcall FoundDebugger(char *a1)
           goto LABEL_28;
         }
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
 LABEL_28:
           *(_WORD *)a1 = 0;
@@ -121,7 +121,7 @@ LABEL_28:
         v5 = 12;
         v6 = (BYTE *)a1;
       }
-      WPP_SF_S(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_e10c96d05cf7373b02487e5d91a8da97_Traceguids, (const char *)v6);
+      WPP_SF_S(v4->Logger, v5, (__int64)&WPP_e10c96d05cf7373b02487e5d91a8da97_Traceguids, (const char *)v6);
       goto LABEL_28;
     }
   }

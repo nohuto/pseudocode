@@ -88,7 +88,9 @@ __int64 __fastcall Usb4AddPoFxRelation(__int64 a1)
     if ( v11 >= 0 )
     {
       ObfReferenceObject((PVOID)*v3);
-      PciGetDriverProxyEndpoint(&CallbackRoutine, (__int64)&Usb4NhiTargetDeviceChangeCallback);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&CallbackRoutine,
+        (__int64)Usb4NhiTargetDeviceChangeCallback);
       v12 = IoRegisterPlugPlayNotification(
               EventCategoryTargetDeviceChange,
               0,

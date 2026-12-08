@@ -66,7 +66,7 @@ LABEL_12:
     }
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-    v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 32, &v17);
+    v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 4, &v17);
     v5 = IUnknown_QueryService(
            *v8,
            &IID_IImmersiveApplicationManager,

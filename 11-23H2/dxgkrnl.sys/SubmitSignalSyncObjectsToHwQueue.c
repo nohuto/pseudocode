@@ -70,7 +70,7 @@ __int64 __fastcall SubmitSignalSyncObjectsToHwQueue(
   const wchar_t *v26; // r9
   __int64 v27; // r9
   unsigned int *v28; // r10
-  const unsigned int *v29; // rcx
+  unsigned int *v29; // rcx
   unsigned int v30; // eax
   unsigned int v31; // edx
   __int64 v32; // r11
@@ -108,7 +108,7 @@ __int64 __fastcall SubmitSignalSyncObjectsToHwQueue(
   struct DXGPROCESS *v65; // rax
   __int64 v66; // r13
   struct DXGPROCESS *v67; // rcx
-  const unsigned int *v68; // rax
+  unsigned int *v68; // rax
   DXGSYNCOBJECT *v69; // r13
   __int64 DxgAdapterSyncObject; // rdx
   __int64 v71; // rax
@@ -133,7 +133,7 @@ __int64 __fastcall SubmitSignalSyncObjectsToHwQueue(
   int v90; // [rsp+B8h] [rbp-330h]
   unsigned int v91; // [rsp+C0h] [rbp-328h]
   unsigned int *v92; // [rsp+C8h] [rbp-320h]
-  const unsigned int *v93; // [rsp+D0h] [rbp-318h]
+  unsigned int *v93; // [rsp+D0h] [rbp-318h]
   struct DXGHWQUEUE **v94; // [rsp+D8h] [rbp-310h]
   char *v95; // [rsp+E0h] [rbp-308h]
   struct DXGPROCESS *v96; // [rsp+E8h] [rbp-300h]
@@ -406,7 +406,7 @@ LABEL_63:
       }
       v88 = 0LL;
       v90 = 0;
-      v93 = (const unsigned int *)PagedPoolZeroedArray<DXGSYNCOBJECT *,2>::AllocateElements(&v88, v87);
+      v93 = (unsigned int *)PagedPoolZeroedArray<DXGSYNCOBJECT *,2>::AllocateElements(&v88, v87);
       if ( v93 )
       {
         v81 = 0;
@@ -649,7 +649,7 @@ LABEL_88:
             {
               v67 = v65;
               v96 = v65;
-              v68 = (const unsigned int *)((char *)v93 - (char *)v65);
+              v68 = (unsigned int *)((char *)v93 - (char *)v65);
               v93 = v68;
               while ( 1 )
               {

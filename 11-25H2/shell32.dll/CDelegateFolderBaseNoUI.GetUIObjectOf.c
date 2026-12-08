@@ -107,7 +107,7 @@ LABEL_8:
               }
             }
           }
-          SafeRelease<IViewSettings>((__int64 *)&ppv);
+          SafeRelease<IViewSettings>((IUnknown *)&ppv);
           RegCloseKey(hKey);
         }
       }

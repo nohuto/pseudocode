@@ -43,10 +43,10 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
         struct _GUID *a13,
         struct _GUID *a14,
         struct _GUID *a15,
-        _OWORD *a16)
+        GUID *a16)
 {
   __int64 v18; // r12
-  _OWORD *v19; // r13
+  _OWORD *p_Data1; // r13
   GUID v20; // xmm9
   int v21; // eax
   unsigned int v22; // ebx
@@ -82,7 +82,7 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
   v44 = a13;
   v45 = a14;
   v46 = a15;
-  v19 = a16;
+  p_Data1 = &a16->Data1;
   v40 = a16;
   v20 = GUID_00000000_0000_0000_0000_000000000000;
   v48 = GUID_00000000_0000_0000_0000_000000000000;
@@ -264,7 +264,7 @@ __int64 __fastcall DeriveAudioProcessingModeConfiguration(
       v25 = *v35;
       v26 = v24;
 LABEL_36:
-      v19 = v40;
+      p_Data1 = v40;
     }
   }
   if ( v43 )
@@ -283,9 +283,9 @@ LABEL_36:
   {
     *v46 = v26;
   }
-  if ( v19 )
+  if ( p_Data1 )
   {
-    *v19 = v20;
+    *p_Data1 = v20;
   }
   return 0LL;
 }

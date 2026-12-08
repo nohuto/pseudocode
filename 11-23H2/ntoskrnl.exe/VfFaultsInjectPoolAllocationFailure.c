@@ -52,7 +52,7 @@ __int64 __fastcall VfFaultsInjectPoolAllocationFailure(int a1)
       SchedulerAssist[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

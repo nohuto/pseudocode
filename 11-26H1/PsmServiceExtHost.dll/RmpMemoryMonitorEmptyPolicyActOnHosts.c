@@ -36,7 +36,7 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
   int v17; // edx
   int v18; // r11d
   __int64 v19; // rdi
-  struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *v20; // rax
+  struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **v20; // rax
   struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **v21; // rcx
   unsigned __int64 v22; // rax
   int v23; // eax
@@ -166,15 +166,15 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
           (__int64)v28);
       }
       *(_QWORD *)(v12 + 1408) = a6;
-      v20 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *)(v12 + 1416);
+      v20 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **)(v12 + 1416);
       v21 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **)*((_QWORD *)a6 + 1);
       if ( *v21 != a6 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v20 = a6;
+      *v20 = a6;
       *(_QWORD *)(v12 + 1424) = v21;
-      *v21 = v20;
+      *v21 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *)v20;
       *((_QWORD *)a6 + 1) = v20;
       if ( _InterlockedIncrement64((volatile signed __int64 *)(v12 + 16)) <= 1 )
       {

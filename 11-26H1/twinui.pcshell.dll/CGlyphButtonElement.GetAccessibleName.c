@@ -27,7 +27,7 @@ __int64 __fastcall CGlyphButtonElement::GetAccessibleName(CGlyphButtonElement *t
     v9 = 0LL;
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
            (LPVOID *)v7,
-           &_ImageBase,
+           (HMODULE)&_ImageBase,
            v3);
     v4 = v5;
     if ( v5 >= 0 )

@@ -16,18 +16,18 @@
  *     ObReferenceObjectSafe
  */
 
-__int64 __fastcall AlpcpReceiveLegacyMessage(__int64 *a1, unsigned __int64 a2, unsigned __int64 a3, _QWORD *a4)
+__int64 __fastcall AlpcpReceiveLegacyMessage(__int64 *a1, PPORT_MESSAGE a2, unsigned __int64 a3, _QWORD *a4)
 {
   struct _KTHREAD *CurrentThread; // rdx
   KPROCESSOR_MODE PreviousMode; // r12
   __int64 v8; // r13
   LARGE_INTEGER *v9; // rsi
   __int64 v10; // rbx
-  __int64 v11; // rax
+  unsigned __int64 v11; // rax
   void *v12; // r14
   unsigned int v13; // r12d
   ULONG_PTR v14; // rbx
-  void *v15; // rdx
+  PPORT_MESSAGE v15; // rdx
   void **v17; // rbx
   volatile signed __int64 *v18; // rsi
   KPROCESSOR_MODE v19; // [rsp+30h] [rbp-68h]
@@ -66,7 +66,7 @@ __int64 __fastcall AlpcpReceiveLegacyMessage(__int64 *a1, unsigned __int64 a2, u
     }
     if ( a2 )
     {
-      AlpcpProbeForWriteMessageHeader(a2, 0);
+      AlpcpProbeForWriteMessageHeader((unsigned __int64)a2, 0);
       a1 = v25;
     }
     if ( a4 )
@@ -148,14 +148,14 @@ LABEL_13:
     *(_QWORD *)(v14 + 200) = v24;
     if ( a2 )
     {
-      *(_OWORD *)a2 = *(_OWORD *)(v14 + 240);
-      *(_OWORD *)(a2 + 16) = *(_OWORD *)(v14 + 256);
-      *(_QWORD *)(a2 + 32) = *(_QWORD *)(v14 + 272);
+      *(_OWORD *)&a2->u1.s1.DataLength = *(_OWORD *)(v14 + 240);
+      *($7161409A6DF6852040B222E4A4E1E07C *)((char *)&a2->8 + 8) = *($7161409A6DF6852040B222E4A4E1E07C *)(v14 + 256);
+      a2->ClientViewSize = *(_QWORD *)(v14 + 272);
       if ( (*(_DWORD *)(v8 + 256) & 0x1000) != 0 )
       {
-        *(_WORD *)(a2 + 4) = *(_WORD *)(v14 + 244) & 0xC00F;
+        a2->u2.s2.Type = *(_WORD *)(v14 + 244) & 0xC00F;
       }
-      v15 = (void *)(a2 + 40);
+      v15 = a2 + 1;
       if ( *(_QWORD *)(v14 + 176) )
       {
         AlpcpGetDataFromUserVaSafe(v14, v15);

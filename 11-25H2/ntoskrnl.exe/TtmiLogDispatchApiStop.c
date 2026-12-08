@@ -15,7 +15,7 @@ void __fastcall TtmiLogDispatchApiStop(int a1, int a2)
   int v5; // [rsp+30h] [rbp-19h] BYREF
   int v6; // [rsp+34h] [rbp-15h] BYREF
   int v7; // [rsp+38h] [rbp-11h] BYREF
-  _BYTE v8[32]; // [rsp+40h] [rbp-9h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v8[2]; // [rsp+40h] [rbp-9h] BYREF
   int *v9; // [rsp+60h] [rbp+17h]
   int v10; // [rsp+68h] [rbp+1Fh]
   int v11; // [rsp+6Ch] [rbp+23h]
@@ -41,6 +41,6 @@ void __fastcall TtmiLogDispatchApiStop(int a1, int a2)
     v16 = 4;
     v6 = a1;
     v7 = a2;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140FD9890, byte_14005273B, 0LL, 0LL, 5, v8);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140FD9890, (unsigned __int8 *)byte_14005273B, 0LL, 0LL, 5u, v8);
   }
 }

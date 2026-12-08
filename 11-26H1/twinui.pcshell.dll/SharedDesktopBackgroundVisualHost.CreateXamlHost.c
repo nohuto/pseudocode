@@ -40,8 +40,8 @@ __int64 __fastcall SharedDesktopBackgroundVisualHost::CreateXamlHost(
         SharedDesktopBackgroundVisualHost *this,
         __int64 a2)
 {
-  __int64 *v4; // rax
-  __int64 *v5; // rax
+  struct IUnknown *v4; // rax
+  struct IUnknown *v5; // rax
   winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow *v6; // rbx
   __int64 v7; // rcx
   int v8; // eax
@@ -53,9 +53,9 @@ __int64 __fastcall SharedDesktopBackgroundVisualHost::CreateXamlHost(
   const char *v14; // r9
   __int64 result; // rax
   int v16[2]; // [rsp+20h] [rbp-228h] BYREF
-  void (__fastcall ***v17)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-220h] BYREF
-  void (__fastcall ***v18)(_QWORD, __int64 *, __int64 *); // [rsp+30h] [rbp-218h] BYREF
-  void (__fastcall ***v19)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-210h] BYREF
+  struct IUnknown v17; // [rsp+28h] [rbp-220h] BYREF
+  struct IUnknown v18; // [rsp+30h] [rbp-218h] BYREF
+  struct IUnknown v19; // [rsp+38h] [rbp-210h] BYREF
   void (__fastcall ***v20[2])(__int64 (__fastcall ***)(_QWORD, void *, __int64 *), void *, __int64 *); // [rsp+40h] [rbp-208h] BYREF
   __int128 v21; // [rsp+50h] [rbp-1F8h] BYREF
   __int64 v22; // [rsp+60h] [rbp-1E8h] BYREF
@@ -75,19 +75,19 @@ __int64 __fastcall SharedDesktopBackgroundVisualHost::CreateXamlHost(
   SharedVisualHostProvider::CreateXamlHost::StartActivity((SharedVisualHostProvider::CreateXamlHost *)v29);
   try
   {
-    v19 = 0LL;
-    v18 = 0LL;
-    v17 = 0LL;
+    v19.lpVtbl = 0LL;
+    v18.lpVtbl = 0LL;
+    v17.lpVtbl = 0LL;
     v22 = 0LL;
     v23 = 0LL;
     *(_OWORD *)v24 = 0LL;
-    v4 = winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(v20);
+    v4 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(v20);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v19, v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v20);
-    v5 = winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(v20);
+    v5 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(v20);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v18, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v20);
-    if ( v19 && v18 )
+    if ( v19.lpVtbl && v18.lpVtbl )
     {
       winrt::param::hstring::hstring((winrt::param::hstring *)v27, &pvData);
       v6 = (winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow *)operator new(120LL);
@@ -98,7 +98,7 @@ __int64 __fastcall SharedDesktopBackgroundVisualHost::CreateXamlHost(
         (const struct winrt::hstring *)v27);
       *(_QWORD *)v6 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow>::`vftable';
       *(_QWORD *)v16 = ((unsigned __int64)v6 + 16) & -(__int64)(v6 != 0LL);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v17, (__int64 *)v16);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v17, (struct IUnknown *)v16);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v16);
       winrt::Windows::UI::Xaml::Controls::Grid::Grid((winrt::Windows::UI::Xaml::Controls::Grid *)v20);
       if ( *((_BYTE *)this + 320) )
@@ -198,9 +198,9 @@ LABEL_16:
       goto LABEL_16;
     }
     wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v21, (RTL_SRWLOCK *)this + 22);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 35, (__int64 *)&v17);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 36, (__int64 *)&v19);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 37, (__int64 *)&v18);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 35, &v17);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 36, &v19);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 37, &v18);
     __4__event_revoker_UIFrameworkElement_Xaml_UI_Windows_winrt___MP8type___abi_UIFrameworkElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BBGA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)this + 41,
       (__int64 *)&v23);

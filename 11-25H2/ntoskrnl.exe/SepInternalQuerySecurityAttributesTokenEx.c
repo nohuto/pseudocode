@@ -255,7 +255,7 @@ LABEL_5:
             v28 = (const UNICODE_STRING *)(a3 + 16LL * k);
             if ( KeGetCurrentIrql() >= 2u )
             {
-              v29 = AuthzBasepEqualUnicodeStringCaseSensitive(v27, (__int64)v28);
+              v29 = AuthzBasepEqualUnicodeStringCaseSensitive(v27, v28);
             }
             else
             {

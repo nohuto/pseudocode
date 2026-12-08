@@ -42,7 +42,7 @@ __int64 __fastcall PassThroughDropTarget::Init(
     v13 = 0LL;
     v7 = *((_QWORD *)this + 5);
     v8 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IDataObject *, char *))(*(_QWORD *)v7 + 56LL);
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 4);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 4);
     v9 = v8(v7, *((_QWORD *)this + 3), a3, (char *)this + 32);
     v10 = v9;
     if ( v9 >= 0 )

@@ -28,7 +28,7 @@
 
 __int64 __fastcall NtDxgkOpenNativeFenceFromNtHandleInternal(struct _D3DKMT_OPENNATIVEFENCEFROMNTHANDLE *a1)
 {
-  struct _D3DKMT_OPENNATIVEFENCEFROMNTHANDLE *v1; // rsi
+  volatile void *v1; // rsi
   struct DXGPROCESS *Current; // r14
   unsigned int v3; // ebx
   const volatile void *v5; // rdx
@@ -301,7 +301,7 @@ LABEL_25:
   DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v30);
   if ( (unsigned __int64)v1 >= MmUserProbeAddress )
   {
-    v1 = (struct _D3DKMT_OPENNATIVEFENCEFROMNTHANDLE *)MmUserProbeAddress;
+    v1 = (volatile void *)MmUserProbeAddress;
   }
   RtlCopyVolatileMemory(v1, Destination, 0xB0uLL);
   NtDxgkOpenNativeFenceFromNtHandleInternal_::_2_::CLEANUP::_CLEANUP(&v26);

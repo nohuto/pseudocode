@@ -31,7 +31,7 @@ void __fastcall VoiceAssistantPositioner::OnShellTrackedWindowPosChanged(
     *((_BYTE *)this + 265) = 1;
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 160, v9);
+    v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 20, v9);
     v7 = IUnknown_QueryService(
            *v6,
            &GUID_ff62716a_0bd0_4105_a6ec_83b09d864267,

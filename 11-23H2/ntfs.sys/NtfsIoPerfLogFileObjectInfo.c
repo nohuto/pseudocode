@@ -203,7 +203,7 @@ void __fastcall NtfsIoPerfLogFileObjectInfo(__int64 a1)
     {
       goto LABEL_41;
     }
-    NtfsRepairGetVolumeId(0LL, v3, 1, (__int64)P, &v31);
+    NtfsRepairGetVolumeId(0LL, v3, 1, (UNICODE_STRING *)P, &v31);
     if ( a1 )
     {
       NtfsBuildPathNameForEventLog(a1, v8, v17, 0, SourceString, &StringIn, (_BYTE *)&v31 + 1);
@@ -313,7 +313,7 @@ LABEL_41:
     {
       goto LABEL_41;
     }
-    NtfsRepairGetVolumeId(0LL, v3, 1, (__int64)P, &v31);
+    NtfsRepairGetVolumeId(0LL, v3, 1, (UNICODE_STRING *)P, &v31);
     if ( a1 )
     {
       NtfsBuildPathNameForEventLog(a1, v8, v23, 0, SourceStringa, &StringIn, (_BYTE *)&v31 + 1);

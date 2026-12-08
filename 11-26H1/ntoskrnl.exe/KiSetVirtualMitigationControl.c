@@ -7,7 +7,7 @@
  *     <none>
  */
 
-unsigned __int64 __fastcall KiSetVirtualMitigationControl(__int64 a1)
+unsigned __int64 __fastcall KiSetVirtualMitigationControl(struct _KPRCB *a1)
 {
   unsigned __int64 result; // rax
   _BOOL8 v2; // r8
@@ -20,7 +20,7 @@ unsigned __int64 __fastcall KiSetVirtualMitigationControl(__int64 a1)
       v2 = 0LL;
       if ( (KiSpeculationFeatures & 0x80000000000000LL) != 0 )
       {
-        v2 = (*(_BYTE *)(a1 + 1948) & 0x30) == 16;
+        v2 = (a1->BpbFeatures.AllFlags & 0x30) == 16;
       }
       result = v2 | __readmsr(0x50000002u) & 0xFFFFFFFFFFFFFFFEuLL;
       __writemsr(0x50000002u, result);

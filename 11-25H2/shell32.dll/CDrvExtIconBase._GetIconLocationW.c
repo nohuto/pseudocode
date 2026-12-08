@@ -19,13 +19,13 @@ __int64 __fastcall CDrvExtIconBase::_GetIconLocationW(
 {
   WCHAR *v9; // rcx
   int PlainIconLocation; // esi
-  CMountPoint *v11; // rdi
+  CMountPoint *Ptr; // rdi
   int v12; // eax
   void (__fastcall *v13)(CMountPoint *, _QWORD); // rbx
   unsigned int CachedImageIndexW; // eax
   int *v16; // r15
-  UINT *v17; // rdi
-  CMountPoint *v18; // [rsp+70h] [rbp+18h] BYREF
+  unsigned int *v17; // rdi
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+70h] [rbp+18h] BYREF
 
   *a3 = 0;
   if ( (a2 & 0x40) != 0 )
@@ -46,7 +46,7 @@ __int64 __fastcall CDrvExtIconBase::_GetIconLocationW(
   else
   {
     v9 = (WCHAR *)this[3];
-    v18 = 0LL;
+    v18.Ptr = 0LL;
     PlainIconLocation = CMountPoint::GetMountPoint(v9, 1, &v18);
     if ( PlainIconLocation < 0 )
     {
@@ -54,14 +54,14 @@ __int64 __fastcall CDrvExtIconBase::_GetIconLocationW(
     }
     else
     {
-      v11 = v18;
+      Ptr = (CMountPoint *)v18.Ptr;
       *a6 = 4;
-      v12 = (*(__int64 (__fastcall **)(CMountPoint *, unsigned __int16 *, _QWORD))(*(_QWORD *)v11 + 200LL))(v11, a3, a4);
+      v12 = (*(__int64 (__fastcall **)(CMountPoint *, unsigned __int16 *, _QWORD))(*(_QWORD *)Ptr + 200LL))(Ptr, a3, a4);
       *a5 = v12;
-      v13 = *(void (__fastcall **)(CMountPoint *, _QWORD))(*(_QWORD *)v11 + 288LL);
+      v13 = *(void (__fastcall **)(CMountPoint *, _QWORD))(*(_QWORD *)Ptr + 288LL);
       CachedImageIndexW = Shell_GetCachedImageIndexW(a3, v12, 0);
-      v13(v11, CachedImageIndexW);
-      CMountPoint::Release(v11);
+      v13(Ptr, CachedImageIndexW);
+      CMountPoint::Release(Ptr);
     }
   }
   return (unsigned int)PlainIconLocation;

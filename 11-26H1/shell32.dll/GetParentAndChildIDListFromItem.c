@@ -27,11 +27,12 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall GetParentAndChildIDListFromItem(
+__int64 GetParentAndChildIDListFromItem(
         __int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 *),
         __int64 a2,
-        _QWORD *a3,
-        LPITEMIDLIST *a4)
+        _EVENT_DATA_DESCRIPTOR *a3,
+        LPITEMIDLIST *a4,
+        ...)
 {
   __int64 (__fastcall **v7)(_QWORD, GUID *, __int64 *); // rax
   int v8; // edi
@@ -42,7 +43,7 @@ __int64 __fastcall GetParentAndChildIDListFromItem(
   {
     *a4 = 0LL;
   }
-  *a3 = 0LL;
+  a3->Ptr = 0LL;
   v7 = *a1;
   v11 = 0LL;
   v8 = (*v7)(a1, &GUID_b3a4b685_b685_4805_99d9_5dead2873236, &v11);
@@ -56,7 +57,7 @@ __int64 __fastcall GetParentAndChildIDListFromItem(
            a4);
     if ( v8 >= 0 )
     {
-      v8 = (**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))v10)(v10, a2, a3);
+      v8 = (**(__int64 (__fastcall ***)(__int64, __int64, _EVENT_DATA_DESCRIPTOR *))v10)(v10, a2, a3);
       if ( v8 < 0 && a4 )
       {
         ILFree(*a4);

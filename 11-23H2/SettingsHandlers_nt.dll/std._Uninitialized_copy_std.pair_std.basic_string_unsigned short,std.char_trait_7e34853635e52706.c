@@ -11,7 +11,8 @@
 _QWORD *__fastcall std::_Uninitialized_copy<std::pair<std::wstring,std::wstring> *,std::allocator<std::pair<std::wstring,std::wstring>>>(
         __int64 a1,
         __int64 a2,
-        _QWORD *a3)
+        _QWORD *a3,
+        __int64 a4)
 {
   __int64 i; // rdi
 

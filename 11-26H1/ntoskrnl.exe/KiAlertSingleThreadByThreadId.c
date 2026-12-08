@@ -10,7 +10,7 @@
  *     KiRemovePrcbWaitEntry
  */
 
-__int64 __fastcall KiAlertSingleThreadByThreadId(__int64 a1, __int64 a2, struct _KTHREAD *a3)
+__int64 __fastcall KiAlertSingleThreadByThreadId(struct _KPRCB *a1, __int64 a2, struct _KTHREAD *a3)
 {
   unsigned int v4; // edi
   unsigned __int8 v7; // di
@@ -19,7 +19,7 @@ __int64 __fastcall KiAlertSingleThreadByThreadId(__int64 a1, __int64 a2, struct 
   __int64 v10; // rcx
   char v11; // al
   __int64 v12; // rcx
-  __int64 v14; // rax
+  struct _SINGLE_LIST_ENTRY *Next; // rax
   LegacyAutoBoost *v15; // rcx
 
   v4 = 0;
@@ -95,8 +95,8 @@ LABEL_32:
     }
   }
   *(_BYTE *)(a2 + 388) = 7;
-  *(_QWORD *)(a2 + 216) = *(_QWORD *)(a1 + 11656);
-  *(_QWORD *)(a1 + 11656) = a2 + 216;
+  *(_QWORD *)(a2 + 216) = a1->DeferredReadyListHead.Next;
+  a1->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(a2 + 216);
   *(_QWORD *)(a2 + 200) = 257LL;
   *(_QWORD *)(a2 + 976) = 0LL;
   *(_BYTE *)(a2 + 112) |= 0x80u;
@@ -106,12 +106,12 @@ LABEL_20:
   {
     return v7;
   }
-  v14 = *(_QWORD *)(a1 + 11656);
-  if ( !v14 )
+  Next = a1->DeferredReadyListHead.Next;
+  if ( !Next )
   {
     return v7;
   }
-  v15 = (LegacyAutoBoost *)(v14 - 216);
+  v15 = (LegacyAutoBoost *)&Next[-27];
   if ( (KiAbpGlobalState & 1) == 0 )
   {
     LegacyAutoBoost::KiAbPreWakeupThread(v15, a3, a3, 1u);

@@ -53,7 +53,7 @@ LABEL_16:
       v6 = 0LL;
       v5[0] = 7;
       v5[1] = 128;
-      PopReleaseRwLock(&PopPowerAggregatorLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
       PopAcquirePolicyLock();
       PopExecutePowerAction((__int64)v5, 0, (int *)&v3, v1, 1u);
       PopReleasePolicyLock();

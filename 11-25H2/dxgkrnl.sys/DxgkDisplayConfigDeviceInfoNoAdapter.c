@@ -36,7 +36,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfoNoAdapter(__int64 a1, __int64 a2, 
   LONG HighPart; // ecx
   __int64 result; // rax
   unsigned int *p_HighPart; // r12
-  int *v12; // r13
+  struct _LUID *v12; // r13
   __int64 v13; // rax
   const wchar_t *v14; // r9
   struct DXGGLOBAL *v15; // rax
@@ -44,10 +44,10 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfoNoAdapter(__int64 a1, __int64 a2, 
   __int64 v17; // rax
   NTSTATUS v18; // eax
   unsigned int v19; // r15d
-  unsigned int v20; // edx
+  ULONG v20; // edx
   struct _LUID v21; // rcx
   int LightweightDeviceAndContext; // eax
-  unsigned int v23; // edx
+  ULONG v23; // edx
   struct _LUID v24; // rcx
   unsigned int v25; // edx
   int v26; // ecx
@@ -84,7 +84,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfoNoAdapter(__int64 a1, __int64 a2, 
         return (unsigned int)v6;
       }
       p_HighPart = (unsigned int *)&a3[2].HighPart;
-      v12 = (int *)&a3[2];
+      v12 = a3 + 2;
       if ( (HighPart & 1) != 0 )
       {
         LODWORD(v6) = DXGADAPTERSOURCEHASH::FindAdapterAndSourceForHash(v7, *p_HighPart, a3 + 1, (unsigned int *)&a3[2]);
@@ -109,14 +109,14 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfoNoAdapter(__int64 a1, __int64 a2, 
       LODWORD(v6) = DXGADAPTERSOURCEHASH::FindHashForAdapterAndSource(
                       (struct _KTHREAD **)v7,
                       a3 + 1,
-                      *v12,
+                      v12->LowPart,
                       (unsigned int *)&a3[2].HighPart);
       if ( (int)v6 >= 0 )
       {
         return (unsigned int)v6;
       }
-      WdLogSingleEntry3(2LL, a3[1].HighPart, a3[1].LowPart, (unsigned int)*v12);
-      v13 = (unsigned int)*v12;
+      WdLogSingleEntry3(2LL, a3[1].HighPart, a3[1].LowPart, v12->LowPart);
+      v13 = v12->LowPart;
       v14 = L"Failed to find has for adapter <0x%I64x, 0x%I64x>, source:0x%I64x";
       WdLogGlobalForLineNumber = 6937;
 LABEL_12:

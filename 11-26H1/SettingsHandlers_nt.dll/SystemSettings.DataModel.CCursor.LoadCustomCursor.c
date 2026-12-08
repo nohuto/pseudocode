@@ -154,9 +154,9 @@ LABEL_22:
     goto LABEL_28;
   }
   hstringHeader.Reserved.Reserved1 = this;
-  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&hstringHeader);
+  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef(&hstringHeader);
   v27 = this;
-  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((__int64 *)&v27);
+  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((HSTRING_HEADER *)&v27);
   v4 = StartOperationAndThenAgileCallback_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile____Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____lambda_81db17fcd1b8711e7a5cc9d800d1f50c___(
          v26,
          &v27);

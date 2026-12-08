@@ -37,7 +37,7 @@ __int64 __fastcall HalpIommuConfigureInterrupt(__int64 a1, int a2, __int128 *a3)
   LOBYTE(v18[1]) = 12;
   LODWORD(v18[5]) = a2 & 0x3FFFFFFF | v18[5] & 0xC0000000 | 0x40000000;
   *(_OWORD *)&v18[3] = v6;
-  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)a3);
+  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a3);
   v16 = &v17;
   Message = -1073741637;
   LODWORD(v17) = a2 & 0x3FFFFFFF;

@@ -728,7 +728,7 @@ LABEL_142:
         v70 = v69 - 12;
         if ( !v70 )
         {
-          DeviceNumber = NvmeAdapterMiniportPassthroughRequestIoctl(a1, 0LL, a2);
+          DeviceNumber = NvmeAdapterMiniportPassthroughRequestIoctl(a1, 0LL, (PIRP)a2);
           goto LABEL_162;
         }
         v71 = v70 - 432;

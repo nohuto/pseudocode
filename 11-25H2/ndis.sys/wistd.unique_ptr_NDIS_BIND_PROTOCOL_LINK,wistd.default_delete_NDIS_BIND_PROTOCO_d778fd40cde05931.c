@@ -10,17 +10,17 @@
  */
 
 __int64 *__fastcall wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'(
-        __int64 *a1)
+        wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *a1)
 {
-  __int64 v1; // rbx
+  NDIS_BIND_PROTOCOL_LINK *value; // rbx
 
-  v1 = *a1;
-  *a1 = 0LL;
-  if ( v1 )
+  value = a1->__ptr_.__value_;
+  a1->__ptr_.__value_ = 0LL;
+  if ( value )
   {
-    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)(v1 + 80));
-    NDIS_BIND_LINK_BASE::~NDIS_BIND_LINK_BASE((NDIS_BIND_LINK_BASE *)v1);
-    ExFreePoolWithTag((PVOID)v1, 'LtPB');
+    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(&value->BindDriver);
+    NDIS_BIND_LINK_BASE::~NDIS_BIND_LINK_BASE(&value->NDIS_BIND_LINK_BASE);
+    ExFreePoolWithTag(value, 'LtPB');
   }
-  return a1;
+  return (__int64 *)a1;
 }

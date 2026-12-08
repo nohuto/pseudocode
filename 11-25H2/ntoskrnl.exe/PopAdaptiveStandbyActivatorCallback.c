@@ -26,7 +26,7 @@ GUID *__fastcall PopAdaptiveStandbyActivatorCallback(PVOID a1, int a2)
   PVOID *v14; // [rsp+80h] [rbp-9h]
   int v15; // [rsp+88h] [rbp-1h]
   int v16; // [rsp+8Ch] [rbp+3h]
-  unsigned int *v17; // [rsp+90h] [rbp+7h]
+  int *v17; // [rsp+90h] [rbp+7h]
   int v18; // [rsp+98h] [rbp+Fh]
   int v19; // [rsp+9Ch] [rbp+13h]
   PVOID *v20; // [rsp+A0h] [rbp+17h]
@@ -50,7 +50,7 @@ GUID *__fastcall PopAdaptiveStandbyActivatorCallback(PVOID a1, int a2)
     v19 = 0;
     v14 = &v10;
     v10 = a1;
-    v17 = (unsigned int *)&v9;
+    v17 = &v9;
     v15 = 8;
     v9 = a2;
     v18 = 4;
@@ -79,7 +79,7 @@ GUID *__fastcall PopAdaptiveStandbyActivatorCallback(PVOID a1, int a2)
         v22 = 0;
         v9 = v6;
         v14 = (PVOID *)&v9;
-        v17 = &v8;
+        v17 = (int *)&v8;
         v10 = qword_140F07EE0;
         v20 = &v10;
         v15 = 4;

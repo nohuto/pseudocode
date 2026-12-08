@@ -37,7 +37,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
   void **WorkingSetSwapSupport; // rax
   __int64 v16; // r8
   struct _KLOCK_ENTRIES *v17; // r9
-  __int64 v18; // r15
+  struct _KTHREAD *v18; // r15
   void **v19; // rbx
   unsigned __int64 *v20; // r12
   struct _LIST_ENTRY *Address; // rax
@@ -76,7 +76,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
   EtwTraceWorkingSetSwap(Process, 2, (__int64)&v34);
   MiValidateMemoryRangeEntries(a2, a3, &v26);
   memset_0(v30, 0, 0x98uLL);
-  MiLockWsSwapExclusive((__int64)CurrentThread, v9);
+  MiLockWsSwapExclusive(CurrentThread, v9);
   v11 = BestOutswapPagefile;
   v12 = v26;
   for ( i = v25; ; v11 = i )
@@ -94,11 +94,11 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
         continue;
       }
     }
-    v18 = (__int64)v27;
+    v18 = v27;
     goto LABEL_19;
   }
   WorkingSetSwapSupport = (void **)MiAllocateWorkingSetSwapSupport(v12);
-  v18 = (__int64)v27;
+  v18 = v27;
   v19 = WorkingSetSwapSupport;
   if ( WorkingSetSwapSupport )
   {
@@ -106,7 +106,7 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
     v30[3] = v9;
     v30[2] = (char *)Process + 1024;
     LOCK_ADDRESS_SPACE_SHARED((__int64)v27, (__int64)Process, v16, v17);
-    LOCK_PAGE_TABLE_COMMITMENT(v18, (__int64)Process);
+    LOCK_PAGE_TABLE_COMMITMENT((__int64)v18, (__int64)Process);
     v20 = &a2[2 * a3];
     if ( a2 < v20 )
     {
@@ -135,8 +135,8 @@ __int64 __fastcall MmOutSwapVirtualAddresses(PEPROCESS Process, unsigned __int64
       while ( a2 < v20 );
       v12 = v26;
     }
-    UNLOCK_PAGE_TABLE_COMMITMENT(v18, (__int64)Process);
-    UNLOCK_ADDRESS_SPACE_SHARED(v18, (__int64)Process);
+    UNLOCK_PAGE_TABLE_COMMITMENT((__int64)v18, (__int64)Process);
+    UNLOCK_ADDRESS_SPACE_SHARED((__int64)v18, (__int64)Process);
     if ( (unsigned __int64)v19[2] < v12 )
     {
       v23 = MiReAllocateWorkingSetSwapSupport((__int64)v19);

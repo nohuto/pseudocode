@@ -31,7 +31,7 @@ __int64 __fastcall DevicesUI::_PlayToPopulateUI(DevicesUI *this)
   {
     DirectUI::Element::SetContentString(*((_QWORD *)this + 64), (__int64)Buffer);
   }
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x2597u, Buffer, 255) - 1) <= 0xFE )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x2597u, Buffer, 255) - 1) <= 0xFE )
   {
     DirectUI::Element::SetContentString(*((_QWORD *)this + 65), (__int64)Buffer);
   }

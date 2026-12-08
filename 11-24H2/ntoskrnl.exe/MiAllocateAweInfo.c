@@ -69,7 +69,7 @@ __int64 __fastcall MiAllocateAweInfo(__int64 a1, int a2, char a3, KPROCESSOR_MOD
   *(_QWORD *)(v11 + 40) = a1;
   if ( (a3 & 8) != 0 )
   {
-    if ( (*(_DWORD *)(MiGetAweInfoPartition(v11) + 4) & 0x20) == 0 )
+    if ( (*(_DWORD *)(MiGetAweInfoPartition((_KPROCESS *)v11) + 4) & 0x20) == 0 )
     {
       AweInfoBitMap = -1073741637;
 LABEL_22:

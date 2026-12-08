@@ -10,9 +10,9 @@
  *     DisplayNameOfW
  */
 
-__int64 __fastcall lambda_16e14cde9ce178792d24a99f06158995_::operator()(_QWORD *a1)
+__int64 __fastcall lambda_16e14cde9ce178792d24a99f06158995_::operator()(_EVENT_DATA_DESCRIPTOR *a1)
 {
-  __int64 v1; // rax
+  ULONGLONG Ptr; // rax
   HRESULT v3; // eax
   unsigned int v4; // ebx
   __int64 v5; // rdx
@@ -23,12 +23,12 @@ __int64 __fastcall lambda_16e14cde9ce178792d24a99f06158995_::operator()(_QWORD *
   WCHAR v11[264]; // [rsp+50h] [rbp-228h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+278h] [rbp+0h]
 
-  v1 = *a1;
+  Ptr = a1->Ptr;
   ppv[0] = 0LL;
   ppidlLast = 0LL;
   v3 = SHBindToFolderIDListParent(
          0LL,
-         *(LPCITEMIDLIST *)(*(_QWORD *)v1 + 224LL),
+         *(LPCITEMIDLIST *)(*(_QWORD *)Ptr + 224LL),
          &GUID_000214e6_0000_0000_c000_000000000046,
          ppv,
          &ppidlLast);
@@ -39,8 +39,8 @@ __int64 __fastcall lambda_16e14cde9ce178792d24a99f06158995_::operator()(_QWORD *
     v4 = v3;
     if ( v3 >= 0 )
     {
-      v6 = (char *)(a1[1] + 297LL);
-      v8 = *(_DWORD *)(*(_QWORD *)*a1 + 216LL);
+      v6 = (char *)(*(_QWORD *)&a1->Size + 297LL);
+      v8 = *(_DWORD *)(*(_QWORD *)a1->Ptr + 216LL);
       ControlPanelNavigationTelemetry::CategoryPageNavigation<enum CPLINKTYPE,unsigned short (&)[260],bool &>(
         &v8,
         (__int64)v11,

@@ -106,7 +106,7 @@ LABEL_23:
     }
     CanCastTo = 0;
 LABEL_21:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     goto LABEL_23;
   }
   catch ( ... )

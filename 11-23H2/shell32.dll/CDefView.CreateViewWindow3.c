@@ -63,7 +63,7 @@ __int64 __fastcall CDefView::CreateViewWindow3(
   __int64 v32; // rcx
   const struct _GUID *v33; // rcx
   HWND v35; // rcx
-  int v36; // ecx
+  _BOOL8 v36; // rcx
   _QWORD *v37; // r8
   unsigned int v38; // eax
   void (__fastcall *v39)(__int64, _QWORD, __int64); // r9
@@ -272,7 +272,7 @@ __int64 __fastcall CDefView::CreateViewWindow3(
             }
             else
             {
-              v36 = 0;
+              LODWORD(v36) = 0;
             }
             *((_DWORD *)this + 216) &= ~0x200u;
             *((_DWORD *)this + 216) |= v36 << 9;

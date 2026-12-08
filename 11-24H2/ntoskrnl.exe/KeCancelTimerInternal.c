@@ -7,27 +7,27 @@
  *     KiDecodeTolerableDelayValue
  */
 
-char __fastcall KeCancelTimerInternal(__int64 a1, _QWORD *a2, _DWORD *a3, unsigned int *a4)
+char __fastcall KeCancelTimerInternal(PKTIMER a1, _QWORD *a2, _DWORD *a3, _KTIMER *a4)
 {
   char v8; // r11
-  unsigned __int8 v10; // cl
+  UCHAR Signalling; // cl
 
-  v8 = KiCancelTimer(a1, 0);
+  v8 = KiCancelTimer((__int64)a1, 0);
   if ( v8 )
   {
-    v10 = *(_BYTE *)(a1 + 1);
-    *a2 = *(_QWORD *)(a1 + 24);
+    Signalling = a1->Header.Signalling;
+    *a2 = a1->DueTime.QuadPart;
     *a3 = 2;
-    if ( (v10 & 1) != 0 )
+    if ( (Signalling & 1) != 0 )
     {
       *a3 = 1;
     }
-    else if ( (v10 & 2) != 0 )
+    else if ( (Signalling & 2) != 0 )
     {
       *a3 = 3;
     }
-    *a4 = (unsigned int)KiDecodeTolerableDelayValue(v10 >> 2) / 0x2710;
+    a4->Header.LockNV = (unsigned int)KiDecodeTolerableDelayValue(Signalling >> 2) / 0x2710;
   }
-  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+  _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
   return v8;
 }

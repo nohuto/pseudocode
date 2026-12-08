@@ -50,7 +50,7 @@ NTSTATUS __stdcall FsRtlOplockBreakToNoneEx(
       }
       v9 = FsRtlpOplockBreakToNone(
              (__int64)v8,
-             (__int64)Irp->Tail.Overlay.CurrentStackLocation,
+             Irp->Tail.Overlay.CurrentStackLocation,
              (__int64)Irp,
              v10,
              v14,

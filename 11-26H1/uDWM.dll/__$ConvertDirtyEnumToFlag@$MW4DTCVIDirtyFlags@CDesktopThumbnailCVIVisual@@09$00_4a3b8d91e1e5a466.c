@@ -61,8 +61,8 @@
  */
 
 _DWORD *__fastcall ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(
-        _DWORD *a1)
+        struct tagPOINT *a1)
 {
-  *a1 = 1024;
+  a1->x = 1024;
   return a1;
 }

@@ -49,7 +49,7 @@ __int64 __fastcall CCpuClippingData::CpuClipRealization::Update(
   float v35; // xmm1_4
   float v36; // xmm9_4
   float v37; // xmm7_4
-  float v38; // xmm6_4
+  float width; // xmm6_4
   float v39; // xmm0_4
   int v40; // xmm0_4
   int v41; // xmm1_4
@@ -58,21 +58,28 @@ __int64 __fastcall CCpuClippingData::CpuClipRealization::Update(
   __int64 v44; // rbx
   __int64 v45; // [rsp+28h] [rbp-E0h] BYREF
   __int64 v46; // [rsp+30h] [rbp-D8h] BYREF
-  float v47; // [rsp+38h] [rbp-D0h] BYREF
-  _DWORD v48[11]; // [rsp+3Ch] [rbp-CCh] BYREF
-  _QWORD v49[3]; // [rsp+68h] [rbp-A0h] BYREF
+  struct D2D_SIZE_F v47; // [rsp+38h] [rbp-D0h] BYREF
+  int v48; // [rsp+40h] [rbp-C8h]
+  int v49; // [rsp+44h] [rbp-C4h]
+  float v50; // [rsp+48h] [rbp-C0h]
+  float v51; // [rsp+4Ch] [rbp-BCh]
+  int v52; // [rsp+50h] [rbp-B8h]
+  int v53; // [rsp+54h] [rbp-B4h]
+  int v54; // [rsp+58h] [rbp-B0h]
+  int v55; // [rsp+5Ch] [rbp-ACh]
+  _QWORD v56[3]; // [rsp+68h] [rbp-A0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+160h] [rbp+58h]
 
   v7 = *(_QWORD *)a3;
-  v49[0] = a2;
+  v56[0] = a2;
   v11 = (*(__int64 (__fastcall **)(const struct CShape *))(v7 + 56))(a3);
   v13 = _mm_load_si128((const __m128i *)&_xmm).m128i_u32[0];
   if ( !v11 )
   {
     v20 = *(_QWORD *)a3;
     v14 = CCommonRegistryData::m_flCpuClipFlatteningTolerance;
-    *(_OWORD *)&v49[1] = 0LL;
-    v21 = (*(__int64 (__fastcall **)(const struct CShape *, _QWORD *, _QWORD))(v20 + 48))(a3, &v49[1], 0LL);
+    *(_OWORD *)&v56[1] = 0LL;
+    v21 = (*(__int64 (__fastcall **)(const struct CShape *, _QWORD *, _QWORD))(v20 + 48))(a3, &v56[1], 0LL);
     v22 = v21;
     if ( v21 < 0 )
     {
@@ -84,7 +91,7 @@ __int64 __fastcall CCpuClippingData::CpuClipRealization::Update(
       return v22;
     }
     v23 = *((_BYTE *)a4 + 65);
-    v47 = 0.0;
+    v47.width = 0.0;
     LODWORD(v46) = 0;
     if ( (char)(4 * (v23 & 0xF0)) > 0 )
     {
@@ -121,32 +128,32 @@ LABEL_58:
     v37 = *((float *)a4 + 5);
     if ( v24 )
     {
-      v38 = sqrtf_0((float)(*((float *)a4 + 1) * *((float *)a4 + 1)) + (float)(v35 * v35));
+      width = sqrtf_0((float)(*((float *)a4 + 1) * *((float *)a4 + 1)) + (float)(v35 * v35));
       v39 = sqrtf_0((float)(v37 * v37) + (float)(v36 * v36));
     }
     else
     {
-      v48[1] = *((_DWORD *)a4 + 1);
-      v48[2] = *((_DWORD *)a4 + 3);
+      v48 = *((_DWORD *)a4 + 1);
+      v49 = *((_DWORD *)a4 + 3);
       v40 = *((_DWORD *)a4 + 7);
-      *(float *)v48 = v35;
+      v47.height = v35;
       v41 = *((_DWORD *)a4 + 12);
-      v48[5] = v40;
+      v52 = v40;
       v42 = *((_DWORD *)a4 + 13);
-      v48[6] = v41;
+      v53 = v41;
       v43 = *((_DWORD *)a4 + 15);
-      v48[7] = v42;
-      *(float *)&v48[3] = v36;
-      *(float *)&v48[4] = v37;
-      v48[8] = v43;
-      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v48, &v47, (float *)&v46, (float *)&v49[1]) )
+      v54 = v42;
+      v50 = v36;
+      v51 = v37;
+      v55 = v43;
+      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v47.height, &v47, (float *)&v46, (float *)&v56[1]) )
       {
         goto LABEL_61;
       }
-      v38 = v47;
+      width = v47.width;
       v39 = *(float *)&v46;
     }
-    v14 = v14 / fminf(1000.0, fmaxf(v38, v39));
+    v14 = v14 / fminf(1000.0, fmaxf(width, v39));
 LABEL_61:
     if ( !*a7 && *((_QWORD *)this + 1) && (float)(*((float *)this + 28) - v14) <= 0.000081380211 )
     {
@@ -291,8 +298,8 @@ LABEL_13:
     }
     else
     {
-      (*(void (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(v49[0] + 240LL) + 216LL))(
-        *(_QWORD *)(v49[0] + 240LL),
+      (*(void (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(v56[0] + 240LL) + 216LL))(
+        *(_QWORD *)(v56[0] + 240LL),
         &v45);
     }
   }

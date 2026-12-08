@@ -18,7 +18,7 @@ _QWORD *__fastcall wistd::__function::__func__lambda_1122fa1413f5556f320677f2e06
   v3 = a2 + 1;
   *a2 = &off_1807B6CF0;
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-    a2 + 1,
+    (HSTRING_HEADER *)(a2 + 1),
     (__int64 *)(a1 + 8));
   return wil::com_ptr_t<CreationThreadDispatcher,wil::err_exception_policy>::com_ptr_t<CreationThreadDispatcher,wil::err_exception_policy>(
            v3 + 1,

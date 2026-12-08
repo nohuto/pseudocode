@@ -9,40 +9,40 @@
  *     tcpxsum
  */
 
-unsigned __int16 __fastcall Ipv4pFillPacketChecksum(__int64 a1)
+unsigned __int16 __fastcall Ipv4pFillPacketChecksum(_NET_BUFFER *a1)
 {
-  __int64 v2; // rcx
-  char *v3; // rax
+  MDL *CurrentMdl; // rcx
+  char *MappedSystemVa; // rax
   char *v4; // rbx
   unsigned int v5; // esi
-  __int64 v6; // rcx
+  MDL *v6; // rcx
   char *v7; // rax
   unsigned __int16 result; // ax
   unsigned __int16 v9; // cx
 
-  v2 = *(_QWORD *)(a1 + 8);
-  if ( (*(_BYTE *)(v2 + 10) & 5) != 0 )
+  CurrentMdl = a1->CurrentMdl;
+  if ( (CurrentMdl->MdlFlags & 5) != 0 )
   {
-    v3 = *(char **)(v2 + 24);
+    MappedSystemVa = (char *)CurrentMdl->MappedSystemVa;
   }
   else
   {
-    v3 = (char *)MmMapLockedPagesSpecifyCache((PMDL)v2, 0, MmCached, 0LL, 0, 0x40000000u);
+    MappedSystemVa = (char *)MmMapLockedPagesSpecifyCache(CurrentMdl, 0, MmCached, 0LL, 0, 0x40000000u);
   }
-  v4 = &v3[*(unsigned int *)(a1 + 16)];
+  v4 = &MappedSystemVa[a1->CurrentMdlOffset];
   v5 = (unsigned __int8)(4 * (*v4 & 0xF));
   if ( v5 > 0x14 )
   {
-    v6 = *(_QWORD *)(a1 + 8);
-    if ( (*(_BYTE *)(v6 + 10) & 5) != 0 )
+    v6 = a1->CurrentMdl;
+    if ( (v6->MdlFlags & 5) != 0 )
     {
-      v7 = *(char **)(v6 + 24);
+      v7 = (char *)v6->MappedSystemVa;
     }
     else
     {
-      v7 = (char *)MmMapLockedPagesSpecifyCache((PMDL)v6, 0, MmCached, 0LL, 0, 0x40000000u);
+      v7 = (char *)MmMapLockedPagesSpecifyCache(v6, 0, MmCached, 0LL, 0, 0x40000000u);
     }
-    v4 = &v7[*(unsigned int *)(a1 + 16)];
+    v4 = &v7[a1->CurrentMdlOffset];
   }
   *((_WORD *)v4 + 5) = 0;
   result = tcpxsum(0, v4, v5);

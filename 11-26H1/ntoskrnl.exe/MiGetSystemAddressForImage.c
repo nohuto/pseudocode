@@ -35,7 +35,7 @@ struct _LIST_ENTRY *__fastcall MiGetSystemAddressForImage(__int64 a1, int a2)
   int v10; // r14d
   __int64 v11; // rax
   _DWORD *v13; // rdi
-  PIMAGE_NT_HEADERS v14; // rax
+  _IMAGE_NT_HEADERS64 *v14; // rax
   int v15; // r13d
   unsigned __int64 v16; // rax
   __int64 PteAddress; // r14
@@ -88,7 +88,7 @@ struct _LIST_ENTRY *__fastcall MiGetSystemAddressForImage(__int64 a1, int a2)
       v14 = RtlImageNtHeader(BaseOfImage[0]);
       v19 = v13[15];
       v15 = v19;
-      MiCaptureImageOptionalHeader((__int64)v24, (__int64)v14);
+      MiCaptureImageOptionalHeader((__int64)v24, v14);
       MiRemoveFromSystemSpace((ULONG_PTR)v13);
       if ( (int)MiRelocateImage(*(__int64 ***)v4, v24, v15, v10, -1LL, v10) < 0 )
       {

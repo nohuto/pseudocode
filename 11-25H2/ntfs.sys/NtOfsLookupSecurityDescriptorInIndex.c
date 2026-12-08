@@ -83,24 +83,7 @@ void __fastcall NtOfsLookupSecurityDescriptorInIndex(_LIST_ENTRY *a1, _DWORD *a2
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x1F16A0u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, LODWORD(a1[6].Flink[6].Blink[11].Blink) + 8, 0, 2037408LL);
-LABEL_23:
-      NtfsAttachCorruption_BadOrOrphanFRS(
-        (__int64)a1,
-        2,
-        0x119001F16D1LL,
-        v11,
-        &a1[6].Flink[6].Blink[11].Blink->Blink,
-        0LL,
-        0);
-      NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x119001F16D1LL);
-      if ( NtfsStatusDebugFlags )
-      {
-        NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x1F16D1u);
-      }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, LODWORD(a1[6].Flink[6].Blink[11].Blink) + 8, 0, 2037457LL);
-      __debugbreak();
-      JUMPOUT(0x1401DA771LL);
+      NtfsRaiseStatusInternal(a1, 0xC0000032, (__int64 *)&a1[6].Flink[6].Blink[11].Blink->Blink, 0LL, 2037408LL);
     }
     v7 = v20;
     v22 = v20;
@@ -117,7 +100,20 @@ LABEL_23:
          || v15[4] != v7[2].LowPart
          || *((_QWORD *)v15 + 1) != v7[1].QuadPart) )
       {
-        goto LABEL_23;
+        NtfsAttachCorruption_BadOrOrphanFRS(
+          (__int64)a1,
+          2,
+          0x119001F16D1LL,
+          v11,
+          &a1[6].Flink[6].Blink[11].Blink->Blink,
+          0LL,
+          0);
+        NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x119001F16D1LL);
+        if ( NtfsStatusDebugFlags )
+        {
+          NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x1F16D1u);
+        }
+        NtfsRaiseStatusInternal(a1, 0xC0000032, (__int64 *)&a1[6].Flink[6].Blink[11].Blink->Blink, 0LL, 2037457LL);
       }
       if ( !memcmp(a2 + 7, v15 + 5, (unsigned int)a2[6] - 20LL) )
       {

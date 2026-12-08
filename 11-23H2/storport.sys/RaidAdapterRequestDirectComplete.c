@@ -16,16 +16,16 @@ void __fastcall RaidAdapterRequestDirectComplete(__int64 a1, __int64 a2)
   __int64 v6; // rcx
   __int64 v7; // rax
   bool v8; // zf
-  ULONG_PTR BugCheckParameter2[2]; // [rsp+30h] [rbp-18h] BYREF
+  UNICODE_STRING BugCheckParameter2; // [rsp+30h] [rbp-18h] BYREF
 
   CurrentIrql = KeGetCurrentIrql();
   BugCheckParameter4 = CurrentIrql;
   if ( CurrentIrql > 2u )
   {
     v6 = *(_QWORD *)(a1 + 16);
-    *(_OWORD *)BugCheckParameter2 = 0LL;
-    RaidDriverGetName(v6, (__int64)BugCheckParameter2);
-    KeBugCheckEx(0xF0u, 5uLL, BugCheckParameter2[1], *(_QWORD *)(a2 + 168), BugCheckParameter4);
+    BugCheckParameter2 = 0LL;
+    RaidDriverGetName(v6, &BugCheckParameter2);
+    KeBugCheckEx(0xF0u, 5uLL, (ULONG_PTR)BugCheckParameter2.Buffer, *(_QWORD *)(a2 + 168), BugCheckParameter4);
   }
   if ( (*(_BYTE *)(a1 + 584) & 2) != 0 )
   {

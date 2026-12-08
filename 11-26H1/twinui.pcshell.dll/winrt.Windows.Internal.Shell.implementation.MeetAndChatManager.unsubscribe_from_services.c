@@ -15,24 +15,24 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
         struct IServiceProvider *a2)
 {
   RTL_SRWLOCK *v3; // rdi
-  char *v4; // rsi
-  HWND v5; // rcx
+  RTL_SRWLOCK **v4; // rsi
+  HWND Ptr; // rcx
   std::_Ref_count_base *v6; // rcx
 
   v3 = (RTL_SRWLOCK *)((char *)this + 96);
   AcquireSRWLockExclusive((PSRWLOCK)this + 12);
-  v4 = (char *)this + 88;
+  v4 = (RTL_SRWLOCK **)((char *)this + 88);
   if ( *((_QWORD *)this + 33) )
   {
     winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-      *(_QWORD *)v4 + 32LL,
+      *v4 + 4,
       *((PVOID *)this + 33));
     *((_QWORD *)this + 33) = 0LL;
   }
-  v5 = *(HWND *)(*(_QWORD *)v4 + 24LL);
-  if ( v5 )
+  Ptr = (HWND)(*v4)[3].Ptr;
+  if ( Ptr )
   {
-    SendMessageW(v5, 0x401u, 0LL, 0LL);
+    SendMessageW(Ptr, 0x401u, 0LL, 0LL);
   }
   if ( *((_DWORD *)this + 38) )
   {

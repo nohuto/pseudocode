@@ -31,8 +31,8 @@ PSLIST_ENTRY __fastcall MiGetInPageSupportBlock(char a1, volatile signed __int64
   char v12; // cl
   __int64 *v13; // rax
   ULONG_PTR v15; // rdx
-  PVOID Pool; // rax
-  PVOID v17; // rbx
+  _SLIST_ENTRY *Pool; // rax
+  _SLIST_ENTRY *v17; // rbx
 
   v3 = a1 & 1;
   v5 = 16LL * !(a1 & 1);
@@ -102,11 +102,11 @@ LABEL_8:
   {
     v15 = 448LL;
   }
-  Pool = MiAllocatePool(0x40uLL, v15, 1850305869);
+  Pool = (_SLIST_ENTRY *)MiAllocatePool(0x40uLL, v15, 1850305869);
   v17 = Pool;
   if ( Pool )
   {
     MiInitializeInPageSupport((__int64)Pool, a1, a2);
   }
-  return (PSLIST_ENTRY)v17;
+  return v17;
 }

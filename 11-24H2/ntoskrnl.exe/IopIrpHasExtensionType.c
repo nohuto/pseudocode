@@ -15,13 +15,13 @@
  *     <none>
  */
 
-bool __fastcall IopIrpHasExtensionType(__int64 a1, unsigned int a2)
+bool __fastcall IopIrpHasExtensionType(PIRP a1, unsigned int a2)
 {
   __int64 v2; // rax
   int v3; // ecx
 
-  v2 = *(_QWORD *)(a1 + 200);
-  if ( *(char *)(a1 + 71) < 0 )
+  v2 = *((_QWORD *)&a1->Tail.CompletionKey + 10);
+  if ( (a1->AllocationFlags & 0x80u) != 0 )
   {
     return a2 == 2;
   }

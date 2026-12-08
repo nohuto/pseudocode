@@ -8,25 +8,25 @@
  *     KeReleaseQueuedSpinLock
  */
 
-char __fastcall IopReferenceVerifyVpb(__int64 a1, ULONG_PTR *a2, _QWORD *a3)
+char __fastcall IopReferenceVerifyVpb(PDEVICE_OBJECT a1, ULONG_PTR *a2, _QWORD *a3)
 {
   char v4; // di
   KIRQL v7; // al
-  ULONG_PTR v8; // rcx
+  PVPB Vpb; // rcx
   KIRQL v9; // bp
 
   v4 = 0;
   v7 = KeAcquireQueuedSpinLock(9uLL);
-  v8 = *(_QWORD *)(a1 + 56);
+  Vpb = a1->Vpb;
   v9 = v7;
   *a2 = 0LL;
   *a3 = 0LL;
-  if ( v8 && (*(_BYTE *)(v8 + 4) & 1) != 0 )
+  if ( Vpb && (Vpb->Flags & 1) != 0 )
   {
-    *a3 = *(_QWORD *)(v8 + 8);
+    *a3 = Vpb->DeviceObject;
     v4 = 1;
-    *a2 = v8;
-    IopIncrementVpbRefCount(v8, 0);
+    *a2 = (ULONG_PTR)Vpb;
+    IopIncrementVpbRefCount((ULONG_PTR)Vpb, 0);
   }
   KeReleaseQueuedSpinLock(9uLL, v9);
   return v4;

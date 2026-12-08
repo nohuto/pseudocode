@@ -36,7 +36,7 @@ __int64 __fastcall HvpRemapAndEnlistHiveBins(ULONG_PTR a1, int a2, __int64 a3)
   __int64 v10; // rcx
   _DWORD *BinAddress; // rax
   int v12; // r10d
-  __int64 v13; // r11
+  ULONG_PTR v13; // r11
   _DWORD *v14; // r14
   __int64 v15; // rcx
   int v16; // r8d

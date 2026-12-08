@@ -56,7 +56,7 @@ _QWORD *__fastcall anonymous_namespace_::GetPromptText(_QWORD *a1, _QWORD *a2)
     }
     v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
            (__int64)&v24,
-           &_ImageBase,
+           (HMODULE)&_ImageBase,
            0x38A8u,
            v6);
     if ( v7 < 0 )
@@ -84,7 +84,7 @@ _QWORD *__fastcall anonymous_namespace_::GetPromptText(_QWORD *a1, _QWORD *a2)
     }
     v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)&v22,
-            &_ImageBase,
+            (HMODULE)&_ImageBase,
             0x38B0u,
             v10,
             v9);
@@ -109,7 +109,7 @@ _QWORD *__fastcall anonymous_namespace_::GetPromptText(_QWORD *a1, _QWORD *a2)
     }
     v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)&v24,
-            &_ImageBase,
+            (HMODULE)&_ImageBase,
             0x38AAu,
             v12);
     if ( v13 < 0 )
@@ -130,7 +130,7 @@ _QWORD *__fastcall anonymous_namespace_::GetPromptText(_QWORD *a1, _QWORD *a2)
     }
     v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)&v22,
-            &_ImageBase,
+            (HMODULE)&_ImageBase,
             0x38B1u,
             v14);
     if ( v15 < 0 )

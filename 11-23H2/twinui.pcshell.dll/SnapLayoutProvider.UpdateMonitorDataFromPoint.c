@@ -127,7 +127,7 @@ char __fastcall SnapLayoutProvider::UpdateMonitorDataFromPoint(
   }
   if ( a3 )
   {
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 4);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 4);
     Instance = CSnappedWindow::s_CreateInstance(*v8, a3, v20, (void **)this + 4);
     if ( Instance < 0 )
     {
@@ -136,7 +136,7 @@ char __fastcall SnapLayoutProvider::UpdateMonitorDataFromPoint(
         533LL,
         (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snaplayoutprovider.cpp",
         (const char *)(unsigned int)Instance);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 4);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 4);
     }
   }
   *((_BYTE *)this + 128) = *((_DWORD *)this + 17) - *((_DWORD *)this + 15) > *((_DWORD *)this + 16)

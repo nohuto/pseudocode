@@ -46,7 +46,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TouchpadVolumeGest
     *(_BYTE *)(v3 + 64) = 0;
     v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ITouchpadVolumeGestureHandler,ITouchpadGesture>>(
            v3,
-           (__int64)&GUID_2efbb7b2_92ab_4d26_9e07_39c400ca8603,
+           &GUID_2efbb7b2_92ab_4d26_9e07_39c400ca8603,
            a1);
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUIAnimationVariableCurveChangeHandler2,IUIAnimationVariableOffset>::Release(
       v3,

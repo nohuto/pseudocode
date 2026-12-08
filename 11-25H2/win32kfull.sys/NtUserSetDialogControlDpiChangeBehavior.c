@@ -17,10 +17,9 @@ __int64 __fastcall NtUserSetDialogControlDpiChangeBehavior(__int64 a1, char a2, 
   __int64 v9; // rcx
   __int64 v10; // rdi
   __int64 v11; // rbp
-  __int64 v12; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v14; // rdx
-  __int64 v15; // r8
+  __int64 v13; // rdx
+  __int64 v14; // r8
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v6 = EnterCrit(0LL, 0LL);
@@ -30,14 +29,14 @@ __int64 __fastcall NtUserSetDialogControlDpiChangeBehavior(__int64 a1, char a2, 
   if ( v7 )
   {
     Win32HM_LockIntoThread<0>(v6, v7, BugCheckParameter3);
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v12);
-    v15 = CurrentProcessWin32Process;
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
+    v14 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {
-      v14 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-      v15 = v14 & CurrentProcessWin32Process;
+      v13 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+      v14 = v13 & CurrentProcessWin32Process;
     }
-    if ( *(_QWORD *)(*(_QWORD *)(v11 + 16) + 464LL) == v15 )
+    if ( *(_QWORD *)(*(_QWORD *)(v11 + 16) + 464LL) == v14 )
     {
       v10 = 1LL;
       *(_WORD *)(*(_QWORD *)(v11 + 40) + 304LL) = a3 & a2 & 3 | *(_WORD *)(*(_QWORD *)(v11 + 40) + 304LL) & ~(a2 & 3);
@@ -46,7 +45,7 @@ __int64 __fastcall NtUserSetDialogControlDpiChangeBehavior(__int64 a1, char a2, 
     {
       UserSetLastError(5);
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
   }
   UserSessionSwitchLeaveCrit(v9, v8);
   return v10;

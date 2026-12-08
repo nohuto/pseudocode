@@ -23,7 +23,7 @@ __int64 __fastcall EfspGetSetEfsInfo(unsigned __int16 *Src, size_t Size, int a3,
   _DWORD *v17; // rax
   _DWORD *v18; // rcx
   _DWORD *v19; // rcx
-  __int64 v20; // r14
+  _DWORD *v20; // r14
   _DWORD *v21; // rcx
   __int64 v23; // [rsp+40h] [rbp-10h] BYREF
   __int64 v24; // [rsp+48h] [rbp-8h] BYREF
@@ -205,7 +205,7 @@ LABEL_8:
     v13 = 5347;
     goto LABEL_68;
   }
-  v20 = (__int64)a5;
+  v20 = a5;
   if ( a4 || (*a5 & 1) != 0 )
   {
     SetEfsStreamTransitionMetadata = EfspLocateStreamTransitionMetadata(
@@ -222,13 +222,13 @@ LABEL_8:
     v11 = v25;
     v12 = v24;
   }
-  SetEfsStreamTransitionMetadata = EfspGetSetEfsStreamTransitionMetadata(Src, v9, v7, v12, v11, a4, v20);
+  SetEfsStreamTransitionMetadata = EfspGetSetEfsStreamTransitionMetadata(Src, v9, v7, v12, v11, a4, (__int64)v20);
   if ( (SetEfsStreamTransitionMetadata & 0x80000000) == 0 )
   {
-    v21 = *(_DWORD **)(v20 + 32);
+    v21 = (_DWORD *)*((_QWORD *)v20 + 4);
     if ( v21 )
     {
-      *v21 = *(_DWORD *)(v20 + 40);
+      *v21 = v20[10];
     }
   }
   return SetEfsStreamTransitionMetadata;

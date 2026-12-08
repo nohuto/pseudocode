@@ -73,7 +73,7 @@ signed __int32 __fastcall ExpFreeHandleTableEntry(unsigned int *a1, __int64 a2, 
   --*(_DWORD *)(v7 + 24);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v7);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v7);
   }
   return KeAbPostRelease(v7);
 }

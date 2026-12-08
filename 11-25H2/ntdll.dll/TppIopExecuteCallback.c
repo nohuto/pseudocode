@@ -52,7 +52,7 @@ void __fastcall TppIopExecuteCallback(PTP_WORK Work, __int64 a2, __int64 a3, __i
   __int64 v33; // rdx
   __int64 v34; // rcx
   __int64 v35; // rax
-  LOGICAL (__fastcall *v36)(__int64); // rax
+  void (__fastcall *v36)(__int64); // rax
   PVOID Cookie; // [rsp+40h] [rbp-F8h] BYREF
   NTSTATUS v39; // [rsp+48h] [rbp-F0h]
   _DWORD Fields[2]; // [rsp+50h] [rbp-E8h] BYREF
@@ -118,7 +118,7 @@ LABEL_6:
   }
   if ( v9 )
   {
-    TppCleanupGroupMemberCallbackProlog((__int64)Work, v7);
+    TppCleanupGroupMemberCallbackProlog((__int64)Work, (PTP_WAIT)v7);
     SharedData = NtCurrentPeb()->SharedData;
     if ( SharedData && *SharedData )
     {
@@ -225,17 +225,17 @@ LABEL_6:
   }
   else if ( _InterlockedExchangeAdd((volatile signed __int32 *)v7, 0xFFFFFFFF) == 1 )
   {
-    v36 = **(LOGICAL (__fastcall ***)(__int64))(v7 + 8);
+    v36 = **(void (__fastcall ***)(__int64))(v7 + 8);
     if ( (char *)v36 == (char *)TppSimplepFree )
     {
       TppCleanupGroupMemberDestroy((_QWORD *)v7);
       RtlFreeHeap(NtCurrentPeb()->ProcessHeap, TppHeapTag + 0x200000, (PVOID)v7);
     }
-    else if ( v36 == TppFreeWait )
+    else if ( (char *)v36 == (char *)TppFreeWait )
     {
       TppFreeWait(v7);
     }
-    else if ( v36 == TppAlpcpFree )
+    else if ( (char *)v36 == (char *)TppAlpcpFree )
     {
       TppAlpcpFree(v7);
     }

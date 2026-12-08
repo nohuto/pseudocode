@@ -142,7 +142,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::Dispatch(CReadingPaneHostUpda
                       SafeRelease<CRichPreviewThreadData>((CRichPreviewThreadData **)this + 22);
                     }
                   }
-                  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)value);
+                  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)value);
                 }
               }
               else
@@ -168,7 +168,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::Dispatch(CReadingPaneHostUpda
                 wil::com_ptr_t<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>,wil::err_returncode_policy>::reset(v16);
               }
               v17 = tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::ensure_data(v16);
-              tip2::details::shared_data<1,0,0>::start((__int64)(*v17 + 2), value);
+              tip2::details::shared_data<1,0,0>::start((__int64)(*v17 + 2), (_EVENT_DATA_DESCRIPTOR *)value);
               v21 = 0LL;
               if ( (***(int (__fastcall ****)(_QWORD, GUID *, __int64 *))(*((_QWORD *)this + 16) + 336LL))(
                      *(_QWORD *)(*((_QWORD *)this + 16) + 336LL),
@@ -198,7 +198,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::Dispatch(CReadingPaneHostUpda
                   IUnknown_Set(v19 + 45, (IUnknown *)ppv);
                 }
               }
-              wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v21);
+              wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&v21);
             }
           }
           else if ( v10 )

@@ -139,5 +139,5 @@ LABEL_12:
     }
   }
   MiReleaseSpinLockExclusive(&dword_140E38F48, 0x11u);
-  MiUnlockWorkingSetExclusive((__int64)v19, 0x11u);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)v19, 0x11u);
 }

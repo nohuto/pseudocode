@@ -37,7 +37,7 @@ WPP_RECORDER_SF_DDqLDDi	0x6EBC	.text	WPP_RECORDER_SF_DDqLDDi.c	5ca3c34dc4d76663
 Control_Transfer_CompleteCancelable	0x6FBC	.text	Control_Transfer_CompleteCancelable.c	a908bfe4df402994
 TR_AddTRBRangeToSecureTransferRing	0x7070	.text	TR_AddTRBRangeToSecureTransferRing.c	c918d8dfdfcbd116
 Control_TransferData_Initialize	0x70AC	.text	Control_TransferData_Initialize.c	724ac34f0aed962c
-Control_MapTransfer	0x71B4	.text	Control_MapTransfer.c	53e02c8a32111517
+Control_MapTransfer	0x71B4	.text	Control_MapTransfer.c	d72ffa032a704f32
 Control_Transfer_ValidateBuffer	0x72C0	.text	Control_Transfer_ValidateBuffer.c	8fab68213e2cf1b7
 Control_Transfer_Map	0x7318	.text	Control_Transfer_Map.c	612572d2aad62b34
 TR_AcquireDoubleBuffer	0x73E0	.text	TR_AcquireDoubleBuffer.c	137d9c6ca546b3ff
@@ -231,7 +231,7 @@ Bulk_RetrieveNextStage	0x11FCC	.text	Bulk_RetrieveNextStage.c	d545cf2e3900bc1b
 Bulk_Stage_Acquire	0x1223C	.text	Bulk_Stage_Acquire.c	8cbb437259b134bd
 StageQueue_Acquire	0x1226C	.text	StageQueue_Acquire.c	f63fd8ba09b0fa22
 Bulk_MapStage	0x122B0	.text	Bulk_MapStage.c	851038e72d0f2a14
-Bulk_TransferData_ConfigureBuffer	0x12318	.text	Bulk_TransferData_ConfigureBuffer.c	34657d6c5cda219a
+Bulk_TransferData_ConfigureBuffer	0x12318	.text	Bulk_TransferData_ConfigureBuffer.c	c5249853b1bbf0de
 Bulk_PrepareStage	0x1238C	.text	Bulk_PrepareStage.c	e36ee2d4fbc6b8b0
 TR_ValidateSecureTransferType	0x12468	.text	TR_ValidateSecureTransferType.c	1bff3e09ad0e108b
 Bulk_Stage_EstimateRequiredTrbs	0x125A8	.text	Bulk_Stage_EstimateRequiredTrbs.c	6f680d1b2df0e19d
@@ -1053,7 +1053,7 @@ Interrupter_DetermineSegmentSizeAndCount	0x76714	PAGE	Interrupter_DetermineSegme
 Counter_CreateCommonBufferInstance	0x76790	PAGE	Counter_CreateCommonBufferInstance.c	8d951a690bb775da
 Controller_SetDeviceDescription	0x76880	PAGE	Controller_SetDeviceDescription.c	7a517e0b37c8734d
 Controller_DriverInstalledDueToCompatibleIdMatch	0x76BF0	PAGE	Controller_DriverInstalledDueToCompatibleIdMatch.c	fe862577aa90592d
-DriverEntry	0x76CF4	PAGE	DriverEntry.c	bdea1bc0018043fb
+DriverEntry	0x76CF4	PAGE	DriverEntry.c	af4e463c2f7a0b41
 SleepstudyHelper_Initialize	0x770E4	PAGE	SleepstudyHelper_Initialize.c	4400fdf1ae36a94f
 WppInitKm	0x77158	PAGE	WppInitKm.c	73083e264ba98d70
 Counter_Register	0x7720C	PAGE	Counter_Register.c	bd4b9687260154be

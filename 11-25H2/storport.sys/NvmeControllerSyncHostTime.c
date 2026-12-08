@@ -57,7 +57,7 @@ __int64 __fastcall NvmeControllerSyncHostTime(_SLIST_HEADER *SystemArgument2, ch
                   (_IRP *)ExtendedCommand,
                   a2);
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 8u, v8, v9, *((__int64 *)&v9 + 1));
   return (unsigned int)DmaBuffer;
 }

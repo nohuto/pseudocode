@@ -34,7 +34,7 @@ void __fastcall std::_List_node_insert_op2<std::allocator<std::_List_node<std::w
     size_of = std::_Get_size_of_n<48>(1uLL);
     v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     v10 = v7;
-    std::wstring::wstring((__int64)(v7 + 2), (__int64)(v4 + 2));
+    std::wstring::wstring((__int64)(v7 + 2), (_RTL_CRITICAL_SECTION *)(v4 + 2));
     a1[3] = (__int64)v7;
     while ( 1 )
     {
@@ -50,7 +50,7 @@ LABEL_5:
       v8 = std::_Get_size_of_n<48>(1uLL);
       v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(v8);
       v10 = v7;
-      std::wstring::wstring((__int64)(v7 + 2), (__int64)(v4 + 2));
+      std::wstring::wstring((__int64)(v7 + 2), (_RTL_CRITICAL_SECTION *)(v4 + 2));
       *(_QWORD *)a1[2] = v7;
       v7[1] = a1[2];
     }

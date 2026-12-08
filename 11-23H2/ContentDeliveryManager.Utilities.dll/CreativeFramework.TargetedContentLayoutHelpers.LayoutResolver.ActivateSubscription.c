@@ -37,7 +37,7 @@ void __fastcall CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver:
       v6 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
     }
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v8);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v8);
   }
   catch ( ... )
   {

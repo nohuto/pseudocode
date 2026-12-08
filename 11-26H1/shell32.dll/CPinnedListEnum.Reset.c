@@ -9,6 +9,6 @@
 __int64 __fastcall CPinnedListEnum::Reset(CPinnedListEnum *this)
 {
   *((_DWORD *)this + 6) = 0;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   return 0LL;
 }

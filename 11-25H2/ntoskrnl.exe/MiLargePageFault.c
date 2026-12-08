@@ -26,21 +26,19 @@ __int64 __fastcall MiLargePageFault(__int64 a1, unsigned __int64 a2)
   signed __int64 v6; // rax
   __int64 v7; // r9
   signed __int64 v8; // rbx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  unsigned __int64 v11; // rax
-  __int64 v12; // rsi
-  _BYTE *v13; // rsi
+  unsigned __int64 v9; // rax
+  __int64 v10; // rsi
+  _BYTE *v11; // rsi
   _QWORD *VirtualFaultPageInfo; // r11
-  __int64 v15; // rbx
-  unsigned __int64 v16; // r10
-  unsigned __int64 v17; // r10
+  __int64 v13; // rbx
+  unsigned __int64 v14; // r10
+  unsigned __int64 v15; // r10
   __int64 i; // rcx
-  __int16 v19; // ax
-  __int64 v20; // rax
-  _BYTE v22[208]; // [rsp+40h] [rbp-108h] BYREF
+  __int16 v17; // ax
+  __int64 v18; // rax
+  _BYTE v20[208]; // [rsp+40h] [rbp-108h] BYREF
 
-  memset_0(v22, 0, 0xC8uLL);
+  memset_0(v20, 0, 0xC8uLL);
   v4 = 1;
   v5 = (__int64)(a2 << 25) >> 16 << 25 >> 16;
   while ( v5 >= 0xFFFFF68000000000uLL && v5 <= 0xFFFFF6FFFFFFFFFFuLL )
@@ -66,38 +64,38 @@ __int64 __fastcall MiLargePageFault(__int64 a1, unsigned __int64 a2)
       if ( (unsigned int)MiNoFaultFound(a1, (volatile signed __int64 *)a2, *(_QWORD *)a1, v7, 0, v6) )
       {
         MiInitializeTbFlushList(
-          (__int64)v22,
+          (__int64)v20,
           (__int64)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink,
           20,
           0,
           128);
-        MiInsertLargeTbFlushEntry((__int64)v22, v4, a2);
-        MiFlushTbList(v22, v9, v10);
+        MiInsertLargeTbFlushEntry((__int64)v20, v4, a2);
+        MiFlushTbList((__int64)v20);
       }
     }
     if ( (*(_BYTE *)(a1 + 8) & 0x10) == 0 )
     {
 LABEL_25:
-      v12 = *(_QWORD *)(a1 + 16);
-      if ( (v12 & 1) != 0 )
+      v10 = *(_QWORD *)(a1 + 16);
+      if ( (v10 & 1) != 0 )
       {
-        v13 = (_BYTE *)(v12 & 0xFFFFFFFFFFFFFFFEuLL);
-        if ( *v13 == 5 )
+        v11 = (_BYTE *)(v10 & 0xFFFFFFFFFFFFFFFEuLL);
+        if ( *v11 == 5 )
         {
-          if ( (unsigned int)MiValidVirtualizationFault(a1, (__int64)v13, a2) )
+          if ( (unsigned int)MiValidVirtualizationFault(a1, (__int64)v11, a2) )
           {
-            VirtualFaultPageInfo = (_QWORD *)MiGetVirtualFaultPageInfo((__int64)v13, *(_QWORD *)a1);
-            v15 = ((unsigned __int64)v8 >> 12) & 0xFFFFFFFFFFLL;
-            v17 = v16 >> 12;
+            VirtualFaultPageInfo = (_QWORD *)MiGetVirtualFaultPageInfo((__int64)v11, *(_QWORD *)a1);
+            v13 = ((unsigned __int64)v8 >> 12) & 0xFFFFFFFFFFLL;
+            v15 = v14 >> 12;
             for ( i = 1LL; v4; --v4 )
             {
-              v19 = v17;
-              v17 >>= 9;
-              v20 = i * (v19 & 0x1FF);
+              v17 = v15;
+              v15 >>= 9;
+              v18 = i * (v17 & 0x1FF);
               i <<= 9;
-              v15 += v20;
+              v13 += v18;
             }
-            *VirtualFaultPageInfo = v15 ^ (*VirtualFaultPageInfo ^ v15) & 0xFFF0000000000000uLL;
+            *VirtualFaultPageInfo = v13 ^ (*VirtualFaultPageInfo ^ v13) & 0xFFF0000000000000uLL;
           }
         }
       }
@@ -113,8 +111,8 @@ LABEL_25:
     }
     if ( (unsigned int)MiCanGrantExecute((__int64)KeGetCurrentThread()->ApcState.Process, *(_QWORD *)a1) )
     {
-      v11 = ((unsigned __int64)v8 >> 12) & 0xFFFFFFFFFFLL;
-      if ( v11 <= qword_140E2DE60 && ((*(_QWORD *)(48 * v11 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
+      v9 = ((unsigned __int64)v8 >> 12) & 0xFFFFFFFFFFLL;
+      if ( v9 <= qword_140E2DE60 && ((*(_QWORD *)(48 * v9 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
       {
         v8 &= ~0x8000000000000000uLL;
         if ( (MiFlags & 0x100) != 0 || (MiFlags & 0x200) != 0 )

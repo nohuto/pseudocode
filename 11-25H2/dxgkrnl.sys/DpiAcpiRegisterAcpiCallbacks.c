@@ -8,9 +8,9 @@
  *     _guard_dispatch_icall
  */
 
-__int64 __fastcall DpiAcpiRegisterAcpiCallbacks(__int64 a1)
+__int64 __fastcall DpiAcpiRegisterAcpiCallbacks(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rdi
+  PVOID DeviceExtension; // rdi
   unsigned int v2; // ebx
   char v3; // si
   char v4; // r14
@@ -21,7 +21,7 @@ __int64 __fastcall DpiAcpiRegisterAcpiCallbacks(__int64 a1)
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-48h] BYREF
   PCALLBACK_OBJECT CallbackObject; // [rsp+A0h] [rbp+8h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v2 = 0;
   v3 = 0;
   v4 = 0;
@@ -85,22 +85,25 @@ LABEL_17:
       goto LABEL_12;
     }
   }
-  v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64))(v1 + 928))(*(_QWORD *)(v1 + 864), DpiAcpiEventCallback, a1);
+  v8 = (*((__int64 (__fastcall **)(_QWORD, _QWORD, PDEVICE_OBJECT))DeviceExtension + 116))(
+         *((_QWORD *)DeviceExtension + 108),
+         DpiAcpiEventCallback,
+         a1);
   v2 = v8;
   if ( v8 >= 0 )
   {
     WdLogSingleEntry1(4LL, v8);
-    *(_BYTE *)(v1 + 1157) = 1;
+    *((_BYTE *)DeviceExtension + 1157) = 1;
     ++dword_14016D010;
     WdLogGlobalForLineNumber = 2310;
     goto LABEL_17;
   }
-  WdLogSingleEntry2(2LL, *(_QWORD *)(v1 + 928), v8);
+  WdLogSingleEntry2(2LL, *((_QWORD *)DeviceExtension + 116), v8);
   WdLogGlobalForLineNumber = 2302;
   v4 = v3;
 LABEL_12:
   ReleaseMiniportListMutex();
-  *(_BYTE *)(v1 + 1157) = 0;
+  *((_BYTE *)DeviceExtension + 1157) = 0;
   if ( v4 == 1 )
   {
     IoUnregisterPlugPlayNotification(qword_14016D008);

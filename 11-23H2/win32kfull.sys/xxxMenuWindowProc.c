@@ -86,7 +86,7 @@
 
 unsigned __int64 __fastcall xxxMenuWindowProc(HWND hWnd, unsigned int a2, unsigned __int64 a3, unsigned __int64 a4)
 {
-  __int64 v8; // rsi
+  unsigned __int64 v8; // rsi
   int v9; // r14d
   int v10; // ecx
   int v11; // r8d
@@ -94,7 +94,7 @@ unsigned __int64 __fastcall xxxMenuWindowProc(HWND hWnd, unsigned int a2, unsign
   __int128 *v13; // r9
   unsigned __int64 v14; // r10
   _LIST_ENTRY *ThreadPointerData; // rax
-  _QWORD *v16; // rdi
+  HWND *v16; // rdi
   __int64 v17; // rdx
   __int64 i; // rbx
   HDC FadeInternal; // r8
@@ -111,13 +111,13 @@ unsigned __int64 __fastcall xxxMenuWindowProc(HWND hWnd, unsigned int a2, unsign
   int v30; // ecx
   int v31; // ecx
   int v32; // ecx
-  __int64 *v33; // rbx
+  unsigned __int64 *v33; // rbx
   __int64 v34; // rdx
   __int64 v35; // rcx
   __int64 v36; // r8
   int v37; // eax
   unsigned int ValidItem; // eax
-  __int64 v39; // rbx
+  unsigned __int64 v39; // rbx
   __int64 v40; // rdx
   __int64 v41; // rcx
   __int64 v42; // r8
@@ -258,7 +258,7 @@ unsigned __int64 __fastcall xxxMenuWindowProc(HWND hWnd, unsigned int a2, unsign
   v163 = 0LL;
   if ( !(unsigned int)xxxValidateClassAndSize((__int64)hWnd, a2, a3, a4, 668, 129, (__int64 *)&v154) )
   {
-    v8 = (__int64)v154;
+    v8 = (unsigned __int64)v154;
 LABEL_141:
     SmartObjStackRef<tagPOPUPMENU>::~SmartObjStackRef<tagPOPUPMENU>(v152);
     return v8;
@@ -298,16 +298,16 @@ LABEL_14:
     }
     goto LABEL_12;
   }
-  v16 = (_QWORD *)*((_QWORD *)hWnd + 35);
+  v16 = (HWND *)*((_QWORD *)hWnd + 35);
   v154 = (POINT)v16;
-  v17 = v16[1];
+  v17 = (__int64)v16[1];
   *v16 = hWnd;
   SmartObjStackRefBase<tagPOPUPMENU>::operator=(v152, v17);
   if ( *(_QWORD *)v152[0] )
   {
-    for ( i = *(_QWORD *)(*(_QWORD *)(*v16 + 16LL) + 616LL); i; i = *(_QWORD *)(i + 48) )
+    for ( i = *(_QWORD *)(*((_QWORD *)*v16 + 2) + 616LL); i; i = *(_QWORD *)(i + 48) )
     {
-      if ( *(_QWORD *)i == *(_QWORD *)(v16[1] + 64LL) )
+      if ( *(_QWORD *)i == *((_QWORD *)v16[1] + 8) )
       {
         break;
       }
@@ -848,7 +848,7 @@ LABEL_98:
               }
             }
             DCEx = _GetDCEx(hWnd, (HRGN)a3, 0x50481u);
-            MNDrawEdge(v21, (__int64)DCEx, (_DWORD *)(*((_QWORD *)hWnd + 5) + 88LL), 0);
+            MNDrawEdge(v21, (__int64)DCEx, (tagRECT *)(*((_QWORD *)hWnd + 5) + 88LL), 0);
           }
           _ReleaseDC((HWND)DCEx, v141);
         }
@@ -1040,7 +1040,7 @@ LABEL_39:
       v41 = (unsigned int)gpdwCPUserPreferencesMask & 0x80020000;
       if ( (_DWORD)v41 == -2147352576 )
       {
-        MNDrawEdge(v21, a3, (_DWORD *)(*((_QWORD *)hWnd + 5) + 88LL), 0);
+        MNDrawEdge(v21, a3, (tagRECT *)(*((_QWORD *)hWnd + 5) + 88LL), 0);
       }
     }
     goto LABEL_58;
@@ -1181,9 +1181,9 @@ LABEL_140:
     v28 = v27 - 1;
     if ( !v28 )
     {
-      v33 = (__int64 *)xxxMNOpenHierarchy((__int64 **)v152, i);
+      v33 = (unsigned __int64 *)xxxMNOpenHierarchy((__int64 **)v152, i);
       ThreadUnlock1(v48, v47, v49);
-      if ( v33 != (__int64 *)-1LL )
+      if ( v33 != (unsigned __int64 *)-1LL )
       {
         goto LABEL_54;
       }
@@ -1242,7 +1242,7 @@ LABEL_139:
         v8 = xxxDefWindowProc((struct tagWND *)hWnd, (unsigned int)v153, a3, v156[0]);
         goto LABEL_140;
       }
-      v33 = (__int64 *)xxxMNFindWindowFromPoint((__int64 **)v152, (_DWORD *)a3, v156[0]);
+      v33 = (unsigned __int64 *)xxxMNFindWindowFromPoint((__int64 **)v152, (_DWORD *)a3, v156[0]);
       ThreadUnlock1(v35, v34, v36);
       LOBYTE(v37) = IsMFMWFPWindow((__int64)v33);
       if ( v37 )
@@ -1254,7 +1254,7 @@ LABEL_54:
         }
         goto LABEL_140;
       }
-      v8 = (__int64)v33;
+      v8 = (unsigned __int64)v33;
       goto LABEL_140;
     }
     ValidItem = MNFindNextValidItem(v21, -1, 1, 1);

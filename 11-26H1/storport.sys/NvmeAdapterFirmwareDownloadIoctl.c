@@ -181,7 +181,7 @@ LABEL_28:
       }
     }
     _interlockedbittestandreset((volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256), 3u);
-    NvmeControllerReclaimExtendedCommand(a2, (__int64)ExtendedCommand);
+    NvmeControllerReclaimExtendedCommand(a2, (_IRP *)ExtendedCommand);
   }
   else
   {

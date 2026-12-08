@@ -78,7 +78,7 @@ __int64 __fastcall MiInPagePageTable(__int64 a1, int a2)
   unsigned int v46; // ecx
   __int64 v47; // rbx
   __int64 v48; // rcx
-  __int64 v49; // rcx
+  _KPROCESS *v49; // rcx
   __int64 v50; // [rsp+30h] [rbp-D0h] BYREF
   unsigned int v51; // [rsp+38h] [rbp-C8h] BYREF
   ULONG_PTR v52; // [rsp+40h] [rbp-C0h] BYREF
@@ -86,7 +86,7 @@ __int64 __fastcall MiInPagePageTable(__int64 a1, int a2)
   _KPROCESS *v54; // [rsp+50h] [rbp-B0h]
   ULONG_PTR BugCheckParameter1; // [rsp+58h] [rbp-A8h]
   __int64 v56; // [rsp+60h] [rbp-A0h]
-  struct _LIST_ENTRY **p_Blink; // [rsp+68h] [rbp-98h]
+  _KPROCESS *v57; // [rsp+68h] [rbp-98h]
   __int128 v58; // [rsp+78h] [rbp-88h] BYREF
   char v59; // [rsp+90h] [rbp-70h] BYREF
   _BYTE v60[15]; // [rsp+91h] [rbp-6Fh] BYREF
@@ -111,7 +111,7 @@ __int64 __fastcall MiInPagePageTable(__int64 a1, int a2)
   v4 = *(_QWORD *)(a1 + 16);
   Process = KeGetCurrentThread()->ApcState.Process;
   v54 = Process;
-  p_Blink = &Process[2].ReadyListHead.Blink;
+  v57 = (_KPROCESS *)((char *)Process + 1024);
   if ( (v4 & 1) == 0 || (v6 = v4 & 0xFFFFFFFFFFFFFFFEuLL, *(_BYTE *)v6 != 1) )
   {
     v6 = 0LL;
@@ -344,8 +344,8 @@ LABEL_12:
     v48 = v56;
     *(_QWORD *)v7 = CLFS_LSN_NULL_EXT;
     MiReleaseFaultState(v48, 0x11u, 0LL);
-    MmAccessFault(0LL, v43);
-    v49 = (__int64)p_Blink;
+    MmAccessFault(0LL, v43, 0, 0LL);
+    v49 = v57;
     *(_BYTE *)(v47 + 13) &= ~1u;
     *(_BYTE *)(v47 + 12) = MiLockWorkingSetShared(v49);
     return 3221226548LL;

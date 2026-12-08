@@ -83,10 +83,10 @@ LABEL_13:
       if ( v7 )
       {
         wil::AcquireSRWLockExclusive(&v17, a1 + 1);
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, (char *)a1);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, a1);
         Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
           (volatile signed __int32 **)a1,
-          (char *)&v15);
+          (RTL_SRWLOCK *)&v15);
         Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v17);
       }
       goto LABEL_15;

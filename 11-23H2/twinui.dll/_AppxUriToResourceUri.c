@@ -17,7 +17,7 @@ __int64 __fastcall _AppxUriToResourceUri(struct IUri *a1, const unsigned __int16
   __int64 v7; // rdi
   __int64 v8; // rdx
   void *v9; // rdi
-  _QWORD *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   __int64 v13; // [rsp+30h] [rbp-10h] BYREF
   __int64 v14; // [rsp+38h] [rbp-8h] BYREF
@@ -46,7 +46,8 @@ LABEL_27:
       if ( v5 < 0 )
       {
         v10 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
         {
           goto LABEL_26;
         }
@@ -75,10 +76,11 @@ LABEL_27:
                      &pv);
               if ( v5 < 0 )
               {
-                if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
                 {
                   WPP_SF_d(
-                    *((_QWORD *)WPP_GLOBAL_Control + 2),
+                    WPP_GLOBAL_Control->Logger,
                     0xFu,
                     (__int64)&WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
                     v5);
@@ -88,11 +90,11 @@ LABEL_27:
               {
                 v5 = (*(__int64 (__fastcall **)(LPVOID, unsigned __int16 **))(*(_QWORD *)pv + 56LL))(pv, a3);
                 if ( v5 < 0
-                  && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+                  && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
                 {
                   WPP_SF_d(
-                    *((_QWORD *)WPP_GLOBAL_Control + 2),
+                    WPP_GLOBAL_Control->Logger,
                     0xEu,
                     (__int64)&WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
                     v5);
@@ -106,11 +108,12 @@ LABEL_27:
         goto LABEL_26;
       }
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         v11 = 16;
 LABEL_25:
-        WPP_SF_d(v10[2], v11, (__int64)&WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, v5);
+        WPP_SF_d(v10->Logger, v11, (__int64)&WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, v5);
       }
     }
 LABEL_26:

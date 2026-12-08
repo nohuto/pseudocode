@@ -20,7 +20,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::emplace<std::wstring>(
         _QWORD *a1,
-        __int64 a2,
+        HSTRING_HEADER *a2,
         __int64 a3)
 {
   __int64 v6; // rbp
@@ -38,8 +38,8 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
     v6);
   if ( *((_QWORD *)&v12 + 1) )
   {
-    *(_QWORD *)a2 = *((_QWORD *)&v12 + 1);
-    *(_BYTE *)(a2 + 8) = 0;
+    a2->Reserved.Reserved1 = (PVOID)*((_QWORD *)&v12 + 1);
+    a2->Reserved.Reserved2[8] = 0;
   }
   else
   {
@@ -61,13 +61,13 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
                          v6);
     }
     v11 = 0LL;
-    *(_QWORD *)a2 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Insert_new_node_before(
-                      a1,
-                      v6,
-                      v12,
-                      v7);
-    *(_BYTE *)(a2 + 8) = 1;
+    a2->Reserved.Reserved1 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Insert_new_node_before(
+                               a1,
+                               v6,
+                               v12,
+                               v7);
+    a2->Reserved.Reserved2[8] = 1;
     std::_List_node_emplace_op2<std::allocator<std::_List_node<std::wstring,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::wstring,void *>>>((__int64)&v10);
   }
-  return a2;
+  return (__int64)a2;
 }

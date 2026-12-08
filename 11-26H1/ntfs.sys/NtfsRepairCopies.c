@@ -14,7 +14,7 @@
 __int64 __fastcall NtfsRepairCopies(char *Context, PIRP Irp)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rsi
-  __int64 FileObject; // r12
+  _FILE_OBJECT *FileObject; // r12
   int v6; // eax
   unsigned int v7; // esi
   unsigned int v8; // r8d
@@ -47,8 +47,8 @@ __int64 __fastcall NtfsRepairCopies(char *Context, PIRP Irp)
   v32 = 0LL;
   memset(&Event, 0, sizeof(Event));
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  FileObject = (__int64)CurrentStackLocation->FileObject;
-  v6 = NtfsDecodeFileObject((__int64)Context, FileObject, &v30, &v28, &v31, &v32, 0);
+  FileObject = CurrentStackLocation->FileObject;
+  v6 = NtfsDecodeFileObject((__int64)Context, FileObject, &v30, (_IO_STATUS_BLOCK *)&v28, &v31, &v32, 0);
   if ( v6 == 3 )
   {
     v7 = -1073740676;
@@ -97,7 +97,7 @@ LABEL_6:
     v8 = 1216534;
     goto LABEL_6;
   }
-  v13 = (*(_DWORD *)(FileObject + 80) & 2) != 0;
+  v13 = (FileObject->Flags & 2) != 0;
   Options = CurrentStackLocation->Parameters.Create.Options;
   Length = CurrentStackLocation->Parameters.Read.Length;
   if ( Options < 0x1C )

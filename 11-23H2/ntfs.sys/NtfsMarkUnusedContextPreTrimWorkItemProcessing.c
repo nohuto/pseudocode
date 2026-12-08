@@ -303,7 +303,7 @@ LABEL_37:
                   *(_DEVICE_OBJECT **)(v2 + 224),
                   v2,
                   v26,
-                  (IO_COMPLETION_ROUTINE *)&NtfsAsyncSendUnusedClustersHintCompletionRoutine,
+                  (IO_COMPLETION_ROUTINE *)NtfsAsyncSendUnusedClustersHintCompletionRoutine,
                   &Event,
                   (_IRP *)v24,
                   *(_DWORD *)(v24 + 24) + *(_DWORD *)(v24 + 20),

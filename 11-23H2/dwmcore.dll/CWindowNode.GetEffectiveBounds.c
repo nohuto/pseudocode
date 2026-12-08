@@ -19,7 +19,7 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(_DWORD *a1, CShape *a2, int *
   __int64 v9; // rax
   signed __int32 v10; // eax
   __int64 v11; // rcx
-  __int128 v13; // [rsp+30h] [rbp-58h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+30h] [rbp-58h] BYREF
   int v14[4]; // [rsp+40h] [rbp-48h] BYREF
 
   v4 = 0;
@@ -32,14 +32,14 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(_DWORD *a1, CShape *a2, int *
   {
     v9 = *(_QWORD *)a2;
     v13 = 0LL;
-    v10 = (*(__int64 (__fastcall **)(CShape *, __int128 *, _QWORD))(v9 + 48))(a2, &v13, 0LL);
+    v10 = (*(__int64 (__fastcall **)(CShape *, _EVENT_DATA_DESCRIPTOR *, _QWORD))(v9 + 48))(a2, &v13, 0LL);
     v4 = v10;
     if ( v10 < 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(v11, 0LL, 0, v10, 0x358u, 0LL);
       return v4;
     }
-    PixelAlign(v14, (float *)&v13);
+    PixelAlign(v14, &v13);
     TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IntersectUnsafe(a3, v14);
     v8 = CShape::IsAxisAlignedRectangle(a2) != 0;
   }

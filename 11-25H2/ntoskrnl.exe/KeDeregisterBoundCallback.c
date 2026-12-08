@@ -29,7 +29,7 @@ NTSTATUS KeDeregisterBoundCallback(PVOID Handle)
     v6 = 0;
     if ( v4[1].Ptr == Handle )
     {
-      v6 = ExCompareExchangeCallBack(&KiBoundsCallback, 0LL, (__int64)v4);
+      v6 = ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&KiBoundsCallback, 0LL, (__int64)v4);
     }
     ExDereferenceCallBackBlock(&KiBoundsCallback, v5);
     if ( v6 )

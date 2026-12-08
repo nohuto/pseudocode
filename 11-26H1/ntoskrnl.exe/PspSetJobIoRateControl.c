@@ -141,7 +141,7 @@ LABEL_28:
     ExfTryToWakePushLock((volatile signed __int64 *)v8);
   }
   KeAbPostRelease((ULONG_PTR)v8);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   EtwTracePsIoRateControl(*(_DWORD *)(a1 + 1468), a2, v4, v14);
   return (unsigned int)v14;
 }

@@ -53,7 +53,7 @@ __int64 __fastcall MmStealTopLevelPage(unsigned __int64 a1)
     return 0LL;
   }
   Process = CurrentThread->ApcState.Process;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
   v6 = 0;
   v27 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
@@ -208,6 +208,6 @@ LABEL_46:
     goto LABEL_12;
   }
 LABEL_13:
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], v27);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], v27);
   return v6;
 }

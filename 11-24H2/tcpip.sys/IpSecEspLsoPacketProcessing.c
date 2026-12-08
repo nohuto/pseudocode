@@ -27,7 +27,7 @@ __int64 __fastcall IpSecEspLsoPacketProcessing(__int64 a1, int a2, int a3, int a
                           *(_DWORD *)(SecurityContext + 372));
   if ( *(_DWORD *)CurrentSecurityInfo == 2 )
   {
-    v11 = *((unsigned __int8 *)&unk_140229649 + 192 * *(unsigned __int8 *)(*(_QWORD *)(CurrentSecurityInfo + 8) + 1LL));
+    v11 = byte_140229649[192 * *(unsigned __int8 *)(*(_QWORD *)(CurrentSecurityInfo + 8) + 1LL)];
     goto LABEL_5;
   }
   if ( *(_DWORD *)CurrentSecurityInfo != 3 )

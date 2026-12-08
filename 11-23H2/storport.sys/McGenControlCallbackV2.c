@@ -77,6 +77,6 @@ void __stdcall McGenControlCallbackV2(
         memset_0(*((void **)CallbackContext + 6), 0, 4LL * ((v14 - 1) / 32 + 1));
       }
     }
-    StorEtwEnableCallback((__int64)SourceId, ControlCode, Level, v7, v15, (__int64)FilterData);
+    StorEtwEnableCallback((__int64)SourceId, ControlCode, Level, v7, v15, FilterData);
   }
 }

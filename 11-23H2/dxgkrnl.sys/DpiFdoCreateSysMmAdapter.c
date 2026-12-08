@@ -152,7 +152,7 @@ __int64 __fastcall DpiFdoCreateSysMmAdapter(struct _DEVICE_OBJECT *a1, __int64 a
                 a1,
                 (struct _DEVICE_OBJECT *const *)Pool2,
                 v6,
-                (struct _DXGK_PHYSICAL_MEMORY_RANGE *)v31,
+                (const struct _DXGK_PHYSICAL_MEMORY_RANGE *)v31,
                 v33,
                 *(_DWORD *)(v2 + 28),
                 (const struct SYSMM_ADAPTER_CREATE_PARAMS *)&v19,

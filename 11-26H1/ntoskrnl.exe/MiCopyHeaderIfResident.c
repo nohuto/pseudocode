@@ -14,9 +14,9 @@
  *     MiUpdatePageAttributeStamp
  */
 
-__int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
+__int64 __fastcall MiCopyHeaderIfResident(struct _FILE_OBJECT *a1, ULONG_PTR a2)
 {
-  __int64 *v2; // rcx
+  SECTION_OBJECT_POINTERS *SectionObjectPointer; // rcx
   __int64 v4; // rax
   __int64 v5; // rdx
   __int64 v6; // rdi
@@ -31,9 +31,9 @@ __int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
   __int64 v16; // [rsp+60h] [rbp+40h] BYREF
   __int64 v17; // [rsp+68h] [rbp+48h] BYREF
 
-  v2 = *(__int64 **)(a1 + 40);
+  SectionObjectPointer = a1->SectionObjectPointer;
   OldIrql = 0;
-  v4 = MiLockSectionControlArea(v2, 1, &OldIrql);
+  v4 = MiLockSectionControlArea(SectionObjectPointer, 1, &OldIrql);
   v6 = v4;
   if ( !v4 )
   {

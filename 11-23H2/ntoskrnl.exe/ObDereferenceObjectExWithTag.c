@@ -15,33 +15,34 @@
 
 __int64 __fastcall ObDereferenceObjectExWithTag(ULONG_PTR BugCheckParameter2, int a2)
 {
-  signed __int64 v2; // rdi
-  __int64 v3; // rsi
-  signed __int64 BugCheckParameter4; // rbx
+  int v2; // r8d
+  signed __int64 v3; // rdi
+  __int64 v4; // rsi
+  __int64 BugCheckParameter4; // rbx
 
-  v2 = BugCheckParameter2 - 48;
-  v3 = a2;
+  v3 = BugCheckParameter2 - 48;
+  v4 = a2;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(BugCheckParameter2 - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(BugCheckParameter2 - 48), 0, a2, v2);
   }
-  BugCheckParameter4 = _InterlockedExchangeAdd64((volatile signed __int64 *)v2, -(int)v3) - v3;
+  BugCheckParameter4 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, -(int)v4) - v4;
   if ( BugCheckParameter4 <= 0 )
   {
-    if ( *(_QWORD *)(v2 + 8) )
+    if ( *(_QWORD *)(v3 + 8) )
     {
       KeBugCheckEx(
         0x18u,
-        ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ *(unsigned __int8 *)(v2 + 24) ^ (unsigned __int64)BYTE1(v2)],
+        ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ *(unsigned __int8 *)(v3 + 24) ^ (unsigned __int64)BYTE1(v3)],
         BugCheckParameter2,
         6uLL,
-        *(_QWORD *)(v2 + 8));
+        *(_QWORD *)(v3 + 8));
     }
     if ( BugCheckParameter4 < 0 )
     {
       KeBugCheckEx(0x18u, 0LL, BugCheckParameter2, 5uLL, BugCheckParameter4);
     }
-    ObpDeferObjectDeletion(v2);
+    ObpDeferObjectDeletion(v3);
   }
   return BugCheckParameter4;
 }

@@ -15,23 +15,23 @@ void RtlDeleteElementGenericTableAvlEx(PRTL_AVL_TABLE Table, PVOID NodeOrParent)
   _RTL_BALANCED_LINKS *v4; // rax
   _RTL_BALANCED_LINKS *v5; // rcx
   __int64 v6; // rax
-  _QWORD *v7; // rdi
-  __int64 v8; // rax
+  _RTL_BALANCED_LINKS **p_Parent; // rdi
+  _RTL_BALANCED_LINKS *v8; // rax
   char v9; // dl
-  __int64 v10; // rcx
-  _QWORD *v11; // r8
-  __int64 v12; // rcx
-  _QWORD *v13; // rcx
-  _BYTE *v14; // r14
-  char v15; // al
+  _RTL_BALANCED_LINKS *v10; // rcx
+  _RTL_BALANCED_LINKS *LeftChild; // r8
+  _RTL_BALANCED_LINKS *v12; // rcx
+  _RTL_BALANCED_LINKS *v13; // rcx
+  _RTL_BALANCED_LINKS *v14; // r14
+  char Balance; // al
   void (__fastcall *FreeRoutine)(_RTL_AVL_TABLE *, void *); // rax
   bool v17; // zf
   _RTL_BALANCED_LINKS *i; // rcx
-  __int64 v19; // rcx
-  _QWORD *v20; // rax
-  _QWORD *v21; // rax
-  _QWORD *k; // rax
-  _QWORD *j; // rax
+  _RTL_BALANCED_LINKS *v19; // rcx
+  _RTL_BALANCED_LINKS *v20; // rax
+  _RTL_BALANCED_LINKS *v21; // rax
+  _RTL_BALANCED_LINKS *k; // rax
+  _RTL_BALANCED_LINKS **j; // rax
 
   if ( NodeOrParent == Table->RestartKey )
   {
@@ -65,121 +65,121 @@ void RtlDeleteElementGenericTableAvlEx(PRTL_AVL_TABLE Table, PVOID NodeOrParent)
   }
   ++Table->DeleteCount;
   v6 = *((_QWORD *)NodeOrParent + 1);
-  if ( v6 && (v7 = (_QWORD *)*((_QWORD *)NodeOrParent + 2)) != 0LL )
+  if ( v6 && (p_Parent = (_RTL_BALANCED_LINKS **)*((_QWORD *)NodeOrParent + 2)) != 0LL )
   {
     if ( *((char *)NodeOrParent + 24) < 0 )
     {
-      v7 = (_QWORD *)*((_QWORD *)NodeOrParent + 1);
-      for ( j = *(_QWORD **)(v6 + 16); j; j = (_QWORD *)j[2] )
+      p_Parent = (_RTL_BALANCED_LINKS **)*((_QWORD *)NodeOrParent + 1);
+      for ( j = *(_RTL_BALANCED_LINKS ***)(v6 + 16); j; j = (_RTL_BALANCED_LINKS **)j[2] )
       {
-        v7 = j;
+        p_Parent = j;
       }
     }
     else
     {
-      for ( k = (_QWORD *)v7[1]; k; k = (_QWORD *)k[1] )
+      for ( k = p_Parent[1]; k; k = k->LeftChild )
       {
-        v7 = k;
+        p_Parent = &k->Parent;
       }
     }
   }
   else
   {
-    v7 = NodeOrParent;
+    p_Parent = (_RTL_BALANCED_LINKS **)NodeOrParent;
   }
-  v8 = *v7;
+  v8 = *p_Parent;
   v9 = -1;
-  v10 = v7[1];
-  v11 = *(_QWORD **)(*v7 + 8LL);
+  v10 = p_Parent[1];
+  LeftChild = (*p_Parent)->LeftChild;
   if ( v10 )
   {
-    if ( v11 == v7 )
+    if ( LeftChild == (_RTL_BALANCED_LINKS *)p_Parent )
     {
-      *(_QWORD *)(v8 + 8) = v10;
+      v8->LeftChild = v10;
     }
     else
     {
-      *(_QWORD *)(v8 + 16) = v10;
+      v8->RightChild = v10;
       v9 = 1;
     }
-    v13 = (_QWORD *)v7[1];
+    v13 = p_Parent[1];
   }
   else
   {
-    v12 = v7[2];
-    if ( v11 == v7 )
+    v12 = p_Parent[2];
+    if ( LeftChild == (_RTL_BALANCED_LINKS *)p_Parent )
     {
-      *(_QWORD *)(v8 + 8) = v12;
+      v8->LeftChild = v12;
     }
     else
     {
-      *(_QWORD *)(v8 + 16) = v12;
+      v8->RightChild = v12;
       v9 = 1;
     }
-    v13 = (_QWORD *)v7[2];
+    v13 = p_Parent[2];
     if ( !v13 )
     {
       goto LABEL_15;
     }
   }
-  *v13 = *v7;
+  v13->Parent = *p_Parent;
 LABEL_15:
   Table->BalancedRoot.Balance = 0;
-  v14 = (_BYTE *)*v7;
+  v14 = *p_Parent;
   while ( 1 )
   {
-    v15 = v14[24];
-    if ( v15 == v9 )
+    Balance = v14->Balance;
+    if ( Balance == v9 )
     {
-      v14[24] = 0;
+      v14->Balance = 0;
       goto LABEL_24;
     }
-    if ( !v15 )
+    if ( !Balance )
     {
       break;
     }
-    if ( (unsigned int)RebalanceNode((__int64)v14) )
+    if ( (unsigned int)RebalanceNode(v14) )
     {
       goto LABEL_20;
     }
-    v14 = *(_BYTE **)v14;
+    v14 = v14->Parent;
 LABEL_24:
     v9 = 1;
-    v17 = *(_QWORD *)(*(_QWORD *)v14 + 16LL) == (_QWORD)v14;
-    v14 = *(_BYTE **)v14;
+    v17 = v14->Parent->RightChild == v14;
+    v14 = v14->Parent;
     if ( !v17 )
     {
       v9 = -1;
     }
   }
-  v14[24] = -v9;
+  v14->Balance = -v9;
   if ( Table->BalancedRoot.Balance )
   {
     --Table->DepthOfTree;
   }
 LABEL_20:
-  if ( NodeOrParent != v7 )
+  if ( NodeOrParent != p_Parent )
   {
-    *(_OWORD *)v7 = *(_OWORD *)NodeOrParent;
-    *((_OWORD *)v7 + 1) = *((_OWORD *)NodeOrParent + 1);
-    v19 = *v7;
+    *(_OWORD *)p_Parent = *(_OWORD *)NodeOrParent;
+    *((_OWORD *)p_Parent + 1) = *((_OWORD *)NodeOrParent + 1);
+    v19 = *p_Parent;
     if ( *(PVOID *)(*(_QWORD *)NodeOrParent + 8LL) == NodeOrParent )
     {
-      *(_QWORD *)(v19 + 8) = v7;
+      v19->LeftChild = (_RTL_BALANCED_LINKS *)p_Parent;
     }
     else
     {
-      *(_QWORD *)(v19 + 16) = v7;
+      v19->RightChild = (_RTL_BALANCED_LINKS *)p_Parent;
     }
-    v20 = (_QWORD *)v7[1];
+    v20 = p_Parent[1];
     if ( v20 )
     {
-      *v20 = v7;
+      v20->Parent = (_RTL_BALANCED_LINKS *)p_Parent;
     }
-    v21 = (_QWORD *)v7[2];
+    v21 = p_Parent[2];
     if ( v21 )
     {
-      *v21 = v7;
+      v21->Parent = (_RTL_BALANCED_LINKS *)p_Parent;
     }
   }
   --Table->NumberGenericTableElements;

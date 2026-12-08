@@ -30,7 +30,7 @@ __int64 __fastcall NtUserSetWindowDisplayAffinity(__int64 a1, unsigned int a2)
   v8 = v4;
   if ( v4 )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v6);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     v10 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {

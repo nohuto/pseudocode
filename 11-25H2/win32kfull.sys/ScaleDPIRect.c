@@ -16,7 +16,7 @@
  */
 
 _DWORD *__fastcall ScaleDPIRect(
-        _DWORD *a1,
+        struct tagRECT *a1,
         __m128i *a2,
         unsigned __int16 a3,
         unsigned __int16 a4,
@@ -28,7 +28,7 @@ _DWORD *__fastcall ScaleDPIRect(
   INT v8; // esi
   int v9; // ebx
   int v10; // edi
-  int v11; // ecx
+  LONG v11; // ecx
   _DWORD *result; // rax
 
   v6 = a3;
@@ -36,11 +36,11 @@ _DWORD *__fastcall ScaleDPIRect(
   v8 = a4;
   v9 = _mm_cvtsi128_si32(*a2);
   v10 = _mm_cvtsi128_si32(_mm_srli_si128(*a2, 4));
-  *a1 = a5 + EngMulDiv(v9 - a6, a3, a4);
-  a1[1] = HIDWORD(a5) + EngMulDiv(v10 - HIDWORD(a6), v6, v8);
-  a1[2] = EngMulDiv(_mm_cvtsi128_si32(_mm_srli_si128(v7, 8)) - v9, v6, v8) + *a1;
-  v11 = EngMulDiv(_mm_cvtsi128_si32(_mm_srli_si128(v7, 12)) - v10, v6, v8) + a1[1];
-  result = a1;
-  a1[3] = v11;
+  a1->left = a5 + EngMulDiv(v9 - a6, a3, a4);
+  a1->top = HIDWORD(a5) + EngMulDiv(v10 - HIDWORD(a6), v6, v8);
+  a1->right = EngMulDiv(_mm_cvtsi128_si32(_mm_srli_si128(v7, 8)) - v9, v6, v8) + a1->left;
+  v11 = EngMulDiv(_mm_cvtsi128_si32(_mm_srli_si128(v7, 12)) - v10, v6, v8) + a1->top;
+  result = &a1->left;
+  a1->bottom = v11;
   return result;
 }

@@ -20,11 +20,11 @@ void __fastcall Ipv4pProcessOptionsPostForwarding(__int64 a1)
   unsigned int v8; // ecx
   __int64 v9; // r12
   __int64 BestSourceAddressOnInterface; // r15
-  _QWORD *j; // rdi
+  _NET_BUFFER *j; // rdi
   char *v12; // rax
 
   v1 = 20;
-  DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL), 0x14u, 1);
+  DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_NET_BUFFER **)(*(_QWORD *)(a1 + 8) + 8LL), 0x14u, 1);
   v4 = DataBufferIfSafe;
   if ( DataBufferIfSafe )
   {
@@ -56,16 +56,16 @@ void __fastcall Ipv4pProcessOptionsPostForwarding(__int64 a1)
                                          0);
         if ( BestSourceAddressOnInterface )
         {
-          for ( j = *(_QWORD **)(*(_QWORD *)(a1 + 8) + 8LL); ; j = (_QWORD *)*j )
+          for ( j = *(_NET_BUFFER **)(*(_QWORD *)(a1 + 8) + 8LL); ; j = (_NET_BUFFER *)j->Link.Alignment )
           {
             if ( !j )
             {
               IppDereferenceLocalAddress(BestSourceAddressOnInterface);
               return;
             }
-            if ( j != *(_QWORD **)(*(_QWORD *)(a1 + 8) + 8LL) )
+            if ( j != *(_NET_BUFFER **)(*(_QWORD *)(a1 + 8) + 8LL) )
             {
-              v12 = NetioGetDataBufferIfSafe((__int64)j, v6, 1);
+              v12 = NetioGetDataBufferIfSafe(j, v6, 1);
               v4 = v12;
               if ( !v12 )
               {

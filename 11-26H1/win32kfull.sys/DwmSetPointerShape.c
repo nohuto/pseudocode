@@ -45,7 +45,7 @@ __int64 __fastcall DwmSetPointerShape(
   unsigned int v22; // esi
   unsigned int v23; // r15d
   struct _RECTL *v24; // r9
-  struct _POINTL *v25; // rbx
+  struct _RECTL *v25; // rbx
   int v26; // eax
   struct SPRITE *SpriteInternal; // rax
   __int64 v28; // rcx
@@ -107,7 +107,7 @@ __int64 __fastcall DwmSetPointerShape(
       SEMOBJ<7>::SEMOBJ<7>(&v53, v15);
       if ( *(_DWORD *)(*((_QWORD *)v15 + 28) + 160LL) < v22 )
       {
-        v25 = (struct _POINTL *)a9;
+        v25 = a9;
         do
         {
           if ( a7 == -1 && a8 == -1 || (v26 = 1, (v21 & 0x40) != 0) )
@@ -117,7 +117,7 @@ __int64 __fastcall DwmSetPointerShape(
           SpriteInternal = GreCreateSpriteInternal(
                              (Gre::Base *)a1->hdev,
                              0LL,
-                             v25,
+                             (struct _POINTL *)v25,
                              0LL,
                              0x9900u,
                              1,

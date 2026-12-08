@@ -28,7 +28,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   char v9; // si
   char v10; // r14
   enum _MM_ROTATE_DIRECTION v12; // r13d
-  NTSTATUS v13; // r12d
+  int v13; // r12d
   __int64 v14; // rdi
   struct VIDMM_RECYCLE_RANGE *i; // rbx
   __int64 v16; // rdx
@@ -162,7 +162,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
     {
       NumberOfBytes = v25;
       v13 = MmRotatePhysicalView(v19, &NumberOfBytes, NewMdl, MmToRegularMemory, CopyFunction, Context);
-      if ( v13 != STATUS_WAS_LOCKED )
+      if ( v13 != 1073741849 )
       {
         break;
       }
@@ -224,7 +224,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   v54 = v20;
   if ( g_bInjectRotateFailure )
   {
-    v13 = STATUS_UNSUCCESSFUL;
+    v13 = -1073741823;
 LABEL_40:
     if ( (v9 & 2) == 0 )
     {
@@ -239,7 +239,7 @@ LABEL_42:
       goto LABEL_44;
     }
 LABEL_48:
-    if ( v13 == STATUS_PROCESS_IS_TERMINATING && (unsigned int)(v12 - 2) <= 1 )
+    if ( v13 == -1073741558 && (unsigned int)(v12 - 2) <= 1 )
     {
       v36 = *(_QWORD *)(a1 + 144);
       if ( v36 )

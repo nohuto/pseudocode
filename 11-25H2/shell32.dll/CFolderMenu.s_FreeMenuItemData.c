@@ -8,7 +8,7 @@
 
 __int64 __fastcall CFolderMenu::s_FreeMenuItemData(void *p, void *pData)
 {
-  SafeRelease<IViewSettings>((__int64 *)p + 2);
+  SafeRelease<IViewSettings>((IUnknown *)p + 2);
   DeleteObject(*((HGDIOBJ *)p + 3));
   CoTaskMemFree(*((LPVOID *)p + 5));
   CoTaskMemFree(*((LPVOID *)p + 6));

@@ -15,7 +15,7 @@ NTSTATUS __fastcall RaUnitSetTemperatureThresholdIoctl(__int64 a1, __int64 a2)
 {
   int v2; // ebx
   __int64 v4; // rdx
-  int v6; // r12d
+  NTSTATUS v6; // r12d
   int v8; // eax
   PVOID v9; // rsi
   bool v10; // zf
@@ -80,7 +80,7 @@ NTSTATUS __fastcall RaUnitSetTemperatureThresholdIoctl(__int64 a1, __int64 a2)
     }
     goto LABEL_10;
   }
-  v6 = -1073741820;
+  v6 = STATUS_INFO_LENGTH_MISMATCH;
 LABEL_10:
   v10 = StorEtwLoggingEnabled == 0;
   *(_QWORD *)(a2 + 56) = 0LL;

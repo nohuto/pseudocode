@@ -22,7 +22,7 @@ void __fastcall CImmersiveApp::CImmersiveWindowCollection::ShowSystemVisual(__in
 {
   int v3; // ebx
   int v4; // esi
-  _QWORD *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   __int64 v7; // r9
   int v8; // esi
   int v9; // [rsp+20h] [rbp-28h]
@@ -32,20 +32,20 @@ void __fastcall CImmersiveApp::CImmersiveWindowCollection::ShowSystemVisual(__in
   v3 = a3;
   v4 = a2;
   v6 = WPP_GLOBAL_Control;
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = *(_QWORD *)(a1 + 152);
     v11 = a3;
     v10 = a2;
     v9 = *(_DWORD *)(v7 + 584);
-    WPP_SF_SdLL(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, a3, *(const wchar_t **)(v7 + 576), v9, v10, v11);
+    WPP_SF_SdLL(WPP_GLOBAL_Control->Logger, a2, a3, *(const wchar_t **)(v7 + 576), v9, v10, v11);
     v6 = WPP_GLOBAL_Control;
   }
   if ( *(_DWORD *)(a1 + 204) )
   {
-    if ( (*((_BYTE *)v6 + 28) & 1) != 0 && *((_BYTE *)v6 + 25) >= 4u )
+    if ( (v6->Flags[0] & 1) != 0 && v6->Level >= 4u )
     {
-      WPP_SF_(v6[2], 0x14u, &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids);
+      WPP_SF_(v6->Logger, 0x14u, &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids);
     }
     CImmersiveApp::CImmersiveWindowCollection::_AddGhostStatus(a1, v3);
   }

@@ -132,7 +132,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(
   _BYTE v87[16]; // [rsp+C0h] [rbp-368h] BYREF
   void *v88; // [rsp+D0h] [rbp-358h]
   __int64 Source; // [rsp+D8h] [rbp-350h] BYREF
-  _QWORD *v90; // [rsp+E0h] [rbp-348h]
+  ULONG64 v90; // [rsp+E0h] [rbp-348h]
   _BYTE v91[16]; // [rsp+E8h] [rbp-340h] BYREF
   _EX_RUNDOWN_REF *v92; // [rsp+F8h] [rbp-330h] BYREF
   _BYTE v93[24]; // [rsp+100h] [rbp-328h] BYREF
@@ -144,7 +144,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(
   __int64 v99[20]; // [rsp+350h] [rbp-D8h] BYREF
 
   v76 = a2;
-  v90 = (_QWORD *)a1;
+  v90 = a1;
   CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
   v74 = CurrentThreadPreviousMode;
   Current = DXGPROCESS::GetCurrent();
@@ -550,9 +550,9 @@ LABEL_149:
 LABEL_46:
             if ( v29 == 1 )
             {
-              v30 = v90;
-              v31 = (char *)v90 + 68;
-              if ( (unsigned __int64)v90 + 68 >= MmUserProbeAddress )
+              v30 = (_QWORD *)v90;
+              v31 = (volatile void *)(v90 + 68);
+              if ( v90 + 68 >= MmUserProbeAddress )
               {
                 v31 = (volatile void *)MmUserProbeAddress;
               }
@@ -588,7 +588,7 @@ LABEL_46:
                 }
                 RtlCopyVolatileMemory(v44, &Source, 8uLL);
                 v23 = (ADAPTER_RENDER **)v75;
-                v30 = v90;
+                v30 = (_QWORD *)v90;
               }
               if ( v6[8] )
               {

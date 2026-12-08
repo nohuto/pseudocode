@@ -13,7 +13,7 @@
  */
 
 __int64 __fastcall wil::details::RunWhenComplete_Microsoft::WRL::FtmBase_Windows::Foundation::IAsyncOperation_enum_Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult_____lambda_85233daced2754a7fddcd112f49ee5d9____(
-        __int64 a1,
+        IAgileReference *a1,
         __int64 *a2)
 {
   __int64 v4; // rcx
@@ -47,7 +47,7 @@ __int64 __fastcall wil::details::RunWhenComplete_Microsoft::WRL::FtmBase_Windows
   lambda_85233daced2754a7fddcd112f49ee5d9_::__lambda_85233daced2754a7fddcd112f49ee5d9_((__int64 *)v9);
   if ( v6 )
   {
-    v7 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a1 + 48LL))(a1, v6);
+    v7 = ((__int64 (__fastcall *)(IAgileReference *, __int64))a1->lpVtbl[1].Release)(a1, v6);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
   }
   else

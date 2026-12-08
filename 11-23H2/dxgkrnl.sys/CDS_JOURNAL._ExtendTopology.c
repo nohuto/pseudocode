@@ -35,7 +35,7 @@ __int64 __fastcall CDS_JOURNAL::_ExtendTopology(struct CCD_TOPOLOGY *this, const
   __int64 v7; // rsi
   __int64 v8; // rdi
   __int64 v9; // rax
-  int v10; // eax
+  int ClientVidPn; // eax
   unsigned int v11; // edi
   char IsPrimaryClonePathByModality; // r12
   __int64 v13; // rax
@@ -69,14 +69,13 @@ __int64 __fastcall CDS_JOURNAL::_ExtendTopology(struct CCD_TOPOLOGY *this, const
   bool v42; // [rsp+68h] [rbp-98h]
   VIDPN_MGR *v43; // [rsp+70h] [rbp-90h] BYREF
   DMMVIDPNTOPOLOGY *v44; // [rsp+78h] [rbp-88h]
-  __int64 v45; // [rsp+80h] [rbp-80h] BYREF
-  __int64 v46; // [rsp+88h] [rbp-78h] BYREF
-  unsigned __int64 v47; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v48[144]; // [rsp+A0h] [rbp-60h] BYREF
+  _LIST_ENTRY v45; // [rsp+80h] [rbp-80h] BYREF
+  unsigned __int64 v46; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v47[144]; // [rsp+A0h] [rbp-60h] BYREF
 
   Global = DXGGLOBAL::GetGlobal();
   v5 = (unsigned int *)((char *)a2 + 20);
-  v6 = DXGGLOBAL::ReferenceAdapterByLuid(Global, *(struct _LUID *)((char *)a2 + 20), &v47);
+  v6 = DXGGLOBAL::ReferenceAdapterByLuid(Global, *(struct _LUID *)((char *)a2 + 20), &v46);
   v7 = (__int64)v6;
   if ( !v6 )
   {
@@ -84,8 +83,8 @@ __int64 __fastcall CDS_JOURNAL::_ExtendTopology(struct CCD_TOPOLOGY *this, const
     LODWORD(v8) = -1073741810;
     return (unsigned int)v8;
   }
-  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v48, v6, 0LL);
-  LODWORD(v8) = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v48, 0LL);
+  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v47, v6, 0LL);
+  LODWORD(v8) = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v47, 0LL);
   if ( (int)v8 < 0 )
   {
     goto LABEL_58;
@@ -98,17 +97,17 @@ __int64 __fastcall CDS_JOURNAL::_ExtendTopology(struct CCD_TOPOLOGY *this, const
     goto LABEL_58;
   }
   v43 = *(VIDPN_MGR **)(v9 + 104);
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v46, (__int64)v43);
-  v45 = 0LL;
-  v10 = VIDPN_MGR::CreateClientVidPn(v43, &v45);
-  LODWORD(v8) = v10;
-  if ( v10 < 0 )
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v45.Blink, (__int64)v43);
+  v45.Flink = 0LL;
+  ClientVidPn = VIDPN_MGR::CreateClientVidPn(v43, (__int64 *)&v45);
+  LODWORD(v8) = ClientVidPn;
+  if ( ClientVidPn < 0 )
   {
-    WdLogSingleEntry5(2LL, v10, v7, *(int *)(v7 + 408), *(unsigned int *)(v7 + 404), *((_QWORD *)this + 8));
+    WdLogSingleEntry5(2LL, ClientVidPn, v7, *(int *)(v7 + 408), *(unsigned int *)(v7 + 404), *((_QWORD *)this + 8));
     goto LABEL_36;
   }
-  v44 = (DMMVIDPNTOPOLOGY *)(v45 + 96);
-  if ( v45 == -96 )
+  v44 = (DMMVIDPNTOPOLOGY *)&v45.Flink[6];
+  if ( v45.Flink == (_LIST_ENTRY *)-96LL )
   {
     WdLogSingleEntry4(2LL, v7, *(int *)(v7 + 408), *(unsigned int *)(v7 + 404), *((_QWORD *)this + 8));
     LODWORD(v8) = -1073741823;
@@ -319,9 +318,9 @@ LABEL_52:
   }
 LABEL_36:
   auto_rc<DMMVIDPN>::reset(&v45, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v46 + 40));
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)&v45.Blink[2].Blink);
 LABEL_58:
-  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v48);
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v47);
   DXGADAPTER::ReleaseReference((DXGADAPTER *)v7);
   return (unsigned int)v8;
 }

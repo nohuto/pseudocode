@@ -44,7 +44,7 @@ __int64 __fastcall CGradientSource::Generate(
   signed __int32 v22; // eax
   signed __int32 v23; // eax
   struct CD2DBrush *v24; // rbx
-  __int64 v25; // r14
+  struct IAtlasEntryOwner *v25; // r14
   __int64 v26; // rdx
   void *v27; // r8
   struct ID2D1Brush *v28; // rsi
@@ -138,15 +138,15 @@ LABEL_9:
       if ( v23 >= 0 )
       {
         v24 = v33;
-        v25 = (__int64)v35;
+        v25 = v35;
         (*(void (__fastcall **)(struct CD2DBrush *, unsigned __int64))(*(_QWORD *)v33 + 72LL))(
           v33,
           ((unsigned __int64)v35 + 8) & -(__int64)(v35 != 0LL));
         v33 = 0LL;
-        v26 = (__int64)(*(_QWORD *)(v25 + 32) - *(_QWORD *)(v25 + 24)) >> 3;
+        v26 = (__int64)(*((_QWORD *)v25 + 4) - *((_QWORD *)v25 + 3)) >> 3;
         v35 = 0LL;
         *detail::vector_facade<wil::com_ptr_t<CD2DBrush,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CD2DBrush,wil::err_returncode_policy>,2,1,detail::liberal_expansion_policy>>::reserve_region(
-           (detail::liberal_expansion_policy *)(v25 + 24),
+           (struct IAtlasEntryOwner *)((char *)v25 + 24),
            v26,
            v27) = (__int64)v24;
         wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v35);

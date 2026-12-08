@@ -24,7 +24,7 @@ void __fastcall SystemSettings::Personalization::InputProfileAvailabilityManager
         const char *a4)
 {
   signed int v5; // eax
-  void (__fastcall *v6)(__int64, __int64 *); // rax
+  const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *v6)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **); // rax
   __int64 v7; // rcx
   signed int v8; // eax
   __int64 v9; // rbx
@@ -34,9 +34,9 @@ void __fastcall SystemSettings::Personalization::InputProfileAvailabilityManager
   __int64 v13; // [rsp+30h] [rbp-20h] BYREF
   __int128 v14; // [rsp+38h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  void (__fastcall *v16)(__int64, __int64 *); // [rsp+70h] [rbp+20h] BYREF
-  void (__fastcall *v17)(__int64, __int64 *); // [rsp+78h] [rbp+28h] BYREF
-  void (__fastcall *v18)(__int64, __int64 *); // [rsp+80h] [rbp+30h] BYREF
+  const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *v16)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **); // [rsp+70h] [rbp+20h] BYREF
+  const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *v17)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **); // [rsp+78h] [rbp+28h] BYREF
+  const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *v18)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **); // [rsp+80h] [rbp+30h] BYREF
   __int64 *v19; // [rsp+88h] [rbp+38h]
 
   if ( *(_QWORD *)this )
@@ -54,10 +54,11 @@ void __fastcall SystemSettings::Personalization::InputProfileAvailabilityManager
     v18 = 0LL;
     LODWORD(v13) = 0;
     v14 = 0LL;
-    v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Internal::Text::Core::CoreKeyboardInputProfileManager,winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics>
-                                                       + 48LL))(
+    v5 = (*(__int64 (__fastcall **)(__int64, const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall **)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **), __int64, const char *))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Internal::Text::Core::CoreKeyboardInputProfileManager,winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics> + 48LL))(
            winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Internal::Text::Core::CoreKeyboardInputProfileManager,winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics>,
-           (__int64 *)&v18);
+           &v18,
+           a3,
+           a4);
     winrt::check_hresult((signed int *)&v16, v5, (unsigned int *)&v13);
     v17 = v18;
     _InterlockedDecrement64(&qword_1803A1E88);
@@ -65,15 +66,15 @@ void __fastcall SystemSettings::Personalization::InputProfileAvailabilityManager
   else
   {
     _InterlockedDecrement64(&qword_1803A1E88);
-    v16 = (void (__fastcall *)(__int64, __int64 *))_lambda_ac9df8f43c44183f35c1c694c32310ab_::_lambda_invoker_cdecl_;
+    v16 = _lambda_ac9df8f43c44183f35c1c694c32310ab_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Internal::Text::Core::CoreKeyboardInputProfileManager,winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics>::call<winrt::Windows::UI::Internal::Text::Core::CoreKeyboardInputProfileManager (*)(winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics const &)>(
       0LL,
       (__int64)&v17,
-      &v16);
+      (void (__fastcall **)(__int64, __int64 *))&v16);
   }
   winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this, (__int64 *)&v17);
   _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v17);
-  v6 = (void (__fastcall *)(__int64, __int64 *))operator new(24LL);
+  v6 = (const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **))operator new(24LL);
   v16 = v6;
   *((_DWORD *)v6 + 2) = 1;
   *((_QWORD *)v6 + 2) = this;
@@ -84,13 +85,13 @@ void __fastcall SystemSettings::Personalization::InputProfileAvailabilityManager
   v7 = *(_QWORD *)this;
   LODWORD(v13) = 0;
   v14 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64, void (__fastcall *)(__int64, __int64 *), void (__fastcall **)(__int64, __int64 *)))(*(_QWORD *)v7 + 64LL))(
+  v8 = (*(__int64 (__fastcall **)(__int64, const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **), const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall **)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **)))(*(_QWORD *)v7 + 64LL))(
          v7,
          v6,
          &v17);
   winrt::check_hresult((signed int *)&v16, v8, (unsigned int *)&v13);
   v9 = (__int64)v17;
-  v16 = (void (__fastcall *)(__int64, __int64 *))v12;
+  v16 = (const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **))v12;
   v12[0] = 0LL;
   winrt::weak_ref<winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManager>::from_com_ref<winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManager const &>(
     v12,
@@ -100,7 +101,7 @@ void __fastcall SystemSettings::Personalization::InputProfileAvailabilityManager
   v12[0] = 0LL;
   *(_QWORD *)&v14 = v9;
   v13 = 0LL;
-  v16 = v10;
+  v16 = (const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *(__fastcall *)(const struct winrt::Windows::UI::Internal::Text::Core::ICoreKeyboardInputProfileManagerStatics *, __int64 **))v10;
   winrt::Windows::Foundation::IUnknown::operator=(&v13, (__int64 *)this + 1);
   winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 1, (__int64 *)&v16);
   if ( v16 )

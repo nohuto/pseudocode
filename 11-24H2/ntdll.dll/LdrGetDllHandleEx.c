@@ -77,7 +77,7 @@ LABEL_11:
     v13 = BaseAddress;
     if ( v12 )
     {
-      Count = LdrpPinModule((__int64)BaseAddress);
+      Count = LdrpPinModule((PLDR_DATA_TABLE_ENTRY)BaseAddress);
     }
     else
     {

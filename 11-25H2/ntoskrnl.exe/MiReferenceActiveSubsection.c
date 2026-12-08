@@ -38,10 +38,10 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 *BugCheckParameter2, int 
 {
   __int64 v3; // rsi
   __int64 v4; // r13
-  KIRQL v5; // r15
+  unsigned __int8 v5; // r15
   __int64 v8; // rdi
   __int64 v9; // rbp
-  __int64 SubsectionHoldingCrossPartitionReferences; // r15
+  ULONG_PTR SubsectionHoldingCrossPartitionReferences; // r15
   int v11; // r9d
   int v12; // ebx
   __int64 v13; // rsi
@@ -105,7 +105,7 @@ LABEL_32:
       v19 = (LONG *)(v3 + 72);
       if ( v5 == 17 )
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *v19 = 0;
         }
@@ -116,7 +116,7 @@ LABEL_32:
       }
       else
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *v19 = 0;
         }
@@ -165,7 +165,7 @@ LABEL_41:
       {
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         v24 = 0;
         if ( _interlockedbittestandset(v19, 0x1Fu) )
@@ -245,7 +245,7 @@ LABEL_76:
     }
   }
   v9 = *(_QWORD *)(v8 + 64);
-  SubsectionHoldingCrossPartitionReferences = (__int64)BugCheckParameter2;
+  SubsectionHoldingCrossPartitionReferences = (ULONG_PTR)BugCheckParameter2;
   if ( (a2 & 8) == 0
     || (v15 = *(_BYTE *)(v8 + 62), (v15 & 0xC) != 0)
     || !v9 && (*(_DWORD *)(v8 + 92) & 0x10000) != 0

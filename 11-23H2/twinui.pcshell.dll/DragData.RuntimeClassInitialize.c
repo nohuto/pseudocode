@@ -26,7 +26,7 @@ __int64 __fastcall DragData::RuntimeClassInitialize(__int64 a1, IUnknown *a2, __
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v18; // [rsp+50h] [rbp+8h] BYREF
 
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)(a1 + 16), (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)(a1 + 16), a2);
   Microsoft::WRL::ComPtr<IAppLayout>::operator=((__int64 *)(a1 + 40), a3);
   Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)(a1 + 48), a4);
   ppvOut[0] = 0LL;

@@ -30,7 +30,7 @@ __int64 __fastcall PspCreateActivityReference(__int64 a1, __int64 *a2)
   v11 = 0LL;
   result = ObCreateObjectEx(
              0,
-             (_DWORD *)PspActivityReferenceObjectType,
+             (POBJECT_TYPE)PspActivityReferenceObjectType,
              (__int64)v8,
              PreviousMode,
              v7,

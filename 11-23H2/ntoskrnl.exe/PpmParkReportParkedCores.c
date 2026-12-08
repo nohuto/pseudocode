@@ -45,12 +45,12 @@ char PpmParkReportParkedCores()
   }
   LODWORD(v13[0]) = 2097153;
   memset((char *)v13 + 4, 0, 0x104uLL);
-  v1 = KiAndAffinityEx(&PpmPerfChangedCoreParkingMask, (unsigned __int16 *)&PpmPerfNewCoreParkingMask, v13, 0x20u);
+  v1 = KiAndAffinityEx(&PpmPerfChangedCoreParkingMask, (unsigned __int16 *)PpmPerfNewCoreParkingMask, v13, 0x20u);
   v14[0] = 2097153;
   v2 = v1;
   memset(&v14[1], 0, 0x104uLL);
   KiSubtractAffinityEx(
-    (unsigned __int16 *)&PpmPerfNewCoreParkingMask,
+    (unsigned __int16 *)PpmPerfNewCoreParkingMask,
     (char *)&PpmPerfChangedCoreParkingMask,
     v14,
     0x20u);

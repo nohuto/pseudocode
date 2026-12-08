@@ -14,11 +14,10 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
 {
   __int64 v1; // rbx
   unsigned __int8 CurrentIrql; // di
-  __int64 v3; // rdx
-  __int64 v4; // rax
+  __int64 v3; // rax
   unsigned __int64 DemandZeroPte; // rax
   __int64 result; // rax
-  unsigned int v7; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = 48 * a1 - 0x220000000000LL;
   CurrentIrql = KeGetCurrentIrql();
@@ -30,12 +29,12 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v7 = 0;
+  v6.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v7);
+      KeYieldProcessorEx(&v6);
     }
     while ( *(__int64 *)(v1 + 24) < 0 );
   }
@@ -45,10 +44,10 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
   *(_QWORD *)(v1 + 24) &= 0xFFFFFF0000000000uLL;
   MiClearPfnReuseFields(v1);
   *(_QWORD *)(v1 + 16) = 0LL;
-  v4 = *(_QWORD *)(v1 + 16);
-  if ( v4 )
+  v3 = *(_QWORD *)(v1 + 16);
+  if ( v3 )
   {
-    DemandZeroPte = v4 & 0xFFFFFFFFFFFFFC1FuLL | 0x80;
+    DemandZeroPte = v3 & 0xFFFFFFFFFFFFFC1FuLL | 0x80;
   }
   else
   {
@@ -61,8 +60,7 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v3) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

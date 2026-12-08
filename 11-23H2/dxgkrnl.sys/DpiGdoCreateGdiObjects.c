@@ -99,7 +99,7 @@ LABEL_19:
       IoInitializeRemoveLockEx((PIO_REMOVE_LOCK)DeviceExtension + 2, 0x74727044u, 1u, 0, 0x20u);
       *((_QWORD *)DeviceExtension + 13) = DpiGdoDispatchCreate;
       *((_QWORD *)DeviceExtension + 14) = DpiGdoDispatchInternalIoctl;
-      *((_QWORD *)DeviceExtension + 15) = &DpiGdoDispatchIoctl;
+      *((_QWORD *)DeviceExtension + 15) = DpiGdoDispatchIoctl;
       *((_DWORD *)DeviceExtension + 38) = *(_DWORD *)(a3 + 4 * v6);
       *((_DWORD *)DeviceExtension + 39) = v6;
       if ( (unsigned int)v6 >= 0x10 )
@@ -117,7 +117,7 @@ LABEL_19:
         WdLogSingleEntry1(2LL, v13);
         goto LABEL_23;
       }
-      LODWORD(v5) = DpiGdoSetupGdiParameters((__int64)DeviceObject, (__int64)&DeviceName, v6);
+      LODWORD(v5) = DpiGdoSetupGdiParameters(DeviceObject, &DeviceName, v6);
       if ( (int)v5 < 0 )
       {
         goto LABEL_22;

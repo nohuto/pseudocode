@@ -36,6 +36,8 @@ Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *__fastcall Wind
   {
     (*(void (__fastcall **)(struct Windows::Media::Devices::IAudioDeviceModule *))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 9, (__int64)a3);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)this + 9,
+    (struct IAudioProcessingObject *)a3);
   return this;
 }

@@ -2695,7 +2695,7 @@ LABEL_1616:
               }
               v1631 = 0LL;
               g_WarbirdNotificationInformation = v119;
-              ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+              ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
               v127 = 0LL;
               if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
               {
@@ -6335,7 +6335,7 @@ LABEL_755:
                                 {
                                   v691 = 0LL;
                                   v692 = *v690;
-                                  v693 = &`CUxDisplayStringsT<CEmptyType>::GetAllPreferredStrings'::`2'::wStringIds;
+                                  v693 = `CUxDisplayStringsT<CEmptyType>::GetAllPreferredStrings'::`2'::wStringIds;
                                   while ( v692 != *v693 )
                                   {
                                     v691 = (unsigned int)(v691 + 1);

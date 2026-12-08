@@ -48,7 +48,7 @@ BOOLEAN __fastcall ObpCheckTraverseAccess(
   }
   else
   {
-    if ( SeFastTraverseCheck((__int64)SecurityDescriptor, (__int64)a3, 2) )
+    if ( SeFastTraverseCheck((__int64)SecurityDescriptor, a3, 2) )
     {
       v12 = 1;
     }

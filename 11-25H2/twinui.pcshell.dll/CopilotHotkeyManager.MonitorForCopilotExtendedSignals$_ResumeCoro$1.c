@@ -89,7 +89,7 @@ void __fastcall CopilotHotkeyManager::MonitorForCopilotExtendedSignals__ResumeCo
             CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const * const &,unsigned int,unsigned int,_GUID &>(
               (int *)(a1 + 121),
               (const WCHAR **)(a1 + 72),
-              (int *)(a1 + 68),
+              (struct IUnknown *)(a1 + 68),
               (int *)(a1 + 64),
               (__int128 *)(v2 + 180));
             if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID63706612>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID63706612>::GetImpl'::`2'::impl) )
@@ -123,7 +123,7 @@ void __fastcall CopilotHotkeyManager::MonitorForCopilotExtendedSignals__ResumeCo
           CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const * const &,unsigned int,unsigned int,_GUID &>(
             (int *)(a1 + 121),
             (const WCHAR **)(a1 + 96),
-            (int *)(a1 + 92),
+            (struct IUnknown *)(a1 + 92),
             (int *)(a1 + 88),
             (__int128 *)(v2 + 180));
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID63706612>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID63706612>::GetImpl'::`2'::impl) )
@@ -146,7 +146,7 @@ void __fastcall CopilotHotkeyManager::MonitorForCopilotExtendedSignals__ResumeCo
           v2,
           (_BYTE *)(a1 + 32),
           *(_DWORD *)(a1 + 121));
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v2 + 568));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v2 + 568));
         wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)(v2 + 568));
         *(_QWORD *)(a1 + 40) = 0LL;
         wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::operator=(

@@ -76,7 +76,13 @@ __int64 __fastcall xxxDDETrackSendHook(struct tagWND *a1, __int64 a2, __int64 a3
   v22 = DdeConv;
   if ( DdeConv )
   {
-    AnticipatePost(DdeConv, xxxDupConvTerminate, 0LL, 0LL, 0LL, 0);
+    AnticipatePost(
+      DdeConv,
+      (unsigned int (*)(unsigned int *, __int64 *, struct tagDDECONV *))xxxDupConvTerminate,
+      0LL,
+      0LL,
+      0LL,
+      0);
     _PostTransformableMessageExtended(v10, 0x3E1u, *(_QWORD *)a1, 0LL, 0LL, 1);
     return 0LL;
   }

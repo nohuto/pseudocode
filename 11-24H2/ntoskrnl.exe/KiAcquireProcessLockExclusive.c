@@ -15,7 +15,7 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-void __fastcall KiAcquireProcessLockExclusive(__int64 a1, unsigned __int8 *a2)
+void __fastcall KiAcquireProcessLockExclusive(struct _KPROCESS *a1, unsigned __int8 *a2)
 {
   unsigned __int8 CurrentIrql; // bl
 
@@ -26,5 +26,5 @@ void __fastcall KiAcquireProcessLockExclusive(__int64 a1, unsigned __int8 *a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   *a2 = CurrentIrql;
-  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
+  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
 }

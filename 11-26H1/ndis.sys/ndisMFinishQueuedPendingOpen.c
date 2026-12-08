@@ -46,7 +46,7 @@ void __fastcall ndisMFinishQueuedPendingOpen(struct _NDIS_OPEN_BLOCK **P)
   }
   ExFreePoolWithTag(P, 0);
   ndisDereferenceAfNotification(v1);
-  ndisMDereferenceOpenUnlocked((__int64)v1, 0);
+  ndisMDereferenceOpenUnlocked(v1, 0);
   ndisDereferencePackage((PVOID *)&ndisPkgs);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {

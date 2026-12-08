@@ -68,16 +68,16 @@ __int64 __fastcall GetActiveVidPnBasedDisplayModeList(
   char v41; // r12
   __int64 v42; // rax
   int v43; // eax
-  __int64 v44; // rbx
+  DXGADAPTER *v44; // rbx
   unsigned int v45; // r14d
   __int64 v46; // rcx
   __int64 v47; // r15
   __int64 v48; // r13
   struct D3DKMDT_HVIDPNTOPOLOGY__ *v49; // [rsp+20h] [rbp-E0h]
   struct _DXGDMM_VIDPNTOPOLOGY_INTERFACE *v50; // [rsp+28h] [rbp-D8h]
-  struct _DXGDMM_VIDPNTOPOLOGY_INTERFACE *v51; // [rsp+28h] [rbp-D8h]
+  DXGADAPTER *v51; // [rsp+28h] [rbp-D8h]
   unsigned int v52[2]; // [rsp+30h] [rbp-D0h]
-  __int64 v53; // [rsp+30h] [rbp-D0h]
+  DXGADAPTER *v53; // [rsp+30h] [rbp-D0h]
   unsigned __int8 v54[8]; // [rsp+38h] [rbp-C8h]
   __int64 v55; // [rsp+38h] [rbp-C8h]
   unsigned __int8 v56[8]; // [rsp+40h] [rbp-C0h]
@@ -178,7 +178,7 @@ __int64 __fastcall GetActiveVidPnBasedDisplayModeList(
     v39 = L"Failed call to create copy of the last VidPN committed by the client for adapter 0x%I64x (status = 0x%I64x)";
     v55 = 0LL;
     v53 = 0LL;
-    v51 = (struct _DXGDMM_VIDPNTOPOLOGY_INTERFACE *)v10;
+    v51 = (DXGADAPTER *)v10;
     v49 = (struct D3DKMDT_HVIDPNTOPOLOGY__ *)a1;
     goto LABEL_47;
   }
@@ -201,8 +201,8 @@ __int64 __fastcall GetActiveVidPnBasedDisplayModeList(
     v39 = L"Status=0x%I64x pfnGetTopology failed hVidPn=0x%I64x pAdapter=0x%I64x VidPnSrcId=%0x%I64x pDmmVidPnInterface=0x%I64x";
     v57 = v66;
     v55 = VidPnSourceId;
-    v53 = (__int64)a1;
-    v51 = (struct _DXGDMM_VIDPNTOPOLOGY_INTERFACE *)v12;
+    v53 = a1;
+    v51 = (DXGADAPTER *)v12;
     v49 = (struct D3DKMDT_HVIDPNTOPOLOGY__ *)v10;
     goto LABEL_47;
   }
@@ -330,19 +330,28 @@ LABEL_7:
     v57 = 0LL;
     v39 = L"Failed to ensure unpinned paths from source 0x%I64x of adapter 0x%I64x (status = 0x%I64x)";
     v55 = 0LL;
-    v53 = v10;
+    v53 = (DXGADAPTER *)v10;
 LABEL_46:
     v51 = a1;
     v49 = (struct D3DKMDT_HVIDPNTOPOLOGY__ *)VidPnSourceId;
 LABEL_47:
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v39, (__int64)v49, (__int64)v51, v53, v55, (__int64)v57);
+    DxgkLogInternalTriageEvent(
+      0LL,
+      0x40000LL,
+      0xFFFFFFFFLL,
+      v39,
+      (__int64)v49,
+      (__int64)v51,
+      (__int64)v53,
+      v55,
+      (__int64)v57);
     goto LABEL_18;
   }
   v20 = 1;
   v43 = DmmConvertDWMCloneToUnpinnedHardwareCloneOnSource(a1, v106, v17, v76, v107);
   if ( v43 < 0 )
   {
-    v44 = v43;
+    v44 = (DXGADAPTER *)v43;
     LODWORD(v10) = -1071775483;
     WdLogSingleEntry4(2LL, VidPnSourceId, (__int64)a1, v43, -1071775483LL);
     v57 = 0LL;

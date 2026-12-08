@@ -21,7 +21,7 @@ __int64 __fastcall DrvDbDeleteObjectRegKey(__int64 *a1, int a2, wchar_t *a3, uns
   const UNICODE_STRING *v10; // r15
   unsigned int v11; // ebx
   int v12; // eax
-  const UNICODE_STRING *v13; // r14
+  __int64 *v13; // r14
   int v14; // eax
   int v15; // edi
   __int64 v16; // r8
@@ -56,12 +56,12 @@ __int64 __fastcall DrvDbDeleteObjectRegKey(__int64 *a1, int a2, wchar_t *a3, uns
     }
     else
     {
-      v13 = (const UNICODE_STRING *)a1[2];
-      if ( v13 != (const UNICODE_STRING *)(a1 + 2) )
+      v13 = (__int64 *)a1[2];
+      if ( v13 != a1 + 2 )
       {
         while ( 1 )
         {
-          v10 = v13;
+          v10 = (const UNICODE_STRING *)v13;
           v14 = DrvDbAcquireDatabaseNodeBaseKey(a1, (__int64)v13, v5, &v18);
           v15 = v14;
           if ( v14 == -1073740697 )
@@ -89,8 +89,8 @@ __int64 __fastcall DrvDbDeleteObjectRegKey(__int64 *a1, int a2, wchar_t *a3, uns
               v7 = 1;
             }
           }
-          v13 = *(const UNICODE_STRING **)&v13->Length;
-          if ( v13 == (const UNICODE_STRING *)(a1 + 2) )
+          v13 = (__int64 *)*v13;
+          if ( v13 == a1 + 2 )
           {
             break;
           }

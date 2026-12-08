@@ -23,7 +23,8 @@ __int64 __fastcall RtlpCtContextInit(_QWORD *a1, int a2)
     *((_QWORD *)Atom + 2) = 0LL;
     Event = ZwCreateEvent((PHANDLE)Atom + 2, 0x1F0003u, 0LL, NotificationEvent, 0);
     if ( Event < 0
-      || (Event = TpAllocWork((PTP_WORK *)Atom, RtlpRtlpCtWaitForWnfQuiescentWorker, Atom, 0LL), Event < 0)
+      || (Event = TpAllocWork((PTP_WORK *)Atom, (PTP_WORK_CALLBACK)RtlpRtlpCtWaitForWnfQuiescentWorker, Atom, 0LL),
+          Event < 0)
       || (Event = RtlpSubscribeWnfStateChangeNotificationInternal(
                     (_QWORD *)Atom + 1,
                     0x41840B3EA3BCB875LL,

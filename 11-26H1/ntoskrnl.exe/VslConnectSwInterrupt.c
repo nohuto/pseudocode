@@ -26,7 +26,7 @@ __int64 __fastcall VslConnectSwInterrupt(ULONG_PTR BugCheckParameter2, ULONG_PTR
   __int64 Prcb; // rax
   int v9; // edx
   __int64 v10; // xmm6_8
-  ULONG_PTR v11; // rsi
+  unsigned __int64 v11; // rsi
   __int128 v12; // xmm7
   __int64 v13; // r14
   __int128 v14; // xmm8

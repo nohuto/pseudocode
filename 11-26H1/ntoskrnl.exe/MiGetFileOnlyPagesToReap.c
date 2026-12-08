@@ -21,8 +21,7 @@ __int64 __fastcall MiGetFileOnlyPagesToReap(_QWORD *a1)
   __int64 *v7; // rbp
   unsigned __int64 v8; // rbx
   unsigned __int8 CurrentIrql; // r14
-  __int64 v10; // rdx
-  unsigned int v11; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+60h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v2 = 0LL;
@@ -61,7 +60,6 @@ __int64 __fastcall MiGetFileOnlyPagesToReap(_QWORD *a1)
   v7 = &v3[-6 * v2];
   v8 = (unsigned __int64)(v7 + 6);
   CurrentIrql = KeGetCurrentIrql();
-  v10 = 2LL;
   if ( CurrentIrql != 2 )
   {
     __writecr8(2uLL);
@@ -72,12 +70,12 @@ __int64 __fastcall MiGetFileOnlyPagesToReap(_QWORD *a1)
   }
   while ( v8 <= (unsigned __int64)v3 )
   {
-    v11 = 0;
+    v10.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v11);
+        KeYieldProcessorEx(&v10);
       }
       while ( *(__int64 *)(v8 + 24) < 0 );
     }
@@ -86,8 +84,7 @@ __int64 __fastcall MiGetFileOnlyPagesToReap(_QWORD *a1)
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v10) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   *a1 = v2;

@@ -109,7 +109,7 @@ void __fastcall CSaDeviceProxy::~CSaDeviceProxy(CSaDeviceProxy *this)
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xB53,
-        (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphmanagement.cpp",
+        (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphmanagement.cpp",
         v10);
       v1 = this;
       v3 = v16;

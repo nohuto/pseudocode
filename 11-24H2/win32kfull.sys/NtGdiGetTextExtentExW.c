@@ -29,7 +29,7 @@ __int64 __fastcall NtGdiGetTextExtentExW(
   __int64 v12; // rsi
   int v13; // r15d
   unsigned int TextExtent; // edi
-  ULONG64 v15; // rcx
+  char *v15; // rcx
   unsigned int v16; // r12d
   volatile void *v17; // rax
   _DWORD *v18; // rdx
@@ -104,8 +104,8 @@ __int64 __fastcall NtGdiGetTextExtentExW(
       }
       if ( v12 )
       {
-        v15 = (ULONG64)a2 + 2 * v8;
-        if ( v15 < (unsigned __int64)a2 || v15 > MmUserProbeAddress )
+        v15 = (char *)a2 + 2 * v8;
+        if ( v15 < a2 || (unsigned __int64)v15 > MmUserProbeAddress )
         {
           *(_BYTE *)MmUserProbeAddress = 0;
         }

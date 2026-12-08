@@ -21,24 +21,24 @@ void __fastcall CConstraintModelResourceManager::GetEndpointStatus(
 {
   __int64 v8; // rcx
   unsigned int v9; // edi
-  _QWORD *p_Type; // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rax
   int v11; // ebx
   __int64 v12; // rax
   __int64 v13; // rcx
   __int64 v14; // rsi
   LPCRITICAL_SECTION v15[5]; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD *v16; // [rsp+50h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v16; // [rsp+50h] [rbp+8h] BYREF
 
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v15,
+    (struct _GUID *)v15,
     this + 2);
   v9 = -1;
-  p_Type = &this[3].DebugInfo->Type;
-  v16 = p_Type;
+  DebugInfo = this[3].DebugInfo;
+  v16 = DebugInfo;
   v11 = 0;
-  while ( p_Type )
+  while ( DebugInfo )
   {
-    v12 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v8, (__int64)p_Type);
+    v12 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v8, (__int64)DebugInfo);
     v14 = v12;
     if ( !*(_DWORD *)(v12 + 292) && EndpointInfo::operator==((__int64)a2, v12 + 304) && *(_DWORD *)(v14 + 432) < v9 )
     {
@@ -46,8 +46,8 @@ void __fastcall CConstraintModelResourceManager::GetEndpointStatus(
     }
     ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::GetNext(
       v13,
-      &v16);
-    p_Type = v16;
+      (_QWORD **)&v16);
+    DebugInfo = v16;
   }
   LOBYTE(v11) = v9 != -1;
   *a3 = v11;

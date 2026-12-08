@@ -13,16 +13,16 @@
 
 _QWORD *__fastcall std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<HMONITOR__ * const,CGlobalRudeWindowManager::MonitorRudeWindowData>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<HMONITOR__ * const,CGlobalRudeWindowManager::MonitorRudeWindowData>>>>>>>::_Insert_n(
         __int64 *a1,
-        _QWORD *a2,
+        EVENT_DESCRIPTOR *a2,
         _QWORD *a3,
         unsigned __int64 a4,
         __int64 *a5)
 {
-  _QWORD *v9; // rcx
+  __int64 v9; // rcx
   __int64 v10; // r15
   _QWORD *v11; // rdx
   unsigned __int64 v12; // rbx
-  __int64 v13; // r13
+  unsigned __int64 v13; // r13
   unsigned __int64 v14; // rdx
   unsigned __int64 v15; // rcx
   __int64 v17; // rdx
@@ -36,8 +36,8 @@ _QWORD *__fastcall std::vector<std::_List_unchecked_iterator<std::_List_val<std:
   _QWORD *v25; // [rsp+60h] [rbp+8h] BYREF
   unsigned __int64 v26; // [rsp+70h] [rbp+18h]
 
-  v9 = (_QWORD *)*a1;
-  v10 = a3 - v9;
+  v9 = *a1;
+  v10 = ((__int64)a3 - v9) >> 3;
   if ( !a4 )
   {
     goto LABEL_7;
@@ -45,13 +45,13 @@ _QWORD *__fastcall std::vector<std::_List_unchecked_iterator<std::_List_val<std:
   v11 = (_QWORD *)a1[1];
   if ( (a1[2] - (__int64)v11) >> 3 < a4 )
   {
-    v17 = v11 - v9;
+    v17 = ((__int64)v11 - v9) >> 3;
     if ( 0x1FFFFFFFFFFFFFFFLL - v17 < a4 )
     {
       std::_Xlength_error("vector<T> too long");
     }
     v18 = v17 + a4;
-    v19 = (a1[2] - (__int64)v9) >> 3;
+    v19 = (a1[2] - v9) >> 3;
     v20 = 0LL;
     v21 = 0LL;
     if ( 0x1FFFFFFFFFFFFFFFLL - (v19 >> 1) >= v19 )
@@ -103,7 +103,7 @@ _QWORD *__fastcall std::vector<std::_List_unchecked_iterator<std::_List_val<std:
       std::_Uninit_move<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>> *,std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>>>,std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>>(
         a3,
         v11,
-        &a3[(unsigned __int64)v13 / 8]);
+        &a3[v13 / 8]);
       std::_Uninit_fill_n<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<HMONITOR__ * const,CGlobalRudeWindowManager::MonitorRudeWindowData>>>> *,unsigned __int64,std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<HMONITOR__ * const,CGlobalRudeWindowManager::MonitorRudeWindowData>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<HMONITOR__ * const,CGlobalRudeWindowManager::MonitorRudeWindowData>>>>>>,std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<HMONITOR__ * const,CGlobalRudeWindowManager::MonitorRudeWindowData>>>>>(
         (__int64 *)a1[1],
         a4 - ((a1[1] - (__int64)a3) >> 3),
@@ -127,12 +127,12 @@ LABEL_8:
     for ( a1[1] = (__int64)std::_Uninit_move<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>> *,std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>>>,std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>>(
                              &v11[v13 / 0xFFFFFFFFFFFFFFF8uLL],
                              v11,
-                             (_QWORD *)a1[1]); v24 != a3; v24[(unsigned __int64)v13 / 8] = *v24 )
+                             (_QWORD *)a1[1]); v24 != a3; v24[v13 / 8] = *v24 )
     {
       --v24;
     }
-    v15 = (unsigned __int64)(v13 + 7) >> 3;
-    if ( a3 > &a3[(unsigned __int64)v13 / 8] )
+    v15 = (v13 + 7) >> 3;
+    if ( a3 > &a3[v13 / 8] )
     {
       v15 = 0LL;
     }
@@ -142,6 +142,6 @@ LABEL_8:
     }
   }
 LABEL_7:
-  *a2 = *a1 + 8 * v10;
-  return a2;
+  *(_QWORD *)&a2->Id = *a1 + 8 * v10;
+  return &a2->Id;
 }

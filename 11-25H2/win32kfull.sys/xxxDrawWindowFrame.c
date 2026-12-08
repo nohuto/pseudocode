@@ -50,7 +50,7 @@ void __fastcall xxxDrawWindowFrame(struct tagWND *a1, Gre::Base *a2, __int16 a3)
       if ( (*(_BYTE *)(v8 + 31) & 0x20) == 0 || (*(_BYTE *)(v8 + 17) & 1) != 0 )
       {
         WindowBorders = GetWindowBorders(*(_DWORD *)(v8 + 28), *(_DWORD *)(v8 + 24));
-        GetRect(a1, (__int64)&qrc, 34);
+        GetRect(a1, &qrc, 34);
         qrc.left += WindowBorders;
         v11 = qrc.top + WindowBorders;
         qrc.right -= WindowBorders;

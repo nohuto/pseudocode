@@ -36,7 +36,7 @@ __int64 PopSystemIdleWorker()
   v3 = dword_140E0B6B8;
   IsSystemIdle = PopIsSystemIdle((__int64)&unk_140E0B6C8, dword_140E0B6B8, &v6, (__int64)&unk_140E0B7C8);
   dword_140E0B7A8 = dword_140E0B6B4;
-  PopReleaseRwLock(&PopSystemIdleLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
   if ( PsWin32CalloutsEstablished )
   {
     PopScanIdleList(v3, v6 / (unsigned int)PopIdleScanInterval);
@@ -44,7 +44,7 @@ __int64 PopSystemIdleWorker()
   PopExecuteSystemIdleAction(dword_140E0B7A8, IsSystemIdle, (__int64)&unk_140E0B7B0);
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemIdleLock);
   dword_140E0B7A8 = 0;
-  PopReleaseRwLock(&PopSystemIdleLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
   if ( v0 )
   {
     KeSetEvent(&PopIdleLoopExecuted, 0, 0);

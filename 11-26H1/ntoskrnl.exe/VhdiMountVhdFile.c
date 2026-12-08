@@ -144,7 +144,7 @@ __int64 __fastcall VhdiMountVhdFile(wchar_t *Src, unsigned int a2, int a3, char 
   }
   *(_QWORD *)Pool2 = 1LL;
   *((_DWORD *)Pool2 + 6) = 32;
-  *(_OWORD *)(Pool2 + 8) = CPER_EMPTY_GUID;
+  *(GUID *)(Pool2 + 8) = CPER_EMPTY_GUID;
   *((_DWORD *)Pool2 + 7) = v5 + 2;
   IsEnabledDeviceUsageNoInline = Feature_VhdBootAttachNullTerminate__private_IsEnabledDeviceUsageNoInline();
   v17 = InputBuffer;

@@ -21,18 +21,18 @@ __int64 __fastcall SurfaceHubPositioner::ShouldHandleActivation(
   PositionerPropertySetHelpers *v8; // rcx
   int DetailsForActivation; // eax
   unsigned int v10; // ebx
-  __int64 v11; // rcx
-  __int64 v13; // rcx
+  IUnknownVtbl *v11; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   struct IUnknown v15; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v16; // [rsp+58h] [rbp+20h] BYREF
+  struct IUnknown v16; // [rsp+58h] [rbp+20h] BYREF
 
-  v16 = 0LL;
+  v16.lpVtbl = 0LL;
   v6 = **a2;
   v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v16);
   if ( v6((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v7) < 0 )
   {
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v16);
     return 0LL;
   }
   LODWORD(v15.lpVtbl) = 0;
@@ -47,20 +47,20 @@ __int64 __fastcall SurfaceHubPositioner::ShouldHandleActivation(
   }
   if ( ((__int64)v15.lpVtbl & 0x10) != 0 )
   {
-    v13 = v16;
-    if ( v16 )
+    lpVtbl = v16.lpVtbl;
+    if ( v16.lpVtbl )
     {
-      v16 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+      v16.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
     return 0LL;
   }
   v10 = *((unsigned __int8 *)this + 464);
-  v11 = v16;
-  if ( v16 )
+  v11 = v16.lpVtbl;
+  if ( v16.lpVtbl )
   {
-    v16 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+    v16.lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))v11->QueryInterface + 2))(v11);
   }
   return v10;
 }

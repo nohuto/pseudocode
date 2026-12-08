@@ -24,14 +24,14 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
   HRESULT v13; // ebx
   __int64 v14; // r15
   _DWORD *v15; // rax
-  __int64 *v16; // r14
+  IUnknown *v16; // r14
   int v17; // r12d
   unsigned int j; // r13d
-  int v19; // eax
+  int lpVtbl; // eax
   unsigned int k; // edi
   __int64 v21; // r10
   LPITEMIDLIST *v22; // rdi
-  __int64 *v23; // r14
+  IUnknown *v23; // r14
   _DWORD *lpMem; // [rsp+48h] [rbp-38h]
   LPVOID ppv; // [rsp+58h] [rbp-28h] BYREF
   unsigned int v28; // [rsp+60h] [rbp-20h] BYREF
@@ -102,7 +102,7 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
         lpMem = v15;
         if ( v15 )
         {
-          v16 = (__int64 *)(v15 + 12);
+          v16 = (IUnknown *)(v15 + 12);
           v17 = 65280;
           for ( j = 0;
                 (*(int (__fastcall **)(_QWORD, _QWORD, unsigned int *))(**((_QWORD **)this + 65) + 128LL))(
@@ -111,8 +111,8 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
                   &v28) >= 0;
                 ++j )
           {
-            *((_DWORD *)v16 - 11) = 31;
-            *((_DWORD *)v16 - 12) = 56;
+            HIDWORD(v16[-6].lpVtbl) = 31;
+            LODWORD(v16[-6].lpVtbl) = 56;
             v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 65) + 144LL))(
                     *((_QWORD *)this + 65),
                     v28);
@@ -120,17 +120,17 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
             {
               break;
             }
-            if ( (*(_DWORD *)v16 == *((_DWORD *)this + 135)) == a2 )
+            if ( (LODWORD(v16->lpVtbl) == *((_DWORD *)this + 135)) == a2 )
             {
-              v19 = *((_DWORD *)v16 - 10);
+              lpVtbl = (int)v16[-5].lpVtbl;
               v16 += 7;
-              v17 &= ~v19;
+              v17 &= ~lpVtbl;
               v14 = (unsigned int)(v14 + 1);
             }
             else
             {
               SafeRelease<IViewSettings>(v16 - 4);
-              ILFree((LPITEMIDLIST)*(v16 - 1));
+              ILFree((LPITEMIDLIST)v16[-1].lpVtbl);
             }
           }
           if ( (_DWORD)v14 )
@@ -157,7 +157,7 @@ __int64 __fastcall CMenuSFToolbar::_GetFolderForCreateViewObject(CMenuSFToolbar 
           if ( (_DWORD)v14 )
           {
             v22 = (LPITEMIDLIST *)(lpMem + 10);
-            v23 = (__int64 *)(lpMem + 4);
+            v23 = (IUnknown *)(lpMem + 4);
             do
             {
               SafeRelease<IViewSettings>(v23);

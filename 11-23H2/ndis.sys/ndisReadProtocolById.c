@@ -43,7 +43,7 @@ __int64 __fastcall ndisReadProtocolById(int a1, __int128 *a2)
   Handle = 0LL;
   v13 = 0;
   v7 = v2;
-  netsetupBuildObjectPath(4, (__int64)a2, a1, 1, v15);
+  netsetupBuildObjectPath(4, (struct _GUID *)a2, a1, 1, v15);
   v3 = KRegKey::Open((KRegKey *)&Handle, 1u, v15, 0LL);
   if ( v3 )
   {

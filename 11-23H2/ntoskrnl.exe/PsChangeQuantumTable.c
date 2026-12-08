@@ -88,6 +88,6 @@ LABEL_9:
       v13 = PspComputeQuantum((__int64)(i - 137), *((_BYTE *)i + 754));
       KeSetQuantumProcess(v14, v13);
     }
-    PspUnlockProcessListShared((__int64)CurrentThread);
+    PspUnlockProcessListShared(CurrentThread);
   }
 }

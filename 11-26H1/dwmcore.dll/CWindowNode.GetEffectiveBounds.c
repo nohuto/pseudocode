@@ -16,7 +16,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, char a2, __int64 *a3, int *a4, bool *a5)
+__int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, char a2, __int64 *a3, struct D2D_RECT_F *a4, bool *a5)
 {
   double v5; // xmm2_8
   bool IsAxisAlignedRectangle; // r14
@@ -29,13 +29,13 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, char a2, __int64 
   IsAxisAlignedRectangle = 1;
   if ( a2 )
   {
-    *(_OWORD *)a4 = *(_OWORD *)(a1 + 688);
+    *a4 = *(struct D2D_RECT_F *)(a1 + 688);
   }
   else
   {
-    *(_QWORD *)a4 = 0LL;
-    a4[2] = *(_DWORD *)(a1 + 720);
-    a4[3] = *(_DWORD *)(a1 + 724);
+    *(_QWORD *)&a4->left = 0LL;
+    a4->right = *(FLOAT *)(a1 + 720);
+    a4->bottom = *(FLOAT *)(a1 + 724);
     CWindowNode::IntersectWithMaximizedClip(a1, (__int64)a4);
   }
   if ( *a3 )
@@ -53,7 +53,7 @@ __int64 __fastcall CWindowNode::GetEffectiveBounds(__int64 a1, char a2, __int64 
       return v10;
     }
     PixelAlign(v12, (unsigned int *)&v13, v5);
-    TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IntersectUnsafe(a4, v12);
+    TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IntersectUnsafe((int *)a4, v12);
     IsAxisAlignedRectangle = CShapePtr::IsAxisAlignedRectangle((__int64 **)a3);
   }
   if ( a5 )

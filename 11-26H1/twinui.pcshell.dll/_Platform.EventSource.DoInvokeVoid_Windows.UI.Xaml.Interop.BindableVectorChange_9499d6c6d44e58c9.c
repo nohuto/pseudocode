@@ -16,7 +16,7 @@ __int64 __fastcall Platform::EventSource::DoInvokeVoid_Windows::UI::Xaml::Intero
   v3 = *(_QWORD *)(a2 + 72);
   if ( *(_DWORD *)(v3 + 64) != -2147023174 && *(_DWORD *)(v3 + 64) != -2147417848 && *(_DWORD *)(v3 + 64) != -1996357631 )
   {
-    *(_QWORD *)(a2 + 64) = __abi_winrt_ptr_ctor(v3);
+    *(_QWORD *)(a2 + 64) = __abi_winrt_ptr_ctor((struct IUnknown *)v3);
     throw (Platform::Exception **)(a2 + 64);
   }
   Platform::Details::EventSourceRemove(*(_QWORD *)(a2 + 144), *(_QWORD *)(a2 + 152), *(_QWORD *)(a2 + 40));

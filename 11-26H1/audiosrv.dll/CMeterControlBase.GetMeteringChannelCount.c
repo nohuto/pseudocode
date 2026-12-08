@@ -18,17 +18,12 @@ __int64 __fastcall CMeterControlBase::GetMeteringChannelCount(CMeterControlBase 
   {
     v3 = *((_DWORD *)this + 6);
     *a2 = v3;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v5 = v3;
-      WPP_SF_qD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xCu,
-        (__int64)&WPP_bc3a85e3dfc83683df6cca40af32aa11_Traceguids,
-        this,
-        v5);
+      WPP_SF_qD(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_bc3a85e3dfc83683df6cca40af32aa11_Traceguids, this, v5);
     }
   }
   else

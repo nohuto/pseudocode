@@ -6,19 +6,19 @@
  *     RtlpCompareAces
  */
 
-char __fastcall RtlpIsDuplicateAce(__int64 a1, __int64 a2)
+char __fastcall RtlpIsDuplicateAce(PACL a1, __int64 a2)
 {
   char v4; // r8
   char v5; // bl
   int v6; // ebp
-  __int64 v7; // rdi
+  PACL v7; // rdi
   char v8; // dl
   char v9; // cl
   char v10; // r8
   int v11; // r12d
   int v12; // r14d
   int v13; // r13d
-  char v15; // dl
+  unsigned __int8 Sbz1; // dl
   int v16; // r8d
   int v17; // ecx
   int v18; // r8d
@@ -33,12 +33,12 @@ char __fastcall RtlpIsDuplicateAce(__int64 a1, __int64 a2)
   if ( (v4 & 0x10) != 0 )
   {
     v6 = *(_DWORD *)(a2 + 4);
-    v7 = a1 + 8;
+    v7 = a1 + 1;
     v8 = v4 & 1;
     v9 = v4 & 2;
     v10 = v4 & 8;
     v11 = 0;
-    if ( *(unsigned __int16 *)(a1 + 4) - 1 > 0 )
+    if ( a1->AceCount - 1 > 0 )
     {
       v12 = v9 != 0 ? v6 : 0;
       v13 = v8 != 0 ? v6 : 0;
@@ -49,26 +49,26 @@ char __fastcall RtlpIsDuplicateAce(__int64 a1, __int64 a2)
       while ( 1 )
       {
         v19 = v12;
-        if ( *(_BYTE *)v7 <= 8u
-          && *(_BYTE *)v7 != 4
-          && (*(_BYTE *)(v7 + 1) & 0x10) != 0
+        if ( v7->AclRevision <= 8u
+          && v7->AclRevision != 4
+          && (v7->Sbz1 & 0x10) != 0
           && RtlpCompareAces((unsigned __int8 *)v7, (unsigned __int8 *)a2, 0LL, 0LL) )
         {
-          v15 = *(_BYTE *)(v7 + 1);
-          v16 = ~*(_DWORD *)(v7 + 4);
+          Sbz1 = v7->Sbz1;
+          v16 = ~*(_DWORD *)&v7->AceCount;
           v12 &= v16;
-          if ( (v15 & 2) == 0 )
+          if ( (Sbz1 & 2) == 0 )
           {
             v12 = v19;
           }
-          v17 = v13 & ~*(_DWORD *)(v7 + 4);
-          if ( (v15 & 1) == 0 )
+          v17 = v13 & ~*(_DWORD *)&v7->AceCount;
+          if ( (Sbz1 & 1) == 0 )
           {
             v17 = v13;
           }
           v18 = v6 & v16;
           v13 = v17;
-          if ( (v15 & 8) != 0 )
+          if ( (Sbz1 & 8) != 0 )
           {
             v18 = v6;
           }
@@ -79,8 +79,8 @@ char __fastcall RtlpIsDuplicateAce(__int64 a1, __int64 a2)
           }
         }
         ++v11;
-        v7 += *(unsigned __int16 *)(v7 + 2);
-        if ( v11 >= *(unsigned __int16 *)(a1 + 4) - 1 )
+        v7 = (PACL)((char *)v7 + v7->AclSize);
+        if ( v11 >= a1->AceCount - 1 )
         {
           return v5;
         }

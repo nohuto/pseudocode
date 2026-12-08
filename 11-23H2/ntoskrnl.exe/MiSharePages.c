@@ -113,7 +113,7 @@ _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
   unsigned __int8 v60; // [rsp+30h] [rbp-D0h]
   unsigned __int64 v61; // [rsp+38h] [rbp-C8h]
   _BYTE *Pool; // [rsp+40h] [rbp-C0h]
-  __int64 v63; // [rsp+48h] [rbp-B8h]
+  _KPROCESS *v63; // [rsp+48h] [rbp-B8h]
   unsigned int v64; // [rsp+50h] [rbp-B0h]
   int v65; // [rsp+54h] [rbp-ACh]
   int v66; // [rsp+58h] [rbp-A8h]
@@ -151,9 +151,9 @@ _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
   v71 = *(_QWORD **)(a1 + 104);
   v64 = 0;
   v72 = 0LL;
-  v63 = v6;
+  v63 = (_KPROCESS *)v6;
   v65 = MiTbFlushType(v6);
-  MiInitializePageColorBase(v7, a3 + 1, a1 + 320);
+  MiInitializePageColorBase(v7, a3 + 1, (LIST_ENTRY *)(a1 + 320));
   v8 = a2[3];
   v9 = P;
   v10 = (_QWORD *)a2[6];
@@ -195,7 +195,7 @@ _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
     memset(&LockHandle, 0, sizeof(LockHandle));
     KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
     v69 = MiPrepareAttachThread((__int64)v14, (__int64)&v14[1].ActiveProcessors.StaticBitmap[26]);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -257,7 +257,7 @@ _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
     v60 = v18;
     if ( !*(_QWORD *)(a1 + 296) || v14 && !MiProcessSuitableForCombining((__int64)v14) )
     {
-      MiUnlockWorkingSetShared(v63, v18);
+      MiUnlockWorkingSetShared((__int64)v63, v18);
       break;
     }
     while ( 1 )
@@ -284,7 +284,8 @@ LABEL_66:
         v19 = 1;
         goto LABEL_24;
       }
-      if ( (v11 & 7) == 0 && (MiWorkingSetIsContended(v63) || v13 && (unsigned int)MiPageTableLockIsContended(v17, v13))
+      if ( (v11 & 7) == 0
+        && (MiWorkingSetIsContended((__int64)v63) || v13 && (unsigned int)MiPageTableLockIsContended(v17, v13))
         || KeShouldYieldProcessor()
         || (unsigned int)MiFlushTbListEarly((__int64)v9, 2) )
       {
@@ -318,7 +319,7 @@ LABEL_24:
       }
       else
       {
-        valid = MiLockLowestValidPageTable(v63, v21, &v81);
+        valid = MiLockLowestValidPageTable((__int64)v63, v21, &v81);
         v61 = valid;
         v13 = valid;
         if ( valid == v22 )
@@ -446,7 +447,7 @@ LABEL_69:
                   goto LABEL_70;
                 }
               }
-              if ( v36 == qword_140C697E8 && (unsigned int)MiPageMightBeZero(v63, v27, v21) )
+              if ( v36 == qword_140C697E8 && (unsigned int)MiPageMightBeZero((__int64)v63, v27, v21) )
               {
                 v75 = 0;
                 while ( _interlockedbittestandset64((volatile signed __int32 *)(v27 + 24), 0x3FuLL) )
@@ -467,7 +468,7 @@ LABEL_69:
                   LODWORD(v84[0]) = v65;
                   WORD2(v84[0]) = 4;
                   MiInsertTbFlushEntry((__int64)v84, v70, 1LL, 0);
-                  MiFreeWsleList(v63, (__int64)v84, 0);
+                  MiFreeWsleList((__int64)v63, (__int64)v84, 0);
                   ++v72;
                   ++v71[1];
                   goto LABEL_93;
@@ -477,7 +478,7 @@ LABEL_42:
               v37 = v79;
               if ( v79 != qword_140C67310
                 && v29 == 1
-                && (v79 != *(_QWORD *)(v63 + 864)
+                && (v79 != v63->CycleTime
                  || (*(_DWORD *)(BugCheckParameter1 + 2516) & 0x1000) != 0
                  || !MiCheckProcessCombineSequence(BugCheckParameter1, *(_DWORD *)(a1 + 288))) )
               {
@@ -496,7 +497,7 @@ LABEL_48:
                 _InterlockedAnd64((volatile signed __int64 *)(v27 + 24), 0x7FFFFFFFFFFFFFFFuLL);
                 if ( v37 != qword_140C67310
                   && v29 == 1
-                  && (v37 != MiGetCombineDomain(1, v63)
+                  && (v37 != MiGetCombineDomain(1, (__int64)v63)
                    || (*(_DWORD *)(BugCheckParameter1 + 2516) & 0x1000) != 0
                    || !MiCheckProcessCombineSequence(BugCheckParameter1, *(_DWORD *)(a1 + 288))) )
                 {
@@ -547,7 +548,7 @@ LABEL_81:
         }
         else
         {
-          MiUnlockPageTableInternal(v63, valid);
+          MiUnlockPageTableInternal((__int64)v63, valid);
           v13 = 0LL;
           v11 = v66;
           v10 = v59;
@@ -563,9 +564,9 @@ LABEL_52:
     MiFlushTbList((__int64)v9);
     if ( v13 )
     {
-      MiUnlockPageTableInternal(v63, v13);
+      MiUnlockPageTableInternal((__int64)v63, v13);
     }
-    MiUnlockWorkingSetShared(v63, v60);
+    MiUnlockWorkingSetShared((__int64)v63, v60);
     v39 = (_QWORD *)v86[0];
     if ( v86[0] )
     {

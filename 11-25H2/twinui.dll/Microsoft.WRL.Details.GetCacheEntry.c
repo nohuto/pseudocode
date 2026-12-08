@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::GetCacheEntry(
 {
   const struct Microsoft::WRL::Details::CreatorMap *v9; // r15
   __int64 result; // rax
-  const struct Microsoft::WRL::Details::CreatorMap *v11; // rbx
+  void *v11; // rbx
   RTL_SRWLOCK *v12; // rsi
   void *v13; // rcx
   __int64 (*v14)(void); // rax
@@ -78,8 +78,8 @@ LABEL_2:
       v13 = **(void ***)a4[1].Data4;
       if ( v13 )
       {
-        v11 = (const struct Microsoft::WRL::Details::CreatorMap *)DecodePointer(v13);
-        (*(void (__fastcall **)(const struct Microsoft::WRL::Details::CreatorMap *))(*(_QWORD *)v11 + 8LL))(v11);
+        v11 = DecodePointer(v13);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)v11 + 8LL))(v11);
       }
       else
       {

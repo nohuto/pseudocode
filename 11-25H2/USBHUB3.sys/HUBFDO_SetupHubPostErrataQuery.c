@@ -213,7 +213,7 @@ LABEL_45:
   v20 = PoRegisterPowerSettingCallback(
           v19,
           &GUID_POWER_HUB_SELECTIVE_SUSPEND_TIMEOUT,
-          HUBFDO_PowerSettingCallback,
+          (PPOWER_SETTING_CALLBACK)HUBFDO_PowerSettingCallback,
           Context,
           (PVOID *)Context + 323);
   if ( v20 < 0 )
@@ -236,7 +236,7 @@ LABEL_45:
     goto LABEL_45;
   }
   memset(v29, 0, 0x48uLL);
-  v29[1] = &HUBFDO_EvtPostPoFxRegisterDevice;
+  v29[1] = HUBFDO_EvtPostPoFxRegisterDevice;
   LODWORD(v29[0]) = 72;
   v29[2] = HUBFDO_EvtPrePoFxUnregisterDevice;
   v21 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD *))(WdfFunctions_01015 + 3400))(

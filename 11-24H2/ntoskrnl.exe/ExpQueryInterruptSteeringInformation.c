@@ -7,10 +7,15 @@
  *     KeIntSteerIsSteeringEnabled
  */
 
-__int64 __fastcall ExpQueryInterruptSteeringInformation(int *a1, __int64 a2, _DWORD *a3, unsigned int a4, _DWORD *a5)
+__int64 __fastcall ExpQueryInterruptSteeringInformation(
+        PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX a1,
+        __int64 a2,
+        _DWORD *a3,
+        unsigned int a4,
+        _DWORD *a5)
 {
   unsigned int v6; // ebx
-  int v7; // eax
+  LOGICAL_PROCESSOR_RELATIONSHIP Relationship; // eax
   char v8; // r8
   char v9; // r10
   bool v10; // zf
@@ -26,11 +31,11 @@ __int64 __fastcall ExpQueryInterruptSteeringInformation(int *a1, __int64 a2, _DW
   {
     return (unsigned int)-1073741820;
   }
-  v7 = *a1;
-  LOBYTE(a2) = *((_BYTE *)a1 + 4);
-  v8 = *((_BYTE *)a1 + 5);
-  v9 = *((_BYTE *)a1 + 6);
-  v12 = *(_OWORD *)(a1 + 2);
+  Relationship = a1->Relationship;
+  LOBYTE(a2) = a1->Size;
+  v8 = BYTE1(a1->Size);
+  v9 = BYTE2(a1->Size);
+  v12 = *(_OWORD *)&a1->Processor.Flags;
   if ( a4 < 4 )
   {
     if ( a5 )
@@ -40,7 +45,7 @@ __int64 __fastcall ExpQueryInterruptSteeringInformation(int *a1, __int64 a2, _DW
     return (unsigned int)-1073741820;
   }
   *a3 = 0;
-  if ( (_BYTE)a2 && v7 == -1 )
+  if ( (_BYTE)a2 && Relationship == -1 )
   {
     v10 = KeIntSteerIsSteeringEnabled() == 0;
   }

@@ -32,11 +32,11 @@ __int64 __fastcall CApplicationManager::RevertEndpointVolumeOverride(
   v11 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v17 = v11;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_dS(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x31u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a3, a2);
+    WPP_SF_dS(WPP_GLOBAL_Control->Logger, 0x31u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a3, a2);
   }
   *a4 = 0;
   v12 = a5;
@@ -47,11 +47,11 @@ __int64 __fastcall CApplicationManager::RevertEndpointVolumeOverride(
   v15 = v14;
   if ( v14 < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x32u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v14);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x32u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v14);
     }
     AudPolicyLogError("CApplicationManager::RevertEndpointVolumeOverride", 2921, v15);
   }

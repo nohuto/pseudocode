@@ -31,7 +31,7 @@ void __fastcall Interrupter_ReleaseInterrupter(__int64 a1)
   v4 = v2[5].m128i_i64[1];
   if ( *(_DWORD *)(a1 + 100) == 1 )
   {
-    if ( (_mm_srli_si128(v2[21], 8).m128i_u64[0] & 0x400) == 0 )
+    if ( (_mm_srli_si128(v2[21], 8).m128i_u16[0] & 0x400) == 0 )
     {
       v5 = (_DWORD *)(*(_QWORD *)(a1 + 24) + 8LL);
       if ( *(_BYTE *)(v4 + 137) )

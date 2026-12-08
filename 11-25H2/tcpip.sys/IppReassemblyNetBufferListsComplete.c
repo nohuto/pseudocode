@@ -9,25 +9,25 @@
 
 __int64 __fastcall IppReassemblyNetBufferListsComplete(_QWORD *a1)
 {
-  _QWORD *v1; // rdi
-  __int64 v2; // rsi
+  _NET_BUFFER_LIST *Alignment; // rdi
+  _NET_BUFFER_LIST *v2; // rsi
   _QWORD *v3; // rbx
   __int64 result; // rax
 
   if ( a1 )
   {
-    v1 = a1;
-    v2 = (__int64)a1;
+    Alignment = (_NET_BUFFER_LIST *)a1;
+    v2 = (_NET_BUFFER_LIST *)a1;
     do
     {
-      v1 = (_QWORD *)*v1;
-      v3 = *(_QWORD **)(v2 + 88);
+      Alignment = (_NET_BUFFER_LIST *)Alignment->Link.Alignment;
+      v3 = v2->ProtocolReserved[3];
       NetioRestoreNetBufferList(v2);
       IppDeleteReassembly(v3);
-      result = NetioFreeNetBufferAndNetBufferList(v2, 0LL);
-      v2 = (__int64)v1;
+      result = NetioFreeNetBufferAndNetBufferList((__int64)v2, 0LL);
+      v2 = Alignment;
     }
-    while ( v1 );
+    while ( Alignment );
   }
   return result;
 }

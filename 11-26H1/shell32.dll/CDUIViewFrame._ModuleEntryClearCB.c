@@ -19,7 +19,7 @@ __int64 __fastcall CDUIViewFrame::_ModuleEntryClearCB(struct IUnknown **p, const
     (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 48LL))(v4);
     (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 16LL))(v4);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)p + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 1);
   CoTaskMemFree(*p);
   return 1LL;
 }

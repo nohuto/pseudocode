@@ -23,7 +23,7 @@ __int64 __fastcall NewObjOwner(_QWORD *a1, _EX_RUNDOWN_REF **a2)
   KIRQL v7; // al
   _QWORD *v8; // r8
   _QWORD *v9; // r9
-  void *v10; // rax
+  _QWORD *v10; // rax
   _QWORD *v11; // rdx
   __int64 v12; // rbx
   __int64 **v13; // rdx

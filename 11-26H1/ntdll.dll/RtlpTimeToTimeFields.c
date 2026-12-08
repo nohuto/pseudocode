@@ -51,7 +51,7 @@ __int64 __fastcall RtlpTimeToTimeFields(__int64 *a1, _WORD *a2, __int64 *a3)
   LeapSecondData = NtCurrentPeb()->LeapSecondData;
   if ( !LeapSecondData || !LeapSecondData->Enabled )
   {
-    return RtlpTimeToTimeFieldsNoLeapSeconds(a1, a2);
+    return RtlpTimeToTimeFieldsNoLeapSeconds(a1, (PTIME_FIELDS)a2);
   }
   Count = LeapSecondData->Count;
   _InterlockedOr(v41, 0);

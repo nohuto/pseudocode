@@ -29,7 +29,7 @@ __int64 __fastcall CDeviceOrientationNotificationsHandler::RegisterDeviceOrienta
   DWORD LastError; // edi
   struct wil::details::wnf_subscription_state_base *v12; // rdx
   wil::details *v14; // [rsp+20h] [rbp-59h] BYREF
-  __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64 *); // [rsp+28h] [rbp-51h] BYREF
+  CDeviceOrientationNotificationsHandler *v15; // [rsp+28h] [rbp-51h] BYREF
   _BYTE v16[8]; // [rsp+30h] [rbp-49h] BYREF
   _QWORD v17[15]; // [rsp+38h] [rbp-41h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
@@ -39,8 +39,10 @@ __int64 __fastcall CDeviceOrientationNotificationsHandler::RegisterDeviceOrienta
   {
     return 0LL;
   }
-  v15 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this;
-  v3 = wil::com_weak_query<CDeviceOrientationNotificationsHandler *>(&v14, &v15);
+  v15 = this;
+  v3 = wil::com_weak_query<CDeviceOrientationNotificationsHandler *>(
+         &v14,
+         (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v15);
   v4 = *v3;
   *v3 = 0LL;
   v5 = *((_QWORD *)this + 12);

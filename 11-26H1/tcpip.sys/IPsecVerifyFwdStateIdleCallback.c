@@ -34,7 +34,7 @@ void __fastcall IPsecVerifyFwdStateIdleCallback(__int64 a1, __int64 a2)
   else
   {
     if ( WfpStartTimer(
-           (__int64)&IPsecVerifyFwdStateIdleCallback,
+           (__int64)IPsecVerifyFwdStateIdleCallback,
            v6 - (unsigned int)v8,
            (_LIST_ENTRY *)a2,
            dword_14022FFC0,

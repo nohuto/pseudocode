@@ -22,11 +22,11 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, unsigned __int64 a2
   __int64 v5; // r14
   __int64 v6; // rdi
   unsigned __int64 v7; // r15
-  __int64 v8; // rbp
+  ULONG_PTR v8; // rbp
   char v9; // r9
   unsigned __int64 v10; // r13
   __int64 v11; // r8
-  __int64 v12; // rdx
+  int v12; // edx
   unsigned __int64 v13; // r12
   unsigned __int8 CurrentIrql; // si
   volatile signed __int32 *v15; // rdi
@@ -37,7 +37,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, unsigned __int64 a2
   signed __int32 v21[8]; // [rsp+0h] [rbp-88h] BYREF
   __int64 v22; // [rsp+30h] [rbp-58h]
   unsigned __int64 LeafPfnBuddy; // [rsp+38h] [rbp-50h]
-  unsigned int v25; // [rsp+98h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+98h] [rbp+10h] BYREF
   __int64 v26; // [rsp+A0h] [rbp+18h]
   __int64 v27; // [rsp+A8h] [rbp+20h] BYREF
 
@@ -79,7 +79,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, unsigned __int64 a2
           v15 = (volatile signed __int32 *)(v3 + 24);
           do
           {
-            v25 = 0;
+            v25.Value = 0;
             while ( _interlockedbittestandset64(v15, 0x3FuLL) )
             {
               do
@@ -95,7 +95,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, unsigned __int64 a2
             {
               _InterlockedOr(v21, 0);
               MiSetPfnTbFlushStamp(v3, (unsigned int)KiTbFlushTimeStamp, 1);
-              MiInsertPageInFreeOrZeroedList(v8, 2LL);
+              MiInsertPageInFreeOrZeroedList(v8, 2);
               ++v7;
             }
             else
@@ -112,8 +112,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, unsigned __int64 a2
             {
               if ( KiIrqlFlags )
               {
-                LOBYTE(v12) = CurrentIrql;
-                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
               }
               __writecr8(CurrentIrql);
               v17 = KeGetCurrentIrql();
@@ -136,8 +135,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, unsigned __int64 a2
         }
         if ( KiIrqlFlags )
         {
-          LOBYTE(v12) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }

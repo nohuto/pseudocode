@@ -104,7 +104,7 @@ __int64 __fastcall CDefView::OnEndLabelEdit(__int64 a1, struct IItem *a2, const 
       (*(void (__fastcall **)(void *))(*(_QWORD *)v13 + 16LL))(v13);
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)(a1 + 328));
+  SafeRelease<IUpdatableItemSet>((IUnknown *)(a1 + 328));
   if ( v12 >= 0 && !v4 )
   {
     CDefView::_AddToRecentDocs((CDefView *)v9, (const ITEMIDLIST *)pv);

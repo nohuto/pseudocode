@@ -59,7 +59,7 @@ void __fastcall CVisual::SetOpacity(CVisual *this, double a2)
   float v2; // xmm0_4
   _DWORD *v3; // rax
   __int64 v4; // r9
-  int v5; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = a2;
   if ( COERCE_FLOAT(COERCE_UNSIGNED_INT((float)*((double *)this + 14) - v2) & _xmm) > 0.0000011920929 )

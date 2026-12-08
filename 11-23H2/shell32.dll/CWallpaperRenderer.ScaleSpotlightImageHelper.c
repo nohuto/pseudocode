@@ -18,7 +18,7 @@ __int64 __fastcall CWallpaperRenderer::ScaleSpotlightImageHelper(
         CWallpaperRenderer *this,
         char *a2,
         const unsigned __int16 *a3,
-        struct tagRECT *a4)
+        const struct tagRECT *a4)
 {
   HDC WindowDC; // rax
   HDC CompatibleDC; // r15
@@ -79,7 +79,7 @@ __int64 __fastcall CWallpaperRenderer::ScaleSpotlightImageHelper(
   if ( !CWallpaperRenderer::_GetWallpaperBitmapHelper(
           this,
           CompatibleDC,
-          a4,
+          (struct tagRECT *)a4,
           v11,
           (enum DESKTOP_WALLPAPER_POSITION *)&v15,
           &v18)

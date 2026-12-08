@@ -15,7 +15,7 @@ void __fastcall CDropFeedback::_RegisterWindowClass(CDropFeedback *this)
   memset_0(&v2.style, 0, 0x4CuLL);
   v2.style = 3;
   v2.lpfnWndProc = (WNDPROC)CDropFeedback::s_WndProc;
-  v2.hInstance = &_ImageBase;
+  v2.hInstance = (HINSTANCE)&_ImageBase;
   v2.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   StockObject = (HBRUSH)GetStockObject(4);
   v2.cbWndExtra = 8;

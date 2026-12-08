@@ -21,7 +21,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall CRegionShape::GetTightBounds(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall CRegionShape::GetTightBounds(__int64 a1, struct D2D_RECT_F *a2, __int64 a3)
 {
   int *v3; // r9
   __int64 v6; // rax
@@ -55,17 +55,17 @@ __int64 __fastcall CRegionShape::GetTightBounds(__int64 a1, __int64 a2, __int64 
   if ( !(_DWORD)v6 )
   {
     result = 0LL;
-    *(_QWORD *)(a2 + 8) = 0LL;
-    *(_QWORD *)a2 = 0LL;
+    *(_QWORD *)&a2->right = 0LL;
+    *(_QWORD *)&a2->left = 0LL;
     return result;
   }
   v7 = v3[3];
   v8 = v3[2];
   v9 = v3[2 * v6 + 1];
-  *(float *)a2 = (float)v3[1];
-  *(float *)(a2 + 4) = (float)v7;
-  *(float *)(a2 + 8) = (float)v8;
-  *(float *)(a2 + 12) = (float)v9;
+  a2->left = (float)v3[1];
+  a2->top = (float)v7;
+  a2->right = (float)v8;
+  a2->bottom = (float)v9;
   if ( !a3 || CMILMatrix::IsIdentity<0>(a3) )
   {
     return 0LL;

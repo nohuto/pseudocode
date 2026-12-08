@@ -24,9 +24,9 @@ char TtmiInitTerminals()
   int v7; // [rsp+5Ch] [rbp-Dh]
   int v8; // [rsp+64h] [rbp-5h]
   int v9; // [rsp+6Ch] [rbp+3h]
-  __int64 (__fastcall *v10)(); // [rsp+78h] [rbp+Fh]
-  __int64 (__fastcall *v11)(PEPROCESS); // [rsp+80h] [rbp+17h]
-  __int64 (__fastcall *v12)(); // [rsp+88h] [rbp+1Fh]
+  __int64 (__fastcall *v10)(__int64, char, struct _KPROCESS *, __int64); // [rsp+78h] [rbp+Fh]
+  void (__fastcall *v11)(PEPROCESS, __int64, __int64, __int64); // [rsp+80h] [rbp+17h]
+  void (*v12)(); // [rsp+88h] [rbp+1Fh]
   __int64 v13; // [rsp+D0h] [rbp+67h] BYREF
 
   result = TtmIsEnabled();

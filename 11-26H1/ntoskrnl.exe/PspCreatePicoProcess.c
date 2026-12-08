@@ -102,7 +102,7 @@ LABEL_10:
       {
         v15 = CurrentThread;
         v16 = (volatile signed __int32 *)Object;
-        PspLockProcessExclusive((__int64)Object, (__int64)CurrentThread);
+        PspLockProcessExclusive((__int64)Object, CurrentThread);
         if ( (v16[125] & 8) != 0 )
         {
           v7 = -1073741558;

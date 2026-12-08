@@ -22,12 +22,12 @@ __int64 __fastcall CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t c
   __int64 v10; // rdx
   int v11; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v14; // [rsp+30h] [rbp+8h] BYREF
 
   v7 = *(_DWORD *)(a1 + 16);
   if ( (v7 & 0x80000000) == 0 )
   {
-    v14 = 0LL;
+    v14.Reserved.Reserved1 = 0LL;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
     v8 = CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t const near * const RuntimeClass_Windows_Foundation_Collections_PropertySet>::Lookup(
            (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))a1,
@@ -36,7 +36,9 @@ __int64 __fastcall CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t c
     v7 = v8;
     if ( v8 >= 0 )
     {
-      v11 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v14 + 152LL))(v14, a4);
+      v11 = (*(__int64 (__fastcall **)(PVOID, __int64))(*(_QWORD *)v14.Reserved.Reserved1 + 152LL))(
+              v14.Reserved.Reserved1,
+              a4);
       v7 = v11;
       if ( v11 >= 0 )
       {

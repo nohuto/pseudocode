@@ -27,22 +27,22 @@ __int64 __fastcall CombineModeList(unsigned int *a1, const void **a2, unsigned i
   unsigned int v17; // eax
   unsigned int v18; // esi
   unsigned int v19; // r15d
-  __int64 v20; // rdi
+  char *v20; // rdi
   unsigned int v21; // edx
   unsigned int v22; // ecx
   char *v23; // rcx
   __int64 v24; // rdx
   __int64 v25; // rcx
-  _DWORD *v26; // rsi
+  unsigned int *v26; // rsi
   unsigned int *v27; // r14
   char v28; // dl
-  __int64 v29; // rdi
+  struct _D3DKMT_DISPLAYMODE *v29; // rdi
   int v30; // eax
   SIZE_T v31; // rax
   PVOID v32; // rsi
   unsigned int v34; // r9d
   __int64 v35; // r12
-  _DWORD *v36; // r8
+  unsigned int *v36; // r8
   char *v37; // rcx
   __int64 v38; // rdx
   int v39; // [rsp+50h] [rbp-58h]
@@ -94,18 +94,18 @@ __int64 __fastcall CombineModeList(unsigned int *a1, const void **a2, unsigned i
         v19 = -1;
         do
         {
-          v20 = (__int64)*a2 + 44 * v18;
+          v20 = (char *)*a2 + 44 * v18;
           if ( v7 == -1 || (v21 = *(_DWORD *)v20, *(_DWORD *)v20 > v7) )
           {
             v21 = *(_DWORD *)v20;
             v39 = *(_DWORD *)v20;
           }
-          if ( v19 == -1 || (v22 = *(_DWORD *)(v20 + 4), v22 > v19) )
+          if ( v19 == -1 || (v22 = *((_DWORD *)v20 + 1), v22 > v19) )
           {
-            v19 = *(_DWORD *)(v20 + 4);
+            v19 = *((_DWORD *)v20 + 1);
             v22 = v19;
           }
-          if ( (*(_DWORD *)(v20 + 40) & 0x40) != 0 || v21 <= v13 && v22 <= v6 )
+          if ( (*((_DWORD *)v20 + 10) & 0x40) != 0 || v21 <= v13 && v22 <= v6 )
           {
             if ( v18 != v12 )
             {
@@ -117,9 +117,9 @@ __int64 __fastcall CombineModeList(unsigned int *a1, const void **a2, unsigned i
               v23 = (char *)*a2;
               v24 = 44LL * v12;
               *(_OWORD *)&v23[v24] = *(_OWORD *)v20;
-              *(_OWORD *)&v23[v24 + 16] = *(_OWORD *)(v20 + 16);
-              *(_QWORD *)&v23[v24 + 32] = *(_QWORD *)(v20 + 32);
-              *(_DWORD *)&v23[v24 + 40] = *(_DWORD *)(v20 + 40);
+              *(_OWORD *)&v23[v24 + 16] = *((_OWORD *)v20 + 1);
+              *(_QWORD *)&v23[v24 + 32] = *((_QWORD *)v20 + 4);
+              *(_DWORD *)&v23[v24 + 40] = *((_DWORD *)v20 + 10);
             }
             ++v12;
           }
@@ -150,24 +150,24 @@ __int64 __fastcall CombineModeList(unsigned int *a1, const void **a2, unsigned i
           {
             do
             {
-              v29 = (__int64)*a2 + 44 * v6;
-              if ( *v27 == *(_DWORD *)v29
-                && v27[1] == *(_DWORD *)(v29 + 4)
-                && *((_QWORD *)v26 - 3) == *(_QWORD *)(v29 + 8)
-                && *(v26 - 1) == *(_DWORD *)(v29 + 28)
-                && *v26 == *(_DWORD *)(v29 + 32)
-                && *(v26 - 2) == *(_DWORD *)(v29 + 24)
-                && ((*((_BYTE *)v26 + 8) ^ *(_BYTE *)(v29 + 40)) & 0x10) == 0 )
+              v29 = (struct _D3DKMT_DISPLAYMODE *)((char *)*a2 + 44 * v6);
+              if ( *v27 == v29->Width
+                && v27[1] == v29->Height
+                && *((_QWORD *)v26 - 3) == *(_QWORD *)&v29->Format
+                && *(v26 - 1) == v29->DisplayOrientation
+                && *v26 == v29->DisplayFixedOutput
+                && *(v26 - 2) == v29->ScanLineOrdering
+                && ((*((_BYTE *)v26 + 8) ^ *((_BYTE *)&v29->Flags + 4)) & 0x10) == 0 )
               {
-                if ( *(v26 - 4) != *(_DWORD *)(v29 + 16) || *(v26 - 3) != *(_DWORD *)(v29 + 20) )
+                if ( *(v26 - 4) != v29->RefreshRate.Numerator || *(v26 - 3) != v29->RefreshRate.Denominator )
                 {
-                  WdLogSingleEntry4(7LL, *v27, v27[1], (int)*(v26 - 6), (unsigned int)*(v26 - 5));
+                  WdLogSingleEntry4(7LL, *v27, v27[1], (int)*(v26 - 6), *(v26 - 5));
                   WdLogSingleEntry4(
                     7LL,
-                    (unsigned int)*(v26 - 4),
-                    (unsigned int)*(v26 - 3),
-                    *(unsigned int *)(v29 + 16),
-                    *(unsigned int *)(v29 + 20));
+                    *(v26 - 4),
+                    *(v26 - 3),
+                    v29->RefreshRate.Numerator,
+                    v29->RefreshRate.Denominator);
                 }
                 UpgradeDispModeFlags(v29, (__int64)(v26 - 8));
                 v28 = 1;
@@ -237,7 +237,7 @@ __int64 __fastcall CombineModeList(unsigned int *a1, const void **a2, unsigned i
         v36 = a4 + 10;
         do
         {
-          if ( *v36 >= 0x200u )
+          if ( *v36 >= 0x200 )
           {
             *v36 &= 0x1FFu;
             v37 = (char *)*a2;

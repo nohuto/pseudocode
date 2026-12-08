@@ -30,7 +30,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess
 LABEL_5:
       v7 = 1;
       std::vector<CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess,0>::LockedListEntry>>::emplace_back<CMasterVolumeNotificationProcess &,int>(
-        (__int64)&lpCriticalSection[1],
+        lpCriticalSection + 1,
         &v8,
         &v7);
     }
@@ -54,7 +54,7 @@ LABEL_5:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x85,
-                           (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+                           (__int64)"avcore\\audiocore\\Include\\LockedList.h",
                            v4);
   }
   return result;

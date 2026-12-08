@@ -112,7 +112,7 @@ __int64 __fastcall GetConnectorTypeForStream(
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x1DE,
-      (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
       v15);
     v12 = 0;
     v8 = v28;

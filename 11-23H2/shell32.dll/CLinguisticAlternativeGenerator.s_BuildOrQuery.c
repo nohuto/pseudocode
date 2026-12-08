@@ -20,7 +20,7 @@ __int64 __fastcall CLinguisticAlternativeGenerator::s_BuildOrQuery(
         unsigned __int16 **a5)
 {
   unsigned int v7; // r14d
-  const unsigned __int16 *v8; // rdi
+  const WCHAR *v8; // rdi
   __int64 v9; // rdx
   __int64 v10; // rdx
   unsigned int v11; // eax

@@ -18,7 +18,7 @@
 char __fastcall NtfsVerifyAndRevertUsaBlock(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        PIRP a3,
         char *a4,
         unsigned int a5,
         ULONG a6,
@@ -31,7 +31,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   __int64 v14; // r11
   unsigned int v15; // r9d
   char *v16; // rbx
-  __int64 v17; // rax
+  PMDL v17; // rax
   ULONG v18; // r15d
   char v19; // r10
   int v20; // eax
@@ -39,7 +39,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   int v22; // edx
   ULONG v23; // r13d
   __int64 v24; // rsi
-  unsigned int v25; // r8d
+  int v25; // r8d
   char *v26; // r14
   int v27; // r9d
   __int64 v28; // r8
@@ -52,7 +52,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   char v35; // bl
   bool v37; // cf
   char *v38; // rax
-  _MDL *v39; // rdx
+  _MDL *MdlAddress; // rdx
   char *v40; // rax
   __int64 v41; // rbx
   char v42; // bl
@@ -89,11 +89,11 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   }
   else
   {
-    v39 = *(_MDL **)(a3 + 8);
+    MdlAddress = a3->MdlAddress;
     *(_QWORD *)&v54[32] = 0LL;
     *(_DWORD *)&v54[8] = 64;
     *(_QWORD *)&v54[40] = 0x2000LL;
-    v40 = (char *)NtfsReservedMapBuffer((__int64)(v7 + 1346), v39, (_MDL *)v54, a5, v7[91]);
+    v40 = (char *)NtfsReservedMapBuffer((__int64)(v7 + 1346), MdlAddress, (_MDL *)v54, a5, v7[91]);
     v15 = a5;
     v14 = (__int64)(v7 + 1346);
     v13 = 1;
@@ -102,10 +102,10 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   }
   if ( a3 )
   {
-    v17 = *(_QWORD *)(a3 + 8);
+    v17 = a3->MdlAddress;
     if ( v17 )
     {
-      if ( !_bittest16((const signed __int16 *)(v17 + 10), 0xEu) )
+      if ( !_bittest16(&v17->MdlFlags, 0xEu) )
       {
         if ( *(_WORD *)a2 != 1797 )
         {
@@ -143,7 +143,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   }
   if ( v13 )
   {
-    NtfsReservedUnmapBuffer(v14, (__int64)v54);
+    NtfsReservedUnmapBuffer(v14, (_MDL *)v54);
     v15 = a5;
     v19 = 0;
     v14 = v46;
@@ -169,7 +169,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
       }
       else
       {
-        v38 = (char *)NtfsReservedMapBuffer(v14, *(_MDL **)(a3 + 8), (_MDL *)v54, v25, v18);
+        v38 = (char *)NtfsReservedMapBuffer(v14, a3->MdlAddress, (_MDL *)v54, v25, v18);
         v21 = IndexSignature;
         v19 = 1;
         v22 = ChkdskSignature;
@@ -213,14 +213,14 @@ LABEL_43:
           v51 = 0LL;
           if ( v19 )
           {
-            NtfsReservedUnmapBuffer(v14, (__int64)v54);
+            NtfsReservedUnmapBuffer(v14, (_MDL *)v54);
             v26 = 0LL;
             v43 = 0;
           }
-          v42 = NtfsLookupRealAllocationInternal(a1, a2, 0LL, v41, &v53, &v51, 0LL, 0LL);
+          v42 = NtfsLookupRealAllocationInternal(a1, a2, 0, v41, &v53, &v51, 0LL, 0LL);
           if ( !a4 )
           {
-            v26 = (char *)NtfsReservedMapBuffer(v46, *(_MDL **)(a3 + 8), (_MDL *)v54, a5 + a6 - v11, v18);
+            v26 = (char *)NtfsReservedMapBuffer(v46, a3->MdlAddress, (_MDL *)v54, a5 + a6 - v11, v18);
             v43 = 1;
           }
           if ( v42 || v51 < (v24 + (unsigned int)v48[120]) >> *((_BYTE *)v48 + 488) )
@@ -296,7 +296,7 @@ LABEL_28:
 LABEL_31:
       if ( v43 )
       {
-        NtfsReservedUnmapBuffer(v46, (__int64)v54);
+        NtfsReservedUnmapBuffer(v46, (_MDL *)v54);
         v20 = FileSignature;
         v19 = 0;
         v21 = IndexSignature;

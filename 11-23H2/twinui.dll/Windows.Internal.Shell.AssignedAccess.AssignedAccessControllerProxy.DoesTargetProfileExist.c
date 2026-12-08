@@ -22,7 +22,7 @@ __int64 __fastcall Windows::Internal::Shell::AssignedAccess::AssignedAccessContr
   unsigned int LastError; // edi
   bool v7; // bl
   __int64 v9; // rdx
-  LPWSTR StringSid[4]; // [rsp+20h] [rbp-20h] BYREF
+  HSTRING_HEADER StringSid; // [rsp+20h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
   Windows::Internal::Shell::AssignedAccess::AssignedAccessControllerProxy *v12; // [rsp+60h] [rbp+20h] BYREF
   HANDLE TokenHandle; // [rsp+68h] [rbp+28h] BYREF
@@ -58,8 +58,8 @@ LABEL_13:
       (const char *)LastError);
     goto LABEL_14;
   }
-  memset(StringSid, 0, 24);
-  SidStringFromToken = GetSidStringFromToken(TokenHandle, StringSid);
+  memset(&StringSid, 0, sizeof(StringSid));
+  SidStringFromToken = GetSidStringFromToken(TokenHandle, (LPWSTR *)&StringSid);
   LastError = SidStringFromToken;
   if ( SidStringFromToken < 0 )
   {
@@ -70,11 +70,11 @@ LABEL_12:
       v9,
       (__int64)"shellcommondesktopbase\\base\\embedded\\sys\\lockdown\\config\\lib\\assignedaccessconfig.cpp",
       (const char *)(unsigned int)SidStringFromToken);
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)StringSid);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
     goto LABEL_13;
   }
   SidStringFromToken = GetAssignedAccessTypeForUser_0(
-                         StringSid[0],
+                         (unsigned __int16 *)StringSid.Reserved.Reserved1,
                          0,
                          (enum Windows::Internal::AssignedAccess::AssignedAccessType *)&v12);
   LastError = SidStringFromToken;
@@ -84,7 +84,7 @@ LABEL_12:
     goto LABEL_12;
   }
   v7 = (unsigned int)((_DWORD)v12 - 1) <= 2;
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)StringSid);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
   *a2 = v7;
   if ( (char *)TokenHandle - 1 <= (char *)0xFFFFFFFFFFFFFFFDLL )
   {

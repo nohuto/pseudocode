@@ -53,7 +53,7 @@ __int64 __fastcall NtMITActivateInputProcessing(__int64 a1, _QWORD *a2)
     v11 = 0;
     UserSetLastError(5);
   }
-  RtlWriteULong64ToUser(a2, v4);
+  RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a2, v4);
   UserSessionSwitchLeaveCritWithNonPaged(v13, v12, v14);
   return v11;
 }

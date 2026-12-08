@@ -11,5 +11,5 @@ __int64 __fastcall CDevicesFlow::SetTargetDeviceId(LPVOID *this, const unsigned 
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            this + 11,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
 }

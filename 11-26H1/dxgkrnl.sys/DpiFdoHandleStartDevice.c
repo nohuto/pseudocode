@@ -284,7 +284,7 @@ LABEL_49:
   LOBYTE(ThreadHandle) = 0;
   LOBYTE(v48) = 0;
   if ( !*((_BYTE *)DeviceExtension + 2716)
-    && (int)DpiFdoIsMdmDeviceAndOwnsMux((__int64)DeviceObject, (unsigned __int8 *)&ThreadHandle, (bool *)&v48) >= 0
+    && (int)DpiFdoIsMdmDeviceAndOwnsMux(DeviceObject, (unsigned __int8 *)&ThreadHandle, (bool *)&v48) >= 0
     && (_BYTE)ThreadHandle )
   {
     if ( !(_BYTE)v48 )
@@ -338,7 +338,14 @@ LABEL_63:
     *(_DWORD *)StartContext = v23;
     StartContext[2] = 0;
     *((_DWORD *)StartContext + 131) = 0;
-    v24 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, 0LL, 0LL, 0LL, DpiFdoStartAdapterThread, StartContext);
+    v24 = PsCreateSystemThread(
+            &ThreadHandle,
+            0x1FFFFFu,
+            0LL,
+            0LL,
+            0LL,
+            (PKSTART_ROUTINE)DpiFdoStartAdapterThread,
+            StartContext);
     v9 = v24;
     if ( v24 < 0 )
     {

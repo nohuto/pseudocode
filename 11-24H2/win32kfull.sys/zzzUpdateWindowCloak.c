@@ -61,7 +61,7 @@ char __fastcall zzzUpdateWindowCloak(__int64 a1, int a2, int a3)
       ShadowWindow = FindShadowWindow((struct tagWND *)a1);
       if ( ShadowWindow )
       {
-        zzzSetWindowCompositionCloakWorker(ShadowWindow, (_DWORD)v3 != 0);
+        zzzSetWindowCompositionCloakWorker(ShadowWindow, v3 != 0);
       }
     }
     if ( !(unsigned int)FVisCountable(a1) || (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0x10) == 0 )

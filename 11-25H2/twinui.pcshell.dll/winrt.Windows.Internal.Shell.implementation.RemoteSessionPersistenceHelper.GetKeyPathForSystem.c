@@ -37,7 +37,7 @@ _OWORD *__fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessio
   __int128 v18; // [rsp+60h] [rbp-9h] BYREF
   __m128i si128; // [rsp+70h] [rbp+7h]
 
-  std::wstring::wstring((__int64)Src, a1 + 200 + (*a4 != 0 ? 0x20 : 0));
+  std::wstring::wstring((__int64)Src, (_RTL_CRITICAL_SECTION *)(a1 + 200 + (*a4 != 0 ? 0x20 : 0)));
   if ( *(_QWORD *)a3 )
   {
     v6 = (unsigned __int16 *)winrt::hstring::c_str(a3);

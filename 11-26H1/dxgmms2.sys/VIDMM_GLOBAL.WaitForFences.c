@@ -39,7 +39,7 @@ void __fastcall VIDMM_GLOBAL::WaitForFences(
   char v11; // r10
   VIDMM_GLOBAL *v12; // rax
   __int64 v13; // r15
-  const unsigned __int64 *v14; // r13
+  _QWORD *v14; // r13
   struct _VIDSCH_SYNC_OBJECT **v15; // r12
   __int64 v16; // rbx
   char *v17; // r14
@@ -195,7 +195,7 @@ LABEL_18:
       }
       while ( v16 );
     }
-    v14 = (const unsigned __int64 *)Pool2;
+    v14 = Pool2;
     v9 = 0LL;
     v15 = (struct _VIDSCH_SYNC_OBJECT **)P;
     v6 = v46;

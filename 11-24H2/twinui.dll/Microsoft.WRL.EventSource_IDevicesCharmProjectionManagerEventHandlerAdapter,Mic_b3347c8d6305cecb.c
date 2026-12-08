@@ -25,13 +25,13 @@ __int64 __fastcall Microsoft::WRL::EventSource<IDevicesCharmProjectionManagerEve
 {
   unsigned int v4; // r14d
   volatile signed __int32 *v5; // rdi
-  RTL_SRWLOCK v6; // rax
+  _QWORD *Ptr; // rax
   struct IUnknown **v7; // rcx
   Microsoft::WRL::Details::EventTargetArray *v8; // rbx
   bool v9; // r13
   __int64 v10; // rax
   int v11; // ebx
-  RTL_SRWLOCK v13; // rax
+  struct IUnknown ***v13; // rax
   struct IUnknown **v14; // r12
   RTL_SRWLOCK *v15; // rcx
   RTL_SRWLOCK *v16; // rdi
@@ -45,17 +45,17 @@ __int64 __fastcall Microsoft::WRL::EventSource<IDevicesCharmProjectionManagerEve
   v20 = 0LL;
   v5 = 0LL;
   wil::AcquireSRWLockExclusive(&v17, a1 + 2);
-  v6.Ptr = a1->Ptr;
+  Ptr = a1->Ptr;
   if ( !a1->Ptr )
   {
 LABEL_8:
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v17);
     return v4;
   }
-  v7 = (struct IUnknown **)*((_QWORD *)v6.Ptr + 2);
+  v7 = (struct IUnknown **)Ptr[2];
   v8 = 0LL;
   v9 = 0;
-  v10 = *((_QWORD *)v6.Ptr + 3) - (_QWORD)v7;
+  v10 = Ptr[3] - (_QWORD)v7;
   v19 = 0LL;
   v18 = (RTL_SRWLOCK *)((v10 >> 3) - 1);
   v21 = v18;
@@ -66,10 +66,10 @@ LABEL_18:
     if ( v9 )
     {
       wil::AcquireSRWLockExclusive(&v21, a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, (char *)a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, a1);
       Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         (volatile signed __int32 **)a1,
-        (char *)&v19);
+        (RTL_SRWLOCK *)&v19);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v21);
       v5 = v20;
       v8 = v19;
@@ -88,12 +88,12 @@ LABEL_18:
     v4 = v11;
     goto LABEL_8;
   }
-  v13.Ptr = a1->Ptr;
+  v13 = (struct IUnknown ***)a1->Ptr;
   v8 = v19;
   v14 = (struct IUnknown **)*((_QWORD *)a1->Ptr + 2);
   v15 = (RTL_SRWLOCK *)*((_QWORD *)a1->Ptr + 4);
   v21 = v15;
-  if ( v14 != *((struct IUnknown ***)v13.Ptr + 3) )
+  if ( v14 != v13[3] )
   {
     v16 = v18;
     do

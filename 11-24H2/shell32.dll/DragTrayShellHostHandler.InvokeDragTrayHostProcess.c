@@ -28,9 +28,9 @@ void __fastcall DragTrayShellHostHandler::InvokeDragTrayHostProcess(
   struct IInspectableVtbl *lpVtbl; // rbx
   struct IInspectableVtbl *v5; // rbx
   struct IInspectableVtbl *v6; // rbx
-  _BYTE *v7; // rbx
+  struct IInspectableVtbl *v7; // rbx
   struct IInspectableVtbl *v8; // rbx
-  _QWORD *v9; // rbx
+  struct IInspectableVtbl *v9; // rbx
   __int64 v10; // rcx
   signed int v11; // eax
   __int64 v12; // [rsp+20h] [rbp-E0h] BYREF
@@ -90,7 +90,7 @@ void __fastcall DragTrayShellHostHandler::InvokeDragTrayHostProcess(
   else
   {
     LOBYTE(v31) = 1;
-    v7 = winrt::box_value<bool,0>(&v12, (char *)&v31);
+    v7 = (struct IInspectableVtbl *)winrt::box_value<bool,0>(&v12, (char *)&v31);
     winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"SkipSingletonOptimization");
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,
@@ -115,7 +115,9 @@ void __fastcall DragTrayShellHostHandler::InvokeDragTrayHostProcess(
       winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref(&v13);
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
-    v9 = winrt::box_value<std::chrono::duration<__int64,std::ratio<1,10000000>>,0>(&v14, (_QWORD *)this + 17);
+    v9 = (struct IInspectableVtbl *)winrt::box_value<std::chrono::duration<__int64,std::ratio<1,10000000>>,0>(
+                                      &v14,
+                                      (_QWORD *)this + 17);
     winrt::param::hstring::hstring((winrt::param::hstring *)v27, L"CorrelationVectorGenerationTime");
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,

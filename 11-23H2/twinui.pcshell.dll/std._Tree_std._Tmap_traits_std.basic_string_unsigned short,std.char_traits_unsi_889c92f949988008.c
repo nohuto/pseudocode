@@ -19,19 +19,19 @@
  */
 
 __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 a2,
         char *a3)
 {
-  __int64 v3; // rax
+  _QWORD *Ptr; // rax
   char *v6; // rbx
   int v7; // eax
   int v8; // eax
 
-  v3 = *a1;
+  Ptr = a1->Ptr;
   *(_DWORD *)(a2 + 8) = 0;
-  *(_QWORD *)(a2 + 16) = v3;
-  v6 = *(char **)(v3 + 8);
+  *(_QWORD *)(a2 + 16) = Ptr;
+  v6 = (char *)Ptr[1];
   *(_QWORD *)a2 = v6;
   while ( !v6[25] )
   {

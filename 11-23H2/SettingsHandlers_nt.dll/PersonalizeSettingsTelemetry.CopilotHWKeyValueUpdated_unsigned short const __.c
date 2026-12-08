@@ -9,13 +9,13 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>(__int64 *a1)
+char __fastcall PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned short const *>(RTL_SRWLOCK *a1)
 {
   const struct _tlgProvider_t *v2; // rax
   __int64 v3; // r8
   __int64 v4; // r9
   __int64 v6; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
+  __int64 Ptr; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = PersonalizeSettingsLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v2 > 5u )
@@ -23,14 +23,14 @@ char __fastcall PersonalizeSettingsTelemetry::CopilotHWKeyValueUpdated<unsigned 
     LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
-      v7 = *a1;
+      Ptr = (__int64)a1->Ptr;
       v6 = 0x2000000LL;
       LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
                      v4,
                      (unsigned __int8 *)dword_18033527A,
                      v3,
                      v4,
-                     (const WCHAR **)&v7,
+                     (const WCHAR **)&Ptr,
                      (__int64)&v6);
     }
   }

@@ -47,7 +47,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::TaskGro
   }
   catch ( ... )
   {
-    return *(unsigned int *)winrt::to_hresult(&v13);
+    return (unsigned int)*winrt::to_hresult(&v13);
   }
   return result;
 }

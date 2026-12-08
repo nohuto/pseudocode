@@ -27,7 +27,7 @@ __int64 __fastcall CVolumeHardware::Initialize_old(CVolumeHardware *this, struct
   }
   else
   {
-    VolumeControlForEndpoint = CVolumeHardware::FindVolumeControlForEndpoint((__int64)this, (__int64 *)a2, 0LL);
+    VolumeControlForEndpoint = CVolumeHardware::FindVolumeControlForEndpoint((__int64)this, a2, 0LL);
     if ( VolumeControlForEndpoint < 0 )
     {
       goto LABEL_8;
@@ -43,15 +43,11 @@ __int64 __fastcall CVolumeHardware::Initialize_old(CVolumeHardware *this, struct
     if ( VolumeControlForEndpoint >= 0 )
     {
       VolumeHardwareLogger::Initialize((char *)this + 296, this);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x23u,
-          (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
-          this);
+        WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, this);
       }
       return (unsigned int)VolumeControlForEndpoint;
     }

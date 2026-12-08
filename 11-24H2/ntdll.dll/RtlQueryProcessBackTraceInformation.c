@@ -7,18 +7,18 @@
  *     ZwAllocateVirtualMemory
  */
 
-__int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
+__int64 __fastcall RtlQueryProcessBackTraceInformation(PRTL_DEBUG_INFORMATION a1)
 {
   PRTL_SRWLOCK v2; // rdi
-  unsigned __int64 v3; // rsi
-  unsigned __int64 v4; // rcx
-  __int64 *v5; // rcx
-  __int64 v6; // r15
-  char *v7; // r15
-  int Ptr_high; // eax
+  SIZE_T v3; // rsi
+  SIZE_T CommitSize; // rcx
+  SIZE_T *p_OffsetFree; // rcx
+  SIZE_T OffsetFree; // r15
+  _RTL_PROCESS_BACKTRACES *v7; // r15
+  ULONG Ptr_high; // eax
   int v9; // r12d
-  unsigned __int64 v10; // rsi
-  unsigned __int64 v11; // rdx
+  SIZE_T v10; // rsi
+  SIZE_T v11; // rdx
   bool v12; // zf
   char *v13; // r14
   int v14; // esi
@@ -38,44 +38,44 @@ __int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
   {
     return 0LL;
   }
-  v3 = a1[9] + 24LL;
-  v4 = a1[10];
-  if ( v3 > v4 )
+  v3 = a1->OffsetFree + 24;
+  CommitSize = a1->CommitSize;
+  if ( v3 > CommitSize )
   {
-    if ( v3 > a1[11] )
+    if ( v3 > a1->ViewSize )
     {
       return 3221225495LL;
     }
-    v20 = (char *)a1 + v4;
-    v24 = v3 - v4;
+    v20 = (char *)a1 + CommitSize;
+    v24 = v3 - CommitSize;
     if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &v20, 0LL, &v24, 0x1000u, 4u) < 0 )
     {
       return 3221225495LL;
     }
-    a1[10] += v24;
+    a1->CommitSize += v24;
   }
-  v5 = a1 + 9;
-  v6 = a1[9];
-  a1[9] = v3;
-  v7 = (char *)a1 + v6;
+  p_OffsetFree = &a1->OffsetFree;
+  OffsetFree = a1->OffsetFree;
+  a1->OffsetFree = v3;
+  v7 = (_RTL_PROCESS_BACKTRACES *)((char *)a1 + OffsetFree);
   if ( !v7 )
   {
     return 3221225495LL;
   }
   *((_BYTE *)&v2[16].0 + 1) = 1;
-  *(_QWORD *)v7 = v2[19].Value - v2[17].Value;
-  *((_QWORD *)v7 + 1) = v2[23].Value - v2[17].Value;
-  *((_DWORD *)v7 + 4) = v2[22].0;
+  v7->CommittedMemory = v2[19].Value - v2[17].Value;
+  v7->ReservedMemory = v2[23].Value - v2[17].Value;
+  v7->NumberOfBackTraceLookups = v2[22].Value;
   Ptr_high = HIDWORD(v2[22].Ptr);
-  *((_DWORD *)v7 + 5) = Ptr_high;
+  v7->NumberOfBackTraces = Ptr_high;
   v9 = 0;
   BaseAddress = 0LL;
   RegionSize = 0LL;
-  v10 = a1[9] + ((272 * Ptr_high + 7) & 0xFFFFFFF8);
-  v11 = a1[10];
+  v10 = a1->OffsetFree + ((272 * Ptr_high + 7) & 0xFFFFFFF8);
+  v11 = a1->CommitSize;
   if ( v10 > v11 )
   {
-    if ( v10 > a1[11] )
+    if ( v10 > a1->ViewSize )
     {
       goto LABEL_13;
     }
@@ -83,22 +83,22 @@ __int64 __fastcall RtlQueryProcessBackTraceInformation(_QWORD *a1)
     RegionSize = v10 - v11;
     if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, 0LL, &RegionSize, 0x1000u, 4u) < 0 )
     {
-      v5 = a1 + 9;
+      p_OffsetFree = &a1->OffsetFree;
 LABEL_13:
       v9 = -1073741801;
-      v18 = *v5 - 24;
-      if ( v7 == (char *)a1 + v18 )
+      v18 = *p_OffsetFree - 24;
+      if ( v7 == (_RTL_PROCESS_BACKTRACES *)((char *)a1 + v18) )
       {
-        *v5 = v18;
+        *p_OffsetFree = v18;
       }
       goto LABEL_15;
     }
-    a1[10] += RegionSize;
-    v5 = a1 + 9;
+    a1->CommitSize += RegionSize;
+    p_OffsetFree = &a1->OffsetFree;
   }
-  v12 = (_QWORD *)((char *)a1 + *v5) == 0LL;
-  v13 = (char *)a1 + *v5;
-  *v5 = v10;
+  v12 = (PRTL_DEBUG_INFORMATION)((char *)a1 + *p_OffsetFree) == 0LL;
+  v13 = (char *)a1 + *p_OffsetFree;
+  *p_OffsetFree = v10;
   if ( v12 )
   {
     goto LABEL_13;
@@ -121,7 +121,7 @@ LABEL_15:
   *((_BYTE *)&v2[16].0 + 1) = 0;
   if ( v9 >= 0 )
   {
-    a1[13] = v7;
+    a1->BackTraces = v7;
   }
   return (unsigned int)v9;
 }

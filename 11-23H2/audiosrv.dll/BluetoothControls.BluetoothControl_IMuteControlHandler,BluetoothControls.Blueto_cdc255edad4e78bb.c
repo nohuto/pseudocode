@@ -18,9 +18,9 @@
 // Hidden C++ exception states: #wind=6
 void __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::CommonInitialize(
         __int64 a1,
-        __int64 *a2)
+        struct IMMDevice *a2)
 {
-  __int64 (__fastcall *v4)(__int64 *, LPVOID *); // rbx
+  HRESULT (__stdcall *GetId)(IMMDevice *, LPWSTR *); // rbx
   int v5; // eax
   unsigned __int64 v6; // rbx
   unsigned __int64 v7; // r8
@@ -30,7 +30,7 @@ void __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluetoot
   __int64 v11; // r9
   int v12; // eax
   int v13; // eax
-  __int64 v14; // rax
+  struct IMMDeviceVtbl *lpVtbl; // rax
   int v15; // eax
   int v16; // eax
   int v17; // eax
@@ -44,11 +44,11 @@ void __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluetoot
   __int64 v25; // [rsp+A8h] [rbp+48h] BYREF
 
   pv = 0LL;
-  v4 = *(__int64 (__fastcall **)(__int64 *, LPVOID *))(*a2 + 40);
+  GetId = a2->lpVtbl->GetId;
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
     &pv,
     0LL);
-  v5 = v4(a2, &pv);
+  v5 = ((__int64 (__fastcall *)(struct IMMDevice *, LPVOID *))GetId)(a2, &pv);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::_Throw_Hr(
@@ -82,7 +82,7 @@ void __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluetoot
       (__int64)&v23);
   }
   v19 = 0LL;
-  v12 = (*(__int64 (__fastcall **)(__int64 *, GUID *, __int64 *))*a2)(
+  v12 = ((__int64 (__fastcall *)(struct IMMDevice *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
           a2,
           &GUID_1be09788_6894_4089_8586_9a2a6c265ac5,
           &v19);
@@ -106,9 +106,9 @@ void __fastcall BluetoothControls::BluetoothControl<IMuteControlHandler,Bluetoot
       v18);
   }
   memset(&pvar, 0, sizeof(pvar));
-  v14 = *a2;
+  lpVtbl = a2->lpVtbl;
   v25 = 0LL;
-  v15 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64 *))(v14 + 32))(a2, 0LL, &v25);
+  v15 = ((__int64 (__fastcall *)(struct IMMDevice *, _QWORD, __int64 *))lpVtbl->OpenPropertyStore)(a2, 0LL, &v25);
   if ( v15 < 0 )
   {
     wil::details::in1diag3::_Throw_Hr(

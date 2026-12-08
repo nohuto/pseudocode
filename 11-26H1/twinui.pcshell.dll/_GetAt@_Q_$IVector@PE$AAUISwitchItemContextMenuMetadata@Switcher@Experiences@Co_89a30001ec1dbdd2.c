@@ -19,13 +19,13 @@ __int64 __fastcall _GetAt__Q__IVector_PE_AAUISwitchItemContextMenuMetadata_Switc
   Platform::Collections::Details *v2; // rdi
   __int64 v3; // rbx
   __int64 v4; // rbx
-  __int64 v6; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v6; // [rsp+30h] [rbp+8h]
 
   v2 = a1;
   v3 = a2;
   LOBYTE(a1) = a2 < (unsigned __int64)((__int64)(*(_QWORD *)(*((_QWORD *)a1 + 12) + 8LL) - **((_QWORD **)a1 + 12)) >> 5);
   Platform::Collections::Details::ValidateBounds(a1);
-  v6 = Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(**((_QWORD **)v2 + 12) + 32 * v3);
+  v6 = (struct IUnknown *)Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(**((_QWORD **)v2 + 12) + 32 * v3);
   v4 = __abi_winrt_ptr_ctor(v6);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
   return v4;

@@ -196,7 +196,7 @@ __int64 __fastcall CPreComputeContext::ProcessVisualsWorldTransformAndClip(
         }
         goto LABEL_18;
       }
-      if ( (char *)v18 == (char *)CRegionShape::GetTightBounds )
+      if ( v18 == CRegionShape::GetTightBounds )
       {
         *(_OWORD *)&v105[0].x = 0LL;
         if ( FastRegion::CRegion::GetBoundingRect((LONG **)v93[0] + 2, (struct tagRECT *)v105) )

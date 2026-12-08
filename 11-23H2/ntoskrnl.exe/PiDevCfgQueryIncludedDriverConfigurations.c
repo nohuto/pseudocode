@@ -195,14 +195,14 @@ LABEL_57:
         *((_QWORD *)v22 + 1) = v25;
         *v25 = v22;
         *(_QWORD *)(v23 + 8) = v22;
-        DriverConfiguration = PiDevCfgQueryDriverConfiguration(v22);
+        DriverConfiguration = PiDevCfgQueryDriverConfiguration((__int64)v22);
         if ( DriverConfiguration < 0 )
         {
           break;
         }
         if ( *((_QWORD *)v22 + 37)
           && !*(_QWORD *)(v1 + 296)
-          && !PnpDuplicateUnicodeString(v1 + 288, (__int64)(v22 + 288)) )
+          && !PnpDuplicateUnicodeString((UNICODE_STRING *)(v1 + 288), (UNICODE_STRING *)v22 + 18) )
         {
           DriverConfiguration = -1073741670;
           break;

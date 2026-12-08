@@ -15,7 +15,7 @@ void __fastcall lambda_d81cebd908bc953c0c32f92e43af8435_::__lambda_d81cebd908bc9
 {
   std::_Ref_count_base *v2; // rcx
 
-  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(a1 + 16);
+  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((tagRECT *)(a1 + 16));
   v2 = *(std::_Ref_count_base **)(a1 + 8);
   if ( v2 )
   {

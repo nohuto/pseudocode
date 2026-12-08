@@ -31,5 +31,5 @@ ULONG __fastcall McTemplateU0qNR0_EventWriteTransfer(
   v11 = a5;
   v12 = a4;
   v13 = 0;
-  return McGenEventWrite_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, a2, a3, 3u, &v7);
+  return McGenEventWrite_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, a2, a3, 3u, &v7);
 }

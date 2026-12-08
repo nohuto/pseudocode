@@ -12,7 +12,7 @@ NTSTATUS __fastcall KsepRegistryQueryKeyInformation(HANDLE KeyHandle, _QWORD *a2
 {
   NTSTATUS result; // eax
   unsigned int *Paged; // rbx
-  NTSTATUS v8; // edi
+  int v8; // edi
   ULONG Length; // [rsp+48h] [rbp+10h] BYREF
 
   Length = 0;

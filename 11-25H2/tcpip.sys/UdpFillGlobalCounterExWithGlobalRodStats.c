@@ -17,8 +17,8 @@ void __fastcall UdpFillGlobalCounterExWithGlobalRodStats(__int64 a1)
   __int64 v7; // r9
 
   MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
-  v3 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 2u);
-  v4 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 0x17u);
+  v3 = InetFindAndReferenceAf((__int64)UdpInetTransport, 2u);
+  v4 = InetFindAndReferenceAf((__int64)UdpInetTransport, 0x17u);
   if ( MaximumProcessorCount )
   {
     v5 = 0LL;

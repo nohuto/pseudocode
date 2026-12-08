@@ -49,24 +49,24 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
   struct IImmersiveMonitor *v18; // rdx
   int v19; // r12d
   int v20; // r15d
-  unsigned int v21; // edi
+  __int64 v21; // rdi
   volatile signed __int32 *v22; // r14
   int v23; // r14d
   int v24; // eax
   __int64 v25; // rbx
   int v26; // r13d
   int v27; // eax
-  _DWORD *v28; // rax
-  _DWORD *v29; // rax
+  RECT *v28; // rax
+  RECT *v29; // rax
   int SnapRegionAnchorLocations; // eax
-  LONG v31; // eax
-  LONG v32; // eax
+  LONG bottom; // eax
+  LONG top; // eax
   volatile signed __int32 *v33; // rcx
   int v34; // ebx
-  LONG v35; // eax
+  LONG right; // eax
   int v36; // edi
   bool v37; // zf
-  LONG v38; // eax
+  LONG left; // eax
   volatile signed __int32 *v39; // rcx
   int v40; // ebx
   RECT v41; // xmm6
@@ -82,7 +82,7 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
   void **v51; // [rsp+88h] [rbp-80h] BYREF
   _BYTE v52[48]; // [rsp+90h] [rbp-78h] BYREF
   volatile signed __int32 *v53; // [rsp+C0h] [rbp-48h] BYREF
-  __int128 v54; // [rsp+C8h] [rbp-40h] BYREF
+  RECT v54; // [rsp+C8h] [rbp-40h] BYREF
   volatile signed __int32 *v55[2]; // [rsp+D8h] [rbp-30h] BYREF
   __int128 v56; // [rsp+E8h] [rbp-20h] BYREF
   RECT rcSrc; // [rsp+F8h] [rbp-10h] BYREF
@@ -104,7 +104,7 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
   {
     v45 = 0LL;
     v11 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::ensure_data(&v45);
-    *(_QWORD *)&v54 = v11;
+    *(_QWORD *)&v54.left = v11;
     if ( v11 )
     {
       _InterlockedIncrement(v11 + 94);
@@ -147,7 +147,7 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     v16 = v56;
     v17 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::ensure_data(&v45);
-    *(_QWORD *)&v54 = v17;
+    *(_QWORD *)&v54.left = v17;
     if ( v17 )
     {
       _InterlockedIncrement(v17 + 94);
@@ -162,18 +162,18 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     v21 = v19 + a1->top - DWORD1(v56) <= (unsigned int)(2 * v19);
     if ( v19 + a1->bottom - HIDWORD(v56) <= (unsigned int)(2 * v19) )
     {
-      v21 |= 4u;
+      LODWORD(v21) = v21 | 4;
     }
     if ( a1->left - ((int)v56 - v19) <= (unsigned int)(2 * v19) )
     {
-      v21 |= 2u;
+      LODWORD(v21) = v21 | 2;
     }
     if ( v19 + a1->right - DWORD2(v56) <= (unsigned int)(2 * v19) )
     {
-      v21 |= 8u;
+      LODWORD(v21) = v21 | 8;
     }
     v22 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::ensure_data(&v45);
-    *(_QWORD *)&v54 = v22;
+    *(_QWORD *)&v54.left = v22;
     if ( v22 )
     {
       _InterlockedIncrement(v22 + 94);
@@ -191,8 +191,8 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
       v24 = SnapLayoutHelpers::DetermineFillWindow(
               v21,
               (__int64)a4,
-              (unsigned __int8 (__fastcall *)(_QWORD))&SnapLayoutHelpers::IsVerticalEdge,
-              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))&SnapLayoutHelpers::HasComplementaryVerticalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD))SnapLayoutHelpers::IsVerticalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))SnapLayoutHelpers::HasComplementaryVerticalEdge,
               v43,
               v44,
               &v46);
@@ -211,8 +211,8 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
       v27 = SnapLayoutHelpers::DetermineFillWindow(
               v21,
               (__int64)v55[0],
-              (unsigned __int8 (__fastcall *)(_QWORD))&SnapLayoutHelpers::IsHorizontalEdge,
-              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))&SnapLayoutHelpers::HasComplementaryHorizontalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD))SnapLayoutHelpers::IsHorizontalEdge,
+              (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, char *))SnapLayoutHelpers::HasComplementaryHorizontalEdge,
               v43,
               v44,
               (__int64 *)&v48);
@@ -227,13 +227,13 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     if ( v23 == 1 && v20 == 1 )
     {
-      v28 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v46 + 48LL))(v46, v55);
-      LODWORD(v54) = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v28, &v56, v19);
-      v29 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v25 + 48LL))(v25, v55);
+      v28 = (RECT *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v46 + 48LL))(v46, v55);
+      v54.left = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v28, &v56, v19);
+      v29 = (RECT *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v25 + 48LL))(v25, v55);
       SnapRegionAnchorLocations = SnapLayoutHelpers::GetSnapRegionAnchorLocations(v29, &v56, v19);
       if ( (SnapRegionAnchorLocations & 0xA) == 0xA )
       {
-        SnapLayoutHelpers::HasNonComplementaryEdge(v21, v54, (int *)&v48 + 3);
+        SnapLayoutHelpers::HasNonComplementaryEdge(v21, v54.left, (int *)&v48 + 3);
         wil::com_ptr_t<AppViewEventHelpers::details::ApplicationViewEventRegistration,wil::err_exception_policy>::operator=<AppViewEventHelpers::details::ApplicationViewEventRegistration,void>(
           (__int64 *)&v48,
           &v46);
@@ -252,27 +252,27 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     if ( v20 )
     {
-      (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v25 + 48LL))(v25, &v54);
+      (*(void (__fastcall **)(__int64, RECT *))(*(_QWORD *)v25 + 48LL))(v25, &v54);
       if ( (v21 & 1) != 0 )
       {
-        v31 = HIDWORD(v54);
+        bottom = v54.bottom;
         if ( v26 == 1 )
         {
-          v31 = DWORD1(v54);
+          bottom = v54.top;
         }
-        rcSrc.bottom = v31;
+        rcSrc.bottom = bottom;
       }
       else if ( (v21 & 4) != 0 )
       {
-        v32 = HIDWORD(v54);
+        top = v54.bottom;
         if ( v26 == 1 )
         {
-          v32 = DWORD1(v54);
+          top = v54.top;
         }
-        rcSrc.top = v32;
+        rcSrc.top = top;
       }
       v33 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::operator->(&v45, v55);
-      *(_OWORD *)(v33 + 87) = v54;
+      *(RECT *)(v33 + 87) = v54;
       if ( !*((_BYTE *)v33 + 364) )
       {
         *((_BYTE *)v33 + 364) = 1;
@@ -287,16 +287,16 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
     }
     if ( v23 )
     {
-      (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v46 + 48LL))(v46, &v54);
+      (*(void (__fastcall **)(__int64, RECT *))(*(_QWORD *)v46 + 48LL))(v46, &v54);
       if ( (v21 & 2) != 0 )
       {
-        v35 = DWORD2(v54);
+        right = v54.right;
         v36 = HIDWORD(v47);
         if ( HIDWORD(v47) == 2 )
         {
-          v35 = v54;
+          right = v54.left;
         }
-        rcSrc.right = v35;
+        rcSrc.right = right;
       }
       else
       {
@@ -304,16 +304,16 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
         v36 = HIDWORD(v47);
         if ( !v37 )
         {
-          v38 = DWORD2(v54);
+          left = v54.right;
           if ( HIDWORD(v47) == 2 )
           {
-            v38 = v54;
+            left = v54.left;
           }
-          rcSrc.left = v38;
+          rcSrc.left = left;
         }
       }
       v39 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::operator->(&v45, v55);
-      *(_OWORD *)(v39 + 81) = v54;
+      *(RECT *)(v39 + 81) = v54;
       if ( !*((_BYTE *)v39 + 340) )
       {
         *((_BYTE *)v39 + 340) = 1;
@@ -341,7 +341,7 @@ __int64 __fastcall SnapLayoutHelpers::GetRectForRegion(
       *(RECT *)(a6 + 32) = v41;
     }
     v42 = *tip2::tip_test<tip2::details::merged_data<_tip_SmartFillTest,_tip_SmartFillTest>>::ensure_data(&v45);
-    *(_QWORD *)&v54 = v42;
+    *(_QWORD *)&v54.left = v42;
     if ( v42 )
     {
       _InterlockedIncrement(v42 + 94);

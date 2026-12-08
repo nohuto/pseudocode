@@ -44,7 +44,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusApp::CreateI
   HSTRING v20; // [rsp+28h] [rbp-48h] BYREF
   HSTRING v21; // [rsp+30h] [rbp-40h] BYREF
   HSTRING v22; // [rsp+38h] [rbp-38h] BYREF
-  void *v23[4]; // [rsp+40h] [rbp-30h] BYREF
+  struct _SP_DEVINFO_DATA v23; // [rsp+40h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
   v20 = a1;
@@ -72,10 +72,10 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusApp::CreateI
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_LockStatusWeatherDeepLink>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_LockStatusWeatherDeepLink>::GetImpl'::`2'::impl) )
     {
       StringRawBuffer = (WCHAR *)WindowsGetStringRawBuffer(a2, 0LL);
-      std::wstring::wstring(v23, StringRawBuffer);
-      if ( (std::wstring::find(v23, L"MicrosoftWindows.Dashboard") != -1
-         || std::wstring::find(v23, L"MicrosoftWindows.Client.WebExperience") != -1)
-        && std::wstring::find(v23, L"cw5n1h2txyewy") != -1 )
+      std::wstring::wstring(&v23, StringRawBuffer);
+      if ( (std::wstring::find(&v23, L"MicrosoftWindows.Dashboard") != -1
+         || std::wstring::find(&v23, L"MicrosoftWindows.Client.WebExperience") != -1)
+        && std::wstring::find(&v23, L"cw5n1h2txyewy") != -1 )
       {
         v13 = L"SystemSettings_Personalize_LockScreenStatus_WidgetsMoniker";
         if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_LockMultiAdaptiveCardStatus>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_LockMultiAdaptiveCardStatus>::GetImpl'::`2'::impl) )
@@ -91,7 +91,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusApp::CreateI
         }
         wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v20);
       }
-      std::wstring::_Tidy_deallocate(v23);
+      std::wstring::_Tidy_deallocate((void **)&v23);
     }
     v16 = SystemSettings::Personalization::LockScreenStatusApp::SubscribeToTileUpdatedEvent(v19);
     v8 = v16;

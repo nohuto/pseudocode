@@ -14,7 +14,7 @@ struct _devicemodeW *__fastcall CaptureDEVMODEW(struct _devicemodeW *volatile a1
   int dmDriverExtra; // r14d
   unsigned int v3; // edi
   unsigned __int64 *v4; // rax
-  unsigned __int64 *v5; // rbx
+  struct _devicemodeW *v5; // rbx
 
   ProbeForRead(a1, 0x48uLL, 1u);
   dmSize = a1->dmSize;
@@ -25,12 +25,12 @@ struct _devicemodeW *__fastcall CaptureDEVMODEW(struct _devicemodeW *volatile a1
     return 0LL;
   }
   v4 = AllocThreadBufferWithTag(v3, 1886221383LL, 0LL);
-  v5 = v4;
+  v5 = (struct _devicemodeW *)v4;
   if ( v4 )
   {
     GreProbeAndReadFromUntrustedVa(v4, v3, a1, v3, 1uLL);
-    *((_WORD *)v5 + 34) = dmSize;
-    *((_WORD *)v5 + 35) = dmDriverExtra;
+    v5->dmSize = dmSize;
+    v5->dmDriverExtra = dmDriverExtra;
   }
-  return (struct _devicemodeW *)v5;
+  return v5;
 }

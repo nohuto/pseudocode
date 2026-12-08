@@ -22,7 +22,7 @@ __int64 __fastcall WorkspaceData::ReadIcons(WorkspaceData *this, struct IStream 
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v11 = 0LL;
-  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v11, (__int64 *)a2);
+  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v11, a2);
   if ( v4 < 0 )
   {
     v9 = 129LL;

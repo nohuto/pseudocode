@@ -28,7 +28,7 @@ __int64 __fastcall EffectPolicy::GetAECInsertionPolicy(
   int DefaultEffectChainClsids; // eax
   unsigned int v17; // r14d
   unsigned int pvData[4]; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v19; // [rsp+50h] [rbp-20h] BYREF
+  struct _GUID v19; // [rsp+50h] [rbp-20h] BYREF
   DWORD pcbData; // [rsp+60h] [rbp-10h] BYREF
   unsigned int v21[3]; // [rsp+64h] [rbp-Ch] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
@@ -80,10 +80,10 @@ LABEL_14:
     *((_DWORD *)a6 + 16) = 1;
     goto LABEL_12;
   }
-  v19 = (__int128)*a4;
+  v19 = *a4;
   *((_DWORD *)a6 + 3) = EffectPack::IsConnectorModeSupported((__int64 *)a1, *((_DWORD *)a3 + 12), 0, &v19);
-  v19 = (__int128)*a4;
-  IsAPOModeSupported = EffectPack::IsAPOModeSupported((__int64)a1, 0, &v19, *((_DWORD *)a3 + 12));
+  v19 = *a4;
+  IsAPOModeSupported = EffectPack::IsAPOModeSupported((__int64)a1, 0, (__int128 *)&v19, *((_DWORD *)a3 + 12));
   *((_DWORD *)a6 + 4) = IsAPOModeSupported;
   if ( !*((_DWORD *)a6 + 3) && !IsAPOModeSupported )
   {
@@ -93,7 +93,7 @@ LABEL_12:
     *((_DWORD *)a6 + 15) = *(_DWORD *)a5;
     return 0LL;
   }
-  v19 = 0uLL;
+  v19 = (struct _GUID)0LL;
   DefaultEffectChainClsids = SystemEffectDescriptor::GetDefaultEffectChainClsids(
                                a3,
                                (struct CAudioSignalProcessingModeArray *)&v19,
@@ -109,7 +109,7 @@ LABEL_12:
     }
     *(_DWORD *)a5 = v11;
     *((_DWORD *)a6 + 16) = v11;
-    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)&v19);
+    ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(&v19);
     goto LABEL_12;
   }
   wil::details::in1diag3::Return_Hr(
@@ -117,6 +117,6 @@ LABEL_12:
     251LL,
     (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\effectpolicy.cpp",
     (const char *)(unsigned int)DefaultEffectChainClsids);
-  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)&v19);
+  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(&v19);
   return v17;
 }

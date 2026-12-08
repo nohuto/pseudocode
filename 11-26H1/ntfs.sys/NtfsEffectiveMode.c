@@ -28,12 +28,12 @@
  *     <none>
  */
 
-KPROCESSOR_MODE __fastcall NtfsEffectiveMode(__int64 a1)
+KPROCESSOR_MODE __fastcall NtfsEffectiveMode(PIRP a1)
 {
-  char *v1; // rdx
-  char v2; // al
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  UCHAR MajorFunction; // al
   KPROCESSOR_MODE result; // al
-  int v4; // r8d
+  ULONG Options; // r8d
   unsigned __int64 v5; // rax
   __int64 v6; // r9
 
@@ -41,49 +41,49 @@ KPROCESSOR_MODE __fastcall NtfsEffectiveMode(__int64 a1)
   {
     return ExGetPreviousMode();
   }
-  v1 = *(char **)(a1 + 184);
-  v2 = *v1;
-  if ( !*v1 )
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  MajorFunction = CurrentStackLocation->MajorFunction;
+  if ( !CurrentStackLocation->MajorFunction )
   {
     goto LABEL_3;
   }
-  switch ( v2 )
+  switch ( MajorFunction )
   {
-    case 13:
-      return *(_BYTE *)(a1 + 64) || v1[1] != 4;
-    case 6:
-      v4 = *((_DWORD *)v1 + 4);
-      if ( v4 != 10 )
+    case 0xDu:
+      return a1->RequestorMode || CurrentStackLocation->MinorFunction != 4;
+    case 6u:
+      Options = CurrentStackLocation->Parameters.Create.Options;
+      if ( Options != 10 )
       {
-        v5 = (unsigned int)(v4 - 11);
+        v5 = Options - 11;
         if ( (unsigned int)v5 > 0x3D || (v6 = 0x2040000000000001LL, !_bittest64(&v6, v5)) )
         {
-          if ( v4 != 71 )
+          if ( Options != 71 )
           {
-            return *(_BYTE *)(a1 + 64);
+            return a1->RequestorMode;
           }
 LABEL_3:
-          if ( (v1[2] & 1) == 0 )
+          if ( (CurrentStackLocation->Flags & 1) == 0 )
           {
-            return *(_BYTE *)(a1 + 64);
+            return a1->RequestorMode;
           }
           return 1;
         }
       }
-      return (v1[2] & 1) == 0;
-    case 5:
-      if ( *((_DWORD *)v1 + 4) != 71 )
+      return (CurrentStackLocation->Flags & 1) == 0;
+    case 5u:
+      if ( CurrentStackLocation->Parameters.Create.Options != 71 )
       {
-        return *(_BYTE *)(a1 + 64);
+        return a1->RequestorMode;
       }
       result = 1;
-      if ( (v1[2] & 1) == 0 )
+      if ( (CurrentStackLocation->Flags & 1) == 0 )
       {
-        return *(_BYTE *)(a1 + 64);
+        return a1->RequestorMode;
       }
       break;
     default:
-      return *(_BYTE *)(a1 + 64);
+      return a1->RequestorMode;
   }
   return result;
 }

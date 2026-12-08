@@ -30,7 +30,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
   __int64 v15; // rsi
   HANDLE v16; // rax
   __int64 UserSessionState; // r10
-  UNICODE_STRING v18; // xmm1
+  __m128i v18; // xmm1
   __int16 v19; // cx
   PWCH Buffer; // r8
   PWCH i; // rdx
@@ -177,9 +177,9 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
     v55 = UserSessionState;
     if ( a2 && a2->Length )
     {
-      v18 = *a2;
-      Source = v18;
-      v19 = (unsigned __int16)_mm_cvtsi128_si32((__m128i)v18) >> 1;
+      v18 = *(__m128i *)a2;
+      Source = (UNICODE_STRING)v18;
+      v19 = (unsigned __int16)_mm_cvtsi128_si32(v18) >> 1;
       Buffer = a2->Buffer;
       for ( i = Buffer; v19; --v19 )
       {
@@ -193,7 +193,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
       v45 = 0;
       if ( !v19 )
       {
-        DestinationString = v18;
+        DestinationString = (UNICODE_STRING)v18;
         v23 = 1;
         v51 = 1;
         goto LABEL_29;

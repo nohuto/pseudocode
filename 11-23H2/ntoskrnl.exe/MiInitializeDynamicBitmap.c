@@ -38,7 +38,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(_QWORD *a1, unsigned __int64 a2, __
   int v10; // ecx
   __int64 v11; // rdx
   ULONG_PTR v12; // rsi
-  char *AnyMultiplexedVm; // rbp
+  _KPROCESS *AnyMultiplexedVm; // rbp
   unsigned __int64 v14; // r12
   unsigned __int64 v15; // r13
   unsigned __int64 ValidPte; // rdi
@@ -113,8 +113,8 @@ LABEL_22:
       }
       if ( !AnyMultiplexedVm )
       {
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);
-        v33 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(3);
+        v33 = MiLockWorkingSetShared(AnyMultiplexedVm);
       }
       if ( v14 )
       {

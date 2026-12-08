@@ -35,7 +35,7 @@ __int64 __fastcall InternalScrollDC(
   __int64 y; // r8
   __int64 v18; // r9
   unsigned int ClipBox; // r14d
-  struct tagPOINT *v20; // rcx
+  struct tagRECT *v20; // rcx
   __m128i v21; // xmm1
   unsigned int v22; // esi
   int v23; // eax
@@ -61,7 +61,7 @@ __int64 __fastcall InternalScrollDC(
   __int64 v43; // rax
   int v45; // eax
   __int64 v46; // rax
-  struct tagRECT v47; // xmm3
+  tagRECT v47; // xmm3
   LONG v48; // eax
   tagRECT v49; // xmm4
   __int64 v50; // r8
@@ -115,7 +115,7 @@ __int64 __fastcall InternalScrollDC(
   unsigned int v100; // [rsp+F4h] [rbp-Ch]
   struct tagPOINT v101[2]; // [rsp+100h] [rbp+0h] BYREF
   struct tagPOINT v102[2]; // [rsp+110h] [rbp+10h] BYREF
-  __int128 v103; // [rsp+120h] [rbp+20h] BYREF
+  tagRECT v103; // [rsp+120h] [rbp+20h] BYREF
   tagRECT rcDst; // [rsp+130h] [rbp+30h] BYREF
   RECT rcSrc2; // [rsp+140h] [rbp+40h] BYREF
   struct tagPOINT v106[2]; // [rsp+150h] [rbp+50h] BYREF
@@ -153,13 +153,13 @@ __int64 __fastcall InternalScrollDC(
     v41 = 0LL;
     goto LABEL_220;
   }
-  v20 = v102;
+  v20 = (struct tagRECT *)v102;
   if ( a5 )
   {
-    v20 = (struct tagPOINT *)a5;
+    v20 = a5;
   }
-  v21 = *(__m128i *)&v20->x;
-  *(_OWORD *)&v101[0].x = *(_OWORD *)&v20->x;
+  v21 = *(__m128i *)v20;
+  *(struct tagRECT *)&v101[0].x = *v20;
   if ( a6 )
   {
     *(struct tagRECT *)&v106[0].x = *a6;
@@ -231,17 +231,17 @@ LABEL_220:
   }
   v86 = _mm_cvtsi128_si32(v21);
   v24 = v22 + v86;
-  LODWORD(v103) = v22 + v86;
+  v103.left = v22 + v86;
   v25 = _mm_cvtsi128_si32(_mm_srli_si128(v21, 4));
   v26 = _mm_cvtsi128_si32(_mm_srli_si128(v21, 12));
   v84 = _mm_cvtsi128_si32(_mm_srli_si128(v21, 8));
   v27 = v22 + v84;
   v16 = a4;
-  DWORD2(v103) = v22 + v84;
+  v103.right = v22 + v84;
   v28 = a4 + v26;
-  HIDWORD(v103) = a4 + v26;
+  v103.bottom = a4 + v26;
   v29 = a4 + v25;
-  DWORD1(v103) = a4 + v25;
+  v103.top = a4 + v25;
   if ( !a6 )
   {
     v30 = v86;
@@ -331,13 +331,13 @@ LABEL_223:
               }
               GreBitBltInternal(
                 (__int64)a2,
-                v103,
-                SDWORD1(v103),
-                DWORD2(v103) - v103,
-                HIDWORD(v103) - DWORD1(v103),
+                v103.left,
+                v103.top,
+                v103.right - v103.left,
+                v103.bottom - v103.top,
                 (__int64)a2,
-                v103 - v96,
-                DWORD1(v103) - v95,
+                v103.left - v96,
+                v103.top - v95,
                 0xCC0020u,
                 0,
                 0);
@@ -448,12 +448,12 @@ LABEL_53:
     {
       v24 = v45;
     }
-    LODWORD(v103) = v24;
+    v103.left = v24;
     if ( (int)v27 >= (int)v16 )
     {
       v27 = (unsigned int)v16;
     }
-    DWORD2(v103) = v27;
+    v103.right = v27;
     if ( v24 >= (int)v27 )
     {
       goto LABEL_64;
@@ -462,16 +462,16 @@ LABEL_53:
     {
       v29 = v15;
     }
-    DWORD1(v103) = v29;
+    v103.top = v29;
     if ( v28 >= (int)y )
     {
       v28 = y;
     }
     v82 = v28;
-    HIDWORD(v103) = v28;
+    v103.bottom = v28;
     if ( v29 < v28 )
     {
-      v47 = (struct tagRECT)v103;
+      v47 = v103;
     }
     else
     {
@@ -792,10 +792,10 @@ LABEL_160:
           v25 = v101[0].y;
           v30 = v101[0].x;
           v21 = *(__m128i *)&v101[0].x;
-          v28 = HIDWORD(v103);
-          v27 = DWORD2(v103);
-          v29 = DWORD1(v103);
-          v24 = v103;
+          v28 = v103.bottom;
+          v27 = (unsigned int)v103.right;
+          v29 = v103.top;
+          v24 = v103.left;
           v84 = v101[1].x;
           goto LABEL_13;
         }
@@ -809,11 +809,11 @@ LABEL_160:
           v25 = v101[0].y;
           v30 = v101[0].x;
           v21 = *(__m128i *)&v101[0].x;
-          v28 = HIDWORD(v103);
-          v29 = DWORD1(v103);
-          v24 = v103;
+          v28 = v103.bottom;
+          v29 = v103.top;
+          v24 = v103.left;
           v84 = v101[1].x;
-          v27 = DWORD2(v103);
+          v27 = (unsigned int)v103.right;
           goto LABEL_53;
         }
       }

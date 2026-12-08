@@ -24,12 +24,12 @@ void __fastcall CMonitor::OnDeviceDescriptionChanged(CMonitor *this, struct IMMD
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)this + 16);
   v6 = 0;
   ATL::CCritSecLock::Lock(&lpCriticalSection);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x1Au,
       (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
       this,
@@ -52,15 +52,11 @@ void __fastcall CMonitor::OnDeviceDescriptionChanged(CMonitor *this, struct IMMD
                  0LL),
           v4 < 0) )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x1Bu,
-          (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-          v4);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Bu, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, v4);
       }
     }
     PropVariantClear(&pvar);

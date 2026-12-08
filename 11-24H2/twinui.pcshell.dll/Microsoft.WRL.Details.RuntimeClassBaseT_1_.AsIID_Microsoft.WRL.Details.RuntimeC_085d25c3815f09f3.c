@@ -10,40 +10,39 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Shell::Experience::IJumpViewExperienceEventArgs,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         void **a3)
 {
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( !*(_DWORD *)a2
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4]
-    || *(_DWORD *)a2 == -1350114592
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4]
+    || a2->Data1 == -1350114592
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
   {
     *a3 = (void *)a1;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
     return 0LL;
   }
-  if ( *(_DWORD *)a2 == -1343640668
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204.Data4[4]
-    || (a1 += 8LL, *(_DWORD *)a2 == 56)
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4[4] )
+  if ( a2->Data1 == -1343640668
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204.Data4[4]
+    || (a1 += 8LL, a2->Data1 == 56)
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4[4] )
   {
     *a3 = (void *)a1;
     CanCastTo = 0;
   }
   else
   {
-    CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(a1 + 8), (const struct _GUID *)a2, a3);
+    CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(a1 + 8), a2, a3);
     if ( CanCastTo == -2147467262 )
     {
       CanCastTo = -2147467262;

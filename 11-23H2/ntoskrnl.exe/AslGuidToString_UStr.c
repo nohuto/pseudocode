@@ -9,19 +9,19 @@
  *     RtlStringCchPrintfW
  */
 
-__int64 __fastcall AslGuidToString_UStr(__int64 a1, unsigned int *a2)
+__int64 __fastcall AslGuidToString_UStr(UNICODE_STRING *a1, unsigned int *a2)
 {
   wchar_t *v4; // r14
   unsigned int v5; // ebx
   NTSTATUS v6; // eax
 
-  *(_DWORD *)a1 = 5111884;
-  v4 = (wchar_t *)AslAlloc(a1, 0x4EuLL);
+  *(_DWORD *)&a1->Length = 5111884;
+  v4 = (wchar_t *)AslAlloc((__int64)a1, 0x4EuLL);
   if ( v4 )
   {
     v6 = RtlStringCchPrintfW(
            v4,
-           (unsigned __int64)*(unsigned __int16 *)(a1 + 2) >> 1,
+           (unsigned __int64)a1->MaximumLength >> 1,
            L"{%08lx-%04hx-%04hx-%02hx%02hx-%02hx%02hx%02hx%02hx%02hx%02hx}",
            *a2,
            *((unsigned __int16 *)a2 + 2),
@@ -37,7 +37,7 @@ __int64 __fastcall AslGuidToString_UStr(__int64 a1, unsigned int *a2)
     v5 = v6;
     if ( v6 >= 0 )
     {
-      *(_QWORD *)(a1 + 8) = v4;
+      a1->Buffer = v4;
       return 0;
     }
     else

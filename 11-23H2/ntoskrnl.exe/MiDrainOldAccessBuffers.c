@@ -25,7 +25,7 @@ void __fastcall MiDrainOldAccessBuffers(__int64 a1, __int64 a2)
   }
   if ( *v2 )
   {
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExAcquireSpinLockExclusiveAtDpcLevel(SharedVm + 16);
     v6 = *v2;
     if ( *v2 )
@@ -41,7 +41,7 @@ void __fastcall MiDrainOldAccessBuffers(__int64 a1, __int64 a2)
         *v2 = 0LL;
       }
     }
-    v9 = (LONG *)MiGetSharedVm(a1);
+    v9 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExReleaseSpinLockExclusiveFromDpcLevel(v9 + 16);
   }
 }

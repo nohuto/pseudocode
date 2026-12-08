@@ -31,7 +31,7 @@ __int64 __fastcall IoRegisterPriorityCallback(unsigned __int64 a1, unsigned __in
   v5 = 0LL;
   do
   {
-    if ( ExCompareExchangeCallBack(&IopUpdatePriorityCallbackRoutine[v5], Pool2, 0LL) )
+    if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&IopUpdatePriorityCallbackRoutine[v5], Pool2, 0LL) )
     {
       _InterlockedIncrement(&IopUpdatePriorityCallbackRoutineCount);
       *(_DWORD *)(a1 + 16) |= 0x200u;

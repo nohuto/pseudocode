@@ -24,7 +24,7 @@ _QWORD *__fastcall PsForceCrashForInvalidAccess(PEPROCESS Process)
   struct _KTHREAD *CurrentThread; // rdi
   signed __int32 DirectoryTableBase; // eax
   signed __int32 v4; // ett
-  HANDLE ProcessId; // rax
+  _KPROCESS *ProcessId; // rax
   HANDLE ThreadHandle; // [rsp+60h] [rbp-A0h] BYREF
   PVOID Object; // [rsp+68h] [rbp-98h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-90h] BYREF
@@ -53,13 +53,13 @@ _QWORD *__fastcall PsForceCrashForInvalidAccess(PEPROCESS Process)
     {
       if ( (IoThreadToProcess(CurrentThread)[3].ActiveGroupsMask.Masks[1] & 0x100000000000LL) != 0 )
       {
-        ProcessId = PsGetProcessId(Process);
+        ProcessId = (_KPROCESS *)PsGetProcessId(Process);
         DbgkWerCaptureLiveKernelDump(
-          (unsigned int)L"MemoryManager",
+          L"MemoryManager",
           26,
-          5504,
-          -1073739994,
-          (__int64)ProcessId,
+          5504LL,
+          (struct _KTHREAD *)0xFFFFFFFFC0000726LL,
+          ProcessId,
           0LL,
           0LL,
           0LL,
@@ -106,7 +106,7 @@ _QWORD *__fastcall PsForceCrashForInvalidAccess(PEPROCESS Process)
           &Object,
           0LL,
           0LL);
-        KeRequestTerminationProcess((__int64)Object, 3);
+        KeRequestTerminationProcess((struct _KTHREAD *)Object, 3);
         ObCloseHandle(ThreadHandle, 0);
         ObfDereferenceObjectWithTag(Object, 'rPmM');
       }
@@ -114,7 +114,7 @@ _QWORD *__fastcall PsForceCrashForInvalidAccess(PEPROCESS Process)
   }
   else
   {
-    KeRequestTerminationProcess((__int64)CurrentThread, 2);
+    KeRequestTerminationProcess(CurrentThread, 2);
   }
   return KeLeaveCriticalRegionThread((__int64)CurrentThread);
 }

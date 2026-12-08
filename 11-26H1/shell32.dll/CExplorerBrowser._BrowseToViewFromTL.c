@@ -25,7 +25,7 @@ __int64 __fastcall CExplorerBrowser::_BrowseToViewFromTL(CExplorerBrowser *this,
   {
     if ( *(_DWORD *)rclsid[1].Data4 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 64);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 64);
       PersistedFrame = CoCreateInstance(
                          (const IID *const)rclsid[0].Data4,
                          0LL,

@@ -31,7 +31,7 @@ void __fastcall KiCheckForPendingQosUpdate(__int64 a1)
     v3 = KeDisableInterrupts();
     if ( (KiVelocityFlags & 0x20000000) != 0 )
     {
-      if ( (unsigned int)PoSetProcessorQosV1((__int64)CurrentPrcb, v4, 0LL, 2) > 1 )
+      if ( (unsigned int)PoSetProcessorQosV1(CurrentPrcb, v4, 0LL, 2) > 1 )
       {
         goto LABEL_11;
       }
@@ -44,7 +44,7 @@ void __fastcall KiCheckForPendingQosUpdate(__int64 a1)
       {
         CurrentPrcb->PrcbFlagsReserved = v5.PrcbFlags & 0xFFFFFEFF;
       }
-      else if ( (unsigned __int8)PoSetProcessorQos((__int64)CurrentPrcb, v4) )
+      else if ( (unsigned __int8)PoSetProcessorQos(CurrentPrcb, v4) )
       {
         CurrentPrcb->PrcbFlagsReserved &= ~0x100u;
       }
@@ -53,7 +53,7 @@ void __fastcall KiCheckForPendingQosUpdate(__int64 a1)
         goto LABEL_11;
       }
     }
-    KeUpdatePendingQosRequest((__int64)CurrentPrcb);
+    KeUpdatePendingQosRequest(CurrentPrcb);
 LABEL_11:
     if ( v3 )
     {
@@ -82,11 +82,11 @@ LABEL_11:
   {
     if ( (KiVelocityFlags & 0x20000000) != 0 )
     {
-      KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL);
+      KeCheckAndApplyBamQosV1(CurrentPrcb, 0LL);
     }
     else
     {
-      KeCheckAndApplyBamQos((__int64)CurrentPrcb, a1);
+      KeCheckAndApplyBamQos(CurrentPrcb, a1);
     }
   }
 }

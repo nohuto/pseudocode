@@ -123,7 +123,7 @@ __int64 __fastcall Win32kBaseDriverEntry(__int64 a1)
   HANDLE CurrentProcessId; // rax
   PULONG ReturnLength; // [rsp+28h] [rbp-E0h]
   __int64 Buffer; // [rsp+58h] [rbp-B0h] BYREF
-  CLIENT_ID JobInformation; // [rsp+60h] [rbp-A8h] BYREF
+  __int64 JobInformation; // [rsp+60h] [rbp-A8h] BYREF
   CLIENT_ID JobInformation_8[2]; // [rsp+68h] [rbp-A0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+88h] [rbp-80h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+98h] [rbp-70h] BYREF
@@ -135,7 +135,7 @@ __int64 __fastcall Win32kBaseDriverEntry(__int64 a1)
   *(_DWORD *)SGDGetUserSessionState(v3) = CurrentProcessSessionId;
   gServiceSessionId = RtlGetCurrentServiceSessionId();
   KeQueryPerformanceCounter(&gliQpcFreq);
-  JobInformation.UniqueProcess = 0LL;
+  JobInformation = 0LL;
   if ( (int)wil_InitializeFeatureStaging() < 0 )
   {
     if ( g_wil_details_featureChangeNotification )
@@ -248,12 +248,12 @@ LABEL_32:
         {
           goto LABEL_40;
         }
-        LODWORD(JobInformation.UniqueProcess) = 8;
+        LODWORD(JobInformation) = 8;
         Driver = ZwQuerySystemInformation(SystemCodeIntegrityInformation, &JobInformation, 8u, 0LL);
         v23 = 0;
         if ( Driver >= 0 )
         {
-          v23 = (BYTE4(JobInformation.UniqueProcess) & 2) != 0;
+          v23 = (JobInformation & 0x200000000LL) != 0;
         }
         gbOSTestSigningEnabled = v23;
         WdInitialize();

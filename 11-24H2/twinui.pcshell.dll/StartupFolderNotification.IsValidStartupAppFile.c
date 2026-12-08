@@ -16,7 +16,7 @@
 char __fastcall StartupFolderNotification::IsValidStartupAppFile(const struct std::filesystem::directory_entry *a1)
 {
   std::filesystem *v2; // rbx
-  _QWORD *v3; // rax
+  _RTL_CRITICAL_SECTION *v3; // rax
   void **v4; // r9
   void **v5; // rcx
   unsigned __int16 *v6; // rdx
@@ -39,8 +39,8 @@ char __fastcall StartupFolderNotification::IsValidStartupAppFile(const struct st
   if ( (_DWORD)v12 != 3 )
   {
     v2 = (const struct std::filesystem::directory_entry *)((char *)a1 + 32);
-    v3 = std::filesystem::path::filename(v2, v17);
-    std::wstring::wstring((__int64)v14, (__int64)v3);
+    v3 = (_RTL_CRITICAL_SECTION *)std::filesystem::path::filename(v2, v17);
+    std::wstring::wstring((__int64)v14, v3);
     std::wstring::_Tidy_deallocate(v17);
     v4 = v14;
     if ( v16 > 7 )

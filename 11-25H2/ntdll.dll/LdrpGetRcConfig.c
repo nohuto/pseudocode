@@ -24,9 +24,7 @@ _DWORD *__fastcall LdrpGetRcConfig(PVOID BaseOfImage, __int64 a2, char a3, char 
   _DWORD *v10; // [rsp+40h] [rbp-48h] BYREF
   __int64 v11; // [rsp+48h] [rbp-40h] BYREF
   int v12; // [rsp+50h] [rbp-38h] BYREF
-  const wchar_t *v13; // [rsp+58h] [rbp-30h]
-  __int64 v14; // [rsp+60h] [rbp-28h]
-  __int64 v15; // [rsp+68h] [rbp-20h]
+  _QWORD v13[3]; // [rsp+58h] [rbp-30h] BYREF
 
   v11 = 0LL;
   v10 = 0LL;
@@ -43,10 +41,10 @@ _DWORD *__fastcall LdrpGetRcConfig(PVOID BaseOfImage, __int64 a2, char a3, char 
   if ( !result )
   {
 LABEL_6:
-    v13 = L"MUI";
-    v14 = 1LL;
-    v15 = 0LL;
-    v7 = LdrpSearchResourceSection_U(BaseOfImage, (__int64)&v11);
+    v13[0] = L"MUI";
+    v13[1] = 1LL;
+    v13[2] = 0LL;
+    LdrpSearchResourceSection_U(BaseOfImage, (__int64)v13, 3u, 0x2000030u, (__int64)&v11);
     if ( v7 >= 0 )
     {
       v7 = LdrpAccessResourceDataNoMultipleLanguage(

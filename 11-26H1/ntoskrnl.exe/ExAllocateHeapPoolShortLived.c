@@ -528,7 +528,7 @@ LABEL_95:
     }
     v63 = v12;
   }
-  ExpFreePoolChecks(v63, v12);
+  ExpFreePoolChecks((__int64 *)v63, v61, v60, v62, v12);
   LODWORD(BugCheckParameter2) = 0;
   if ( v61 == PoolHitTag )
   {

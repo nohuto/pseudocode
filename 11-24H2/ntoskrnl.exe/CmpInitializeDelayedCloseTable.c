@@ -103,8 +103,8 @@ __int64 *CmpInitializeDelayedCloseTable()
       v13 = __ROR8__(v13 - v15, v4);
     }
     qword_140E62700 = v13;
-    v16 = &KeServiceDescriptorTableShadow;
-    _mm_prefetch((const char *)&KeServiceDescriptorTableShadow, 0);
+    v16 = KeServiceDescriptorTableShadow;
+    _mm_prefetch((const char *)KeServiceDescriptorTableShadow, 0);
     v17 = 4LL;
     v18 = 32;
     do

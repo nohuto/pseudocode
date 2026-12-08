@@ -10,25 +10,25 @@
 
 __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation(
         _DWORD *a1,
-        unsigned int *a2,
+        PACTIVATION_CONTEXT_QUERY_INDEX a2,
         _DWORD *a3,
         size_t a4,
         size_t *a5)
 {
   size_t *v5; // rdi
   unsigned int v6; // ebx
-  unsigned int v10; // r8d
+  DWORD ulAssemblyIndex; // r8d
   int v11; // edx
-  unsigned int v12; // r8d
-  unsigned int v13; // edx
+  DWORD ulFileIndexInAssembly; // r8d
+  DWORD v13; // edx
   int v14; // r9d
   __int64 v15; // r14
-  unsigned int i; // ecx
+  DWORD i; // ecx
   __int64 v17; // r10
   __int64 v18; // r9
   _DWORD *v19; // rsi
   __int64 v20; // r15
-  unsigned __int64 v21; // rcx
+  size_t v21; // rcx
   _WORD *v22; // rdi
   _WORD *v23; // rdi
   __int64 v24; // r15
@@ -52,16 +52,16 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
   {
     *a5 = 0LL;
   }
-  v10 = *a2;
+  ulAssemblyIndex = a2->ulAssemblyIndex;
   v11 = *(_DWORD *)((char *)a1 + (unsigned int)a1[6] + 8);
-  if ( v10 >= v11 - 1 )
+  if ( ulAssemblyIndex >= v11 - 1 )
   {
     DbgPrintEx(
       0x33u,
       0,
       "SXS: %s() received invalid sub-instance index %lu out of %lu Assemblies in the Acitvation Context\n",
       "RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation",
-      v10,
+      ulAssemblyIndex,
       v11);
     return (unsigned int)-1073741811;
   }
@@ -70,18 +70,18 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
   {
     return v31;
   }
-  v12 = a2[1];
+  ulFileIndexInAssembly = a2->ulFileIndexInAssembly;
   v13 = *(_DWORD *)(v29[0] + 20);
-  if ( v12 >= v13 )
+  if ( ulFileIndexInAssembly >= v13 )
   {
     DbgPrintEx(
       0x33u,
       0,
       "SXS: %s() received invalid file index (%u, max is %u) in Assembly (%u)\n",
       "RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation",
-      v12,
+      ulFileIndexInAssembly,
       v13,
-      *a2);
+      a2->ulAssemblyIndex);
     return (unsigned int)-1073741811;
   }
   if ( *(_DWORD *)(v29[0] + 24) )
@@ -95,9 +95,9 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
       {
         break;
       }
-      if ( *(_DWORD *)(v15 + 24LL * i + 20) == *a2 + 1 )
+      if ( *(_DWORD *)(v15 + 24LL * i + 20) == a2->ulAssemblyIndex + 1 )
       {
-        if ( v14 == v12 && *(_DWORD *)(v15 + 24LL * i + 12) )
+        if ( v14 == ulFileIndexInAssembly && *(_DWORD *)(v15 + 24LL * i + 12) )
         {
           _mm_lfence();
           v18 = v29[0];

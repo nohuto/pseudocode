@@ -34,7 +34,7 @@ char __fastcall NtfsPrepareComplexBuffers(
         __int64 a7)
 {
   __int64 v7; // r15
-  __int64 v9; // r13
+  _LIST_ENTRY *v9; // r13
   __int64 v10; // r14
   __int64 v11; // rcx
   LONGLONG v12; // r12
@@ -143,7 +143,7 @@ char __fastcall NtfsPrepareComplexBuffers(
 
   v117 = a4;
   v7 = a4;
-  v9 = (__int64)a1;
+  v9 = a1;
   v10 = a7;
   *(_QWORD *)v98 = 0LL;
   *(_QWORD *)v93 = 0LL;
@@ -204,7 +204,7 @@ char __fastcall NtfsPrepareComplexBuffers(
         v53 = v102;
         if ( v102 > v113 )
         {
-          v54 = NtfsLookupAllocation(v9, a3, v16, (LONGLONG *)v98, (LONGLONG *)v93);
+          v54 = NtfsLookupAllocation((__int64)v9, a3, v16, (LONGLONG *)v98, (LONGLONG *)v93);
           v15 = v105;
           if ( !v54 )
           {
@@ -224,7 +224,7 @@ char __fastcall NtfsPrepareComplexBuffers(
   {
     if ( (*(_DWORD *)(v10 + 112) & 2) == 0 || *(_QWORD *)(v10 + 128) + *(_QWORD *)(v10 + 136) < v15 )
     {
-      if ( (*(_DWORD *)(v9 + 12) & 1) != 0
+      if ( (HIDWORD(v9->Blink) & 1) != 0
         || (a2->Tail.Overlay.CurrentStackLocation->FileObject->Flags & 2) == 0
         && (a2->Flags & 1) != 0
         && IoGetIoPriorityHint(a2) < IoPriorityNormal )
@@ -236,14 +236,14 @@ char __fastcall NtfsPrepareComplexBuffers(
         v17 = 0;
       }
       NtfsReleaseRangeInternal((int *)(v10 + 112));
-      NtfsAcquireRange(v9, a3, v7, v105 - v7, v17, v10 + 112);
+      NtfsAcquireRange((__int64)v9, a3, v7, v105 - v7, v17, v10 + 112);
     }
     v13 = v95;
   }
   if ( !*(_BYTE *)(v10 + 105) && !*(_BYTE *)(v10 + 107) )
   {
-    NtfsPurgeFileRecordCache(v9);
-    NtfsAcquireExclusiveScbEx((_QWORD *)v9, a3, 0);
+    NtfsPurgeFileRecordCache((__int64)v9);
+    NtfsAcquireExclusiveScbEx(v9, a3, 0);
     *(_BYTE *)(v10 + 107) = 1;
   }
   if ( v92 != (__int16)0x8000 || *(_BYTE *)(v10 + 111) )
@@ -263,19 +263,19 @@ char __fastcall NtfsPrepareComplexBuffers(
   v104 = v7 + v89;
   v33 = (v7 + v89 - 1LL) >> v32;
   *(_QWORD *)v114 = v33;
-  if ( (unsigned __int8)NtfsLookupAllocation(v9, a3, v7 >> v32, (LONGLONG *)v98, (LONGLONG *)v93) )
+  if ( (unsigned __int8)NtfsLookupAllocation((__int64)v9, a3, v7 >> v32, (LONGLONG *)v98, (LONGLONG *)v93) )
   {
     v34 = v7;
     goto LABEL_41;
   }
-  if ( NtfsIsCompressionUnitFullySparse((_LIST_ENTRY *)v9, a3, v19) )
+  if ( NtfsIsCompressionUnitFullySparse(v9, a3, v19) )
   {
     v34 = v7 & v96;
 LABEL_41:
     v102 = v34;
     goto LABEL_42;
   }
-  NtfsCorruptionBreakPointTest(v9, -1073741566);
+  NtfsCorruptionBreakPointTest((__int64)v9, -1073741566);
   v34 = v7 & -*(_DWORD *)(v31 + 356);
   v102 = v34;
   if ( v34 > (v34 & v96) )
@@ -285,7 +285,7 @@ LABEL_41:
     do
     {
       if ( (unsigned __int8)NtfsLookupAllocation(
-                              v9,
+                              (__int64)v9,
                               a3,
                               (v34 >> *(_BYTE *)(v56 + 488)) - 1,
                               (LONGLONG *)v98,
@@ -301,7 +301,7 @@ LABEL_41:
     goto LABEL_41;
   }
 LABEL_42:
-  v35 = NtfsLookupAllocation(v9, a3, v33, (LONGLONG *)v98, (LONGLONG *)v93);
+  v35 = NtfsLookupAllocation((__int64)v9, a3, v33, (LONGLONG *)v98, (LONGLONG *)v93);
   if ( v35 )
   {
     v37 = v104;
@@ -311,7 +311,7 @@ LABEL_42:
   }
   else
   {
-    IsCompressionUnitFullySparse = NtfsIsCompressionUnitFullySparse((_LIST_ENTRY *)v9, a3, v33);
+    IsCompressionUnitFullySparse = NtfsIsCompressionUnitFullySparse(v9, a3, v33);
     v37 = v104;
     v38 = v96;
     if ( IsCompressionUnitFullySparse )
@@ -323,7 +323,7 @@ LABEL_42:
     {
       if ( v104 > (v96 & (v7 + v100)) )
       {
-        NtfsCorruptionBreakPointTest(v9, -1073741566);
+        NtfsCorruptionBreakPointTest((__int64)v9, -1073741566);
         v37 = v104;
         v38 = v96;
       }
@@ -338,7 +338,7 @@ LABEL_42:
         do
         {
           if ( (unsigned __int8)NtfsLookupAllocation(
-                                  v9,
+                                  (__int64)v9,
                                   a3,
                                   v39 >> *(_BYTE *)(v59 + 488),
                                   (LONGLONG *)v98,
@@ -417,11 +417,11 @@ LABEL_53:
   {
     if ( *(_BYTE *)(v10 + 105) )
     {
-      NtfsAcquireSharedFcb(v9, *(_QWORD *)(a3 + 176), a3, 0);
+      NtfsAcquireSharedFcb((__int64)v9, *(_QWORD *)(a3 + 176), a3, 0);
       *(_BYTE *)(v10 + 107) = 1;
     }
     v63 = *(_QWORD *)v114;
-    NtfsPreloadAllocationInternal(v9, a3, 0, v19, *(LONGLONG *)v114, 0LL);
+    NtfsPreloadAllocationInternal((__int64)v9, a3, 0, v19, *(LONGLONG *)v114, 0LL);
     if ( !NtfsLookupNtfsMcbEntryWithSyncFlag(a3 + 384, v63, (LONGLONG *)v98, (LONGLONG *)v93, 0LL, &v107, 0LL, 0LL)
       || *(_QWORD *)v98 == -1LL )
     {
@@ -460,7 +460,7 @@ LABEL_53:
     *(_QWORD *)(v10 + 176) = v39;
     if ( *(_BYTE *)(v10 + 105) )
     {
-      NtfsReleaseFcbEx(v9, *(_QWORD *)(a3 + 176), 0);
+      NtfsReleaseFcbEx((__int64)v9, *(_QWORD *)(a3 + 176), 0);
       *(_BYTE *)(v10 + 107) = 0;
       v39 = *(_QWORD *)(v10 + 176);
     }
@@ -500,7 +500,7 @@ LABEL_67:
     if ( v7 >= *(_QWORD *)(v10 + 168) )
     {
       LODWORD(v117) = *(_DWORD *)(v10 + 176) - *(_DWORD *)(v10 + 168);
-      NtfsAllocateCompressionBuffer(v9, a3, (__int64)a2, v10, (ULONG *)&v117, 1u);
+      NtfsAllocateCompressionBuffer((_BOOL8)v9, a3, a2, v10, (ULONG *)&v117, 1u);
       *(_DWORD *)(v10 + 76) = v117 & -*(_DWORD *)(v94 + 364);
       goto LABEL_67;
     }
@@ -523,9 +523,9 @@ LABEL_67:
       v50 = v47 + v46 - v7;
     }
     LODWORD(v117) = v48;
-    NtfsAllocateCompressionBuffer((_BOOL8)a1, a3, (__int64)a2, v10, (ULONG *)&v117, 0);
+    NtfsAllocateCompressionBuffer((_BOOL8)a1, a3, a2, v10, (ULONG *)&v117, 0);
     v51 = v49;
-    v9 = (__int64)a1;
+    v9 = a1;
     NtfsPrepareSparseWriteBuffer(
       (__int64)a1,
       v51,
@@ -544,8 +544,7 @@ LABEL_67:
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000810, 0xC1A17u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073739760, 0, 0, 793111LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000810, 0LL, 0LL, 793111LL);
     }
     if ( v88 )
     {
@@ -619,13 +618,13 @@ LABEL_78:
     v23 = dword_1C00A8488;
   }
   LODWORD(v117) = v23;
-  NtfsAllocateCompressionBuffer(v9, a3, (__int64)a2, v10, (ULONG *)&v117, 0);
-  v25 = NtfsPrepareCompressedWriteBuffer((_LIST_ENTRY *)v9, a3, (LARGE_INTEGER)v7, v24, UncompressedBufferSize[0], v10);
+  NtfsAllocateCompressionBuffer((_BOOL8)v9, a3, a2, v10, (ULONG *)&v117, 0);
+  v25 = NtfsPrepareCompressedWriteBuffer(v9, a3, (LARGE_INTEGER)v7, v24, UncompressedBufferSize[0], v10);
   *(_DWORD *)(v10 + 76) = v25;
   v26 = (unsigned int)(v25 + *(_DWORD *)(v22 + 480)) >> *(_DWORD *)(v22 + 488);
   if ( !*(_BYTE *)(v10 + 105) )
   {
-    v76 = NtfsLookupAllocation(v9, a3, v19, (LONGLONG *)v98, (LONGLONG *)v93);
+    v76 = NtfsLookupAllocation((__int64)v9, a3, v19, (LONGLONG *)v98, (LONGLONG *)v93);
     v77 = v76;
     if ( v76 )
     {
@@ -637,7 +636,7 @@ LABEL_78:
       if ( *(__int64 *)v93 >= v97 )
       {
         v12 = v26;
-LABEL_191:
+LABEL_192:
         if ( v77 && *(__int64 *)v93 >= v12 )
         {
           v12 = 0LL;
@@ -665,12 +664,12 @@ LABEL_191:
         v77 = 1;
         if ( v26 >= v97 )
         {
-LABEL_190:
+LABEL_191:
           *(_QWORD *)(a3 + 448) = v80;
-          v9 = (__int64)a1;
-          goto LABEL_191;
+          v9 = a1;
+          goto LABEL_192;
         }
-LABEL_180:
+LABEL_181:
         v81 = v95 + v12;
         if ( !v77 )
         {
@@ -703,7 +702,7 @@ LABEL_180:
           v101 = 0LL;
         }
         v90 = 1;
-        goto LABEL_190;
+        goto LABEL_191;
       }
     }
     else if ( v7 + v111 > v80 )
@@ -711,7 +710,7 @@ LABEL_180:
       *(_QWORD *)(a3 + 448) = v7 + v111;
     }
     v77 = 0;
-    goto LABEL_180;
+    goto LABEL_181;
   }
   v109 = v19;
   v27 = v97;
@@ -723,15 +722,15 @@ LABEL_23:
     LOBYTE(v117) = 0;
     if ( !*(_BYTE *)(v10 + 107) )
     {
-      NtfsAcquireSharedFcb(v9, *(_QWORD *)(a3 + 176), a3, 0);
+      NtfsAcquireSharedFcb((__int64)v9, *(_QWORD *)(a3 + 176), a3, 0);
       *(_BYTE *)(v10 + 107) = 1;
       v28 = 1;
       LOBYTE(v117) = 1;
     }
-    NtfsReallocateRange((_LIST_ENTRY *)v9, a3, v109, v27, v95, v12, 0LL, 0, *(_BYTE *)(v10 + 105));
+    NtfsReallocateRange(v9, a3, v109, v27, v95, v12, 0LL, 0, *(_BYTE *)(v10 + 105));
     if ( v28 )
     {
-      NtfsReleaseFcbEx(v9, *(_QWORD *)(a3 + 176), 0);
+      NtfsReleaseFcbEx((__int64)v9, *(_QWORD *)(a3 + 176), 0);
       *(_BYTE *)(v10 + 107) = 0;
     }
     v29 = 1;

@@ -34,7 +34,7 @@ char __fastcall lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()(__int64 *a1
                     (__int64 *)&v7)
                + 274) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v7);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)*a2);
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)*a2);
     }
     v7 = (volatile signed __int32 *)(*(_QWORD *)(*a2 + 8LL) + 16LL);
     SnapFlyoutHost::RemoveInstanceFromMonitorMap(a1[1], (__int64 *)&v7, v5);

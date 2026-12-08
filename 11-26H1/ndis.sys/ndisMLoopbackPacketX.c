@@ -33,7 +33,7 @@ bool __fastcall ndisMLoopbackPacketX(struct _NDIS_MINIPORT_BLOCK *a1, struct _ND
   v8 = 0;
   if ( v4 )
   {
-    v7 = ndisMIsLoopbackPacket((__int64)a1, a2, &v12);
+    v7 = ndisMIsLoopbackPacket(a1, a2, &v12);
     v2 = v12;
     if ( v7 )
     {

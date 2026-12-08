@@ -15,7 +15,7 @@
 
 void __fastcall TcpCloseListenerWorkQueueRoutine(_QWORD *a1)
 {
-  __int64 v2; // rsi
+  _QWORD *v2; // rsi
   _EX_RUNDOWN_REF *v3; // rcx
   _QWORD *v4; // rdi
   PERESOURCE *CompartmentContext; // rax
@@ -26,7 +26,7 @@ void __fastcall TcpCloseListenerWorkQueueRoutine(_QWORD *a1)
 
   do
   {
-    v2 = (__int64)(a1 - 19);
+    v2 = a1 - 19;
     v3 = (_EX_RUNDOWN_REF *)(a1 - 19);
     v4 = a1;
     a1 = (_QWORD *)*a1;
@@ -49,13 +49,13 @@ void __fastcall TcpCloseListenerWorkQueueRoutine(_QWORD *a1)
       }
       _InterlockedDecrement(&TcpListenerCount);
     }
-    TcpListenerAbortPendingConnections(v2);
+    TcpListenerAbortPendingConnections((__int64)v2);
     v6 = (void (__fastcall *)(_QWORD, _QWORD))v4[1];
     if ( v6 )
     {
       v6(v4[2], 0LL);
     }
-    TcpDereferenceListener(v2);
+    TcpDereferenceListener((__int64)v2);
   }
   while ( a1 );
 }

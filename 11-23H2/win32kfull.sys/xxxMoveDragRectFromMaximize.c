@@ -10,7 +10,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_dddddddd
  */
 
-void __fastcall xxxMoveDragRectFromMaximize(__int64 a1, __int64 a2, _DWORD *a3, int a4, _DWORD *a5, _DWORD *a6)
+void __fastcall xxxMoveDragRectFromMaximize(__int64 a1, __int64 a2, _DWORD *a3, int a4, struct tagRECT *a5, _DWORD *a6)
 {
   unsigned int v8; // edx
   int v10; // edx
@@ -22,7 +22,7 @@ void __fastcall xxxMoveDragRectFromMaximize(__int64 a1, __int64 a2, _DWORD *a3, 
   int v16; // r8d
   int v17; // ecx
   int v18; // r9d
-  int v19; // eax
+  LONG left; // eax
   int v20; // edx
   char v21; // dl
   char v22; // dl
@@ -138,14 +138,14 @@ LABEL_17:
   *(_DWORD *)(a1 + 244) = v13;
   *(_DWORD *)(a1 + 248) = v14;
 LABEL_32:
-  *(_OWORD *)a5 = *(_OWORD *)a3;
-  v19 = *a5;
-  v20 = HIDWORD(a2) - a5[1] - v14;
-  LODWORD(a2) = a2 - *a5 - v13;
-  a5[2] += a2;
-  a5[3] += v20;
-  *a5 = a2 + v19;
-  a5[1] = HIDWORD(a2) - v14;
+  *a5 = *(struct tagRECT *)a3;
+  left = a5->left;
+  v20 = HIDWORD(a2) - a5->top - v14;
+  LODWORD(a2) = a2 - a5->left - v13;
+  a5->right += a2;
+  a5->bottom += v20;
+  a5->left = a2 + left;
+  a5->top = HIDWORD(a2) - v14;
   v21 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
@@ -175,12 +175,12 @@ LABEL_32:
       1u,
       0x29u,
       (GUID *)&WPP_4ca377e5e46c35452bc0f5425c96fcc9_Traceguids,
-      *a5,
-      a5[1],
-      a5[2],
-      a5[3],
-      a5[2] - *a5,
-      a5[3] - a5[1]);
+      a5->left,
+      a5->top,
+      a5->right,
+      a5->bottom,
+      a5->right - a5->left,
+      a5->bottom - a5->top);
   }
   if ( (*(_DWORD *)(a1 + 200) & 0x20) != 0 )
   {

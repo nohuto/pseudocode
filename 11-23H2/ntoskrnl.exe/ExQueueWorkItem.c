@@ -335,7 +335,7 @@ LABEL_18:
       v19[5] &= v20;
       if ( v21 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -20,7 +20,7 @@ int __fastcall CLookupTable<CRecoveryTable,RECOVERY_ENTRY>::Load(HDSA *a1, IStre
   __int64 v7; // rcx
   int i; // ebp
   _WORD *ItemPtr; // rbx
-  IStream v10; // rax
+  struct IStreamVtbl *lpVtbl; // rax
   unsigned __int16 v11; // cx
   const WCHAR *FileNameW; // rax
   WCHAR *v13; // rdx
@@ -54,10 +54,10 @@ int __fastcall CLookupTable<CRecoveryTable,RECOVERY_ENTRY>::Load(HDSA *a1, IStre
           {
             case 1:
               *((_QWORD *)ItemPtr + 1) = 0LL;
-              v10.lpVtbl = a2->lpVtbl;
+              lpVtbl = a2->lpVtbl;
               pszPath[0] = 0;
               v18[0] = 0;
-              result = ((__int64 (__fastcall *)(IStream *, unsigned __int16 *, __int64))v10.lpVtbl->Read)(a2, v18, 2LL);
+              result = ((__int64 (__fastcall *)(IStream *, unsigned __int16 *, __int64))lpVtbl->Read)(a2, v18, 2LL);
               if ( result >= 0 )
               {
                 v11 = v18[0];
@@ -99,7 +99,7 @@ int __fastcall CLookupTable<CRecoveryTable,RECOVERY_ENTRY>::Load(HDSA *a1, IStre
                   {
                     return -2147024882;
                   }
-                  result = Stream_ReadStringCoAllocW((__int64 *)a2, v17, (_QWORD *)ItemPtr + 3);
+                  result = Stream_ReadStringCoAllocW(a2, v17, (_QWORD *)ItemPtr + 3);
                   if ( result >= 0 )
                   {
                     result = IStream_Read(a2, ItemPtr + 8, 4u);

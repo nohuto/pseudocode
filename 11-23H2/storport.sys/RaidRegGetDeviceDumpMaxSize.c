@@ -23,7 +23,5 @@ __int64 __fastcall RaidRegGetDeviceDumpMaxSize(__int64 a1, _DWORD *a2)
   *a2 = 0;
   RtlInitUnicodeString(&v5, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Storage\\StorageTelemetry");
   RtlInitUnicodeString(&DestinationString, L"DeviceDumpMaxSize");
-  return (unsigned int)PortRegistryRead((__int64)&v5, (__int64)&DestinationString, v2, (__int64 *)&v8, &v6) != 0
-       ? 0xC000000D
-       : 0;
+  return (unsigned int)PortRegistryRead(&v5, &DestinationString, v2, (__int64 *)&v8, &v6) != 0 ? 0xC000000D : 0;
 }

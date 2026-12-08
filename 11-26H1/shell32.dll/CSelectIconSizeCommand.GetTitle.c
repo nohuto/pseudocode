@@ -32,8 +32,8 @@ __int64 __fastcall CSelectIconSizeCommand::GetTitle(
   {
     return (unsigned int)-2147467263;
   }
-  Resource = FindResourceExW(&_ImageBase, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((v4 >> 4) + 1), 0);
-  if ( Resource && (v13 = LoadResource(&_ImageBase, Resource)) != 0LL )
+  Resource = FindResourceExW((HMODULE)&_ImageBase, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((v4 >> 4) + 1), 0);
+  if ( Resource && (v13 = LoadResource((HMODULE)&_ImageBase, Resource)) != 0LL )
   {
     v14 = (unsigned __int16 *)LockResource(v13);
     if ( v14 )

@@ -301,7 +301,7 @@ void __fastcall MiInitializePartition(__int64 a1, __int16 a2)
   v43 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v43 & 2) != 0 && (v43 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C67448);
   if ( CurrentThread->SpecialApcDisable++ == -1

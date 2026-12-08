@@ -13,7 +13,7 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   __int64 *v2; // rcx
   unsigned __int64 i; // r9
 
-  result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(a1);
+  result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)a1);
   for ( i = 0LL; i < v2[1]; ++i )
   {
     result = *v2;

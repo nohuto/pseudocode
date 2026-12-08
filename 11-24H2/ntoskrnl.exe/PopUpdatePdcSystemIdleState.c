@@ -33,7 +33,7 @@ __int64 __fastcall PopUpdatePdcSystemIdleState(char a1)
     }
     PopPowerRequestHandleExecutionEnablementUpdate();
   }
-  PopReleaseRwLock(&PopPowerRequestLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
   if ( qword_140E67870 )
   {
     LOBYTE(v3) = a1;

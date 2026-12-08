@@ -50,7 +50,7 @@ __int64 __fastcall TaskViewHost::Show(__int64 a1, IUnknown *a2, volatile signed 
   enum _TABLETMODESTATE *v19; // rdx
   TabletModeHelpers *v20; // rcx
   volatile signed __int32 *v21; // rbx
-  __int64 v22; // r14
+  IUnknown *v22; // r14
   void *v23; // r15
   __int64 *v24; // rbx
   __int64 v25; // rdx
@@ -65,7 +65,7 @@ __int64 __fastcall TaskViewHost::Show(__int64 a1, IUnknown *a2, volatile signed 
   void *ppvOut; // [rsp+58h] [rbp-310h] BYREF
   volatile signed __int32 *v36[2]; // [rsp+60h] [rbp-308h] BYREF
   int v37; // [rsp+70h] [rbp-2F8h]
-  __int64 v38; // [rsp+78h] [rbp-2F0h]
+  IUnknown *v38; // [rsp+78h] [rbp-2F0h]
   __int64 v39; // [rsp+80h] [rbp-2E8h]
   __int64 v40; // [rsp+88h] [rbp-2E0h]
   char v41; // [rsp+90h] [rbp-2D8h]
@@ -74,7 +74,7 @@ __int64 __fastcall TaskViewHost::Show(__int64 a1, IUnknown *a2, volatile signed 
   wil::details::in1diag3 *retaddr; // [rsp+368h] [rbp+0h]
 
   v36[0] = a3;
-  v38 = (__int64)a2;
+  v38 = a2;
   v39 = a1;
   v7 = (volatile signed __int32 *)((a1 + 24) & -(__int64)(a1 != 0));
   v36[1] = v7;
@@ -165,13 +165,15 @@ LABEL_31:
     return v18;
   }
   *(_DWORD *)(a1 + 280) = a4;
-  wil::com_ptr_t<IImmersiveMonitorManager,wil::err_exception_policy>::operator=((__int64 *)(a1 + 232), v38);
-  wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)(a1 + 240), (__int64)v36[0]);
+  wil::com_ptr_t<IImmersiveMonitorManager,wil::err_exception_policy>::operator=((__int64 *)(a1 + 232), (__int64)v38);
+  wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=(
+    (__int64 *)(a1 + 240),
+    (struct IUnknown *)v36[0]);
   if ( !TabletModeHelpers::IsTabletMode(v20, v19) )
   {
     v21 = (volatile signed __int32 *)Platform::Details::Heap::Allocate(128LL, 232LL);
     v36[0] = v21;
-    v22 = to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController>((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 192));
+    v22 = (IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController>((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 192));
     v38 = v22;
     v23 = (void *)to_cx<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 176));
     ppvOut = v23;
@@ -185,7 +187,7 @@ LABEL_31:
             *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 80),
             0LL,
             (__int64)v23,
-            v22);
+            (__int64)v22);
     v36[0] = (volatile signed __int32 *)v24;
     v25 = (__int64)(v24 + 2);
     if ( !v24 )
@@ -203,7 +205,7 @@ LABEL_31:
     }
     if ( v22 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+      ((void (__fastcall *)(IUnknown *))v22->lpVtbl->Release)(v22);
     }
     v10 = (volatile signed __int32 **)(a1 + 744);
 LABEL_20:

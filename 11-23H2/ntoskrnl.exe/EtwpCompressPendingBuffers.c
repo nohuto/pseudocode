@@ -18,14 +18,14 @@
 
 signed __int32 __fastcall EtwpCompressPendingBuffers(__int64 a1)
 {
-  volatile signed __int64 *v1; // rbp
+  _EX_RUNDOWN_REF *v1; // rbp
   LARGE_INTEGER PerformanceCounter; // rbx
   char *v4; // rsi
   LARGE_INTEGER v5; // rax
   __int64 v6; // rcx
   LONGLONG v7; // rax
 
-  v1 = (volatile signed __int64 *)(a1 + 1144);
+  v1 = (_EX_RUNDOWN_REF *)(a1 + 1144);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 1144), 0);
   EtwpRotateCompressionTargetIfNeeded(a1);
   while ( 1 )
@@ -64,7 +64,7 @@ signed __int32 __fastcall EtwpCompressPendingBuffers(__int64 a1)
       EtwpCompleteBuffer(a1, (__int64)v4);
     }
   }
-  if ( (_InterlockedExchangeAdd64(v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v1);
   }

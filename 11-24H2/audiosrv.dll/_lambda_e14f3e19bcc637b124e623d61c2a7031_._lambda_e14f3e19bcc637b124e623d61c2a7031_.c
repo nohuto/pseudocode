@@ -8,7 +8,7 @@
 
 __int64 __fastcall lambda_e14f3e19bcc637b124e623d61c2a7031_::_lambda_e14f3e19bcc637b124e623d61c2a7031_(
         __int64 a1,
-        _DWORD *a2,
+        struct _GUID *a2,
         __int128 *a3,
         __int64 a4)
 {
@@ -16,7 +16,7 @@ __int64 __fastcall lambda_e14f3e19bcc637b124e623d61c2a7031_::_lambda_e14f3e19bcc
   __int64 result; // rax
 
   v4 = *a3;
-  *(_DWORD *)a1 = *a2;
+  *(_DWORD *)a1 = a2->Data1;
   result = a1;
   *(_OWORD *)(a1 + 4) = v4;
   *(_QWORD *)(a1 + 24) = a4;

@@ -6,7 +6,7 @@
  *     <none>
  */
 
-char __fastcall std::_To_timespec64_sys_10_day_clamped<__int64,std::ratio<1,1000000000>>(__int64 a1, __int64 *a2)
+char __fastcall std::_To_timespec64_sys_10_day_clamped<__int64,std::ratio<1,1000000000>>(xtime *a1, __int64 *a2)
 {
   __int64 v4; // rdx
   __int64 v5; // rax
@@ -31,7 +31,7 @@ char __fastcall std::_To_timespec64_sys_10_day_clamped<__int64,std::ratio<1,1000
   v8 = (v4 + v5) * (__int128)0x112E0BE826D694B3LL;
   result = v6;
   *((_QWORD *)&v8 + 1) = (*((_QWORD *)&v8 + 1) >> 63) + (*((__int64 *)&v8 + 1) >> 26);
-  *(_QWORD *)a1 = *((_QWORD *)&v8 + 1);
-  *(_DWORD *)(a1 + 8) = v7 - 1000000000 * DWORD2(v8);
+  a1->sec = *((_QWORD *)&v8 + 1);
+  a1->nsec = v7 - 1000000000 * DWORD2(v8);
   return result;
 }

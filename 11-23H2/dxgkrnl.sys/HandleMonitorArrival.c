@@ -33,7 +33,7 @@
 
 __int64 __fastcall HandleMonitorArrival(
         __int64 a1,
-        __int64 *a2,
+        struct _LUID *a2,
         unsigned int a3,
         int a4,
         __int64 a5,
@@ -43,7 +43,7 @@ __int64 __fastcall HandleMonitorArrival(
   __int64 v8; // rdi
   int v11; // eax
   __int64 v12; // r12
-  int *v13; // r15
+  LONG *p_HighPart; // r15
   __int64 v14; // r14
   __int64 v15; // rbx
   struct CCD_BTL *v16; // rax
@@ -87,7 +87,7 @@ __int64 __fastcall HandleMonitorArrival(
   unsigned __int16 v54; // r14
   int v55; // eax
   __int64 v56; // r15
-  unsigned int v57; // ebx
+  __int64 v57; // rbx
   char v58; // al
   const struct D3DKMT_PATHMODALITY_DESCRIPTOR *v59; // rax
   __int64 v60; // rdx
@@ -116,7 +116,7 @@ __int64 __fastcall HandleMonitorArrival(
   __int128 v83; // xmm1
   __int64 v84; // rax
   const struct D3DKMT_PATHMODALITY_DESCRIPTOR *v85; // rax
-  __int64 v86; // rcx
+  struct _LUID v86; // rcx
   const struct D3DKMT_PATHMODALITY_DESCRIPTOR *v87; // r14
   bool v88; // cf
   bool v89; // zf
@@ -139,7 +139,7 @@ __int64 __fastcall HandleMonitorArrival(
   __int64 v106; // [rsp+78h] [rbp-90h]
   unsigned int v107; // [rsp+80h] [rbp-88h] BYREF
   int UnusedVidpnSourceId; // [rsp+84h] [rbp-84h]
-  int *v109; // [rsp+88h] [rbp-80h]
+  LONG *v109; // [rsp+88h] [rbp-80h]
   void *v110[8]; // [rsp+98h] [rbp-70h] BYREF
   __int64 v111; // [rsp+D8h] [rbp-30h]
   int v112; // [rsp+E4h] [rbp-24h]
@@ -160,17 +160,17 @@ __int64 __fastcall HandleMonitorArrival(
   v12 = v8;
   v106 = v8;
   v102 = v6;
-  v13 = (int *)a2 + 1;
+  p_HighPart = &a2->HighPart;
   v14 = v6;
-  v109 = (int *)a2 + 1;
+  v109 = &a2->HighPart;
   if ( v11 >= 0 )
   {
-    v109 = (int *)a2 + 1;
+    v109 = &a2->HighPart;
   }
   else
   {
     v15 = v11;
-    WdLogSingleEntry5(2LL, v11, *v13, *(unsigned int *)a2, v8, v14);
+    WdLogSingleEntry5(2LL, v11, *p_HighPart, a2->LowPart, v8, v14);
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
@@ -178,8 +178,8 @@ __int64 __fastcall HandleMonitorArrival(
       L"Unable to invalidate path-persistence invariance. (NtStatus = 0x%I64x, i_AdapterLuid = 0x%I64x%08I64x, i_IncomingT"
        "argetId = 0x%I64x, i_MonitorEvent = 0x%I64x)",
       v15,
-      *v13,
-      *(unsigned int *)a2,
+      *p_HighPart,
+      a2->LowPart,
       v8,
       v14);
   }
@@ -191,7 +191,7 @@ __int64 __fastcall HandleMonitorArrival(
     v18 = v17;
     if ( v17 < 0 )
     {
-      WdLogSingleEntry5(2LL, v17, *v13, *(unsigned int *)a2, v8, v102);
+      WdLogSingleEntry5(2LL, v17, *p_HighPart, a2->LowPart, v8, v102);
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
@@ -199,11 +199,11 @@ __int64 __fastcall HandleMonitorArrival(
         L"Unable to get copy of most recent topology. (NtStatus = 0x%I64x, i_AdapterLuid = 0x%I64x%08I64x, i_IncomingTarge"
          "tId = 0x%I64x, i_MonitorEvent = 0x%I64x)",
         v18,
-        *v13,
-        *(unsigned int *)a2,
+        *p_HighPart,
+        a2->LowPart,
         v8,
         v102);
-      DxgkLogCodePointPacket(0x3Eu, 0, v18, 0, *a2);
+      DxgkLogCodePointPacket(0x3Eu, 0, v18, 0, (__int64)*a2);
 LABEL_12:
       *(_BYTE *)(a1 + 26) = 1;
       *(_BYTE *)(a1 + 31) = 1;
@@ -215,12 +215,12 @@ LABEL_141:
     if ( v19 > 1 )
     {
       WdLogSingleEntry1(3LL, 3539LL);
-      DxgkLogCodePointPacket(0x52u, v19, 1u, 0, *a2);
+      DxgkLogCodePointPacket(0x52u, v19, 1u, 0, (__int64)*a2);
       goto LABEL_12;
     }
     if ( !v111 || !*(_WORD *)(v111 + 20) )
     {
-      DxgkLogCodePointPacket(0x3Eu, 1u, 0, 0, *a2);
+      DxgkLogCodePointPacket(0x3Eu, 1u, 0, 0, (__int64)*a2);
       *(_BYTE *)(a1 + 26) = 1;
       goto LABEL_141;
     }
@@ -233,7 +233,7 @@ LABEL_141:
     v101[1] = 0;
     v101[2] = 0;
     v20 = QueryMonitorType(
-            (const struct _LUID *)a2,
+            a2,
             a3,
             (enum _DMM_VIDPN_MONITOR_TYPE *)&v104,
             &v103,
@@ -253,7 +253,7 @@ LABEL_141:
     {
       v21 = v102;
       v22 = v20;
-      WdLogSingleEntry5(2LL, v20, *v13, *(unsigned int *)a2, v8, v102);
+      WdLogSingleEntry5(2LL, v20, *p_HighPart, a2->LowPart, v8, v102);
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
@@ -261,8 +261,8 @@ LABEL_141:
         L"Unable to query monitor type - assumed DMM_VMT_UNINITIALIZED. (_NtStatus = 0x%I64x, i_AdapterLuid = 0x%I64x%08I6"
          "4x, i_IncomingTargetId = 0x%I64x, i_MonitorEvent = 0x%I64x)",
         v22,
-        *v13,
-        *(unsigned int *)a2,
+        *p_HighPart,
+        a2->LowPart,
         v8,
         v21);
       v23 = 0;
@@ -279,7 +279,7 @@ LABEL_141:
     v101[0] = v23;
     v105[0] = GetLaptopSpecialCaseFlags(
                 (const struct CCD_TOPOLOGY *)v110,
-                (const struct _LUID *)a2,
+                a2,
                 a3,
                 v103,
                 (const struct MONITORSCOUNT_CALLBACK_CONTEXT *)a1);
@@ -327,8 +327,8 @@ LABEL_141:
         {
           PathDescriptor = CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v115, i);
           if ( *((_DWORD *)PathDescriptor + 7) == a3
-            && *((_DWORD *)PathDescriptor + 4) == *(_DWORD *)a2
-            && *((_DWORD *)PathDescriptor + 5) == *v13 )
+            && *((_DWORD *)PathDescriptor + 4) == a2->LowPart
+            && *((_DWORD *)PathDescriptor + 5) == *p_HighPart )
           {
             goto LABEL_37;
           }
@@ -355,7 +355,7 @@ LABEL_37:
           v27 = v30;
           if ( v30 < 0 )
           {
-            WdLogSingleEntry5(2LL, v30, *v13, *(unsigned int *)a2, v106, v102);
+            WdLogSingleEntry5(2LL, v30, *p_HighPart, a2->LowPart, v106, v102);
             DxgkLogInternalTriageEvent(
               0LL,
               0x40000LL,
@@ -363,11 +363,11 @@ LABEL_37:
               L"Unable to persist most recent topology. (NtStatus = 0x%I64x, i_AdapterLuid = 0x%I64x%08I64x, i_IncomingTar"
                "getId = 0x%I64x, i_MonitorEvent = 0x%I64x)",
               v27,
-              *v13,
-              *(unsigned int *)a2,
+              *p_HighPart,
+              a2->LowPart,
               v106,
               v102);
-            DxgkLogCodePointPacket(0x3Eu, 2u, v27, 0, *a2);
+            DxgkLogCodePointPacket(0x3Eu, 2u, v27, 0, (__int64)*a2);
           }
           *(_DWORD *)(a1 + 32) |= 0x40u;
         }
@@ -394,7 +394,7 @@ LABEL_37:
     {
       v12 = v106;
       v14 = v102;
-      WdLogSingleEntry5(4LL, *v13, *(unsigned int *)a2, v106, v102, a5);
+      WdLogSingleEntry5(4LL, *p_HighPart, a2->LowPart, v106, v102, a5);
 LABEL_136:
       CCD_TOPOLOGY::~CCD_TOPOLOGY((CCD_TOPOLOGY *)v110);
       goto LABEL_137;
@@ -408,7 +408,7 @@ LABEL_136:
     }
     v31 = (int)v27;
     v14 = v102;
-    WdLogSingleEntry5(4LL, v31, *v13, *(unsigned int *)a2, v106, v102);
+    WdLogSingleEntry5(4LL, v31, *p_HighPart, a2->LowPart, v106, v102);
     if ( a6 )
     {
       *((_BYTE *)a6 + 49) = 1;
@@ -454,7 +454,7 @@ LABEL_136:
       goto LABEL_52;
     }
     v107 = 0;
-    if ( (int)CCD_TOPOLOGY::FindPathDescriptorByTarget((CCD_TOPOLOGY *)v110, (const struct _LUID *)a2, a3, &v107) >= 0 )
+    if ( (int)CCD_TOPOLOGY::FindPathDescriptorByTarget((CCD_TOPOLOGY *)v110, a2, a3, &v107) >= 0 )
     {
       CCD_TOPOLOGY::RemovePath(v110, v107);
     }
@@ -482,7 +482,7 @@ LABEL_136:
     if ( v45 == 3 )
     {
       if ( v39 && *((_BYTE *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 0) + 129)
-        || *(_DWORD *)a2 == *((_DWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 0) + 4)
+        || a2->LowPart == *((_DWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 0) + 4)
         && (v47 = CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 0), *v109 == *((_DWORD *)v47 + 5)) )
       {
         if ( !v39 )
@@ -511,7 +511,7 @@ LABEL_136:
         0LL,
         0LL);
     }
-    UnusedVidpnSourceId = GetUnusedVidpnSourceId((struct CCD_TOPOLOGY *)v110, (const struct _LUID *)a2);
+    UnusedVidpnSourceId = GetUnusedVidpnSourceId((struct CCD_TOPOLOGY *)v110, a2);
     if ( UnusedVidpnSourceId == 16 )
     {
       if ( v111 )
@@ -619,7 +619,7 @@ LABEL_94:
         v38 = 5;
         goto LABEL_52;
       }
-      v57 = v54 - 1;
+      LODWORD(v57) = v54 - 1;
       if ( !v101[0] )
       {
         v58 = v105[0];
@@ -646,7 +646,7 @@ LABEL_94:
           }
           else
           {
-            v57 = ((unsigned __int8)~v58 >> 3) & 1;
+            LODWORD(v57) = ((unsigned __int8)~v58 >> 3) & 1;
           }
           if ( *((_QWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 0) + 31) )
           {
@@ -724,7 +724,7 @@ LABEL_94:
           *(_OWORD *)v72 = v82;
           *((_OWORD *)v72 + 1) = v83;
           *((_QWORD *)v72 + 4) = v84;
-          *(_QWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 1 - v57) = 0xCF00000000000LL;
+          *(_QWORD *)CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, 1 - (int)v57) = 0xCF00000000000LL;
         }
       }
       v85 = CCD_TOPOLOGY::GetPathDescriptor((CCD_TOPOLOGY *)v110, v57);
@@ -732,7 +732,7 @@ LABEL_94:
       v87 = v85;
       v88 = v101[5] != 0;
       v101[5] = -v101[5];
-      *((_QWORD *)v85 + 2) = v86;
+      *((struct _LUID *)v85 + 2) = v86;
       *((_DWORD *)v85 + 6) = UnusedVidpnSourceId;
       *((_DWORD *)v85 + 7) = a3;
       v89 = v101[6] == 0;
@@ -857,12 +857,12 @@ LABEL_94:
 LABEL_81:
       v37 = v49;
 LABEL_52:
-      DxgkLogCodePointPacket(0x3Eu, v38, v37, v36, *a2);
+      DxgkLogCodePointPacket(0x3Eu, v38, v37, v36, (__int64)*a2);
 LABEL_53:
       v14 = v102;
 LABEL_133:
       CCD_TOPOLOGY::~CCD_TOPOLOGY((CCD_TOPOLOGY *)v114);
-      v13 = v109;
+      p_HighPart = v109;
 LABEL_135:
       v12 = v106;
       goto LABEL_136;
@@ -876,7 +876,7 @@ LABEL_137:
   v100 = v99;
   if ( v99 < 0 )
   {
-    WdLogSingleEntry5(2LL, v99, *v13, *(unsigned int *)a2, v12, v14);
+    WdLogSingleEntry5(2LL, v99, *p_HighPart, a2->LowPart, v12, v14);
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
@@ -884,12 +884,12 @@ LABEL_137:
       L"Unable to invalidate path-persistence/emergency-monitors invariance.(NtStatus = 0x%I64x, i_AdapterLuid = 0x%I64x%0"
        "8I64x, i_IncomingTargetId = 0x%I64x, i_MonitorEvent = 0x%I64x)",
       v100,
-      *v13,
-      *(unsigned int *)a2,
+      *p_HighPart,
+      a2->LowPart,
       v12,
       v14);
     LODWORD(v100) = 0;
   }
-  WdLogSingleEntry5(4LL, *v13, *(unsigned int *)a2, v12, v14, a5);
+  WdLogSingleEntry5(4LL, *p_HighPart, a2->LowPart, v12, v14, a5);
   return (unsigned int)v100;
 }

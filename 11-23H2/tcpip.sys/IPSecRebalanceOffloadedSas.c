@@ -23,7 +23,7 @@ __int64 __fastcall IPSecRebalanceOffloadedSas(__int64 a1, __int64 a2)
   __int64 v8; // rcx
   _KLOCK_QUEUE_HANDLE v9[2]; // [rsp+30h] [rbp-38h] BYREF
   __int64 *v10; // [rsp+78h] [rbp+10h] BYREF
-  PVOID v11; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+80h] [rbp+18h] BYREF
 
   v10 = 0LL;
   memset(v9, 0, 24);
@@ -51,7 +51,7 @@ __int64 __fastcall IPSecRebalanceOffloadedSas(__int64 a1, __int64 a2)
       while ( v6 );
       RtlReleaseScalableWriteLock(v7, v9);
       result = WfpStartTimer(
-                 (__int64)&IPSecRebalanceOffloadedSas,
+                 (__int64)IPSecRebalanceOffloadedSas,
                  1u,
                  (_LIST_ENTRY *)a2,
                  dword_1C0224780,
@@ -64,8 +64,8 @@ __int64 __fastcall IPSecRebalanceOffloadedSas(__int64 a1, __int64 a2)
   }
   if ( a2 )
   {
-    v11 = (PVOID)a2;
-    result = WfpNamedPoolFree('cRsI', &v11);
+    v11 = a2;
+    result = WfpNamedPoolFree('cRsI', (PVOID *)&v11);
   }
   if ( v4 )
   {

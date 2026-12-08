@@ -43,7 +43,7 @@ bool __fastcall CClassicWindowManager::HandleCreation(
   __int64 v19; // rdx
   __int64 v20; // r8
   int *v21; // r9
-  int v22; // edi
+  unsigned int v22; // edi
   int Instance; // eax
   __int64 v24; // rdx
   volatile signed __int32 *v25; // rcx
@@ -58,7 +58,7 @@ bool __fastcall CClassicWindowManager::HandleCreation(
   CApplicationManagerUtility *v35; // rax
   HWND v36; // rdx
   struct IClassicWindow *v37; // rbx
-  int v38; // edi
+  unsigned int v38; // edi
   __int64 v39; // rdx
   __int64 v40; // r8
   int *v41; // r9
@@ -69,7 +69,7 @@ bool __fastcall CClassicWindowManager::HandleCreation(
   unsigned int v46; // r8d
   int v47; // r8d
   __int64 v48; // rdi
-  int v49; // edi
+  unsigned int v49; // edi
   __int64 v50; // rdx
   __int64 v51; // r8
   int *v52; // r9
@@ -81,12 +81,12 @@ bool __fastcall CClassicWindowManager::HandleCreation(
   _QWORD v58[2]; // [rsp+50h] [rbp-30h] BYREF
   _QWORD v59[2]; // [rsp+60h] [rbp-20h] BYREF
   _QWORD v60[2]; // [rsp+70h] [rbp-10h] BYREF
-  struct IClassicWindow *v61; // [rsp+C0h] [rbp+40h] BYREF
-  struct IClassicWindow *v62; // [rsp+C8h] [rbp+48h] BYREF
+  HWND v61; // [rsp+C0h] [rbp+40h] BYREF
+  HWND v62; // [rsp+C8h] [rbp+48h] BYREF
 
   v10 = (CClassicWindowManager *)(a1 - 9);
   v59[0] = a1 + 14;
-  v62 = (struct IClassicWindow *)a2;
+  v62 = a2;
   v61 = 0LL;
   v11 = CTSimpleFixedArray<Microsoft::WRL::ComPtr<IClassicWindow>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IClassicWindow>>>::FindEx<CClassicWindowFinderByHWND>(
           a1 + 15,
@@ -104,7 +104,7 @@ bool __fastcall CClassicWindowManager::HandleCreation(
     {
       v28 = -2147024713;
       v37 = *(struct IClassicWindow **)(a1[15] + 8 * v33);
-      v61 = v37;
+      v61 = (HWND)v37;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v61);
       v38 = 0;
       if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID45035559>::__private_IsEnabled(
@@ -142,7 +142,7 @@ bool __fastcall CClassicWindowManager::HandleCreation(
           if ( (CClassicWindowManager::_ChangeWindowType(v10, v37, v46) & 4) != 0 )
           {
             v56[0] = v10;
-            v62 = v37;
+            v62 = (HWND)v37;
             v59[0] = &v62;
             v59[1] = v56;
             CClassicWindowManager::ForEachWindow__lambda_b77fcfdbe22bcc933e61e7bed288adf6___((__int64)v10, (__int64)v59);
@@ -258,14 +258,14 @@ LABEL_13:
                             v51,
                             v52) )
     {
-      v53 = (*(__int64 (__fastcall **)(struct IClassicWindow *))(*(_QWORD *)v62 + 216LL))(v62);
+      v53 = (*(__int64 (__fastcall **)(HWND))(*(_QWORD *)v62 + 216LL))(v62);
       v49 = 16 * ((a7 | v53) & 1);
     }
-    Instance = (*(__int64 (__fastcall **)(struct IClassicWindow *, __int64, __int64, _QWORD))(*(_QWORD *)v62 + 32LL))(
+    Instance = (*(__int64 (__fastcall **)(HWND, __int64, __int64, _QWORD))(*(_QWORD *)v62 + 32LL))(
                  v62,
                  v17,
                  a5,
-                 v49 | (unsigned int)v14);
+                 v49 | v14);
   }
   else
   {
@@ -279,12 +279,7 @@ LABEL_13:
       v22 = 16 * (a7 & 1);
     }
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v62);
-    Instance = CClassicWindow::s_CreateInstance(
-                 (__int64)a2,
-                 v17,
-                 a5,
-                 v22 | (unsigned int)v14,
-                 (volatile signed __int32 *)&v62);
+    Instance = CClassicWindow::s_CreateInstance((__int64)a2, v17, a5, v22 | v14, (volatile signed __int32 *)&v62);
   }
   v28 = Instance;
   if ( Instance < 0 )
@@ -297,7 +292,7 @@ LABEL_13:
                           v26,
                           v27) )
   {
-    (*(void (__fastcall **)(struct IClassicWindow *, _QWORD))(*(_QWORD *)v62 + 200LL))(v62, a7);
+    (*(void (__fastcall **)(HWND, _QWORD))(*(_QWORD *)v62 + 200LL))(v62, a7);
   }
   v61 = v62;
   v57[0] = (__int64)&v61;
@@ -308,9 +303,9 @@ LABEL_13:
   CClassicWindowManager::ForEachWindow__lambda_9464cc021c09e3331999e98539241978___((__int64)v10, (__int64)v60);
   if ( CClassicWindowManager::IsWindowPseudoTrayAfterChange(v29, (__int64)v62, 0) )
   {
-    (*(void (__fastcall **)(struct IClassicWindow *, __int64))(*(_QWORD *)v62 + 112LL))(v62, 32LL);
+    (*(void (__fastcall **)(HWND, __int64))(*(_QWORD *)v62 + 112LL))(v62, 32LL);
   }
-  v28 = (*(__int64 (__fastcall **)(_QWORD, struct IClassicWindow **))(*(_QWORD *)v59[0] + 8LL))(v59[0], &v62);
+  v28 = (*(__int64 (__fastcall **)(_QWORD, HWND *))(*(_QWORD *)v59[0] + 8LL))(v59[0], &v62);
   if ( v28 < 0 )
   {
 LABEL_57:
@@ -319,7 +314,7 @@ LABEL_57:
       CClassicWindowManager::RemoveApplicationView(v25, (__int64)v62, 0);
     }
   }
-  else if ( (*(unsigned __int8 (__fastcall **)(struct IClassicWindow *))(*(_QWORD *)v62 + 120LL))(v62) )
+  else if ( (*(unsigned __int8 (__fastcall **)(HWND))(*(_QWORD *)v62 + 120LL))(v62) )
   {
     CClassicWindowManager::AddApplicationView(v30, (__int64)v62, a6);
   }

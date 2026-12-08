@@ -75,7 +75,7 @@ __int64 __fastcall MiUserFault(unsigned __int64 a1)
   __int64 v33; // rdx
   unsigned __int64 v34; // rbx
   char v35; // si
-  __int64 v37; // rsi
+  _MMSUPPORT_FULL *v37; // rsi
   __int64 v38; // rdx
   struct _KTHREAD *v39; // r13
   int v40; // r15d
@@ -83,7 +83,7 @@ __int64 __fastcall MiUserFault(unsigned __int64 a1)
   _KPROCESS *v42; // rax
   _QWORD *v43; // r8
   _KPROCESS *v44; // rbp
-  __int64 p_Blink; // r12
+  _MMSUPPORT_FULL *p_Blink; // r12
   ULONG_PTR v46; // rsi
   __int64 v47; // rdx
   _KPROCESS *v48; // rdx
@@ -316,7 +316,7 @@ LABEL_21:
     if ( v43 )
     {
       v44 = v39->ApcState.Process;
-      p_Blink = (__int64)&v42[2].ReadyListHead.Blink;
+      p_Blink = (_MMSUPPORT_FULL *)&v42[2].ReadyListHead.Blink;
       do
       {
         v46 = v43[1];
@@ -675,12 +675,12 @@ LABEL_121:
     }
   }
 LABEL_63:
-  v37 = *(_QWORD *)(a1 + 56);
+  v37 = *(_MMSUPPORT_FULL **)(a1 + 56);
   MiUnlockFaultPageTable(a1 + 56);
   v38 = *(unsigned __int8 *)(a1 + 68);
   if ( (*(_BYTE *)(a1 + 69) & 1) == 0 )
   {
-    MiUnlockWorkingSetShared(v37, v38);
+    MiUnlockWorkingSetShared((__int64)v37, v38);
     return valid;
   }
   MiUnlockWorkingSetExclusive(v37, v38);

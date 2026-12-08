@@ -19,7 +19,7 @@ _QWORD *__fastcall std::vector<winrt::Windows::UI::Composition::Internal::Compos
   __int64 *v4; // r15
   __int64 *v8; // rdi
   __int64 v9; // rax
-  __int64 *v10; // rcx
+  RTL_SRWLOCK *v10; // rcx
   winrt::impl::implements_delegate_base *v12[2]; // [rsp+28h] [rbp-10h] BYREF
 
   v4 = *(__int64 **)(a1 + 8);
@@ -49,10 +49,10 @@ _QWORD *__fastcall std::vector<winrt::Windows::UI::Composition::Internal::Compos
       *(_QWORD *)(a1 + 8) += 8LL;
       while ( v8 != a3 )
       {
-        v10 = v8--;
+        v10 = (RTL_SRWLOCK *)v8--;
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v10, v8);
       }
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, (__int64 *)v12);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a3, (__int64 *)v12);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v12);
     }
     *a2 = a3;

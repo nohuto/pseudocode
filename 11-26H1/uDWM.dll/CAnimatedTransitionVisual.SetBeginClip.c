@@ -13,7 +13,7 @@ void __fastcall CAnimatedTransitionVisual::SetBeginClip(CAnimatedTransitionVisua
 {
   int *v2; // rax
   __int64 v3; // r8
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   *(struct tagRECT *)((char *)this + 824) = *a2;
   *(struct tagRECT *)((char *)this + 760) = *a2;

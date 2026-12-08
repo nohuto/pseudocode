@@ -106,7 +106,7 @@ LABEL_12:
       if ( _InterlockedIncrement64((volatile signed __int64 *)(v2 + 536)) == v4 )
       {
         _InterlockedAnd((volatile signed __int32 *)(v2 + 88), 0);
-        KeSignalGate(v2 + 96, 1);
+        KeSignalGate((_KGATE *)(v2 + 96), 1);
         break;
       }
     }

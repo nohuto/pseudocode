@@ -92,7 +92,7 @@ __int64 __fastcall CApplicationManager::SubscribeToServices(CApplicationManager 
   CCriticalFailureHandler *v57; // rcx
   __int64 v58; // rcx
   volatile int *v59; // rdx
-  void *v60; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v60; // rcx
   signed __int64 v61; // rax
   int v62; // r8d
   signed __int64 v63; // rtt
@@ -796,14 +796,14 @@ LABEL_35:
       goto LABEL_102;
     }
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_4af357ccee453ab968314d50ee13d106_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_4af357ccee453ab968314d50ee13d106_Traceguids);
   }
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      MICROSOFT_TWINUI_PUBLISHER_Context,
       &ImmersiveShell_AppManager_Reconstitution_Start,
       v36,
       1u,
@@ -1015,7 +1015,7 @@ LABEL_48:
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      MICROSOFT_TWINUI_PUBLISHER_Context,
       &ImmersiveShell_AppManager_Reconstitution_Stop,
       v38,
       1u,
@@ -1480,9 +1480,9 @@ LABEL_73:
   }
   CApplicationManager::_FinalizeApplicationRecovery((CApplicationManager *)((char *)this - 88));
   v60 = WPP_GLOBAL_Control;
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, &WPP_4af357ccee453ab968314d50ee13d106_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBu, &WPP_4af357ccee453ab968314d50ee13d106_Traceguids);
   }
   BYTE4(CApplicationManagerUtility::g_pIAMGlobals[13].Ptr) = 1;
   if ( this == (CApplicationManager *)88 )
@@ -1512,14 +1512,14 @@ LABEL_81:
     v64 = *((_QWORD *)v34 + 48);
     while ( 1 )
     {
-      v60 = (void *)((unsigned __int64)v64 >> 63);
+      v60 = (WPP_TRACE_CONTROL_BLOCK *)((unsigned __int64)v64 >> 63);
       if ( v64 < 0 )
       {
         break;
       }
       if ( (_DWORD)v64 != v62 )
       {
-        v60 = (void *)(v64 + 1);
+        v60 = (WPP_TRACE_CONTROL_BLOCK *)(v64 + 1);
         v65 = v64;
         v64 = _InterlockedCompareExchange64((volatile signed __int64 *)v34 + 48, v64 + 1, v64);
         if ( v65 != v64 )

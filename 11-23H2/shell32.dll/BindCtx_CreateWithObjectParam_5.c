@@ -18,7 +18,7 @@ __int64 __fastcall BindCtx_CreateWithObjectParam_5(__int64 a1, __int64 a2, LPBC 
   v6 = CreateBindCtx(0, &ppbc);
   if ( v6 >= 0 )
   {
-    v6 = BindCtx_AddObjectParam_3((__int64)ppbc, a1, a2);
+    v6 = BindCtx_AddObjectParam_3(ppbc, a1, a2);
     if ( v6 >= 0 )
     {
       v7 = ppbc;

@@ -32,7 +32,7 @@ __int64 __fastcall RaidAdapterStorageTcgAssignLockingObject(__int64 a1, PIRP Irp
   char v20; // [rsp+C0h] [rbp-70h]
   int v21; // [rsp+C8h] [rbp-68h]
   int MdlAddress; // [rsp+D0h] [rbp-60h]
-  __int128 v23; // [rsp+E0h] [rbp-50h] BYREF
+  UNICODE_STRING v23; // [rsp+E0h] [rbp-50h] BYREF
   __int128 v24; // [rsp+F0h] [rbp-40h] BYREF
   char pszDest[16]; // [rsp+100h] [rbp-30h] BYREF
   __int128 v26; // [rsp+110h] [rbp-20h]
@@ -152,7 +152,7 @@ LABEL_30:
   Irp->IoStatus.Information = 0LL;
   if ( v3 )
   {
-    RaidDriverGetName(*(_QWORD *)(a1 + 16), (__int64)&v23);
+    RaidDriverGetName(*(_QWORD *)(a1 + 16), &v23);
     if ( (byte_1C0093A07 & 4) != 0 )
     {
       v18 = (const wchar_t *)&unk_1C0082788;
@@ -170,7 +170,7 @@ LABEL_30:
         SBYTE2(RaidNullAddress),
         (__int64)&v24,
         a1 + 5000,
-        *((const wchar_t **)&v23 + 1),
+        v23.Buffer,
         byte_1C0082FE6,
         byte_1C0082FE6,
         byte_1C0082FE6,

@@ -56,7 +56,7 @@ __int64 __fastcall xxxRemoteConsoleShadowStart(__int64 a1, __int64 a2, __int64 a
   POBJECT_HANDLE_INFORMATION HandleInformationa; // [rsp+28h] [rbp-D8h]
   PVOID Object; // [rsp+40h] [rbp-C0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+48h] [rbp-B8h] BYREF
-  __int128 SourceString; // [rsp+58h] [rbp-A8h] BYREF
+  struct tagRECT SourceString; // [rsp+58h] [rbp-A8h] BYREF
   _BYTE v48[68]; // [rsp+70h] [rbp-90h] BYREF
   __int16 v49; // [rsp+B4h] [rbp-4Ch]
   int v50; // [rsp+B8h] [rbp-48h]
@@ -67,7 +67,7 @@ __int64 __fastcall xxxRemoteConsoleShadowStart(__int64 a1, __int64 a2, __int64 a
   int v55; // [rsp+120h] [rbp+20h]
   _DISPLAY_DEVICEW v56; // [rsp+150h] [rbp+50h] BYREF
 
-  *(_QWORD *)&SourceString = a2;
+  *(_QWORD *)&SourceString.left = a2;
   memset_0(v48, 0, 0xDCuLL);
   memset_0(&v56, 0, sizeof(v56));
   DestinationString = 0LL;
@@ -178,7 +178,7 @@ LABEL_24:
         }
         return (unsigned int)MirrorDriver;
       }
-      MirrorDriver = FindMirrorDriver((PCWSTR)SourceString, &v56);
+      MirrorDriver = FindMirrorDriver(*(PCWSTR *)&SourceString.left, &v56);
       if ( MirrorDriver < 0 )
       {
         v28 = &WPP_GLOBAL_Control;

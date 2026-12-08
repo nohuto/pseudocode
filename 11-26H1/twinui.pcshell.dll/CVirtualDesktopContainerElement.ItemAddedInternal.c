@@ -49,7 +49,11 @@ void __fastcall CVirtualDesktopContainerElement::ItemAddedInternal(
   LODWORD(v21) = 0;
   v21 = (struct IUnknown *)*((_QWORD *)this + 30);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v21);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v19, (__int64 *)&v21, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v19,
+    (__int64 *)&v21,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
   v22 = 0LL;
   v5 = *((_QWORD *)this + 34);

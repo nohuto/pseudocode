@@ -20,8 +20,8 @@
 HDC __fastcall xxxClientPSMTextOut(Gre::Base *a1, unsigned int a2, unsigned int a3, char **a4, int a5, int a6)
 {
   HDC result; // rax
-  HDC v11; // r14
-  unsigned __int8 *v12; // rdi
+  Gre::Base *v11; // r14
+  HDC v12; // rdi
   struct tagTHREADINFO *v13; // rax
   unsigned int v14; // ebx
   int v15; // r12d
@@ -50,18 +50,18 @@ HDC __fastcall xxxClientPSMTextOut(Gre::Base *a1, unsigned int a2, unsigned int 
   v23 = 0;
   v24 = 0LL;
   result = (HDC)CreateCompatiblePublicDC(a1, &v24);
-  v11 = result;
+  v11 = (Gre::Base *)result;
   v30 = result;
   if ( !result )
   {
     return result;
   }
   result = (HDC)AllocCallbackMessage(80, 1u, *((unsigned __int16 *)a4 + 1), v33, 1, 0x200uLL);
-  v12 = (unsigned __int8 *)result;
+  v12 = result;
   v31 = result;
   if ( !result )
   {
-    if ( v11 != (HDC)a1 )
+    if ( v11 != a1 )
     {
       GreDeleteDC((__int64)v11);
       return (HDC)GreDeleteObject(v24);
@@ -71,7 +71,7 @@ HDC __fastcall xxxClientPSMTextOut(Gre::Base *a1, unsigned int a2, unsigned int 
   PtiCurrent();
   v28 = 0LL;
   v29 = 0LL;
-  if ( v12 != v32 && v12 != v33 )
+  if ( v12 != (HDC)v32 && v12 != (HDC)v33 )
   {
     v13 = PtiCurrent();
     *(_QWORD *)&v28 = *((_QWORD *)v13 + 47);
@@ -96,11 +96,11 @@ HDC __fastcall xxxClientPSMTextOut(Gre::Base *a1, unsigned int a2, unsigned int 
     LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
     EtwTraceBeginCallback(78LL);
     *((_QWORD *)v12 + 2) = 0LL;
-    v15 = KeUserModeCallback(78LL, (__int64)v12, *(unsigned int *)v12, (__int64)&Source, (__int64)&v23);
+    v15 = KeUserModeCallback(78LL, (__int64)v12, *(_DWORD *)v12, (__int64)&Source, (__int64)&v23);
     EtwTraceEndCallback(78LL);
     LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
     GreRestoreDC((__int64)a1, v14);
-    if ( v11 == (HDC)a1 )
+    if ( v11 == a1 )
     {
 LABEL_12:
       if ( v15 >= 0 && v23 == 24 )
@@ -131,18 +131,18 @@ LABEL_12:
     }
   }
 LABEL_15:
-  if ( v11 != (HDC)a1 )
+  if ( v11 != a1 )
   {
     GreDeleteDC((__int64)v11);
     GreDeleteObject(v24);
   }
   result = (HDC)v32;
-  if ( v12 != v32 )
+  if ( v12 != (HDC)v32 )
   {
     result = (HDC)v33;
-    if ( v12 != v33 )
+    if ( v12 != (HDC)v33 )
     {
-      v22 = (PVOID *)(v12 + 32);
+      v22 = (PVOID *)(v12 + 8);
       if ( *((_QWORD *)v12 + 4) )
       {
         RegionSize = 0LL;

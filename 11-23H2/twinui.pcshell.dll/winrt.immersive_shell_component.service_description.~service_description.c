@@ -11,10 +11,10 @@
 void __fastcall winrt::immersive_shell_component::service_description::~service_description(
         winrt::immersive_shell_component::service_description *this)
 {
-  __int64 *v1; // rcx
+  RTL_SRWLOCK *v1; // rcx
 
-  v1 = (__int64 *)((char *)this + 16);
-  if ( *v1 )
+  v1 = (RTL_SRWLOCK *)((char *)this + 16);
+  if ( v1->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v1);
   }

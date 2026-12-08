@@ -230,7 +230,7 @@ LABEL_26:
   }
   if ( (v27 & 2) != 0 || (v29 = *v8, v29 != _InterlockedCompareExchange64((volatile signed __int64 *)v8, v28, v27)) )
   {
-    ExfReleasePushLock(v8);
+    ExfReleasePushLock((struct _LIST_ENTRY *)v8);
   }
   KeAbPostRelease((ULONG_PTR)v8);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -31,7 +31,7 @@ BOOLEAN __fastcall SeCheckPrivilegedObject(LUID a1, __int64 a2, unsigned int a3,
   v8 = v7;
   if ( a4 )
   {
-    SePrivilegeObjectAuditAlarm(a2, (__int64 *)&SubjectContext, a3, &RequiredPrivileges.PrivilegeCount, v7, a4);
+    SePrivilegeObjectAuditAlarm(a2, &SubjectContext, a3, &RequiredPrivileges.PrivilegeCount, v7, a4);
   }
   SeReleaseSubjectContext(&SubjectContext);
   return v8;

@@ -14,7 +14,7 @@ __int64 __fastcall DxgkDdiGetVirtualGpuProfile(ADAPTER_RENDER **a1, int a2, unsi
   unsigned __int64 v5; // rbx
   __int64 VirtualGpuProfile; // rbp
   __int64 *v7; // rdi
-  int v9; // [rsp+28h] [rbp-30h]
+  unsigned int v9; // [rsp+28h] [rbp-30h]
 
   v5 = 0LL;
   VirtualGpuProfile = (int)ADAPTER_RENDER::GetVirtualGpuProfile(a1[397], a2, (__int64)a3);

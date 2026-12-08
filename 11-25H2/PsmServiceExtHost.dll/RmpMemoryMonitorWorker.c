@@ -338,7 +338,7 @@ LABEL_17:
   NtClose(*(HANDLE *)(v40 + 32));
   *(_DWORD *)(v40 + 240) |= 3u;
   *(_QWORD *)(v40 + 32) = 0LL;
-  CempListEntryRemoveAndClear((_QWORD *)(v40 + 8));
+  CempListEntryRemoveAndClear((_LIST_ENTRY *)(v40 + 8));
   --*(_DWORD *)(v41 + 76);
   *(_DWORD *)(v41 + 8) = 0;
   RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)v41);

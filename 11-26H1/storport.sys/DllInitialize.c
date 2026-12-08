@@ -37,7 +37,7 @@
 __int64 DllInitialize()
 {
   int v0; // ebx
-  int v1; // eax
+  unsigned int v1; // eax
   unsigned __int64 v2; // rdx
   __int64 v3; // rax
   __int64 v4; // rax

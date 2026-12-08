@@ -124,10 +124,10 @@ LABEL_25:
     goto LABEL_25;
   }
   CurrentStackLocation = v17->Tail.Overlay.CurrentStackLocation;
-  CurrentStackLocation[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&RaidUnitAbortSrbCompletion;
+  CurrentStackLocation[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))RaidUnitAbortSrbCompletion;
   CurrentStackLocation[-1].Context = Srb;
   CurrentStackLocation[-1].Control = -32;
-  RaUnitAcquireRemoveLock(a1, (__int64)v18, 1);
+  RaUnitAcquireRemoveLock(a1, v18, 1);
   v18->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   IofCallDriver(*(PDEVICE_OBJECT *)(a1 + 8), v18);
   return 259LL;

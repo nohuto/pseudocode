@@ -24,31 +24,29 @@ NTSTATUS TpAllocWait(
         PVOID Context,
         PTP_CALLBACK_ENVIRON CallbackEnviron)
 {
-  int v5; // r13d
   _TP_WAIT *Heap_0; // rbx
   int v9; // r14d
-  int WaitCompletionPacket; // esi
-  unsigned int v11; // r9d
+  NTSTATUS WaitCompletionPacket; // esi
+  int v11; // r9d
   _TP_POOL *Pool; // rcx
   int v13; // r13d
   int v14; // eax
   int v15; // edx
-  __int64 v16; // r14
+  _TP_POOL *v16; // r14
   unsigned __int8 *p_IdealProcessor; // r12
   unsigned __int8 Number; // cl
   unsigned __int16 Group; // r9
-  unsigned int ActiveProcessorCount; // eax
+  unsigned int SelectedCpuSetCount; // eax
   unsigned int v21; // edx
   unsigned __int64 v22; // r8
-  __int64 v23; // rcx
-  __int64 v24; // rax
+  _GROUP_AFFINITY *ProximityInfo; // rcx
+  unsigned __int64 Mask; // rax
   void *WaitPkt; // rcx
   void *WorkerFactory; // rcx
   unsigned __int16 v28; // [rsp+30h] [rbp-38h]
   void *retaddr; // [rsp+68h] [rbp+0h]
   int WorkerFactoryInformation; // [rsp+70h] [rbp+8h] BYREF
 
-  v5 = (int)Context;
   if ( WaitReturn
     && Callback
     && (!CallbackEnviron || (CallbackEnviron->u.Flags & 0xFFFFFFFC) == 0)
@@ -66,9 +64,9 @@ NTSTATUS TpAllocWait(
     {
       v11 = CallbackEnviron ? CallbackEnviron->u.Flags : 0;
       WaitCompletionPacket = TppWorkInitialize(
-                               (_DWORD)Heap_0,
-                               v5,
-                               (_DWORD)CallbackEnviron,
+                               (__int64)Heap_0,
+                               (__int64)Context,
+                               CallbackEnviron,
                                v11,
                                (__int64)&TppWaitpCleanupGroupMemberVFuncs,
                                (__int64)TppWaitpTaskVFuncs);
@@ -101,7 +99,7 @@ LABEL_13:
             {
               TppCleanupGroupAddMember((_RTL_SRWLOCK *)Heap_0);
             }
-            v16 = (__int64)Heap_0->Timer.Work.CleanupGroupMember.Pool;
+            v16 = Heap_0->Timer.Work.CleanupGroupMember.Pool;
             Heap_0->Direct.Callback = (void (__fastcall *)(_TP_CALLBACK_INSTANCE *, _TP_DIRECT *, void *, _IO_STATUS_BLOCK *))TppWaitCompletion;
             WaitCompletionPacket = 0;
             p_IdealProcessor = &Heap_0->Direct.IdealProcessor;
@@ -111,17 +109,17 @@ LABEL_13:
               v13 = TppNumberNodes;
               LOBYTE(WorkerFactoryInformation) = Number;
               Group = NtCurrentTeb()->CurrentIdealProcessor.Group;
-              ActiveProcessorCount = *(_DWORD *)(v16 + 440);
+              SelectedCpuSetCount = v16->SelectedCpuSetCount;
               v28 = Group;
-              if ( !ActiveProcessorCount )
+              if ( !SelectedCpuSetCount )
               {
-                ActiveProcessorCount = SharedUserData.ActiveProcessorCount;
+                SelectedCpuSetCount = SharedUserData.ActiveProcessorCount;
               }
-              if ( *(_DWORD *)(v16 + 424) != ActiveProcessorCount )
+              if ( v16->LastProcCount != SelectedCpuSetCount )
               {
-                RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(v16 + 72));
+                RtlAcquireSRWLockExclusive(&v16->Lock);
                 TppAdjustRunningThreadGoalWithLock(v16);
-                RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v16 + 72));
+                RtlReleaseSRWLockExclusive(&v16->Lock);
                 Number = WorkerFactoryInformation;
                 Group = v28;
               }
@@ -129,11 +127,11 @@ LABEL_13:
               v22 = Number;
               while ( v21 < TppNumberNodes )
               {
-                v23 = *(_QWORD *)(v16 + 48);
-                if ( *(_WORD *)(v23 + 16LL * (TppMaximumGroups * v21 + Group) + 8) == Group )
+                ProximityInfo = v16->ProximityInfo;
+                if ( ProximityInfo[TppMaximumGroups * v21 + Group].Group == Group )
                 {
-                  v24 = *(_QWORD *)(v23 + 16LL * (TppMaximumGroups * v21 + Group));
-                  if ( _bittest64(&v24, v22) )
+                  Mask = ProximityInfo[TppMaximumGroups * v21 + Group].Mask;
+                  if ( _bittest64((const __int64 *)&Mask, v22) )
                   {
                     v13 = v21;
                     break;

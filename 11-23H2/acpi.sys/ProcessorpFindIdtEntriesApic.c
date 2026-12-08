@@ -26,7 +26,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
         int a8)
 {
   __int64 v8; // rdi
-  int DeviceIdtAssignment; // ebx
+  NTSTATUS DeviceIdtAssignment; // ebx
   __int128 v12; // xmm0
   NTSTATUS result; // eax
   unsigned __int16 v14; // r14
@@ -34,7 +34,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
   __int64 v16; // r12
   __int64 v17; // rdx
   __int64 v18; // rcx
-  int SecondaryInterruptAffinity; // esi
+  NTSTATUS SecondaryInterruptAffinity; // esi
   __int64 v20; // r8
   __int64 v21; // r8
   __int128 v22; // xmm0
@@ -49,7 +49,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
   __int128 v31; // [rsp+80h] [rbp-21h] BYREF
   __int128 v32; // [rsp+90h] [rbp-11h]
   void *v33; // [rsp+A0h] [rbp-1h]
-  char v36[8]; // [rsp+118h] [rbp+77h]
+  char v36; // [rsp+118h] [rbp+77h]
 
   LODWORD(v30) = 0;
   v8 = a3;
@@ -91,7 +91,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
     v15 = v27[0];
   }
   v16 = 16LL;
-  v36[0] = a7 & 1;
+  v36 = a7 & 1;
   v30 = 16LL;
   v26[0] = v14;
   if ( IcIsInterruptTypeSecondary(a5) )
@@ -106,7 +106,7 @@ NTSTATUS __fastcall ProcessorpFindIdtEntriesApic(
                                    (__int64)Pdo,
                                    (__int64 *)&v29,
                                    v20,
-                                   v36[0],
+                                   v36,
                                    a4,
                                    a5,
                                    a6,
@@ -124,7 +124,7 @@ LABEL_34:
     {
       if ( ProcessorpValidateTargetSet((__int64)&v29) )
       {
-        result = ProcessorpFindAffinitizedIdtEntries((__int64)Pdo, (__int64 *)&v29, v21, v36[0], a4, a5, a6, a8, &v28);
+        result = ProcessorpFindAffinitizedIdtEntries((__int64)Pdo, (__int64 *)&v29, v21, v36, a4, a5, a6, a8, &v28);
         v17 = (unsigned int)result;
         if ( result >= 0 )
         {
@@ -170,7 +170,7 @@ LABEL_34:
                                      (__int64)Pdo,
                                      (__int64 *)&v29,
                                      v23,
-                                     v36[0],
+                                     v36,
                                      a4,
                                      a5,
                                      a6,
@@ -208,7 +208,7 @@ LABEL_31:
                                        (__int64)Pdo,
                                        (__int64 *)&v29,
                                        v24,
-                                       v36[0],
+                                       v36,
                                        a4,
                                        a5,
                                        a6,

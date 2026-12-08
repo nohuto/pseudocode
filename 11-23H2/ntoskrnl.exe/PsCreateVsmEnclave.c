@@ -27,7 +27,7 @@ __int64 __fastcall PsCreateVsmEnclave(
 {
   __int64 v10; // rdi
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v13; // rsi
+  _EX_RUNDOWN_REF *v13; // rsi
   char *Pool2; // rdi
   unsigned __int64 v15; // rax
   unsigned __int64 v16; // rax
@@ -60,7 +60,7 @@ __int64 __fastcall PsCreateVsmEnclave(
   if ( !a5 && !*(_QWORD *)(a1 + 2248) )
   {
     CurrentThread = KeGetCurrentThread();
-    v13 = (volatile signed __int64 *)(a1 + 2264);
+    v13 = (_EX_RUNDOWN_REF *)(a1 + 2264);
     --CurrentThread->KernelApcDisable;
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 2264), 0);
     if ( !*(_QWORD *)(a1 + 2248) )
@@ -88,7 +88,7 @@ __int64 __fastcall PsCreateVsmEnclave(
       }
       v10 = a2;
     }
-    if ( (_InterlockedExchangeAdd64(v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v13);
     }
@@ -224,7 +224,7 @@ __int64 __fastcall PsCreateVsmEnclave(
       ++*(_DWORD *)v36;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 2264), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 2264));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 2264));
       }
       KeAbPostRelease(a1 + 2264);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

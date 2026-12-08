@@ -12,23 +12,28 @@ __int64 __fastcall GetDefaultItemScopes(
         __int64 *a1,
         unsigned int a2,
         unsigned int a3,
-        __int64 a4,
+        struct IShellItem *a4,
         __int64 a5,
         _DWORD *a6)
 {
-  int (__fastcall *v9)(__int64, _QWORD, const GUID *, GUID *, __int64 **); // rax
+  HRESULT (__stdcall *BindToHandler)(IShellItem *, IBindCtx *, const GUID *const, const IID *const, void **); // rax
   int FolderWithSearchRootScopes; // ebx
   __int64 v12; // rax
   __int64 *v14; // [rsp+40h] [rbp-58h] BYREF
   __int64 v15; // [rsp+48h] [rbp-50h] BYREF
 
-  v9 = *(int (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, __int64 **))(*(_QWORD *)a4 + 24LL);
+  BindToHandler = a4->lpVtbl->BindToHandler;
   v14 = 0LL;
-  if ( v9(a4, 0LL, &BHID_SFViewObject, &GUID_dc0ac42a_141e_4876_9c43_824829440de0, &v14) < 0 )
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 **))BindToHandler)(
+         a4,
+         0LL,
+         &BHID_SFViewObject,
+         &GUID_dc0ac42a_141e_4876_9c43_824829440de0,
+         &v14) < 0 )
   {
     v12 = *a1;
     v15 = 0LL;
-    FolderWithSearchRootScopes = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64, _QWORD, unsigned int, GUID *, __int64 *))(v12 + 64))(
+    FolderWithSearchRootScopes = (*(__int64 (__fastcall **)(__int64 *, struct IShellItem *, __int64, _QWORD, unsigned int, GUID *, __int64 *))(v12 + 64))(
                                    a1,
                                    a4,
                                    1LL,

@@ -13,7 +13,7 @@
 
 __int64 __fastcall TlShimInjectRedirectedPacket(
         _WORD *a1,
-        _WORD *a2,
+        SOCKADDR *a2,
         __int64 a3,
         NET_BUFFER_LIST *a4,
         __int64 a5,
@@ -127,7 +127,7 @@ LABEL_8:
   }
   for ( i = netBufferList->FirstNetBuffer; ; i = (NET_BUFFER *)i->Link.Alignment )
   {
-    v27 = 4LL;
+    v27 = 8LL;
     if ( !i )
     {
       break;
@@ -174,15 +174,15 @@ LABEL_38:
       v32 = 2LL;
     }
     v35 = (const UCHAR *)&a1[v32];
-    if ( *a2 != 23 )
+    if ( a2->sa_family != 23 )
     {
-      v27 = 2LL;
+      v27 = 4LL;
     }
     v22 = FwpsConstructIpHeaderForTransportPacket0(
             netBufferList,
             0,
             *a1,
-            (const UCHAR *)&a2[v27],
+            (const UCHAR *)a2 + v27,
             v35,
             nextProtocol,
             endpointHandle,
@@ -247,7 +247,7 @@ LABEL_47:
           *v33,
           compartmentId,
           netBufferList,
-          TlShimInjectRedirectedPacketComplete,
+          (FWPS_INJECT_COMPLETE0)TlShimInjectRedirectedPacketComplete,
           v19);
   v23 = 0LL;
   v13 = v22;

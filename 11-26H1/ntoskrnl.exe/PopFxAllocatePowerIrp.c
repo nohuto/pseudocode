@@ -32,7 +32,7 @@ __int64 __fastcall PopFxAllocatePowerIrp(
   signed __int32 v22; // edx
   signed __int32 v23; // eax
   int v24; // edx
-  BOOL v25; // edx
+  _BOOL8 v25; // rdx
   signed __int32 v26; // eax
   signed __int32 v27; // eax
   signed __int32 v28; // ett

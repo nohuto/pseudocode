@@ -68,53 +68,51 @@ void __fastcall KiDispatchException(
   _QWORD *v31; // rdi
   _OWORD *v32; // rsi
   __int64 v33; // r9
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // r10
-  __int16 v37; // ax
+  __int64 v34; // r10
+  __int16 v35; // ax
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v39; // eax
-  signed __int32 v40; // ett
+  signed __int32 v37; // eax
+  signed __int32 v38; // ett
   ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-10h]
-  int v42; // [rsp+30h] [rbp+0h] BYREF
-  int v43; // [rsp+34h] [rbp+4h]
-  ULONG v44; // [rsp+38h] [rbp+8h]
-  int v45; // [rsp+3Ch] [rbp+Ch]
+  int v40; // [rsp+30h] [rbp+0h] BYREF
+  int v41; // [rsp+34h] [rbp+4h]
+  ULONG v42; // [rsp+38h] [rbp+8h]
+  int v43; // [rsp+3Ch] [rbp+Ch]
   ULONG ContextLength; // [rsp+40h] [rbp+10h] BYREF
-  __int64 v47; // [rsp+48h] [rbp+18h]
-  unsigned __int64 v48; // [rsp+50h] [rbp+20h]
+  __int64 v45; // [rsp+48h] [rbp+18h]
+  unsigned __int64 v46; // [rsp+50h] [rbp+20h]
   PCONTEXT_EX ContextEx; // [rsp+58h] [rbp+28h] BYREF
-  __int64 v50; // [rsp+60h] [rbp+30h]
-  unsigned __int64 v51; // [rsp+68h] [rbp+38h]
+  __int64 v48; // [rsp+60h] [rbp+30h]
+  unsigned __int64 v49; // [rsp+68h] [rbp+38h]
   struct _KTHREAD *CurrentThread; // [rsp+70h] [rbp+40h]
-  unsigned __int64 v53; // [rsp+78h] [rbp+48h]
-  __int64 v54; // [rsp+80h] [rbp+50h]
-  PEXCEPTION_RECORD v55; // [rsp+88h] [rbp+58h]
-  int *v56; // [rsp+90h] [rbp+60h]
-  __int64 v57; // [rsp+A0h] [rbp+70h]
-  _QWORD *v58; // [rsp+A8h] [rbp+78h]
-  _QWORD *v59; // [rsp+B0h] [rbp+80h]
-  _QWORD *v60; // [rsp+B8h] [rbp+88h]
-  _QWORD *v61; // [rsp+C0h] [rbp+90h]
-  unsigned __int64 v62; // [rsp+C8h] [rbp+98h]
-  int v63; // [rsp+D0h] [rbp+A0h]
-  _DWORD v64[37]; // [rsp+D4h] [rbp+A4h] BYREF
-  __int128 v65; // [rsp+170h] [rbp+140h] BYREF
-  __int128 v66; // [rsp+180h] [rbp+150h]
+  unsigned __int64 v51; // [rsp+78h] [rbp+48h]
+  __int64 v52; // [rsp+80h] [rbp+50h]
+  PEXCEPTION_RECORD v53; // [rsp+88h] [rbp+58h]
+  int *v54; // [rsp+90h] [rbp+60h]
+  __int64 v55; // [rsp+A0h] [rbp+70h]
+  _QWORD *v56; // [rsp+A8h] [rbp+78h]
+  _QWORD *v57; // [rsp+B0h] [rbp+80h]
+  _QWORD *v58; // [rsp+B8h] [rbp+88h]
+  _QWORD *v59; // [rsp+C0h] [rbp+90h]
+  unsigned __int64 v60; // [rsp+C8h] [rbp+98h]
+  int v61; // [rsp+D0h] [rbp+A0h]
+  _DWORD v62[37]; // [rsp+D4h] [rbp+A4h] BYREF
+  __int128 v63; // [rsp+170h] [rbp+140h] BYREF
+  __int128 v64; // [rsp+180h] [rbp+150h]
 
-  LOWORD(v42) = a4;
-  v54 = a3;
-  v47 = a2;
-  v55 = ExceptionRecord;
-  v57 = a3;
+  LOWORD(v40) = a4;
+  v52 = a3;
+  v45 = a2;
+  v53 = ExceptionRecord;
+  v55 = a3;
   ContextEx = 0LL;
   ContextLength = 0;
-  memset(v64, 0, sizeof(v64));
-  v65 = 0LL;
-  v66 = 0LL;
+  memset(v62, 0, sizeof(v62));
+  v63 = 0LL;
+  v64 = 0LL;
   CurrentThread = KeGetCurrentThread();
   Process = (__int64)CurrentThread->ApcState.Process;
-  v50 = Process;
+  v48 = Process;
   __incgsdword(0x82F0u);
   if ( a5 && Process && *(_QWORD *)(Process + 2240) )
   {
@@ -151,17 +149,17 @@ void __fastcall KiDispatchException(
       }
     }
     ExceptionRecord->ExceptionCode = ExceptionCode;
-    Process = v50;
+    Process = v48;
   }
   v10 = 1048607;
-  v44 = 1048607;
+  v42 = 1048607;
   v11 = 0LL;
   if ( a4 )
   {
     if ( (KeFeatureBits & 0x800000) != 0 )
     {
       v10 = 1048671;
-      v44 = 1048671;
+      v42 = 1048671;
       if ( (SharedUserData.XState.ControlFlags & 2) != 0 )
       {
         v16 = SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures;
@@ -188,7 +186,7 @@ void __fastcall KiDispatchException(
     {
       v10 = 1048735;
     }
-    v44 = v10;
+    v42 = v10;
   }
   RtlGetExtendedContextLength2(v10, &ContextLength, v11);
   v12 = ContextLength + 15LL;
@@ -197,36 +195,36 @@ void __fastcall KiDispatchException(
     v12 = 0xFFFFFFFFFFFFFF0LL;
   }
   v13 = alloca(v12 & 0xFFFFFFFFFFFFFFF0uLL);
-  v56 = &v42;
-  if ( (_BYTE)v42 )
+  v54 = &v40;
+  if ( (_BYTE)v40 )
   {
-    memset(&v42, 0, ContextLength);
+    memset(&v40, 0, ContextLength);
   }
-  RtlInitializeExtendedContext2((PCONTEXT)&v42, v10, &ContextEx, v11);
-  KeContextFromKframes(a3, v47, (__int64)&v42);
+  RtlInitializeExtendedContext2((PCONTEXT)&v40, v10, &ContextEx, v11);
+  KeContextFromKframes(a3, v45, (__int64)&v40);
   if ( ExceptionRecord->ExceptionCode == -2147483645 )
   {
-    --*(_QWORD *)&v64[21];
+    --*(_QWORD *)&v62[21];
     if ( (KiDynamicTraceMask & 2) != 0 )
     {
       --*(_QWORD *)(a3 + 360);
-      if ( KiTpHandleTrap((__int64)ExceptionRecord, (__int64)&v42, v42, a5) )
+      if ( KiTpHandleTrap((__int64)ExceptionRecord, (__int64)&v40, v40, a5) )
       {
         goto LABEL_18;
       }
       ++*(_QWORD *)(a3 + 360);
     }
   }
-  if ( KiPreprocessFault((ULONG_PTR)ExceptionRecord, (ULONG_PTR)&v42, v42) )
+  if ( KiPreprocessFault((ULONG_PTR)ExceptionRecord, (ULONG_PTR)&v40, v40) )
   {
     goto LABEL_18;
   }
-  if ( !(_BYTE)v42 )
+  if ( !(_BYTE)v40 )
   {
     if ( (!a5
-       || !KdTrap(a3, v47, (__int64)ExceptionRecord, (__int64)&v42, v42, v42)
-       && !RtlDispatchException(ExceptionRecord, (PCONTEXT)&v42))
-      && !KdTrap(a3, v47, (__int64)ExceptionRecord, (__int64)&v42, 0, 1) )
+       || !KdTrap(a3, v45, (__int64)ExceptionRecord, (__int64)&v40, v40, v40)
+       && !RtlDispatchException(ExceptionRecord, (PCONTEXT)&v40))
+      && !KdTrap(a3, v45, (__int64)ExceptionRecord, (__int64)&v40, 0, 1) )
     {
       KeBugCheckEx(
         0x1Eu,
@@ -236,9 +234,9 @@ void __fastcall KiDispatchException(
         ExceptionRecord->ExceptionInformation[1]);
     }
 LABEL_18:
-    LOBYTE(BugCheckParameter4) = v42;
-    KeContextToKframes(a3, v47, (__int64)&v42, v50, BugCheckParameter4);
-    if ( !BYTE1(v42) )
+    LOBYTE(BugCheckParameter4) = v40;
+    KeContextToKframes(a3, v45, (__int64)&v40, v48, BugCheckParameter4);
+    if ( !BYTE1(v40) )
     {
       return;
     }
@@ -251,14 +249,14 @@ LABEL_18:
       goto LABEL_92;
     }
     _m_prefetchw(SchedulerAssist);
-    v39 = *SchedulerAssist;
+    v37 = *SchedulerAssist;
     do
     {
-      v40 = v39;
-      v39 = _InterlockedCompareExchange(SchedulerAssist, v39 & 0xFFDFFFFF, v39);
+      v38 = v37;
+      v37 = _InterlockedCompareExchange(SchedulerAssist, v37 & 0xFFDFFFFF, v37);
     }
-    while ( v40 != v39 );
-    if ( (v39 & 0x200000) == 0 )
+    while ( v38 != v37 );
+    if ( (v37 & 0x200000) == 0 )
     {
 LABEL_92:
       _enable();
@@ -268,10 +266,10 @@ LABEL_91:
     KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
     goto LABEL_92;
   }
-  v17 = v62;
-  v48 = v62;
-  v53 = v62;
-  if ( (*(_DWORD *)(v50 + 2172) & 1) == 0 )
+  v17 = v60;
+  v46 = v60;
+  v51 = v60;
+  if ( (*(_DWORD *)(v48 + 2172) & 1) == 0 )
   {
     if ( KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[30]
       && ExceptionRecord->ExceptionCode == -2147483646
@@ -300,7 +298,7 @@ LABEL_91:
       CurrentPrcb = v18;
       goto LABEL_91;
     }
-    if ( (v51 & 0xFFF8) == 0x20 )
+    if ( (v49 & 0xFFF8) == 0x20 )
     {
       if ( ExceptionRecord->ExceptionCode == -2147483645 )
       {
@@ -310,25 +308,25 @@ LABEL_91:
       {
         ExceptionRecord->ExceptionCode = 1073741854;
       }
-      v48 = v17 & 0xFFFFFFF0;
-      v53 = v48;
+      v46 = v17 & 0xFFFFFFF0;
+      v51 = v46;
     }
   }
   if ( a5 )
   {
-    v45 = ExceptionRecord->ExceptionCode;
-    IsThisAKdTrap = KdIsThisAKdTrap((__int64)ExceptionRecord);
-    BYTE1(v42) = IsThisAKdTrap;
+    v43 = ExceptionRecord->ExceptionCode;
+    IsThisAKdTrap = KdIsThisAKdTrap(ExceptionRecord);
+    BYTE1(v40) = IsThisAKdTrap;
     if ( !KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[29]
       && !KdIgnoreUmExceptions
       && v25 != -2147483597
       || IsThisAKdTrap )
     {
-      if ( KdTrap(a3, v47, (__int64)ExceptionRecord, (__int64)&v42, v24, 0) )
+      if ( KdTrap(a3, v45, (__int64)ExceptionRecord, (__int64)&v40, v24, 0) )
       {
         goto LABEL_18;
       }
-      v25 = v45;
+      v25 = v43;
     }
     if ( v25 == -2147483597 || !DbgkForwardException((__int64)ExceptionRecord, 1, 0) )
     {
@@ -352,47 +350,47 @@ LABEL_91:
         }
       }
       _enable();
-      v63 = -1073741819;
-      v43 = 0;
-      v30 = v48;
-      v51 = v48;
+      v61 = -1073741819;
+      v41 = 0;
+      v30 = v46;
+      v49 = v46;
       if ( (v10 & 0x100040) == 0x100040 )
       {
-        v30 = (v48 - ContextEx->XState.Length) & 0xFFFFFFFFFFFFFFC0uLL;
-        v51 = v30;
+        v30 = (v46 - ContextEx->XState.Length) & 0xFFFFFFFFFFFFFFC0uLL;
+        v49 = v30;
       }
       v31 = (_QWORD *)((v30 - 40) & 0xFFFFFFFFFFFFFFF0uLL);
-      v58 = v31;
-      v59 = v31 - 20;
+      v56 = v31;
+      v57 = v31 - 20;
       v32 = v31 - 24;
-      v60 = v31 - 24;
-      v61 = v31 - 178;
-      LODWORD(v65) = -1232;
-      DWORD1(v65) = v48 - ((_DWORD)v31 - 1424);
-      *((_QWORD *)&v65 + 1) = 0x4D0FFFFFB30LL;
-      LODWORD(v66) = v30 - ((_DWORD)v31 - 192);
-      DWORD1(v66) = v48 - v30;
-      ProbeForWrite(v31 - 178, v48 - (_QWORD)(v31 - 178), 0x10u);
-      v31[3] = v48;
-      *v31 = *((_QWORD *)v56 + 31);
-      KeCopyExceptionRecord((_OWORD *)v31 - 10, (__int64)ExceptionRecord);
-      RtlpCopyExtendedContext(1, (__int64)(v31 - 24), (__int64)&v65, v44, (__int64)ContextEx, 0LL);
-      *v32 = v65;
-      v32[1] = v66;
+      v58 = v31 - 24;
+      v59 = v31 - 178;
+      LODWORD(v63) = -1232;
+      DWORD1(v63) = v46 - ((_DWORD)v31 - 1424);
+      *((_QWORD *)&v63 + 1) = 0x4D0FFFFFB30LL;
+      LODWORD(v64) = v30 - ((_DWORD)v31 - 192);
+      DWORD1(v64) = v46 - v30;
+      ProbeForWrite(v31 - 178, v46 - (_QWORD)(v31 - 178), 0x10u);
+      v31[3] = v46;
+      *v31 = *((_QWORD *)v54 + 31);
+      KeCopyExceptionRecord((_OWORD *)v31 - 10, ExceptionRecord);
+      RtlpCopyExtendedContext(1, (__int64)(v31 - 24), (__int64)&v63, v42, (__int64)ContextEx, 0LL);
+      *v32 = v63;
+      v32[1] = v64;
       --CurrentThread->SpecialApcDisable;
-      v43 = 1;
-      KePopulateContinuationContext(*(_QWORD *)(v54 + 360));
+      v41 = 1;
+      KePopulateContinuationContext(*(_QWORD *)(v52 + 360));
       *(_QWORD *)(v33 + 384) = v31 - 178;
       *(_WORD *)(v33 + 368) = 51;
       *(_QWORD *)(v33 + 360) = qword_140D1F340;
       KiSetupForInstrumentationReturn(v33);
-      v37 = *(_WORD *)(v36 + 486);
-      *(_WORD *)(v36 + 486) = v37 + 1;
-      if ( v37 == -1 && *(_QWORD *)(v36 + 152) != v36 + 152 )
+      v35 = *(_WORD *)(v34 + 486);
+      *(_WORD *)(v34 + 486) = v35 + 1;
+      if ( v35 == -1 && *(_QWORD *)(v34 + 152) != v34 + 152 )
       {
-        KiCheckForKernelApcDelivery(v35, v34);
+        KiCheckForKernelApcDelivery();
       }
-      v43 = 0;
+      v41 = 0;
     }
   }
   else if ( !DbgkForwardException((__int64)ExceptionRecord, 1, 1)

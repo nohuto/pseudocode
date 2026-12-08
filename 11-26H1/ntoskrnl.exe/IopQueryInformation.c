@@ -23,7 +23,7 @@ NTSTATUS __fastcall IopQueryInformation(
         _BYTE *a6)
 {
   unsigned int *v9; // r12
-  int v10; // esi
+  NTSTATUS v10; // esi
   PFAST_IO_DISPATCH FastIoDispatch; // rcx
   ULONG_PTR FastIoQueryOpen; // r13
   NTSTATUS result; // eax
@@ -58,7 +58,7 @@ NTSTATUS __fastcall IopQueryInformation(
             DriverObject = a2->DriverObject;
             if ( MmIsDriverVerifying(DriverObject) )
             {
-              v9 = VfFastIoSnapState((__int64)DriverObject);
+              v9 = VfFastIoSnapState(DriverObject);
             }
             else
             {

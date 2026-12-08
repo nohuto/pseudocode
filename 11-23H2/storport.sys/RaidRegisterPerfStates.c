@@ -38,7 +38,7 @@ __int64 __fastcall RaidRegisterPerfStates(
   __int64 StorPoFxPerfState; // rax
   int v27; // r11d
   int v28; // ecx
-  void (*v29)(__int64, __int64, __int64, __int64, __int64); // r9
+  PO_FX_COMPONENT_PERF_STATE_CALLBACK *v29; // r9
   _PO_FX_COMPONENT_PERF_INFO *InputStateInfo; // rax
   int v31; // ebx
   unsigned int v32; // eax
@@ -170,7 +170,7 @@ LABEL_31:
   v28 = *a1[8];
   if ( v28 == 1431193940 )
   {
-    v29 = RaidNullReference;
+    v29 = (PO_FX_COMPONENT_PERF_STATE_CALLBACK *)RaidNullReference;
     v9 = a1[8];
   }
   else
@@ -179,7 +179,7 @@ LABEL_31:
     {
       goto LABEL_72;
     }
-    v29 = (void (*)(__int64, __int64, __int64, __int64, __int64))RaidAdapterPerfStateCallback;
+    v29 = (PO_FX_COMPONENT_PERF_STATE_CALLBACK *)RaidAdapterPerfStateCallback;
     v10 = a1[8];
   }
   InputStateInfo = 0LL;
@@ -191,7 +191,7 @@ LABEL_31:
           Handle,
           a2,
           (a3 >> 7) & 1,
-          (PPO_FX_COMPONENT_PERF_STATE_CALLBACK)v29,
+          v29,
           InputStateInfo,
           (PPO_FX_COMPONENT_PERF_INFO *)((unsigned __int64)&v51 & -(__int64)(v11 != 0)));
   v31 = v50;

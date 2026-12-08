@@ -349,7 +349,7 @@ LABEL_18:
             {
               *(_QWORD *)(a3 + 96) |= 0x2000000000uLL;
               *(_QWORD *)(a2 + 112) |= 0x2000000040uLL;
-              NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x144002E4C5ELL, v30, v28, v47, 0);
+              NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x144002E4C5ELL, v30, (_DWORD *)(v47 + 8), v47, 0);
               NtfsAttachRepairInfoPriv(a1, 256, v31, (_LIST_ENTRY *)0x144002E4C5ELL);
               if ( NtfsStatusDebugFlags )
               {

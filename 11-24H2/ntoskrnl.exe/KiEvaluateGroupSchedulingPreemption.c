@@ -10,78 +10,83 @@
  *     KiShouldPreemptionBeDeferred
  */
 
-bool __fastcall KiEvaluateGroupSchedulingPreemption(__int64 *a1, __int64 a2, char a3, _QWORD *a4)
+bool __fastcall KiEvaluateGroupSchedulingPreemption(
+        struct _KI_RESCHEDULE_CONTEXT_ENTRY *a1,
+        struct _KTHREAD *a2,
+        char a3,
+        _QWORD *a4)
 {
-  __int64 v4; // rdi
-  __int64 *v5; // r10
-  char v6; // cl
+  _KTHREAD *CompareThread; // rdi
+  struct _KI_RESCHEDULE_CONTEXT_ENTRY *v5; // r10
+  unsigned __int8 AllCompareThreadStateFlags; // cl
   unsigned int v8; // r8d
-  __int64 v9; // r11
-  __int64 v10; // rax
-  __int64 v11; // rcx
-  __int64 v12; // rdx
+  _KPRCB *Prcb; // r11
+  _KSCHEDULING_GROUP *volatile v10; // rax
+  char *v11; // rcx
+  char *v12; // rdx
   int v13; // r8d
-  __int64 v15; // rax
+  _KSCHEDULING_GROUP *volatile SchedulingGroup; // rax
   unsigned int v16; // ebx
-  unsigned int *v17; // rsi
-  __int64 v18; // rbp
-  __int64 v19; // r11
-  __int64 v20; // rcx
-  __int64 v21; // rax
+  unsigned int *p_ScbOffset; // rsi
+  char *v18; // rbp
+  char *v19; // r11
+  char *v20; // rcx
+  _KSCHEDULING_GROUP *volatile v21; // rax
   unsigned int v22; // r11d
-  __int64 v23; // r14
-  __int64 v24; // rcx
-  __int64 v25; // rsi
-  __int64 v26; // rax
+  char *v23; // r14
+  char *v24; // rcx
+  char *v25; // rsi
+  char *v26; // rax
   int v27; // ecx
   bool v28; // zf
-  char v29; // r8
+  char Priority; // r8
   unsigned __int8 v30; // cl
   unsigned int v31; // r9d
   unsigned __int8 v32; // al
-  __int64 v33; // rax
-  __int64 i; // rcx
+  char *v33; // rax
+  char *i; // rcx
   __int64 v35; // rcx
   char v36; // bl
   unsigned int v37; // r11d
 
-  v4 = a1[2];
+  CompareThread = a1->CompareThread;
   v5 = a1;
-  v6 = *((_BYTE *)a1 + 32);
+  AllCompareThreadStateFlags = a1->AllCompareThreadStateFlags;
   v8 = 0;
-  v9 = *v5;
-  if ( (v6 & 1) == 0 )
+  Prcb = v5->Prcb;
+  if ( (AllCompareThreadStateFlags & 1) == 0 )
   {
-    v15 = *(_QWORD *)(v4 + 104);
+    SchedulingGroup = CompareThread->SchedulingGroup;
     v16 = 0;
-    v17 = (unsigned int *)(v9 + 216);
-    if ( v15 )
+    p_ScbOffset = &Prcb->ScbOffset;
+    if ( SchedulingGroup )
     {
-      v18 = v15 + *v17;
+      v18 = (char *)SchedulingGroup + *p_ScbOffset;
       v19 = v18;
-      if ( *(char *)(v4 + 195) < 16
-        && (*(_DWORD *)(v4 + 120) & 0x200) == 0
-        && ((v6 & 4) == 0 || !*(_DWORD *)(v4 + 484) && *(_BYTE *)(v4 + 390) != 1) )
+      if ( CompareThread->Priority < 16
+        && (*((_DWORD *)&CompareThread->0 + 1) & 0x200) == 0
+        && ((AllCompareThreadStateFlags & 4) == 0
+         || !CompareThread->WaitBlock[3].SpareLong && CompareThread->WaitIrql != 1) )
       {
-        v20 = v15 + *v17;
+        v20 = (char *)SchedulingGroup + *p_ScbOffset;
         do
         {
-          if ( (*(_BYTE *)(v20 + 112) & 2) != 0 )
+          if ( (v20[112] & 2) != 0 )
           {
             v16 = -1;
             goto LABEL_24;
           }
-          v20 = *(_QWORD *)(v20 + 416);
+          v20 = (char *)*((_QWORD *)v20 + 52);
         }
         while ( v20 );
         do
         {
-          v16 = *(_DWORD *)(v19 + 124);
+          v16 = *((_DWORD *)v19 + 31);
           if ( v16 )
           {
             break;
           }
-          v19 = *(_QWORD *)(v19 + 416);
+          v19 = (char *)*((_QWORD *)v19 + 52);
         }
         while ( v19 );
       }
@@ -91,45 +96,45 @@ bool __fastcall KiEvaluateGroupSchedulingPreemption(__int64 *a1, __int64 a2, cha
       v18 = 0LL;
     }
 LABEL_24:
-    v21 = *(_QWORD *)(a2 + 104);
+    v21 = a2->SchedulingGroup;
     v22 = 0;
     *a4 = 0LL;
     if ( v21 )
     {
-      v23 = v21 + *v17;
+      v23 = (char *)v21 + *p_ScbOffset;
       v24 = v23;
-      if ( *(char *)(a2 + 195) < 16
-        && (*(_DWORD *)(a2 + 120) & 0x200) == 0
-        && !*(_DWORD *)(a2 + 484)
-        && *(_BYTE *)(a2 + 390) != 1 )
+      if ( a2->Priority < 16
+        && (*((_DWORD *)&a2->0 + 1) & 0x200) == 0
+        && !a2->WaitBlock[3].SpareLong
+        && a2->WaitIrql != 1 )
       {
-        v25 = v21 + *v17;
-        while ( (*(_BYTE *)(v25 + 112) & 2) == 0 )
+        v25 = (char *)v21 + *p_ScbOffset;
+        while ( (v25[112] & 2) == 0 )
         {
-          v25 = *(_QWORD *)(v25 + 416);
+          v25 = (char *)*((_QWORD *)v25 + 52);
           if ( !v25 )
           {
             do
             {
-              v22 = *(_DWORD *)(v24 + 124);
+              v22 = *((_DWORD *)v24 + 31);
               if ( v22 )
               {
                 break;
               }
-              v24 = *(_QWORD *)(v24 + 416);
+              v24 = (char *)*((_QWORD *)v24 + 52);
             }
             while ( v24 );
             if ( !v22 )
             {
               goto LABEL_35;
             }
-LABEL_64:
+LABEL_63:
             *a4 = v23;
             goto LABEL_39;
           }
         }
         v22 = -1;
-        goto LABEL_64;
+        goto LABEL_63;
       }
 LABEL_35:
       if ( (a3 & 2) == 0 )
@@ -138,16 +143,16 @@ LABEL_35:
         v27 = 0;
         do
         {
-          v27 += *(_DWORD *)(v26 + 124);
-          v26 = *(_QWORD *)(v26 + 416);
+          v27 += *((_DWORD *)v26 + 31);
+          v26 = (char *)*((_QWORD *)v26 + 52);
         }
         while ( v26 );
         if ( v27
           && KiIsThreadConstrainedBySchedulingGroup(a2)
-          && (*(_DWORD *)(a2 + 120) & 0xC00) == 0
+          && (*((_DWORD *)&a2->0 + 1) & 0xC00) == 0
           && KiShouldPreemptionBeDeferred(v35) )
         {
-          _interlockedbittestandset((volatile signed __int32 *)(a2 + 120), 0xBu);
+          _interlockedbittestandset((volatile signed __int32 *)&a2->116 + 1, 0xBu);
         }
       }
     }
@@ -162,56 +167,56 @@ LABEL_39:
       {
         goto LABEL_42;
       }
-      v30 = *(_BYTE *)(v18 + 114);
+      v30 = v18[114];
       v31 = v8;
-      v32 = *(_BYTE *)(v23 + 114);
+      v32 = v23[114];
       if ( v30 < v32 )
       {
         v36 = -1;
         do
         {
-          v37 = *(_DWORD *)(v23 + 124);
-          v23 = *(_QWORD *)(v23 + 416);
+          v37 = *((_DWORD *)v23 + 31);
+          v23 = (char *)*((_QWORD *)v23 + 52);
           if ( v37 <= v31 )
           {
             v37 = v31;
           }
           v31 = v37;
         }
-        while ( v30 < *(_BYTE *)(v23 + 114) );
+        while ( v30 < (unsigned __int8)v23[114] );
       }
       else
       {
         if ( v30 <= v32 )
         {
-LABEL_58:
-          v33 = *(_QWORD *)(v18 + 416);
-          for ( i = *(_QWORD *)(v23 + 416); v33 != i; i = *(_QWORD *)(i + 416) )
+LABEL_57:
+          v33 = (char *)*((_QWORD *)v18 + 52);
+          for ( i = (char *)*((_QWORD *)v23 + 52); v33 != i; i = (char *)*((_QWORD *)i + 52) )
           {
             v18 = v33;
             v23 = i;
-            v33 = *(_QWORD *)(v33 + 416);
+            v33 = (char *)*((_QWORD *)v33 + 52);
           }
-          v16 = *(_DWORD *)(v18 + 124);
-          v22 = *(_DWORD *)(v23 + 124);
+          v16 = *((_DWORD *)v18 + 31);
+          v22 = *((_DWORD *)v23 + 31);
           goto LABEL_40;
         }
         v36 = 1;
         do
         {
-          v37 = *(_DWORD *)(v18 + 124);
-          v18 = *(_QWORD *)(v18 + 416);
+          v37 = *((_DWORD *)v18 + 31);
+          v18 = (char *)*((_QWORD *)v18 + 52);
           if ( v37 <= v31 )
           {
             v37 = v31;
           }
           v31 = v37;
         }
-        while ( *(_BYTE *)(v18 + 114) > v32 );
+        while ( (unsigned __int8)v18[114] > v32 );
       }
       if ( v18 != v23 )
       {
-        goto LABEL_58;
+        goto LABEL_57;
       }
       if ( v36 <= 0 )
       {
@@ -230,57 +235,56 @@ LABEL_40:
 LABEL_41:
     if ( !v28 )
     {
-      return (v5[4] & 0x10) != 0 && (*(_BYTE *)(a2 + 195) != (_BYTE)v8 || *(_BYTE *)(v4 + 195) == (_BYTE)v8);
+      return (v5->AllCompareThreadStateFlags & 0x10) != 0
+          && (a2->Priority != (_BYTE)v8 || CompareThread->Priority == (_BYTE)v8);
     }
 LABEL_42:
-    v29 = *(_BYTE *)(a2 + 195);
-    if ( v29 <= *(char *)(v4 + 195) && (v29 != *(_BYTE *)(v4 + 195) || (v5[4] & 0x18) == 0 && (a3 & 1) == 0) )
+    Priority = a2->Priority;
+    if ( Priority <= CompareThread->Priority
+      && (Priority != CompareThread->Priority || (v5->AllCompareThreadStateFlags & 0x18) == 0 && (a3 & 1) == 0) )
     {
-      if ( (v5[4] & 0x10) == 0 )
+      if ( (v5->AllCompareThreadStateFlags & 0x10) == 0 )
       {
         return 0;
       }
-      if ( !v29 )
+      if ( !Priority )
       {
         return 0;
       }
     }
     return 1;
   }
-  v10 = *(_QWORD *)(a2 + 104);
+  v10 = a2->SchedulingGroup;
   *a4 = 0LL;
   if ( v10 )
   {
-    v11 = v10 + *(unsigned int *)(v9 + 216);
-    if ( *(char *)(a2 + 195) < 16
-      && (*(_DWORD *)(a2 + 120) & 0x200) == 0
-      && !*(_DWORD *)(a2 + 484)
-      && *(_BYTE *)(a2 + 390) != 1 )
+    v11 = (char *)v10 + Prcb->ScbOffset;
+    if ( a2->Priority < 16 && (*((_DWORD *)&a2->0 + 1) & 0x200) == 0 && !a2->WaitBlock[3].SpareLong && a2->WaitIrql != 1 )
     {
-      v12 = v10 + *(unsigned int *)(v9 + 216);
+      v12 = (char *)v10 + Prcb->ScbOffset;
       do
       {
-        if ( (*(_BYTE *)(v12 + 112) & 2) != 0 )
+        if ( (v12[112] & 2) != 0 )
         {
           goto LABEL_13;
         }
-        v12 = *(_QWORD *)(v12 + 416);
+        v12 = (char *)*((_QWORD *)v12 + 52);
       }
       while ( v12 );
       do
       {
-        v13 = *(_DWORD *)(v11 + 124);
+        v13 = *((_DWORD *)v11 + 31);
         if ( v13 )
         {
           break;
         }
-        v11 = *(_QWORD *)(v11 + 416);
+        v11 = (char *)*((_QWORD *)v11 + 52);
       }
       while ( v11 );
       if ( v13 )
       {
 LABEL_13:
-        *a4 = v10 + *(unsigned int *)(v9 + 216);
+        *a4 = (char *)v10 + Prcb->ScbOffset;
       }
     }
   }

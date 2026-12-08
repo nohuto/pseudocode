@@ -89,7 +89,7 @@ void __fastcall xxxProcessActivationEvent(const struct tagQMSG *a1)
     }
     else
     {
-      xxxSetForegroundWindow2(v12, v4, 0LL);
+      xxxSetForegroundWindow2((__int64)v12, (PETHREAD *)v4, 0);
     }
 LABEL_24:
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v19);
@@ -111,7 +111,7 @@ LABEL_24:
     anonymous_namespace_::xxxSendNCActivateMessage(v12, 1LL);
     anonymous_namespace_::xxxUpdateTray(v12);
 LABEL_23:
-    xxxSetWindowPos(v12, 0, 0, 3);
+    xxxSetWindowPos(v12, 0LL, 0, 0, 0, 0, 3);
     goto LABEL_24;
   }
   if ( v11 != *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20064) )

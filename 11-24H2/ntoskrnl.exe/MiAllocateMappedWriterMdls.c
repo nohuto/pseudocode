@@ -25,10 +25,10 @@ __int64 __fastcall MiAllocateMappedWriterMdls(__int64 a1)
     return 0LL;
   }
   CurrentThread = KeGetCurrentThread();
-  MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+  MiLockPartitionMappedWriter(a1, CurrentThread);
   if ( *(_DWORD *)(a1 + 668) )
   {
-    MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+    MiUnlockPartitionMappedWriter(a1, CurrentThread);
     return 0LL;
   }
   LODWORD(v4) = 20;
@@ -77,6 +77,6 @@ __int64 __fastcall MiAllocateMappedWriterMdls(__int64 a1)
     KeSetEvent((PRKEVENT)(a1 + 696), 0, 0);
   }
 LABEL_18:
-  MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+  MiUnlockPartitionMappedWriter(a1, CurrentThread);
   return v6;
 }

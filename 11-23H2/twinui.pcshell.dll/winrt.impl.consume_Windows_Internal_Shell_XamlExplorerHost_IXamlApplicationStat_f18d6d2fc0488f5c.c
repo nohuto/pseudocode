@@ -18,22 +18,22 @@
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlApplicationStatics<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>::Current(
         __int64 *a1,
-        _QWORD *a2)
+        __m128d *a2)
 {
   __int64 v3; // rcx
   signed int v4; // eax
   _QWORD *result; // rax
-  _QWORD *v6; // [rsp+28h] [rbp-20h] BYREF
+  __m128d *v6; // [rsp+28h] [rbp-20h] BYREF
 
   v6 = a2;
   v3 = *a1;
   v6 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64, _QWORD **))(*(_QWORD *)v3 + 48LL))(v3, &v6);
+  v4 = (*(__int64 (__fastcall **)(__int64, __m128d **))(*(_QWORD *)v3 + 48LL))(v3, &v6);
   if ( v4 < 0 )
   {
     winrt::throw_hresult(v4);
   }
-  result = a2;
-  *a2 = v6;
+  result = (_QWORD *)a2->m128d_f64;
+  *(_QWORD *)&a2->m128d_f64[0] = v6;
   return result;
 }

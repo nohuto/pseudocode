@@ -9,10 +9,10 @@
 
 __int64 __fastcall CMVPToken::SetAdvise(CMVPToken *this, __int64 a2, __int64 a3, struct IAdviseSink *a4)
 {
-  _QWORD *v4; // rdi
+  struct IAdviseSink **v4; // rdi
 
-  v4 = (_QWORD *)((char *)this + 96);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+  v4 = (struct IAdviseSink **)((char *)this + 96);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
   if ( a4 )
   {
     *v4 = a4;

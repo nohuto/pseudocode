@@ -56,7 +56,7 @@ __int64 __fastcall NtfsCorruptionHandling(__int64 a1, _IRP *a2)
   __int64 v31; // rcx
   unsigned int v32; // r10d
   unsigned int v33; // ecx
-  __int64 v34; // rax
+  ULONG_PTR v34; // rax
   __int64 v36; // rax
   unsigned __int16 v37; // cx
   unsigned int VolumeCorruptionState; // [rsp+50h] [rbp-98h]
@@ -87,7 +87,7 @@ __int64 __fastcall NtfsCorruptionHandling(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v43,
                        &v49,
                        (__int64)&v45,

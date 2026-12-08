@@ -36,5 +36,5 @@ void __fastcall CRegistryVerbsContextMenu::~CRegistryVerbsContextMenu(CRegistryV
     CoTaskMemFree(v2);
   }
   *((_QWORD *)this + 10) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
 }

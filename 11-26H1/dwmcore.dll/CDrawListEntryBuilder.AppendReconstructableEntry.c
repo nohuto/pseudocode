@@ -38,7 +38,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendReconstructableEntry(
         struct _D3DCOLORVALUE *a6,
         int a7)
 {
-  const struct _D3DCOLORVALUE *v7; // r14
+  struct _D3DCOLORVALUE *v7; // r14
   struct CReconstructableDrawListEntry *v8; // rsi
   unsigned int *v11; // r13
   int v13; // r10d

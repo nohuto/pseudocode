@@ -59,7 +59,7 @@ LABEL_9:
   }
   else
   {
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v11);
     *a2 = v11;
   }
   SystemSettings::DataModel::CSettingBase::OnValueChanged(this, (const unsigned __int16 *)&stru_1803538C8);

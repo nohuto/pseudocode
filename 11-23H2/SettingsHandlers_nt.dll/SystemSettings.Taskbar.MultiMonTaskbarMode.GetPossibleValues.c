@@ -20,7 +20,7 @@ __int64 __fastcall SystemSettings::Taskbar::MultiMonTaskbarMode::GetPossibleValu
   int v4; // eax
   unsigned int v5; // ebx
   void *v7; // rax
-  __int64 v8; // rbx
+  void *Ptr; // rbx
   int v9; // edi
   unsigned __int64 v10; // r9
   __int64 v11; // rdx
@@ -29,7 +29,7 @@ __int64 __fastcall SystemSettings::Taskbar::MultiMonTaskbarMode::GetPossibleValu
   int v14; // ebx
   int v15; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v17; // [rsp+48h] [rbp+10h] BYREF
+  RTL_SRWLOCK v17; // [rsp+48h] [rbp+10h] BYREF
   void *v18; // [rsp+50h] [rbp+18h] BYREF
 
   *a2 = 0LL;
@@ -44,33 +44,33 @@ __int64 __fastcall SystemSettings::Taskbar::MultiMonTaskbarMode::GetPossibleValu
       (const char *)(unsigned int)v4);
     return v5;
   }
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v18 = v7;
-  v8 = 0LL;
+  Ptr = 0LL;
   if ( v7 )
   {
-    v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
+    Ptr = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
     v18 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v18);
-  if ( v8 )
+  if ( Ptr )
   {
-    v17 = v8;
+    v17.Ptr = Ptr;
     v9 = 0;
   }
   else
   {
     v9 = -2147024882;
-    v8 = v17;
+    Ptr = v17.Ptr;
   }
   if ( v9 >= 0 )
   {
     for ( i = 0; i < 3; ++i )
     {
-      appended = SystemSettings::DataModel::AppendStringToVector(*((const WCHAR **)this + 3 * i + 30), v8);
+      appended = SystemSettings::DataModel::AppendStringToVector(*((const WCHAR **)this + 3 * i + 30), (__int64)Ptr);
       v14 = appended;
       if ( appended < 0 )
       {
@@ -82,12 +82,12 @@ __int64 __fastcall SystemSettings::Taskbar::MultiMonTaskbarMode::GetPossibleValu
         v9 = v14;
         goto LABEL_19;
       }
-      v8 = v17;
+      Ptr = v17.Ptr;
     }
     v15 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v8,
+            (__int64)Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v9 = v15;
     if ( v15 >= 0 )
     {

@@ -87,7 +87,7 @@ _QWORD *ExInitLicenseData()
   v5 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v5 & 2) != 0 && (v5 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v0 + 46840));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v0 + 46840));
   }
   KeAbPostRelease(v0 + 46840);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -98,7 +98,7 @@ _QWORD *ExInitLicenseData()
   v7 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v7 & 2) != 0 && (v7 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v0 + 46840));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v0 + 46840));
   }
   KeAbPostRelease(v0 + 46840);
   result = KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -116,7 +116,7 @@ _QWORD *ExInitLicenseData()
     v12 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v12 & 2) != 0 && (v12 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v0 + 46840));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v0 + 46840));
     }
     KeAbPostRelease(v0 + 46840);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -153,7 +153,7 @@ _QWORD *ExInitLicenseData()
     v18 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v18 & 2) != 0 && (v18 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v0 + 46840));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v0 + 46840));
     }
     KeAbPostRelease(v0 + 46840);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -178,7 +178,7 @@ _QWORD *ExInitLicenseData()
     v21 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v21 & 2) != 0 && (v21 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v0 + 46840));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v0 + 46840));
     }
     KeAbPostRelease(v0 + 46840);
     result = KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

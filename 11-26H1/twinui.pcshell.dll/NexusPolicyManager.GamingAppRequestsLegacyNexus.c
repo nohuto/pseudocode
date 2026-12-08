@@ -32,9 +32,9 @@
 // Hidden C++ exception states: #wind=13
 char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
 {
-  __int64 *All; // rax
+  struct IUnknown *All; // rax
   const char *v1; // r9
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   int v3; // edi
   int v4; // esi
   __int64 *Deferral; // rax
@@ -71,9 +71,9 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
   {
     try
     {
-      All = winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
-              &v17,
-              &v14);
+      All = (struct IUnknown *)winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
+                                 &v17,
+                                 &v14);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v22, All);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     }
@@ -90,9 +90,9 @@ char NexusPolicyManager::GamingAppRequestsLegacyNexus(void)
   }
   else
   {
-    v2 = winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
-           &v17,
-           &v14);
+    v2 = (struct IUnknown *)winrt::impl::consume_Windows_ApplicationModel_AppExtensions_IAppExtensionCatalog2<winrt::Windows::ApplicationModel::AppExtensions::AppExtensionCatalog>::FindAll(
+                              &v17,
+                              &v14);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v22, v2);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
   }

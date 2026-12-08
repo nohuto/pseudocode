@@ -31,7 +31,7 @@ __int64 __fastcall ndisIfCreateInterface(
   struct _NDIS_IF_NETWORK_BLOCK *v10; // rdi
   unsigned __int16 Length; // r12
   char *Pool2; // rax
-  __int64 v13; // rsi
+  char *v13; // rsi
   _NDIS_MINIPORT_BLOCK *Miniport; // rdx
   _UNICODE_STRING *FilterFriendlyName; // rax
   _NDIS_MINIPORT_BLOCK *v16; // rbx
@@ -121,7 +121,7 @@ __int64 __fastcall ndisIfCreateInterface(
     String.MaximumLength = 512;
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x6F8uLL, 'fiDN');
     a4 = 0LL;
-    v13 = (__int64)Pool2;
+    v13 = Pool2;
     if ( Pool2 )
     {
       *(_WORD *)Pool2 = 384;
@@ -137,42 +137,42 @@ __int64 __fastcall ndisIfCreateInterface(
           *((_DWORD *)Pool2 + 7) = Miniport->IfBlock->AccessType;
           *((_DWORD *)Pool2 + 8) = Miniport->IfBlock->DirectionType;
           FilterFriendlyName = a7->FilterFriendlyName;
-          *(_DWORD *)(v13 + 36) = Miniport->IfBlock->ConnectionType;
-          *(_BYTE *)(v13 + 40) = 0;
+          *((_DWORD *)v13 + 9) = Miniport->IfBlock->ConnectionType;
+          v13[40] = 0;
           if ( FilterFriendlyName->Length <= 0x200u )
           {
             Length = FilterFriendlyName->Length;
           }
-          *(_WORD *)(v13 + 752) = Length;
-          *(_WORD *)(v13 + 48) = Length;
+          *((_WORD *)v13 + 376) = Length;
+          *((_WORD *)v13 + 24) = Length;
           if ( Length )
           {
-            memmove((void *)(v13 + 754), a7->FilterFriendlyName->Buffer, Length);
+            memmove(v13 + 754, a7->FilterFriendlyName->Buffer, Length);
           }
           v16 = a7->Miniport;
-          *(_BYTE *)(v13 + 738) = v16->IfBlock->ifHideInterfaceInUi;
+          v13[738] = v16->IfBlock->ifHideInterfaceInUi;
           v17 = v16->IfBlock->ifPhysAddress.Length;
-          *(_WORD *)(v13 + 42) = v17;
-          *(_WORD *)(v13 + 644) = v17;
-          *(_DWORD *)(v13 + 44) = 44565126;
-          memmove((void *)(v13 + 646), v16->IfBlock->ifPhysAddress.Address, v17);
-          v18 = *(unsigned __int16 *)(v13 + 42);
-          *(_WORD *)(v13 + 678) = v18;
-          memmove((void *)(v13 + 680), v16->IfBlock->PermanentPhysAddress.Address, v18);
+          *((_WORD *)v13 + 21) = v17;
+          *((_WORD *)v13 + 322) = v17;
+          *((_DWORD *)v13 + 11) = 44565126;
+          memmove(v13 + 646, v16->IfBlock->ifPhysAddress.Address, v17);
+          v18 = *((unsigned __int16 *)v13 + 21);
+          *((_WORD *)v13 + 339) = v18;
+          memmove(v13 + 680, v16->IfBlock->PermanentPhysAddress.Address, v18);
           *(_GUID *)(v13 + 52) = a7->InterfaceGuid;
           SupportedStatistics = v16->IfBlock->SupportedStatistics;
-          *(_DWORD *)(v13 + 88) = a7->MediaType;
-          *(_DWORD *)(v13 + 92) = a7->PhysicalMediaType;
-          *(_DWORD *)(v13 + 84) = SupportedStatistics;
+          *((_DWORD *)v13 + 22) = a7->MediaType;
+          *((_DWORD *)v13 + 23) = a7->PhysicalMediaType;
+          *((_DWORD *)v13 + 21) = SupportedStatistics;
           ifAdminStatus = v16->IfBlock->ifAdminStatus;
-          *(_QWORD *)(v13 + 720) = a7->XmitLinkSpeed;
-          *(_QWORD *)(v13 + 728) = a7->RcvLinkSpeed;
-          *(_DWORD *)(v13 + 740) = a7->MediaConnectState;
-          *(_DWORD *)(v13 + 744) = a7->MediaDuplexState;
-          *(_DWORD *)(v13 + 712) = ifAdminStatus;
-          *(_DWORD *)(v13 + 632) = v16->IfBlock->ifOperStatus;
-          *(_DWORD *)(v13 + 636) = v16->IfBlock->ifOperStatusFlags;
-          *(_DWORD *)(v13 + 640) = v16->IfBlock->ifMtu;
+          *((_QWORD *)v13 + 90) = a7->XmitLinkSpeed;
+          *((_QWORD *)v13 + 91) = a7->RcvLinkSpeed;
+          *((_DWORD *)v13 + 185) = a7->MediaConnectState;
+          *((_DWORD *)v13 + 186) = a7->MediaDuplexState;
+          *((_DWORD *)v13 + 178) = ifAdminStatus;
+          *((_DWORD *)v13 + 158) = v16->IfBlock->ifOperStatus;
+          *((_DWORD *)v13 + 159) = v16->IfBlock->ifOperStatusFlags;
+          *((_DWORD *)v13 + 160) = v16->IfBlock->ifMtu;
 LABEL_15:
           Value = v68->Value;
           goto LABEL_16;
@@ -199,16 +199,16 @@ LABEL_46:
           Value = *((_QWORD *)a3 + 1);
           v43 = *((_OWORD *)a3 + 2);
           *(_QWORD *)(v13 + 28) = 1LL;
-          *(_DWORD *)(v13 + 36) = 1;
+          *((_DWORD *)v13 + 9) = 1;
           *(_OWORD *)(v13 + 52) = v43;
-          *(_BYTE *)(v13 + 40) = 0;
-          *(_QWORD *)(v13 + 88) = 17LL;
-          *(_DWORD *)(v13 + 640) = 1500;
-          *(_QWORD *)(v13 + 720) = 0x40000000LL;
-          *(_QWORD *)(v13 + 728) = 0x40000000LL;
-          *(_DWORD *)(v13 + 740) = 1;
-          *(_DWORD *)(v13 + 744) = 2;
-          *(_QWORD *)(v13 + 632) = 1LL;
+          v13[40] = 0;
+          *((_QWORD *)v13 + 11) = 17LL;
+          *((_DWORD *)v13 + 160) = 1500;
+          *((_QWORD *)v13 + 90) = 0x40000000LL;
+          *((_QWORD *)v13 + 91) = 0x40000000LL;
+          *((_DWORD *)v13 + 185) = 1;
+          *((_DWORD *)v13 + 186) = 2;
+          *((_QWORD *)v13 + 79) = 1LL;
           if ( !v67 )
           {
             if ( !ndisIsValidIfString((const struct _IF_COUNTED_STRING_LH *)((char *)a3 + 48))
@@ -218,12 +218,12 @@ LABEL_46:
               goto LABEL_72;
             }
             v44 = *((unsigned __int16 *)a3 + 24);
-            *(_WORD *)(v13 + 48) = v44;
-            memmove((void *)(v13 + 754), (char *)a3 + 50, v44);
+            *((_WORD *)v13 + 24) = v44;
+            memmove(v13 + 754, (char *)a3 + 50, v44);
             v45 = *((unsigned __int16 *)a3 + 282);
             v46 = (char *)a3 + 566;
-            *(_WORD *)(v13 + 116) = v45;
-            v47 = (char *)(v13 + 118);
+            *((_WORD *)v13 + 58) = v45;
+            v47 = v13 + 118;
             goto LABEL_50;
           }
           RtlInitUnicodeString(&DestinationString, &xmmword_1C00F5752);
@@ -246,8 +246,8 @@ LABEL_46:
               if ( v51 >= 0 )
               {
                 v52 = Destination.Length;
-                *(_WORD *)(v13 + 752) = Destination.Length;
-                *(_WORD *)(v13 + 48) = v52;
+                *((_WORD *)v13 + 376) = Destination.Length;
+                *((_WORD *)v13 + 24) = v52;
                 RtlInitUnicodeString(&DestinationString, &xmmword_1C00F5962);
                 *(_DWORD *)&Destination.Length = 0x2000000;
                 Destination.Buffer = (wchar_t *)(v13 + 118);
@@ -262,34 +262,34 @@ LABEL_46:
                   v28 = v54;
                   if ( v54 >= 0 )
                   {
-                    v55 = *(_WORD *)(v13 + 48);
+                    v55 = *((_WORD *)v13 + 24);
                     v56 = Destination.Length;
-                    v57 = *(unsigned __int16 *)(v13 + 752);
-                    *(_WORD *)(v13 + 116) = Destination.Length;
+                    v57 = *((unsigned __int16 *)v13 + 376);
+                    *((_WORD *)v13 + 58) = Destination.Length;
                     *((_WORD *)a3 + 24) = v55;
-                    memmove((char *)a3 + 50, (const void *)(v13 + 754), v57);
+                    memmove((char *)a3 + 50, v13 + 754, v57);
                     v45 = v56;
                     *((_WORD *)a3 + 282) = v56;
                     v47 = (char *)a3 + 566;
-                    v46 = (char *)(v13 + 118);
+                    v46 = v13 + 118;
 LABEL_50:
                     memmove(v47, v46, v45);
                     v10 = a1;
-                    *(_DWORD *)(v13 + 712) = 1;
+                    *((_DWORD *)v13 + 178) = 1;
 LABEL_16:
                     v22 = *((_OWORD *)v10 + 2);
-                    *(_WORD *)(v13 + 50) = 754;
+                    *((_WORD *)v13 + 25) = 754;
                     v23 = *((_QWORD *)v10 + 6);
                     *(_OWORD *)(v13 + 68) = v22;
-                    *(_DWORD *)(v13 + 96) = *(_DWORD *)(v23 + 16);
-                    *(_WORD *)(v13 + 736) = 0;
+                    *((_DWORD *)v13 + 24) = *(_DWORD *)(v23 + 16);
+                    *((_WORD *)v13 + 368) = 0;
                     *(_OWORD *)(v13 + 100) = v22;
                     Handle = ndisIfNdisProviderGetHandle(a3 != 0LL);
                     v26 = ndisIfRegisterInterfaceEx(
                             Handle,
                             Value,
                             (unsigned __int64)a7 & -(__int64)(a7 != 0LL),
-                            v13,
+                            (PNET_IF_INFORMATION)v13,
                             a8,
                             v25,
                             &v60);
@@ -320,7 +320,7 @@ LABEL_72:
           goto LABEL_72;
         }
 LABEL_19:
-        ExFreePoolWithTag((PVOID)v13, 0);
+        ExFreePoolWithTag(v13, 0);
         goto LABEL_20;
       }
       v30 = *((unsigned __int16 *)a6 + 8);
@@ -361,35 +361,35 @@ LABEL_32:
           {
             v37 = 29;
           }
-          *(_DWORD *)(v13 + 4) = v37;
+          *((_DWORD *)v13 + 1) = v37;
           if ( *((_BYTE *)a6 + 132) )
           {
-            *(_BYTE *)(v13 + 738) = 1;
+            v13[738] = 1;
           }
-          *(_DWORD *)(v13 + 88) = *((_DWORD *)a6 + 14);
-          *(_DWORD *)(v13 + 92) = *((_DWORD *)a6 + 15);
+          *((_DWORD *)v13 + 22) = *((_DWORD *)a6 + 14);
+          *((_DWORD *)v13 + 23) = *((_DWORD *)a6 + 15);
           v38 = *(unsigned __int16 **)a6;
-          *(_DWORD *)(v13 + 24) = 0;
-          *(_BYTE *)(v13 + 40) = 0;
+          *((_DWORD *)v13 + 6) = 0;
+          v13[40] = 0;
           *(_DWORD *)(v13 + 42) = 0;
-          *(_WORD *)(v13 + 46) = 0;
+          *((_WORD *)v13 + 23) = 0;
           *(_QWORD *)(v13 + 636) = 0LL;
-          *(_WORD *)(v13 + 644) = 0;
-          *(_WORD *)(v13 + 678) = 0;
-          *(_QWORD *)(v13 + 720) = 0LL;
-          *(_QWORD *)(v13 + 728) = 0LL;
+          *((_WORD *)v13 + 322) = 0;
+          *((_WORD *)v13 + 339) = 0;
+          *((_QWORD *)v13 + 90) = 0LL;
+          *((_QWORD *)v13 + 91) = 0LL;
           *(_QWORD *)(v13 + 740) = 0LL;
-          *(_DWORD *)(v13 + 712) = 2;
-          *(_DWORD *)(v13 + 632) = 6;
+          *((_DWORD *)v13 + 178) = 2;
+          *((_DWORD *)v13 + 158) = 6;
           v39 = *v38;
           if ( *v38 > 0x200u )
           {
             v39 = 512;
-            *(_WORD *)(v13 + 116) = 512;
+            *((_WORD *)v13 + 58) = 512;
           }
           else
           {
-            *(_WORD *)(v13 + 116) = v39;
+            *((_WORD *)v13 + 58) = v39;
             if ( !v39 )
             {
 LABEL_39:
@@ -400,26 +400,26 @@ LABEL_39:
                 {
                   Length = **((_WORD **)a6 + 1);
                 }
-                *(_WORD *)(v13 + 752) = Length;
-                memmove((void *)(v13 + 754), *(const void **)(*((_QWORD *)a6 + 1) + 8LL), Length);
-                *(_WORD *)(v13 + 48) = *(_WORD *)(v13 + 752);
+                *((_WORD *)v13 + 376) = Length;
+                memmove(v13 + 754, *(const void **)(*((_QWORD *)a6 + 1) + 8LL), Length);
+                *((_WORD *)v13 + 24) = *((_WORD *)v13 + 376);
               }
               v41 = *((unsigned __int16 *)a6 + 32);
               *(struct _GUID *)(v13 + 52) = *a5;
               if ( (_WORD)v41 )
               {
-                *(_DWORD *)(v13 + 44) = 44565126;
-                *(_WORD *)(v13 + 42) = v41;
-                *(_WORD *)(v13 + 644) = v41;
-                memmove((void *)(v13 + 646), (char *)a6 + 66, v41);
-                v42 = *(unsigned __int16 *)(v13 + 42);
-                *(_WORD *)(v13 + 678) = v42;
-                memmove((void *)(v13 + 680), (char *)a6 + 100, v42);
+                *((_DWORD *)v13 + 11) = 44565126;
+                *((_WORD *)v13 + 21) = v41;
+                *((_WORD *)v13 + 322) = v41;
+                memmove(v13 + 646, (char *)a6 + 66, v41);
+                v42 = *((unsigned __int16 *)v13 + 21);
+                *((_WORD *)v13 + 339) = v42;
+                memmove(v13 + 680, (char *)a6 + 100, v42);
               }
               goto LABEL_15;
             }
           }
-          memmove((void *)(v13 + 118), *(const void **)(*(_QWORD *)a6 + 8LL), v39);
+          memmove(v13 + 118, *(const void **)(*(_QWORD *)a6 + 8LL), v39);
           goto LABEL_39;
         }
       }

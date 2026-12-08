@@ -78,7 +78,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::OnViewCreated(
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
   int v38; // [rsp+F0h] [rbp+8h] BYREF
   __int64 v39; // [rsp+F8h] [rbp+10h] BYREF
-  __int64 (__fastcall ***v40)(_QWORD, GUID *, __int64 *); // [rsp+100h] [rbp+18h] BYREF
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v40; // [rsp+100h] [rbp+18h] BYREF
   __int64 v41; // [rsp+108h] [rbp+20h] BYREF
 
   v4 = (volatile signed __int32 **)((char *)this + 824);
@@ -107,11 +107,11 @@ __int64 __fastcall UndockedSearchAppExperienceManager::OnViewCreated(
         byte_180854927,
         0LL);
     }
-    v40 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+    v40 = a2;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v40);
     v23 = 0LL;
     v10 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
-            &v40,
+            (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v40,
             &v23);
     if ( v10 < 0 )
     {
@@ -252,7 +252,7 @@ LABEL_19:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x788,
-                           (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
+                           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
                            v21);
   }
   return result;

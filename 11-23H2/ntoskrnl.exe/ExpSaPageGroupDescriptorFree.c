@@ -40,8 +40,7 @@ void __fastcall ExpSaPageGroupDescriptorFree(_DWORD *P)
   v6 = MaximumProcessorCount;
   _disable();
   AbEntrySummary = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v3, (__int64)CurrentThread)) != 0 )
+  if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v3, CurrentThread)) != 0 )
   {
     _BitScanForward(&v8, AbEntrySummary);
     v19 = v8;
@@ -60,7 +59,7 @@ void __fastcall ExpSaPageGroupDescriptorFree(_DWORD *P)
       while ( v18 != v17 );
       if ( (v17 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -78,7 +77,10 @@ void __fastcall ExpSaPageGroupDescriptorFree(_DWORD *P)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExSaPageGroupDescriptorArrayLock, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(&ExSaPageGroupDescriptorArrayLock, v5, &ExSaPageGroupDescriptorArrayLock);
+    ExfAcquirePushLockExclusiveEx(
+      &ExSaPageGroupDescriptorArrayLock,
+      (__int64 *)v5,
+      (__int64)&ExSaPageGroupDescriptorArrayLock);
   }
   if ( v5 )
   {
@@ -102,7 +104,7 @@ void __fastcall ExpSaPageGroupDescriptorFree(_DWORD *P)
   ExpSaBinaryArrayRemove(ExSaPageGroupDescriptorArray, P[8]);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExSaPageGroupDescriptorArrayLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExSaPageGroupDescriptorArrayLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExSaPageGroupDescriptorArrayLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExSaPageGroupDescriptorArrayLock);
   ExFreePoolWithTag(P, 0);

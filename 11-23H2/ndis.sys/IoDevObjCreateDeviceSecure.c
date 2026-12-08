@@ -47,8 +47,7 @@ int __fastcall IoDevObjCreateDeviceSecure(
   {
     return -1073741811;
   }
-  if ( !a8
-    || (result = PpRegStateReadCreateClassCreationSettings(a8, (__int64)DriverObject, (__int64)DeviceType), result >= 0) )
+  if ( !a8 || (result = PpRegStateReadCreateClassCreationSettings(a8, DriverObject, (__int64)DeviceType), result >= 0) )
   {
     v14 = DeviceType[0];
     if ( (DeviceType[0] & 2) != 0 )

@@ -110,7 +110,7 @@ NTSTATUS NtQueryInformationWorkerFactory(
     *((_QWORD *)&v27 + 1) = *(_QWORD *)(*((_QWORD *)v12 + 6) + 1088LL);
     v28 = *(_OWORD *)(v12 + 56);
     LODWORD(v29) = *((_DWORD *)v12 + 104);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

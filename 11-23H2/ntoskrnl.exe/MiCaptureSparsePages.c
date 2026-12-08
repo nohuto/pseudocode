@@ -29,7 +29,7 @@ __int64 __fastcall MiCaptureSparsePages(unsigned __int64 a1, __int64 a2)
       v6 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v10);
       MiSetPfnLink((_QWORD *)(48 * ((v6 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL), v3);
       v3 = v7;
-      MiLockAndDecrementShareCount(48 * v8 - 0x220000000000LL, 0);
+      MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * v8 - 0x220000000000LL), 0);
     }
     v4 += 8LL;
   }

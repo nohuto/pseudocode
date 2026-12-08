@@ -20,7 +20,7 @@ __int64 __fastcall CFilePickerInvoker::ShowAndPickSingle(__int64 a1, HWND a2, in
   int v11; // edi
   _QWORD *v12; // rbx
   __int128 v14; // [rsp+30h] [rbp-20h] BYREF
-  _QWORD *v15; // [rsp+40h] [rbp-10h]
+  _QWORD **v15; // [rsp+40h] [rbp-10h]
   int v16; // [rsp+80h] [rbp+30h] BYREF
 
   v16 = a3;
@@ -66,10 +66,10 @@ __int64 __fastcall CFilePickerInvoker::ShowAndPickSingle(__int64 a1, HWND a2, in
             {
               if ( v15 )
               {
-                v12 = (_QWORD *)*v15;
+                v12 = *v15;
                 if ( *v15 )
                 {
-                  a5 = (_QWORD *)*v15;
+                  a5 = *v15;
                   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&a5);
                   a5 = 0LL;
                   *v8 = v12;

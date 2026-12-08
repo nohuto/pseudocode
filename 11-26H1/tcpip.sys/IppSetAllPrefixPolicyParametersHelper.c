@@ -25,15 +25,15 @@ __int64 __fastcall IppSetAllPrefixPolicyParametersHelper(__int64 a1, __int64 a2,
   __int64 v13; // rdx
   __int64 v14; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
-  __int128 v17; // [rsp+38h] [rbp-40h] BYREF
+  IN6_ADDR v17; // [rsp+38h] [rbp-40h] BYREF
 
   v4 = *(_DWORD *)(a1 + 16);
   memset(&LockHandle, 0, sizeof(LockHandle));
   v17 = 0LL;
   if ( v4 <= 0x80 && (a3 == 3 || a2 && *(_DWORD *)a2 != -1 && *(_DWORD *)(a2 + 4) != -1) )
   {
-    CopyPrefix((__int64)&v17, a1, v4, 0x10u);
-    *(_OWORD *)a1 = v17;
+    CopyPrefix(&v17, (IN6_ADDR *)a1, v4, 0x10u);
+    *(IN6_ADDR *)a1 = v17;
     RtlAcquireWriteLock((__int64)&PrefixPolicyTable, &LockHandle);
     if ( Src == DefaultPrefixPolicies )
     {

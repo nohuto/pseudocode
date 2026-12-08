@@ -20,14 +20,14 @@ char __fastcall PpmContinueTimeAccumulation(struct _KPRCB *a1, __int64 a2)
   }
   else
   {
-    IdleGenerationCounter = PpmGetIdleGenerationCounter((__int64)a1);
+    IdleGenerationCounter = PpmGetIdleGenerationCounter(a1);
     v4 = IdleGenerationCounter;
     if ( IdleGenerationCounter )
     {
-      LOBYTE(IdleGenerationCounter) = PpmUpdatePerformanceFeedback((__int64)a1, 0, 1, 0, 0LL);
+      LOBYTE(IdleGenerationCounter) = PpmUpdatePerformanceFeedback(a1, 0, 1, 0, 0LL);
       if ( (_BYTE)IdleGenerationCounter )
       {
-        LOBYTE(IdleGenerationCounter) = v4 == PpmGetIdleGenerationCounter((__int64)a1);
+        LOBYTE(IdleGenerationCounter) = v4 == PpmGetIdleGenerationCounter(a1);
       }
     }
   }

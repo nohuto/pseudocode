@@ -62,7 +62,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<VirtualAudioSessio
     wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
       (void **)v11 + 3,
       0LL);
-    v19 = _AllocString<CTCoAllocPolicy>(v18, v17, v16, (_QWORD *)v11 + 3);
+    v19 = _AllocString<CTCoAllocPolicy>(v18, v17, v16, (IMMDevice *)v11 + 3);
     v12 = v19;
     if ( v19 >= 0 )
     {

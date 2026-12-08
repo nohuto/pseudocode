@@ -174,7 +174,7 @@ LABEL_9:
   if ( *(_DWORD *)(*((_QWORD *)this + 26) + 204LL) == 10 )
   {
     v36[0] = 2;
-    BannerTelemetry::BannerSuppressed<unsigned int>(v36);
+    BannerTelemetry::BannerSuppressed<unsigned int>((struct tagSIZE *)v36);
     v9 = -2147023728;
   }
   else

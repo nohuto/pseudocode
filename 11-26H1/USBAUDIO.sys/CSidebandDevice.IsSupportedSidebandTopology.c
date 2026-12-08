@@ -14,7 +14,7 @@
 
 __int64 __fastcall CSidebandDevice::IsSupportedSidebandTopology(struct _KSFILTER_DESCRIPTOR *a1)
 {
-  unsigned int v1; // esi
+  int v1; // esi
   unsigned int v2; // edx
   char v4; // bl
   int v5; // eax

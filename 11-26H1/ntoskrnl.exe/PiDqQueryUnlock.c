@@ -17,11 +17,11 @@
 
 _QWORD *__fastcall PiDqQueryUnlock(__int64 a1)
 {
-  volatile signed __int64 *v1; // rbx
+  struct _LIST_ENTRY *v1; // rbx
   unsigned __int64 v2; // rax
   signed __int64 v3; // rdx
 
-  v1 = (volatile signed __int64 *)(a1 + 64);
+  v1 = (struct _LIST_ENTRY *)(a1 + 64);
   _m_prefetchw((const void *)(a1 + 64));
   v2 = *(_QWORD *)(a1 + 64);
   v3 = v2 - 16;
@@ -29,7 +29,7 @@ _QWORD *__fastcall PiDqQueryUnlock(__int64 a1)
   {
     v3 = 0LL;
   }
-  if ( (v2 & 2) != 0 || v2 != _InterlockedCompareExchange64(v1, v3, v2) )
+  if ( (v2 & 2) != 0 || v2 != _InterlockedCompareExchange64((volatile signed __int64 *)v1, v3, v2) )
   {
     ExfReleasePushLock(v1);
   }

@@ -20,7 +20,7 @@ NTSTATUS __fastcall HUBPARENT_ResetHub(__int64 a1)
   int v6; // eax
   __int64 v7; // rdx
   NTSTATUS result; // eax
-  int v9; // edi
+  NTSTATUS v9; // edi
   char v10[4]; // [rsp+28h] [rbp-41h]
   char v11[4]; // [rsp+28h] [rbp-41h]
   __int64 v12; // [rsp+30h] [rbp-39h] BYREF

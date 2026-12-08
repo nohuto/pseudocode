@@ -106,7 +106,7 @@ __int64 __fastcall SymCryptEcpointTransform(
             a8);
           if ( v15 == 84 )
           {
-            SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
+            SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), (__int64)(a2 + 32));
           }
           goto LABEL_25;
         }
@@ -150,11 +150,11 @@ LABEL_25:
       v9 = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)(v20 + 32));
       if ( !v9 )
       {
-        SymCryptModMul(*(_DWORD **)(a1 + 616), v27);
-        SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
+        SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), v27);
+        SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), (__int64)(a2 + 32));
         if ( v15 == 34 )
         {
-          SymCryptModMul(*(_DWORD **)(a1 + 616), v27);
+          SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), v27);
           goto LABEL_42;
         }
       }
@@ -173,11 +173,11 @@ LABEL_25:
       v9 = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)(v21 + 32));
       if ( !v9 )
       {
-        SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
+        SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), (__int64)(a2 + 32));
         if ( v15 == 34 )
         {
 LABEL_42:
-          SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)&a2[*(unsigned int *)(a1 + 36) + 32]);
+          SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), (__int64)&a2[*(unsigned int *)(a1 + 36) + 32]);
         }
       }
       break;
@@ -196,7 +196,7 @@ LABEL_42:
         v9 = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)(v25 + 32));
         if ( !v9 )
         {
-          SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
+          SymCryptModMul(*(PRKSEMAPHORE *)(a1 + 616), (__int64)(a2 + 32));
           if ( v15 == 34 )
           {
             SymCryptModElementSetValueUint32(

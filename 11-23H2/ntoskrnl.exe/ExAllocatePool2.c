@@ -2186,7 +2186,7 @@ LABEL_56:
 LABEL_62:
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(Process - 48);
+      ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(Process - 48), 1, 1, Tag);
     }
     v39 = _InterlockedIncrement64((volatile signed __int64 *)(Process - 48));
     if ( v39 <= 1 )

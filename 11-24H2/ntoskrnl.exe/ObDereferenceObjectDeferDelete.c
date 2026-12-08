@@ -30,7 +30,7 @@ void __stdcall ObDereferenceObjectDeferDelete(PVOID Object)
 
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)Object - 48);
+    ObpPushStackInfo((LIST_ENTRY *)Object - 3, 0, 1u, 0x746C6644u);
   }
   v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)Object - 6, 0xFFFFFFFFFFFFFFFFuLL);
   v3 = v2 <= 1;
@@ -50,6 +50,6 @@ void __stdcall ObDereferenceObjectDeferDelete(PVOID Object)
     {
       KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)Object, 4uLL, BugCheckParameter4);
     }
-    ObpDeferObjectDeletion((signed __int64)Object - 48);
+    ObpDeferObjectDeletion((LIST_ENTRY *)Object - 3);
   }
 }

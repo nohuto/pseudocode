@@ -62,7 +62,16 @@ ULONG EtwEventWriteStartScenario(
     && (v8 = EtwEventActivityIdControl(2u, (LPGUID)((char *)&InputBuffer[1] + 8))) == 0 )
   {
     DWORD2(InputBuffer[2]) = 10;
-    v8 = EtwpEventWriteFull(RegHandle, (__int64)EventDescriptor, 0LL, 0, 0, 0LL, 0LL, UserDataCount, (__int64)UserData);
+    v8 = EtwpEventWriteFull(
+           RegHandle,
+           (EVENT_DESCRIPTOR *)EventDescriptor,
+           0LL,
+           0,
+           0,
+           0LL,
+           0LL,
+           UserDataCount,
+           (__int64)UserData);
     NtTraceControl(EtwWdiScenarioCode, InputBuffer, 0x30u, 0LL, 0, &ReturnLength);
   }
   return v8;

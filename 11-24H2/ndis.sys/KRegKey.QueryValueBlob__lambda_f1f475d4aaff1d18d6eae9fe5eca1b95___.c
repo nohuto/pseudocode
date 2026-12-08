@@ -21,11 +21,11 @@ NTSTATUS __fastcall KRegKey::QueryValueBlob__lambda_f1f475d4aaff1d18d6eae9fe5eca
   _BYTE *v8; // rsi
   NTSTATUS result; // eax
   PVOID Pool2; // rax
-  NTSTATUS v11; // esi
+  int v11; // esi
   void *v12; // rcx
   int v13; // ecx
   struct Rtl::KString *v14; // rax
-  int v15; // edi
+  NTSTATUS v15; // edi
   ULONG ResultLength; // [rsp+30h] [rbp-138h] BYREF
   PVOID v17; // [rsp+38h] [rbp-130h] BYREF
   _BYTE KeyValueInformation[256]; // [rsp+40h] [rbp-128h] BYREF
@@ -71,7 +71,7 @@ NTSTATUS __fastcall KRegKey::QueryValueBlob__lambda_f1f475d4aaff1d18d6eae9fe5eca
     v13 = *((_DWORD *)v8 + 2);
     if ( !v13 || (v13 & 1) != 0 || v8[v13 - 1 + 12] || v8[v13 - 2 + 12] )
     {
-      v15 = -1073741762;
+      v15 = STATUS_DATA_ERROR;
     }
     else
     {
@@ -83,7 +83,7 @@ NTSTATUS __fastcall KRegKey::QueryValueBlob__lambda_f1f475d4aaff1d18d6eae9fe5eca
       }
       else
       {
-        v15 = -1073741670;
+        v15 = STATUS_INSUFFICIENT_RESOURCES;
       }
     }
     if ( v7 )

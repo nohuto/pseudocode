@@ -14,60 +14,62 @@
  *     ScaleDPIRect
  */
 
-__int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2, char a3, __int64 a4, int a5)
+__int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, tagRECT *a2, char a3, __int64 a4, int a5)
 {
   __int64 v6; // rbp
-  unsigned __int16 v9; // si
-  __int64 v10; // rax
-  __m128i v11; // xmm0
+  __int64 v9; // rcx
+  unsigned __int16 v10; // si
+  __int64 v11; // rax
+  RECT v12; // xmm0
   __int64 result; // rax
-  unsigned __int16 v13; // dx
-  __int64 v14; // rax
-  __m128i v15; // xmm0
+  unsigned __int16 v14; // dx
+  __int64 v15; // rax
+  __m128i v16; // xmm0
   UINT DpiForSystem; // eax
-  UINT v17; // eax
-  __m128i v18; // [rsp+30h] [rbp-68h] BYREF
-  __m128i v19; // [rsp+40h] [rbp-58h] BYREF
-  __m128i v20; // [rsp+50h] [rbp-48h] BYREF
+  UINT v18; // eax
+  __m128i v19; // [rsp+30h] [rbp-68h] BYREF
+  RECT v20; // [rsp+40h] [rbp-58h] BYREF
+  RECT v21; // [rsp+50h] [rbp-48h] BYREF
 
   v6 = a4;
-  if ( (*(_WORD *)(*((_QWORD *)a1 + 5) + 42LL) & 0x2FFF) == 0x29D )
+  v9 = *(_WORD *)(*((_QWORD *)a1 + 5) + 42LL) & 0x2FFF;
+  if ( (_DWORD)v9 == 669 )
   {
     if ( !a4 )
     {
-      v6 = *(_QWORD *)(GetDispInfo() + 96);
+      v6 = *(_QWORD *)(GetDispInfo(v9, a2) + 96);
     }
     if ( a5 )
     {
-      v9 = 0;
+      v10 = 0;
     }
     else
     {
-      v9 = ((unsigned int)W32GetCurrentThreadDpiAwarenessContext() >> 8) & 0x1FF;
+      v10 = ((unsigned int)W32GetCurrentThreadDpiAwarenessContext() >> 8) & 0x1FF;
     }
     if ( (a3 & 4) != 0 )
     {
-      v15 = *GetMonitorRectForDpi(&v18, v6, v9);
-      result = (__int64)&v19;
-      v19 = v15;
+      v16 = *GetMonitorRectForDpi(&v19, v6, v10);
+      result = (__int64)&v20;
+      v20 = (RECT)v16;
     }
     else
     {
-      v10 = *(_QWORD *)(v6 + 40);
-      v11 = *(__m128i *)(v10 + 44);
-      v19 = v11;
-      if ( v9 )
+      v11 = *(_QWORD *)(v6 + 40);
+      v12 = *(RECT *)(v11 + 44);
+      v20 = v12;
+      if ( v10 )
       {
-        v13 = *(_WORD *)(v10 + 62);
-        v20 = *(__m128i *)(v10 + 28);
-        v14 = ExpandMonitorSpaceVertex(v9, v13, v20.m128i_i64[0]);
-        ScaleDPIRect(&v19, &v19, v9, *(_WORD *)(*(_QWORD *)(v6 + 40) + 60LL), v14, v20.m128i_i64[0]);
-        v11 = v19;
+        v14 = *(_WORD *)(v11 + 62);
+        v21 = *(RECT *)(v11 + 28);
+        v15 = ExpandMonitorSpaceVertex(v10, v14, *(__int64 *)&v21.left);
+        ScaleDPIRect(&v20, (__m128i *)&v20, v10, *(_WORD *)(*(_QWORD *)(v6 + 40) + 60LL), v15, *(__int64 *)&v21.left);
+        v12 = v20;
       }
-      v20 = v11;
-      result = (__int64)&v20;
+      v21 = v12;
+      result = (__int64)&v21;
     }
-    *(_OWORD *)a2 = *(_OWORD *)result;
+    *a2 = *(tagRECT *)result;
   }
   else
   {
@@ -77,14 +79,14 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
       if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL) & 4) != 0 )
       {
         DpiForSystem = GetDpiForSystem();
-        *(_DWORD *)(a2 + 12) += GetDpiDependentMetric(1, DpiForSystem);
+        a2->bottom += GetDpiDependentMetric(1, DpiForSystem);
       }
       result = *((_QWORD *)a1 + 5);
       if ( (*(_BYTE *)(result + 16) & 2) != 0 )
       {
-        v17 = GetDpiForSystem();
-        result = GetDpiDependentMetric(0, v17);
-        *(_DWORD *)(a2 + 8) += result;
+        v18 = GetDpiForSystem();
+        result = GetDpiDependentMetric(0, v18);
+        a2->right += result;
       }
     }
   }
@@ -94,7 +96,7 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
     if ( (*(_DWORD *)(gpsi + 2120LL) & 0xFFFFFFF7) <= 1 )
     {
       result = *(unsigned int *)(gpsi + 2088LL);
-      *(_DWORD *)(a2 + 12) -= result;
+      a2->bottom -= result;
       return result;
     }
     switch ( *(_DWORD *)(gpsi + 2120LL) & 0xFFFFFFF7 )
@@ -102,19 +104,19 @@ __int64 __fastcall InternalGetRealClientRect(const struct tagWND *a1, __int64 a2
       case 2u:
       case 3u:
         result = *(unsigned int *)(gpsi + 2088LL);
-        *(_DWORD *)(a2 + 4) += result;
+        a2->top += result;
         return result;
       case 4u:
         goto LABEL_29;
       case 5u:
 LABEL_28:
         result = *(unsigned int *)(gpsi + 2084LL);
-        *(_DWORD *)(a2 + 8) -= result;
+        a2->right -= result;
         return result;
       case 6u:
 LABEL_29:
         result = *(unsigned int *)(gpsi + 2084LL);
-        *(_DWORD *)a2 += result;
+        a2->left += result;
         return result;
       case 7u:
         goto LABEL_28;

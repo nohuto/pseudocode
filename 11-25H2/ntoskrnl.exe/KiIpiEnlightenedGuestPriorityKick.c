@@ -12,7 +12,7 @@ _UNKNOWN **__fastcall KiIpiEnlightenedGuestPriorityKick(__int64 a1)
 {
   _UNKNOWN **result; // rax
   struct _KPRCB *CurrentPrcb; // rbx
-  __int64 v4; // rdx
+  struct _KPRCB *v4; // rdx
   unsigned __int16 *v5[2]; // [rsp+20h] [rbp-28h] BYREF
   __int16 v6; // [rsp+30h] [rbp-18h]
   int v7; // [rsp+32h] [rbp-16h]
@@ -40,10 +40,10 @@ _UNKNOWN **__fastcall KiIpiEnlightenedGuestPriorityKick(__int64 a1)
         {
           break;
         }
-        v4 = *((_QWORD *)&KiProcessorBlock + v10);
-        if ( (struct _KPRCB *)v4 != CurrentPrcb )
+        v4 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + v10);
+        if ( v4 != CurrentPrcb )
         {
-          KiHvEnlightenedGuestPriorityKick((__int64)CurrentPrcb, v4, KiVpThreadSystemWorkPriority);
+          KiHvEnlightenedGuestPriorityKick(CurrentPrcb, v4, KiVpThreadSystemWorkPriority);
         }
       }
     }

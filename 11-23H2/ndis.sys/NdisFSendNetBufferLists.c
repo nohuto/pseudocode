@@ -24,7 +24,7 @@ void __stdcall NdisFSendNetBufferLists(
 {
   NDIS_PORT_NUMBER v5; // r15d
   struct _NET_BUFFER_LIST *v6; // r14
-  void (*v8)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int); // rax
+  void (__fastcall *v8)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int); // rax
   __int64 v9; // rcx
   __int64 v10; // rdx
   __int64 v11; // rbx
@@ -268,18 +268,19 @@ LABEL_4:
     {
       if ( (*(_DWORD *)(v35 + 56) & 1) != 0 )
       {
-        PktMonClientNblLogNdis((__int64)NdisFilterHandle + 848, (__int64)v6, *(__int64 *)&PortNumber, 2LL);
+        PktMonClientNblLogNdis(
+          (_PKTMON_EDGE_CONTEXT *)((char *)NdisFilterHandle + 848),
+          (__int64)v6,
+          *(__int64 *)&PortNumber,
+          2LL);
       }
     }
   }
-  v8 = (void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))*((_QWORD *)NdisFilterHandle + 78);
+  v8 = (void (__fastcall *)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))*((_QWORD *)NdisFilterHandle
+                                                                                           + 78);
   if ( v8 != ndisFilterSendNetBufferLists )
   {
-    ((void (__fastcall *)(NDIS_HANDLE, struct _NET_BUFFER_LIST *, _QWORD, _QWORD))v8)(
-      NdisFilterHandle,
-      v6,
-      v5,
-      SendFlags);
+    v8(NdisFilterHandle, v6, v5, SendFlags);
     return;
   }
   v9 = *((_QWORD *)NdisFilterHandle + 57);

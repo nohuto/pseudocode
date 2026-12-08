@@ -25,7 +25,7 @@ _SLIST_HEADER *__fastcall MiAllocateMostlyContiguousPagesForMdl(__int64 a1, unsi
   __int64 v16; // rcx
   unsigned __int64 v17; // rcx
   unsigned __int64 v18; // [rsp+70h] [rbp-68h]
-  __int128 v19; // [rsp+78h] [rbp-60h] BYREF
+  LIST_ENTRY v19; // [rsp+78h] [rbp-60h] BYREF
   ULONG_PTR v20; // [rsp+E0h] [rbp+8h]
   int v21; // [rsp+E8h] [rbp+10h] BYREF
   int v22; // [rsp+F0h] [rbp+18h]
@@ -41,7 +41,7 @@ _SLIST_HEADER *__fastcall MiAllocateMostlyContiguousPagesForMdl(__int64 a1, unsi
   v21 = 0;
   v20 = qword_140C6F788;
   v19 = 0LL;
-  MiInitializePageColorBase(0LL, a2 + 1, (__int64)&v19);
+  MiInitializePageColorBase(0LL, a2 + 1, &v19);
   v18 = (unsigned __int64)*(unsigned int *)(v4 + 40) >> 12;
   v10 = v18;
   while ( 1 )
@@ -51,8 +51,12 @@ _SLIST_HEADER *__fastcall MiAllocateMostlyContiguousPagesForMdl(__int64 a1, unsi
       v13 = (unsigned __int64 *)(v4 + 48 + 8 * v10);
       while ( 1 )
       {
-        v14 = _InterlockedExchangeAdd((volatile signed __int32 *)v19, 1u);
-        v15 = MiAllocateSlabPageForMdl(*(_QWORD *)a1, HIDWORD(v19) | (unsigned int)v14 & DWORD2(v19), v22, &v21);
+        v14 = _InterlockedExchangeAdd((volatile signed __int32 *)v19.Flink, 1u);
+        v15 = MiAllocateSlabPageForMdl(
+                *(_QWORD *)a1,
+                HIDWORD(v19.Blink) | (unsigned int)v14 & (__int64)v19.Blink,
+                v22,
+                &v21);
         if ( v15 == -1LL )
         {
           break;

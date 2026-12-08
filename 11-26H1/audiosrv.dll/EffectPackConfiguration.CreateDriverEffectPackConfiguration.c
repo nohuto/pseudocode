@@ -127,7 +127,7 @@ LABEL_60:
 LABEL_25:
     PropVariantClear(&pvar);
     v15 = v37;
-    Configuration = EffectPackConfiguration::ReadConfiguration(v7, (__int64)v37, v37, v4, ((v10 ^ 1) << 6) | 0x10789u);
+    Configuration = EffectPackConfiguration::ReadConfiguration(v7, v37, v37, v4, ((v10 ^ 1) << 6) | 0x10789u);
     v17 = Configuration;
     if ( Configuration < 0 )
     {

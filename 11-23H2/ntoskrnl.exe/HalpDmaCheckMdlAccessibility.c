@@ -26,7 +26,7 @@ char *__fastcall HalpDmaCheckMdlAccessibility(
   unsigned int v13; // edi
   unsigned int v14; // r13d
   int v15; // eax
-  _SLIST_ENTRY *Mdl; // rax
+  struct _MDL *Mdl; // rax
   struct _MDL *v17; // r14
   unsigned int v19; // ecx
   __int64 *v20; // rdx
@@ -34,12 +34,12 @@ char *__fastcall HalpDmaCheckMdlAccessibility(
   struct _MDL *Next; // rbx
   char *result; // rax
   PVOID VirtualAddress; // [rsp+30h] [rbp-38h]
-  _SLIST_ENTRY *v25; // [rsp+98h] [rbp+30h]
+  struct _MDL **p_Next; // [rsp+98h] [rbp+30h]
 
   v8 = a3;
   v9 = a2;
   *a6 = 0LL;
-  v25 = 0LL;
+  p_Next = 0LL;
   if ( KeGetCurrentIrql() > 2u || *(_BYTE *)(a1 + 445) )
   {
 LABEL_26:
@@ -80,21 +80,21 @@ LABEL_26:
           }
         }
         VirtualAddress = (PVOID)(v8 + v12 + v9[4]);
-        Mdl = IopAllocateMdl((__int64)VirtualAddress, v13, 0, v12, 0LL, 0);
-        v17 = (struct _MDL *)Mdl;
+        Mdl = (struct _MDL *)IopAllocateMdl((__int64)VirtualAddress, v13, 0, v12, 0LL, 0);
+        v17 = Mdl;
         if ( !Mdl )
         {
           goto LABEL_26;
         }
         if ( *a6 )
         {
-          v25->Next = Mdl;
+          *p_Next = Mdl;
         }
         else
         {
-          *a6 = (struct _MDL *)Mdl;
+          *a6 = Mdl;
         }
-        v25 = Mdl;
+        p_Next = &Mdl->Next;
         if ( !((*((_BYTE *)v9 + 10) & 5) != 0
              ? (PVOID)v9[3]
              : MmMapLockedPagesSpecifyCache((PMDL)v9, 0, MmCached, 0LL, 0, 0x40000020u)) )

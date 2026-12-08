@@ -10,10 +10,10 @@
  *     StorSetMFNDOperationPrivilege
  */
 
-__int64 __fastcall StorSetMFNDOperationInfo(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall StorSetMFNDOperationInfo(__int64 a1, _IRP *a2, _QWORD *a3)
 {
   int v3; // edi
-  __int64 v7; // rsi
+  _MDL **p_MdlAddress; // rsi
   char v8; // r12
   int v9; // ecx
   char v10; // al
@@ -29,26 +29,26 @@ __int64 __fastcall StorSetMFNDOperationInfo(__int64 a1, __int64 a2, _QWORD *a3)
   int v21; // [rsp+D8h] [rbp+6Fh] BYREF
 
   LOBYTE(v3) = 0;
-  v7 = 0LL;
+  p_MdlAddress = 0LL;
   v8 = 0;
   memset_0(v17, 0, 0x40uLL);
   *a3 = 0LL;
   v21 = 0;
   if ( (*(_BYTE *)(a1 + 111) & 1) != 0 )
   {
-    if ( *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL) >= 0x1Cu )
+    if ( a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options >= 0x1C )
     {
-      v7 = *(_QWORD *)(a2 + 24) + 8LL;
-      if ( *(_WORD *)v7 != 1
-        || *(_DWORD *)(*(_QWORD *)(a2 + 24) + 12LL) < 0x14u
-        || *(_BYTE *)(*(_QWORD *)(a2 + 24) + 25LL) )
+      p_MdlAddress = &a2->AssociatedIrp.MasterIrp->MdlAddress;
+      if ( *(_WORD *)p_MdlAddress != 1
+        || HIDWORD(a2->AssociatedIrp.MasterIrp->MdlAddress) < 0x14
+        || BYTE1(a2->AssociatedIrp.MasterIrp->AssociatedIrp.MasterIrp) )
       {
         v11 = -1073741811;
         v20 = -1073741811;
       }
       else
       {
-        if ( *(_BYTE *)(*(_QWORD *)(a2 + 24) + 24LL) && !*(_DWORD *)(*(_QWORD *)(a2 + 24) + 20LL) )
+        if ( LOBYTE(a2->AssociatedIrp.MasterIrp->AssociatedIrp.MasterIrp) && !*(&a2->AssociatedIrp.MasterIrp->Flags + 1) )
         {
           v20 = -1073741811;
           goto LABEL_23;
@@ -62,11 +62,11 @@ __int64 __fastcall StorSetMFNDOperationInfo(__int64 a1, __int64 a2, _QWORD *a3)
           }
           v8 = 1;
         }
-        v9 = *(_BYTE *)(v7 + 16) & 1;
+        v9 = (_BYTE)p_MdlAddress[2] & 1;
         LODWORD(v17[0]) = v17[0] & 0xFFFFFF00 | 9;
         v18 = v18 & 0xFFFFFF00 | 0xD1;
-        v10 = *(_BYTE *)(v7 + 12);
-        v19 = v19 & 0xFFFFFFE0 | *(_BYTE *)(v7 + 17) & 0xF | (16 * v9);
+        v10 = *((_BYTE *)p_MdlAddress + 12);
+        v19 = v19 & 0xFFFFFFE0 | *((_BYTE *)p_MdlAddress + 17) & 0xF | (16 * v9);
         BYTE1(v19) = v10;
         v20 = StorSendMFNDCommand(a1, 0LL, 0LL, 0, v17, v16, 0, 1, 0, 0LL, &v21);
         v11 = v20;
@@ -78,9 +78,9 @@ __int64 __fastcall StorSetMFNDOperationInfo(__int64 a1, __int64 a2, _QWORD *a3)
         {
           goto LABEL_23;
         }
-        if ( !*(_BYTE *)(v7 + 17) )
+        if ( !*((_BYTE *)p_MdlAddress + 17) )
         {
-          *(_DWORD *)(a1 + 5964) = *(_BYTE *)(v7 + 16) != 0;
+          *(_DWORD *)(a1 + 5964) = *((_BYTE *)p_MdlAddress + 16) != 0;
         }
         v12 = *(_BYTE *)(a1 + 111);
         if ( (v12 & 2) == 0 )
@@ -104,11 +104,11 @@ LABEL_23:
   StorMapMFNDErrorToNtStatus(v21, &v20);
   v11 = v20;
 LABEL_24:
-  if ( v7 )
+  if ( p_MdlAddress )
   {
-    v13 = *(_BYTE *)(v7 + 17);
-    v14 = *(_BYTE *)(v7 + 16);
-    v3 = *(_DWORD *)(v7 + 12);
+    v13 = *((_BYTE *)p_MdlAddress + 17);
+    v14 = *((_BYTE *)p_MdlAddress + 16);
+    v3 = *((_DWORD *)p_MdlAddress + 3);
   }
   else
   {

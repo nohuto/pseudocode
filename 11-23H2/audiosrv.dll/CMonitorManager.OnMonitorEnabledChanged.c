@@ -25,7 +25,7 @@ void __fastcall CMonitorManager::OnMonitorEnabledChanged(
 {
   int MonitorForCaptureDeviceIfAppropriate; // ebx
   void *v6; // rbx
-  CAudioSessionManager *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   int v8; // eax
   _QWORD *v9; // rcx
   struct IMMDevice *v10; // [rsp+30h] [rbp-20h] BYREF
@@ -59,11 +59,11 @@ void __fastcall CMonitorManager::OnMonitorEnabledChanged(
   {
     goto LABEL_38;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x27u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, a2);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, a2);
   }
   CMonitorManager::FindMonitor((__int64)this, (struct IUnknown *)&v14, a2);
   if ( v14 )
@@ -71,11 +71,11 @@ void __fastcall CMonitorManager::OnMonitorEnabledChanged(
     v6 = 0LL;
     pv = 0LL;
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qS(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x28u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+      WPP_SF_qS(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
       v7 = WPP_GLOBAL_Control;
     }
     if ( *((_BYTE *)v14 + 12) )
@@ -103,11 +103,9 @@ void __fastcall CMonitorManager::OnMonitorEnabledChanged(
 LABEL_23:
       v7 = WPP_GLOBAL_Control;
 LABEL_24:
-      if ( v7 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)v7 + 7) & 0x800000) != 0
-        && *((_BYTE *)v7 + 25) >= 4u )
+      if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x800000) != 0 && v7->Level >= 4u )
       {
-        WPP_SF_S(*((_QWORD *)v7 + 2), 0x2Au, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, a2);
+        WPP_SF_S(v7->Logger, 0x2Au, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, a2);
       }
       CMonitorManager::RemoveMonitor(this, v14, 1);
       CoTaskMemFree(v6);
@@ -122,11 +120,11 @@ LABEL_29:
     v6 = pv;
     if ( !(unsigned int)_o__wcsicmp((__int64)v9, (__int64)pv) )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x29u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x29u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
       }
       CoTaskMemFree(v6);
       goto LABEL_8;
@@ -143,12 +141,12 @@ LABEL_8:
   }
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v14);
 LABEL_38:
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x2Bu,
       (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
       MonitorForCaptureDeviceIfAppropriate);

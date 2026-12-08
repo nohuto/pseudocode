@@ -81,9 +81,9 @@ NTSTATUS __fastcall ObpLookupObjectName(
         int *a12,
         ULONG_PTR *a13)
 {
-  __int64 v13; // r12
+  _OWORD *v13; // r12
   ULONG_PTR v14; // r15
-  __m128i *v15; // rsi
+  UNICODE_STRING *v15; // rsi
   int v16; // r14d
   int v17; // edx
   bool v19; // zf
@@ -96,12 +96,12 @@ NTSTATUS __fastcall ObpLookupObjectName(
   NTSTATUS result; // eax
   ULONG_PTR v27; // r13
   __m128i v28; // xmm1
-  _WORD *v29; // r8
+  wchar_t *v29; // r8
   PVOID v30; // rax
   struct _KTHREAD *CurrentThread; // rdi
   __int64 Process; // rbx
   __int64 ProcessServerSilo; // rsi
-  PESILO ThreadServerSilo; // r13
+  _EJOB *ThreadServerSilo; // r13
   bool v35; // r14
   bool v36; // r15
   struct _KTHREAD *v37; // r15
@@ -114,7 +114,7 @@ NTSTATUS __fastcall ObpLookupObjectName(
   struct _KTHREAD *v44; // rax
   signed __int64 *v45; // rdi
   __int64 *v46; // rbx
-  wchar_t *Buffer; // rcx
+  wchar_t *v47; // rcx
   unsigned __int16 v48; // ax
   __int16 epi16; // r10
   unsigned __int16 v50; // r9
@@ -130,16 +130,16 @@ NTSTATUS __fastcall ObpLookupObjectName(
   WCHAR *NtSystemRoot; // rax
   WCHAR v61; // bx
   WCHAR v62; // dx
-  __int64 v63; // rcx
+  wchar_t *v63; // rcx
   signed __int64 *v64; // roff
   signed __int64 v65; // rax
   signed __int64 v66; // rtt
   __int64 v67; // rsi
   __int64 (__fastcall *v68)(struct _SECURITY_SUBJECT_CONTEXT *, POBJECT_TYPE, struct _SECURITY_SUBJECT_CONTEXT *, __int64, int, __int64, unsigned __int16 *, int, int, __int64, unsigned __int16 **); // rbx
-  __int64 *v69; // rdi
+  signed __int64 *v69; // rdi
   signed __int64 v70; // rax
   signed __int64 v71; // rdx
-  __int64 v72; // rtt
+  signed __int64 v72; // rtt
   struct _ACCESS_STATE *v73; // r14
   __int16 v74; // bx
   NTSTATUS v75; // eax
@@ -147,11 +147,11 @@ NTSTATUS __fastcall ObpLookupObjectName(
   volatile signed __int64 *v77; // r14
   signed __int64 v78; // rax
   signed __int64 v79; // rtt
-  __int64 *v80; // rbx
+  signed __int64 *v80; // rbx
   signed __int64 v81; // rax
   signed __int64 v82; // rdx
-  __int64 v83; // rtt
-  __int16 v84; // cx
+  signed __int64 v83; // rtt
+  wchar_t v84; // cx
   __int16 v85; // r10
   char v86; // si
   volatile signed __int32 *v87; // rbx
@@ -168,7 +168,7 @@ NTSTATUS __fastcall ObpLookupObjectName(
   volatile signed __int64 *v98; // r8
   signed __int64 v99; // rax
   signed __int64 v100; // rtt
-  char *v101; // rbx
+  signed __int64 *v101; // rbx
   unsigned __int16 *v102; // r15
   unsigned int v103; // esi
   unsigned __int64 v104; // rbx
@@ -200,7 +200,7 @@ NTSTATUS __fastcall ObpLookupObjectName(
   __int64 v130; // r14
   __int64 v131; // rax
   __int128 v132; // rt0
-  __int64 v133; // rax
+  wchar_t *Buffer; // rax
   int v134; // ecx
   ULONG_PTR *v135; // rax
   __int64 (__fastcall *v136)(struct _SECURITY_SUBJECT_CONTEXT *, POBJECT_TYPE, struct _SECURITY_SUBJECT_CONTEXT *, __int64, int, __int64, unsigned __int16 *, int, int, __int64, unsigned __int16 **); // rax
@@ -212,7 +212,7 @@ NTSTATUS __fastcall ObpLookupObjectName(
   PVOID v142; // rax
   char v143; // r15
   __int64 *v144; // rsi
-  char *v145; // rsi
+  signed __int64 *v145; // rsi
   char v146; // al
   __int64 v147; // rax
   int v148; // r8d
@@ -247,7 +247,7 @@ NTSTATUS __fastcall ObpLookupObjectName(
   char *v177; // r15
   unsigned __int64 v178; // r9
   unsigned __int64 v179; // r10
-  char *v180; // rsi
+  signed __int64 *v180; // rsi
   __int64 *v181; // r14
   __int64 Tag; // [rsp+20h] [rbp-E0h]
   NTSTATUS v183; // [rsp+60h] [rbp-A0h] BYREF
@@ -285,14 +285,14 @@ NTSTATUS __fastcall ObpLookupObjectName(
 
   ObjectType = a4;
   v214 = a3;
-  v13 = (__int64)a11;
+  v13 = a11;
   v14 = 0LL;
   v201 = 0LL;
   v211 = 0LL;
   v195[1] = 0;
   *a11 = 0LL;
-  *(_QWORD *)(v13 + 16) = 0LL;
-  v15 = (__m128i *)a2;
+  *((_QWORD *)v13 + 2) = 0LL;
+  v15 = a2;
   v16 = a3;
   v17 = a5;
   v205 = 0LL;
@@ -341,9 +341,9 @@ NTSTATUS __fastcall ObpLookupObjectName(
   v187 = v24;
   if ( !BugCheckParameter1 )
   {
-    if ( v15->m128i_i16[0] && *(_WORD *)v15->m128i_i64[1] == 92 )
+    if ( v15->Length && *v15->Buffer == 92 )
     {
-      if ( v15->m128i_i16[0] == 2 )
+      if ( v15->Length == 2 )
       {
         ReturnedSiloContext = 0LL;
         if ( PsGetPermanentSiloContext(v21, PsObjectDirectorySiloContextSlot, &ReturnedSiloContext) >= 0 )
@@ -385,15 +385,15 @@ NTSTATUS __fastcall ObpLookupObjectName(
         goto LABEL_33;
       }
 LABEL_34:
-      if ( v15->m128i_i16[0] < 8u || *(_QWORD *)v15->m128i_i64[1] != 0x5C003F003F005CLL )
+      if ( v15->Length < 8u || *(_QWORD *)v15->Buffer != 0x5C003F003F005CLL )
       {
-        if ( v15->m128i_i16[0] == 6 )
+        if ( v15->Length == 6 )
         {
-          v133 = v15->m128i_i64[1];
-          v134 = *(_DWORD *)v133 - 4128860;
-          if ( *(_DWORD *)v133 == 4128860 )
+          Buffer = v15->Buffer;
+          v134 = *(_DWORD *)Buffer - 4128860;
+          if ( *(_DWORD *)Buffer == 4128860 )
           {
-            v134 = *(unsigned __int16 *)(v133 + 4) - 63;
+            v134 = Buffer[2] - 63;
           }
           if ( !v134 )
           {
@@ -415,15 +415,15 @@ LABEL_34:
       }
       if ( a4 == (POBJECT_TYPE)IoFileObjectType
         && (*(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 8) != 0
-        && v15->m128i_i16[0] >= 0xEu )
+        && v15->Length >= 0xEu )
       {
         NtSystemRoot = RtlGetNtSystemRoot();
         v61 = RtlUpcaseUnicodeChar(*NtSystemRoot);
-        v62 = RtlUpcaseUnicodeChar(*(_WORD *)(v15->m128i_i64[1] + 8));
+        v62 = RtlUpcaseUnicodeChar(v15->Buffer[4]);
         if ( (ObpDriveRemappingMitigation & 1) != 0 )
         {
-          v63 = v15->m128i_i64[1];
-          if ( v61 == v62 && *(_WORD *)(v63 + 10) == 58 && *(_WORD *)(v63 + 12) == 92 )
+          v63 = v15->Buffer;
+          if ( v61 == v62 && v63[5] == 58 && v63[6] == 92 )
           {
             v214 = v16 | 0x800;
           }
@@ -438,7 +438,7 @@ LABEL_34:
       v35 = ProcessServerSilo != (_QWORD)ThreadServerSilo;
       v36 = ProcessServerSilo != (_QWORD)ThreadServerSilo;
       if ( (((*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0) & !_bittest(&v214, 0xBu)) != 0
-        && (PESILO)ProcessServerSilo == ThreadServerSilo
+        && (_EJOB *)ProcessServerSilo == ThreadServerSilo
         && (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
       {
         v37 = KeGetCurrentThread();
@@ -553,14 +553,14 @@ LABEL_60:
           P = v39;
         }
 LABEL_64:
-        v15 = (__m128i *)a2;
+        v15 = a2;
         if ( v39 && *v39 )
         {
-          Buffer = a2->Buffer;
+          v47 = a2->Buffer;
           v48 = a2->Length - 8;
           epi16 = a2->MaximumLength - 8;
-          v29 = Buffer + 4;
-          v185[1] = (__int64)(Buffer + 4);
+          v29 = v47 + 4;
+          v185[1] = (__int64)(v47 + 4);
           v50 = v48;
           LOWORD(v185[0]) = v48;
           WORD1(v185[0]) = epi16;
@@ -576,15 +576,15 @@ LABEL_64:
           {
             goto LABEL_94;
           }
-          if ( Buffer[5] != 58 )
+          if ( v47[5] != 58 )
           {
             goto LABEL_94;
           }
-          if ( Buffer[6] != 92 )
+          if ( v47[6] != 92 )
           {
             goto LABEL_94;
           }
-          v51 = ((unsigned __int16)*v29 | 0x20u) - 97;
+          v51 = (*v29 | 0x20u) - 97;
           if ( (unsigned int)v51 >= 0x1A )
           {
             goto LABEL_94;
@@ -601,7 +601,7 @@ LABEL_376:
             v39 = (ULONG_PTR *)v39[3];
             if ( !v39 )
             {
-              v29 = (_WORD *)v185[1];
+              v29 = (wchar_t *)v185[1];
               epi16 = WORD1(v185[0]);
               v50 = v185[0];
               v39 = (ULONG_PTR *)P;
@@ -643,7 +643,7 @@ LABEL_94:
             goto LABEL_79;
           }
 LABEL_369:
-          ServerSiloGlobals = (char *)PsGetServerSiloGlobals(v39[2]);
+          ServerSiloGlobals = (char *)PsGetServerSiloGlobals((_EJOB *)v39[2]);
           v157 = KeGetCurrentThread();
           v158 = (signed __int64 *)(ServerSiloGlobals + 120);
           --v157->SpecialApcDisable;
@@ -667,7 +667,7 @@ LABEL_369:
           {
 LABEL_79:
             v185[1] += 4LL;
-            v15 = (__m128i *)a2;
+            v15 = a2;
             LOWORD(v185[0]) -= 4;
             v16 = v214;
             v58 = ObHeaderCookie ^ *(_BYTE *)(v27 - 24) ^ ((unsigned __int16)(v27 - 48) >> 8);
@@ -718,7 +718,7 @@ LABEL_79:
             while ( v91 != v90 );
             if ( ObpTraceFlags )
             {
-              ObpPushStackInfo(v27 - 48);
+              ObpPushStackInfo((LIST_ENTRY *)(v27 - 48), 0, 1u, 0x554C624Fu);
             }
 LABEL_176:
             v76 = v183;
@@ -752,7 +752,7 @@ LABEL_297:
                 if ( v76 < 0 )
                 {
 LABEL_201:
-                  ObpReleaseLookupContext(v13);
+                  ObpReleaseLookupContext((__int64)v13);
                   goto LABEL_202;
                 }
                 goto LABEL_203;
@@ -822,10 +822,10 @@ LABEL_200:
                   goto LABEL_200;
                 }
 LABEL_198:
-                v29 = (_WORD *)v15->m128i_i64[1];
+                v29 = v15->Buffer;
 LABEL_139:
-                v28 = *v15;
-                *(__m128i *)v185 = *v15;
+                v28 = *(__m128i *)v15;
+                *(UNICODE_STRING *)v185 = *v15;
 LABEL_140:
                 v50 = _mm_cvtsi128_si32(v28);
                 epi16 = _mm_extract_epi16(v28, 1);
@@ -844,18 +844,18 @@ LABEL_404:
 LABEL_218:
         if ( !v186 )
         {
-          v186 = OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO((__int64)Silo);
+          v186 = OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(Silo);
         }
         v27 = (ULONG_PTR)v186;
         goto LABEL_198;
       }
 LABEL_362:
-      v40 = (signed __int64 *)PsGetServerSiloGlobals((__int64)ThreadServerSilo);
+      v40 = (signed __int64 *)PsGetServerSiloGlobals(ThreadServerSilo);
       goto LABEL_51;
     }
     return STATUS_OBJECT_PATH_SYNTAX_BAD;
   }
-  result = ObpReferenceObjectByHandleWithTag(BugCheckParameter1, 'tlfD', (__int64)&v201, 0LL, (__int64)&v205);
+  result = ObpReferenceObjectByHandleWithTag(BugCheckParameter1, 0, 0LL, v17, 'tlfD', &v201, 0LL, &v205);
   v183 = result;
   if ( result < 0 )
   {
@@ -871,9 +871,9 @@ LABEL_362:
     }
   }
   v27 = (ULONG_PTR)v201;
-  if ( v15->m128i_i16[0] )
+  if ( v15->Length )
   {
-    if ( *(_WORD *)v15->m128i_i64[1] == 92
+    if ( *v15->Buffer == 92
       && ((unsigned __int8)ObHeaderCookie ^ (unsigned __int8)(*((char *)v201 - 24) ^ ((unsigned __int16)((_WORD)v201 - 48) >> 8))) != *((_BYTE *)IoFileObjectType + 40) )
     {
       ObfDereferenceObject(v201);
@@ -891,18 +891,18 @@ LABEL_362:
     *a13 = v14;
     return v183;
   }
-  v28 = *v15;
-  *(__m128i *)v185 = *v15;
+  v28 = *(__m128i *)v15;
+  *(UNICODE_STRING *)v185 = *v15;
   if ( !SepLearningModeTokenCount )
   {
-    v29 = (_WORD *)_mm_srli_si128(v28, 8).m128i_u64[0];
+    v29 = (wchar_t *)_mm_srli_si128(v28, 8).m128i_u64[0];
     goto LABEL_140;
   }
   *((_QWORD *)&v209 + 1) = v15;
   *(_QWORD *)&v209 = &ObjectType->Name;
   *(_QWORD *)&v210 = BugCheckParameter1;
   SeSetLearningModeObjectInformation((__int64)&v208);
-  v29 = (_WORD *)v185[1];
+  v29 = (wchar_t *)v185[1];
   epi16 = WORD1(v185[0]);
   v50 = v185[0];
   v28 = *(__m128i *)v185;
@@ -916,7 +916,7 @@ LABEL_95:
       v194 = 0LL;
       if ( v68 == ObpParseSymbolicLinkEx )
       {
-        v15 = (__m128i *)a2;
+        v15 = a2;
         v73 = a10;
         v74 = v214;
         v76 = ObpParseSymbolicLinkEx(
@@ -939,7 +939,7 @@ LABEL_95:
         PsReferenceSiloContext((PVOID)v27);
         if ( *(_QWORD *)v13 )
         {
-          v69 = (__int64 *)(*(_QWORD *)v13 + 296LL);
+          v69 = (signed __int64 *)(*(_QWORD *)v13 + 296LL);
           _m_prefetchw(v69);
           v70 = *v69;
           v71 = *v69 - 16;
@@ -952,17 +952,17 @@ LABEL_95:
             ExfReleasePushLock(v69);
           }
           KeAbPostRelease((ULONG_PTR)v69);
-          if ( *(_BYTE *)(v13 + 22) )
+          if ( *((_BYTE *)v13 + 22) )
           {
             ObDereferenceObjectDeferDeleteWithTag(*(PVOID *)v13, 'ULbO');
-            *(_BYTE *)(v13 + 22) = 0;
+            *((_BYTE *)v13 + 22) = 0;
           }
           *(_QWORD *)v13 = 0LL;
-          *(_BYTE *)(v13 + 21) = 0;
+          *((_BYTE *)v13 + 21) = 0;
           KeLeaveCriticalRegionThread();
         }
         v19 = (*(_BYTE *)(v67 + 67) & 1) == 0;
-        v15 = (__m128i *)a2;
+        v15 = a2;
         if ( v19 )
         {
           v73 = a10;
@@ -1043,7 +1043,7 @@ LABEL_110:
             {
               goto LABEL_327;
             }
-            if ( !v15->m128i_i16[0] )
+            if ( !v15->Length )
             {
               goto LABEL_200;
             }
@@ -1071,7 +1071,7 @@ LABEL_127:
             }
             if ( *(_QWORD *)v13 )
             {
-              v80 = (__int64 *)(*(_QWORD *)v13 + 296LL);
+              v80 = (signed __int64 *)(*(_QWORD *)v13 + 296LL);
               _m_prefetchw(v80);
               v81 = *v80;
               v82 = *v80 - 16;
@@ -1084,24 +1084,24 @@ LABEL_127:
                 ExfReleasePushLock(v80);
               }
               KeAbPostRelease((ULONG_PTR)v80);
-              if ( *(_BYTE *)(v13 + 22) )
+              if ( *((_BYTE *)v13 + 22) )
               {
                 ObDereferenceObjectDeferDeleteWithTag(*(PVOID *)v13, 'ULbO');
-                *(_BYTE *)(v13 + 22) = 0;
+                *((_BYTE *)v13 + 22) = 0;
               }
               *(_QWORD *)v13 = 0LL;
-              *(_BYTE *)(v13 + 21) = 0;
+              *((_BYTE *)v13 + 21) = 0;
               KeLeaveCriticalRegionThread();
               v76 = v183;
             }
-            v84 = *(_WORD *)v15->m128i_i64[1];
+            v84 = *v15->Buffer;
             if ( v76 == 280 )
             {
               if ( v84 == 92 )
               {
                 goto LABEL_200;
               }
-              v29 = (_WORD *)v15->m128i_i64[1];
+              v29 = v15->Buffer;
               goto LABEL_139;
             }
             if ( v84 != 92 )
@@ -1268,30 +1268,30 @@ LABEL_153:
         {
           *((_BYTE *)v89 + 10) = 1;
         }
-        v13 = (__int64)a11;
+        v13 = a11;
       }
-      v101 = *(char **)v13;
+      v101 = *(signed __int64 **)v13;
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(*(_QWORD *)v13 + 296LL), 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v101 + 296);
+        ExfReleasePushLockShared(v101 + 37);
       }
-      KeAbPostRelease((ULONG_PTR)(v101 + 296));
-      if ( *(_BYTE *)(v13 + 22) )
+      KeAbPostRelease((ULONG_PTR)(v101 + 37));
+      if ( *((_BYTE *)v13 + 22) )
       {
         ObDereferenceObjectDeferDeleteWithTag(*(PVOID *)v13, 'ULbO');
-        *(_BYTE *)(v13 + 22) = 0;
+        *((_BYTE *)v13 + 22) = 0;
       }
       *(_QWORD *)v13 = v27;
-      *(_BYTE *)(v13 + 21) = v86;
+      *((_BYTE *)v13 + 21) = v86;
     }
     else if ( v86 )
     {
-      ObpLockDirectoryExclusive(v13, v27);
+      ObpLockDirectoryExclusive((__int64)v13, v27);
     }
     else
     {
       *(_QWORD *)v13 = v27;
-      *(_BYTE *)(v13 + 21) = 0;
+      *((_BYTE *)v13 + 21) = 0;
       v117 = KeGetCurrentThread();
       --v117->KernelApcDisable;
       v118 = KeAbPreAcquire(v27 + 296, 0LL);
@@ -1349,7 +1349,7 @@ LABEL_153:
         v104 = v105 + (v104 >> 1) + 3 * v104;
       }
       while ( v103 >= 4 );
-      v13 = (__int64)a11;
+      v13 = a11;
       v106 = v104 + HIDWORD(v104);
     }
     while ( v103 )
@@ -1369,13 +1369,13 @@ LABEL_153:
       v106 = v107 + v108;
     }
     v109 = v187;
-    v110 = (_DWORD *)(v13 + 16);
-    *(_DWORD *)(v13 + 16) = v106;
+    v110 = v13 + 1;
+    *((_DWORD *)v13 + 4) = v106;
     LODWORD(v186) = v109 & 0x40;
-    v111 = (unsigned __int8 *)(v13 + 20);
+    v111 = (unsigned __int8 *)v13 + 20;
     v112 = v106 % 0x25;
     v113 = (__int64 **)(*(_QWORD *)v13 + 8 * v112);
-    *(_BYTE *)(v13 + 20) = v112;
+    *((_BYTE *)v13 + 20) = v112;
     v114 = *v113;
     if ( !*v113 )
     {
@@ -1412,8 +1412,8 @@ LABEL_245:
       v114 = (__int64 *)*v114;
       if ( !v114 )
       {
-        v111 = (unsigned __int8 *)(v13 + 20);
-        v110 = (_DWORD *)(v13 + 16);
+        v111 = (unsigned __int8 *)v13 + 20;
+        v110 = v13 + 1;
         goto LABEL_247;
       }
     }
@@ -1477,11 +1477,11 @@ LABEL_245:
       }
     }
 LABEL_260:
-    v110 = (_DWORD *)(v13 + 16);
+    v110 = v13 + 1;
     v186 = (PVOID)v114[1];
     v115 = (char *)v186;
-    v116 = (unsigned __int8 *)(v13 + 20);
-    *(_QWORD *)(v13 + 8) = v113;
+    v116 = (unsigned __int8 *)v13 + 20;
+    *((_QWORD *)v13 + 1) = v113;
     if ( v115 )
     {
       goto LABEL_261;
@@ -1562,7 +1562,7 @@ LABEL_338:
         {
           goto LABEL_261;
         }
-        v143 = *(_BYTE *)(v13 + 22);
+        v143 = *((_BYTE *)v13 + 22);
         v144 = KeAbPreAcquire((__int64)(v139 + 296), 0LL);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)v139 + 37, 17LL, 0LL)
           && !ExfTryAcquirePushLockSharedEx((signed __int64 *)v139 + 37, 0) )
@@ -1572,12 +1572,12 @@ LABEL_338:
             KeAbPostReleaseEx((ULONG_PTR)(v139 + 296), (ULONG_PTR)v144);
           }
           ObfReferenceObjectWithTag(v139, 'ULbO');
-          v180 = *(char **)v13;
+          v180 = *(signed __int64 **)v13;
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)(*(_QWORD *)v13 + 296LL), 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v180 + 296);
+            ExfReleasePushLockShared(v180 + 37);
           }
-          KeAbPostRelease((ULONG_PTR)(v180 + 296));
+          KeAbPostRelease((ULONG_PTR)(v180 + 37));
           v181 = KeAbPreAcquire((__int64)(v139 + 296), 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)v139 + 37, 17LL, 0LL) )
           {
@@ -1595,15 +1595,15 @@ LABEL_338:
           {
             *((_BYTE *)v144 + 10) = 1;
           }
-          v145 = *(char **)v13;
+          v145 = *(signed __int64 **)v13;
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)(*(_QWORD *)v13 + 296LL), 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v145 + 296);
+            ExfReleasePushLockShared(v145 + 37);
           }
-          KeAbPostRelease((ULONG_PTR)(v145 + 296));
+          KeAbPostRelease((ULONG_PTR)(v145 + 37));
           v146 = 0;
         }
-        *(_BYTE *)(v13 + 22) = v146;
+        *((_BYTE *)v13 + 22) = v146;
         if ( v143 )
         {
           ObDereferenceObjectDeferDeleteWithTag(*(PVOID *)v13, 'ULbO');
@@ -1721,7 +1721,7 @@ LABEL_349:
 LABEL_415:
       v186 = (PVOID)v150[1];
       v115 = (char *)v186;
-      *(_QWORD *)(v13 + 8) = v149;
+      *((_QWORD *)v13 + 1) = v149;
       if ( !v115 )
       {
         v139 = v199;
@@ -1756,7 +1756,7 @@ LABEL_295:
           goto LABEL_296;
         }
       }
-      v29 = (_WORD *)v185[1];
+      v29 = (wchar_t *)v185[1];
       epi16 = WORD1(v185[0]);
       v28 = *(__m128i *)v185;
       continue;
@@ -1811,7 +1811,7 @@ LABEL_406:
     v183 = STATUS_INSUFFICIENT_RESOURCES;
     goto LABEL_201;
   }
-  if ( !ObpInsertDirectoryEntry(v161, v137, v13) )
+  if ( !ObpInsertDirectoryEntry(v161, v137, (__int64)v13) )
   {
     ExFreePoolWithTag(Pool2, 0);
     goto LABEL_406;

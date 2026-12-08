@@ -15,7 +15,7 @@ void __fastcall CEncryptionContextMenu::~CEncryptionContextMenu(CEncryptionConte
   *(_QWORD *)this = &CEncryptionContextMenu::`vftable'{for `IContextMenu3'};
   *((_QWORD *)this + 1) = &CEncryptionContextMenu::`vftable'{for `IShellExtInit'};
   *((_QWORD *)this + 2) = &CEncryptionContextMenu::`vftable'{for `CObjectWithSite'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
   v2 = (CFilePropSheetPage *)*((_QWORD *)this + 10);
   *((_QWORD *)this + 10) = 0LL;
   if ( v2 )

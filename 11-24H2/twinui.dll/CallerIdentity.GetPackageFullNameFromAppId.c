@@ -52,7 +52,7 @@ int __fastcall CallerIdentity::GetPackageFullNameFromAppId(
     {
       if ( count == 1 )
       {
-        return _AllocString<CTCoAllocPolicy>(v6, v5, buffer, a2);
+        return _AllocString<CTCoAllocPolicy>(v6, v5, buffer, (HSTRING_HEADER *)a2);
       }
       else
       {

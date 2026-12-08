@@ -68,7 +68,7 @@ LABEL_24:
     *a5 = DataBufferIfSafe;
     goto LABEL_25;
   }
-  DataBufferIfSafe = NetioGetDataBufferIfSafe((__int64)NetBuffer, DataOffsetDelta, *(unsigned __int16 *)(a3 + 42));
+  DataBufferIfSafe = NetioGetDataBufferIfSafe(NetBuffer, DataOffsetDelta, *(unsigned __int16 *)(a3 + 42));
   if ( DataBufferIfSafe )
   {
     v10 = (*(__int64 (__fastcall **)(__int64, char *, PNET_BUFFER, _QWORD, char))(a3 + 248))(

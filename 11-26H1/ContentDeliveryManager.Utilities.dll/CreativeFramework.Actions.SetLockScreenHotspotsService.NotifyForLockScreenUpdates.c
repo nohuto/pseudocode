@@ -38,7 +38,7 @@ __int64 __fastcall CreativeFramework::Actions::SetLockScreenHotspotsService::Not
   v4 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)*v2 + 104LL);
   v15 = 0LL;
   v5 = v4(v3, &v15);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v16);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v16);
   if ( v5 >= 0 )
   {
     v8 = v15;
@@ -67,6 +67,6 @@ __int64 __fastcall CreativeFramework::Actions::SetLockScreenHotspotsService::Not
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\setlockscreenhotspots.cpp",
     (const char *)v6);
 LABEL_7:
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v15);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v15);
   return (unsigned int)v5;
 }

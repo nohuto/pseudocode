@@ -31,7 +31,7 @@ void __fastcall EtwpAdjustSiloTraceBuffers(__int64 a1)
   for ( i = 0; v1 < *(_DWORD *)(a1 + 16); ++v1 )
   {
     v3 = 0LL;
-    v4 = EtwpAcquireLoggerContextByLoggerId(a1, v1, 0);
+    v4 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)a1, v1, 0);
     v5 = (__int64)v4;
     if ( v4 )
     {

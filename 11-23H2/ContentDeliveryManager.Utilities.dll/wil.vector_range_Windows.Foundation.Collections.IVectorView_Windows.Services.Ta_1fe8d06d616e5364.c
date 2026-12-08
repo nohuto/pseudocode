@@ -21,7 +21,7 @@ __int64 *__fastcall wil::vector_range<Windows::Foundation::Collections::IVectorV
   v1 = *a1;
   v2 = a1 + 2;
   v4 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)*a1 + 48LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 2));
   v5 = v4(v1, *((unsigned int *)a1 + 2), v2);
   if ( v5 < 0 )
   {

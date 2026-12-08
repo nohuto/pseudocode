@@ -57,7 +57,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
   PVOID v26; // rax
   UNICODE_STRING *v27; // r13
   PVOID v28; // r8
-  unsigned __int16 *p_Length; // r14
+  UNICODE_STRING *v29; // r14
   UNICODE_STRING *v30; // r8
   int v31; // eax
   int v32; // eax
@@ -104,7 +104,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
   memset_0(Object, 0, 0x1A8uLL);
   *((_QWORD *)v12 + 6) = v12 + 336;
   *((_QWORD *)v12 + 42) = v12;
-  memset64(v12 + 112, (unsigned __int64)&IopInvalidDeviceRequest, 0x1CuLL);
+  memset64(v12 + 112, (unsigned __int64)IopInvalidDeviceRequest, 0x1CuLL);
   *(_DWORD *)v12 = 22020100;
   *((_QWORD *)v12 + 11) = a3;
   inserted = ObInsertObject(v12, 0LL, 1u, 0, 0LL, &Handle);
@@ -160,7 +160,7 @@ LABEL_15:
   {
     *(_QWORD *)(v19 + 32) = 0LL;
     *(_DWORD *)(v19 + 24) = 0;
-    p_Length = &v47->Length;
+    v29 = v47;
     goto LABEL_33;
   }
   Buffer = v47->Buffer;
@@ -196,7 +196,7 @@ LABEL_27:
     *(_WORD *)(v19 + 26) = v22 + 2;
     v27->Length = v22;
     memmove(v26, j, (size_t)v28);
-    p_Length = &v47->Length;
+    v29 = v47;
     v30 = v47;
     *((_WORD *)v42 + ((unsigned __int64)v27->Length >> 1)) = 0;
     inserted = IopOpenRegistryKeyEx(&v39, 0LL, v30, 0xF003Fu);
@@ -225,7 +225,7 @@ LABEL_33:
         {
           if ( !a4 || !v38 || (inserted = MmReapplyBootPatchImports(*(_QWORD *)(a4 + 48)), inserted >= 0) )
           {
-            v32 = guard_dispatch_icall_no_overrides((__int64)v12, p_Length);
+            v32 = guard_dispatch_icall_no_overrides((__int64)v12, v29);
             inserted = v32;
             if ( v32 < 0 )
             {

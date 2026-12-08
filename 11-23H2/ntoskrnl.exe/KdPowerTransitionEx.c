@@ -89,7 +89,7 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
       }
       else
       {
-        PpmCancelExitLatencyTrace((__int64)KeGetCurrentPrcb());
+        PpmCancelExitLatencyTrace(KeGetCurrentPrcb());
         v12 = ObGetCurrentIrql();
         if ( v12 >= 2u )
         {
@@ -119,7 +119,7 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
               v17[5] &= v18;
               if ( v19 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }

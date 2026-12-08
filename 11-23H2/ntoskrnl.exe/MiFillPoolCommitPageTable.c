@@ -28,7 +28,7 @@ char __fastcall MiFillPoolCommitPageTable(__int64 a1)
   __int16 v8; // ax
   __int64 v9; // rbx
   unsigned __int8 CurrentIrql; // dl
-  __int64 v11; // rcx
+  _KPROCESS *v11; // rcx
   _DWORD *SchedulerAssist; // r10
   __int64 v13; // r8
   struct _LIST_ENTRY *Flink; // r8
@@ -190,7 +190,7 @@ LABEL_18:
               }
               SchedulerAssist[5] |= v13;
             }
-            v11 = *(_QWORD *)(a1 + 48);
+            v11 = *(_KPROCESS **)(a1 + 48);
             *(_BYTE *)(a1 + 76) = CurrentIrql;
             LOBYTE(CurrentThread) = MiLockWorkingSetShared(v11);
           }

@@ -84,7 +84,7 @@ LABEL_3:
     NewTranslationBuffer = HalpDmaAllocateNewTranslationBuffer(v6, a3 - v13);
     if ( !NewTranslationBuffer )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -162,7 +162,7 @@ LABEL_7:
     *(_QWORD *)(v6 + v7) = v8;
     *v10 = v15;
     *(_QWORD *)(v17 + 8) = 0LL;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

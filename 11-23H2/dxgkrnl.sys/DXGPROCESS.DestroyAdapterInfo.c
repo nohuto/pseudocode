@@ -20,17 +20,17 @@
 
 void __fastcall DXGPROCESS::DestroyAdapterInfo(DXGPROCESS *this, struct ADAPTER_RENDER **a2)
 {
-  ADAPTER_RENDER *v4; // rdi
+  struct ADAPTER_RENDER *v4; // rdi
   __int64 v5; // r13
   __int64 v6; // rdx
   __int64 v7; // r8
   __int64 v8; // rdx
   struct ADAPTER_RENDER *v9; // r14
-  char *v10; // rdi
-  __int64 v11; // rcx
-  char **v12; // rax
-  struct DXGPROCESS_RENDER_ADAPTER_INFO *v13; // rdi
-  struct DXGPROCESS_RENDER_ADAPTER_INFO *v14; // r15
+  struct ADAPTER_RENDER **v10; // rdi
+  struct ADAPTER_RENDER *v11; // rcx
+  struct ADAPTER_RENDER *v12; // rax
+  struct ADAPTER_RENDER *v13; // rdi
+  struct ADAPTER_RENDER *v14; // r15
   void *v15; // r12
   __int64 v16; // r8
   __int64 v17; // r9
@@ -106,7 +106,7 @@ void __fastcall DXGPROCESS::DestroyAdapterInfo(DXGPROCESS *this, struct ADAPTER_
     ADAPTER_RENDER::ReleaseStablePowerReferenceWithoutLock(v4);
   }
   v9 = a2[10];
-  v10 = (char *)(a2 + 11);
+  v10 = a2 + 11;
   if ( *((struct _KTHREAD **)v9 + 10) != KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 4446LL);
@@ -121,20 +121,20 @@ void __fastcall DXGPROCESS::DestroyAdapterInfo(DXGPROCESS *this, struct ADAPTER_
       0LL,
       0LL);
   }
-  v11 = *(_QWORD *)v10;
-  if ( *(char **)(*(_QWORD *)v10 + 8LL) != v10 || (v12 = (char **)a2[12], *v12 != v10) )
+  v11 = *v10;
+  if ( *((struct ADAPTER_RENDER ***)*v10 + 1) != v10 || (v12 = a2[12], *(struct ADAPTER_RENDER ***)v12 != v10) )
   {
     __fastfail(3u);
   }
-  *v12 = (char *)v11;
-  *(_QWORD *)(v11 + 8) = v12;
+  *(_QWORD *)v12 = v11;
+  *((_QWORD *)v11 + 1) = v12;
   --*((_DWORD *)v9 + 78);
   *(_QWORD *)(*((_QWORD *)this + 6) + 8LL * *(unsigned int *)(v5 + 240)) = 0LL;
   v13 = a2[17];
-  while ( v13 != (struct DXGPROCESS_RENDER_ADAPTER_INFO *)(a2 + 17) )
+  while ( v13 != (struct ADAPTER_RENDER *)(a2 + 17) )
   {
     v14 = v13;
-    v13 = *(struct DXGPROCESS_RENDER_ADAPTER_INFO **)v13;
+    v13 = *(struct ADAPTER_RENDER **)v13;
     if ( *((_QWORD *)v14 + 3) )
     {
       v15 = &unk_1C0094480;

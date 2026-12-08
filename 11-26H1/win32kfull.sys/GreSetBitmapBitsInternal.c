@@ -24,7 +24,7 @@ __int64 __fastcall GreSetBitmapBitsInternal(Gre::Base *a1, __int64 a2, LONG *a3)
   __int64 v11; // r8
   __int64 v12; // rax
   __int64 v13; // rsi
-  LONG v14; // r15d
+  int v14; // r15d
   void *v15; // rax
   __int64 v16; // rbx
   int v17; // eax

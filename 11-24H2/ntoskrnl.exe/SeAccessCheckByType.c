@@ -97,7 +97,7 @@ __int64 __fastcall SeAccessCheckByType(
   char v39; // r12
   unsigned int *v40; // r15
   unsigned int v41; // ecx
-  int *v42; // rdx
+  _DWORD *v42; // rdx
   PVOID v43; // r14
   int v44; // ecx
   int v45; // eax
@@ -110,7 +110,7 @@ __int64 __fastcall SeAccessCheckByType(
   __int64 v52; // rax
   unsigned int *v53; // r15
   unsigned int v54; // ecx
-  int *v55; // rdx
+  _DWORD *v55; // rdx
   __int16 v56; // cx
   __int64 v57; // rax
   ACL *v58; // rax
@@ -170,9 +170,9 @@ __int64 __fastcall SeAccessCheckByType(
   __int64 v112; // r8
   unsigned int *v113; // r15
   unsigned int v114; // ecx
-  int *v115; // rdx
+  _DWORD *v115; // rdx
   unsigned int v116; // ebx
-  int *v117; // rcx
+  _DWORD *v117; // rcx
   unsigned int *v118; // r8
   int *v119; // r9
   unsigned int i; // eax
@@ -194,7 +194,7 @@ __int64 __fastcall SeAccessCheckByType(
   char v136; // [rsp+DCh] [rbp-22Ch]
   unsigned int v137; // [rsp+E0h] [rbp-228h] BYREF
   __int64 v138; // [rsp+E8h] [rbp-220h] BYREF
-  int *v139; // [rsp+F0h] [rbp-218h]
+  _DWORD *v139; // [rsp+F0h] [rbp-218h]
   BOOL v140; // [rsp+F8h] [rbp-210h]
   unsigned int *v141; // [rsp+100h] [rbp-208h]
   unsigned int v142; // [rsp+108h] [rbp-200h]
@@ -222,7 +222,7 @@ __int64 __fastcall SeAccessCheckByType(
   PVOID v164; // [rsp+1A8h] [rbp-160h] BYREF
   int v165; // [rsp+1B0h] [rbp-158h] BYREF
   int v166; // [rsp+1B4h] [rbp-154h] BYREF
-  int *v167; // [rsp+1B8h] [rbp-150h]
+  _DWORD *v167; // [rsp+1B8h] [rbp-150h]
   int v168; // [rsp+1C0h] [rbp-148h] BYREF
   __int64 v169; // [rsp+1C8h] [rbp-140h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+1D0h] [rbp-138h] BYREF
@@ -714,7 +714,7 @@ LABEL_127:
     v154 = v58;
     if ( v58 )
     {
-      ScopedPolicySid = (void *)SepGetScopedPolicySid((__int64)v58);
+      ScopedPolicySid = (void *)SepGetScopedPolicySid(v58);
       if ( ScopedPolicySid )
       {
         Cap = SepRmReferenceFindCap(ScopedPolicySid, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v156);

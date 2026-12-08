@@ -10,40 +10,40 @@
  *     WPP_SF_d
  */
 
-char __fastcall IPSecIsOffloadStateValid(__int64 a1)
+char __fastcall IPSecIsOffloadStateValid(__int64 a1, __int64 a2)
 {
-  int v2; // edx
-  __int64 v3; // rcx
-  _QWORD *v4; // r9
-  __int64 v6; // rcx
-  int v7; // esi
-  unsigned int v8; // ebx
+  int v3; // edx
+  __int64 v4; // rcx
+  _QWORD *v5; // r9
+  __int64 v7; // rcx
+  int v8; // esi
+  unsigned int v9; // ebx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
-  __int64 *v10; // [rsp+60h] [rbp+18h] BYREF
+  __int64 *v11; // [rsp+60h] [rbp+18h] BYREF
 
   if ( IPSecIsRunningOnXboxOne()
-    && *(_DWORD *)(v3 + 120) == 6
-    && (IN6_IS_ADDR_TEREDO((const IN6_ADDR *)(v3 + 1068)) || IN6_IS_ADDR_TEREDO((const IN6_ADDR *)(a1 + 1084))) )
+    && *(_DWORD *)(v4 + 120) == 6
+    && (IN6_IS_ADDR_TEREDO((const IN6_ADDR *)(v4 + 1068)) || IN6_IS_ADDR_TEREDO((const IN6_ADDR *)(a1 + 1084))) )
   {
     return 1;
   }
-  if ( *(_QWORD *)(a1 + 872) == *v4 )
+  if ( *(_QWORD *)(a1 + 872) == *v5 )
   {
     if ( *(_DWORD *)(a1 + 864) == gIPSecIfdbEpoch )
     {
       return 1;
     }
-    v10 = 0LL;
+    v11 = 0LL;
     memset(&LockHandle, 0, sizeof(LockHandle));
-    if ( !IPSecFindAndRefUpInterface(v4, v2, &v10) )
+    if ( !IPSecFindAndRefUpInterface(v5, v3, &v11) )
     {
-      v7 = gIPSecIfdbEpoch;
-      v8 = *((_DWORD *)v10 + 31);
-      IPSecDeRefItomIf(v6, (PVOID *)&v10);
-      if ( *(_DWORD *)(a1 + 864) >= v8 )
+      v8 = gIPSecIfdbEpoch;
+      v9 = *((_DWORD *)v11 + 31);
+      IPSecDeRefItomIf(v7, (PVOID *)&v11);
+      if ( *(_DWORD *)(a1 + 864) >= v9 )
       {
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 496), &LockHandle);
-        *(_DWORD *)(a1 + 864) = v7;
+        *(_DWORD *)(a1 + 864) = v8;
         KeReleaseInStackQueuedSpinLock(&LockHandle);
         return 1;
       }

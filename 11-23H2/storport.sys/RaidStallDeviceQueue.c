@@ -18,7 +18,7 @@ void __fastcall RaidStallDeviceQueue(__int64 a1, int a2, unsigned int a3, __int6
   int v9; // eax
   __int64 v10; // rax
   int v11; // edi
-  unsigned int v12; // r9d
+  int v12; // r9d
   __int64 v13; // [rsp+20h] [rbp-58h]
   __int64 retaddr; // [rsp+78h] [rbp+0h]
   unsigned __int8 v15; // [rsp+88h] [rbp+10h]

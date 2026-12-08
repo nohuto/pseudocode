@@ -96,7 +96,7 @@ _QWORD *__fastcall Windows::Internal::UI::WindowsTip::CreateSoftLandingExtension
     throw (winrt::hresult_error *)pExceptionObject;
   }
   pExceptionObject[0] = *(_OWORD *)winrt::hstring::operator std::basic_string_view<unsigned short>(&v14, v10);
-  winrt::guid::parse<std::basic_string_view<unsigned short>>((__int64)&v18, (unsigned __int16 **)pExceptionObject);
+  winrt::guid::parse<std::basic_string_view<unsigned short>>(&v18, (unsigned __int16 **)pExceptionObject);
   winrt::create_instance<winrt::WindowsUdk::UI::Shell::ISoftLandingExtension>(a1, &v18, v4);
   std::_Optional_destruct_base<winrt::hstring,0>::~_Optional_destruct_base<winrt::hstring,0>((__int64)&v14);
   winrt::Windows::Foundation::IAsyncAction::~IAsyncAction((winrt::Windows::Foundation::IAsyncAction *)&v11);

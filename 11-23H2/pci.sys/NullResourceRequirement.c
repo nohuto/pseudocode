@@ -11,12 +11,12 @@
  *     <none>
  */
 
-__int64 __fastcall NullResourceRequirement(_WORD *a1)
+__int64 __fastcall NullResourceRequirement(_IO_RESOURCE_DESCRIPTOR *a1)
 {
   __int64 result; // rax
 
   result = 0LL;
-  *a1 = 0;
-  a1[2] = 0;
+  *(_WORD *)&a1->Option = 0;
+  a1->Flags = 0;
   return result;
 }

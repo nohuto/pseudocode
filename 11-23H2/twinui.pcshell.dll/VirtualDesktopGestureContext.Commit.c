@@ -290,7 +290,11 @@ LABEL_47:
 LABEL_53:
   v51 = *((_QWORD *)this + 1);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v51);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v49, &v51, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v49,
+    &v51,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v51);
   v39 = (VirtualDesktopGestureWindow **)*((_QWORD *)this + 9);
   v40 = &v39[*((_QWORD *)this + 10)];

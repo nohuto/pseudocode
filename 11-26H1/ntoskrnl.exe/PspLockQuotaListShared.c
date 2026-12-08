@@ -9,7 +9,7 @@
  */
 
 signed __int64 __fastcall PspLockQuotaListShared(
-        __int64 a1,
+        struct _KTHREAD *a1,
         volatile signed __int64 *a2,
         __int64 a3,
         struct _KLOCK_ENTRIES *a4)
@@ -17,7 +17,7 @@ signed __int64 __fastcall PspLockQuotaListShared(
   AutoBoost *v5; // rbx
   signed __int64 result; // rax
 
-  --*(_WORD *)(a1 + 484);
+  --a1->KernelApcDisable;
   v5 = (AutoBoost *)KeAbPreAcquire((__int64)a2, 0LL, 0LL, a4);
   result = _InterlockedCompareExchange64(a2, 17LL, 0LL);
   if ( result )

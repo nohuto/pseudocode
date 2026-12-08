@@ -31,7 +31,7 @@ _QWORD *__fastcall xxxEndMenuLoop(__int64 a1, __int64 a2)
   __int64 v12; // rdx
   __int64 v14[2]; // [rsp+20h] [rbp-30h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-20h] BYREF
-  ULONG_PTR v16[2]; // [rsp+40h] [rbp-10h] BYREF
+  RECT v16; // [rsp+40h] [rbp-10h] BYREF
 
   SmartObjStackRefBase<tagPOPUPMENU>::Init(v14, a2);
   v3 = *(_QWORD *)v14[0];
@@ -80,9 +80,9 @@ _QWORD *__fastcall xxxEndMenuLoop(__int64 a1, __int64 a2)
       }
       if ( ((*(unsigned __int8 *)(*((_QWORD *)v7 + 5) + 16LL) >> 6) & 1) != v6 )
       {
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v16, (__int64)v7);
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v16, (__int64)v7);
         xxxDWP_DoNCActivate(v7, v11, 1LL);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v16, v12);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v16, v12);
       }
     }
   }

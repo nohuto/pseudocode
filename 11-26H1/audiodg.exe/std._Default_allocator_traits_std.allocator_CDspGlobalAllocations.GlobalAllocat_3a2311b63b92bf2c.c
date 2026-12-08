@@ -12,17 +12,22 @@ __int64 __fastcall std::_Default_allocator_traits<std::allocator<CDspGlobalAlloc
         __int64 a1,
         __int64 a2,
         _DWORD *a3,
-        __int64 (__fastcall ****a4)(_QWORD, GUID *, __int64 *))
+        __int64 (__fastcall ****a4)(_QWORD, GUID *, __int64 *),
+        __int64 a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8,
+        __int64 a9)
 {
-  __int64 *v5; // rax
-  __int64 v6; // rcx
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  __int64 *v10; // rax
+  __int64 v11; // rcx
+  __int64 v13; // [rsp+30h] [rbp+8h] BYREF
 
-  v8 = a1;
+  v13 = a1;
   *(_DWORD *)a2 = *a3;
-  v5 = wil::com_weak_query_failfast<wil::com_ptr_t<IDeviceGraphBuffer,wil::err_returncode_policy> &>(&v8, a4);
-  v6 = *v5;
-  *v5 = 0LL;
-  *(_QWORD *)(a2 + 8) = v6;
-  return wil::com_ptr_t<IDspAudioEngine,wil::err_returncode_policy>::~com_ptr_t<IDspAudioEngine,wil::err_returncode_policy>(&v8);
+  v10 = wil::com_weak_query_failfast<wil::com_ptr_t<IDeviceGraphBuffer,wil::err_returncode_policy> &>(&v13, a4);
+  v11 = *v10;
+  *v10 = 0LL;
+  *(_QWORD *)(a2 + 8) = v11;
+  return wil::com_ptr_t<IDspAudioEngine,wil::err_returncode_policy>::~com_ptr_t<IDspAudioEngine,wil::err_returncode_policy>(&v13);
 }

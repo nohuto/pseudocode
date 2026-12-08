@@ -15,9 +15,9 @@ void __fastcall ndisIfRemoveIfBlockMiniportAssociation(
         enum _NET_IF_ADMIN_STATUS a3)
 {
   _NDIS_IF_BLOCK *IfBlock; // rax
-  _NDIS_IF_BLOCK *v7; // rcx
+  struct _NDIS_IF_BLOCK *v7; // rcx
   _NDIS_IF_BLOCK *v8; // rax
-  _NDIS_IF_BLOCK *v9; // rcx
+  struct _NDIS_IF_BLOCK *v9; // rcx
   int v10; // [rsp+40h] [rbp-20h] BYREF
   int v11; // [rsp+44h] [rbp-1Ch]
   void *p_ifOperStatus; // [rsp+48h] [rbp-18h]
@@ -47,7 +47,7 @@ void __fastcall ndisIfRemoveIfBlockMiniportAssociation(
     v13 = 8;
     v14 = 536;
     p_ifOperStatus = &v7->ifOperStatus;
-    ndisNsiNotifyClientInterfaceChange((__int64)v7, 0, (__int64)&v10, 1);
+    ndisNsiNotifyClientInterfaceChange(v7, 0, (__int64)&v10, 1);
   }
   v8 = a2->IfBlock;
   if ( v8->MediaConnectState )
@@ -59,7 +59,7 @@ void __fastcall ndisIfRemoveIfBlockMiniportAssociation(
     v13 = 4;
     v14 = 644;
     p_ifOperStatus = &v9->MediaConnectState;
-    ndisNsiNotifyClientInterfaceChange((__int64)v9, 0, (__int64)&v10, 1);
+    ndisNsiNotifyClientInterfaceChange(v9, 0, (__int64)&v10, 1);
   }
   ndisIfDetachMiniportBlock(a2);
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )

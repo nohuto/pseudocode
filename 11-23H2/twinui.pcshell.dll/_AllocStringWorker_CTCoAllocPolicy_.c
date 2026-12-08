@@ -21,21 +21,21 @@ __int64 __fastcall _AllocStringWorker<CTCoAllocPolicy>(
         void *a1,
         __int64 a2,
         const unsigned __int16 *a3,
-        unsigned __int64 a4,
+        struct _TOKEN_SECURITY_ATTRIBUTE_V1 *a4,
         __int64 a5,
         void **a6)
 {
   unsigned __int64 v6; // rbp
   int v9; // ebx
 
-  v6 = a4 + 1;
+  v6 = (unsigned __int64)&a4->Name.Length + 1;
   *a6 = 0LL;
-  if ( a4 + 1 >= a4 && (*a6 = 0LL, is_mul_ok(v6, 2uLL)) )
+  if ( (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)&a4->Name.Length + 1) >= a4 && (*a6 = 0LL, is_mul_ok(v6, 2uLL)) )
   {
     v9 = CTCoAllocPolicy::Alloc(a1, (v6 * (unsigned __int128)2uLL) >> 64, 2 * v6, a6);
     if ( v9 >= 0 )
     {
-      StringCchCopyNExW((char *)*a6, v6, a3, a4);
+      StringCchCopyNExW((char *)*a6, v6, a3, (unsigned __int64)a4);
     }
   }
   else

@@ -70,7 +70,7 @@ void __fastcall NtfsWriteBadClusterHotFixEvent(__int64 a1, __int64 a2, __int64 a
                       &DestinationString,
                       &StringIn) >= 0 )
           {
-            NtfsRepairGetVolumeId(0LL, v9, 1, (__int64)P, &v15);
+            NtfsRepairGetVolumeId(0LL, v9, 1, (UNICODE_STRING *)P, &v15);
             NtfsBuildPathNameForEventLog(a1, v12, v13, 0, SourceString, &StringIn, (_BYTE *)&v15 + 1);
             if ( (Microsoft_Windows_NtfsEnableBits & 0x80u) != 0 )
             {

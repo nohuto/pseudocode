@@ -58,7 +58,7 @@ _QWORD *__fastcall xxxEndMenu(__int64 a1)
           xxxMNCloseHierarchy(*(_QWORD *)v9[0], a1);
           if ( (v7 & 8) != 0 && *(_QWORD *)(*(_QWORD *)v9[0] + 16LL) )
           {
-            xxxDestroyWindow(*(struct tagWND **)(*(_QWORD *)v9[0] + 16LL));
+            xxxDestroyWindow(*(struct tagTHREADINFO ***)(*(_QWORD *)v9[0] + 16LL));
           }
         }
       }

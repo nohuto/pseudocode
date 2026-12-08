@@ -155,7 +155,7 @@ void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a
           return;
         }
         v28 = *(struct tagRECT *)(v14 + 104);
-        PhysicalToLogicalInPlaceRect(v13, (unsigned int *)&v28);
+        PhysicalToLogicalInPlaceRect(v13, &v28);
         left = v29.left;
         right = v29.right;
         if ( v29.left <= v28.left )

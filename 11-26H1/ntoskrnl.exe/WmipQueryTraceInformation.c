@@ -749,7 +749,7 @@ LABEL_247:
     return 3221225476LL;
   }
   v68 = 0LL;
-  result = EtwQueryTraceHandleByLoggerName((__int64)a5, &v68);
+  result = EtwQueryTraceHandleByLoggerName((UNICODE_STRING *)a5, &v68);
   v10 = result;
   if ( (int)result >= 0 )
   {

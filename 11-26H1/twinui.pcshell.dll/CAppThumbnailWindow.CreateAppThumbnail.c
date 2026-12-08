@@ -29,7 +29,7 @@
 __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *this)
 {
   __int64 v2; // rdi
-  __int64 (__fastcall *v3)(__int64, _QWORD, __int64 (__fastcall ***)(_QWORD, void *, __int64 *), GUID *, _QWORD *); // rbx
+  __int64 (__fastcall *v3)(__int64, _QWORD, IUnknownVtbl *, GUID *, _QWORD *); // rbx
   _QWORD *v4; // r15
   int v5; // eax
   unsigned int v6; // ebx
@@ -50,24 +50,24 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   __int64 v22; // rax
   int v23; // eax
   unsigned int v24; // edi
-  __int64 *v25; // rax
+  struct IUnknown *v25; // rax
   __int64 v26; // r8
   int ThumbnailsForTopTwoAppsAndAddToExcludeList; // eax
   __int64 v28; // rcx
   int v29; // eax
-  __int64 *v30; // rax
+  struct IUnknown *v30; // rax
   int v31; // eax
-  __int64 *v32; // rax
+  struct IUnknown *v32; // rax
   int v33; // eax
-  __int64 *v34; // rax
-  __int64 *PropertySet; // rax
+  struct IUnknown *v34; // rax
+  struct IUnknown *PropertySet; // rax
   int v36; // eax
   int TrayThumbnail; // eax
   int BackgroundThumbnail; // eax
   char *v39; // [rsp+40h] [rbp-168h] BYREF
   __int128 v40; // [rsp+48h] [rbp-160h] BYREF
   __int64 v41; // [rsp+58h] [rbp-150h]
-  __int64 (__fastcall ***v42)(_QWORD, void *, __int64 *); // [rsp+60h] [rbp-148h] BYREF
+  struct IUnknown v42; // [rsp+60h] [rbp-148h] BYREF
   __int128 v43; // [rsp+68h] [rbp-140h] BYREF
   __int64 v44; // [rsp+78h] [rbp-130h]
   int v45[4]; // [rsp+80h] [rbp-128h] BYREF
@@ -92,12 +92,12 @@ __int64 __fastcall CAppThumbnailWindow::CreateAppThumbnail(CAppThumbnailWindow *
   v59 = *((_DWORD *)this + 36) - *((_DWORD *)this + 34);
   v60 = *((_DWORD *)this + 37) - *((_DWORD *)this + 35);
   v2 = *((_QWORD *)this + 2);
-  v3 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 (__fastcall ***)(_QWORD, void *, __int64 *), GUID *, _QWORD *))(*(_QWORD *)v2 + 112LL);
+  v3 = *(__int64 (__fastcall **)(__int64, _QWORD, IUnknownVtbl *, GUID *, _QWORD *))(*(_QWORD *)v2 + 112LL);
   v4 = (_QWORD *)((char *)this + 40);
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 5);
-  LODWORD(v42) = *((_DWORD *)this + 36) - *((_DWORD *)this + 34);
-  HIDWORD(v42) = *((_DWORD *)this + 37) - *((_DWORD *)this + 35);
-  v5 = v3(v2, 0LL, v42, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, v4);
+  LODWORD(v42.lpVtbl) = *((_DWORD *)this + 36) - *((_DWORD *)this + 34);
+  HIDWORD(v42.lpVtbl) = *((_DWORD *)this + 37) - *((_DWORD *)this + 35);
+  v5 = v3(v2, 0LL, v42.lpVtbl, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, v4);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -225,7 +225,7 @@ LABEL_131:
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 8LL))(v22);
   }
   winrt::impl::as<winrt::Windows::UI::Composition::Compositor,Windows::UI::Composition::ICompositor,0>(&v42, v21);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, (__int64 *)&v42);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, &v42);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v42);
   v39 = 0LL;
   v23 = (*(__int64 (__fastcall **)(_QWORD, char **))(*(_QWORD *)*v10 + 104LL))(*v10, &v39);
@@ -267,9 +267,9 @@ LABEL_97:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v47);
     return v24;
   }
-  v25 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
-          (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v39,
-          &v42);
+  v25 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                             (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v39,
+                             &v42);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 51, v25);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v42);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_3FingerAnimationSwitchApps>::ReportUsage(
@@ -362,7 +362,9 @@ LABEL_97:
       }
       goto LABEL_97;
     }
-    v30 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v48, lParam);
+    v30 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                               &v48,
+                               lParam);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, v30);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     v49 = 0LL;
@@ -414,12 +416,13 @@ LABEL_97:
       }
       goto LABEL_97;
     }
-    v32 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v49, lParam);
+    v32 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                               &v49,
+                               lParam);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 55, v32);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
-    v42 = 0LL;
-    v33 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 56)
-                                                                                                  + 104LL))(
+    v42.lpVtbl = 0LL;
+    v33 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknown *))(**((_QWORD **)this + 56) + 104LL))(
             *((_QWORD *)this + 56),
             &v42);
     v24 = v33;
@@ -430,7 +433,7 @@ LABEL_97:
         653LL,
         (__int64)"pcshell\\twinui\\multitaskingview\\lib\\appthumbnailwindow.cpp",
         (const char *)(unsigned int)v33);
-      if ( v42 )
+      if ( v42.lpVtbl )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v42);
       }
@@ -470,10 +473,12 @@ LABEL_97:
       }
       goto LABEL_97;
     }
-    v34 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v42, lParam);
+    v34 = (struct IUnknown *)winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
+                               &v42,
+                               lParam);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 57, v34);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
-    if ( v42 )
+    if ( v42.lpVtbl )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v42);
     }
@@ -486,9 +491,9 @@ LABEL_97:
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v48);
     }
   }
-  PropertySet = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
-                  (__int64 **)this + 48,
-                  lParam);
+  PropertySet = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
+                                     (__int64 **)this + 48,
+                                     lParam);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 49, PropertySet);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
   if ( v39 )

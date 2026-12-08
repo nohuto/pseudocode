@@ -69,7 +69,7 @@ __int64 __fastcall CEdgeUiManager::TouchSwipeStart(
     LODWORD(v21) = v12;
     v22 = 0LL;
     LODWORD(v23.lpVtbl) = 4;
-    EdgeTelemetry::EdgeUiInvoked<enum EDGEUI_INDEX &,enum RAW_INPUT_TYPE>((int *)&v21, (int *)&v23);
+    EdgeTelemetry::EdgeUiInvoked<enum EDGEUI_INDEX &,enum RAW_INPUT_TYPE>((int *)&v21, &v23);
     if ( EdgeTelemetry::IsEnabled(v13) )
     {
       wil::details::static_lazy<EdgeTelemetry>::get(

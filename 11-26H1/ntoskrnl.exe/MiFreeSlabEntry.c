@@ -40,7 +40,7 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
   signed __int32 v22[8]; // [rsp+0h] [rbp-88h] BYREF
   __int128 v23; // [rsp+30h] [rbp-58h] BYREF
   __int64 v24; // [rsp+40h] [rbp-48h]
-  unsigned int v25; // [rsp+90h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+90h] [rbp+8h] BYREF
   unsigned int v26; // [rsp+98h] [rbp+10h]
 
   v24 = 0LL;
@@ -83,7 +83,7 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
       }
       MiChangePageAttribute(v7, 1u, v21);
 LABEL_4:
-      v25 = 0;
+      v25.Value = 0;
       while ( _interlockedbittestandset64(v10, 0x3FuLL) )
       {
         do

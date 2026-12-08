@@ -61,11 +61,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         return;
       case 4:
         winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-          (__int64 *)(a1 + 209),
-          (_QWORD *)a1 + 5);
+          (RTL_SRWLOCK *)(a1 + 209),
+          (RECT *)(a1 + 40));
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                          (__int64 *)a1 + 5,
-                          (_QWORD *)a1 + 6);
+                          (RTL_SRWLOCK *)a1 + 5,
+                          (RECT *)a1 + 3);
         v6 = (winrt::hstring *)winrt::impl::consume_Windows_Foundation_IStringable<winrt::WindowsUdk::UI::StartScreen::TileId>::ToString(
                                  (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))InstanceAsync,
                                  (_QWORD *)a1 + 7,
@@ -87,8 +87,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         *((_QWORD *)a1 + 10) = a1 + 72;
         v11 = winrt::hstring::hstring((winrt::hstring *)(a1 + 72), L"Add");
         v12 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                (__int64 *)a1 + 5,
-                (_QWORD *)a1 + 11);
+                (RTL_SRWLOCK *)a1 + 5,
+                (RECT *)(a1 + 88));
         winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppLevelTileAsync(v10, v12, v11);
         strong = winrt::implements<CopilotHotkeyManager,winrt::immersive_shell_component,IImmersiveWindowMessageNotification,IApplicationViewChangeListener>::get_strong(
                    v10,

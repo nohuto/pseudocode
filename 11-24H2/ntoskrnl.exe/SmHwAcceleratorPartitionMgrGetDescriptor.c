@@ -40,12 +40,12 @@ PSLIST_ENTRY __fastcall SmHwAcceleratorPartitionMgrGetDescriptor(__int64 a1, cha
   ULONG_PTR v21; // rcx
   __int64 *v22; // rax
   __int64 v23; // rdx
-  __int64 v24; // rsi
+  _KLOCK_ENTRY *v24; // rsi
   int v25; // r14d
   __int64 *v26; // rax
   struct _KTHREAD *v27; // rax
   __int64 *v28; // rsi
-  PSLIST_ENTRY v29; // r14
+  _SLIST_ENTRY *v29; // r14
   __int64 *v30; // rax
   int v31; // [rsp+38h] [rbp-39h] BYREF
   LARGE_INTEGER Timeout; // [rsp+40h] [rbp-31h] BYREF
@@ -130,7 +130,7 @@ LABEL_47:
         *(_QWORD *)BugCheckParameter2 = &Object;
         v22 = KeAbPreAcquire(v21, 0LL);
         v9 = 0;
-        v24 = (__int64)v22;
+        v24 = (_KLOCK_ENTRY *)v22;
         if ( v22 )
         {
           KeAbPreWait((char *)v22, v23);

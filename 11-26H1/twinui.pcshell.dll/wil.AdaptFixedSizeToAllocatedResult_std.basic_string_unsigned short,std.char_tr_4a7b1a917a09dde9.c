@@ -25,7 +25,7 @@ __int64 __fastcall wil::AdaptFixedSizeToAllocatedResult<std::wstring,256>(_OWORD
   unsigned __int64 v9; // rbx
   int v10; // eax
   unsigned int v11; // esi
-  __int128 *v12; // rdx
+  __int64 v12; // rdx
   int v13; // eax
   bool v14; // cc
   unsigned __int64 v15; // [rsp+30h] [rbp-D0h] BYREF
@@ -70,10 +70,10 @@ __int64 __fastcall wil::AdaptFixedSizeToAllocatedResult<std::wstring,256>(_OWORD
       {
         break;
       }
-      v12 = &v19;
+      v12 = (__int64)&v19;
       if ( v20 > 7 )
       {
-        v12 = (__int128 *)v19;
+        v12 = v19;
       }
       v13 = wistd::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>::operator()(a2, v12, v9, &v15);
       if ( v13 < 0 )

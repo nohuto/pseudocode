@@ -36,7 +36,7 @@ LABEL_4:
     v7 = *(void (__fastcall ****)(_QWORD, GUID *, __int64 **))(a1 + 568);
     if ( v7 && v7 != (void (__fastcall ***)(_QWORD, GUID *, __int64 **))a2 )
     {
-      CApplicationViewManager::RaiseApplicationViewChanged(a1 + 136, v7, 9u, a2);
+      CApplicationViewManager::RaiseApplicationViewChanged(a1 + 136, v7, 9u, (struct IUnknown *)a2);
     }
     v8 = *(void (__fastcall ****)(_QWORD, GUID *, __int64 **))(a1 + 568);
     if ( v8 != (void (__fastcall ***)(_QWORD, GUID *, __int64 **))a2 )

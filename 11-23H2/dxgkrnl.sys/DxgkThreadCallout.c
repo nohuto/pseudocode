@@ -15,7 +15,7 @@ __int64 __fastcall DxgkThreadCallout(void **a1, char a2)
   int v5; // eax
   __int64 v6; // rbx
   __int64 result; // rax
-  __int64 v8; // rcx
+  volatile signed __int32 *v8; // rcx
   int v9; // eax
   __int64 v10; // rbx
   volatile signed __int32 *v11; // [rsp+70h] [rbp+18h] BYREF
@@ -23,10 +23,10 @@ __int64 __fastcall DxgkThreadCallout(void **a1, char a2)
   v11 = 0LL;
   if ( a2 != 1 )
   {
-    v8 = (__int64)*a1;
+    v8 = (volatile signed __int32 *)*a1;
     if ( v8 )
     {
-      v9 = _InterlockedDecrement((volatile signed __int32 *)(v8 + 8));
+      v9 = _InterlockedDecrement(v8 + 2);
       if ( v9 )
       {
         if ( v9 < 0 )
@@ -47,7 +47,7 @@ __int64 __fastcall DxgkThreadCallout(void **a1, char a2)
       }
       else
       {
-        (**(void (__fastcall ***)(__int64, __int64))v8)(v8, 1LL);
+        (**(void (__fastcall ***)(void *, __int64))v8)((void *)v8, 1LL);
       }
       --dword_1C01403EC;
       *a1 = 0LL;

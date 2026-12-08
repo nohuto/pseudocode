@@ -36,7 +36,7 @@ __int64 __fastcall CPolygon::CompareAndSplit(
   bool v17; // al
   __int64 v18; // rdx
   __int64 v19; // r9
-  struct D2D_VECTOR_4F v20; // xmm0
+  __m128 v20; // xmm0
   unsigned int v21; // r10d
   __int64 v22; // r8
   int v23; // edx
@@ -226,9 +226,9 @@ __int64 __fastcall CPolygon::CompareAndSplit(
     v111 = *(__int128 *)&_xmm.r;
     LOBYTE(v112) = -86;
   }
-  v20 = (struct D2D_VECTOR_4F)this[8];
+  v20 = this[8];
   v118 = 0LL;
-  v123 = (__m128)v20;
+  v123 = v20;
   D3DXVec4TransformArray(
     (struct D2DVector4 *)&v118,
     v18,

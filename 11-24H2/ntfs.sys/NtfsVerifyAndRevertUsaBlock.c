@@ -17,7 +17,7 @@
 char __fastcall NtfsVerifyAndRevertUsaBlock(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        _IRP *a3,
         char *a4,
         unsigned int a5,
         ULONG a6,
@@ -31,10 +31,10 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   char *v14; // rax
   __int64 v15; // r13
   int v16; // r9d
-  _MDL *v17; // rdx
+  _MDL *MdlAddress; // rdx
   char *v18; // rax
   char *v19; // rbx
-  __int64 v20; // rax
+  PMDL v20; // rax
   ULONG v21; // r15d
   ULONG v23; // r13d
   PVOID *v24; // rdi
@@ -62,7 +62,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   __int64 v46; // [rsp+58h] [rbp-89h]
   char *v47; // [rsp+60h] [rbp-81h]
   __int64 v48; // [rsp+68h] [rbp-79h]
-  __int64 v49; // [rsp+70h] [rbp-71h]
+  _IRP *v49; // [rsp+70h] [rbp-71h]
   __int64 v50; // [rsp+78h] [rbp-69h]
   __int64 v51; // [rsp+80h] [rbp-61h] BYREF
   _MDL MemoryDescriptorList; // [rsp+90h] [rbp-51h] BYREF
@@ -101,20 +101,20 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   {
     MemoryDescriptorList.StartVa = 0LL;
     v16 = v8;
-    v17 = *(_MDL **)(a3 + 8);
+    MdlAddress = a3->MdlAddress;
     *(_DWORD *)&MemoryDescriptorList.Size = 64;
     *(_QWORD *)&MemoryDescriptorList.ByteCount = 0x2000LL;
-    v18 = (char *)NtfsReservedMapBuffer(v13 + 5384, v17, &MemoryDescriptorList, v16, *(_DWORD *)(v13 + 364));
+    v18 = (char *)NtfsReservedMapBuffer(v13 + 5384, MdlAddress, &MemoryDescriptorList, v16, *(_DWORD *)(v13 + 364));
     v9 = 1;
     v19 = v18;
     v41 = 1;
   }
   if ( a3 )
   {
-    v20 = *(_QWORD *)(a3 + 8);
+    v20 = a3->MdlAddress;
     if ( v20 )
     {
-      if ( !_bittest16((const signed __int16 *)(v20 + 10), 0xEu) )
+      if ( !_bittest16(&v20->MdlFlags, 0xEu) )
       {
         if ( *(_WORD *)a2 != 1797 )
         {
@@ -180,7 +180,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
     else
     {
       v24 = (PVOID *)v46;
-      v25 = *(_MDL **)(v49 + 8);
+      v25 = v49->MdlAddress;
       KeAcquireGuardedMutex((PKGUARDED_MUTEX)(v46 + 8));
       IoBuildPartialMdl(v25, &MemoryDescriptorList, (char *)v25->StartVa + a5 + a6 + v25->ByteOffset - v10, v21);
       v26 = (char *)MmMapLockedPagesWithReservedMapping(*v24, 'bftN', &MemoryDescriptorList, MmCached);
@@ -236,12 +236,7 @@ LABEL_76:
         v40 = NtfsLookupRealAllocationInternal(v48, a2, 0, v39, &v51, &v45, 0LL, 0LL);
         if ( !v47 )
         {
-          v26 = (char *)NtfsReservedMapBuffer(
-                          v13 + 5384,
-                          *(_MDL **)(v49 + 8),
-                          &MemoryDescriptorList,
-                          a5 + a6 - v10,
-                          v21);
+          v26 = (char *)NtfsReservedMapBuffer(v13 + 5384, v49->MdlAddress, &MemoryDescriptorList, a5 + a6 - v10, v21);
           v41 = 1;
         }
         if ( v40 || v45 < (__int64)(v21 + (unsigned __int64)*(unsigned int *)(v13 + 480)) >> *(_BYTE *)(v13 + 488) )

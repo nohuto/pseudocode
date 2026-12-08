@@ -21,17 +21,17 @@ __int64 __fastcall MiMakeVaRangeNoAccess(__int64 a1, ULONG_PTR *a2, unsigned __i
 {
   unsigned __int64 v6; // rdx
   struct _LIST_ENTRY **p_Blink; // r14
-  ULONG_PTR v9; // rsi
+  __int64 v9; // rsi
   char v10; // r12
   __int64 v11; // r11
   unsigned __int64 v12; // rbp
-  volatile unsigned __int64 v13; // rbx
+  ULONG_PTR v13; // rbx
   __int64 v15; // rax
   __int64 v16; // r8
   unsigned __int64 v17; // r13
   unsigned int v18; // ecx
   unsigned int v19; // ebx
-  __int64 v20; // rsi
+  ULONG_PTR v20; // rsi
   BOOL v21; // ebp
   unsigned __int64 i; // r15
   unsigned __int64 LeafVa; // rax

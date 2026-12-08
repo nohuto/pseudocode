@@ -11,7 +11,7 @@ __int64 __fastcall IoGetAdapterCryptoEngineExtension(__int64 a1)
   __int64 v1; // r8
   _QWORD *v2; // r9
 
-  if ( !IopIrpHasExtensionType(a1, 7u) )
+  if ( !IopIrpHasExtensionType((PIRP)a1, 7u) )
   {
     return 3221226021LL;
   }

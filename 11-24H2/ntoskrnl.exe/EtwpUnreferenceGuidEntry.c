@@ -40,8 +40,8 @@ __int64 __fastcall EtwpUnreferenceGuidEntry(_QWORD *BugCheckParameter2)
   unsigned __int64 *v7; // rbp
   __int64 *v8; // rax
   __int64 *v9; // r14
-  __int64 v10; // rcx
-  _QWORD *v11; // rax
+  _QWORD *v10; // rcx
+  _QWORD **v11; // rax
 
   v2 = _InterlockedDecrement64(BugCheckParameter2 + 4);
   if ( v2 )
@@ -70,14 +70,14 @@ __int64 __fastcall EtwpUnreferenceGuidEntry(_QWORD *BugCheckParameter2)
     {
       *((_BYTE *)v9 + 10) = 1;
     }
-    v10 = *BugCheckParameter2;
+    v10 = (_QWORD *)*BugCheckParameter2;
     if ( *(_QWORD **)(*BugCheckParameter2 + 8LL) != BugCheckParameter2
-      || (v11 = (_QWORD *)BugCheckParameter2[1], (_QWORD *)*v11 != BugCheckParameter2) )
+      || (v11 = (_QWORD **)BugCheckParameter2[1], *v11 != BugCheckParameter2) )
     {
       __fastfail(3u);
     }
     *v11 = v10;
-    *(_QWORD *)(v10 + 8) = v11;
+    v10[1] = v11;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)v7);

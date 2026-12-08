@@ -51,13 +51,13 @@ int __fastcall PpmCheckInitProcessors(int a1, int a2)
   if ( !a1 )
   {
     PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock);
-    KeQueryActiveProcessorAffinity2((__int64)&v18);
+    KeQueryActiveProcessorAffinity2(&v18);
     if ( !(unsigned __int8)RtlpSubtractAffinityEx(&v18, &PpmCheckRegistered, &v18, v18.Size) )
     {
       goto LABEL_20;
     }
   }
-  RtlOrAffinityEx(&PpmCheckRegistered, &v18, (__int64)&PpmCheckRegistered);
+  RtlOrAffinityEx(&PpmCheckRegistered, &v18, &PpmCheckRegistered);
   Count = v18.Count;
   for ( i = 0; i < v18.Count; ++i )
   {
@@ -70,7 +70,7 @@ int __fastcall PpmCheckInitProcessors(int a1, int a2)
         Prcb = KeGetPrcb(v15);
         PpmAllocatePerfCheck(Prcb + 35392);
       }
-      PopExecuteOnTargetProcessors((__int64)&v18, (__int64)PpmCheckProcessorInit, 0LL, 0LL);
+      PopExecuteOnTargetProcessors(&v18, (__int64)PpmCheckProcessorInit, 0LL, 0LL);
       Count = v18.Count;
       break;
     }

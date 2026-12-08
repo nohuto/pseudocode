@@ -35,7 +35,7 @@ _QWORD *CmFcManagerDrainAllFeatureUsageNotifications()
   CmFcpManagerDrainUsageNotifications((__int64)CmFcSystemManager, 1);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140C14168, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&stru_140C14168);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&stru_140C14168);
   }
   KeAbPostRelease((ULONG_PTR)&stru_140C14168);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

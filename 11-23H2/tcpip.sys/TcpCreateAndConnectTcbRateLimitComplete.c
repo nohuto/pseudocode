@@ -78,7 +78,7 @@ void __fastcall TcpCreateAndConnectTcbRateLimitComplete(PKSPIN_LOCK SpinLock)
   __int64 *v38; // rcx
   __int64 v39; // rax
   __int64 v40; // r10
-  __int64 (__fastcall *v41)(); // rax
+  __int64 (__fastcall *v41)(__int64); // rax
   unsigned int v42; // eax
   __int64 v43; // rdx
   __int16 v44; // ax
@@ -432,7 +432,7 @@ LABEL_18:
   v168[1] = 0LL;
   v40 = *v38;
   v168[2] = *v38;
-  v41 = *(__int64 (__fastcall **)())(v39 + 8);
+  v41 = *(__int64 (__fastcall **)(__int64))(v39 + 8);
   if ( v41 == IpNlpChecksumDatagram )
   {
     if ( v40 )
@@ -454,7 +454,7 @@ LABEL_18:
   }
   else
   {
-    v44 = ((__int64 (__fastcall *)(_QWORD *))v41)(v168);
+    v44 = v41((__int64)v168);
   }
   v45 = *((_DWORD *)SpinLock + 191) << 8;
   *((_WORD *)SpinLock + 87) = v44;

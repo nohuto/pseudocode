@@ -30,31 +30,30 @@ __int64 __fastcall DXG_REGISTRY_KEY_LIST::AppendSubKeys(
   ULONG v12; // r8d
   int inserted; // eax
   const wchar_t *v14; // r9
-  int v16; // [rsp+50h] [rbp-B0h] BYREF
-  ULONG ResultLength; // [rsp+54h] [rbp-ACh] BYREF
-  struct _UNICODE_STRING v18; // [rsp+58h] [rbp-A8h] BYREF
-  struct _UNICODE_STRING v19; // [rsp+68h] [rbp-98h] BYREF
+  ULONG ResultLength[2]; // [rsp+50h] [rbp-B0h] BYREF
+  struct _UNICODE_STRING v17; // [rsp+58h] [rbp-A8h] BYREF
+  struct _UNICODE_STRING v18; // [rsp+68h] [rbp-98h] BYREF
   HANDLE KeyHandle; // [rsp+78h] [rbp-88h]
-  struct _UNICODE_STRING *v21; // [rsp+80h] [rbp-80h]
-  char v22; // [rsp+90h] [rbp-70h] BYREF
+  struct _UNICODE_STRING *v20; // [rsp+80h] [rbp-80h]
+  char v21; // [rsp+90h] [rbp-70h] BYREF
 
   MaxNameLen = a3->MaxNameLen;
   KeyHandle = a2;
   v7 = 0;
-  v21 = a4;
+  v20 = a4;
   Length = 2 * MaxNameLen + 24;
   LODWORD(v9) = 0;
   v10 = (wchar_t *)operator new[](Length, 0x4B677844u, POOL_FLAG_PAGED);
-  *(_QWORD *)&v18.Length = 34078720LL;
-  *(_QWORD *)&v19.Length = 262146LL;
-  v18.Buffer = (wchar_t *)&v22;
-  v16 = *(_DWORD *)L"\\";
-  v19.Buffer = (wchar_t *)&v16;
+  *(_QWORD *)&v17.Length = 34078720LL;
+  *(_QWORD *)&v18.Length = 262146LL;
+  v17.Buffer = (wchar_t *)&v21;
+  wcscpy((wchar_t *)ResultLength, L"\\");
+  v18.Buffer = (wchar_t *)ResultLength;
   while ( v7 < a3->SubKeys )
   {
     memset(v10, 0, Length);
-    ResultLength = 0;
-    v11 = ZwEnumerateKey(KeyHandle, v7, KeyBasicInformation, v10, Length, &ResultLength);
+    ResultLength[1] = 0;
+    v11 = ZwEnumerateKey(KeyHandle, v7, KeyBasicInformation, v10, Length, &ResultLength[1]);
     v9 = v11;
     if ( v11 < 0 )
     {
@@ -63,10 +62,10 @@ __int64 __fastcall DXG_REGISTRY_KEY_LIST::AppendSubKeys(
       WdLogGlobalForLineNumber = 2266;
       goto LABEL_8;
     }
-    RtlUnicodeStringCopy(&v18, v21, v12);
-    RtlUnicodeStringCat(&v18, &v19);
-    RtlUnicodeStringCatString(&v18, v10 + 8);
-    inserted = DXG_REGISTRY_KEY_LIST::InsertTail(this, &v18);
+    RtlUnicodeStringCopy(&v17, v20, v12);
+    RtlUnicodeStringCat(&v17, &v18);
+    RtlUnicodeStringCatString(&v17, v10 + 8);
+    inserted = DXG_REGISTRY_KEY_LIST::InsertTail(this, &v17);
     v9 = inserted;
     if ( inserted < 0 )
     {

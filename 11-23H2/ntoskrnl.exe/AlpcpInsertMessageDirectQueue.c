@@ -10,10 +10,10 @@
 
 signed __int32 __fastcall AlpcpInsertMessageDirectQueue(__int64 a1, __int64 a2)
 {
-  volatile signed __int64 *v2; // rsi
+  _EX_RUNDOWN_REF *v2; // rsi
   int v5; // eax
 
-  v2 = (volatile signed __int64 *)(a1 + 200);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 200);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 200), 0);
   v5 = *(_DWORD *)(a2 + 40);
   *(_QWORD *)(a2 + 16) = a1;
@@ -23,7 +23,7 @@ signed __int32 __fastcall AlpcpInsertMessageDirectQueue(__int64 a1, __int64 a2)
   **(_QWORD **)(a1 + 216) = a2;
   ++*(_DWORD *)(a1 + 460);
   *(_QWORD *)(a1 + 216) = a2;
-  if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v2);
   }

@@ -20,10 +20,10 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
   a2[1] = 0LL;
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 24),
-    a2 + 2);
+    (RTL_SRWLOCK *)a2 + 2);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 32),
-    a2 + 3);
+    (RTL_SRWLOCK *)a2 + 3);
   _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
   *(_QWORD *)a1 = off_1807CB900;
   result = a1;

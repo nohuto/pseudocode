@@ -14,14 +14,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
         _DWORD *a2,
         _QWORD *a3)
 {
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   __int64 *v6; // r8
   int CanCastTo; // ebx
   __int64 *v8; // r8
   __int64 v9; // rdi
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v5, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<CActivatedEventArgsWithViewIdBase>,Windows::ApplicationModel::Activation::IPrelaunchActivatedEventArgs>::CanCastTo(
@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
     if ( CanCastTo == -2147467262 )
     {
       v9 = a1 + 232;
-      if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046) )
+      if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000038_0000_0000_c000_000000000046) )
       {
         *v8 = v9;
         CanCastTo = 0;

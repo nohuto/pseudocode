@@ -37,13 +37,13 @@ __int64 __fastcall CmpParseKey(
         __int64 *a11)
 {
   char v12; // r12
-  __int64 v13; // r14
+  __int64 *v13; // r14
   __int128 v14; // xmm2
   POBJECT_TYPE *v15; // r10
   char *v16; // rbx
   __int64 v17; // rsi
   __int64 v18; // r13
-  __int64 JobSilo; // rdi
+  _EJOB *JobSilo; // rdi
   unsigned __int16 v20; // cx
   _WORD *v21; // rdx
   __int16 v22; // ax
@@ -124,7 +124,7 @@ __int64 __fastcall CmpParseKey(
   v55 = 0LL;
   v52 = 0LL;
   CmpInitializeThreadInfo((_KAFFINITY_EX *)&v75);
-  v13 = (__int64)a11;
+  v13 = a11;
   v73 = 0LL;
   v56 = 0LL;
   v14 = *(_OWORD *)ReturnedSiloContext;
@@ -153,11 +153,11 @@ __int64 __fastcall CmpParseKey(
   v18 = a10;
   if ( (PVOID)a1 == CmpRegistryRootObject )
   {
-    JobSilo = *(_QWORD *)(a10 + 8);
+    JobSilo = *(_EJOB **)(a10 + 8);
     while ( 1 )
     {
       ReturnedSiloContext = 0LL;
-      PsGetPermanentSiloContext((PESILO)JobSilo, CmpSiloContextSlot, (PVOID *)&ReturnedSiloContext);
+      PsGetPermanentSiloContext(JobSilo, CmpSiloContextSlot, (PVOID *)&ReturnedSiloContext);
       if ( ReturnedSiloContext )
       {
         a1 = ReturnedSiloContext[4];
@@ -168,7 +168,7 @@ __int64 __fastcall CmpParseKey(
       }
       if ( JobSilo )
       {
-        JobSilo = PspGetJobSilo(*(_QWORD *)(JobSilo + 1304));
+        JobSilo = (_EJOB *)PspGetJobSilo(JobSilo->ParentJob);
       }
       else
       {

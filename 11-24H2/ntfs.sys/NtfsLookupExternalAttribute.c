@@ -74,7 +74,7 @@ char __fastcall NtfsLookupExternalAttribute(
         _LIST_ENTRY *a1,
         __int64 a2,
         unsigned int a3,
-        __int64 ConstantNameB,
+        const UNICODE_STRING *ConstantNameB,
         _QWORD *a5,
         BOOLEAN a6,
         void *Buf2,
@@ -111,22 +111,22 @@ char __fastcall NtfsLookupExternalAttribute(
   unsigned int v40; // r10d
   __int64 i; // r8
   unsigned __int16 v42; // r11
-  int v43; // ebx
+  __int64 *v43; // rbx
   char v44; // [rsp+50h] [rbp-68h]
   unsigned int Blink_high; // [rsp+54h] [rbp-64h]
   const WCHAR *v46; // [rsp+58h] [rbp-60h]
   __int64 v47; // [rsp+60h] [rbp-58h] BYREF
   __int64 v48; // [rsp+68h] [rbp-50h] BYREF
   UNICODE_STRING ConstantNameA; // [rsp+70h] [rbp-48h] BYREF
-  PCUNICODE_STRING v52; // [rsp+D8h] [rbp+20h]
+  const UNICODE_STRING *v52; // [rsp+D8h] [rbp+20h]
   __int64 v53; // [rsp+100h] [rbp+48h]
 
-  v52 = (PCUNICODE_STRING)ConstantNameB;
+  v52 = ConstantNameB;
   v10 = 0;
   Flink = a1[6].Flink;
   v13 = a2;
   v44 = 0;
-  v14 = (const UNICODE_STRING *)ConstantNameB;
+  v14 = ConstantNameB;
   v16 = *(_QWORD *)(a9 + 32);
   v17 = (const WCHAR *)Flink[49].Flink;
   v18 = *(_QWORD *)(a9 + 64);
@@ -134,14 +134,20 @@ char __fastcall NtfsLookupExternalAttribute(
   Blink_high = HIDWORD(Flink[48].Blink);
   if ( v16 >= v18 && !*(_BYTE *)(a9 + 24) )
   {
-    NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0x52000357D1LL, ConstantNameB, (_DWORD *)(v13 + 8), v13, 0);
+    NtfsAttachCorruption_BadOrOrphanFRS(
+      (__int64)a1,
+      2,
+      0x52000357D1LL,
+      (__int64)ConstantNameB,
+      (_DWORD *)(v13 + 8),
+      v13,
+      0);
     NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x52000357D1LL);
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x357D1u);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v13 + 8, v13, 219089LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(v13 + 8), (_LIST_ENTRY *)v13, 219089LL);
   }
   v19 = *(void **)(a9 + 16);
   v20 = 0LL;
@@ -172,7 +178,7 @@ LABEL_24:
               (__int64)a1,
               2,
               0xA80003583BLL,
-              ConstantNameB,
+              (__int64)ConstantNameB,
               (_DWORD *)(v13 + 8),
               0LL,
               0);
@@ -181,8 +187,7 @@ LABEL_24:
             {
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x3583Bu);
             }
-            NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v13 + 8, 0, 219195LL);
-            __debugbreak();
+            NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(v13 + 8), 0LL, 219195LL);
           }
           v27 = *(unsigned __int16 *)(v16 + 4);
           if ( !(_WORD)v27 )
@@ -191,7 +196,7 @@ LABEL_24:
               (__int64)a1,
               2,
               0x5300035844LL,
-              ConstantNameB,
+              (__int64)ConstantNameB,
               (_DWORD *)(v13 + 8),
               v13,
               0);
@@ -200,8 +205,7 @@ LABEL_24:
             {
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35844u);
             }
-            NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v13 + 8, v13, 219204LL);
-            JUMPOUT(0x1402D72ACLL);
+            NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(v13 + 8), (_LIST_ENTRY *)v13, 219204LL);
           }
           v20 = v16 + v27;
         }
@@ -217,8 +221,8 @@ LABEL_36:
         Length = 2 * *(unsigned __int8 *)(v16 + 6);
         ConstantNameA.MaximumLength = Length;
         ConstantNameA.Length = Length;
-        ConstantNameB = v16 + *(unsigned __int8 *)(v16 + 7);
-        ConstantNameA.Buffer = (PWCH)ConstantNameB;
+        ConstantNameB = (const UNICODE_STRING *)(v16 + *(unsigned __int8 *)(v16 + 7));
+        ConstantNameA.Buffer = &ConstantNameB->Length;
         if ( !v14 || v10 )
         {
           goto LABEL_14;
@@ -238,14 +242,14 @@ LABEL_36:
           {
             goto LABEL_42;
           }
-          if ( !memcmp((const void *)ConstantNameB, v14->Buffer, Length) )
+          if ( !memcmp(ConstantNameB, v14->Buffer, Length) )
           {
             goto LABEL_14;
           }
         }
         v17 = v46;
         v14 = v52;
-        ConstantNameB = (__int64)ConstantNameA.Buffer;
+        ConstantNameB = (const UNICODE_STRING *)ConstantNameA.Buffer;
 LABEL_42:
         if ( v14->Length < Length )
         {
@@ -259,15 +263,15 @@ LABEL_42:
         v30 = 0LL;
         while ( (unsigned int)v30 < v29 )
         {
-          v31 = *(unsigned __int16 *)(2 * v30 + ConstantNameB);
-          ConstantNameB = v52->Buffer[v30];
+          v31 = *(&ConstantNameB->Length + v30);
+          ConstantNameB = (const UNICODE_STRING *)v52->Buffer[v30];
           if ( (unsigned int)v31 < Blink_high )
           {
             LOWORD(v31) = v17[v31];
           }
           if ( (unsigned int)ConstantNameB < Blink_high )
           {
-            ConstantNameB = v17[ConstantNameB];
+            ConstantNameB = (const UNICODE_STRING *)v17[(_QWORD)ConstantNameB];
           }
           if ( (unsigned __int16)ConstantNameB < 0x40u
             && (*((_BYTE *)FsRtlLegalAnsiCharacterArray + (unsigned __int16)ConstantNameB) & 8) != 0
@@ -281,7 +285,7 @@ LABEL_86:
           {
             goto LABEL_88;
           }
-          ConstantNameB = (__int64)ConstantNameA.Buffer;
+          ConstantNameB = (const UNICODE_STRING *)ConstantNameA.Buffer;
           v30 = (unsigned int)(v30 + 1);
           v17 = v46;
         }
@@ -297,10 +301,10 @@ LABEL_86:
           v40 = v39 >> 1;
           for ( i = 0LL; (unsigned int)i < v40; i = (unsigned int)(i + 1) )
           {
-            v42 = *(_WORD *)(2 * i + ConstantNameB);
-            ConstantNameB = v52->Buffer[i];
+            v42 = *(&ConstantNameB->Length + i);
+            ConstantNameB = (const UNICODE_STRING *)v52->Buffer[i];
             if ( (unsigned int)ConstantNameB < 0x40
-              && (*((_BYTE *)FsRtlLegalAnsiCharacterArray + ConstantNameB) & 8) != 0
+              && (*((_BYTE *)FsRtlLegalAnsiCharacterArray + (_QWORD)ConstantNameB) & 8) != 0
               || (unsigned __int16)ConstantNameB > v42 )
             {
               goto LABEL_86;
@@ -309,7 +313,7 @@ LABEL_86:
             {
               goto LABEL_88;
             }
-            ConstantNameB = (__int64)ConstantNameA.Buffer;
+            ConstantNameB = (const UNICODE_STRING *)ConstantNameA.Buffer;
           }
           v14 = v52;
           if ( v52->Length >= Length )
@@ -372,7 +376,7 @@ LABEL_14:
                 (__int64)a1,
                 2,
                 0xA8000358F0LL,
-                ConstantNameB,
+                (__int64)ConstantNameB,
                 (_DWORD *)(a2 + 8),
                 0LL,
                 0);
@@ -381,8 +385,7 @@ LABEL_14:
               {
                 NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x358F0u);
               }
-              NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, 0, 219376LL);
-              __debugbreak();
+              NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), 0LL, 219376LL);
             }
             if ( *(_DWORD *)v34 == -1 )
             {
@@ -394,7 +397,7 @@ LABEL_14:
                 (__int64)a1,
                 2,
                 0x5400035906LL,
-                ConstantNameB,
+                (__int64)ConstantNameB,
                 (_DWORD *)(a2 + 8),
                 a2,
                 0);
@@ -403,8 +406,7 @@ LABEL_14:
               {
                 NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35906u);
               }
-              NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, a2, 219398LL);
-              __debugbreak();
+              NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 219398LL);
             }
             if ( *(_WORD *)(v16 + 24) == *(_WORD *)(v34 + 14) )
             {
@@ -428,12 +430,12 @@ LABEL_76:
 LABEL_77:
                   if ( !v35 )
                   {
-                    v43 = v36 + 8;
+                    v43 = (__int64 *)(v36 + 8);
                     NtfsAttachCorruption_BadOrOrphanFRS(
                       (__int64)a1,
                       2,
                       0x5600035996LL,
-                      ConstantNameB,
+                      (__int64)ConstantNameB,
                       (_DWORD *)(v36 + 8),
                       v36,
                       0);
@@ -442,8 +444,7 @@ LABEL_77:
                     {
                       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35996u);
                     }
-                    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v43, a2, 219542LL);
-                    __debugbreak();
+                    NtfsRaiseStatusInternal(a1, 0xC0000102, v43, (_LIST_ENTRY *)a2, 219542LL);
                   }
                   v21 = (PVOID *)(a9 + 16);
                   v13 = a2;
@@ -473,7 +474,7 @@ LABEL_77:
                     (__int64)a1,
                     2,
                     0x5500035978LL,
-                    ConstantNameB,
+                    (__int64)ConstantNameB,
                     (_DWORD *)(a2 + 8),
                     a2,
                     0);
@@ -482,8 +483,7 @@ LABEL_77:
                   {
                     NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35978u);
                   }
-                  NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, a2, 219512LL);
-                  __debugbreak();
+                  NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 219512LL);
                 }
                 return 1;
               }

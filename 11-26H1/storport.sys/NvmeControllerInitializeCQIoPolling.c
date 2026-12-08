@@ -81,7 +81,7 @@ __int64 __fastcall NvmeControllerInitializeCQIoPolling(_QWORD *a1, __int64 a2)
           if ( v5 )
           {
             *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 88) + 8 * i) + 16LL) = ExAllocateTimer(
-                                                                              NvmeControllerIoPollingTimerCallback,
+                                                                              (PEXT_CALLBACK)NvmeControllerIoPollingTimerCallback,
                                                                               v15,
                                                                               4u);
             v14 = *(_QWORD *)(a2 + 88);
@@ -105,11 +105,11 @@ __int64 __fastcall NvmeControllerInitializeCQIoPolling(_QWORD *a1, __int64 a2)
           }
           if ( v21 )
           {
-            KeInitializeDpc(v17, NvmeIoPollingDpcRoutine, (PVOID)1);
+            KeInitializeDpc(v17, (PKDEFERRED_ROUTINE)NvmeIoPollingDpcRoutine, (PVOID)1);
           }
           else
           {
-            KeInitializeThreadedDpc(v17, NvmeIoPollingDpcRoutine, (PVOID)1);
+            KeInitializeThreadedDpc(v17, (PKDEFERRED_ROUTINE)NvmeIoPollingDpcRoutine, (PVOID)1);
           }
           KeSetImportanceDpc(*(PRKDPC *)(*(_QWORD *)(*(_QWORD *)(a2 + 88) + 8 * i) + 24LL), v10);
           v18 = KeSetTargetProcessorDpcEx(*(PKDPC *)(*(_QWORD *)(*(_QWORD *)(a2 + 88) + 8 * i) + 24LL), &ProcNumber);

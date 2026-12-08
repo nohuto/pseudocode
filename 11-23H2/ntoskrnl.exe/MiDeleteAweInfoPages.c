@@ -59,7 +59,7 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
   Process = (__int64)CurrentThread->ApcState.Process;
   ProcessPartition = MiGetProcessPartition(Process);
   AweInfoPartition = MiGetAweInfoPartition(a1);
-  MiLockAwePagesExclusive(a1, (__int64)CurrentThread);
+  MiLockAwePagesExclusive(a1, CurrentThread);
   AwePageSize = MiGetAwePageSize(a1);
   v9 = *(_DWORD *)(a1 + 8);
   v10 = (_RTL_BITMAP_EX *)(a1 + 24);
@@ -82,7 +82,7 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
         SizeOfBitMap = v10->SizeOfBitMap;
       }
       v16 = SizeOfBitMap - v12;
-      RtlClearBitsEx((__int64)v10, v12, v16);
+      RtlClearBitsEx(v10, v12, v16);
       v17 = v30;
       v18 = *(_DWORD *)(a1 + 8);
       v27 = v12 + v16 + v15;
@@ -156,7 +156,7 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
       if ( (*(_DWORD *)(a1 + 8) & 8) == 0 )
       {
         _InterlockedExchangeAdd64((volatile signed __int64 *)(AweInfoPartition + 17832), -v5);
-        if ( (_UNKNOWN *)AweInfoPartition == &MiSystemPartition )
+        if ( (unsigned __int16 *)AweInfoPartition == MiSystemPartition )
         {
           _InterlockedExchangeAdd64(&qword_140C69A70, -v5);
         }
@@ -165,6 +165,6 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
     CurrentThread = v28;
     v2 = v5;
   }
-  MiUnlockAwePagesExclusive(a1, (__int64)CurrentThread);
+  MiUnlockAwePagesExclusive(a1, CurrentThread);
   return v2;
 }

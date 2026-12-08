@@ -57,12 +57,12 @@ __int64 __fastcall HUBFDO_EvtDeviceD0Entry(__int64 a1)
       v6 = PoRegisterPowerSettingCallback(
              v5,
              &GUID_PDC_IDLE_RESILIENCY_ENGAGED,
-             HUBFDO_IdleResiliencyCallback,
+             (PPOWER_SETTING_CALLBACK)HUBFDO_IdleResiliencyCallback,
              (PVOID)v3,
              v4);
       if ( v6 >= 0 )
       {
-        v7 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD, POWER_SETTING_CALLBACK *, int, const char *))(WdfFunctions_01015 + 3504))(
+        v7 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD, __int64 (__fastcall *)(LPCGUID, int *, ULONG, PVOID), int, const char *))(WdfFunctions_01015 + 3504))(
                WdfDriverGlobals,
                a1,
                0LL,
@@ -92,7 +92,7 @@ __int64 __fastcall HUBFDO_EvtDeviceD0Entry(__int64 a1)
     v10 = PoRegisterPowerSettingCallback(
             v9,
             &GUID_LOW_POWER_EPOCH,
-            HUBFDO_LowPowerEpochCallback,
+            (PPOWER_SETTING_CALLBACK)HUBFDO_LowPowerEpochCallback,
             (PVOID)v3,
             (PVOID *)(v3 + 2768));
     if ( v10 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -115,7 +115,7 @@ __int64 __fastcall HUBFDO_EvtDeviceD0Entry(__int64 a1)
     v12 = PoRegisterPowerSettingCallback(
             v11,
             &GUID_USB_SETTING_SELECTIVE_SUSPEND,
-            HUBFDO_PowerSettingCallback,
+            (PPOWER_SETTING_CALLBACK)HUBFDO_PowerSettingCallback,
             (PVOID)v3,
             (PVOID *)(v3 + 2560));
     if ( v12 < 0 )

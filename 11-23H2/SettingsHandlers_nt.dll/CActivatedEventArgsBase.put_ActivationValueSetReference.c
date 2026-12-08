@@ -16,7 +16,7 @@ __int64 __fastcall CActivatedEventArgsBase::put_ActivationValueSetReference(
   RTL_SRWLOCK *v5; // [rsp+30h] [rbp+8h] BYREF
 
   wil::AcquireSRWLockExclusive(&v5, (RTL_SRWLOCK *)this + 15);
-  Microsoft::WRL::ComPtr<IInspectable>::operator=((__int64 *)this + 7, (__int64)a2);
+  Microsoft::WRL::ComPtr<IInspectable>::operator=((RTL_SRWLOCK *)this + 7, (__int64)a2);
   wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v5);
   return 0LL;
 }

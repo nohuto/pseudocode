@@ -30,7 +30,7 @@ __int64 __fastcall NtfsPostRequest(char *StartContext, PIRP Irp, char a3, char a
   char v10; // cl
   _IO_STACK_LOCATION *CurrentStackLocation; // r9
   ULONG LowPart; // eax
-  LOCK_OPERATION v13; // r8d
+  _BOOL8 v13; // r8
   ULONG Options; // r9d
   char v15; // r9
   char v16; // r8
@@ -90,7 +90,7 @@ __int64 __fastcall NtfsPostRequest(char *StartContext, PIRP Irp, char a3, char a
         {
           goto LABEL_20;
         }
-        v13 = IoWriteAccess;
+        LODWORD(v13) = 1;
         break;
       case 13:
         if ( StartContext[33] )
@@ -102,7 +102,7 @@ __int64 __fastcall NtfsPostRequest(char *StartContext, PIRP Irp, char a3, char a
         {
           goto LABEL_20;
         }
-        v13 = IoWriteAccess;
+        LODWORD(v13) = 1;
         break;
       case 20:
         Options = CurrentStackLocation->Parameters.Create.Options;
@@ -110,14 +110,14 @@ __int64 __fastcall NtfsPostRequest(char *StartContext, PIRP Irp, char a3, char a
         {
           goto LABEL_20;
         }
-        v13 = IoWriteAccess;
+        LODWORD(v13) = 1;
         goto LABEL_19;
       default:
         goto LABEL_20;
     }
     Options = CurrentStackLocation->Parameters.Read.Length;
 LABEL_19:
-    NtfsLockUserBuffer((__int64)StartContext, Irp, v13, Options);
+    NtfsLockUserBuffer((__int64)StartContext, Irp, (LOCK_OPERATION)v13, Options);
 LABEL_20:
     Irp->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
@@ -177,7 +177,14 @@ LABEL_25:
   ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
   ObjectAttributes.ObjectName = 0LL;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-  v21 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, &ObjectAttributes, 0LL, 0LL, NtfsFspDispatch, StartContext);
+  v21 = PsCreateSystemThread(
+          &ThreadHandle,
+          0x1FFFFFu,
+          &ObjectAttributes,
+          0LL,
+          0LL,
+          (PKSTART_ROUTINE)NtfsFspDispatch,
+          StartContext);
   v25 = v21;
   if ( v21 < 0 )
   {

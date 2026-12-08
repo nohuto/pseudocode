@@ -8,15 +8,15 @@
  */
 
 __int64 __fastcall winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow(
-        __int64 *a1)
+        RTL_SRWLOCK *a1)
 {
-  __int64 v1; // rcx
+  PVOID Ptr; // rcx
   signed int v2; // eax
   __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *a1;
+  Ptr = a1->Ptr;
   v4 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v1 + 56LL))(v1, &v4);
+  v2 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)Ptr + 56LL))(Ptr, &v4);
   if ( v2 < 0 )
   {
     winrt::throw_hresult(v2);

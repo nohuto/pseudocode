@@ -23,7 +23,7 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::def
   __int64 v15; // r9
   unsigned int v16; // r15d
   __int64 v17; // rsi
-  int v18; // eax
+  unsigned int v18; // eax
   __int64 v19; // rbx
   __int64 v20; // rdi
 
@@ -52,7 +52,7 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::def
         v17 = 8LL * v12;
         do
         {
-          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((__int64 *)(v17 + *(_QWORD *)(a1 + 8)));
+          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)(v17 + *(_QWORD *)(a1 + 8)));
           wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>(
             (_QWORD *)(v17 + *(_QWORD *)(a1 + 8)),
             (__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * (v12 + v13)));
@@ -68,7 +68,7 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::def
         v20 = v18 - v12;
         do
         {
-          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((__int64 *)(v19 + *(_QWORD *)(a1 + 8)));
+          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)(v19 + *(_QWORD *)(a1 + 8)));
           v19 += 8LL;
           --v20;
         }
@@ -91,7 +91,7 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::def
         do
         {
           v11 = v8 - 1;
-          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((__int64 *)(8 * v11 + *(_QWORD *)(a1 + 8)));
+          wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)(8 * v11 + *(_QWORD *)(a1 + 8)));
           wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>(
             (_QWORD *)(8 * v11 + *(_QWORD *)(a1 + 8)),
             (__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * (v8 - v9 - 1)));
@@ -101,7 +101,7 @@ void __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::def
       }
       while ( v8 > a2 )
       {
-        wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((__int64 *)(*(_QWORD *)(a1 + 8) + 8LL * --v8));
+        wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::`scalar deleting destructor'((wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)(*(_QWORD *)(a1 + 8) + 8LL * --v8));
       }
     }
   }

@@ -43,7 +43,7 @@ __int64 __fastcall MiLockPageLeafPageTable(__int64 a1)
   __int64 v22; // rax
   __int64 v23; // rax
   _KLOCK_QUEUE_HANDLE *v24; // r8
-  _QWORD *v25; // rdx
+  struct _KLOCK_ENTRY *v25; // rdx
   __int64 v26; // r9
   __int64 v27; // r10
   __int16 v28; // ax
@@ -79,7 +79,7 @@ __int64 __fastcall MiLockPageLeafPageTable(__int64 a1)
   __int64 v58; // [rsp+40h] [rbp-58h]
   unsigned __int64 v59; // [rsp+48h] [rbp-50h]
   char v60; // [rsp+A0h] [rbp+8h]
-  unsigned int v61; // [rsp+A8h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v61; // [rsp+A8h] [rbp+10h] BYREF
   int v62; // [rsp+B0h] [rbp+18h]
   ULONG_PTR v63; // [rsp+B8h] [rbp+20h]
 
@@ -250,9 +250,9 @@ LABEL_18:
           CurrentPrcb->SelfmapLockHandle[v23].LockQueue.Lock = (unsigned __int64 *volatile)v21;
           v24 = &CurrentPrcb->SelfmapLockHandle[v23];
           v24->LockQueue.Next = 0LL;
-          if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
           {
-            v25 = (_QWORD *)_InterlockedExchange64(v21, (__int64)v24);
+            v25 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v21, (__int64)v24);
             if ( v25 )
             {
               KxWaitForLockOwnerShip((__int64)v24, v25);
@@ -274,7 +274,7 @@ LABEL_18:
         {
           if ( (*(_DWORD *)(v2 + 184) & 0xF) != 0 && v11 >= 0xFFFFF6FB7DBED000uLL && v11 <= 0xFFFFF6FB7DBEDFFFuLL )
           {
-            v61 = 0;
+            v61.Value = 0;
             v35 = (unsigned __int64)(2 * (unsigned int)((__int64)(v11 + 0x90482413000LL) >> 3)) >> 5;
             v36 = (2 * ((__int64)(v11 + 0x90482413000LL) >> 3)) & 0x1F;
             v37 = *(&MiState + v35 + 1467);
@@ -317,7 +317,7 @@ LABEL_18:
           else
           {
             v14 = *(_QWORD *)v11;
-            v61 = 0;
+            v61.Value = 0;
             if ( v11 >= 0xFFFFF6FB7DBED000uLL
               && v11 <= v13
               && (v14 & 1) != 0

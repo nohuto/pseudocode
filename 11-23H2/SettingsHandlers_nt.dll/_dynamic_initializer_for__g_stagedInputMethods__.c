@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=7
 int dynamic_initializer_for__g_stagedInputMethods__()
 {
-  std::wstring::wstring((__int64)&unk_180387260, L"0449:00030449");
+  std::wstring::wstring((__int64)byte_180387260, L"0449:00030449");
   qword_180387280 = (__int64)off_180290820;
   qword_1803872B8 = (__int64)&qword_180387280;
   std::wstring::wstring((__int64)&unk_1803872C0, L"0849:00030449");
@@ -36,5 +36,5 @@ int dynamic_initializer_for__g_stagedInputMethods__()
   std::wstring::wstring((__int64)&unk_180387500, &pszDefault);
   qword_180387520 = (__int64)off_180290790;
   qword_180387558 = (__int64)&qword_180387520;
-  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__g_stagedInputMethods__);
+  return atexit(dynamic_atexit_destructor_for__g_stagedInputMethods__);
 }

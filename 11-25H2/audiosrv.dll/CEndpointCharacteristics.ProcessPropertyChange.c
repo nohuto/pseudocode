@@ -69,7 +69,9 @@ void __fastcall CEndpointCharacteristics::ProcessPropertyChange(
   *(_OWORD *)v19 = 0LL;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_1577475386>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_1577475386>::GetImpl'::`2'::impl) )
   {
-    CurrentEffectPack = CEndpointCharacteristics::GetCurrentEffectPack((_RTL_CRITICAL_SECTION *)this, &v20);
+    CurrentEffectPack = CEndpointCharacteristics::GetCurrentEffectPack(
+                          (_RTL_CRITICAL_SECTION *)this,
+                          (struct _tagpropertykey *)&v20);
     std::shared_ptr<std::function<void (void)>>::operator=(v19, CurrentEffectPack);
     if ( v21 )
     {
@@ -95,7 +97,7 @@ void __fastcall CEndpointCharacteristics::ProcessPropertyChange(
   v36 = dword_1801D472C;
   v37 = PKEY_AudioEndpoint_Disable_SysFx;
   v8 = 0;
-  while ( !(unsigned int)operator==((__int64)a2, (__int64)&v25 + 20 * (int)v8) )
+  while ( !(unsigned int)operator==(a2, (const struct _tagpropertykey *)&v25 + (int)v8) )
   {
     v8 = v11 + 1;
     if ( v8 >= 7 )
@@ -113,7 +115,7 @@ void __fastcall CEndpointCharacteristics::ProcessPropertyChange(
       (const char *)(unsigned int)updated);
   }
 LABEL_11:
-  if ( (unsigned int)operator==((__int64)a2, (__int64)&PKEY_AudioEndpoint_Disable_SysFx) )
+  if ( (unsigned int)operator==(a2, &PKEY_AudioEndpoint_Disable_SysFx) )
   {
     CEndpointCharacteristics::DisconnectStreamsOnEndpoint(this);
   }
@@ -174,7 +176,7 @@ LABEL_11:
   v15 = &dword_1801D69D4;
   do
   {
-    if ( (unsigned int)operator==((__int64)a2, (__int64)&byte_1801D69C0[24 * v14]) )
+    if ( (unsigned int)operator==(a2, (const struct _tagpropertykey *)&byte_1801D69C0[24 * v14]) )
     {
       EffectPack::MarkSystemEffectsForResolution((unsigned __int64 *)v19[0], *v15, v16, v17);
     }

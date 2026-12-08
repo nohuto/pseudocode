@@ -15,7 +15,7 @@ NTSTATUS __stdcall RtlRunOnceComplete(PRTL_RUN_ONCE RunOnce, ULONG Flags, PVOID 
   __int64 v9; // r8
   unsigned __int64 v10; // r8
   unsigned __int64 v11; // rbx
-  __int64 v12; // rcx
+  struct _KTHREAD *v12; // rcx
 
   if ( ((Flags - 1) & Flags) != 0 || (Flags & 0xFFFFFFF9) != 0 )
   {
@@ -57,7 +57,7 @@ NTSTATUS __stdcall RtlRunOnceComplete(PRTL_RUN_ONCE RunOnce, ULONG Flags, PVOID 
     do
     {
       v11 = *(_QWORD *)v10;
-      v12 = *(_QWORD *)(v10 + 24);
+      v12 = *(struct _KTHREAD **)(v10 + 24);
       _interlockedbittestandset((volatile signed __int32 *)(v10 + 36), 2u);
       KeAlertThreadByThreadId(v12);
       v10 = v11;

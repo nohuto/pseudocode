@@ -11,5 +11,5 @@ void __fastcall CPinnedListEnum::~CPinnedListEnum(CPinnedListEnum *this)
 {
   *(_QWORD *)this = &CPinnedListEnum::`vftable';
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 16LL))(*((_QWORD *)this + 2));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
 }

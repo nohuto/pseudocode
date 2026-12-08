@@ -14,7 +14,7 @@ NTSTATUS NtOpenKeyEx(
         POBJECT_ATTRIBUTES ObjectAttributes,
         ULONG OpenOptions)
 {
-  __int64 v5; // r8
+  POBJECT_ATTRIBUTES v5; // r8
   int v6; // r9d
   int v7; // r11d
   NTSTATUS v8; // r8d

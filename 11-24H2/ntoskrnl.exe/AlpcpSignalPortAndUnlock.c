@@ -37,7 +37,7 @@ void __fastcall AlpcpSignalPortAndUnlock(__int64 a1)
     v2 = a1 + 352;
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 352), 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(a1 + 352);
+      ExfReleasePushLockShared((signed __int64 *)(a1 + 352));
     }
     KeAbPostRelease(v2);
     v4 = *(volatile signed __int32 **)(a1 + 248);
@@ -86,7 +86,7 @@ LABEL_8:
     {
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 352), 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(a1 + 352);
+        ExfReleasePushLockShared((signed __int64 *)(a1 + 352));
       }
       KeAbPostRelease(a1 + 352);
       v4 = (volatile signed __int32 *)(v10 + 163);
@@ -95,7 +95,7 @@ LABEL_8:
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 352), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(a1 + 352);
+    ExfReleasePushLockShared((signed __int64 *)(a1 + 352));
   }
   KeAbPostRelease(a1 + 352);
 }

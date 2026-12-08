@@ -90,7 +90,7 @@ LABEL_18:
     {
       PostShellHookMessagesEx((LastWokenThread *)0x10, *(_QWORD *)a1);
       PostIAMShellHookMessage(20LL, *(_QWORD *)a1);
-      xxxCallHook(16, *(_QWORD *)a1, 0LL, 10);
+      xxxCallHook(16LL, *(_QWORD *)a1, 0LL, 10);
     }
   }
   RecreateRedirectionBitmapIfAdapterChanged(a1);

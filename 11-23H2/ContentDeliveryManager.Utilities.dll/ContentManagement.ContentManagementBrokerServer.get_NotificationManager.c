@@ -20,20 +20,23 @@ __int64 __fastcall ContentManagement::ContentManagementBrokerServer::get_Notific
   int v6; // eax
   __int64 v7; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 (__fastcall ***v10)(_QWORD, GUID *, struct ContentManagement::INotificationManager **); // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v10; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   v4 = ContentManagement::EnforceCapability(this, (__int64)a2, a3);
   v5 = v4;
   if ( v4 >= 0 )
   {
-    v10 = 0LL;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v10);
+    v10.Reserved.Reserved1 = 0LL;
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v10);
     v6 = Microsoft::WRL::Details::MakeAndInitialize<ContentManagement::NotificationManager,ContentManagement::INotificationManager,>(&v10);
     v5 = v6;
     if ( v6 >= 0 )
     {
-      v6 = (**v10)(v10, &GUID_eda914b7_6cc4_49c7_99b6_4e948059e9a0, a2);
+      v6 = (**(__int64 (__fastcall ***)(PVOID, GUID *, struct ContentManagement::INotificationManager **))v10.Reserved.Reserved1)(
+             v10.Reserved.Reserved1,
+             &GUID_eda914b7_6cc4_49c7_99b6_4e948059e9a0,
+             a2);
       v5 = v6;
       if ( v6 >= 0 )
       {
@@ -52,7 +55,7 @@ __int64 __fastcall ContentManagement::ContentManagementBrokerServer::get_Notific
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
       (const char *)(unsigned int)v6);
 LABEL_9:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v10);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v10);
     return v5;
   }
   wil::details::in1diag3::Return_Hr(

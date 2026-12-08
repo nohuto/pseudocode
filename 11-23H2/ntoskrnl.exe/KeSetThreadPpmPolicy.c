@@ -169,7 +169,7 @@ LABEL_16:
     goto LABEL_16;
   }
 LABEL_42:
-  KiSetThreadQosLevelUnsafe(a1, v7);
+  KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v7);
   if ( v11 == 2 )
   {
     if ( v12[2] )

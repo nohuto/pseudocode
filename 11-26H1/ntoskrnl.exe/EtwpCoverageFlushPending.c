@@ -21,13 +21,13 @@ int *__fastcall EtwpCoverageFlushPending(int **a1)
   int *v5; // rcx
   __int16 v6; // dx
   unsigned __int16 v7; // dx
-  __int64 v8; // rcx
+  _KTIMER2 *v8; // rcx
   __int16 v9; // [rsp+30h] [rbp-79h] BYREF
   int v10; // [rsp+34h] [rbp-75h] BYREF
   int v11; // [rsp+38h] [rbp-71h] BYREF
   int v12; // [rsp+3Ch] [rbp-6Dh] BYREF
   int v13; // [rsp+40h] [rbp-69h] BYREF
-  _BYTE v14[32]; // [rsp+50h] [rbp-59h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v14[2]; // [rsp+50h] [rbp-59h] BYREF
   int *v15; // [rsp+70h] [rbp-39h]
   __int64 v16; // [rsp+78h] [rbp-31h]
   int *v17; // [rsp+80h] [rbp-29h]
@@ -71,10 +71,10 @@ int *__fastcall EtwpCoverageFlushPending(int **a1)
       v22 = 4LL;
       v24 = 2LL;
       v27 = 0;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E090E8, byte_14005765D, 0LL, 0LL, 8, v14);
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E090E8, (unsigned __int8 *)byte_14005765D, 0LL, 0LL, 8u, v14);
     }
     *((_QWORD *)v3 + 4) = *((_QWORD *)v3 + 3);
-    v8 = (__int64)(*a1 + 60);
+    v8 = (_KTIMER2 *)(*a1 + 60);
     *((_DWORD *)a1 + 16) = 0;
     KeCancelTimer2(v8);
     result = *a1;

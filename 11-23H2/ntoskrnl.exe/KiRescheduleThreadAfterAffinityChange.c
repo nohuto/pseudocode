@@ -151,7 +151,7 @@ LABEL_5:
   if ( v12 )
   {
     KiCompleteRescheduleContext(v27, (__int64)CurrentPrcb);
-    LOBYTE(v14) = KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+    LOBYTE(v14) = KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
   }
   return v14;
 }

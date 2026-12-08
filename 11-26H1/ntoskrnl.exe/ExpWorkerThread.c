@@ -223,7 +223,7 @@ LABEL_11:
           }
         }
 LABEL_43:
-        KeSetUserAffinityThread((__int64)CurrentThread, &v32);
+        KeSetUserAffinityThread(CurrentThread, &v32);
       }
       else
       {

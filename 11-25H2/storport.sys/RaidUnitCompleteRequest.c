@@ -36,7 +36,7 @@
 
 char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
 {
-  __int64 v1; // rdi
+  _QWORD *v1; // rdi
   _IRP *v2; // rcx
   char v3; // r12
   __int64 v4; // r13
@@ -69,7 +69,7 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
   __int64 *v31; // rcx
   __int64 *v32; // rdx
   __int64 **v33; // rax
-  __int64 v34; // rbx
+  _IRP *v34; // rbx
   __int64 v35; // rdx
   __int64 v36; // rcx
   __int64 v37; // r9
@@ -110,7 +110,7 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
   int v72; // ecx
   int v73; // ecx
   PIRP v74; // rbx
-  __int64 v75; // rsi
+  _QWORD *v75; // rsi
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned __int8 v77; // bl
   __int64 v78; // rdi
@@ -283,22 +283,22 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
   __int64 v246; // [rsp+C8h] [rbp-38h] BYREF
   __int64 v247; // [rsp+D0h] [rbp-30h] BYREF
   __int64 v248; // [rsp+D8h] [rbp-28h]
-  __int64 v249; // [rsp+E0h] [rbp-20h]
-  __int64 v250; // [rsp+E8h] [rbp-18h]
+  _QWORD *v249; // [rsp+E0h] [rbp-20h]
+  _QWORD *v250; // [rsp+E8h] [rbp-18h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+F0h] [rbp-10h] BYREF
   _KLOCK_QUEUE_HANDLE v252; // [rsp+108h] [rbp+8h] BYREF
   GUID v253; // [rsp+120h] [rbp+20h] BYREF
   GUID Guid; // [rsp+130h] [rbp+30h] BYREF
   GUID v255; // [rsp+140h] [rbp+40h] BYREF
 
-  v1 = (__int64)a1;
+  v1 = a1;
   v2 = (_IRP *)a1[20];
   v3 = 0;
   v247 = 0LL;
   v246 = 0LL;
-  v4 = *(_QWORD *)(v1 + 168);
-  v5 = *(_BYTE *)(v1 + 16);
-  v6 = *(_QWORD *)(v1 + 224);
+  v4 = v1[21];
+  v5 = *((_BYTE *)v1 + 16);
+  v6 = v1[28];
   v249 = v1;
   v243 = v5;
   v7 = *(unsigned __int8 *)(v4 + 2);
@@ -308,7 +308,7 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
   {
     v8 = *(_DWORD *)(v4 + 20);
     v248 = *(_QWORD *)(v4 + 104);
-    v250 = v1 + 896;
+    v250 = v1 + 112;
     v9 = *(_QWORD *)(v6 + 24);
     v237 = *(_DWORD *)(v4 + 24);
     v231 = v8;
@@ -323,7 +323,7 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
   {
     v231 = v7;
     v248 = *(_QWORD *)(v4 + 56);
-    v250 = *(_QWORD *)(v4 + 32);
+    v250 = *(_QWORD **)(v4 + 32);
     v235 = *(unsigned __int8 *)(v4 + 8);
     v237 = *(_DWORD *)(v4 + 12);
     v233 = *(_DWORD *)(v4 + 16);
@@ -438,7 +438,7 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
     }
-    v34 = (__int64)Irp;
+    v34 = Irp;
     if ( !StorEtwLoggingEnabled )
     {
       goto LABEL_57;
@@ -449,17 +449,17 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
     {
       McTemplateK0dud_EtwWriteTransfer(v36, v35, &Guid, v37, 4);
     }
-    v1 = (__int64)a1;
+    v1 = a1;
   }
   else
   {
-    v34 = (__int64)Irp;
+    v34 = Irp;
   }
   if ( StorEtwLoggingEnabled )
   {
     if ( (byte_140176511 & 1) != 0 )
     {
-      StorEtwIORequestServiceTimeEventData(v1, 0, 0LL);
+      StorEtwIORequestServiceTimeEventData((__int64)v1, 0, 0LL);
     }
     if ( *(_DWORD *)(v6 + 1940) && (byte_140176513 & 2) != 0 )
     {
@@ -547,7 +547,7 @@ LABEL_76:
   {
 LABEL_122:
     v74 = Irp;
-    v75 = (__int64)a1;
+    v75 = a1;
     goto LABEL_123;
   }
   v51 = *(_BYTE *)(v4 + 2);
@@ -712,15 +712,15 @@ LABEL_121:
       goto LABEL_122;
     }
   }
-  v75 = (__int64)a1;
+  v75 = a1;
   v74 = Irp;
   StorpTelemetryCollectErrorData(v6, (__int64)Irp, (__int64)a1, v4);
   v38 = v241;
 LABEL_123:
-  if ( (*(_BYTE *)(v75 + 17) & 2) != 0 )
+  if ( (*((_BYTE *)v75 + 17) & 2) != 0 )
   {
-    RaidUnitPoFxIdleComponentFromMiniport(v6, *(_DWORD *)(v75 + 748));
-    *(_BYTE *)(v75 + 17) &= ~2u;
+    RaidUnitPoFxIdleComponentFromMiniport(v6, *((_DWORD *)v75 + 187));
+    *((_BYTE *)v75 + 17) &= ~2u;
   }
   CurrentStackLocation = v74->Tail.Overlay.CurrentStackLocation;
   v77 = CurrentStackLocation->Parameters.NotifyDirectoryEx.CompletionFilter & 3;
@@ -838,18 +838,18 @@ LABEL_174:
   {
     if ( (*(_BYTE *)(v6 + 136) & 2) != 0 )
     {
-      v221 = IsZonedWriteRequest(v6, 0LL, v75, 0LL);
+      v221 = IsZonedWriteRequest(v6, 0LL, (__int64)v75, 0LL);
       v222 = *(_QWORD *)(v6 + 24);
       if ( v221 )
       {
         ++*(_DWORD *)(v222 + 5656);
         ++*(_DWORD *)(v6 + 2284);
-        v218 = RaUnitAsyncError(v6, v75);
+        v218 = RaUnitAsyncError(v6, (__int64)v75);
         goto LABEL_461;
       }
       ++*(_DWORD *)(v222 + 5660);
     }
-    v218 = RaUnitAsyncError(v6, v75);
+    v218 = RaUnitAsyncError(v6, (__int64)v75);
     goto LABEL_461;
   }
   v95 = 0;
@@ -903,7 +903,7 @@ LABEL_192:
       {
         Pool[1] = (PIO_WORKITEM)v98;
         _InterlockedIncrement((volatile signed __int32 *)(v6 + 1032));
-        IoQueueWorkItem(*Pool, RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
+        IoQueueWorkItem(*Pool, (PIO_WORKITEM_ROUTINE)RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
         v230 = 1;
         goto LABEL_287;
       }
@@ -977,7 +977,7 @@ LABEL_248:
               goto LABEL_287;
             }
             v109 = 1;
-            v110 = *(unsigned __int8 **)(v75 + 184);
+            v110 = (unsigned __int8 *)v75[23];
             v111 = 512;
             if ( *v38 == 37 )
             {

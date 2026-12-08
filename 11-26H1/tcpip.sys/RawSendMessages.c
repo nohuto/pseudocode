@@ -28,10 +28,10 @@ __int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
   PVOID *v5; // r13
   int v6; // eax
   int v7; // r15d
-  __int64 v8; // r8
+  SOCKADDR_IN6 *v8; // r8
   int v9; // r12d
-  __int16 v10; // cx
-  int v11; // ebx
+  ADDRESS_FAMILY sin6_family; // cx
+  ULONG sin6_scope_id; // ebx
   int v12; // edx
   int v13; // eax
   __int64 v14; // rax
@@ -60,7 +60,7 @@ __int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
   KIRQL NewIrql[8]; // [rsp+60h] [rbp-A0h] BYREF
   PVOID *v39; // [rsp+68h] [rbp-98h] BYREF
   __int64 v40; // [rsp+70h] [rbp-90h]
-  ADDRESS_FAMILY *v41; // [rsp+78h] [rbp-88h]
+  ADDRESS_FAMILY *p_sin6_family; // [rsp+78h] [rbp-88h]
   __int64 *v42; // [rsp+80h] [rbp-80h]
   __int64 v43; // [rsp+88h] [rbp-78h]
   _QWORD v44[20]; // [rsp+90h] [rbp-70h] BYREF
@@ -90,30 +90,30 @@ __int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
         goto LABEL_41;
       }
     }
-    v8 = *(_QWORD *)(v3 + 32);
-    v41 = (ADDRESS_FAMILY *)v8;
+    v8 = *(SOCKADDR_IN6 **)(v3 + 32);
+    p_sin6_family = &v8->sin6_family;
     if ( v8 )
     {
       v9 = 1;
       _InterlockedAdd((volatile signed __int32 *)(a1 + 16), 1u);
-      v10 = *(_WORD *)v8;
+      sin6_family = v8->sin6_family;
       v42 = 0LL;
-      if ( v10 == 23 )
+      if ( sin6_family == 23 )
       {
-        v11 = *(_DWORD *)(v8 + 24);
+        sin6_scope_id = v8->sin6_scope_id;
       }
       else
       {
-        v11 = 0;
+        sin6_scope_id = 0;
       }
       v12 = *(_DWORD *)(a1 + 24);
-      if ( (v12 & 0x20) == 0 && v10 != 23 && *(_DWORD *)(v8 + 4) == -1 )
+      if ( (v12 & 0x20) == 0 && sin6_family != 23 && v8->sin6_flowinfo == -1 )
       {
         v7 = -1073741790;
         goto LABEL_47;
       }
       v13 = InetResolveSockAddrToRemoteAddressAndAf(
-              (__int64)&RawInetTransport,
+              (__int64)RawInetTransport,
               *(_QWORD *)(a1 + 96),
               *(_WORD *)(a1 + 104),
               *(_QWORD *)(a1 + 120),
@@ -180,7 +180,7 @@ LABEL_12:
           LODWORD(v44[3]) = *(_DWORD *)(v3 + 56);
           v44[4] = *(_QWORD *)(v3 + 48);
           v44[8] = *(_QWORD *)&v45.Data1;
-          LODWORD(v44[7]) = v11;
+          LODWORD(v44[7]) = sin6_scope_id;
           if ( v18 )
           {
             v44[0] = v18;
@@ -226,7 +226,7 @@ LABEL_37:
             v25 = RawSendMessagesOnPathCreation(
                     v7,
                     a1,
-                    v41 == 0LL,
+                    p_sin6_family == 0LL,
                     (__int64)v5,
                     v42,
                     (__int64)v39,
@@ -246,7 +246,7 @@ LABEL_25:
             if ( unk_14023682A < 0 )
             {
               *(_QWORD *)&v45.Data1 = a1;
-              v27 = SOCKADDR_SIZE(*v41);
+              v27 = SOCKADDR_SIZE(*p_sin6_family);
               v29 = SOCKADDR_SIZE(v28);
               v30 = *(_DWORD *)(a1 + 64);
               v32 = v29;
@@ -263,7 +263,7 @@ LABEL_25:
                 v36,
                 v33,
                 v37,
-                v41,
+                p_sin6_family,
                 v9,
                 v7);
               v3 = v43;

@@ -19,7 +19,7 @@
  *     MiUnlockVadTree
  */
 
-__int64 __fastcall MiCheckVirtualAddress(unsigned __int64 a1, int *a2, __int64 *a3, _QWORD *a4)
+__int64 MiCheckVirtualAddress(unsigned __int64 a1, int *a2, struct _LIST_ENTRY *a3, _QWORD *a4, ...)
 {
   unsigned __int64 v8; // rax
   __int64 result; // rax
@@ -30,11 +30,11 @@ __int64 __fastcall MiCheckVirtualAddress(unsigned __int64 a1, int *a2, __int64 *
   signed __int32 v14; // edx
   __int64 v15; // rbx
   volatile signed __int32 *v16; // rcx
-  void *retaddr; // [rsp+58h] [rbp+0h]
+  __int64 retaddr; // [rsp+58h] [rbp+0h]
 
   if ( a3 )
   {
-    *a3 = 0LL;
+    a3->Flink = 0LL;
   }
   if ( a4 )
   {
@@ -56,7 +56,7 @@ LABEL_28:
     v8 = a1 & 0xFFFFFFFFFFFFF000uLL;
     if ( (a1 & 0xFFFFFFFFFFFFF000uLL) == 0x7FFE0000 )
     {
-      result = qword_140E2D9E8;
+      result = qword_140E2D9E8[0];
       *a2 = 1;
       return result;
     }
@@ -75,7 +75,7 @@ LABEL_28:
     MiUnlockVadTree(1, 0x11u);
     goto LABEL_28;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(&Address[4]);
     v13 = (__int64)Address[4].Flink & 0x7FFFFFFF;
@@ -104,12 +104,12 @@ LABEL_21:
   v15 = result;
   if ( a3 )
   {
-    *a3 = v11;
+    a3->Flink = (struct _LIST_ENTRY *)v11;
   }
   else
   {
     v16 = (volatile signed __int32 *)(v11 + 64);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd(v16, 0xBFFFFFFF);
       _InterlockedDecrement(v16);

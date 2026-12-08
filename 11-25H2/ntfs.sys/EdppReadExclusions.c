@@ -6,11 +6,11 @@
  *     <none>
  */
 
-__int64 __fastcall EdppReadExclusions(UNICODE_STRING *a1, UNICODE_STRING *a2, __int64 a3, __int64 a4)
+__int64 __fastcall EdppReadExclusions(UNICODE_STRING *a1, UNICODE_STRING *a2, __int64 a3, UNICODE_STRING *a4)
 {
   NTSTATUS v7; // ebx
   PVOID Pool2; // rax
-  __int16 v9; // ax
+  USHORT v9; // ax
   HANDLE KeyHandle; // [rsp+30h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+38h] [rbp-38h] BYREF
   ULONG ResultLength; // [rsp+A0h] [rbp+30h] BYREF
@@ -42,9 +42,9 @@ __int64 __fastcall EdppReadExclusions(UNICODE_STRING *a1, UNICODE_STRING *a2, __
             if ( *(_DWORD *)(*(_QWORD *)a3 + 4LL) == 7 )
             {
               v9 = *(_WORD *)(*(_QWORD *)a3 + 8LL);
-              *(_WORD *)a4 = v9;
-              *(_WORD *)(a4 + 2) = v9;
-              *(_QWORD *)(a4 + 8) = *(_QWORD *)a3 + 12LL;
+              a4->Length = v9;
+              a4->MaximumLength = v9;
+              a4->Buffer = (PWCH)(*(_QWORD *)a3 + 12LL);
             }
             else
             {

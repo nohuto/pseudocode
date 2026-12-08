@@ -30,14 +30,14 @@ NDIS_STATUS __stdcall NdisMRegisterScatterGatherDma(
       MessageGuid);
   }
   *NdisMiniportDmaHandle = 0LL;
-  v7 = ndisValidateSGDmaDescription(MiniportAdapterHandle, (ULONG_PTR)DmaDescription);
+  v7 = ndisValidateSGDmaDescription(MiniportAdapterHandle, DmaDescription);
   if ( !v7 )
   {
     if ( *(_BYTE *)MiniportAdapterHandle == 1 )
     {
       v8 = ndisRegisterScatterGatherDmaForGenericObject(
              (__int64)MiniportAdapterHandle,
-             (__int64)DmaDescription,
+             DmaDescription,
              NdisMiniportDmaHandle);
     }
     else

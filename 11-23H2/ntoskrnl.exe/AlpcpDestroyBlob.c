@@ -22,7 +22,7 @@ void __fastcall AlpcpDestroyBlob(__int64 a1, int a2)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(a1 - 16));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 - 16));
     }
     KeAbPostRelease(a1 - 16);
   }

@@ -49,7 +49,7 @@ __int64 __fastcall NtfsCommonLockControl(_LIST_ENTRY *Context, PIRP Irp)
   v6 = 2;
   if ( (unsigned int)NtfsDecodeFileObject(
                        (__int64)Context,
-                       (__int64)FileObject,
+                       FileObject,
                        (__int64)&v21,
                        &v24,
                        (__int64)&v23,
@@ -122,7 +122,12 @@ LABEL_69:
     {
       goto LABEL_30;
     }
-    v20 = FsRtlCheckOplock((POPLOCK)(v23 + 88), Irp, Context, NtfsOplockComplete, NtfsPrePostIrp);
+    v20 = FsRtlCheckOplock(
+            (POPLOCK)(v23 + 88),
+            Irp,
+            Context,
+            (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+            (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
     v10 = v20;
     if ( NtfsStatusDebugFlags )
     {

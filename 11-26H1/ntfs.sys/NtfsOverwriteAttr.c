@@ -209,7 +209,7 @@ LABEL_20:
       if ( (a8 & 2) != 0 )
       {
         v23 = *(unsigned __int16 *)(*(_QWORD *)(a9 + 176) + 24LL) | 0x20;
-        v24 = NtfsEffectiveMode((__int64)Irp);
+        v24 = NtfsEffectiveMode(Irp);
         v25 = 5902631;
         if ( v24 )
         {
@@ -329,8 +329,8 @@ LABEL_45:
                     Irp,
                     0x80u,
                     a1,
-                    NtfsOplockComplete,
-                    NtfsOplockPrePostIrp,
+                    (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                    (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp,
                     (PACCESS_MASK)(*(_QWORD *)(*(_QWORD *)(v39 + 8) + 8LL) + 20LL),
                     (PUSHORT)(v39 + 26));
             if ( v40 == STATUS_PENDING )
@@ -620,7 +620,7 @@ LABEL_121:
                 (__int64)v14,
                 (_FILE_FULL_EA_INFORMATION *)v93,
                 v88,
-                (__int64)&Irp->IoStatus);
+                &Irp->IoStatus);
               v61 = v14[22].LowPart;
               if ( (v61 & 0x10000000) != 0 )
               {

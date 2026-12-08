@@ -19,7 +19,7 @@ char KiResetClockIntervalOneShot()
     KiClockOwnerOneShotRequest = 0LL;
     if ( KiClockTimerPerCpuTickScheduling )
     {
-      return KiCancelClockTimer((__int64)KeGetCurrentPrcb(), 2, 1);
+      return KiCancelClockTimer(KeGetCurrentPrcb(), 2, 1);
     }
     else
     {

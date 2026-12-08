@@ -22,7 +22,7 @@ __int64 __fastcall detail::vector_facade<COverlayContext *,detail::buffer_impl<C
 {
   __int64 *v2; // r13
   unsigned __int64 v4; // rsi
-  _QWORD *v5; // r12
+  __int64 *v5; // r12
   _QWORD *v6; // rbx
   __int64 v7; // r15
   __int64 v8; // rdi

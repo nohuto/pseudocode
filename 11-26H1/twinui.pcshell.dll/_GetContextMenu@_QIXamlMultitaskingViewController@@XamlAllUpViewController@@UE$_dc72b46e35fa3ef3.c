@@ -40,12 +40,12 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
 {
   char v5; // si
   __int64 *v6; // r13
-  __int64 v7; // rbx
+  struct IUnknown *v7; // rbx
   struct IUnknown *v8; // r15
   HSTRING v9; // rax
-  __int64 v10; // rbx
-  __int64 v11; // rcx
-  __int64 v12; // r14
+  struct IUnknown *v10; // rbx
+  struct IUnknown *v11; // rcx
+  struct IUnknown *v12; // r14
   __int64 v13; // rbx
   TabletModeHelpers *v14; // rcx
   __int64 v15; // rsi
@@ -63,7 +63,7 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
   __int64 *v27; // rax
   bool v28; // bl
   __int64 v29; // rcx
-  __int64 View; // rbx
+  struct IUnknown *View; // rbx
   int v31; // eax
   int v33; // [rsp+20h] [rbp-40h]
   __int64 (__fastcall ***v34)(ApplicationViewHelpers *, GUID *, __int64 *); // [rsp+30h] [rbp-30h] BYREF
@@ -78,25 +78,25 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
   LODWORD(string) = 0;
   v6 = (__int64 *)(a1 + 208);
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 208), a3);
-  v7 = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(a2);
+  v7 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(a2);
   string = (HSTRING)v7;
   v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(v7);
   v37[1] = (__int64)v8;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
   string = (HSTRING)Platform::Details::Heap::Allocate(136LL, 176LL);
   v9 = (HSTRING)Platform::Collections::Vector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>,1>::Vector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>,1>((__int64)string);
-  v10 = (__int64)v9;
+  v10 = (struct IUnknown *)v9;
   string = v9;
   if ( v9 )
   {
-    v11 = (__int64)(v9 + 2);
+    v11 = (struct IUnknown *)(v9 + 2);
   }
   else
   {
     v11 = 0LL;
   }
-  v12 = __abi_winrt_ptr_ctor(v11);
-  v37[2] = v12;
+  v12 = (struct IUnknown *)__abi_winrt_ptr_ctor(v11);
+  v37[2] = (__int64)v12;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v10);
   AppViewDataSourceHelpers::TryGetApplicationViewForItem(v37, (__int64)v8);
   v13 = v37[0];
@@ -105,9 +105,9 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl)
       || !TabletModeHelpers::IsTabletMode(v14) )
     {
-      XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem((__int64)v14, 0x5DDu, v12);
-      XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v26, 0x5DEu, v12);
-      XamlAllUpViewController::CreateVirtualDesktopContextMenuItems(a1, (__int64)v8, v12);
+      XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem((__int64)v14, 0x5DDu, (__int64)v12);
+      XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v26, 0x5DEu, (__int64)v12);
+      XamlAllUpViewController::CreateVirtualDesktopContextMenuItems(a1, (__int64)v8, (__int64)v12);
     }
     else
     {
@@ -128,8 +128,8 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
       if ( (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v40 + 80LL))(v40, 1LL) != 2
         || (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v40 + 184LL))(v40, v13) )
       {
-        XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v18, 0x5DDu, v12);
-        XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v25, 0x5DEu, v12);
+        XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v18, 0x5DDu, (__int64)v12);
+        XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v25, 0x5DEu, (__int64)v12);
       }
       else
       {
@@ -143,15 +143,15 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
           string = 0LL;
           XamlAllUpViewController::GetTabletModeContextMenuItemString(v20, v35, 0x5E5u, &v36);
           XamlAllUpViewController::GetTabletModeContextMenuItemString(v21, v34, 0x5E6u, &string);
-          XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v22, 0x5E5u, (__int64)v36, v12);
-          XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v23, 0x5E6u, (__int64)string, v12);
+          XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v22, 0x5E5u, (__int64)v36, (__int64)v12);
+          XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v23, 0x5E6u, (__int64)string, (__int64)v12);
           WindowsDeleteString_0(string);
           WindowsDeleteString_0(v36);
         }
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v34);
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v35);
       }
-      XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v24, 0x5E3u, v12);
+      XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v24, 0x5E3u, (__int64)v12);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
     }
   }
@@ -176,20 +176,20 @@ __int64 __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpV
     }
     if ( v28 )
     {
-      XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopContextMenuItems(a1, v8, v12);
+      XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopContextMenuItems(a1, v8, (__int64)v12);
     }
   }
   if ( Windows::Internal::ComposableShell::Multitasking::ISwitchItem::IsClosable::get((__int64 *)v8) )
   {
-    XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v29, 0x5E4u, v12);
+    XamlAllUpViewController::CreateAndAppendSwitcherContextMenuItem(v29, 0x5E4u, (__int64)v12);
   }
-  View = Windows::Foundation::Collections::IVector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>::GetView(v12);
+  View = (struct IUnknown *)Windows::Foundation::Collections::IVector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>::GetView((__int64)v12);
   string = (HSTRING)View;
-  v31 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 80LL))(a2, View);
+  v31 = (*(__int64 (__fastcall **)(__int64, struct IUnknown *))(*(_QWORD *)a2 + 80LL))(a2, View);
   __abi_ThrowIfFailed(v31);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(View);
   WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::PopulateContextMenu(*v6, a2);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v37);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v12);
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v8);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
 }

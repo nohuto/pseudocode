@@ -43,7 +43,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
   __int64 *v24; // [rsp+B8h] [rbp+10h] BYREF
   __int64 *v25; // [rsp+C0h] [rbp+18h] BYREF
-  __int64 v26; // [rsp+C8h] [rbp+20h] BYREF
+  struct IUnknown v26; // [rsp+C8h] [rbp+20h] BYREF
 
   v1 = a1;
   v2 = 0;
@@ -72,12 +72,14 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
         winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
           v18,
           &v26);
-        if ( v26 )
+        if ( v26.lpVtbl )
         {
           LODWORD(v24) = 0;
           LODWORD(v19) = 0;
           v20 = 0LL;
-          v5 = (*(__int64 (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v26 + 48LL))(v26, &v24);
+          v5 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 **))v26.lpVtbl->QueryInterface + 6))(
+                 v26.lpVtbl,
+                 &v24);
           winrt::check_hresult((signed int *)&v25, v5, (unsigned int *)&v19);
           v6 = (unsigned int)v24;
           PersonalizeSettingsTelemetry::TraceLoggingInfo(
@@ -88,12 +90,14 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
             LODWORD(v24) = 0;
             LODWORD(v19) = 0;
             v20 = 0LL;
-            v7 = (*(__int64 (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v26 + 56LL))(v26, &v24);
+            v7 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 **))v26.lpVtbl->QueryInterface + 7))(
+                   v26.lpVtbl,
+                   &v24);
             winrt::check_hresult((signed int *)&v25, v7, (unsigned int *)&v19);
             v8 = (unsigned int)v24 < v6 ? (unsigned int)v24 : 0;
             LODWORD(v19) = 0;
             v20 = 0LL;
-            v9 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v26 + 64LL))(v26, v8);
+            v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v26.lpVtbl->QueryInterface + 8))(v26.lpVtbl, v8);
             winrt::check_hresult((signed int *)&v24, v9, (unsigned int *)&v19);
             PersonalizeSettingsTelemetry::TraceLoggingInfo(
               "SetSpotlightWallpaperHelper - Undocked SetActiveWallpaperIndex(%u)",
@@ -110,7 +114,9 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
             v25 = 0LL;
             LODWORD(v19) = 0;
             v20 = 0LL;
-            v11 = (*(__int64 (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v26 + 104LL))(v26, &v25);
+            v11 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 **))v26.lpVtbl->QueryInterface + 13))(
+                    v26.lpVtbl,
+                    &v25);
             winrt::check_hresult((signed int *)&v24, v11, (unsigned int *)&v19);
             v24 = v25;
             winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v24);

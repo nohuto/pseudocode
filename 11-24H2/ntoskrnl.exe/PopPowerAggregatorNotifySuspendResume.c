@@ -41,7 +41,7 @@ NTSTATUS __fastcall PopPowerAggregatorNotifySuspendResume(unsigned __int8 a1)
   }
   PopPowerAggregatorHandleIntentUnsafe((_QWORD *)v3, v2, 0, 0x14u);
 LABEL_7:
-  result = PopReleaseRwLock(&PopPowerAggregatorLock);
+  result = PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   if ( a1 )
   {
     return KeWaitForSingleObject(&word_140F09CA8, Executive, 0, 0, 0LL);

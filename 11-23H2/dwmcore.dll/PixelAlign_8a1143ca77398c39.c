@@ -33,10 +33,10 @@
  *     ?FloorSat@CFloatFPU@@SAHM@Z
  */
 
-int *__fastcall PixelAlign(int *a1, float *a2)
+int *__fastcall PixelAlign(int *a1, _EVENT_DATA_DESCRIPTOR *a2)
 {
   float v2; // xmm3_4
-  int v5; // eax
+  signed __int32 v5; // eax
   float v6; // xmm3_4
   int v7; // eax
   float v8; // xmm3_4
@@ -53,8 +53,8 @@ int *__fastcall PixelAlign(int *a1, float *a2)
   float v20; // [rsp+40h] [rbp+8h]
   float v21; // [rsp+40h] [rbp+8h]
 
-  v2 = *a2;
-  if ( (*(_DWORD *)a2 & 0x7FFFFFFFu) > 0x497FFFF0 )
+  v2 = *(float *)&a2->Ptr;
+  if ( (a2->Ptr & 0x7FFFFFFF) > 0x497FFFF0 )
   {
     v13 = 0LL;
     v13.m128_f32[0] = (float)(int)v2 - v2;
@@ -69,7 +69,7 @@ int *__fastcall PixelAlign(int *a1, float *a2)
   {
     v5 = CFloatFPU::FloorSat(v2);
   }
-  v6 = a2[1];
+  v6 = *((float *)&a2->Ptr + 1);
   *a1 = v5;
   if ( (LODWORD(v6) & 0x7FFFFFFFu) > 0x497FFFF0 )
   {
@@ -86,7 +86,7 @@ int *__fastcall PixelAlign(int *a1, float *a2)
   {
     v7 = CFloatFPU::FloorSat(v6);
   }
-  v8 = a2[2];
+  v8 = *(float *)&a2->Size;
   a1[1] = v7;
   if ( (LODWORD(v8) & 0x7FFFFFFFu) > 0x497FFFF0 )
   {
@@ -103,7 +103,7 @@ int *__fastcall PixelAlign(int *a1, float *a2)
   {
     v9 = CFloatFPU::CeilingSat(v8);
   }
-  v10 = a2[3];
+  v10 = *(float *)&a2->Reserved;
   a1[2] = v9;
   if ( (LODWORD(v10) & 0x7FFFFFFFu) > 0x497FFFF0 )
   {

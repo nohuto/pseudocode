@@ -79,7 +79,7 @@ CVisual *__fastcall CVisual::CVisual(CVisual *this, struct CComposition *a2)
   if ( v5 )
   {
     detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-      (__int64 *)v2 + 21,
+      (_LIST_ENTRY *)(v2 + 168),
       0LL,
       v5);
   }

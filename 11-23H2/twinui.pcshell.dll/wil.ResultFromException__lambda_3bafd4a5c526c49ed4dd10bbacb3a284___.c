@@ -24,7 +24,7 @@ __int64 __fastcall wil::ResultFromException__lambda_3bafd4a5c526c49ed4dd10bbacb3
     {
       break;
     }
-    std::shared_ptr<KBViewInfo>::operator=(v1 - 2, v1);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v1 - 1, v1);
   }
   v4 = *(std::_Ref_count_base **)(*(_QWORD *)(v2 + 440) - 8LL);
   if ( v4 )

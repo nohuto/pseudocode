@@ -224,7 +224,11 @@ __int64 __fastcall IppGetAllBestRouteParameters(
       {
         __fastfail(0xEu);
       }
-      IoQueueWorkItem((PIO_WORKITEM)j[10], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v19);
+      IoQueueWorkItem(
+        (PIO_WORKITEM)j[10],
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        v19);
     }
   }
 LABEL_20:
@@ -619,7 +623,7 @@ LABEL_41:
     {
       if ( !v52 )
       {
-        BestSourceAddressOnHost = IppFindBestSourceAddressOnHost((__int64 *)v54, (int *)v86, (int *)v84, 0);
+        BestSourceAddressOnHost = IppFindBestSourceAddressOnHost((__int64 *)v54, v86, (int *)v84, 0);
         v56 = RouteFromPath;
         v57 = (_QWORD *)BestSourceAddressOnHost;
         v81 = BestSourceAddressOnHost;
@@ -636,7 +640,7 @@ LABEL_41:
         goto LABEL_95;
       }
     }
-    v59 = (PVOID)IppFindBestSourceAddressOnHost((__int64 *)v54, (int *)v86, (int *)P, 1);
+    v59 = (PVOID)IppFindBestSourceAddressOnHost((__int64 *)v54, v86, (int *)P, 1);
     v56 = RouteFromPath;
     if ( v59 == RouteFromPath )
     {
@@ -771,7 +775,7 @@ LABEL_49:
     {
       __fastfail(0xEu);
     }
-    IoQueueWorkItem(*v37, IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v13);
+    IoQueueWorkItem(*v37, (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v13);
     AddressInScope = v82;
   }
   if ( AddressInScope )

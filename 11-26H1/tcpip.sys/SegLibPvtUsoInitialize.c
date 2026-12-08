@@ -6,10 +6,17 @@
  *     RtlUShortAdd
  */
 
-__int64 __fastcall SegLibPvtUsoInitialize(__int64 a1, __int64 a2, char a3, __int64 a4, __int64 a5, __int16 a6, char a7)
+__int64 __fastcall SegLibPvtUsoInitialize(
+        __int64 a1,
+        PNET_BUFFER_LIST a2,
+        char a3,
+        __int64 a4,
+        __int64 a5,
+        __int16 a6,
+        char a7)
 {
-  __int64 v7; // r9
-  _QWORD *v8; // rax
+  PVOID v7; // r9
+  NET_BUFFER *FirstNetBuffer; // rax
   NTSTATUS v9; // ecx
   int v10; // r9d
   __int64 v11; // r10
@@ -22,18 +29,18 @@ __int64 __fastcall SegLibPvtUsoInitialize(__int64 a1, __int64 a2, char a3, __int
   LODWORD(v7) = a5;
   if ( !a5 )
   {
-    v7 = *(_QWORD *)(a2 + 320);
+    v7 = a2->NetBufferListInfo[22];
     if ( !v7 )
     {
       return (unsigned int)-1071448043;
     }
   }
-  v8 = *(_QWORD **)(a2 + 8);
-  if ( !v8 )
+  FirstNetBuffer = a2->FirstNetBuffer;
+  if ( !FirstNetBuffer )
   {
     return (unsigned int)-1071448043;
   }
-  if ( *v8 )
+  if ( FirstNetBuffer->Link.Alignment )
   {
     return (unsigned int)-1071448043;
   }
@@ -41,7 +48,7 @@ __int64 __fastcall SegLibPvtUsoInitialize(__int64 a1, __int64 a2, char a3, __int
   *(_QWORD *)(a1 + 16) = 0LL;
   *(_BYTE *)(a1 + 22) = a3;
   *(_WORD *)(a1 + 16) = ((unsigned int)v7 >> 20) & 0x3FF;
-  if ( (unsigned __int64)(((unsigned int)v7 >> 20) & 0x3FF) + 8 > *(unsigned int *)(*(_QWORD *)(a2 + 8) + 24LL) )
+  if ( (unsigned __int64)(((unsigned int)v7 >> 20) & 0x3FF) + 8 > *(unsigned int *)(a2->Link.Region + 24) )
   {
     return (unsigned int)-1071448043;
   }

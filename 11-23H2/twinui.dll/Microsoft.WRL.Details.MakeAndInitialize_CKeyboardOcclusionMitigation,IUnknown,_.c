@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CKeyboardOcclusion
   volatile signed __int32 *v3; // rdi
   _DWORD *v4; // rdx
   int CanCastTo; // ebx
-  _DWORD *v7; // r9
+  GUID *v7; // r9
   volatile signed __int32 *v8; // r8
   _DWORD *v9; // r9
   CKeyboardOcclusionMitigation *v10; // [rsp+30h] [rbp+8h] BYREF

@@ -7,14 +7,14 @@
  *     ExpApplyPriorityBoost
  */
 
-char __fastcall ExpApplyPrewaitBoost(__int64 a1)
+char __fastcall ExpApplyPrewaitBoost(PERESOURCE a1)
 {
   struct _KTHREAD *CurrentThread; // r10
   int v3; // r8d
   int v4; // eax
   unsigned __int64 v5; // rcx
   int v6; // ecx
-  unsigned int v7; // r9d
+  unsigned int Flag; // r9d
   int Priority; // eax
   int v9; // ecx
   int v10; // edx
@@ -32,19 +32,19 @@ char __fastcall ExpApplyPrewaitBoost(__int64 a1)
     }
   }
   if ( (v4 < 2 && CurrentThread == KeGetCurrentThread() && LODWORD(CurrentThread[1].Timer.TimerListEntry.Flink) || v4 > 1)
-    && (*(_BYTE *)(a1 + 26) & 4) == 0 )
+    && (a1->ReservedLowFlags & 4) == 0 )
   {
     v3 = 4;
   }
-  v7 = *(unsigned __int16 *)(a1 + 26);
+  Flag = a1->Flag;
   Priority = CurrentThread->Priority;
   v9 = v3 | 2;
-  if ( (v7 & 2) != 0 )
+  if ( (Flag & 2) != 0 )
   {
     v9 = v3;
   }
   v10 = v9 | 0xFF00;
-  if ( Priority <= (int)(v7 >> 8) )
+  if ( Priority <= (int)(Flag >> 8) )
   {
     v10 = v9;
   }

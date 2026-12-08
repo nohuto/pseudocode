@@ -9,10 +9,10 @@
 
 void __fastcall lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_::__lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_(__int64 a1)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
 
-  v2 = (__int64 *)(a1 + 24);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)(a1 + 24);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }

@@ -68,7 +68,7 @@ void __fastcall tip::test_data_control<_tip_VDSlideAnimationPerfTest>::~test_dat
   if ( v2 )
   {
     tip::details::test_common_data<1>::end_update(v2 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a1);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a1);
   }
   v3 = (std::_Ref_count_base *)a1[1];
   if ( v3 )

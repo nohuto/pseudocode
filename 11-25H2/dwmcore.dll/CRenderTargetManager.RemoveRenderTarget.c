@@ -49,7 +49,7 @@ void __fastcall CRenderTargetManager::RemoveRenderTarget(CRenderTargetManager *t
       {
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           *((_QWORD **)this + 21),
-          (__int64)a2);
+          (struct ID3D11Texture2D *)a2);
         *((_QWORD *)this + 21) += 8LL;
       }
     }

@@ -14,7 +14,7 @@ __int64 __fastcall CCrossSlideGestureProvider::AddClient(
   _QWORD *v3; // rbx
   __int64 v5; // rdx
   __int64 result; // rax
-  _QWORD *v7; // r8
+  struct IGestureClient **v7; // r8
 
   v3 = (_QWORD *)((char *)this + 272);
   v5 = *((_QWORD *)this + 35);
@@ -26,7 +26,7 @@ __int64 __fastcall CCrossSlideGestureProvider::AddClient(
                    a3),
         (int)result >= 0) )
   {
-    v7 = (_QWORD *)(*v3 + 8 * v3[1]++);
+    v7 = (struct IGestureClient **)(*v3 + 8 * v3[1]++);
     if ( v7 )
     {
       *v7 = a2;

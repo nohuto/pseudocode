@@ -28,51 +28,46 @@ unsigned __int64 __fastcall NtGdiPolyPolyDraw(__int64 a1, void *a2, void *a3, __
   struct _POINTL *v11; // r15
   void *v12; // rdx
   char *v13; // rcx
-  __int64 v14; // r8
-  unsigned int v15; // r13d
-  __int64 v16; // rcx
-  __int64 v17; // r9
-  size_t v18; // r8
-  void *v19; // rdx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 (*v24)(void); // rax
-  unsigned int v25; // edi
-  __int64 (__fastcall *v26)(__int64, struct _POINTL *, _QWORD); // rax
-  __int64 (*v28)(void); // rax
-  int v29; // eax
-  __int64 (*v30)(void); // rax
-  __int64 (*v31)(void); // rax
-  __int64 (*v32)(void); // rax
-  __int64 v33; // r9
-  __int64 (*v34)(void); // rax
-  __int64 v35; // r9
-  unsigned int v36; // [rsp+30h] [rbp-F8h]
+  unsigned int v14; // r13d
+  __int64 i; // rcx
+  size_t v16; // r8
+  void *v17; // rdx
+  __int64 v18; // rcx
+  __int64 (*v19)(void); // rax
+  unsigned int v20; // edi
+  __int64 (__fastcall *v21)(__int64, struct _POINTL *, _QWORD); // rax
+  __int64 (*v23)(void); // rax
+  int v24; // eax
+  __int64 (*v25)(void); // rax
+  __int64 (*v26)(void); // rax
+  __int64 (*v27)(void); // rax
+  __int64 v28; // r9
+  __int64 (*v29)(void); // rax
+  __int64 v30; // r9
+  unsigned int v31; // [rsp+30h] [rbp-F8h]
   unsigned int Buffer; // [rsp+34h] [rbp-F4h] BYREF
-  unsigned int v38; // [rsp+38h] [rbp-F0h]
-  __int64 v39; // [rsp+40h] [rbp-E8h]
-  int v40; // [rsp+48h] [rbp-E0h]
-  int v41; // [rsp+50h] [rbp-D8h]
-  __int64 v42; // [rsp+58h] [rbp-D0h]
-  unsigned int *v43; // [rsp+60h] [rbp-C8h]
-  void *v44; // [rsp+68h] [rbp-C0h]
-  struct _POINTL *v45; // [rsp+70h] [rbp-B8h]
+  unsigned int v33; // [rsp+38h] [rbp-F0h]
+  __int64 v34; // [rsp+40h] [rbp-E8h]
+  int v35; // [rsp+48h] [rbp-E0h]
+  int v36; // [rsp+50h] [rbp-D8h]
+  __int64 v37; // [rsp+58h] [rbp-D0h]
+  unsigned int *v38; // [rsp+60h] [rbp-C8h]
+  void *v39; // [rsp+68h] [rbp-C0h]
+  struct _POINTL *v40; // [rsp+70h] [rbp-B8h]
   void *Src; // [rsp+78h] [rbp-B0h]
-  __int64 v47; // [rsp+80h] [rbp-A8h]
-  _BYTE v48[80]; // [rsp+90h] [rbp-98h] BYREF
+  __int64 v42; // [rsp+80h] [rbp-A8h]
+  _BYTE v43[80]; // [rsp+90h] [rbp-98h] BYREF
 
   v5 = (unsigned int)a4;
-  v36 = a4;
+  v31 = a4;
   Src = a3;
-  v44 = a2;
-  v39 = a1;
-  v47 = a1;
-  v41 = a4;
-  v38 = 0;
+  v39 = a2;
+  v34 = a1;
+  v42 = a1;
+  v36 = a4;
+  v33 = 0;
   PolyPolygonRgnInternal = 1LL;
-  v42 = 1LL;
+  v37 = 1LL;
   Buffer = 0;
   if ( !(_DWORD)a4 )
   {
@@ -80,18 +75,18 @@ unsigned __int64 __fastcall NtGdiPolyPolyDraw(__int64 a1, void *a2, void *a3, __
   }
   if ( a5 == 2 )
   {
-    v28 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 2200LL);
-    if ( v28 )
+    v23 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 24) + 2200LL);
+    if ( v23 )
     {
-      v29 = v28();
+      v24 = v23();
       v9 = -1073741637;
     }
     else
     {
       v9 = -1073741637;
-      v29 = -1073741637;
+      v24 = -1073741637;
     }
-    if ( v29 < 0 || (unsigned int)NtGdiFastPolyPolyline(a1, (__int64)v44, (__int64)a3, (unsigned int)v5) )
+    if ( v24 < 0 || (unsigned int)NtGdiFastPolyPolyline(a1, (__int64)v39, (__int64)a3, (unsigned int)v5) )
     {
       return PolyPolygonRgnInternal;
     }
@@ -117,12 +112,12 @@ unsigned __int64 __fastcall NtGdiPolyPolyDraw(__int64 a1, void *a2, void *a3, __
       p_Buffer = (unsigned int *)PALLOCNOZ((unsigned int)(4 * v5), 1886221383LL, (__int64)a3);
     }
 LABEL_6:
-    v43 = p_Buffer;
+    v38 = p_Buffer;
     if ( p_Buffer )
     {
-      v11 = (struct _POINTL *)v48;
-      v45 = (struct _POINTL *)v48;
-      v40 = 0;
+      v11 = (struct _POINTL *)v43;
+      v40 = (struct _POINTL *)v43;
+      v35 = 0;
       v12 = Src;
       v13 = (char *)Src + 4 * v5;
       if ( v13 < Src || (unsigned __int64)v13 > MmUserProbeAddress )
@@ -130,45 +125,42 @@ LABEL_6:
         *(_BYTE *)MmUserProbeAddress = 0;
       }
       memmove(p_Buffer, v12, 4 * v5);
-      v15 = 0;
-      v38 = 0;
-      v16 = 0LL;
-      v17 = v36;
-      while ( 1 )
+      v14 = 0;
+      v33 = 0;
+      for ( i = 0LL; ; i = (unsigned int)(i + 1) )
       {
-        v40 = v16;
-        if ( (unsigned int)v16 >= v36 )
+        v35 = i;
+        if ( (unsigned int)i >= v31 )
         {
           break;
         }
-        v15 += p_Buffer[v16];
-        v38 = v15;
-        v16 = (unsigned int)(v16 + 1);
+        v14 += p_Buffer[i];
+        v33 = v14;
       }
-      if ( v15 > 0x4E2000 )
+      if ( v14 > 0x4E2000 )
       {
         goto LABEL_19;
       }
-      if ( v15 > 0xA )
+      if ( v14 > 0xA )
       {
-        v11 = (struct _POINTL *)AllocFreeTmpBuffer(8 * v15);
-        v45 = v11;
+        v11 = (struct _POINTL *)AllocFreeTmpBuffer(8 * v14);
+        v40 = v11;
       }
       if ( v11 )
       {
-        v18 = 8LL * v15;
-        v19 = v44;
-        if ( (char *)v44 + v18 < v44 || (unsigned __int64)v44 + v18 > MmUserProbeAddress )
+        v16 = 8LL * v14;
+        v17 = v39;
+        if ( (char *)v39 + v16 < v39 || (unsigned __int64)v39 + v16 > MmUserProbeAddress )
         {
           *(_BYTE *)MmUserProbeAddress = 0;
         }
-        memmove(v11, v19, v18);
+        memmove(v11, v17, v16);
       }
       else
       {
 LABEL_19:
         PolyPolygonRgnInternal = 0LL;
-        v42 = 0LL;
+        v37 = 0LL;
       }
       if ( !PolyPolygonRgnInternal )
       {
@@ -177,81 +169,77 @@ LABEL_19:
       switch ( a5 )
       {
         case 1:
-          v30 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v36, v39, v14, v17) + 24) + 2184LL);
-          if ( v30 )
+          v25 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v31) + 24) + 2184LL);
+          if ( v25 )
           {
-            v9 = v30();
+            v9 = v25();
           }
           if ( v9 < 0 )
           {
             goto LABEL_50;
           }
-          LODWORD(v26) = (unsigned int)GrePolyPolygon(v39, (__int64)v11, (__int64)p_Buffer, v36, v15);
+          LODWORD(v21) = (unsigned int)GrePolyPolygon(v34, (__int64)v11, (__int64)p_Buffer, v31, v14);
           break;
         case 2:
-          v31 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v36, v39, v14, v17) + 24) + 2232LL);
-          if ( v31 )
+          v26 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v31) + 24) + 2232LL);
+          if ( v26 )
           {
-            v9 = v31();
+            v9 = v26();
           }
           if ( v9 < 0 )
           {
             goto LABEL_50;
           }
-          LODWORD(v26) = (unsigned int)GrePolyPolyline(v39, (__int64)v11, (__int64)p_Buffer, v36, v15);
+          LODWORD(v21) = (unsigned int)GrePolyPolyline(v34, (__int64)v11, (__int64)p_Buffer, v31, v14);
           break;
         case 3:
-          v34 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v36, v39, v14, v17) + 24) + 2216LL);
-          if ( v34 )
+          v29 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v31) + 24) + 2216LL);
+          if ( v29 )
           {
-            v9 = v34();
+            v9 = v29();
           }
           if ( v9 < 0 )
           {
             goto LABEL_50;
           }
-          LODWORD(v26) = (unsigned int)GrePolyBezier(v39, (__int64)v11, Buffer, v35);
+          LODWORD(v21) = (unsigned int)GrePolyBezier(v34, (__int64)v11, Buffer, v30);
           break;
         case 4:
-          v32 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v36, v39, v14, v17) + 24) + 2264LL);
-          if ( v32 )
+          v27 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v31) + 24) + 2264LL);
+          if ( v27 )
           {
-            v9 = v32();
+            v9 = v27();
           }
           if ( v9 < 0 )
           {
             goto LABEL_50;
           }
-          LODWORD(v26) = (unsigned int)GrePolylineTo(v39, (__int64)v11, Buffer, v33);
+          LODWORD(v21) = (unsigned int)GrePolylineTo(v34, (__int64)v11, Buffer, v28);
           break;
         case 5:
-          v21 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v36, v39, v14, v17) + 24);
-          v24 = *(__int64 (**)(void))(v21 + 2248);
-          if ( v24 )
+          v18 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v31) + 24);
+          v19 = *(__int64 (**)(void))(v18 + 2248);
+          if ( v19 )
           {
-            v9 = v24();
+            v9 = v19();
           }
           if ( v9 >= 0 )
           {
-            v25 = Buffer;
-            v26 = *(__int64 (__fastcall **)(__int64, struct _POINTL *, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
-                                                                                              v21,
-                                                                                              v20,
-                                                                                              v22,
-                                                                                              v23)
+            v20 = Buffer;
+            v21 = *(__int64 (__fastcall **)(__int64, struct _POINTL *, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v18)
                                                                                           + 24)
                                                                               + 2256LL);
-            if ( v26 )
+            if ( v21 )
             {
-              LODWORD(v26) = v26(v39, v11, v25);
+              LODWORD(v21) = v21(v34, v11, v20);
             }
             break;
           }
           break;
         case 6:
-          PolyPolygonRgnInternal = GreCreatePolyPolygonRgnInternal(v11, (int *)p_Buffer, v36, v39, v15);
+          PolyPolygonRgnInternal = GreCreatePolyPolygonRgnInternal(v11, (int *)p_Buffer, v31, v34, v14);
 LABEL_34:
-          if ( v11 && v11 != (struct _POINTL *)v48 )
+          if ( v11 && v11 != (struct _POINTL *)v43 )
           {
             FreeTmpBuffer((__int64)v11);
           }
@@ -265,7 +253,7 @@ LABEL_50:
           PolyPolygonRgnInternal = 0LL;
           goto LABEL_34;
       }
-      PolyPolygonRgnInternal = (int)v26;
+      PolyPolygonRgnInternal = (int)v21;
       goto LABEL_34;
     }
     return 0LL;

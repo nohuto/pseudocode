@@ -13,7 +13,7 @@
 
 char __fastcall MiLogBadMapper(__int64 a1, int a2, EVENT_DESCRIPTOR *a3)
 {
-  void (__fastcall *v3)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // rax
+  void (__fastcall *v3)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *); // rax
   EVENT_DESCRIPTOR *p_EventDescriptor_8; // rbx
   bool v7; // cc
   __int64 v8; // r8
@@ -58,7 +58,7 @@ char __fastcall MiLogBadMapper(__int64 a1, int a2, EVENT_DESCRIPTOR *a3)
   int v50; // [rsp+104h] [rbp-4h]
   _UNKNOWN *retaddr; // [rsp+120h] [rbp+18h] BYREF
 
-  v3 = (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))&retaddr;
+  v3 = (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))&retaddr;
   p_EventDescriptor_8 = &EventDescriptor_8;
   if ( a3 )
   {
@@ -119,7 +119,7 @@ char __fastcall MiLogBadMapper(__int64 a1, int a2, EVENT_DESCRIPTOR *a3)
       v33 = 1;
       LODWORD(v26) = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
       v3 = TlgAggregateInternalRegisteredProviderEtwCallback;
-      if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v11 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+      if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v11 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
       {
         v12 = 0;
         v13 = (char *)&qword_140038840;

@@ -20,7 +20,7 @@
 // Hidden C++ exception states: #wind=4
 void __fastcall AppCustomizedMenuMap::ResetGlobalTools(RTL_SRWLOCK *this, HWND a2)
 {
-  __int64 *v3; // rdi
+  RTL_SRWLOCK *v3; // rdi
   bool v4; // bl
   const WCHAR *v5; // rax
   int GlobalToolsForApp; // eax
@@ -42,7 +42,7 @@ void __fastcall AppCustomizedMenuMap::ResetGlobalTools(RTL_SRWLOCK *this, HWND a
   RTL_SRWLOCK *v22; // [rsp+98h] [rbp+38h] BYREF
 
   v20 = a2;
-  v3 = (__int64 *)&this[1];
+  v3 = this + 1;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_InputDialDeadlockFix>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_InputDialDeadlockFix>::GetImpl'::`2'::impl) )
   {
     SRWSharedLock::SRWSharedLock((SRWSharedLock *)&v22, this);
@@ -50,7 +50,7 @@ void __fastcall AppCustomizedMenuMap::ResetGlobalTools(RTL_SRWLOCK *this, HWND a
       v3,
       (__int64)&v21,
       &v20);
-    v4 = v21 == *v3;
+    v4 = (PVOID)v21 == v3->Ptr;
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v22);
     if ( !v4 )
     {
@@ -73,7 +73,7 @@ void __fastcall AppCustomizedMenuMap::ResetGlobalTools(RTL_SRWLOCK *this, HWND a
         v3,
         (__int64)&v21,
         &v20);
-      if ( v21 != *v3 )
+      if ( (PVOID)v21 != v3->Ptr )
       {
         v7 = (struct InputDialCustomizedAppToolsInfo *)(v21 + 40);
         MenuSection::SetTools(**(_QWORD **)(v21 + 40), (__int64)&v16);
@@ -100,7 +100,7 @@ void __fastcall AppCustomizedMenuMap::ResetGlobalTools(RTL_SRWLOCK *this, HWND a
       (__int64)&v21,
       &v20);
     v10 = v21;
-    if ( v21 != *v3 )
+    if ( (PVOID)v21 != v3->Ptr )
     {
       v16 = 0LL;
       v17 = 0LL;

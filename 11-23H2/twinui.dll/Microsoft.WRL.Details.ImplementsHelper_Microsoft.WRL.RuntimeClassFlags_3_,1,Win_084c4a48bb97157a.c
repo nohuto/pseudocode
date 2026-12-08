@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 v3; // r9
   _DWORD *v4; // r10
 
-  if ( !InlineIsEqualGUID(a2, &GUID_7a900af8_b975_45f7_8c93_3ae17df5c5d0) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_7a900af8_b975_45f7_8c93_3ae17df5c5d0) )
   {
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncDeferral>,Microsoft::WRL::CloakedIid<Windows::Internal::IComPoolTask>,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncFireCompletion>>::CanCastTo(
              v3 + 8,

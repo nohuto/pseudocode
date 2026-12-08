@@ -20,9 +20,9 @@ __int64 __fastcall RaidRegisterPerfStates(
 {
   _PO_FX_COMPONENT_PERF_INFO *v7; // r14
   ULONG v8; // r10d
-  __int64 v9; // rdx
+  _DEVICE_OBJECT *v9; // rdx
   char *v10; // rdi
-  __int64 v11; // r12
+  _DWORD *DeviceExtension; // r12
   _DWORD *RaidAdapter; // r13
   char v13; // r15
   unsigned int v14; // ebx
@@ -74,14 +74,14 @@ __int64 __fastcall RaidRegisterPerfStates(
   v7 = 0LL;
   v8 = a2;
   v56 = 0LL;
-  v9 = (__int64)a1;
+  v9 = (_DEVICE_OBJECT *)a1;
   v55 = 0LL;
   if ( (a3 & 0x1000) != 0 )
   {
     if ( a4 && !a5 && a6 && (a3 & 0x80u) == 0LL )
     {
       v10 = 0LL;
-      v11 = 0LL;
+      DeviceExtension = 0LL;
       RaidAdapter = 0LL;
       v13 = 1;
       goto LABEL_31;
@@ -90,7 +90,7 @@ __int64 __fastcall RaidRegisterPerfStates(
   }
   v13 = 0;
   v10 = 0LL;
-  v11 = 0LL;
+  DeviceExtension = 0LL;
   RaidAdapter = 0LL;
   if ( !a4 )
   {
@@ -170,14 +170,14 @@ __int64 __fastcall RaidRegisterPerfStates(
     v13 = 0;
   }
   v8 = a2;
-  v9 = (__int64)a1;
+  v9 = (_DEVICE_OBJECT *)a1;
   a3 = v59;
 LABEL_31:
-  v30 = **(_DWORD **)(v9 + 64);
+  v30 = *(_DWORD *)v9->DeviceExtension;
   if ( v30 == 1431193940 )
   {
     v31 = RaidNullReference;
-    v11 = *(_QWORD *)(v9 + 64);
+    DeviceExtension = v9->DeviceExtension;
   }
   else
   {
@@ -311,12 +311,12 @@ LABEL_68:
         v37 = v60;
       }
     }
-    if ( v11 )
+    if ( DeviceExtension )
     {
-      *(_QWORD *)(*(_QWORD *)(v11 + 1872) + 176LL) = v10;
-      *(_DWORD *)(*(_QWORD *)(v11 + 1872) + 168LL) = v55->PerfStateSetsCount;
-      *a6 = *(_QWORD *)(*(_QWORD *)(v11 + 1872) + 176LL);
-      v53 = *(_DWORD *)(*(_QWORD *)(v11 + 1872) + 168LL);
+      *(_QWORD *)(*((_QWORD *)DeviceExtension + 234) + 176LL) = v10;
+      *(_DWORD *)(*((_QWORD *)DeviceExtension + 234) + 168LL) = v55->PerfStateSetsCount;
+      *a6 = *(_QWORD *)(*((_QWORD *)DeviceExtension + 234) + 176LL);
+      v53 = *(_DWORD *)(*((_QWORD *)DeviceExtension + 234) + 168LL);
 LABEL_73:
       *a4 = v53;
       goto LABEL_75;

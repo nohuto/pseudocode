@@ -26,95 +26,92 @@ __int64 __fastcall PDEVOBJ::bMakeSurface(PDEVOBJ *this, struct HOBJ__ *a2)
   __int64 v5; // rcx
   struct Gre::Base::SESSION_GLOBALS *v6; // rbx
   struct _BASEOBJECT *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rcx
-  int (*v12)(void); // rax
+  __int64 v8; // rcx
+  int (*v9)(void); // rax
+  __int64 v10; // rdx
+  __int64 v11; // r8
+  __int64 v12; // r9
   __int64 v13; // rdx
   __int64 v14; // r8
   __int64 v15; // r9
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  unsigned int v19; // ebx
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  void (__fastcall *v23)(__int64, __int64); // rax
-  __int64 (__fastcall *v25)(_QWORD); // rax
-  _OWORD v26[2]; // [rsp+20h] [rbp-59h] BYREF
-  struct _BASEOBJECT *v27; // [rsp+40h] [rbp-39h]
-  _BYTE v28[96]; // [rsp+50h] [rbp-29h] BYREF
+  unsigned int v16; // ebx
+  __int64 v17; // rdx
+  __int64 v18; // r8
+  __int64 v19; // r9
+  void (__fastcall *v20)(__int64, __int64); // rax
+  __int64 (__fastcall *v22)(_QWORD); // rax
+  _OWORD v23[2]; // [rsp+20h] [rbp-59h] BYREF
+  struct _BASEOBJECT *v24; // [rsp+40h] [rbp-39h]
+  _BYTE v25[96]; // [rsp+50h] [rbp-29h] BYREF
 
   v2 = 0;
   if ( *(_QWORD *)(*(_QWORD *)this + 2544LL) )
   {
     return 1LL;
   }
-  ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((ThreadRestrictNewHandlesRegion *)v28);
+  ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((ThreadRestrictNewHandlesRegion *)v25);
   if ( a2
-    || (v25 = *(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)this + 2704LL)) != 0LL
-    && (a2 = (struct HOBJ__ *)v25(*(_QWORD *)(*(_QWORD *)this + 1784LL))) != 0LL )
+    || (v22 = *(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)this + 2704LL)) != 0LL
+    && (a2 = (struct HOBJ__ *)v22(*(_QWORD *)(*(_QWORD *)this + 1784LL))) != 0LL )
   {
     v6 = *(struct Gre::Base::SESSION_GLOBALS **)(W32GetSessionState(v5) + 88);
-    memset(v26, 0, sizeof(v26));
+    memset(v23, 0, sizeof(v23));
     PushThreadGuardedObject(
-      v26,
-      (__int64)v26,
+      v23,
+      (__int64)v23,
       (__int64)UnexpectedThreadTerminationHandler<COLORSPACEREF>::OnUnexpectedThreadTerminationStatic);
     v7 = HmgShareLockCheck2(v6, a2, 5);
-    v27 = v7;
+    v24 = v7;
     if ( v7 )
     {
       *((_DWORD *)v7 + 28) |= 0x80000000;
-      HmgIncrementShareReferenceCount(v27);
-      *(_QWORD *)(*(_QWORD *)this + 2544LL) = v27;
-      if ( !*((_DWORD *)v27 + 24) )
+      HmgIncrementShareReferenceCount(v24);
+      *(_QWORD *)(*(_QWORD *)this + 2544LL) = v24;
+      if ( !*((_DWORD *)v24 + 24) )
       {
-        *((_DWORD *)v27 + 24) = *(_DWORD *)(*(_QWORD *)this + 2092LL);
+        *((_DWORD *)v24 + 24) = *(_DWORD *)(*(_QWORD *)this + 2092LL);
       }
       *(_QWORD *)(*(_QWORD *)(*(_QWORD *)this + 2544LL) + 128LL) = *(_QWORD *)(*(_QWORD *)this + 1792LL);
       if ( (*(_DWORD *)(*(_QWORD *)this + 1808LL) & 0x8000000) != 0 )
       {
-        *((_DWORD *)v27 + 28) |= 0x80000u;
+        *((_DWORD *)v24 + 28) |= 0x80000u;
       }
       HmgShareLockEx(**(_QWORD **)(*(_QWORD *)this + 1792LL), 8, 0);
-      v11 = *(unsigned int *)(*(_QWORD *)this + 40LL);
-      if ( (v11 & 1) != 0 )
+      v8 = *(unsigned int *)(*(_QWORD *)this + 40LL);
+      if ( (v8 & 1) != 0 )
       {
-        v12 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v11, v8, v9, v10) + 24) + 1672LL);
-        if ( v12 )
+        v9 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v8) + 24) + 1672LL);
+        if ( v9 )
         {
-          if ( v12() >= 0 )
+          if ( v9() >= 0 )
           {
-            GreMovePointer(*(_QWORD *)this, v13, v14, v15);
+            GreMovePointer(*(_QWORD *)this, v10, v11, v12);
           }
         }
       }
       PDEVOBJ::vFilterDriverHooks(this);
-      v19 = (unsigned int)bSpEnableSprites(*(_QWORD *)this, v16, v17, v18);
-      vEnableSynchronize(*(_QWORD *)this, v20, v21, v22);
-      v23 = *(void (__fastcall **)(__int64, __int64))(*(_QWORD *)this + 1760LL);
-      if ( v23 )
+      v16 = (unsigned int)bSpEnableSprites(*(_QWORD *)this, v13, v14, v15);
+      vEnableSynchronize(*(_QWORD *)this, v17, v18, v19);
+      v20 = *(void (__fastcall **)(__int64, __int64))(*(_QWORD *)this + 1760LL);
+      if ( v20 )
       {
-        v23(
+        v20(
           (*(_QWORD *)(*(_QWORD *)this + 2544LL) + 24LL) & -(__int64)(*(_QWORD *)(*(_QWORD *)this + 2544LL) != 0LL),
           4LL);
       }
-      if ( v27 )
+      if ( v24 )
       {
-        HmgDecrementShareReferenceCountEx(v27, 0LL);
+        HmgDecrementShareReferenceCountEx(v24, 0LL);
       }
-      v2 = v19;
+      v2 = v16;
     }
-    PopThreadGuardedObject(v26);
-    ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((ThreadRestrictNewHandlesRegion *)v28);
+    PopThreadGuardedObject(v23);
+    ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((ThreadRestrictNewHandlesRegion *)v25);
     return v2;
   }
   else
   {
-    ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((ThreadRestrictNewHandlesRegion *)v28);
+    ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((ThreadRestrictNewHandlesRegion *)v25);
     return 0LL;
   }
 }

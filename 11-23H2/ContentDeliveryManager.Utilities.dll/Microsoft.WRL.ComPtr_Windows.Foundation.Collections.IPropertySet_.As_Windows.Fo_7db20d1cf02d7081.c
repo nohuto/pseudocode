@@ -28,6 +28,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPro
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return v4(v3, &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca, a2);
 }

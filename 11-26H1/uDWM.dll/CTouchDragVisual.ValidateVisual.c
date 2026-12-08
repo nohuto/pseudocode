@@ -28,7 +28,7 @@ __int64 __fastcall CTouchDragVisual::ValidateVisual(CTouchDragVisual *this)
   int v11; // eax
   unsigned int v12; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  int v15; // [rsp+40h] [rbp+8h] BYREF
+  struct tagPOINT v15; // [rsp+40h] [rbp+8h] BYREF
 
   if ( (*___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v15) & *((_DWORD *)this + 8)) != 0 )
   {

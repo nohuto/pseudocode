@@ -54,7 +54,15 @@ __int64 __fastcall IoRevokeHandlesForProcess(__int64 a1, _EX_RUNDOWN_REF *a2)
   LODWORD(v16[2]) = 1;
   *(_QWORD *)&v16[12] = 1LL;
   *(_QWORD *)&v16[12] = PsGetCurrentSilo();
-  v6 = ObOpenObjectByNameEx((__int64)v10, (__int64)IoFileObjectType, 0, 0LL, 0, (__int64)v16, *(PESILO *)&v16[12], &v17);
+  v6 = ObOpenObjectByNameEx(
+         (__int64)v10,
+         (POBJECT_TYPE)IoFileObjectType,
+         0,
+         0LL,
+         0,
+         (__int64)v16,
+         *(PESILO *)&v16[12],
+         &v17);
   if ( LODWORD(v16[2]) == -1096154543 )
   {
     v6 = v16[1];

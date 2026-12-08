@@ -18,7 +18,7 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
         unsigned int *a4,
         struct IUnknown **a5)
 {
-  char *v5; // rdi
+  bool *v5; // rdi
   __int64 v11; // rax
   struct IWarpPalLockSubresourceExtension *v12; // rbx
   __int64 v13; // rax
@@ -30,7 +30,7 @@ bool __fastcall CD2DBitmap::TryFastWarpLock(
   struct D3D10_MAPPED_TEXTURE2D v19; // [rsp+38h] [rbp-70h] BYREF
   _BYTE v20[16]; // [rsp+48h] [rbp-60h] BYREF
 
-  v5 = (char *)this + 238;
+  v5 = (bool *)this + 238;
   *a2 = 0LL;
   *a3 = 0;
   *a4 = 0;

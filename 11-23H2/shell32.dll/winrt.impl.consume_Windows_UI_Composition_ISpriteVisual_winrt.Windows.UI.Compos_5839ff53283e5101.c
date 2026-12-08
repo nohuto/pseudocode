@@ -11,12 +11,14 @@
  */
 
 __int64 __fastcall winrt::impl::consume_Windows_UI_Composition_ISpriteVisual<winrt::Windows::UI::Composition::ISpriteVisual>::Brush(
-        _QWORD *a1,
+        struct IInspectable *a1,
         _QWORD *a2)
 {
   __int64 result; // rax
 
-  result = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*a1 + 56LL))(*a1, *a2);
+  result = (*((__int64 (__fastcall **)(struct IInspectableVtbl *, _QWORD))a1->lpVtbl->QueryInterface + 7))(
+             a1->lpVtbl,
+             *a2);
   if ( (int)result < 0 )
   {
     winrt::throw_hresult(result);

@@ -44,7 +44,7 @@ __int64 __fastcall IPsecReceiveSecureNbl(
   __int64 v22; // rcx
   __int64 v23; // rcx
   int v24; // eax
-  unsigned int v25; // ecx
+  int v25; // ecx
   unsigned __int16 v26; // r10
   __int64 v27; // xmm0_8
   int v28; // eax
@@ -112,11 +112,11 @@ __int64 __fastcall IPsecReceiveSecureNbl(
     WfpReportSysErrorAsNtStatus(v16, "IPsecReceiveSecureNbl", -1073741285);
 LABEL_31:
     NetioRetreatNetBuffer(NetBufferList->FirstNetBuffer, *(_DWORD *)v40, 0);
-    IpSecSetSecurityContext((__int64)NetBufferList, 0LL);
+    IpSecSetSecurityContext(NetBufferList, 0LL);
     return NdisReserved2;
   }
   IppReceiveEspNbl(
-    (__int64)NetBufferList,
+    NetBufferList,
     a2,
     a2 != 2 ? 0x29 : 0,
     (__int64)v39,
@@ -174,10 +174,7 @@ LABEL_31:
     }
     else
     {
-      IPHeaderFromNetBufferList = (char *)IPSecGetIPHeaderFromNetBufferList(
-                                            (__int64)NetBufferList,
-                                            v47,
-                                            *a10 != 4 ? 0x29 : 0);
+      IPHeaderFromNetBufferList = (char *)IPSecGetIPHeaderFromNetBufferList(NetBufferList, v47, *a10 != 4 ? 0x29 : 0);
       if ( *a10 == 4 )
       {
         LODWORD(v45) = 4;

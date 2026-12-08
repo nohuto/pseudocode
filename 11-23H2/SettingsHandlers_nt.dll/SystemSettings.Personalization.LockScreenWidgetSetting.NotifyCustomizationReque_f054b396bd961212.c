@@ -18,7 +18,7 @@
 void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::NotifyCustomizationRequested__ResumeCoro_1(
         __int64 a1)
 {
-  WCHAR *v1; // rdx
+  IMAGE_DOS_HEADER *v1; // rdx
   _QWORD *v2; // rax
 
   try

@@ -16,7 +16,7 @@ NTSTATUS IoSetActivityIdIrp(PIRP Irp, LPCGUID Guid)
   _WORD *IrpExtension; // rax
 
   v4 = 0;
-  IrpExtension = IopAllocateIrpExtension((__int64)Irp, 0);
+  IrpExtension = IopAllocateIrpExtension(Irp, 0);
   if ( IrpExtension )
   {
     if ( Guid )

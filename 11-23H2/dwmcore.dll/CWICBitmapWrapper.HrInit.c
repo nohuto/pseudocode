@@ -79,7 +79,7 @@ __int64 __fastcall CWICBitmapWrapper::HrInit(CWICBitmapWrapper *this, struct IWI
             v15 = v19;
             *((float *)this + 28) = v18;
             *((float *)this + 29) = v15;
-            wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=((__int64 *)this + 20, (__int64)a2);
+            wil::com_ptr_t<IWICBitmapSource,wil::err_returncode_policy>::operator=((__int64 *)this + 20, a2);
           }
         }
       }

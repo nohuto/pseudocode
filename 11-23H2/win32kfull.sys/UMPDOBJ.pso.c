@@ -42,19 +42,19 @@
 
 __int64 __fastcall UMPDOBJ::pso(UMPDOBJ *this, struct _DDIOBJMAP *a2, struct _SURFOBJ **a3)
 {
-  __int128 *v3; // rbx
+  struct _SURFOBJ *v3; // rbx
   __int64 v7; // rcx
   __int64 v8; // r8
   __int64 v9; // r9
-  char *v10; // rdi
+  PVOID pvBits; // rdi
   UMPDOBJ *v11; // rcx
   char v12; // r9
   int v13; // r10d
-  __int64 v14; // rax
+  HDEV hdev; // rax
   __int128 v15; // xmm1
   __int128 v16; // xmm1
-  char *v17; // rcx
-  __int64 v18; // rax
+  PVOID v17; // rcx
+  char *v18; // rax
   int v20; // [rsp+48h] [rbp-29h] BYREF
   int v21; // [rsp+4Ch] [rbp-25h] BYREF
   __int64 v22; // [rsp+50h] [rbp-21h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall UMPDOBJ::pso(UMPDOBJ *this, struct _DDIOBJMAP *a2, struct _SU
   __int128 v27; // [rsp+98h] [rbp+27h]
   void *v28; // [rsp+E8h] [rbp+77h] BYREF
 
-  v3 = (__int128 *)*a3;
+  v3 = *a3;
   if ( !*a3 )
   {
     if ( *((_DWORD *)this + 110) )
@@ -78,7 +78,7 @@ __int64 __fastcall UMPDOBJ::pso(UMPDOBJ *this, struct _DDIOBJMAP *a2, struct _SU
     }
     return 1LL;
   }
-  if ( *(_QWORD *)v3 >= (unsigned __int64)MmSystemRangeStart )
+  if ( v3->dhsurf >= MmSystemRangeStart )
   {
     if ( (unsigned int)dword_1C035A1B8 > 5 && tlgKeywordOn((__int64)&dword_1C035A1B8, 0x400000000000LL) )
     {
@@ -99,51 +99,51 @@ __int64 __fastcall UMPDOBJ::pso(UMPDOBJ *this, struct _DDIOBJMAP *a2, struct _SU
     return 0LL;
   }
   UMPDOBJ::vServer((UMPDOBJ *)MmSystemRangeStart, *a3);
-  v10 = (char *)*((_QWORD *)v3 + 6);
-  v28 = v10;
-  if ( v10
-    && !*((_WORD *)v3 + 38)
-    && (unsigned int)UMPDOBJ::bNeedThunk(this, v10)
+  pvBits = v3->pvBits;
+  v28 = pvBits;
+  if ( pvBits
+    && !v3->iType
+    && (unsigned int)UMPDOBJ::bNeedThunk(this, pvBits)
     && (!*((_DWORD *)this + 110) || !v13)
     && !v12 )
   {
-    if ( !(unsigned int)UMPDOBJ::ThunkMemBlock(v11, (const void **)&v28, *((_DWORD *)v3 + 10)) )
+    if ( !(unsigned int)UMPDOBJ::ThunkMemBlock(v11, (const void **)&v28, v3->cjBits) )
     {
       return 0LL;
     }
-    v10 = (char *)v28;
+    pvBits = v28;
   }
-  v14 = *((_QWORD *)v3 + 3);
-  v15 = v3[1];
-  v23 = *v3;
+  hdev = v3->hdev;
+  v15 = *(_OWORD *)&v3->dhpdev;
+  v23 = *(_OWORD *)&v3->dhsurf;
   v24 = v15;
-  v16 = v3[3];
-  v25 = v3[2];
+  v16 = *(_OWORD *)&v3->pvBits;
+  v25 = *(_OWORD *)&v3->sizlBitmap.cx;
   v26 = v16;
-  v27 = v3[4];
-  if ( v14 )
+  v27 = *(_OWORD *)&v3->lDelta;
+  if ( hdev )
   {
-    *((_QWORD *)&v24 + 1) = *(_QWORD *)(v14 + 16);
+    *((_QWORD *)&v24 + 1) = *((_QWORD *)hdev + 2);
   }
-  v17 = (char *)*((_QWORD *)v3 + 6);
-  if ( v10 != v17 )
+  v17 = v3->pvBits;
+  if ( pvBits != v17 )
   {
-    v18 = *((_QWORD *)v3 + 7) - (_QWORD)v17;
-    *(_QWORD *)&v26 = v10;
-    *((_QWORD *)&v26 + 1) = &v10[v18];
+    v18 = (char *)((char *)v3->pvScan0 - (char *)v17);
+    *(_QWORD *)&v26 = pvBits;
+    *((_QWORD *)&v26 + 1) = &v18[(_QWORD)pvBits];
   }
   if ( !(unsigned int)UMPDOBJ::ThunkDDIOBJ(this, a2, (const void **)a3, 0x50u, &v23) )
   {
     return 0LL;
   }
-  if ( v10 == *((char **)v3 + 6) )
+  if ( pvBits == v3->pvBits )
   {
 LABEL_26:
     if ( *((_DWORD *)this + 110) )
     {
       UnexpectedThreadTerminationHandler<SURFREF>::UnexpectedThreadTerminationHandler<SURFREF>(&v23);
       *(_QWORD *)&v25 = (char *)v3 - 24;
-      INC_SHARE_REF_CNT((__int64)v3 - 24);
+      INC_SHARE_REF_CNT((__int64)&v3[-1].pvScan0);
       INC_SHARE_REF_CNT(v25);
       *(_WORD *)(v25 + 14) |= 0x4000u;
       if ( (_QWORD)v25 )
@@ -156,8 +156,8 @@ LABEL_26:
   }
   if ( *((_DWORD *)this + 110) )
   {
-    *((_QWORD *)v3 + 7) = *((_QWORD *)&v26 + 1);
-    *((_QWORD *)v3 + 6) = v10;
+    v3->pvScan0 = (PVOID)*((_QWORD *)&v26 + 1);
+    v3->pvBits = pvBits;
     goto LABEL_26;
   }
   return 1LL;

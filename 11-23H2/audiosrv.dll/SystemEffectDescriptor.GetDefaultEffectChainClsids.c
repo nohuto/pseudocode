@@ -32,7 +32,7 @@ __int64 __fastcall SystemEffectDescriptor::GetDefaultEffectChainClsids(
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   LPVOID pv; // [rsp+30h] [rbp+8h] BYREF
 
-  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)a2);
+  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((struct _GUID *)a2);
   *a3 = 0;
   v8 = *((_QWORD *)this + 2);
   if ( !v8 )

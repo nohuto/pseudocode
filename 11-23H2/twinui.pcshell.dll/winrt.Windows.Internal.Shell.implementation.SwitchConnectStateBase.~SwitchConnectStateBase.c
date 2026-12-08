@@ -11,11 +11,11 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::~SwitchConnectStateBase(
         winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase *this)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
   std::_Ref_count_base *v3; // rcx
 
-  v2 = (__int64 *)((char *)this + 24);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)((char *)this + 24);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }
@@ -26,6 +26,6 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
   }
   if ( *(_QWORD *)this )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this);
   }
 }

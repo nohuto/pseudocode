@@ -7,164 +7,163 @@
  *     ZwQueryInformationThread
  */
 
-__int64 __fastcall DbgUiConvertStateChangeStructureWorker(int *a1, __int64 a2, char a3)
+__int64 __fastcall DbgUiConvertStateChangeStructureWorker(PDBGUI_WAIT_STATE_CHANGE a1, LPDEBUG_EVENT a2, char a3)
 {
-  int v4; // edx
-  int v5; // edx
-  int v6; // edx
-  int v7; // edx
+  DBG_STATE NewState; // edx
+  __int32 v5; // edx
+  __int32 v6; // edx
+  __int32 v7; // edx
   int v8; // edx
   int v9; // edx
   int v10; // edx
   int v11; // edx
-  _OWORD *v12; // rax
-  _QWORD *v13; // rdx
+  _DBGUI_WAIT_STATE_CHANGE::$DFB751F30B0DF5AABE51A2ACC3EC5D08 *p_StateInfo; // rax
+  _DEBUG_EVENT::$1CA59A7E570F154F98F56770E4FE79B4 *p_u; // rdx
   int v15; // edx
   NTSTATUS InformationThread; // eax
-  __int64 v17; // rcx
-  __int16 v18; // di
-  __int16 v19; // ax
+  _EXCEPTION_RECORD *v17; // rcx
+  WORD v18; // di
+  WORD v19; // ax
   NTSTATUS v20; // eax
-  __int64 v21; // rcx
+  unsigned __int64 v21; // rcx
   _OWORD ThreadInformation[2]; // [rsp+30h] [rbp-38h] BYREF
   __int64 v23; // [rsp+50h] [rbp-18h]
   int v24; // [rsp+58h] [rbp-10h]
 
   v23 = 0LL;
   v24 = 0;
-  *(_DWORD *)(a2 + 4) = a1[2];
-  *(_DWORD *)(a2 + 8) = a1[4];
-  v4 = *a1;
+  a2->dwProcessId = (DWORD)a1->AppClientId.UniqueProcess;
+  a2->dwThreadId = (DWORD)a1->AppClientId.UniqueThread;
+  NewState = a1->NewState;
   memset(ThreadInformation, 0, sizeof(ThreadInformation));
-  v5 = v4 - 2;
+  v5 = NewState - 2;
   if ( !v5 )
   {
-    *(_DWORD *)a2 = 2;
-    *(_QWORD *)(a2 + 16) = *((_QWORD *)a1 + 3);
-    *(_QWORD *)(a2 + 32) = *((_QWORD *)a1 + 5);
+    a2->dwDebugEventCode = 2;
+    a2->u.CreateThread.hThread = a1->StateInfo.CreateThread.HandleToThread;
+    a2->u.Exception.ExceptionRecord.ExceptionAddress = a1->StateInfo.Exception.ExceptionRecord.ExceptionAddress;
     InformationThread = ZwQueryInformationThread(
-                          *((HANDLE *)a1 + 3),
+                          a1->StateInfo.CreateThread.HandleToThread,
                           ThreadBasicInformation,
                           ThreadInformation,
                           0x30u,
                           0LL);
-    v17 = *((_QWORD *)&ThreadInformation[0] + 1);
+    v17 = (_EXCEPTION_RECORD *)*((_QWORD *)&ThreadInformation[0] + 1);
     if ( InformationThread < 0 )
     {
       v17 = 0LL;
     }
-    *(_QWORD *)(a2 + 24) = v17;
+    a2->u.Exception.ExceptionRecord.ExceptionRecord = v17;
     return 0LL;
   }
   v6 = v5 - 1;
   if ( !v6 )
   {
-    *(_DWORD *)a2 = 3;
-    *(_QWORD *)(a2 + 24) = *((_QWORD *)a1 + 3);
-    *(_QWORD *)(a2 + 32) = *((_QWORD *)a1 + 4);
-    *(_QWORD *)(a2 + 16) = *((_QWORD *)a1 + 6);
-    *(_QWORD *)(a2 + 40) = *((_QWORD *)a1 + 7);
-    *(_DWORD *)(a2 + 48) = a1[16];
-    *(_DWORD *)(a2 + 52) = a1[17];
-    *(_QWORD *)(a2 + 64) = *((_QWORD *)a1 + 10);
-    v20 = ZwQueryInformationThread(*((HANDLE *)a1 + 4), ThreadBasicInformation, ThreadInformation, 0x30u, 0LL);
+    a2->dwDebugEventCode = 3;
+    *(_OWORD *)&a2->u.DebugString.fUnicode = *(_OWORD *)&a1->StateInfo.Exception.ExceptionRecord.ExceptionCode;
+    a2->u.CreateThread.hThread = a1->StateInfo.CreateProcessInfo.NewProcess.FileHandle;
+    *(_OWORD *)(&a2->u.RipInfo + 3) = *((_OWORD *)&a1->StateInfo.UnloadDll + 2);
+    a2->u.Exception.ExceptionRecord.ExceptionInformation[2] = a1->StateInfo.Exception.ExceptionRecord.ExceptionInformation[3];
+    v20 = ZwQueryInformationThread(
+            a1->StateInfo.Exception.ExceptionRecord.ExceptionRecord,
+            ThreadBasicInformation,
+            ThreadInformation,
+            0x30u,
+            0LL);
     v21 = *((_QWORD *)&ThreadInformation[0] + 1);
-    *(_QWORD *)(a2 + 72) = 0LL;
+    a2->u.Exception.ExceptionRecord.ExceptionInformation[3] = 0LL;
     if ( v20 < 0 )
     {
       v21 = 0LL;
     }
-    *(_WORD *)(a2 + 80) = 1;
-    *(_QWORD *)(a2 + 56) = v21;
+    a2->u.CreateProcessInfo.fUnicode = 1;
+    a2->u.Exception.ExceptionRecord.ExceptionInformation[1] = v21;
     return 0LL;
   }
   v7 = v6 - 1;
   if ( !v7 )
   {
-    *(_DWORD *)a2 = 4;
+    a2->dwDebugEventCode = 4;
     goto LABEL_29;
   }
   v8 = v7 - 1;
   if ( !v8 )
   {
-    *(_DWORD *)a2 = 5;
+    a2->dwDebugEventCode = 5;
 LABEL_29:
-    *(_DWORD *)(a2 + 16) = a1[6];
+    a2->u.Exception.ExceptionRecord.ExceptionCode = a1->StateInfo.Exception.ExceptionRecord.ExceptionCode;
     return 0LL;
   }
   v9 = v8 - 1;
   if ( !v9 || (v10 = v9 - 1) == 0 || (v11 = v10 - 1) == 0 )
   {
-    v12 = a1 + 6;
-    v13 = (_QWORD *)(a2 + 16);
-    if ( a1[6] == 1073807370 )
+    p_StateInfo = &a1->StateInfo;
+    p_u = &a2->u;
+    if ( a1->StateInfo.Exception.ExceptionRecord.ExceptionCode == 1073807370 )
     {
       v18 = 0;
-      *(_DWORD *)a2 = 8;
+      a2->dwDebugEventCode = 8;
       if ( a3 )
       {
         v18 = 1;
-        *v13 = *((_QWORD *)a1 + 8);
-        v19 = 2 * *((_WORD *)a1 + 28);
+        p_u->CreateThread.hThread = (HANDLE)a1->StateInfo.Exception.ExceptionRecord.ExceptionInformation[1];
+        v19 = 2 * *((_WORD *)&a1->StateInfo.UnloadDll + 16);
       }
       else
       {
-        *v13 = *((_QWORD *)a1 + 10);
-        v19 = *((_WORD *)a1 + 36);
+        p_u->CreateThread.hThread = a1->StateInfo.CreateProcessInfo.NewProcess.InitialThread.StartAddress;
+        v19 = *((_WORD *)&a1->StateInfo.UnloadDll + 24);
       }
     }
     else
     {
-      if ( *(_DWORD *)v12 != 1073807366 )
+      if ( p_StateInfo->Exception.ExceptionRecord.ExceptionCode != 1073807366 )
       {
-        if ( *(_DWORD *)v12 == 1073807367 )
+        if ( p_StateInfo->Exception.ExceptionRecord.ExceptionCode == 1073807367 )
         {
-          *(_DWORD *)a2 = 9;
-          *(_DWORD *)(a2 + 20) = a1[16];
-          *(_DWORD *)v13 = a1[14];
+          a2->dwDebugEventCode = 9;
+          a2->u.Exception.ExceptionRecord.ExceptionFlags = a1->StateInfo.CreateProcessInfo.NewProcess.DebugInfoFileOffset;
+          p_u->Exception.ExceptionRecord.ExceptionCode = *((_DWORD *)&a1->StateInfo.UnloadDll + 8);
         }
         else
         {
-          *(_DWORD *)a2 = 1;
-          *(_OWORD *)v13 = *v12;
-          *(_OWORD *)(a2 + 32) = *(_OWORD *)(a1 + 10);
-          *(_OWORD *)(a2 + 48) = *(_OWORD *)(a1 + 14);
-          *(_OWORD *)(a2 + 64) = *(_OWORD *)(a1 + 18);
-          *(_OWORD *)(a2 + 80) = *(_OWORD *)(a1 + 22);
-          *(_OWORD *)(a2 + 96) = *(_OWORD *)(a1 + 26);
-          *(_OWORD *)(a2 + 112) = *(_OWORD *)(a1 + 30);
-          *(_OWORD *)(a2 + 128) = *(_OWORD *)(a1 + 34);
-          *(_OWORD *)(a2 + 144) = *(_OWORD *)(a1 + 38);
-          *(_QWORD *)(a2 + 160) = *((_QWORD *)a1 + 21);
-          *(_DWORD *)(a2 + 168) = a1[44];
+          a2->dwDebugEventCode = 1;
+          *(_OWORD *)&p_u->Exception.ExceptionRecord.ExceptionCode = *(_OWORD *)&p_StateInfo->Exception.ExceptionRecord.ExceptionCode;
+          *((_OWORD *)&a2->u.RipInfo + 1) = *((_OWORD *)&a1->StateInfo.UnloadDll + 1);
+          *((_OWORD *)&a2->u.RipInfo + 2) = *((_OWORD *)&a1->StateInfo.UnloadDll + 2);
+          *((_OWORD *)&a2->u.RipInfo + 3) = *((_OWORD *)&a1->StateInfo.UnloadDll + 3);
+          *((_OWORD *)&a2->u.RipInfo + 4) = *((_OWORD *)&a1->StateInfo.UnloadDll + 4);
+          *((_OWORD *)&a2->u.RipInfo + 5) = *((_OWORD *)&a1->StateInfo.UnloadDll + 5);
+          *((_OWORD *)&a2->u.RipInfo + 6) = *((_OWORD *)&a1->StateInfo.UnloadDll + 6);
+          *((_OWORD *)&a2->u.RipInfo + 7) = *((_OWORD *)&a1->StateInfo.UnloadDll + 7);
+          *((_OWORD *)&a2->u.RipInfo + 8) = *((_OWORD *)&a1->StateInfo.UnloadDll + 8);
+          a2->u.Exception.ExceptionRecord.ExceptionInformation[14] = a1->StateInfo.Exception.ExceptionRecord.ExceptionInformation[14];
+          a2->u.Exception.dwFirstChance = a1->StateInfo.Exception.FirstChance;
         }
         return 0LL;
       }
-      *(_DWORD *)a2 = 8;
+      a2->dwDebugEventCode = 8;
       v18 = 0;
-      *v13 = *((_QWORD *)a1 + 8);
-      v19 = *((_WORD *)a1 + 28);
+      p_u->CreateThread.hThread = (HANDLE)a1->StateInfo.Exception.ExceptionRecord.ExceptionInformation[1];
+      v19 = *((_WORD *)&a1->StateInfo.UnloadDll + 16);
     }
-    *(_WORD *)(a2 + 26) = v19;
-    *(_WORD *)(a2 + 24) = v18;
+    a2->u.DebugString.nDebugStringLength = v19;
+    a2->u.DebugString.fUnicode = v18;
     return 0LL;
   }
   v15 = v11 - 1;
   if ( !v15 )
   {
-    *(_DWORD *)a2 = 6;
-    *(_QWORD *)(a2 + 24) = *((_QWORD *)a1 + 4);
-    *(_QWORD *)(a2 + 16) = *((_QWORD *)a1 + 3);
-    *(_DWORD *)(a2 + 32) = a1[10];
-    *(_DWORD *)(a2 + 36) = a1[11];
-    *(_QWORD *)(a2 + 40) = *((_QWORD *)a1 + 6);
-    *(_WORD *)(a2 + 48) = 1;
+    a2->dwDebugEventCode = 6;
+    *(_OWORD *)&a2->u.Exception.ExceptionRecord.ExceptionCode = *(_OWORD *)&a1->StateInfo.Exception.ExceptionRecord.ExceptionCode;
+    *((_OWORD *)&a2->u.RipInfo + 1) = *((_OWORD *)&a1->StateInfo.UnloadDll + 1);
+    a2->u.LoadDll.fUnicode = 1;
     return 0LL;
   }
   if ( v15 == 1 )
   {
-    *(_DWORD *)a2 = 7;
-    *(_QWORD *)(a2 + 16) = *((_QWORD *)a1 + 3);
+    a2->dwDebugEventCode = 7;
+    a2->u.CreateThread.hThread = a1->StateInfo.CreateThread.HandleToThread;
     return 0LL;
   }
   return 3221225473LL;

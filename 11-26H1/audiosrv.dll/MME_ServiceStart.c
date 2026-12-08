@@ -9,11 +9,11 @@
 
 __int64 MME_ServiceStart(void)
 {
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, (__int64)&WPP_62e65b1aa5e43d79debbf88575ed7e0c_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_62e65b1aa5e43d79debbf88575ed7e0c_Traceguids);
   }
   if ( !ConvertStringSidToSidW(L"S-1-5-80-2676549577-1911656217-2625096541-4178041876-1366760775", &AudiosrvSid) )
   {

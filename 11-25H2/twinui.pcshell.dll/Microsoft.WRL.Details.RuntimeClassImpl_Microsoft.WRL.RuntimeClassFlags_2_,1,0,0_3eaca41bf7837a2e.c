@@ -13,27 +13,27 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindowExternal,IClassicWindowContainer,Microsoft::WRL::FtmBase>::QueryInterface(
         __int64 a1,
-        _DWORD *a2,
-        _QWORD *a3)
+        GUID *a2,
+        _QWORD *a3,
+        __int64 a4)
 {
-  unsigned int v3; // ebx
+  unsigned int v4; // ebx
   int CanCastTo; // edi
 
-  v3 = 0;
+  v4 = 0;
   *a3 = 0LL;
-  if ( *a2
-    || a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 != __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    if ( *a2 == -1017268895
-      && a2[1] == *(_DWORD *)&GUID_c35db561_0af2_4088_9ed1_69346fc51012.Data2
-      && a2[2] == *(_DWORD *)GUID_c35db561_0af2_4088_9ed1_69346fc51012.Data4
-      && a2[3] == *(_DWORD *)&GUID_c35db561_0af2_4088_9ed1_69346fc51012.Data4[4]
-      || (a1 += 8LL, *a2 == -212063108)
-      && a2[1] == *(_DWORD *)&GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb.Data2
-      && a2[2] == *(_DWORD *)GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb.Data4
-      && a2[3] == *(_DWORD *)&GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb.Data4[4] )
+    if ( a2->Data1 == -1017268895
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_c35db561_0af2_4088_9ed1_69346fc51012.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_c35db561_0af2_4088_9ed1_69346fc51012.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_c35db561_0af2_4088_9ed1_69346fc51012.Data4[4]
+      || (a1 += 8LL, a2->Data1 == -212063108)
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_f35c2c7c_f4ba_416d_9028_9bf3fab447bb.Data4[4] )
     {
       *a3 = a1;
       CanCastTo = 0;
@@ -53,6 +53,6 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     return (unsigned int)CanCastTo;
   }
   *a3 = a1;
-  (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
-  return v3;
+  (*(void (__fastcall **)(__int64, GUID *, _QWORD *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a4);
+  return v4;
 }

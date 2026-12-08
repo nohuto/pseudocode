@@ -25,14 +25,14 @@ __int64 __fastcall _AllocStringWorker<CTCoAllocPolicy>(
         __int64 a1,
         __int64 a2,
         const WCHAR *a3,
-        unsigned __int64 a4,
+        struct _TOKEN_SECURITY_ATTRIBUTE_V1 *a4,
         int a5,
         _QWORD *a6)
 {
   unsigned __int64 v6; // rdi
   unsigned int v9; // ebx
   const WCHAR *v10; // r9
-  __int64 v11; // rdx
+  unsigned __int64 v11; // rdx
   unsigned __int64 v12; // rdx
   __int64 v13; // r10
   signed __int64 v14; // r9
@@ -46,9 +46,9 @@ __int64 __fastcall _AllocStringWorker<CTCoAllocPolicy>(
   _WORD *v23; // rax
   unsigned __int64 v24; // r8
 
-  v6 = a4 + 1;
+  v6 = (unsigned __int64)&a4->Name.Length + 1;
   *a6 = 0LL;
-  if ( a4 + 1 >= a4 && (*a6 = 0LL, is_mul_ok(v6, 2uLL)) )
+  if ( (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)&a4->Name.Length + 1) >= a4 && (*a6 = 0LL, is_mul_ok(v6, 2uLL)) )
   {
     v23 = CoTaskMemAlloc(2 * v6);
     *a6 = v23;
@@ -60,7 +60,7 @@ __int64 __fastcall _AllocStringWorker<CTCoAllocPolicy>(
         *v23 = 0;
         return 0;
       }
-      else if ( a4 >= 0x7FFFFFFF )
+      else if ( (unsigned __int64)a4 >= 0x7FFFFFFF )
       {
         v9 = 0;
         if ( v6 )
@@ -75,7 +75,7 @@ __int64 __fastcall _AllocStringWorker<CTCoAllocPolicy>(
         {
           v10 = a3;
         }
-        v11 = a4 & -(__int64)(a3 != 0LL);
+        v11 = (unsigned __int64)a4 & -(__int64)(a3 != 0LL);
         v9 = 0;
         if ( v6 )
         {

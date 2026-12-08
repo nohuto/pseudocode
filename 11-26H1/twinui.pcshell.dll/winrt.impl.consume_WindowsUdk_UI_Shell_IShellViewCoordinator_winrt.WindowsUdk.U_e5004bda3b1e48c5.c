@@ -13,11 +13,11 @@
 _QWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
         __int64 **a1,
         _QWORD *a2,
-        __int64 *a3)
+        struct IUnknown *a3)
 {
   __int64 *v3; // rcx
   __int64 v5; // rax
-  __int64 v6; // rdx
+  IUnknownVtbl *lpVtbl; // rdx
   signed int v7; // eax
   unsigned int v9; // [rsp+28h] [rbp-20h] BYREF
   __int128 v10; // [rsp+30h] [rbp-18h]
@@ -29,9 +29,9 @@ _QWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinato
   v11 = 0LL;
   v9 = 0;
   v5 = *v3;
-  v6 = *a3;
+  lpVtbl = a3->lpVtbl;
   v10 = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64 *))(v5 + 88))(v3, v6, &v11);
+  v7 = (*(__int64 (__fastcall **)(__int64 *, IUnknownVtbl *, __int64 *))(v5 + 88))(v3, lpVtbl, &v11);
   winrt::check_hresult((signed int *)&v12, v7, &v9);
   *a2 = v11;
   return a2;

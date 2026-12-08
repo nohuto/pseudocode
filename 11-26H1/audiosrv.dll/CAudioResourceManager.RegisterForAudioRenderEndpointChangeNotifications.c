@@ -21,8 +21,8 @@ __int64 __fastcall CAudioResourceManager::RegisterForAudioRenderEndpointChangeNo
 
   v4 = lambda_f70d2725bced49cabf3d4166f9e23569_::_lambda_f70d2725bced49cabf3d4166f9e23569_(&v9, (__int64)&this[-4]);
   wil::init_once__lambda_41a4e4fd6c52f300393cb251d0389229___(this + 4, *v4);
-  v5 = (*(__int64 (__fastcall **)(__int64, struct Microsoft::WRL::WeakRef *))(*((_QWORD *)this[5].Ptr + 1) + 24LL))(
-         (__int64)this[5].Ptr + 8,
+  v5 = (*(__int64 (__fastcall **)(char *, struct Microsoft::WRL::WeakRef *))(*((_QWORD *)this[5].Ptr + 1) + 24LL))(
+         (char *)this[5].Ptr + 8,
          a2);
   v6 = v5;
   if ( v5 >= 0 )

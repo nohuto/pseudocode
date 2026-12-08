@@ -11,7 +11,7 @@
 
 _QWORD *__fastcall winrt::impl::consume_WindowsUdk_ApplicationModel_AppExtensions_IXamlExtensions4<winrt::WindowsUdk::ApplicationModel::AppExtensions::XamlExtensions>::MicrosoftUIXamlMarkupXamlMetadataProvider(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        _QWORD *a2)
+        struct IUnknown *a2)
 {
   __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
   signed int v4; // eax
@@ -21,7 +21,7 @@ _QWORD *__fastcall winrt::impl::consume_WindowsUdk_ApplicationModel_AppExtension
   unsigned int v9; // [rsp+30h] [rbp-30h] BYREF
   __int128 v10; // [rsp+38h] [rbp-28h]
   __int64 v11; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v12; // [rsp+50h] [rbp-10h] BYREF
+  IUnknownVtbl *v12; // [rsp+50h] [rbp-10h] BYREF
 
   v12 = 0LL;
   v3 = *a1;
@@ -43,9 +43,9 @@ _QWORD *__fastcall winrt::impl::consume_WindowsUdk_ApplicationModel_AppExtension
   winrt::check_hresult((signed int *)&v11, v4, &v9);
   v9 = 0;
   v10 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v5 + 48LL))(v5, &v12);
+  v6 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl **))(*(_QWORD *)v5 + 48LL))(v5, &v12);
   winrt::check_hresult((signed int *)&v11, v6, &v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
-  *a2 = v12;
-  return a2;
+  a2->lpVtbl = v12;
+  return &a2->lpVtbl;
 }

@@ -42,8 +42,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
         winrt::WindowsUdk::UI::Shell::DismissShellViewOptions::DismissShellViewOptions((struct IUnknown *)(a1 + 24));
         v3 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryDismissAsync(
                (__int64 *)(v1 + 104),
-               (_QWORD *)(a1 + 32),
-               (_QWORD *)(a1 + 24));
+               (struct IUnknown *)(a1 + 32),
+               (struct IUnknown *)(a1 + 24));
         *(_QWORD *)(a1 + 40) = 0LL;
         *(_QWORD *)(a1 + 48) = v3;
         *(_QWORD *)(a1 + 56) = 0LL;

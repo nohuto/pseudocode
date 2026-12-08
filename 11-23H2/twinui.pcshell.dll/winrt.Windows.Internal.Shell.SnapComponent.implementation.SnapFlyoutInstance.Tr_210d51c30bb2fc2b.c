@@ -80,7 +80,7 @@ _QWORD *winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyo
   __int64 (__fastcall ***v43)(_QWORD, void *, volatile signed __int32 **); // [rsp+90h] [rbp-F8h] BYREF
   _QWORD *v44; // [rsp+98h] [rbp-F0h] BYREF
   __int64 v45; // [rsp+A0h] [rbp-E8h] BYREF
-  __int128 *v46; // [rsp+A8h] [rbp-E0h] BYREF
+  float *v46; // [rsp+A8h] [rbp-E0h] BYREF
   __int64 *v47; // [rsp+B0h] [rbp-D8h] BYREF
   __int64 v48; // [rsp+B8h] [rbp-D0h] BYREF
   __int128 *v49; // [rsp+C0h] [rbp-C8h] BYREF
@@ -154,13 +154,13 @@ _QWORD *winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyo
       v40 = v45;
       if ( v45 )
       {
-        v46 = (__int128 *)a5;
+        v46 = a5;
         v50[3] = &qword_180991298;
         _InterlockedIncrement64(&qword_180991298);
         if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Shell::SnapLayoutManager,winrt::WindowsUdk::UI::Shell::ISnapLayoutManagerStatics2> )
         {
           _lambda_c6eead5922142ea911cef51d7f7bcdf9_::operator()(
-            &v46,
+            (__int128 **)&v46,
             &v36,
             (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Shell::SnapLayoutManager,winrt::WindowsUdk::UI::Shell::ISnapLayoutManagerStatics2>);
           _InterlockedDecrement64(&qword_180991298);
@@ -171,7 +171,7 @@ _QWORD *winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyo
           winrt::impl::factory_cache_entry<winrt::WindowsUdk::UI::Shell::SnapLayoutManager,winrt::WindowsUdk::UI::Shell::ISnapLayoutManagerStatics2>::call<_lambda_c6eead5922142ea911cef51d7f7bcdf9_ &>(
             v14,
             &v36,
-            &v46);
+            (__int128 **)&v46);
         }
         v32 = 0LL;
         if ( winrt::Windows::Foundation::operator==(&v36, &v32) )
@@ -406,7 +406,7 @@ LABEL_50:
     wil::details::in1diag3::FailFast_CaughtException(
       retaddr,
       (void *)0x1E1,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapflyoutinstance.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyoutinstance.cpp",
       v17);
   }
   return result;

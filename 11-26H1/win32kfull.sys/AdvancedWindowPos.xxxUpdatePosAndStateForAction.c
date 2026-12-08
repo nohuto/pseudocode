@@ -67,7 +67,7 @@ void __fastcall AdvancedWindowPos::xxxUpdatePosAndStateForAction(
   char v42; // r15
   char v43; // si
   __int64 v44; // rax
-  __int64 v45; // rsi
+  struct tagMONITOR *v45; // rsi
   __int64 v46; // rax
   int *v47; // rbx
   int v48; // eax
@@ -84,8 +84,8 @@ void __fastcall AdvancedWindowPos::xxxUpdatePosAndStateForAction(
   __int64 v61; // [rsp+80h] [rbp-49h]
   AdvancedWindowPos *v62; // [rsp+88h] [rbp-41h] BYREF
   __int16 v63; // [rsp+90h] [rbp-39h]
-  __int64 v64; // [rsp+98h] [rbp-31h] BYREF
-  const struct tagRECT *v65; // [rsp+A0h] [rbp-29h]
+  struct tagMONITOR *v64; // [rsp+98h] [rbp-31h] BYREF
+  struct tagRECT *v65; // [rsp+A0h] [rbp-29h]
   __int64 v66; // [rsp+A8h] [rbp-21h]
   int v67; // [rsp+B0h] [rbp-19h]
   char v68; // [rsp+B4h] [rbp-15h]
@@ -184,7 +184,7 @@ void __fastcall AdvancedWindowPos::xxxUpdatePosAndStateForAction(
       if ( !a3 )
       {
         v18 |= 8u;
-        v65 = a9;
+        v65 = (struct tagRECT *)a9;
         goto LABEL_78;
       }
 LABEL_111:
@@ -257,7 +257,7 @@ LABEL_88:
           {
             v46 = MonitorFromPoint(*(_QWORD *)(a10 + 100), 2u, 0x12u);
 LABEL_91:
-            v45 = v46;
+            v45 = (struct tagMONITOR *)v46;
             goto LABEL_92;
           }
           if ( a7 )
@@ -270,7 +270,7 @@ LABEL_91:
             v39 = a1;
             if ( a8 )
             {
-              v45 = MonitorFromRect((__int64)a9, 2u, *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL));
+              v45 = (struct tagMONITOR *)MonitorFromRect((__int64)a9, 2u, *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL));
             }
             goto LABEL_93;
           }
@@ -280,7 +280,7 @@ LABEL_92:
 LABEL_93:
         if ( (*(_DWORD *)(a10 + 4) & 0x200) != 0 )
         {
-          v45 = MonitorFromPoint(*(_QWORD *)(a10 + 100), 2u, 0x12u);
+          v45 = (struct tagMONITOR *)MonitorFromPoint(*(_QWORD *)(a10 + 100), 2u, 0x12u);
           if ( !(unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
           {
             v18 |= 0x80u;
@@ -290,14 +290,14 @@ LABEL_93:
         {
           v18 |= 0x80u;
         }
-        Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)&BugCheckParameter3, v45);
+        Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)&BugCheckParameter3, (__int64)v45);
         v64 = v45;
         v47 = (int *)(a10 + 132);
         if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
         {
           v67 = *v47;
         }
-        xxxMinMaximizeEx(v39, v56, v18, &v64);
+        xxxMinMaximizeEx((__int64)v39, v56, v18, &v64);
         if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() && v68 )
         {
           *(_DWORD *)a10 |= 0x400u;
@@ -430,7 +430,7 @@ LABEL_78:
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
     }
   }
-  if ( !(unsigned int)xxxEndDeferWindowPosEx((struct tagSMWP *)v31) )
+  if ( !(unsigned int)xxxEndDeferWindowPosEx((struct tagSMWP *)v31, 0) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0

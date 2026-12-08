@@ -29,7 +29,7 @@ __int64 __fastcall RtlpWalkCallbackRoutine(__int64 a1, __int64 a2)
       *(_QWORD *)(a2 + 24) = v15 + 96 * v14;
       break;
     case 3:
-      DebugInfo = RtlpCommitQueryDebugInfo(*(_QWORD **)a2, 0x20u);
+      DebugInfo = RtlpCommitQueryDebugInfo(*(PRTL_DEBUG_INFORMATION *)a2, 0x20u);
       if ( DebugInfo )
       {
         v13 = *(_QWORD *)(a2 + 24);
@@ -50,7 +50,7 @@ __int64 __fastcall RtlpWalkCallbackRoutine(__int64 a1, __int64 a2)
     case 4:
       if ( *(_DWORD *)(a1 + 32) == 2 )
       {
-        v9 = RtlpCommitQueryDebugInfo(*(_QWORD **)a2, 0x20u);
+        v9 = RtlpCommitQueryDebugInfo(*(PRTL_DEBUG_INFORMATION *)a2, 0x20u);
         if ( v9 )
         {
           v10 = *(_QWORD *)(a2 + 24);
@@ -71,7 +71,7 @@ __int64 __fastcall RtlpWalkCallbackRoutine(__int64 a1, __int64 a2)
     default:
       if ( *(_DWORD *)a1 == 5 && (*(_BYTE *)(*(_QWORD *)a2 + 64LL) & 0x10) != 0 )
       {
-        v4 = RtlpCommitQueryDebugInfo(*(_QWORD **)a2, 0x20u);
+        v4 = RtlpCommitQueryDebugInfo(*(PRTL_DEBUG_INFORMATION *)a2, 0x20u);
         if ( v4 )
         {
           v5 = *(_QWORD *)(a2 + 24);

@@ -18,8 +18,8 @@ __int64 Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsign
   int Error; // ebx
   unsigned __int64 v8; // rax
   va_list Arguments; // [rsp+68h] [rbp+20h] BYREF
-  va_list va; // [rsp+68h] [rbp+20h]
   va_list va1; // [rsp+70h] [rbp+28h] BYREF
+  va_list va; // [rsp+68h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -57,7 +57,7 @@ LABEL_10:
   if ( Error < 0 )
   {
 LABEL_7:
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(a1);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)a1);
     return (unsigned int)Error;
   }
   *(_QWORD *)(a1 + 8) = -1LL;

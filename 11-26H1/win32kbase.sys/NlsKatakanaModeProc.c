@@ -69,7 +69,7 @@ __int64 __fastcall NlsKatakanaModeProc(struct tagKE *a1, __int64 a2, __int64 a3)
       -1LL);
   }
   *v3 |= 0xF1u;
-  if ( !*(_DWORD *)(W32GetUserSessionState(v8, v7, v9) + 15292) && !(unsigned int)NlsTestKeyStateToggle(0x15u, v18, v19) )
+  if ( !*(_DWORD *)(W32GetUserSessionState(v8, v7) + 15292) && !(unsigned int)NlsTestKeyStateToggle(0x15u, v18, v19) )
   {
     NlsKbdSendIMEProc(0LL, 0LL, v20);
   }

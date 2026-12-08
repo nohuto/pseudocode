@@ -60,7 +60,7 @@ void __fastcall EtwpTraceFileIo(
       if ( v14 && ((unsigned int)v6 & *(_DWORD *)(v14 + 4 * (v6 >> 29)) & 0x1FFFFFFF) != 0 )
       {
         EtwpLogKernelEvent(
-          (__int64)a2,
+          a2,
           EtwpHostSiloState,
           *(unsigned __int8 *)(EtwpHostSiloState + 2 * v13 + 4232),
           a3,
@@ -83,13 +83,7 @@ void __fastcall EtwpTraceFileIo(
           {
             if ( ((unsigned int)v6 & *(_DWORD *)(v19 + 4 * (v6 >> 29)) & 0x1FFFFFFF) != 0 )
             {
-              EtwpLogKernelEvent(
-                (__int64)a2,
-                EtwSiloState,
-                *(unsigned __int8 *)(EtwSiloState + 2 * v18 + 4232),
-                a3,
-                a5,
-                5249283);
+              EtwpLogKernelEvent(a2, EtwSiloState, *(unsigned __int8 *)(EtwSiloState + 2 * v18 + 4232), a3, a5, 5249283);
             }
           }
         }

@@ -9,7 +9,7 @@
 __int64 __fastcall CUser::SubscribeForUserPresenceMonitoring(PWNF_USER_SUBSCRIPTION *CallbackContext)
 {
   NTSTATUS v2; // ebx
-  CUser *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   unsigned __int16 v4; // dx
   ULONG ChangeStamp; // [rsp+58h] [rbp+10h] BYREF
 
@@ -28,9 +28,9 @@ __int64 __fastcall CUser::SubscribeForUserPresenceMonitoring(PWNF_USER_SUBSCRIPT
     if ( v2 < 0 )
     {
       v3 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         v4 = 220;
         goto LABEL_11;
@@ -40,13 +40,13 @@ __int64 __fastcall CUser::SubscribeForUserPresenceMonitoring(PWNF_USER_SUBSCRIPT
   else
   {
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v4 = 219;
 LABEL_11:
-      WPP_SF_l(*((_QWORD *)v3 + 2), v4, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v2);
+      WPP_SF_l(v3->Logger, v4, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v2);
     }
   }
   return (unsigned int)v2;

@@ -35,5 +35,5 @@ char __fastcall PiDaFastIoDispatch(
   {
     return PiCMFastIoDeviceDispatch(a1, a2, a3, a4, a5, a6, a7, a8, a9);
   }
-  return guard_dispatch_icall_no_overrides(a1);
+  return guard_dispatch_icall_no_overrides(a1, a2, a3, a4, a5, a6, a7, a8, a9);
 }

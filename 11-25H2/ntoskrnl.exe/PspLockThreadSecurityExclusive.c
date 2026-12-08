@@ -12,7 +12,7 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall PspLockThreadSecurityExclusive(__int64 a1, __int64 a2)
+char *__fastcall PspLockThreadSecurityExclusive(__int64 a1, struct _KTHREAD *a2)
 {
   unsigned __int64 *v4; // rdi
   char *result; // rax
@@ -20,11 +20,11 @@ char *__fastcall PspLockThreadSecurityExclusive(__int64 a1, __int64 a2)
 
   if ( (unsigned int)Feature_ThreadLockGuardedRegion__private_IsEnabledDeviceUsageNoInline() )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   else
   {
-    --*(_WORD *)(a2 + 484);
+    --a2->KernelApcDisable;
   }
   v4 = (unsigned __int64 *)(a1 + 1424);
   result = (char *)KeAbPreAcquire((__int64)v4, 0LL);

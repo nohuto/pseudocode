@@ -20,7 +20,7 @@ bool __fastcall IopWriteCapsuleTriageDumpToFirmware(
         _KTHREAD *a7,
         int a8)
 {
-  char v11; // r15
+  bool v11; // r15
   char *v12; // r14
   __int64 v13; // r8
   SIZE_T v14; // r9
@@ -45,7 +45,7 @@ bool __fastcall IopWriteCapsuleTriageDumpToFirmware(
   v19[3] = a5;
   IopUpdateMinidumpContext(a1, a2, a3, a4, a5, a6, a7, v17, 1);
   MmSnapTriageDumpInformation((__int64)a6, (__int64)v19, v13, v14);
-  IoFillDumpHeader((_DWORD *)v12 - 2048, 4, a1, a2, (__int64)a3, a4, a5, (__int64)a7);
+  IoFillDumpHeader((_DWORD *)v12 - 2048, 4, a1, a2, (__int64)a3, a4, a5, a7);
   *(_QWORD *)&v18 = (unsigned int)IopNumTriageDumpDataBlocks | 0x10000000000LL;
   *((_QWORD *)&v18 + 1) = IopTriageDumpDataBlocks;
   v15 = IoFillTriageDumpBuffer(

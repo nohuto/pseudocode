@@ -87,7 +87,7 @@ void __fastcall NtfsProcessRepairVerbFRSAllocate(__int64 a1, __int64 a2, __int64
   __int64 v59; // [rsp+B8h] [rbp-110h]
   UNICODE_STRING v60; // [rsp+C0h] [rbp-108h] BYREF
   PVOID v61; // [rsp+D0h] [rbp-F8h] BYREF
-  _QWORD *v62; // [rsp+D8h] [rbp-F0h]
+  __int64 v62; // [rsp+D8h] [rbp-F0h]
   __int64 v63; // [rsp+E0h] [rbp-E8h]
   __int64 v64; // [rsp+E8h] [rbp-E0h]
   __int64 v65; // [rsp+F0h] [rbp-D8h]
@@ -171,7 +171,7 @@ LABEL_7:
     v12 = v48[0];
   }
   v14 = (unsigned __int64)v12 << *(_BYTE *)(*(_QWORD *)v56 + 492LL);
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v56 + 48LL) + 184LL), 0LL, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v56 + 48LL) + 184LL), 0LL, 0);
   v42 = 1;
   v16 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v56 + 48LL) + 32LL);
   v17 = v14 == v16;
@@ -392,14 +392,14 @@ LABEL_33:
   v58 = v25;
   v57 = v26;
   v29 = (_QWORD *)v51;
-  v62 = (_QWORD *)v51;
+  v62 = v51;
   if ( *((_QWORD *)v28 + 2) )
   {
     NtfsAcquireScbPagingResourceExclusive(a1, (__int64)v28, 1u);
     v43 = 1;
     v58 = (_QWORD *)(a2 + 16);
     v57 = (_QWORD *)(a3 + 96);
-    v62 = (_QWORD *)(a2 + 112);
+    v62 = a2 + 112;
     v29 = (_QWORD *)v51;
     v28 = v53;
   }
@@ -408,7 +408,7 @@ LABEL_33:
     NtfsUpdateScbFromAttribute(a1, (__int64)v28, v64);
     v25 = v58;
     v26 = v57;
-    v29 = v62;
+    v29 = (_QWORD *)v62;
     v28 = v53;
   }
   if ( !v52 )

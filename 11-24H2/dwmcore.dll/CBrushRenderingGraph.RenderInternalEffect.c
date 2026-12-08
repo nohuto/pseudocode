@@ -160,7 +160,7 @@ __int64 __fastcall CBrushRenderingGraph::RenderInternalEffect(
     v53 = *(_OWORD *)(v18 + 48);
     v54 = *(_DWORD *)(v18 + 64);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v38);
-    v21 = (*(__int64 (__fastcall **)(__int8 *))(a2[1].m128_u64[1] + 16))(&a2[1].m128_i8[8]);
+    v21 = (*(__int64 (__fastcall **)(unsigned __int16 *))(a2[1].m128_u64[1] + 16))(&a2[1].m128_u16[4]);
     LODWORD(v41[1]) = 32;
     v41[0] = (struct CDrawListBrush *)"DWM Internal Effect intermediate";
     v22 = CDrawingContext::PushOffScreenRenderingLayer(

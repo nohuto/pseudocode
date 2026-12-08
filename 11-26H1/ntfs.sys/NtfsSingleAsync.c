@@ -90,7 +90,7 @@ void __fastcall NtfsSingleAsync(
     }
   }
 LABEL_4:
-  NtfsPreProcessIo(a1, (__int64)v11, 0);
+  NtfsPreProcessIo(a1, v11, 0);
   CurrentStackLocation = v11->Tail.Overlay.CurrentStackLocation;
   v19 = a9;
   v20 = a6;

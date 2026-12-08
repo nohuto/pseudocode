@@ -54,7 +54,9 @@ __int64 __fastcall CActivatedEventArgsWithPrelaunchAndViewIdBase::MarshalObjectT
     v27 = 0LL;
     v26 = 0LL;
     v7 = *v6;
-    v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v27, &v28);
+    v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                       (__int64)&v27,
+                       (struct _GUID *)&v28);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IMap<HSTRING__ *,IInspectable *>>::InternalRelease(v8);
     v9 = v7((struct Windows::Foundation::Collections::IPropertySet *)a2, &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca, v8);
     v5 = v9;
@@ -62,7 +64,7 @@ __int64 __fastcall CActivatedEventArgsWithPrelaunchAndViewIdBase::MarshalObjectT
     {
       v11 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                           (__int64)&v26,
-                          &v28);
+                          (struct _GUID *)&v28);
       v30 = 0LL;
       Microsoft::WRL::Wrappers::HStringReference::CreateReference(
         &hstringHeader,
@@ -85,7 +87,7 @@ __int64 __fastcall CActivatedEventArgsWithPrelaunchAndViewIdBase::MarshalObjectT
           v13 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v26 + 136LL);
           v14 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                               (__int64)&v25,
-                              &v28);
+                              (struct _GUID *)&v28);
           Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v14);
           LOBYTE(v15) = v23;
           v16 = v13(v12, v15, v14);

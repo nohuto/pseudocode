@@ -22,5 +22,5 @@ __int64 __fastcall CSourceViewSizePreference::RuntimeClassInitialize(
   return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)(a1 + 120),
            a3,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
 }

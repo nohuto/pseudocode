@@ -317,7 +317,7 @@ LABEL_42:
                     v30 = *(struct _DEVICE_OBJECT **)(v27 + 24);
                     if ( *(_DWORD *)(v27 + 504) )
                     {
-                      v31 = DpiLdaStartAdapterInChain((__int64)v30, a2, started, v50, v29, v41, &v56);
+                      v31 = DpiLdaStartAdapterInChain(v30, a2, started, v50, v29, v41, &v56);
                     }
                     else
                     {

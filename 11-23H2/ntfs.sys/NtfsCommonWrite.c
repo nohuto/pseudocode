@@ -259,7 +259,7 @@ __int64 __fastcall NtfsCommonWrite(LARGE_INTEGER *Context1, PIRP Irp, void *a3)
   __int64 v187; // rax
   int v188; // edx
   __int64 v189; // rax
-  PVOID v190; // rcx
+  _IRP *v190; // rcx
   char **v191; // rbx
   __int64 v192; // rdx
   __int64 v193; // rcx
@@ -390,7 +390,7 @@ __int64 __fastcall NtfsCommonWrite(LARGE_INTEGER *Context1, PIRP Irp, void *a3)
   v281 = *(_QWORD *)v256;
   FileObject = *(PFILE_OBJECT *)(*(_QWORD *)v256 + 48LL);
   v284 = FileObject;
-  v8 = NtfsDecodeFileObject((__int64)v5, (__int64)FileObject, (__int64)&v261, &v255, (__int64)v244, (__int64)&v260, 1);
+  v8 = NtfsDecodeFileObject((__int64)v5, FileObject, (__int64)&v261, &v255, (__int64)v244, (__int64)&v260, 1);
   v9 = v8;
   v264 = v8;
   if ( ((v8 - 2) & 0xFFFFFFFC) == 0 && v8 != 3 )
@@ -706,7 +706,7 @@ LABEL_121:
           {
             if ( (*(_DWORD *)(v41 + 4) & 2) == 0 )
             {
-              v42 = TxfSetupTransactionContextFromCcb((__int64)v5, (__int64)FileObject, 1, 0, 0LL);
+              v42 = TxfSetupTransactionContextFromCcb((__int64)v5, FileObject, 1, 0, 0LL);
               if ( v42 >= 0 )
               {
                 v42 = 0;
@@ -752,7 +752,7 @@ LABEL_121:
       {
         if ( *(_QWORD *)(v260 + 80) )
         {
-          v40 = TxfSetupTransactionContextFromCcb((__int64)v5, (__int64)FileObject, 1, 0, 0LL);
+          v40 = TxfSetupTransactionContextFromCcb((__int64)v5, FileObject, 1, 0, 0LL);
           Exception = v40;
           if ( v40 >= 0 )
           {
@@ -857,7 +857,7 @@ LABEL_195:
             if ( (BYTE1(P) & 1) == 0
               && !v44
               && (v5[53].HighPart & 0x80008) == 0
-              && !TxfIsFileObjectWritable((__int64)FileObject, *(__int64 *)v244, v260) )
+              && !TxfIsFileObjectWritable(FileObject, *(__int64 *)v244, v260) )
             {
               *v270 = 0LL;
               v40 = STATUS_TRANSACTIONAL_CONFLICT;
@@ -963,7 +963,13 @@ LABEL_218:
                                                                 + 312LL));
                 v5 = (LARGE_INTEGER *)Context;
               }
-              CcDeferWrite(FileObject, NtfsAddToWorkque, v5, Context2, BytesToWrite, (HighPart & 8) != 0);
+              CcDeferWrite(
+                FileObject,
+                (PCC_POST_DEFERRED_WRITE)NtfsAddToWorkque,
+                v5,
+                Context2,
+                BytesToWrite,
+                (HighPart & 8) != 0);
               NtfsPreWriteReturn((__int64)v5, *(__int64 *)v244, v271, &P);
               return 259LL;
             }
@@ -2060,8 +2066,8 @@ LABEL_709:
                                                 (POPLOCK)(*(_QWORD *)v244 + 88LL),
                                                 (PIRP)Context2,
                                                 v5,
-                                                NtfsOplockComplete,
-                                                NtfsWriteOplockPrePostIrp);
+                                                (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+                                                (POPLOCK_FS_PREPOST_IRP)NtfsWriteOplockPrePostIrp);
                                     Exception = IoAtEof;
                                     if ( IoAtEof )
                                     {
@@ -2242,11 +2248,11 @@ LABEL_775:
                                             }
                                             IoAtEof = TxfLogPriorToWrite(
                                                         (__int64)v5,
-                                                        (__int64)FileObject,
+                                                        FileObject,
                                                         (__int64)v271,
                                                         FileOffset.QuadPart,
                                                         v60,
-                                                        (__int64)Context2,
+                                                        (_IRP *)Context2,
                                                         1,
                                                         0);
                                             Exception = IoAtEof;
@@ -2593,15 +2599,15 @@ LABEL_871:
                                         }
                                         else
                                         {
-                                          v190 = Context2;
+                                          v190 = (_IRP *)Context2;
                                         }
                                         IoAtEof = TxfLogPriorToWrite(
                                                     (__int64)v5,
-                                                    (__int64)FileObject,
+                                                    FileObject,
                                                     (__int64)v271,
                                                     FileOffset.QuadPart,
                                                     BytesToWrite,
-                                                    (__int64)v190,
+                                                    v190,
                                                     v188,
                                                     0);
                                         Exception = IoAtEof;
@@ -2652,7 +2658,7 @@ LABEL_871:
                                             {
                                               v278 = 0;
                                               v194 = BytesToWrite;
-                                              v195 = NtfsMapUserBuffer((__int64)Context2, 16);
+                                              v195 = NtfsMapUserBuffer((_IRP *)Context2, 16);
                                               v196 = memcmp(v195, &NtfsLarge0, (unsigned int)v194);
                                               v278 = v196 == 0;
                                               if ( !v196 )
@@ -2746,7 +2752,7 @@ LABEL_871:
                                       }
                                       else
                                       {
-                                        v198 = (_FILE_OBJECT *)NtfsMapUserBuffer((__int64)Context2, 16);
+                                        v198 = (_FILE_OBJECT *)NtfsMapUserBuffer((_IRP *)Context2, 16);
                                         v276 = v198;
                                         if ( (FileObject->Flags & 0x10) != 0 )
                                         {

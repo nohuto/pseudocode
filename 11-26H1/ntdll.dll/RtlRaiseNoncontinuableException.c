@@ -17,7 +17,7 @@ void RtlRaiseNoncontinuableException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT
   char v7; // [rsp+20h] [rbp+8h] BYREF
 
   v3 = v2;
-  RtlpCaptureContext2((__int64)ContextRecord);
+  RtlpCaptureContext2(ContextRecord);
   RtlpPopContextSsp((__int64)ContextRecord);
   ContextRecord->Rsp = (DWORD64)&v7;
   ContextRecord->Rip = retaddr;

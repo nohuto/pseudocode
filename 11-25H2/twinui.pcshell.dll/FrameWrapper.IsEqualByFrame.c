@@ -18,11 +18,11 @@ __int64 __fastcall FrameWrapper::IsEqualByFrame(
         __int64 (__fastcall ***a2)(__int64 a1, int *a2, __int64 *a3))
 {
   unsigned int v2; // ebx
-  struct IApplicationFrame *v3; // rdi
+  __int64 (__fastcall ***v3)(__int64, int *, __int64 *); // rdi
   __int64 (__fastcall **v4)(__int64, int *, __int64 *); // rax
-  __int64 (__fastcall *v5)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall *v5)(__int64, struct _GUID *, __int64 *); // rax
   int Interface; // eax
-  __int64 (__fastcall *v7)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall *v7)(__int64, struct _GUID *, __int64 *); // rax
   int v8; // eax
   int v9; // edi
   void (*v10)(void); // rax
@@ -32,17 +32,17 @@ __int64 __fastcall FrameWrapper::IsEqualByFrame(
   v2 = 0;
   if ( a2 )
   {
-    v3 = (struct IApplicationFrame *)*((_QWORD *)this + 2);
+    v3 = (__int64 (__fastcall ***)(__int64, int *, __int64 *))*((_QWORD *)this + 2);
     if ( v3 )
     {
-      if ( a2 == (__int64 (__fastcall ***)(__int64, int *, __int64 *))v3 )
+      if ( a2 == v3 )
       {
         return 1;
       }
       v4 = *a2;
       v13 = 0LL;
       v12 = 0LL;
-      v5 = *v4;
+      v5 = (__int64 (__fastcall *)(__int64, struct _GUID *, __int64 *))*v4;
       if ( (char *)v5 == (char *)CWin32ApplicationView::QueryInterface )
       {
         Interface = CWin32ApplicationView::QueryInterface(
@@ -50,10 +50,10 @@ __int64 __fastcall FrameWrapper::IsEqualByFrame(
                       &GUID_00000000_0000_0000_c000_000000000046,
                       &v13);
       }
-      else if ( v5 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+      else if ( (char *)v5 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
       {
         Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                      (__int64)a2,
+                      (struct IUnknown *)a2,
                       &GUID_00000000_0000_0000_c000_000000000046,
                       (__int64 *)&v13);
       }
@@ -62,7 +62,7 @@ __int64 __fastcall FrameWrapper::IsEqualByFrame(
         Interface = v5 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface
                   ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                       (__int64)a2,
-                      (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                      &GUID_00000000_0000_0000_c000_000000000046,
                       (__int64 *)&v13)
                   : ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, int *, __int64 *), GUID *, void **, __int64 (__fastcall ***)(__int64, int *, __int64 *)))v5)(
                       a2,
@@ -72,15 +72,18 @@ __int64 __fastcall FrameWrapper::IsEqualByFrame(
       }
       if ( Interface >= 0 )
       {
-        v7 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))v3;
+        v7 = (__int64 (__fastcall *)(__int64, struct _GUID *, __int64 *))**v3;
         if ( (char *)v7 == (char *)CWin32ApplicationView::QueryInterface )
         {
-          v8 = CWin32ApplicationView::QueryInterface(v3, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v12);
+          v8 = CWin32ApplicationView::QueryInterface(
+                 (CWin32ApplicationView *)v3,
+                 &GUID_00000000_0000_0000_c000_000000000046,
+                 (void **)&v12);
         }
-        else if ( v7 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+        else if ( (char *)v7 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
         {
           v8 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                 (__int64)v3,
+                 (struct IUnknown *)v3,
                  &GUID_00000000_0000_0000_c000_000000000046,
                  (__int64 *)&v12);
         }
@@ -89,9 +92,9 @@ __int64 __fastcall FrameWrapper::IsEqualByFrame(
           v8 = v7 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface
              ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                  (__int64)v3,
-                 (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                 &GUID_00000000_0000_0000_c000_000000000046,
                  (__int64 *)&v12)
-             : v7((__int64)v3, (int *)&GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v12);
+             : v7((__int64)v3, &GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v12);
         }
         v9 = v8;
         if ( v8 >= 0 )

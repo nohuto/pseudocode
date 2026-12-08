@@ -7,11 +7,11 @@
  *     <none>
  */
 
-_OWORD *__fastcall CDesktopThumbnailCVI::GetCVIRect(__int64 a1, _OWORD *a2)
+_OWORD *__fastcall CDesktopThumbnailCVI::GetCVIRect(__int64 a1, RECT *a2)
 {
   _OWORD *result; // rax
 
-  result = a2;
-  *a2 = *(_OWORD *)(a1 + 32);
+  result = &a2->left;
+  *a2 = *(RECT *)(a1 + 32);
   return result;
 }

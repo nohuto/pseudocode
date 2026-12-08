@@ -29,7 +29,7 @@ void __fastcall VIDMM_RECYCLE_HEAP::ShiftTreeMembershipOnDebouncedStateChange(
   __int64 v12; // rax
   int v13; // edx
   char *v14; // rcx
-  __int64 v15; // r8
+  _LOOKASIDE_LIST_EX *v15; // r8
   __int64 v16; // rdx
   _QWORD *v17; // r15
   __int64 v18; // r8
@@ -142,8 +142,8 @@ LABEL_23:
       {
         *((_QWORD *)a2 + 18) = 0LL;
       }
-      VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v5, v4);
-      v15 = (__int64)Multirange;
+      VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v5, (_LOOKASIDE_LIST_EX *)v4);
+      v15 = (_LOOKASIDE_LIST_EX *)Multirange;
       goto LABEL_29;
     }
 LABEL_25:
@@ -156,7 +156,7 @@ LABEL_25:
     {
       *((_QWORD *)a2 + 18) = 0LL;
     }
-    v15 = v4;
+    v15 = (_LOOKASIDE_LIST_EX *)v4;
 LABEL_29:
     VIDMM_RECYCLE_HEAP::AddMultirangeToTree(this, v5, v15);
     return;

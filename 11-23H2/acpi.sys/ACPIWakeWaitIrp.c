@@ -154,6 +154,6 @@ LABEL_25:
   }
   _InterlockedIncrement((volatile signed __int32 *)(v5 + 728));
   a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
-  ACPIDeviceIrpWaitWakeRequest(a1, (__int64)a2);
+  ACPIDeviceIrpWaitWakeRequest(a1, a2);
   return 259LL;
 }

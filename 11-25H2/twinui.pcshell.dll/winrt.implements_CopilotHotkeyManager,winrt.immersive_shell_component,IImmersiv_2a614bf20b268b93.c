@@ -46,7 +46,7 @@ __int64 *__fastcall winrt::implements<CopilotHotkeyManager,winrt::immersive_shel
   if ( a1 )
   {
     *a2 = a1;
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)a2);
   }
   return a2;
 }

@@ -11,13 +11,13 @@
  *     KiReleaseSpinLockInstrumented
  */
 
-__int64 __fastcall KeIntSteerPeriodic(unsigned int *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall KeIntSteerPeriodic(unsigned int *a1, __int64 a2, struct _KAFFINITY_EX *a3, struct _KAFFINITY_EX *a4)
 {
-  unsigned __int16 *v8; // rsi
+  unsigned __int16 *p_Count; // rsi
   unsigned __int64 v9; // r14
   __int64 v10; // rcx
-  __int64 v11; // rax
-  __int64 v12; // rax
+  unsigned __int64 v11; // rax
+  unsigned __int64 v12; // rax
   unsigned __int16 v13; // r8
   unsigned __int16 v14; // ax
   unsigned __int16 v15; // dx
@@ -30,14 +30,14 @@ __int64 __fastcall KeIntSteerPeriodic(unsigned int *a1, __int64 a2, __int64 a3, 
 
   if ( a2 )
   {
-    v8 = (unsigned __int16 *)a2;
+    p_Count = (unsigned __int16 *)a2;
   }
   else
   {
-    v8 = (unsigned __int16 *)a4;
+    p_Count = &a4->Count;
     if ( a3 )
     {
-      v8 = (unsigned __int16 *)a3;
+      p_Count = &a3->Count;
     }
   }
   v9 = KeAcquireSpinLockRaiseToDpc(&KiIntTrackSpinlock);
@@ -55,28 +55,28 @@ __int64 __fastcall KeIntSteerPeriodic(unsigned int *a1, __int64 a2, __int64 a3, 
   if ( a3 )
   {
     v11 = 0LL;
-    if ( *(_WORD *)a3 )
+    if ( a3->Count )
     {
-      v11 = *(_QWORD *)(a3 + 8);
+      v11 = a3->Bitmap[0];
     }
     *(_QWORD *)&v20 = v11;
   }
   v12 = 0LL;
   v19 = 0LL;
-  if ( *(_WORD *)a4 )
+  if ( a4->Count )
   {
-    v12 = *(_QWORD *)(a4 + 8);
+    v12 = a4->Bitmap[0];
   }
   v13 = WORD1(KiIntSteerMask[0]);
   *(_QWORD *)&v19 = v12;
-  v14 = *v8;
+  v14 = *p_Count;
   HIDWORD(KiIntSteerMask[0]) = 0;
   if ( v14 <= WORD1(KiIntSteerMask[0]) )
   {
     v13 = v14;
   }
   v15 = 0;
-  for ( LOWORD(KiIntSteerMask[0]) = v13; v15 < v13; KiIntSteerMask[v16 + 1] = *(_QWORD *)&v8[4 * v16 + 4] )
+  for ( LOWORD(KiIntSteerMask[0]) = v13; v15 < v13; KiIntSteerMask[v16 + 1] = *(_QWORD *)&p_Count[4 * v16 + 4] )
   {
     v16 = v15++;
   }

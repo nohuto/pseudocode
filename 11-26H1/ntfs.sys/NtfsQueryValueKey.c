@@ -16,7 +16,7 @@ NTSTATUS __fastcall NtfsQueryValueKey(UNICODE_STRING *a1, UNICODE_STRING *a2, UL
   ULONG Length; // edi
   _BYTE *i; // r15
   NTSTATUS v11; // eax
-  int v12; // ebx
+  NTSTATUS v12; // ebx
   PVOID PoolWithTag; // rbx
   unsigned int v14; // r8d
   HANDLE KeyHandle; // [rsp+30h] [rbp-40h] BYREF
@@ -51,7 +51,7 @@ NTSTATUS __fastcall NtfsQueryValueKey(UNICODE_STRING *a1, UNICODE_STRING *a2, UL
         Length = ResultLength;
         if ( ResultLength > 0x40000 )
         {
-          v12 = -1073741670;
+          v12 = STATUS_INSUFFICIENT_RESOURCES;
           if ( !NtfsStatusDebugFlags )
           {
             break;
@@ -62,7 +62,7 @@ NTSTATUS __fastcall NtfsQueryValueKey(UNICODE_STRING *a1, UNICODE_STRING *a2, UL
         PoolWithTag = ExAllocatePoolWithTag(PoolType, ResultLength, 'krtN');
         if ( !PoolWithTag )
         {
-          v12 = -1073741670;
+          v12 = STATUS_INSUFFICIENT_RESOURCES;
           if ( !NtfsStatusDebugFlags )
           {
             break;
@@ -82,7 +82,7 @@ LABEL_23:
       ZwClose(KeyHandle);
       if ( v12 >= 0 && !*((_DWORD *)*a4 + 3) )
       {
-        v12 = -1073741772;
+        v12 = STATUS_OBJECT_NAME_NOT_FOUND;
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(0LL, 0xC0000034, 0x1A0D54u);

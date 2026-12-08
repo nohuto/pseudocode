@@ -206,7 +206,7 @@ LABEL_30:
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v40);
         goto LABEL_48;
       }
-      v31 = BackStack::SwitchToCustomLayoutHelper(v32, (__int64)a3, v40, 0, v5);
+      v31 = BackStack::SwitchToCustomLayoutHelper(v32, (IUnknownVtbl *)a3, v40, 0, v5);
       v14 = v31;
       if ( v31 < 0 )
       {

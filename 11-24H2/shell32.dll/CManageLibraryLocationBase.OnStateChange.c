@@ -43,11 +43,11 @@ __int64 __fastcall CManageLibraryLocationBase::OnStateChange(
       v6 = 1;
       v5(this, 1LL);
       v7 = *(void (__fastcall **)(CManageLibraryLocationBase *, _BOOL8))(*(_QWORD *)this + 72LL);
-      v8 = (unsigned int)IsValidSaveLocation((__int64 *)v11)
+      v8 = (unsigned int)IsValidSaveLocation(v11)
         && !(unsigned int)CManageLibraryLocationBase::_IsItemDefaultSave((__int64)this, v11, 0);
       v7(this, v8);
       v9 = *(void (__fastcall **)(CManageLibraryLocationBase *, _QWORD))(*(_QWORD *)this + 80LL);
-      if ( !(unsigned int)IsValidSaveLocation((__int64 *)v11)
+      if ( !(unsigned int)IsValidSaveLocation(v11)
         || (unsigned int)CManageLibraryLocationBase::_IsItemDefaultSave((__int64)this, v11, 1) )
       {
         v6 = 0;

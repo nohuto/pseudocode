@@ -18,11 +18,11 @@ void __fastcall WLGeneric_Logged_On_Resume_Exit(struct _StateMachineCallContext 
   _TP_TIMER *v2[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = (struct _WLSM_GLOBAL_CONTEXT *)*((_QWORD *)a1 + 1);
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x13u, (__int64)&WPP_dd6ea12075a73c2c963507dd33c879f4_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_dd6ea12075a73c2c963507dd33c879f4_Traceguids);
   }
   WlAccessibilitySwitchDesktop((__int64)v1, 2, 0x3E8u, 0);
   RecordBlackboxInfo(L"WluiReleaseUI", 1, v1);

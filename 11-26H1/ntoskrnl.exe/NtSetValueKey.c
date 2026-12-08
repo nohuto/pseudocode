@@ -169,7 +169,7 @@ LABEL_79:
   {
     v41 = *((_QWORD *)Object + 1);
   }
-  v13 = CmpCaptureUnicodeString((__int64)&DestinationString, (unsigned int *)&ValueName->Length, PreviousMode);
+  v13 = CmpCaptureUnicodeString(&DestinationString, (unsigned int *)&ValueName->Length, PreviousMode);
   if ( v13 < 0 )
   {
     v8 = v9;
@@ -372,7 +372,7 @@ LABEL_71:
   DWORD2(v45[0]) = v16;
   *(_QWORD *)&v45[1] = v40;
   BYTE8(v45[1]) = (v38 & 4) != 0;
-  v13 = KeExpandKernelStackAndCallout(CmSetValueKeyCallout, &Parameter, 0x4800uLL);
+  v13 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmSetValueKeyCallout, &Parameter, 0x4800uLL);
   v8 = v9;
   TransientPoolWithQuota = Privileges;
   v9 = v26;

@@ -7,18 +7,18 @@
  *     ??1?$IVectorView@Uguid@winrt@@@Collections@Foundation@Windows@winrt@@QEAA@XZ
  */
 
-__int64 __fastcall winrt::param::vector_view<winrt::guid>::~vector_view<winrt::guid>(__int64 *a1)
+__int64 __fastcall winrt::param::vector_view<winrt::guid>::~vector_view<winrt::guid>(PROPVARIANT *a1)
 {
-  _BYTE *v1; // rax
+  LPSTR pszVal; // rax
 
-  v1 = (_BYTE *)a1[1];
-  if ( v1 )
+  pszVal = a1->pszVal;
+  if ( pszVal )
   {
-    *v1 = 1;
+    *pszVal = 1;
   }
-  if ( !*((_BYTE *)a1 + 16) )
+  if ( !*((_BYTE *)&a1->decVal + 16) )
   {
-    *a1 = 0LL;
+    *(_QWORD *)&a1->vt = 0LL;
   }
-  return winrt::Windows::Foundation::Collections::IVectorView<winrt::guid>::~IVectorView<winrt::guid>(a1);
+  return winrt::Windows::Foundation::Collections::IVectorView<winrt::guid>::~IVectorView<winrt::guid>((__int64 *)a1);
 }

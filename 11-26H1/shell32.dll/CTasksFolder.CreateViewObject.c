@@ -52,8 +52,8 @@ __int64 __fastcall CTasksFolder::CreateViewObject(
     ppv.psfvcb = v8;
     QISearch(this, &stru_1805FAF10, &GUID_000214e6_0000_0000_c000_000000000046, (void **)&ppv.pshf);
     v9 = SHCreateShellFolderView(&ppv, a4);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppv.pshf);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppv.psfvcb);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppv.pshf);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppv.psfvcb);
   }
   else if ( IsEqualGUID(v6, &IID_IContextMenu) )
   {

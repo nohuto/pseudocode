@@ -22,7 +22,7 @@
 
 __int64 __fastcall NtfsCheckFileForDelete(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -77,7 +77,7 @@ __int64 __fastcall NtfsCheckFileForDelete(
   __int64 v55; // rdi
   PGENERIC_MAPPING v56; // rax
   char v57; // [rsp+80h] [rbp-E8h]
-  signed int v58; // [rsp+84h] [rbp-E4h] BYREF
+  int v58; // [rsp+84h] [rbp-E4h] BYREF
   char v59; // [rsp+88h] [rbp-E0h] BYREF
   KPROCESSOR_MODE v60; // [rsp+89h] [rbp-DFh]
   _QWORD *v61; // [rsp+90h] [rbp-D8h]
@@ -100,7 +100,7 @@ __int64 __fastcall NtfsCheckFileForDelete(
   v74 = a3;
   v65 = 0LL;
   *(_QWORD *)&v67 = *(_QWORD *)(a3 + 176);
-  *(_QWORD *)&v68 = *(_QWORD *)(a2 + 184);
+  *(_QWORD *)&v68 = a2->Tail.Overlay.CurrentStackLocation;
   v73 = 1;
   v64 = 0;
   v58 = 0;

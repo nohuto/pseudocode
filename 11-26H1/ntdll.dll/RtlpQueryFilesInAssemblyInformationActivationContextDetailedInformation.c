@@ -10,16 +10,16 @@
 
 __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation(
         _DWORD *a1,
-        unsigned int *a2,
+        PACTIVATION_CONTEXT_QUERY_INDEX a2,
         _DWORD *a3,
         size_t a4,
         size_t *a5)
 {
   size_t *v5; // rsi
-  unsigned int v9; // r8d
+  DWORD ulAssemblyIndex; // r8d
   int v10; // edx
   __int64 v12; // r15
-  unsigned int v13; // r8d
+  DWORD ulFileIndexInAssembly; // r8d
   unsigned int v14; // edx
   int v15; // r9d
   __int64 v16; // rbx
@@ -27,13 +27,13 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
   __int64 v18; // rbp
   _DWORD *v19; // rdi
   __int64 v20; // rax
-  unsigned __int64 v21; // rcx
+  size_t v21; // rcx
   _WORD *v22; // rsi
   unsigned int v23; // eax
   __int64 v24; // rcx
   __int64 v25; // rbp
   __int64 v26; // rbx
-  unsigned __int64 v27; // r12
+  char *v27; // r12
   __int64 v28; // rcx
   __int64 v29; // [rsp+38h] [rbp-70h]
   _QWORD v30[9]; // [rsp+60h] [rbp-48h] BYREF
@@ -50,16 +50,16 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
   {
     *a5 = 0LL;
   }
-  v9 = *a2;
+  ulAssemblyIndex = a2->ulAssemblyIndex;
   v10 = *(_DWORD *)((char *)a1 + (unsigned int)a1[6] + 8);
-  if ( v9 >= v10 - 1 )
+  if ( ulAssemblyIndex >= v10 - 1 )
   {
     DbgPrintEx(
       0x33u,
       0,
       "SXS: %s() received invalid sub-instance index %lu out of %lu Assemblies in the Acitvation Context\n",
       "RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation",
-      v9,
+      ulAssemblyIndex,
       v10);
     return 3221225485LL;
   }
@@ -69,18 +69,18 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
     return v32;
   }
   v12 = v30[0];
-  v13 = a2[1];
+  ulFileIndexInAssembly = a2->ulFileIndexInAssembly;
   v14 = *(_DWORD *)(v30[0] + 20LL);
-  if ( v13 >= v14 )
+  if ( ulFileIndexInAssembly >= v14 )
   {
     DbgPrintEx(
       0x33u,
       0,
       "SXS: %s() received invalid file index (%u, max is %u) in Assembly (%u)\n",
       "RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation",
-      v13,
+      ulFileIndexInAssembly,
       v14,
-      *a2);
+      a2->ulAssemblyIndex);
     return 3221225485LL;
   }
   if ( *(_DWORD *)(v30[0] + 24LL) )
@@ -90,9 +90,9 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
     for ( i = 0LL; (unsigned int)i < v14; i = (unsigned int)(i + 1) )
     {
       v18 = 3 * i;
-      if ( *(_DWORD *)(v16 + 24 * i + 20) == *a2 + 1 )
+      if ( *(_DWORD *)(v16 + 24 * i + 20) == a2->ulAssemblyIndex + 1 )
       {
-        if ( v15 == v13 && *(_DWORD *)(v16 + 24 * i + 12) )
+        if ( v15 == ulFileIndexInAssembly && *(_DWORD *)(v16 + 24 * i + 12) )
         {
           _mm_lfence();
           v19 = (_DWORD *)(v30[0] + *(unsigned int *)(v16 + 24 * i + 12));
@@ -136,11 +136,11 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
                 {
                   v26 = 0LL;
                   *((_QWORD *)a3 + 3) = v22;
-                  v27 = (unsigned __int64)a3 + a4;
+                  v27 = (char *)a3 + a4;
                   while ( (unsigned int)v26 < v19[3] )
                   {
                     v28 = *(unsigned int *)(v25 + 8 * v26 + 4);
-                    if ( (unsigned __int64)v22 + v28 + 2 > v27 )
+                    if ( (char *)v22 + v28 + 2 > v27 )
                     {
                       return 3222601749LL;
                     }

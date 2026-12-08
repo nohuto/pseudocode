@@ -62,8 +62,8 @@ void __fastcall StartupRegKeyNotification::CheckForNewStartupAppAdded(StartupReg
   _BYTE v39[32]; // [rsp+1A8h] [rbp+A8h] BYREF
   int v40; // [rsp+1C8h] [rbp+C8h]
   int v41; // [rsp+1CCh] [rbp+CCh]
-  __int64 v42; // [rsp+1D0h] [rbp+D0h] BYREF
-  _QWORD v43[5]; // [rsp+1D8h] [rbp+D8h] BYREF
+  RTL_SRWLOCK v42; // [rsp+1D0h] [rbp+D0h] BYREF
+  LPWSTR v43[5]; // [rsp+1D8h] [rbp+D8h] BYREF
   LPWSTR lpValueName[2]; // [rsp+200h] [rbp+100h] BYREF
   unsigned __int64 v45; // [rsp+210h] [rbp+110h]
   unsigned __int64 v46; // [rsp+218h] [rbp+118h]

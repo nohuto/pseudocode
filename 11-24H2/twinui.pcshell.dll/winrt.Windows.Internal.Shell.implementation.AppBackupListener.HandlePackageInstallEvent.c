@@ -26,18 +26,18 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   __int64 *v3; // rdi
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v4; // rsi
   struct winrt::impl::hstring_header *hstring_on_heap; // rax
-  __int64 *v7; // rax
+  RTL_SRWLOCK *v7; // rax
   volatile signed __int32 **v8; // rax
   volatile signed __int32 *v9; // rbx
   winrt::Windows::Internal::Shell::implementation::AppBackupListener *v10; // rcx
   winrt::hstring *v11; // rbx
   winrt::hstring *v12; // rax
-  __int64 v13; // rax
+  _DWORD *v13; // rax
   __int64 v14; // rcx
   volatile signed __int32 *v15; // [rsp+20h] [rbp-48h] BYREF
   __int64 v16; // [rsp+28h] [rbp-40h] BYREF
   volatile signed __int32 *v17; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD v18[6]; // [rsp+38h] [rbp-30h] BYREF
+  const WCHAR *v18[6]; // [rsp+38h] [rbp-30h] BYREF
   __int64 v23; // [rsp+88h] [rbp+20h] BYREF
 
   v3 = a3;
@@ -46,12 +46,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   try
   {
     v15 = (volatile signed __int32 *)hstring_on_heap;
-    v7 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-           v3,
-           &v16);
+    v7 = (RTL_SRWLOCK *)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
+                          (RTL_SRWLOCK *)v3,
+                          &v16);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       v7,
-      &v23);
+      (RECT *)&v23);
     if ( v16 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
@@ -73,7 +73,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
            v10,
            (struct winrt::Windows::ApplicationModel::PackageId *)&v23) )
     {
-      v18[1] = &v17;
+      v18[1] = (const WCHAR *)&v17;
       v11 = winrt::hstring::hstring((winrt::hstring *)&v17, L"Install");
       v12 = winrt::hstring::hstring((winrt::hstring *)v18, (const struct winrt::hstring *)&v15);
       winrt::Windows::Internal::Shell::implementation::AppBackupListener::HandlePackageEventHelper(a1, v12, v11);

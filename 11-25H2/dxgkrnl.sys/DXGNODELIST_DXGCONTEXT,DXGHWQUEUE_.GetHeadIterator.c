@@ -8,12 +8,12 @@
  *     <none>
  */
 
-_QWORD *__fastcall DXGNODELIST<DXGCONTEXT,DXGHWQUEUE>::GetHeadIterator(_QWORD *a1, _QWORD *a2)
+_QWORD *__fastcall DXGNODELIST<DXGCONTEXT,DXGHWQUEUE>::GetHeadIterator(_QWORD *a1, _KEVENT *a2)
 {
   _QWORD *result; // rax
 
-  a2[1] = *a1;
-  result = a2;
-  *a2 = a1;
+  a2->Header.WaitListHead.Flink = (_LIST_ENTRY *)*a1;
+  result = &a2->Header.Lock;
+  *(_QWORD *)&a2->Header.Lock = a1;
   return result;
 }

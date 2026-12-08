@@ -18,7 +18,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
   QueryService = a2->lpVtbl->QueryService;
   if ( *((_QWORD *)this + 6) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 6);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 6);
   }
   ((void (__fastcall *)(struct IServiceProvider *, SID *, GUID *, char *))QueryService)(
     a2,

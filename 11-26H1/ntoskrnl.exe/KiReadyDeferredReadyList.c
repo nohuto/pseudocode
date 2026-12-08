@@ -28,8 +28,8 @@
 
 unsigned __int64 __fastcall KiReadyDeferredReadyList(struct _KPRCB *a1, _QWORD **a2)
 {
-  char v4; // bp
-  _QWORD *v5; // rbx
+  struct _SINGLE_LIST_ENTRY *v2; // rbx
+  char v5; // bp
   unsigned __int64 result; // rax
   unsigned int v7; // edx
   struct _KPRCB *CurrentPrcb; // rax
@@ -38,25 +38,26 @@ unsigned __int64 __fastcall KiReadyDeferredReadyList(struct _KPRCB *a1, _QWORD *
   unsigned int SingleTargetIndex; // [rsp+28h] [rbp-30h]
   __int64 v12; // [rsp+2Ch] [rbp-2Ch]
 
+  v2 = (struct _SINGLE_LIST_ENTRY *)*a2;
   if ( *a2 )
   {
-    v4 = 0;
-    *a2 = (_QWORD *)**a2;
+    v5 = 0;
+    *a2 = &v2->Next->Next;
     do
     {
-      KiDeferredReadySingleThread(a1);
-      v5 = *a2;
-      ++v4;
+      KiDeferredReadySingleThread(a1, v2 - 27, (struct _SINGLE_LIST_ENTRY *)a2, 0LL);
+      v2 = (struct _SINGLE_LIST_ENTRY *)*a2;
+      ++v5;
       if ( *a2 )
       {
-        *a2 = (_QWORD *)*v5;
+        *a2 = &v2->Next->Next;
       }
-      if ( (v4 & 0xF) == 0 )
+      if ( (v5 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
       }
     }
-    while ( v5 );
+    while ( v2 );
   }
   result = a1->DeferredDispatchInterrupts.TargetType;
   if ( (_BYTE)result )

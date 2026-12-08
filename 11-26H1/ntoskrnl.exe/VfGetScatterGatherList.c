@@ -41,7 +41,7 @@ __int64 __fastcall VfGetScatterGatherList(
   unsigned int v16; // eax
   unsigned int v17; // ebx
   _QWORD *v18; // rax
-  __int64 (__fastcall *v19)(); // r13
+  void *v19; // r13
   int v20; // ecx
   __int64 v21; // r12
   ULONG_PTR v22; // r8

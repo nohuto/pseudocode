@@ -15,7 +15,7 @@ __int64 __fastcall RaidAdapterQuerySystemPowerCompletionRoutine(__int64 a1, __in
   NTSTATUS v5; // ebx
   __int64 v7; // [rsp+28h] [rbp-10h]
 
-  RaidAdapter = GetRaidAdapter(a1);
+  RaidAdapter = GetRaidAdapter((_DEVICE_OBJECT *)a1);
   v4 = RaidAdapter;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0

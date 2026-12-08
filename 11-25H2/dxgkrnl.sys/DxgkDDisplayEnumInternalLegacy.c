@@ -18,7 +18,7 @@
 
 __int64 __fastcall DxgkDDisplayEnumInternalLegacy(struct _D3DKMT_DDISPLAY_ENUM *a1, char a2)
 {
-  struct _D3DKMT_DDISPLAY_ENUM *v4; // rdx
+  const volatile void *v4; // rdx
   PVOID v5; // rcx
   PVOID v6; // rdx
   unsigned int v7; // eax
@@ -69,7 +69,7 @@ __int64 __fastcall DxgkDDisplayEnumInternalLegacy(struct _D3DKMT_DDISPLAY_ENUM *
       v4 = a1;
       if ( (unsigned __int64)a1 >= MmUserProbeAddress )
       {
-        v4 = (struct _D3DKMT_DDISPLAY_ENUM *)MmUserProbeAddress;
+        v4 = (const volatile void *)MmUserProbeAddress;
       }
       RtlCopyVolatileMemory(&Destination, v4, 0x20uLL);
       ProbeForWrite(*((volatile void **)&Destination + 1), 568LL * DWORD1(Destination), 4u);

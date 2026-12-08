@@ -17,14 +17,14 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this, __int64 a2, unsign
   unsigned __int8 v8; // r8
   char m_ObjectFlags; // cl
   FxCallbackLock *m_CallbackLock; // rcx
-  void (__fastcall *v11)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *v11)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   WDFWORKITEM__ *v12; // rcx
   unsigned __int8 v13; // r8
   FxVerifierLock **v14; // rdi
   unsigned __int8 v15; // dl
   unsigned __int8 v16; // r8
   bool v17; // zf
-  void (__fastcall *v18)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *WorkItemNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   WDFWORKITEM__ *v19; // rcx
   __int64 v20; // rdx
   unsigned __int8 irql; // [rsp+40h] [rbp+8h] BYREF
@@ -33,7 +33,8 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this, __int64 a2, unsign
   irql = 0;
   if ( m_Globals->FxTrackDriverForMiniDumpLog )
   {
-    *(_QWORD *)((unsigned int)(unk_1400C8040 * HIDWORD(KeGetPcr()[1].LockArray)) + unk_1400C8030) = m_Globals;
+    *(_FX_DRIVER_GLOBALS *volatile *)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = m_Globals;
   }
   p_m_WorkItemCompleted = (FxVerifierLock **)&this[-1].m_WorkItemCompleted;
   if ( SLOBYTE(this->m_ObjectFlags) < 0 && *p_m_WorkItemCompleted )
@@ -63,10 +64,10 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this, __int64 a2, unsign
   if ( m_CallbackLock )
   {
     m_CallbackLock->Lock(m_CallbackLock, &irql);
-    v18 = *(void (__fastcall **)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char))(unk_1400C8068 + 24LL);
-    if ( v18 )
+    WorkItemNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->WorkItemNotifyRoutine;
+    if ( WorkItemNotifyRoutine )
     {
-      v18(&this->m_Callback, 8LL, 1207959552LL, 3943LL, 2);
+      WorkItemNotifyRoutine(&this->m_Callback, 8u, 1207959552u, 3943u, 2u);
     }
     v19 = (WDFWORKITEM__ *)((unsigned __int64)this ^ 0xFFFFFFFFFFFFFFF8uLL);
     if ( !this->m_ObjectSize )
@@ -79,10 +80,10 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this, __int64 a2, unsign
   }
   else
   {
-    v11 = *(void (__fastcall **)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char))(unk_1400C8068 + 24LL);
+    v11 = FxLibraryGlobals.PerfTraceRoutines->WorkItemNotifyRoutine;
     if ( v11 )
     {
-      v11(&this->m_Callback, 8LL, 1207959552LL, 3943LL, 2);
+      v11(&this->m_Callback, 8u, 1207959552u, 3943u, 2u);
     }
     v12 = (WDFWORKITEM__ *)((unsigned __int64)this ^ 0xFFFFFFFFFFFFFFF8uLL);
     if ( !this->m_ObjectSize )

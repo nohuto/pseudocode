@@ -47,7 +47,7 @@ void PpmParkUnblockIdle()
     }
     if ( (unsigned int)RtlCountSetBitsAffinityEx((unsigned __int16 *)PpmPerfNewUnparkedMask) )
     {
-      PpmCheckQueuePhaseActions((__int64)PpmPerfNewUnparkedMask, 6);
+      PpmCheckQueuePhaseActions((struct _KAFFINITY_EX *)PpmPerfNewUnparkedMask, 6);
       PpmPerfNewUnparkedMask[0] = 2097153LL;
       memset_0(&qword_140E0BCF8, 0, 0x100uLL);
     }

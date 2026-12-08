@@ -48,7 +48,7 @@ __int64 __fastcall CConnectedSearchShellService::CacheZeroInputResponse(
       Microsoft::WRL::ComPtr<IStream>::operator=((__int64 *)this + 81, (__int64)a3);
       v11 = v14;
       *((_FILETIME *)this + 76) = SystemTimeAsFileTime;
-      Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 80, (__int64)v11);
+      Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 80, v11);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v15);
     }
   }

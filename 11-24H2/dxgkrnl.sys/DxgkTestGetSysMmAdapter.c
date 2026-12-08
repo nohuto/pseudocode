@@ -13,7 +13,7 @@
 struct _KTHREAD **__fastcall DxgkTestGetSysMmAdapter(unsigned int a1)
 {
   struct _KTHREAD **result; // rax
-  __int64 v3; // rbx
+  struct _KTHREAD **v3; // rbx
   struct _KTHREAD **v4; // rsi
   __int64 v5; // rdi
   struct _KTHREAD *v6; // r14
@@ -90,8 +90,8 @@ LABEL_10:
 LABEL_19:
   if ( v10 )
   {
-    v3 = *(_QWORD *)(v10 + 224);
+    v3 = *(struct _KTHREAD ***)(v10 + 224);
   }
   DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v14);
-  return (struct _KTHREAD **)v3;
+  return v3;
 }

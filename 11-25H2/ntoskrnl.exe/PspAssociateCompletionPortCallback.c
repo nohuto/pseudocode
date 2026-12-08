@@ -16,7 +16,7 @@ __int64 __fastcall PspAssociateCompletionPortCallback(__int64 a1, __int64 a2)
   if ( (*v3 & 1) == 0 )
   {
     RtlInterlockedSetClearBits(v3, 4, 32);
-    PspSendJobNotification(a2, 6uLL, *(void **)(v4 + 464), 0);
+    PspSendJobNotification((_EJOB *)a2, 6uLL, *(void **)(v4 + 464), 0);
   }
   return 0LL;
 }

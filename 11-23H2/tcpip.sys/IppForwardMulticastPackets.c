@@ -44,7 +44,7 @@ char __fastcall IppForwardMulticastPackets(__int64 a1, __int64 a2, __int64 a3)
   int *v23; // rcx
   int v25; // [rsp+20h] [rbp-69h]
   int v26; // [rsp+20h] [rbp-69h]
-  __int64 v27; // [rsp+38h] [rbp-51h]
+  NET_BUFFER_LIST *v27; // [rsp+38h] [rbp-51h]
   _DWORD *v28; // [rsp+40h] [rbp-49h]
   _DWORD *v29; // [rsp+40h] [rbp-49h]
   int v30; // [rsp+50h] [rbp-39h]
@@ -218,7 +218,7 @@ LABEL_19:
     {
       v30 = -536854198;
       v28 = *(_DWORD **)(*((_QWORD *)v18 + 2) + 8LL);
-      v27 = *(_QWORD *)(a2 + 8);
+      v27 = *(NET_BUFFER_LIST **)(a2 + 8);
       v26 = 128;
 LABEL_44:
       v6 = v33;
@@ -232,7 +232,7 @@ LABEL_44:
       v4 = v35;
       v30 = -536854197;
       v28 = (_DWORD *)v19;
-      v27 = *(_QWORD *)(a2 + 8);
+      v27 = *(NET_BUFFER_LIST **)(a2 + 8);
       v26 = 264;
       goto LABEL_44;
     }
@@ -270,7 +270,7 @@ LABEL_44:
         v31,
         1,
         0,
-        *((_QWORD *)v21 + 1),
+        *((NET_BUFFER_LIST **)v21 + 1),
         v29,
         3,
         -536854196);
@@ -298,7 +298,7 @@ LABEL_56:
       v11,
       1,
       1,
-      *(_QWORD *)(a2 + 8),
+      *(NET_BUFFER_LIST **)(a2 + 8),
       (_DWORD *)a1,
       3,
       v7);

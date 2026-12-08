@@ -17,7 +17,7 @@
 
 void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
 {
-  __int64 *v4; // r14
+  __int64 *Buffer; // r14
   __int64 v5; // rsi
   char v6; // r12
   __int64 v7; // rbx
@@ -25,14 +25,14 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
   unsigned int v9; // edi
   __int64 *v10; // r14
   __int64 v11; // r8
-  unsigned int v12; // [rsp+24h] [rbp-54h]
-  __int64 v13; // [rsp+80h] [rbp+8h]
-  __int64 *v14; // [rsp+88h] [rbp+10h] BYREF
+  __int64 v12; // [rsp+24h] [rbp-54h]
+  _DWORD *v13; // [rsp+80h] [rbp+8h]
+  CLFS_WRITE_ENTRY v14; // [rsp+88h] [rbp+10h] BYREF
   char v15; // [rsp+98h] [rbp+20h] BYREF
 
-  v14 = a2;
-  v13 = (__int64)a1;
-  v4 = a2;
+  v14.Buffer = a2;
+  v13 = a1;
+  Buffer = a2;
   v5 = *a2;
   v15 = 0;
   v6 = 0;
@@ -47,7 +47,7 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
       if ( !a3 )
       {
         v9 = *(_DWORD *)(v5 + 16) & 0xFFFF0300;
-        v12 = v9;
+        LODWORD(v12) = v9;
       }
       ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v7 + 136), 1u);
       v15 = 1;
@@ -73,7 +73,7 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
           ExFreeToLookasideListEx(&TxfFcbQuotaInfoLookasideList, v10);
         }
         ExReleaseFastMutexUnsafe((PFAST_MUTEX)(*(_QWORD *)(*(_QWORD *)(v7 + 40) + 16LL) + 6312LL));
-        v4 = v14;
+        Buffer = (__int64 *)v14.Buffer;
       }
       if ( (v9 & 0x400) != 0 )
       {
@@ -109,7 +109,7 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
       {
         if ( (*(_DWORD *)(v7 + 4) & 1) != 0 )
         {
-          TxfTransRemoveTxfFcbFromPendingList(v13, *(_QWORD *)(v7 + 24), v7, &v15);
+          TxfTransRemoveTxfFcbFromPendingList((__int64)v13, *(_QWORD *)(v7 + 24), v7, &v15);
           *(_DWORD *)(v7 + 4) &= 0xFBFFFFFE;
           *(_QWORD *)(v7 + 24) = 0LL;
           v6 = 1;
@@ -138,14 +138,14 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
       }
       if ( (v9 & 0x200) != 0 )
       {
-        v14 = *(__int64 **)(v5 + 8);
-        TxfDereferenceTransaction((__int64 *)&v14, 1);
+        v14.Buffer = *(PVOID *)(v5 + 8);
+        TxfDereferenceTransaction(&v14, 1);
       }
       break;
   }
   *(_DWORD *)(v5 + 16) &= ~v9;
-  TxfRemoveTxfFcbCleanupStruct((__int64)a1, v4, a3);
-  v15 &= -(*v4 != 0);
+  TxfRemoveTxfFcbCleanupStruct((__int64)a1, Buffer, a3);
+  v15 &= -(*Buffer != 0);
   if ( v15 )
   {
     ExReleaseResourceLite(*(PERESOURCE *)(v7 + 136));

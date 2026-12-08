@@ -63,7 +63,7 @@ __int64 __fastcall TabletModeTraceLogging::GetAppLayoutItemName(struct IAppLayou
   }
   v15 = 0LL;
   v4 = *(__int64 (__fastcall **)(struct IAppLayoutItem *, GUID *, __int64 *))(*(_QWORD *)a1 + 48LL);
-  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v15);
+  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v15);
   TelemetryIdForView = v4(a1, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v5);
   v8 = TelemetryIdForView;
   if ( TelemetryIdForView < 0 )

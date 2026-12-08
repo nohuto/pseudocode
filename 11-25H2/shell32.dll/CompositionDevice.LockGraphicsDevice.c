@@ -13,16 +13,16 @@ _RTL_CRITICAL_SECTION **__fastcall CompositionDevice::LockGraphicsDevice(
         _RTL_CRITICAL_SECTION **a2,
         __int64 *a3)
 {
-  _RTL_CRITICAL_SECTION *v3; // r14
+  __int64 *v3; // r14
 
-  v3 = a1 + 2;
+  v3 = (__int64 *)&a1[2];
   if ( a3 != (__int64 *)&a1[2] )
   {
     if ( *a3 )
     {
       winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(a3);
     }
-    *a3 = (__int64)v3->DebugInfo;
+    *a3 = *v3;
     Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef(a3);
   }
   wil::EnterCriticalSection(a2, a1 + 1);

@@ -30,8 +30,8 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
   Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase *v6; // rcx
   __int64 v7; // rcx
   __int64 v8; // r8
-  int (__fastcall ***v9)(_QWORD, _QWORD, _QWORD); // rdi
-  int (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rbx
+  HSTRING v9; // rdi
+  int (__fastcall *v10)(HSTRING, GUID *, __int64 *); // rbx
   __int64 v11; // rbx
   int (__fastcall *v12)(__int64, HSTRING *); // rdi
   const WCHAR *v13; // r13
@@ -81,8 +81,8 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
         if ( (int)HiddenProperties_GetPropStoreFromItem(v7, (IUnknown *)v40, v8, &v33) < 0 )
         {
           v31 = 0LL;
-          v9 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))this[8];
-          v10 = (int (__fastcall *)(_QWORD, GUID *, __int64 *))**v9;
+          v9 = this[8];
+          v10 = **(int (__fastcall ***)(HSTRING, GUID *, __int64 *))v9;
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v31);
           if ( v10(v9, &GUID_811233d1_3151_4e14_83da_ad47404c0b41, &v31) >= 0 )
           {
@@ -108,7 +108,7 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
                   v17 = WindowsGetStringRawBuffer(this[14], 0LL);
                   if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                               (__int64)v36,
-                              &_ImageBase,
+                              (HINSTANCE)&_ImageBase,
                               *(unsigned int *)((char *)&unk_18048055C + i * 8),
                               v17) >= 0 )
                   {

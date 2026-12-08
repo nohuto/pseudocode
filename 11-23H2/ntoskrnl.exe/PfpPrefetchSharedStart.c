@@ -51,7 +51,7 @@ __int64 __fastcall PfpPrefetchSharedStart(__int64 a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C651A0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C651A0);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C651A0);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C651A0);
   KeLeaveCriticalRegion();

@@ -59,12 +59,12 @@ NTSTATUS IoRemoveIoCompletion(
   __int64 v25; // r9
   unsigned __int8 CurrentIrql; // al
   ULONG_PTR v27; // r8
-  signed __int64 v28; // r15
+  __int64 v28; // r15
   signed __int64 v29; // rax
   bool v30; // cc
   signed __int64 v31; // rax
   ULONG_PTR v32; // r8
-  signed __int64 v33; // r15
+  __int64 v33; // r15
   signed __int64 v34; // rax
   signed __int64 v35; // rax
   signed __int64 v36; // rax
@@ -131,7 +131,7 @@ NTSTATUS IoRemoveIoCompletion(
         {
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 96), 0LL) )
           {
-            KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(v13 + 96));
+            KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(v13 + 96));
           }
         }
         else
@@ -180,7 +180,7 @@ NTSTATUS IoRemoveIoCompletion(
           }
           if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
           {
-            ObpDeferObjectDeletion(v28);
+            ObpDeferObjectDeletion((LIST_ENTRY *)v28);
           }
           else
           {
@@ -226,7 +226,7 @@ NTSTATUS IoRemoveIoCompletion(
           }
           if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
           {
-            ObpDeferObjectDeletion(v33);
+            ObpDeferObjectDeletion((LIST_ENTRY *)v33);
           }
           else
           {
@@ -269,7 +269,7 @@ NTSTATUS IoRemoveIoCompletion(
           }
           if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
           {
-            ObpDeferObjectDeletion(v13 - 48);
+            ObpDeferObjectDeletion((LIST_ENTRY *)(v13 - 48));
           }
           else
           {

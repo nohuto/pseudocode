@@ -31,149 +31,146 @@ __int64 __fastcall CAppViewManager::_ContinueSwitchAsyncWorker(
         HWND a3,
         int a4,
         CAppViewManagerTelemetry::SwitchAsyncWorker *a5,
-        struct IAsyncCallback *a6)
+        struct IAsyncCallback *a6,
+        __int64 a7)
 {
-  CAppViewManager *v9; // rbx
-  int v10; // esi
-  int v11; // r13d
-  __int64 v12; // rcx
-  int v13; // r12d
-  struct IImmersiveApplicationInternal *v14; // rbx
-  __int64 (__fastcall *v15)(struct IImmersiveApplicationInternal *, __int64, GUID *, __int64 *); // rdi
-  __int64 *v16; // rax
-  int v17; // eax
-  __int64 v18; // r8
-  __int64 v19; // r9
-  int v20; // eax
-  char v22; // [rsp+40h] [rbp-C0h] BYREF
-  _BYTE v23[7]; // [rsp+41h] [rbp-BFh] BYREF
-  struct IImmersiveApplicationInternal *v24; // [rsp+48h] [rbp-B8h] BYREF
-  struct Windows::Foundation::Collections::IPropertySet *v25; // [rsp+50h] [rbp-B0h] BYREF
-  unsigned int v26; // [rsp+58h] [rbp-A8h]
-  CAppViewManager *v27; // [rsp+60h] [rbp-A0h]
-  __int64 v28; // [rsp+68h] [rbp-98h] BYREF
-  RTL_SRWLOCK *v29; // [rsp+70h] [rbp-90h] BYREF
-  HWND v30; // [rsp+78h] [rbp-88h]
-  CAppViewManagerTelemetry::SwitchAsyncWorker *v31; // [rsp+80h] [rbp-80h]
-  _QWORD v32[3]; // [rsp+88h] [rbp-78h] BYREF
+  CAppViewManager *v10; // rbx
+  __int64 v11; // rsi
+  int v12; // r13d
+  __int64 v13; // rcx
+  int v14; // r12d
+  struct IImmersiveApplicationInternal *v15; // rbx
+  __int64 (__fastcall *v16)(struct IImmersiveApplicationInternal *, __int64, GUID *, __int64 *); // rdi
+  __int64 *v17; // rax
+  int v18; // eax
+  __int64 v19; // r8
+  __int64 v20; // r9
+  int v21; // eax
+  char v23; // [rsp+40h] [rbp-C0h] BYREF
+  _BYTE v24[7]; // [rsp+41h] [rbp-BFh] BYREF
+  struct IImmersiveApplicationInternal *v25; // [rsp+48h] [rbp-B8h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v26; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned int v27; // [rsp+58h] [rbp-A8h]
+  CAppViewManager *v28; // [rsp+60h] [rbp-A0h]
+  struct IUnknown v29; // [rsp+68h] [rbp-98h] BYREF
+  RTL_SRWLOCK *v30; // [rsp+70h] [rbp-90h] BYREF
+  HWND v31; // [rsp+78h] [rbp-88h]
+  CAppViewManagerTelemetry::SwitchAsyncWorker *v32; // [rsp+80h] [rbp-80h]
+  _QWORD v33[3]; // [rsp+88h] [rbp-78h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v34; // [rsp+B8h] [rbp-48h]
-  volatile signed __int32 *v35[42]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v35; // [rsp+B8h] [rbp-48h]
+  volatile signed __int32 *v36[42]; // [rsp+C0h] [rbp-40h] BYREF
 
-  v26 = a4;
-  v30 = a2;
-  v9 = (CAppViewManager *)a1;
-  v27 = (CAppViewManager *)a1;
-  v31 = a5;
-  v32[2] = a5;
+  v27 = a4;
+  v31 = a2;
+  v10 = (CAppViewManager *)a1;
+  v28 = (CAppViewManager *)a1;
+  v32 = a5;
+  v33[2] = a5;
   CAppViewManagerTelemetry::SwitchAsyncWorker::TransferToCurrentThread(
     (__int64)a5,
-    (struct wil::details::IFailureCallback *)v35);
-  v10 = 0;
-  v22 = 0;
-  v23[0] = 0;
-  v11 = 0;
-  LODWORD(v25) = 0;
-  v24 = 0LL;
-  CIAMGlobals::AcquireExclusive(v12, &v29);
-  v32[1] = 0LL;
-  v32[0] = a3;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-  v13 = CAppViewManager::_PrepareToSwitchHelper(v9, a2, a3, a4, (__int64)v32, (__int64 *)&v24, &v22, v23);
-  if ( v13 == 1 )
+    (struct wil::details::IFailureCallback *)v36);
+  LODWORD(v11) = 0;
+  v23 = 0;
+  v24[0] = 0;
+  v12 = 0;
+  LODWORD(v26) = 0;
+  v25 = 0LL;
+  CIAMGlobals::AcquireExclusive(v13, &v30);
+  v33[1] = 0LL;
+  v33[0] = a3;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+  v14 = CAppViewManager::_PrepareToSwitchHelper(v10, a2, a3, a4, (__int64)v33, (__int64 *)&v25, &v23, v24);
+  if ( v14 == 1 )
   {
-    if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-      && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(
-        *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-        0x11u,
-        &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x11u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
     }
-    v10 = (*(__int64 (__fastcall **)(struct IImmersiveApplicationInternal *, HWND, __int64, bool))(*(_QWORD *)v24 + 112LL))(
-            v24,
-            a3,
-            2LL,
-            (a4 & 1) == 0);
-    if ( v10 < 0 )
+    LODWORD(v11) = (*(__int64 (__fastcall **)(struct IImmersiveApplicationInternal *, HWND, __int64, bool))(*(_QWORD *)v25 + 112LL))(
+                     v25,
+                     a3,
+                     2LL,
+                     (a4 & 1) == 0);
+    if ( (int)v11 < 0 )
     {
       goto LABEL_10;
     }
     if ( a6 )
     {
-      v28 = 0LL;
-      v14 = v24;
-      v15 = *(__int64 (__fastcall **)(struct IImmersiveApplicationInternal *, __int64, GUID *, __int64 *))(*(_QWORD *)v24 + 352LL);
-      v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v28);
-      v17 = v15(v14, 3LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v16);
-      v9 = v27;
-      if ( v17 >= 0 )
+      v29.lpVtbl = 0LL;
+      v15 = v25;
+      v16 = *(__int64 (__fastcall **)(struct IImmersiveApplicationInternal *, __int64, GUID *, __int64 *))(*(_QWORD *)v25 + 352LL);
+      v17 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v29);
+      v18 = v16(v15, 3LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v17);
+      v10 = v28;
+      if ( v18 >= 0 )
       {
-        v10 = CAppViewManager::_AddPresentedWindowCallbackTrigger(
-                (__int64)v27,
-                2,
-                (__int64 (__fastcall ***)(_QWORD, GUID *, __int64))v24,
-                (__int64)a3,
-                (IUnknown *)a6,
-                (int *)&v25);
-        v11 = (int)v25;
+        LODWORD(v11) = CAppViewManager::_AddPresentedWindowCallbackTrigger(
+                         (__int64)v28,
+                         2,
+                         (__int64 (__fastcall ***)(_QWORD, GUID *, __int64))v25,
+                         (__int64)a3,
+                         (IUnknown *)a6,
+                         (int *)&v26);
+        v12 = (int)v26;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
-      if ( v10 < 0 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
+      if ( (int)v11 < 0 )
       {
 LABEL_10:
-        (*(void (__fastcall **)(struct IImmersiveApplicationInternal *, HWND, _QWORD))(*(_QWORD *)v24 + 224LL))(
-          v24,
+        (*(void (__fastcall **)(struct IImmersiveApplicationInternal *, HWND, _QWORD))(*(_QWORD *)v25 + 224LL))(
+          v25,
           a3,
           0LL);
       }
     }
   }
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v29);
-  if ( v13 < 0 )
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v30);
+  if ( v14 < 0 )
   {
-    v10 = v13;
+    LODWORD(v11) = v14;
   }
-  else if ( v22 )
+  else if ( v23 )
   {
-    v25 = 0LL;
+    v26 = 0LL;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_AddSwitchAsyncContextToPositionerActivations>::ReportUsage(
       (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_AddSwitchAsyncContextToPositionerActivations>::GetImpl'::`2'::impl,
       1u,
-      v18,
-      v19);
-    v34 = 0LL;
+      v19,
+      v20);
+    v35 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
       L"Windows.Foundation.Collections.ValueSet",
       0x28u,
       0x27u);
-    v20 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPropertySet>>(
-            v34,
-            (__int64 *)&v25);
-    v34 = 0LL;
-    if ( v20 >= 0 )
+    v21 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPropertySet>>(
+            v35,
+            (__int64 *)&v26);
+    v35 = 0LL;
+    if ( v21 >= 0 )
     {
-      PopulateSwitchAsyncPropertySet((__int64)v30, (__int64)a3, v26, v25);
+      PopulateSwitchAsyncPropertySet((__int64)v31, (__int64)a3, v27, v26);
     }
     (*(void (__fastcall **)(PVOID))(*(_QWORD *)CApplicationManagerUtility::g_pIAMGlobals[21].Ptr + 24LL))(CApplicationManagerUtility::g_pIAMGlobals[21].Ptr);
     CAppViewManager::_TrySwitchToApplication(
-      (IUnknown **)v9,
-      (void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, __int64 *))v24,
-      v25);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+      (IUnknown **)v10,
+      (void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, __int64 *))v25,
+      v26);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
   }
-  if ( a6 && !v11 )
+  if ( a6 && !v12 )
   {
-    CAppViewManager::_s_QueueCallback(v24, (IUnknown *)a6, v10);
+    CAppViewManager::_s_QueueCallback(v25, (IUnknown *)a6, v11);
   }
-  if ( v10 >= 0 )
+  if ( (int)v11 >= 0 )
   {
-    v10 = v23[0] != 0;
+    v11 = v24[0] != 0;
   }
-  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v35, v10);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-  CAppViewManagerTelemetry::SwitchAsyncWorker::~SwitchAsyncWorker(v35);
-  CAppViewManagerTelemetry::SwitchAsyncWorker::~SwitchAsyncWorker((volatile signed __int32 **)v31);
-  return (unsigned int)v10;
+  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v36, v11);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+  CAppViewManagerTelemetry::SwitchAsyncWorker::~SwitchAsyncWorker(v36);
+  CAppViewManagerTelemetry::SwitchAsyncWorker::~SwitchAsyncWorker((volatile signed __int32 **)v32);
+  return (unsigned int)v11;
 }

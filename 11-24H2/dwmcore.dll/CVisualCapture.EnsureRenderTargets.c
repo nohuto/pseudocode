@@ -29,7 +29,7 @@ __int64 __fastcall CVisualCapture::EnsureRenderTargets(CVisualCapture *this)
   __int64 v11; // r14
   int v12; // esi
   unsigned int v13; // ebx
-  __int64 *v14; // rax
+  struct ID3D11Texture2D *v14; // rax
   CDxHandleBitmapRealization *v15; // rdi
   __int64 v16; // rdx
   struct Windows::Foundation::Numerics::float4x4 *v17; // r8
@@ -98,7 +98,7 @@ LABEL_21:
       wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(&v25);
       v12 = *(_DWORD *)((*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v24 + 24LL))(v24, v34) + 8);
       v13 = *(_DWORD *)((*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)v24 + 24LL))(v24, v35) + 4);
-      v14 = (__int64 *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v26 + 120LL))(v26);
+      v14 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v26 + 120LL))(v26);
       v10 = CD3DDevice::CreateRenderTargetBitmap(v11, v14, v13, v12, -3, v30, &v25);
       v3 = v10;
       if ( v10 >= 0 )

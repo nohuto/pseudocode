@@ -20,7 +20,7 @@ PRTL_DYNAMIC_HASH_TABLE_ENTRY __fastcall IppFindPathUnderLock(
   __int64 v7; // rax
   size_t v11; // r15
   PRTL_DYNAMIC_HASH_TABLE_ENTRY result; // rax
-  int v13; // r13d
+  unsigned int v13; // r13d
   __int64 v14; // r12
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v15; // rdi
   int v16; // r8d
@@ -111,7 +111,7 @@ LABEL_16:
     {
       if ( v16 == v18
         || a7
-        && ((IppValidatePathUnderLock(&v15[-2]), a4) || (v15[-1].Signature & 7) == 0)
+        && ((IppValidatePathUnderLock((__int64)&v15[-2]), a4) || (v15[-1].Signature & 7) == 0)
         && (a5 || (v15[-1].Signature & 3) == 0)
         && (a6 || (v15[-1].Signature & 1) == 0) )
       {

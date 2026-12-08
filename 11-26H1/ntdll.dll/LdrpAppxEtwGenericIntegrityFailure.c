@@ -25,7 +25,7 @@ int __fastcall LdrpAppxEtwGenericIntegrityFailure(int a1)
   {
     EtwpEventWriteFull(
       RegHandle,
-      (__int64)&AppModelGenericLibraryLoadFailureNoTermination,
+      &AppModelGenericLibraryLoadFailureNoTermination,
       0LL,
       0,
       0,

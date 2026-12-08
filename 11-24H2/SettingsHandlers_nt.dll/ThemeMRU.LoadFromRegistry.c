@@ -191,7 +191,7 @@ LABEL_32:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x57,
-      (unsigned int)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\thememru.cpp",
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\thememru.cpp",
       v13);
   }
 }

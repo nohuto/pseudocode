@@ -30,7 +30,7 @@ __int64 __fastcall PsOpenThread(
         KPROCESSOR_MODE PreviousMode)
 {
   int v10; // r12d
-  __int64 v11; // rcx
+  unsigned __int64 v11; // rcx
   bool v12; // cl
   ULONG v13; // esi
   char v14; // al
@@ -154,7 +154,7 @@ LABEL_11:
       }
       if ( ThreadId[0] )
       {
-        v16 = PsLookupProcessThreadByCid((__int64)ThreadId, 0LL, &Thread);
+        v16 = PsLookupProcessThreadByCid((UNICODE_STRING *)ThreadId, 0LL, &Thread);
         if ( v16 < 0 )
         {
 LABEL_27:

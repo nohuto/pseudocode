@@ -8,14 +8,14 @@
  *     memcmp
  */
 
-char __fastcall RtlpOwnerAcesPresent(unsigned __int8 a1, __int64 a2)
+char __fastcall RtlpOwnerAcesPresent(unsigned __int8 a1, PACL a2)
 {
-  unsigned int v3; // esi
-  char *v4; // rdi
+  unsigned int AceCount; // esi
+  PACL v4; // rdi
   unsigned int i; // ebx
-  unsigned __int8 v6; // bp
-  unsigned __int8 v7; // cl
-  char *v8; // rcx
+  unsigned __int8 Sbz1; // bp
+  unsigned __int8 AclRevision; // cl
+  unsigned __int16 *p_AceCount; // rcx
   unsigned __int64 v9; // rax
   _DWORD Buf2[4]; // [rsp+20h] [rbp-28h] BYREF
 
@@ -24,52 +24,52 @@ char __fastcall RtlpOwnerAcesPresent(unsigned __int8 a1, __int64 a2)
   Buf2[2] = 4;
   if ( a2 )
   {
-    v3 = *(unsigned __int16 *)(a2 + 4);
-    v4 = (char *)(a2 + 8);
+    AceCount = a2->AceCount;
+    v4 = a2 + 1;
     for ( i = 0; ; ++i )
     {
-      if ( i >= v3 )
+      if ( i >= AceCount )
       {
         return 0;
       }
-      v6 = v4[1];
-      if ( (v6 & 8) == 0 )
+      Sbz1 = v4->Sbz1;
+      if ( (Sbz1 & 8) == 0 )
       {
         break;
       }
 LABEL_13:
-      v4 += *((unsigned __int16 *)v4 + 1);
+      v4 = (PACL)((char *)v4 + v4->AclSize);
     }
-    v7 = *v4;
-    if ( (unsigned __int8)(*v4 - 5) > 3u && (unsigned __int8)(v7 - 11) > 1u )
+    AclRevision = v4->AclRevision;
+    if ( (unsigned __int8)(v4->AclRevision - 5) > 3u && (unsigned __int8)(AclRevision - 11) > 1u )
     {
-      if ( v7 < 0xFu )
+      if ( AclRevision < 0xFu )
       {
-        if ( v7 == 4 )
+        if ( AclRevision == 4 )
         {
-          v8 = v4 + 12;
+          p_AceCount = &v4[1].AceCount;
           goto LABEL_11;
         }
-        if ( v7 < 0xBu )
+        if ( AclRevision < 0xBu )
         {
           goto LABEL_10;
         }
         goto LABEL_22;
       }
-      if ( v7 > 0x10u )
+      if ( AclRevision > 0x10u )
       {
 LABEL_22:
-        if ( (unsigned __int8)(v7 - 13) > 1u )
+        if ( (unsigned __int8)(AclRevision - 13) > 1u )
         {
           goto LABEL_13;
         }
 LABEL_10:
-        v8 = v4 + 8;
+        p_AceCount = (unsigned __int16 *)&v4[1];
 LABEL_11:
-        if ( v8 )
+        if ( p_AceCount )
         {
-          v9 = *(unsigned __int16 *)v8;
-          if ( (_WORD)v9 == LOWORD(Buf2[0]) && !memcmp(v8, Buf2, 4 * (v9 >> 8) + 8) && (!a1 || (v6 & a1) != 0) )
+          v9 = *p_AceCount;
+          if ( (_WORD)v9 == LOWORD(Buf2[0]) && !memcmp(p_AceCount, Buf2, 4 * (v9 >> 8) + 8) && (!a1 || (Sbz1 & a1) != 0) )
           {
             return 1;
           }
@@ -77,7 +77,8 @@ LABEL_11:
         goto LABEL_13;
       }
     }
-    v8 = &v4[16 * (*((_DWORD *)v4 + 2) & 1) + ((8LL * (*((_DWORD *)v4 + 2) & 2)) | 0xC)];
+    p_AceCount = (unsigned __int16 *)((char *)&v4[2 * (*(_DWORD *)&v4[1].AclRevision & 1)]
+                                    + ((8LL * (*(_DWORD *)&v4[1].AclRevision & 2)) | 0xC));
     goto LABEL_11;
   }
   return 0;

@@ -58,7 +58,7 @@ __int64 __fastcall PspWow64InitThread(_KPROCESS *BugCheckParameter1, __int64 a2,
   RtlInitializeExtendedContext2((PCONTEXT)(v11 + 4), ContextFlags[0], &ContextEx, CpuAreaEnabledFeatures);
   if ( ProcessMachine == 332 )
   {
-    PspWow64InitThreadGuestx86((__int64)BugCheckParameter1, (__int64)ContextEx, v8, v19, v9, v10);
+    PspWow64InitThreadGuestx86((__int64)BugCheckParameter1, ContextEx, v8, v19, v9, v10);
   }
   else
   {

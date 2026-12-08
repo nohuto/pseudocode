@@ -33,7 +33,7 @@ void __fastcall ExpDeleteWorkerFactory(PVOID *a1)
   v3 = a1[2];
   v4 = (void *)v3[1];
   v5 = *((_BYTE *)v3 + 32);
-  KxReleaseQueuedSpinLock((signed __int64)&v12);
+  KxReleaseQueuedSpinLock(&v12);
   OldIrql = v12.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

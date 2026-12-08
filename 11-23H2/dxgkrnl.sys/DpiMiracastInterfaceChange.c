@@ -330,7 +330,7 @@ LABEL_36:
             WdLogSingleEntry1(2LL, v33);
             v8 = 0;
 LABEL_48:
-            DxgkFreeUnicodeString(v10 + 160);
+            DxgkFreeUnicodeString((struct _UNICODE_STRING *)(v10 + 160));
             goto LABEL_49;
           }
           v34 = v60[1];
@@ -397,7 +397,7 @@ LABEL_48:
                                     0,
                                     *(PVOID *)(v10 + 176),
                                     g_pDriverObject,
-                                    DpiMiracastTargetDeviceChange,
+                                    (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)DpiMiracastTargetDeviceChange,
                                     (PVOID)v10,
                                     (PVOID *)(v10 + 400));
                 if ( LocallyUniqueId >= 0 )

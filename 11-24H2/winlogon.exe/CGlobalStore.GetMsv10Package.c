@@ -16,7 +16,7 @@ __int64 __fastcall CGlobalStore::GetMsv10Package(CGlobalStore *this, unsigned in
 {
   int v4; // esi
   int v5; // eax
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   int v8; // eax
   int v9; // edi
@@ -42,13 +42,13 @@ __int64 __fastcall CGlobalStore::GetMsv10Package(CGlobalStore *this, unsigned in
     if ( v5 )
     {
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v7 = 17;
 LABEL_33:
-        WPP_SF_d(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v5);
+        WPP_SF_d(v6->Logger, v7, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v5);
       }
     }
     else
@@ -91,9 +91,9 @@ LABEL_33:
           v5 = RtlNtStatusToDosError(v11);
           v13 = v5;
           v6 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+            && WPP_GLOBAL_Control->Level >= 5u )
           {
             v7 = 19;
             goto LABEL_33;
@@ -105,9 +105,9 @@ LABEL_33:
         v5 = RtlNtStatusToDosError(v8);
         v13 = v5;
         v6 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v7 = 18;
           goto LABEL_33;

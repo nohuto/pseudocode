@@ -500,7 +500,7 @@ char __fastcall TcpTcbCarefulDatagram(
   __int64 v405; // [rsp+90h] [rbp-70h]
   void *v406; // [rsp+98h] [rbp-68h] BYREF
   __int64 v407; // [rsp+A0h] [rbp-60h]
-  unsigned __int64 v408; // [rsp+A8h] [rbp-58h]
+  __int64 v408; // [rsp+A8h] [rbp-58h]
   int v409; // [rsp+B0h] [rbp-50h] BYREF
   unsigned int v410; // [rsp+B4h] [rbp-4Ch]
   volatile signed __int32 ***v411; // [rsp+B8h] [rbp-48h]
@@ -2316,7 +2316,7 @@ LABEL_51:
           v175 = &TimerTable[51 * v173];
           v414 = v175;
           v176 = (__int64 *)(v175 + 2);
-          v408 = (unsigned __int64)(v175 + 2);
+          v408 = (__int64)(v175 + 2);
           if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart != v175[3] )
           {
             v253 = TcpConvertPerformanceCounterToMicroseconds(
@@ -2496,7 +2496,7 @@ LABEL_335:
         v155 = *(_DWORD *)(a2 + 1184);
         if ( !v155 || v154 - v155 < 0 )
         {
-          v408 = (unsigned __int64)TcpGetAndWriteLockPartitionAtDpcLevel(v152, &v429);
+          v408 = (__int64)TcpGetAndWriteLockPartitionAtDpcLevel(v152, &v429);
           if ( (unsigned __int8)RtlIsTimerWheelSuspended(*(_QWORD *)(v408 + 64)) )
           {
             v306 = v37;
@@ -3086,13 +3086,7 @@ LABEL_179:
     {
       break;
     }
-    v354 = TcpCanonicalizeUrgentTcbDatagram(
-             a2,
-             (__int64)&v435,
-             (__int64 *)&ExtendedParameters,
-             v126 - (v16 & 1u),
-             v18,
-             &v396);
+    v354 = TcpCanonicalizeUrgentTcbDatagram(a2, &v435, &ExtendedParameters, v126 - (v16 & 1u), v18, &v396);
     v132 = v396;
     v131 = v354;
     if ( (v396 & 1) != 0 )

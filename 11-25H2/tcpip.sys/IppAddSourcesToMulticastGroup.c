@@ -16,7 +16,7 @@ __int64 __fastcall IppAddSourcesToMulticastGroup(__int64 a1, int a2, unsigned in
   unsigned int v7; // edi
   unsigned int v9; // ebp
   unsigned int v10; // ecx
-  const void *v12; // rsi
+  __int64 *v12; // rsi
   __int64 v13; // r15
   _QWORD *LocalMulticastSource; // rbx
   _QWORD *Pool2; // rax
@@ -43,7 +43,7 @@ __int64 __fastcall IppAddSourcesToMulticastGroup(__int64 a1, int a2, unsigned in
     }
     if ( a4 )
     {
-      v12 = (const void *)(a4 + v9 * v10);
+      v12 = (__int64 *)(a4 + v9 * v10);
     }
     else
     {
@@ -93,7 +93,7 @@ LABEL_13:
       L"multicast source entry (IPNG)");
   }
   v7 = -1073741670;
-  IppMulticastTraceError(7, (int *)v18, *(_QWORD *)(a1 + 8), **(_QWORD **)(a1 + 16), v9, 154);
+  IppMulticastTraceError(7, (int *)v18, *(_QWORD *)(a1 + 8), **(IN_ADDR ***)(a1 + 16), v9, 154);
   IppRemoveSourcesFromMulticastGroup(a1, a2, v9, v21, a5, 1);
   return v7;
 }

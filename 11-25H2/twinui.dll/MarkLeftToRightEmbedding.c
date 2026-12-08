@@ -15,14 +15,10 @@ __int64 __fastcall MarkLeftToRightEmbedding(HSTRING a1, HSTRING *a2)
 {
   PCWSTR StringRawBuffer; // rax
   int String; // ebx
-  PCNZWCH sourceString; // [rsp+20h] [rbp-28h] BYREF
-  __int64 length; // [rsp+28h] [rbp-20h]
-  __int64 v8; // [rsp+30h] [rbp-18h]
+  HSTRING_HEADER sourceString; // [rsp+20h] [rbp-28h] BYREF
 
   *a2 = 0LL;
-  sourceString = 0LL;
-  length = 0LL;
-  v8 = 0LL;
+  memset(&sourceString, 0, sizeof(sourceString));
   StringRawBuffer = WindowsGetStringRawBuffer(a1, 0LL);
   String = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
              &sourceString,
@@ -31,7 +27,10 @@ __int64 __fastcall MarkLeftToRightEmbedding(HSTRING a1, HSTRING *a2)
   if ( String >= 0 )
   {
     Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(&sourceString);
-    String = WindowsCreateString(sourceString, length, a2);
+    String = WindowsCreateString(
+               (PCNZWCH)sourceString.Reserved.Reserved1,
+               *(UINT32 *)&sourceString.Reserved.Reserved2[8],
+               a2);
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&sourceString);
   return (unsigned int)String;

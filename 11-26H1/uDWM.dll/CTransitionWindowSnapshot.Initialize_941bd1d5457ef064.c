@@ -93,7 +93,7 @@ LABEL_16:
   {
     CBaseObject::AddRef(v4);
   }
-  v15 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(v18);
+  v15 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ((struct tagPOINT *)v18);
   CVisual::SetDirtyFlags(this, *v15);
 LABEL_19:
   if ( v4 )

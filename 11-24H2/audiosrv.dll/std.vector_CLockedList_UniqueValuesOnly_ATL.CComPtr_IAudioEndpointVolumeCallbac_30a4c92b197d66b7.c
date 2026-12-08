@@ -10,29 +10,29 @@
  */
 
 void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry>>::_Tidy(
-        __int64 a1)
+        _RTL_CRITICAL_SECTION *a1)
 {
-  __int64 *v1; // rbx
+  __int64 *DebugInfo; // rbx
   __int64 *v3; // rsi
-  __int64 *v4; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG v4; // rcx
   const struct std::nothrow_t *v5; // rdx
-  __int64 *v6; // r8
+  _RTL_CRITICAL_SECTION_DEBUG *v6; // r8
   char *v7; // rcx
 
-  v1 = *(__int64 **)a1;
-  if ( *(_QWORD *)a1 )
+  DebugInfo = (__int64 *)a1->DebugInfo;
+  if ( a1->DebugInfo )
   {
-    v3 = *(__int64 **)(a1 + 8);
-    while ( v1 != v3 )
+    v3 = *(__int64 **)&a1->LockCount;
+    while ( DebugInfo != v3 )
     {
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v1);
-      v1 += 2;
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(DebugInfo);
+      DebugInfo += 2;
     }
-    v4 = *(__int64 **)a1;
-    v5 = (const struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF0uLL);
+    v4 = a1->DebugInfo;
+    v5 = (const struct std::nothrow_t *)(((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) & 0xFFFFFFFFFFFFFFF0uLL);
     if ( (unsigned __int64)v5 >= 0x1000 )
     {
-      v6 = (__int64 *)*(v4 - 1);
+      v6 = *(_RTL_CRITICAL_SECTION_DEBUG **)&v4[-1].Flags;
       v5 = (const struct std::nothrow_t *)((char *)v5 + 39);
       v7 = (char *)((char *)v4 - (char *)v6);
       if ( (unsigned __int64)(v7 - 8) > 0x1F )
@@ -44,8 +44,8 @@ void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndp
       v4 = v6;
     }
     operator delete(v4, v5);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->DebugInfo = 0LL;
+    *(_QWORD *)&a1->LockCount = 0LL;
+    a1->OwningThread = 0LL;
   }
 }

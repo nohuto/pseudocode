@@ -107,7 +107,7 @@ __int64 __fastcall wmain(signed int a1, PCWSTR *a2, __int64 a3, int a4)
   qword_140032538 = 1LL;
   WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_Smss;
   v7 = &WPP_MAIN_CB;
-  WPP_GLOBAL_Control = &WPP_MAIN_CB;
+  WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
   v8 = &WPP_REGISTRATION_GUIDS;
   do
   {

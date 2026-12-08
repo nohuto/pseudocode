@@ -8,7 +8,7 @@
  */
 
 __int64 __fastcall SepGetDefaultsSubjectContext(
-        __int64 *a1,
+        struct _SECURITY_SUBJECT_CONTEXT *a1,
         _QWORD *a2,
         _QWORD *a3,
         _QWORD *a4,
@@ -17,28 +17,28 @@ __int64 __fastcall SepGetDefaultsSubjectContext(
         __int64 *a7,
         _QWORD *a8)
 {
-  __int64 v8; // r11
+  _QWORD *ClientToken; // r11
   __int64 v9; // rax
   __int64 v10; // rdx
-  __int64 v11; // r8
+  _QWORD *PrimaryToken; // r8
   _QWORD *TokenIntegrity; // rax
-  __int64 *v13; // r10
+  SECURITY_SUBJECT_CONTEXT *v13; // r10
   __int64 result; // rax
 
-  v8 = *a1;
-  if ( !*a1 )
+  ClientToken = a1->ClientToken;
+  if ( !a1->ClientToken )
   {
-    v8 = a1[2];
+    ClientToken = a1->PrimaryToken;
   }
-  v9 = *(_QWORD *)(v8 + 168);
-  *a2 = *(_QWORD *)(*(_QWORD *)(v8 + 152) + 16LL * *(unsigned int *)(v8 + 144));
-  v10 = *(_QWORD *)(v8 + 184);
+  v9 = ClientToken[21];
+  *a2 = *(_QWORD *)(ClientToken[19] + 16LL * *((unsigned int *)ClientToken + 36));
+  v10 = ClientToken[23];
   *a3 = v9;
-  v11 = a1[2];
+  PrimaryToken = a1->PrimaryToken;
   *a8 = v10;
-  *a4 = *(_QWORD *)(*(_QWORD *)(v11 + 152) + 16LL * *(unsigned int *)(v11 + 144));
-  *a5 = *(_QWORD *)(v11 + 168);
-  TokenIntegrity = (_QWORD *)SepLocateTokenIntegrity(v8);
+  *a4 = *(_QWORD *)(PrimaryToken[19] + 16LL * *((unsigned int *)PrimaryToken + 36));
+  *a5 = PrimaryToken[21];
+  TokenIntegrity = (_QWORD *)SepLocateTokenIntegrity((__int64)ClientToken);
   if ( TokenIntegrity )
   {
     *a6 = *TokenIntegrity;

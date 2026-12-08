@@ -15,7 +15,7 @@ __int64 *__fastcall lambda_3fd59cce235b8e596183540d3f53613c_::_lambda_3fd59cce23
   __int64 *result; // rax
 
   *a1 = *a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)a1);
   result = a1;
   a1[1] = a3;
   return result;

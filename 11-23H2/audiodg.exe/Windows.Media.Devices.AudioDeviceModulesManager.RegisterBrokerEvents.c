@@ -14,28 +14,28 @@
 __int64 __fastcall Windows::Media::Devices::AudioDeviceModulesManager::RegisterBrokerEvents(
         Windows::Media::Devices::AudioDeviceModulesManager *this)
 {
-  __int64 v2; // rax
+  IUnknownVtbl *v2; // rax
   int v3; // eax
   unsigned int v4; // ebx
   int v6[4]; // [rsp+20h] [rbp-38h]
   Windows::Media::Devices::AudioDeviceModulesManager *v7; // [rsp+30h] [rbp-28h] BYREF
   __int128 v8; // [rsp+38h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 v10; // [rsp+60h] [rbp+8h] BYREF
+  struct IUnknown v10; // [rsp+60h] [rbp+8h] BYREF
 
   *(_QWORD *)v6 = Windows::Media::Devices::AudioDeviceModulesManager::OnModuleChanged;
   v6[2] = 0;
   v7 = this;
   v8 = *(_OWORD *)v6;
-  v2 = (__int64)operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  v2 = (IUnknownVtbl *)operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v2 )
   {
-    v2 = Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBroker *>,Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>>::*)(Windows::Media::Devices::Internal::IAudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_511023af88e174782ac1e7ddac964c62_,-1,Windows::Media::Devices::Internal::IAudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_511023af88e174782ac1e7ddac964c62_,-1,Windows::Media::Devices::Internal::IAudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>(
-           v2,
-           (__int64)&v7);
+    v2 = (IUnknownVtbl *)Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBroker *>,Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>>::*)(Windows::Media::Devices::Internal::IAudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_511023af88e174782ac1e7ddac964c62_,-1,Windows::Media::Devices::Internal::IAudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_511023af88e174782ac1e7ddac964c62_,-1,Windows::Media::Devices::Internal::IAudioDeviceBroker *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>(
+                           (__int64)v2,
+                           (__int64)&v7);
   }
-  v10 = v2;
-  v3 = (*(__int64 (__fastcall **)(_QWORD, __int64, char *))(**((_QWORD **)this + 13) + 64LL))(
+  v10.lpVtbl = v2;
+  v3 = (*(__int64 (__fastcall **)(_QWORD, IUnknownVtbl *, char *))(**((_QWORD **)this + 13) + 64LL))(
          *((_QWORD *)this + 13),
          v2,
          (char *)this + 120);

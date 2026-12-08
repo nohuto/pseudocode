@@ -15,7 +15,7 @@ void __fastcall PpmEventDomainPerfStateChange(__int64 a1)
   unsigned __int16 v2; // r8
   unsigned __int16 i; // di
   __int64 v4; // rax
-  char *v5; // rdx
+  _GROUP_AFFINITY *v5; // rdx
   bool v6; // cf
   unsigned __int64 v7; // rcx
   BOOL v8; // eax
@@ -69,7 +69,7 @@ void __fastcall PpmEventDomainPerfStateChange(__int64 a1)
       for ( i = 0; i < 0x20u; ++i )
       {
         v4 = 16LL * v2;
-        v5 = &v33[v4];
+        v5 = (_GROUP_AFFINITY *)&v33[v4];
         *(_QWORD *)&v33[v4 + 8] = 0LL;
         v6 = i < KeActiveProcessors.Count;
         *(_WORD *)&v33[v4 + 8] = i;
@@ -81,8 +81,8 @@ void __fastcall PpmEventDomainPerfStateChange(__int64 a1)
         {
           v7 = 0LL;
         }
-        *(_QWORD *)v5 = v7;
-        v8 = KeAndGroupAffinityEx((_WORD *)(a1 + 24), (__int64)v5, v5);
+        v5->Mask = v7;
+        v8 = KeAndGroupAffinityEx((struct _KAFFINITY_EX *)(a1 + 24), v5, v5);
         v2 = v22;
         if ( v8 )
         {

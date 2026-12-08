@@ -83,7 +83,7 @@ __int64 __fastcall RaUnitPnpIrp(__int64 a1, __int64 a2)
 
   Guid = 0LL;
   v4 = 0;
-  v6 = RaUnitAcquireRemoveLock(a1, a2, 1);
+  v6 = RaUnitAcquireRemoveLock(a1, (_IRP *)a2, 1);
   v49 = v6;
   v7 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) + 1LL);
   if ( StorEtwLoggingEnabled )

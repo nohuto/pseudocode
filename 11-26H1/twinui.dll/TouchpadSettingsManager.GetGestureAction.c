@@ -22,7 +22,7 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureAction(__int64 a1, int a2,
   int v15; // edi
   int v16; // eax
   GUID *i; // rax
-  _QWORD v18[2]; // [rsp+20h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
   int v20; // [rsp+68h] [rbp+38h] BYREF
   unsigned int v21; // [rsp+78h] [rbp+48h] BYREF
@@ -37,12 +37,12 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureAction(__int64 a1, int a2,
     case 1:
       v12 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
               a1 + 16,
-              v18);
+              &v18);
       v10 = (*(__int64 (__fastcall **)(_QWORD, __int64, int *))(**(_QWORD **)(*v12 + 8LL) + 40LL))(
               *(_QWORD *)(*v12 + 8LL),
               17LL,
               &v20);
-      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v18);
+      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v18);
       if ( v10 < 0 )
       {
         v11 = 288LL;
@@ -52,12 +52,12 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureAction(__int64 a1, int a2,
     case 2:
       v9 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
              a1 + 16,
-             v18);
+             &v18);
       v10 = (*(__int64 (__fastcall **)(_QWORD, __int64, int *))(**(_QWORD **)(*v9 + 8LL) + 40LL))(
               *(_QWORD *)(*v9 + 8LL),
               18LL,
               &v20);
-      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v18);
+      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v18);
       if ( v10 < 0 )
       {
         v11 = 292LL;
@@ -89,12 +89,12 @@ LABEL_10:
     }
     v14 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
             a1 + 16,
-            v18);
+            &v18);
     v15 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, int *))(**(_QWORD **)(*v14 + 8LL) + 40LL))(
             *(_QWORD *)(*v14 + 8LL),
             v21,
             &v20);
-    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v18);
+    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v18);
     if ( v15 < 0 )
     {
       wil::details::in1diag3::Return_Hr(

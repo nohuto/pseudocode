@@ -53,7 +53,7 @@ void __fastcall RestoreLogicalPoint(struct tagWND *a1, struct tagPOINT *a2, stru
           v9 = (const struct _SUBPIXELS *)*((_QWORD *)a3 + 5);
           x = (float)a2->x;
           y = (float)a2->y;
-          BuildVertexList((__int64)v31, *((_QWORD *)a1 + 5) + 88LL, *((float **)a1 + 27));
+          BuildVertexList((__int64)v31, (const struct tagRECT *)(*((_QWORD *)a1 + 5) + 88LL), *((float **)a1 + 27));
           for ( i = 0; ; ++i )
           {
             if ( i >= 2 )

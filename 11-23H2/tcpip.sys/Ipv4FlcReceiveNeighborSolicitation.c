@@ -27,7 +27,7 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
   _DWORD *v9; // r12
   _LIST_ENTRY *Flink; // rcx
   bool v13; // zf
-  const IN_ADDR *v14; // rdx
+  void *v14; // rdx
   const UCHAR *v15; // r13
   char *v16; // rax
   __int64 v17; // r8
@@ -41,7 +41,7 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
   _QWORD v25[11]; // [rsp+50h] [rbp-58h] BYREF
   int v26; // [rsp+B0h] [rbp+8h] BYREF
   int v27; // [rsp+B8h] [rbp+10h]
-  const IN_ADDR *v28; // [rsp+C0h] [rbp+18h]
+  void *v28; // [rsp+C0h] [rbp+18h]
 
   v27 = a2;
   Blink = a1->Blink;
@@ -65,11 +65,11 @@ void __fastcall Ipv4FlcReceiveNeighborSolicitation(
     }
   }
   v13 = *(_DWORD *)a4->u.Byte == *v9;
-  v14 = &in4addr_any;
+  v14 = (void *)&in4addr_any;
   v15 = 0LL;
   if ( *(_DWORD *)a4->u.Byte != *v9 )
   {
-    v14 = (const IN_ADDR *)a4;
+    v14 = (void *)a4;
   }
   v28 = v14;
   if ( !v13 )

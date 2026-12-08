@@ -144,7 +144,7 @@ __int64 __fastcall xxxArrangeIconicWindows(const struct tagWND *a1)
   v7 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 21040);
   v8 = *(_DWORD *)(v7 + 2084);
   v10 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v7, v9) + 21040) + 2088LL);
-  InternalGetRealClientRect(a1, (__int64)BugCheckParameter3, 1, 0LL, 1);
+  InternalGetRealClientRect(a1, (tagRECT *)BugCheckParameter3, 1, 0LL, 1);
   v99 = (__int64 *)((char *)v4 + 32);
   v12 = (_QWORD *)((char *)v4 + 32);
   v13 = *((_QWORD *)v4 + 4);

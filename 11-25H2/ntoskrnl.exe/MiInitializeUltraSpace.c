@@ -32,7 +32,7 @@ __int64 __fastcall MiInitializeUltraSpace(__int64 a1, __int64 a2, unsigned __int
     RtlSetAllBitsEx((_QWORD *)(a1 + 24));
     if ( v5 != v6 )
     {
-      RtlClearBitsEx(a1 + 24, v5, v6 - v5);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)(a1 + 24), v5, v6 - v5);
     }
     v9 = ExGenRandom(1);
     v10 = v5;

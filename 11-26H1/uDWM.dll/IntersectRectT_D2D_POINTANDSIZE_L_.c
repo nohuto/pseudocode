@@ -7,58 +7,61 @@
  *     <none>
  */
 
-__int64 __fastcall IntersectRectT<D2D_POINTANDSIZE_L>(_DWORD *a1, int *a2, int *a3)
+__int64 __fastcall IntersectRectT<D2D_POINTANDSIZE_L>(
+        struct D2D_MATRIX_3X2_F *a1,
+        struct D2D_MATRIX_3X2_F *a2,
+        int *a3)
 {
-  int v4; // r11d
+  FLOAT m11; // r11d
   int v6; // r10d
   int v7; // eax
-  int v8; // eax
+  FLOAT v8; // eax
   __int64 result; // rax
   int v10; // ecx
   int v11; // edx
-  int v12; // r8d
+  FLOAT m12; // r8d
   int v13; // edx
   int v14; // r9d
-  int v15; // r9d
+  FLOAT v15; // r9d
 
-  v4 = *a2;
+  m11 = a2->m11;
   v6 = *a3 + a3[2];
-  v7 = *a2 + a2[2];
-  if ( *a2 <= *a3 )
+  v7 = LODWORD(a2->m11) + LODWORD(a2->m21);
+  if ( SLODWORD(a2->m11) <= *a3 )
   {
-    v4 = *a3;
+    m11 = *(float *)a3;
   }
-  *a1 = v4;
+  a1->m11 = m11;
   if ( v7 >= v6 )
   {
     v7 = v6;
   }
-  v8 = v7 - v4;
-  a1[2] = v8;
-  if ( v8 > 0 )
+  LODWORD(v8) = v7 - LODWORD(m11);
+  a1->m21 = v8;
+  if ( SLODWORD(v8) > 0 )
   {
     v10 = a3[1];
     v11 = a3[3];
-    v12 = a2[1];
+    m12 = a2->m12;
     v13 = v10 + v11;
-    v14 = v12 + a2[3];
-    if ( v12 <= v10 )
+    v14 = LODWORD(m12) + LODWORD(a2->m22);
+    if ( SLODWORD(m12) <= v10 )
     {
-      v12 = v10;
+      m12 = *(float *)&v10;
     }
-    a1[1] = v12;
+    a1->m12 = m12;
     if ( v14 >= v13 )
     {
       v14 = v13;
     }
-    v15 = v14 - v12;
-    a1[3] = v15;
-    if ( v15 > 0 )
+    LODWORD(v15) = v14 - LODWORD(m12);
+    a1->m22 = v15;
+    if ( SLODWORD(v15) > 0 )
     {
       return 1LL;
     }
   }
   result = 0LL;
-  *(_OWORD *)a1 = 0LL;
+  *(_OWORD *)&a1->m11 = 0LL;
   return result;
 }

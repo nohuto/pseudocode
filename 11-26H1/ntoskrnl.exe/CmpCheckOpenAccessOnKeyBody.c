@@ -46,7 +46,7 @@ char __fastcall CmpCheckOpenAccessOnKeyBody(
   unsigned __int16 v9; // di
   GUID *v10; // r12
   __int64 v11; // rsi
-  PACCESS_STATE v12; // r13
+  struct _ACCESS_STATE *v12; // r13
   _WORD *v13; // r14
   __int64 v14; // rbx
   GUID *v15; // rdx
@@ -359,7 +359,7 @@ LABEL_111:
   v12->Flags |= 2u;
   v12->PreviouslyGrantedAccess = v68 | 0x1020019;
 LABEL_112:
-  if ( (unsigned __int8)SeSinglePrivilegeCheckEx(*(_QWORD *)&SeRestorePrivilege, (__int64)p_SubjectSecurityContext, v64) )
+  if ( (unsigned __int8)SeSinglePrivilegeCheckEx(*(_QWORD *)&SeRestorePrivilege, p_SubjectSecurityContext, v64) )
   {
     v12->Flags |= 4u;
     v12->PreviouslyGrantedAccess |= 0x10F0006u;
@@ -372,7 +372,7 @@ LABEL_112:
   }
   v73 = v16 + 32;
   v17 = AccessState;
-  SepAdjustAccessStateForConstraints((__int64)CmKeyObjectType, v73, 1, (__int64)AccessState);
+  SepAdjustAccessStateForConstraints((__int64)CmKeyObjectType, v73, 1, AccessState);
   v10 = TransactionId;
   AccessState->RemainingDesiredAccess = AccessState->OriginalDesiredAccess & ~AccessState->PreviouslyGrantedAccess;
 LABEL_17:

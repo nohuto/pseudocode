@@ -21,8 +21,8 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   signed int i; // edi
   int v7; // eax
   int ToolIdFromSettingItem; // eax
-  __int64 v10; // [rsp+20h] [rbp-10h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-8h] BYREF
+  void *v10; // [rsp+20h] [rbp-10h] BYREF
+  RTL_SRWLOCK v11; // [rsp+28h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   signed int v13; // [rsp+60h] [rbp+30h] BYREF
   int v14; // [rsp+68h] [rbp+38h] BYREF
@@ -39,16 +39,16 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
       954LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
       (const char *)(unsigned int)Size,
-      v10);
+      (int)v10);
   }
   for ( i = 0; i < v13; ++i )
   {
     v10 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
     v7 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
            a1,
            i,
-           &v10);
+           (__int64 *)&v10);
     if ( v7 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -56,13 +56,13 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
         960LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
         (const char *)(unsigned int)v7,
-        v10);
+        (int)v10);
     }
     v14 = 0;
-    v11 = v10;
+    v11.Ptr = v10;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
     ToolIdFromSettingItem = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::GetToolIdFromSettingItem(
-                              &v11,
+                              (__int64 *)&v11,
                               &v14);
     if ( ToolIdFromSettingItem < 0 )
     {
@@ -71,13 +71,13 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
         964LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
         (const char *)(unsigned int)ToolIdFromSettingItem,
-        v10);
+        (int)v10);
     }
     if ( a2 == v14 )
     {
       v4 = i;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
   }
   return v4;
 }

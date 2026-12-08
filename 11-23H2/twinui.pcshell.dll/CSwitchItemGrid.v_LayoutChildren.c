@@ -30,7 +30,7 @@ void __fastcall CSwitchItemGrid::v_LayoutChildren(CSwitchItemGrid *this)
   struct IObjectArray *v9; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v10; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v11; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v12[2]; // [rsp+48h] [rbp-B8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+48h] [rbp-B8h] BYREF
   RECT v13; // [rsp+58h] [rbp-A8h] BYREF
   _DWORD v14[134]; // [rsp+70h] [rbp-90h] BYREF
   __int64 v15; // [rsp+288h] [rbp+188h] BYREF
@@ -50,7 +50,7 @@ void __fastcall CSwitchItemGrid::v_LayoutChildren(CSwitchItemGrid *this)
   {
     v9 = (struct IObjectArray *)*((_QWORD *)this + 107);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v9);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v12, (__int64 *)&v9, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v12, (__int64 *)&v9, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v9);
     v4 = *((_DWORD *)this + 17) - *((_DWORD *)this + 15);
     v5 = *((_DWORD *)this + 16) - *((_DWORD *)this + 14);
@@ -106,6 +106,6 @@ LABEL_11:
     }
     *((_BYTE *)this + 940) = 0;
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v12);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v12);
   }
 }

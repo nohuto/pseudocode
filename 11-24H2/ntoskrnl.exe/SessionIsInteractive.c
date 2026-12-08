@@ -11,9 +11,9 @@
 char __fastcall SessionIsInteractive(unsigned int a1)
 {
   char v1; // bl
-  __int64 v3; // rdx
+  _EJOB *v3; // rdx
   int v5; // eax
-  __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  _EJOB *v6; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = 0;
   v6 = 0LL;

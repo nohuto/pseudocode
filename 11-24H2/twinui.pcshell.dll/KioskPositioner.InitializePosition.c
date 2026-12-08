@@ -41,7 +41,7 @@ __int64 __fastcall KioskPositioner::InitializePosition(
           KioskPositioner::HandleApplicationView((KioskPositioner *)((char *)this - 112), a2);
           wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
             (__int64 *)this + 16,
-            (__int64)a2);
+            (IUnknown *)a2);
         }
         result = 0LL;
       }

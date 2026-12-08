@@ -20,7 +20,7 @@ __int64 __fastcall CMultitaskingViewFrame::NavigateToItem(__int64 a1, int a2, __
   int v6; // eax
   __int64 v8; // [rsp+20h] [rbp-20h] BYREF
   __int64 v9; // [rsp+28h] [rbp-18h] BYREF
-  __int64 v10[2]; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
   __int64 v12; // [rsp+68h] [rbp+28h] BYREF
 
@@ -28,7 +28,7 @@ __int64 __fastcall CMultitaskingViewFrame::NavigateToItem(__int64 a1, int a2, __
   {
     v8 = *(_QWORD *)(a1 + 2480);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v8);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v10, &v8, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v10, &v8, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v8);
     v9 = 0LL;
     Microsoft::WRL::ComPtr<IMultitaskingViewElement>::As<IMultitaskingViewElementRoot>(
@@ -57,7 +57,7 @@ __int64 __fastcall CMultitaskingViewFrame::NavigateToItem(__int64 a1, int a2, __
     }
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v12);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v9);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v10);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v10);
   }
   else
   {

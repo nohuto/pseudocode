@@ -30,14 +30,13 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
   _QWORD *v11; // rcx
   __int64 v12; // rdx
   _QWORD *v13; // rax
-  __int64 v14; // rcx
   NTSTATUS result; // eax
-  __int64 v16; // [rsp+30h] [rbp-B8h] BYREF
-  _BYTE v17[8]; // [rsp+40h] [rbp-A8h] BYREF
-  __int64 v18; // [rsp+48h] [rbp-A0h]
+  __int64 v15; // [rsp+30h] [rbp-B8h] BYREF
+  _BYTE v16[8]; // [rsp+40h] [rbp-A8h] BYREF
+  __int64 v17; // [rsp+48h] [rbp-A0h]
 
   v2 = (signed __int64 *)(a1 + 48);
-  v16 = 0LL;
+  v15 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v6 = KeAbPreAcquire(a1 + 48, 0LL);
@@ -93,10 +92,9 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
       KeAbPostRelease(a1 + 112);
       if ( a2 >= 0 )
       {
-        memset_0(v17, 0, 0x68uLL);
-        v18 = *(_QWORD *)(a1 + 24);
-        LOBYTE(v14) = 2;
-        VslpEnterIumSecureMode(v14, 51LL, 0LL, v17);
+        memset_0(v16, 0, 0x68uLL);
+        v17 = *(_QWORD *)(a1 + 24);
+        VslpEnterIumSecureMode(2u, 51, 0, (__int64)v16);
       }
     }
   }
@@ -120,7 +118,7 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
              Executive,
              KeGetCurrentThread()->PreviousMode,
              0,
-             (PLARGE_INTEGER)((unsigned __int64)&v16 & -(__int64)((a2 & 5) != 0)));
+             (PLARGE_INTEGER)((unsigned __int64)&v15 & -(__int64)((a2 & 5) != 0)));
   if ( result == STATUS_TIMEOUT )
   {
     return (a2 & 4) != 0 ? -1073740527 : 259;

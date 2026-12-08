@@ -15,44 +15,42 @@
  *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_030fbe7db36651955e73d30c4f56a899_____lambda_030fbe7db36651955e73d30c4f56a899___
  */
 
-__int64 __fastcall CConnectedSearchShellService::_NotifyChangeEventHandlers(__int64 a1)
+__int64 __fastcall CConnectedSearchShellService::_NotifyChangeEventHandlers(__int64 a1, __int64 a2, __int64 a3)
 {
-  unsigned int v2; // esi
-  int v3; // r9d
-  int v4; // r10d
-  volatile signed __int32 **v5; // rax
-  __int64 v6; // rbx
-  volatile signed __int32 *v7; // rcx
-  __int64 v9; // [rsp+30h] [rbp-10h] BYREF
-  int v10; // [rsp+38h] [rbp-8h]
-  int v11; // [rsp+3Ch] [rbp-4h]
-  volatile signed __int32 *v12; // [rsp+60h] [rbp+20h] BYREF
+  unsigned int v4; // esi
+  ULONG v5; // r9d
+  ULONG v6; // r10d
+  volatile signed __int32 **v7; // rax
+  __int64 v8; // rbx
+  volatile signed __int32 *Ptr; // rcx
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+60h] [rbp+20h] BYREF
   __int64 v13; // [rsp+78h] [rbp+38h] BYREF
 
-  v12 = (volatile signed __int32 *)a1;
-  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef((__int64 *)&v12);
-  v9 = a1;
-  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(&v9);
-  v2 = *(_DWORD *)(a1 + 272);
-  v10 = v3;
-  v11 = v4;
-  v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_030fbe7db36651955e73d30c4f56a899_____lambda_030fbe7db36651955e73d30c4f56a899___(
-         &v12,
-         (__int64)&v9);
-  v6 = (__int64)*v5;
-  *v5 = 0LL;
-  v7 = v12;
-  v13 = v6;
-  if ( v12 )
+  v12.Ptr = a1;
+  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(&v12);
+  v11.Ptr = a1;
+  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(&v11);
+  v4 = *(_DWORD *)(a1 + 272);
+  v11.Size = v5;
+  v11.Reserved = v6;
+  v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_030fbe7db36651955e73d30c4f56a899_____lambda_030fbe7db36651955e73d30c4f56a899___(
+         (volatile signed __int32 **)&v12,
+         (__int64)&v11);
+  v8 = (__int64)*v7;
+  *v7 = 0LL;
+  Ptr = (volatile signed __int32 *)v12.Ptr;
+  v13 = v8;
+  if ( v12.Ptr )
   {
-    v12 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v7);
+    v12.Ptr = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(Ptr);
   }
-  SHTaskPoolQueueTask(0LL, 2LL, v2, 0LL, v6, 0LL);
+  SHTaskPoolQueueTask(0LL, 2LL, v4, 0LL, v8, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
-  if ( v9 )
+  if ( v11.Ptr )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>::Release(v9);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>::Release(v11.Ptr);
   }
   return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>::Release(a1);
 }

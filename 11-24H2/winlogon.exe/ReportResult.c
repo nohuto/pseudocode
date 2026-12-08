@@ -64,17 +64,15 @@ __int64 __fastcall ReportResult(__int64 a1, int a2, int a3, _QWORD *a4, _DWORD *
       v12 = WluiReportResult(a2, *(_DWORD *)(a1 + 52), *(_DWORD *)(a1 + 56), v5, v11, (__int64)v15, a4, a5);
     }
     RecordBlackboxInfo(L"WluiReportResult", 0, (struct _WLSM_GLOBAL_CONTEXT *)a1);
+    return v12;
   }
-  else
+  RecordBlackboxInfo(L"WluiReportResult", 1, (struct _WLSM_GLOBAL_CONTEXT *)a1);
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_HangDetectionOnLogonUICallouts2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_HangDetectionOnLogonUICallouts2>::GetImpl'::`2'::impl) )
   {
-    RecordBlackboxInfo(L"WluiReportResult", 1, (struct _WLSM_GLOBAL_CONTEXT *)a1);
-    if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_HangDetectionOnLogonUICallouts2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_HangDetectionOnLogonUICallouts2>::GetImpl'::`2'::impl) )
-    {
-      return WluiReportResult(a2, *(_DWORD *)(a1 + 52), *(_DWORD *)(a1 + 56), v5, v11, (__int64)v15, a4, a5);
-    }
     CallWithHangTimeout::CallWithHangTimeout(v14, 0);
     v12 = WluiReportResult(a2, *(_DWORD *)(a1 + 52), *(_DWORD *)(a1 + 56), v5, v11, (__int64)v15, a4, a5);
     CallWithHangTimeout::~CallWithHangTimeout(v14);
+    return v12;
   }
-  return v12;
+  return WluiReportResult(a2, *(_DWORD *)(a1 + 52), *(_DWORD *)(a1 + 56), v5, v11, (__int64)v15, a4, a5);
 }

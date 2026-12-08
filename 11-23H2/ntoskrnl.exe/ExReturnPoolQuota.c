@@ -159,7 +159,7 @@ LABEL_10:
       }
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo((_DWORD)BugCheckParameter4 - 48);
+        ObpPushStackInfo((_SINGLE_LIST_ENTRY *)&BugCheckParameter4[-1].ExtendedFeatureDisableMask, 0, 1, v27);
       }
       v20 = _InterlockedExchangeAdd64(
               (volatile signed __int64 *)&BugCheckParameter4[-1].ExtendedFeatureDisableMask,

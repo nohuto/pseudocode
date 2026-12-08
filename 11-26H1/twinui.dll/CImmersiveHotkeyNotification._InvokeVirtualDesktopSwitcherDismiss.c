@@ -24,7 +24,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_InvokeVirtualDesktopSwitcherDi
   __int64 v9; // [rsp+40h] [rbp+18h] BYREF
 
   ppvOut = 0LL;
-  v1 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v9);
+  v1 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v9);
   v2 = IUnknown_QueryService(
          *v1,
          (const GUID *const)&SID_VirtualDesktopSwitcher,

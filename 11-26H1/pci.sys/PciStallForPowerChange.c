@@ -27,7 +27,7 @@ __int64 __fastcall PciStallForPowerChange(__int64 a1, int a2)
   LARGE_INTEGER Interval; // [rsp+90h] [rbp+18h] BYREF
 
   v13 = 0;
-  if ( PciKsrBoot || PciKsrShutdown )
+  if ( __PAIR16__(PciKsrShutdown, PciKsrBoot) )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
     {

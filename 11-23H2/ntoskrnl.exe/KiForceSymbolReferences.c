@@ -42,8 +42,7 @@ __int64 __fastcall KiForceSymbolReferences(__int64 a1)
     v2 = 0LL;
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
-    if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread)) != 0 )
+    if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, CurrentThread)) != 0 )
     {
       _BitScanForward(&v4, AbEntrySummary);
       v20 = v4;

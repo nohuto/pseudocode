@@ -58,7 +58,7 @@ winrt::impl::implements_delegate_base **__fastcall winrt::Windows::Internal::She
     wil::AcquireSRWLockExclusive(v7, (RTL_SRWLOCK *)(a1 + 112));
     if ( !*(_QWORD *)(a1 + 232) )
     {
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 232), (__int64 *)&v8);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 232), &v8);
     }
     *a2 = *(winrt::impl::implements_delegate_base **)(a1 + 232);
     winrt::Windows::Foundation::IUnknown::add_ref(a2);

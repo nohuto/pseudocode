@@ -9,12 +9,12 @@
 
 __int64 __fastcall ChromeManager::SetSite(ChromeManager *this, struct IUnknown *a2)
 {
-  __int64 *v2; // rbp
+  IUnknown *v2; // rbp
   char v5; // di
   __int64 *v6; // r14
   IUnknown **v7; // rsi
 
-  v2 = (__int64 *)((char *)this + 16);
+  v2 = (IUnknown *)((char *)this + 16);
   if ( !*((_QWORD *)this + 2) && a2 )
   {
     v5 = 1;
@@ -24,7 +24,7 @@ LABEL_4:
     goto LABEL_5;
   }
   v5 = 0;
-  if ( !*v2 || a2 )
+  if ( !v2->lpVtbl || a2 )
   {
     goto LABEL_4;
   }
@@ -35,7 +35,7 @@ LABEL_4:
   IUnknown_SetSite(*v7, 0LL);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)v7);
 LABEL_5:
-  Microsoft::WRL::ComPtr<IUnknown>::operator=(v2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=(v2, a2);
   if ( v5 )
   {
     IUnknown_SetSite((IUnknown *)*v6, a2);

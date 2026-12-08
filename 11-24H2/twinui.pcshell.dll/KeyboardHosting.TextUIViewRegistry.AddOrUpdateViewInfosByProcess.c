@@ -38,7 +38,7 @@ __int64 __fastcall KeyboardHosting::TextUIViewRegistry::AddOrUpdateViewInfosByPr
   __int64 v18; // r8
   __int64 v19; // r9
   unsigned int v20; // [rsp+60h] [rbp-9h] BYREF
-  int v21; // [rsp+64h] [rbp-5h] BYREF
+  unsigned int v21; // [rsp+64h] [rbp-5h] BYREF
   unsigned int v22; // [rsp+68h] [rbp-1h] BYREF
   RTL_SRWLOCK *v23; // [rsp+70h] [rbp+7h] BYREF
   unsigned int PrimaryViewId_NoLock; // [rsp+78h] [rbp+Fh] BYREF

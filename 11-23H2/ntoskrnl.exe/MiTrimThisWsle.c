@@ -10,7 +10,7 @@
 
 __int64 __fastcall MiTrimThisWsle(__int64 a1, unsigned __int64 a2, __int64 a3, int *a4, unsigned __int8 a5, _DWORD *a6)
 {
-  __int64 v10; // rdi
+  unsigned __int64 v10; // rdi
   int v11; // ebx
   unsigned int VaAge; // r9d
   __int64 v13; // r8

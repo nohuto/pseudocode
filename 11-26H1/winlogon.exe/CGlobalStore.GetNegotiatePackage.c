@@ -15,7 +15,7 @@
 __int64 __fastcall CGlobalStore::GetNegotiatePackage(CGlobalStore *this, unsigned int *a2)
 {
   unsigned int v4; // ebx
-  CMachine *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   unsigned __int16 v6; // dx
   int v7; // eax
   _STRING DestinationString; // [rsp+28h] [rbp-30h] BYREF
@@ -31,13 +31,13 @@ __int64 __fastcall CGlobalStore::GetNegotiatePackage(CGlobalStore *this, unsigne
     if ( v4 )
     {
       v5 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v6 = 15;
 LABEL_7:
-        WPP_SF_d(*((_QWORD *)v5 + 2), v6, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v4);
+        WPP_SF_d(v5->Logger, v6, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v4);
       }
     }
     else
@@ -52,9 +52,9 @@ LABEL_7:
       {
         v4 = RtlNtStatusToDosError(v7);
         v5 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v6 = 16;
           goto LABEL_7;

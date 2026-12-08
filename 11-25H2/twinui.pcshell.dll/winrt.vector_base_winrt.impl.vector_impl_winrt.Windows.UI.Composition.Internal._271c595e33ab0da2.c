@@ -58,7 +58,7 @@ void __fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::UI::
   v7 = *(__int64 **)v6;
   for ( i = v5 + 1; i != v7; ++i )
   {
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(i - 1, i);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)i - 1, i);
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(*(_QWORD *)v6 - 8LL));
   *(_QWORD *)v6 -= 8LL;

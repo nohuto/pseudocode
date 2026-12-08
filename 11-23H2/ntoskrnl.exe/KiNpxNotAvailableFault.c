@@ -21,7 +21,7 @@ void __noreturn KiNpxNotAvailableFault()
   unsigned __int64 v8; // rax
   ULONG_PTR v9; // r9
   ULONG_PTR v10; // r8
-  void *retaddr; // [rsp+168h] [rbp+E8h]
+  __int64 retaddr; // [rsp+168h] [rbp+E8h]
   char v12; // [rsp+170h] [rbp+F0h]
   __int16 v13; // [rsp+178h] [rbp+F8h]
 

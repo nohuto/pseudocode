@@ -73,7 +73,7 @@ __int64 __fastcall xxxInitSendValidateMinMaxInfoEx(struct tagWND *a1, __int64 a2
   int v45; // eax
   __int64 result; // rax
   struct tagWND *v47; // rax
-  const struct tagWND *v48; // rcx
+  struct tagWND *v48; // rcx
   unsigned int v49; // eax
   int v50; // r15d
   signed int v51; // r12d
@@ -244,7 +244,7 @@ __int64 __fastcall xxxInitSendValidateMinMaxInfoEx(struct tagWND *a1, __int64 a2
   *((_QWORD *)v93 + 57) = BugCheckParameter3;
   BugCheckParameter3[1] = v88;
   HMLockObject(v88);
-  xxxSendTransformableMessageTimeout(a1, 0x24u, 0, 0, 0LL, 1, 1);
+  xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)a1, 36LL, 0LL, (ULONG_PTR *)a2, 0, 0, 0LL, 1, 1);
   v39 = *(_QWORD *)(W32GetUserSessionState(v38, v37) + 21056);
   *(_DWORD *)a2 = *(_DWORD *)(v39 + 2124);
   *(_DWORD *)(a2 + 4) = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v39, v40) + 21056) + 2128LL);

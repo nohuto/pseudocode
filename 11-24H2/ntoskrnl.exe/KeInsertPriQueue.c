@@ -44,9 +44,9 @@ __int64 __fastcall KeInsertPriQueue(__int64 a1, __int64 a2, int a3, __int64 a4, 
   }
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTracePriQEnqueueWork(CurrentThread, v23, v5, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
@@ -105,10 +105,10 @@ LABEL_12:
     *(_QWORD *)(v20 + 8) = v17;
   }
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 && !v8 && !v18 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 && !v8 && !v18 )
   {
     EtwTracePriQEnqueueFailed(CurrentThread, (__int64)v17);
   }
-  KiExitDispatcher(CurrentPrcb, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, (a5 & 1) != 0 ? 3 : 0, 1, 0, CurrentIrql);
   return v8;
 }

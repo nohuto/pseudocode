@@ -15,18 +15,18 @@ __int64 *__fastcall winrt::impl::consume_Windows_Foundation_Collections_IIterabl
         __int64 *a1,
         __int64 *a2)
 {
-  __int64 v3; // rax
-  __int64 *v5; // [rsp+48h] [rbp+10h] BYREF
+  IUnknownVtbl *lpVtbl; // rax
+  struct IUnknown v5; // [rsp+48h] [rbp+10h] BYREF
 
-  v5 = a2;
+  v5.lpVtbl = (IUnknownVtbl *)a2;
   winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::First(
     a1,
     &v5);
-  if ( winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent((__int64 *)&v5) )
+  if ( winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent(&v5) )
   {
-    v3 = (__int64)v5;
-    v5 = 0LL;
-    *a2 = v3;
+    lpVtbl = v5.lpVtbl;
+    v5.lpVtbl = 0LL;
+    *a2 = (__int64)lpVtbl;
   }
   else
   {

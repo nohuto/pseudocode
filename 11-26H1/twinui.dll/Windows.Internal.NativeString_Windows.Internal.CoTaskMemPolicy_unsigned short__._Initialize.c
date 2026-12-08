@@ -164,7 +164,7 @@
 __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
         LPVOID *a1,
         __int64 a2,
-        unsigned __int64 a3)
+        IRawElementProviderSimple *a3)
 {
   unsigned __int64 v5; // rsi
   unsigned __int64 v6; // rbx
@@ -177,24 +177,9 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   __int16 v13; // dx
   _WORD *v14; // rcx
   unsigned __int64 v16; // r14
-  LPVOID v17; // rax
+  void *v17; // rax
 
-  if ( !a2 )
-  {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)a1);
-    return 0LL;
-  }
-  v5 = -1LL;
-  do
-  {
-    ++v5;
-  }
-  while ( *(_WORD *)(a2 + 2 * v5) );
-  if ( a3 == -1LL )
-  {
-    a3 = v5;
-  }
-  else if ( a3 >= v5 )
+  if ( a2 )
   {
     v5 = -1LL;
     do
@@ -202,116 +187,134 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
       ++v5;
     }
     while ( *(_WORD *)(a2 + 2 * v5) );
-  }
-  else
-  {
-    v5 = a3;
-  }
-  v6 = a3 + 1;
-  if ( a3 + 1 < a3 )
-  {
-    return 2147942934LL;
-  }
-  v7 = (unsigned __int64)a1[2];
-  v8 = 0;
-  if ( v7 == -1LL )
-  {
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(a1);
-    if ( *a1 )
+    if ( a3 == (IRawElementProviderSimple *)-1LL )
     {
-      v7 = (unsigned __int64)a1[1] + 1;
+      a3 = (IRawElementProviderSimple *)v5;
+    }
+    else if ( (unsigned __int64)a3 >= v5 )
+    {
+      v5 = -1LL;
+      do
+      {
+        ++v5;
+      }
+      while ( *(_WORD *)(a2 + 2 * v5) );
     }
     else
     {
-      v7 = 0LL;
+      v5 = (unsigned __int64)a3;
     }
-    a1[2] = (LPVOID)v7;
-  }
-  if ( v7 )
-  {
+    v6 = (unsigned __int64)&a3->lpVtbl + 1;
+    if ( (IRawElementProviderSimple *)((char *)&a3->lpVtbl + 1) < a3 )
+    {
+      return 2147942934LL;
+    }
+    v7 = (unsigned __int64)a1[2];
+    v8 = 0;
+    if ( v7 == -1LL )
+    {
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(a1);
+      if ( *a1 )
+      {
+        v7 = (unsigned __int64)a1[1] + 1;
+      }
+      else
+      {
+        v7 = 0LL;
+      }
+      a1[2] = (LPVOID)v7;
+    }
+    if ( !v7 )
+    {
+      if ( is_mul_ok(v6, 2uLL) )
+      {
+        v9 = CoTaskMemAlloc(2 * v6);
+        if ( v9 )
+        {
+          a1[2] = (LPVOID)v6;
+          v8 = 0;
+          *a1 = v9;
+          *v9 = 0;
+          goto LABEL_14;
+        }
+        v8 = -2147024882;
+LABEL_13:
+        if ( v8 < 0 )
+        {
+          return (unsigned int)v8;
+        }
+LABEL_14:
+        v10 = *a1;
+        if ( v6 )
+        {
+          if ( v5 > 0x7FFFFFFE || v6 > 0x7FFFFFFF )
+          {
+            *v10 = 0;
+          }
+          else
+          {
+            v11 = v5;
+            v12 = a2 - (_QWORD)v10;
+            do
+            {
+              if ( !v11 )
+              {
+                break;
+              }
+              v13 = *(_WORD *)((char *)v10 + v12);
+              if ( !v13 )
+              {
+                break;
+              }
+              *v10 = v13;
+              --v11;
+              ++v10;
+              --v6;
+            }
+            while ( v6 );
+            v14 = v10 - 1;
+            if ( v6 )
+            {
+              v14 = v10;
+            }
+            *v14 = 0;
+          }
+        }
+        a1[1] = (LPVOID)v5;
+        return (unsigned int)v8;
+      }
+      return 2147942934LL;
+    }
     if ( v6 <= v7 )
     {
       goto LABEL_13;
     }
     v16 = 2 * v7;
-    if ( is_mul_ok(v7, 2uLL) )
+    if ( !is_mul_ok(v7, 2uLL) )
     {
-      if ( v7 > 0x800 )
-      {
-        v16 = v7 + 2048;
-      }
-      if ( v6 > v16 )
-      {
-        v16 = v6;
-      }
-      v17 = CoTaskMemRealloc(*a1, 2 * v16);
-      if ( !v17 )
-      {
-        return 2147942414LL;
-      }
+      return 2147942934LL;
+    }
+    if ( v7 > 0x800 )
+    {
+      v16 = v7 + 2048;
+    }
+    if ( v6 > v16 )
+    {
+      v16 = v6;
+    }
+    v17 = CoTaskMemRealloc(*a1, 2 * v16);
+    if ( v17 )
+    {
       a1[2] = (LPVOID)v16;
       v8 = 0;
       *a1 = v17;
       goto LABEL_14;
     }
-    return 2147942934LL;
+    return 2147942414LL;
   }
-  if ( !is_mul_ok(v6, 2uLL) )
+  else
   {
-    return 2147942934LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)a1);
+    return 0LL;
   }
-  v9 = CoTaskMemAlloc(2 * v6);
-  if ( v9 )
-  {
-    a1[2] = (LPVOID)v6;
-    v8 = 0;
-    *a1 = v9;
-    *v9 = 0;
-LABEL_14:
-    v10 = *a1;
-    if ( v6 )
-    {
-      if ( v5 > 0x7FFFFFFE || v6 > 0x7FFFFFFF )
-      {
-        *v10 = 0;
-      }
-      else
-      {
-        v11 = v5;
-        v12 = a2 - (_QWORD)v10;
-        do
-        {
-          if ( !v11 )
-          {
-            break;
-          }
-          v13 = *(_WORD *)((char *)v10 + v12);
-          if ( !v13 )
-          {
-            break;
-          }
-          *v10 = v13;
-          --v11;
-          ++v10;
-          --v6;
-        }
-        while ( v6 );
-        v14 = v10 - 1;
-        if ( v6 )
-        {
-          v14 = v10;
-        }
-        *v14 = 0;
-      }
-    }
-    a1[1] = (LPVOID)v5;
-    return (unsigned int)v8;
-  }
-  v8 = -2147024882;
-LABEL_13:
-  if ( v8 >= 0 )
-  {
-    goto LABEL_14;
-  }
-  return (unsigned int)v8;
 }

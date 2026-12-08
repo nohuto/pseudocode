@@ -54,7 +54,7 @@ void __fastcall NtfsFspCloseInternal(_QWORD *a1, __int64 a2, char a3, char a4, c
   __int64 v27; // r14
   __int64 v28; // r12
   int v29; // r13d
-  __int64 v30; // rdi
+  _QWORD *v30; // rdi
   signed __int32 v31; // ebx
   __int64 v32; // rcx
   __int64 v33; // r9
@@ -75,12 +75,12 @@ void __fastcall NtfsFspCloseInternal(_QWORD *a1, __int64 a2, char a3, char a4, c
   __int64 v50; // [rsp+78h] [rbp-D0h] BYREF
   LPCGUID OriginalId; // [rsp+80h] [rbp-C8h]
   PVOID Entry; // [rsp+88h] [rbp-C0h]
-  _BYTE *v53; // [rsp+90h] [rbp-B8h]
+  __int64 v53; // [rsp+90h] [rbp-B8h]
   ULONG_PTR v54; // [rsp+98h] [rbp-B0h]
   __int64 v55; // [rsp+A0h] [rbp-A8h]
   __int64 v56; // [rsp+A8h] [rbp-A0h]
   __int64 v57; // [rsp+B0h] [rbp-98h]
-  _BYTE *v58; // [rsp+B8h] [rbp-90h]
+  __int64 v58; // [rsp+B8h] [rbp-90h]
   _BYTE v59[32]; // [rsp+C8h] [rbp-80h] BYREF
   __int64 v60; // [rsp+E8h] [rbp-60h]
   const GUID *v61[3]; // [rsp+F0h] [rbp-58h] BYREF
@@ -144,7 +144,7 @@ void __fastcall NtfsFspCloseInternal(_QWORD *a1, __int64 a2, char a3, char a4, c
   }
   v54 = NtfsInitializeTopLevelIrp((__int64)v59, 1, a2);
   v10 = (_BYTE *)(a2 + 8417);
-  v53 = (_BYTE *)(a2 + 8417);
+  v53 = a2 + 8417;
   do
   {
     v11 = 0LL;
@@ -163,7 +163,7 @@ void __fastcall NtfsFspCloseInternal(_QWORD *a1, __int64 a2, char a3, char a4, c
       *v15 = (char *)v14;
       *(_QWORD *)(v14 + 8) = v15;
       --*(_DWORD *)(a2 + 8420);
-      v10 = v53;
+      v10 = (_BYTE *)v53;
     }
     if ( !v11 )
     {
@@ -222,7 +222,7 @@ LABEL_56:
       }
     }
 LABEL_27:
-    v58 = (_BYTE *)(a2 + 8417);
+    v58 = a2 + 8417;
     if ( *(_BYTE *)(a2 + 8417) )
     {
       v35 = *(_QWORD *)(a2 + 8400);
@@ -266,36 +266,36 @@ LABEL_27:
     v29 = (unsigned __int8)v11[56];
     v48 = v29;
     v46 = v11[57];
-    v30 = *(_QWORD *)v47;
+    v30 = *(_QWORD **)v47;
     *(_DWORD *)(*(_QWORD *)v47 + 4LL) &= 0xDE6B4008;
-    *(_DWORD *)(v30 + 8) &= 0xFFFFFFFC;
-    *(_DWORD *)(v30 + 4) |= 0x400u;
-    *(_DWORD *)(v30 + 12) |= 0x41u;
+    *((_DWORD *)v30 + 2) &= 0xFFFFFFFC;
+    *((_DWORD *)v30 + 1) |= 0x400u;
+    *((_DWORD *)v30 + 3) |= 0x41u;
     if ( v12 )
     {
-      *(_DWORD *)(v30 + 16) |= 0x8000u;
+      *((_DWORD *)v30 + 4) |= 0x8000u;
     }
     else
     {
-      *(_DWORD *)(v30 + 16) &= ~0x8000u;
+      *((_DWORD *)v30 + 4) &= ~0x8000u;
     }
     v31 = 0;
     do
     {
-      NtfsUpdateIrpContextWithTopLevel(v30, v54);
+      NtfsUpdateIrpContextWithTopLevel((__int64)v30, v54);
       if ( v31 == -1073741432 )
       {
         NtfsCheckpointForLogFileFull((_LIST_ENTRY *)v30);
       }
       if ( v30 )
       {
-        NtfsPreRequestProcessingExtend(v30, v31);
+        NtfsPreRequestProcessingExtend((__int64)v30, v31);
       }
-      v31 = NtfsCommonClose(v30, v27, *(_QWORD *)(v27 + 184), a2, &v50, v28, v29, v46, 1);
+      v31 = NtfsCommonClose((__int64)v30, v27, *(_QWORD *)(v27 + 184), a2, &v50, v28, v29, v46, 1);
       Status = v31;
       if ( (v31 == -1073741432 || v31 == -1073741608) && !a4 )
       {
-        *(_DWORD *)(v30 + 4) &= ~0x400u;
+        *((_DWORD *)v30 + 1) &= ~0x400u;
         if ( NtfsStatusDebugFlags
           && (unsigned int)(v31 - 298) > 1
           && v31 != -1073741608
@@ -334,7 +334,7 @@ LABEL_27:
     }
     IoClearActivityIdThread(OriginalId);
     ExFreeToLookasideListEx(&NtfsCloseEntryLookasideList, Entry);
-    v10 = v58;
+    v10 = (_BYTE *)v58;
     v6 = a3;
     v5 = a4;
   }

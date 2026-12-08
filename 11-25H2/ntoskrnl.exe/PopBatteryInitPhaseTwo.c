@@ -38,7 +38,7 @@ int PopBatteryInitPhaseTwo()
   {
     PopBatteryTestExemptPolicyRegKeyAccess(0);
   }
-  result = EtwRegister(&BATTERY_ETW_PROVIDER, PopBatteryEtwCallback, 0LL, &PopBatteryEtwHandle);
+  result = EtwRegister(&BATTERY_ETW_PROVIDER, (PETWENABLECALLBACK)PopBatteryEtwCallback, 0LL, &PopBatteryEtwHandle);
   if ( result >= 0 )
   {
     PopBatteryEtwRegistered = 1;

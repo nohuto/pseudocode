@@ -48,7 +48,7 @@ __int64 __fastcall CShapeTree::RenderIntermediate(
 
   v32 = 0LL;
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(&v32);
-  v12 = (*(__int64 (__fastcall **)(__int8 *))(a2[1].m128_u64[1] + 16))(&a2[1].m128_i8[8]);
+  v12 = (*(__int64 (__fastcall **)(unsigned __int16 *))(a2[1].m128_u64[1] + 16))(&a2[1].m128_u16[4]);
   v28 = 28;
   v27 = "DWM ShapeVisual intermediate";
   v13 = CDrawingContext::PushOffScreenRenderingLayer((__int64)a2, (__int64)&v27, a4, *(_DWORD *)(v12 + 8), a7, &v32);

@@ -9,7 +9,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsCommonWriteOnNewStack(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall NtfsCommonWriteOnNewStack(__int64 a1, _IRP *a2, __int64 a3, __int64 a4)
 {
   NTSTATUS v7; // eax
   NTSTATUS v8; // ebx
@@ -26,7 +26,7 @@ __int64 __fastcall NtfsCommonWriteOnNewStack(__int64 a1, __int64 a2, __int64 a3,
   Parameter[3] = 0LL;
   v15 = 0;
   v14 = -1073741823;
-  v7 = KeExpandKernelStackAndCalloutEx(NtfsCommonWriteCallout, Parameter, 0x6000uLL, 0, 0LL);
+  v7 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsCommonWriteCallout, Parameter, 0x6000uLL, 0, 0LL);
   v8 = v7;
   if ( NtfsStatusDebugFlags )
   {
@@ -59,7 +59,7 @@ LABEL_33:
           {
             NtfsStatusTraceAndDebugInternal(a1, v8, 0x26029Fu);
           }
-          NtfsExtendedCompleteRequestInternal(a1, a2, v8, a2 != 0, v8 >= 0);
+          NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v8, a2 != 0LL, v8 >= 0);
           return (unsigned int)v8;
         }
 LABEL_31:
@@ -89,12 +89,12 @@ LABEL_31:
   {
     goto LABEL_28;
   }
-  if ( (*(_DWORD *)(a2 + 16) & 2) == 0 )
+  if ( (a2->Flags & 2) == 0 )
   {
     goto LABEL_31;
   }
   Context = (void *)NtfsGetWriteReservedStack(a1, a4);
-  v8 = KeExpandKernelStackAndCalloutEx(NtfsCommonWriteCallout, Parameter, 0x6000uLL, 0, Context);
+  v8 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsCommonWriteCallout, Parameter, 0x6000uLL, 0, Context);
   if ( NtfsStatusDebugFlags )
   {
     if ( v8 == STATUS_FSFILTER_OP_COMPLETED_SUCCESSFULLY || !v8 || (unsigned int)(v8 - 298) <= 1 )

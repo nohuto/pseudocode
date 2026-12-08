@@ -15,15 +15,15 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KiIpiStallOnPacketTargetsPrcb(__int64 a1, __int64 a2)
+__int64 __fastcall KiIpiStallOnPacketTargetsPrcb(__int64 a1, struct _KPRCB *a2)
 {
-  unsigned int v3; // ebx
+  int v3; // ebx
   __int64 result; // rax
 
   v3 = 0;
   while ( 1 )
   {
-    result = *(unsigned int *)(a2 + 11648);
+    result = (unsigned int)a2->PacketBarrier;
     if ( !(_DWORD)result )
     {
       break;
@@ -32,7 +32,7 @@ __int64 __fastcall KiIpiStallOnPacketTargetsPrcb(__int64 a1, __int64 a2)
       && (HvlEnlightenments & 0x40) != 0
       && KiCheckVpBackingLongSpinWaitHypercall() )
     {
-      HvlNotifyLongSpinWait(v3);
+      HvlNotifyLongSpinWait();
     }
     else
     {

@@ -8,7 +8,7 @@
  *     memset_0
  */
 
-__int64 __fastcall GetBitmapForCachedStockIcon(enum SHSTOCKICONID a1, struct tagSIZE *a2, HBITMAP *a3)
+__int64 __fastcall GetBitmapForCachedStockIcon(enum SHSTOCKICONID a1, const struct tagSIZE *a2, HBITMAP *a3)
 {
   __int64 result; // rax
   unsigned int CachedImageIndexW; // eax
@@ -31,7 +31,7 @@ __int64 __fastcall GetBitmapForCachedStockIcon(enum SHSTOCKICONID a1, struct tag
     }
     else
     {
-      return CreateBitmapFromIcon(0LL, CachedImageIndexW, v7, (LONG *)a2, a3);
+      return CreateBitmapFromIcon(0LL, CachedImageIndexW, v7, (struct tagSIZE *)a2, a3);
     }
   }
   return result;

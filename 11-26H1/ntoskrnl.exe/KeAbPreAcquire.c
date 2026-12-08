@@ -1108,7 +1108,7 @@ __int64 __fastcall KeAbPreAcquire(__int64 a1, __int64 this, __int64 a3, struct _
   unsigned __int32 *v25; // r8
   struct AutoBoost::_AB_THREAD_ENTRY *v26; // rdx
   AutoBoost *v27; // rcx
-  __int16 v28; // ax
+  __int64 v28; // rax
   signed __int32 v29; // eax
   signed __int32 v30; // ett
   struct _KPRCB *v31; // rcx
@@ -1188,7 +1188,7 @@ LABEL_12:
         while ( v30 != v29 );
         if ( (v29 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -1231,7 +1231,7 @@ LABEL_12:
           while ( v38 != v37 );
           if ( (v37 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v24);
+            KiRemoveSystemWorkPriorityKick((__int64)v24);
           }
         }
         _enable();
@@ -1264,7 +1264,7 @@ LABEL_12:
           while ( v40 != v39 );
           if ( (v39 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v33);
+            KiRemoveSystemWorkPriorityKick((__int64)v33);
           }
         }
         _enable();
@@ -1287,7 +1287,7 @@ LABEL_12:
         while ( v42 != v41 );
         if ( (v41 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v31);
+          KiRemoveSystemWorkPriorityKick((__int64)v31);
         }
       }
       _enable();
@@ -1316,7 +1316,7 @@ LABEL_5:
         while ( v22 != v21 );
         if ( (v21 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v10);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
       _enable();
@@ -1327,10 +1327,10 @@ LABEL_5:
     }
     if ( *(_WORD *)(v7 + 10) )
     {
-      v28 = *(_WORD *)(v7 + 10);
+      v28 = *(unsigned __int16 *)(v7 + 10);
       *(_WORD *)(v7 + 10) = 0;
-      v8 = v28;
-      if ( !v28 )
+      v8 = (__int16)v28;
+      if ( !(_WORD)v28 )
       {
         return v5;
       }
@@ -1354,7 +1354,7 @@ LABEL_5:
       while ( v36 != v35 );
       if ( (v35 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
     _enable();

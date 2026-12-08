@@ -147,7 +147,7 @@ LABEL_37:
         1u,
         &phwnd);
     }
-    v13 = (void (__fastcall *)(struct IUnknown *))DUI_SendFolderChangedToUnknown;
+    v13 = DUI_SendFolderChangedToUnknown;
 LABEL_19:
     v14 = (struct DirectUI::Element *)*((_QWORD *)this + 10);
     goto LABEL_10;
@@ -155,7 +155,7 @@ LABEL_19:
   v10 = a2 - 198;
   if ( !v10 )
   {
-    v13 = (void (__fastcall *)(struct IUnknown *))DUI_SendCloseBannerToUnknown;
+    v13 = DUI_SendCloseBannerToUnknown;
     goto LABEL_9;
   }
   v11 = v10 - 1;

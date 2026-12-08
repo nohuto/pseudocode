@@ -33,5 +33,5 @@ bool __fastcall DMMVIDPNSOURCEMODE::operator==(__int64 a1, __int64 a2)
       return 0;
     }
   }
-  return operator==((_DWORD *)(a1 + 76), (_DWORD *)(a2 + 76));
+  return operator==((struct _D3DKMDT_GRAPHICS_RENDERING_FORMAT *)(a1 + 76), (_DWORD *)(a2 + 76));
 }

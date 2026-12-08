@@ -27,7 +27,7 @@
 
 __int64 __fastcall NtfsResidentWrite(
         _LIST_ENTRY *a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         unsigned int a4,
         unsigned int a5,
@@ -48,7 +48,7 @@ __int64 __fastcall NtfsResidentWrite(
   __int64 v21; // rax
   __int64 v22; // r8
   unsigned int v23; // ecx
-  char v25; // al
+  KPROCESSOR_MODE RequestorMode; // al
   SIZE_T Length; // [rsp+20h] [rbp-178h]
   char v27; // [rsp+51h] [rbp-147h]
   unsigned int v29; // [rsp+68h] [rbp-130h]
@@ -57,7 +57,7 @@ __int64 __fastcall NtfsResidentWrite(
   PVOID v32; // [rsp+88h] [rbp-110h]
   _IO_STATUS_BLOCK IoStatus; // [rsp+90h] [rbp-108h] BYREF
   _LIST_ENTRY *v34; // [rsp+A0h] [rbp-F8h]
-  __int64 v35; // [rsp+A8h] [rbp-F0h]
+  PIRP v35; // [rsp+A8h] [rbp-F0h]
   __int64 v36[12]; // [rsp+B0h] [rbp-E8h] BYREF
   _BYTE v37[64]; // [rsp+110h] [rbp-88h] BYREF
 
@@ -82,21 +82,21 @@ __int64 __fastcall NtfsResidentWrite(
   v15 = v13;
   if ( v13 )
   {
-    if ( (*(_BYTE *)FileOffset.QuadPart & 1) == 0 && *(_BYTE *)(a2 + 64) )
+    if ( (*(_BYTE *)FileOffset.QuadPart & 1) == 0 && a2->RequestorMode )
     {
       PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)528, a5, 'WFtN');
       v32 = PoolWithTag;
-      if ( *(_QWORD *)(a2 + 8) )
+      if ( a2->MdlAddress )
       {
-        v25 = 0;
+        RequestorMode = 0;
         v31 = 0;
       }
       else
       {
-        v25 = *(_BYTE *)(a2 + 64);
-        v31 = v25;
+        RequestorMode = a2->RequestorMode;
+        v31 = RequestorMode;
       }
-      if ( v25 )
+      if ( RequestorMode )
       {
         RtlCopyFromUser(PoolWithTag, v15, a5);
       }
@@ -114,7 +114,7 @@ __int64 __fastcall NtfsResidentWrite(
     *(_QWORD *)&v37[40] = 0x2000LL;
     v15 = NtfsReservedMapBuffer(
             (__int64)&a1[6].Flink[340].Blink,
-            *(_MDL **)(a2 + 8),
+            a2->MdlAddress,
             (_MDL *)v37,
             0,
             (ULONG)a1[6].Flink[22].Blink);
@@ -228,15 +228,15 @@ LABEL_14:
         v36);
       NtfsSetBothCacheSizes(
         (__int64)a1,
-        *(_FILE_OBJECT **)(*(_QWORD *)(a2 + 184) + 48LL),
+        a2->Tail.Overlay.CurrentStackLocation->FileObject,
         (_CC_FILE_SIZES *)(a3 + 24),
         a3);
     }
   }
-  *(_QWORD *)(a2 + 56) = a5;
+  a2->IoStatus.Information = a5;
   if ( v27 )
   {
-    NtfsReservedUnmapBuffer((__int64)&a1[6].Flink[340].Blink, (__int64)v37);
+    NtfsReservedUnmapBuffer((__int64)&a1[6].Flink[340].Blink, (_MDL *)v37);
   }
   if ( PoolWithTag )
   {

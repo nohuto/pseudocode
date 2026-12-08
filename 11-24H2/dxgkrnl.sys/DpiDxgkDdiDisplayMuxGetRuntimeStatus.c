@@ -24,7 +24,7 @@ __int64 __fastcall DpiDxgkDdiDisplayMuxGetRuntimeStatus(__int64 a1, int *a2, __i
   {
     McTemplateK0pqq_EtwWriteTransfer(a1, &EventEnterDdiDisplayMuxGetRuntimeStatus, a3, *(_QWORD *)(a1 + 48), 0, 0);
   }
-  v5 = (*(__int64 (__fastcall **)(_QWORD, unsigned int *))(a1 + 5944))(*(_QWORD *)(a1 + 48), &v14);
+  v5 = (*(__int64 (__fastcall **)(_QWORD, unsigned int *, __int64))(a1 + 5944))(*(_QWORD *)(a1 + 48), &v14, a3);
   v9 = v5;
   if ( bTracingEnabled )
   {

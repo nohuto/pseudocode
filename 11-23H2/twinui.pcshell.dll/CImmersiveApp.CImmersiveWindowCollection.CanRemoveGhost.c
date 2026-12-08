@@ -28,22 +28,22 @@ char __fastcall CImmersiveApp::CImmersiveWindowCollection::CanRemoveGhost(
   int v12; // [rsp+28h] [rbp-10h]
 
   v4 = 1;
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v6 = *((_QWORD *)this + 20);
     v12 = *((_DWORD *)this + 53);
     v10 = *(_DWORD *)(v6 + 592);
-    WPP_SF_SdL(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, a3, *(const wchar_t **)(v6 + 584), v10, v12);
+    WPP_SF_SdL(WPP_GLOBAL_Control->Logger, a2, a3, *(const wchar_t **)(v6 + 584), v10, v12);
     if ( *((_QWORD *)this + 22) )
     {
       if ( !(*(unsigned __int8 (__fastcall **)(_QWORD))(***((_QWORD ***)this + 21) + 240LL))(**((_QWORD **)this + 21))
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v7 = (*(__int64 (__fastcall **)(_QWORD))(***((_QWORD ***)this + 21) + 32LL))(**((_QWORD **)this + 21));
         v8 = *((_QWORD *)this + 20);
         LODWORD(v11) = *(_DWORD *)(v8 + 592);
-        WPP_SF_Sdq(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, v9, *(const wchar_t **)(v8 + 584), v11, v7);
+        WPP_SF_Sdq(WPP_GLOBAL_Control->Logger, 0x1Du, v9, *(const wchar_t **)(v8 + 584), v11, v7);
       }
     }
   }

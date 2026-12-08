@@ -42,13 +42,25 @@ LABEL_7:
   memset_0(&v11, 0, sizeof(v11));
   v11.cbSize = 80;
   v11.lpfnWndProc = (WNDPROC)CWRLImpWndProc<CExperienceManagerAnimationHelper::DummyWindow>::s_WndProcBase;
-  v11.hInstance = &_ImageBase;
+  v11.hInstance = (HINSTANCE)&_ImageBase;
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v11.cbWndExtra = 8;
   v11.hCursor = CursorW;
   v11.lpszClassName = L"DummyDWMListenerWindow";
   RegisterClassExW(&v11);
-  CreateWindowExW(0x8200080u, L"DummyDWMListenerWindow", 0LL, 0x80000000, 0, 0, 0, 0, 0LL, 0LL, &_ImageBase, this);
+  CreateWindowExW(
+    0x8200080u,
+    L"DummyDWMListenerWindow",
+    0LL,
+    0x80000000,
+    0,
+    0,
+    0,
+    0,
+    0LL,
+    0LL,
+    (HINSTANCE)&_ImageBase,
+    this);
   v8 = this[3];
   if ( v8 )
   {

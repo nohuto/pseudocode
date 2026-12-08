@@ -98,7 +98,7 @@ LABEL_21:
           v14 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, __int128 *))(*(_QWORD *)v25 + 88LL))(v25, &v30);
           if ( v14 >= 0 )
           {
-            SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)&v28, v12 + 8, (int *)&v30);
+            SnapLayoutHelpers::DetermineDefaultSnapRegionRect(&v28, v12 + 8, (int *)&v30);
             RectForRegion = SnapLayoutHelpers::GetRectForRegion(
                               &v28,
                               0,

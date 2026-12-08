@@ -34,7 +34,7 @@ __int64 __fastcall MiCopyProtoPtes(_QWORD *a1, unsigned __int64 a2, __int64 a3)
   char v22; // dl
   unsigned __int64 *v23; // [rsp+20h] [rbp-58h]
   int i; // [rsp+88h] [rbp+10h]
-  unsigned int v26; // [rsp+90h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v26; // [rsp+90h] [rbp+18h] BYREF
   int v27; // [rsp+98h] [rbp+20h]
 
   v3 = a1[14];
@@ -103,7 +103,7 @@ LABEL_13:
       v15 = 48 * v13 - 0x220000000000LL;
       if ( v10 )
       {
-        v26 = 0;
+        v26.Value = 0;
         while ( 1 )
         {
           v17 = (volatile signed __int32 *)(8 * v14 - 0x21FFFFFFFFE8LL);
@@ -189,7 +189,7 @@ LABEL_29:
   _InterlockedIncrement(v20);
   if ( v6 != 511 )
   {
-    RtlClearBitsEx((__int64)(v8 + 4), v6 + 1, 511 - v6);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)v8 + 2, v6 + 1, 511 - v6);
   }
   return 3221225473LL;
 }

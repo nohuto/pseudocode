@@ -35,7 +35,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
         __int64 **a3)
 {
   IUnknownVtbl *lpVtbl; // rbx
-  __int64 *v5; // rax
+  __int64 *InstanceAsync; // rax
   volatile signed __int32 *v6; // rdx
   ULONG (__cdecl *v7)(IUnknown *); // rdi
   volatile signed __int32 **v8; // rsi
@@ -62,13 +62,13 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
   lpVtbl = v16.lpVtbl;
   if ( v16.lpVtbl )
   {
-    v5 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-           a3,
-           &v24);
+    InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                      a3,
+                      (struct IUnknown *)&v24);
     std::_Hash<std::_Umap_traits<winrt::hstring,winrt::com_ptr<IVirtualDesktop>,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,winrt::com_ptr<IVirtualDesktop>>>,0>>::find(
       &lpVtbl[3].QueryInterface,
       &v23,
-      v5);
+      InstanceAsync);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v24);
     v7 = v23;
     if ( v23 != lpVtbl[3].AddRef )
@@ -112,7 +112,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
         if ( v25 )
         {
           v11 = winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
-                  (__int64 *)a3,
+                  (struct IUnknown *)a3,
                   &v17);
           LODWORD(v24) = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType(v10);
           v12 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(
@@ -121,7 +121,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
           winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
             &v25,
             v12,
-            (unsigned int *)&v24,
+            (POINT *)&v24,
             v11);
           tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(
             (__int64 *)&v24,

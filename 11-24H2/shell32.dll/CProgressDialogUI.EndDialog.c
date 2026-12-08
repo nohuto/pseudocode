@@ -30,8 +30,8 @@ void __fastcall CProgressDialogUI::EndDialog(CProgressDialogUI *this)
     (*(void (__fastcall **)(_QWORD, HWND, _QWORD))(*(_QWORD *)*v2 + 80LL))(*v2, *v3, 0LL);
   }
   *((_DWORD *)this + 97) = 0;
-  SafeRelease<IViewSettings>((__int64 *)this + 56);
-  SafeRelease<IViewSettings>((__int64 *)this + 33);
+  SafeRelease<IViewSettings>((IUnknown *)this + 56);
+  SafeRelease<IViewSettings>((IUnknown *)this + 33);
   v4 = *v2;
   *v2 = 0LL;
   if ( v4 )

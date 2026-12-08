@@ -33,7 +33,7 @@ __int64 __fastcall MiClearDriverHotPatchPtes(__int64 a1)
 {
   unsigned __int64 v2; // rbx
   __int64 v3; // r13
-  char *AnyMultiplexedVm; // r12
+  _KPROCESS *AnyMultiplexedVm; // r12
   unsigned __int64 v5; // r14
   unsigned __int64 v6; // rsi
   int v7; // r8d
@@ -55,44 +55,43 @@ __int64 __fastcall MiClearDriverHotPatchPtes(__int64 a1)
   unsigned __int64 v23; // rax
   unsigned __int64 v24; // rdx
   unsigned __int64 v25; // r9
-  __int64 v27; // rdx
-  int v28; // [rsp+38h] [rbp-D0h] BYREF
-  int v29; // [rsp+3Ch] [rbp-CCh]
-  __int64 v30; // [rsp+40h] [rbp-C8h] BYREF
-  __int64 v31; // [rsp+48h] [rbp-C0h]
-  __int64 v32; // [rsp+50h] [rbp-B8h] BYREF
-  unsigned __int64 v33; // [rsp+58h] [rbp-B0h]
-  _QWORD v34[24]; // [rsp+68h] [rbp-A0h] BYREF
+  int v27; // [rsp+38h] [rbp-D0h] BYREF
+  int v28; // [rsp+3Ch] [rbp-CCh]
+  __int64 v29; // [rsp+40h] [rbp-C8h] BYREF
+  __int64 v30; // [rsp+48h] [rbp-C0h]
+  __int64 v31; // [rsp+50h] [rbp-B8h] BYREF
+  unsigned __int64 v32; // [rsp+58h] [rbp-B0h]
+  _QWORD v33[24]; // [rsp+68h] [rbp-A0h] BYREF
 
-  memset(v34, 0, 0xB8uLL);
+  memset(v33, 0, 0xB8uLL);
   v2 = *(_QWORD *)(a1 + 48);
   v3 = 0LL;
-  v31 = 0LL;
+  v30 = 0LL;
   AnyMultiplexedVm = 0LL;
   v5 = 0LL;
   if ( (unsigned int)MiGetSystemRegionType(v2) == 1 )
   {
     v6 = *(_QWORD *)(a1 + 288);
     v7 = 1;
-    v29 = 1;
+    v28 = 1;
     v8 = 0;
   }
   else
   {
     v9 = *(_DWORD *)(a1 + 64);
-    v29 = 0;
+    v28 = 0;
     v6 = ((v2 >> 9) & 0x7FFFFFFFF8LL) + 8LL * ((v9 >> 12) + ((v9 & 0xFFF) != 0)) - 0x98000000000LL;
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-    v10 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
+    v10 = MiLockWorkingSetShared(AnyMultiplexedVm);
     v7 = 0;
     v8 = v10;
   }
-  LOBYTE(v28) = v8;
-  v33 = v6 + 8LL * (((unsigned int)dword_140C6993C >> 12) + ((dword_140C6993C & 0xFFF) != 0));
-  v34[3] = 0LL;
-  LODWORD(v34[1]) = 20;
+  LOBYTE(v27) = v8;
+  v32 = v6 + 8LL * (((unsigned int)dword_140C6993C >> 12) + ((dword_140C6993C & 0xFFF) != 0));
+  v33[3] = 0LL;
+  LODWORD(v33[1]) = 20;
   v11 = (__int64)(v6 << 25) >> 16;
-  if ( v6 < v33 )
+  if ( v6 < v32 )
   {
     while ( 1 )
     {
@@ -106,9 +105,9 @@ __int64 __fastcall MiClearDriverHotPatchPtes(__int64 a1)
           }
           MiUnlockProtoPoolPage(v3, v8);
         }
-        v12 = MiLockProtoPoolPage(v6, (unsigned __int8 *)&v28);
-        v8 = v28;
-        v31 = v12;
+        v12 = MiLockProtoPoolPage(v6, (unsigned __int8 *)&v27);
+        v8 = v27;
+        v30 = v12;
       }
       else
       {
@@ -118,7 +117,7 @@ __int64 __fastcall MiClearDriverHotPatchPtes(__int64 a1)
           {
             goto LABEL_14;
           }
-          MiFlushTbList(v34);
+          MiFlushTbList((__int64)v33);
           MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v5);
         }
         v5 = ((v6 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -126,7 +125,7 @@ __int64 __fastcall MiClearDriverHotPatchPtes(__int64 a1)
       }
 LABEL_14:
       v13 = MI_READ_PTE_LOCK_FREE(v6);
-      v32 = v13;
+      v31 = v13;
       if ( !v13 )
       {
         goto LABEL_40;
@@ -139,15 +138,15 @@ LABEL_14:
           LOBYTE(v16) = WsleContents & 0xF;
           MiWriteWsle(v16, v11, WsleContents & 0xF0 | 0xA);
         }
-        MiInsertTbFlushEntry((__int64)v34, v11, 1LL, 0);
-        v17 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v32) >> 12) & 0xFFFFFFFFFFLL)
+        MiInsertTbFlushEntry((__int64)v33, v11, 1LL, 0);
+        v17 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v31) >> 12) & 0xFFFFFFFFFFLL)
             - 0x220000000000LL;
-        LODWORD(v30) = 0;
+        LODWORD(v29) = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx(&v30);
+            KeYieldProcessorEx(&v29);
           }
           while ( *(__int64 *)(v17 + 24) < 0 );
         }
@@ -202,7 +201,7 @@ LABEL_29:
       *(_QWORD *)(v22 + 24) ^= (*(_QWORD *)(v22 + 24) ^ (*(_QWORD *)(v22 + 24) - 1LL)) & 0x3FFFFFFFFFFFFFFFLL;
       _InterlockedAnd64((volatile signed __int64 *)(v22 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       v23 = *(_QWORD *)(v17 + 40) & 0xFFFFFF0000000000uLL | 0x3FFFFFFFFELL;
-      v20 = v29 == 0;
+      v20 = v28 == 0;
       *(_QWORD *)(v17 + 40) = v23;
       if ( !v20 )
       {
@@ -217,24 +216,23 @@ LABEL_29:
       *(_QWORD *)(v17 + 16) = 0LL;
       *(_QWORD *)(v17 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v17 + 16), HIDWORD(v24));
       _InterlockedAnd64((volatile signed __int64 *)(v17 + 24), v25);
-      v8 = v28;
+      v8 = v27;
 LABEL_40:
-      v3 = v31;
+      v3 = v30;
       v6 += 8LL;
       v11 += 4096LL;
-      if ( v6 >= v33 )
+      if ( v6 >= v32 )
       {
         break;
       }
-      v7 = v29;
+      v7 = v28;
     }
   }
-  MiFlushTbList(v34);
-  if ( v29 )
+  MiFlushTbList((__int64)v33);
+  if ( v28 )
   {
     return MiUnlockProtoPoolPage(v3, v8);
   }
   MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v5);
-  LOBYTE(v27) = v8;
-  return MiUnlockWorkingSetShared(AnyMultiplexedVm, v27);
+  return MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v8);
 }

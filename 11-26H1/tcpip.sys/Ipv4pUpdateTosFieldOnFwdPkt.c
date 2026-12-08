@@ -13,7 +13,7 @@ __int16 __fastcall Ipv4pUpdateTosFieldOnFwdPkt(__int64 a1, char a2)
   char *DataBufferIfSafe; // rax
   char *v4; // rbx
 
-  DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL), 0x14u, 1);
+  DataBufferIfSafe = NetioGetDataBufferIfSafe(*(PNET_BUFFER *)(*(_QWORD *)(a1 + 8) + 8LL), 0x14u, 1);
   v4 = DataBufferIfSafe;
   if ( DataBufferIfSafe )
   {

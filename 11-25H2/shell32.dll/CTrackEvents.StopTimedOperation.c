@@ -11,7 +11,7 @@ __int64 __fastcall CTrackEvents::StopTimedOperation(CTrackEvents *this, unsigned
 {
   unsigned int v5; // esi
   unsigned __int64 v6; // rdx
-  int v7; // eax
+  unsigned int v7; // eax
   __int64 v8; // rcx
   __int64 v9; // r8
   _EVENT_DATA_DESCRIPTOR SystemTimeAsFileTime; // [rsp+30h] [rbp-38h] BYREF

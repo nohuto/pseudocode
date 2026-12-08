@@ -20,7 +20,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<enum WindowingEnvironmentType,wi
   __int64 *v9; // rax
   __int64 *v10; // rdx
   int v11; // ecx
-  void *v12; // rbx
+  char *v12; // rbx
   __int128 v14; // [rsp+20h] [rbp-48h] BYREF
   __int128 v15; // [rsp+30h] [rbp-38h]
 
@@ -55,10 +55,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<enum WindowingEnvironmentType,wi
       std::_Throw_tree_length_error();
     }
     v14 = (unsigned __int64)a1;
-    v12 = std::_Allocate<16,std::_Default_allocate_traits>(48LL);
+    v12 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(48LL);
     *((_DWORD *)v12 + 8) = *a3;
     wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-      (__int64 *)v12 + 5,
+      (HSTRING_HEADER *)(v12 + 40),
       a4);
     *(_QWORD *)v12 = v8;
     *((_QWORD *)v12 + 1) = v8;

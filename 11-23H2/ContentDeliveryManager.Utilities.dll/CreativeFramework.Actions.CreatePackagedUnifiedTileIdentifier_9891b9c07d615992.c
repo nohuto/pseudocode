@@ -27,12 +27,12 @@ _QWORD *__fastcall CreativeFramework::Actions::CreatePackagedUnifiedTileIdentifi
   int v10; // eax
   UINT32 applicationUserModelIdLength; // [rsp+20h] [rbp-E0h] BYREF
   int v13; // [rsp+24h] [rbp-DCh]
-  __int64 v14[2]; // [rsp+28h] [rbp-D8h] BYREF
+  _QWORD v14[2]; // [rsp+28h] [rbp-D8h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+38h] [rbp-C8h] BYREF
   WCHAR applicationUserModelId[136]; // [rsp+60h] [rbp-A0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+198h] [rbp+98h]
 
-  v14[1] = (__int64)a1;
+  v14[1] = a1;
   v13 = 0;
   memset_0(applicationUserModelId, 0, 0x104uLL);
   applicationUserModelIdLength = 130;
@@ -63,6 +63,6 @@ _QWORD *__fastcall CreativeFramework::Actions::CreatePackagedUnifiedTileIdentifi
       (const char *)(unsigned int)v10,
       applicationUserModelIdLength);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v14);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v14);
   return a1;
 }

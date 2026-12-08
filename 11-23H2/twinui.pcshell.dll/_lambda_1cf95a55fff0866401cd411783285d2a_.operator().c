@@ -108,7 +108,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
           winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
             &Ptr,
             v10,
-            (unsigned int *)&v29,
+            (POINT *)&v29,
             v19);
           std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
             v19,
@@ -124,7 +124,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
           if ( v11 )
           {
             tip::details::test_common_data<1>::end_update((__int64)v11 + 8);
-            std::shared_ptr<PeoplePaneViewInfo>::reset(v19);
+            std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v19);
           }
           if ( v19[1] )
           {
@@ -151,7 +151,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
       if ( v14 )
       {
         tip::details::test_common_data<1>::end_update((__int64)v14 + 8);
-        std::shared_ptr<PeoplePaneViewInfo>::reset(v19);
+        std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v19);
       }
       if ( v19[1] )
       {
@@ -172,7 +172,7 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
       if ( v17 )
       {
         tip::details::test_common_data<1>::end_update((__int64)v17 + 8);
-        std::shared_ptr<PeoplePaneViewInfo>::reset(v19);
+        std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v19);
       }
       if ( v19[1] )
       {

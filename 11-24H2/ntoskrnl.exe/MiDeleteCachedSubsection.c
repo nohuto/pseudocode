@@ -27,7 +27,7 @@ __int64 __fastcall MiDeleteCachedSubsection(__int64 BugCheckParameter2, unsigned
 {
   __int64 v4; // r13
   int v5; // eax
-  KIRQL v7; // r14
+  unsigned __int8 v7; // r14
   PFILE_OBJECT v8; // rsi
   int v9; // r12d
   int v10; // ebx

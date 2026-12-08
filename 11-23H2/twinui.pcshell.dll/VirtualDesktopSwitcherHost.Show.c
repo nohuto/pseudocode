@@ -97,7 +97,9 @@ __int64 __fastcall VirtualDesktopSwitcherHost::Show(__int64 a1, __int64 a2, int 
           tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest,SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest>::Release(v15);
         }
         tip2::test_watcher<tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest,SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest>>::~test_watcher<tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest,SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest>>((__int64)v22);
-        wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)(a1 + 192), a2);
+        wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=(
+          (__int64 *)(a1 + 192),
+          (struct IUnknown *)a2);
         v16 = CMultitaskingViewHostBase<IVirtualDesktopSwitcherHost>::_RegisterForMonitorEvents(
                 a1,
                 *(IUnknown **)(a1 + 184));

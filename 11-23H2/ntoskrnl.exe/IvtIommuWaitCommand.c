@@ -89,7 +89,7 @@ __int64 __fastcall IvtIommuWaitCommand(__int64 a1, int a2, int a3)
   }
   if ( !a3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
       v15 = KeGetCurrentIrql();

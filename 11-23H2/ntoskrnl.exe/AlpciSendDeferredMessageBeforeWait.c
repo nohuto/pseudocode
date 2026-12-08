@@ -22,7 +22,7 @@ __int64 __fastcall AlpciSendDeferredMessageBeforeWait(
 {
   struct _KTHREAD *CurrentThread; // rax
   unsigned int v11; // ebx
-  char v12; // bp
+  KPROCESSOR_MODE v12; // bp
   int v13; // edi
   PVOID v14; // rdi
   PVOID v16[11]; // [rsp+30h] [rbp-58h] BYREF

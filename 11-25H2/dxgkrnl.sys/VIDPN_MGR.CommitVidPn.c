@@ -122,7 +122,7 @@ __int64 __fastcall VIDPN_MGR::CommitVidPn(
         WdLogGlobalForLineNumber = 8614;
         goto LABEL_29;
       }
-      DmmLogCommitVidPnFailedPacket((__int64)&v32, v26, 3);
+      DmmLogCommitVidPnFailedPacket(&v32, v26, 3);
     }
     else if ( v17 < 0 )
     {
@@ -132,7 +132,7 @@ __int64 __fastcall VIDPN_MGR::CommitVidPn(
 LABEL_16:
       v20 = 4;
 LABEL_29:
-      DmmLogCommitVidPnFailedPacket((__int64)&v32, v18, v20);
+      DmmLogCommitVidPnFailedPacket(&v32, v18, v20);
       return (unsigned int)v18;
     }
   }

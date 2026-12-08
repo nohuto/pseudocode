@@ -13,7 +13,7 @@ _QWORD *__fastcall EvictAllAllocationInList(__int64 a1, _QWORD **a2, __int64 a3,
   char v7; // r13
   int v8; // r15d
   __int64 v9; // r12
-  _QWORD *v10; // rbx
+  _QWORD **v10; // rbx
   _QWORD *v11; // rsi
   _QWORD *v12; // rdi
   __int64 v13; // rcx
@@ -27,12 +27,12 @@ _QWORD *__fastcall EvictAllAllocationInList(__int64 a1, _QWORD **a2, __int64 a3,
   v7 = a3;
   v8 = 0;
   v9 = 0LL;
-  v10 = *a2;
+  v10 = (_QWORD **)*a2;
   while ( v10 != a2 )
   {
     v11 = v10 - 11;
     v12 = v10;
-    v10 = (_QWORD *)*v10;
+    v10 = (_QWORD **)*v10;
     if ( !g_Feature_IntelligentCarveout || *(_DWORD *)(v11[9] + 108LL) != 3 || !v7 )
     {
       v9 += v11[2];

@@ -39,7 +39,7 @@ char __fastcall Win32AppStateManager::TerminateAppOnceCorrelated(
   int v16; // ebx
   __int64 *v17; // rbx
   __int64 *v19; // [rsp+20h] [rbp-61h] BYREF
-  void *v20[5]; // [rsp+28h] [rbp-59h] BYREF
+  _RTL_CRITICAL_SECTION v20; // [rsp+28h] [rbp-59h] BYREF
   int v21; // [rsp+50h] [rbp-31h] BYREF
   void *v22[4]; // [rsp+58h] [rbp-29h] BYREF
   struct _GUID v23; // [rsp+78h] [rbp-9h]
@@ -69,9 +69,9 @@ char __fastcall Win32AppStateManager::TerminateAppOnceCorrelated(
             AppUsageTelemetry::DebugInfo<unsigned short const (&)[31]>(v13);
             AppUsageTelemetry::DebugInfo<unsigned short const (&)[36]>(L"Attempting to terminate app process");
             v14 = *(_DWORD *)(v12[5] + 16);
-            std::wstring::wstring((__int64)v20, (__int64)a2);
+            std::wstring::wstring((__int64)&v20, (_RTL_CRITICAL_SECTION *)a2);
             v21 = v14;
-            std::wstring::wstring((__int64)v22, (__int64)v20);
+            std::wstring::wstring((__int64)v22, &v20);
             v23 = *a4;
             v24 = a5;
             v16 = Windows::Internal::ComTaskPool::QueueTask__lambda_9f4adb3c23ecdda9891c1f17121afe1a___(
@@ -86,7 +86,7 @@ char __fastcall Win32AppStateManager::TerminateAppOnceCorrelated(
                 (__int64)"pcshell\\twinui\\familyappusagemanager\\lib\\win32appstatemanager.cpp",
                 (const char *)(unsigned int)v16);
             }
-            std::wstring::_Tidy_deallocate(v20);
+            std::wstring::_Tidy_deallocate((void **)&v20.DebugInfo);
           }
           std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,std::shared_ptr<Win32AppEngagementViewInfo>>>>,std::_Iterator_base0>::operator++(&v19);
           v12 = v19;

@@ -545,7 +545,7 @@ LABEL_19:
     {
       break;
     }
-    NtfsPreRequestProcessingExtend(a1);
+    NtfsPreRequestProcessingExtend((_LIST_ENTRY *)a1, -1073741608);
     i = 0;
     v34 = *((_DWORD *)ppvReadBuffer + 1);
     if ( v34 <= 10 )

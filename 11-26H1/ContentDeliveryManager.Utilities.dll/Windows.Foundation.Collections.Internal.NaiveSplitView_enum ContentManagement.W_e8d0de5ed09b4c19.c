@@ -41,7 +41,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   signed __int64 v16; // rtt
   __int64 v17; // rcx
   volatile int *v19; // [rsp+60h] [rbp+40h] BYREF
-  void *v20; // [rsp+68h] [rbp+48h] BYREF
+  HSTRING_HEADER v20; // [rsp+68h] [rbp+48h] BYREF
 
   v2 = (RTL_SRWLOCK *)(a1 + 72);
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 72));
@@ -62,14 +62,14 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
         v8 = 0LL;
         v19 = 0LL;
         v9 = operator new(0x70uLL, (const struct std::nothrow_t *)&std::nothrow);
-        v20 = v9;
+        v20.Reserved.Reserved1 = v9;
         if ( v9 )
         {
           v10 = (volatile int *)Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>((__int64)v9);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>>::Attach(
             (__int64 *)&v19,
             v10);
-          v20 = 0LL;
+          v20.Reserved.Reserved1 = 0LL;
           v8 = v19;
         }
         Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>((__int64 *)&v20);
@@ -86,9 +86,9 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
               {
                 (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(*v4);
               }
-              v20 = (void *)*((_QWORD *)v8 + 12);
+              v20.Reserved.Reserved1 = (PVOID)*((_QWORD *)v8 + 12);
               *((_QWORD *)v8 + 12) = v14;
-              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
+              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
             }
             *((_DWORD *)v8 + 26) = v13;
             *((_BYTE *)v8 + 109) = 1;
@@ -127,7 +127,7 @@ LABEL_22:
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>>::operator=(
             (volatile int **)(a1 + 88),
             &v19);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 96));
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 96));
           v7 = 0;
         }
         else

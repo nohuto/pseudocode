@@ -11,16 +11,16 @@
 
 __int16 __fastcall NtfsFindTargetElements(
         _LIST_ENTRY *a1,
-        __int64 a2,
+        _FILE_OBJECT *a2,
         __int64 a3,
         _QWORD *a4,
         _QWORD *a5,
         _OWORD *a6,
         _WORD *a7)
 {
-  __int64 v10; // r14
-  unsigned __int16 v11; // r8
-  unsigned __int16 v12; // ax
+  _QWORD *v10; // r14
+  USHORT Length; // r8
+  USHORT v12; // ax
   _WORD *v13; // rcx
   __int64 v14; // rdx
   _OWORD *v15; // rax
@@ -33,7 +33,7 @@ __int16 __fastcall NtfsFindTargetElements(
 
   if ( a2 )
   {
-    v10 = (__int64)a5;
+    v10 = a5;
     v22 = 0LL;
     if ( (unsigned int)NtfsDecodeFileObject((__int64)a1, a2, (__int64)&v22, &v21, (__int64)a4, (__int64)a5, 1) != 3
       || a3 && v22 != *(_QWORD *)(a3 + 184) )
@@ -44,7 +44,7 @@ __int16 __fastcall NtfsFindTargetElements(
       }
       NtfsRaiseStatusInternal((__int64)a1, 0xC000000D, 0LL, 0LL, 1001046LL);
     }
-    if ( (*(_DWORD *)(*(_QWORD *)v10 + 4LL) & 0x2000) != 0 )
+    if ( (*(_DWORD *)(*v10 + 4LL) & 0x2000) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -52,7 +52,7 @@ __int16 __fastcall NtfsFindTargetElements(
       }
       NtfsRaiseStatusInternal((__int64)a1, 0xC000000D, 0LL, 0LL, 1001057LL);
     }
-    if ( (*(_DWORD *)(*(_QWORD *)v10 + 8LL) & 0x10) != 0 )
+    if ( (*(_DWORD *)(*v10 + 8LL) & 0x10) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -60,21 +60,21 @@ __int16 __fastcall NtfsFindTargetElements(
       }
       NtfsRaiseStatusInternal((__int64)a1, 0xC0190001, 0LL, 0LL, 1001071LL);
     }
-    v11 = *(_WORD *)(a2 + 88);
-    *(_WORD *)(a2 + 88) = *(_WORD *)(a2 + 90);
-    *a6 = *(_OWORD *)(a2 + 88);
-    v12 = v11 + 2;
+    Length = a2->FileName.Length;
+    a2->FileName.Length = a2->FileName.MaximumLength;
+    *a6 = a2->FileName;
+    v12 = Length + 2;
     v13 = a7;
-    if ( *(_WORD *)(*(_QWORD *)(a2 + 96) + 2 * ((unsigned __int64)v11 >> 1)) != 92 )
+    if ( a2->FileName.Buffer[(unsigned __int64)Length >> 1] != 92 )
     {
-      v12 = v11;
+      v12 = Length;
     }
     v14 = v12;
-    LOWORD(v15) = *(_WORD *)(a2 + 88) - v12;
+    LOWORD(v15) = a2->FileName.Length - v12;
     *a7 = (_WORD)v15;
     v13[1] = (_WORD)v15;
-    *((_QWORD *)v13 + 1) = *(_QWORD *)(a2 + 96) + v14;
-    *(_WORD *)(a2 + 88) = v11;
+    *((_QWORD *)v13 + 1) = (char *)a2->FileName.Buffer + v14;
+    a2->FileName.Length = Length;
   }
   else
   {

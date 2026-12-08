@@ -28,7 +28,7 @@ __int64 __fastcall CAcrylicSheet::ValidateVisual(CAcrylicSheet *this)
   int v13; // eax
   unsigned int v14; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v16; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v16; // [rsp+30h] [rbp+8h] BYREF
   int v17; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v16);

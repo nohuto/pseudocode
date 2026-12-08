@@ -18,10 +18,10 @@
  *     RtlGetInterruptTimePrecise
  */
 
-char __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4, int a5, char a6, char a7)
+char __fastcall KiSetClockTimer(struct _KPRCB *a1, ULONGLONG a2, __int64 a3, int a4, int a5, char a6, char a7)
 {
   int v7; // eax
-  LARGE_INTEGER v11; // r15
+  __int64 v11; // r15
   char result; // al
   ULONGLONG InterruptTimePrecise; // rax
   char v14; // [rsp+30h] [rbp-D0h] BYREF
@@ -61,10 +61,10 @@ char __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4, in
     a2 = InterruptTimePrecise;
     v7 = v16;
   }
-  v11.QuadPart = a2 - a3;
+  v11 = a2 - a3;
   if ( a3 > 0 )
   {
-    v11.QuadPart = a3;
+    v11 = a3;
   }
   if ( (unsigned int)dword_140E070A0 > 5 )
   {
@@ -75,7 +75,7 @@ char __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4, in
     v28 = &v21;
     v20 = a2;
     v25 = 8LL;
-    v22 = v11.QuadPart - a2;
+    v22 = v11 - a2;
     v27 = 4LL;
     v30 = &v22;
     v21 = a3;
@@ -85,25 +85,31 @@ char __fastcall KiSetClockTimer(__int64 a1, ULONGLONG a2, __int64 a3, int a4, in
     v38 = &v15;
     v29 = 8LL;
     v31 = 8LL;
-    PerformanceCounter = v11;
+    PerformanceCounter.QuadPart = v11;
     v33 = 8LL;
     v35 = 4LL;
     v14 = a6;
     v37 = 1LL;
     v15 = a7;
     v39 = 1LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E070A0, word_140048422, 0LL, 0LL, 10, v23);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E070A0,
+      (unsigned __int8 *)word_140048422,
+      0LL,
+      0LL,
+      0xAu,
+      (PEVENT_DATA_DESCRIPTOR)v23);
   }
-  *(_DWORD *)(a1 + 16LL * a5 + 38304) = v17;
-  result = *(_BYTE *)(a1 + 16LL * a5 + 38308) | 1;
-  *(LARGE_INTEGER *)(a1 + 16LL * a5 + 38296) = v11;
-  *(_BYTE *)(a1 + 16LL * a5 + 38308) = result ^ (result ^ (2 * a6)) & 2;
+  a1->ClockTimerState.ClockTimerEntries[a5].TolerableDelay = v17;
+  result = a1->ClockTimerState.ClockTimerEntries[a5].TypeFlags | 1;
+  a1->ClockTimerState.ClockTimerEntries[a5].DueTime = v11;
+  a1->ClockTimerState.ClockTimerEntries[a5].TypeFlags = result ^ (result ^ (2 * a6)) & 2;
   if ( a7 )
   {
     result = KiShouldRearmClockTimer(a1, a2, 1);
     if ( result )
     {
-      *(_DWORD *)(a1 + 38288) = 2;
+      a1->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
       return KiSetNextClockTickDueTime(a2, 1);
     }
   }

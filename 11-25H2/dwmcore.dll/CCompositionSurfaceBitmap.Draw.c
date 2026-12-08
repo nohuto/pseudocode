@@ -131,7 +131,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::Draw(
     v51 = 4LL;
     v53 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_COMPOSITION_SURFACE_DRAW,
       v21,
       8u,

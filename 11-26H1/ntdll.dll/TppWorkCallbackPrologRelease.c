@@ -41,10 +41,10 @@ __int64 __fastcall TppWorkCallbackPrologRelease(PTP_CALLBACK_INSTANCE Instance, 
   _DWORD *SharedData; // rdx
   _BYTE *v16; // rdx
   _DWORD *v17; // rdx
-  __int64 v18; // rbp
+  _TP_POOL *v18; // rbp
   int v19; // ecx
   __int64 v20; // r8
-  signed __int32 v21; // eax
+  signed __int32 NodeStatus; // eax
   _RTL_SRWLOCK *v22; // rbx
   _RTL_SRWLOCK **Value; // rcx
   char v24; // bp
@@ -63,11 +63,11 @@ __int64 __fastcall TppWorkCallbackPrologRelease(PTP_CALLBACK_INSTANCE Instance, 
   signed __int32 v38; // ett
   signed __int32 v39; // eax
   signed __int32 v40; // ett
-  unsigned int ActiveProcessorCount; // eax
+  unsigned int SelectedCpuSetCount; // eax
   __int64 v42; // r8
   __int64 *ThreadPoolData; // rax
   __int64 v44; // rax
-  signed __int64 v45; // rax
+  signed __int64 Exchange; // rax
   int v46; // ecx
   signed __int64 v47; // rdx
   signed __int64 v48; // rtt
@@ -178,31 +178,31 @@ LABEL_9:
       }
       NtTraceEvent((HANDLE)*v14, 0x20402u, 0x28u, Fields);
     }
-    v18 = *(_QWORD *)(a2 + 144);
+    v18 = *(_TP_POOL **)(a2 + 144);
     v19 = *(_DWORD *)(a2 + 192);
     if ( !v18 )
     {
-      v18 = TppPoolpGlobalPool;
+      v18 = (_TP_POOL *)TppPoolpGlobalPool;
     }
-    if ( (PVOID)v18 == TppPoolpSerializedPool )
+    if ( v18 == TppPoolpSerializedPool )
     {
       v19 = 1;
     }
     v20 = *(unsigned int *)(a2 + 208);
-    _m_prefetchw((const void *)(v18 + 428));
-    v21 = *(_DWORD *)(v18 + 428);
+    _m_prefetchw((const void *)&v18->NodeStatus);
+    NodeStatus = v18->NodeStatus;
     while ( 1 )
     {
-      if ( v21 == -2 )
+      if ( NodeStatus == -2 )
       {
         v37 = v20;
       }
       else
       {
-        if ( v21 == (_DWORD)v20 || v21 == -1 )
+        if ( NodeStatus == (_DWORD)v20 || NodeStatus == -1 )
         {
 LABEL_24:
-          v22 = (_RTL_SRWLOCK *)(*(_QWORD *)(v18 + 8LL * v19 + 16) + 24 * v20);
+          v22 = (_RTL_SRWLOCK *)&v18->TaskQueue[v19][v20];
           RtlAcquireSRWLockExclusive(v22 + 2);
           Value = (_RTL_SRWLOCK **)v22[1].Value;
           if ( *Value != v22 )
@@ -214,34 +214,34 @@ LABEL_24:
           *Value = (_RTL_SRWLOCK *)(a2 + 216);
           v22[1].Value = a2 + 216;
           RtlReleaseSRWLockExclusive(v22 + 2);
-          ActiveProcessorCount = *(_DWORD *)(v18 + 440);
-          if ( !ActiveProcessorCount )
+          SelectedCpuSetCount = v18->SelectedCpuSetCount;
+          if ( !SelectedCpuSetCount )
           {
-            ActiveProcessorCount = SharedUserData.ActiveProcessorCount;
+            SelectedCpuSetCount = SharedUserData.ActiveProcessorCount;
           }
-          if ( *(_DWORD *)(v18 + 424) != ActiveProcessorCount )
+          if ( v18->LastProcCount != SelectedCpuSetCount )
           {
-            RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(v18 + 72));
+            RtlAcquireSRWLockExclusive(&v18->Lock);
             TppAdjustRunningThreadGoalWithLock(v18);
-            RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v18 + 72));
+            RtlReleaseSRWLockExclusive(&v18->Lock);
           }
           v42 = 0LL;
           ThreadPoolData = (__int64 *)NtCurrentTeb()->ThreadPoolData;
           if ( ThreadPoolData )
           {
             v44 = *ThreadPoolData;
-            if ( *(_QWORD *)(v44 + 48) == v18 && *(_DWORD *)(v44 + 128) == 3 )
+            if ( *(_TP_POOL **)(v44 + 48) == v18 && *(_DWORD *)(v44 + 128) == 3 )
             {
               *(_DWORD *)(v44 + 128) = 4;
               v42 = 1LL;
             }
           }
-          _m_prefetchw((const void *)(v18 + 8));
-          v45 = *(_QWORD *)(v18 + 8);
-          LODWORD(v52) = v45;
+          _m_prefetchw((const void *)&v18->QueueState);
+          Exchange = v18->QueueState.Exchange;
+          LODWORD(v52) = Exchange;
           do
           {
-            HIDWORD(v52) = HIDWORD(v45) + 1;
+            HIDWORD(v52) = HIDWORD(Exchange) + 1;
             if ( WORD1(v52) || (_DWORD)v42 )
             {
               v46 = 0;
@@ -252,14 +252,14 @@ LABEL_24:
               LODWORD(v52) = (unsigned __int16)v52 | ((v52 & 0xFFFF0000) + 0x10000);
             }
             v47 = v52;
-            v48 = v45;
-            v45 = _InterlockedCompareExchange64((volatile signed __int64 *)(v18 + 8), v52, v45);
-            LODWORD(v52) = v45;
+            v48 = Exchange;
+            Exchange = _InterlockedCompareExchange64(&v18->QueueState.Exchange, v52, Exchange);
+            LODWORD(v52) = Exchange;
           }
-          while ( v48 != v45 );
+          while ( v48 != Exchange );
           if ( v46 )
           {
-            NtReleaseWorkerFactoryWorker(*(HANDLE *)(v18 + 56));
+            NtReleaseWorkerFactoryWorker(v18->WorkerFactory);
           }
           if ( _InterlockedExchangeAdd((volatile signed __int32 *)a2, 0xFFFFFFFF) == 1 )
           {
@@ -269,9 +269,9 @@ LABEL_24:
         }
         v37 = -1;
       }
-      v38 = v21;
-      v21 = _InterlockedCompareExchange((volatile signed __int32 *)(v18 + 428), v37, v21);
-      if ( v38 == v21 )
+      v38 = NodeStatus;
+      NodeStatus = _InterlockedCompareExchange(&v18->NodeStatus, v37, NodeStatus);
+      if ( v38 == NodeStatus )
       {
         goto LABEL_24;
       }
@@ -364,7 +364,7 @@ LABEL_40:
     {
       v7->ActivationFrame.Size = 72LL;
       v7->ActivationFrame.Format = 1;
-      RtlActivateActivationContextUnsafeFast((__int64)v7, *(_QWORD *)(a2 + 96));
+      RtlActivateActivationContextUnsafeFast(v7, *(_QWORD *)(a2 + 96));
       *((_BYTE *)v7 + 76) |= 1u;
     }
     v7->CallbackEpilogFlags |= 0x240u;

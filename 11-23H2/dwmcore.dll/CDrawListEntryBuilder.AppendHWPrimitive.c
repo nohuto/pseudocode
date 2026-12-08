@@ -580,7 +580,13 @@ LABEL_12:
               {
                 v217 = v228;
                 *(_OWORD *)&matrix.m11 = v228;
-                v71 = ~(unsigned int)ClipRectAndEdgeFlags((__int64)&matrix, v70, (__int64)a2, (int)v17, &v217, &v184) & 0x3030303;
+                v71 = ~(unsigned int)ClipRectAndEdgeFlags(
+                                       (__int64)&matrix,
+                                       v70,
+                                       (struct D2D_MATRIX_3X2_F *)a2,
+                                       (int)v17,
+                                       &v217,
+                                       &v184) & 0x3030303;
                 v185 = v71;
                 if ( v7 && CShape::IsAxisAlignedRectangle(v7) )
                 {

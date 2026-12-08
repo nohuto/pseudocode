@@ -25,7 +25,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::QueueP
   winrt::impl *v4[2]; // [rsp+20h] [rbp-10h] BYREF
   unsigned int v5; // [rsp+50h] [rbp+20h] BYREF
   __int64 *v6; // [rsp+58h] [rbp+28h] BYREF
-  winrt::impl *v7; // [rsp+60h] [rbp+30h] BYREF
+  struct IUnknown v7; // [rsp+60h] [rbp+30h] BYREF
   __int64 v8; // [rsp+68h] [rbp+38h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_64032031>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_64032031>::GetImpl'::`2'::impl);
@@ -39,7 +39,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::QueueP
     {
       goto LABEL_9;
     }
-    winrt::hstring::hstring((winrt::hstring *)v4, &v7);
+    winrt::hstring::hstring((winrt::hstring *)v4, (winrt::impl **)&v7);
     winrt::Windows::System::DispatcherQueueHandler::DispatcherQueueHandler__lambda_8fcc7cf171d39a5e3170c69169bf4db5___(
       &v8,
       v4);
@@ -62,7 +62,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::QueueP
 LABEL_9:
       winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v6);
       Instance = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();
-      SystemSettings::Personalization::LockScreenWidgetsSingleton::LockScreenWidgetFocusRequested(Instance, &v7);
+      SystemSettings::Personalization::LockScreenWidgetsSingleton::LockScreenWidgetFocusRequested(
+        Instance,
+        (winrt::impl **)&v7);
       *((_BYTE *)this + 468) = 1;
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v7);

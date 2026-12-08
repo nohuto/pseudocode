@@ -47,15 +47,11 @@ char __fastcall ShouldLogoffOtherUsers(char a1, HANDLE *a2)
   v5 = ToSetTimeout(a1 != 0 ? 120000 : 30000, (__int64)&v13[1]);
   if ( v5 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x7Du,
-        (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
-        v5);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x7Du, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, v5);
     }
   }
   else
@@ -68,12 +64,12 @@ char __fastcall ShouldLogoffOtherUsers(char a1, HANDLE *a2)
       v9 = WluiDisplaySequentialLogonPrompt((__int64)String, v7, &v12);
       if ( v9 )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           WPP_SF_SD(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x7Fu,
             (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
             v8,
@@ -83,9 +79,9 @@ char __fastcall ShouldLogoffOtherUsers(char a1, HANDLE *a2)
       else
       {
         v4 = (_DWORD)v12 == 6;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           v10 = "Logoff";
           if ( (_DWORD)v12 != 6 )
@@ -93,7 +89,7 @@ char __fastcall ShouldLogoffOtherUsers(char a1, HANDLE *a2)
             v10 = "Cancel";
           }
           WPP_SF_Ss(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x80u,
             (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
             v8,
@@ -102,11 +98,11 @@ char __fastcall ShouldLogoffOtherUsers(char a1, HANDLE *a2)
       }
       UHHeapFree(v13);
     }
-    else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+           && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x7Eu, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x7Eu, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids);
     }
     ToResetTimeout();
   }

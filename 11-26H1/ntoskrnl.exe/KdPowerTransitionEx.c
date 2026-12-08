@@ -31,7 +31,6 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
   int v11; // ebx
   __int64 v12; // rcx
   unsigned __int8 EffectiveIrql; // bp
-  __int64 v14; // rdx
 
   v2 = 0;
   if ( !KdPitchDebugger )
@@ -79,7 +78,7 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
       }
       else
       {
-        PpmCancelExitLatencyTrace((__int64)KeGetCurrentPrcb());
+        PpmCancelExitLatencyTrace(KeGetCurrentPrcb());
         EffectiveIrql = KeGetEffectiveIrql();
         if ( EffectiveIrql >= 2u )
         {
@@ -99,8 +98,7 @@ __int64 __fastcall KdPowerTransitionEx(int a1, char a2)
         {
           if ( KiIrqlFlags )
           {
-            LOBYTE(v14) = CurrentIrql;
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
           }
           __writecr8(CurrentIrql);
         }

@@ -167,7 +167,7 @@ __int64 __fastcall MiFindEmptyAddressRange(
       }
       if ( a3 == 0x10000 )
       {
-        ClearBits = RtlFindClearBitsEx(v43, v20, v22);
+        ClearBits = RtlFindClearBitsEx((_KTIMER *)v43, v20, v22);
         v28 = v43[1];
       }
       else

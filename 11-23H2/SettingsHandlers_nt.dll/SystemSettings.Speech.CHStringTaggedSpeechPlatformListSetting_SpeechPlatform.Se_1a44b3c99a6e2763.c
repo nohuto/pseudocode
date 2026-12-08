@@ -24,7 +24,7 @@ __int64 __fastcall SystemSettings::Speech::CHStringTaggedSpeechPlatformListSetti
   int v4; // eax
   unsigned int v5; // ebx
   struct IInspectable *v6; // rax
-  __int64 v7; // rbx
+  void *v7; // rbx
   unsigned __int64 v8; // r9
   __int64 v9; // rdx
   unsigned __int64 v10; // rsi
@@ -33,7 +33,7 @@ __int64 __fastcall SystemSettings::Speech::CHStringTaggedSpeechPlatformListSetti
   __int64 v13; // rdx
   int v14; // eax
   struct IInspectable *v16; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v17; // [rsp+28h] [rbp-18h] BYREF
+  RTL_SRWLOCK v17; // [rsp+28h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
 
   *a2 = 0LL;
@@ -41,21 +41,21 @@ __int64 __fastcall SystemSettings::Speech::CHStringTaggedSpeechPlatformListSetti
   v5 = v4;
   if ( v4 >= 0 )
   {
-    v17 = 0LL;
+    v17.Ptr = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
-    v17 = 0LL;
+    v17.Ptr = 0LL;
     v6 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v16 = v6;
     v7 = 0LL;
     if ( v6 )
     {
-      v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
+      v7 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
       v16 = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v16);
     if ( v7 )
     {
-      v17 = v7;
+      v17.Ptr = v7;
       v5 = 0;
     }
     else
@@ -76,7 +76,7 @@ __int64 __fastcall SystemSettings::Speech::CHStringTaggedSpeechPlatformListSetti
           goto LABEL_17;
         }
         v12 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                v17,
+                (__int64)v17.Ptr,
                 0,
                 (__int64)v16,
                 1);
@@ -96,9 +96,9 @@ LABEL_17:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
       }
       v14 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-              v17,
+              (__int64)v17.Ptr,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-              a2);
+              (struct IInspectable *)a2);
       v5 = v14;
       if ( v14 >= 0 )
       {

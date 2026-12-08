@@ -41,7 +41,7 @@ __int64 __fastcall CmEnumerateKey(
         __int64 a7)
 {
   ULONG_PTR v7; // rdi
-  ULONG_PTR v11; // rsi
+  unsigned __int64 v11; // rsi
   char v12; // r12
   ULONG_PTR v13; // r13
   __int64 v14; // rcx

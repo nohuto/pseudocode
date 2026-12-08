@@ -38,7 +38,7 @@ char __fastcall PpmParkEvalualteSmtUnparkPolicy(unsigned __int8 a1)
     if ( a1 < 2u )
     {
       LODWORD(v3) = 0;
-      v10[1] = (unsigned __int16 *)qword_140C0BE78;
+      v10[1] = (unsigned __int16 *)qword_140C0BE78[0];
       v11 = 0;
       v10[0] = (unsigned __int16 *)&PpmCheckRegistered;
       while ( 1 )

@@ -25,7 +25,7 @@ __int64 __fastcall CExtensionList::GetAppIdFilteredExtensionList(RTL_SRWLOCK *a1
   const struct _GUID *v10; // rcx
   const struct _GUID *v11; // rcx
   int CanCastTo; // edi
-  _DWORD *v13; // rdx
+  GUID *v13; // rdx
   const struct _GUID *v14; // rcx
   const struct _GUID *v15; // rcx
   RTL_SRWLOCK *v17; // [rsp+20h] [rbp-48h] BYREF
@@ -112,7 +112,7 @@ LABEL_12:
     v7 = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>::CanCastTo(
            (__int64)&v8[1],
            &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2,
-           a3);
+           (RTL_SRWLOCK *)a3);
     if ( v7 < 0 )
     {
       goto LABEL_18;

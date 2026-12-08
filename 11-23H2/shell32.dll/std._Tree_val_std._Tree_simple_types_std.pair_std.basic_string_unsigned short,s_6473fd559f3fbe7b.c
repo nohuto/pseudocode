@@ -26,7 +26,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring co
     std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::unique_ptr<RegistryBasedIdListAliasTranslator::TranslateItem>>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::wstring const,std::unique_ptr<RegistryBasedIdListAliasTranslator::TranslateItem>>,void *>>>(
       a1,
       a2,
-      *((_QWORD *)v3 + 2));
+      *((RegistryBasedIdListAliasTranslator::TranslateItem **)v3 + 2));
     v6 = (RegistryBasedIdListAliasTranslator::TranslateItem **)v3;
     v3 = *(RegistryBasedIdListAliasTranslator::TranslateItem **)v3;
     v7 = v6[8];

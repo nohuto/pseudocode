@@ -79,7 +79,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::_EnsureInitial
     UrlParts = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  (LPVOID *)&pwzURI,
                  (__int64)v5,
-                 0xFFFFFFFFFFFFFFFFuLL);
+                 (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( UrlParts < 0 )
     {
       goto LABEL_34;
@@ -100,7 +100,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::_EnsureInitial
       v23 = -1LL;
       v24 = -1LL;
       v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-             (__int64 *)&lpszServerName,
+             (RTL_SRWLOCK *)&lpszServerName,
              &pwzURI);
       v6 = pwzURI;
       UrlParts = v7;

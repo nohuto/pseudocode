@@ -29,7 +29,7 @@ __int64 __fastcall TaskViewHost::VirtualDesktopDestroyed(
     v9 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread((__int64)v4, 1);
     *((_BYTE *)this + 612) = 0;
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-      (__int64 *)this + 4,
+      (struct IUnknown *)this + 4,
       v5);
     CThreadUseDetector::~CThreadUseDetector(&v8);
     result = 0LL;

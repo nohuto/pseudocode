@@ -225,7 +225,7 @@ _KAFFINITY_EX *__fastcall CmpDeleteKeyObject(__int64 a1)
                          v12,
                          CmpContextListLock)) )
           {
-            ExfReleasePushLock(&CmpContextListLock);
+            ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
           }
           KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
           KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

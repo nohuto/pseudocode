@@ -20,20 +20,15 @@ __int64 __fastcall CVolumeHardware::UpdateChannelVolumeLevel(CVolumeHardware *th
   __int64 v9; // r8
 
   v2 = a2;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v4 = (CVolumeUnit *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                           (_QWORD *)this + 10,
                           a2);
     DB = CVolumeUnit::GetDB(v4);
-    WPP_SF_dg(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x27u,
-      (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
-      v2,
-      DB);
+    WPP_SF_dg(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, v2, DB);
   }
   v6 = *((_QWORD *)this + 32);
   v7 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, char *))(*(_QWORD *)v6 + 48LL);

@@ -161,7 +161,7 @@ LABEL_10:
   }
   v24[1] = 0LL;
   v24[0] = *(_BYTE *)(a1 + 88) & 1;
-  v12 = MiProbeAndLockPages(*(_QWORD *)(a1 + 176), v24);
+  v12 = MiProbeAndLockPages(*(struct _MDL **)(a1 + 176), v24);
   if ( v12 >= 0 )
   {
     v17 = MmMapLockedPagesSpecifyCache(*(PMDL *)(a1 + 176), 0, MmCached, 0LL, 0, 0xC0000020);

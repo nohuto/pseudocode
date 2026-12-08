@@ -191,7 +191,7 @@ LABEL_32:
                         {
                           CachedContextBaseKey = CmGetMatchingDeviceList(
                                                    (__int64)v20,
-                                                   (__int64)&PipMigrateResetDeviceCallback,
+                                                   (__int64)PipMigrateResetDeviceCallback,
                                                    0LL,
                                                    0LL,
                                                    0,

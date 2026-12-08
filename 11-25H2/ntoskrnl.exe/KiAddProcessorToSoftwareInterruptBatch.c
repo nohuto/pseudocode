@@ -7,37 +7,37 @@
  *     KeAddProcessorAffinityEx
  */
 
-char __fastcall KiAddProcessorToSoftwareInterruptBatch(__int64 a1, __int64 a2)
+char __fastcall KiAddProcessorToSoftwareInterruptBatch(_KSOFTWARE_INTERRUPT_BATCH *a1, _KPRCB *a2)
 {
-  int v2; // eax
-  unsigned int v4; // edx
-  unsigned __int16 *v5; // rdi
+  unsigned int Number; // eax
+  unsigned int SingleTargetIndex; // edx
+  _KAFFINITY_EX *p_MultipleTargetAffinity; // rdi
 
-  LOBYTE(v2) = *(_BYTE *)(a1 + 1);
-  if ( (_BYTE)v2 )
+  LOBYTE(Number) = a1->TargetType;
+  if ( (_BYTE)Number )
   {
-    if ( (_BYTE)v2 == 1 )
+    if ( (_BYTE)Number == 1 )
     {
-      v4 = *(_DWORD *)(a1 + 4);
-      if ( v4 == *(_DWORD *)(a2 + 36) )
+      SingleTargetIndex = a1->SingleTargetIndex;
+      if ( SingleTargetIndex == a2->Number )
       {
-        return v2;
+        return Number;
       }
-      v5 = (unsigned __int16 *)(a1 + 8);
-      *(_BYTE *)(a1 + 1) = 2;
-      KeAddProcessorAffinityEx((unsigned __int16 *)(a1 + 8), v4);
+      p_MultipleTargetAffinity = &a1->MultipleTargetAffinity;
+      a1->TargetType = 2;
+      KeAddProcessorAffinityEx(&a1->MultipleTargetAffinity.Count, SingleTargetIndex);
     }
     else
     {
-      v5 = (unsigned __int16 *)(a1 + 8);
+      p_MultipleTargetAffinity = &a1->MultipleTargetAffinity;
     }
-    LOBYTE(v2) = KeAddGroupAffinityEx(v5, *(unsigned __int8 *)(a2 + 208), *(_QWORD *)(a2 + 200));
+    LOBYTE(Number) = KeAddGroupAffinityEx(&p_MultipleTargetAffinity->Count, a2->Group, a2->GroupSetMember);
   }
   else
   {
-    *(_BYTE *)(a1 + 1) = 1;
-    v2 = *(_DWORD *)(a2 + 36);
-    *(_DWORD *)(a1 + 4) = v2;
+    a1->TargetType = 1;
+    Number = a2->Number;
+    a1->SingleTargetIndex = Number;
   }
-  return v2;
+  return Number;
 }

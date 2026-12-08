@@ -20,61 +20,61 @@
  *     MiWritePteShadow
  */
 
-__int64 __fastcall MiAllocateTopLevelPage(__int64 a1, unsigned __int64 a2)
+__int64 __fastcall MiAllocateTopLevelPage(__int64 a1, unsigned __int64 a2, __int64 a3)
 {
-  __int64 v4; // rcx
+  __int64 v5; // rcx
   _QWORD *ProcessPartition; // rbx
-  int v6; // r9d
+  int v7; // r9d
   unsigned int NextPageColor; // edi
   unsigned int i; // edx
   __int64 Page; // rax
-  __int64 v10; // r14
-  _QWORD *v11; // rdi
-  unsigned __int64 v12; // rbx
-  _DWORD *v13; // rcx
-  __int64 v14; // rcx
+  __int64 v11; // r14
+  _QWORD *v12; // rdi
+  unsigned __int64 v13; // rbx
+  _DWORD *v14; // rcx
+  __int64 v15; // rcx
   unsigned __int64 ValidPte; // rdi
-  int v16; // ebp
-  unsigned __int64 *v17; // rdi
-  int v18; // esi
-  bool v20; // zf
+  int v17; // ebp
+  unsigned __int64 *v18; // rdi
+  int v19; // esi
   bool v21; // zf
-  _OWORD v22[2]; // [rsp+20h] [rbp-28h] BYREF
+  bool v22; // zf
+  LIST_ENTRY v23[2]; // [rsp+20h] [rbp-28h] BYREF
 
-  v22[0] = 0LL;
+  v23[0] = 0LL;
   ProcessPartition = (_QWORD *)MiGetProcessPartition(a1);
-  MiInitializePageColorBase(v4 + 1664, v6, (__int64)v22);
-  NextPageColor = MiGetNextPageColor((__int64)v22);
+  MiInitializePageColorBase(v5 + 1664, v7, v23);
+  NextPageColor = MiGetNextPageColor((__int64)v23);
   for ( i = NextPageColor; ; i = NextPageColor )
   {
     Page = MiGetPage((__int64)ProcessPartition, i, 770);
-    v10 = Page;
+    v11 = Page;
     if ( Page != -1 )
     {
       break;
     }
     MiWaitForFreePage(ProcessPartition);
   }
-  v11 = (_QWORD *)(48 * Page - 0x220000000000LL);
-  MiSetPfnLink(v11, 0LL);
-  v12 = MiMakeValidPte(0LL, v10, -1879048186) & 0xFFFFFFFFFFFFFEFFuLL;
-  MiSetPfnPteFrame((__int64)v11, v10);
-  *v11 = 0LL;
-  MiSetPfnOldestWsleLeafCount(v13, 0);
-  MiSetPageTablePfnBuddy(v14, a1, 0);
-  MiInitializePfnForOtherProcess(v10, 0xFFFFF6FB7DBEDF68uLL, v10, 512);
-  ValidPte = MiMakeValidPte(0LL, v10, -1610612732);
-  v16 = 0;
+  v12 = (_QWORD *)(48 * Page - 0x220000000000LL);
+  MiSetPfnLink(v12, 0LL);
+  v13 = MiMakeValidPte(0LL, v11, -1879048186) & 0xFFFFFFFFFFFFFEFFuLL;
+  MiSetPfnPteFrame((__int64)v12, v11);
+  *v12 = 0LL;
+  MiSetPfnOldestWsleLeafCount(v14, 0);
+  MiSetPageTablePfnBuddy(v15, a1, 0);
+  MiInitializePfnForOtherProcess(v11, 0xFFFFF6FB7DBEDF68uLL, v11, 512);
+  ValidPte = MiMakeValidPte(0LL, v11, -1610612732);
+  v17 = 0;
   if ( MiPteInShadowRange(a2) )
   {
     if ( MiPteHasShadow() )
     {
-      v16 = 1;
+      v17 = 1;
       if ( HIBYTE(word_140C66DBC) )
       {
         goto LABEL_4;
       }
-      v20 = (ValidPte & 1) == 0;
+      v21 = (ValidPte & 1) == 0;
     }
     else
     {
@@ -82,31 +82,31 @@ __int64 __fastcall MiAllocateTopLevelPage(__int64 a1, unsigned __int64 a2)
       {
         goto LABEL_4;
       }
-      v20 = (ValidPte & 1) == 0;
+      v21 = (ValidPte & 1) == 0;
     }
-    if ( !v20 )
+    if ( !v21 )
     {
       ValidPte |= 0x8000000000000000uLL;
     }
   }
 LABEL_4:
   *(_QWORD *)a2 = ValidPte;
-  if ( v16 )
+  if ( v17 )
   {
     MiWritePteShadow(a2);
   }
-  v17 = (unsigned __int64 *)(((__int64)(a2 << 25) >> 16) + 3944);
-  v18 = 0;
-  if ( MiPteInShadowRange((unsigned __int64)v17) )
+  v18 = (unsigned __int64 *)(((__int64)(a2 << 25) >> 16) + 3944);
+  v19 = 0;
+  if ( MiPteInShadowRange((unsigned __int64)v18) )
   {
     if ( MiPteHasShadow() )
     {
-      v18 = 1;
+      v19 = 1;
       if ( HIBYTE(word_140C66DBC) )
       {
         goto LABEL_7;
       }
-      v21 = (v12 & 1) == 0;
+      v22 = (v13 & 1) == 0;
     }
     else
     {
@@ -114,18 +114,18 @@ LABEL_4:
       {
         goto LABEL_7;
       }
-      v21 = (v12 & 1) == 0;
+      v22 = (v13 & 1) == 0;
     }
-    if ( !v21 )
+    if ( !v22 )
     {
-      v12 |= 0x8000000000000000uLL;
+      v13 |= 0x8000000000000000uLL;
     }
   }
 LABEL_7:
-  *v17 = v12;
-  if ( v18 )
+  *v18 = v13;
+  if ( v19 )
   {
-    MiWritePteShadow((__int64)v17);
+    MiWritePteShadow((__int64)v18);
   }
-  return v10;
+  return v11;
 }

@@ -32,7 +32,7 @@ __int64 __fastcall FillUrlTemplate(_WORD *a1, __int64 a2, __int64 a3, __int64 a4
   WCHAR *v20; // [rsp+28h] [rbp-38h] BYREF
   unsigned int v21; // [rsp+30h] [rbp-30h] BYREF
   _WORD *v22; // [rsp+38h] [rbp-28h] BYREF
-  void *v23[3]; // [rsp+40h] [rbp-20h] BYREF
+  PROPVARIANT v23; // [rsp+40h] [rbp-20h] BYREF
   _QWORD *v24; // [rsp+58h] [rbp-8h]
 
   v7 = a5;
@@ -40,7 +40,7 @@ __int64 __fastcall FillUrlTemplate(_WORD *a1, __int64 a2, __int64 a3, __int64 a4
   v8 = 0;
   *a5 = 0LL;
   v9 = 0;
-  memset(v23, 0, sizeof(v23));
+  memset(&v23, 0, sizeof(v23));
   if ( !*a1 )
   {
     goto LABEL_39;
@@ -61,7 +61,11 @@ __int64 __fastcall FillUrlTemplate(_WORD *a1, __int64 a2, __int64 a3, __int64 a4
         if ( a2 )
         {
           v21 = 0;
-          v9 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 40LL))(a2, &v21);
+          v9 = (*(__int64 (__fastcall **)(__int64, unsigned int *, __int64, __int64))(*(_QWORD *)a2 + 40LL))(
+                 a2,
+                 &v21,
+                 a3,
+                 a4);
           if ( v9 >= 0 )
           {
             v13 = 0;
@@ -100,7 +104,7 @@ __int64 __fastcall FillUrlTemplate(_WORD *a1, __int64 a2, __int64 a3, __int64 a4
                     {
                       v13 = 1;
                       v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-                             v23,
+                             &v23,
                              v22);
                     }
                     CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&v22);
@@ -124,7 +128,7 @@ LABEL_28:
         v9 = UrlEncode(&pszStart, &v20);
         if ( v9 >= 0 )
         {
-          v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(v23, v20);
+          v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v23, v20);
         }
         CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&v20);
 LABEL_31:
@@ -141,7 +145,10 @@ LABEL_31:
     }
     else
     {
-      v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(v23, a1++, 1uLL);
+      v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
+             &v23,
+             a1++,
+             1uLL);
     }
     if ( !*a1 )
     {
@@ -154,9 +161,9 @@ LABEL_31:
     v7 = v24;
 LABEL_39:
     v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::DetachInitializeIfEmpty(
-           (__int64 *)v23,
+           (__int64 *)&v23,
            v7);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v23);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v23);
   return (unsigned int)v9;
 }

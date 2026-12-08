@@ -8,55 +8,55 @@
  *     KiIsAddressRangeValid
  */
 
-bool __fastcall KiValidateTriageDumpDataArray(__int64 a1, __int64 a2, unsigned int a3)
+bool __fastcall KiValidateTriageDumpDataArray(PKTRIAGE_DUMP_DATA_ARRAY a1, __int64 a2, unsigned int a3)
 {
-  unsigned int v5; // edi
-  unsigned int v6; // eax
+  ULONG v5; // edi
+  ULONG NumBlocksTotal; // eax
   unsigned __int64 v7; // rdx
-  unsigned int v8; // r9d
-  unsigned int v9; // edx
-  __int64 *v10; // rcx
-  __int64 v11; // rax
+  ULONG NumBlocksUsed; // r9d
+  ULONG v9; // edx
+  SIZE_T *p_Size; // rcx
+  SIZE_T v11; // rax
 
   v5 = 0;
-  if ( !KiIsAddressRangeValid(a1, 48LL) )
+  if ( !KiIsAddressRangeValid((__int64)a1, 48LL) )
   {
     return 0;
   }
-  v6 = *(_DWORD *)(a1 + 20);
-  if ( *(_DWORD *)(a1 + 16) > v6 )
+  NumBlocksTotal = a1->NumBlocksTotal;
+  if ( a1->NumBlocksUsed > NumBlocksTotal )
   {
     return 0;
   }
-  v7 = 16LL * v6;
+  v7 = 16LL * NumBlocksTotal;
   if ( v7 > 0xFFFFFFFF
     || (int)v7 + 48 < (unsigned int)v7
-    || !KiIsAddressRangeValid(a1 + 48, v7)
-    || !KiIsAddressRangeValid(*(_QWORD *)a1, 16LL)
-    || !KiIsAddressRangeValid(*(_QWORD *)(a1 + 8), 16LL)
-    || *(_QWORD *)(*(_QWORD *)a1 + 8LL) != a1
-    || **(_QWORD **)(a1 + 8) != a1
-    || a3 && *(_DWORD *)(a1 + 28) > a3 )
+    || !KiIsAddressRangeValid((__int64)a1->Blocks, v7)
+    || !KiIsAddressRangeValid((__int64)a1->List.Flink, 16LL)
+    || !KiIsAddressRangeValid((__int64)a1->List.Blink, 16LL)
+    || (PKTRIAGE_DUMP_DATA_ARRAY)a1->List.Flink->Blink != a1
+    || a1->List.Blink->Flink != (struct _LIST_ENTRY *)a1
+    || a3 && a1->MaxDataSize > a3 )
   {
     return 0;
   }
-  v8 = *(_DWORD *)(a1 + 16);
+  NumBlocksUsed = a1->NumBlocksUsed;
   v9 = 0;
-  if ( v8 )
+  if ( NumBlocksUsed )
   {
-    v10 = (__int64 *)(a1 + 56);
+    p_Size = &a1->Blocks[0].Size;
     do
     {
-      v11 = *v10;
-      if ( (unsigned __int64)*v10 > 0xFFFFFFFF || (unsigned int)v11 + v5 < v5 )
+      v11 = *p_Size;
+      if ( *p_Size > 0xFFFFFFFF || (unsigned int)v11 + v5 < v5 )
       {
         return 0;
       }
       ++v9;
-      v10 += 2;
+      p_Size += 2;
       v5 += v11;
     }
-    while ( v9 < v8 );
+    while ( v9 < NumBlocksUsed );
   }
-  return *(_DWORD *)(a1 + 24) == v5 && v5 <= *(_DWORD *)(a1 + 28);
+  return a1->DataSize == v5 && v5 <= a1->MaxDataSize;
 }

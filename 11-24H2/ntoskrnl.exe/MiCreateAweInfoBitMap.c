@@ -29,7 +29,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   }
   else
   {
-    v3 = *(_QWORD *)(MiGetAweInfoPartition(a1) + 18504);
+    v3 = *(_QWORD *)(MiGetAweInfoPartition((_KPROCESS *)a1) + 18504);
   }
   if ( Process[1].ReadyTime )
   {
@@ -39,7 +39,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
       v3 = 0xFFFFFFFFLL;
     }
   }
-  v5 = MiPageChainCount(a1);
+  v5 = MiPageChainCount((_KPROCESS *)a1);
   if ( v5 == 1 )
   {
     v6 = v3 + 1;

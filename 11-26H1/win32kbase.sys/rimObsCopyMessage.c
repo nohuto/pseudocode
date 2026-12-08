@@ -37,7 +37,7 @@ __int64 __fastcall rimObsCopyMessage(_DWORD *Source, int a2, volatile void **a3,
     RtlCopyToUser(a3, Source, 0x30uLL);
     if ( !v9 && *((_QWORD *)Source + 5) )
     {
-      RtlWriteULong64ToUser(a3 + 5, (__int64)(a3 + 6));
+      RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)(a3 + 5), (__int64)(a3 + 6));
       RtlCopyToUser(a3[5], *((volatile void **)Source + 5), *((_QWORD *)Source + 3));
     }
   }

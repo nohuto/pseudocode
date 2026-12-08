@@ -116,7 +116,7 @@ __int64 __fastcall PiDevCfgCopyDeviceKey(
   ULONG Disposition; // [rsp+DCh] [rbp-24h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+E0h] [rbp-20h] BYREF
   PVOID v79; // [rsp+110h] [rbp+10h] BYREF
-  const WCHAR *v80; // [rsp+118h] [rbp+18h]
+  __int64 v80; // [rsp+118h] [rbp+18h]
   __int64 v81; // [rsp+120h] [rbp+20h]
   HANDLE *v82; // [rsp+128h] [rbp+28h]
   UNICODE_STRING v83; // [rsp+130h] [rbp+30h] BYREF
@@ -144,7 +144,7 @@ __int64 __fastcall PiDevCfgCopyDeviceKey(
   v61 = 0;
   v70 = 0;
   v75 = a4;
-  v80 = (const WCHAR *)a3;
+  v80 = a3;
   memset(&ObjectAttributes, 0, 44);
   v74 = 1;
   DestinationString = 0LL;
@@ -380,7 +380,7 @@ LABEL_143:
               v37 = v66;
               goto LABEL_65;
             }
-            v35 = v80;
+            v35 = (const WCHAR *)v80;
             v36 = v31 & 0x200000;
             if ( !v80 )
             {
@@ -394,7 +394,7 @@ LABEL_65:
                 {
                   ExFreePoolWithTag(v30, 0);
                 }
-                v8 = (__int64)v80;
+                v8 = v80;
                 if ( !v80 && v34 != 0x8000 && (v31 & 0x100000) != 0 )
                 {
                   if ( *(_QWORD *)&PiPnpRtlCtx && (v52 = *(_QWORD *)(*(_QWORD *)&PiPnpRtlCtx + 224LL)) != 0 )
@@ -465,7 +465,7 @@ LABEL_128:
                   RegistryKeyInformation = v47;
                   v49 = v61;
                   v50 = v70;
-                  v35 = v80;
+                  v35 = (const WCHAR *)v80;
 LABEL_130:
                   if ( RegistryKeyInformation >= 0 && (v48 || !v49) )
                   {

@@ -6,17 +6,17 @@
  *     <none>
  */
 
-__int64 __fastcall FindPESection(__int64 a1, unsigned __int64 a2)
+__int64 __fastcall FindPESection(IMAGE_DOS_HEADER *a1, unsigned __int64 a2)
 {
   unsigned int v2; // r9d
-  __int64 v3; // r8
+  char *v3; // r8
   __int64 result; // rax
   unsigned __int64 v6; // rdx
 
   v2 = 0;
-  v3 = a1 + *(int *)(a1 + 60);
-  result = v3 + *(unsigned __int16 *)(v3 + 20) + 24LL;
-  if ( !*(_WORD *)(v3 + 6) )
+  v3 = (char *)a1 + a1->e_lfanew;
+  result = (__int64)&v3[*((unsigned __int16 *)v3 + 10) + 24];
+  if ( !*((_WORD *)v3 + 3) )
   {
     return 0LL;
   }
@@ -29,7 +29,7 @@ __int64 __fastcall FindPESection(__int64 a1, unsigned __int64 a2)
     }
     ++v2;
     result += 40LL;
-    if ( v2 >= *(unsigned __int16 *)(v3 + 6) )
+    if ( v2 >= *((unsigned __int16 *)v3 + 3) )
     {
       return 0LL;
     }

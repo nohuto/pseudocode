@@ -359,7 +359,7 @@ LABEL_26:
                   v25 = 256 - CachedCommit + v17;
                   if ( v25 > v24 && v25 + v45 > v24 && v25 + v45 <= v22 )
                   {
-                    MiReplenishLocalCommit(a1, (__int64)CurrentPrcb, v24, 256 - CachedCommit);
+                    MiReplenishLocalCommit(a1, CurrentPrcb, v24, 256 - CachedCommit);
                   }
                 }
               }

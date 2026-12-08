@@ -21,19 +21,18 @@
 char __fastcall CDrawListBitmap::IsOpaque(CDrawListBitmap *this)
 {
   CCachedVisualImage *v1; // rbx
-  bool (__fastcall *v2)(CCompositionSurfaceBitmap *__hidden); // rdx
-  __int64 (__fastcall *v3)(__int64, __int64 *); // rax
+  bool (__fastcall *v2)(CCompositionSurfaceBitmap *); // rdx
+  __int64 (__fastcall *v3)(__int64, __int64); // rax
   struct IBitmapRealization *RenderingRealization; // rax
   _DWORD *(__fastcall *v5)(__int64, _DWORD *); // r8
-  int v6; // eax
+  LONG top; // eax
   __int64 *v7; // rax
-  __int64 v9; // rcx
-  __int64 *v10; // rdx
+  CCachedVisualImage *v9; // rcx
+  tagRECT *v10; // rdx
   bool v11; // cf
-  __int64 v12; // [rsp+20h] [rbp-38h] BYREF
-  int v13; // [rsp+28h] [rbp-30h]
-  __int64 v14; // [rsp+30h] [rbp-28h] BYREF
-  int v15; // [rsp+38h] [rbp-20h]
+  tagRECT v12; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+30h] [rbp-28h] BYREF
+  LONG right; // [rsp+38h] [rbp-20h]
 
   if ( *((_BYTE *)this + 16) )
   {
@@ -42,16 +41,16 @@ char __fastcall CDrawListBitmap::IsOpaque(CDrawListBitmap *this)
   v1 = *(CCachedVisualImage **)this;
   if ( !*(_QWORD *)this )
   {
-    v9 = *((_QWORD *)this + 1);
+    v9 = (CCachedVisualImage *)*((_QWORD *)this + 1);
     v10 = &v12;
-    v3 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v9 + 24LL);
-    goto LABEL_14;
+    v3 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v9 + 24LL);
+    goto LABEL_13;
   }
-  v2 = *(bool (__fastcall **)(CCompositionSurfaceBitmap *__hidden))(*(_QWORD *)v1 + 32LL);
+  v2 = *(bool (__fastcall **)(CCompositionSurfaceBitmap *))(*(_QWORD *)v1 + 32LL);
   if ( v2 == CCompositionSurfaceBitmap::IsOpaque )
   {
-    v3 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v1 + 24LL);
-    if ( (char *)v3 == (char *)&CCompositionSurfaceBitmap::GetPixelFormatInfo )
+    v3 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v1 + 24LL);
+    if ( v3 == CCompositionSurfaceBitmap::GetPixelFormatInfo )
     {
       RenderingRealization = CCompositionSurfaceBitmap::TryGetRenderingRealization((CCachedVisualImage *)((char *)v1 - 72));
       if ( RenderingRealization )
@@ -61,7 +60,7 @@ char __fastcall CDrawListBitmap::IsOpaque(CDrawListBitmap *this)
         {
           CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)RenderingRealization, &v12);
         }
-        else if ( v5 == CDxHandleBitmapRealization::GetPixelFormatInfo )
+        else if ( (char *)v5 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
         {
           CDxHandleBitmapRealization::GetPixelFormatInfo((__int64)RenderingRealization, &v12);
         }
@@ -71,34 +70,34 @@ char __fastcall CDrawListBitmap::IsOpaque(CDrawListBitmap *this)
         }
         else
         {
-          (*(void (__fastcall **)(struct IBitmapRealization *, __int64 *))(*(_QWORD *)RenderingRealization + 24LL))(
+          (*(void (__fastcall **)(struct IBitmapRealization *, tagRECT *))(*(_QWORD *)RenderingRealization + 24LL))(
             RenderingRealization,
             &v12);
         }
-        v6 = HIDWORD(v12);
+        top = v12.top;
         if ( *((_BYTE *)v1 + 40) )
         {
-          v6 = 3;
+          top = 3;
         }
-        HIDWORD(v12) = v6;
-        v15 = v13;
-        v7 = &v14;
-        v14 = v12;
+        v12.top = top;
+        right = v12.right;
+        v7 = &v13;
+        v13 = *(_QWORD *)&v12.left;
       }
       else
       {
         v11 = *((_BYTE *)v1 + 40) != 0;
-        LODWORD(v14) = 0;
-        v15 = 0;
-        v7 = &v14;
-        HIDWORD(v14) = v11 ? 3 : 0;
+        LODWORD(v13) = 0;
+        right = 0;
+        v7 = &v13;
+        HIDWORD(v13) = v11 ? 3 : 0;
       }
       return *((_DWORD *)v7 + 1) == 3;
     }
-    v10 = &v14;
-    v9 = *(_QWORD *)this;
-LABEL_14:
-    v7 = (__int64 *)v3(v9, v10);
+    v10 = (tagRECT *)&v13;
+    v9 = *(CCachedVisualImage **)this;
+LABEL_13:
+    v7 = (__int64 *)v3((__int64)v9, (__int64)v10);
     return *((_DWORD *)v7 + 1) == 3;
   }
   if ( v2 == CCachedVisualImage::IsOpaque )

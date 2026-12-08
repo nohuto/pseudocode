@@ -14,14 +14,14 @@
 
 void __fastcall EtwpCompressionProc(unsigned int *a1)
 {
-  int *v1; // rsi
+  unsigned int *v1; // rsi
   signed __int32 i; // eax
   bool v4; // zf
-  int v5; // eax
+  unsigned int v5; // eax
   __int64 *v6; // rax
   __int64 *v7; // rbp
 
-  v1 = (int *)(a1 + 358);
+  v1 = a1 + 358;
   for ( i = _InterlockedExchangeAdd((volatile signed __int32 *)a1 + 350, 0xFFFFFFFF);
         ;
         i = _InterlockedExchangeAdd((volatile signed __int32 *)a1 + 350, 0xFFFFFFFF) )

@@ -9,7 +9,7 @@
  *     GetStyleWindow
  */
 
-__int64 __fastcall UserGetRedirectedWindowOrigin(__int64 a1, __int64 a2)
+__int64 __fastcall UserGetRedirectedWindowOrigin(__int64 a1, struct _POINTL *a2)
 {
   unsigned int v4; // edi
   __int64 v5; // rax
@@ -37,14 +37,14 @@ __int64 __fastcall UserGetRedirectedWindowOrigin(__int64 a1, __int64 a2)
     }
     if ( v6 == v7 )
     {
-      *(_QWORD *)a2 = 0LL;
+      *a2 = 0LL;
       goto LABEL_9;
     }
     StyleWindow = GetStyleWindow(v6, 2848);
     if ( StyleWindow )
     {
-      *(_DWORD *)a2 = *(_DWORD *)(*(_QWORD *)(StyleWindow + 40) + 88LL);
-      *(_DWORD *)(a2 + 4) = *(_DWORD *)(*(_QWORD *)(StyleWindow + 40) + 92LL);
+      a2->x = *(_DWORD *)(*(_QWORD *)(StyleWindow + 40) + 88LL);
+      a2->y = *(_DWORD *)(*(_QWORD *)(StyleWindow + 40) + 92LL);
 LABEL_9:
       v4 = 1;
     }

@@ -31,7 +31,7 @@ void __fastcall RtlpDeCommitFreeBlock(__int64 a1, unsigned __int64 a2, unsigned 
   _PEB_LDR_DATA *v4; // r11
   bool v5; // zf
   unsigned __int64 v7; // rdi
-  __int64 v8; // rsi
+  unsigned __int64 v8; // rsi
   __int64 v9; // rbx
   char v10; // r13
   unsigned __int64 v11; // rdx

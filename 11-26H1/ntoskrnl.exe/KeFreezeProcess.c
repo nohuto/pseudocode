@@ -18,7 +18,7 @@ __int64 __fastcall KeFreezeProcess(__int64 a1, char a2)
   LONG *v6; // r12
   int v7; // ecx
   unsigned int v8; // ebp
-  _QWORD *v9; // rdi
+  __int64 v9; // rdi
   _QWORD *i; // rbx
 
   CurrentIrql = KeGetCurrentIrql();
@@ -48,13 +48,13 @@ __int64 __fastcall KeFreezeProcess(__int64 a1, char a2)
       goto LABEL_10;
     }
   }
-  v9 = (_QWORD *)(a1 + 48);
-  for ( i = *(_QWORD **)(a1 + 48); i != v9; i = (_QWORD *)*i )
+  v9 = a1 + 48;
+  for ( i = *(_QWORD **)(a1 + 48); i != (_QWORD *)v9; i = (_QWORD *)*i )
   {
-    KiFreezeSingleThread((__int64)CurrentPrcb, (__int64)(i - 95), a2);
+    KiFreezeSingleThread((__int64)CurrentPrcb, (struct _KTHREAD *)(i - 95), a2);
   }
 LABEL_10:
   ExReleaseSpinLockExclusiveFromDpcLevel(v6);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
   return v8;
 }

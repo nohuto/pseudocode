@@ -56,7 +56,7 @@ _BYTE *wil_details_PopulateInitialConfiguredFeatureStates()
         return result;
       }
     }
-    wil_details_BuildFeatureStateCacheFromQueryResults(v5, (__int64)&FeatureConfiguration, &v7);
+    wil_details_BuildFeatureStateCacheFromQueryResults(v5, &FeatureConfiguration, &v7);
     **(_QWORD **)v2 = v7;
   }
   return result;

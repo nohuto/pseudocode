@@ -16,7 +16,7 @@
 _QWORD *__fastcall IppLbIndicatePackets(__int64 a1, __int64 ***a2, __int64 a3)
 {
   unsigned int v5; // r14d
-  _QWORD *v6; // rdx
+  __int64 *v6; // rdx
   __int64 v7; // rcx
   unsigned __int64 v8; // rax
   __int64 v9; // rbx
@@ -35,14 +35,14 @@ _QWORD *__fastcall IppLbIndicatePackets(__int64 a1, __int64 ***a2, __int64 a3)
   ULONG v22; // edx
   _NET_BUFFER *v23; // rcx
   ULONG v24; // eax
-  _QWORD *v25; // [rsp+20h] [rbp-50h] BYREF
+  __int64 *v25; // [rsp+20h] [rbp-50h] BYREF
   __int64 **v26; // [rsp+28h] [rbp-48h]
   _QWORD *v27; // [rsp+30h] [rbp-40h] BYREF
   __int64 **v28; // [rsp+38h] [rbp-38h]
   PVOID Entry; // [rsp+40h] [rbp-30h] BYREF
   PVOID *p_Entry; // [rsp+48h] [rbp-28h]
   __int128 v31; // [rsp+50h] [rbp-20h] BYREF
-  _QWORD *v32; // [rsp+60h] [rbp-10h]
+  __int64 *v32; // [rsp+60h] [rbp-10h]
   __int64 v33; // [rsp+90h] [rbp+20h] BYREF
 
   p_Entry = &Entry;
@@ -56,7 +56,7 @@ _QWORD *__fastcall IppLbIndicatePackets(__int64 a1, __int64 ***a2, __int64 a3)
   {
     for ( i = *a2; i; i = (__int64 **)*i )
     {
-      NetioEtwTraceNblOobInfo(i[1], 1LL, a3);
+      NetioEtwTraceNblOobInfo((_NET_BUFFER_LIST *)i[1], 1LL, a3);
     }
   }
   if ( !*(_DWORD *)(a1 + 19656) || (IppLbIndicatePacketsToIpsServiceChain((__int64)a2, (__int64)&Entry), *a2) )
@@ -81,7 +81,7 @@ _QWORD *__fastcall IppLbIndicatePackets(__int64 a1, __int64 ***a2, __int64 a3)
             v9 = (__int64)v25;
             if ( v25 )
             {
-              v25 = (_QWORD *)*v25;
+              v25 = (__int64 *)*v25;
               *(_QWORD *)v9 = 0LL;
               if ( v26 == (__int64 **)v9 )
               {

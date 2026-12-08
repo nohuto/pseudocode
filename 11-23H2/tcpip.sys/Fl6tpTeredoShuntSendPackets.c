@@ -41,7 +41,7 @@ __int64 __fastcall Fl6tpTeredoShuntSendPackets(__int64 a1, char a2, __int64 *a3)
   int v29; // edx
   __int64 v30; // rdx
   __int64 v31; // rcx
-  __int64 *v32; // rax
+  _QWORD *v32; // rax
   __int64 **v33; // rax
   __int64 *v34; // rax
   unsigned __int8 v37; // [rsp+44h] [rbp-85h]
@@ -103,7 +103,7 @@ LABEL_34:
       v32 = v48;
 LABEL_35:
       v26 = a2;
-      *v32 = (__int64)a3;
+      *v32 = a3;
       v33 = &v48;
       if ( v8 )
       {

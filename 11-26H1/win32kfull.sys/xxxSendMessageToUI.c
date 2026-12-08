@@ -21,15 +21,15 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
         unsigned __int64 a4)
 {
   int v6; // edi
-  struct tagIMEUI *volatile v7; // rcx
+  ULONG64 v7; // rcx
   __int64 v8; // rdx
   _SLIST_HEADER **v9; // r14
   __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3a[2]; // [rsp+40h] [rbp-58h] BYREF
   ULONG_PTR BugCheckParameter2[9]; // [rsp+50h] [rbp-48h] BYREF
-  unsigned __int64 v16; // [rsp+C0h] [rbp+28h]
+  __int64 v15; // [rsp+C0h] [rbp+28h]
 
-  v16 = 0LL;
+  v15 = 0LL;
   tagTLBLOCK::_unnamed_type_list_::_unnamed_type_list_((tagTLBLOCK::_unnamed_type_list_ *)BugCheckParameter2);
   v6 = 0;
   if ( (struct tagTHREADINFO *)BugCheckParameter3 != PtiCurrent() )
@@ -38,12 +38,12 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
     Win32RawLockedW32Thread::ManualLock(BugCheckParameter2, BugCheckParameter3);
     KeAttachProcess(**(PRKPROCESS **)(BugCheckParameter3 + 456));
   }
-  v7 = (struct tagIMEUI *volatile)MmUserProbeAddress;
+  v7 = MmUserProbeAddress;
   if ( (unsigned __int64)a2 < MmUserProbeAddress )
   {
-    v7 = a2;
+    v7 = (ULONG64)a2;
   }
-  v9 = (_SLIST_HEADER **)HMValidateHandleNoSecure(*((_QWORD *)v7 + 4), 1);
+  v9 = (_SLIST_HEADER **)HMValidateHandleNoSecure(*(_QWORD *)(v7 + 32), 1);
   if ( v9 )
   {
     RtlReadULongFromUser((unsigned int *)a2 + 10);
@@ -53,7 +53,7 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
       KeDetachProcess();
     }
     Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3a, (__int64)v9);
-    v16 = xxxSendMessage(v9, 642LL, a4, 0LL);
+    v15 = xxxSendMessage(v9, 642LL, a4, 0LL);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3a, v10);
     if ( v6 )
     {
@@ -71,5 +71,5 @@ unsigned __int64 __fastcall xxxSendMessageToUI(
   }
 LABEL_14:
   Win32RawLockedW32Thread::~Win32RawLockedW32Thread((void (**)(void))BugCheckParameter2, v8);
-  return v16;
+  return v15;
 }

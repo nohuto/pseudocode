@@ -27,7 +27,7 @@ __int64 __fastcall IopIncrementDeviceObjectRefCount(ULONG_PTR BugCheckParameter2
   void *ArbitraryUserPointer; // rax
   __int64 v9; // rcx
   volatile __int64 *v10; // rdx
-  _QWORD *v11; // rax
+  struct _KLOCK_ENTRY *v11; // rax
   volatile signed __int64 **v12; // r14
   __int64 v13; // rcx
   volatile __int64 *v14; // rcx
@@ -55,9 +55,9 @@ __int64 __fastcall IopIncrementDeviceObjectRefCount(ULONG_PTR BugCheckParameter2
   ArbitraryUserPointer = KeGetPcr()->NtTib.ArbitraryUserPointer;
   v9 = (__int64)ArbitraryUserPointer + 160;
   v10 = (volatile __int64 *)*((_QWORD *)ArbitraryUserPointer + 21);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v11 = (_QWORD *)_InterlockedExchange64(v10, v9);
+    v11 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v10, v9);
     if ( v11 )
     {
       KxWaitForLockOwnerShip(v9, v11);
@@ -69,7 +69,7 @@ __int64 __fastcall IopIncrementDeviceObjectRefCount(ULONG_PTR BugCheckParameter2
   }
   v5 = ++*(_DWORD *)(BugCheckParameter2 + 4);
   v12 = (volatile signed __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
   {
     KiReleaseQueuedSpinLockInstrumented(v12, retaddr);
     goto LABEL_18;
@@ -91,7 +91,7 @@ LABEL_16:
   }
   if ( v12 != (volatile signed __int64 **)_InterlockedCompareExchange64(v12[1], 0LL, (signed __int64)v12) )
   {
-    v13 = KxWaitForLockChainValid((__int64 *)v12);
+    v13 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)v12);
     goto LABEL_16;
   }
 LABEL_18:

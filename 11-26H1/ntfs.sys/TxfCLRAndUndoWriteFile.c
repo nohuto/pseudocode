@@ -86,8 +86,8 @@ void TxfCLRAndUndoWriteFile(__int64 a1, __int64 a2, __int64 a3, const CLFS_LSN *
   __int64 v72; // [rsp+F8h] [rbp-50h]
   unsigned int v73; // [rsp+100h] [rbp-48h]
   __int64 v78; // [rsp+170h] [rbp+28h] BYREF
-  va_list va; // [rsp+170h] [rbp+28h]
   va_list va1; // [rsp+178h] [rbp+30h] BYREF
+  va_list va; // [rsp+170h] [rbp+28h]
 
   va_start(va1, a4);
   va_start(va, a4);

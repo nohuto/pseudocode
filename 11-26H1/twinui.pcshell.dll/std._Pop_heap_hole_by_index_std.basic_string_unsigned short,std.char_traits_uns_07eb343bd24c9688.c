@@ -12,46 +12,47 @@ _OWORD *__fastcall std::_Pop_heap_hole_by_index<std::wstring *,std::wstring,std:
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        const wchar_t *a4)
+        const wchar_t *a4,
+        __int64 a5)
 {
-  __int64 v5; // r14
-  __int64 v7; // r15
+  __int64 v6; // r14
+  __int64 v8; // r15
   __int64 i; // rdi
-  __int64 v11; // rbx
-  __int64 v12; // rdi
-  __int64 v14; // [rsp+20h] [rbp-58h]
+  __int64 v12; // rbx
+  __int64 v13; // rdi
+  __int64 v15; // [rsp+20h] [rbp-58h]
 
-  v14 = a3 - 1;
-  v5 = (a3 - 1) >> 1;
-  v7 = a2;
-  for ( i = a2; i < v5; v7 = i )
+  v15 = a3 - 1;
+  v6 = (a3 - 1) >> 1;
+  v8 = a2;
+  for ( i = a2; i < v6; v8 = i )
   {
     i = 2 * i
       + ((unsigned __int8)std::operator<<unsigned short>(
                             (const wchar_t *)(a1 + 32 * (2 * i + 2)),
                             (const wchar_t *)(a1 + 32 * (2 * i + 2) - 32)) ^ 1LL)
       + 1;
-    std::wstring::operator=((_OWORD *)(a1 + 32 * v7), a1 + 32 * i);
+    std::wstring::operator=((_OWORD *)(a1 + 32 * v8), a1 + 32 * i);
   }
-  v11 = i;
-  if ( i == v5 && (a3 & 1) == 0 )
+  v12 = i;
+  if ( i == v6 && (a3 & 1) == 0 )
   {
     std::wstring::operator=((_OWORD *)(a1 + 32 * i), 32 * a3 + a1 - 32);
-    v11 = v14;
+    v12 = v15;
   }
-  if ( a2 < v11 )
+  if ( a2 < v12 )
   {
     do
     {
-      v12 = (v11 - 1) >> 1;
-      if ( !(unsigned __int8)std::operator<<unsigned short>((const wchar_t *)(a1 + 32 * v12), a4) )
+      v13 = (v12 - 1) >> 1;
+      if ( !(unsigned __int8)std::operator<<unsigned short>((const wchar_t *)(a1 + 32 * v13), a4) )
       {
         break;
       }
-      std::wstring::operator=((_OWORD *)(a1 + 32 * v11), a1 + 32 * ((v11 - 1) >> 1));
-      v11 = (v11 - 1) >> 1;
+      std::wstring::operator=((_OWORD *)(a1 + 32 * v12), a1 + 32 * ((v12 - 1) >> 1));
+      v12 = (v12 - 1) >> 1;
     }
-    while ( a2 < v12 );
+    while ( a2 < v13 );
   }
-  return std::wstring::operator=((_OWORD *)(a1 + 32 * v11), (__int64)a4);
+  return std::wstring::operator=((_OWORD *)(a1 + 32 * v12), (__int64)a4);
 }

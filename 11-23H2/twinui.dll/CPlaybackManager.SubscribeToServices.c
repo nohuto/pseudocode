@@ -26,7 +26,7 @@ __int64 __fastcall CPlaybackManager::SubscribeToServices(CPlaybackManager *this,
   CPlaybackManager *v7; // rcx
   bool v8; // al
 
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 19, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 19, a2);
   v4 = CPlaybackManager::RegisterApplicationNotification((CPlaybackManager *)((char *)this - 40), a2);
   if ( v4 < 0
     || (v4 = CPlaybackManager::RegisterAppCrusherNotification((CPlaybackManager *)((char *)this - 40), a2), v4 < 0)

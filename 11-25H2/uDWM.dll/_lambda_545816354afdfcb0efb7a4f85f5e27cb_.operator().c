@@ -17,11 +17,11 @@ void __fastcall lambda_545816354afdfcb0efb7a4f85f5e27cb_::operator()(
         struct IUnknown *a2)
 {
   winrt::Udwm::Transitions::implementation::UserResizeVisual *v2; // rdi
-  winrt::Udwm::Transitions::implementation::UserResizeVisual *v3; // rbx
+  IUnknownVtbl *v3; // rbx
   void (__fastcall *v4)(winrt::Udwm::Transitions::implementation::UserResizeVisual *, __int64 *, void **); // rbx
   void **v5; // rax
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  winrt::Udwm::Transitions::implementation::UserResizeVisual *v7; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v7; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = *a1;
   if ( *a1 )
@@ -33,21 +33,21 @@ void __fastcall lambda_545816354afdfcb0efb7a4f85f5e27cb_::operator()(
     v3 = 0LL;
     if ( v6 )
     {
-      v3 = (winrt::Udwm::Transitions::implementation::UserResizeVisual *)winrt::get_self<winrt::Udwm::Transitions::implementation::UserResizeVisual,winrt::Udwm::Transitions::IUserResizeVisual>(&v6);
+      v3 = (IUnknownVtbl *)winrt::get_self<winrt::Udwm::Transitions::implementation::UserResizeVisual,winrt::Udwm::Transitions::IUserResizeVisual>(&v6);
       v6 = 0LL;
     }
-    v7 = v3;
+    v7.lpVtbl = v3;
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v6);
-    v2 = v3;
+    v2 = (winrt::Udwm::Transitions::implementation::UserResizeVisual *)v3;
   }
   else
   {
     v3 = 0LL;
-    v7 = 0LL;
+    v7.lpVtbl = 0LL;
   }
   if ( v2 )
   {
-    winrt::Udwm::Transitions::implementation::UserResizeVisual::Unload(v3);
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v7);
+    winrt::Udwm::Transitions::implementation::UserResizeVisual::Unload((winrt::Udwm::Transitions::implementation::UserResizeVisual *)v3);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v7);
   }
 }

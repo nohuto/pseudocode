@@ -39,12 +39,12 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
   _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *v13; // r12
   _KI_PROCESS_CONCURRENCY_COUNT *p_ExpectedConcurrencyCount; // rcx
   unsigned __int16 *v15; // r11
-  __int128 v16; // xmm1
+  struct _GROUP_AFFINITY v16; // xmm1
   unsigned __int16 v17; // r10
   volatile unsigned __int16 *v18; // rax
   __int64 v19; // rax
   _WORD *v20; // rcx
-  __int64 v21; // rcx
+  unsigned __int64 v21; // rcx
   char v22; // r15
   unsigned __int16 *v23; // rax
   int i; // eax
@@ -60,9 +60,9 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
   __int64 v34; // rcx
   int v36; // [rsp+20h] [rbp-50h] BYREF
   _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *v37; // [rsp+28h] [rbp-48h]
-  __int128 v38; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v39; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v40; // [rsp+50h] [rbp-20h] BYREF
+  struct _GROUP_AFFINITY v38; // [rsp+30h] [rbp-40h] BYREF
+  struct _GROUP_AFFINITY v39; // [rsp+40h] [rbp-30h] BYREF
+  struct _GROUP_AFFINITY v40; // [rsp+50h] [rbp-20h] BYREF
 
   v2 = (unsigned __int16)KiMaximumGroups;
   v4 = *(volatile _KAFFINITY_EX **)(a2 + 40);
@@ -101,7 +101,7 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
   *((_DWORD *)v12 + 31) = 0;
   memset_0(v12 + 128, 0, 8 * v2);
   RtlpCopyAffinityEx((struct _KAFFINITY_EX *)(v12 + 120), *((_WORD *)v12 + 61), *(struct _KAFFINITY_EX **)(a2 + 8));
-  KiInitializeProcessAvailableCpuState((__int64)a1->AvailableCpuState, (__int64)(v12 + 120), (__int64)a1);
+  KiInitializeProcessAvailableCpuState(a1->AvailableCpuState, (__int64)(v12 + 120), (__int64)a1);
   v13 = v37;
   p_ExpectedConcurrencyCount = &v37->ExpectedConcurrencyCount;
   a1->IdealProcessorAssignmentBlock = v37;
@@ -124,7 +124,7 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
     v16 = v40;
   }
   v38 = v16;
-  KeSetGroupMaskProcess((__int64)a1, &v38);
+  KeSetGroupMaskProcess(a1, &v38);
   a1->PrimaryGroup = *(_WORD *)(a2 + 4);
   a1->ProfileListHead.Blink = &a1->ProfileListHead;
   a1->ProfileListHead.Flink = &a1->ProfileListHead;
@@ -140,7 +140,7 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
     v19 = *(unsigned __int16 *)(a2 + 4);
     v20 = *(_WORD **)(a2 + 8);
     v38 = 0LL;
-    WORD4(v38) = v19;
+    v38.Group = v19;
     if ( (unsigned __int16)v19 >= *v20 )
     {
       v21 = 0LL;
@@ -149,8 +149,8 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
     {
       v21 = *(_QWORD *)&v20[4 * v19 + 4];
     }
-    *(_QWORD *)&v38 = v21;
-    v18 = (volatile unsigned __int16 *)KeSelectNodeForAffinity((__int64)&v38);
+    v38.Mask = v21;
+    v18 = (volatile unsigned __int16 *)KeSelectNodeForAffinity(&v38);
     v16 = v40;
     *(_QWORD *)(a2 + 16) = v18;
   }
@@ -166,23 +166,22 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
       v38 = 0LL;
       v25 = KeNodeBlock[i];
       KeAndGroupMasks((__int128 *)(v25 + 16), &v39, &v38);
-      if ( !KeIsEmptyGroupMask((unsigned __int64 *)&v38)
-        && ((*(_BYTE *)(v25 + 10) & 1) == v22 || v25 == *(_QWORD *)(a2 + 16)) )
+      if ( !KeIsEmptyGroupMask(&v38.Mask) && ((*(_BYTE *)(v25 + 10) & 1) == v22 || v25 == *(_QWORD *)(a2 + 16)) )
       {
-        while ( !KeIsEmptyGroupMask((unsigned __int64 *)&v38) )
+        while ( !KeIsEmptyGroupMask(&v38.Mask) )
         {
           FirstSetRightGroupMask = KeFindFirstSetRightGroupMask((__int64 *)&v38);
-          KiSetIdealNodeProcessByGroup((__int64)a1, v25, FirstSetRightGroupMask);
+          KiSetIdealNodeProcessByGroup(a1, v25, FirstSetRightGroupMask);
           KeClearBitGroupMask((__int64)&v38, FirstSetRightGroupMask);
           KeClearBitGroupMask((__int64)&v39, v27);
         }
-        if ( KeIsEmptyGroupMask((unsigned __int64 *)&v39) )
+        if ( KeIsEmptyGroupMask(&v39.Mask) )
         {
           break;
         }
       }
     }
-    if ( KeIsEmptyGroupMask((unsigned __int64 *)&v39) )
+    if ( KeIsEmptyGroupMask(&v39.Mask) )
     {
       break;
     }
@@ -235,7 +234,7 @@ __int64 __fastcall KeInitializeProcess(struct _KPROCESS *a1, __int64 a2)
   a1->CpuPartitionList.Flink = &a1->CpuPartitionList;
   if ( (*(_DWORD *)(a2 + 32) & 4) != 0 )
   {
-    KiAbInitializeAutoBoostProcessState((__int64)a1, (unsigned int *)&v13[1]);
+    KiAbInitializeAutoBoostProcessState(a1, v13 + 1);
   }
   KiStartIdealProcessorAssignmentBlock(&a1->IdealProcessorAssignmentBlock->ExpectedConcurrencyCount, a1);
   return (unsigned int)SecureProcess;

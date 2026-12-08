@@ -22,88 +22,85 @@ __int64 __fastcall NtUserGetAsyncKeyState(unsigned int a1, __int64 a2, __int64 a
   char v4; // si
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
+  __int64 v7; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // rbx
-  int v15; // ebx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 (*v20)(void); // rax
-  int v21; // eax
-  __int64 (*v22)(void); // rax
-  __int64 v23; // rdx
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rbx
+  int v12; // ebx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  __int64 v16; // r9
+  __int64 (*v17)(void); // rax
+  int v18; // eax
+  __int64 (*v19)(void); // rax
+  __int64 v20; // rdx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // r8
   __int16 AsyncKeyState; // bx
-  char v28; // bl
+  char v25; // bl
   __int64 UserSessionState; // rax
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 *v33; // rcx
-  int v34; // ebx
-  __int64 v35; // rdx
-  __int64 v36; // r8
-  __int64 v37; // rdx
-  char v38; // bl
-  __int64 v39; // rax
-  InputDelegation *v40; // rbx
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 *v30; // rcx
+  int v31; // ebx
+  __int64 v32; // rdx
+  __int64 v33; // r8
+  __int64 v34; // rdx
+  char v35; // bl
+  __int64 v36; // rax
+  InputDelegation *v37; // rbx
+  __int64 v38; // rdx
+  __int64 v39; // rcx
+  InputDelegation *v40; // rcx
   __int64 v41; // rdx
-  __int64 v42; // rcx
-  InputDelegation *v43; // rcx
-  __int64 v44; // rdx
-  __int64 v45; // rax
-  __int64 v47; // [rsp+70h] [rbp-28h] BYREF
-  int v48; // [rsp+78h] [rbp-20h]
-  InputDelegation *v49; // [rsp+A8h] [rbp+10h] BYREF
-  __int64 v50; // [rsp+B0h] [rbp+18h]
+  __int64 v42; // rax
+  __int64 v44; // [rsp+70h] [rbp-28h] BYREF
+  int v45; // [rsp+78h] [rbp-20h]
+  InputDelegation *v46; // [rsp+A8h] [rbp+10h] BYREF
+  __int64 v47; // [rsp+B0h] [rbp+18h]
 
   v4 = 1;
-  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v49, 1LL, a3);
+  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v46, 1LL, a3);
   if ( *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20080) )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v8);
-    v14 = CurrentProcessWin32Process;
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v7);
+    v11 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {
-      v13 = -*(_QWORD *)CurrentProcessWin32Process;
-      v12 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-      v14 = v12 & CurrentProcessWin32Process;
+      v10 = -*(_QWORD *)CurrentProcessWin32Process;
+      v9 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+      v11 = v9 & CurrentProcessWin32Process;
     }
-    v8 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 20080);
-    if ( v14 != *(_QWORD *)(v8 + 464) )
+    v7 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20080);
+    if ( v11 != *(_QWORD *)(v7 + 464) )
     {
-      EtwTraceGetAsyncKeyState((__int64)v49);
+      EtwTraceGetAsyncKeyState((__int64)v46);
     }
   }
-  v15 = 0;
-  v17 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v8, v7, v9, v10) + 48);
-  v20 = *(__int64 (**)(void))(v17 + 672);
-  if ( v20 )
+  v12 = 0;
+  v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 48);
+  v17 = *(__int64 (**)(void))(v14 + 672);
+  if ( v17 )
   {
-    v21 = v20();
+    v18 = v17();
   }
   else
   {
-    v21 = -1073741637;
+    v18 = -1073741637;
   }
-  if ( v21 >= 0 )
+  if ( v18 >= 0 )
   {
-    v22 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v17, v16, v18, v19) + 48) + 680LL);
-    if ( v22 )
+    v19 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14) + 48) + 680LL);
+    if ( v19 )
     {
-      v15 = v22();
+      v12 = v19();
     }
   }
-  if ( v15 )
+  if ( v12 )
   {
     if ( !(unsigned int)Feature_AsyncKeyStateRecentDown_Removal2__private_IsEnabledDeviceUsageNoInline() )
     {
@@ -119,14 +116,14 @@ LABEL_15:
     {
       v4 = 0;
     }
-    v28 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v25 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v4 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v23);
+      UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v20);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v28,
+        v25,
         *(void **)(UserSessionState + 56728),
         2u,
         2u,
@@ -138,15 +135,15 @@ LABEL_24:
     UserSetLastError(5);
     goto LABEL_41;
   }
-  if ( !(unsigned int)ApiSetEditionIsGpqForegroundAccessibleCurrent(1LL, v16, v18, v19) )
+  if ( !(unsigned int)ApiSetEditionIsGpqForegroundAccessibleCurrent(1LL, v13, v15, v16) )
   {
-    v33 = *(__int64 **)(W32GetUserSessionState(v31, v30) + 20064);
-    v50 = *v33;
-    v34 = *((_DWORD *)v33 + 2);
-    v36 = *(_QWORD *)(W32GetUserSessionState(v33, v35) + 20064);
-    v47 = v50;
-    v48 = v34;
-    EtwTraceUIPIInputError((PETHREAD *)v49, 0LL, v36, &v47, 3);
+    v30 = *(__int64 **)(W32GetUserSessionState(v28, v27) + 20064);
+    v47 = *v30;
+    v31 = *((_DWORD *)v30 + 2);
+    v33 = *(_QWORD *)(W32GetUserSessionState(v30, v32) + 20064);
+    v44 = v47;
+    v45 = v31;
+    EtwTraceUIPIInputError((PETHREAD *)v46, 0LL, v33, &v44, 3);
     if ( !(unsigned int)Feature_AsyncKeyStateRecentDown_Removal2__private_IsEnabledDeviceUsageNoInline() )
     {
       goto LABEL_14;
@@ -157,15 +154,15 @@ LABEL_24:
     {
       v4 = 0;
     }
-    v38 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v35 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v4 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v39 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v37);
+      v36 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v34);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v38,
-        *(void **)(v39 + 56728),
+        v35,
+        *(void **)(v36 + 56728),
         2u,
         2u,
         0x5Bu,
@@ -174,32 +171,32 @@ LABEL_24:
     AsyncKeyState = 0;
     goto LABEL_24;
   }
-  v40 = v49;
-  if ( IsKeyboardDelegationEnabledForThread((PETHREAD *)v49, v30, v32) )
+  v37 = v46;
+  if ( IsKeyboardDelegationEnabledForThread((PETHREAD *)v46, v27, v29) )
   {
-    *(_DWORD *)(*((_QWORD *)v40 + 66) + 124LL) = 0;
-    *(_QWORD *)(*((_QWORD *)v49 + 66) + 128LL) = 0LL;
+    *(_DWORD *)(*((_QWORD *)v37 + 66) + 124LL) = 0;
+    *(_QWORD *)(*((_QWORD *)v46 + 66) + 128LL) = 0LL;
     if ( !(unsigned int)Feature_AsyncKeyStateRecentDown_Removal2__private_IsEnabledDeviceUsageNoInline() )
     {
-      v25 = *((_QWORD *)v49 + 66);
-      *(_QWORD *)(v25 + 136) = 0LL;
+      v22 = *((_QWORD *)v46 + 66);
+      *(_QWORD *)(v22 + 136) = 0LL;
     }
     goto LABEL_15;
   }
   AsyncKeyState = GetAsyncKeyState(a1);
-  v50 = *(_QWORD *)(W32GetUserSessionState(v42, v41) + 21056);
-  v43 = v49;
-  v44 = *((_QWORD *)v49 + 66);
-  *(_DWORD *)(v44 + 124) = *(_DWORD *)(v50 + 6988);
-  v45 = W32GetUserSessionState(v43, v44);
-  *(_QWORD *)(*((_QWORD *)v49 + 66) + 128LL) = *(_QWORD *)(v45 + 15356);
+  v47 = *(_QWORD *)(W32GetUserSessionState(v39, v38) + 21056);
+  v40 = v46;
+  v41 = *((_QWORD *)v46 + 66);
+  *(_DWORD *)(v41 + 124) = *(_DWORD *)(v47 + 6988);
+  v42 = W32GetUserSessionState(v40, v41);
+  *(_QWORD *)(*((_QWORD *)v46 + 66) + 128LL) = *(_QWORD *)(v42 + 15356);
   if ( !(unsigned int)Feature_AsyncKeyStateRecentDown_Removal2__private_IsEnabledDeviceUsageNoInline() )
   {
-    v24 = *(_QWORD *)(W32GetUserSessionState(v25, v24) + 15484);
-    v25 = *((_QWORD *)v49 + 66);
-    *(_QWORD *)(v25 + 136) = v24;
+    v21 = *(_QWORD *)(W32GetUserSessionState(v22, v21) + 15484);
+    v22 = *((_QWORD *)v46 + 66);
+    *(_QWORD *)(v22 + 136) = v21;
   }
 LABEL_41:
-  UserSessionSwitchLeaveCritWithNonPaged(v25, v24, v26);
+  UserSessionSwitchLeaveCritWithNonPaged(v22, v21, v23);
   return AsyncKeyState;
 }

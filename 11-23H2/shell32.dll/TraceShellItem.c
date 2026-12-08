@@ -19,14 +19,14 @@ void __fastcall TraceShellItem(const unsigned __int16 *a1, struct IShellItem *a2
   {
     ((void (__fastcall *)(struct IShellItem *, _QWORD, LPVOID *))a2->lpVtbl->GetDisplayName)(a2, 0LL, &pv);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
   {
     v6 = L"???";
     if ( pv )
     {
       v6 = (const wchar_t *)pv;
     }
-    WPP_SF_SSS(*((_QWORD *)WPP_GLOBAL_Control + 12), (__int64)v6, v5, a1, v6);
+    WPP_SF_SSS(WPP_GLOBAL_Control[2].Logger, (__int64)v6, v5, a1, v6);
   }
   CoTaskMemFree(pv);
 }

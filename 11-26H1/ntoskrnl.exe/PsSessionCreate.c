@@ -63,7 +63,7 @@ __int64 PsSessionCreate()
     {
       ObfReferenceObjectWithTag(CurrentServerSilo, 'sSmM');
       _InterlockedCompareExchange(
-        *((volatile signed __int32 **)PsGetServerSiloGlobals(*(_QWORD *)(v4 + 160)) + 161),
+        *((volatile signed __int32 **)PsGetServerSiloGlobals(*(_EJOB **)(v4 + 160)) + 161),
         NewSessionId,
         -1);
     }

@@ -14,7 +14,7 @@ __int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, _IRP *a2)
 {
   unsigned int GlobalCorruptionState; // ebx
   unsigned int v5; // r8d
-  unsigned int Options; // ecx
+  ULONG Options; // ecx
   _IRP *MasterIrp; // rax
   unsigned int v8; // edx
 

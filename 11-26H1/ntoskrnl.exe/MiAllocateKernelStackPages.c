@@ -61,8 +61,8 @@ __int64 __fastcall MiAllocateKernelStackPages(__int64 a1)
   __int64 v24; // rcx
   ULONG_PTR v25; // rdx
   __int64 v26; // rcx
-  unsigned int v27; // r15d
-  int v28; // r13d
+  __int64 v27; // r15
+  __int64 v28; // r13
   __int64 v30; // rcx
   int v31; // r9d
   __int64 SlabPage; // rax
@@ -86,7 +86,7 @@ __int64 __fastcall MiAllocateKernelStackPages(__int64 a1)
   char v51; // [rsp+D8h] [rbp+6Fh]
   int v52; // [rsp+E0h] [rbp+77h]
   int v53; // [rsp+E0h] [rbp+77h]
-  unsigned int v54; // [rsp+E8h] [rbp+7Fh] BYREF
+  _KSCHEDULING_GROUP_POLICY v54; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v2 = *(_QWORD *)a1;
   v3 = 0LL;
@@ -112,7 +112,7 @@ __int64 __fastcall MiAllocateKernelStackPages(__int64 a1)
     v9 = (__int64 *)((v34 != 0) - 1LL);
     v8 = v34 == 0 ? 0x20000 : 0;
   }
-  v54 = v4 == 2;
+  v54.Value = v4 == 2;
   if ( (int)MiAcquireNonPagedResources((ULONG_PTR *)v2, v5, 0LL, (*(_DWORD *)(a1 + 32) & 2) != 0 ? 2 : 0) < 0 )
   {
     return 0LL;
@@ -142,7 +142,7 @@ LABEL_4:
           break;
         }
       }
-      Page = MiGetPage(v2, v13, v54);
+      Page = MiGetPage(v2, v13, v54.Value);
       if ( Page != -1 )
       {
         v10 = v39;
@@ -207,7 +207,7 @@ LABEL_9:
   }
   else
   {
-    v51 = MiLockWorkingSetShared((__int64)v20);
+    v51 = MiLockWorkingSetShared((_KPROCESS *)v20);
   }
   v21 = 0;
   v22 = (__int64)v20;
@@ -236,7 +236,7 @@ LABEL_44:
       v18 = ((v19 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       MiLockPageTableInternal(v22, v18, 0);
     }
-    v54 = 0;
+    v54.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
     {
       do
@@ -280,7 +280,7 @@ LABEL_44:
     MiUnlockPageTableInternal((__int64)v42, v18);
   }
   LOBYTE(v25) = v51;
-  MiUnlockWorkingSetShared(v42, v25);
+  MiUnlockWorkingSetShared((__int64)v42, v25);
   if ( v43 )
   {
     if ( (MiFlags & 0x80000000000LL) != 0 )
@@ -307,7 +307,7 @@ LABEL_44:
         }
       }
     }
-    MiDeleteKernelStackPages(v28, *(_QWORD *)(a1 + 8) - 8, v27, *(_DWORD *)(a1 + 56), 0LL);
+    MiDeleteKernelStackPages(v28, *(_QWORD *)(a1 + 8) - 8LL, v27, *(unsigned int *)(a1 + 56), 0LL);
     return 0LL;
   }
   return 1LL;

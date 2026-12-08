@@ -44,7 +44,7 @@ unsigned __int64 __fastcall KiComputeCpuSetAffinity(__int64 a1, struct _KAFFINIT
   struct _KAFFINITY_EX *v31; // r8
   unsigned __int16 v32; // r10
   unsigned __int16 v33; // r9
-  unsigned __int64 v34; // r11
+  __int64 v34; // r11
   unsigned __int64 v35; // r8
   unsigned __int64 v36; // rdx
   __int64 v37; // rax
@@ -80,7 +80,7 @@ unsigned __int64 __fastcall KiComputeCpuSetAffinity(__int64 a1, struct _KAFFINIT
   if ( *(_BYTE *)(a1 + 959) )
   {
     KiGetSystemAllowedSetsAffinityEx(&a2->Count, v5, *(unsigned __int8 *)(a1 + 959));
-    RtlOrAffinityEx(&v43, a2, (__int64)&v43);
+    RtlOrAffinityEx(&v43, a2, &v43);
   }
   KiCopyGroupMasksToAffinityEx(&a2->Count, (__int64)v6, v5);
   if ( (*(_DWORD *)(v4 + 496) & 0x8000000) != 0 )
@@ -121,7 +121,7 @@ unsigned __int64 __fastcall KiComputeCpuSetAffinity(__int64 a1, struct _KAFFINIT
     }
     while ( v11 < v44.Size );
   }
-  RtlOrAffinityEx(&v43, a2, (__int64)&v43);
+  RtlOrAffinityEx(&v43, a2, &v43);
 LABEL_13:
   v13 = v43.Count;
   for ( j = 0; ; ++j )

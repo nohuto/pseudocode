@@ -28,10 +28,10 @@ void __fastcall WindowDragInputProvider::OnArrangementReset(
   __int64 (__fastcall ***v5)(_QWORD, _QWORD, _QWORD); // rbx
   signed int v6; // eax
   unsigned __int8 v7; // dl
-  __int64 v8; // [rsp+20h] [rbp-E0h] BYREF
+  struct IUnknown v8; // [rsp+20h] [rbp-E0h] BYREF
   unsigned int v9[2]; // [rsp+28h] [rbp-D8h] BYREF
   signed int v10; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 (__fastcall ***v11)(_QWORD, void *, __int64 *); // [rsp+38h] [rbp-C8h] BYREF
+  __int64 (__fastcall ***v11)(_QWORD, void *, struct IUnknown *); // [rsp+38h] [rbp-C8h] BYREF
   unsigned int v12; // [rsp+40h] [rbp-C0h] BYREF
   __int128 v13; // [rsp+48h] [rbp-B8h]
   volatile signed __int32 *v14[42]; // [rsp+60h] [rbp-A0h] BYREF
@@ -56,7 +56,7 @@ void __fastcall WindowDragInputProvider::OnArrangementReset(
   v5 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v11;
   if ( v11 )
   {
-    v8 = 0LL;
+    v8.lpVtbl = 0LL;
     v12 = 0;
     v13 = 0LL;
     v6 = (**v11)(v11, &winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>, &v8);

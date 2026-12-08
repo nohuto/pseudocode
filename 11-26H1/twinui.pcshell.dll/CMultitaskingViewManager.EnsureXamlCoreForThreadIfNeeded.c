@@ -17,7 +17,7 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(CMu
   __int64 *v1; // rdi
   __int64 *v2; // rax
   __int64 v3; // rbx
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   const char *v5; // r9
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v8; // [rsp+40h] [rbp+8h] BYREF
@@ -34,7 +34,7 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(CMu
     {
       v3 = *v2;
       winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v9);
-      v4 = winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v8);
+      v4 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v8);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1, v4);
       if ( v8 )
       {

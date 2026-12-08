@@ -74,7 +74,7 @@ __int64 __fastcall NtfsQueryInformationForQueryOpen(__int64 a1, __int64 a2, __in
       }
       else
       {
-        if ( !NtfsEffectiveMode(a2) || (*(_DWORD *)(a3 + 44) & 0x80u) != 0 )
+        if ( !NtfsEffectiveMode((PIRP)a2) || (*(_DWORD *)(a3 + 44) & 0x80u) != 0 )
         {
           *v14 = 0;
           if ( (*(_WORD *)v15 == 1795 || *(_WORD *)v15 == 1796)

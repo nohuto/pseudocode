@@ -18,7 +18,7 @@ void __fastcall HalpFreePmcCounterSet(_QWORD *a1)
   _DWORD *SchedulerAssist; // r9
   __int64 v5; // rdx
   _QWORD *v6; // rcx
-  void **v7; // rax
+  _QWORD **v7; // rax
   __int64 v8; // rsi
   unsigned __int8 v9; // al
   struct _KPRCB *CurrentPrcb; // rdx
@@ -56,7 +56,7 @@ void __fastcall HalpFreePmcCounterSet(_QWORD *a1)
       SchedulerAssist[5] |= v5;
     }
     v6 = (_QWORD *)*a1;
-    v7 = (void **)a1[1];
+    v7 = (_QWORD **)a1[1];
     if ( *(_QWORD **)(*a1 + 8LL) != a1 || *v7 != a1 )
     {
       __fastfail(3u);

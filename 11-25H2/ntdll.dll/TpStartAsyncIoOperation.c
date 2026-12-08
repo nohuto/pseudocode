@@ -37,7 +37,7 @@ void TpStartAsyncIoOperation(PTP_IO Io)
     if ( Pool->LastProcCount != ActiveProcessorCount )
     {
       RtlAcquireSRWLockExclusive(&Pool->Lock);
-      TppAdjustRunningThreadGoalWithLock((__int64)Pool);
+      TppAdjustRunningThreadGoalWithLock(Pool);
       RtlReleaseSRWLockExclusive(&Pool->Lock);
     }
   }

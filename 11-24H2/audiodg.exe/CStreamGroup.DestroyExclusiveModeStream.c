@@ -22,7 +22,7 @@ __int64 __fastcall CStreamGroup::DestroyExclusiveModeStream(CStreamGroup *this, 
   const struct _tlgProvider_t *v6; // rax
   struct IStreamInstanceInternal *Stream; // rax
   _QWORD *v8; // rbx
-  __int64 v9; // [rsp+20h] [rbp-E0h] BYREF
+  _RTL_CRITICAL_SECTION *v9; // [rsp+20h] [rbp-E0h] BYREF
   __int64 v10; // [rsp+28h] [rbp-D8h] BYREF
   _RTL_CRITICAL_SECTION *v11; // [rsp+30h] [rbp-D0h] BYREF
   _RTL_CRITICAL_SECTION *v12; // [rsp+38h] [rbp-C8h] BYREF
@@ -39,7 +39,7 @@ __int64 __fastcall CStreamGroup::DestroyExclusiveModeStream(CStreamGroup *this, 
     Stream = CSubmixImpl::FindStream((CStreamGroup *)((char *)this + 24), a2);
     wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
       &v9,
-      (__int64)Stream);
+      (_RTL_CRITICAL_SECTION *)Stream);
     if ( v9 )
     {
       EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 56));
@@ -65,7 +65,7 @@ __int64 __fastcall CStreamGroup::DestroyExclusiveModeStream(CStreamGroup *this, 
         (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\streamgroup.cpp",
         (const char *)0x887C001ALL);
     }
-    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v9);
+    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v9);
     CSAutoLock<1>::~CSAutoLock<1>(&v12);
     CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
     return v2;

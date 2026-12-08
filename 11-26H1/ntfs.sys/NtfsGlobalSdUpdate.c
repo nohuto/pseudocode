@@ -17,30 +17,30 @@
  *     NtfsWalkAndUpdateSecurityStream
  */
 
-__int64 __fastcall NtfsGlobalSdUpdate(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsGlobalSdUpdate(__int64 a1, PIRP a2)
 {
-  __int64 v4; // r15
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
   unsigned int updated; // ebx
   unsigned int v6; // r8d
   __int64 v7; // r14
   __int64 v8; // rdx
-  __int64 v9; // rbx
-  unsigned int v10; // r14d
-  unsigned int v11; // edx
+  _IRP *MasterIrp; // rbx
+  unsigned int Options; // r14d
+  unsigned int Length; // edx
   unsigned int v12; // r8d
   __int64 v13; // r14
-  __int64 v14; // rax
-  __int64 v15; // r14
+  ULONG_PTR v14; // rax
+  ULONG_PTR v15; // r14
   __int64 v16; // r15
   __int64 v17; // rdx
-  __int64 v18; // r12
+  __int64 MdlAddress_low; // r12
   int v19; // r15d
   ULONG v20; // eax
   ULONG v21; // eax
   __int64 v22; // r14
   __int64 v23; // rcx
   __int64 v24; // rax
-  __int64 v25; // rax
+  ULONG_PTR v25; // rax
   unsigned __int16 *v26; // r15
   __int64 v28; // [rsp+78h] [rbp-D0h] BYREF
   _OWORD v29[8]; // [rsp+80h] [rbp-C8h] BYREF
@@ -51,8 +51,15 @@ __int64 __fastcall NtfsGlobalSdUpdate(__int64 a1, _QWORD *a2)
   v31 = 0LL;
   v32 = 0LL;
   v28 = 0LL;
-  v4 = a2[23];
-  if ( (unsigned int)NtfsDecodeFileObject(a1, *(_QWORD *)(v4 + 48), &v31, v30, &v32, &v28, 1) != 4 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( (unsigned int)NtfsDecodeFileObject(
+                       a1,
+                       CurrentStackLocation->FileObject,
+                       &v31,
+                       (_IO_STATUS_BLOCK *)v30,
+                       &v32,
+                       &v28,
+                       1) != 4 )
   {
     updated = -1073741811;
     if ( NtfsStatusDebugFlags )
@@ -70,7 +77,7 @@ LABEL_97:
     return updated;
   }
   v7 = v32;
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(v32 + 184), v32, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v32 + 184), v32, 0);
   v8 = *(_QWORD *)(v7 + 184);
   if ( (*(_DWORD *)(v7 + 512) & 0x10000) == 0 )
   {
@@ -101,14 +108,14 @@ LABEL_97:
       return updated;
     }
     memset(v29, 0, 0x78uLL);
-    v9 = a2[3];
-    *((_QWORD *)&v29[0] + 1) = v9;
-    *(_QWORD *)&v29[1] = v9;
-    v10 = *(_DWORD *)(v4 + 16);
-    LODWORD(v29[0]) = v10;
-    v11 = *(_DWORD *)(v4 + 8);
-    DWORD1(v29[0]) = v11;
-    if ( v10 < 8 )
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    *((_QWORD *)&v29[0] + 1) = MasterIrp;
+    *(_QWORD *)&v29[1] = MasterIrp;
+    Options = CurrentStackLocation->Parameters.Create.Options;
+    LODWORD(v29[0]) = Options;
+    Length = CurrentStackLocation->Parameters.Read.Length;
+    DWORD1(v29[0]) = Length;
+    if ( Options < 8 )
     {
       updated = -1073741789;
       if ( NtfsStatusDebugFlags )
@@ -123,10 +130,10 @@ LABEL_97:
       }
       return updated;
     }
-    switch ( *(_DWORD *)(v9 + 4) )
+    switch ( *(_DWORD *)(&MasterIrp->Size + 1) )
     {
       case 1:
-        if ( v10 < 0x10 || v11 - 1 <= 0x3E )
+        if ( Options < 0x10 || Length - 1 <= 0x3E )
         {
           updated = -1073741789;
           if ( NtfsStatusDebugFlags )
@@ -136,8 +143,8 @@ LABEL_97:
           }
           break;
         }
-        if ( *(unsigned __int16 *)(v9 + 8) + (unsigned int)*(unsigned __int16 *)(v9 + 10) > v10
-          || *(unsigned __int16 *)(v9 + 12) + (unsigned int)*(unsigned __int16 *)(v9 + 14) > v10 )
+        if ( LOWORD(MasterIrp->MdlAddress) + (unsigned int)WORD1(MasterIrp->MdlAddress) > Options
+          || WORD2(MasterIrp->MdlAddress) + (unsigned int)HIWORD(MasterIrp->MdlAddress) > Options )
         {
           updated = -1073741811;
           if ( NtfsStatusDebugFlags )
@@ -151,10 +158,10 @@ LABEL_97:
         {
           goto LABEL_54;
         }
-        v18 = *(unsigned __int16 *)(v9 + 8);
-        v19 = *(unsigned __int16 *)(v9 + 12);
+        MdlAddress_low = LOWORD(MasterIrp->MdlAddress);
+        v19 = WORD2(MasterIrp->MdlAddress);
         v20 = RtlLengthRequiredSid(0);
-        if ( v20 + (unsigned int)v18 > v10 || v19 + v20 > v10 )
+        if ( v20 + (unsigned int)MdlAddress_low > Options || v19 + v20 > Options )
         {
           updated = -1073741811;
           if ( NtfsStatusDebugFlags )
@@ -164,12 +171,12 @@ LABEL_97:
           }
           break;
         }
-        v21 = RtlLengthSid((PSID)(v9 + v18));
-        if ( v21 + (unsigned int)v18 <= v10 && v19 + v21 <= v10 )
+        v21 = RtlLengthSid((char *)MasterIrp + MdlAddress_low);
+        if ( v21 + (unsigned int)MdlAddress_low <= Options && v19 + v21 <= Options )
         {
 LABEL_54:
-          *(_QWORD *)&v29[2] = v9 + *(unsigned __int16 *)(v9 + 8);
-          *((_QWORD *)&v29[2] + 1) = v9 + *(unsigned __int16 *)(v9 + 12);
+          *(_QWORD *)&v29[2] = (char *)MasterIrp + LOWORD(MasterIrp->MdlAddress);
+          *((_QWORD *)&v29[2] + 1) = (char *)MasterIrp + WORD2(MasterIrp->MdlAddress);
           *(_QWORD *)&v29[3] = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x40000uLL, 'SFtN');
           DWORD2(v29[3]) = 0x40000;
           v22 = v31;
@@ -194,7 +201,7 @@ LABEL_54:
           {
             v25 = 0LL;
           }
-          a2[7] = v25;
+          a2->IoStatus.Information = v25;
           if ( *(_QWORD *)&v29[3] )
           {
             ExFreePoolWithTag(*(PVOID *)&v29[3], 0);
@@ -209,7 +216,7 @@ LABEL_54:
         }
         break;
       case 0x10000:
-        if ( v10 < 0xC || (v15 = 72LL, v11 < 0x48) )
+        if ( Options < 0xC || (v15 = 72LL, Length < 0x48) )
         {
           updated = -1073741789;
           if ( NtfsStatusDebugFlags )
@@ -242,11 +249,11 @@ LABEL_54:
             *(_QWORD *)(v17 + 56) = *((_QWORD *)&v29[5] + 1);
             *(_QWORD *)(v17 + 64) = *(_QWORD *)&v29[5];
           }
-          a2[7] = v15;
+          a2->IoStatus.Information = v15;
         }
         break;
       case 0x20000:
-        if ( v10 < 0x18 || v11 < 0x20 )
+        if ( Options < 0x18 || Length < 0x20 )
         {
           updated = -1073741789;
           if ( NtfsStatusDebugFlags )
@@ -255,7 +262,7 @@ LABEL_54:
             goto LABEL_64;
           }
         }
-        else if ( (*(_BYTE *)(v9 + 8) & 0xF) != 0 )
+        else if ( ((__int64)MasterIrp->MdlAddress & 0xF) != 0 )
         {
           updated = -1073741811;
           if ( NtfsStatusDebugFlags )
@@ -275,7 +282,7 @@ LABEL_54:
           {
             v14 = 0LL;
           }
-          a2[7] = v14;
+          a2->IoStatus.Information = v14;
         }
         break;
       default:

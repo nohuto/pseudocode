@@ -7,10 +7,15 @@
  *     SeQuerySessionIdTokenEx
  */
 
-__int64 __fastcall PiPnpRtlIsDeviceValidForSession(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _BYTE *a5)
+__int64 __fastcall PiPnpRtlIsDeviceValidForSession(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        struct _SECURITY_SUBJECT_CONTEXT *a4,
+        _BYTE *a5)
 {
   _BYTE *v5; // rbx
-  void *v9; // rcx
+  PACCESS_TOKEN ClientToken; // rcx
   NTSTATUS v10; // ecx
   int ObjectProperty; // eax
   int v13; // [rsp+60h] [rbp-10h] BYREF
@@ -23,13 +28,13 @@ __int64 __fastcall PiPnpRtlIsDeviceValidForSession(__int64 a1, __int64 a2, __int
   SessionId = 0;
   v13 = 0;
   *a5 = 0;
-  v9 = *(void **)a4;
+  ClientToken = a4->ClientToken;
   IsServiceSession = 0;
-  if ( !v9 )
+  if ( !ClientToken )
   {
-    v9 = *(void **)(a4 + 16);
+    ClientToken = a4->PrimaryToken;
   }
-  v10 = SeQuerySessionIdTokenEx(v9, &SessionId, &IsServiceSession);
+  v10 = SeQuerySessionIdTokenEx(ClientToken, &SessionId, &IsServiceSession);
   if ( v10 >= 0 )
   {
     if ( IsServiceSession )

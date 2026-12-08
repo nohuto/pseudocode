@@ -158,17 +158,17 @@ LABEL_19:
         }
 LABEL_30:
         v16 = *(_QWORD *)(v8 + 69);
-        v17 = HeapGuid - v16;
-        if ( HeapGuid == v16 )
+        v17 = *(_QWORD *)&HeapGuid.Data1 - v16;
+        if ( *(_QWORD *)&HeapGuid.Data1 == v16 )
         {
-          v17 = 0x4AA2F2756B3425A8LL - *(_QWORD *)(v8 + 71);
+          v17 = *(_QWORD *)HeapGuid.Data4 - *(_QWORD *)(v8 + 71);
         }
         if ( v17 )
         {
-          v18 = CritSecGuid - v16;
-          if ( CritSecGuid == v16 )
+          v18 = *(_QWORD *)&CritSecGuid.Data1 - v16;
+          if ( *(_QWORD *)&CritSecGuid.Data1 == v16 )
           {
-            v18 = 0x6B81390EF58D1581LL - *(_QWORD *)(v8 + 71);
+            v18 = *(_QWORD *)CritSecGuid.Data4 - *(_QWORD *)(v8 + 71);
           }
           v19 = a1;
           if ( v18 )

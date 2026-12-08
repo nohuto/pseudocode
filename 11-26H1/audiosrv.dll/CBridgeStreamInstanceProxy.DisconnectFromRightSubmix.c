@@ -14,7 +14,7 @@
 
 __int64 __fastcall CBridgeStreamInstanceProxy::DisconnectFromRightSubmix(unsigned __int64 this)
 {
-  char *v1; // rbp
+  unsigned __int64 v1; // rbp
   __int64 v2; // rdi
   void (__fastcall *v4)(__int64, __int64 *); // rbx
   int v5; // eax
@@ -27,9 +27,9 @@ __int64 __fastcall CBridgeStreamInstanceProxy::DisconnectFromRightSubmix(unsigne
   __int64 v13; // [rsp+70h] [rbp+8h] BYREF
   __int64 v14; // [rsp+78h] [rbp+10h] BYREF
   __int64 v15; // [rsp+80h] [rbp+18h] BYREF
-  char *v16; // [rsp+88h] [rbp+20h] BYREF
+  unsigned __int64 v16; // [rsp+88h] [rbp+20h] BYREF
 
-  v1 = (char *)(this - 40);
+  v1 = this - 40;
   v13 = 0LL;
   v2 = *(_QWORD *)(this - 40 + 24);
   v4 = *(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 64LL);
@@ -37,7 +37,7 @@ __int64 __fastcall CBridgeStreamInstanceProxy::DisconnectFromRightSubmix(unsigne
   v4(v2, &v13);
   v5 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v13 + 408LL))(
          v13,
-         this & ((unsigned __int128)-(__int128)(unsigned __int64)v1 >> 64));
+         this & ((unsigned __int128)-(__int128)v1 >> 64));
   v6 = v5;
   if ( v5 >= 0 )
   {

@@ -27,7 +27,7 @@ __int64 __fastcall USBParseGetAudioStreamingDataranges(
   __int64 (__fastcall **v16)(PVOID *); // rax
   __int64 v17; // rdx
   unsigned __int8 *v18; // rbp
-  _QWORD v20[18]; // [rsp+40h] [rbp-178h] BYREF
+  struct _KSPIN v20; // [rsp+40h] [rbp-178h] BYREF
   _QWORD v21[29]; // [rsp+D0h] [rbp-E8h] BYREF
 
   for ( i = USBD_ParseConfigurationDescriptorEx(a2, a2, a3, -1, 1, 2, -1);
@@ -42,11 +42,11 @@ __int64 __fastcall USBParseGetAudioStreamingDataranges(
   }
   if ( p_bLength )
   {
-    memset(v20, 0, 0x88uLL);
+    memset(&v20, 0, sizeof(v20));
     memset(v21, 0, 0xB0uLL);
     v21[2] = a1;
-    v20[2] = v21;
-    v12 = USBHwSelectStreamingAudioInterface((__int64)v20, p_bLength);
+    v20.Context = v21;
+    v12 = USBHwSelectStreamingAudioInterface(&v20, p_bLength);
   }
   else
   {

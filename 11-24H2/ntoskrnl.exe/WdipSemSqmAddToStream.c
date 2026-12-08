@@ -25,7 +25,7 @@ NTSTATUS __fastcall WdipSemSqmAddToStream(_DWORD *a1, unsigned int a2, ULONGLONG
   int *v16; // [rsp+70h] [rbp-90h]
   int v17; // [rsp+78h] [rbp-88h]
   int v18; // [rsp+7Ch] [rbp-84h]
-  int *v19; // [rsp+80h] [rbp-80h]
+  unsigned int *v19; // [rsp+80h] [rbp-80h]
   int i; // [rsp+88h] [rbp-78h]
   int v21; // [rsp+8Ch] [rbp-74h]
   int v22; // [rsp+260h] [rbp+160h] BYREF
@@ -47,7 +47,7 @@ NTSTATUS __fastcall WdipSemSqmAddToStream(_DWORD *a1, unsigned int a2, ULONGLONG
   v12.Ptr = (ULONGLONG)WinSqmGlobalSession;
   v13 = &v22;
   v16 = &v8;
-  v19 = (int *)&v9;
+  v19 = &v9;
   v12.Size = 16;
   v14 = 4;
   v17 = 4;

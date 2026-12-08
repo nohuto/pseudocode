@@ -86,7 +86,7 @@ void WheaLogInternalEvent(PWHEA_EVENT_LOG_ENTRY Entry)
   }
   if ( (*(_BYTE *)&v2.0 & 8) != 0 )
   {
-    WheaSelLogEvent((char *)Entry);
+    WheaSelLogEvent(Entry);
     p_Flags->AsULONG &= ~8u;
     v2.0 = p_Flags->0;
   }

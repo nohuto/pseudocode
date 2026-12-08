@@ -25,9 +25,9 @@ void __fastcall TxfRemoveTxfFcbCleanupStruct(__int64 a1, _QWORD *a2, char a3)
   int v11; // eax
   int v12; // eax
   __int64 v13; // rax
-  _QWORD *v14; // [rsp+30h] [rbp+8h] BYREF
+  CLFS_WRITE_ENTRY v14; // [rsp+30h] [rbp+8h] BYREF
 
-  v14 = (_QWORD *)a1;
+  v14.Buffer = (PVOID)a1;
   v3 = *a2;
   v4 = (_DWORD *)(*a2 + 16LL);
   if ( a3 || (*v4 & 0xFFFFFF00) == 0 )
@@ -35,7 +35,7 @@ void __fastcall TxfRemoveTxfFcbCleanupStruct(__int64 a1, _QWORD *a2, char a3)
     *a2 = 0LL;
     v5 = *(_QWORD **)(v3 + 8);
     v6 = *v4 & 0xF;
-    v14 = v5;
+    v14.Buffer = v5;
     v7 = v6 - 1;
     if ( v7 )
     {
@@ -49,7 +49,7 @@ void __fastcall TxfRemoveTxfFcbCleanupStruct(__int64 a1, _QWORD *a2, char a3)
           {
             if ( *(_QWORD *)(v3 + 24) )
             {
-              TxfDereferenceTransaction((__int64 *)(v3 + 24), 0);
+              TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(v3 + 24), 0);
             }
             v13 = *(_QWORD *)(v3 + 32);
             if ( v13 )
@@ -65,7 +65,7 @@ void __fastcall TxfRemoveTxfFcbCleanupStruct(__int64 a1, _QWORD *a2, char a3)
         }
         else
         {
-          TxfDereferenceTransaction((__int64 *)&v14, 0);
+          TxfDereferenceTransaction(&v14, 0);
         }
       }
       else

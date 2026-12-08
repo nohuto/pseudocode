@@ -25,8 +25,8 @@ void __fastcall CWRLExecuteCommandBase::~CWRLExecuteCommandBase(CWRLExecuteComma
   *((_QWORD *)this + 3) = &CWRLExecuteCommandBase::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>>'};
   Str_SetPtrW((LPWSTR *)this + 11, 0LL);
   Str_SetPtrW((LPWSTR *)this + 12, 0LL);
-  SafeRelease<IViewSettings>((__int64 *)this + 15);
-  SafeRelease<IViewSettings>((__int64 *)this + 13);
-  SafeRelease<IViewSettings>((__int64 *)this + 14);
+  SafeRelease<IViewSettings>((IUnknown *)this + 15);
+  SafeRelease<IViewSettings>((IUnknown *)this + 13);
+  SafeRelease<IViewSettings>((IUnknown *)this + 14);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 5);
 }

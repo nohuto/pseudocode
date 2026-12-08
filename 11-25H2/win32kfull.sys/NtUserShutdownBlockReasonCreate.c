@@ -40,7 +40,7 @@ __int64 __fastcall NtUserShutdownBlockReasonCreate(__int64 a1, volatile void *a2
   {
     goto LABEL_18;
   }
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v6);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v10 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {

@@ -18,5 +18,5 @@ void __fastcall CEnumEntry::~CEnumEntry(CEnumEntry *this)
   {
     CTravelLog::Release(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
 }

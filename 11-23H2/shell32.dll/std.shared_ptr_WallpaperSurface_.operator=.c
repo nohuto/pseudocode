@@ -13,15 +13,15 @@ __int64 *__fastcall std::shared_ptr<WallpaperSurface>::operator=(__int64 *a1, _Q
   __int64 v4; // rcx
   __int64 v5; // rdx
   std::_Ref_count_base *v6; // rcx
-  std::_Ref_count_base *v8[3]; // [rsp+20h] [rbp-18h] BYREF
+  tagRECT v8; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v8, a2);
+  v3 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(&v8, a2);
   v4 = *v3;
   *v3 = *a1;
   *a1 = v4;
   v5 = v3[1];
   v3[1] = a1[1];
-  v6 = v8[1];
+  v6 = *(std::_Ref_count_base **)&v8.right;
   a1[1] = v5;
   if ( v6 )
   {

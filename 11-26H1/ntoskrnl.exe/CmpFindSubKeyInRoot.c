@@ -102,7 +102,7 @@ __int64 __fastcall CmpFindSubKeyInRoot(
   int v80; // eax
   unsigned int v81[2]; // [rsp+30h] [rbp-41h] BYREF
   unsigned int v82; // [rsp+38h] [rbp-39h]
-  __int128 v83; // [rsp+40h] [rbp-31h] BYREF
+  UNICODE_STRING v83; // [rsp+40h] [rbp-31h] BYREF
   unsigned int v84[2]; // [rsp+50h] [rbp-21h] BYREF
   unsigned int v85[2]; // [rsp+58h] [rbp-19h] BYREF
   _WORD *v86; // [rsp+60h] [rbp-11h]
@@ -289,12 +289,12 @@ LABEL_46:
     else
     {
       v75 = *(unsigned __int16 *)(CellFlat + 72);
-      LOWORD(v83) = v75;
-      WORD1(v83) = v75;
-      *((_QWORD *)&v83 + 1) = CellFlat + 76;
+      v83.Length = v75;
+      v83.MaximumLength = v75;
+      v83.Buffer = (wchar_t *)(CellFlat + 76);
       if ( v7 )
       {
-        v35 = -(int)CmpCompareCompressedName((__int64)&v83, v7[1], *(_WORD *)v7, 0);
+        v35 = -(int)CmpCompareCompressedName(&v83, v7[1], *(_WORD *)v7, 0);
         goto LABEL_47;
       }
       v76 = RtlCompareUnicodeStrings(
@@ -484,12 +484,12 @@ LABEL_141:
       else
       {
         v77 = *(unsigned __int16 *)(v65 + 72);
-        LOWORD(v83) = v77;
-        WORD1(v83) = v77;
-        *((_QWORD *)&v83 + 1) = v65 + 76;
+        v83.Length = v77;
+        v83.MaximumLength = v77;
+        v83.Buffer = (wchar_t *)(v65 + 76);
         if ( v44 )
         {
-          v70 = -(int)CmpCompareCompressedName((__int64)&v83, v44[1], *(_WORD *)v44, 0);
+          v70 = -(int)CmpCompareCompressedName(&v83, v44[1], *(_WORD *)v44, 0);
           goto LABEL_149;
         }
         v78 = RtlCompareUnicodeStrings(
@@ -662,12 +662,12 @@ LABEL_127:
   if ( (*(_BYTE *)(v55 + 2) & 0x20) == 0 )
   {
     v79 = *(unsigned __int16 *)(v55 + 72);
-    LOWORD(v83) = v79;
-    WORD1(v83) = v79;
-    *((_QWORD *)&v83 + 1) = v55 + 76;
+    v83.Length = v79;
+    v83.MaximumLength = v79;
+    v83.Buffer = (wchar_t *)(v55 + 76);
     if ( v7 )
     {
-      v60 = -(int)CmpCompareCompressedName((__int64)&v83, v7[1], *(_WORD *)v7, 0);
+      v60 = -(int)CmpCompareCompressedName(&v83, v7[1], *(_WORD *)v7, 0);
       goto LABEL_118;
     }
     v80 = RtlCompareUnicodeStrings(

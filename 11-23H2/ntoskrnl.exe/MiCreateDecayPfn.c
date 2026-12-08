@@ -137,7 +137,7 @@ PSLIST_ENTRY MiCreateDecayPfn()
           SchedulerAssist[5] &= v25;
           if ( v26 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -167,7 +167,7 @@ PSLIST_ENTRY MiCreateDecayPfn()
       v30[5] &= v29;
       if ( v26 )
       {
-        KiRemoveSystemWorkPriorityKick(v28);
+        KiRemoveSystemWorkPriorityKick((__int64)v28);
       }
     }
   }

@@ -9,7 +9,7 @@
  *     FixedPointSubPixel
  */
 
-__int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *a1, int *a2, int *a3)
+__int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *a1, struct tagPOINT *a2, int *a3)
 {
   __int64 result; // rax
   __int64 v6; // rdi
@@ -36,17 +36,17 @@ __int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *
         if ( a3 )
         {
           v10 = FixedPointSubPixel(*a3);
-          *a2 = (int)(float)((float)((float)(v10 + (float)*a2) - *(float *)(v11 + 48)) * v8);
-          v12 = FixedPointSubPixel(a3[1]) + (float)a2[1];
+          a2->x = (int)(float)((float)((float)(v10 + (float)a2->x) - *(float *)(v11 + 48)) * v8);
+          v12 = FixedPointSubPixel(a3[1]) + (float)a2->y;
         }
         else
         {
-          v13 = _mm_cvtsi32_si128(a2[1]);
-          *a2 = (int)(float)((float)((float)*a2 - v7[12]) * v8);
+          v13 = _mm_cvtsi32_si128(a2->y);
+          a2->x = (int)(float)((float)((float)a2->x - v7[12]) * v8);
           LODWORD(v12) = _mm_cvtepi32_ps(v13).m128_u32[0];
         }
         result = (unsigned int)(int)(float)((float)(v12 - v7[13]) * v9);
-        a2[1] = result;
+        a2->y = result;
       }
     }
   }

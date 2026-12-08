@@ -34,50 +34,46 @@ __int64 __fastcall CTouchProcessor::GetPointerTransform(
   char v13; // di
   __int64 UserSessionState; // rax
   HWND v15; // rsi
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  char v20; // di
-  __int64 v21; // rax
-  int (*v22)(void); // rax
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  unsigned int (__fastcall *v27)(HWND); // rax
-  unsigned __int64 *v28; // rdi
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // r9
+  __int64 v16; // rcx
+  __int64 v17; // rdx
+  char v18; // di
+  __int64 v19; // rax
+  int (*v20)(void); // rax
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  unsigned int (__fastcall *v23)(HWND); // rax
+  unsigned __int64 *v24; // rdi
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // r9
   unsigned int PointerDataQPCTimeList; // r14d
-  char v33; // si
+  char v29; // si
+  __int64 v30; // rax
+  int v31; // ecx
+  __int64 v32; // rdx
+  char v33; // di
   __int64 v34; // rax
   int v35; // ecx
-  __int64 v36; // rdx
-  char v37; // di
-  __int64 v38; // rax
-  int v39; // ecx
-  char v40; // si
-  void *v41; // r9
-  __int64 v42; // rdx
-  char v43; // si
-  void *v44; // r9
-  char v46; // di
-  __int64 v47; // rax
-  HWND *v48; // [rsp+28h] [rbp-70h]
+  char v36; // si
+  void *v37; // r9
+  __int64 v38; // rdx
+  char v39; // si
+  void *v40; // r9
+  char v42; // di
+  __int64 v43; // rax
+  HWND *v44; // [rsp+28h] [rbp-70h]
   _QWORD Buffer[9]; // [rsp+50h] [rbp-48h] BYREF
-  HWND v50; // [rsp+A8h] [rbp+10h] BYREF
-  int v51; // [rsp+B0h] [rbp+18h] BYREF
+  HWND v46; // [rsp+A8h] [rbp+10h] BYREF
+  int v47; // [rsp+B0h] [rbp+18h] BYREF
 
   v5 = a3;
   v6 = a4;
   Buffer[0] = 0LL;
-  v50 = 0LL;
+  v46 = 0LL;
   v9 = 1;
   if ( a3 == 1 )
   {
-    v51 = 0x20000;
+    v47 = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 14556);
   }
   ThreadPointerData = CTouchProcessor::GetThreadPointerData(
@@ -86,7 +82,7 @@ __int64 __fastcall CTouchProcessor::GetPointerTransform(
                         (unsigned __int16)v5,
                         0LL,
                         0LL,
-                        &v50);
+                        &v46);
   if ( !ThreadPointerData )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -111,13 +107,13 @@ __int64 __fastcall CTouchProcessor::GetPointerTransform(
         v5);
     }
 LABEL_44:
-    v39 = 87;
+    v35 = 87;
 LABEL_73:
-    UserSetLastError(v39);
+    UserSetLastError(v35);
     return 0LL;
   }
-  v15 = v50;
-  if ( !ValidateHbwnd((__int64)v50, v10, v11) && !ValidateHwndEx((__int64)v15, 1LL, 0LL) )
+  v15 = v46;
+  if ( !ValidateHbwnd((__int64)v46, v10, v11) && !ValidateHwndEx((__int64)v15, 1LL, 0LL) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -125,15 +121,15 @@ LABEL_73:
     {
       v9 = 0;
     }
-    v20 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v16);
+      v19 = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v9,
-        v20,
-        *(void **)(v21 + 56728),
+        v18,
+        *(void **)(v19 + 56728),
         2u,
         4u,
         0x13Eu,
@@ -141,12 +137,11 @@ LABEL_73:
     }
     goto LABEL_44;
   }
-  v22 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v17, v16, v18, v19) + 48) + 6216LL);
-  if ( !v22
-    || v22() < 0
-    || (v27 = *(unsigned int (__fastcall **)(HWND))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v24, v23, v25, v26) + 48)
-                                                  + 6224LL)) == 0LL
-    || !v27(v15) )
+  v20 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v16) + 48) + 6216LL);
+  if ( !v20
+    || v20() < 0
+    || (v23 = *(unsigned int (__fastcall **)(HWND))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v22) + 48) + 6224LL)) == 0LL
+    || !v23(v15) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -154,31 +149,31 @@ LABEL_73:
     {
       v9 = 0;
     }
-    v46 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v42 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v47 = W32GetUserSessionState(WPP_GLOBAL_Control, v23);
+      v43 = W32GetUserSessionState(WPP_GLOBAL_Control, v21);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v9,
-        v46,
-        *(void **)(v47 + 56728),
+        v42,
+        *(void **)(v43 + 56728),
         2u,
         4u,
         0x13Fu,
         (GUID *)&WPP_0f2fe7aaab9e3c4442c88aafe8c1f443_Traceguids);
     }
-    v39 = 232;
+    v35 = 232;
     goto LABEL_73;
   }
   if ( (_DWORD)v6 == 1 )
   {
-    v28 = Buffer;
+    v24 = Buffer;
   }
   else
   {
-    v28 = (unsigned __int64 *)Win32AllocPoolZInitImpl(256LL, 8 * v6, 2020176725LL);
-    if ( !v28 )
+    v24 = (unsigned __int64 *)Win32AllocPoolZInitImpl(256LL, 8 * v6, 2020176725LL);
+    if ( !v24 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -186,55 +181,55 @@ LABEL_73:
       {
         v9 = 0;
       }
-      v37 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      v33 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v38 = W32GetUserSessionState(WPP_GLOBAL_Control, v36);
+        v34 = W32GetUserSessionState(WPP_GLOBAL_Control, v32);
         WPP_RECORDER_AND_TRACE_SF_L(
           WPP_GLOBAL_Control->Logger,
           v9,
-          v37,
-          *(void **)(v38 + 56728),
+          v33,
+          *(void **)(v34 + 56728),
           2u,
-          (__int64)v48,
+          (__int64)v44,
           0x140u,
           (GUID *)&WPP_0f2fe7aaab9e3c4442c88aafe8c1f443_Traceguids);
       }
       goto LABEL_44;
     }
   }
-  v51 = 1;
+  v47 = 1;
   PointerDataQPCTimeList = CTouchProcessor::GetPointerDataQPCTimeList(
                              (PERESOURCE *)this,
                              ThreadPointerData,
                              v6,
-                             v28,
-                             &v51);
+                             v24,
+                             &v47);
   if ( !PointerDataQPCTimeList )
   {
-    if ( !v51 )
+    if ( !v47 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-        || (v30 = WPP_GLOBAL_Control->Flags[0], (v30 & 8) == 0)
+        || (v26 = WPP_GLOBAL_Control->Flags[0], (v26 & 8) == 0)
         || WPP_GLOBAL_Control->Level < 2u )
       {
         v9 = 0;
       }
-      v33 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      v29 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v34 = W32GetUserSessionState(v30, WPP_GLOBAL_Control);
+        v30 = W32GetUserSessionState(v26, WPP_GLOBAL_Control);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v9,
-          v33,
-          *(void **)(v34 + 56728),
+          v29,
+          *(void **)(v30 + 56728),
           2u,
           4u,
           0x141u,
           (GUID *)&WPP_0f2fe7aaab9e3c4442c88aafe8c1f443_Traceguids);
       }
-      v35 = 232;
+      v31 = 232;
       goto LABEL_61;
     }
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -243,27 +238,27 @@ LABEL_73:
     {
       v9 = 0;
     }
-    v40 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v36 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v41 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v29) + 56728);
+      v37 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v25) + 56728);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v9,
-        v40,
-        v41,
+        v36,
+        v37,
         2u,
         4u,
         0x142u,
         (GUID *)&WPP_0f2fe7aaab9e3c4442c88aafe8c1f443_Traceguids);
     }
 LABEL_60:
-    v35 = 87;
+    v31 = 87;
 LABEL_61:
-    UserSetLastError(v35);
+    UserSetLastError(v31);
     goto LABEL_62;
   }
-  PointerDataQPCTimeList = ApiSetGetInputTransformList((__int64)v15, (unsigned int)v6, (__int64)v28, v31, (__int64)a5);
+  PointerDataQPCTimeList = ApiSetGetInputTransformList((__int64)v15, (unsigned int)v6, (__int64)v24, v27, (__int64)a5);
   if ( !PointerDataQPCTimeList )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -272,15 +267,15 @@ LABEL_61:
     {
       v9 = 0;
     }
-    v43 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v39 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v44 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v42) + 56728);
+      v40 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v38) + 56728);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v9,
-        v43,
-        v44,
+        v39,
+        v40,
         2u,
         4u,
         0x143u,
@@ -289,9 +284,9 @@ LABEL_61:
     goto LABEL_60;
   }
 LABEL_62:
-  if ( v28 != Buffer )
+  if ( v24 != Buffer )
   {
-    GreDeleteFastMutex((char *)v28);
+    GreDeleteFastMutex((char *)v24);
   }
   return PointerDataQPCTimeList;
 }

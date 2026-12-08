@@ -48,7 +48,7 @@ __int64 __fastcall anonymous_namespace_::TryGetProcessPublisher(__int64 a1, __in
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x241,
-      (unsigned int)"pcshell\\twinui\\pinmanager\\lib\\PinManager.cpp",
+      (__int64)"pcshell\\twinui\\pinmanager\\lib\\PinManager.cpp",
       v3);
     std::wstring::wstring(v6);
     return v6;

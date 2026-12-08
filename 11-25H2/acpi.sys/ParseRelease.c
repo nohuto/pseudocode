@@ -218,7 +218,7 @@ LABEL_15:
       *(_QWORD *)(v16 + 8) = v18;
       HeapFree(v15, v17, v18);
       *(_QWORD *)v11 = 0LL;
-      DequeueAndReadyContext(v5 + 2);
+      DequeueAndReadyContext((_QWORD **)v5 + 2);
     }
     KeReleaseSpinLock(v8, v14);
     v3 = *(_DWORD *)(a2 + 16);
